@@ -1,0 +1,360 @@
+"""Lädt die gepflegten Openings aus content/ und baut daraus das Datenmodell.
+
+Ein Opening ist ein Ordner mit einer ``opening.toml`` und einer PGN-Datei pro Variation
+(so wie chess.com sie exportiert). Das Format ist in ``content/README.md`` beschrieben.
+"""
+
+from __future__ import annotations
+
+import io
+import re
+import tomllib
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+
+import chess
+import chess.pgn
+
+# NAGs, die eine Nebenvariante als Fehler kennzeichnen: ? ?? ?!
+BAD_NAGS = {chess.pgn.NAG_MISTAKE, chess.pgn.NAG_BLUNDER, chess.pgn.NAG_DUBIOUS_MOVE}
+
+# Pfeilfarben aus PGN ([%cal Gd2d4]) -> Bedeutung in der App
+ARROW_KIND = {"green": "plan", "red": "threat", "yellow": "key", "blue": "engine"}
+
+HINT_RE = re.compile(r"\[%hint\s+(.*?)\]", re.S)
+# Fallback für Editoren, die unbekannte [%...]-Befehle entfernen: "Tipp: ..." am Ende des Kommentars
+HINT_TEXT_RE = re.compile(r"(?:^|\s)Tipp:\s*(.+)$", re.S)
+LEFTOVER_CMD_RE = re.compile(r"\[%[a-z]+[^\]]*\]")
+
+
+@dataclass
+class Alternative:
+    san: str
+    uci: str
+    verdict: str  # "ok" = auch gut, aber nicht diese Linie; "bad" = Fehler
+    comment: str = ""
+
+
+@dataclass
+class Move:
+    ply: int  # 0-basiert: Index des Halbzugs in der Zugfolge
+    san: str
+    uci: str
+    color: str  # "w" | "b"
+    fen_before: str
+    comment: str = ""
+    hint: str = ""
+    arrows: list[list[str]] = field(default_factory=list)  # [von, nach, art]
+    marks: list[str] = field(default_factory=list)  # hervorgehobene Felder
+    alternatives: list[Alternative] = field(default_factory=list)
+
+
+@dataclass
+class Summary:
+    why: str = ""
+    my_ideas: list[str] = field(default_factory=list)
+    opponent_ideas: list[str] = field(default_factory=list)
+    continuation: str = ""
+
+
+@dataclass
+class Variation:
+    id: str
+    opening: str
+    title: str
+    group: str
+    side: str  # "w" | "b": die Seite, die der Lernende spielt
+    intro: str
+    start: int  # so viele Halbzüge werden vorgespielt
+    moves: list[Move]
+    summary: Summary
+    draft: bool = False
+
+
+@dataclass
+class Group:
+    id: str
+    name: str
+    description: str = ""
+
+
+@dataclass
+class Opening:
+    id: str
+    name: str
+    side: str
+    description: str
+    groups: list[Group]
+    variations: list[Variation]
+    draft: bool = False
+
+    def overview(self) -> dict:
+        return {
+            "id": self.id,
+            "name": self.name,
+            "side": self.side,
+            "description": self.description,
+            "draft": self.draft,
+            "variation_count": len(self.variations),
+            "groups": [asdict(g) for g in self.groups],
+        }
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+
+@dataclass
+class Issue:
+    level: str  # "error" | "warning"
+    where: str
+    message: str
+
+    def __str__(self) -> str:
+        return f"[{self.level}] {self.where}: {self.message}"
+
+
+class ContentError(Exception):
+    pass
+
+
+def _side(value: str) -> str:
+    v = value.strip().lower()
+    if v in ("w", "white", "weiß", "weiss"):
+        return "w"
+    if v in ("b", "black", "schwarz"):
+        return "b"
+    raise ContentError(f"Unbekannte Seite: {value!r} (erlaubt: white, black)")
+
+
+def _parse_comment(raw: str) -> tuple[str, str]:
+    """Trennt einen PGN-Kommentar in (Idee, Tipp)."""
+    hint = ""
+    m = HINT_RE.search(raw)
+    if m:
+        hint = m.group(1).strip()
+        raw = HINT_RE.sub("", raw)
+    else:
+        m = HINT_TEXT_RE.search(raw)
+        if m:
+            hint = m.group(1).strip()
+            raw = raw[: m.start()]
+    text = LEFTOVER_CMD_RE.sub("", raw)
+    return " ".join(text.split()), " ".join(hint.split())
+
+
+def _shapes(node: chess.pgn.ChildNode) -> tuple[list[list[str]], list[str]]:
+    arrows, marks = [], []
+    for a in node.arrows():
+        tail, head = chess.square_name(a.tail), chess.square_name(a.head)
+        if tail == head:
+            marks.append(tail)
+        else:
+            arrows.append([tail, head, ARROW_KIND.get(a.color, "plan")])
+    return arrows, marks
+
+
+def parse_variation_pgn(text: str, where: str, issues: list[Issue]) -> list[Move]:
+    game = chess.pgn.read_game(io.StringIO(text))
+    if game is None:
+        raise ContentError(f"{where}: keine Partie im PGN gefunden")
+    for err in game.errors:
+        issues.append(Issue("error", where, f"PGN-Fehler: {err}"))
+
+    moves: list[Move] = []
+    node: chess.pgn.GameNode = game
+    ply = 0
+    while node.variations:
+        main = node.variations[0]
+        board = node.board()
+        comment, hint = _parse_comment(" ".join(main.comments))
+        arrows, marks = _shapes(main)
+        alts = []
+        for alt in node.variations[1:]:
+            alt_comment, _ = _parse_comment(" ".join(alt.comments))
+            verdict = "bad" if alt.nags & BAD_NAGS else "ok"
+            alts.append(
+                Alternative(board.san(alt.move), alt.move.uci(), verdict, alt_comment)
+            )
+        moves.append(
+            Move(
+                ply=ply,
+                san=board.san(main.move),
+                uci=main.move.uci(),
+                color="w" if board.turn == chess.WHITE else "b",
+                fen_before=board.fen(),
+                comment=comment,
+                hint=hint,
+                arrows=arrows,
+                marks=marks,
+                alternatives=alts,
+            )
+        )
+        node = main
+        ply += 1
+    if not moves:
+        issues.append(Issue("error", where, "PGN enthält keine Züge"))
+    return moves
+
+
+def load_opening(folder: Path, issues: list[Issue] | None = None) -> Opening:
+    issues = issues if issues is not None else []
+    meta_path = folder / "opening.toml"
+    try:
+        meta = tomllib.loads(meta_path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        raise ContentError(f"{meta_path} fehlt") from None
+    except tomllib.TOMLDecodeError as e:
+        raise ContentError(f"{meta_path}: {e}") from None
+
+    oid = folder.name
+    side = _side(meta.get("side", "white"))
+    groups = [Group(g["id"], g["name"], g.get("description", "")) for g in meta.get("groups", [])]
+    group_ids = {g.id for g in groups}
+    variations: list[Variation] = []
+    seen: set[str] = set()
+
+    for v in meta.get("variations", []):
+        vid = v.get("id") or Path(v["file"]).stem
+        where = f"{oid}/{vid}"
+        if vid in seen:
+            issues.append(Issue("error", where, "doppelte Variations-ID"))
+            continue
+        seen.add(vid)
+        pgn_path = folder / v["file"]
+        if not pgn_path.exists():
+            issues.append(Issue("error", where, f"PGN-Datei {v['file']} fehlt"))
+            continue
+        moves = parse_variation_pgn(pgn_path.read_text(encoding="utf-8"), where, issues)
+        group = v.get("group", "")
+        if groups and group not in group_ids:
+            issues.append(Issue("warning", where, f"unbekannte Gruppe {group!r}"))
+        s = v.get("summary", {})
+        variations.append(
+            Variation(
+                id=vid,
+                opening=oid,
+                title=v.get("title", vid),
+                group=group,
+                side=_side(v["side"]) if "side" in v else side,
+                intro=v.get("intro", ""),
+                start=int(v.get("start", 0)),
+                moves=moves,
+                summary=Summary(
+                    why=s.get("why", ""),
+                    my_ideas=list(s.get("my_ideas", [])),
+                    opponent_ideas=list(s.get("opponent_ideas", [])),
+                    continuation=s.get("continuation", ""),
+                ),
+                draft=bool(v.get("draft", meta.get("draft", False))),
+            )
+        )
+
+    return Opening(
+        id=oid,
+        name=meta.get("name", oid),
+        side=side,
+        description=meta.get("description", ""),
+        groups=groups,
+        variations=variations,
+        draft=bool(meta.get("draft", False)),
+    )
+
+
+def load_all(content_dir: Path, issues: list[Issue] | None = None) -> dict[str, Opening]:
+    issues = issues if issues is not None else []
+    openings: dict[str, Opening] = {}
+    for folder in sorted(p for p in content_dir.iterdir() if (p / "opening.toml").exists()):
+        try:
+            openings[folder.name] = load_opening(folder, issues)
+        except ContentError as e:
+            issues.append(Issue("error", folder.name, str(e)))
+    return openings
+
+
+# ───────── Repertoire-Baum für den gemischten Modus
+
+
+def _node(move: Move | None) -> dict:
+    n: dict = {"children": [], "ends": []}
+    if move:
+        n.update(
+            san=move.san,
+            uci=move.uci,
+            color=move.color,
+            comment=move.comment,
+            hint=move.hint,
+            arrows=move.arrows,
+            marks=move.marks,
+            alternatives=[asdict(a) for a in move.alternatives],
+        )
+    return n
+
+
+def build_tree(variations: list[Variation], side: str) -> dict:
+    """Führt alle Variationen einer Seite zu einem Zugbaum zusammen.
+
+    Gleiche Zugfolgen teilen sich einen Knoten. Hat das Repertoire an einer Stelle
+    zwei eigene Züge, sind beide Kinder und beide werden als richtig akzeptiert.
+    ``ends`` nennt die Variationen, die an diesem Knoten fertig sind.
+    """
+    root = _node(None)
+    for v in variations:
+        if v.side != side:
+            continue
+        node = root
+        for m in v.moves:
+            child = next((c for c in node["children"] if c["uci"] == m.uci), None)
+            if child is None:
+                child = _node(m)
+                node["children"].append(child)
+            else:
+                # Texte aus späteren Variationen ergänzen, wenn der Knoten noch keine hat
+                for k in ("comment", "hint"):
+                    if not child[k] and getattr(m, k):
+                        child[k] = getattr(m, k)
+                known = {a["uci"] for a in child["alternatives"]}
+                child["alternatives"] += [asdict(a) for a in m.alternatives if a.uci not in known]
+            node = child
+        node["ends"].append({"opening": v.opening, "variation": v.id})
+    return root
+
+
+def find_conflicts(variations: list[Variation]) -> list[str]:
+    """Stellungen, in denen das Repertoire zwei verschiedene eigene Züge vorsieht."""
+    seen: dict[tuple[str, str], dict[str, str]] = {}
+    for v in variations:
+        for m in v.moves:
+            if m.color != v.side:
+                continue
+            key = (v.side, " ".join(x.uci for x in v.moves[: m.ply]))
+            seen.setdefault(key, {}).setdefault(m.san, v.id)
+    out = []
+    for (side, _), answers in seen.items():
+        if len(answers) > 1:
+            out.append(", ".join(f"{san} ({vid})" for san, vid in answers.items()))
+    return out
+
+
+def validate(content_dir: Path) -> list[Issue]:
+    issues: list[Issue] = []
+    openings = load_all(content_dir, issues)
+    for o in openings.values():
+        for v in o.variations:
+            where = f"{o.id}/{v.id}"
+            mine = [m for m in v.moves[v.start :] if m.color == v.side]
+            if not mine:
+                issues.append(Issue("error", where, "keine Züge für den Lernenden"))
+            missing = [m.san for m in mine if not m.hint]
+            if missing:
+                issues.append(Issue("warning", where, f"{len(missing)} eigene Züge ohne Tipp"))
+            if not (v.summary.why or v.summary.my_ideas):
+                issues.append(Issue("warning", where, "keine Zusammenfassung"))
+            for m in v.moves:
+                for a in m.alternatives:
+                    if a.uci == m.uci:
+                        issues.append(Issue("error", where, f"Alternative {a.san} ist der Hauptzug"))
+        for c in find_conflicts(o.variations):
+            issues.append(
+                Issue("warning", o.id, f"zwei eigene Züge in derselben Stellung: {c} – im gemischten Modus gelten beide")
+            )
+    return issues

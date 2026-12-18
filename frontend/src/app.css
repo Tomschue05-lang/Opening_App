@@ -1,0 +1,166 @@
+/* Grundlayout und Farben (aus der POC übernommen). Feinschliff am Design folgt später. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #0f1513);
+  --ink: light-dark(#121a16, #e8efe9);
+  --mute: light-dark(#5a665f, #9aa8a0);
+  --line: light-dark(#dde3df, #26302b);
+  --panel: light-dark(#f3f6f4, #161f1b);
+  --acc: light-dark(#1d5c43, #6cc79b);
+  --accbg: light-dark(#e3f1ea, #16382a);
+  --good: light-dark(#1f7a3f, #5fcf86);
+  --bad: light-dark(#b3261e, #ff8a80);
+  --warn: light-dark(#a86200, #f2b24c);
+  --plan: light-dark(#15781b, #6cc79b);
+  --threat: light-dark(#882020, #ff8a80);
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 Inter, system-ui, -apple-system, sans-serif;
+  margin: 0;
+}
+.band {
+  padding: clamp(16px, 2.5vw, 32px) max(4vw, 16px);
+  max-width: 1240px;
+  margin: 0 auto;
+}
+h1 {
+  font: 700 clamp(30px, 4vw, 44px)/1.05 'Inter Tight', Inter, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  margin: 0 0 6px;
+}
+h2 {
+  font: 700 22px/1.2 'Inter Tight', Inter, system-ui, sans-serif;
+  margin: 0 0 6px;
+  letter-spacing: -0.01em;
+}
+h3 {
+  font: 600 15px Inter, system-ui, sans-serif;
+  margin: 16px 0 6px;
+}
+.sub {
+  color: var(--mute);
+  margin: 0 0 14px;
+  max-width: 70ch;
+}
+button,
+.btn {
+  font: 600 15px Inter, system-ui, sans-serif;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 9px 14px;
+  cursor: pointer;
+  min-height: 44px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+button:hover,
+.btn:hover {
+  border-color: var(--acc);
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--plan);
+  outline-offset: 2px;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button.pri,
+.btn.pri {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: var(--bg);
+}
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.tag {
+  display: inline-block;
+  font: 600 13px Inter, system-ui, sans-serif;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accbg);
+  color: var(--acc);
+  margin-bottom: 8px;
+}
+.ctrl {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  align-items: center;
+}
+.fb {
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  font-size: 15px;
+}
+.fb.good {
+  background: color-mix(in srgb, var(--good) 14%, var(--bg));
+  border: 1px solid var(--good);
+}
+.fb.bad {
+  background: color-mix(in srgb, var(--bad) 12%, var(--bg));
+  border: 1px solid var(--bad);
+}
+.fb.info {
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.fb p {
+  margin: 0 0 6px;
+}
+.fb p:last-child {
+  margin: 0;
+}
+.msg {
+  color: var(--mute);
+  font-size: 14px;
+}
+.sw {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--mute);
+  cursor: pointer;
+  min-height: 36px;
+}
+.sw input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--acc);
+}
+.bar {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--acc);
+}
+.foot {
+  color: var(--mute);
+  font-size: 13px;
+  margin-top: 32px;
+  max-width: 90ch;
+}

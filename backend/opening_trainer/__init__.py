@@ -1,0 +1,1 @@
+"""Schach-Opening-Trainer."""

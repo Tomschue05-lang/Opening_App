@@ -1,0 +1,22 @@
+[Event "Danish Gambit: Schlechter-Verteidigung"]
+[Site "Chess.com"]
+[Date "????.??.??"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+
+1. e4 { Zentrum besetzen, Diagonalen für Dame und Läufer öffnen. [%hint Der Königsbauer zwei Felder.] }
+1... e5 2. d4 { Sofort das Zentrum öffnen. [%cal Gd4e5] [%hint Greif e5 mit dem Damenbauern an.] }
+2... exd4 3. c3 { Das Danish Gambit: Du bietest den c-Bauern an, um schneller zu entwickeln. [%hint Biete einen Bauern an, statt auf d4 zurückzuschlagen.] }
+( 3. Qxd4 { Möglich, aber die Dame wird mit ...Sc6 gejagt. Nicht unser Repertoire. } )
+3... dxc3 4. Bc4 { Noch ein Bauer! Der Läufer zielt sofort auf f7, den schwächsten Punkt. [%cal Gc4f7] [%csl Yf7] [%hint Entwickle den Läufer auf die Diagonale zum Punkt f7.] }
+( 4. Nxc3 { Das ist das Göring-Gambit-Muster: solide, aber weniger scharf. } )
+4... cxb2 5. Bxb2 { Zwei Läufer zielen auf den schwarzen Königsflügel: f7 und g7. [%cal Gb2g7,Gc4f7] [%hint Nimm mit der Figur zurück, die dann die lange Diagonale beherrscht.] }
+5... d5 { Die beste Antwort: Schwarz gibt einen Bauern zurück und öffnet die Läuferdiagonale. }
+6. Bxd5 { Nimm den Bauern, der Läufer steht im Zentrum stark. [%hint Schlag den Bauern im Zentrum mit dem Läufer.] }
+( 6. exd5?! { Öffnet die e-Linie für Schwarz. Nach ...Ld6 und ...Sf6 steht Schwarz bequem. } )
+6... Nf6 7. Bxf7+ { Der Läufer nimmt f7 mit Schach. Danach tauschen die Damen und Schwarz verliert das Rochaderecht. [%hint Ein Schlagzug mit Schach.] }
+7... Kxf7 8. Qxd8 { Damentausch: Das Material ist wieder ausgeglichen. [%hint Tausch die Damen.] }
+8... Bb4+ 9. Qd2 { Die Dame blockt das Schach, sie wird ohnehin getauscht. [%hint Blocke das Schach mit der Figur, die getauscht wird.] }
+9... Bxd2+ 10. Nxd2 { Mit dem Springer zurücknehmen, die Entwicklung geht weiter. [%hint Nimm mit einer Leichtfigur zurück, die sich dabei entwickelt.] }
+*

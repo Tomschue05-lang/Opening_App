@@ -1,0 +1,17 @@
+[Event "6.Lh6 Lxh6 7.Dxh6 b4"]
+[Site "Opening-Trainer"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+
+1. e4 d6 ( 1... c6 ) ( 1... e6 ) ( 1... c5 ) ( 1... e5 ) 2. d4 Nf6 ( 2... e5 ) ( 2... g6 ) ( 2...
+c6 ) 3. Nc3 g6 ( 3... e5 ) ( 3... e6 ) ( 3... Nc6 ) 4. Be3 c6 ( 4... Bg7 ) ( 4... a6 ) ( 4... Nc6 )
+5. Qd2 b5 ( 5... Nbd7 ) ( 5... Bg7 ) ( 5... Qc7 ) 6. Bh6 Bxh6
+{ 6...Lxh6: Schwarz tauscht. [%hint Tausch den Läufer.] } 7. Qxh6 b4
+{ 7...b4! Der Sc3 muss weg, dann hängt e4. [%hint Wer deckt e4? Vertreibe ihn.] } 8. Nd1 Nxe4
+{ 8...Sxe4: Bauer gewonnen. [%hint Nimm den Bauern.] } 9. Nf3 Bg4
+{ 9...Lg4: Fesselt den Sf3. [%hint Fessle den Springer.] } ( 9... Nf6 ) ( 9... Qa5 ) 10. Be2 e6
+{ 10...e6: Schwarz hält den Mehrbauern und schließt die Diagonale zum Lg4. Engine 0,0: Weiß hat für den Bauern Entwicklungsvorsprung, und die Dh6 hält deinen König in der Mitte. [%hint Ein ruhiger Bauernzug im Zentrum.] }
+( 10... Qb6 ) ( 10... d5 ) ( 10... Bxf3 ) *

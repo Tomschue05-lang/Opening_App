@@ -1,0 +1,538 @@
+name = "Pirc-Verteidigung"
+side = "black"
+description = "1.e4 d6 2.d4 Sf6 3.Sc3 g6: Schwarz lässt Weiß das große Zentrum und greift es später mit ...e5 oder ...c5 an. Übernommen aus der POC (9 Level, 40 Zugfolgen)."
+
+[[groups]]
+id = "l1"
+name = "Grundlagen"
+description = "Die ersten Züge und die Wahl des Hebels"
+
+[[groups]]
+id = "l2"
+name = "Österreichischer Angriff"
+description = "4.f4: das große Zentrum und wie du es angreifst"
+
+[[groups]]
+id = "l3"
+name = "Klassisches System"
+description = "4.Sf3 und 5.Le2: ruhige Entwicklung, Kampf um d4"
+
+[[groups]]
+id = "l4"
+name = "150-Angriff"
+description = "Le3, Dd2, Lh6 und lange Rochade"
+
+[[groups]]
+id = "l5"
+name = "Byrne, Fianchetto, Lc4 und Co."
+description = "Seltenere weiße Aufbauten ab dem 4. Zug"
+
+[[groups]]
+id = "l6"
+name = "Frühe Abweichungen"
+description = "Wenn Weiß schon im 2. oder 3. Zug etwas anderes spielt"
+
+[[groups]]
+id = "l7"
+name = "Strukturen und Pläne"
+description = "Längere Partien bis ins Mittelspiel"
+
+[[groups]]
+id = "l8"
+name = "Taktik und Fallen"
+description = "Motive, die in deinen Partien wirklich vorkommen"
+
+[[groups]]
+id = "l9"
+name = "Musterpartie"
+description = "Kasparow – Topalow, Wijk aan Zee 1999"
+
+[[variations]]
+id = "g1"
+file = "g1.pgn"
+group = "l1"
+title = "Die Pirc-Grundstellung"
+intro = "Spiele die Pirc-Grundzüge bis zur Rochade. Jeder schwarze Zug kommt von dir."
+[variations.summary]
+why = ""
+my_ideas = ["Mit ...Lg4 den Sf3 angreifen, der d4 deckt.", "Dann ...Sc6 und der Hebel ...e5.", "Alternative: ...c6 und ...a5 gegen einen frühen a4-Vorstoß."]
+opponent_ideas = ["Weiß spielt ruhig: Le3, h3, Dd2 oder Te1.", "Langfristig will Weiß mit d4-d5 Raum gewinnen."]
+continuation = ""
+
+[[variations]]
+id = "g2"
+file = "g2.pgn"
+group = "l1"
+title = "Weiß stürmt mit 3.e5"
+intro = "Weiß greift sofort mit 3.e5 an, noch bevor Sc3 kommt. Spiele die richtige Antwort und nutze den Damentausch."
+[variations.summary]
+why = ""
+my_ideas = ["Mit Bauer mehr in Ruhe entwickeln: ...Sc6, ...0-0-0 mit Tempo auf der d-Linie.", "Der weiße König steht auf e1 ohne Rochade: Türme auf die d- und e-Linie."]
+opponent_ideas = ["Weiß sucht Ausgleich durch schnelle Entwicklung (Sf3, Ld3, Le3).", "Mit f4-f5 will Weiß den Sg6 vertreiben."]
+continuation = ""
+
+[[variations]]
+id = "g3"
+file = "g3.pgn"
+group = "l1"
+title = "Gegen f4 kommt ...c5"
+intro = "Österreich-Aufbau mit 6.Le2. Spiele die Pirc-Züge und dann den richtigen Hebel."
+[variations.summary]
+why = ""
+my_ideas = ["Nach 7.dxc5 Da5: Die Dame fesselt den Sc3, dann hängt e4.", "Nach 7.d5: ...e6 greift die Spitze an."]
+opponent_ideas = ["Weiß kann mit 7.d5 Raum nehmen oder mit 7.dxc5 einen Bauern nehmen.", "Langfristig: e4-e5 oder f4-f5."]
+continuation = ""
+
+[[variations]]
+id = "g4"
+file = "g4.pgn"
+group = "l1"
+title = "Gegen Le3 und Dd2: ...c6 und ...b5"
+intro = "Weiß plant Dd2, Lh6 und lange Rochade. Wähle den flexiblen Aufbau."
+[variations.summary]
+why = ""
+my_ideas = ["...b4 vertreibt den Sc3, dann fällt e4.", "...Sbd7, ...Lb7 und ...a6 je nach weißem Aufbau, König erst spät in Sicherheit."]
+opponent_ideas = ["Weiß spielt f3 und lange Rochade, dann g4, h4 und h5.", "Mit Lh6 will Weiß den Läufer tauschen, sobald er auf g7 steht."]
+continuation = ""
+
+[[variations]]
+id = "o1"
+file = "o1.pgn"
+group = "l2"
+title = "6.Ld3 Sa6 und die Benoni-Struktur"
+intro = "Hauptlinie gegen 4.f4 mit 6.Ld3. Bereite ...c5 mit dem Springer vor und spiele dann am Damenflügel."
+[variations.summary]
+why = ""
+my_ideas = ["...b5 durchsetzen und die b-Linie öffnen.", "Der Lg7 auf der langen Diagonale und ...e6 gegen d5."]
+opponent_ideas = ["Weiß bereitet e4-e5 oder f4-f5 vor.", "Mit a4-a5 will Weiß den Damenflügel blockieren."]
+continuation = ""
+
+[[variations]]
+id = "o2"
+file = "o2.pgn"
+group = "l2"
+title = "6.Le2 c5 7.dxc5 Da5"
+intro = "Weiß nimmt den c-Bauern. Hol ihn mit dem Fesselungstrick zurück."
+[variations.summary]
+why = ""
+my_ideas = ["Druck auf e4 mit Springer, Läufer und Turm auf der c- oder e-Linie.", "Die lange Diagonale für den Lg7 offen halten."]
+opponent_ideas = ["Weiß spielt Le3 mit Tempo auf die Dame.", "Danach Dh4 oder f4-f5 für einen Königsangriff."]
+continuation = ""
+
+[[variations]]
+id = "o3"
+file = "o3.pgn"
+group = "l2"
+title = "6.Le2 c5 7.d5 e6"
+intro = "Weiß zieht mit 7.d5 vorbei. Greif die Spitze der Kette an."
+[variations.summary]
+why = ""
+my_ideas = ["...b5 mit Raum am Damenflügel.", "Die e-Linie und die Diagonale a1-h8: Der Bauer d5 ist ein Ziel."]
+opponent_ideas = ["Weiß sucht Te1 und Lf1, um die e-Linie zu neutralisieren.", "f4-f5 bleibt eine Angriffsidee."]
+continuation = ""
+
+[[variations]]
+id = "o4"
+file = "o4.pgn"
+group = "l2"
+title = "6.e5 dxe5 7.fxe5"
+intro = "Weiß vertreibt den Springer mit 6.e5. Spiele die genaueste Antwort und nutze das Feld d5."
+[variations.summary]
+why = ""
+my_ideas = ["Bauer c5 zurückholen, dann ...Sc6 und ...Lg4 gegen den Bauern e5.", "Der Lg7 drückt auf e5, das schwach geworden ist."]
+opponent_ideas = ["Weiß muss den Le3 decken (Dd2 oder Kf2).", "Weiß hofft auf den Bauern c5 und Ld3 gegen deinen König."]
+continuation = ""
+
+[[variations]]
+id = "o5"
+file = "o5.pgn"
+group = "l2"
+title = "6.e5 dxe5 7.dxe5: das Damenendspiel"
+intro = "Nach 7.dxe5 gehen die Damen vom Brett. Spiele das Endspiel aktiv."
+[variations.summary]
+why = ""
+my_ideas = ["Druck auf e5 mit ...Sc6, ...Lxf3 und ...Td8.", "Der weiße König in der Mitte ist ein Ziel für die Türme."]
+opponent_ideas = ["Weiß will Ke1-f2 und Ld3 spielen und e5 halten.", "Mit g3 kann Weiß den Sh5 aus dem Spiel nehmen."]
+continuation = ""
+
+[[variations]]
+id = "o6"
+file = "o6.pgn"
+group = "l2"
+title = "6...Sfd7 7.h4 c5!"
+intro = "Weiß stürmt mit h4-h5. Gegenschlag im Zentrum schlägt Flügelangriff."
+[variations.summary]
+why = ""
+my_ideas = ["...cxb2 und ...Sc6, dann die Figur mehr verwerten.", "Den Lg7 behalten: Er ist dein bester Verteidiger."]
+opponent_ideas = ["Weiß sucht Dd3 oder Sg5 mit Angriff auf h7 und g6.", "Ohne genaue Verteidigung verliert Weiß einfach zu viel Material."]
+continuation = ""
+
+[[variations]]
+id = "o7"
+file = "o7.pgn"
+group = "l2"
+title = "Sofort 5...c5 gegen Österreich"
+intro = "Die Engine mag auch 5...c5 vor der Rochade. Spiele die Linie mit der Damenrückeroberung."
+[variations.summary]
+why = ""
+my_ideas = ["...Tac8 und ...Sd7-c5 gegen den Ld3.", "Druck auf e4 und die Diagonale a1-h8."]
+opponent_ideas = ["Weiß spielt Dh4 und f4-f5 für den Königsangriff.", "Mit h3 will Weiß den Lg4 fragen."]
+continuation = ""
+
+[[variations]]
+id = "o8"
+file = "o8.pgn"
+group = "l2"
+title = "Falle: zu frühes 5...e5?"
+intro = "Schwarz hat 5...e5? gespielt und nach Damentausch geht der König zurück nach e8. Du spielst hier Weiß: Wie wird das bestraft?"
+side = "white"
+start = 18
+[variations.summary]
+why = ""
+my_ideas = ["Sxc7+ mit Gabel droht weiter.", "Lxg5 oder Lg3 und Läuferpaar mit Mehrbauer."]
+opponent_ideas = ["Schwarz versucht, c7 mit ...Sa6 oder ...Kd8 zu halten.", "Lehre für dich als Schwarzer: gegen f4 nie ein frühes ...e5."]
+continuation = ""
+
+[[variations]]
+id = "k1"
+file = "k1.pgn"
+group = "l3"
+title = "Hauptplan ...Lg4, ...Sc6, ...e5"
+intro = "Klassisches System. Spiele den Hauptplan gegen d4 und reagiere auf 9.d5."
+[variations.summary]
+why = ""
+my_ideas = ["...c6 öffnet die c-Linie gegen den Sc3.", "Später ...Sd7 und ...f5, sobald der Läufer nicht mehr auf g4 steht."]
+opponent_ideas = ["Weiß spielt f4 und Sd3 oder c4 mit Raum am Damenflügel.", "h3 und g4 gegen deinen Königsflügel sind möglich."]
+continuation = ""
+
+[[variations]]
+id = "k2"
+file = "k2.pgn"
+group = "l3"
+title = "8.d5 Lxf3 und ...Se5"
+intro = "Weiß vertreibt den Springer sofort mit 8.d5. Spiele den Tausch und den Zentralspringer."
+[variations.summary]
+why = ""
+my_ideas = ["Türme auf die c-Linie gegen c2 und den Sc3.", "Der Bauer d5 ist ein Angriffsziel für ...Da5, ...Sc4 und ...Tfc8."]
+opponent_ideas = ["Weiß hat das Läuferpaar und will mit f4 den Springer vertreiben.", "Mit a5 und Ld4 will Weiß den Lg7 tauschen."]
+continuation = ""
+
+[[variations]]
+id = "k3"
+file = "k3.pgn"
+group = "l3"
+title = "Offene d-Linie nach 9.dxe5"
+intro = "Weiß tauscht im Zentrum und die Damen gehen vom Brett. Spiele das Endspiel aktiv."
+[variations.summary]
+why = ""
+my_ideas = ["Den Sd4 halten, ...c6 und ...Kf8-e7 im Endspiel.", "Kein Bauer kann den Springer auf d4 vertreiben, außer c3."]
+opponent_ideas = ["Weiß spielt Ld1 und c3, um den Springer zu vertreiben.", "Das Läuferpaar ist der kleine Pluspunkt von Weiß."]
+continuation = ""
+
+[[variations]]
+id = "k4"
+file = "k4.pgn"
+group = "l3"
+title = "6...c6 7.a4 a5 und Sb4"
+intro = "Der ruhigere Plan mit ...c6. Spiele gegen den weißen a-Bauern und finde das Springerfeld."
+[variations.summary]
+why = ""
+my_ideas = ["...e5 und ...exd4 mit Druck auf e4.", "Der Sb4 deckt d5 und c2."]
+opponent_ideas = ["Weiß spielt Tad1 und Tfe1 und hofft auf e4-e5.", "Nach dxe5 dxe5 ist die d-Linie offen."]
+continuation = ""
+
+[[variations]]
+id = "k5"
+file = "k5.pgn"
+group = "l3"
+title = "Das h3-System mit 5.h3"
+intro = "Weiß verhindert ...Lg4. Wähle einen Plan am Damenflügel und reagiere auf den Durchbruch e5."
+[variations.summary]
+why = ""
+my_ideas = ["Den Bauern e5 mit ...Sc6, ...Lb7 und ...Te8 angreifen.", "Im Endspiel ist e5 ein Ziel."]
+opponent_ideas = ["Weiß deckt e5 mit Lf4 und Ld3.", "Mit a5 will Weiß deine Damenflügelbauern schwächen."]
+continuation = ""
+
+[[variations]]
+id = "k6"
+file = "k6.pgn"
+group = "l3"
+title = "Falle: Sg5 mit Abzug"
+intro = "Schwarz hat 11...f5 gespielt, obwohl der Lg4 noch steht. Du spielst Weiß: Bestrafe es."
+side = "white"
+start = 22
+[variations.summary]
+why = ""
+my_ideas = ["Se6 gewinnt die Qualität.", "Der Springer auf e6 ist ein Dauergast."]
+opponent_ideas = ["Schwarz versucht mit ...f4 und ...Sf6, e6 zu halten.", "Lehre für dich als Schwarzer: Vor ...f5 den Lg4 tauschen oder zurückziehen."]
+continuation = ""
+
+[[variations]]
+id = "a1"
+file = "a1.pgn"
+group = "l4"
+title = "6.f3 Sbd7 und der Bauernsturm"
+intro = "Weiß spielt den Sämisch-Aufbau mit f3. Spiele flexibel und kontere den Bauernsturm am Damenflügel."
+[variations.summary]
+why = ""
+my_ideas = ["...a5-a4 und ...Sc4 gegen den Le3.", "Den König lange in der Mitte lassen."]
+opponent_ideas = ["Weiß spielt g5 und f4 oder h5.", "Mit Sf2 oder Sh3 wird der Springer d1 umgruppiert."]
+continuation = ""
+
+[[variations]]
+id = "a2"
+file = "a2.pgn"
+group = "l4"
+title = "6.Lh6 b4! sofort"
+intro = "Weiß spielt 6.Lh6, bevor dein Läufer auf g7 steht. Die Engine findet einen schnellen Gegenschlag."
+[variations.summary]
+why = ""
+my_ideas = ["Mit Mehrbauer entwickeln: ...Lg7 oder ...Lxh6, dann ...0-0.", "Der Bauer b4 hält den Springer d1 in der Defensive."]
+opponent_ideas = ["Weiß spielt Ld3 und 0-0 mit Entwicklungsvorsprung.", "Mit Te1 und Druck auf e7 sucht Weiß Kompensation."]
+continuation = ""
+
+[[variations]]
+id = "a3"
+file = "a3.pgn"
+group = "l4"
+title = "6.Ld3 Sbd7 7.Sf3 e5"
+intro = "Gegen ruhige Entwicklung mit Ld3 und Sf3 kommt der Zentrumshebel."
+[variations.summary]
+why = ""
+my_ideas = ["...Lg7 und ...0-0, dann ...b4 gegen den Sc3.", "Druck auf e4 mit Läufer, Springer und Dame."]
+opponent_ideas = ["Weiß spielt Tfe1, a4 und Sf5-Ideen.", "Lh6 bleibt eine Option."]
+continuation = ""
+
+[[variations]]
+id = "a4"
+file = "a4.pgn"
+group = "l4"
+title = "Mit 4...Lg7: ...c6 und ...b5"
+intro = "Hier steht dein Läufer schon auf g7. Rochiere nicht, sondern spiele am Damenflügel."
+[variations.summary]
+why = ""
+my_ideas = ["...b4 und ...Sc4 gegen den Le3.", "Rochade erst, wenn klar ist, wohin der weiße König geht."]
+opponent_ideas = ["Weiß spielt h4-h5 und Lh6.", "Mit a3 erschwert Weiß den Vorstoß ...b4 schon vorbeugend."]
+continuation = ""
+
+[[variations]]
+id = "a5"
+file = "a5.pgn"
+group = "l4"
+title = "Bestrafe die frühe Rochade"
+intro = "Schwarz hat gegen den 150-Angriff früh rochiert. Du spielst Weiß und greifst an."
+side = "white"
+start = 14
+[variations.summary]
+why = ""
+my_ideas = ["Lh6, g4 und die h-Linie öffnen.", "Der Lg7 ist Schwarz’ wichtigster Verteidiger: tauschen."]
+opponent_ideas = ["Schwarz sucht ...a5-a4 und ...Da5.", "Lehre für dich als Schwarzer: gegen Le3/Dd2 die Rochade hinauszögern."]
+continuation = ""
+
+[[variations]]
+id = "a6"
+file = "a6.pgn"
+group = "l4"
+title = "Sämisch-Zugfolge 4.Le3 c6 5.f3"
+intro = "Weiß spielt f3 vor Dd2. Bleib flexibel und halte den Königsflügel dicht."
+[variations.summary]
+why = ""
+my_ideas = ["...a5, ...Lb7 und ...Db6 gegen den weißen König.", "...e5 im passenden Moment."]
+opponent_ideas = ["Weiß spielt g4 und Lh3, um ...h5 zu umgehen.", "Lange Rochade und Sge2."]
+continuation = ""
+
+[[variations]]
+id = "n1"
+file = "n1.pgn"
+group = "l5"
+title = "Byrne 4.Lg5: das Läuferpaar holen"
+intro = "Weiß spielt 4.Lg5 und Dd2. Stell dem Läufer die Frage."
+[variations.summary]
+why = ""
+my_ideas = ["Läuferpaar behalten, ...c6, ...Da5 und ...0-0-0 oder König in der Mitte.", "Das Feld f5 ist geschwächt: im Auge behalten."]
+opponent_ideas = ["Weiß spielt f4 und Sf3 gegen deinen Königsflügel.", "Sd5 und Lc4 auf das Feld f7."]
+continuation = ""
+
+[[variations]]
+id = "n2"
+file = "n2.pgn"
+group = "l5"
+title = "Fianchetto 4.g3"
+intro = "Weiß spielt ruhig mit g3. Rochiere und schlag im Zentrum zu."
+[variations.summary]
+why = ""
+my_ideas = ["...Sb4, ...Te8 und ...exd4 mit Druck auf e4.", "...Le6 und ...Dc7."]
+opponent_ideas = ["Weiß spielt Le3 und Dd2, vielleicht f4.", "Mit d5 will Weiß Raum gewinnen."]
+continuation = ""
+
+[[variations]]
+id = "n3"
+file = "n3.pgn"
+group = "l5"
+title = "4.Lc4: der Gabeltrick"
+intro = "Der Läufer auf c4 ist angreifbar. Finde den Trick im Zentrum und spiele weiter."
+[variations.summary]
+why = ""
+my_ideas = ["...cxd4 und ...Sf6 mit Druck auf den Isolani.", "Der Lg7 ist auf der offenen Diagonale stark."]
+opponent_ideas = ["Weiß spielt Lc2 und Dd3 gegen h7.", "Te1 und Lf4 für aktive Figuren."]
+continuation = ""
+
+[[variations]]
+id = "n4"
+file = "n4.pgn"
+group = "l5"
+title = "4.Lc4 Lg7 5.De2: Konter auf d4"
+intro = "Weiß plant e4-e5 mit De2. Verhindere es mit einem Angriff auf d4."
+[variations.summary]
+why = ""
+my_ideas = ["...c6, ...Le6 und ...Kf8 nach dem Damentausch.", "Die schwarze Struktur ist gesund."]
+opponent_ideas = ["Weiß spielt Lh6 und Td1 mit Entwicklungsvorsprung.", "Der Lc4 drückt auf f7."]
+continuation = ""
+
+[[variations]]
+id = "n5"
+file = "n5.pgn"
+group = "l5"
+title = "4.Le2 und 5.h4: ...c5"
+intro = "Weiß greift mit h4 an. Kontere im Zentrum."
+[variations.summary]
+why = ""
+my_ideas = ["...Sc6, ...Le6 und Druck auf c2 und e4.", "...h5 hält den weißen h-Bauern auf."]
+opponent_ideas = ["Weiß spielt h5 und hxg6.", "Mit Le3 und Sd5 sucht Weiß Tempo auf die Dame."]
+continuation = ""
+
+[[variations]]
+id = "n6"
+file = "n6.pgn"
+group = "l5"
+title = "Byrne mit 6.Lxf6"
+intro = "Hier tauscht Weiß sofort auf f6."
+[variations.summary]
+why = ""
+my_ideas = ["...Lg7 zurück, ...c6 und ...e5.", "Das Läuferpaar ist ein langfristiger Pluspunkt."]
+opponent_ideas = ["Weiß spielt f4, e5 und 0-0-0.", "Mit Sf3 und Ld3 schnelle Entwicklung."]
+continuation = ""
+
+[[variations]]
+id = "f1"
+file = "f1.pgn"
+group = "l6"
+title = "3.f3 e5 4.d5"
+intro = "Weiß spielt schon im 3. Zug f3. Nutze, dass Sc3 fehlt."
+[variations.summary]
+why = ""
+my_ideas = ["...cxd5, ...Sa6-c5 und ...Ld7.", "...Sh5 und ...f5 gegen den Königsflügel."]
+opponent_ideas = ["Weiß spielt Sbc3, Le3 und Dd2.", "Raum am Damenflügel mit b4."]
+continuation = ""
+
+[[variations]]
+id = "f2"
+file = "f2.pgn"
+group = "l6"
+title = "3.Ld3 e5"
+intro = "Weiß deckt e4 mit dem Läufer."
+[variations.summary]
+why = ""
+my_ideas = ["...Lg7, ...0-0 und ...Te8 gegen e4."]
+opponent_ideas = ["Weiß spielt Sc3, 0-0 und f4."]
+continuation = ""
+
+[[variations]]
+id = "f3"
+file = "f3.pgn"
+group = "l6"
+title = "2.Sc3 Sf6 3.f4"
+intro = "Weiß spielt f4 ohne d4. Greif die Lücke an."
+[variations.summary]
+why = ""
+my_ideas = ["...Sd5 zentral, ...Sc6 und ...Lg7."]
+opponent_ideas = ["Weiß entwickelt mit Lc4 oder Lb5+ und will e5 halten."]
+continuation = ""
+
+[[variations]]
+id = "f4"
+file = "f4.pgn"
+group = "l6"
+title = "3.Sd2 e5"
+intro = "Weiß deckt e4 mit dem Springer."
+[variations.summary]
+why = ""
+my_ideas = ["...Lg7, ...0-0, ...Sc6."]
+opponent_ideas = ["Weiß spielt Lc4 und 0-0."]
+continuation = ""
+
+[[variations]]
+id = "s1"
+file = "s1.pgn"
+group = "l7"
+title = "Benoni-Struktur bis zum Durchbruch"
+intro = "Die lange Linie gegen 6.Ld3. Spiele den Damenflügelplan, bis die Taktik kommt."
+[variations.summary]
+why = ""
+my_ideas = ["Der Lg7 auf der offenen Diagonale gegen den Lc3.", "...b5 nach dem Tausch."]
+opponent_ideas = ["Weiß sucht Ld4 oder Lxg7.", "f4-f5 gegen deinen König."]
+continuation = ""
+
+[[variations]]
+id = "s2"
+file = "s2.pgn"
+group = "l7"
+title = "Königsindisch: d5 gegen ...e5"
+intro = "Geschlossenes Zentrum. Spiele den Plan mit ...a5 und dem Springer auf g4."
+[variations.summary]
+why = ""
+my_ideas = ["...exf4 und ...Sf5 mit einem Prachtfeld auf e5.", "...f5 im richtigen Moment."]
+opponent_ideas = ["Weiß spielt Lxg4 und fxe5.", "Mit Sd3 und Lf2 hält Weiß e5."]
+continuation = ""
+
+[[variations]]
+id = "t1"
+file = "t1.pgn"
+group = "l8"
+title = "Falle: 6...Sd5?? verliert eine Figur"
+intro = "Schwarz hat auf 6.e5 den Springer nach d5 gestellt. Du spielst Weiß."
+side = "white"
+start = 12
+[variations.summary]
+why = ""
+my_ideas = ["Mit Figur mehr entwickeln."]
+opponent_ideas = ["Schwarz sucht Druck am Damenflügel."]
+continuation = ""
+
+[[variations]]
+id = "t2"
+file = "t2.pgn"
+group = "l8"
+title = "6.Lh6 Lxh6 7.Dxh6 b4"
+intro = "Weiß tauscht den Läufer. Nutze die Zeit für Gegenangriff."
+[variations.summary]
+why = ""
+my_ideas = ["...Sd7 und ...Df6 oder ...De7, König in der Mitte lassen.", "Den Mehrbauern behalten, Figuren tauschen."]
+opponent_ideas = ["Weiß spielt 0-0 und Te1 gegen e6.", "Die Dame auf h6 bindet den Th8 an h7."]
+continuation = ""
+
+[[variations]]
+id = "m1"
+file = "m1.pgn"
+group = "l9"
+title = "Topalow mit Schwarz: Eröffnung"
+intro = "Spiele die Züge von Topalow gegen Kasparow nach. Der Aufbau ist genau dein Plan gegen den 150-Angriff."
+[variations.summary]
+why = ""
+my_ideas = ["...Kb8, ...d5 und Druck auf e4 mit dem La8.", "Die Springer nach c4 oder d5."]
+opponent_ideas = ["Weiß spielt g3, Lh3 und Sa5 gegen den schwarzen König.", "Ein Opfer auf d4 oder b5 liegt in der Luft."]
+continuation = ""
+
+[[variations]]
+id = "m2"
+file = "m2.pgn"
+group = "l9"
+title = "Kasparows Unsterbliche: 24.Txd4!!"
+intro = "Du spielst Kasparow. Finde alle weißen Züge der berühmten Kombination, Topalows Antworten kommen automatisch."
+side = "white"
+start = 46
+[variations.summary]
+why = ""
+my_ideas = ["Der schwarze König steht auf d1 mitten im weißen Lager.", "Nach 36...Td2 37.Td7! gewann Kasparow das Endspiel mit Mehrmaterial."]
+opponent_ideas = ["Schwarz sucht Gegenspiel mit ...Td2 und Damenschachs.", "Stockfish sieht Weiß klar vorn (etwa +3)."]
+continuation = ""

@@ -1,0 +1,27 @@
+[project]
+name = "opening-trainer"
+version = "0.1.0"
+description = "Schach-Opening-Trainer: Zugfolgen lernen, gemischt üben, mit Stockfish analysieren"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "chess>=1.11",
+]
+
+[project.scripts]
+trainer = "opening_trainer.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend/opening_trainer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

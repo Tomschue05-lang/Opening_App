@@ -1,0 +1,21 @@
+[Event "6.e5 dxe5 7.fxe5"]
+[Site "Opening-Trainer"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+
+1. e4 d6 ( 1... e6 ) ( 1... c5 ) ( 1... e5 ) ( 1... c6 ) 2. d4 Nf6 ( 2... e5 ) ( 2... Nd7 ) ( 2...
+c6 ) 3. Nc3 g6 ( 3... Nbd7 ) ( 3... e5 ) ( 3... e6 ) 4. f4 Bg7 5. Nf3 O-O ( 5... c5 ) ( 5... a6 )
+6. e5 { 6.e5: Der direkteste Versuch. Weiß will Raum. } 6... dxe5
+{ 6...dxe5: Die genaueste Antwort. Erst tauschen, dann entscheidet der Springer. [%hint Schlag zuerst im Zentrum.] }
+( 6... Nfd7 $6 { Spielbar (siehe nächste Aufgaben), aber 6...dxe5 ist genauer. } ) ( 6... Ne8 $6
+{ Zu passiv. } ) 7. fxe5 Nd5
+{ 7...Sd5: Nach fxe5 ist d5 ein Traumfeld: Kein weißer Bauer kann den Springer vertreiben. [%hint Ein Springerfeld, von dem dich kein Bauer mehr vertreiben kann.] }
+8. Nxd5 Qxd5
+{ 8...Dxd5: Die Dame steht zentral und greift d4 an. [%hint Schlag zurück, mit Blick auf d4.] } 9.
+Be3 c5 { 9...c5: Der nächste Angriff auf d4. [%hint Ein Bauernzug, der d4 noch einmal angreift.] }
+10. dxc5 Qe4
+{ 10...De4: Die Dame greift den ungedeckten Le3 an und blockiert zugleich das Feld vor dem Bauern. Schwarz holt den Bauern bald zurück, Engine etwa −0,1. [%hint Finde einen Damenzug, der zwei Ziele angreift.] }
+( 10... Qe6 ) *

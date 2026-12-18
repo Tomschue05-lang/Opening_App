@@ -1,0 +1,249 @@
+// Trainingslogik: läuft über einen Repertoire-Baum. Variation = Baum mit einem Pfad, gemischt = alle Linien.
+
+import { Chess } from 'chess.js';
+import type { DrawShape } from '@lichess-org/chessground/draw';
+import type { Key } from '@lichess-org/chessground/types';
+import type { ArrowKind, Side, TreeNode } from './api';
+import { de, promotionFor, START_FEN, tryMove } from './chess';
+
+export const BRUSH: Record<ArrowKind | 'hint' | 'wrong', string> = {
+  plan: 'green',
+  threat: 'red',
+  key: 'yellow',
+  engine: 'blue',
+  hint: 'yellow',
+  wrong: 'red',
+};
+
+const PIECE: Record<string, string> = {
+  p: 'einem Bauern',
+  n: 'einem Springer',
+  b: 'einem Läufer',
+  r: 'einem Turm',
+  q: 'der Dame',
+  k: 'dem König',
+};
+
+export interface Feedback {
+  kind: 'good' | 'bad' | 'info';
+  title?: string;
+  text?: string;
+}
+
+export interface PlayedMove {
+  san: string;
+  color: Side;
+  pre: boolean; // vorgespielt
+}
+
+export interface TrainerOptions {
+  side: Side;
+  mixed: boolean;
+  start?: number; // vorgespielte Halbzüge
+  bothSides?: () => boolean;
+  opponentDelay?: number;
+}
+
+export class Trainer {
+  private game = new Chess();
+  private node: TreeNode;
+  private timer: ReturnType<typeof setTimeout> | undefined;
+
+  readonly side: Side;
+  readonly mixed: boolean;
+  private bothSides: () => boolean;
+  private delay: number;
+
+  fen = $state(START_FEN);
+  /** Zählt hoch, wenn das Brett zwingend neu gesetzt werden muss (z. B. nach abgelehntem Zug). */
+  version = $state(0);
+  played = $state<PlayedMove[]>([]);
+  sanHistory: string[] = [];
+  phase = $state<'play' | 'done'>('play');
+  feedback = $state<Feedback | null>(null);
+  shapes = $state<DrawShape[]>([]);
+  lastMove = $state<[Key, Key] | undefined>();
+  errors = $state(0);
+  hints = $state(0);
+  hintLevel = $state(0);
+  ends = $state<TreeNode['ends']>([]);
+  stars = $state(0);
+  opponentThinking = $state(false);
+
+  constructor(root: TreeNode, opts: TrainerOptions) {
+    this.node = root;
+    this.side = opts.side;
+    this.mixed = opts.mixed;
+    this.bothSides = opts.bothSides ?? (() => false);
+    this.delay = opts.opponentDelay ?? 550;
+
+    for (let i = 0; i < (opts.start ?? 0) && this.node.children.length; i++) {
+      this.advance(this.node.children[0], true);
+    }
+    if (opts.start) {
+      const c = this.node.comment;
+      this.feedback = { kind: 'info', title: 'Die Partie ist bis hier vorgespielt. Du bist am Zug.', text: c };
+    }
+    this.continue();
+  }
+
+  get turn(): Side {
+    return this.game.turn();
+  }
+
+  get userTurn(): boolean {
+    return this.phase === 'play' && (this.bothSides() || this.game.turn() === this.side);
+  }
+
+  get inCheck() {
+    return this.game.isCheck();
+  }
+
+  /** Die Züge, die das Repertoire an dieser Stelle erwartet. */
+  private get expected(): TreeNode[] {
+    return this.node.children;
+  }
+
+  get myMovesTotal(): number {
+    let n = 0;
+    let node = this.node;
+    const done = this.played.filter((p) => !p.pre && p.color === this.side).length;
+    while (node.children.length) {
+      node = node.children[0];
+      if (node.color === this.side) n++;
+    }
+    return done + n;
+  }
+
+  get myMovesDone(): number {
+    return this.played.filter((p) => !p.pre && p.color === this.side).length;
+  }
+
+
+  destroy() {
+    clearTimeout(this.timer);
+  }
+
+  /** Zug des Lernenden. Gibt true zurück, wenn er angenommen wurde. */
+  userMove(from: string, to: string): boolean {
+    if (!this.userTurn) {
+      this.version++;
+      return false;
+    }
+    const m = tryMove(this.game, { from, to, promotion: promotionFor(this.game, from, to) });
+    if (!m) {
+      this.version++;
+      return false;
+    }
+    const uci = m.from + m.to + (m.promotion ?? '');
+    const match = this.expected.find((c) => c.uci === uci);
+    if (match) {
+      this.game.undo();
+      this.hintLevel = 0;
+      this.advance(match, false);
+      this.feedback = { kind: 'good', title: `Richtig: ${de(m.san)}`, text: match.comment };
+      this.continue();
+      return true;
+    }
+
+    this.game.undo();
+    this.errors++;
+    const alt = this.expected.flatMap((c) => c.alternatives ?? []).find((a) => a.uci === uci);
+    let text: string;
+    if (alt?.comment) text = alt.comment;
+    else if (alt?.verdict === 'ok') text = `${de(m.san)} ist auch spielbar, aber in dieser Linie lernst du einen anderen Zug. Versuch es noch einmal.`;
+    else text = 'Denk an den Plan dieses Systems und versuch es noch einmal. Mit „Tipp“ bekommst du Hilfe.';
+    this.feedback = { kind: 'bad', title: `${de(m.san)} ist nicht der Zug dieser Linie.`, text };
+    this.shapes = [
+      { orig: from as Key, brush: BRUSH.wrong },
+      { orig: to as Key, brush: BRUSH.wrong },
+    ];
+    this.version++;
+    return false;
+  }
+
+  private advance(child: TreeNode, pre: boolean) {
+    const m = tryMove(this.game, child.san!);
+    if (!m) throw new Error(`Repertoire-Zug ${child.san} ist hier illegal`);
+    this.node = child;
+    this.sanHistory.push(m.san);
+    this.played = [...this.played, { san: m.san, color: m.color, pre }];
+    this.lastMove = [m.from as Key, m.to as Key];
+    this.fen = this.game.fen();
+    this.shapes = this.noteShapes(child);
+  }
+
+  private noteShapes(n: TreeNode): DrawShape[] {
+    return [
+      ...(n.arrows ?? []).map(([a, b, k]) => ({ orig: a as Key, dest: b as Key, brush: BRUSH[k] })),
+      ...(n.marks ?? []).map((s) => ({ orig: s as Key, brush: BRUSH.key })),
+    ];
+  }
+
+  /** Nach jedem Zug: fertig? Sonst ggf. den Gegner ziehen lassen. */
+  private continue() {
+    const children = this.expected;
+    const canStop = this.node.ends.length > 0;
+    if (!children.length || (this.mixed && canStop && Math.random() < 1 / (children.length + 1))) {
+      this.finish();
+      return;
+    }
+    if (!this.userTurn) {
+      this.opponentThinking = true;
+      this.timer = setTimeout(() => this.opponentMove(), this.delay);
+    }
+  }
+
+  private opponentMove() {
+    this.opponentThinking = false;
+    if (this.phase !== 'play') return;
+    const options = this.expected;
+    // Gemischt: zufällig unter den Repertoire-Antworten des Gegners (später gewichtet nach Häufigkeit / Elo)
+    const child = this.mixed ? options[Math.floor(Math.random() * options.length)] : options[0];
+    this.advance(child, false);
+    if (child.comment) this.feedback = { kind: 'info', title: de(child.san!), text: child.comment };
+    this.continue();
+  }
+
+  hint() {
+    if (!this.userTurn) return;
+    const target = this.expected[0];
+    const g = new Chess(this.fen);
+    const m = tryMove(g, target.san!);
+    if (!m) return;
+    this.hints++;
+    this.hintLevel = Math.min(this.hintLevel + 1, 3);
+    const custom = target.hint;
+    if (this.hintLevel === 1) {
+      this.feedback = { kind: 'info', title: 'Tipp', text: custom || `Ziehe mit ${PIECE[m.piece]}.` };
+    } else if (this.hintLevel === 2) {
+      this.feedback = { kind: 'info', title: 'Tipp 2', text: `Die markierte Figur auf ${m.from} zieht.${custom ? ' ' + custom : ''}` };
+      this.shapes = [{ orig: m.from as Key, brush: BRUSH.hint }];
+    } else {
+      this.feedback = { kind: 'info', title: 'Tipp 3', text: 'Der Pfeil zeigt den Zug. Spiel ihn jetzt selbst.' };
+      this.shapes = [{ orig: m.from as Key, dest: m.to as Key, brush: BRUSH.hint }];
+    }
+  }
+
+  showMove() {
+    if (!this.userTurn) return;
+    const target = this.expected[0];
+    const g = new Chess(this.fen);
+    const m = tryMove(g, target.san!);
+    if (!m) return;
+    this.hints += 2;
+    this.userMove(m.from, m.to);
+  }
+
+  /** Nach Änderung von „beide Seiten selbst ziehen“. */
+  resume() {
+    if (this.phase === 'play' && !this.userTurn && !this.opponentThinking) this.continue();
+  }
+
+  private finish() {
+    this.phase = 'done';
+    this.opponentThinking = false;
+    this.ends = this.node.ends;
+    this.stars = this.errors === 0 && this.hints === 0 ? 3 : this.errors + this.hints <= 2 ? 2 : 1;
+  }
+}
