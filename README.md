@@ -4,6 +4,9 @@ Schach-Openings lernen: Zugfolgen selbst spielen, falsche Züge werden abgelehnt
 zu jedem Zug die Idee. Am Ende gibt es eine Zusammenfassung und den Analysemodus mit Stockfish
 (Bewertungsleiste, die 4 besten Züge). Im gemischten Modus kommen alle Variationen durcheinander.
 
+**Anforderungen:** Was die App fachlich und konzeptionell leisten soll, was umgesetzt ist und was offen ist,
+steht in [docs/ANFORDERUNGEN.md](docs/ANFORDERUNGEN.md).
+
 ## Starten
 
 Voraussetzung: [uv](https://docs.astral.sh/uv/) und Node.js (`brew install uv node`).

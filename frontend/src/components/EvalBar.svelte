@@ -18,7 +18,7 @@
 <style>
   .evbar {
     position: relative;
-    border-radius: 6px;
+    border-radius: 0.375rem;
     overflow: hidden;
     background: #2b2b2b;
     box-shadow: 0 0 0 1px var(--line);
@@ -50,8 +50,8 @@
     right: 0;
     bottom: 0;
     text-align: center;
-    font: 600 10px/1 Inter, system-ui, sans-serif;
-    padding: 5px 0;
+    font: 600 0.625rem/1 Inter, system-ui, sans-serif;
+    padding: 0.3125rem 0;
     color: #eee;
   }
   .label.top {

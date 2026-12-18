@@ -39,12 +39,12 @@
 {#if failed}
   <p class="fb bad">{failed}</p>
 {:else if opening}
-  <header class="hero">
-    <div>
+  <header class="page-head">
+    <div class="row">
       <h1>{opening.name}</h1>
-      <p class="sub">{opening.description}</p>
+      <a class="btn pri" href="#/mixed/{opening.id}">Alle Variationen gemischt üben</a>
     </div>
-    <a class="btn pri" href="#/mixed/{opening.id}">Alle Variationen gemischt üben</a>
+    <p class="sub">{opening.description}</p>
   </header>
 
   {#each sections as s}
@@ -77,37 +77,29 @@
 <style>
   .crumbs {
     color: var(--mute);
-    margin-bottom: 14px;
-    font-size: 14px;
+    margin-bottom: 0.875rem;
+    font-size: 0.875rem;
   }
   .crumbs a {
     color: var(--acc);
   }
-  .hero {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    gap: 16px;
-    flex-wrap: wrap;
-    margin-bottom: 8px;
-  }
   section {
-    margin-top: 24px;
+    margin-top: 1.5rem;
   }
   .list {
     list-style: none;
     padding: 0;
-    margin: 8px 0 0;
+    margin: 0.5rem 0 0;
     display: grid;
-    gap: 8px;
+    gap: 0.5rem;
   }
   .list a {
     display: grid;
     grid-template-columns: 1fr auto;
-    gap: 2px 12px;
-    padding: 12px 14px;
+    gap: 2px 0.75rem;
+    padding: 0.75rem 0.875rem;
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: 0.75rem;
     background: var(--panel);
     color: inherit;
     text-decoration: none;
@@ -119,7 +111,7 @@
   .title {
     font-weight: 600;
     display: flex;
-    gap: 8px;
+    gap: 0.5rem;
     align-items: center;
     flex-wrap: wrap;
   }
@@ -133,7 +125,7 @@
   .line,
   .len {
     color: var(--mute);
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .line {
     overflow-wrap: anywhere;

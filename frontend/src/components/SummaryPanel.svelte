@@ -35,8 +35,8 @@
     margin-top: 0;
   }
   h4 {
-    margin: 12px 0 4px;
-    font: 600 14px Inter, sans-serif;
+    margin: 0.75rem 0 0.25rem;
+    font: 600 0.875rem Inter, sans-serif;
   }
   p {
     margin: 0;
@@ -44,8 +44,8 @@
   .plans {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 8px;
+    gap: 0.625rem;
+    margin-top: 0.5rem;
   }
   @media (max-width: 520px) {
     .plans {
@@ -55,9 +55,9 @@
   .plans > div {
     background: var(--bg);
     border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 10px 12px;
-    font-size: 14px;
+    border-radius: 0.625rem;
+    padding: 0.625rem 0.75rem;
+    font-size: 0.875rem;
   }
   .plans h4 {
     margin-top: 0;
@@ -70,6 +70,6 @@
   }
   ul {
     margin: 0;
-    padding-left: 18px;
+    padding-left: 1.125rem;
   }
 </style>

@@ -66,19 +66,19 @@
     display: flex;
     flex-wrap: wrap;
     gap: 2px 3px;
-    margin: 8px 0 12px;
+    margin: 0.5rem 0 0.75rem;
     font-variant-numeric: tabular-nums;
   }
   .moves b {
     color: var(--mute);
     font-weight: 500;
-    padding: 2px 0 2px 4px;
+    padding: 2px 0 2px 0.25rem;
   }
   .mv {
     all: unset;
     cursor: pointer;
-    padding: 2px 6px;
-    border-radius: 6px;
+    padding: 2px 0.375rem;
+    border-radius: 0.375rem;
   }
   .mv:hover {
     background: var(--accbg);
@@ -94,18 +94,18 @@
   .evh {
     display: flex;
     align-items: baseline;
-    gap: 10px;
+    gap: 0.625rem;
     flex-wrap: wrap;
   }
   .evn {
-    font: 700 28px 'Inter Tight', Inter, sans-serif;
+    font: 700 1.75rem 'Inter Tight', Inter, sans-serif;
     font-variant-numeric: tabular-nums;
   }
   .cls {
     font-weight: 600;
-    border-radius: 8px;
-    padding: 2px 8px;
-    font-size: 14px;
+    border-radius: 0.5rem;
+    padding: 2px 0.5rem;
+    font-size: 0.875rem;
   }
   .cls.best {
     background: color-mix(in srgb, var(--good) 18%, var(--bg));
@@ -125,10 +125,10 @@
   }
   .lines {
     list-style: none;
-    margin: 6px 0;
+    margin: 0.375rem 0;
     padding: 0;
     display: grid;
-    gap: 6px;
+    gap: 0.375rem;
   }
   .lines button {
     all: unset;
@@ -136,12 +136,12 @@
     width: 100%;
     display: grid;
     grid-template-columns: auto auto 1fr;
-    gap: 4px 10px;
+    gap: 0.25rem 0.625rem;
     align-items: baseline;
     background: var(--bg);
     border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 8px 10px;
+    border-radius: 0.625rem;
+    padding: 0.5rem 0.625rem;
     cursor: pointer;
   }
   .lines button:hover,
@@ -149,12 +149,12 @@
     border-color: var(--acc);
   }
   .sc {
-    font: 600 14px Inter, sans-serif;
+    font: 600 0.875rem Inter, sans-serif;
     font-variant-numeric: tabular-nums;
-    min-width: 52px;
+    min-width: 3.25rem;
     text-align: center;
-    border-radius: 6px;
-    padding: 1px 6px;
+    border-radius: 0.375rem;
+    padding: 1px 0.375rem;
     background: var(--panel);
   }
   .mv1 {
@@ -163,7 +163,7 @@
   .pv {
     grid-column: 1 / -1;
     color: var(--mute);
-    font-size: 14px;
+    font-size: 0.875rem;
     overflow-wrap: anywhere;
   }
 </style>

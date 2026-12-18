@@ -13,6 +13,15 @@
   --warn: light-dark(#a86200, #f2b24c);
   --plan: light-dark(#15781b, #6cc79b);
   --threat: light-dark(#882020, #ff8a80);
+  /* Größe der Hauptüberschrift */
+  --h1-size: clamp(1.875rem, 4vw, 2.75rem);
+  --h1-line: 1.05;
+}
+
+/* Grundgröße wächst mit der Bildschirmbreite (14–18 px, ca. 16 px bei 1280–1440 px Breite).
+   Alle Größen sind in rem angegeben und skalieren damit mit. */
+html {
+  font-size: clamp(0.875rem, 0.5rem + 0.6vw, 1.125rem);
 }
 
 * {
@@ -22,43 +31,43 @@
 body {
   background: var(--bg);
   color: var(--ink);
-  font: 16px/1.55 Inter, system-ui, -apple-system, sans-serif;
+  font: 1rem/1.55 Inter, system-ui, -apple-system, sans-serif;
   margin: 0;
 }
 .band {
-  padding: clamp(16px, 2.5vw, 32px) max(4vw, 16px);
-  max-width: 1240px;
+  padding: clamp(1rem, 2.5vw, 2rem) max(4vw, 1rem);
+  max-width: 77.5rem;
   margin: 0 auto;
 }
 h1 {
-  font: 700 clamp(30px, 4vw, 44px)/1.05 'Inter Tight', Inter, system-ui, sans-serif;
+  font: 700 var(--h1-size)/var(--h1-line) 'Inter Tight', Inter, system-ui, sans-serif;
   letter-spacing: -0.02em;
-  margin: 0 0 6px;
+  margin: 0 0 0.375rem;
 }
 h2 {
-  font: 700 22px/1.2 'Inter Tight', Inter, system-ui, sans-serif;
-  margin: 0 0 6px;
+  font: 700 1.375rem/1.2 'Inter Tight', Inter, system-ui, sans-serif;
+  margin: 0 0 0.375rem;
   letter-spacing: -0.01em;
 }
 h3 {
-  font: 600 15px Inter, system-ui, sans-serif;
-  margin: 16px 0 6px;
+  font: 600 0.9375rem Inter, system-ui, sans-serif;
+  margin: 1rem 0 0.375rem;
 }
 .sub {
   color: var(--mute);
-  margin: 0 0 14px;
+  margin: 0 0 0.875rem;
   max-width: 70ch;
 }
 button,
 .btn {
-  font: 600 15px Inter, system-ui, sans-serif;
+  font: 600 0.9375rem Inter, system-ui, sans-serif;
   border: 1px solid var(--line);
   background: var(--panel);
   color: var(--ink);
-  border-radius: 10px;
-  padding: 9px 14px;
+  border-radius: 0.625rem;
+  padding: 0.5625rem 0.875rem;
   cursor: pointer;
-  min-height: 44px;
+  min-height: 2.75rem;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -86,30 +95,30 @@ button.pri,
 .panel {
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 16px 18px;
+  border-radius: 0.75rem;
+  padding: 1rem 1.125rem;
 }
 .tag {
   display: inline-block;
-  font: 600 13px Inter, system-ui, sans-serif;
-  padding: 3px 10px;
-  border-radius: 999px;
+  font: 600 0.8125rem Inter, system-ui, sans-serif;
+  padding: 3px 0.625rem;
+  border-radius: 62.4375rem;
   background: var(--accbg);
   color: var(--acc);
-  margin-bottom: 8px;
+  margin-bottom: 0.5rem;
 }
 .ctrl {
   display: flex;
-  gap: 8px;
+  gap: 0.5rem;
   flex-wrap: wrap;
-  margin-top: 10px;
+  margin-top: 0.625rem;
   align-items: center;
 }
 .fb {
-  border-radius: 10px;
-  padding: 10px 12px;
-  margin: 10px 0;
-  font-size: 15px;
+  border-radius: 0.625rem;
+  padding: 0.625rem 0.75rem;
+  margin: 0.625rem 0;
+  font-size: 0.9375rem;
 }
 .fb.good {
   background: color-mix(in srgb, var(--good) 14%, var(--bg));
@@ -124,31 +133,31 @@ button.pri,
   border: 1px solid var(--line);
 }
 .fb p {
-  margin: 0 0 6px;
+  margin: 0 0 0.375rem;
 }
 .fb p:last-child {
   margin: 0;
 }
 .msg {
   color: var(--mute);
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .sw {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 14px;
+  gap: 0.5rem;
+  font-size: 0.875rem;
   color: var(--mute);
   cursor: pointer;
-  min-height: 36px;
+  min-height: 2.25rem;
 }
 .sw input {
-  width: 18px;
-  height: 18px;
+  width: 1.125rem;
+  height: 1.125rem;
   accent-color: var(--acc);
 }
 .bar {
-  height: 4px;
+  height: 0.25rem;
   border-radius: 2px;
   background: var(--line);
   overflow: hidden;
@@ -160,7 +169,33 @@ button.pri,
 }
 .foot {
   color: var(--mute);
-  font-size: 13px;
-  margin-top: 32px;
+  font-size: 0.8125rem;
+  margin-top: 2rem;
   max-width: 90ch;
+}
+/* Kopfzeile der Übersichtsseiten: Überschrift und Button in einer Zeile, Untertitel mit Abstand darunter */
+.page-head {
+  margin-bottom: 1.5rem;
+}
+.page-head .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch; /* Button wird so hoch wie die Überschrift */
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.page-head h1 {
+  margin: 0;
+  line-height: normal; /* Kasten = volle Höhe der Schrift (wie die Markierung beim Auswählen) */
+}
+.page-head .sub {
+  margin: 0.875rem 0 0;
+}
+/* Button in der Kopfzeile: gleiche Schrift; die ganze grüne Fläche (inkl. Innenabstand und Rahmen)
+   streckt sich auf genau die Höhe des Überschrift-Kastens */
+.page-head .row .btn {
+  box-sizing: border-box;
+  min-height: 0;
+  padding-block: 0;
+  line-height: 1.2;
 }

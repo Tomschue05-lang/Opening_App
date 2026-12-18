@@ -296,8 +296,8 @@
 <style>
   .crumbs {
     color: var(--mute);
-    margin-bottom: 14px;
-    font-size: 14px;
+    margin-bottom: 0.875rem;
+    font-size: 0.875rem;
   }
   .crumbs a {
     color: var(--acc);
@@ -305,7 +305,7 @@
   .wrap {
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    gap: clamp(16px, 3vw, 32px);
+    gap: clamp(1rem, 3vw, 2rem);
     align-items: start;
   }
   @media (max-width: 820px) {
@@ -315,22 +315,22 @@
   }
   .brow {
     display: grid;
-    grid-template-columns: 28px minmax(0, 1fr);
-    gap: 8px;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    gap: 0.5rem;
   }
   .intro {
-    margin: 0 0 6px;
+    margin: 0 0 0.375rem;
   }
   .moves {
     display: flex;
     flex-wrap: wrap;
     gap: 2px 3px;
-    margin: 8px 0 10px;
+    margin: 0.5rem 0 0.625rem;
     font-variant-numeric: tabular-nums;
   }
   .moves span {
-    padding: 1px 6px;
-    border-radius: 6px;
+    padding: 1px 0.375rem;
+    border-radius: 0.375rem;
   }
   .moves span.on {
     background: var(--acc);
@@ -343,15 +343,15 @@
   .moves b {
     color: var(--mute);
     font-weight: 500;
-    padding: 1px 0 1px 4px;
+    padding: 1px 0 1px 0.25rem;
   }
   .stars {
     color: var(--warn);
     letter-spacing: -1px;
-    margin-left: 4px;
+    margin-left: 0.25rem;
   }
   details {
-    margin-top: 16px;
+    margin-top: 1rem;
   }
   summary {
     cursor: pointer;

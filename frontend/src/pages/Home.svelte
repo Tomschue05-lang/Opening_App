@@ -17,8 +17,8 @@
   const solved = (o: OpeningOverview) => Object.keys(progress.stars).filter((k) => k.startsWith(o.id + '/')).length;
 </script>
 
-<header>
-  <div class="hero">
+<header class="page-head">
+  <div class="row">
     <h1>Opening-Trainer</h1>
     <a class="btn pri" href="#/mixed">Alle Openings gemischt üben</a>
   </div>
@@ -47,28 +47,18 @@
 </div>
 
 <style>
-  .hero {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-  header {
-    margin-bottom: 24px;
-  }
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr));
+    gap: 1rem;
   }
   .card {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 18px;
+    gap: 0.375rem;
+    padding: 1.125rem;
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: 0.875rem;
     background: var(--panel);
     color: inherit;
     text-decoration: none;
@@ -87,8 +77,8 @@
   .meta {
     display: flex;
     justify-content: space-between;
-    font-size: 14px;
+    font-size: 0.875rem;
     color: var(--mute);
-    margin-top: 8px;
+    margin-top: 0.5rem;
   }
 </style>
