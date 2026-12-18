@@ -17,8 +17,4 @@
   {:else if r.page === 'mixed'}
     {#key r.opening ?? ''}<TrainPage openingId={r.opening} mixed />{/key}
   {/if}
-  <p class="foot">
-    Notation deutsch: K König, D Dame, T Turm, L Läufer, S Springer. Bewertung in Bauerneinheiten aus Sicht von Weiß. Analyse mit
-    Stockfish 19 (GPLv3), lokal in deinem Browser. Brett: chessground (GPLv3).
-  </p>
 </main>

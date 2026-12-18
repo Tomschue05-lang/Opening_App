@@ -4,7 +4,7 @@ import { Chess } from 'chess.js';
 import { Trainer } from './trainer.svelte';
 import { variationTree, type MixedData, type Opening } from './api';
 
-const BASE = process.env.API ?? 'http://127.0.0.1:8000';
+const BASE: string = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.API ?? 'http://127.0.0.1:8000';
 const get = async <T>(p: string): Promise<T> => (await fetch(BASE + p)).json();
 
 /** Spielt den erwarteten Zug (über SAN → from/to). */

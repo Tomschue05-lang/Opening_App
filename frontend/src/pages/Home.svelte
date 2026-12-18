@@ -17,12 +17,12 @@
   const solved = (o: OpeningOverview) => Object.keys(progress.stars).filter((k) => k.startsWith(o.id + '/')).length;
 </script>
 
-<header class="hero">
-  <div>
+<header>
+  <div class="hero">
     <h1>Opening-Trainer</h1>
-    <p class="sub">Spiel die Zugfolgen deines Repertoires selbst, Zug für Zug. Danach analysierst du die Stellung mit Stockfish.</p>
+    <a class="btn pri" href="#/mixed">Alle Openings gemischt üben</a>
   </div>
-  <a class="btn pri" href="#/mixed">Alle Openings gemischt üben</a>
+  <p class="sub">Spiel die Zugfolgen deines Repertoires selbst, Zug für Zug. Danach analysierst du die Stellung mit Stockfish.</p>
 </header>
 
 {#if failed}
@@ -35,9 +35,8 @@
 <div class="grid">
   {#each openings as o}
     <a class="card" href="#/o/{o.id}">
-      <span class="tag">{o.side === 'w' ? 'mit Weiß' : 'mit Schwarz'}{o.draft ? ' · Entwurf' : ''}</span>
+      <span class="tag">{o.side === 'w' ? 'Weiß' : 'Schwarz'}</span>
       <h2>{o.name}</h2>
-      <p>{o.description}</p>
       <div class="meta">
         <span>{o.variation_count} Variationen</span>
         <span>{solved(o)} gelöst</span>
@@ -51,9 +50,11 @@
   .hero {
     display: flex;
     justify-content: space-between;
-    align-items: end;
+    align-items: center;
     gap: 16px;
     flex-wrap: wrap;
+  }
+  header {
     margin-bottom: 24px;
   }
   .grid {
@@ -79,12 +80,6 @@
   }
   .card h2 {
     margin: 0;
-  }
-  .card p {
-    margin: 0;
-    color: var(--mute);
-    font-size: 15px;
-    flex: 1;
   }
   .card .tag {
     align-self: start;
