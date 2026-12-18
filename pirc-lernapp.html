@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pirc-Lernapp</title>
+<meta name="claude:search" content="Interaktive Schach-Lernapp für die Pirc-Verteidigung mit Schwarz, in Level gegliedert. Man spielt jede Zugfolge Zug für Zug selbst auf einem grünen Brett, bekommt Tipps, kann alle Aufgaben gemischt üben und bekommt danach eine Analyse mit Stockfish: Bewertungsleiste, die vier besten Züge und die Pläne beider Seiten. Ähnlich einem Eröffnungstrainer oder Analysebrett.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1513);--ink:light-dark(#121a16,#e8efe9);--mute:light-dark(#5a665f,#9aa8a0);--line:light-dark(#dde3df,#26302b);--panel:light-dark(#f3f6f4,#161f1b);--acc:light-dark(#1d5c43,#6cc79b);--accbg:light-dark(#e3f1ea,#16382a);--lt:#eeeed2;--dk:#769656;--plan:#2f6fd6;--threat:#e0533d;--eng:#1f9d5c;--good:#1f9d5c;--bad:#d9483b;--warn:#c98a12}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(16px,2.5vw,32px);padding-inline:max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{font:700 clamp(30px,4vw,44px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+h2{font:700 22px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 6px;letter-spacing:-.01em}
+h3{font:600 15px Inter,sans-serif;margin:16px 0 6px}
+.sub{color:var(--mute);margin:0 0 14px;max-width:70ch}
+.top{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+button{font:600 15px Inter,sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer;min-height:44px}
+button:hover{border-color:var(--acc)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--plan);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+button.pri,.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.levels{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x proximity}
+.lv{flex:none;scroll-snap-align:start;text-align:left;min-width:150px;border-radius:12px;padding:10px 12px;font-weight:500;background:var(--bg)}
+.lv b{display:block;font:700 15px "Inter Tight",Inter,sans-serif}
+.lv small{color:var(--mute);font-size:13px}
+.lv[aria-pressed=true]{background:var(--accbg);border-color:var(--acc)}
+.lv.lock{opacity:.5}
+.bar{height:4px;border-radius:2px;background:var(--line);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 16px}
+.chips button{font:500 14px Inter,sans-serif;border-radius:999px;padding:6px 12px;min-height:38px;background:var(--bg)}
+.chips button[aria-pressed=true]{background:var(--accbg);border-color:var(--acc);color:var(--acc);font-weight:600}
+.st{color:var(--warn);letter-spacing:-1px}
+.wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.brow{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px}
+.evbar{position:relative;border-radius:6px;overflow:hidden;background:#2b2b2b;box-shadow:0 0 0 1px var(--line)}
+.evbar .w{position:absolute;left:0;right:0;bottom:0;background:#f4f4f0;transition:height .35s ease}
+.evbar span{position:absolute;left:0;right:0;text-align:center;font:600 9.5px/1 Inter,sans-serif;padding:4px 0;letter-spacing:-.02em}
+.evbar .tv{top:0;color:#eee}.evbar .bv{bottom:0;color:#222}
+.evbar .mid{position:absolute;left:0;right:0;top:50%;height:1px;background:#c33;opacity:.6}
+.boardbox{position:relative;width:100%;aspect-ratio:1;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px var(--line);user-select:none;-webkit-user-select:none;touch-action:none}
+.boardbox svg{position:absolute;inset:0;width:100%;height:100%}
+.pc{font-family:"DejaVu Sans","Segoe UI Symbol","Noto Sans Symbols2","Apple Symbols",serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pc.w{fill:#fff;stroke:#1a1a1a;stroke-width:.45px;paint-order:stroke}
+.pc.b{fill:#161616;stroke:#161616;stroke-width:.2px}
+.coord{font:600 3.3px Inter,sans-serif;pointer-events:none;text-anchor:middle;dominant-baseline:central}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--mute);font-size:13px;margin-top:8px}
+.legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.tag{display:inline-block;font:600 13px Inter,sans-serif;padding:3px 10px;border-radius:999px;background:var(--accbg);color:var(--acc);margin-bottom:8px}
+.moves{display:flex;flex-wrap:wrap;gap:2px 3px;margin:8px 0 10px;font-variant-numeric:tabular-nums;font-size:15px}
+.moves span{padding:1px 6px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.moves span.on{background:var(--acc);color:var(--bg)}
+.moves span.pre{color:var(--mute)}
+.moves span.side{font-style:italic;color:var(--plan)}
+.moves span.q{color:var(--mute)}
+.moves b{color:var(--mute);font-weight:500;padding:1px 0 1px 4px}
+.fb{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15px}
+.fb.good{background:color-mix(in srgb,var(--good) 14%,var(--bg));border:1px solid var(--good)}
+.fb.bad{background:color-mix(in srgb,var(--bad) 12%,var(--bg));border:1px solid var(--bad)}
+.fb.info{background:var(--bg);border:1px solid var(--line)}
+.fb p{margin:0 0 6px}.fb p:last-child{margin:0}
+.prog{color:var(--mute);font-size:14px}
+.sw{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);cursor:pointer;min-height:36px}
+.sw input{width:18px;height:18px;accent-color:var(--acc)}
+.evh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.evn{font:700 28px "Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums}
+.dep{color:var(--mute);font-size:13px}
+.cls{font-weight:600;border-radius:8px;padding:2px 8px;font-size:14px}
+.cls.best{background:color-mix(in srgb,var(--good) 18%,var(--bg));color:var(--good)}
+.cls.ok{background:var(--accbg);color:var(--acc)}
+.cls.inacc{background:color-mix(in srgb,var(--warn) 18%,var(--bg));color:var(--warn)}
+.cls.bad{background:color-mix(in srgb,var(--bad) 15%,var(--bg));color:var(--bad)}
+.lines{list-style:none;margin:6px 0;padding:0;display:grid;gap:6px}
+.lines li{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer}
+.lines li:hover{border-color:var(--acc)}
+.lines .hd{display:flex;gap:10px;align-items:baseline}
+.lines .sc{font:600 14px Inter,sans-serif;font-variant-numeric:tabular-nums;min-width:52px;text-align:center;border-radius:6px;padding:1px 6px;background:var(--panel)}
+.lines .mv{font-weight:600}
+.lines .pv{color:var(--mute);font-size:14px;margin-top:2px;overflow-wrap:anywhere}
+.lines .idea{font-size:14px;margin-top:2px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.plans{grid-template-columns:1fr}}
+.plans div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+.plans h4{margin:0 0 4px;font:600 14px Inter,sans-serif}
+.plans .me h4{color:var(--plan)}.plans .op h4{color:var(--threat)}
+.plans ul{margin:0;padding-left:18px}
+.fen{display:flex;gap:6px;margin-top:10px}
+.fen input{flex:1;font:14px ui-monospace,Menlo,monospace;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.foot{color:var(--mute);font-size:13px;margin-top:20px;max-width:90ch}
+.msg{color:var(--mute);font-size:14px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.evbar .w{transition:none}}
+</style>
+</head>
+<body>
+<div class="band">
+  <div class="top">
+    <div>
+      <h1>Pirc-Lernapp</h1>
+      <p class="sub">Du spielst jede Zugfolge selbst, Zug für Zug. Ist sie geschafft, analysierst du die Stellung mit Stockfish weiter: Bewertung, die vier besten Züge und die Pläne beider Seiten.</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button id="tabL" role="tab" aria-selected="true">Level</button>
+      <button id="tabM" role="tab" aria-selected="false">Gemischt üben</button>
+      <button id="tabF" role="tab" aria-selected="false">Freie Analyse</button>
+    </div>
+  </div>
+  <div id="lvlBox">
+    <div class="levels" id="levels" aria-label="Level"></div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="wrap">
+    <div>
+      <div class="brow">
+        <div class="evbar" id="evbar" title="Bewertung"><div class="w" id="evw" style="height:50%"></div><div class="mid"></div><span class="tv" id="evt"></span><span class="bv" id="evb"></span></div>
+        <div class="boardbox"><svg id="board" viewBox="-5 0 85 85" role="img" aria-label="Schachbrett"></svg></div>
+      </div>
+      <div class="ctrl">
+        <button id="bStart" aria-label="Zum Anfang">⏮</button>
+        <button id="bPrev" aria-label="Zug zurück">◀</button>
+        <button id="bNext" aria-label="Zug vor" class="pri">▶</button>
+        <button id="bEnd" aria-label="Zum Ende">⏭</button>
+        <button id="bFlip">Brett drehen</button>
+      </div>
+      <div class="legend"><span><i style="background:var(--plan)"></i>dein Plan</span><span><i style="background:var(--threat)"></i>Idee des Gegners</span><span><i style="background:var(--eng)"></i>Stockfish</span><span><i style="background:#f2c94c"></i>wichtiges Feld</span></div>
+    </div>
+    <div class="panel" id="side"></div>
+  </div>
+  <p class="foot">Notation deutsch: K König, D Dame, T Turm, L Läufer, S Springer. Bewertung in Bauerneinheiten aus Sicht von Weiß: +0,5 heißt leichter Vorteil Weiß, in der Pirc normal. Die Zugfolgen sind mit python-chess auf Legalität und mit Stockfish 16 (Tiefe 14 bis 20) auf Qualität geprüft. Die Analyse läuft mit Stockfish 17.1 (GPLv3, <a href="https://github.com/nmrugg/stockfish.js">stockfish.js</a>) direkt in deinem Browser. Beim ersten Öffnen lädt die Engine etwa 10 MB, danach rechnet sie auf deinem Gerät. Pläne in Textform stammen vom Trainer, die Ideen unter den Engine-Zügen werden aus den Zügen automatisch beschrieben.</p>
+</div>
+
+<script id="data" type="application/json">{"levels":[{"n":1,"name":"Grundlagen","sub":"Die ersten Züge und die Wahl des Hebels"},{"n":2,"name":"Österreichischer Angriff","sub":"4.f4: das große Zentrum und wie du es angreifst"},{"n":3,"name":"Klassisches System","sub":"4.Sf3 und 5.Le2: ruhige Entwicklung, Kampf um d4"},{"n":4,"name":"150-Angriff","sub":"Le3, Dd2, Lh6 und lange Rochade"},{"n":5,"name":"Byrne, Fianchetto, Lc4 und Co.","sub":"Seltenere weiße Aufbauten ab dem 4. Zug"},{"n":6,"name":"Frühe Abweichungen","sub":"Wenn Weiß schon im 2. oder 3. Zug etwas anderes spielt"},{"n":7,"name":"Strukturen und Pläne","sub":"Längere Partien bis ins Mittelspiel"},{"n":8,"name":"Taktik und Fallen","sub":"Motive, die in deinen Partien wirklich vorkommen"},{"n":9,"name":"Musterpartie","sub":"Kasparow – Topalow, Wijk aan Zee 1999"}],"tasks":[{"id":"g1","title":"Die Pirc-Grundstellung","intro":"Spiele die Pirc-Grundzüge bis zur Rochade. Jeder schwarze Zug kommt von dir.","notes":{"2":{"t":"1...d6: Kontrolliert e5 und c5, die Felder für deine späteren Hebel, und öffnet den Lc8.","a":[["d6","e5","p"],["d6","c5","p"]],"m":["e5","c5"]},"3":{"t":"2.d4: Weiß baut das Idealzentrum. Du erlaubst das bewusst: Ein großes Zentrum ist auch ein großes Ziel.","m":["e4","d4"]},"4":{"t":"2...Sf6: Greift e4 sofort an. Weiß muss decken, bevor er frei weiterbauen kann.","a":[["f6","e4","p"]],"m":["e4"]},"5":{"t":"3.Sc3: Der Springer steht jetzt vor dem c-Bauern. c2-c4 ist versperrt, damit hat Weiß keine Maróczy-Klammer.","m":["c2"]},"6":{"t":"3...g6: Die Pirc-Grundstellung. Das Feld g7 ist für den Läufer vorbereitet.","a":[["f8","g7","p"]]},"8":{"t":"4...Lg7: Der Läufer zielt über d4 bis nach b2. Erst Druck aufbauen, dann zuschlagen.","a":[["g7","d4","p"]],"m":["d4"]},"10":{"t":"5...0-0: Gegen ruhige Systeme rochierst du früh. Der König ist sicher, der Turm steht auf f8 bereit."}},"hints":{"2":"Ein bescheidener Bauernzug, der e5 und c5 kontrolliert.","4":"Greif den Bauern e4 mit einer Figur an.","6":"Mach Platz für den Läufer auf g7.","8":"Der Läufer geht auf die lange Diagonale.","10":"Bring den König in Sicherheit."},"plans":{"me":["Mit ...Lg4 den Sf3 angreifen, der d4 deckt.","Dann ...Sc6 und der Hebel ...e5.","Alternative: ...c6 und ...a5 gegen einen frühen a4-Vorstoß."],"opp":["Weiß spielt ruhig: Le3, h3, Dd2 oder Te1.","Langfristig will Weiß mit d4-d5 Raum gewinnen."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","Nf3","Bg7","Be2","O-O","O-O"],"lvl":1,"side":"b","start":0,"ok":{"2":["e5","e6","c5","c6"],"4":["e5","c6","g6"],"6":["e5","e6","Nbd7"],"8":["c6","Nc6","a6"],"10":["a6","c5","c6"]},"ev":[35,58,65,48,62,69,69,63,64,56,39],"final":42},{"id":"g2","title":"Weiß stürmt mit 3.e5","intro":"Weiß greift sofort mit 3.e5 an, noch bevor Sc3 kommt. Spiele die richtige Antwort und nutze den Damentausch.","notes":{"5":{"t":"3.e5: Weiß vertreibt den Springer schon im 3. Zug. Das sieht gefährlich aus, ist aber ungenau.","a":[["e5","f6","t"]]},"6":{"t":"3...dxe5! Erst tauschen. Nach 4.dxe5 kommen die Damen vom Brett, und der weiße König verliert das Rochaderecht.","a":[["d6","e5","p"]]},"8":{"t":"4...Dxd1+: Mit Schach, der König muss schlagen.","a":[["d8","d1","p"]]},"10":{"t":"5...Sg4: Der Springer greift e5 und f2 zugleich an.","a":[["g4","e5","p"],["g4","f2","p"]],"m":["e5","f2"]},"12":{"t":"6...Sxe5: Ein Bauer mehr, und Weiß kann nie mehr rochieren. Engine etwa −1,4.","m":["e5"]},"16":{"t":"8...Sg6: Der Springer weicht aus und deckt e5 und f4 gegen weiße Vorstöße.","a":[["g6","f4","p"]]}},"hints":{"6":"Schlag zuerst im Zentrum. Was passiert danach mit den Damen?","10":"Ein Springerzug greift zwei Ziele an: e5 und f2.","12":"f2 ist gedeckt, das andere Ziel nicht."},"alt":{"6":{"Nd5":"Spielbar (etwa +0,6), aber du verschenkst den Vorteil.","Nfd7":"Zu passiv."}},"plans":{"me":["Mit Bauer mehr in Ruhe entwickeln: ...Sc6, ...0-0-0 mit Tempo auf der d-Linie.","Der weiße König steht auf e1 ohne Rochade: Türme auf die d- und e-Linie."],"opp":["Weiß sucht Ausgleich durch schnelle Entwicklung (Sf3, Ld3, Le3).","Mit f4-f5 will Weiß den Sg6 vertreiben."]},"moves":["e4","d6","d4","Nf6","e5","dxe5","dxe5","Qxd1+","Kxd1","Ng4","Ke1","Nxe5","Nc3","Bd7","f4","Ng6"],"lvl":1,"side":"b","start":0,"ok":{"2":["e5","c6","c5"],"4":["e5","g6","c6"],"14":["Nbc6","f6","e6"],"16":["Ng4","Nec6"]},"ev":[40,51,62,58,-135,-139,-128,-139,-139,-141,-139,-139,-139,-130,-135,-133],"final":-133},{"id":"g3","title":"Gegen f4 kommt ...c5","intro":"Österreich-Aufbau mit 6.Le2. Spiele die Pirc-Züge und dann den richtigen Hebel.","notes":{"7":{"t":"4.f4: Der f-Bauer stützt e5. Ein schwarzer Bauer auf e5 würde sofort geschlagen, darum ist ...e5 hier falsch.","a":[["f4","e5","t"]],"m":["e5"]},"10":{"t":"5...0-0: König in Sicherheit. Gegen f4 kann Weiß nicht mit Lh6 und langer Rochade angreifen."},"12":{"t":"6...c5: Der Hebel gegen d4. Kein Bauer kann d4 mehr stützen, der Lg7 drückt mit.","a":[["c5","d4","p"],["g7","d4","p"]],"m":["d4"]}},"hints":{"12":"Gegen f4 kommt c5, nicht e5."},"alt":{"12":{"e5":"Gegen f4 ist ...e5 zu früh: dxe5 dxe5 Dxd8 und fxe5 kostet einen Bauern.","Na6":"Möglich, bereitet ...c5 aber nur vor."}},"plans":{"me":["Nach 7.dxc5 Da5: Die Dame fesselt den Sc3, dann hängt e4.","Nach 7.d5: ...e6 greift die Spitze an."],"opp":["Weiß kann mit 7.d5 Raum nehmen oder mit 7.dxc5 einen Bauern nehmen.","Langfristig: e4-e5 oder f4-f5."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","f4","Bg7","Nf3","O-O","Be2","c5"],"lvl":1,"side":"b","start":0,"ok":{"2":["e5","c6","c5"],"4":["e5","g6","Nd7"],"6":["e5","Nbd7","e6"],"10":["c5"]},"ev":[23,68,67,65,58,70,68,70,67,72,46,46],"final":53},{"id":"g4","title":"Gegen Le3 und Dd2: ...c6 und ...b5","intro":"Weiß plant Dd2, Lh6 und lange Rochade. Wähle den flexiblen Aufbau.","notes":{"7":{"t":"4.Le3: Plan von Weiß: Dd2, Lh6 zum Tausch deines Fianchetto-Läufers, lange Rochade und h4-h5.","a":[["e3","h6","t"],["h2","h4","t"]]},"8":{"t":"4...c6: Der Läufer bleibt vorerst auf f8 und der König in der Mitte. Kommt Lh6, gibt es nichts zu tauschen.","a":[["b7","b5","p"]]},"10":{"t":"5...b5: Droht ...b4, das den Sc3 vertreibt, den einzigen Verteidiger von e4.","a":[["b5","b4","p"],["b4","c3","p"]],"m":["e4"]}},"hints":{"8":"Halte den König in der Mitte und bereite einen Vorstoß am Damenflügel vor.","10":"Raum am Damenflügel, mit der Drohung ...b4."},"plans":{"me":["...b4 vertreibt den Sc3, dann fällt e4.","...Sbd7, ...Lb7 und ...a6 je nach weißem Aufbau, König erst spät in Sicherheit."],"opp":["Weiß spielt f3 und lange Rochade, dann g4, h4 und h5.","Mit Lh6 will Weiß den Läufer tauschen, sobald er auf g7 steht."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","Be3","c6","Qd2","b5"],"lvl":1,"side":"b","start":0,"ok":{"2":["e5","c5","e6","c6"],"4":["e5","Nd7","c6"],"6":["e5","Nbd7","e6"],"8":["Bg7","a6","Nbd7"],"10":["Bg7","Nbd7","Qc7"]},"ev":[36,58,59,56,57,67,70,67,69,81],"final":69},{"id":"o1","title":"6.Ld3 Sa6 und die Benoni-Struktur","intro":"Hauptlinie gegen 4.f4 mit 6.Ld3. Bereite ...c5 mit dem Springer vor und spiele dann am Damenflügel.","notes":{"7":{"t":"4.f4: Die größte Bauernkette. Weiß droht e4-e5, um den Sf6 zu vertreiben.","a":[["e4","e5","t"]],"m":["e4","d4","f4"]},"11":{"t":"6.Ld3: Der Läufer deckt e4 und zielt auf h7.","a":[["d3","h7","t"]]},"12":{"t":"6...Sa6: Stützt ...c5 und kann über c7 oder b4 weiterziehen.","a":[["a6","c5","p"],["a6","b4","p"]]},"14":{"t":"7...c5: Der Hebel. Weiß muss schlagen oder vorbeiziehen.","a":[["c5","d4","p"],["g7","d4","p"]],"m":["d4"]},"15":{"t":"8.d5: Benoni-Struktur. Das Zentrum ist halb geschlossen.","m":["d5"]},"16":{"t":"8...Tb8: Der Turm geht vor dem ...b5-Vorstoß auf die b-Linie.","a":[["b7","b5","p"]]},"18":{"t":"9...Sc7: Der Springer stützt ...b5 und blickt auf d5.","a":[["c7","b5","p"],["c7","d5","p"]]},"20":{"t":"10...a6: Wieder ...b5 vorbereitet. Weiß hat mit a4 gebremst, also braucht der Vorstoß Unterstützung. Engine etwa +0,9, praktisch gut spielbar.","a":[["b7","b5","p"]]}},"hints":{"12":"Ein Springer stützt ...c5, ohne den c-Bauern zu blockieren.","14":"Der Springer auf a6 hat das Feld schon vorbereitet.","16":"Ein Turm bereitet ...b5 vor.","18":"Der Springer auf a6 sucht ein besseres Feld, das b5 stützt.","20":"Gegen a4 brauchst du einen zweiten Bauern für ...b5."},"alt":{"12":{"c5":"Spielbar, aber nach 7.dxc5 dxc5 8.e5 wird es unangenehm."}},"plans":{"me":["...b5 durchsetzen und die b-Linie öffnen.","Der Lg7 auf der langen Diagonale und ...e6 gegen d5."],"opp":["Weiß bereitet e4-e5 oder f4-f5 vor.","Mit a4-a5 will Weiß den Damenflügel blockieren."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","f4","Bg7","Nf3","O-O","Bd3","Na6","O-O","c5","d5","Rb8","Kh1","Nc7","a4","a6"],"lvl":2,"side":"b","start":0,"ok":{"2":["e5","c5","e6","c6"],"4":["e5","g6","Nd7"],"6":["e5","Nbd7","e6","Nc6"],"10":["c5"],"12":["Nc6","c5","a6"],"14":["Bg4","Nb4","Rb8"],"16":["Bg4","c4","b6"],"18":["Bd7","Nb4","Bg4"],"20":["Na6","Bg4"]},"ev":[22,60,65,55,56,80,66,57,55,64,66,69,83,72,71,84,88,85,83,95],"final":88},{"id":"o2","title":"6.Le2 c5 7.dxc5 Da5","intro":"Weiß nimmt den c-Bauern. Hol ihn mit dem Fesselungstrick zurück.","notes":{"12":{"t":"6...c5: Gegen Le2 geht der Hebel ohne Vorbereitung.","a":[["c5","d4","p"]],"m":["d4"]},"13":{"t":"7.dxc5: Weiß nimmt. Du bekommst den Bauern zurück."},"14":{"t":"7...Da5: Die Dame fesselt den Sc3 an den König. Damit ist e4 nicht mehr richtig gedeckt.","a":[["a5","e1","p"],["f6","e4","p"]],"m":["c3","e4"]},"16":{"t":"8...Dxc5+: Bauer zurück, mit Schach.","a":[["c5","g1","p"]]},"18":{"t":"9...Sc6: Entwicklung, Blick auf d4 und b4.","a":[["c6","b4","p"],["c6","d4","p"]]},"20":{"t":"10...Lg4: Greift den Sf3 an, den Verteidiger von e5 und d4.","a":[["g4","f3","p"]]},"22":{"t":"11...Sb4: Der Springer greift den Ld3 an, den Verteidiger von e4. Nach 12.Le3 muss deine Dame ziehen, etwa nach a5 oder h5. Engine etwa +0,3.","a":[["b4","d3","p"],["e3","c5","t"]],"m":["d3"]}},"hints":{"14":"Welche Fesselung macht e4 schwach?","16":"Hol den Bauern mit Schach zurück.","18":"Entwickle die letzte Leichtfigur am Damenflügel.","20":"Greif den Springer an, der e5 deckt.","22":"Ein Springer greift den Läufer an, der e4 schützt."},"plans":{"me":["Druck auf e4 mit Springer, Läufer und Turm auf der c- oder e-Linie.","Die lange Diagonale für den Lg7 offen halten."],"opp":["Weiß spielt Le3 mit Tempo auf die Dame.","Danach Dh4 oder f4-f5 für einen Königsangriff."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","f4","Bg7","Nf3","O-O","Be2","c5","dxc5","Qa5","O-O","Qxc5+","Kh1","Nc6","Qe1","Bg4","Bd3","Nb4","Be3"],"lvl":2,"side":"b","start":0,"ok":{"2":["e5","c5","e6","c6"],"4":["Nd7","e5","g6"],"6":["e5","Nbd7","e6"],"8":["d5"],"10":["c5"],"18":["b6","Bg4","a6"],"20":["Re8"],"22":["Bxf3","Rac8","Qa5"]},"ev":[34,58,57,50,48,71,63,65,76,64,35,22,37,42,40,42,41,38,34,35,42,34,31],"final":33},{"id":"o3","title":"6.Le2 c5 7.d5 e6","intro":"Weiß zieht mit 7.d5 vorbei. Greif die Spitze der Kette an.","notes":{"13":{"t":"7.d5: Weiß weicht dem Tausch aus und gewinnt Raum.","m":["d5"]},"14":{"t":"7...e6: Der zweite Hebel greift d5 an. Engine-Favorit.","a":[["e6","d5","p"]],"m":["d5"]},"16":{"t":"8...exd5: Öffnet die e-Linie.","a":[["e8","e2","p"]]},"18":{"t":"9...Te8: Der Turm drückt auf den Le2. Schwarz steht schon etwas besser.","a":[["e8","e2","p"]],"m":["e2"]},"20":{"t":"10...Sa6: Der Springer geht über c7 nach b5 oder stützt ...b5.","a":[["a6","c7","p"]]},"22":{"t":"11...Ld7: Bereitet ...b5 vor. Engine etwa −0,7, Vorteil Schwarz.","a":[["b7","b5","p"]]}},"hints":{"14":"Ein Bauer, der d5 angreift.","16":"Öffne die e-Linie.","18":"Ein Turm auf die offene Linie.","20":"Der letzte Springer geht an den Rand, um über c7 weiterzuziehen.","22":"Ein Läuferzug, der ...b5 vorbereitet."},"alt":{"14":{"a6":"Spielbar, aber der Zentrumshebel ist besser.","b5":"Ein Bauernopfer im Benko-Stil, riskanter."}},"plans":{"me":["...b5 mit Raum am Damenflügel.","Die e-Linie und die Diagonale a1-h8: Der Bauer d5 ist ein Ziel."],"opp":["Weiß sucht Te1 und Lf1, um die e-Linie zu neutralisieren.","f4-f5 bleibt eine Angriffsidee."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","f4","Bg7","Nf3","O-O","Be2","c5","d5","e6","O-O","exd5","exd5","Re8","Bc4","Na6","h3","Bd7"],"lvl":2,"side":"b","start":0,"ok":{"2":["e5","e6","c6","c5"],"4":["e5","Nd7","c6"],"6":["e5","Nbd7","e6"],"10":["c5"],"12":["Na6"],"14":["a6"],"18":["Na6"],"20":["Bd7","a6","Re7"],"22":["Nc7","Bf5","Rb8"]},"ev":[34,58,59,57,61,71,68,69,67,66,49,51,16,2,-38,-21,-78,-80,-95,-96,-81,-77],"final":-72},{"id":"o4","title":"6.e5 dxe5 7.fxe5","intro":"Weiß vertreibt den Springer mit 6.e5. Spiele die genaueste Antwort und nutze das Feld d5.","notes":{"11":{"t":"6.e5: Der direkteste Versuch. Weiß will Raum.","a":[["e5","f6","t"]],"m":["e5"]},"12":{"t":"6...dxe5: Die genaueste Antwort. Erst tauschen, dann entscheidet der Springer.","a":[["d6","e5","p"]]},"14":{"t":"7...Sd5: Nach fxe5 ist d5 ein Traumfeld: Kein weißer Bauer kann den Springer vertreiben.","a":[["f6","d5","p"]],"m":["d5"]},"16":{"t":"8...Dxd5: Die Dame steht zentral und greift d4 an.","a":[["d5","d4","p"]],"m":["d4"]},"18":{"t":"9...c5: Der nächste Angriff auf d4.","a":[["c5","d4","p"]]},"20":{"t":"10...De4: Die Dame greift den ungedeckten Le3 an und blockiert zugleich das Feld vor dem Bauern. Schwarz holt den Bauern bald zurück, Engine etwa −0,1.","a":[["e4","e3","p"]],"m":["e3"]}},"hints":{"12":"Schlag zuerst im Zentrum.","14":"Ein Springerfeld, von dem dich kein Bauer mehr vertreiben kann.","16":"Schlag zurück, mit Blick auf d4.","18":"Ein Bauernzug, der d4 noch einmal angreift.","20":"Finde einen Damenzug, der zwei Ziele angreift."},"alt":{"12":{"Nfd7":"Spielbar (siehe nächste Aufgaben), aber 6...dxe5 ist genauer.","Ne8":"Zu passiv."}},"plans":{"me":["Bauer c5 zurückholen, dann ...Sc6 und ...Lg4 gegen den Bauern e5.","Der Lg7 drückt auf e5, das schwach geworden ist."],"opp":["Weiß muss den Le3 decken (Dd2 oder Kf2).","Weiß hofft auf den Bauern c5 und Ld3 gegen deinen König."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","f4","Bg7","Nf3","O-O","e5","dxe5","fxe5","Nd5","Nxd5","Qxd5","Be3","c5","dxc5","Qe4"],"lvl":2,"side":"b","start":0,"ok":{"2":["e6","c5","e5","c6"],"4":["e5","Nd7","c6"],"6":["Nbd7","e5","e6"],"10":["c5","a6"],"20":["Qe6"]},"ev":[39,57,52,55,63,70,57,55,59,61,39,36,36,41,-10,-12,-11,-20,-11,-9],"final":-11},{"id":"o5","title":"6.e5 dxe5 7.dxe5: das Damenendspiel","intro":"Nach 7.dxe5 gehen die Damen vom Brett. Spiele das Endspiel aktiv.","notes":{"14":{"t":"7...Dxd1+: Damentausch mit Schach. Weiß kann nicht mehr rochieren.","a":[["d8","d1","p"]]},"16":{"t":"8...Sh5: Der Springer greift f4 an und blickt auf g3.","a":[["h5","f4","p"]],"m":["f4"]},"18":{"t":"9...Lg4: Fesselung des Sf3, der e5 deckt. Engine etwa +0,2, völlig ausgeglichen.","a":[["g4","f3","p"],["g7","e5","p"]],"m":["e5"]}},"hints":{"14":"Tausch die Damen mit Schach.","16":"Ein Springerzug, der den Bauern f4 angreift.","18":"Greif den Verteidiger von e5 an."},"alt":{"16":{"Rd8":"Ebenfalls gut, Turm mit Tempo auf die d-Linie."}},"plans":{"me":["Druck auf e5 mit ...Sc6, ...Lxf3 und ...Td8.","Der weiße König in der Mitte ist ein Ziel für die Türme."],"opp":["Weiß will Ke1-f2 und Ld3 spielen und e5 halten.","Mit g3 kann Weiß den Sh5 aus dem Spiel nehmen."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","f4","Bg7","Nf3","O-O","e5","dxe5","dxe5","Qxd1+","Kxd1","Nh5","Bd2","Bg4","Be2"],"lvl":2,"side":"b","start":0,"ok":{"2":["c6","e5","c5","e6"],"4":["e5","g6","Nd7"],"6":["e5","e6","Nbd7"],"10":["c5"],"12":["Nfd7"],"18":["Nc6","Rd8"]},"ev":[35,61,63,56,57,71,53,65,55,67,38,36,10,13,10,10,13,8,19],"final":15},{"id":"o6","title":"6...Sfd7 7.h4 c5!","intro":"Weiß stürmt mit h4-h5. Gegenschlag im Zentrum schlägt Flügelangriff.","notes":{"12":{"t":"6...Sfd7: Der Springer weicht aus. Jetzt muss sofort Druck auf d4 kommen.","a":[["c7","c5","p"]]},"13":{"t":"7.h4: Weiß will h5 und hxg6 mit Angriff auf der h-Linie.","a":[["h4","h5","t"],["h1","h8","t"]]},"14":{"t":"7...c5! Gegenschlag statt Verteidigung. d4 fällt.","a":[["c5","d4","p"],["g7","d4","p"]],"m":["d4"]},"16":{"t":"8...cxd4: Der Springer c3 hängt jetzt.","a":[["d4","c3","p"]]},"18":{"t":"9...dxc3: Schwarz nimmt die Figur, statt zurückzuschlagen.","a":[["c3","b2","p"]]},"20":{"t":"10...Kh8: Schwarz steht klar besser, etwa −3,4: Figur für einen Bauern, und der weiße Bauer h7 deckt deinen König sogar.","m":["h7"]}},"hints":{"14":"Welcher Bauer greift d4 an?","16":"Schlag auf d4.","18":"Nimm die Figur auf c3.","20":"Der König geht in die Ecke, wo der weiße Bauer ihn schützt."},"alt":{"14":{"dxe5":"Spielbar, aber passiver.","h5":"Hält den Angriff auf, aber ...c5 ist stärker."}},"plans":{"me":["...cxb2 und ...Sc6, dann die Figur mehr verwerten.","Den Lg7 behalten: Er ist dein bester Verteidiger."],"opp":["Weiß sucht Dd3 oder Sg5 mit Angriff auf h7 und g6.","Ohne genaue Verteidigung verliert Weiß einfach zu viel Material."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","f4","Bg7","Nf3","O-O","e5","Nfd7","h4","c5","h5","cxd4","hxg6","dxc3","gxh7+","Kh8"],"lvl":2,"side":"b","start":0,"ok":{"2":["e5","c6","c5","e6"],"4":["e5","Nd7","g6"],"6":["e5","e6","c6"],"8":["a6"],"10":["c5"],"12":["dxe5"],"14":["dxe5"]},"ev":[34,60,63,58,57,75,59,61,65,71,40,56,66,67,68,73,83,94,-310,-329],"final":-339},{"id":"o7","title":"Sofort 5...c5 gegen Österreich","intro":"Die Engine mag auch 5...c5 vor der Rochade. Spiele die Linie mit der Damenrückeroberung.","notes":{"10":{"t":"5...c5: Sofort, ohne Rochade. Weiß hat keine Zeit für e5, weil d4 hängt.","a":[["c5","d4","p"]],"m":["d4"]},"12":{"t":"6...Da5: Fesselung auf c3 und Angriff auf c5.","a":[["a5","c5","p"],["a5","e1","p"]]},"14":{"t":"7...Dxc5: Material ausgeglichen. Die Dame steht aktiv und verhindert die kurze Rochade nicht, aber Weiß muss aufpassen.","a":[["c5","g1","p"]]},"16":{"t":"8...0-0: Jetzt ist der König sicher."},"18":{"t":"9...Da5: Die Dame weicht aus und hält den Sc3 gefesselt.","a":[["a5","c3","p"]]},"20":{"t":"10...Lg4: Druck auf den Sf3, den Verteidiger von e5.","a":[["g4","f3","p"]]},"22":{"t":"11...Sc6: Alles entwickelt. Engine etwa +0,4, eine normale Pirc-Stellung.","a":[["a8","c8","p"]]}},"hints":{"10":"Der Hebel kommt auch vor der Rochade.","12":"Ein Damenzug fesselt den Sc3 und greift c5 an.","14":"Hol den Bauern zurück.","16":"Jetzt den König in Sicherheit.","18":"Die Dame wird angegriffen. Wohin, wo sie aktiv bleibt?","20":"Greif den Springer f3 an.","22":"Entwickle die letzte Leichtfigur."},"plans":{"me":["...Tac8 und ...Sd7-c5 gegen den Ld3.","Druck auf e4 und die Diagonale a1-h8."],"opp":["Weiß spielt Dh4 und f4-f5 für den Königsangriff.","Mit h3 will Weiß den Lg4 fragen."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","f4","Bg7","Nf3","c5","dxc5","Qa5","Bd3","Qxc5","Qe2","O-O","Be3","Qa5","O-O","Bg4","Kh1","Nc6","Bd2"],"lvl":2,"side":"b","start":0,"ok":{"2":["e5","c5","e6","c6"],"4":["e5","Nd7","g6"],"6":["e5","Nbd7","e6"],"8":["c5"],"10":["O-O"],"16":["Nc6","Bg4","a6"],"20":["Nc6"],"22":["Nbd7","a6"]},"ev":[31,48,57,50,56,64,59,60,57,60,57,55,46,46,51,55,55,43,43,41,49,43,45],"final":41},{"id":"o8","side":"w","start":18,"title":"Falle: zu frühes 5...e5?","intro":"Schwarz hat 5...e5? gespielt und nach Damentausch geht der König zurück nach e8. Du spielst hier Weiß: Wie wird das bestraft?","notes":{"10":{"t":"5...e5? Gegen f4 ist das zu früh.","a":[["f4","e5","t"]]},"19":{"t":"10.Sd5! droht Sxc7+ mit Gabel auf König und Turm. Weiß steht klar auf Gewinn.","a":[["d5","c7","p"]],"m":["c7"]},"21":{"t":"11.Lh4: Der Läufer bleibt auf der Diagonale nach e7 und d8. Nach 11...g5 zieht er weiter, und die Drohung Sxc7+ bleibt bestehen."}},"hints":{"19":"Welches Feld im schwarzen Lager ist ungedeckt? Denk an c7.","21":"Der Läufer wird angegriffen. Bleib auf der Diagonale d8-h4."},"alt":{"19":{"h3":"Auch stark, aber es gibt Wuchtigeres."}},"plans":{"me":["Sxc7+ mit Gabel droht weiter.","Lxg5 oder Lg3 und Läuferpaar mit Mehrbauer."],"opp":["Schwarz versucht, c7 mit ...Sa6 oder ...Kd8 zu halten.","Lehre für dich als Schwarzer: gegen f4 nie ein frühes ...e5."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","f4","Bg7","Nf3","e5","dxe5","dxe5","Qxd8+","Kxd8","fxe5","Ng4","Bg5+","Ke8","Nd5","h6","Bh4","g5"],"lvl":2,"ok":{},"ev":[33,62,62,67,64,78,68,53,56,228,244,387,400,401,422,428,407,469,480,470,449,482],"final":474},{"id":"k1","title":"Hauptplan ...Lg4, ...Sc6, ...e5","intro":"Klassisches System. Spiele den Hauptplan gegen d4 und reagiere auf 9.d5.","notes":{"11":{"t":"6.0-0: Ruhige Entwicklung. Weiß will den Raumvorteil langsam nutzen."},"12":{"t":"6...Lg4: Der Sf3 deckt d4. Tauschst du ihn, wird ...e5 stärker.","a":[["g4","f3","p"],["f3","d4","t"]],"m":["d4"]},"14":{"t":"7...Sc6: Zweiter Angriff auf d4 und Vorbereitung von ...e5.","a":[["c6","d4","p"],["e7","e5","p"]],"m":["d4"]},"16":{"t":"8...e5: Der Hauptschlag.","a":[["e5","d4","p"]],"m":["d4","e5"]},"18":{"t":"9...Se7: Geschlossenes Zentrum wie in der Königsindischen. Der Springer geht Richtung f5 oder c8.","a":[["e7","f5","p"]]},"20":{"t":"10...Ld7: Der Läufer zieht sich freiwillig zurück. Auf g4 wäre er nach h3 ohnehin gefragt worden, und auf d7 unterstützt er ...c6 oder ...b5. Außerdem ist so später ...f5 ohne den Sg5-Trick möglich."},"22":{"t":"11...Tc8: Vorbereitung von ...c6 oder ...c5. Engine etwa +0,4.","a":[["c7","c6","p"]]}},"hints":{"12":"Greif den Springer an, der d4 deckt.","14":"Noch eine Figur gegen d4.","16":"Jetzt der Hebel im Zentrum.","18":"Der Springer wird angegriffen. Er soll später ...f5 unterstützen.","20":"Der Läufer auf g4 steht ungedeckt. Bring ihn in Sicherheit.","22":"Ein Turmzug bereitet den c-Bauern vor."},"alt":{"18":{"Bxf3":"Ebenfalls gut, danach ...Sd4.","Nb8":"Zu passiv."},"20":{"Nd7":"Riskant: Nach a4 und ...f5? kommt Sg5! mit Abzug."}},"plans":{"me":["...c6 öffnet die c-Linie gegen den Sc3.","Später ...Sd7 und ...f5, sobald der Läufer nicht mehr auf g4 steht."],"opp":["Weiß spielt f4 und Sd3 oder c4 mit Raum am Damenflügel.","h3 und g4 gegen deinen Königsflügel sind möglich."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","Nf3","Bg7","Be2","O-O","O-O","Bg4","Be3","Nc6","Qd2","e5","d5","Ne7","Rad1","Bd7","Ne1","Rc8","h3"],"lvl":3,"side":"b","start":0,"ok":{"2":["e6","c5","c6"],"4":["e5","c6","g6"],"6":["e5","e6","a6"],"8":["a6","c6"],"10":["c5","a6","d5"],"12":["c5","a6","e5","Nc6"],"14":["e5","e6","Bxf3"],"16":["Re8","a6","a5"],"18":["Bxf3"],"20":["Nd7","Ne8","Qe8"],"22":["b5","Ng4","a5"]},"ev":[30,67,62,52,57,66,58,60,57,56,40,60,60,50,39,38,41,39,35,35,35,41,36],"final":43},{"id":"k2","title":"8.d5 Lxf3 und ...Se5","intro":"Weiß vertreibt den Springer sofort mit 8.d5. Spiele den Tausch und den Zentralspringer.","notes":{"15":{"t":"8.d5: Der Springer c6 wird angegriffen.","a":[["d5","c6","t"]]},"16":{"t":"8...Lxf3: Erst den Springer tauschen, dann hat dein Springer das Feld e5.","a":[["c6","e5","p"]]},"18":{"t":"9...Se5: Ein Prachtfeld im Zentrum, greift den Lf3 an.","a":[["e5","f3","p"]],"m":["e5"]},"20":{"t":"10...c6: Greift die Spitze d5 an.","a":[["c6","d5","p"]],"m":["d5"]},"22":{"t":"11...cxd5: Öffnet die c-Linie.","a":[["c8","c3","p"]]},"24":{"t":"12...Da5: Die Dame greift d5 an und blickt auf c3. Engine etwa +0,7.","a":[["a5","d5","p"],["a5","c3","p"]]}},"hints":{"16":"Tausche zuerst den Verteidiger, dann hat dein Springer ein gutes Feld.","18":"Ein zentrales Springerfeld mit Tempo.","20":"Greif die Bauernspitze an.","22":"Öffne die c-Linie.","24":"Ein Damenzug greift d5 an."},"alt":{"16":{"Ne5":"Möglich, aber nach Sxe5 dxe5 ist die Struktur schlechter."}},"plans":{"me":["Türme auf die c-Linie gegen c2 und den Sc3.","Der Bauer d5 ist ein Angriffsziel für ...Da5, ...Sc4 und ...Tfc8."],"opp":["Weiß hat das Läuferpaar und will mit f4 den Springer vertreiben.","Mit a5 und Ld4 will Weiß den Lg7 tauschen."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","Nf3","Bg7","Be2","O-O","O-O","Bg4","Be3","Nc6","d5","Bxf3","Bxf3","Ne5","Be2","c6","a4","cxd5","exd5","Qa5"],"lvl":3,"side":"b","start":0,"ok":{"2":["e5","e6","c5","c6"],"4":["e5","Nd7","g6"],"6":["e5","e6","Nbd7"],"8":["c6","Nc6","a6"],"10":["a6","c5","c6"],"12":["e5","a6","Nc6","c5"],"14":["e5","Nbd7","e6"],"18":["Nb8"],"20":["Rc8","Ned7"],"22":["Qa5","Ned7","Rc8"],"24":["Qc8","a6","Rc8"]},"ev":[35,60,60,58,57,70,56,55,47,49,41,58,56,49,44,44,56,56,48,56,53,71,71,72],"final":73},{"id":"k3","title":"Offene d-Linie nach 9.dxe5","intro":"Weiß tauscht im Zentrum und die Damen gehen vom Brett. Spiele das Endspiel aktiv.","notes":{"17":{"t":"9.dxe5: Weiß tauscht, um die Stellung zu vereinfachen."},"18":{"t":"9...dxe5: Zurückschlagen, die d-Linie ist offen."},"20":{"t":"10...Taxd8: Der Turm übernimmt die d-Linie.","a":[["d8","d1","p"]]},"22":{"t":"11...Lxf3: Der Läufer tauscht sich gegen den Springer, damit das Feld d4 frei wird.","m":["d4"]},"24":{"t":"12...Sd4: Der Springer auf d4 ist ein Monster. Engine 0,0, völlig ausgeglichen.","a":[["d4","c2","p"],["d4","f3","p"]],"m":["d4"]}},"hints":{"18":"Schlag zurück und öffne die Linie.","20":"Welcher Turm schlägt, damit beide Türme ins Spiel kommen?","22":"Tausch die Figur, die d4 kontrolliert.","24":"Ein Springer auf ein Feld, von dem ihn kein Bauer vertreibt."},"plans":{"me":["Den Sd4 halten, ...c6 und ...Kf8-e7 im Endspiel.","Kein Bauer kann den Springer auf d4 vertreiben, außer c3."],"opp":["Weiß spielt Ld1 und c3, um den Springer zu vertreiben.","Das Läuferpaar ist der kleine Pluspunkt von Weiß."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","Nf3","Bg7","Be2","O-O","O-O","Bg4","Be3","Nc6","Qd2","e5","dxe5","dxe5","Qxd8","Raxd8","Rfd1","Bxf3","Bxf3","Nd4"],"lvl":3,"side":"b","start":0,"ok":{"2":["c5","e6","e5","c6"],"4":["e5","Nd7","c6"],"6":["e5","Nbd7","e6"],"8":["c6"],"10":["c5","a6","c6"],"12":["e5","c5","a6","Nc6"],"14":["e5","e6","Bxf3"],"16":["Re8","a6","Bxf3"],"20":["Rfxd8"],"22":["a6","h6","b6"]},"ev":[37,56,55,56,54,82,50,51,38,41,41,60,52,52,39,34,23,23,-10,0,0,-2,3,0],"final":0},{"id":"k4","title":"6...c6 7.a4 a5 und Sb4","intro":"Der ruhigere Plan mit ...c6. Spiele gegen den weißen a-Bauern und finde das Springerfeld.","notes":{"12":{"t":"6...c6: Ein ruhiger Plan. Du bereitest ...b5 oder ...Da5 vor.","a":[["b7","b5","p"]]},"14":{"t":"7...a5: Stoppt a4-a5 und sichert das Feld b4.","m":["b4"]},"16":{"t":"8...Sa6: Der Springer geht nach b4. Von dort kann ihn kein Bauer vertreiben.","a":[["a6","b4","p"]]},"18":{"t":"9...Sb4: Ein festes Feld am Damenflügel.","m":["b4"]},"20":{"t":"10...e5: Jetzt der Zentrumshebel. Engine etwa +0,7.","a":[["e5","d4","p"]]}},"hints":{"12":"Ein Bauernzug, der d5 kontrolliert und ...b5 vorbereitet.","14":"Halte den weißen a-Bauern auf.","16":"Der Springer sucht das Loch auf b4.","18":"Besetze das Loch.","20":"Jetzt kommt der Hebel im Zentrum."},"plans":{"me":["...e5 und ...exd4 mit Druck auf e4.","Der Sb4 deckt d5 und c2."],"opp":["Weiß spielt Tad1 und Tfe1 und hofft auf e4-e5.","Nach dxe5 dxe5 ist die d-Linie offen."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","Nf3","Bg7","Be2","O-O","O-O","c6","a4","a5","h3","Na6","Be3","Nb4","Qd2","e5","dxe5"],"lvl":3,"side":"b","start":0,"ok":{"2":["e5","e6","c5","c6"],"4":["e5","Nd7","c6"],"6":["e5","e6","Nbd7"],"8":["c6","a6"],"10":["c5","a6"],"12":["e5","a6","Nc6","c5"],"14":["Nbd7","Qc7","Bg4"],"16":["Nbd7","Qc7","h6"],"18":["Nc7","Re8","Qc7"],"20":["Re8","d5","Qc7"]},"ev":[36,61,57,53,56,75,57,47,41,41,49,68,72,77,78,81,78,83,72,75,76],"final":72},{"id":"k5","title":"Das h3-System mit 5.h3","intro":"Weiß verhindert ...Lg4. Wähle einen Plan am Damenflügel und reagiere auf den Durchbruch e5.","notes":{"9":{"t":"5.h3: Verhindert ...Lg4. Weiß will Le3 und Dd2 ohne Störung.","m":["g4"]},"12":{"t":"6...a6: Plan ...b5 am Damenflügel.","a":[["b7","b5","p"]]},"14":{"t":"7...b6: Ruhig, der Läufer geht nach b7 und ...c5 folgt.","a":[["c8","b7","p"],["c7","c5","p"]]},"16":{"t":"8...dxe5: Tausch, bevor der Bauer auf e5 stehen bleibt."},"18":{"t":"9...Dxd1+: Damentausch."},"20":{"t":"10...Sfd7: Der Springer greift e5 an, Lg7 und Lb7 folgen. Engine etwa +0,7.","a":[["d7","e5","p"],["g7","e5","p"]],"m":["e5"]}},"hints":{"12":"Bereite ...b5 vor.","14":"Der Läufer will nach b7.","16":"Schlag den Bauern e5.","18":"Tausch die Damen.","20":"Greif den Bauern e5 an."},"alt":{"12":{"c6":"Ebenfalls gut.","d5":"Ein interessanter Versuch, aber kein Repertoire-Zug."}},"plans":{"me":["Den Bauern e5 mit ...Sc6, ...Lb7 und ...Te8 angreifen.","Im Endspiel ist e5 ein Ziel."],"opp":["Weiß deckt e5 mit Lf4 und Ld3.","Mit a5 will Weiß deine Damenflügelbauern schwächen."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","Nf3","Bg7","h3","O-O","Be3","a6","a4","b6","e5","dxe5","dxe5","Qxd1+","Rxd1","Nfd7"],"lvl":3,"side":"b","start":0,"ok":{"2":["e5","e6","c5"],"4":["e5","Nd7","g6"],"6":["e5","Nbd7","e6"],"8":["c6","a6","Nc6"],"10":["d5","c6","a6"],"12":["d5","c6","e5"],"14":["d5","Nc6","e6"],"16":["Ne8","Nfd7"]},"ev":[39,58,57,61,65,75,61,63,51,50,51,56,63,60,69,74,84,77,68,72],"final":69},{"id":"k6","side":"w","start":22,"title":"Falle: Sg5 mit Abzug","intro":"Schwarz hat 11...f5 gespielt, obwohl der Lg4 noch steht. Du spielst Weiß: Bestrafe es.","notes":{"22":{"t":"11...f5? Schwarz greift e4 an, aber der Lg4 steht noch auf der Linie des Le2.","m":["g4"]},"23":{"t":"12.Sg5! Der Le2 greift jetzt den Lg4 an, und Se6 droht als Gabel auf Dame und Turm.","a":[["e2","g4","p"],["g5","e6","p"]],"m":["e6","g4"]},"25":{"t":"13.Dxe2: Weiß behält Se6 als Drohung. Etwa +2,6.","a":[["g5","e6","p"]]}},"hints":{"23":"Ein Springerzug, der die Linie e2-g4 öffnet.","25":"Schlag zurück, die Drohung Se6 bleibt."},"alt":{"23":{"exf5":"Normal, verpasst aber den Taktiktreffer."}},"plans":{"me":["Se6 gewinnt die Qualität.","Der Springer auf e6 ist ein Dauergast."],"opp":["Schwarz versucht mit ...f4 und ...Sf6, e6 zu halten.","Lehre für dich als Schwarzer: Vor ...f5 den Lg4 tauschen oder zurückziehen."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","Nf3","Bg7","Be2","O-O","O-O","Bg4","Be3","Nc6","Qd2","e5","d5","Ne7","Rad1","Nd7","a4","f5","Ng5","Bxe2","Qxe2","f4"],"lvl":3,"ok":{},"ev":[34,54,57,55,56,77,57,55,46,48,39,55,59,61,36,35,40,35,34,38,45,259,258,261,258,253],"final":262},{"id":"a1","title":"6.f3 Sbd7 und der Bauernsturm","intro":"Weiß spielt den Sämisch-Aufbau mit f3. Spiele flexibel und kontere den Bauernsturm am Damenflügel.","notes":{"12":{"t":"6...Sbd7: Flexibel. Der Springer geht nach b6 oder unterstützt ...e5.","a":[["d7","b6","p"],["e7","e5","p"]]},"13":{"t":"7.g4: Weiß stürmt, um den Sf6 zu vertreiben.","a":[["g4","g5","t"]]},"14":{"t":"7...Sb6: Der Springer blickt auf c4 und a4.","a":[["b6","c4","p"]],"m":["c4"]},"16":{"t":"8...b4: Der Sc3 muss weg, e4 verliert seinen Verteidiger.","a":[["b4","c3","p"]],"m":["e4"]},"18":{"t":"9...h5: Ein Gegenstoß am Königsflügel. Weiß kann nicht mehr einfach g5 spielen. Engine etwa +0,6.","a":[["h5","g4","p"]]}},"hints":{"12":"Ein flexibler Springerzug, der e5 und b6 vorbereitet.","14":"Der Springer will nach c4.","16":"Vertreib den Verteidiger von e4.","18":"Bremse den weißen Königsflügelsturm."},"plans":{"me":["...a5-a4 und ...Sc4 gegen den Le3.","Den König lange in der Mitte lassen."],"opp":["Weiß spielt g5 und f4 oder h5.","Mit Sf2 oder Sh3 wird der Springer d1 umgruppiert."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","Be3","c6","Qd2","b5","f3","Nbd7","g4","Nb6","h4","b4","Nd1","h5"],"lvl":4,"side":"b","start":0,"ok":{"2":["e6","e5","c5","c6"],"4":["e5","Nd7","c6"],"6":["e5","Nbd7","e6"],"8":["a6","Bg7","Nc6"],"10":["Nbd7","Bg7","Qa5"],"12":["Bg7","Qc7","a5"],"14":["a5","Bg7","h6"],"16":["h6","h5"]},"ev":[37,52,51,52,54,67,77,74,75,73,47,57,57,65,66,67,67,50],"final":59},{"id":"a2","title":"6.Lh6 b4! sofort","intro":"Weiß spielt 6.Lh6, bevor dein Läufer auf g7 steht. Die Engine findet einen schnellen Gegenschlag.","notes":{"11":{"t":"6.Lh6: Der Läufer will tauschen, aber dein Läufer steht noch auf f8.","a":[["h6","f8","t"]]},"12":{"t":"6...b4! Sofort. Der Sc3 muss weg, und e4 hängt. Etwa −0,8.","a":[["b4","c3","p"],["f6","e4","p"]],"m":["e4"]},"14":{"t":"7...Sxe4: Bauer gewonnen.","m":["e4"]},"16":{"t":"8...Sf6: Der Springer kehrt zurück. Lxf8 ist kein Problem, du schlägst mit dem König oder Turm."},"18":{"t":"9...Sbd7: Entwicklung. Schwarz hat einen gesunden Mehrbauern, Engine etwa −0,6."}},"hints":{"12":"Ein Bauernzug vertreibt den Verteidiger von e4.","14":"Nimm den ungedeckten Bauern.","16":"Der Springer auf e4 wird angegriffen. Wohin?","18":"Entwickle den letzten Springer."},"alt":{"12":{"Bxh6":"Auch gut, siehe Aufgabe in Level 8. 6...b4 ist noch genauer."}},"plans":{"me":["Mit Mehrbauer entwickeln: ...Lg7 oder ...Lxh6, dann ...0-0.","Der Bauer b4 hält den Springer d1 in der Defensive."],"opp":["Weiß spielt Ld3 und 0-0 mit Entwicklungsvorsprung.","Mit Te1 und Druck auf e7 sucht Weiß Kompensation."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","Be3","c6","Qd2","b5","Bh6","b4","Nd1","Nxe4","Qf4","Nf6","Nf3","Nbd7"],"lvl":4,"side":"b","start":0,"ok":{"2":["e6","e5","c5","c6"],"4":["e5","g6","c6"],"6":["e5","e6","Nbd7"],"8":["Bg7","a6","Nc6"],"10":["Nbd7","Qa5","Ng4"],"16":["d5","Bxh6"],"18":["Qa5","Bg4","Bb7"]},"ev":[38,61,57,56,56,75,68,70,77,72,-67,-66,-67,-65,-69,-68,-69,-69],"final":-61},{"id":"a3","title":"6.Ld3 Sbd7 7.Sf3 e5","intro":"Gegen ruhige Entwicklung mit Ld3 und Sf3 kommt der Zentrumshebel.","notes":{"12":{"t":"6...Sbd7: Bereitet ...e5 vor.","a":[["e7","e5","p"]]},"14":{"t":"7...e5: Jetzt kommt der Hebel, weil Weiß nicht f4 gespielt hat.","a":[["e5","d4","p"]],"m":["d4"]},"16":{"t":"8...exd4: Tausch im Zentrum. Die lange Diagonale öffnet sich.","a":[["f8","g7","p"]]},"18":{"t":"9...Lb7: Der Läufer drückt auf e4. Engine etwa +0,7.","a":[["b7","e4","p"]],"m":["e4"]}},"hints":{"12":"Ein Springerzug, der ...e5 vorbereitet.","14":"Der Hebel im Zentrum.","16":"Tausch auf d4.","18":"Ein Läufer gegen e4."},"plans":{"me":["...Lg7 und ...0-0, dann ...b4 gegen den Sc3.","Druck auf e4 mit Läufer, Springer und Dame."],"opp":["Weiß spielt Tfe1, a4 und Sf5-Ideen.","Lh6 bleibt eine Option."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","Be3","c6","Qd2","b5","Bd3","Nbd7","Nf3","e5","O-O","exd4","Nxd4","Bb7"],"lvl":4,"side":"b","start":0,"ok":{"2":["e5","c5","e6","c6"],"4":["e5","g6","Nd7"],"6":["e5","Nbd7","e6"],"8":["Bg7","a6","Nc6"],"10":["Nbd7","Bg7","Qa5"],"12":["Qc7","e5"],"14":["Qc7","Bg7"],"16":["Be7","a6","Bb7"],"18":["b4"]},"ev":[34,61,65,60,59,77,75,85,70,66,59,57,59,60,61,56,68,67],"final":67},{"id":"a4","title":"Mit 4...Lg7: ...c6 und ...b5","intro":"Hier steht dein Läufer schon auf g7. Rochiere nicht, sondern spiele am Damenflügel.","notes":{"10":{"t":"5...c6: Keine Rochade. Gegen Dd2 und Lh6 wäre der König auf g8 ein Ziel.","a":[["b7","b5","p"]]},"12":{"t":"6...b5: Raum und die Drohung ...b4.","a":[["b5","b4","p"]]},"14":{"t":"7...Sbd7: Flexibel, Sb6 oder ...e5 folgen."},"16":{"t":"8...Sb6: Der Springer blickt auf c4.","a":[["b6","c4","p"]]},"18":{"t":"9...a5: Jetzt ...b4 vorbereiten. Engine etwa +0,5.","a":[["b5","b4","p"]]}},"hints":{"10":"Halte den König in der Mitte. Ein Bauernzug bereitet ...b5 vor.","12":"Raum am Damenflügel.","14":"Ein flexibler Springerzug.","16":"Der Springer will nach c4.","18":"Bereite ...b4 mit einem zweiten Bauern vor."},"alt":{"10":{"O-O":"Gefährlich: Lh6, 0-0-0 und h4-h5 folgen."}},"plans":{"me":["...b4 und ...Sc4 gegen den Le3.","Rochade erst, wenn klar ist, wohin der weiße König geht."],"opp":["Weiß spielt h4-h5 und Lh6.","Mit a3 erschwert Weiß den Vorstoß ...b4 schon vorbeugend."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","Be3","Bg7","Qd2","c6","f3","b5","a3","Nbd7","g4","Nb6","Bd3","a5"],"lvl":4,"side":"b","start":0,"ok":{"2":["e6","e5","c5","c6"],"4":["e5","g6","c6"],"6":["e5","e6","Nbd7"],"8":["a6","c6","Nc6"],"10":["Nbd7","O-O","Nc6"],"12":["Nbd7","Qa5"],"14":["a5","Qc7","a6"],"16":["h6","Qc7","a5"],"18":["h5","a6","h6"]},"ev":[34,58,55,56,55,75,75,75,72,78,42,39,40,38,40,36,39,47],"final":49},{"id":"a5","side":"w","start":14,"title":"Bestrafe die frühe Rochade","intro":"Schwarz hat gegen den 150-Angriff früh rochiert. Du spielst Weiß und greifst an.","notes":{"10":{"t":"5...0-0? Jetzt hat Weiß ein festes Ziel: den König auf g8.","m":["g8"]},"15":{"t":"8.h4! Der h-Bauer läuft. Lh6 ist ebenso stark.","a":[["h4","h5","p"],["e3","h6","p"]]},"17":{"t":"9.Sce2: Der Springer weicht aus und bleibt am Königsflügel."},"19":{"t":"10.Kb1: Sicherheit zuerst, danach Lh6 und g4. Etwa +1,2.","a":[["e3","h6","p"],["g2","g4","p"]]}},"hints":{"15":"Der h-Bauer will laufen.","17":"Der Springer wird angegriffen. Wohin, damit er beim Angriff hilft?","19":"Ein ruhiger Königszug vor dem Sturm."},"alt":{"15":{"Bh6":"Ebenso stark.","Kb1":"Prophylaktisch, aber zu langsam."}},"plans":{"me":["Lh6, g4 und die h-Linie öffnen.","Der Lg7 ist Schwarz’ wichtigster Verteidiger: tauschen."],"opp":["Schwarz sucht ...a5-a4 und ...Da5.","Lehre für dich als Schwarzer: gegen Le3/Dd2 die Rochade hinauszögern."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","Be3","Bg7","Qd2","O-O","O-O-O","c6","f3","b5","h4","b4","Nce2","h5","Kb1"],"lvl":4,"ok":{"15":["Bh6","Kb1"],"19":["Bh6","g4","Qxb4"]},"ev":[39,55,54,60,67,70,78,75,76,109,107,105,110,116,115,110,120,110,119],"final":116},{"id":"a6","title":"Sämisch-Zugfolge 4.Le3 c6 5.f3","intro":"Weiß spielt f3 vor Dd2. Bleib flexibel und halte den Königsflügel dicht.","notes":{"10":{"t":"5...b5: Der gleiche Plan wie gegen Dd2.","a":[["b5","b4","p"]]},"12":{"t":"6...Lg7: Jetzt kommt der Läufer, weil Lh6 nicht mehr mit Tempo geht."},"14":{"t":"7...Sbd7: Flexibel."},"16":{"t":"8...h5! Stoppt h4-h5. Der weiße Angriff am Königsflügel stockt. Engine etwa +0,3.","a":[["h5","h4","p"]],"m":["h5"]}},"hints":{"10":"Raum am Damenflügel.","12":"Der Läufer auf seine Diagonale.","14":"Ein flexibler Springerzug.","16":"Halte den h-Bauern auf."},"plans":{"me":["...a5, ...Lb7 und ...Db6 gegen den weißen König.","...e5 im passenden Moment."],"opp":["Weiß spielt g4 und Lh3, um ...h5 zu umgehen.","Lange Rochade und Sge2."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","Be3","c6","f3","b5","Qd2","Bg7","a3","Nbd7","h4","h5"],"lvl":4,"side":"b","start":0,"ok":{"2":["c6","e5","c5","e6"],"4":["e5","c6","g6"],"6":["e5","e6","Nbd7"],"8":["Bg7","a6","Nc6"],"10":["Nbd7","Bg7","Qb6"],"12":["Nbd7","Qc7","a5"],"14":["a5","Qc7","a6"],"16":["Nb6","Qc7","h6"]},"ev":[34,59,66,60,61,74,78,75,52,44,37,35,34,41,28,32],"final":27},{"id":"n1","title":"Byrne 4.Lg5: das Läuferpaar holen","intro":"Weiß spielt 4.Lg5 und Dd2. Stell dem Läufer die Frage.","notes":{"7":{"t":"4.Lg5: Bereitet Dd2 und Lh6 vor.","a":[["g5","f6","t"]]},"10":{"t":"5...h6: Stell dem Läufer die Frage.","a":[["h6","g5","p"]]},"12":{"t":"6...g5: Der Läufer wird weiter verjagt."},"14":{"t":"7...Sh5! Der Springer holt sich den Lg3.","a":[["h5","g3","p"]]},"16":{"t":"8...Sd7: Entwicklung, deckt e5.","a":[["d7","e5","p"]]},"18":{"t":"9...Sxg3: Das Läuferpaar ist deins. Engine etwa +0,5.","m":["f5"]}},"hints":{"10":"Stell dem Läufer die Frage.","12":"Verjag den Läufer weiter.","14":"Ein Springerzug greift den Läufer an.","16":"Entwickle den zweiten Springer.","18":"Nimm den Läufer."},"alt":{"10":{"O-O":"Gefährlich: Lh6 und lange Rochade folgen.","Nbd7":"Möglich.","c6":"Möglich, dann mit ...b5."}},"plans":{"me":["Läuferpaar behalten, ...c6, ...Da5 und ...0-0-0 oder König in der Mitte.","Das Feld f5 ist geschwächt: im Auge behalten."],"opp":["Weiß spielt f4 und Sf3 gegen deinen Königsflügel.","Sd5 und Lc4 auf das Feld f7."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","Bg5","Bg7","Qd2","h6","Bh4","g5","Bg3","Nh5","O-O-O","Nd7","e5","Nxg3"],"lvl":5,"side":"b","start":0,"ok":{"2":["c6","e6","e5","c5"],"4":["e5","g6","c6"],"6":["e5","e6"],"8":["h6","c6","Nc6"],"10":["c6","Nc6","Nbd7"],"12":["Nbd7","O-O","Nc6"],"16":["Nc6","Nxg3","e6"],"18":["Nb6","c6"]},"ev":[38,62,58,64,63,70,62,66,67,64,49,42,42,42,42,42,52,42],"final":49},{"id":"n2","title":"Fianchetto 4.g3","intro":"Weiß spielt ruhig mit g3. Rochiere und schlag im Zentrum zu.","notes":{"10":{"t":"5...0-0: Gegen ruhige Systeme schnell rochieren."},"12":{"t":"6...e5: Gegen g3 passt der Hebel ...e5.","a":[["e5","d4","p"]],"m":["d4"]},"14":{"t":"7...c6: Kontrolliert d5 und bereitet ...b5 vor.","a":[["b7","b5","p"]]},"16":{"t":"8...a5: Stoppt a4-a5."},"18":{"t":"9...Sa6: Der Springer will nach b4. Engine etwa +0,4.","a":[["a6","b4","p"]],"m":["b4"]}},"hints":{"10":"Der König zuerst.","12":"Der Hebel im Zentrum.","14":"Kontrolliere d5.","16":"Halte den a-Bauern auf.","18":"Der Springer sucht das Loch auf b4."},"plans":{"me":["...Sb4, ...Te8 und ...exd4 mit Druck auf e4.","...Le6 und ...Dc7."],"opp":["Weiß spielt Le3 und Dd2, vielleicht f4.","Mit d5 will Weiß Raum gewinnen."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","g3","Bg7","Bg2","O-O","Nge2","e5","O-O","c6","a4","a5","h3","Na6"],"lvl":5,"side":"b","start":0,"ok":{"2":["c6","c5","e5","e6"],"4":["e5","g6","Nd7"],"6":["e5","e6","c6"],"8":["a5","Nc6","c6"],"10":["Nc6","Nbd7","a5"],"12":["Re8","c6","a6"],"14":["Nc6","exd4","Re8","a5"],"16":["Na6","Re8","exd4"],"18":["Be6","Re8","Nbd7"]},"ev":[32,60,60,63,66,75,23,30,32,32,35,32,22,43,39,39,43,31],"final":40},{"id":"n3","title":"4.Lc4: der Gabeltrick","intro":"Der Läufer auf c4 ist angreifbar. Finde den Trick im Zentrum und spiele weiter.","notes":{"11":{"t":"6.0-0: Der Läufer auf c4 ist ungedeckt.","m":["c4","e4"]},"12":{"t":"6...Sxe4! Scheinbar ein Figurenopfer.","a":[["f6","e4","p"]]},"14":{"t":"7...d5! Gabel: Der Bauer greift Lc4 und Se4 zugleich an.","a":[["d5","c4","p"],["d5","e4","p"]],"m":["c4","e4"]},"16":{"t":"8...dxe4: Figur zurück."},"18":{"t":"9...Sd7: Entwicklung."},"20":{"t":"10...c5: Der Lg7 drückt auf d4. Engine etwa +0,2.","a":[["c5","d4","p"],["g7","d4","p"]],"m":["d4"]}},"hints":{"12":"Ein Opfer auf e4.","14":"Eine Bauerngabel.","16":"Hol die Figur zurück.","18":"Entwickle den Springer.","20":"Ein Hebel gegen d4."},"plans":{"me":["...cxd4 und ...Sf6 mit Druck auf den Isolani.","Der Lg7 ist auf der offenen Diagonale stark."],"opp":["Weiß spielt Lc2 und Dd3 gegen h7.","Te1 und Lf4 für aktive Figuren."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","Bc4","Bg7","Nf3","O-O","O-O","Nxe4","Nxe4","d5","Bd3","dxe4","Bxe4","Nd7","c3","c5","Bc2"],"lvl":5,"side":"b","start":0,"ok":{"2":["e6","e5","c6","c5"],"4":["e5","g6","a6"],"6":["e5","e6","c6"],"8":["a6","c6"],"10":["Nxe4","c6"],"12":["Bg4"],"18":["c5","c6","Qd6"],"20":["e5","c6","a5"]},"ev":[28,64,60,65,63,80,37,36,30,40,32,26,28,32,27,29,30,30,28,29,31],"final":21},{"id":"n4","title":"4.Lc4 Lg7 5.De2: Konter auf d4","intro":"Weiß plant e4-e5 mit De2. Verhindere es mit einem Angriff auf d4.","notes":{"9":{"t":"5.De2: Weiß plant e4-e5.","a":[["e4","e5","t"]]},"10":{"t":"5...Sc6! Greift d4 an.","a":[["c6","d4","p"]],"m":["d4"]},"12":{"t":"6...Sxd4: Der Springer greift die De2 an.","a":[["d4","e2","p"]]},"14":{"t":"7...Sxe2: Du nimmst die Dame. Aber Vorsicht: Der Bauer f6 greift jetzt deinen Lg7 an.","a":[["f6","g7","t"]]},"16":{"t":"8...Tg8: Der Turm greift den Bauern g7 an.","a":[["g8","g7","p"]]},"18":{"t":"9...Txg7: Bilanz: Dame und zwei Bauern gegen drei Leichtfiguren. Engine etwa 0,0, aber Schwarz muss genau spielen."}},"hints":{"10":"Greif d4 an, damit e4-e5 nicht mehr funktioniert.","12":"Nimm den Bauern d4, mit Tempo auf die Dame.","14":"Nimm die Dame.","16":"Der Turm greift g7 an.","18":"Hol den Bauern."},"alt":{"10":{"O-O":"Falle! Nach 6.e5 hat der Sf6 kein gutes Feld, 6...Sd5?? verliert eine Figur."}},"plans":{"me":["...c6, ...Le6 und ...Kf8 nach dem Damentausch.","Die schwarze Struktur ist gesund."],"opp":["Weiß spielt Lh6 und Td1 mit Entwicklungsvorsprung.","Der Lc4 drückt auf f7."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","Bc4","Bg7","Qe2","Nc6","e5","Nxd4","exf6","Nxe2","fxg7","Rg8","Ngxe2","Rxg7"],"lvl":5,"side":"b","start":0,"ok":{"2":["e6","e5","c5"],"4":["e5","g6","Nd7"],"6":["e5","Nbd7","e6"],"8":["c6","Nc6","Nxe4"],"12":["Ng4"]},"ev":[32,58,59,60,60,71,34,38,35,20,8,4,14,6,5,11,14,16],"final":9},{"id":"n5","title":"4.Le2 und 5.h4: ...c5","intro":"Weiß greift mit h4 an. Kontere im Zentrum.","notes":{"9":{"t":"5.h4: Weiß will h5.","a":[["h4","h5","t"]]},"10":{"t":"5...c5: Gegenschlag im Zentrum.","a":[["c5","d4","p"]],"m":["d4"]},"12":{"t":"6...Da5: Die Fesselung auf c3.","a":[["a5","e1","p"]]},"14":{"t":"7...Dxc5: Bauer zurück. Engine etwa +0,5."}},"hints":{"10":"Ein Hebel im Zentrum.","12":"Ein Damenzug fesselt den Sc3.","14":"Hol den Bauern zurück."},"plans":{"me":["...Sc6, ...Le6 und Druck auf c2 und e4.","...h5 hält den weißen h-Bauern auf."],"opp":["Weiß spielt h5 und hxg6.","Mit Le3 und Sd5 sucht Weiß Tempo auf die Dame."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","Be2","Bg7","h4","c5","dxc5","Qa5","Bd2","Qxc5"],"lvl":5,"side":"b","start":0,"ok":{"2":["e6","c6","c5","e5"],"4":["e5","g6","a6"],"6":["e5","e6","Nbd7"],"10":["h5"]},"ev":[31,63,64,60,59,74,52,45,47,47,45,43,45,43],"final":46},{"id":"n6","title":"Byrne mit 6.Lxf6","intro":"Hier tauscht Weiß sofort auf f6.","notes":{"10":{"t":"5...h6: Die Frage an den Läufer."},"11":{"t":"6.Lxf6: Weiß tauscht. Du bekommst das Läuferpaar."},"12":{"t":"6...Lxf6: Mit dem Läufer zurückschlagen. Engine etwa +0,3."}},"hints":{"10":"Stell dem Läufer die Frage.","12":"Schlag mit dem Läufer zurück."},"plans":{"me":["...Lg7 zurück, ...c6 und ...e5.","Das Läuferpaar ist ein langfristiger Pluspunkt."],"opp":["Weiß spielt f4, e5 und 0-0-0.","Mit Sf3 und Ld3 schnelle Entwicklung."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","Bg5","Bg7","Qd2","h6","Bxf6","Bxf6","f4"],"lvl":5,"side":"b","start":0,"ok":{"2":["c6","e5","e6","c5"],"4":["e5","g6","Nd7"],"6":["e5","Nbd7","e6"],"8":["c6","Nc6"],"10":["Nbd7","Nc6","c6"],"12":["exf6"]},"ev":[38,59,58,60,59,71,47,52,47,52,38,35,30],"final":34},{"id":"f1","title":"3.f3 e5 4.d5","intro":"Weiß spielt schon im 3. Zug f3. Nutze, dass Sc3 fehlt.","notes":{"5":{"t":"3.f3: Weiß stützt e4 mit dem Bauern."},"6":{"t":"3...e5: Sofort, Weiß hat noch keinen Springer auf c3.","a":[["e5","d4","p"]]},"8":{"t":"4...c6: Greift d5 an.","a":[["c6","d5","p"]]},"10":{"t":"5...Le7: Ein ruhiger Königsindisch-Aufbau."},"12":{"t":"6...0-0: Engine etwa +0,5."}},"hints":{"6":"Ein Hebel im Zentrum.","8":"Greif die Spitze d5 an.","10":"Ein Läuferzug, der die Rochade vorbereitet.","12":"Der König zuerst."},"plans":{"me":["...cxd5, ...Sa6-c5 und ...Ld7.","...Sh5 und ...f5 gegen den Königsflügel."],"opp":["Weiß spielt Sbc3, Le3 und Dd2.","Raum am Damenflügel mit b4."]},"moves":["e4","d6","d4","Nf6","f3","e5","d5","c6","c4","Be7","Ne2","O-O"],"lvl":6,"side":"b","start":0,"ok":{"2":["c5","c6","e6","e5"],"4":["e5","Nd7","g6"],"6":["e6","a6","c6"],"8":["Be7","Nbd7","Bd7"],"10":["Na6","cxd5","Bd7"],"12":["Na6","h5","cxd5"]},"ev":[37,57,59,63,34,54,52,57,58,57,58,52],"final":55},{"id":"f2","title":"3.Ld3 e5","intro":"Weiß deckt e4 mit dem Läufer.","notes":{"6":{"t":"3...e5: Der Ld3 blockiert den d-Bauern.","a":[["e5","d4","p"]]},"8":{"t":"4...exd4: Tausch im Zentrum."},"10":{"t":"5...g6: Zurück zum Pirc-Plan. Engine etwa +0,4."}},"hints":{"6":"Ein Hebel im Zentrum.","8":"Tausch auf d4.","10":"Bereite den Läufer vor."},"plans":{"me":["...Lg7, ...0-0 und ...Te8 gegen e4."],"opp":["Weiß spielt Sc3, 0-0 und f4."]},"moves":["e4","d6","d4","Nf6","Bd3","e5","Nf3","exd4","Nxd4","g6","Nc3"],"lvl":6,"side":"b","start":0,"ok":{"2":["c6","e6","e5","c5"],"4":["e5","g6","Nd7"],"6":["Nc6","g6","Nbd7"],"8":["Nc6","Nbd7","Bg4"],"10":["Be7","Bd7","Nc6"]},"ev":[36,63,67,58,46,47,49,50,53,50,46],"final":44},{"id":"f3","title":"2.Sc3 Sf6 3.f4","intro":"Weiß spielt f4 ohne d4. Greif die Lücke an.","notes":{"6":{"t":"3...c5: Gegen f4 ohne d4 passt ...c5.","a":[["c5","d4","p"]]},"8":{"t":"4...g6: Jetzt der Läufer."},"10":{"t":"5...dxe5: Tausch. Engine etwa +0,1."}},"hints":{"6":"Verhindere d4 mit einem Bauern.","8":"Bereite den Läufer vor.","10":"Schlag den Bauern."},"plans":{"me":["...Sd5 zentral, ...Sc6 und ...Lg7."],"opp":["Weiß entwickelt mit Lc4 oder Lb5+ und will e5 halten."]},"moves":["e4","d6","Nc3","Nf6","f4","c5","Nf3","g6","e5","dxe5","fxe5"],"lvl":6,"side":"b","start":0,"ok":{"2":["c5","e5","c6","e6"],"4":["c5","Nd7","e5"],"6":["e5"]},"ev":[35,51,39,57,16,15,14,9,4,4,4],"final":10},{"id":"f4","title":"3.Sd2 e5","intro":"Weiß deckt e4 mit dem Springer.","notes":{"6":{"t":"3...e5: Der Sd2 deckt d4 nicht.","a":[["e5","d4","p"]]},"8":{"t":"4...g6: Der Läufer kommt nach g7."},"10":{"t":"5...dxe5: Engine etwa +0,4."}},"hints":{"6":"Ein Hebel im Zentrum.","8":"Bereite den Läufer vor.","10":"Schlag zurück."},"plans":{"me":["...Lg7, ...0-0, ...Sc6."],"opp":["Weiß spielt Lc4 und 0-0."]},"moves":["e4","d6","d4","Nf6","Nd2","e5","c3","g6","dxe5","dxe5","Ngf3"],"lvl":6,"side":"b","start":0,"ok":{"2":["c6","c5","e5","e6"],"4":["e5","Nd7","g6"],"6":["g6","Nbd7","Nc6"],"8":["Nc6","Be7","exd4"]},"ev":[30,64,62,59,25,42,40,42,39,46,37],"final":41},{"id":"s1","title":"Benoni-Struktur bis zum Durchbruch","intro":"Die lange Linie gegen 6.Ld3. Spiele den Damenflügelplan, bis die Taktik kommt.","notes":{"16":{"t":"8...Tb8: Vorbereitung von ...b5.","a":[["b7","b5","p"]]},"18":{"t":"9...Sc7: Stützt ...b5."},"20":{"t":"10...a6: Wieder ...b5."},"21":{"t":"11.a5: Weiß hält den b-Bauern fest. Dafür entsteht auf b5 ein Loch für deinen Springer.","m":["b5"]},"22":{"t":"11...Sb5: Das Loch auf b5 ist ein schöner Platz.","m":["b5"]},"24":{"t":"12...Sxc3: Tausch des Verteidigers von e4.","m":["e4"]},"26":{"t":"13...c4! Der Bauer greift den Ld3 an und öffnet die Diagonale.","a":[["c4","d3","p"],["g7","c3","p"]]},"28":{"t":"14...Sxe4: Schwarz gewinnt den Bauern zurück und der Lg7 trifft auf c3. Engine etwa +0,6.","a":[["g7","c3","p"]]}},"hints":{"16":"Ein Turm bereitet ...b5 vor.","18":"Der Springer stützt ...b5.","20":"Ein zweiter Bauer für ...b5.","22":"Ein Loch am Damenflügel.","24":"Tausch den Springer, der e4 deckt.","26":"Ein Bauernzug, der den Ld3 angreift.","28":"e4 ist nicht mehr gedeckt."},"plans":{"me":["Der Lg7 auf der offenen Diagonale gegen den Lc3.","...b5 nach dem Tausch."],"opp":["Weiß sucht Ld4 oder Lxg7.","f4-f5 gegen deinen König."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","f4","Bg7","Nf3","O-O","Bd3","Na6","O-O","c5","d5","Rb8","Kh1","Nc7","a4","a6","a5","Nb5","Bd2","Nxc3","Bxc3","c4","Bxc4","Nxe4"],"lvl":7,"side":"b","start":0,"ok":{"2":["c5","c6","e5","e6"],"4":["e5","c6","g6"],"6":["e5","e6","Nbd7"],"8":["c6"],"10":["c5"],"12":["Nc6","c5","a6"],"14":["Bg4","Nb4","Rb8"],"16":["c4","Bg4","Nb4"],"18":["b5","Nb4","Bg4"],"20":["Na6"],"24":["c4","e6"],"26":["e6"]},"ev":[33,57,57,56,59,74,75,67,64,64,66,89,79,74,80,76,74,82,67,77,72,65,63,64,66,68,71,59],"final":62},{"id":"s2","title":"Königsindisch: d5 gegen ...e5","intro":"Geschlossenes Zentrum. Spiele den Plan mit ...a5 und dem Springer auf g4.","notes":{"18":{"t":"9...Se7: Geschlossenes Zentrum."},"20":{"t":"10...Ld7: Der Läufer zieht sich zurück."},"22":{"t":"11...a5: Stoppt b4 und sichert c5.","m":["c5"]},"24":{"t":"12...Sg4: Der Springer greift den Le3 an. Engine etwa +0,4.","a":[["g4","e3","p"]]}},"hints":{"18":"Der Springer muss weg.","20":"Bring den Läufer in Sicherheit.","22":"Halte den b-Bauern auf.","24":"Greif den Läufer e3 an."},"plans":{"me":["...exf4 und ...Sf5 mit einem Prachtfeld auf e5.","...f5 im richtigen Moment."],"opp":["Weiß spielt Lxg4 und fxe5.","Mit Sd3 und Lf2 hält Weiß e5."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","Nf3","Bg7","Be2","O-O","O-O","Bg4","Be3","Nc6","Qd2","e5","d5","Ne7","Rad1","Bd7","Ne1","a5","f4","Ng4"],"lvl":7,"side":"b","start":0,"ok":{"2":["e5","e6","c6","c5"],"4":["e5","Nd7","g6"],"6":["e5","e6","Nc6"],"8":["c6","Nc6"],"10":["a6","c5","Nc6"],"12":["e5","a6","Nc6","c5"],"14":["Nbd7","e5","e6"],"16":["Bxf3","a6","Re8"],"18":["Bxf3"],"20":["Ne8","a6","Nd7"],"22":["Ng4","c6","Ne8"],"24":["Nc8"]},"ev":[34,59,60,57,65,71,64,66,60,45,49,58,63,65,38,45,42,43,35,40,45,39,50,33],"final":42},{"id":"t1","side":"w","start":12,"title":"Falle: 6...Sd5?? verliert eine Figur","intro":"Schwarz hat auf 6.e5 den Springer nach d5 gestellt. Du spielst Weiß.","notes":{"11":{"t":"6.e5: Der Sf6 hat kein gutes Feld."},"12":{"t":"6...Sd5?? Der Springer ist auf d5 nicht genug gedeckt.","m":["d5"]},"13":{"t":"7.Lxd5: Der Läufer schlägt die Figur.","m":["d5"]},"15":{"t":"8.Lb3: Eine Figur mehr. Etwa +4."}},"hints":{"13":"Wer schützt den Sd5?","15":"Der Läufer wird angegriffen."},"plans":{"me":["Mit Figur mehr entwickeln."],"opp":["Schwarz sucht Druck am Damenflügel."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","Bc4","Bg7","Qe2","O-O","e5","Nd5","Bxd5","c6","Bb3","b5"],"lvl":8,"ok":{"15":["Be4"]},"ev":[39,59,63,66,62,71,31,31,33,66,67,410,409,426,415,414],"final":414},{"id":"t2","title":"6.Lh6 Lxh6 7.Dxh6 b4","intro":"Weiß tauscht den Läufer. Nutze die Zeit für Gegenangriff.","notes":{"12":{"t":"6...Lxh6: Schwarz tauscht."},"14":{"t":"7...b4! Der Sc3 muss weg, dann hängt e4.","a":[["b4","c3","p"]]},"16":{"t":"8...Sxe4: Bauer gewonnen.","m":["e4"]},"18":{"t":"9...Lg4: Fesselt den Sf3."},"20":{"t":"10...e6: Schwarz hält den Mehrbauern und schließt die Diagonale zum Lg4. Engine 0,0: Weiß hat für den Bauern Entwicklungsvorsprung, und die Dh6 hält deinen König in der Mitte."}},"hints":{"12":"Tausch den Läufer.","14":"Wer deckt e4? Vertreibe ihn.","16":"Nimm den Bauern.","18":"Fessle den Springer.","20":"Ein ruhiger Bauernzug im Zentrum."},"plans":{"me":["...Sd7 und ...Df6 oder ...De7, König in der Mitte lassen.","Den Mehrbauern behalten, Figuren tauschen."],"opp":["Weiß spielt 0-0 und Te1 gegen e6.","Die Dame auf h6 bindet den Th8 an h7."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","Be3","c6","Qd2","b5","Bh6","Bxh6","Qxh6","b4","Nd1","Nxe4","Nf3","Bg4","Be2","e6"],"lvl":8,"side":"b","start":0,"ok":{"2":["c6","e6","c5","e5"],"4":["e5","g6","c6"],"6":["e5","e6","Nc6"],"8":["Bg7","a6","Nc6"],"10":["Nbd7","Bg7","Qc7"],"18":["Nf6","Qa5"],"20":["Qb6","d5","Bxf3"]},"ev":[36,58,60,60,65,78,75,72,71,69,-82,-3,0,-3,0,0,-13,-7,-11,0],"final":0},{"id":"m1","title":"Topalow mit Schwarz: Eröffnung","intro":"Spiele die Züge von Topalow gegen Kasparow nach. Der Aufbau ist genau dein Plan gegen den 150-Angriff.","notes":{"10":{"t":"5...c6: Keine Rochade, der König bleibt flexibel.","a":[["b7","b5","p"]]},"12":{"t":"6...b5: Raum am Damenflügel, die Drohung ...b4 liegt in der Luft.","a":[["b5","b4","p"]]},"14":{"t":"7...Sbd7: Flexibel, ...e5 und ...Sb6 sind vorbereitet.","a":[["e7","e5","p"]]},"16":{"t":"8...Lxh6: Schwarz tauscht selbst, statt den Läufer zurückzuziehen."},"18":{"t":"9...Lb7: Der Läufer geht auf die lange Diagonale, wo vorher der Lg7 stand.","a":[["b7","e4","p"]]},"20":{"t":"10...e5: Der Zentrumshebel.","a":[["e5","d4","p"]],"m":["d4"]},"22":{"t":"11...De7: Die Dame deckt e5 und macht Platz für die lange Rochade."},"24":{"t":"12...a6: Sichert b5, bevor der König nach links geht."},"26":{"t":"13...0-0-0: Lange Rochade. Der weiße Angriff am Königsflügel läuft so ins Leere."},"28":{"t":"14...exd4: Tausch im Zentrum, die e-Linie öffnet sich."},"30":{"t":"15...c5: Der Turm d4 wird mit Tempo vertrieben.","a":[["c5","d4","p"]]},"32":{"t":"16...Sb6: Engine etwa +0,5, eine normale Stellung. Erst danach wurde es scharf, siehe nächste Aufgabe."}},"hints":{"10":"Halte den König in der Mitte und bereite ...b5 vor.","12":"Raum am Damenflügel.","18":"Der Läufer sucht eine neue lange Diagonale.","20":"Der Hebel im Zentrum.","26":"Wohin mit dem König, wenn Weiß lang rochiert hat und am Königsflügel stürmt?","30":"Ein Bauernzug vertreibt den Turm."},"plans":{"me":["...Kb8, ...d5 und Druck auf e4 mit dem La8.","Die Springer nach c4 oder d5."],"opp":["Weiß spielt g3, Lh3 und Sa5 gegen den schwarzen König.","Ein Opfer auf d4 oder b5 liegt in der Luft."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","Be3","Bg7","Qd2","c6","f3","b5","Nge2","Nbd7","Bh6","Bxh6","Qxh6","Bb7","a3","e5","O-O-O","Qe7","Kb1","a6","Nc1","O-O-O","Nb3","exd4","Rxd4","c5","Rd1","Nb6"],"lvl":9,"side":"b","start":0,"ok":{"2":["e6","c5","e5","c6"],"4":["e5","g6","c6"],"6":["e5","e6","Nbd7"],"8":["c6","a6","Nc6"],"10":["O-O","a6","Ng4"],"12":["Nbd7"],"14":["h5","a5","h6"],"18":["Qb6","Qa5","b4"],"20":["Qb6","a6","Qc7"],"22":["a5","Qc7"],"24":["a5","O-O-O","Nb6"],"26":["exd4"],"30":["Nb6","Rhe8","d5"],"32":["Rhe8","Kb8","d5"]},"ev":[41,59,56,59,62,77,75,84,77,85,49,43,40,47,46,50,44,38,26,59,31,35,29,62,46,76,37,40,36,33,37,34],"final":45},{"id":"m2","side":"w","start":46,"title":"Kasparows Unsterbliche: 24.Txd4!!","intro":"Du spielst Kasparow. Finde alle weißen Züge der berühmten Kombination, Topalows Antworten kommen automatisch.","notes":{"46":{"t":"23...Dd6: Schwarz hat gerade d4 und d5 verteidigt. Jetzt kommt der Blitz."},"47":{"t":"24.Txd4!! Das berühmte Turmopfer. Nach 24...cxd4 öffnet sich der Weg für den zweiten Turm.","a":[["e1","e7","p"]]},"49":{"t":"25.Te7+! Noch ein Turm mit Schach. 25...Dxe7 scheitert an 26.Dxd4+ mit Mattangriff, darum geht der König nach vorn."},"51":{"t":"26.Dxd4+: Die Dame schlägt mit Schach und jagt den König aufs offene Brett."},"53":{"t":"27.b4+: Der Bauer treibt den König noch weiter nach vorn."},"55":{"t":"28.Dc3: Ein stiller Zug. Weiß droht Db3 matt.","a":[["c3","b3","p"]],"m":["b3"]},"57":{"t":"29.Ta7! Der Turm greift den La8 an und schneidet den König ab.","a":[["a7","a8","p"]]},"59":{"t":"30.Txb7: Der Läufer fällt."},"61":{"t":"31.Dxf6: Weiß holt Material zurück, der schwarze König bleibt im weißen Lager gefangen."},"63":{"t":"32.Dxa6+: Wieder Schach."},"65":{"t":"33.c3+! Noch ein Bauernopfer, der König muss weiter wandern."},"71":{"t":"36.Lf1!! Ein ruhiger Zug mitten im Angriff: Der Läufer lenkt die Dc4 ab. Kasparow gewann die Partie einige Züge später. Stockfish sieht Weiß hier klar vorn, etwa +3.","a":[["f1","c4","p"]]}},"hints":{"47":"Ein Opfer auf d4 öffnet Linien.","49":"Der zweite Turm kommt mit Schach.","51":"Die Dame schlägt mit Schach.","53":"Ein Bauer gibt Schach.","55":"Ein stiller Damenzug mit Mattdrohung auf b3.","57":"Der Turm greift den Läufer in der Ecke an.","65":"Ein Bauernopfer mit Schach.","71":"Ein stiller Läuferzug, der die schwarze Dame ablenkt."},"plans":{"me":["Der schwarze König steht auf d1 mitten im weißen Lager.","Nach 36...Td2 37.Td7! gewann Kasparow das Endspiel mit Mehrmaterial."],"opp":["Schwarz sucht Gegenspiel mit ...Td2 und Damenschachs.","Stockfish sieht Weiß klar vorn (etwa +3)."]},"moves":["e4","d6","d4","Nf6","Nc3","g6","Be3","Bg7","Qd2","c6","f3","b5","Nge2","Nbd7","Bh6","Bxh6","Qxh6","Bb7","a3","e5","O-O-O","Qe7","Kb1","a6","Nc1","O-O-O","Nb3","exd4","Rxd4","c5","Rd1","Nb6","g3","Kb8","Na5","Ba8","Bh3","d5","Qf4+","Ka7","Rhe1","d4","Nd5","Nbxd5","exd5","Qd6","Rxd4","cxd4","Re7+","Kb6","Qxd4+","Kxa5","b4+","Ka4","Qc3","Qxd5","Ra7","Bb7","Rxb7","Qc4","Qxf6","Kxa3","Qxa6+","Kxb4","c3+","Kxc3","Qa1+","Kd2","Qb2+","Kd1","Bf1"],"lvl":9,"ok":{"57":["Be6","Qc7"],"59":["Rxa6+","Qc7"]},"ev":[29,58,60,64,66,75,81,72,86,78,38,42,32,33,36,29,32,29,12,47,36,47,42,64,46,73,46,46,45,40,37,35,17,34,9,1,-1,-11,-57,-20,-21,-38,-36,-42,-38,-45,-51,0,0,0,0,0,0,0,0,0,0,0,0,105,112,139,215,250,251,258,266,266,257,273,268],"final":254}]}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script>
+{
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const LV = DATA.levels, TS = DATA.tasks;
+TS.forEach(t => { t.alt = t.alt || {}; t.hints = t.hints || {}; t.notes = t.notes || {}; t.ok = t.ok || {}; });
+const $ = id => document.getElementById(id);
+const svg = $('board'), side = $('side');
+const FILES = 'abcdefgh';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DE = s => s.replace(/O-O-O/g,'0-0-0').replace(/O-O/g,'0-0').replace(/N/g,'S').replace(/B/g,'L').replace(/R/g,'T').replace(/Q/g,'D').replace(/=D/,'=D');
+const strip = s => s.replace(/[+#!?]/g,'');
+const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+const PIRC = ['e4','d6','d4','Nf6','Nc3','g6'];
+const NOM = {p:'Bauer',n:'Springer',b:'Läufer',r:'Turm',q:'Dame',k:'König'};
+const ACC = {p:'den Bauern',n:'den Springer',b:'den Läufer',r:'den Turm',q:'die Dame',k:'den König'};
+const DAT = {p:'dem Bauern',n:'dem Springer',b:'dem Läufer',r:'dem Turm',q:'der Dame',k:'dem König'};
+const VAL = {p:1,n:3,b:3,r:5,q:9,k:100};
+const GLY = {k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+
+// ───────── Speicher
+let store = {solved:{}, opt:{eng:true, both:false, all:false}};
+try { const s = JSON.parse(localStorage.getItem('pirc-app-v1') || 'null'); if (s) store = Object.assign(store, s, {opt:Object.assign(store.opt, s.opt||{})}); } catch(e) {}
+const save = () => { try { localStorage.setItem('pirc-app-v1', JSON.stringify(store)); } catch(e) {} };
+
+// ───────── Zustand
+let view = 'L';          // L = Level, F = Freie Analyse
+let mode = 'task';       // task | ana
+let lvl = 1, T = null;
+let game = new Chess();
+let flip = true;
+let sel = null, drag = null, lastMove = null, hintSq = null, flash = null;
+let ti = 0, errors = 0, hints = 0, hintLvl = 0, status = 'play', fb = null, busy = false;
+let hist = [], cur = 0, baseFen = START_FEN;   // Analyse: Züge ab baseFen
+let lineRef = [];  // Zugfolge der Aufgabe (für Notizen in der Analyse)
+
+// ───────── Brett
+const xy = sq => { let f = FILES.indexOf(sq[0]), r = +sq[1]-1; if (flip) { f = 7-f; r = 7-r; } return [f*10+5, (7-r)*10+5]; };
+const sqAt = (c, r) => { let f = c, rk = 7-r; if (flip) { f = 7-f; rk = 7-rk; } return FILES[f] + (rk+1); };
+const COL = {p:'var(--plan)', t:'var(--threat)', e:'var(--eng)', h:'var(--warn)'};
+function draw(arrows = [], marks = []) {
+  const rows = game.fen().split(' ')[0].split('/');
+  let o = '<defs>' + Object.keys(COL).map(k => `<marker id="ah${k}" viewBox="0 0 10 10" refX="0" refY="5" markerUnits="userSpaceOnUse" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0L10,5L0,10z" fill="${COL[k]}"/></marker>`).join('') + '</defs>';
+  const dots = sel && !preMode() ? game.moves({square:sel, verbose:true}).map(m => m.to) : [];
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+    const s = sqAt(c, r), light = (c + r) % 2 === 0;
+    let fill = light ? 'var(--lt)' : 'var(--dk)';
+    if (lastMove && (s === lastMove.from || s === lastMove.to)) fill = light ? '#f6f69a' : '#bbcb44';
+    if (flash && flash.includes(s)) fill = '#e88a7d';
+    if (premove && (s === premove.from || s === premove.to)) fill = light ? '#b9d3ef' : '#7ea7d8';
+    if (sel === s) fill = '#7fb8e8';
+    o += `<rect x="${c*10}" y="${r*10}" width="10" height="10" fill="${fill}"/>`;
+  }
+  if (hintSq) { const [x, y] = xy(hintSq); o += `<circle cx="${x}" cy="${y}" r="4.6" fill="none" stroke="var(--warn)" stroke-width="1"/>`; }
+  marks.forEach(s => { const [x, y] = xy(s); o += `<rect x="${x-4.6}" y="${y-4.6}" width="9.2" height="9.2" fill="none" stroke="#f2c94c" stroke-width=".9" rx="1"/>`; });
+  o += `<rect x="-5" y="0" width="5" height="85" fill="var(--panel)"/><rect x="0" y="80" width="80" height="5" fill="var(--panel)"/>`;
+  for (let i = 0; i < 8; i++) {
+    const fl = flip ? FILES[7-i] : FILES[i], rk = flip ? i+1 : 8-i;
+    o += `<text class="coord" x="${i*10+5}" y="82.6" fill="var(--ink)">${fl}</text><text class="coord" x="-2.5" y="${i*10+5}" fill="var(--ink)">${rk}</text>`;
+  }
+
+  rows.forEach((row, ri) => { let f = 0; for (const ch of row) { if (/\d/.test(ch)) { f += +ch; continue; }
+    const s = FILES[f] + (8-ri); f++;
+    if (drag && drag.moved && drag.from === s) continue;
+    const [x, y] = xy(s), w = ch === ch.toUpperCase();
+    o += `<text class="pc ${w?'w':'b'}" x="${x}" y="${y+.4}" font-size="8.6">${GLY[ch.toLowerCase()]}&#xFE0E;</text>`; } });
+  dots.forEach(s => { const [x, y] = xy(s); o += game.get(s) ? `<circle cx="${x}" cy="${y}" r="4.4" fill="none" stroke="rgba(0,0,0,.25)" stroke-width=".9"/>` : `<circle cx="${x}" cy="${y}" r="1.5" fill="rgba(0,0,0,.25)"/>`; });
+  arrows.forEach(([a, b, k]) => {  // alle Pfeile gleich: gleiche Breite, gleiche Spitze; Springerzüge als L
+    const [x1, y1] = xy(a), [x2, y2] = xy(b), dx = x2-x1, dy = y2-y1;
+    const knight = (Math.abs(dx) === 10 && Math.abs(dy) === 20) || (Math.abs(dx) === 20 && Math.abs(dy) === 10);
+    const [cx, cy] = knight ? (Math.abs(dy) > Math.abs(dx) ? [x1, y2] : [x2, y1]) : [x1, y1];
+    const lx = x2-cx, ly = y2-cy, d = Math.hypot(lx, ly), ex = x2 - lx/d*3.6, ey = y2 - ly/d*3.6;
+    const path = knight ? `M${x1} ${y1}L${cx} ${cy}L${ex} ${ey}` : `M${x1} ${y1}L${ex} ${ey}`;
+    o += `<path d="${path}" fill="none" stroke="${COL[k]}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".85" marker-end="url(#ah${k})"/>`;
+  });
+  if (drag && drag.moved) { const p = game.get(drag.from); if (p) o += `<text class="pc ${p.color}" x="${drag.x}" y="${drag.y+.4}" font-size="9.4">${GLY[p.type]}&#xFE0E;</text>`; }
+  svg.innerHTML = o;
+}
+let lastArrows = [], lastMarks = [];
+const redraw = (a = lastArrows, m = lastMarks) => { lastArrows = a; lastMarks = m; draw(a, m); };
+
+// ───────── Eingabe am Brett (klicken oder ziehen)
+function svgPoint(e) { const r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 85 - 5, (e.clientY - r.top) / r.height * 85]; }
+function sqFromPoint([x, y]) { if (x < 0 || y < 0 || x >= 80 || y >= 80) return null; return sqAt(Math.floor(x/10), Math.floor(y/10)); }
+let premove = null;  // {from,to}: Vorauszug, solange der Gegner in der Aufgabe noch zieht
+const preMode = () => mode === 'task' && status === 'play' && busy && !store.opt.both && game.turn() !== T.side;
+const moverColor = () => preMode() ? T.side : game.turn();
+function canMove() {
+  if (preMode()) return true;
+  if (busy) return false;
+  if (mode === 'ana') return true;
+  return status === 'play' && userTurn();
+}
+svg.addEventListener('pointerdown', e => {
+  const p = svgPoint(e), s = sqFromPoint(p); if (!s || !canMove()) return;
+  const pc = game.get(s), mc = moverColor();
+  if (sel && sel !== s && !(pc && pc.color === mc)) { attempt(sel, s); return; }
+  if (pc && pc.color === mc) { if (premove) premove = null; sel = s; drag = {from:s, x:p[0], y:p[1], moved:false}; svg.setPointerCapture(e.pointerId); redraw(); }
+  else { sel = null; premove = null; redraw(); }
+});
+svg.addEventListener('pointermove', e => { if (!drag) return; const p = svgPoint(e);
+  if (!drag.moved && Math.hypot(p[0]-drag.x, p[1]-drag.y) < 3) return; drag.moved = true; drag.x = p[0]; drag.y = p[1]; redraw(); });
+svg.addEventListener('pointerup', e => { if (!drag) return; const d = drag; drag = null; const s = sqFromPoint(svgPoint(e));
+  if (d.moved && s && s !== d.from) attempt(d.from, s); else redraw(); });
+svg.addEventListener('pointercancel', () => { drag = null; redraw(); });
+
+function attempt(from, to) {
+  const pc = game.get(from);
+  if (preMode()) { sel = null; premove = {from, to}; redraw(); return; }
+  const promo = pc && pc.type === 'p' && (to[1] === '8' || to[1] === '1') ? 'q' : undefined;
+  const legal = game.moves({square:from, verbose:true}).find(m => m.to === to);
+  sel = null;
+  if (!legal) { redraw(); return; }
+  if (mode === 'task') taskMove(from, to, promo); else anaMove({from, to, promotion:promo});
+}
+
+// ───────── Engine
+const ENG = {w:null, ok:false, failed:false, searching:false, job:null, next:null, cache:new Map(), tried:0};
+// Stockfish 17.1 (asm.js-Build, läuft ohne WebAssembly) aus dem npm-Paket stockfish, über ein CDN in einem Web Worker
+const SF_URLS = ['https://cdn.jsdelivr.net/npm/stockfish@17.1.0/src/stockfish-17.1-asm-341ff22.js', 'https://unpkg.com/stockfish@17.1.0/src/stockfish-17.1-asm-341ff22.js'];
+function engStart() {
+  const url = SF_URLS[ENG.tried];
+  try { ENG.w = new Worker(URL.createObjectURL(new Blob([`importScripts(${JSON.stringify(url)});`], {type:'application/javascript'}))); } catch (e) { engFail(); return; }
+  ENG.w.onmessage = e => engLine(String(e.data));
+  ENG.w.onerror = () => engFail();
+  ENG.timer = setTimeout(() => { if (!ENG.ok) engFail(); }, 90000);
+  ENG.w.postMessage('uci');
+}
+function engFail() {
+  clearTimeout(ENG.timer); try { ENG.w && ENG.w.terminate(); } catch (e) {}
+  ENG.w = null; ENG.searching = false;
+  if (++ENG.tried < SF_URLS.length) { engStart(); return; }
+  ENG.failed = true; if (mode === 'ana') renderEng(); else renderSide();
+}
+function engSend(s) { ENG.w && ENG.w.postMessage(s); }
+function engLine(l) {
+  if (l === 'uciok') { engSend('setoption name Hash value 32'); engSend('isready'); return; }
+  if (l === 'readyok' && !ENG.ok) { ENG.ok = true; clearTimeout(ENG.timer); engKick(); return; }
+  const J = ENG.job; if (!J) return;
+  if (l.startsWith('info') && l.includes(' pv ')) {
+    const t = l.split(' '), g = k => t[t.indexOf(k)+1];
+    const mp = t.includes('multipv') ? +g('multipv') : 1, dep = +g('depth');
+    let sc; const si = t.indexOf('score');
+    if (t[si+1] === 'cp') sc = {cp:+t[si+2]}; else sc = {mate:+t[si+2]};
+    if (t[si+3] === 'lowerbound' || t[si+3] === 'upperbound') return;
+    const pv = t.slice(t.indexOf('pv')+1);
+    if (J.turn === 'b') { if ('cp' in sc) sc.cp = -sc.cp; else sc.mate = -sc.mate; }
+    J.lines[mp-1] = {sc, pv, dep}; J.depth = Math.max(J.depth, dep);
+    if (mp === 1) J.top = dep;
+    J.onUpdate && throttle(J);
+  } else if (l.startsWith('bestmove')) {
+    ENG.searching = false; ENG.job = null;
+    if (!J.stopped) { J.done = true; storeCache(J); J.onUpdate && J.onUpdate(J); J.onDone && J.onDone(J); }
+    engKick();
+  }
+}
+let thr = 0; function throttle(J) { const n = performance.now(); if (n - thr > 180) { thr = n; storeCache(J); J.onUpdate(J); } else { clearTimeout(throttle.t); throttle.t = setTimeout(() => { if (ENG.job === J) { storeCache(J); J.onUpdate(J); } }, 200); } }
+function storeCache(J) {
+  if (!J.lines[0] || J.lines.length < Math.min(J.mpv, J.legal)) return;
+  const c = ENG.cache.get(J.key); if (c && c.depth > J.top) return;
+  ENG.cache.set(J.key, {depth:J.top, lines:J.lines.slice(0, J.mpv).filter(Boolean), done:J.done});
+}
+function analyse(fen, o) {  // o: {mpv, depth, ms, onUpdate, onDone, key}
+  const g = new Chess(fen);
+  const J = Object.assign({fen, turn:fen.split(' ')[1], lines:[], depth:0, top:0, key:(o.key||'')+fen, legal:g.moves().length}, o);
+  if (ENG.job) { ENG.job.stopped = true; }
+  ENG.next = J; if (ENG.searching) engSend('stop'); else engKick();
+  return J;
+}
+function engKick() {
+  if (!ENG.ok || ENG.searching || !ENG.next) return;
+  const J = ENG.next; ENG.next = null; ENG.job = J;
+  if (J.legal === 0) { J.done = true; ENG.job = null; J.onUpdate && J.onUpdate(J); J.onDone && J.onDone(J); engKick(); return; }
+  ENG.searching = true;
+  engSend('setoption name MultiPV value ' + Math.min(J.mpv, J.legal));
+  engSend('position fen ' + J.fen);
+  engSend(`go depth ${J.depth0 || 18} movetime ${J.ms || 3000}`);
+}
+function stopEngine() { ENG.next = null; if (ENG.job) ENG.job.stopped = true; if (ENG.searching) engSend('stop'); }
+
+// Bewertung als Zahl aus Sicht von Weiß, Matt als großer Wert
+const num = sc => 'cp' in sc ? sc.cp : (sc.mate > 0 ? 10000 - sc.mate : -10000 - sc.mate);
+function fmt(sc) {
+  if (!sc) return '…';
+  if ('mate' in sc) return (sc.mate > 0 ? '+' : sc.mate < 0 ? '−' : '') + 'M' + Math.abs(sc.mate);
+  const v = sc.cp / 100; return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(2).replace('.', ',');
+}
+function setBar(sc) {
+  const w = $('evw'), t = $('evt'), b = $('evb');
+  if (!sc) { t.textContent = ''; b.textContent = ''; return; }
+  let p; if ('mate' in sc) p = sc.mate > 0 ? 100 : sc.mate < 0 ? 0 : (game.turn() === 'w' ? 0 : 100);
+  else p = 50 + 50 * (2 / (1 + Math.exp(-0.0045 * sc.cp)) - 1);
+  p = Math.max(3, Math.min(97, p));
+  w.style.height = p + '%'; w.style.top = flip ? '0' : 'auto'; w.style.bottom = flip ? 'auto' : '0';
+  const whiteBetter = num(sc) >= 0, whiteAtBottom = !flip;
+  const el = whiteBetter === whiteAtBottom ? b : t, other = el === b ? t : b;
+  el.textContent = fmt(sc); other.textContent = ''; el.style.color = whiteBetter ? '#222' : '#eee';
+}
+
+// ───────── Züge beschreiben (Ideen)
+function pvSan(fen, pv, n) {
+  const g = new Chess(fen), out = [];
+  for (const u of pv.slice(0, n)) { const m = g.move({from:u.slice(0,2), to:u.slice(2,4), promotion:u[4]}); if (!m) break; out.push(m); }
+  return out;
+}
+function pvText(fen, moves) {
+  const [, turn, , , , fm] = fen.split(' '); let mv = +fm, w = turn === 'w', s = '';
+  moves.forEach((m, i) => { if (w) s += mv + '.' + DE(m.san) + ' '; else { s += (i === 0 ? mv + '...' : '') + DE(m.san) + ' '; mv++; } w = !w; });
+  return s.trim();
+}
+function nullFen(fen) {
+  const p = fen.split(' '); p[1] = p[1] === 'w' ? 'b' : 'w'; p[3] = '-'; const f = p.join(' ');
+  const g = new Chess(); if (!g.load(f)) return null;
+  // Der Gegner darf nicht im Schach stehen (sonst wäre der König schlagbar)
+  const t = new Chess(fen); if (t.in_check()) return null;
+  return f;
+}
+function attackedBy(fen, sq) {  // Figuren, die die Figur auf sq nach dem Zug angreift
+  const nf = nullFen(fen); if (!nf) return [];
+  const g = new Chess(nf); return g.moves({square:sq, verbose:true}).filter(m => m.captured).map(m => ({sq:m.to, t:m.captured}));
+}
+function defended(fen, sq) {  // ist sq von der Seite verteidigt, der die Figur gehört?
+  const g = new Chess(fen), pc = g.get(sq); if (!pc) return false;
+  const g2 = new Chess(fen); g2.remove(sq); g2.put({type:'q', color:pc.color === 'w' ? 'b' : 'w'}, sq);
+  const p = g2.fen().split(' '); p[1] = pc.color; p[3] = '-';
+  const g3 = new Chess(); if (!g3.load(p.join(' '))) return false;
+  return g3.moves({verbose:true}).some(m => m.to === sq);
+}
+function idea(fen, m, g) {
+  const parts = [], me = m.color, back = me === 'w' ? '1' : '8';
+  if (m.flags.includes('k') || m.flags.includes('q')) parts.push('rochiert, der König kommt in Sicherheit');
+  else if (m.captured) parts.push('schlägt ' + ACC[m.captured] + ' auf ' + m.to);
+  if (m.promotion) parts.push('wandelt in eine Dame um');
+  const after = g.fen();
+  if (g.in_checkmate()) { parts.push('setzt matt'); return parts.join(', '); }
+  if (g.in_check()) parts.push('mit Schach');
+  if (m.piece === 'p' && !m.captured) {
+    const lever = attackedBy(after, m.to).filter(a => a.t === 'p');
+    if (lever.length) parts.push('Bauernhebel gegen ' + lever.map(a => a.sq).join(' und '));
+  }
+  const tg = attackedBy(after, m.to).filter(a => a.t !== 'k' && (VAL[a.t] > VAL[m.piece] || !defended(after, a.sq)) && !(m.piece === 'p' && a.t === 'p'));
+  if (tg.length) parts.push('greift ' + tg.slice(0, 2).map(a => ACC[a.t] + ' auf ' + a.sq).join(' und ') + ' an');
+  if (!parts.length) {
+    if ((m.piece === 'n' || m.piece === 'b') && m.from[1] === back) parts.push('entwickelt ' + ACC[m.piece]);
+    else if (m.piece === 'n' && ['d4','e4','d5','e5','c5','f5','c4','f4'].includes(m.to)) parts.push('stellt den Springer auf ein starkes Feld (' + m.to + ')');
+    else if (m.piece === 'r' && (m.to[0] !== m.from[0])) parts.push('bringt den Turm auf die ' + m.to[0] + '-Linie');
+    else if (m.piece === 'p' && ['d','e','c','f'].includes(m.to[0])) parts.push('gewinnt Raum im Zentrum');
+    else if (m.piece === 'p') parts.push('Bauernzug am ' + ('abc'.includes(m.to[0]) ? 'Damenflügel' : 'fgh'.includes(m.to[0]) ? 'Königsflügel' : 'Zentrum'));
+    else parts.push(NOM[m.piece] + ' nach ' + m.to);
+  }
+  return parts.join(', ');
+}
+function lineIdea(fen, pv) {
+  const g = new Chess(fen), ms = [];
+  for (const u of pv.slice(0, 5)) { const before = g.fen(); const m = g.move({from:u.slice(0,2), to:u.slice(2,4), promotion:u[4]}); if (!m) break; ms.push({m, txt:idea(before, m, g)}); }
+  return ms;
+}
+
+// ───────── Aufgaben
+const userSide = () => T.side;
+const userTurn = () => store.opt.both || game.turn() === T.side;
+const solvedIn = n => TS.filter(t => t.lvl === n && store.solved[t.id]).length;
+const countIn = n => TS.filter(t => t.lvl === n).length;
+const unlocked = n => store.opt.all || n === 1 || solvedIn(n-1) >= Math.ceil(countIn(n-1) / 2);
+
+function renderLevels() {
+  $('levels').innerHTML = LV.map(L => { const s = solvedIn(L.n), c = countIn(L.n), u = unlocked(L.n);
+    return `<button class="lv ${u?'':'lock'}" data-lv="${L.n}" aria-pressed="${L.n===lvl}" ${u?'':'aria-disabled="true"'}><b>Level ${L.n}: ${esc(L.name)}</b><small>${u ? `${s} von ${c} gelöst` : 'gesperrt'}</small><div class="bar"><i style="width:${c?s/c*100:0}%"></i></div></button>`; }).join('');
+  $('chips').innerHTML = TS.filter(t => t.lvl === lvl).map(t => { const st = store.solved[t.id];
+    return `<button data-t="${t.id}" aria-pressed="${T && T.id===t.id}">${esc(t.title)}${st ? ` <span class="st" aria-label="${st} Sterne">${'★'.repeat(st)}</span>` : ''}</button>`; }).join('');
+}
+function loadTask(id) {
+  stopEngine(); clearTimeout(oppT);
+  T = TS.find(t => t.id === id) || TS[0]; lvl = T.lvl;
+  game = new Chess(); T.moves.slice(0, T.start).forEach(m => game.move(m));
+  ti = T.start; errors = 0; hints = 0; hintLvl = 0; status = 'play'; fb = null; hintSq = null; flash = null; sel = null; premove = null;
+  mode = 'task'; flip = T.side === 'b';
+  const mv = game.history({verbose:true}); lastMove = mv[mv.length-1] || null;
+  if (T.start) { const n0 = noteFor(ti); fb = {k:'info', h:`<p>Die Partie ist bis hier vorgespielt. Du bist am Zug.</p>` + (n0 ? `<p>${esc(n0.t)}</p>` : '')}; }
+  renderLevels(); showNote(); renderSide(); evalTask();
+  if (!userTurn()) { busy = true; oppT = setTimeout(oppMove, 650); }
+  snap();
+}
+let oppT = null;
+function noteFor(ply) { return T.notes[ply]; }
+function showNote() {
+  const n = noteFor(ti);
+  redraw(n ? n.a || [] : [], n ? n.m || [] : []);
+}
+function taskMove(from, to, promotion) {
+  const m = game.move({from, to, promotion}); if (!m) return;
+  const want = T.moves[ti];
+  if (strip(m.san) === strip(want)) {
+    ti++; lastMove = m; hintSq = null; hintLvl = 0; flash = null;
+    const n = noteFor(ti);
+    fb = {k:'good', h:`<p><b>Richtig: ${esc(DE(m.san))}</b></p>` + (n ? `<p>${esc(n.t)}</p>` : '')};
+    afterStep();
+  } else {
+    game.undo(); errors++;
+    const alt = (T.alt[ti+1] || {})[strip(m.san)] || (T.alt[ti+1] || {})[m.san];
+    const ok = (T.ok[ti+1] || []).map(strip).includes(strip(m.san));
+    let h = `<p><b>${esc(DE(m.san))} ist nicht der Zug dieser Linie.</b></p>`;
+    if (alt) h += `<p>${esc(alt)}</p>`;
+    else if (ok) h += `<p>Stockfish hält ${esc(DE(m.san))} hier für etwa gleich gut. In dieser Aufgabe lernst du aber einen anderen Zug. Versuch es noch einmal.</p>`;
+    else h += `<p>Denk an den Plan dieses Systems und versuch es noch einmal. Mit „Tipp“ bekommst du Hilfe.</p>`;
+    fb = {k:'bad', h}; flash = [from, to]; renderSide(); redraw();
+    setTimeout(() => { flash = null; redraw(); }, 600);
+  }
+}
+function afterStep() {
+  showNote(); renderSide(); evalTask();
+  if (ti >= T.moves.length) { finish(); return; }
+  if (!userTurn()) { busy = true; oppT = setTimeout(oppMove, 650); }
+}
+function oppMove() {
+  busy = false; if (mode !== 'task' || status !== 'play' || ti >= T.moves.length) return;
+  const m = game.move(T.moves[ti]); if (!m) return; ti++; lastMove = m;
+  const n = noteFor(ti);
+  if (n) fb = {k:'info', h:`<p><b>${esc(DE(m.san))}</b></p><p>${esc(n.t)}</p>`};
+  const pm = premove; premove = null;
+  afterStep();
+  if (pm && status === 'play' && userTurn()) setTimeout(() => {  // Vorauszug ausführen, wenn er jetzt legal ist
+    if (status !== 'play' || !userTurn()) return;
+    if (game.moves({square:pm.from, verbose:true}).some(x => x.to === pm.to)) attempt(pm.from, pm.to); else redraw();
+  }, 120);
+}
+function hint() {
+  if (status !== 'play' || !userTurn()) return;
+  const g = new Chess(game.fen()), m = g.move(T.moves[ti]); if (!m) return;
+  hints++; hintLvl = Math.min(hintLvl + 1, 3);
+  const custom = T.hints[ti+1];
+  if (hintLvl === 1) fb = {k:'info', h:`<p><b>Tipp:</b> ${esc(custom || 'Ziehe mit ' + ({p:'einem Bauern',n:'einem Springer',b:'einem Läufer',r:'einem Turm',q:'der Dame',k:'dem König'})[m.piece] + '.')}</p>`};
+  if (hintLvl === 2) { hintSq = m.from; fb = {k:'info', h:`<p><b>Tipp 2:</b> Die markierte Figur auf ${m.from} zieht.${custom ? ' ' + esc(custom) : ''}</p>`}; }
+  if (hintLvl === 3) { hintSq = m.from; fb = {k:'info', h:`<p><b>Tipp 3:</b> Der Pfeil zeigt den Zug. Spiel ihn jetzt selbst.</p>`}; renderSide(); redraw([[m.from, m.to, 'h']], []); return; }
+  renderSide(); redraw();
+}
+function showSolution() {
+  if (status !== 'play' || !userTurn()) return;
+  hints += 2;
+  const g = new Chess(game.fen()), m = g.move(T.moves[ti]);
+  taskMove(m.from, m.to, m.promotion);
+}
+function finish() {
+  status = 'done'; busy = false;
+  const stars = errors === 0 && hints === 0 ? 3 : errors + hints <= 2 ? 2 : 1;
+  store.solved[T.id] = Math.max(store.solved[T.id] || 0, stars); save();
+  fb = {k:'good', h:`<p><b>Zugfolge geschafft!</b> ${'★'.repeat(stars)}${'☆'.repeat(3-stars)} · ${errors} Fehler, ${hints} Tipps.</p>` + `<p>Jetzt bist du im Analyse-Modus: Spiel Züge für beide Seiten, geh vor und zurück und sieh, was Stockfish dazu sagt.</p>`};
+  baseFen = START_FEN; lineRef = T.moves.slice(); hist = T.moves.slice(); cur = hist.length;
+  mode = 'ana'; renderLevels(); setPos(cur, true);
+}
+function evalTask() {
+  const fen = game.fen(), c = ENG.cache.get('E' + fen) || ENG.cache.get(fen);
+  if (c) setBar(c.lines[0].sc);
+  analyse(fen, {key:'E', mpv:1, depth0:16, ms:1500, onUpdate:J => { if (game.fen() === J.fen && J.lines[0]) setBar(J.lines[0].sc); }});
+}
+
+// ───────── Analyse
+function posAt(k) { const g = new Chess(baseFen); const ms = []; for (let i = 0; i < k; i++) { const m = g.move(hist[i]); if (!m) break; ms.push(m); } return {g, ms}; }
+let anaJob = null, thrJob = null, threat = null, cls = null;
+function setPos(k, keepFb) {
+  cur = Math.max(0, Math.min(hist.length, k));
+  const {g, ms} = posAt(cur); game = g; lastMove = ms[ms.length-1] || null; sel = null; hintSq = null;
+  if (!keepFb && view !== 'F' && T) fb = null;
+  threat = null; cls = null; anaJob = null;
+  const n = noteHere();
+  redraw(n ? n.a || [] : [], n ? n.m || [] : []);
+  renderSide(); runAna(); snap();
+}
+function onLine() { for (let i = 0; i < cur; i++) if (strip(hist[i]) !== strip(lineRef[i] || '')) return false; return baseFen === START_FEN && view !== 'F'; }
+function noteHere() { return T && view !== 'F' && onLine() ? T.notes[cur] : null; }
+function anaMove(mv) {
+  const m = new Chess(game.fen()).move(mv); if (!m) return;
+  if (hist[cur] && strip(hist[cur]) === strip(m.san)) { setPos(cur + 1); return; }
+  hist = hist.slice(0, cur); hist.push(m.san); setPos(cur + 1);
+}
+function runAna() {
+  const fen = game.fen(), prevFen = cur > 0 ? posAt(cur - 1).g.fen() : null, played = lastMove;
+  const show = J => {
+    if (game.fen() !== fen) return;
+    if (J.lines[0]) setBar(J.lines[0].sc);
+    anaJob = J; classify(prevFen, played, J); renderEng();
+  };
+  const c = ENG.cache.get(fen);
+  if (c && c.done) { show({fen, lines:c.lines, top:c.depth, done:true}); afterMain(fen); return; }
+  anaJob = null; renderAna();
+  analyse(fen, {mpv:4, depth0:22, ms:4500, onUpdate:show, onDone:() => afterMain(fen)});
+}
+function afterMain(fen) {
+  if (game.fen() !== fen || game.game_over()) return;
+  const nf = nullFen(fen); if (!nf) { threat = {none:'check'}; renderEng(); return; }
+  const c = ENG.cache.get('T' + nf);
+  const showT = J => { if (game.fen() !== fen || !J.lines[0]) return; threat = {fen:nf, line:J.lines[0], dep:J.top}; renderEng(); };
+  if (c && c.done) { showT({lines:c.lines, top:c.depth}); return; }
+  analyse(nf, {key:'T', mpv:1, depth0:14, ms:1500, onUpdate:showT});
+}
+function classify(prevFen, m, J) {
+  if (!prevFen || !m || !J.lines[0] || J.top < 10) return;
+  const pc = ENG.cache.get(prevFen) || ENG.cache.get('E' + prevFen); if (!pc || !pc.lines[0] || pc.depth < 10) { cls = null; return; }
+  const sgn = m.color === 'w' ? 1 : -1;
+  const best = pc.lines[0], bestUci = best.pv[0], myUci = m.from + m.to + (m.promotion || '');
+  const loss = Math.max(0, (num(best.sc) - num(J.lines[0].sc)) * sgn);
+  const rank = pc.lines.findIndex(l => l.pv[0] === myUci);
+  let k, t;
+  if (myUci === bestUci || loss <= 15) { k = 'best'; t = 'Bester Zug'; }
+  else if (loss <= 40) { k = 'ok'; t = 'Guter Zug'; }
+  else if (loss <= 90) { k = 'inacc'; t = 'Ungenau'; }
+  else if (loss <= 200) { k = 'bad'; t = 'Fehler'; }
+  else { k = 'bad'; t = 'Grober Fehler'; }
+  const bm = pvSan(prevFen, [bestUci], 1)[0];
+  cls = {k, t, san:m.san, loss, rank, best:bm ? bm.san : '', same:myUci === bestUci};
+}
+
+// ───────── Seitenleiste
+function moveListHtml() {
+  const [, turn, , , , fm] = baseFen.split(' '); let mvn = +fm, w = turn === 'w', h = '';
+  hist.forEach((s, i) => {
+    if (w) h += `<b>${mvn}.</b>`; else if (i === 0) h += `<b>${mvn}...</b>`;
+    const offLine = view !== 'F' && T && (i >= lineRef.length || strip(lineRef[i]) !== strip(s) || hist.slice(0, i).some((x, j) => strip(x) !== strip(lineRef[j])));
+    h += `<span data-p="${i+1}" class="${i+1===cur?'on':''} ${offLine?'side':''}">${esc(DE(s))}</span>`;
+    if (!w) mvn++; w = !w;
+  });
+  return h;
+}
+function taskMovesHtml() {
+  let h = '';
+  for (let i = 0; i < ti; i++) { if (i % 2 === 0) h += `<b>${i/2+1}.</b>`; h += `<span class="${i < T.start ? 'pre' : ''} ${i+1===ti?'on':''}">${esc(DE(T.moves[i]))}</span>`; }
+  if (ti < T.moves.length) { if (ti % 2 === 0) h += `<b>${ti/2+1}.</b>`; h += `<span class="q">?</span>`; }
+  return h;
+}
+function plansHtml() {
+  if (!T || view === 'F') return '';
+  const me = T.side === 'b' ? 'Schwarz' : 'Weiß', op = T.side === 'b' ? 'Weiß' : 'Schwarz';
+  const endTxt = cur === T.moves.length && onLine() ? '' : ' <span class="msg">(gilt für die Endstellung der Aufgabe)</span>';
+  return `<h3>Pläne laut Trainer${endTxt}</h3><div class="plans"><div class="me"><h4>Plan ${me} (du)</h4><ul>${T.plans.me.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div><div class="op"><h4>Plan ${op}</h4><ul>${T.plans.opp.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div></div>`;
+}
+function renderSide() {
+  ['bStart','bPrev','bNext','bEnd'].forEach(id => $(id).disabled = mode !== 'ana');
+  if (mode === 'task') return renderTask();
+  renderAna();
+}
+function renderTask() {
+  const L = LV.find(l => l.n === T.lvl), myMoves = T.moves.slice(T.start).filter((_, i) => ((T.start + i) % 2 === 0) === (T.side === 'w')).length;
+  const done = T.moves.slice(T.start, ti).filter((_, i) => ((T.start + i) % 2 === 0) === (T.side === 'w')).length;
+  side.innerHTML = `<span class="tag">${view === 'M' ? 'Gemischt · ' : ''}Level ${T.lvl} · ${esc(L.name)} · du spielst ${T.side === 'b' ? 'Schwarz' : 'Weiß'}</span>
+  <h2>${esc(T.title)}</h2><p style="margin:0 0 6px">${esc(T.intro)}</p>
+  <div class="moves">${taskMovesHtml()}</div>
+  <p class="prog">${store.opt.both ? 'Du ziehst für beide Seiten.' : `Dein Zug ${Math.min(done + 1, myMoves)} von ${myMoves}.`} ${ENG.failed ? '' : 'Die Leiste links zeigt die Bewertung.'}</p>
+  ${fb ? `<div class="fb ${fb.k}">${fb.h}</div>` : `<div class="fb info"><p>Zieh eine Figur oder klicke Figur und Zielfeld an. Während der Gegner zieht, kannst du schon vorausziehen (Premove, blau markiert).</p></div>`}
+  <div class="ctrl"><button id="tHint">Tipp</button><button id="tSol">Zug zeigen</button><button id="tRe">Neu starten</button><button id="tNext" class="pri">Nächste Aufgabe</button></div>
+  <label class="sw"><input type="checkbox" id="oBoth" ${store.opt.both ? 'checked' : ''}> Auch die Züge des Gegners selbst ziehen</label>`;
+}
+function renderAna() {
+  if (mode !== 'ana') return;
+  ['bStart','bPrev','bNext','bEnd'].forEach(id => $(id).disabled = false);
+  const J = anaJob, turn = game.turn(), tn = turn === 'w' ? 'Weiß' : 'Schwarz', on = store.opt.eng;
+  let h = '';
+  if (view !== 'F' && T) h += `<span class="tag">${view === 'M' ? 'Gemischt · ' : ''}Analyse · ${esc(T.title)}</span>`;
+  else h += `<span class="tag">Freie Analyse</span>`;
+  h += fb ? `<div class="fb ${fb.k}">${fb.h}</div>` : '';
+  h += `<div class="moves">${moveListHtml()}</div>`;
+  const n = noteHere(); if (n) h += `<div class="fb info"><p>${esc(n.t)}</p></div>`;
+  h += `<div id="engBox">${engHtml()}</div>`;
+  h += plansHtml();
+  h += `<div class="ctrl">${view !== 'F' && T ? `<button id="aLine">Zur Endstellung der Aufgabe</button><button id="aRe">Aufgabe neu</button><button id="tNext" class="pri">Nächste Aufgabe</button>` : `<button id="fPirc">Pirc-Grundstellung</button><button id="fStart">Grundstellung</button>`}</div>`;
+  if (view === 'F') h += `<div class="fen"><input id="fenIn" aria-label="FEN eingeben" placeholder="FEN einfügen" value="${esc(game.fen())}"><button id="fenGo">Laden</button></div>`;
+  side.innerHTML = h;
+  engArrows();
+}
+function engArrows() {
+  const J = anaJob, on = store.opt.eng;
+  const arrows = []; const nn = noteHere(); if (nn && nn.a) arrows.push(...nn.a);
+  if (on && J && J.lines[0]) { J.lines.slice(0, 4).forEach((l, i) => { if (l && l.pv[0]) arrows.push([l.pv[0].slice(0,2), l.pv[0].slice(2,4), 'e', i ? .9 : 1.8]); }); }
+  if (on && threat && threat.line && threat.line.pv[0]) arrows.push([threat.line.pv[0].slice(0,2), threat.line.pv[0].slice(2,4), 't', 1.1]);
+  redraw(arrows, nn ? nn.m || [] : []);
+}
+function engHtml() {
+  const J = anaJob, turn = game.turn(), tn = turn === 'w' ? 'Weiß' : 'Schwarz', on = store.opt.eng;
+  let h = '';
+  if (ENG.failed) h += `<p class="msg">Die Engine konnte in diesem Browser nicht starten. Brett, Züge und Pläne funktionieren trotzdem.</p>`;
+  else {
+    const sc = J && J.lines[0] ? J.lines[0].sc : null;
+    h += `<div class="evh"><span class="evn">${sc ? fmt(sc) : '…'}</span><span class="dep">${!ENG.ok ? 'Stockfish lädt …' : J ? `Tiefe ${J.top}${J.done ? '' : ', rechnet …'}` : 'rechnet …'}</span>`;
+    if (cls) h += `<span class="cls ${cls.k}">${esc(DE(cls.san))}: ${cls.t}</span>`;
+    h += `</div>`;
+    if (cls && !cls.same && cls.k !== 'best') h += `<p class="msg" style="margin:4px 0">Stockfish hätte ${esc(DE(cls.best))} gespielt (${(cls.loss/100).toFixed(1).replace('.', ',')} Bauern Verlust).</p>`;
+    if (game.game_over()) h += `<p><b>${game.in_checkmate() ? 'Matt.' : 'Remis.'}</b></p>`;
+    h += `<label class="sw"><input type="checkbox" id="oEng" ${on ? 'checked' : ''}> Top-4-Züge von Stockfish anzeigen</label>`;
+    if (on && J && J.lines.length) {
+      h += `<h3>Beste Züge für ${tn} (am Zug)</h3><ol class="lines">` + J.lines.slice(0, 4).filter(Boolean).map((l, i) => {
+        const ms = pvSan(game.fen(), l.pv, 8), ideas = lineIdea(game.fen(), l.pv);
+        if (!ms.length) return '';
+        const id = ideas[0] ? ideas[0].txt : '', reply = ideas[1] ? `Danach ${DE(ideas[1].m.san)}: ${ideas[1].txt}.` : '';
+        return `<li data-u="${esc(l.pv[0])}"><div class="hd"><span class="sc">${fmt(l.sc)}</span><span class="mv">${esc(DE(ms[0].san))}</span></div><div class="idea">${esc(cap(id))}. ${esc(reply)}</div><div class="pv">${esc(pvText(game.fen(), ms))}</div></li>`;
+      }).join('') + `</ol>`;
+      if (threat && threat.line) {
+        const ms = pvSan(threat.fen, threat.line.pv, 6), ideas = lineIdea(threat.fen, threat.line.pv);
+        const opp = turn === 'w' ? 'Schwarz' : 'Weiß', gap = (num(threat.line.sc) - (sc ? num(sc) : 0)) * (turn === 'w' ? -1 : 1);
+        if (ms.length) h += `<h3>Was ${opp} vorhat</h3><div class="fb ${gap > 120 ? 'bad' : 'info'}"><p>Wäre ${opp} jetzt am Zug, käme <b>${esc(DE(ms[0].san))}</b>: ${esc(ideas[0] ? ideas[0].txt : '')}.${gap > 120 ? ' <b>Das ist eine echte Drohung</b>, achte darauf.' : gap > 50 ? ' Das wäre unangenehm, aber keine akute Gefahr.' : ' Keine akute Drohung, eher ein ruhiger Plan.'}</p><p class="msg">${esc(pvText(threat.fen, ms))}</p></div>`;
+      } else if (threat && threat.none) h += `<p class="msg">${tn} steht im Schach, deshalb gibt es keine Drohungsanalyse.</p>`;
+    }
+  }
+  return h;
+}
+function renderEng() { const b = $('engBox'); if (!b || mode !== 'ana') return; b.innerHTML = engHtml(); engArrows(); }
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+
+// ───────── Ereignisse
+side.addEventListener('click', e => {
+  const t = e.target.closest('button,span[data-p],li[data-u]'); if (!t) return;
+  if (t.dataset.p && mode === 'ana') { setPos(+t.dataset.p); return; }
+  if (t.dataset.u) { const u = t.dataset.u; anaMove({from:u.slice(0,2), to:u.slice(2,4), promotion:u[4]}); return; }
+  switch (t.id) {
+    case 'tHint': hint(); break;
+    case 'tSol': showSolution(); break;
+    case 'tRe': case 'aRe': loadTask(T.id); break;
+    case 'tNext': nextTask(); break;
+    case 'aLine': hist = lineRef.slice(); setPos(hist.length); break;
+    case 'fPirc': freeStart(START_FEN, PIRC); break;
+    case 'fStart': freeStart(START_FEN, []); break;
+    case 'fenGo': { const f = $('fenIn').value.trim(); const g = new Chess(); if (g.load(f)) freeStart(g.fen(), []); else { fb = {k:'bad', h:'<p>Diese FEN ist ungültig.</p>'}; renderAna(); fb = null; } break; }
+  }
+});
+side.addEventListener('change', e => {
+  if (e.target.id === 'oBoth') { store.opt.both = e.target.checked; save(); renderTask(); if (mode === 'task' && status === 'play' && !busy && !userTurn()) { busy = true; oppT = setTimeout(oppMove, 500); } }
+  if (e.target.id === 'oEng') { store.opt.eng = e.target.checked; save(); renderEng(); }
+});
+$('levels').addEventListener('click', e => { const b = e.target.closest('[data-lv]'); if (!b) return; const n = +b.dataset.lv;
+  if (!unlocked(n)) { lvl = n; renderLevels(); side.innerHTML = `<h2>Level ${n} ist noch gesperrt</h2><p>Löse mindestens die Hälfte der Aufgaben in Level ${n-1}, dann geht es weiter.</p><div class="ctrl"><button id="unl">Trotzdem alle Level freischalten</button></div>`; $('unl').onclick = () => { store.opt.all = true; save(); loadTask(TS.find(t => t.lvl === n).id); }; return; }
+  const first = TS.find(t => t.lvl === n && !store.solved[t.id]) || TS.find(t => t.lvl === n); loadTask(first.id); });
+$('chips').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) loadTask(b.dataset.t); });
+function nextTask() {
+  if (view === 'M') { loadTask(randomTask().id); return; } const i = TS.indexOf(T), n = TS[(i + 1) % TS.length]; if (!unlocked(n.lvl)) { lvl = n.lvl; renderLevels(); $('levels').querySelector(`[data-lv="${n.lvl}"]`).click(); return; } loadTask(n.id); }
+function randomTask() {  // gemischt: bevorzugt ungelöste und schwächer gelöste Aufgaben, nie zweimal hintereinander
+  const pool = TS.filter(t => !T || t.id !== T.id), w = pool.map(t => 4 - (store.solved[t.id] || 0));
+  let r = Math.random() * w.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < pool.length; i++) { r -= w[i]; if (r <= 0) return pool[i]; }
+  return pool[0];
+}
+function nav(d) { if (mode !== 'ana') return; if (d === 'start') setPos(0); else if (d === 'end') setPos(hist.length); else setPos(cur + d); }
+$('bStart').onclick = () => nav('start'); $('bPrev').onclick = () => nav(-1); $('bNext').onclick = () => nav(1); $('bEnd').onclick = () => nav('end');
+$('bFlip').onclick = () => { flip = !flip; redraw(); const c = mode === 'ana' && anaJob && anaJob.lines[0]; if (c) setBar(c.sc); else { const k = ENG.cache.get(game.fen()); if (k) setBar(k.lines[0].sc); } };
+document.addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; if (e.key === 'ArrowRight') nav(1); if (e.key === 'ArrowLeft') nav(-1); });
+function freeStart(fen, moves) { stopEngine(); clearTimeout(oppT); busy = false; baseFen = fen; hist = moves.slice(); lineRef = []; mode = 'ana'; fb = null; flip = true; setPos(hist.length); }
+function setView(v) {
+  view = v; ['L','M','F'].forEach(k => $('tab' + k).setAttribute('aria-selected', v === k)); $('lvlBox').hidden = v !== 'L';
+  const want = v === 'F' ? '#analyse' : v === 'M' ? '#gemischt' : '#level';
+  if (location.hash !== want) history.replaceState(null, '', want);
+  if (v === 'M') loadTask(randomTask().id);
+  else if (v === 'L') loadTask(T ? T.id : (TS.find(t => !store.solved[t.id] && unlocked(t.lvl)) || TS[0]).id);
+  else freeStart(START_FEN, PIRC);
+}
+$('tabL').onclick = () => setView('L'); $('tabM').onclick = () => setView('M'); $('tabF').onclick = () => setView('F');
+addEventListener('hashchange', () => { const v = location.hash === '#analyse' ? 'F' : location.hash === '#gemischt' ? 'M' : 'L'; if (v !== view) setView(v); });
+
+// Zustand bei neuer Version behalten
+function snap() { const h = window.claude && window.claude.hot; if (h) h.snapshot(() => ({view, tid:T && T.id})); }
+function boot(d) {
+  d = d || {};
+  if (d.tid) T = TS.find(t => t.id === d.tid) || null;
+  setView(d.view || (location.hash === '#analyse' ? 'F' : location.hash === '#gemischt' ? 'M' : 'L'));
+  engStart();
+}
+const H = window.claude && window.claude.hot;
+if (H && H.ready) H.ready(boot); else boot(H && H.data);
+}
+</script>
+</body>
+</html>
