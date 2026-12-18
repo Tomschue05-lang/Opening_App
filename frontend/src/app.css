@@ -186,10 +186,14 @@ button.pri,
 }
 .page-head h1 {
   margin: 0;
-  line-height: normal; /* Kasten = volle Höhe der Schrift (wie die Markierung beim Auswählen) */
+  line-height: normal;
+  /* Kasten auf die sichtbare Schrift beschneiden (Oberkante Großbuchstaben bis Grundlinie).
+     Ohne das enthält er Leerraum über und unter der Schrift, und der Button ragt darüber hinaus,
+     was bei großer Schrift (maximiertes Fenster) deutlich als Versatz auffällt. */
+  text-box: trim-both cap alphabetic;
 }
 .page-head .sub {
-  margin: 0.875rem 0 0;
+  margin: 1.125rem 0 0;
 }
 /* Button in der Kopfzeile: gleiche Schrift; die ganze grüne Fläche (inkl. Innenabstand und Rahmen)
    streckt sich auf genau die Höhe des Überschrift-Kastens */

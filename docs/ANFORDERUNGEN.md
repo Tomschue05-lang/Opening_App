@@ -201,7 +201,7 @@ Ein **Elo-Regler** in den Einstellungen steuert die Ebenen 1 und 2.
   - kompakte Kacheln auf der Startseite (siehe 3.1),
   - Button „Alle Openings gemischt üben“ in der Zeile der Überschrift,
   - kein Notationshinweis am Seitenende.
-  - Opening-Seite: „Alle Variationen gemischt üben“ genauso in der Zeile der Überschrift wie auf der Startseite. Beide Buttons in der Kopfzeile sind nur so hoch wie die Überschrift. Der Untertitel hat etwas mehr Abstand zur Überschrift.
+  - Opening-Seite: „Alle Variationen gemischt üben“ genauso in der Zeile der Überschrift wie auf der Startseite. Beide Buttons in der Kopfzeile sind nur so hoch wie die Überschrift, genauer: wie die sichtbare Schrift (Oberkante der Großbuchstaben bis Grundlinie), und bleiben in jeder Fenstergröße bündig mit ihr, auch im maximierten Fenster. Der Untertitel hat etwas mehr Abstand zur Überschrift.
   - **Relative Größen:** alle Größen in `rem`. Die Grundschrift skaliert mit der Bildschirmbreite (ca. 14–18 px).
 - Bei Änderungen an der Oberfläche will der Nutzer **erst eine Vorschau sehen**, bevor committet und gepusht wird.
 

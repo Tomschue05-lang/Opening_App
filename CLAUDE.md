@@ -9,7 +9,8 @@ Starten, Aufbau und Befehle: [README.md](README.md). Format der Inhalte: [conten
 
 Arbeitsweise mit dem Nutzer:
 - Antworten auf Deutsch.
-- Commits gehen direkt auf `main`. Committen und pushen erst, wenn der Nutzer die Vorschau freigegeben hat.
+- Commits gehen auf den Branch `toms-branch` (abgezweigt von `main`), nicht direkt auf `main`. Committen und pushen erst, wenn der Nutzer die Vorschau freigegeben hat.
+- Parallel arbeitet eine zweite Person auf einem eigenen Branch an einem anderen Feature. Präsentierbare Zwischenstände werden in Schritten nach `main` gebracht; dabei löst Claude die Merge-Konflikte (vorher `main` holen, Konflikte so lösen, dass beide Features erhalten bleiben, danach testen und bauen).
 - Größen im CSS in `rem` angeben, nicht in `px` (Ausnahme: Haarlinien wie 1px-Rahmen und Media-Query-Breakpoints).
   Die Grundschrift in `frontend/src/app.css` skaliert mit der Bildschirmbreite.
 
