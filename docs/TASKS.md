@@ -50,10 +50,10 @@ Stand 19.12.2026, geplant auf dem Stand von `main` (746d886). **Was** die App le
 | F2 | „Erst ansehen“ als Button wie „Tipp“ und „Zug zeigen“ | – | S | ✅ |
 | F3 | Streak-Flammen: Tage in Folge (rot), Linien in Folge richtig (blau) | – | M | ✅ |
 | **G** | **Wünsche von Tom, Runde 2 (19.12.2026)** | | | |
-| G1 | Gemischt üben: Center Game als normales Opening wie Alien Gambit | – | S | ⬜ |
-| G2 | Gemischt üben: Kacheln schmaler und runder | – | S | ⬜ |
-| G3 | Tab „Perfektionieren“ führt direkt ins Perfektionieren | C2 | S | ⬜ |
-| G4 | Trainingsseite bleibt in kleineren Fenstern zentriert und ausgerichtet | – | M | ⬜ |
+| G1 | Gemischt üben: Center Game als normales Opening wie Alien Gambit | – | S | ✅ |
+| G2 | Gemischt üben: Kacheln schmaler und runder | – | S | ✅ |
+| G3 | Tab „Perfektionieren“ führt direkt ins Perfektionieren | C2 | S | ✅ |
+| G4 | Trainingsseite bleibt in kleineren Fenstern zentriert und ausgerichtet | – | M | ✅ |
 | G5 | Sicherheit: Sofortmaßnahmen aus docs/CYBERSECURITY_FINDINGS.md (S1, S2, S3, S8) | – | M | ⬜ |
 
 **Empfohlene Reihenfolge:** A1 → A2 → B1–B4 → E1 → E2 → E3 → C1 → C2 → C3 → D1 → D3 → D2 → D4 → D5 → E4 → E5 → C4 → E6 → D6 → C5 → C6.

@@ -47,6 +47,7 @@ Ausnahme: Kleine Aufgaben (eine Frage, wenige Zeilen in einer Datei) erledigt de
    - `cd frontend && npm run build` (der laufende Server liefert `frontend/dist` direkt aus, ein Neustart ist nicht nötig)
    - prüfen, ob der Server läuft: `curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8000/`
    - läuft er nicht, im Hintergrund starten: `uv run trainer --no-browser`
+   - **Nur ein Port, immer mit KI-Chat** (Wunsch des Nutzers, 19.12.2026): Die Vorschau läuft ausschließlich auf Port 8000, keine zweiten Server auf anderen Ports. Nach Änderungen am Backend (Python, `pyproject.toml`, `uv.lock`) den Server auf 8000 neu starten. Prüfen, dass der Chat da ist: `curl -s http://127.0.0.1:8000/api/chat/status` muss JSON liefern, nicht HTML.
 2. **Die finale Antwort endet mit genau diesem Block:**
 
    ```
