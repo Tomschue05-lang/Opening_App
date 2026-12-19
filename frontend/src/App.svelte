@@ -5,13 +5,13 @@
   import TrainPage from './pages/TrainPage.svelte';
   import OverviewPage from './pages/OverviewPage.svelte';
   import MixedPick from './pages/MixedPick.svelte';
-  import ThemeToggle from './components/ThemeToggle.svelte';
+  import AppBar from './components/AppBar.svelte';
 
   const r = $derived(router.route);
 </script>
 
+<AppBar />
 <main class="band" class:wide={r.page === 'train' || r.page === 'mixed'}>
-  <div class="topbar"><ThemeToggle /></div>
   {#if r.page === 'home'}
     <Home />
   {:else if r.page === 'opening'}

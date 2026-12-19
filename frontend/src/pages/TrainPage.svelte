@@ -410,33 +410,39 @@
 
 <svelte:window onkeydown={onkey} />
 
-<nav class="crumbs">
-  <a href="#/">Openings</a>
-  {#if opening?.parent}› <a href="#/o/{opening.parent}">{opening.parent_name}</a>{/if}
-  {#if opening}› <a href="#/o/{opening.id}">{opening.name}</a>{/if}
-  {#if mixed}› <span>Gemischt</span>{/if}
-</nav>
-
 {#if error}
   <p class="fb bad">{error}</p>
 {:else if trainer && board}
   <div class="wrap">
     <!-- links: worum es geht -->
     <aside class="side left">
-      <p class="who">
-        <span class="piece" aria-hidden="true">{trainer.side === 'w' ? '♔' : '♚'}</span>
-        <span>
-          {crumb}, du spielst {trainer.side === 'w' ? 'Weiß' : 'Schwarz'}
-          <span class="seen" class:stale={seen.stale}>{seen.never ? `· ${seen.text}` : `· zuletzt ${seen.text}`}{seen.stale ? ' · auffrischen' : ''}</span>
-        </span>
-      </p>
-      {#if sessionPos}<p class="sess">Schwachstellen üben: Stelle {sessionPos.idx + 1} von {sessionPos.total}</p>{/if}
-      {#if openingIds}
-        <p class="pick">
-          Gemischt: {pickSummary}
-          <a href="#/mixed/s/{openingIds.map(encodeURIComponent).join(',')}">Auswahl ändern</a>
+      <nav class="crumbs">
+        <a href="#/">Openings</a>
+        {#if opening?.parent}› <a href="#/o/{opening.parent}">{opening.parent_name}</a>{/if}
+        {#if opening}› <a href="#/o/{opening.id}">{opening.name}</a>{/if}
+        {#if mixed}› <span>Gemischt</span>{/if}
+      </nav>
+      {#snippet sub()}
+        <p class="who">
+          <span class="piece" aria-hidden="true">{trainer!.side === 'w' ? '♔' : '♚'}</span>
+          <span>
+            {crumb}, du spielst {trainer!.side === 'w' ? 'Weiß' : 'Schwarz'}
+            <span class="seen" class:stale={seen.stale}>{seen.never ? `· ${seen.text}` : `· zuletzt ${seen.text}`}{seen.stale ? ' · auffrischen' : ''}</span>
+          </span>
         </p>
-      {/if}
+        {#if mode === 'train' && !watch && trainer!.myMovesTotal > 0}
+          <div class="dots" role="img" aria-label="{trainer!.myMovesDone} von {trainer!.myMovesTotal} eigenen Zügen">
+            {#each { length: trainer!.myMovesTotal } as _, i}<i class:f={i < trainer!.myMovesDone}></i>{/each}
+          </div>
+        {/if}
+        {#if sessionPos}<p class="sess">Schwachstellen üben: Stelle {sessionPos.idx + 1} von {sessionPos.total}</p>{/if}
+        {#if openingIds}
+          <p class="pick">
+            Gemischt: {pickSummary}
+            <a href="#/mixed/s/{openingIds.map(encodeURIComponent).join(',')}">Auswahl ändern</a>
+          </p>
+        {/if}
+      {/snippet}
       {#if canExplain}
         <ConceptPanel
           title={heading}
@@ -446,9 +452,11 @@
           bind:open={conceptOpen}
           arrows={mode === 'analysis' || trainer.phase === 'done' || (watch && view === plies)}
           onshow={(sh) => (ideaShapes = sh)}
+          {sub}
         />
       {:else}
         <h2 class="title">{heading}</h2>
+        {@render sub()}
         <p class="intro">Du weißt nicht, welche Variation kommt. Reagiere einfach auf den Gegner.</p>
       {/if}
     </aside>
@@ -490,10 +498,10 @@
         <div class="coach info"><span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d={ICON.info} /></svg></span><div class="txt"><p><b>Analyse</b> <span class="lead">Zieh frei für beide Seiten weiter.</span></p></div></div>
       {/if}
 
-      <div class="brow">
-        <EvalBar {score} turn={board.turnColor === 'white' ? 'w' : 'b'} {flipped} />
+      <div class="bwrap">
         <Board {...board} orientation={flipped ? 'black' : 'white'} {onmove} />
       </div>
+      <div class="evh"><EvalBar horizontal {score} turn={board.turnColor === 'white' ? 'w' : 'b'} /></div>
 
       {#if watch}
         <div class="ctrl under">
@@ -507,12 +515,17 @@
             <a class="look" href="#/o/{openingId}/v/{variationId}/ansehen">Erst ansehen</a>
           {/if}
         </div>
+      {:else}
+        <div class="ctrl under"></div>
       {/if}
     </div>
 
     <!-- rechts: eine Karte, von oben nach unten: Fortschritt, Züge, Navigation, Aktionen -->
     <section class="side right">
       <div class="card">
+        <!-- Platz für die Tabs „Züge“ / „KI-Chat“ (kommen auf feature/f1-ki-chat) -->
+        <div class="card-tabs"></div>
+        <div class="panel">
         {#if mode === 'train'}
           {@const total = trainer.myMovesTotal}
           <header class="phead">
@@ -552,6 +565,7 @@
           <div class="scroll"><AnalysisPanel {ana} {engineReady} {engineFailed} /></div>
         {/if}
 
+        </div>
         <div class="navbar" role="toolbar" aria-label="Züge durchgehen">
           <button class="ib" aria-label="Zum Anfang" title="Zum Anfang (↑)" disabled={navCur === 0} onclick={() => go(0)}><svg viewBox="0 0 16 16"><path d={NAV.first} /></svg></button>
           <button class="ib" aria-label="Zug zurück" title="Zug zurück (←)" disabled={navCur === 0} onclick={() => go(navCur - 1)}><svg viewBox="0 0 16 16"><path d={NAV.prev} /></svg></button>
@@ -597,7 +611,7 @@
 <style>
   .crumbs {
     color: var(--mute);
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.5rem;
     font-size: 0.875rem;
   }
   .crumbs a {
@@ -606,10 +620,10 @@
   /* Brettgröße: so groß wie die Höhe des Fensters erlaubt (abzüglich Kopf, Sprechblase, Buttons)
      und so breit, dass links und rechts noch die Spalten Platz haben. */
   .wrap {
-    --side: clamp(13rem, 20vw, 21rem);
+    --side: clamp(15rem, 22vw, 23rem);
     --side-r: clamp(17rem, 24vw, 26rem);
     --gap: clamp(1rem, 2vw, 2rem);
-    --bs: max(18rem, min(calc(100dvh - 15rem), calc(100vw - var(--side) - var(--side-r) - 2 * var(--gap) - 6rem)));
+    --bs: max(18rem, min(calc(100dvh - 14rem), calc(100vw - var(--side) - var(--side-r) - 2 * var(--gap) - 6rem)));
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, var(--side-r));
     grid-template-areas: 'left center right';
@@ -617,7 +631,11 @@
     align-items: start;
   }
   /* links bündig unter „Openings“ */
+  /* getönte Fläche, keine Linie */
   .left {
+    padding: 1.5rem;
+    border-radius: 1.25rem;
+    background: var(--panel);
     grid-area: left;
     justify-self: start;
     width: 100%;
@@ -625,7 +643,7 @@
   }
   .center {
     grid-area: center;
-    width: calc(var(--bs) + 2.5rem);
+    width: var(--bs);
   }
   .right {
     grid-area: right;
@@ -636,7 +654,7 @@
   /* mittlere Breite: Brett links, beide Spalten rechts untereinander */
   @media (max-width: 1100px) {
     .wrap {
-      --bs: max(18rem, min(calc(100dvh - 15rem), calc(100vw - 20rem - var(--gap) - 6rem)));
+      --bs: max(18rem, min(calc(100dvh - 14rem), calc(100vw - 20rem - var(--gap) - 6rem)));
       grid-template-columns: auto minmax(0, 1fr);
       grid-template-rows: auto 1fr;
       grid-template-areas: 'center right' 'center left';
@@ -650,20 +668,42 @@
   /* schmal: alles untereinander, Brett volle Breite */
   @media (max-width: 760px) {
     .wrap {
-      --bs: calc(100vw - 2rem - 2.5rem - 1.25rem); /* Puffer für die Scrollleiste */
+      --bs: calc(100vw - 2rem - 1.25rem); /* Puffer für die Scrollleiste */
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas: 'center' 'right' 'left';
     }
   }
-  .brow {
-    display: grid;
-    grid-template-columns: 1.75rem minmax(0, 1fr);
-    gap: 0.5rem;
-    width: calc(var(--bs) + 2.5rem);
+  .bwrap {
+    border-radius: 0 0 0.5rem 0.5rem;
+    overflow: hidden;
+  }
+  /* Bewertungsleiste waagrecht unter dem Brett */
+  .evh {
+    margin-top: 0.625rem;
   }
   .ctrl.under {
     justify-content: center;
-    padding-left: 2.25rem;
+    min-height: 2.75rem;
+    margin-top: 0.625rem;
+  }
+  /* Fortschrittspunkte: ein Punkt je eigenem Zug */
+  .dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin: 1rem 0 1.25rem;
+  }
+  .dots i {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--ink) 9%, transparent);
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 15%, transparent);
+    transition: background 0.3s var(--spring);
+  }
+  .dots i.f {
+    background: var(--good);
+    box-shadow: none;
   }
 
   /* Sprechblase über dem Brett (wie bei Chessigma) */
@@ -683,61 +723,38 @@
     font-size: 0.8125rem;
     color: var(--mute);
   }
+  /* Kopfzeile am Brett: gleich breit, feste Höhe, damit das Brett nicht springt */
   .coach {
     display: flex;
-    gap: 0.625rem;
-    align-items: flex-start;
-    margin: 0 0 0.625rem 2.25rem;
-    padding: 0.5rem 0.75rem;
-    min-height: 3.25rem;
-    border-radius: 0.75rem;
+    gap: 0.75rem;
+    align-items: center;
+    height: 4rem;
+    overflow-y: auto;
+    padding: 0.5rem 0.875rem;
+    border-radius: 0.75rem 0.75rem 0 0;
     background: var(--panel);
-    border: 1px solid var(--line);
-    font-size: 0.9375rem;
-    line-height: 1.4;
-    position: relative;
-  }
-  /* kleine Spitze nach unten zum Brett */
-  .coach::after {
-    content: '';
-    position: absolute;
-    left: 1.5rem;
-    bottom: -0.4rem;
-    width: 0.75rem;
-    height: 0.75rem;
-    background: inherit;
-    border-right: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    transform: rotate(45deg);
+    font-size: 1rem;
+    line-height: 1.3;
   }
   .coach.good,
   .coach.done {
-    border-color: #5fb54a;
-    background: color-mix(in srgb, #5fb54a 14%, var(--bg));
-  }
-  .coach.good::after,
-  .coach.done::after {
-    border-color: #5fb54a;
+    background: color-mix(in srgb, #5fb54a 22%, var(--bg));
   }
   .coach.bad {
-    border-color: #ef4444;
-    background: color-mix(in srgb, #ef4444 12%, var(--bg));
-  }
-  .coach.bad::after {
-    border-color: #ef4444;
+    background: color-mix(in srgb, #ef4444 16%, var(--bg));
   }
   .ico {
     flex: none;
     display: grid;
     place-items: center;
-    width: 1.75rem;
-    height: 1.75rem;
+    width: 2rem;
+    height: 2rem;
     border-radius: 50%;
     font-weight: 700;
     font-size: 0.875rem;
     color: #fff;
     background: var(--mute);
-    margin-top: 0.125rem;
+    margin-top: 0;
   }
   .ico svg {
     width: 1rem;
@@ -838,9 +855,9 @@
     color: var(--ink);
   }
   .title {
-    font-size: clamp(1.375rem, 1.6vw, 1.75rem);
+    font-size: clamp(1.5rem, 1.9vw, 1.875rem);
     line-height: 1.15;
-    margin: 0 0 0.625rem;
+    margin: 0.5rem 0 0.25rem;
   }
   .intro {
     margin: 0 0 0.375rem;
@@ -855,18 +872,29 @@
     display: flex;
     flex-direction: column;
     height: 100%;
-    max-height: calc(var(--bs) + 4.5rem);
-    contain: size; /* bestimmt die Zeilenhöhe nicht mit, nimmt nur die Höhe von Brett und Sprechblase an */
+    max-height: calc(var(--bs) + 9rem);
+    contain: size; /* bestimmt die Zeilenhöhe nicht mit, nimmt nur die Höhe von Brett und Kopfzeile an */
+    padding: 0.375rem;
     background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 1rem;
+    border-radius: 1.25rem;
     overflow: hidden;
+  }
+  /* Platz für die Tabs „Züge“ / „KI-Chat“ */
+  .card-tabs:empty {
+    display: none;
+  }
+  .panel {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    border-radius: 1rem;
+    background: var(--bg);
   }
   .phead {
     display: grid;
     gap: 0.5rem;
-    padding: 0.875rem 1rem 0.75rem;
-    border-bottom: 1px solid var(--line);
+    padding: 0.875rem 1rem 0.25rem;
   }
   .pline {
     display: flex;
@@ -881,7 +909,7 @@
     font-variant-numeric: tabular-nums;
   }
   .bar {
-    height: 0.3125rem;
+    height: 0.25rem;
     border-radius: 999px;
     background: var(--line);
     overflow: hidden;
@@ -912,11 +940,9 @@
     display: grid;
     grid-template-columns: 2.5rem 1fr 1fr;
     align-items: center;
-    padding: 0.0625rem 0;
+    min-height: 2.5rem;
+    font-size: 1.125rem;
     border-radius: 0.5rem;
-  }
-  .mtable li:nth-child(odd) {
-    background: color-mix(in srgb, var(--line) 45%, transparent);
   }
   .mtable li.none {
     grid-template-columns: 2.5rem 1fr;
@@ -934,7 +960,7 @@
     padding: 0.1875rem 0.5rem;
     border-radius: 0.375rem;
     font-weight: 600;
-    font-size: 0.9375rem;
+    font-size: 1.125rem;
     cursor: pointer;
   }
   .mtable button.mv:hover {
@@ -948,7 +974,7 @@
     font-weight: 400;
   }
   .mtable .mv.on {
-    background: var(--ink);
+    background: var(--acc);
     color: var(--bg);
   }
   .mtable .mv.empty {
@@ -960,8 +986,6 @@
     display: flex;
     gap: 0.25rem;
     padding: 0.375rem;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
   }
   .ib {
     flex: 1;
@@ -1001,10 +1025,13 @@
   .actions {
     display: grid;
     gap: 0.625rem;
-    padding: 0.875rem 1rem 0.875rem;
+    padding: 0.25rem 0.375rem 0.375rem;
   }
   .actions button {
     justify-content: center;
+  }
+  .actions button:not(.pri):not(.ghost) {
+    background: var(--bg);
   }
   .actions .two {
     display: grid;

@@ -1,6 +1,7 @@
 <script lang="ts">
   // Aufklapp-Menü links neben dem Brett: Titel der Variation, darunter kompakt Kernidee, Pläne und Fortsetzung.
   // Ideen mit [%cal …]/[%csl …] zeigen ihre Pfeile auf dem Brett (beim Darüberfahren, Klick hält sie fest).
+  import type { Snippet } from 'svelte';
   import type { Side, Summary } from '../lib/api';
   import { concise, parseNotes, type Shape } from '../lib/shapes';
 
@@ -13,15 +14,15 @@
     /** Pfeile der Ideen beziehen sich auf die Endstellung: erst nach der Linie zeigen. */
     arrows: boolean;
     onshow: (shapes: Shape[] | null) => void;
+    /** Zeile(n) direkt unter dem Titel (Seite, Fortschrittspunkte) */
+    sub?: Snippet;
   }
-  let { title, intro = '', summary, side, open = $bindable(), arrows, onshow }: Props = $props();
+  let { title, intro = '', summary, side, open = $bindable(), arrows, onshow, sub }: Props = $props();
 
   const core = $derived(concise(parseNotes(summary?.why || intro).text).lead);
   const mine = $derived((summary?.my_ideas ?? []).map(parseNotes));
   const theirs = $derived((summary?.opponent_ideas ?? []).map(parseNotes));
   const cont = $derived(concise(parseNotes(summary?.continuation ?? '').text).lead);
-  const me = $derived(side === 'w' ? 'Weiß' : 'Schwarz');
-  const opp = $derived(side === 'w' ? 'Schwarz' : 'Weiß');
 
   let pinned = $state<string | null>(null);
   let hover = $state<string | null>(null);
@@ -46,6 +47,8 @@
       <span class="t">{title}</span>
     </button>
   </h2>
+
+  {@render sub?.()}
 
   {#if open}
     <div class="body" id="concept-body">
@@ -73,11 +76,11 @@
                       onblur={() => (hover = null)}
                       onclick={() => (pinned = pinned === key ? null : key)}
                     >
+                      <svg class="arr" viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h17M14 1.5 22 6l-8 4.5z" /></svg>
                       <span>{idea.text}</span>
-                      <svg class="arr" viewBox="0 0 16 16" aria-label="zeigt Pfeile auf dem Brett"><path d="M2 8h10M8 4l4 4-4 4" /></svg>
                     </button>
                   {:else}
-                    <span class="idea plain">{idea.text}</span>
+                    <span class="idea plain"><svg class="arr" viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h17M14 1.5 22 6l-8 4.5z" /></svg><span>{idea.text}</span></span>
                   {/if}
                 </li>
               {/each}
@@ -86,8 +89,8 @@
         {/if}
       {/snippet}
 
-      {@render ideas(mine, 'm', `Deine Pläne (${me})`, 'me')}
-      {@render ideas(theirs, 'o', `Gegner (${opp})`, 'op')}
+      {@render ideas(mine, 'm', 'Deine Pläne', 'me')}
+      {@render ideas(theirs, 'o', 'Gegner', 'op')}
 
       {#if cont}
         <div class="grp">
@@ -105,15 +108,15 @@
 <style>
   .head {
     margin: 0;
-    font-size: clamp(1.25rem, 1.5vw, 1.625rem);
-    line-height: 1.2;
+    font-size: clamp(1.5rem, 1.9vw, 1.875rem);
+    line-height: 1.15;
   }
   .toggle {
     all: unset;
     box-sizing: border-box;
     display: grid;
-    grid-template-columns: 1.75rem minmax(0, 1fr);
-    gap: 0.625rem;
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    gap: 0.5rem;
     align-items: start;
     width: 100%;
     cursor: pointer;
@@ -128,15 +131,13 @@
   .chev {
     display: grid;
     place-items: center;
-    width: 1.75rem;
-    height: 1.75rem;
-    margin-top: 0.0625rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-top: 0.25rem;
     border-radius: 0.5rem;
-    background: var(--panel);
-    border: 1px solid var(--line);
   }
   .toggle:hover .chev {
-    border-color: var(--acc);
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
   }
   .chev svg {
     width: 0.875rem;
@@ -153,7 +154,7 @@
   }
   /* Inhalt bündig mit dem Titeltext, nicht mit dem Pfeil */
   .body {
-    margin: 0.75rem 0 0 2.375rem;
+    margin: 1rem 0 0;
     display: grid;
     gap: 0.875rem;
     font-size: 0.9375rem;
@@ -161,7 +162,7 @@
   }
   .core {
     margin: 0;
-    font-weight: 500;
+    font: 500 1.0625rem/1.4 var(--font-head);
   }
   .mute {
     color: var(--mute);
@@ -174,16 +175,10 @@
   }
   .lbl {
     display: block;
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     font-weight: 600;
     color: var(--mute);
     margin-bottom: 0.25rem;
-  }
-  .me .lbl {
-    color: var(--plan);
-  }
-  .op .lbl {
-    color: var(--threat);
   }
   ul {
     list-style: none;
@@ -196,12 +191,12 @@
     all: unset;
     box-sizing: border-box;
     display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.5rem;
+    align-items: center;
+    gap: 0.625rem;
     width: 100%;
-    padding: 0.25rem 0.5rem;
-    margin-left: -0.5rem;
+    padding: 0.375rem 0.625rem;
+    margin-left: -0.625rem;
+    width: calc(100% + 1.25rem);
     border-radius: 0.375rem;
     line-height: 1.4;
     cursor: pointer;
@@ -212,7 +207,7 @@
   button.idea:hover,
   button.idea:focus-visible,
   button.idea.on {
-    background: var(--panel);
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
   }
   button.idea:focus-visible {
     outline: 2px solid var(--plan);
@@ -220,21 +215,22 @@
   button.idea.on {
     box-shadow: inset 3px 0 0 var(--acc);
   }
+  /* Pfeil-Legende: kleiner Pfeil in der Farbe des Brettpfeils statt Bullet */
   .arr {
     flex: none;
-    width: 0.875rem;
-    height: 0.875rem;
-    fill: none;
-    stroke: var(--mute);
-    stroke-width: 1.8;
+    width: 1.5rem;
+    height: 0.75rem;
+    fill: currentColor;
+    stroke: currentColor;
+    stroke-width: 2.4;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
   .me .arr {
-    stroke: var(--plan);
+    color: #7fcf3a;
   }
   .op .arr {
-    stroke: var(--threat);
+    color: #f2545b;
   }
   .cont {
     margin: 0;
