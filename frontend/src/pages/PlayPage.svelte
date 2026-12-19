@@ -1,0 +1,933 @@
+<script lang="ts">
+  // „Gegen Maia“ (Task D4): Einstellungen unter #/play, danach eine freie Partie gegen Maia, bis man aus der Theorie ist.
+  // Eigene Seite, bewusst ohne TrainPage: Gerüst und Stile folgen der Trainingsseite (drei Spalten, Sprechblase, rechte Karte).
+  import { onDestroy, onMount, untrack } from 'svelte';
+  import { Chess } from 'chess.js';
+  import type { Key } from '@lichess-org/chessground/types';
+  import { api, type OpeningOverview, type Side, type TreeNode } from '../lib/api';
+  import { START_FEN, de, dests, moveNo, promotionFor, tryMove, uciMove } from '../lib/chess';
+  import { engine, fmtScore, scoreNum } from '../lib/engine';
+  import { progress, save } from '../lib/progress.svelte';
+  import { play, preload, soundFor } from '../lib/sound';
+  import { playApi } from '../lib/play-api';
+  import { countOwn, cpForMe, deviatedBy, endReason, markOf, nameOf, repertoireReplies, treeDepth, type EndReason } from '../lib/play-core';
+  import type { Badge } from '../lib/shapes';
+  import { MAX_PLIES, type BookLine, type FinishedGame, type MaiaStatus } from '../lib/play-types';
+  import Board from '../components/Board.svelte';
+  import EloSlider from '../components/EloSlider.svelte';
+  import OpeningPicker from '../components/OpeningPicker.svelte';
+  import PillTabs from '../components/PillTabs.svelte';
+
+  /** D5 hängt sich hier an: Wertung berechnen, Elo speichern, Ergebnis anzeigen. Wird nur bei regulär beendeten Partien aufgerufen (nicht bei „Aufgeben“). */
+  function onGameEnd(game: FinishedGame) {
+    void game;
+  }
+
+  const BOOK = 'M8 4.2v8M8 4.2C6.8 3.5 5 3.4 3.5 3.8v7.6c1.5-.4 3.3-.3 4.5.4 1.2-.7 3-.8 4.5-.4V3.8C11 3.4 9.2 3.5 8 4.2z';
+
+  // ---------- Einstellungen ----------
+  const s = progress.settings;
+  if (![0, 3, 6].includes(s.extraPlies)) s.extraPlies = 3;
+  let side = $state<'w' | 'b' | 'r'>(s.playSide);
+  let elo = $state(Math.min(2000, Math.max(1100, s.maiaElo)));
+  let mode = $state<'free' | 'repertoire'>(s.maiaMode);
+  let extra = $state(String(s.extraPlies));
+  let selected = $state<string[]>([]);
+  let openings = $state<OpeningOverview[]>([]);
+  let loadedOpenings = $state(false);
+  let status = $state<MaiaStatus | null>(null);
+  let statusErr = $state('');
+
+  $effect(() => {
+    const v = { side, elo, mode, extra };
+    untrack(() => {
+      s.playSide = v.side;
+      s.maiaElo = v.elo;
+      s.maiaMode = v.mode;
+      s.extraPlies = Number(v.extra);
+      save();
+    });
+  });
+
+  let poll: ReturnType<typeof setInterval> | undefined;
+  async function refresh() {
+    try {
+      status = await playApi.status();
+      statusErr = '';
+      if (!status.available || status.ready) stopPoll();
+    } catch (e) {
+      statusErr = String(e);
+      stopPoll();
+    }
+  }
+  function stopPoll() {
+    if (poll) clearInterval(poll);
+    poll = undefined;
+  }
+
+  onMount(() => {
+    preload();
+    api
+      .openings()
+      .then((r) => {
+        openings = r.openings;
+        const known = new Set(r.openings.filter((o) => o.variation_count > 0).map((o) => o.id));
+        const start = s.playSelection.length ? s.playSelection : [...known];
+        selected = start.filter((id) => known.has(id));
+      })
+      .catch((e) => (statusErr = String(e)))
+      .finally(() => (loadedOpenings = true));
+    // Modell im Hintergrund vorladen, damit der erste Zug nicht hängt
+    refresh().then(() => {
+      if (status?.available && !status.ready) {
+        playApi.warmup();
+        poll = setInterval(refresh, 1000);
+      }
+    });
+  });
+
+  // ---------- Partie ----------
+  type Phase = 'setup' | 'play' | 'eval' | 'result';
+  interface Cell {
+    san: string;
+    mark: 'rep' | 'book' | null;
+  }
+  let phase = $state<Phase>('setup');
+  let g = new Chess();
+  let fen = $state(START_FEN);
+  let sans = $state<string[]>([]);
+  let line = $state<BookLine | null>(null);
+  let mySide = $state<Side>('w');
+  let busy = $state(false);
+  let error = $state('');
+  let lastMove = $state<[Key, Key] | undefined>();
+  let badge = $state<Badge | undefined>();
+  let version = $state(0);
+  let flipped = $state(false);
+  let result = $state<FinishedGame | null>(null);
+  let evalFailed = $state(false);
+  let trees: { id: string; tree: TreeNode }[] = [];
+  let token = 0; // wird bei Neustart/Aufgeben erhöht; ältere Antworten verfallen
+  let usedOpening: string[] = [];
+
+  const rating = () => progress.rating.overall.rating;
+  const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  const isMine = (ply: number) => (ply % 2 === 0) === (mySide === 'w');
+
+  onDestroy(() => {
+    token++;
+    stopPoll();
+    engine.stop();
+  });
+
+  async function startGame(ids: string[]) {
+    s.playSelection = ids;
+    save();
+    const t = ++token;
+    mySide = side === 'r' ? (Math.random() < 0.5 ? 'w' : 'b') : side;
+    flipped = false;
+    g = new Chess();
+    fen = START_FEN;
+    sans = [];
+    line = null;
+    lastMove = undefined;
+    badge = undefined;
+    error = '';
+    result = null;
+    evalFailed = false;
+    busy = true;
+    usedOpening = ids;
+    version++;
+    phase = 'play';
+    // Repertoire-Bäume der gewählten Openings dieser Seite
+    const mine = openings.filter((o) => ids.includes(o.id) && o.side === mySide);
+    const loaded = await Promise.all(
+      mine.map((o) =>
+        api
+          .mixed(undefined, [o.id])
+          .then((d) => ({ id: o.id, tree: d.trees[mySide] }))
+          .catch(() => null),
+      ),
+    );
+    if (t !== token) return;
+    trees = loaded.filter((x): x is { id: string; tree: TreeNode } => !!x && x.tree.children.length > 0);
+    if (g.turn() !== mySide) await opponentMove();
+    else busy = false;
+  }
+
+  function onmove(from: Key, to: Key) {
+    if (phase !== 'play' || busy || g.turn() !== mySide) {
+      version++;
+      return;
+    }
+    const m = tryMove(g, { from, to, promotion: promotionFor(g, from, to) });
+    if (!m) {
+      version++;
+      return;
+    }
+    busy = true;
+    afterMove(m, true);
+  }
+
+  async function afterMove(m: { san: string; from: string; to: string }, own: boolean) {
+    const t = token;
+    sans = [...sans, m.san];
+    fen = g.fen();
+    lastMove = [m.from as Key, m.to as Key];
+    if (progress.settings.sound) play(soundFor(m.san, own));
+    badge = undefined;
+    let l: BookLine;
+    try {
+      l = await playApi.book(sans);
+    } catch (e) {
+      if (t === token) fail(`Buch nicht erreichbar: ${e}`);
+      return;
+    }
+    if (t !== token) return;
+    line = l;
+    if (own) {
+      const k = markOf(l, sans.length - 1);
+      if (k) badge = { square: m.to, kind: k === 'rep' ? 'good' : 'book' };
+    }
+    const why = endReason(g, sans.length, l.theory_end, Number(extra));
+    if (why) await finish(why);
+    else if (own) await opponentMove();
+    else busy = false;
+  }
+
+  function fail(msg: string) {
+    error = msg;
+    busy = false;
+  }
+
+  /** Legale Züge, nach denen die Stellung noch Buch ist (Rückfall vor Halbzug 10, wenn das Repertoire nichts mehr kennt). */
+  async function bookCandidates(): Promise<string[]> {
+    const cands = new Chess(g.fen()).moves({ verbose: true });
+    const hits = await Promise.all(
+      cands.map((m) =>
+        playApi
+          .book([...sans, m.san])
+          .then((l) => l.plies[l.plies.length - 1])
+          .catch(() => null),
+      ),
+    );
+    const idx = cands.map((_, i) => i).filter((i) => hits[i]?.in_book);
+    const rep = idx.filter((i) => hits[i]?.in_repertoire);
+    return (rep.length ? rep : idx).map((i) => cands[i].from + cands[i].to + (cands[i].promotion ?? ''));
+  }
+
+  async function opponentMove() {
+    const t = token;
+    busy = true;
+    error = '';
+    const minPly = status?.min_ply ?? 10;
+    try {
+      const reps = repertoireReplies(trees.map((x) => x.tree), sans).map((r) => r.uci);
+      let restrict: string[] | undefined;
+      if ((sans.length < minPly || mode === 'repertoire') && reps.length) restrict = reps;
+      else if (sans.length < minPly) restrict = await bookCandidates();
+      const [mv] = await Promise.all([
+        playApi.move({ fen: g.fen(), elo, elo_self: rating(), restrict: restrict?.length ? restrict : undefined }),
+        sleep(400 + Math.random() * 800),
+      ]);
+      if (t !== token) return;
+      let uci = mv.uci;
+      if (!uci) {
+        const all = g.moves({ verbose: true });
+        const r = all[Math.floor(Math.random() * all.length)];
+        uci = r.from + r.to + (r.promotion ?? '');
+      }
+      const m = uciMove(g, uci);
+      if (!m) return fail('Der Gegner hat einen unerlaubten Zug geliefert.');
+      await afterMove(m, false);
+    } catch (e) {
+      if (t === token) fail(String(e).replace(/^Error: /, ''));
+    }
+  }
+
+  async function finish(why: EndReason) {
+    const t = token;
+    phase = 'eval';
+    busy = true;
+    let cpWhite = 0;
+    if (why === 'mate') cpWhite = g.turn() === 'w' ? -10000 : 10000; // der Spieler am Zug ist matt
+    else if (why !== 'draw') {
+      const final = fen;
+      cpWhite = await new Promise<number>((resolve) => {
+        let best = 0;
+        const timer = setTimeout(() => resolve(best), 10000);
+        engine.analyse(final, { depth: 18, movetime: 4000 }, (a) => {
+          if (a.lines[0]) best = scoreNum(a.lines[0].score);
+          if (a.done) {
+            clearTimeout(timer);
+            resolve(best);
+          }
+        });
+        if (engine.failed) {
+          clearTimeout(timer);
+          evalFailed = true;
+          resolve(0);
+        }
+      });
+    }
+    if (t !== token) return;
+    const l = line!;
+    // Repertoire-Opening, in dem die meisten eigenen Züge liefen (mindestens 3)
+    let best: { id: string; n: number } | undefined;
+    for (const x of trees) {
+      const n = treeDepth(x.tree, sans, isMine);
+      if (n >= 3 && (!best || n > best.n)) best = { id: x.id, n };
+    }
+    const done: FinishedGame = {
+      date: new Date().toISOString().slice(0, 10),
+      side: mySide,
+      eloOpp: elo,
+      moves: [...sans],
+      theoryEnd: l.theory_end,
+      deviatedBy: deviatedBy(l.theory_end, mySide),
+      cpEnd: cpForMe(cpWhite, mySide),
+      ...countOwn(l, sans, mySide),
+      openingId: best?.id,
+      reason: why,
+    };
+    result = done;
+    phase = 'result';
+    busy = false;
+    if (progress.settings.sound) play('done');
+    onGameEnd(done);
+  }
+
+  function resign() {
+    token++;
+    engine.stop();
+    busy = false;
+    phase = 'setup';
+  }
+  function again() {
+    token++;
+    engine.stop();
+    startGame(usedOpening);
+  }
+  function retry() {
+    if (sans.length && isMine(sans.length - 1)) opponentMove();
+    else if (!sans.length && mySide === 'b') opponentMove();
+    else startGame(usedOpening);
+  }
+
+  // ---------- Anzeige ----------
+  const myColor = $derived(mySide === 'w' ? 'white' : 'black');
+  const turnColor = $derived(fen.split(' ')[1] === 'w' ? 'white' : 'black');
+  const myTurn = $derived(phase === 'play' && !busy && turnColor === myColor);
+  const board = $derived.by(() => {
+    const gg = new Chess(fen);
+    return {
+      fen,
+      turnColor: turnColor as 'white' | 'black',
+      movable: myTurn ? (myColor as 'white' | 'black') : undefined,
+      dests: myTurn ? dests(gg) : new Map<Key, Key[]>(),
+      lastMove,
+      check: gg.inCheck(),
+      badge,
+      version,
+      premove: false,
+    };
+  });
+  const rows = $derived.by(() => {
+    const out: { no: number; w?: Cell; b?: Cell }[] = [];
+    sans.forEach((san, i) => {
+      const cell: Cell = { san: de(san), mark: isMine(i) ? markOf(line, i) : null };
+      if (i % 2 === 0) out.push({ no: i / 2 + 1, w: cell });
+      else if (out.length && !out[out.length - 1].b && out[out.length - 1].no === (i + 1) / 2) out[out.length - 1].b = cell;
+      else out.push({ no: (i + 1) / 2, b: cell });
+    });
+    return out;
+  });
+  // Der Eröffnungsname kommt vorerst aus /api/book/line; nach dem Merge ersetzt ihn OpeningName.svelte (Task H2).
+  const openingName = $derived(nameOf(line));
+
+  function reasonText(r?: EndReason) {
+    return r === 'theory' ? 'Die Theorie ist zu Ende.' : r === 'mate' ? 'Matt.' : r === 'draw' ? 'Remis.' : r === 'limit' ? `Nach ${MAX_PLIES} Halbzügen beendet.` : '';
+  }
+  const coach = $derived.by(() => {
+    if (error) return { kind: 'bad', title: 'Fehler', text: error };
+    if (phase === 'eval') return { kind: 'info', title: 'Stellung wird bewertet …', text: '' };
+    if (phase === 'result') return { kind: 'done', title: 'Partie beendet', text: reasonText(result?.reason) };
+    if (!sans.length) return { kind: 'info', title: busy ? 'Gegner beginnt …' : 'Du beginnst', text: '' };
+    const i = sans.length - 1;
+    if (isMine(i)) {
+      const k = markOf(line, i);
+      return { kind: k === 'rep' ? 'good' : 'info', title: de(sans[i]), text: k === 'rep' ? 'Repertoire-Zug' : k === 'book' ? 'Buchzug' : 'Kein Buchzug' };
+    }
+    return { kind: 'info', title: busy ? 'Gegner denkt …' : de(sans[i]), text: busy ? '' : 'Du bist am Zug' };
+  });
+  const ICON: Record<string, string> = {
+    good: 'M4.5 8.2l2.3 2.3 4.7-4.9',
+    bad: 'M5.3 5.3l5.4 5.4M10.7 5.3l-5.4 5.4',
+    info: 'M8 7.4v4M8 4.9v.1',
+    done: 'M8 3.6l1.3 2.8 3 .4-2.2 2.1.6 3L8 10.4l-2.7 1.5.6-3-2.2-2.1 3-.4z',
+  };
+  const NAV = {
+    flip: 'M5 3v10M2.75 10.75 5 13l2.25-2.25M11 13V3M8.75 5.25 11 3l2.25 2.25',
+    soundOn: 'M2.5 6.25h2.25L8 3.5v9L4.75 9.75H2.5zM10.75 5.75a3.25 3.25 0 0 1 0 4.5M12.5 4a5.75 5.75 0 0 1 0 8',
+    soundOff: 'M2.5 6.25h2.25L8 3.5v9L4.75 9.75H2.5zM10.5 6.25l3.5 3.5M14 6.25l-3.5 3.5',
+  };
+  const theoryText = $derived.by(() => {
+    const r = result;
+    if (!r) return '';
+    if (r.theoryEnd === null) return 'Die ganze Partie war Theorie.';
+    return `Theorie verlassen mit ${moveNo(r.theoryEnd)}${de(r.moves[r.theoryEnd])} (${r.deviatedBy === 'me' ? 'du' : 'Gegner'}).`;
+  });
+  const startDisabled = $derived(!status?.available);
+  const loadingModel = $derived(!!status?.available && !status.ready);
+  const modeText = $derived(mode === 'repertoire' ? 'bleibt im Repertoire' : 'spielt frei wie ein Mensch');
+</script>
+
+{#if phase === 'setup'}
+  <div class="setup">
+    <nav class="crumbs"><a href="#/">Openings</a> › <span>Gegen Maia</span></nav>
+    <header class="page-head">
+      <div class="row"><h1>Gegen Maia</h1></div>
+      <p class="sub">Spiel dein Repertoire gegen einen Gegner, der wie ein Mensch zieht, bis du aus der Theorie bist.</p>
+    </header>
+
+    {#if statusErr}
+      <p class="fb bad">Das Backend ist nicht erreichbar ({statusErr}). Läuft <code>uv run trainer</code>?</p>
+    {:else if status && !status.available}
+      <div class="note" role="status">
+        <p><strong>Maia ist nicht verfügbar.</strong> {status.reason}</p>
+      </div>
+    {:else if loadingModel}
+      <p class="load" role="status"><span class="spin" aria-hidden="true"></span> Maia wird geladen{status?.loading ? ' (beim ersten Mal lädt das Modell, ca. 280 MB)' : ''} …</p>
+    {/if}
+
+    <section class="panel opts" aria-label="Einstellungen">
+      <div class="opt">
+        <h3>Deine Seite</h3>
+        <PillTabs label="Seite" bind:value={side} options={[{ value: 'w', label: 'Weiß' }, { value: 'b', label: 'Schwarz' }, { value: 'r', label: 'Zufall' }]} />
+      </div>
+      <div class="opt">
+        <h3>Nach der Theorie weiterspielen</h3>
+        <PillTabs label="Halbzüge nach der Theorie" bind:value={extra} options={[{ value: '0', label: '0 Züge' }, { value: '3', label: '3 Züge' }, { value: '6', label: '6 Züge' }]} />
+      </div>
+      <div class="opt">
+        <h3>Gegner</h3>
+        <PillTabs label="Gegner" bind:value={mode} options={[{ value: 'free', label: 'Spielt frei wie ein Mensch' }, { value: 'repertoire', label: 'Bleibt in meinem Repertoire' }]} />
+      </div>
+      <div class="opt wide">
+        <h3>Stärke des Gegners</h3>
+        <EloSlider bind:value={elo} min={status?.elo_min ?? 1100} max={status?.elo_max ?? 2000} />
+      </div>
+    </section>
+
+    <h2 class="rep">Dein Repertoire</h2>
+    <p class="sub small">Diese Openings zählen als Repertoire. Der Gegner zieht in den ersten 10 Halbzügen daraus.</p>
+    {#if !loadedOpenings}
+      <div class="skel" style:height="10rem" aria-hidden="true"></div>
+    {:else}
+      <OpeningPicker {openings} bind:selected starts={[{ label: 'Partie starten', disabled: startDisabled, onstart: (ids) => startGame(ids) }]} />
+    {/if}
+  </div>
+{:else}
+  <div class="wrap">
+    <aside class="left">
+      <p class="who"><span class="piece" aria-hidden="true">{mySide === 'w' ? '♔' : '♚'}</span> Du spielst {mySide === 'w' ? 'Weiß' : 'Schwarz'}</p>
+      <h2 class="title">Gegen Maia, {elo}</h2>
+      <p class="intro">Der Gegner {modeText}. Keine Hilfen: Nach jedem Zug zeigt nur ein Symbol, ob er Theorie war.</p>
+      <ul class="legend">
+        <li><span class="lg good"><svg viewBox="0 0 16 16"><path d={ICON.good} /></svg></span> Repertoire-Zug</li>
+        <li><span class="lg"><svg viewBox="0 0 16 16"><path d={BOOK} /></svg></span> anderer Buchzug</li>
+      </ul>
+      {#if phase === 'result' && result}
+        <div class="res" aria-live="polite">
+          <h3>Ergebnis</h3>
+          <dl>
+            <dt>Stellung am Ende</dt>
+            <dd>{evalFailed ? 'nicht bewertet' : fmtScore({ cp: result.cpEnd })} <span class="mute">aus deiner Sicht</span></dd>
+            <dt>Buchzüge</dt>
+            <dd>{result.ownBookMoves} von {result.ownMovesUntilTheoryEnd} <span class="mute">davon {result.ownRepertoireMoves} im Repertoire</span></dd>
+          </dl>
+          <p>{theoryText}</p>
+        </div>
+      {/if}
+    </aside>
+
+    <div class="center">
+      <div class="coach {coach.kind}" aria-live="polite">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d={ICON[coach.kind]} /></svg></span>
+        <div class="txt"><p><b>{coach.title}</b>{#if coach.text}<span class="lead">{coach.text}</span>{/if}</p></div>
+        {#if error}<button class="retry" onclick={retry}>Nochmal versuchen</button>{/if}
+      </div>
+      <div class="bwrap">
+        <Board {...board} orientation={flipped ? (mySide === 'w' ? 'black' : 'white') : myColor} {onmove} />
+      </div>
+    </div>
+
+    <section class="right">
+      <div class="card">
+        <div class="panelin">
+          <header class="phead">
+            <div class="pline">
+              <span class="plabel">Eröffnung</span>
+              <span class="pcount">{Math.ceil(sans.length / 2)}. Zug</span>
+            </div>
+            <p class="oname" class:empty={!openingName}>{openingName || (sans.length ? 'Keine bekannte Eröffnung' : 'Noch kein Zug')}</p>
+          </header>
+          <div class="scroll">
+            <ol class="mtable" aria-label="Gespielte Züge">
+              {#each rows as r}
+                <li>
+                  <span class="no">{r.no}.</span>
+                  {#each [r.w, r.b] as m}
+                    {#if m}
+                      <span class="mv">
+                        {m.san}
+                        {#if m.mark === 'rep'}<svg class="mk good" viewBox="0 0 16 16" aria-label="Repertoire-Zug"><path d={ICON.good} /></svg>
+                        {:else if m.mark === 'book'}<svg class="mk book" viewBox="0 0 16 16" aria-label="Buchzug"><path d={BOOK} /></svg>{/if}
+                      </span>
+                    {:else}
+                      <span class="mv empty">{r === rows[0] && !r.w ? '…' : ''}</span>
+                    {/if}
+                  {/each}
+                </li>
+              {:else}
+                <li class="none"><span class="no">1.</span><span class="wait">{turnColor === 'white' ? 'Weiß beginnt' : 'Schwarz am Zug'}</span></li>
+              {/each}
+            </ol>
+          </div>
+        </div>
+        <div class="navbar" role="toolbar" aria-label="Brett">
+          <button class="ib" aria-label="Brett drehen" title="Brett drehen" onclick={() => (flipped = !flipped)}><svg viewBox="0 0 16 16"><path d={NAV.flip} /></svg></button>
+          <button class="ib" aria-label={progress.settings.sound ? 'Ton aus' : 'Ton an'} title={progress.settings.sound ? 'Ton aus' : 'Ton an'} aria-pressed={progress.settings.sound} onclick={() => { progress.settings.sound = !progress.settings.sound; save(); if (progress.settings.sound) play('move'); }}><svg viewBox="0 0 16 16"><path d={progress.settings.sound ? NAV.soundOn : NAV.soundOff} /></svg></button>
+        </div>
+        <footer class="actions">
+          {#if phase === 'result'}
+            <button class="pri" onclick={again}>Nochmal</button>
+            <button onclick={() => (phase = 'setup')}>Einstellungen</button>
+          {:else}
+            <button class="ghost" onclick={resign} disabled={phase === 'eval'}>Aufgeben</button>
+          {/if}
+        </footer>
+      </div>
+    </section>
+  </div>
+{/if}
+
+<style>
+  .setup {
+    max-width: 64rem;
+    margin-inline: auto;
+  }
+  .crumbs {
+    color: var(--mute);
+    margin-bottom: 0.75rem;
+    font-size: 0.875rem;
+  }
+  .crumbs a {
+    color: var(--acc);
+  }
+  .note {
+    margin: 0 0 1.5rem;
+    padding: 1rem 1.25rem;
+    border-radius: 0.75rem;
+    background: var(--panel);
+    border: 1px solid var(--line);
+  }
+  .note p {
+    margin: 0 0 0.375rem;
+  }
+  .note p:last-child {
+    margin: 0;
+    color: var(--mute);
+  }
+  .load {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin: 0 0 1.5rem;
+    color: var(--mute);
+  }
+  .spin {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    border: 2px solid var(--line);
+    border-top-color: var(--acc);
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+  .opts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1.75rem 2.5rem;
+    padding: 1.5rem;
+    border-radius: 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+  .opt h3 {
+    margin: 0 0 0.75rem;
+    font-size: 0.9375rem;
+    color: var(--mute);
+    font-weight: 600;
+  }
+  .opt.wide {
+    grid-column: 1 / -1;
+  }
+  .rep {
+    margin: 0 0 0.25rem;
+  }
+  .sub.small {
+    font-size: 0.9375rem;
+    margin-bottom: 1.25rem;
+  }
+
+  /* Partie: Gerüst wie die Trainingsseite */
+  .wrap {
+    --side: clamp(15rem, 22vw, 23rem);
+    --side-r: clamp(17rem, 24vw, 26rem);
+    --gap: clamp(1rem, 2vw, 2rem);
+    --pad: calc(8vw + 1.5rem);
+    --bs: max(18rem, min(calc(100dvh - 12rem), calc(100vw - var(--side) - var(--side-r) - 2 * var(--gap) - var(--pad))));
+    display: grid;
+    grid-template-columns: var(--side) var(--bs) var(--side-r);
+    justify-content: center;
+    grid-template-areas: 'left center right';
+    gap: var(--gap);
+    align-items: start;
+  }
+  .left {
+    grid-area: left;
+    align-self: stretch;
+    padding: 1.5rem;
+    border-radius: 1.25rem;
+    background: var(--panel);
+    min-width: 0;
+  }
+  .center {
+    grid-area: center;
+    width: var(--bs);
+  }
+  .right {
+    grid-area: right;
+    align-self: stretch;
+    min-width: 0;
+  }
+  @media (max-width: 1100px) {
+    .wrap {
+      --bs: max(18rem, min(calc(100dvh - 12rem), calc(100vw - 20rem - var(--gap) - var(--pad))));
+      grid-template-columns: var(--bs) minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      grid-template-areas: 'center right' 'center left';
+      justify-content: stretch;
+    }
+  }
+  @media (max-width: 760px) {
+    .wrap {
+      --bs: 100%;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'center' 'right' 'left';
+    }
+  }
+  .bwrap {
+    border-radius: 0 0 0.5rem 0.5rem;
+    overflow: hidden;
+  }
+  .who {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.5rem;
+    font-size: 0.875rem;
+    color: var(--mute);
+  }
+  .piece {
+    font-size: 1.25rem;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .title {
+    font-size: clamp(1.5rem, 1.9vw, 1.875rem);
+    line-height: 1.15;
+    margin: 0.5rem 0 0.25rem;
+  }
+  .intro {
+    margin: 0 0 1rem;
+    color: var(--mute);
+    font-size: 0.9375rem;
+  }
+  .legend {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+  }
+  .legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+  .lg {
+    display: grid;
+    place-items: center;
+    width: 1.375rem;
+    height: 1.375rem;
+    border-radius: 50%;
+    background: #6b7a72;
+  }
+  .lg.good {
+    background: #5fb54a;
+  }
+  .lg svg {
+    width: 0.875rem;
+    height: 0.875rem;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .res {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+  .res h3 {
+    margin: 0 0 0.625rem;
+    font-size: 1.0625rem;
+  }
+  .res dl {
+    display: grid;
+    gap: 0.125rem;
+    margin: 0 0 0.75rem;
+  }
+  .res dt {
+    color: var(--mute);
+    font-size: 0.8125rem;
+    margin-top: 0.5rem;
+  }
+  .res dd {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1.125rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .res p {
+    margin: 0;
+  }
+  .mute {
+    color: var(--mute);
+    font-weight: 400;
+    font-size: 0.8125rem;
+  }
+
+  /* Sprechblase über dem Brett */
+  .coach {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    height: 4rem;
+    overflow-y: auto;
+    padding: 0.5rem 0.875rem;
+    border-radius: 0.75rem 0.75rem 0 0;
+    background: var(--panel);
+    line-height: 1.3;
+  }
+  .coach.good,
+  .coach.done {
+    background: color-mix(in srgb, #5fb54a 22%, var(--bg));
+  }
+  .coach.bad {
+    background: color-mix(in srgb, #ef4444 16%, var(--bg));
+  }
+  .ico {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--mute);
+  }
+  .ico svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .good .ico,
+  .done .ico {
+    background: #5fb54a;
+  }
+  .bad .ico {
+    background: #ef4444;
+  }
+  .txt p {
+    margin: 0;
+  }
+  .txt b {
+    margin-right: 0.5rem;
+  }
+  .txt .lead {
+    color: var(--mute);
+  }
+  .retry {
+    margin-left: auto;
+    min-height: 2.25rem;
+    flex: none;
+  }
+
+  /* Rechte Karte */
+  .card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    contain: size;
+    padding: 0.375rem;
+    background: var(--panel);
+    border-radius: 1.25rem;
+    overflow: hidden;
+  }
+  .panelin {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    border-radius: 1rem;
+    background: var(--bg);
+  }
+  .phead {
+    display: grid;
+    gap: 0.375rem;
+    padding: 0.875rem 1rem 0.375rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .pline {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8125rem;
+    color: var(--mute);
+  }
+  .pcount {
+    font-weight: 600;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .oname {
+    margin: 0 0 0.375rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .oname.empty {
+    color: var(--mute);
+    font-weight: 400;
+  }
+  .scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0.375rem 0.5rem;
+  }
+  .mtable {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .mtable li {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr 1fr;
+    align-items: center;
+    min-height: 2.5rem;
+    font-size: 1.125rem;
+  }
+  .mtable li.none {
+    grid-template-columns: 2.5rem 1fr;
+    color: var(--mute);
+    font-size: 0.875rem;
+  }
+  .mtable .no {
+    color: var(--mute);
+    padding-left: 0.625rem;
+    font-size: 0.8125rem;
+  }
+  .mtable .mv {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.1875rem 0.5rem;
+    font-weight: 600;
+  }
+  .mk {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .mk.good {
+    stroke: #5fb54a;
+  }
+  .mk.book {
+    stroke: var(--mute);
+  }
+  .navbar {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.375rem;
+  }
+  .ib {
+    flex: 1;
+    justify-content: center;
+    min-height: 2.5rem;
+    padding: 0;
+    border-radius: 0.625rem;
+    border-color: transparent;
+    background: none;
+    box-shadow: none;
+  }
+  .ib:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+    border-color: transparent;
+  }
+  .ib svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .actions {
+    display: grid;
+    gap: 0.625rem;
+    padding: 0.25rem 0.375rem 0.375rem;
+  }
+  .actions button {
+    justify-content: center;
+  }
+  .actions button:not(.pri):not(.ghost) {
+    background: var(--bg);
+  }
+  button.ghost {
+    background: none;
+  }
+  @media (max-width: 1100px) {
+    .card {
+      contain: none;
+      height: auto;
+    }
+    .scroll {
+      max-height: 30vh;
+    }
+  }
+</style>

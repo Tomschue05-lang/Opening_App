@@ -41,6 +41,9 @@ export interface Settings {
   maiaElo: number;
   maiaMode: 'free' | 'repertoire';
   extraPlies: number;
+  /** Gegen Maia (D4): Seite und gewählte Repertoire-Openings */
+  playSide: 'w' | 'b' | 'r';
+  playSelection: string[];
 }
 
 export interface Store {
@@ -71,7 +74,7 @@ export function defaultStore(): Store {
   return {
     v: 2,
     variations: {},
-    settings: { bothSides: false, showEngine: true, sound: true, mixedSelection: [], maiaElo: 1500, maiaMode: 'free', extraPlies: 10 },
+    settings: { bothSides: false, showEngine: true, sound: true, mixedSelection: [], maiaElo: 1500, maiaMode: 'free', extraPlies: 3, playSide: 'w', playSelection: [] },
     rating: { overall: newRating(), perOpening: {} },
     games: [],
   };

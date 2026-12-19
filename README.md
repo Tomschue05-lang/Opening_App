@@ -33,7 +33,7 @@ Mensch einer bestimmten Elo zieht. Es braucht PyTorch und ist deshalb ein option
 App wie gewohnt, der Modus zeigt dann, wie man es installiert.
 
 ```bash
-uv run --python 3.12 --extra maia trainer   # Python 3.11 oder 3.12, nicht 3.13
+uv run --extra maia trainer   # Python 3.12 steht in .python-version (maia2 kann kein 3.13)
 ```
 
 - Die Umgebung wird dadurch etwa 1,4 GB groß (PyTorch, nur CPU nötig).

@@ -2,7 +2,7 @@
 
 Maia-2 (CSSLab, MIT-Lizenz) sagt voraus, welchen Zug ein Mensch einer
 bestimmten Elo spielen würde. Das Paket bringt PyTorch mit und ist deshalb ein
-optionales Extra: ``uv run --python 3.12 --extra maia trainer``. Ohne das
+optionales Extra: ``uv run --extra maia trainer`` (``.python-version`` legt Python 3.12 fest). Ohne das
 Paket importiert dieses Modul trotzdem fehlerfrei; ``available()`` sagt dann,
 warum Maia fehlt, und der Endpunkt antwortet mit 503.
 
@@ -40,7 +40,7 @@ PY_OK = sys.version_info < (3, 13)  # maia2/torch 2.8: nur Python 3.11/3.12
 MIN_P = 0.01
 
 INSTALL_HINT = (
-    "Maia ist nicht installiert. Starten mit: uv run --python 3.12 --extra maia trainer "
+    "Maia ist nicht installiert. Starten mit: uv run --extra maia trainer "
     "(lädt PyTorch, ca. 1,4 GB; beim ersten Zug wird das Modell geladen, ca. 280 MB)."
 )
 
@@ -102,15 +102,20 @@ class _Engine:
     lock: threading.Lock = field(default_factory=threading.Lock)
     predictor: RawPredictor | None = None
     error: str = ""
+    loading: bool = False
 
     def get(self) -> RawPredictor:
+        # ``loading`` ist true, solange ein Thread das Modell lädt (Status für die Ladeanzeige)
         with self.lock:
             if self.predictor is None:
+                self.loading = True
                 try:
                     self.predictor = _load_predictor()
                 except Exception as e:  # Download/Ladefehler: merken, nicht jedes Mal neu versuchen
                     self.error = f"Maia konnte nicht geladen werden: {e}"
                     raise RuntimeError(self.error) from e
+                finally:
+                    self.loading = False
             return self.predictor
 
     def reset(self) -> None:
@@ -140,6 +145,25 @@ def _load_predictor() -> RawPredictor:
             return inference.inference_each(m, prepared, fen, elo_self, elo_oppo)
 
     return predict
+
+
+def is_loading() -> bool:
+    """Wird das Modell gerade geladen (Download oder Einlesen)?"""
+    return _engine.loading
+
+
+def is_ready() -> bool:
+    """Ist das Modell schon geladen?"""
+    return _engine.predictor is not None
+
+
+def warmup() -> None:
+    """Lädt das Modell vorab (für Hintergrundaufgaben); Fehler stehen danach in ``available()``."""
+    if available()[0]:
+        try:
+            _engine.get()
+        except RuntimeError:
+            pass
 
 
 def reset() -> None:
