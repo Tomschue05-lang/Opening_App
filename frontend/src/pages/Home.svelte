@@ -78,7 +78,7 @@
   {#if loading}
     {#each [0, 1, 2] as _}
       <div class="card skeleton" aria-hidden="true">
-        <span class="skel" style:width="4rem" style:height="1.5rem" style:border-radius="999px"></span>
+        <span class="skel" style:width="4rem" style:height="1.5rem" style:border-radius="var(--r-pill)"></span>
         <span class="skel" style:width="70%" style:height="1.625rem"></span>
         <span class="skel" style:width="100%" style:height="0.875rem" style:margin-top="0.75rem"></span>
         <span class="skel" style:width="100%" style:height="0.25rem"></span>
@@ -88,7 +88,7 @@
   {#each shown as o, i (o.id)}
     <a class="card handoff" style:animation-delay="{i * 60}ms" href="#/o/{o.id}">
       <div class="top">
-        <span class="tag">{sideName(o.side)}</span>
+        <span class="piece" title={sideName(o.side)} role="img" aria-label={sideName(o.side)}>{o.side === 'w' ? '♔' : '♚'}</span>
         {#if perfectN(o)}<span class="perf"><PerfectMark label="perfekt" /> {perfectN(o)} / {o.variation_count} perfekt</span>{/if}
       </div>
       <h2 title={o.name}>{o.name}</h2>
@@ -128,7 +128,7 @@
     gap: 0.375rem;
     padding: 1.125rem;
     border: 1px solid var(--line);
-    border-radius: 0.875rem;
+    border-radius: var(--r-lg);
     background: var(--panel);
     color: inherit;
     text-decoration: none;
@@ -180,14 +180,16 @@
     gap: 0.75rem;
     margin-bottom: 0.5rem;
   }
-  .top .tag {
-    margin: 0;
+  .top .piece {
+    font-size: var(--fs-xl);
+    line-height: 1;
+    color: var(--ink);
   }
   .perf {
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
     color: var(--mute);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
@@ -202,7 +204,7 @@
   .meta {
     display: flex;
     justify-content: space-between;
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
     gap: 0.75rem;
     color: var(--mute);
   }

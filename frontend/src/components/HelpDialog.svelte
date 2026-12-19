@@ -73,7 +73,7 @@
     max-height: calc(100dvh - 2rem);
     padding: 0;
     border: 1px solid var(--line);
-    border-radius: 0.875rem;
+    border-radius: var(--r-lg);
     background: var(--bg);
     color: var(--ink);
     box-shadow: var(--shadow-lg);
@@ -150,21 +150,21 @@
   }
   dd {
     margin: 0;
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
   }
   kbd {
     font: inherit;
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
     font-weight: 600;
     padding: 0.0625rem 0.4375rem;
     border: 1px solid var(--line);
     border-bottom-width: 2px;
-    border-radius: 0.375rem;
+    border-radius: var(--r-sm);
     background: var(--panel);
   }
   .or {
     color: var(--mute);
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
   }
   @media (max-width: 480px) {
     dl > div {

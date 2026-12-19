@@ -184,7 +184,7 @@
   .trend small {
     font-weight: 400;
     color: var(--mute);
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
   }
   .up {
     color: var(--good);
@@ -194,7 +194,7 @@
   }
   .chart {
     border: 1px solid var(--line);
-    border-radius: 0.75rem;
+    border-radius: var(--r-md);
     background: var(--panel);
     padding: 0.5rem 0;
     min-height: 8rem;
@@ -258,7 +258,7 @@
   th {
     text-align: left;
     font-weight: 600;
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
     color: var(--mute);
   }
   th,
@@ -306,7 +306,7 @@
     }
     .gd {
       grid-column: 1 / -1;
-      font-size: 0.8125rem;
+      font-size: var(--fs-sm);
     }
     .games a {
       grid-column: 1 / -1;

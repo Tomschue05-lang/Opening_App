@@ -239,7 +239,7 @@
     color: var(--ink);
     background: var(--bg);
     border: 1px solid var(--line);
-    border-radius: 999px;
+    border-radius: var(--r-pill);
     padding: 0.3125rem 1.875rem 0.3125rem 0.75rem;
     cursor: pointer;
     transition: border-color 0.2s;
@@ -276,7 +276,7 @@
     min-height: 0;
     overflow-y: auto;
     padding: 0.75rem 1rem;
-    font-size: 0.9375rem;
+    font-size: var(--fs-base);
     line-height: 1.5;
     overscroll-behavior: contain;
   }
@@ -287,10 +287,10 @@
   .note {
     margin: 0.25rem 0 0;
     color: var(--mute);
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
   }
   .note.small {
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
     margin-top: 0.875rem;
   }
   .mute {
@@ -305,7 +305,7 @@
     justify-content: flex-start;
     text-align: left;
     font-weight: 500;
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
     background: var(--bg);
   }
   .calm p {
@@ -313,7 +313,7 @@
   }
   .setup {
     margin: 0.75rem 0;
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
   }
   .cmds {
     list-style: none;
@@ -326,7 +326,7 @@
     font: 500 0.8125rem ui-monospace, 'SF Mono', Menlo, monospace;
     background: var(--bg);
     border: 1px solid var(--line);
-    border-radius: 0.375rem;
+    border-radius: var(--r-sm);
     padding: 0.0625rem 0.375rem;
     user-select: all;
   }
@@ -340,7 +340,7 @@
     margin: 0;
     max-width: 88%;
     padding: 0.5rem 0.75rem;
-    border-radius: 0.875rem 0.875rem 0.25rem 0.875rem;
+    border-radius: var(--r-lg) var(--r-lg) var(--r-xs) var(--r-lg);
     background: var(--bg);
     border: 1px solid var(--line);
     white-space: pre-wrap;
@@ -348,7 +348,7 @@
   .pos {
     display: block;
     color: var(--mute);
-    font-size: 0.75rem;
+    font-size: var(--fs-xs);
     margin-bottom: 0.25rem;
   }
   /* Antwort: ohne Kasten, volle Breite, gut lesbar */
@@ -420,7 +420,7 @@
     color: var(--ink);
     background: var(--bg);
     border: 1px solid var(--line);
-    border-radius: 1.375rem;
+    border-radius: var(--r-lg);
     transition:
       border-color 0.2s,
       box-shadow 0.2s;
@@ -431,9 +431,7 @@
   textarea:focus {
     outline: none;
     border-color: var(--acc);
-    box-shadow:
-      0 0 0 0.1875rem color-mix(in srgb, var(--acc) 18%, transparent),
-      var(--shadow-sm);
+    box-shadow: var(--ring-acc-sm), var(--shadow-sm);
   }
   .row button {
     flex: none;
