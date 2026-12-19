@@ -241,7 +241,7 @@ export function boldMoves(md: string): string {
     .join('**');
 }
 
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
 /** Antwort des Modells als HTML (über lib/markdown.ts, escaped). Nummerierte Listen werden zu Stichpunkten. */
 export function renderAnswer(md: string): string {

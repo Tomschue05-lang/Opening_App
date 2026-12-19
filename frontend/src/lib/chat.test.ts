@@ -23,6 +23,23 @@ describe('KI-Chat', () => {
     expect(html).toContain('<strong>Sf3</strong>');
   });
 
+  it('escaped XSS-Eingaben vollständig (G5/S8)', () => {
+    const evil = [
+      '<script>alert(1)</script>',
+      '"><img src=x onerror=alert(1)>',
+      "'><svg onload=alert(1)>",
+      '## <img src=x onerror=alert(1)> "Titel"',
+      '- <a href="javascript:alert(1)">x</a>',
+    ].join('\n');
+    const html = renderAnswer(evil);
+    expect(html).not.toMatch(/<(script|img|svg|a)\b/i);
+    expect(html).not.toContain('"><');
+    expect(html).not.toContain("'>");
+    expect(html).toContain('&quot;');
+    expect(html).toContain('&#39;');
+    expect(html).toContain('&lt;script&gt;');
+  });
+
   it('liest NDJSON auch aus Stücken', () => {
     const a = ndjsonLines('{"delta":"Hal');
     expect(a.lines).toEqual([]);
