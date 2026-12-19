@@ -1,0 +1,15 @@
+[Event "Slawisch: 4...dxc4 5.a4"]
+[Result "*"]
+
+1. d4 { [%hint Der Damenbauer zwei Felder.] }
+1... d5 2. c4 { Das Damengambit: c4 greift d5 an, kein echtes Opfer. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] }
+2... c6 3. Nf3 { [%hint Entwickle den Königsspringer.] }
+3... Nf6 4. Nc3 { [%hint Entwickle den Damenspringer.] }
+4... dxc4 5. a4 { Verhindert ...b5, der Bauer c4 kommt zurück. [%cal Ga4b5] [%hint Verhindere ...b5.] }
+5... Bf5 6. e3 { [%hint Öffne den Königsläufer.] }
+6... e6 7. Bxc4 { [%hint Hol dir den Bauern c4 zurück.] }
+7... Bb4 8. O-O { [%hint Rochiere.] }
+8... O-O 9. Qe2 { Bereitet e4 vor. [%cal Ge3e4] [%hint Bereite e4 mit der Dame vor.] }
+9... Nbd7 10. e4 { Zentrum mit Tempo auf den Lf5. [%cal Ge4f5] [%hint Ins Zentrum mit dem e-Bauern.] }
+10... Bg6 11. Bd3 { Deckt e4, dann Lf4 und e5. [%cal Ge4e5] [%hint Decke e4 mit dem Läufer.] }
+*

@@ -1,0 +1,16 @@
+[Event "Damengambit angenommen: 3.e4 c5"]
+[Result "*"]
+
+1. d4 { [%hint Der Damenbauer zwei Felder.] }
+1... d5 2. c4 { Das Damengambit: c4 greift d5 an, kein echtes Opfer. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] }
+2... dxc4 { Angenommen: Schwarz gibt das Zentrum auf. }
+3. e4 { Nimm das Zentrum, der Bauer c4 läuft nicht weg. [%csl Gd4,Ge4] [%hint Besetze das Zentrum mit dem e-Bauern.] }
+3... c5 4. d5 { Raum mit Tempo. [%hint Zieh am c-Bauern vorbei.] }
+4... Nf6 5. Nc3 { [%hint Entwickle den Damenspringer.] }
+5... e6 6. Bxc4 { [%hint Hol dir den Bauern c4 zurück.] }
+6... exd5 7. exd5 { [%hint Nimm auf d5 mit dem Bauern.] }
+7... Bd6 8. Qe2+ { Schach: Die Dame zwingt zum Tausch oder ...Kf8. [%hint Gib mit der Dame Schach.] }
+8... Qe7 9. Nb5 { Greift den Ld6 an. [%cal Gb5d6] [%hint Greif den Läufer mit dem Springer an.] }
+9... Kd8 10. Qxe7+ { [%hint Tausch die Damen mit Schach.] }
+10... Kxe7 11. Nf3 { Sxd6 folgt, der Bauer d5 ist stark. [%cal Gb5d6] [%hint Entwickle den Königsspringer.] }
+*

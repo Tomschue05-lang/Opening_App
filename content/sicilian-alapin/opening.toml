@@ -1,0 +1,176 @@
+name = "Alapin-Variante"
+side = "white"
+parent = "sicilian"
+parent_group = "anti"
+description = "1.e4 c5 2.c3: Weiß bereitet d4 vor und nimmt mit einem Bauern zurück. Die ruhige weiße Antwort auf Sizilianisch."
+
+[[groups]]
+id = "d5"
+name = "2...d5"
+description = "Die Dame kommt früh, du jagst sie mit Sc3"
+
+[[groups]]
+id = "sf6"
+name = "2...Sf6"
+description = "e5 vertreibt den Springer, dann Zentrum"
+
+[[groups]]
+id = "and"
+name = "Andere Antworten"
+description = "2...e6, 2...d6, 2...Sc6, 2...g6, 2...e5"
+
+[[variations]]
+id = "d5-sf6"
+file = "d5-sf6.pgn"
+group = "d5"
+title = "2...d5 5...Lg4"
+intro = "Schwarz nimmt mit der Dame zurück und fesselt mit ...Lg4."
+[variations.summary]
+why = "Isolani gegen freie Figuren: Mit Sc3 jagst du die Dame mit Tempo."
+my_ideas = ["Sb5 greift die Dame an [%cal Gc3b5]", "d5 als Durchbruch [%cal Gd4d5]", "Tc1 auf der c-Linie [%cal Ga1c1]"]
+opponent_ideas = ["...0-0 und ...Tfd8 gegen d4 [%cal Rd6d4]", "...Sd5 blockiert [%cal Rf6d5]"]
+continuation = "12.Sb5 Db8 13.Tc1: Weiß hat Initiative."
+
+[[variations]]
+id = "d5-e6"
+file = "d5-e6.pgn"
+group = "d5"
+title = "2...d5 5...e6"
+intro = "Schwarz spielt ...e6. Du deckst d4 mit Le3 und baust auf."
+[variations.summary]
+why = "Mit dem Isolani hast du Raum und Angriffschancen am Königsflügel."
+my_ideas = ["Lxh7+ als Motiv [%cal Gd3h7]", "d5 als Durchbruch [%cal Gd4d5]", "Tc1 und De2 [%cal Ga1c1]"]
+opponent_ideas = ["...Sb4 tauscht den Ld3 [%cal Rc6b4]", "...b6 und ...Lb7 [%cal Rb7b6]"]
+continuation = "11.a3 b6 12.De2 Lb7: ausgeglichen, Weiß hat mehr Raum."
+
+[[variations]]
+id = "d5-sc6"
+file = "d5-sc6.pgn"
+group = "d5"
+title = "2...d5 4...Sc6"
+intro = "Schwarz entwickelt den Damenspringer zuerst."
+[variations.summary]
+why = "Der Isolani gibt dir Raum, h3 und a3 nehmen Schwarz die Felder."
+my_ideas = ["a3 und b4 gegen die Dame [%cal Ga2a3]", "Le3 und Db3 [%cal Gc1e3]"]
+opponent_ideas = ["...Le7 und ...0-0 [%cal Rf8e7]", "...Td8 gegen d4 [%cal Ra8d8]"]
+continuation = "11.Le3 Le7 12.a3: Weiß hat mehr Raum."
+
+[[variations]]
+id = "sf6-sc6"
+file = "sf6-sc6.pgn"
+group = "sf6"
+title = "2...Sf6 5...Sc6"
+intro = "Schwarz greift dein Zentrum an. Du jagst den Springer mit Lc4."
+[variations.summary]
+why = "Nach dem Abtausch steht deine Dame zentral, die Entwicklung ist leicht."
+my_ideas = ["Sa3-b5 springt nach vorn [%cal Gb1a3]", "Te1 auf der offenen Linie [%cal Gf1e1]", "Lf4 und Sd2 [%cal Gc1f4]"]
+opponent_ideas = ["...Td8 gegen die Dame [%cal Ra8d8]", "...g6 und ...Lg7 [%cal Rg7g6]"]
+continuation = "12...Td8 13.Dh4: ausgeglichen, Weiß steht aktiver."
+
+[[variations]]
+id = "sf6-dxc3"
+file = "sf6-dxc3.pgn"
+group = "sf6"
+title = "2...Sf6 9...dxc3: Gambit"
+intro = "Schwarz nimmt einen Bauern mehr. Du bekommst Entwicklung."
+[variations.summary]
+why = "Ein Bauer weniger, aber du bist weit voraus in der Entwicklung."
+my_ideas = ["Sb5 greift die Dame an [%cal Gc3b5]", "Df3 und Td1 [%cal Gd1f3]", "Lf4 mit Tempo [%cal Gc1f4]"]
+opponent_ideas = ["...Dxd1 tauscht die Damen [%cal Rd6d1]", "...e6 und ...Le7 [%cal Re7e6]"]
+continuation = "10...Dxd1 11.Txd1 e6 12.Sb5: Weiß hat Kompensation."
+
+[[variations]]
+id = "sf6-e6"
+file = "sf6-e6.pgn"
+group = "sf6"
+title = "2...Sf6 5...e6"
+intro = "Schwarz spielt ...e6. Du bekommst das Zentrum d4-e5."
+[variations.summary]
+why = "Das Zentrum d4-e5 gibt dir Raum am Königsflügel."
+my_ideas = ["Sxd5 und Td1 [%cal Gc3d5]", "Ld3 und De4 gegen h7 [%cal Gc4d3]"]
+opponent_ideas = ["...dxe5 öffnet [%cal Rd6e5]", "...Sxc3 und ...d5 [%cal Rd5c3]"]
+continuation = "10...Sxc3 11.bxc3 dxe5 12.dxe5: Weiß hat Raum."
+
+[[variations]]
+id = "sf6-d6"
+file = "sf6-d6.pgn"
+group = "sf6"
+title = "2...Sf6 5...d6"
+intro = "Schwarz greift e5 sofort an. Du tauschst mit Lb5+ und rochierst."
+[variations.summary]
+why = "Nach dem Läufertausch entwickelst du schnell und hältst das Zentrum."
+my_ideas = ["Sc3 und Le3 [%cal Gb1c3,Gc1e3]", "a4-a5 vertreibt den Sb6 [%cal Ga2a4]"]
+opponent_ideas = ["...dxe5 öffnet [%cal Rd6e5]", "...Sd5 zentral [%cal Rb6d5]"]
+continuation = "10...dxe5 11.dxe5 g6 12.Sc3: ausgeglichen."
+
+[[variations]]
+id = "e6"
+file = "e6.pgn"
+group = "and"
+title = "2...e6: wie Französisch"
+intro = "Schwarz spielt Französisch. Du gehst mit e5 vor."
+[variations.summary]
+why = "Raum am Königsflügel, Schwarz spielt am Damenflügel."
+my_ideas = ["Se1-c2 und f4-f5 [%cal Gf3e1]", "Tb1 und b4 [%cal Ga1b1]"]
+opponent_ideas = ["...Sb3 greift a1 an [%cal Ra5b3]", "...Lb5 tauscht den Läufer [%cal Rd7b5]"]
+continuation = "9...Se7 10.Se1: geschlossenes Zentrum."
+
+[[variations]]
+id = "d6"
+file = "d6.pgn"
+group = "and"
+title = "2...d6: Läuferpaar"
+intro = "Schwarz fesselt den Springer. Du vertreibst den Sc6 mit d5."
+[variations.summary]
+why = "Läuferpaar und Raum: d5 schneidet Schwarz ein."
+my_ideas = ["Le3 und Tac1 [%cal Gc1e3]", "e5 öffnet für die Läufer [%cal Ge4e5]"]
+opponent_ideas = ["...Lg7 und ...0-0 [%cal Rf8g7]", "...a6 fragt den Läufer [%cal Ra7a6]"]
+continuation = "11...Lg7 12.Le3 0-0: Weiß hat das Läuferpaar."
+
+[[variations]]
+id = "d6-falle"
+file = "d6-falle.pgn"
+group = "and"
+title = "2...d6 7...Se5? (Falle)"
+intro = "Der Springer springt ins Zentrum. Opfere die Dame!"
+[variations.summary]
+why = "Nach Sxe5 kostet ...Lxd1 Schwarz eine Figur: Lb5+ und Sxd7."
+my_ideas = ["Le3 und Sc3: Figur mehr nutzen [%cal Gc1e3,Gb1c3]"]
+opponent_ideas = ["...e6 öffnet für den Läufer [%cal Re7e6]"]
+continuation = "12...e6 13.Sc3: Weiß hat eine Figur mehr."
+
+[[variations]]
+id = "sc6"
+file = "sc6.pgn"
+group = "and"
+title = "2...Sc6 6...e5"
+intro = "Schwarz spielt ...d5 mit Springer. Du jagst die Dame und nimmst das Läuferpaar."
+[variations.summary]
+why = "Läuferpaar und Druck auf c6: Weiß steht besser."
+my_ideas = ["Sxc6 und Lb5 [%cal Ge5c6]", "Lb5 fesselt den Sc6 [%cal Gf1b5]"]
+opponent_ideas = ["...Sxe5 und ...Dxd4? [%cal Rc6e5]", "...Sge7 und ...0-0 [%cal Rg8e7]"]
+continuation = "10...Sxe5 11.dxe5 Dxd1+ 12.Txd1: Läuferpaar im Endspiel."
+
+[[variations]]
+id = "g6"
+file = "g6.pgn"
+group = "and"
+title = "2...g6: Zentrum mit e5"
+intro = "Schwarz fianchettiert. Du besetzt das Zentrum."
+[variations.summary]
+why = "Mit e5 und Lb5 bleibt der Lg7 wirkungslos."
+my_ideas = ["0-0 und Lf4 [%cal Ge1g1]", "Lxc6 schwächt c6 [%cal Gb5c6]"]
+opponent_ideas = ["...e6 und ...Sge7 [%cal Re7e6]", "...a6 fragt den Läufer [%cal Ra7a6]"]
+continuation = "8...e6 9.0-0 Sge7: Weiß steht besser."
+
+[[variations]]
+id = "e5"
+file = "e5.pgn"
+group = "and"
+title = "2...e5: Raum mit d5"
+intro = "Schwarz besetzt e5. Du sperrst mit d5 und gewinnst Raum."
+[variations.summary]
+why = "d5 sperrt das Zentrum, mit c4 bekommst du den Damenflügel."
+my_ideas = ["c4 und Sc3 [%cal Gc3c4]", "Sbd2-c4 [%cal Gb1d2]"]
+opponent_ideas = ["...Sf6 und ...0-0 [%cal Rg8f6]", "...f5 gegen e4 [%cal Rf7f5]"]
+continuation = "7...Sf6 8.c4 0-0 9.Sc3: Weiß hat mehr Raum."

@@ -1,0 +1,14 @@
+[Event "Königsgambit abgelehnt: 2...Lc5"]
+[Result "*"]
+
+1. e4 { [%hint Der Königsbauer zwei Felder.] }
+1... e5 2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
+2... Bc5 { Abgelehnt: Der Läufer verhindert die kurze Rochade. [%cal Rc5g1] }
+3. Nf3 { [%hint Entwickle den Königsspringer.] }
+3... d6 4. c3 { Bereitet d4 vor. [%cal Gc3d4] [%hint Bereite d4 mit einem Bauern vor.] }
+4... Nf6 5. d4 { [%hint Ins Zentrum mit Tempo.] }
+5... exd4 6. cxd4 { Großes Zentrum. [%csl Gd4,Ge4] [%hint Nimm mit dem Bauern zurück.] }
+6... Bb4+ 7. Bd2 { [%hint Blocke das Schach mit dem Läufer.] }
+7... Bxd2+ 8. Nbxd2 { [%hint Nimm mit dem Springer zurück.] }
+8... O-O 9. Bd3 { Starkes Zentrum, dann e5 oder 0-0. [%cal Ge4e5] [%hint Entwickle den Königsläufer.] }
+*

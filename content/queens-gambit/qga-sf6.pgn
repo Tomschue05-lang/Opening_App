@@ -1,0 +1,14 @@
+[Event "Damengambit angenommen: 3.e4 Sf6"]
+[Result "*"]
+
+1. d4 { [%hint Der Damenbauer zwei Felder.] }
+1... d5 2. c4 { Das Damengambit: c4 greift d5 an, kein echtes Opfer. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] }
+2... dxc4 { Angenommen: Schwarz gibt das Zentrum auf. }
+3. e4 { Nimm das Zentrum, der Bauer c4 läuft nicht weg. [%csl Gd4,Ge4] [%hint Besetze das Zentrum mit dem e-Bauern.] }
+3... Nf6 4. e5 { [%hint Greif den Springer an.] }
+4... Nd5 5. Bxc4 { [%hint Hol dir den Bauern c4 zurück.] }
+5... Nb6 6. Bb3 { [%hint Bleib auf der Diagonale.] }
+6... Nc6 7. Ne2 { Deckt d4, f4 ist möglich. [%cal Ge2d4] [%hint Decke d4 mit dem Königsspringer.] }
+7... Bf5 8. Nbc3 { [%hint Entwickle den Damenspringer.] }
+8... e6 9. O-O { Mehr Raum dank e5. [%hint Rochiere.] }
+*

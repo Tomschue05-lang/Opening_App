@@ -1,0 +1,13 @@
+[Event "Königsgambit: 3...d5"]
+[Result "*"]
+
+1. e4 { [%hint Der Königsbauer zwei Felder.] }
+1... e5 2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
+2... exf4 3. Nf3 { Verhindert ...Dh4+ und entwickelt. [%cal Gf3h4] [%hint Entwickle den Springer, der h4 deckt.] }
+3... d5 4. exd5 { [%hint Nimm auf d5.] }
+4... Nf6 5. Bb5+ { Stört die schwarze Entwicklung. [%hint Gib Schach mit dem Läufer.] }
+5... c6 6. dxc6 { [%hint Nimm auf c6.] }
+6... Nxc6 7. d4 { [%hint Besetze das Zentrum.] }
+7... Bd6 8. O-O { [%hint Rochiere.] }
+8... O-O 9. Nbd2 { Dann Sc4 und Sxd6, Lxf4 folgt. [%cal Gd2c4] [%hint Entwickle den Damenspringer.] }
+*

@@ -1,0 +1,141 @@
+name = "Alien Gambit"
+side = "white"
+parent = "caro-kann"
+parent_group = "kl"
+description = "Gegen Caro-Kann: 4...Sf6 5.Sg5 und Sxf7 (Witty Alien). Objektiv riskant, in schnellen Partien gefährlich. Dazu das Martian Gambit gegen 4...Lf5."
+stats_from = "1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Nf6 5.Ng5"   # Statistik ab dem Gambitzug
+
+[[groups]]
+id = "alien"
+name = "Alien Gambit 5...h6 6.Sxf7"
+description = "Der Springer opfert sich auf f7, der König wird gejagt"
+
+[[groups]]
+id = "ohne"
+name = "Ohne Opfer"
+description = "Wenn Schwarz ...h6 nicht spielt, geht es normal weiter"
+
+[[groups]]
+id = "martian"
+name = "Martian Gambit 4...Lf5 5.Sg5"
+description = "Opfer auf e6, dann Se5 gegen den Läufer"
+
+[[variations]]
+id = "a-lg4"
+file = "a-lg4.pgn"
+group = "alien"
+title = "7...Lg4? (Falle)"
+intro = "Nach dem Opfer fesselt Schwarz mit ...Lg4. Such die Gabel."
+[variations.summary]
+why = "Se5+ gibt Schach und greift den Lg4 an: Du bekommst die Figur zurück."
+my_ideas = ["Lc4 gegen f7 und g8 [%cal Gf1c4]", "Dg6+ jagt den König [%cal Gg4g6]"]
+opponent_ideas = ["...Dxd4 holt einen Bauern [%cal Rd8d4]", "...e6 und ...Sd7 [%cal Re7e6]"]
+continuation = "10...Dd5 11.Ld3: Weiß steht klar besser."
+
+[[variations]]
+id = "a-lf5"
+file = "a-lf5.pgn"
+group = "alien"
+title = "7...Lf5: g4 und Lxe6"
+intro = "Der Läufer kommt nach f5. Du jagst ihn mit g4 und holst e6."
+[variations.summary]
+why = "Zwei Bauern und ein König in der Mitte für die Figur."
+my_ideas = ["Lxh6 öffnet den König [%cal Gc1h6]", "Df3 und 0-0 [%cal Gd1f3]", "f5 gegen e6 und g6 [%cal Gf4f5]"]
+opponent_ideas = ["...Sxe5 tauscht den Angreifer [%cal Rd7e5]", "...Kc7 versteckt den König [%cal Rd8c7]"]
+continuation = "14.0-0 Sxe5 15.fxe5: Schwarz hat eine Figur mehr, Weiß greift an."
+
+[[variations]]
+id = "a-e6"
+file = "a-e6.pgn"
+group = "alien"
+title = "7...e6: Ld3 und De2"
+intro = "Schwarz deckt mit ...e6. Du baust gegen den König auf."
+[variations.summary]
+why = "Der Läufer auf d3 und die Dame auf e2 zielen auf den König."
+my_ideas = ["f4-f5 öffnet [%cal Gf2f4]", "Lg6 tauscht den Verteidiger [%cal Gd3g6]"]
+opponent_ideas = ["...Sxe5 tauscht [%cal Rd7e5]", "...c5 öffnet das Zentrum [%cal Rc6c5]"]
+continuation = "12.f4 Sxe5 13.fxe5: Schwarz hat eine Figur mehr."
+
+[[variations]]
+id = "a-c5"
+file = "a-c5.pgn"
+group = "alien"
+title = "7...c5: Druck auf e6"
+intro = "Schwarz greift d4 an. Du drückst mit Lc4 und De2 auf e6."
+[variations.summary]
+why = "e6 ist schwach, und der schwarze König steht offen."
+my_ideas = ["Tad1 und Lxf6 [%cal Ga1d1]", "Se5+ springt ins Zentrum [%cal Gf3e5]"]
+opponent_ideas = ["...Td8 und ...Kg8 [%cal Rh8d8]", "...Sxd4 tauscht [%cal Rc6d4]"]
+continuation = "13...Td8 14.Tad1: Schwarz hat eine Figur mehr."
+
+[[variations]]
+id = "a-sbd7"
+file = "a-sbd7.pgn"
+group = "alien"
+title = "7...Sbd7: Ld3 und Lf4"
+intro = "Schwarz entwickelt. Du bringst alle Figuren gegen den König."
+[variations.summary]
+why = "Mit Lf4, Ld3 und Se5+ kommen deine Figuren schnell zum König."
+my_ideas = ["Se5+ springt ins Zentrum [%cal Gf3e5]", "Te1 und De2 [%cal Gf1e1]"]
+opponent_ideas = ["...Kg8 versteckt den König [%cal Rf7g8]", "...Sd5 tauscht [%cal Rf6d5]"]
+continuation = "11...Kg8 12.Te1: Schwarz hat eine Figur mehr."
+
+[[variations]]
+id = "z-e6"
+file = "z-e6.pgn"
+group = "ohne"
+title = "5...e6: kein Opfer"
+intro = "Schwarz spielt nicht ...h6. Dann ziehst du den Springer zurück."
+[variations.summary]
+why = "Ohne ...h6 lohnt das Opfer nicht: normal entwickeln."
+my_ideas = ["c3 und Lf4 [%cal Gc2c3]", "Sf4 und De2 [%cal Ge2f4]"]
+opponent_ideas = ["...Lc6 und ...Sbd7 [%cal Rd7c6]", "...cxd4 öffnet [%cal Rc5d4]"]
+continuation = "9...Lc6 10.c3: ausgeglichen."
+
+[[variations]]
+id = "z-lf5"
+file = "z-lf5.pgn"
+group = "ohne"
+title = "5...Lf5: kein Opfer"
+intro = "Der Läufer kommt heraus. Du tauschst ihn und entwickelst."
+[variations.summary]
+why = "Nach dem Läufertausch steht Weiß bequem."
+my_ideas = ["c4 und Lf4 [%cal Gc2c4]", "Sg3 und Te1 [%cal Ge2g3]"]
+opponent_ideas = ["...0-0 und ...c5 [%cal Re8g8]", "...Sbd7 und ...Dc7 [%cal Rb8d7]"]
+continuation = "10...0-0 11.c4: ausgeglichen."
+
+[[variations]]
+id = "m-lf5"
+file = "m-lf5.pgn"
+group = "martian"
+title = "8...Lf5: die beste Verteidigung"
+intro = "Schwarz zieht den Läufer nach f5. Jag ihn mit g4."
+[variations.summary]
+why = "Druck auf e6 und e5: Für die Figur hast du Angriff."
+my_ideas = ["Lxe6 holt einen Bauern [%cal Gc4e6]", "Df3 gegen f7 [%cal Gd1f3]"]
+opponent_ideas = ["...Sxe5 tauscht [%cal Rd7e5]", "...0-0-0 bringt den König weg [%cal Re8c8]"]
+continuation = "12...Sxe5 13.Lxe5: Schwarz hat eine Figur mehr."
+
+[[variations]]
+id = "m-lf7"
+file = "m-lf7.pgn"
+group = "martian"
+title = "8...Lf7? (Falle)"
+intro = "Der Läufer geht nach f7. Das ist der häufigste Fehler."
+[variations.summary]
+why = "Nach Lc4 und Sxf7 holt Weiß fast alles zurück."
+my_ideas = ["Sxf7 tauscht den Verteidiger [%cal Ge5f7]", "Lxe6 holt Bauern [%cal Gc4e6]"]
+opponent_ideas = ["...Sd5 blockiert [%cal Rf6d5]", "...Sbd7 tauscht e5 [%cal Rb8d7]"]
+continuation = "11...Sd5 12.0-0: fast ausgeglichen."
+
+[[variations]]
+id = "m-lh7"
+file = "m-lh7.pgn"
+group = "martian"
+title = "8...Lh7: f-Linie öffnen"
+intro = "Der Läufer geht nach h7. Du stützt e5 und öffnest die f-Linie."
+[variations.summary]
+why = "Die f-Linie und e6 als Ziel geben dir Spiel für die Figur."
+my_ideas = ["0-0 und Tf1-f7 [%cal Ge1g1]", "Dg4 gegen e6 [%cal Gd1g4]"]
+opponent_ideas = ["...Dd4 tauscht die Damen [%cal Rd8d4]", "...Dd7 und ...0-0-0 [%cal Rd8d7]"]
+continuation = "11...Dd4 12.De2: Schwarz hat eine Figur mehr."

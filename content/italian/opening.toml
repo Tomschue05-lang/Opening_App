@@ -1,0 +1,143 @@
+name = "Italienische Partie"
+side = "white"
+description = "1.e4 e5 2.Sf3 Sc6 3.Lc4: Der Läufer zielt auf f7. Ruhig mit c3 und d3 oder scharf mit dem Evans-Gambit und Sg5."
+
+[[groups]]
+id = "giuoco"
+name = "Giuoco Piano 3...Lc5 4.c3"
+description = "Ruhiger Aufbau mit d3, später d4"
+
+[[groups]]
+id = "evans"
+name = "Evans-Gambit 4.b4"
+description = "Ein Bauer für Tempo und Zentrum"
+
+[[groups]]
+id = "zs"
+name = "Zweispringer 3...Sf6 4.Sg5"
+description = "Angriff auf f7"
+
+[[groups]]
+id = "and"
+name = "Andere dritte Züge und Fallen"
+description = "3...Le7, 3...d6 und 3...Sd4"
+
+[[variations]]
+id = "giuoco"
+file = "giuoco.pgn"
+group = "giuoco"
+title = "Pianissimo: Sbd2-f1-g3"
+intro = "Der ruhige Aufbau: d3, Te1, a4 und h3, dann wandert der Springer nach g3."
+[variations.summary]
+why = "Langsam aufbauen, dann Sf5 oder d4: Die Spannung bleibt bei dir."
+my_ideas = ["Sf5 gegen g7 und h6 [%cal Gg3f5]", "d4 öffnet das Zentrum [%cal Gd3d4]", "Le3 tauscht den La7 [%cal Gc1e3]"]
+opponent_ideas = ["...d5 bricht auf [%cal Rd6d5]", "...Se7-g6 [%cal Rc6e7]"]
+continuation = "13...Se7 14.d4: Weiß hat leicht mehr Raum."
+
+[[variations]]
+id = "giuoco-d4"
+file = "giuoco-d4.pgn"
+group = "giuoco"
+title = "Pianissimo: d4 im richtigen Moment"
+intro = "Erst alles vorbereiten, dann d4. Der Läufer geht nach f1 zurück."
+[variations.summary]
+why = "Nach a4, h3 und Te1 kommt d4 ohne Risiko."
+my_ideas = ["Sc4 drückt auf d6 und e5 [%cal Gd2c4]", "a5 nimmt Raum [%cal Ga4a5]"]
+opponent_ideas = ["...Te8 und ...Lc7 [%cal Rf8e8]", "...exd4 und ...Sf4 [%cal Re5d4,Rg6f4]"]
+continuation = "12...Te8 13.Sc4: Weiß hat mehr Raum."
+
+[[variations]]
+id = "evans"
+file = "evans.pgn"
+group = "evans"
+title = "Evans-Gambit 6...exd4"
+intro = "Du opferst den b-Bauern. Schwarz nimmt im Zentrum, du hältst den König fest."
+[variations.summary]
+why = "La3 verhindert die Rochade: Der König bleibt in der Mitte."
+my_ideas = ["Db3 gegen f7 und d5 [%cal Gd1b3]", "Te1+ auf der offenen Linie [%cal Gf1e1]"]
+opponent_ideas = ["...Le6 deckt d5 und f7 [%cal Rc8e6]", "...Lb6 drückt auf d4 [%cal Ra5b6]"]
+continuation = "10...Le6 11.Lb5: Weiß hat Initiative."
+
+[[variations]]
+id = "evans-d6"
+file = "evans-d6.pgn"
+group = "evans"
+title = "Evans-Gambit 6...d6"
+intro = "Schwarz hält e5. Du greifst mit Db3 auf f7 an."
+[variations.summary]
+why = "Nach dxe5 und Db3 steht Schwarz gedrückt, der Lc4 ist stark."
+my_ideas = ["Ld3 und 0-0 [%cal Gc4d3]", "exd6 öffnet [%cal Ge5d6]"]
+opponent_ideas = ["...Sxc4 holt den Läufer [%cal Ra5c4]", "...dxe5 und ...Se7 [%cal Rd6e5]"]
+continuation = "10...Sxc4 11.Sxc4 d5: ausgeglichen."
+
+[[variations]]
+id = "zs-sg5"
+file = "zs-sg5.pgn"
+group = "zs"
+title = "4.Sg5 d5 5.exd5 Sa5"
+intro = "Die Hauptlinie: Du holst einen Bauern, Schwarz bekommt Aktivität."
+[variations.summary]
+why = "Ein Bauer mehr, du musst den Druck von Schwarz aushalten."
+my_ideas = ["0-0 und f4 [%cal Ge1g1]", "c3 und Da4 [%cal Gc2c3]"]
+opponent_ideas = ["...0-0 und ...c5 [%cal Re8g8]", "...Dc7 gegen e5 [%cal Rd8c7]"]
+continuation = "11...exd3 12.Sxd3 Dc7: Schwarz hat Kompensation."
+
+[[variations]]
+id = "zs-falle"
+file = "zs-falle.pgn"
+group = "zs"
+title = "5...Sxd5? Opfer auf f7 (Falle)"
+intro = "Schwarz nimmt mit dem Springer zurück. Jetzt lohnt das Opfer."
+[variations.summary]
+why = "Erst d4 öffnen, dann Sxf7: Der König wird ins Zentrum gezogen."
+my_ideas = ["Sc3 greift den Sd5 an [%cal Gb1c3]", "Lg5 jagt den König [%cal Gc1g5]"]
+opponent_ideas = ["...Se5 blockt [%cal Rc6e5]", "...Kd7 flieht [%cal Re6d7]"]
+continuation = "10...Se5 11.Lf4: Weiß gewinnt Material zurück."
+
+[[variations]]
+id = "traxler"
+file = "traxler.pgn"
+group = "zs"
+title = "4...Lc5: Traxler"
+intro = "Schwarz ignoriert f7. Du nimmst mit dem Läufer und bleibst ruhig."
+[variations.summary]
+why = "Ein Bauer mehr, der schwarze König steht in der Mitte."
+my_ideas = ["Le3 tauscht den Lc5 [%cal Gc1e3]", "Sbd2 und b4 [%cal Gb1d2]"]
+opponent_ideas = ["...Lg4 fesselt [%cal Rc8g4]", "...Kd8 bringt den König weg [%cal Re7d8]"]
+continuation = "10...Lg4 11.h3: Weiß steht besser."
+
+[[variations]]
+id = "ungar"
+file = "ungar.pgn"
+group = "and"
+title = "3...Le7: Raum mit d4-d5"
+intro = "Schwarz spielt passiv. Du nimmst mit d4 und c4 viel Raum."
+[variations.summary]
+why = "d5 und c4 schneiden Schwarz ein, er hat wenig Platz."
+my_ideas = ["h3 und Le3 [%cal Gc1e3]", "c5 öffnet [%cal Gc4c5]"]
+opponent_ideas = ["...Sa6-c5 [%cal Rb8a6]", "...c6 bricht auf [%cal Rc7c6]"]
+continuation = "8...Sa6 9.0-0 Sc5 10.Lc2: Weiß hat mehr Raum."
+
+[[variations]]
+id = "legal"
+file = "legal.pgn"
+group = "and"
+title = "3...d6 5...Lh5? Seekadettenmatt (Falle)"
+intro = "Schwarz fesselt den Springer. Nach ...Lh5 opferst du die Dame."
+[variations.summary]
+why = "Die Fesselung ist unecht: Sxe5 und drei Leichtfiguren setzen matt."
+my_ideas = ["Matt mit Sd5 [%csl Ge7]"]
+opponent_ideas = ["Richtig war ...Lxf3 [%csl Rf3]"]
+continuation = "Matt. Nach 5...Lxf3 6.Dxf3 Sf6 7.d3 steht Weiß bequem."
+
+[[variations]]
+id = "shilling"
+file = "shilling.pgn"
+group = "and"
+title = "3...Sd4: Shilling-Falle vermeiden"
+intro = "Der Springer springt nach d4. Nimm ihn, nicht den Bauern e5."
+[variations.summary]
+why = "Sxd4 und c3: Der Springerzug kostet Schwarz nur Zeit."
+my_ideas = ["Te1 gegen den König in der Mitte [%cal Gf1e1]", "d4 und Te1 [%cal Gd2d4]"]
+opponent_ideas = ["...De7 tauscht die Damen [%cal Rd8e7]", "...Le7 und ...0-0 [%cal Rf8e7]"]
+continuation = "10...De7 11.Dxe7+ Lxe7 12.d4: Weiß hat einen Bauern mehr."

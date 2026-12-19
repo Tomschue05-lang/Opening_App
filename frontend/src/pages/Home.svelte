@@ -29,7 +29,7 @@
     openings.filter(
       (o) =>
         (side === 'all' || o.side === side) &&
-        matches(query, o.name, o.description, sideName(o.side), ...o.groups.map((g) => g.name)),
+        matches(query, o.name, o.description, o.parent_name, sideName(o.side), ...o.groups.map((g) => g.name)),
     ),
   );
 </script>
@@ -77,6 +77,7 @@
     <a class="card handoff" style:animation-delay="{i * 60}ms" href="#/o/{o.id}">
       <span class="tag">{sideName(o.side)}</span>
       <h2>{o.name}</h2>
+      {#if o.parent_name}<span class="parent">Teil von {o.parent_name}</span>{/if}
       <div class="meta">
         <span>{o.variation_count} Variationen</span>
         <span>{solved(o)} gelöst</span>
@@ -134,6 +135,11 @@
   }
   .card h2 {
     margin: 0;
+  }
+  .parent {
+    color: var(--mute);
+    font-size: 0.875rem;
+    margin-top: -0.25rem;
   }
   .card .tag {
     align-self: start;

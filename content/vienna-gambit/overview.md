@@ -1,0 +1,48 @@
+> Erst Sc3, dann f4: Du öffnest die f-Linie, eroberst mit e5 Raum und greifst den Königsflügel an.
+
+## Die Idee
+Das Vienna Gambit ist ein Königsgambit mit Vorbereitung. Weil 2.Sc3 schon das Feld d5 kontrolliert, ist der Gegenschlag ...d5 weniger wirksam als im Königsgambit. Nach 3.f4 bietet Weiß den f-Bauern an: Nimmt Schwarz, kommt e4-e5 mit Tempo. Spielt Schwarz 3...d5, schlägt Weiß auf e5 und hat einen Raumvorteil am Königsflügel.
+
+```brett
+züge: 1.e4 e5 2.Nc3 Nf6 3.f4
+pfeile: [%cal Gf4e5,Gc3d5] [%csl Ge5]
+text: 3.f4: Der Bauer greift e5 an, Sc3 bremst den Gegenschlag ...d5.
+```
+
+## Bauernhebel
+- **f2-f4** ist der Kernhebel: Er tauscht den schwarzen e-Bauern ab und öffnet die f-Linie für den Turm f1.
+- **e4-e5** vertreibt den Springer f6. Ohne ihn fehlt Schwarz der wichtigste Verteidiger von h7 und d5.
+- **d2-d3 oder d2-d4**: d3 vertreibt einen Springer von e4, d4 stützt den Bauern e5.
+- Schwarz kontert mit **...d5** gegen e4 und mit **...c5** oder **...f6** gegen die Bauernkette.
+
+## Wichtige Felder
+- **e5**: Dein Bauer auf e5 nimmt dem Gegner f6 und d6, er ist das Herz der Stellung.
+- **f7**: Ziel für Lc4, Turm auf der f-Linie und Sg5.
+- **e4**: Hier steht oft ein schwarzer Springer. Mit d3 oder Sxe4 räumst du ihn ab.
+- **Diagonale a7-g1**: Nach f4 steht dein König bis zur Rochade etwas offen, ...Lc5 zielt dorthin.
+
+```brett
+züge: 1.e4 e5 2.Nc3 Nf6 3.f4 d5 4.fxe5 Nxe4 5.Nf3
+pfeile: [%cal Gd2d3,Gf1c4,Rf8c5] [%csl Ge5,Re4]
+text: Hauptlinie 3...d5: d3 vertreibt den Se4, Lc4 oder Le2 und 0-0 folgen. Rot: ...Lc5 zielt auf g1.
+```
+
+## Stärken
+- Schnelle Entwicklung und ein klarer Plan: f-Linie, e5, Angriff auf den König.
+- Viele Fallen für unvorbereitete Gegner, etwa nach 3...exf4 4.e5 Sh5?.
+- Der Bauer e5 gibt dir dauerhaft Raum, die schwarzen Figuren haben wenig Platz.
+
+## Schwächen
+- f4 schwächt deinen eigenen König, besonders auf der Diagonale a7-g1.
+- Der Bauer e5 kann zum Ziel werden, wenn er nicht mit d4 gestützt wird.
+- Gegen genaues Spiel mit 3...d5 ist der Vorteil gering.
+
+## Langfristige Chancen
+- Kurze Rochade, dann **Turm und Dame auf der f-Linie** (De1-g3 oder Df3).
+- Mit **d4** baust du ein breites Zentrum e5/d4 und kannst später f5 vorbereiten.
+- Ins Endspiel bringt e5 einen Raumvorteil, Schwarz fehlt oft Platz für die Läufer.
+
+## Risiken
+- Rochiere früh: Ein Schach auf h4 oder ein Läufer auf c5 kann schnell gefährlich werden.
+- Nach 3...exf4 musst du den Bauern zurückholen, sonst fehlt dir am Ende Material.
+- Nicht auf den Angriff verlassen, wenn das Zentrum offen ist: erst Entwicklung, dann f-Linie.

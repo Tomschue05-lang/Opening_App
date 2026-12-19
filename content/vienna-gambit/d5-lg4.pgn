@@ -1,0 +1,16 @@
+[Event "Vienna Gambit: 3...d5 5...Lg4"]
+[Result "*"]
+
+1. e4 { [%hint Der Königsbauer zwei Felder.] }
+1... e5 2. Nc3 { [%hint Entwickle den Damenspringer.] }
+2... Nf6 3. f4 { [%hint Greif e5 mit dem f-Bauern an.] }
+3... d5 4. fxe5 { [%hint Nimm auf e5.] }
+4... Nxe4 5. Nf3 { [%hint Decke e5 mit einer Leichtfigur.] }
+5... Bg4 { Der Läufer fesselt den Sf3, der e5 deckt. [%cal Rg4d1] }
+6. Qe2 { Die Dame greift den Se4 an und hebt die Fesselung auf. [%cal Ge2e4] [%hint Greif den Springer an und löse die Fesselung.] }
+6... Nxc3 7. dxc3 { Mit dem d-Bauern: Die Linie für den Lc1 öffnet sich. [%cal Gc1f4] [%hint Nimm so zurück, dass der Läufer c1 frei wird.] }
+7... Nc6 8. Bf4 { Der Läufer deckt e5. [%cal Gf4e5] [%hint Decke e5 mit dem Läufer.] }
+8... Qd7 9. O-O-O { Lange Rochade: Der Turm drückt auf d5. [%cal Gd1d5] [%hint Rochiere auf die Damenseite.] }
+9... O-O-O 10. h3 { Frag den Läufer: tauschen oder zurück? [%cal Gh3g4] [%hint Stell dem Läufer auf g4 eine Frage.] }
+10... Bxf3 11. Qxf3 { Läuferpaar und Druck auf d5. [%cal Gf3d5] [%hint Nimm mit der Dame zurück.] }
+*

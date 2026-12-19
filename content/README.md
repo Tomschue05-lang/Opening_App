@@ -38,6 +38,8 @@ name = "Danish Gambit"
 side = "white"                 # Seite des Lernenden: white | black
 description = "Kurzbeschreibung für die Startseite"
 draft = false                  # true = als Entwurf markiert
+# parent = "sicilian"          # nur bei Unter-Openings: id des Eltern-Openings
+# parent_group = "anti"        # Gruppe des Eltern-Openings, in der es erscheint
 
 [[groups]]                     # optional: Abschnitte auf der Opening-Seite
 id = "angenommen"
@@ -64,7 +66,44 @@ continuation = "10...c5 11.Sgf3 Sc6 12.Ke2: ausgeglichenes Endspiel."
 (höchstens 3, je ca. 8 Wörter), das Warum lieber als Pfeil. Pfeile und Felder in den Plänen (`[%cal …]`, `[%csl …]`)
 beziehen sich auf die **Endstellung** der Linie und erscheinen auf dem Brett, wenn man über den Plan fährt.
 
+**Unter-Openings:** Hat eine Variation selbst viele Linien (z. B. die Alapin unter Sizilianisch), bekommt sie einen
+eigenen Ordner mit `parent` und `parent_group`. Sie erscheint dann als eigene Kachel auf der Startseite („Teil von …“)
+und auf der Seite des Eltern-Openings als Eintrag in der genannten Gruppe. Die Seite (`side`) darf abweichen:
+Sizilianisch lernt man mit Schwarz, die Alapin mit Weiß. Nur eine Ebene ist erlaubt.
+
 `uv run trainer validate` prüft die Pfeile der Pläne gegen die Endstellung: Der Pfeil muss auf einer Figur der
 richtigen Seite beginnen (`my_ideas` = deine Figuren, `opponent_ideas` = die des Gegners), und die Figur muss in diese
 Richtung ziehen können (Figuren dazwischen sind erlaubt). Farben: `G` grün = dein Plan, `R` rot = Gegner,
 `Y` orange = wichtig, `B` blau.
+
+## overview.md: die Übersichtsseite
+
+Jedes Opening hat eine `overview.md`. Sie erscheint auf der Opening-Seite als erster Eintrag „Übersicht“ und
+erklärt Konzepte, Bauernhebel, wichtige Felder, Stärken, Schwächen, langfristige Chancen und Risiken.
+Erlaubt ist einfaches Markdown: `## Abschnitt`, `### Unterabschnitt`, Absätze, Listen mit `- `,
+`**fett**`, `*kursiv*` und `> Merksatz` (erscheint hervorgehoben).
+
+Diagramme stehen als eigener Block im Text und erscheinen rechts neben ihrem Abschnitt:
+
+````markdown
+```brett
+züge: 1.e4 e5 2.Nc3 Nf6 3.f4
+pfeile: [%cal Gf4e5,Rd8h4] [%csl Ye5]
+text: Bildunterschrift
+seite: schwarz
+```
+````
+
+- `züge`: SAN ab der Grundstellung (englisch, wie in der PGN). Der letzte Zug wird hervorgehoben.
+- `pfeile`: `G` grün = Figur deiner Seite, `R` rot = Figur des Gegners, `Y` orange / `B` blau = beliebig.
+  `validate` prüft, dass jeder Pfeil auf einer passenden Figur beginnt und die Figur in diese Richtung ziehen kann.
+- `seite`: Blickrichtung, Standard ist die Seite des Openings.
+
+## stats.json: meistgespielte Züge
+
+`uv run trainer stats [id …]` lädt aus der Lichess-Eröffnungsdatenbank (JSON-API), was ab der gemeinsamen
+Anfangsstellung aller Variationen eines Openings gespielt wird: die häufigsten Züge und die acht häufigsten Linien
+(6 Halbzüge) mit Siegen für Weiß, Remis und Siegen für Schwarz. Ohne Umgebungsvariable `LICHESS_TOKEN` werden
+Meisterpartien verwendet; mit einem Lichess-API-Token die Online-Partien (Blitz bis Klassisch, Elo 1600 bis 2200).
+Mit `stats_from = "1.e4 e5 2.Nc3 Nf6 3.f4"` in der `opening.toml` lässt sich die Ausgangsstellung festlegen
+(z. B. ab dem Gambitzug). Die Datei wird erzeugt, nicht von Hand gepflegt. Nach neuen Variationen den Befehl erneut ausführen.

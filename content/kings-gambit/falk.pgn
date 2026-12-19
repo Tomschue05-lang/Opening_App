@@ -1,0 +1,13 @@
+[Event "Königsgambit abgelehnt: Falkbeer 3...exf4"]
+[Result "*"]
+
+1. e4 { [%hint Der Königsbauer zwei Felder.] }
+1... e5 2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
+2... d5 { Das Falkbeer-Gegengambit. }
+3. exd5 { [%hint Nimm auf d5.] }
+3... exf4 4. Nf3 { [%hint Entwickle den Königsspringer.] }
+4... Nf6 5. c4 { Hält den Bauern d5. [%cal Gc4d5] [%hint Stütze d5 mit dem c-Bauern.] }
+5... c6 6. d4 { [%hint Besetze das Zentrum.] }
+6... Bb4+ 7. Nc3 { [%hint Blocke das Schach mit dem Springer.] }
+7... cxd5 8. Bxf4 { Bauer zurück, freies Spiel. [%hint Hol dir den Bauern f4 zurück.] }
+*

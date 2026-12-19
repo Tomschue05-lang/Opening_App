@@ -1,0 +1,13 @@
+[Event "Königsgambit abgelehnt: Falkbeer 3...e4"]
+[Result "*"]
+
+1. e4 { [%hint Der Königsbauer zwei Felder.] }
+1... e5 2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
+2... d5 3. exd5 { [%hint Nimm auf d5.] }
+3... e4 4. d3 { Greif den Keil e4 sofort an. [%cal Gd3e4] [%hint Greif e4 mit dem d-Bauern an.] }
+4... Nf6 5. dxe4 { [%hint Schlag auf e4.] }
+5... Nxe4 6. Nf3 { [%hint Entwickle den Königsspringer.] }
+6... Bc5 7. Qe2 { Fesselt den Se4. [%cal Ge2e4] [%hint Stell die Dame gegen den Springer.] }
+7... Bf5 8. Nc3 { [%hint Greif den Springer noch einmal an.] }
+8... Qe7 9. Be3 { Ein Bauer mehr für Weiß. [%cal Ge3c5] [%hint Stell den Läufer gegen den Lc5.] }
+*

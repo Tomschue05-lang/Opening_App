@@ -1,0 +1,17 @@
+[Event "Alapin: 2...d6 7...Se5? (Falle)"]
+[Result "*"]
+
+1. e4 { [%hint Der Königsbauer zwei Felder.] }
+1... c5 2. c3 { Die Alapin: Weiß bereitet d4 vor, um mit einem Bauern zurückzunehmen. [%cal Gc3d4,Gd2d4] [%hint Bereite d4 mit einem Flügelbauern vor.] }
+2... d6 3. d4 { [%hint Besetze das Zentrum.] }
+3... Nf6 4. Bd3 { [%hint Decke e4 mit dem Läufer.] }
+4... Nc6 5. Nf3 { [%hint Entwickle den Königsspringer.] }
+5... cxd4 6. cxd4 { [%hint Nimm mit dem Bauern zurück.] }
+6... Bg4 7. d5 { [%hint Greif den Springer mit dem d-Bauern an.] }
+7... Ne5 { Ein Fehler: Der Springer steht ungedeckt im Zentrum. }
+8. Nxe5 { Opfere die Dame! [%cal Rg4d1] [%hint Nimm den Springer, auch wenn die Dame hängt.] }
+8... Bxd1 9. Bb5+ { Schach: Jetzt fehlt dem König die Luft. [%hint Gib Schach mit dem Läufer.] }
+9... Nd7 10. Bxd7+ { [%hint Nimm auf d7 mit Schach.] }
+10... Qxd7 11. Nxd7 { [%hint Nimm die Dame.] }
+11... Kxd7 12. Kxd1 { Du hast eine Figur mehr. [%hint Nimm den Läufer mit dem König.] }
+*

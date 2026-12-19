@@ -7,6 +7,7 @@ Ein Opening ist ein Ordner mit einer ``opening.toml`` und einer PGN-Datei pro Va
 from __future__ import annotations
 
 import io
+import json
 import re
 import tomllib
 from dataclasses import asdict, dataclass, field
@@ -99,6 +100,16 @@ class Opening:
     groups: list[Group]
     variations: list[Variation]
     draft: bool = False
+    # Unter-Opening: liegt eine Ebene tiefer unter einem anderen Opening (z. B. Alapin unter Sizilianisch),
+    # erscheint aber trotzdem auf der Startseite. parent_group: Gruppe des Eltern-Openings, in der es steht.
+    parent: str = ""
+    parent_group: str = ""
+    parent_name: str = ""
+    children: list[dict] = field(default_factory=list)
+    # Übersichtsseite (overview.md): Text- und Brett-Blöcke, siehe load_overview
+    guide: list[dict] = field(default_factory=list)
+    # Meistgespielte Züge und Linien (stats.json, erzeugt mit ``trainer stats``)
+    stats: dict = field(default_factory=dict)
 
     def overview(self) -> dict:
         return {
@@ -109,6 +120,18 @@ class Opening:
             "draft": self.draft,
             "variation_count": len(self.variations),
             "groups": [asdict(g) for g in self.groups],
+            "parent": self.parent,
+            "parent_name": self.parent_name,
+        }
+
+    def child_ref(self) -> dict:
+        return {
+            "id": self.id,
+            "name": self.name,
+            "side": self.side,
+            "description": self.description,
+            "variation_count": len(self.variations),
+            "group": self.parent_group,
         }
 
     def to_dict(self) -> dict:
@@ -269,7 +292,104 @@ def load_opening(folder: Path, issues: list[Issue] | None = None) -> Opening:
         groups=groups,
         variations=variations,
         draft=bool(meta.get("draft", False)),
+        parent=meta.get("parent", ""),
+        parent_group=meta.get("parent_group", ""),
+        guide=load_overview(folder / "overview.md", oid, side, issues),
+        stats=_load_stats(folder / "stats.json", oid, issues),
     )
+
+
+def _load_stats(path: Path, oid: str, issues: list[Issue]) -> dict:
+    if not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        issues.append(Issue("warning", f"{oid}/stats.json", f"nicht lesbar: {e}"))
+        return {}
+
+
+# ───────── Übersichtsseite (overview.md)
+
+BOARD_BLOCK_RE = re.compile(r"^```brett[ \t]*\n(.*?)^```[ \t]*$", re.S | re.M)
+
+
+def _san_moves(text: str) -> list[str]:
+    """'1.e4 e5 2.Nf3' -> ['e4', 'e5', 'Nf3'] (Zugnummern und Ergebnis werden ignoriert)."""
+    out = []
+    for tok in text.replace(".", ". ").split():
+        if re.fullmatch(r"\d+\.+|\*|1-0|0-1|1/2-1/2", tok):
+            continue
+        out.append(tok)
+    return out
+
+
+def check_diagram_shapes(board: chess.Board, side: str, text: str) -> list[str]:
+    """Pfeile eines Diagramms: grün = Figur der eigenen Seite, rot = des Gegners, orange/blau = beliebig."""
+    msgs = []
+    opp = "b" if side == "w" else "w"
+    for kind, items in PLAN_CMD_RE.findall(text):
+        for item in (x.strip() for x in items.split(",")):
+            if not item:
+                continue
+            owner = {"G": side, "R": opp}.get(item[0])
+            if kind == "cal" and owner is None and re.fullmatch(r"[YBO][a-h][1-8][a-h][1-8]", item):
+                # beliebige Seite: Figur muss nur existieren und ziehen können
+                piece = board.piece_at(chess.parse_square(item[1:3]))
+                owner = ("w" if piece.color == chess.WHITE else "b") if piece else side
+            msgs += check_plan_shapes(board, owner or side, f"[%{kind} {item}]")
+    return msgs
+
+
+def load_overview(path: Path, oid: str, side: str, issues: list[Issue]) -> list[dict]:
+    """Liest overview.md: Markdown-Text mit Brett-Diagrammen in ```brett-Blöcken.
+
+    Ein Brett-Block hat die Zeilen ``züge:`` (SAN ab Grundstellung), ``pfeile:`` ([%cal …] [%csl …]),
+    ``text:`` (Bildunterschrift) und optional ``seite: weiß|schwarz`` (Blickrichtung)."""
+    if not path.exists():
+        return []
+    raw = path.read_text(encoding="utf-8")
+    where = f"{oid}/overview.md"
+    blocks: list[dict] = []
+    pos = 0
+    for n, m in enumerate(BOARD_BLOCK_RE.finditer(raw), 1):
+        if raw[pos : m.start()].strip():
+            blocks.append({"type": "text", "md": raw[pos : m.start()].strip()})
+        pos = m.end()
+        fields: dict[str, str] = {}
+        for line in m.group(1).splitlines():
+            if ":" in line:
+                k, v = line.split(":", 1)
+                fields[k.strip().lower()] = v.strip()
+        board = chess.Board()
+        last: list[str] = []
+        ok = True
+        for san in _san_moves(fields.get("züge", "")):
+            try:
+                mv = board.push_san(san)
+                last = [chess.square_name(mv.from_square), chess.square_name(mv.to_square)]
+            except ValueError:
+                issues.append(Issue("error", where, f"Brett {n}: ungültiger Zug {san!r}"))
+                ok = False
+                break
+        shapes = fields.get("pfeile", "")
+        if ok:
+            for msg in check_diagram_shapes(board, side, shapes):
+                issues.append(Issue("error", where, f"Brett {n}: {msg}"))
+        orient = _side(fields["seite"]) if "seite" in fields else side
+        blocks.append(
+            {
+                "type": "board",
+                "fen": board.fen(),
+                "last_move": last,
+                "shapes": shapes,
+                "caption": fields.get("text", ""),
+                "orientation": orient,
+            }
+        )
+    if raw[pos:].strip():
+        blocks.append({"type": "text", "md": raw[pos:].strip()})
+    return blocks
 
 
 def load_all(content_dir: Path, issues: list[Issue] | None = None) -> dict[str, Opening]:
@@ -280,7 +400,28 @@ def load_all(content_dir: Path, issues: list[Issue] | None = None) -> dict[str, 
             openings[folder.name] = load_opening(folder, issues)
         except ContentError as e:
             issues.append(Issue("error", folder.name, str(e)))
-    return openings
+    # Unter-Openings mit ihrem Eltern-Opening verknüpfen und direkt dahinter einsortieren
+    for o in openings.values():
+        if not o.parent:
+            continue
+        parent = openings.get(o.parent)
+        if parent is None:
+            issues.append(Issue("error", o.id, f"Eltern-Opening {o.parent!r} gibt es nicht"))
+            o.parent = ""
+            continue
+        if parent.parent:
+            issues.append(Issue("error", o.id, "Unter-Openings dürfen nur eine Ebene tief sein"))
+        if o.parent_group and o.parent_group not in {g.id for g in parent.groups}:
+            issues.append(Issue("warning", o.id, f"unbekannte Gruppe {o.parent_group!r} in {parent.id}"))
+        o.parent_name = parent.name
+        parent.children.append(o.child_ref())
+    ordered: dict[str, Opening] = {}
+    for o in openings.values():
+        if not o.parent:
+            ordered[o.id] = o
+            for c in o.children:
+                ordered[c["id"]] = openings[c["id"]]
+    return ordered
 
 
 # ───────── Repertoire-Baum für den gemischten Modus

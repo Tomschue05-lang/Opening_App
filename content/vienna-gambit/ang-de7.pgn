@@ -1,0 +1,14 @@
+[Event "Vienna Gambit angenommen: 4...De7"]
+[Result "*"]
+
+1. e4 { [%hint Der Königsbauer zwei Felder.] }
+1... e5 2. Nc3 { [%hint Entwickle den Damenspringer.] }
+2... Nf6 3. f4 { [%hint Greif e5 mit dem f-Bauern an.] }
+3... exf4 4. e5 { [%hint Greif den Springer auf f6 an.] }
+4... Qe7 { Die Dame fesselt den e5-Bauern an die offene e-Linie. [%cal Re7e1] }
+5. Qe2 { Dame gegen Dame: Die Fesselung ist entschärft, der Sf6 muss weg. [%cal Ge2e7] [%hint Stell die Dame auf die e-Linie.] }
+5... Ng8 6. d4 { Zentrum besetzen, der Lc1 ist frei. [%hint Besetze das Zentrum.] }
+6... Nc6 7. Nf3 { Entwickeln und d4 decken. [%hint Entwickle den Königsspringer.] }
+7... d5 8. Nxd5 { Der Bauer d5 ist nur scheinbar gedeckt: Der Springer greift die De7 an. [%cal Gd5e7] [%hint Schlag mit Angriff auf die Dame.] }
+8... Qd8 9. Qe4 { Deckt den Sd5 und droht Sxc7+. [%cal Gd5c7] [%hint Decke den Springer und ziele auf c7.] }
+*

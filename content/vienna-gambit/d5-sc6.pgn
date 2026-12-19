@@ -1,0 +1,14 @@
+[Event "Vienna Gambit: 3...d5 5...Sc6"]
+[Result "*"]
+
+1. e4 { [%hint Der Königsbauer zwei Felder.] }
+1... e5 2. Nc3 { [%hint Entwickle den Damenspringer.] }
+2... Nf6 3. f4 { [%hint Greif e5 mit dem f-Bauern an.] }
+3... d5 4. fxe5 { [%hint Nimm auf e5.] }
+4... Nxe4 5. Nf3 { [%hint Decke e5 mit einer Leichtfigur.] }
+5... Nc6 6. Bb5 { Fesselt den Sc6, der e5 angreift. [%cal Gb5c6] [%hint Fessle den Springer auf c6.] }
+6... Bg4 7. d4 { Zentrum stützen, e5 steht jetzt fest. [%cal Gd4e5] [%hint Stütze e5.] }
+7... a6 8. Bxc6+ { Schwarz bekommt einen Doppelbauern. [%hint Nimm den Springer mit Schach.] }
+8... bxc6 9. O-O { König sicher, Turm auf die f-Linie. [%hint Rochiere.] }
+9... Be7 10. Qe1 { Dame über e1 nach h4, der Se4 wird bedrängt. [%cal Ge1h4] [%hint Die Dame geht über e1 an den Königsflügel.] }
+*
