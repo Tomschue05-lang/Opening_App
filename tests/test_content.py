@@ -3,7 +3,9 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 
 from opening_trainer.app import create_app
-from opening_trainer.content import Issue, build_tree, load_all, parse_variation_pgn, validate
+import chess
+
+from opening_trainer.content import Issue, build_tree, check_plan_shapes, load_all, parse_variation_pgn, validate
 
 CONTENT = Path(__file__).resolve().parents[1] / "content"
 
@@ -72,3 +74,23 @@ def test_api():
     assert client.get("/api/openings/nope").status_code == 404
     m = client.get("/api/mixed", params={"opening": "danish-gambit"}).json()
     assert m["counts"] == {"w": 2, "b": 0}
+
+
+def test_plan_shapes_are_checked_against_final_position():
+    board = chess.Board()
+    board.push_san("e4")
+    # richtig: weißer Läufer f1 nach c4, Feld markieren
+    assert check_plan_shapes(board, "w", "Lc4 zielt auf f7 [%cal Gf1c4] [%csl Gf7]") == []
+    # durch Figuren hindurch ist erlaubt (Idee, kein Zug)
+    assert check_plan_shapes(board, "w", "Ld1 nach h5 [%cal Gd1h5]") == []
+    # leeres Feld, falsche Seite, unmögliche Richtung
+    assert "keine Figur" in check_plan_shapes(board, "w", "x [%cal Gd4d5]")[0]
+    assert "gehört nicht Weiß" in check_plan_shapes(board, "w", "x [%cal Gb8c6]")[0]
+    assert "kann nicht" in check_plan_shapes(board, "w", "x [%cal Gf1f3]")[0]
+    # Rochade als Königspfeil
+    assert check_plan_shapes(chess.Board(), "b", "lange Rochade [%cal Re8c8]") == []
+
+
+def test_shipped_content_has_valid_plan_arrows():
+    errors = [i for i in validate(CONTENT) if i.level == "error"]
+    assert not errors, "\n".join(map(str, errors))

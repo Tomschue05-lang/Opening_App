@@ -18,21 +18,21 @@ id = "schlechter"
 file = "schlechter.pgn"
 group = "angenommen"
 title = "Schlechter-Verteidigung 5...d5"
-intro = "Schwarz nimmt beide Bauern und gibt einen mit 5...d5 sofort zurück. Weiß sollte hier vereinfachen."
+intro = "Schwarz nimmt beide Bauern und gibt mit 5...d5 einen zurück."
 [variations.summary]
-why = "Nach 5...d5 hat Schwarz die beste Antwort auf das Gambit gefunden. Statt den Angriff zu erzwingen, nimmst du die Bauern zurück und tauschst die Damen: Das Material ist ausgeglichen, der schwarze König hat das Rochaderecht verloren."
-my_ideas = ["Den König ins Zentrum bringen (Ke2) und die Türme auf die offenen Linien c und d stellen.", "Der Lb2 bleibt auf der langen Diagonale stark, Ziel ist der Druck auf g7 und e5.", "Mit Sgf3 und Sc4/Se5 aktive Springerfelder besetzen."]
-opponent_ideas = ["Schwarz will mit ...Sc6, ...Le6 und ...Thd8 schnell aufholen.", "Der schwarze König steht auf f7 aktiv, aber auch angreifbar durch Sg5+."]
-continuation = "Typisch ist 10...c5 11.Sgf3 Sc6 12.Ke2: ein ausgeglichenes Endspiel, in dem die bessere Figurenaktivität entscheidet."
+why = "Bauern zurückholen, Damen tauschen: Schwarz verliert die Rochade."
+my_ideas = ["König nach e2, Türme auf c und d [%cal Ge1e2]", "Lb2 drückt auf f6 und g7 [%cal Gb2f6]", "Springer nach f3 und c4 [%cal Gg1f3,Gd2c4]"]
+opponent_ideas = ["...Sc6 und ...Le6 holen auf [%cal Rb8c6,Rc8e6]", "...The8 drückt auf e4 [%cal Rh8e8,Rf6e4]"]
+continuation = "10...c5 11.Sgf3 Sc6 12.Ke2: ausgeglichenes Endspiel."
 
 [[variations]]
 id = "abgelehnt-d5"
 file = "abgelehnt-d5.pgn"
 group = "abgelehnt"
 title = "Abgelehnt mit 3...d5"
-intro = "Schwarz nimmt nicht auf c3, sondern schlägt sofort im Zentrum zurück. Du bekommst ein freies Spiel mit isoliertem d-Bauern."
+intro = "Schwarz lehnt mit 3...d5 ab und schlägt im Zentrum zurück."
 [variations.summary]
-why = "3...d5 ist die solideste Ablehnung. Nach dem Tausch hast du einen isolierten d-Bauern, dafür schnelle Entwicklung und das Läuferpaar."
-my_ideas = ["Nach 10.Lxc6+ bxc6 und 11.De2+ die Damen tauschen und auf die geschwächte schwarze Bauernstruktur spielen.", "Den isolierten d4-Bauern als Stütze für Springer auf e5 und c5 nutzen."]
-opponent_ideas = ["Schwarz blockiert den d-Bauern mit Figuren auf d5.", "Der Druck auf d4 durch ...0-0-0 und ...Td8."]
-continuation = "Nach 10.Lxc6+ bxc6 11.De2+ Dxe2+ 12.Kxe2 ist das Endspiel ausgeglichen, Weiß hat die bessere Struktur."
+why = "Freies Spiel für dich: schnelle Entwicklung gegen einen isolierten d-Bauern."
+my_ideas = ["Lxc6+ und De2+: Damen tauschen [%cal Gf3c6,Gd1e2]", "d4 stützt Springer auf e5 und c5 [%csl Ge5,Gc5]"]
+opponent_ideas = ["Lb4 fesselt den Sc3 [%cal Rb4e1]", "Dc4 verhindert die kurze Rochade [%cal Rc4f1]", "...0-0-0, dann Druck auf d4 [%cal Re8c8] [%csl Rd4]"]
+continuation = "10.Lxc6+ bxc6 11.De2+ Dxe2+ 12.Kxe2: bessere Struktur für Weiß."

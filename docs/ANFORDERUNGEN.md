@@ -1,6 +1,6 @@
 # Anforderungen: Opening-Trainer
 
-Stand: 19.12.2026. Dieses Dokument beschreibt, was die App fachlich und konzeptionell leisten soll, welche Entscheidungen schon gefallen sind und was noch offen ist. Es ist die Grundlage für jede weitere Arbeit an der App. Wird eine Anforderung umgesetzt oder geändert, wird dieses Dokument mitgepflegt.
+Stand: 19.12.2026 (Branch `segads-branch`: Brett, Pfeile, Sprechblase und moderneres Design, siehe 10.1 bis 10.3). Dieses Dokument beschreibt, was die App fachlich und konzeptionell leisten soll, welche Entscheidungen schon gefallen sind und was noch offen ist. Es ist die Grundlage für jede weitere Arbeit an der App. Wird eine Anforderung umgesetzt oder geändert, wird dieses Dokument mitgepflegt.
 
 Status-Markierungen: ✅ umgesetzt · 🟡 teilweise umgesetzt · ⬜ offen
 
@@ -85,14 +85,15 @@ Zusätzlich führt „Zug zeigen“ den Zug direkt aus. Das zählt wie zwei Tipp
 ### 4.4 Erklärung nach jedem Zug ✅
 - Nach einem **richtigen** Zug erscheint kurz die **Idee des Zuges**, also warum man ihn spielt.
 - Auch zu **Zügen des Gegners** kann ein Kommentar erscheinen, z. B. welche Drohung er aufstellt.
-- Kommentare können **Pfeile** (grün = eigener Plan, rot = Idee des Gegners, gelb = wichtig) und **markierte Felder** auf das Brett zeichnen.
+- Kommentare können **Pfeile** (grün = eigener Plan, rot = Idee des Gegners, orange = wichtig) und **markierte Felder** auf das Brett zeichnen.
+- Die Erklärung steht **in einer Sprechblase über dem Brett**, nicht in der Seitenleiste (siehe 10.1). Hat ein Gegnerzug keinen eigenen Kommentar, bleiben Erklärung und Pfeile zum eigenen Zug stehen.
 
 ### 4.5 Abschluss und Wertung ✅
 - Ist die Linie geschafft, wird sie gewertet: **3 Sterne** ohne Fehler und Tipps, **2 Sterne** bei höchstens 2 Fehlern oder Tipps, sonst **1 Stern**. Angezeigt werden auch die Anzahl der Fehler und die Anzahl der Tipps.
 - Der Fortschritt wird gespeichert, je Variation die beste Sternzahl.
 
 ### 4.6 Zusammenfassung am Ende ✅ (Inhalte 🟡)
-Nach dem Abschluss erscheint ein kurzer Überblick:
+Nach dem Abschluss klappt links das Menü der Variation mit einem kurzen Überblick auf (siehe 10.1):
 - **Warum diese Züge:** was die Idee der gespielten Linie war.
 - **Deine nächsten Ideen:** Angriffs- und Verteidigungsideen der eigenen Seite.
 - **Ideen des Gegners:** worauf man achten muss.
@@ -159,9 +160,14 @@ Ein **Elo-Regler** in den Einstellungen steuert die Ebenen 1 und 2.
 ### 8.2 Prüfung ✅
 `uv run trainer validate` prüft auf legale Züge, fehlende Tipps, fehlende Zusammenfassungen, doppelte IDs und Stellungen mit zwei eigenen Repertoire-Zügen.
 
+Zusätzlich (seit 19.12.2026) werden die **Pläne** geprüft:
+- **Fehler:** Ein Pfeil in einem Plan beginnt in der Endstellung auf einem leeren Feld, auf einer Figur der falschen Seite (eigene Pläne = Figuren des Lernenden, Gegner-Pläne = Figuren des Gegners) oder zeigt in eine Richtung, die die Figur nie ziehen könnte. Die Richtung wird auf leerem Brett geprüft, Pfeile dürfen also durch Figuren hindurchgehen („Lb2 drückt auf g7“). Rochade gilt als Königspfeil (e1-g1, e8-c8).
+- **Warnung:** mehr als 3 Pläne pro Seite, ein Plan mit mehr als 10 Wörtern, ein Pfeil in einem Zugkommentar, der auf einem leeren Feld beginnt.
+- Ein Test (`tests/test_content.py`) stellt sicher, dass die mitgelieferten Inhalte keine Plan-Fehler haben.
+
 ### 8.3 Aktueller Inhalt
-- **Pirc-Verteidigung** (Schwarz): 40 Variationen in 9 Gruppen, automatisch aus der POC übernommen ([tools/convert_poc.py](../tools/convert_poc.py)).
-- **Danish Gambit** (Weiß): 2 Variationen als **Entwurf**. Das ist Beispielinhalt, der fachlich geprüft und ausgebaut werden muss.
+- **Pirc-Verteidigung** (Schwarz): 40 Variationen in 9 Gruppen, automatisch aus der POC übernommen ([tools/convert_poc.py](../tools/convert_poc.py)). Die **Pläne aller 40 Variationen sind am 19.12.2026 neu geschrieben**: kurz, mit Pfeilen und Feldern, gegen die Endstellung geprüft. Dabei korrigiert: Aussagen, die zur Endstellung nicht passten (z. B. „nach dem Damentausch“ in n4, obwohl Schwarz die Dame noch hat; „Dd3 gegen h7“ in n3, obwohl g6 die Diagonale sperrt; „...Kf8-e7“ in k3, obwohl der Turm auf f8 steht). Bei den Fallen-Variationen mit Weiß (o8, k6, a5, t1) und der Musterpartie (m2) steht die Lehre als Kernidee in `why`.
+- **Danish Gambit** (Weiß): 2 Variationen als **Entwurf**. Das ist Beispielinhalt, der fachlich geprüft und ausgebaut werden muss. Pläne kurz und mit Pfeilen; die Gegner-Pläne in „Abgelehnt mit 3...d5“ zeigen die Fesselung Lb4 und dass Dc4 die kurze Rochade verhindert.
 
 ### 8.4 Offen ⬜
 - Noch ungeklärt ist, ob chess.com beim Export `[%hint …]` und Pfeile behält. Dafür braucht es eine **echte Export-Datei von chess.com**. Danach wird der Import angepasst.
@@ -190,6 +196,7 @@ Ein **Elo-Regler** in den Einstellungen steuert die Ebenen 1 und 2.
 ### 9.3 Architekturprinzipien
 - Der **Trainer arbeitet immer auf einem Zugbaum**. Eine einzelne Variation ist ein Baum mit genau einem Pfad, der gemischte Modus der zusammengeführte Baum. Dadurch gibt es nur eine Implementierung für beide Modi.
 - Inhalte werden bei jedem API-Aufruf neu geladen, damit Änderungen in `content/` sofort sichtbar sind.
+- Pfeile, Felder und Zug-Symbole zeichnet die App selbst (SVG über dem Brett). chessground ist nur noch für Figuren, Züge und Premoves zuständig, sein eigenes Zeichnen ist abgeschaltet.
 - **Lizenz:** Stockfish und chessground stehen unter GPLv3. Wer die App weitergibt, muss sie ebenfalls unter GPLv3 stellen.
 
 ---
@@ -205,12 +212,73 @@ Ein **Elo-Regler** in den Einstellungen steuert die Ebenen 1 und 2.
   - **Relative Größen:** alle Größen in `rem`. Die Grundschrift skaliert mit der Bildschirmbreite (ca. 14–18 px).
 - Bei Änderungen an der Oberfläche will der Nutzer **erst eine Vorschau sehen**, bevor committet und gepusht wird.
 
+### 10.1 Trainingsseite: großes Brett, Erklärungen über dem Brett (Branch `segads-branch`, 19.12.2026) ✅
+Wunsch des Nutzers: Das Brett war zu klein, und die Erklärungen standen zu ausführlich in der Seitenleiste. Vorbild ist **Chessigma**: kurze Erklärung direkt über dem Brett, das Warum wird mit Pfeilen gezeigt.
+- **Brett in der Mitte und groß:** Die Trainingsseite nutzt die volle Fensterbreite. Drei Spalten: links Opening und das Aufklapp-Menü der Variation, in der Mitte das Brett, rechts Fortschritt, Zugliste, Optionen und die Buttons nach dem Abschluss bzw. das Analyse-Panel.
+- **Linke Spalte linksbündig** unter dem Brotkrumen-Link „Openings“. Oben eine schlichte Zeile mit Figur-Symbol: „<Opening>, du spielst Weiß/Schwarz“ (keine Pille).
+- **Alles zur Variation steckt in einem Aufklapp-Menü** (Komponente `ConceptPanel.svelte`). Der Pfeil ist ein **eigenes kleines Feld links neben dem Titel** (› zugeklappt, ⌄ offen), der Inhalt ist bündig mit dem Titeltext. Zugeklappt steht nur der Titel da.
+  - Inhalt, bewusst knapp: **ein Satz Kernidee** (`why`, sonst `intro`, nur der erste Satz), **„Deine Pläne“** und **„Gegner“** als kurze Stichpunkte, **„So geht es weiter“** in einer Zeile.
+  - **Pläne mit Pfeilen:** Enthält ein Plan `[%cal …]` oder `[%csl …]`, zeigt das Brett die Pfeile beim Darüberfahren, ein Klick hält sie fest. Weil sich die Pläne auf die Endstellung beziehen, geht das erst **nach der Linie** und in der Analyse. Vorher steht ein kurzer Hinweis.
+  - **Am Ende klappt das Menü automatisch auf.** Im gemischten Modus gibt es das Menü erst, wenn feststeht, welche Variation es war.
+  - Die **Einleitung** (`intro`) erscheint zum Start als „Deine Aufgabe“ in der Sprechblase über dem Brett, nicht in der Spalte.
+- **Rechte Spalte ohne Kasten:** Fortschritt als Text („Zug 5 von 10“) mit dünnem Balken, darunter die Züge als Tabelle (Nummer, Weiß, Schwarz), der letzte Zug hervorgehoben. Das Brett ist so groß, wie die Fensterhöhe erlaubt, ohne dass die Seite scrollt.
+  - Mittlere Breite (bis 1100 px): Brett links, beide Spalten rechts untereinander.
+  - Schmal (bis 760 px, Handy): alles untereinander, Brett in voller Breite.
+- **Sprechblase über dem Brett (Coach):** ein Symbol (✓ richtig, ✗ falsch, i Info, ★ geschafft), der Zug fett und **nur der erste Satz** des Kommentars. Der Zug-Präfix aus dem PGN („6...Sbd7: “) wird weggelassen. Der Rest des Kommentars lässt sich mit „mehr“ aufklappen. Am Ende stehen dort Sterne, Fehler und Tipps.
+- **Symbol auf dem Zielfeld** wie bei chess.com/Chessigma: grünes ✓ nach einem richtigen Zug, rotes ✗ nach einem falschen, gelbes ! bei einer Alternative, die „auch spielbar“ ist.
+- **Tipp, Zug zeigen, Brett drehen** stehen direkt unter dem Brett, in der Analyse die Navigation (⏮ ◀ ▶ ⏭).
+- In der **Analyse** zeigt die Sprechblase die Bewertung des eigenen Zugs („Fehler. Besser war …“).
+
+### 10.2 Moderneres Erscheinungsbild ✅
+- **Schriften lokal eingebunden** (npm `@fontsource-variable/…`, offline-fähig): Inter für Text, **Bricolage Grotesque** für Überschriften. Variablen `--font` und `--font-head` in `app.css`.
+- **Brett in eigenem Grün** (`--sq-light #ecebd6`, `--sq-dark #7b9a5c`) statt des braunen chessground-Bretts. Letzter Zug und ausgewählte Figur gelblich hinterlegt wie bei chess.com.
+- Hintergrund minimal wärmer (hell `#fbfbf8`, dunkel `#141a17`).
+- **Design-Skills** für Claude Code sind beim Nutzer installiert (`~/.claude/skills`): `frontend-design` (Anthropic), `design-taste-frontend` und `taste-copywriting` (taste-skill von Leonxlnx). Bei Design-Arbeit verwenden. Vermeiden: Karten-Baukasten, Pillen und „A · B“-Zeilen überall, Großbuchstaben-Labels.
+
+### 10.3 Pfeile im Stil von chess.com, modern gezeichnet ✅
+- Pfeile zeichnet ein **eigenes SVG über dem Brett**, markierte Felder färbt chessground als eigene Klassen ein (`mark-orange` usw.), damit sie **unter den Figuren** liegen ([frontend/src/components/Board.svelte](../frontend/src/components/Board.svelte), Formen in [frontend/src/lib/shapes.ts](../frontend/src/lib/shapes.ts)), nicht mehr chessground.
+- Form wie bei chess.com (breiter Schaft, dreieckige Spitze, **Springerzüge als „L“**), aber moderner (19.12.2026): **abgerundeter Anfang und abgerundete Spitze**, ein **weicher Schatten** lässt die Pfeile über dem Brett schweben, neue Pfeile **blenden kurz ein**. Leicht transparent, überlappende Teile werden nicht dunkler.
+- **Markierte Felder** als abgerundeter farbiger Rahmen mit leichter Füllung, unter den Figuren.
+- **Zug-Symbole** (✓, ✗, !) als saubere Icons statt Schriftzeichen, mit Schatten und kurzem „Aufploppen“. Die Sprechblase nutzt dieselben Icons und Farben.
+- **Mögliche Züge** als dezente dunkle Punkte, Schlagfelder als Ring (die grünen Punkte von chessground waren auf dem grünen Brett kaum sichtbar).
+- Farben (Farbtöne wie bei chess.com, etwas kräftiger): orange `#ffa600`, grün `#7fcf3a`, rot `#f2545b`, blau `#3fa9f5`.
+- Bei reduzierter Bewegung (Systemeinstellung) entfallen die Animationen.
+
+### 10.3a Koordinaten (Brettbeschriftung) ✅
+- Wie bei chess.com: **Zahlen oben links** in der linken Spalte, **Buchstaben unten rechts** in der unteren Reihe, **klein geschrieben**, fett, in der **Gegenfarbe des Feldes**, damit sie auf hellen und dunklen Feldern lesbar sind. Die Größe wächst mit dem Brett (ca. 2,3 % der Brettbreite).
+- Vorher: feste 9 px, Großbuchstaben, und auf dem grünen Brett waren manche Zahlen unsichtbar, weil chessground die Farben für die rechte Brettseite setzt.
+  - grün = eigener Plan, rot = Idee des Gegners / falscher Zug, orange = wichtig / Tipp / markiertes Feld, blau = Stockfish (bester Zug kräftig, Züge 2–4 blasser).
+- **Selbst zeichnen** wie bei chess.com: Rechtsklick ziehen = Pfeil (ohne Taste orange, Shift grün, Strg rot, Alt blau), Rechtsklick auf ein Feld färbt es ein, nochmal entfernt es. Linksklick oder ein neuer Zug löscht das Selbstgezeichnete.
+
+### 10.4 Leitlinie für Inhalte: lernen ohne viel lesen
+Wunsch des Nutzers: Konzepte und Linien sollen sich **ganz einfach lernen lassen, ohne viel lesen zu müssen**.
+- `intro` und `why`: **je ein kurzer Satz**.
+- `my_ideas` / `opponent_ideas`: **höchstens 3 Stichpunkte**, je **höchstens ca. 8 Wörter**, möglichst mit Pfeil oder Feld (`[%cal Gb2f6]`, `[%csl Ge5]`, bezogen auf die Endstellung).
+- `continuation`: die Züge plus ein paar Wörter Bewertung.
+- Zugkommentare im PGN: ein Satz, das Warum zeigt ein Pfeil.
+- Umgesetzt beim Danish Gambit (beide Variationen).
+
+- Umgesetzt für die Pläne aller Variationen (Pirc und Danish), siehe 8.3. `validate` warnt bei zu langen oder zu vielen Plänen (8.2).
+
+### 10.5 Offen ⬜
+- Die **Zugkommentare** in den Pirc-PGNs sind noch die langen Texte aus der POC und haben kaum Pfeile. Die Sprechblase zeigt nur den ersten Satz, aber kürzere Kommentare mit Pfeilen wären besser.
+- Bei Pirc fehlen „Warum“ (`why`, außer bei den Fallen) und „So geht es weiter“.
+- Optional: nach jedem eigenen Zug automatisch einen Pfeil zeigen, wenn der Kommentar keinen hat.
+
 ---
 
-## 11. Nächste Schritte (Vorschlag)
+## 11. Zusammenarbeit und Branches
+
+- Zwei Leute arbeiten parallel: Der Kollege arbeitet auf `main`. Der Nutzer (segudy) pusht seine Features und Designänderungen auf den Branch **`segads-branch`**.
+- Die Branches werden später zusammengeführt, Merge-Konflikte werden dann gemeinsam gelöst. Bis dahin wird nichts von `segads-branch` nach `main` gemergt, ohne dass der Nutzer es sagt.
+- Änderungen an diesem Dokument auf beiden Branches sind ein typischer Konfliktpunkt: beim Merge beide Stände übernehmen.
+
+---
+
+## 12. Nächste Schritte (Vorschlag)
 
 1. Eine echte PGN-Datei aus chess.com testen und den Import anpassen.
-2. Design und Oberfläche gemeinsam verfeinern.
+2. Design und Oberfläche gemeinsam verfeinern (begonnen auf `segads-branch`, siehe 10.1 bis 10.5).
 3. Engine-Ideen und Drohungsanalyse aus der POC übernehmen.
 4. Den menschlichen Gegner mit Elo umsetzen: Häufigkeiten aus der Lichess-Datenbank, Maia-2, Elo-Regler.
 5. Die Inhalte vervollständigen: Zusammenfassungen und Tipps bei Pirc, Danish Gambit fachlich prüfen und ausbauen.

@@ -2,7 +2,7 @@
 
 import { Chess } from 'chess.js';
 import type { Key } from '@lichess-org/chessground/types';
-import type { DrawShape } from '@lichess-org/chessground/draw';
+import type { Shape } from './shapes';
 import { engine, scoreNum, type Analysis as EngineResult } from './engine';
 import { promotionFor, START_FEN, strip, toUci, tryMove, uciMove } from './chess';
 
@@ -111,11 +111,12 @@ export class AnalysisBoard {
     this.classification = { kind, label, san: m.san, best: same ? '' : (bm?.san ?? ''), loss };
   }
 
-  engineShapes(): DrawShape[] {
+  engineShapes(): Shape[] {
     return (this.result?.lines ?? []).slice(0, 4).map((l, i) => ({
-      orig: l.pv[0].slice(0, 2) as Key,
-      dest: l.pv[0].slice(2, 4) as Key,
-      brush: i === 0 ? 'blue' : 'paleBlue',
+      orig: l.pv[0].slice(0, 2),
+      dest: l.pv[0].slice(2, 4),
+      color: 'blue' as const,
+      faint: i > 0,
     }));
   }
 }

@@ -9,7 +9,13 @@ Starten, Aufbau und Befehle: [README.md](README.md). Format der Inhalte: [conten
 
 Arbeitsweise mit dem Nutzer:
 - Antworten auf Deutsch.
-- Commits gehen direkt auf `main`. Committen und pushen erst, wenn der Nutzer die Vorschau freigegeben hat.
+- **Branches:** Der Nutzer arbeitet auf **`segads-branch`** (Features und Design), sein Kollege auf `main`. Commits des Nutzers gehen auf `segads-branch`, nicht auf `main`. Gemergt wird später gemeinsam, Merge-Konflikte werden dann gelöst; nicht eigenmächtig mergen oder rebasen.
+- Committen und pushen erst, wenn der Nutzer die Vorschau freigegeben hat.
+- Pfeile und markierte Felder sehen aus wie bei chess.com und werden von [Board.svelte](frontend/src/components/Board.svelte) selbst gezeichnet (Formen und Farben in [shapes.ts](frontend/src/lib/shapes.ts)), nicht von chessground.
+- Erklärungen im Training stehen kurz in der Sprechblase über dem Brett (Vorbild Chessigma), nicht ausführlich in der Seitenleiste.
+- Inhalte und Texte in der App knapp halten: lernen ohne viel lesen, das Warum über Pfeile (Leitlinie in ANFORDERUNGEN 10.4).
+- Nach jeder Änderung an Inhalten `uv run trainer validate` ausführen: Es darf keine Fehler geben (Plan-Pfeile werden gegen die Endstellung geprüft).
+- Bei Design-Arbeit die installierten Skills nutzen: `frontend-design`, `design-taste-frontend`, `taste-copywriting`. Schriften und Farben kommen aus den Variablen in `frontend/src/app.css`.
 - Größen im CSS in `rem` angeben, nicht in `px` (Ausnahme: Haarlinien wie 1px-Rahmen und Media-Query-Breakpoints).
   Die Grundschrift in `frontend/src/app.css` skaliert mit der Bildschirmbreite.
 
