@@ -320,26 +320,12 @@ button.pri:hover:not(:disabled),
   white-space: nowrap;
 }
 
-/* Kopfleiste über jeder Seite: rechts der Schalter für Hell/Dunkel */
-.topbar {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  min-height: 2rem;
-  margin-bottom: 0.75rem;
-}
-/* Trainingsseite: Schalter rechts in der Zeile der Brotkrumen, ohne eigene Höhe,
-   damit das Brett weiterhin ohne Scrollen ins Fenster passt */
+/* App-Leiste: siehe components/AppBar.svelte. Auf der Trainingsseite wird oben weniger Abstand gebraucht. */
 .band {
   position: relative;
 }
-.band.wide .topbar {
-  position: absolute;
-  top: clamp(1rem, 2.5vw, 2rem);
-  right: max(4vw, 1rem);
-  margin: 0;
-  min-height: 0;
-  z-index: 1;
+.band.wide {
+  padding-top: 0.5rem;
 }
 
 /* „Skeleton handoff“: graue Platzhalter mit Schimmer, solange geladen wird; danach blendet der Inhalt weich ein */

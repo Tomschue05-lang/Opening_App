@@ -5,7 +5,7 @@
   import TrainPage from './pages/TrainPage.svelte';
   import OverviewPage from './pages/OverviewPage.svelte';
   import MixedPick from './pages/MixedPick.svelte';
-  import ThemeToggle from './components/ThemeToggle.svelte';
+  import AppBar from './components/AppBar.svelte';
   import StreakFlames from './components/StreakFlames.svelte';
   import { startStreak } from './lib/streak.svelte';
 
@@ -14,8 +14,8 @@
   const r = $derived(router.route);
 </script>
 
+<AppBar>{#snippet extra()}<StreakFlames />{/snippet}</AppBar>
 <main class="band" class:wide={r.page === 'train' || r.page === 'mixed' || r.page === 'review' || r.page === 'perfect'}>
-  <div class="topbar"><StreakFlames /><ThemeToggle /></div>
   {#if r.page === 'home'}
     <Home />
   {:else if r.page === 'opening'}
