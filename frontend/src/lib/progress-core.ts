@@ -219,6 +219,9 @@ export function recordRun(store: Store, key: string, run: Run, now: Date = new D
   return rec;
 }
 
+/** Noch nie abgeschlossen: kein Durchgang gespeichert. Solche Linien startet man zuerst im Ansehen. */
+export const isNeverPlayed = (store: Store, opening: string, variation: string) => (r => !r || (r.plays === 0 && r.stars === 0))(store.variations[`${opening}/${variation}`]);
+
 export const starsIn = (store: Store, opening: string, variation: string) => store.variations[`${opening}/${variation}`]?.stars ?? 0;
 
 /** Ab so vielen Tagen gilt ein schon geübtes Opening als „auffrischen“. */

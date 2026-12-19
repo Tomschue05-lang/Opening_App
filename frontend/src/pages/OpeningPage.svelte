@@ -1,6 +1,6 @@
 <script lang="ts">
   import { api, type Opening, type Variation } from '../lib/api';
-  import { lastSeen, progress, starsOf } from '../lib/progress.svelte';
+  import { lastSeen, progress, starsOf, variationPath } from '../lib/progress.svelte';
   import { isDue, weakQueue } from '../lib/progress-core';
   import { navigate } from '../lib/router.svelte';
   import { startSession } from '../lib/weak-session';
@@ -120,7 +120,7 @@
           {@const ls = lastSeen(`${opening.id}/${v.id}`)}
           {@const due = isDue(progress.variations[`${opening.id}/${v.id}`])}
           <li class="var">
-            <a href="#/o/{opening.id}/v/{v.id}">
+            <a href="#{variationPath(opening.id, v.id)}">
               <span class="title">
                 {v.title}
                 {#if progress.variations[`${opening.id}/${v.id}`]?.perfect}<PerfectMark label="perfekt {relDay(progress.variations[`${opening.id}/${v.id}`].perfect)}" />{/if}
