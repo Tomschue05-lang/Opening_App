@@ -633,7 +633,7 @@
           <button onclick={() => trainer!.hint()} disabled={!trainer.userTurn || view !== null}>Tipp</button>
           <button onclick={() => trainer!.showMove()} disabled={!trainer.userTurn || view !== null}>Zug zeigen</button>
           {#if variation && !review && trainer.myMovesDone === 0 && view === null}
-            <a class="look" href="#/o/{openingId}/v/{variationId}/ansehen">Erst ansehen</a>
+            <a class="btn" href="#/o/{openingId}/v/{variationId}/ansehen">Erst ansehen</a>
           {/if}
         </div>
       {/if}
@@ -1174,13 +1174,6 @@
     .scroll {
       max-height: 30vh;
     }
-  }
-  .ctrl.under a.look {
-    align-self: center;
-    margin-left: 0.5rem;
-    color: var(--acc);
-    font-size: 0.875rem;
-    font-weight: 600;
   }
   button.ghost {
     background: none;
