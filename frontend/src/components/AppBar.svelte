@@ -81,6 +81,11 @@
   .seg {
     margin: 0 auto;
     min-width: 0;
+    overflow-x: auto; /* zu schmal: Tabs scrollen, statt die Leiste zu sprengen */
+    scrollbar-width: none;
+  }
+  .seg::-webkit-scrollbar {
+    display: none;
   }
   .right {
     display: flex;
@@ -124,17 +129,13 @@
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-  @media (max-width: 760px) {
+  @media (max-width: 900px) {
     .appbar {
       gap: 0.75rem;
     }
     .brand {
       font-size: 0;
       gap: 0;
-    }
-    .seg {
-      overflow-x: auto;
-      scrollbar-width: none;
     }
   }
 </style>
