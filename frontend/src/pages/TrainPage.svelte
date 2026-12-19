@@ -10,6 +10,7 @@
   import HelpDialog from '../components/HelpDialog.svelte';
   import PerfectProgress from '../components/PerfectProgress.svelte';
   import PillTabs from '../components/PillTabs.svelte';
+  import OpeningName from '../components/OpeningName.svelte';
   import ChatPanel from '../components/ChatPanel.svelte';
   import { chatContext } from '../lib/chat';
   import { api, variationTree, type MixedData, type Opening, type Side, type Summary, type Variation } from '../lib/api';
@@ -693,6 +694,7 @@
         {/if}
         <div class="panel">
         <div class="pane" hidden={showChat} role={chatAllowed ? 'tabpanel' : undefined} id={chatAllowed && !showChat ? 'rcard-panel' : undefined} aria-labelledby={chatAllowed ? 'rcard-tab-moves' : undefined}>
+        <OpeningName moves={mode === 'analysis' && ana ? ana.hist : list.map((p) => p.san)} ply={navCur} hidden={(mixed || review || !!perfect) && mode === 'train' && trainer?.phase !== 'done'} />
         {#if mode === 'train'}
           {@const total = trainer.myMovesTotal}
           {#if perfect && pSession}<PerfectProgress dots={pDots} fresh={pSession.last} />{:else}
