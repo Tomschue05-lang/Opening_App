@@ -1,8 +1,14 @@
 <script lang="ts">
   import { api, type OpeningOverview } from '../lib/api';
   import { progress } from '../lib/progress.svelte';
+  import { matches } from '../lib/motion';
+  import SearchBar from '../components/SearchBar.svelte';
+  import PillTabs from '../components/PillTabs.svelte';
 
   let openings = $state<OpeningOverview[]>([]);
+  let loading = $state(true);
+  let query = $state('');
+  let side = $state<'all' | 'w' | 'b'>('all');
   let errors = $state<string[]>([]);
   let failed = $state('');
 
@@ -12,15 +18,26 @@
       openings = r.openings;
       errors = r.errors;
     })
-    .catch((e) => (failed = String(e)));
+    .catch((e) => (failed = String(e)))
+    .finally(() => (loading = false));
 
   const solved = (o: OpeningOverview) => Object.keys(progress.stars).filter((k) => k.startsWith(o.id + '/')).length;
+  const sideName = (s: string) => (s === 'w' ? 'Weiß' : 'Schwarz');
+
+  // Suche über Name, Beschreibung, Seite und Gruppen; der Filter schränkt auf eine Seite ein
+  const shown = $derived(
+    openings.filter(
+      (o) =>
+        (side === 'all' || o.side === side) &&
+        matches(query, o.name, o.description, sideName(o.side), ...o.groups.map((g) => g.name)),
+    ),
+  );
 </script>
 
 <header class="page-head">
   <div class="row">
     <h1>Opening-Trainer</h1>
-    <a class="btn pri" href="#/mixed">Alle Openings gemischt üben</a>
+    <a class="btn pri" href="#/mixed">Alle Openings gemischt üben <span class="arrow" aria-hidden="true">→</span></a>
   </div>
   <p class="sub">Spiel die Zugfolgen deines Repertoires selbst, Zug für Zug. Danach analysierst du die Stellung mit Stockfish.</p>
 </header>
@@ -32,10 +49,33 @@
   <details class="fb bad"><summary>{errors.length} Fehler in den Inhalten</summary><ul>{#each errors as e}<li>{e}</li>{/each}</ul></details>
 {/if}
 
+<div class="tools">
+  <SearchBar bind:value={query} placeholder="Openings suchen …" label="Openings suchen" />
+  <PillTabs
+    label="Seite"
+    bind:value={side}
+    options={[
+      { value: 'all', label: 'Alle' },
+      { value: 'w', label: 'Weiß' },
+      { value: 'b', label: 'Schwarz' },
+    ]}
+  />
+</div>
+
 <div class="grid">
-  {#each openings as o}
-    <a class="card" href="#/o/{o.id}">
-      <span class="tag">{o.side === 'w' ? 'Weiß' : 'Schwarz'}</span>
+  {#if loading}
+    {#each [0, 1, 2] as _}
+      <div class="card skeleton" aria-hidden="true">
+        <span class="skel" style:width="4rem" style:height="1.5rem" style:border-radius="999px"></span>
+        <span class="skel" style:width="70%" style:height="1.625rem"></span>
+        <span class="skel" style:width="100%" style:height="0.875rem" style:margin-top="0.75rem"></span>
+        <span class="skel" style:width="100%" style:height="0.25rem"></span>
+      </div>
+    {/each}
+  {/if}
+  {#each shown as o, i (o.id)}
+    <a class="card handoff" style:animation-delay="{i * 60}ms" href="#/o/{o.id}">
+      <span class="tag">{sideName(o.side)}</span>
       <h2>{o.name}</h2>
       <div class="meta">
         <span>{o.variation_count} Variationen</span>
@@ -45,6 +85,9 @@
     </a>
   {/each}
 </div>
+{#if !loading && !failed && !shown.length}
+  <p class="empty handoff">Kein Opening{side !== 'all' ? ` mit ${sideName(side)}` : ''}{query ? ` passt zu „${query}“` : ''}.</p>
+{/if}
 
 <style>
   .grid {
@@ -62,11 +105,32 @@
     background: var(--panel);
     color: inherit;
     text-decoration: none;
-    transition: border-color 0.15s;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.25s,
+      translate 0.25s var(--spring);
   }
   .card:hover,
   .card:focus-visible {
-    border-color: var(--acc);
+    border-color: color-mix(in srgb, var(--ink) 22%, var(--line));
+    box-shadow: var(--shadow-lg);
+    translate: 0 -0.125rem;
+  }
+  .card.skeleton {
+    pointer-events: none;
+  }
+  .tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+  }
+  .empty {
+    color: var(--mute);
+    text-align: center;
+    padding: 2rem 0;
   }
   .card h2 {
     margin: 0;

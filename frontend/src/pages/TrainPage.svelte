@@ -7,6 +7,7 @@
   import EvalBar from '../components/EvalBar.svelte';
   import AnalysisPanel from '../components/AnalysisPanel.svelte';
   import SummaryPanel from '../components/SummaryPanel.svelte';
+  import CheckDraw from '../components/CheckDraw.svelte';
   import { api, variationTree, type MixedData, type Opening, type Side, type Summary, type Variation } from '../lib/api';
   import { de, dests, moveNo } from '../lib/chess';
   import { engine, type Score } from '../lib/engine';
@@ -258,7 +259,8 @@
           {#if trainer.feedback?.kind === 'good' && trainer.feedback.text}
             <div class="fb good"><p><b>{trainer.feedback.title}</b></p><p>{trainer.feedback.text}</p></div>
           {/if}
-          <div class="fb good result">
+          <div class="fb good result done">
+            <CheckDraw />
             <p>
               <b>Zugfolge geschafft!</b>
               <span class="stars" aria-label="{trainer.stars} von 3 Sternen">{'★'.repeat(trainer.stars)}{'☆'.repeat(3 - trainer.stars)}</span>
@@ -294,6 +296,11 @@
 {/if}
 
 <style>
+  .done {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
   .crumbs {
     color: var(--mute);
     margin-bottom: 0.875rem;

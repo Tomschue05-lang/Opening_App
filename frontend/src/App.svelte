@@ -3,11 +3,13 @@
   import Home from './pages/Home.svelte';
   import OpeningPage from './pages/OpeningPage.svelte';
   import TrainPage from './pages/TrainPage.svelte';
+  import ThemeToggle from './components/ThemeToggle.svelte';
 
   const r = $derived(router.route);
 </script>
 
 <main class="band">
+  <div class="topbar"><ThemeToggle /></div>
   {#if r.page === 'home'}
     <Home />
   {:else if r.page === 'opening'}

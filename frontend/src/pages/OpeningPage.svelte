@@ -2,10 +2,13 @@
   import { api, type Opening, type Variation } from '../lib/api';
   import { starsOf } from '../lib/progress.svelte';
   import { de } from '../lib/chess';
+  import { matches } from '../lib/motion';
+  import SearchBar from '../components/SearchBar.svelte';
 
   let { openingId }: { openingId: string } = $props();
   let opening = $state<Opening | null>(null);
   let failed = $state('');
+  let query = $state('');
 
   $effect(() => {
     const id = openingId;
@@ -25,6 +28,17 @@
     return out.filter((s) => s.variations.length);
   });
 
+  // Suche: Titel, Einleitung, Gruppe und Züge (deutsch und englisch, z. B. "Sf3" oder "Nf3")
+  const filtered = $derived(
+    sections
+      .map((s) => ({
+        ...s,
+        variations: s.variations.filter((v) => matches(query, v.title, v.intro ?? '', s.name, preview(v, 40), v.moves.map((m) => m.san).join(' '))),
+      }))
+      .filter((s) => s.variations.length),
+  );
+  const hits = $derived(filtered.reduce((n, s) => n + s.variations.length, 0));
+
   /** Die ersten Züge als Vorschau, z. B. "1.e4 d6 2.d4 Sf6 …" */
   function preview(v: Variation, n = 8) {
     return v.moves
@@ -42,13 +56,18 @@
   <header class="page-head">
     <div class="row">
       <h1>{opening.name}</h1>
-      <a class="btn pri" href="#/mixed/{opening.id}">Alle Variationen gemischt üben</a>
+      <a class="btn pri" href="#/mixed/{opening.id}">Alle Variationen gemischt üben <span class="arrow" aria-hidden="true">→</span></a>
     </div>
     <p class="sub">{opening.description}</p>
   </header>
 
-  {#each sections as s}
-    <section>
+  <div class="tools handoff">
+    <SearchBar bind:value={query} placeholder="Variationen suchen …" label="Variationen suchen" />
+    {#if query}<span class="msg">{hits} von {opening.variations.length} Variationen</span>{/if}
+  </div>
+
+  {#each filtered as s (s.id)}
+    <section class="handoff">
       <h2>{s.name}</h2>
       {#if s.description}<p class="sub">{s.description}</p>{/if}
       <ul class="list">
@@ -70,8 +89,19 @@
       </ul>
     </section>
   {/each}
+  {#if query && !hits}
+    <p class="empty handoff">Keine Variation passt zu „{query}“.</p>
+  {/if}
 {:else}
-  <p class="msg">Lädt …</p>
+  <div aria-hidden="true">
+    <span class="skel" style:width="40%" style:height="2.75rem"></span>
+    <span class="skel" style:width="70%" style:height="1rem" style:margin-top="1rem"></span>
+    <span class="skel" style:width="17rem" style:height="2.5rem" style:margin-top="1.5rem" style:border-radius="999px"></span>
+    <span class="skel" style:width="10rem" style:height="1.375rem" style:margin-top="1.5rem"></span>
+    {#each [0, 1, 2, 3] as _}
+      <span class="skel" style:width="100%" style:height="4.25rem" style:margin-top="0.5rem" style:border-radius="0.75rem"></span>
+    {/each}
+  </div>
 {/if}
 
 <style>
@@ -85,6 +115,17 @@
   }
   section {
     margin-top: 1.5rem;
+  }
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    flex-wrap: wrap;
+  }
+  .empty {
+    color: var(--mute);
+    text-align: center;
+    padding: 2rem 0;
   }
   .list {
     list-style: none;
@@ -104,9 +145,18 @@
     color: inherit;
     text-decoration: none;
   }
+
+  .list a {
+    transition:
+      border-color 0.2s,
+      box-shadow 0.25s,
+      translate 0.25s var(--spring);
+  }
   .list a:hover,
   .list a:focus-visible {
-    border-color: var(--acc);
+    border-color: color-mix(in srgb, var(--ink) 22%, var(--line));
+    box-shadow: var(--shadow-sm);
+    translate: 0.125rem 0;
   }
   .title {
     font-weight: 600;

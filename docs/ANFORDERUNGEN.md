@@ -36,6 +36,7 @@ Ausgangspunkt war eine POC als einzelne HTML-Datei, [pirc-lernapp.html](../pirc-
 ### 3.1 Startseite ✅
 - Überschrift „Opening-Trainer“, darunter ein kurzer Untertitel.
 - Der Button **„Alle Openings gemischt üben“** steht **rechtsbündig in derselben Zeile wie die Überschrift**, vertikal mittig.
+- Darunter eine **Suchleiste** („Openings suchen …“, ⌘K / Strg+K oder `/` springt hinein) und rechts daneben ein Filter **Alle / Weiß / Schwarz**. Die Suche findet Openings über Name, Beschreibung, Seite und Gruppen, ohne Rücksicht auf Groß-/Kleinschreibung und Umlaute. Passt nichts, erscheint ein Hinweis.
 - Darunter eine **Kachel pro Opening**. Die Kacheln sind bewusst kompakt und zeigen nur:
   - oben hervorgehoben **nur „Weiß“ oder „Schwarz“**, ohne „mit“ und ohne „Entwurf“,
   - den **Namen** des Openings,
@@ -45,10 +46,12 @@ Ausgangspunkt war eine POC als einzelne HTML-Datei, [pirc-lernapp.html](../pirc-
 
 ### 3.2 Opening-Seite ✅
 - Name und Beschreibung des Openings sowie der Button „Alle Variationen gemischt üben“, der nur dieses Opening mischt.
+- Eine **Suchleiste** für die Variationen: findet über Titel, Einleitung, Gruppe und Züge, in deutscher wie englischer Notation (z. B. „Sf3“ oder „Nf3“). Angezeigt wird, wie viele Variationen passen.
 - Die Variationen werden **nach Gruppen** aufgelistet. Jede Variation zeigt Titel, die ersten Züge als Vorschau, ihre Länge in Zügen und die erreichten Sterne.
 - Klick auf eine Variation startet das Training dieser Linie.
 
 ### 3.3 Allgemein ✅
+- **Hell/Dunkel-Schalter** oben rechts auf jeder Seite. Ohne eigene Wahl gilt die Systemeinstellung; die Wahl wird im Browser gespeichert.
 - **Kein Notationshinweis** am Seitenende, auf keiner Seite (entfernt am 19.12.2026).
 - Navigation über Hash-URLs, z. B. `#/`, `#/o/pirc`, `#/o/pirc/v/g1`, `#/mixed`, `#/mixed/pirc`.
 
@@ -196,7 +199,18 @@ Ein **Elo-Regler** in den Einstellungen steuert die Ebenen 1 und 2.
 
 ## 10. Design und Oberfläche
 
-- Das Design wird später gemeinsam verfeinert. Der aktuelle Stand ist funktional und übernimmt Farben und Layout der POC: grünes Brett, helles und dunkles Farbschema nach Systemeinstellung.
+- Das Design wird gemeinsam verfeinert. Grundlage sind Farben und Layout der POC (grünes Brett, helles und dunkles Farbschema).
+- **Bewegung und Details** (19.12.2026, nach einem Referenzvideo des Nutzers zu „High Craft Transitions“):
+  - Buttons als **Pillen** mit weichem Schatten, die beim Klick leicht eindrücken. Der Hauptbutton ist eine dunkle Pille (im dunklen Modus hell) mit Pfeil „→“, der beim Hover nach rechts rückt.
+  - **Kein Magnet-Effekt:** Buttons folgen dem Mauszeiger nicht (vom Nutzer am 19.12.2026 wieder entfernt).
+  - **Kein Liquid Glass:** Ausprobiert am 19.12.2026 (Glas beim Hover, auf die Maus reagierend, mit Lichtbrechung; auch für Schalter und Filter-Pille) und vom Nutzer **komplett zurückgenommen**. Beim Hover gibt es stattdessen dezente Zustände: Buttons bekommen einen kräftigeren Rand bzw. der Hauptbutton einen größeren Schatten, Kacheln und Variationen heben sich leicht mit Schatten an.
+  - **Toggle squash:** Schalter (Hell/Dunkel, „Auch die Züge des Gegners selbst ziehen“, Stockfish-Pfeile) stauchen den Knopf beim Drücken und gleiten federnd um.
+  - **Dark mode wipe:** Beim Wechsel des Modus breitet sich das neue Farbschema vom Klickpunkt aus **wie Wasser**: als Tropfen mit unregelmäßig welligem, schwappendem Rand, nicht als symmetrischer Kreis. Die Wellen sind bei jedem Klick etwas anders.
+  - **Search expand:** Die Suchleiste ist eine Pille, die sich beim Fokus verbreitert und mit einem weichen Ring anhebt.
+  - **Tap pill glide:** Beim Filter Alle/Weiß/Schwarz gleitet die helle Pille zur gewählten Option.
+  - **Skeleton handoff:** Während des Ladens erscheinen schimmernde Platzhalter, danach blendet der Inhalt weich ein.
+  - **Checkmark draw:** Bei „Zugfolge geschafft!“ zeichnet sich ein Häkchen im Kreis.
+  - Wer im System „Bewegung reduzieren“ eingestellt hat, bekommt alles ohne Animation.
 - Bereits getroffene Entscheidungen des Nutzers:
   - kompakte Kacheln auf der Startseite (siehe 3.1),
   - Button „Alle Openings gemischt üben“ in der Zeile der Überschrift,
