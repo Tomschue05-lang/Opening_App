@@ -1,0 +1,437 @@
+# Tasks: Opening-Trainer weiterentwickeln
+
+Stand 19.12.2026, geplant auf dem Stand von `main` (746d886). **Was** die App leisten soll, steht in [ANFORDERUNGEN.md](ANFORDERUNGEN.md) (neu: 4.7–4.10, 6, 7, 9.4, 10.13). Hier steht, **wie** es in einzelnen Arbeitspaketen umgesetzt wird. Jede Task ist so geschnitten, dass sie in einer Sitzung fertig wird, z. B. mit Sonnet.
+
+## So arbeitet ihr mit dieser Liste
+
+- **Eine Task pro Sitzung.** Startsatz für Claude: „Lies CLAUDE.md, docs/ANFORDERUNGEN.md und Task Xn in docs/TASKS.md und setz Xn um.“
+- Es gelten die Regeln aus [CLAUDE.md](../CLAUDE.md): eigener Branch, Größen in `rem`, Vorschau bauen, `uv run trainer validate` nach Inhaltsänderungen, **kein Commit vor Freigabe der Vorschau**, Antwort endet mit dem Block „Änderungen / Vorschau“.
+- **Design-Tasks** (alles, was Oberfläche baut) nutzen die Skills `ui-ux-pro-max`, `design-taste-frontend` und `taste-copywriting` (Installation: A1) und halten sich an ANFORDERUNGEN 10.
+- Wenn eine Task fertig ist: Status in der Übersicht auf ✅ setzen und in ANFORDERUNGEN die Markierung (⬜ → ✅) nachziehen.
+- **Modell:** Sonnet reicht für fast alles. Tasks mit ⚠ (Rating-Formel, Maia, Design-Audit) besser mit Opus machen oder das Ergebnis von Opus gegenlesen lassen.
+- Tests: Backend mit `uv run pytest`, Frontend mit `npm test` in `frontend/`. Reine Logik (Datum, Wiederholung, Rating) kommt in eigene Module **ohne** Svelte-Runes und ohne Backend, damit vitest sie direkt testen kann (`trainer.test.ts` braucht dagegen ein laufendes Backend).
+
+## Übersicht
+
+| ID | Task | braucht | Größe | Status |
+|---|---|---|---|---|
+| **A** | **Grundlagen** | | | |
+| A1 | Design-Skills installieren (UI UX Pro Max, taste-skill) | – | S | ✅ bei segudy (19.12.2026), Tom noch offen |
+| A2 | Fortschritt v2: Datenmodell mit Migration | – | M | ✅ |
+| **B** | **Schnelle Verbesserungen** | | | |
+| B1 | Rechte Spalte der Trainingsseite breiter | – | S | ✅ |
+| B2 | „Zuletzt geübt“ mit Tagen anzeigen | A2 | S | ✅ |
+| B3 | Variationsvorschau ab der Abweichung | – | S | ✅ |
+| B4 | Hilfe-Fenster statt Fußnote, kleinere leere Zugliste | – | S | ✅ |
+| **E** | **Design-Überarbeitung (vor den neuen Seiten)** | | | |
+| E1 | ⚠ Design-Audit und Zielbild, Nutzer entscheidet | A1 | M | ⬜ |
+| E2 | Design-Tokens und Aufräumen nach Audit | E1 | M | ⬜ |
+| E3 | App-Leiste mit Navigation zu den Modi | E2 | M | ⬜ |
+| **C** | **Lernmodi** | | | |
+| C1 | Gemischt üben mit Auswahl der Openings | A2 | M | ✅ |
+| C2 | Perfektionieren-Modus | A2, C1 | L | ⬜ |
+| C3 | Heute fällig: verteilte Wiederholung | A2, C1 | M | ⬜ |
+| C4 | Schwachstellen üben | A2 | M | ✅ |
+| C5 | Erst ansehen, dann spielen | – | M | ✅ |
+| C6 | Plan-Quiz (optional) | – | M | ⬜ |
+| **D** | **Gegen Maia spielen, Opening-Elo** | | | |
+| D1 | ⚠ Spike: Maia-2 lokal ausprobieren und messen | – | S | ✅ |
+| D2 | ⚠ Maia im Backend (optional installierbar) | D1 | M | ✅ |
+| D3 | Buch: erkennen, wann die Theorie endet | – | M | ✅ |
+| D4 | Spielmodus „Gegen Maia“ mit Elo-Regler | D2, D3, E2 | L | ⬜ |
+| D5 | ⚠ Wertung und Opening-Elo | D4, A2 | M | ⬜ |
+| D6 | Rating-Seite mit Verlauf | D5 | M | ⬜ |
+| **E** | **Design: Seiten neu** | | | |
+| E4 | Startseite neu: „Heute“ und bessere Kacheln | E2, B2, C3 | M | ⬜ |
+| E5 | Opening-Seite neu: Aktionen und Status je Variation | E2, B2, B3, C2 | M | ⬜ |
+| E6 | Trainingsseite Feinschliff | E2 | M | ⬜ |
+
+**Empfohlene Reihenfolge:** A1 → A2 → B1–B4 → E1 → E2 → E3 → C1 → C2 → C3 → D1 → D3 → D2 → D4 → D5 → E4 → E5 → C4 → E6 → D6 → C5 → C6.
+Das Design-Audit kommt früh, damit die neuen Seiten (Auswahl, Perfektionieren, Maia) gleich im neuen Design entstehen und nicht doppelt gebaut werden.
+
+---
+
+## A: Grundlagen
+
+### A1 Design-Skills installieren
+Macht jede Person selbst in Claude Code, etwa 5 Minuten.
+- **UI UX Pro Max** ([Repo](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)):
+  ```
+  /plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
+  /plugin install ui-ux-pro-max@ui-ux-pro-max-skill
+  ```
+  Alternative: `npx ui-ux-pro-max-cli init --ai claude`. Der Skill bringt ein Python-Skript mit (`scripts/search.py`); es vor der Installation einmal ansehen.
+- **taste-skill** (`design-taste-frontend`, `taste-copywriting`) und **`frontend-design`** liegen bei segudy schon in `~/.claude/skills`. Tom installiert sie bei Bedarf genauso.
+- **Fertig, wenn** Claude Code nach einem Neustart die Skills in der Liste zeigt. CLAUDE.md nennt sie bereits.
+
+### A2 Fortschritt v2: Datenmodell mit Migration
+**Ziel:** Grundlage für „zuletzt geübt“, Perfektionieren, Wiederholung, Schwachstellen und Rating. Heute speichert [progress.svelte.ts](../frontend/src/lib/progress.svelte.ts) nur `stars`, `bothSides`, `showEngine` und `sound`.
+
+**Umsetzung:**
+- Neuer Schlüssel `opening-trainer-v2` im `localStorage`. Beim ersten Laden aus v1 übernehmen: Sterne werden zu `stars` im Datensatz, Einstellungen wandern mit. v1 bleibt unangetastet als Sicherung.
+- Datenmodell (Schlüssel einer Variation: `"<opening>/<variation>"`):
+  ```ts
+  interface VariationRecord {
+    stars: number;              // beste Wertung 0..3
+    plays: number;              // wie oft zu Ende gespielt
+    lastPlayed?: string;        // ISO-Zeitpunkt des letzten Durchgangs
+    perfect?: string;           // Tag (YYYY-MM-DD), an dem sie zuletzt perfektioniert wurde
+    step: number;               // Stufe der Wiederholung (C3), 0 = neu
+    due?: string;               // nächster fälliger Tag (YYYY-MM-DD)
+    weak: Record<number, { n: number; last: string }>; // Halbzug -> wie oft falsch (C4)
+  }
+  interface RatingState { rating: number; games: number; history: { date: string; rating: number }[] }
+  interface Store {
+    v: 2;
+    variations: Record<string, VariationRecord>;
+    settings: { bothSides: boolean; showEngine: boolean; sound: boolean; mixedSelection: string[]; maiaElo: number; maiaMode: 'free' | 'repertoire'; extraPlies: number };
+    rating: { overall: RatingState; perOpening: Record<string, RatingState> };
+    games: GameRecord[];        // Partien gegen Maia, die letzten 200 (D5)
+  }
+  ```
+- Die reine Logik kommt in `frontend/src/lib/progress-core.ts` (ohne Runes): `migrate(v1)`, `recordRun(store, key, run, now)`, `today(now)`, `daysBetween(a, b)` nach **Kalendertagen in lokaler Zeit**, nicht nach 24-Stunden-Blöcken. `progress.svelte.ts` hält nur den `$state` und ruft diese Funktionen auf.
+- `recordRun` bekommt `{ stars, errors, hints, mode: 'train' | 'mixed' | 'perfect' | 'review' | 'weak', failed?: boolean, wrongPlies: number[] }`. Aufrufer ist heute das `$effect` „Sterne speichern“ in [TrainPage.svelte](../frontend/src/pages/TrainPage.svelte); es ersetzt `recordStars`.
+- Alle Stellen, die `progress.stars` lesen (Home, OpeningPage, `starsOf`), auf das neue Modell umstellen.
+
+**Fertig, wenn:**
+- Vorhandene Sterne nach dem Update weiter angezeigt werden.
+- vitest-Tests für `migrate`, `daysBetween` (über Mitternacht, Sommerzeit) und `recordRun` grün sind.
+- Die Vorschau unverändert aussieht.
+
+---
+
+## B: Schnelle Verbesserungen
+
+### B1 Rechte Spalte der Trainingsseite breiter
+**Wunsch des Nutzers:** Das Brett ist gut, die rechte Karte soll etwas breiter sein.
+- In [TrainPage.svelte](../frontend/src/pages/TrainPage.svelte) teilen sich beide Spalten `--side: clamp(13rem, 20vw, 21rem)`. Eine eigene Variable für rechts einführen, z. B. `--side-r: clamp(17rem, 24vw, 26rem)`, und `--bs` entsprechend rechnen: `calc(100vw - var(--side) - var(--side-r) - 2 * var(--gap) - 6rem)`. Den Umbruch bei 1100 px genauso anpassen.
+- **Fertig, wenn:**
+  - Das Brett bei 1920×1080 und 2560×1440 nicht kleiner ist als vorher (dort begrenzt die Höhe).
+  - Die rechte Karte bei 1440×900 mindestens 20rem breit ist.
+  - Es bei 1100 px und 760 px keinen waagrechten Scrollbalken gibt.
+  - Das mit Screenshots geprüft ist.
+
+### B2 „Zuletzt geübt“ mit Tagen anzeigen
+**Wunsch des Nutzers:** ein Zähler, wann man ein Opening zuletzt geübt hat und wie viele Tage das her ist. Braucht A2.
+- **Gezählt** wird jeder abgeschlossene Durchgang (geschafft oder beim Perfektionieren gescheitert) in jedem Modus, auch eine Variation, in der man im gemischten Modus gelandet ist. Für ein Opening gilt der jüngste Wert seiner Variationen.
+- **Text** über `relDay(iso, now)` in `progress-core.ts`: „heute“, „gestern“, „vor 3 Tagen“ (2–13), „vor 2 Wochen“ (14–59), „vor 3 Monaten“, „noch nie geübt“.
+- **Wo:**
+  - Startseite in jeder Kachel: „zuletzt vor 3 Tagen“.
+  - Opening-Seite in jeder Variationszeile, rechts.
+  - Trainingsseite links in der Zeile „du spielst Weiß“.
+- Ist ein schon geübtes Opening länger als 14 Tage her, erscheint der Text in `--warn` mit dem Zusatz „auffrischen“. Nie geübte Openings bleiben neutral.
+- **Fertig, wenn** Tests für `relDay` grün sind und die Vorschau den Text an den drei Stellen zeigt.
+
+### B3 Variationsvorschau ab der Abweichung
+**Problem:** Auf der Opening-Seite zeigen beim Danish Gambit alle Zeilen „1.e4 e5 2.d4 exd4 3.c3 dxc3 4.Lc4 cxb2 …“. Man sieht nicht, worin sich die Variationen unterscheiden.
+- In [OpeningPage.svelte](../frontend/src/pages/OpeningPage.svelte) für jede Gruppe den gemeinsamen Anfang aller ihrer Variationen bestimmen. Die Vorschau beginnt dann am ersten unterschiedlichen Halbzug mit korrekter Zugnummer, z. B. „… 5…d5 6.Lxd5 Sf6“. Die ganze Zugfolge steht im `title`-Tooltip.
+- Hat eine Gruppe nur eine Variation, beginnt die Vorschau ab der Abweichung vom Opening (gemeinsamer Anfang aller Variationen des Openings).
+- **Fertig, wenn** jede Zeile in „Angenommen“ (Danish) und in den Pirc-Gruppen einen anderen Anfang zeigt.
+
+### B4 Hilfe-Fenster statt Fußnote, kleinere leere Zugliste
+- Die Fußnote „Rechtsklick zeichnet Pfeile · Shift grün …“ in der rechten Karte entfällt.
+- Neu ist ein „?“-Symbolbutton in der Navigationsleiste der Karte; auch die Taste `?` öffnet ihn. Er öffnet ein kleines Fenster mit allen Kürzeln:
+  - ← → ↑ ↓ zum Durchgehen,
+  - Rechtsklick und Rechtsklick mit Shift, Strg oder Alt zum Zeichnen,
+  - Strg K für die Suche,
+  - Escape zum Schließen.
+- Leere Zugliste: statt einer großen leeren Fläche mit „Noch keine Züge“ eine Zeile „1. …“ mit dem Hinweis „Weiß beginnt“ bzw. „Schwarz am Zug“. Die Karte behält ihre Höhe, der Leerraum wirkt aber nicht wie ein Fehler.
+- **Fertig, wenn** das Fenster per Tastatur bedienbar ist (Fokus wandert hinein, Escape schließt, Fokus kehrt zurück).
+
+---
+
+## C: Lernmodi
+
+### C1 Gemischt üben mit Auswahl der Openings
+**Wunsch des Nutzers:** Bei „Alle Openings gemischt üben“ einstellen, welche Openings dabei sind. Braucht A2.
+
+**Backend** ([app.py](../backend/opening_trainer/app.py)):
+- `/api/mixed` nimmt zusätzlich `openings=pirc,danish-gambit` (Komma-Liste) und `variations=pirc/g1,danish-gambit/schlechter`. Unbekannte IDs geben 404 mit dem Namen. Der bisherige Parameter `opening` bleibt.
+- Neue Tests in `tests/test_api.py` mit `fastapi.testclient`.
+
+**Frontend:**
+- `#/mixed` startet nicht mehr sofort, sondern zeigt eine **Auswahl** (neue Komponente `OpeningPicker.svelte`, wiederverwendet in C2, C3 und D4):
+  - Liste nach Weiß und Schwarz, Unter-Openings eingerückt unter ihrem Eltern-Opening.
+  - Jede Zeile: Checkbox, Name, Anzahl Variationen, „zuletzt …“ (B2).
+  - Schnellwahl: Alle, Keine, Nur Weiß, Nur Schwarz.
+  - Unten: „5 Openings · 48 Variationen“ und der Button „Gemischt üben →“, deaktiviert bei 0.
+- Die Auswahl wird in `settings.mixedSelection` gemerkt und steht in der URL: `#/mixed/s/pirc,danish-gambit`. Neu laden behält sie.
+- `#/mixed/<id>` (Button auf der Opening-Seite) startet weiterhin direkt mit diesem Opening.
+- Im Training steht links „Gemischt: Pirc, Danish Gambit und 3 weitere“ mit dem Link „Auswahl ändern“.
+
+**Fertig, wenn:**
+- Nur Linien aus der Auswahl kommen (Test: Auswahl nur Weiß → die Seite ist immer Weiß).
+- Die Auswahl nach dem Neuladen noch da ist.
+
+### C2 Perfektionieren-Modus
+**Wunsch des Nutzers:** Eine zufällige Variante kommt, man spielt sie fehlerfrei, dann gilt sie als perfekt. Braucht A2 und C1 (Auswahl).
+
+**Regeln:**
+- **Welche Variante kommt:** zufällig eine Variante aus der Auswahl (ein Opening oder mehrere), die in dieser Sitzung noch nicht perfekt gespielt wurde, nie zweimal dieselbe hintereinander. Der Titel bleibt bis zum Ende verborgen („Variante 3 von 11“), denn man soll sie am Gegnerzug erkennen.
+- **Ohne Hilfen:**
+  - kein Tipp, kein „Zug zeigen“,
+  - keine Kommentare, keine Pfeile, keine Bewertungsleiste.
+  - Die Sprechblase zeigt nur ✓ oder ✗.
+  - Vorgespielte Züge (`start`) laufen wie gewohnt automatisch.
+- **Der erste falsche Zug beendet den Versuch:**
+  - Das Brett zeigt den richtigen Zug als Pfeil.
+  - Die Sprechblase zeigt dessen Erklärung (erster Satz).
+  - Dazu die Buttons „Nächste Variante“ (Hauptbutton) und „Diese nochmal“.
+- **Fehlerfrei bis zum Ende:**
+  - „Perfekt!“ mit dem animierten Abschluss-Symbol (ANFORDERUNGEN 10.5).
+  - `perfect` wird auf heute gesetzt.
+  - Weiter mit der nächsten Variante.
+- **Fortschritt** oben in der rechten Karte: „Perfekt 7 / 11“ und eine Reihe kleiner Punkte, ein Punkt pro Variante (gefüllt = in dieser Sitzung perfekt, Ring = schon früher perfekt).
+- **Sind alle perfekt:** Abschlussbild mit Zeit und Anzahl Versuche. Dazu „Alle nochmal“, das nur die Sitzung zurücksetzt; der gespeicherte Status bleibt.
+
+**Umsetzung:**
+- [trainer.svelte.ts](../frontend/src/lib/trainer.svelte.ts) bekommt die Optionen `assist: false` (Tipps gesperrt) und `strict: true` (nach dem ersten Fehler `phase = 'failed'`, `expectedMove` öffentlich). Dazu Tests im Stil von `trainer.test.ts`.
+- Route `#/perfect/<ids>`. Einstieg über einen Button auf der Opening-Seite („Perfektionieren“) und einen zweiten Start-Button in der Auswahl aus C1.
+- **Anzeige außerhalb:**
+  - Variationszeilen bekommen ein Perfekt-Symbol (Häkchen im Kreis, **keine** Pille).
+  - Opening-Kacheln zeigen „7 / 11 perfekt“.
+
+**Fertig, wenn** ein Fehler den Versuch sofort beendet, der Status gespeichert wird und die Tests grün sind.
+
+### C3 Heute fällig: verteilte Wiederholung
+**Warum:** Verteiltes Wiederholen (Spacing) und Abrufen statt Lesen sind die zwei wirksamsten Lerntechniken (ANFORDERUNGEN 4.9). Braucht A2, C1 (Backend-Parameter `variations`).
+- **Plan** in `progress-core.ts`: Stufen `[1, 3, 7, 14, 30, 60, 120]` Tage.
+  - Eine Variation kommt beim ersten Abschluss auf Stufe 1.
+  - Fehlerfrei und ohne Tipp: eine Stufe hoch.
+  - 1–2 Fehler oder Tipps: Stufe bleibt.
+  - Mehr Fehler oder beim Perfektionieren gescheitert: zurück auf Stufe 1.
+  - `due = heute + Stufe`.
+- **Wiederholen** (`#/review`): Die fälligen Variationen kommen **einzeln nacheinander in zufälliger Reihenfolge** (Warteschlange), nicht als zufälliger Weg durch den Baum. So wird jede fällige Linie genau einmal abgefragt. Der Titel bleibt bis zum Ende verborgen („Wiederholung 3 / 6“).
+- Die Startseite zeigt „6 Linien fällig“ mit Button „Wiederholen →“ (in E4 schön gemacht; hier reicht eine Zeile über den Kacheln). Die Opening-Seite markiert fällige Variationen.
+- **Fertig, wenn** vitest-Tests für die Stufenlogik grün sind und eine fällige Variation nach dem fehlerfreien Wiederholen erst wieder in 3 Tagen kommt.
+
+### C4 Schwachstellen üben
+**Warum:** Gezielt die Züge wiederholen, die noch nicht sitzen. Braucht A2.
+- **Gezählt** wird jeder falsche Zug in `weak[halbzug]` (Zähler +1, Datum). Ein späterer richtiger Zug an derselben Stelle zieht 1 ab. Ab 0 wird der Eintrag gelöscht.
+- **Abschlussbild:** „Noch unsicher: 6.Lc4, 9.Dd5“. Ein Klick startet die Variation direkt vor diesem Zug. Der Trainer kann das schon über `start` (vorgespielte Halbzüge).
+- **Opening-Seite:** Button „Schwachstellen üben (5)“, wenn es welche gibt. Eine Sitzung geht der Reihe nach alle schwachen Stellen durch (häufigste zuerst). Gespielt wird jeweils ab dem Zug davor bis zum Ende der Variation.
+- **Fertig, wenn** ein absichtlich falsch gespielter Zug danach als Schwachstelle angeboten wird und nach zwei richtigen Durchgängen verschwindet.
+
+### C5 Erst ansehen, dann spielen
+**Warum:** Ein durchgespieltes Beispiel vor dem ersten eigenen Versuch („worked example“) senkt die Fehlerquote am Anfang.
+- Für noch nie gespielte Variationen gibt es auf der Opening-Seite und beim Start zwei Wege: „Ansehen“ und „Spielen“.
+- **Ansehen:**
+  - Das Brett zeigt Zug für Zug die Linie mit der Erklärung in der Sprechblase und den Pfeilen aus dem Kommentar. Weiter geht es mit → bzw. dem Vor-Button; die Rückblick-Logik aus der Trainingsseite wiederverwenden.
+  - Kein Zählen von Fehlern, kein Eintrag als „geübt“.
+  - Am Ende: „Jetzt selbst spielen →“.
+- **Fertig, wenn** Ansehen ohne Backend-Änderung funktioniert und keine Sterne oder Daten schreibt.
+
+### C6 Plan-Quiz (optional)
+**Idee:** Am Ende der Linie zeichnet man zuerst selbst den Plan als Pfeil (Rechtsklick, wie schon möglich). Danach zeigt die App den richtigen Plan.
+- Braucht ein neues Inhaltsfeld pro Variation, z. B. `quiz = "Wohin gehört dein dunkelfeldriger Läufer?"` mit der Lösung als `[%cal …]`. Der Plantext selbst verrät die Lösung.
+- Richtig ist ein gezeichneter Pfeil, der mit einem Lösungspfeil übereinstimmt (gleiches Start- und Zielfeld).
+- Erst umsetzen, wenn es Inhalte dafür gibt. `validate` muss das Feld prüfen (Pfeil passt zur Endstellung, wie bei den Plänen).
+
+---
+
+## D: Gegen Maia spielen, Opening-Elo
+
+Die Idee (ANFORDERUNGEN 7):
+- Man spielt sein Repertoire gegen **Maia**, ein Netz, das wie ein Mensch einer bestimmten Elo spielt. Die Elo stellt man mit einem Regler ein.
+- Die Partie läuft, bis man **aus der Theorie** ist.
+- Dann gibt es **Elo-Punkte**: dafür, wie gut man am Ende steht, und dafür, wie viele Buchzüge man gespielt hat.
+
+### D1 ⚠ Spike: Maia-2 lokal ausprobieren und messen
+**Ziel:** Vor dem Einbau klären, ob Maia-2 lokal praktikabel ist. Kein Code im Repo, nur Messwerte und eine Entscheidung.
+- In einer separaten Umgebung im Scratchpad: `uv venv`, dann `uv pip install maia2`. Maia-2 unterstützt laut PyPI Python 3.10–3.12; unser Projekt verlangt ≥ 3.11, also 3.11 oder 3.12 verwenden.
+- Laut README von [CSSLab/maia2](https://github.com/CSSLab/maia2) (Aufrufe dort prüfen):
+  ```python
+  from maia2 import model, inference
+  m = model.from_pretrained(type="rapid", device="cpu")
+  prepared = inference.prepare()
+  move_probs, win_prob = inference.inference_each(m, prepared, fen, elo_self, elo_oppo)
+  ```
+- **Messen und in ANFORDERUNGEN 7 eintragen:**
+  - Installationsgröße (PyTorch!) und Größe und Ort des Modell-Downloads.
+  - Kaltstart und Zeit pro Zug auf CPU.
+  - Welcher Elo-Bereich sinnvoll ist (was passiert bei 800 und 2500?).
+  - Ob die Wahrscheinlichkeiten plausibel sind (1500 spielt nach 1.e4 meist e5/c5/e6).
+  - `rapid` oder `blitz`.
+- **Lizenz** im Repo von CSSLab prüfen. Ein Mirror auf Hugging Face nennt MIT, das muss an der Quelle bestätigt werden. Die App steht wegen Stockfish und chessground ohnehin unter GPLv3.
+- **Entscheidung festhalten.** Fallback, falls zu schwer:
+  - Maia-1 (Netze `maia-1100` … `maia-1900`, GPLv3) über einen `lc0`-Prozess im Backend, oder
+  - Züge nach Häufigkeit aus der Lichess-Datenbank je Ratingstufe (online, mit `LICHESS_TOKEN`, siehe `stats.py`).
+
+### D2 ⚠ Maia im Backend (optional installierbar)
+Braucht D1 (✅, Ergebnisse in ANFORDERUNGEN 7.1).
+- **Wichtig aus D1:** Maia-2 ist ohne die ersten 10 Halbzüge jeder Partie trainiert und spielt dort Unsinn (nach 1.e4 e5 z. B. Ke2 mit 15 %). Deshalb zieht der Gegner **vor Halbzug 10 nie frei mit Maia**, sondern aus dem Repertoire (gleich verteilt oder nach Lichess-Häufigkeit), ab Halbzug 10 mit Maia.
+- Aufrufe laut D1: `model.from_pretrained(type="rapid", device="cpu", save_root=<fester Ordner, z. B. ~/.cache/opening-trainer/maia2>)`, `inference.prepare()`, `inference.inference_each(m, prepared, fen, elo_maia, elo_lernender)` → (`{uci: p}` nur legale Züge, absteigend; Gewinnchance für Weiß 0..1). Elo auf 1100–2000 klemmen; bei Matt/Patt nicht aufrufen (ValueError). In Tests `inference_each` und `from_pretrained` per monkeypatch ersetzen.
+- `maia = ["maia2>=0.11,<0.12"]`; maia2 verlangt Python < 3.13 und torch 2.8, also `uv run --python 3.12 --extra maia trainer`.
+- **Installation:** In [pyproject.toml](../pyproject.toml) `[project.optional-dependencies] maia = ["maia2>=0.11"]`. Wer nicht gegen Maia spielen will, installiert kein PyTorch. Start mit Maia: `uv run --extra maia trainer`.
+- **Modul** `backend/opening_trainer/maia.py`:
+  - `available() -> (bool, grund)`, ohne Import-Fehler, wenn das Paket fehlt.
+  - Das Modell wird beim ersten Zug geladen (Singleton mit Lock).
+  - `predict(fen, elo_opp, elo_self) -> {probs: [(uci, p)], win_prob}`; illegale Züge mit python-chess herausfiltern.
+  - `choose(probs, temperature, rng, restrict=None)`: zieht einen Zug aus den 8 wahrscheinlichsten. `temperature=1` heißt menschlich gestreut, `0` heißt immer der wahrscheinlichste Zug. Mit `restrict` (Liste von UCI-Zügen) werden nur diese Züge erlaubt und nach Maia neu gewichtet; ohne Überschneidung wird gleich verteilt.
+- **Endpunkte:**
+  - `GET /api/maia/status` → `{available, reason, elo_min, elo_max}`
+  - `POST /api/maia/move` mit `{fen, elo, elo_self, temperature, restrict?}` → `{uci, san, probs: [{uci, san, p}] (Top 5), win_prob}`. Ohne Maia: 503 mit Text, wie man es installiert.
+- **Tests** mit einem Fake-Predictor (monkeypatch), damit `uv run pytest` ohne PyTorch läuft.
+- **README:** Abschnitt „Gegen Maia spielen (optional)“.
+
+### D3 Buch: erkennen, wann die Theorie endet
+**Ziel:** Für jede Stellung wissen, ob sie noch „Theorie“ ist, und für jeden Zug, ob er ein Repertoire- oder ein Buchzug war.
+
+**Quellen** (Stellungen als EPD, also die ersten vier FEN-Felder, damit Zugumstellungen erkannt werden):
+1. **Repertoire:** alle Stellungen aller Variationen aller Openings (beide Seiten).
+2. **Lichess `chess-openings`** ([Repo](https://github.com/lichess-org/chess-openings), Dateien `a.tsv`–`e.tsv` mit ECO, Name und Zugfolge, rund 3.500 benannte Linien). Lizenz (CC0) im Repo prüfen. Die Dateien liegen im Repo unter `data/openings/`; `trainer book --update` lädt sie neu.
+3. **`stats.json`** der Openings: die meistgespielten Züge ab der Ausgangsstellung.
+
+**Umsetzung:**
+- `backend/opening_trainer/book.py`: `Book` mit `lookup(epd) -> {name, eco, in_repertoire}`, im Speicher gehalten und neu geladen, wenn sich Dateien ändern.
+- Endpunkt `POST /api/book/line` mit `{moves: [san …]}` → je Halbzug `{in_book, in_repertoire, name}` und `theory_end` (Index des ersten Halbzugs, nach dem die Stellung in keiner Quelle mehr vorkommt; `null`, wenn alles Buch ist).
+- **Tests:**
+  - 1.e4 e5 2.Sf3 ist Buch und hat einen Namen.
+  - 1.h4 h5 2.a4 a5 3.Th3 ist nach wenigen Zügen draußen.
+  - Jede Repertoire-Stellung ist Buch.
+  - Eine Zugumstellung wird erkannt.
+
+### D4 Spielmodus „Gegen Maia“ mit Elo-Regler
+Braucht D2, D3 und E2.
+
+**Zuerst ein Umbau ohne sichtbare Änderung:** Das Gerüst der Trainingsseite (drei Spalten, Sprechblase, Brett mit Bewertungsleiste, rechte Karte mit Navigation) aus [TrainPage.svelte](../frontend/src/pages/TrainPage.svelte) (900 Zeilen) in `TrainLayout.svelte` mit Snippets herausziehen. TrainPage verhält sich danach genau wie vorher; mit Screenshots vorher und nachher vergleichen.
+
+**Einstellungen** (`#/play`), alles gespeichert in `settings`:
+- **Seite:** Weiß / Schwarz / Zufall (PillTabs).
+- **Repertoire:** welche eigenen Openings als „Repertoire“ zählen. Standard sind alle der gewählten Seite; die Komponente aus C1 wiederverwenden.
+- **Elo-Regler** für den Gegner, Vorbild ist der Regler für den Denkaufwand in Claude:
+  - eine Linie mit Stufenpunkten von 1100 bis 2000 in 100er-Schritten (genauer Bereich laut D1),
+  - darüber groß die gewählte Zahl („1500“), die beim Ändern federnd wechselt,
+  - an den Enden „Einsteiger“ und „Stark“,
+  - per Tastatur mit ← → bedienbar, `role="slider"` mit `aria-valuetext`.
+- **Gegner:** „Spielt frei wie ein Mensch“ (Maia ohne Einschränkung) oder „Bleibt in meinem Repertoire“ (Maia wählt gewichtet nur unter den Repertoire-Antworten, solange das Repertoire reicht, danach frei).
+- **Nach der Theorie weiterspielen:** 0 / 3 / 6 Züge, Standard 3. So kann man eine Abweichung des Gegners noch bestrafen.
+- **Start:** „Partie starten →“. Ist Maia nicht installiert, steht dort der Grund und der Befehl `uv run --python 3.12 --extra maia trainer` (aus `/api/maia/status`; der erste Zug lädt das Modell, ca. 3 s, beim allerersten Mal zusätzlich 280 MB Download: Ladeanzeige oder Vorwärmen beim Öffnen von `#/play`), und der Button ist gesperrt.
+
+**Partie:**
+- **Ziehen:** Man zieht frei (jeder legale Zug). Der Gegner zieht über `/api/maia/move` nach 0,4–1,2 s Bedenkzeit (zufällig). Keine Rücknahme; „Aufgeben“ beendet die Partie ohne Wertung.
+- **Keine Hilfen:** keine Bewertungsleiste, keine Tipps, keine Erklärungen während der Partie.
+- **Nach jedem eigenen Zug** nur ein Symbol auf dem Zielfeld: Repertoire ✓ (grün), Buchzug (neutral, Buch-Symbol), außerhalb nichts.
+- **Zugliste:** markiert dieselben drei Fälle. Der Name der Eröffnung aus dem Buch steht über der Liste und ändert sich mit („Sizilianisch, Alapin-Variante“).
+- **Ende:**
+  - Die Partie endet `extraPlies` Halbzüge nach `theory_end`, bei Matt oder Patt, spätestens nach 60 Halbzügen.
+  - Danach rechnet Stockfish die Endstellung (Tiefe 18, vorhandene `engine.analyse`), Anzeige „Stellung wird bewertet …“.
+  - Dann kommt das Ergebnis (D5).
+
+### D5 ⚠ Wertung und Opening-Elo
+Braucht D4 und A2. Die Rechnung kommt als reine Funktionen in `frontend/src/lib/rating.ts` und wird mit vitest getestet.
+```
+W(cp)  = 1 / (1 + e^(−0,00368208 · cp))         Gewinnchance (Formel von Lichess); cp aus Sicht des Lernenden, Matt für mich = 1, gegen mich = 0
+P      = W(cp_Ende)                              wie gut man am Ende steht
+B      = (Repertoirezüge · 1,0 + andere Buchzüge · 0,8) / eigene Züge bis theory_end
+         (gibt es keinen eigenen Zug vor theory_end, ist B = 0)
+S      = 0,6 · P + 0,4 · B                       Ergebnis zwischen 0 und 1
+E      = 1 / (1 + 10^((Elo_Gegner − Elo_ich) / 400))   erwartetes Ergebnis
+ΔElo   = round(K · (S − E)),  K = 40 in den ersten 10 Partien, danach 20
+```
+- **Start-Elo:** 1200, ändern lässt sie sich in der ersten Partie.
+- **Gesamt und je Opening:** Es gibt ein Gesamt-Rating und eines je Opening. Zugeordnet wird das Repertoire-Opening, in dem die Partie die meisten eigenen Züge lief (mindestens 3), sonst nur das Gesamt-Rating.
+- **Ergebnisbild:**
+  - groß „+12“, die Zahl zählt hoch, dazu die neue Elo,
+  - darunter die Rechnung in drei Zeilen: „Stellung am Ende: +0,8 (62 %)“, „Buchzüge: 7 von 8“, „Gegner 1500: erwartet 45 %“,
+  - dazu „Theorie verlassen mit 9…Sd7 (Gegner)“ bzw. „(du)“,
+  - Buttons: „Zur Analyse“ (vorhandene Analyse ab der Endstellung), „Nochmal“, „Einstellungen“.
+- **Gespeichert** wird jede Partie als `GameRecord`: Datum, Seite, Elo des Gegners, Züge, `theory_end`, wer abgewichen ist, cp am Ende, S, E, Δ, Opening.
+- **Kalibrieren:** Gewichte (0,6 / 0,4 / 0,8) und K sind erste Annahmen. Nach 20 Testpartien prüfen und in ANFORDERUNGEN 7 festhalten. Plausibel ist: Wer gegen gleich starke Gegner sauber im Buch bleibt und ausgeglichen steht, gewinnt leicht (S ≈ 0,7).
+- **Tests:**
+  - Ausgeglichen und alles Buch gegen gleich starken Gegner → positiv.
+  - Sofort raus und schlechter stehen → negativ.
+  - Matt für mich → P = 1.
+  - K-Wechsel nach 10 Partien.
+
+### D6 Rating-Seite mit Verlauf
+Braucht D5.
+- `#/rating` zeigt:
+  - die aktuelle Elo gesamt mit Trend (letzte 10 Partien),
+  - eine Liniengrafik des Verlaufs (letzte 50 Partien),
+  - eine Tabelle je Opening (Elo, Partien, zuletzt gespielt),
+  - die letzten Partien mit Link zur Analyse.
+- Grafik mit dem Skill `dataviz`, Farben aus `app.css`, hell und dunkel lesbar.
+
+---
+
+## E: Design-Überarbeitung
+
+**Wunsch des Nutzers:** Das Design wirkt noch zu sehr nach KI-Vorlage („Slop“). Das Brett bleibt, wie es ist. Arbeiten mit den Skills `ui-ux-pro-max`, `design-taste-frontend` und `taste-copywriting`, die Grundsätze in ANFORDERUNGEN 10 gelten weiter.
+
+### E1 ⚠ Design-Audit und Zielbild, Nutzer entscheidet
+Braucht A1. Am besten mit Opus.
+- **Screenshots** aller Seiten (Start, Opening, Übersicht, Training am Anfang, mittendrin und am Ende, Analyse), jeweils hell und dunkel, bei 1440×900, 1920×1080 und 390×844.
+- **Diese Befunde schon vom 19.12.2026 mitnehmen und ergänzen:**
+  - **Startseite:**
+    - 14 gleiche Kacheln mit Pillen-Tag „Weiß/Schwarz“, Titel, „0 gelöst“ und leerem Balken. Keine Hierarchie, kein Bild der Eröffnung, nichts dazu, was man heute tun soll.
+    - Der Pillen-Tag widerspricht der Regel „Pillen nur mit Funktion“ (10.1).
+  - **Ohne App-Leiste:** Der Hell/Dunkel-Schalter schwebt allein oben rechts, und es gibt keine Navigation zu den Modi.
+  - **Brotkrumen:** unterstrichene grüne Standard-Links.
+  - **Opening-Seite:**
+    - Alle Vorschauen sind gleich (B3).
+    - Die Box „Übersicht“ hat als einziges Element einen grünen Rand.
+    - „10 Züge“ rechts in jeder Zeile sagt wenig.
+  - **Trainingsseite:**
+    - Die linke Spalte ist unter dem Titel leer, etwa ein Viertel der Breite ungenutzt.
+    - Die Beschriftung der Bewertungsleiste (0,6rem) ist kaum lesbar.
+    - Der Button „mehr“ in der Sprechblase wirkt angeklebt.
+    - Die Texte in der Karte sind klein und grau.
+  - **Tokens:** Rundungen 0,375 / 0,5 / 0,625 / 0,75 / 0,875 / 1 rem bunt gemischt, Rahmen um fast alles, Schatten auch auf Nebenbuttons.
+  - **Texte:** „Deine Aufgabe Schwarz spielt nicht ...h6. mehr“ liest sich holprig; die Titel der Variationen mischen Zugnotation und Prosa („5...e6: kein Opfer“).
+- **Ergebnis:**
+  - `docs/DESIGN.md` mit Audit, Zielbild (in drei Sätzen: Wirkung, Vorbilder, was es nicht sein soll), Vorschlag für Tokens (Abstände, Rundungen, Schatten, Schriftgrößen) und den Regeln, was wegfällt.
+  - 2–3 Entwürfe für Startseite und Trainingsseite als HTML-Seiten zum Ansehen.
+- **Der Nutzer wählt aus**, erst danach E2–E6. Die Entscheidung kommt nach ANFORDERUNGEN 10.
+
+### E2 Design-Tokens und Aufräumen nach Audit
+Braucht E1.
+- Die gewählten Tokens als Variablen in [app.css](../frontend/src/app.css). Vorschlag:
+  - Abstände 0,25 / 0,5 / 0,75 / 1 / 1,5 / 2 / 3 rem,
+  - Rundungen klein 0,5, mittel 0,75, groß 1 rem und Pille,
+  - Schatten in drei Stufen,
+  - eine Schriftgrößen-Skala.
+- Alle Komponenten auf die Variablen umstellen, keine festen Werte mehr. Pillen-Tags auf den Kacheln durch ein kleines Figuren-Symbol (♔ / ♚) ersetzen. Nebenbuttons ohne Schatten.
+- **Fertig, wenn** `grep` in `frontend/src` keine festen Rundungen und Schatten außerhalb von `app.css` mehr findet und die Screenshots dem gewählten Entwurf entsprechen.
+
+### E3 App-Leiste mit Navigation zu den Modi
+Braucht E2.
+- **Leiste oben auf jeder Seite:**
+  - links der Schriftzug „Opening-Trainer“ (Link zur Startseite),
+  - dann „Openings“, „Wiederholen“ (mit Zahl der fälligen Linien, C3), „Perfektionieren“, „Gegen Maia“, „Rating“; Einträge erst zeigen, wenn es den Modus gibt,
+  - rechts das „?“-Hilfe-Fenster (B4) und der Hell/Dunkel-Schalter.
+- Auf der Trainingsseite höchstens 3rem hoch; `--bs` so anpassen, dass das Brett nicht kleiner wird.
+- Auf dem Handy: Menü-Button statt Leiste.
+- Die Brotkrumen bleiben, aber ohne Unterstreichung: Links in `--mute`, das aktuelle Element in `--ink`.
+
+### E4 Startseite neu
+Braucht E2, B2 und C3.
+- **Oben „Heute“:**
+  - fällige Linien mit „Wiederholen →“,
+  - „Weiter mit …“ (die zuletzt gespielte Variation),
+  - die Opening-Elo mit Trend (sobald D5 da ist).
+  - Ohne fällige Linien ein ruhiger Satz, kein leerer Kasten.
+- **Kacheln:**
+  - ein kleines Brett mit der Stellung des Openings (`stats.root_fen` oder die gemeinsamen ersten Züge), statisch als SVG oder chessground mit `viewOnly`,
+  - Name, Seiten-Symbol, „4 / 11 perfekt“, „zuletzt vor 3 Tagen“.
+  - Bei noch nie geübten Openings „Noch nicht begonnen“ statt „0 gelöst“ und leerem Balken.
+- Suche und Filter bleiben.
+
+### E5 Opening-Seite neu
+Braucht E2, B2, B3 und C2.
+- **Aktionen unter der Überschrift:** „Gemischt üben“ (Hauptbutton), „Perfektionieren“, „Schwachstellen üben (n)“, „Gegen Maia“.
+- **Jede Variationszeile:**
+  - ein Status-Symbol: nie gespielt / geübt / perfekt / fällig,
+  - Sterne, „zuletzt …“,
+  - die Vorschau ab der Abweichung (B3),
+  - die Wege „Ansehen“ und „Spielen“ (C5) als Symbolbuttons beim Darüberfahren, auf Touch immer sichtbar.
+
+### E6 Trainingsseite Feinschliff
+Braucht E2.
+- **Die linke Spalte sinnvoll nutzen**, z. B.:
+  - „Deine Pläne“ auch schon während der Linie als ruhige Stichpunkte (ohne Pfeile, die kommen am Ende),
+  - die Gruppe und die Nachbar-Variationen zum Springen,
+  - „zuletzt geübt“.
+- **Sprechblase:** Texte mit `taste-copywriting` überarbeiten; „mehr“ als dezenter Pfeil am Ende statt als eigener Button.
+- **Bewertungsleiste:** Beschriftung mindestens 0,75rem. Eine Einstellung „Bewertung anzeigen“; in Perfektionieren und gegen Maia ist sie immer aus.
+- **Die Karte rechts** nach den Tokens aus E2: Text größer, „Fortschritt“ nicht mehr klein und grau.

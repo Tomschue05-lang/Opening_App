@@ -6,6 +6,7 @@ Vor jeder Arbeit an der App die Anforderungen lesen und bei Änderungen mitpfleg
 @docs/ANFORDERUNGEN.md
 
 Starten, Aufbau und Befehle: [README.md](README.md). Format der Inhalte: [content/README.md](content/README.md).
+Geplante Arbeitspakete mit Reihenfolge und Abnahmekriterien: [docs/TASKS.md](docs/TASKS.md). Wer eine Task umsetzt, setzt danach ihren Status dort und in den ANFORDERUNGEN.
 
 Arbeitsweise mit dem Nutzer:
 - Antworten auf Deutsch.
@@ -16,7 +17,7 @@ Arbeitsweise mit dem Nutzer:
 - Erklärungen im Training stehen kurz in der Sprechblase über dem Brett (Vorbild Chessigma), nicht ausführlich in der Seitenleiste.
 - Inhalte und Texte in der App knapp halten: lernen ohne viel lesen, das Warum über Pfeile (Leitlinie in ANFORDERUNGEN 10.10).
 - Nach jeder Änderung an Inhalten `uv run trainer validate` ausführen: Es darf keine Fehler geben (Plan-Pfeile werden gegen die Endstellung geprüft).
-- Bei Design-Arbeit die installierten Skills nutzen: `frontend-design`, `design-taste-frontend`, `taste-copywriting`. Schriften und Farben kommen aus den Variablen in `frontend/src/app.css`. Das verbindliche Design steht in ANFORDERUNGEN, Abschnitt 10.
+- Bei Design-Arbeit die Skills nutzen: **`ui-ux-pro-max`** (UI UX Pro Max) und **`design-taste-frontend`** / **`taste-copywriting`** (taste-skill), dazu `frontend-design`. Fehlt einer, auf die Installation in docs/TASKS.md (Task A1) hinweisen. Schriften und Farben kommen aus den Variablen in `frontend/src/app.css`. Das verbindliche Design steht in ANFORDERUNGEN, Abschnitt 10.
 - Größen im CSS in `rem` angeben, nicht in `px` (Ausnahme: Haarlinien wie 1px-Rahmen und Media-Query-Breakpoints).
   Die Grundschrift in `frontend/src/app.css` skaliert mit der Bildschirmbreite.
 

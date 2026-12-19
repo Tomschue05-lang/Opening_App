@@ -97,7 +97,7 @@ function tone(a: AudioContext, t: number, freq: number, dur: number, gain: numbe
 }
 
 export function play(kind: SoundKind) {
-  if (!progress.sound) return;
+  if (!progress.settings.sound) return;
   const a = audio();
   if (!a) return;
   void loadFiles(a);

@@ -58,6 +58,9 @@ export class Trainer {
   lastMove = $state<[Key, Key] | undefined>();
   errors = $state(0);
   hints = $state(0);
+  wrongPlies: number[] = []; // Halbzüge (0 = erster Zug der Partie), bei denen ein falscher Zug versucht wurde
+  rightPlies: number[] = []; // Halbzüge, die ohne Tipp richtig gespielt wurden
+  private showing = false;
   hintLevel = $state(0);
   ends = $state<TreeNode['ends']>([]);
   stars = $state(0);
@@ -133,6 +136,7 @@ export class Trainer {
     const match = this.expected.find((c) => c.uci === uci);
     if (match) {
       this.game.undo();
+      if (this.hintLevel === 0 && !this.showing) this.rightPlies.push(this.game.history().length);
       this.hintLevel = 0;
       this.advance(match, false);
       this.feedback = { kind: 'good', title: de(m.san), text: match.comment };
@@ -143,6 +147,7 @@ export class Trainer {
 
     this.game.undo();
     this.errors++;
+    this.wrongPlies.push(this.game.history().length);
     const alt = this.expected.flatMap((c) => c.alternatives ?? []).find((a) => a.uci === uci);
     let text: string;
     if (alt?.comment) text = alt.comment;
@@ -231,7 +236,9 @@ export class Trainer {
     const m = tryMove(g, target.san!);
     if (!m) return;
     this.hints += 2;
+    this.showing = true;
     this.userMove(m.from, m.to);
+    this.showing = false;
   }
 
   /** Nach Änderung von „beide Seiten selbst ziehen“. */

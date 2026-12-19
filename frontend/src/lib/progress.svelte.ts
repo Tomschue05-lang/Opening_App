@@ -1,20 +1,12 @@
-// Fortschritt im Browser (localStorage). Später ggf. über das Backend pro Nutzer.
-
-const KEY = 'opening-trainer-v1';
-
-interface Store {
-  stars: Record<string, number>; // "opening/variation" -> 1..3
-  bothSides: boolean;
-  showEngine: boolean;
-  sound: boolean;
-}
+// Fortschritt im Browser (localStorage, Schlüssel opening-trainer-v2). Später ggf. über das Backend pro Nutzer.
+// Die Rechenlogik steht in progress-core.ts; hier liegt nur der $state.
+import { KEY_V2, defaultStore, loadStore, isStale, latestPlayed, recordRun, relDay, starsIn, type Run, type Store } from './progress-core';
 
 function load(): Store {
-  const base: Store = { stars: {}, bothSides: false, showEngine: true, sound: true };
   try {
-    return { ...base, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') };
+    return loadStore(localStorage);
   } catch {
-    return base;
+    return defaultStore();
   }
 }
 
@@ -22,16 +14,21 @@ export const progress = $state<Store>(load());
 
 export function save() {
   try {
-    localStorage.setItem(KEY, JSON.stringify(progress));
+    localStorage.setItem(KEY_V2, JSON.stringify(progress));
   } catch {
     /* privater Modus o. ä. */
   }
 }
 
-export function recordStars(opening: string, variation: string, stars: number) {
-  const k = `${opening}/${variation}`;
-  progress.stars[k] = Math.max(progress.stars[k] ?? 0, stars);
+export function record(opening: string, variation: string, run: Run) {
+  recordRun(progress, `${opening}/${variation}`, run);
   save();
 }
 
-export const starsOf = (opening: string, variation: string) => progress.stars[`${opening}/${variation}`] ?? 0;
+export const starsOf = (opening: string, variation: string) => starsIn(progress, opening, variation);
+
+/** „Zuletzt geübt“ für eine Variation (`opening/variation`) oder ein ganzes Opening (`opening/`, jüngster Wert); ohne Präfix über alles. */
+export function lastSeen(prefix: string) {
+  const iso = prefix.endsWith('/') || !prefix ? latestPlayed(progress, prefix) : progress.variations[prefix]?.lastPlayed;
+  return { text: relDay(iso), stale: isStale(iso), never: !iso };
+}

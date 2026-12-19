@@ -1,7 +1,10 @@
 <script lang="ts">
   import { api, type Opening, type Variation } from '../lib/api';
-  import { starsOf } from '../lib/progress.svelte';
-  import { de } from '../lib/chess';
+  import { lastSeen, progress, starsOf } from '../lib/progress.svelte';
+  import { weakQueue } from '../lib/progress-core';
+  import { navigate } from '../lib/router.svelte';
+  import { startSession } from '../lib/weak-session';
+  import { ownDeviation, previewText } from '../lib/preview';
   import { matches } from '../lib/motion';
   import SearchBar from '../components/SearchBar.svelte';
 
@@ -41,20 +44,28 @@
     sections
       .map((s) => ({
         ...s,
-        variations: s.variations.filter((v) => matches(query, v.title, v.intro ?? '', s.name, preview(v, 40), v.moves.map((m) => m.san).join(' '))),
+        variations: s.variations.filter((v) => matches(query, v.title, v.intro ?? '', s.name, previewText(sans(v), 0, 999), v.moves.map((m) => m.san).join(' '))),
         children: s.children.filter((c) => matches(query, c.name, c.description, s.name)),
       }))
       .filter((s) => s.variations.length || s.children.length),
   );
   const hits = $derived(filtered.reduce((n, s) => n + s.variations.length, 0));
+  // Schwachstellen (C4): alle unsicheren Stellen dieses Openings, häufigste zuerst
+  const weak = $derived(opening ? weakQueue(progress, opening.id, Object.fromEntries(opening.variations.map((v) => [v.id, v.moves.length]))) : []);
+  function practiceWeak() {
+    const first = opening && startSession(opening.id, weak);
+    if (first) navigate(`/o/${opening!.id}/v/${first.variation}/ab/${first.ply}`);
+  }
   const sideName = (x: string) => (x === 'w' ? 'Weiß' : 'Schwarz');
 
-  /** Die ersten Züge als Vorschau, z. B. "1.e4 d6 2.d4 Sf6 …" */
-  function preview(v: Variation, n = 8) {
-    return v.moves
-      .slice(0, n)
-      .map((m, i) => (i % 2 === 0 ? `${i / 2 + 1}.` : '') + de(m.san))
-      .join(' ') + (v.moves.length > n ? ' …' : '');
+  const sans = (v: Variation) => v.moves.map((m) => m.san);
+  const allLines = $derived(opening ? opening.variations.map(sans) : []);
+
+  /** Vorschau ab der Abweichung vom gemeinsamen Anfang der Gruppe bzw. des Openings */
+  function preview(v: Variation, group: Variation[]) {
+    const line = sans(v);
+    const g = group.map(sans);
+    return previewText(line, ownDeviation(line, g, allLines));
   }
 </script>
 
@@ -89,6 +100,7 @@
 
   <div class="tools handoff">
     <SearchBar bind:value={query} placeholder="Variationen suchen …" label="Variationen suchen" />
+    {#if weak.length}<button onclick={practiceWeak}>Schwachstellen üben ({weak.length})</button>{/if}
     {#if query}<span class="msg">{hits} von {opening.variations.length} Variationen</span>{/if}
   </div>
 
@@ -111,7 +123,8 @@
         {/each}
         {#each s.variations as v}
           {@const st = starsOf(opening.id, v.id)}
-          <li>
+          {@const ls = lastSeen(`${opening.id}/${v.id}`)}
+          <li class="var">
             <a href="#/o/{opening.id}/v/{v.id}">
               <span class="title">
                 {v.title}
@@ -119,9 +132,10 @@
                 {#if v.draft}<span class="tag">Entwurf</span>{/if}
               </span>
               <span class="stars" aria-label="{st} von 3 Sternen">{st ? '★'.repeat(st) + '☆'.repeat(3 - st) : ''}</span>
-              <span class="line">{preview(v)}</span>
-              <span class="len">{Math.ceil(v.moves.length / 2)} Züge</span>
+              <span class="line" title={previewText(sans(v), 0, 999)}>{preview(v, s.variations)}</span>
+              <span class="len right">{Math.ceil(v.moves.length / 2)} Züge · <span class="seen" class:stale={ls.stale}>{ls.stale ? `${ls.text} · auffrischen` : ls.text}</span></span>
             </a>
+            <a class="watch" href="#/o/{opening.id}/v/{v.id}/ansehen" aria-label="{v.title} ansehen">Ansehen</a>
           </li>
         {/each}
       </ul>
@@ -200,6 +214,32 @@
     box-shadow: var(--shadow-sm);
     translate: 0.125rem 0;
   }
+  /* „Ansehen“ liegt rechts neben der Zeile, die Zeile selbst startet weiter das Training */
+  .list li.var {
+    position: relative;
+  }
+  .list li.var > a:first-child {
+    padding-right: 6rem;
+  }
+  .list a.watch {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    translate: 0 -50%;
+    display: inline-block;
+    padding: 0.25rem 0.625rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--acc);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  .list a.watch:hover,
+  .list a.watch:focus-visible {
+    translate: 0 -50%;
+    border-color: var(--acc);
+  }
   .title {
     font-weight: 600;
     display: flex;
@@ -218,6 +258,14 @@
   .len {
     color: var(--mute);
     font-size: 0.875rem;
+  }
+  .right {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .seen.stale {
+    color: var(--warn);
+    font-weight: 600;
   }
   .line {
     overflow-wrap: anywhere;

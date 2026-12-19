@@ -40,9 +40,9 @@
     <p class="msg">Stockfish hätte {de(ana.classification.best)} gespielt ({(ana.classification.loss / 100).toFixed(1).replace('.', ',')} Bauern Verlust).</p>
   {/if}
 
-  <label class="sw"><input type="checkbox" bind:checked={progress.showEngine} onchange={save} /> Top-4-Züge von Stockfish anzeigen</label>
+  <label class="sw"><input type="checkbox" bind:checked={progress.settings.showEngine} onchange={save} /> Top-4-Züge von Stockfish anzeigen</label>
 
-  {#if progress.showEngine && r?.lines.length}
+  {#if progress.settings.showEngine && r?.lines.length}
     <h3>Beste Züge für {turnName}</h3>
     <ol class="lines">
       {#each r.lines.slice(0, 4) as l}

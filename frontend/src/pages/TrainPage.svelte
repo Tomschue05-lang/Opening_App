@@ -7,21 +7,25 @@
   import EvalBar from '../components/EvalBar.svelte';
   import AnalysisPanel from '../components/AnalysisPanel.svelte';
   import ConceptPanel from '../components/ConceptPanel.svelte';
+  import HelpDialog from '../components/HelpDialog.svelte';
   import { api, variationTree, type MixedData, type Opening, type Side, type Summary, type Variation } from '../lib/api';
   import { de, dests } from '../lib/chess';
   import { engine, type Score } from '../lib/engine';
   import { Trainer } from '../lib/trainer.svelte';
   import { AnalysisBoard } from '../lib/analysis.svelte';
-  import { progress, recordStars, save } from '../lib/progress.svelte';
+  import { lastSeen, progress, record, save } from '../lib/progress.svelte';
   import { navigate } from '../lib/router.svelte';
-  import { concise, type Shape } from '../lib/shapes';
+  import { plyLabel, weakPlies, weakStart } from '../lib/progress-core';
+  import { endSession, inSession, nextInSession, sessionInfo } from '../lib/weak-session';
+  import { concise, KIND_COLOR, type Shape } from '../lib/shapes';
   import { play, preload, soundFor } from '../lib/sound';
 
-  let { openingId, variationId, mixed = false }: { openingId?: string; variationId?: string; mixed?: boolean } = $props();
+  let { openingId, openingIds, variationId, mixed = false, watch = false, ab }: { openingId?: string; openingIds?: string[]; variationId?: string; mixed?: boolean; watch?: boolean; ab?: number } = $props();
 
   let error = $state('');
   let opening = $state<Opening | null>(null);
   let mixedData = $state<MixedData | null>(null);
+  let openingNames = $state<Record<string, string>>({});
   let variation = $state<Variation | null>(null);
   let trainer = $state<Trainer | null>(null);
   let ana = $state<AnalysisBoard | null>(null);
@@ -44,13 +48,14 @@
 
   // Daten laden, sobald sich die Route ändert
   $effect(() => {
-    const [oid, vid, mx] = [openingId, variationId, mixed];
+    const [oid, vid, mx, oids] = [openingId, variationId, mixed, openingIds];
     error = '';
     (async () => {
       try {
         if (mx) {
-          mixedData = await api.mixed(oid);
+          mixedData = await api.mixed(oid, oids);
           opening = oid ? await api.opening(oid) : null;
+          if (oids) openingNames = Object.fromEntries(Object.values(mixedData.variations).map((v) => [v.opening, v.opening_name]));
           newMixedRound();
         } else if (oid && vid) {
           opening = await api.opening(oid);
@@ -76,7 +81,8 @@
 
   function startVariation(v: Variation) {
     variation = v;
-    startTrainer(new Trainer(variationTree(v), { side: v.side, mixed: false, start: v.start, bothSides: () => progress.bothSides }));
+    startTrainer(new Trainer(variationTree(v), { side: v.side, mixed: false, start: ab !== undefined ? Math.min(weakStart(ab), v.moves.length - 1) : v.start, bothSides: () => progress.settings.bothSides }));
+    if (watch) trainer?.destroy(); // Ansehen: der Trainer liefert nur Seite und Brett, er spielt nicht mit
   }
 
   function newMixedRound() {
@@ -88,17 +94,18 @@
     }
     const side: Side = Math.random() * (w + b) < w ? 'w' : 'b';
     variation = null;
-    startTrainer(new Trainer(mixedData.trees[side], { side, mixed: true, bothSides: () => progress.bothSides }));
+    startTrainer(new Trainer(mixedData.trees[side], { side, mixed: true, bothSides: () => progress.settings.bothSides }));
   }
 
   // Bewertungsleiste im Training
   $effect(() => {
     if (!trainer || mode !== 'train') return;
-    const fen = trainer.fen;
+    const fen = watch ? (viewPos?.fen ?? trainer.fen) : trainer.fen;
     const c = engine.cached(fen);
     if (c?.lines[0]) score = c.lines[0].score;
     engine.analyse(fen, { multipv: 1, depth: 16, movetime: 1200 }, (r) => {
-      if (trainer?.fen === fen && mode === 'train' && r.lines[0]) score = r.lines[0].score;
+      const now = watch ? viewPos?.fen : trainer?.fen;
+      if (now === fen && mode === 'train' && r.lines[0]) score = r.lines[0].score;
     });
   });
 
@@ -109,14 +116,14 @@
 
   // Am Ende klappt die Übersicht links auf
   $effect(() => {
-    if (trainer?.phase === 'done') untrack(() => (conceptOpen = true));
+    if (trainer?.phase === 'done' && !watch) untrack(() => (conceptOpen = true));
   });
 
   // Sterne speichern, sobald eine Zugfolge geschafft ist
   $effect(() => {
-    if (trainer?.phase !== 'done') return;
+    if (trainer?.phase !== 'done' || watch) return;
     const t = trainer;
-    untrack(() => t.ends.forEach((e) => recordStars(e.opening, e.variation, t.stars)));
+    untrack(() => t.ends.forEach((e) => record(e.opening, e.variation, { stars: t.stars, errors: t.errors, hints: t.hints, mode: mixed ? 'mixed' : ab !== undefined ? 'weak' : 'train', wrongPlies: [...t.wrongPlies], rightPlies: [...t.rightPlies] })));
   });
 
   // Was am Ende gezeigt wird
@@ -133,7 +140,25 @@
     mode = 'analysis';
   }
 
+  // Schwachstellen-Sitzung: bei dieser Stelle aktiv?
+  const inWeakSession = $derived(ab !== undefined && !!openingId && !!variationId && inSession(openingId, variationId, ab));
+  const sessionPos = $derived(inWeakSession ? sessionInfo() : null);
+
+  // Noch unsichere Stellen dieser Variation (nach dem Speichern des Durchgangs)
+  const unsure = $derived.by(() => {
+    if (!variation || !openingId || trainer?.phase !== 'done' || watch) return [];
+    return weakPlies(progress.variations[`${openingId}/${variation.id}`])
+      .filter((p) => variation!.moves[p])
+      .slice(0, 6)
+      .map((p) => ({ ply: p, label: plyLabel(p, de(variation!.moves[p].san)) }));
+  });
+
   function next() {
+    if (inWeakSession && openingId) {
+      const it = nextInSession();
+      return navigate(it ? `/o/${openingId}/v/${it.variation}/ab/${it.ply}` : `/o/${openingId}`);
+    }
+    if (ab !== undefined && openingId) endSession();
     if (mixed) return newMixedRound();
     if (!opening || !variation) return;
     const i = opening.variations.findIndex((v) => v.id === variation!.id);
@@ -157,7 +182,7 @@
         dests: dests(g),
         lastMove: ana.lastMove,
         check: g.isCheck(),
-        shapes: ideaShapes ?? (progress.showEngine ? ana.engineShapes() : []),
+        shapes: ideaShapes ?? (progress.settings.showEngine ? ana.engineShapes() : []),
         badge: undefined,
         version: 0,
         premove: false,
@@ -172,7 +197,7 @@
         dests: new Map(),
         lastMove: viewPos.lastMove,
         check: viewPos.check,
-        shapes: [],
+        shapes: ideaShapes ?? (watch ? watchShapes : []),
         badge: undefined,
         version: trainer.version,
         premove: false,
@@ -183,14 +208,14 @@
     return {
       fen: trainer.fen,
       turnColor: (g.turn() === 'w' ? 'white' : 'black') as 'white' | 'black',
-      movable: trainer.phase !== 'play' ? undefined : progress.bothSides ? ('both' as const) : sideColor,
+      movable: trainer.phase !== 'play' ? undefined : progress.settings.bothSides ? ('both' as const) : sideColor,
       dests: dests(g),
       lastMove: trainer.lastMove,
       check: g.isCheck(),
       shapes: ideaShapes ?? trainer.shapes,
       badge: trainer.badge,
       version: trainer.version,
-      premove: !progress.bothSides,
+      premove: !progress.settings.bothSides,
     };
   });
 
@@ -202,17 +227,31 @@
   // Züge durchgehen (Pfeiltasten und Buttons), im Training und in der Analyse.
   // Im Training ist das ein Rückblick: Das Brett zeigt eine frühere Stellung, gezogen wird erst wieder in der aktuellen.
   let view = $state<number | null>(null);
-  const plies = $derived(trainer?.played.length ?? 0);
+  // Ansehen: die Linie der Variation statt der Züge des Trainers
+  const list = $derived.by(() => {
+    if (watch && variation) return variation.moves.map((m, i) => ({ san: m.san, color: m.color, pre: i < variation!.start }));
+    return trainer?.played ?? [];
+  });
+  const plies = $derived(list.length);
   $effect(() => {
     void plies;
     void trainer;
-    untrack(() => (view = null)); // neuer Zug oder neue Runde: zurück zur aktuellen Stellung
+    untrack(() => (view = watch ? 0 : null)); // neuer Zug oder neue Runde: zurück zur aktuellen Stellung
   });
+  const watchMove = $derived(watch && variation && view ? variation.moves[view - 1] : undefined);
+  const watchShapes = $derived<Shape[]>(
+    watchMove
+      ? [
+          ...watchMove.marks.map((s) => ({ orig: s, color: KIND_COLOR.mark })),
+          ...watchMove.arrows.map(([a, b, k]) => ({ orig: a, dest: b, color: KIND_COLOR[k] })),
+        ]
+      : [],
+  );
   const viewPos = $derived.by(() => {
     if (!trainer || view === null || mode !== 'train') return null;
     const g = new Chess();
     let last = null;
-    for (let i = 0; i < view; i++) last = g.move(trainer.played[i].san);
+    for (let i = 0; i < view; i++) last = g.move(list[i].san);
     return { fen: g.fen(), turn: g.turn(), check: g.isCheck(), lastMove: last ? ([last.from, last.to] as [Key, Key]) : undefined };
   });
   const navLen = $derived(mode === 'analysis' && ana ? ana.hist.length : plies);
@@ -220,12 +259,28 @@
   function go(k: number) {
     if (mode === 'analysis' && ana) return ana.goto(k);
     const n = Math.max(0, Math.min(plies, k));
-    view = n === plies ? null : n;
+    view = n === plies && !watch ? null : n;
   }
+
+  let helpOpen = $state(false);
+  let helpTrigger: HTMLElement | null = null;
+  $effect(() => {
+    if (!helpOpen && helpTrigger) {
+      helpTrigger.focus();
+      helpTrigger = null;
+    }
+  });
 
   function onkey(e: KeyboardEvent) {
     const t = e.target as HTMLElement;
-    if (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (helpOpen) return;
+    if (e.key === '?') {
+      e.preventDefault();
+      helpTrigger = document.activeElement as HTMLElement | null;
+      helpOpen = true;
+      return;
+    }
     const k = { ArrowLeft: navCur - 1, ArrowRight: navCur + 1, Home: 0, End: navLen, ArrowUp: 0, ArrowDown: navLen }[e.key];
     if (k === undefined) return;
     e.preventDefault();
@@ -235,8 +290,8 @@
   // Sounds: Zug (Holz-Klick), Schlagen, Rochade, Schach, falscher Zug, geschafft
   const shown = $derived.by(() => {
     if (mode === 'analysis' && ana) return ana.hist[ana.cur - 1] ? { san: ana.hist[ana.cur - 1], own: true } : undefined;
-    const p = trainer?.played[(view ?? plies) - 1];
-    return p && { san: p.san, own: p.color === trainer!.side || progress.bothSides };
+    const p = list[(view ?? plies) - 1];
+    return p && { san: p.san, own: p.color === trainer!.side || progress.settings.bothSides };
   });
   preload();
   let prevFen = '';
@@ -253,13 +308,23 @@
     prevErrors = n;
   });
   $effect(() => {
-    if (trainer?.phase === 'done' && mode === 'train') untrack(() => play('done'));
+    if (trainer?.phase === 'done' && mode === 'train' && !watch) untrack(() => play('done'));
   });
 
   // Sprechblase über dem Brett: kurz und prägnant, Rest auf Wunsch
   let more = $state(false);
   const coach = $derived.by(() => {
     if (!trainer || mode !== 'train') return null;
+    if (watch && variation && view !== null) {
+      const p = list[view - 1];
+      if (!p) return { kind: 'info' as const, title: 'Ansehen', ...concise(variation.intro), lead: concise(variation.intro).lead || 'Mit → geht es Zug für Zug durch die Linie.' };
+      const own = p.color === trainer.side;
+      return {
+        kind: (own ? 'good' : 'info') as 'good' | 'info',
+        title: `${Math.floor((view - 1) / 2) + 1}${p.color === 'w' ? '.' : '...'} ${de(p.san)}`,
+        ...concise(watchMove?.comment),
+      };
+    }
     if (view !== null) {
       const p = trainer.played[view - 1];
       return {
@@ -303,6 +368,7 @@
     flip: 'M5 3v10M2.75 10.75 5 13l2.25-2.25M11 13V3M8.75 5.25 11 3l2.25 2.25',
     soundOn: 'M2.5 6.25h2.25L8 3.5v9L4.75 9.75H2.5zM10.75 5.75a3.25 3.25 0 0 1 0 4.5M12.5 4a5.75 5.75 0 0 1 0 8',
     soundOff: 'M2.5 6.25h2.25L8 3.5v9L4.75 9.75H2.5zM10.5 6.25l3.5 3.5M14 6.25l-3.5 3.5',
+    help: 'M6.1 6.2a2 2 0 1 1 2.9 1.8c-.7.4-1 .8-1 1.6M8 12v.1',
   };
 
   // Linke Spalte: Titel als Aufklapp-Menü mit Kernidee, Plänen und Fortsetzung
@@ -323,7 +389,7 @@
   // Rechte Spalte: Züge als Tabelle (Nummer, Weiß, Schwarz)
   const rows = $derived.by(() => {
     const out: { no: number; w?: { san: string; pre: boolean; i: number }; b?: { san: string; pre: boolean; i: number } }[] = [];
-    (trainer?.played ?? []).forEach((p, i) => {
+    list.forEach((p, i) => {
       const no = Math.floor(i / 2) + 1;
       if (p.color === 'w' || !out.length) out.push({ no });
       out[out.length - 1][p.color] = { san: de(p.san), pre: p.pre, i };
@@ -331,7 +397,15 @@
     return out;
   });
 
-  const crumb = $derived(mixed ? (opening ? `${opening.name} · gemischt` : 'Alle Openings · gemischt') : (opening?.name ?? ''));
+  // Zuletzt geübt: eine Variation direkt, im gemischten Modus das Opening bzw. alles
+  const seen = $derived(lastSeen(mixed ? (openingId ? `${openingId}/` : '') : `${openingId}/${variationId}`));
+  const crumb = $derived(mixed ? (opening ? `${opening.name} · gemischt` : openingIds ? 'Gemischt' : 'Alle Openings · gemischt') : (opening?.name ?? ''));
+  // „Gemischt: Pirc, Danish Gambit und 3 weitere“ (nur bei einer Auswahl aus mehreren Openings)
+  const pickSummary = $derived.by(() => {
+    if (!openingIds || !mixedData) return '';
+    const names = openingIds.map((id) => openingNames[id] ?? id);
+    return names.length <= 2 ? names.join(', ') : `${names.slice(0, 2).join(', ')} und ${names.length - 2} weitere`;
+  });
 </script>
 
 <svelte:window onkeydown={onkey} />
@@ -351,8 +425,18 @@
     <aside class="side left">
       <p class="who">
         <span class="piece" aria-hidden="true">{trainer.side === 'w' ? '♔' : '♚'}</span>
-        {crumb}, du spielst {trainer.side === 'w' ? 'Weiß' : 'Schwarz'}
+        <span>
+          {crumb}, du spielst {trainer.side === 'w' ? 'Weiß' : 'Schwarz'}
+          <span class="seen" class:stale={seen.stale}>{seen.never ? `· ${seen.text}` : `· zuletzt ${seen.text}`}{seen.stale ? ' · auffrischen' : ''}</span>
+        </span>
       </p>
+      {#if sessionPos}<p class="sess">Schwachstellen üben: Stelle {sessionPos.idx + 1} von {sessionPos.total}</p>{/if}
+      {#if openingIds}
+        <p class="pick">
+          Gemischt: {pickSummary}
+          <a href="#/mixed/s/{openingIds.map(encodeURIComponent).join(',')}">Auswahl ändern</a>
+        </p>
+      {/if}
       {#if canExplain}
         <ConceptPanel
           title={heading}
@@ -360,7 +444,7 @@
           summary={conceptSummary}
           side={trainer.side}
           bind:open={conceptOpen}
-          arrows={mode === 'analysis' || trainer.phase === 'done'}
+          arrows={mode === 'analysis' || trainer.phase === 'done' || (watch && view === plies)}
           onshow={(sh) => (ideaShapes = sh)}
         />
       {:else}
@@ -380,6 +464,11 @@
               {#if coach.kind === 'done'}
                 <span class="stars" aria-label="{trainer.stars} von 3 Sternen">{'★'.repeat(trainer.stars)}{'☆'.repeat(3 - trainer.stars)}</span>
                 <span class="mute">{trainer.errors} Fehler · {trainer.hints} Tipps</span>
+              {/if}
+              {#if coach.kind === 'done' && unsure.length}
+                <span class="unsure">Noch unsicher:
+                  {#each unsure as u, i}<a href="#/o/{openingId}/v/{variation?.id}/ab/{u.ply}">{u.label}</a>{i < unsure.length - 1 ? ', ' : ''}{/each}
+                </span>
               {/if}
               {#if coach.lead}<span class="lead">{coach.lead}</span>{/if}
               {#if coach.rest && !more}<button class="more" onclick={() => (more = true)}>mehr</button>{/if}
@@ -406,10 +495,17 @@
         <Board {...board} orientation={flipped ? 'black' : 'white'} {onmove} />
       </div>
 
-      {#if mode === 'train' && trainer.phase === 'play'}
+      {#if watch}
+        <div class="ctrl under">
+          <a class="btn pri" href="#/o/{openingId}/v/{variationId}">Jetzt selbst spielen <span aria-hidden="true">→</span></a>
+        </div>
+      {:else if mode === 'train' && trainer.phase === 'play'}
         <div class="ctrl under">
           <button onclick={() => trainer!.hint()} disabled={!trainer.userTurn || view !== null}>Tipp</button>
           <button onclick={() => trainer!.showMove()} disabled={!trainer.userTurn || view !== null}>Zug zeigen</button>
+          {#if variation && trainer.myMovesDone === 0 && view === null}
+            <a class="look" href="#/o/{openingId}/v/{variationId}/ansehen">Erst ansehen</a>
+          {/if}
         </div>
       {/if}
     </div>
@@ -421,10 +517,15 @@
           {@const total = trainer.myMovesTotal}
           <header class="phead">
             <div class="pline">
-              <span class="plabel">{trainer.phase === 'done' ? 'Geschafft' : progress.bothSides ? 'Du ziehst beide Seiten' : 'Fortschritt'}</span>
-              <span class="pcount">{trainer.myMovesDone} / {total}</span>
+              {#if watch}
+                <span class="plabel">Ansehen</span>
+                <span class="pcount">{navCur} / {plies}</span>
+              {:else}
+                <span class="plabel">{trainer.phase === 'done' ? 'Geschafft' : progress.settings.bothSides ? 'Du ziehst beide Seiten' : 'Fortschritt'}</span>
+                <span class="pcount">{trainer.myMovesDone} / {total}</span>
+              {/if}
             </div>
-            <div class="bar"><i style:width="{(trainer.myMovesDone / Math.max(1, total)) * 100}%"></i></div>
+            <div class="bar"><i style:width="{watch ? (navCur / Math.max(1, plies)) * 100 : (trainer.myMovesDone / Math.max(1, total)) * 100}%"></i></div>
           </header>
           <div class="scroll">
             <ol class="mtable" aria-label="Gespielte Züge">
@@ -440,7 +541,10 @@
                   {/each}
                 </li>
               {:else}
-                <li class="none">Noch keine Züge</li>
+                <li class="none">
+                  <span class="no">1.</span>
+                  <span class="wait">{board.turnColor === 'white' ? 'Weiß beginnt' : 'Schwarz am Zug'}</span>
+                </li>
               {/each}
             </ol>
           </div>
@@ -451,11 +555,12 @@
         <div class="navbar" role="toolbar" aria-label="Züge durchgehen">
           <button class="ib" aria-label="Zum Anfang" title="Zum Anfang (↑)" disabled={navCur === 0} onclick={() => go(0)}><svg viewBox="0 0 16 16"><path d={NAV.first} /></svg></button>
           <button class="ib" aria-label="Zug zurück" title="Zug zurück (←)" disabled={navCur === 0} onclick={() => go(navCur - 1)}><svg viewBox="0 0 16 16"><path d={NAV.prev} /></svg></button>
-          <button class="ib" class:hot={view !== null} aria-label="Zug vor" title="Zug vor (→)" disabled={navCur === navLen} onclick={() => go(navCur + 1)}><svg viewBox="0 0 16 16"><path d={NAV.next} /></svg></button>
+          <button class="ib" class:hot={view !== null && !watch} aria-label="Zug vor" title="Zug vor (→)" disabled={navCur === navLen} onclick={() => go(navCur + 1)}><svg viewBox="0 0 16 16"><path d={NAV.next} /></svg></button>
           <button class="ib" aria-label="Zum Ende" title="Zur aktuellen Stellung (↓)" disabled={navCur === navLen} onclick={() => go(navLen)}><svg viewBox="0 0 16 16"><path d={NAV.last} /></svg></button>
           <span class="sep" aria-hidden="true"></span>
           <button class="ib" aria-label="Brett drehen" title="Brett drehen" onclick={() => (flipped = !flipped)}><svg viewBox="0 0 16 16"><path d={NAV.flip} /></svg></button>
-          <button class="ib" aria-label={progress.sound ? 'Ton aus' : 'Ton an'} title={progress.sound ? 'Ton aus' : 'Ton an'} aria-pressed={progress.sound} onclick={() => { progress.sound = !progress.sound; save(); if (progress.sound) play('move'); }}><svg viewBox="0 0 16 16"><path d={progress.sound ? NAV.soundOn : NAV.soundOff} /></svg></button>
+          <button class="ib" aria-label={progress.settings.sound ? 'Ton aus' : 'Ton an'} title={progress.settings.sound ? 'Ton aus' : 'Ton an'} aria-pressed={progress.settings.sound} onclick={() => { progress.settings.sound = !progress.settings.sound; save(); if (progress.settings.sound) play('move'); }}><svg viewBox="0 0 16 16"><path d={progress.settings.sound ? NAV.soundOn : NAV.soundOff} /></svg></button>
+          <button class="ib" aria-label="Hilfe und Kürzel" title="Hilfe und Kürzel (?)" aria-haspopup="dialog" onclick={(e) => { helpTrigger = e.currentTarget; helpOpen = true; }}><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25" /><path d={NAV.help} /></svg></button>
         </div>
 
         <footer class="actions">
@@ -465,24 +570,26 @@
               <button onclick={() => ana!.goto(ana!.reference.length)}>Endstellung</button>
               <button onclick={restart}>Nochmal</button>
             </div>
+          {:else if watch}
+            <button class="ghost" onclick={() => go(0)}>Von vorn</button>
           {:else if trainer.phase === 'done'}
             <button class="pri" onclick={toAnalysis}>Zur Analyse</button>
             <div class="two">
               <button onclick={restart}>Nochmal</button>
-              <button onclick={next}>{mixed ? 'Nächste Runde' : 'Nächste'}</button>
+              <button onclick={next}>{mixed ? 'Nächste Runde' : inWeakSession ? 'Nächste Stelle' : 'Nächste'}</button>
             </div>
           {:else}
             <button class="ghost" onclick={restart}>Neu starten</button>
             <label class="sw">
-              <input type="checkbox" bind:checked={progress.bothSides} onchange={() => { save(); trainer!.resume(); }} />
+              <input type="checkbox" bind:checked={progress.settings.bothSides} onchange={() => { save(); trainer!.resume(); }} />
               Gegnerzüge selbst ziehen
             </label>
           {/if}
-          <p class="rc-hint">Rechtsklick zeichnet Pfeile · Shift grün · Strg rot · Alt blau</p>
         </footer>
       </div>
     </section>
   </div>
+  <HelpDialog bind:open={helpOpen} />
 {:else}
   <p class="msg">Lädt …</p>
 {/if}
@@ -500,10 +607,11 @@
      und so breit, dass links und rechts noch die Spalten Platz haben. */
   .wrap {
     --side: clamp(13rem, 20vw, 21rem);
+    --side-r: clamp(17rem, 24vw, 26rem);
     --gap: clamp(1rem, 2vw, 2rem);
-    --bs: max(18rem, min(calc(100dvh - 15rem), calc(100vw - 2 * var(--side) - 2 * var(--gap) - 6rem)));
+    --bs: max(18rem, min(calc(100dvh - 15rem), calc(100vw - var(--side) - var(--side-r) - 2 * var(--gap) - 6rem)));
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, var(--side-r));
     grid-template-areas: 'left center right';
     gap: var(--gap);
     align-items: start;
@@ -523,12 +631,12 @@
     grid-area: right;
     justify-self: end;
     width: 100%;
-    max-width: var(--side);
+    max-width: var(--side-r);
   }
   /* mittlere Breite: Brett links, beide Spalten rechts untereinander */
   @media (max-width: 1100px) {
     .wrap {
-      --bs: max(18rem, min(calc(100dvh - 15rem), calc(100vw - var(--side) - var(--gap) - 6rem)));
+      --bs: max(18rem, min(calc(100dvh - 15rem), calc(100vw - 20rem - var(--gap) - 6rem)));
       grid-template-columns: auto minmax(0, 1fr);
       grid-template-rows: auto 1fr;
       grid-template-areas: 'center right' 'center left';
@@ -559,6 +667,22 @@
   }
 
   /* Sprechblase über dem Brett (wie bei Chessigma) */
+  .unsure {
+    display: block;
+    margin-top: 0.25rem;
+    font-weight: 500;
+  }
+  .unsure a {
+    color: var(--acc);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  .sess {
+    margin: 0 0 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--mute);
+  }
   .coach {
     display: flex;
     gap: 0.625rem;
@@ -687,6 +811,15 @@
     background: none;
   }
 
+  .pick {
+    margin: 0 0 0.75rem;
+    font-size: 0.875rem;
+    color: var(--mute);
+  }
+  .pick a {
+    display: block;
+    color: var(--acc);
+  }
   .who {
     display: flex;
     align-items: center;
@@ -694,6 +827,10 @@
     margin: 0 0 0.5rem;
     font-size: 0.875rem;
     color: var(--mute);
+  }
+  .seen.stale {
+    color: var(--warn);
+    font-weight: 600;
   }
   .piece {
     font-size: 1.25rem;
@@ -782,11 +919,9 @@
     background: color-mix(in srgb, var(--line) 45%, transparent);
   }
   .mtable li.none {
-    display: block;
-    padding: 0.5rem;
+    grid-template-columns: 2.5rem 1fr;
     color: var(--mute);
     font-size: 0.875rem;
-    background: none;
   }
   .mtable .no {
     color: var(--mute);
@@ -879,11 +1014,6 @@
   .actions .sw {
     font-size: 0.875rem;
   }
-  .rc-hint {
-    margin: 0;
-    font-size: 0.75rem;
-    color: var(--mute);
-  }
   /* mittlere und schmale Breite: Karte so hoch wie ihr Inhalt */
   @media (max-width: 1100px) {
     .card {
@@ -894,14 +1024,15 @@
       max-height: 30vh;
     }
   }
+  .ctrl.under a.look {
+    align-self: center;
+    margin-left: 0.5rem;
+    color: var(--acc);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
   button.ghost {
     background: none;
-  }
-  /* Touch-Geräte haben keinen Rechtsklick */
-  @media (hover: none) {
-    .rc-hint {
-      display: none;
-    }
   }
   .small {
     font-size: 0.8125rem;

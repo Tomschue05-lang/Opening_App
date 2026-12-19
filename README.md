@@ -22,8 +22,27 @@ Weitere Befehle:
 ```bash
 uv run trainer validate      # Inhalte in content/ prüfen (legale Züge, fehlende Tipps, Konflikte)
 uv run trainer stats         # meistgespielte Züge und Linien von Lichess laden (content/<id>/stats.json)
+uv run trainer book --update  # Eröffnungsliste (Lichess chess-openings, CC0) in data/openings/ neu laden
 uv run pytest                # Backend-Tests
 ```
+
+## Gegen Maia spielen (optional)
+
+Der Gegner im Modus „Gegen Maia“ ist [Maia-2](https://github.com/CSSLab/maia2) (MIT-Lizenz), ein Netz, das wie ein
+Mensch einer bestimmten Elo zieht. Es braucht PyTorch und ist deshalb ein optionales Extra. Ohne Maia läuft die
+App wie gewohnt, der Modus zeigt dann, wie man es installiert.
+
+```bash
+uv run --python 3.12 --extra maia trainer   # Python 3.11 oder 3.12, nicht 3.13
+```
+
+- Die Umgebung wird dadurch etwa 1,4 GB groß (PyTorch, nur CPU nötig).
+- Beim ersten Gegnerzug lädt die App das Modell (`rapid_model.pt`, ca. 280 MB) nach
+  `~/.cache/opening-trainer/maia2`. Anderer Ordner: Umgebungsvariable `OPENING_TRAINER_MAIA_DIR`;
+  `OPENING_TRAINER_MAIA_TYPE=blitz` nimmt das Blitz-Modell.
+- Ein Zug dauert auf der CPU etwa 20 ms. Die Elo des Gegners liegt zwischen 1100 und 2000.
+- In den ersten 10 Halbzügen zieht nie Maia (dafür ist es nicht trainiert), sondern das Repertoire.
+- API: `GET /api/maia/status`, `POST /api/maia/move` (Beschreibung in `backend/opening_trainer/app.py`).
 
 ## Entwicklung
 
