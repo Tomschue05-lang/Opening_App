@@ -1,0 +1,242 @@
+// Reine Logik für den Fortschritt (ohne Svelte-Runes, ohne Browser-Zugriff), damit vitest sie direkt testet.
+
+export const KEY_V1 = 'opening-trainer-v1';
+export const KEY_V2 = 'opening-trainer-v2';
+
+export type RunMode = 'train' | 'mixed' | 'perfect' | 'review' | 'weak';
+
+export interface WeakPly {
+  n: number;
+  last: string;
+}
+
+export interface VariationRecord {
+  stars: number; // beste Wertung 0..3
+  plays: number; // wie oft zu Ende gespielt
+  lastPlayed?: string; // ISO-Zeitpunkt des letzten Durchgangs
+  perfect?: string; // Tag (YYYY-MM-DD), an dem sie zuletzt perfektioniert wurde
+  step: number; // Stufe der Wiederholung, 0 = neu
+  due?: string; // nächster fälliger Tag (YYYY-MM-DD)
+  weak: Record<number, WeakPly>; // Halbzug -> wie oft falsch
+}
+
+export interface RatingState {
+  rating: number;
+  games: number;
+  history: { date: string; rating: number }[];
+}
+
+export interface GameRecord {
+  date: string;
+  opening?: string;
+  variation?: string;
+  [k: string]: unknown;
+}
+
+export interface Settings {
+  bothSides: boolean;
+  showEngine: boolean;
+  sound: boolean;
+  mixedSelection: string[];
+  maiaElo: number;
+  maiaMode: 'free' | 'repertoire';
+  extraPlies: number;
+}
+
+export interface Store {
+  v: 2;
+  variations: Record<string, VariationRecord>;
+  settings: Settings;
+  rating: { overall: RatingState; perOpening: Record<string, RatingState> };
+  games: GameRecord[];
+}
+
+export interface Run {
+  stars: number;
+  errors: number;
+  hints: number;
+  mode: RunMode;
+  failed?: boolean;
+  wrongPlies: number[];
+  rightPlies?: number[]; // Halbzüge, die ohne Fehler und Tipp richtig gespielt wurden (bauen Schwachstellen ab)
+}
+
+export const START_RATING = 1200;
+export const MAX_GAMES = 200;
+
+export const newRating = (): RatingState => ({ rating: START_RATING, games: 0, history: [] });
+export const newRecord = (): VariationRecord => ({ stars: 0, plays: 0, step: 0, weak: {} });
+
+export function defaultStore(): Store {
+  return {
+    v: 2,
+    variations: {},
+    settings: { bothSides: false, showEngine: true, sound: true, mixedSelection: [], maiaElo: 1500, maiaMode: 'free', extraPlies: 10 },
+    rating: { overall: newRating(), perOpening: {} },
+    games: [],
+  };
+}
+
+const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
+
+/** v1 (stars + Einstellungen) -> v2. Fehlende oder kaputte Werte werden durch Standardwerte ersetzt. */
+export function migrate(v1: unknown): Store {
+  const s = defaultStore();
+  if (!isObj(v1)) return s;
+  if (isObj(v1.stars)) {
+    for (const [k, val] of Object.entries(v1.stars)) {
+      const stars = Math.min(3, Math.max(0, Math.round(Number(val))));
+      if (Number.isFinite(stars) && stars > 0) s.variations[k] = { ...newRecord(), stars };
+    }
+  }
+  for (const k of ['bothSides', 'showEngine', 'sound'] as const) {
+    if (typeof v1[k] === 'boolean') s.settings[k] = v1[k];
+  }
+  return s;
+}
+
+/** Ein gespeichertes v2-Objekt gegen Standardwerte auffüllen. */
+export function normalize(raw: unknown): Store {
+  const d = defaultStore();
+  if (!isObj(raw) || raw.v !== 2) return d;
+  const r = raw as Partial<Store>;
+  const out: Store = {
+    v: 2,
+    variations: {},
+    settings: { ...d.settings, ...(isObj(r.settings) ? r.settings : {}) },
+    rating: {
+      overall: { ...newRating(), ...(isObj(r.rating?.overall) ? r.rating!.overall : {}) },
+      perOpening: isObj(r.rating?.perOpening) ? r.rating!.perOpening : {},
+    },
+    games: Array.isArray(r.games) ? r.games.slice(-MAX_GAMES) : [],
+  };
+  if (isObj(r.variations)) for (const [k, v] of Object.entries(r.variations)) out.variations[k] = { ...newRecord(), ...(isObj(v) ? v : {}) };
+  return out;
+}
+
+interface StorageLike {
+  getItem(k: string): string | null;
+}
+
+/** v2 laden; gibt es das nicht, aus v1 übernehmen (v1 bleibt unangetastet). */
+export function loadStore(storage: StorageLike): Store {
+  try {
+    const v2 = storage.getItem(KEY_V2);
+    if (v2) return normalize(JSON.parse(v2));
+    const v1 = storage.getItem(KEY_V1);
+    if (v1) return migrate(JSON.parse(v1));
+  } catch {
+    /* kaputtes JSON: neu anfangen */
+  }
+  return defaultStore();
+}
+
+const pad = (n: number) => String(n).padStart(2, '0');
+
+/** Lokaler Kalendertag als YYYY-MM-DD. */
+export function today(now: Date = new Date()): string {
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}
+
+function dayNumber(x: string | Date): number {
+  let y: number, m: number, d: number;
+  if (typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x)) {
+    [y, m, d] = x.split('-').map(Number);
+    m -= 1;
+  } else {
+    const dt = typeof x === 'string' ? new Date(x) : x; // ISO-Zeitpunkt -> lokaler Tag
+    y = dt.getFullYear();
+    m = dt.getMonth();
+    d = dt.getDate();
+  }
+  return Date.UTC(y, m, d) / 86400000;
+}
+
+/** Anzahl Kalendertage (lokal) von a bis b; positiv, wenn b später liegt. Nicht nach 24-Stunden-Blöcken. */
+export function daysBetween(a: string | Date, b: string | Date): number {
+  return Math.round(dayNumber(b) - dayNumber(a));
+}
+
+/** Trägt einen Durchgang ein (verändert den Store). Bei `failed` zählt nur die Schwachstelle, nicht der Durchgang. */
+export function recordRun(store: Store, key: string, run: Run, now: Date = new Date()): VariationRecord {
+  const rec = (store.variations[key] ??= newRecord());
+  const day = today(now);
+  for (const ply of run.wrongPlies) {
+    const w = rec.weak[ply];
+    rec.weak[ply] = { n: (w?.n ?? 0) + 1, last: day };
+  }
+  // Ein richtiger Zug an einer schwachen Stelle zieht 1 ab, bei 0 fällt der Eintrag weg.
+  // Stellen, an denen in diesem Durchgang ein Fehler passiert ist, zählen nicht als gelöst.
+  for (const ply of new Set(run.rightPlies ?? [])) {
+    const w = rec.weak[ply];
+    if (!w || run.wrongPlies.includes(ply)) continue;
+    if (w.n <= 1) delete rec.weak[ply];
+    else rec.weak[ply] = { n: w.n - 1, last: day };
+  }
+  rec.lastPlayed = now.toISOString();
+  if (run.failed) return rec;
+  rec.plays += 1;
+  if (run.mode !== 'weak') rec.stars = Math.max(rec.stars, Math.min(3, Math.max(0, run.stars)));
+  if (run.mode === 'perfect' && run.errors === 0 && run.hints === 0) rec.perfect = day;
+  return rec;
+}
+
+export const starsIn = (store: Store, opening: string, variation: string) => store.variations[`${opening}/${variation}`]?.stars ?? 0;
+
+/** Ab so vielen Tagen gilt ein schon geübtes Opening als „auffrischen“. */
+export const STALE_DAYS = 14;
+
+/** Wann zuletzt geübt, als Text: „heute“, „gestern“, „vor 3 Tagen“, „vor 2 Wochen“, „vor 3 Monaten“. Ohne Wert: „noch nie geübt“. */
+export function relDay(iso: string | undefined, now: Date = new Date()): string {
+  if (!iso) return 'noch nie geübt';
+  const d = daysBetween(iso, now);
+  if (!Number.isFinite(d)) return 'noch nie geübt';
+  if (d <= 0) return 'heute';
+  if (d === 1) return 'gestern';
+  if (d < 14) return `vor ${d} Tagen`;
+  if (d < 60) return `vor ${Math.floor(d / 7)} Wochen`;
+  return `vor ${Math.floor(d / 30)} Monaten`;
+}
+
+/** Jüngster `lastPlayed`-Wert aller Variationen, deren Schlüssel mit `prefix` beginnt (z. B. `pirc/`); ISO-Zeitpunkte sind sortierbar. */
+export function latestPlayed(store: Store, prefix: string): string | undefined {
+  let best: string | undefined;
+  for (const [k, r] of Object.entries(store.variations)) {
+    if (k.startsWith(prefix) && r.lastPlayed && (!best || r.lastPlayed > best)) best = r.lastPlayed;
+  }
+  return best;
+}
+
+/** Schon geübt und länger als 14 Tage her. */
+export function isStale(iso: string | undefined, now: Date = new Date()): boolean {
+  return !!iso && daysBetween(iso, now) > STALE_DAYS;
+}
+/** Schwache Halbzüge einer Variation, häufigste zuerst (bei Gleichstand der jüngste, dann der frühere Zug). */
+export function weakPlies(rec: VariationRecord | undefined): number[] {
+  return Object.entries(rec?.weak ?? {})
+    .map(([ply, w]) => ({ ply: Number(ply), ...w }))
+    .sort((a, b) => b.n - a.n || (a.last < b.last ? 1 : a.last > b.last ? -1 : 0) || a.ply - b.ply)
+    .map((w) => w.ply);
+}
+
+export interface WeakItem {
+  variation: string;
+  ply: number;
+  n: number;
+}
+
+/** Alle schwachen Stellen der angegebenen Variationen eines Openings, häufigste zuerst. `lengths` filtert Stellen hinter dem Linienende. */
+export function weakQueue(store: Store, opening: string, lengths: Record<string, number>): WeakItem[] {
+  const items: WeakItem[] = [];
+  for (const [variation, len] of Object.entries(lengths)) {
+    const rec = store.variations[`${opening}/${variation}`];
+    for (const ply of weakPlies(rec)) if (ply < len) items.push({ variation, ply, n: rec!.weak[ply].n });
+  }
+  return items.sort((a, b) => b.n - a.n);
+}
+
+/** Vorgespielte Halbzüge, damit die Übung direkt vor dem schwachen Zug beginnt (ab dem Zug davor). */
+export const weakStart = (ply: number) => Math.max(0, ply - 1);
+
+/** "6.Lc4" bzw. "9...Dd5" für den Halbzug `ply` (0 = erster Zug von Weiß). */
+export const plyLabel = (ply: number, san: string) => `${Math.floor(ply / 2) + 1}${ply % 2 === 0 ? '.' : '...'}${san}`;

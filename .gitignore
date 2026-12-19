@@ -7,3 +7,7 @@ __pycache__/
 
 # Sounddateien von chess.com: nur lokal, nicht ins Repo (Rechte bei chess.com)
 frontend/public/sounds/
+
+# Arbeitskopien und Logs der Claude-Agenten
+.claude/worktrees/
+.claude/*.log

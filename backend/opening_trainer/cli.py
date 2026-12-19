@@ -72,6 +72,16 @@ def cmd_stats(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_book(args: argparse.Namespace) -> int:
+    from .book import Book, update_data
+
+    if args.update:
+        for f in update_data():
+            print(f"geladen: {f}")
+    print(Book(CONTENT_DIR).stats())
+    return 0
+
+
 def main() -> None:
     p = argparse.ArgumentParser(prog="trainer", description="Schach-Opening-Trainer")
     sub = p.add_subparsers(dest="cmd")
@@ -85,6 +95,8 @@ def main() -> None:
     sub.add_parser("validate", help="Inhalte in content/ prüfen")
     st = sub.add_parser("stats", help="meistgespielte Züge und Linien von Lichess laden (stats.json)")
     st.add_argument("openings", nargs="*", help="nur diese Openings (IDs)")
+    bk = sub.add_parser("book", help="Eröffnungsbuch (Lichess chess-openings, CC0) verwalten")
+    bk.add_argument("--update", action="store_true", help="a.tsv bis e.tsv neu laden (data/openings/)")
     args = p.parse_args()
-    cmds = {"validate": cmd_validate, "stats": cmd_stats}
+    cmds = {"validate": cmd_validate, "stats": cmd_stats, "book": cmd_book}
     sys.exit(cmds.get(args.cmd, cmd_serve)(args))
