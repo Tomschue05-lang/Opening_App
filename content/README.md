@@ -53,9 +53,18 @@ intro = "Wird vor dem Start angezeigt."
 start = 0                      # so viele Halbzüge werden vorgespielt
 # side = "black"               # nur wenn abweichend vom Opening
 
-[variations.summary]           # erscheint, wenn die Zugfolge geschafft ist
-why = "Warum man diese Züge spielt"
-my_ideas = ["Nächste Angriffsideen …"]
-opponent_ideas = ["Worauf du achten musst …"]
-continuation = "Wie die Partie typischerweise weitergeht"
+[variations.summary]           # im Aufklapp-Menü links, klappt am Ende automatisch auf
+why = "Ein Satz: warum man diese Züge spielt."
+my_ideas = ["Lb2 drückt auf f6 und g7 [%cal Gb2f6]"]   # max. 3, kurz, Pfeile zur Endstellung
+opponent_ideas = ["Kf7 ist Ziel für Sg5+ [%csl Rg5]"]
+continuation = "10...c5 11.Sgf3 Sc6 12.Ke2: ausgeglichenes Endspiel."
 ```
+
+**Kurz halten:** Man soll lernen, ohne viel zu lesen. `intro` und `why` je ein Satz, Pläne als Stichpunkte
+(höchstens 3, je ca. 8 Wörter), das Warum lieber als Pfeil. Pfeile und Felder in den Plänen (`[%cal …]`, `[%csl …]`)
+beziehen sich auf die **Endstellung** der Linie und erscheinen auf dem Brett, wenn man über den Plan fährt.
+
+`uv run trainer validate` prüft die Pfeile der Pläne gegen die Endstellung: Der Pfeil muss auf einer Figur der
+richtigen Seite beginnen (`my_ideas` = deine Figuren, `opponent_ideas` = die des Gegners), und die Figur muss in diese
+Richtung ziehen können (Figuren dazwischen sind erlaubt). Farben: `G` grün = dein Plan, `R` rot = Gegner,
+`Y` orange = wichtig, `B` blau.

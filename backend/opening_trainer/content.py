@@ -25,6 +25,18 @@ HINT_RE = re.compile(r"\[%hint\s+(.*?)\]", re.S)
 # Fallback für Editoren, die unbekannte [%...]-Befehle entfernen: "Tipp: ..." am Ende des Kommentars
 HINT_TEXT_RE = re.compile(r"(?:^|\s)Tipp:\s*(.+)$", re.S)
 LEFTOVER_CMD_RE = re.compile(r"\[%[a-z]+[^\]]*\]")
+# Pfeile und Felder in Plänen der Zusammenfassung: "Lb2 drückt auf f6 [%cal Gb2f6] [%csl Ge5]"
+PLAN_CMD_RE = re.compile(r"\[%(cal|csl)\s+([^\]]*)\]")
+PLAN_MAX_WORDS = 10  # Leitlinie: Pläne als kurze Stichpunkte (ca. 8 Wörter)
+PLAN_MAX_ITEMS = 3
+PIECE_DE = {
+    chess.PAWN: "Bauer",
+    chess.KNIGHT: "Springer",
+    chess.BISHOP: "Läufer",
+    chess.ROOK: "Turm",
+    chess.QUEEN: "Dame",
+    chess.KING: "König",
+}
 
 
 @dataclass
@@ -335,6 +347,59 @@ def find_conflicts(variations: list[Variation]) -> list[str]:
     return out
 
 
+def _reachable(piece: chess.Piece, a: chess.Square, b: chess.Square) -> bool:
+    """Kann die Figur von a nach b ziehen oder dorthin wirken, wenn das Brett sonst leer wäre?
+
+    Pläne zeigen Ideen („Lb2 drückt auf g7“), deshalb dürfen Pfeile durch Figuren hindurchgehen.
+    Ein Pfeil, den die Figur nie ziehen könnte, ist dagegen ein Tippfehler.
+    """
+    df = chess.square_file(b) - chess.square_file(a)
+    dr = chess.square_rank(b) - chess.square_rank(a)
+    if piece.piece_type == chess.PAWN:
+        fwd = 1 if piece.color == chess.WHITE else -1
+        start = 1 if piece.color == chess.WHITE else 6
+        if df == 0:
+            return dr == fwd or (dr == 2 * fwd and chess.square_rank(a) == start)
+        return abs(df) == 1 and dr == fwd
+    if piece.piece_type == chess.KING:
+        home = 0 if piece.color == chess.WHITE else 7
+        castle = dr == 0 and abs(df) == 2 and chess.square_rank(a) == home and chess.square_file(a) == 4
+        return castle or max(abs(df), abs(dr)) == 1
+    empty = chess.Board(None)
+    empty.set_piece_at(a, piece)
+    return bool(empty.attacks_mask(a) & chess.BB_SQUARES[b])
+
+
+def check_plan_shapes(board: chess.Board, owner: str, text: str) -> list[str]:
+    """Prüft Pfeile und Felder eines Plans gegen die Endstellung. owner: Seite, deren Plan es ist ("w"/"b")."""
+    msgs = []
+    names = {"w": "Weiß", "b": "Schwarz"}
+    for kind, items in PLAN_CMD_RE.findall(text):
+        for item in (x.strip() for x in items.split(",")):
+            if not item:
+                continue
+            color, sq = item[0], item[1:]
+            if color not in "GRYBO":
+                msgs.append(f"unbekannte Farbe in {item} (G, R, Y oder B)")
+            if kind == "csl":
+                if not re.fullmatch(r"[a-h][1-8]", sq):
+                    msgs.append(f"ungültiges Feld {item}")
+                continue
+            if not re.fullmatch(r"[a-h][1-8][a-h][1-8]", sq):
+                msgs.append(f"ungültiger Pfeil {item}")
+                continue
+            a, b = chess.parse_square(sq[:2]), chess.parse_square(sq[2:])
+            piece = board.piece_at(a)
+            arrow = f"Pfeil {sq[:2]}-{sq[2:]}"
+            if piece is None:
+                msgs.append(f"{arrow}: auf {sq[:2]} steht in der Endstellung keine Figur")
+            elif ("w" if piece.color == chess.WHITE else "b") != owner:
+                msgs.append(f"{arrow}: die Figur auf {sq[:2]} gehört nicht {names[owner]}")
+            elif not _reachable(piece, a, b):
+                msgs.append(f"{arrow}: {PIECE_DE[piece.piece_type]} auf {sq[:2]} kann nicht nach {sq[2:]}")
+    return msgs
+
+
 def validate(content_dir: Path) -> list[Issue]:
     issues: list[Issue] = []
     openings = load_all(content_dir, issues)
@@ -349,6 +414,29 @@ def validate(content_dir: Path) -> list[Issue]:
                 issues.append(Issue("warning", where, f"{len(missing)} eigene Züge ohne Tipp"))
             if not (v.summary.why or v.summary.my_ideas):
                 issues.append(Issue("warning", where, "keine Zusammenfassung"))
+            # Pläne: kurz, höchstens drei, Pfeile passend zur Endstellung
+            final = chess.Board()
+            for m in v.moves:
+                final.push_uci(m.uci)
+            opp = "b" if v.side == "w" else "w"
+            for owner, label, ideas in ((v.side, "Plan", v.summary.my_ideas), (opp, "Gegner-Plan", v.summary.opponent_ideas)):
+                if len(ideas) > PLAN_MAX_ITEMS:
+                    issues.append(Issue("warning", where, f"{len(ideas)} {label}e, höchstens {PLAN_MAX_ITEMS}"))
+                for idea in ideas:
+                    plain = " ".join(PLAN_CMD_RE.sub("", idea).split())
+                    if len(plain.split()) > PLAN_MAX_WORDS:
+                        issues.append(Issue("warning", where, f"{label} zu lang ({len(plain.split())} Wörter): {plain}"))
+                    for msg in check_plan_shapes(final, owner, idea):
+                        issues.append(Issue("error", where, f"{label} „{plain}“: {msg}"))
+            # Pfeile in Zugkommentaren müssen von einer Figur ausgehen (vor oder nach dem Zug)
+            for m in v.moves:
+                before = chess.Board(m.fen_before)
+                after = before.copy()
+                after.push_uci(m.uci)
+                for a, b, _ in m.arrows:
+                    sq = chess.parse_square(a)
+                    if before.piece_at(sq) is None and after.piece_at(sq) is None:
+                        issues.append(Issue("warning", where, f"Kommentar zu {m.san}: Pfeil {a}-{b} beginnt auf einem leeren Feld"))
             for m in v.moves:
                 for a in m.alternatives:
                     if a.uci == m.uci:

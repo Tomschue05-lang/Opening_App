@@ -7,7 +7,7 @@
   const r = $derived(router.route);
 </script>
 
-<main class="band">
+<main class="band" class:wide={r.page === 'train' || r.page === 'mixed'}>
   {#if r.page === 'home'}
     <Home />
   {:else if r.page === 'opening'}
