@@ -4,7 +4,7 @@ Stand 19.12.2026, geplant auf dem Stand von `main` (746d886). **Was** die App le
 
 ## So arbeitet ihr mit dieser Liste
 
-- **Eine Task pro Sitzung.** Startsatz für Claude: „Lies CLAUDE.md, docs/ANFORDERUNGEN.md und Task Xn in docs/TASKS.md und setz Xn um.“
+- **Eine Task pro Sitzung.** Startsatz für Claude: „Lies CLAUDE.md, docs/ANFORDERUNGEN.md (dazu die passende Datei in docs/anforderungen/) und Task Xn in docs/TASKS.md und setz Xn um.“
 - Es gelten die Regeln aus [CLAUDE.md](../CLAUDE.md): eigener Branch, Größen in `rem`, Vorschau bauen, `uv run trainer validate` nach Inhaltsänderungen, **kein Commit vor Freigabe der Vorschau**, Antwort endet mit dem Block „Änderungen / Vorschau“.
 - **Design-Tasks** (alles, was Oberfläche baut) nutzen die Skills `ui-ux-pro-max`, `design-taste-frontend` und `taste-copywriting` (Installation: A1) und halten sich an ANFORDERUNGEN 10.
 - Wenn eine Task fertig ist: Status in der Übersicht auf ✅ setzen und in ANFORDERUNGEN die Markierung (⬜ → ✅) nachziehen.
@@ -29,7 +29,7 @@ Stand 19.12.2026, geplant auf dem Stand von `main` (746d886). **Was** die App le
 | E3 | App-Leiste mit Navigation zu den Modi | E2 | M | ⬜ |
 | **C** | **Lernmodi** | | | |
 | C1 | Gemischt üben mit Auswahl der Openings | A2 | M | ✅ |
-| C2 | Perfektionieren-Modus | A2, C1 | L | ⬜ |
+| C2 | Perfektionieren-Modus | A2, C1 | L | 🟡 auf `feature/c2-perfektionieren` |
 | C3 | Heute fällig: verteilte Wiederholung | A2, C1 | M | 🟡 auf `feature/c3-wiederholung` |
 | C4 | Schwachstellen üben | A2 | M | ✅ |
 | C5 | Erst ansehen, dann spielen | – | M | ✅ |
@@ -47,8 +47,8 @@ Stand 19.12.2026, geplant auf dem Stand von `main` (746d886). **Was** die App le
 | E6 | Trainingsseite Feinschliff | E2 | M | ⬜ |
 | **F** | **Wünsche von Tom (19.12.2026)** | | | |
 | F1 | ⚠ KI-Chat als zweiter Tab der rechten Karte (Qwen lokal, mit Stockfish) | – | L | ⬜ |
-| F2 | „Erst ansehen“ als Button wie „Tipp“ und „Zug zeigen“ | – | S | ⬜ |
-| F3 | Streak-Flammen: Tage in Folge (rot), Linien in Folge richtig (blau) | – | M | ⬜ |
+| F2 | „Erst ansehen“ als Button wie „Tipp“ und „Zug zeigen“ | – | S | 🟡 auf `feature/f2-ansehen-button` |
+| F3 | Streak-Flammen: Tage in Folge (rot), Linien in Folge richtig (blau) | – | M | 🟡 auf `feature/f3-streak-flammen` |
 
 **Empfohlene Reihenfolge:** A1 → A2 → B1–B4 → E1 → E2 → E3 → C1 → C2 → C3 → D1 → D3 → D2 → D4 → D5 → E4 → E5 → C4 → E6 → D6 → C5 → C6.
 Das Design-Audit kommt früh, damit die neuen Seiten (Auswahl, Perfektionieren, Maia) gleich im neuen Design entstehen und nicht doppelt gebaut werden.

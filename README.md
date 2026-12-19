@@ -5,7 +5,7 @@ zu jedem Zug die Idee. Am Ende gibt es eine Zusammenfassung und den Analysemodus
 (Bewertungsleiste, die 4 besten Züge). Im gemischten Modus kommen alle Variationen durcheinander.
 
 **Anforderungen:** Was die App fachlich und konzeptionell leisten soll, was umgesetzt ist und was offen ist,
-steht in [docs/ANFORDERUNGEN.md](docs/ANFORDERUNGEN.md).
+steht in [docs/ANFORDERUNGEN.md](docs/ANFORDERUNGEN.md), Details in [docs/anforderungen/](docs/anforderungen/).
 
 ## Starten
 

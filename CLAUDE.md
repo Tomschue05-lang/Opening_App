@@ -1,23 +1,23 @@
 # Opening-Trainer
 
 Schach-Opening-Trainer: Zugfolgen selbst spielen, gemischt üben, mit Stockfish analysieren.
-Vor jeder Arbeit an der App die Anforderungen lesen und bei Änderungen mitpflegen:
+Vor jeder Arbeit an der App die Anforderungen lesen und bei Änderungen mitpflegen (Kern hier, Details nach Abschnittsnummer in `docs/anforderungen/`):
 
 @docs/ANFORDERUNGEN.md
 
 Starten, Aufbau und Befehle: [README.md](README.md). Format der Inhalte: [content/README.md](content/README.md).
-Geplante Arbeitspakete mit Reihenfolge und Abnahmekriterien: [docs/TASKS.md](docs/TASKS.md). Wer eine Task umsetzt, setzt danach ihren Status dort und in den ANFORDERUNGEN.
+Geplante Arbeitspakete mit Reihenfolge und Abnahmekriterien: [docs/TASKS.md](docs/TASKS.md). **Die Tasks in docs/TASKS.md werden immer abgearbeitet, so wie sie dort stehen** (Wunsch des Nutzers); wer eine Task umsetzt, setzt danach ihren Status dort und in den Anforderungen.
 
 Arbeitsweise mit dem Nutzer:
 - Antworten auf Deutsch.
 - **Ein Branch pro Feature:** Jedes neue Feature (meist eine Task aus docs/TASKS.md) bekommt einen eigenen Branch, abgezweigt vom aktuellen `origin/main`: `feature/<task>-<kurzname>`, z. B. `feature/f1-ki-chat`. Darauf wird committet und gepusht, sobald Tests und Build grün sind. Nie direkt auf `main` committen, nicht eigenmächtig mergen oder rebasen. Die persönlichen Branches `toms-branch` und `segads-branch` werden für neue Features nicht mehr genutzt.
-- **Gemeinsame Doku** (CLAUDE.md, docs/ANFORDERUNGEN.md, docs/TASKS.md) nicht auf jedem Feature-Branch ändern, sondern gesammelt auf einem Doku-Branch (`feature/doku-<thema>`), damit es dort keine Konflikte gibt. Eine Task, die nur auf ihrem Branch fertig ist, hat den Status „🟡 auf `feature/…`“; ✅ erst, wenn sie in `main` ist.
+- **Gemeinsame Doku** (CLAUDE.md, docs/ANFORDERUNGEN.md, docs/anforderungen/, docs/TASKS.md) nicht auf jedem Feature-Branch ändern, sondern gesammelt auf einem Doku-Branch (`feature/doku-<thema>`), damit es dort keine Konflikte gibt. Eine Task, die nur auf ihrem Branch fertig ist, hat den Status „🟡 auf `feature/…`“; ✅ erst, wenn sie in `main` ist.
 - **Nach `main`** kommen Features erst, wenn der Nutzer es sagt, gemeinsam mit Claude: `origin/main` holen, die Feature-Branches nacheinander in einen lokalen Vorschau-Branch (`vorschau/<datum>`) mergen, Konflikte so lösen, dass alle Features erhalten bleiben (bei Widersprüchen im Design den Nutzer fragen), testen, bauen, Vorschau zeigen. Nach Freigabe kommt dieser Stand nach `main`, die gemergten Feature-Branches werden gelöscht. Details: ANFORDERUNGEN, Abschnitt 11.
 - Pfeile und markierte Felder sehen aus wie bei chess.com und werden von [Board.svelte](frontend/src/components/Board.svelte) selbst gezeichnet (Formen und Farben in [shapes.ts](frontend/src/lib/shapes.ts)), nicht von chessground.
 - Erklärungen im Training stehen kurz in der Sprechblase über dem Brett (Vorbild Chessigma), nicht ausführlich in der Seitenleiste.
 - Inhalte und Texte in der App knapp halten: lernen ohne viel lesen, das Warum über Pfeile (Leitlinie in ANFORDERUNGEN 10.10).
 - Nach jeder Änderung an Inhalten `uv run trainer validate` ausführen: Es darf keine Fehler geben (Plan-Pfeile werden gegen die Endstellung geprüft).
-- Bei Design-Arbeit die Skills nutzen: **`ui-ux-pro-max`** (UI UX Pro Max) und **`design-taste-frontend`** / **`taste-copywriting`** (taste-skill), dazu `frontend-design`. Fehlt einer, auf die Installation in docs/TASKS.md (Task A1) hinweisen. Schriften und Farben kommen aus den Variablen in `frontend/src/app.css`. Das verbindliche Design steht in ANFORDERUNGEN, Abschnitt 10.
+- Bei Design-Arbeit die Skills nutzen: **`ui-ux-pro-max`** (UI UX Pro Max) und **`design-taste-frontend`** / **`taste-copywriting`** (taste-skill), dazu `frontend-design`. Fehlt einer, auf die Installation in docs/TASKS.md (Task A1) hinweisen. Schriften und Farben kommen aus den Variablen in `frontend/src/app.css`. Das verbindliche Design steht in [docs/anforderungen/design.md](docs/anforderungen/design.md) (Abschnitt 10).
 - Größen im CSS in `rem` angeben, nicht in `px` (Ausnahme: Haarlinien wie 1px-Rahmen und Media-Query-Breakpoints).
   Die Grundschrift in `frontend/src/app.css` skaliert mit der Bildschirmbreite.
 
@@ -28,9 +28,11 @@ Ziel: Aufgaben so schnell wie möglich erledigen, indem alles Unabhängige gleic
 1. **Analysieren, bevor etwas geändert wird.** Aufgabe, betroffene Dateien und die passenden Abschnitte der ANFORDERUNGEN lesen. Dann im Chat kurz aufschreiben:
    - **Anforderungen:** was am Ende gelten soll, in Stichpunkten,
    - **Next Steps:** die Schritte dorthin.
-2. **Jeden Schritt einstufen:**
-   - **komplex** → **Opus 5.5** (`model: "opus"`): Architektur, Trainer-Logik, Änderungen über mehrere abhängige Dateien, Design-Entscheidungen, schachliche Inhalte (Linien, Pläne, Prüfung mit Stockfish), unklare Fehler.
-   - **einfach** → **Sonnet** (`model: "sonnet"`): klar umrissene Änderung in einer Datei, Texte, Suchen, Umbenennen, Tests ausführen, Doku nachtragen.
+2. **Jeden Schritt einstufen und ein Modell wählen** (immer `model` angeben, sonst erbt der Subagent das Hauptmodell):
+   - **Standard → Sonnet** (`model: "sonnet"`): jede Task mit klarer Vorgabe in docs/TASKS.md, auch über mehrere Dateien.
+   - **Opus** (`model: "opus"`) nur für ⚠-Tasks, Architektur ohne Vorgabe und unklare Fehler.
+   - **Reine Suche:** Agent-Typ `Explore` mit `model: "haiku"`.
+   - **Fable wird nie genutzt**, weder für Subagenten noch als Hauptmodell (Entscheidung des Nutzers, 19.12.2026).
 3. **Subaufgaben bilden und parallel starten:** Alle voneinander unabhängigen Schritte gleichzeitig als Subagenten starten (mehrere Agent-Aufrufe in einer Antwort), jeweils mit dem Modell aus Schritt 2. Reine Suche und Recherche mit dem Agent-Typ `Explore`.
    - Subagenten kennen den Chat nicht: Jeder Auftrag nennt Ziel, Dateien, die geltenden Regeln aus dieser Datei und den ANFORDERUNGEN und was zurückgemeldet werden soll.
    - Nie zwei Subagenten an derselben Datei. Was aufeinander aufbaut, läuft nacheinander.
