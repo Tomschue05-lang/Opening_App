@@ -8,6 +8,8 @@ dependencies = [
     "fastapi>=0.115",
     "uvicorn>=0.30",
     "chess>=1.11",
+    "httpx>=0.27",  # KI-Chat: Ollama (lokal)
+    "anthropic>=1.0",  # KI-Chat: Claude über die API (offizielles SDK)
 ]
 
 [project.optional-dependencies]
@@ -19,7 +21,7 @@ maia = ["maia2>=0.11,<0.12"]
 trainer = "opening_trainer.cli:main"
 
 [dependency-groups]
-dev = ["pytest>=8", "httpx>=0.27"]
+dev = ["pytest>=8"]
 
 [build-system]
 requires = ["hatchling"]

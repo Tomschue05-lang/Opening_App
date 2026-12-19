@@ -1,6 +1,14 @@
 <script lang="ts" generics="T extends string">
   // „Tap pill glide“: Segment-Auswahl, bei der die weiße Pille zur gewählten Option gleitet.
-  let { options, value = $bindable(), label }: { options: { value: T; label: string }[]; value: T; label: string } = $props();
+  // Mit `tabs` (ID-Präfix) als echte Tabs (role="tablist"), sonst als Auswahl (role="radiogroup").
+  // Pfeiltasten wechseln die Option; das Panel zu den Tabs hat die ID `${tabs}-panel`.
+  let {
+    options,
+    value = $bindable(),
+    label,
+    tabs,
+    full = false,
+  }: { options: { value: T; label: string }[]; value: T; label: string; tabs?: string; full?: boolean } = $props();
 
   import { untrack } from 'svelte';
 
@@ -22,20 +30,46 @@
   $effect(() => {
     requestAnimationFrame(() => (ready = true));
   });
+
+  function onkeydown(e: KeyboardEvent) {
+    const i = options.findIndex((o) => o.value === value);
+    const n = options.length;
+    const k = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: n - 1 }[e.key];
+    if (k === undefined) return;
+    e.preventDefault();
+    e.stopPropagation(); // nicht zusätzlich durch die Züge blättern
+    const j = (k + n) % n;
+    value = options[j].value;
+    buttons[j]?.focus();
+  }
 </script>
 
 <svelte:window onresize={measure} />
 
-<div class="tabs" role="radiogroup" aria-label={label}>
+<div class="tabs" class:full role={tabs ? 'tablist' : 'radiogroup'} aria-label={label}>
   <span class="pill" class:ready style:transform="translateX({pill.x}px)" style:width="{pill.w}px" aria-hidden="true"></span>
   {#each options as o, i}
-    <button
-      bind:this={buttons[i]}
-      role="radio"
-      aria-checked={value === o.value}
-      class:on={value === o.value}
-      onclick={() => (value = o.value)}>{o.label}</button
-    >
+    {#if tabs}
+      <button
+        bind:this={buttons[i]}
+        role="tab"
+        id="{tabs}-tab-{o.value}"
+        aria-selected={value === o.value}
+        aria-controls="{tabs}-panel"
+        tabindex={value === o.value ? 0 : -1}
+        class:on={value === o.value}
+        onclick={() => (value = o.value)}
+        {onkeydown}>{o.label}</button
+      >
+    {:else}
+      <button
+        bind:this={buttons[i]}
+        role="radio"
+        aria-checked={value === o.value}
+        class:on={value === o.value}
+        onclick={() => (value = o.value)}>{o.label}</button
+      >
+    {/if}
   {/each}
 </div>
 
@@ -47,6 +81,13 @@
     border-radius: 999px;
     background: color-mix(in srgb, var(--ink) 6%, var(--bg));
     border: 1px solid var(--line);
+  }
+  .tabs.full {
+    display: flex;
+  }
+  .tabs.full button {
+    flex: 1;
+    justify-content: center;
   }
   .pill {
     position: absolute;

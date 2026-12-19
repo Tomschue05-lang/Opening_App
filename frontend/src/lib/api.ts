@@ -163,3 +163,77 @@ export function variationTree(v: Variation): TreeNode {
   node.ends.push({ opening: v.opening, variation: v.id });
   return root;
 }
+
+// ---- KI-Chat (Task F1, backend/opening_trainer/llm.py) ----
+
+export type ChatProvider = 'ollama' | 'claude';
+
+export interface ChatProviderStatus {
+  available: boolean;
+  model: string;
+  /** Was fehlt (leer, wenn verfügbar) */
+  reason: string;
+  /** Befehle zur Einrichtung */
+  install: string[];
+}
+
+export interface ChatStatus {
+  providers: Record<ChatProvider, ChatProviderStatus>;
+}
+
+/** Eine Zeile des NDJSON-Stroms von POST /api/chat */
+export interface ChatEvent {
+  delta?: string;
+  done?: boolean;
+  error?: string;
+  provider?: ChatProvider;
+  model?: string;
+  first_token_s?: number | null;
+  total_s?: number;
+}
+
+/** Zerlegt gepufferten NDJSON-Text in fertige Zeilen; gibt den unvollständigen Rest zurück. */
+export function ndjsonLines(buf: string): { lines: ChatEvent[]; rest: string } {
+  const parts = buf.split('\n');
+  const rest = parts.pop() ?? '';
+  const lines: ChatEvent[] = [];
+  for (const p of parts) {
+    if (!p.trim()) continue;
+    try {
+      lines.push(JSON.parse(p));
+    } catch {
+      // kaputte Zeile überspringen
+    }
+  }
+  return { lines, rest };
+}
+
+export const chatApi = {
+  status: () => get<ChatStatus>('/api/chat/status'),
+  /** Lädt das lokale Modell vorab in den Speicher; Fehler sind egal. */
+  warmup: () => fetch('/api/chat/warmup', { method: 'POST' }).catch(() => undefined),
+  /** Frage stellen; jede Zeile der Antwort geht an `on`. Abbrechen über `signal`. */
+  async ask(body: { messages: { role: 'user' | 'assistant'; content: string; label?: string }[]; context: unknown; provider: ChatProvider }, signal: AbortSignal, on: (e: ChatEvent) => void) {
+    const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal });
+    if (!r.ok || !r.body) {
+      let detail = `${r.status}`;
+      try {
+        const j = await r.json();
+        detail = typeof j.detail === 'string' ? j.detail : JSON.stringify(j.detail);
+      } catch {
+        /* kein JSON */
+      }
+      throw new Error(detail);
+    }
+    const reader = r.body.pipeThrough(new TextDecoderStream()).getReader();
+    let buf = '';
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      const { lines, rest } = ndjsonLines(buf + value);
+      buf = rest;
+      lines.forEach(on);
+    }
+    ndjsonLines(buf + '\n').lines.forEach(on);
+  },
+};

@@ -6,13 +6,13 @@ import random
 from pathlib import Path
 
 import chess
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi import BackgroundTasks, FastAPI, HTTPException
+from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
 from pydantic import BaseModel, Field
 
-from . import maia
+from . import llm, maia
 from .book import Book
 from .content import Issue, build_tree, load_all
 
@@ -23,6 +23,12 @@ FRONTEND_DIST = ROOT / "frontend" / "dist"
 
 class BookLineRequest(BaseModel):
     moves: list[str]
+
+
+class ChatRequest(BaseModel):
+    messages: list[llm.ChatMessage] = Field(min_length=1, max_length=40)
+    context: llm.ChatContext
+    provider: llm.Provider = "ollama"
 
 
 class MaiaMoveRequest(BaseModel):
@@ -203,6 +209,27 @@ def create_app(content_dir: Path = CONTENT_DIR, frontend_dist: Path = FRONTEND_D
             raise HTTPException(503, str(e)) from e
         uci = maia.choose(pred["probs"], req.temperature, rng, restrict)
         return answer(uci, pred["probs"], round(pred["win_prob"], 4), "repertoire" if restrict else "maia")
+
+    # KI-Chat zur Stellung (Task F1): Logik in llm.py
+    @app.get("/api/chat/status")
+    async def chat_status():
+        """Beide Anbieter: ``{providers: {ollama: {available, model, reason, install}, claude: {…}}}``."""
+        return await llm.status()
+
+    @app.post("/api/chat/warmup")
+    async def chat_warmup(tasks: BackgroundTasks):
+        """Lädt das lokale Modell vorab in den Speicher (läuft nach der Antwort im Hintergrund)."""
+        tasks.add_task(llm.warmup)
+        return {"ok": True}
+
+    @app.post("/api/chat")
+    async def chat(req: ChatRequest):
+        """Antwort als NDJSON-Strom: ``{"delta": …}``, am Ende ``{"done": true, …}``, bei Problemen ``{"error": …}``."""
+        try:
+            system, history = llm.build_prompt(req.context, req.messages)
+        except ValueError as e:
+            raise HTTPException(400, str(e)) from e
+        return StreamingResponse(llm.stream(req.provider, system, history), media_type="application/x-ndjson")
 
     if frontend_dist.exists():
         app.mount("/assets", StaticFiles(directory=frontend_dist / "assets"), name="assets")
