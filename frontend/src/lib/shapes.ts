@@ -17,7 +17,7 @@ export interface Shape {
 /** Symbol auf dem Zielfeld des letzten Zugs, wie bei chess.com/Chessigma. */
 export interface Badge {
   square: string;
-  kind: 'good' | 'bad' | 'alt';
+  kind: 'good' | 'bad' | 'alt' | 'book';
 }
 
 /** Farben der Pfeile und Felder (Farbtöne wie bei chess.com, etwas kräftiger). */

@@ -243,7 +243,17 @@ def create_app(content_dir: Path = CONTENT_DIR, frontend_dist: Path = FRONTEND_D
             "elo_min": maia.ELO_MIN,
             "elo_max": maia.ELO_MAX,
             "min_ply": maia.MIN_PLY,
+            "loading": maia.is_loading(),
+            "ready": maia.is_ready(),
         }
+
+    @app.post("/api/maia/warmup")
+    def maia_warmup(tasks: BackgroundTasks):
+        """Lädt das Modell im Hintergrund (beim Öffnen von ``#/play``); ``/api/maia/status`` meldet ``loading``/``ready``."""
+        ok, _ = maia.available()
+        if ok and not maia.is_ready() and not maia.is_loading():
+            tasks.add_task(maia.warmup)
+        return {"ok": ok}
 
     @app.post("/api/maia/move")
     def maia_move(req: MaiaMoveRequest):

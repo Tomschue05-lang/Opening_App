@@ -5,6 +5,8 @@
     label: string;
     onstart: (ids: string[]) => void;
     primary?: boolean;
+    /** Zusätzlich sperren (z. B. wenn etwas fehlt) */
+    disabled?: boolean;
   }
 
   let {
@@ -108,7 +110,7 @@
   </p>
   <div class="starts">
     {#each starts as s}
-      <button type="button" class:pri={s.primary ?? true} disabled={count === 0} onclick={() => go(s)}>
+      <button type="button" class:pri={s.primary ?? true} disabled={count === 0 || s.disabled} onclick={() => go(s)}>
         {s.label}{#if s.primary ?? true} <span aria-hidden="true">→</span>{/if}
       </button>
     {/each}
