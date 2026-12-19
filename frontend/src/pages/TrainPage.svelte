@@ -818,9 +818,12 @@
     --side: clamp(15rem, 22vw, 23rem);
     --side-r: clamp(17rem, 24vw, 26rem);
     --gap: clamp(1rem, 2vw, 2rem);
-    --bs: max(18rem, min(calc(100dvh - 14rem), calc(100vw - var(--side) - var(--side-r) - 2 * var(--gap) - 6rem)));
+    --pad: calc(8vw + 1.5rem); /* Seitenrand des Bandes (2 × 4vw) plus Scrollleiste */
+    --bs: max(18rem, min(calc(100dvh - 14rem), calc(100vw - var(--side) - var(--side-r) - 2 * var(--gap) - var(--pad))));
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, var(--side-r));
+    /* feste Spaltenbreiten, als Gruppe zentriert: schrumpft das Fenster, wird das Brett kleiner */
+    grid-template-columns: var(--side) var(--bs) var(--side-r);
+    justify-content: center;
     grid-template-areas: 'left center right';
     gap: var(--gap);
     align-items: start;
@@ -834,9 +837,8 @@
     border-radius: 1.25rem;
     background: var(--panel);
     grid-area: left;
-    justify-self: start;
-    width: 100%;
-    max-width: var(--side);
+    justify-self: stretch;
+    min-width: 0;
   }
   .center {
     grid-area: center;
@@ -844,15 +846,15 @@
   }
   .right {
     grid-area: right;
-    justify-self: end;
-    width: 100%;
-    max-width: var(--side-r);
+    justify-self: stretch;
+    min-width: 0;
   }
   /* mittlere Breite: Brett links, beide Spalten rechts untereinander */
   @media (max-width: 1100px) {
     .wrap {
-      --bs: max(18rem, min(calc(100dvh - 14rem), calc(100vw - 20rem - var(--gap) - 6rem)));
-      grid-template-columns: auto minmax(0, 1fr);
+      --bs: max(18rem, min(calc(100dvh - 14rem), calc(100vw - 20rem - var(--gap) - var(--pad))));
+      grid-template-columns: var(--bs) minmax(0, 1fr);
+      justify-content: stretch;
       grid-template-rows: auto 1fr;
       grid-template-areas: 'center right' 'center left';
     }
@@ -865,7 +867,7 @@
   /* schmal: alles untereinander, Brett volle Breite */
   @media (max-width: 760px) {
     .wrap {
-      --bs: calc(100vw - 2rem - 1.25rem); /* Puffer für die Scrollleiste */
+      --bs: 100%;
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas: 'center' 'right' 'left';
     }
