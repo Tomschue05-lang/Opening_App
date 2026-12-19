@@ -2,7 +2,7 @@
 // Unterstützt: ## und ### Überschriften, Absätze, Listen mit "- ", > Merksatz, **fett** und *kursiv*.
 // Der Text wird zuerst escaped, eigenes HTML aus den Inhalten ist also nicht möglich.
 
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
 function inline(s: string): string {
   return esc(s)

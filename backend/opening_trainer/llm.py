@@ -48,7 +48,7 @@ OPTIONS = {"num_ctx": NUM_CTX, "temperature": 0.4, "top_p": 0.8, "top_k": 20}
 CLAUDE_MODEL = "claude-opus-5-5"
 CLAUDE_MODEL_ENV = "TRAINER_CLAUDE_MODEL"
 CLAUDE_EFFORT_ENV = "TRAINER_CLAUDE_EFFORT"
-CLAUDE_MAX_TOKENS = 64000
+CLAUDE_MAX_TOKENS = 2000  # Kostenbremse (G5/S2)
 
 MAX_HISTORY = 10  # Nachrichten im Verlauf, die mitgeschickt werden
 MAX_HISTORY_CHARS = 12000
