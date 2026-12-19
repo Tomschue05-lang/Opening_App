@@ -24,9 +24,9 @@ Stand 19.12.2026, geplant auf dem Stand von `main` (746d886). **Was** die App le
 | B3 | Variationsvorschau ab der Abweichung | – | S | ✅ |
 | B4 | Hilfe-Fenster statt Fußnote, kleinere leere Zugliste | – | S | ✅ |
 | **E** | **Design-Überarbeitung (vor den neuen Seiten)** | | | |
-| E1 | ⚠ Design-Audit und Zielbild, Nutzer entscheidet | A1 | M | ⬜ |
+| E1 | ⚠ Design-Audit und Zielbild, Nutzer entscheidet | A1 | M | 🟡 auf `feature/e1-design-audit`, entschieden: Training nach C |
 | E2 | Design-Tokens und Aufräumen nach Audit | E1 | M | ⬜ |
-| E3 | App-Leiste mit Navigation zu den Modi | E2 | M | ⬜ |
+| E3 | App-Leiste mit Navigation zu den Modi | E2 | M | ⬜ (vorgezogen mit E6 auf `feature/e-design-c-training`) |
 | **C** | **Lernmodi** | | | |
 | C1 | Gemischt üben mit Auswahl der Openings | A2 | M | ✅ |
 | C2 | Perfektionieren-Modus | A2, C1 | L | 🟡 auf `feature/c2-perfektionieren` |

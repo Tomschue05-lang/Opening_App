@@ -186,3 +186,9 @@ Wunsch des Nutzers (19.12.2026): Das Design wirkt noch zu sehr nach KI-Vorlage. 
   - keine Deko-Pillen;
   - Hilfe zu Tastenkürzeln in einem „?“-Fenster statt als Fußnote.
 ---
+
+**Entscheidung des Nutzers (19.12.2026) nach dem Audit (E1, `docs/DESIGN.md`):**
+- **Trainingsseite nach Entwurf C „Brett zuerst“:** linke Spalte als getönte Fläche mit Titel, Fortschrittspunkten, Kernidee und Plänen mit Pfeil-Legende (grüner Pfeil = eigener Plan, roter Pfeil = Gegner); Sprechblase als Kopfzeile direkt am Brett; Bewertungsleiste **waagrecht unter dem Brett** (Abweichung von 10.6, vom Nutzer gewählt); rechte Karte als getönte Fläche mit Tabs „Züge“ / „KI-Chat“.
+- **App-Leiste im Stil von C** auf jeder Seite: links „Opening-Trainer“, in der Mitte ein Segment-Schalter mit „Openings“, „Wiederholen“, „Perfektionieren“, „Gegen Maia“, „Rating“; rechts Streak-Flammen, „?“ und Hell/Dunkel. Die heutige Startseite bleibt unverändert und ist der Tab „Openings“; die übrigen Tabs werden später gefüllt.
+- Entwürfe A und B werden nicht umgesetzt; der Rest des Designs bleibt vorerst, wie er ist.
+
