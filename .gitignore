@@ -4,3 +4,10 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 .claude/settings.local.json
+
+# Sounddateien von chess.com: nur lokal, nicht ins Repo (Rechte bei chess.com)
+frontend/public/sounds/
+
+# Arbeitskopien und Logs der Claude-Agenten
+.claude/worktrees/
+.claude/*.log

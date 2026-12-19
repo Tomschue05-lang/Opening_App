@@ -10,6 +10,11 @@ dependencies = [
     "chess>=1.11",
 ]
 
+[project.optional-dependencies]
+# Gegner Maia-2 (zieht PyTorch nach, ca. 1,4 GB; braucht Python 3.11/3.12):
+# uv run --python 3.12 --extra maia trainer
+maia = ["maia2>=0.11,<0.12"]
+
 [project.scripts]
 trainer = "opening_trainer.cli:main"
 
@@ -22,6 +27,11 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["backend/opening_trainer"]
+
+[tool.uv]
+# maia2 0.11 verlangt chess<2, die App braucht chess 2 (Kommentare als Liste).
+# maia2 nutzt nur Board, mirror und legal_moves; das funktioniert mit chess 2 (geprüft in D2).
+override-dependencies = ["chess>=2"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

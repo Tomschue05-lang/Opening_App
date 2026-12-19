@@ -140,8 +140,15 @@ async function get<T>(url: string): Promise<T> {
 export const api = {
   openings: () => get<{ openings: OpeningOverview[]; errors: string[] }>('/api/openings'),
   opening: (id: string) => get<Opening>(`/api/openings/${encodeURIComponent(id)}`),
-  mixed: (opening?: string) =>
-    get<MixedData>('/api/mixed' + (opening ? `?opening=${encodeURIComponent(opening)}` : '')),
+  /** Gemischter Modus: ein Opening, mehrere Openings oder einzelne Variationen (`opening/variation`); ohne Angabe alles. */
+  mixed: (opening?: string, openings?: string[], variations?: string[]) => {
+    const q = new URLSearchParams();
+    if (opening) q.set('opening', opening);
+    if (openings?.length) q.set('openings', openings.join(','));
+    if (variations?.length) q.set('variations', variations.join(','));
+    const qs = q.toString();
+    return get<MixedData>('/api/mixed' + (qs ? `?${qs}` : ''));
+  },
 };
 
 /** Macht aus einer Variation einen Baum mit einem Pfad, damit der Trainer nur ein Modell kennt. */

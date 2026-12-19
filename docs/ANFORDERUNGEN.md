@@ -1,6 +1,6 @@
 # Anforderungen: Opening-Trainer
 
-Stand: 19.12.2026 (neue Openings und Unter-Openings, siehe 3.1, 3.2, 8.3; davor das Zusammenführen von `segads-branch` und `toms-branch`, siehe 11). Dieses Dokument beschreibt, was die App fachlich und konzeptionell leisten soll, welche Entscheidungen schon gefallen sind und was noch offen ist. Es ist die Grundlage für jede weitere Arbeit an der App. Wird eine Anforderung umgesetzt oder geändert, wird dieses Dokument mitgepflegt.
+Stand: 19.12.2026 (neue Anforderungen in 4.7–4.10, 6, 7, 9.4 und 10.13, umgesetzt in Arbeitspaketen nach [TASKS.md](TASKS.md); neue Openings und Unter-Openings, siehe 3.1, 3.2, 8.3; davor das Zusammenführen von `segads-branch` und `toms-branch`, siehe 11). Dieses Dokument beschreibt, was die App fachlich und konzeptionell leisten soll, welche Entscheidungen schon gefallen sind und was noch offen ist. Es ist die Grundlage für jede weitere Arbeit an der App. Wird eine Anforderung umgesetzt oder geändert, wird dieses Dokument mitgepflegt.
 
 Status-Markierungen: ✅ umgesetzt · 🟡 teilweise umgesetzt · ⬜ offen
 
@@ -43,7 +43,8 @@ Ausgangspunkt war eine POC als einzelne HTML-Datei, [pirc-lernapp.html](../pirc-
   - unten die **Anzahl der Variationen**, die **Anzahl gelöster Variationen** und einen **Fortschrittsbalken**.
   - **Keine** Beschreibung und keine Zugfolge in der Kachel.
 - Klick auf eine Kachel öffnet die Opening-Seite.
-- **Unter-Openings** (z. B. Alapin-Variante unter Sizilianisch) haben eine eigene Kachel mit dem Zusatz „Teil von <Eltern-Opening>“ in gedämpfter Schrift; die Suche findet sie auch über den Namen des Eltern-Openings.
+- **Unter-Openings** (z. B. Alapin-Variante unter Sizilianisch) haben eine eigene Kachel, ohne Untertitel; die Suche findet sie auch über den Namen des Eltern-Openings.
+- **Alle Kacheln sind gleich aufgebaut** (Wunsch des Nutzers, 19.12.2026): Seite, Titel in einer Zeile (zu lang: „…“), unten fest „11 Variationen · 0 gelöst“ links und „zuletzt gestern“ / „noch nie geübt“ / „auffrischen“ rechts in derselben Zeile, darunter der Balken.
 
 ### 3.2 Opening-Seite ✅
 - Name und Beschreibung des Openings sowie der Button „Alle Variationen gemischt üben“, der nur dieses Opening mischt.
@@ -117,6 +118,33 @@ Inhaltlich fehlen bei Pirc noch „Warum“ und „So geht es weiter“, weil di
 
 Danach stehen zur Wahl: **Zur Analyse**, **Nochmal**, **Nächste Variation**.
 
+### 4.7 Perfektionieren ⬜ (Task C2)
+Wunsch des Nutzers: Ein Opening „perfektionieren“, also jede Variante einmal fehlerfrei aus dem Kopf spielen.
+- Es kommt **zufällig eine Variante** aus der Auswahl (ein Opening oder mehrere), die in dieser Sitzung noch nicht perfekt war, nie zweimal dieselbe hintereinander. Der Titel ist bis zum Ende verborgen.
+- **Ohne Hilfen:** kein Tipp, kein „Zug zeigen“, keine Erklärungen, keine Pfeile, keine Bewertungsleiste. Die Sprechblase zeigt nur ✓ oder ✗.
+- **Der erste falsche Zug beendet den Versuch.** Das Brett zeigt den richtigen Zug als Pfeil mit kurzer Erklärung. Danach „Nächste Variante“ oder „Diese nochmal“.
+- **Fehlerfrei bis zum Ende = perfekt.** Das Datum wird gespeichert. Fortschritt als „Perfekt 7 / 11“ mit einem Punkt je Variante.
+- Variationen und Opening-Kacheln zeigen den Perfekt-Status (Symbol, keine Pille).
+
+### 4.8 Zuletzt geübt und Wiederholung 🟡 (B2 ✅, C3 offen)
+- **Zuletzt geübt:** Für jedes Opening und jede Variation wird angezeigt, wann sie zuletzt geübt wurde, als „heute“, „gestern“, „vor 3 Tagen“, „vor 2 Wochen“ oder „noch nie geübt“ (Startseite, Opening-Seite, Trainingsseite). Gezählt wird jeder abgeschlossene Durchgang in jedem Modus. Nach mehr als 14 Tagen erscheint der Hinweis „auffrischen“.
+- **Heute fällig (verteilte Wiederholung):** Jede gespielte Variation bekommt einen nächsten Termin. Stufen 1, 3, 7, 14, 30, 60, 120 Tage. Fehlerfrei: eine Stufe hoch; 1–2 Fehler oder Tipps: Stufe bleibt; mehr Fehler: zurück auf 1 Tag.
+- Die Startseite zeigt, wie viele Linien heute fällig sind. „Wiederholen“ spielt jede fällige Variation **genau einmal** in zufälliger Reihenfolge, mit verborgenem Titel.
+
+### 4.9 Lernprinzipien (warum diese Modi)
+Die Modi folgen bewährten Lerntechniken. Neue Funktionen sollen mindestens eine davon stärken:
+- **Abrufen statt Lesen:** Man spielt die Züge selbst aus dem Gedächtnis; Texte sind kurz (10.10).
+- **Verteilt wiederholen:** Fällige Linien kommen nach wachsenden Abständen wieder (4.8).
+- **Mischen:** Im gemischten Modus und beim Wiederholen weiß man nicht, welche Linie kommt (6, 4.8).
+- **Fehler gezielt üben:** Züge, die oft falsch waren, kommen gezielt wieder (4.10).
+- **Erst ein Beispiel, dann selbst:** Neue Linien kann man sich zuerst ansehen (4.10).
+- **Prüfung ohne Hilfe:** Perfektionieren und das Spiel gegen Maia zeigen, ob es wirklich sitzt (4.7, 7).
+
+### 4.10 Schwachstellen, Ansehen, Plan-Quiz 🟡 (C4 und C5 ✅, C6 offen)
+- **Schwachstellen üben:** Jeder falsche Zug wird mit seiner Stelle gezählt, ein späterer richtiger Zug zählt ihn wieder herunter. Am Ende einer Linie steht „Noch unsicher: …“; auf der Opening-Seite startet „Schwachstellen üben“ die Variationen direkt vor den unsicheren Zügen.
+- **Erst ansehen:** Noch nie gespielte Variationen kann man zuerst Zug für Zug mit Erklärung und Pfeilen ansehen, ohne Wertung. Danach „Jetzt selbst spielen“.
+- **Plan-Quiz (optional):** Am Ende zeichnet man den Plan selbst als Pfeil, bevor die App ihn zeigt. Braucht ein eigenes Inhaltsfeld mit Frage und Lösung.
+
 ---
 
 ## 5. Analysemodus
@@ -142,19 +170,41 @@ Danach stehen zur Wahl: **Zur Analyse**, **Nochmal**, **Nächste Variation**.
 - Sieht das Repertoire in einer Stellung **zwei eigene Züge** vor, gelten im gemischten Modus **beide als richtig**, und es geht im jeweiligen Ast weiter. Die POC hatte genau hier Widersprüche: Je nach zufällig gezogener Aufgabe galt ein anderer Zug als richtig.
 - Am Ende erscheint die Zusammenfassung der Variation, in der man gelandet ist.
 - ⬜ **Offen:** Die Auswahl der gegnerischen Züge ist bisher gleich verteilt zufällig. Geplant ist eine Gewichtung nach realer Häufigkeit und Elo (siehe Abschnitt 7).
+- ✅ **Auswahl der Openings** (Wunsch des Nutzers, Task C1; Seite `#/mixed`, Auswahl in der URL als `#/mixed/s/<ids>`, Training `#/mixed/go/<ids>`): „Alle Openings gemischt üben“ öffnet zuerst eine Auswahl. Openings in zwei Spalten nach Weiß und Schwarz, alle Zeilen gleich breit und groß (ca. 3,75rem hoch); Unter-Openings nur innen eingerückt mit einem kleinen Verbindungsstrich, mit Schnellwahl Alle / Keine / Nur Weiß / Nur Schwarz und der Zahl der gewählten Variationen. Die Auswahl wird gemerkt und steht in der URL. Der Button auf der Opening-Seite startet weiterhin direkt mit diesem Opening.
 
 ---
 
-## 7. Menschlich spielender Gegner mit einstellbarer Elo ⬜
+## 7. Gegen Maia spielen: Elo-Regler, Theorie-Ende und Opening-Elo ⬜ (Tasks D1–D6)
 
-Der Gegner soll wie ein Mensch einer einstellbaren Spielstärke spielen, nicht wie eine abgeschwächte Engine. Die eingebaute Elo-Begrenzung von Stockfish (`UCI_Elo`) ist dafür ungeeignet: Sie spielt meist perfekt und streut dann zufällige Patzer ein.
+Wunsch des Nutzers: Das Repertoire gegen einen Gegner spielen, der **wie ein Mensch einer einstellbaren Elo** spielt, **bis man aus der Theorie ist**, und dafür **Elo-Punkte** bekommen: für eine gute Stellung am Ende und für viele Buchzüge.
 
-Vorgeschlagener Ansatz in drei Ebenen:
-1. **Innerhalb der Theorie: Häufigkeiten aus echten Partien.** Wenn der Gegner abweichen darf, wählt er Züge so oft, wie Spieler eines Ratingbereichs sie tatsächlich spielen. Die Daten kommen aus der Lichess-Datenbank, im Build-Schritt per Python vorberechnet, nur für die Stellungen des Repertoires und offline nutzbar. Ein erster Baustein ist umgesetzt: `trainer stats` lädt die Zahlen schon für die Übersichtsseiten (3.2a).
-2. **Nach der Theorie: Maia-2** (`pip install maia2`). Ein neuronales Netz, das menschliche Züge abhängig von der Elo vorhersagt, etwa im Bereich 1100 bis 2000. Es läuft im Python-Backend als optionales Extra, weil PyTorch groß ist. Damit wird „Nach der Linie weiterspielen gegen Bot (Elo X)“ möglich.
-3. **Analyse:** Stockfish in voller Stärke, wie bisher.
+### 7.1 Gegner: Maia
+- Der Gegner ist **Maia-2** ([CSSLab/maia2](https://github.com/CSSLab/maia2), `pip install maia2`), ein Netz, das menschliche Züge abhängig von der Elo vorhersagt. Die eingebaute Elo-Begrenzung von Stockfish (`UCI_Elo`) ist ungeeignet: Sie spielt meist perfekt und streut dann zufällige Patzer ein.
+- Maia läuft im **Python-Backend als optionales Extra**, weil PyTorch groß ist: `uv run --extra maia trainer`. Ohne Maia funktioniert die App wie bisher, der Modus zeigt dann, wie man ihn installiert.
+- Der Gegner **zieht nicht immer den wahrscheinlichsten Zug**, sondern wählt gewichtet nach den Wahrscheinlichkeiten von Maia, wie ein echter Mensch dieser Stärke. Wahlweise **bleibt er im Repertoire** (Maia gewichtet nur unter den Antworten, die das Repertoire kennt), bis das Repertoire endet.
+- **Messwerte aus dem Spike (D1, 19.12.2026):** maia2 0.11 mit torch 2.8 (CPU), Umgebung 1,4 GB, Modell `rapid` 280 MB (Download von Google Drive beim ersten Start), Laden 1 s, **etwa 17 ms pro Zug** auf CPU, rund 620 MB Arbeitsspeicher. Nur legale Züge, deterministisch. Elo in 11 Stufen (unter 1100, 1100–1999 in 100ern, ab 2000); Werte außerhalb werden still gekappt, daher Regler 1100–2000. Python 3.11/3.12 (nicht 3.13). **Lizenz MIT für Code und Gewichte** (laut [LICENSE](https://github.com/CSSLab/maia2/blob/main/LICENSE) und README von CSSLab), verträglich mit GPLv3.
+- **Die ersten 10 Halbzüge:** Maia-2 ist ohne die ersten 10 Halbzüge jeder Partie trainiert und spielt dort unbrauchbar (nach 1.e4 e5 z. B. Ke2). Deshalb wählt der Gegner bis Halbzug 10 aus dem Repertoire (oder nach Lichess-Häufigkeit), erst danach zieht Maia.
 
-Ein **Elo-Regler** in den Einstellungen steuert die Ebenen 1 und 2.
+### 7.2 Einstellungen
+- **Elo-Regler** für den Gegner, Vorbild ist der Regler für den Denkaufwand in Claude: Linie mit Stufenpunkten (1100 bis 2000 in 100er-Schritten), darüber groß die gewählte Zahl, an den Enden „Einsteiger“ und „Stark“, per Tastatur bedienbar. Die Wahl wird gespeichert.
+- Seite (Weiß / Schwarz / Zufall), welche eigenen Openings als Repertoire zählen, Gegner frei oder im Repertoire, und wie viele Züge nach der Theorie weitergespielt wird (0 / 3 / 6, Standard 3, damit man eine Abweichung des Gegners noch bestrafen kann).
+
+### 7.3 Partie und Theorie-Ende
+- Man zieht frei, jeder legale Zug ist erlaubt. Während der Partie gibt es **keine Hilfen**: keine Bewertungsleiste, keine Tipps, keine Erklärungen. Nach jedem eigenen Zug zeigt nur ein Symbol, ob es ein Repertoire-Zug, ein anderer Buchzug oder keiner war. Keine Rücknahme.
+- **Theorie** (das „Buch“) ist jede Stellung, die vorkommt in: dem eigenen Repertoire (alle Openings), den benannten Linien von Lichess ([lichess-org/chess-openings](https://github.com/lichess-org/chess-openings), rund 3.500 Linien, Lizenz CC0 vor dem Einbau prüfen) oder den meistgespielten Zügen aus `stats.json`. Stellungen werden ohne Zugzähler verglichen, damit Zugumstellungen erkannt werden.
+- Die Theorie endet mit dem ersten Zug, nach dem die Stellung in keiner Quelle mehr vorkommt, egal wer abweicht. Danach wird noch die eingestellte Zahl Züge gespielt, dann bewertet Stockfish die Endstellung. Spätestens nach 60 Halbzügen ist Schluss.
+
+### 7.4 Wertung: Opening-Elo
+- Ergebnis S zwischen 0 und 1 aus zwei Teilen:
+  - **Stellung am Ende (60 %):** Gewinnchance aus der Stockfish-Bewertung mit der Formel von Lichess, `1 / (1 + e^(−0,00368208 · cp))`, aus Sicht des Lernenden.
+  - **Buchzüge (40 %):** Anteil der eigenen Züge bis zum Theorie-Ende, die Buchzüge waren; Repertoire-Züge zählen voll, andere Buchzüge zu 80 %.
+- Wie beim Schach-Elo: erwartetes Ergebnis E aus der eigenen Elo und der des Gegners, Änderung `K · (S − E)`, K = 40 in den ersten 10 Partien, danach 20. Start bei 1200.
+- Es gibt eine **Gesamt-Elo** und eine **Elo je Opening** (das Repertoire-Opening, in dem die Partie die meisten eigenen Züge lief).
+- **Nach der Partie:** die Punkte groß („+12“) mit der Rechnung dahinter (Stellung am Ende, Buchzüge, erwartetes Ergebnis), wo die Theorie verlassen wurde und von wem, dazu „Zur Analyse“ und „Nochmal“. Eine Rating-Seite zeigt den Verlauf.
+- Die Gewichte sind erste Annahmen und werden nach etwa 20 Testpartien kalibriert. Die endgültigen Werte kommen hierher.
+
+### 7.5 Später
+- **Gemischter Modus mit echten Häufigkeiten:** Der Gegner wählt an Verzweigungen nicht gleich verteilt, sondern nach Maia bei der eingestellten Elo (dieselbe Funktion wie „im Repertoire bleiben“).
 
 ---
 
@@ -219,6 +269,11 @@ Zusätzlich (seit 19.12.2026) werden die **Pläne** geprüft:
 - Pfeile, Felder und Zug-Symbole zeichnet die App selbst (SVG über dem Brett). chessground ist nur noch für Figuren, Züge und Premoves zuständig, sein eigenes Zeichnen ist abgeschaltet.
 - **Lizenz:** Stockfish und chessground stehen unter GPLv3. Wer die App weitergibt, muss sie ebenfalls unter GPLv3 stellen.
 
+### 9.4 Fortschritt: Datenmodell v2 ⬜ (Task A2)
+- Der Fortschritt im `localStorage` wird erweitert (neuer Schlüssel `opening-trainer-v2`, alte Sterne werden übernommen): je Variation beste Sterne, Anzahl Durchgänge, zuletzt geübt, perfekt seit, Stufe und Termin der Wiederholung, unsichere Züge; dazu Einstellungen, gemerkte Auswahl, Elo gesamt und je Opening sowie die letzten 200 Partien gegen Maia.
+- Die Rechenlogik (Datum nach Kalendertagen, Wiederholung, Elo) liegt in eigenen Modulen ohne Svelte und ist mit vitest getestet.
+- Später mit Benutzerkonten im Backend (9.1); deshalb ist das Format als JSON exportierbar zu halten.
+
 ---
 
 ## 10. Design und Oberfläche
@@ -230,7 +285,7 @@ Stand 19.12.2026. Dieser Abschnitt beschreibt das verbindliche Aussehen und Verh
 - **Details mit Bewegung, aber dezent:** kleine, federnde Übergänge machen die Oberfläche hochwertig, ohne abzulenken. Vorbild war ein Referenzvideo des Nutzers zu „High Craft Transitions“ (siehe 10.9).
 - **Relative Größen:** alle Größen in `rem`, nicht in `px` (Ausnahme: 1px-Haarlinien und Media-Query-Breakpoints). Die Grundschrift skaliert mit der Bildschirmbreite: `clamp(0.875rem, 0.5rem + 0.6vw, 1.125rem)`, also etwa 14–18 px, rund 16 px bei 1280–1440 px Breite.
 - **Pillen nur, wo sie eine Funktion haben:** Buttons, Schalter, Suchleiste und der Filter Alle/Weiß/Schwarz sind Pillen. **Nicht** als Deko für Texte und Labels (z. B. „du spielst Weiß“ steht als schlichte Zeile, nicht als Pille), keine „A · B“-Zeilen überall, kein Karten-Baukasten, keine Großbuchstaben-Labels. (Beim Merge am 19.12.2026 so mit Tom abgestimmt.)
-- **Design-Skills** für Claude Code sind beim Kollegen installiert (`~/.claude/skills`): `frontend-design` (Anthropic), `design-taste-frontend` und `taste-copywriting` (taste-skill von Leonxlnx). Bei Design-Arbeit verwenden, wenn vorhanden.
+- **Design-Skills** für Claude Code: **`ui-ux-pro-max`** ([UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)), **`design-taste-frontend`** und **`taste-copywriting`** (taste-skill von Leonxlnx) sowie `frontend-design` (Anthropic). Bei jeder Design-Arbeit `ui-ux-pro-max` und den taste-skill verwenden (Wunsch des Nutzers, 19.12.2026). Installation: [TASKS.md](TASKS.md), Task A1.
 - **Bei Änderungen an der Oberfläche** will der Nutzer **erst eine Vorschau sehen**, bevor committet und gepusht wird.
 
 ### 10.2 Farben und Farbschema ✅
@@ -321,12 +376,19 @@ Wunsch des Nutzers: Das Brett war zu klein, und die Erklärungen standen zu ausf
   - **Pläne mit Pfeilen:** Enthält ein Plan `[%cal …]` oder `[%csl …]`, zeigt das Brett die Pfeile beim Darüberfahren, ein Klick hält sie fest. Weil sich die Pläne auf die Endstellung beziehen, geht das erst **nach der Linie** und in der Analyse. Vorher steht ein kurzer Hinweis.
   - **Am Ende klappt das Menü automatisch auf.** Im gemischten Modus gibt es das Menü erst, wenn feststeht, welche Variation es war.
   - Die **Einleitung** (`intro`) erscheint zum Start als „Deine Aufgabe“ in der Sprechblase über dem Brett, nicht in der Spalte.
-- **Rechte Spalte ohne Kasten:** Fortschritt als Text („Zug 5 von 10“) mit dünnem Balken, darunter die Züge als Tabelle (Nummer, Weiß, Schwarz), der letzte Zug hervorgehoben. Das Brett ist so groß, wie die Fensterhöhe erlaubt, ohne dass die Seite scrollt.
+- **Rechte Spalte als eine geordnete Karte** (19.12.2026, vorher lose Elemente ohne Ordnung), so hoch wie Sprechblase und Brett, von oben nach unten:
+  1. **Fortschritt:** „Fortschritt“ links, „3 / 10“ rechts, darunter ein dünner grüner Balken.
+  2. **Zugliste** als Tabelle (Nummer, Weiß, Schwarz), scrollt innen. Jeder Zug ist anklickbar und springt zu dieser Stellung. Der gezeigte Zug ist hervorgehoben. In der Analyse steht hier das Analyse-Panel.
+  3. **Navigationsleiste** mit Symbolen: Anfang, zurück, vor, Ende, dann abgesetzt Brett drehen und Ton an/aus.
+  4. **Aktionen:** im Training „Neu starten“ und „Gegnerzüge selbst ziehen“, nach der Linie „Zur Analyse“ (Hauptbutton), „Nochmal“, „Nächste“; in der Analyse „Nächste Variation“, „Endstellung“, „Nochmal“. Ganz unten der Hinweis zum Rechtsklick.
+  - Das Brett ist so groß, wie die Fensterhöhe erlaubt, ohne dass die Seite scrollt.
+- **Züge durchgehen** (19.12.2026), auch schon im Training: Pfeiltasten ← → (↑ Anfang, ↓ aktuelle Stellung, auch Pos1/Ende), die Buttons der Navigationsleiste oder ein Klick auf einen Zug. Im Training ist das ein **Rückblick**: Das Brett zeigt die frühere Stellung, die Sprechblase „Rückblick: 2... exd4“, ziehen, Tipp und Zug zeigen gehen erst wieder in der aktuellen Stellung. Zieht der Gegner, springt das Brett zurück zur aktuellen Stellung.
+- **Zug-Sounds** (19.12.2026) ähnlich wie bei chess.com: Holz-Klick beim Ziehen, härter beim Schlagen, doppelt bei der Rochade, mit hellem Ton bei Schach und Umwandlung, ein tiefer Ton bei einem falschen Zug, ein kurzer Akkord, wenn die Linie geschafft ist. Liegen Sounddateien in `frontend/public/sounds/` (`move-self`, `move-opponent`, `capture`, `castle`, `move-check`, `promote`, `illegal`, `game-end` als mp3), spielt die App diese ab, eigene und gegnerische Züge klingen dann unterschiedlich. Die Dateien von chess.com legt jeder **nur lokal** dort ab, sie sind in `.gitignore` und kommen nicht ins Repo, weil die Rechte bei chess.com liegen. Fehlen die Dateien, erzeugt der Browser einen ähnlichen Holz-Klick selbst (Web Audio, [sound.ts](../frontend/src/lib/sound.ts)). Ton an/aus in der Navigationsleiste, gespeichert im Browser.
   - Mittlere Breite (bis 1100 px): Brett links, beide Spalten rechts untereinander.
   - Schmal (bis 760 px, Handy): alles untereinander, Brett in voller Breite.
 - **Sprechblase über dem Brett (Coach):** ein Symbol (✓ richtig, ✗ falsch, i Info, ★ geschafft, beim Abschluss animiert, siehe 10.5), der Zug fett und **nur der erste Satz** des Kommentars. Der Zug-Präfix aus dem PGN („6...Sbd7: “) wird weggelassen. Der Rest des Kommentars lässt sich mit „mehr“ aufklappen. Am Ende stehen dort Sterne, Fehler und Tipps.
 - **Symbol auf dem Zielfeld** wie bei chess.com/Chessigma: grünes ✓ nach einem richtigen Zug, rotes ✗ nach einem falschen, gelbes ! bei einer Alternative, die „auch spielbar“ ist.
-- **Tipp, Zug zeigen, Brett drehen** stehen direkt unter dem Brett, in der Analyse die Navigation (⏮ ◀ ▶ ⏭).
+- **Tipp** und **Zug zeigen** stehen direkt unter dem Brett (nur im Training). Brett drehen und die Navigation sind in der rechten Karte.
 - In der **Analyse** zeigt die Sprechblase die Bewertung des eigenen Zugs („Fehler. Besser war …“).
 
 ### 10.7 Pfeile im Stil von chess.com, modern gezeichnet ✅
@@ -376,6 +438,26 @@ Wunsch des Nutzers: Konzepte und Linien sollen sich **ganz einfach lernen lassen
 - Die **Zugkommentare** in den Pirc-PGNs sind noch die langen Texte aus der POC und haben kaum Pfeile. Die Sprechblase zeigt nur den ersten Satz, aber kürzere Kommentare mit Pfeilen wären besser.
 - Bei Pirc fehlen „Warum“ (`why`, außer bei den Fallen) und „So geht es weiter“.
 - Optional: nach jedem eigenen Zug automatisch einen Pfeil zeigen, wenn der Kommentar keinen hat.
+
+### 10.13 Design-Überarbeitung: weg vom Vorlagen-Look ⬜ (Tasks B1, B3, B4, E1–E6)
+Wunsch des Nutzers (19.12.2026): Das Design wirkt noch zu sehr nach KI-Vorlage. **Das Brett bleibt, wie es ist.**
+- **Rechte Spalte der Trainingsseite etwas breiter** (etwa 17–26rem statt 13–21rem), ohne dass das Brett auf großen Bildschirmen kleiner wird.
+- **Erst ein Audit mit Zielbild** (`docs/DESIGN.md`, 2–3 Entwürfe), der Nutzer wählt aus, dann wird umgesetzt. Erste Befunde:
+  - Startseite mit 14 gleichen Kacheln samt Pillen-Tag, „0 gelöst“ und leerem Balken;
+  - ein schwebender Hell/Dunkel-Schalter ohne App-Leiste und ohne Navigation zu den Modi;
+  - unterstrichene Standard-Links in den Brotkrumen;
+  - gleiche Zugvorschau bei allen Variationen;
+  - leere linke Spalte im Training;
+  - zu kleine Beschriftungen;
+  - Rundungen und Schatten bunt gemischt.
+- **Zielrichtung:**
+  - eine App-Leiste mit den Modi (Openings, Wiederholen, Perfektionieren, Gegen Maia, Rating);
+  - eine Startseite, die zeigt, was heute zu tun ist;
+  - Kacheln mit kleinem Brett und Status (perfekt, zuletzt geübt);
+  - Opening-Seite mit Aktionen und Status je Variation;
+  - feste Design-Tokens für Abstände, Rundungen, Schatten und Schriftgrößen;
+  - keine Deko-Pillen;
+  - Hilfe zu Tastenkürzeln in einem „?“-Fenster statt als Fußnote.
 ---
 
 ---
@@ -391,6 +473,8 @@ Wunsch des Nutzers: Konzepte und Linien sollen sich **ganz einfach lernen lassen
 ---
 
 ## 12. Nächste Schritte (Vorschlag)
+
+Die Arbeitspakete mit Reihenfolge, Abhängigkeiten und Abnahmekriterien stehen in **[TASKS.md](TASKS.md)** (Stand 19.12.2026). Die Liste hier bleibt als Überblick:
 
 1. Eine echte PGN-Datei aus chess.com testen und den Import anpassen.
 2. Design und Oberfläche gemeinsam verfeinern (siehe Abschnitt 10).

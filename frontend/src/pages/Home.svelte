@@ -1,6 +1,6 @@
 <script lang="ts">
   import { api, type OpeningOverview } from '../lib/api';
-  import { progress } from '../lib/progress.svelte';
+  import { lastSeen, progress } from '../lib/progress.svelte';
   import { matches } from '../lib/motion';
   import SearchBar from '../components/SearchBar.svelte';
   import PillTabs from '../components/PillTabs.svelte';
@@ -21,7 +21,7 @@
     .catch((e) => (failed = String(e)))
     .finally(() => (loading = false));
 
-  const solved = (o: OpeningOverview) => Object.keys(progress.stars).filter((k) => k.startsWith(o.id + '/')).length;
+  const solved = (o: OpeningOverview) => Object.entries(progress.variations).filter(([k, r]) => r.stars > 0 && k.startsWith(o.id + '/')).length;
   const sideName = (s: string) => (s === 'w' ? 'Weiß' : 'Schwarz');
 
   // Suche über Name, Beschreibung, Seite und Gruppen; der Filter schränkt auf eine Seite ein
@@ -76,13 +76,17 @@
   {#each shown as o, i (o.id)}
     <a class="card handoff" style:animation-delay="{i * 60}ms" href="#/o/{o.id}">
       <span class="tag">{sideName(o.side)}</span>
-      <h2>{o.name}</h2>
-      {#if o.parent_name}<span class="parent">Teil von {o.parent_name}</span>{/if}
-      <div class="meta">
-        <span>{o.variation_count} Variationen</span>
-        <span>{solved(o)} gelöst</span>
-      </div>
-      <div class="bar"><i style:width="{o.variation_count ? (100 * solved(o)) / o.variation_count : 0}%"></i></div>
+      <h2 title={o.name}>{o.name}</h2>
+      {#if true}
+        {@const ls = lastSeen(o.id + '/')}
+        <div class="foot">
+          <div class="meta">
+            <span>{o.variation_count} Variationen · {solved(o)} gelöst</span>
+            <span class="seen" class:stale={ls.stale}>{ls.stale ? 'auffrischen' : ls.never ? 'noch nie geübt' : `zuletzt ${ls.text}`}</span>
+          </div>
+          <div class="bar"><i style:width="{o.variation_count ? (100 * solved(o)) / o.variation_count : 0}%"></i></div>
+        </div>
+      {/if}
     </a>
   {/each}
 </div>
@@ -135,20 +139,33 @@
   }
   .card h2 {
     margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .parent {
-    color: var(--mute);
-    font-size: 0.875rem;
-    margin-top: -0.25rem;
+  /* Zahlen, „zuletzt“ und Balken sitzen in jeder Kachel gleich weit unten */
+  .foot {
+    margin-top: auto;
+    padding-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
   }
   .card .tag {
     align-self: start;
+  }
+  .seen {
+    white-space: nowrap;
+  }
+  .seen.stale {
+    color: var(--warn);
+    font-weight: 600;
   }
   .meta {
     display: flex;
     justify-content: space-between;
     font-size: 0.875rem;
+    gap: 0.75rem;
     color: var(--mute);
-    margin-top: 0.5rem;
   }
 </style>
