@@ -7,6 +7,8 @@
   import { ownDeviation, previewText } from '../lib/preview';
   import { matches } from '../lib/motion';
   import SearchBar from '../components/SearchBar.svelte';
+  import PerfectMark from '../components/PerfectMark.svelte';
+  import { relDay } from '../lib/progress-core';
 
   let { openingId }: { openingId: string } = $props();
   let opening = $state<Opening | null>(null);
@@ -100,6 +102,7 @@
 
   <div class="tools handoff">
     <SearchBar bind:value={query} placeholder="Variationen suchen …" label="Variationen suchen" />
+    <a class="btn" href="#/perfect/{opening.id}">Perfektionieren</a>
     {#if weak.length}<button onclick={practiceWeak}>Schwachstellen üben ({weak.length})</button>{/if}
     {#if query}<span class="msg">{hits} von {opening.variations.length} Variationen</span>{/if}
   </div>
@@ -128,6 +131,7 @@
             <a href="#/o/{opening.id}/v/{v.id}">
               <span class="title">
                 {v.title}
+                {#if progress.variations[`${opening.id}/${v.id}`]?.perfect}<PerfectMark label="perfekt {relDay(progress.variations[`${opening.id}/${v.id}`].perfect)}" />{/if}
                 {#if v.side !== opening.side}<span class="tag">mit {v.side === 'w' ? 'Weiß' : 'Schwarz'}</span>{/if}
                 {#if v.draft}<span class="tag">Entwurf</span>{/if}
               </span>

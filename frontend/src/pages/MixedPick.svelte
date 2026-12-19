@@ -53,7 +53,10 @@
   <OpeningPicker
     {openings}
     bind:selected
-    starts={[{ label: 'Gemischt üben', onstart: (ids) => navigate('/mixed/go/' + ids.map(encodeURIComponent).join(',')) }]}
+    starts={[
+      { label: 'Perfektionieren', primary: false, onstart: (ids) => navigate('/perfect/' + ids.map(encodeURIComponent).join(',')) },
+      { label: 'Gemischt üben', onstart: (ids) => navigate('/mixed/go/' + ids.map(encodeURIComponent).join(',')) },
+    ]}
   />
 {/if}
 

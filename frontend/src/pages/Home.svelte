@@ -4,6 +4,8 @@
   import { matches } from '../lib/motion';
   import SearchBar from '../components/SearchBar.svelte';
   import PillTabs from '../components/PillTabs.svelte';
+  import PerfectMark from '../components/PerfectMark.svelte';
+  import { countPerfect } from '../lib/perfect-core';
 
   let openings = $state<OpeningOverview[]>([]);
   let loading = $state(true);
@@ -22,6 +24,7 @@
     .finally(() => (loading = false));
 
   const solved = (o: OpeningOverview) => Object.entries(progress.variations).filter(([k, r]) => r.stars > 0 && k.startsWith(o.id + '/')).length;
+  const perfectN = (o: OpeningOverview) => Math.min(o.variation_count, countPerfect(progress.variations, o.id + '/'));
   const sideName = (s: string) => (s === 'w' ? 'Weiß' : 'Schwarz');
 
   // Suche über Name, Beschreibung, Seite und Gruppen; der Filter schränkt auf eine Seite ein
@@ -75,7 +78,10 @@
   {/if}
   {#each shown as o, i (o.id)}
     <a class="card handoff" style:animation-delay="{i * 60}ms" href="#/o/{o.id}">
-      <span class="tag">{sideName(o.side)}</span>
+      <div class="top">
+        <span class="tag">{sideName(o.side)}</span>
+        {#if perfectN(o)}<span class="perf"><PerfectMark label="perfekt" /> {perfectN(o)} / {o.variation_count} perfekt</span>{/if}
+      </div>
       <h2 title={o.name}>{o.name}</h2>
       {#if true}
         {@const ls = lastSeen(o.id + '/')}
@@ -151,8 +157,24 @@
     flex-direction: column;
     gap: 0.5rem;
   }
-  .card .tag {
-    align-self: start;
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+  .top .tag {
+    margin: 0;
+  }
+  .perf {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+    color: var(--mute);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
   .seen {
     white-space: nowrap;
