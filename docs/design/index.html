@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Design-Entwürfe E1</title>
+<script>try{const t=localStorage.getItem('opening-trainer-entwurf-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>@font-face{font-family:'Inter Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(../../frontend/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(../../frontend/node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2) format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Bricolage Grotesque Variable';font-style:normal;font-display:swap;font-weight:200 800;src:url(../../frontend/node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfbf8,#141a17);--ink:light-dark(#121a16,#e8efe9);--mute:light-dark(#5a665f,#9aa8a0);--line:light-dark(#dde3df,#26302b);--panel:light-dark(#f1f3ee,#1c2420);--acc:light-dark(#1d5c43,#6cc79b);--accbg:light-dark(#e3f1ea,#16382a);--good:light-dark(#1f7a3f,#5fcf86);--bad:light-dark(#b3261e,#ff8a80);--warn:light-dark(#a86200,#f2b24c);--plan:light-dark(#15781b,#6cc79b);--threat:light-dark(#882020,#ff8a80);
+--sq-light:#ecebd6;--sq-dark:#7b9a5c;--font:'Inter Variable',Inter,system-ui,-apple-system,sans-serif;--font-head:'Bricolage Grotesque Variable','Inter Variable',system-ui,sans-serif;
+/* Token-Vorschlag (DESIGN.md) */
+--s-1:.25rem;--s-2:.5rem;--s-3:.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;
+--r-s:.5rem;--r-m:.75rem;--r-l:1rem;--r-pill:999px;
+--t-xs:.8125rem;--t-s:.875rem;--t-m:1rem;--t-l:1.125rem;--t-xl:1.375rem;--t-2xl:1.75rem;--t-3xl:clamp(2rem,1.2rem + 2.2vw,3rem);
+--e-1:0 1px 2px rgb(0 0 0/.06);--e-2:0 .375rem 1rem -.375rem rgb(0 0 0/.22);--e-3:0 1.25rem 2.5rem -1rem rgb(0 0 0/.35);
+--spring:cubic-bezier(.34,1.56,.64,1);--fire:#f2545b;--ice:#3fa9f5}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html{font-size:clamp(.875rem,.5rem + .6vw,1.125rem)}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3{margin:0;font-family:var(--font-head);letter-spacing:-.015em;line-height:1.15}
+.btn{font:600 .9375rem/1.2 var(--font);display:inline-flex;align-items:center;justify-content:center;gap:.375rem;min-height:2.75rem;padding:0 1.125rem;border-radius:var(--r-pill);border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;transition:scale .18s var(--spring),border-color .2s,background .2s;white-space:nowrap}
+.btn:hover{border-color:color-mix(in srgb,var(--ink) 28%,var(--line))}.btn:active{scale:.96}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--bg);box-shadow:var(--e-2)}
+.btn.ghost{background:none}.btn .ar{transition:translate .25s var(--spring)}.btn:hover .ar{translate:.1875rem 0}
+.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--plan);outline-offset:2px}
+.ibtn{all:unset;box-sizing:border-box;display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:var(--r-s);cursor:pointer;color:var(--ink)}
+.ibtn:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.ibtn svg{width:1.125rem;height:1.125rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* Schalter Hell/Dunkel wie in der App */
+.switch{appearance:none;position:relative;flex:none;width:3.25rem;height:1.875rem;padding:0;border:0;border-radius:var(--r-pill);background:color-mix(in srgb,var(--ink) 18%,var(--bg));box-shadow:inset 0 1px 2px rgb(0 0 0/.12);cursor:pointer;transition:background .25s}
+.switch .knob{position:absolute;top:.1875rem;left:.1875rem;width:1.5rem;height:1.5rem;border-radius:var(--r-pill);background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.25);display:grid;place-items:center;transition:left .38s var(--spring)}
+.switch[aria-checked=true]{background:color-mix(in srgb,var(--ink) 22%,var(--bg))}.switch[aria-checked=true] .knob{left:calc(100% - 1.6875rem)}
+.switch svg{width:.875rem;height:.875rem;fill:none;stroke:#2b2f2d;stroke-width:2;stroke-linecap:round}.switch[aria-checked=true] svg{fill:#2b2f2d;stroke:none}
+/* Streak-Flammen */
+.streak{display:flex;align-items:center;gap:.625rem;font:700 var(--t-s)/1 var(--font);font-variant-numeric:tabular-nums}
+.streak span{display:inline-flex;align-items:center;gap:.125rem}.streak svg{width:1.25rem;height:1.25rem}
+.streak .ice{font-size:var(--t-xs)}.streak .ice svg{width:1rem;height:1rem}
+.streak .fire b{color:light-dark(#c8323a,#ff8a80)}.streak .ice b{color:light-dark(#1f7fc4,#7cc4fa)}
+.streak .pop{animation:pop .5s var(--spring)}@keyframes pop{from{scale:.4}}
+/* Brett: Farben, Koordinaten, Pfeile wie in der App */
+.bd{position:relative;display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;width:100%;container-type:inline-size;user-select:none}
+.bd .sq{position:relative;background:var(--sq-light)}.bd .sq.d{background:var(--sq-dark)}
+.bd .sq.lm::after{content:'';position:absolute;inset:0;background:rgb(255 236 80/.42)}
+.bd .pc{position:absolute;inset:0;background:center/100% no-repeat;z-index:1}
+.bd .co{position:absolute;z-index:2;font:700 max(.5rem,2.3cqi)/1 var(--font)}.bd .co.r{left:.3em;top:.3em}.bd .co.f{right:.3em;bottom:.25em}
+.bd .sq .co{color:var(--sq-dark)}.bd .sq.d .co{color:var(--sq-light)}
+.bd svg.sh{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible}
+.mini{border-radius:var(--r-s);overflow:hidden}
+.ev{position:relative;border-radius:.375rem;overflow:hidden;background:#2b2b2b}.ev i{position:absolute;left:0;right:0;bottom:0;background:#f4f4f0;transition:height .35s}
+.ev .mid{position:absolute;left:0;right:0;top:50%;height:1px;background:#c33;opacity:.6}
+/* Leiste der Entwürfe (nicht Teil des Designs) */
+.dbar{position:fixed;left:.75rem;bottom:.75rem;z-index:50;display:flex;gap:.5rem;align-items:center;padding:.375rem .5rem .375rem .75rem;border-radius:var(--r-m);background:#1a1d1b;color:#e9ece9;font:500 .75rem/1.2 var(--font);box-shadow:var(--e-3);opacity:.92}
+.dbar a{text-decoration:underline;text-underline-offset:.15em}.dbar button{font:600 .75rem var(--font);border:1px solid #444;background:#2a2e2b;color:#e9ece9;border-radius:.375rem;padding:.25rem .5rem;cursor:pointer}.dbar button.on{background:#e9ece9;color:#1a1d1b}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}body{padding-bottom:3.5rem}
+@media(max-width:760px){.train{grid-template-columns:minmax(0,1fr)!important;--bs:calc(100vw - 4rem)!important}.train .center{order:1;width:100%!important}.train .side{order:2;height:auto!important}.train .left{order:3;grid-column:auto!important}.train .card{height:auto!important}.train .mt,.train .score,.train .msgs{max-height:40vh}.app nav,.mast nav,.seg{display:none!important}.dbar{font-size:.6875rem;left:.25rem;right:.25rem}}
+
+main{max-width:64rem;margin:0 auto;padding:var(--s-7) max(4vw,1rem)}header{display:flex;justify-content:space-between;align-items:start;gap:1rem}
+h1{font-size:var(--t-3xl)}.sub{color:var(--mute);font-size:var(--t-l);margin-top:var(--s-3);max-width:46rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-6);margin-top:var(--s-7)}article{display:flex;flex-direction:column;gap:var(--s-2);padding-top:var(--s-4);border-top:2px solid var(--ink)}
+.k{font:600 var(--t-s) var(--font);color:var(--acc)}article h2{font-size:var(--t-2xl)}.m{color:var(--mute);font-size:var(--t-s)}.lnk{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:auto;padding-top:var(--s-3)}
+.note{margin-top:var(--s-7);color:var(--mute);font-size:var(--t-s);display:grid;gap:.375rem}@media(max-width:800px){.grid{grid-template-columns:1fr}}</style></head><body><main>
+<header><div><h1>Design-Entwürfe</h1><p class="sub">Drei Richtungen für Startseite und Trainingsseite (Task E1). Das Brett ist in allen gleich wie in der App. Details und Entscheidungsliste: docs/DESIGN.md.</p></div><button class="switch" role="switch" aria-checked="false" aria-label="Dunkles Farbschema" data-theme-toggle><span class="knob"></span></button></header>
+<div class="grid"><article><p class="k">Entwurf A</p><h2>Werkbank</h2><p>Ruhiges Werkzeug wie Lichess: Liste statt Kacheln, Haarlinien statt Kästen, App-Leiste mit Unterstrich-Tabs.</p><p class="m">Nächste Weiterentwicklung des heutigen Stands, geringstes Risiko.</p><div class="lnk"><a class="btn pri" href="a-start.html">Startseite <span class="ar">→</span></a><a class="btn" href="a-training.html">Trainingsseite</a></div></article>
+<article><p class="k">Entwurf B</p><h2>Repertoire-Buch</h2><p>Dein Repertoire als Schachbuch: große Überschrift für heute, Inhaltsverzeichnis mit Kapitelnummern, Diagramm am Rand, Züge als kommentierte Notation.</p><p class="m">Am eigenständigsten, typografisch, ohne Karten.</p><div class="lnk"><a class="btn pri" href="b-start.html">Startseite <span class="ar">→</span></a><a class="btn" href="b-training.html">Trainingsseite</a></div></article>
+<article><p class="k">Entwurf C</p><h2>Brett zuerst</h2><p>Jedes Opening als Stellungsbild: Galerie aus Brettern, getönte Flächen ohne Linien, Navigation als Segment-Schalter, Pläne als Pfeil-Legende.</p><p class="m">Am visuellsten, stärkster Wiedererkennungswert.</p><div class="lnk"><a class="btn pri" href="c-start.html">Startseite <span class="ar">→</span></a><a class="btn" href="c-training.html">Trainingsseite</a></div></article></div>
+<div class="note"><p>Trainingsseiten: Unten links zwischen Anfang, Mitte und Ende umschalten; rechts oben die Tabs Züge und KI-Chat. Streak oben rechts: rote Flamme = Tage in Folge, blaue Flamme = Linien in Folge ohne Fehler.</p><p>Schriften kommen aus frontend/node_modules (npm install im Ordner frontend); fehlen sie, erscheint die Systemschrift. Fortschrittszahlen sind Beispieldaten.</p></div>
+</main><script>const FILES='abcdefgh';
+function parseFen(f){const m={};f.split(' ')[0].split('/').forEach((row,r)=>{let x=0;for(const c of row){if(/\d/.test(c))x+=+c;else{m[FILES[x]+(8-r)]=c;x++}}});return m}
+const COL={G:'#7fcf3a',R:'#f2545b',O:'#ffa600',B:'#3fa9f5'};
+function pos(sq,o){const f=sq.charCodeAt(0)-97,r=+sq[1]-1;return o==='white'?[f,7-r]:[7-f,r]}
+function arrow(a,b,o){const[x1,y1]=pos(a,o).map(v=>v+.5),[x2,y2]=pos(b,o).map(v=>v+.5);const dx=x2-x1,dy=y2-y1;const kn=(Math.abs(dx)==1&&Math.abs(dy)==2)||(Math.abs(dx)==2&&Math.abs(dy)==1);const pts=[];let fr;
+if(kn){const c=Math.abs(dx)>Math.abs(dy)?[x2,y1]:[x1,y2];const l=Math.hypot(c[0]-x1,c[1]-y1);pts.push([x1+(c[0]-x1)/l*.3,y1+(c[1]-y1)/l*.3],c);fr=c}else{const l=Math.hypot(dx,dy);pts.push([x1+dx/l*.3,y1+dy/l*.3]);fr=[x1,y1]}
+const lx=x2-fr[0],ly=y2-fr[1],ll=Math.hypot(lx,ly),ux=lx/ll,uy=ly/ll,tx=x2-ux*.06,ty=y2-uy*.06,bx=tx-ux*.4,by=ty-uy*.4;pts.push([bx+ux*.05,by+uy*.05]);
+const h=[[tx,ty],[bx-uy*.25,by+ux*.25],[bx+uy*.25,by-ux*.25]];const f=p=>p.map(q=>q.map(v=>v.toFixed(3)).join(',')).join(' ');return{line:f(pts),head:f(h)}}
+let fid=0;
+function drawBoard(el,s){const o=s.o||'white',m=parseFen(s.fen),lm=s.last?[s.last.slice(0,2),s.last.slice(2,4)]:[];let h='';
+for(let r=0;r<8;r++)for(let c=0;c<8;c++){const f=o==='white'?c:7-c,rk=o==='white'?7-r:r,sq=FILES[f]+(rk+1),d=(f+rk)%2===0;
+h+=`<div class="sq${d?' d':''}${lm.includes(sq)?' lm':''}">${m[sq]?`<div class="pc" style="background-image:url('${PIECES[m[sq]]}')"></div>`:''}${s.coords&&c===0?`<span class="co r">${rk+1}</span>`:''}${s.coords&&r===7?`<span class="co f">${FILES[f]}</span>`:''}</div>`}
+const id='sh'+(fid++);let sv=`<svg class="sh" viewBox="0 0 8 8"><defs><filter id="${id}" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy=".025" stdDeviation=".03" flood-opacity=".35"/></filter></defs>`;
+for(const a of s.arrows||[]){const g=arrow(a.slice(1,3),a.slice(3,5),o),col=COL[a[0]];sv+=`<g opacity=".9" filter="url(#${id})"><polyline points="${g.line}" fill="none" stroke="${col}" stroke-width=".19" stroke-linecap="round" stroke-linejoin="round"/><polygon points="${g.head}" fill="${col}" stroke="${col}" stroke-width=".07" stroke-linejoin="round"/></g>`}
+if(s.badge){const[x,y]=pos(s.badge.slice(-2),o),k=s.badge.split(':')[0];sv+=`<g transform="translate(${x+.84} ${y+.16})" filter="url(#${id})"><circle r=".19" fill="${k==='good'?'#5fb54a':k==='bad'?'#ef4444':'#f2b21b'}" stroke="#fff" stroke-width=".035"/>${k==='good'?'<path d="M-.085 .004L-.022 .066L.092 -.058" fill="none" stroke="#fff" stroke-width=".048" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M-.065 -.065L.065 .065M.065 -.065L-.065 .065" stroke="#fff" stroke-width=".048" stroke-linecap="round"/>'}</g>`}
+el.classList.add('bd');el.innerHTML=h+sv+'</svg>'}
+function boards(){document.querySelectorAll('[data-fen]').forEach(el=>drawBoard(el,{fen:el.dataset.fen,o:el.dataset.o,last:el.dataset.last,arrows:(el.dataset.arrows||'').split(',').filter(Boolean),coords:el.dataset.coords==='1'}))}
+/* Hell/Dunkel */
+const SUN='<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.6"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M3.4 12.6l.9-.9M11.7 4.3l.9-.9"/></svg>',MOON='<svg viewBox="0 0 16 16"><path d="M13.2 10.1A5.6 5.6 0 0 1 5.9 2.8a5.6 5.6 0 1 0 7.3 7.3z"/></svg>';
+function theme(){const k='opening-trainer-entwurf-theme';const sys=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';let t=localStorage.getItem(k)||sys;
+const apply=()=>{document.documentElement.dataset.theme=t;document.querySelectorAll('[data-theme-toggle]').forEach(b=>{b.setAttribute('aria-checked',t==='dark');b.querySelector('.knob').innerHTML=t==='dark'?MOON:SUN})};apply();
+document.querySelectorAll('[data-theme-toggle]').forEach(b=>b.onclick=()=>{t=t==='dark'?'light':'dark';localStorage.setItem(k,t);apply()})}
+const FLAME='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 22.5c-4.6 0-7.8-3.1-7.8-7.4 0-3.3 2-5.5 3.7-7.2.4 2 1.4 3.2 2.7 3.7-.4-3.5.9-6.8 3.9-9.6.3 3.6 2.3 5.8 3.8 7.8 1 1.4 1.9 3.1 1.9 5.3 0 4.4-3.5 7.4-8.2 7.4z"/><path fill="#fff" opacity=".55" d="M12 20.6c-1.9 0-3.4-1.3-3.4-3.2 0-1.5 1-2.7 2.1-3.5.2 1 .8 1.6 1.5 1.9-.1-1.7.4-3.1 1.6-4.3.4 1.8 1.6 2.8 2.2 3.9.3.6.5 1.3.5 2 0 1.9-2 3.2-4.5 3.2z"/></svg>';
+function streak(ice=4,popIce=false){document.querySelectorAll('[data-streak]').forEach(el=>{el.classList.add('streak');el.innerHTML=`<span class="fire" title="12 Tage in Folge geübt" style="color:var(--fire)">${FLAME}<b>12</b></span><span class="ice${popIce?' pop':''}" title="${ice} Linien in Folge fehlerfrei" style="color:var(--ice)">${FLAME}<b>${ice}</b></span>`})}
+theme()</script></body></html>

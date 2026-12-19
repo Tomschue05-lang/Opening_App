@@ -1,12 +1,20 @@
 <script lang="ts">
   import { fmtScore, scoreNum, whiteShare, type Score } from '../lib/engine';
 
-  let { score, turn, flipped }: { score?: Score; turn: 'w' | 'b'; flipped: boolean } = $props();
+  let { score, turn, flipped = false, horizontal = false }: { score?: Score; turn: 'w' | 'b'; flipped?: boolean; horizontal?: boolean } = $props();
 
   const share = $derived(whiteShare(score, turn));
   const whiteBetter = $derived(score ? scoreNum(score) >= 0 : true);
 </script>
 
+{#if horizontal}
+  <div class="hbar" title="Bewertung aus Sicht von Weiß">
+    <span>Weiß</span>
+    <div class="track" role="img" aria-label="Bewertung {score ? fmtScore(score) : 'offen'}"><i style:width="{share}%"></i></div>
+    <span>Schwarz</span>
+    <span class="num">{score ? fmtScore(score) : '–'}</span>
+  </div>
+{:else}
 <div class="evbar" class:flipped title="Bewertung aus Sicht von Weiß">
   <div class="white" style:height="{share}%"></div>
   <div class="mid"></div>
@@ -14,8 +22,35 @@
     <span class="label" class:top={whiteBetter === flipped} class:dark={whiteBetter}>{fmtScore(score)}</span>
   {/if}
 </div>
+{/if}
 
 <style>
+  .hbar {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font: 600 0.8125rem/1 var(--font);
+    color: var(--mute);
+  }
+  .track {
+    flex: 1;
+    height: 0.375rem;
+    border-radius: 999px;
+    overflow: hidden;
+    background: #2b2b2b;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .track i {
+    display: block;
+    height: 100%;
+    background: #f4f4f0;
+    transition: width 0.35s ease;
+  }
+  .num {
+    min-width: 2.5rem;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
   .evbar {
     position: relative;
     border-radius: 0.375rem;
@@ -62,7 +97,8 @@
     color: #222;
   }
   @media (prefers-reduced-motion: reduce) {
-    .white {
+    .white,
+    .track i {
       transition: none;
     }
   }

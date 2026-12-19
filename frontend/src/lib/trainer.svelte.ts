@@ -3,7 +3,7 @@
 import { Chess } from 'chess.js';
 import type { Key } from '@lichess-org/chessground/types';
 import type { ArrowKind, Side, TreeNode } from './api';
-import { de, promotionFor, START_FEN, tryMove } from './chess';
+import { de, moveNo, promotionFor, START_FEN, tryMove } from './chess';
 import { KIND_COLOR, type Badge, type Shape } from './shapes';
 
 const PIECE: Record<string, string> = {
@@ -33,6 +33,19 @@ export interface TrainerOptions {
   start?: number; // vorgespielte Halbzüge
   bothSides?: () => boolean;
   opponentDelay?: number;
+  /** false = ohne Hilfen (Perfektionieren): kein Tipp, kein „Zug zeigen“, keine Kommentare und Pfeile. */
+  assist?: boolean;
+  /** true = der erste falsche Zug beendet den Versuch (phase 'failed', expectedMove zeigt den richtigen Zug). */
+  strict?: boolean;
+}
+
+/** Der Zug, den die Linie erwartet hätte (nach dem Scheitern im strengen Modus). */
+export interface ExpectedMove {
+  san: string;
+  from: string;
+  to: string;
+  ply: number;
+  comment: string;
 }
 
 export class Trainer {
@@ -42,6 +55,8 @@ export class Trainer {
 
   readonly side: Side;
   readonly mixed: boolean;
+  readonly assist: boolean;
+  readonly strict: boolean;
   private bothSides: () => boolean;
   private delay: number;
 
@@ -50,7 +65,9 @@ export class Trainer {
   version = $state(0);
   played = $state<PlayedMove[]>([]);
   sanHistory: string[] = [];
-  phase = $state<'play' | 'done'>('play');
+  phase = $state<'play' | 'done' | 'failed'>('play');
+  /** Nach dem ersten Fehler im strengen Modus: der richtige Zug. */
+  expectedMove = $state<ExpectedMove | null>(null);
   feedback = $state<Feedback | null>(null);
   shapes = $state<Shape[]>([]);
   /** Symbol auf dem Zielfeld: ✓ richtig, ✗ falsch. */
@@ -72,13 +89,15 @@ export class Trainer {
     this.mixed = opts.mixed;
     this.bothSides = opts.bothSides ?? (() => false);
     this.delay = opts.opponentDelay ?? 550;
+    this.assist = opts.assist ?? true;
+    this.strict = opts.strict ?? false;
 
     for (let i = 0; i < (opts.start ?? 0) && this.node.children.length; i++) {
       this.advance(this.node.children[0], true);
     }
     if (opts.start) {
       const c = this.node.comment;
-      this.feedback = { kind: 'info', title: 'Die Partie ist bis hier vorgespielt. Du bist am Zug.', text: c };
+      this.feedback = { kind: 'info', title: 'Die Partie ist bis hier vorgespielt. Du bist am Zug.', text: this.assist ? c : undefined };
     }
     this.continue();
   }
@@ -139,7 +158,7 @@ export class Trainer {
       if (this.hintLevel === 0 && !this.showing) this.rightPlies.push(this.game.history().length);
       this.hintLevel = 0;
       this.advance(match, false);
-      this.feedback = { kind: 'good', title: de(m.san), text: match.comment };
+      this.feedback = { kind: 'good', title: de(m.san), text: this.assist ? match.comment : undefined };
       this.badge = { square: m.to, kind: 'good' };
       this.continue();
       return true;
@@ -149,6 +168,10 @@ export class Trainer {
     this.errors++;
     this.wrongPlies.push(this.game.history().length);
     const alt = this.expected.flatMap((c) => c.alternatives ?? []).find((a) => a.uci === uci);
+    if (this.strict) {
+      this.fail(from, to, alt?.verdict === 'ok');
+      return false;
+    }
     let text: string;
     if (alt?.comment) text = alt.comment;
     else if (alt?.verdict === 'ok') text = `${de(m.san)} ist auch spielbar, aber in dieser Linie lernst du einen anderen Zug. Versuch es noch einmal.`;
@@ -163,6 +186,30 @@ export class Trainer {
     return false;
   }
 
+  /** Strenger Modus: Versuch beendet, der richtige Zug als Pfeil, seine Erklärung in der Sprechblase. */
+  private fail(from: string, to: string, playable: boolean) {
+    clearTimeout(this.timer);
+    this.opponentThinking = false;
+    this.phase = 'failed';
+    const target = this.expected[0];
+    const e = target && tryMove(new Chess(this.fen), target.san!);
+    const ply = this.sanHistory.length;
+    this.expectedMove = e ? { san: e.san, from: e.from, to: e.to, ply, comment: target.comment ?? '' } : null;
+    const label = e ? `${moveNo(ply)}${de(e.san)}` : '';
+    this.feedback = {
+      kind: 'bad',
+      title: e ? (playable ? `Auch spielbar, aber hier kommt ${label}.` : `Richtig war ${label}.`) : 'Das war nicht der Zug dieser Linie.',
+      text: target?.comment || 'Der Pfeil zeigt den richtigen Zug.',
+    };
+    this.shapes = [
+      { orig: from, color: KIND_COLOR.wrong },
+      { orig: to, color: KIND_COLOR.wrong },
+      ...(e ? [{ orig: e.from, dest: e.to, color: KIND_COLOR.plan }] : []),
+    ];
+    this.badge = { square: to, kind: playable ? 'alt' : 'bad' };
+    this.version++;
+  }
+
   private advance(child: TreeNode, pre: boolean) {
     const m = tryMove(this.game, child.san!);
     if (!m) throw new Error(`Repertoire-Zug ${child.san} ist hier illegal`);
@@ -172,7 +219,7 @@ export class Trainer {
     this.lastMove = [m.from as Key, m.to as Key];
     this.fen = this.game.fen();
     // Hat ein Gegnerzug keinen eigenen Kommentar, bleiben Erklärung und Pfeile zum eigenen Zug stehen.
-    const shapes = this.noteShapes(child);
+    const shapes = this.assist ? this.noteShapes(child) : [];
     if (pre || shapes.length || child.comment || child.color === this.side) this.shapes = shapes;
     this.badge = undefined;
   }
@@ -205,12 +252,12 @@ export class Trainer {
     // Gemischt: zufällig unter den Repertoire-Antworten des Gegners (später gewichtet nach Häufigkeit / Elo)
     const child = this.mixed ? options[Math.floor(Math.random() * options.length)] : options[0];
     this.advance(child, false);
-    if (child.comment) this.feedback = { kind: 'info', title: de(child.san!), text: child.comment };
+    if (child.comment && this.assist) this.feedback = { kind: 'info', title: de(child.san!), text: child.comment };
     this.continue();
   }
 
   hint() {
-    if (!this.userTurn) return;
+    if (!this.assist || !this.userTurn) return;
     const target = this.expected[0];
     const g = new Chess(this.fen);
     const m = tryMove(g, target.san!);
@@ -230,7 +277,7 @@ export class Trainer {
   }
 
   showMove() {
-    if (!this.userTurn) return;
+    if (!this.assist || !this.userTurn) return;
     const target = this.expected[0];
     const g = new Chess(this.fen);
     const m = tryMove(g, target.san!);

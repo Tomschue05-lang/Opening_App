@@ -1,0 +1,161 @@
+# Anforderungen: Seiten, Training, Analyse, gemischter Modus
+
+Teil der [Anforderungen](../ANFORDERUNGEN.md). Abschnittsnummern wie im Gesamtdokument, damit Verweise wie „10.5“ gültig bleiben.
+
+## 3. Navigation und Seiten
+
+### 3.1 Startseite ✅
+- Überschrift „Opening-Trainer“, darunter ein kurzer Untertitel.
+- Der Button **„Alle Openings gemischt üben“** steht **rechtsbündig in derselben Zeile wie die Überschrift**, vertikal mittig.
+- Darunter eine **Suchleiste** („Openings suchen …“, ⌘K / Strg+K oder `/` springt hinein) und rechts daneben ein Filter **Alle / Weiß / Schwarz**. Die Suche findet Openings über Name, Beschreibung, Seite und Gruppen, ohne Rücksicht auf Groß-/Kleinschreibung und Umlaute. Passt nichts, erscheint ein Hinweis.
+- Darunter eine **Kachel pro Opening**. Die Kacheln sind bewusst kompakt und zeigen nur:
+  - oben hervorgehoben **nur „Weiß“ oder „Schwarz“**, ohne „mit“ und ohne „Entwurf“,
+  - den **Namen** des Openings,
+  - unten die **Anzahl der Variationen**, die **Anzahl gelöster Variationen** und einen **Fortschrittsbalken**.
+  - **Keine** Beschreibung und keine Zugfolge in der Kachel.
+- Klick auf eine Kachel öffnet die Opening-Seite.
+- **Unter-Openings** (z. B. Alapin-Variante unter Sizilianisch) haben eine eigene Kachel, ohne Untertitel; die Suche findet sie auch über den Namen des Eltern-Openings.
+- **Alle Kacheln sind gleich aufgebaut** (Wunsch des Nutzers, 19.12.2026): Seite, Titel in einer Zeile (zu lang: „…“), unten fest „11 Variationen · 0 gelöst“ links und „zuletzt gestern“ / „noch nie geübt“ / „auffrischen“ rechts in derselben Zeile, darunter der Balken.
+
+### 3.2 Opening-Seite ✅
+- Name und Beschreibung des Openings sowie der Button „Alle Variationen gemischt üben“, der nur dieses Opening mischt.
+- Eine **Suchleiste** für die Variationen: findet über Titel, Einleitung, Gruppe und Züge, in deutscher wie englischer Notation (z. B. „Sf3“ oder „Nf3“). Angezeigt wird, wie viele Variationen passen.
+- Die Variationen werden **nach Gruppen** aufgelistet. Jede Variation zeigt Titel, die ersten Züge als Vorschau, ihre Länge in Zügen und die erreichten Sterne.
+- Klick auf eine Variation startet das Training dieser Linie.
+
+- **Unter-Openings** erscheinen in der Gruppe, zu der sie gehören, als eigener Eintrag mit grünem Rahmen: Name, Anzahl Variationen mit Pfeil „→“, Beschreibung und „mit Weiß/Schwarz“, wenn die Seite abweicht. Klick öffnet die Opening-Seite des Unter-Openings; die Brotkrumen zeigen Openings › Eltern › Unter-Opening (auch auf der Trainingsseite). Wunsch des Nutzers (19.12.2026): Openings mit sehr vielen Buchzügen spalten sich eine Ebene tiefer auf, z. B. Sizilianisch › Alapin.
+
+### 3.2a Übersichtsseite je Opening ✅
+Wunsch des Nutzers (19.12.2026): Für jedes Opening, auch für Unter-Openings, gibt es eine Übersichtsseite (`#/o/<id>/uebersicht`). Sie wird auf der Opening-Seite über einen Eintrag im Stil einer Variation geöffnet („Übersicht: Konzepte und Pläne“, grüner Rahmen, über der Suche).
+- **Primär Text**, ergänzt durch Diagramme: Merksatz, Die Idee, Bauernhebel, Wichtige Felder, Stärken, Schwächen, Langfristige Chancen, Risiken. Zwei bis drei Bretter mit Pfeilen und markierten Feldern stehen rechts neben ihrem Abschnitt, mit Bildunterschrift.
+- Oben eine Zeile mit Sprungmarken zu den Abschnitten. Die Bretter sind nicht spielbar, Rechtsklick-Zeichnen funktioniert.
+- **Was gespielt wird** (nach „Die Idee“): meistgespielte Züge ab der gemeinsamen Anfangsstellung aller Variationen, jeweils mit Anteil, Partienzahl und einem Balken Siege Weiß / Remis / Siege Schwarz in Prozent; dazu die acht meistgespielten Linien (6 Halbzüge) mit denselben Balken und ein Brett mit den drei häufigsten Zügen als blaue Pfeile. Züge und Linien, die in den eigenen Variationen vorkommen, tragen den Hinweis „Repertoire“.
+- Datenquelle ist die Lichess-Eröffnungsdatenbank (JSON-API), im Voraus mit `uv run trainer stats` geladen und als `stats.json` gespeichert, damit die App offline bleibt. Ohne Token sind es **Meisterpartien** (die Datenbank der Online-Partien verlangt seit 2026 ein Lichess-API-Token); mit `LICHESS_TOKEN` die Online-Partien mit Elo 1600–2200. Zugumstellungen werden zusammengefasst. Wo die gemeinsame Anfangsstellung zu früh liegt, setzt `stats_from` in der `opening.toml` die Ausgangsstellung (Vienna ab 3.f4, Alien ab 5.Sg5, Pirc ab 3...g6, Königsindisch ab 4...d6). Bei Gambits, die Meister selten spielen (Danish, Englund, Alien), gibt es nur wenige Partien; die Seite weist darauf hin.
+- Format: `content/<id>/overview.md`, siehe [content/README.md](../../content/README.md). `validate` prüft die Diagramme (legale Züge, Pfeile passend zur Stellung).
+
+### 3.3 Allgemein ✅
+- **Hell/Dunkel-Schalter** oben rechts auf jeder Seite. Ohne eigene Wahl gilt die Systemeinstellung; die Wahl wird im Browser gespeichert.
+- **Kein Notationshinweis** am Seitenende, auf keiner Seite (entfernt am 19.12.2026).
+- Navigation über Hash-URLs, z. B. `#/`, `#/o/pirc`, `#/o/pirc/v/g1`, `#/mixed`, `#/mixed/pirc`.
+
+### 3.4 Verworfener Entwurf (zur Info)
+Am 19.12.2026 wurde ausprobiert: eine Seitenleiste links mit „Start“ und „Opening Trainer“, eine eigene Startseite mit Platzhalter-Icon, auf der Trainer-Seite zwei aufklappbare Buttons „Weiß“ und „Schwarz“ mit den Kacheln darunter und große Zurück-Buttons statt Brotkrumen-Links. Der Nutzer hat diesen Stand **komplett zurückgenommen**. Er ist nicht beauftragt, darf aber als Idee wieder aufgegriffen werden, wenn der Nutzer danach fragt.
+
+---
+
+## 4. Trainingsmodus (eine Variation)
+
+### 4.1 Ablauf ✅
+1. Der Lernende spielt seine Seite. Das Brett ist so gedreht, dass seine Seite unten steht.
+2. Die Züge des Gegners spielt der Trainer automatisch nach einer kurzen Verzögerung (ca. 0,5 s).
+3. Eine Variation kann **vorgespielte Züge** haben (`start`). Diese laufen automatisch ab, danach erscheint der Hinweis „Die Partie ist bis hier vorgespielt“.
+4. Die Zugfolgen dürfen **lang** sein. Die Linie endet an der Stelle, die wir als sinnvoll gepflegt haben, typischerweise nach 10 bis 70 Halbzügen.
+5. Ziehen geht per Drag & Drop oder per Klick auf Figur und Zielfeld. **Premoves** sind möglich, während der Gegner zieht.
+6. Option „Auch die Züge des Gegners selbst ziehen“: Der Lernende zieht dann für beide Seiten.
+
+### 4.2 Falsche Züge ✅
+- Ein Zug, der nicht der Linie entspricht, wird **nicht ausgeführt**. Die Figur springt zurück, Start- und Zielfeld werden kurz rot markiert, und der Fehler wird gezählt.
+- Ist der Zug als **Alternative** gepflegt, erscheint deren Erklärung:
+  - „auch spielbar“: z. B. „…ist auch spielbar, aber in dieser Linie lernst du einen anderen Zug“,
+  - „Fehler“: der gepflegte Kommentar, warum der Zug schwächer ist.
+- Sonst erscheint ein allgemeiner Hinweis, dass es einen Tipp gibt.
+
+### 4.3 Tipps ✅
+Tipps kommen in drei Stufen, jeder Klick auf „Tipp“ geht eine Stufe weiter:
+1. **Text:** der gepflegte Tipp oder, falls keiner gepflegt ist, „Ziehe mit einem Springer“ o. Ä.
+2. **Figur markieren:** Die Figur, die ziehen muss, wird markiert.
+3. **Pfeil:** Der Zug wird als Pfeil gezeigt, gespielt wird er aber selbst.
+
+Zusätzlich führt „Zug zeigen“ den Zug direkt aus. Das zählt wie zwei Tipps.
+
+### 4.4 Erklärung nach jedem Zug ✅
+- Nach einem **richtigen** Zug erscheint kurz die **Idee des Zuges**, also warum man ihn spielt.
+- Auch zu **Zügen des Gegners** kann ein Kommentar erscheinen, z. B. welche Drohung er aufstellt.
+- Kommentare können **Pfeile** (grün = eigener Plan, rot = Idee des Gegners, orange = wichtig) und **markierte Felder** auf das Brett zeichnen.
+- Die Erklärung steht **in einer Sprechblase über dem Brett**, nicht in der Seitenleiste (siehe 10.6). Hat ein Gegnerzug keinen eigenen Kommentar, bleiben Erklärung und Pfeile zum eigenen Zug stehen.
+
+### 4.5 Abschluss und Wertung ✅
+- Ist die Linie geschafft, wird sie gewertet: **3 Sterne** ohne Fehler und Tipps, **2 Sterne** bei höchstens 2 Fehlern oder Tipps, sonst **1 Stern**. Angezeigt werden auch die Anzahl der Fehler und die Anzahl der Tipps.
+- Der Fortschritt wird gespeichert, je Variation die beste Sternzahl.
+
+### 4.6 Zusammenfassung am Ende ✅ (Inhalte 🟡)
+Nach dem Abschluss klappt links das Menü der Variation mit einem kurzen Überblick auf (siehe 10.6):
+- **Warum diese Züge:** was die Idee der gespielten Linie war.
+- **Deine nächsten Ideen:** Angriffs- und Verteidigungsideen der eigenen Seite.
+- **Ideen des Gegners:** worauf man achten muss.
+- **So geht es weiter:** wie man die Fortsetzung spielt.
+
+Inhaltlich fehlen bei Pirc noch „Warum“ und „So geht es weiter“, weil die POC sie nicht hatte. Die Pläne sind übernommen.
+
+Danach stehen zur Wahl: **Zur Analyse**, **Nochmal**, **Nächste Variation**.
+
+### 4.7 Perfektionieren ⬜ (Task C2)
+Wunsch des Nutzers: Ein Opening „perfektionieren“, also jede Variante einmal fehlerfrei aus dem Kopf spielen.
+- Es kommt **zufällig eine Variante** aus der Auswahl (ein Opening oder mehrere), die in dieser Sitzung noch nicht perfekt war, nie zweimal dieselbe hintereinander. Der Titel ist bis zum Ende verborgen.
+- **Ohne Hilfen:** kein Tipp, kein „Zug zeigen“, keine Erklärungen, keine Pfeile, keine Bewertungsleiste. Die Sprechblase zeigt nur ✓ oder ✗.
+- **Der erste falsche Zug beendet den Versuch.** Das Brett zeigt den richtigen Zug als Pfeil mit kurzer Erklärung. Danach „Nächste Variante“ oder „Diese nochmal“.
+- **Fehlerfrei bis zum Ende = perfekt.** Das Datum wird gespeichert. Fortschritt als „Perfekt 7 / 11“ mit einem Punkt je Variante.
+- Variationen und Opening-Kacheln zeigen den Perfekt-Status (Symbol, keine Pille).
+
+### 4.8 Zuletzt geübt und Wiederholung 🟡 (B2 ✅, C3 offen)
+- **Zuletzt geübt:** Für jedes Opening und jede Variation wird angezeigt, wann sie zuletzt geübt wurde, als „heute“, „gestern“, „vor 3 Tagen“, „vor 2 Wochen“ oder „noch nie geübt“ (Startseite, Opening-Seite, Trainingsseite). Gezählt wird jeder abgeschlossene Durchgang in jedem Modus. Nach mehr als 14 Tagen erscheint der Hinweis „auffrischen“.
+- **Heute fällig (verteilte Wiederholung):** Jede gespielte Variation bekommt einen nächsten Termin. Stufen 1, 3, 7, 14, 30, 60, 120 Tage. Fehlerfrei: eine Stufe hoch; 1–2 Fehler oder Tipps: Stufe bleibt; mehr Fehler: zurück auf 1 Tag.
+- Die Startseite zeigt, wie viele Linien heute fällig sind. „Wiederholen“ spielt jede fällige Variation **genau einmal** in zufälliger Reihenfolge, mit verborgenem Titel.
+
+### 4.9 Lernprinzipien (warum diese Modi)
+Die Modi folgen bewährten Lerntechniken. Neue Funktionen sollen mindestens eine davon stärken:
+- **Abrufen statt Lesen:** Man spielt die Züge selbst aus dem Gedächtnis; Texte sind kurz (10.10).
+- **Verteilt wiederholen:** Fällige Linien kommen nach wachsenden Abständen wieder (4.8).
+- **Mischen:** Im gemischten Modus und beim Wiederholen weiß man nicht, welche Linie kommt (6, 4.8).
+- **Fehler gezielt üben:** Züge, die oft falsch waren, kommen gezielt wieder (4.10).
+- **Erst ein Beispiel, dann selbst:** Neue Linien kann man sich zuerst ansehen (4.10).
+- **Prüfung ohne Hilfe:** Perfektionieren und das Spiel gegen Maia zeigen, ob es wirklich sitzt (4.7, 7).
+
+### 4.10 Schwachstellen, Ansehen, Plan-Quiz 🟡 (C4 und C5 ✅, C6 offen)
+- **Schwachstellen üben:** Jeder falsche Zug wird mit seiner Stelle gezählt, ein späterer richtiger Zug zählt ihn wieder herunter. Am Ende einer Linie steht „Noch unsicher: …“; auf der Opening-Seite startet „Schwachstellen üben“ die Variationen direkt vor den unsicheren Zügen.
+- **Erst ansehen:** Noch nie gespielte Variationen kann man zuerst Zug für Zug mit Erklärung und Pfeilen ansehen, ohne Wertung. Danach „Jetzt selbst spielen“.
+- **Plan-Quiz (optional):** Am Ende zeichnet man den Plan selbst als Pfeil, bevor die App ihn zeigt. Braucht ein eigenes Inhaltsfeld mit Frage und Lösung.
+
+---
+
+## 4a. Serien (Streak-Flammen) ⬜ (Task F3, Branch `feature/f3-streak-flammen`)
+Wunsch des Nutzers (19.12.2026): Oben rechts auf jeder Seite, neben dem Hell/Dunkel-Schalter:
+- **rote Flamme mit Zahl:** Tage in Folge, an denen die App geöffnet wurde (es gibt noch keine Konten; ein ausgelassener Tag setzt auf 1 zurück);
+- **kleinere blaue Flamme mit Zahl:** Linien in Folge ohne Fehler und ohne Tipp; ein falscher Zug setzt sie sofort auf 0.
+- Die Zahl poppt beim Steigen kurz auf; die Bestwerte stehen im Tooltip. Gespeichert unter eigenem Schlüssel im Browser.
+
+---
+
+## 5. Analysemodus
+
+### 5.1 Umgesetzt ✅
+- Die Analyse beginnt in der Endstellung der Linie. Man kann frei für beide Seiten weiterziehen und mit den Pfeiltasten oder den Buttons vor- und zurückgehen. Die Zugliste ist anklickbar, und Abweichungen von der gelernten Linie werden markiert.
+- **Bewertungsleiste** neben dem Brett: zeigt, wer besser steht. Sie ist auch schon während des Trainings sichtbar.
+- **Die 4 besten Züge** von Stockfish, jeweils mit Bewertung und Hauptvariante in deutscher Notation. Ein Klick spielt den Zug. Die Züge werden zusätzlich als blaue Pfeile auf dem Brett gezeigt und lassen sich ausblenden.
+- **Bewertung des eigenen Zugs:** bester Zug, guter Zug, ungenau, Fehler oder grober Fehler, dazu was Stockfish gespielt hätte und wie viele Bauern der Zug kostet.
+- Stockfish 19 läuft **lokal im Browser** (WASM, „lite single-threaded“), ohne CDN und offline-fähig.
+
+### 5.2 Offen ⬜
+- **Automatisch erzeugte Ideen unter den Engine-Zügen** („greift den Läufer an“, „Bauernhebel gegen e5“). Die POC hatte das, es wurde noch nicht übernommen.
+- **Drohungsanalyse:** „Was der Gegner vorhat“, über einen Nullzug. Auch das war in der POC vorhanden und ist noch nicht übernommen.
+
+### 5.3 KI-Chat zur Stellung ⬜ (Task F1, Branch `feature/f1-ki-chat`)
+Wunsch des Nutzers (19.12.2026): Die rechte Karte der Trainingsseite hat oben **zwei Tabs: „Züge“** (Zugliste wie bisher) **und „KI-Chat“**. Im Chat fragt man zur Stellung auf dem Brett, und die KI erklärt ausführlich Bewertung, Drohungen und Pläne. Das Design bleibt wie in Abschnitt 10.
+- **Lokal:** Qwen über Ollama, Standard `qwen3.5:9b` (Nachfolger von Qwen3-8B, ca. 6,6 GB, passt auf 16 GB RAM), austauschbar über `TRAINER_LLM_MODEL`. Ohne Ollama erscheint ein ruhiger Hinweis zur Installation; der Rest der App läuft unverändert.
+- **Das Modell rechnet nicht.** Bewertung und beste Züge kommen von Stockfish, Material, Drohungen und Bauernstruktur von python-chess. Das Modell formuliert nur und nennt nur Züge aus diesem Kontext.
+- **Nichts verraten:** Solange man die Linie noch spielt, nennt der Chat den nächsten eigenen Zug nicht. In Modi ohne Hilfen (Perfektionieren, gegen Maia) gibt es den Tab nicht.
+- **Modellwahl wie in einem Claude-Chatfenster:** „Qwen 3.5 9B · lokal“ oder „Claude Opus 5.5 · API“ (privater Zugang des Nutzers über `ant auth login` oder `ANTHROPIC_API_KEY`, nur im Backend). So geht der Chat auch auf Geräten, die das lokale Modell nicht schaffen.
+- Der Chat darf ausführlich sein. Er ist die Ausnahme zur Leitlinie „lernen ohne viel lesen“ (10.10), weil man ihn nur auf eigene Frage öffnet.
+- Umsetzung: TASKS.md, Task F1.
+
+---
+
+## 6. Gemischter Modus ✅
+
+- Man spielt **alle Openings und alle Variationen durcheinander**, oder nur alle Variationen eines Openings. Man **weiß nicht, welche Linie kommt**, und muss nur auf die Züge des Gegners reagieren.
+- Technisch werden alle Variationen einer Seite zu einem **Repertoire-Baum** zusammengeführt. Der Gegner wählt an jeder Verzweigung zufällig eine Repertoire-Antwort. Die Seite (Weiß oder Schwarz) wird pro Runde gewichtet nach der Anzahl der Variationen gewählt.
+- Falsche Züge werden **nicht akzeptiert**, sondern wie im Trainingsmodus als falsch markiert und zurückgenommen. Tipps sind verfügbar.
+- Sieht das Repertoire in einer Stellung **zwei eigene Züge** vor, gelten im gemischten Modus **beide als richtig**, und es geht im jeweiligen Ast weiter. Die POC hatte genau hier Widersprüche: Je nach zufällig gezogener Aufgabe galt ein anderer Zug als richtig.
+- Am Ende erscheint die Zusammenfassung der Variation, in der man gelandet ist.
+- ⬜ **Offen:** Die Auswahl der gegnerischen Züge ist bisher gleich verteilt zufällig. Geplant ist eine Gewichtung nach realer Häufigkeit und Elo (siehe Abschnitt 7).
+- ✅ **Auswahl der Openings** (Wunsch des Nutzers, Task C1; Seite `#/mixed`, Auswahl in der URL als `#/mixed/s/<ids>`, Training `#/mixed/go/<ids>`): „Alle Openings gemischt üben“ öffnet zuerst eine Auswahl. Openings in zwei Spalten nach Weiß und Schwarz, alle Zeilen gleich breit und groß (ca. 3,75rem hoch); Unter-Openings nur innen eingerückt mit einem kleinen Verbindungsstrich, mit Schnellwahl Alle / Keine / Nur Weiß / Nur Schwarz und der Zahl der gewählten Variationen. Die Auswahl wird gemerkt und steht in der URL. Der Button auf der Opening-Seite startet weiterhin direkt mit diesem Opening.

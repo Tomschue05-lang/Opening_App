@@ -157,6 +157,40 @@ export function daysBetween(a: string | Date, b: string | Date): number {
   return Math.round(dayNumber(b) - dayNumber(a));
 }
 
+/** Abstände der verteilten Wiederholung in Tagen; Stufe n (1-basiert) = STEPS[n-1]. */
+export const STEPS = [1, 3, 7, 14, 30, 60, 120];
+
+/** Tag (YYYY-MM-DD) in `days` Kalendertagen ab `now`, in lokaler Zeit (sommerzeitfest). */
+export function dayPlus(days: number, now: Date = new Date()): string {
+  return today(new Date(now.getFullYear(), now.getMonth(), now.getDate() + days));
+}
+
+/** Neue Stufe nach einem Durchgang: neu -> 1; fehlerfrei und ohne Tipp -> eine hoch; 1–2 Fehler/Tipps -> gleich; mehr oder gescheitert -> 1. */
+export function nextStep(step: number, run: Pick<Run, 'errors' | 'hints' | 'failed'>): number {
+  const cur = Math.min(STEPS.length, Math.max(0, Math.floor(step) || 0));
+  if (run.failed) return 1;
+  if (cur === 0) return 1;
+  const bad = run.errors + run.hints;
+  if (bad === 0) return Math.min(STEPS.length, cur + 1);
+  return bad <= 2 ? cur : 1;
+}
+
+function schedule(rec: VariationRecord, run: Run, now: Date) {
+  rec.step = nextStep(rec.step, run);
+  rec.due = dayPlus(STEPS[rec.step - 1], now);
+}
+
+/** Fällig heute oder früher (nur geübte Variationen mit Fälligkeitstag). */
+export const isDue = (rec: VariationRecord | undefined, now: Date = new Date()): boolean => !!rec?.due && rec.due <= today(now);
+
+/** Schlüssel (`opening/variation`) aller fälligen Variationen, am längsten überfällige zuerst. */
+export function dueVariations(store: Store, now: Date = new Date()): string[] {
+  return Object.entries(store.variations)
+    .filter(([, r]) => isDue(r, now))
+    .sort((a, b) => (a[1].due! < b[1].due! ? -1 : a[1].due! > b[1].due! ? 1 : 0))
+    .map(([k]) => k);
+}
+
 /** Trägt einen Durchgang ein (verändert den Store). Bei `failed` zählt nur die Schwachstelle, nicht der Durchgang. */
 export function recordRun(store: Store, key: string, run: Run, now: Date = new Date()): VariationRecord {
   const rec = (store.variations[key] ??= newRecord());
@@ -174,8 +208,12 @@ export function recordRun(store: Store, key: string, run: Run, now: Date = new D
     else rec.weak[ply] = { n: w.n - 1, last: day };
   }
   rec.lastPlayed = now.toISOString();
-  if (run.failed) return rec;
+  if (run.failed) {
+    if (rec.plays > 0 || rec.step > 0) schedule(rec, run, now);
+    return rec;
+  }
   rec.plays += 1;
+  if (run.mode !== 'weak') schedule(rec, run, now);
   if (run.mode !== 'weak') rec.stars = Math.max(rec.stars, Math.min(3, Math.max(0, run.stars)));
   if (run.mode === 'perfect' && run.errors === 0 && run.hints === 0) rec.perfect = day;
   return rec;

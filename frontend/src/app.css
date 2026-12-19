@@ -13,6 +13,9 @@
   --warn: light-dark(#a86200, #f2b24c);
   --plan: light-dark(#15781b, #6cc79b);
   --threat: light-dark(#882020, #ff8a80);
+  /* Streak-Flammen: rot = Tage in Folge, blau = Linien in Folge fehlerfrei */
+  --flame: light-dark(#e2471b, #ff7a45);
+  --flame-blue: light-dark(#1f83d4, #5cb8ff);
   /* Schriften: Inter für Text, Bricolage Grotesque für Überschriften */
   --font: 'Inter Variable', Inter, system-ui, -apple-system, sans-serif;
   --font-head: 'Bricolage Grotesque Variable', 'Inter Variable', system-ui, sans-serif;
@@ -317,26 +320,12 @@ button.pri:hover:not(:disabled),
   white-space: nowrap;
 }
 
-/* Kopfleiste über jeder Seite: rechts der Schalter für Hell/Dunkel */
-.topbar {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  min-height: 2rem;
-  margin-bottom: 0.75rem;
-}
-/* Trainingsseite: Schalter rechts in der Zeile der Brotkrumen, ohne eigene Höhe,
-   damit das Brett weiterhin ohne Scrollen ins Fenster passt */
+/* App-Leiste: siehe components/AppBar.svelte. Auf der Trainingsseite wird oben weniger Abstand gebraucht. */
 .band {
   position: relative;
 }
-.band.wide .topbar {
-  position: absolute;
-  top: clamp(1rem, 2.5vw, 2rem);
-  right: max(4vw, 1rem);
-  margin: 0;
-  min-height: 0;
-  z-index: 1;
+.band.wide {
+  padding-top: 0.5rem;
 }
 
 /* „Skeleton handoff“: graue Platzhalter mit Schimmer, solange geladen wird; danach blendet der Inhalt weich ein */

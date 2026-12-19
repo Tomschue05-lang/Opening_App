@@ -8,6 +8,10 @@
   import AnalysisPanel from '../components/AnalysisPanel.svelte';
   import ConceptPanel from '../components/ConceptPanel.svelte';
   import HelpDialog from '../components/HelpDialog.svelte';
+  import PerfectProgress from '../components/PerfectProgress.svelte';
+  import PillTabs from '../components/PillTabs.svelte';
+  import ChatPanel from '../components/ChatPanel.svelte';
+  import { chatContext } from '../lib/chat';
   import { api, variationTree, type MixedData, type Opening, type Side, type Summary, type Variation } from '../lib/api';
   import { de, dests } from '../lib/chess';
   import { engine, type Score } from '../lib/engine';
@@ -15,12 +19,22 @@
   import { AnalysisBoard } from '../lib/analysis.svelte';
   import { lastSeen, progress, record, save } from '../lib/progress.svelte';
   import { navigate } from '../lib/router.svelte';
-  import { plyLabel, weakPlies, weakStart } from '../lib/progress-core';
+  import { dueVariations, plyLabel, weakPlies, weakStart } from '../lib/progress-core';
+  import { advance, buildQueue, current, type ReviewItem, type ReviewQueue } from '../lib/review-core';
   import { endSession, inSession, nextInSession, sessionInfo } from '../lib/weak-session';
   import { concise, KIND_COLOR, type Shape } from '../lib/shapes';
   import { play, preload, soundFor } from '../lib/sound';
+  import { dotStates, finishAttempt, isComplete, loadSession, openSession, pause, pickNext, position, restartSession, saveSession, selectionKey, summaryText, type PerfectSession } from '../lib/perfect-core';
+  import { streakLine, streakWrong } from '../lib/streak.svelte';
 
-  let { openingId, openingIds, variationId, mixed = false, watch = false, ab }: { openingId?: string; openingIds?: string[]; variationId?: string; mixed?: boolean; watch?: boolean; ab?: number } = $props();
+  let { openingId: openingIdProp, openingIds, variationId: variationIdProp, mixed = false, watch = false, ab, review = false, perfect }: { openingId?: string; openingIds?: string[]; variationId?: string; mixed?: boolean; watch?: boolean; ab?: number; review?: boolean; perfect?: string[] } = $props();
+
+  // Wiederholen (#/review): fällige Linien einzeln nacheinander; die aktuelle Linie ersetzt die Route-Parameter
+  let rq = $state<ReviewQueue | null>(untrack(() => (review ? buildQueue(dueVariations(progress)) : null)));
+  let revItem = $state<ReviewItem | null>(rq ? current(rq) : null);
+  const openingId = $derived(review ? revItem?.opening : openingIdProp);
+  const variationId = $derived(review ? revItem?.variation : variationIdProp);
+  const reviewEnd = $derived(review && !revItem);
 
   let error = $state('');
   let opening = $state<Opening | null>(null);
@@ -29,11 +43,19 @@
   let variation = $state<Variation | null>(null);
   let trainer = $state<Trainer | null>(null);
   let ana = $state<AnalysisBoard | null>(null);
+  const reviewHidden = $derived(review && trainer?.phase !== 'done'); // Titel und Opening bleiben bis zum Ende verborgen
   let mode = $state<'train' | 'analysis'>('train');
   let flipped = $state(false);
   let score = $state<Score | undefined>();
   let engineReady = $state(engine.isReady);
   let engineFailed = $state(engine.failed);
+  // Perfektionieren (C2), Logik weiter unten
+  let pItems = $state<Variation[]>([]);
+  let pNames = $state<Record<string, string>>({});
+  let pSession = $state<PerfectSession | null>(null);
+  let pCur = $state<Variation | null>(null);
+  /** Keine Hilfen: Perfektionieren läuft (Versuch und Ergebnis). Ohne Tipps, Kommentare, Pfeile, Bewertungsleiste und KI-Chat; die Analyse danach ist frei. */
+  const noAssist = $derived(!!perfect && mode === 'train');
 
   const offStatus = engine.onStatus(() => {
     engineReady = engine.isReady;
@@ -48,7 +70,7 @@
 
   // Daten laden, sobald sich die Route ändert
   $effect(() => {
-    const [oid, vid, mx, oids] = [openingId, variationId, mixed, openingIds];
+    const [oid, vid, mx, oids, pids] = [openingId, variationId, mixed, openingIds, perfect];
     error = '';
     (async () => {
       try {
@@ -62,8 +84,14 @@
           const v = opening.variations.find((x) => x.id === vid);
           if (!v) throw new Error(`Variation ${vid} nicht gefunden`);
           startVariation(v);
+        } else if (pids) {
+          await startPerfectSession(pids);
         }
       } catch (e) {
+        if (review && rq) {
+          revItem = advance(rq); // Linie gibt es nicht mehr: überspringen
+          return;
+        }
         error = String(e);
       }
     })();
@@ -77,6 +105,7 @@
     mode = 'train';
     flipped = t.side === 'b';
     score = undefined;
+    ideaShapes = null; // festgehaltene Plan-Pfeile der vorigen Linie nicht mitnehmen
   }
 
   function startVariation(v: Variation) {
@@ -99,7 +128,7 @@
 
   // Bewertungsleiste im Training
   $effect(() => {
-    if (!trainer || mode !== 'train') return;
+    if (!trainer || mode !== 'train' || noAssist) return;
     const fen = watch ? (viewPos?.fen ?? trainer.fen) : trainer.fen;
     const c = engine.cached(fen);
     if (c?.lines[0]) score = c.lines[0].score;
@@ -121,15 +150,17 @@
 
   // Sterne speichern, sobald eine Zugfolge geschafft ist
   $effect(() => {
-    if (trainer?.phase !== 'done' || watch) return;
+    if (trainer?.phase !== 'done' || watch || perfect) return; // Perfektionieren speichert selbst (unten)
     const t = trainer;
-    untrack(() => t.ends.forEach((e) => record(e.opening, e.variation, { stars: t.stars, errors: t.errors, hints: t.hints, mode: mixed ? 'mixed' : ab !== undefined ? 'weak' : 'train', wrongPlies: [...t.wrongPlies], rightPlies: [...t.rightPlies] })));
+    untrack(() => streakLine(t.errors, t.hints)); // blaue Flamme: nur ohne Fehler und Tipp
+    untrack(() => t.ends.forEach((e) => record(e.opening, e.variation, { stars: t.stars, errors: t.errors, hints: t.hints, mode: review ? 'review' : mixed ? 'mixed' : ab !== undefined ? 'weak' : 'train', wrongPlies: [...t.wrongPlies], rightPlies: [...t.rightPlies] })));
   });
 
   // Was am Ende gezeigt wird
   const finished = $derived.by((): { title: string; summary: Summary } | null => {
-    if (!trainer || trainer.phase !== 'done') return null;
+    if (!trainer || trainer.phase === 'play') return null;
     if (variation) return { title: variation.title, summary: variation.summary };
+    if (perfect && pCur) return { title: perfectTitle(pCur), summary: pCur.summary };
     const ref = trainer.ends[0] && mixedData?.variations[`${trainer.ends[0].opening}/${trainer.ends[0].variation}`];
     return ref ? { title: `${ref.opening_name}: ${ref.title}`, summary: ref.summary } : null;
   });
@@ -154,6 +185,11 @@
   });
 
   function next() {
+    if (perfect) return perfectNext();
+    if (review && rq) {
+      revItem = advance(rq);
+      return;
+    }
     if (inWeakSession && openingId) {
       const it = nextInSession();
       return navigate(it ? `/o/${openingId}/v/${it.variation}/ab/${it.ply}` : `/o/${openingId}`);
@@ -167,6 +203,7 @@
   }
 
   function restart() {
+    if (perfect) return pCur && startPerfect(pCur);
     if (variation) startVariation(variation);
     else newMixedRound();
   }
@@ -208,14 +245,14 @@
     return {
       fen: trainer.fen,
       turnColor: (g.turn() === 'w' ? 'white' : 'black') as 'white' | 'black',
-      movable: trainer.phase !== 'play' ? undefined : progress.settings.bothSides ? ('both' as const) : sideColor,
+      movable: trainer.phase !== 'play' ? undefined : progress.settings.bothSides && !perfect ? ('both' as const) : sideColor,
       dests: dests(g),
       lastMove: trainer.lastMove,
       check: g.isCheck(),
       shapes: ideaShapes ?? trainer.shapes,
       badge: trainer.badge,
       version: trainer.version,
-      premove: !progress.settings.bothSides,
+      premove: !progress.settings.bothSides || !!perfect,
     };
   });
 
@@ -304,7 +341,11 @@
   let prevErrors = 0;
   $effect(() => {
     const n = trainer?.errors ?? 0;
-    if (n > prevErrors) untrack(() => play('wrong'));
+    if (n > prevErrors)
+      untrack(() => {
+        play('wrong');
+        streakWrong(); // blaue Flamme sofort auf 0
+      });
     prevErrors = n;
   });
   $effect(() => {
@@ -334,12 +375,20 @@
         rest: '',
       };
     }
+    // Perfektionieren: nur ✓ oder ✗ (der Fehler kommt mit dem richtigen Zug vom Trainer), am Ende „Perfekt!“
+    if (perfect && pSession && trainer.phase !== 'failed') {
+      if (trainer.phase === 'done') {
+        const all = isComplete(pSession);
+        return { kind: 'done' as const, title: all ? 'Alles perfekt!' : 'Perfekt!', lead: all ? summaryText(pSession, Date.now()) : `Es war „${finished?.title ?? ''}“.`, rest: '' };
+      }
+      if (trainer.feedback?.kind !== 'good') return { kind: 'info' as const, title: 'Ohne Hilfen', lead: 'Der erste Fehler beendet den Versuch.', rest: '' };
+    }
     const f = trainer.feedback;
     if (trainer.phase === 'done') {
       return { kind: 'done' as const, title: 'Zugfolge geschafft!', ...concise(f?.kind === 'good' ? f.text : '') };
     }
     // Zum Start: die Aufgabe in einem Satz
-    if (!f && variation && trainer.myMovesDone === 0 && !trainer.opponentThinking) {
+    if (!f && variation && !review && trainer.myMovesDone === 0 && !trainer.opponentThinking) {
       return { kind: 'info' as const, title: 'Deine Aufgabe', ...concise(variation.intro) };
     }
     if (!f) {
@@ -372,7 +421,7 @@
   };
 
   // Linke Spalte: Titel als Aufklapp-Menü mit Kernidee, Plänen und Fortsetzung
-  let conceptOpen = $state(false);
+  let conceptOpen = $state(untrack(() => !perfect && !review)); // wie Entwurf C: Kernidee und Pläne sichtbar, außer wenn die Linie geheim ist
   let ideaShapes = $state<Shape[] | null>(null);
   const conceptSummary = $derived(variation?.summary ?? finished?.summary);
   const heading = $derived(
@@ -382,9 +431,12 @@
         ? variation.title
         : finished
           ? finished.title
-          : 'Welche Linie ist es?',
+          : perfect && pSession
+            ? `Variante ${position(pSession)} von ${pSession.keys.length}`
+            : 'Welche Linie ist es?',
   );
-  const canExplain = $derived(!!variation || !!finished);
+  const heading2 = $derived(reviewHidden ? 'Welche Linie ist es?' : heading);
+  const canExplain = $derived((!!variation || !!finished) && !reviewHidden);
 
   // Rechte Spalte: Züge als Tabelle (Nummer, Weiß, Schwarz)
   const rows = $derived.by(() => {
@@ -398,58 +450,174 @@
   });
 
   // Zuletzt geübt: eine Variation direkt, im gemischten Modus das Opening bzw. alles
-  const seen = $derived(lastSeen(mixed ? (openingId ? `${openingId}/` : '') : `${openingId}/${variationId}`));
-  const crumb = $derived(mixed ? (opening ? `${opening.name} · gemischt` : openingIds ? 'Gemischt' : 'Alle Openings · gemischt') : (opening?.name ?? ''));
+  const seen = $derived(lastSeen(perfect ? (perfect.length === 1 ? `${perfect[0]}/` : '') : mixed ? (openingId ? `${openingId}/` : '') : `${openingId}/${variationId}`));
+  const crumb = $derived(perfect ? (opening ? `${opening.name} · perfektionieren` : 'Perfektionieren') : mixed ? (opening ? `${opening.name} · gemischt` : openingIds ? 'Gemischt' : 'Alle Openings · gemischt') : (opening?.name ?? ''));
   // „Gemischt: Pirc, Danish Gambit und 3 weitere“ (nur bei einer Auswahl aus mehreren Openings)
   const pickSummary = $derived.by(() => {
     if (!openingIds || !mixedData) return '';
     const names = openingIds.map((id) => openingNames[id] ?? id);
     return names.length <= 2 ? names.join(', ') : `${names.slice(0, 2).join(', ')} und ${names.length - 2} weitere`;
   });
+
+  // ---------- Perfektionieren (C2) ----------
+  // Zufällige Variante aus der Auswahl, Titel bis zum Ende verborgen, ohne Hilfen; der erste Fehler beendet den Versuch.
+  // Die Sitzung (Logik in perfect-core.ts) liegt im sessionStorage und überlebt Neuladen und Seitenwechsel.
+  const pKey = (v: Variation) => `${v.opening}/${v.id}`;
+  const pSel = $derived(selectionKey(perfect ?? []));
+  const perfectTitle = (v: Variation) => ((perfect?.length ?? 0) > 1 ? `${pNames[v.opening] ?? v.opening}: ${v.title}` : v.title);
+  const pDots = $derived(pSession ? dotStates(pSession, (k) => !!progress.variations[k]?.perfect) : []);
+  const pAll = $derived(!!pSession && isComplete(pSession));
+  const pPick = $derived.by(() => {
+    const names = (perfect ?? []).map((id) => pNames[id] ?? id);
+    return names.length <= 2 ? names.join(', ') : `${names.slice(0, 2).join(', ')} und ${names.length - 2} weitere`;
+  });
+
+  function storePerfect(s: PerfectSession) {
+    pSession = s;
+    try {
+      saveSession(sessionStorage, pSel, $state.snapshot(s) as PerfectSession);
+    } catch {
+      /* kein sessionStorage */
+    }
+  }
+
+  async function startPerfectSession(ids: string[]) {
+    if (!ids.length) throw new Error('Keine Openings ausgewählt.');
+    const os = await Promise.all(ids.map((id) => api.opening(id)));
+    opening = os.length === 1 ? os[0] : null;
+    pNames = Object.fromEntries(os.map((o) => [o.id, o.name]));
+    pItems = os.flatMap((o) => o.variations);
+    if (!pItems.length) throw new Error('Keine Variationen vorhanden.');
+    const keys = pItems.map(pKey);
+    let stored: PerfectSession | null = null;
+    try {
+      stored = loadSession(sessionStorage, pSel, keys);
+    } catch {
+      /* kein sessionStorage */
+    }
+    storePerfect(openSession(stored, keys, Date.now()));
+    perfectNext();
+  }
+
+  function startPerfect(v: Variation) {
+    pCur = v;
+    variation = null; // Titel bleibt bis zum Ende verborgen
+    conceptOpen = !perfect && !review;
+    startTrainer(new Trainer(variationTree(v), { side: v.side, mixed: false, start: v.start, assist: false, strict: true }));
+  }
+
+  /** Nächste Variante; ist alles perfekt, beginnt die Sitzung von vorn („Alle nochmal“). */
+  function perfectNext() {
+    if (!pSession) return;
+    if (isComplete(pSession)) storePerfect(restartSession(pSession, Date.now()));
+    const key = pickNext(pSession!);
+    const v = pItems.find((x) => pKey(x) === key);
+    if (v) startPerfect(v);
+  }
+
+  // Ergebnis speichern (perfekt = heute, gescheitert = failed) und in der Sitzung vermerken
+  $effect(() => {
+    const t = trainer;
+    const ph = t?.phase;
+    if (!perfect || !t || !pCur || (ph !== 'done' && ph !== 'failed')) return;
+    untrack(() => {
+      const v = pCur!;
+      record(v.opening, v.id, { stars: t.stars, errors: t.errors, hints: t.hints, mode: 'perfect', failed: ph === 'failed', wrongPlies: [...t.wrongPlies], rightPlies: [...t.rightPlies] });
+      if (pSession) storePerfect(finishAttempt(pSession, pKey(v), ph === 'done', Date.now()));
+    });
+  });
+  // Uhr anhalten, wenn die Seite verlassen wird
+  onDestroy(() => {
+    if (pSession) storePerfect(pause(pSession, Date.now()));
+  });
+
+  // Rechte Karte: Tabs „Züge“ und „KI-Chat“ (Task F1)
+  // Perfektionieren (ohne Hilfen) blendet den KI-Chat aus; Gegen Maia später ebenso.
+  const chatAllowed = $derived(!perfect);
+  let cardTab = $state<'moves' | 'chat'>('moves');
+  const showChat = $derived(chatAllowed && cardTab === 'chat');
+  const chatCtx = $derived(
+    trainer && board
+      ? chatContext({
+          fen: board.fen,
+          moves: mode === 'analysis' && ana ? ana.hist.slice(0, ana.cur) : list.slice(0, view ?? plies).map((p) => p.san),
+          side: trainer.side,
+          mode: mode === 'analysis' ? 'analysis' : watch ? 'watch' : 'train',
+          phase: trainer.phase === 'play' ? 'play' : 'done',
+          mixed,
+          opening: opening?.name,
+          variation,
+          finished,
+          feedback: mode === 'train' && view === null ? trainer.feedback : null,
+        })
+      : null,
+  );
 </script>
 
 <svelte:window onkeydown={onkey} />
 
-<nav class="crumbs">
-  <a href="#/">Openings</a>
-  {#if opening?.parent}› <a href="#/o/{opening.parent}">{opening.parent_name}</a>{/if}
-  {#if opening}› <a href="#/o/{opening.id}">{opening.name}</a>{/if}
-  {#if mixed}› <span>Gemischt</span>{/if}
-</nav>
-
 {#if error}
   <p class="fb bad">{error}</p>
+{:else if reviewEnd}
+  <section class="revend">
+    <h2>{rq?.items.length ? 'Alles wiederholt' : 'Nichts fällig'}</h2>
+    <p>{rq?.items.length ? `${rq.items.length} ${rq.items.length === 1 ? 'Linie' : 'Linien'} geschafft. Die nächste Wiederholung kommt von selbst.` : 'Heute ist keine Linie zur Wiederholung dran.'}</p>
+    <a class="btn pri" href="#/">Zur Startseite</a>
+  </section>
 {:else if trainer && board}
   <div class="wrap">
     <!-- links: worum es geht -->
     <aside class="side left">
-      <p class="who">
-        <span class="piece" aria-hidden="true">{trainer.side === 'w' ? '♔' : '♚'}</span>
-        <span>
-          {crumb}, du spielst {trainer.side === 'w' ? 'Weiß' : 'Schwarz'}
-          <span class="seen" class:stale={seen.stale}>{seen.never ? `· ${seen.text}` : `· zuletzt ${seen.text}`}{seen.stale ? ' · auffrischen' : ''}</span>
-        </span>
-      </p>
-      {#if sessionPos}<p class="sess">Schwachstellen üben: Stelle {sessionPos.idx + 1} von {sessionPos.total}</p>{/if}
-      {#if openingIds}
-        <p class="pick">
-          Gemischt: {pickSummary}
-          <a href="#/mixed/s/{openingIds.map(encodeURIComponent).join(',')}">Auswahl ändern</a>
+      <nav class="crumbs">
+        <a href="#/">Openings</a>
+        {#if review}› <span>Wiederholen</span>{/if}
+        {#if !reviewHidden && opening?.parent}› <a href="#/o/{opening.parent}">{opening.parent_name}</a>{/if}
+        {#if !reviewHidden && opening}› <a href="#/o/{opening.id}">{opening.name}</a>{/if}
+        {#if mixed}› <span>Gemischt</span>{/if}
+        {#if perfect}› <span>Perfektionieren</span>{/if}
+      </nav>
+      {#snippet sub()}
+        <p class="who">
+          <span class="piece" aria-hidden="true">{trainer!.side === 'w' ? '♔' : '♚'}</span>
+          <span>
+            {reviewHidden ? 'Wiederholen' : crumb}, du spielst {trainer!.side === 'w' ? 'Weiß' : 'Schwarz'}
+            <span class="seen" class:stale={seen.stale}>{seen.never ? `· ${seen.text}` : `· zuletzt ${seen.text}`}{seen.stale ? ' · auffrischen' : ''}</span>
+          </span>
         </p>
-      {/if}
+        {#if mode === 'train' && !watch && !perfect && !review && trainer!.myMovesTotal > 0}
+          <div class="dots" role="img" aria-label="{trainer!.myMovesDone} von {trainer!.myMovesTotal} eigenen Zügen">
+            {#each { length: trainer!.myMovesTotal } as _, i}<i class:f={i < trainer!.myMovesDone}></i>{/each}
+          </div>
+        {/if}
+        {#if sessionPos}<p class="sess">Schwachstellen üben: Stelle {sessionPos.idx + 1} von {sessionPos.total}</p>{/if}
+        {#if openingIds}
+          <p class="pick">
+            Gemischt: {pickSummary}
+            <a href="#/mixed/s/{openingIds.map(encodeURIComponent).join(',')}">Auswahl ändern</a>
+          </p>
+        {/if}
+        {#if perfect && perfect.length > 1}
+          <p class="pick">
+            Perfektionieren: {pPick}
+            <a href="#/mixed/s/{perfect.map(encodeURIComponent).join(',')}">Auswahl ändern</a>
+          </p>
+        {/if}
+      {/snippet}
       {#if canExplain}
         <ConceptPanel
-          title={heading}
+          title={heading2}
           intro={variation?.intro}
           summary={conceptSummary}
           side={trainer.side}
           bind:open={conceptOpen}
           arrows={mode === 'analysis' || trainer.phase === 'done' || (watch && view === plies)}
           onshow={(sh) => (ideaShapes = sh)}
+          {sub}
         />
       {:else}
-        <h2 class="title">{heading}</h2>
-        <p class="intro">Du weißt nicht, welche Variation kommt. Reagiere einfach auf den Gegner.</p>
+        <h2 class="title">{heading2}</h2>
+        {@render sub()}
+        <p class="intro">{review ? 'Spiel die Linie aus dem Gedächtnis.' : perfect ? 'Erkenne sie am Zug des Gegners und spiel sie fehlerfrei.' : 'Du weißt nicht, welche Variation kommt. Reagiere einfach auf den Gegner.'}</p>
       {/if}
     </aside>
 
@@ -461,7 +629,7 @@
           <div class="txt">
             <p>
               {#if coach.title}<b>{coach.title}</b>{/if}
-              {#if coach.kind === 'done'}
+              {#if coach.kind === 'done' && !perfect}
                 <span class="stars" aria-label="{trainer.stars} von 3 Sternen">{'★'.repeat(trainer.stars)}{'☆'.repeat(3 - trainer.stars)}</span>
                 <span class="mute">{trainer.errors} Fehler · {trainer.hints} Tipps</span>
               {/if}
@@ -490,43 +658,54 @@
         <div class="coach info"><span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d={ICON.info} /></svg></span><div class="txt"><p><b>Analyse</b> <span class="lead">Zieh frei für beide Seiten weiter.</span></p></div></div>
       {/if}
 
-      <div class="brow">
-        <EvalBar {score} turn={board.turnColor === 'white' ? 'w' : 'b'} {flipped} />
+      <div class="bwrap">
         <Board {...board} orientation={flipped ? 'black' : 'white'} {onmove} />
       </div>
+      {#if !noAssist}<div class="evh"><EvalBar horizontal {score} turn={board.turnColor === 'white' ? 'w' : 'b'} /></div>{/if}
 
       {#if watch}
         <div class="ctrl under">
           <a class="btn pri" href="#/o/{openingId}/v/{variationId}">Jetzt selbst spielen <span aria-hidden="true">→</span></a>
         </div>
-      {:else if mode === 'train' && trainer.phase === 'play'}
+      {:else if mode === 'train' && trainer.phase === 'play' && !noAssist}
         <div class="ctrl under">
           <button onclick={() => trainer!.hint()} disabled={!trainer.userTurn || view !== null}>Tipp</button>
           <button onclick={() => trainer!.showMove()} disabled={!trainer.userTurn || view !== null}>Zug zeigen</button>
-          {#if variation && trainer.myMovesDone === 0 && view === null}
-            <a class="look" href="#/o/{openingId}/v/{variationId}/ansehen">Erst ansehen</a>
+          {#if variation && !review && trainer.myMovesDone === 0 && view === null}
+            <a class="btn" href="#/o/{openingId}/v/{variationId}/ansehen">Erst ansehen</a>
           {/if}
         </div>
+      {:else}
+        <div class="ctrl under"></div>
       {/if}
     </div>
 
     <!-- rechts: eine Karte, von oben nach unten: Fortschritt, Züge, Navigation, Aktionen -->
     <section class="side right">
       <div class="card">
+        {#if chatAllowed}
+          <div class="tabbar">
+            <PillTabs label="Rechte Spalte" tabs="rcard" full bind:value={cardTab} options={[{ value: 'moves', label: 'Züge' }, { value: 'chat', label: 'KI-Chat' }]} />
+          </div>
+        {/if}
+        <div class="panel">
+        <div class="pane" hidden={showChat} role={chatAllowed ? 'tabpanel' : undefined} id={chatAllowed && !showChat ? 'rcard-panel' : undefined} aria-labelledby={chatAllowed ? 'rcard-tab-moves' : undefined}>
         {#if mode === 'train'}
           {@const total = trainer.myMovesTotal}
+          {#if perfect && pSession}<PerfectProgress dots={pDots} fresh={pSession.last} />{:else}
           <header class="phead">
             <div class="pline">
               {#if watch}
                 <span class="plabel">Ansehen</span>
                 <span class="pcount">{navCur} / {plies}</span>
               {:else}
-                <span class="plabel">{trainer.phase === 'done' ? 'Geschafft' : progress.settings.bothSides ? 'Du ziehst beide Seiten' : 'Fortschritt'}</span>
+                <span class="plabel">{review && rq ? `Wiederholung ${rq.idx + 1} / ${rq.items.length}` : trainer.phase === 'done' ? 'Geschafft' : progress.settings.bothSides ? 'Du ziehst beide Seiten' : 'Fortschritt'}</span>
                 <span class="pcount">{trainer.myMovesDone} / {total}</span>
               {/if}
             </div>
             <div class="bar"><i style:width="{watch ? (navCur / Math.max(1, plies)) * 100 : (trainer.myMovesDone / Math.max(1, total)) * 100}%"></i></div>
           </header>
+          {/if}
           <div class="scroll">
             <ol class="mtable" aria-label="Gespielte Züge">
               {#each rows as r}
@@ -551,7 +730,14 @@
         {:else if ana}
           <div class="scroll"><AnalysisPanel {ana} {engineReady} {engineFailed} /></div>
         {/if}
+        </div>
+        {#if chatAllowed && chatCtx}
+          <div class="pane" hidden={!showChat} role="tabpanel" id={showChat ? 'rcard-panel' : undefined} aria-labelledby="rcard-tab-chat">
+            {#key trainer}<ChatPanel ctx={chatCtx} active={showChat} reuse={mode === 'analysis' && ana ? () => ana?.result ?? null : undefined} />{/key}
+          </div>
+        {/if}
 
+        </div>
         <div class="navbar" role="toolbar" aria-label="Züge durchgehen">
           <button class="ib" aria-label="Zum Anfang" title="Zum Anfang (↑)" disabled={navCur === 0} onclick={() => go(0)}><svg viewBox="0 0 16 16"><path d={NAV.first} /></svg></button>
           <button class="ib" aria-label="Zug zurück" title="Zug zurück (←)" disabled={navCur === 0} onclick={() => go(navCur - 1)}><svg viewBox="0 0 16 16"><path d={NAV.prev} /></svg></button>
@@ -565,13 +751,20 @@
 
         <footer class="actions">
           {#if mode === 'analysis' && ana}
-            <button class="pri" onclick={next}>{mixed ? 'Nächste Runde' : 'Nächste Variation'}</button>
+            <button class="pri" onclick={next}>{perfect ? (pAll ? 'Alle nochmal' : 'Nächste Variante') : mixed ? 'Nächste Runde' : 'Nächste Variation'}</button>
             <div class="two">
               <button onclick={() => ana!.goto(ana!.reference.length)}>Endstellung</button>
               <button onclick={restart}>Nochmal</button>
             </div>
           {:else if watch}
             <button class="ghost" onclick={() => go(0)}>Von vorn</button>
+          {:else if perfect}
+            {#if trainer.phase === 'play'}
+              <button class="ghost" onclick={restart}>Neu starten</button>
+            {:else}
+              <button class="pri" onclick={next}>{pAll ? 'Alle nochmal' : 'Nächste Variante'}</button>
+              {#if trainer.phase === 'failed'}<button onclick={restart}>Diese nochmal</button>{:else}<button onclick={toAnalysis}>Zur Analyse</button>{/if}
+            {/if}
           {:else if trainer.phase === 'done'}
             <button class="pri" onclick={toAnalysis}>Zur Analyse</button>
             <div class="two">
@@ -595,9 +788,22 @@
 {/if}
 
 <style>
+  .revend {
+    max-width: 30rem;
+    margin: 4rem auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .revend p {
+    color: var(--mute);
+    margin: 0 0 0.75rem;
+  }
   .crumbs {
     color: var(--mute);
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.5rem;
     font-size: 0.875rem;
   }
   .crumbs a {
@@ -606,10 +812,10 @@
   /* Brettgröße: so groß wie die Höhe des Fensters erlaubt (abzüglich Kopf, Sprechblase, Buttons)
      und so breit, dass links und rechts noch die Spalten Platz haben. */
   .wrap {
-    --side: clamp(13rem, 20vw, 21rem);
+    --side: clamp(15rem, 22vw, 23rem);
     --side-r: clamp(17rem, 24vw, 26rem);
     --gap: clamp(1rem, 2vw, 2rem);
-    --bs: max(18rem, min(calc(100dvh - 15rem), calc(100vw - var(--side) - var(--side-r) - 2 * var(--gap) - 6rem)));
+    --bs: max(18rem, min(calc(100dvh - 14rem), calc(100vw - var(--side) - var(--side-r) - 2 * var(--gap) - 6rem)));
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, var(--side-r));
     grid-template-areas: 'left center right';
@@ -617,7 +823,13 @@
     align-items: start;
   }
   /* links bündig unter „Openings“ */
+  /* getönte Fläche, keine Linie */
+  /* linke und rechte Kachel gleich hoch: beide füllen die Zeile */
   .left {
+    align-self: stretch;
+    padding: 1.5rem;
+    border-radius: 1.25rem;
+    background: var(--panel);
     grid-area: left;
     justify-self: start;
     width: 100%;
@@ -625,7 +837,7 @@
   }
   .center {
     grid-area: center;
-    width: calc(var(--bs) + 2.5rem);
+    width: var(--bs);
   }
   .right {
     grid-area: right;
@@ -636,7 +848,7 @@
   /* mittlere Breite: Brett links, beide Spalten rechts untereinander */
   @media (max-width: 1100px) {
     .wrap {
-      --bs: max(18rem, min(calc(100dvh - 15rem), calc(100vw - 20rem - var(--gap) - 6rem)));
+      --bs: max(18rem, min(calc(100dvh - 14rem), calc(100vw - 20rem - var(--gap) - 6rem)));
       grid-template-columns: auto minmax(0, 1fr);
       grid-template-rows: auto 1fr;
       grid-template-areas: 'center right' 'center left';
@@ -650,20 +862,42 @@
   /* schmal: alles untereinander, Brett volle Breite */
   @media (max-width: 760px) {
     .wrap {
-      --bs: calc(100vw - 2rem - 2.5rem - 1.25rem); /* Puffer für die Scrollleiste */
+      --bs: calc(100vw - 2rem - 1.25rem); /* Puffer für die Scrollleiste */
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas: 'center' 'right' 'left';
     }
   }
-  .brow {
-    display: grid;
-    grid-template-columns: 1.75rem minmax(0, 1fr);
-    gap: 0.5rem;
-    width: calc(var(--bs) + 2.5rem);
+  .bwrap {
+    border-radius: 0 0 0.5rem 0.5rem;
+    overflow: hidden;
+  }
+  /* Bewertungsleiste waagrecht unter dem Brett */
+  .evh {
+    margin-top: 0.625rem;
   }
   .ctrl.under {
     justify-content: center;
-    padding-left: 2.25rem;
+    min-height: 2.75rem;
+    margin-top: 0.625rem;
+  }
+  /* Fortschrittspunkte: ein Punkt je eigenem Zug */
+  .dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin: 1rem 0 1.25rem;
+  }
+  .dots i {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--ink) 9%, transparent);
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 15%, transparent);
+    transition: background 0.3s var(--spring);
+  }
+  .dots i.f {
+    background: var(--good);
+    box-shadow: none;
   }
 
   /* Sprechblase über dem Brett (wie bei Chessigma) */
@@ -683,61 +917,38 @@
     font-size: 0.8125rem;
     color: var(--mute);
   }
+  /* Kopfzeile am Brett: gleich breit, feste Höhe, damit das Brett nicht springt */
   .coach {
     display: flex;
-    gap: 0.625rem;
-    align-items: flex-start;
-    margin: 0 0 0.625rem 2.25rem;
-    padding: 0.5rem 0.75rem;
-    min-height: 3.25rem;
-    border-radius: 0.75rem;
+    gap: 0.75rem;
+    align-items: center;
+    height: 4rem;
+    overflow-y: auto;
+    padding: 0.5rem 0.875rem;
+    border-radius: 0.75rem 0.75rem 0 0;
     background: var(--panel);
-    border: 1px solid var(--line);
-    font-size: 0.9375rem;
-    line-height: 1.4;
-    position: relative;
-  }
-  /* kleine Spitze nach unten zum Brett */
-  .coach::after {
-    content: '';
-    position: absolute;
-    left: 1.5rem;
-    bottom: -0.4rem;
-    width: 0.75rem;
-    height: 0.75rem;
-    background: inherit;
-    border-right: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    transform: rotate(45deg);
+    font-size: 1rem;
+    line-height: 1.3;
   }
   .coach.good,
   .coach.done {
-    border-color: #5fb54a;
-    background: color-mix(in srgb, #5fb54a 14%, var(--bg));
-  }
-  .coach.good::after,
-  .coach.done::after {
-    border-color: #5fb54a;
+    background: color-mix(in srgb, #5fb54a 22%, var(--bg));
   }
   .coach.bad {
-    border-color: #ef4444;
-    background: color-mix(in srgb, #ef4444 12%, var(--bg));
-  }
-  .coach.bad::after {
-    border-color: #ef4444;
+    background: color-mix(in srgb, #ef4444 16%, var(--bg));
   }
   .ico {
     flex: none;
     display: grid;
     place-items: center;
-    width: 1.75rem;
-    height: 1.75rem;
+    width: 2rem;
+    height: 2rem;
     border-radius: 50%;
     font-weight: 700;
     font-size: 0.875rem;
     color: #fff;
     background: var(--mute);
-    margin-top: 0.125rem;
+    margin-top: 0;
   }
   .ico svg {
     width: 1rem;
@@ -838,9 +1049,9 @@
     color: var(--ink);
   }
   .title {
-    font-size: clamp(1.375rem, 1.6vw, 1.75rem);
+    font-size: clamp(1.5rem, 1.9vw, 1.875rem);
     line-height: 1.15;
-    margin: 0 0 0.625rem;
+    margin: 0.5rem 0 0.25rem;
   }
   .intro {
     margin: 0 0 0.375rem;
@@ -855,18 +1066,24 @@
     display: flex;
     flex-direction: column;
     height: 100%;
-    max-height: calc(var(--bs) + 4.5rem);
-    contain: size; /* bestimmt die Zeilenhöhe nicht mit, nimmt nur die Höhe von Brett und Sprechblase an */
+    contain: size; /* bestimmt die Zeilenhöhe nicht mit, nimmt nur die Höhe von Brett und Kopfzeile an */
+    padding: 0.375rem;
     background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 1rem;
+    border-radius: 1.25rem;
     overflow: hidden;
+  }
+  .panel {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    border-radius: 1rem;
+    background: var(--bg);
   }
   .phead {
     display: grid;
     gap: 0.5rem;
-    padding: 0.875rem 1rem 0.75rem;
-    border-bottom: 1px solid var(--line);
+    padding: 0.875rem 1rem 0.25rem;
   }
   .pline {
     display: flex;
@@ -881,7 +1098,7 @@
     font-variant-numeric: tabular-nums;
   }
   .bar {
-    height: 0.3125rem;
+    height: 0.25rem;
     border-radius: 999px;
     background: var(--line);
     overflow: hidden;
@@ -899,6 +1116,19 @@
     overflow-y: auto;
     padding: 0.375rem 0.5rem;
   }
+  /* Tabs „Züge“ / „KI-Chat“ oben in der Karte; der Inhalt darunter wechselt, Navigation und Aktionen bleiben */
+  .tabbar {
+    padding: 0 0 0.375rem;
+  }
+  .pane {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .pane[hidden] {
+    display: none;
+  }
   .card :global(.scroll > .moves) {
     margin-top: 0.25rem;
   }
@@ -912,11 +1142,9 @@
     display: grid;
     grid-template-columns: 2.5rem 1fr 1fr;
     align-items: center;
-    padding: 0.0625rem 0;
+    min-height: 2.5rem;
+    font-size: 1.125rem;
     border-radius: 0.5rem;
-  }
-  .mtable li:nth-child(odd) {
-    background: color-mix(in srgb, var(--line) 45%, transparent);
   }
   .mtable li.none {
     grid-template-columns: 2.5rem 1fr;
@@ -934,7 +1162,7 @@
     padding: 0.1875rem 0.5rem;
     border-radius: 0.375rem;
     font-weight: 600;
-    font-size: 0.9375rem;
+    font-size: 1.125rem;
     cursor: pointer;
   }
   .mtable button.mv:hover {
@@ -948,7 +1176,7 @@
     font-weight: 400;
   }
   .mtable .mv.on {
-    background: var(--ink);
+    background: var(--acc);
     color: var(--bg);
   }
   .mtable .mv.empty {
@@ -960,8 +1188,6 @@
     display: flex;
     gap: 0.25rem;
     padding: 0.375rem;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
   }
   .ib {
     flex: 1;
@@ -1001,10 +1227,13 @@
   .actions {
     display: grid;
     gap: 0.625rem;
-    padding: 0.875rem 1rem 0.875rem;
+    padding: 0.25rem 0.375rem 0.375rem;
   }
   .actions button {
     justify-content: center;
+  }
+  .actions button:not(.pri):not(.ghost) {
+    background: var(--bg);
   }
   .actions .two {
     display: grid;
@@ -1023,13 +1252,6 @@
     .scroll {
       max-height: 30vh;
     }
-  }
-  .ctrl.under a.look {
-    align-self: center;
-    margin-left: 0.5rem;
-    color: var(--acc);
-    font-size: 0.875rem;
-    font-weight: 600;
   }
   button.ghost {
     background: none;

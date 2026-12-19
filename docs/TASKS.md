@@ -4,7 +4,7 @@ Stand 19.12.2026, geplant auf dem Stand von `main` (746d886). **Was** die App le
 
 ## So arbeitet ihr mit dieser Liste
 
-- **Eine Task pro Sitzung.** Startsatz für Claude: „Lies CLAUDE.md, docs/ANFORDERUNGEN.md und Task Xn in docs/TASKS.md und setz Xn um.“
+- **Eine Task pro Sitzung.** Startsatz für Claude: „Lies CLAUDE.md, docs/ANFORDERUNGEN.md (dazu die passende Datei in docs/anforderungen/) und Task Xn in docs/TASKS.md und setz Xn um.“
 - Es gelten die Regeln aus [CLAUDE.md](../CLAUDE.md): eigener Branch, Größen in `rem`, Vorschau bauen, `uv run trainer validate` nach Inhaltsänderungen, **kein Commit vor Freigabe der Vorschau**, Antwort endet mit dem Block „Änderungen / Vorschau“.
 - **Design-Tasks** (alles, was Oberfläche baut) nutzen die Skills `ui-ux-pro-max`, `design-taste-frontend` und `taste-copywriting` (Installation: A1) und halten sich an ANFORDERUNGEN 10.
 - Wenn eine Task fertig ist: Status in der Übersicht auf ✅ setzen und in ANFORDERUNGEN die Markierung (⬜ → ✅) nachziehen.
@@ -24,13 +24,13 @@ Stand 19.12.2026, geplant auf dem Stand von `main` (746d886). **Was** die App le
 | B3 | Variationsvorschau ab der Abweichung | – | S | ✅ |
 | B4 | Hilfe-Fenster statt Fußnote, kleinere leere Zugliste | – | S | ✅ |
 | **E** | **Design-Überarbeitung (vor den neuen Seiten)** | | | |
-| E1 | ⚠ Design-Audit und Zielbild, Nutzer entscheidet | A1 | M | ⬜ |
+| E1 | ⚠ Design-Audit und Zielbild, Nutzer entscheidet | A1 | M | 🟡 auf `feature/e1-design-audit`, entschieden: Training nach C |
 | E2 | Design-Tokens und Aufräumen nach Audit | E1 | M | ⬜ |
-| E3 | App-Leiste mit Navigation zu den Modi | E2 | M | ⬜ |
+| E3 | App-Leiste mit Navigation zu den Modi | E2 | M | ⬜ (vorgezogen mit E6 auf `feature/e-design-c-training`) |
 | **C** | **Lernmodi** | | | |
 | C1 | Gemischt üben mit Auswahl der Openings | A2 | M | ✅ |
-| C2 | Perfektionieren-Modus | A2, C1 | L | ⬜ |
-| C3 | Heute fällig: verteilte Wiederholung | A2, C1 | M | ⬜ |
+| C2 | Perfektionieren-Modus | A2, C1 | L | 🟡 auf `feature/c2-perfektionieren` |
+| C3 | Heute fällig: verteilte Wiederholung | A2, C1 | M | 🟡 auf `feature/c3-wiederholung` |
 | C4 | Schwachstellen üben | A2 | M | ✅ |
 | C5 | Erst ansehen, dann spielen | – | M | ✅ |
 | C6 | Plan-Quiz (optional) | – | M | ⬜ |
@@ -45,6 +45,10 @@ Stand 19.12.2026, geplant auf dem Stand von `main` (746d886). **Was** die App le
 | E4 | Startseite neu: „Heute“ und bessere Kacheln | E2, B2, C3 | M | ⬜ |
 | E5 | Opening-Seite neu: Aktionen und Status je Variation | E2, B2, B3, C2 | M | ⬜ |
 | E6 | Trainingsseite Feinschliff | E2 | M | ⬜ |
+| **F** | **Wünsche von Tom (19.12.2026)** | | | |
+| F1 | ⚠ KI-Chat als zweiter Tab der rechten Karte (Qwen lokal, mit Stockfish) | – | L | ⬜ |
+| F2 | „Erst ansehen“ als Button wie „Tipp“ und „Zug zeigen“ | – | S | 🟡 auf `feature/f2-ansehen-button` |
+| F3 | Streak-Flammen: Tage in Folge (rot), Linien in Folge richtig (blau) | – | M | 🟡 auf `feature/f3-streak-flammen` |
 
 **Empfohlene Reihenfolge:** A1 → A2 → B1–B4 → E1 → E2 → E3 → C1 → C2 → C3 → D1 → D3 → D2 → D4 → D5 → E4 → E5 → C4 → E6 → D6 → C5 → C6.
 Das Design-Audit kommt früh, damit die neuen Seiten (Auswahl, Perfektionieren, Maia) gleich im neuen Design entstehen und nicht doppelt gebaut werden.
@@ -435,3 +439,70 @@ Braucht E2.
 - **Sprechblase:** Texte mit `taste-copywriting` überarbeiten; „mehr“ als dezenter Pfeil am Ende statt als eigener Button.
 - **Bewertungsleiste:** Beschriftung mindestens 0,75rem. Eine Einstellung „Bewertung anzeigen“; in Perfektionieren und gegen Maia ist sie immer aus.
 - **Die Karte rechts** nach den Tokens aus E2: Text größer, „Fortschritt“ nicht mehr klein und grau.
+
+---
+
+## F: Wünsche von Tom (19.12.2026)
+
+### F1 ⚠ KI-Chat als zweiter Tab der rechten Karte
+**Wunsch des Nutzers:** Über der rechten Karte der Trainingsseite gibt es zwei Tabs: **„Züge“** (alles, was heute in der Karte steht) und **„KI-Chat“**. Der Chat erklärt auf Fragen die Stellung und die Pläne ausführlich. Er läuft lokal und stützt sich auf Stockfish. Das Design bleibt wie bisher.
+
+**Modell (Entscheidung 19.12.2026):** Qwen über **Ollama**, lokal.
+- **Standard:** `qwen3.5:9b`, der Nachfolger von Qwen3-8B (März 2026, Apache 2.0, ca. 6,6 GB). Passt auf einen Mac mit 16 GB RAM.
+- **Austauschbar** über `TRAINER_LLM_MODEL`, z. B. `qwen3:8b` oder für schwächere Rechner `qwen3.5:4b`.
+- Den Thinking-Modus abschalten (`think: false`), damit die Antwort sofort kommt.
+
+**Grundsatz:** Ein Sprachmodell kann nicht Schach rechnen. Alles Konkrete (Bewertung, beste Züge, Drohungen, ungedeckte Figuren) kommt von **Stockfish und python-chess**; das Modell formuliert nur. Es nennt nur Züge, die im Kontext stehen, und erfindet keine Varianten.
+
+**Backend:** Modul `backend/opening_trainer/llm.py`, Endpunkte in [app.py](../backend/opening_trainer/app.py).
+- `GET /api/chat/status` → `{available, model, reason, install}`. Prüft Ollama (`OLLAMA_HOST`, Standard `http://127.0.0.1:11434`) und ob das Modell vorhanden ist. Ohne Ollama oder ohne Modell: `available: false` mit den Befehlen zur Installation.
+- `POST /api/chat` mit `{messages: [{role, content}], context}` → die Antwort wird gestreamt (NDJSON), aus Ollama `/api/chat`.
+- **`context`** kommt vom Frontend:
+  - FEN, Seite des Lernenden, bisherige Züge,
+  - Opening und Variation (Titel, Kernidee, Pläne, Kommentar zum letzten Zug),
+  - Modus und Phase,
+  - Stockfish: Bewertung und die 3 besten Züge mit Hauptvariante.
+- Das Backend ergänzt **Fakten mit python-chess**: Material, wer am Zug ist, Schach, angegriffene und ungedeckte Figuren, Rochaderechte, Bauernstruktur (Doppel-, isolierte und Freibauern). Züge und Figuren in deutscher Notation.
+- **Systemprompt** auf Deutsch: erklärt für Lernende, ausführlich, aber klar gegliedert; deutsche Notation; nur Züge aus dem Kontext; Bewertungen verständlich („Weiß steht etwas besser, etwa ein halber Bauer“).
+- `httpx` wird Laufzeit-Abhängigkeit (bisher nur in `dev`).
+- **Tests** mit gemocktem Ollama, damit `uv run pytest` ohne Ollama läuft.
+
+**Frontend:**
+- **Tabs** über der Karte mit der vorhandenen [PillTabs.svelte](../frontend/src/components/PillTabs.svelte) (gleitende Pille, ANFORDERUNGEN 10.5).
+  - „Züge“ zeigt die Karte wie heute.
+  - „KI-Chat“ zeigt die neue `ChatPanel.svelte` in derselben Karte, gleich hoch, mit Schriften und Farben aus `app.css`.
+  - Die Navigationsleiste (⏮ ◀ ▶ ⏭, Brett drehen, Ton, ?) und die Buttons nach dem Abschluss bleiben in beiden Tabs sichtbar. So kann man durch die Stellungen gehen und zu jeder fragen.
+- **Chat:**
+  - Verlauf mit gestreamten Antworten (Markdown über `lib/markdown.ts`, Züge fett).
+  - Eingabefeld: Enter sendet, Shift+Enter macht einen Zeilenumbruch. Dazu ein Button „Senden“, der während der Antwort zu „Stopp“ wird.
+  - Bei leerem Verlauf drei Vorschläge als Buttons: „Wer steht besser und warum?“, „Was ist der Plan für beide Seiten?“, „Was droht gerade?“.
+  - Über dem Eingabefeld eine schlichte Zeile, auf welche Stellung sich die Frage bezieht („Stellung nach 7…Lg4“). Gemeint ist immer die Stellung, die gerade auf dem Brett steht, auch beim Zurückgehen.
+  - Der Verlauf beginnt bei einer neuen Variation von vorn.
+- **Stockfish:** die vorhandene Engine ([engine.ts](../frontend/src/lib/engine.ts)) mit MultiPV 3, Tiefe ca. 16, beim Absenden.
+- **Nichts verraten:** Solange der Lernende die Linie noch spielt (Training, Phase `play`), bekommt das Modell keine Stockfish-Züge und die Anweisung, den nächsten eigenen Zug nicht zu nennen. Nach dem Abschluss, beim Ansehen und in der Analyse gibt es den vollen Kontext. In Modi ohne Hilfen (Perfektionieren, gegen Maia) ist der Tab ausgeblendet.
+- **Ohne Ollama:** im Tab ein ruhiger Hinweis mit den Befehlen (`brew install ollama`, `ollama serve`, `ollama pull qwen3.5:9b`), keine rote Fehlermeldung.
+- **README:** Abschnitt „KI-Chat (optional)“.
+
+**Modellwahl Qwen oder Claude (Wunsch des Nutzers, 19.12.2026):** Im Chat schaltet man wie in einem Claude-Chatfenster zwischen „Qwen 3.5 9B · lokal“ und „Claude Opus 5.5 · API“ um, weil nicht jedes Gerät das lokale Modell schafft.
+- Claude über das offizielle Python-SDK `anthropic` im Backend, Modell `claude-opus-5-5` (über `TRAINER_CLAUDE_MODEL` änderbar), Streaming, `effort: medium`, Refusal-Fallback serverseitig.
+- Anmeldung mit `ant auth login` oder `ANTHROPIC_API_KEY`, nur im Backend; der Key kommt nie ins Frontend und nie ins Repo.
+- `/api/chat/status` meldet beide Anbieter; nicht verfügbare Einträge sind im Umschalter gesperrt, mit kurzem Hinweis.
+- Die Wahl merkt sich der Browser unter eigenem Schlüssel.
+
+**Fertig, wenn:**
+- Die Tabs per Tastatur bedienbar sind.
+- Der Chat lokal mit Qwen antwortet und sich auf die Stellung auf dem Brett bezieht.
+- Ohne Ollama ein freundlicher Hinweis erscheint.
+- `uv run pytest`, `npm run check` und `npm test` grün sind.
+
+### F2 „Erst ansehen“ als Button
+- Unter dem Brett steht „Erst ansehen“ heute als grüner Textlink neben „Tipp“ und „Zug zeigen“ ([TrainPage.svelte](../frontend/src/pages/TrainPage.svelte), Klasse `look`).
+- Er wird ein **normaler Button im selben Stil** (Pille, `--panel`, Rahmen, kleiner Schatten), damit die Zeile einheitlich aussieht. Kein unterstrichener Link.
+
+### F3 Streak-Flammen
+**Wunsch des Nutzers:** ein Zähler für Serien, oben rechts auf jeder Seite neben dem Hell/Dunkel-Schalter.
+- **Rote Flamme mit Zahl:** Tage in Folge, an denen die App geöffnet wurde (Kalendertage, lokale Zeit). Ein ausgelassener Tag setzt auf 1 zurück.
+- **Kleinere blaue Flamme mit Zahl:** Linien in Folge, die ohne Fehler und ohne Tipp gelöst wurden. Ein falscher Zug setzt sie sofort auf 0; ein Tipp setzt nicht zurück, der Durchgang zählt aber nicht.
+- Steigt eine Zahl, poppt sie federnd; bei reduzierter Bewegung ohne Animation. Bestwerte im Tooltip.
+- Logik in `streak-core.ts` mit Tests, eigener `localStorage`-Schlüssel `opening-trainer-streak`.
+- Branch: `feature/f3-streak-flammen`.
