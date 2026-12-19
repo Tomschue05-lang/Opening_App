@@ -1,7 +1,7 @@
 <script lang="ts">
   import { api, type Opening, type Variation } from '../lib/api';
   import { lastSeen, progress, starsOf } from '../lib/progress.svelte';
-  import { weakQueue } from '../lib/progress-core';
+  import { isDue, weakQueue } from '../lib/progress-core';
   import { navigate } from '../lib/router.svelte';
   import { startSession } from '../lib/weak-session';
   import { ownDeviation, previewText } from '../lib/preview';
@@ -124,6 +124,7 @@
         {#each s.variations as v}
           {@const st = starsOf(opening.id, v.id)}
           {@const ls = lastSeen(`${opening.id}/${v.id}`)}
+          {@const due = isDue(progress.variations[`${opening.id}/${v.id}`])}
           <li class="var">
             <a href="#/o/{opening.id}/v/{v.id}">
               <span class="title">
@@ -133,7 +134,7 @@
               </span>
               <span class="stars" aria-label="{st} von 3 Sternen">{st ? '★'.repeat(st) + '☆'.repeat(3 - st) : ''}</span>
               <span class="line" title={previewText(sans(v), 0, 999)}>{preview(v, s.variations)}</span>
-              <span class="len right">{Math.ceil(v.moves.length / 2)} Züge · <span class="seen" class:stale={ls.stale}>{ls.stale ? `${ls.text} · auffrischen` : ls.text}</span></span>
+              <span class="len right">{Math.ceil(v.moves.length / 2)} Züge · <span class="seen" class:stale={ls.stale}>{ls.stale ? `${ls.text} · auffrischen` : ls.text}</span>{#if due} · <span class="due">fällig</span>{/if}</span>
             </a>
             <a class="watch" href="#/o/{opening.id}/v/{v.id}/ansehen" aria-label="{v.title} ansehen">Ansehen</a>
           </li>
@@ -249,6 +250,10 @@
   }
   .title .tag {
     margin: 0;
+  }
+  .due {
+    color: var(--warn);
+    font-weight: 600;
   }
   .stars {
     color: var(--warn);

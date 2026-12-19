@@ -10,7 +10,7 @@
   const r = $derived(router.route);
 </script>
 
-<main class="band" class:wide={r.page === 'train' || r.page === 'mixed'}>
+<main class="band" class:wide={r.page === 'train' || r.page === 'mixed' || r.page === 'review'}>
   <div class="topbar"><ThemeToggle /></div>
   {#if r.page === 'home'}
     <Home />
@@ -22,6 +22,8 @@
     {#key `${r.opening}/${r.variation}/${r.watch ? 'w' : ''}/${r.ab ?? ''}`}<TrainPage openingId={r.opening} variationId={r.variation} watch={r.watch} ab={r.ab} />{/key}
   {:else if r.page === 'mixed'}
     {#key `${r.opening ?? ''}|${r.openings?.join(',') ?? ''}`}<TrainPage openingId={r.opening} openingIds={r.openings} mixed />{/key}
+  {:else if r.page === 'review'}
+    <TrainPage review />
   {:else if r.page === 'pick'}
     <MixedPick initial={r.ids} />
   {/if}
