@@ -20,6 +20,24 @@ Arbeitsweise mit dem Nutzer:
 - Größen im CSS in `rem` angeben, nicht in `px` (Ausnahme: Haarlinien wie 1px-Rahmen und Media-Query-Breakpoints).
   Die Grundschrift in `frontend/src/app.css` skaliert mit der Bildschirmbreite.
 
+## Ablauf bei jeder Aufgabe: analysieren, einstufen, parallelisieren
+
+Ziel: Aufgaben so schnell wie möglich erledigen, indem alles Unabhängige gleichzeitig läuft. Der Nutzer erlaubt dafür ausdrücklich Subagenten (Agent-Tool).
+
+1. **Analysieren, bevor etwas geändert wird.** Aufgabe, betroffene Dateien und die passenden Abschnitte der ANFORDERUNGEN lesen. Dann im Chat kurz aufschreiben:
+   - **Anforderungen:** was am Ende gelten soll, in Stichpunkten,
+   - **Next Steps:** die Schritte dorthin.
+2. **Jeden Schritt einstufen:**
+   - **komplex** → **Opus 5.5** (`model: "opus"`): Architektur, Trainer-Logik, Änderungen über mehrere abhängige Dateien, Design-Entscheidungen, schachliche Inhalte (Linien, Pläne, Prüfung mit Stockfish), unklare Fehler.
+   - **einfach** → **Sonnet** (`model: "sonnet"`): klar umrissene Änderung in einer Datei, Texte, Suchen, Umbenennen, Tests ausführen, Doku nachtragen.
+3. **Subaufgaben bilden und parallel starten:** Alle voneinander unabhängigen Schritte gleichzeitig als Subagenten starten (mehrere Agent-Aufrufe in einer Antwort), jeweils mit dem Modell aus Schritt 2. Reine Suche und Recherche mit dem Agent-Typ `Explore`.
+   - Subagenten kennen den Chat nicht: Jeder Auftrag nennt Ziel, Dateien, die geltenden Regeln aus dieser Datei und den ANFORDERUNGEN und was zurückgemeldet werden soll.
+   - Nie zwei Subagenten an derselben Datei. Was aufeinander aufbaut, läuft nacheinander.
+   - Subagenten committen nicht und bauen nicht. `uv run trainer validate`, Tests, Build und Vorschau macht der Hauptagent am Ende einmal.
+4. **Zusammenführen und prüfen:** Ergebnisse lesen, Widersprüche auflösen, testen, validieren, bauen, dann die Pflichten unten erfüllen.
+
+Ausnahme: Kleine Aufgaben (eine Frage, wenige Zeilen in einer Datei) erledigt der Hauptagent selbst, ohne Subagenten, weil das Starten länger dauert als die Aufgabe. Anforderungen und Next Steps dann in ein bis zwei Zeilen.
+
 ## Pflicht nach jeder Änderung an der Oberfläche
 
 1. **Vorschau aktualisieren**, mit allen noch nicht committeten Änderungen:
