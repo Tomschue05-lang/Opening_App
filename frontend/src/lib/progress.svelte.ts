@@ -1,5 +1,6 @@
 // Fortschritt im Browser (localStorage, Schlüssel opening-trainer-v2). Später ggf. über das Backend pro Nutzer.
 // Die Rechenlogik steht in progress-core.ts; hier liegt nur der $state.
+import { applyGame, type RatingInput } from './rating';
 import { KEY_V2, defaultStore, loadStore, isStale, latestPlayed, recordRun, relDay, starsIn, type Run, type Store } from './progress-core';
 
 function load(): Store {
@@ -31,4 +32,11 @@ export const starsOf = (opening: string, variation: string) => starsIn(progress,
 export function lastSeen(prefix: string) {
   const iso = prefix.endsWith('/') || !prefix ? latestPlayed(progress, prefix) : progress.variations[prefix]?.lastPlayed;
   return { text: relDay(iso), stale: isStale(iso), never: !iso };
+}
+
+/** Eine Partie gegen Maia werten und speichern (Gesamt- und Opening-Elo, GameRecord). */
+export function recordGame(input: RatingInput) {
+  const res = applyGame(progress, input, new Date());
+  save();
+  return res;
 }

@@ -26,8 +26,22 @@ export interface RatingState {
   history: { date: string; rating: number }[];
 }
 
+/** Eine gespielte Partie gegen Maia (D5). Felder nach TASKS D5. */
 export interface GameRecord {
-  date: string;
+  date: string; // ISO-Zeitpunkt
+  side?: 'w' | 'b';
+  eloOpp?: number;
+  moves?: string[]; // SAN
+  theoryEnd?: number | null; // Halbzug, ab dem die Theorie verlassen war
+  deviatedBy?: 'me' | 'opponent' | null;
+  cpEnd?: number; // aus Sicht des Lernenden
+  mate?: number; // +1 = ich setze matt, -1 = ich werde matt gesetzt
+  P?: number;
+  B?: number;
+  S?: number;
+  E?: number;
+  delta?: number;
+  ratingAfter?: number;
   opening?: string;
   variation?: string;
   [k: string]: unknown;
