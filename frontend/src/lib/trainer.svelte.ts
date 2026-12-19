@@ -1,19 +1,10 @@
 // Trainingslogik: läuft über einen Repertoire-Baum. Variation = Baum mit einem Pfad, gemischt = alle Linien.
 
 import { Chess } from 'chess.js';
-import type { DrawShape } from '@lichess-org/chessground/draw';
 import type { Key } from '@lichess-org/chessground/types';
 import type { ArrowKind, Side, TreeNode } from './api';
 import { de, promotionFor, START_FEN, tryMove } from './chess';
-
-export const BRUSH: Record<ArrowKind | 'hint' | 'wrong', string> = {
-  plan: 'green',
-  threat: 'red',
-  key: 'yellow',
-  engine: 'blue',
-  hint: 'yellow',
-  wrong: 'red',
-};
+import { KIND_COLOR, type Badge, type Shape } from './shapes';
 
 const PIECE: Record<string, string> = {
   p: 'einem Bauern',
@@ -61,7 +52,9 @@ export class Trainer {
   sanHistory: string[] = [];
   phase = $state<'play' | 'done'>('play');
   feedback = $state<Feedback | null>(null);
-  shapes = $state<DrawShape[]>([]);
+  shapes = $state<Shape[]>([]);
+  /** Symbol auf dem Zielfeld: ✓ richtig, ✗ falsch. */
+  badge = $state<Badge | undefined>();
   lastMove = $state<[Key, Key] | undefined>();
   errors = $state(0);
   hints = $state(0);
@@ -92,7 +85,8 @@ export class Trainer {
   }
 
   get userTurn(): boolean {
-    return this.phase === 'play' && (this.bothSides() || this.game.turn() === this.side);
+    // über this.fen (reaktiv), damit Buttons und Anzeige sich nach jedem Zug aktualisieren
+    return this.phase === 'play' && (this.bothSides() || this.fen.split(' ')[1] === this.side);
   }
 
   get inCheck() {
@@ -141,7 +135,8 @@ export class Trainer {
       this.game.undo();
       this.hintLevel = 0;
       this.advance(match, false);
-      this.feedback = { kind: 'good', title: `Richtig: ${de(m.san)}`, text: match.comment };
+      this.feedback = { kind: 'good', title: de(m.san), text: match.comment };
+      this.badge = { square: m.to, kind: 'good' };
       this.continue();
       return true;
     }
@@ -155,9 +150,10 @@ export class Trainer {
     else text = 'Denk an den Plan dieses Systems und versuch es noch einmal. Mit „Tipp“ bekommst du Hilfe.';
     this.feedback = { kind: 'bad', title: `${de(m.san)} ist nicht der Zug dieser Linie.`, text };
     this.shapes = [
-      { orig: from as Key, brush: BRUSH.wrong },
-      { orig: to as Key, brush: BRUSH.wrong },
+      { orig: from, color: KIND_COLOR.wrong },
+      { orig: to, color: KIND_COLOR.wrong },
     ];
+    this.badge = { square: to, kind: alt?.verdict === 'ok' ? 'alt' : 'bad' };
     this.version++;
     return false;
   }
@@ -170,13 +166,16 @@ export class Trainer {
     this.played = [...this.played, { san: m.san, color: m.color, pre }];
     this.lastMove = [m.from as Key, m.to as Key];
     this.fen = this.game.fen();
-    this.shapes = this.noteShapes(child);
+    // Hat ein Gegnerzug keinen eigenen Kommentar, bleiben Erklärung und Pfeile zum eigenen Zug stehen.
+    const shapes = this.noteShapes(child);
+    if (pre || shapes.length || child.comment || child.color === this.side) this.shapes = shapes;
+    this.badge = undefined;
   }
 
-  private noteShapes(n: TreeNode): DrawShape[] {
+  private noteShapes(n: TreeNode): Shape[] {
     return [
-      ...(n.arrows ?? []).map(([a, b, k]) => ({ orig: a as Key, dest: b as Key, brush: BRUSH[k] })),
-      ...(n.marks ?? []).map((s) => ({ orig: s as Key, brush: BRUSH.key })),
+      ...(n.marks ?? []).map((s) => ({ orig: s, color: KIND_COLOR.mark })),
+      ...(n.arrows ?? []).map(([a, b, k]) => ({ orig: a, dest: b, color: KIND_COLOR[k] })),
     ];
   }
 
@@ -218,10 +217,10 @@ export class Trainer {
       this.feedback = { kind: 'info', title: 'Tipp', text: custom || `Ziehe mit ${PIECE[m.piece]}.` };
     } else if (this.hintLevel === 2) {
       this.feedback = { kind: 'info', title: 'Tipp 2', text: `Die markierte Figur auf ${m.from} zieht.${custom ? ' ' + custom : ''}` };
-      this.shapes = [{ orig: m.from as Key, brush: BRUSH.hint }];
+      this.shapes = [{ orig: m.from, color: KIND_COLOR.hint }];
     } else {
       this.feedback = { kind: 'info', title: 'Tipp 3', text: 'Der Pfeil zeigt den Zug. Spiel ihn jetzt selbst.' };
-      this.shapes = [{ orig: m.from as Key, dest: m.to as Key, brush: BRUSH.hint }];
+      this.shapes = [{ orig: m.from, dest: m.to, color: KIND_COLOR.hint }];
     }
   }
 

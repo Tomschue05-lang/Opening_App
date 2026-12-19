@@ -80,7 +80,7 @@
     border: 0;
     background: none;
     color: var(--ink);
-    font: 500 0.9375rem Inter, system-ui, sans-serif;
+    font: 500 0.9375rem var(--font);
     outline: none;
     height: 100%;
   }
@@ -95,7 +95,7 @@
     outline: none;
   }
   kbd {
-    font: 600 0.6875rem Inter, system-ui, sans-serif;
+    font: 600 0.6875rem var(--font);
     color: var(--mute);
     border: 1px solid var(--line);
     border-radius: 0.375rem;

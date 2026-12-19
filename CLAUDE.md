@@ -9,8 +9,14 @@ Starten, Aufbau und Befehle: [README.md](README.md). Format der Inhalte: [conten
 
 Arbeitsweise mit dem Nutzer:
 - Antworten auf Deutsch.
-- Commits gehen auf den Branch `toms-branch` (abgezweigt von `main`), nicht direkt auf `main`. Committen und pushen erst, wenn der Nutzer die Vorschau freigegeben hat.
-- Parallel arbeitet eine zweite Person auf einem eigenen Branch an einem anderen Feature. Präsentierbare Zwischenstände werden in Schritten nach `main` gebracht; dabei löst Claude die Merge-Konflikte (vorher `main` holen, Konflikte so lösen, dass beide Features erhalten bleiben, danach testen und bauen).
+- **Branches:** Zwei Personen arbeiten parallel, jede auf ihrem eigenen Branch: Tom auf **`toms-branch`**, sein Kollege auf **`segads-branch`**. Commits gehen auf den eigenen Branch des Nutzers (im Zweifel `git branch --show-current` prüfen), nie direkt auf `main`. Nicht eigenmächtig mergen oder rebasen.
+- **Nach `main`** kommen präsentierbare Zwischenstände in Schritten, erst wenn der Nutzer es sagt. Dabei zuerst `main` holen und in den eigenen Branch mergen; Merge-Konflikte löst Claude gemeinsam mit dem Nutzer so, dass beide Features erhalten bleiben (bei echten Widersprüchen im Design den Nutzer fragen), danach testen und bauen. Details: ANFORDERUNGEN, Abschnitt 11.
+- Committen und pushen erst, wenn der Nutzer die Vorschau freigegeben hat.
+- Pfeile und markierte Felder sehen aus wie bei chess.com und werden von [Board.svelte](frontend/src/components/Board.svelte) selbst gezeichnet (Formen und Farben in [shapes.ts](frontend/src/lib/shapes.ts)), nicht von chessground.
+- Erklärungen im Training stehen kurz in der Sprechblase über dem Brett (Vorbild Chessigma), nicht ausführlich in der Seitenleiste.
+- Inhalte und Texte in der App knapp halten: lernen ohne viel lesen, das Warum über Pfeile (Leitlinie in ANFORDERUNGEN 10.10).
+- Nach jeder Änderung an Inhalten `uv run trainer validate` ausführen: Es darf keine Fehler geben (Plan-Pfeile werden gegen die Endstellung geprüft).
+- Bei Design-Arbeit die installierten Skills nutzen: `frontend-design`, `design-taste-frontend`, `taste-copywriting`. Schriften und Farben kommen aus den Variablen in `frontend/src/app.css`. Das verbindliche Design steht in ANFORDERUNGEN, Abschnitt 10.
 - Größen im CSS in `rem` angeben, nicht in `px` (Ausnahme: Haarlinien wie 1px-Rahmen und Media-Query-Breakpoints).
   Die Grundschrift in `frontend/src/app.css` skaliert mit der Bildschirmbreite.
 

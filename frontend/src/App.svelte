@@ -8,7 +8,7 @@
   const r = $derived(router.route);
 </script>
 
-<main class="band">
+<main class="band" class:wide={r.page === 'train' || r.page === 'mixed'}>
   <div class="topbar"><ThemeToggle /></div>
   {#if r.page === 'home'}
     <Home />

@@ -1,6 +1,6 @@
 # Anforderungen: Opening-Trainer
 
-Stand: 19.12.2026. Dieses Dokument beschreibt, was die App fachlich und konzeptionell leisten soll, welche Entscheidungen schon gefallen sind und was noch offen ist. Es ist die Grundlage für jede weitere Arbeit an der App. Wird eine Anforderung umgesetzt oder geändert, wird dieses Dokument mitgepflegt.
+Stand: 19.12.2026 (nach dem Zusammenführen von `segads-branch` und `toms-branch`, siehe 11). Dieses Dokument beschreibt, was die App fachlich und konzeptionell leisten soll, welche Entscheidungen schon gefallen sind und was noch offen ist. Es ist die Grundlage für jede weitere Arbeit an der App. Wird eine Anforderung umgesetzt oder geändert, wird dieses Dokument mitgepflegt.
 
 Status-Markierungen: ✅ umgesetzt · 🟡 teilweise umgesetzt · ⬜ offen
 
@@ -88,14 +88,15 @@ Zusätzlich führt „Zug zeigen“ den Zug direkt aus. Das zählt wie zwei Tipp
 ### 4.4 Erklärung nach jedem Zug ✅
 - Nach einem **richtigen** Zug erscheint kurz die **Idee des Zuges**, also warum man ihn spielt.
 - Auch zu **Zügen des Gegners** kann ein Kommentar erscheinen, z. B. welche Drohung er aufstellt.
-- Kommentare können **Pfeile** (grün = eigener Plan, rot = Idee des Gegners, gelb = wichtig) und **markierte Felder** auf das Brett zeichnen.
+- Kommentare können **Pfeile** (grün = eigener Plan, rot = Idee des Gegners, orange = wichtig) und **markierte Felder** auf das Brett zeichnen.
+- Die Erklärung steht **in einer Sprechblase über dem Brett**, nicht in der Seitenleiste (siehe 10.6). Hat ein Gegnerzug keinen eigenen Kommentar, bleiben Erklärung und Pfeile zum eigenen Zug stehen.
 
 ### 4.5 Abschluss und Wertung ✅
 - Ist die Linie geschafft, wird sie gewertet: **3 Sterne** ohne Fehler und Tipps, **2 Sterne** bei höchstens 2 Fehlern oder Tipps, sonst **1 Stern**. Angezeigt werden auch die Anzahl der Fehler und die Anzahl der Tipps.
 - Der Fortschritt wird gespeichert, je Variation die beste Sternzahl.
 
 ### 4.6 Zusammenfassung am Ende ✅ (Inhalte 🟡)
-Nach dem Abschluss erscheint ein kurzer Überblick:
+Nach dem Abschluss klappt links das Menü der Variation mit einem kurzen Überblick auf (siehe 10.6):
 - **Warum diese Züge:** was die Idee der gespielten Linie war.
 - **Deine nächsten Ideen:** Angriffs- und Verteidigungsideen der eigenen Seite.
 - **Ideen des Gegners:** worauf man achten muss.
@@ -162,9 +163,14 @@ Ein **Elo-Regler** in den Einstellungen steuert die Ebenen 1 und 2.
 ### 8.2 Prüfung ✅
 `uv run trainer validate` prüft auf legale Züge, fehlende Tipps, fehlende Zusammenfassungen, doppelte IDs und Stellungen mit zwei eigenen Repertoire-Zügen.
 
+Zusätzlich (seit 19.12.2026) werden die **Pläne** geprüft:
+- **Fehler:** Ein Pfeil in einem Plan beginnt in der Endstellung auf einem leeren Feld, auf einer Figur der falschen Seite (eigene Pläne = Figuren des Lernenden, Gegner-Pläne = Figuren des Gegners) oder zeigt in eine Richtung, die die Figur nie ziehen könnte. Die Richtung wird auf leerem Brett geprüft, Pfeile dürfen also durch Figuren hindurchgehen („Lb2 drückt auf g7“). Rochade gilt als Königspfeil (e1-g1, e8-c8).
+- **Warnung:** mehr als 3 Pläne pro Seite, ein Plan mit mehr als 10 Wörtern, ein Pfeil in einem Zugkommentar, der auf einem leeren Feld beginnt.
+- Ein Test (`tests/test_content.py`) stellt sicher, dass die mitgelieferten Inhalte keine Plan-Fehler haben.
+
 ### 8.3 Aktueller Inhalt
-- **Pirc-Verteidigung** (Schwarz): 40 Variationen in 9 Gruppen, automatisch aus der POC übernommen ([tools/convert_poc.py](../tools/convert_poc.py)).
-- **Danish Gambit** (Weiß): 2 Variationen als **Entwurf**. Das ist Beispielinhalt, der fachlich geprüft und ausgebaut werden muss.
+- **Pirc-Verteidigung** (Schwarz): 40 Variationen in 9 Gruppen, automatisch aus der POC übernommen ([tools/convert_poc.py](../tools/convert_poc.py)). Die **Pläne aller 40 Variationen sind am 19.12.2026 neu geschrieben**: kurz, mit Pfeilen und Feldern, gegen die Endstellung geprüft. Dabei korrigiert: Aussagen, die zur Endstellung nicht passten (z. B. „nach dem Damentausch“ in n4, obwohl Schwarz die Dame noch hat; „Dd3 gegen h7“ in n3, obwohl g6 die Diagonale sperrt; „...Kf8-e7“ in k3, obwohl der Turm auf f8 steht). Bei den Fallen-Variationen mit Weiß (o8, k6, a5, t1) und der Musterpartie (m2) steht die Lehre als Kernidee in `why`.
+- **Danish Gambit** (Weiß): 2 Variationen als **Entwurf**. Das ist Beispielinhalt, der fachlich geprüft und ausgebaut werden muss. Pläne kurz und mit Pfeilen; die Gegner-Pläne in „Abgelehnt mit 3...d5“ zeigen die Fesselung Lb4 und dass Dc4 die kurze Rochade verhindert.
 
 ### 8.4 Offen ⬜
 - Noch ungeklärt ist, ob chess.com beim Export `[%hint …]` und Pfeile behält. Dafür braucht es eine **echte Export-Datei von chess.com**. Danach wird der Import angepasst.
@@ -193,6 +199,7 @@ Ein **Elo-Regler** in den Einstellungen steuert die Ebenen 1 und 2.
 ### 9.3 Architekturprinzipien
 - Der **Trainer arbeitet immer auf einem Zugbaum**. Eine einzelne Variation ist ein Baum mit genau einem Pfad, der gemischte Modus der zusammengeführte Baum. Dadurch gibt es nur eine Implementierung für beide Modi.
 - Inhalte werden bei jedem API-Aufruf neu geladen, damit Änderungen in `content/` sofort sichtbar sind.
+- Pfeile, Felder und Zug-Symbole zeichnet die App selbst (SVG über dem Brett). chessground ist nur noch für Figuren, Züge und Premoves zuständig, sein eigenes Zeichnen ist abgeschaltet.
 - **Lizenz:** Stockfish und chessground stehen unter GPLv3. Wer die App weitergibt, muss sie ebenfalls unter GPLv3 stellen.
 
 ---
@@ -203,43 +210,48 @@ Stand 19.12.2026. Dieser Abschnitt beschreibt das verbindliche Aussehen und Verh
 
 ### 10.1 Grundsätze ✅
 - **Ruhig, hell, funktional:** viel Weißraum, wenige Farben, Grün als Akzent. Farben und Layout stammen aus der POC (grünes Brett, helles und dunkles Farbschema).
-- **Details mit Bewegung, aber dezent:** kleine, federnde Übergänge machen die Oberfläche hochwertig, ohne abzulenken. Vorbild war ein Referenzvideo des Nutzers zu „High Craft Transitions“ (siehe 10.7).
+- **Details mit Bewegung, aber dezent:** kleine, federnde Übergänge machen die Oberfläche hochwertig, ohne abzulenken. Vorbild war ein Referenzvideo des Nutzers zu „High Craft Transitions“ (siehe 10.9).
 - **Relative Größen:** alle Größen in `rem`, nicht in `px` (Ausnahme: 1px-Haarlinien und Media-Query-Breakpoints). Die Grundschrift skaliert mit der Bildschirmbreite: `clamp(0.875rem, 0.5rem + 0.6vw, 1.125rem)`, also etwa 14–18 px, rund 16 px bei 1280–1440 px Breite.
+- **Pillen nur, wo sie eine Funktion haben:** Buttons, Schalter, Suchleiste und der Filter Alle/Weiß/Schwarz sind Pillen. **Nicht** als Deko für Texte und Labels (z. B. „du spielst Weiß“ steht als schlichte Zeile, nicht als Pille), keine „A · B“-Zeilen überall, kein Karten-Baukasten, keine Großbuchstaben-Labels. (Beim Merge am 19.12.2026 so mit Tom abgestimmt.)
+- **Design-Skills** für Claude Code sind beim Kollegen installiert (`~/.claude/skills`): `frontend-design` (Anthropic), `design-taste-frontend` und `taste-copywriting` (taste-skill von Leonxlnx). Bei Design-Arbeit verwenden, wenn vorhanden.
 - **Bei Änderungen an der Oberfläche** will der Nutzer **erst eine Vorschau sehen**, bevor committet und gepusht wird.
 
 ### 10.2 Farben und Farbschema ✅
-- **Hell und dunkel:** Alle Farben sind als Paar definiert (`light-dark()`). Ohne eigene Wahl gilt die Systemeinstellung; mit dem Schalter (10.5) wird `data-theme="light|dark"` an `<html>` gesetzt und im `localStorage` gespeichert (`opening-trainer-theme`). Ein kleines Skript in `index.html` setzt die Wahl schon vor dem ersten Zeichnen, damit nichts aufblitzt.
+- **Hell und dunkel:** Alle Farben sind als Paar definiert (`light-dark()`). Ohne eigene Wahl gilt die Systemeinstellung; mit dem Schalter (10.5, 10.8) wird `data-theme="light|dark"` an `<html>` gesetzt und im `localStorage` gespeichert (`opening-trainer-theme`). Ein kleines Skript in `index.html` setzt die Wahl schon vor dem ersten Zeichnen, damit nichts aufblitzt.
 
 | Variable | Hell | Dunkel | Verwendung |
 |---|---|---|---|
-| `--bg` | #ffffff | #0f1513 | Seitenhintergrund |
+| `--bg` | #fbfbf8 | #141a17 | Seitenhintergrund (minimal warm) |
 | `--ink` | #121a16 | #e8efe9 | Text, Hauptbutton-Fläche |
 | `--mute` | #5a665f | #9aa8a0 | Nebentext, Platzhalter, Metadaten |
 | `--line` | #dde3df | #26302b | Rahmen, Trennlinien, leere Balken |
-| `--panel` | #f3f6f4 | #161f1b | Kacheln, Panels, normale Buttons |
+| `--panel` | #f1f3ee | #1c2420 | Kacheln, Panels, normale Buttons |
 | `--acc` | #1d5c43 | #6cc79b | Akzent: Links, eingeschaltete Schalter, Fortschritt, Fokus der Suche |
 | `--accbg` | #e3f1ea | #16382a | Hintergrund von Tags |
 | `--good` / `--bad` / `--warn` | grün / rot / orange | heller | Feedback, Sterne (`--warn`) |
 | `--plan` / `--threat` | grün / dunkelrot | heller | eigene Ideen / Ideen des Gegners; `--plan` auch Fokusrahmen |
+| `--sq-light` / `--sq-dark` | #ecebd6 / #7b9a5c | gleich | Brettfelder (eigenes Grün statt chessground-Braun) |
 
 - **Schatten:** `--shadow-sm` (Buttons, Variationen beim Hover) und `--shadow-lg` (Hauptbutton, Kacheln beim Hover), beide weich und mehrlagig.
 - **Kein farbiger Seitenhintergrund**, keine Verläufe auf Flächen.
+- Farben für Pfeile, Felder und Zug-Symbole auf dem Brett: siehe 10.7.
 
 ### 10.3 Schrift ✅
-- **Fließtext:** Inter (Fallback system-ui), 1rem, Zeilenhöhe 1.55.
-- **Überschriften:** Inter Tight, fett. `h1` skaliert mit `clamp(1.875rem, 4vw, 2.75rem)`, `h2` 1.375rem, `h3` 0.9375rem halbfett.
-- **Buttons:** Inter halbfett, 0.9375rem. **Tags:** 0.8125rem halbfett.
+- **Schriften lokal eingebunden** (npm `@fontsource-variable/…`, offline-fähig): **Inter** für Text (`--font`), **Bricolage Grotesque** für Überschriften (`--font-head`). Neue Komponenten verwenden immer diese Variablen.
+- **Fließtext:** 1rem, Zeilenhöhe 1.55, geglättet (`-webkit-font-smoothing: antialiased`).
+- **Überschriften:** fett. `h1` skaliert mit `clamp(1.875rem, 4vw, 2.75rem)`, `h2` 1.375rem, `h3` 0.9375rem halbfett (Textschrift).
+- **Buttons:** halbfett, 0.9375rem. **Tags:** 0.8125rem halbfett.
 - **Untertitel** (`.sub`): gedämpfte Farbe, höchstens 70 Zeichen breit.
 - **Züge** in deutscher Notation (siehe 1.); Zugnummern gedämpft.
 
 ### 10.4 Layout ✅
-- **Inhaltsbreite** höchstens 77.5rem, mittig; seitlicher Abstand 4vw (mindestens 1rem).
-- **Kopfleiste** über jeder Seite: rechts der Hell/Dunkel-Schalter.
+- **Inhaltsbreite** höchstens 77.5rem, mittig (außer Trainingsseite, `.band.wide`); seitlicher Abstand 4vw (mindestens 1rem).
+- **Kopfleiste** über jeder Seite: rechts der Hell/Dunkel-Schalter. Auf der Trainingsseite sitzt er rechts in der Zeile der Brotkrumen-Links und nimmt keine eigene Höhe ein, damit das Brett ohne Scrollen ins Fenster passt.
 - **Kopfzeile der Übersichtsseiten** (Startseite, Opening-Seite): Überschrift links, Hauptbutton rechts **in derselben Zeile**. Der Button ist genau so hoch wie die sichtbare Schrift der Überschrift (Oberkante der Großbuchstaben bis Grundlinie, per `text-box: trim-both cap alphabetic`) und bleibt in jeder Fenstergröße bündig, auch im maximierten Fenster. Darunter der Untertitel mit etwas mehr Abstand (1.125rem). Auf sehr schmalen Bildschirmen rutscht der Button unter die Überschrift.
 - **Werkzeugzeile** unter der Kopfzeile: links die Suchleiste, rechts (Startseite) der Filter Alle/Weiß/Schwarz.
 - **Startseite:** Kacheln im Raster, mindestens 17.5rem breit, Abstand 1rem.
 - **Opening-Seite:** Brotkrumen-Link oben, Variationen als Liste nach Gruppen.
-- **Trainingsseite:** links Brett mit Bewertungsleiste, rechts das Panel mit Linie, Feedback und Buttons.
+- **Trainingsseite:** volle Fensterbreite, drei Spalten mit großem Brett in der Mitte, siehe 10.6.
 
 ### 10.5 Komponenten ✅
 
@@ -275,40 +287,96 @@ Stand 19.12.2026. Dieser Abschnitt beschreibt das verbindliche Aussehen und Verh
 
 **Tags**: kleine grüne Pillen (`--accbg` / `--acc`), z. B. Seite, „Entwurf“, „mit Weiß“.
 
-**Feedback-Boxen** (Training): abgerundet (0.625rem); richtig = grün getönt mit grünem Rahmen, falsch = rot getönt, Info = neutral mit grauem Rahmen.
+**Feedback-Boxen** (z. B. Fehlermeldungen; Erklärungen im Training stehen in der Sprechblase, 10.6): abgerundet (0.625rem); richtig = grün getönt mit grünem Rahmen, falsch = rot getönt, Info = neutral mit grauem Rahmen.
 
 **Panels**: Fläche `--panel`, 1px-Rahmen, Rundung 0.75rem.
 
-**Häkchen** (Checkmark draw): Bei „Zugfolge geschafft!“ zeichnet sich links ein grüner Kreis, dann das Häkchen darin.
+**Abschluss-Symbol** (Checkmark draw): Bei „Zugfolge geschafft!“ ploppt das grüne Symbol in der Sprechblase (10.6) federnd auf, der Stern zeichnet sich ein und füllt sich dann. (Die frühere Ergebnisbox mit gezeichnetem Häkchen entfiel mit der neuen Trainingsseite; beim Merge am 19.12.2026 so mit Tom abgestimmt.)
 
 **Platzhalter** (Skeleton handoff): Solange geladen wird, erscheinen graue Formen in der Größe der späteren Inhalte (Kacheln bzw. Überschrift, Suche und Liste) mit einem wandernden Schimmer. Danach blenden die Inhalte weich ein (aus leichter Unschärfe und von leicht unten); Kacheln nacheinander, je 60 ms versetzt.
 
-### 10.6 Hell/Dunkel-Wechsel ✅
+### 10.6 Trainingsseite: großes Brett, Erklärungen über dem Brett (vom Kollegen auf `segads-branch`, 19.12.2026) ✅
+Wunsch des Nutzers: Das Brett war zu klein, und die Erklärungen standen zu ausführlich in der Seitenleiste. Vorbild ist **Chessigma**: kurze Erklärung direkt über dem Brett, das Warum wird mit Pfeilen gezeigt.
+- **Brett in der Mitte und groß:** Die Trainingsseite nutzt die volle Fensterbreite. Drei Spalten: links Opening und das Aufklapp-Menü der Variation, in der Mitte das Brett, rechts Fortschritt, Zugliste, Optionen und die Buttons nach dem Abschluss bzw. das Analyse-Panel.
+- **Linke Spalte linksbündig** unter dem Brotkrumen-Link „Openings“. Oben eine schlichte Zeile mit Figur-Symbol: „<Opening>, du spielst Weiß/Schwarz“ (keine Pille).
+- **Alles zur Variation steckt in einem Aufklapp-Menü** (Komponente `ConceptPanel.svelte`). Der Pfeil ist ein **eigenes kleines Feld links neben dem Titel** (› zugeklappt, ⌄ offen), der Inhalt ist bündig mit dem Titeltext. Zugeklappt steht nur der Titel da.
+  - Inhalt, bewusst knapp: **ein Satz Kernidee** (`why`, sonst `intro`, nur der erste Satz), **„Deine Pläne“** und **„Gegner“** als kurze Stichpunkte, **„So geht es weiter“** in einer Zeile.
+  - **Pläne mit Pfeilen:** Enthält ein Plan `[%cal …]` oder `[%csl …]`, zeigt das Brett die Pfeile beim Darüberfahren, ein Klick hält sie fest. Weil sich die Pläne auf die Endstellung beziehen, geht das erst **nach der Linie** und in der Analyse. Vorher steht ein kurzer Hinweis.
+  - **Am Ende klappt das Menü automatisch auf.** Im gemischten Modus gibt es das Menü erst, wenn feststeht, welche Variation es war.
+  - Die **Einleitung** (`intro`) erscheint zum Start als „Deine Aufgabe“ in der Sprechblase über dem Brett, nicht in der Spalte.
+- **Rechte Spalte ohne Kasten:** Fortschritt als Text („Zug 5 von 10“) mit dünnem Balken, darunter die Züge als Tabelle (Nummer, Weiß, Schwarz), der letzte Zug hervorgehoben. Das Brett ist so groß, wie die Fensterhöhe erlaubt, ohne dass die Seite scrollt.
+  - Mittlere Breite (bis 1100 px): Brett links, beide Spalten rechts untereinander.
+  - Schmal (bis 760 px, Handy): alles untereinander, Brett in voller Breite.
+- **Sprechblase über dem Brett (Coach):** ein Symbol (✓ richtig, ✗ falsch, i Info, ★ geschafft, beim Abschluss animiert, siehe 10.5), der Zug fett und **nur der erste Satz** des Kommentars. Der Zug-Präfix aus dem PGN („6...Sbd7: “) wird weggelassen. Der Rest des Kommentars lässt sich mit „mehr“ aufklappen. Am Ende stehen dort Sterne, Fehler und Tipps.
+- **Symbol auf dem Zielfeld** wie bei chess.com/Chessigma: grünes ✓ nach einem richtigen Zug, rotes ✗ nach einem falschen, gelbes ! bei einer Alternative, die „auch spielbar“ ist.
+- **Tipp, Zug zeigen, Brett drehen** stehen direkt unter dem Brett, in der Analyse die Navigation (⏮ ◀ ▶ ⏭).
+- In der **Analyse** zeigt die Sprechblase die Bewertung des eigenen Zugs („Fehler. Besser war …“).
+
+### 10.7 Pfeile im Stil von chess.com, modern gezeichnet ✅
+- Pfeile zeichnet ein **eigenes SVG über dem Brett**, markierte Felder färbt chessground als eigene Klassen ein (`mark-orange` usw.), damit sie **unter den Figuren** liegen ([frontend/src/components/Board.svelte](../frontend/src/components/Board.svelte), Formen in [frontend/src/lib/shapes.ts](../frontend/src/lib/shapes.ts)), nicht mehr chessground.
+- Form wie bei chess.com (breiter Schaft, dreieckige Spitze, **Springerzüge als „L“**), aber moderner (19.12.2026): **abgerundeter Anfang und abgerundete Spitze**, ein **weicher Schatten** lässt die Pfeile über dem Brett schweben, neue Pfeile **blenden kurz ein**. Leicht transparent, überlappende Teile werden nicht dunkler.
+- **Brett** in eigenem Grün (`--sq-light`, `--sq-dark`, siehe 10.2) statt des braunen chessground-Bretts. **Letzter Zug und ausgewählte Figur** gelblich hinterlegt wie bei chess.com.
+- **Markierte Felder** als abgerundeter farbiger Rahmen mit leichter Füllung, unter den Figuren.
+- **Zug-Symbole** (✓, ✗, !) als saubere Icons statt Schriftzeichen, mit Schatten und kurzem „Aufploppen“. Die Sprechblase nutzt dieselben Icons und Farben.
+- **Mögliche Züge** als dezente dunkle Punkte, Schlagfelder als Ring (die grünen Punkte von chessground waren auf dem grünen Brett kaum sichtbar).
+- Farben (Farbtöne wie bei chess.com, etwas kräftiger): orange `#ffa600`, grün `#7fcf3a`, rot `#f2545b`, blau `#3fa9f5`.
+  - grün = eigener Plan, rot = Idee des Gegners / falscher Zug, orange = wichtig / Tipp / markiertes Feld, blau = Stockfish (bester Zug kräftig, Züge 2–4 blasser).
+- **Selbst zeichnen** wie bei chess.com: Rechtsklick ziehen = Pfeil (ohne Taste orange, Shift grün, Strg rot, Alt blau), Rechtsklick auf ein Feld färbt es ein, nochmal entfernt es. Linksklick oder ein neuer Zug löscht das Selbstgezeichnete.
+- Bei reduzierter Bewegung (Systemeinstellung) entfallen die Animationen.
+
+### 10.7a Koordinaten (Brettbeschriftung) ✅
+- Wie bei chess.com: **Zahlen oben links** in der linken Spalte, **Buchstaben unten rechts** in der unteren Reihe, **klein geschrieben**, fett, in der **Gegenfarbe des Feldes**, damit sie auf hellen und dunklen Feldern lesbar sind. Die Größe wächst mit dem Brett (ca. 2,3 % der Brettbreite).
+- Vorher: feste 9 px, Großbuchstaben, und auf dem grünen Brett waren manche Zahlen unsichtbar, weil chessground die Farben für die rechte Brettseite setzt.
+
+### 10.8 Hell/Dunkel-Wechsel ✅
 - **Dark mode wipe wie Wasser:** Beim Klick auf den Schalter breitet sich das neue Farbschema vom Klickpunkt aus als Tropfen mit **unregelmäßig welligem, schwappendem Rand** aus, nicht als symmetrischer Kreis. Vier überlagerte Wellen mit zufälliger Phase und Laufrichtung; am Anfang stark gewellt, zum Ende ruhig, mit leichtem Nachschwappen. Dauer 1,25 s. Die Wellen sind bei jedem Klick etwas anders.
 - Technik: View Transitions API mit animiertem `clip-path: polygon(…)` ([frontend/src/lib/theme.svelte.ts](../frontend/src/lib/theme.svelte.ts)). Browser ohne View Transitions wechseln sofort.
 - Eine noch welligere, „verschachtelte“ Variante mit feiner Kräuselung wurde am 19.12.2026 ausprobiert und vom Nutzer zurückgenommen.
 
-### 10.7 Bewegung ✅
+### 10.9 Bewegung ✅
 - **Federkurve** `--spring` (`cubic-bezier(0.34, 1.56, 0.64, 1)`) für alles, was federn soll: Eindrücken, Pfeil, Schalterknopf, Filter-Pille, Anheben beim Hover.
 - **Dauer:** Hover und Klick 0,18–0,25 s, Schalter 0,38 s, Filter-Pille 0,4 s, Einblenden 0,5 s, Häkchen 0,6 + 0,35 s.
-- Übernommen aus dem Referenzvideo: Toggle squash, Dark mode wipe, Search expand, Tap pill glide, Skeleton handoff, Checkmark draw, Buttons im Stil „Get started →“. Nicht übernommen, weil es in der App kein Gegenstück gibt: u. a. Hold to confirm, Origin aware menu, Velocity tilt, Liquid heart, Number odometer, Text decode, Drag lift, Avatar fan-out, Toast stack, Swipe actions, Carousel depth, Delete collapse.
+- Übernommen aus dem Referenzvideo: Toggle squash, Dark mode wipe, Search expand, Tap pill glide, Skeleton handoff, Checkmark draw (als animiertes Abschluss-Symbol), Buttons im Stil „Get started →“. Pfeile, Zug-Symbole und Koordinaten auf dem Brett haben eigene kurze Animationen (10.7). Nicht übernommen, weil es in der App kein Gegenstück gibt: u. a. Hold to confirm, Origin aware menu, Velocity tilt, Liquid heart, Number odometer, Text decode, Drag lift, Avatar fan-out, Toast stack, Swipe actions, Carousel depth, Delete collapse.
 - **Barrierefreiheit:** Wer im System „Bewegung reduzieren“ eingestellt hat, bekommt alles ohne Animation (auch den Hell/Dunkel-Wechsel). Tastatur-Fokus ist überall sichtbar (3px-Rahmen in `--plan`, bei der Suche der grüne Ring). Schalter sind als `role="switch"`, der Filter als `radiogroup` ausgezeichnet.
 
-### 10.8 Verworfen (nicht wieder einbauen, außer der Nutzer fragt danach)
+### 10.10 Leitlinie für Inhalte: lernen ohne viel lesen
+Wunsch des Nutzers: Konzepte und Linien sollen sich **ganz einfach lernen lassen, ohne viel lesen zu müssen**.
+- `intro` und `why`: **je ein kurzer Satz**.
+- `my_ideas` / `opponent_ideas`: **höchstens 3 Stichpunkte**, je **höchstens ca. 8 Wörter**, möglichst mit Pfeil oder Feld (`[%cal Gb2f6]`, `[%csl Ge5]`, bezogen auf die Endstellung).
+- `continuation`: die Züge plus ein paar Wörter Bewertung.
+- Zugkommentare im PGN: ein Satz, das Warum zeigt ein Pfeil.
+- Umgesetzt beim Danish Gambit (beide Variationen).
+- Umgesetzt für die Pläne aller Variationen (Pirc und Danish), siehe 8.3. `validate` warnt bei zu langen oder zu vielen Plänen (8.2).
+
+### 10.11 Verworfen (nicht wieder einbauen, außer der Nutzer fragt danach)
 - **Magnet-Effekt:** Buttons folgten dem Mauszeiger ein Stück; am 19.12.2026 entfernt.
 - **Liquid Glass:** Glas beim Hover (auch mausgesteuert mit Lichtbrechung, Glanz und Verformung) sowie Glas-Linsen bei Schaltern und Filter-Pille; am 19.12.2026 komplett zurückgenommen, ebenso die farbigen Flächen im Seitenhintergrund, die dafür nötig waren.
 - **Seitenleiste und Startseite mit Platzhalter-Icon** (siehe 3.4).
 - **Notationshinweis** am Seitenende.
 
-### 10.9 Offen ⬜
-- Das Design wird weiter gemeinsam verfeinert, insbesondere Trainings- und Analyseseite (Brett, Bewertungsleiste, Zugliste), die noch weitgehend dem Stand der POC entsprechen.
+### 10.12 Offen ⬜
+- Das Design wird weiter gemeinsam verfeinert, insbesondere die Analyseseite (Zugliste, Engine-Züge), die noch weitgehend dem Stand der POC entspricht.
+- Die **Zugkommentare** in den Pirc-PGNs sind noch die langen Texte aus der POC und haben kaum Pfeile. Die Sprechblase zeigt nur den ersten Satz, aber kürzere Kommentare mit Pfeilen wären besser.
+- Bei Pirc fehlen „Warum“ (`why`, außer bei den Fallen) und „So geht es weiter“.
+- Optional: nach jedem eigenen Zug automatisch einen Pfeil zeigen, wenn der Kommentar keinen hat.
+---
 
 ---
 
-## 11. Nächste Schritte (Vorschlag)
+## 11. Zusammenarbeit und Branches
+
+- Zwei Personen arbeiten parallel, jede auf ihrem eigenen Branch: **Tom auf `toms-branch`**, sein **Kollege auf `segads-branch`**. Niemand committet direkt auf `main`.
+- **`main`** bekommt präsentierbare Zwischenstände in Schritten, erst wenn der jeweilige Nutzer es sagt. Ablauf: `main` holen, in den eigenen Branch mergen, Konflikte lösen, testen und bauen, Vorschau zeigen, dann den eigenen Branch nach `main` bringen.
+- **Merge-Konflikte** löst Claude gemeinsam mit dem Nutzer so, dass beide Features erhalten bleiben. Bei echten inhaltlichen Widersprüchen (z. B. im Design) entscheidet der Nutzer; die Entscheidung wird hier im Dokument vermerkt.
+- Dieses Dokument wird auf beiden Branches gepflegt und ist ein typischer Konfliktpunkt: beim Merge beide Stände übernehmen und die Nummerierung bereinigen.
+- Erster Merge am 19.12.2026: `segads-branch` (neue Trainingsseite, Pfeile, Schriften) kam per Pull Request #1 nach `main`, danach wurde `toms-branch` (Hell/Dunkel, Suche, Pillen-Buttons, Übergänge) damit zusammengeführt. Abgestimmt: Pillen bleiben für Buttons, Schalter, Suche und Filter (10.1); das Abschluss-Symbol in der Sprechblase wird animiert statt der alten Ergebnisbox mit Häkchen (10.5).
+
+---
+
+## 12. Nächste Schritte (Vorschlag)
 
 1. Eine echte PGN-Datei aus chess.com testen und den Import anpassen.
-2. Design und Oberfläche gemeinsam verfeinern.
+2. Design und Oberfläche gemeinsam verfeinern (siehe Abschnitt 10).
 3. Engine-Ideen und Drohungsanalyse aus der POC übernehmen.
 4. Den menschlichen Gegner mit Elo umsetzen: Häufigkeiten aus der Lichess-Datenbank, Maia-2, Elo-Regler.
 5. Die Inhalte vervollständigen: Zusammenfassungen und Tipps bei Pirc, Danish Gambit fachlich prüfen und ausbauen.
