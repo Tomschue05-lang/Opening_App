@@ -1,0 +1,68 @@
+import { describe, expect, it } from 'vitest';
+import { fixtureAccuracy, fixtureGames } from './chesscom-fixture';
+import { aggregateOpenings, deviations, formatDate, inRange, moveLabel, practiceHref, score, sortRows, totals, wdl } from './partien-core';
+
+const games = fixtureGames();
+
+describe('partien-core', () => {
+  it('zählt Siege, Remis, Niederlagen und die Gewinnquote', () => {
+    const w = wdl([{ result: 'win' }, { result: 'draw' }, { result: 'loss' }, { result: 'win' }]);
+    expect(w).toEqual({ win: 2, draw: 1, loss: 1 });
+    expect(score(w)).toBe(62.5);
+    expect(score({ win: 0, draw: 0, loss: 0 })).toBe(0);
+  });
+
+  it('trennt Weiß und Schwarz in den Gesamtwerten', () => {
+    const t = totals(games);
+    expect(t.games).toBe(games.length);
+    expect(t.white.games + t.black.games).toBe(t.games);
+    expect(t.win + t.draw + t.loss).toBe(t.games);
+  });
+
+  it('gruppiert je Opening und Seite', () => {
+    const rows = aggregateOpenings(games, fixtureAccuracy);
+    expect(rows.reduce((a, r) => a + r.games, 0)).toBe(games.length);
+    expect(rows[0].games).toBeGreaterThanOrEqual(rows[1].games);
+    const sic = rows.find((r) => r.id === 'sicilian')!;
+    expect(sic.inRepertoire).toBe(true);
+    expect(sic.side).toBe('b');
+    expect(sic.accuracy).toBeGreaterThan(0);
+  });
+
+  it('markiert oft gespielte Openings außerhalb des Repertoires', () => {
+    const rows = aggregateOpenings(games);
+    expect(rows.find((r) => r.name === 'Londoner System')!.suggest).toBe(true);
+    expect(rows.find((r) => r.name === 'Réti-Eröffnung')!.suggest).toBe(false);
+    expect(rows.find((r) => r.id === 'sicilian')!.suggest).toBe(false);
+  });
+
+  it('sortiert, fehlende Genauigkeit bleibt unten', () => {
+    const rows = aggregateOpenings(games, (id) => (id === games[0].id ? 80 : undefined));
+    const asc = sortRows(rows, 'accuracy', 'asc');
+    expect(asc[0].accuracy).toBeDefined();
+    expect(asc[asc.length - 1].accuracy).toBeUndefined();
+    const byScore = sortRows(rows, 'score', 'desc');
+    for (let i = 1; i < byScore.length; i++) expect(byScore[i - 1].score).toBeGreaterThanOrEqual(byScore[i].score);
+  });
+
+  it('findet die häufigsten Abweichungen', () => {
+    const d = deviations(games);
+    expect(d.length).toBeGreaterThan(0);
+    for (let i = 1; i < d.length; i++) expect(d[i - 1].count).toBeGreaterThanOrEqual(d[i].count);
+  });
+
+  it('formatiert Züge, Links und Datum', () => {
+    expect(moveLabel(9, 'a6')).toBe('5.a6');
+    expect(moveLabel(12, 'Sbd7')).toBe('6...Sbd7');
+    expect(practiceHref({ opening: 'pirc', variation: 'a1', ply: 12 })).toBe('#/o/pirc/v/a1/ab/12');
+    expect(practiceHref({ opening: 'pirc', ply: 12 })).toBe('#/o/pirc');
+    expect(formatDate('2026-12-05')).toBe('05.12.26');
+  });
+
+  it('filtert nach Zeitraum', () => {
+    const now = new Date('2026-12-19T12:00:00Z');
+    expect(inRange({ date: '2026-12-01' } as never, 3, now)).toBe(true);
+    expect(inRange({ date: '2026-06-01' } as never, 3, now)).toBe(false);
+    expect(inRange({ date: '2020-01-01' } as never, 0, now)).toBe(true);
+  });
+});
