@@ -19,6 +19,7 @@
   import { endSession, inSession, nextInSession, sessionInfo } from '../lib/weak-session';
   import { concise, KIND_COLOR, type Shape } from '../lib/shapes';
   import { play, preload, soundFor } from '../lib/sound';
+  import { streakLine, streakWrong } from '../lib/streak.svelte';
 
   let { openingId, openingIds, variationId, mixed = false, watch = false, ab }: { openingId?: string; openingIds?: string[]; variationId?: string; mixed?: boolean; watch?: boolean; ab?: number } = $props();
 
@@ -123,6 +124,7 @@
   $effect(() => {
     if (trainer?.phase !== 'done' || watch) return;
     const t = trainer;
+    untrack(() => streakLine(t.errors, t.hints)); // blaue Flamme: nur ohne Fehler und Tipp
     untrack(() => t.ends.forEach((e) => record(e.opening, e.variation, { stars: t.stars, errors: t.errors, hints: t.hints, mode: mixed ? 'mixed' : ab !== undefined ? 'weak' : 'train', wrongPlies: [...t.wrongPlies], rightPlies: [...t.rightPlies] })));
   });
 
@@ -304,7 +306,11 @@
   let prevErrors = 0;
   $effect(() => {
     const n = trainer?.errors ?? 0;
-    if (n > prevErrors) untrack(() => play('wrong'));
+    if (n > prevErrors)
+      untrack(() => {
+        play('wrong');
+        streakWrong(); // blaue Flamme sofort auf 0
+      });
     prevErrors = n;
   });
   $effect(() => {
