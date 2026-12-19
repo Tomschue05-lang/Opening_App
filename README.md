@@ -44,6 +44,38 @@ uv run --python 3.12 --extra maia trainer   # Python 3.11 oder 3.12, nicht 3.13
 - In den ersten 10 Halbzügen zieht nie Maia (dafür ist es nicht trainiert), sondern das Repertoire.
 - API: `GET /api/maia/status`, `POST /api/maia/move` (Beschreibung in `backend/opening_trainer/app.py`).
 
+## KI-Chat (optional)
+
+In der Trainingsseite hat die rechte Karte zwei Tabs: „Züge“ und „KI-Chat“. Im Chat fragt man zur Stellung, die gerade
+auf dem Brett steht. Das Sprachmodell rechnet nicht selbst: Bewertung, beste Züge und Drohungen kommen von Stockfish
+(im Browser), Material, Fesselungen und Bauernstruktur von python-chess. Solange man eine Linie noch spielt, nennt der
+Chat keine eigenen Züge. Oben im Chat wählt man das Modell; die Wahl merkt sich der Browser.
+
+**Lokal mit Qwen (Standard, offline):** [Ollama](https://ollama.com) mit `qwen3.5:9b` (ca. 6,6 GB, passt auf einen Mac mit 16 GB RAM).
+
+```bash
+brew install ollama
+ollama serve                 # läuft im Hintergrund weiter
+ollama pull qwen3.5:9b
+```
+
+- Anderes Modell: `TRAINER_LLM_MODEL=qwen3:8b uv run trainer` (für schwächere Rechner z. B. `qwen3.5:4b`).
+- Ollama an anderer Adresse: `OLLAMA_HOST` (Standard `http://127.0.0.1:11434`).
+- Beim Öffnen des Tabs lädt die App das Modell vorab; es bleibt 15 Minuten im Speicher.
+
+**Mit Claude über die API (für Geräte, die das lokale Modell nicht schaffen):** Claude Opus 5.5 über das offizielle
+Python-SDK `anthropic`. Die Anmeldung liest das SDK selbst, der Schlüssel bleibt im Backend.
+
+```bash
+ant auth login               # oder: export ANTHROPIC_API_KEY=…
+```
+
+- Anderes Modell: `TRAINER_CLAUDE_MODEL`, Denktiefe: `TRAINER_CLAUDE_EFFORT` (`low` … `max`, Standard `medium`).
+- Jede Frage kostet API-Guthaben.
+
+API: `GET /api/chat/status` (beide Anbieter), `POST /api/chat` (`{messages, context, provider}`, Antwort als NDJSON),
+`POST /api/chat/warmup`. Beschreibung in `backend/opening_trainer/llm.py`.
+
 ## Entwicklung
 
 Zwei Terminals:

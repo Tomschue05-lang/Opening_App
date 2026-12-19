@@ -9,6 +9,9 @@
   import ConceptPanel from '../components/ConceptPanel.svelte';
   import HelpDialog from '../components/HelpDialog.svelte';
   import PerfectProgress from '../components/PerfectProgress.svelte';
+  import PillTabs from '../components/PillTabs.svelte';
+  import ChatPanel from '../components/ChatPanel.svelte';
+  import { chatContext } from '../lib/chat';
   import { api, variationTree, type MixedData, type Opening, type Side, type Summary, type Variation } from '../lib/api';
   import { de, dests } from '../lib/chess';
   import { engine, type Score } from '../lib/engine';
@@ -527,6 +530,28 @@
   onDestroy(() => {
     if (pSession) storePerfect(pause(pSession, Date.now()));
   });
+
+  // Rechte Karte: Tabs „Züge“ und „KI-Chat“ (Task F1)
+  // Perfektionieren (ohne Hilfen) blendet den KI-Chat aus; Gegen Maia später ebenso.
+  const chatAllowed = $derived(!perfect);
+  let cardTab = $state<'moves' | 'chat'>('moves');
+  const showChat = $derived(chatAllowed && cardTab === 'chat');
+  const chatCtx = $derived(
+    trainer && board
+      ? chatContext({
+          fen: board.fen,
+          moves: mode === 'analysis' && ana ? ana.hist.slice(0, ana.cur) : list.slice(0, view ?? plies).map((p) => p.san),
+          side: trainer.side,
+          mode: mode === 'analysis' ? 'analysis' : watch ? 'watch' : 'train',
+          phase: trainer.phase === 'play' ? 'play' : 'done',
+          mixed,
+          opening: opening?.name,
+          variation,
+          finished,
+          feedback: mode === 'train' && view === null ? trainer.feedback : null,
+        })
+      : null,
+  );
 </script>
 
 <svelte:window onkeydown={onkey} />
@@ -658,9 +683,13 @@
     <!-- rechts: eine Karte, von oben nach unten: Fortschritt, Züge, Navigation, Aktionen -->
     <section class="side right">
       <div class="card">
-        <!-- Platz für die Tabs „Züge“ / „KI-Chat“ (kommen auf feature/f1-ki-chat) -->
-        <div class="card-tabs"></div>
+        {#if chatAllowed}
+          <div class="tabbar">
+            <PillTabs label="Rechte Spalte" tabs="rcard" full bind:value={cardTab} options={[{ value: 'moves', label: 'Züge' }, { value: 'chat', label: 'KI-Chat' }]} />
+          </div>
+        {/if}
         <div class="panel">
+        <div class="pane" hidden={showChat} role={chatAllowed ? 'tabpanel' : undefined} id={chatAllowed && !showChat ? 'rcard-panel' : undefined} aria-labelledby={chatAllowed ? 'rcard-tab-moves' : undefined}>
         {#if mode === 'train'}
           {@const total = trainer.myMovesTotal}
           {#if perfect && pSession}<PerfectProgress dots={pDots} fresh={pSession.last} />{:else}
@@ -700,6 +729,12 @@
           </div>
         {:else if ana}
           <div class="scroll"><AnalysisPanel {ana} {engineReady} {engineFailed} /></div>
+        {/if}
+        </div>
+        {#if chatAllowed && chatCtx}
+          <div class="pane" hidden={!showChat} role="tabpanel" id={showChat ? 'rcard-panel' : undefined} aria-labelledby="rcard-tab-chat">
+            {#key trainer}<ChatPanel ctx={chatCtx} active={showChat} reuse={mode === 'analysis' && ana ? () => ana?.result ?? null : undefined} />{/key}
+          </div>
         {/if}
 
         </div>
@@ -789,7 +824,9 @@
   }
   /* links bündig unter „Openings“ */
   /* getönte Fläche, keine Linie */
+  /* linke und rechte Kachel gleich hoch: beide füllen die Zeile */
   .left {
+    align-self: stretch;
     padding: 1.5rem;
     border-radius: 1.25rem;
     background: var(--panel);
@@ -1029,16 +1066,11 @@
     display: flex;
     flex-direction: column;
     height: 100%;
-    max-height: calc(var(--bs) + 9rem);
     contain: size; /* bestimmt die Zeilenhöhe nicht mit, nimmt nur die Höhe von Brett und Kopfzeile an */
     padding: 0.375rem;
     background: var(--panel);
     border-radius: 1.25rem;
     overflow: hidden;
-  }
-  /* Platz für die Tabs „Züge“ / „KI-Chat“ */
-  .card-tabs:empty {
-    display: none;
   }
   .panel {
     flex: 1;
@@ -1083,6 +1115,19 @@
     min-height: 0;
     overflow-y: auto;
     padding: 0.375rem 0.5rem;
+  }
+  /* Tabs „Züge“ / „KI-Chat“ oben in der Karte; der Inhalt darunter wechselt, Navigation und Aktionen bleiben */
+  .tabbar {
+    padding: 0 0 0.375rem;
+  }
+  .pane {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .pane[hidden] {
+    display: none;
   }
   .card :global(.scroll > .moves) {
     margin-top: 0.25rem;

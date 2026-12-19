@@ -5,6 +5,7 @@
   import { router } from '../lib/router.svelte';
   import ThemeToggle from './ThemeToggle.svelte';
   import HelpDialog from './HelpDialog.svelte';
+  import PillTabs from './PillTabs.svelte';
 
   interface Item {
     label: string;
@@ -23,6 +24,9 @@
 
   let { extra }: { extra?: Snippet } = $props();
   const page = $derived(router.route.page as string);
+  // gleiche gleitende Pille wie der Seiten-Filter auf der Startseite
+  const active = $derived(items.find((it) => it.pages.includes(page))?.label);
+  const options = items.map((it) => ({ value: it.label, label: it.label, href: it.href, disabled: !it.enabled }));
   let helpOpen = $state(false);
   let helpBtn: HTMLButtonElement;
 </script>
@@ -30,15 +34,7 @@
 <header class="appbar">
   <a class="brand" href="#/"><span class="mark" aria-hidden="true"></span>Opening-Trainer</a>
 
-  <nav class="seg" aria-label="Bereiche">
-    {#each items as it}
-      {#if it.enabled}
-        <a href={it.href} class:on={it.pages.includes(page)} aria-current={it.pages.includes(page) ? 'page' : undefined}>{it.label}</a>
-      {:else}
-        <span class="off" aria-disabled="true" title="kommt bald">{it.label}</span>
-      {/if}
-    {/each}
-  </nav>
+  <div class="seg"><PillTabs nav label="Bereiche" value={active} {options} /></div>
 
   <div class="right">
     <div class="bar-extra">{@render extra?.()}</div>
@@ -83,35 +79,8 @@
     background: conic-gradient(var(--sq-dark) 0 25%, var(--sq-light) 0 50%, var(--sq-dark) 0 75%, var(--sq-light) 0);
   }
   .seg {
-    display: flex;
-    gap: 0.125rem;
-    padding: 0.25rem;
     margin: 0 auto;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--panel) 80%, var(--line));
     min-width: 0;
-  }
-  .seg a,
-  .seg .off {
-    flex: none;
-    padding: 0.375rem 0.9375rem;
-    border-radius: 999px;
-    font: 600 0.875rem/1.2 var(--font);
-    color: var(--mute);
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  .seg a:hover {
-    color: var(--ink);
-  }
-  .seg a.on {
-    background: var(--bg);
-    color: var(--ink);
-    box-shadow: var(--shadow-sm);
-  }
-  .seg .off {
-    opacity: 0.55;
-    cursor: default;
   }
   .right {
     display: flex;
@@ -142,8 +111,7 @@
     background: color-mix(in srgb, var(--ink) 8%, transparent);
   }
   .help:focus-visible,
-  .brand:focus-visible,
-  .seg a:focus-visible {
+  .brand:focus-visible {
     outline: 3px solid var(--plan);
     outline-offset: 2px;
   }
