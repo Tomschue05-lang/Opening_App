@@ -4,6 +4,7 @@
   import OpeningPage from './pages/OpeningPage.svelte';
   import TrainPage from './pages/TrainPage.svelte';
   import OverviewPage from './pages/OverviewPage.svelte';
+  import Partien from './pages/Partien.svelte';
   import MixedPick from './pages/MixedPick.svelte';
   import AppBar from './components/AppBar.svelte';
   import StreakFlames from './components/StreakFlames.svelte';
@@ -30,6 +31,8 @@
     <TrainPage review />
   {:else if r.page === 'perfect'}
     {#key `p:${r.openings.join(',')}`}<TrainPage perfect={r.openings} />{/key}
+  {:else if r.page === 'partien'}
+    <Partien />
   {:else if r.page === 'pick'}
     <MixedPick initial={r.ids} />
   {/if}

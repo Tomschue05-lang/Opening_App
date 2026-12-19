@@ -1,4 +1,4 @@
-// Minimaler Hash-Router: #/ , #/o/pirc , #/o/pirc/uebersicht , #/o/pirc/v/g1 , #/o/pirc/v/g1/ab/5 , #/mixed (Auswahl) , #/mixed/s/pirc,danish-gambit (Auswahl mit Vorgabe) , #/mixed/go/pirc,danish (Training) , #/mixed/pirc , #/perfect/pirc,danish-gambit (Perfektionieren; ohne IDs alle Openings)
+// Minimaler Hash-Router: #/ , #/o/pirc , #/o/pirc/uebersicht , #/o/pirc/v/g1 , #/o/pirc/v/g1/ab/5 , #/partien (Meine Partien) , #/mixed (Auswahl) , #/mixed/s/pirc,danish-gambit (Auswahl mit Vorgabe) , #/mixed/go/pirc,danish (Training) , #/mixed/pirc , #/perfect/pirc,danish-gambit (Perfektionieren; ohne IDs alle Openings)
 
 export type Route =
   | { page: 'home' }
@@ -8,6 +8,7 @@ export type Route =
   | { page: 'mixed'; opening?: string; openings?: string[] }
   | { page: 'pick'; ids?: string[] }
   | { page: 'review' }
+  | { page: 'partien' }
   | { page: 'perfect'; openings: string[] };
 
 const ids = (s?: string) => (s ?? '').split(',').filter(Boolean);
@@ -19,6 +20,7 @@ function parse(hash: string): Route {
   if (parts[0] === 'o' && parts[1] && parts[2] === 'uebersicht') return { page: 'overview', opening: parts[1] };
   if (parts[0] === 'o' && parts[1]) return { page: 'opening', opening: parts[1] };
   if (parts[0] === 'review') return { page: 'review' };
+  if (parts[0] === 'partien') return { page: 'partien' };
   if (parts[0] === 'mixed' && !parts[1]) return { page: 'pick' };
   if (parts[0] === 'mixed' && parts[1] === 's') return { page: 'pick', ids: ids(parts[2]) };
   if (parts[0] === 'mixed' && parts[1] === 'go') return { page: 'mixed', openings: ids(parts[2]) };
