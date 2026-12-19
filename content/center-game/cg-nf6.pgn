@@ -1,0 +1,15 @@
+[Event "Center Game: 4...Sf6 und lange Rochade"]
+[Result "*"]
+
+1. e4 { [%hint Der Königsbauer zwei Felder.] }
+1... e5 2. d4 { [%hint Greif e5 mit dem Damenbauern an.] }
+2... exd4 3. Qxd4 { Das Center Game: Die Dame nimmt sofort zurück. [%hint Nimm mit der Dame zurück.] }
+3... Nc6 4. Qe3 { Die Dame deckt e4 und blockiert keine Linie, der Läufer geht nach d2. [%hint Weich mit der Dame nach e3 aus.] }
+4... Nf6 5. Nc3 { [%hint Entwickle den Damenspringer.] }
+5... Bb4 6. Bd2 { Entfesselt den Sc3. [%cal Gd2c3] [%hint Decke den Springer mit dem Läufer.] }
+6... O-O 7. O-O-O { Lange Rochade: Der Turm steht sofort auf der d-Linie. [%cal Gd1d7] [%hint Rochiere lang.] }
+7... Re8 8. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer gegen f7.] }
+8... d6 9. Nf3 { [%hint Entwickle den Königsspringer.] }
+9... Be6 10. Bxe6 { [%hint Tausch die Läufer.] }
+10... Rxe6 11. Ng5 { Greift den Turm an, dann f4 oder h4. [%cal Gg5e6] [%hint Greif den Turm mit dem Springer an.] }
+11... Re7 *

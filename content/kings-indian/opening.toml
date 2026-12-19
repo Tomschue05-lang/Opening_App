@@ -1,0 +1,139 @@
+name = "Königsindische Verteidigung"
+side = "black"
+description = "1.d4 Sf6 2.c4 g6: Schwarz lässt Weiß das Zentrum und greift es mit ...e5 oder ...c5 an, oft mit Bauernsturm am Königsflügel."
+stats_from = "1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6"   # Statistik ab der Grundstellung der Königsindischen
+
+[[groups]]
+id = "kl"
+name = "Klassisch 5.Sf3 und 6.Le2"
+description = "...e5 und ...Sc6, dann ...f5 und Königsangriff"
+
+[[groups]]
+id = "f3f4"
+name = "Sämisch, Vierbauern und Awerbach"
+description = "Aggressive weiße Aufbauten mit f3, f4 oder Lg5"
+
+[[groups]]
+id = "and"
+name = "Ruhige Aufbauten"
+description = "Fianchetto mit g3 und das Londoner System"
+
+[[variations]]
+id = "kl-mdp"
+file = "kl-mdp.pgn"
+group = "kl"
+title = "9.Se1: Mar-del-Plata-Angriff"
+intro = "Das Zentrum schließt sich. Du stürmst mit ...f5, ...f4 und ...g5."
+[variations.summary]
+why = "Weiß greift am Damenflügel an, du schneller am Königsflügel."
+my_ideas = ["...h5 und ...g4 [%cal Gh7h5,Gg5g4]", "...Tf7 und ...Lf8 [%cal Gf8f7]", "...Sf6 deckt und stürmt mit [%cal Gd7f6]"]
+opponent_ideas = ["c5 öffnet die c-Linie [%cal Rc4c5]", "Sb5 gegen c7 [%cal Rc3b5]"]
+continuation = "14.c5 Tf7 15.cxd6 cxd6: Angriff auf beiden Seiten."
+
+[[variations]]
+id = "kl-b4"
+file = "kl-b4.pgn"
+group = "kl"
+title = "9.b4: Bajonett-Angriff"
+intro = "Weiß stürmt sofort am Damenflügel. Du spielst trotzdem ...f5."
+[variations.summary]
+why = "Mit ...f5 und ...Kh8 bekommst du Spiel gegen e4."
+my_ideas = ["...h6 vertreibt den Sg5 [%cal Gh7h6]", "...Sh5 und ...f4 [%cal Gf6h5]"]
+opponent_ideas = ["c5 öffnet [%cal Rc4c5]", "Se6 springt ins Loch [%cal Rg5e6]"]
+continuation = "13.Tb1 h6 14.Se6: scharfes Spiel."
+
+[[variations]]
+id = "kl-d5"
+file = "kl-d5.pgn"
+group = "kl"
+title = "7.d5: Petrosjan-System"
+intro = "Weiß schließt früh. Du bremst mit ...a5 und bereitest ...f5 vor."
+[variations.summary]
+why = "...a5 hält den Damenflügel ruhig, ...f5 bringt Spiel am Königsflügel."
+my_ideas = ["...f5 gegen e4 [%cal Gf7f5]", "...Sc5 aufs starke Feld [%cal Ga6c5]"]
+opponent_ideas = ["a3 und b4 [%cal Ra2a3]", "Lg3 und f3 [%cal Rh4g3]"]
+continuation = "12.a3 Ld7 13.b3 f5: Gegenspiel am Königsflügel."
+
+[[variations]]
+id = "kl-tausch"
+file = "kl-tausch.pgn"
+group = "kl"
+title = "7.dxe5: Damentausch"
+intro = "Weiß tauscht die Damen. Du stehst bequem im Endspiel."
+[variations.summary]
+why = "Ein ruhiges Endspiel: ...Sc5 und ...h6 bringen dich nach vorn."
+my_ideas = ["...Sc5 und ...Se6 [%cal Gd7c5]", "...h6 vertreibt den Lg5 [%cal Gh7h6]"]
+opponent_ideas = ["Le3 und Tc1 [%cal Rg5e3]", "0-0-0 und Thd1 [%cal Re1c1]"]
+continuation = "14.0-0-0 h6 15.Le3: ausgeglichen."
+
+[[variations]]
+id = "saemisch"
+file = "saemisch.pgn"
+group = "f3f4"
+title = "Sämisch 6...c5 7.Sge2"
+intro = "Weiß stützt e4 mit f3. Du greifst sofort mit ...c5 an."
+[variations.summary]
+why = "Nach ...exd5 spielst du mit ...b5 am Damenflügel."
+my_ideas = ["...b5 gewinnt Raum [%cal Gb7b5]", "...h5-h4 gegen Sg3 [%cal Gh7h5]"]
+opponent_ideas = ["a4 hält ...b5 auf [%cal Ra2a4]", "f4 jagt den Se5 [%cal Rf3f4]"]
+continuation = "12.a4 h5 13.0-0 h4: Gegenspiel für Schwarz."
+
+[[variations]]
+id = "saemisch2"
+file = "saemisch2.pgn"
+group = "f3f4"
+title = "Sämisch 7.dxc5: das Bauernopfer"
+intro = "Weiß nimmt den Bauern. Du bekommst dafür schnelle Entwicklung."
+[variations.summary]
+why = "Für den Bauern hast du das Feld d4 und den starken Lg7."
+my_ideas = ["...Sd4 springt ins Loch [%cal Gc6d4]", "...Sde5 und ...Sd3+ [%cal Gd7e5]"]
+opponent_ideas = ["Sd5 und 0-0-0 [%cal Rc3d5]", "f4 gegen e5 [%cal Rf3f4]"]
+continuation = "11...Sde5 12.Sc1: Kompensation für den Bauern."
+
+[[variations]]
+id = "vierbauern"
+file = "vierbauern.pgn"
+group = "f3f4"
+title = "Vierbauernangriff 5.f4"
+intro = "Weiß baut ein riesiges Zentrum. Du greifst es an der Basis an."
+[variations.summary]
+why = "...c5 und ...exd5 öffnen das Zentrum, der Lg7 wird stark."
+my_ideas = ["...Te8 gegen e4 [%cal Gf8e8]", "...Lxf3 und ...Se5 [%cal Gg4f3]"]
+opponent_ideas = ["e5 durchbrechen [%cal Re4e5]", "h3 fragt den Läufer [%cal Rh2h3]"]
+continuation = "11.h3 Lxf3 12.Lxf3 Te8: Schwarz greift e4 an."
+
+[[variations]]
+id = "averbakh"
+file = "averbakh.pgn"
+group = "f3f4"
+title = "Awerbach 6.Lg5"
+intro = "Der Läufer fesselt. Du antwortest mit ...c5 und ...e6."
+[variations.summary]
+why = "Die offene e-Linie und ...Se4 bringen aktives Spiel."
+my_ideas = ["...Se4 tauscht [%cal Gf6e4]", "...Sbd7 und ...Se5 [%cal Gb8d7]"]
+opponent_ideas = ["0-0 und Lh4 [%cal Re1g1]", "Sh4 jagt den Lf5 [%cal Rf3h4]"]
+continuation = "11.0-0 Se4 12.Sxe4 Lxe4: ausgeglichen."
+
+[[variations]]
+id = "fianchetto"
+file = "fianchetto.pgn"
+group = "and"
+title = "Fianchetto 4.g3"
+intro = "Weiß spielt ruhig mit g3. Du baust mit ...Sbd7 und ...e5 auf."
+[variations.summary]
+why = "Nach ...exd4 drücken Turm und Läufer auf e4 und d4."
+my_ideas = ["...Sc5 gegen e4 [%cal Gd7c5]", "...a4 und ...Da5 [%cal Ga5a4]"]
+opponent_ideas = ["Lf4 gegen d6 [%cal Rc1f4]", "Te2 und Td2 [%cal Re1e2]"]
+continuation = "12.Lf4 Sc5 13.Dc2: ausgeglichen."
+
+[[variations]]
+id = "london"
+file = "london.pgn"
+group = "and"
+title = "Londoner System 3.Lf4"
+intro = "Weiß spielt das Londoner System. Du drückst mit ...c5 auf d4."
+[variations.summary]
+why = "...c5 und ...Db6 machen d4 und b2 zu Zielen."
+my_ideas = ["...Db6 gegen b2 [%cal Gd8b6]", "...e5 öffnet [%cal Ge7e5]"]
+opponent_ideas = ["Sbd2 und Lh2 [%cal Rb1d2]", "dxc5 und Db3 [%cal Rd4c5]"]
+continuation = "8...Db6 9.Db3 Le6: ausgeglichen."

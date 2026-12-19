@@ -57,10 +57,51 @@ export interface OpeningOverview {
   draft: boolean;
   variation_count: number;
   groups: Group[];
+  /** Unter-Opening: ID und Name des Eltern-Openings (sonst leer) */
+  parent: string;
+  parent_name: string;
+}
+
+/** Ergebnisse nach Partien: Siege Weiß, Remis, Siege Schwarz */
+export interface WDB {
+  games: number;
+  white: number;
+  draws: number;
+  black: number;
+}
+
+export interface OpeningStats extends WDB {
+  source: 'masters' | 'lichess';
+  date: string;
+  root: string[];
+  root_fen: string;
+  moves: (WDB & { san: string; uci: string })[];
+  lines: (WDB & { moves: string[] })[];
+}
+
+/** Block der Übersichtsseite: Markdown-Text oder ein Brett-Diagramm */
+export type GuideBlock =
+  | { type: 'text'; md: string }
+  | { type: 'board'; fen: string; last_move: string[]; shapes: string; caption: string; orientation: Side };
+
+/** Ein Unter-Opening, wie es auf der Seite des Eltern-Openings erscheint */
+export interface ChildRef {
+  id: string;
+  name: string;
+  side: Side;
+  description: string;
+  variation_count: number;
+  /** Gruppe des Eltern-Openings, in der es steht (leer = eigener Abschnitt) */
+  group: string;
 }
 
 export interface Opening extends Omit<OpeningOverview, 'variation_count'> {
   variations: Variation[];
+  children: ChildRef[];
+  /** Übersichtsseite (overview.md), leer wenn es keine gibt */
+  guide: GuideBlock[];
+  /** Meistgespielte Züge und Linien aus der Lichess-Datenbank (leer, wenn nicht geladen) */
+  stats: Partial<OpeningStats>;
 }
 
 /** Knoten im Repertoire-Baum. Eine einzelne Variation ist ein Baum mit genau einem Pfad. */

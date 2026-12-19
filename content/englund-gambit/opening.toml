@@ -1,0 +1,114 @@
+name = "Englund-Gambit"
+side = "black"
+description = "1.d4 e5: Schwarz opfert den e-Bauern und hofft auf Fallen wie das Damenmatt auf c1. Objektiv zweifelhaft, gegen unvorbereitete Gegner gefährlich."
+
+[[groups]]
+id = "hl"
+name = "Hauptlinie 3.Sf3 De7 4.Lf4"
+description = "...Db4+ und ...Dxb2: Falle und richtige Verteidigung"
+
+[[groups]]
+id = "and"
+name = "Andere vierte Züge"
+description = "4.Dd5 und 4.Sc3"
+
+[[groups]]
+id = "ohne"
+name = "Weiß nimmt nicht"
+description = "2.Sf3 und 2.e4"
+
+[[variations]]
+id = "falle"
+file = "falle.pgn"
+group = "hl"
+title = "6.Lc3? Damenmatt auf c1 (Falle)"
+intro = "Die berühmte Falle: Nach ...Dxb2 jagt Weiß deine Dame mit Lc3."
+[variations.summary]
+why = "...Lb4 fesselt den Lc3, nach dem Tausch setzt die Dame auf c1 matt."
+my_ideas = ["Dc1 matt auf der Grundreihe [%csl Gc1]"]
+opponent_ideas = ["Richtig wäre 6.Sc3 [%csl Rc3]"]
+continuation = "Matt. Nach 6.Sc3 ist die Lage anders, siehe die nächste Linie."
+
+[[variations]]
+id = "sc3"
+file = "sc3.pgn"
+group = "hl"
+title = "6.Sc3: Weiß opfert den Turm"
+intro = "Die beste Antwort von Weiß. Du fesselst und tauschst den Läufer."
+[variations.summary]
+why = "Du hast einen Bauern zurück, musst aber c7 und deinen König schützen."
+my_ideas = ["...Sxd5 tauscht den Angreifer [%cal Ge7d5]", "...Dxa2 holt Material [%cal Ga3a2]"]
+opponent_ideas = ["Lc4 und 0-0 [%cal Rf1c4]", "Sg5 gegen f7 [%cal Rf3g5]"]
+continuation = "11.Lc4 Sxd5 12.Lxd5: Weiß hat Initiative."
+
+[[variations]]
+id = "rb3"
+file = "rb3.pgn"
+group = "hl"
+title = "6.Sc3 8.Tb3"
+intro = "Weiß jagt die Dame mit dem Turm. Du bleibst auf der Fesselung."
+[variations.summary]
+why = "Die Dame auf a4 greift e4 und c2 an, das hält Weiß beschäftigt."
+my_ideas = ["...Dxe4+ holt einen Bauern [%cal Ga4e4]", "...0-0 und ...d6 [%cal Ge8g8]"]
+opponent_ideas = ["Ld3 deckt e4 [%cal Rf1d3]", "Lb4 gegen e7 [%cal Rc3b4]"]
+continuation = "12.Ld3 0-0 13.0-0: Weiß steht besser."
+
+[[variations]]
+id = "dd5"
+file = "dd5.pgn"
+group = "and"
+title = "4.Dd5: ...f6 und ...Sa5"
+intro = "Die Dame deckt e5. Du greifst mit ...f6 und ...Sa5 an."
+[variations.summary]
+why = "Nach dem Abtausch ist alles ausgeglichen, der Turm f8 drückt auf f2."
+my_ideas = ["...d4 jagt den Sc3 [%cal Gd5d4]", "...Txf2 holt einen Bauern [%cal Gf8f2]"]
+opponent_ideas = ["Kd2 und Kc1 fangen den Sa1 [%cal Re1d2]", "Sxd5 holt einen Bauern [%cal Rc3d5]"]
+continuation = "12.Kd2 d4 13.Sxd4 Txf2: ausgeglichen."
+
+[[variations]]
+id = "sc3-4"
+file = "sc3-4.pgn"
+group = "and"
+title = "4.Sc3: Bauer zurück"
+intro = "Weiß deckt nicht. Du holst den Bauern und tauschst auf f3."
+[variations.summary]
+why = "Material ausgeglichen, die weiße Struktur ist zerrissen."
+my_ideas = ["...c6 jagt den Sd5 [%cal Gc7c6]", "...Le6 gegen d5 [%cal Gc8e6]"]
+opponent_ideas = ["Dd2 und 0-0-0 [%cal Rd1d2]", "Tg1 gegen g7 [%cal Rh1g1]"]
+continuation = "8.Dd2 c6 9.Sc3: Weiß ist leicht besser."
+
+[[variations]]
+id = "sf3"
+file = "sf3.pgn"
+group = "ohne"
+title = "2.Sf3 e4: Französisch umgekehrt"
+intro = "Weiß nimmt nicht. Du gehst mit ...e4 vor."
+[variations.summary]
+why = "Der Bauer e4 bringt Raum, dein Läufer zielt auf h2."
+my_ideas = ["...0-0 und ...Te8 [%cal Ge8g8]", "...Dc7 gegen h2 [%cal Gd8c7]"]
+opponent_ideas = ["f3 greift e4 an [%cal Rf2f3]", "Db3 gegen b7 [%cal Rd1b3]"]
+continuation = "7.Db3 0-0 8.Le2: ausgeglichen."
+
+[[variations]]
+id = "e4"
+file = "e4.pgn"
+group = "ohne"
+title = "2.e4 3.Dxd4: Mittelgambit"
+intro = "Weiß spielt e4. Du jagst die Dame und drückst auf e4."
+[variations.summary]
+why = "Fesselung auf c3 und Turm auf e8: e4 ist schwach."
+my_ideas = ["...Lxc3 und ...Txe4 [%cal Gb4c3,Ge8e4]", "...d6 und ...Le6 [%cal Gd7d6]"]
+opponent_ideas = ["Dg3 gegen g7 [%cal Re3g3]", "f3 deckt e4 [%cal Rf2f3]"]
+continuation = "8.Dg3 Sxe4 9.Sxe4 Txe4: Schwarz steht gut."
+
+[[variations]]
+id = "e4-c3"
+file = "e4-c3.pgn"
+group = "ohne"
+title = "2.e4 3.c3: Danish abgelehnt"
+intro = "Weiß spielt das Danish Gambit. Du lehnst mit ...d5 ab."
+[variations.summary]
+why = "d4 ist isoliert, und deine Dame verhindert die kurze Rochade."
+my_ideas = ["...Sge7 und ...0-0-0 [%cal Gg8e7]", "...Lxc3+ zerstört die Struktur [%cal Gb4c3]"]
+opponent_ideas = ["Lxc6+ und De2+ [%cal Rf3c6]", "Le3 deckt d4 [%cal Rc1e3]"]
+continuation = "10.Lxc6+ bxc6 11.De2+ Dxe2+ 12.Kxe2: ausgeglichen."

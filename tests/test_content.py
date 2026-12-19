@@ -73,7 +73,7 @@ def test_api():
     assert client.get("/api/openings/danish-gambit").json()["side"] == "w"
     assert client.get("/api/openings/nope").status_code == 404
     m = client.get("/api/mixed", params={"opening": "danish-gambit"}).json()
-    assert m["counts"] == {"w": 2, "b": 0}
+    assert m["counts"] == {"w": 11, "b": 0}
 
 
 def test_plan_shapes_are_checked_against_final_position():
@@ -94,3 +94,29 @@ def test_plan_shapes_are_checked_against_final_position():
 def test_shipped_content_has_valid_plan_arrows():
     errors = [i for i in validate(CONTENT) if i.level == "error"]
     assert not errors, "\n".join(map(str, errors))
+
+
+def test_overview_blocks_and_diagram_checks(tmp_path):
+    from opening_trainer.content import load_overview
+
+    md = tmp_path / "overview.md"
+    md.write_text(
+        "> Merksatz\n\n## Idee\nText.\n\n```brett\nzüge: 1.e4 e5 2.f4\npfeile: [%cal Gf4e5,Rd8h4] [%csl Ye5]\ntext: Bild\n```\n\n## Mehr\n- Punkt\n",
+        encoding="utf-8",
+    )
+    issues: list[Issue] = []
+    blocks = load_overview(md, "x", "w", issues)
+    assert not issues
+    assert [b["type"] for b in blocks] == ["text", "board", "text"]
+    board = blocks[1]
+    assert board["last_move"] == ["f2", "f4"] and board["caption"] == "Bild" and board["orientation"] == "w"
+    # grüner Pfeil von einer schwarzen Figur und ein illegaler Zug werden gemeldet
+    md.write_text("```brett\nzüge: 1.e4 e5\npfeile: [%cal Ge5e4]\n```\n```brett\nzüge: 1.e5\n```\n", encoding="utf-8")
+    issues = []
+    load_overview(md, "x", "w", issues)
+    assert len(issues) == 2 and all(i.level == "error" for i in issues)
+
+
+def test_every_opening_has_an_overview():
+    for o in load_all(CONTENT).values():
+        assert o.guide, f"{o.id} hat keine overview.md"

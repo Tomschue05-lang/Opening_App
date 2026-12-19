@@ -1,0 +1,17 @@
+[Event "Italienisch: Zweispringer 5...Sxd5? (Falle)"]
+[Result "*"]
+
+1. e4 { [%hint Der Königsbauer zwei Felder.] }
+1... e5 2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 3. Bc4 { Die Italienische Partie: Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum schwächsten Punkt f7.] }
+3... Nf6 { Die Zweispringerverteidigung: Schwarz greift e4 an. [%cal Rf6e4] }
+4. Ng5 { [%hint Greif f7 zweimal an.] }
+4... d5 5. exd5 { [%hint Nimm auf d5.] }
+5... Nxd5 { Ungenau: Jetzt ist f7 schwach. }
+6. d4 { Öffnen, bevor du opferst (Lolli-Angriff). [%cal Gd4e5] [%hint Öffne das Zentrum.] }
+( 6. Nxf7 { Auch spielbar (Fried Liver), aber 6.d4 ist stärker. } )
+6... exd4 7. O-O { [%hint Rochiere.] }
+7... Be7 8. Nxf7 { Jetzt das Opfer. [%hint Opfere auf f7.] }
+8... Kxf7 9. Qf3+ { Schach mit Angriff auf d5. [%cal Gf3d5] [%hint Gib mit der Dame Schach.] }
+9... Ke6 10. Re1+ { Der König steht im Zentrum: Weiß gewinnt. [%hint Turm mit Schach auf die e-Linie.] }
+*

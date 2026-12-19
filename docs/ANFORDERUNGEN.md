@@ -1,6 +1,6 @@
 # Anforderungen: Opening-Trainer
 
-Stand: 19.12.2026 (nach dem Zusammenführen von `segads-branch` und `toms-branch`, siehe 11). Dieses Dokument beschreibt, was die App fachlich und konzeptionell leisten soll, welche Entscheidungen schon gefallen sind und was noch offen ist. Es ist die Grundlage für jede weitere Arbeit an der App. Wird eine Anforderung umgesetzt oder geändert, wird dieses Dokument mitgepflegt.
+Stand: 19.12.2026 (neue Openings und Unter-Openings, siehe 3.1, 3.2, 8.3; davor das Zusammenführen von `segads-branch` und `toms-branch`, siehe 11). Dieses Dokument beschreibt, was die App fachlich und konzeptionell leisten soll, welche Entscheidungen schon gefallen sind und was noch offen ist. Es ist die Grundlage für jede weitere Arbeit an der App. Wird eine Anforderung umgesetzt oder geändert, wird dieses Dokument mitgepflegt.
 
 Status-Markierungen: ✅ umgesetzt · 🟡 teilweise umgesetzt · ⬜ offen
 
@@ -43,12 +43,23 @@ Ausgangspunkt war eine POC als einzelne HTML-Datei, [pirc-lernapp.html](../pirc-
   - unten die **Anzahl der Variationen**, die **Anzahl gelöster Variationen** und einen **Fortschrittsbalken**.
   - **Keine** Beschreibung und keine Zugfolge in der Kachel.
 - Klick auf eine Kachel öffnet die Opening-Seite.
+- **Unter-Openings** (z. B. Alapin-Variante unter Sizilianisch) haben eine eigene Kachel mit dem Zusatz „Teil von <Eltern-Opening>“ in gedämpfter Schrift; die Suche findet sie auch über den Namen des Eltern-Openings.
 
 ### 3.2 Opening-Seite ✅
 - Name und Beschreibung des Openings sowie der Button „Alle Variationen gemischt üben“, der nur dieses Opening mischt.
 - Eine **Suchleiste** für die Variationen: findet über Titel, Einleitung, Gruppe und Züge, in deutscher wie englischer Notation (z. B. „Sf3“ oder „Nf3“). Angezeigt wird, wie viele Variationen passen.
 - Die Variationen werden **nach Gruppen** aufgelistet. Jede Variation zeigt Titel, die ersten Züge als Vorschau, ihre Länge in Zügen und die erreichten Sterne.
 - Klick auf eine Variation startet das Training dieser Linie.
+
+- **Unter-Openings** erscheinen in der Gruppe, zu der sie gehören, als eigener Eintrag mit grünem Rahmen: Name, Anzahl Variationen mit Pfeil „→“, Beschreibung und „mit Weiß/Schwarz“, wenn die Seite abweicht. Klick öffnet die Opening-Seite des Unter-Openings; die Brotkrumen zeigen Openings › Eltern › Unter-Opening (auch auf der Trainingsseite). Wunsch des Nutzers (19.12.2026): Openings mit sehr vielen Buchzügen spalten sich eine Ebene tiefer auf, z. B. Sizilianisch › Alapin.
+
+### 3.2a Übersichtsseite je Opening ✅
+Wunsch des Nutzers (19.12.2026): Für jedes Opening, auch für Unter-Openings, gibt es eine Übersichtsseite (`#/o/<id>/uebersicht`). Sie wird auf der Opening-Seite über einen Eintrag im Stil einer Variation geöffnet („Übersicht: Konzepte und Pläne“, grüner Rahmen, über der Suche).
+- **Primär Text**, ergänzt durch Diagramme: Merksatz, Die Idee, Bauernhebel, Wichtige Felder, Stärken, Schwächen, Langfristige Chancen, Risiken. Zwei bis drei Bretter mit Pfeilen und markierten Feldern stehen rechts neben ihrem Abschnitt, mit Bildunterschrift.
+- Oben eine Zeile mit Sprungmarken zu den Abschnitten. Die Bretter sind nicht spielbar, Rechtsklick-Zeichnen funktioniert.
+- **Was gespielt wird** (nach „Die Idee“): meistgespielte Züge ab der gemeinsamen Anfangsstellung aller Variationen, jeweils mit Anteil, Partienzahl und einem Balken Siege Weiß / Remis / Siege Schwarz in Prozent; dazu die acht meistgespielten Linien (6 Halbzüge) mit denselben Balken und ein Brett mit den drei häufigsten Zügen als blaue Pfeile. Züge und Linien, die in den eigenen Variationen vorkommen, tragen den Hinweis „Repertoire“.
+- Datenquelle ist die Lichess-Eröffnungsdatenbank (JSON-API), im Voraus mit `uv run trainer stats` geladen und als `stats.json` gespeichert, damit die App offline bleibt. Ohne Token sind es **Meisterpartien** (die Datenbank der Online-Partien verlangt seit 2026 ein Lichess-API-Token); mit `LICHESS_TOKEN` die Online-Partien mit Elo 1600–2200. Zugumstellungen werden zusammengefasst. Wo die gemeinsame Anfangsstellung zu früh liegt, setzt `stats_from` in der `opening.toml` die Ausgangsstellung (Vienna ab 3.f4, Alien ab 5.Sg5, Pirc ab 3...g6, Königsindisch ab 4...d6). Bei Gambits, die Meister selten spielen (Danish, Englund, Alien), gibt es nur wenige Partien; die Seite weist darauf hin.
+- Format: `content/<id>/overview.md`, siehe [content/README.md](../content/README.md). `validate` prüft die Diagramme (legale Züge, Pfeile passend zur Stellung).
 
 ### 3.3 Allgemein ✅
 - **Hell/Dunkel-Schalter** oben rechts auf jeder Seite. Ohne eigene Wahl gilt die Systemeinstellung; die Wahl wird im Browser gespeichert.
@@ -139,7 +150,7 @@ Danach stehen zur Wahl: **Zur Analyse**, **Nochmal**, **Nächste Variation**.
 Der Gegner soll wie ein Mensch einer einstellbaren Spielstärke spielen, nicht wie eine abgeschwächte Engine. Die eingebaute Elo-Begrenzung von Stockfish (`UCI_Elo`) ist dafür ungeeignet: Sie spielt meist perfekt und streut dann zufällige Patzer ein.
 
 Vorgeschlagener Ansatz in drei Ebenen:
-1. **Innerhalb der Theorie: Häufigkeiten aus echten Partien.** Wenn der Gegner abweichen darf, wählt er Züge so oft, wie Spieler eines Ratingbereichs sie tatsächlich spielen. Die Daten kommen aus der Lichess-Datenbank, im Build-Schritt per Python vorberechnet, nur für die Stellungen des Repertoires und offline nutzbar.
+1. **Innerhalb der Theorie: Häufigkeiten aus echten Partien.** Wenn der Gegner abweichen darf, wählt er Züge so oft, wie Spieler eines Ratingbereichs sie tatsächlich spielen. Die Daten kommen aus der Lichess-Datenbank, im Build-Schritt per Python vorberechnet, nur für die Stellungen des Repertoires und offline nutzbar. Ein erster Baustein ist umgesetzt: `trainer stats` lädt die Zahlen schon für die Übersichtsseiten (3.2a).
 2. **Nach der Theorie: Maia-2** (`pip install maia2`). Ein neuronales Netz, das menschliche Züge abhängig von der Elo vorhersagt, etwa im Bereich 1100 bis 2000. Es läuft im Python-Backend als optionales Extra, weil PyTorch groß ist. Damit wird „Nach der Linie weiterspielen gegen Bot (Elo X)“ möglich.
 3. **Analyse:** Stockfish in voller Stärke, wie bisher.
 
@@ -158,6 +169,8 @@ Ein **Elo-Regler** in den Einstellungen steuert die Ebenen 1 und 2.
   - **Tipp:** `[%hint …]` oder als Fallback `Tipp: …` am Ende des Kommentars,
   - **Pfeile und Felder:** `[%cal Gd4e5]`, `[%csl Ye5]`,
   - **Nebenvariante zum eigenen Zug** = Alternative, mit `?`, `??` oder `?!` als Fehler, sonst „auch spielbar“, und mit dem Kommentar als Erklärung.
+- **Übersicht:** `overview.md` (Markdown mit ```brett-Blöcken) und die erzeugte `stats.json`, siehe 3.2a.
+- **Unter-Openings:** `parent = "<id>"` und `parent_group = "<gruppe des eltern-openings>"` in der `opening.toml`. Nur eine Ebene; die Seite darf vom Eltern-Opening abweichen.
 - Die genaue Beschreibung steht in [content/README.md](../content/README.md).
 
 ### 8.2 Prüfung ✅
@@ -170,7 +183,11 @@ Zusätzlich (seit 19.12.2026) werden die **Pläne** geprüft:
 
 ### 8.3 Aktueller Inhalt
 - **Pirc-Verteidigung** (Schwarz): 40 Variationen in 9 Gruppen, automatisch aus der POC übernommen ([tools/convert_poc.py](../tools/convert_poc.py)). Die **Pläne aller 40 Variationen sind am 19.12.2026 neu geschrieben**: kurz, mit Pfeilen und Feldern, gegen die Endstellung geprüft. Dabei korrigiert: Aussagen, die zur Endstellung nicht passten (z. B. „nach dem Damentausch“ in n4, obwohl Schwarz die Dame noch hat; „Dd3 gegen h7“ in n3, obwohl g6 die Diagonale sperrt; „...Kf8-e7“ in k3, obwohl der Turm auf f8 steht). Bei den Fallen-Variationen mit Weiß (o8, k6, a5, t1) und der Musterpartie (m2) steht die Lehre als Kernidee in `why`.
-- **Danish Gambit** (Weiß): 2 Variationen als **Entwurf**. Das ist Beispielinhalt, der fachlich geprüft und ausgebaut werden muss. Pläne kurz und mit Pfeilen; die Gegner-Pläne in „Abgelehnt mit 3...d5“ zeigen die Fesselung Lb4 und dass Dc4 die kurze Rochade verhindert.
+- **Danish Gambit** (Weiß): 11 Variationen (angenommen, abgelehnt), darunter die Fallen 9...Sxe4?? (Matt auf g7) und 5...Dg5?. Kein Entwurf mehr.
+- Neu am 19.12.2026, je 8–14 Variationen, alle mit Stockfish geprüft (eigene Züge höchstens ca. 0,7 Bauern schlechter als der beste Zug; grobe Gegnerfehler nur in Linien mit „Falle“ im Titel):
+  - Weiß: **Vienna Gambit** (14), **Italienische Partie** (10, mit Evans-Gambit, Zweispringerspiel, Fallen), **Königsgambit** (11), **Damengambit** (13, mit Slawisch, Albin, Tschigorin), **Center Game** (8, Unter-Opening des Danish Gambit, Gruppe „Statt 3.c3“), **Alien Gambit** (10, Witty Alien 5.Sg5/6.Sxf7 und Martian Gambit; Unter-Opening von Caro-Kann, objektiv riskant), **Alapin-Variante** (13, Unter-Opening von Sizilianisch).
+  - Schwarz: **Französisch** (11), **Sizilianisch** (12, Najdorf und Anti-Sizilianer), **Caro-Kann** (11, inkl. Widerlegung des Martian Gambit), **Englund-Gambit** (8, objektiv schlecht, mit der Falle ...Dc1#), **Königsindisch** (10).
+  - Seiten nach Entscheidung des Nutzers. Wo zwei eigene Züge in derselben Stellung kollidierten, wurde eine Linie umgebaut oder gestrichen; einzige bekannte Warnung: Italienisch (c3 gegen b4 beim Evans).
 
 ### 8.4 Offen ⬜
 - Noch ungeklärt ist, ob chess.com beim Export `[%hint …]` und Pfeile behält. Dafür braucht es eine **echte Export-Datei von chess.com**. Danach wird der Import angepasst.

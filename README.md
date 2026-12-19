@@ -21,6 +21,7 @@ Weitere Befehle:
 
 ```bash
 uv run trainer validate      # Inhalte in content/ prüfen (legale Züge, fehlende Tipps, Konflikte)
+uv run trainer stats         # meistgespielte Züge und Linien von Lichess laden (content/<id>/stats.json)
 uv run pytest                # Backend-Tests
 ```
 

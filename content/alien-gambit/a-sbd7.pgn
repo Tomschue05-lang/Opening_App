@@ -1,0 +1,15 @@
+[Event "Alien Gambit: 7...Sbd7"]
+[Result "*"]
+
+1. e4 { [%hint Der Königsbauer zwei Felder.] }
+1... c6 2. d4 { [%hint Besetze das Zentrum mit dem Damenbauern.] }
+2... d5 3. Nc3 { Deckt e4 mit dem Springer. [%hint Decke e4 mit einer Figur.] }
+3... dxe4 4. Nxe4 { [%hint Nimm auf e4 zurück.] }
+4... Nf6 5. Ng5 { Das Alien Gambit: Der Springer zielt auf f7, den schwächsten Punkt. [%cal Gg5f7] [%hint Der Springer springt Richtung f7.] }
+5... h6 6. Nxf7 { Das Opfer: Der schwarze König wird aus der Deckung geholt. [%csl Rf7] [%hint Opfere den Springer auf dem schwächsten Punkt.] }
+6... Kxf7 7. Nf3 { Entwickeln, dann Se5+ und Lc4+. [%cal Gf3e5] [%hint Bring den zweiten Springer ins Spiel.] }
+7... Nbd7 8. Bd3 { Läufer auf g6 und h7. [%cal Gd3g6] [%hint Entwickle den Läufer Richtung Königsflügel.] }
+8... e6 9. Bf4 { [%hint Entwickle den Damenläufer.] }
+9... Bb4+ 10. c3 { [%hint Blocke das Schach mit einem Bauern.] }
+10... Ba5 11. O-O { Dann Te1 und Se5+. [%cal Gf3e5] [%hint Rochiere.] }
+*

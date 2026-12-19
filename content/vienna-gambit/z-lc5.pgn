@@ -1,0 +1,12 @@
+[Event "Vienna: 2...Lc5"]
+[Result "*"]
+
+1. e4 { [%hint Der Königsbauer zwei Felder.] }
+1... e5 2. Nc3 { [%hint Entwickle den Damenspringer.] }
+2... Bc5 { Schwarz verhindert f4 durch den Druck auf g1. [%cal Rc5g1] }
+3. Nf3 { Entwickeln, e5 angreifen. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+3... d6 4. d4 { Zentrum öffnen mit Tempo auf den Lc5. [%cal Gd4c5] [%hint Greif mit dem Damenbauern im Zentrum an.] }
+4... exd4 5. Nxd4 { Zentraler Springer, freie Bahn für deine Läufer. [%hint Nimm mit dem Springer zurück.] }
+5... Nf6 6. Be2 { Solide, dann rochieren und f4. [%cal Gf2f4] [%hint Entwickle den Königsläufer.] }
+6... O-O 7. O-O { Plan: Kh1 und f4. [%hint Rochiere.] }
+*

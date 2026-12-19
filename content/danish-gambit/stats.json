@@ -1,0 +1,165 @@
+{
+ "source": "masters",
+ "date": "2026-12-19",
+ "root": [
+  "e4",
+  "e5",
+  "d4",
+  "exd4",
+  "c3"
+ ],
+ "root_fen": "rnbqkbnr/pppp1ppp/8/8/3pP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+ "games": 209,
+ "white": 35,
+ "draws": 90,
+ "black": 84,
+ "moves": [
+  {
+   "san": "d5",
+   "uci": "d7d5",
+   "games": 102,
+   "white": 14,
+   "draws": 45,
+   "black": 43
+  },
+  {
+   "san": "dxc3",
+   "uci": "d4c3",
+   "games": 58,
+   "white": 8,
+   "draws": 29,
+   "black": 21
+  },
+  {
+   "san": "Qe7",
+   "uci": "d8e7",
+   "games": 26,
+   "white": 4,
+   "draws": 13,
+   "black": 9
+  },
+  {
+   "san": "d3",
+   "uci": "d4d3",
+   "games": 16,
+   "white": 7,
+   "draws": 2,
+   "black": 7
+  },
+  {
+   "san": "Ne7",
+   "uci": "g8e7",
+   "games": 3,
+   "white": 0,
+   "draws": 1,
+   "black": 2
+  }
+ ],
+ "lines": [
+  {
+   "moves": [
+    "dxc3",
+    "Nxc3",
+    "Nc6",
+    "Nf3",
+    "Bb4",
+    "Bc4"
+   ],
+   "games": 67,
+   "white": 19,
+   "draws": 28,
+   "black": 20
+  },
+  {
+   "moves": [
+    "d5",
+    "exd5",
+    "Qxd5",
+    "cxd4",
+    "Nc6",
+    "Nf3"
+   ],
+   "games": 49,
+   "white": 3,
+   "draws": 31,
+   "black": 15
+  },
+  {
+   "moves": [
+    "dxc3",
+    "Nxc3",
+    "Nc6",
+    "Nf3",
+    "d6",
+    "Bc4"
+   ],
+   "games": 27,
+   "white": 9,
+   "draws": 6,
+   "black": 12
+  },
+  {
+   "moves": [
+    "d5",
+    "exd5",
+    "Nf6"
+   ],
+   "games": 19,
+   "white": 2,
+   "draws": 3,
+   "black": 14
+  },
+  {
+   "moves": [
+    "dxc3",
+    "Nxc3",
+    "Nc6",
+    "Nf3",
+    "Bc5",
+    "Bc4"
+   ],
+   "games": 18,
+   "white": 2,
+   "draws": 12,
+   "black": 4
+  },
+  {
+   "moves": [
+    "dxc3",
+    "Bc4",
+    "cxb2",
+    "Bxb2",
+    "d5",
+    "Bxd5"
+   ],
+   "games": 13,
+   "white": 2,
+   "draws": 9,
+   "black": 2
+  },
+  {
+   "moves": [
+    "d3",
+    "Bxd3",
+    "Nc6"
+   ],
+   "games": 11,
+   "white": 4,
+   "draws": 2,
+   "black": 5
+  },
+  {
+   "moves": [
+    "d5",
+    "exd5",
+    "Qxd5",
+    "cxd4",
+    "Nf6"
+   ],
+   "games": 11,
+   "white": 3,
+   "draws": 4,
+   "black": 4
+  }
+ ]
+}

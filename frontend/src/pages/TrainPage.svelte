@@ -255,6 +255,7 @@
 
 <nav class="crumbs">
   <a href="#/">Openings</a>
+  {#if opening?.parent}› <a href="#/o/{opening.parent}">{opening.parent_name}</a>{/if}
   {#if opening}› <a href="#/o/{opening.id}">{opening.name}</a>{/if}
   {#if mixed}› <span>Gemischt</span>{/if}
 </nav>

@@ -1,0 +1,13 @@
+[Event "Königsgambit: Kieseritzky 5...d6"]
+[Result "*"]
+
+1. e4 { [%hint Der Königsbauer zwei Felder.] }
+1... e5 2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
+2... exf4 3. Nf3 { Verhindert ...Dh4+ und entwickelt. [%cal Gf3h4] [%hint Entwickle den Springer, der h4 deckt.] }
+3... g5 4. h4 { [%hint Greif den g-Bauern mit dem h-Bauern an.] }
+4... g4 5. Ne5 { [%hint Springer ins Zentrum.] }
+5... d6 6. Nxg4 { Nimm den Bauern, der Springer ist sicher. [%hint Schlag auf g4.] }
+6... Be7 7. Nf2 { Der Springer deckt g4 und e4. [%cal Gf2g4] [%hint Zieh den Springer nach f2 zurück.] }
+7... Bxh4 8. d4 { Großes Zentrum, dann Lxf4. [%cal Gc1f4] [%hint Besetze das Zentrum.] }
+8... Bg5 9. Qd3 { Dann Lxf4 oder Sc3 und Lxf4. [%cal Gd3f5] [%hint Bring die Dame ins Spiel.] }
+*

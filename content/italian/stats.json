@@ -1,0 +1,155 @@
+{
+ "source": "masters",
+ "date": "2026-12-19",
+ "root": [
+  "e4",
+  "e5",
+  "Nf3",
+  "Nc6",
+  "Bc4"
+ ],
+ "root_fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+ "games": 51257,
+ "white": 15045,
+ "draws": 24281,
+ "black": 11931,
+ "moves": [
+  {
+   "san": "Bc5",
+   "uci": "f8c5",
+   "games": 26897,
+   "white": 7272,
+   "draws": 13710,
+   "black": 5915
+  },
+  {
+   "san": "Nf6",
+   "uci": "g8f6",
+   "games": 22421,
+   "white": 6995,
+   "draws": 9890,
+   "black": 5536
+  },
+  {
+   "san": "Be7",
+   "uci": "f8e7",
+   "games": 1087,
+   "white": 450,
+   "draws": 403,
+   "black": 234
+  },
+  {
+   "san": "d6",
+   "uci": "d7d6",
+   "games": 661,
+   "white": 248,
+   "draws": 221,
+   "black": 192
+  }
+ ],
+ "lines": [
+  {
+   "moves": [
+    "Bc5",
+    "c3",
+    "Nf6",
+    "d3",
+    "d6",
+    "O-O"
+   ],
+   "games": 4834,
+   "white": 1002,
+   "draws": 3119,
+   "black": 713
+  },
+  {
+   "moves": [
+    "Nf6",
+    "d3",
+    "Be7",
+    "O-O",
+    "O-O",
+    "Re1"
+   ],
+   "games": 3134,
+   "white": 1050,
+   "draws": 1412,
+   "black": 672
+  },
+  {
+   "moves": [
+    "Nf6",
+    "Ng5",
+    "d5",
+    "exd5",
+    "Na5",
+    "Bb5+"
+   ],
+   "games": 2950,
+   "white": 901,
+   "draws": 1373,
+   "black": 676
+  },
+  {
+   "moves": [
+    "Bc5",
+    "O-O",
+    "Nf6",
+    "d3",
+    "O-O"
+   ],
+   "games": 2250,
+   "white": 733,
+   "draws": 1012,
+   "black": 505
+  },
+  {
+   "moves": [
+    "Bc5",
+    "c3",
+    "Nf6",
+    "d4",
+    "exd4",
+    "e5"
+   ],
+   "games": 1868,
+   "white": 513,
+   "draws": 973,
+   "black": 382
+  },
+  {
+   "moves": [
+    "Bc5",
+    "c3",
+    "Nf6",
+    "d3",
+    "O-O",
+    "O-O"
+   ],
+   "games": 1820,
+   "white": 405,
+   "draws": 1039,
+   "black": 376
+  },
+  {
+   "moves": [
+    "Nf6",
+    "d4"
+   ],
+   "games": 1775,
+   "white": 493,
+   "draws": 721,
+   "black": 561
+  },
+  {
+   "moves": [
+    "Bc5",
+    "b4"
+   ],
+   "games": 1767,
+   "white": 479,
+   "draws": 778,
+   "black": 510
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+[Event "Alien Gambit: 5...Lf5 (ohne Opfer)"]
+[Result "*"]
+
+1. e4 { [%hint Der Königsbauer zwei Felder.] }
+1... c6 2. d4 { [%hint Besetze das Zentrum mit dem Damenbauern.] }
+2... d5 3. Nc3 { Deckt e4 mit dem Springer. [%hint Decke e4 mit einer Figur.] }
+3... dxe4 4. Nxe4 { [%hint Nimm auf e4 zurück.] }
+4... Nf6 5. Ng5 { Das Alien Gambit: Der Springer zielt auf f7, den schwächsten Punkt. [%cal Gg5f7] [%hint Der Springer springt Richtung f7.] }
+5... Bf5 { Der Läufer kommt heraus, f7 ist noch gedeckt. }
+6. Bd3 { Tausch den Läufer. [%cal Gd3f5] [%hint Stell deinen Läufer gegen den Lf5.] }
+6... Bxd3 7. Qxd3 { [%hint Nimm mit der Dame zurück.] }
+7... h6 8. N5f3 { [%hint Zieh den Springer zurück.] }
+8... e6 9. Ne2 { [%hint Entwickle den zweiten Springer.] }
+9... Bd6 10. O-O { Dann c4 und Lf4: ausgeglichen. [%hint Rochiere.] }
+*

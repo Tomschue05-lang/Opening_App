@@ -18,14 +18,22 @@
       .catch((e) => (failed = String(e)));
   });
 
+  // Abschnitte nach Gruppen. Unter-Openings (z. B. Alapin unter Sizilianisch) stehen in ihrer Gruppe
+  // als eigene Einträge, die eine Ebene tiefer führen.
   const sections = $derived.by(() => {
     if (!opening) return [];
     const o = opening;
     const groups = o.groups.length ? o.groups : [{ id: '', name: 'Variationen', description: '' }];
-    const out = groups.map((g) => ({ ...g, variations: o.variations.filter((v) => v.group === g.id || !o.groups.length) }));
+    const out = groups.map((g) => ({
+      ...g,
+      variations: o.variations.filter((v) => v.group === g.id || !o.groups.length),
+      children: o.children.filter((c) => o.groups.length && c.group === g.id),
+    }));
     const rest = o.variations.filter((v) => o.groups.length && !o.groups.some((g) => g.id === v.group));
-    if (rest.length) out.push({ id: '_', name: 'Weitere', description: '', variations: rest });
-    return out.filter((s) => s.variations.length);
+    if (rest.length) out.push({ id: '_', name: 'Weitere', description: '', variations: rest, children: [] });
+    const loose = o.children.filter((c) => !o.groups.length || !o.groups.some((g) => g.id === c.group));
+    if (loose.length) out.push({ id: '_sub', name: 'Eigene Systeme', description: '', variations: [], children: loose });
+    return out.filter((s) => s.variations.length || s.children.length);
   });
 
   // Suche: Titel, Einleitung, Gruppe und Züge (deutsch und englisch, z. B. "Sf3" oder "Nf3")
@@ -34,10 +42,12 @@
       .map((s) => ({
         ...s,
         variations: s.variations.filter((v) => matches(query, v.title, v.intro ?? '', s.name, preview(v, 40), v.moves.map((m) => m.san).join(' '))),
+        children: s.children.filter((c) => matches(query, c.name, c.description, s.name)),
       }))
-      .filter((s) => s.variations.length),
+      .filter((s) => s.variations.length || s.children.length),
   );
   const hits = $derived(filtered.reduce((n, s) => n + s.variations.length, 0));
+  const sideName = (x: string) => (x === 'w' ? 'Weiß' : 'Schwarz');
 
   /** Die ersten Züge als Vorschau, z. B. "1.e4 d6 2.d4 Sf6 …" */
   function preview(v: Variation, n = 8) {
@@ -48,7 +58,11 @@
   }
 </script>
 
-<nav class="crumbs"><a href="#/">Openings</a> › {opening?.name ?? ''}</nav>
+<nav class="crumbs">
+  <a href="#/">Openings</a>
+  {#if opening?.parent}› <a href="#/o/{opening.parent}">{opening.parent_name}</a>{/if}
+  › {opening?.name ?? ''}
+</nav>
 
 {#if failed}
   <p class="fb bad">{failed}</p>
@@ -61,6 +75,18 @@
     <p class="sub">{opening.description}</p>
   </header>
 
+  {#if opening.guide.length || opening.stats?.lines}
+    <ul class="list guide handoff">
+      <li>
+        <a class="deeper" href="#/o/{opening.id}/uebersicht">
+          <span class="title">Übersicht: Konzepte und Pläne</span>
+          <span class="len go">Lesen <span class="arrow" aria-hidden="true">→</span></span>
+          <span class="line">Hebel, wichtige Felder, Stärken, Schwächen, Risiken und die meistgespielten Züge mit Gewinnquoten</span>
+        </a>
+      </li>
+    </ul>
+  {/if}
+
   <div class="tools handoff">
     <SearchBar bind:value={query} placeholder="Variationen suchen …" label="Variationen suchen" />
     {#if query}<span class="msg">{hits} von {opening.variations.length} Variationen</span>{/if}
@@ -71,6 +97,18 @@
       <h2>{s.name}</h2>
       {#if s.description}<p class="sub">{s.description}</p>{/if}
       <ul class="list">
+        {#each s.children as c (c.id)}
+          <li>
+            <a class="deeper" href="#/o/{c.id}">
+              <span class="title">
+                {c.name}
+                {#if c.side !== opening.side}<span class="tag">mit {sideName(c.side)}</span>{/if}
+              </span>
+              <span class="len go">{c.variation_count} Variationen <span class="arrow" aria-hidden="true">→</span></span>
+              <span class="line">{c.description}</span>
+            </a>
+          </li>
+        {/each}
         {#each s.variations as v}
           {@const st = starsOf(opening.id, v.id)}
           <li>
@@ -115,6 +153,10 @@
   }
   section {
     margin-top: 1.5rem;
+  }
+  /* Übersicht: eigener Block mit Luft zur Beschreibung darüber und zur Suche darunter */
+  .list.guide {
+    margin: 1.75rem 0 2.25rem;
   }
   .tools {
     display: flex;
@@ -179,5 +221,19 @@
   }
   .line {
     overflow-wrap: anywhere;
+  }
+  /* Unter-Opening: führt eine Ebene tiefer, etwas kräftiger als eine Variation */
+  .list a.deeper {
+    border-color: color-mix(in srgb, var(--acc) 35%, var(--line));
+  }
+  .go {
+    white-space: nowrap;
+  }
+  .go .arrow {
+    display: inline-block;
+    transition: translate 0.25s var(--spring);
+  }
+  .list a.deeper:hover .arrow {
+    translate: 0.1875rem 0;
   }
 </style>

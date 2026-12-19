@@ -1,0 +1,13 @@
+[Event "Vienna Gambit: 3...Sc6?! (Falle)"]
+[Result "*"]
+
+1. e4 { [%hint Der Königsbauer zwei Felder.] }
+1... e5 2. Nc3 { [%hint Entwickle den Damenspringer.] }
+2... Nf6 3. f4 { [%hint Greif e5 mit dem f-Bauern an.] }
+3... Nc6 { Ungenau: Schwarz deckt e5 nur mit einer Figur. }
+4. fxe5 { Nimm den Bauern. [%hint Schlag auf e5.] }
+4... Nxe5 5. d4 { Mit Tempo: Der Springer muss wieder weg. [%cal Gd4e5] [%hint Greif den Springer mit einem Bauern an.] }
+5... Nc6 6. e5 { Noch ein Tempo, jetzt muss der Sf6 zurück. [%cal Ge5f6] [%hint Greif auch den anderen Springer an.] }
+6... Ng8 7. Nf3 { Riesiger Entwicklungsvorsprung. [%hint Entwickle den Königsspringer.] }
+7... d5 8. Bd3 { Läufer auf die Königsdiagonale, dann rochieren. [%cal Gd3h7] [%hint Entwickle den Läufer Richtung h7.] }
+*

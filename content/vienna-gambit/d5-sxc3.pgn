@@ -1,0 +1,13 @@
+[Event "Vienna Gambit: 3...d5 5...Sxc3"]
+[Result "*"]
+
+1. e4 { [%hint Der Königsbauer zwei Felder.] }
+1... e5 2. Nc3 { [%hint Entwickle den Damenspringer.] }
+2... Nf6 3. f4 { [%hint Greif e5 mit dem f-Bauern an.] }
+3... d5 4. fxe5 { [%hint Nimm auf e5.] }
+4... Nxe4 5. Nf3 { [%hint Decke e5 mit einer Leichtfigur.] }
+5... Nxc3 6. bxc3 { Zur Mitte: c3 stützt später d4. [%cal Gc3d4] [%hint Nimm zur Mitte hin zurück.] }
+6... Be7 7. d4 { Starke Bauernkette c3-d4-e5. [%csl Gc3,Gd4,Ge5] [%hint Bau die Bauernkette aus.] }
+7... c5 8. Bd3 { Läufer auf die Diagonale zum König. [%cal Gd3h7] [%hint Der Läufer zielt auf h7.] }
+8... O-O 9. O-O { Dann De1-h4 oder Tf1 mit Angriff. [%cal Gd1e1] [%hint Rochiere.] }
+*

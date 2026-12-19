@@ -1,0 +1,22 @@
+[Event "Vienna Gambit: 3...d5 5...Le7"]
+[Result "*"]
+
+1. e4 { Zentrum und freie Bahn für Dame und Läufer. [%hint Der Königsbauer zwei Felder.] }
+1... e5 2. Nc3 { Der Springer deckt e4 und d5 und bereitet f4 vor. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
+2... Nf6 3. f4 { Das Vienna Gambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
+( 3. Bc4 { Auch spielbar, aber hier lernst du das Gambit mit f4. } )
+3... d5 { Die beste Antwort: Schwarz öffnet selbst das Zentrum. }
+4. fxe5 { Schlag Richtung Zentrum, der Sf6 wird vertrieben. [%cal Ge5f6] [%hint Nimm auf e5.] }
+4... Nxe4 5. Nf3 { Entwickeln und e5 decken, die f-Linie ist halb offen. [%cal Gf3e5] [%hint Decke e5 mit einer Leichtfigur.] }
+( 5. Qf3 { Auch spielbar, aber nach ...Sc6 und ...Dh4+ wird es unruhig. } )
+5... Be7 6. d4 { Großes Zentrum: e5 ist jetzt fest gestützt. [%cal Gd4e5] [%hint Stütze e5 mit dem Damenbauern.] }
+6... O-O 7. Bd3 { Der Läufer greift den Se4 an und zielt auf h7. [%cal Gd3h7] [%hint Greif den Springer im Zentrum an.] }
+7... f5 8. exf6 { En passant: so öffnet sich die f-Linie für deinen Turm. [%cal Gh1f1] [%hint Schlag den f-Bauern im Vorbeigehen.] }
+8... Bxf6 9. O-O { König in Sicherheit, der Turm steht sofort auf der offenen f-Linie. [%hint Bring den König in Sicherheit.] }
+9... Nc6 10. Nxe4 { Tausch den starken Springer ab. [%hint Schlag den Springer im Zentrum.] }
+10... dxe4 11. Bxe4 { Bauer zurück, dein Läufer steht im Zentrum. [%hint Nimm den Bauern auf e4 zurück.] }
+11... Nxd4 12. c3 { Der Springer auf d4 wird vertrieben. [%cal Gc3d4] [%hint Greif den Springer mit einem Bauern an.] }
+12... Nxf3+ 13. Bxf3 { Mit dem Läufer zurück, denn die Dame auf d1 hängt sonst. [%cal Rd8d1] [%hint Nimm mit der Figur zurück, die die d-Linie nicht öffnet.] }
+( 13. Qxf3?? { Die Dame auf d1 fehlt dann: ...Dxd1 gewinnt die Dame. } )
+13... Qxd1 14. Rxd1 { Ausgeglichenes Endspiel mit aktiven Türmen. [%hint Nimm die Dame mit dem Turm zurück.] }
+*

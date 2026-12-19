@@ -65,6 +65,13 @@ def cmd_validate(_: argparse.Namespace) -> int:
     return 1 if errors else 0
 
 
+def cmd_stats(args: argparse.Namespace) -> int:
+    from .stats import write_all
+
+    write_all(CONTENT_DIR, args.openings or None)
+    return 0
+
+
 def main() -> None:
     p = argparse.ArgumentParser(prog="trainer", description="Schach-Opening-Trainer")
     sub = p.add_subparsers(dest="cmd")
@@ -76,5 +83,8 @@ def main() -> None:
         parser.add_argument("--reload", action="store_true", help="Backend bei Änderungen neu laden")
         parser.add_argument("--api-only", action="store_true", help="nur die API (für `npm run dev`)")
     sub.add_parser("validate", help="Inhalte in content/ prüfen")
+    st = sub.add_parser("stats", help="meistgespielte Züge und Linien von Lichess laden (stats.json)")
+    st.add_argument("openings", nargs="*", help="nur diese Openings (IDs)")
     args = p.parse_args()
-    sys.exit(cmd_validate(args) if args.cmd == "validate" else cmd_serve(args))
+    cmds = {"validate": cmd_validate, "stats": cmd_stats}
+    sys.exit(cmds.get(args.cmd, cmd_serve)(args))

@@ -1,0 +1,192 @@
+name = "Vienna Gambit"
+side = "white"
+description = "1.e4 e5 2.Sc3 Sf6 3.f4: Weiß öffnet die f-Linie und greift e5 an, bevor Schwarz fertig entwickelt ist."
+stats_from = "1.e4 e5 2.Nc3 Nf6 3.f4"   # Statistik ab dem Gambitzug, nicht ab 2.Sc3
+
+[[groups]]
+id = "d5"
+name = "Hauptlinie 3...d5"
+description = "Schwarz öffnet das Zentrum, du baust c3-d4-e5 auf"
+
+[[groups]]
+id = "ang"
+name = "Angenommen 3...exf4"
+description = "e5 vertreibt den Springer, dann Zentrum"
+
+[[groups]]
+id = "abg"
+name = "Andere Antworten im 3. Zug"
+description = "3...d6, 3...Sc6 und 3...Lc5"
+
+[[groups]]
+id = "z"
+name = "Ohne 2...Sf6"
+description = "Wenn Schwarz das Gambit früh vermeidet"
+
+[[variations]]
+id = "d5-le7"
+file = "d5-le7.pgn"
+group = "d5"
+title = "5...Le7: Zentrum und offene f-Linie"
+intro = "Die Hauptlinie bis ins Endspiel: f-Linie öffnen, Springer tauschen."
+[variations.summary]
+why = "e5 und die f-Linie geben dir Raum, nach dem Tausch ist alles aktiv."
+my_ideas = ["Ld5+ und Lf4: Läufer aktivieren [%cal Gf3d5,Gc1f4]", "Turm auf der d-Linie [%cal Gd1d7]"]
+opponent_ideas = ["...Le6 und ...Tad8 [%cal Rc8e6,Ra8d8]"]
+continuation = "14...Le6 15.Lf4: ausgeglichen, beide Seiten aktiv."
+
+[[variations]]
+id = "d5-c5"
+file = "d5-c5.pgn"
+group = "d5"
+title = "5...Le7 6...c5: Angriff mit De1"
+intro = "Schwarz greift d4 an, du spielst auf den König."
+[variations.summary]
+why = "Die Kette c3-d4-e5 hält, deine Figuren ziehen zum König."
+my_ideas = ["De1-h4 gegen den König [%cal Ge1h4]", "Lxh7+ als Motiv [%cal Gd3h7]", "Turm auf der f-Linie [%cal Gf1f7]"]
+opponent_ideas = ["...c4 vertreibt den Ld3 [%cal Rc5c4]", "...Lg4 fesselt den Sf3 [%cal Rc8g4]"]
+continuation = "10...Lg4 11.Dg3: Weiß greift am Königsflügel an."
+
+[[variations]]
+id = "d5-lg4"
+file = "d5-lg4.pgn"
+group = "d5"
+title = "5...Lg4: lange Rochade"
+intro = "Schwarz fesselt den Springer, du hebst die Fesselung mit De2 auf."
+[variations.summary]
+why = "Nach dem Tausch hast du das Läuferpaar und Druck auf d5."
+my_ideas = ["Druck auf d5 mit Turm und Dame [%cal Gd1d5,Gf3d5]", "Lb5 gegen den Sc6 [%cal Gf1b5]"]
+opponent_ideas = ["...Le7 und ...The8 [%cal Rf8e7,Rh8e8]", "...d4 öffnet Linien [%cal Rd5d4]"]
+continuation = "11...Le7 12.Lb5: Läuferpaar, leichter Vorteil für Weiß."
+
+[[variations]]
+id = "d5-sc6"
+file = "d5-sc6.pgn"
+group = "d5"
+title = "5...Sc6: Lb5 und De1"
+intro = "Schwarz entwickelt den Springer, du fesselst ihn."
+[variations.summary]
+why = "Der Doppelbauer schwächt Schwarz, deine Dame kommt über e1."
+my_ideas = ["Dh4 greift Le7 und Lg4 an [%cal Ge1h4]", "Se4 tauschen, dann f-Linie [%cal Gc3e4]"]
+opponent_ideas = ["...Sxc3 und ...c5 [%cal Re4c3,Rc6c5]"]
+continuation = "10...0-0 11.Sxe4 dxe4 12.Dg3: Weiß steht etwas besser."
+
+[[variations]]
+id = "d5-lc5"
+file = "d5-lc5.pgn"
+group = "d5"
+title = "5...Lc5: d4 mit Tempo"
+intro = "Der Läufer wird mit d4 vertrieben."
+[variations.summary]
+why = "Jeder Angriff auf eine schwarze Figur bringt dir ein Tempo."
+my_ideas = ["Rochade, dann Tf1 und Df4 [%cal Ge1g1]", "dxc5 öffnet das Zentrum [%cal Gd4c5]"]
+opponent_ideas = ["...Sc6 und ...Lg4 [%cal Rb8c6,Rc8g4]", "...cxd4 gegen das Zentrum [%cal Rc5d4]"]
+continuation = "9...Sc6 10.0-0: ausgeglichen, Weiß hat mehr Raum."
+
+[[variations]]
+id = "d5-sxc3"
+file = "d5-sxc3.pgn"
+group = "d5"
+title = "5...Sxc3: die Bauernkette"
+intro = "Schwarz tauscht sofort, du nimmst zur Mitte zurück."
+[variations.summary]
+why = "bxc3 stützt d4: Die Kette c3-d4-e5 gibt dir Raum am Königsflügel."
+my_ideas = ["De1 und Dh4 [%cal Gd1e1]", "Lxh7+ als Motiv [%cal Gd3h7]", "Turm auf der f-Linie [%cal Gf1f7]"]
+opponent_ideas = ["...c4 vertreibt den Ld3 [%cal Rc5c4]", "...f6 öffnet die f-Linie [%cal Rf7f6]"]
+continuation = "9...Sc6 10.De1: Angriff am Königsflügel."
+
+[[variations]]
+id = "ang-sg8"
+file = "ang-sg8.pgn"
+group = "ang"
+title = "4...Sg8: Bauer zurück mit De2"
+intro = "Schwarz nimmt das Gambit an, du holst den Bauern zurück."
+[variations.summary]
+why = "e5 vertreibt den Springer, danach kommt der Bauer f4 sicher zurück."
+my_ideas = ["d5 gewinnt Raum [%cal Gd4d5]", "Ld3 und h4 Richtung König [%cal Gf1d3]"]
+opponent_ideas = ["...Te8 auf der offenen e-Linie [%cal Rf8e8]", "...Sd5 zentralisieren [%cal Rf6d5]"]
+continuation = "11...Te8 12.Ld3: aktive Figuren, leichter Vorteil für Weiß."
+
+[[variations]]
+id = "ang-sh5"
+file = "ang-sh5.pgn"
+group = "ang"
+title = "4...Sh5?? (Falle)"
+intro = "Der Springer flieht an den Rand. Schau genau hin."
+[variations.summary]
+why = "Ein ungedeckter Springer am Rand fällt gegen die Dame."
+my_ideas = ["Figur mehr: entwickeln und rochieren [%cal Gg1f3]"]
+opponent_ideas = ["...g6 jagt die Dame [%cal Rg7g6]", "...Sc6 greift e5 an [%cal Rb8c6]"]
+continuation = "5...Sc6 6.Sf3: Weiß hat eine Figur mehr."
+
+[[variations]]
+id = "ang-de7"
+file = "ang-de7.pgn"
+group = "ang"
+title = "4...De7: Dame gegen Dame"
+intro = "Schwarz fesselt den e-Bauern. Du stellst deine Dame dagegen."
+[variations.summary]
+why = "Nach De2 ist e5 sicher, und d5 hängt wegen Sxd5."
+my_ideas = ["Sxc7+ droht [%cal Gd5c7]", "Lxf4 holt den Bauern [%cal Gc1f4]"]
+opponent_ideas = ["...Sge7 tauscht den Sd5 [%cal Rg8e7]", "...Le6 greift den Springer an [%cal Rc8e6]"]
+continuation = "9...Sge7 10.Sxe7: Weiß steht klar besser."
+
+[[variations]]
+id = "abg-d6"
+file = "abg-d6.pgn"
+group = "abg"
+title = "3...d6: ruhige Entwicklung"
+intro = "Schwarz hält e5, du öffnest das Zentrum mit d4."
+[variations.summary]
+why = "Mit e4 und f4 hast du mehr Raum und Angriffschancen."
+my_ideas = ["f5 und g4: Angriff [%cal Gf4f5]", "Kh1 und Lf3 [%cal Ge2f3]"]
+opponent_ideas = ["...Te8 gegen e4 [%cal Rf8e8]", "...d5 bricht auf [%cal Rd6d5]"]
+continuation = "8...Te8 9.Kh1: Weiß hat mehr Raum."
+
+[[variations]]
+id = "abg-sc6"
+file = "abg-sc6.pgn"
+group = "abg"
+title = "3...Sc6?! Springer werden gejagt"
+intro = "Schwarz deckt e5 nur mit dem Springer. Jag ihn."
+[variations.summary]
+why = "Mit d4 und e5 jagst du beide Springer zurück: großer Vorsprung."
+my_ideas = ["0-0 und f-Linie [%cal Ge1g1]", "Sb5 gegen c7 [%cal Gc3b5]"]
+opponent_ideas = ["...Lg4 fesselt den Sf3 [%cal Rc8g4]", "...f6 gegen e5 [%cal Rf7f6]"]
+continuation = "8...Lg4 9.0-0: großer Entwicklungsvorsprung."
+
+[[variations]]
+id = "abg-lc5"
+file = "abg-lc5.pgn"
+group = "abg"
+title = "3...Lc5? (Falle)"
+intro = "Der Läufer sieht aktiv aus. Nimm einfach auf e5."
+[variations.summary]
+why = "Nach fxe5 hängt der Sf6, und ...Dh4+ rettet nichts."
+my_ideas = ["d4 und Sf3: Figur mehr [%cal Gd2d4]"]
+opponent_ideas = ["...Dxh2 holt einen Bauern [%cal Rh4h2]"]
+continuation = "7...d6 8.d4: Weiß hat eine Figur mehr."
+
+[[variations]]
+id = "z-sc6"
+file = "z-sc6.pgn"
+group = "z"
+title = "2...Sc6: Lc4 und später f4"
+intro = "Schwarz deckt e5 zuerst. Du entwickelst und spielst f4 später."
+[variations.summary]
+why = "Erst entwickeln, dann f4 und f5: Raum am Königsflügel."
+my_ideas = ["g4-g5 gegen den Sf6 [%cal Gg2g4]", "Sd5 im Zentrum [%cal Gc3d5]"]
+opponent_ideas = ["...Sa5 tauscht den Lc4 [%cal Rc6a5]", "...Sd4 springt ins Zentrum [%cal Rc6d4]"]
+continuation = "7...Sa5 8.g4: Angriff am Königsflügel."
+
+[[variations]]
+id = "z-lc5"
+file = "z-lc5.pgn"
+group = "z"
+title = "2...Lc5: d4 statt f4"
+intro = "Der Läufer verhindert f4. Du öffnest das Zentrum mit d4."
+[variations.summary]
+why = "Mit d4 nutzt du, dass der Läufer auf c5 angreifbar ist."
+my_ideas = ["Kh1 und f4 [%cal Gf2f4]", "Sb3 vertreibt den Lc5 [%cal Gd4b3]"]
+opponent_ideas = ["...Te8 gegen e4 [%cal Rf8e8]", "...a5 und ...Sc6 [%cal Ra7a5,Rb8c6]"]
+continuation = "7...Te8 8.Kh1: ruhig, Weiß hat mehr Raum."

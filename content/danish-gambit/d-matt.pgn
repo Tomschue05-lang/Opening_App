@@ -1,0 +1,15 @@
+[Event "Danish Gambit: 9...Sxe4?? Matt auf g7 (Falle)"]
+[Result "*"]
+
+1. e4 { [%hint Der Königsbauer zwei Felder.] }
+1... e5 2. d4 { Sofort das Zentrum öffnen. [%cal Gd4e5] [%hint Greif e5 mit dem Damenbauern an.] }
+2... exd4 3. c3 { Das Danish Gambit: Du bietest den c-Bauern an. [%hint Biete einen Bauern an, statt auf d4 zurückzuschlagen.] }
+3... dxc3 4. Bc4 { Noch ein Bauer! Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum Punkt f7.] }
+4... cxb2 5. Bxb2 { Zwei Läufer gegen den Königsflügel. [%cal Gb2g7,Gc4f7] [%hint Nimm mit dem Läufer, der die lange Diagonale beherrscht.] }
+5... Nf6 6. Nc3 { [%hint Entwickle den Damenspringer.] }
+6... Bb4 7. Qb3 { [%hint Die Dame greift f7 und den Läufer an.] }
+7... Bxc3+ 8. Qxc3 { [%hint Nimm mit der Dame zurück.] }
+8... O-O 9. Ne2 { [%hint Entwickle den Königsspringer nach e2.] }
+9... Nxe4 { Gierig: Der Springer verlässt f6. }
+10. Qxg7# { Dame und Läufer b2: Matt auf g7. [%hint Schau auf die lange Diagonale.] }
+*

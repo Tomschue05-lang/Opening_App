@@ -1,0 +1,111 @@
+name = "Center Game"
+side = "white"
+parent = "danish-gambit"
+parent_group = "zentrum"
+description = "1.e4 e5 2.d4 exd4 3.Dxd4: Weiß nimmt sofort mit der Dame zurück, stellt sie nach e3 und rochiert lang."
+
+[[groups]]
+id = "sc6"
+name = "3...Sc6 4.De3"
+description = "Die Hauptlinie: Dame nach e3, Ld2 und lange Rochade"
+
+[[groups]]
+id = "and"
+name = "Andere Antworten"
+description = "3...Sf6 und 3...d5"
+
+[[variations]]
+id = "cg-nf6"
+file = "cg-nf6.pgn"
+group = "sc6"
+title = "4...Sf6: lange Rochade"
+intro = "Du stellst die Dame auf e3, rochierst lang und greifst f7 an."
+[variations.summary]
+why = "Turm auf der d-Linie und schnelle Entwicklung gleichen die Damenzüge aus."
+my_ideas = ["f4 und e5 gegen den Sf6 [%cal Gf2f4,Ge4e5]", "h4-h5 am Königsflügel [%cal Gh2h4]", "Sd5 springt nach vorne [%cal Gc3d5]"]
+opponent_ideas = ["...Lxc3 und ...Sxe4 [%cal Rb4c3,Rf6e4]", "...h6 jagt den Sg5 [%cal Rh7h6]"]
+continuation = "12.f3 h6 13.Sh3: ausgeglichen, beide Seiten haben Pläne."
+
+[[variations]]
+id = "cg-falle"
+file = "cg-falle.pgn"
+group = "sc6"
+title = "8...Sxe4? Springer hängt (Falle)"
+intro = "Schwarz tauscht auf c3 und schnappt e4. Schau, ob der Springer gedeckt ist."
+[variations.summary]
+why = "Ohne Turm auf e8 fesselt nichts die Dame: Sxe4 kostet eine Figur."
+my_ideas = ["Lc3 drückt auf g7 [%cal Gc3g7]", "Sf3 und Ld3 [%cal Gg1f3,Gf1d3]"]
+opponent_ideas = ["...Te8 kommt zu spät [%cal Rf8e8]"]
+continuation = "9...Te8 10.Dd3: Weiß hat eine Figur mehr."
+
+[[variations]]
+id = "cg-g6"
+file = "cg-g6.pgn"
+group = "sc6"
+title = "4...g6: h4-h5"
+intro = "Schwarz will den Läufer nach g7. Du greifst sofort mit dem h-Bauern an."
+[variations.summary]
+why = "Ein Bauer für die offene h-Linie gegen den Königsflügel."
+my_ideas = ["Ld2 und 0-0-0 [%cal Gc1d2,Ge1c1]", "Th1 drückt auf h7 [%cal Gh1h7]"]
+opponent_ideas = ["...Lg7 und ...0-0 [%cal Rf8g7]", "...d6 und ...Le6 [%cal Rd7d6]"]
+continuation = "8...Lg7 9.Ld2 d6 10.0-0-0: Kompensation für den Bauern."
+
+[[variations]]
+id = "cg-be7"
+file = "cg-be7.pgn"
+group = "sc6"
+title = "4...Le7: ruhige Entwicklung"
+intro = "Schwarz entwickelt solide. Du stellst die Figuren auf gute Felder."
+[variations.summary]
+why = "Schnelle Entwicklung, die Dame steht später auf g3."
+my_ideas = ["Dg3 gegen g7 [%cal Ge3g3]", "Sd4 tauscht den Sc6 [%cal Gf3d4]"]
+opponent_ideas = ["...Sg4 jagt die Dame [%cal Rf6g4]", "...Se5 tauscht den Lc4 [%cal Rc6e5]"]
+continuation = "8...Sg4 9.Df4: ausgeglichen."
+
+[[variations]]
+id = "cg-bb4"
+file = "cg-bb4.pgn"
+group = "sc6"
+title = "4...Lb4+: a3 und Ld3"
+intro = "Schwarz gibt Schach. Du tauschst den Läufer und deckst e4."
+[variations.summary]
+why = "Ohne Läuferpaar spielst du ruhig: e4 halten, kurz rochieren."
+my_ideas = ["Sgf3 und 0-0 [%cal Gg1f3]", "f4 und e5 [%cal Gf2f4]"]
+opponent_ideas = ["...d5 öffnet das Zentrum [%cal Rd7d5]", "...Te8 gegen e4 [%cal Rf8e8]"]
+continuation = "8...d5 9.e5 Sg4: ausgeglichen."
+
+[[variations]]
+id = "cg-qe7"
+file = "cg-qe7.pgn"
+group = "sc6"
+title = "4...De7: Sd5 droht"
+intro = "Die schwarze Dame blockiert den Läufer. Du entwickelst und rochierst lang."
+[variations.summary]
+why = "Turm auf d1 und Sd5: Die schwarze Dame steht im Weg."
+my_ideas = ["Sd5 gegen Dame und c7 [%cal Gc3d5]", "f4 jagt den Se5 [%cal Gf2f4]"]
+opponent_ideas = ["...Seg4 jagt die Dame [%cal Re5g4]", "...d6 deckt [%cal Rd7d6]"]
+continuation = "7...d6 8.f4: Weiß steht deutlich besser."
+
+[[variations]]
+id = "cg-nf6-3"
+file = "cg-nf6-3.pgn"
+group = "and"
+title = "3...Sf6: Da4 und Lg5"
+intro = "Schwarz greift e4 an. Du deckst mit dem Springer und fesselst."
+[variations.summary]
+why = "Die Fesselung bindet den Sf6, die Dame auf a4 steht sicher."
+my_ideas = ["Ld3 und 0-0 [%cal Gf1d3]", "e5 gegen den gefesselten Springer [%cal Ge4e5]"]
+opponent_ideas = ["...g5 bricht die Fesselung [%cal Rg7g5]", "...Te8 gegen e4 [%cal Rf8e8]"]
+continuation = "8...d6 9.Ld3: ausgeglichen."
+
+[[variations]]
+id = "cg-d5"
+file = "cg-d5.pgn"
+group = "and"
+title = "3...d5: Bauer mehr"
+intro = "Schwarz öffnet zu früh. Du nimmst und tauschst die Damen."
+[variations.summary]
+why = "Ein Bauer mehr, der schwarze König kann nicht rochieren."
+my_ideas = ["Lxc6 schwächt die Bauern [%cal Gb5c6]", "Sc3 und 0-0-0 [%cal Gb1c3]"]
+opponent_ideas = ["...Lb4+ und ...Te8 [%cal Rf8b4]", "...Lf5 gegen c2 [%cal Rc8f5]"]
+continuation = "8...Le7 9.Sc3: Weiß hat einen Bauern mehr."

@@ -1,0 +1,12 @@
+[Event "Center Game: 4...g6"]
+[Result "*"]
+
+1. e4 { [%hint Der Königsbauer zwei Felder.] }
+1... e5 2. d4 { [%hint Greif e5 mit dem Damenbauern an.] }
+2... exd4 3. Qxd4 { Das Center Game: Die Dame nimmt sofort zurück. [%hint Nimm mit der Dame zurück.] }
+3... Nc6 4. Qe3 { Die Dame deckt e4 und blockiert keine Linie, der Läufer geht nach d2. [%hint Weich mit der Dame nach e3 aus.] }
+4... g6 5. h4 { Gegen das Fianchetto: h4-h5. [%cal Gh4h5] [%hint Greif mit dem h-Bauern an.] }
+5... Nf6 6. h5 { [%hint Weiter mit dem h-Bauern.] }
+6... Nxh5 7. Be2 { Der Springer h5 wird angegriffen, die h-Linie ist offen. [%cal Ge2h5,Gh1h7] [%hint Greif den Springer auf h5 an.] }
+7... Nf6 8. Nc3 { Entwicklung und Druck auf der h-Linie. [%hint Entwickle den Damenspringer.] }
+*

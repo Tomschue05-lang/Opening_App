@@ -1,0 +1,15 @@
+[Event "Französisch: Abtausch 3.exd5"]
+[Result "*"]
+
+1. e4 e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] }
+2. d4 d5 { Der Angriff auf e4: Weiß muss sich entscheiden. [%cal Gd5e4] [%hint Greif e4 mit dem Damenbauern an.] }
+3. exd5 exd5 { Symmetrisch: Dein Läufer c8 ist jetzt frei. [%cal Gc8f5] [%hint Nimm zurück.] }
+4. Bd3 Bd6 { [%hint Entwickle den Königsläufer.] }
+5. Nf3 Ne7 { Über e7, damit ...Lf5 oder ...Lg4 möglich bleibt. [%cal Gc8f5] [%hint Entwickle den Königsspringer nach e7.] }
+6. O-O O-O { [%hint Rochiere.] }
+7. Re1 Bf5 { Tausch den aktiven Ld3. ...Lg4? erlaubt Lxh7+. [%cal Gf5d3] [%hint Stell deinen Läufer gegen den Ld3.] }
+( 7... Bg4?! { Ungenau: Nach Lxh7+ fehlt der Bauer h7. } )
+8. Nc3 c6 { Stützt d5. [%hint Stütze den Bauern d5.] }
+9. Bg5 Bxd3 { [%hint Tausch die Läufer.] }
+10. Qxd3 Re8 { Turm auf die offene Linie. [%cal Gf8e8] [%hint Turm auf die e-Linie.] }
+*
