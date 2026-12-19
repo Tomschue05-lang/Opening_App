@@ -353,6 +353,41 @@ button.pri:hover:not(:disabled),
   white-space: nowrap;
 }
 
+/* Brotkrumen (E3): Links in --mute ohne Unterstreichung, aktuelles Element in --ink; überall gleicher Abstand.
+   !important, damit alte Seiten-Regeln (z. B. TrainPage) nicht abweichen. */
+.crumbs {
+  color: var(--mute);
+  margin-bottom: 0.875rem;
+  font-size: var(--fs-md);
+}
+.crumbs a {
+  color: var(--mute) !important;
+  text-decoration: none !important;
+  margin-right: 0.125rem;
+}
+.crumbs a:hover {
+  color: var(--ink) !important;
+  text-decoration: underline !important;
+}
+.crumbs span {
+  color: var(--ink);
+}
+/* Gegen Maia (Einrichtung) hat dieselbe Einrückung und denselben Abstand unter der App-Leiste wie die übrigen Seiten */
+.band.wide:has(> .setup) {
+  max-width: 77.5rem;
+  padding-top: clamp(1rem, 2.5vw, 2rem);
+}
+
+/* Handy: Hauptbutton unter der Überschrift in normaler Höhe und volle Breite */
+@media (max-width: 599px) {
+  .page-head .row .btn {
+    flex: 1 1 100%;
+    min-height: 2.75rem;
+    padding-block: 0.5625rem;
+    justify-content: center;
+  }
+}
+
 /* App-Leiste: siehe components/AppBar.svelte. Auf der Trainingsseite wird oben weniger Abstand gebraucht. */
 .band {
   position: relative;

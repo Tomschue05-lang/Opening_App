@@ -184,14 +184,6 @@
 {/if}
 
 <style>
-  .crumbs {
-    color: var(--mute);
-    margin-bottom: 0.875rem;
-    font-size: var(--fs-md);
-  }
-  .crumbs a {
-    color: var(--acc);
-  }
   section {
     margin-top: 1.5rem;
   }
@@ -355,6 +347,17 @@
     grid-column: 1 / -1;
   }
   @media (max-width: 760px) {
+    /* Übersicht-Karte: eine Spalte, sonst quetscht die feste Spaltenaufteilung den Titel und der Text läuft über */
+    .list a.deeper {
+      grid-template-columns: minmax(0, 1fr) auto;
+      row-gap: 0.25rem;
+    }
+    .list a.deeper > .go {
+      grid-column: 2;
+    }
+    .list a.deeper > .title {
+      grid-column: 1;
+    }
     .list a.main {
       grid-template-columns: 1.25rem 1fr auto;
       row-gap: 0.25rem;
