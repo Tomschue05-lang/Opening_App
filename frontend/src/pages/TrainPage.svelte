@@ -418,7 +418,7 @@
   };
 
   // Linke Spalte: Titel als Aufklapp-Menü mit Kernidee, Plänen und Fortsetzung
-  let conceptOpen = $state(false);
+  let conceptOpen = $state(untrack(() => !perfect && !review)); // wie Entwurf C: Kernidee und Pläne sichtbar, außer wenn die Linie geheim ist
   let ideaShapes = $state<Shape[] | null>(null);
   const conceptSummary = $derived(variation?.summary ?? finished?.summary);
   const heading = $derived(
@@ -499,7 +499,7 @@
   function startPerfect(v: Variation) {
     pCur = v;
     variation = null; // Titel bleibt bis zum Ende verborgen
-    conceptOpen = false;
+    conceptOpen = !perfect && !review;
     startTrainer(new Trainer(variationTree(v), { side: v.side, mixed: false, start: v.start, assist: false, strict: true }));
   }
 
