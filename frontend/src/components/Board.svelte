@@ -302,11 +302,9 @@
     color: var(--sq-dark);
   }
 
-  /* ---------- markierte Felder: abgerundeter Rahmen mit leichter Füllung, unter den Figuren ---------- */
+  /* ---------- markierte Felder: ganzes Feld halbtransparent eingefärbt, ohne Rahmen, unter den Figuren ---------- */
   .board :global(square[class*='mark-']) {
-    border-radius: 14%;
-    box-shadow: inset 0 0 0 0.55cqi var(--mark);
-    background: color-mix(in srgb, var(--mark) 38%, transparent);
+    background: color-mix(in srgb, var(--mark) 55%, transparent);
   }
   .board :global(square.mark-orange) {
     --mark: #ffa600;
@@ -321,7 +319,7 @@
     --mark: #3fa9f5;
   }
   .board :global(square.faint) {
-    opacity: 0.5;
+    background: color-mix(in srgb, var(--mark) 28%, transparent);
   }
 
   /* ---------- letzter Zug, Auswahl, mögliche Züge ---------- */
