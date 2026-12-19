@@ -30,7 +30,7 @@ interface Job {
 
 const ENGINE_URL = '/engine/stockfish-19-lite-single.js';
 
-class Engine {
+export class Engine {
   private worker: Worker | null = null;
   private ready = false;
   private current: Job | null = null;
