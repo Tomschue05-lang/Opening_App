@@ -146,14 +146,6 @@
 {/if}
 
 <style>
-  .crumbs {
-    color: var(--mute);
-    margin-bottom: 0.875rem;
-    font-size: var(--fs-md);
-  }
-  .crumbs a {
-    color: var(--acc);
-  }
   .empty {
     color: var(--mute);
     padding: 2rem 0;

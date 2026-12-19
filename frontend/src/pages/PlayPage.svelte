@@ -520,18 +520,6 @@
 {/if}
 
 <style>
-  .setup {
-    max-width: 64rem;
-    margin-inline: auto;
-  }
-  .crumbs {
-    color: var(--mute);
-    margin-bottom: 0.75rem;
-    font-size: var(--fs-md);
-  }
-  .crumbs a {
-    color: var(--acc);
-  }
   .note {
     margin: 0 0 1.5rem;
     padding: 1rem 1.25rem;

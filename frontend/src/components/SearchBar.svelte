@@ -100,6 +100,11 @@
     padding: 0.125rem 0.375rem;
     background: var(--bg);
   }
+  @media (pointer: coarse) {
+    kbd {
+      display: none;
+    }
+  }
   .clear {
     min-height: 0;
     width: 1.625rem;

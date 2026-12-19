@@ -157,4 +157,21 @@
   button:active {
     transform: none;
   }
+  /* Handy: lange Beschriftungen umbrechen, statt aus dem Kasten zu laufen */
+  @media (max-width: 599px) {
+    .tabs {
+      display: flex;
+      max-width: 100%;
+    }
+    .tabs button {
+      flex: 1 1 auto;
+      justify-content: center;
+      text-align: center;
+      white-space: normal;
+      height: auto;
+      min-height: 2rem;
+      padding: 0.25rem 0.75rem;
+      line-height: 1.2;
+    }
+  }
 </style>

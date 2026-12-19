@@ -61,12 +61,4 @@
 {/if}
 
 <style>
-  .crumbs {
-    color: var(--mute);
-    margin-bottom: 0.75rem;
-    font-size: var(--fs-md);
-  }
-  .crumbs a {
-    color: var(--acc);
-  }
 </style>
