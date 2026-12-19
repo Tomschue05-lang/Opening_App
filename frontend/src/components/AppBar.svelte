@@ -20,7 +20,7 @@
     { label: 'Perfektionieren', href: '#/perfect', enabled: true, pages: ['perfect'] },
     { label: 'Gegen Maia', href: '#/play', enabled: true, pages: ['play'] },
     { label: 'Meine Partien', href: '#/partien', enabled: true, pages: ['partien'] },
-    { label: 'Rating', href: '#/rating', enabled: false, pages: ['rating'] },
+    { label: 'Rating', href: '#/rating', enabled: true, pages: ['rating'] },
   ];
 
   let { extra }: { extra?: Snippet } = $props();

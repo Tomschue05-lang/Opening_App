@@ -6,6 +6,7 @@
   import OverviewPage from './pages/OverviewPage.svelte';
   import Partien from './pages/Partien.svelte';
   import PlayPage from './pages/PlayPage.svelte';
+  import RatingPage from './pages/RatingPage.svelte';
   import MixedPick from './pages/MixedPick.svelte';
   import AppBar from './components/AppBar.svelte';
   import StreakFlames from './components/StreakFlames.svelte';
@@ -36,6 +37,8 @@
     <Partien />
   {:else if r.page === 'play'}
     <PlayPage />
+  {:else if r.page === 'rating'}
+    <RatingPage />
   {:else if r.page === 'pick'}
     <MixedPick initial={r.ids} />
   {/if}

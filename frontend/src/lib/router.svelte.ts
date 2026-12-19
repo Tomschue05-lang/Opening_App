@@ -10,6 +10,7 @@ export type Route =
   | { page: 'review' }
   | { page: 'partien' }
   | { page: 'play' }
+  | { page: 'rating' }
   | { page: 'perfect'; openings: string[] };
 
 const ids = (s?: string) => (s ?? '').split(',').filter(Boolean);
@@ -23,6 +24,7 @@ function parse(hash: string): Route {
   if (parts[0] === 'review') return { page: 'review' };
   if (parts[0] === 'partien') return { page: 'partien' };
   if (parts[0] === 'play') return { page: 'play' };
+  if (parts[0] === 'rating') return { page: 'rating' };
   if (parts[0] === 'mixed' && !parts[1]) return { page: 'pick' };
   if (parts[0] === 'mixed' && parts[1] === 's') return { page: 'pick', ids: ids(parts[2]) };
   if (parts[0] === 'mixed' && parts[1] === 'go') return { page: 'mixed', openings: ids(parts[2]) };
