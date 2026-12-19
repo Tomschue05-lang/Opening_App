@@ -6,11 +6,10 @@
 [Black "?"]
 [Result "*"]
 
-1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Qd2 O-O
-{ 5...0-0? Jetzt hat Weiß ein festes Ziel: den König auf g8. } 6. O-O-O c6 7. f3 b5 8. h4
-{ 8.h4! Der h-Bauer läuft. Lh6 ist ebenso stark. [%hint Der h-Bauer will laufen.] } ( 8. Bh6
-{ Ebenso stark. } ) ( 8. Kb1 { Prophylaktisch, aber zu langsam. } ) 8... b4 9. Nce2
-{ 9.Sce2: Der Springer weicht aus und bleibt am Königsflügel. [%hint Der Springer wird angegriffen. Wohin, damit er beim Angriff hilft?] }
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Qd2 O-O { Zu früh: Der König auf g8 ist ein Ziel. } 6.
+O-O-O c6 7. f3 b5 8. h4 { Der h-Bauer läuft. [%cal Gh4h5] [%hint Der h-Bauer will laufen.] } ( 8.
+Bh6 { Ebenso stark. } ) ( 8. Kb1 { Vorbeugend, aber zu langsam. } ) 8... b4 9. Nce2
+{ Weicht aus und bleibt am Königsflügel. [%cal Ge2f4] [%hint Der Springer wird angegriffen. Wohin, damit er beim Angriff hilft?] }
 9... h5 10. Kb1
-{ 10.Kb1: Sicherheit zuerst, danach Lh6 und g4. Etwa +1,2. [%hint Ein ruhiger Königszug vor dem Sturm.] }
+{ Sicherheit zuerst, dann Lh6 und g4. [%cal Ge3h6,Gg2g4] [%hint Ein ruhiger Königszug vor dem Sturm.] }
 ( 10. Bh6 ) ( 10. g4 ) ( 10. Qxb4 ) *

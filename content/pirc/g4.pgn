@@ -6,11 +6,14 @@
 [Black "?"]
 [Result "*"]
 
-1. e4 d6 ( 1... e5 ) ( 1... c5 ) ( 1... e6 ) ( 1... c6 ) 2. d4 Nf6 ( 2... e5 ) ( 2... Nd7 ) ( 2...
-c6 ) 3. Nc3 g6 ( 3... e5 ) ( 3... Nbd7 ) ( 3... e6 ) 4. Be3
-{ 4.Le3: Plan von Weiß: Dd2, Lh6 zum Tausch deines Fianchetto-Läufers, lange Rochade und h4-h5. }
-4... c6
-{ 4...c6: Der Läufer bleibt vorerst auf f8 und der König in der Mitte. Kommt Lh6, gibt es nichts zu tauschen. [%hint Halte den König in der Mitte und bereite einen Vorstoß am Damenflügel vor.] }
+1. e4 d6
+{ Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+( 1... e5 ) ( 1... c5 ) ( 1... e6 ) ( 1... c6 ) 2. d4 Nf6
+{ Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] } ( 2... e5 ) (
+2... Nd7 ) ( 2... c6 ) 3. Nc3 g6
+{ Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] } ( 3... e5 )
+( 3... Nbd7 ) ( 3... e6 ) 4. Be3 { Plan: Dd2, Lh6, lange Rochade, h4-h5. [%cal Re3h6] } 4... c6
+{ Lf8 bleibt zu Hause: Lh6 trifft ins Leere. [%cal Gb7b5] [%hint Halte den König in der Mitte und bereite einen Vorstoß am Damenflügel vor.] }
 ( 4... Bg7 ) ( 4... a6 ) ( 4... Nbd7 ) 5. Qd2 b5
-{ 5...b5: Droht ...b4, das den Sc3 vertreibt, den einzigen Verteidiger von e4. [%hint Raum am Damenflügel, mit der Drohung ...b4.] }
+{ Droht ...b4 gegen den Wächter von e4. [%cal Gb5b4,Rc3e4] [%hint Raum am Damenflügel, mit der Drohung ...b4.] }
 ( 5... Bg7 ) ( 5... Nbd7 ) ( 5... Qc7 ) *
