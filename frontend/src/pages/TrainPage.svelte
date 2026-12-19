@@ -52,6 +52,7 @@
   // Perfektionieren (C2), Logik weiter unten
   let pItems = $state<Variation[]>([]);
   let pNames = $state<Record<string, string>>({});
+  let pIds = $state<string[]>([]); // aufgelöste Auswahl (leere Route = alle Openings)
   let pSession = $state<PerfectSession | null>(null);
   let pCur = $state<Variation | null>(null);
   /** Keine Hilfen: Perfektionieren läuft (Versuch und Ergebnis). Ohne Tipps, Kommentare, Pfeile, Bewertungsleiste und KI-Chat; die Analyse danach ist frei. */
@@ -450,7 +451,7 @@
   });
 
   // Zuletzt geübt: eine Variation direkt, im gemischten Modus das Opening bzw. alles
-  const seen = $derived(lastSeen(perfect ? (perfect.length === 1 ? `${perfect[0]}/` : '') : mixed ? (openingId ? `${openingId}/` : '') : `${openingId}/${variationId}`));
+  const seen = $derived(lastSeen(perfect ? (pIds.length === 1 ? `${pIds[0]}/` : '') : mixed ? (openingId ? `${openingId}/` : '') : `${openingId}/${variationId}`));
   const crumb = $derived(perfect ? (opening ? `${opening.name} · perfektionieren` : 'Perfektionieren') : mixed ? (opening ? `${opening.name} · gemischt` : openingIds ? 'Gemischt' : 'Alle Openings · gemischt') : (opening?.name ?? ''));
   // „Gemischt: Pirc, Danish Gambit und 3 weitere“ (nur bei einer Auswahl aus mehreren Openings)
   const pickSummary = $derived.by(() => {
@@ -463,12 +464,12 @@
   // Zufällige Variante aus der Auswahl, Titel bis zum Ende verborgen, ohne Hilfen; der erste Fehler beendet den Versuch.
   // Die Sitzung (Logik in perfect-core.ts) liegt im sessionStorage und überlebt Neuladen und Seitenwechsel.
   const pKey = (v: Variation) => `${v.opening}/${v.id}`;
-  const pSel = $derived(selectionKey(perfect ?? []));
-  const perfectTitle = (v: Variation) => ((perfect?.length ?? 0) > 1 ? `${pNames[v.opening] ?? v.opening}: ${v.title}` : v.title);
+  const pSel = $derived(selectionKey(pIds));
+  const perfectTitle = (v: Variation) => (pIds.length > 1 ? `${pNames[v.opening] ?? v.opening}: ${v.title}` : v.title);
   const pDots = $derived(pSession ? dotStates(pSession, (k) => !!progress.variations[k]?.perfect) : []);
   const pAll = $derived(!!pSession && isComplete(pSession));
   const pPick = $derived.by(() => {
-    const names = (perfect ?? []).map((id) => pNames[id] ?? id);
+    const names = pIds.map((id) => pNames[id] ?? id);
     return names.length <= 2 ? names.join(', ') : `${names.slice(0, 2).join(', ')} und ${names.length - 2} weitere`;
   });
 
@@ -481,8 +482,10 @@
     }
   }
 
-  async function startPerfectSession(ids: string[]) {
-    if (!ids.length) throw new Error('Keine Openings ausgewählt.');
+  async function startPerfectSession(given: string[]) {
+    const ids = given.length ? given : (await api.openings()).openings.map((o) => o.id); // ohne IDs: alle Openings
+    if (!ids.length) throw new Error('Keine Openings vorhanden.');
+    pIds = ids;
     const os = await Promise.all(ids.map((id) => api.opening(id)));
     opening = os.length === 1 ? os[0] : null;
     pNames = Object.fromEntries(os.map((o) => [o.id, o.name]));
@@ -596,10 +599,10 @@
             <a href="#/mixed/s/{openingIds.map(encodeURIComponent).join(',')}">Auswahl ändern</a>
           </p>
         {/if}
-        {#if perfect && perfect.length > 1}
+        {#if perfect && pIds.length > 1}
           <p class="pick">
             Perfektionieren: {pPick}
-            <a href="#/mixed/s/{perfect.map(encodeURIComponent).join(',')}">Auswahl ändern</a>
+            <a href="#/mixed/s/{pIds.map(encodeURIComponent).join(',')}">Auswahl ändern</a>
           </p>
         {/if}
       {/snippet}

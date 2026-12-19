@@ -29,7 +29,7 @@
   {:else if r.page === 'review'}
     <TrainPage review />
   {:else if r.page === 'perfect'}
-    {#key r.openings.join(',')}<TrainPage perfect={r.openings} />{/key}
+    {#key `p:${r.openings.join(',')}`}<TrainPage perfect={r.openings} />{/key}
   {:else if r.page === 'pick'}
     <MixedPick initial={r.ids} />
   {/if}
