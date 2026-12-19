@@ -1,6 +1,7 @@
 <script lang="ts">
   import { api, type OpeningOverview } from '../lib/api';
   import { lastSeen, progress } from '../lib/progress.svelte';
+  import { dueVariations } from '../lib/progress-core';
   import { matches } from '../lib/motion';
   import SearchBar from '../components/SearchBar.svelte';
   import PillTabs from '../components/PillTabs.svelte';
@@ -22,6 +23,7 @@
     .finally(() => (loading = false));
 
   const solved = (o: OpeningOverview) => Object.entries(progress.variations).filter(([k, r]) => r.stars > 0 && k.startsWith(o.id + '/')).length;
+  const due = $derived(dueVariations(progress).length);
   const sideName = (s: string) => (s === 'w' ? 'Weiß' : 'Schwarz');
 
   // Suche über Name, Beschreibung, Seite und Gruppen; der Filter schränkt auf eine Seite ein
@@ -47,6 +49,13 @@
 {/if}
 {#if errors.length}
   <details class="fb bad"><summary>{errors.length} Fehler in den Inhalten</summary><ul>{#each errors as e}<li>{e}</li>{/each}</ul></details>
+{/if}
+
+{#if due}
+  <p class="due">
+    <span>{due} {due === 1 ? 'Linie' : 'Linien'} fällig</span>
+    <a class="btn pri" href="#/review">Wiederholen <span class="arrow" aria-hidden="true">→</span></a>
+  </p>
 {/if}
 
 <div class="tools">
@@ -95,6 +104,13 @@
 {/if}
 
 <style>
+  .due {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 0 1.25rem;
+    font-weight: 600;
+  }
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr));

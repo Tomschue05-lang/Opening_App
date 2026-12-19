@@ -15,12 +15,20 @@
   import { AnalysisBoard } from '../lib/analysis.svelte';
   import { lastSeen, progress, record, save } from '../lib/progress.svelte';
   import { navigate } from '../lib/router.svelte';
-  import { plyLabel, weakPlies, weakStart } from '../lib/progress-core';
+  import { dueVariations, plyLabel, weakPlies, weakStart } from '../lib/progress-core';
+  import { advance, buildQueue, current, type ReviewItem, type ReviewQueue } from '../lib/review-core';
   import { endSession, inSession, nextInSession, sessionInfo } from '../lib/weak-session';
   import { concise, KIND_COLOR, type Shape } from '../lib/shapes';
   import { play, preload, soundFor } from '../lib/sound';
 
-  let { openingId, openingIds, variationId, mixed = false, watch = false, ab }: { openingId?: string; openingIds?: string[]; variationId?: string; mixed?: boolean; watch?: boolean; ab?: number } = $props();
+  let { openingId: openingIdProp, openingIds, variationId: variationIdProp, mixed = false, watch = false, ab, review = false }: { openingId?: string; openingIds?: string[]; variationId?: string; mixed?: boolean; watch?: boolean; ab?: number; review?: boolean } = $props();
+
+  // Wiederholen (#/review): fällige Linien einzeln nacheinander; die aktuelle Linie ersetzt die Route-Parameter
+  let rq = $state<ReviewQueue | null>(untrack(() => (review ? buildQueue(dueVariations(progress)) : null)));
+  let revItem = $state<ReviewItem | null>(rq ? current(rq) : null);
+  const openingId = $derived(review ? revItem?.opening : openingIdProp);
+  const variationId = $derived(review ? revItem?.variation : variationIdProp);
+  const reviewEnd = $derived(review && !revItem);
 
   let error = $state('');
   let opening = $state<Opening | null>(null);
@@ -29,6 +37,7 @@
   let variation = $state<Variation | null>(null);
   let trainer = $state<Trainer | null>(null);
   let ana = $state<AnalysisBoard | null>(null);
+  const reviewHidden = $derived(review && trainer?.phase !== 'done'); // Titel und Opening bleiben bis zum Ende verborgen
   let mode = $state<'train' | 'analysis'>('train');
   let flipped = $state(false);
   let score = $state<Score | undefined>();
@@ -64,6 +73,10 @@
           startVariation(v);
         }
       } catch (e) {
+        if (review && rq) {
+          revItem = advance(rq); // Linie gibt es nicht mehr: überspringen
+          return;
+        }
         error = String(e);
       }
     })();
@@ -123,7 +136,7 @@
   $effect(() => {
     if (trainer?.phase !== 'done' || watch) return;
     const t = trainer;
-    untrack(() => t.ends.forEach((e) => record(e.opening, e.variation, { stars: t.stars, errors: t.errors, hints: t.hints, mode: mixed ? 'mixed' : ab !== undefined ? 'weak' : 'train', wrongPlies: [...t.wrongPlies], rightPlies: [...t.rightPlies] })));
+    untrack(() => t.ends.forEach((e) => record(e.opening, e.variation, { stars: t.stars, errors: t.errors, hints: t.hints, mode: review ? 'review' : mixed ? 'mixed' : ab !== undefined ? 'weak' : 'train', wrongPlies: [...t.wrongPlies], rightPlies: [...t.rightPlies] })));
   });
 
   // Was am Ende gezeigt wird
@@ -154,6 +167,10 @@
   });
 
   function next() {
+    if (review && rq) {
+      revItem = advance(rq);
+      return;
+    }
     if (inWeakSession && openingId) {
       const it = nextInSession();
       return navigate(it ? `/o/${openingId}/v/${it.variation}/ab/${it.ply}` : `/o/${openingId}`);
@@ -339,7 +356,7 @@
       return { kind: 'done' as const, title: 'Zugfolge geschafft!', ...concise(f?.kind === 'good' ? f.text : '') };
     }
     // Zum Start: die Aufgabe in einem Satz
-    if (!f && variation && trainer.myMovesDone === 0 && !trainer.opponentThinking) {
+    if (!f && variation && !review && trainer.myMovesDone === 0 && !trainer.opponentThinking) {
       return { kind: 'info' as const, title: 'Deine Aufgabe', ...concise(variation.intro) };
     }
     if (!f) {
@@ -384,7 +401,8 @@
           ? finished.title
           : 'Welche Linie ist es?',
   );
-  const canExplain = $derived(!!variation || !!finished);
+  const heading2 = $derived(reviewHidden ? 'Welche Linie ist es?' : heading);
+  const canExplain = $derived((!!variation || !!finished) && !reviewHidden);
 
   // Rechte Spalte: Züge als Tabelle (Nummer, Weiß, Schwarz)
   const rows = $derived.by(() => {
@@ -412,13 +430,20 @@
 
 <nav class="crumbs">
   <a href="#/">Openings</a>
-  {#if opening?.parent}› <a href="#/o/{opening.parent}">{opening.parent_name}</a>{/if}
-  {#if opening}› <a href="#/o/{opening.id}">{opening.name}</a>{/if}
+  {#if review}› <span>Wiederholen</span>{/if}
+  {#if !reviewHidden && opening?.parent}› <a href="#/o/{opening.parent}">{opening.parent_name}</a>{/if}
+  {#if !reviewHidden && opening}› <a href="#/o/{opening.id}">{opening.name}</a>{/if}
   {#if mixed}› <span>Gemischt</span>{/if}
 </nav>
 
 {#if error}
   <p class="fb bad">{error}</p>
+{:else if reviewEnd}
+  <section class="revend">
+    <h2>{rq?.items.length ? 'Alles wiederholt' : 'Nichts fällig'}</h2>
+    <p>{rq?.items.length ? `${rq.items.length} ${rq.items.length === 1 ? 'Linie' : 'Linien'} geschafft. Die nächste Wiederholung kommt von selbst.` : 'Heute ist keine Linie zur Wiederholung dran.'}</p>
+    <a class="btn pri" href="#/">Zur Startseite</a>
+  </section>
 {:else if trainer && board}
   <div class="wrap">
     <!-- links: worum es geht -->
@@ -426,7 +451,7 @@
       <p class="who">
         <span class="piece" aria-hidden="true">{trainer.side === 'w' ? '♔' : '♚'}</span>
         <span>
-          {crumb}, du spielst {trainer.side === 'w' ? 'Weiß' : 'Schwarz'}
+          {reviewHidden ? 'Wiederholen' : crumb}, du spielst {trainer.side === 'w' ? 'Weiß' : 'Schwarz'}
           <span class="seen" class:stale={seen.stale}>{seen.never ? `· ${seen.text}` : `· zuletzt ${seen.text}`}{seen.stale ? ' · auffrischen' : ''}</span>
         </span>
       </p>
@@ -439,7 +464,7 @@
       {/if}
       {#if canExplain}
         <ConceptPanel
-          title={heading}
+          title={heading2}
           intro={variation?.intro}
           summary={conceptSummary}
           side={trainer.side}
@@ -448,8 +473,8 @@
           onshow={(sh) => (ideaShapes = sh)}
         />
       {:else}
-        <h2 class="title">{heading}</h2>
-        <p class="intro">Du weißt nicht, welche Variation kommt. Reagiere einfach auf den Gegner.</p>
+        <h2 class="title">{heading2}</h2>
+        <p class="intro">{review ? 'Spiel die Linie aus dem Gedächtnis.' : 'Du weißt nicht, welche Variation kommt. Reagiere einfach auf den Gegner.'}</p>
       {/if}
     </aside>
 
@@ -503,7 +528,7 @@
         <div class="ctrl under">
           <button onclick={() => trainer!.hint()} disabled={!trainer.userTurn || view !== null}>Tipp</button>
           <button onclick={() => trainer!.showMove()} disabled={!trainer.userTurn || view !== null}>Zug zeigen</button>
-          {#if variation && trainer.myMovesDone === 0 && view === null}
+          {#if variation && !review && trainer.myMovesDone === 0 && view === null}
             <a class="look" href="#/o/{openingId}/v/{variationId}/ansehen">Erst ansehen</a>
           {/if}
         </div>
@@ -521,7 +546,7 @@
                 <span class="plabel">Ansehen</span>
                 <span class="pcount">{navCur} / {plies}</span>
               {:else}
-                <span class="plabel">{trainer.phase === 'done' ? 'Geschafft' : progress.settings.bothSides ? 'Du ziehst beide Seiten' : 'Fortschritt'}</span>
+                <span class="plabel">{review && rq ? `Wiederholung ${rq.idx + 1} / ${rq.items.length}` : trainer.phase === 'done' ? 'Geschafft' : progress.settings.bothSides ? 'Du ziehst beide Seiten' : 'Fortschritt'}</span>
                 <span class="pcount">{trainer.myMovesDone} / {total}</span>
               {/if}
             </div>
@@ -595,6 +620,19 @@
 {/if}
 
 <style>
+  .revend {
+    max-width: 30rem;
+    margin: 4rem auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .revend p {
+    color: var(--mute);
+    margin: 0 0 0.75rem;
+  }
   .crumbs {
     color: var(--mute);
     margin-bottom: 0.75rem;

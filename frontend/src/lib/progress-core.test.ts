@@ -1,5 +1,6 @@
+import type { Run } from './progress-core';
 import { describe, expect, it } from 'vitest';
-import { KEY_V1, KEY_V2, daysBetween, defaultStore, loadStore, migrate, plyLabel, recordRun, today, weakPlies, weakQueue, weakStart, relDay, latestPlayed, isStale, newRecord } from './progress-core';
+import { KEY_V1, KEY_V2, daysBetween, defaultStore, loadStore, migrate, plyLabel, recordRun, today, weakPlies, weakQueue, weakStart, relDay, latestPlayed, isStale, newRecord, STEPS, dayPlus, nextStep, dueVariations, isDue } from './progress-core';
 
 describe('migrate', () => {
   it('übernimmt Sterne und Einstellungen', () => {
@@ -59,7 +60,7 @@ describe('recordRun', () => {
   it('legt Datensatz an und zählt', () => {
     const s = defaultStore();
     const r = recordRun(s, 'pirc/g1', run, now);
-    expect(r).toMatchObject({ stars: 2, plays: 1, step: 0, lastPlayed: now.toISOString() });
+    expect(r).toMatchObject({ stars: 2, plays: 1, step: 1, lastPlayed: now.toISOString() });
     expect(r.weak[3]).toEqual({ n: 1, last: '2026-12-19' });
   });
   it('behält beste Sterne und summiert Schwachstellen', () => {
@@ -164,5 +165,54 @@ describe('Schwachstellen (C4)', () => {
     expect(weakStart(10)).toBe(9);
     expect(plyLabel(10, 'Lc4')).toBe('6.Lc4');
     expect(plyLabel(17, 'Dd5')).toBe('9...Dd5');
+  });
+});
+
+describe('verteilte Wiederholung', () => {
+  const run = (o: Partial<Run> = {}): Run => ({ stars: 3, errors: 0, hints: 0, mode: 'train', wrongPlies: [], ...o });
+  const day = new Date(2026, 0, 10, 12);
+  it('Stufen: neu -> 1, fehlerfrei hoch, 1–2 gleich, mehr oder gescheitert zurück', () => {
+    expect(nextStep(0, run())).toBe(1);
+    expect(nextStep(1, run())).toBe(2);
+    expect(nextStep(7, run())).toBe(7);
+    expect(nextStep(3, run({ errors: 1, hints: 1 }))).toBe(3);
+    expect(nextStep(3, run({ errors: 3 }))).toBe(1);
+    expect(nextStep(4, run({ failed: true }))).toBe(1);
+  });
+  it('recordRun setzt step und due; erst nach 3 Tagen wieder fällig', () => {
+    const s = defaultStore();
+    recordRun(s, 'a/x', run(), day);
+    expect(s.variations['a/x']).toMatchObject({ step: 1, due: '2026-01-11' });
+    const d2 = new Date(2026, 0, 11, 9);
+    expect(dueVariations(s, d2)).toEqual(['a/x']);
+    recordRun(s, 'a/x', run({ mode: 'review' }), d2);
+    expect(s.variations['a/x']).toMatchObject({ step: 2, due: '2026-01-14' });
+    expect(dueVariations(s, new Date(2026, 0, 13, 23))).toEqual([]);
+    expect(dueVariations(s, new Date(2026, 0, 14, 0, 5))).toEqual(['a/x']);
+    expect(isDue(undefined)).toBe(false);
+  });
+  it('Fehler und Scheitern', () => {
+    const s = defaultStore();
+    recordRun(s, 'a/x', run(), day);
+    recordRun(s, 'a/x', run({ errors: 2 }), day);
+    expect(s.variations['a/x'].step).toBe(1);
+    recordRun(s, 'a/x', run(), day);
+    recordRun(s, 'a/x', run(), day);
+    expect(s.variations['a/x'].step).toBe(3);
+    recordRun(s, 'a/x', run({ mode: 'perfect', failed: true, errors: 1 }), day);
+    expect(s.variations['a/x']).toMatchObject({ step: 1, due: '2026-01-11' });
+  });
+  it('Schwachstellen-Durchgang ändert den Plan nicht', () => {
+    const s = defaultStore();
+    recordRun(s, 'a/x', run(), day);
+    recordRun(s, 'a/x', run({ mode: 'weak' }), day);
+    expect(s.variations['a/x'].step).toBe(1);
+  });
+  it('Monatsgrenze und Sommerzeit', () => {
+    expect(dayPlus(3, new Date(2026, 0, 30, 20))).toBe('2026-02-02');
+    expect(dayPlus(120, new Date(2026, 11, 19))).toBe('2027-04-18');
+    expect(dayPlus(1, new Date(2026, 2, 28, 23, 30))).toBe('2026-03-29'); // Umstellung in Europa
+    expect(dayPlus(1, new Date(2026, 2, 29, 23, 30))).toBe('2026-03-30');
+    expect(dayPlus(7, new Date(2026, 9, 24, 12))).toBe('2026-10-31');
   });
 });
