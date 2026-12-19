@@ -27,9 +27,11 @@
     version?: number;
     premove?: boolean;
     onmove: (from: Key, to: Key) => void;
+    /** Selbst gezeichnete Pfeile (Rechtsklick). Bindbar, damit die Seite sie lesen und umfärben kann (Plan-Quiz). */
+    drawn?: Shape[];
   }
 
-  let { fen, orientation, turnColor, movable, dests, lastMove, check = false, shapes = [], badge, version = 0, premove = false, onmove }: Props = $props();
+  let { fen, orientation, turnColor, movable, dests, lastMove, check = false, shapes = [], badge, version = 0, premove = false, onmove, drawn = $bindable([]) }: Props = $props();
 
   let wrap: HTMLDivElement;
   let el: HTMLDivElement;
@@ -82,7 +84,6 @@
   });
 
   // ---------- selbst gezeichnete Pfeile ----------
-  let drawn = $state<Shape[]>([]);
   let drawing = $state<{ orig: string; dest: string; color: ShapeColor } | null>(null);
 
   // Neue Stellung: Selbstgezeichnetes verschwindet

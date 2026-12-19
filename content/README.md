@@ -52,6 +52,7 @@ file = "schlechter.pgn"
 group = "angenommen"
 title = "Schlechter-Verteidigung 5...d5"
 intro = "Wird vor dem Start angezeigt."
+# quiz = "Wohin springt dein Sg3? [%cal Gg3f5]"   # optional: Plan-Quiz am Ende der Linie (siehe unten)
 start = 0                      # so viele Halbzüge werden vorgespielt
 # side = "black"               # nur wenn abweichend vom Opening
 
@@ -75,6 +76,12 @@ Sizilianisch lernt man mit Schwarz, die Alapin mit Weiß. Nur eine Ebene ist erl
 richtigen Seite beginnen (`my_ideas` = deine Figuren, `opponent_ideas` = die des Gegners), und die Figur muss in diese
 Richtung ziehen können (Figuren dazwischen sind erlaubt). Farben: `G` grün = dein Plan, `R` rot = Gegner,
 `Y` orange = wichtig, `B` blau.
+
+**Plan-Quiz (`quiz`, optional):** Am Ende der Linie zeichnet man zuerst selbst einen Pfeil (Rechtsklick), dann zeigt die App den Plan.
+Das Feld ist ein kurzer Fragesatz (höchstens ca. 14 Wörter, die Lösung nicht verraten) mit der Lösung als `[%cal …]`, genau wie bei den Plänen
+(Pfeile zur **Endstellung**, von einer Figur deiner Seite). Richtig ist ein gezeichneter Pfeil mit gleichem Start- und Zielfeld wie ein
+Lösungspfeil; mehrere Lösungspfeile (`[%cal Gb7b5,Ge7e6]`) sind alle richtig. Nur eindeutige, typische Pläne wählen (Läufer auf die Diagonale,
+Bauernhebel, Springer auf ein Vorpostenfeld). `validate` prüft Frage, Pfeil und Endstellung; das Quiz erscheint nur im normalen Training einer Linie.
 
 ## overview.md: die Übersichtsseite
 

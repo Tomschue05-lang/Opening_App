@@ -18,6 +18,7 @@ file = "schlechter.pgn"
 group = "angenommen"
 title = "Schlechter-Verteidigung 5...d5"
 intro = "Schwarz nimmt beide Bauern und gibt mit 5...d5 einen zurück."
+quiz = "Worauf zielt dein Läufer b2? [%cal Gb2f6]"
 [variations.summary]
 why = "Bauern zurückholen, Damen tauschen: Schwarz verliert die Rochade."
 my_ideas = ["König nach e2, Türme auf c und d [%cal Ge1e2]", "Lb2 drückt auf f6 und g7 [%cal Gb2f6]", "Springer nach f3 und c4 [%cal Gg1f3,Gd2c4]"]
@@ -42,6 +43,7 @@ file = "d-nf6.pgn"
 group = "angenommen"
 title = "5...Sf6: Db3 und Dxc3"
 intro = "Schwarz entwickelt nach dem Bauernraub. Deine Dame zielt auf f7 und g7."
+quiz = "Wie gewinnst du Tempo gegen den Sf6? [%cal Ge4e5]"
 [variations.summary]
 why = "Zwei Läufer und die Dame zielen auf den König: Kompensation für zwei Bauern."
 my_ideas = ["e5 vertreibt den Sf6 [%cal Ge4e5]", "f4-f5 und Sg3 [%cal Gf2f4,Ge2g3]"]

@@ -29,6 +29,7 @@ LEFTOVER_CMD_RE = re.compile(r"\[%[a-z]+[^\]]*\]")
 # Pfeile und Felder in Plänen der Zusammenfassung: "Lb2 drückt auf f6 [%cal Gb2f6] [%csl Ge5]"
 PLAN_CMD_RE = re.compile(r"\[%(cal|csl)\s+([^\]]*)\]")
 PLAN_MAX_WORDS = 10  # Leitlinie: Pläne als kurze Stichpunkte (ca. 8 Wörter)
+QUIZ_MAX_WORDS = 14  # Plan-Quiz: die Frage ist ein kurzer Satz
 PLAN_MAX_ITEMS = 3
 PIECE_DE = {
     chess.PAWN: "Bauer",
@@ -82,6 +83,8 @@ class Variation:
     moves: list[Move]
     summary: Summary
     draft: bool = False
+    # Plan-Quiz am Ende der Linie: Frage mit der Lösung als [%cal …] (Endstellung), z. B. "Wohin springt der Sg3? [%cal Gg3f5]"
+    quiz: str = ""
 
 
 @dataclass
@@ -281,6 +284,7 @@ def load_opening(folder: Path, issues: list[Issue] | None = None) -> Opening:
                     continuation=s.get("continuation", ""),
                 ),
                 draft=bool(v.get("draft", meta.get("draft", False))),
+                quiz=str(v.get("quiz", "")),
             )
         )
 
@@ -569,6 +573,19 @@ def validate(content_dir: Path) -> list[Issue]:
                         issues.append(Issue("warning", where, f"{label} zu lang ({len(plain.split())} Wörter): {plain}"))
                     for msg in check_plan_shapes(final, owner, idea):
                         issues.append(Issue("error", where, f"{label} „{plain}“: {msg}"))
+            if v.quiz:
+                plain = " ".join(PLAN_CMD_RE.sub("", v.quiz).split())
+                if not plain:
+                    issues.append(Issue("error", where, "Quiz ohne Frage"))
+                elif len(plain.split()) > QUIZ_MAX_WORDS:
+                    issues.append(Issue("warning", where, f"Quiz-Frage zu lang ({len(plain.split())} Wörter): {plain}"))
+                arrows = [i for k, items in PLAN_CMD_RE.findall(v.quiz) if k == "cal" for i in items.split(",") if i.strip()]
+                if not arrows:
+                    issues.append(Issue("error", where, "Quiz ohne Lösung: ein Pfeil [%cal …] fehlt"))
+                if any(k == "csl" for k, _ in PLAN_CMD_RE.findall(v.quiz)):
+                    issues.append(Issue("warning", where, "Quiz: markierte Felder [%csl …] zählen nicht als Lösung"))
+                for msg in check_plan_shapes(final, v.side, v.quiz):
+                    issues.append(Issue("error", where, f"Quiz „{plain}“: {msg}"))
             # Pfeile in Zugkommentaren müssen von einer Figur ausgehen (vor oder nach dem Zug)
             for m in v.moves:
                 before = chess.Board(m.fen_before)

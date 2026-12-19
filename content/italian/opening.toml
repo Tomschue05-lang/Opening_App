@@ -28,6 +28,7 @@ file = "giuoco.pgn"
 group = "giuoco"
 title = "Pianissimo: Sbd2-f1-g3"
 intro = "Der ruhige Aufbau: d3, Te1, a4 und h3, dann wandert der Springer nach g3."
+quiz = "Wohin springt dein Sg3 am Königsflügel? [%cal Gg3f5]"
 [variations.summary]
 why = "Langsam aufbauen, dann Sf5 oder d4: Die Spannung bleibt bei dir."
 my_ideas = ["Sf5 gegen g7 und h6 [%cal Gg3f5]", "d4 öffnet das Zentrum [%cal Gd3d4]", "Le3 tauscht den La7 [%cal Gc1e3]"]
@@ -52,6 +53,7 @@ file = "evans.pgn"
 group = "evans"
 title = "Evans-Gambit 6...exd4"
 intro = "Du opferst den b-Bauern. Schwarz nimmt im Zentrum, du hältst den König fest."
+quiz = "Wohin gehört deine Dame für Druck auf f7 und d5? [%cal Gd1b3]"
 [variations.summary]
 why = "La3 verhindert die Rochade: Der König bleibt in der Mitte."
 my_ideas = ["Db3 gegen f7 und d5 [%cal Gd1b3]", "Te1+ auf der offenen Linie [%cal Gf1e1]"]

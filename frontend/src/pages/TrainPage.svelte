@@ -24,6 +24,7 @@
   import { advance, buildQueue, current, type ReviewItem, type ReviewQueue } from '../lib/review-core';
   import { endSession, inSession, nextInSession, sessionInfo } from '../lib/weak-session';
   import { concise, KIND_COLOR, type Shape } from '../lib/shapes';
+  import { checkGuess, parseQuiz } from '../lib/quiz-core';
   import { play, preload, soundFor } from '../lib/sound';
   import { dotStates, finishAttempt, isComplete, loadSession, openSession, pause, pickNext, position, restartSession, saveSession, selectionKey, summaryText, type PerfectSession } from '../lib/perfect-core';
   import { streakLine, streakWrong } from '../lib/streak.svelte';
@@ -46,6 +47,13 @@
   let ana = $state<AnalysisBoard | null>(null);
   const reviewHidden = $derived(review && trainer?.phase !== 'done'); // Titel und Opening bleiben bis zum Ende verborgen
   let mode = $state<'train' | 'analysis'>('train');
+  // Plan-Quiz (C6): am Ende einer Linie zuerst den Plan als Pfeil zeichnen, dann zeigt die App ihn
+  let quizState = $state<'ask' | 'right' | 'shown'>('ask');
+  let quizWrong = $state(false);
+  let quizGuess = $state<Shape[]>([]); // selbst gezeichnete Pfeile (an das Brett gebunden)
+  const quiz = $derived(parseQuiz(variation?.quiz));
+  const quizActive = $derived(!!quiz && quizState === 'ask' && trainer?.phase === 'done' && mode === 'train' && !watch && !perfect && !review && !mixed);
+  const quizShapes = $derived(quiz && quizState !== 'ask' ? quiz.solution : null);
   let flipped = $state(false);
   let score = $state<Score | undefined>();
   let engineReady = $state(engine.isReady);
@@ -112,6 +120,9 @@
 
   function startVariation(v: Variation) {
     variation = v;
+    quizState = 'ask';
+    quizWrong = false;
+    quizGuess = [];
     startTrainer(new Trainer(variationTree(v), { side: v.side, mixed: false, start: ab !== undefined ? Math.min(weakStart(ab), v.moves.length - 1) : v.start, bothSides: () => progress.settings.bothSides }));
     if (watch) trainer?.destroy(); // Ansehen: der Trainer liefert nur Seite und Brett, er spielt nicht mit
   }
@@ -143,6 +154,25 @@
   // Bewertungsleiste in der Analyse
   $effect(() => {
     if (mode === 'analysis' && ana?.result?.lines[0]) score = ana.result.lines[0].score;
+  });
+
+  // Quiz bewerten: der zuletzt gezeichnete Pfeil wird grün (richtig) oder rot (falsch)
+  $effect(() => {
+    if (!quizActive || !quiz) return;
+    const res = checkGuess(quizGuess, quiz.solution);
+    if (res === 'none') return;
+    untrack(() => {
+      if (res === 'right') {
+        quizState = 'right';
+        quizWrong = false;
+        quizGuess = [];
+      } else {
+        const last = [...quizGuess].reverse().find((g) => g.dest)!;
+        if (!quizWrong) play('wrong');
+        quizWrong = true;
+        if (quizGuess.length !== 1 || quizGuess[0].color !== 'red') quizGuess = [{ ...last, color: 'red' }];
+      }
+    });
   });
 
   // Am Ende klappt die Übersicht links auf
@@ -251,7 +281,7 @@
       dests: dests(g),
       lastMove: trainer.lastMove,
       check: g.isCheck(),
-      shapes: ideaShapes ?? trainer.shapes,
+      shapes: ideaShapes ?? quizShapes ?? trainer.shapes,
       badge: trainer.badge,
       version: trainer.version,
       premove: !progress.settings.bothSides || !!perfect,
@@ -386,7 +416,13 @@
       if (trainer.feedback?.kind !== 'good') return { kind: 'info' as const, title: 'Ohne Hilfen', lead: 'Der erste Fehler beendet den Versuch.', rest: '' };
     }
     const f = trainer.feedback;
+    if (quizActive && quiz) {
+      return quizWrong
+        ? { kind: 'bad' as const, title: 'Nicht ganz', lead: 'Zeichne einen anderen Pfeil oder lass dir den Plan zeigen.', rest: '' }
+        : { kind: 'info' as const, title: 'Plan-Quiz', lead: `${quiz.question} Zeichne den Pfeil mit der rechten Maustaste.`, rest: '' };
+    }
     if (trainer.phase === 'done') {
+      if (quizState === 'right') return { kind: 'done' as const, title: 'Plan getroffen!', lead: 'So geht die Linie weiter.', rest: '' };
       return { kind: 'done' as const, title: 'Zugfolge geschafft!', ...concise(f?.kind === 'good' ? f.text : '') };
     }
     // Zum Start: die Aufgabe in einem Satz
@@ -425,7 +461,7 @@
   // Linke Spalte: Titel als Aufklapp-Menü mit Kernidee, Plänen und Fortsetzung
   let conceptOpen = $state(untrack(() => !perfect && !review)); // wie Entwurf C: Kernidee und Pläne sichtbar, außer wenn die Linie geheim ist
   let ideaShapes = $state<Shape[] | null>(null);
-  const conceptSummary = $derived(variation?.summary ?? finished?.summary);
+  const conceptSummary = $derived(quizActive ? undefined : (variation?.summary ?? finished?.summary)); // das Quiz verrät den Plan nicht vorab
   const heading = $derived(
     mode === 'analysis'
       ? `Analyse${variation ? `: ${variation.title}` : finished ? `: ${finished.title}` : ''}`
@@ -614,7 +650,7 @@
           summary={conceptSummary}
           side={trainer.side}
           bind:open={conceptOpen}
-          arrows={mode === 'analysis' || trainer.phase === 'done' || (watch && view === plies)}
+          arrows={mode === 'analysis' || (trainer.phase === 'done' && !quizActive) || (watch && view === plies)}
           onshow={(sh) => (ideaShapes = sh)}
           {sub}
         />
@@ -663,7 +699,7 @@
       {/if}
 
       <div class="bwrap">
-        <Board {...board} orientation={flipped ? 'black' : 'white'} {onmove} />
+        <Board {...board} orientation={flipped ? 'black' : 'white'} {onmove} bind:drawn={quizGuess} />
       </div>
       {#if !noAssist}<div class="evh"><EvalBar horizontal {score} turn={board.turnColor === 'white' ? 'w' : 'b'} /></div>{/if}
 
@@ -674,6 +710,10 @@
           {:else}
             <a class="btn" href="#/o/{openingId}/v/{variationId}">Direkt üben</a>
           {/if}
+        </div>
+      {:else if quizActive}
+        <div class="ctrl under">
+          <button onclick={() => (quizState = 'shown')}>Zeig mir den Plan</button>
         </div>
       {:else if mode === 'train' && trainer.phase === 'play' && !noAssist}
         <div class="ctrl under">

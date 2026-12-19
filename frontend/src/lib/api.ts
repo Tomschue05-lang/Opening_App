@@ -41,6 +41,8 @@ export interface Variation {
   moves: Move[];
   summary: Summary;
   draft: boolean;
+  /** Plan-Quiz am Ende der Linie: Frage mit der Lösung als [%cal …] */
+  quiz?: string;
 }
 
 export interface Group {
