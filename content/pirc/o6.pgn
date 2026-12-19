@@ -6,14 +6,21 @@
 [Black "?"]
 [Result "*"]
 
-1. e4 d6 ( 1... e5 ) ( 1... c6 ) ( 1... c5 ) ( 1... e6 ) 2. d4 Nf6 ( 2... e5 ) ( 2... Nd7 ) ( 2...
-g6 ) 3. Nc3 g6 ( 3... e5 ) ( 3... e6 ) ( 3... c6 ) 4. f4 Bg7 ( 4... a6 ) 5. Nf3 O-O ( 5... c5 ) 6.
-e5 Nfd7 { 6...Sfd7: Der Springer weicht aus. Jetzt muss sofort Druck auf d4 kommen. } ( 6... dxe5 )
-7. h4 { 7.h4: Weiß will h5 und hxg6 mit Angriff auf der h-Linie. } 7... c5
-{ 7...c5! Gegenschlag statt Verteidigung. d4 fällt. [%hint Welcher Bauer greift d4 an?] } ( 7...
-dxe5 { Spielbar, aber passiver. } ) ( 7... h5 $6 { Hält den Angriff auf, aber ...c5 ist stärker. }
-) 8. h5 cxd4 { 8...cxd4: Der Springer c3 hängt jetzt. [%hint Schlag auf d4.] } 9. hxg6 dxc3
-{ 9...dxc3: Schwarz nimmt die Figur, statt zurückzuschlagen. [%hint Nimm die Figur auf c3.] } 10.
-gxh7+ Kh8
-{ 10...Kh8: Schwarz steht klar besser, etwa −3,4: Figur für einen Bauern, und der weiße Bauer h7 deckt deinen König sogar. [%hint Der König geht in die Ecke, wo der weiße Bauer ihn schützt.] }
+1. e4 d6
+{ Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+( 1... e5 ) ( 1... c6 ) ( 1... c5 ) ( 1... e6 ) 2. d4 Nf6
+{ Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] } ( 2... e5 ) (
+2... Nd7 ) ( 2... g6 ) 3. Nc3 g6
+{ Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] } ( 3... e5 )
+( 3... e6 ) ( 3... c6 ) 4. f4 Bg7
+{ Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] }
+( 4... a6 ) 5. Nf3 O-O { König in Sicherheit. [%hint Bring den König in Sicherheit.] } ( 5... c5 )
+6. e5 Nfd7
+{ Weicht aus. Jetzt sofort Druck auf d4. [%cal Gg7d4] [%hint Der Springer wird angegriffen. Halte die Diagonale des Lg7 frei.] }
+( 6... dxe5 ) 7. h4 { Weiß will h5 und hxg6. [%cal Rh4h5] } 7... c5
+{ Gegenschlag statt Verteidigung. [%cal Gc5d4] [%hint Welcher Bauer greift d4 an?] } ( 7... dxe5
+{ Spielbar, aber passiver. } ) ( 7... h5 $6 { Bremst, aber ...c5 ist stärker. } ) 8. h5 cxd4
+{ Jetzt hängt der Sc3. [%cal Gd4c3] [%hint Schlag auf d4.] } 9. hxg6 dxc3
+{ Figur gewonnen, und ...cxb2 droht. [%cal Gc3b2] [%hint Nimm die Figur auf c3.] } 10. gxh7+ Kh8
+{ Der Bauer h7 schützt deinen König sogar. [%csl Yh7] [%hint Der König geht in die Ecke, wo der weiße Bauer ihn schützt.] }
 *

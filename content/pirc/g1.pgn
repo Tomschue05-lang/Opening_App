@@ -7,17 +7,14 @@
 [Result "*"]
 
 1. e4 d6
-{ 1...d6: Kontrolliert e5 und c5, die Felder für deine späteren Hebel, und öffnet den Lc8. [%hint Ein bescheidener Bauernzug, der e5 und c5 kontrolliert.] }
+{ Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 und c5 kontrolliert.] }
 ( 1... e5 ) ( 1... e6 ) ( 1... c5 ) ( 1... c6 ) 2. d4
-{ 2.d4: Weiß baut das Idealzentrum. Du erlaubst das bewusst: Ein großes Zentrum ist auch ein großes Ziel. }
-2... Nf6
-{ 2...Sf6: Greift e4 sofort an. Weiß muss decken, bevor er frei weiterbauen kann. [%hint Greif den Bauern e4 mit einer Figur an.] }
-( 2... e5 ) ( 2... c6 ) ( 2... g6 ) 3. Nc3
-{ 3.Sc3: Der Springer steht jetzt vor dem c-Bauern. c2-c4 ist versperrt, damit hat Weiß keine Maróczy-Klammer. }
-3... g6
-{ 3...g6: Die Pirc-Grundstellung. Das Feld g7 ist für den Läufer vorbereitet. [%hint Mach Platz für den Läufer auf g7.] }
-( 3... e5 ) ( 3... e6 ) ( 3... Nbd7 ) 4. Nf3 Bg7
-{ 4...Lg7: Der Läufer zielt über d4 bis nach b2. Erst Druck aufbauen, dann zuschlagen. [%hint Der Läufer geht auf die lange Diagonale.] }
+{ Das große Zentrum ist auch ein Ziel. [%csl Rd4,Re4] } 2... Nf6
+{ Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] } ( 2... e5 ) (
+2... c6 ) ( 2... g6 ) 3. Nc3 { Sc3 versperrt den c-Bauern: kein c4. } 3... g6
+{ Die Pirc-Grundstellung. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] } ( 3... e5 ) (
+3... e6 ) ( 3... Nbd7 ) 4. Nf3 Bg7
+{ Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] }
 ( 4... c6 ) ( 4... Nc6 ) ( 4... a6 ) 5. Be2 O-O
-{ 5...0-0: Gegen ruhige Systeme rochierst du früh. Der König ist sicher, der Turm steht auf f8 bereit. [%hint Bring den König in Sicherheit.] }
-( 5... a6 ) ( 5... c5 ) ( 5... c6 ) 6. O-O *
+{ Gegen ruhige Systeme früh rochieren. [%hint Bring den König in Sicherheit.] } ( 5... a6 ) ( 5...
+c5 ) ( 5... c6 ) 6. O-O *

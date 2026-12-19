@@ -6,9 +6,15 @@
 [Black "?"]
 [Result "*"]
 
-1. e4 d6 ( 1... c6 ) ( 1... e5 ) ( 1... e6 ) ( 1... c5 ) 2. d4 Nf6 ( 2... e5 ) ( 2... g6 ) ( 2...
-Nd7 ) 3. Nc3 g6 ( 3... e5 ) ( 3... Nbd7 ) ( 3... e6 ) 4. Bg5 Bg7 ( 4... c6 ) ( 4... Nc6 ) 5. Qd2 h6
-{ 5...h6: Die Frage an den Läufer. [%hint Stell dem Läufer die Frage.] } ( 5... Nbd7 ) ( 5... Nc6 )
-( 5... c6 ) 6. Bxf6 { 6.Lxf6: Weiß tauscht. Du bekommst das Läuferpaar. } 6... Bxf6
-{ 6...Lxf6: Mit dem Läufer zurückschlagen. Engine etwa +0,3. [%hint Schlag mit dem Läufer zurück.] }
-( 6... exf6 ) 7. f4 *
+1. e4 d6
+{ Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+( 1... c6 ) ( 1... e5 ) ( 1... e6 ) ( 1... c5 ) 2. d4 Nf6
+{ Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] } ( 2... e5 ) (
+2... g6 ) ( 2... Nd7 ) 3. Nc3 g6
+{ Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] } ( 3... e5 )
+( 3... Nbd7 ) ( 3... e6 ) 4. Bg5 Bg7
+{ Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] }
+( 4... c6 ) ( 4... Nc6 ) 5. Qd2 h6
+{ Die Frage an den Läufer. [%cal Gh6g5] [%hint Stell dem Läufer die Frage.] } ( 5... Nbd7 ) ( 5...
+Nc6 ) ( 5... c6 ) 6. Bxf6 { Weiß gibt dir das Läuferpaar. } 6... Bxf6
+{ Mit dem Läufer zurück. [%cal Gf6d4] [%hint Schlag mit dem Läufer zurück.] } ( 6... exf6 ) 7. f4 *

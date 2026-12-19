@@ -7,9 +7,7 @@
 [Result "*"]
 
 1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Nf3 Bg7 5. Be2 O-O 6. O-O Bg4 7. Be3 Nc6 8. Qd2 e5 9. d5 Ne7 10.
-Rad1 Nd7 11. a4 f5
-{ 11...f5? Schwarz greift e4 an, aber der Lg4 steht noch auf der Linie des Le2. } 12. Ng5
-{ 12.Sg5! Der Le2 greift jetzt den Lg4 an, und Se6 droht als Gabel auf Dame und Turm. [%hint Ein Springerzug, der die Linie e2-g4 öffnet.] }
-( 12. exf5 $6 { Normal, verpasst aber den Taktiktreffer. } ) 12... Bxe2 13. Qxe2
-{ 13.Dxe2: Weiß behält Se6 als Drohung. Etwa +2,6. [%hint Schlag zurück, die Drohung Se6 bleibt.] }
-13... f4 *
+Rad1 Nd7 11. a4 f5 { Der Lg4 steht noch auf der Linie des Le2. } 12. Ng5
+{ Öffnet e2-g4 und droht Se6 mit Gabel. [%cal Ge2g4,Gg5e6] [%hint Ein Springerzug, der die Linie e2-g4 öffnet.] }
+( 12. exf5 $6 { Normal, verpasst aber die Taktik. } ) 12... Bxe2 13. Qxe2
+{ Se6 droht weiter. [%cal Gg5e6] [%hint Schlag zurück, die Drohung Se6 bleibt.] } 13... f4 *

@@ -6,16 +6,23 @@
 [Black "?"]
 [Result "*"]
 
-1. e4 d6 ( 1... e6 ) ( 1... c5 ) ( 1... e5 ) ( 1... c6 ) 2. d4 Nf6 ( 2... e5 ) ( 2... Nd7 ) ( 2...
-c6 ) 3. Nc3 g6 ( 3... Nbd7 ) ( 3... e5 ) ( 3... e6 ) 4. f4 Bg7 5. Nf3 O-O ( 5... c5 ) ( 5... a6 )
-6. e5 { 6.e5: Der direkteste Versuch. Weiß will Raum. } 6... dxe5
-{ 6...dxe5: Die genaueste Antwort. Erst tauschen, dann entscheidet der Springer. [%hint Schlag zuerst im Zentrum.] }
-( 6... Nfd7 $6 { Spielbar (siehe nächste Aufgaben), aber 6...dxe5 ist genauer. } ) ( 6... Ne8 $6
-{ Zu passiv. } ) 7. fxe5 Nd5
-{ 7...Sd5: Nach fxe5 ist d5 ein Traumfeld: Kein weißer Bauer kann den Springer vertreiben. [%hint Ein Springerfeld, von dem dich kein Bauer mehr vertreiben kann.] }
+1. e4 d6
+{ Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+( 1... e6 ) ( 1... c5 ) ( 1... e5 ) ( 1... c6 ) 2. d4 Nf6
+{ Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] } ( 2... e5 ) (
+2... Nd7 ) ( 2... c6 ) 3. Nc3 g6
+{ Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] } ( 3... Nbd7
+) ( 3... e5 ) ( 3... e6 ) 4. f4 Bg7
+{ Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] }
+5. Nf3 O-O { König in Sicherheit. [%hint Bring den König in Sicherheit.] } ( 5... c5 ) ( 5... a6 )
+6. e5 { Weiß greift den Sf6 an. [%cal Re5f6] } 6... dxe5
+{ Erst tauschen: Die d-Linie öffnet sich. [%cal Gd8d4] [%hint Schlag zuerst im Zentrum.] } ( 6...
+Nfd7 $6 { Spielbar, aber 6...dxe5 ist genauer. } ) ( 6... Ne8 $6 { Zu passiv. } ) 7. fxe5 Nd5
+{ Starkes Feld: Weder d4 noch e5 vertreiben ihn. [%csl Yd5] [%hint Ein zentrales Springerfeld, das kein Zentrumsbauer angreift.] }
 8. Nxd5 Qxd5
-{ 8...Dxd5: Die Dame steht zentral und greift d4 an. [%hint Schlag zurück, mit Blick auf d4.] } 9.
-Be3 c5 { 9...c5: Der nächste Angriff auf d4. [%hint Ein Bauernzug, der d4 noch einmal angreift.] }
-10. dxc5 Qe4
-{ 10...De4: Die Dame greift den ungedeckten Le3 an und blockiert zugleich das Feld vor dem Bauern. Schwarz holt den Bauern bald zurück, Engine etwa −0,1. [%hint Finde einen Damenzug, der zwei Ziele angreift.] }
-( 10... Qe6 ) *
+{ Die Dame steht zentral und greift d4 an. [%cal Gd5d4] [%hint Schlag zurück, mit Blick auf d4.] }
+9. Be3 c5
+{ Noch ein Angriff auf d4. [%cal Gc5d4] [%hint Ein Bauernzug, der d4 noch einmal angreift.] } 10.
+dxc5 Qe4
+{ Greift den gefesselten Le3 an. [%cal Ge4e1] [%hint Finde einen Damenzug gegen den Läufer e3.] } (
+10... Qe6 ) *

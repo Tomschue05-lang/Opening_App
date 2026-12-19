@@ -6,16 +6,23 @@
 [Black "?"]
 [Result "*"]
 
-1. e4 d6 ( 1... e5 ) ( 1... c5 ) ( 1... e6 ) ( 1... c6 ) 2. d4 Nf6 ( 2... Nd7 ) ( 2... e5 ) ( 2...
-g6 ) 3. Nc3 g6 ( 3... e5 ) ( 3... Nbd7 ) ( 3... e6 ) 4. f4 Bg7 ( 4... d5 ) 5. Nf3 O-O ( 5... c5 )
-6. Be2 c5 { 6...c5: Gegen Le2 geht der Hebel ohne Vorbereitung. } 7. dxc5
-{ 7.dxc5: Weiß nimmt. Du bekommst den Bauern zurück. } 7... Qa5
-{ 7...Da5: Die Dame fesselt den Sc3 an den König. Damit ist e4 nicht mehr richtig gedeckt. [%hint Welche Fesselung macht e4 schwach?] }
-8. O-O Qxc5+ { 8...Dxc5+: Bauer zurück, mit Schach. [%hint Hol den Bauern mit Schach zurück.] } 9.
-Kh1 Nc6
-{ 9...Sc6: Entwicklung, Blick auf d4 und b4. [%hint Entwickle die letzte Leichtfigur am Damenflügel.] }
+1. e4 d6
+{ Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+( 1... e5 ) ( 1... c5 ) ( 1... e6 ) ( 1... c6 ) 2. d4 Nf6
+{ Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] } ( 2... Nd7 )
+( 2... e5 ) ( 2... g6 ) 3. Nc3 g6
+{ Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] } ( 3... e5 )
+( 3... Nbd7 ) ( 3... e6 ) 4. f4 Bg7
+{ Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] }
+( 4... d5 ) 5. Nf3 O-O { König in Sicherheit. [%hint Bring den König in Sicherheit.] } ( 5... c5 )
+6. Be2 c5 { Gegen Le2 geht der Hebel sofort. [%cal Gc5d4] [%hint Greif d4 mit einem Bauern an.] }
+7. dxc5 { Du holst den Bauern zurück. } 7... Qa5
+{ Fesselt den Sc3, e4 wird schwach. [%cal Ga5e1] [%csl Ye4] [%hint Welche Fesselung macht e4 schwach?] }
+8. O-O Qxc5+ { Bauer zurück, mit Schach. [%cal Gc5g1] [%hint Hol den Bauern mit Schach zurück.] }
+9. Kh1 Nc6
+{ Entwicklung mit Blick auf d4 und b4. [%cal Gc6d4,Gc6b4] [%hint Entwickle die letzte Leichtfigur am Damenflügel.] }
 ( 9... b6 ) ( 9... Bg4 ) ( 9... a6 ) 10. Qe1 Bg4
-{ 10...Lg4: Greift den Sf3 an, den Verteidiger von e5 und d4. [%hint Greif den Springer an, der e5 deckt.] }
+{ Greift den Sf3 an, Wächter von e5 und d4. [%cal Gg4f3] [%hint Greif den Springer an, der e5 deckt.] }
 ( 10... Re8 ) 11. Bd3 Nb4
-{ 11...Sb4: Der Springer greift den Ld3 an, den Verteidiger von e4. Nach 12.Le3 muss deine Dame ziehen, etwa nach a5 oder h5. Engine etwa +0,3. [%hint Ein Springer greift den Läufer an, der e4 schützt.] }
+{ Greift den Ld3 an, den Wächter von e4. [%cal Gb4d3] [%hint Ein Springer greift den Läufer an, der e4 schützt.] }
 ( 11... Bxf3 ) ( 11... Rac8 ) ( 11... Qa5 ) 12. Be3 *
