@@ -22,6 +22,7 @@
   import { concise, KIND_COLOR, type Shape } from '../lib/shapes';
   import { play, preload, soundFor } from '../lib/sound';
   import { dotStates, finishAttempt, isComplete, loadSession, openSession, pause, pickNext, position, restartSession, saveSession, selectionKey, summaryText, type PerfectSession } from '../lib/perfect-core';
+  import { streakLine, streakWrong } from '../lib/streak.svelte';
 
   let { openingId: openingIdProp, openingIds, variationId: variationIdProp, mixed = false, watch = false, ab, review = false, perfect }: { openingId?: string; openingIds?: string[]; variationId?: string; mixed?: boolean; watch?: boolean; ab?: number; review?: boolean; perfect?: string[] } = $props();
 
@@ -148,6 +149,7 @@
   $effect(() => {
     if (trainer?.phase !== 'done' || watch || perfect) return; // Perfektionieren speichert selbst (unten)
     const t = trainer;
+    untrack(() => streakLine(t.errors, t.hints)); // blaue Flamme: nur ohne Fehler und Tipp
     untrack(() => t.ends.forEach((e) => record(e.opening, e.variation, { stars: t.stars, errors: t.errors, hints: t.hints, mode: review ? 'review' : mixed ? 'mixed' : ab !== undefined ? 'weak' : 'train', wrongPlies: [...t.wrongPlies], rightPlies: [...t.rightPlies] })));
   });
 
@@ -336,7 +338,11 @@
   let prevErrors = 0;
   $effect(() => {
     const n = trainer?.errors ?? 0;
-    if (n > prevErrors) untrack(() => play('wrong'));
+    if (n > prevErrors)
+      untrack(() => {
+        play('wrong');
+        streakWrong(); // blaue Flamme sofort auf 0
+      });
     prevErrors = n;
   });
   $effect(() => {

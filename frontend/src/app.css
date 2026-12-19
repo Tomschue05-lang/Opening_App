@@ -13,6 +13,9 @@
   --warn: light-dark(#a86200, #f2b24c);
   --plan: light-dark(#15781b, #6cc79b);
   --threat: light-dark(#882020, #ff8a80);
+  /* Streak-Flammen: rot = Tage in Folge, blau = Linien in Folge fehlerfrei */
+  --flame: light-dark(#e2471b, #ff7a45);
+  --flame-blue: light-dark(#1f83d4, #5cb8ff);
   /* Schriften: Inter für Text, Bricolage Grotesque für Überschriften */
   --font: 'Inter Variable', Inter, system-ui, -apple-system, sans-serif;
   --font-head: 'Bricolage Grotesque Variable', 'Inter Variable', system-ui, sans-serif;

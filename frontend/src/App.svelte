@@ -6,12 +6,16 @@
   import OverviewPage from './pages/OverviewPage.svelte';
   import MixedPick from './pages/MixedPick.svelte';
   import ThemeToggle from './components/ThemeToggle.svelte';
+  import StreakFlames from './components/StreakFlames.svelte';
+  import { startStreak } from './lib/streak.svelte';
+
+  startStreak();
 
   const r = $derived(router.route);
 </script>
 
 <main class="band" class:wide={r.page === 'train' || r.page === 'mixed' || r.page === 'review' || r.page === 'perfect'}>
-  <div class="topbar"><ThemeToggle /></div>
+  <div class="topbar"><StreakFlames /><ThemeToggle /></div>
   {#if r.page === 'home'}
     <Home />
   {:else if r.page === 'opening'}
