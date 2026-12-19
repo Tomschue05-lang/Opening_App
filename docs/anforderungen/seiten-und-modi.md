@@ -20,8 +20,13 @@ Teil der [Anforderungen](../ANFORDERUNGEN.md). Abschnittsnummern wie im Gesamtdo
 ### 3.2 Opening-Seite ✅
 - Name und Beschreibung des Openings sowie der Button „Alle Variationen gemischt üben“, der nur dieses Opening mischt.
 - Eine **Suchleiste** für die Variationen: findet über Titel, Einleitung, Gruppe und Züge, in deutscher wie englischer Notation (z. B. „Sf3“ oder „Nf3“). Angezeigt wird, wie viele Variationen passen.
-- Die Variationen werden **nach Gruppen** aufgelistet. Jede Variation zeigt Titel, die ersten Züge als Vorschau, ihre Länge in Zügen und die erreichten Sterne.
+- Die Variationen werden **nach Gruppen** aufgelistet. Jede Variation zeigt Titel, ihre Länge in Zügen, die erreichten Sterne und wann sie zuletzt geübt wurde (die Zugvorschau entfällt, siehe unten).
 - Klick auf eine Variation startet das Training dieser Linie.
+- **Variationszeilen aufgeräumt** ⬜ (Wunsch des Nutzers, 19.12.2026, Task H3):
+  - **Keine Zugnotation** mehr in der Zeile (die Vorschau „… 11.Ld2 Sgf6 12.0-0-0 Le7“ entfällt, siehe 10.11). Die Suche findet Variationen weiter über ihre Züge.
+  - **Der Name der Linie** ist das Wichtigste: größer als heute (etwa 1.125rem, halbfett) und **senkrecht mittig** in der Zeile.
+  - **Rechts eine ruhige Gruppe auf einer Linie**, senkrecht mittig: Sterne, „13 Züge“, der Status („noch nie geübt“, „zuletzt gestern“, „auffrischen“, „fällig“) und direkt daneben der Button **„Ansehen“**. Gleiche Abstände, gleiche Höhe, in jeder Zeile an derselben Stelle, so dass die Spalten untereinander bündig sind. Keine Mittelpunkte „·“ als Trenner.
+  - Klick auf die Zeile: siehe 4.10 („Erst ansehen“ bei nie geübten Linien).
 
 - **Unter-Openings** erscheinen in der Gruppe, zu der sie gehören, als eigener Eintrag mit grünem Rahmen: Name, Anzahl Variationen mit Pfeil „→“, Beschreibung und „mit Weiß/Schwarz“, wenn die Seite abweicht. Klick öffnet die Opening-Seite des Unter-Openings; die Brotkrumen zeigen Openings › Eltern › Unter-Opening (auch auf der Trainingsseite). Wunsch des Nutzers (19.12.2026): Openings mit sehr vielen Buchzügen spalten sich eine Ebene tiefer auf, z. B. Sizilianisch › Alapin.
 
@@ -114,7 +119,21 @@ Die Modi folgen bewährten Lerntechniken. Neue Funktionen sollen mindestens eine
 ### 4.10 Schwachstellen, Ansehen, Plan-Quiz 🟡 (C4 und C5 ✅, C6 offen)
 - **Schwachstellen üben:** Jeder falsche Zug wird mit seiner Stelle gezählt, ein späterer richtiger Zug zählt ihn wieder herunter. Am Ende einer Linie steht „Noch unsicher: …“; auf der Opening-Seite startet „Schwachstellen üben“ die Variationen direkt vor den unsicheren Zügen.
 - **Erst ansehen:** Noch nie gespielte Variationen kann man zuerst Zug für Zug mit Erklärung und Pfeilen ansehen, ohne Wertung. Danach „Jetzt selbst spielen“.
+- **Ansehen als Standard für neue Linien** ⬜ (Wunsch des Nutzers, 19.12.2026, Task H4):
+  - Ein Klick auf eine **noch nie geübte** Variation öffnet zuerst das **Ansehen** (`#/o/<id>/v/<vid>/ansehen`), nicht das Training. Man klickt sich mit → bzw. dem Vor-Button durch die Linie.
+  - Am Ende des Ansehens steht als Hauptbutton **„Jetzt üben →“**. Er startet das normale Training dieser Linie, in dem Fehler wie gewohnt angezeigt und gezählt werden (4.2).
+  - Wer die Linie schon kennt, kann jederzeit mit einem zweiten, ruhigen Button „Direkt üben“ ins Training springen.
+  - Ist die Variation schon einmal geübt (ein abgeschlossener Durchgang), startet der Klick wie bisher direkt das Training. Der Button „Ansehen“ in der Zeile bleibt für alle Variationen.
+  - Gilt auch für den Button „Nächste“ nach einer Linie: Ist die nächste Variation neu, beginnt sie im Ansehen.
 - **Plan-Quiz (optional):** Am Ende zeichnet man den Plan selbst als Pfeil, bevor die App ihn zeigt. Braucht ein eigenes Inhaltsfeld mit Frage und Lösung.
+
+### 4.11 Name der Eröffnung über der Zugliste ⬜ (Wunsch des Nutzers, 19.12.2026, Task H2)
+Vorbild ist chess.com („Spiel vs. Bots“): Über der Zugliste steht, welche Eröffnung und Variation gerade auf dem Brett ist, und der Name wechselt mit jedem Zug.
+- **Ort:** ganz oben in der rechten Karte, im Tab „Züge“ direkt über der Zugliste, eine Zeile, bei Überlänge mit „…“ und vollem Namen im Tooltip (10.6).
+- **Inhalt:** der Name der tiefsten benannten Stellung, die bisher erreicht wurde, aus dem Buch (D3: benannte Linien von Lichess, Englisch wie bei chess.com), z. B. „Pirc Defense“ nach 1.e4 d6 2.d4, „Pirc Defense: Main Line, Byrne Variation“ nach 4.Lg5. Zugumstellungen werden erkannt. Verlässt die Partie das Buch, bleibt der letzte Name stehen.
+- **Beim Durchgehen** der Züge (Rückblick, Analyse) zeigt die Zeile den Namen der gerade gezeigten Stellung.
+- **Wo:** Training, Ansehen, Analyse und gegen Maia (dort schon in D4 vorgesehen). In Modi mit verborgenem Titel (gemischt, Wiederholen, Perfektionieren) erscheint der Name erst am Ende der Linie, damit er nichts verrät.
+- Vor dem ersten Zug und ohne Treffer bleibt die Zeile ruhig leer (keine Platzhalter wie „Unbekannt“).
 
 ---
 

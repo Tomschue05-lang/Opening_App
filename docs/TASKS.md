@@ -1,11 +1,11 @@
 # Tasks: Opening-Trainer weiterentwickeln
 
-Stand 19.12.2026, geplant auf dem Stand von `main` (746d886). **Was** die App leisten soll, steht in [ANFORDERUNGEN.md](ANFORDERUNGEN.md) (neu: 4.7–4.10, 6, 7, 9.4, 10.13). Hier steht, **wie** es in einzelnen Arbeitspaketen umgesetzt wird. Jede Task ist so geschnitten, dass sie in einer Sitzung fertig wird, z. B. mit Sonnet.
+Stand 19.12.2026, geplant auf dem Stand von `main` (746d886); Runde 3 (Gruppe H, D4–D6 aktualisiert) auf dem Stand von `main` (e55c1d0). **Was** die App leisten soll, steht in [ANFORDERUNGEN.md](ANFORDERUNGEN.md) (neu: 4.7–4.10, 6, 7, 9.4, 10.13). Hier steht, **wie** es in einzelnen Arbeitspaketen umgesetzt wird. Jede Task ist so geschnitten, dass sie in einer Sitzung fertig wird, z. B. mit Sonnet.
 
 ## So arbeitet ihr mit dieser Liste
 
 - **Eine Task pro Sitzung.** Startsatz für Claude: „Lies CLAUDE.md, docs/ANFORDERUNGEN.md (dazu die passende Datei in docs/anforderungen/) und Task Xn in docs/TASKS.md und setz Xn um.“
-- Es gelten die Regeln aus [CLAUDE.md](../CLAUDE.md): eigener Branch, Größen in `rem`, Vorschau bauen, `uv run trainer validate` nach Inhaltsänderungen, **kein Commit vor Freigabe der Vorschau**, Antwort endet mit dem Block „Änderungen / Vorschau“.
+- Es gelten die Regeln aus [CLAUDE.md](../CLAUDE.md): **ein Branch pro Task** (`feature/<task>-<kurzname>` vom aktuellen `origin/main`, dort committen und pushen, sobald Tests und Build grün sind; nach `main` erst auf Ansage des Nutzers über einen Vorschau-Branch), gemeinsame Doku nur auf einem Doku-Branch, Größen in `rem`, Vorschau bauen, `uv run trainer validate` nach Inhaltsänderungen, Antwort endet mit dem Block „Änderungen / Vorschau“.
 - **Design-Tasks** (alles, was Oberfläche baut) nutzen die Skills `ui-ux-pro-max`, `design-taste-frontend` und `taste-copywriting` (Installation: A1) und halten sich an ANFORDERUNGEN 10.
 - Wenn eine Task fertig ist: Status in der Übersicht auf ✅ setzen und in ANFORDERUNGEN die Markierung (⬜ → ✅) nachziehen.
 - **Modell:** Sonnet reicht für fast alles. Tasks mit ⚠ (Rating-Formel, Maia, Design-Audit) besser mit Opus machen oder das Ergebnis von Opus gegenlesen lassen.
@@ -38,12 +38,12 @@ Stand 19.12.2026, geplant auf dem Stand von `main` (746d886). **Was** die App le
 | D1 | ⚠ Spike: Maia-2 lokal ausprobieren und messen | – | S | ✅ |
 | D2 | ⚠ Maia im Backend (optional installierbar) | D1 | M | ✅ |
 | D3 | Buch: erkennen, wann die Theorie endet | – | M | ✅ |
-| D4 | Spielmodus „Gegen Maia“ mit Elo-Regler | D2, D3, E2 | L | ⬜ |
+| D4 | Spielmodus „Gegen Maia“ mit Elo-Regler (Wunsch: Maia fertigstellen) | D2, D3 | L | ⬜ |
 | D5 | ⚠ Wertung und Opening-Elo | D4, A2 | M | ⬜ |
 | D6 | Rating-Seite mit Verlauf | D5 | M | ⬜ |
 | **E** | **Design: Seiten neu** | | | |
 | E4 | Startseite neu: „Heute“ und bessere Kacheln | E2, B2, C3 | M | ⬜ |
-| E5 | Opening-Seite neu: Aktionen und Status je Variation | E2, B2, B3, C2 | M | ⬜ |
+| E5 | Opening-Seite neu: Aktionen und Status je Variation | E2, B2, B3, C2 | M | ⬜ Zeilen und Ansehen jetzt in H3/H4; Rest danach |
 | E6 | Trainingsseite Feinschliff | E2 | M | 🟡 Layout nach Entwurf C ist in main, Feinschliff offen |
 | **F** | **Wünsche von Tom (19.12.2026)** | | | |
 | F1 | ⚠ KI-Chat als zweiter Tab der rechten Karte (Qwen lokal, mit Stockfish) | – | L | ✅ |
@@ -55,8 +55,22 @@ Stand 19.12.2026, geplant auf dem Stand von `main` (746d886). **Was** die App le
 | G3 | Tab „Perfektionieren“ führt direkt ins Perfektionieren | C2 | S | ✅ |
 | G4 | Trainingsseite bleibt in kleineren Fenstern zentriert und ausgerichtet | – | M | ✅ |
 | G5 | Sicherheit: Sofortmaßnahmen aus docs/CYBERSECURITY_FINDINGS.md (S1, S2, S3, S8) | – | M | ⬜ |
+| **H** | **Wünsche von segudy, Runde 3 (19.12.2026)** | | | |
+| H1 | Markierte Felder färben das ganze Feld, keine Box | – | S | ⬜ |
+| H2 | Name der Eröffnung über der Zugliste (wie chess.com) | D3 | M | ⬜ |
+| H3 | Opening-Seite: Variationszeilen ohne Notation, Titel größer, Züge/Status/Ansehen nebeneinander | – | S | ⬜ |
+| H4 | Neue Linien zuerst ansehen, danach „Jetzt üben →“ | C5, H3 | M | ⬜ |
+| H5 | chess.com verbinden: Partien laden und Openings zuordnen (Backend) | D3 | M | ⬜ |
+| H6 | ⚠ Genauigkeit im Opening mit Stockfish | H5 | M | ⬜ |
+| H7 | Seite „Meine Partien“: Häufigkeit, Gewinnquote, Genauigkeit | H5, H6 | M | ⬜ |
 
-**Empfohlene Reihenfolge:** A1 → A2 → B1–B4 → E1 → E2 → E3 → C1 → C2 → C3 → D1 → D3 → D2 → D4 → D5 → E4 → E5 → C4 → E6 → D6 → C5 → C6.
+**Runde 3, empfohlene Reihenfolge und was parallel geht** (Stand 19.12.2026):
+- **Welle 1, parallel:** H1 (nur `Board.svelte`), H2 (neue Komponente plus eine Zeile in `TrainPage.svelte`), H3 (nur `OpeningPage.svelte`), H5 (nur Backend), D4 (Maia-Seite; sein Umbau `TrainLayout.svelte` berührt `TrainPage.svelte`, deshalb H2 vorher mergen oder beim Zusammenführen aufpassen).
+- **Welle 2:** H4 (nach H3, beide ändern `OpeningPage.svelte`), H6 (nach H5), D5 (nach D4, Opus).
+- **Welle 3:** H7 (nach H5 und H6), D6 (nach D5).
+- G5 (Sicherheit) passt in jede Welle; H5 bringt einen neuen Endpunkt mit, also G5 möglichst vorher oder gleich mit.
+
+**Empfohlene Reihenfolge (Runden 1 und 2):** A1 → A2 → B1–B4 → E1 → E2 → E3 → C1 → C2 → C3 → D1 → D3 → D2 → D4 → D5 → E4 → E5 → C4 → E6 → D6 → C5 → C6.
 Das Design-Audit kommt früh, damit die neuen Seiten (Auswahl, Perfektionieren, Maia) gleich im neuen Design entstehen und nicht doppelt gebaut werden.
 
 ---
@@ -302,7 +316,11 @@ Braucht D1 (✅, Ergebnisse in ANFORDERUNGEN 7.1).
   - Eine Zugumstellung wird erkannt.
 
 ### D4 Spielmodus „Gegen Maia“ mit Elo-Regler
-Braucht D2, D3 und E2.
+Braucht D2 und D3 (beide ✅). E2 ist keine Voraussetzung mehr: Das Design ist mit Entwurf C entschieden und in `main`; die Seite folgt diesem Stil (App-Leiste, Karten wie auf der Trainingsseite). **Wunsch des Nutzers (19.12.2026): Maia fertigstellen**, also D4, D5 und D6 als Nächstes.
+
+**Schritt 0, Start vereinfachen** (ANFORDERUNGEN 7, Stand):
+- Ziel: `uv run --extra maia trainer` genügt, ohne `--python 3.12`. Weg: `.python-version` mit `3.12` ins Repo und prüfen, dass `uv run pytest`, `npm test` und der KI-Chat (`anthropic`, `httpx`) auf 3.12 laufen. Geht das nicht, bleibt der Befehl mit `--python 3.12` und steht in README, Status-Endpunkt und Hinweis auf der Seite.
+- Neuer Endpunkt `POST /api/maia/warmup`, der das Modell im Hintergrund lädt; die Seite `#/play` ruft ihn beim Öffnen auf. `GET /api/maia/status` meldet zusätzlich `loading` bzw. den Fortschritt des ersten Downloads.
 
 **Zuerst ein Umbau ohne sichtbare Änderung:** Das Gerüst der Trainingsseite (drei Spalten, Sprechblase, Brett mit Bewertungsleiste, rechte Karte mit Navigation) aus [TrainPage.svelte](../frontend/src/pages/TrainPage.svelte) (900 Zeilen) in `TrainLayout.svelte` mit Snippets herausziehen. TrainPage verhält sich danach genau wie vorher; mit Screenshots vorher und nachher vergleichen.
 
@@ -559,3 +577,87 @@ Aus [CYBERSECURITY_FINDINGS.md](CYBERSECURITY_FINDINGS.md), Abschnitt 5, Punkt 1
 
 **Fertig, wenn** Tests für alle vier Punkte grün sind und die App wie bisher läuft.
 
+---
+
+## H: Wünsche von segudy, Runde 3 (19.12.2026)
+
+Jede Task bekommt ihren eigenen Branch `feature/h<n>-<kurzname>` von `origin/main`. Das Design gilt als gelungen (Entwurf C); es geht um Feinheiten und neue Funktionen, nicht um einen neuen Look. Größen in `rem`, Farben aus `app.css`, hell und dunkel prüfen, Screenshots bei 1440×900 und 390×844.
+
+### H1 Markierte Felder färben das ganze Feld
+**Wunsch des Nutzers:** Markierte Felder sollen wie bei chess.com einfach die Farbe wechseln, nicht eine Box im Feld zeigen (ANFORDERUNGEN 10.7).
+- Heute in [Board.svelte](../frontend/src/components/Board.svelte), Block „markierte Felder“: `border-radius: 14%`, `box-shadow: inset …` (der Rahmen) und eine Füllung mit 38 %.
+- **Soll:** kein Rahmen, keine Rundung; das ganze Feld wird in der Markierungsfarbe eingefärbt, halbtransparent über der Feldfarbe, so dass helle und dunkle Felder noch leicht zu unterscheiden sind (Vorbild chess.com: Rechtsklick färbt das Feld rötlich-orange). Deckkraft so wählen, dass Figuren gut lesbar bleiben (etwa 55–70 %, nach Screenshot entscheiden). `faint` bleibt schwächer.
+- Gilt für alle Quellen: Rechtsklick, `[%csl …]`, Tipp-Stufe 2, rotes Feld bei falschem Zug. Letzter Zug (gelb) und Auswahl bleiben, wie sie sind.
+- Pfeile werden nicht verändert.
+- **Fertig, wenn** Screenshots (hell und dunkel) mit je einem Feld in allen vier Farben auf hellem und dunklem Feld zeigen, dass das ganze Feld gefärbt ist, ohne Rand.
+
+### H2 Name der Eröffnung über der Zugliste
+**Wunsch des Nutzers:** wie bei chess.com rechts über den Zügen anzeigen, welches Opening und welche Variation gerade gespielt wird (ANFORDERUNGEN 4.11, 10.6).
+- **Daten:** der vorhandene Endpunkt `POST /api/book/line` mit `{moves: [san …]}` liefert je Halbzug `{in_book, in_repertoire, name}` ([book.py](../backend/opening_trainer/book.py)). Gesucht ist der `name` der tiefsten benannten Stellung bis zum gezeigten Halbzug.
+- **Frontend:**
+  - Neue Komponente `OpeningName.svelte` (eine Zeile, `--mute` für den Familiennamen und `--ink` für die Variante oder eine ähnlich ruhige Gewichtung, bei Überlänge „…“ mit Tooltip). Eine Hilfsfunktion ohne Runes in `lib/opening-name.ts` (`nameAt(line, ply)`), mit vitest-Test.
+  - Abfrage nur, wenn sich die Zugfolge ändert, mit kleinem Cache je Zugfolge; keine Abfrage pro Rendern.
+  - In [TrainPage.svelte](../frontend/src/pages/TrainPage.svelte) im Tab „Züge“ ganz oben über der Zugliste einsetzen. Beim Durchgehen (Rückblick, Analyse) den Namen der gezeigten Stellung zeigen.
+  - In gemischt, Wiederholen und Perfektionieren erst nach dem Ende anzeigen.
+  - D4 verwendet dieselbe Komponente.
+- **Fertig, wenn** in Pirc „Gegen Le3 und Dd2“ nach 1.e4 d6 2.d4 „Pirc Defense“ und später der genauere Name erscheint, beim Zurückgehen wechselt, und Tests und Check grün sind.
+
+### H3 Opening-Seite: Variationszeilen aufräumen
+**Wunsch des Nutzers:** Die Notation in den Zeilen ist unnötig, der Name der Linie soll größer und mittiger sein, und „13 Züge“ und „noch nie geübt“ sollen schöner neben dem Button „Ansehen“ stehen (ANFORDERUNGEN 3.2).
+- In [OpeningPage.svelte](../frontend/src/pages/OpeningPage.svelte):
+  - Die Zugvorschau (`.line`, `preview(…)`) in den Variationszeilen entfernen. Die Suche nach Zügen bleibt (`matches(…)` nutzt weiter die Züge). Wird `lib/preview.ts` danach nirgends mehr gebraucht, die Datei samt Tests entfernen.
+  - Titel etwa 1.125rem, halbfett, senkrecht mittig.
+  - Rechts eine Gruppe auf einer Linie, senkrecht mittig: Sterne, „13 Züge“, Status („noch nie geübt“, „zuletzt gestern“, „auffrischen“ in `--warn`, „fällig“), Button „Ansehen“. Feste Breiten bzw. ein Raster, damit die Spalten in allen Zeilen bündig untereinander stehen. Keine „·“-Trenner.
+  - Die Zeilen der Unter-Openings (Alien Gambit usw.) und die Übersicht-Zeile im selben Raster ausrichten.
+  - Schmal (≤ 760 px): Titel oben, die Gruppe darunter in einer Zeile.
+- **Fertig, wenn** Screenshots von Caro-Kann und Pirc zeigen, dass alle Zeilen gleich aufgebaut und bündig sind, ohne Zugnotation.
+
+### H4 Neue Linien zuerst ansehen, danach „Jetzt üben →“
+Braucht C5 (✅) und H3 (gleiche Datei). Wunsch des Nutzers (ANFORDERUNGEN 4.10).
+- **Opening-Seite:** Klick auf eine Variation, die noch nie abgeschlossen wurde (`plays === 0` bzw. kein `lastPlayed` im Fortschritt), führt zu `#/o/<id>/v/<vid>/ansehen`; sonst wie bisher ins Training.
+- **Ansehen** ([TrainPage.svelte](../frontend/src/pages/TrainPage.svelte), `watch`):
+  - Am Ende der Linie in der Sprechblase bzw. in den Aktionen der rechten Karte der Hauptbutton **„Jetzt üben →“** zum Training dieser Variation.
+  - Während des Ansehens ein ruhiger zweiter Button „Direkt üben“.
+  - Der vorhandene Hinweis bzw. Link „Jetzt selbst spielen“ aus C5 wird dadurch ersetzt, nicht verdoppelt.
+- **„Nächste“ nach einer Linie:** Ist die nächste Variation neu, startet sie im Ansehen.
+- Im Training ändert sich nichts: Fehler werden angezeigt und gezählt (4.2).
+- **Fertig, wenn** ein Klick auf eine nie geübte Linie ins Ansehen führt, am Ende „Jetzt üben →“ ins Training führt und eine schon geübte Linie direkt ins Training startet.
+
+### H5 chess.com verbinden: Partien laden und zuordnen (Backend)
+Braucht D3. ANFORDERUNGEN 13.1–13.3.
+- **Modul** `backend/opening_trainer/chesscom.py`:
+  - `fetch_archives(user)`, `fetch_month(user, yyyy_mm)` mit `httpx`, nur gegen `https://api.chess.com/pub/player/…`, Benutzername per Muster `^[A-Za-z0-9_-]{3,25}$`, neutraler User-Agent („opening-trainer“), nacheinander, 429 mit Wartezeit wiederholen, Zeitlimit.
+  - Zwischenspeicher je Monat unter `~/.cache/opening-trainer/chesscom/<name>/<JJJJ-MM>.json` (Ordner über Umgebungsvariable änderbar); abgeschlossene Monate nie neu laden.
+  - `parse_game(json)` → Datum, Seite des Nutzers, Gegner und Elo beider, Ergebnis aus Sicht des Nutzers (Sieg/Remis/Niederlage), Zeitkontrolle (`time_class`), SAN-Züge aus dem PGN (python-chess), `accuracies` falls vorhanden, Link zur Partie, `ECO`/`ECOUrl`. Varianten außer Standardschach überspringen.
+  - `classify(game)` mit dem Buch (D3): Repertoire-Opening (meiste Halbzüge im Repertoire, mindestens 3, Seite passend), sonst Familienname aus dem Buch bzw. aus `ECOUrl`; dazu `theory_end`, `left_repertoire_at` (Halbzug, gespielter Zug, Repertoire-Zug, wer).
+- **Endpunkte:**
+  - `GET /api/chesscom/<user>/status` → existiert das Konto, wie viele Monate, was ist schon geladen.
+  - `POST /api/chesscom/<user>/sync` mit `{months, time_classes}` → lädt fehlende Monate; Fortschritt als NDJSON-Stream („Monat 4 von 12“).
+  - `GET /api/chesscom/<user>/games?months=6&time_classes=blitz,rapid` → zugeordnete Partien (ohne Genauigkeit, die kommt aus H6).
+  - `GET /api/chesscom/<user>/summary?…` → je Opening und Seite: Partien, Siege/Remis/Niederlagen, durchschnittliches Theorie-Ende, häufigste Abweichungen vom Repertoire.
+- **Tests** mit gespeicherten Beispiel-Antworten (keine echten Netzaufrufe in `pytest`): Archiv-Liste, ein Monat mit Sieg, Remis, Niederlage, Chess960 (wird übersprungen), Zuordnung zu einem Repertoire-Opening, Abweichung mit „du“ und „Gegner“, ungültiger Name (400), unbekanntes Konto (404), 429 mit Wiederholung.
+- Sicherheit wie in G5: Grenzen für `months`, keine freien URLs.
+- **README:** Abschnitt „Meine Partien (chess.com)“.
+
+### H6 ⚠ Genauigkeit im Opening mit Stockfish
+Braucht H5. Mit Opus, weil Ort der Rechnung und Formel entschieden werden müssen. ANFORDERUNGEN 13.4.
+- **Entscheiden und begründen:** wo Stockfish rechnet.
+  - Empfehlung: im Browser mit der vorhandenen Engine ([engine.ts](../frontend/src/lib/engine.ts)) in einem eigenen Web Worker, Tiefe etwa 12, nur die Eröffnungsphase (eigene Züge bis 2 Halbzüge nach `theory_end`, höchstens 15 eigene Züge), eine Partie nach der anderen im Hintergrund.
+  - Alternative: im Backend mit einem Stockfish-Programm, falls auf dem Rechner vorhanden (schneller, aber nicht überall da).
+  - Vorher messen: Zeit pro Stellung bei Tiefe 10/12/14 und für 100 Partien.
+- **Rechnung** als reine Funktionen in `frontend/src/lib/accuracy.ts` mit vitest: Gewinnchance und Genauigkeit je Zug nach der Lichess-Formel (ANFORDERUNGEN 13.4), Matt als 100 % bzw. 0 %, Mittel je Partie, Mittel je Opening.
+- **Speichern:** Ergebnis je Partie-ID (z. B. IndexedDB oder `localStorage` mit eigenem Schlüssel), nie doppelt rechnen; Fortschritt („32 von 120 Partien analysiert“), abbrechbar, die Seite bleibt bedienbar.
+- **Tests:** perfekter Zug = 100, Zug, der eine gewonnene Stellung verspielt, nahe 0, Mittelwerte, Matt.
+- **Fertig, wenn** für 20 echte Partien Werte entstehen, die plausibel neben den Werten von chess.com liegen (die gelten für die ganze Partie, also nur grob vergleichbar), und die Tests grün sind.
+
+### H7 Seite „Meine Partien“
+Braucht H5 und H6. ANFORDERUNGEN 13.5. Design-Skills nutzen, Diagramme mit `dataviz`.
+- Route `#/partien`, Eintrag „Meine Partien“ in der App-Leiste ([AppBar.svelte](../frontend/src/components/AppBar.svelte)).
+- **Ohne Konto:** ruhiger Satz und Eingabefeld „chess.com-Benutzername“ mit „Verbinden“; Prüfung über `status`. Der Name wird im Browser gespeichert, „Trennen“ löscht ihn und den Zwischenspeicher der Genauigkeiten.
+- **Mit Konto:**
+  - Kopf: Konto, Zeitraum (3 / 6 / 12 Monate / alles) und Zeitkontrolle als PillTabs, Zahl der Partien, Gewinnquote mit Weiß und mit Schwarz, Fortschritt von Laden und Analyse.
+  - Tabelle je Opening, sortierbar: Name mit Seiten-Symbol, Partien, Balken Sieg/Remis/Niederlage, Genauigkeit im Opening, „im Repertoire“; Repertoire-Openings mit Link zur Opening-Seite und Button „Üben“; oft gespielte Openings außerhalb des Repertoires markiert.
+  - „Wo du aus dem Repertoire fällst“: häufigste Abweichungen mit Zug, Anzahl, wer abgewichen ist, und einem Link, der die betroffene Variation ab der Stelle übt (wie Schwachstellen, `#/o/<id>/v/<vid>/ab/<halbzug>`).
+  - Letzte Partien: Datum, Gegner mit Elo, Ergebnis, Opening, Genauigkeit im Opening, chess.com-Genauigkeit falls vorhanden, Link zu chess.com, „Zur Analyse“.
+- Schmal (≤ 760 px): Tabelle wird zu Karten.
+- **Fertig, wenn** die Seite mit einem echten Konto (Name gibt der Nutzer beim Testen ein, er kommt nicht ins Repo) alle Teile zeigt, hell und dunkel per Screenshot geprüft, und `npm run check` grün ist.
