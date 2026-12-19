@@ -10,9 +10,9 @@ Geplante Arbeitspakete mit Reihenfolge und Abnahmekriterien: [docs/TASKS.md](doc
 
 Arbeitsweise mit dem Nutzer:
 - Antworten auf Deutsch.
-- **Branches:** Zwei Personen arbeiten parallel, jede auf ihrem eigenen Branch: Tom auf **`toms-branch`**, sein Kollege auf **`segads-branch`**. Commits gehen auf den eigenen Branch des Nutzers (im Zweifel `git branch --show-current` prüfen), nie direkt auf `main`. Nicht eigenmächtig mergen oder rebasen.
-- **Nach `main`** kommen präsentierbare Zwischenstände in Schritten, erst wenn der Nutzer es sagt. Dabei zuerst `main` holen und in den eigenen Branch mergen; Merge-Konflikte löst Claude gemeinsam mit dem Nutzer so, dass beide Features erhalten bleiben (bei echten Widersprüchen im Design den Nutzer fragen), danach testen und bauen. Details: ANFORDERUNGEN, Abschnitt 11.
-- Committen und pushen erst, wenn der Nutzer die Vorschau freigegeben hat.
+- **Ein Branch pro Feature:** Jedes neue Feature (meist eine Task aus docs/TASKS.md) bekommt einen eigenen Branch, abgezweigt vom aktuellen `origin/main`: `feature/<task>-<kurzname>`, z. B. `feature/f1-ki-chat`. Darauf wird committet und gepusht, sobald Tests und Build grün sind. Nie direkt auf `main` committen, nicht eigenmächtig mergen oder rebasen. Die persönlichen Branches `toms-branch` und `segads-branch` werden für neue Features nicht mehr genutzt.
+- **Gemeinsame Doku** (CLAUDE.md, docs/ANFORDERUNGEN.md, docs/TASKS.md) nicht auf jedem Feature-Branch ändern, sondern gesammelt auf einem Doku-Branch (`feature/doku-<thema>`), damit es dort keine Konflikte gibt. Eine Task, die nur auf ihrem Branch fertig ist, hat den Status „🟡 auf `feature/…`“; ✅ erst, wenn sie in `main` ist.
+- **Nach `main`** kommen Features erst, wenn der Nutzer es sagt, gemeinsam mit Claude: `origin/main` holen, die Feature-Branches nacheinander in einen lokalen Vorschau-Branch (`vorschau/<datum>`) mergen, Konflikte so lösen, dass alle Features erhalten bleiben (bei Widersprüchen im Design den Nutzer fragen), testen, bauen, Vorschau zeigen. Nach Freigabe kommt dieser Stand nach `main`, die gemergten Feature-Branches werden gelöscht. Details: ANFORDERUNGEN, Abschnitt 11.
 - Pfeile und markierte Felder sehen aus wie bei chess.com und werden von [Board.svelte](frontend/src/components/Board.svelte) selbst gezeichnet (Formen und Farben in [shapes.ts](frontend/src/lib/shapes.ts)), nicht von chessground.
 - Erklärungen im Training stehen kurz in der Sprechblase über dem Brett (Vorbild Chessigma), nicht ausführlich in der Seitenleiste.
 - Inhalte und Texte in der App knapp halten: lernen ohne viel lesen, das Warum über Pfeile (Leitlinie in ANFORDERUNGEN 10.10).
@@ -34,14 +34,14 @@ Ziel: Aufgaben so schnell wie möglich erledigen, indem alles Unabhängige gleic
 3. **Subaufgaben bilden und parallel starten:** Alle voneinander unabhängigen Schritte gleichzeitig als Subagenten starten (mehrere Agent-Aufrufe in einer Antwort), jeweils mit dem Modell aus Schritt 2. Reine Suche und Recherche mit dem Agent-Typ `Explore`.
    - Subagenten kennen den Chat nicht: Jeder Auftrag nennt Ziel, Dateien, die geltenden Regeln aus dieser Datei und den ANFORDERUNGEN und was zurückgemeldet werden soll.
    - Nie zwei Subagenten an derselben Datei. Was aufeinander aufbaut, läuft nacheinander.
-   - Subagenten committen nicht und bauen nicht. `uv run trainer validate`, Tests, Build und Vorschau macht der Hauptagent am Ende einmal.
+   - Jedes Feature läuft in einem eigenen Worktree (`isolation: "worktree"`) auf Basis von `origin/main`. Subagenten committen nicht und bauen nicht im Hauptordner; der Hauptagent committet jedes Ergebnis auf seinen Feature-Branch und pusht ihn. `uv run trainer validate`, Tests, Build und Vorschau macht der Hauptagent am Ende einmal.
 4. **Zusammenführen und prüfen:** Ergebnisse lesen, Widersprüche auflösen, testen, validieren, bauen, dann die Pflichten unten erfüllen.
 
 Ausnahme: Kleine Aufgaben (eine Frage, wenige Zeilen in einer Datei) erledigt der Hauptagent selbst, ohne Subagenten, weil das Starten länger dauert als die Aufgabe. Anforderungen und Next Steps dann in ein bis zwei Zeilen.
 
 ## Pflicht nach jeder Änderung an der Oberfläche
 
-1. **Vorschau aktualisieren**, mit allen noch nicht committeten Änderungen:
+1. **Vorschau aktualisieren** mit dem Stand, den der Nutzer sehen soll (Feature-Branch oder Vorschau-Branch mit allen Features im Hauptordner):
    - `cd frontend && npm run build` (der laufende Server liefert `frontend/dist` direkt aus, ein Neustart ist nicht nötig)
    - prüfen, ob der Server läuft: `curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8000/`
    - läuft er nicht, im Hintergrund starten: `uv run trainer --no-browser`

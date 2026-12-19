@@ -147,6 +147,14 @@ Die Modi folgen bewährten Lerntechniken. Neue Funktionen sollen mindestens eine
 
 ---
 
+## 4a. Serien (Streak-Flammen) ⬜ (Task F3, Branch `feature/f3-streak-flammen`)
+Wunsch des Nutzers (19.12.2026): Oben rechts auf jeder Seite, neben dem Hell/Dunkel-Schalter:
+- **rote Flamme mit Zahl:** Tage in Folge, an denen die App geöffnet wurde (es gibt noch keine Konten; ein ausgelassener Tag setzt auf 1 zurück);
+- **kleinere blaue Flamme mit Zahl:** Linien in Folge ohne Fehler und ohne Tipp; ein falscher Zug setzt sie sofort auf 0.
+- Die Zahl poppt beim Steigen kurz auf; die Bestwerte stehen im Tooltip. Gespeichert unter eigenem Schlüssel im Browser.
+
+---
+
 ## 5. Analysemodus
 
 ### 5.1 Umgesetzt ✅
@@ -159,6 +167,15 @@ Die Modi folgen bewährten Lerntechniken. Neue Funktionen sollen mindestens eine
 ### 5.2 Offen ⬜
 - **Automatisch erzeugte Ideen unter den Engine-Zügen** („greift den Läufer an“, „Bauernhebel gegen e5“). Die POC hatte das, es wurde noch nicht übernommen.
 - **Drohungsanalyse:** „Was der Gegner vorhat“, über einen Nullzug. Auch das war in der POC vorhanden und ist noch nicht übernommen.
+
+### 5.3 KI-Chat zur Stellung ⬜ (Task F1, Branch `feature/f1-ki-chat`)
+Wunsch des Nutzers (19.12.2026): Die rechte Karte der Trainingsseite hat oben **zwei Tabs: „Züge“** (Zugliste wie bisher) **und „KI-Chat“**. Im Chat fragt man zur Stellung auf dem Brett, und die KI erklärt ausführlich Bewertung, Drohungen und Pläne. Das Design bleibt wie in Abschnitt 10.
+- **Lokal:** Qwen über Ollama, Standard `qwen3.5:9b` (Nachfolger von Qwen3-8B, ca. 6,6 GB, passt auf 16 GB RAM), austauschbar über `TRAINER_LLM_MODEL`. Ohne Ollama erscheint ein ruhiger Hinweis zur Installation; der Rest der App läuft unverändert.
+- **Das Modell rechnet nicht.** Bewertung und beste Züge kommen von Stockfish, Material, Drohungen und Bauernstruktur von python-chess. Das Modell formuliert nur und nennt nur Züge aus diesem Kontext.
+- **Nichts verraten:** Solange man die Linie noch spielt, nennt der Chat den nächsten eigenen Zug nicht. In Modi ohne Hilfen (Perfektionieren, gegen Maia) gibt es den Tab nicht.
+- **Modellwahl wie in einem Claude-Chatfenster:** „Qwen 3.5 9B · lokal“ oder „Claude Opus 5.5 · API“ (privater Zugang des Nutzers über `ant auth login` oder `ANTHROPIC_API_KEY`, nur im Backend). So geht der Chat auch auf Geräten, die das lokale Modell nicht schaffen.
+- Der Chat darf ausführlich sein. Er ist die Ausnahme zur Leitlinie „lernen ohne viel lesen“ (10.10), weil man ihn nur auf eigene Frage öffnet.
+- Umsetzung: TASKS.md, Task F1.
 
 ---
 
@@ -388,7 +405,8 @@ Wunsch des Nutzers: Das Brett war zu klein, und die Erklärungen standen zu ausf
   - Schmal (bis 760 px, Handy): alles untereinander, Brett in voller Breite.
 - **Sprechblase über dem Brett (Coach):** ein Symbol (✓ richtig, ✗ falsch, i Info, ★ geschafft, beim Abschluss animiert, siehe 10.5), der Zug fett und **nur der erste Satz** des Kommentars. Der Zug-Präfix aus dem PGN („6...Sbd7: “) wird weggelassen. Der Rest des Kommentars lässt sich mit „mehr“ aufklappen. Am Ende stehen dort Sterne, Fehler und Tipps.
 - **Symbol auf dem Zielfeld** wie bei chess.com/Chessigma: grünes ✓ nach einem richtigen Zug, rotes ✗ nach einem falschen, gelbes ! bei einer Alternative, die „auch spielbar“ ist.
-- **Tipp** und **Zug zeigen** stehen direkt unter dem Brett (nur im Training). Brett drehen und die Navigation sind in der rechten Karte.
+- **Tipp** und **Zug zeigen** stehen direkt unter dem Brett (nur im Training). Brett drehen und die Navigation sind in der rechten Karte. Daneben steht vor dem ersten eigenen Zug **„Erst ansehen“** als Button im selben Stil, nicht als Textlink (Wunsch des Nutzers, 19.12.2026, Task F2).
+- **Rechte Karte mit zwei Tabs:** „Züge“ und „KI-Chat“ (5.3). Die Navigationsleiste bleibt in beiden Tabs sichtbar.
 - In der **Analyse** zeigt die Sprechblase die Bewertung des eigenen Zugs („Fehler. Besser war …“).
 
 ### 10.7 Pfeile im Stil von chess.com, modern gezeichnet ✅
@@ -464,10 +482,9 @@ Wunsch des Nutzers (19.12.2026): Das Design wirkt noch zu sehr nach KI-Vorlage. 
 
 ## 11. Zusammenarbeit und Branches
 
-- Zwei Personen arbeiten parallel, jede auf ihrem eigenen Branch: **Tom auf `toms-branch`**, sein **Kollege auf `segads-branch`**. Niemand committet direkt auf `main`.
-- **`main`** bekommt präsentierbare Zwischenstände in Schritten, erst wenn der jeweilige Nutzer es sagt. Ablauf: `main` holen, in den eigenen Branch mergen, Konflikte lösen, testen und bauen, Vorschau zeigen, dann den eigenen Branch nach `main` bringen.
-- **Merge-Konflikte** löst Claude gemeinsam mit dem Nutzer so, dass beide Features erhalten bleiben. Bei echten inhaltlichen Widersprüchen (z. B. im Design) entscheidet der Nutzer; die Entscheidung wird hier im Dokument vermerkt.
-- Dieses Dokument wird auf beiden Branches gepflegt und ist ein typischer Konfliktpunkt: beim Merge beide Stände übernehmen und die Nummerierung bereinigen.
+- **Ein Branch pro Feature** (Entscheidung des Nutzers, 19.12.2026): Jedes neue Feature bekommt einen eigenen Branch vom aktuellen `main`, `feature/<task>-<kurzname>`, wird dort committet und gepusht. So arbeiten mehrere Features und Personen parallel, ohne sich ständig gegenseitig Konflikte zu erzeugen. Die persönlichen Branches `toms-branch` und `segads-branch` sind für neue Features abgelöst. Niemand committet direkt auf `main`.
+- **Gemeinsame Doku** (CLAUDE.md, ANFORDERUNGEN, TASKS) wird auf einem eigenen Doku-Branch gesammelt, nicht auf jedem Feature-Branch. Status „🟡 auf `feature/…`“, bis das Feature in `main` ist.
+- **Nach `main`** kommen die Features erst, wenn der Nutzer es sagt, gemeinsam mit Claude: `main` holen, die Feature-Branches nacheinander in einen lokalen Vorschau-Branch mergen, Konflikte lösen (alle Features bleiben erhalten; bei echten Widersprüchen im Design entscheidet der Nutzer und die Entscheidung kommt hierher), testen, bauen, Vorschau zeigen, dann nach `main`. Gemergte Feature-Branches werden gelöscht.
 - Erster Merge am 19.12.2026: `segads-branch` (neue Trainingsseite, Pfeile, Schriften) kam per Pull Request #1 nach `main`, danach wurde `toms-branch` (Hell/Dunkel, Suche, Pillen-Buttons, Übergänge) damit zusammengeführt. Abgestimmt: Pillen bleiben für Buttons, Schalter, Suche und Filter (10.1); das Abschluss-Symbol in der Sprechblase wird animiert statt der alten Ergebnisbox mit Häkchen (10.5).
 
 ---
