@@ -17,7 +17,7 @@
   import { engine, type Score } from '../lib/engine';
   import { Trainer } from '../lib/trainer.svelte';
   import { AnalysisBoard } from '../lib/analysis.svelte';
-  import { lastSeen, progress, record, save } from '../lib/progress.svelte';
+  import { lastSeen, progress, record, save, variationPath } from '../lib/progress.svelte';
   import { navigate } from '../lib/router.svelte';
   import { dueVariations, plyLabel, weakPlies, weakStart } from '../lib/progress-core';
   import { advance, buildQueue, current, type ReviewItem, type ReviewQueue } from '../lib/review-core';
@@ -200,7 +200,7 @@
     if (!opening || !variation) return;
     const i = opening.variations.findIndex((v) => v.id === variation!.id);
     const n = opening.variations[(i + 1) % opening.variations.length];
-    navigate(`/o/${opening.id}/v/${n.id}`);
+    navigate(variationPath(opening.id, n.id));
   }
 
   function restart() {
@@ -668,7 +668,11 @@
 
       {#if watch}
         <div class="ctrl under">
-          <a class="btn pri" href="#/o/{openingId}/v/{variationId}">Jetzt selbst spielen <span aria-hidden="true">→</span></a>
+          {#if view === plies}
+            <a class="btn pri" href="#/o/{openingId}/v/{variationId}">Jetzt üben <span aria-hidden="true">→</span></a>
+          {:else}
+            <a class="btn" href="#/o/{openingId}/v/{variationId}">Direkt üben</a>
+          {/if}
         </div>
       {:else if mode === 'train' && trainer.phase === 'play' && !noAssist}
         <div class="ctrl under">
