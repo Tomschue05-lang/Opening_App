@@ -10,7 +10,7 @@
   const r = $derived(router.route);
 </script>
 
-<main class="band" class:wide={r.page === 'train' || r.page === 'mixed' || r.page === 'review'}>
+<main class="band" class:wide={r.page === 'train' || r.page === 'mixed' || r.page === 'review' || r.page === 'perfect'}>
   <div class="topbar"><ThemeToggle /></div>
   {#if r.page === 'home'}
     <Home />
@@ -24,6 +24,8 @@
     {#key `${r.opening ?? ''}|${r.openings?.join(',') ?? ''}`}<TrainPage openingId={r.opening} openingIds={r.openings} mixed />{/key}
   {:else if r.page === 'review'}
     <TrainPage review />
+  {:else if r.page === 'perfect'}
+    {#key r.openings.join(',')}<TrainPage perfect={r.openings} />{/key}
   {:else if r.page === 'pick'}
     <MixedPick initial={r.ids} />
   {/if}

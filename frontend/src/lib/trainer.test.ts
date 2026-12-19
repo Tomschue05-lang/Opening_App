@@ -87,4 +87,57 @@ describe('Trainer', () => {
     }
     vi.useRealTimers();
   });
+  it('ohne Hilfen (assist: false): keine Tipps, keine Kommentare, keine Pfeile', async () => {
+    vi.useFakeTimers();
+    const o = await get<Opening>('/api/openings/danish-gambit');
+    const v = o.variations.find((x) => x.id === 'd-qe7')!;
+    const t = new Trainer(variationTree(v), { side: v.side, mixed: false, assist: false, strict: true });
+    t.hint();
+    t.showMove();
+    expect(t.hints).toBe(0);
+    expect(t.played.length).toBe(0);
+    expect(play(t, v.moves[0].san)).toBe(true);
+    expect(t.feedback?.kind).toBe('good');
+    expect(t.feedback?.text).toBeUndefined();
+    // Gegnerzug und eigener Zug mit Pfeilen im Kommentar: nichts davon auf dem Brett
+    while (t.phase === 'play') {
+      vi.runAllTimers();
+      expect(t.shapes).toEqual([]);
+      if (t.phase === 'play' && t.userTurn) expect(play(t, v.moves[t.played.length].san)).toBe(true);
+    }
+    expect(t.phase).toBe('done');
+    expect(t.stars).toBe(3);
+    expect(t.errors + t.hints).toBe(0);
+    vi.useRealTimers();
+  });
+
+  it('streng (strict: true): der erste falsche Zug beendet den Versuch und zeigt den richtigen Zug', async () => {
+    vi.useFakeTimers();
+    const o = await get<Opening>('/api/openings/pirc');
+    const v = o.variations.find((x) => x.id === 'g1')!;
+    const t = new Trainer(variationTree(v), { side: v.side, mixed: false, assist: false, strict: true });
+    vi.runAllTimers(); // 1.e4
+    expect(play(t, 'e5')).toBe(false); // auch spielbar, aber nicht die Linie
+    expect(t.phase).toBe('failed');
+    expect(t.expectedMove).toMatchObject({ san: 'd6', from: 'd7', to: 'd6', ply: 1 });
+    expect(t.expectedMove?.comment).toMatch(/Kontrolliert e5/);
+    expect(t.feedback?.kind).toBe('bad');
+    expect(t.feedback?.title).toMatch(/1\.\.\.d6/);
+    expect(t.shapes).toContainEqual({ orig: 'd7', dest: 'd6', color: 'green' });
+    expect(t.errors).toBe(1);
+    expect(t.wrongPlies).toEqual([1]);
+    expect(t.userTurn).toBe(false);
+    expect(play(t, 'd6')).toBe(false); // nach dem Scheitern geht nichts mehr
+    expect(t.played.length).toBe(1);
+    vi.useRealTimers();
+  });
+
+  it('ohne Hilfen mit vorgespielten Zügen: laufen automatisch, ohne Kommentar', async () => {
+    const o = await get<Opening>('/api/openings/pirc');
+    const v = o.variations.find((x) => x.start > 0)!;
+    const t = new Trainer(variationTree(v), { side: v.side, mixed: false, start: v.start, opponentDelay: 0, assist: false, strict: true });
+    expect(t.played.slice(0, v.start).every((p) => p.pre)).toBe(true);
+    expect(t.feedback?.text).toBeUndefined();
+    expect(t.shapes).toEqual([]);
+  });
 });

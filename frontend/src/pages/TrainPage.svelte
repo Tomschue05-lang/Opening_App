@@ -8,6 +8,7 @@
   import AnalysisPanel from '../components/AnalysisPanel.svelte';
   import ConceptPanel from '../components/ConceptPanel.svelte';
   import HelpDialog from '../components/HelpDialog.svelte';
+  import PerfectProgress from '../components/PerfectProgress.svelte';
   import { api, variationTree, type MixedData, type Opening, type Side, type Summary, type Variation } from '../lib/api';
   import { de, dests } from '../lib/chess';
   import { engine, type Score } from '../lib/engine';
@@ -20,8 +21,9 @@
   import { endSession, inSession, nextInSession, sessionInfo } from '../lib/weak-session';
   import { concise, KIND_COLOR, type Shape } from '../lib/shapes';
   import { play, preload, soundFor } from '../lib/sound';
+  import { dotStates, finishAttempt, isComplete, loadSession, openSession, pause, pickNext, position, restartSession, saveSession, selectionKey, summaryText, type PerfectSession } from '../lib/perfect-core';
 
-  let { openingId: openingIdProp, openingIds, variationId: variationIdProp, mixed = false, watch = false, ab, review = false }: { openingId?: string; openingIds?: string[]; variationId?: string; mixed?: boolean; watch?: boolean; ab?: number; review?: boolean } = $props();
+  let { openingId: openingIdProp, openingIds, variationId: variationIdProp, mixed = false, watch = false, ab, review = false, perfect }: { openingId?: string; openingIds?: string[]; variationId?: string; mixed?: boolean; watch?: boolean; ab?: number; review?: boolean; perfect?: string[] } = $props();
 
   // Wiederholen (#/review): fällige Linien einzeln nacheinander; die aktuelle Linie ersetzt die Route-Parameter
   let rq = $state<ReviewQueue | null>(untrack(() => (review ? buildQueue(dueVariations(progress)) : null)));
@@ -43,6 +45,13 @@
   let score = $state<Score | undefined>();
   let engineReady = $state(engine.isReady);
   let engineFailed = $state(engine.failed);
+  // Perfektionieren (C2), Logik weiter unten
+  let pItems = $state<Variation[]>([]);
+  let pNames = $state<Record<string, string>>({});
+  let pSession = $state<PerfectSession | null>(null);
+  let pCur = $state<Variation | null>(null);
+  /** Keine Hilfen: Perfektionieren läuft (Versuch und Ergebnis). Ohne Tipps, Kommentare, Pfeile, Bewertungsleiste und KI-Chat; die Analyse danach ist frei. */
+  const noAssist = $derived(!!perfect && mode === 'train');
 
   const offStatus = engine.onStatus(() => {
     engineReady = engine.isReady;
@@ -57,7 +66,7 @@
 
   // Daten laden, sobald sich die Route ändert
   $effect(() => {
-    const [oid, vid, mx, oids] = [openingId, variationId, mixed, openingIds];
+    const [oid, vid, mx, oids, pids] = [openingId, variationId, mixed, openingIds, perfect];
     error = '';
     (async () => {
       try {
@@ -71,6 +80,8 @@
           const v = opening.variations.find((x) => x.id === vid);
           if (!v) throw new Error(`Variation ${vid} nicht gefunden`);
           startVariation(v);
+        } else if (pids) {
+          await startPerfectSession(pids);
         }
       } catch (e) {
         if (review && rq) {
@@ -90,6 +101,7 @@
     mode = 'train';
     flipped = t.side === 'b';
     score = undefined;
+    ideaShapes = null; // festgehaltene Plan-Pfeile der vorigen Linie nicht mitnehmen
   }
 
   function startVariation(v: Variation) {
@@ -112,7 +124,7 @@
 
   // Bewertungsleiste im Training
   $effect(() => {
-    if (!trainer || mode !== 'train') return;
+    if (!trainer || mode !== 'train' || noAssist) return;
     const fen = watch ? (viewPos?.fen ?? trainer.fen) : trainer.fen;
     const c = engine.cached(fen);
     if (c?.lines[0]) score = c.lines[0].score;
@@ -134,15 +146,16 @@
 
   // Sterne speichern, sobald eine Zugfolge geschafft ist
   $effect(() => {
-    if (trainer?.phase !== 'done' || watch) return;
+    if (trainer?.phase !== 'done' || watch || perfect) return; // Perfektionieren speichert selbst (unten)
     const t = trainer;
     untrack(() => t.ends.forEach((e) => record(e.opening, e.variation, { stars: t.stars, errors: t.errors, hints: t.hints, mode: review ? 'review' : mixed ? 'mixed' : ab !== undefined ? 'weak' : 'train', wrongPlies: [...t.wrongPlies], rightPlies: [...t.rightPlies] })));
   });
 
   // Was am Ende gezeigt wird
   const finished = $derived.by((): { title: string; summary: Summary } | null => {
-    if (!trainer || trainer.phase !== 'done') return null;
+    if (!trainer || trainer.phase === 'play') return null;
     if (variation) return { title: variation.title, summary: variation.summary };
+    if (perfect && pCur) return { title: perfectTitle(pCur), summary: pCur.summary };
     const ref = trainer.ends[0] && mixedData?.variations[`${trainer.ends[0].opening}/${trainer.ends[0].variation}`];
     return ref ? { title: `${ref.opening_name}: ${ref.title}`, summary: ref.summary } : null;
   });
@@ -167,6 +180,7 @@
   });
 
   function next() {
+    if (perfect) return perfectNext();
     if (review && rq) {
       revItem = advance(rq);
       return;
@@ -184,6 +198,7 @@
   }
 
   function restart() {
+    if (perfect) return pCur && startPerfect(pCur);
     if (variation) startVariation(variation);
     else newMixedRound();
   }
@@ -225,14 +240,14 @@
     return {
       fen: trainer.fen,
       turnColor: (g.turn() === 'w' ? 'white' : 'black') as 'white' | 'black',
-      movable: trainer.phase !== 'play' ? undefined : progress.settings.bothSides ? ('both' as const) : sideColor,
+      movable: trainer.phase !== 'play' ? undefined : progress.settings.bothSides && !perfect ? ('both' as const) : sideColor,
       dests: dests(g),
       lastMove: trainer.lastMove,
       check: g.isCheck(),
       shapes: ideaShapes ?? trainer.shapes,
       badge: trainer.badge,
       version: trainer.version,
-      premove: !progress.settings.bothSides,
+      premove: !progress.settings.bothSides || !!perfect,
     };
   });
 
@@ -351,6 +366,14 @@
         rest: '',
       };
     }
+    // Perfektionieren: nur ✓ oder ✗ (der Fehler kommt mit dem richtigen Zug vom Trainer), am Ende „Perfekt!“
+    if (perfect && pSession && trainer.phase !== 'failed') {
+      if (trainer.phase === 'done') {
+        const all = isComplete(pSession);
+        return { kind: 'done' as const, title: all ? 'Alles perfekt!' : 'Perfekt!', lead: all ? summaryText(pSession, Date.now()) : `Es war „${finished?.title ?? ''}“.`, rest: '' };
+      }
+      if (trainer.feedback?.kind !== 'good') return { kind: 'info' as const, title: 'Ohne Hilfen', lead: 'Der erste Fehler beendet den Versuch.', rest: '' };
+    }
     const f = trainer.feedback;
     if (trainer.phase === 'done') {
       return { kind: 'done' as const, title: 'Zugfolge geschafft!', ...concise(f?.kind === 'good' ? f.text : '') };
@@ -399,7 +422,9 @@
         ? variation.title
         : finished
           ? finished.title
-          : 'Welche Linie ist es?',
+          : perfect && pSession
+            ? `Variante ${position(pSession)} von ${pSession.keys.length}`
+            : 'Welche Linie ist es?',
   );
   const heading2 = $derived(reviewHidden ? 'Welche Linie ist es?' : heading);
   const canExplain = $derived((!!variation || !!finished) && !reviewHidden);
@@ -416,13 +441,85 @@
   });
 
   // Zuletzt geübt: eine Variation direkt, im gemischten Modus das Opening bzw. alles
-  const seen = $derived(lastSeen(mixed ? (openingId ? `${openingId}/` : '') : `${openingId}/${variationId}`));
-  const crumb = $derived(mixed ? (opening ? `${opening.name} · gemischt` : openingIds ? 'Gemischt' : 'Alle Openings · gemischt') : (opening?.name ?? ''));
+  const seen = $derived(lastSeen(perfect ? (perfect.length === 1 ? `${perfect[0]}/` : '') : mixed ? (openingId ? `${openingId}/` : '') : `${openingId}/${variationId}`));
+  const crumb = $derived(perfect ? (opening ? `${opening.name} · perfektionieren` : 'Perfektionieren') : mixed ? (opening ? `${opening.name} · gemischt` : openingIds ? 'Gemischt' : 'Alle Openings · gemischt') : (opening?.name ?? ''));
   // „Gemischt: Pirc, Danish Gambit und 3 weitere“ (nur bei einer Auswahl aus mehreren Openings)
   const pickSummary = $derived.by(() => {
     if (!openingIds || !mixedData) return '';
     const names = openingIds.map((id) => openingNames[id] ?? id);
     return names.length <= 2 ? names.join(', ') : `${names.slice(0, 2).join(', ')} und ${names.length - 2} weitere`;
+  });
+
+  // ---------- Perfektionieren (C2) ----------
+  // Zufällige Variante aus der Auswahl, Titel bis zum Ende verborgen, ohne Hilfen; der erste Fehler beendet den Versuch.
+  // Die Sitzung (Logik in perfect-core.ts) liegt im sessionStorage und überlebt Neuladen und Seitenwechsel.
+  const pKey = (v: Variation) => `${v.opening}/${v.id}`;
+  const pSel = $derived(selectionKey(perfect ?? []));
+  const perfectTitle = (v: Variation) => ((perfect?.length ?? 0) > 1 ? `${pNames[v.opening] ?? v.opening}: ${v.title}` : v.title);
+  const pDots = $derived(pSession ? dotStates(pSession, (k) => !!progress.variations[k]?.perfect) : []);
+  const pAll = $derived(!!pSession && isComplete(pSession));
+  const pPick = $derived.by(() => {
+    const names = (perfect ?? []).map((id) => pNames[id] ?? id);
+    return names.length <= 2 ? names.join(', ') : `${names.slice(0, 2).join(', ')} und ${names.length - 2} weitere`;
+  });
+
+  function storePerfect(s: PerfectSession) {
+    pSession = s;
+    try {
+      saveSession(sessionStorage, pSel, $state.snapshot(s) as PerfectSession);
+    } catch {
+      /* kein sessionStorage */
+    }
+  }
+
+  async function startPerfectSession(ids: string[]) {
+    if (!ids.length) throw new Error('Keine Openings ausgewählt.');
+    const os = await Promise.all(ids.map((id) => api.opening(id)));
+    opening = os.length === 1 ? os[0] : null;
+    pNames = Object.fromEntries(os.map((o) => [o.id, o.name]));
+    pItems = os.flatMap((o) => o.variations);
+    if (!pItems.length) throw new Error('Keine Variationen vorhanden.');
+    const keys = pItems.map(pKey);
+    let stored: PerfectSession | null = null;
+    try {
+      stored = loadSession(sessionStorage, pSel, keys);
+    } catch {
+      /* kein sessionStorage */
+    }
+    storePerfect(openSession(stored, keys, Date.now()));
+    perfectNext();
+  }
+
+  function startPerfect(v: Variation) {
+    pCur = v;
+    variation = null; // Titel bleibt bis zum Ende verborgen
+    conceptOpen = false;
+    startTrainer(new Trainer(variationTree(v), { side: v.side, mixed: false, start: v.start, assist: false, strict: true }));
+  }
+
+  /** Nächste Variante; ist alles perfekt, beginnt die Sitzung von vorn („Alle nochmal“). */
+  function perfectNext() {
+    if (!pSession) return;
+    if (isComplete(pSession)) storePerfect(restartSession(pSession, Date.now()));
+    const key = pickNext(pSession!);
+    const v = pItems.find((x) => pKey(x) === key);
+    if (v) startPerfect(v);
+  }
+
+  // Ergebnis speichern (perfekt = heute, gescheitert = failed) und in der Sitzung vermerken
+  $effect(() => {
+    const t = trainer;
+    const ph = t?.phase;
+    if (!perfect || !t || !pCur || (ph !== 'done' && ph !== 'failed')) return;
+    untrack(() => {
+      const v = pCur!;
+      record(v.opening, v.id, { stars: t.stars, errors: t.errors, hints: t.hints, mode: 'perfect', failed: ph === 'failed', wrongPlies: [...t.wrongPlies], rightPlies: [...t.rightPlies] });
+      if (pSession) storePerfect(finishAttempt(pSession, pKey(v), ph === 'done', Date.now()));
+    });
+  });
+  // Uhr anhalten, wenn die Seite verlassen wird
+  onDestroy(() => {
+    if (pSession) storePerfect(pause(pSession, Date.now()));
   });
 </script>
 
@@ -434,6 +531,7 @@
   {#if !reviewHidden && opening?.parent}› <a href="#/o/{opening.parent}">{opening.parent_name}</a>{/if}
   {#if !reviewHidden && opening}› <a href="#/o/{opening.id}">{opening.name}</a>{/if}
   {#if mixed}› <span>Gemischt</span>{/if}
+  {#if perfect}› <span>Perfektionieren</span>{/if}
 </nav>
 
 {#if error}
@@ -462,6 +560,12 @@
           <a href="#/mixed/s/{openingIds.map(encodeURIComponent).join(',')}">Auswahl ändern</a>
         </p>
       {/if}
+      {#if perfect && perfect.length > 1}
+        <p class="pick">
+          Perfektionieren: {pPick}
+          <a href="#/mixed/s/{perfect.map(encodeURIComponent).join(',')}">Auswahl ändern</a>
+        </p>
+      {/if}
       {#if canExplain}
         <ConceptPanel
           title={heading2}
@@ -474,7 +578,7 @@
         />
       {:else}
         <h2 class="title">{heading2}</h2>
-        <p class="intro">{review ? 'Spiel die Linie aus dem Gedächtnis.' : 'Du weißt nicht, welche Variation kommt. Reagiere einfach auf den Gegner.'}</p>
+        <p class="intro">{review ? 'Spiel die Linie aus dem Gedächtnis.' : perfect ? 'Erkenne sie am Zug des Gegners und spiel sie fehlerfrei.' : 'Du weißt nicht, welche Variation kommt. Reagiere einfach auf den Gegner.'}</p>
       {/if}
     </aside>
 
@@ -486,7 +590,7 @@
           <div class="txt">
             <p>
               {#if coach.title}<b>{coach.title}</b>{/if}
-              {#if coach.kind === 'done'}
+              {#if coach.kind === 'done' && !perfect}
                 <span class="stars" aria-label="{trainer.stars} von 3 Sternen">{'★'.repeat(trainer.stars)}{'☆'.repeat(3 - trainer.stars)}</span>
                 <span class="mute">{trainer.errors} Fehler · {trainer.hints} Tipps</span>
               {/if}
@@ -516,7 +620,7 @@
       {/if}
 
       <div class="brow">
-        <EvalBar {score} turn={board.turnColor === 'white' ? 'w' : 'b'} {flipped} />
+        {#if noAssist}<span aria-hidden="true"></span>{:else}<EvalBar {score} turn={board.turnColor === 'white' ? 'w' : 'b'} {flipped} />{/if}
         <Board {...board} orientation={flipped ? 'black' : 'white'} {onmove} />
       </div>
 
@@ -524,7 +628,7 @@
         <div class="ctrl under">
           <a class="btn pri" href="#/o/{openingId}/v/{variationId}">Jetzt selbst spielen <span aria-hidden="true">→</span></a>
         </div>
-      {:else if mode === 'train' && trainer.phase === 'play'}
+      {:else if mode === 'train' && trainer.phase === 'play' && !noAssist}
         <div class="ctrl under">
           <button onclick={() => trainer!.hint()} disabled={!trainer.userTurn || view !== null}>Tipp</button>
           <button onclick={() => trainer!.showMove()} disabled={!trainer.userTurn || view !== null}>Zug zeigen</button>
@@ -540,6 +644,7 @@
       <div class="card">
         {#if mode === 'train'}
           {@const total = trainer.myMovesTotal}
+          {#if perfect && pSession}<PerfectProgress dots={pDots} fresh={pSession.last} />{:else}
           <header class="phead">
             <div class="pline">
               {#if watch}
@@ -552,6 +657,7 @@
             </div>
             <div class="bar"><i style:width="{watch ? (navCur / Math.max(1, plies)) * 100 : (trainer.myMovesDone / Math.max(1, total)) * 100}%"></i></div>
           </header>
+          {/if}
           <div class="scroll">
             <ol class="mtable" aria-label="Gespielte Züge">
               {#each rows as r}
@@ -590,13 +696,20 @@
 
         <footer class="actions">
           {#if mode === 'analysis' && ana}
-            <button class="pri" onclick={next}>{mixed ? 'Nächste Runde' : 'Nächste Variation'}</button>
+            <button class="pri" onclick={next}>{perfect ? (pAll ? 'Alle nochmal' : 'Nächste Variante') : mixed ? 'Nächste Runde' : 'Nächste Variation'}</button>
             <div class="two">
               <button onclick={() => ana!.goto(ana!.reference.length)}>Endstellung</button>
               <button onclick={restart}>Nochmal</button>
             </div>
           {:else if watch}
             <button class="ghost" onclick={() => go(0)}>Von vorn</button>
+          {:else if perfect}
+            {#if trainer.phase === 'play'}
+              <button class="ghost" onclick={restart}>Neu starten</button>
+            {:else}
+              <button class="pri" onclick={next}>{pAll ? 'Alle nochmal' : 'Nächste Variante'}</button>
+              {#if trainer.phase === 'failed'}<button onclick={restart}>Diese nochmal</button>{:else}<button onclick={toAnalysis}>Zur Analyse</button>{/if}
+            {/if}
           {:else if trainer.phase === 'done'}
             <button class="pri" onclick={toAnalysis}>Zur Analyse</button>
             <div class="two">
