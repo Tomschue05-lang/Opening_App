@@ -24,13 +24,13 @@ Stand 19.12.2026, geplant auf dem Stand von `main` (746d886). **Was** die App le
 | B3 | Variationsvorschau ab der Abweichung | – | S | ✅ |
 | B4 | Hilfe-Fenster statt Fußnote, kleinere leere Zugliste | – | S | ✅ |
 | **E** | **Design-Überarbeitung (vor den neuen Seiten)** | | | |
-| E1 | ⚠ Design-Audit und Zielbild, Nutzer entscheidet | A1 | M | 🟡 auf `feature/e1-design-audit`, entschieden: Training nach C |
+| E1 | ⚠ Design-Audit und Zielbild, Nutzer entscheidet | A1 | M | ✅ entschieden: Training nach C |
 | E2 | Design-Tokens und Aufräumen nach Audit | E1 | M | ⬜ |
-| E3 | App-Leiste mit Navigation zu den Modi | E2 | M | ⬜ (vorgezogen mit E6 auf `feature/e-design-c-training`) |
+| E3 | App-Leiste mit Navigation zu den Modi | E2 | M | ✅ App-Leiste nach Entwurf C (mit PillTabs-Slider) |
 | **C** | **Lernmodi** | | | |
 | C1 | Gemischt üben mit Auswahl der Openings | A2 | M | ✅ |
-| C2 | Perfektionieren-Modus | A2, C1 | L | 🟡 auf `feature/c2-perfektionieren` |
-| C3 | Heute fällig: verteilte Wiederholung | A2, C1 | M | 🟡 auf `feature/c3-wiederholung` |
+| C2 | Perfektionieren-Modus | A2, C1 | L | ✅ |
+| C3 | Heute fällig: verteilte Wiederholung | A2, C1 | M | ✅ |
 | C4 | Schwachstellen üben | A2 | M | ✅ |
 | C5 | Erst ansehen, dann spielen | – | M | ✅ |
 | C6 | Plan-Quiz (optional) | – | M | ⬜ |
@@ -44,11 +44,17 @@ Stand 19.12.2026, geplant auf dem Stand von `main` (746d886). **Was** die App le
 | **E** | **Design: Seiten neu** | | | |
 | E4 | Startseite neu: „Heute“ und bessere Kacheln | E2, B2, C3 | M | ⬜ |
 | E5 | Opening-Seite neu: Aktionen und Status je Variation | E2, B2, B3, C2 | M | ⬜ |
-| E6 | Trainingsseite Feinschliff | E2 | M | ⬜ |
+| E6 | Trainingsseite Feinschliff | E2 | M | 🟡 Layout nach Entwurf C ist in main, Feinschliff offen |
 | **F** | **Wünsche von Tom (19.12.2026)** | | | |
-| F1 | ⚠ KI-Chat als zweiter Tab der rechten Karte (Qwen lokal, mit Stockfish) | – | L | ⬜ |
-| F2 | „Erst ansehen“ als Button wie „Tipp“ und „Zug zeigen“ | – | S | 🟡 auf `feature/f2-ansehen-button` |
-| F3 | Streak-Flammen: Tage in Folge (rot), Linien in Folge richtig (blau) | – | M | 🟡 auf `feature/f3-streak-flammen` |
+| F1 | ⚠ KI-Chat als zweiter Tab der rechten Karte (Qwen lokal, mit Stockfish) | – | L | ✅ |
+| F2 | „Erst ansehen“ als Button wie „Tipp“ und „Zug zeigen“ | – | S | ✅ |
+| F3 | Streak-Flammen: Tage in Folge (rot), Linien in Folge richtig (blau) | – | M | ✅ |
+| **G** | **Wünsche von Tom, Runde 2 (19.12.2026)** | | | |
+| G1 | Gemischt üben: Center Game als normales Opening wie Alien Gambit | – | S | ⬜ |
+| G2 | Gemischt üben: Kacheln schmaler und runder | – | S | ⬜ |
+| G3 | Tab „Perfektionieren“ führt direkt ins Perfektionieren | C2 | S | ⬜ |
+| G4 | Trainingsseite bleibt in kleineren Fenstern zentriert und ausgerichtet | – | M | ⬜ |
+| G5 | Sicherheit: Sofortmaßnahmen aus docs/CYBERSECURITY_FINDINGS.md (S1, S2, S3, S8) | – | M | ⬜ |
 
 **Empfohlene Reihenfolge:** A1 → A2 → B1–B4 → E1 → E2 → E3 → C1 → C2 → C3 → D1 → D3 → D2 → D4 → D5 → E4 → E5 → C4 → E6 → D6 → C5 → C6.
 Das Design-Audit kommt früh, damit die neuen Seiten (Auswahl, Perfektionieren, Maia) gleich im neuen Design entstehen und nicht doppelt gebaut werden.
@@ -506,3 +512,50 @@ Braucht E2.
 - Steigt eine Zahl, poppt sie federnd; bei reduzierter Bewegung ohne Animation. Bestwerte im Tooltip.
 - Logik in `streak-core.ts` mit Tests, eigener `localStorage`-Schlüssel `opening-trainer-streak`.
 - Branch: `feature/f3-streak-flammen`.
+
+---
+
+## G: Wünsche von Tom, Runde 2 (19.12.2026)
+
+Jede Task bekommt ihren eigenen Branch `feature/g<n>-<kurzname>` von `origin/main`. Größen in `rem`, Umbrüche über Breakpoints, keine festen Pixelwerte (Ausnahme: 1px-Linien, Media-Query-Grenzen).
+
+### G1 Center Game auf „Gemischt üben“ wie ein normales Opening
+- Auf der Seite „Gemischt üben“ ([MixedPick.svelte](../frontend/src/pages/MixedPick.svelte)) steht Center Game heute eingerückt mit einem Strich unter dem Danish Gambit.
+- **Soll:** Center Game steht als eigene, normale Zeile/Kachel da, **genau wie Alien Gambit** bei der Caro-Kann. Gleiche Darstellung für alle Openings mit `parent` (`center-game`, `alien-gambit`, `sicilian-alapin`).
+- Die Zuordnung zum Eltern-Opening in `opening.toml` bleibt; es geht nur um die Darstellung auf dieser Seite.
+
+**Fertig, wenn** alle drei Unter-Openings auf „Gemischt üben“ einheitlich aussehen und Auswahl und Start unverändert funktionieren.
+
+### G2 Gemischt üben: Kacheln moderner
+- Die Opening-Kacheln auf „Gemischt üben“ werden **schmaler** (geringere maximale Breite bzw. mehr Spalten im Raster) und **stärker abgerundet** (größerer `border-radius`, passend zu den Karten der Trainingsseite, ca. 1.25rem).
+- Farben, Schatten und Radien aus den Variablen in `frontend/src/app.css`; hell und dunkel prüfen.
+
+**Fertig, wenn** die Kacheln schmaler und runder sind und auf breit, mittel (≤ 1100px) und schmal (≤ 760px) ordentlich umbrechen.
+
+### G3 Tab „Perfektionieren“ führt direkt ins Perfektionieren
+- Heute: Der Tab in der App-Leiste ([AppBar.svelte](../frontend/src/components/AppBar.svelte)) zeigt auf `#/perfect`. Der Router macht daraus die Auswahlseite „Gemischt üben“ (`page: 'pick'`), erst ein Button dort startet das Perfektionieren.
+- **Soll (Entscheidung des Nutzers):** keine eigene Startseite. Der Tab startet direkt das Perfektionieren:
+  - Ohne IDs ([router.svelte.ts](../frontend/src/lib/router.svelte.ts)): `#/perfect` = Perfektionieren über **alle** Openings, also wie `#/perfect/<alle IDs>`. Alternativ die zuletzt gewählte Auswahl, falls vorhanden.
+  - Die Umleitung auf die Auswahl entfällt. „Auswahl ändern“ in der linken Kachel führt weiterhin zur Auswahl.
+  - Der Tab ist auf allen Perfektionieren-Seiten aktiv markiert.
+
+**Fertig, wenn** ein Klick auf „Perfektionieren“ sofort eine Variante zum Perfektionieren startet.
+
+### G4 Trainingsseite in kleineren Fenstern zentriert
+- Ist das Fenster nicht maximiert (z. B. Safari mit halber Bildschirmbreite oder geringerer Höhe), verrutschen linke Kachel, Brett und rechte Kachel und sind nicht mehr bündig.
+- **Soll:** Die drei Spalten bleiben als Gruppe **zentriert**, oben bündig, und die linke und die rechte Kachel bleiben gleich hoch (wie in main). Zwischen den Breakpoints keine Lücken oder Überlappungen. Das Brett wird kleiner, statt dass Spalten herausrutschen.
+  - Bereich: `.wrap`, `--bs`, `--side`, `--side-r`, `--gap` und die Media-Queries in [TrainPage.svelte](../frontend/src/pages/TrainPage.svelte). Die App-Leiste soll bei schmalen Fenstern nicht umbrechen oder abgeschnitten werden.
+  - Größen in `rem`, `vw`/`dvh` und `clamp()`, keine festen Pixel.
+- Prüfen mit Fenstergrößen z. B. 1710×1000, 1440×900, 1280×800, 1100×800, 900×900, 760×900, 390×844 (Screenshots).
+
+**Fertig, wenn** bei allen genannten Größen die Spalten zentriert und bündig sind und nichts abgeschnitten wird.
+
+### G5 Sicherheit: Sofortmaßnahmen
+Aus [CYBERSECURITY_FINDINGS.md](CYBERSECURITY_FINDINGS.md), Abschnitt 5, Punkt 1:
+- S1: `TrustedHostMiddleware` (127.0.0.1, localhost) und `Origin`-Prüfung bei POST.
+- S2: `CLAUDE_MAX_TOKENS` auf ca. 2000, Verlauf serverseitig kürzen.
+- S3: Grenzen in `MaiaMoveRequest` (`restrict`, `weights`, `elo`) und `BookLineRequest.moves`.
+- S8: `esc` in `lib/markdown.ts` auch für `"` und `'`, Test mit XSS-Eingaben für `renderAnswer`.
+
+**Fertig, wenn** Tests für alle vier Punkte grün sind und die App wie bisher läuft.
+
