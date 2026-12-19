@@ -1,4 +1,4 @@
-/* Grundlayout und Farben (aus der POC übernommen). Feinschliff am Design folgt später. */
+/* Grundlayout, Farben und Komponenten. Beschreibung des Designs: docs/ANFORDERUNGEN.md, Abschnitt 10. */
 :root {
   color-scheme: light dark;
   --bg: light-dark(#ffffff, #0f1513);
@@ -28,7 +28,7 @@
 :root[data-theme='dark'] {
   color-scheme: dark;
 }
-/* Beim Wechsel des Modus kein Überblenden: theme.svelte.ts lässt das neue Schema als Kreis aufziehen */
+/* Beim Wechsel des Modus kein Überblenden: theme.svelte.ts lässt das neue Schema wellig wie Wasser aufziehen */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;

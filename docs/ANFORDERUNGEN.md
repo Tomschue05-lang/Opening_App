@@ -199,25 +199,109 @@ Ein **Elo-Regler** in den Einstellungen steuert die Ebenen 1 und 2.
 
 ## 10. Design und Oberfläche
 
-- Das Design wird gemeinsam verfeinert. Grundlage sind Farben und Layout der POC (grünes Brett, helles und dunkles Farbschema).
-- **Bewegung und Details** (19.12.2026, nach einem Referenzvideo des Nutzers zu „High Craft Transitions“):
-  - Buttons als **Pillen** mit weichem Schatten, die beim Klick leicht eindrücken. Der Hauptbutton ist eine dunkle Pille (im dunklen Modus hell) mit Pfeil „→“, der beim Hover nach rechts rückt.
-  - **Kein Magnet-Effekt:** Buttons folgen dem Mauszeiger nicht (vom Nutzer am 19.12.2026 wieder entfernt).
-  - **Kein Liquid Glass:** Ausprobiert am 19.12.2026 (Glas beim Hover, auf die Maus reagierend, mit Lichtbrechung; auch für Schalter und Filter-Pille) und vom Nutzer **komplett zurückgenommen**. Beim Hover gibt es stattdessen dezente Zustände: Buttons bekommen einen kräftigeren Rand bzw. der Hauptbutton einen größeren Schatten, Kacheln und Variationen heben sich leicht mit Schatten an.
-  - **Toggle squash:** Schalter (Hell/Dunkel, „Auch die Züge des Gegners selbst ziehen“, Stockfish-Pfeile) stauchen den Knopf beim Drücken und gleiten federnd um.
-  - **Dark mode wipe:** Beim Wechsel des Modus breitet sich das neue Farbschema vom Klickpunkt aus **wie Wasser**: als Tropfen mit unregelmäßig welligem, schwappendem Rand, nicht als symmetrischer Kreis. Die Wellen sind bei jedem Klick etwas anders.
-  - **Search expand:** Die Suchleiste ist eine Pille, die sich beim Fokus verbreitert und mit einem weichen Ring anhebt.
-  - **Tap pill glide:** Beim Filter Alle/Weiß/Schwarz gleitet die helle Pille zur gewählten Option.
-  - **Skeleton handoff:** Während des Ladens erscheinen schimmernde Platzhalter, danach blendet der Inhalt weich ein.
-  - **Checkmark draw:** Bei „Zugfolge geschafft!“ zeichnet sich ein Häkchen im Kreis.
-  - Wer im System „Bewegung reduzieren“ eingestellt hat, bekommt alles ohne Animation.
-- Bereits getroffene Entscheidungen des Nutzers:
-  - kompakte Kacheln auf der Startseite (siehe 3.1),
-  - Button „Alle Openings gemischt üben“ in der Zeile der Überschrift,
-  - kein Notationshinweis am Seitenende.
-  - Opening-Seite: „Alle Variationen gemischt üben“ genauso in der Zeile der Überschrift wie auf der Startseite. Beide Buttons in der Kopfzeile sind nur so hoch wie die Überschrift, genauer: wie die sichtbare Schrift (Oberkante der Großbuchstaben bis Grundlinie), und bleiben in jeder Fenstergröße bündig mit ihr, auch im maximierten Fenster. Der Untertitel hat etwas mehr Abstand zur Überschrift.
-  - **Relative Größen:** alle Größen in `rem`. Die Grundschrift skaliert mit der Bildschirmbreite (ca. 14–18 px).
-- Bei Änderungen an der Oberfläche will der Nutzer **erst eine Vorschau sehen**, bevor committet und gepusht wird.
+Stand 19.12.2026. Dieser Abschnitt beschreibt das verbindliche Aussehen und Verhalten der Oberfläche. Neue Seiten und Komponenten halten sich daran; Änderungen am Design werden hier nachgetragen. Die zentralen Stile liegen in [frontend/src/app.css](../frontend/src/app.css).
+
+### 10.1 Grundsätze ✅
+- **Ruhig, hell, funktional:** viel Weißraum, wenige Farben, Grün als Akzent. Farben und Layout stammen aus der POC (grünes Brett, helles und dunkles Farbschema).
+- **Details mit Bewegung, aber dezent:** kleine, federnde Übergänge machen die Oberfläche hochwertig, ohne abzulenken. Vorbild war ein Referenzvideo des Nutzers zu „High Craft Transitions“ (siehe 10.7).
+- **Relative Größen:** alle Größen in `rem`, nicht in `px` (Ausnahme: 1px-Haarlinien und Media-Query-Breakpoints). Die Grundschrift skaliert mit der Bildschirmbreite: `clamp(0.875rem, 0.5rem + 0.6vw, 1.125rem)`, also etwa 14–18 px, rund 16 px bei 1280–1440 px Breite.
+- **Bei Änderungen an der Oberfläche** will der Nutzer **erst eine Vorschau sehen**, bevor committet und gepusht wird.
+
+### 10.2 Farben und Farbschema ✅
+- **Hell und dunkel:** Alle Farben sind als Paar definiert (`light-dark()`). Ohne eigene Wahl gilt die Systemeinstellung; mit dem Schalter (10.5) wird `data-theme="light|dark"` an `<html>` gesetzt und im `localStorage` gespeichert (`opening-trainer-theme`). Ein kleines Skript in `index.html` setzt die Wahl schon vor dem ersten Zeichnen, damit nichts aufblitzt.
+
+| Variable | Hell | Dunkel | Verwendung |
+|---|---|---|---|
+| `--bg` | #ffffff | #0f1513 | Seitenhintergrund |
+| `--ink` | #121a16 | #e8efe9 | Text, Hauptbutton-Fläche |
+| `--mute` | #5a665f | #9aa8a0 | Nebentext, Platzhalter, Metadaten |
+| `--line` | #dde3df | #26302b | Rahmen, Trennlinien, leere Balken |
+| `--panel` | #f3f6f4 | #161f1b | Kacheln, Panels, normale Buttons |
+| `--acc` | #1d5c43 | #6cc79b | Akzent: Links, eingeschaltete Schalter, Fortschritt, Fokus der Suche |
+| `--accbg` | #e3f1ea | #16382a | Hintergrund von Tags |
+| `--good` / `--bad` / `--warn` | grün / rot / orange | heller | Feedback, Sterne (`--warn`) |
+| `--plan` / `--threat` | grün / dunkelrot | heller | eigene Ideen / Ideen des Gegners; `--plan` auch Fokusrahmen |
+
+- **Schatten:** `--shadow-sm` (Buttons, Variationen beim Hover) und `--shadow-lg` (Hauptbutton, Kacheln beim Hover), beide weich und mehrlagig.
+- **Kein farbiger Seitenhintergrund**, keine Verläufe auf Flächen.
+
+### 10.3 Schrift ✅
+- **Fließtext:** Inter (Fallback system-ui), 1rem, Zeilenhöhe 1.55.
+- **Überschriften:** Inter Tight, fett. `h1` skaliert mit `clamp(1.875rem, 4vw, 2.75rem)`, `h2` 1.375rem, `h3` 0.9375rem halbfett.
+- **Buttons:** Inter halbfett, 0.9375rem. **Tags:** 0.8125rem halbfett.
+- **Untertitel** (`.sub`): gedämpfte Farbe, höchstens 70 Zeichen breit.
+- **Züge** in deutscher Notation (siehe 1.); Zugnummern gedämpft.
+
+### 10.4 Layout ✅
+- **Inhaltsbreite** höchstens 77.5rem, mittig; seitlicher Abstand 4vw (mindestens 1rem).
+- **Kopfleiste** über jeder Seite: rechts der Hell/Dunkel-Schalter.
+- **Kopfzeile der Übersichtsseiten** (Startseite, Opening-Seite): Überschrift links, Hauptbutton rechts **in derselben Zeile**. Der Button ist genau so hoch wie die sichtbare Schrift der Überschrift (Oberkante der Großbuchstaben bis Grundlinie, per `text-box: trim-both cap alphabetic`) und bleibt in jeder Fenstergröße bündig, auch im maximierten Fenster. Darunter der Untertitel mit etwas mehr Abstand (1.125rem). Auf sehr schmalen Bildschirmen rutscht der Button unter die Überschrift.
+- **Werkzeugzeile** unter der Kopfzeile: links die Suchleiste, rechts (Startseite) der Filter Alle/Weiß/Schwarz.
+- **Startseite:** Kacheln im Raster, mindestens 17.5rem breit, Abstand 1rem.
+- **Opening-Seite:** Brotkrumen-Link oben, Variationen als Liste nach Gruppen.
+- **Trainingsseite:** links Brett mit Bewertungsleiste, rechts das Panel mit Linie, Feedback und Buttons.
+
+### 10.5 Komponenten ✅
+
+**Buttons**
+- Alle Buttons sind **Pillen** (vollständig abgerundet), mindestens 2.75rem hoch, mit weichem Schatten.
+- **Normaler Button:** Fläche `--panel`, 1px-Rahmen `--line`. Hover: Rahmen etwas kräftiger.
+- **Hauptbutton** (`.pri`): dunkle Pille (`--ink`) mit heller Schrift, im dunklen Modus umgekehrt hell mit dunkler Schrift; größerer Schatten, beim Hover noch etwas mehr. Die Hauptbuttons in der Kopfzeile tragen einen Pfeil „→“, der beim Hover ein Stück nach rechts rückt.
+- **Klick:** Der Button drückt sich federnd leicht ein (auf 96 %).
+- **Deaktiviert:** halb durchsichtig, ohne Schatten.
+
+**Schalter** (Hell/Dunkel, „Auch die Züge des Gegners selbst ziehen“, „Top-4-Züge von Stockfish anzeigen“)
+- Pillenförmige Schiene, weißer runder Knopf mit kleinem Schatten. Aus: Schiene grau, Knopf links. An: Schiene grün (`--acc`), Knopf rechts.
+- **Toggle squash:** Beim Drücken wird der Knopf länger (×1.4), beim Loslassen gleitet er federnd auf die andere Seite.
+- **Hell/Dunkel-Schalter:** etwas größer, im Knopf ein Sonnen- bzw. Mond-Symbol; eingeschaltet (dunkel) ist die Schiene dunkelgrau statt grün.
+
+**Suchleiste**
+- Pille mit Lupe links und Tastenkürzel-Hinweis rechts (⌘K bzw. „Strg K“). ⌘K / Strg+K oder `/` springt hinein, Escape leert bzw. verlässt das Feld.
+- **Search expand:** schmal (17rem), beim Fokus oder mit Text breiter (26rem). Beim Fokus grüner Rand, weicher grüner Ring und leichter Schatten, kein eckiger Fokusrahmen.
+- Mit Text erscheint ein runder ×-Knopf zum Leeren.
+- Startseite: „Openings suchen …“; Opening-Seite: „Variationen suchen …“ mit Trefferzahl daneben („9 von 40 Variationen“). Ohne Treffer ein mittiger Hinweis in gedämpfter Farbe.
+
+**Filter Alle / Weiß / Schwarz**
+- Segment-Auswahl als Pille auf leicht grauer Fläche. Die gewählte Option liegt auf einer weißen (im dunklen Modus dunklen) Pille mit Schatten.
+- **Tap pill glide:** Die Pille gleitet federnd zur gewählten Option und passt ihre Breite an.
+
+**Opening-Kacheln** (Startseite)
+- Fläche `--panel`, 1px-Rahmen, Rundung 0.875rem. Inhalt: Tag „Weiß“/„Schwarz“, Name, darunter Anzahl Variationen und gelöst, Fortschrittsbalken (0.25rem, grün).
+- Hover: hebt sich leicht an (0.125rem), größerer Schatten, kräftigerer Rahmen.
+
+**Variationen** (Opening-Seite)
+- Zeilen mit Fläche `--panel`, Rundung 0.75rem: Titel (halbfett), Sterne (orange), Zugvorschau und Länge in Zügen (gedämpft).
+- Hover: rückt leicht nach rechts (0.125rem), kleiner Schatten, kräftigerer Rahmen.
+
+**Tags**: kleine grüne Pillen (`--accbg` / `--acc`), z. B. Seite, „Entwurf“, „mit Weiß“.
+
+**Feedback-Boxen** (Training): abgerundet (0.625rem); richtig = grün getönt mit grünem Rahmen, falsch = rot getönt, Info = neutral mit grauem Rahmen.
+
+**Panels**: Fläche `--panel`, 1px-Rahmen, Rundung 0.75rem.
+
+**Häkchen** (Checkmark draw): Bei „Zugfolge geschafft!“ zeichnet sich links ein grüner Kreis, dann das Häkchen darin.
+
+**Platzhalter** (Skeleton handoff): Solange geladen wird, erscheinen graue Formen in der Größe der späteren Inhalte (Kacheln bzw. Überschrift, Suche und Liste) mit einem wandernden Schimmer. Danach blenden die Inhalte weich ein (aus leichter Unschärfe und von leicht unten); Kacheln nacheinander, je 60 ms versetzt.
+
+### 10.6 Hell/Dunkel-Wechsel ✅
+- **Dark mode wipe wie Wasser:** Beim Klick auf den Schalter breitet sich das neue Farbschema vom Klickpunkt aus als Tropfen mit **unregelmäßig welligem, schwappendem Rand** aus, nicht als symmetrischer Kreis. Vier überlagerte Wellen mit zufälliger Phase und Laufrichtung; am Anfang stark gewellt, zum Ende ruhig, mit leichtem Nachschwappen. Dauer 1,25 s. Die Wellen sind bei jedem Klick etwas anders.
+- Technik: View Transitions API mit animiertem `clip-path: polygon(…)` ([frontend/src/lib/theme.svelte.ts](../frontend/src/lib/theme.svelte.ts)). Browser ohne View Transitions wechseln sofort.
+- Eine noch welligere, „verschachtelte“ Variante mit feiner Kräuselung wurde am 19.12.2026 ausprobiert und vom Nutzer zurückgenommen.
+
+### 10.7 Bewegung ✅
+- **Federkurve** `--spring` (`cubic-bezier(0.34, 1.56, 0.64, 1)`) für alles, was federn soll: Eindrücken, Pfeil, Schalterknopf, Filter-Pille, Anheben beim Hover.
+- **Dauer:** Hover und Klick 0,18–0,25 s, Schalter 0,38 s, Filter-Pille 0,4 s, Einblenden 0,5 s, Häkchen 0,6 + 0,35 s.
+- Übernommen aus dem Referenzvideo: Toggle squash, Dark mode wipe, Search expand, Tap pill glide, Skeleton handoff, Checkmark draw, Buttons im Stil „Get started →“. Nicht übernommen, weil es in der App kein Gegenstück gibt: u. a. Hold to confirm, Origin aware menu, Velocity tilt, Liquid heart, Number odometer, Text decode, Drag lift, Avatar fan-out, Toast stack, Swipe actions, Carousel depth, Delete collapse.
+- **Barrierefreiheit:** Wer im System „Bewegung reduzieren“ eingestellt hat, bekommt alles ohne Animation (auch den Hell/Dunkel-Wechsel). Tastatur-Fokus ist überall sichtbar (3px-Rahmen in `--plan`, bei der Suche der grüne Ring). Schalter sind als `role="switch"`, der Filter als `radiogroup` ausgezeichnet.
+
+### 10.8 Verworfen (nicht wieder einbauen, außer der Nutzer fragt danach)
+- **Magnet-Effekt:** Buttons folgten dem Mauszeiger ein Stück; am 19.12.2026 entfernt.
+- **Liquid Glass:** Glas beim Hover (auch mausgesteuert mit Lichtbrechung, Glanz und Verformung) sowie Glas-Linsen bei Schaltern und Filter-Pille; am 19.12.2026 komplett zurückgenommen, ebenso die farbigen Flächen im Seitenhintergrund, die dafür nötig waren.
+- **Seitenleiste und Startseite mit Platzhalter-Icon** (siehe 3.4).
+- **Notationshinweis** am Seitenende.
+
+### 10.9 Offen ⬜
+- Das Design wird weiter gemeinsam verfeinert, insbesondere Trainings- und Analyseseite (Brett, Bewertungsleiste, Zugliste), die noch weitgehend dem Stand der POC entsprechen.
 
 ---
 
