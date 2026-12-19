@@ -15,6 +15,7 @@
   import { progress, recordStars, save } from '../lib/progress.svelte';
   import { navigate } from '../lib/router.svelte';
   import { concise, type Shape } from '../lib/shapes';
+  import { play, preload, soundFor } from '../lib/sound';
 
   let { openingId, variationId, mixed = false }: { openingId?: string; variationId?: string; mixed?: boolean } = $props();
 
@@ -163,6 +164,20 @@
       };
     }
     if (!trainer) return null;
+    if (viewPos) {
+      return {
+        fen: viewPos.fen,
+        turnColor: (viewPos.turn === 'w' ? 'white' : 'black') as 'white' | 'black',
+        movable: undefined,
+        dests: new Map(),
+        lastMove: viewPos.lastMove,
+        check: viewPos.check,
+        shapes: [],
+        badge: undefined,
+        version: trainer.version,
+        premove: false,
+      };
+    }
     const g = new Chess(trainer.fen);
     const sideColor: 'white' | 'black' = trainer.side === 'w' ? 'white' : 'black';
     return {
@@ -184,18 +199,76 @@
     else trainer?.userMove(from, to);
   }
 
-  function onkey(e: KeyboardEvent) {
-    if (mode !== 'analysis' || !ana || (e.target as HTMLElement).tagName === 'INPUT') return;
-    if (e.key === 'ArrowLeft') ana.goto(ana.cur - 1);
-    if (e.key === 'ArrowRight') ana.goto(ana.cur + 1);
-    if (e.key === 'Home') ana.goto(0);
-    if (e.key === 'End') ana.goto(ana.hist.length);
+  // Züge durchgehen (Pfeiltasten und Buttons), im Training und in der Analyse.
+  // Im Training ist das ein Rückblick: Das Brett zeigt eine frühere Stellung, gezogen wird erst wieder in der aktuellen.
+  let view = $state<number | null>(null);
+  const plies = $derived(trainer?.played.length ?? 0);
+  $effect(() => {
+    void plies;
+    void trainer;
+    untrack(() => (view = null)); // neuer Zug oder neue Runde: zurück zur aktuellen Stellung
+  });
+  const viewPos = $derived.by(() => {
+    if (!trainer || view === null || mode !== 'train') return null;
+    const g = new Chess();
+    let last = null;
+    for (let i = 0; i < view; i++) last = g.move(trainer.played[i].san);
+    return { fen: g.fen(), turn: g.turn(), check: g.isCheck(), lastMove: last ? ([last.from, last.to] as [Key, Key]) : undefined };
+  });
+  const navLen = $derived(mode === 'analysis' && ana ? ana.hist.length : plies);
+  const navCur = $derived(mode === 'analysis' && ana ? ana.cur : (view ?? plies));
+  function go(k: number) {
+    if (mode === 'analysis' && ana) return ana.goto(k);
+    const n = Math.max(0, Math.min(plies, k));
+    view = n === plies ? null : n;
   }
+
+  function onkey(e: KeyboardEvent) {
+    const t = e.target as HTMLElement;
+    if (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || e.altKey || e.ctrlKey || e.metaKey) return;
+    const k = { ArrowLeft: navCur - 1, ArrowRight: navCur + 1, Home: 0, End: navLen, ArrowUp: 0, ArrowDown: navLen }[e.key];
+    if (k === undefined) return;
+    e.preventDefault();
+    go(k);
+  }
+
+  // Sounds: Zug (Holz-Klick), Schlagen, Rochade, Schach, falscher Zug, geschafft
+  const shown = $derived.by(() => {
+    if (mode === 'analysis' && ana) return ana.hist[ana.cur - 1] ? { san: ana.hist[ana.cur - 1], own: true } : undefined;
+    const p = trainer?.played[(view ?? plies) - 1];
+    return p && { san: p.san, own: p.color === trainer!.side || progress.bothSides };
+  });
+  preload();
+  let prevFen = '';
+  $effect(() => {
+    const fen = board?.fen ?? '';
+    const m = shown;
+    if (prevFen && fen !== prevFen && m) untrack(() => play(soundFor(m.san, m.own)));
+    prevFen = fen;
+  });
+  let prevErrors = 0;
+  $effect(() => {
+    const n = trainer?.errors ?? 0;
+    if (n > prevErrors) untrack(() => play('wrong'));
+    prevErrors = n;
+  });
+  $effect(() => {
+    if (trainer?.phase === 'done' && mode === 'train') untrack(() => play('done'));
+  });
 
   // Sprechblase über dem Brett: kurz und prägnant, Rest auf Wunsch
   let more = $state(false);
   const coach = $derived.by(() => {
     if (!trainer || mode !== 'train') return null;
+    if (view !== null) {
+      const p = trainer.played[view - 1];
+      return {
+        kind: 'info' as const,
+        title: p ? `Rückblick: ${Math.floor((view - 1) / 2) + 1}${p.color === 'w' ? '.' : '...'} ${de(p.san)}` : 'Rückblick: Ausgangsstellung',
+        lead: 'Mit → oder ↓ geht es zurück zur aktuellen Stellung.',
+        rest: '',
+      };
+    }
     const f = trainer.feedback;
     if (trainer.phase === 'done') {
       return { kind: 'done' as const, title: 'Zugfolge geschafft!', ...concise(f?.kind === 'good' ? f.text : '') };
@@ -220,6 +293,16 @@
     info: 'M8 7.4v4M8 4.9v.1',
     inacc: 'M8 4.6v4.2M8 11.2v.1',
     done: 'M8 3.6l1.3 2.8 3 .4-2.2 2.1.6 3L8 10.4l-2.7 1.5.6-3-2.2-2.1 3-.4z',
+  };
+  // Symbole der Navigationsleiste
+  const NAV = {
+    first: 'M4.5 4v8M11.5 4 7.5 8l4 4',
+    prev: 'M10 4 6 8l4 4',
+    next: 'M6 4l4 4-4 4',
+    last: 'M11.5 4v8M4.5 4l4 4-4 4',
+    flip: 'M5 3v10M2.75 10.75 5 13l2.25-2.25M11 13V3M8.75 5.25 11 3l2.25 2.25',
+    soundOn: 'M2.5 6.25h2.25L8 3.5v9L4.75 9.75H2.5zM10.75 5.75a3.25 3.25 0 0 1 0 4.5M12.5 4a5.75 5.75 0 0 1 0 8',
+    soundOff: 'M2.5 6.25h2.25L8 3.5v9L4.75 9.75H2.5zM10.5 6.25l3.5 3.5M14 6.25l-3.5 3.5',
   };
 
   // Linke Spalte: Titel als Aufklapp-Menü mit Kernidee, Plänen und Fortsetzung
@@ -322,62 +405,81 @@
         <Board {...board} orientation={flipped ? 'black' : 'white'} {onmove} />
       </div>
 
-      <div class="ctrl under">
-        {#if mode === 'analysis' && ana}
-          <button aria-label="Zum Anfang" onclick={() => ana!.goto(0)}>⏮</button>
-          <button aria-label="Zug zurück" onclick={() => ana!.goto(ana!.cur - 1)}>◀</button>
-          <button aria-label="Zug vor" class="pri" onclick={() => ana!.goto(ana!.cur + 1)}>▶</button>
-          <button aria-label="Zum Ende" onclick={() => ana!.goto(ana!.hist.length)}>⏭</button>
-        {:else if trainer.phase === 'play'}
-          <button onclick={() => trainer!.hint()} disabled={!trainer.userTurn}>Tipp</button>
-          <button onclick={() => trainer!.showMove()} disabled={!trainer.userTurn}>Zug zeigen</button>
-        {/if}
-        <button onclick={() => (flipped = !flipped)}>Brett drehen</button>
-      </div>
-    </div>
-
-    <!-- rechts: Züge und wie es weitergeht -->
-    <section class="side right">
-      {#if mode === 'train'}
-        <div class="progress">
-          <span>{#if progress.bothSides}Du ziehst für beide Seiten{:else}Zug {Math.min(trainer.myMovesDone + (trainer.phase === 'play' ? 1 : 0), trainer.myMovesTotal)} von {trainer.myMovesTotal}{/if}</span>
-          <div class="bar"><i style:width="{(trainer.myMovesDone / Math.max(1, trainer.myMovesTotal)) * 100}%"></i></div>
-        </div>
-        <ol class="mtable" aria-label="Gespielte Züge">
-          {#each rows as r}
-            <li>
-              <span class="no">{r.no}.</span>
-              {#each [r.w, r.b] as m}
-                <span class="mv" class:pre={m?.pre} class:on={m && m.i === trainer.played.length - 1}>{m?.san ?? (r === rows[0] && !r.w ? '…' : '')}</span>
-              {/each}
-            </li>
-          {/each}
-        </ol>
-
-        {#if trainer.phase === 'play'}
-          <div class="ctrl">
-            <button class="ghost" onclick={restart}>Neu starten</button>
-          </div>
-          <label class="sw">
-            <input type="checkbox" bind:checked={progress.bothSides} onchange={() => { save(); trainer!.resume(); }} />
-            Auch die Züge des Gegners selbst ziehen
-          </label>
-          <p class="msg small rc-hint">Rechtsklick zeichnet Pfeile (Shift grün, Strg rot, Alt blau).</p>
-        {:else}
-          <div class="ctrl col">
-            <button class="pri" onclick={toAnalysis}>Zur Analyse</button>
-            <button onclick={restart}>Nochmal</button>
-            <button onclick={next}>{mixed ? 'Nächste Runde' : 'Nächste Variation'}</button>
-          </div>
-        {/if}
-      {:else if ana}
-        <AnalysisPanel {ana} {engineReady} {engineFailed} />
-        <div class="ctrl">
-          <button onclick={() => ana!.goto(ana!.reference.length)}>Zur Endstellung</button>
-          <button onclick={restart}>Nochmal trainieren</button>
-          <button class="pri" onclick={next}>{mixed ? 'Nächste Runde' : 'Nächste Variation'}</button>
+      {#if mode === 'train' && trainer.phase === 'play'}
+        <div class="ctrl under">
+          <button onclick={() => trainer!.hint()} disabled={!trainer.userTurn || view !== null}>Tipp</button>
+          <button onclick={() => trainer!.showMove()} disabled={!trainer.userTurn || view !== null}>Zug zeigen</button>
         </div>
       {/if}
+    </div>
+
+    <!-- rechts: eine Karte, von oben nach unten: Fortschritt, Züge, Navigation, Aktionen -->
+    <section class="side right">
+      <div class="card">
+        {#if mode === 'train'}
+          {@const total = trainer.myMovesTotal}
+          <header class="phead">
+            <div class="pline">
+              <span class="plabel">{trainer.phase === 'done' ? 'Geschafft' : progress.bothSides ? 'Du ziehst beide Seiten' : 'Fortschritt'}</span>
+              <span class="pcount">{trainer.myMovesDone} / {total}</span>
+            </div>
+            <div class="bar"><i style:width="{(trainer.myMovesDone / Math.max(1, total)) * 100}%"></i></div>
+          </header>
+          <div class="scroll">
+            <ol class="mtable" aria-label="Gespielte Züge">
+              {#each rows as r}
+                <li>
+                  <span class="no">{r.no}.</span>
+                  {#each [r.w, r.b] as m}
+                    {#if m}
+                      <button class="mv" class:pre={m.pre} class:on={m.i + 1 === navCur} onclick={() => go(m.i + 1)}>{m.san}</button>
+                    {:else}
+                      <span class="mv empty">{r === rows[0] && !r.w ? '…' : ''}</span>
+                    {/if}
+                  {/each}
+                </li>
+              {:else}
+                <li class="none">Noch keine Züge</li>
+              {/each}
+            </ol>
+          </div>
+        {:else if ana}
+          <div class="scroll"><AnalysisPanel {ana} {engineReady} {engineFailed} /></div>
+        {/if}
+
+        <div class="navbar" role="toolbar" aria-label="Züge durchgehen">
+          <button class="ib" aria-label="Zum Anfang" title="Zum Anfang (↑)" disabled={navCur === 0} onclick={() => go(0)}><svg viewBox="0 0 16 16"><path d={NAV.first} /></svg></button>
+          <button class="ib" aria-label="Zug zurück" title="Zug zurück (←)" disabled={navCur === 0} onclick={() => go(navCur - 1)}><svg viewBox="0 0 16 16"><path d={NAV.prev} /></svg></button>
+          <button class="ib" class:hot={view !== null} aria-label="Zug vor" title="Zug vor (→)" disabled={navCur === navLen} onclick={() => go(navCur + 1)}><svg viewBox="0 0 16 16"><path d={NAV.next} /></svg></button>
+          <button class="ib" aria-label="Zum Ende" title="Zur aktuellen Stellung (↓)" disabled={navCur === navLen} onclick={() => go(navLen)}><svg viewBox="0 0 16 16"><path d={NAV.last} /></svg></button>
+          <span class="sep" aria-hidden="true"></span>
+          <button class="ib" aria-label="Brett drehen" title="Brett drehen" onclick={() => (flipped = !flipped)}><svg viewBox="0 0 16 16"><path d={NAV.flip} /></svg></button>
+          <button class="ib" aria-label={progress.sound ? 'Ton aus' : 'Ton an'} title={progress.sound ? 'Ton aus' : 'Ton an'} aria-pressed={progress.sound} onclick={() => { progress.sound = !progress.sound; save(); if (progress.sound) play('move'); }}><svg viewBox="0 0 16 16"><path d={progress.sound ? NAV.soundOn : NAV.soundOff} /></svg></button>
+        </div>
+
+        <footer class="actions">
+          {#if mode === 'analysis' && ana}
+            <button class="pri" onclick={next}>{mixed ? 'Nächste Runde' : 'Nächste Variation'}</button>
+            <div class="two">
+              <button onclick={() => ana!.goto(ana!.reference.length)}>Endstellung</button>
+              <button onclick={restart}>Nochmal</button>
+            </div>
+          {:else if trainer.phase === 'done'}
+            <button class="pri" onclick={toAnalysis}>Zur Analyse</button>
+            <div class="two">
+              <button onclick={restart}>Nochmal</button>
+              <button onclick={next}>{mixed ? 'Nächste Runde' : 'Nächste'}</button>
+            </div>
+          {:else}
+            <button class="ghost" onclick={restart}>Neu starten</button>
+            <label class="sw">
+              <input type="checkbox" bind:checked={progress.bothSides} onchange={() => { save(); trainer!.resume(); }} />
+              Gegnerzüge selbst ziehen
+            </label>
+          {/if}
+          <p class="rc-hint">Rechtsklick zeichnet Pfeile · Shift grün · Strg rot · Alt blau</p>
+        </footer>
+      </div>
     </section>
   </div>
 {:else}
@@ -453,10 +555,6 @@
   .ctrl.under {
     justify-content: center;
     padding-left: 2.25rem;
-  }
-  .ctrl.col {
-    flex-direction: column;
-    align-items: stretch;
   }
 
   /* Sprechblase über dem Brett (wie bei Chessigma) */
@@ -611,50 +709,189 @@
     color: var(--mute);
     font-size: 0.9375rem;
   }
-  .progress {
+  /* Rechte Karte: so hoch wie Sprechblase und Brett, die Zugliste scrollt innen */
+  .right {
+    align-self: stretch;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-height: calc(var(--bs) + 4.5rem);
+    contain: size; /* bestimmt die Zeilenhöhe nicht mit, nimmt nur die Höhe von Brett und Sprechblase an */
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    overflow: hidden;
+  }
+  .phead {
     display: grid;
-    gap: 0.375rem;
-    margin-bottom: 0.875rem;
+    gap: 0.5rem;
+    padding: 0.875rem 1rem 0.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .pline {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
     font-size: 0.8125rem;
     color: var(--mute);
+  }
+  .pcount {
+    font-weight: 600;
+    color: var(--ink);
     font-variant-numeric: tabular-nums;
+  }
+  .bar {
+    height: 0.3125rem;
+    border-radius: 999px;
+    background: var(--line);
+    overflow: hidden;
+  }
+  .bar i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--good);
+    transition: width 0.35s ease;
+  }
+  .scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0.375rem 0.5rem;
+  }
+  .card :global(.scroll > .moves) {
+    margin-top: 0.25rem;
   }
   .mtable {
     list-style: none;
-    margin: 0 0 0.75rem;
+    margin: 0;
     padding: 0;
-    max-height: 40vh;
-    overflow-y: auto;
     font-variant-numeric: tabular-nums;
   }
   .mtable li {
     display: grid;
-    grid-template-columns: 2.25rem 1fr 1fr;
+    grid-template-columns: 2.5rem 1fr 1fr;
     align-items: center;
-    padding: 0.125rem 0;
+    padding: 0.0625rem 0;
+    border-radius: 0.5rem;
   }
   .mtable li:nth-child(odd) {
-    background: color-mix(in srgb, var(--line) 35%, transparent);
-    border-radius: 0.375rem;
+    background: color-mix(in srgb, var(--line) 45%, transparent);
+  }
+  .mtable li.none {
+    display: block;
+    padding: 0.5rem;
+    color: var(--mute);
+    font-size: 0.875rem;
+    background: none;
   }
   .mtable .no {
     color: var(--mute);
-    padding-left: 0.5rem;
-    font-size: 0.875rem;
+    padding-left: 0.625rem;
+    font-size: 0.8125rem;
   }
   .mtable .mv {
-    padding: 0.125rem 0.5rem;
-    border-radius: 0.375rem;
-    font-weight: 500;
+    all: unset;
     justify-self: start;
+    padding: 0.1875rem 0.5rem;
+    border-radius: 0.375rem;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    cursor: pointer;
+  }
+  .mtable button.mv:hover {
+    background: var(--accbg);
+  }
+  .mtable button.mv:focus-visible {
+    outline: 2px solid var(--plan);
   }
   .mtable .mv.pre {
     color: var(--mute);
     font-weight: 400;
   }
   .mtable .mv.on {
-    background: var(--acc);
+    background: var(--ink);
     color: var(--bg);
+  }
+  .mtable .mv.empty {
+    cursor: default;
+    color: var(--mute);
+  }
+  /* Navigationsleiste: ⏮ ◀ ▶ ⏭ | drehen, Ton */
+  .navbar {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.375rem;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .ib {
+    flex: 1;
+    justify-content: center;
+    min-height: 2.5rem;
+    padding: 0;
+    border-radius: 0.625rem;
+    border-color: transparent;
+    background: none;
+    box-shadow: none;
+  }
+  .ib:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+    border-color: transparent;
+  }
+  .ib.hot {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .ib.hot:hover:not(:disabled) {
+    background: var(--ink);
+  }
+  .ib svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .sep {
+    width: 1px;
+    margin: 0.375rem 0.125rem;
+    background: var(--line);
+  }
+  .actions {
+    display: grid;
+    gap: 0.625rem;
+    padding: 0.875rem 1rem 0.875rem;
+  }
+  .actions button {
+    justify-content: center;
+  }
+  .actions .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+  .actions .sw {
+    font-size: 0.875rem;
+  }
+  .rc-hint {
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--mute);
+  }
+  /* mittlere und schmale Breite: Karte so hoch wie ihr Inhalt */
+  @media (max-width: 1100px) {
+    .card {
+      contain: none;
+      height: auto;
+    }
+    .scroll {
+      max-height: 30vh;
+    }
   }
   button.ghost {
     background: none;
