@@ -1,5 +1,5 @@
 // Typen und Aufrufe der chess.com-Schnittstelle des Backends (Task H5).
-// ANGENOMMENES FORMAT: nach dem Merge mit H5 hier (und nur hier) an das echte Format anpassen.
+// Das Backend-Format (Raw*) wird hier in die Typen der Seite übersetzt; die Seite kennt nur ChesscomGame usw.
 
 export type TimeClass = 'bullet' | 'blitz' | 'rapid' | 'daily';
 export type GameResult = 'win' | 'draw' | 'loss';
@@ -63,6 +63,60 @@ export interface GamesQuery {
   timeClasses: TimeClass[];
 }
 
+// ---------- Format des Backends (H5) ----------
+interface RawGame {
+  id: string;
+  url: string;
+  date: string;
+  side: 'w' | 'b';
+  me: { name: string; rating: number };
+  opponent: { name: string; rating: number };
+  result: GameResult;
+  time_class: TimeClass;
+  moves: string[];
+  accuracies: { me: number | null; opponent: number | null } | null;
+  opening: { id: string | null; name: string; family?: string; in_repertoire: boolean };
+  /** Index des ersten Halbzugs außerhalb der Theorie (= Zahl der Halbzüge in der Theorie); null = alles Buch */
+  theory_end: number | null;
+  /** ply 0-basiert; expected null heißt: das Repertoire endet hier, keine echte Abweichung */
+  left_repertoire_at: { ply: number; played: string; expected: string | null; who: 'me' | 'opponent'; variation: string | null } | null;
+}
+interface RawStatus {
+  exists: boolean;
+  months_total: number;
+  cached_count: number;
+}
+type RawSync =
+  | { type: 'start'; total: number }
+  | { type: 'progress'; month: string; index: number; total: number }
+  | { type: 'done'; total: number }
+  | { type: 'error'; month?: string; message: string };
+
+function toGame(r: RawGame): ChesscomGame {
+  const l = r.left_repertoire_at;
+  return {
+    id: r.id,
+    date: r.date,
+    side: r.side,
+    opponent: r.opponent,
+    my_rating: r.me?.rating,
+    result: r.result,
+    time_class: r.time_class,
+    moves: r.moves,
+    url: r.url,
+    accuracies: r.accuracies ? { me: r.accuracies.me ?? undefined, opponent: r.accuracies.opponent ?? undefined } : undefined,
+    opening: { id: r.opening.id ?? undefined, name: r.opening.name, in_repertoire: r.opening.in_repertoire },
+    theory_end: r.theory_end ?? r.moves.length,
+    left_repertoire_at: l && l.expected ? { ply: l.ply + 1, played: l.played, expected: l.expected, by: l.who, variation: l.variation ?? undefined } : undefined,
+  };
+}
+function toSync(r: RawSync): SyncProgress {
+  if (r.type === 'start') return { done: 0, total: r.total };
+  if (r.type === 'progress') return { done: r.index, total: r.total, month: r.month };
+  if (r.type === 'done') return { done: r.total, total: r.total, finished: true };
+  return { done: 0, total: 0, month: r.month, error: r.message };
+}
+
 const base = (user: string) => `/api/chesscom/${encodeURIComponent(user)}`;
 
 async function json<T>(res: Response): Promise<T> {
@@ -77,8 +131,14 @@ async function json<T>(res: Response): Promise<T> {
 const q = (p: GamesQuery) => `months=${p.months}&time_classes=${p.timeClasses.join(',')}`;
 
 export const chesscomApi = {
-  status: (user: string) => fetch(`${base(user)}/status`).then(json<ChesscomStatus>),
-  games: (user: string, p: GamesQuery) => fetch(`${base(user)}/games?${q(p)}`).then(json<{ games: ChesscomGame[] } | ChesscomGame[]>).then((r) => (Array.isArray(r) ? r : r.games)),
+  status: (user: string) =>
+    fetch(`${base(user)}/status`)
+      .then(json<RawStatus>)
+      .then((r): ChesscomStatus => ({ exists: r.exists, months_total: r.months_total, months_cached: r.cached_count })),
+  games: (user: string, p: GamesQuery) =>
+    fetch(`${base(user)}/games?${q(p)}`)
+      .then(json<{ games: RawGame[] }>)
+      .then((r) => r.games.map(toGame)),
 
   /** Lädt fehlende Monate; der Fortschritt kommt als NDJSON-Zeilen. */
   async sync(user: string, p: GamesQuery, onProgress: (s: SyncProgress) => void, signal?: AbortSignal): Promise<void> {
@@ -100,9 +160,9 @@ export const chesscomApi = {
       while ((nl = buf.indexOf('\n')) >= 0) {
         const line = buf.slice(0, nl).trim();
         buf = buf.slice(nl + 1);
-        if (line) onProgress(JSON.parse(line) as SyncProgress);
+        if (line) onProgress(toSync(JSON.parse(line) as RawSync));
       }
     }
-    if (buf.trim()) onProgress(JSON.parse(buf) as SyncProgress);
+    if (buf.trim()) onProgress(toSync(JSON.parse(buf) as RawSync));
   },
 };

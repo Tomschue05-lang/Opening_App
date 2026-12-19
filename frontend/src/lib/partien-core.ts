@@ -135,7 +135,8 @@ export function moveLabel(ply: number, san: string): string {
 
 /** Übt die Variation ab der Abweichung (vgl. Schwachstellen, Route `…/ab/<halbzug>`). */
 export function practiceHref(d: Pick<Deviation, 'opening' | 'variation' | 'ply'>): string {
-  return d.variation ? `#/o/${d.opening}/v/${d.variation}/ab/${d.ply}` : `#/o/${d.opening}`;
+  // d.ply ist 1-basiert, die Route ab/<halbzug> erwartet den 0-basierten Halbzug (wie bei den Schwachstellen)
+  return d.variation ? `#/o/${d.opening}/v/${d.variation}/ab/${Math.max(0, d.ply - 1)}` : `#/o/${d.opening}`;
 }
 
 export function inRange(g: ChesscomGame, months: number, now: Date = new Date()): boolean {

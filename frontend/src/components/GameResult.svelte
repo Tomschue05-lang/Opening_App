@@ -8,7 +8,7 @@
     onAnalyse,
     onAgain,
     onSettings,
-  }: { result: GameResultData; onAnalyse: () => void; onAgain: () => void; onSettings: () => void } = $props();
+  }: { result: GameResultData; onAnalyse?: () => void; onAgain?: () => void; onSettings?: () => void } = $props();
 
   const b = $derived(result.breakdown);
   const sign = (n: number) => (n > 0 ? '+' : n < 0 ? '−' : '±');
@@ -67,11 +67,13 @@
     {/each}
   </dl>
   <p class="theory">{leaving}</p>
+  {#if onAnalyse || onAgain || onSettings}
   <div class="acts">
-    <button class="pri" onclick={onAnalyse}>Zur Analyse</button>
-    <button onclick={onAgain}>Nochmal</button>
-    <button onclick={onSettings}>Einstellungen</button>
+    {#if onAnalyse}<button class="pri" onclick={onAnalyse}>Zur Analyse</button>{/if}
+    {#if onAgain}<button onclick={onAgain}>Nochmal</button>{/if}
+    {#if onSettings}<button onclick={onSettings}>Einstellungen</button>{/if}
   </div>
+  {/if}
 </section>
 
 <style>

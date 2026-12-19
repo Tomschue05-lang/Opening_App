@@ -7,7 +7,9 @@
   import { api, type OpeningOverview, type Side, type TreeNode } from '../lib/api';
   import { START_FEN, de, dests, moveNo, promotionFor, tryMove, uciMove } from '../lib/chess';
   import { engine, fmtScore, scoreNum } from '../lib/engine';
-  import { progress, save } from '../lib/progress.svelte';
+  import { progress, recordGame, save } from '../lib/progress.svelte';
+  import type { GameResultData } from '../lib/rating';
+  import GameResult from '../components/GameResult.svelte';
   import { play, preload, soundFor } from '../lib/sound';
   import { playApi } from '../lib/play-api';
   import { countOwn, cpForMe, deviatedBy, endReason, markOf, nameOf, repertoireReplies, treeDepth, type EndReason } from '../lib/play-core';
@@ -18,9 +20,10 @@
   import OpeningPicker from '../components/OpeningPicker.svelte';
   import PillTabs from '../components/PillTabs.svelte';
 
-  /** D5 hängt sich hier an: Wertung berechnen, Elo speichern, Ergebnis anzeigen. Wird nur bei regulär beendeten Partien aufgerufen (nicht bei „Aufgeben“). */
+  /** Wertung (D5): Elo berechnen und speichern, Ergebnis anzeigen. Nur bei regulär beendeten Partien (nicht bei „Aufgeben“) und nur, wenn Stockfish die Endstellung bewerten konnte. */
+  let rated = $state<GameResultData | null>(null);
   function onGameEnd(game: FinishedGame) {
-    void game;
+    rated = evalFailed ? null : recordGame(game);
   }
 
   const BOOK = 'M8 4.2v8M8 4.2C6.8 3.5 5 3.4 3.5 3.8v7.6c1.5-.4 3.3-.3 4.5.4 1.2-.7 3-.8 4.5-.4V3.8C11 3.4 9.2 3.5 8 4.2z';
@@ -124,6 +127,7 @@
     s.playSelection = ids;
     save();
     const t = ++token;
+    rated = null;
     mySide = side === 'r' ? (Math.random() < 0.5 ? 'w' : 'b') : side;
     flipped = false;
     g = new Chess();
@@ -306,6 +310,7 @@
   function again() {
     token++;
     engine.stop();
+    rated = null;
     startGame(usedOpening);
   }
   function retry() {
@@ -437,7 +442,9 @@
         <li><span class="lg good"><svg viewBox="0 0 16 16"><path d={ICON.good} /></svg></span> Repertoire-Zug</li>
         <li><span class="lg"><svg viewBox="0 0 16 16"><path d={BOOK} /></svg></span> anderer Buchzug</li>
       </ul>
-      {#if phase === 'result' && result}
+      {#if phase === 'result' && rated}
+        <div aria-live="polite"><GameResult result={rated} /></div>
+      {:else if phase === 'result' && result}
         <div class="res" aria-live="polite">
           <h3>Ergebnis</h3>
           <dl>

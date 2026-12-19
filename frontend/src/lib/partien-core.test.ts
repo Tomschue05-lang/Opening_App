@@ -54,7 +54,7 @@ describe('partien-core', () => {
   it('formatiert Züge, Links und Datum', () => {
     expect(moveLabel(9, 'a6')).toBe('5.a6');
     expect(moveLabel(12, 'Sbd7')).toBe('6...Sbd7');
-    expect(practiceHref({ opening: 'pirc', variation: 'a1', ply: 12 })).toBe('#/o/pirc/v/a1/ab/12');
+    expect(practiceHref({ opening: 'pirc', variation: 'a1', ply: 12 })).toBe('#/o/pirc/v/a1/ab/11');
     expect(practiceHref({ opening: 'pirc', ply: 12 })).toBe('#/o/pirc');
     expect(formatDate('2026-12-05')).toBe('05.12.26');
   });

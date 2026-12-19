@@ -53,7 +53,7 @@
 {#if !any}
   <div class="empty">
     <p>Noch keine Partie gespielt. Sobald du gegen Maia gespielt hast, erscheint hier dein Verlauf.</p>
-    <a class="btn pri" href="#/maia">Gegen Maia spielen <span class="arrow" aria-hidden="true">→</span></a>
+    <a class="btn pri" href="#/play">Gegen Maia spielen <span class="arrow" aria-hidden="true">→</span></a>
   </div>
 {:else}
   <section class="hero" aria-label="Aktuelle Elo">
