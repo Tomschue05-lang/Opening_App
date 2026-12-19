@@ -1,6 +1,6 @@
 # Tasks: Opening-Trainer weiterentwickeln
 
-Stand 19.12.2026, geplant auf dem Stand von `main` (746d886); Runde 3 (Gruppe H, D4–D6 aktualisiert) auf dem Stand von `main` (e55c1d0). **Was** die App leisten soll, steht in [ANFORDERUNGEN.md](ANFORDERUNGEN.md) (neu: 4.7–4.10, 6, 7, 9.4, 10.13). Hier steht, **wie** es in einzelnen Arbeitspaketen umgesetzt wird. Jede Task ist so geschnitten, dass sie in einer Sitzung fertig wird, z. B. mit Sonnet.
+Stand 19.12.2026, geplant auf dem Stand von `main` (746d886); Runde 4 (Gruppe I, aus einer Ideen-Runde mit Opus) auf dem Stand von `main` (ae4f3b9); Runde 3 (Gruppe H, D4–D6 aktualisiert) auf dem Stand von `main` (e55c1d0). **Was** die App leisten soll, steht in [ANFORDERUNGEN.md](ANFORDERUNGEN.md) (neu: 4.7–4.10, 6, 7, 9.4, 10.13). Hier steht, **wie** es in einzelnen Arbeitspaketen umgesetzt wird. Jede Task ist so geschnitten, dass sie in einer Sitzung fertig wird, z. B. mit Sonnet.
 
 ## So arbeitet ihr mit dieser Liste
 
@@ -25,7 +25,7 @@ Stand 19.12.2026, geplant auf dem Stand von `main` (746d886); Runde 3 (Gruppe H,
 | B4 | Hilfe-Fenster statt Fußnote, kleinere leere Zugliste | – | S | ✅ |
 | **E** | **Design-Überarbeitung (vor den neuen Seiten)** | | | |
 | E1 | ⚠ Design-Audit und Zielbild, Nutzer entscheidet | A1 | M | ✅ entschieden: Training nach C |
-| E2 | Design-Tokens und Aufräumen nach Audit | E1 | M | ⬜ |
+| E2 | Design-Tokens und Aufräumen nach Audit | E1 | M | 🟡 auf `feature/e2-design-tokens` |
 | E3 | App-Leiste mit Navigation zu den Modi | E2 | M | ✅ App-Leiste nach Entwurf C (mit PillTabs-Slider) |
 | **C** | **Lernmodi** | | | |
 | C1 | Gemischt üben mit Auswahl der Openings | A2 | M | ✅ |
@@ -33,7 +33,7 @@ Stand 19.12.2026, geplant auf dem Stand von `main` (746d886); Runde 3 (Gruppe H,
 | C3 | Heute fällig: verteilte Wiederholung | A2, C1 | M | ✅ |
 | C4 | Schwachstellen üben | A2 | M | ✅ |
 | C5 | Erst ansehen, dann spielen | – | M | ✅ |
-| C6 | Plan-Quiz (optional) | – | M | ⬜ |
+| C6 | Plan-Quiz (optional) | – | M | 🟡 auf `feature/c6-plan-quiz` |
 | **D** | **Gegen Maia spielen, Opening-Elo** | | | |
 | D1 | ⚠ Spike: Maia-2 lokal ausprobieren und messen | – | S | ✅ |
 | D2 | ⚠ Maia im Backend (optional installierbar) | D1 | M | ✅ |
@@ -43,7 +43,7 @@ Stand 19.12.2026, geplant auf dem Stand von `main` (746d886); Runde 3 (Gruppe H,
 | D6 | Rating-Seite mit Verlauf | D5 | M | ✅ (19.12.2026) |
 | **E** | **Design: Seiten neu** | | | |
 | E4 | Startseite neu: „Heute“ und bessere Kacheln | E2, B2, C3 | M | ⬜ |
-| E5 | Opening-Seite neu: Aktionen und Status je Variation | E2, B2, B3, C2 | M | ⬜ Zeilen und Ansehen jetzt in H3/H4; Rest danach |
+| E5 | Opening-Seite neu: Aktionen und Status je Variation | E2, B2, B3, C2 | M | 🟡 auf `feature/e5-opening-seite` |
 | E6 | Trainingsseite Feinschliff | E2 | M | 🟡 Layout nach Entwurf C ist in main, Feinschliff offen |
 | **F** | **Wünsche von Tom (19.12.2026)** | | | |
 | F1 | ⚠ KI-Chat als zweiter Tab der rechten Karte (Qwen lokal, mit Stockfish) | – | L | ✅ |
@@ -54,7 +54,7 @@ Stand 19.12.2026, geplant auf dem Stand von `main` (746d886); Runde 3 (Gruppe H,
 | G2 | Gemischt üben: Kacheln schmaler und runder | – | S | ✅ |
 | G3 | Tab „Perfektionieren“ führt direkt ins Perfektionieren | C2 | S | ✅ |
 | G4 | Trainingsseite bleibt in kleineren Fenstern zentriert und ausgerichtet | – | M | ✅ |
-| G5 | Sicherheit: Sofortmaßnahmen aus docs/CYBERSECURITY_FINDINGS.md (S1, S2, S3, S8) | – | M | ⬜ |
+| G5 | Sicherheit: Sofortmaßnahmen aus docs/CYBERSECURITY_FINDINGS.md (S1, S2, S3, S8) | – | M | 🟡 auf `feature/g5-sicherheit` |
 | **H** | **Wünsche von segudy, Runde 3 (19.12.2026)** | | | |
 | H1 | Markierte Felder färben das ganze Feld, keine Box | – | S | ✅ (19.12.2026) |
 | H2 | Name der Eröffnung über der Zugliste (wie chess.com) | D3 | M | ✅ (19.12.2026) |
@@ -63,6 +63,24 @@ Stand 19.12.2026, geplant auf dem Stand von `main` (746d886); Runde 3 (Gruppe H,
 | H5 | chess.com verbinden: Partien laden und Openings zuordnen (Backend) | D3 | M | ✅ (19.12.2026) |
 | H6 | ⚠ Genauigkeit im Opening mit Stockfish | H5 | M | ✅ (19.12.2026) |
 | H7 | Seite „Meine Partien“: Häufigkeit, Gewinnquote, Genauigkeit | H5, H6 | M | ✅ (19.12.2026) |
+| **I** | **Runde 4: Ideen-Runde mit Opus und Wünsche von segudy (19.12.2026)** | | | |
+| I1 | chess.com: alle Partien einmal analysieren und dauerhaft speichern | H5, H6 | M | ⬜ |
+| I2 | Handy: App-Leiste mit Menü, Hauptbuttons nicht gequetscht | – | S | ⬜ |
+| I3 | Inhalte im Backend cachen (API unter 100 ms) | – | S | ⬜ |
+| I4 | ⚠ Falsche Züge mit Stockfish erklären | E6 | M | ⬜ |
+| I5 | Eigene Fehler aus echten Partien werden Schwachstellen | I1 | M | ⬜ |
+| I6 | ⚠ Lücken aus „Meine Partien“ als eigene Übungslinien | I1, I5 | L | ⬜ |
+| I7 | Modus „Neu lernen“ mit Tageslimit | H4 | M | ⬜ |
+| I8 | Pirc-Kommentare kürzen, mit Pfeilen, Beschreibung säubern | – | M | ⬜ |
+| I9 | Partie analysieren: Partien gegen Maia und von chess.com mit Stockfish durchgehen | D4 | M | ⬜ |
+| I10 | Fortschritt sichern: Export/Import und Spiegel im Backend | A2 | M | ⬜ |
+| I11 | Gegnerzüge im Mix nach realer Häufigkeit gewichten | D3 | M | ⬜ |
+| I12 | Neues Opening: Weiß gegen Skandinavisch (danach Caro/Französisch) | – | M | ⬜ |
+| I13 | „Was droht?“ in der Analyse | – | M | ⬜ |
+| I14 | Aktivität: Tage-Raster und Wochenzahlen auf der Rating-Seite | A2 | M | ⬜ |
+| I15 | Fehlerzustände ruhig und mit „Nochmal“ | – | S | ⬜ |
+| I16 | Rauchtest im Browser (Playwright) | – | M | ⬜ |
+| I17 | Tastaturkürzel im Training | E6 | S | ⬜ |
 
 **Runde 3, empfohlene Reihenfolge und was parallel geht** (Stand 19.12.2026):
 - **Welle 1, parallel:** H1 (nur `Board.svelte`), H2 (neue Komponente plus eine Zeile in `TrainPage.svelte`), H3 (nur `OpeningPage.svelte`), H5 (nur Backend), D4 (Maia-Seite; sein Umbau `TrainLayout.svelte` berührt `TrainPage.svelte`, deshalb H2 vorher mergen oder beim Zusammenführen aufpassen).
@@ -661,3 +679,78 @@ Braucht H5 und H6. ANFORDERUNGEN 13.5. Design-Skills nutzen, Diagramme mit `data
   - Letzte Partien: Datum, Gegner mit Elo, Ergebnis, Opening, Genauigkeit im Opening, chess.com-Genauigkeit falls vorhanden, Link zu chess.com, „Zur Analyse“.
 - Schmal (≤ 760 px): Tabelle wird zu Karten.
 - **Fertig, wenn** die Seite mit einem echten Konto (Name gibt der Nutzer beim Testen ein, er kommt nicht ins Repo) alle Teile zeigt, hell und dunkel per Screenshot geprüft, und `npm run check` grün ist.
+
+---
+
+## I: Runde 4, Ideen-Runde mit Opus (19.12.2026)
+
+**Wunsch des Nutzers:** Die App spürbar besser machen; Opus hat Code, Inhalte und die laufende App angesehen und mit Chessable, chess.com, Lichess und Anki verglichen. Parallel geht: I2, I3, I8, I12, I13, I15, I16. Nacheinander: I4 und I17 (beide `TrainPage.svelte`, nach E6), I5 vor I6 (beide `Partien.svelte`), I7, I10 und I14 (alle `progress-core.ts`).
+
+### I1 chess.com: alle Partien einmal analysieren und dauerhaft speichern
+- Ergebnisse je Partie im Backend-Cache (`~/.cache/opening-trainer/chesscom/<name>/`), Endpunkte zum Lesen und Schreiben, versioniert nach Tiefe und Formel; der Browser rechnet nur, was fehlt.
+- Ein Befehl analysiert alle geladenen Partien ohne Browser, inkrementell und fortsetzbar, mit derselben Formel wie `lib/accuracy.ts`.
+- **Fertig, wenn** nach einem Lauf „Meine Partien“ sofort alle Genauigkeiten zeigt, auch in einem frischen Browser.
+
+### I2 Handy: App-Leiste mit Menü
+- Unter 760px Menü-Button statt PillTabs, Panel mit allen Modi; Hauptbuttons unter der Überschrift in normaler Höhe, volle Breite; „Strg K“ bei `(pointer: coarse)` ausblenden.
+- **Fertig, wenn** bei 390×844 auf `#/`, `#/o/pirc`, `#/partien` nichts abgeschnitten ist und `scrollWidth == innerWidth`.
+
+### I3 Inhalte im Backend cachen
+- Openings, Statistiken und Mix-Baum im Speicher, Schlüssel aus mtime und Größe aller Dateien in `content/` (Änderungen bleiben sofort sichtbar, 9.x); GZip für große JSON-Antworten.
+- **Fertig, wenn** wiederholte Aufrufe von `/api/openings/pirc` und `/api/mixed` unter 100 ms liegen und ein Test zeigt, dass eine geänderte PGN beim nächsten Aufruf sichtbar ist.
+
+### I4 ⚠ Falsche Züge mit Stockfish erklären
+- Nicht gepflegte falsche Züge: Stockfish (≤ 400 ms) sucht die Widerlegung, roter Pfeil und ein Satz aus Vorlagen („Verliert den Läufer“, „Danach steht Weiß deutlich besser“); der richtige Zug wird nicht verraten; gleichwertige Züge: „Auch spielbar, aber hier lernst du einen anderen Zug“. Perfektionieren bleibt bei ✗.
+- **Fertig, wenn** ein ungepflegter Figureneinsteller Pfeil und Satz bekommt und die Satzvorlagen getestet sind.
+
+### I5 Eigene Fehler aus echten Partien werden Schwachstellen
+- Eigene Abweichungen (`by === 'me'`) aus „Meine Partien“ als Schwachstelle der Variation buchen (einmal je Partie-ID), Variation fällig heute; ruhige Zeile „3 Stellen aus deinen Partien sind jetzt in Wiederholen“.
+- **Fertig, wenn** ein zweiter Sync nichts doppelt bucht und Tests grün sind.
+
+### I6 ⚠ Lücken aus „Meine Partien“ als eigene Übungslinien
+- Gegnerische Abweichungen mit mindestens 2 Partien: „Antwort lernen“ erzeugt aus Buch bzw. Stockfish 4–6 Halbzüge als PGN unter `data/eigene-linien/` (nicht `content/`), geladen als Gruppe „Aus deinen Partien“.
+- **Fertig, wenn** eine Lücke per Klick trainierbar wird, einen Neustart überlebt und `validate` sie ohne Fehler prüft.
+
+### I7 Modus „Neu lernen“ mit Tageslimit
+- n (Standard 3) noch nie geübte Variationen je Sitzung, jeweils Ansehen → Üben, am Ende einmal gemischt ohne Titel, danach fällig morgen; Einstieg auf Startseite („Heute“) und Opening-Seite.
+- **Fertig, wenn** eine Sitzung genau n neue Linien bringt und `learn-core` getestet ist.
+
+### I8 Pirc-Kommentare kürzen, mit Pfeilen
+- Pirc: Kommentare auf einen Satz (Ø ≤ 30 Zeichen), Pfeile bei mindestens 40 % der eigenen Züge, fehlende `why`/Pläne ergänzen, die POC-Notiz aus der Beschreibung entfernen; IDs und Zugfolgen bleiben.
+- **Fertig, wenn** `validate` ohne Fehler ist und kein Kommentar länger als ca. 80 Zeichen.
+
+### I9 Partie analysieren
+- Route `#/analyse` für eine beliebige Partie: Brett, Zugliste, ←/→, Eval-Leiste, bester Zug als Pfeil, Fehlerklassen nach Win%-Verlust, Theorie-Ende markiert, Opening-Name über der Zugliste; „Zur Analyse“ nach Partien gegen Maia und aus „Meine Partien“.
+- **Fertig, wenn** eine Maia-Partie per Klick in der Analyse landet und die Logik getestet ist.
+
+### I10 Fortschritt sichern
+- Export/Import als JSON (durch `normalize`), Spiegel nach `data/progress.json` (`GET`/`PUT /api/progress`), Wiederherstellen anbieten, wenn `localStorage` leer ist.
+- **Fertig, wenn** Export → Browserdaten löschen → Import denselben Stand liefert.
+
+### I11 Gegnerzüge im Mix nach Häufigkeit gewichten
+- Gewichte je Gegner-Verzweigung aus Buch bzw. `stats.json`, Untergrenze 10 %.
+- **Fertig, wenn** ein Test mit festem Zufall die Verteilung bestätigt.
+
+### I12 Neues Opening: Weiß gegen Skandinavisch
+- 8–10 Linien gegen 1…d5 (2…Dxd5 3.Sc3 mit Da5/Dd6/Dd8, 2…Sf6), kurze Kommentare mit Pfeilen, `stats.json`; was danach kommt, nach den Daten aus „Meine Partien“.
+- **Fertig, wenn** `validate` ohne Fehler ist und das Opening auf Startseite, im Mix und bei Maia erscheint.
+
+### I13 „Was droht?“ in der Analyse
+- Nullzug-Analyse, beste Antwort des Gegners als roter Pfeil mit einem Satz; nicht im Schach.
+- **Fertig, wenn** der Button in der Analyse einen roten Pfeil zeigt.
+
+### I14 Aktivität auf der Rating-Seite
+- Tageslog im Store; Raster der letzten 12 Wochen, „diese Woche: n Linien, x % fehlerfrei“, „fällig in 7 Tagen“.
+- **Fertig, wenn** das Raster nach dem Üben steigt und die Aggregation getestet ist.
+
+### I15 Fehlerzustände ruhig und mit „Nochmal“
+- Zentraler Fehlertyp in `api.ts`, Komponente `ErrorNotice`; ohne Engine ohne Bewertungsleiste weiterspielen.
+- **Fertig, wenn** gestoppter Server, unbekannter chess.com-Name und fehlendes Stockfish-WASM je einen verständlichen Hinweis zeigen.
+
+### I16 Rauchtest im Browser
+- `npm run e2e` (Playwright, headless mit `--mute-audio`): alle Routen ohne Konsolenfehler, 3 richtige und 1 falscher Zug, Handy-Breite ohne Überlauf.
+- **Fertig, wenn** `npm run e2e` lokal grün ist und im README steht.
+
+### I17 Tastaturkürzel im Training
+- `H` Tipp, `Z` Zug zeigen, `A` Erst ansehen, `R` Neu starten, `N` Nächste, `F` Brett drehen, `M` Ton; nicht in Eingabefeldern; Liste im „?“-Fenster; in Perfektionieren kein `H`/`Z`.
+- **Fertig, wenn** alle Kürzel gehen und im Hilfe-Fenster stehen.
