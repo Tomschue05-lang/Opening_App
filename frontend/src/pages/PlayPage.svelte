@@ -12,11 +12,13 @@
   import GameResult from '../components/GameResult.svelte';
   import { play, preload, soundFor } from '../lib/sound';
   import { playApi } from '../lib/play-api';
-  import { countOwn, cpForMe, deviatedBy, endReason, markOf, nameOf, repertoireReplies, treeDepth, type EndReason } from '../lib/play-core';
+  import { countOwn, cpForMe, deviatedBy, endReason, markOf, repertoireReplies, treeDepth, type EndReason } from '../lib/play-core';
   import type { Badge } from '../lib/shapes';
   import { MAX_PLIES, type BookLine, type FinishedGame, type MaiaStatus } from '../lib/play-types';
   import Board from '../components/Board.svelte';
   import EloSlider from '../components/EloSlider.svelte';
+  import OpeningName from '../components/OpeningName.svelte';
+  import { openAnalysis } from '../lib/analysis-game';
   import OpeningPicker from '../components/OpeningPicker.svelte';
   import PillTabs from '../components/PillTabs.svelte';
 
@@ -347,8 +349,10 @@
     });
     return out;
   });
-  // Der Eröffnungsname kommt vorerst aus /api/book/line; nach dem Merge ersetzt ihn OpeningName.svelte (Task H2).
-  const openingName = $derived(nameOf(line));
+  function analyse() {
+    if (!result) return;
+    openAnalysis({ moves: result.moves, side: result.side, title: `Gegen Maia, ${result.eloOpp}`, startPly: result.theoryEnd ?? undefined });
+  }
 
   function reasonText(r?: EndReason) {
     return r === 'theory' ? 'Die Theorie ist zu Ende.' : r === 'mate' ? 'Matt.' : r === 'draw' ? 'Remis.' : r === 'limit' ? `Nach ${MAX_PLIES} Halbzügen beendet.` : '';
@@ -443,7 +447,7 @@
         <li><span class="lg"><svg viewBox="0 0 16 16"><path d={BOOK} /></svg></span> anderer Buchzug</li>
       </ul>
       {#if phase === 'result' && rated}
-        <div aria-live="polite"><GameResult result={rated} /></div>
+        <div aria-live="polite"><GameResult result={rated} onAnalyse={analyse} /></div>
       {:else if phase === 'result' && result}
         <div class="res" aria-live="polite">
           <h3>Ergebnis</h3>
@@ -454,6 +458,7 @@
             <dd>{result.ownBookMoves} von {result.ownMovesUntilTheoryEnd} <span class="mute">davon {result.ownRepertoireMoves} im Repertoire</span></dd>
           </dl>
           <p>{theoryText}</p>
+          <p><button class="pri" onclick={analyse}>Zur Analyse</button></p>
         </div>
       {/if}
     </aside>
@@ -477,7 +482,7 @@
               <span class="plabel">Eröffnung</span>
               <span class="pcount">{Math.ceil(sans.length / 2)}. Zug</span>
             </div>
-            <p class="oname" class:empty={!openingName}>{openingName || (sans.length ? 'Keine bekannte Eröffnung' : 'Noch kein Zug')}</p>
+            <OpeningName moves={sans} ply={sans.length} />
           </header>
           <div class="scroll">
             <ol class="mtable" aria-label="Gespielte Züge">
@@ -826,15 +831,6 @@
     font-weight: 600;
     color: var(--ink);
     font-variant-numeric: tabular-nums;
-  }
-  .oname {
-    margin: 0 0 0.375rem;
-    font-weight: 600;
-    line-height: 1.3;
-  }
-  .oname.empty {
-    color: var(--mute);
-    font-weight: 400;
   }
   .scroll {
     flex: 1;
