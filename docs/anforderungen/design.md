@@ -103,6 +103,7 @@ Wunsch des Nutzers: Das Brett war zu klein, und die Erklärungen standen zu ausf
   - **Am Ende klappt das Menü automatisch auf.** Im gemischten Modus gibt es das Menü erst, wenn feststeht, welche Variation es war.
   - Die **Einleitung** (`intro`) erscheint zum Start als „Deine Aufgabe“ in der Sprechblase über dem Brett, nicht in der Spalte.
 - **Rechte Spalte als eine geordnete Karte** (19.12.2026, vorher lose Elemente ohne Ordnung), so hoch wie Sprechblase und Brett, von oben nach unten:
+  0. **Name der Eröffnung** ⬜ (Task H2) wie bei chess.com ganz oben, direkt über der Zugliste: z. B. „Pirc Defense: Main Line, Byrne Variation“, wechselt mit jedem Zug (siehe 4.11).
   1. **Fortschritt:** „Fortschritt“ links, „3 / 10“ rechts, darunter ein dünner grüner Balken.
   2. **Zugliste** als Tabelle (Nummer, Weiß, Schwarz), scrollt innen. Jeder Zug ist anklickbar und springt zu dieser Stellung. Der gezeigte Zug ist hervorgehoben. In der Analyse steht hier das Analyse-Panel.
   3. **Navigationsleiste** mit Symbolen: Anfang, zurück, vor, Ende, dann abgesetzt Brett drehen und Ton an/aus.
@@ -122,7 +123,7 @@ Wunsch des Nutzers: Das Brett war zu klein, und die Erklärungen standen zu ausf
 - Pfeile zeichnet ein **eigenes SVG über dem Brett**, markierte Felder färbt chessground als eigene Klassen ein (`mark-orange` usw.), damit sie **unter den Figuren** liegen ([frontend/src/components/Board.svelte](../../frontend/src/components/Board.svelte), Formen in [frontend/src/lib/shapes.ts](../../frontend/src/lib/shapes.ts)), nicht mehr chessground.
 - Form wie bei chess.com (breiter Schaft, dreieckige Spitze, **Springerzüge als „L“**), aber moderner (19.12.2026): **abgerundeter Anfang und abgerundete Spitze**, ein **weicher Schatten** lässt die Pfeile über dem Brett schweben, neue Pfeile **blenden kurz ein**. Leicht transparent, überlappende Teile werden nicht dunkler.
 - **Brett** in eigenem Grün (`--sq-light`, `--sq-dark`, siehe 10.2) statt des braunen chessground-Bretts. **Letzter Zug und ausgewählte Figur** gelblich hinterlegt wie bei chess.com.
-- **Markierte Felder** als abgerundeter farbiger Rahmen mit leichter Füllung, unter den Figuren.
+- **Markierte Felder färben das ganze Feld** wie bei chess.com ⬜ (Wunsch des Nutzers, 19.12.2026, Task H1): Das Feld wechselt vollflächig die Farbe (halbtransparent über der Feldfarbe, unter den Figuren), **ohne Rahmen, ohne Rundung, ohne „Box“ im Feld**. Gilt für alle Markierungen: Rechtsklick, `[%csl …]` aus Kommentaren und Plänen, Tipp-Stufe 2 (Figur markieren) und das rote Feld bei einem falschen Zug. Hell und dunkel gleich. Pfeile bleiben, wie sie sind.
 - **Zug-Symbole** (✓, ✗, !) als saubere Icons statt Schriftzeichen, mit Schatten und kurzem „Aufploppen“. Die Sprechblase nutzt dieselben Icons und Farben.
 - **Mögliche Züge** als dezente dunkle Punkte, Schlagfelder als Ring (die grünen Punkte von chessground waren auf dem grünen Brett kaum sichtbar).
 - Farben (Farbtöne wie bei chess.com, etwas kräftiger): orange `#ffa600`, grün `#7fcf3a`, rot `#f2545b`, blau `#3fa9f5`.
@@ -159,6 +160,8 @@ Wunsch des Nutzers: Konzepte und Linien sollen sich **ganz einfach lernen lassen
 - **Liquid Glass:** Glas beim Hover (auch mausgesteuert mit Lichtbrechung, Glanz und Verformung) sowie Glas-Linsen bei Schaltern und Filter-Pille; am 19.12.2026 komplett zurückgenommen, ebenso die farbigen Flächen im Seitenhintergrund, die dafür nötig waren.
 - **Seitenleiste und Startseite mit Platzhalter-Icon** (siehe 3.4).
 - **Notationshinweis** am Seitenende.
+- **Markierte Felder als abgerundeter Rahmen mit leichter Füllung** („Box im Feld“); am 19.12.2026 ersetzt durch vollflächig gefärbte Felder (10.7).
+- **Zugvorschau in den Variationszeilen** der Opening-Seite („… 11.Ld2 Sgf6 12.0-0-0“); am 19.12.2026 vom Nutzer als unnötig entfernt (3.2, Task H3). Die Suche findet Variationen weiter über ihre Züge.
 
 ### 10.12 Offen ⬜
 - Das Design wird weiter gemeinsam verfeinert, insbesondere die Analyseseite (Zugliste, Engine-Züge), die noch weitgehend dem Stand der POC entspricht.

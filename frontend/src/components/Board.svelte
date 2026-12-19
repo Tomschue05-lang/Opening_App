@@ -227,6 +227,8 @@
             <circle r="0.19" />
             {#if badge.kind === 'good'}
               <path d="M-0.085 0.004 L-0.022 0.066 L0.092 -0.058" />
+            {:else if badge.kind === 'book'}
+              <path d="M0 -0.07 L0 0.08 M0 -0.07 C-0.04 -0.09 -0.08 -0.09 -0.1 -0.08 L-0.1 0.06 C-0.08 0.05 -0.04 0.05 0 0.08 C0.04 0.05 0.08 0.05 0.1 0.06 L0.1 -0.08 C0.08 -0.09 0.04 -0.09 0 -0.07" />
             {:else if badge.kind === 'bad'}
               <path d="M-0.065 -0.065 L0.065 0.065 M0.065 -0.065 L-0.065 0.065" />
             {:else}
@@ -302,11 +304,9 @@
     color: var(--sq-dark);
   }
 
-  /* ---------- markierte Felder: abgerundeter Rahmen mit leichter Füllung, unter den Figuren ---------- */
+  /* ---------- markierte Felder: ganzes Feld halbtransparent eingefärbt, ohne Rahmen, unter den Figuren ---------- */
   .board :global(square[class*='mark-']) {
-    border-radius: 14%;
-    box-shadow: inset 0 0 0 0.55cqi var(--mark);
-    background: color-mix(in srgb, var(--mark) 38%, transparent);
+    background: color-mix(in srgb, var(--mark) 55%, transparent);
   }
   .board :global(square.mark-orange) {
     --mark: #ffa600;
@@ -321,7 +321,7 @@
     --mark: #3fa9f5;
   }
   .board :global(square.faint) {
-    opacity: 0.5;
+    background: color-mix(in srgb, var(--mark) 28%, transparent);
   }
 
   /* ---------- letzter Zug, Auswahl, mögliche Züge ---------- */
@@ -396,6 +396,9 @@
   }
   .badge.bad > circle {
     fill: #ef4444;
+  }
+  .badge.book > circle {
+    fill: #6b7a72;
   }
   .badge.alt > circle {
     fill: #f2b21b;

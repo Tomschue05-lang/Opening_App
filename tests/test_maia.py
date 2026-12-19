@@ -184,7 +184,7 @@ def test_status_with_maia(client, fake_maia):
 def test_move_without_maia_is_503(client, no_maia):
     r = client.post("/api/maia/move", json={"fen": fen_after(RUY), "elo": 1500})
     assert r.status_code == 503
-    assert "uv run --python 3.12 --extra maia trainer" in r.json()["detail"]
+    assert "uv run --extra maia trainer" in r.json()["detail"]
 
 
 def test_move_with_maia(client, fake_maia):
@@ -244,3 +244,17 @@ def test_move_before_ply_10_does_not_call_maia(client, fake_maia):
 )
 def test_move_bad_requests(client, no_maia, body):
     assert client.post("/api/maia/move", json=body).status_code in (400, 422)
+
+
+def test_status_has_loading_flags(client, fake_maia):
+    r = client.get("/api/maia/status").json()
+    assert r["loading"] is False and r["ready"] is False
+
+
+def test_warmup_loads_model(client, fake_maia):
+    assert client.post("/api/maia/warmup").json() == {"ok": True}  # Hintergrundaufgabe läuft im TestClient sofort
+    assert client.get("/api/maia/status").json()["ready"] is True
+
+
+def test_warmup_without_maia(client, no_maia):
+    assert client.post("/api/maia/warmup").json() == {"ok": False}

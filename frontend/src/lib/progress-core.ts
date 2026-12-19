@@ -26,8 +26,22 @@ export interface RatingState {
   history: { date: string; rating: number }[];
 }
 
+/** Eine gespielte Partie gegen Maia (D5). Felder nach TASKS D5. */
 export interface GameRecord {
-  date: string;
+  date: string; // ISO-Zeitpunkt
+  side?: 'w' | 'b';
+  eloOpp?: number;
+  moves?: string[]; // SAN
+  theoryEnd?: number | null; // Halbzug, ab dem die Theorie verlassen war
+  deviatedBy?: 'me' | 'opponent' | null;
+  cpEnd?: number; // aus Sicht des Lernenden
+  mate?: number; // +1 = ich setze matt, -1 = ich werde matt gesetzt
+  P?: number;
+  B?: number;
+  S?: number;
+  E?: number;
+  delta?: number;
+  ratingAfter?: number;
   opening?: string;
   variation?: string;
   [k: string]: unknown;
@@ -41,6 +55,9 @@ export interface Settings {
   maiaElo: number;
   maiaMode: 'free' | 'repertoire';
   extraPlies: number;
+  /** Gegen Maia (D4): Seite und gewählte Repertoire-Openings */
+  playSide: 'w' | 'b' | 'r';
+  playSelection: string[];
 }
 
 export interface Store {
@@ -71,7 +88,7 @@ export function defaultStore(): Store {
   return {
     v: 2,
     variations: {},
-    settings: { bothSides: false, showEngine: true, sound: true, mixedSelection: [], maiaElo: 1500, maiaMode: 'free', extraPlies: 10 },
+    settings: { bothSides: false, showEngine: true, sound: true, mixedSelection: [], maiaElo: 1500, maiaMode: 'free', extraPlies: 3, playSide: 'w', playSelection: [] },
     rating: { overall: newRating(), perOpening: {} },
     games: [],
   };
@@ -218,6 +235,9 @@ export function recordRun(store: Store, key: string, run: Run, now: Date = new D
   if (run.mode === 'perfect' && run.errors === 0 && run.hints === 0) rec.perfect = day;
   return rec;
 }
+
+/** Noch nie abgeschlossen: kein Durchgang gespeichert. Solche Linien startet man zuerst im Ansehen. */
+export const isNeverPlayed = (store: Store, opening: string, variation: string) => (r => !r || (r.plays === 0 && r.stars === 0))(store.variations[`${opening}/${variation}`]);
 
 export const starsIn = (store: Store, opening: string, variation: string) => store.variations[`${opening}/${variation}`]?.stars ?? 0;
 

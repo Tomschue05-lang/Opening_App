@@ -2,17 +2,18 @@
 
 from __future__ import annotations
 
+import json
 import random
 from pathlib import Path
 
 import chess
-from fastapi import BackgroundTasks, FastAPI, HTTPException
+from fastapi import BackgroundTasks, FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
 from pydantic import BaseModel, Field
 
-from . import llm, maia
+from . import chesscom, llm, maia
 from .book import Book
 from .content import Issue, build_tree, load_all
 
@@ -23,6 +24,11 @@ FRONTEND_DIST = ROOT / "frontend" / "dist"
 
 class BookLineRequest(BaseModel):
     moves: list[str]
+
+
+class SyncRequest(BaseModel):
+    months: int = Field(6, ge=0, le=240)  # 0 = alle Monate
+    time_classes: list[str] = Field(default_factory=lambda: list(chesscom.DEFAULT_TIME_CLASSES), max_length=4)
 
 
 class ChatRequest(BaseModel):
@@ -136,6 +142,98 @@ def create_app(content_dir: Path = CONTENT_DIR, frontend_dist: Path = FRONTEND_D
         except ValueError as e:
             raise HTTPException(400, str(e)) from e
 
+    # ───────── chess.com (H5)
+
+    def cc_user(user: str) -> str:
+        try:
+            return chesscom.check_user(user)
+        except chesscom.InvalidUser as e:
+            raise HTTPException(400, str(e)) from e
+
+    def cc_classes(value) -> set[str]:
+        items = value if isinstance(value, list) else [x.strip() for x in (value or "").split(",") if x.strip()]
+        if not items:
+            items = list(chesscom.DEFAULT_TIME_CLASSES)
+        bad = [x for x in items if x not in chesscom.TIME_CLASSES]
+        if bad:
+            raise HTTPException(400, f"Unbekannte Zeitkontrolle: {bad[0]!r}")
+        return set(items)
+
+    def cc_archives(user: str) -> list[str]:
+        try:
+            return chesscom.fetch_archives(user)
+        except chesscom.UnknownUser as e:
+            raise HTTPException(404, f"Konto {user!r} bei chess.com nicht gefunden") from e
+        except chesscom.ChesscomError as e:
+            raise HTTPException(502, str(e)) from e
+
+    @app.get("/api/chesscom/{user}/status")
+    def chesscom_status(user: str):
+        """Existiert das Konto, welche Monate gibt es, welche liegen schon im Zwischenspeicher."""
+        cc_user(user)
+        archives = cc_archives(user)
+        cached = chesscom.cached_months(user)
+        return {
+            "user": user,
+            "exists": True,
+            "months_total": len(archives),
+            "months": archives,
+            "cached_months": [m for m in cached if m in archives],
+            "cached_count": len([m for m in cached if m in archives]),
+        }
+
+    @app.post("/api/chesscom/{user}/sync")
+    def chesscom_sync(user: str, req: SyncRequest | None = None):
+        """Lädt fehlende Monate. Antwort: NDJSON-Stream, eine JSON-Zeile je Ereignis."""
+        req = req or SyncRequest()
+        cc_user(user)
+        cc_classes(req.time_classes)
+        archives = cc_archives(user)
+        if req.months == 0:
+            todo = archives
+        else:
+            window = set(chesscom.month_window(req.months))
+            todo = [m for m in archives if m in window]
+
+        def stream():
+            def line(obj):
+                return json.dumps(obj, ensure_ascii=False) + "\n"
+
+            total, games = len(todo), 0
+            yield line({"type": "start", "total": total})
+            for i, month in enumerate(todo, 1):
+                try:
+                    raw, cached = chesscom.fetch_month(user, month)
+                except chesscom.ChesscomError as e:
+                    yield line({"type": "error", "month": month, "message": str(e)})
+                    return
+                games += len(raw)
+                yield line({"type": "progress", "month": month, "index": i, "total": total,
+                            "cached": cached, "games": len(raw)})
+            yield line({"type": "done", "total": total, "games": games})
+
+        return StreamingResponse(stream(), media_type="application/x-ndjson")
+
+    def cc_games(user: str, months: int, time_classes: str):
+        cc_user(user)
+        classes = cc_classes(time_classes)
+        window = chesscom.cached_months(user) if months == 0 else chesscom.month_window(months)
+        games, missing = chesscom.classified_games(user, window, classes, book, content_dir)
+        return games, missing, sorted(classes)
+
+    @app.get("/api/chesscom/{user}/games")
+    def chesscom_games(user: str, months: int = Query(6, ge=0, le=240), time_classes: str = ""):
+        """Zugeordnete Partien aus dem Zwischenspeicher (kein Netzaufruf), neueste zuerst."""
+        games, missing, classes = cc_games(user, months, time_classes)
+        return {"user": user, "months": months, "time_classes": classes,
+                "missing_months": missing, "count": len(games), "games": games}
+
+    @app.get("/api/chesscom/{user}/summary")
+    def chesscom_summary(user: str, months: int = Query(6, ge=0, le=240), time_classes: str = ""):
+        games, missing, classes = cc_games(user, months, time_classes)
+        return {"user": user, "months": months, "time_classes": classes,
+                "missing_months": missing, **chesscom.summarize(games)}
+
     @app.get("/api/maia/status")
     def maia_status():
         ok, reason = maia.available()
@@ -145,7 +243,17 @@ def create_app(content_dir: Path = CONTENT_DIR, frontend_dist: Path = FRONTEND_D
             "elo_min": maia.ELO_MIN,
             "elo_max": maia.ELO_MAX,
             "min_ply": maia.MIN_PLY,
+            "loading": maia.is_loading(),
+            "ready": maia.is_ready(),
         }
+
+    @app.post("/api/maia/warmup")
+    def maia_warmup(tasks: BackgroundTasks):
+        """Lädt das Modell im Hintergrund (beim Öffnen von ``#/play``); ``/api/maia/status`` meldet ``loading``/``ready``."""
+        ok, _ = maia.available()
+        if ok and not maia.is_ready() and not maia.is_loading():
+            tasks.add_task(maia.warmup)
+        return {"ok": ok}
 
     @app.post("/api/maia/move")
     def maia_move(req: MaiaMoveRequest):

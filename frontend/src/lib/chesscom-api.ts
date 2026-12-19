@@ -1,0 +1,168 @@
+// Typen und Aufrufe der chess.com-Schnittstelle des Backends (Task H5).
+// Das Backend-Format (Raw*) wird hier in die Typen der Seite übersetzt; die Seite kennt nur ChesscomGame usw.
+
+export type TimeClass = 'bullet' | 'blitz' | 'rapid' | 'daily';
+export type GameResult = 'win' | 'draw' | 'loss';
+
+export interface LeftRepertoire {
+  /** Halbzug (1-basiert), an dem das Repertoire verlassen wurde */
+  ply: number;
+  /** gespielter Zug (SAN) */
+  played: string;
+  /** Zug, den das Repertoire vorsieht (SAN) */
+  expected: string;
+  /** wer abgewichen ist: du oder der Gegner */
+  by: 'me' | 'opponent';
+  /** Variation, in der man gelandet wäre (zum Üben ab der Stelle) */
+  variation?: string;
+}
+
+export interface ChesscomGame {
+  id: string;
+  /** ISO-Datum JJJJ-MM-TT */
+  date: string;
+  side: 'w' | 'b';
+  opponent: { name: string; rating: number };
+  my_rating?: number;
+  result: GameResult;
+  time_class: TimeClass;
+  /** Züge in SAN */
+  moves: string[];
+  url: string;
+  /** Genauigkeit der ganzen Partie von chess.com, falls dort analysiert */
+  accuracies?: { me?: number; opponent?: number };
+  opening: {
+    /** ID des eigenen Repertoire-Openings, sonst nicht gesetzt */
+    id?: string;
+    name: string;
+    in_repertoire: boolean;
+  };
+  /** Halbzüge, die noch in der Theorie lagen */
+  theory_end: number;
+  left_repertoire_at?: LeftRepertoire;
+}
+
+export interface ChesscomStatus {
+  exists: boolean;
+  /** Monate mit Partien insgesamt und schon geladen */
+  months_total: number;
+  months_cached: number;
+}
+
+export interface SyncProgress {
+  /** fertige Monate und alle Monate, z. B. „Monat 4 von 12“ */
+  done: number;
+  total: number;
+  month?: string;
+  finished?: boolean;
+  error?: string;
+}
+
+export interface GamesQuery {
+  months: number; // 0 = alles
+  timeClasses: TimeClass[];
+}
+
+// ---------- Format des Backends (H5) ----------
+interface RawGame {
+  id: string;
+  url: string;
+  date: string;
+  side: 'w' | 'b';
+  me: { name: string; rating: number };
+  opponent: { name: string; rating: number };
+  result: GameResult;
+  time_class: TimeClass;
+  moves: string[];
+  accuracies: { me: number | null; opponent: number | null } | null;
+  opening: { id: string | null; name: string; family?: string; in_repertoire: boolean };
+  /** Index des ersten Halbzugs außerhalb der Theorie (= Zahl der Halbzüge in der Theorie); null = alles Buch */
+  theory_end: number | null;
+  /** ply 0-basiert; expected null heißt: das Repertoire endet hier, keine echte Abweichung */
+  left_repertoire_at: { ply: number; played: string; expected: string | null; who: 'me' | 'opponent'; variation: string | null } | null;
+}
+interface RawStatus {
+  exists: boolean;
+  months_total: number;
+  cached_count: number;
+}
+type RawSync =
+  | { type: 'start'; total: number }
+  | { type: 'progress'; month: string; index: number; total: number }
+  | { type: 'done'; total: number }
+  | { type: 'error'; month?: string; message: string };
+
+function toGame(r: RawGame): ChesscomGame {
+  const l = r.left_repertoire_at;
+  return {
+    id: r.id,
+    date: r.date,
+    side: r.side,
+    opponent: r.opponent,
+    my_rating: r.me?.rating,
+    result: r.result,
+    time_class: r.time_class,
+    moves: r.moves,
+    url: r.url,
+    accuracies: r.accuracies ? { me: r.accuracies.me ?? undefined, opponent: r.accuracies.opponent ?? undefined } : undefined,
+    opening: { id: r.opening.id ?? undefined, name: r.opening.name, in_repertoire: r.opening.in_repertoire },
+    theory_end: r.theory_end ?? r.moves.length,
+    left_repertoire_at: l && l.expected ? { ply: l.ply + 1, played: l.played, expected: l.expected, by: l.who, variation: l.variation ?? undefined } : undefined,
+  };
+}
+function toSync(r: RawSync): SyncProgress {
+  if (r.type === 'start') return { done: 0, total: r.total };
+  if (r.type === 'progress') return { done: r.index, total: r.total, month: r.month };
+  if (r.type === 'done') return { done: r.total, total: r.total, finished: true };
+  return { done: 0, total: 0, month: r.month, error: r.message };
+}
+
+const base = (user: string) => `/api/chesscom/${encodeURIComponent(user)}`;
+
+async function json<T>(res: Response): Promise<T> {
+  if (!res.ok) {
+    const e = new Error(String(res.status)) as Error & { status: number };
+    e.status = res.status;
+    throw e;
+  }
+  return res.json();
+}
+
+const q = (p: GamesQuery) => `months=${p.months}&time_classes=${p.timeClasses.join(',')}`;
+
+export const chesscomApi = {
+  status: (user: string) =>
+    fetch(`${base(user)}/status`)
+      .then(json<RawStatus>)
+      .then((r): ChesscomStatus => ({ exists: r.exists, months_total: r.months_total, months_cached: r.cached_count })),
+  games: (user: string, p: GamesQuery) =>
+    fetch(`${base(user)}/games?${q(p)}`)
+      .then(json<{ games: RawGame[] }>)
+      .then((r) => r.games.map(toGame)),
+
+  /** Lädt fehlende Monate; der Fortschritt kommt als NDJSON-Zeilen. */
+  async sync(user: string, p: GamesQuery, onProgress: (s: SyncProgress) => void, signal?: AbortSignal): Promise<void> {
+    const res = await fetch(`${base(user)}/sync`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ months: p.months, time_classes: p.timeClasses }),
+      signal,
+    });
+    if (!res.ok || !res.body) throw new Error(String(res.status));
+    const reader = res.body.getReader();
+    const dec = new TextDecoder();
+    let buf = '';
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let nl: number;
+      while ((nl = buf.indexOf('\n')) >= 0) {
+        const line = buf.slice(0, nl).trim();
+        buf = buf.slice(nl + 1);
+        if (line) onProgress(toSync(JSON.parse(line) as RawSync));
+      }
+    }
+    if (buf.trim()) onProgress(toSync(JSON.parse(buf) as RawSync));
+  },
+};

@@ -14,7 +14,7 @@ dependencies = [
 
 [project.optional-dependencies]
 # Gegner Maia-2 (zieht PyTorch nach, ca. 1,4 GB; braucht Python 3.11/3.12):
-# uv run --python 3.12 --extra maia trainer
+# uv run --extra maia trainer (.python-version legt 3.12 fest)
 maia = ["maia2>=0.11,<0.12"]
 
 [project.scripts]

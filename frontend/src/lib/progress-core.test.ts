@@ -1,6 +1,6 @@
 import type { Run } from './progress-core';
 import { describe, expect, it } from 'vitest';
-import { KEY_V1, KEY_V2, daysBetween, defaultStore, loadStore, migrate, plyLabel, recordRun, today, weakPlies, weakQueue, weakStart, relDay, latestPlayed, isStale, newRecord, STEPS, dayPlus, nextStep, dueVariations, isDue } from './progress-core';
+import { KEY_V1, KEY_V2, daysBetween, defaultStore, loadStore, migrate, plyLabel, recordRun, today, weakPlies, weakQueue, weakStart, relDay, latestPlayed, isStale, newRecord, STEPS, dayPlus, nextStep, dueVariations, isDue, isNeverPlayed } from './progress-core';
 
 describe('migrate', () => {
   it('übernimmt Sterne und Einstellungen', () => {
@@ -214,5 +214,18 @@ describe('verteilte Wiederholung', () => {
     expect(dayPlus(1, new Date(2026, 2, 28, 23, 30))).toBe('2026-03-29'); // Umstellung in Europa
     expect(dayPlus(1, new Date(2026, 2, 29, 23, 30))).toBe('2026-03-30');
     expect(dayPlus(7, new Date(2026, 9, 24, 12))).toBe('2026-10-31');
+  });
+});
+
+describe('isNeverPlayed', () => {
+  it('erkennt nie geübte Linien', () => {
+    const s = defaultStore();
+    expect(isNeverPlayed(s, 'pirc', 'g1')).toBe(true);
+    s.variations['pirc/g1'] = { ...newRecord(), plays: 1 };
+    expect(isNeverPlayed(s, 'pirc', 'g1')).toBe(false);
+    s.variations['pirc/g2'] = { ...newRecord(), stars: 2 };
+    expect(isNeverPlayed(s, 'pirc', 'g2')).toBe(false);
+    s.variations['pirc/g3'] = newRecord();
+    expect(isNeverPlayed(s, 'pirc', 'g3')).toBe(true);
   });
 });

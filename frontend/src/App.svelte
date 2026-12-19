@@ -4,6 +4,9 @@
   import OpeningPage from './pages/OpeningPage.svelte';
   import TrainPage from './pages/TrainPage.svelte';
   import OverviewPage from './pages/OverviewPage.svelte';
+  import Partien from './pages/Partien.svelte';
+  import PlayPage from './pages/PlayPage.svelte';
+  import RatingPage from './pages/RatingPage.svelte';
   import MixedPick from './pages/MixedPick.svelte';
   import AppBar from './components/AppBar.svelte';
   import StreakFlames from './components/StreakFlames.svelte';
@@ -15,7 +18,7 @@
 </script>
 
 <AppBar>{#snippet extra()}<StreakFlames />{/snippet}</AppBar>
-<main class="band" class:wide={r.page === 'train' || r.page === 'mixed' || r.page === 'review' || r.page === 'perfect'}>
+<main class="band" class:wide={r.page === 'train' || r.page === 'mixed' || r.page === 'review' || r.page === 'perfect' || r.page === 'play'}>
   {#if r.page === 'home'}
     <Home />
   {:else if r.page === 'opening'}
@@ -30,6 +33,12 @@
     <TrainPage review />
   {:else if r.page === 'perfect'}
     {#key `p:${r.openings.join(',')}`}<TrainPage perfect={r.openings} />{/key}
+  {:else if r.page === 'partien'}
+    <Partien />
+  {:else if r.page === 'play'}
+    <PlayPage />
+  {:else if r.page === 'rating'}
+    <RatingPage />
   {:else if r.page === 'pick'}
     <MixedPick initial={r.ids} />
   {/if}

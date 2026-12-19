@@ -1,19 +1,20 @@
 # Anforderungen: Opening-Trainer
 
-Stand: 19.12.2026. Was die App fachlich leisten soll, welche Entscheidungen gefallen sind und was offen ist. Diese Datei enthält nur das, was fast jede Aufgabe braucht; die Details stehen in `docs/anforderungen/`, mit denselben Abschnittsnummern. Wird eine Anforderung umgesetzt oder geändert, wird die passende Datei mitgepflegt. Jede Unterdatei kann auf ihrem eigenen Branch geändert werden, das verringert Merge-Konflikte.
+Stand: 19.12.2026 (Wünsche Runde 3: markierte Felder vollflächig 10.7, Opening-Name über der Zugliste 4.11, Opening-Seite aufgeräumt 3.2, neue Linien zuerst ansehen 4.10, Maia fertigstellen 7, chess.com verbinden 13; Tasks H1–H7 und D4–D6). Was die App fachlich leisten soll, welche Entscheidungen gefallen sind und was offen ist. Diese Datei enthält nur das, was fast jede Aufgabe braucht; die Details stehen in `docs/anforderungen/`, mit denselben Abschnittsnummern. Wird eine Anforderung umgesetzt oder geändert, wird die passende Datei mitgepflegt. Jede Unterdatei kann auf ihrem eigenen Branch geändert werden, das verringert Merge-Konflikte.
 
 Status: ✅ umgesetzt · 🟡 teilweise · ⬜ offen
 
 | Abschnitt | Inhalt | Datei |
 |---|---|---|
 | 1, 2, 11 | Ziel, Begriffe, Branches | diese Datei |
-| 3 | Navigation und Seiten (Start, Opening-Seite, Übersicht) ✅ | [seiten-und-modi.md](anforderungen/seiten-und-modi.md) |
-| 4, 4a | Training einer Variation ✅, Perfektionieren, Wiederholung, Lernprinzipien, Streak-Flammen | [seiten-und-modi.md](anforderungen/seiten-und-modi.md) |
+| 3 | Navigation und Seiten (Start, Opening-Seite, Übersicht) ✅, Variationszeilen aufräumen ✅ (3.2) | [seiten-und-modi.md](anforderungen/seiten-und-modi.md) |
+| 4, 4a | Training einer Variation ✅, Perfektionieren, Wiederholung, Lernprinzipien, Streak-Flammen, neue Linien zuerst ansehen ✅ (4.10), Opening-Name über der Zugliste ✅ (4.11) | [seiten-und-modi.md](anforderungen/seiten-und-modi.md) |
 | 5 | Analyse mit Stockfish ✅, KI-Chat (Qwen lokal oder Claude) ⬜ | [seiten-und-modi.md](anforderungen/seiten-und-modi.md) |
 | 6 | Gemischter Modus ✅ | [seiten-und-modi.md](anforderungen/seiten-und-modi.md) |
-| 7 | Gegen Maia spielen, Theorie-Ende, Opening-Elo ⬜ | [maia.md](anforderungen/maia.md) |
+| 7 | Gegen Maia spielen, Theorie-Ende, Opening-Elo ✅ (Seite „Gegen Maia“, Wertung, Rating-Seite) | [maia.md](anforderungen/maia.md) |
 | 8, 9, 12 | Inhalte pflegen (PGN, TOML, validate), Technik und Stack, nächste Schritte | [inhalte-und-technik.md](anforderungen/inhalte-und-technik.md) |
 | 10 | Design und Oberfläche (Farben, Schrift, Komponenten, Pfeile, Bewegung, Verworfenes) | [design.md](anforderungen/design.md) |
+| 13 | Meine Partien: chess.com verbinden, Openings mit Häufigkeit, Gewinnquote und Genauigkeit ✅ | [chesscom.md](anforderungen/chesscom.md) |
 
 ## Regeln, die fast jede Aufgabe braucht
 - **Sprache:** Oberfläche und Inhalte auf Deutsch, Züge in deutscher Notation (K D T L S, 0-0); intern SAN/UCI.

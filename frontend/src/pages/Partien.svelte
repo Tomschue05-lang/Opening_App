@@ -1,0 +1,717 @@
+<script lang="ts">
+  // „Meine Partien“ (H7): chess.com-Konto verbinden und die eigenen Partien nach Openings auswerten.
+  import { untrack } from 'svelte';
+  import { api, type OpeningOverview } from '../lib/api';
+  import { chesscomApi, type ChesscomGame, type ChesscomStatus, type TimeClass } from '../lib/chesscom-api';
+  import { analyzeGames, clearAccuracies, getAccuracy } from '../lib/partien-accuracy';
+  import { aggregateOpenings, deviations, formatDate, inRange, moveLabel, pct, practiceHref, sortRows, totals, type SortKey } from '../lib/partien-core';
+  import PillTabs from '../components/PillTabs.svelte';
+
+  const KEY = 'opening-trainer-chesscom';
+  const NAME_RE = /^[A-Za-z0-9_-]{3,25}$/;
+
+  type Classes = 'standard' | TimeClass;
+  interface Saved { user: string; months: string; classes: Classes }
+  function load(): Saved {
+    try {
+      return { user: '', months: '6', classes: 'standard', ...JSON.parse(localStorage.getItem(KEY) ?? '{}') };
+    } catch {
+      return { user: '', months: '6', classes: 'standard' };
+    }
+  }
+  const saved = load();
+  let user = $state(saved.user);
+  let months = $state(saved.months);
+  let classes = $state<Classes>(saved.classes);
+  let input = $state('');
+  let inputError = $state('');
+  let checking = $state(false);
+
+  let status = $state<ChesscomStatus>();
+  let allGames = $state<ChesscomGame[]>([]);
+  let openings = $state<OpeningOverview[]>([]);
+  let syncMsg = $state('');
+  let loadError = $state('');
+  let loading = $state(false);
+  let acc = $state({ done: 0, total: 0 });
+  let accTick = $state(0);
+  let abort: AbortController | undefined;
+
+  const persist = () => localStorage.setItem(KEY, JSON.stringify({ user, months, classes }));
+  const classList = (c: Classes): TimeClass[] => (c === 'standard' ? ['bullet', 'blitz', 'rapid'] : [c]);
+  const nameOf = (id: string) => openings.find((o) => o.id === id)?.name ?? id;
+
+  api.openings().then((r) => (openings = r.openings)).catch(() => {});
+
+  async function connect(e: Event) {
+    e.preventDefault();
+    const name = input.trim();
+    inputError = '';
+    if (!NAME_RE.test(name)) return (inputError = 'Der Name hat 3 bis 25 Zeichen: Buchstaben, Ziffern, „_“ oder „-“.');
+    checking = true;
+    try {
+      const s = await chesscomApi.status(name);
+      if (!s.exists) return (inputError = 'Dieses Konto gibt es bei chess.com nicht.');
+      user = name;
+      persist();
+    } catch (err) {
+      const code = (err as { status?: number }).status;
+      inputError = code === 404 ? 'Dieses Konto gibt es bei chess.com nicht.' : 'Das Konto konnte nicht geprüft werden. Läuft das Backend?';
+    } finally {
+      checking = false;
+    }
+  }
+
+  function disconnect() {
+    abort?.abort();
+    clearAccuracies();
+    localStorage.removeItem(KEY);
+    user = '';
+    input = '';
+    allGames = [];
+    status = undefined;
+    syncMsg = '';
+    acc = { done: 0, total: 0 };
+  }
+
+  async function run(name: string, m: string, c: Classes) {
+    abort?.abort();
+    const ctl = (abort = new AbortController());
+    loading = true;
+    loadError = '';
+    syncMsg = '';
+    acc = { done: 0, total: 0 };
+    const q = { months: Number(m), timeClasses: classList(c) };
+    try {
+      status = await chesscomApi.status(name);
+      await chesscomApi.sync(name, q, (p) => (syncMsg = p.finished ? '' : `Monat ${p.done} von ${p.total}`), ctl.signal);
+      syncMsg = '';
+      allGames = await chesscomApi.games(name, q);
+      loading = false;
+      const todo = allGames.filter((g) => inRange(g, Number(m)));
+      await analyzeGames(
+        todo.map((g) => ({ id: g.id, moves: g.moves, side: g.side, theoryEnd: g.theory_end })),
+        (done, total) => {
+          acc = { done, total };
+          accTick++;
+        },
+        ctl.signal,
+      );
+    } catch (err) {
+      if (ctl.signal.aborted) return;
+      loadError = `Die Partien konnten nicht geladen werden (${(err as Error).message}).`;
+    } finally {
+      if (abort === ctl) loading = false;
+    }
+  }
+
+  // Beim Verbinden und bei jeder Änderung von Zeitraum oder Zeitkontrolle neu laden
+  $effect(() => {
+    if (!user) return;
+    const [n, m, c] = [user, months, classes];
+    untrack(() => {
+      persist();
+      run(n, m, c);
+    });
+  });
+
+  const games = $derived(allGames.filter((g) => inRange(g, Number(months)) && classList(classes).includes(g.time_class)));
+  const accOf = (id: string) => {
+    void accTick; // Neuberechnung, wenn eine Analyse fertig wird
+    return getAccuracy(id)?.accuracy;
+  };
+  const rows = $derived(aggregateOpenings(games, accOf));
+  let sortKey = $state<SortKey>('games');
+  let sortDir = $state<'asc' | 'desc'>('desc');
+  const sorted = $derived(sortRows(rows, sortKey, sortDir));
+  const tot = $derived(totals(games));
+  const devs = $derived(deviations(games, nameOf));
+  let shownRecent = $state(12);
+  const recent = $derived(games.slice(0, shownRecent));
+
+  function sortBy(k: SortKey) {
+    if (sortKey === k) sortDir = sortDir === 'desc' ? 'asc' : 'desc';
+    else {
+      sortKey = k;
+      sortDir = k === 'name' ? 'asc' : 'desc';
+    }
+  }
+  const aria = (k: SortKey) => (sortKey === k ? (sortDir === 'desc' ? 'descending' : 'ascending') : 'none');
+  const arrow = (k: SortKey) => (sortKey === k ? (sortDir === 'desc' ? '↓' : '↑') : '');
+  const fmt = (n: number) => Math.round(n).toString();
+  const sideName = (s: 'w' | 'b') => (s === 'w' ? 'Weiß' : 'Schwarz');
+  const resultText = { win: 'Sieg', draw: 'Remis', loss: 'Niederlage' } as const;
+  const accOfGame = (g: ChesscomGame) => accOf(g.id);
+</script>
+
+{#snippet wdlBar(w: { win: number; draw: number; loss: number })}
+  {@const n = w.win + w.draw + w.loss}
+  <span class="wdl" role="img" aria-label="{w.win} Siege, {w.draw} Remis, {w.loss} Niederlagen">
+    <i class="w" style:width="{pct(w.win, n)}%"></i><i class="d" style:width="{pct(w.draw, n)}%"></i><i class="l" style:width="{pct(w.loss, n)}%"></i>
+  </span>
+{/snippet}
+
+{#snippet sideDot(s: 'w' | 'b')}
+  <span class="dot {s}" title={sideName(s)} role="img" aria-label={sideName(s)}></span>
+{/snippet}
+
+<header class="page-head">
+  <div class="row">
+    <h1>Meine Partien</h1>
+    {#if user}<button class="btn" onclick={disconnect}>Trennen</button>{/if}
+  </div>
+  <p class="sub">
+    {#if user}Deine Partien bei chess.com, ausgewertet nach Openings: wie oft gespielt, wie oft gewonnen, wo du aus dem Repertoire fällst.{:else}Verbinde dein chess.com-Konto und sieh, welche Eröffnungen in echten Partien sitzen.{/if}
+  </p>
+</header>
+
+{#if !user}
+  <form class="connect" onsubmit={connect}>
+    <label for="cc-name">chess.com-Benutzername</label>
+    <div class="line">
+      <input id="cc-name" bind:value={input} autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="cc-hint" aria-invalid={!!inputError} />
+      <button class="btn pri" disabled={checking || !input.trim()}>{checking ? 'Prüfe …' : 'Verbinden'}</button>
+    </div>
+    <p id="cc-hint" class="hint" class:err={inputError}>{inputError || 'Nur der Name, kein Passwort. Es werden nur öffentliche Partien gelesen und im Browser gemerkt.'}</p>
+  </form>
+{:else}
+  <div class="tools">
+    <span class="acct"><b>{user}</b></span>
+    <PillTabs
+      label="Zeitraum"
+      bind:value={months}
+      options={[
+        { value: '3', label: '3 Monate' },
+        { value: '6', label: '6 Monate' },
+        { value: '12', label: '12 Monate' },
+        { value: '0', label: 'Alles' },
+      ]}
+    />
+    <PillTabs
+      label="Zeitkontrolle"
+      bind:value={classes}
+      options={[
+        { value: 'standard', label: 'Ohne Daily' },
+        { value: 'bullet', label: 'Bullet' },
+        { value: 'blitz', label: 'Blitz' },
+        { value: 'rapid', label: 'Rapid' },
+        { value: 'daily', label: 'Daily' },
+      ]}
+    />
+  </div>
+
+  {#if loadError}<p class="fb bad">{loadError}</p>{/if}
+
+  {#if syncMsg || (loading && !allGames.length)}
+    <p class="progress" role="status"><span class="spin" aria-hidden="true"></span>{syncMsg ? `Lade Partien: ${syncMsg}` : 'Lade Partien …'}</p>
+  {/if}
+
+  {#if !loading && !loadError && !games.length}
+    <p class="empty">In diesem Zeitraum gibt es keine Partien. Wähle einen längeren Zeitraum oder eine andere Zeitkontrolle.</p>
+  {:else if games.length}
+    <section class="stats" aria-label="Überblick">
+      <div class="stat"><span class="num">{tot.games}</span><span class="lbl">Partien</span></div>
+      <div class="stat wide">
+        <span class="num">{fmt(tot.score)} %</span>
+        <span class="lbl">Gewinnquote gesamt</span>
+        {@render wdlBar(tot)}
+        <span class="legend"><i class="w"></i>{tot.win} Siege <i class="d"></i>{tot.draw} Remis <i class="l"></i>{tot.loss} Niederlagen</span>
+      </div>
+      <div class="stat"><span class="num">{tot.white.games ? fmt(tot.white.score) + ' %' : '–'}</span><span class="lbl">mit Weiß · {tot.white.games} Partien</span></div>
+      <div class="stat"><span class="num">{tot.black.games ? fmt(tot.black.score) + ' %' : '–'}</span><span class="lbl">mit Schwarz · {tot.black.games} Partien</span></div>
+    </section>
+
+    {#if acc.total && acc.done < acc.total}
+      <p class="progress" role="status">
+        <span class="spin" aria-hidden="true"></span>{acc.done} von {acc.total} Partien analysiert
+        <button class="link" onclick={() => abort?.abort()}>Abbrechen</button>
+      </p>
+    {/if}
+
+    <h2>Openings</h2>
+    <div class="table-wrap">
+      <table class="rows">
+        <thead>
+          <tr>
+            <th aria-sort={aria('name')}><button onclick={() => sortBy('name')}>Opening {arrow('name')}</button></th>
+            <th class="num" aria-sort={aria('games')}><button onclick={() => sortBy('games')}>Partien {arrow('games')}</button></th>
+            <th aria-sort={aria('score')}><button onclick={() => sortBy('score')}>Gewinnquote {arrow('score')}</button></th>
+            <th class="num" aria-sort={aria('accuracy')}><button onclick={() => sortBy('accuracy')} title="Genauigkeit der eigenen Züge in der Eröffnungsphase">Genauigkeit {arrow('accuracy')}</button></th>
+            <th>Repertoire</th>
+          </tr>
+        </thead>
+        <tbody>
+          {#each sorted as r (r.key)}
+            <tr>
+              <td data-label="Opening" class="name">
+                {@render sideDot(r.side)}
+                {#if r.id}<a href="#/o/{r.id}">{r.name}</a>{:else}<span>{r.name}</span>{/if}
+              </td>
+              <td data-label="Partien" class="num">{r.games} <small>{fmt(r.share * 100)} %</small></td>
+              <td data-label="Gewinnquote">
+                <span class="wq">{@render wdlBar(r)}<small>{fmt(r.score)} %</small></span>
+              </td>
+              <td data-label="Genauigkeit" class="num">{#if r.accuracy !== undefined}{fmt(r.accuracy)} %{#if r.analyzed < r.games}<small>{r.analyzed} von {r.games}</small>{/if}{:else}<span class="mute">–</span>{/if}</td>
+              <td data-label="Repertoire" class="rep">
+                {#if r.inRepertoire}
+                  <span class="yes">im Repertoire</span>
+                  {#if r.id}<a class="btn small" href="#/o/{r.id}">Üben</a>{/if}
+                {:else if r.suggest}
+                  <span class="suggest">nicht im Repertoire</span>
+                {:else}
+                  <span class="mute">nein</span>
+                {/if}
+              </td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Wo du aus dem Repertoire fällst</h2>
+    {#if devs.length}
+      <ul class="devs">
+        {#each devs as d (d.key)}
+          <li>
+            <span class="mv">{moveLabel(d.ply, d.played)}</span>
+            <span class="what">statt <b>{moveLabel(d.ply, d.expected)}</b> in {nameOf(d.opening)}</span>
+            <span class="by" class:me={d.by === 'me'}>{d.by === 'me' ? 'du' : 'Gegner'}</span>
+            <span class="cnt">{d.count}×</span>
+            <a class="btn small" href={practiceHref(d)}>Ab hier üben</a>
+          </li>
+        {/each}
+      </ul>
+    {:else}
+      <p class="mute">Keine Abweichungen vom Repertoire in diesem Zeitraum.</p>
+    {/if}
+
+    <h2>Letzte Partien</h2>
+    <div class="table-wrap">
+      <table class="rows">
+        <thead>
+          <tr><th>Datum</th><th>Gegner</th><th>Ergebnis</th><th>Opening</th><th class="num">Genauigkeit</th><th>Links</th></tr>
+        </thead>
+        <tbody>
+          {#each recent as g (g.id)}
+            {@const a = accOfGame(g)}
+            <tr>
+              <td data-label="Datum">{formatDate(g.date)}</td>
+              <td data-label="Gegner">{g.opponent.name} <small>{g.opponent.rating}</small></td>
+              <td data-label="Ergebnis"><span class="res {g.result}">{resultText[g.result]}</span></td>
+              <td data-label="Opening" class="name">{@render sideDot(g.side)}<span>{g.opening.name}</span></td>
+              <td data-label="Genauigkeit" class="num">
+                {#if a !== undefined}{fmt(a)} %{:else}<span class="mute">–</span>{/if}
+                {#if g.accuracies?.me !== undefined}<small title="Genauigkeit der ganzen Partie bei chess.com">chess.com {fmt(g.accuracies.me)} %</small>{/if}
+              </td>
+              <td data-label="Links" class="links">
+                <a href={g.url} target="_blank" rel="noopener noreferrer">chess.com</a>
+                {#if g.opening.id}<a href="#/o/{g.opening.id}">Zur Analyse</a>{/if}
+              </td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    </div>
+    {#if shownRecent < games.length}
+      <p class="more"><button class="btn" onclick={() => (shownRecent += 20)}>Mehr anzeigen</button></p>
+    {/if}
+  {/if}
+{/if}
+
+<style>
+  .connect {
+    max-width: 30rem;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 0.875rem;
+    background: var(--panel);
+  }
+  .connect label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .line {
+    display: flex;
+    gap: 0.625rem;
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 2.75rem;
+    padding: 0 1.125rem;
+    border: 1px solid var(--line);
+    border-radius: 62.4375rem;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+  }
+  input:focus {
+    outline: none;
+    border-color: var(--acc);
+    box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--acc) 22%, transparent);
+  }
+  .hint {
+    margin: 0.625rem 0 0;
+    font-size: 0.875rem;
+    color: var(--mute);
+  }
+  .hint.err {
+    color: var(--bad);
+  }
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .acct {
+    margin-right: auto;
+  }
+  .progress {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: var(--mute);
+    margin: 0.75rem 0;
+  }
+  .spin {
+    width: 0.875rem;
+    height: 0.875rem;
+    border: 2px solid var(--line);
+    border-top-color: var(--acc);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .spin {
+      animation: none;
+    }
+  }
+  td a:not(.btn) {
+    color: var(--acc);
+    text-underline-offset: 0.2em;
+  }
+  .link {
+    all: unset;
+    cursor: pointer;
+    color: var(--acc);
+    text-decoration: underline;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1rem 1.125rem;
+    border: 1px solid var(--line);
+    border-radius: 0.875rem;
+    background: var(--panel);
+  }
+  .num {
+    font: 700 1.75rem/1.1 var(--font-head);
+  }
+  .lbl {
+    color: var(--mute);
+    font-size: 0.875rem;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--mute);
+  }
+  .legend i,
+  .wdl i {
+    display: inline-block;
+  }
+  .legend i {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 0.1875rem;
+  }
+  i.w {
+    background: var(--good);
+  }
+  i.d {
+    background: color-mix(in srgb, var(--mute) 55%, var(--panel));
+  }
+  i.l {
+    background: var(--bad);
+  }
+  .wdl {
+    display: flex;
+    width: 100%;
+    min-width: 5rem;
+    height: 0.625rem;
+    border-radius: 0.3125rem;
+    overflow: hidden;
+    background: var(--line);
+    margin: 0.375rem 0;
+  }
+  .wdl i {
+    height: 100%;
+  }
+  .wdl i + i {
+    border-left: 1px solid var(--panel);
+  }
+  h2 {
+    margin: 2rem 0 0.75rem;
+  }
+  .table-wrap {
+    border: 1px solid var(--line);
+    border-radius: 0.875rem;
+    overflow-x: auto;
+    background: var(--panel);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 0.625rem 0.875rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+  }
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  th {
+    font-weight: 600;
+    font-size: 0.8125rem;
+    color: var(--mute);
+    white-space: nowrap;
+  }
+  th button {
+    all: unset;
+    cursor: pointer;
+    border-radius: 0.25rem;
+  }
+  th button:hover {
+    color: var(--ink);
+  }
+  th button:focus-visible {
+    outline: 3px solid var(--plan);
+    outline-offset: 2px;
+  }
+  .rows .num {
+    text-align: right;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+  }
+  th.num {
+    font-size: 0.8125rem;
+  }
+  small {
+    margin-left: 0.375rem;
+    color: var(--mute);
+    font-size: 0.8125rem;
+  }
+  .mute {
+    color: var(--mute);
+  }
+  .name {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-width: 11rem;
+  }
+  td.name {
+    display: table-cell;
+  }
+  .name > * {
+    vertical-align: middle;
+  }
+  .dot {
+    display: inline-block;
+    width: 0.875rem;
+    height: 0.875rem;
+    margin-right: 0.625rem;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    vertical-align: middle;
+  }
+  .dot.w {
+    background: #fff;
+  }
+  .dot.b {
+    background: #121a16;
+  }
+  .wq {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 9rem;
+  }
+  .wq small {
+    margin: 0;
+    min-width: 2.25rem;
+    text-align: right;
+  }
+  .rep {
+    white-space: nowrap;
+  }
+  .yes {
+    color: var(--acc);
+    font-weight: 600;
+    margin-right: 0.5rem;
+  }
+  .suggest {
+    color: var(--warn);
+    font-weight: 600;
+  }
+  .btn.small {
+    min-height: 2rem;
+    padding: 0 0.875rem;
+    font-size: 0.8125rem;
+    vertical-align: middle;
+  }
+  .devs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 0.875rem;
+    background: var(--panel);
+  }
+  .devs li {
+    display: grid;
+    grid-template-columns: 6rem 1fr 4.5rem 3rem auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 0.875rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .devs li:last-child {
+    border-bottom: 0;
+  }
+  .mv {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .by {
+    color: var(--mute);
+  }
+  .by.me {
+    color: var(--threat);
+    font-weight: 600;
+  }
+  .cnt {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .res {
+    font-weight: 600;
+  }
+  .res.win {
+    color: var(--good);
+  }
+  .res.loss {
+    color: var(--bad);
+  }
+  .res.draw {
+    color: var(--mute);
+  }
+  .links {
+    white-space: nowrap;
+  }
+  .links a + a {
+    margin-left: 0.875rem;
+  }
+  .more {
+    text-align: center;
+    margin: 1rem 0 0;
+  }
+  .empty {
+    text-align: center;
+    color: var(--mute);
+    padding: 2rem 0;
+  }
+  @media (max-width: 960px) {
+    .stats {
+      grid-template-columns: 1fr 1fr;
+    }
+    .stat.wide {
+      grid-column: 1 / -1;
+      order: -1;
+    }
+  }
+  @media (max-width: 760px) {
+    .line {
+      flex-direction: column;
+    }
+    .table-wrap {
+      border: 0;
+      background: none;
+      overflow: visible;
+    }
+    table,
+    tbody {
+      display: block;
+    }
+    thead {
+      position: absolute;
+      left: -999rem; /* nur für Screenreader; Sortierung steht in der Reihenfolge */
+    }
+    tr {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.25rem 0.75rem;
+      padding: 0.75rem 0.875rem;
+      margin-bottom: 0.625rem;
+      border: 1px solid var(--line);
+      border-radius: 0.875rem;
+      background: var(--panel);
+    }
+    td {
+      display: block;
+      padding: 0;
+      border: 0;
+      text-align: left !important;
+    }
+    td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 0.75rem;
+      color: var(--mute);
+    }
+    td.name {
+      grid-column: 1 / -1;
+      font-weight: 600;
+    }
+    td.name::before {
+      display: none;
+    }
+    .wq {
+      min-width: 0;
+    }
+    .devs li {
+      grid-template-columns: auto 1fr auto;
+    }
+    .devs .what {
+      grid-column: 1 / -1;
+      order: 5;
+    }
+    .devs .btn {
+      grid-column: 1 / -1;
+      order: 6;
+      justify-self: start;
+    }
+  }
+</style>

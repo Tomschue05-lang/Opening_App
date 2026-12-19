@@ -1,0 +1,151 @@
+// Reine Rechenlogik der Seite „Meine Partien“ (ohne Svelte): Aggregation, Sortierung, Abweichungen.
+import type { ChesscomGame, GameResult } from './chesscom-api';
+
+export interface Wdl {
+  win: number;
+  draw: number;
+  loss: number;
+}
+
+export interface OpeningRow extends Wdl {
+  key: string;
+  /** ID des Repertoire-Openings (sonst nicht gesetzt) */
+  id?: string;
+  name: string;
+  side: 'w' | 'b';
+  games: number;
+  /** Anteil an allen Partien, 0–1 */
+  share: number;
+  /** Gewinnquote 0–100 (Siege zählen 1, Remis 0,5) */
+  score: number;
+  /** Mittel der Genauigkeit im Opening, undefined wenn keine Partie analysiert */
+  accuracy?: number;
+  analyzed: number;
+  /** durchschnittliche Länge im Buch (Halbzüge) */
+  avgTheory: number;
+  inRepertoire: boolean;
+  /** oft gespielt, aber nicht im Repertoire */
+  suggest: boolean;
+}
+
+export type SortKey = 'games' | 'score' | 'accuracy' | 'name';
+
+export const pct = (n: number, total: number) => (total ? (100 * n) / total : 0);
+
+export function wdl(games: Pick<ChesscomGame, 'result'>[]): Wdl {
+  const r: Wdl = { win: 0, draw: 0, loss: 0 };
+  for (const g of games) r[g.result as GameResult]++;
+  return r;
+}
+
+export const score = (w: Wdl) => pct(w.win + w.draw / 2, w.win + w.draw + w.loss);
+
+export function totals(games: ChesscomGame[]) {
+  const part = (side: 'w' | 'b') => {
+    const gs = games.filter((g) => g.side === side);
+    const w = wdl(gs);
+    return { games: gs.length, ...w, score: score(w) };
+  };
+  const all = wdl(games);
+  return { games: games.length, ...all, score: score(all), white: part('w'), black: part('b') };
+}
+
+/** Ab so vielen Partien (oder diesem Anteil) gilt ein Opening außerhalb des Repertoires als „oft gespielt“. */
+export const SUGGEST_MIN_GAMES = 3;
+export const SUGGEST_MIN_SHARE = 0.05;
+
+export function aggregateOpenings(games: ChesscomGame[], accuracyOf: (id: string) => number | undefined = () => undefined): OpeningRow[] {
+  const groups = new Map<string, ChesscomGame[]>();
+  for (const g of games) {
+    const key = `${g.side}|${g.opening.id ?? g.opening.name}`;
+    (groups.get(key) ?? groups.set(key, []).get(key)!).push(g);
+  }
+  const rows: OpeningRow[] = [];
+  for (const [key, gs] of groups) {
+    const w = wdl(gs);
+    const accs = gs.map((g) => accuracyOf(g.id)).filter((a): a is number => a !== undefined);
+    const inRep = gs[0].opening.in_repertoire;
+    const share = games.length ? gs.length / games.length : 0;
+    rows.push({
+      key,
+      id: gs[0].opening.id,
+      name: gs[0].opening.name,
+      side: gs[0].side,
+      games: gs.length,
+      share,
+      ...w,
+      score: score(w),
+      accuracy: accs.length ? accs.reduce((a, b) => a + b, 0) / accs.length : undefined,
+      analyzed: accs.length,
+      avgTheory: gs.reduce((a, g) => a + g.theory_end, 0) / gs.length,
+      inRepertoire: inRep,
+      suggest: !inRep && (gs.length >= SUGGEST_MIN_GAMES || share >= SUGGEST_MIN_SHARE),
+    });
+  }
+  return sortRows(rows, 'games', 'desc');
+}
+
+/** Stabile Sortierung; fehlende Genauigkeit steht immer unten. */
+export function sortRows(rows: OpeningRow[], key: SortKey, dir: 'asc' | 'desc'): OpeningRow[] {
+  const sign = dir === 'asc' ? 1 : -1;
+  return rows
+    .map((r, i) => [r, i] as const)
+    .sort(([a, ia], [b, ib]) => {
+      if (key === 'name') return sign * a.name.localeCompare(b.name, 'de') || ia - ib;
+      const va = a[key], vb = b[key];
+      if (va === undefined && vb === undefined) return ia - ib;
+      if (va === undefined) return 1;
+      if (vb === undefined) return -1;
+      return sign * (va - vb) || b.games - a.games || ia - ib;
+    })
+    .map(([r]) => r);
+}
+
+export interface Deviation {
+  key: string;
+  opening: string;
+  openingName: string;
+  variation?: string;
+  ply: number;
+  played: string;
+  expected: string;
+  by: 'me' | 'opponent';
+  count: number;
+}
+
+/** Häufigste Stellen, an denen das Repertoire verlassen wurde. */
+export function deviations(games: ChesscomGame[], nameOf: (id: string) => string = (id) => id, limit = 8): Deviation[] {
+  const m = new Map<string, Deviation>();
+  for (const g of games) {
+    const l = g.left_repertoire_at;
+    if (!l || !g.opening.id) continue;
+    const key = [g.opening.id, l.variation ?? '', l.ply, l.played, l.expected, l.by].join('|');
+    const d = m.get(key);
+    if (d) d.count++;
+    else m.set(key, { key, opening: g.opening.id, openingName: nameOf(g.opening.id), variation: l.variation, ply: l.ply, played: l.played, expected: l.expected, by: l.by, count: 1 });
+  }
+  return [...m.values()].sort((a, b) => b.count - a.count || a.ply - b.ply).slice(0, limit);
+}
+
+/** Zugnummer in deutscher Schreibweise: „6...Sbd7“ bzw. „7.Lc4“. */
+export function moveLabel(ply: number, san: string): string {
+  const n = Math.ceil(ply / 2);
+  return ply % 2 ? `${n}.${san}` : `${n}...${san}`;
+}
+
+/** Übt die Variation ab der Abweichung (vgl. Schwachstellen, Route `…/ab/<halbzug>`). */
+export function practiceHref(d: Pick<Deviation, 'opening' | 'variation' | 'ply'>): string {
+  // d.ply ist 1-basiert, die Route ab/<halbzug> erwartet den 0-basierten Halbzug (wie bei den Schwachstellen)
+  return d.variation ? `#/o/${d.opening}/v/${d.variation}/ab/${Math.max(0, d.ply - 1)}` : `#/o/${d.opening}`;
+}
+
+export function inRange(g: ChesscomGame, months: number, now: Date = new Date()): boolean {
+  if (!months) return true;
+  const from = new Date(now.getFullYear(), now.getMonth() - months, now.getDate());
+  return g.date >= from.toISOString().slice(0, 10);
+}
+
+export function formatDate(iso: string): string {
+  const [y, m, d] = iso.split('-');
+  return `${d}.${m}.${y.slice(2)}`;
+}
