@@ -38,9 +38,9 @@ Stand 19.12.2026, geplant auf dem Stand von `main` (746d886); Runde 3 (Gruppe H,
 | D1 | ⚠ Spike: Maia-2 lokal ausprobieren und messen | – | S | ✅ |
 | D2 | ⚠ Maia im Backend (optional installierbar) | D1 | M | ✅ |
 | D3 | Buch: erkennen, wann die Theorie endet | – | M | ✅ |
-| D4 | Spielmodus „Gegen Maia“ mit Elo-Regler (Wunsch: Maia fertigstellen) | D2, D3 | L | ⬜ |
-| D5 | ⚠ Wertung und Opening-Elo | D4, A2 | M | ⬜ |
-| D6 | Rating-Seite mit Verlauf | D5 | M | ⬜ |
+| D4 | Spielmodus „Gegen Maia“ mit Elo-Regler (Wunsch: Maia fertigstellen) | D2, D3 | L | ✅ (19.12.2026) |
+| D5 | ⚠ Wertung und Opening-Elo | D4, A2 | M | ✅ (19.12.2026) |
+| D6 | Rating-Seite mit Verlauf | D5 | M | ✅ (19.12.2026) |
 | **E** | **Design: Seiten neu** | | | |
 | E4 | Startseite neu: „Heute“ und bessere Kacheln | E2, B2, C3 | M | ⬜ |
 | E5 | Opening-Seite neu: Aktionen und Status je Variation | E2, B2, B3, C2 | M | ⬜ Zeilen und Ansehen jetzt in H3/H4; Rest danach |
@@ -56,13 +56,13 @@ Stand 19.12.2026, geplant auf dem Stand von `main` (746d886); Runde 3 (Gruppe H,
 | G4 | Trainingsseite bleibt in kleineren Fenstern zentriert und ausgerichtet | – | M | ✅ |
 | G5 | Sicherheit: Sofortmaßnahmen aus docs/CYBERSECURITY_FINDINGS.md (S1, S2, S3, S8) | – | M | ⬜ |
 | **H** | **Wünsche von segudy, Runde 3 (19.12.2026)** | | | |
-| H1 | Markierte Felder färben das ganze Feld, keine Box | – | S | ⬜ |
-| H2 | Name der Eröffnung über der Zugliste (wie chess.com) | D3 | M | ⬜ |
-| H3 | Opening-Seite: Variationszeilen ohne Notation, Titel größer, Züge/Status/Ansehen nebeneinander | – | S | ⬜ |
-| H4 | Neue Linien zuerst ansehen, danach „Jetzt üben →“ | C5, H3 | M | ⬜ |
-| H5 | chess.com verbinden: Partien laden und Openings zuordnen (Backend) | D3 | M | ⬜ |
-| H6 | ⚠ Genauigkeit im Opening mit Stockfish | H5 | M | ⬜ |
-| H7 | Seite „Meine Partien“: Häufigkeit, Gewinnquote, Genauigkeit | H5, H6 | M | ⬜ |
+| H1 | Markierte Felder färben das ganze Feld, keine Box | – | S | ✅ (19.12.2026) |
+| H2 | Name der Eröffnung über der Zugliste (wie chess.com) | D3 | M | ✅ (19.12.2026) |
+| H3 | Opening-Seite: Variationszeilen ohne Notation, Titel größer, Züge/Status/Ansehen nebeneinander | – | S | ✅ (19.12.2026) |
+| H4 | Neue Linien zuerst ansehen, danach „Jetzt üben →“ | C5, H3 | M | ✅ (19.12.2026) |
+| H5 | chess.com verbinden: Partien laden und Openings zuordnen (Backend) | D3 | M | ✅ (19.12.2026) |
+| H6 | ⚠ Genauigkeit im Opening mit Stockfish | H5 | M | ✅ (19.12.2026) |
+| H7 | Seite „Meine Partien“: Häufigkeit, Gewinnquote, Genauigkeit | H5, H6 | M | ✅ (19.12.2026) |
 
 **Runde 3, empfohlene Reihenfolge und was parallel geht** (Stand 19.12.2026):
 - **Welle 1, parallel:** H1 (nur `Board.svelte`), H2 (neue Komponente plus eine Zeile in `TrainPage.svelte`), H3 (nur `OpeningPage.svelte`), H5 (nur Backend), D4 (Maia-Seite; sein Umbau `TrainLayout.svelte` berührt `TrainPage.svelte`, deshalb H2 vorher mergen oder beim Zusammenführen aufpassen).

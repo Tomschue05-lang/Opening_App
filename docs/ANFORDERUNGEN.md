@@ -7,14 +7,14 @@ Status: ✅ umgesetzt · 🟡 teilweise · ⬜ offen
 | Abschnitt | Inhalt | Datei |
 |---|---|---|
 | 1, 2, 11 | Ziel, Begriffe, Branches | diese Datei |
-| 3 | Navigation und Seiten (Start, Opening-Seite, Übersicht) ✅, Variationszeilen aufräumen ⬜ (3.2) | [seiten-und-modi.md](anforderungen/seiten-und-modi.md) |
-| 4, 4a | Training einer Variation ✅, Perfektionieren, Wiederholung, Lernprinzipien, Streak-Flammen, neue Linien zuerst ansehen ⬜ (4.10), Opening-Name über der Zugliste ⬜ (4.11) | [seiten-und-modi.md](anforderungen/seiten-und-modi.md) |
+| 3 | Navigation und Seiten (Start, Opening-Seite, Übersicht) ✅, Variationszeilen aufräumen ✅ (3.2) | [seiten-und-modi.md](anforderungen/seiten-und-modi.md) |
+| 4, 4a | Training einer Variation ✅, Perfektionieren, Wiederholung, Lernprinzipien, Streak-Flammen, neue Linien zuerst ansehen ✅ (4.10), Opening-Name über der Zugliste ✅ (4.11) | [seiten-und-modi.md](anforderungen/seiten-und-modi.md) |
 | 5 | Analyse mit Stockfish ✅, KI-Chat (Qwen lokal oder Claude) ⬜ | [seiten-und-modi.md](anforderungen/seiten-und-modi.md) |
 | 6 | Gemischter Modus ✅ | [seiten-und-modi.md](anforderungen/seiten-und-modi.md) |
-| 7 | Gegen Maia spielen, Theorie-Ende, Opening-Elo 🟡 (Backend und Buch fertig, Seite und Wertung offen) | [maia.md](anforderungen/maia.md) |
+| 7 | Gegen Maia spielen, Theorie-Ende, Opening-Elo ✅ (Seite „Gegen Maia“, Wertung, Rating-Seite) | [maia.md](anforderungen/maia.md) |
 | 8, 9, 12 | Inhalte pflegen (PGN, TOML, validate), Technik und Stack, nächste Schritte | [inhalte-und-technik.md](anforderungen/inhalte-und-technik.md) |
 | 10 | Design und Oberfläche (Farben, Schrift, Komponenten, Pfeile, Bewegung, Verworfenes) | [design.md](anforderungen/design.md) |
-| 13 | Meine Partien: chess.com verbinden, Openings mit Häufigkeit, Gewinnquote und Genauigkeit ⬜ | [chesscom.md](anforderungen/chesscom.md) |
+| 13 | Meine Partien: chess.com verbinden, Openings mit Häufigkeit, Gewinnquote und Genauigkeit ✅ | [chesscom.md](anforderungen/chesscom.md) |
 
 ## Regeln, die fast jede Aufgabe braucht
 - **Sprache:** Oberfläche und Inhalte auf Deutsch, Züge in deutscher Notation (K D T L S, 0-0); intern SAN/UCI.
