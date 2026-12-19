@@ -4,7 +4,6 @@
   import { isDue, weakQueue } from '../lib/progress-core';
   import { navigate } from '../lib/router.svelte';
   import { startSession } from '../lib/weak-session';
-  import { ownDeviation, previewText } from '../lib/preview';
   import { matches } from '../lib/motion';
   import SearchBar from '../components/SearchBar.svelte';
   import PerfectMark from '../components/PerfectMark.svelte';
@@ -46,7 +45,7 @@
     sections
       .map((s) => ({
         ...s,
-        variations: s.variations.filter((v) => matches(query, v.title, v.intro ?? '', s.name, previewText(sans(v), 0, 999), v.moves.map((m) => m.san).join(' '))),
+        variations: s.variations.filter((v) => matches(query, v.title, v.intro ?? '', s.name, sans(v).join(' '), v.moves.map((m) => m.san).join(' '))),
         children: s.children.filter((c) => matches(query, c.name, c.description, s.name)),
       }))
       .filter((s) => s.variations.length || s.children.length),
@@ -61,14 +60,6 @@
   const sideName = (x: string) => (x === 'w' ? 'Weiß' : 'Schwarz');
 
   const sans = (v: Variation) => v.moves.map((m) => m.san);
-  const allLines = $derived(opening ? opening.variations.map(sans) : []);
-
-  /** Vorschau ab der Abweichung vom gemeinsamen Anfang der Gruppe bzw. des Openings */
-  function preview(v: Variation, group: Variation[]) {
-    const line = sans(v);
-    const g = group.map(sans);
-    return previewText(line, ownDeviation(line, g, allLines));
-  }
 </script>
 
 <nav class="crumbs">
@@ -137,8 +128,10 @@
                 {#if v.draft}<span class="tag">Entwurf</span>{/if}
               </span>
               <span class="stars" aria-label="{st} von 3 Sternen">{st ? '★'.repeat(st) + '☆'.repeat(3 - st) : ''}</span>
-              <span class="line" title={previewText(sans(v), 0, 999)}>{preview(v, s.variations)}</span>
-              <span class="len right">{Math.ceil(v.moves.length / 2)} Züge · <span class="seen" class:stale={ls.stale}>{ls.stale ? `${ls.text} · auffrischen` : ls.text}</span>{#if due} · <span class="due">fällig</span>{/if}</span>
+              <span class="len moves">{Math.ceil(v.moves.length / 2)} Züge</span>
+              <span class="len status">
+                {#if due}<span class="due">fällig</span>{:else if ls.stale}<span class="stale">auffrischen</span>{:else}{ls.text}{/if}
+              </span>
             </a>
             <a class="watch" href="#/o/{opening.id}/v/{v.id}/ansehen" aria-label="{v.title} ansehen">Ansehen</a>
           </li>
@@ -219,25 +212,32 @@
     box-shadow: var(--shadow-sm);
     translate: 0.125rem 0;
   }
-  /* „Ansehen“ liegt rechts neben der Zeile, die Zeile selbst startet weiter das Training */
+  /* Feste Spalten: Titel | Sterne | Züge | Status | Platz für „Ansehen“ – in allen Zeilen gleich */
+  .list a {
+    grid-template-columns: minmax(0, 1fr) 4.5rem 5rem 8.5rem 6.5rem;
+    align-items: center;
+    column-gap: 0.5rem;
+    min-height: 3.5rem;
+  }
   .list li.var {
     position: relative;
-  }
-  .list li.var > a:first-child {
-    padding-right: 6rem;
   }
   .list a.watch {
     position: absolute;
     right: 0.75rem;
     top: 50%;
     translate: 0 -50%;
-    display: inline-block;
-    padding: 0.25rem 0.625rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 5.25rem;
+    min-height: 2rem;
+    padding: 0 0.625rem;
     border: 1px solid var(--line);
     border-radius: 999px;
     background: var(--bg);
     color: var(--acc);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     font-weight: 600;
   }
   .list a.watch:hover,
@@ -247,6 +247,7 @@
   }
   .title {
     font-weight: 600;
+    font-size: 1.125rem;
     display: flex;
     gap: 0.5rem;
     align-items: center;
@@ -255,26 +256,62 @@
   .title .tag {
     margin: 0;
   }
-  .due {
+  .due,
+  .stale {
     color: var(--warn);
     font-weight: 600;
   }
   .stars {
     color: var(--warn);
     letter-spacing: -1px;
+    white-space: nowrap;
+  }
+  .moves,
+  .status {
+    white-space: nowrap;
+  }
+  .list a > .go {
+    grid-column: 2 / 6;
+    justify-self: end;
+    text-align: right;
+  }
+  .list a > .line {
+    grid-column: 1 / -1;
+  }
+  @media (max-width: 760px) {
+    .list a {
+      grid-template-columns: auto auto 1fr;
+      row-gap: 0.375rem;
+    }
+    .list a > .title {
+      grid-column: 1 / -1;
+    }
+    .list li.var > a:first-child {
+      padding-bottom: 3.25rem;
+    }
+    .status {
+      grid-column: 3;
+    }
+    .list a.watch {
+      top: auto;
+      bottom: 0.625rem;
+      right: auto;
+      left: 0.875rem;
+      translate: 0;
+    }
+    .list a.watch:hover,
+    .list a.watch:focus-visible {
+      translate: 0;
+    }
+    .list a > .go {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
   }
   .line,
   .len {
     color: var(--mute);
     font-size: 0.875rem;
-  }
-  .right {
-    text-align: right;
-    white-space: nowrap;
-  }
-  .seen.stale {
-    color: var(--warn);
-    font-weight: 600;
   }
   .line {
     overflow-wrap: anywhere;
