@@ -17,7 +17,7 @@
   const chosen = $derived(new Set(selected));
   const ids = $derived(new Set(openings.map((o) => o.id)));
 
-  // Je Seite: oberste Openings, darunter ihre Unter-Openings (eingerückt)
+  // Je Seite: Openings als gleichartige Zeilen; Unter-Openings stehen direkt unter ihrem Haupt-Opening, ohne Einrückung
   const sections = $derived(
     (['w', 'b'] as const).map((side) => {
       const own = openings.filter((o) => o.side === side || (o.parent && !ids.has(o.parent) && o.side === side));
@@ -26,8 +26,8 @@
         side,
         name: side === 'w' ? 'Weiß' : 'Schwarz',
         rows: roots.flatMap((r) => [
-          { o: r, child: false },
-          ...own.filter((c) => c.parent === r.id).map((c) => ({ o: c, child: true })),
+          { o: r },
+          ...own.filter((c) => c.parent === r.id).map((c) => ({ o: c })),
         ]),
       };
     }),
@@ -82,8 +82,8 @@
           <h2 id="sec-{sec.side}">{sec.name}</h2>
         </label>
         <ul>
-          {#each sec.rows as { o, child } (o.id)}
-            <li class:child>
+          {#each sec.rows as { o } (o.id)}
+            <li>
               <label class="row" class:off={!o.variation_count}>
                 <input
                   type="checkbox"
@@ -133,8 +133,9 @@
   }
   .cols {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-    gap: 2rem 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 2rem clamp(1.5rem, 3vw, 2.5rem);
+    max-width: 64rem;
     align-items: start;
   }
   .sec h2 {
@@ -157,11 +158,11 @@
     cursor: pointer;
   }
   .row {
-    min-height: 3.75rem;
-    padding: 0.75rem 1.25rem;
+    min-height: 3.25rem;
+    padding: 0.5rem 1.25rem;
     font-size: 1.0625rem;
     border: 1px solid var(--line);
-    border-radius: 0.75rem;
+    border-radius: 1.25rem;
     background: var(--panel);
     transition:
       border-color 0.2s,
@@ -184,24 +185,6 @@
   /* Kopf-Checkbox steht genau über den Checkboxen der Zeilen */
   .head {
     padding: 0 calc(1.25rem + 1px);
-  }
-  /* Unter-Openings: gleich breit wie die anderen Zeilen, nur innen eingerückt */
-  li.child .row {
-    padding-left: 3.5rem;
-    position: relative;
-  }
-  li.child .row::before {
-    content: '';
-    position: absolute;
-    left: 1.8125rem;
-    top: 50%;
-    width: 0.875rem;
-    height: 1.25rem;
-    margin-top: -1.25rem;
-    border-left: 1px solid var(--mute);
-    border-bottom: 1px solid var(--mute);
-    border-bottom-left-radius: 0.375rem;
-    opacity: 0.6;
   }
   input[type='checkbox'] {
     width: 1.25rem;
