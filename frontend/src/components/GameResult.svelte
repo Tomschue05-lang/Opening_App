@@ -77,13 +77,13 @@
 </section>
 
 <style>
-  .gr { display: flex; flex-direction: column; gap: 0.875rem; padding: 1.25rem; background: var(--panel); border: 1px solid var(--line); border-radius: 0.75rem; }
+  .gr { display: flex; flex-direction: column; gap: 0.875rem; padding: 1.25rem; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md); }
   .big { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; color: var(--mute); }
   .num { font-family: var(--font-head); font-weight: 800; font-size: 3.5rem; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ink); }
   .up .num { color: var(--good); }
   .down .num { color: var(--bad); }
   .elo { font-weight: 600; }
-  .open { margin: 0; color: var(--mute); font-size: 0.9375rem; }
+  .open { margin: 0; color: var(--mute); font-size: var(--fs-base); }
   dl { margin: 0; display: flex; flex-direction: column; }
   dl div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-top: 1px solid var(--line); }
   dt { color: var(--mute); }

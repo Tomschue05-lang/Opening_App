@@ -323,7 +323,7 @@
     max-width: 30rem;
     padding: 1.25rem;
     border: 1px solid var(--line);
-    border-radius: 0.875rem;
+    border-radius: var(--r-lg);
     background: var(--panel);
   }
   .connect label {
@@ -341,7 +341,7 @@
     height: 2.75rem;
     padding: 0 1.125rem;
     border: 1px solid var(--line);
-    border-radius: 62.4375rem;
+    border-radius: var(--r-pill);
     background: var(--bg);
     color: var(--ink);
     font: inherit;
@@ -349,11 +349,11 @@
   input:focus {
     outline: none;
     border-color: var(--acc);
-    box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--acc) 22%, transparent);
+    box-shadow: var(--ring-acc);
   }
   .hint {
     margin: 0.625rem 0 0;
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
     color: var(--mute);
   }
   .hint.err {
@@ -416,7 +416,7 @@
     gap: 0.25rem;
     padding: 1rem 1.125rem;
     border: 1px solid var(--line);
-    border-radius: 0.875rem;
+    border-radius: var(--r-lg);
     background: var(--panel);
   }
   .num {
@@ -424,14 +424,14 @@
   }
   .lbl {
     color: var(--mute);
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
   }
   .legend {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.25rem 0.5rem;
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
     color: var(--mute);
   }
   .legend i,
@@ -441,7 +441,7 @@
   .legend i {
     width: 0.625rem;
     height: 0.625rem;
-    border-radius: 0.1875rem;
+    border-radius: var(--r-xs);
   }
   i.w {
     background: var(--good);
@@ -457,7 +457,7 @@
     width: 100%;
     min-width: 5rem;
     height: 0.625rem;
-    border-radius: 0.3125rem;
+    border-radius: var(--r-xs);
     overflow: hidden;
     background: var(--line);
     margin: 0.375rem 0;
@@ -473,14 +473,14 @@
   }
   .table-wrap {
     border: 1px solid var(--line);
-    border-radius: 0.875rem;
+    border-radius: var(--r-lg);
     overflow-x: auto;
     background: var(--panel);
   }
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.9375rem;
+    font-size: var(--fs-base);
   }
   th,
   td {
@@ -494,14 +494,14 @@
   }
   th {
     font-weight: 600;
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
     color: var(--mute);
     white-space: nowrap;
   }
   th button {
     all: unset;
     cursor: pointer;
-    border-radius: 0.25rem;
+    border-radius: var(--r-xs);
   }
   th button:hover {
     color: var(--ink);
@@ -516,12 +516,12 @@
     font-variant-numeric: tabular-nums;
   }
   th.num {
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
   }
   small {
     margin-left: 0.375rem;
     color: var(--mute);
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
   }
   .mute {
     color: var(--mute);
@@ -579,7 +579,7 @@
   .btn.small {
     min-height: 2rem;
     padding: 0 0.875rem;
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
     vertical-align: middle;
   }
   .devs {
@@ -587,7 +587,7 @@
     margin: 0;
     padding: 0;
     border: 1px solid var(--line);
-    border-radius: 0.875rem;
+    border-radius: var(--r-lg);
     background: var(--panel);
   }
   .devs li {
@@ -676,7 +676,7 @@
       padding: 0.75rem 0.875rem;
       margin-bottom: 0.625rem;
       border: 1px solid var(--line);
-      border-radius: 0.875rem;
+      border-radius: var(--r-lg);
       background: var(--panel);
     }
     td {
@@ -688,7 +688,7 @@
     td::before {
       content: attr(data-label);
       display: block;
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       color: var(--mute);
     }
     td.name {

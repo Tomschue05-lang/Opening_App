@@ -813,7 +813,7 @@
   .crumbs {
     color: var(--mute);
     margin-bottom: 0.5rem;
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
   }
   .crumbs a {
     color: var(--acc);
@@ -840,7 +840,7 @@
   .left {
     align-self: stretch;
     padding: 1.5rem;
-    border-radius: 1.25rem;
+    border-radius: var(--r-lg);
     background: var(--panel);
     grid-area: left;
     justify-self: stretch;
@@ -879,7 +879,7 @@
     }
   }
   .bwrap {
-    border-radius: 0 0 0.5rem 0.5rem;
+    border-radius: 0 0 var(--r-sm) var(--r-sm);
     overflow: hidden;
   }
   /* Bewertungsleiste waagrecht unter dem Brett */
@@ -903,7 +903,7 @@
     height: 0.75rem;
     border-radius: 50%;
     background: color-mix(in srgb, var(--ink) 9%, transparent);
-    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 15%, transparent);
+    box-shadow: var(--ring-soft-in);
     transition: background 0.3s var(--spring);
   }
   .dots i.f {
@@ -925,7 +925,7 @@
   }
   .sess {
     margin: 0 0 0.5rem;
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
     color: var(--mute);
   }
   /* Kopfzeile am Brett: gleich breit, feste Höhe, damit das Brett nicht springt */
@@ -936,9 +936,9 @@
     height: 4rem;
     overflow-y: auto;
     padding: 0.5rem 0.875rem;
-    border-radius: 0.75rem 0.75rem 0 0;
+    border-radius: var(--r-md) var(--r-md) 0 0;
     background: var(--panel);
-    font-size: 1rem;
+    font-size: var(--fs-lg);
     line-height: 1.3;
   }
   .coach.good,
@@ -956,7 +956,7 @@
     height: 2rem;
     border-radius: 50%;
     font-weight: 700;
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
     color: #fff;
     background: var(--mute);
     margin-top: 0;
@@ -1027,15 +1027,15 @@
   button.more {
     min-height: 0;
     padding: 0 0.375rem;
-    font-size: 0.8125rem;
-    border-radius: 0.375rem;
+    font-size: var(--fs-sm);
+    border-radius: var(--r-sm);
     color: var(--acc);
     background: none;
   }
 
   .pick {
     margin: 0 0 0.75rem;
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
     color: var(--mute);
   }
   .pick a {
@@ -1047,7 +1047,7 @@
     align-items: center;
     gap: 0.5rem;
     margin: 0 0 0.5rem;
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
     color: var(--mute);
   }
   .seen.stale {
@@ -1055,7 +1055,7 @@
     font-weight: 600;
   }
   .piece {
-    font-size: 1.25rem;
+    font-size: var(--fs-xl);
     line-height: 1;
     color: var(--ink);
   }
@@ -1067,7 +1067,7 @@
   .intro {
     margin: 0 0 0.375rem;
     color: var(--mute);
-    font-size: 0.9375rem;
+    font-size: var(--fs-base);
   }
   /* Rechte Karte: so hoch wie Sprechblase und Brett, die Zugliste scrollt innen */
   .right {
@@ -1080,7 +1080,7 @@
     contain: size; /* bestimmt die Zeilenhöhe nicht mit, nimmt nur die Höhe von Brett und Kopfzeile an */
     padding: 0.375rem;
     background: var(--panel);
-    border-radius: 1.25rem;
+    border-radius: var(--r-lg);
     overflow: hidden;
   }
   .panel {
@@ -1088,7 +1088,7 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
-    border-radius: 1rem;
+    border-radius: var(--r-lg);
     background: var(--bg);
   }
   .phead {
@@ -1100,7 +1100,7 @@
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
     color: var(--mute);
   }
   .pcount {
@@ -1110,7 +1110,7 @@
   }
   .bar {
     height: 0.25rem;
-    border-radius: 999px;
+    border-radius: var(--r-pill);
     background: var(--line);
     overflow: hidden;
   }
@@ -1154,26 +1154,26 @@
     grid-template-columns: 2.5rem 1fr 1fr;
     align-items: center;
     min-height: 2.5rem;
-    font-size: 1.125rem;
-    border-radius: 0.5rem;
+    font-size: var(--fs-lg);
+    border-radius: var(--r-sm);
   }
   .mtable li.none {
     grid-template-columns: 2.5rem 1fr;
     color: var(--mute);
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
   }
   .mtable .no {
     color: var(--mute);
     padding-left: 0.625rem;
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
   }
   .mtable .mv {
     all: unset;
     justify-self: start;
     padding: 0.1875rem 0.5rem;
-    border-radius: 0.375rem;
+    border-radius: var(--r-sm);
     font-weight: 600;
-    font-size: 1.125rem;
+    font-size: var(--fs-lg);
     cursor: pointer;
   }
   .mtable button.mv:hover {
@@ -1205,7 +1205,7 @@
     justify-content: center;
     min-height: 2.5rem;
     padding: 0;
-    border-radius: 0.625rem;
+    border-radius: var(--r-md);
     border-color: transparent;
     background: none;
     box-shadow: none;
@@ -1252,7 +1252,7 @@
     gap: 0.5rem;
   }
   .actions .sw {
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
   }
   /* mittlere und schmale Breite: Karte so hoch wie ihr Inhalt */
   @media (max-width: 1100px) {
@@ -1268,7 +1268,7 @@
     background: none;
   }
   .small {
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
   }
   .stars {
     color: var(--warn);

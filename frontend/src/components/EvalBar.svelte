@@ -35,10 +35,10 @@
   .track {
     flex: 1;
     height: 0.375rem;
-    border-radius: 999px;
+    border-radius: var(--r-pill);
     overflow: hidden;
     background: #2b2b2b;
-    box-shadow: 0 0 0 1px var(--line);
+    box-shadow: var(--ring-line);
   }
   .track i {
     display: block;
@@ -53,10 +53,10 @@
   }
   .evbar {
     position: relative;
-    border-radius: 0.375rem;
+    border-radius: var(--r-sm);
     overflow: hidden;
     background: #2b2b2b;
-    box-shadow: 0 0 0 1px var(--line);
+    box-shadow: var(--ring-line);
   }
   .white {
     position: absolute;

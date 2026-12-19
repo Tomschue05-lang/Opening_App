@@ -121,7 +121,7 @@
     width: 100%;
     cursor: pointer;
     font: inherit;
-    border-radius: 0.5rem;
+    border-radius: var(--r-sm);
   }
   .toggle:focus-visible {
     outline: 3px solid var(--plan);
@@ -134,7 +134,7 @@
     width: 1.5rem;
     height: 1.5rem;
     margin-top: 0.25rem;
-    border-radius: 0.5rem;
+    border-radius: var(--r-sm);
   }
   .toggle:hover .chev {
     background: color-mix(in srgb, var(--ink) 8%, transparent);
@@ -157,7 +157,7 @@
     margin: 1rem 0 0;
     display: grid;
     gap: 0.875rem;
-    font-size: 0.9375rem;
+    font-size: var(--fs-base);
     animation: drop 0.18s ease-out;
   }
   .core {
@@ -170,12 +170,12 @@
   }
   .note {
     margin: -0.375rem 0 0;
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
     color: var(--mute);
   }
   .lbl {
     display: block;
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
     font-weight: 600;
     color: var(--mute);
     margin-bottom: 0.25rem;
@@ -197,7 +197,7 @@
     padding: 0.375rem 0.625rem;
     margin-left: -0.625rem;
     width: calc(100% + 1.25rem);
-    border-radius: 0.375rem;
+    border-radius: var(--r-sm);
     line-height: 1.4;
     cursor: pointer;
   }
@@ -213,7 +213,7 @@
     outline: 2px solid var(--plan);
   }
   button.idea.on {
-    box-shadow: inset 3px 0 0 var(--acc);
+    box-shadow: var(--bar-acc);
   }
   /* Pfeil-Legende: kleiner Pfeil in der Farbe des Brettpfeils statt Bullet */
   .arr {

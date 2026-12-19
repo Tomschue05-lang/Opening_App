@@ -39,7 +39,7 @@
     flex: none;
     min-height: 1.5rem;
     padding: 0.25rem 0.5rem 0.5rem;
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
     line-height: 1.3;
     border-bottom: 1px solid var(--line);
     margin-bottom: 0.25rem;
