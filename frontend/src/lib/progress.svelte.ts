@@ -6,10 +6,11 @@ interface Store {
   stars: Record<string, number>; // "opening/variation" -> 1..3
   bothSides: boolean;
   showEngine: boolean;
+  sound: boolean;
 }
 
 function load(): Store {
-  const base: Store = { stars: {}, bothSides: false, showEngine: true };
+  const base: Store = { stars: {}, bothSides: false, showEngine: true, sound: true };
   try {
     return { ...base, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') };
   } catch {

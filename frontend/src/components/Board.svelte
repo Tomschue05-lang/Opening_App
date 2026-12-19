@@ -47,9 +47,21 @@
       drawable: { enabled: false, visible: false },
       disableContextMenu: true,
     });
+    // Ändert sich die Brettgröße (Vollbild an/aus, Fenster ziehen), rechnet chessground die
+    // Figurenpositionen sonst nicht neu und die Figuren rutschen zusammen.
+    let frame = 0;
+    resizeObs = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => cg?.redrawAll());
+    });
+    resizeObs.observe(el);
   });
 
-  onDestroy(() => cg?.destroy());
+  let resizeObs: ResizeObserver | undefined;
+  onDestroy(() => {
+    resizeObs?.disconnect();
+    cg?.destroy();
+  });
 
   $effect(() => {
     void version;
