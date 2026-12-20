@@ -30,6 +30,8 @@ interface Job {
   stopped: boolean;
 }
 
+/** So lange darf das Laden der Engine dauern, bevor sie als nicht verfügbar gilt */
+const LOAD_TIMEOUT_MS = 15000;
 const ENGINE_URL = '/engine/stockfish-19-lite-single.js';
 
 export class Engine {
@@ -39,6 +41,7 @@ export class Engine {
   private next: Job | null = null;
   private cache = new Map<string, Analysis>();
   failed = false;
+  private timer: ReturnType<typeof setTimeout> | undefined;
   private listeners = new Set<() => void>();
 
   private start() {
@@ -52,9 +55,14 @@ export class Engine {
     this.worker.onmessage = (e) => this.onLine(String(e.data));
     this.worker.onerror = () => this.fail();
     this.send('uci');
+    // Lädt die Engine nicht (Datei fehlt, WASM blockiert), gilt sie nach kurzer Zeit als nicht verfügbar
+    this.timer = setTimeout(() => {
+      if (!this.ready) this.fail();
+    }, LOAD_TIMEOUT_MS);
   }
 
   private fail() {
+    clearTimeout(this.timer);
     this.failed = true;
     this.worker?.terminate();
     this.worker = null;
@@ -82,6 +90,7 @@ export class Engine {
     }
     if (line === 'readyok' && !this.ready) {
       this.ready = true;
+      clearTimeout(this.timer);
       this.listeners.forEach((f) => f());
       this.kick();
       return;

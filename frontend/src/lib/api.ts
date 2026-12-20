@@ -137,10 +137,77 @@ export interface MixedData {
   variations: Record<string, VariationRef>;
 }
 
+// ---- Fehler: ein Typ für alle Aufrufe (Task I15) ----
+
+export type ApiErrorKind = 'offline' | 'not_found' | 'rate_limited' | 'server' | 'unknown';
+
+/** Ein ruhiger deutscher Satz zu jeder Fehlerart. */
+export const ERROR_TEXT: Record<ApiErrorKind, string> = {
+  offline: 'Der Trainer-Server antwortet nicht. Läuft er noch?',
+  not_found: 'Das gibt es hier nicht.',
+  rate_limited: 'Gerade zu viele Anfragen. Gleich nochmal versuchen.',
+  server: 'Der Server hat gerade ein Problem.',
+  unknown: 'Das hat nicht geklappt.',
+};
+
+/** Ordnet Status (und ggf. den Text der Antwort) einer Fehlerart zu; ohne Status = keine Verbindung. */
+export function errorKind(status?: number, detail = ''): ApiErrorKind {
+  if (status === undefined || status === 0) return 'offline';
+  if (status === 404 || status === 410) return 'not_found';
+  if (status === 429 || (status === 502 && /\b429\b/.test(detail))) return 'rate_limited';
+  if (status >= 500) return 'server';
+  return 'unknown';
+}
+
+export class ApiError extends Error {
+  readonly kind: ApiErrorKind;
+  readonly status?: number;
+  /** Technischer Zusatz für „Details“ (Antworttext des Servers), nicht für den Haupttext */
+  readonly detail: string;
+  constructor(status?: number, detail = '', text?: string) {
+    const kind = errorKind(status, detail);
+    super(text ?? ERROR_TEXT[kind]);
+    this.name = 'ApiError';
+    this.kind = kind;
+    this.status = status;
+    this.detail = detail;
+  }
+}
+
+/** Macht aus jedem geworfenen Wert einen ApiError (fetch ohne Verbindung wirft einen TypeError). */
+export function toApiError(e: unknown): ApiError {
+  if (e instanceof ApiError) return e;
+  const status = (e as { status?: unknown } | null)?.status;
+  if (typeof status === 'number') return new ApiError(status, String((e as Error).message ?? ''));
+  if (e instanceof TypeError) return new ApiError(undefined, e.message);
+  return new ApiError(-1, e instanceof Error ? e.message : String(e));
+}
+
+/** Der Server-Text einer Fehlerantwort (FastAPI: `detail`), sonst leer. */
+async function detailOf(r: Response): Promise<string> {
+  try {
+    const j = await r.json();
+    return typeof j.detail === 'string' ? j.detail : JSON.stringify(j.detail ?? '');
+  } catch {
+    return '';
+  }
+}
+
+/** fetch, das bei fehlender Verbindung oder Fehlerstatus einen ApiError wirft. */
+export async function apiFetch(url: string, init?: RequestInit): Promise<Response> {
+  let r: Response;
+  try {
+    r = await fetch(url, init);
+  } catch (e) {
+    if (init?.signal?.aborted) throw e;
+    throw toApiError(e);
+  }
+  if (!r.ok) throw new ApiError(r.status, await detailOf(r));
+  return r;
+}
+
 async function get<T>(url: string): Promise<T> {
-  const r = await fetch(url);
-  if (!r.ok) throw new Error(`${url}: ${r.status} ${await r.text()}`);
-  return r.json();
+  return (await apiFetch(url)).json();
 }
 
 export const api = {

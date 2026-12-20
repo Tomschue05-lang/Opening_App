@@ -26,7 +26,7 @@
 </div>
 
 {#if engineFailed}
-  <p class="msg">Die Engine konnte in diesem Browser nicht starten. Brett und Züge funktionieren trotzdem.</p>
+  <p class="msg">Keine Bewertung verfügbar: Die Engine startet in diesem Browser nicht. Brett und Züge funktionieren trotzdem.</p>
 {:else}
   {@const r = ana.result}
   <div class="evh">

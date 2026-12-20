@@ -1,6 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import { api, type OpeningOverview } from '../lib/api';
+  import { api, toApiError, type ApiError, type OpeningOverview } from '../lib/api';
+  import ErrorNotice from '../components/ErrorNotice.svelte';
   import { progress, save } from '../lib/progress.svelte';
   import { navigate, replaceHash } from '../lib/router.svelte';
   import OpeningPicker from '../components/OpeningPicker.svelte';
@@ -10,11 +11,14 @@
 
   let openings = $state<OpeningOverview[]>([]);
   let loading = $state(true);
-  let failed = $state('');
+  let failed = $state<ApiError | null>(null);
   let selected = $state<string[]>([]);
   let ready = $state(false);
 
-  api
+  function load() {
+    failed = null;
+    loading = true;
+    api
     .openings()
     .then((r) => {
       openings = r.openings;
@@ -23,8 +27,10 @@
       selected = start.filter((id) => known.has(id));
       ready = true;
     })
-    .catch((e) => (failed = String(e)))
+    .catch((e) => (failed = toApiError(e)))
     .finally(() => (loading = false));
+  }
+  load();
 
   // Auswahl merken und in die Adresse schreiben (ohne die Seite neu aufzubauen)
   $effect(() => {
@@ -46,7 +52,7 @@
 </header>
 
 {#if failed}
-  <p class="fb bad">Das Backend ist nicht erreichbar ({failed}). Läuft <code>uv run trainer</code>?</p>
+  <ErrorNotice text={failed.message} hint={failed.kind === 'offline' ? 'Starte ihn mit „uv run trainer“.' : ''} onretry={load} />
 {:else if loading}
   <div class="skel" style:height="12rem" aria-hidden="true"></div>
 {:else}

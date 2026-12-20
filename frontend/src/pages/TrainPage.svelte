@@ -4,6 +4,7 @@
   import { Chess } from 'chess.js';
   import type { Key } from '@lichess-org/chessground/types';
   import Board from '../components/Board.svelte';
+  import ErrorNotice from '../components/ErrorNotice.svelte';
   import EvalBar from '../components/EvalBar.svelte';
   import AnalysisPanel from '../components/AnalysisPanel.svelte';
   import ConceptPanel from '../components/ConceptPanel.svelte';
@@ -14,7 +15,7 @@
   import OpeningName from '../components/OpeningName.svelte';
   import ChatPanel from '../components/ChatPanel.svelte';
   import { chatContext } from '../lib/chat';
-  import { api, variationTree, type MixedData, type Opening, type Side, type Summary, type Variation } from '../lib/api';
+  import { api, ApiError, toApiError, variationTree, type MixedData, type Opening, type Side, type Summary, type Variation } from '../lib/api';
   import { de, dests } from '../lib/chess';
   import { engine, type Score } from '../lib/engine';
   import { Trainer } from '../lib/trainer.svelte';
@@ -41,6 +42,7 @@
   const reviewEnd = $derived(review && !revItem);
 
   let error = $state('');
+  let reload = $state(0); // Zähler: „Nochmal“ lädt die Daten neu
   let opening = $state<Opening | null>(null);
   let mixedData = $state<MixedData | null>(null);
   let openingNames = $state<Record<string, string>>({});
@@ -88,6 +90,7 @@
   // Daten laden, sobald sich die Route ändert
   $effect(() => {
     const [oid, vid, mx, oids, pids] = [openingId, variationId, mixed, openingIds, perfect];
+    reload;
     error = '';
     (async () => {
       try {
@@ -99,7 +102,7 @@
         } else if (oid && vid) {
           opening = await api.opening(oid);
           const v = opening.variations.find((x) => x.id === vid);
-          if (!v) throw new Error(`Variation ${vid} nicht gefunden`);
+          if (!v) throw new ApiError(404, '', 'Diese Linie gibt es nicht.');
           startVariation(v);
         } else if (pids) {
           await startPerfectSession(pids);
@@ -109,7 +112,8 @@
           revItem = advance(rq); // Linie gibt es nicht mehr: überspringen
           return;
         }
-        error = String(e);
+        const ae = toApiError(e);
+        error = ae.kind === 'not_found' ? 'Das gibt es nicht (mehr).' : ae.message;
       }
     })();
   });
@@ -636,7 +640,7 @@
 <svelte:window onkeydown={onkey} />
 
 {#if error}
-  <p class="fb bad">{error}</p>
+  <ErrorNotice text={error} onretry={() => reload++} />
 {:else if reviewEnd}
   <section class="revend">
     <h2>{rq?.items.length ? 'Alles wiederholt' : 'Nichts fällig'}</h2>
@@ -744,7 +748,7 @@
       <div class="bwrap">
         <Board {...board} orientation={flipped ? 'black' : 'white'} {onmove} bind:drawn={quizGuess} />
       </div>
-      {#if evalOn}<div class="evh"><EvalBar horizontal {score} turn={board.turnColor === 'white' ? 'w' : 'b'} /></div>{/if}
+      {#if evalOn && !engineFailed}<div class="evh"><EvalBar horizontal {score} turn={board.turnColor === 'white' ? 'w' : 'b'} /></div>{/if}
 
       {#if watch}
         <div class="ctrl under">
