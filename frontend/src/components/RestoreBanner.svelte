@@ -20,21 +20,27 @@
 {#if found}
   <div class="restore" role="status">
     <span>Fortschritt{shortDate(found.savedAt) ? ` vom ${shortDate(found.savedAt)}` : ''} wiederherstellen?</span>
-    <button class="primary" onclick={yes}>Ja</button>
+    <button class="pri" onclick={yes}>Ja</button>
     <button onclick={() => (found = null)}>Nein</button>
   </div>
 {/if}
 
 <style>
+  /* schlanke Zeile (~2.5rem) mit kleinen Buttons */
   .restore {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 0.75rem;
-    padding: 0.625rem 1rem;
+    gap: var(--s-2);
+    min-height: 2.5rem;
+    padding: var(--s-1) var(--s-4);
     border-bottom: 1px solid var(--line);
     background: var(--panel);
-    font-size: var(--fs-md);
+    font-size: var(--t-s);
+  }
+  .restore button {
+    min-height: 1.75rem;
+    padding: 0 var(--s-3);
+    font-size: var(--t-xs);
   }
 </style>

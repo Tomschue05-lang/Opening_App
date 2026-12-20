@@ -111,8 +111,9 @@
 <style>
   .head {
     margin: 0;
-    font-size: clamp(1.5rem, 1.9vw, 1.875rem);
-    line-height: 1.15;
+    font-size: var(--t-xl);
+    line-height: 1.2;
+    text-wrap: balance;
   }
   .toggle {
     all: unset;
@@ -136,7 +137,7 @@
     place-items: center;
     width: 1.5rem;
     height: 1.5rem;
-    margin-top: 0.25rem;
+    margin-top: 0;
     border-radius: var(--r-sm);
   }
   .toggle:hover .chev {
@@ -157,15 +158,16 @@
   }
   /* Inhalt bündig mit dem Titeltext, nicht mit dem Pfeil */
   .body {
-    margin: 1rem 0 0;
+    margin: var(--s-3) 0 0;
     display: grid;
-    gap: 0.875rem;
-    font-size: var(--fs-base);
+    gap: var(--s-3);
+    font-size: var(--t-s);
     animation: drop 0.18s ease-out;
   }
   .core {
     margin: 0;
-    font: 500 1.0625rem/1.4 var(--font-head);
+    font: 500 var(--t-m)/1.4 var(--font-head);
+    text-wrap: pretty;
   }
   .mute {
     color: var(--mute);
@@ -173,10 +175,10 @@
   }
   .lbl {
     display: block;
-    font-size: var(--fs-md);
+    font-size: var(--t-s);
     font-weight: 600;
     color: var(--mute);
-    margin-bottom: 0.25rem;
+    margin-bottom: var(--s-1);
   }
   ul {
     list-style: none;
@@ -196,7 +198,8 @@
     margin-left: -0.625rem;
     width: calc(100% + 1.25rem);
     border-radius: var(--r-sm);
-    line-height: 1.4;
+    line-height: 1.35;
+    text-wrap: pretty;
     cursor: pointer;
   }
   .idea.plain {
