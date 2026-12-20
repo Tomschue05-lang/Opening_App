@@ -47,3 +47,45 @@ export function openingPlies(moves: string[], side: 'w' | 'b', theoryEnd: number
   for (let i = side === 'w' ? 0 : 1; i < limit && out.length < MAX_OPENING_MOVES; i += 2) out.push(i);
   return out;
 }
+
+/**
+ * Version der gespeicherten Ergebnisse: Tiefe und Formel. Ändert sich eins davon, wird die Version erhöht,
+ * dann gelten alte Ergebnisse nicht mehr und werden neu gerechnet. Muss zu ACCURACY_VERSION in
+ * backend/opening_trainer/accuracy.py passen (geprüft über accuracy-vectors.json).
+ */
+export const ACCURACY_VERSION = 'sf19lite-d12-f2';
+
+export interface MoveAcc {
+  ply: number;
+  san: string;
+  acc: number;
+}
+
+/** Halbzug-Indizes der Stellungen, die Stockfish bewerten muss (vor und nach jedem zählenden Zug), aufsteigend. */
+export function neededPlies(plies: number[]): number[] {
+  const s = new Set<number>();
+  for (const p of plies) {
+    s.add(p);
+    s.add(p + 1);
+  }
+  return [...s].sort((a, b) => a - b);
+}
+
+/**
+ * Genauigkeit einer Partie aus den Bewertungen. cp[i] = Bewertung (Centipawns aus Sicht von Weiß) der Stellung
+ * nach i Halbzügen; nötig für alle Indizes aus neededPlies.
+ */
+export function accuracyFromEvals(
+  moves: string[],
+  side: 'w' | 'b',
+  plies: number[],
+  cp: (i: number) => number,
+): { accuracy: number; perMove: MoveAcc[] } {
+  const sign = side === 'w' ? 1 : -1;
+  const perMove = plies.map((p) => ({
+    ply: p,
+    san: moves[p],
+    acc: moveAccuracy(winPercent(sign * cp(p)), winPercent(sign * cp(p + 1))),
+  }));
+  return { accuracy: gameAccuracy(perMove.map((m) => m.acc)), perMove };
+}

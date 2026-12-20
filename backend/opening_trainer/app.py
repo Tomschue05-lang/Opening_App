@@ -7,12 +7,13 @@ import random
 from pathlib import Path
 
 import chess
-from fastapi import BackgroundTasks, FastAPI, HTTPException, Query
+from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
 from pydantic import BaseModel, Field
 
+from . import accuracy as acc_store
 from . import chesscom, llm, maia
 from .book import Book
 from .content import Issue, build_tree, load_all
@@ -29,6 +30,23 @@ class BookLineRequest(BaseModel):
 class SyncRequest(BaseModel):
     months: int = Field(6, ge=0, le=240)  # 0 = alle Monate
     time_classes: list[str] = Field(default_factory=lambda: list(chesscom.DEFAULT_TIME_CLASSES), max_length=4)
+
+
+class MoveAccIn(BaseModel):
+    ply: int = Field(ge=0, le=1000)
+    san: str = Field(min_length=1, max_length=acc_store.MAX_SAN_LEN)
+    acc: float = Field(ge=0, le=100)
+
+
+class AccuracyIn(BaseModel):
+    id: str = Field(min_length=1, max_length=acc_store.MAX_ID_LEN)
+    accuracy: float = Field(ge=0, le=100)
+    perMove: list[MoveAccIn] = Field(max_length=acc_store.MAX_OPENING_MOVES)  # noqa: N815 (wie im Frontend)
+
+
+class AnalysisSave(BaseModel):
+    version: str = Field(max_length=40)
+    results: list[AccuracyIn] = Field(max_length=acc_store.MAX_RESULTS_PER_REQUEST)
 
 
 class ChatRequest(BaseModel):
@@ -233,6 +251,27 @@ def create_app(content_dir: Path = CONTENT_DIR, frontend_dist: Path = FRONTEND_D
         games, missing, classes = cc_games(user, months, time_classes)
         return {"user": user, "months": months, "time_classes": classes,
                 "missing_months": missing, **chesscom.summarize(games)}
+
+    @app.get("/api/chesscom/{user}/analysis")
+    def chesscom_analysis(user: str):
+        """Gespeicherte Genauigkeiten (I1), nur der aktuellen Version: id -> {v, accuracy, perMove}."""
+        cc_user(user)
+        results = acc_store.read_analysis(user)
+        return {"user": user, "version": acc_store.ACCURACY_VERSION, "count": len(results), "results": results}
+
+    @app.post("/api/chesscom/{user}/analysis")
+    def chesscom_analysis_save(user: str, req: AnalysisSave, request: Request):
+        """Im Browser gerechnete Genauigkeiten dauerhaft speichern (analysis.json im Cache-Ordner)."""
+        cc_user(user)
+        if int(request.headers.get("content-length") or 0) > acc_store.MAX_BODY_BYTES:
+            raise HTTPException(413, "Zu viele Daten auf einmal")
+        if req.version != acc_store.ACCURACY_VERSION:
+            raise HTTPException(409, f"Andere Version der Analyse: {req.version!r} statt {acc_store.ACCURACY_VERSION!r}")
+        try:
+            saved, total = acc_store.save_results(user, [r.model_dump() for r in req.results])
+        except acc_store.InvalidResult as e:
+            raise HTTPException(400, str(e)) from e
+        return {"saved": saved, "total": total}
 
     @app.get("/api/maia/status")
     def maia_status():

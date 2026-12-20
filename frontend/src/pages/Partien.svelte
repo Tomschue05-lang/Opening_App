@@ -1,9 +1,10 @@
 <script lang="ts">
   // „Meine Partien“ (H7): chess.com-Konto verbinden und die eigenen Partien nach Openings auswerten.
   import { untrack } from 'svelte';
-  import { api, type OpeningOverview } from '../lib/api';
+  import { api, toApiError, type OpeningOverview } from '../lib/api';
+  import ErrorNotice from '../components/ErrorNotice.svelte';
   import { chesscomApi, type ChesscomGame, type ChesscomStatus, type TimeClass } from '../lib/chesscom-api';
-  import { analyzeGames, clearAccuracies, getAccuracy } from '../lib/partien-accuracy';
+  import { analyzeGames, clearAccuracies, getAccuracy, importAccuracies, unsavedAccuracies, type AccuracyResult } from '../lib/partien-accuracy';
   import { aggregateOpenings, deviations, formatDate, inRange, moveLabel, pct, practiceHref, sortRows, totals, type SortKey } from '../lib/partien-core';
   import PillTabs from '../components/PillTabs.svelte';
 
@@ -35,6 +36,7 @@
   let loading = $state(false);
   let acc = $state({ done: 0, total: 0 });
   let accTick = $state(0);
+  let accRunning = $state(false);
   let abort: AbortController | undefined;
 
   const persist = () => localStorage.setItem(KEY, JSON.stringify({ user, months, classes }));
@@ -51,12 +53,11 @@
     checking = true;
     try {
       const s = await chesscomApi.status(name);
-      if (!s.exists) return (inputError = 'Dieses Konto gibt es bei chess.com nicht.');
+      if (!s.exists) return (inputError = 'Diesen Namen gibt es bei chess.com nicht.');
       user = name;
       persist();
     } catch (err) {
-      const code = (err as { status?: number }).status;
-      inputError = code === 404 ? 'Dieses Konto gibt es bei chess.com nicht.' : 'Das Konto konnte nicht geprüft werden. Läuft das Backend?';
+      inputError = toApiError(err).message;
     } finally {
       checking = false;
     }
@@ -72,6 +73,7 @@
     status = undefined;
     syncMsg = '';
     acc = { done: 0, total: 0 };
+    accRunning = false;
   }
 
   async function run(name: string, m: string, c: Classes) {
@@ -89,20 +91,54 @@
       allGames = await chesscomApi.games(name, q);
       loading = false;
       const todo = allGames.filter((g) => inRange(g, Number(m)));
-      await analyzeGames(
-        todo.map((g) => ({ id: g.id, moves: g.moves, side: g.side, theoryEnd: g.theory_end })),
-        (done, total) => {
-          acc = { done, total };
-          accTick++;
-        },
-        ctl.signal,
-      );
+      await loadStored(name, todo.map((g) => g.id));
+      if (ctl.signal.aborted) return;
+      // Nur der Rest wird im Browser gerechnet; schon gespeicherte zählen sofort als fertig
+      const rest = todo.filter((g) => !getAccuracy(g.id));
+      const before = todo.length - rest.length;
+      acc = { done: before, total: todo.length };
+      accTick++;
+      const pending: AccuracyResult[] = [];
+      const flush = () => {
+        if (pending.length) chesscomApi.saveAnalysis(name, pending.splice(0)).catch(() => {});
+      };
+      accRunning = true;
+      try {
+        await analyzeGames(
+          rest.map((g) => ({ id: g.id, moves: g.moves, side: g.side, theoryEnd: g.theory_end })),
+          (done) => {
+            acc = { done: before + done, total: todo.length };
+            accTick++;
+          },
+          ctl.signal,
+          (r) => {
+            pending.push(r);
+            if (pending.length >= 10) flush();
+          },
+        );
+      } finally {
+        flush();
+        if (abort === ctl) accRunning = false;
+      }
     } catch (err) {
       if (ctl.signal.aborted) return;
-      loadError = `Die Partien konnten nicht geladen werden (${(err as Error).message}).`;
+      loadError = toApiError(err).message;
     } finally {
       if (abort === ctl) loading = false;
     }
+  }
+
+  /** Im Backend gespeicherte Ergebnisse holen und lokal gerechnete, die dort fehlen, nachreichen (I1). */
+  async function loadStored(name: string, ids: string[]) {
+    try {
+      const st = await chesscomApi.analysis(name);
+      importAccuracies(st.results);
+      const up = unsavedAccuracies(new Set(Object.keys(st.results)), ids);
+      if (up.length) await chesscomApi.saveAnalysis(name, up);
+    } catch {
+      /* Backend ohne Speicher: dann nur im Browser */
+    }
+    accTick++;
   }
 
   // Beim Verbinden und bei jeder Änderung von Zeitraum oder Zeitkontrolle neu laden
@@ -200,7 +236,7 @@
     />
   </div>
 
-  {#if loadError}<p class="fb bad">{loadError}</p>{/if}
+  {#if loadError}<ErrorNotice text={loadError} onretry={() => run(user, months, classes)} />{/if}
 
   {#if syncMsg || (loading && !allGames.length)}
     <p class="progress" role="status"><span class="spin" aria-hidden="true"></span>{syncMsg ? `Lade Partien: ${syncMsg}` : 'Lade Partien …'}</p>
@@ -221,11 +257,15 @@
       <div class="stat"><span class="num">{tot.black.games ? fmt(tot.black.score) + ' %' : '–'}</span><span class="lbl">mit Schwarz · {tot.black.games} Partien</span></div>
     </section>
 
-    {#if acc.total && acc.done < acc.total}
+    {#if accRunning && acc.done < acc.total}
       <p class="progress" role="status">
         <span class="spin" aria-hidden="true"></span>{acc.done} von {acc.total} Partien analysiert
         <button class="link" onclick={() => abort?.abort()}>Abbrechen</button>
       </p>
+    {:else if acc.total && acc.done >= acc.total}
+      <p class="progress">Alle {acc.total} Partien im Opening analysiert und gespeichert.</p>
+    {:else if acc.total && !accRunning}
+      <p class="progress">{acc.done} von {acc.total} Partien im Opening analysiert.</p>
     {/if}
 
     <h2>Openings</h2>

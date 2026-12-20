@@ -62,3 +62,11 @@ def test_mixed_unknown_ids_404_with_name(client):
     r = client.get("/api/mixed", params={"variations": "xx/yy"})
     assert r.status_code == 404 and "xx" in r.json()["detail"]
     assert client.get("/api/mixed", params={"opening": "zzz"}).status_code == 404
+
+
+def test_overview_has_preview_fen(client):
+    ops = client.get("/api/openings").json()["openings"]
+    assert ops
+    for o in ops:
+        parts = o["fen"].split()
+        assert len(parts) == 6 and len(parts[0].split("/")) == 8, o["id"]

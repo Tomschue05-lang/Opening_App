@@ -1,7 +1,8 @@
 <script lang="ts">
+  import ErrorNotice from '../components/ErrorNotice.svelte';
   // Übersichtsseite eines Openings (content/<id>/overview.md): Konzepte, Hebel, Felder, Stärken, Schwächen …
   // Text links, die Diagramme des Abschnitts rechts daneben.
-  import { api, type Opening } from '../lib/api';
+  import { api, toApiError, type ApiError, type Opening } from '../lib/api';
   import { renderMarkdown, slug } from '../lib/markdown';
   import { parseNotes } from '../lib/shapes';
   import Board from '../components/Board.svelte';
@@ -11,13 +12,18 @@
 
   let { openingId }: { openingId: string } = $props();
   let opening = $state<Opening | null>(null);
-  let failed = $state('');
+  let failed = $state<ApiError | null>(null);
 
-  $effect(() => {
+  function load() {
+    failed = null;
     api
       .opening(openingId)
       .then((o) => (opening = o))
-      .catch((e) => (failed = String(e)));
+      .catch((e) => (failed = toApiError(e)));
+  }
+  $effect(() => {
+    openingId;
+    load();
   });
 
   interface Diagram {
@@ -81,7 +87,7 @@
 </nav>
 
 {#if failed}
-  <p class="fb bad">{failed}</p>
+  <ErrorNotice text={failed.kind === 'not_found' ? 'Dieses Opening gibt es nicht.' : failed.message} onretry={failed.kind === 'not_found' ? undefined : load} />
 {:else if opening}
   <header class="page-head">
     <div class="row">
