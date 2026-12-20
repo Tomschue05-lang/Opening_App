@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { api, type OpeningOverview } from '../lib/api';
+  import { api, toApiError, type ApiError, type OpeningOverview } from '../lib/api';
+  import ErrorNotice from '../components/ErrorNotice.svelte';
   import { progress } from '../lib/progress.svelte';
   import { matches } from '../lib/motion';
   import { tileStatus, todaySummary } from '../lib/home-core';
@@ -12,17 +13,22 @@
   let query = $state('');
   let side = $state<'all' | 'w' | 'b'>('all');
   let errors = $state<string[]>([]);
-  let failed = $state('');
+  let failed = $state<ApiError | null>(null);
   let resumeTitle = $state('');
 
-  api
-    .openings()
-    .then((r) => {
-      openings = r.openings;
-      errors = r.errors;
-    })
-    .catch((e) => (failed = String(e)))
-    .finally(() => (loading = false));
+  function load() {
+    failed = null;
+    loading = true;
+    api
+      .openings()
+      .then((r) => {
+        openings = r.openings;
+        errors = r.errors;
+      })
+      .catch((e) => (failed = toApiError(e)))
+      .finally(() => (loading = false));
+  }
+  load();
 
   const sideName = (s: string) => (s === 'w' ? 'Weiß' : 'Schwarz');
   const today = $derived(todaySummary(progress));
@@ -62,7 +68,7 @@
 </header>
 
 {#if failed}
-  <p class="fb bad">Das Backend ist nicht erreichbar ({failed}). Läuft <code>uv run trainer</code>?</p>
+  <ErrorNotice text={failed.message} hint={failed.kind === 'offline' ? 'Starte ihn mit „uv run trainer“.' : ''} onretry={load} />
 {/if}
 {#if errors.length}
   <details class="fb bad"><summary>{errors.length} Fehler in den Inhalten</summary><ul>{#each errors as e}<li>{e}</li>{/each}</ul></details>

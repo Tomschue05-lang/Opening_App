@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { api, type Opening, type Variation } from '../lib/api';
+  import ErrorNotice from '../components/ErrorNotice.svelte';
+  import { api, toApiError, type ApiError, type Opening, type Variation } from '../lib/api';
   import { lastSeen, progress, save, starsOf } from '../lib/progress.svelte';
   import { isDue, weakQueue } from '../lib/progress-core';
   import { navigate } from '../lib/router.svelte';
@@ -12,15 +13,19 @@
 
   let { openingId }: { openingId: string } = $props();
   let opening = $state<Opening | null>(null);
-  let failed = $state('');
+  let failed = $state<ApiError | null>(null);
   let query = $state('');
 
-  $effect(() => {
-    const id = openingId;
+  function load() {
+    failed = null;
     api
-      .opening(id)
+      .opening(openingId)
       .then((o) => (opening = o))
-      .catch((e) => (failed = String(e)));
+      .catch((e) => (failed = toApiError(e)));
+  }
+  $effect(() => {
+    openingId;
+    load();
   });
 
   // Abschnitte nach Gruppen. Unter-Openings (z. B. Alapin unter Sizilianisch) stehen in ihrer Gruppe
@@ -77,7 +82,7 @@
 </nav>
 
 {#if failed}
-  <p class="fb bad">{failed}</p>
+  <ErrorNotice text={failed.kind === 'not_found' ? 'Dieses Opening gibt es nicht.' : failed.message} onretry={failed.kind === 'not_found' ? undefined : load} />
 {:else if opening}
   <header class="page-head">
     <h1>{opening.name}</h1>

@@ -4,12 +4,13 @@
   import { onDestroy, onMount, untrack } from 'svelte';
   import { Chess } from 'chess.js';
   import type { Key } from '@lichess-org/chessground/types';
-  import { api, type OpeningOverview, type Side, type TreeNode } from '../lib/api';
+  import { api, toApiError, type OpeningOverview, type Side, type TreeNode } from '../lib/api';
   import { START_FEN, de, dests, moveNo, promotionFor, tryMove, uciMove } from '../lib/chess';
   import { engine, fmtScore, scoreNum } from '../lib/engine';
   import { progress, recordGame, save } from '../lib/progress.svelte';
   import type { GameResultData } from '../lib/rating';
   import GameResult from '../components/GameResult.svelte';
+  import ErrorNotice from '../components/ErrorNotice.svelte';
   import { play, preload, soundFor } from '../lib/sound';
   import { playApi } from '../lib/play-api';
   import { countOwn, cpForMe, deviatedBy, endReason, markOf, repertoireReplies, treeDepth, type EndReason } from '../lib/play-core';
@@ -61,7 +62,7 @@
       statusErr = '';
       if (!status.available || status.ready) stopPoll();
     } catch (e) {
-      statusErr = String(e);
+      statusErr = toApiError(e).message;
       stopPoll();
     }
   }
@@ -70,18 +71,23 @@
     poll = undefined;
   }
 
-  onMount(() => {
-    preload();
+  function loadOpenings() {
     api
       .openings()
       .then((r) => {
+        statusErr = '';
         openings = r.openings;
         const known = new Set(r.openings.filter((o) => o.variation_count > 0).map((o) => o.id));
         const start = s.playSelection.length ? s.playSelection : [...known];
         selected = start.filter((id) => known.has(id));
       })
-      .catch((e) => (statusErr = String(e)))
+      .catch((e) => (statusErr = toApiError(e).message))
       .finally(() => (loadedOpenings = true));
+  }
+
+  onMount(() => {
+    preload();
+    loadOpenings();
     // Modell im Hintergrund vorladen, damit der erste Zug nicht hängt
     refresh().then(() => {
       if (status?.available && !status.ready) {
@@ -186,7 +192,7 @@
     try {
       l = await playApi.book(sans);
     } catch (e) {
-      if (t === token) fail(`Buch nicht erreichbar: ${e}`);
+      if (t === token) fail(toApiError(e).message);
       return;
     }
     if (t !== token) return;
@@ -247,7 +253,7 @@
       if (!m) return fail('Der Gegner hat einen unerlaubten Zug geliefert.');
       await afterMove(m, false);
     } catch (e) {
-      if (t === token) fail(String(e).replace(/^Error: /, ''));
+      if (t === token) fail(toApiError(e).message);
     }
   }
 
@@ -400,10 +406,11 @@
     </header>
 
     {#if statusErr}
-      <p class="fb bad">Das Backend ist nicht erreichbar ({statusErr}). Läuft <code>uv run trainer</code>?</p>
+      <ErrorNotice text={statusErr} onretry={() => { statusErr = ''; loadOpenings(); refresh(); }} />
     {:else if status && !status.available}
       <div class="note" role="status">
         <p><strong>Maia ist nicht verfügbar.</strong> {status.reason}</p>
+        <p><button type="button" class="retry" onclick={refresh}>Nochmal</button></p>
       </div>
     {:else if loadingModel}
       <p class="load" role="status"><span class="spin" aria-hidden="true"></span> Maia wird geladen{status?.loading ? ' (beim ersten Mal lädt das Modell, ca. 280 MB)' : ''} …</p>

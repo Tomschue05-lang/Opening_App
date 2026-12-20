@@ -1,7 +1,8 @@
 <script lang="ts">
   // „Meine Partien“ (H7): chess.com-Konto verbinden und die eigenen Partien nach Openings auswerten.
   import { untrack } from 'svelte';
-  import { api, type OpeningOverview } from '../lib/api';
+  import { api, toApiError, type OpeningOverview } from '../lib/api';
+  import ErrorNotice from '../components/ErrorNotice.svelte';
   import { chesscomApi, type ChesscomGame, type ChesscomStatus, type TimeClass } from '../lib/chesscom-api';
   import { analyzeGames, clearAccuracies, getAccuracy, importAccuracies, unsavedAccuracies, type AccuracyResult } from '../lib/partien-accuracy';
   import { aggregateOpenings, deviations, formatDate, inRange, moveLabel, pct, practiceHref, sortRows, totals, type SortKey } from '../lib/partien-core';
@@ -52,12 +53,11 @@
     checking = true;
     try {
       const s = await chesscomApi.status(name);
-      if (!s.exists) return (inputError = 'Dieses Konto gibt es bei chess.com nicht.');
+      if (!s.exists) return (inputError = 'Diesen Namen gibt es bei chess.com nicht.');
       user = name;
       persist();
     } catch (err) {
-      const code = (err as { status?: number }).status;
-      inputError = code === 404 ? 'Dieses Konto gibt es bei chess.com nicht.' : 'Das Konto konnte nicht geprüft werden. Läuft das Backend?';
+      inputError = toApiError(err).message;
     } finally {
       checking = false;
     }
@@ -122,7 +122,7 @@
       }
     } catch (err) {
       if (ctl.signal.aborted) return;
-      loadError = `Die Partien konnten nicht geladen werden (${(err as Error).message}).`;
+      loadError = toApiError(err).message;
     } finally {
       if (abort === ctl) loading = false;
     }
@@ -236,7 +236,7 @@
     />
   </div>
 
-  {#if loadError}<p class="fb bad">{loadError}</p>{/if}
+  {#if loadError}<ErrorNotice text={loadError} onretry={() => run(user, months, classes)} />{/if}
 
   {#if syncMsg || (loading && !allGames.length)}
     <p class="progress" role="status"><span class="spin" aria-hidden="true"></span>{syncMsg ? `Lade Partien: ${syncMsg}` : 'Lade Partien …'}</p>
