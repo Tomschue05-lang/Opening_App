@@ -23,7 +23,7 @@ import httpx
 
 from .book import Book, epd_of
 from .content import load_all
-from .opening_names import family_of, matches_any
+from .opening_names import family_of, in_family, matches_any
 
 API = "https://api.chess.com/pub/player"
 USER_AGENT = "opening-trainer"
@@ -376,6 +376,12 @@ def classify(game: dict, book: Book, repertoire: list[RepOpening]) -> dict:
             if matches_any(full, rep_families(r, book)) and (
                 best is None or n > best[0] or (n == best[0] and not r.parent and best[1].parent)
             ):
+                best = (n, r)
+    if best is None and full:
+        # Sonst fällt die Familie an ein Unter-Opening dieser Seite (z. B. Weiß gegen Caro-Kann ohne Alien Gambit
+        # → Alien Gambit, verlassen beim eigenen Abweichen), statt als „nicht im Repertoire“ daneben zu stehen.
+        for n, r in short:
+            if r.parent and in_family(full, family_of(r.name)) and (best is None or n > best[0]):
                 best = (n, r)
 
     left = None
