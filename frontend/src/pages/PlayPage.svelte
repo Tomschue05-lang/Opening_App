@@ -417,25 +417,6 @@
     {/if}
 
     <div class="cols">
-      <section class="opts" aria-label="Einstellungen">
-        <div class="opt">
-          <h2>Deine Seite</h2>
-          <PillTabs full label="Seite" bind:value={side} options={[{ value: 'w', label: 'Weiß' }, { value: 'b', label: 'Schwarz' }, { value: 'r', label: 'Zufall' }]} />
-        </div>
-        <div class="opt">
-          <h2>Nach der Theorie weiterspielen</h2>
-          <PillTabs full label="Halbzüge nach der Theorie" bind:value={extra} options={[{ value: '0', label: '0 Züge' }, { value: '3', label: '3 Züge' }, { value: '6', label: '6 Züge' }]} />
-        </div>
-        <div class="opt" title="Frei: spielt wie ein Mensch. Repertoire: bleibt in deinem Repertoire.">
-          <h2>Gegner</h2>
-          <PillTabs full label="Gegner" bind:value={mode} options={[{ value: 'free', label: 'Frei' }, { value: 'repertoire', label: 'Repertoire' }]} />
-        </div>
-        <div class="opt">
-          <h2 class="strength"><span>Stärke des Gegners</span><span class="num elo">{elo}</span></h2>
-          <EloSlider bind:value={elo} min={status?.elo_min ?? 1100} max={status?.elo_max ?? 2000} />
-        </div>
-      </section>
-
       <section class="rep" aria-label="Dein Repertoire">
         <h2 class="rep-h">Dein Repertoire</h2>
         {#if !loadedOpenings}
@@ -444,12 +425,33 @@
           <OpeningPicker pane {openings} bind:selected starts={[]} />
         {/if}
       </section>
-    </div>
 
-    <footer class="pfoot">
-      <p class="count" aria-live="polite"><strong>{pickCount} {pickCount === 1 ? 'Opening' : 'Openings'}</strong> · {pickVars} {pickVars === 1 ? 'Variation' : 'Variationen'}</p>
-      <button type="button" class="pri" disabled={pickCount === 0 || startDisabled} onclick={() => startGame(pickIds)}>Partie starten</button>
-    </footer>
+      <section class="opts" aria-label="Einstellungen">
+        <div class="optlist">
+          <h2 class="rep-h">Partie</h2>
+          <div class="opt">
+            <h2>Deine Seite</h2>
+            <PillTabs full label="Seite" bind:value={side} options={[{ value: 'w', label: 'Weiß' }, { value: 'b', label: 'Schwarz' }, { value: 'r', label: 'Zufall' }]} />
+          </div>
+          <div class="opt">
+            <h2>Nach der Theorie weiterspielen</h2>
+            <PillTabs full label="Halbzüge nach der Theorie" bind:value={extra} options={[{ value: '0', label: '0 Züge' }, { value: '3', label: '3 Züge' }, { value: '6', label: '6 Züge' }]} />
+          </div>
+          <div class="opt" title="Frei: spielt wie ein Mensch. Repertoire: bleibt in deinem Repertoire.">
+            <h2>Gegner</h2>
+            <PillTabs full label="Gegner" bind:value={mode} options={[{ value: 'free', label: 'Frei' }, { value: 'repertoire', label: 'Repertoire' }]} />
+          </div>
+          <div class="opt">
+            <h2 class="strength"><span>Stärke des Gegners</span><span class="num elo">{elo}</span></h2>
+            <EloSlider bind:value={elo} min={status?.elo_min ?? 1100} max={status?.elo_max ?? 2000} />
+          </div>
+        </div>
+        <div class="start">
+          <p class="count" aria-live="polite"><strong>{pickCount} {pickCount === 1 ? 'Opening' : 'Openings'}</strong> · {pickVars} {pickVars === 1 ? 'Variation' : 'Variationen'}</p>
+          <button type="button" class="pri" disabled={pickCount === 0 || startDisabled} onclick={() => startGame(pickIds)}>Partie starten</button>
+        </div>
+      </section>
+    </div>
   </div>
 {:else}
   <div class="wrap">
@@ -584,7 +586,7 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
-  /* Einrichtung: links Einstellungen, rechts Repertoire (innen scrollend), darunter der Fuß */
+  /* Einrichtung: links Repertoire (innen scrollend), rechts die Karte „Partie“ mit Einstellungen und Start */
   .setup {
     display: flex;
     flex-direction: column;
@@ -609,6 +611,46 @@
     padding: var(--s-5);
     border-radius: var(--r-lg);
     background: var(--panel);
+  }
+  .optlist {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-5);
+    min-width: 0;
+  }
+  /* Größere Segment-Schalter in den Einstellungen */
+  .opts :global(.tabs.full button) {
+    height: 2.5rem;
+    font-size: var(--t-m);
+  }
+  /* Auswahl und Start unten in der Karte „Partie“ */
+  .start {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+    min-width: 0;
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--line);
+  }
+  .start .count {
+    margin: 0;
+    color: var(--mute);
+  }
+  .start .count strong {
+    color: var(--ink);
+  }
+  .start .pri {
+    justify-content: center;
+    min-height: 3rem;
+    font-size: var(--t-m);
+  }
+  .opts .rep-h {
+    margin: 0;
+  }
+  /* Lange Opening-Namen umbrechen statt abschneiden */
+  .rep :global(.pane .name) {
+    white-space: normal;
+    overflow: visible;
   }
   .opt {
     min-width: 0;
@@ -639,27 +681,6 @@
     margin: 0 0 var(--s-3);
     font-size: var(--fs-xl);
   }
-  .pfoot {
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: var(--s-3) var(--s-5);
-    padding-top: var(--s-4);
-    border-top: 1px solid var(--line);
-  }
-  .pfoot .count {
-    margin: 0;
-    color: var(--mute);
-  }
-  .pfoot .count strong {
-    color: var(--ink);
-  }
-  .pfoot .pri {
-    min-height: 2.75rem;
-    padding-inline: var(--s-5);
-  }
   @media (min-width: 1024px) {
     :global(.band.wide:has(> .setup)),
     :global(.band.wide:has(> .wrap)) {
@@ -673,8 +694,11 @@
       flex: 1;
     }
     .cols {
-      grid-template-columns: minmax(20rem, 26rem) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) minmax(18rem, 21rem);
       grid-template-rows: minmax(0, 1fr);
+    }
+    .rep :global(.cols) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
