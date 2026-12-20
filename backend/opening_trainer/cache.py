@@ -1,4 +1,5 @@
-"""Speicher-Cache für Inhalte aus content/: Schlüssel ist die Signatur (Pfad, mtime, Größe) aller Dateien."""
+"""Speicher-Cache für Inhalte aus content/ und den eigenen Linien: Schlüssel ist die Signatur
+(Pfad, mtime, Größe) aller Dateien beider Ordner."""
 
 from __future__ import annotations
 
@@ -10,10 +11,12 @@ from typing import Any, Callable
 from .content import Issue, load_all
 
 
-def content_signature(content_dir: Path) -> tuple:
+def content_signature(content_dir: Path, *extra: Path | None) -> tuple:
     sig = []
-    if content_dir.exists():
-        for p in sorted(content_dir.rglob("*")):
+    for d in (content_dir, *extra):
+        if d is None or not d.exists():
+            continue
+        for p in sorted(d.rglob("*")):
             try:
                 if p.is_file():
                     st = p.stat()
@@ -26,8 +29,9 @@ def content_signature(content_dir: Path) -> tuple:
 class ContentCache:
     """Hält geladene Openings und fertig serialisierte Antworten; wird bei geänderter Signatur geleert."""
 
-    def __init__(self, content_dir: Path):
+    def __init__(self, content_dir: Path, custom_dir: Path | None = None):
         self.content_dir = content_dir
+        self.custom_dir = custom_dir  # eigene Linien (I6), Teil der Signatur
         self._lock = threading.RLock()
         self._sig: tuple | None = None
         self._data: tuple[dict, list[Issue]] | None = None
@@ -35,10 +39,10 @@ class ContentCache:
         self.loads = 0  # Zähler für Tests
 
     def _fresh(self) -> None:
-        sig = content_signature(self.content_dir)
+        sig = content_signature(self.content_dir, self.custom_dir)
         if sig != self._sig or self._data is None:
             issues: list[Issue] = []
-            data = load_all(self.content_dir, issues)
+            data = load_all(self.content_dir, issues, self.custom_dir)
             self._data = (data, issues)
             self._responses = {}
             self._sig = sig

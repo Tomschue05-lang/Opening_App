@@ -15,7 +15,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import accuracy as acc_store
-from . import chesscom, llm, maia, progress_store, security
+from . import chesscom, custom_lines, llm, maia, progress_store, security
 from .book import Book
 from .cache import ContentCache
 from .content import build_tree
@@ -23,6 +23,13 @@ from .content import build_tree
 ROOT = Path(__file__).resolve().parents[2]
 CONTENT_DIR = ROOT / "content"
 FRONTEND_DIST = ROOT / "frontend" / "dist"
+
+
+class CustomLineRequest(BaseModel):
+    opening: str = Field(min_length=1, max_length=64)
+    variation: str | None = Field(None, max_length=120)
+    moves: list[str] = Field(min_length=1, max_length=custom_lines.MAX_PREFIX)  # SAN bis inkl. Gegnerzug
+    count: int = Field(0, ge=0, le=100000)  # so oft kam die Abweichung vor (für den Einleitungstext)
 
 
 class BookLineRequest(BaseModel):
@@ -87,14 +94,23 @@ def _with_san(board: chess.Board, probs: list[tuple[str, float]], n: int = 5) ->
     ]
 
 
-def create_app(content_dir: Path = CONTENT_DIR, frontend_dist: Path = FRONTEND_DIST) -> FastAPI:
+def create_app(
+    content_dir: Path = CONTENT_DIR,
+    frontend_dist: Path = FRONTEND_DIST,
+    custom_dir: Path | None = None,
+    line_sources=None,
+) -> FastAPI:
+    """``custom_dir``: eigene Linien (Standard ``data/eigene-linien``); ``line_sources(openings)`` liefert die
+    Quellen für neue Linien (Standard Repertoire, Lichess-Meister, Stockfish; in Tests ersetzt)."""
     app = FastAPI(title="Opening-Trainer")
+    custom_dir = custom_dir if custom_dir is not None else custom_lines.lines_dir()
+    line_sources = line_sources or custom_lines.default_sources
     security.install(app)
     app.include_router(progress_store.router)
     app.add_middleware(GZipMiddleware, minimum_size=1000)
-    book = Book(content_dir)
-    # Im Speicher gehalten; Dateiänderungen in content/ ändern die Signatur und sind sofort sichtbar.
-    cache = ContentCache(content_dir)
+    book = Book(content_dir, custom_dir=custom_dir)
+    # Im Speicher gehalten; Dateiänderungen in content/ oder den eigenen Linien ändern die Signatur.
+    cache = ContentCache(content_dir, custom_dir)
     app.state.content_cache = cache
     openings_data = cache.openings
 
@@ -168,6 +184,40 @@ def create_app(content_dir: Path = CONTENT_DIR, frontend_dist: Path = FRONTEND_D
             return book.line(req.moves)
         except ValueError as e:
             raise HTTPException(400, str(e)) from e
+
+    # ───────── Eigene Linien aus „Meine Partien“ (I6)
+
+    @app.post("/api/custom-lines")
+    def custom_line_create(req: CustomLineRequest):
+        """Antwort auf eine Abweichung des Gegners suchen und als eigene Linie speichern.
+
+        Gleiche Zugfolge = gleiche Linie (``created: false``). 400 bei illegalen Zügen oder wenn die Folge nicht mit
+        dem Gegnerzug endet, 404 bei unbekanntem Opening, 503 wenn keine Quelle eine Antwort kennt.
+        """
+        data, _ = openings_data()
+        o = data.get(req.opening)
+        if o is None:
+            raise HTTPException(404, f"Opening {req.opening!r} nicht gefunden")
+        sources = line_sources(data)
+        try:
+            return custom_lines.create_line(custom_dir, o, req.moves, sources, req.variation, req.count)
+        except custom_lines.LineError as e:
+            raise HTTPException(400, str(e)) from e
+        except custom_lines.NoAnswer as e:
+            raise HTTPException(503, str(e)) from e
+        finally:
+            for s in sources:
+                if hasattr(s, "close"):
+                    s.close()
+
+    @app.delete("/api/custom-lines/{oid}/{lid}")
+    def custom_line_delete(oid: str, lid: str):
+        try:
+            if not custom_lines.delete_line(custom_dir, oid, lid):
+                raise HTTPException(404, "Linie nicht gefunden")
+        except custom_lines.LineError as e:
+            raise HTTPException(400, str(e)) from e
+        return {"deleted": True}
 
     # ───────── chess.com (H5)
 
@@ -245,7 +295,7 @@ def create_app(content_dir: Path = CONTENT_DIR, frontend_dist: Path = FRONTEND_D
         cc_user(user)
         classes = cc_classes(time_classes)
         window = chesscom.cached_months(user) if months == 0 else chesscom.month_window(months)
-        games, missing = chesscom.classified_games(user, window, classes, book, content_dir)
+        games, missing = chesscom.classified_games(user, window, classes, book, content_dir, custom_dir)
         return games, missing, sorted(classes)
 
     @app.get("/api/chesscom/{user}/games")

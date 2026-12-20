@@ -37,8 +37,9 @@ def update_data(data_dir: Path = DATA_DIR) -> list[Path]:
 
 
 class Book:
-    def __init__(self, content_dir: Path, data_dir: Path = DATA_DIR):
+    def __init__(self, content_dir: Path, data_dir: Path = DATA_DIR, custom_dir: Path | None = None):
         self.content_dir = content_dir
+        self.custom_dir = custom_dir  # eigene Linien (I6) zählen zum Repertoire
         self.data_dir = data_dir
         self._sig: tuple | None = None
         self._names: dict[str, tuple[str, str]] = {}  # epd -> (eco, name), spezifischster Name
@@ -49,10 +50,11 @@ class Book:
 
     def _files(self) -> list[Path]:
         files = [self.data_dir / n for n in TSV_FILES]
-        if self.content_dir.exists():
-            for p in self.content_dir.rglob("*"):
-                if p.suffix in (".pgn", ".toml") or p.name == "stats.json":
-                    files.append(p)
+        for d in (self.content_dir, self.custom_dir):
+            if d is not None and d.exists():
+                for p in d.rglob("*"):
+                    if p.suffix in (".pgn", ".toml") or p.name == "stats.json":
+                        files.append(p)
         return sorted(f for f in files if f.exists())
 
     def _signature(self) -> tuple:
@@ -87,7 +89,7 @@ class Book:
         rep: set[str] = set()
         extra: set[str] = set()
         if self.content_dir.exists():
-            for o in load_all(self.content_dir, []).values():
+            for o in load_all(self.content_dir, [], self.custom_dir).values():
                 for v in o.variations:
                     for m in v.moves:
                         b = chess.Board(m.fen_before)

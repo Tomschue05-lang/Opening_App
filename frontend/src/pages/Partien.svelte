@@ -1,11 +1,11 @@
 <script lang="ts">
   // „Meine Partien“ (H7): chess.com-Konto verbinden und die eigenen Partien nach Openings auswerten.
   import { untrack } from 'svelte';
-  import { api, toApiError, type OpeningOverview } from '../lib/api';
+  import { api, customLinesApi, toApiError, type OpeningOverview } from '../lib/api';
   import ErrorNotice from '../components/ErrorNotice.svelte';
   import { chesscomApi, type ChesscomGame, type ChesscomStatus, type TimeClass } from '../lib/chesscom-api';
   import { analyzeGames, clearAccuracies, getAccuracy, importAccuracies, unsavedAccuracies, type AccuracyResult } from '../lib/partien-accuracy';
-  import { aggregateOpenings, deviations, formatDate, inRange, moveLabel, pct, practiceHref, sortRows, totals, type SortKey } from '../lib/partien-core';
+  import { aggregateOpenings, canLearn, deviations, formatDate, inRange, moveLabel, pct, practiceHref, sortRows, totals, type Deviation, type SortKey } from '../lib/partien-core';
   import { bookable, bookedCount } from '../lib/partien-weak';
   import { bookPartien, progress, save } from '../lib/progress.svelte';
   import PillTabs from '../components/PillTabs.svelte';
@@ -196,6 +196,18 @@
   const sideName = (s: 'w' | 'b') => (s === 'w' ? 'Weiß' : 'Schwarz');
   const resultText = { win: 'Sieg', draw: 'Remis', loss: 'Niederlage' } as const;
   const accOfGame = (g: ChesscomGame) => accOf(g.id);
+
+  // „Antwort lernen“ (I6): Lücke des Gegners als eigene Übungslinie speichern
+  let learn = $state<Record<string, { busy?: boolean; href?: string; error?: string }>>({});
+  async function learnAnswer(d: Deviation) {
+    learn[d.key] = { busy: true };
+    try {
+      const r = await customLinesApi.create({ opening: d.opening, variation: d.variation, moves: d.moves!, count: d.count });
+      learn[d.key] = { href: `#/o/${r.opening}/v/${r.id}` };
+    } catch (err) {
+      learn[d.key] = { error: toApiError(err).message || 'Keine Antwort gefunden.' };
+    }
+  }
 </script>
 
 {#snippet wdlBar(w: { win: number; draw: number; loss: number })}
@@ -343,7 +355,18 @@
             <span class="what">statt <b>{moveLabel(d.ply, d.expected)}</b> in {nameOf(d.opening)}</span>
             <span class="by" class:me={d.by === 'me'}>{d.by === 'me' ? 'du' : 'Gegner'}</span>
             <span class="cnt">{d.count}×</span>
-            <a class="btn small" href={practiceHref(d)}>Ab hier üben</a>
+            <span class="acts">
+              {#if canLearn(d)}
+                {@const st = learn[d.key]}
+                {#if st?.href}
+                  <a class="btn small pri" href={st.href}>Linie üben</a>
+                {:else}
+                  <button class="btn small" disabled={st?.busy} onclick={() => learnAnswer(d)} title="Antwort suchen und als eigene Übungslinie speichern">{st?.busy ? 'Suche …' : 'Antwort lernen'}</button>
+                {/if}
+              {/if}
+              <a class="btn small" href={practiceHref(d)}>Ab hier üben</a>
+            </span>
+            {#if learn[d.key]?.error}<p class="lerr" role="alert">{learn[d.key].error}</p>{/if}
           </li>
         {/each}
       </ul>
@@ -695,6 +718,18 @@
     color: var(--threat);
     font-weight: 600;
   }
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: flex-end;
+  }
+  .lerr {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--bad);
+    font-size: var(--fs-sm);
+  }
   .cnt {
     text-align: right;
     font-variant-numeric: tabular-nums;
@@ -791,10 +826,13 @@
       grid-column: 1 / -1;
       order: 5;
     }
-    .devs .btn {
+    .devs .acts {
       grid-column: 1 / -1;
       order: 6;
-      justify-self: start;
+      justify-content: flex-start;
+    }
+    .devs .lerr {
+      order: 7;
     }
   }
 </style>

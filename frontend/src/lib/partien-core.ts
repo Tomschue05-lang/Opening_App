@@ -111,6 +111,8 @@ export interface Deviation {
   expected: string;
   by: 'me' | 'opponent';
   count: number;
+  /** Züge (SAN) der ersten Partie bis einschließlich der Abweichung, für „Antwort lernen“ (I6) */
+  moves?: string[];
 }
 
 /** Häufigste Stellen, an denen das Repertoire verlassen wurde. */
@@ -122,9 +124,17 @@ export function deviations(games: ChesscomGame[], nameOf: (id: string) => string
     const key = [g.opening.id, l.variation ?? '', l.ply, l.played, l.expected, l.by].join('|');
     const d = m.get(key);
     if (d) d.count++;
-    else m.set(key, { key, opening: g.opening.id, openingName: nameOf(g.opening.id), variation: l.variation, ply: l.ply, played: l.played, expected: l.expected, by: l.by, count: 1 });
+    else m.set(key, { key, opening: g.opening.id, openingName: nameOf(g.opening.id), variation: l.variation, ply: l.ply, played: l.played, expected: l.expected, by: l.by, count: 1, moves: g.moves.slice(0, l.ply) });
   }
   return [...m.values()].sort((a, b) => b.count - a.count || a.ply - b.ply).slice(0, limit);
+}
+
+/** Ab so vielen Partien lohnt eine eigene Übungslinie (I6). */
+export const LEARN_MIN_COUNT = 2;
+
+/** „Antwort lernen“ gibt es nur, wenn der Gegner abwich, das mindestens zweimal und die Züge bekannt sind. */
+export function canLearn(d: Pick<Deviation, 'by' | 'count' | 'moves' | 'ply'>): boolean {
+  return d.by === 'opponent' && d.count >= LEARN_MIN_COUNT && !!d.moves && d.moves.length === d.ply && d.ply > 0;
 }
 
 /** Zugnummer in deutscher Schreibweise: „6...Sbd7“ bzw. „7.Lc4“. */

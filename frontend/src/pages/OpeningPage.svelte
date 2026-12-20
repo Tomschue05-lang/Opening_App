@@ -1,6 +1,6 @@
 <script lang="ts">
   import ErrorNotice from '../components/ErrorNotice.svelte';
-  import { api, toApiError, type ApiError, type Opening, type Variation } from '../lib/api';
+  import { api, customLinesApi, toApiError, type ApiError, type Opening, type Variation } from '../lib/api';
   import { lastSeen, progress, save, starsOf } from '../lib/progress.svelte';
   import { isDue, weakQueue } from '../lib/progress-core';
   import { navigate } from '../lib/router.svelte';
@@ -73,6 +73,17 @@
   const sideName = (x: string) => (x === 'w' ? 'Weiß' : 'Schwarz');
 
   const sans = (v: Variation) => v.moves.map((m) => m.san);
+
+  // Eigene Linie aus „Meine Partien“ löschen (I6)
+  async function removeLine(v: Variation) {
+    if (!opening || !confirm(`„${v.title}“ löschen?`)) return;
+    try {
+      await customLinesApi.remove(opening.id, v.id);
+      load();
+    } catch (e) {
+      failed = toApiError(e);
+    }
+  }
 </script>
 
 <nav class="crumbs">
@@ -167,6 +178,11 @@
               <a class="way" href="#/o/{opening.id}/v/{v.id}" aria-label="{v.title} spielen" title="Spielen">
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.5 8z" fill="currentColor" /></svg>
               </a>
+              {#if v.custom}
+                <button class="way del" onclick={() => removeLine(v)} aria-label="{v.title} löschen" title="Löschen">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </button>
+              {/if}
             </span>
           </li>
         {/each}
@@ -299,7 +315,7 @@
       opacity: 1;
     }
   }
-  .list a.way {
+  .list .way {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -311,12 +327,21 @@
     background: var(--bg);
     color: var(--acc);
   }
-  .list a.way svg {
+  .list .way svg {
     width: 1rem;
     height: 1rem;
   }
-  .list a.way:hover,
-  .list a.way:focus-visible {
+  .list .way.del {
+    border: 1px solid var(--line);
+    color: var(--mute);
+    cursor: pointer;
+  }
+  .list .way.del:hover,
+  .list .way.del:focus-visible {
+    color: var(--bad);
+  }
+  .list .way:hover,
+  .list .way:focus-visible {
     translate: 0;
     border-color: var(--acc);
   }

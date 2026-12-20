@@ -289,6 +289,20 @@ class UciEngine:
         kind, val = score
         return cp_from_score(cp=val) if kind == "cp" else cp_from_score(mate=val)
 
+    def best_move(self, fen: str, depth: int = 16) -> str | None:
+        """Bester Zug (UCI) in der Stellung, oder None ohne legalen Zug (für eigene Linien, I6)."""
+        if not any(chess.Board(fen).legal_moves):
+            return None
+        self._send("setoption name MultiPV value 1")
+        self._send("ucinewgame")
+        self._send(f"position fen {fen}")
+        self._send(f"go depth {depth} movetime {MOVETIME_MS}")
+        for line in self._lines():
+            if line.startswith("bestmove"):
+                parts = line.split()
+                return parts[1] if len(parts) > 1 and parts[1] != "(none)" else None
+        return None
+
     def close(self) -> None:
         try:
             self._send("quit")
