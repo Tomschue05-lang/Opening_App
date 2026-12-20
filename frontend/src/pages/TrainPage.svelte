@@ -810,10 +810,13 @@
         <div class="coach info"><span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d={ICON.info} /></svg></span><div class="txt"><p><b>Analyse</b> <span class="lead">Zieh frei für beide Seiten weiter.</span></p></div></div>
       {/if}
 
-      <div class="bwrap">
-        <Board {...board} orientation={flipped ? 'black' : 'white'} {onmove} bind:drawn={quizGuess} />
+      <div class="bw">
+        <!-- Bewertungsleiste senkrecht links am Brett; die Spalte bleibt auch ohne Leiste frei, damit das Brett nicht springt -->
+        <div class="evcol">{#if evalOn && !engineFailed}<EvalBar {score} turn={board.turnColor === 'white' ? 'w' : 'b'} flipped={flipped} />{/if}</div>
+        <div class="bwrap">
+          <Board {...board} orientation={flipped ? 'black' : 'white'} {onmove} bind:drawn={quizGuess} />
+        </div>
       </div>
-      {#if evalOn && !engineFailed}<div class="evh"><EvalBar horizontal {score} turn={board.turnColor === 'white' ? 'w' : 'b'} /></div>{/if}
 
       {#if watch}
         <div class="ctrl under">
@@ -1038,13 +1041,21 @@
       grid-template-areas: 'center' 'right' 'left';
     }
   }
+  /* Brett mit senkrechter Bewertungsleiste links, bündig und exakt so hoch wie das Brett */
+  .bw {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    gap: 0.375rem;
+    align-items: start;
+    container-type: inline-size;
+  }
+  /* Höhe der Leiste = Höhe des (quadratischen) Bretts = Breite des Bretts: Breite von .bw minus Leiste und Lücke */
+  .evcol :global(.evbar) {
+    height: calc(100cqi - 1.875rem);
+  }
   .bwrap {
     border-radius: 0 0 var(--r-sm) var(--r-sm);
     overflow: hidden;
-  }
-  /* Bewertungsleiste waagrecht unter dem Brett */
-  .evh {
-    margin-top: 0.625rem;
   }
   .ctrl.under {
     justify-content: center;

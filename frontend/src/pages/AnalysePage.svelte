@@ -278,7 +278,7 @@
   .head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; }
   .head h2 { margin: 0; }
   .muted { color: var(--mute); font-size: var(--fs-md); }
-  .bw { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); gap: var(--sp-2); margin-top: var(--sp-2); }
+  .bw { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0.375rem; margin-top: var(--sp-2); }
   .b { aspect-ratio: 1; min-width: 0; }
   .evcol { position: relative; }
   .evcol :global(.evbar) { position: absolute; inset: 0; }

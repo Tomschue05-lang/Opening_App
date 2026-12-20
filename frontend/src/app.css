@@ -36,18 +36,25 @@
   /* Schriften: Inter für Text, Bricolage Grotesque für Überschriften */
   --font: 'Inter Variable', Inter, system-ui, -apple-system, sans-serif;
   --font-head: 'Bricolage Grotesque Variable', 'Inter Variable', system-ui, sans-serif;
-  /* Brett (Werte wie bisher; Umstellung des Bretts folgt in E3) */
-  --sq-light: #ecebd6;
-  --sq-dark: #7b9a5c;
-  --board-light: var(--sq-light);
-  --board-dark: var(--sq-dark);
-  --hl-last: rgb(255 236 80 / 0.42);
-  --hl-select: rgb(255 236 80 / 0.6);
-  --dot-legal: rgb(20 30 25 / 0.24);
+  /* Brett (Chess.com-nah). Im Dark Mode sind die Felder auf ca. 90 % Helligkeit abgedunkelt: über eigene Werte,
+     nicht per Filter, damit Figuren und Pfeile unverändert bleiben. */
+  --board-light: light-dark(#ebecd0, #d4d5bb);
+  --board-dark: light-dark(#739552, #688549);
+  --sq-light: var(--board-light);
+  --sq-dark: var(--board-dark);
+  --hl-last: light-dark(rgb(255 255 51 / 0.5), rgb(255 255 51 / 0.42));
+  --hl-select: light-dark(rgb(255 255 51 / 0.62), rgb(255 255 51 / 0.52));
+  --dot-legal: rgb(0 0 0 / 0.14);
   --arrow-default: #ffa600;
   --arrow-good: #7fcf3a;
   --arrow-danger: #f2545b;
   --arrow-alt: #3fa9f5;
+  /* Symbole auf dem Brett (Zug-Bewertung) */
+  --badge-good: #5fb54a;
+  --badge-bad: #ef4444;
+  --badge-book: #6b7a72;
+  --badge-alt: #f2b21b;
+  --badge-ink: #ffffff;
   /* Größe der Hauptüberschrift */
   --h1-size: clamp(1.875rem, 4vw, 2.75rem);
   --h1-line: 1.05;

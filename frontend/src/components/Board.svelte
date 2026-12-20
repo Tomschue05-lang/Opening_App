@@ -8,9 +8,8 @@
   import type { Api } from '@lichess-org/chessground/api';
   import type { Color, Key } from '@lichess-org/chessground/types';
   import '@lichess-org/chessground/assets/chessground.base.css';
-  import '@lichess-org/chessground/assets/chessground.brown.css';
-  import '@lichess-org/chessground/assets/chessground.cburnett.css';
-  import { COLORS, type Badge, type Shape, type ShapeColor } from '../lib/shapes';
+  import '../assets/pieces/staunty/staunty.css';
+  import { COLORS, arrowPoints, squareCenter, type Badge, type Shape, type ShapeColor } from '../lib/shapes';
 
   interface Props {
     fen: string;
@@ -46,6 +45,8 @@
       highlight: { lastMove: true, check: true },
       movable: { free: false, showDests: true, events: { after: (o, d) => onmove(o, d) } },
       premovable: { enabled: true },
+      // keine halbtransparente Geisterfigur am Ursprungsfeld: das Feld bleibt leer, die Figur folgt dem Cursor
+      draggable: { showGhost: false },
       drawable: { enabled: false, visible: false },
       disableContextMenu: true,
     });
@@ -137,55 +138,12 @@
     else drawn = [...drawn.filter((_, j) => j !== i), { orig: d.orig, dest, color: d.color }];
   }
 
-  // ---------- Geometrie (Einheit: ein Feld, Brett 0..8) ----------
+  // ---------- Geometrie (Einheit: ein Feld, Brett 0..8; Formen berechnet lib/shapes.ts) ----------
   function pos(sq: string): [number, number] {
-    const f = sq.charCodeAt(0) - 97;
-    const r = Number(sq[1]) - 1;
-    return orientation === 'white' ? [f, 7 - r] : [7 - f, r];
+    const [x, y] = squareCenter(sq, orientation);
+    return [x - 0.5, y - 0.5];
   }
-
-  const SHAFT = 0.19; // Breite des Schafts
-  const HEAD_W = 0.5; // Breite der Spitze
-  const HEAD_L = 0.4; // Länge der Spitze
-  const START = 0.3; // Abstand des Pfeilanfangs von der Feldmitte
-  const TIP = 0.06; // Spitze endet knapp vor der Feldmitte (die Rundung der Ecken ragt sonst darüber)
-  const fid = `cg-shadow-${Math.random().toString(36).slice(2, 8)}`; // eindeutige Filter-ID
-
-  /** Linienzug (Punkte) und Spitze eines Pfeils. Springerzüge werden als „L“ gezeichnet. */
-  function arrow(orig: string, dest: string) {
-    const [x1, y1] = pos(orig).map((v) => v + 0.5);
-    const [x2, y2] = pos(dest).map((v) => v + 0.5);
-    const dx = x2 - x1;
-    const dy = y2 - y1;
-    const knight = (Math.abs(dx) === 1 && Math.abs(dy) === 2) || (Math.abs(dx) === 2 && Math.abs(dy) === 1);
-    const pts: [number, number][] = [];
-    let from: [number, number];
-    if (knight) {
-      // erst das lange Bein, dann das kurze
-      const corner: [number, number] = Math.abs(dx) > Math.abs(dy) ? [x2, y1] : [x1, y2];
-      const l1 = Math.hypot(corner[0] - x1, corner[1] - y1);
-      pts.push([x1 + ((corner[0] - x1) / l1) * START, y1 + ((corner[1] - y1) / l1) * START], corner);
-      from = corner;
-    } else {
-      const l = Math.hypot(dx, dy);
-      pts.push([x1 + (dx / l) * START, y1 + (dy / l) * START]);
-      from = [x1, y1];
-    }
-    const lx = x2 - from[0];
-    const ly = y2 - from[1];
-    const ll = Math.hypot(lx, ly);
-    const [ux, uy] = [lx / ll, ly / ll];
-    const [tx, ty] = [x2 - ux * TIP, y2 - uy * TIP]; // Spitze
-    const [bx, by] = [tx - ux * HEAD_L, ty - uy * HEAD_L]; // Fuß der Spitze
-    pts.push([bx + ux * 0.05, by + uy * 0.05]); // leicht überlappen, damit keine Lücke bleibt
-    const head = [
-      [tx, ty],
-      [bx - uy * (HEAD_W / 2), by + ux * (HEAD_W / 2)],
-      [bx + uy * (HEAD_W / 2), by - ux * (HEAD_W / 2)],
-    ];
-    const fmt = (p: number[][]) => p.map((q) => q.map((v) => v.toFixed(3)).join(',')).join(' ');
-    return { line: fmt(pts), head: fmt(head) };
-  }
+  const fid = `cg-shadow-${Math.random().toString(36).slice(2, 8)}`; // eindeutige Filter-ID (nur für die Symbole)
 
   const all = $derived<Shape[]>([...shapes, ...drawn, ...(drawing && drawing.dest !== drawing.orig ? [drawing] : [])]);
   const squares = $derived(all.filter((s) => !s.dest));
@@ -206,20 +164,14 @@
   <div class="board" bind:this={el}></div>
   <svg class="shapes" viewBox="0 0 8 8" aria-hidden="true">
     <defs>
-      <!-- weicher Schatten, damit Pfeile und Symbole über dem Brett schweben -->
+      <!-- weicher Schatten nur für die Zug-Symbole -->
       <filter id={fid} x="-20%" y="-20%" width="140%" height="140%">
         <feDropShadow dx="0" dy="0.025" stdDeviation="0.03" flood-color="#000" flood-opacity="0.35" />
       </filter>
     </defs>
-    {#each arrows as s (`${s.orig}${s.dest}${s.color}${s.faint ? 'f' : ''}`)}
-      {@const a = arrow(s.orig, s.dest!)}
-      <!-- Gruppe mit Deckkraft: überlappende Teile werden nicht dunkler -->
-      <g opacity={s.faint ? 0.5 : 0.9} filter="url(#{fid})">
-        <g class="arrow">
-          <polyline points={a.line} fill="none" stroke={COLORS[s.color]} stroke-width={SHAFT} stroke-linejoin="round" stroke-linecap="round" />
-          <polygon points={a.head} fill={COLORS[s.color]} stroke={COLORS[s.color]} stroke-width="0.07" stroke-linejoin="round" />
-        </g>
-      </g>
+    {#each arrows as s (`${s.orig}${s.dest}${s.color}${s.faint ? 'f' : ''}${orientation}`)}
+      <!-- ein einziges geschlossenes Polygon je Pfeil: keine Nähte bei Transparenz, kein Schatten, keine Kontur -->
+      <polygon class="arrow" points={arrowPoints(s.orig, s.dest!, orientation)} style:fill={COLORS[s.color]} style:opacity={s.faint ? 0.45 : 0.8} />
     {/each}
     {#if badge && badgeAt}
       {#key `${badge.square}${badge.kind}`}
@@ -254,16 +206,23 @@
     width: 100%;
     height: 100%;
   }
-  /* eigene Brettfarben statt des braunen Bretts von chessground */
+  /* chessground rundet die Brettgröße auf Vielfache von 8 Geräte-Pixeln ab; dann wäre das Brett kleiner als der Rahmen
+     und Pfeile, Symbole und die Evaluationsleiste säßen nicht bündig. Das Brett füllt deshalb immer den ganzen Rahmen. */
+  .board :global(cg-container) {
+    width: 100% !important;
+    height: 100% !important;
+  }
+  /* Brettfarben aus den Tokens (--board-light / --board-dark), keine Lücken zwischen den Feldern */
   .board :global(cg-board) {
-    background: repeating-conic-gradient(var(--sq-dark) 0 25%, var(--sq-light) 0 50%) 0 0 / 25% 25%;
+    background: repeating-conic-gradient(var(--board-dark) 0 25%, var(--board-light) 0 50%) 0 0 / 25% 25%;
   }
 
-  /* ---------- Koordinaten wie bei chess.com: Zahlen oben links in der linken Spalte,
-     Buchstaben unten rechts in der unteren Reihe, klein geschrieben, in der Gegenfarbe des Feldes ---------- */
+  /* ---------- Koordinaten wie bei chess.com: Zahlen oben links in der linken Spalte, Buchstaben unten rechts
+     in der unteren Reihe, klein und fett, in der Gegenfarbe des Feldes. Alle Maße wachsen mit dem Brett (cqi);
+     der Abstand zur Feldkante beträgt ca. 5 % der Feldbreite (12,5cqi). ---------- */
   .board :global(coords) {
     font-family: var(--font);
-    font-size: max(0.625rem, 2.3cqi);
+    font-size: max(0.625rem, 2.2cqi);
     font-weight: 700;
     line-height: 1;
     opacity: 1;
@@ -277,7 +236,7 @@
   .board :global(coords.ranks coord) {
     transform: none;
     flex: 0 0 12.5%;
-    padding: 0.3em 0 0 0.3em;
+    padding: 0.7cqi 0 0 0.7cqi;
   }
   .board :global(coords.files) {
     left: 0;
@@ -289,20 +248,20 @@
   }
   .board :global(coords.files coord) {
     flex: 0 0 12.5%;
-    padding: 0 0.3em 0.25em 0;
+    padding: 0 0.7cqi 0.7cqi 0;
   }
   /* Weiß unten: a1 ist dunkel. Zahlen in der a-Linie, Buchstaben in der 1. Reihe */
   .wrap :global(.orientation-white coords.ranks coord:nth-child(odd)),
   .wrap :global(.orientation-white coords.files coord:nth-child(odd)),
   .wrap :global(.orientation-black coords.ranks coord:nth-child(even)),
   .wrap :global(.orientation-black coords.files coord:nth-child(even)) {
-    color: var(--sq-light);
+    color: var(--board-light);
   }
   .wrap :global(.orientation-white coords.ranks coord:nth-child(even)),
   .wrap :global(.orientation-white coords.files coord:nth-child(even)),
   .wrap :global(.orientation-black coords.ranks coord:nth-child(odd)),
   .wrap :global(.orientation-black coords.files coord:nth-child(odd)) {
-    color: var(--sq-dark);
+    color: var(--board-dark);
   }
 
   /* ---------- markierte Felder: ganzes Feld halbtransparent eingefärbt, ohne Rahmen, unter den Figuren ---------- */
@@ -310,42 +269,56 @@
     background: color-mix(in srgb, var(--mark) 55%, transparent);
   }
   .board :global(square.mark-orange) {
-    --mark: #ffa600;
+    --mark: var(--arrow-default);
   }
   .board :global(square.mark-green) {
-    --mark: #7fcf3a;
+    --mark: var(--arrow-good);
   }
   .board :global(square.mark-red) {
-    --mark: #f2545b;
+    --mark: var(--arrow-danger);
   }
   .board :global(square.mark-blue) {
-    --mark: #3fa9f5;
+    --mark: var(--arrow-alt);
   }
   .board :global(square.faint) {
     background: color-mix(in srgb, var(--mark) 28%, transparent);
   }
 
-  /* ---------- letzter Zug, Auswahl, mögliche Züge ---------- */
+  /* ---------- letzter Zug, Auswahl, mögliche Züge ----------
+     Jede Hervorhebung ist ein einzelnes Overlay (background-color). Punkte und Ringe liegen als background-image
+     darüber, ohne die Farbe darunter zu ersetzen: so entstehen keine trüben Doppelflächen. */
   .board :global(cg-board square.last-move) {
-    background-color: rgb(255 236 80 / 0.42);
+    background-color: var(--hl-last);
   }
   .board :global(cg-board square.selected) {
-    background-color: rgb(255 236 80 / 0.6);
+    background-color: var(--hl-select);
   }
-  /* Zielfelder als dezente dunkle Punkte, Schlagfelder als Ring (statt grüner Punkte, die auf Grün verschwinden) */
+  /* Leeres Zielfeld: Punkt (Durchmesser ca. 30 % des Felds); Schlagfeld: hohler Ring am Feldrand */
   .board :global(cg-board square.move-dest),
   .board :global(cg-board square.premove-dest) {
-    background: radial-gradient(rgb(20 30 25 / 0.24) 17%, transparent 18%);
+    background-image: radial-gradient(circle closest-side, var(--dot-legal) 0 29%, transparent 32%);
   }
   .board :global(cg-board square.move-dest.oc),
   .board :global(cg-board square.premove-dest.oc) {
-    background: radial-gradient(transparent 76%, rgb(20 30 25 / 0.24) 77%);
+    background-image: radial-gradient(circle closest-side, transparent 0 80%, var(--dot-legal) 83% 98%, transparent 100%);
   }
   .board :global(cg-board square.move-dest:hover) {
-    background: rgb(255 236 80 / 0.42);
+    background-color: var(--hl-select);
   }
   .board :global(cg-board square.current-premove) {
-    background-color: rgb(63 169 245 / 0.4);
+    background-color: color-mix(in srgb, var(--arrow-alt) 40%, transparent);
+  }
+  .board :global(cg-board square.check) {
+    background-image: radial-gradient(circle closest-side, var(--arrow-danger) 0, color-mix(in srgb, var(--arrow-danger) 70%, transparent) 30%, transparent 95%);
+  }
+
+  /* ---------- Figuren beim Ziehen: folgen dem Cursor mit kleinem Schatten, keine Geisterfigur ---------- */
+  .board :global(.cg-wrap piece.ghost) {
+    display: none;
+  }
+  .board :global(cg-board piece.dragging) {
+    will-change: transform;
+    filter: drop-shadow(0 0.25rem 0.3rem rgb(0 0 0 / 0.3));
   }
 
   /* ---------- Pfeile und Symbole ---------- */
@@ -369,7 +342,7 @@
   .badge {
     transform-box: fill-box;
     transform-origin: center;
-    animation: badge-in 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: badge-in 0.22s var(--spring, cubic-bezier(0.34, 1.56, 0.64, 1));
   }
   @keyframes badge-in {
     from {
@@ -378,31 +351,31 @@
     }
   }
   .badge > circle {
-    stroke: #fff;
+    stroke: var(--badge-ink);
     stroke-width: 0.035;
   }
   .badge path {
     fill: none;
-    stroke: #fff;
+    stroke: var(--badge-ink);
     stroke-width: 0.048;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
   .badge .dot {
-    fill: #fff;
+    fill: var(--badge-ink);
     stroke: none;
   }
   .badge.good > circle {
-    fill: #5fb54a;
+    fill: var(--badge-good);
   }
   .badge.bad > circle {
-    fill: #ef4444;
+    fill: var(--badge-bad);
   }
   .badge.book > circle {
-    fill: #6b7a72;
+    fill: var(--badge-book);
   }
   .badge.alt > circle {
-    fill: #f2b21b;
+    fill: var(--badge-alt);
   }
   @media (prefers-reduced-motion: reduce) {
     .arrow,

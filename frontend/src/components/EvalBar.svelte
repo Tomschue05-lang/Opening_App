@@ -1,58 +1,33 @@
 <script lang="ts">
   import { fmtScore, scoreNum, whiteShare, type Score } from '../lib/engine';
 
-  let { score, turn, flipped = false, horizontal = false }: { score?: Score; turn: 'w' | 'b'; flipped?: boolean; horizontal?: boolean } = $props();
+  /** Senkrechte Bewertungsleiste, bündig links am Brett: füllt die Höhe des Elternelements. */
+  let { score, turn, flipped = false }: { score?: Score; turn: 'w' | 'b'; flipped?: boolean } = $props();
 
   const share = $derived(whiteShare(score, turn));
   const whiteBetter = $derived(score ? scoreNum(score) >= 0 : true);
+
+  /** Kurzer Wert fürs schmale Balkenende: Betrag mit einer Nachkommastelle, Matt als „M3“. Das Vorzeichen zeigt das Balkenende. */
+  function short(s: Score): string {
+    if ('mate' in s) return 'M' + Math.abs(s.mate);
+    const v = Math.abs(s.cp) / 100;
+    return (v >= 10 ? Math.round(v).toString() : v.toFixed(1)).replace('.', ',');
+  }
 </script>
 
-{#if horizontal}
-  <div class="hbar" title="Bewertung aus Sicht von Weiß">
-    <span>Weiß</span>
-    <div class="track" role="img" aria-label="Bewertung {score ? fmtScore(score) : 'offen'}"><i style:width="{share}%"></i></div>
-    <span>Schwarz</span>
-    <span class="num">{score ? fmtScore(score) : '–'}</span>
-  </div>
-{:else}
-<div class="evbar" class:flipped title="Bewertung aus Sicht von Weiß">
+<div class="evbar" class:flipped role="img" aria-label="Bewertung aus Sicht von Weiß: {score ? fmtScore(score) : 'offen'}" title="Bewertung aus Sicht von Weiß: {score ? fmtScore(score) : 'offen'}">
   <div class="white" style:height="{share}%"></div>
   <div class="mid"></div>
   {#if score}
-    <span class="label" class:top={whiteBetter === flipped} class:dark={whiteBetter}>{fmtScore(score)}</span>
+    <span class="label" class:top={whiteBetter === flipped} class:dark={whiteBetter}>{short(score)}</span>
   {/if}
 </div>
-{/if}
 
 <style>
-  .hbar {
-    display: flex;
-    align-items: center;
-    gap: var(--sp-3);
-    font: 600 var(--fs-sm)/1 var(--font);
-    color: var(--mute);
-  }
-  .track {
-    flex: 1;
-    height: 0.375rem;
-    border-radius: var(--r-pill);
-    overflow: hidden;
-    background: var(--pc-black);
-    box-shadow: var(--ring-line);
-  }
-  .track i {
-    display: block;
-    height: 100%;
-    background: var(--pc-white);
-    transition: width 0.35s ease;
-  }
-  .num {
-    min-width: 3rem;
-    color: var(--ink);
-    font-variant-numeric: tabular-nums;
-  }
   .evbar {
     position: relative;
+    width: 100%;
+    height: 100%;
     border-radius: var(--r-xs);
     overflow: hidden;
     background: var(--pc-black);
@@ -64,7 +39,7 @@
     right: 0;
     bottom: 0;
     background: var(--pc-white);
-    transition: height 0.35s ease;
+    transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .flipped .white {
     top: 0;
@@ -85,9 +60,10 @@
     right: 0;
     bottom: 0;
     text-align: center;
-    font: 600 var(--t-xs)/1 var(--font);
+    font: 700 0.6875rem/1 var(--font);
+    letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
-    padding: var(--s-1) 0;
+    padding: 0.25rem 0;
     color: var(--pc-white);
   }
   .label.top {
@@ -98,8 +74,7 @@
     color: var(--pc-black);
   }
   @media (prefers-reduced-motion: reduce) {
-    .white,
-    .track i {
+    .white {
       transition: none;
     }
   }
