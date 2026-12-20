@@ -8,7 +8,8 @@ from pathlib import Path
 
 import chess
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import FileResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
 from pydantic import BaseModel, Field
@@ -16,7 +17,8 @@ from pydantic import BaseModel, Field
 from . import accuracy as acc_store
 from . import chesscom, llm, maia, progress_store, security
 from .book import Book
-from .content import Issue, build_tree, load_all
+from .cache import ContentCache
+from .content import build_tree
 
 ROOT = Path(__file__).resolve().parents[2]
 CONTENT_DIR = ROOT / "content"
@@ -89,27 +91,32 @@ def create_app(content_dir: Path = CONTENT_DIR, frontend_dist: Path = FRONTEND_D
     app = FastAPI(title="Opening-Trainer")
     security.install(app)
     app.include_router(progress_store.router)
+    app.add_middleware(GZipMiddleware, minimum_size=1000)
     book = Book(content_dir)
+    # Im Speicher gehalten; Dateiänderungen in content/ ändern die Signatur und sind sofort sichtbar.
+    cache = ContentCache(content_dir)
+    app.state.content_cache = cache
+    openings_data = cache.openings
 
-    def openings_data():
-        # Bei jedem Aufruf neu laden: Änderungen an content/ sind sofort sichtbar.
-        issues: list[Issue] = []
-        return load_all(content_dir, issues), issues
+    def cached_json(key, build):
+        return Response(cache.json_bytes(key, build), media_type="application/json")
 
     @app.get("/api/openings")
     def list_openings():
-        data, issues = openings_data()
-        return {
-            "openings": [o.overview() for o in data.values()],
-            "errors": [str(i) for i in issues if i.level == "error"],
-        }
+        return cached_json(
+            "list",
+            lambda data, issues: {
+                "openings": [o.overview() for o in data.values()],
+                "errors": [str(i) for i in issues if i.level == "error"],
+            },
+        )
 
     @app.get("/api/openings/{oid}")
     def get_opening(oid: str):
         data, _ = openings_data()
         if oid not in data:
             raise HTTPException(404, f"Opening {oid!r} nicht gefunden")
-        return data[oid].to_dict()
+        return cached_json(("opening", oid), lambda d, _i: d[oid].to_dict())
 
     @app.get("/api/mixed")
     def mixed(opening: str | None = None, openings: str | None = None, variations: str | None = None):
@@ -140,7 +147,7 @@ def create_app(content_dir: Path = CONTENT_DIR, frontend_dist: Path = FRONTEND_D
             ]
         else:
             chosen = [v for o in data.values() for v in o.variations]
-        return {
+        return cached_json(("mixed", tuple(v.opening + "/" + v.id for v in chosen)), lambda d, _i: {
             "trees": {s: build_tree(chosen, s) for s in ("w", "b")},
             "counts": {s: sum(v.side == s for v in chosen) for s in ("w", "b")},
             "variations": {
@@ -152,7 +159,7 @@ def create_app(content_dir: Path = CONTENT_DIR, frontend_dist: Path = FRONTEND_D
                 }
                 for v in chosen
             },
-        }
+        })
 
     @app.post("/api/book/line")
     def book_line(req: BookLineRequest):
