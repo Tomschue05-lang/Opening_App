@@ -23,7 +23,7 @@ import httpx
 
 from .book import Book, epd_of
 from .content import load_all
-from .opening_names import family_of, matches_any
+from .opening_names import family_of, in_family, matches_any
 
 API = "https://api.chess.com/pub/player"
 USER_AGENT = "opening-trainer"
@@ -377,6 +377,12 @@ def classify(game: dict, book: Book, repertoire: list[RepOpening]) -> dict:
                 best is None or n > best[0] or (n == best[0] and not r.parent and best[1].parent)
             ):
                 best = (n, r)
+    if best is None and full:
+        # Sonst fällt die Familie an ein Unter-Opening dieser Seite (z. B. Weiß gegen Caro-Kann ohne Alien Gambit
+        # → Alien Gambit, verlassen beim eigenen Abweichen), statt als „nicht im Repertoire“ daneben zu stehen.
+        for n, r in short:
+            if r.parent and in_family(full, family_of(r.name)) and (best is None or n > best[0]):
+                best = (n, r)
 
     left = None
     if best is not None:
@@ -402,18 +408,12 @@ def classified_games(
     user: str, months: list[str], time_classes: set[str], book: Book, content_dir: Path,
     custom_dir: Path | None = None,
 ) -> tuple[list[dict], list[str]]:
-    """Aus dem Zwischenspeicher gelesene, zugeordnete Partien (neueste zuerst) und fehlende Monate."""
-    rep = load_repertoire(content_dir, custom_dir)
-    games, missing = [], []
-    for month in months:
-        raw = read_cached_month(user, month)
-        if raw is None:
-            missing.append(month)
-            continue
-        for g in parse_games(raw, user):
-            if g["time_class"] in time_classes:
-                games.append({**g, **classify(g, book, rep)})
-    games.sort(key=lambda g: g["end_time"], reverse=True)
+    """Aus dem Zwischenspeicher gelesene, zugeordnete Partien (neueste zuerst) und fehlende Monate.
+
+    Die Zuordnung je Monat wird zwischengespeichert (chesscom_cache, I18)."""
+    from .chesscom_cache import shared_cache  # spät: chesscom_cache importiert dieses Modul
+
+    games, missing, _ = shared_cache(book, content_dir, custom_dir).games(user, months, time_classes)
     return games, missing
 
 

@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import io
 import urllib.request
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 
 import chess
@@ -45,6 +47,7 @@ class Book:
         self._names: dict[str, tuple[str, str]] = {}  # epd -> (eco, name), spezifischster Name
         self._rep: set[str] = set()
         self._extra: set[str] = set()  # Stellungen aus stats.json
+        self._frozen = 0  # > 0: Dateien nicht bei jeder Abfrage neu prüfen (siehe frozen)
 
     # ───────── Laden
 
@@ -61,6 +64,8 @@ class Book:
         return tuple((str(f), f.stat().st_mtime_ns, f.stat().st_size) for f in self._files())
 
     def _ensure(self) -> None:
+        if self._frozen and self._sig is not None:
+            return
         sig = self._signature()
         if sig != self._sig:
             self._load()
@@ -119,6 +124,16 @@ class Book:
                                 continue
                             extra.add(epd_of(c))
         self._names, self._rep, self._extra = names, rep, extra
+
+    @contextmanager
+    def frozen(self) -> Iterator[Book]:
+        """Für viele Abfragen am Stück: Dateien nur einmal prüfen statt bei jeder Abfrage (spart rglob je Partie)."""
+        self._ensure()
+        self._frozen += 1
+        try:
+            yield self
+        finally:
+            self._frozen -= 1
 
     # ───────── Abfrage
 

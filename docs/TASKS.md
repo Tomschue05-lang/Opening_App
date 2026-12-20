@@ -81,14 +81,14 @@ Stand 19.12.2026, geplant auf dem Stand von `main` (746d886); Runde 4 (Gruppe I,
 | I15 | Fehlerzustände ruhig und mit „Nochmal“ | – | S | ✅ |
 | I16 | Rauchtest im Browser (Playwright) | – | M | ✅ |
 | I17 | Tastaturkürzel im Training | E6 | S | ✅ |
-| I18 | Meine Partien sofort laden | I1, I6 | M | ⬜ in Arbeit auf `feature/i18-partien-schnell` |
-| I19 | Opening-Namen englisch wie bei chess.com, keine doppelten Openings | I6 | S | 🟡 auf `feature/i19-opening-namen` |
+| I18 | Meine Partien sofort laden | I1, I6 | M | ✅ |
+| I19 | Opening-Namen englisch wie bei chess.com, keine doppelten Openings | I6 | S | ✅ |
 | **J** | **Runde 5: Design entsloppen (DESIGN.md, 20.12.2026)** | | | |
 | J1 | Slop-Audit und verbindliche Spezifikation in `docs/DESIGN.md`, `PRODUCT.md` | E1 | M | ✅ |
 | J2 | Tokens und App-Shell (ein gedämpftes Grün, Rundungen 4/8/10/12, Shell ohne Seiten-Scroll) | J1 | M | ✅ |
 | J3 | Brett-Upgrade: staunty-Figuren, Koordinaten, Pfeile gerade/L als ein Polygon, senkrechte EvalBar | J2 | M | ✅ |
 | J4 | Openings-Übersicht: ohne Hero, symmetrische KPI-Leiste, kompakte Karten | J2 | M | ✅ |
-| J5 | Wiederholen/Training und Gegen Maia bündig und ohne Scrollen | J2, J3 | M | ⬜ |
+| J5 | Wiederholen/Training und Gegen Maia bündig und ohne Scrollen | J2, J3 | M | ✅ |
 | J6 | Browser-Audit und Polish (Overflow-Messung, `impeccable detect`) | J5 | S | ⬜ |
 
 **Runde 3, empfohlene Reihenfolge und was parallel geht** (Stand 19.12.2026):
@@ -790,7 +790,7 @@ Braucht H5 und H6. ANFORDERUNGEN 13.5. Design-Skills nutzen, Diagramme mit `data
 ### J4 Openings-Übersicht ✅
 - Keine Überschrift und kein Erklärtext, „Alle gemischt üben“ in der Werkzeugzeile; KPI-Leiste immer 4 gleiche Felder; Karten 5rem hoch mit Farbstein, `x/y` und 0-%-Spur; Titel nur nach dem Doppelpunkt („Alien Gambit“); 4 Spalten ab 1280px, nur das Raster scrollt.
 
-### J5 Wiederholen/Training und Gegen Maia
+### J5 Wiederholen/Training und Gegen Maia ✅
 - Nach DESIGN.md §5.5: linke Spalte mit Mehrwert oder schlanker, fester Status-Strip, rechte Karte ohne Box-in-Box, Brettgröße inkl. EvalBar; Gegen Maia zweispaltig ohne Clipping und ohne überdeckenden Footer. Den Wiederherstellen-Banner kompakter machen.
 - **Fertig, wenn** bei 1280×720 und 1440×900 nichts scrollt und alle Spalten oben und unten bündig sind.
 

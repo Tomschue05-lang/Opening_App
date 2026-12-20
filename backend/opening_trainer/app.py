@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import random
+import threading
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 import chess
@@ -15,7 +17,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import accuracy as acc_store
-from . import chesscom, custom_lines, llm, maia, progress_store, security
+from . import chesscom, chesscom_cache, custom_lines, llm, maia, progress_store, security
 from .book import Book
 from .cache import ContentCache
 from .content import build_tree
@@ -102,8 +104,19 @@ def create_app(
 ) -> FastAPI:
     """``custom_dir``: eigene Linien (Standard ``data/eigene-linien``); ``line_sources(openings)`` liefert die
     Quellen für neue Linien (Standard Repertoire, Lichess-Meister, Stockfish; in Tests ersetzt)."""
-    app = FastAPI(title="Opening-Trainer")
     custom_dir = custom_dir if custom_dir is not None else custom_lines.lines_dir()
+
+    @asynccontextmanager
+    async def lifespan(_app):
+        # Zuordnung der Partien aller bekannten chess.com-Konten im Hintergrund vorrechnen (I18)
+        def warm_all():
+            for u in chesscom_cache.known_users():
+                cc_cache.warm(u)
+
+        threading.Thread(target=warm_all, daemon=True, name="chesscom-warm").start()
+        yield
+
+    app = FastAPI(title="Opening-Trainer", lifespan=lifespan)
     line_sources = line_sources or custom_lines.default_sources
     security.install(app)
     app.add_middleware(GZipMiddleware, minimum_size=1000)
@@ -111,6 +124,8 @@ def create_app(
     book = Book(content_dir, custom_dir=custom_dir)
     # Im Speicher gehalten; Dateiänderungen in content/ oder den eigenen Linien ändern die Signatur.
     cache = ContentCache(content_dir, custom_dir)
+    cc_cache = chesscom_cache.shared_cache(book, content_dir, custom_dir)  # zugeordnete Partien (I18)
+    app.state.chesscom_cache = cc_cache
     app.state.content_cache = cache
     openings_data = cache.openings
 
@@ -288,35 +303,59 @@ def create_app(
                 yield line({"type": "progress", "month": month, "index": i, "total": total,
                             "cached": cached, "games": len(raw)})
             yield line({"type": "done", "total": total, "games": games})
+            threading.Thread(target=cc_cache.warm, args=(user,), daemon=True).start()
 
         return StreamingResponse(stream(), media_type="application/x-ndjson")
+
+    def cc_send(request: Request, etag: str, build) -> Response:
+        """Antwort mit ETag: 304 bei passendem If-None-Match, sonst fertige Bytes (gzip, falls erlaubt)."""
+        headers = {"ETag": etag, "Cache-Control": "no-cache", "Vary": "Accept-Encoding"}
+        if etag in [t.strip() for t in request.headers.get("if-none-match", "").split(",")]:
+            return Response(status_code=304, headers=headers)
+        raw, gz = cc_cache.response(etag, build)
+        if "gzip" in request.headers.get("accept-encoding", ""):
+            return Response(gz, media_type="application/json", headers={**headers, "Content-Encoding": "gzip"})
+        return Response(raw, media_type="application/json", headers=headers)
 
     def cc_games(user: str, months: int, time_classes: str):
         cc_user(user)
         classes = cc_classes(time_classes)
         window = chesscom.cached_months(user) if months == 0 else chesscom.month_window(months)
-        games, missing = chesscom.classified_games(user, window, classes, book, content_dir, custom_dir)
-        return games, missing, sorted(classes)
+        games, missing, key = cc_cache.games(user, window, classes)
+        return games, missing, sorted(classes), key
 
     @app.get("/api/chesscom/{user}/games")
-    def chesscom_games(user: str, months: int = Query(6, ge=0, le=240), time_classes: str = ""):
-        """Zugeordnete Partien aus dem Zwischenspeicher (kein Netzaufruf), neueste zuerst."""
-        games, missing, classes = cc_games(user, months, time_classes)
-        return {"user": user, "months": months, "time_classes": classes,
-                "missing_months": missing, "count": len(games), "games": games}
+    def chesscom_games(request: Request, user: str, months: int = Query(6, ge=0, le=240), time_classes: str = ""):
+        """Zugeordnete Partien aus dem Zwischenspeicher (kein Netzaufruf), neueste zuerst. ETag/304 (I18)."""
+        games, missing, classes, key = cc_games(user, months, time_classes)
+        return cc_send(request, chesscom_cache.etag_of("games", user, months, classes, key), lambda: {
+            "user": user, "months": months, "time_classes": classes,
+            "missing_months": missing, "count": len(games), "games": games})
 
     @app.get("/api/chesscom/{user}/summary")
-    def chesscom_summary(user: str, months: int = Query(6, ge=0, le=240), time_classes: str = ""):
-        games, missing, classes = cc_games(user, months, time_classes)
-        return {"user": user, "months": months, "time_classes": classes,
-                "missing_months": missing, **chesscom.summarize(games)}
+    def chesscom_summary(request: Request, user: str, months: int = Query(6, ge=0, le=240), time_classes: str = ""):
+        games, missing, classes, key = cc_games(user, months, time_classes)
+        return cc_send(request, chesscom_cache.etag_of("summary", user, months, classes, key), lambda: {
+            "user": user, "months": months, "time_classes": classes,
+            "missing_months": missing, **chesscom.summarize(games)})
 
     @app.get("/api/chesscom/{user}/analysis")
-    def chesscom_analysis(user: str):
-        """Gespeicherte Genauigkeiten (I1), nur der aktuellen Version: id -> {v, accuracy, perMove}."""
+    def chesscom_analysis(request: Request, user: str):
+        """Gespeicherte Genauigkeiten (I1), nur der aktuellen Version: id -> {v, accuracy, perMove}. ETag/304."""
         cc_user(user)
-        results = acc_store.read_analysis(user)
-        return {"user": user, "version": acc_store.ACCURACY_VERSION, "count": len(results), "results": results}
+        path = acc_store.analysis_path(user)
+        try:
+            st = path.stat()
+            sig = (st.st_mtime_ns, st.st_size)
+        except OSError:
+            sig = None
+        etag = chesscom_cache.etag_of("analysis", user, acc_store.ACCURACY_VERSION, sig)
+
+        def build():
+            results = acc_store.read_analysis(user)
+            return {"user": user, "version": acc_store.ACCURACY_VERSION, "count": len(results), "results": results}
+
+        return cc_send(request, etag, build)
 
     @app.post("/api/chesscom/{user}/analysis")
     def chesscom_analysis_save(user: str, req: AnalysisSave, request: Request):

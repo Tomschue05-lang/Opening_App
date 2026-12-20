@@ -394,16 +394,16 @@
   });
   const startDisabled = $derived(!status?.available);
   const loadingModel = $derived(!!status?.available && !status.ready);
+  const pickable = $derived(openings.filter((o) => o.variation_count > 0 && selected.includes(o.id)));
+  const pickIds = $derived(pickable.map((o) => o.id));
+  const pickCount = $derived(pickable.length);
+  const pickVars = $derived(pickable.reduce((n, o) => n + o.variation_count, 0));
   const modeText = $derived(mode === 'repertoire' ? 'bleibt im Repertoire' : 'spielt frei wie ein Mensch');
 </script>
 
 {#if phase === 'setup'}
   <div class="setup">
-    <nav class="crumbs"><a href="#/">Openings</a> › <span>Gegen Maia</span></nav>
-    <header class="page-head">
-      <div class="row"><h1>Gegen Maia</h1></div>
-      <p class="sub">Spiel dein Repertoire gegen einen Gegner, der wie ein Mensch zieht, bis du aus der Theorie bist.</p>
-    </header>
+    <h1 class="sr">Gegen Maia</h1>
 
     {#if statusErr}
       <ErrorNotice text={statusErr} onretry={() => { statusErr = ''; loadOpenings(); refresh(); }} />
@@ -416,35 +416,46 @@
       <p class="load" role="status"><span class="spin" aria-hidden="true"></span> Maia wird geladen{status?.loading ? ' (beim ersten Mal lädt das Modell, ca. 280 MB)' : ''} …</p>
     {/if}
 
-    <section class="panel opts" aria-label="Einstellungen">
-      <div class="opt">
-        <h3>Deine Seite</h3>
-        <PillTabs label="Seite" bind:value={side} options={[{ value: 'w', label: 'Weiß' }, { value: 'b', label: 'Schwarz' }, { value: 'r', label: 'Zufall' }]} />
-      </div>
-      <div class="opt">
-        <h3>Nach der Theorie weiterspielen</h3>
-        <PillTabs label="Halbzüge nach der Theorie" bind:value={extra} options={[{ value: '0', label: '0 Züge' }, { value: '3', label: '3 Züge' }, { value: '6', label: '6 Züge' }]} />
-      </div>
-      <div class="opt">
-        <h3>Gegner</h3>
-        <PillTabs label="Gegner" bind:value={mode} options={[{ value: 'free', label: 'Spielt frei wie ein Mensch' }, { value: 'repertoire', label: 'Bleibt in meinem Repertoire' }]} />
-      </div>
-      <div class="opt wide">
-        <h3>Stärke des Gegners</h3>
-        <EloSlider bind:value={elo} min={status?.elo_min ?? 1100} max={status?.elo_max ?? 2000} />
-      </div>
-    </section>
+    <div class="cols">
+      <section class="rep" aria-label="Dein Repertoire">
+        <h2 class="rep-h">Dein Repertoire</h2>
+        {#if !loadedOpenings}
+          <div class="skel" style:height="10rem" aria-hidden="true"></div>
+        {:else}
+          <OpeningPicker pane {openings} bind:selected starts={[]} />
+        {/if}
+      </section>
 
-    <h2 class="rep">Dein Repertoire</h2>
-    <p class="sub small">Diese Openings zählen als Repertoire. Der Gegner zieht in den ersten 10 Halbzügen daraus.</p>
-    {#if !loadedOpenings}
-      <div class="skel" style:height="10rem" aria-hidden="true"></div>
-    {:else}
-      <OpeningPicker {openings} bind:selected starts={[{ label: 'Partie starten', disabled: startDisabled, onstart: (ids) => startGame(ids) }]} />
-    {/if}
+      <section class="opts" aria-label="Einstellungen">
+        <div class="optlist">
+          <h2 class="rep-h">Partie</h2>
+          <div class="opt">
+            <h2>Deine Seite</h2>
+            <PillTabs full label="Seite" bind:value={side} options={[{ value: 'w', label: 'Weiß' }, { value: 'b', label: 'Schwarz' }, { value: 'r', label: 'Zufall' }]} />
+          </div>
+          <div class="opt">
+            <h2>Nach der Theorie weiterspielen</h2>
+            <PillTabs full label="Halbzüge nach der Theorie" bind:value={extra} options={[{ value: '0', label: '0 Züge' }, { value: '3', label: '3 Züge' }, { value: '6', label: '6 Züge' }]} />
+          </div>
+          <div class="opt" title="Frei: spielt wie ein Mensch. Repertoire: bleibt in deinem Repertoire.">
+            <h2>Gegner</h2>
+            <PillTabs full label="Gegner" bind:value={mode} options={[{ value: 'free', label: 'Frei' }, { value: 'repertoire', label: 'Repertoire' }]} />
+          </div>
+          <div class="opt">
+            <h2 class="strength"><span>Stärke des Gegners</span><span class="num elo">{elo}</span></h2>
+            <EloSlider bind:value={elo} min={status?.elo_min ?? 1100} max={status?.elo_max ?? 2000} />
+          </div>
+        </div>
+        <div class="start">
+          <p class="count" aria-live="polite"><strong>{pickCount} {pickCount === 1 ? 'Opening' : 'Openings'}</strong> · {pickVars} {pickVars === 1 ? 'Variation' : 'Variationen'}</p>
+          <button type="button" class="pri" disabled={pickCount === 0 || startDisabled} onclick={() => startGame(pickIds)}>Partie starten</button>
+        </div>
+      </section>
+    </div>
   </div>
 {:else}
   <div class="wrap">
+   <div class="grid">
     <aside class="left">
       <p class="who"><span class="piece" aria-hidden="true">{mySide === 'w' ? '♔' : '♚'}</span> Du spielst {mySide === 'w' ? 'Weiß' : 'Schwarz'}</p>
       <h2 class="title">Gegen Maia, {elo}</h2>
@@ -528,6 +539,7 @@
         </footer>
       </div>
     </section>
+   </div>
   </div>
 {/if}
 
@@ -566,75 +578,198 @@
       rotate: 360deg;
     }
   }
-  .opts {
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  /* Einrichtung: links Repertoire (innen scrollend), rechts die Karte „Partie“ mit Einstellungen und Start */
+  .setup {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-4);
+    min-width: 0;
+    min-height: 0;
+  }
+  .cols {
+    flex: 1;
+    min-height: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-    gap: 1.75rem 2.5rem;
-    padding: 1.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-5);
+  }
+  .opts {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--s-5);
+    min-width: 0;
+    min-height: 0;
+    padding: var(--s-5);
     border-radius: var(--r-lg);
-    margin-bottom: 2.5rem;
+    background: var(--panel);
   }
-  .opt h3 {
-    margin: 0 0 0.75rem;
-    font-size: var(--fs-base);
+  .optlist {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-5);
+    min-width: 0;
+  }
+  /* Größere Segment-Schalter in den Einstellungen */
+  .opts :global(.tabs.full button) {
+    height: 2.5rem;
+    font-size: var(--t-m);
+  }
+  /* Auswahl und Start unten in der Karte „Partie“ */
+  .start {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+    min-width: 0;
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--line);
+  }
+  .start .count {
+    margin: 0;
     color: var(--mute);
-    font-weight: 600;
   }
-  .opt.wide {
-    grid-column: 1 / -1;
+  .start .count strong {
+    color: var(--ink);
+  }
+  .start .pri {
+    justify-content: center;
+    min-height: 3rem;
+    font-size: var(--t-m);
+  }
+  .opts .rep-h {
+    margin: 0;
+  }
+  /* Lange Opening-Namen umbrechen statt abschneiden */
+  .rep :global(.pane .name) {
+    white-space: normal;
+    overflow: visible;
+  }
+  .opt {
+    min-width: 0;
+  }
+  .opt h2 {
+    margin: 0 0 var(--s-2);
+    font: 600 var(--fs-base) var(--font);
+    letter-spacing: 0;
+    color: var(--mute);
+  }
+  .opt h2.strength {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--s-3);
+  }
+  .strength .elo {
+    font: 700 var(--fs-xl) / 1 var(--font-head);
+    color: var(--ink);
   }
   .rep {
-    margin: 0 0 0.25rem;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
   }
-  .sub.small {
-    font-size: var(--fs-base);
-    margin-bottom: 1.25rem;
+  .rep-h {
+    margin: 0 0 var(--s-3);
+    font-size: var(--fs-xl);
+  }
+  @media (min-width: 1024px) {
+    :global(.band.wide:has(> .setup)),
+    :global(.band.wide:has(> .wrap)) {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      box-sizing: border-box;
+      padding-bottom: var(--s-4);
+    }
+    .setup {
+      flex: 1;
+    }
+    .cols {
+      grid-template-columns: minmax(0, 1fr) minmax(18rem, 21rem);
+      grid-template-rows: minmax(0, 1fr);
+    }
+    .rep :global(.cols) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
-  /* Partie: Gerüst wie die Trainingsseite */
+  /* Partie: Gerüst wie die Trainingsseite; Brettgröße aus dem Container, nicht aus 100dvh */
   .wrap {
     --side: clamp(15rem, 22vw, 23rem);
     --side-r: clamp(17rem, 24vw, 26rem);
     --gap: clamp(1rem, 2vw, 2rem);
-    --pad: calc(8vw + 1.5rem);
-    --bs: max(18rem, min(calc(100dvh - 12rem), calc(100vw - var(--side) - var(--side-r) - 2 * var(--gap) - var(--pad))));
+    --coach: 4rem;
+    --bs: max(18rem, min(calc(100dvh - 12rem), calc(100vw - var(--side) - var(--side-r) - 2 * var(--gap) - 8vw - 1.5rem)));
+    min-width: 0;
+    min-height: 0;
+  }
+  .grid {
     display: grid;
     grid-template-columns: var(--side) var(--bs) var(--side-r);
     justify-content: center;
     grid-template-areas: 'left center right';
     gap: var(--gap);
-    align-items: start;
+    align-items: stretch;
+    min-width: 0;
   }
   .left {
     grid-area: left;
-    align-self: stretch;
-    padding: 1.5rem;
+    padding: var(--s-5);
     border-radius: var(--r-lg);
     background: var(--panel);
     min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
   }
   .center {
     grid-area: center;
     width: var(--bs);
+    min-width: 0;
   }
   .right {
     grid-area: right;
-    align-self: stretch;
     min-width: 0;
+    min-height: 0;
+  }
+  @media (min-width: 1024px) {
+    .wrap {
+      flex: 1;
+      container-type: size;
+    }
+    .grid {
+      --bs: max(14rem, min(calc(100cqh - var(--coach)), calc(100cqw - var(--side) - var(--side-r) - 2 * var(--gap))));
+      height: max-content;
+      max-height: 100%;
+    }
   }
   @media (max-width: 1100px) {
-    .wrap {
-      --bs: max(18rem, min(calc(100dvh - 12rem), calc(100vw - 20rem - var(--gap) - var(--pad))));
+    .grid {
+      --bs: max(18rem, min(calc(100dvh - 12rem), calc(100vw - 20rem - var(--gap) - 8vw - 1.5rem)));
       grid-template-columns: var(--bs) minmax(0, 1fr);
       grid-template-rows: auto 1fr;
       grid-template-areas: 'center right' 'center left';
       justify-content: stretch;
     }
   }
+  @media (min-width: 1024px) and (max-width: 1100px) {
+    .grid {
+      --bs: max(14rem, min(calc(100cqh - var(--coach)), calc(100cqw - 20rem - var(--gap))));
+    }
+  }
   @media (max-width: 760px) {
-    .wrap {
+    .grid {
       --bs: 100%;
       grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto;
       grid-template-areas: 'center' 'right' 'left';
     }
   }
@@ -684,16 +819,16 @@
     width: 1.375rem;
     height: 1.375rem;
     border-radius: 50%;
-    background: #6b7a72;
+    background: var(--badge-book);
   }
   .lg.good {
-    background: #5fb54a;
+    background: var(--badge-good);
   }
   .lg svg {
     width: 0.875rem;
     height: 0.875rem;
     fill: none;
-    stroke: #fff;
+    stroke: var(--badge-ink);
     stroke-width: 1.6;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -737,7 +872,8 @@
     display: flex;
     gap: 0.75rem;
     align-items: center;
-    height: 4rem;
+    height: var(--coach);
+    box-sizing: border-box;
     overflow-y: auto;
     padding: 0.5rem 0.875rem;
     border-radius: var(--r-md) var(--r-md) 0 0;
@@ -746,10 +882,10 @@
   }
   .coach.good,
   .coach.done {
-    background: color-mix(in srgb, #5fb54a 22%, var(--bg));
+    background: color-mix(in srgb, var(--badge-good) 22%, var(--bg));
   }
   .coach.bad {
-    background: color-mix(in srgb, #ef4444 16%, var(--bg));
+    background: color-mix(in srgb, var(--badge-bad) 16%, var(--bg));
   }
   .ico {
     flex: none;
@@ -764,17 +900,17 @@
     width: 1rem;
     height: 1rem;
     fill: none;
-    stroke: #fff;
+    stroke: var(--badge-ink);
     stroke-width: 1.9;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
   .good .ico,
   .done .ico {
-    background: #5fb54a;
+    background: var(--badge-good);
   }
   .bad .ico {
-    background: #ef4444;
+    background: var(--badge-bad);
   }
   .txt p {
     margin: 0;
@@ -797,7 +933,6 @@
     flex-direction: column;
     height: 100%;
     contain: size;
-    padding: 0.375rem;
     background: var(--panel);
     border-radius: var(--r-lg);
     overflow: hidden;
@@ -807,8 +942,6 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
-    border-radius: var(--r-lg);
-    background: var(--bg);
   }
   .phead {
     display: grid;
@@ -872,7 +1005,7 @@
     stroke-linejoin: round;
   }
   .mk.good {
-    stroke: #5fb54a;
+    stroke: var(--badge-good);
   }
   .mk.book {
     stroke: var(--mute);
@@ -881,6 +1014,7 @@
     display: flex;
     gap: 0.25rem;
     padding: 0.375rem;
+    border-top: 1px solid var(--line);
   }
   .ib {
     flex: 1;
@@ -908,13 +1042,13 @@
   .actions {
     display: grid;
     gap: 0.625rem;
-    padding: 0.25rem 0.375rem 0.375rem;
+    padding: 0.375rem 0.75rem 0.75rem;
   }
   .actions button {
     justify-content: center;
   }
-  .actions button:not(.pri):not(.ghost) {
-    background: var(--bg);
+  .actions button {
+    min-height: 2.75rem;
   }
   button.ghost {
     background: none;
