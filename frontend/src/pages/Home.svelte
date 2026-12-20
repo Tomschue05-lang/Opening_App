@@ -3,6 +3,7 @@
   import { progress } from '../lib/progress.svelte';
   import { matches } from '../lib/motion';
   import { tileStatus, todaySummary } from '../lib/home-core';
+  import { learnOffer } from '../lib/learn-core';
   import SearchBar from '../components/SearchBar.svelte';
   import PillTabs from '../components/PillTabs.svelte';
   import PerfectMark from '../components/PerfectMark.svelte';
@@ -27,6 +28,7 @@
   const sideName = (s: string) => (s === 'w' ? 'Weiß' : 'Schwarz');
   const today = $derived(todaySummary(progress));
   const resume = $derived(today.resume);
+  const learnN = $derived(learnOffer(progress, openings));
   const resumeOpening = $derived(resume ? openings.find((o) => o.id === resume.opening) : undefined);
 
   // Titel der zuletzt gespielten Variation nachladen (nur diese eine)
@@ -68,9 +70,9 @@
   <details class="fb bad"><summary>{errors.length} Fehler in den Inhalten</summary><ul>{#each errors as e}<li>{e}</li>{/each}</ul></details>
 {/if}
 
-<section class="today" class:quiet={today.empty} aria-label="Heute">
+<section class="today" class:quiet={today.empty && !learnN} aria-label="Heute">
   {#if today.empty}
-    <p class="calm">Such dir unten ein Opening und spiel die erste Linie. Danach siehst du hier, was heute dran ist.</p>
+    {#if !learnN}<p class="calm">Such dir unten ein Opening und spiel die erste Linie. Danach siehst du hier, was heute dran ist.</p>{/if}
   {:else}
     <div class="slot">
       {#if today.due}
@@ -97,6 +99,13 @@
         <span class="note"><span class="trend" class:up={today.elo.trend > 0} class:down={today.elo.trend < 0}>{trendText(today.elo.trend)}</span> in den letzten Partien <span class="arrow" aria-hidden="true">→</span></span>
       </a>
     {/if}
+  {/if}
+  {#if learnN}
+    <a class="slot link" href="#/lernen">
+      <span class="k">Neu lernen</span>
+      <strong>{learnN} neue {learnN === 1 ? 'Linie' : 'Linien'} lernen</strong>
+      <span class="note">Ansehen, üben, wiederholen <span class="arrow" aria-hidden="true">→</span></span>
+    </a>
   {/if}
 </section>
 
