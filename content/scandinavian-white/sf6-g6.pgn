@@ -1,0 +1,18 @@
+[Event "Skandinavisch mit Weiß: 2...Sf6 4...g6"]
+[Result "*"]
+
+1. e4 { [%hint Der Königsbauer zwei Felder.] }
+1... d5 2. exd5 { [%hint Schlag auf d5.] }
+2... Nf6 { Schwarz holt den Bauern mit dem Springer. }
+3. d4 { Nicht festhalten, Zentrum. [%hint Besetze das Zentrum.] }
+3... Nxd5 4. Nf3 { [%hint Entwickle den Königsspringer.] }
+( 4. c4 { Auch gut: sofort Raum. } )
+4... g6 5. c4 { Vertreibt den Springer. [%cal Gc4d5] [%hint Greif den Springer d5 mit einem Bauern an.] }
+5... Nb6 6. Nc3 { [%hint Entwickle den Damenspringer.] }
+6... Bg7 7. h3 { Kein ...Lg4. [%csl Rg4] [%hint Nimm dem Läufer c8 das Feld g4.] }
+( 7. c5 { Auch gut: Springer zurück. } )
+7... O-O 8. Be3 { Deckt d4. [%cal Ge3d4] [%hint Decke d4 mit dem Läufer.] }
+8... Nc6 9. Qd2 { Für die lange Rochade. [%cal Ge1c1] [%hint Verbinde die Dame mit dem Läufer e3.] }
+9... e5 10. d5 { Raum mit Tempo. [%cal Gd5c6] [%hint Zieh mit Tempo am Bauern vorbei.] }
+10... Ne7 11. g4 { Kein ...f5. [%csl Rf5] [%hint Nimm Schwarz den Hebel ...f5.] }
+*
