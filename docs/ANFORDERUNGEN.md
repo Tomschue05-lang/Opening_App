@@ -17,7 +17,7 @@ Status: ✅ umgesetzt · 🟡 teilweise · ⬜ offen
 | 13 | Meine Partien: chess.com verbinden, Openings mit Häufigkeit, Gewinnquote und Genauigkeit ✅ | [chesscom.md](anforderungen/chesscom.md) |
 
 ## Regeln, die fast jede Aufgabe braucht
-- **Sprache:** Oberfläche und Inhalte auf Deutsch, Züge in deutscher Notation (K D T L S, 0-0); intern SAN/UCI.
+- **Sprache:** Oberfläche und Inhalte auf Deutsch, Züge in deutscher Notation (K D T L S, 0-0); intern SAN/UCI. Ausnahme: Opening-Namen englisch wie bei chess.com, z. B. „Caro-Kann Defense“ (Entscheidung des Nutzers, 20.12.2026).
 - **Trainer auf Zugbaum:** Eine Variation ist ein Baum mit einem Pfad, der gemischte Modus der zusammengeführte Baum (9.3). Inhalte werden bei jedem API-Aufruf neu geladen.
 - **Design (Details 10):** ruhig, hell, Grün als Akzent; alle Farben, Schriften, Schatten und `--spring` aus `frontend/src/app.css`, hell und dunkel; Größen in `rem`; Pillen nur für Buttons, Schalter, Suche, Filter und Tabs, keine Deko-Pillen, keine Großbuchstaben-Labels; Bewegung dezent und bei reduzierter Bewegung aus; Tastaturfokus sichtbar. Verworfenes (10.11) nicht wieder einbauen.
 - **Training (10.6):** großes Brett in der Mitte, Erklärung kurz in der Sprechblase über dem Brett, das Warum über Pfeile (gezeichnet von `Board.svelte`, nicht chessground).
