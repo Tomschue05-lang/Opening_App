@@ -142,7 +142,7 @@
   }
   .sec h2 {
     margin: 0;
-    font-size: 1.375rem;
+    font-size: var(--fs-xl);
   }
   ul {
     list-style: none;
@@ -162,9 +162,9 @@
   .row {
     min-height: 3.25rem;
     padding: 0.5rem 1.25rem;
-    font-size: 1.0625rem;
+    font-size: var(--fs-lg);
     border: 1px solid var(--line);
-    border-radius: 1.25rem;
+    border-radius: var(--r-lg);
     background: var(--panel);
     transition:
       border-color 0.2s,
@@ -203,7 +203,7 @@
   }
   .n {
     color: var(--mute);
-    font-size: 0.9375rem;
+    font-size: var(--fs-base);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }

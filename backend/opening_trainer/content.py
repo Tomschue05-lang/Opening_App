@@ -111,6 +111,16 @@ class Opening:
     # Meistgespielte Züge und Linien (stats.json, erzeugt mit ``trainer stats``)
     stats: dict = field(default_factory=dict)
 
+    def preview_fen(self, max_plies: int = 10) -> str:
+        """Stellung nach den gemeinsamen ersten Zügen aller Variationen (höchstens `max_plies` Halbzüge), für die Kachel."""
+        lines = [v.moves for v in self.variations if v.moves]
+        if not lines:
+            return ""
+        n = 0
+        while n < max_plies and n < len(lines[0]) - 1 and all(len(m) > n and m[n].uci == lines[0][n].uci for m in lines):
+            n += 1
+        return lines[0][n].fen_before
+
     def overview(self) -> dict:
         return {
             "id": self.id,
@@ -119,6 +129,7 @@ class Opening:
             "description": self.description,
             "draft": self.draft,
             "variation_count": len(self.variations),
+            "fen": self.preview_fen(),
             "groups": [asdict(g) for g in self.groups],
             "parent": self.parent,
             "parent_name": self.parent_name,

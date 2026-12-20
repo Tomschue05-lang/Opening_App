@@ -64,7 +64,7 @@
   .crumbs {
     color: var(--mute);
     margin-bottom: 0.75rem;
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
   }
   .crumbs a {
     color: var(--acc);

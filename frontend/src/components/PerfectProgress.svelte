@@ -31,7 +31,7 @@
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
     color: var(--mute);
   }
   .pcount {
@@ -58,7 +58,7 @@
   }
   .dots li.before {
     background: transparent;
-    box-shadow: inset 0 0 0 0.125rem var(--good);
+    box-shadow: var(--ring-good-in);
   }
   .dots li.now {
     background: var(--good);

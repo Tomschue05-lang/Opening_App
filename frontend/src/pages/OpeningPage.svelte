@@ -1,6 +1,6 @@
 <script lang="ts">
   import { api, type Opening, type Variation } from '../lib/api';
-  import { lastSeen, progress, starsOf, variationPath } from '../lib/progress.svelte';
+  import { lastSeen, progress, save, starsOf } from '../lib/progress.svelte';
   import { isDue, weakQueue } from '../lib/progress-core';
   import { navigate } from '../lib/router.svelte';
   import { startSession } from '../lib/weak-session';
@@ -8,6 +8,7 @@
   import SearchBar from '../components/SearchBar.svelte';
   import PerfectMark from '../components/PerfectMark.svelte';
   import { relDay } from '../lib/progress-core';
+  import { STATUS_LABEL, variationStatus } from '../lib/variation-status';
 
   let { openingId }: { openingId: string } = $props();
   let opening = $state<Opening | null>(null);
@@ -57,6 +58,13 @@
     const first = opening && startSession(opening.id, weak);
     if (first) navigate(`/o/${opening!.id}/v/${first.variation}/ab/${first.ply}`);
   }
+  // Gegen Maia mit diesem Opening vorausgewählt (die Maia-Seite liest playSelection aus den Einstellungen)
+  function playMaia() {
+    if (!opening) return;
+    progress.settings.playSelection = [opening.id];
+    save();
+    navigate('/play');
+  }
   const sideName = (x: string) => (x === 'w' ? 'Weiß' : 'Schwarz');
 
   const sans = (v: Variation) => v.moves.map((m) => m.san);
@@ -72,11 +80,14 @@
   <p class="fb bad">{failed}</p>
 {:else if opening}
   <header class="page-head">
-    <div class="row">
-      <h1>{opening.name}</h1>
-      <a class="btn pri" href="#/mixed/{opening.id}">Alle Variationen gemischt üben <span class="arrow" aria-hidden="true">→</span></a>
-    </div>
+    <h1>{opening.name}</h1>
     <p class="sub">{opening.description}</p>
+    <div class="actions">
+      <a class="btn pri" href="#/mixed/{opening.id}">Gemischt üben <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn" href="#/perfect/{opening.id}">Perfektionieren</a>
+      {#if weak.length}<button onclick={practiceWeak}>Schwachstellen üben ({weak.length})</button>{/if}
+      <button onclick={playMaia}>Gegen Maia</button>
+    </div>
   </header>
 
   {#if opening.guide.length || opening.stats?.lines}
@@ -93,8 +104,6 @@
 
   <div class="tools handoff">
     <SearchBar bind:value={query} placeholder="Variationen suchen …" label="Variationen suchen" />
-    <a class="btn" href="#/perfect/{opening.id}">Perfektionieren</a>
-    {#if weak.length}<button onclick={practiceWeak}>Schwachstellen üben ({weak.length})</button>{/if}
     {#if query}<span class="msg">{hits} von {opening.variations.length} Variationen</span>{/if}
   </div>
 
@@ -116,24 +125,44 @@
           </li>
         {/each}
         {#each s.variations as v}
+          {@const key = `${opening.id}/${v.id}`}
           {@const st = starsOf(opening.id, v.id)}
-          {@const ls = lastSeen(`${opening.id}/${v.id}`)}
-          {@const due = isDue(progress.variations[`${opening.id}/${v.id}`])}
+          {@const ls = lastSeen(key)}
+          {@const kind = variationStatus(progress.variations[key])}
           <li class="var">
-            <a href="#{variationPath(opening.id, v.id)}">
+            <a class="main" href="#/o/{opening.id}/v/{v.id}{kind === 'new' ? '/ansehen' : ''}">
+              <span class="state {kind}" role="img" aria-label={STATUS_LABEL[kind]} title={STATUS_LABEL[kind]}>
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  {#if kind === 'new'}
+                    <circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.2 2.2" />
+                  {:else if kind === 'practiced'}
+                    <circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.75" />
+                  {:else if kind === 'perfect'}
+                    <circle cx="8" cy="8" r="7" fill="currentColor" /><path d="M5 8.2l2.2 2.2L11 6" fill="none" stroke="var(--panel)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                  {:else}
+                    <circle cx="8" cy="8" r="7" fill="currentColor" /><path d="M8 4.5V8l2.2 1.5" fill="none" stroke="var(--panel)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                  {/if}
+                </svg>
+              </span>
               <span class="title">
                 {v.title}
-                {#if progress.variations[`${opening.id}/${v.id}`]?.perfect}<PerfectMark label="perfekt {relDay(progress.variations[`${opening.id}/${v.id}`].perfect)}" />{/if}
                 {#if v.side !== opening.side}<span class="tag">mit {v.side === 'w' ? 'Weiß' : 'Schwarz'}</span>{/if}
                 {#if v.draft}<span class="tag">Entwurf</span>{/if}
               </span>
               <span class="stars" aria-label="{st} von 3 Sternen">{st ? '★'.repeat(st) + '☆'.repeat(3 - st) : ''}</span>
               <span class="len moves">{Math.ceil(v.moves.length / 2)} Züge</span>
               <span class="len status">
-                {#if due}<span class="due">fällig</span>{:else if ls.stale}<span class="stale">auffrischen</span>{:else}{ls.text}{/if}
+                {#if kind === 'due'}<span class="due">fällig</span>{:else if ls.stale}<span class="stale">auffrischen</span>{:else if !ls.never}zuletzt {ls.text}{/if}
               </span>
             </a>
-            <a class="watch" href="#/o/{opening.id}/v/{v.id}/ansehen" aria-label="{v.title} ansehen">Ansehen</a>
+            <span class="ways">
+              <a class="way" href="#/o/{opening.id}/v/{v.id}/ansehen" aria-label="{v.title} ansehen" title="Ansehen">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /><circle cx="8" cy="8" r="2" fill="currentColor" /></svg>
+              </a>
+              <a class="way" href="#/o/{opening.id}/v/{v.id}" aria-label="{v.title} spielen" title="Spielen">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.5 8z" fill="currentColor" /></svg>
+              </a>
+            </span>
           </li>
         {/each}
       </ul>
@@ -146,10 +175,10 @@
   <div aria-hidden="true">
     <span class="skel" style:width="40%" style:height="2.75rem"></span>
     <span class="skel" style:width="70%" style:height="1rem" style:margin-top="1rem"></span>
-    <span class="skel" style:width="17rem" style:height="2.5rem" style:margin-top="1.5rem" style:border-radius="999px"></span>
+    <span class="skel" style:width="17rem" style:height="2.5rem" style:margin-top="1.5rem" style:border-radius="var(--r-pill)"></span>
     <span class="skel" style:width="10rem" style:height="1.375rem" style:margin-top="1.5rem"></span>
     {#each [0, 1, 2, 3] as _}
-      <span class="skel" style:width="100%" style:height="4.25rem" style:margin-top="0.5rem" style:border-radius="0.75rem"></span>
+      <span class="skel" style:width="100%" style:height="4.25rem" style:margin-top="0.5rem" style:border-radius="var(--r-md)"></span>
     {/each}
   </div>
 {/if}
@@ -158,7 +187,7 @@
   .crumbs {
     color: var(--mute);
     margin-bottom: 0.875rem;
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
   }
   .crumbs a {
     color: var(--acc);
@@ -194,7 +223,7 @@
     gap: 2px 0.75rem;
     padding: 0.75rem 0.875rem;
     border: 1px solid var(--line);
-    border-radius: 0.75rem;
+    border-radius: var(--r-md);
     background: var(--panel);
     color: inherit;
     text-decoration: none;
@@ -212,42 +241,89 @@
     box-shadow: var(--shadow-sm);
     translate: 0.125rem 0;
   }
-  /* Feste Spalten: Titel | Sterne | Züge | Status | Platz für „Ansehen“ – in allen Zeilen gleich */
+  /* Feste Spalten: Symbol | Titel | Sterne | Züge | zuletzt | Platz für die Wege – in allen Zeilen gleich */
   .list a {
-    grid-template-columns: minmax(0, 1fr) 4.5rem 5rem 8.5rem 6.5rem;
+    grid-template-columns: minmax(0, 1fr) 4.5rem 5rem 9.5rem 5.5rem;
     align-items: center;
     column-gap: 0.5rem;
     min-height: 3.5rem;
   }
+  .list a.main {
+    grid-template-columns: 1.25rem minmax(0, 1fr) 4.5rem 5rem 9.5rem 5.5rem;
+    column-gap: 0.75rem;
+  }
   .list li.var {
     position: relative;
   }
-  .list a.watch {
+  .state {
+    display: inline-flex;
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--mute);
+  }
+  .state svg {
+    width: 100%;
+    height: 100%;
+  }
+  .state.practiced {
+    color: var(--acc);
+  }
+  .state.perfect {
+    color: var(--acc);
+  }
+  .state.due {
+    color: var(--warn);
+  }
+  /* Wege „Ansehen“ und „Spielen“: Symbolbuttons, beim Darüberfahren und bei Tastaturfokus sichtbar, auf Touch immer */
+  .ways {
     position: absolute;
     right: 0.75rem;
     top: 50%;
     translate: 0 -50%;
+    display: flex;
+    gap: 0.375rem;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .list li.var:hover .ways,
+  .list li.var:focus-within .ways {
+    opacity: 1;
+  }
+  @media (hover: none) {
+    .ways {
+      opacity: 1;
+    }
+  }
+  .list a.way {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 5.25rem;
-    min-height: 2rem;
-    padding: 0 0.625rem;
-    border: 1px solid var(--line);
-    border-radius: 999px;
+    width: 2.25rem;
+    height: 2.25rem;
+    min-height: 0;
+    padding: 0;
+    border-radius: 50%;
     background: var(--bg);
     color: var(--acc);
-    font-size: 0.875rem;
-    font-weight: 600;
   }
-  .list a.watch:hover,
-  .list a.watch:focus-visible {
-    translate: 0 -50%;
+  .list a.way svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .list a.way:hover,
+  .list a.way:focus-visible {
+    translate: 0;
     border-color: var(--acc);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    margin-top: 1.25rem;
   }
   .title {
     font-weight: 600;
-    font-size: 1.125rem;
+    font-size: var(--fs-lg);
     display: flex;
     gap: 0.5rem;
     align-items: center;
@@ -279,29 +355,29 @@
     grid-column: 1 / -1;
   }
   @media (max-width: 760px) {
-    .list a {
-      grid-template-columns: auto auto 1fr;
-      row-gap: 0.375rem;
+    .list a.main {
+      grid-template-columns: 1.25rem 1fr auto;
+      row-gap: 0.25rem;
+      padding-right: 6rem;
     }
-    .list a > .title {
-      grid-column: 1 / -1;
+    .list a.main > .title {
+      grid-column: 2 / -1;
     }
-    .list li.var > a:first-child {
-      padding-bottom: 3.25rem;
+    .list a.main > .moves {
+      grid-column: 2;
+      grid-row: 2;
     }
-    .status {
+    .list a.main > .status {
       grid-column: 3;
+      grid-row: 2;
+      text-align: right;
     }
-    .list a.watch {
-      top: auto;
-      bottom: 0.625rem;
-      right: auto;
-      left: 0.875rem;
-      translate: 0;
+    .list a.main > .stars {
+      grid-column: 2 / -1;
+      grid-row: 3;
     }
-    .list a.watch:hover,
-    .list a.watch:focus-visible {
-      translate: 0;
+    .list a.main > .stars:empty {
+      display: none;
     }
     .list a > .go {
       grid-column: 1 / -1;
@@ -311,7 +387,7 @@
   .line,
   .len {
     color: var(--mute);
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
   }
   .line {
     overflow-wrap: anywhere;

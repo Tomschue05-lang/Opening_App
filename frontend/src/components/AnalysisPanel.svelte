@@ -78,7 +78,7 @@
     all: unset;
     cursor: pointer;
     padding: 2px 0.375rem;
-    border-radius: 0.375rem;
+    border-radius: var(--r-sm);
   }
   .mv:hover {
     background: var(--accbg);
@@ -103,9 +103,9 @@
   }
   .cls {
     font-weight: 600;
-    border-radius: 0.5rem;
+    border-radius: var(--r-sm);
     padding: 2px 0.5rem;
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
   }
   .cls.best {
     background: color-mix(in srgb, var(--good) 18%, var(--bg));
@@ -140,7 +140,7 @@
     align-items: baseline;
     background: var(--bg);
     border: 1px solid var(--line);
-    border-radius: 0.625rem;
+    border-radius: var(--r-md);
     padding: 0.5rem 0.625rem;
     cursor: pointer;
   }
@@ -153,7 +153,7 @@
     font-variant-numeric: tabular-nums;
     min-width: 3.25rem;
     text-align: center;
-    border-radius: 0.375rem;
+    border-radius: var(--r-sm);
     padding: 1px 0.375rem;
     background: var(--panel);
   }
@@ -163,7 +163,7 @@
   .pv {
     grid-column: 1 / -1;
     color: var(--mute);
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
     overflow-wrap: anywhere;
   }
 </style>
