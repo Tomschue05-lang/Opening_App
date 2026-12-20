@@ -2,7 +2,8 @@
   import ErrorNotice from '../components/ErrorNotice.svelte';
   import { api, toApiError, type ApiError, type Opening, type Variation } from '../lib/api';
   import { lastSeen, progress, save, starsOf } from '../lib/progress.svelte';
-  import { isDue, weakQueue } from '../lib/progress-core';
+  import { isDue, isNeverPlayed, weakQueue } from '../lib/progress-core';
+  import { remainingToday } from '../lib/learn-core';
   import { navigate } from '../lib/router.svelte';
   import { startSession } from '../lib/weak-session';
   import { matches } from '../lib/motion';
@@ -57,6 +58,8 @@
       .filter((s) => s.variations.length || s.children.length),
   );
   const hits = $derived(filtered.reduce((n, s) => n + s.variations.length, 0));
+  // Neu lernen (I7): nur, wenn es nie geübte Linien gibt und das Tageslimit nicht erreicht ist
+  const hasNew = $derived(!!opening && opening.variations.some((v) => isNeverPlayed(progress, opening!.id, v.id)) && remainingToday(progress) > 0);
   // Schwachstellen (C4): alle unsicheren Stellen dieses Openings, häufigste zuerst
   const weak = $derived(opening ? weakQueue(progress, opening.id, Object.fromEntries(opening.variations.map((v) => [v.id, v.moves.length]))) : []);
   function practiceWeak() {
@@ -89,6 +92,7 @@
     <p class="sub">{opening.description}</p>
     <div class="actions">
       <a class="btn pri" href="#/mixed/{opening.id}">Gemischt üben <span class="arrow" aria-hidden="true">→</span></a>
+      {#if hasNew}<a class="btn" href="#/lernen/{opening.id}">Neu lernen</a>{/if}
       <a class="btn" href="#/perfect/{opening.id}">Perfektionieren</a>
       {#if weak.length}<button onclick={practiceWeak}>Schwachstellen üben ({weak.length})</button>{/if}
       <button onclick={playMaia}>Gegen Maia</button>

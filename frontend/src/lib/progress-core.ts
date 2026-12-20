@@ -5,7 +5,7 @@ import { normalizeActivity } from './activity-core';
 export const KEY_V1 = 'opening-trainer-v1';
 export const KEY_V2 = 'opening-trainer-v2';
 
-export type RunMode = 'train' | 'mixed' | 'perfect' | 'review' | 'weak';
+export type RunMode = 'train' | 'mixed' | 'perfect' | 'review' | 'weak' | 'recap';
 
 export interface WeakPly {
   n: number;
@@ -64,12 +64,16 @@ export interface Settings {
   playSelection: string[];
   /** Eigene Abweichungen aus chess.com-Partien als Schwachstellen buchen (I5) */
   partienWeak: boolean;
+  /** Neu lernen (I7): höchstens so viele nie geübte Linien pro Kalendertag */
+  learnPerDay: number;
 }
 
 export interface Store {
   v: 2;
   /** Tageslog (I14): je Kalendertag gespielte Linien, fehlerfreie und Maia-Partien */
   activity: Record<string, { lines: number; clean: number; maia: number }>;
+  /** Neu lernen (I7): wie viele neue Linien am Tag `day` schon gelernt wurden */
+  learn: { day: string; n: number };
   variations: Record<string, VariationRecord>;
   settings: Settings;
   rating: { overall: RatingState; perOpening: Record<string, RatingState> };
@@ -98,8 +102,9 @@ export function defaultStore(): Store {
   return {
     v: 2,
     activity: {},
+    learn: { day: '', n: 0 },
     variations: {},
-    settings: { bothSides: false, showEngine: true, showEval: true, sound: true, mixedSelection: [], maiaElo: 1500, maiaMode: 'free', extraPlies: 3, playSide: 'w', playSelection: [], partienWeak: true },
+    settings: { bothSides: false, showEngine: true, showEval: true, sound: true, mixedSelection: [], maiaElo: 1500, maiaMode: 'free', extraPlies: 3, playSide: 'w', playSelection: [], partienWeak: true, learnPerDay: 3 },
     rating: { overall: newRating(), perOpening: {} },
     games: [],
     bookedGames: [],
@@ -132,6 +137,7 @@ export function normalize(raw: unknown): Store {
   const out: Store = {
     v: 2,
     activity: normalizeActivity(r.activity),
+    learn: isObj(r.learn) && typeof r.learn.day === 'string' && Number.isFinite(Number(r.learn.n)) ? { day: r.learn.day, n: Math.max(0, Math.floor(Number(r.learn.n))) } : { day: '', n: 0 },
     variations: {},
     settings: { ...d.settings, ...(isObj(r.settings) ? r.settings : {}) },
     rating: {
@@ -244,7 +250,8 @@ export function recordRun(store: Store, key: string, run: Run, now: Date = new D
     return rec;
   }
   rec.plays += 1;
-  if (run.mode !== 'weak') schedule(rec, run, now);
+  const scheduled = run.mode !== 'weak' && run.mode !== 'recap'; // Schwachstelle und Abschluss-Runde beim Neu-Lernen ändern den Wiederholungsplan nicht
+  if (scheduled) schedule(rec, run, now);
   if (run.mode !== 'weak') rec.stars = Math.max(rec.stars, Math.min(3, Math.max(0, run.stars)));
   if (run.mode === 'perfect' && run.errors === 0 && run.hints === 0) rec.perfect = day;
   return rec;

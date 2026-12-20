@@ -21,7 +21,7 @@
 
 <AppBar>{#snippet extra()}<StreakFlames />{/snippet}</AppBar>
 <RestoreBanner />
-<main class="band" class:wide={r.page === 'train' || r.page === 'mixed' || r.page === 'review' || r.page === 'perfect' || r.page === 'play' || r.page === 'analyse'}>
+<main class="band" class:wide={r.page === 'train' || r.page === 'mixed' || r.page === 'review' || r.page === 'learn' || r.page === 'perfect' || r.page === 'play' || r.page === 'analyse'}>
   {#if r.page === 'home'}
     <Home />
   {:else if r.page === 'opening'}
@@ -34,6 +34,8 @@
     {#key `${r.opening ?? ''}|${r.openings?.join(',') ?? ''}`}<TrainPage openingId={r.opening} openingIds={r.openings} mixed />{/key}
   {:else if r.page === 'review'}
     <TrainPage review />
+  {:else if r.page === 'learn'}
+    {#key r.opening ?? ''}<TrainPage learn openingId={r.opening} />{/key}
   {:else if r.page === 'perfect'}
     {#key `p:${r.openings.join(',')}`}<TrainPage perfect={r.openings} />{/key}
   {:else if r.page === 'partien'}

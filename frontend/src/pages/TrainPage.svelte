@@ -24,6 +24,8 @@
   import { navigate } from '../lib/router.svelte';
   import { dueVariations, plyLabel, weakPlies, weakStart } from '../lib/progress-core';
   import { advance, buildQueue, current, type ReviewItem, type ReviewQueue } from '../lib/review-core';
+  import { advanceStep, buildSession, currentStep, noteLearned, orderedLines, pickNew, progressOf, type LearnItem, type LearnSession } from '../lib/learn-core';
+  import { isNeverPlayed } from '../lib/progress-core';
   import { endSession, inSession, nextInSession, sessionInfo } from '../lib/weak-session';
   import { concise, KIND_COLOR, type Shape } from '../lib/shapes';
   import { checkGuess, parseQuiz } from '../lib/quiz-core';
@@ -32,17 +34,43 @@
   import { dotStates, finishAttempt, isComplete, loadSession, openSession, pause, pickNext, position, restartSession, saveSession, selectionKey, summaryText, type PerfectSession } from '../lib/perfect-core';
   import { streakLine, streakWrong } from '../lib/streak.svelte';
 
-  let { openingId: openingIdProp, openingIds, variationId: variationIdProp, mixed = false, watch = false, ab, review = false, perfect }: { openingId?: string; openingIds?: string[]; variationId?: string; mixed?: boolean; watch?: boolean; ab?: number; review?: boolean; perfect?: string[] } = $props();
+  let { openingId: openingIdProp, openingIds, variationId: variationIdProp, mixed = false, watch: watchProp = false, ab, review: reviewProp = false, perfect, learn = false }: { openingId?: string; openingIds?: string[]; variationId?: string; mixed?: boolean; watch?: boolean; ab?: number; review?: boolean; perfect?: string[]; learn?: boolean } = $props();
 
   // Wiederholen (#/review): fällige Linien einzeln nacheinander; die aktuelle Linie ersetzt die Route-Parameter
-  let rq = $state<ReviewQueue | null>(untrack(() => (review ? buildQueue(dueVariations(progress)) : null)));
+  let rq = $state<ReviewQueue | null>(untrack(() => (reviewProp ? buildQueue(dueVariations(progress)) : null)));
   let revItem = $state<ReviewItem | null>(rq ? current(rq) : null);
-  const openingId = $derived(review ? revItem?.opening : openingIdProp);
-  const variationId = $derived(review ? revItem?.variation : variationIdProp);
-  const reviewEnd = $derived(review && !revItem);
+  // Neu lernen (#/lernen): nächste neue Linien als Ansehen, Üben, am Ende gemischte Abschluss-Runde; der Schritt ersetzt die Route-Parameter
+  let lq = $state<LearnSession | null>(null);
+  let lReady = $state(false);
+  let lCount = $state(0);
+  const lStep = $derived(learn && lq ? currentStep(lq) : null);
+  const lProg = $derived(learn && lq ? progressOf(lq) : null);
+  const watch = $derived(learn ? lStep?.phase === 'watch' : watchProp);
+  const review = $derived(reviewProp || lStep?.phase === 'recap');
+  const openingId = $derived(learn ? lStep?.opening : reviewProp ? revItem?.opening : openingIdProp);
+  const variationId = $derived(learn ? lStep?.variation : reviewProp ? revItem?.variation : variationIdProp);
+  const reviewEnd = $derived(reviewProp && !revItem);
+  const learnEnd = $derived(learn && lReady && !lStep);
+
 
   let error = $state('');
   let reload = $state(0); // Zähler: „Nochmal“ lädt die Daten neu
+  $effect(() => {
+    if (!learn) return;
+    untrack(async () => {
+      try {
+        const ids = openingIdProp ? [openingIdProp] : (await api.openings()).openings.map((o) => o.id);
+        const lines: LearnItem[] = [];
+        for (const id of ids) lines.push(...orderedLines(await api.opening(id)));
+        const picked = pickNew(progress, lines);
+        lCount = picked.length;
+        lq = picked.length ? buildSession(picked) : null;
+      } catch (e) {
+        error = String(e);
+      }
+      lReady = true;
+    });
+  });
   let opening = $state<Opening | null>(null);
   let mixedData = $state<MixedData | null>(null);
   let openingNames = $state<Record<string, string>>({});
@@ -91,6 +119,7 @@
   $effect(() => {
     const [oid, vid, mx, oids, pids] = [openingId, variationId, mixed, openingIds, perfect];
     reload;
+    void (lq?.idx ?? 0); // neuer Schritt beim Neu-Lernen: Linie neu aufbauen
     error = '';
     (async () => {
       try {
@@ -108,7 +137,7 @@
           await startPerfectSession(pids);
         }
       } catch (e) {
-        if (review && rq) {
+        if (reviewProp && rq) {
           revItem = advance(rq); // Linie gibt es nicht mehr: überspringen
           return;
         }
@@ -196,7 +225,10 @@
     if (trainer?.phase !== 'done' || watch || perfect) return; // Perfektionieren speichert selbst (unten)
     const t = trainer;
     untrack(() => streakLine(t.errors, t.hints)); // blaue Flamme: nur ohne Fehler und Tipp
-    untrack(() => t.ends.forEach((e) => record(e.opening, e.variation, { stars: t.stars, errors: t.errors, hints: t.hints, mode: review ? 'review' : mixed ? 'mixed' : ab !== undefined ? 'weak' : 'train', wrongPlies: [...t.wrongPlies], rightPlies: [...t.rightPlies] })));
+    untrack(() => {
+      if (learn && lStep?.phase === 'train' && isNeverPlayed(progress, lStep.opening, lStep.variation)) noteLearned(progress); // zählt für das Tageslimit
+    });
+    untrack(() => t.ends.forEach((e) => record(e.opening, e.variation, { stars: t.stars, errors: t.errors, hints: t.hints, mode: lStep?.phase === 'recap' ? 'recap' : review ? 'review' : mixed ? 'mixed' : ab !== undefined ? 'weak' : 'train', wrongPlies: [...t.wrongPlies], rightPlies: [...t.rightPlies] })));
   });
 
   // Was am Ende gezeigt wird
@@ -229,7 +261,13 @@
 
   function next() {
     if (perfect) return perfectNext();
-    if (review && rq) {
+    if (learn && lq) {
+      trainer?.destroy();
+      trainer = null; // kein veralteter Stand beim Wechsel des Schritts
+      advanceStep(lq);
+      return;
+    }
+    if (reviewProp && rq) {
       revItem = advance(rq);
       return;
     }
@@ -356,7 +394,7 @@
   const shortcutCtx = $derived<ShortcutContext>({
     hint: assist && !!trainer?.userTurn && view === null,
     showMove: assist && !!trainer?.userTurn && view === null,
-    watch: assist && !!variation && !review && trainer?.myMovesDone === 0 && view === null,
+    watch: assist && !!variation && !review && !learn && trainer?.myMovesDone === 0 && view === null,
     restart: !!trainer && !watch && !(perfect && trainer.phase === 'done'),
     next: !!trainer && !watch && (mode === 'analysis' || trainer.phase === 'done' || (!!perfect && trainer.phase === 'failed')),
     flip: true,
@@ -647,13 +685,20 @@
     <p>{rq?.items.length ? `${rq.items.length} ${rq.items.length === 1 ? 'Linie' : 'Linien'} geschafft. Die nächste Wiederholung kommt von selbst.` : 'Heute ist keine Linie zur Wiederholung dran.'}</p>
     <a class="btn pri" href="#/">Zur Startseite</a>
   </section>
+{:else if learnEnd}
+  <section class="revend">
+    <h2>{lCount ? 'Neu gelernt' : 'Nichts Neues'}</h2>
+    <p>{lCount ? `${lCount} ${lCount === 1 ? 'neue Linie' : 'neue Linien'} geschafft. Sie sind morgen zur Wiederholung dran.` : 'Heute gibt es keine neue Linie mehr. Das Tageslimit ist erreicht oder alles wurde schon geübt.'}</p>
+    <a class="btn pri" href="#/">Zur Startseite</a>
+  </section>
 {:else if trainer && board}
   <div class="wrap">
     <!-- links: worum es geht -->
     <aside class="side left">
       <nav class="crumbs">
         <a href="#/">Openings</a>
-        {#if review}› <span>Wiederholen</span>{/if}
+        {#if reviewProp}› <span>Wiederholen</span>{/if}
+        {#if learn}› <span>Neu lernen</span>{/if}
         {#if !reviewHidden && opening?.parent}› <a href="#/o/{opening.parent}">{opening.parent_name}</a>{/if}
         {#if !reviewHidden && opening}› <a href="#/o/{opening.id}">{opening.name}</a>{/if}
         {#if mixed}› <span>Gemischt</span>{/if}
@@ -672,6 +717,7 @@
             {#each { length: trainer!.myMovesTotal } as _, i}<i class:f={i < trainer!.myMovesDone}></i>{/each}
           </div>
         {/if}
+        {#if lProg}<p class="sess">{lProg.phase === 'recap' ? 'Abschluss' : 'Neu'} {lProg.n} / {lProg.total}</p>{/if}
         {#if sessionPos}<p class="sess">Schwachstellen üben: Stelle {sessionPos.idx + 1} von {sessionPos.total}</p>{/if}
         {#if openingIds}
           <p class="pick">
@@ -753,7 +799,9 @@
       {#if watch}
         <div class="ctrl under">
           {#if view === plies}
-            <a class="btn pri" href="#/o/{openingId}/v/{variationId}">Jetzt üben <span aria-hidden="true">→</span></a>
+            {#if learn}<button class="btn pri" onclick={next}>Jetzt üben <span aria-hidden="true">→</span></button>{:else}<a class="btn pri" href="#/o/{openingId}/v/{variationId}">Jetzt üben <span aria-hidden="true">→</span></a>{/if}
+          {:else if learn}
+            <button class="btn" onclick={next}>Direkt üben</button>
           {:else}
             <a class="btn" href="#/o/{openingId}/v/{variationId}">Direkt üben</a>
           {/if}
@@ -766,7 +814,7 @@
         <div class="ctrl under">
           <button aria-keyshortcuts="H" title="Tipp (H)" onclick={() => trainer!.hint()} disabled={!trainer.userTurn || view !== null}>Tipp</button>
           <button aria-keyshortcuts="Z" title="Zug zeigen (Z)" onclick={() => trainer!.showMove()} disabled={!trainer.userTurn || view !== null}>Zug zeigen</button>
-          {#if variation && !review && trainer.myMovesDone === 0 && view === null}
+          {#if variation && !review && !learn && trainer.myMovesDone === 0 && view === null}
             <a class="btn" href="#/o/{openingId}/v/{variationId}/ansehen" aria-keyshortcuts="A" title="Erst ansehen (A)">Erst ansehen</a>
           {/if}
         </div>
@@ -865,7 +913,7 @@
             <button class="pri" onclick={toAnalysis}>Zur Analyse</button>
             <div class="two">
               <button onclick={restart}>Nochmal</button>
-              <button onclick={next}>{mixed ? 'Nächste Runde' : inWeakSession ? 'Nächste Stelle' : 'Nächste'}</button>
+              <button onclick={next}>{mixed ? 'Nächste Runde' : inWeakSession ? 'Nächste Stelle' : learn ? 'Weiter' : 'Nächste'}</button>
             </div>
           {:else}
             <button class="ghost" onclick={restart}>Neu starten</button>
