@@ -6,7 +6,6 @@
   import SearchBar from '../components/SearchBar.svelte';
   import PillTabs from '../components/PillTabs.svelte';
   import PerfectMark from '../components/PerfectMark.svelte';
-  import MiniBoard from '../components/MiniBoard.svelte';
 
   let openings = $state<OpeningOverview[]>([]);
   let loading = $state(true);
@@ -118,7 +117,6 @@
   {#if loading}
     {#each [0, 1, 2] as _}
       <div class="card skeleton" aria-hidden="true">
-        <span class="skel" style:width="5.5rem" style:height="5.5rem" style:flex="none"></span>
         <span class="skel" style:width="60%" style:height="1.625rem"></span>
       </div>
     {/each}
@@ -126,7 +124,6 @@
   {#each shown as o, i (o.id)}
     {@const t = tileStatus(progress, o.id, o.variation_count)}
     <a class="card handoff" style:animation-delay="{i * 60}ms" href="#/o/{o.id}">
-      <div class="thumb"><MiniBoard fen={o.fen} flipped={o.side === 'b'} /></div>
       <div class="body">
         <h2 title={o.name}>{o.name}</h2>
         <span class="side"><span class="piece" aria-hidden="true">{o.side === 'w' ? '♔' : '♚'}</span> {sideName(o.side)}</span>
@@ -227,7 +224,7 @@
   }
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr));
     gap: var(--sp-4);
   }
   .card {
@@ -254,11 +251,6 @@
   .card.skeleton {
     pointer-events: none;
     align-items: center;
-  }
-  .thumb {
-    flex: none;
-    width: 5.5rem;
-    align-self: flex-start;
   }
   /* Titel, Seite und Status liegen in jeder Kachel auf gleicher Höhe */
   .body {
