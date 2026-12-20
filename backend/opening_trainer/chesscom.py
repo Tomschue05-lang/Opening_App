@@ -276,9 +276,9 @@ class RepOpening:
     moves: dict[str, list[tuple[str, str]]] = field(default_factory=dict)
 
 
-def load_repertoire(content_dir: Path) -> list[RepOpening]:
+def load_repertoire(content_dir: Path, custom_dir: Path | None = None) -> list[RepOpening]:
     out = []
-    for o in load_all(content_dir, []).values():
+    for o in load_all(content_dir, [], custom_dir).values():
         r = RepOpening(o.id, o.name, o.side, o.parent)
         for v in o.variations:
             for m in v.moves:
@@ -360,10 +360,11 @@ def classify(game: dict, book: Book, repertoire: list[RepOpening]) -> dict:
 
 
 def classified_games(
-    user: str, months: list[str], time_classes: set[str], book: Book, content_dir: Path
+    user: str, months: list[str], time_classes: set[str], book: Book, content_dir: Path,
+    custom_dir: Path | None = None,
 ) -> tuple[list[dict], list[str]]:
     """Aus dem Zwischenspeicher gelesene, zugeordnete Partien (neueste zuerst) und fehlende Monate."""
-    rep = load_repertoire(content_dir)
+    rep = load_repertoire(content_dir, custom_dir)
     games, missing = [], []
     for month in months:
         raw = read_cached_month(user, month)

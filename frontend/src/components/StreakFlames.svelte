@@ -77,14 +77,14 @@
   .n {
     font-family: var(--font-head);
     font-weight: 700;
-    font-size: 1.0625rem;
+    font-size: var(--fs-lg);
     line-height: 1;
     font-variant-numeric: tabular-nums;
     color: var(--ink);
     display: inline-block;
   }
   .blue .n {
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
   }
   /* Serie 0: Flamme ruhig, nur Umriss */
   .off .flame path {

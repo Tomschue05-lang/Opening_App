@@ -16,13 +16,16 @@
     onshow: (shapes: Shape[] | null) => void;
     /** Zeile(n) direkt unter dem Titel (Seite, Fortschrittspunkte) */
     sub?: Snippet;
+    /** Plan-Quiz offen: Pläne und Fortsetzung verraten die Lösung und bleiben verborgen. */
+    hidePlans?: boolean;
   }
-  let { title, intro = '', summary, side, open = $bindable(), arrows, onshow, sub }: Props = $props();
+  let { title, intro = '', summary, side, open = $bindable(), arrows, onshow, sub, hidePlans = false }: Props = $props();
 
-  const core = $derived(concise(parseNotes(summary?.why || intro).text).lead);
-  const mine = $derived((summary?.my_ideas ?? []).map(parseNotes));
-  const theirs = $derived((summary?.opponent_ideas ?? []).map(parseNotes));
-  const cont = $derived(concise(parseNotes(summary?.continuation ?? '').text).lead);
+  const sum = $derived(hidePlans ? undefined : summary);
+  const core = $derived(concise(parseNotes(sum?.why || intro).text).lead);
+  const mine = $derived((sum?.my_ideas ?? []).map(parseNotes));
+  const theirs = $derived((sum?.opponent_ideas ?? []).map(parseNotes));
+  const cont = $derived(concise(parseNotes(sum?.continuation ?? '').text).lead);
 
   let pinned = $state<string | null>(null);
   let hover = $state<string | null>(null);
@@ -53,9 +56,6 @@
   {#if open}
     <div class="body" id="concept-body">
       {#if core}<p class="core">{core}</p>{/if}
-      {#if !arrows && [...mine, ...theirs].some((x) => x.shapes.length)}
-        <p class="note">Nach der Linie zeigen die Pläne ihre Pfeile auf dem Brett.</p>
-      {/if}
 
       {#snippet ideas(list: { text: string; shapes: Shape[] }[], prefix: string, label: string, cls: string)}
         {#if list.length}
@@ -80,7 +80,10 @@
                       <span>{idea.text}</span>
                     </button>
                   {:else}
-                    <span class="idea plain"><svg class="arr" viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h17M14 1.5 22 6l-8 4.5z" /></svg><span>{idea.text}</span></span>
+                    <span class="idea plain">
+                      {#if arrows}<svg class="arr" viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h17M14 1.5 22 6l-8 4.5z" /></svg>{:else}<i class="dot" aria-hidden="true"></i>{/if}
+                      <span>{idea.text}</span>
+                    </span>
                   {/if}
                 </li>
               {/each}
@@ -121,7 +124,7 @@
     width: 100%;
     cursor: pointer;
     font: inherit;
-    border-radius: 0.5rem;
+    border-radius: var(--r-sm);
   }
   .toggle:focus-visible {
     outline: 3px solid var(--plan);
@@ -134,7 +137,7 @@
     width: 1.5rem;
     height: 1.5rem;
     margin-top: 0.25rem;
-    border-radius: 0.5rem;
+    border-radius: var(--r-sm);
   }
   .toggle:hover .chev {
     background: color-mix(in srgb, var(--ink) 8%, transparent);
@@ -157,7 +160,7 @@
     margin: 1rem 0 0;
     display: grid;
     gap: 0.875rem;
-    font-size: 0.9375rem;
+    font-size: var(--fs-base);
     animation: drop 0.18s ease-out;
   }
   .core {
@@ -168,14 +171,9 @@
     color: var(--mute);
     font-weight: 400;
   }
-  .note {
-    margin: -0.375rem 0 0;
-    font-size: 0.8125rem;
-    color: var(--mute);
-  }
   .lbl {
     display: block;
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
     font-weight: 600;
     color: var(--mute);
     margin-bottom: 0.25rem;
@@ -197,7 +195,7 @@
     padding: 0.375rem 0.625rem;
     margin-left: -0.625rem;
     width: calc(100% + 1.25rem);
-    border-radius: 0.375rem;
+    border-radius: var(--r-sm);
     line-height: 1.4;
     cursor: pointer;
   }
@@ -213,7 +211,7 @@
     outline: 2px solid var(--plan);
   }
   button.idea.on {
-    box-shadow: inset 3px 0 0 var(--acc);
+    box-shadow: var(--bar-acc);
   }
   /* Pfeil-Legende: kleiner Pfeil in der Farbe des Brettpfeils statt Bullet */
   .arr {
@@ -230,6 +228,21 @@
     color: #7fcf3a;
   }
   .op .arr {
+    color: #f2545b;
+  }
+  /* ruhiger Stichpunkt während der Linie, die Pfeile kommen erst am Ende */
+  .dot {
+    flex: none;
+    width: 0.375rem;
+    height: 0.375rem;
+    margin: 0 0.5625rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .me .dot {
+    color: #7fcf3a;
+  }
+  .op .dot {
     color: #f2545b;
   }
   .cont {

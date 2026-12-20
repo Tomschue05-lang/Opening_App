@@ -45,7 +45,7 @@
     height: 2.5rem;
     padding: 0 0.5rem 0 0.875rem;
     border: 1px solid var(--line);
-    border-radius: 999px;
+    border-radius: var(--r-pill);
     background: var(--panel);
     color: var(--mute);
     cursor: text;
@@ -62,9 +62,7 @@
   .search:focus-within {
     background: var(--bg);
     border-color: var(--acc);
-    box-shadow:
-      0 0.5rem 1.5rem -0.5rem rgb(0 0 0 / 0.18),
-      0 0 0 0.25rem color-mix(in srgb, var(--acc) 22%, transparent);
+    box-shadow: var(--shadow-menu), var(--ring-acc);
   }
   svg {
     flex: none;
@@ -98,9 +96,14 @@
     font: 600 0.6875rem var(--font);
     color: var(--mute);
     border: 1px solid var(--line);
-    border-radius: 0.375rem;
+    border-radius: var(--r-sm);
     padding: 0.125rem 0.375rem;
     background: var(--bg);
+  }
+  @media (pointer: coarse) {
+    kbd {
+      display: none;
+    }
   }
   .clear {
     min-height: 0;
@@ -108,11 +111,11 @@
     height: 1.625rem;
     padding: 0;
     justify-content: center;
-    border-radius: 999px;
+    border-radius: var(--r-pill);
     border: 0;
     background: color-mix(in srgb, var(--ink) 8%, transparent);
     color: var(--ink);
-    font-size: 1rem;
+    font-size: var(--fs-lg);
     line-height: 1;
     box-shadow: none;
   }

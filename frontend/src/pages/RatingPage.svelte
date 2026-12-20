@@ -2,6 +2,7 @@
   import { api } from '../lib/api';
   import { progress } from '../lib/progress.svelte';
   import { relDay } from '../lib/progress-core';
+  import { cellTitle, dueWithin, thisWeek, weekGrid } from '../lib/activity-core';
   import { analysisHref, chartScale, gameDelta, hasRating, lastPoints, openingRows, recentGames, trend } from '../lib/rating-view';
 
   let names = $state<Record<string, string>>({});
@@ -17,6 +18,15 @@
   const games = $derived(recentGames(progress.games, 10));
   const any = $derived(hasRating(progress));
   const nameOf = (id?: string) => (id ? (names[id] ?? id) : 'Ohne Opening');
+  // Aktivität (I14): Raster der letzten 12 Wochen
+  const grid = $derived(weekGrid(progress.activity ?? {}, 12));
+  const week = $derived(thisWeek(progress.activity ?? {}));
+  const due = $derived(dueWithin(progress, 7));
+  const total = $derived(grid.flat().reduce((n, c) => n + c.lines, 0));
+  const weekdays = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+  const monthOf = (day: string) => new Date(day + 'T12:00:00').toLocaleDateString('de-DE', { month: 'short' });
+  const monthLabel = (i: number) => ((i === 0 && monthOf(grid[1].at(0)!.day) === monthOf(grid[0][0].day)) || (i > 0 && monthOf(grid[i][0].day) !== monthOf(grid[i - 1][0].day)) ? monthOf(grid[i][0].day) : '');
+  const gridLabel = $derived(`Aktivität der letzten 12 Wochen: ${total} Linien. Diese Woche ${week.lines} Linien${week.cleanPct === null ? '' : `, ${week.cleanPct} % fehlerfrei`}.`);
   const sign = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${Math.abs(n)}` : '±0');
 
   // Liniengrafik: Breite folgt dem Container, Höhe fest
@@ -47,13 +57,33 @@
 
 <header class="page-head">
   <div class="row"><h1>Rating</h1></div>
-  <p class="sub">Deine Opening-Elo aus den Partien gegen Maia.</p>
+  <p class="sub">Dein Üben auf einen Blick und deine Opening-Elo aus den Partien gegen Maia.</p>
 </header>
+
+<section class="act" aria-labelledby="act-h">
+  <h2 id="act-h">Aktivität</h2>
+  <p class="week">
+    <span>Diese Woche: <strong>{week.lines} {week.lines === 1 ? 'Linie' : 'Linien'}</strong>{#if week.cleanPct !== null}, <strong>{week.cleanPct} %</strong> fehlerfrei{/if}</span>
+    <span class="mute">In den nächsten 7 Tagen fällig: <strong>{due}</strong></span>
+  </p>
+  <div class="heat" role="img" aria-label={gridLabel}>
+    <span></span>
+    {#each grid as col, i}<span class="mon" aria-hidden="true">{monthLabel(i)}</span>{/each}
+    {#each weekdays as wd, r}
+      <span class="wd" aria-hidden="true">{r % 2 === 0 ? wd : ''}</span>
+      {#each grid as col}
+        {@const c = col[r]}
+        <span class="cell l{c.level}" class:future={c.future} title={c.future ? undefined : cellTitle(c)}></span>
+      {/each}
+    {/each}
+  </div>
+  <div class="legend mute" aria-hidden="true">weniger <i class="cell l0"></i><i class="cell l1"></i><i class="cell l2"></i><i class="cell l3"></i><i class="cell l4"></i> mehr</div>
+</section>
 
 {#if !any}
   <div class="empty">
-    <p>Noch keine Partie gespielt. Sobald du gegen Maia gespielt hast, erscheint hier dein Verlauf.</p>
-    <a class="btn pri" href="#/play">Gegen Maia spielen <span class="arrow" aria-hidden="true">→</span></a>
+    <p>Noch keine Partie gegen Maia. Sobald du gespielt hast, erscheint hier deine Elo.</p>
+    <a class="btn" href="#/play">Gegen Maia spielen <span class="arrow" aria-hidden="true">→</span></a>
   </div>
 {:else}
   <section class="hero" aria-label="Aktuelle Elo">
@@ -152,13 +182,90 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 1rem;
-    padding: 1.5rem 0;
+    gap: var(--sp-3);
+    padding: var(--sp-2) 0;
     color: var(--mute);
   }
   .empty p {
     margin: 0;
     max-width: 38ch;
+  }
+  .week {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-1) var(--sp-5);
+    margin: 0 0 var(--sp-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .week strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .heat {
+    --cell: 1.625rem;
+    display: grid;
+    grid-template-columns: 1.5rem repeat(12, minmax(0, var(--cell)));
+    gap: 0.25rem;
+    max-width: 100%;
+    width: fit-content;
+  }
+  .mon,
+  .wd {
+    font-size: var(--fs-xs);
+    color: var(--mute);
+    line-height: 1;
+    align-self: center;
+    white-space: nowrap;
+    overflow: visible;
+  }
+  .mon {
+    padding-bottom: var(--sp-1);
+  }
+  .cell {
+    display: block;
+    aspect-ratio: 1;
+    border-radius: var(--r-xs);
+    box-shadow: var(--ring-line-in);
+    background: var(--panel);
+  }
+  .l1 {
+    background: color-mix(in srgb, var(--acc) 22%, var(--panel));
+  }
+  .l2 {
+    background: color-mix(in srgb, var(--acc) 45%, var(--panel));
+  }
+  .l3 {
+    background: color-mix(in srgb, var(--acc) 70%, var(--panel));
+  }
+  .l4 {
+    background: var(--acc);
+  }
+  .l1,
+  .l2,
+  .l3,
+  .l4 {
+    box-shadow: none;
+  }
+  .cell.future {
+    background: none;
+    box-shadow: none;
+  }
+  .legend {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-1);
+    margin-top: var(--sp-2);
+    font-size: var(--fs-xs);
+  }
+  .legend .cell {
+    width: 0.75rem;
+    aspect-ratio: 1;
+  }
+  @media (max-width: 600px) {
+    .heat {
+      --cell: 1.5rem;
+      gap: 0.1875rem;
+    }
   }
   .hero {
     display: flex;
@@ -184,7 +291,7 @@
   .trend small {
     font-weight: 400;
     color: var(--mute);
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
   }
   .up {
     color: var(--good);
@@ -194,7 +301,7 @@
   }
   .chart {
     border: 1px solid var(--line);
-    border-radius: 0.75rem;
+    border-radius: var(--r-md);
     background: var(--panel);
     padding: 0.5rem 0;
     min-height: 8rem;
@@ -258,7 +365,7 @@
   th {
     text-align: left;
     font-weight: 600;
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
     color: var(--mute);
   }
   th,
@@ -306,7 +413,7 @@
     }
     .gd {
       grid-column: 1 / -1;
-      font-size: 0.8125rem;
+      font-size: var(--fs-sm);
     }
     .games a {
       grid-column: 1 / -1;

@@ -26,7 +26,7 @@
 </div>
 
 {#if engineFailed}
-  <p class="msg">Die Engine konnte in diesem Browser nicht starten. Brett und Züge funktionieren trotzdem.</p>
+  <p class="msg">Keine Bewertung verfügbar: Die Engine startet in diesem Browser nicht. Brett und Züge funktionieren trotzdem.</p>
 {:else}
   {@const r = ana.result}
   <div class="evh">
@@ -39,6 +39,11 @@
   {#if ana.classification?.best}
     <p class="msg">Stockfish hätte {de(ana.classification.best)} gespielt ({(ana.classification.loss / 100).toFixed(1).replace('.', ',')} Bauern Verlust).</p>
   {/if}
+
+  <div class="thr">
+    <button class="pillbtn" onclick={() => ana.showThreat()} disabled={!ana.canThreat || ana.threatBusy}>{ana.threatBusy ? 'Rechnet …' : 'Was droht?'}</button>
+    {#if ana.threat}<span class="tt" class:real={ana.threat.real}>{ana.threat.text}</span>{/if}
+  </div>
 
   <label class="sw"><input type="checkbox" bind:checked={progress.settings.showEngine} onchange={save} /> Top-4-Züge von Stockfish anzeigen</label>
 
@@ -62,6 +67,28 @@
 {/if}
 
 <style>
+  .thr {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    flex-wrap: wrap;
+    margin: 0.5rem 0;
+  }
+  .pillbtn {
+    border-radius: 999px;
+    padding: 0.25rem 0.875rem;
+    cursor: pointer;
+  }
+  .pillbtn:disabled {
+    cursor: default;
+  }
+  .tt {
+    color: var(--mute);
+  }
+  .tt.real {
+    color: var(--bad);
+    font-weight: 600;
+  }
   .moves {
     display: flex;
     flex-wrap: wrap;
@@ -78,7 +105,7 @@
     all: unset;
     cursor: pointer;
     padding: 2px 0.375rem;
-    border-radius: 0.375rem;
+    border-radius: var(--r-sm);
   }
   .mv:hover {
     background: var(--accbg);
@@ -103,9 +130,9 @@
   }
   .cls {
     font-weight: 600;
-    border-radius: 0.5rem;
+    border-radius: var(--r-sm);
     padding: 2px 0.5rem;
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
   }
   .cls.best {
     background: color-mix(in srgb, var(--good) 18%, var(--bg));
@@ -140,7 +167,7 @@
     align-items: baseline;
     background: var(--bg);
     border: 1px solid var(--line);
-    border-radius: 0.625rem;
+    border-radius: var(--r-md);
     padding: 0.5rem 0.625rem;
     cursor: pointer;
   }
@@ -153,7 +180,7 @@
     font-variant-numeric: tabular-nums;
     min-width: 3.25rem;
     text-align: center;
-    border-radius: 0.375rem;
+    border-radius: var(--r-sm);
     padding: 1px 0.375rem;
     background: var(--panel);
   }
@@ -163,7 +190,7 @@
   .pv {
     grid-column: 1 / -1;
     color: var(--mute);
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
     overflow-wrap: anywhere;
   }
 </style>

@@ -1,0 +1,79 @@
+<script lang="ts">
+  // Linke Spalte der Trainingsseite: die Gruppe der Linie mit ihren Nachbar-Variationen zum Springen.
+  import type { Opening } from '../lib/api';
+  import { progress, variationPath } from '../lib/progress.svelte';
+
+  let { opening, current }: { opening: Opening; current: string } = $props();
+
+  const me = $derived(opening.variations.find((v) => v.id === current));
+  const group = $derived(opening.groups.find((g) => g.id === me?.group));
+  const list = $derived(opening.variations.filter((v) => !v.draft && v.group === me?.group));
+  const stars = (id: string) => progress.variations[`${opening.id}/${id}`]?.stars ?? 0;
+</script>
+
+{#if list.length > 1}
+  <nav class="nb" aria-label="Weitere Linien dieser Gruppe">
+    <h3>{group?.name || 'Weitere Linien'}</h3>
+    <ul>
+      {#each list as v}
+        <li>
+          <a href="#{variationPath(opening.id, v.id)}" class:on={v.id === current} aria-current={v.id === current ? 'page' : undefined}>
+            <span class="t">{v.title}</span>
+            <span class="s" aria-label="{stars(v.id)} von 3 Sternen">{#if stars(v.id)}{'★'.repeat(stars(v.id))}{/if}</span>
+          </a>
+        </li>
+      {/each}
+    </ul>
+  </nav>
+{/if}
+
+<style>
+  .nb {
+    margin-top: var(--sp-5);
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--line);
+  }
+  h3 {
+    margin: 0 0 var(--sp-2);
+    font-size: var(--fs-md);
+    font-weight: 600;
+    color: var(--mute);
+  }
+  ul {
+    list-style: none;
+    margin: 0 calc(-1 * var(--sp-2));
+    padding: 0;
+    display: grid;
+    gap: 0.125rem;
+    max-height: 13rem;
+    overflow-y: auto;
+  }
+  a {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--sp-2);
+    padding: var(--sp-1) var(--sp-2);
+    border-radius: var(--r-sm);
+    font-size: var(--fs-base);
+    line-height: 1.35;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  a:hover {
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+  }
+  a:focus-visible {
+    outline: 2px solid var(--plan);
+  }
+  a.on {
+    font-weight: 600;
+    background: var(--accbg);
+  }
+  .s {
+    flex: none;
+    font-size: var(--fs-sm);
+    color: var(--warn);
+    letter-spacing: -1px;
+  }
+</style>

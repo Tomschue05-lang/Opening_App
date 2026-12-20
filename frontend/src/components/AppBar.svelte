@@ -6,6 +6,8 @@
   import ThemeToggle from './ThemeToggle.svelte';
   import HelpDialog from './HelpDialog.svelte';
   import PillTabs from './PillTabs.svelte';
+  import { progress } from '../lib/progress.svelte';
+  import { dueVariations } from '../lib/progress-core';
 
   interface Item {
     label: string;
@@ -30,12 +32,81 @@
   const options = items.map((it) => ({ value: it.label, label: it.label, href: it.href, disabled: !it.enabled }));
   let helpOpen = $state(false);
   let helpBtn: HTMLButtonElement;
+
+  // Handy (< 760px): Menü-Button statt Tabs, Panel mit allen Bereichen
+  const due = $derived(dueVariations(progress).length);
+  let menuOpen = $state(false);
+  let menuBtn: HTMLButtonElement;
+  let panel: HTMLElement | undefined = $state();
+
+  function closeMenu(refocus = false) {
+    menuOpen = false;
+    if (refocus) menuBtn?.focus();
+  }
+  // beim Öffnen auf den aktiven (sonst ersten) Eintrag springen
+  $effect(() => {
+    if (!menuOpen || !panel) return;
+    (panel.querySelector<HTMLElement>('[aria-current]') ?? panel.querySelector<HTMLElement>('a'))?.focus();
+  });
+  // Seitenwechsel oder breites Fenster schließen das Menü
+  $effect(() => {
+    page;
+    menuOpen = false;
+  });
+  function onWindowKey(e: KeyboardEvent) {
+    if (menuOpen && e.key === 'Escape') {
+      e.stopPropagation();
+      closeMenu(true);
+    }
+  }
+  function onWindowPointer(e: PointerEvent) {
+    if (menuOpen && !(e.target as Element).closest('.menu-wrap')) closeMenu();
+  }
+  function onPanelKey(e: KeyboardEvent) {
+    const links = [...panel!.querySelectorAll<HTMLElement>('a')];
+    const i = links.indexOf(document.activeElement as HTMLElement);
+    const k = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: links.length - 1 }[e.key];
+    if (k === undefined) return;
+    e.preventDefault();
+    links[(k + links.length) % links.length].focus();
+  }
+  function onFocusOut(e: FocusEvent) {
+    // Fokus verlässt das Menü (z. B. Tab): schließen, ohne den Fokus zu stehlen
+    if (menuOpen && !(e.currentTarget as Element).contains(e.relatedTarget as Node | null) && e.relatedTarget) closeMenu();
+  }
 </script>
+
+<svelte:window onkeydown={onWindowKey} onpointerdown={onWindowPointer} onresize={() => innerWidth >= 760 && (menuOpen = false)} />
 
 <header class="appbar">
   <a class="brand" href="#/"><span class="mark" aria-hidden="true"></span>Opening-Trainer</a>
 
   <div class="seg"><PillTabs nav label="Bereiche" value={active} {options} /></div>
+
+  <div class="menu-wrap" onfocusout={onFocusOut}>
+    <button
+      bind:this={menuBtn}
+      class="menu-btn"
+      aria-expanded={menuOpen}
+      aria-controls="app-menu"
+      aria-haspopup="true"
+      onclick={() => (menuOpen = !menuOpen)}
+    >
+      <svg viewBox="0 0 16 16" aria-hidden="true">{#if menuOpen}<path d="m3.5 3.5 9 9m0-9-9 9" />{:else}<path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" />{/if}</svg>
+      <span>{menuOpen ? 'Schließen' : (items.find((it) => it.label === active)?.label ?? 'Menü')}</span>
+    </button>
+    {#if menuOpen}
+      <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+      <nav id="app-menu" class="panel" aria-label="Bereiche" bind:this={panel} onkeydown={onPanelKey}>
+        {#each items as it}
+          <a href={it.href} aria-current={it.label === active ? 'page' : undefined} onclick={() => closeMenu()}>
+            {it.label}
+            {#if it.href === '#/review' && due > 0}<span class="count" aria-label="{due} fällig">{due}</span>{/if}
+          </a>
+        {/each}
+      </nav>
+    {/if}
+  </div>
 
   <div class="right">
     <div class="bar-extra">{@render extra?.()}</div>
@@ -71,12 +142,12 @@
     font: 700 1.0625rem var(--font-head);
     color: var(--ink);
     text-decoration: none;
-    border-radius: 0.5rem;
+    border-radius: var(--r-sm);
   }
   .mark {
     width: 1.125rem;
     height: 1.125rem;
-    border-radius: 0.3rem;
+    border-radius: var(--r-xs);
     background: conic-gradient(var(--sq-dark) 0 25%, var(--sq-light) 0 50%, var(--sq-dark) 0 75%, var(--sq-light) 0);
   }
   .seg {
@@ -109,7 +180,7 @@
     place-items: center;
     width: 2.25rem;
     height: 2.25rem;
-    border-radius: 0.5rem;
+    border-radius: var(--r-sm);
     cursor: pointer;
     color: var(--ink);
   }
@@ -129,6 +200,89 @@
     stroke-width: 1.5;
     stroke-linecap: round;
     stroke-linejoin: round;
+  }
+  .menu-wrap {
+    display: none;
+    margin-right: auto;
+    min-width: 0;
+  }
+  .menu-btn {
+    min-height: 2.5rem;
+    padding: 0 0.875rem 0 0.75rem;
+    max-width: 100%;
+  }
+  .menu-btn span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .menu-btn svg {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+  .panel {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 0.25rem);
+    left: max(3vw, 1rem);
+    right: max(3vw, 1rem);
+    display: flex;
+    flex-direction: column;
+    padding: 0.375rem;
+    border-radius: var(--r-md);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-menu);
+  }
+  .panel a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2.75rem;
+    padding: 0 0.875rem;
+    border-radius: var(--r-sm);
+    color: var(--ink);
+    text-decoration: none;
+    font: 600 var(--fs-md) var(--font);
+  }
+  .panel a:hover {
+    background: color-mix(in srgb, var(--ink) 6%, transparent);
+  }
+  .panel a[aria-current] {
+    background: color-mix(in srgb, var(--acc) 12%, transparent);
+  }
+  .panel a:focus-visible {
+    outline: 3px solid var(--plan);
+    outline-offset: -3px;
+  }
+  .count {
+    min-width: 1.5rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: var(--r-pill);
+    background: var(--ink);
+    color: var(--bg);
+    font-size: var(--fs-sm);
+    text-align: center;
+  }
+  @media (max-width: 759px) {
+    .seg {
+      display: none;
+    }
+    .menu-wrap {
+      display: block;
+    }
+    .appbar {
+      position: relative;
+      gap: 0.75rem;
+    }
+    .right {
+      gap: 0.5rem;
+    }
   }
   @media (max-width: 900px) {
     .appbar {

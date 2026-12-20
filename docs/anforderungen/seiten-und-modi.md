@@ -102,7 +102,7 @@ Wunsch des Nutzers: Ein Opening „perfektionieren“, also jede Variante einmal
 - **Fehlerfrei bis zum Ende = perfekt.** Das Datum wird gespeichert. Fortschritt als „Perfekt 7 / 11“ mit einem Punkt je Variante.
 - Variationen und Opening-Kacheln zeigen den Perfekt-Status (Symbol, keine Pille).
 
-### 4.8 Zuletzt geübt und Wiederholung 🟡 (B2 ✅, C3 offen)
+### 4.8 Zuletzt geübt und Wiederholung ✅
 - **Zuletzt geübt:** Für jedes Opening und jede Variation wird angezeigt, wann sie zuletzt geübt wurde, als „heute“, „gestern“, „vor 3 Tagen“, „vor 2 Wochen“ oder „noch nie geübt“ (Startseite, Opening-Seite, Trainingsseite). Gezählt wird jeder abgeschlossene Durchgang in jedem Modus. Nach mehr als 14 Tagen erscheint der Hinweis „auffrischen“.
 - **Heute fällig (verteilte Wiederholung):** Jede gespielte Variation bekommt einen nächsten Termin. Stufen 1, 3, 7, 14, 30, 60, 120 Tage. Fehlerfrei: eine Stufe hoch; 1–2 Fehler oder Tipps: Stufe bleibt; mehr Fehler: zurück auf 1 Tag.
 - Die Startseite zeigt, wie viele Linien heute fällig sind. „Wiederholen“ spielt jede fällige Variation **genau einmal** in zufälliger Reihenfolge, mit verborgenem Titel.
@@ -116,7 +116,7 @@ Die Modi folgen bewährten Lerntechniken. Neue Funktionen sollen mindestens eine
 - **Erst ein Beispiel, dann selbst:** Neue Linien kann man sich zuerst ansehen (4.10).
 - **Prüfung ohne Hilfe:** Perfektionieren und das Spiel gegen Maia zeigen, ob es wirklich sitzt (4.7, 7).
 
-### 4.10 Schwachstellen, Ansehen, Plan-Quiz 🟡 (C4 und C5 ✅, C6 offen)
+### 4.10 Schwachstellen, Ansehen, Plan-Quiz ✅
 - **Schwachstellen üben:** Jeder falsche Zug wird mit seiner Stelle gezählt, ein späterer richtiger Zug zählt ihn wieder herunter. Am Ende einer Linie steht „Noch unsicher: …“; auf der Opening-Seite startet „Schwachstellen üben“ die Variationen direkt vor den unsicheren Zügen.
 - **Erst ansehen:** Noch nie gespielte Variationen kann man zuerst Zug für Zug mit Erklärung und Pfeilen ansehen, ohne Wertung. Danach „Jetzt selbst spielen“.
 - **Ansehen als Standard für neue Linien** ⬜ (Wunsch des Nutzers, 19.12.2026, Task H4):

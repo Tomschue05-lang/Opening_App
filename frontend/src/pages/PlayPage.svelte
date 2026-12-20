@@ -4,19 +4,22 @@
   import { onDestroy, onMount, untrack } from 'svelte';
   import { Chess } from 'chess.js';
   import type { Key } from '@lichess-org/chessground/types';
-  import { api, type OpeningOverview, type Side, type TreeNode } from '../lib/api';
+  import { api, toApiError, type OpeningOverview, type Side, type TreeNode } from '../lib/api';
   import { START_FEN, de, dests, moveNo, promotionFor, tryMove, uciMove } from '../lib/chess';
   import { engine, fmtScore, scoreNum } from '../lib/engine';
   import { progress, recordGame, save } from '../lib/progress.svelte';
   import type { GameResultData } from '../lib/rating';
   import GameResult from '../components/GameResult.svelte';
+  import ErrorNotice from '../components/ErrorNotice.svelte';
   import { play, preload, soundFor } from '../lib/sound';
   import { playApi } from '../lib/play-api';
-  import { countOwn, cpForMe, deviatedBy, endReason, markOf, nameOf, repertoireReplies, treeDepth, type EndReason } from '../lib/play-core';
+  import { countOwn, cpForMe, deviatedBy, endReason, markOf, repertoireReplies, treeDepth, type EndReason } from '../lib/play-core';
   import type { Badge } from '../lib/shapes';
   import { MAX_PLIES, type BookLine, type FinishedGame, type MaiaStatus } from '../lib/play-types';
   import Board from '../components/Board.svelte';
   import EloSlider from '../components/EloSlider.svelte';
+  import OpeningName from '../components/OpeningName.svelte';
+  import { openAnalysis } from '../lib/analysis-game';
   import OpeningPicker from '../components/OpeningPicker.svelte';
   import PillTabs from '../components/PillTabs.svelte';
 
@@ -59,7 +62,7 @@
       statusErr = '';
       if (!status.available || status.ready) stopPoll();
     } catch (e) {
-      statusErr = String(e);
+      statusErr = toApiError(e).message;
       stopPoll();
     }
   }
@@ -68,18 +71,23 @@
     poll = undefined;
   }
 
-  onMount(() => {
-    preload();
+  function loadOpenings() {
     api
       .openings()
       .then((r) => {
+        statusErr = '';
         openings = r.openings;
         const known = new Set(r.openings.filter((o) => o.variation_count > 0).map((o) => o.id));
         const start = s.playSelection.length ? s.playSelection : [...known];
         selected = start.filter((id) => known.has(id));
       })
-      .catch((e) => (statusErr = String(e)))
+      .catch((e) => (statusErr = toApiError(e).message))
       .finally(() => (loadedOpenings = true));
+  }
+
+  onMount(() => {
+    preload();
+    loadOpenings();
     // Modell im Hintergrund vorladen, damit der erste Zug nicht hängt
     refresh().then(() => {
       if (status?.available && !status.ready) {
@@ -184,7 +192,7 @@
     try {
       l = await playApi.book(sans);
     } catch (e) {
-      if (t === token) fail(`Buch nicht erreichbar: ${e}`);
+      if (t === token) fail(toApiError(e).message);
       return;
     }
     if (t !== token) return;
@@ -245,7 +253,7 @@
       if (!m) return fail('Der Gegner hat einen unerlaubten Zug geliefert.');
       await afterMove(m, false);
     } catch (e) {
-      if (t === token) fail(String(e).replace(/^Error: /, ''));
+      if (t === token) fail(toApiError(e).message);
     }
   }
 
@@ -347,8 +355,10 @@
     });
     return out;
   });
-  // Der Eröffnungsname kommt vorerst aus /api/book/line; nach dem Merge ersetzt ihn OpeningName.svelte (Task H2).
-  const openingName = $derived(nameOf(line));
+  function analyse() {
+    if (!result) return;
+    openAnalysis({ moves: result.moves, side: result.side, title: `Gegen Maia, ${result.eloOpp}`, startPly: result.theoryEnd ?? undefined });
+  }
 
   function reasonText(r?: EndReason) {
     return r === 'theory' ? 'Die Theorie ist zu Ende.' : r === 'mate' ? 'Matt.' : r === 'draw' ? 'Remis.' : r === 'limit' ? `Nach ${MAX_PLIES} Halbzügen beendet.` : '';
@@ -396,10 +406,11 @@
     </header>
 
     {#if statusErr}
-      <p class="fb bad">Das Backend ist nicht erreichbar ({statusErr}). Läuft <code>uv run trainer</code>?</p>
+      <ErrorNotice text={statusErr} onretry={() => { statusErr = ''; loadOpenings(); refresh(); }} />
     {:else if status && !status.available}
       <div class="note" role="status">
         <p><strong>Maia ist nicht verfügbar.</strong> {status.reason}</p>
+        <p><button type="button" class="retry" onclick={refresh}>Nochmal</button></p>
       </div>
     {:else if loadingModel}
       <p class="load" role="status"><span class="spin" aria-hidden="true"></span> Maia wird geladen{status?.loading ? ' (beim ersten Mal lädt das Modell, ca. 280 MB)' : ''} …</p>
@@ -443,7 +454,7 @@
         <li><span class="lg"><svg viewBox="0 0 16 16"><path d={BOOK} /></svg></span> anderer Buchzug</li>
       </ul>
       {#if phase === 'result' && rated}
-        <div aria-live="polite"><GameResult result={rated} /></div>
+        <div aria-live="polite"><GameResult result={rated} onAnalyse={analyse} /></div>
       {:else if phase === 'result' && result}
         <div class="res" aria-live="polite">
           <h3>Ergebnis</h3>
@@ -454,6 +465,7 @@
             <dd>{result.ownBookMoves} von {result.ownMovesUntilTheoryEnd} <span class="mute">davon {result.ownRepertoireMoves} im Repertoire</span></dd>
           </dl>
           <p>{theoryText}</p>
+          <p><button class="pri" onclick={analyse}>Zur Analyse</button></p>
         </div>
       {/if}
     </aside>
@@ -477,7 +489,7 @@
               <span class="plabel">Eröffnung</span>
               <span class="pcount">{Math.ceil(sans.length / 2)}. Zug</span>
             </div>
-            <p class="oname" class:empty={!openingName}>{openingName || (sans.length ? 'Keine bekannte Eröffnung' : 'Noch kein Zug')}</p>
+            <OpeningName moves={sans} ply={sans.length} />
           </header>
           <div class="scroll">
             <ol class="mtable" aria-label="Gespielte Züge">
@@ -520,22 +532,10 @@
 {/if}
 
 <style>
-  .setup {
-    max-width: 64rem;
-    margin-inline: auto;
-  }
-  .crumbs {
-    color: var(--mute);
-    margin-bottom: 0.75rem;
-    font-size: 0.875rem;
-  }
-  .crumbs a {
-    color: var(--acc);
-  }
   .note {
     margin: 0 0 1.5rem;
     padding: 1rem 1.25rem;
-    border-radius: 0.75rem;
+    border-radius: var(--r-md);
     background: var(--panel);
     border: 1px solid var(--line);
   }
@@ -571,12 +571,12 @@
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
     gap: 1.75rem 2.5rem;
     padding: 1.5rem;
-    border-radius: 1.25rem;
+    border-radius: var(--r-lg);
     margin-bottom: 2.5rem;
   }
   .opt h3 {
     margin: 0 0 0.75rem;
-    font-size: 0.9375rem;
+    font-size: var(--fs-base);
     color: var(--mute);
     font-weight: 600;
   }
@@ -587,7 +587,7 @@
     margin: 0 0 0.25rem;
   }
   .sub.small {
-    font-size: 0.9375rem;
+    font-size: var(--fs-base);
     margin-bottom: 1.25rem;
   }
 
@@ -609,7 +609,7 @@
     grid-area: left;
     align-self: stretch;
     padding: 1.5rem;
-    border-radius: 1.25rem;
+    border-radius: var(--r-lg);
     background: var(--panel);
     min-width: 0;
   }
@@ -639,7 +639,7 @@
     }
   }
   .bwrap {
-    border-radius: 0 0 0.5rem 0.5rem;
+    border-radius: 0 0 var(--r-sm) var(--r-sm);
     overflow: hidden;
   }
   .who {
@@ -647,11 +647,11 @@
     align-items: center;
     gap: 0.5rem;
     margin: 0 0 0.5rem;
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
     color: var(--mute);
   }
   .piece {
-    font-size: 1.25rem;
+    font-size: var(--fs-xl);
     line-height: 1;
     color: var(--ink);
   }
@@ -663,7 +663,7 @@
   .intro {
     margin: 0 0 1rem;
     color: var(--mute);
-    font-size: 0.9375rem;
+    font-size: var(--fs-base);
   }
   .legend {
     list-style: none;
@@ -671,7 +671,7 @@
     padding: 0;
     display: grid;
     gap: 0.5rem;
-    font-size: 0.9375rem;
+    font-size: var(--fs-base);
   }
   .legend li {
     display: flex;
@@ -705,7 +705,7 @@
   }
   .res h3 {
     margin: 0 0 0.625rem;
-    font-size: 1.0625rem;
+    font-size: var(--fs-lg);
   }
   .res dl {
     display: grid;
@@ -714,13 +714,13 @@
   }
   .res dt {
     color: var(--mute);
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
     margin-top: 0.5rem;
   }
   .res dd {
     margin: 0;
     font-weight: 600;
-    font-size: 1.125rem;
+    font-size: var(--fs-lg);
     font-variant-numeric: tabular-nums;
   }
   .res p {
@@ -729,7 +729,7 @@
   .mute {
     color: var(--mute);
     font-weight: 400;
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
   }
 
   /* Sprechblase über dem Brett */
@@ -740,7 +740,7 @@
     height: 4rem;
     overflow-y: auto;
     padding: 0.5rem 0.875rem;
-    border-radius: 0.75rem 0.75rem 0 0;
+    border-radius: var(--r-md) var(--r-md) 0 0;
     background: var(--panel);
     line-height: 1.3;
   }
@@ -799,7 +799,7 @@
     contain: size;
     padding: 0.375rem;
     background: var(--panel);
-    border-radius: 1.25rem;
+    border-radius: var(--r-lg);
     overflow: hidden;
   }
   .panelin {
@@ -807,7 +807,7 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
-    border-radius: 1rem;
+    border-radius: var(--r-lg);
     background: var(--bg);
   }
   .phead {
@@ -819,22 +819,13 @@
   .pline {
     display: flex;
     justify-content: space-between;
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
     color: var(--mute);
   }
   .pcount {
     font-weight: 600;
     color: var(--ink);
     font-variant-numeric: tabular-nums;
-  }
-  .oname {
-    margin: 0 0 0.375rem;
-    font-weight: 600;
-    line-height: 1.3;
-  }
-  .oname.empty {
-    color: var(--mute);
-    font-weight: 400;
   }
   .scroll {
     flex: 1;
@@ -853,17 +844,17 @@
     grid-template-columns: 2.5rem 1fr 1fr;
     align-items: center;
     min-height: 2.5rem;
-    font-size: 1.125rem;
+    font-size: var(--fs-lg);
   }
   .mtable li.none {
     grid-template-columns: 2.5rem 1fr;
     color: var(--mute);
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
   }
   .mtable .no {
     color: var(--mute);
     padding-left: 0.625rem;
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
   }
   .mtable .mv {
     display: inline-flex;
@@ -896,7 +887,7 @@
     justify-content: center;
     min-height: 2.5rem;
     padding: 0;
-    border-radius: 0.625rem;
+    border-radius: var(--r-md);
     border-color: transparent;
     background: none;
     box-shadow: none;

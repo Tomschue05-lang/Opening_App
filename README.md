@@ -85,6 +85,20 @@ Das Backend kann die öffentlichen Partien eines chess.com-Kontos laden und Open
 - Zuordnung: zuerst zum eigenen Repertoire (meiste Halbzüge, mindestens 3, passende Seite), sonst Name aus dem Buch bzw. von chess.com.
 - Tests laufen ohne Netz (`tests/test_chesscom.py`).
 
+### Alle Partien einmal analysieren
+
+Die Genauigkeit im Opening wird je Partie einmal gerechnet und dauerhaft in `<Zwischenspeicher>/<name>/analysis.json` gespeichert (`GET`/`POST /api/chesscom/<name>/analysis`). Die Seite „Meine Partien“ nutzt diese Ergebnisse und rechnet im Browser nur, was noch fehlt. Alles auf einmal, ohne Browser:
+
+```bash
+cd frontend && npm install && cd ..   # einmalig: Stockfish (WASM) aus dem npm-Paket
+uv run trainer chesscom-analyze <name>
+```
+
+- Lädt zuerst alle Monate von chess.com, dann rechnet Stockfish 19 Lite (dieselbe WASM-Datei wie im Browser, über Node) mit Tiefe 12 und mehreren Prozessen parallel. Braucht Node.js.
+- Schon analysierte Partien werden übersprungen: Strg+C bricht ab, derselbe Befehl macht weiter.
+- Optionen: `--months 12`, `--time-classes blitz,rapid`, `--jobs 4`, `--limit 100`, `--no-sync`.
+- Ergebnisse tragen eine Version (Tiefe und Formel). Ändert sie sich, wird neu gerechnet. Die Formel ist in Python und TypeScript gleich, geprüft über `frontend/src/lib/accuracy-vectors.json`.
+
 ## Entwicklung
 
 Zwei Terminals:
@@ -95,6 +109,16 @@ cd frontend && npm run dev           # Frontend mit Hot Reload auf :5173 (leitet
 ```
 
 Frontend-Tests (`cd frontend && npm test`) brauchen ein laufendes Backend (Standard: `http://127.0.0.1:8000`, sonst `API=…` setzen).
+
+## Rauchtest im Browser
+
+Playwright (Chromium, headless, stumm) öffnet alle Seiten und prüft Konsolenfehler, spielt in einer Variation drei richtige Züge und einen falschen, prüft die Handy-Breite (390×844) und den Hell/Dunkel-Schalter. Der Trainer startet dafür selbst auf Port 8147 (`E2E_PORT` ändert ihn, nie 8000); fehlt `frontend/dist`, wird gebaut.
+
+```bash
+cd frontend
+npx playwright install chromium   # einmalig
+npm run e2e
+```
 
 ## Aufbau
 

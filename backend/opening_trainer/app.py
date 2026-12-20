@@ -7,28 +7,55 @@ import random
 from pathlib import Path
 
 import chess
-from fastapi import BackgroundTasks, FastAPI, HTTPException, Query
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request
+from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import FileResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
 from pydantic import BaseModel, Field
 
-from . import chesscom, llm, maia
+from . import accuracy as acc_store
+from . import chesscom, custom_lines, llm, maia, progress_store, security
 from .book import Book
-from .content import Issue, build_tree, load_all
+from .cache import ContentCache
+from .content import build_tree
 
 ROOT = Path(__file__).resolve().parents[2]
 CONTENT_DIR = ROOT / "content"
 FRONTEND_DIST = ROOT / "frontend" / "dist"
 
 
+class CustomLineRequest(BaseModel):
+    opening: str = Field(min_length=1, max_length=64)
+    variation: str | None = Field(None, max_length=120)
+    moves: list[str] = Field(min_length=1, max_length=custom_lines.MAX_PREFIX)  # SAN bis inkl. Gegnerzug
+    count: int = Field(0, ge=0, le=100000)  # so oft kam die Abweichung vor (für den Einleitungstext)
+
+
 class BookLineRequest(BaseModel):
-    moves: list[str]
+    moves: list[str] = Field(max_length=600)  # Halbzüge
 
 
 class SyncRequest(BaseModel):
     months: int = Field(6, ge=0, le=240)  # 0 = alle Monate
     time_classes: list[str] = Field(default_factory=lambda: list(chesscom.DEFAULT_TIME_CLASSES), max_length=4)
+
+
+class MoveAccIn(BaseModel):
+    ply: int = Field(ge=0, le=1000)
+    san: str = Field(min_length=1, max_length=acc_store.MAX_SAN_LEN)
+    acc: float = Field(ge=0, le=100)
+
+
+class AccuracyIn(BaseModel):
+    id: str = Field(min_length=1, max_length=acc_store.MAX_ID_LEN)
+    accuracy: float = Field(ge=0, le=100)
+    perMove: list[MoveAccIn] = Field(max_length=acc_store.MAX_OPENING_MOVES)  # noqa: N815 (wie im Frontend)
+
+
+class AnalysisSave(BaseModel):
+    version: str = Field(max_length=40)
+    results: list[AccuracyIn] = Field(max_length=acc_store.MAX_RESULTS_PER_REQUEST)
 
 
 class ChatRequest(BaseModel):
@@ -38,12 +65,12 @@ class ChatRequest(BaseModel):
 
 
 class MaiaMoveRequest(BaseModel):
-    fen: str
-    elo: int = 1500  # Elo des Gegners (Maia, zieht jetzt)
-    elo_self: int = 1500  # Elo des Lernenden
+    fen: str = Field(max_length=120)
+    elo: int = Field(1500, ge=0, le=4000)  # Elo des Gegners (Maia, zieht jetzt)
+    elo_self: int = Field(1500, ge=0, le=4000)  # Elo des Lernenden
     temperature: float = Field(1.0, ge=0, le=2)
-    restrict: list[str] | None = None  # erlaubte Antworten (UCI, SAN geht auch)
-    weights: dict[str, float] | None = None  # nur vor Halbzug 10: Gewichte für restrict
+    restrict: list[str] | None = Field(None, max_length=100)  # erlaubte Antworten (UCI, SAN geht auch)
+    weights: dict[str, float] | None = Field(None, max_length=100)  # nur vor Halbzug 10: Gewichte für restrict
     seed: int | None = None  # für reproduzierbare Wahl (Tests)
 
 
@@ -67,29 +94,45 @@ def _with_san(board: chess.Board, probs: list[tuple[str, float]], n: int = 5) ->
     ]
 
 
-def create_app(content_dir: Path = CONTENT_DIR, frontend_dist: Path = FRONTEND_DIST) -> FastAPI:
+def create_app(
+    content_dir: Path = CONTENT_DIR,
+    frontend_dist: Path = FRONTEND_DIST,
+    custom_dir: Path | None = None,
+    line_sources=None,
+) -> FastAPI:
+    """``custom_dir``: eigene Linien (Standard ``data/eigene-linien``); ``line_sources(openings)`` liefert die
+    Quellen für neue Linien (Standard Repertoire, Lichess-Meister, Stockfish; in Tests ersetzt)."""
     app = FastAPI(title="Opening-Trainer")
-    book = Book(content_dir)
+    custom_dir = custom_dir if custom_dir is not None else custom_lines.lines_dir()
+    line_sources = line_sources or custom_lines.default_sources
+    security.install(app)
+    app.add_middleware(GZipMiddleware, minimum_size=1000)
+    app.include_router(progress_store.router)
+    book = Book(content_dir, custom_dir=custom_dir)
+    # Im Speicher gehalten; Dateiänderungen in content/ oder den eigenen Linien ändern die Signatur.
+    cache = ContentCache(content_dir, custom_dir)
+    app.state.content_cache = cache
+    openings_data = cache.openings
 
-    def openings_data():
-        # Bei jedem Aufruf neu laden: Änderungen an content/ sind sofort sichtbar.
-        issues: list[Issue] = []
-        return load_all(content_dir, issues), issues
+    def cached_json(key, build):
+        return Response(cache.json_bytes(key, build), media_type="application/json")
 
     @app.get("/api/openings")
     def list_openings():
-        data, issues = openings_data()
-        return {
-            "openings": [o.overview() for o in data.values()],
-            "errors": [str(i) for i in issues if i.level == "error"],
-        }
+        return cached_json(
+            "list",
+            lambda data, issues: {
+                "openings": [o.overview() for o in data.values()],
+                "errors": [str(i) for i in issues if i.level == "error"],
+            },
+        )
 
     @app.get("/api/openings/{oid}")
     def get_opening(oid: str):
         data, _ = openings_data()
         if oid not in data:
             raise HTTPException(404, f"Opening {oid!r} nicht gefunden")
-        return data[oid].to_dict()
+        return cached_json(("opening", oid), lambda d, _i: d[oid].to_dict())
 
     @app.get("/api/mixed")
     def mixed(opening: str | None = None, openings: str | None = None, variations: str | None = None):
@@ -120,8 +163,8 @@ def create_app(content_dir: Path = CONTENT_DIR, frontend_dist: Path = FRONTEND_D
             ]
         else:
             chosen = [v for o in data.values() for v in o.variations]
-        return {
-            "trees": {s: build_tree(chosen, s) for s in ("w", "b")},
+        return cached_json(("mixed", tuple(v.opening + "/" + v.id for v in chosen)), lambda d, _i: {
+            "trees": {s: build_tree(chosen, s, {o.id: o.stats for o in data.values()}) for s in ("w", "b")},
             "counts": {s: sum(v.side == s for v in chosen) for s in ("w", "b")},
             "variations": {
                 f"{v.opening}/{v.id}": {
@@ -132,7 +175,7 @@ def create_app(content_dir: Path = CONTENT_DIR, frontend_dist: Path = FRONTEND_D
                 }
                 for v in chosen
             },
-        }
+        })
 
     @app.post("/api/book/line")
     def book_line(req: BookLineRequest):
@@ -141,6 +184,40 @@ def create_app(content_dir: Path = CONTENT_DIR, frontend_dist: Path = FRONTEND_D
             return book.line(req.moves)
         except ValueError as e:
             raise HTTPException(400, str(e)) from e
+
+    # ───────── Eigene Linien aus „Meine Partien“ (I6)
+
+    @app.post("/api/custom-lines")
+    def custom_line_create(req: CustomLineRequest):
+        """Antwort auf eine Abweichung des Gegners suchen und als eigene Linie speichern.
+
+        Gleiche Zugfolge = gleiche Linie (``created: false``). 400 bei illegalen Zügen oder wenn die Folge nicht mit
+        dem Gegnerzug endet, 404 bei unbekanntem Opening, 503 wenn keine Quelle eine Antwort kennt.
+        """
+        data, _ = openings_data()
+        o = data.get(req.opening)
+        if o is None:
+            raise HTTPException(404, f"Opening {req.opening!r} nicht gefunden")
+        sources = line_sources(data)
+        try:
+            return custom_lines.create_line(custom_dir, o, req.moves, sources, req.variation, req.count)
+        except custom_lines.LineError as e:
+            raise HTTPException(400, str(e)) from e
+        except custom_lines.NoAnswer as e:
+            raise HTTPException(503, str(e)) from e
+        finally:
+            for s in sources:
+                if hasattr(s, "close"):
+                    s.close()
+
+    @app.delete("/api/custom-lines/{oid}/{lid}")
+    def custom_line_delete(oid: str, lid: str):
+        try:
+            if not custom_lines.delete_line(custom_dir, oid, lid):
+                raise HTTPException(404, "Linie nicht gefunden")
+        except custom_lines.LineError as e:
+            raise HTTPException(400, str(e)) from e
+        return {"deleted": True}
 
     # ───────── chess.com (H5)
 
@@ -218,7 +295,7 @@ def create_app(content_dir: Path = CONTENT_DIR, frontend_dist: Path = FRONTEND_D
         cc_user(user)
         classes = cc_classes(time_classes)
         window = chesscom.cached_months(user) if months == 0 else chesscom.month_window(months)
-        games, missing = chesscom.classified_games(user, window, classes, book, content_dir)
+        games, missing = chesscom.classified_games(user, window, classes, book, content_dir, custom_dir)
         return games, missing, sorted(classes)
 
     @app.get("/api/chesscom/{user}/games")
@@ -233,6 +310,27 @@ def create_app(content_dir: Path = CONTENT_DIR, frontend_dist: Path = FRONTEND_D
         games, missing, classes = cc_games(user, months, time_classes)
         return {"user": user, "months": months, "time_classes": classes,
                 "missing_months": missing, **chesscom.summarize(games)}
+
+    @app.get("/api/chesscom/{user}/analysis")
+    def chesscom_analysis(user: str):
+        """Gespeicherte Genauigkeiten (I1), nur der aktuellen Version: id -> {v, accuracy, perMove}."""
+        cc_user(user)
+        results = acc_store.read_analysis(user)
+        return {"user": user, "version": acc_store.ACCURACY_VERSION, "count": len(results), "results": results}
+
+    @app.post("/api/chesscom/{user}/analysis")
+    def chesscom_analysis_save(user: str, req: AnalysisSave, request: Request):
+        """Im Browser gerechnete Genauigkeiten dauerhaft speichern (analysis.json im Cache-Ordner)."""
+        cc_user(user)
+        if int(request.headers.get("content-length") or 0) > acc_store.MAX_BODY_BYTES:
+            raise HTTPException(413, "Zu viele Daten auf einmal")
+        if req.version != acc_store.ACCURACY_VERSION:
+            raise HTTPException(409, f"Andere Version der Analyse: {req.version!r} statt {acc_store.ACCURACY_VERSION!r}")
+        try:
+            saved, total = acc_store.save_results(user, [r.model_dump() for r in req.results])
+        except acc_store.InvalidResult as e:
+            raise HTTPException(400, str(e)) from e
+        return {"saved": saved, "total": total}
 
     @app.get("/api/maia/status")
     def maia_status():

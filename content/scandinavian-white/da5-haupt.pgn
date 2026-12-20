@@ -1,0 +1,20 @@
+[Event "Skandinavisch mit Weiß: 3...Da5 Hauptlinie"]
+[Result "*"]
+
+1. e4 { [%hint Der Königsbauer zwei Felder.] }
+1... d5 2. exd5 { Nimm den Bauern. [%hint Schlag auf d5.] }
+2... Qxd5 3. Nc3 { Tempo auf die Dame. [%cal Gc3d5] [%hint Entwickle mit Angriff auf die Dame.] }
+3... Qa5 4. d4 { Zentrum. [%csl Yd4] [%hint Besetze das Zentrum.] }
+4... Nf6 5. Nf3 { [%hint Entwickle den Königsspringer.] }
+5... c6 6. Bc4 { Zielt auf f7. [%cal Gc4f7] [%hint Stell den Läufer auf die Diagonale nach f7.] }
+6... Bf5 7. Bd2 { Droht Sd5 mit Abzug. [%cal Gd2a5] [%hint Stell einen Läufer gegen die Dame a5.] }
+7... e6 8. Qe2 { Für die lange Rochade. [%cal Ge1c1] [%hint Mach den Weg für die lange Rochade frei.] }
+( 8. Nd5 { Auch gut: Tausch auf f6. } )
+8... Bb4 9. O-O-O { Turm sofort auf d1. [%hint Rochiere lang.] }
+9... Nbd7 10. a3 { Frag den Läufer. [%cal Ga3b4] [%hint Stell dem Läufer auf b4 eine Frage.] }
+10... Bxc3 11. Bxc3 { Mit Tempo auf die Dame. [%cal Gc3a5] [%hint Nimm mit dem Läufer zurück.] }
+( 11. bxc3? { Dxa3+ kostet einen Bauern. } )
+11... Qc7 12. Ne5 { Springer ins Zentrum. [%csl Ge5] [%cal Ge5f7] [%hint Stell den Springer auf das starke Zentrumsfeld.] }
+12... Nxe5 13. dxe5 { Raum am Königsflügel. [%hint Nimm mit dem Bauern zurück.] }
+13... Nd5 14. Bd2 { Läufer bleibt, Sd5 wird gefragt. [%cal Gc4d5] [%hint Zieh den Läufer zurück, er bleibt im Spiel.] }
+*

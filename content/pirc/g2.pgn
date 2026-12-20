@@ -6,15 +6,19 @@
 [Black "?"]
 [Result "*"]
 
-1. e4 d6 ( 1... e5 ) ( 1... c6 ) ( 1... c5 ) 2. d4 Nf6 ( 2... e5 ) ( 2... g6 ) ( 2... c6 ) 3. e5
-{ 3.e5: Weiß vertreibt den Springer schon im 3. Zug. Das sieht gefährlich aus, ist aber ungenau. }
-3... dxe5
-{ 3...dxe5! Erst tauschen. Nach 4.dxe5 kommen die Damen vom Brett, und der weiße König verliert das Rochaderecht. [%hint Schlag zuerst im Zentrum. Was passiert danach mit den Damen?] }
-( 3... Nd5 $6 { Spielbar (etwa +0,6), aber du verschenkst den Vorteil. } ) ( 3... Nfd7 $6
-{ Zu passiv. } ) 4. dxe5 Qxd1+ { 4...Dxd1+: Mit Schach, der König muss schlagen. } 5. Kxd1 Ng4
-{ 5...Sg4: Der Springer greift e5 und f2 zugleich an. [%hint Ein Springerzug greift zwei Ziele an: e5 und f2.] }
+1. e4 d6
+{ Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+( 1... e5 ) ( 1... c6 ) ( 1... c5 ) 2. d4 Nf6
+{ Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] } ( 2... e5 ) (
+2... g6 ) ( 2... c6 ) 3. e5 { Vertreibt den Springer, aber ungenau. [%cal Re5f6] } 3... dxe5
+{ Erst tauschen: Dann gehen die Damen. [%cal Gd8d1] [%hint Schlag zuerst im Zentrum. Was passiert danach mit den Damen?] }
+( 3... Nd5 $6 { Spielbar, aber du verschenkst den Vorteil. } ) ( 3... Nfd7 $6 { Zu passiv. } ) 4.
+dxe5 Qxd1+ { Mit Schach, der König muss schlagen. [%hint Tausch die Damen mit Schach.] } 5. Kxd1
+Ng4
+{ Greift e5 und f2 zugleich an. [%cal Gg4e5,Gg4f2] [%hint Ein Springerzug greift zwei Ziele an: e5 und f2.] }
 6. Ke1 Nxe5
-{ 6...Sxe5: Ein Bauer mehr, und Weiß kann nie mehr rochieren. Engine etwa −1,4. [%hint f2 ist gedeckt, das andere Ziel nicht.] }
-7. Nc3 Bd7 ( 7... Nbc6 ) ( 7... f6 ) ( 7... e6 ) 8. f4 Ng6
-{ 8...Sg6: Der Springer weicht aus und deckt e5 und f4 gegen weiße Vorstöße. } ( 8... Ng4 ) ( 8...
-Nec6 ) *
+{ Bauer mehr, Weiß kann nie mehr rochieren. [%csl Ye1] [%hint f2 ist gedeckt, das andere Ziel nicht.] }
+7. Nc3 Bd7 { Entwickeln, dann ...Sc6 und ...0-0-0. [%cal Gb8c6] [%hint Entwickle den Läufer c8.] }
+( 7... Nbc6 ) ( 7... f6 ) ( 7... e6 ) 8. f4 Ng6
+{ Weicht aus und deckt e5 und f4. [%cal Gg6e5,Gg6f4] [%hint Der Springer wird angegriffen. Wohin?] }
+( 8... Ng4 ) ( 8... Nec6 ) *

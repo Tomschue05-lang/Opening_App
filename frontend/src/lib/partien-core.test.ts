@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { fixtureAccuracy, fixtureGames } from './chesscom-fixture';
-import { aggregateOpenings, deviations, formatDate, inRange, moveLabel, practiceHref, score, sortRows, totals, wdl } from './partien-core';
+import { aggregateOpenings, canLearn, deviations, formatDate, inRange, moveLabel, practiceHref, score, sortRows, totals, wdl } from './partien-core';
 
 const games = fixtureGames();
 
@@ -49,6 +49,21 @@ describe('partien-core', () => {
     const d = deviations(games);
     expect(d.length).toBeGreaterThan(0);
     for (let i = 1; i < d.length; i++) expect(d[i - 1].count).toBeGreaterThanOrEqual(d[i].count);
+  });
+
+  it('merkt sich die Züge bis zur Abweichung', () => {
+    const d = deviations(games);
+    expect(d.length).toBeGreaterThan(0);
+    for (const x of d) expect(x.moves).toHaveLength(x.ply); // ply 1-basiert: inkl. abweichendem Zug
+  });
+
+  it('bietet „Antwort lernen“ nur bei Gegner-Abweichungen ab 2 Partien (I6)', () => {
+    const base = { by: 'opponent' as const, count: 2, ply: 3, moves: ['e4', 'd6', 'Nc3'] };
+    expect(canLearn(base)).toBe(true);
+    expect(canLearn({ ...base, by: 'me' })).toBe(false);
+    expect(canLearn({ ...base, count: 1 })).toBe(false);
+    expect(canLearn({ ...base, moves: undefined })).toBe(false);
+    expect(canLearn({ ...base, moves: ['e4'] })).toBe(false); // Züge passen nicht zur Stelle
   });
 
   it('formatiert Züge, Links und Datum', () => {

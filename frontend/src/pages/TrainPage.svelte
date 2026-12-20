@@ -4,40 +4,74 @@
   import { Chess } from 'chess.js';
   import type { Key } from '@lichess-org/chessground/types';
   import Board from '../components/Board.svelte';
+  import ErrorNotice from '../components/ErrorNotice.svelte';
   import EvalBar from '../components/EvalBar.svelte';
   import AnalysisPanel from '../components/AnalysisPanel.svelte';
   import ConceptPanel from '../components/ConceptPanel.svelte';
+  import NeighborList from '../components/NeighborList.svelte';
   import HelpDialog from '../components/HelpDialog.svelte';
   import PerfectProgress from '../components/PerfectProgress.svelte';
   import PillTabs from '../components/PillTabs.svelte';
   import OpeningName from '../components/OpeningName.svelte';
   import ChatPanel from '../components/ChatPanel.svelte';
   import { chatContext } from '../lib/chat';
-  import { api, variationTree, type MixedData, type Opening, type Side, type Summary, type Variation } from '../lib/api';
+  import { api, ApiError, toApiError, variationTree, type MixedData, type Opening, type Side, type Summary, type Variation } from '../lib/api';
   import { de, dests } from '../lib/chess';
   import { engine, type Score } from '../lib/engine';
+  import { requestWrongMove } from '../lib/wrong-move';
   import { Trainer } from '../lib/trainer.svelte';
   import { AnalysisBoard } from '../lib/analysis.svelte';
   import { lastSeen, progress, record, save, variationPath } from '../lib/progress.svelte';
   import { navigate } from '../lib/router.svelte';
   import { dueVariations, plyLabel, weakPlies, weakStart } from '../lib/progress-core';
   import { advance, buildQueue, current, type ReviewItem, type ReviewQueue } from '../lib/review-core';
+  import { advanceStep, buildSession, currentStep, noteLearned, orderedLines, pickNew, progressOf, type LearnItem, type LearnSession } from '../lib/learn-core';
+  import { isNeverPlayed } from '../lib/progress-core';
   import { endSession, inSession, nextInSession, sessionInfo } from '../lib/weak-session';
   import { concise, KIND_COLOR, type Shape } from '../lib/shapes';
+  import { checkGuess, parseQuiz } from '../lib/quiz-core';
   import { play, preload, soundFor } from '../lib/sound';
+  import { isEditableTarget, shortcutFor, type ShortcutAction, type ShortcutContext } from '../lib/shortcuts';
   import { dotStates, finishAttempt, isComplete, loadSession, openSession, pause, pickNext, position, restartSession, saveSession, selectionKey, summaryText, type PerfectSession } from '../lib/perfect-core';
   import { streakLine, streakWrong } from '../lib/streak.svelte';
 
-  let { openingId: openingIdProp, openingIds, variationId: variationIdProp, mixed = false, watch = false, ab, review = false, perfect }: { openingId?: string; openingIds?: string[]; variationId?: string; mixed?: boolean; watch?: boolean; ab?: number; review?: boolean; perfect?: string[] } = $props();
+  let { openingId: openingIdProp, openingIds, variationId: variationIdProp, mixed = false, watch: watchProp = false, ab, review: reviewProp = false, perfect, learn = false }: { openingId?: string; openingIds?: string[]; variationId?: string; mixed?: boolean; watch?: boolean; ab?: number; review?: boolean; perfect?: string[]; learn?: boolean } = $props();
 
   // Wiederholen (#/review): fällige Linien einzeln nacheinander; die aktuelle Linie ersetzt die Route-Parameter
-  let rq = $state<ReviewQueue | null>(untrack(() => (review ? buildQueue(dueVariations(progress)) : null)));
+  let rq = $state<ReviewQueue | null>(untrack(() => (reviewProp ? buildQueue(dueVariations(progress)) : null)));
   let revItem = $state<ReviewItem | null>(rq ? current(rq) : null);
-  const openingId = $derived(review ? revItem?.opening : openingIdProp);
-  const variationId = $derived(review ? revItem?.variation : variationIdProp);
-  const reviewEnd = $derived(review && !revItem);
+  // Neu lernen (#/lernen): nächste neue Linien als Ansehen, Üben, am Ende gemischte Abschluss-Runde; der Schritt ersetzt die Route-Parameter
+  let lq = $state<LearnSession | null>(null);
+  let lReady = $state(false);
+  let lCount = $state(0);
+  const lStep = $derived(learn && lq ? currentStep(lq) : null);
+  const lProg = $derived(learn && lq ? progressOf(lq) : null);
+  const watch = $derived(learn ? lStep?.phase === 'watch' : watchProp);
+  const review = $derived(reviewProp || lStep?.phase === 'recap');
+  const openingId = $derived(learn ? lStep?.opening : reviewProp ? revItem?.opening : openingIdProp);
+  const variationId = $derived(learn ? lStep?.variation : reviewProp ? revItem?.variation : variationIdProp);
+  const reviewEnd = $derived(reviewProp && !revItem);
+  const learnEnd = $derived(learn && lReady && !lStep);
+
 
   let error = $state('');
+  let reload = $state(0); // Zähler: „Nochmal“ lädt die Daten neu
+  $effect(() => {
+    if (!learn) return;
+    untrack(async () => {
+      try {
+        const ids = openingIdProp ? [openingIdProp] : (await api.openings()).openings.map((o) => o.id);
+        const lines: LearnItem[] = [];
+        for (const id of ids) lines.push(...orderedLines(await api.opening(id)));
+        const picked = pickNew(progress, lines);
+        lCount = picked.length;
+        lq = picked.length ? buildSession(picked) : null;
+      } catch (e) {
+        error = String(e);
+      }
+      lReady = true;
+    });
+  });
   let opening = $state<Opening | null>(null);
   let mixedData = $state<MixedData | null>(null);
   let openingNames = $state<Record<string, string>>({});
@@ -46,6 +80,15 @@
   let ana = $state<AnalysisBoard | null>(null);
   const reviewHidden = $derived(review && trainer?.phase !== 'done'); // Titel und Opening bleiben bis zum Ende verborgen
   let mode = $state<'train' | 'analysis'>('train');
+  // Plan-Quiz (C6): am Ende einer Linie zuerst den Plan als Pfeil zeichnen, dann zeigt die App ihn
+  let quizState = $state<'ask' | 'right' | 'shown'>('ask');
+  let quizWrong = $state(false);
+  let quizGuess = $state<Shape[]>([]); // selbst gezeichnete Pfeile (an das Brett gebunden)
+  const quiz = $derived(parseQuiz(variation?.quiz));
+  const quizActive = $derived(!!quiz && quizState === 'ask' && trainer?.phase === 'done' && mode === 'train' && !watch && !perfect && !review && !mixed);
+  // Plan-Quiz offen oder noch nicht dran: Pläne links bleiben verborgen, sonst verraten sie die Lösung
+  const hidePlans = $derived(!!quiz && mode === 'train' && !watch && !perfect && !review && !mixed && (trainer?.phase === 'play' || quizState === 'ask'));
+  const quizShapes = $derived(quiz && quizState !== 'ask' ? quiz.solution : null);
   let flipped = $state(false);
   let score = $state<Score | undefined>();
   let engineReady = $state(engine.isReady);
@@ -58,6 +101,9 @@
   let pCur = $state<Variation | null>(null);
   /** Keine Hilfen: Perfektionieren läuft (Versuch und Ergebnis). Ohne Tipps, Kommentare, Pfeile, Bewertungsleiste und KI-Chat; die Analyse danach ist frei. */
   const noAssist = $derived(!!perfect && mode === 'train');
+
+  /** Bewertungsleiste: nach Einstellung; beim Perfektionieren immer aus (gegen Maia gibt es sie nicht). */
+  const evalOn = $derived(!perfect && progress.settings.showEval);
 
   const offStatus = engine.onStatus(() => {
     engineReady = engine.isReady;
@@ -73,6 +119,8 @@
   // Daten laden, sobald sich die Route ändert
   $effect(() => {
     const [oid, vid, mx, oids, pids] = [openingId, variationId, mixed, openingIds, perfect];
+    reload;
+    void (lq?.idx ?? 0); // neuer Schritt beim Neu-Lernen: Linie neu aufbauen
     error = '';
     (async () => {
       try {
@@ -84,17 +132,18 @@
         } else if (oid && vid) {
           opening = await api.opening(oid);
           const v = opening.variations.find((x) => x.id === vid);
-          if (!v) throw new Error(`Variation ${vid} nicht gefunden`);
+          if (!v) throw new ApiError(404, '', 'Diese Linie gibt es nicht.');
           startVariation(v);
         } else if (pids) {
           await startPerfectSession(pids);
         }
       } catch (e) {
-        if (review && rq) {
+        if (reviewProp && rq) {
           revItem = advance(rq); // Linie gibt es nicht mehr: überspringen
           return;
         }
-        error = String(e);
+        const ae = toApiError(e);
+        error = ae.kind === 'not_found' ? 'Das gibt es nicht (mehr).' : ae.message;
       }
     })();
   });
@@ -112,6 +161,9 @@
 
   function startVariation(v: Variation) {
     variation = v;
+    quizState = 'ask';
+    quizWrong = false;
+    quizGuess = [];
     startTrainer(new Trainer(variationTree(v), { side: v.side, mixed: false, start: ab !== undefined ? Math.min(weakStart(ab), v.moves.length - 1) : v.start, bothSides: () => progress.settings.bothSides }));
     if (watch) trainer?.destroy(); // Ansehen: der Trainer liefert nur Seite und Brett, er spielt nicht mit
   }
@@ -129,20 +181,57 @@
   }
 
   // Bewertungsleiste im Training
-  $effect(() => {
-    if (!trainer || mode !== 'train' || noAssist) return;
-    const fen = watch ? (viewPos?.fen ?? trainer.fen) : trainer.fen;
+  function trainEval(fen: string) {
     const c = engine.cached(fen);
     if (c?.lines[0]) score = c.lines[0].score;
     engine.analyse(fen, { multipv: 1, depth: 16, movetime: 1200 }, (r) => {
       const now = watch ? viewPos?.fen : trainer?.fen;
       if (now === fen && mode === 'train' && r.lines[0]) score = r.lines[0].score;
     });
+  }
+  $effect(() => {
+    if (!trainer || mode !== 'train' || !evalOn) return;
+    const fen = watch ? (viewPos?.fen ?? trainer.fen) : trainer.fen;
+    untrack(() => trainEval(fen));
+  });
+
+  // Falscher Zug ohne gepflegte Alternative: Stockfish rechnet kurz nach und erklärt ihn (I4).
+  // Perfektionieren bekommt keine (der Trainer meldet dort keinen); ohne Engine bleibt das bisherige Feedback.
+  $effect(() => {
+    const t = trainer;
+    const w = t?.wrong;
+    if (!t || !w || mode !== 'train' || perfect || watch || engineFailed) return;
+    untrack(() =>
+      requestWrongMove(w.fen, w.uci, w.ref).then((r) => {
+        if (r) t.explainWrong(w.id, r);
+        // Die kurzen Suchen haben die Bewertungsleiste unterbrochen
+        if (trainer === t && evalOn && mode === 'train' && t.fen === w.fen && !engine.cached(w.fen)) trainEval(w.fen);
+      }),
+    );
   });
 
   // Bewertungsleiste in der Analyse
   $effect(() => {
     if (mode === 'analysis' && ana?.result?.lines[0]) score = ana.result.lines[0].score;
+  });
+
+  // Quiz bewerten: der zuletzt gezeichnete Pfeil wird grün (richtig) oder rot (falsch)
+  $effect(() => {
+    if (!quizActive || !quiz) return;
+    const res = checkGuess(quizGuess, quiz.solution);
+    if (res === 'none') return;
+    untrack(() => {
+      if (res === 'right') {
+        quizState = 'right';
+        quizWrong = false;
+        quizGuess = [];
+      } else {
+        const last = [...quizGuess].reverse().find((g) => g.dest)!;
+        if (!quizWrong) play('wrong');
+        quizWrong = true;
+        if (quizGuess.length !== 1 || quizGuess[0].color !== 'red') quizGuess = [{ ...last, color: 'red' }];
+      }
+    });
   });
 
   // Am Ende klappt die Übersicht links auf
@@ -155,7 +244,10 @@
     if (trainer?.phase !== 'done' || watch || perfect) return; // Perfektionieren speichert selbst (unten)
     const t = trainer;
     untrack(() => streakLine(t.errors, t.hints)); // blaue Flamme: nur ohne Fehler und Tipp
-    untrack(() => t.ends.forEach((e) => record(e.opening, e.variation, { stars: t.stars, errors: t.errors, hints: t.hints, mode: review ? 'review' : mixed ? 'mixed' : ab !== undefined ? 'weak' : 'train', wrongPlies: [...t.wrongPlies], rightPlies: [...t.rightPlies] })));
+    untrack(() => {
+      if (learn && lStep?.phase === 'train' && isNeverPlayed(progress, lStep.opening, lStep.variation)) noteLearned(progress); // zählt für das Tageslimit
+    });
+    untrack(() => t.ends.forEach((e) => record(e.opening, e.variation, { stars: t.stars, errors: t.errors, hints: t.hints, mode: lStep?.phase === 'recap' ? 'recap' : review ? 'review' : mixed ? 'mixed' : ab !== undefined ? 'weak' : 'train', wrongPlies: [...t.wrongPlies], rightPlies: [...t.rightPlies] })));
   });
 
   // Was am Ende gezeigt wird
@@ -188,7 +280,13 @@
 
   function next() {
     if (perfect) return perfectNext();
-    if (review && rq) {
+    if (learn && lq) {
+      trainer?.destroy();
+      trainer = null; // kein veralteter Stand beim Wechsel des Schritts
+      advanceStep(lq);
+      return;
+    }
+    if (reviewProp && rq) {
       revItem = advance(rq);
       return;
     }
@@ -221,7 +319,7 @@
         dests: dests(g),
         lastMove: ana.lastMove,
         check: g.isCheck(),
-        shapes: ideaShapes ?? (progress.settings.showEngine ? ana.engineShapes() : []),
+        shapes: ideaShapes ?? (progress.settings.showEngine ? ana.engineShapes() : ana.threatShapes()),
         badge: undefined,
         version: 0,
         premove: false,
@@ -251,7 +349,7 @@
       dests: dests(g),
       lastMove: trainer.lastMove,
       check: g.isCheck(),
-      shapes: ideaShapes ?? trainer.shapes,
+      shapes: ideaShapes ?? quizShapes ?? trainer.shapes,
       badge: trainer.badge,
       version: trainer.version,
       premove: !progress.settings.bothSides || !!perfect,
@@ -310,10 +408,42 @@
     }
   });
 
+  // Kürzel nur für Aktionen, die gerade als Button sichtbar und bedienbar sind
+  const assist = $derived(!!trainer && mode === 'train' && trainer.phase === 'play' && !noAssist && !quizActive && !watch);
+  const shortcutCtx = $derived<ShortcutContext>({
+    hint: assist && !!trainer?.userTurn && view === null,
+    showMove: assist && !!trainer?.userTurn && view === null,
+    watch: assist && !!variation && !review && !learn && trainer?.myMovesDone === 0 && view === null,
+    restart: !!trainer && !watch && !(perfect && trainer.phase === 'done'),
+    next: !!trainer && !watch && (mode === 'analysis' || trainer.phase === 'done' || (!!perfect && trainer.phase === 'failed')),
+    flip: true,
+    sound: true,
+    eval: !perfect,
+  });
+  function runShortcut(a: ShortcutAction) {
+    if (a === 'hint') trainer!.hint();
+    else if (a === 'showMove') trainer!.showMove();
+    else if (a === 'watch') navigate(`/o/${openingId}/v/${variationId}/ansehen`);
+    else if (a === 'restart') restart();
+    else if (a === 'next') next();
+    else if (a === 'flip') flipped = !flipped;
+    else if (a === 'sound') {
+      progress.settings.sound = !progress.settings.sound;
+      save();
+      if (progress.settings.sound) play('move');
+    } else progress.settings.showEval = !progress.settings.showEval, save();
+  }
+
   function onkey(e: KeyboardEvent) {
     const t = e.target as HTMLElement;
-    if (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (isEditableTarget(t) || e.altKey || e.ctrlKey || e.metaKey) return;
     if (helpOpen) return;
+    const sc = shortcutFor({ key: e.key, ctrlKey: e.ctrlKey, altKey: e.altKey, metaKey: e.metaKey, repeat: e.repeat, isComposing: e.isComposing, target: t }, shortcutCtx);
+    if (sc) {
+      e.preventDefault();
+      runShortcut(sc);
+      return;
+    }
     if (e.key === '?') {
       e.preventDefault();
       helpTrigger = document.activeElement as HTMLElement | null;
@@ -360,7 +490,7 @@
     if (!trainer || mode !== 'train') return null;
     if (watch && variation && view !== null) {
       const p = list[view - 1];
-      if (!p) return { kind: 'info' as const, title: 'Ansehen', ...concise(variation.intro), lead: concise(variation.intro).lead || 'Mit → geht es Zug für Zug durch die Linie.' };
+      if (!p) return { kind: 'info' as const, title: 'Ansehen', ...concise(variation.intro), lead: concise(variation.intro).lead || 'Mit → geht es Zug für Zug weiter.' };
       const own = p.color === trainer.side;
       return {
         kind: (own ? 'good' : 'info') as 'good' | 'info',
@@ -373,7 +503,7 @@
       return {
         kind: 'info' as const,
         title: p ? `Rückblick: ${Math.floor((view - 1) / 2) + 1}${p.color === 'w' ? '.' : '...'} ${de(p.san)}` : 'Rückblick: Ausgangsstellung',
-        lead: 'Mit → oder ↓ geht es zurück zur aktuellen Stellung.',
+        lead: 'Mit → oder ↓ zurück zur aktuellen Stellung.',
         rest: '',
       };
     }
@@ -386,7 +516,13 @@
       if (trainer.feedback?.kind !== 'good') return { kind: 'info' as const, title: 'Ohne Hilfen', lead: 'Der erste Fehler beendet den Versuch.', rest: '' };
     }
     const f = trainer.feedback;
+    if (quizActive && quiz) {
+      return quizWrong
+        ? { kind: 'bad' as const, title: 'Nicht ganz', lead: 'Probier einen anderen Pfeil oder lass dir den Plan zeigen.', rest: '' }
+        : { kind: 'info' as const, title: 'Plan-Quiz', lead: `${quiz.question} Zeichne ihn mit der rechten Maustaste.`, rest: '' };
+    }
     if (trainer.phase === 'done') {
+      if (quizState === 'right') return { kind: 'done' as const, title: 'Plan getroffen!', lead: 'Genau so geht es weiter.', rest: '' };
       return { kind: 'done' as const, title: 'Zugfolge geschafft!', ...concise(f?.kind === 'good' ? f.text : '') };
     }
     // Zum Start: die Aufgabe in einem Satz
@@ -394,7 +530,7 @@
       return { kind: 'info' as const, title: 'Deine Aufgabe', ...concise(variation.intro) };
     }
     if (!f) {
-      return { kind: 'info' as const, title: trainer.opponentThinking ? 'Der Gegner zieht …' : 'Du bist am Zug', lead: trainer.opponentThinking ? '' : 'Zieh eine Figur oder klick Figur und Zielfeld an.', rest: '' };
+      return { kind: 'info' as const, title: trainer.opponentThinking ? 'Der Gegner zieht …' : 'Du bist dran', lead: trainer.opponentThinking ? '' : 'Zieh eine Figur oder tippe Figur und Zielfeld an.', rest: '' };
     }
     return { kind: f.kind, title: f.title ?? '', ...concise(f.text) };
   });
@@ -425,7 +561,7 @@
   // Linke Spalte: Titel als Aufklapp-Menü mit Kernidee, Plänen und Fortsetzung
   let conceptOpen = $state(untrack(() => !perfect && !review)); // wie Entwurf C: Kernidee und Pläne sichtbar, außer wenn die Linie geheim ist
   let ideaShapes = $state<Shape[] | null>(null);
-  const conceptSummary = $derived(variation?.summary ?? finished?.summary);
+  const conceptSummary = $derived(variation?.summary ?? finished?.summary); // hidePlans blendet Pläne bei offenem Quiz aus
   const heading = $derived(
     mode === 'analysis'
       ? `Analyse${variation ? `: ${variation.title}` : finished ? `: ${finished.title}` : ''}`
@@ -561,11 +697,17 @@
 <svelte:window onkeydown={onkey} />
 
 {#if error}
-  <p class="fb bad">{error}</p>
+  <ErrorNotice text={error} onretry={() => reload++} />
 {:else if reviewEnd}
   <section class="revend">
     <h2>{rq?.items.length ? 'Alles wiederholt' : 'Nichts fällig'}</h2>
     <p>{rq?.items.length ? `${rq.items.length} ${rq.items.length === 1 ? 'Linie' : 'Linien'} geschafft. Die nächste Wiederholung kommt von selbst.` : 'Heute ist keine Linie zur Wiederholung dran.'}</p>
+    <a class="btn pri" href="#/">Zur Startseite</a>
+  </section>
+{:else if learnEnd}
+  <section class="revend">
+    <h2>{lCount ? 'Neu gelernt' : 'Nichts Neues'}</h2>
+    <p>{lCount ? `${lCount} ${lCount === 1 ? 'neue Linie' : 'neue Linien'} geschafft. Sie sind morgen zur Wiederholung dran.` : 'Heute gibt es keine neue Linie mehr. Das Tageslimit ist erreicht oder alles wurde schon geübt.'}</p>
     <a class="btn pri" href="#/">Zur Startseite</a>
   </section>
 {:else if trainer && board}
@@ -574,7 +716,8 @@
     <aside class="side left">
       <nav class="crumbs">
         <a href="#/">Openings</a>
-        {#if review}› <span>Wiederholen</span>{/if}
+        {#if reviewProp}› <span>Wiederholen</span>{/if}
+        {#if learn}› <span>Neu lernen</span>{/if}
         {#if !reviewHidden && opening?.parent}› <a href="#/o/{opening.parent}">{opening.parent_name}</a>{/if}
         {#if !reviewHidden && opening}› <a href="#/o/{opening.id}">{opening.name}</a>{/if}
         {#if mixed}› <span>Gemischt</span>{/if}
@@ -593,6 +736,7 @@
             {#each { length: trainer!.myMovesTotal } as _, i}<i class:f={i < trainer!.myMovesDone}></i>{/each}
           </div>
         {/if}
+        {#if lProg}<p class="sess">{lProg.phase === 'recap' ? 'Abschluss' : 'Neu'} {lProg.n} / {lProg.total}</p>{/if}
         {#if sessionPos}<p class="sess">Schwachstellen üben: Stelle {sessionPos.idx + 1} von {sessionPos.total}</p>{/if}
         {#if openingIds}
           <p class="pick">
@@ -614,10 +758,12 @@
           summary={conceptSummary}
           side={trainer.side}
           bind:open={conceptOpen}
-          arrows={mode === 'analysis' || trainer.phase === 'done' || (watch && view === plies)}
+          arrows={mode === 'analysis' || (trainer.phase === 'done' && !quizActive) || (watch && view === plies)}
           onshow={(sh) => (ideaShapes = sh)}
+          {hidePlans}
           {sub}
         />
+        {#if opening && variation && !review && !mixed && !perfect}<NeighborList {opening} current={variation.id} />{/if}
       {:else}
         <h2 class="title">{heading2}</h2>
         {@render sub()}
@@ -643,7 +789,9 @@
                 </span>
               {/if}
               {#if coach.lead}<span class="lead">{coach.lead}</span>{/if}
-              {#if coach.rest && !more}<button class="more" onclick={() => (more = true)}>mehr</button>{/if}
+              {#if coach.rest}
+                <button class="more" class:open={more} aria-expanded={more} aria-label={more ? 'Weniger anzeigen' : 'Mehr anzeigen'} onclick={() => (more = !more)}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 6.5l3 3 3-3" /></svg></button>
+              {/if}
             </p>
             {#if more}<p class="rest">{coach.rest}</p>{/if}
           </div>
@@ -663,24 +811,30 @@
       {/if}
 
       <div class="bwrap">
-        <Board {...board} orientation={flipped ? 'black' : 'white'} {onmove} />
+        <Board {...board} orientation={flipped ? 'black' : 'white'} {onmove} bind:drawn={quizGuess} />
       </div>
-      {#if !noAssist}<div class="evh"><EvalBar horizontal {score} turn={board.turnColor === 'white' ? 'w' : 'b'} /></div>{/if}
+      {#if evalOn && !engineFailed}<div class="evh"><EvalBar horizontal {score} turn={board.turnColor === 'white' ? 'w' : 'b'} /></div>{/if}
 
       {#if watch}
         <div class="ctrl under">
           {#if view === plies}
-            <a class="btn pri" href="#/o/{openingId}/v/{variationId}">Jetzt üben <span aria-hidden="true">→</span></a>
+            {#if learn}<button class="btn pri" onclick={next}>Jetzt üben <span aria-hidden="true">→</span></button>{:else}<a class="btn pri" href="#/o/{openingId}/v/{variationId}">Jetzt üben <span aria-hidden="true">→</span></a>{/if}
+          {:else if learn}
+            <button class="btn" onclick={next}>Direkt üben</button>
           {:else}
             <a class="btn" href="#/o/{openingId}/v/{variationId}">Direkt üben</a>
           {/if}
         </div>
+      {:else if quizActive}
+        <div class="ctrl under">
+          <button onclick={() => (quizState = 'shown')}>Zeig mir den Plan</button>
+        </div>
       {:else if mode === 'train' && trainer.phase === 'play' && !noAssist}
         <div class="ctrl under">
-          <button onclick={() => trainer!.hint()} disabled={!trainer.userTurn || view !== null}>Tipp</button>
-          <button onclick={() => trainer!.showMove()} disabled={!trainer.userTurn || view !== null}>Zug zeigen</button>
-          {#if variation && !review && trainer.myMovesDone === 0 && view === null}
-            <a class="btn" href="#/o/{openingId}/v/{variationId}/ansehen">Erst ansehen</a>
+          <button aria-keyshortcuts="H" title="Tipp (H)" onclick={() => trainer!.hint()} disabled={!trainer.userTurn || view !== null}>Tipp</button>
+          <button aria-keyshortcuts="Z" title="Zug zeigen (Z)" onclick={() => trainer!.showMove()} disabled={!trainer.userTurn || view !== null}>Zug zeigen</button>
+          {#if variation && !review && !learn && trainer.myMovesDone === 0 && view === null}
+            <a class="btn" href="#/o/{openingId}/v/{variationId}/ansehen" aria-keyshortcuts="A" title="Erst ansehen (A)">Erst ansehen</a>
           {/if}
         </div>
       {:else}
@@ -753,8 +907,8 @@
           <button class="ib" class:hot={view !== null && !watch} aria-label="Zug vor" title="Zug vor (→)" disabled={navCur === navLen} onclick={() => go(navCur + 1)}><svg viewBox="0 0 16 16"><path d={NAV.next} /></svg></button>
           <button class="ib" aria-label="Zum Ende" title="Zur aktuellen Stellung (↓)" disabled={navCur === navLen} onclick={() => go(navLen)}><svg viewBox="0 0 16 16"><path d={NAV.last} /></svg></button>
           <span class="sep" aria-hidden="true"></span>
-          <button class="ib" aria-label="Brett drehen" title="Brett drehen" onclick={() => (flipped = !flipped)}><svg viewBox="0 0 16 16"><path d={NAV.flip} /></svg></button>
-          <button class="ib" aria-label={progress.settings.sound ? 'Ton aus' : 'Ton an'} title={progress.settings.sound ? 'Ton aus' : 'Ton an'} aria-pressed={progress.settings.sound} onclick={() => { progress.settings.sound = !progress.settings.sound; save(); if (progress.settings.sound) play('move'); }}><svg viewBox="0 0 16 16"><path d={progress.settings.sound ? NAV.soundOn : NAV.soundOff} /></svg></button>
+          <button class="ib" aria-label="Brett drehen" title="Brett drehen (F)" aria-keyshortcuts="F" onclick={() => (flipped = !flipped)}><svg viewBox="0 0 16 16"><path d={NAV.flip} /></svg></button>
+          <button class="ib" aria-label={progress.settings.sound ? 'Ton aus' : 'Ton an'} title={(progress.settings.sound ? 'Ton aus' : 'Ton an') + ' (M)'} aria-keyshortcuts="M" aria-pressed={progress.settings.sound} onclick={() => { progress.settings.sound = !progress.settings.sound; save(); if (progress.settings.sound) play('move'); }}><svg viewBox="0 0 16 16"><path d={progress.settings.sound ? NAV.soundOn : NAV.soundOff} /></svg></button>
           <button class="ib" aria-label="Hilfe und Kürzel" title="Hilfe und Kürzel (?)" aria-haspopup="dialog" onclick={(e) => { helpTrigger = e.currentTarget; helpOpen = true; }}><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25" /><path d={NAV.help} /></svg></button>
         </div>
 
@@ -778,13 +932,19 @@
             <button class="pri" onclick={toAnalysis}>Zur Analyse</button>
             <div class="two">
               <button onclick={restart}>Nochmal</button>
-              <button onclick={next}>{mixed ? 'Nächste Runde' : inWeakSession ? 'Nächste Stelle' : 'Nächste'}</button>
+              <button onclick={next}>{mixed ? 'Nächste Runde' : inWeakSession ? 'Nächste Stelle' : learn ? 'Weiter' : 'Nächste'}</button>
             </div>
           {:else}
             <button class="ghost" onclick={restart}>Neu starten</button>
             <label class="sw">
               <input type="checkbox" bind:checked={progress.settings.bothSides} onchange={() => { save(); trainer!.resume(); }} />
               Gegnerzüge selbst ziehen
+            </label>
+          {/if}
+          {#if !perfect}
+            <label class="sw">
+              <input type="checkbox" bind:checked={progress.settings.showEval} onchange={save} />
+              Bewertung anzeigen
             </label>
           {/if}
         </footer>
@@ -813,7 +973,7 @@
   .crumbs {
     color: var(--mute);
     margin-bottom: 0.5rem;
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
   }
   .crumbs a {
     color: var(--acc);
@@ -840,7 +1000,7 @@
   .left {
     align-self: stretch;
     padding: 1.5rem;
-    border-radius: 1.25rem;
+    border-radius: var(--r-lg);
     background: var(--panel);
     grid-area: left;
     justify-self: stretch;
@@ -879,7 +1039,7 @@
     }
   }
   .bwrap {
-    border-radius: 0 0 0.5rem 0.5rem;
+    border-radius: 0 0 var(--r-sm) var(--r-sm);
     overflow: hidden;
   }
   /* Bewertungsleiste waagrecht unter dem Brett */
@@ -903,7 +1063,7 @@
     height: 0.75rem;
     border-radius: 50%;
     background: color-mix(in srgb, var(--ink) 9%, transparent);
-    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 15%, transparent);
+    box-shadow: var(--ring-soft-in);
     transition: background 0.3s var(--spring);
   }
   .dots i.f {
@@ -925,7 +1085,7 @@
   }
   .sess {
     margin: 0 0 0.5rem;
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
     color: var(--mute);
   }
   /* Kopfzeile am Brett: gleich breit, feste Höhe, damit das Brett nicht springt */
@@ -936,9 +1096,9 @@
     height: 4rem;
     overflow-y: auto;
     padding: 0.5rem 0.875rem;
-    border-radius: 0.75rem 0.75rem 0 0;
+    border-radius: var(--r-md) var(--r-md) 0 0;
     background: var(--panel);
-    font-size: 1rem;
+    font-size: var(--fs-lg);
     line-height: 1.3;
   }
   .coach.good,
@@ -956,7 +1116,7 @@
     height: 2rem;
     border-radius: 50%;
     font-weight: 700;
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
     color: #fff;
     background: var(--mute);
     margin-top: 0;
@@ -1024,18 +1184,48 @@
     color: var(--mute);
     margin-right: 0.375rem;
   }
+  /* „mehr“: nur ein dezenter Pfeil am Ende des Satzes */
   button.more {
-    min-height: 0;
-    padding: 0 0.375rem;
-    font-size: 0.8125rem;
-    border-radius: 0.375rem;
-    color: var(--acc);
-    background: none;
+    all: unset;
+    box-sizing: border-box;
+    display: inline-grid;
+    place-items: center;
+    vertical-align: middle;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: var(--r-sm);
+    color: var(--mute);
+    cursor: pointer;
+  }
+  button.more:hover {
+    color: var(--ink);
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+  button.more:focus-visible {
+    outline: 2px solid var(--plan);
+  }
+  button.more svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.18s ease;
+  }
+  button.more.open svg {
+    transform: rotate(180deg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    button.more svg {
+      transition: none;
+    }
   }
 
   .pick {
     margin: 0 0 0.75rem;
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
     color: var(--mute);
   }
   .pick a {
@@ -1047,7 +1237,7 @@
     align-items: center;
     gap: 0.5rem;
     margin: 0 0 0.5rem;
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
     color: var(--mute);
   }
   .seen.stale {
@@ -1055,7 +1245,7 @@
     font-weight: 600;
   }
   .piece {
-    font-size: 1.25rem;
+    font-size: var(--fs-xl);
     line-height: 1;
     color: var(--ink);
   }
@@ -1067,7 +1257,7 @@
   .intro {
     margin: 0 0 0.375rem;
     color: var(--mute);
-    font-size: 0.9375rem;
+    font-size: var(--fs-base);
   }
   /* Rechte Karte: so hoch wie Sprechblase und Brett, die Zugliste scrollt innen */
   .right {
@@ -1080,7 +1270,7 @@
     contain: size; /* bestimmt die Zeilenhöhe nicht mit, nimmt nur die Höhe von Brett und Kopfzeile an */
     padding: 0.375rem;
     background: var(--panel);
-    border-radius: 1.25rem;
+    border-radius: var(--r-lg);
     overflow: hidden;
   }
   .panel {
@@ -1088,29 +1278,31 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
-    border-radius: 1rem;
+    border-radius: var(--r-lg);
     background: var(--bg);
   }
   .phead {
     display: grid;
-    gap: 0.5rem;
-    padding: 0.875rem 1rem 0.25rem;
+    gap: var(--sp-2);
+    padding: var(--sp-4) var(--sp-4) var(--sp-1);
   }
   .pline {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    font-size: 0.8125rem;
-    color: var(--mute);
+    font-size: var(--fs-base);
+    font-weight: 600;
+    color: var(--ink);
   }
   .pcount {
-    font-weight: 600;
+    font-size: var(--fs-lg);
+    font-weight: 700;
     color: var(--ink);
     font-variant-numeric: tabular-nums;
   }
   .bar {
-    height: 0.25rem;
-    border-radius: 999px;
+    height: 0.375rem;
+    border-radius: var(--r-pill);
     background: var(--line);
     overflow: hidden;
   }
@@ -1154,26 +1346,26 @@
     grid-template-columns: 2.5rem 1fr 1fr;
     align-items: center;
     min-height: 2.5rem;
-    font-size: 1.125rem;
-    border-radius: 0.5rem;
+    font-size: var(--fs-lg);
+    border-radius: var(--r-sm);
   }
   .mtable li.none {
     grid-template-columns: 2.5rem 1fr;
     color: var(--mute);
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
   }
   .mtable .no {
     color: var(--mute);
     padding-left: 0.625rem;
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
   }
   .mtable .mv {
     all: unset;
     justify-self: start;
     padding: 0.1875rem 0.5rem;
-    border-radius: 0.375rem;
+    border-radius: var(--r-sm);
     font-weight: 600;
-    font-size: 1.125rem;
+    font-size: var(--fs-lg);
     cursor: pointer;
   }
   .mtable button.mv:hover {
@@ -1205,7 +1397,7 @@
     justify-content: center;
     min-height: 2.5rem;
     padding: 0;
-    border-radius: 0.625rem;
+    border-radius: var(--r-md);
     border-color: transparent;
     background: none;
     box-shadow: none;
@@ -1252,7 +1444,7 @@
     gap: 0.5rem;
   }
   .actions .sw {
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
   }
   /* mittlere und schmale Breite: Karte so hoch wie ihr Inhalt */
   @media (max-width: 1100px) {
@@ -1268,7 +1460,7 @@
     background: none;
   }
   .small {
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
   }
   .stars {
     color: var(--warn);

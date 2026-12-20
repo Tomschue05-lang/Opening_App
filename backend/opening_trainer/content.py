@@ -29,6 +29,7 @@ LEFTOVER_CMD_RE = re.compile(r"\[%[a-z]+[^\]]*\]")
 # Pfeile und Felder in Plänen der Zusammenfassung: "Lb2 drückt auf f6 [%cal Gb2f6] [%csl Ge5]"
 PLAN_CMD_RE = re.compile(r"\[%(cal|csl)\s+([^\]]*)\]")
 PLAN_MAX_WORDS = 10  # Leitlinie: Pläne als kurze Stichpunkte (ca. 8 Wörter)
+QUIZ_MAX_WORDS = 14  # Plan-Quiz: die Frage ist ein kurzer Satz
 PLAN_MAX_ITEMS = 3
 PIECE_DE = {
     chess.PAWN: "Bauer",
@@ -82,6 +83,9 @@ class Variation:
     moves: list[Move]
     summary: Summary
     draft: bool = False
+    # Plan-Quiz am Ende der Linie: Frage mit der Lösung als [%cal …] (Endstellung), z. B. "Wohin springt der Sg3? [%cal Gg3f5]"
+    quiz: str = ""
+    custom: bool = False  # eigene Linie aus „Meine Partien“ (data/eigene-linien), löschbar
 
 
 @dataclass
@@ -111,6 +115,16 @@ class Opening:
     # Meistgespielte Züge und Linien (stats.json, erzeugt mit ``trainer stats``)
     stats: dict = field(default_factory=dict)
 
+    def preview_fen(self, max_plies: int = 10) -> str:
+        """Stellung nach den gemeinsamen ersten Zügen aller Variationen (höchstens `max_plies` Halbzüge), für die Kachel."""
+        lines = [v.moves for v in self.variations if v.moves]
+        if not lines:
+            return ""
+        n = 0
+        while n < max_plies and n < len(lines[0]) - 1 and all(len(m) > n and m[n].uci == lines[0][n].uci for m in lines):
+            n += 1
+        return lines[0][n].fen_before
+
     def overview(self) -> dict:
         return {
             "id": self.id,
@@ -119,6 +133,7 @@ class Opening:
             "description": self.description,
             "draft": self.draft,
             "variation_count": len(self.variations),
+            "fen": self.preview_fen(),
             "groups": [asdict(g) for g in self.groups],
             "parent": self.parent,
             "parent_name": self.parent_name,
@@ -281,6 +296,7 @@ def load_opening(folder: Path, issues: list[Issue] | None = None) -> Opening:
                     continuation=s.get("continuation", ""),
                 ),
                 draft=bool(v.get("draft", meta.get("draft", False))),
+                quiz=str(v.get("quiz", "")),
             )
         )
 
@@ -392,7 +408,10 @@ def load_overview(path: Path, oid: str, side: str, issues: list[Issue]) -> list[
     return blocks
 
 
-def load_all(content_dir: Path, issues: list[Issue] | None = None) -> dict[str, Opening]:
+def load_all(
+    content_dir: Path, issues: list[Issue] | None = None, custom_dir: Path | None = None
+) -> dict[str, Opening]:
+    """Alle Openings aus content/; mit ``custom_dir`` dazu die eigenen Linien (Gruppe „Aus deinen Partien“)."""
     issues = issues if issues is not None else []
     openings: dict[str, Opening] = {}
     for folder in sorted(p for p in content_dir.iterdir() if (p / "opening.toml").exists()):
@@ -400,6 +419,10 @@ def load_all(content_dir: Path, issues: list[Issue] | None = None) -> dict[str, 
             openings[folder.name] = load_opening(folder, issues)
         except ContentError as e:
             issues.append(Issue("error", folder.name, str(e)))
+    if custom_dir is not None:
+        from .custom_lines import attach  # hier importiert: custom_lines nutzt dieses Modul
+
+        attach(openings, custom_dir, issues)
     # Unter-Openings mit ihrem Eltern-Opening verknüpfen und direkt dahinter einsortieren
     for o in openings.values():
         if not o.parent:
@@ -443,18 +466,58 @@ def _node(move: Move | None) -> dict:
     return n
 
 
-def build_tree(variations: list[Variation], side: str) -> dict:
+def _stat_counts(stats: dict, path: list[str]) -> dict[str, int]:
+    """Partien je Folgezug nach `path` (SAN ab Grundstellung) aus stats.json (`moves` an der Wurzel, `lines` tiefer)."""
+    root = stats.get("root") or []
+    if path[: len(root)] != root:
+        return {}
+    rel = path[len(root):]
+    out: dict[str, int] = {}
+    if not rel:
+        for m in stats.get("moves", []):
+            out[m["san"]] = out.get(m["san"], 0) + int(m.get("games", 0))
+        return out
+    for ln in stats.get("lines", []):
+        mv = ln.get("moves", [])
+        if len(mv) > len(rel) and mv[: len(rel)] == rel:
+            out[mv[len(rel)]] = out.get(mv[len(rel)], 0) + int(ln.get("games", 0))
+    return out
+
+
+def _add_weights(node: dict, path: list[str], stats: dict[str, dict], opening_ids: dict[int, set[str]]) -> None:
+    """Hängt an jedes Kind eines Gegner-Verzweigungsknotens `weight` (Summe der Geschwister = 1), wenn Daten da sind."""
+    kids = node["children"]
+    if len(kids) >= 2:
+        total: dict[str, int] = {}
+        for oid in opening_ids.get(id(node), ()):
+            for san, g in _stat_counts(stats.get(oid) or {}, path).items():
+                total[san] = total.get(san, 0) + g
+        known = [total[c["san"]] for c in kids if total.get(c["san"], 0) > 0]
+        if known:
+            floor = min(known)  # Kinder ohne Daten zählen wie das seltenste bekannte
+            raw = [total.get(c["san"], 0) or floor for c in kids]
+            for c, r in zip(kids, raw):
+                c["weight"] = round(r / sum(raw), 4)
+    for c in kids:
+        _add_weights(c, path + [c["san"]], stats, opening_ids)
+
+
+def build_tree(variations: list[Variation], side: str, stats: dict[str, dict] | None = None) -> dict:
     """Führt alle Variationen einer Seite zu einem Zugbaum zusammen.
 
     Gleiche Zugfolgen teilen sich einen Knoten. Hat das Repertoire an einer Stelle
     zwei eigene Züge, sind beide Kinder und beide werden als richtig akzeptiert.
     ``ends`` nennt die Variationen, die an diesem Knoten fertig sind.
+    Mit ``stats`` (Opening-Id -> stats.json) bekommen Kinder einer Verzweigung ein ``weight`` (reale Häufigkeit,
+    Summe 1); ohne Daten fehlt das Feld (dann gleich verteilt).
     """
     root = _node(None)
+    opening_ids: dict[int, set[str]] = {}
     for v in variations:
         if v.side != side:
             continue
         node = root
+        opening_ids.setdefault(id(node), set()).add(v.opening)
         for m in v.moves:
             child = next((c for c in node["children"] if c["uci"] == m.uci), None)
             if child is None:
@@ -468,7 +531,10 @@ def build_tree(variations: list[Variation], side: str) -> dict:
                 known = {a["uci"] for a in child["alternatives"]}
                 child["alternatives"] += [asdict(a) for a in m.alternatives if a.uci not in known]
             node = child
+            opening_ids.setdefault(id(node), set()).add(v.opening)
         node["ends"].append({"opening": v.opening, "variation": v.id})
+    if stats:
+        _add_weights(root, [], stats, opening_ids)
     return root
 
 
@@ -541,49 +607,77 @@ def check_plan_shapes(board: chess.Board, owner: str, text: str) -> list[str]:
     return msgs
 
 
-def validate(content_dir: Path) -> list[Issue]:
+def validate(content_dir: Path, custom_dir: Path | None = None) -> list[Issue]:
+    """Prüft content/ und (mit ``custom_dir``) die eigenen Linien; Probleme dort sind nur Warnungen mit Dateipfad."""
     issues: list[Issue] = []
-    openings = load_all(content_dir, issues)
+    openings = load_all(content_dir, issues, custom_dir)
     for o in openings.values():
         for v in o.variations:
-            where = f"{o.id}/{v.id}"
-            mine = [m for m in v.moves[v.start :] if m.color == v.side]
-            if not mine:
-                issues.append(Issue("error", where, "keine Züge für den Lernenden"))
-            missing = [m.san for m in mine if not m.hint]
-            if missing:
-                issues.append(Issue("warning", where, f"{len(missing)} eigene Züge ohne Tipp"))
-            if not (v.summary.why or v.summary.my_ideas):
-                issues.append(Issue("warning", where, "keine Zusammenfassung"))
-            # Pläne: kurz, höchstens drei, Pfeile passend zur Endstellung
-            final = chess.Board()
-            for m in v.moves:
-                final.push_uci(m.uci)
-            opp = "b" if v.side == "w" else "w"
-            for owner, label, ideas in ((v.side, "Plan", v.summary.my_ideas), (opp, "Gegner-Plan", v.summary.opponent_ideas)):
-                if len(ideas) > PLAN_MAX_ITEMS:
-                    issues.append(Issue("warning", where, f"{len(ideas)} {label}e, höchstens {PLAN_MAX_ITEMS}"))
-                for idea in ideas:
-                    plain = " ".join(PLAN_CMD_RE.sub("", idea).split())
-                    if len(plain.split()) > PLAN_MAX_WORDS:
-                        issues.append(Issue("warning", where, f"{label} zu lang ({len(plain.split())} Wörter): {plain}"))
-                    for msg in check_plan_shapes(final, owner, idea):
-                        issues.append(Issue("error", where, f"{label} „{plain}“: {msg}"))
-            # Pfeile in Zugkommentaren müssen von einer Figur ausgehen (vor oder nach dem Zug)
-            for m in v.moves:
-                before = chess.Board(m.fen_before)
-                after = before.copy()
-                after.push_uci(m.uci)
-                for a, b, _ in m.arrows:
-                    sq = chess.parse_square(a)
-                    if before.piece_at(sq) is None and after.piece_at(sq) is None:
-                        issues.append(Issue("warning", where, f"Kommentar zu {m.san}: Pfeil {a}-{b} beginnt auf einem leeren Feld"))
-            for m in v.moves:
-                for a in m.alternatives:
-                    if a.uci == m.uci:
-                        issues.append(Issue("error", where, f"Alternative {a.san} ist der Hauptzug"))
+            if v.custom:
+                own: list[Issue] = []
+                _validate_variation(v, f"{o.id}/{v.id}", own)
+                for m in v.moves:  # Pfeil am Zug: muss von einer Figur des Ziehenden ausgehen und passen
+                    for a, b, _ in m.arrows:
+                        for msg in check_plan_shapes(chess.Board(m.fen_before), m.color, f"[%cal G{a}{b}]"):
+                            own.append(Issue("error", "", f"Zug {m.san}: {msg}"))
+                path = custom_dir / o.id / f"{v.id}.pgn" if custom_dir else Path(v.id)
+                issues += [Issue("warning", str(path), i.message) for i in own]
+                continue
+            _validate_variation(v, f"{o.id}/{v.id}", issues, curated=True)
         for c in find_conflicts(o.variations):
             issues.append(
                 Issue("warning", o.id, f"zwei eigene Züge in derselben Stellung: {c} – im gemischten Modus gelten beide")
             )
     return issues
+
+
+def _validate_variation(v: Variation, where: str, issues: list[Issue], curated: bool = False) -> None:
+    """Legalität, Pfeile und (nur bei gepflegten Inhalten) Tipps, Zusammenfassung und Länge der Pläne."""
+    mine = [m for m in v.moves[v.start :] if m.color == v.side]
+    if not mine:
+        issues.append(Issue("error", where, "keine Züge für den Lernenden"))
+    missing = [m.san for m in mine if not m.hint]
+    if missing and curated:
+        issues.append(Issue("warning", where, f"{len(missing)} eigene Züge ohne Tipp"))
+    if curated and not (v.summary.why or v.summary.my_ideas):
+        issues.append(Issue("warning", where, "keine Zusammenfassung"))
+    # Pläne: kurz, höchstens drei, Pfeile passend zur Endstellung
+    final = chess.Board()
+    for m in v.moves:
+        final.push_uci(m.uci)
+    opp = "b" if v.side == "w" else "w"
+    for owner, label, ideas in ((v.side, "Plan", v.summary.my_ideas), (opp, "Gegner-Plan", v.summary.opponent_ideas)):
+        if len(ideas) > PLAN_MAX_ITEMS:
+            issues.append(Issue("warning", where, f"{len(ideas)} {label}e, höchstens {PLAN_MAX_ITEMS}"))
+        for idea in ideas:
+            plain = " ".join(PLAN_CMD_RE.sub("", idea).split())
+            if len(plain.split()) > PLAN_MAX_WORDS:
+                issues.append(Issue("warning", where, f"{label} zu lang ({len(plain.split())} Wörter): {plain}"))
+            for msg in check_plan_shapes(final, owner, idea):
+                issues.append(Issue("error", where, f"{label} „{plain}“: {msg}"))
+    if v.quiz:
+        plain = " ".join(PLAN_CMD_RE.sub("", v.quiz).split())
+        if not plain:
+            issues.append(Issue("error", where, "Quiz ohne Frage"))
+        elif len(plain.split()) > QUIZ_MAX_WORDS:
+            issues.append(Issue("warning", where, f"Quiz-Frage zu lang ({len(plain.split())} Wörter): {plain}"))
+        arrows = [i for k, items in PLAN_CMD_RE.findall(v.quiz) if k == "cal" for i in items.split(",") if i.strip()]
+        if not arrows:
+            issues.append(Issue("error", where, "Quiz ohne Lösung: ein Pfeil [%cal …] fehlt"))
+        if any(k == "csl" for k, _ in PLAN_CMD_RE.findall(v.quiz)):
+            issues.append(Issue("warning", where, "Quiz: markierte Felder [%csl …] zählen nicht als Lösung"))
+        for msg in check_plan_shapes(final, v.side, v.quiz):
+            issues.append(Issue("error", where, f"Quiz „{plain}“: {msg}"))
+    # Pfeile in Zugkommentaren müssen von einer Figur ausgehen (vor oder nach dem Zug)
+    for m in v.moves:
+        before = chess.Board(m.fen_before)
+        after = before.copy()
+        after.push_uci(m.uci)
+        for a, b, _ in m.arrows:
+            sq = chess.parse_square(a)
+            if before.piece_at(sq) is None and after.piece_at(sq) is None:
+                issues.append(Issue("warning", where, f"Kommentar zu {m.san}: Pfeil {a}-{b} beginnt auf einem leeren Feld"))
+    for m in v.moves:
+        for a in m.alternatives:
+            if a.uci == m.uci:
+                issues.append(Issue("error", where, f"Alternative {a.san} ist der Hauptzug"))

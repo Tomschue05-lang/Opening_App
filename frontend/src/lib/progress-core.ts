@@ -1,9 +1,11 @@
 // Reine Logik für den Fortschritt (ohne Svelte-Runes, ohne Browser-Zugriff), damit vitest sie direkt testet.
 
+import { normalizeActivity } from './activity-core';
+
 export const KEY_V1 = 'opening-trainer-v1';
 export const KEY_V2 = 'opening-trainer-v2';
 
-export type RunMode = 'train' | 'mixed' | 'perfect' | 'review' | 'weak';
+export type RunMode = 'train' | 'mixed' | 'perfect' | 'review' | 'weak' | 'recap';
 
 export interface WeakPly {
   n: number;
@@ -50,6 +52,8 @@ export interface GameRecord {
 export interface Settings {
   bothSides: boolean;
   showEngine: boolean;
+  /** Bewertungsleiste unter dem Brett (im Training; beim Perfektionieren und gegen Maia immer aus) */
+  showEval: boolean;
   sound: boolean;
   mixedSelection: string[];
   maiaElo: number;
@@ -58,14 +62,24 @@ export interface Settings {
   /** Gegen Maia (D4): Seite und gewählte Repertoire-Openings */
   playSide: 'w' | 'b' | 'r';
   playSelection: string[];
+  /** Eigene Abweichungen aus chess.com-Partien als Schwachstellen buchen (I5) */
+  partienWeak: boolean;
+  /** Neu lernen (I7): höchstens so viele nie geübte Linien pro Kalendertag */
+  learnPerDay: number;
 }
 
 export interface Store {
   v: 2;
+  /** Tageslog (I14): je Kalendertag gespielte Linien, fehlerfreie und Maia-Partien */
+  activity: Record<string, { lines: number; clean: number; maia: number }>;
+  /** Neu lernen (I7): wie viele neue Linien am Tag `day` schon gelernt wurden */
+  learn: { day: string; n: number };
   variations: Record<string, VariationRecord>;
   settings: Settings;
   rating: { overall: RatingState; perOpening: Record<string, RatingState> };
   games: GameRecord[];
+  /** IDs chess.com-Partien, deren Abweichung schon als Schwachstelle gebucht ist (I5, höchstens 2000) */
+  bookedGames: string[];
 }
 
 export interface Run {
@@ -87,10 +101,13 @@ export const newRecord = (): VariationRecord => ({ stars: 0, plays: 0, step: 0, 
 export function defaultStore(): Store {
   return {
     v: 2,
+    activity: {},
+    learn: { day: '', n: 0 },
     variations: {},
-    settings: { bothSides: false, showEngine: true, sound: true, mixedSelection: [], maiaElo: 1500, maiaMode: 'free', extraPlies: 3, playSide: 'w', playSelection: [] },
+    settings: { bothSides: false, showEngine: true, showEval: true, sound: true, mixedSelection: [], maiaElo: 1500, maiaMode: 'free', extraPlies: 3, playSide: 'w', playSelection: [], partienWeak: true, learnPerDay: 3 },
     rating: { overall: newRating(), perOpening: {} },
     games: [],
+    bookedGames: [],
   };
 }
 
@@ -119,6 +136,8 @@ export function normalize(raw: unknown): Store {
   const r = raw as Partial<Store>;
   const out: Store = {
     v: 2,
+    activity: normalizeActivity(r.activity),
+    learn: isObj(r.learn) && typeof r.learn.day === 'string' && Number.isFinite(Number(r.learn.n)) ? { day: r.learn.day, n: Math.max(0, Math.floor(Number(r.learn.n))) } : { day: '', n: 0 },
     variations: {},
     settings: { ...d.settings, ...(isObj(r.settings) ? r.settings : {}) },
     rating: {
@@ -126,6 +145,7 @@ export function normalize(raw: unknown): Store {
       perOpening: isObj(r.rating?.perOpening) ? r.rating!.perOpening : {},
     },
     games: Array.isArray(r.games) ? r.games.slice(-MAX_GAMES) : [],
+    bookedGames: Array.isArray(r.bookedGames) ? r.bookedGames.filter((x) => typeof x === 'string').slice(-2000) : [],
   };
   if (isObj(r.variations)) for (const [k, v] of Object.entries(r.variations)) out.variations[k] = { ...newRecord(), ...(isObj(v) ? v : {}) };
   return out;
@@ -230,7 +250,8 @@ export function recordRun(store: Store, key: string, run: Run, now: Date = new D
     return rec;
   }
   rec.plays += 1;
-  if (run.mode !== 'weak') schedule(rec, run, now);
+  const scheduled = run.mode !== 'weak' && run.mode !== 'recap'; // Schwachstelle und Abschluss-Runde beim Neu-Lernen ändern den Wiederholungsplan nicht
+  if (scheduled) schedule(rec, run, now);
   if (run.mode !== 'weak') rec.stars = Math.max(rec.stars, Math.min(3, Math.max(0, run.stars)));
   if (run.mode === 'perfect' && run.errors === 0 && run.hints === 0) rec.perfect = day;
   return rec;

@@ -6,11 +6,14 @@
 [Black "?"]
 [Result "*"]
 
-1. e4 d6 ( 1... c5 ) ( 1... c6 ) ( 1... e6 ) ( 1... e5 ) 2. d4 Nf6 ( 2... e5 ) ( 2... Nd7 ) ( 2...
-g6 ) 3. f3 { 3.f3: Weiß stützt e4 mit dem Bauern. } 3... e5
-{ 3...e5: Sofort, Weiß hat noch keinen Springer auf c3. [%hint Ein Hebel im Zentrum.] } ( 3... e6 )
-( 3... a6 ) ( 3... c6 ) 4. d5 c6 { 4...c6: Greift d5 an. [%hint Greif die Spitze d5 an.] } ( 4...
+1. e4 d6
+{ Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+( 1... c5 ) ( 1... c6 ) ( 1... e6 ) ( 1... e5 ) 2. d4 Nf6
+{ Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] } ( 2... e5 ) (
+2... Nd7 ) ( 2... g6 ) 3. f3 { Weiß stützt e4 mit dem Bauern. } 3... e5
+{ Sofort: Sc3 fehlt noch. [%cal Ge5d4] [%hint Ein Hebel im Zentrum.] } ( 3... e6 ) ( 3... a6 ) (
+3... c6 ) 4. d5 c6 { Greift die Spitze d5 an. [%cal Gc6d5] [%hint Greif die Spitze d5 an.] } ( 4...
 Be7 ) ( 4... Nbd7 ) ( 4... Bd7 ) 5. c4 Be7
-{ 5...Le7: Ein ruhiger Königsindisch-Aufbau. [%hint Ein Läuferzug, der die Rochade vorbereitet.] }
-( 5... Na6 ) ( 5... cxd5 ) ( 5... Bd7 ) 6. Ne2 O-O
-{ 6...0-0: Engine etwa +0,5. [%hint Der König zuerst.] } ( 6... Na6 ) ( 6... h5 ) ( 6... cxd5 ) *
+{ Ruhig, die Rochade folgt. [%cal Ge8g8] [%hint Ein Läuferzug, der die Rochade vorbereitet.] } (
+5... Na6 ) ( 5... cxd5 ) ( 5... Bd7 ) 6. Ne2 O-O { König in Sicherheit. [%hint Der König zuerst.] }
+( 6... Na6 ) ( 6... h5 ) ( 6... cxd5 ) *

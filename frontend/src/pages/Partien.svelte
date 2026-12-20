@@ -1,10 +1,13 @@
 <script lang="ts">
   // „Meine Partien“ (H7): chess.com-Konto verbinden und die eigenen Partien nach Openings auswerten.
   import { untrack } from 'svelte';
-  import { api, type OpeningOverview } from '../lib/api';
+  import { api, customLinesApi, toApiError, type OpeningOverview } from '../lib/api';
+  import ErrorNotice from '../components/ErrorNotice.svelte';
   import { chesscomApi, type ChesscomGame, type ChesscomStatus, type TimeClass } from '../lib/chesscom-api';
-  import { analyzeGames, clearAccuracies, getAccuracy } from '../lib/partien-accuracy';
-  import { aggregateOpenings, deviations, formatDate, inRange, moveLabel, pct, practiceHref, sortRows, totals, type SortKey } from '../lib/partien-core';
+  import { analyzeGames, clearAccuracies, getAccuracy, importAccuracies, unsavedAccuracies, type AccuracyResult } from '../lib/partien-accuracy';
+  import { aggregateOpenings, canLearn, deviations, formatDate, inRange, moveLabel, pct, practiceHref, sortRows, totals, type Deviation, type SortKey } from '../lib/partien-core';
+  import { bookable, bookedCount } from '../lib/partien-weak';
+  import { bookPartien, progress, save } from '../lib/progress.svelte';
   import PillTabs from '../components/PillTabs.svelte';
 
   const KEY = 'opening-trainer-chesscom';
@@ -35,6 +38,7 @@
   let loading = $state(false);
   let acc = $state({ done: 0, total: 0 });
   let accTick = $state(0);
+  let accRunning = $state(false);
   let abort: AbortController | undefined;
 
   const persist = () => localStorage.setItem(KEY, JSON.stringify({ user, months, classes }));
@@ -42,6 +46,20 @@
   const nameOf = (id: string) => openings.find((o) => o.id === id)?.name ?? id;
 
   api.openings().then((r) => (openings = r.openings)).catch(() => {});
+
+  /** Eigene Abweichungen der letzten 30 Tage als Schwachstellen buchen (I5); je Partie nur einmal. */
+  async function bookWeak(list: ChesscomGame[]) {
+    if (!progress.settings.partienWeak) return;
+    const todo = list.filter((g) => bookable(g) && !progress.bookedGames.includes(g.id));
+    if (!todo.length) return;
+    const vars = new Map<string, Set<string>>();
+    await Promise.all(
+      [...new Set(todo.map((g) => g.opening.id!))].map((id) =>
+        api.opening(id).then((o) => vars.set(id, new Set(o.variations.map((v) => v.id)))).catch(() => {}),
+      ),
+    );
+    bookPartien(todo, (o, v) => !!vars.get(o)?.has(v));
+  }
 
   async function connect(e: Event) {
     e.preventDefault();
@@ -51,12 +69,11 @@
     checking = true;
     try {
       const s = await chesscomApi.status(name);
-      if (!s.exists) return (inputError = 'Dieses Konto gibt es bei chess.com nicht.');
+      if (!s.exists) return (inputError = 'Diesen Namen gibt es bei chess.com nicht.');
       user = name;
       persist();
     } catch (err) {
-      const code = (err as { status?: number }).status;
-      inputError = code === 404 ? 'Dieses Konto gibt es bei chess.com nicht.' : 'Das Konto konnte nicht geprüft werden. Läuft das Backend?';
+      inputError = toApiError(err).message;
     } finally {
       checking = false;
     }
@@ -72,6 +89,7 @@
     status = undefined;
     syncMsg = '';
     acc = { done: 0, total: 0 };
+    accRunning = false;
   }
 
   async function run(name: string, m: string, c: Classes) {
@@ -88,21 +106,56 @@
       syncMsg = '';
       allGames = await chesscomApi.games(name, q);
       loading = false;
+      bookWeak(allGames);
       const todo = allGames.filter((g) => inRange(g, Number(m)));
-      await analyzeGames(
-        todo.map((g) => ({ id: g.id, moves: g.moves, side: g.side, theoryEnd: g.theory_end })),
-        (done, total) => {
-          acc = { done, total };
-          accTick++;
-        },
-        ctl.signal,
-      );
+      await loadStored(name, todo.map((g) => g.id));
+      if (ctl.signal.aborted) return;
+      // Nur der Rest wird im Browser gerechnet; schon gespeicherte zählen sofort als fertig
+      const rest = todo.filter((g) => !getAccuracy(g.id));
+      const before = todo.length - rest.length;
+      acc = { done: before, total: todo.length };
+      accTick++;
+      const pending: AccuracyResult[] = [];
+      const flush = () => {
+        if (pending.length) chesscomApi.saveAnalysis(name, pending.splice(0)).catch(() => {});
+      };
+      accRunning = true;
+      try {
+        await analyzeGames(
+          rest.map((g) => ({ id: g.id, moves: g.moves, side: g.side, theoryEnd: g.theory_end })),
+          (done) => {
+            acc = { done: before + done, total: todo.length };
+            accTick++;
+          },
+          ctl.signal,
+          (r) => {
+            pending.push(r);
+            if (pending.length >= 10) flush();
+          },
+        );
+      } finally {
+        flush();
+        if (abort === ctl) accRunning = false;
+      }
     } catch (err) {
       if (ctl.signal.aborted) return;
-      loadError = `Die Partien konnten nicht geladen werden (${(err as Error).message}).`;
+      loadError = toApiError(err).message;
     } finally {
       if (abort === ctl) loading = false;
     }
+  }
+
+  /** Im Backend gespeicherte Ergebnisse holen und lokal gerechnete, die dort fehlen, nachreichen (I1). */
+  async function loadStored(name: string, ids: string[]) {
+    try {
+      const st = await chesscomApi.analysis(name);
+      importAccuracies(st.results);
+      const up = unsavedAccuracies(new Set(Object.keys(st.results)), ids);
+      if (up.length) await chesscomApi.saveAnalysis(name, up);
+    } catch {
+      /* Backend ohne Speicher: dann nur im Browser */
+    }
+    accTick++;
   }
 
   // Beim Verbinden und bei jeder Änderung von Zeitraum oder Zeitkontrolle neu laden
@@ -127,6 +180,7 @@
   const tot = $derived(totals(games));
   const devs = $derived(deviations(games, nameOf));
   let shownRecent = $state(12);
+  const weakBooked = $derived(progress.settings.partienWeak ? bookedCount(progress, allGames) : 0);
   const recent = $derived(games.slice(0, shownRecent));
 
   function sortBy(k: SortKey) {
@@ -142,6 +196,18 @@
   const sideName = (s: 'w' | 'b') => (s === 'w' ? 'Weiß' : 'Schwarz');
   const resultText = { win: 'Sieg', draw: 'Remis', loss: 'Niederlage' } as const;
   const accOfGame = (g: ChesscomGame) => accOf(g.id);
+
+  // „Antwort lernen“ (I6): Lücke des Gegners als eigene Übungslinie speichern
+  let learn = $state<Record<string, { busy?: boolean; href?: string; error?: string }>>({});
+  async function learnAnswer(d: Deviation) {
+    learn[d.key] = { busy: true };
+    try {
+      const r = await customLinesApi.create({ opening: d.opening, variation: d.variation, moves: d.moves!, count: d.count });
+      learn[d.key] = { href: `#/o/${r.opening}/v/${r.id}` };
+    } catch (err) {
+      learn[d.key] = { error: toApiError(err).message || 'Keine Antwort gefunden.' };
+    }
+  }
 </script>
 
 {#snippet wdlBar(w: { win: number; draw: number; loss: number })}
@@ -198,9 +264,17 @@
         { value: 'daily', label: 'Daily' },
       ]}
     />
+    <label class="sw" title="Wo du in deinen Partien vom Repertoire abweichst, kommt in Wiederholen">
+      <input type="checkbox" bind:checked={progress.settings.partienWeak} onchange={() => { save(); if (progress.settings.partienWeak) bookWeak(allGames); }} />
+      Fehler aus meinen Partien üben
+    </label>
   </div>
 
-  {#if loadError}<p class="fb bad">{loadError}</p>{/if}
+  {#if weakBooked}
+    <p class="progress weak">{weakBooked === 1 ? '1 Stelle aus deinen Partien ist' : `${weakBooked} Stellen aus deinen Partien sind`} jetzt in <a href="#/review">Wiederholen</a>.</p>
+  {/if}
+
+  {#if loadError}<ErrorNotice text={loadError} onretry={() => run(user, months, classes)} />{/if}
 
   {#if syncMsg || (loading && !allGames.length)}
     <p class="progress" role="status"><span class="spin" aria-hidden="true"></span>{syncMsg ? `Lade Partien: ${syncMsg}` : 'Lade Partien …'}</p>
@@ -221,11 +295,15 @@
       <div class="stat"><span class="num">{tot.black.games ? fmt(tot.black.score) + ' %' : '–'}</span><span class="lbl">mit Schwarz · {tot.black.games} Partien</span></div>
     </section>
 
-    {#if acc.total && acc.done < acc.total}
+    {#if accRunning && acc.done < acc.total}
       <p class="progress" role="status">
         <span class="spin" aria-hidden="true"></span>{acc.done} von {acc.total} Partien analysiert
         <button class="link" onclick={() => abort?.abort()}>Abbrechen</button>
       </p>
+    {:else if acc.total && acc.done >= acc.total}
+      <p class="progress">Alle {acc.total} Partien im Opening analysiert und gespeichert.</p>
+    {:else if acc.total && !accRunning}
+      <p class="progress">{acc.done} von {acc.total} Partien im Opening analysiert.</p>
     {/if}
 
     <h2>Openings</h2>
@@ -277,7 +355,18 @@
             <span class="what">statt <b>{moveLabel(d.ply, d.expected)}</b> in {nameOf(d.opening)}</span>
             <span class="by" class:me={d.by === 'me'}>{d.by === 'me' ? 'du' : 'Gegner'}</span>
             <span class="cnt">{d.count}×</span>
-            <a class="btn small" href={practiceHref(d)}>Ab hier üben</a>
+            <span class="acts">
+              {#if canLearn(d)}
+                {@const st = learn[d.key]}
+                {#if st?.href}
+                  <a class="btn small pri" href={st.href}>Linie üben</a>
+                {:else}
+                  <button class="btn small" disabled={st?.busy} onclick={() => learnAnswer(d)} title="Antwort suchen und als eigene Übungslinie speichern">{st?.busy ? 'Suche …' : 'Antwort lernen'}</button>
+                {/if}
+              {/if}
+              <a class="btn small" href={practiceHref(d)}>Ab hier üben</a>
+            </span>
+            {#if learn[d.key]?.error}<p class="lerr" role="alert">{learn[d.key].error}</p>{/if}
           </li>
         {/each}
       </ul>
@@ -323,7 +412,7 @@
     max-width: 30rem;
     padding: 1.25rem;
     border: 1px solid var(--line);
-    border-radius: 0.875rem;
+    border-radius: var(--r-lg);
     background: var(--panel);
   }
   .connect label {
@@ -341,7 +430,7 @@
     height: 2.75rem;
     padding: 0 1.125rem;
     border: 1px solid var(--line);
-    border-radius: 62.4375rem;
+    border-radius: var(--r-pill);
     background: var(--bg);
     color: var(--ink);
     font: inherit;
@@ -349,11 +438,11 @@
   input:focus {
     outline: none;
     border-color: var(--acc);
-    box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--acc) 22%, transparent);
+    box-shadow: var(--ring-acc);
   }
   .hint {
     margin: 0.625rem 0 0;
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
     color: var(--mute);
   }
   .hint.err {
@@ -398,6 +487,23 @@
     color: var(--acc);
     text-underline-offset: 0.2em;
   }
+  .sw {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--mute);
+    cursor: pointer;
+  }
+  .sw input {
+    accent-color: var(--acc);
+  }
+  .progress.weak {
+    display: block;
+  }
+  .progress.weak a {
+    color: var(--acc);
+    text-underline-offset: 0.2em;
+  }
   .link {
     all: unset;
     cursor: pointer;
@@ -416,7 +522,7 @@
     gap: 0.25rem;
     padding: 1rem 1.125rem;
     border: 1px solid var(--line);
-    border-radius: 0.875rem;
+    border-radius: var(--r-lg);
     background: var(--panel);
   }
   .num {
@@ -424,14 +530,14 @@
   }
   .lbl {
     color: var(--mute);
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
   }
   .legend {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.25rem 0.5rem;
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
     color: var(--mute);
   }
   .legend i,
@@ -441,7 +547,7 @@
   .legend i {
     width: 0.625rem;
     height: 0.625rem;
-    border-radius: 0.1875rem;
+    border-radius: var(--r-xs);
   }
   i.w {
     background: var(--good);
@@ -457,7 +563,7 @@
     width: 100%;
     min-width: 5rem;
     height: 0.625rem;
-    border-radius: 0.3125rem;
+    border-radius: var(--r-xs);
     overflow: hidden;
     background: var(--line);
     margin: 0.375rem 0;
@@ -473,14 +579,14 @@
   }
   .table-wrap {
     border: 1px solid var(--line);
-    border-radius: 0.875rem;
+    border-radius: var(--r-lg);
     overflow-x: auto;
     background: var(--panel);
   }
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.9375rem;
+    font-size: var(--fs-base);
   }
   th,
   td {
@@ -494,14 +600,14 @@
   }
   th {
     font-weight: 600;
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
     color: var(--mute);
     white-space: nowrap;
   }
   th button {
     all: unset;
     cursor: pointer;
-    border-radius: 0.25rem;
+    border-radius: var(--r-xs);
   }
   th button:hover {
     color: var(--ink);
@@ -516,12 +622,12 @@
     font-variant-numeric: tabular-nums;
   }
   th.num {
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
   }
   small {
     margin-left: 0.375rem;
     color: var(--mute);
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
   }
   .mute {
     color: var(--mute);
@@ -579,7 +685,7 @@
   .btn.small {
     min-height: 2rem;
     padding: 0 0.875rem;
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
     vertical-align: middle;
   }
   .devs {
@@ -587,7 +693,7 @@
     margin: 0;
     padding: 0;
     border: 1px solid var(--line);
-    border-radius: 0.875rem;
+    border-radius: var(--r-lg);
     background: var(--panel);
   }
   .devs li {
@@ -611,6 +717,18 @@
   .by.me {
     color: var(--threat);
     font-weight: 600;
+  }
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: flex-end;
+  }
+  .lerr {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--bad);
+    font-size: var(--fs-sm);
   }
   .cnt {
     text-align: right;
@@ -676,7 +794,7 @@
       padding: 0.75rem 0.875rem;
       margin-bottom: 0.625rem;
       border: 1px solid var(--line);
-      border-radius: 0.875rem;
+      border-radius: var(--r-lg);
       background: var(--panel);
     }
     td {
@@ -688,7 +806,7 @@
     td::before {
       content: attr(data-label);
       display: block;
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       color: var(--mute);
     }
     td.name {
@@ -708,10 +826,13 @@
       grid-column: 1 / -1;
       order: 5;
     }
-    .devs .btn {
+    .devs .acts {
       grid-column: 1 / -1;
       order: 6;
-      justify-self: start;
+      justify-content: flex-start;
+    }
+    .devs .lerr {
+      order: 7;
     }
   }
 </style>

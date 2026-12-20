@@ -1,7 +1,8 @@
 <script lang="ts">
+  import ErrorNotice from '../components/ErrorNotice.svelte';
   // Übersichtsseite eines Openings (content/<id>/overview.md): Konzepte, Hebel, Felder, Stärken, Schwächen …
   // Text links, die Diagramme des Abschnitts rechts daneben.
-  import { api, type Opening } from '../lib/api';
+  import { api, toApiError, type ApiError, type Opening } from '../lib/api';
   import { renderMarkdown, slug } from '../lib/markdown';
   import { parseNotes } from '../lib/shapes';
   import Board from '../components/Board.svelte';
@@ -11,13 +12,18 @@
 
   let { openingId }: { openingId: string } = $props();
   let opening = $state<Opening | null>(null);
-  let failed = $state('');
+  let failed = $state<ApiError | null>(null);
 
-  $effect(() => {
+  function load() {
+    failed = null;
     api
       .opening(openingId)
       .then((o) => (opening = o))
-      .catch((e) => (failed = String(e)));
+      .catch((e) => (failed = toApiError(e)));
+  }
+  $effect(() => {
+    openingId;
+    load();
   });
 
   interface Diagram {
@@ -81,7 +87,7 @@
 </nav>
 
 {#if failed}
-  <p class="fb bad">{failed}</p>
+  <ErrorNotice text={failed.kind === 'not_found' ? 'Dieses Opening gibt es nicht.' : failed.message} onretry={failed.kind === 'not_found' ? undefined : load} />
 {:else if opening}
   <header class="page-head">
     <div class="row">
@@ -140,20 +146,12 @@
     <span class="skel" style:width="40%" style:height="2.75rem"></span>
     <span class="skel" style:width="60%" style:height="1rem" style:margin-top="1rem"></span>
     {#each [0, 1, 2] as _}
-      <span class="skel" style:width="100%" style:height="9rem" style:margin-top="1.5rem" style:border-radius="0.75rem"></span>
+      <span class="skel" style:width="100%" style:height="9rem" style:margin-top="1.5rem" style:border-radius="var(--r-md)"></span>
     {/each}
   </div>
 {/if}
 
 <style>
-  .crumbs {
-    color: var(--mute);
-    margin-bottom: 0.875rem;
-    font-size: 0.875rem;
-  }
-  .crumbs a {
-    color: var(--acc);
-  }
   .empty {
     color: var(--mute);
     padding: 2rem 0;
@@ -164,7 +162,7 @@
     gap: 0.25rem 1.25rem;
     padding-bottom: 1rem;
     border-bottom: 1px solid var(--line);
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
   }
   .toc a {
     color: var(--mute);
@@ -225,14 +223,14 @@
     margin: 0;
   }
   .bd {
-    border-radius: 0.375rem;
+    border-radius: var(--r-sm);
     overflow: hidden;
     box-shadow: var(--shadow-sm);
   }
   figcaption {
     margin-top: 0.5rem;
     color: var(--mute);
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
     line-height: 1.45;
   }
   .foot {

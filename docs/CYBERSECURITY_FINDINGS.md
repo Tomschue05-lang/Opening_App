@@ -334,3 +334,6 @@ Browser ──HTTPS──> Reverse-Proxy (Caddy/nginx: TLS, HSTS, Header, Body-L
 3. **Vor dem Web-Launch:**
    - Abschnitt 3 komplett: Anmeldung, serverseitiger Fortschritt, Rate-Limits, Header, Betrieb
    - dazu S7, S9, S10, S14, S15
+
+## Status G5 (Sofortmaßnahmen), Branch `feature/g5-sicherheit`
+S1, S2, S3 und S8 umgesetzt: `security.py` (Host-/Origin-Prüfung, `TRAINER_ALLOWED_HOSTS`), `CLAUDE_MAX_TOKENS = 2000`, Grenzen für Maia- und Buch-Anfragen, `esc` escaped `"` und `'`. Tests: `tests/test_security.py`, `chat.test.ts`.
