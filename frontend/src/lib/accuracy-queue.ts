@@ -1,21 +1,19 @@
-// Genauigkeit vieler Partien nacheinander mit Stockfish berechnen und dauerhaft speichern.
+// Genauigkeit vieler Partien nacheinander mit Stockfish berechnen.
 // Eigene Engine-Instanz (eigener Worker), damit die Trainingsseite nicht gestört wird.
+// Dauerhaft gespeichert wird im Backend (analysis.json, I1); der localStorage ist nur Zwischenspeicher.
 
 import { Chess } from 'chess.js';
 import { Engine, type Score } from './engine';
-import { cpFromScore, gameAccuracy, moveAccuracy, openingPlies, winPercent } from './accuracy';
+import { ACCURACY_VERSION, accuracyFromEvals, cpFromScore, neededPlies, openingPlies } from './accuracy';
+import { cleanAll, countAnalyzed, isCurrent, mergeStored, missingRemote, type AccuracyResult } from './accuracy-store';
+
+export type { AccuracyResult } from './accuracy-store';
 
 export interface AccuracyInput {
   id: string;
   moves: string[]; // SAN
   side: 'w' | 'b';
   theoryEnd: number | null;
-}
-
-export interface AccuracyResult {
-  id: string;
-  accuracy: number;
-  perMove: { ply: number; san: string; acc: number }[];
 }
 
 /** Gemessen: Tiefe 12 braucht im Schnitt etwa 55 ms je Stellung (Tiefe 14: etwa 190 ms). */
@@ -28,7 +26,7 @@ let eng: Engine | null = null;
 function load(): Record<string, AccuracyResult> {
   if (store) return store;
   try {
-    store = JSON.parse(localStorage.getItem(KEY) ?? '{}');
+    store = cleanAll(JSON.parse(localStorage.getItem(KEY) ?? '{}'));
   } catch {
     store = {};
   }
@@ -39,13 +37,26 @@ function save() {
   try {
     localStorage.setItem(KEY, JSON.stringify(load()));
   } catch {
-    /* Speicher voll: Ergebnisse bleiben für diese Sitzung im Arbeitsspeicher */
+    /* Speicher voll: Ergebnisse bleiben für diese Sitzung im Arbeitsspeicher (und im Backend) */
   }
 }
 
 export function getAccuracy(id: string): AccuracyResult | undefined {
-  return load()[id];
+  const r = load()[id];
+  return isCurrent(r) ? r : undefined;
 }
+
+/** Ergebnisse vom Backend übernehmen; gibt die Zahl der neu übernommenen zurück. */
+export function importAccuracies(remote: Record<string, unknown>): number {
+  const n = mergeStored(load(), cleanAll(remote));
+  if (n) save();
+  return n;
+}
+
+/** Lokal gerechnete Ergebnisse, die das Backend noch nicht hat (z. B. aus der Zeit vor I1). */
+export const unsavedAccuracies = (remoteIds: Set<string>, ids: string[]) => missingRemote(load(), remoteIds, ids);
+
+export const analyzedCount = (ids: string[]) => countAnalyzed(load(), ids);
 
 export function clearAccuracyCache() {
   store = {};
@@ -66,7 +77,7 @@ function evalFen(fen: string): Promise<number> {
         reject(new Error('Engine nicht verfügbar'));
       }
     });
-    e.analyse(fen, { depth: ACCURACY_DEPTH, movetime: 5000 }, (a) => {
+    e.analyse(fen, { depth: ACCURACY_DEPTH, movetime: 5000, fresh: true }, (a) => {
       if (!a.done) return;
       off();
       const s: Score | undefined = a.lines[0]?.score;
@@ -89,30 +100,24 @@ async function analyseGame(g: AccuracyInput, signal?: AbortSignal): Promise<Accu
     sans.push(chess.move(g.moves[i]).san);
     fens.push(chess.fen());
   }
-  const needed = new Set<number>();
-  for (const p of plies) {
-    needed.add(p);
-    needed.add(p + 1);
-  }
   const cp = new Map<number, number>(); // Bewertung aus Sicht von Weiß
-  for (const i of [...needed].sort((a, b) => a - b)) {
+  for (const i of neededPlies(plies)) {
     if (signal?.aborted) throw new DOMException('abgebrochen', 'AbortError');
     cp.set(i, await evalFen(fens[i]));
   }
-  const sign = g.side === 'w' ? 1 : -1;
-  const perMove = plies.map((p) => ({
-    ply: p,
-    san: sans[p],
-    acc: moveAccuracy(winPercent(sign * cp.get(p)!), winPercent(sign * cp.get(p + 1)!)),
-  }));
-  return { id: g.id, accuracy: gameAccuracy(perMove.map((m) => m.acc)), perMove };
+  const r = accuracyFromEvals(sans, g.side, plies, (i) => cp.get(i)!);
+  return { id: g.id, ...r, v: ACCURACY_VERSION };
 }
 
-/** Partien nacheinander analysieren; schon berechnete werden übersprungen. Abbruch per signal. */
+/**
+ * Partien nacheinander analysieren; schon berechnete werden übersprungen. Abbruch per signal.
+ * onResult bekommt jedes neue Ergebnis (zum Speichern im Backend).
+ */
 export async function analyzeGames(
   games: AccuracyInput[],
   onProgress: (done: number, total: number) => void,
   signal?: AbortSignal,
+  onResult?: (r: AccuracyResult) => void,
 ): Promise<void> {
   const total = games.length;
   let done = 0;
@@ -121,8 +126,10 @@ export async function analyzeGames(
     if (signal?.aborted) break;
     if (!getAccuracy(g.id)) {
       try {
-        load()[g.id] = await analyseGame(g, signal);
+        const r = await analyseGame(g, signal);
+        load()[g.id] = r;
         save();
+        onResult?.(r);
       } catch (e) {
         if ((e as Error).name === 'AbortError') break;
         // ungültige Partie (z. B. unlegaler Zug) überspringen

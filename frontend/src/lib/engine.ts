@@ -22,6 +22,8 @@ interface Job {
   multipv: number;
   depth: number;
   movetime: number;
+  /** vor der Suche Hash und Verlauf leeren: Ergebnis hängt nicht von früheren Suchen ab (Genauigkeit, I1) */
+  fresh: boolean;
   onUpdate: (a: Analysis) => void;
   lines: Line[];
   depth_: number;
@@ -123,12 +125,13 @@ export class Engine {
       return;
     }
     this.send(`setoption name MultiPV value ${Math.min(job.multipv, legal)}`);
+    if (job.fresh) this.send('ucinewgame');
     this.send(`position fen ${job.fen}`);
     this.send(`go depth ${job.depth} movetime ${job.movetime}`);
   }
 
   /** Stellung analysieren. onUpdate wird mit Zwischenständen und am Ende mit done=true aufgerufen. */
-  analyse(fen: string, opts: { multipv?: number; depth?: number; movetime?: number }, onUpdate: (a: Analysis) => void) {
+  analyse(fen: string, opts: { multipv?: number; depth?: number; movetime?: number; fresh?: boolean }, onUpdate: (a: Analysis) => void) {
     this.start();
     const multipv = opts.multipv ?? 1;
     const cached = this.cache.get(`${multipv}|${fen}`);
@@ -142,6 +145,7 @@ export class Engine {
       multipv,
       depth: opts.depth ?? 18,
       movetime: opts.movetime ?? 3000,
+      fresh: opts.fresh ?? false,
       onUpdate,
       lines: [],
       depth_: 0,
