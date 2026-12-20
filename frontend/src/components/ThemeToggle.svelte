@@ -38,19 +38,19 @@
     --sw-h: 1.875rem;
   }
   .theme[aria-checked='true'] {
-    background: color-mix(in srgb, var(--ink) 22%, var(--bg));
+    background: color-mix(in srgb, var(--ink) 16%, var(--bg));
   }
   svg {
     width: 0.875rem;
     height: 0.875rem;
     fill: none;
-    stroke: #2b2f2d;
+    stroke: var(--knob-ink);
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
   .theme[aria-checked='true'] svg {
-    fill: #2b2f2d;
+    fill: var(--knob-ink);
     stroke: none;
   }
 </style>

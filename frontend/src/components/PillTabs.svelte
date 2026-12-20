@@ -94,8 +94,7 @@
     display: inline-flex;
     padding: 0.25rem;
     border-radius: var(--r-pill);
-    background: color-mix(in srgb, var(--ink) 6%, var(--bg));
-    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--ink) 7%, var(--bg));
   }
   .tabs.full {
     display: flex;

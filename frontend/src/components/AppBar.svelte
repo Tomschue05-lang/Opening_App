@@ -129,10 +129,11 @@
   .appbar {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
-    height: 3rem;
+    gap: var(--s-5);
+    flex-shrink: 0;
+    height: 3.5rem;
     padding: 0 max(3vw, 1rem);
-    margin-top: 0.5rem;
+    border-bottom: 1px solid var(--line);
   }
   .brand {
     display: flex;
@@ -148,7 +149,7 @@
     width: 1.125rem;
     height: 1.125rem;
     border-radius: var(--r-xs);
-    background: conic-gradient(var(--sq-dark) 0 25%, var(--sq-light) 0 50%, var(--sq-dark) 0 75%, var(--sq-light) 0);
+    background: conic-gradient(var(--acc) 0 25%, var(--accbg) 0 50%, var(--acc) 0 75%, var(--accbg) 0);
   }
   .seg {
     margin: 0 auto;
@@ -162,8 +163,9 @@
   .right {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: var(--s-3);
     flex: none;
+    align-self: center;
   }
   .bar-extra {
     display: flex;
@@ -264,9 +266,10 @@
     min-width: 1.5rem;
     padding: 0.125rem 0.5rem;
     border-radius: var(--r-pill);
-    background: var(--ink);
-    color: var(--bg);
+    background: var(--pri-bg);
+    color: var(--pri-fg);
     font-size: var(--fs-sm);
+    font-variant-numeric: tabular-nums;
     text-align: center;
   }
   @media (max-width: 759px) {

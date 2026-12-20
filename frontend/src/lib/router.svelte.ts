@@ -42,6 +42,7 @@ export const router = $state({ route: parse(location.hash) });
 addEventListener('hashchange', () => {
   router.route = parse(location.hash);
   scrollTo(0, 0);
+  document.querySelector('.main')?.scrollTo(0, 0);
 });
 
 export function navigate(path: string) {

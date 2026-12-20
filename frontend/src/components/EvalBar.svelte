@@ -37,13 +37,13 @@
     height: 0.375rem;
     border-radius: var(--r-pill);
     overflow: hidden;
-    background: #2b2b2b;
+    background: var(--pc-black);
     box-shadow: var(--ring-line);
   }
   .track i {
     display: block;
     height: 100%;
-    background: #f4f4f0;
+    background: var(--pc-white);
     transition: width 0.35s ease;
   }
   .num {
@@ -53,9 +53,9 @@
   }
   .evbar {
     position: relative;
-    border-radius: var(--r-sm);
+    border-radius: var(--r-xs);
     overflow: hidden;
-    background: #2b2b2b;
+    background: var(--pc-black);
     box-shadow: var(--ring-line);
   }
   .white {
@@ -63,7 +63,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: #f4f4f0;
+    background: var(--pc-white);
     transition: height 0.35s ease;
   }
   .flipped .white {
@@ -76,7 +76,7 @@
     right: 0;
     top: 50%;
     height: 1px;
-    background: #c33;
+    background: var(--eval-mid);
     opacity: 0.6;
   }
   .label {
@@ -85,16 +85,17 @@
     right: 0;
     bottom: 0;
     text-align: center;
-    font: 600 var(--fs-xs)/1 var(--font);
-    padding: 0.3125rem 0;
-    color: #eee;
+    font: 600 var(--t-xs)/1 var(--font);
+    font-variant-numeric: tabular-nums;
+    padding: var(--s-1) 0;
+    color: var(--pc-white);
   }
   .label.top {
     top: 0;
     bottom: auto;
   }
   .label.dark {
-    color: #222;
+    color: var(--pc-black);
   }
   @media (prefers-reduced-motion: reduce) {
     .white,

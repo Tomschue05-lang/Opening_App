@@ -101,7 +101,7 @@
   .stats {
     display: grid;
     grid-template-columns: minmax(0, 42rem) minmax(15rem, 21rem);
-    gap: 1rem 3rem;
+    gap: var(--s-4) var(--s-7);
   }
   .meta {
     margin: 0 0 0.5rem;
@@ -206,26 +206,25 @@
   }
   .w,
   .legend .w {
-    background: #f6f5f0;
-    color: #2b302d;
+    background: var(--pc-white);
+    color: var(--pc-white-ink);
   }
   .d,
   .legend .d {
-    background: #a3aba6;
-    color: #fff;
+    background: var(--pc-draw);
+    color: var(--pc-draw-ink);
   }
   .b,
   .legend .b {
-    background: #2b302d;
-    color: #f6f5f0;
+    background: var(--pc-black);
+    color: var(--pc-white);
   }
   figure {
     margin: 0;
   }
   .bd {
-    border-radius: var(--r-sm);
+    border-radius: var(--r-xs);
     overflow: hidden;
-    box-shadow: var(--shadow-sm);
   }
   figcaption {
     margin-top: 0.5rem;

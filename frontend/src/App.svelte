@@ -19,8 +19,10 @@
   const r = $derived(router.route);
 </script>
 
+<div class="shell">
 <AppBar>{#snippet extra()}<StreakFlames />{/snippet}</AppBar>
 <RestoreBanner />
+<div class="main">
 <main class="band" class:wide={r.page === 'train' || r.page === 'mixed' || r.page === 'review' || r.page === 'learn' || r.page === 'perfect' || r.page === 'play' || r.page === 'analyse'}>
   {#if r.page === 'home'}
     <Home />
@@ -50,3 +52,5 @@
     <MixedPick initial={r.ids} />
   {/if}
 </main>
+</div>
+</div>

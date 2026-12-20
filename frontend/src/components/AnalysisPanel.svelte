@@ -75,8 +75,8 @@
     margin: 0.5rem 0;
   }
   .pillbtn {
-    border-radius: 999px;
-    padding: 0.25rem 0.875rem;
+    border-radius: var(--r-pill);
+    padding: var(--s-1) 0.875rem;
     cursor: pointer;
   }
   .pillbtn:disabled {
@@ -92,20 +92,20 @@
   .moves {
     display: flex;
     flex-wrap: wrap;
-    gap: 2px 3px;
-    margin: 0.5rem 0 0.75rem;
+    gap: 0.125rem 0.1875rem;
+    margin: var(--s-2) 0 var(--s-3);
     font-variant-numeric: tabular-nums;
   }
   .moves b {
     color: var(--mute);
     font-weight: 500;
-    padding: 2px 0 2px 0.25rem;
+    padding: 0.125rem 0 0.125rem var(--s-1);
   }
   .mv {
     all: unset;
     cursor: pointer;
-    padding: 2px 0.375rem;
-    border-radius: var(--r-sm);
+    padding: 0.125rem 0.375rem;
+    border-radius: var(--r-s);
   }
   .mv:hover {
     background: var(--accbg);
@@ -125,13 +125,13 @@
     flex-wrap: wrap;
   }
   .evn {
-    font: 700 1.75rem 'Inter Tight', Inter, sans-serif;
+    font: 700 var(--t-2xl) var(--font-head);
     font-variant-numeric: tabular-nums;
   }
   .cls {
     font-weight: 600;
     border-radius: var(--r-sm);
-    padding: 2px 0.5rem;
+    padding: 0.125rem var(--s-2);
     font-size: var(--fs-md);
   }
   .cls.best {
@@ -176,12 +176,12 @@
     border-color: var(--acc);
   }
   .sc {
-    font: 600 0.875rem Inter, sans-serif;
+    font: 600 var(--t-s) var(--font);
     font-variant-numeric: tabular-nums;
     min-width: 3.25rem;
     text-align: center;
     border-radius: var(--r-sm);
-    padding: 1px 0.375rem;
+    padding: 0.0625rem 0.375rem;
     background: var(--panel);
   }
   .mv1 {
