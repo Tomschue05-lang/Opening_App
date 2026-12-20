@@ -11,3 +11,7 @@ __pycache__/
 .claude/*.log
 frontend/test-results/
 frontend/playwright-report/
+
+# Lokaler Fortschritts-Spiegel (I10)
+data/progress.json
+data/progress.json.tmp

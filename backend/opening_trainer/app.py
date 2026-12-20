@@ -15,7 +15,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import accuracy as acc_store
-from . import chesscom, llm, maia, security
+from . import chesscom, llm, maia, progress_store, security
 from .book import Book
 from .cache import ContentCache
 from .content import build_tree
@@ -91,6 +91,7 @@ def create_app(content_dir: Path = CONTENT_DIR, frontend_dist: Path = FRONTEND_D
     app = FastAPI(title="Opening-Trainer")
     security.install(app)
     app.add_middleware(GZipMiddleware, minimum_size=1000)
+    app.include_router(progress_store.router)
     book = Book(content_dir)
     # Im Speicher gehalten; Dateiänderungen in content/ ändern die Signatur und sind sofort sichtbar.
     cache = ContentCache(content_dir)

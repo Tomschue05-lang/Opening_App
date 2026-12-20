@@ -1,5 +1,6 @@
 // Fortschritt im Browser (localStorage, Schlüssel opening-trainer-v2). Später ggf. über das Backend pro Nutzer.
 // Die Rechenlogik steht in progress-core.ts; hier liegt nur der $state.
+import { backendRestorable, shouldMirror, type BackendProgress } from './backup';
 import { logMaiaGame, logRun } from './activity-core';
 import { applyGame, type RatingInput } from './rating';
 import { KEY_V2, isNeverPlayed, defaultStore, loadStore, isStale, latestPlayed, recordRun, relDay, starsIn, type Run, type Store } from './progress-core';
@@ -19,6 +20,51 @@ export function save() {
     localStorage.setItem(KEY_V2, JSON.stringify(progress));
   } catch {
     /* privater Modus o. ä. */
+  }
+  scheduleMirror();
+}
+
+// --- Spiegel im Backend (I10): gedrosselt nach der letzten Änderung und beim Schließen ---
+const MIRROR_MS = 3000;
+let mirrorTimer: ReturnType<typeof setTimeout> | undefined;
+let mirrorDirty = false;
+
+function putMirror(keepalive = false) {
+  mirrorDirty = false;
+  if (!shouldMirror(progress)) return;
+  fetch('/api/progress', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(progress), keepalive }).catch(() => {
+    /* Backend nicht erreichbar: der nächste Speichervorgang versucht es erneut */
+  });
+}
+
+function scheduleMirror() {
+  mirrorDirty = true;
+  clearTimeout(mirrorTimer);
+  mirrorTimer = setTimeout(() => putMirror(), MIRROR_MS);
+}
+
+if (typeof window !== 'undefined') {
+  // keepalive-Anfragen sind auf 64 KB begrenzt; ist der Stand größer, greift der Timer vorher
+  addEventListener('pagehide', () => mirrorDirty && putMirror(true));
+  document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' && mirrorDirty && putMirror(true));
+}
+
+/** Den ganzen Stand ersetzen (Import, Wiederherstellung) und speichern. */
+export function replaceProgress(next: Store) {
+  Object.assign(progress, next);
+  save();
+}
+
+/** Backend-Stand holen; nur wenn lokal nichts ist und das Backend etwas hat, kommt ein Stand zurück. */
+export async function fetchRestorable(): Promise<{ store: Store; savedAt?: string } | null> {
+  try {
+    const r = await fetch('/api/progress');
+    if (!r.ok) return null;
+    const b = (await r.json()) as BackendProgress;
+    const store = backendRestorable(progress, b);
+    return store ? { store, savedAt: b.savedAt } : null;
+  } catch {
+    return null;
   }
 }
 
