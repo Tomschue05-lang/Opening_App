@@ -83,6 +83,13 @@ Stand 19.12.2026, geplant auf dem Stand von `main` (746d886); Runde 4 (Gruppe I,
 | I17 | Tastaturkürzel im Training | E6 | S | ✅ |
 | I18 | Meine Partien sofort laden | I1, I6 | M | ⬜ in Arbeit auf `feature/i18-partien-schnell` |
 | I19 | Opening-Namen englisch wie bei chess.com, keine doppelten Openings | I6 | S | 🟡 auf `feature/i19-opening-namen` |
+| **J** | **Runde 5: Design entsloppen (DESIGN.md, 20.12.2026)** | | | |
+| J1 | Slop-Audit und verbindliche Spezifikation in `docs/DESIGN.md`, `PRODUCT.md` | E1 | M | ✅ |
+| J2 | Tokens und App-Shell (ein gedämpftes Grün, Rundungen 4/8/10/12, Shell ohne Seiten-Scroll) | J1 | M | ✅ |
+| J3 | Brett-Upgrade: staunty-Figuren, Koordinaten, Pfeile gerade/L als ein Polygon, senkrechte EvalBar | J2 | M | ✅ |
+| J4 | Openings-Übersicht: ohne Hero, symmetrische KPI-Leiste, kompakte Karten | J2 | M | ✅ |
+| J5 | Wiederholen/Training und Gegen Maia bündig und ohne Scrollen | J2, J3 | M | ⬜ |
+| J6 | Browser-Audit und Polish (Overflow-Messung, `impeccable detect`) | J5 | S | ⬜ |
 
 **Runde 3, empfohlene Reihenfolge und was parallel geht** (Stand 19.12.2026):
 - **Welle 1, parallel:** H1 (nur `Board.svelte`), H2 (neue Komponente plus eine Zeile in `TrainPage.svelte`), H3 (nur `OpeningPage.svelte`), H5 (nur Backend), D4 (Maia-Seite; sein Umbau `TrainLayout.svelte` berührt `TrainPage.svelte`, deshalb H2 vorher mergen oder beim Zusammenführen aufpassen).
@@ -767,3 +774,25 @@ Braucht H5 und H6. ANFORDERUNGEN 13.5. Design-Skills nutzen, Diagramme mit `data
 **Wunsch des Nutzers (20.12.2026):** „Caro-Kann Defense“ und „Caro-Kann-Verteidigung“ standen getrennt in Meine Partien. Openings heißen jetzt englisch wie bei chess.com und Lichess (z. B. „Caro-Kann Defense“, „Pirc Defense“); Gruppen, Variationen und die übrige Oberfläche bleiben deutsch.
 - Partien, deren Buchfamilie zu einem Repertoire-Opening gehört, zählen zu diesem Opening, auch wenn sie früh abweichen.
 - **Fertig, wenn** jede Familie je Seite nur eine Zeile hat und alle Opening-Namen englisch sind.
+
+## J: Runde 5, Design entsloppen (20.12.2026)
+**Wunsch des Nutzers:** Den ruhigen dunklen Look behalten, nur AI-Slop entfernen, alles bündig und auf dem Desktop ohne Seiten-Scrollen. Verbindlich ist [DESIGN.md](DESIGN.md) (Abschnitte 1–7; die Schritte E2–E6 dort heißen hier J2–J6). Arbeitsweise: je Schritt ein Subagent (Sonnet) mit dem Skill `impeccable` im Operate-Modus („Refinement preserves; redesign replaces“).
+
+### J2 Tokens und App-Shell ✅
+- Tokens in `app.css`: `--s-1…7`, `--r-xs/s/m/l/pill`, `--e-1…3`, `--t-xs…2xl`, eine Akzentfarbe `--acc` (dunkel `#5fae8a`), `--pri-bg`/`--pri-fg`, `--knob`, Brett- und Pfeil-Tokens; `.num` für `tabular-nums`.
+- Ab 1024px füllt `.shell` das Fenster, nur `.main` scrollt innen.
+
+### J3 Brett-Upgrade ✅
+- Figurensatz `staunty` (sadsnake1, CC BY-NC-SA 4.0, zulässig, weil die App nur lokal läuft), Brett `#ebecd0`/`#739552`, im Dark Mode ~90 % Helligkeit über Tokens.
+- Koordinaten innen mit Abstand, Figuren 90 % des Feldes, keine Geisterfigur beim Ziehen.
+- Pfeile als ein geschlossenes Polygon ohne Schatten, Springer als L mit Gehrung; EvalBar senkrecht links am Brett.
+
+### J4 Openings-Übersicht ✅
+- Keine Überschrift und kein Erklärtext, „Alle gemischt üben“ in der Werkzeugzeile; KPI-Leiste immer 4 gleiche Felder; Karten 5rem hoch mit Farbstein, `x/y` und 0-%-Spur; Titel nur nach dem Doppelpunkt („Alien Gambit“); 4 Spalten ab 1280px, nur das Raster scrollt.
+
+### J5 Wiederholen/Training und Gegen Maia
+- Nach DESIGN.md §5.5: linke Spalte mit Mehrwert oder schlanker, fester Status-Strip, rechte Karte ohne Box-in-Box, Brettgröße inkl. EvalBar; Gegen Maia zweispaltig ohne Clipping und ohne überdeckenden Footer. Den Wiederherstellen-Banner kompakter machen.
+- **Fertig, wenn** bei 1280×720 und 1440×900 nichts scrollt und alle Spalten oben und unten bündig sind.
+
+### J6 Browser-Audit und Polish
+- Overflow per JS messen (1440×900, 1280×720, 1920×1080, 390×844), Hell- und Dunkelmodus ansehen, `impeccable detect` ohne offene Befunde (außer bewusstem `--spring`). Plan-Pfeil-Grün auf grünen Feldern kontrastreicher; schwarzer Farbstein besser sichtbar.

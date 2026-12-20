@@ -13,7 +13,7 @@ Status: ✅ umgesetzt · 🟡 teilweise · ⬜ offen
 | 6 | Gemischter Modus ✅ | [seiten-und-modi.md](anforderungen/seiten-und-modi.md) |
 | 7 | Gegen Maia spielen, Theorie-Ende, Opening-Elo ✅ (Seite „Gegen Maia“, Wertung, Rating-Seite) | [maia.md](anforderungen/maia.md) |
 | 8, 9, 12 | Inhalte pflegen (PGN, TOML, validate), Technik und Stack, nächste Schritte | [inhalte-und-technik.md](anforderungen/inhalte-und-technik.md) |
-| 10 | Design und Oberfläche (Farben, Schrift, Komponenten, Pfeile, Bewegung, Verworfenes) | [design.md](anforderungen/design.md) |
+| 10 | Design und Oberfläche (Farben, Schrift, Komponenten, Pfeile, Bewegung, Verworfenes); Design entsloppen 🟡 (10.14, verbindlich [DESIGN.md](DESIGN.md)) | [design.md](anforderungen/design.md) |
 | 13 | Meine Partien: chess.com verbinden, Openings mit Häufigkeit, Gewinnquote und Genauigkeit ✅ | [chesscom.md](anforderungen/chesscom.md) |
 
 ## Regeln, die fast jede Aufgabe braucht
