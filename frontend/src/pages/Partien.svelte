@@ -3,7 +3,8 @@
   import { untrack } from 'svelte';
   import { api, customLinesApi, toApiError, type OpeningOverview } from '../lib/api';
   import ErrorNotice from '../components/ErrorNotice.svelte';
-  import { chesscomApi, type ChesscomGame, type ChesscomStatus, type TimeClass } from '../lib/chesscom-api';
+  import { chesscomApi, type ChesscomGame, type StoredAnalysis, type TimeClass } from '../lib/chesscom-api';
+  import { partienCache } from '../lib/partien-cache';
   import { analyzeGames, clearAccuracies, getAccuracy, importAccuracies, unsavedAccuracies, type AccuracyResult } from '../lib/partien-accuracy';
   import { aggregateOpenings, canLearn, deviations, formatDate, inRange, moveLabel, pct, practiceHref, sortRows, totals, type Deviation, type SortKey } from '../lib/partien-core';
   import { bookable, bookedCount } from '../lib/partien-weak';
@@ -30,12 +31,13 @@
   let inputError = $state('');
   let checking = $state(false);
 
-  let status = $state<ChesscomStatus>();
-  let allGames = $state<ChesscomGame[]>([]);
+  let allGames = $state.raw<ChesscomGame[]>([]); // nur ersetzt, nie verändert
+  let shownUser = ''; // für wen allGames gerade gilt
   let openings = $state<OpeningOverview[]>([]);
   let syncMsg = $state('');
   let loadError = $state('');
   let loading = $state(false);
+  let refreshing = $state(false); // Daten sind da, im Hintergrund wird nachgesehen (I18)
   let acc = $state({ done: 0, total: 0 });
   let accTick = $state(0);
   let accRunning = $state(false);
@@ -82,14 +84,31 @@
   function disconnect() {
     abort?.abort();
     clearAccuracies();
+    if (user) partienCache.clear(user);
     localStorage.removeItem(KEY);
     user = '';
     input = '';
     allGames = [];
-    status = undefined;
+    shownUser = '';
     syncMsg = '';
     acc = { done: 0, total: 0 };
     accRunning = false;
+  }
+
+  /** Gespeicherten Stand aus dem Browser sofort zeigen (I18); danach prüft run() im Hintergrund. */
+  async function showCached(name: string) {
+    if (shownUser === name.toLowerCase()) return;
+    const g = await partienCache.get<ChesscomGame[]>(name, 'games');
+    if (user !== name) return;
+    if (g && !allGames.length) {
+      allGames = g.data;
+      shownUser = name.toLowerCase();
+    }
+    const a = await partienCache.get<StoredAnalysis>(name, 'analysis');
+    if (a && user === name) {
+      importAccuracies(a.data.results);
+      accTick++;
+    }
   }
 
   async function run(name: string, m: string, c: Classes) {
@@ -101,13 +120,32 @@
     acc = { done: 0, total: 0 };
     const q = { months: Number(m), timeClasses: classList(c) };
     try {
-      status = await chesscomApi.status(name);
-      await chesscomApi.sync(name, q, (p) => (syncMsg = p.finished ? '' : `Monat ${p.done} von ${p.total}`), ctl.signal);
+      await showCached(name);
+      if (ctl.signal.aborted) return;
+      refreshing = allGames.length > 0;
+      // Fehlende Monate bei chess.com holen; scheitert das, bleiben die Partien aus dem Zwischenspeicher
+      let syncError: unknown;
+      try {
+        await chesscomApi.sync(name, q, (p) => (syncMsg = p.finished ? '' : `Monat ${p.done} von ${p.total}`), ctl.signal);
+      } catch (err) {
+        if (ctl.signal.aborted) return;
+        syncError = err;
+      }
       syncMsg = '';
-      allGames = await chesscomApi.games(name, q);
+      // Alle Monate und Zeitkontrollen; Zeitraum und Zeitkontrolle filtert die Seite selbst
+      const r = await partienCache.refresh(name, 'games', (etag) => chesscomApi.allGames(name, etag));
+      if (ctl.signal.aborted) return;
+      if (r.changed || shownUser !== name.toLowerCase()) {
+        allGames = r.data;
+        shownUser = name.toLowerCase();
+      }
+      if (syncError && !allGames.length) throw syncError;
+      if (syncError) loadError = toApiError(syncError).message;
       loading = false;
-      bookWeak(allGames);
-      const todo = allGames.filter((g) => inRange(g, Number(m)));
+      refreshing = false;
+      const mine = allGames.filter((g) => classList(c).includes(g.time_class));
+      bookWeak(mine);
+      const todo = mine.filter((g) => inRange(g, Number(m)));
       await loadStored(name, todo.map((g) => g.id));
       if (ctl.signal.aborted) return;
       // Nur der Rest wird im Browser gerechnet; schon gespeicherte zählen sofort als fertig
@@ -141,16 +179,19 @@
       if (ctl.signal.aborted) return;
       loadError = toApiError(err).message;
     } finally {
-      if (abort === ctl) loading = false;
+      if (abort === ctl) {
+        loading = false;
+        refreshing = false;
+      }
     }
   }
 
-  /** Im Backend gespeicherte Ergebnisse holen und lokal gerechnete, die dort fehlen, nachreichen (I1). */
+  /** Im Backend gespeicherte Ergebnisse holen (bedingt per ETag) und lokal gerechnete, die dort fehlen, nachreichen (I1). */
   async function loadStored(name: string, ids: string[]) {
     try {
-      const st = await chesscomApi.analysis(name);
-      importAccuracies(st.results);
-      const up = unsavedAccuracies(new Set(Object.keys(st.results)), ids);
+      const st = await partienCache.refresh(name, 'analysis', (etag) => chesscomApi.analysisIf(name, etag));
+      if (st.changed) importAccuracies(st.data.results);
+      const up = unsavedAccuracies(new Set(Object.keys(st.data.results)), ids);
       if (up.length) await chesscomApi.saveAnalysis(name, up);
     } catch {
       /* Backend ohne Speicher: dann nur im Browser */
@@ -180,7 +221,8 @@
   const tot = $derived(totals(games));
   const devs = $derived(deviations(games, nameOf));
   let shownRecent = $state(12);
-  const weakBooked = $derived(progress.settings.partienWeak ? bookedCount(progress, allGames) : 0);
+  const classGames = $derived(allGames.filter((g) => classList(classes).includes(g.time_class)));
+  const weakBooked = $derived(progress.settings.partienWeak ? bookedCount(progress, classGames) : 0);
   const recent = $derived(games.slice(0, shownRecent));
 
   function sortBy(k: SortKey) {
@@ -265,7 +307,7 @@
       ]}
     />
     <label class="sw" title="Wo du in deinen Partien vom Repertoire abweichst, kommt in Wiederholen">
-      <input type="checkbox" bind:checked={progress.settings.partienWeak} onchange={() => { save(); if (progress.settings.partienWeak) bookWeak(allGames); }} />
+      <input type="checkbox" bind:checked={progress.settings.partienWeak} onchange={() => { save(); if (progress.settings.partienWeak) bookWeak(classGames); }} />
       Fehler aus meinen Partien üben
     </label>
   </div>
@@ -276,7 +318,9 @@
 
   {#if loadError}<ErrorNotice text={loadError} onretry={() => run(user, months, classes)} />{/if}
 
-  {#if syncMsg || (loading && !allGames.length)}
+  {#if allGames.length && refreshing}
+    <p class="progress quiet" role="status">Aktualisiere …{syncMsg ? ` ${syncMsg}` : ''}</p>
+  {:else if syncMsg || (loading && !allGames.length)}
     <p class="progress" role="status"><span class="spin" aria-hidden="true"></span>{syncMsg ? `Lade Partien: ${syncMsg}` : 'Lade Partien …'}</p>
   {/if}
 
@@ -499,6 +543,9 @@
   }
   .progress.weak {
     display: block;
+  }
+  .progress.quiet {
+    font-size: 0.875rem;
   }
   .progress.weak a {
     color: var(--acc);
