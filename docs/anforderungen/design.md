@@ -162,11 +162,11 @@ Wunsch des Nutzers: Konzepte und Linien sollen sich **ganz einfach lernen lassen
 - **Notationshinweis** am Seitenende.
 - **Markierte Felder als abgerundeter Rahmen mit leichter Füllung** („Box im Feld“); am 19.12.2026 ersetzt durch vollflächig gefärbte Felder (10.7).
 - **Zugvorschau in den Variationszeilen** der Opening-Seite („… 11.Ld2 Sgf6 12.0-0-0“); am 19.12.2026 vom Nutzer als unnötig entfernt (3.2, Task H3). Die Suche findet Variationen weiter über ihre Züge.
+- **Mini-Bretter auf den Kacheln der Startseite** (Stellung des Openings als kleines Brett, Task E4); am 20.12.2026 vom Nutzer wieder entfernt: Man erkennt das Opening am Namen, die Bilder helfen nicht.
 
 ### 10.12 Offen ⬜
 - Das Design wird weiter gemeinsam verfeinert, insbesondere die Analyseseite (Zugliste, Engine-Züge), die noch weitgehend dem Stand der POC entspricht.
-- Die **Zugkommentare** in den Pirc-PGNs sind noch die langen Texte aus der POC und haben kaum Pfeile. Die Sprechblase zeigt nur den ersten Satz, aber kürzere Kommentare mit Pfeilen wären besser.
-- Bei Pirc fehlen „Warum“ (`why`, außer bei den Fallen) und „So geht es weiter“.
+- Pirc-Kommentare gekürzt, mit Pfeilen, `why` und Fortsetzung ergänzt: 🟡 auf `feature/i8-pirc-inhalte` (Task I8).
 - Optional: nach jedem eigenen Zug automatisch einen Pfeil zeigen, wenn der Kommentar keinen hat.
 
 ### 10.13 Design-Überarbeitung: weg vom Vorlagen-Look ⬜ (Tasks B1, B3, B4, E1–E6)
