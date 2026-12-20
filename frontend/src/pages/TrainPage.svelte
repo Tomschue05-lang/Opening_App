@@ -530,7 +530,7 @@
       return { kind: 'info' as const, title: 'Deine Aufgabe', ...concise(variation.intro) };
     }
     if (!f) {
-      return { kind: 'info' as const, title: trainer.opponentThinking ? 'Der Gegner zieht …' : 'Du bist dran', lead: trainer.opponentThinking ? '' : 'Zieh eine Figur oder tippe Figur und Zielfeld an.', rest: '' };
+      return { kind: 'info' as const, title: trainer.opponentThinking ? 'Der Gegner zieht …' : `Du bist dran · ${board?.turnColor === 'black' ? 'Schwarz' : 'Weiß'}`, lead: '', rest: '' };
     }
     return { kind: f.kind, title: f.title ?? '', ...concise(f.text) };
   });
@@ -711,24 +711,16 @@
     <a class="btn pri" href="#/">Zur Startseite</a>
   </section>
 {:else if trainer && board}
+  <div class="fit">
   <div class="wrap">
     <!-- links: worum es geht -->
     <aside class="side left">
-      <nav class="crumbs">
-        <a href="#/">Openings</a>
-        {#if reviewProp}› <span>Wiederholen</span>{/if}
-        {#if learn}› <span>Neu lernen</span>{/if}
-        {#if !reviewHidden && opening?.parent}› <a href="#/o/{opening.parent}">{opening.parent_name}</a>{/if}
-        {#if !reviewHidden && opening}› <a href="#/o/{opening.id}">{opening.name}</a>{/if}
-        {#if mixed}› <span>Gemischt</span>{/if}
-        {#if perfect}› <span>Perfektionieren</span>{/if}
-      </nav>
       {#snippet sub()}
         <p class="who">
           <span class="piece" aria-hidden="true">{trainer!.side === 'w' ? '♔' : '♚'}</span>
-          <span>
-            {reviewHidden ? 'Wiederholen' : crumb}, du spielst {trainer!.side === 'w' ? 'Weiß' : 'Schwarz'}
-            <span class="seen" class:stale={seen.stale}>{seen.never ? `· ${seen.text}` : `· zuletzt ${seen.text}`}{seen.stale ? ' · auffrischen' : ''}</span>
+          <span class="wt">
+            <span class="on">{reviewHidden ? 'Wiederholen' : crumb} · {trainer!.side === 'w' ? 'Weiß' : 'Schwarz'}</span>
+            <span class="seen" class:stale={seen.stale}>{seen.never ? seen.text : `zuletzt ${seen.text}`}{seen.stale ? ' · auffrischen' : ''}</span>
           </span>
         </p>
         {#if mode === 'train' && !watch && !perfect && !review && trainer!.myMovesTotal > 0}
@@ -767,14 +759,14 @@
       {:else}
         <h2 class="title">{heading2}</h2>
         {@render sub()}
-        <p class="intro">{review ? 'Spiel die Linie aus dem Gedächtnis.' : perfect ? 'Erkenne sie am Zug des Gegners und spiel sie fehlerfrei.' : 'Du weißt nicht, welche Variation kommt. Reagiere einfach auf den Gegner.'}</p>
+        {#if !review}<p class="intro">{perfect ? 'Erkenne sie am Zug des Gegners und spiel sie fehlerfrei.' : 'Du weißt nicht, welche Variation kommt. Reagiere einfach auf den Gegner.'}</p>{/if}
       {/if}
     </aside>
 
     <!-- Mitte: Sprechblase und Brett -->
     <div class="center">
       {#if coach}
-        <div class="coach {coach.kind}" aria-live="polite">
+        <div class="coach {coach.kind}" class:open={more} aria-live="polite">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d={ICON[coach.kind]} pathLength="1" /></svg></span>
           <div class="txt">
             <p>
@@ -793,7 +785,7 @@
                 <button class="more" class:open={more} aria-expanded={more} aria-label={more ? 'Weniger anzeigen' : 'Mehr anzeigen'} onclick={() => (more = !more)}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 6.5l3 3 3-3" /></svg></button>
               {/if}
             </p>
-            {#if more}<p class="rest">{coach.rest}</p>{/if}
+            {#if more}<p class="rest" role="note">{coach.rest}</p>{/if}
           </div>
         </div>
       {:else if ana?.classification}
@@ -954,6 +946,7 @@
       </div>
     </section>
   </div>
+  </div>
   <HelpDialog bind:open={helpOpen} />
 {:else}
   <p class="msg">Lädt …</p>
@@ -973,41 +966,27 @@
     color: var(--mute);
     margin: 0 0 0.75rem;
   }
-  .crumbs {
-    color: var(--mute);
-    margin-bottom: 0.5rem;
-    font-size: var(--fs-md);
+  /* Layout ab 1101px: drei Spalten füllen die Höhe des Hauptbereichs (kein Seiten-Scrollen); das Brett
+     (samt Bewertungsleiste) wird aus Höhe und Breite dieses Bereichs berechnet, alle Spalten schließen bündig ab.
+     Darunter bleibt es ein normales Raster, das mit der Seite scrollt. */
+  .fit {
+    display: contents;
   }
-  .crumbs a {
-    color: var(--acc);
-  }
-  /* Brettgröße: so groß wie die Höhe des Fensters erlaubt (abzüglich Kopf, Sprechblase, Buttons)
-     und so breit, dass links und rechts noch die Spalten Platz haben. */
   .wrap {
-    --side: clamp(15rem, 22vw, 23rem);
-    --side-r: clamp(17rem, 24vw, 26rem);
     --gap: clamp(1rem, 2vw, 2rem);
     --pad: calc(8vw + 1.5rem); /* Seitenrand des Bandes (2 × 4vw) plus Scrollleiste */
-    --bs: max(18rem, min(calc(100dvh - 14rem), calc(100vw - var(--side) - var(--side-r) - 2 * var(--gap) - var(--pad))));
+    --bs: max(18rem, min(calc(100dvh - 14rem), calc(100vw - 20rem - var(--gap) - var(--pad))));
     display: grid;
-    /* feste Spaltenbreiten, als Gruppe zentriert: schrumpft das Fenster, wird das Brett kleiner */
-    grid-template-columns: var(--side) var(--bs) var(--side-r);
-    justify-content: center;
-    grid-template-areas: 'left center right';
+    grid-template-columns: var(--bs) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: 'center right' 'center left';
     gap: var(--gap);
     align-items: start;
   }
-  /* links bündig unter „Openings“ */
-  /* getönte Fläche, keine Linie */
-  /* linke und rechte Kachel gleich hoch: beide füllen die Zeile */
   .left {
-    align-self: stretch;
-    padding: 1.5rem;
-    border-radius: var(--r-lg);
-    background: var(--panel);
     grid-area: left;
-    justify-self: stretch;
     min-width: 0;
+    min-height: 0;
   }
   .center {
     grid-area: center;
@@ -1015,22 +994,38 @@
   }
   .right {
     grid-area: right;
-    justify-self: stretch;
     min-width: 0;
   }
-  /* mittlere Breite: Brett links, beide Spalten rechts untereinander */
-  @media (max-width: 1100px) {
-    .wrap {
-      --bs: max(18rem, min(calc(100dvh - 14rem), calc(100vw - 20rem - var(--gap) - var(--pad))));
-      grid-template-columns: var(--bs) minmax(0, 1fr);
-      justify-content: stretch;
-      grid-template-rows: auto 1fr;
-      grid-template-areas: 'center right' 'center left';
+  @media (min-width: 1101px) {
+    :global(.band.wide:has(> .fit)) {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: var(--s-4);
     }
-    .left,
+    .fit {
+      display: block;
+      flex: 1;
+      min-height: 0;
+      container-type: size;
+    }
+    .wrap {
+      --bar: 1.875rem; /* Bewertungsleiste plus Lücke */
+      --chrome: 6.5rem; /* Status-Strip, Aktionsleiste und Abstände über und unter dem Brett */
+      --cw: max(18rem, min(calc(100cqw - 32rem - 2 * var(--gap)), calc(100cqh - var(--chrome) + var(--bar))));
+      height: 100%;
+      grid-template-columns: minmax(15rem, 23rem) var(--cw) minmax(17rem, 26rem);
+      grid-template-rows: minmax(0, 1fr);
+      grid-template-areas: 'left center right';
+      justify-content: center;
+      align-items: stretch;
+    }
+    .center {
+      width: var(--cw);
+      min-height: 0;
+    }
     .right {
-      justify-self: stretch;
-      max-width: none;
+      align-self: stretch;
     }
   }
   /* schmal: alles untereinander, Brett volle Breite */
@@ -1041,7 +1036,18 @@
       grid-template-areas: 'center' 'right' 'left';
     }
   }
-  /* Brett mit senkrechter Bewertungsleiste links, bündig und exakt so hoch wie das Brett */
+  /* Mitte: Status-Strip, Brett mit senkrechter Bewertungsleiste, Aktionsleiste; ab 1101px vertikal zentriert */
+  @media (min-width: 1101px) {
+    .center {
+      container-type: size;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .center > * {
+      flex: none;
+    }
+  }
   .bw {
     display: grid;
     grid-template-columns: 1.5rem minmax(0, 1fr);
@@ -1049,25 +1055,35 @@
     align-items: start;
     container-type: inline-size;
   }
-  /* Höhe der Leiste = Höhe des (quadratischen) Bretts = Breite des Bretts: Breite von .bw minus Leiste und Lücke */
+  /* Höhe der Leiste = Höhe des (quadratischen) Bretts = Breite von .bw minus Leiste und Lücke */
   .evcol :global(.evbar) {
     height: calc(100cqi - 1.875rem);
   }
   .bwrap {
-    border-radius: 0 0 var(--r-sm) var(--r-sm);
+    border-radius: 0 0 var(--r-xs) var(--r-xs);
     overflow: hidden;
   }
   .ctrl.under {
     justify-content: center;
-    min-height: 2.75rem;
-    margin-top: 0.625rem;
+    flex-wrap: nowrap;
+    gap: var(--s-2);
+    height: 2.75rem;
+    margin-top: var(--s-3);
+  }
+  .ctrl.under button,
+  .ctrl.under .btn {
+    min-height: 2.25rem;
+    padding: var(--s-1) var(--s-4);
+    font-size: var(--t-s);
+    justify-content: center;
+    white-space: nowrap;
   }
   /* Fortschrittspunkte: ein Punkt je eigenem Zug */
   .dots {
     display: flex;
     flex-wrap: wrap;
     gap: 0.375rem;
-    margin: 1rem 0 1.25rem;
+    margin: var(--s-3) 0 0;
   }
   .dots i {
     width: 0.75rem;
@@ -1095,22 +1111,33 @@
     text-underline-offset: 0.15em;
   }
   .sess {
-    margin: 0 0 0.5rem;
+    margin: var(--s-2) 0 0;
     font-size: var(--fs-sm);
     color: var(--mute);
   }
-  /* Kopfzeile am Brett: gleich breit, feste Höhe, damit das Brett nicht springt */
+  /* Status-Strip über dem Brett: feste Höhe, damit das Brett nie springt; „mehr“ klappt als Overlay auf */
   .coach {
+    position: relative;
     display: flex;
-    gap: 0.75rem;
+    gap: var(--s-3);
     align-items: center;
-    height: 4rem;
-    overflow-y: auto;
-    padding: 0.5rem 0.875rem;
-    border-radius: var(--r-md) var(--r-md) 0 0;
+    height: 3rem;
+    padding: 0 var(--s-3);
+    border-radius: var(--r-m) var(--r-m) 0 0;
     background: var(--panel);
-    font-size: var(--fs-lg);
+    font-size: var(--t-s);
     line-height: 1.3;
+  }
+  .coach .txt {
+    min-width: 0;
+    flex: 1;
+  }
+  .coach .txt > p:first-child {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
   }
   .coach.good,
   .coach.done {
@@ -1119,12 +1146,26 @@
   .coach.bad {
     background: color-mix(in srgb, #ef4444 16%, var(--bg));
   }
+  .coach .txt .rest {
+    position: absolute;
+    z-index: 5;
+    left: 0;
+    right: 0;
+    top: 100%;
+    max-height: 9rem;
+    overflow-y: auto;
+    padding: var(--s-2) var(--s-3);
+    border-radius: 0 0 var(--r-m) var(--r-m);
+    background: var(--surface-2);
+    box-shadow: var(--e-2);
+    color: var(--ink);
+  }
   .ico {
     flex: none;
     display: grid;
     place-items: center;
-    width: 2rem;
-    height: 2rem;
+    width: 1.75rem;
+    height: 1.75rem;
     border-radius: 50%;
     font-weight: 700;
     font-size: var(--fs-md);
@@ -1187,10 +1228,6 @@
   .txt .lead {
     margin-right: 0.375rem;
   }
-  .txt .rest {
-    margin-top: 0.25rem;
-    color: var(--mute);
-  }
   .txt .mute {
     color: var(--mute);
     margin-right: 0.375rem;
@@ -1235,9 +1272,10 @@
   }
 
   .pick {
-    margin: 0 0 0.75rem;
-    font-size: var(--fs-md);
+    margin: var(--s-2) 0 0;
+    font-size: var(--t-s);
     color: var(--mute);
+    text-wrap: pretty;
   }
   .pick a {
     display: block;
@@ -1245,32 +1283,54 @@
   }
   .who {
     display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin: 0 0 0.5rem;
-    font-size: var(--fs-md);
+    align-items: flex-start;
+    gap: var(--s-2);
+    margin: var(--s-1) 0 0;
+    padding-left: 2rem; /* bündig mit dem Titeltext neben dem Pfeil */
+    font-size: var(--t-s);
     color: var(--mute);
+  }
+  .wt {
+    display: grid;
+    min-width: 0;
+    text-wrap: pretty;
+  }
+  .wt .on {
+    color: var(--ink);
   }
   .seen.stale {
     color: var(--warn);
     font-weight: 600;
   }
   .piece {
-    font-size: var(--fs-xl);
-    line-height: 1;
-    color: var(--ink);
+    display: none;
   }
   .title {
-    font-size: clamp(1.5rem, 1.9vw, 1.875rem);
+    font-size: var(--t-xl);
     line-height: 1.15;
-    margin: 0.5rem 0 0.25rem;
+    margin: 0 0 var(--s-1);
   }
   .intro {
-    margin: 0 0 0.375rem;
+    margin: var(--s-3) 0 0;
     color: var(--mute);
-    font-size: var(--fs-base);
+    font-size: var(--t-s);
+    text-wrap: pretty;
   }
-  /* Rechte Karte: so hoch wie Sprechblase und Brett, die Zugliste scrollt innen */
+  /* linke Spalte: flache Fläche ohne Rahmen, bündig mit Brett oben und unten; langer Inhalt scrollt innen */
+  .left {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--ink) 25%, transparent) transparent;
+  }
+  .left > :global(*) {
+    flex: none;
+  }
+  .left > :global(.nb) {
+    flex: 1 1 8rem;
+  }
+  /* Rechte Karte: eine flache Fläche, Bereiche nur durch 1px-Linien getrennt (kein Box-in-Box) */
   .right {
     align-self: stretch;
   }
@@ -1279,9 +1339,8 @@
     flex-direction: column;
     height: 100%;
     contain: size; /* bestimmt die Zeilenhöhe nicht mit, nimmt nur die Höhe von Brett und Kopfzeile an */
-    padding: 0.375rem;
     background: var(--panel);
-    border-radius: var(--r-lg);
+    border-radius: var(--r-l);
     overflow: hidden;
   }
   .panel {
@@ -1289,24 +1348,27 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
-    border-radius: var(--r-lg);
-    background: var(--bg);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
   }
   .phead {
     display: grid;
-    gap: var(--sp-2);
-    padding: var(--sp-4) var(--sp-4) var(--sp-1);
+    gap: var(--s-2);
+    padding: var(--s-3) var(--s-4);
+    border-bottom: 1px solid var(--line);
   }
   .pline {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    font-size: var(--fs-base);
+    font-size: var(--t-s);
     font-weight: 600;
     color: var(--ink);
   }
   .pcount {
-    font-size: var(--fs-lg);
+    font-size: var(--t-m);
     font-weight: 700;
     color: var(--ink);
     font-variant-numeric: tabular-nums;
@@ -1332,7 +1394,8 @@
   }
   /* Tabs „Züge“ / „KI-Chat“ oben in der Karte; der Inhalt darunter wechselt, Navigation und Aktionen bleiben */
   .tabbar {
-    padding: 0 0 0.375rem;
+    padding: var(--s-2) var(--s-3);
+    border-bottom: 1px solid var(--line);
   }
   .pane {
     flex: 1;
@@ -1401,7 +1464,8 @@
   .navbar {
     display: flex;
     gap: 0.25rem;
-    padding: 0.375rem;
+    padding: var(--s-2);
+    border-top: 1px solid var(--line);
   }
   .ib {
     flex: 1;
@@ -1440,11 +1504,13 @@
   }
   .actions {
     display: grid;
-    gap: 0.625rem;
-    padding: 0.25rem 0.375rem 0.375rem;
+    gap: var(--s-2);
+    padding: var(--s-3);
+    border-top: 1px solid var(--line);
   }
   .actions button {
     justify-content: center;
+    min-height: 2.5rem;
   }
   .actions button:not(.pri):not(.ghost) {
     background: var(--bg);
@@ -1455,7 +1521,8 @@
     gap: 0.5rem;
   }
   .actions .sw {
-    font-size: var(--fs-md);
+    font-size: var(--t-s);
+    min-height: 2rem;
   }
   /* mittlere und schmale Breite: Karte so hoch wie ihr Inhalt */
   @media (max-width: 1100px) {

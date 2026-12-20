@@ -29,8 +29,11 @@
 
 <style>
   .nb {
-    margin-top: var(--sp-5);
-    padding-top: var(--sp-4);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    margin-top: var(--sp-4);
+    padding-top: var(--sp-3);
     border-top: 1px solid var(--line);
   }
   h3 {
@@ -45,8 +48,10 @@
     padding: 0;
     display: grid;
     gap: 0.125rem;
-    max-height: 13rem;
+    flex: 1;
+    min-height: 0;
     overflow-y: auto;
+    scrollbar-width: thin;
   }
   a {
     display: flex;
@@ -55,7 +60,7 @@
     gap: var(--sp-2);
     padding: var(--sp-1) var(--sp-2);
     border-radius: var(--r-sm);
-    font-size: var(--fs-base);
+    font-size: var(--t-s);
     line-height: 1.35;
     color: var(--ink);
     text-decoration: none;
