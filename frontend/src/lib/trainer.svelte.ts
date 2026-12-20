@@ -1,5 +1,6 @@
 // Trainingslogik: läuft über einen Repertoire-Baum. Variation = Baum mit einem Pfad, gemischt = alle Linien.
 
+import { pickBranch } from './branch-pick';
 import { Chess } from 'chess.js';
 import type { Key } from '@lichess-org/chessground/types';
 import type { ArrowKind, Side, TreeNode } from './api';
@@ -249,8 +250,8 @@ export class Trainer {
     this.opponentThinking = false;
     if (this.phase !== 'play') return;
     const options = this.expected;
-    // Gemischt: zufällig unter den Repertoire-Antworten des Gegners (später gewichtet nach Häufigkeit / Elo)
-    const child = this.mixed ? options[Math.floor(Math.random() * options.length)] : options[0];
+    // Gemischt: unter den Repertoire-Antworten des Gegners nach realer Häufigkeit gewichtet (Untergrenze je Zweig)
+    const child = this.mixed ? pickBranch(options) : options[0];
     this.advance(child, false);
     if (child.comment && this.assist) this.feedback = { kind: 'info', title: de(child.san!), text: child.comment };
     this.continue();

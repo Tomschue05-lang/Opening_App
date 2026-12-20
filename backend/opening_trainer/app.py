@@ -147,7 +147,7 @@ def create_app(content_dir: Path = CONTENT_DIR, frontend_dist: Path = FRONTEND_D
         else:
             chosen = [v for o in data.values() for v in o.variations]
         return cached_json(("mixed", tuple(v.opening + "/" + v.id for v in chosen)), lambda d, _i: {
-            "trees": {s: build_tree(chosen, s) for s in ("w", "b")},
+            "trees": {s: build_tree(chosen, s, {o.id: o.stats for o in data.values()}) for s in ("w", "b")},
             "counts": {s: sum(v.side == s for v in chosen) for s in ("w", "b")},
             "variations": {
                 f"{v.opening}/{v.id}": {

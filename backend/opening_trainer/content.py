@@ -458,18 +458,58 @@ def _node(move: Move | None) -> dict:
     return n
 
 
-def build_tree(variations: list[Variation], side: str) -> dict:
+def _stat_counts(stats: dict, path: list[str]) -> dict[str, int]:
+    """Partien je Folgezug nach `path` (SAN ab Grundstellung) aus stats.json (`moves` an der Wurzel, `lines` tiefer)."""
+    root = stats.get("root") or []
+    if path[: len(root)] != root:
+        return {}
+    rel = path[len(root):]
+    out: dict[str, int] = {}
+    if not rel:
+        for m in stats.get("moves", []):
+            out[m["san"]] = out.get(m["san"], 0) + int(m.get("games", 0))
+        return out
+    for ln in stats.get("lines", []):
+        mv = ln.get("moves", [])
+        if len(mv) > len(rel) and mv[: len(rel)] == rel:
+            out[mv[len(rel)]] = out.get(mv[len(rel)], 0) + int(ln.get("games", 0))
+    return out
+
+
+def _add_weights(node: dict, path: list[str], stats: dict[str, dict], opening_ids: dict[int, set[str]]) -> None:
+    """Hängt an jedes Kind eines Gegner-Verzweigungsknotens `weight` (Summe der Geschwister = 1), wenn Daten da sind."""
+    kids = node["children"]
+    if len(kids) >= 2:
+        total: dict[str, int] = {}
+        for oid in opening_ids.get(id(node), ()):
+            for san, g in _stat_counts(stats.get(oid) or {}, path).items():
+                total[san] = total.get(san, 0) + g
+        known = [total[c["san"]] for c in kids if total.get(c["san"], 0) > 0]
+        if known:
+            floor = min(known)  # Kinder ohne Daten zählen wie das seltenste bekannte
+            raw = [total.get(c["san"], 0) or floor for c in kids]
+            for c, r in zip(kids, raw):
+                c["weight"] = round(r / sum(raw), 4)
+    for c in kids:
+        _add_weights(c, path + [c["san"]], stats, opening_ids)
+
+
+def build_tree(variations: list[Variation], side: str, stats: dict[str, dict] | None = None) -> dict:
     """Führt alle Variationen einer Seite zu einem Zugbaum zusammen.
 
     Gleiche Zugfolgen teilen sich einen Knoten. Hat das Repertoire an einer Stelle
     zwei eigene Züge, sind beide Kinder und beide werden als richtig akzeptiert.
     ``ends`` nennt die Variationen, die an diesem Knoten fertig sind.
+    Mit ``stats`` (Opening-Id -> stats.json) bekommen Kinder einer Verzweigung ein ``weight`` (reale Häufigkeit,
+    Summe 1); ohne Daten fehlt das Feld (dann gleich verteilt).
     """
     root = _node(None)
+    opening_ids: dict[int, set[str]] = {}
     for v in variations:
         if v.side != side:
             continue
         node = root
+        opening_ids.setdefault(id(node), set()).add(v.opening)
         for m in v.moves:
             child = next((c for c in node["children"] if c["uci"] == m.uci), None)
             if child is None:
@@ -483,7 +523,10 @@ def build_tree(variations: list[Variation], side: str) -> dict:
                 known = {a["uci"] for a in child["alternatives"]}
                 child["alternatives"] += [asdict(a) for a in m.alternatives if a.uci not in known]
             node = child
+            opening_ids.setdefault(id(node), set()).add(v.opening)
         node["ends"].append({"opening": v.opening, "variation": v.id})
+    if stats:
+        _add_weights(root, [], stats, opening_ids)
     return root
 
 

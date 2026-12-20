@@ -147,3 +147,36 @@ def test_quiz_field_is_loaded_and_checked(tmp_path):
 def test_shipped_quizzes_exist_across_openings():
     quizzes = [(o.id, v.id) for o in load_all(CONTENT).values() for v in o.variations if v.quiz]
     assert len(quizzes) >= 12 and len({o for o, _ in quizzes}) >= 8
+
+
+def test_tree_weights_from_stats():
+    data = load_all(CONTENT)
+    o = data["alien-gambit"]
+    side = o.variations[0].side
+    plain = build_tree(o.variations, side)
+    assert "weight" not in plain["children"][0]  # ohne stats keine Gewichte
+    tree = build_tree(o.variations, side, {o.id: o.stats})
+    found = []
+
+    def walk(n):
+        if len(n["children"]) >= 2 and all("weight" in c for c in n["children"]):
+            found.append(n)
+        for c in n["children"]:
+            walk(c)
+
+    walk(tree)
+    assert found, "mindestens eine gewichtete Verzweigung erwartet"
+    for n in found:
+        assert abs(sum(c["weight"] for c in n["children"]) - 1) < 0.01
+
+
+def test_tree_weights_fallback_without_data():
+    o = load_all(CONTENT)["pirc"]
+    tree = build_tree(o.variations, "b", {"pirc": {}})
+    assert "weight" not in str(tree)
+
+
+def test_mixed_api_has_weights_key_additive():
+    client = TestClient(create_app(CONTENT, Path("/nonexistent")))
+    r = client.get("/api/mixed").json()
+    assert set(r) >= {"trees", "counts", "variations"}
