@@ -9,3 +9,7 @@ __pycache__/
 # Arbeitskopien und Logs der Claude-Agenten
 .claude/worktrees/
 .claude/*.log
+
+# Lokaler Fortschritts-Spiegel (I10)
+data/progress.json
+data/progress.json.tmp

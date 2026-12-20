@@ -2,7 +2,34 @@
   // Hilfe-Fenster mit allen Kürzeln. Natives <dialog>: Fokus wandert hinein,
   // Escape schließt, der Fokus kehrt zum Auslöser zurück (macht der Browser).
   let { open = $bindable(false) }: { open: boolean } = $props();
+  import { buildExport, exportFileName, parseImport } from '../lib/backup';
+  import { progress, replaceProgress } from '../lib/progress.svelte';
   let dlg: HTMLDialogElement;
+  let fileInput: HTMLInputElement;
+  let msg = $state('');
+
+  function exportProgress() {
+    const url = URL.createObjectURL(new Blob([buildExport(progress)], { type: 'application/json' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: exportFileName() });
+    a.click();
+    URL.revokeObjectURL(url);
+    msg = 'Exportiert.';
+  }
+
+  async function importProgress(e: Event) {
+    const input = e.currentTarget as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file) return;
+    const res = parseImport(await file.text());
+    if (!res.ok) {
+      msg = res.error;
+      return;
+    }
+    if (!confirm('Das ersetzt deinen jetzigen Fortschritt. Fortfahren?')) return;
+    replaceProgress(res.store);
+    msg = 'Importiert.';
+  }
 
   $effect(() => {
     if (open && !dlg.open) dlg.showModal();
@@ -64,6 +91,15 @@
         </dl>
       </section>
     {/each}
+    <section class="backup">
+      <h3>Dein Fortschritt</h3>
+      <div class="acts">
+        <button onclick={exportProgress}>Exportieren</button>
+        <button onclick={() => fileInput.click()}>Importieren</button>
+        <input bind:this={fileInput} type="file" accept="application/json,.json" hidden onchange={importProgress} />
+      </div>
+      <p class="note" role="status">{msg || 'Wird zusätzlich im Projektordner gesichert (data/progress.json).'}</p>
+    </section>
   </div>
 </dialog>
 
@@ -161,6 +197,18 @@
     border-bottom-width: 2px;
     border-radius: var(--r-sm);
     background: var(--panel);
+  }
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .note {
+    margin: 0.5rem 0 0;
+    color: var(--mute);
+    font-size: var(--fs-sm);
   }
   .or {
     color: var(--mute);

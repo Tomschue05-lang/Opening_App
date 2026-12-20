@@ -14,7 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import accuracy as acc_store
-from . import chesscom, llm, maia
+from . import chesscom, llm, maia, progress_store, security
 from .book import Book
 from .content import Issue, build_tree, load_all
 
@@ -24,7 +24,7 @@ FRONTEND_DIST = ROOT / "frontend" / "dist"
 
 
 class BookLineRequest(BaseModel):
-    moves: list[str]
+    moves: list[str] = Field(max_length=600)  # Halbzüge
 
 
 class SyncRequest(BaseModel):
@@ -56,12 +56,12 @@ class ChatRequest(BaseModel):
 
 
 class MaiaMoveRequest(BaseModel):
-    fen: str
-    elo: int = 1500  # Elo des Gegners (Maia, zieht jetzt)
-    elo_self: int = 1500  # Elo des Lernenden
+    fen: str = Field(max_length=120)
+    elo: int = Field(1500, ge=0, le=4000)  # Elo des Gegners (Maia, zieht jetzt)
+    elo_self: int = Field(1500, ge=0, le=4000)  # Elo des Lernenden
     temperature: float = Field(1.0, ge=0, le=2)
-    restrict: list[str] | None = None  # erlaubte Antworten (UCI, SAN geht auch)
-    weights: dict[str, float] | None = None  # nur vor Halbzug 10: Gewichte für restrict
+    restrict: list[str] | None = Field(None, max_length=100)  # erlaubte Antworten (UCI, SAN geht auch)
+    weights: dict[str, float] | None = Field(None, max_length=100)  # nur vor Halbzug 10: Gewichte für restrict
     seed: int | None = None  # für reproduzierbare Wahl (Tests)
 
 
@@ -87,6 +87,8 @@ def _with_san(board: chess.Board, probs: list[tuple[str, float]], n: int = 5) ->
 
 def create_app(content_dir: Path = CONTENT_DIR, frontend_dist: Path = FRONTEND_DIST) -> FastAPI:
     app = FastAPI(title="Opening-Trainer")
+    security.install(app)
+    app.include_router(progress_store.router)
     book = Book(content_dir)
 
     def openings_data():

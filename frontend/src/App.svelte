@@ -8,6 +8,7 @@
   import PlayPage from './pages/PlayPage.svelte';
   import RatingPage from './pages/RatingPage.svelte';
   import MixedPick from './pages/MixedPick.svelte';
+  import RestoreBanner from './components/RestoreBanner.svelte';
   import AppBar from './components/AppBar.svelte';
   import StreakFlames from './components/StreakFlames.svelte';
   import { startStreak } from './lib/streak.svelte';
@@ -18,6 +19,7 @@
 </script>
 
 <AppBar>{#snippet extra()}<StreakFlames />{/snippet}</AppBar>
+<RestoreBanner />
 <main class="band" class:wide={r.page === 'train' || r.page === 'mixed' || r.page === 'review' || r.page === 'perfect' || r.page === 'play'}>
   {#if r.page === 'home'}
     <Home />
