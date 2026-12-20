@@ -21,6 +21,23 @@ export interface Feedback {
   text?: string;
 }
 
+/** Falscher Zug ohne gepflegte Alternative, den die Engine erklären darf (I4). */
+export interface WrongMove {
+  id: number;
+  fen: string;
+  uci: string;
+  san: string;
+  /** Repertoire-Zug an dieser Stelle (UCI), zum Vergleich */
+  ref?: string;
+}
+
+/** Erklärung zum falschen Zug, z. B. aus `lib/wrong-move.ts`. */
+export interface WrongExplanation {
+  kind: 'ok' | 'bad';
+  text: string;
+  arrow?: { from: string; to: string };
+}
+
 export interface PlayedMove {
   san: string;
   color: Side;
@@ -82,6 +99,9 @@ export class Trainer {
   ends = $state<TreeNode['ends']>([]);
   stars = $state(0);
   opponentThinking = $state(false);
+  /** Letzter falscher Zug ohne gepflegte Alternative; null, sobald etwas anderes passiert. */
+  wrong = $state<WrongMove | null>(null);
+  private wrongId = 0;
 
   constructor(root: TreeNode, opts: TrainerOptions) {
     this.node = root;
@@ -142,6 +162,7 @@ export class Trainer {
 
   /** Zug des Lernenden. Gibt true zurück, wenn er angenommen wurde. */
   userMove(from: string, to: string): boolean {
+    this.wrong = null;
     if (!this.userTurn) {
       this.version++;
       return false;
@@ -182,8 +203,24 @@ export class Trainer {
       { orig: to, color: KIND_COLOR.wrong },
     ];
     this.badge = { square: to, kind: alt?.verdict === 'ok' ? 'alt' : 'bad' };
+    if (!alt && this.assist) this.wrong = { id: ++this.wrongId, fen: this.fen, uci, san: m.san, ref: this.expected[0]?.uci };
     this.version++;
     return false;
+  }
+
+  /** Erklärung der Engine zum falschen Zug nachreichen; verfällt, wenn inzwischen etwas anderes passiert ist. */
+  explainWrong(id: number, r: WrongExplanation) {
+    const w = this.wrong;
+    if (!w || w.id !== id || this.phase !== 'play' || this.fen !== w.fen) return;
+    const marks: Shape[] = this.shapes.filter((s) => !s.dest);
+    if (r.kind === 'ok') {
+      this.feedback = { kind: 'info', title: `${de(w.san)} ist nicht der Zug dieser Linie.`, text: r.text };
+      this.shapes = [];
+      this.badge = { square: w.uci.slice(2, 4), kind: 'alt' };
+    } else {
+      this.feedback = { kind: 'bad', title: `${de(w.san)} ist nicht der Zug dieser Linie.`, text: r.text };
+      if (r.arrow) this.shapes = [...marks, { orig: r.arrow.from, dest: r.arrow.to, color: KIND_COLOR.wrong }];
+    }
   }
 
   /** Strenger Modus: Versuch beendet, der richtige Zug als Pfeil, seine Erklärung in der Sprechblase. */
@@ -247,6 +284,7 @@ export class Trainer {
 
   private opponentMove() {
     this.opponentThinking = false;
+    this.wrong = null;
     if (this.phase !== 'play') return;
     const options = this.expected;
     // Gemischt: zufällig unter den Repertoire-Antworten des Gegners (später gewichtet nach Häufigkeit / Elo)
@@ -258,6 +296,7 @@ export class Trainer {
 
   hint() {
     if (!this.assist || !this.userTurn) return;
+    this.wrong = null;
     const target = this.expected[0];
     const g = new Chess(this.fen);
     const m = tryMove(g, target.san!);
