@@ -16,13 +16,16 @@
     onshow: (shapes: Shape[] | null) => void;
     /** Zeile(n) direkt unter dem Titel (Seite, Fortschrittspunkte) */
     sub?: Snippet;
+    /** Plan-Quiz offen: Pläne und Fortsetzung verraten die Lösung und bleiben verborgen. */
+    hidePlans?: boolean;
   }
-  let { title, intro = '', summary, side, open = $bindable(), arrows, onshow, sub }: Props = $props();
+  let { title, intro = '', summary, side, open = $bindable(), arrows, onshow, sub, hidePlans = false }: Props = $props();
 
-  const core = $derived(concise(parseNotes(summary?.why || intro).text).lead);
-  const mine = $derived((summary?.my_ideas ?? []).map(parseNotes));
-  const theirs = $derived((summary?.opponent_ideas ?? []).map(parseNotes));
-  const cont = $derived(concise(parseNotes(summary?.continuation ?? '').text).lead);
+  const sum = $derived(hidePlans ? undefined : summary);
+  const core = $derived(concise(parseNotes(sum?.why || intro).text).lead);
+  const mine = $derived((sum?.my_ideas ?? []).map(parseNotes));
+  const theirs = $derived((sum?.opponent_ideas ?? []).map(parseNotes));
+  const cont = $derived(concise(parseNotes(sum?.continuation ?? '').text).lead);
 
   let pinned = $state<string | null>(null);
   let hover = $state<string | null>(null);
@@ -53,9 +56,6 @@
   {#if open}
     <div class="body" id="concept-body">
       {#if core}<p class="core">{core}</p>{/if}
-      {#if !arrows && [...mine, ...theirs].some((x) => x.shapes.length)}
-        <p class="note">Nach der Linie zeigen die Pläne ihre Pfeile auf dem Brett.</p>
-      {/if}
 
       {#snippet ideas(list: { text: string; shapes: Shape[] }[], prefix: string, label: string, cls: string)}
         {#if list.length}
@@ -80,7 +80,10 @@
                       <span>{idea.text}</span>
                     </button>
                   {:else}
-                    <span class="idea plain"><svg class="arr" viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h17M14 1.5 22 6l-8 4.5z" /></svg><span>{idea.text}</span></span>
+                    <span class="idea plain">
+                      {#if arrows}<svg class="arr" viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h17M14 1.5 22 6l-8 4.5z" /></svg>{:else}<i class="dot" aria-hidden="true"></i>{/if}
+                      <span>{idea.text}</span>
+                    </span>
                   {/if}
                 </li>
               {/each}
@@ -168,11 +171,6 @@
     color: var(--mute);
     font-weight: 400;
   }
-  .note {
-    margin: -0.375rem 0 0;
-    font-size: var(--fs-sm);
-    color: var(--mute);
-  }
   .lbl {
     display: block;
     font-size: var(--fs-md);
@@ -230,6 +228,21 @@
     color: #7fcf3a;
   }
   .op .arr {
+    color: #f2545b;
+  }
+  /* ruhiger Stichpunkt während der Linie, die Pfeile kommen erst am Ende */
+  .dot {
+    flex: none;
+    width: 0.375rem;
+    height: 0.375rem;
+    margin: 0 0.5625rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .me .dot {
+    color: #7fcf3a;
+  }
+  .op .dot {
     color: #f2545b;
   }
   .cont {

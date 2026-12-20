@@ -50,6 +50,8 @@ export interface GameRecord {
 export interface Settings {
   bothSides: boolean;
   showEngine: boolean;
+  /** Bewertungsleiste unter dem Brett (im Training; beim Perfektionieren und gegen Maia immer aus) */
+  showEval: boolean;
   sound: boolean;
   mixedSelection: string[];
   maiaElo: number;
@@ -88,7 +90,7 @@ export function defaultStore(): Store {
   return {
     v: 2,
     variations: {},
-    settings: { bothSides: false, showEngine: true, sound: true, mixedSelection: [], maiaElo: 1500, maiaMode: 'free', extraPlies: 3, playSide: 'w', playSelection: [] },
+    settings: { bothSides: false, showEngine: true, showEval: true, sound: true, mixedSelection: [], maiaElo: 1500, maiaMode: 'free', extraPlies: 3, playSide: 'w', playSelection: [] },
     rating: { overall: newRating(), perOpening: {} },
     games: [],
   };
