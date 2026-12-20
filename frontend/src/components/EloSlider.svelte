@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Elo-Regler (Vorbild: Regler für den Denkaufwand in Claude): Linie mit Stufenpunkten, darüber groß die Zahl.
+  // Elo-Regler (Vorbild: Regler für den Denkaufwand in Claude): Linie mit Stufenpunkten; die Zahl zeigt die Seite daneben.
   // Per Tastatur (← → Pos1 Ende), Klick oder Ziehen bedienbar; role="slider".
   let {
     value = $bindable(1500),
@@ -37,7 +37,6 @@
 </script>
 
 <div class="elo">
-  <div class="big" aria-hidden="true">{#key value}<span>{value}</span>{/key}</div>
   <div
     class="rail"
     bind:this={track}
@@ -70,24 +69,8 @@
 
 <style>
   .elo {
-    width: min(100%, 30rem);
-  }
-  .big {
-    font: 700 clamp(2.5rem, 4vw, 3.25rem) / 1 var(--font-head);
-    font-variant-numeric: tabular-nums;
-    margin-bottom: 1rem;
-    height: 3.25rem;
-    overflow: hidden;
-  }
-  .big span {
-    display: inline-block;
-    animation: elo-in 0.35s var(--spring);
-  }
-  @keyframes elo-in {
-    from {
-      transform: translateY(0.6rem) scale(0.9);
-      opacity: 0;
-    }
+    width: 100%;
+    min-width: 0;
   }
   .rail {
     position: relative;
@@ -157,9 +140,6 @@
     font-size: var(--fs-md);
   }
   @media (prefers-reduced-motion: reduce) {
-    .big span {
-      animation: none;
-    }
     .knob,
     .fill {
       transition: none;

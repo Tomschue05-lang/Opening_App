@@ -13,7 +13,8 @@
     openings,
     selected = $bindable([]),
     starts,
-  }: { openings: OpeningOverview[]; selected: string[]; starts: Start[] } = $props();
+    pane = false,
+  }: { openings: OpeningOverview[]; selected: string[]; starts: Start[]; pane?: boolean } = $props();
 
   const usable = $derived(openings.filter((o) => o.variation_count > 0));
   const chosen = $derived(new Set(selected));
@@ -62,6 +63,7 @@
   const go = (s: Start) => s.onstart(usable.filter((o) => chosen.has(o.id)).map((o) => o.id));
 </script>
 
+<div class="pick" class:pane>
 <div class="quick" role="group" aria-label="Schnellwahl">
   {#each quick as q}
     <button type="button" class="q" class:on={q.active()} aria-pressed={q.active()} onclick={q.run}>{q.label}</button>
@@ -104,6 +106,7 @@
   {/each}
 </div>
 
+{#if starts.length}
 <div class="bar-start" role="region" aria-label="Auswahl starten">
   <p class="count" aria-live="polite">
     <strong>{count} {count === 1 ? 'Opening' : 'Openings'}</strong> · {vars} {vars === 1 ? 'Variation' : 'Variationen'}
@@ -111,13 +114,67 @@
   <div class="starts">
     {#each starts as s}
       <button type="button" class:pri={s.primary ?? true} disabled={count === 0 || s.disabled} onclick={() => go(s)}>
-        {s.label}{#if s.primary ?? true} <span aria-hidden="true">→</span>{/if}
+        {s.label}
       </button>
     {/each}
   </div>
 </div>
+{/if}
+</div>
 
 <style>
+  .pick.pane {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+  }
+  .pane .quick {
+    flex-shrink: 0;
+    margin-bottom: var(--s-3);
+  }
+  .pane .cols {
+    flex: 1;
+    min-height: 0;
+    max-width: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    gap: var(--s-4) var(--s-5);
+    padding-right: var(--s-2);
+    align-content: start;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--ink) 25%, transparent) transparent;
+  }
+  .pane .cols .sec {
+    min-width: 0;
+  }
+  .pane ul {
+    margin-top: var(--s-2);
+    gap: var(--s-2);
+  }
+  .pane .row {
+    min-height: 2.75rem;
+    padding: var(--s-1) var(--s-4);
+    font-size: var(--fs-base);
+    gap: var(--s-3);
+  }
+  .pane .head {
+    padding: 0 calc(var(--s-4) + 1px);
+  }
+  .pane .sec h2 {
+    font-size: var(--fs-lg);
+  }
+  .pane .name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  @media (max-width: 1023px) {
+    .pane .cols {
+      overflow: visible;
+    }
+  }
   .quick {
     display: flex;
     flex-wrap: wrap;
