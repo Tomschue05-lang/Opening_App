@@ -262,7 +262,7 @@
         dests: dests(g),
         lastMove: ana.lastMove,
         check: g.isCheck(),
-        shapes: ideaShapes ?? (progress.settings.showEngine ? ana.engineShapes() : []),
+        shapes: ideaShapes ?? (progress.settings.showEngine ? ana.engineShapes() : ana.threatShapes()),
         badge: undefined,
         version: 0,
         premove: false,

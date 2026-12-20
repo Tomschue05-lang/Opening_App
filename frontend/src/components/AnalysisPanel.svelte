@@ -40,6 +40,11 @@
     <p class="msg">Stockfish hätte {de(ana.classification.best)} gespielt ({(ana.classification.loss / 100).toFixed(1).replace('.', ',')} Bauern Verlust).</p>
   {/if}
 
+  <div class="thr">
+    <button class="pillbtn" onclick={() => ana.showThreat()} disabled={!ana.canThreat || ana.threatBusy}>{ana.threatBusy ? 'Rechnet …' : 'Was droht?'}</button>
+    {#if ana.threat}<span class="tt" class:real={ana.threat.real}>{ana.threat.text}</span>{/if}
+  </div>
+
   <label class="sw"><input type="checkbox" bind:checked={progress.settings.showEngine} onchange={save} /> Top-4-Züge von Stockfish anzeigen</label>
 
   {#if progress.settings.showEngine && r?.lines.length}
@@ -62,6 +67,28 @@
 {/if}
 
 <style>
+  .thr {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    flex-wrap: wrap;
+    margin: 0.5rem 0;
+  }
+  .pillbtn {
+    border-radius: 999px;
+    padding: 0.25rem 0.875rem;
+    cursor: pointer;
+  }
+  .pillbtn:disabled {
+    cursor: default;
+  }
+  .tt {
+    color: var(--mute);
+  }
+  .tt.real {
+    color: var(--bad);
+    font-weight: 600;
+  }
   .moves {
     display: flex;
     flex-wrap: wrap;
