@@ -5,6 +5,8 @@
   import { chesscomApi, type ChesscomGame, type ChesscomStatus, type TimeClass } from '../lib/chesscom-api';
   import { analyzeGames, clearAccuracies, getAccuracy, importAccuracies, unsavedAccuracies, type AccuracyResult } from '../lib/partien-accuracy';
   import { aggregateOpenings, deviations, formatDate, inRange, moveLabel, pct, practiceHref, sortRows, totals, type SortKey } from '../lib/partien-core';
+  import { bookable, bookedCount } from '../lib/partien-weak';
+  import { bookPartien, progress, save } from '../lib/progress.svelte';
   import PillTabs from '../components/PillTabs.svelte';
 
   const KEY = 'opening-trainer-chesscom';
@@ -43,6 +45,20 @@
   const nameOf = (id: string) => openings.find((o) => o.id === id)?.name ?? id;
 
   api.openings().then((r) => (openings = r.openings)).catch(() => {});
+
+  /** Eigene Abweichungen der letzten 30 Tage als Schwachstellen buchen (I5); je Partie nur einmal. */
+  async function bookWeak(list: ChesscomGame[]) {
+    if (!progress.settings.partienWeak) return;
+    const todo = list.filter((g) => bookable(g) && !progress.bookedGames.includes(g.id));
+    if (!todo.length) return;
+    const vars = new Map<string, Set<string>>();
+    await Promise.all(
+      [...new Set(todo.map((g) => g.opening.id!))].map((id) =>
+        api.opening(id).then((o) => vars.set(id, new Set(o.variations.map((v) => v.id)))).catch(() => {}),
+      ),
+    );
+    bookPartien(todo, (o, v) => !!vars.get(o)?.has(v));
+  }
 
   async function connect(e: Event) {
     e.preventDefault();
@@ -90,6 +106,7 @@
       syncMsg = '';
       allGames = await chesscomApi.games(name, q);
       loading = false;
+      bookWeak(allGames);
       const todo = allGames.filter((g) => inRange(g, Number(m)));
       await loadStored(name, todo.map((g) => g.id));
       if (ctl.signal.aborted) return;
@@ -163,6 +180,7 @@
   const tot = $derived(totals(games));
   const devs = $derived(deviations(games, nameOf));
   let shownRecent = $state(12);
+  const weakBooked = $derived(progress.settings.partienWeak ? bookedCount(progress, allGames) : 0);
   const recent = $derived(games.slice(0, shownRecent));
 
   function sortBy(k: SortKey) {
@@ -234,7 +252,15 @@
         { value: 'daily', label: 'Daily' },
       ]}
     />
+    <label class="sw" title="Wo du in deinen Partien vom Repertoire abweichst, kommt in Wiederholen">
+      <input type="checkbox" bind:checked={progress.settings.partienWeak} onchange={() => { save(); if (progress.settings.partienWeak) bookWeak(allGames); }} />
+      Fehler aus meinen Partien üben
+    </label>
   </div>
+
+  {#if weakBooked}
+    <p class="progress weak">{weakBooked === 1 ? '1 Stelle aus deinen Partien ist' : `${weakBooked} Stellen aus deinen Partien sind`} jetzt in <a href="#/review">Wiederholen</a>.</p>
+  {/if}
 
   {#if loadError}<p class="fb bad">{loadError}</p>{/if}
 
@@ -435,6 +461,23 @@
     }
   }
   td a:not(.btn) {
+    color: var(--acc);
+    text-underline-offset: 0.2em;
+  }
+  .sw {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--mute);
+    cursor: pointer;
+  }
+  .sw input {
+    accent-color: var(--acc);
+  }
+  .progress.weak {
+    display: block;
+  }
+  .progress.weak a {
     color: var(--acc);
     text-underline-offset: 0.2em;
   }

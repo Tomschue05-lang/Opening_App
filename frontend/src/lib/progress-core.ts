@@ -60,6 +60,8 @@ export interface Settings {
   /** Gegen Maia (D4): Seite und gewählte Repertoire-Openings */
   playSide: 'w' | 'b' | 'r';
   playSelection: string[];
+  /** Eigene Abweichungen aus chess.com-Partien als Schwachstellen buchen (I5) */
+  partienWeak: boolean;
 }
 
 export interface Store {
@@ -70,6 +72,8 @@ export interface Store {
   settings: Settings;
   rating: { overall: RatingState; perOpening: Record<string, RatingState> };
   games: GameRecord[];
+  /** IDs chess.com-Partien, deren Abweichung schon als Schwachstelle gebucht ist (I5, höchstens 2000) */
+  bookedGames: string[];
 }
 
 export interface Run {
@@ -93,9 +97,10 @@ export function defaultStore(): Store {
     v: 2,
     activity: {},
     variations: {},
-    settings: { bothSides: false, showEngine: true, sound: true, mixedSelection: [], maiaElo: 1500, maiaMode: 'free', extraPlies: 3, playSide: 'w', playSelection: [] },
+    settings: { bothSides: false, showEngine: true, sound: true, mixedSelection: [], maiaElo: 1500, maiaMode: 'free', extraPlies: 3, playSide: 'w', playSelection: [], partienWeak: true },
     rating: { overall: newRating(), perOpening: {} },
     games: [],
+    bookedGames: [],
   };
 }
 
@@ -132,6 +137,7 @@ export function normalize(raw: unknown): Store {
       perOpening: isObj(r.rating?.perOpening) ? r.rating!.perOpening : {},
     },
     games: Array.isArray(r.games) ? r.games.slice(-MAX_GAMES) : [],
+    bookedGames: Array.isArray(r.bookedGames) ? r.bookedGames.filter((x) => typeof x === 'string').slice(-2000) : [],
   };
   if (isObj(r.variations)) for (const [k, v] of Object.entries(r.variations)) out.variations[k] = { ...newRecord(), ...(isObj(v) ? v : {}) };
   return out;
