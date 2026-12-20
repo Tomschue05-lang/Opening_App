@@ -810,9 +810,9 @@
         <div class="coach info"><span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d={ICON.info} /></svg></span><div class="txt"><p><b>Analyse</b> <span class="lead">Zieh frei für beide Seiten weiter.</span></p></div></div>
       {/if}
 
-      <div class="bw">
-        <!-- Bewertungsleiste senkrecht links am Brett; die Spalte bleibt auch ohne Leiste frei, damit das Brett nicht springt -->
-        <div class="evcol">{#if evalOn && !engineFailed}<EvalBar {score} turn={board.turnColor === 'white' ? 'w' : 'b'} flipped={flipped} />{/if}</div>
+      <div class="bw" class:noeval={!evalOn || engineFailed}>
+        <!-- Bewertungsleiste senkrecht links am Brett; ohne Bewertung entfällt die Spalte, damit Sprechblase und Brett bündig abschließen -->
+        {#if evalOn && !engineFailed}<div class="evcol"><EvalBar {score} turn={board.turnColor === 'white' ? 'w' : 'b'} flipped={flipped} /></div>{/if}
         <div class="bwrap">
           <Board {...board} orientation={flipped ? 'black' : 'white'} {onmove} bind:drawn={quizGuess} />
         </div>
@@ -1048,6 +1048,9 @@
     gap: 0.375rem;
     align-items: start;
     container-type: inline-size;
+  }
+  .bw.noeval {
+    grid-template-columns: minmax(0, 1fr);
   }
   /* Höhe der Leiste = Höhe des (quadratischen) Bretts = Breite des Bretts: Breite von .bw minus Leiste und Lücke */
   .evcol :global(.evbar) {
