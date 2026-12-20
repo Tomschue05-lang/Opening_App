@@ -1,4 +1,6 @@
-// Typen und Aufrufe der chess.com-Schnittstelle des Backends (Task H5).
+// Typen und Aufrufe der chess.com-Schnittstelle des Backends (Task H5, gespeicherte Analyse I1).
+import { ACCURACY_VERSION } from './accuracy';
+import type { AccuracyResult } from './accuracy-store';
 // Das Backend-Format (Raw*) wird hier in die Typen der Seite übersetzt; die Seite kennt nur ChesscomGame usw.
 
 export type TimeClass = 'bullet' | 'blitz' | 'rapid' | 'daily';
@@ -130,6 +132,15 @@ async function json<T>(res: Response): Promise<T> {
 
 const q = (p: GamesQuery) => `months=${p.months}&time_classes=${p.timeClasses.join(',')}`;
 
+/** Gespeicherte Genauigkeiten im Backend (I1): nur Ergebnisse der aktuellen Version. */
+export interface StoredAnalysis {
+  version: string;
+  results: Record<string, unknown>;
+}
+
+/** Höchstens so viele Ergebnisse je Anfrage (das Backend lehnt mehr ab). */
+export const SAVE_BATCH = 200;
+
 export const chesscomApi = {
   status: (user: string) =>
     fetch(`${base(user)}/status`)
@@ -139,6 +150,21 @@ export const chesscomApi = {
     fetch(`${base(user)}/games?${q(p)}`)
       .then(json<{ games: RawGame[] }>)
       .then((r) => r.games.map(toGame)),
+
+  analysis: (user: string) =>
+    fetch(`${base(user)}/analysis?version=${encodeURIComponent(ACCURACY_VERSION)}`).then(json<StoredAnalysis>),
+
+  /** Im Browser gerechnete Ergebnisse dauerhaft speichern (in Paketen zu SAVE_BATCH). */
+  async saveAnalysis(user: string, results: AccuracyResult[]): Promise<void> {
+    for (let i = 0; i < results.length; i += SAVE_BATCH) {
+      const part = results.slice(i, i + SAVE_BATCH).map(({ id, accuracy, perMove }) => ({ id, accuracy, perMove }));
+      await fetch(`${base(user)}/analysis`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ version: ACCURACY_VERSION, results: part }),
+      }).then(json<unknown>);
+    }
+  },
 
   /** Lädt fehlende Monate; der Fortschritt kommt als NDJSON-Zeilen. */
   async sync(user: string, p: GamesQuery, onProgress: (s: SyncProgress) => void, signal?: AbortSignal): Promise<void> {
