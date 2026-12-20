@@ -81,6 +81,8 @@ Stand 19.12.2026, geplant auf dem Stand von `main` (746d886); Runde 4 (Gruppe I,
 | I15 | Fehlerzustände ruhig und mit „Nochmal“ | – | S | 🟡 auf `feature/i15-fehlerzustaende` |
 | I16 | Rauchtest im Browser (Playwright) | – | M | 🟡 auf `feature/i16-rauchtest` |
 | I17 | Tastaturkürzel im Training | E6 | S | 🟡 auf `feature/i17-tastaturkuerzel` |
+| I18 | Meine Partien sofort laden | I1, I6 | M | ⬜ in Arbeit auf `feature/i18-partien-schnell` |
+| I19 | Opening-Namen englisch wie bei chess.com, keine doppelten Openings | I6 | S | ⬜ in Arbeit auf `feature/i19-opening-namen` |
 
 **Runde 3, empfohlene Reihenfolge und was parallel geht** (Stand 19.12.2026):
 - **Welle 1, parallel:** H1 (nur `Board.svelte`), H2 (neue Komponente plus eine Zeile in `TrainPage.svelte`), H3 (nur `OpeningPage.svelte`), H5 (nur Backend), D4 (Maia-Seite; sein Umbau `TrainLayout.svelte` berührt `TrainPage.svelte`, deshalb H2 vorher mergen oder beim Zusammenführen aufpassen).
@@ -754,3 +756,14 @@ Braucht H5 und H6. ANFORDERUNGEN 13.5. Design-Skills nutzen, Diagramme mit `data
 ### I17 Tastaturkürzel im Training
 - `H` Tipp, `Z` Zug zeigen, `A` Erst ansehen, `R` Neu starten, `N` Nächste, `F` Brett drehen, `M` Ton; nicht in Eingabefeldern; Liste im „?“-Fenster; in Perfektionieren kein `H`/`Z`.
 - **Fertig, wenn** alle Kürzel gehen und im Hilfe-Fenster stehen.
+
+### I18 Meine Partien sofort laden
+**Wunsch des Nutzers (20.12.2026):** Partien ca. 1000x schneller, nicht jedes Mal alles neu laden. Gemessen: `games` 35 s für 6 Monate, weil jede Partie bei jedem Aufruf neu zugeordnet wird.
+- Backend speichert die Zuordnung je Monat dauerhaft (ungültig bei neuen Rohdaten, geändertem Inhalt oder Zuordnungscode) und rechnet nur Neues; ETag/304 für games, summary und analysis.
+- Frontend zeigt die letzten Daten sofort aus IndexedDB und aktualisiert im Hintergrund; Zeitraum und Zeitkontrolle filtern ohne neuen Abruf.
+- **Fertig, wenn** die Seite beim erneuten Öffnen in unter 100 ms Daten zeigt und ein warmer `games`-Abruf unter 50 ms dauert.
+
+### I19 Opening-Namen englisch, keine Doppelten
+**Wunsch des Nutzers (20.12.2026):** „Caro-Kann Defense“ und „Caro-Kann-Verteidigung“ standen getrennt in Meine Partien. Openings heißen jetzt englisch wie bei chess.com und Lichess (z. B. „Caro-Kann Defense“, „Pirc Defense“); Gruppen, Variationen und die übrige Oberfläche bleiben deutsch.
+- Partien, deren Buchfamilie zu einem Repertoire-Opening gehört, zählen zu diesem Opening, auch wenn sie früh abweichen.
+- **Fertig, wenn** jede Familie je Seite nur eine Zeile hat und alle Opening-Namen englisch sind.
