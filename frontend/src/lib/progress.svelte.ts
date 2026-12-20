@@ -2,6 +2,8 @@
 // Die Rechenlogik steht in progress-core.ts; hier liegt nur der $state.
 import { backendRestorable, shouldMirror, type BackendProgress } from './backup';
 import { logMaiaGame, logRun } from './activity-core';
+import type { ChesscomGame } from './chesscom-api';
+import { bookPartienWeak } from './partien-weak';
 import { applyGame, type RatingInput } from './rating';
 import { KEY_V2, isNeverPlayed, defaultStore, loadStore, isStale, latestPlayed, recordRun, relDay, starsIn, type Run, type Store } from './progress-core';
 
@@ -90,4 +92,11 @@ export function recordGame(input: RatingInput) {
   logMaiaGame(progress.activity);
   save();
   return res;
+}
+
+/** Abweichungen aus echten Partien als Schwachstellen buchen (I5); gibt die Zahl neu gebuchter Partien zurück. */
+export function bookPartien(games: ChesscomGame[], known: (opening: string, variation: string) => boolean): number {
+  const n = bookPartienWeak(progress, games, known);
+  if (n) save();
+  return n;
 }
