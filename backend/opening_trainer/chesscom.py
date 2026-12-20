@@ -23,6 +23,7 @@ import httpx
 
 from .book import Book, epd_of
 from .content import load_all
+from .opening_names import family_of, matches_any
 
 API = "https://api.chess.com/pub/player"
 USER_AGENT = "opening-trainer"
@@ -274,6 +275,8 @@ class RepOpening:
     positions: set[str] = field(default_factory=set)
     # EPD vor dem Zug -> [(SAN, Variation-ID)]
     moves: dict[str, list[tuple[str, str]]] = field(default_factory=dict)
+    ends: set[str] = field(default_factory=set)  # EPD der Endstellungen der Variationen
+    _families: set[str] | None = field(default=None, repr=False)  # Buchfamilien, träge berechnet
 
 
 def load_repertoire(content_dir: Path, custom_dir: Path | None = None) -> list[RepOpening]:
@@ -289,6 +292,7 @@ def load_repertoire(content_dir: Path, custom_dir: Path | None = None) -> list[R
                 b = chess.Board(v.moves[-1].fen_before)
                 b.push_uci(v.moves[-1].uci)
                 r.positions.add(epd_of(b))
+                r.ends.add(epd_of(b))
         out.append(r)
     return out
 
@@ -301,6 +305,30 @@ def _positions(moves: list[str]) -> list[str]:
         b.push_san(san)
         out.append(epd_of(b))
     return out
+
+
+def rep_families(r: RepOpening, book: Book) -> set[str]:
+    """Buchnamen, die zum Opening gehören (Präfixe, siehe ``in_family``).
+
+    Normale Openings: die eigene (englische) Namensfamilie und die Familien der Endstellungen ihrer Variationen.
+    Unter-Openings mit „Familie: Name“ (z. B. „Sicilian Defense: Alapin Variation“): nur ihr voller Name und die
+    vollen Buchnamen ihrer Endstellungen, sonst würde das ganze Eltern-Opening ihnen zufallen.
+    """
+    if r._families is None:
+        sub = ":" in r.name
+        fams = {r.name if sub else family_of(r.name)}
+        for epd in r.ends:
+            hit = book.lookup(epd)
+            if hit and hit["name"]:
+                name = hit["name"]
+                if not sub:
+                    name = family_of(name)
+                elif not matches_any(name, {family_of(r.name)}):
+                    continue
+                fams.add(name)
+        fams.discard("")
+        r._families = fams
+    return r._families
 
 
 def classify(game: dict, book: Book, repertoire: list[RepOpening]) -> dict:
@@ -319,6 +347,7 @@ def classify(game: dict, book: Book, repertoire: list[RepOpening]) -> dict:
     pos = _positions(moves)
 
     best: tuple[int, RepOpening] | None = None
+    short: list[tuple[int, RepOpening]] = []
     for r in repertoire:
         if r.side != side:
             continue
@@ -326,6 +355,7 @@ def classify(game: dict, book: Book, repertoire: list[RepOpening]) -> dict:
         while n < len(moves) and pos[n + 1] in r.positions:
             n += 1
         if n < MIN_REPERTOIRE_PLIES:
+            short.append((n, r))
             continue
         # Mehr Halbzüge gewinnt; bei Gleichstand das speziellere Unter-Opening
         if best is None or n > best[0] or (n == best[0] and r.parent and not best[1].parent):
@@ -337,7 +367,16 @@ def classify(game: dict, book: Book, repertoire: list[RepOpening]) -> dict:
             full = p["name"]
     if not full and game.get("eco_name"):
         full, eco = game["eco_name"], game.get("eco", "")
-    family = full.split(":")[0].strip()
+    family = family_of(full)
+
+    if best is None and full:
+        # Frühe Abweichung: gehört die Familie zu einem Repertoire-Opening derselben Seite, zählt die Partie dazu
+        # (so erscheint dasselbe Opening nie zugleich mit englischem Familien- und Repertoire-Namen).
+        for n, r in short:
+            if matches_any(full, rep_families(r, book)) and (
+                best is None or n > best[0] or (n == best[0] and not r.parent and best[1].parent)
+            ):
+                best = (n, r)
 
     left = None
     if best is not None:
