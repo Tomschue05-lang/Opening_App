@@ -43,6 +43,8 @@ export interface Variation {
   draft: boolean;
   /** Plan-Quiz am Ende der Linie: Frage mit der Lösung als [%cal …] */
   quiz?: string;
+  /** eigene Linie aus „Meine Partien“ (I6): lokal gespeichert, löschbar */
+  custom?: boolean;
 }
 
 export interface Group {
@@ -222,6 +224,32 @@ export const api = {
     const qs = q.toString();
     return get<MixedData>('/api/mixed' + (qs ? `?${qs}` : ''));
   },
+};
+
+// ---- Eigene Linien aus „Meine Partien“ (I6, backend/opening_trainer/custom_lines.py) ----
+
+export interface CustomLineCreated {
+  id: string;
+  opening: string;
+  /** false: diese Lücke gab es schon als Linie */
+  created: boolean;
+  /** woher die Antwort kommt: repertoire | lichess | stockfish */
+  source: string;
+  title: string;
+}
+
+const jsonInit = (method: string, body?: unknown): RequestInit => ({
+  method,
+  headers: { 'Content-Type': 'application/json' },
+  body: body === undefined ? undefined : JSON.stringify(body),
+});
+
+export const customLinesApi = {
+  /** Antwort auf eine Abweichung des Gegners suchen und als eigene Linie speichern. moves: SAN bis inkl. Gegnerzug. */
+  create: async (req: { opening: string; variation?: string; moves: string[]; count?: number }) =>
+    (await apiFetch('/api/custom-lines', jsonInit('POST', req))).json() as Promise<CustomLineCreated>,
+  remove: async (opening: string, id: string) =>
+    (await apiFetch(`/api/custom-lines/${encodeURIComponent(opening)}/${encodeURIComponent(id)}`, jsonInit('DELETE'))).json(),
 };
 
 /** Macht aus einer Variation einen Baum mit einem Pfad, damit der Trainer nur ein Modell kennt. */

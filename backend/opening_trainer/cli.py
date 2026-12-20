@@ -55,9 +55,11 @@ def cmd_serve(args: argparse.Namespace) -> int:
 
 def cmd_validate(_: argparse.Namespace) -> int:
     from .content import load_all, validate
+    from .custom_lines import lines_dir
 
-    issues = validate(CONTENT_DIR)
-    openings = load_all(CONTENT_DIR)
+    custom = lines_dir()  # eigene Linien (I6): Probleme dort sind Warnungen
+    issues = validate(CONTENT_DIR, custom)
+    openings = load_all(CONTENT_DIR, None, custom)
     for o in openings.values():
         print(f"{o.name}: {len(o.variations)} Variationen")
     for i in issues:
@@ -88,6 +90,7 @@ def cmd_book(args: argparse.Namespace) -> int:
 def cmd_chesscom_analyze(args: argparse.Namespace) -> int:
     """Alle Partien laden (sync) und die Genauigkeit im Opening einmal rechnen; fortsetzbar."""
     from . import accuracy, chesscom
+    from .custom_lines import lines_dir
     from .book import Book
 
     for stream in (sys.stdout, sys.stderr):  # Windows-Konsole: Umlaute und Zeichen ohne Absturz
@@ -122,7 +125,7 @@ def cmd_chesscom_analyze(args: argparse.Namespace) -> int:
                   f"{', Zwischenspeicher' if cached else ''})   ", end="", flush=True)
         print()
     window = chesscom.cached_months(user) if args.months == 0 else chesscom.month_window(args.months)
-    games, missing = chesscom.classified_games(user, window, classes, Book(CONTENT_DIR), CONTENT_DIR)
+    games, missing = chesscom.classified_games(user, window, classes, Book(CONTENT_DIR, custom_dir=lines_dir()), CONTENT_DIR, lines_dir())
     if missing and args.no_sync:
         print(f"Hinweis: {len(missing)} Monate fehlen im Zwischenspeicher (ohne --no-sync laden).")
     done = accuracy.read_analysis(user)
