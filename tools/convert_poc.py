@@ -83,7 +83,7 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
 
     toml = [
-        'name = "Pirc-Verteidigung"',
+        'name = "Pirc Defense"',
         'side = "black"',
         q_line("description", "1.e4 d6 2.d4 Sf6 3.Sc3 g6: Schwarz lässt Weiß das große Zentrum und greift es "
                "später mit ...e5 oder ...c5 an. Übernommen aus der POC (9 Level, 40 Zugfolgen)."),

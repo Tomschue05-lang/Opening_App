@@ -231,3 +231,43 @@ def test_summary(client):
 def test_games_without_sync_lists_missing(client):
     r = client.get(f"/api/chesscom/{NAME}/games", params={"months": 2}).json()
     assert r["count"] == 0 and len(r["missing_months"]) == 2
+
+
+# ───────── Einheitliche englische Opening-Namen (I19)
+
+
+def _classify_str(moves: str, side: str):
+    from opening_trainer.book import Book
+
+    ms = [m for m in moves.split()]
+    rep = chesscom.load_repertoire(CONTENT_DIR)
+    return chesscom.classify({"moves": ms, "side": side, "eco_name": "", "eco": ""}, Book(CONTENT_DIR), rep)
+
+
+def test_early_deviation_in_family_goes_to_repertoire():
+    # 1.e4 c6 2.Nf3 d5: nach 2.Sf3 ist die Linie nicht mehr im Caro-Kann-Repertoire, die Familie schon
+    c = _classify_str("e4 c6 Nf3 d5 d3", "b")
+    assert c["opening"]["id"] == "caro-kann"
+    assert c["opening"]["name"] == "Caro-Kann Defense"
+    assert c["opening"]["in_repertoire"] is True
+    assert c["left_repertoire_at"] is not None
+
+
+def test_foreign_family_keeps_english_family_name():
+    c = _classify_str("e4 e6 d4 d5 e5", "b")
+    assert c["opening"]["id"] == "french"
+    c = _classify_str("e4 e5 Nf3 Nc6 Bb5 a6", "b")  # Spanisch: nicht im Repertoire
+    assert c["opening"]["in_repertoire"] is False
+    assert c["opening"]["name"] == "Ruy Lopez"
+
+
+def test_family_other_side_not_assigned():
+    # Weiß spielt gegen Caro-Kann: nicht dem Schwarz-Opening zuordnen
+    c = _classify_str("e4 c6 d4 d5 e5 Bf5 Nf3", "w")
+    assert c["opening"]["id"] != "caro-kann"
+
+
+def test_sub_opening_does_not_swallow_parent_family():
+    # Weiß gegen Sizilianisch ohne Alapin: Alapin (Weiß, Unter-Opening) bekommt nur Alapin-Linien
+    c = _classify_str("e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6", "w")
+    assert c["opening"]["id"] != "sicilian-alapin"
