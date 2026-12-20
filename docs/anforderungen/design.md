@@ -166,7 +166,7 @@ Wunsch des Nutzers: Konzepte und Linien sollen sich **ganz einfach lernen lassen
 
 ### 10.12 Offen ⬜
 - Das Design wird weiter gemeinsam verfeinert, insbesondere die Analyseseite (Zugliste, Engine-Züge), die noch weitgehend dem Stand der POC entspricht.
-- Pirc-Kommentare gekürzt, mit Pfeilen, `why` und Fortsetzung ergänzt: 🟡 auf `feature/i8-pirc-inhalte` (Task I8).
+- Pirc-Kommentare gekürzt, mit Pfeilen, `why` und Fortsetzung ergänzt: ✅ (Task I8).
 - Optional: nach jedem eigenen Zug automatisch einen Pfeil zeigen, wenn der Kommentar keinen hat.
 
 ### 10.13 Design-Überarbeitung: weg vom Vorlagen-Look ⬜ (Tasks B1, B3, B4, E1–E6)

@@ -25,7 +25,7 @@ Stand 19.12.2026, geplant auf dem Stand von `main` (746d886); Runde 4 (Gruppe I,
 | B4 | Hilfe-Fenster statt Fußnote, kleinere leere Zugliste | – | S | ✅ |
 | **E** | **Design-Überarbeitung (vor den neuen Seiten)** | | | |
 | E1 | ⚠ Design-Audit und Zielbild, Nutzer entscheidet | A1 | M | ✅ entschieden: Training nach C |
-| E2 | Design-Tokens und Aufräumen nach Audit | E1 | M | 🟡 auf `feature/e2-design-tokens` |
+| E2 | Design-Tokens und Aufräumen nach Audit | E1 | M | ✅ |
 | E3 | App-Leiste mit Navigation zu den Modi | E2 | M | ✅ App-Leiste nach Entwurf C (mit PillTabs-Slider) |
 | **C** | **Lernmodi** | | | |
 | C1 | Gemischt üben mit Auswahl der Openings | A2 | M | ✅ |
@@ -33,7 +33,7 @@ Stand 19.12.2026, geplant auf dem Stand von `main` (746d886); Runde 4 (Gruppe I,
 | C3 | Heute fällig: verteilte Wiederholung | A2, C1 | M | ✅ |
 | C4 | Schwachstellen üben | A2 | M | ✅ |
 | C5 | Erst ansehen, dann spielen | – | M | ✅ |
-| C6 | Plan-Quiz (optional) | – | M | 🟡 auf `feature/c6-plan-quiz` |
+| C6 | Plan-Quiz (optional) | – | M | ✅ |
 | **D** | **Gegen Maia spielen, Opening-Elo** | | | |
 | D1 | ⚠ Spike: Maia-2 lokal ausprobieren und messen | – | S | ✅ |
 | D2 | ⚠ Maia im Backend (optional installierbar) | D1 | M | ✅ |
@@ -42,9 +42,9 @@ Stand 19.12.2026, geplant auf dem Stand von `main` (746d886); Runde 4 (Gruppe I,
 | D5 | ⚠ Wertung und Opening-Elo | D4, A2 | M | ✅ (19.12.2026) |
 | D6 | Rating-Seite mit Verlauf | D5 | M | ✅ (19.12.2026) |
 | **E** | **Design: Seiten neu** | | | |
-| E4 | Startseite neu: „Heute“ und bessere Kacheln | E2, B2, C3 | M | 🟡 auf `feature/e4-startseite` |
-| E5 | Opening-Seite neu: Aktionen und Status je Variation | E2, B2, B3, C2 | M | 🟡 auf `feature/e5-opening-seite` |
-| E6 | Trainingsseite Feinschliff | E2 | M | 🟡 auf `feature/e6-training-feinschliff` |
+| E4 | Startseite neu: „Heute“ und bessere Kacheln | E2, B2, C3 | M | ✅ |
+| E5 | Opening-Seite neu: Aktionen und Status je Variation | E2, B2, B3, C2 | M | ✅ |
+| E6 | Trainingsseite Feinschliff | E2 | M | ✅ |
 | **F** | **Wünsche von Tom (19.12.2026)** | | | |
 | F1 | ⚠ KI-Chat als zweiter Tab der rechten Karte (Qwen lokal, mit Stockfish) | – | L | ✅ |
 | F2 | „Erst ansehen“ als Button wie „Tipp“ und „Zug zeigen“ | – | S | ✅ |
@@ -54,7 +54,7 @@ Stand 19.12.2026, geplant auf dem Stand von `main` (746d886); Runde 4 (Gruppe I,
 | G2 | Gemischt üben: Kacheln schmaler und runder | – | S | ✅ |
 | G3 | Tab „Perfektionieren“ führt direkt ins Perfektionieren | C2 | S | ✅ |
 | G4 | Trainingsseite bleibt in kleineren Fenstern zentriert und ausgerichtet | – | M | ✅ |
-| G5 | Sicherheit: Sofortmaßnahmen aus docs/CYBERSECURITY_FINDINGS.md (S1, S2, S3, S8) | – | M | 🟡 auf `feature/g5-sicherheit` |
+| G5 | Sicherheit: Sofortmaßnahmen aus docs/CYBERSECURITY_FINDINGS.md (S1, S2, S3, S8) | – | M | ✅ |
 | **H** | **Wünsche von segudy, Runde 3 (19.12.2026)** | | | |
 | H1 | Markierte Felder färben das ganze Feld, keine Box | – | S | ✅ (19.12.2026) |
 | H2 | Name der Eröffnung über der Zugliste (wie chess.com) | D3 | M | ✅ (19.12.2026) |
@@ -64,25 +64,25 @@ Stand 19.12.2026, geplant auf dem Stand von `main` (746d886); Runde 4 (Gruppe I,
 | H6 | ⚠ Genauigkeit im Opening mit Stockfish | H5 | M | ✅ (19.12.2026) |
 | H7 | Seite „Meine Partien“: Häufigkeit, Gewinnquote, Genauigkeit | H5, H6 | M | ✅ (19.12.2026) |
 | **I** | **Runde 4: Ideen-Runde mit Opus und Wünsche von segudy (19.12.2026)** | | | |
-| I1 | chess.com: alle Partien einmal analysieren und dauerhaft speichern | H5, H6 | M | 🟡 auf `feature/i1-chesscom-analyse` |
-| I2 | Handy: App-Leiste mit Menü, Hauptbuttons nicht gequetscht | – | S | 🟡 auf `feature/i2-handy-menue` |
-| I3 | Inhalte im Backend cachen (API unter 100 ms) | – | S | 🟡 auf `feature/i3-backend-cache` |
-| I4 | ⚠ Falsche Züge mit Stockfish erklären | E6 | M | 🟡 auf `feature/i4-falsche-zuege` |
-| I5 | Eigene Fehler aus echten Partien werden Schwachstellen | I1 | M | 🟡 auf `feature/i5-partien-schwachstellen` |
-| I6 | ⚠ Lücken aus „Meine Partien“ als eigene Übungslinien | I1, I5 | L | 🟡 auf `feature/i6-eigene-linien` |
-| I7 | Modus „Neu lernen“ mit Tageslimit | H4 | M | 🟡 auf `feature/i7-neu-lernen` |
-| I8 | Pirc-Kommentare kürzen, mit Pfeilen, Beschreibung säubern | – | M | 🟡 auf `feature/i8-pirc-inhalte` |
-| I9 | Partie analysieren: Partien gegen Maia und von chess.com mit Stockfish durchgehen | D4 | M | 🟡 auf `feature/i9-partie-analyse` |
-| I10 | Fortschritt sichern: Export/Import und Spiegel im Backend | A2 | M | 🟡 auf `feature/i10-fortschritt-sichern` |
-| I11 | Gegnerzüge im Mix nach realer Häufigkeit gewichten | D3 | M | 🟡 auf `feature/i11-mix-gewichte` |
-| I12 | Neues Opening: Weiß gegen Skandinavisch (danach Caro/Französisch) | – | M | 🟡 auf `feature/i12-skandinavisch-weiss` |
-| I13 | „Was droht?“ in der Analyse | – | M | 🟡 auf `feature/i13-was-droht` |
-| I14 | Aktivität: Tage-Raster und Wochenzahlen auf der Rating-Seite | A2 | M | 🟡 auf `feature/i14-aktivitaet` |
-| I15 | Fehlerzustände ruhig und mit „Nochmal“ | – | S | 🟡 auf `feature/i15-fehlerzustaende` |
-| I16 | Rauchtest im Browser (Playwright) | – | M | 🟡 auf `feature/i16-rauchtest` |
-| I17 | Tastaturkürzel im Training | E6 | S | 🟡 auf `feature/i17-tastaturkuerzel` |
+| I1 | chess.com: alle Partien einmal analysieren und dauerhaft speichern | H5, H6 | M | ✅ |
+| I2 | Handy: App-Leiste mit Menü, Hauptbuttons nicht gequetscht | – | S | ✅ |
+| I3 | Inhalte im Backend cachen (API unter 100 ms) | – | S | ✅ |
+| I4 | ⚠ Falsche Züge mit Stockfish erklären | E6 | M | ✅ |
+| I5 | Eigene Fehler aus echten Partien werden Schwachstellen | I1 | M | ✅ |
+| I6 | ⚠ Lücken aus „Meine Partien“ als eigene Übungslinien | I1, I5 | L | ✅ |
+| I7 | Modus „Neu lernen“ mit Tageslimit | H4 | M | ✅ |
+| I8 | Pirc-Kommentare kürzen, mit Pfeilen, Beschreibung säubern | – | M | ✅ |
+| I9 | Partie analysieren: Partien gegen Maia und von chess.com mit Stockfish durchgehen | D4 | M | ✅ |
+| I10 | Fortschritt sichern: Export/Import und Spiegel im Backend | A2 | M | ✅ |
+| I11 | Gegnerzüge im Mix nach realer Häufigkeit gewichten | D3 | M | ✅ |
+| I12 | Neues Opening: Weiß gegen Skandinavisch (danach Caro/Französisch) | – | M | ✅ |
+| I13 | „Was droht?“ in der Analyse | – | M | ✅ |
+| I14 | Aktivität: Tage-Raster und Wochenzahlen auf der Rating-Seite | A2 | M | ✅ |
+| I15 | Fehlerzustände ruhig und mit „Nochmal“ | – | S | ✅ |
+| I16 | Rauchtest im Browser (Playwright) | – | M | ✅ |
+| I17 | Tastaturkürzel im Training | E6 | S | ✅ |
 | I18 | Meine Partien sofort laden | I1, I6 | M | ⬜ in Arbeit auf `feature/i18-partien-schnell` |
-| I19 | Opening-Namen englisch wie bei chess.com, keine doppelten Openings | I6 | S | ⬜ in Arbeit auf `feature/i19-opening-namen` |
+| I19 | Opening-Namen englisch wie bei chess.com, keine doppelten Openings | I6 | S | 🟡 auf `feature/i19-opening-namen` |
 
 **Runde 3, empfohlene Reihenfolge und was parallel geht** (Stand 19.12.2026):
 - **Welle 1, parallel:** H1 (nur `Board.svelte`), H2 (neue Komponente plus eine Zeile in `TrainPage.svelte`), H3 (nur `OpeningPage.svelte`), H5 (nur Backend), D4 (Maia-Seite; sein Umbau `TrainLayout.svelte` berührt `TrainPage.svelte`, deshalb H2 vorher mergen oder beim Zusammenführen aufpassen).

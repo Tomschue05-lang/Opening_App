@@ -2,7 +2,7 @@
 
 Teil der [Anforderungen](../ANFORDERUNGEN.md). Abschnittsnummern wie im Gesamtdokument, damit Verweise wie „10.5“ gültig bleiben.
 
-## 7. Gegen Maia spielen: Elo-Regler, Theorie-Ende und Opening-Elo 🟡 (D1–D3 ✅, D4–D6 offen)
+## 7. Gegen Maia spielen: Elo-Regler, Theorie-Ende und Opening-Elo ✅
 
 **Stand 19.12.2026:** Maia läuft im Backend (`/api/maia/status`, `/api/maia/move`, D2), das Buch erkennt das Theorie-Ende (`/api/book/line`, D3). Es fehlen die Seite zum Spielen (D4), die Wertung (D5) und die Rating-Seite (D6). Wunsch des Nutzers: **Maia fertigstellen**, also D4–D6 als Nächstes.
 - **Start soll einfach sein:** Heute braucht Maia `uv run --python 3.12 --extra maia trainer`, weil maia2 kein Python 3.13 kann. Ziel: Wer Maia will, startet mit `uv run --extra maia trainer`, ohne die Python-Version selbst anzugeben (z. B. über `.python-version` mit 3.12; prüfen, dass der Rest der App, KI-Chat eingeschlossen, auf 3.12 läuft). Ohne das Extra bleibt alles wie bisher.
