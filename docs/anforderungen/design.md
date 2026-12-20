@@ -24,11 +24,11 @@ Stand 19.12.2026. Dieser Abschnitt beschreibt das verbindliche Aussehen und Verh
 | `--mute` | #5a665f | #9aa8a0 | Nebentext, Platzhalter, Metadaten |
 | `--line` | #dde3df | #26302b | Rahmen, Trennlinien, leere Balken |
 | `--panel` | #f1f3ee | #1c2420 | Kacheln, Panels, normale Buttons |
-| `--acc` | #1d5c43 | #6cc79b | Akzent: Links, eingeschaltete Schalter, Fortschritt, Fokus der Suche |
+| `--acc` | #1d5c43 | #5fae8a (gedämpft, kein Neon-Mint; J2) | Akzent: Links, eingeschaltete Schalter, Fortschritt, Fokus der Suche |
 | `--accbg` | #e3f1ea | #16382a | Hintergrund von Tags |
 | `--good` / `--bad` / `--warn` | grün / rot / orange | heller | Feedback, Sterne (`--warn`) |
 | `--plan` / `--threat` | grün / dunkelrot | heller | eigene Ideen / Ideen des Gegners; `--plan` auch Fokusrahmen |
-| `--sq-light` / `--sq-dark` | #ecebd6 / #7b9a5c | gleich | Brettfelder (eigenes Grün statt chessground-Braun) |
+| `--board-light` / `--board-dark` (Alias `--sq-*`) | #ebecd0 / #739552 | #d4d5bb / #688549 (~90 %) | Brettfelder (J3) |
 
 - **Schatten:** `--shadow-sm` (Buttons, Variationen beim Hover) und `--shadow-lg` (Hauptbutton, Kacheln beim Hover), beide weich und mehrlagig.
 - **Kein farbiger Seitenhintergrund**, keine Verläufe auf Flächen.
@@ -56,7 +56,7 @@ Stand 19.12.2026. Dieser Abschnitt beschreibt das verbindliche Aussehen und Verh
 **Buttons**
 - Alle Buttons sind **Pillen** (vollständig abgerundet), mindestens 2.75rem hoch, mit weichem Schatten.
 - **Normaler Button:** Fläche `--panel`, 1px-Rahmen `--line`. Hover: Rahmen etwas kräftiger.
-- **Hauptbutton** (`.pri`): dunkle Pille (`--ink`) mit heller Schrift, im dunklen Modus umgekehrt hell mit dunkler Schrift; größerer Schatten, beim Hover noch etwas mehr. Die Hauptbuttons in der Kopfzeile tragen einen Pfeil „→“, der beim Hover ein Stück nach rechts rückt.
+- **Hauptbutton** (`.pri`): Pille in `--pri-bg`/`--pri-fg`, hell dunkel, im dunklen Modus gedämpftes Grün statt Weiß, ohne Schatten. Keine Pfeile „→“ in Buttons (J2, DESIGN.md §3).
 - **Klick:** Der Button drückt sich federnd leicht ein (auf 96 %).
 - **Deaktiviert:** halb durchsichtig, ohne Schatten.
 
@@ -76,8 +76,8 @@ Stand 19.12.2026. Dieser Abschnitt beschreibt das verbindliche Aussehen und Verh
 - **Tap pill glide:** Die Pille gleitet federnd zur gewählten Option und passt ihre Breite an.
 
 **Opening-Kacheln** (Startseite)
-- Fläche `--panel`, 1px-Rahmen, Rundung 0.875rem. Inhalt: Tag „Weiß“/„Schwarz“, Name, darunter Anzahl Variationen und gelöst, Fortschrittsbalken (0.25rem, grün).
-- Hover: hebt sich leicht an (0.125rem), größerer Schatten, kräftigerer Rahmen.
+- Seit J4 (20.12.2026): feste Höhe 5rem, Fläche `--panel`, 1px-Rahmen, Rundung `--r-l`, kein Schatten. Inhalt: kleiner Farbstein Weiß/Schwarz und Name (bei „Familie: Variante“ nur der Teil nach dem Doppelpunkt, voller Name im Tooltip), darunter `gelöst/gesamt` und „x fällig“, ganz unten ein dünner Balken, auch bei 0 % als Spur.
+- Hover: Rahmen etwas kräftiger, Fläche `--surface-2`, kein Anheben.
 
 **Variationen** (Opening-Seite)
 - Zeilen mit Fläche `--panel`, Rundung 0.75rem: Titel (halbfett), Sterne (orange), Zugvorschau und Länge in Zügen (gedämpft).
@@ -121,12 +121,14 @@ Wunsch des Nutzers: Das Brett war zu klein, und die Erklärungen standen zu ausf
 
 ### 10.7 Pfeile im Stil von chess.com, modern gezeichnet ✅
 - Pfeile zeichnet ein **eigenes SVG über dem Brett**, markierte Felder färbt chessground als eigene Klassen ein (`mark-orange` usw.), damit sie **unter den Figuren** liegen ([frontend/src/components/Board.svelte](../../frontend/src/components/Board.svelte), Formen in [frontend/src/lib/shapes.ts](../../frontend/src/lib/shapes.ts)), nicht mehr chessground.
-- Form wie bei chess.com (breiter Schaft, dreieckige Spitze, **Springerzüge als „L“**), aber moderner (19.12.2026): **abgerundeter Anfang und abgerundete Spitze**, ein **weicher Schatten** lässt die Pfeile über dem Brett schweben, neue Pfeile **blenden kurz ein**. Leicht transparent, überlappende Teile werden nicht dunkler.
+- Form wie bei chess.com (seit J3, 20.12.2026): Start 35 % eines Feldes vom Ausgangszentrum abgesetzt, Schaft 20 %, **scharfe dreieckige Spitze** exakt auf dem Zielzentrum, **Springerzüge als „L“** mit rechtwinkligem Knick. Jeder Pfeil ist **ein geschlossenes Polygon** (keine Nähte), **ohne Schatten und Kontur**, Opazität 0.8; neue Pfeile blenden kurz ein.
 - **Brett** in eigenem Grün (`--sq-light`, `--sq-dark`, siehe 10.2) statt des braunen chessground-Bretts. **Letzter Zug und ausgewählte Figur** gelblich hinterlegt wie bei chess.com.
 - **Markierte Felder färben das ganze Feld** wie bei chess.com ⬜ (Wunsch des Nutzers, 19.12.2026, Task H1): Das Feld wechselt vollflächig die Farbe (halbtransparent über der Feldfarbe, unter den Figuren), **ohne Rahmen, ohne Rundung, ohne „Box“ im Feld**. Gilt für alle Markierungen: Rechtsklick, `[%csl …]` aus Kommentaren und Plänen, Tipp-Stufe 2 (Figur markieren) und das rote Feld bei einem falschen Zug. Hell und dunkel gleich. Pfeile bleiben, wie sie sind.
 - **Zug-Symbole** (✓, ✗, !) als saubere Icons statt Schriftzeichen, mit Schatten und kurzem „Aufploppen“. Die Sprechblase nutzt dieselben Icons und Farben.
 - **Mögliche Züge** als dezente dunkle Punkte, Schlagfelder als Ring (die grünen Punkte von chessground waren auf dem grünen Brett kaum sichtbar).
-- Farben (Farbtöne wie bei chess.com, etwas kräftiger): orange `#ffa600`, grün `#7fcf3a`, rot `#f2545b`, blau `#3fa9f5`.
+- Farben über Tokens `--arrow-default/good/danger/alt`: orange `#ffa600`, grün `#7fcf3a`, rot `#f2545b`, blau `#3fa9f5`.
+- **Figuren:** Satz `staunty` (Lichess, sadsnake1, CC BY-NC-SA 4.0; zulässig, weil die App nur lokal läuft), 90 % des Feldes; beim Ziehen keine Geisterfigur (J3).
+- **Bewertungsleiste** senkrecht links bündig am Brett, volle Bretthöhe, Wert kurz am Balkenende (J3, ersetzt die waagrechte Leiste aus 10.13).
   - grün = eigener Plan, rot = Idee des Gegners / falscher Zug, orange = wichtig / Tipp / markiertes Feld, blau = Stockfish (bester Zug kräftig, Züge 2–4 blasser).
 - **Selbst zeichnen** wie bei chess.com: Rechtsklick ziehen = Pfeil (ohne Taste orange, Shift grün, Strg rot, Alt blau), Rechtsklick auf ein Feld färbt es ein, nochmal entfernt es. Linksklick oder ein neuer Zug löscht das Selbstgezeichnete.
 - Bei reduzierter Bewegung (Systemeinstellung) entfallen die Animationen.
@@ -169,7 +171,10 @@ Wunsch des Nutzers: Konzepte und Linien sollen sich **ganz einfach lernen lassen
 - Pirc-Kommentare gekürzt, mit Pfeilen, `why` und Fortsetzung ergänzt: ✅ (Task I8).
 - Optional: nach jedem eigenen Zug automatisch einen Pfeil zeigen, wenn der Kommentar keinen hat.
 
-### 10.13 Design-Überarbeitung: weg vom Vorlagen-Look ⬜ (Tasks B1, B3, B4, E1–E6)
+### 10.14 Design entsloppen (Runde 5, 20.12.2026) 🟡 (Tasks J1–J6)
+Verbindlich ist [docs/DESIGN.md](../DESIGN.md): Tokens, Scroll-less-Vertrag, Brett-Spezifikation und Checkliste für neue Seiten. J2–J4 sind umgesetzt, J5 (Training, Gegen Maia) und J6 (Audit) offen.
+
+### 10.13 Design-Überarbeitung: weg vom Vorlagen-Look ✅ (Tasks B1, B3, B4, E1–E6)
 Wunsch des Nutzers (19.12.2026): Das Design wirkt noch zu sehr nach KI-Vorlage. **Das Brett bleibt, wie es ist.**
 - **Rechte Spalte der Trainingsseite etwas breiter** (etwa 17–26rem statt 13–21rem), ohne dass das Brett auf großen Bildschirmen kleiner wird.
 - **Erst ein Audit mit Zielbild** (`docs/DESIGN.md`, 2–3 Entwürfe), der Nutzer wählt aus, dann wird umgesetzt. Erste Befunde:
@@ -191,7 +196,7 @@ Wunsch des Nutzers (19.12.2026): Das Design wirkt noch zu sehr nach KI-Vorlage. 
 ---
 
 **Entscheidung des Nutzers (19.12.2026) nach dem Audit (E1, `docs/DESIGN.md`):**
-- **Trainingsseite nach Entwurf C „Brett zuerst“:** linke Spalte als getönte Fläche mit Titel, Fortschrittspunkten, Kernidee und Plänen mit Pfeil-Legende (grüner Pfeil = eigener Plan, roter Pfeil = Gegner); Sprechblase als Kopfzeile direkt am Brett; Bewertungsleiste **waagrecht unter dem Brett** (Abweichung von 10.6, vom Nutzer gewählt); rechte Karte als getönte Fläche mit Tabs „Züge“ / „KI-Chat“.
+- **Trainingsseite nach Entwurf C „Brett zuerst“:** linke Spalte als getönte Fläche mit Titel, Fortschrittspunkten, Kernidee und Plänen mit Pfeil-Legende (grüner Pfeil = eigener Plan, roter Pfeil = Gegner); Sprechblase als Kopfzeile direkt am Brett; Bewertungsleiste waagrecht unter dem Brett (am 20.12.2026 mit J3 ersetzt durch die senkrechte Leiste links, DESIGN.md §4); rechte Karte als getönte Fläche mit Tabs „Züge“ / „KI-Chat“.
 - **App-Leiste im Stil von C** auf jeder Seite: links „Opening-Trainer“, in der Mitte ein Segment-Schalter mit „Openings“, „Wiederholen“, „Perfektionieren“, „Gegen Maia“, „Rating“; rechts Streak-Flammen, „?“ und Hell/Dunkel. Die heutige Startseite bleibt unverändert und ist der Tab „Openings“; die übrigen Tabs werden später gefüllt.
 - Entwürfe A und B werden nicht umgesetzt; der Rest des Designs bleibt vorerst, wie er ist.
 
