@@ -58,6 +58,8 @@ export interface OpeningOverview {
   description: string;
   draft: boolean;
   variation_count: number;
+  /** Stellung nach den gemeinsamen ersten Zügen (für das Mini-Brett), leer ohne Variationen */
+  fen?: string;
   groups: Group[];
   /** Unter-Opening: ID und Name des Eltern-Openings (sonst leer) */
   parent: string;

@@ -1,5 +1,7 @@
 // Reine Logik für den Fortschritt (ohne Svelte-Runes, ohne Browser-Zugriff), damit vitest sie direkt testet.
 
+import { normalizeActivity } from './activity-core';
+
 export const KEY_V1 = 'opening-trainer-v1';
 export const KEY_V2 = 'opening-trainer-v2';
 
@@ -64,6 +66,8 @@ export interface Settings {
 
 export interface Store {
   v: 2;
+  /** Tageslog (I14): je Kalendertag gespielte Linien, fehlerfreie und Maia-Partien */
+  activity: Record<string, { lines: number; clean: number; maia: number }>;
   variations: Record<string, VariationRecord>;
   settings: Settings;
   rating: { overall: RatingState; perOpening: Record<string, RatingState> };
@@ -89,6 +93,7 @@ export const newRecord = (): VariationRecord => ({ stars: 0, plays: 0, step: 0, 
 export function defaultStore(): Store {
   return {
     v: 2,
+    activity: {},
     variations: {},
     settings: { bothSides: false, showEngine: true, showEval: true, sound: true, mixedSelection: [], maiaElo: 1500, maiaMode: 'free', extraPlies: 3, playSide: 'w', playSelection: [] },
     rating: { overall: newRating(), perOpening: {} },
@@ -121,6 +126,7 @@ export function normalize(raw: unknown): Store {
   const r = raw as Partial<Store>;
   const out: Store = {
     v: 2,
+    activity: normalizeActivity(r.activity),
     variations: {},
     settings: { ...d.settings, ...(isObj(r.settings) ? r.settings : {}) },
     rating: {
