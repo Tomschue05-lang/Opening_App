@@ -134,13 +134,13 @@ Diese Regeln sind **Pflicht für alle bestehenden und künftigen Tabs/Features**
    - Falls mehr Platz nötig ist, Control auf volle Zellenbreite strecken oder sauber als eigenes Raster-Element anordnen – niemals über den Eltern-Container hinauslaufen lassen.
 4. **Raster-Symmetrie & Bündigkeit:**
    - Alle Spalten eines Screens (z. B. linke Info-Spalte, Brett + Eval-Bar, rechte Zug-Spalte) schließen oben und unten exakt auf derselben Y-Linie ab.
-   - Keine unbalancierten Reihen wie `3 Controls oben + 1 verlorener Slider unten` in `Gegen Maia`. Entweder symmetrisches `2×2`-Raster oder klar getrennte gleich breite Spalten (z. B. links Einstellungen, rechts Repertoire-Auswahl – komplett ohne Scrollen!).
+   - Keine unbalancierten Reihen wie `3 Controls oben + 1 verlorener Slider unten` in `Gegen Maia`. Entweder symmetrisches `2×2`-Raster oder klar getrennte Spalten (z. B. in `Gegen Maia` links Repertoire-Auswahl, rechts die Karte „Partie“ – komplett ohne Scrollen!).
    - Das Schachbrett skaliert über `aspect-square` dynamisch nach der verfügbaren Viewport-Höhe (`min(...)`), sodass es inkl. Topbar und kompaktem Status-Strip bei `1280×720` und `1440×900` vollständig sichtbar ist.
    - Die Sprechblase / Statuszeile über dem Brett hat eine **feste Mindesthöhe**, damit das Brett bei wechselnden Texten nie vertikal springt.
 5. **Seiten-spezifische Struktur-Vorgaben:**
    - **`Openings`:** Einzeilige kompakte Header-/Aktionszeile → symmetrische 4er-KPI-Leiste (identische Höhe/Baseline in allen 4 Feldern) → Suche + Filter (`Alle | Weiß | Schwarz`) → kompaktes Kartenraster (feste Kartenhöhe, identische Slots, ggf. 4 Spalten bei `>= 1280px`, damit alle sichtbaren Openings ohne Seiten-Scroll reinpassen; bei mehr Openings scrollt nur der Grid-Container intern).
    - **`Wiederholen` / Training:** Schlanke linke Spalte mit echtem Mehrwert (Kernidee/Pfeil-Legende, kompakte Nachbar-Linien/Session-Queue oder Fortschrittspunkte – **keine** 70 % leere Box) → Mitte: fester 1–2-zeiliger Status-Strip + Eval-Bar bündig links + Brett + kompakte Aktionsleiste (`Tipp`, `Zug zeigen`, `Erst ansehen`) → Rechts: flache Karte **ohne** Box-in-Box-Nesting, Tabs `Züge | KI-Chat`, Zugtabelle mit internem Scroll, Navigations-Icons, `Neu starten` und ruhige Toggles getrennt durch `1px`-Divider.
-   - **`Gegen Maia`:** Zwei saubere Spalten nebeneinander (links: Setup-Einstellungen als symmetrisches Raster inkl. Gegnerstärke-Slider; rechts: Repertoire-Auswahl mit Schnellfiltern und internem Scroll), darunter ein regulärer Footer-Slot (`shrink-0`) für `Partie starten`.
+   - **`Gegen Maia`** (Entscheidung des Nutzers, 20.12.2026, Variante C aus drei Vorschlägen): links breit die Repertoire-Auswahl mit Schnellfiltern, Weiß und Schwarz als zwei Spalten mit internem Scroll; rechts eine schmale Karte „Partie“ mit den Einstellungen oben (Seite, Theorie, Gegner, Stärke; Schalter `2.5rem` hoch) und unten Auswahl-Zusammenfassung plus breitem `Partie starten`. Kein eigener Footer, keine leere Fläche zwischen gestreckten Controls. Verworfen: Einstellungen als Leiste oben (A) und Startkarte links (B).
 
 ---
 
