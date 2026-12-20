@@ -27,6 +27,7 @@
   import { concise, KIND_COLOR, type Shape } from '../lib/shapes';
   import { checkGuess, parseQuiz } from '../lib/quiz-core';
   import { play, preload, soundFor } from '../lib/sound';
+  import { isEditableTarget, shortcutFor, type ShortcutAction, type ShortcutContext } from '../lib/shortcuts';
   import { dotStates, finishAttempt, isComplete, loadSession, openSession, pause, pickNext, position, restartSession, saveSession, selectionKey, summaryText, type PerfectSession } from '../lib/perfect-core';
   import { streakLine, streakWrong } from '../lib/streak.svelte';
 
@@ -346,10 +347,42 @@
     }
   });
 
+  // Kürzel nur für Aktionen, die gerade als Button sichtbar und bedienbar sind
+  const assist = $derived(!!trainer && mode === 'train' && trainer.phase === 'play' && !noAssist && !quizActive && !watch);
+  const shortcutCtx = $derived<ShortcutContext>({
+    hint: assist && !!trainer?.userTurn && view === null,
+    showMove: assist && !!trainer?.userTurn && view === null,
+    watch: assist && !!variation && !review && trainer?.myMovesDone === 0 && view === null,
+    restart: !!trainer && !watch && !(perfect && trainer.phase === 'done'),
+    next: !!trainer && !watch && (mode === 'analysis' || trainer.phase === 'done' || (!!perfect && trainer.phase === 'failed')),
+    flip: true,
+    sound: true,
+    eval: !perfect,
+  });
+  function runShortcut(a: ShortcutAction) {
+    if (a === 'hint') trainer!.hint();
+    else if (a === 'showMove') trainer!.showMove();
+    else if (a === 'watch') navigate(`/o/${openingId}/v/${variationId}/ansehen`);
+    else if (a === 'restart') restart();
+    else if (a === 'next') next();
+    else if (a === 'flip') flipped = !flipped;
+    else if (a === 'sound') {
+      progress.settings.sound = !progress.settings.sound;
+      save();
+      if (progress.settings.sound) play('move');
+    } else progress.settings.showEval = !progress.settings.showEval, save();
+  }
+
   function onkey(e: KeyboardEvent) {
     const t = e.target as HTMLElement;
-    if (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (isEditableTarget(t) || e.altKey || e.ctrlKey || e.metaKey) return;
     if (helpOpen) return;
+    const sc = shortcutFor({ key: e.key, ctrlKey: e.ctrlKey, altKey: e.altKey, metaKey: e.metaKey, repeat: e.repeat, isComposing: e.isComposing, target: t }, shortcutCtx);
+    if (sc) {
+      e.preventDefault();
+      runShortcut(sc);
+      return;
+    }
     if (e.key === '?') {
       e.preventDefault();
       helpTrigger = document.activeElement as HTMLElement | null;
@@ -727,10 +760,10 @@
         </div>
       {:else if mode === 'train' && trainer.phase === 'play' && !noAssist}
         <div class="ctrl under">
-          <button onclick={() => trainer!.hint()} disabled={!trainer.userTurn || view !== null}>Tipp</button>
-          <button onclick={() => trainer!.showMove()} disabled={!trainer.userTurn || view !== null}>Zug zeigen</button>
+          <button aria-keyshortcuts="H" title="Tipp (H)" onclick={() => trainer!.hint()} disabled={!trainer.userTurn || view !== null}>Tipp</button>
+          <button aria-keyshortcuts="Z" title="Zug zeigen (Z)" onclick={() => trainer!.showMove()} disabled={!trainer.userTurn || view !== null}>Zug zeigen</button>
           {#if variation && !review && trainer.myMovesDone === 0 && view === null}
-            <a class="btn" href="#/o/{openingId}/v/{variationId}/ansehen">Erst ansehen</a>
+            <a class="btn" href="#/o/{openingId}/v/{variationId}/ansehen" aria-keyshortcuts="A" title="Erst ansehen (A)">Erst ansehen</a>
           {/if}
         </div>
       {:else}
@@ -803,8 +836,8 @@
           <button class="ib" class:hot={view !== null && !watch} aria-label="Zug vor" title="Zug vor (→)" disabled={navCur === navLen} onclick={() => go(navCur + 1)}><svg viewBox="0 0 16 16"><path d={NAV.next} /></svg></button>
           <button class="ib" aria-label="Zum Ende" title="Zur aktuellen Stellung (↓)" disabled={navCur === navLen} onclick={() => go(navLen)}><svg viewBox="0 0 16 16"><path d={NAV.last} /></svg></button>
           <span class="sep" aria-hidden="true"></span>
-          <button class="ib" aria-label="Brett drehen" title="Brett drehen" onclick={() => (flipped = !flipped)}><svg viewBox="0 0 16 16"><path d={NAV.flip} /></svg></button>
-          <button class="ib" aria-label={progress.settings.sound ? 'Ton aus' : 'Ton an'} title={progress.settings.sound ? 'Ton aus' : 'Ton an'} aria-pressed={progress.settings.sound} onclick={() => { progress.settings.sound = !progress.settings.sound; save(); if (progress.settings.sound) play('move'); }}><svg viewBox="0 0 16 16"><path d={progress.settings.sound ? NAV.soundOn : NAV.soundOff} /></svg></button>
+          <button class="ib" aria-label="Brett drehen" title="Brett drehen (F)" aria-keyshortcuts="F" onclick={() => (flipped = !flipped)}><svg viewBox="0 0 16 16"><path d={NAV.flip} /></svg></button>
+          <button class="ib" aria-label={progress.settings.sound ? 'Ton aus' : 'Ton an'} title={(progress.settings.sound ? 'Ton aus' : 'Ton an') + ' (M)'} aria-keyshortcuts="M" aria-pressed={progress.settings.sound} onclick={() => { progress.settings.sound = !progress.settings.sound; save(); if (progress.settings.sound) play('move'); }}><svg viewBox="0 0 16 16"><path d={progress.settings.sound ? NAV.soundOn : NAV.soundOff} /></svg></button>
           <button class="ib" aria-label="Hilfe und Kürzel" title="Hilfe und Kürzel (?)" aria-haspopup="dialog" onclick={(e) => { helpTrigger = e.currentTarget; helpOpen = true; }}><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25" /><path d={NAV.help} /></svg></button>
         </div>
 

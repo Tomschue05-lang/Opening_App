@@ -46,6 +46,19 @@
       ],
     },
     {
+      title: 'Im Training',
+      rows: [
+        { keys: [['H']], text: 'Tipp' },
+        { keys: [['Z']], text: 'Zug zeigen' },
+        { keys: [['A']], text: 'Erst ansehen' },
+        { keys: [['R']], text: 'Neu starten, Nochmal' },
+        { keys: [['N']], text: 'Nächste Variation' },
+        { keys: [['F']], text: 'Brett drehen' },
+        { keys: [['M']], text: 'Ton an oder aus' },
+        { keys: [['E']], text: 'Bewertung an oder aus' },
+      ],
+    },
+    {
       title: 'Auf dem Brett zeichnen',
       rows: [
         { keys: [['Rechtsklick ziehen']], text: 'Pfeil, orange' },
