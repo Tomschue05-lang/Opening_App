@@ -59,6 +59,11 @@
         matches(query, o.name, o.description, o.parent_name, sideName(o.side), ...o.groups.map((g) => g.name)),
     ),
   );
+  // Kartentitel: bei „Caro-Kann Defense: Alien Gambit“ nur den Teil nach dem Doppelpunkt zeigen (voller Name im Tooltip)
+  const shortName = (name: string) => {
+    const i = name.indexOf(':');
+    return i > 0 && name.slice(i + 1).trim() ? name.slice(i + 1).trim() : name;
+  };
   const trendText = (t: number) => (t > 0 ? `+${t}` : t < 0 ? `−${-t}` : '');
 </script>
 
@@ -142,7 +147,7 @@
     <a class="card handoff" style:animation-delay="{i * 40}ms" href="#/o/{o.id}">
       <div class="top">
         <SideDot side={o.side} />
-        <h2 title={o.name}>{o.name}</h2>
+        <h2 title={o.name}>{shortName(o.name)}</h2>
       </div>
       <div class="meta">
         <span class="count num" class:zero={t.kind === 'new'}>
