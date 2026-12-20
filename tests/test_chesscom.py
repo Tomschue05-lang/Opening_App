@@ -267,7 +267,11 @@ def test_family_other_side_not_assigned():
     assert c["opening"]["id"] != "caro-kann"
 
 
-def test_sub_opening_does_not_swallow_parent_family():
-    # Weiß gegen Sizilianisch ohne Alapin: Alapin (Weiß, Unter-Opening) bekommt nur Alapin-Linien
+def test_sub_opening_takes_family_without_own_parent():
+    # Weiß gegen Sizilianisch/Caro-Kann ohne eigenes Weiß-Eltern-Opening: das Unter-Opening (Alapin, Alien Gambit)
+    # bekommt die Familie, die Abweichung zeigt den eigenen Zug
     c = _classify_str("e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6", "w")
-    assert c["opening"]["id"] != "sicilian-alapin"
+    assert c["opening"]["id"] == "sicilian-alapin" and c["opening"]["in_repertoire"]
+    c = _classify_str("e4 c6 Bc4 d5 exd5 cxd5", "w")
+    assert c["opening"]["id"] == "alien-gambit"
+    assert c["left_repertoire_at"]["who"] == "me"
