@@ -110,6 +110,16 @@ cd frontend && npm run dev           # Frontend mit Hot Reload auf :5173 (leitet
 
 Frontend-Tests (`cd frontend && npm test`) brauchen ein laufendes Backend (Standard: `http://127.0.0.1:8000`, sonst `API=…` setzen).
 
+## Rauchtest im Browser
+
+Playwright (Chromium, headless, stumm) öffnet alle Seiten und prüft Konsolenfehler, spielt in einer Variation drei richtige Züge und einen falschen, prüft die Handy-Breite (390×844) und den Hell/Dunkel-Schalter. Der Trainer startet dafür selbst auf Port 8147 (`E2E_PORT` ändert ihn, nie 8000); fehlt `frontend/dist`, wird gebaut.
+
+```bash
+cd frontend
+npx playwright install chromium   # einmalig
+npm run e2e
+```
+
 ## Aufbau
 
 ```
