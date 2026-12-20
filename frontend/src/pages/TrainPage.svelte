@@ -18,6 +18,7 @@
   import { api, ApiError, toApiError, variationTree, type MixedData, type Opening, type Side, type Summary, type Variation } from '../lib/api';
   import { de, dests } from '../lib/chess';
   import { engine, type Score } from '../lib/engine';
+  import { requestWrongMove } from '../lib/wrong-move';
   import { Trainer } from '../lib/trainer.svelte';
   import { AnalysisBoard } from '../lib/analysis.svelte';
   import { lastSeen, progress, record, save, variationPath } from '../lib/progress.svelte';
@@ -180,15 +181,33 @@
   }
 
   // Bewertungsleiste im Training
-  $effect(() => {
-    if (!trainer || mode !== 'train' || !evalOn) return;
-    const fen = watch ? (viewPos?.fen ?? trainer.fen) : trainer.fen;
+  function trainEval(fen: string) {
     const c = engine.cached(fen);
     if (c?.lines[0]) score = c.lines[0].score;
     engine.analyse(fen, { multipv: 1, depth: 16, movetime: 1200 }, (r) => {
       const now = watch ? viewPos?.fen : trainer?.fen;
       if (now === fen && mode === 'train' && r.lines[0]) score = r.lines[0].score;
     });
+  }
+  $effect(() => {
+    if (!trainer || mode !== 'train' || !evalOn) return;
+    const fen = watch ? (viewPos?.fen ?? trainer.fen) : trainer.fen;
+    untrack(() => trainEval(fen));
+  });
+
+  // Falscher Zug ohne gepflegte Alternative: Stockfish rechnet kurz nach und erklärt ihn (I4).
+  // Perfektionieren bekommt keine (der Trainer meldet dort keinen); ohne Engine bleibt das bisherige Feedback.
+  $effect(() => {
+    const t = trainer;
+    const w = t?.wrong;
+    if (!t || !w || mode !== 'train' || perfect || watch || engineFailed) return;
+    untrack(() =>
+      requestWrongMove(w.fen, w.uci, w.ref).then((r) => {
+        if (r) t.explainWrong(w.id, r);
+        // Die kurzen Suchen haben die Bewertungsleiste unterbrochen
+        if (trainer === t && evalOn && mode === 'train' && t.fen === w.fen && !engine.cached(w.fen)) trainEval(w.fen);
+      }),
+    );
   });
 
   // Bewertungsleiste in der Analyse
