@@ -1052,6 +1052,13 @@
   .bw.noeval {
     grid-template-columns: minmax(0, 1fr);
   }
+  /* Ohne Leiste bleibt das Brett so groß wie mit Leiste: die Mitte wird um Leiste + Lücke schmaler (nicht auf dem Handy) */
+  @media (min-width: 761px) {
+    .center:has(.bw.noeval) {
+      width: calc(var(--bs) - 1.875rem);
+      justify-self: center;
+    }
+  }
   /* Höhe der Leiste = Höhe des (quadratischen) Bretts = Breite des Bretts: Breite von .bw minus Leiste und Lücke */
   .evcol :global(.evbar) {
     height: calc(100cqi - 1.875rem);
