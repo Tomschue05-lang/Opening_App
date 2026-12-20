@@ -1,5 +1,6 @@
 // Fortschritt im Browser (localStorage, Schlüssel opening-trainer-v2). Später ggf. über das Backend pro Nutzer.
 // Die Rechenlogik steht in progress-core.ts; hier liegt nur der $state.
+import { logMaiaGame, logRun } from './activity-core';
 import { applyGame, type RatingInput } from './rating';
 import { KEY_V2, isNeverPlayed, defaultStore, loadStore, isStale, latestPlayed, recordRun, relDay, starsIn, type Run, type Store } from './progress-core';
 
@@ -23,6 +24,7 @@ export function save() {
 
 export function record(opening: string, variation: string, run: Run) {
   recordRun(progress, `${opening}/${variation}`, run);
+  logRun(progress.activity, run);
   save();
 }
 
@@ -39,6 +41,7 @@ export const variationPath = (opening: string, variation: string) => `/o/${openi
 /** Eine Partie gegen Maia werten und speichern (Gesamt- und Opening-Elo, GameRecord). */
 export function recordGame(input: RatingInput) {
   const res = applyGame(progress, input, new Date());
+  logMaiaGame(progress.activity);
   save();
   return res;
 }

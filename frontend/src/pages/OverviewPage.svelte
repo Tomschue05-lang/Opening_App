@@ -140,7 +140,7 @@
     <span class="skel" style:width="40%" style:height="2.75rem"></span>
     <span class="skel" style:width="60%" style:height="1rem" style:margin-top="1rem"></span>
     {#each [0, 1, 2] as _}
-      <span class="skel" style:width="100%" style:height="9rem" style:margin-top="1.5rem" style:border-radius="0.75rem"></span>
+      <span class="skel" style:width="100%" style:height="9rem" style:margin-top="1.5rem" style:border-radius="var(--r-md)"></span>
     {/each}
   </div>
 {/if}
@@ -149,7 +149,7 @@
   .crumbs {
     color: var(--mute);
     margin-bottom: 0.875rem;
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
   }
   .crumbs a {
     color: var(--acc);
@@ -164,7 +164,7 @@
     gap: 0.25rem 1.25rem;
     padding-bottom: 1rem;
     border-bottom: 1px solid var(--line);
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
   }
   .toc a {
     color: var(--mute);
@@ -225,14 +225,14 @@
     margin: 0;
   }
   .bd {
-    border-radius: 0.375rem;
+    border-radius: var(--r-sm);
     overflow: hidden;
     box-shadow: var(--shadow-sm);
   }
   figcaption {
     margin-top: 0.5rem;
     color: var(--mute);
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
     line-height: 1.45;
   }
   .foot {

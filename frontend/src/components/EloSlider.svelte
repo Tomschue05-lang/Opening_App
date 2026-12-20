@@ -95,7 +95,7 @@
     margin: 0 0.75rem;
     cursor: pointer;
     touch-action: none;
-    border-radius: 0.5rem;
+    border-radius: var(--r-sm);
   }
   .rail:focus-visible {
     outline: 3px solid var(--plan);
@@ -107,7 +107,7 @@
     top: 50%;
     height: 0.25rem;
     margin-top: -0.125rem;
-    border-radius: 999px;
+    border-radius: var(--r-pill);
     left: 0;
   }
   .line {
@@ -126,7 +126,7 @@
     margin: -0.25rem 0 0 -0.25rem;
     border-radius: 50%;
     background: var(--bg);
-    box-shadow: inset 0 0 0 2px var(--line);
+    box-shadow: var(--ring-line-in2);
   }
   .dot.on {
     background: var(--acc);
@@ -154,7 +154,7 @@
     justify-content: space-between;
     margin-top: 0.25rem;
     color: var(--mute);
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
   }
   @media (prefers-reduced-motion: reduce) {
     .big span {

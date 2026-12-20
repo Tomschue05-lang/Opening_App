@@ -71,12 +71,12 @@
     font: 700 1.0625rem var(--font-head);
     color: var(--ink);
     text-decoration: none;
-    border-radius: 0.5rem;
+    border-radius: var(--r-sm);
   }
   .mark {
     width: 1.125rem;
     height: 1.125rem;
-    border-radius: 0.3rem;
+    border-radius: var(--r-xs);
     background: conic-gradient(var(--sq-dark) 0 25%, var(--sq-light) 0 50%, var(--sq-dark) 0 75%, var(--sq-light) 0);
   }
   .seg {
@@ -109,7 +109,7 @@
     place-items: center;
     width: 2.25rem;
     height: 2.25rem;
-    border-radius: 0.5rem;
+    border-radius: var(--r-sm);
     cursor: pointer;
     color: var(--ink);
   }

@@ -146,10 +146,10 @@
   <div aria-hidden="true">
     <span class="skel" style:width="40%" style:height="2.75rem"></span>
     <span class="skel" style:width="70%" style:height="1rem" style:margin-top="1rem"></span>
-    <span class="skel" style:width="17rem" style:height="2.5rem" style:margin-top="1.5rem" style:border-radius="999px"></span>
+    <span class="skel" style:width="17rem" style:height="2.5rem" style:margin-top="1.5rem" style:border-radius="var(--r-pill)"></span>
     <span class="skel" style:width="10rem" style:height="1.375rem" style:margin-top="1.5rem"></span>
     {#each [0, 1, 2, 3] as _}
-      <span class="skel" style:width="100%" style:height="4.25rem" style:margin-top="0.5rem" style:border-radius="0.75rem"></span>
+      <span class="skel" style:width="100%" style:height="4.25rem" style:margin-top="0.5rem" style:border-radius="var(--r-md)"></span>
     {/each}
   </div>
 {/if}
@@ -158,7 +158,7 @@
   .crumbs {
     color: var(--mute);
     margin-bottom: 0.875rem;
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
   }
   .crumbs a {
     color: var(--acc);
@@ -194,7 +194,7 @@
     gap: 2px 0.75rem;
     padding: 0.75rem 0.875rem;
     border: 1px solid var(--line);
-    border-radius: 0.75rem;
+    border-radius: var(--r-md);
     background: var(--panel);
     color: inherit;
     text-decoration: none;
@@ -234,10 +234,10 @@
     min-height: 2rem;
     padding: 0 0.625rem;
     border: 1px solid var(--line);
-    border-radius: 999px;
+    border-radius: var(--r-pill);
     background: var(--bg);
     color: var(--acc);
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
     font-weight: 600;
   }
   .list a.watch:hover,
@@ -247,7 +247,7 @@
   }
   .title {
     font-weight: 600;
-    font-size: 1.125rem;
+    font-size: var(--fs-lg);
     display: flex;
     gap: 0.5rem;
     align-items: center;
@@ -311,7 +311,7 @@
   .line,
   .len {
     color: var(--mute);
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
   }
   .line {
     overflow-wrap: anywhere;

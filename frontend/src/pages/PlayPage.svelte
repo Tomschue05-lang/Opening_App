@@ -527,7 +527,7 @@
   .crumbs {
     color: var(--mute);
     margin-bottom: 0.75rem;
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
   }
   .crumbs a {
     color: var(--acc);
@@ -535,7 +535,7 @@
   .note {
     margin: 0 0 1.5rem;
     padding: 1rem 1.25rem;
-    border-radius: 0.75rem;
+    border-radius: var(--r-md);
     background: var(--panel);
     border: 1px solid var(--line);
   }
@@ -571,12 +571,12 @@
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
     gap: 1.75rem 2.5rem;
     padding: 1.5rem;
-    border-radius: 1.25rem;
+    border-radius: var(--r-lg);
     margin-bottom: 2.5rem;
   }
   .opt h3 {
     margin: 0 0 0.75rem;
-    font-size: 0.9375rem;
+    font-size: var(--fs-base);
     color: var(--mute);
     font-weight: 600;
   }
@@ -587,7 +587,7 @@
     margin: 0 0 0.25rem;
   }
   .sub.small {
-    font-size: 0.9375rem;
+    font-size: var(--fs-base);
     margin-bottom: 1.25rem;
   }
 
@@ -609,7 +609,7 @@
     grid-area: left;
     align-self: stretch;
     padding: 1.5rem;
-    border-radius: 1.25rem;
+    border-radius: var(--r-lg);
     background: var(--panel);
     min-width: 0;
   }
@@ -639,7 +639,7 @@
     }
   }
   .bwrap {
-    border-radius: 0 0 0.5rem 0.5rem;
+    border-radius: 0 0 var(--r-sm) var(--r-sm);
     overflow: hidden;
   }
   .who {
@@ -647,11 +647,11 @@
     align-items: center;
     gap: 0.5rem;
     margin: 0 0 0.5rem;
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
     color: var(--mute);
   }
   .piece {
-    font-size: 1.25rem;
+    font-size: var(--fs-xl);
     line-height: 1;
     color: var(--ink);
   }
@@ -663,7 +663,7 @@
   .intro {
     margin: 0 0 1rem;
     color: var(--mute);
-    font-size: 0.9375rem;
+    font-size: var(--fs-base);
   }
   .legend {
     list-style: none;
@@ -671,7 +671,7 @@
     padding: 0;
     display: grid;
     gap: 0.5rem;
-    font-size: 0.9375rem;
+    font-size: var(--fs-base);
   }
   .legend li {
     display: flex;
@@ -705,7 +705,7 @@
   }
   .res h3 {
     margin: 0 0 0.625rem;
-    font-size: 1.0625rem;
+    font-size: var(--fs-lg);
   }
   .res dl {
     display: grid;
@@ -714,13 +714,13 @@
   }
   .res dt {
     color: var(--mute);
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
     margin-top: 0.5rem;
   }
   .res dd {
     margin: 0;
     font-weight: 600;
-    font-size: 1.125rem;
+    font-size: var(--fs-lg);
     font-variant-numeric: tabular-nums;
   }
   .res p {
@@ -729,7 +729,7 @@
   .mute {
     color: var(--mute);
     font-weight: 400;
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
   }
 
   /* Sprechblase über dem Brett */
@@ -740,7 +740,7 @@
     height: 4rem;
     overflow-y: auto;
     padding: 0.5rem 0.875rem;
-    border-radius: 0.75rem 0.75rem 0 0;
+    border-radius: var(--r-md) var(--r-md) 0 0;
     background: var(--panel);
     line-height: 1.3;
   }
@@ -799,7 +799,7 @@
     contain: size;
     padding: 0.375rem;
     background: var(--panel);
-    border-radius: 1.25rem;
+    border-radius: var(--r-lg);
     overflow: hidden;
   }
   .panelin {
@@ -807,7 +807,7 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
-    border-radius: 1rem;
+    border-radius: var(--r-lg);
     background: var(--bg);
   }
   .phead {
@@ -819,7 +819,7 @@
   .pline {
     display: flex;
     justify-content: space-between;
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
     color: var(--mute);
   }
   .pcount {
@@ -853,17 +853,17 @@
     grid-template-columns: 2.5rem 1fr 1fr;
     align-items: center;
     min-height: 2.5rem;
-    font-size: 1.125rem;
+    font-size: var(--fs-lg);
   }
   .mtable li.none {
     grid-template-columns: 2.5rem 1fr;
     color: var(--mute);
-    font-size: 0.875rem;
+    font-size: var(--fs-md);
   }
   .mtable .no {
     color: var(--mute);
     padding-left: 0.625rem;
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
   }
   .mtable .mv {
     display: inline-flex;
@@ -896,7 +896,7 @@
     justify-content: center;
     min-height: 2.5rem;
     padding: 0;
-    border-radius: 0.625rem;
+    border-radius: var(--r-md);
     border-color: transparent;
     background: none;
     box-shadow: none;

@@ -93,7 +93,7 @@
     position: relative;
     display: inline-flex;
     padding: 0.25rem;
-    border-radius: 999px;
+    border-radius: var(--r-pill);
     background: color-mix(in srgb, var(--ink) 6%, var(--bg));
     border: 1px solid var(--line);
   }
@@ -109,11 +109,9 @@
     top: 0.25rem;
     bottom: 0.25rem;
     left: 0;
-    border-radius: 999px;
+    border-radius: var(--r-pill);
     background: var(--bg);
-    box-shadow:
-      0 1px 2px rgb(0 0 0 / 0.08),
-      0 0.25rem 0.75rem -0.25rem rgb(0 0 0 / 0.18);
+    box-shadow: var(--shadow-md);
   }
   .pill.ready {
     transition:
@@ -136,8 +134,8 @@
     background: none;
     box-shadow: none;
     color: var(--mute);
-    font-size: 0.875rem;
-    border-radius: 999px;
+    font-size: var(--fs-md);
+    border-radius: var(--r-pill);
     transition: color 0.2s;
   }
   button:hover,
