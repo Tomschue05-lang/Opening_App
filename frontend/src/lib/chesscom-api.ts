@@ -1,6 +1,7 @@
 // Typen und Aufrufe der chess.com-Schnittstelle des Backends (Task H5, gespeicherte Analyse I1).
 import { ACCURACY_VERSION } from './accuracy';
 import type { AccuracyResult } from './accuracy-store';
+import { ApiError, errorKind, toApiError } from './api';
 // Das Backend-Format (Raw*) wird hier in die Typen der Seite übersetzt; die Seite kennt nur ChesscomGame usw.
 
 export type TimeClass = 'bullet' | 'blitz' | 'rapid' | 'daily';
@@ -121,14 +122,40 @@ function toSync(r: RawSync): SyncProgress {
 
 const base = (user: string) => `/api/chesscom/${encodeURIComponent(user)}`;
 
-async function json<T>(res: Response): Promise<T> {
-  if (!res.ok) {
-    const e = new Error(String(res.status)) as Error & { status: number };
-    e.status = res.status;
-    throw e;
-  }
-  return res.json();
+/** Sätze für chess.com; alles andere kommt aus ERROR_TEXT. */
+export function chesscomText(status?: number, detail = ''): string | undefined {
+  const k = errorKind(status, detail);
+  if (k === 'not_found') return 'Diesen Namen gibt es bei chess.com nicht.';
+  if (k === 'rate_limited') return 'chess.com bremst gerade. Gleich nochmal versuchen.';
+  if (k === 'server' && status === 502) return 'chess.com ist gerade nicht erreichbar. Gleich nochmal versuchen.';
+  return undefined;
 }
+
+async function detailOf(res: Response): Promise<string> {
+  try {
+    const j = await res.json();
+    return typeof j.detail === 'string' ? j.detail : '';
+  } catch {
+    return '';
+  }
+}
+
+async function cc(url: string, init?: RequestInit): Promise<Response> {
+  let res: Response;
+  try {
+    res = await fetch(url, init);
+  } catch (e) {
+    if (init?.signal?.aborted) throw e;
+    throw toApiError(e);
+  }
+  if (!res.ok) {
+    const detail = await detailOf(res);
+    throw new ApiError(res.status, detail, chesscomText(res.status, detail));
+  }
+  return res;
+}
+
+const json = <T>(res: Response): Promise<T> => res.json();
 
 const q = (p: GamesQuery) => `months=${p.months}&time_classes=${p.timeClasses.join(',')}`;
 
@@ -143,22 +170,22 @@ export const SAVE_BATCH = 200;
 
 export const chesscomApi = {
   status: (user: string) =>
-    fetch(`${base(user)}/status`)
+    cc(`${base(user)}/status`)
       .then(json<RawStatus>)
       .then((r): ChesscomStatus => ({ exists: r.exists, months_total: r.months_total, months_cached: r.cached_count })),
   games: (user: string, p: GamesQuery) =>
-    fetch(`${base(user)}/games?${q(p)}`)
+    cc(`${base(user)}/games?${q(p)}`)
       .then(json<{ games: RawGame[] }>)
       .then((r) => r.games.map(toGame)),
 
   analysis: (user: string) =>
-    fetch(`${base(user)}/analysis?version=${encodeURIComponent(ACCURACY_VERSION)}`).then(json<StoredAnalysis>),
+    cc(`${base(user)}/analysis?version=${encodeURIComponent(ACCURACY_VERSION)}`).then(json<StoredAnalysis>),
 
   /** Im Browser gerechnete Ergebnisse dauerhaft speichern (in Paketen zu SAVE_BATCH). */
   async saveAnalysis(user: string, results: AccuracyResult[]): Promise<void> {
     for (let i = 0; i < results.length; i += SAVE_BATCH) {
       const part = results.slice(i, i + SAVE_BATCH).map(({ id, accuracy, perMove }) => ({ id, accuracy, perMove }));
-      await fetch(`${base(user)}/analysis`, {
+      await cc(`${base(user)}/analysis`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ version: ACCURACY_VERSION, results: part }),
@@ -168,13 +195,13 @@ export const chesscomApi = {
 
   /** Lädt fehlende Monate; der Fortschritt kommt als NDJSON-Zeilen. */
   async sync(user: string, p: GamesQuery, onProgress: (s: SyncProgress) => void, signal?: AbortSignal): Promise<void> {
-    const res = await fetch(`${base(user)}/sync`, {
+    const res = await cc(`${base(user)}/sync`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ months: p.months, time_classes: p.timeClasses }),
       signal,
     });
-    if (!res.ok || !res.body) throw new Error(String(res.status));
+    if (!res.body) throw new ApiError(0);
     const reader = res.body.getReader();
     const dec = new TextDecoder();
     let buf = '';

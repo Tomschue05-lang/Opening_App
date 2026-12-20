@@ -5,6 +5,7 @@
   import TrainPage from './pages/TrainPage.svelte';
   import OverviewPage from './pages/OverviewPage.svelte';
   import Partien from './pages/Partien.svelte';
+  import AnalysePage from './pages/AnalysePage.svelte';
   import PlayPage from './pages/PlayPage.svelte';
   import RatingPage from './pages/RatingPage.svelte';
   import MixedPick from './pages/MixedPick.svelte';
@@ -20,7 +21,7 @@
 
 <AppBar>{#snippet extra()}<StreakFlames />{/snippet}</AppBar>
 <RestoreBanner />
-<main class="band" class:wide={r.page === 'train' || r.page === 'mixed' || r.page === 'review' || r.page === 'perfect' || r.page === 'play'}>
+<main class="band" class:wide={r.page === 'train' || r.page === 'mixed' || r.page === 'review' || r.page === 'perfect' || r.page === 'play' || r.page === 'analyse'}>
   {#if r.page === 'home'}
     <Home />
   {:else if r.page === 'opening'}
@@ -39,6 +40,8 @@
     <Partien />
   {:else if r.page === 'play'}
     <PlayPage />
+  {:else if r.page === 'analyse'}
+    <AnalysePage />
   {:else if r.page === 'rating'}
     <RatingPage />
   {:else if r.page === 'pick'}
