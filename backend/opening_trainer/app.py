@@ -13,7 +13,7 @@ from fastapi.staticfiles import StaticFiles
 
 from pydantic import BaseModel, Field
 
-from . import chesscom, llm, maia, security
+from . import chesscom, llm, maia, progress_store, security
 from .book import Book
 from .content import Issue, build_tree, load_all
 
@@ -70,6 +70,7 @@ def _with_san(board: chess.Board, probs: list[tuple[str, float]], n: int = 5) ->
 def create_app(content_dir: Path = CONTENT_DIR, frontend_dist: Path = FRONTEND_DIST) -> FastAPI:
     app = FastAPI(title="Opening-Trainer")
     security.install(app)
+    app.include_router(progress_store.router)
     book = Book(content_dir)
 
     def openings_data():
