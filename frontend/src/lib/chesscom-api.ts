@@ -2,6 +2,7 @@
 import { ACCURACY_VERSION } from './accuracy';
 import type { AccuracyResult } from './accuracy-store';
 import { ApiError, errorKind, toApiError } from './api';
+import type { Fetched } from './partien-cache';
 // Das Backend-Format (Raw*) wird hier in die Typen der Seite übersetzt; die Seite kennt nur ChesscomGame usw.
 
 export type TimeClass = 'bullet' | 'blitz' | 'rapid' | 'daily';
@@ -148,7 +149,7 @@ async function cc(url: string, init?: RequestInit): Promise<Response> {
     if (init?.signal?.aborted) throw e;
     throw toApiError(e);
   }
-  if (!res.ok) {
+  if (!res.ok && res.status !== 304) {
     const detail = await detailOf(res);
     throw new ApiError(res.status, detail, chesscomText(res.status, detail));
   }
@@ -156,6 +157,16 @@ async function cc(url: string, init?: RequestInit): Promise<Response> {
 }
 
 const json = <T>(res: Response): Promise<T> => res.json();
+
+/** Bedingter Abruf mit ETag (I18): 304 heißt, der gespeicherte Stand gilt weiter. */
+async function ccIf<T>(url: string, etag: string | undefined, map: (r: Response) => Promise<T>): Promise<Fetched<T>> {
+  const res = await cc(url, etag ? { headers: { 'If-None-Match': etag } } : undefined);
+  if (res.status === 304) return { notModified: true };
+  return { data: await map(res), etag: res.headers.get('etag') ?? undefined };
+}
+
+/** Alle Zeitkontrollen; die Seite filtert selbst. */
+export const ALL_CLASSES: TimeClass[] = ['bullet', 'blitz', 'rapid', 'daily'];
 
 const q = (p: GamesQuery) => `months=${p.months}&time_classes=${p.timeClasses.join(',')}`;
 
@@ -177,6 +188,16 @@ export const chesscomApi = {
     cc(`${base(user)}/games?${q(p)}`)
       .then(json<{ games: RawGame[] }>)
       .then((r) => r.games.map(toGame)),
+
+  /** Alle gespeicherten Monate und Zeitkontrollen auf einmal, bedingt per ETag (I18). */
+  allGames: (user: string, etag?: string) =>
+    ccIf(`${base(user)}/games?${q({ months: 0, timeClasses: ALL_CLASSES })}`, etag, (res) =>
+      json<{ games: RawGame[] }>(res).then((r) => r.games.map(toGame)),
+    ),
+
+  /** Gespeicherte Genauigkeiten, bedingt per ETag (I18). */
+  analysisIf: (user: string, etag?: string) =>
+    ccIf(`${base(user)}/analysis?version=${encodeURIComponent(ACCURACY_VERSION)}`, etag, json<StoredAnalysis>),
 
   analysis: (user: string) =>
     cc(`${base(user)}/analysis?version=${encodeURIComponent(ACCURACY_VERSION)}`).then(json<StoredAnalysis>),
