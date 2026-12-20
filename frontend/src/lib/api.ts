@@ -114,6 +114,8 @@ export interface TreeNode {
   arrows?: [string, string, ArrowKind][];
   marks?: string[];
   alternatives?: Alternative[];
+  /** Reale Häufigkeit unter den Geschwistern (Summe 1), nur bei Verzweigungen mit Daten. */
+  weight?: number;
   children: TreeNode[];
   ends: { opening: string; variation: string }[];
 }
