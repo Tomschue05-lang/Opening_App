@@ -28,8 +28,8 @@
   .hbar {
     display: flex;
     align-items: center;
-    gap: 0.625rem;
-    font: 600 0.8125rem/1 var(--font);
+    gap: var(--sp-3);
+    font: 600 var(--fs-sm)/1 var(--font);
     color: var(--mute);
   }
   .track {
@@ -47,7 +47,7 @@
     transition: width 0.35s ease;
   }
   .num {
-    min-width: 2.5rem;
+    min-width: 3rem;
     color: var(--ink);
     font-variant-numeric: tabular-nums;
   }
@@ -85,7 +85,7 @@
     right: 0;
     bottom: 0;
     text-align: center;
-    font: 600 0.625rem/1 Inter, system-ui, sans-serif;
+    font: 600 var(--fs-xs)/1 var(--font);
     padding: 0.3125rem 0;
     color: #eee;
   }

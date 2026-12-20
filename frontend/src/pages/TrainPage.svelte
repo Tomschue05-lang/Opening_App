@@ -7,6 +7,7 @@
   import EvalBar from '../components/EvalBar.svelte';
   import AnalysisPanel from '../components/AnalysisPanel.svelte';
   import ConceptPanel from '../components/ConceptPanel.svelte';
+  import NeighborList from '../components/NeighborList.svelte';
   import HelpDialog from '../components/HelpDialog.svelte';
   import PerfectProgress from '../components/PerfectProgress.svelte';
   import PillTabs from '../components/PillTabs.svelte';
@@ -53,6 +54,8 @@
   let quizGuess = $state<Shape[]>([]); // selbst gezeichnete Pfeile (an das Brett gebunden)
   const quiz = $derived(parseQuiz(variation?.quiz));
   const quizActive = $derived(!!quiz && quizState === 'ask' && trainer?.phase === 'done' && mode === 'train' && !watch && !perfect && !review && !mixed);
+  // Plan-Quiz offen oder noch nicht dran: Pläne links bleiben verborgen, sonst verraten sie die Lösung
+  const hidePlans = $derived(!!quiz && mode === 'train' && !watch && !perfect && !review && !mixed && (trainer?.phase === 'play' || quizState === 'ask'));
   const quizShapes = $derived(quiz && quizState !== 'ask' ? quiz.solution : null);
   let flipped = $state(false);
   let score = $state<Score | undefined>();
@@ -66,6 +69,9 @@
   let pCur = $state<Variation | null>(null);
   /** Keine Hilfen: Perfektionieren läuft (Versuch und Ergebnis). Ohne Tipps, Kommentare, Pfeile, Bewertungsleiste und KI-Chat; die Analyse danach ist frei. */
   const noAssist = $derived(!!perfect && mode === 'train');
+
+  /** Bewertungsleiste: nach Einstellung; beim Perfektionieren immer aus (gegen Maia gibt es sie nicht). */
+  const evalOn = $derived(!perfect && progress.settings.showEval);
 
   const offStatus = engine.onStatus(() => {
     engineReady = engine.isReady;
@@ -141,7 +147,7 @@
 
   // Bewertungsleiste im Training
   $effect(() => {
-    if (!trainer || mode !== 'train' || noAssist) return;
+    if (!trainer || mode !== 'train' || !evalOn) return;
     const fen = watch ? (viewPos?.fen ?? trainer.fen) : trainer.fen;
     const c = engine.cached(fen);
     if (c?.lines[0]) score = c.lines[0].score;
@@ -390,7 +396,7 @@
     if (!trainer || mode !== 'train') return null;
     if (watch && variation && view !== null) {
       const p = list[view - 1];
-      if (!p) return { kind: 'info' as const, title: 'Ansehen', ...concise(variation.intro), lead: concise(variation.intro).lead || 'Mit → geht es Zug für Zug durch die Linie.' };
+      if (!p) return { kind: 'info' as const, title: 'Ansehen', ...concise(variation.intro), lead: concise(variation.intro).lead || 'Mit → geht es Zug für Zug weiter.' };
       const own = p.color === trainer.side;
       return {
         kind: (own ? 'good' : 'info') as 'good' | 'info',
@@ -403,7 +409,7 @@
       return {
         kind: 'info' as const,
         title: p ? `Rückblick: ${Math.floor((view - 1) / 2) + 1}${p.color === 'w' ? '.' : '...'} ${de(p.san)}` : 'Rückblick: Ausgangsstellung',
-        lead: 'Mit → oder ↓ geht es zurück zur aktuellen Stellung.',
+        lead: 'Mit → oder ↓ zurück zur aktuellen Stellung.',
         rest: '',
       };
     }
@@ -418,11 +424,11 @@
     const f = trainer.feedback;
     if (quizActive && quiz) {
       return quizWrong
-        ? { kind: 'bad' as const, title: 'Nicht ganz', lead: 'Zeichne einen anderen Pfeil oder lass dir den Plan zeigen.', rest: '' }
-        : { kind: 'info' as const, title: 'Plan-Quiz', lead: `${quiz.question} Zeichne den Pfeil mit der rechten Maustaste.`, rest: '' };
+        ? { kind: 'bad' as const, title: 'Nicht ganz', lead: 'Probier einen anderen Pfeil oder lass dir den Plan zeigen.', rest: '' }
+        : { kind: 'info' as const, title: 'Plan-Quiz', lead: `${quiz.question} Zeichne ihn mit der rechten Maustaste.`, rest: '' };
     }
     if (trainer.phase === 'done') {
-      if (quizState === 'right') return { kind: 'done' as const, title: 'Plan getroffen!', lead: 'So geht die Linie weiter.', rest: '' };
+      if (quizState === 'right') return { kind: 'done' as const, title: 'Plan getroffen!', lead: 'Genau so geht es weiter.', rest: '' };
       return { kind: 'done' as const, title: 'Zugfolge geschafft!', ...concise(f?.kind === 'good' ? f.text : '') };
     }
     // Zum Start: die Aufgabe in einem Satz
@@ -430,7 +436,7 @@
       return { kind: 'info' as const, title: 'Deine Aufgabe', ...concise(variation.intro) };
     }
     if (!f) {
-      return { kind: 'info' as const, title: trainer.opponentThinking ? 'Der Gegner zieht …' : 'Du bist am Zug', lead: trainer.opponentThinking ? '' : 'Zieh eine Figur oder klick Figur und Zielfeld an.', rest: '' };
+      return { kind: 'info' as const, title: trainer.opponentThinking ? 'Der Gegner zieht …' : 'Du bist dran', lead: trainer.opponentThinking ? '' : 'Zieh eine Figur oder tippe Figur und Zielfeld an.', rest: '' };
     }
     return { kind: f.kind, title: f.title ?? '', ...concise(f.text) };
   });
@@ -461,7 +467,7 @@
   // Linke Spalte: Titel als Aufklapp-Menü mit Kernidee, Plänen und Fortsetzung
   let conceptOpen = $state(untrack(() => !perfect && !review)); // wie Entwurf C: Kernidee und Pläne sichtbar, außer wenn die Linie geheim ist
   let ideaShapes = $state<Shape[] | null>(null);
-  const conceptSummary = $derived(quizActive ? undefined : (variation?.summary ?? finished?.summary)); // das Quiz verrät den Plan nicht vorab
+  const conceptSummary = $derived(variation?.summary ?? finished?.summary); // hidePlans blendet Pläne bei offenem Quiz aus
   const heading = $derived(
     mode === 'analysis'
       ? `Analyse${variation ? `: ${variation.title}` : finished ? `: ${finished.title}` : ''}`
@@ -652,8 +658,10 @@
           bind:open={conceptOpen}
           arrows={mode === 'analysis' || (trainer.phase === 'done' && !quizActive) || (watch && view === plies)}
           onshow={(sh) => (ideaShapes = sh)}
+          {hidePlans}
           {sub}
         />
+        {#if opening && variation && !review && !mixed && !perfect}<NeighborList {opening} current={variation.id} />{/if}
       {:else}
         <h2 class="title">{heading2}</h2>
         {@render sub()}
@@ -679,7 +687,9 @@
                 </span>
               {/if}
               {#if coach.lead}<span class="lead">{coach.lead}</span>{/if}
-              {#if coach.rest && !more}<button class="more" onclick={() => (more = true)}>mehr</button>{/if}
+              {#if coach.rest}
+                <button class="more" class:open={more} aria-expanded={more} aria-label={more ? 'Weniger anzeigen' : 'Mehr anzeigen'} onclick={() => (more = !more)}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 6.5l3 3 3-3" /></svg></button>
+              {/if}
             </p>
             {#if more}<p class="rest">{coach.rest}</p>{/if}
           </div>
@@ -701,7 +711,7 @@
       <div class="bwrap">
         <Board {...board} orientation={flipped ? 'black' : 'white'} {onmove} bind:drawn={quizGuess} />
       </div>
-      {#if !noAssist}<div class="evh"><EvalBar horizontal {score} turn={board.turnColor === 'white' ? 'w' : 'b'} /></div>{/if}
+      {#if evalOn}<div class="evh"><EvalBar horizontal {score} turn={board.turnColor === 'white' ? 'w' : 'b'} /></div>{/if}
 
       {#if watch}
         <div class="ctrl under">
@@ -825,6 +835,12 @@
             <label class="sw">
               <input type="checkbox" bind:checked={progress.settings.bothSides} onchange={() => { save(); trainer!.resume(); }} />
               Gegnerzüge selbst ziehen
+            </label>
+          {/if}
+          {#if !perfect}
+            <label class="sw">
+              <input type="checkbox" bind:checked={progress.settings.showEval} onchange={save} />
+              Bewertung anzeigen
             </label>
           {/if}
         </footer>
@@ -1064,13 +1080,43 @@
     color: var(--mute);
     margin-right: 0.375rem;
   }
+  /* „mehr“: nur ein dezenter Pfeil am Ende des Satzes */
   button.more {
-    min-height: 0;
-    padding: 0 0.375rem;
-    font-size: var(--fs-sm);
+    all: unset;
+    box-sizing: border-box;
+    display: inline-grid;
+    place-items: center;
+    vertical-align: middle;
+    width: 1.5rem;
+    height: 1.5rem;
     border-radius: var(--r-sm);
-    color: var(--acc);
-    background: none;
+    color: var(--mute);
+    cursor: pointer;
+  }
+  button.more:hover {
+    color: var(--ink);
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+  button.more:focus-visible {
+    outline: 2px solid var(--plan);
+  }
+  button.more svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.18s ease;
+  }
+  button.more.open svg {
+    transform: rotate(180deg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    button.more svg {
+      transition: none;
+    }
   }
 
   .pick {
@@ -1133,23 +1179,25 @@
   }
   .phead {
     display: grid;
-    gap: 0.5rem;
-    padding: 0.875rem 1rem 0.25rem;
+    gap: var(--sp-2);
+    padding: var(--sp-4) var(--sp-4) var(--sp-1);
   }
   .pline {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    font-size: var(--fs-sm);
-    color: var(--mute);
+    font-size: var(--fs-base);
+    font-weight: 600;
+    color: var(--ink);
   }
   .pcount {
-    font-weight: 600;
+    font-size: var(--fs-lg);
+    font-weight: 700;
     color: var(--ink);
     font-variant-numeric: tabular-nums;
   }
   .bar {
-    height: 0.25rem;
+    height: 0.375rem;
     border-radius: var(--r-pill);
     background: var(--line);
     overflow: hidden;
