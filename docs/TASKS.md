@@ -67,10 +67,10 @@ Stand 19.12.2026, geplant auf dem Stand von `main` (746d886); Runde 4 (Gruppe I,
 | I1 | chess.com: alle Partien einmal analysieren und dauerhaft speichern | H5, H6 | M | 🟡 auf `feature/i1-chesscom-analyse` |
 | I2 | Handy: App-Leiste mit Menü, Hauptbuttons nicht gequetscht | – | S | 🟡 auf `feature/i2-handy-menue` |
 | I3 | Inhalte im Backend cachen (API unter 100 ms) | – | S | 🟡 auf `feature/i3-backend-cache` |
-| I4 | ⚠ Falsche Züge mit Stockfish erklären | E6 | M | ⬜ |
+| I4 | ⚠ Falsche Züge mit Stockfish erklären | E6 | M | 🟡 auf `feature/i4-falsche-zuege` |
 | I5 | Eigene Fehler aus echten Partien werden Schwachstellen | I1 | M | 🟡 auf `feature/i5-partien-schwachstellen` |
-| I6 | ⚠ Lücken aus „Meine Partien“ als eigene Übungslinien | I1, I5 | L | ⬜ |
-| I7 | Modus „Neu lernen“ mit Tageslimit | H4 | M | ⬜ |
+| I6 | ⚠ Lücken aus „Meine Partien“ als eigene Übungslinien | I1, I5 | L | 🟡 auf `feature/i6-eigene-linien` |
+| I7 | Modus „Neu lernen“ mit Tageslimit | H4 | M | 🟡 auf `feature/i7-neu-lernen` |
 | I8 | Pirc-Kommentare kürzen, mit Pfeilen, Beschreibung säubern | – | M | 🟡 auf `feature/i8-pirc-inhalte` |
 | I9 | Partie analysieren: Partien gegen Maia und von chess.com mit Stockfish durchgehen | D4 | M | 🟡 auf `feature/i9-partie-analyse` |
 | I10 | Fortschritt sichern: Export/Import und Spiegel im Backend | A2 | M | 🟡 auf `feature/i10-fortschritt-sichern` |
