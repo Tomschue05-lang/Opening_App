@@ -11,6 +11,7 @@
   import { fetchLine } from '../lib/opening-name';
   import { KIND_LABEL, positionsOf, reviewMoves, summarize, theoryJumpPly, whiteWin, type MoveKind } from '../lib/game-analysis';
   import type { Shape } from '../lib/shapes';
+  import { nullFen, requestThreat, type ThreatResult } from '../lib/threat';
 
   let game = $state<AnalysisGame | null>(loadAnalysisGame());
   const pos = $derived(game ? positionsOf(game.moves) : { fens: [], sans: [], ucis: [] });
@@ -109,6 +110,8 @@
       const u = review.better;
       out.push({ orig: u.slice(0, 2), dest: u.slice(2, 4), color: 'green' });
     }
+    const t = threat?.arrow;
+    if (t) out.push({ orig: t.from, dest: t.to, color: 'red' });
     return out;
   });
   const badge = $derived(bad && last ? { square: last[1], kind: 'bad' as const } : undefined);
@@ -127,6 +130,25 @@
     const out: { no: number; w?: number; b?: number }[] = [];
     for (let i = 0; i < n; i += 2) out.push({ no: i / 2 + 1, w: i, b: i + 1 < n ? i + 1 : undefined });
     return out;
+  });
+
+  let threat = $state<ThreatResult | null>(null);
+  let threatBusy = $state(false);
+  const allDone = $derived(!engineFailed && pos.fens.length > 0 && analysed >= pos.fens.length);
+  const canThreat = $derived(allDone && !!here?.lines[0] && nullFen(fen) !== null);
+  async function showThreat() {
+    if (!canThreat || threatBusy) return;
+    const f = fen;
+    threatBusy = true;
+    const r = await requestThreat(f, score);
+    if (fen !== f) return;
+    threatBusy = false;
+    threat = r;
+  }
+  $effect(() => {
+    void fen;
+    threat = null;
+    threatBusy = false;
   });
 
   function go(k: number) {
@@ -212,6 +234,11 @@
           <span class="muted">{pv}</span>
         </div>
 
+        <div class="thr">
+          <button class="pillbtn" onclick={showThreat} disabled={!canThreat || threatBusy}>{threatBusy ? 'Rechnet …' : 'Was droht?'}</button>
+          {#if threat}<span class="muted" class:real={threat.real}>{threat.text}</span>{/if}
+        </div>
+
         <div class="moves" aria-label="Zugliste">
           {#each rows as r}
             <div class="row">
@@ -276,6 +303,9 @@
   .m.mistake, .m.blunder { color: var(--bad); }
   .m.th { color: var(--acc); }
   .mv.on .m { color: inherit; }
+  .thr { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
+  .pillbtn { border-radius: 999px; }
+  .thr .real { color: var(--bad); font-weight: 600; }
   .th-btn { align-self: flex-start; }
   .sum { margin: 0; display: grid; gap: var(--sp-2); border-top: 1px solid var(--line); padding-top: var(--sp-3); }
   .sum div { display: grid; grid-template-columns: 4.5rem auto 1fr; gap: var(--sp-2); align-items: baseline; }

@@ -4,6 +4,7 @@ import { Chess } from 'chess.js';
 import type { Key } from '@lichess-org/chessground/types';
 import type { Shape } from './shapes';
 import { engine, scoreNum, type Analysis as EngineResult } from './engine';
+import { requestThreat, nullFen, type ThreatResult } from './threat';
 import { promotionFor, START_FEN, strip, toUci, tryMove, uciMove } from './chess';
 
 export interface Classification {
@@ -25,6 +26,8 @@ export class AnalysisBoard {
   lastMove = $state<[Key, Key] | undefined>();
   result = $state<EngineResult | null>(null);
   classification = $state<Classification | null>(null);
+  threat = $state<ThreatResult | null>(null);
+  threatBusy = $state(false);
 
   constructor(hist: string[], baseFen = START_FEN) {
     this.baseFen = baseFen;
@@ -51,6 +54,8 @@ export class AnalysisBoard {
     this.lastMove = last ? [last.from as Key, last.to as Key] : undefined;
     this.classification = null;
     this.result = null;
+    this.threat = null;
+    this.threatBusy = false;
     this.run();
   }
 
@@ -111,12 +116,34 @@ export class AnalysisBoard {
     this.classification = { kind, label, san: m.san, best: same ? '' : (bm?.san ?? ''), loss };
   }
 
+  /** „Was droht?“ ist möglich, wenn die Hauptanalyse fertig ist und die Seite am Zug nicht im Schach steht. */
+  get canThreat() {
+    return !!this.result?.done && !!this.result.lines[0] && nullFen(this.fen) !== null;
+  }
+
+  async showThreat() {
+    if (!this.canThreat || this.threatBusy) return;
+    const fen = this.fen;
+    this.threatBusy = true;
+    const r = await requestThreat(fen, this.result?.lines[0]?.score);
+    if (this.fen !== fen) return;
+    this.threatBusy = false;
+    this.threat = r;
+  }
+
+  /** Roter Pfeil der Drohung; für das Brett, auch ohne Top-4-Anzeige. */
+  threatShapes(): Shape[] {
+    const a = this.threat?.arrow;
+    return a ? [{ orig: a.from, dest: a.to, color: 'red' as const }] : [];
+  }
+
   engineShapes(): Shape[] {
-    return (this.result?.lines ?? []).slice(0, 4).map((l, i) => ({
+    const eng = (this.result?.lines ?? []).slice(0, 4).map((l, i) => ({
       orig: l.pv[0].slice(0, 2),
       dest: l.pv[0].slice(2, 4),
       color: 'blue' as const,
       faint: i > 0,
     }));
+    return [...this.threatShapes(), ...eng];
   }
 }
