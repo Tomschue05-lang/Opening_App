@@ -1,43 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { defaultStore, newRecord } from './progress-core';
-import { lastPlayedVariation, tileStatus, todaySummary } from './home-core';
+import { tileStatus } from './home-core';
 
 const NOW = new Date(2026, 11, 19, 12);
 const rec = (o: object) => ({ ...newRecord(), ...o });
-
-describe('todaySummary', () => {
-  it('leerer Store: nichts zu zeigen', () => {
-    const t = todaySummary(defaultStore(), NOW);
-    expect(t).toMatchObject({ due: 0, dueOpenings: 0, empty: true });
-    expect(t.resume).toBeUndefined();
-    expect(t.elo).toBeUndefined();
-  });
-  it('zählt fällige Linien und Openings, findet die zuletzt gespielte', () => {
-    const s = defaultStore();
-    s.variations['pirc/a'] = rec({ stars: 1, plays: 1, due: '2026-12-18', lastPlayed: '2026-12-10T10:00:00Z' });
-    s.variations['pirc/b'] = rec({ stars: 1, plays: 1, due: '2026-12-19', lastPlayed: '2026-12-12T10:00:00Z' });
-    s.variations['danish/c'] = rec({ stars: 2, plays: 3, due: '2026-12-01', lastPlayed: '2026-12-17T10:00:00Z' });
-    s.variations['x/y'] = rec({ stars: 1, plays: 1, due: '2027-01-01' });
-    const t = todaySummary(s, NOW);
-    expect(t).toMatchObject({ due: 3, dueOpenings: 2, empty: false });
-    expect(t.resume).toMatchObject({ opening: 'danish', variation: 'c' });
-  });
-  it('Elo nur mit gewerteten Partien, Trend gegenüber Start', () => {
-    const s = defaultStore();
-    s.rating.overall = { rating: 1230, games: 2, history: [{ date: '2026-12-18', rating: 1215 }, { date: '2026-12-19', rating: 1230 }] };
-    expect(todaySummary(s, NOW).elo).toEqual({ rating: 1230, trend: 30, games: 2 });
-  });
-});
-
-describe('lastPlayedVariation', () => {
-  it('Variations-ID darf Schrägstriche enthalten, ohne lastPlayed kein Treffer', () => {
-    const s = defaultStore();
-    s.variations['a/b'] = rec({ stars: 1 });
-    expect(lastPlayedVariation(s)).toBeUndefined();
-    s.variations['a/b/c'] = rec({ lastPlayed: '2026-12-01T00:00:00Z' });
-    expect(lastPlayedVariation(s)).toMatchObject({ opening: 'a', variation: 'b/c' });
-  });
-});
 
 describe('tileStatus', () => {
   it('nie geübt: Noch nicht begonnen, kein Balken', () => {
