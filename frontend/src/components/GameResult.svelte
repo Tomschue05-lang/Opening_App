@@ -5,10 +5,11 @@
 
   let {
     result,
+    openingName,
     onAnalyse,
     onAgain,
     onSettings,
-  }: { result: GameResultData; onAnalyse?: () => void; onAgain?: () => void; onSettings?: () => void } = $props();
+  }: { result: GameResultData; openingName?: string; onAnalyse?: () => void; onAgain?: () => void; onSettings?: () => void } = $props();
 
   const b = $derived(result.breakdown);
   const sign = (n: number) => (n > 0 ? '+' : n < 0 ? '−' : '±');
@@ -58,7 +59,7 @@
   </div>
   {#if result.perOpening}
     <p class="open">
-      {result.perOpening.id}: {sign(result.perOpening.delta)}{Math.abs(result.perOpening.delta)}, jetzt {result.perOpening.newRating}
+      {openingName ?? result.perOpening.id}: {sign(result.perOpening.delta)}{Math.abs(result.perOpening.delta)}, jetzt {result.perOpening.newRating}
     </p>
   {/if}
   <dl>

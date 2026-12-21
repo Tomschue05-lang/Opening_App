@@ -1,5 +1,6 @@
 // Aufbereitung der Rating-Daten für die Rating-Seite (reine Funktionen, ohne Svelte).
-import { START_RATING, type GameRecord, type RatingState, type Store } from './progress-core';
+import type { AnalysisGame } from './analysis-game';
+import { START_RATING, today, type GameRecord, type RatingState, type Store } from './progress-core';
 
 export interface Point {
   date: string;
@@ -29,7 +30,7 @@ export interface OpeningRow {
 /** Zeilen der Tabelle je Opening, meiste Partien zuerst; „zuletzt gespielt“ aus den gespeicherten Partien. */
 export function openingRows(perOpening: Record<string, RatingState> | undefined, games: GameRecord[] | undefined): OpeningRow[] {
   const last: Record<string, string> = {};
-  for (const g of games ?? []) if (g.opening && (!last[g.opening] || g.date > last[g.opening])) last[g.opening] = g.date;
+  for (const g of games ?? []) if (g.opening && (!last[g.opening] || dayOf(g.date) > last[g.opening])) last[g.opening] = dayOf(g.date);
   return Object.entries(perOpening ?? {})
     .map(([id, s]) => ({ id, rating: s?.rating ?? START_RATING, games: s?.games ?? 0, lastPlayed: last[id] }))
     .sort((a, b) => b.games - a.games || b.rating - a.rating || a.id.localeCompare(b.id));
@@ -46,17 +47,20 @@ export function gameDelta(g: GameRecord): number | undefined {
   return typeof d === 'number' && Number.isFinite(d) ? d : undefined;
 }
 
-/**
- * Link zur Analyse einer gespeicherten Partie.
- * TODO nach dem Merge mit D4/D5 anpassen: Sobald die Analyse eine Route für Partien gegen Maia hat
- * (z. B. `#/maia/analyse/<index>`), hier eintragen. Bis dahin: Analyse der Variation, falls bekannt, sonst keiner.
- */
-export function analysisHref(g: GameRecord, index: number): string | undefined {
-  const x = g as Record<string, unknown>;
-  if (typeof x.analysisHref === 'string') return x.analysisHref;
-  void index;
-  if (g.opening && g.variation) return `#/o/${g.opening}/v/${g.variation}`;
-  return undefined;
+/** Partie für die Analyse-Seite (openAnalysis); ohne gespeicherte Züge `undefined`. */
+export function analysisGame(g: GameRecord): AnalysisGame | undefined {
+  if (!g.moves?.length) return undefined;
+  return {
+    moves: g.moves,
+    side: g.side ?? 'w',
+    title: g.eloOpp ? `Gegen Maia, ${g.eloOpp}` : 'Gegen Maia',
+    startPly: typeof g.theoryEnd === 'number' ? g.theoryEnd : undefined,
+  };
+}
+
+/** Lokaler Kalendertag (YYYY-MM-DD) eines gespeicherten Datums: ISO-Zeitpunkt wird umgerechnet, reine Tage bleiben (Altdaten). */
+export function dayOf(date: string): string {
+  return /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : Number.isNaN(new Date(date).getTime()) ? date : today(new Date(date));
 }
 
 export const hasRating = (s: Pick<Store, 'rating' | 'games'>): boolean => (s.rating?.overall?.games ?? 0) > 0 || (s.games?.length ?? 0) > 0;

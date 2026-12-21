@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { analysisHref, chartScale, hasRating, lastPoints, openingRows, recentGames, trend } from './rating-view';
+import { analysisGame, dayOf, chartScale, hasRating, lastPoints, openingRows, recentGames, trend } from './rating-view';
 
 const hist = (rs: number[]) => rs.map((rating, i) => ({ date: `2026-12-${String(i + 1).padStart(2, '0')}`, rating }));
 
@@ -33,10 +33,22 @@ describe('rating-view', () => {
   it('recentGames neueste zuerst', () => {
     expect(recentGames([{ date: '1' }, { date: '2' }, { date: '3' }], 2).map((g) => g.date)).toEqual(['3', '2']);
   });
-  it('analysisHref', () => {
-    expect(analysisHref({ date: 'x', opening: 'pirc', variation: 'g1' }, 0)).toBe('#/o/pirc/v/g1');
-    expect(analysisHref({ date: 'x' }, 0)).toBeUndefined();
-    expect(analysisHref({ date: 'x', analysisHref: '#/q' }, 0)).toBe('#/q');
+  it('analysisGame', () => {
+    expect(analysisGame({ date: 'x' })).toBeUndefined();
+    expect(analysisGame({ date: 'x', moves: [] })).toBeUndefined();
+    expect(analysisGame({ date: 'x', moves: ['e4', 'e5'], side: 'b', eloOpp: 1500, theoryEnd: 1 })).toEqual({
+      moves: ['e4', 'e5'],
+      side: 'b',
+      title: 'Gegen Maia, 1500',
+      startPly: 1,
+    });
+    expect(analysisGame({ date: 'x', moves: ['e4'], theoryEnd: null })?.startPly).toBeUndefined();
+  });
+  it('dayOf: Altdaten bleiben, ISO-Zeitpunkt wird lokaler Tag', () => {
+    expect(dayOf('2026-12-05')).toBe('2026-12-05');
+    const iso = new Date(2026, 11, 5, 0, 30).toISOString(); // lokal 00:30, in UTC evtl. Vortag
+    expect(dayOf(iso)).toBe('2026-12-05');
+    expect(dayOf('kaputt')).toBe('kaputt');
   });
   it('chartScale hat Luft auch bei flachem Verlauf', () => {
     const s = chartScale(hist([1200, 1200]));

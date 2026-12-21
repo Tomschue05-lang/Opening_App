@@ -1,9 +1,10 @@
 <script lang="ts">
+  import { openAnalysis } from '../lib/analysis-game';
   import { api } from '../lib/api';
   import { progress } from '../lib/progress.svelte';
   import { relDay } from '../lib/progress-core';
   import { cellTitle, dueWithin, thisWeek, weekGrid } from '../lib/activity-core';
-  import { analysisHref, chartScale, gameDelta, hasRating, lastPoints, openingRows, recentGames, trend } from '../lib/rating-view';
+  import { analysisGame, chartScale, gameDelta, hasRating, lastPoints, openingRows, recentGames, trend } from '../lib/rating-view';
 
   let names = $state<Record<string, string>>({});
   api
@@ -153,14 +154,14 @@
     <section>
       <h2>Letzte Partien</h2>
       <ul class="games">
-        {#each games as g, i}
+        {#each games as g}
           {@const d = gameDelta(g)}
-          {@const href = analysisHref(g, i)}
+          {@const ag = analysisGame(g)}
           <li>
             <span class="gd mute">{relDay(g.date)}</span>
             <span class="gn">{nameOf(g.opening)}</span>
             {#if d !== undefined}<span class="gdelta" class:up={d > 0} class:down={d < 0}>{sign(d)}</span>{:else}<span></span>{/if}
-            {#if href}<a href={href}>Zur Analyse →</a>{:else}<span></span>{/if}
+            {#if ag}<button type="button" class="ga" onclick={() => openAnalysis(ag)}>Analyse</button>{:else}<span></span>{/if}
           </li>
         {/each}
       </ul>
@@ -377,13 +378,20 @@
     text-align: right;
   }
   td a,
-  .games a {
-    color: var(--acc);
-    text-decoration: none;
+  .ga {
+    justify-self: end;
+    border: 0;
+    background: none;
+    padding: 0;
+    font: inherit;
     font-weight: 500;
+    color: var(--acc);
+    cursor: pointer;
   }
-  td a:hover,
-  .games a:hover {
+  .ga:hover {
+    text-decoration: underline;
+  }
+  td a:hover {
     text-decoration: underline;
   }
   .games {
@@ -404,9 +412,6 @@
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
-  .games a {
-    text-align: right;
-  }
   @media (max-width: 600px) {
     .games li {
       grid-template-columns: 1fr auto;
@@ -415,9 +420,9 @@
       grid-column: 1 / -1;
       font-size: var(--fs-sm);
     }
-    .games a {
+    .ga {
       grid-column: 1 / -1;
-      text-align: left;
+      justify-self: start;
     }
   }
 </style>
