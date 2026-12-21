@@ -8,6 +8,6 @@ Die App läuft nur lokal und ohne Login (Login gestrichen, Entscheidung des Nutz
 automatischen Nutzer mit der ``user_id`` aus ``<data>/local-user.json`` (``local.ensure_local_user``); Endpunkte
 holen ihn mit ``Depends(warehouse.users.current_user)``. Start nur auf Loopback (``config.check_bind``).
 
-Module: ``config`` (Einstellungen, Startprüfung), ``models`` (Tabellen ``users``, ``user_settings``,
-``linked_accounts``), ``db`` (Engine, Migrationen), ``local`` (lokaler Nutzer), ``api`` (``/healthz``, Vorbereitung).
+Module: ``config`` (Einstellungen, Startprüfung), ``models`` (Tabellen ``users``, ``user_settings``),
+``db`` (Engine, Migrationen), ``local`` (lokaler Nutzer), ``api`` (``/healthz``, Vorbereitung).
 """
