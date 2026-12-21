@@ -1,0 +1,14 @@
+{
+  "threshold": 100,
+  "minTokens": 50,
+  "minLines": 5,
+  "formatsExts": { "markup": ["svelte"], "python": ["py"], "typescript": ["ts"], "javascript": ["js", "mjs"] },
+  "pattern": "{backend,tests,frontend/src,frontend/scripts,frontend/e2e,tools}/**/*",
+  "ignore": [
+    "**/node_modules/**", "**/dist/**", "**/.venv/**", "**/__pycache__/**",
+    "**/tests/fixtures/**", "content/**", "data/**", "**/*.lock", "**/package-lock.json"
+  ],
+  "reporters": ["console", "html", "json"],
+  "output": "jscpd-report",
+  "gitignore": true
+}
