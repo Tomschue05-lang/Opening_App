@@ -276,7 +276,7 @@
       gap: 0.5rem;
     }
   }
-  @media (max-width: 900px) {
+  @media (max-width: 1023px) {
     .appbar {
       gap: 0.75rem;
     }

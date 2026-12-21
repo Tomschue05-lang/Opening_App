@@ -217,7 +217,7 @@
     color: var(--mute);
     font-size: var(--t-xs);
   }
-  @media (max-width: 480px) {
+  @media (max-width: 599px) {
     dl > div {
       grid-template-columns: 1fr;
       gap: var(--s-1);
