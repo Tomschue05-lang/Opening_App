@@ -1,1 +1,35 @@
-{}
+{
+ "r1": {
+  "summary": "Runde 1: Alle drei laufen sauber. Das Holo-Brett ist am nächsten an einem echten Trainer, der Orbit ist der WOW-Moment, der Zugbaum ist solide, aber (außer dem Hero) nichts, was ich nicht schon gesehen hätte.",
+  "versions": {
+   "r1-a": {
+    "score": "6.5",
+    "roast": "Der Hero mit fünf Riesenzügen ist stark. Danach kippt es in einen normalen Node-Link-Baum mit Neon-Lack: kleine Kästen, kleine Schrift, ein Brett, das nur eingeblendet wird. Die Kamerafahrt ist ein Zoom-Out, kein Flug. Die Idee trägt, die Ausführung nach dem Hero noch nicht.",
+    "wow": "Beim Hero ja, im Baum nein.",
+    "scale": "Ja: 7er-Fenster plus „+N weitere“. Lange Linien werden aber zu einsamen Spuren.",
+    "motion": "Federn und Funken sind sauber, aber zu leise. Es fehlt Gewicht: die Kante zeigt nicht, wie viel Verkehr auf ihr liegt."
+   },
+   "r1-b": {
+    "score": "8",
+    "roast": "Der Orbit ist das Bild, das man einem Freund zeigt. Planeten mit Lernstand-Ring und rotem Mond lesen sich sofort. Schwach: Man navigiert nach Zügen statt nach Openings, im Hintergrund überlappen Planeten, und der Zugbaum verschwindet hinter der Metapher.",
+    "wow": "Ja, sofort.",
+    "scale": "Mit Gürtel und Suche ja, aber die Dichte pro Bildschirm ist gering.",
+    "motion": "Kamerafahrt mit Federung und Warp-Streifen sind echte Bewegung mit Zweck."
+   },
+   "r1-c": {
+    "score": "8.5",
+    "roast": "Das ist am nächsten an einem Trainer: Das Brett ist der Held, Pfeile wachsen aus den Figuren, Breite = Häufigkeit, Heatmap und Zeitleiste. Schwächen: Bei dichten Stellungen überlappen Pfeile und Labels, die Farbe nutzt Zufallsdaten, und die 73 Openings stecken nur in einer Liste rechts.",
+    "wow": "Ja, vor allem beim ersten Zug und beim Zeitraffer.",
+    "scale": "Gut: Das Brett begrenzt sich selbst (max. 20 Züge), die Liste rechts trägt den Rest.",
+    "motion": "Gleitende Figuren und Spurpartikel sind gut. Die Dauerschleifen (Sweep, Scanlines) sind Deko."
+   }
+  },
+  "carry": [
+   "Figuren gleiten mit Federung (nur mit Brett als Held fühlt sich Training echt an): als shared/board.js ab Runde 2 in A.",
+   "Kantenbreite nach Häufigkeit (Sankey-Gefühl), damit der Baum Gewicht bekommt.",
+   "Geister-Brett im Hero: Hover zeigt die Stellung riesig und gekippt als Bühne.",
+   "Größere Schrift und Knoten im Baum, mehr Kontrast zwischen Spine und Geschwistern.",
+   "Nächste Wildcards: Karten-Fächer und Terminal. Keine weiteren Brett- oder Orbit-Varianten."
+  ]
+ }
+}
