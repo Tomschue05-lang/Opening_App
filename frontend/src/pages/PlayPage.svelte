@@ -6,14 +6,15 @@
   import type { Key } from '@lichess-org/chessground/types';
   import { api, toApiError, type OpeningOverview, type Side, type TreeNode } from '../lib/api';
   import { START_FEN, de, dests, moveNo, promotionFor, tryMove, uciMove } from '../lib/chess';
-  import { engine, fmtScore, scoreNum } from '../lib/engine';
+  import { engine, fmtScore } from '../lib/engine';
+  import { checkmateScore, endScore, type EndScore, engineMove, evaluate, mapLimit } from '../lib/play-eval';
   import { progress, recordGame, save } from '../lib/progress.svelte';
   import type { GameResultData } from '../lib/rating';
   import GameResult from '../components/GameResult.svelte';
   import ErrorNotice from '../components/ErrorNotice.svelte';
   import { play, preload, soundFor } from '../lib/sound';
   import { playApi } from '../lib/play-api';
-  import { countOwn, cpForMe, deviatedBy, endReason, markOf, repertoireReplies, treeDepth, type EndReason } from '../lib/play-core';
+  import { countOwn, deviatedBy, endReason, markOf, repertoireReplies, treeDepth, type EndReason } from '../lib/play-core';
   import type { Badge } from '../lib/shapes';
   import { MAX_PLIES, type BookLine, type FinishedGame, type MaiaStatus } from '../lib/play-types';
   import Board from '../components/Board.svelte';
@@ -214,14 +215,14 @@
 
   /** Legale Züge, nach denen die Stellung noch Buch ist (Rückfall vor Halbzug 10, wenn das Repertoire nichts mehr kennt). */
   async function bookCandidates(): Promise<string[]> {
+    // Schon aus dem Buch heraus: kein Folgezug kann Buch sein, also keine Anfragen nötig
+    if (line && !line.plies[sans.length - 1]?.in_book) return [];
     const cands = new Chess(g.fen()).moves({ verbose: true });
-    const hits = await Promise.all(
-      cands.map((m) =>
-        playApi
-          .book([...sans, m.san])
-          .then((l) => l.plies[l.plies.length - 1])
-          .catch(() => null),
-      ),
+    const hits = await mapLimit(cands, 6, (m) =>
+      playApi
+        .book([...sans, m.san])
+        .then((l) => l.plies[l.plies.length - 1])
+        .catch(() => null),
     );
     const idx = cands.map((_, i) => i).filter((i) => hits[i]?.in_book);
     const rep = idx.filter((i) => hits[i]?.in_repertoire);
@@ -245,9 +246,14 @@
       if (t !== token) return;
       let uci = mv.uci;
       if (!uci) {
-        const all = g.moves({ verbose: true });
-        const r = all[Math.floor(Math.random() * all.length)];
-        uci = r.from + r.to + (r.promotion ?? '');
+        // Weder Maia noch Buch haben einen Zug: bester Zug der Browser-Engine, zuletzt ein legaler Zug
+        uci = await engineMove(engine, g.fen());
+        if (t !== token) return;
+        if (!uci) {
+          const all = g.moves({ verbose: true });
+          const r = all[Math.floor(Math.random() * all.length)];
+          uci = r.from + r.to + (r.promotion ?? '');
+        }
       }
       const m = uciMove(g, uci);
       if (!m) return fail('Der Gegner hat einen unerlaubten Zug geliefert.');
@@ -261,26 +267,12 @@
     const t = token;
     phase = 'eval';
     busy = true;
-    let cpWhite = 0;
-    if (why === 'mate') cpWhite = g.turn() === 'w' ? -10000 : 10000; // der Spieler am Zug ist matt
+    let score: EndScore = { cpEnd: 0 };
+    if (why === 'mate') score = checkmateScore(g.turn(), mySide); // der Spieler am Zug ist matt
     else if (why !== 'draw') {
-      const final = fen;
-      cpWhite = await new Promise<number>((resolve) => {
-        let best = 0;
-        const timer = setTimeout(() => resolve(best), 10000);
-        engine.analyse(final, { depth: 18, movetime: 4000 }, (a) => {
-          if (a.lines[0]) best = scoreNum(a.lines[0].score);
-          if (a.done) {
-            clearTimeout(timer);
-            resolve(best);
-          }
-        });
-        if (engine.failed) {
-          clearTimeout(timer);
-          evalFailed = true;
-          resolve(0);
-        }
-      });
+      const best = await evaluate(engine, fen, { depth: 18, movetime: 4000 });
+      if (best) score = endScore(best.score, mySide);
+      else evalFailed = true; // Zeitüberschreitung oder Engine fehlt: Partie wird nicht gewertet
     }
     if (t !== token) return;
     const l = line!;
@@ -291,13 +283,14 @@
       if (n >= 3 && (!best || n > best.n)) best = { id: x.id, n };
     }
     const done: FinishedGame = {
-      date: new Date().toISOString().slice(0, 10),
+      date: new Date().toISOString(),
       side: mySide,
       eloOpp: elo,
       moves: [...sans],
       theoryEnd: l.theory_end,
       deviatedBy: deviatedBy(l.theory_end, mySide),
-      cpEnd: cpForMe(cpWhite, mySide),
+      cpEnd: score.cpEnd,
+      mate: score.mate,
       ...countOwn(l, sans, mySide),
       openingId: best?.id,
       reason: why,
@@ -355,6 +348,7 @@
     });
     return out;
   });
+  const nameOfOpening = (id: string) => openings.find((o) => o.id === id)?.name ?? id;
   function analyse() {
     if (!result) return;
     openAnalysis({ moves: result.moves, side: result.side, title: `Gegen Maia, ${result.eloOpp}`, startPly: result.theoryEnd ?? undefined });
@@ -465,13 +459,13 @@
         <li><span class="lg"><svg viewBox="0 0 16 16"><path d={BOOK} /></svg></span> anderer Buchzug</li>
       </ul>
       {#if phase === 'result' && rated}
-        <div aria-live="polite"><GameResult result={rated} onAnalyse={analyse} /></div>
+        <div aria-live="polite"><GameResult result={rated} openingName={rated.perOpening ? nameOfOpening(rated.perOpening.id) : undefined} onAnalyse={analyse} /></div>
       {:else if phase === 'result' && result}
         <div class="res" aria-live="polite">
           <h3>Ergebnis</h3>
           <dl>
             <dt>Stellung am Ende</dt>
-            <dd>{evalFailed ? 'nicht bewertet' : fmtScore({ cp: result.cpEnd })} <span class="mute">aus deiner Sicht</span></dd>
+            <dd>{#if evalFailed}Stellung nicht bewertet <span class="mute">Partie zählt nicht für die Elo</span>{:else}{fmtScore({ cp: result.cpEnd })} <span class="mute">aus deiner Sicht</span>{/if}</dd>
             <dt>Buchzüge</dt>
             <dd>{result.ownBookMoves} von {result.ownMovesUntilTheoryEnd} <span class="mute">davon {result.ownRepertoireMoves} im Repertoire</span></dd>
           </dl>

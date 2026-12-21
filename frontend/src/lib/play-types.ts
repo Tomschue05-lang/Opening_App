@@ -2,7 +2,7 @@
 
 /** Eine beendete, zu wertende Partie (nicht bei „Aufgeben“). */
 export interface FinishedGame {
-  /** ISO-Datum (YYYY-MM-DD) */
+  /** ISO-Zeitpunkt (UTC); die Anzeige rechnet auf den lokalen Tag um */
   date: string;
   /** Seite des Lernenden */
   side: 'w' | 'b';
@@ -14,8 +14,10 @@ export interface FinishedGame {
   theoryEnd: number | null;
   /** Wer die Theorie verlassen hat (null, wenn sie nicht verlassen wurde) */
   deviatedBy: 'me' | 'opponent' | null;
-  /** Bewertung der Endstellung in Centipawns aus Sicht des Lernenden (Matt für mich +10000, gegen mich −10000) */
+  /** Bewertung der Endstellung in Centipawns aus Sicht des Lernenden (bei Matt ±10000, dann gilt `mate`) */
   cpEnd: number;
+  /** Matt am Ende: +1 ich setze matt, −1 ich werde matt gesetzt; sonst leer */
+  mate?: number;
   /** Eigene Züge bis zum Theorie-Ende (einschließlich des abweichenden Zugs), die Buchzüge waren (Repertoire-Züge eingeschlossen) */
   ownBookMoves: number;
   /** Davon Repertoire-Züge (die Stellung kommt im eigenen Repertoire vor) */
