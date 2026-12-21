@@ -25,7 +25,7 @@ async function ersteVariation(page: Page) {
 }
 
 test.describe('Routen ohne Konsolenfehler', () => {
-  const routen = ['#/', '#/o/pirc', '#/o/pirc/uebersicht', '#/mixed', '#/mixed/pirc', '#/play', '#/rating', '#/partien', '#/review', '#/perfect/pirc'];
+  const routen = ['#/', '#/o/pirc', '#/o/pirc/uebersicht', '#/mixed', '#/mixed/pirc', '#/play', '#/rating', '#/partien', '#/review', '#/perfect/pirc', '#/insights', '#/insights/o/w/Pirc%20Defense'];
   for (const route of routen) {
     test(route, async ({ page }) => {
       const fehler = beobachte(page);

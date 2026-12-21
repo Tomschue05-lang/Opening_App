@@ -7,6 +7,9 @@ Alle Endpunkte hängen an ``users.current_user`` und arbeiten nur mit Konten die
 - ``POST /api/warehouse/lichess/{name}/sync?full=&max=``: Lichess-Abruf im Hintergrund (202). ``GET`` auf dieselbe
   Adresse zeigt den Stand (``idle | running | done | error``, mit Ergebnis). Läuft schon ein Abruf für das
   Konto, antwortet der Server mit 409.
+- ``POST /api/warehouse/chesscom/{name}/sync?months=6``: chess.com-Abruf (fehlende Monate, ``months=0`` = alle) und
+  danach Warehouse-Import im Hintergrund (202); ``GET`` zeigt den Stand wie bei Lichess. 409 bei laufendem Abruf,
+  503 offline, 422 bei ungültigem Namen, Fehler (z. B. unbekanntes Konto) im Stand (``state = error``).
 - ``POST /api/warehouse/upload?player=<Name>``: Body = PGN-Text (``text/plain``), höchstens 20 MB und 10.000
   Partien; Antwort mit Zählern. 413 bei zu großem Body (auch ohne ``Content-Length``), 422 bei falschen Angaben.
 """
@@ -23,8 +26,9 @@ from typing import Annotated
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Request
 from fastapi.concurrency import run_in_threadpool
 
+from .. import chesscom
+from . import importer, lichess, pgn_upload
 from . import ingest as ing
-from . import lichess, pgn_upload
 from .db import WarehouseError, default_path, get_warehouse
 from .users import User, current_user
 
@@ -96,6 +100,52 @@ def lichess_status(name: str, user: CurrentUser) -> dict:
     except ValueError as e:
         raise HTTPException(422, str(e)) from e
     return dict(_jobs.get((str(user.user_id), name)) or {"state": "idle"})
+
+
+def _run_chesscom(job: dict, name: str, user: User, cache, path: Path, months: int) -> None:
+    try:
+        archives = chesscom.fetch_archives(name)
+        todo = archives if months == 0 else [m for m in archives if m in set(chesscom.month_window(months))]
+        job["months_total"] = len(todo)
+        for i, month in enumerate(todo, 1):
+            chesscom.fetch_month(name, month)
+            job["months_done"] = i
+        res = importer.import_chesscom(name, cache=cache, warehouse=get_warehouse(path), user_id=user.user_id)
+        job.update(state="done", result=res.as_dict())
+    except Exception as e:  # noqa: BLE001 (Hintergrund: Fehler in den Stand schreiben, nie werfen)
+        known = isinstance(e, chesscom.ChesscomError | WarehouseError)
+        if not known:
+            log.exception("chess.com-Sync fehlgeschlagen")
+        job.update(state="error", message=str(e) if known else "Sync fehlgeschlagen")
+    job["finished_at"] = datetime.now(UTC).isoformat()
+
+
+def _cc_name(name: str) -> str:
+    try:
+        return chesscom.check_user(name).lower()
+    except chesscom.InvalidUser as e:
+        raise HTTPException(422, str(e)) from e
+
+
+@router.post("/chesscom/{name}/sync", status_code=202)
+def chesscom_sync(name: str, request: Request, tasks: BackgroundTasks, user: CurrentUser,
+                  months: Annotated[int, Query(ge=0, le=240)] = 6) -> dict:
+    name = _cc_name(name)
+    if os.environ.get("OPENING_TRAINER_OFFLINE"):
+        raise HTTPException(503, "Netzzugriffe sind abgeschaltet (OPENING_TRAINER_OFFLINE)")
+    key = (str(user.user_id), "chesscom:" + name)
+    with _jobs_lock:
+        if _jobs.get(key, {}).get("state") == "running":
+            raise HTTPException(409, "Für dieses Konto läuft schon ein Abruf")
+        job = _jobs[key] = {"state": "running", "started_at": datetime.now(UTC).isoformat()}
+    tasks.add_task(_run_chesscom, job, name, user, request.app.state.chesscom_cache, default_path(), months)
+    return {"state": "running"}
+
+
+@router.get("/chesscom/{name}/sync")
+def chesscom_status(name: str, user: CurrentUser) -> dict:
+    name = _cc_name(name)
+    return dict(_jobs.get((str(user.user_id), "chesscom:" + name)) or {"state": "idle"})
 
 
 @router.post("/upload")

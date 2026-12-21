@@ -13,6 +13,7 @@
   import InsightsFilters from '../components/InsightsFilters.svelte';
   import InsightsTable from '../components/InsightsTable.svelte';
   import InsightsImport from '../components/InsightsImport.svelte';
+  import InsightsGames from '../components/InsightsGames.svelte';
   import WinrateChart from '../components/WinrateChart.svelte';
 
   let { query, opening, color }: { query: string; opening?: string; color?: Color } = $props();
@@ -127,10 +128,8 @@
   let showImport = $state(false);
   const sideName = (c: Color) => (c === 'w' ? 'Weiß' : 'Schwarz');
   const games = (n: number) => `${n} ${n === 1 ? 'Partie' : 'Partien'}`;
-  function imported() {
-    showImport = false;
-    refresh();
-  }
+  // Das Importfeld bleibt offen, damit „Fertig: n neue Partien“ lesbar bleibt; die Daten laden neu.
+  const imported = refresh;
 </script>
 
 {#snippet kpis(c: Counts | undefined, extra: { k: string; v: string; title?: string; thin?: boolean }[])}
@@ -180,7 +179,7 @@
   {/if}
 {/snippet}
 
-<div class="ins">
+<div class="ins" class:detail={!!detail}>
   <h1 class="sr-only">Insights{detail ? `: ${detail.name}` : ''}</h1>
 
   {#if accErr}
@@ -197,7 +196,7 @@
       <button type="button" class="ghost sm" aria-expanded={showImport} aria-controls="ins-import" onclick={() => (showImport = !showImport)}>Partien laden</button>
     </div>
     {#if showImport}
-      <section id="ins-import" class="importbox enter" aria-label="Partien laden"><InsightsImport onimported={imported} /></section>
+      <section id="ins-import" class="importbox enter" aria-label="Partien laden"><InsightsImport {accounts} onimported={imported} /></section>
     {/if}
 
     {#if detail}
@@ -228,6 +227,7 @@
         ])}
         {#if row && isThin(row.games)}<p class="note">Unter 10 Partien: Die Werte sind noch unsicher.</p>{/if}
         <div class="body enter">{@render charts()}</div>
+        {#if detail && row}<InsightsGames filters={f} {detail} reload={reload} />{/if}
       {/if}
     {:else}
       {#if err}
@@ -315,6 +315,19 @@
     }
     .charts.six {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    /* Drill-down: Diagramme feste Höhe, darunter die Partienliste; die Seite scrollt */
+    .ins.detail {
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+    .ins.detail > .body {
+      flex: none;
+    }
+    .ins.detail .charts {
+      flex: none;
+      height: 28rem;
+      max-height: none;
     }
   }
   .mute {

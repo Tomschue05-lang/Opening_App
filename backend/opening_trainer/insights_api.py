@@ -25,11 +25,13 @@ def filters(
     to: Annotated[date | None, Query()] = None,
     color: Literal["w", "b"] | None = None,
     account: Annotated[list[Account] | None, Query(max_length=20)] = None,
+    opening: Annotated[str | None, Query(min_length=1, max_length=120)] = None,
+    opening_color: Literal["w", "b"] | None = None,
 ) -> queries.Filters:
     if from_ and to and from_ > to:
         raise HTTPException(422, "„from“ liegt nach „to“")
     return queries.Filters(tuple(dict.fromkeys(time_class or ())), from_, to, color,
-                           tuple(dict.fromkeys(account or ())))
+                           tuple(dict.fromkeys(account or ())), opening, opening_color)
 
 
 def _run(fn, f: queries.Filters, user: users.User):
@@ -65,3 +67,15 @@ def get_winrate(
         rows = [{"key": k, "label": lb, "games": 0, "wins": 0, "draws": 0, "losses": 0, "score": None}
                 for k, lb in queries.dimension(by)[1]]
     return {"by": by, "filters": f.as_json(), "buckets": rows}
+
+
+@router.get("/games")
+def get_games(
+    f: Annotated[queries.Filters, Depends(filters)],
+    user: Annotated[users.User, Depends(users.current_user)],
+    limit: Annotated[int, Query(ge=1, le=queries.MAX_LIMIT)] = 50,
+    offset: Annotated[int, Query(ge=0, le=1_000_000)] = 0,
+):
+    """Partien zu den Filtern (Drill-down), neueste zuerst, ohne Gegnernamen."""
+    res = _run(lambda cur, uid: queries.games(cur, uid, f, limit, offset), f, user)
+    return {"filters": f.as_json(), **(res or {"total": 0, "limit": limit, "offset": offset, "games": []})}

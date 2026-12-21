@@ -41,6 +41,8 @@ class Filters:
     date_to: date | None = None
     color: str | None = None
     accounts: tuple[str, ...] = ()
+    opening: str | None = None  # Anzeigename wie in ``openings()`` (v_game.opening)
+    opening_color: str | None = None  # Farbe des Openings; zusätzlich zu ``color`` (beide müssen passen)
 
     def as_json(self) -> dict:
         return {
@@ -49,6 +51,8 @@ class Filters:
             "to": self.date_to.isoformat() if self.date_to else None,
             "color": self.color,
             "account": list(self.accounts),
+            "opening": self.opening,
+            "opening_color": self.opening_color,
         }
 
 
@@ -70,6 +74,12 @@ def _where(user_id: uuid.UUID, f: Filters) -> tuple[str, list]:
         names = [a.lower() for a in f.accounts]
         clauses.append("(list_contains(?, account) OR list_contains(?, platform || ':' || account))")
         params += [names, names]
+    if f.opening is not None:
+        clauses.append("opening = ?")
+        params.append(f.opening)
+    if f.opening_color:
+        clauses.append("color = ?")
+        params.append(f.opening_color)
     return " AND ".join(clauses), params
 
 
@@ -158,3 +168,32 @@ def winrate(cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID, f: Filters, by: 
         out.append({"key": k, "label": label, "games": games, "wins": wins, "draws": draws, "losses": losses,
                     "score": _round(score)})
     return out
+
+
+# ───────── Partienliste (Drill-down)
+
+MAX_LIMIT = 200
+
+
+def games(cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID, f: Filters, limit: int = 50, offset: int = 0) -> dict:
+    """Partien nach den Filtern, neueste zuerst (Tie-Break ``game_key``), mit Gesamtzahl für das Blättern.
+
+    Bewusst ohne Gegnernamen (``opp_name``): Das sind Daten Dritter, die für die Auswertung nicht nötig sind;
+    die Partie ist über ``url`` bzw. ``game_key`` auffindbar. ``date`` ist der lokale Tag des Nutzers.
+    """
+    where, params = _where(user_id, f)
+    total = cur.execute(f"SELECT count(*) FROM v_game WHERE {where}", params).fetchone()[0]  # noqa: S608
+    rows = cur.execute(
+        "SELECT game_key, end_local, color, opp_rating, my_rating, result, time_class, opening, "  # noqa: S608
+        f"book_exit_ply, url, platform, account FROM v_game WHERE {where} "
+        "ORDER BY end_time DESC, game_key LIMIT ? OFFSET ?",
+        [*params, limit, offset],
+    ).fetchall()
+    out = [{
+        "game_key": k, "date": end.date().isoformat() if end else None,
+        "end_local": end.isoformat(sep=" ", timespec="minutes") if end else None,
+        "color": color, "opp_rating": opp, "my_rating": my, "result": result, "time_class": tc, "opening": op,
+        "book_exit_move": None if bx is None else bx // 2 + 1,  # voller Zug, in dem das Buch endet
+        "url": url, "platform": plat, "account": acc,
+    } for k, end, color, opp, my, result, tc, op, bx, url, plat, acc in rows]
+    return {"total": total, "limit": limit, "offset": offset, "games": out}

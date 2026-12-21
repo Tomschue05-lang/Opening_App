@@ -1,5 +1,6 @@
 // Aufrufe der Insights- und Warehouse-API (L3, L2) für die Insights-Seite (L9). Fehler als ApiError (api.ts).
 import { apiFetch } from './api';
+import type { CcStatus, GamesResponse } from './insights-games';
 import type { OpeningsResponse, WinrateBy, WinrateResponse } from './insights-core';
 
 export interface WarehouseAccount {
@@ -35,6 +36,9 @@ export const insightsApi = {
     p.set('by', by);
     return json<WinrateResponse>(`/api/insights/winrate?${p}`, { signal });
   },
+  games: (q: URLSearchParams, signal?: AbortSignal) => json<GamesResponse>(`/api/insights/games?${q}`, { signal }),
+  chesscomSync: (name: string, months = 6) => json<CcStatus>(`/api/warehouse/chesscom/${encodeURIComponent(name)}/sync?months=${months}`, { method: 'POST' }),
+  chesscomStatus: (name: string) => json<CcStatus>(`/api/warehouse/chesscom/${encodeURIComponent(name)}/sync`),
   accounts: (signal?: AbortSignal) => json<WarehouseAccount[]>('/api/warehouse/accounts', { signal }),
   lichessSync: (name: string) => json<SyncState>(`/api/warehouse/lichess/${encodeURIComponent(name)}/sync`, { method: 'POST' }),
   lichessStatus: (name: string) => json<SyncState>(`/api/warehouse/lichess/${encodeURIComponent(name)}/sync`),

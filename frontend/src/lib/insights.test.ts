@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { apiParams, dateRange, DEFAULT_FILTERS, insightsPath, isDefault, parseQuery, toggle, toQuery } from './insights-filters';
 import { appliesOpening, bars, rowBuckets, extremes, nextSort, pct, repertoireId, signed, sortRows, tickEvery, wdlParts, type Bucket, type OpeningRow } from './insights-core';
 import { parse } from './router-core';
+import { appendPage, EMPTY_GAMES, fmtDate, gamesParams, hasMore, pollSync, resultLabel, safeUrl, syncErrorText, syncLabel, syncPercent, timeClassLabel, type CcStatus, type GameRow } from './insights-games';
 
 vi.stubGlobal('window', globalThis);
 const { direction } = await import('./page-transition');
@@ -181,5 +182,64 @@ describe('Balken', () => {
     expect(e.best?.key).toBe(0);
     expect(e.worst?.key).toBe(1);
     expect(extremes([b(0, 20, 0.5)])).toEqual({});
+  });
+});
+
+describe('Partienliste (L9b)', () => {
+  const g = (k: string): GameRow => ({ game_key: k, date: '2026-12-21', color: 'w', opp_rating: 1500, my_rating: 1520, result: 'win', time_class: 'blitz', opening: 'Pirc Defense', book_exit_move: 5, url: null, platform: 'chesscom', account: 'x' });
+  it('Parameter: Opening, Farbe und Seite zusätzlich zu den Filtern', () => {
+    const q = gamesParams({ ...DEFAULT_FILTERS, tc: ['blitz'] }, new Date(2026, 11, 21), { name: 'Pirc Defense', color: 'b' }, 100);
+    expect(q.get('opening')).toBe('Pirc Defense');
+    expect(q.get('color')).toBe('b');
+    expect(q.getAll('time_class')).toEqual(['blitz']);
+    expect([q.get('limit'), q.get('offset')]).toEqual(['50', '100']);
+  });
+  it('Seiten werden angehängt, Doppelte fallen weg, hasMore folgt der Gesamtzahl', () => {
+    let s = appendPage(EMPTY_GAMES, { total: 3, limit: 2, offset: 0, games: [g('a'), g('b')] });
+    expect(hasMore(s)).toBe(true);
+    s = appendPage(s, { total: 3, limit: 2, offset: 2, games: [g('b'), g('c')] });
+    expect(s.rows.map((r) => r.game_key)).toEqual(['a', 'b', 'c']);
+    expect(hasMore(s)).toBe(false);
+  });
+  it('Anzeige: Datum, Ergebnis, Zeitklasse, nur https-Links', () => {
+    expect(fmtDate('2026-12-21')).toBe('21.12.2026');
+    expect(fmtDate(null)).toBe('–');
+    expect(resultLabel('draw')).toBe('Remis');
+    expect(timeClassLabel('rapid')).toBe('Rapid');
+    expect(safeUrl('https://www.chess.com/game/live/1')).toBe('https://www.chess.com/game/live/1');
+    expect(safeUrl('javascript:alert(1)')).toBeNull();
+    expect(safeUrl(null)).toBeNull();
+  });
+});
+
+describe('chess.com-Sync (L9b)', () => {
+  const noSleep = async () => {};
+  it('Fortschritt und Beschriftung', () => {
+    expect(syncPercent({ state: 'running' })).toBeNull();
+    expect(syncPercent({ state: 'running', months_done: 3, months_total: 6 })).toBe(50);
+    expect(syncLabel({ state: 'running' })).toBe('Verbinde mit chess.com …');
+    expect(syncLabel({ state: 'running', months_done: 2, months_total: 6 })).toBe('Monat 2 von 6');
+    expect(syncLabel({ state: 'done', result: { games_new: 1 } })).toBe('Fertig: 1 neue Partie.');
+    expect(syncLabel({ state: 'error', message: 'Konto nicht gefunden' })).toBe('Konto nicht gefunden');
+  });
+  it('Fehlertexte je Statuscode', () => {
+    expect(syncErrorText(409)).toMatch(/läuft schon/);
+    expect(syncErrorText(503)).toMatch(/Netz/);
+    expect(syncErrorText(422)).toMatch(/ungültig/);
+    expect(syncErrorText(undefined)).toMatch(/Verbindung/);
+    expect(syncErrorText(500)).toMatch(/fehlgeschlagen/);
+  });
+  it('Polling läuft bis done und meldet jeden Zwischenstand', async () => {
+    const seq: CcStatus[] = [{ state: 'running' }, { state: 'running', months_done: 1, months_total: 2 }, { state: 'done', result: { games_new: 4 } }];
+    const ticks: CcStatus[] = [];
+    const r = await pollSync(async () => seq.shift()!, (s) => ticks.push(s), { sleep: noSleep });
+    expect(r?.kind).toBe('done');
+    expect(ticks).toHaveLength(3);
+  });
+  it('Polling: error, idle, Abbruch und Obergrenze', async () => {
+    expect(await pollSync(async () => ({ state: 'error', message: 'kaputt' }), () => {}, { sleep: noSleep })).toEqual({ kind: 'error', message: 'kaputt' });
+    expect((await pollSync(async () => ({ state: 'idle' }), () => {}, { sleep: noSleep }))?.kind).toBe('error');
+    expect(await pollSync(async () => ({ state: 'running' }), () => {}, { sleep: noSleep, stop: () => true })).toBeNull();
+    expect((await pollSync(async () => ({ state: 'running' }), () => {}, { sleep: noSleep, maxPolls: 3 }))?.kind).toBe('error');
   });
 });

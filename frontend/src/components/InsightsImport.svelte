@@ -2,9 +2,11 @@
   // Partien ins Warehouse holen (L2) für die Insights-Seite (L9): Lichess abrufen oder PGN-Datei hochladen.
   import { ApiError, toApiError } from '../lib/api';
   import { insightsApi } from '../lib/insights-api';
+  import type { WarehouseAccount } from '../lib/insights-api';
+  import InsightsSync from './InsightsSync.svelte';
   import ErrorNotice from './ErrorNotice.svelte';
 
-  let { onimported }: { onimported: () => void } = $props();
+  let { onimported, accounts = [] }: { onimported: () => void; accounts?: WarehouseAccount[] } = $props();
 
   let lichess = $state('');
   let player = $state('');
@@ -70,6 +72,7 @@
       <button class="pri" disabled={!!busy || !lichess.trim()}>{busy === 'lichess' ? 'Lädt …' : 'Abrufen'}</button>
     </div>
   </form>
+  <InsightsSync {accounts} {onimported} />
   <div class="src">
     <label for="ins-player">PGN-Datei</label>
     <div class="line">
@@ -80,7 +83,6 @@
   </div>
   <p class="msg" role="status">{msg}</p>
   {#if err}<ErrorNotice text={err.message} hint={err.detail} />{/if}
-  <p class="more">chess.com: unter <a href="#/partien">Meine Partien</a> laden, dann <code>uv run trainer warehouse import</code>.</p>
 </div>
 
 <style>
@@ -119,7 +121,6 @@
     box-shadow: var(--ring-acc);
   }
   .msg,
-  .more,
   .imp > :global(.notice) {
     grid-column: 1 / -1;
     margin: 0;
@@ -130,16 +131,6 @@
   }
   .msg:empty {
     display: none;
-  }
-  .more {
-    font-size: var(--t-s);
-    color: var(--mute);
-  }
-  .more code {
-    font-size: var(--t-xs);
-  }
-  .more a {
-    color: var(--acc);
   }
   @media (max-width: 599px) {
     .imp {
