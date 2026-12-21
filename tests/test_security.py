@@ -83,3 +83,79 @@ def test_chesscom_user_validation(client, user):
     r = client.get(f"/api/chesscom/{user}/status")
     assert r.status_code in (400, 404, 405)
     assert r.status_code != 200
+
+
+# ---- O3: Grenzen, Body-Limit, Docs, Chat-Slots, Cache ----
+
+CHAT_BODY = {"messages": [{"role": "user", "content": "Hi"}], "context": {"fen": FEN}}
+
+
+def test_body_limit_content_length_413(client):
+    r = client.post("/api/book/line", content=b"x" * (1024 * 1024 + 1), headers={"content-type": "application/json"})
+    assert r.status_code == 413
+
+
+def test_body_limit_streamed_413(client):
+    def gen():
+        for _ in range(3):
+            yield b" " * (512 * 1024)
+
+    r = client.post("/api/book/line", content=gen(), headers={"content-type": "application/json"})
+    assert r.status_code == 413
+
+
+def test_body_limit_prefix_allows_more():
+    from opening_trainer import security
+
+    assert security.body_limit_for("/api/warehouse/upload") > 5 * 1024 * 1024
+    assert security.body_limit_for("/api/openings") == security.DEFAULT_BODY_LIMIT
+
+
+def test_long_list_entry_422(client):
+    assert client.post("/api/book/line", json={"moves": ["e4" * 20]}).status_code == 422
+    body = {**CHAT_BODY, "context": {"fen": FEN, "moves": ["e4" * 20]}}
+    assert client.post("/api/chat", json=body).status_code == 422
+    pv = {"fen": FEN, "engine": {"lines": [{"pv": ["e2e4e2e4e2e4"]}]}}
+    assert client.post("/api/chat", json={**CHAT_BODY, "context": pv}).status_code == 422
+    ideas = {"fen": FEN, "summary": {"my_ideas": ["x" * 501]}}
+    assert client.post("/api/chat", json={**CHAT_BODY, "context": ideas}).status_code == 422
+
+
+@pytest.mark.parametrize("bad", ["NaN", "Infinity", "-1", "1e999"])
+def test_weights_must_be_finite(client, bad):
+    raw = '{"fen": "%s", "restrict": ["e2e4"], "weights": {"e2e4": %s}}' % (FEN, bad)
+    r = client.post("/api/maia/move", content=raw, headers={"content-type": "application/json"})
+    assert r.status_code == 422
+
+
+def test_docs_off_by_default(client):
+    for path in ("/docs", "/redoc", "/openapi.json"):
+        assert client.get(path).status_code == 404
+
+
+def test_chat_concurrency_429(client, monkeypatch):
+    monkeypatch.setattr(llm, "_active_chats", llm.MAX_CONCURRENT_CHATS)
+    r = client.post("/api/chat", json=CHAT_BODY)
+    assert r.status_code == 429
+    assert "ausgelastet" in r.json()["detail"]
+
+
+def test_chat_slot_released(client, monkeypatch):
+    async def fake(*_a):
+        yield b'{"done":true}\n'
+
+    monkeypatch.setattr(llm, "stream", fake)
+    monkeypatch.setattr(llm, "_active_chats", 0)
+    assert client.post("/api/chat", json=CHAT_BODY).status_code == 200
+    assert llm._active_chats == 0
+
+
+def test_response_cache_is_bounded(monkeypatch):
+    from opening_trainer import cache as cache_mod
+
+    monkeypatch.setattr(cache_mod, "MAX_RESPONSES", 3)
+    c = cache_mod.ContentCache(CONTENT_DIR)
+    for i in range(10):
+        c.json_bytes(i, lambda _d, _i, i=i: {"n": i})
+    assert len(c._responses) == 3
+    assert list(c._responses) == [7, 8, 9]

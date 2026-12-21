@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import random
 import threading
 from contextlib import asynccontextmanager
@@ -14,7 +15,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from . import accuracy as acc_store
 from . import chesscom, chesscom_cache, custom_lines, llm, maia, progress_store, security
@@ -33,16 +34,31 @@ class CustomLineRequest(BaseModel):
     opening: str = Field(min_length=1, max_length=64)
     variation: str | None = Field(None, max_length=120)
     moves: list[str] = Field(min_length=1, max_length=custom_lines.MAX_PREFIX)  # SAN bis inkl. Gegnerzug
+
+    @field_validator("moves")
+    @classmethod
+    def _moves_len(cls, v: list[str]) -> list[str]:
+        return llm._short(v, 12)
     count: int = Field(0, ge=0, le=100000)  # so oft kam die Abweichung vor (für den Einleitungstext)
 
 
 class BookLineRequest(BaseModel):
     moves: list[str] = Field(max_length=600)  # Halbzüge
 
+    @field_validator("moves")
+    @classmethod
+    def _moves_len(cls, v: list[str]) -> list[str]:
+        return llm._short(v, 12)
+
 
 class SyncRequest(BaseModel):
     months: int = Field(6, ge=0, le=240)  # 0 = alle Monate
     time_classes: list[str] = Field(default_factory=lambda: list(chesscom.DEFAULT_TIME_CLASSES), max_length=4)
+
+    @field_validator("time_classes")
+    @classmethod
+    def _tc_len(cls, v: list[str]) -> list[str]:
+        return llm._short(v, 20)
 
 
 class MoveAccIn(BaseModel):
@@ -76,6 +92,21 @@ class MaiaMoveRequest(BaseModel):
     restrict: list[str] | None = Field(None, max_length=100)  # erlaubte Antworten (UCI, SAN geht auch)
     weights: dict[str, float] | None = Field(None, max_length=100)  # nur vor Halbzug 10: Gewichte für restrict
     seed: int | None = None  # für reproduzierbare Wahl (Tests)
+
+    @field_validator("restrict")
+    @classmethod
+    def _restrict_len(cls, v: list[str] | None) -> list[str] | None:
+        return v if v is None else llm._short(v, 12)
+
+    @field_validator("weights")
+    @classmethod
+    def _weights_ok(cls, v: dict[str, float] | None) -> dict[str, float] | None:
+        if v is None:
+            return v
+        llm._short(list(v), 12)
+        if any(not math.isfinite(w) or w < 0 or w > 1e6 for w in v.values()):
+            raise ValueError("Gewichte müssen endliche Zahlen zwischen 0 und 1000000 sein")
+        return v
 
 
 def _parse_move(board: chess.Board, move: str) -> str:
@@ -118,7 +149,14 @@ def create_app(
         threading.Thread(target=warm_all, daemon=True, name="chesscom-warm").start()
         yield
 
-    app = FastAPI(title="Opening-Trainer", lifespan=lifespan)
+    docs = security.docs_enabled()  # O3: Schnittstellen-Doku nur per TRAINER_DOCS=1
+    app = FastAPI(
+        title="Opening-Trainer",
+        lifespan=lifespan,
+        docs_url="/docs" if docs else None,
+        redoc_url="/redoc" if docs else None,
+        openapi_url="/openapi.json" if docs else None,
+    )
     line_sources = line_sources or custom_lines.default_sources
     security.install(app)
     app.add_middleware(GZipMiddleware, minimum_size=1000)
@@ -489,7 +527,9 @@ def create_app(
             system, history = llm.build_prompt(req.context, req.messages)
         except ValueError as e:
             raise HTTPException(400, str(e)) from e
-        return StreamingResponse(llm.stream(req.provider, system, history), media_type="application/x-ndjson")
+        if not llm.try_acquire_chat():
+            raise HTTPException(429, "Der KI-Chat ist gerade ausgelastet. Bitte gleich noch einmal versuchen.")
+        return StreamingResponse(llm.with_slot(llm.stream(req.provider, system, history)), media_type="application/x-ndjson")
 
     if frontend_dist.exists():
         app.mount("/assets", StaticFiles(directory=frontend_dist / "assets"), name="assets")
