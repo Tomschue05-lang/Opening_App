@@ -6,6 +6,7 @@
   import type { InsightFilters } from '../lib/insights-filters';
   import ErrorNotice from './ErrorNotice.svelte';
   import InsightsClasses from './InsightsClasses.svelte';
+  import PillTabs from './PillTabs.svelte';
 
   let { filters, reload = 0 }: { filters: InsightFilters; reload?: number } = $props();
 
@@ -109,11 +110,11 @@
       <div class="state enter">
         <p class="lead">Die Engine prüft jeden deiner Züge. So siehst du, wo du Fehler machst.</p>
         <div class="start">
-          <div class="seg" role="group" aria-label="Umfang">
-            {#each SCOPES as s}
-              <button type="button" class="chip" aria-pressed={scope === s} onclick={() => ((touched = true), (scope = s))}>{SCOPE_LABEL[s]}</button>
-            {/each}
-          </div>
+          <PillTabs
+            label="Umfang"
+            options={SCOPES.map((s) => ({ value: s, label: SCOPE_LABEL[s] }))}
+            bind:value={() => scope, (v: Scope | undefined) => v && ((touched = true), (scope = v))}
+          />
           <button type="button" class="pri" disabled={starting || noEngine} onclick={start}>{starting ? 'Startet …' : 'Partien analysieren'}</button>
         </div>
         {#if noEngine}<p class="warn" role="status">Keine Engine gefunden. Stockfish muss installiert sein.</p>{/if}
@@ -203,31 +204,6 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--s-3) var(--s-4);
-  }
-  .seg {
-    display: inline-flex;
-    gap: var(--s-1);
-    padding: var(--s-1);
-    border-radius: var(--r-pill);
-    background: color-mix(in srgb, var(--ink) 7%, var(--bg));
-  }
-  .chip {
-    min-height: 0;
-    height: 2rem;
-    padding: 0 var(--s-4);
-    border: 0;
-    background: none;
-    color: var(--mute);
-    font-size: var(--t-s);
-    white-space: nowrap;
-  }
-  .chip:hover:not(:disabled) {
-    color: var(--ink);
-  }
-  .chip[aria-pressed='true'] {
-    background: var(--bg);
-    color: var(--ink);
-    box-shadow: var(--e-1);
   }
   .warn {
     margin: 0;

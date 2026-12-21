@@ -3,7 +3,7 @@
 
 export const TIME_CLASSES = ['bullet', 'blitz', 'rapid', 'daily'] as const;
 export type TimeClass = (typeof TIME_CLASSES)[number];
-export const PERIODS = ['30d', '3m', '12m', 'all'] as const;
+export const PERIODS = ['all', '30d', '3m', '12m'] as const; // „Alles“ zuerst, wie „Alle“ bei der Farbe
 export type Period = (typeof PERIODS)[number];
 export type Color = 'w' | 'b';
 

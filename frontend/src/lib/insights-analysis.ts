@@ -43,7 +43,7 @@ export const CLASS_LABEL: Record<MoveClass, string> = {
 };
 
 export const SCOPE_LABEL: Record<Scope, string> = { latest500: 'Neueste 500', all: 'Alle' };
-export const SCOPES: Scope[] = ['latest500', 'all'];
+export const SCOPES: Scope[] = ['all', 'latest500']; // „Alle“ zuerst wie bei den anderen Schaltern
 
 export const POLL_MS = 3000;
 

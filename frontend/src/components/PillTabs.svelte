@@ -30,7 +30,9 @@
 
   function measure() {
     const b = buttons[options.findIndex((o) => o.value === value)];
-    pill = b ? { x: b.offsetLeft, w: b.offsetWidth } : { x: pill.x, w: 0 };
+    const next = b ? { x: b.offsetLeft, w: b.offsetWidth } : { x: pill.x, w: 0 };
+    // nur bei echter Änderung setzen: sonst startet eine laufende Bewegung neu und die Pille wackelt nach
+    if (Math.abs(next.x - pill.x) > 0.5 || Math.abs(next.w - pill.w) > 0.5) pill = next;
   }
 
   // Neu messen, wenn sich die Auswahl ändert (nur „value“ wird beobachtet)
@@ -63,7 +65,7 @@
 
 <svelte:window onresize={measure} />
 
-<svelte:element this={nav ? 'nav' : 'div'} class="tabs" class:full class:m={size === 'm'} role={nav ? undefined : tabs ? 'tablist' : 'radiogroup'} aria-label={label}>
+<svelte:element this={nav ? 'nav' : 'div'} class="tabs" class:nav class:full class:m={size === 'm'} role={nav ? undefined : tabs ? 'tablist' : 'radiogroup'} aria-label={label}>
   <span class="pill" class:ready style:transform="translateX({pill.x}px)" style:width="{pill.w}px" aria-hidden="true"></span>
   {#each options as o, i}
     {#if nav}
@@ -135,6 +137,13 @@
     transition:
       transform var(--dur-3) var(--spring-soft),
       width var(--dur-3) var(--spring-soft);
+  }
+  /* Hauptnavigation: gleichzeitig läuft der Seitenwechsel (View Transition); ohne Überschwingen,
+     sonst schwingt die Pille nach dem Morph sichtbar nach */
+  .nav .pill.ready {
+    transition:
+      transform var(--dur-3) var(--ease-out),
+      width var(--dur-3) var(--ease-out);
   }
   button,
   .opt {
