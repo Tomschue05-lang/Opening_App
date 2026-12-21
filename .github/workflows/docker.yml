@@ -43,6 +43,10 @@ jobs:
           severity: HIGH,CRITICAL
           ignore-unfixed: true
           exit-code: "1"
+          # uv.lock liegt im Image, weil uv sync es beim Bauen braucht. Trivy würde daraus auch die
+          # optionale Gruppe maia (torch, soupsieve) lesen, die im Image gar nicht installiert ist.
+          # Geprüft werden die tatsächlich installierten Pakete in /opt/venv und das Betriebssystem.
+          skip-files: /app/uv.lock
 
       - name: SBOM erzeugen
         uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
