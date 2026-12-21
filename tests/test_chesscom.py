@@ -57,6 +57,7 @@ ARCHIVES = {"archives": [f"https://api.chess.com/pub/player/{NAME.lower()}/games
 def net(tmp_path, monkeypatch):
     """Mock-Netz mit Aufrufzähler; Cache im tmp_path."""
     monkeypatch.setenv(chesscom.CACHE_ENV, str(tmp_path / "cache"))
+    monkeypatch.delenv("OPENING_TRAINER_OFFLINE", raising=False)
     monkeypatch.setattr(chesscom, "_sleep", lambda s: None)
     state = {"calls": [], "429": 0, "ua": set()}
 
@@ -103,7 +104,7 @@ def games(client, **q):
 
 def test_archives_and_user_agent(net):
     assert chesscom.fetch_archives(NAME) == ["2020-02", "2020-03"]
-    assert net["ua"] == {"opening-trainer"}
+    assert net["ua"] == {chesscom.USER_AGENT}
     assert net["calls"][0] == f"https://api.chess.com/pub/player/{NAME.lower()}/games/archives"
 
 

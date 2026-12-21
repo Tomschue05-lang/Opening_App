@@ -15,8 +15,6 @@ import json
 import os
 import re
 import threading
-import urllib.parse
-import urllib.request
 from collections import Counter
 from collections.abc import Callable, Iterable
 from datetime import datetime, timezone
@@ -24,7 +22,9 @@ from pathlib import Path
 
 import chess
 import chess.pgn
+import httpx
 
+from . import platform_client as pc
 from . import progress_store
 from .book import epd_of
 from .content import ContentError, Group, Issue, Opening, Summary, Variation, parse_variation_pgn
@@ -42,7 +42,6 @@ ENGINE_DEPTH = 16
 MASTERS_URL = "https://explorer.lichess.ovh/masters"
 EXPLORER_TIMEOUT = 4.0
 EXPLORER_MIN_GAMES = 10
-USER_AGENT = "opening-trainer"
 
 _write_lock = threading.Lock()
 
@@ -175,13 +174,18 @@ class ExplorerSource:
         self.off = False
 
     def _fetch(self, fen: str) -> dict:
-        url = MASTERS_URL + "?" + urllib.parse.urlencode({"fen": fen, "moves": 8, "topGames": 0})
-        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
-        with urllib.request.urlopen(req, timeout=self.timeout) as r:  # noqa: S310 (feste https-URL)
-            return json.loads(r.read())
+        # Eine Anfrage ohne Wiederholung: Die Zugwahl darf nicht warten, bei Fehler fällt die Quelle aus.
+        def client() -> httpx.Client:
+            c = pc.new_client(pc.EXPLORER, accept="application/json")
+            c.timeout = httpx.Timeout(self.timeout)
+            return c
+
+        r = pc.get(MASTERS_URL, params={"fen": fen, "moves": 8, "topGames": 0}, client_factory=client, max_attempts=1)
+        r.raise_for_status()
+        return r.json()
 
     def __call__(self, board: chess.Board) -> chess.Move | None:
-        if self.off or os.environ.get("OPENING_TRAINER_OFFLINE"):
+        if self.off or os.environ.get(pc.OFFLINE_ENV):
             return None
         try:
             data = self.fetch(board.fen())
