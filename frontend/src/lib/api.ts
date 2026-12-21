@@ -195,6 +195,12 @@ async function detailOf(r: Response): Promise<string> {
   }
 }
 
+// Server-Modus (M2): 401 heißt „Sitzung abgelaufen“; auth.svelte.ts meldet sich hier an und leitet zur Anmeldung.
+let unauthorized: (() => void) | undefined;
+export function onUnauthorized(fn: () => void) {
+  unauthorized = fn;
+}
+
 /** fetch, das bei fehlender Verbindung oder Fehlerstatus einen ApiError wirft. */
 export async function apiFetch(url: string, init?: RequestInit): Promise<Response> {
   let r: Response;
@@ -204,6 +210,7 @@ export async function apiFetch(url: string, init?: RequestInit): Promise<Respons
     if (init?.signal?.aborted) throw e;
     throw toApiError(e);
   }
+  if (r.status === 401) unauthorized?.();
   if (!r.ok) throw new ApiError(r.status, await detailOf(r));
   return r;
 }
@@ -212,7 +219,15 @@ async function get<T>(url: string): Promise<T> {
   return (await apiFetch(url)).json();
 }
 
+export interface About {
+  version: string | null;
+  commit: string | null;
+  repo_url: string;
+  source_url: string;
+}
+
 export const api = {
+  about: (): Promise<About> => fetch('/api/about').then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))),
   openings: () => get<{ openings: OpeningOverview[]; errors: string[] }>('/api/openings'),
   opening: (id: string) => get<Opening>(`/api/openings/${encodeURIComponent(id)}`),
   /** Gemischter Modus: ein Opening, mehrere Openings oder einzelne Variationen (`opening/variation`); ohne Angabe alles. */

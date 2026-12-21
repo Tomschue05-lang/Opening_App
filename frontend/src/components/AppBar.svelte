@@ -8,6 +8,7 @@
   import PillTabs from './PillTabs.svelte';
   import { progress } from '../lib/progress.svelte';
   import { dueVariations } from '../lib/progress-core';
+  import { auth, logout } from '../lib/auth.svelte';
 
   interface Item {
     label: string;
@@ -22,6 +23,7 @@
     { label: 'Perfektionieren', href: '#/perfect', enabled: true, pages: ['perfect'] },
     { label: 'Gegen Maia', href: '#/play', enabled: true, pages: ['play'] },
     { label: 'Meine Partien', href: '#/partien', enabled: true, pages: ['partien', 'analyse'] },
+    { label: 'Insights', href: '#/insights', enabled: true, pages: ['insights', 'insight'] },
     { label: 'Rating', href: '#/rating', enabled: true, pages: ['rating'] },
   ];
 
@@ -31,12 +33,14 @@
   const active = $derived(items.find((it) => it.pages.includes(page))?.label);
   const due = $derived(dueVariations(progress).length);
   const options = $derived(items.map((it) => ({ value: it.label, label: it.label, href: it.href, disabled: !it.enabled, count: it.href === '#/review' ? due : 0 })));
+  // M2: Auf der Login-Seite nur Marke und Hell/Dunkel; Abmelden nur im Server-Modus mit Sitzung
+  const bare = $derived(page === 'login' || auth.status === 'anon');
   let helpOpen = $state(false);
-  let helpBtn: HTMLButtonElement;
+  let helpBtn: HTMLButtonElement | undefined = $state();
 
   // Handy (< 760px): Menü-Button statt Tabs, Panel mit allen Bereichen
   let menuOpen = $state(false);
-  let menuBtn: HTMLButtonElement;
+  let menuBtn: HTMLButtonElement | undefined = $state();
   let panel: HTMLElement | undefined = $state();
 
   function closeMenu(refocus = false) {
@@ -81,6 +85,7 @@
 <header class="appbar">
   <a class="brand" href="#/"><span class="mark" aria-hidden="true"></span>Opening-Trainer</a>
 
+  {#if !bare}
   <div class="seg"><PillTabs nav label="Bereiche" value={active} {options} /></div>
 
   <div class="menu-wrap" onfocusout={onFocusOut}>
@@ -107,8 +112,10 @@
       </nav>
     {/if}
   </div>
+  {/if}
 
   <div class="right">
+    {#if !bare}
     <div class="bar-extra">{@render extra?.()}</div>
     <button
       bind:this={helpBtn}
@@ -120,6 +127,12 @@
     >
       <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" /><path d="M6.2 6.2a1.8 1.8 0 1 1 2.6 1.6c-.5.3-.8.7-.8 1.3M8 11.4v.1" /></svg>
     </button>
+    {/if}
+    {#if auth.status === 'authed'}
+      <button class="ib logout" aria-label="Abmelden" title={auth.user?.email ? `Abmelden (${auth.user.email})` : 'Abmelden'} onclick={() => logout()}>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 2.75h-3v10.5h3M10 5l3 3-3 3M13 8H6.5" /></svg>
+      </button>
+    {/if}
     <ThemeToggle />
   </div>
 </header>
@@ -128,6 +141,7 @@
 <style>
   .appbar {
     display: flex;
+    justify-content: space-between;
     align-items: center;
     gap: var(--s-5);
     flex-shrink: 0;
@@ -179,7 +193,8 @@
     outline: var(--focus-w) solid var(--focus);
     outline-offset: 2px;
   }
-  .help svg {
+  .help svg,
+  .logout svg {
     width: 1.25rem;
     height: 1.25rem;
     stroke-width: 1.5;

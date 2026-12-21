@@ -113,6 +113,7 @@
       </div>
       <p class="note" role="status">{msg || 'Wird zusätzlich im Projektordner gesichert (data/progress.json).'}</p>
     </section>
+    <p class="note legal"><a href="#/lizenzen" onclick={() => dlg.close()}>Lizenzen und Quellcode</a></p>
   </div>
 </dialog>
 
@@ -205,6 +206,12 @@
     margin: var(--s-2) 0 0;
     color: var(--mute);
     font-size: var(--t-xs);
+  }
+  .legal {
+    margin-top: var(--s-3);
+  }
+  .legal a {
+    color: var(--acc);
   }
   .or {
     color: var(--mute);

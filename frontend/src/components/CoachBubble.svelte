@@ -168,7 +168,7 @@
   }
   .txt b,
   .txt .lead {
-    margin-right: 0.375rem;
+    margin-right: var(--s-1h);
   }
   .act {
     flex: none;

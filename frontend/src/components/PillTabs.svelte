@@ -96,7 +96,7 @@
   .count {
     min-width: 1.5rem;
     margin-left: var(--s-2);
-    padding: 0.125rem var(--s-2);
+    padding: var(--s-0) var(--s-2);
     border-radius: var(--r-pill);
     background: var(--pri-bg);
     color: var(--pri-fg);

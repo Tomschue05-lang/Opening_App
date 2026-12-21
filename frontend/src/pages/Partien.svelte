@@ -823,6 +823,7 @@
     color: var(--mute);
     padding: var(--s-6) 0;
   }
+  /* 960px bewusst nicht auf die Liste (1024) gezogen: Die Kacheln sind ohne verbundenes Konto nicht prüfbar (N3) */
   @media (max-width: 960px) {
     .stats {
       grid-template-columns: 1fr 1fr;

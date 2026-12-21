@@ -66,7 +66,7 @@
 <div class="pick" class:pane>
 <div class="quick" role="group" aria-label="Schnellwahl">
   {#each quick as q}
-    <button type="button" class="q" class:on={q.active()} aria-pressed={q.active()} onclick={q.run}>{q.label}</button>
+    <button type="button" class="q" aria-pressed={q.active()} onclick={q.run}>{q.label}</button>
   {/each}
 </div>
 
@@ -181,11 +181,6 @@
     gap: var(--s-2);
     margin-bottom: var(--s-6);
   }
-  .q.on {
-    border-color: var(--acc);
-    color: var(--acc);
-    background: var(--accbg);
-  }
   .cols {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
@@ -199,7 +194,7 @@
   }
   ul {
     list-style: none;
-    margin: 0.875rem 0 0;
+    margin: var(--s-3h) 0 0;
     padding: 0;
     display: flex;
     flex-direction: column;
@@ -214,7 +209,7 @@
   }
   .row {
     min-height: 3.25rem;
-    padding: var(--s-2) 1.25rem;
+    padding: var(--s-2) var(--s-4h);
     font-size: var(--t-l);
     border: 1px solid var(--line);
     border-radius: var(--r-l);
@@ -239,7 +234,7 @@
   }
   /* Kopf-Checkbox steht genau über den Checkboxen der Zeilen */
   .head {
-    padding: 0 calc(1.25rem + 1px);
+    padding: 0 calc(var(--s-4h) + 1px);
   }
   input[type='checkbox'] {
     width: 1.25rem;

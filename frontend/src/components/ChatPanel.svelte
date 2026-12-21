@@ -226,7 +226,7 @@
     min-height: 0;
   }
   .head {
-    padding: 0.625rem var(--s-3) 0;
+    padding: var(--s-2h) var(--s-3) 0;
   }
   .pick {
     position: relative;
@@ -287,7 +287,7 @@
   }
   .note.small {
     font-size: var(--t-xs);
-    margin-top: 0.875rem;
+    margin-top: var(--s-3h);
   }
   .mute {
     color: var(--mute);
@@ -310,24 +310,24 @@
   }
   .cmds {
     list-style: none;
-    margin: 0.375rem 0 0;
+    margin: var(--s-1h) 0 0;
     padding: 0;
     display: grid;
     gap: var(--s-1);
   }
   code {
-    font: 500 var(--t-xs) ui-monospace, 'SF Mono', Menlo, monospace;
+    font: 500 var(--t-xs) var(--font-mono);
     background: var(--bg);
     border: 1px solid var(--line);
     border-radius: var(--r-s);
-    padding: 0.0625rem 0.375rem;
+    padding: 0.0625rem var(--s-1h);
     user-select: all;
   }
   /* Frage: rechts, schlicht abgesetzt */
   .q {
     display: grid;
     justify-items: end;
-    margin: var(--s-1) 0 0.875rem;
+    margin: var(--s-1) 0 var(--s-3h);
   }
   .q p {
     margin: 0;
@@ -349,10 +349,10 @@
     margin: 0 0 1.125rem;
   }
   .md :global(p) {
-    margin: 0 0 0.625rem;
+    margin: 0 0 var(--s-2h);
   }
   .md :global(ul) {
-    margin: 0 0 0.625rem;
+    margin: 0 0 var(--s-2h);
     padding-left: 1.125rem;
   }
   .md :global(li) {
@@ -360,7 +360,7 @@
   }
   .md :global(h3) {
     font: 600 var(--t-base) var(--font);
-    margin: 0.875rem 0 0.375rem;
+    margin: var(--s-3h) 0 var(--s-1h);
   }
   .md :global(h3:first-child) {
     margin-top: 0;
@@ -369,7 +369,7 @@
     font-weight: 650;
   }
   .md :global(.key) {
-    padding-left: 0.625rem;
+    padding-left: var(--s-2h);
     border-left: 0.125rem solid var(--acc);
   }
   .wait {
@@ -395,7 +395,7 @@
     border-top: 1px solid var(--line);
   }
   .ask .pos {
-    margin: 0 0 0.375rem var(--s-1);
+    margin: 0 0 var(--s-1h) var(--s-1);
   }
   .row {
     display: flex;
@@ -408,7 +408,7 @@
     field-sizing: content;
     min-height: var(--ctl-m);
     max-height: 9rem;
-    padding: 0.625rem 0.875rem;
+    padding: var(--s-2h) var(--s-3h);
     font: var(--t-base)/1.4 var(--font);
     color: var(--ink);
     background: var(--bg);

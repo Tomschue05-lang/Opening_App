@@ -15,14 +15,13 @@ import os
 import socket
 import time
 import tomllib
-import urllib.error
-import urllib.parse
-import urllib.request
 from datetime import date
 from pathlib import Path
 
 import chess
+import httpx
 
+from . import platform_client as pc
 from .content import Opening, load_all
 
 MASTERS = "https://explorer.lichess.ovh/masters"
@@ -50,29 +49,31 @@ class Explorer:
         params = {"play": key, "moves": 12, "topGames": 0}
         if self.token:
             params |= {"variant": "standard", "speeds": "blitz,rapid,classical", "ratings": "1600,1800,2000,2200", "recentGames": 0}
-        url = (LICHESS if self.token else MASTERS) + "?" + urllib.parse.urlencode(params)
-        headers = {"User-Agent": "opening-trainer (local study app)"}
+        url = LICHESS if self.token else MASTERS
+        headers = {"Accept": "application/json"}
         if self.token:
             headers["Authorization"] = f"Bearer {self.token}"
-        for attempt in range(5):
-            time.sleep(self.delay)
-            try:
-                with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as r:
-                    data = json.load(r)
-                    self.cache[key] = data
-                    return data
-            except urllib.error.HTTPError as e:
-                if e.code == 429:  # Rate-Limit: eine Minute warten, wie von Lichess verlangt
-                    time.sleep(61)
-                    continue
-                raise
-            except (urllib.error.URLError, TimeoutError):
-                time.sleep(5 * (attempt + 1))
-        raise RuntimeError(f"Lichess-Explorer nicht erreichbar: {url}")
+        time.sleep(self.delay)
+        try:
+            r = pc.get(url, params=params, headers=headers, client_factory=lambda: _client())
+        except pc.PlatformOffline:
+            raise
+        except pc.PlatformError as e:
+            raise RuntimeError(f"Lichess-Explorer nicht erreichbar: {url} ({e})") from e
+        if r.status_code == 429:
+            raise RuntimeError(f"Lichess-Explorer nicht erreichbar: {url} (429)")
+        r.raise_for_status()
+        data = r.json()
+        self.cache[key] = data
+        return data
+
+
+def _client() -> httpx.Client:
+    return pc.new_client(pc.EXPLORER, accept="application/json")
 
 
 def _prefer_ipv4() -> None:
-    """IPv4 zuerst: Ohne funktionierendes IPv6 hängt urllib sonst ca. 20 s pro Verbindung."""
+    """IPv4 zuerst: Ohne funktionierendes IPv6 hängt die Verbindung sonst ca. 20 s pro Verbindung."""
     orig = socket.getaddrinfo
 
     def getaddrinfo(host, *args, **kwargs):

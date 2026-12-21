@@ -14,7 +14,9 @@ Betriebsart ``OPENING_TRAINER_MODE`` (``config``):
   ``Depends(users.current_user)``.
 
 Module: ``config`` (Einstellungen, Startprüfung), ``models`` (Tabellen), ``db`` (Engine, Migrationen), ``sessions``
-(Token, Hash, Prüfung), ``local`` (lokaler Nutzer), ``api`` (``/healthz``, öffentliche Pfade, Vorbereitung).
+(Token, Hash, Prüfung, gleitender Ablauf), ``local`` (lokaler Nutzer), ``api`` (``/healthz``, öffentliche Pfade,
+Vorbereitung), ``auth`` (``/api/auth/*``: Anmelden, Registrieren, Abmelden, M2), ``passwords`` (argon2id, Regeln),
+``ratelimit`` (Fehlversuche in der Tabelle ``login_attempts``).
 
 **Daten je Nutzer (Plan für M2/M3, noch nicht umgesetzt):** Die bestehenden Ablagen sind global und gehören im
 lokalen Modus dem lokalen Nutzer; im Server-Modus erreicht sie nur ein angemeldeter Nutzer, getrennt werden sie in M3:

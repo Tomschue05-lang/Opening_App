@@ -24,6 +24,7 @@
   /* Streak-Flammen: rot = Tage in Folge, blau = Linien in Folge fehlerfrei */
   --flame: light-dark(#e2471b, #ff7a45);
   --flame-blue: light-dark(#1f83d4, #5cb8ff);
+  --flame-core: #fff3c4; /* heller Kern der Streak-Flamme, in beiden Modi gleich */
   --fire: var(--flame);
   --ice: var(--flame-blue);
   /* Weiß/Schwarz-Anteile (Bewertungsleiste, Ergebnisbalken) */
@@ -35,6 +36,7 @@
   --eval-mid: #cc3333;
   /* Schriften: Inter für Text, Bricolage Grotesque für Überschriften */
   --font: 'Inter Variable', Inter, system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
   --font-head: 'Bricolage Grotesque Variable', 'Inter Variable', system-ui, sans-serif;
   /* Brett (Chess.com-nah). Im Dark Mode sind die Felder auf ca. 90 % Helligkeit abgedunkelt: über eigene Werte,
      nicht per Filter, damit Figuren und Pfeile unverändert bleiben. */
@@ -59,10 +61,15 @@
   --h1-size: clamp(1.875rem, 4vw, 2.75rem);
   --h1-line: 1.05;
   /* Abstände (4px-Raster) */
+  --s-0: 0.125rem;
   --s-1: 0.25rem;
+  --s-1h: 0.375rem; /* Halbschritte: kommen oft vor, bewusst nicht in die Hauptskala gedrängt */
   --s-2: 0.5rem;
+  --s-2h: 0.625rem;
   --s-3: 0.75rem;
+  --s-3h: 0.875rem;
   --s-4: 1rem;
+  --s-4h: 1.25rem;
   --s-5: 1.5rem;
   --s-6: 2rem;
   --s-7: 3rem;
@@ -203,20 +210,20 @@ body {
 h1 {
   font: 700 var(--h1-size)/var(--h1-line) var(--font-head);
   letter-spacing: -0.025em;
-  margin: 0 0 0.375rem;
+  margin: 0 0 var(--s-1h);
 }
 h2 {
   font: 700 1.375rem/1.2 var(--font-head);
-  margin: 0 0 0.375rem;
+  margin: 0 0 var(--s-1h);
   letter-spacing: -0.01em;
 }
 h3 {
   font: 600 0.9375rem var(--font);
-  margin: 1rem 0 0.375rem;
+  margin: 1rem 0 var(--s-1h);
 }
 .sub {
   color: var(--mute);
-  margin: 0 0 0.875rem;
+  margin: 0 0 var(--s-3h);
   max-width: 70ch;
 }
 /* ── Buttons: eine Basis für alle (Details: docs/anforderungen/design.md, 10.4) ──────────────────────────
@@ -279,6 +286,13 @@ button:disabled,
   font-size: var(--t-m);
 }
 /* Primär: ruhige, flache Pille (hell dunkel, dunkel gedämpftes Grün) */
+/* Gedrückt/aktiv (Filter-Pillen, Schalter): Akzentrahmen und -fläche. Gilt nur für aria-pressed="true", nicht für
+   .on (das nutzen PillTabs, Zugzellen, Nachbarliste mit eigener Gestaltung). */
+:is(button, .btn)[aria-pressed='true']:not(.pri, .ghost, .ib, .plain, .link) {
+  border-color: var(--acc);
+  color: var(--acc);
+  background: var(--accbg);
+}
 :is(button, .btn).pri {
   background: var(--pri-bg);
   border-color: var(--pri-bg);
@@ -356,7 +370,7 @@ button.plain:disabled {
 .tag {
   display: inline-block;
   font: 600 0.8125rem var(--font);
-  padding: 0.1875rem 0.625rem;
+  padding: 0.1875rem var(--s-2h);
   border-radius: var(--r-pill);
   background: var(--accbg);
   color: var(--acc);
@@ -366,13 +380,13 @@ button.plain:disabled {
   display: flex;
   gap: 0.5rem;
   flex-wrap: wrap;
-  margin-top: 0.625rem;
+  margin-top: var(--s-2h);
   align-items: center;
 }
 .fb {
   border-radius: var(--r-l);
-  padding: 0.625rem 0.75rem;
-  margin: 0.625rem 0;
+  padding: var(--s-2h) 0.75rem;
+  margin: var(--s-2h) 0;
   font-size: 0.9375rem;
 }
 .fb.good {
@@ -388,7 +402,7 @@ button.plain:disabled {
   border: 1px solid var(--line);
 }
 .fb p {
-  margin: 0 0 0.375rem;
+  margin: 0 0 var(--s-1h);
 }
 .fb p:last-child {
   margin: 0;
@@ -505,7 +519,7 @@ button.plain:disabled {
   box-sizing: border-box;
   min-height: 0;
   padding-block: 0;
-  padding-inline: 1.25rem;
+  padding-inline: var(--s-4h);
   line-height: 1.2;
   white-space: nowrap;
 }
