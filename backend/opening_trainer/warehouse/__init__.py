@@ -22,7 +22,7 @@ Thread nimmt einen eigenen Cursor, Schreiben läuft nacheinander in Transaktione
   der Startstellung, der Rest bleibt mit ``status = 'skipped'`` und ``skip_reason``.
 - ``fact_game`` (je Nutzer und Partie, eindeutig ``(user_id, game_key)``, ``game_key`` = ``'<platform>:<id>'``) und
   ``fact_move`` (je Halbzug).
-- Analyse-Tabellen, gefüllt ab L4–L8: ``fact_eval``, ``fact_move_class``, ``fact_motif``, ``fact_endgame``,
+- Analyse-Tabellen, gefüllt ab L4–L8: ``fact_eval``, ``fact_move_class``, ``fact_tactic``, ``fact_endgame``,
   ``fact_structure`` (je mit ``rule_version`` bzw. ``engine_version``).
 - Sichten ``v_game`` und ``v_move`` (``migrations/0002_views.sql``) mit allen Filterspalten; Winrates und andere
   Ableitungen sind Abfragen, keine gespeicherten Zahlen. Beispiel: Winrate je Opening für Blitz und Rapid::
