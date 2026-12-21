@@ -91,12 +91,12 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | J5 | Wiederholen/Training und Gegen Maia bündig und ohne Scrollen | J2, J3 | M | ✅ |
 | J6 | Browser-Audit und Polish (Overflow-Messung, `impeccable detect`), **zuständig: Sejat**, hinten angestellt | J5 | S | ⬜ |
 | **K** | **Runde 6: CI/CD-Pipeline auf GitHub (21.12.2026)** | | | |
-| K0 | LICENSE (GPLv3) und THIRD_PARTY.md; chess.com-Sounds bleiben (Entscheidung Tom) | – | S | ⬜ in Arbeit |
-| K1 | CI-Grundgerüst: Tests, Typen, Build, `validate`, Coverage-Ratsche | – | M | 🟡 auf `feature/k1-ci-grundgeruest` |
-| K2 | Sicherheits-Checks: CodeQL, gitleaks, pip-audit, npm audit, ruff-Sicherheitsregeln | – | S | 🟡 auf `feature/k2-sicherheit` (CI grün) |
-| K3 | Codequalität: ruff, ESLint, Prettier, Duplikate (jscpd), toter Code (vulture, knip), Komplexität | – | M | 🟡 auf `feature/k3-codequalitaet` |
-| K4 | Rauchtest im Browser in der CI (Playwright gegen die gebaute App) | K1 | S | 🟡 auf `feature/k4-e2e-ci` |
-| K5 | Docker-Image mit Scan (Trivy) und SBOM als Artefakt | K1 | M | 🟡 auf `feature/k5-docker` |
+| K0 | LICENSE (GPLv3) und THIRD_PARTY.md; chess.com-Sounds bleiben (Entscheidung Tom) | – | S | ✅ |
+| K1 | CI-Grundgerüst: Tests, Typen, Build, `validate`, Coverage-Ratsche | – | M | ✅ |
+| K2 | Sicherheits-Checks: CodeQL, gitleaks, pip-audit, npm audit, ruff-Sicherheitsregeln | – | S | ✅ |
+| K3 | Codequalität: ruff, ESLint, Prettier, Duplikate (jscpd), toter Code (vulture, knip), Komplexität | – | M | ✅ |
+| K4 | Rauchtest im Browser in der CI (Playwright gegen die gebaute App) | K1 | S | ✅ |
+| K5 | Docker-Image mit Scan (Trivy) und SBOM als Artefakt | K1 | M | ✅ |
 | K6 | Bestand aufräumen, Warnungen scharf schalten, Branch-Schutz für `main` | K1–K5 | M | ⬜ |
 | K7 | Deploy-Ziel, Staging und CD (Entscheidungsvorlage für Tom) | K5, P1 | M | ⬜ |
 | **L** | **Runde 6: Daten-Warehouse und Insights (21.12.2026)** | | | |
@@ -122,11 +122,15 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | N1 | Komponenten vereinheitlichen: Buttons, Karten, Eingabefelder, Abstände, Farben aus einer Quelle | J5 | M | ⬜ |
 | N2 | Seitenwechsel und Seitenanimationen einheitlich und ruhig | N1 | M | ⬜ |
 | **O** | **Runde 7: Funde aus den Audits A–J (21.12.2026)** | | | |
-| O1 | Wertung gegen Maia: Engine-Ausfall, Matt, Analyse-Link, Opening-Name, Datum, kein Zufallszug | D4–D6 | M | ⬜ in Arbeit |
-| O2 | Robustheit: Import härten, Router, Maia-Neuversuch, Wiederholen zählt einmal pro Tag, Zähler am Reiter, toter Code | – | M | ⬜ in Arbeit |
+| O1 | Wertung gegen Maia: Engine-Ausfall, Matt, Analyse-Link, Opening-Name, Datum, kein Zufallszug | D4–D6 | M | ✅ |
+| O2 | Robustheit: Import härten, Router, Maia-Neuversuch, Wiederholen zählt einmal pro Tag, Zähler am Reiter, toter Code | – | M | ✅ |
 | O3 | Kleine Sicherheitslücken: String-Grenzen, Body-Limit vor dem Parsen, `/docs` aus, `.env*` ignorieren, Chat-Gleichzeitigkeit, Spoiler im Wiederholen-Chat | G5 | S | ⬜ |
-| O4 | Meine Partien: Analyse-Link, lokale Tage im Filter, kein Sync bei jedem Filterwechsel, Duplikate | H7, I9 | S | ⬜ in Arbeit |
+| O4 | Meine Partien: Analyse-Link, lokale Tage im Filter, kein Sync bei jedem Filterwechsel, Duplikate | H7, I9 | S | ✅ |
 | O5 | Doku-Abgleich: ⬜→✅ in den Anforderungen, G1/G2/H3 gegen J2/E5, Kacheln ohne „zuletzt …“ seit J4 | – | S | ⬜ |
+| O6 | E2E-Test mit eigenen Datenordnern statt `data/` (überschreibt sonst `data/progress.json`) | K4 | S | ⬜ |
+| O7 | Fortschritts-Spiegel: Backend-Stand nicht durch fast leeren Browser-Stand ersetzen, `v==2` prüfen, `.bak` vor dem Überschreiben | I10 | S | ⬜ |
+| O8 | Falscher-Zug-Erklärung: Engine-Auftrag nicht verdrängen, höchstens 400 ms gesamt | I4 | S | ⬜ |
+| O9 | Kleinkram aus Audit I–J: Mindestanteil 10 % je Zweig, Tabs für Lernen/Analyse, Aktivitätsraster per Tastatur, Antwortlinien 4–6 Halbzüge, Speicher-Memo begrenzen | I6, I11, I14 | S | ⬜ |
 | **P** | **Runde 7: Betrieb, Sicherheit und Recht für die Webanwendung (aus dem Architektur-Review, 21.12.2026)** | | | |
 | P1 | Server-Härtung: Security-Header und CSP, Body-Limit, Startprüfungen des Server-Modus, Fehler ohne Interna | M1 | M | ⬜ |
 | P2 | Rate-Limits und Kontingente in der Datenbank (Chat, Sync, Upload, Analyse, Login) | M2 | M | ⬜ |
@@ -1030,6 +1034,7 @@ Ableitungen (Winrates, Quoten) sind Views oder Abfragen, keine gespeicherten Zah
 - Eine Quelle je Komponente: Button-Varianten (primär, sekundär, ghost, Icon, Tab/Segment) und Größen (s, m) als globale Klassen oder Svelte-Komponente in `app.css` bzw. `components/`, lokale Kopien in den Seiten entfernen.
 - Gleiche Höhe, Padding, Schrift, Rundung und Zustände (hover, active, focus-visible, disabled) für alle Buttons; Karten, Panels und Eingabefelder mit einem Standard aus den Tokens (`--s-*`, `--r-*`, `--e-*`, `--t-*`).
 - Feste Farben, px-Werte und Abstände ohne Token in `.svelte`-Dateien durch Tokens ersetzen (Ausnahme: Brettfarben, 1px-Linien, Breakpoints).
+- Aus Audit I–J mitnehmen: Perfektionieren bündig oben/unten ohne EvalBar (R7), festes Training schon ab 1024px statt 1101px (R8), Brotkrume und H1 aus `#/mixed` und `#/analyse` entfernen (R9), Trailing-Pfeile in Training, Opening-, Übersicht- und Rating-Seite weg (R10), König-Symbol in der linken Spalte sichtbar (R11), Menü- und Hilfe-Button mindestens 2,75rem hoch (I2).
 - **Fertig, wenn** jede Button-Art in einer Datei definiert ist, keine Seite eigene Button-Stile mehr hat und `npm run check`, Tests und Build grün sind.
 
 ### N2 Seitenwechsel und Seitenanimationen
@@ -1072,6 +1077,14 @@ Drei Prüfungen haben A–J gegen den Code abgeglichen. Alle Tasks sind im Kern 
 - „Analyse“ öffnet die Partie (I9), Zeitraumfilter nach lokalen Tagen, Sync nicht bei jedem Filterwechsel, `.sw`/`.dot`-Duplikate durch `SideDot` und globale Regeln ersetzt.
 ### O5 Doku-Abgleich
 - ⬜ in `docs/anforderungen/*.md` für fertige Tasks auf ✅; G1, G2, H3 und B2/E4 an J2, E5 und J4 angleichen.
+### O6 E2E-Daten trennen (Audit I–J, R2)
+- `playwright.config.ts` und `e2e.yml` starten den Server mit `OPENING_TRAINER_DATA`, `OPENING_TRAINER_CACHE` und `OPENING_TRAINER_OFFLINE` auf ein Temp-Verzeichnis. Der falsche Testzug wird aus der Linie gewählt, nicht fest `a2a3`.
+### O7 Fortschritts-Spiegel absichern (R1, R3)
+- Vor dem ersten PUT einer Sitzung `GET /api/progress`; ist der Backend-Stand größer als der lokale, nicht spiegeln, sondern den Wiederherstellen-Banner dauerhaft zeigen. Backend: `v==2` prüfen, Kopie `progress.json.bak`, eigener `.tmp`-Name je Schreiber.
+### O8 Falscher-Zug-Erklärung (I4, R5)
+- Eine Suche mit höchstens 400 ms statt zwei mit je 350 ms; die Engine hält eigene Warteplätze für Erklärung und Bewertungsleiste oder startet `trainEval` erst danach. Kommt kein Ergebnis, einmal neu versuchen, sonst ruhige Kurzform.
+### O9 Kleinkram (I6, I11, I14, R6, R12, R16)
+- `branchShares` normalisiert wiederholt, bis kein Zweig unter 10 % liegt; `learn` und `analyse` haben einen Tab in der AppBar; Aktivitätsraster mit Tageswerten für Tastatur und Screenreader; eigene Antwortlinien 4–6 Halbzüge; `_raw_memo` in `chesscom_cache.py` begrenzt; Rating-Seite öffnet Partien über `openAnalysis` (Ergänzung zu O4).
 
 ## P: Runde 7, Betrieb, Sicherheit und Recht
 Aus dem Architektur-Review; nötig, bevor die App öffentlich als Webanwendung läuft. Details je Task stehen im Review-Text oben (Nachträge) und werden beim Start der Task ausgeschrieben. **Entscheidung Tom (21.12.2026):** Die chess.com-Sounds bleiben im Repo, obwohl es öffentlich ist (Risiko S11 bleibt dokumentiert).
