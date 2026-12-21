@@ -265,3 +265,84 @@ def test_ten_thousand_games_under_200_ms(wh, client):
             assert r.status_code == 200
     print(f"langste Antwort bei 10.000 Partien: {worst * 1000:.0f} ms")
     assert worst < 0.2
+
+
+# ───────── L3b: Opening-Filter, Partienliste, chess.com-Sync
+
+
+def test_opening_filter_and_combinations(client):
+    d = opening_rows(client, opening="Pirc")
+    assert d["total"]["games"] == 3 and {r["opening"] for r in d["openings"]} == {"Pirc"}
+    assert d["filters"]["opening"] == "Pirc" and d["filters"]["opening_color"] is None
+    assert opening_rows(client, opening="Danish", time_class="blitz")["total"]["games"] == 2  # g6, g7
+    assert opening_rows(client, opening="Danish", color="w", time_class=["blitz", "daily"])["total"]["games"] == 2  # g5, g7
+    d = opening_rows(client, opening="Pirc", opening_color="b")
+    assert d["total"]["games"] == 1 and d["filters"]["opening_color"] == "b"
+    assert opening_rows(client, opening="Gibtsnicht")["total"]["games"] == 0
+    assert opening_rows(client, opening="x' OR '1'='1")["total"]["games"] == 0  # nur Parameter, keine Injektion
+    w = client.get("/api/insights/winrate", params={"by": "weekday", "opening": "Pirc"}).json()
+    assert w["filters"]["opening"] == "Pirc" and sum(b["games"] for b in w["buckets"]) == 3
+    assert client.get("/api/insights/openings", params={"opening": "x" * 121}).status_code == 422
+
+
+def test_games_list_sorting_paging_filter(client):
+    r = client.get("/api/insights/games").json()
+    assert r["total"] == 7 and r["limit"] == 50 and r["offset"] == 0
+    keys = [g["game_key"] for g in r["games"]]
+    assert keys == [f"chesscom:g{i}" for i in (7, 6, 5, 4, 3, 2, 1)]  # neueste zuerst
+    g2 = next(g for g in r["games"] if g["game_key"] == "chesscom:g2")
+    assert g2["date"] == "2020-03-02" and g2["color"] == "b" and g2["result"] == "loss"  # lokaler Tag
+    assert (g2["opp_rating"], g2["my_rating"], g2["time_class"], g2["opening"]) == (1720, 1500, "blitz", "Pirc")
+    assert g2["book_exit_move"] == 3  # Halbzug 5 -> Zug 3
+    assert next(g for g in r["games"] if g["game_key"] == "chesscom:g4")["book_exit_move"] is None
+    p = client.get("/api/insights/games", params={"limit": 3, "offset": 2}).json()
+    assert p["total"] == 7 and [g["game_key"] for g in p["games"]] == keys[2:5]
+    assert client.get("/api/insights/games", params={"offset": 99}).json()["games"] == []
+    f = client.get("/api/insights/games", params={"opening": "Pirc", "time_class": "blitz"}).json()
+    assert [g["game_key"] for g in f["games"]] == ["chesscom:g2", "chesscom:g1"] and f["total"] == 2
+    assert f["filters"]["opening"] == "Pirc"
+    assert client.get("/api/insights/games", params={"limit": 0}).status_code == 422
+    assert client.get("/api/insights/games", params={"limit": 201}).status_code == 422
+
+
+def test_games_list_has_no_opponent_names(client, wh):
+    with wh.transaction() as cur:
+        cur.execute("UPDATE fact_game SET opp_name = 'GeheimerGegner'")
+    r = client.get("/api/insights/games")
+    assert "GeheimerGegner" not in r.text and "opp_name" not in r.text
+
+
+def test_games_empty_without_warehouse(tmp_path):
+    c = TestClient(create_app(CONTENT_DIR, Path("nonexistent")))
+    assert c.get("/api/insights/games").json()["games"] == []
+
+
+def test_chesscom_sync_endpoint(client, monkeypatch):
+    from opening_trainer import chesscom
+    from opening_trainer.warehouse import api as wh_api
+
+    monkeypatch.delenv("OPENING_TRAINER_OFFLINE")
+    calls = []
+    monkeypatch.setattr(chesscom, "fetch_archives", lambda u: ["2020-01", "2020-02"])
+    monkeypatch.setattr(chesscom, "fetch_month", lambda u, m: calls.append((u, m)) or ([], False))
+    assert client.get("/api/warehouse/chesscom/abc/sync").json() == {"state": "idle"}
+    assert client.post("/api/warehouse/chesscom/a!/sync").status_code == 422
+    r = client.post("/api/warehouse/chesscom/TomX/sync", params={"months": 0})
+    assert r.status_code == 202 and r.json() == {"state": "running"}
+    st = client.get("/api/warehouse/chesscom/tomx/sync").json()  # Hintergrund im TestClient fertig
+    assert st["state"] == "done" and st["months_done"] == 2 and calls == [("tomx", "2020-01"), ("tomx", "2020-02")]
+    assert st["result"]["games_new"] == 0
+    # laufender Abruf -> 409
+    wh_api._jobs[(str(users.local_user().user_id), "chesscom:busy1")] = {"state": "running"}
+    assert client.post("/api/warehouse/chesscom/busy1/sync").status_code == 409
+    # Fehler im Stand
+    def boom(u):
+        raise chesscom.UnknownUser("Konto oder Monat bei chess.com nicht gefunden")
+    monkeypatch.setattr(chesscom, "fetch_archives", boom)
+    client.post("/api/warehouse/chesscom/niemand/sync")
+    st = client.get("/api/warehouse/chesscom/niemand/sync").json()
+    assert st["state"] == "error" and "nicht gefunden" in st["message"]
+
+
+def test_chesscom_sync_offline(client):
+    assert client.post("/api/warehouse/chesscom/tomx/sync").status_code == 503
