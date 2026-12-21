@@ -1,0 +1,99 @@
+/* Design-Lab: gemeinsame Themes und Basis. Jede Version nutzt NUR diese Variablen (plus eigene Ableitungen).
+   Themes werden per <html data-theme="neon|paper|obsidian"> umgeschaltet (HUD). */
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap;
+  src: url("../fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap;
+  src: url("../fonts/jetbrains-mono-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@view-transition { navigation: auto; }
+
+:root, [data-theme="neon"] {
+  --bg: #06060d; --panel: #0b0d18; --panel2: #10132a; --line: #1d2142; --line2: #2d3470;
+  --text: #dfe6ff; --dim: #7a84b8; --faint: #3a416f;
+  --a1: #1af0ff;   /* Cyan: Hauptakzent, Navigation, Zug-Pfeile */
+  --a2: #ff20b6;   /* Magenta: Gegner, Warnung/Gambit */
+  --a3: #ffd23f;   /* Gelb: Hinweis, Gold, Meisterung */
+  --a4: #30ff8c;   /* Grün: gelernt, gut */
+  --a5: #ff4d60;   /* Rot: Fehler */
+  --a6: #8a5bff;   /* Violett: Analyse, Engine */
+  --sq-l: #1a2040; --sq-d: #0e1330;           /* Brettfelder */
+  --glow: 1;                                   /* 0 = kein Leuchten */
+  --glow-px: 10px;
+  --radius: 0px; --bw: 1px;
+  --shadow: none;
+  --font: "JetBrains Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+  --font-display: "JetBrains Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+  --display-weight: 800; --display-tracking: -0.04em;
+  --frame-l: "["; --frame-r: "]";             /* eckige Klammern als Box-Frames */
+  --piece-w: #eaf6ff; --piece-b: #1af0ff;
+  color-scheme: dark;
+}
+[data-theme="paper"] {
+  --bg: #f1ead7; --panel: #fffaf0; --panel2: #ece3cb; --line: #151515; --line2: #151515;
+  --text: #151515; --dim: #5a5446; --faint: #b9ae91;
+  --a1: #1d4ed8; --a2: #e11d74; --a3: #f5b700; --a4: #0f9d58; --a5: #d62828; --a6: #6d28d9;
+  --sq-l: #fffaf0; --sq-d: #d9cba4;
+  --glow: 0; --glow-px: 0px;
+  --radius: 0px; --bw: 3px;
+  --shadow: 5px 5px 0 #151515;
+  --font: "JetBrains Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+  --font-display: "Arial Black", "Impact", "DejaVu Sans", sans-serif;
+  --display-weight: 900; --display-tracking: -0.05em;
+  --frame-l: ""; --frame-r: "";
+  --piece-w: #fffaf0; --piece-b: #151515;
+  color-scheme: light;
+}
+[data-theme="obsidian"] {
+  --bg: #08090a; --panel: #101214; --panel2: #171a1c; --line: #2a2d2a; --line2: #4a4630;
+  --text: #ece6d3; --dim: #8d8a7a; --faint: #3d3f38;
+  --a1: #e0b95a; --a2: #3fd9a0; --a3: #f2d98d; --a4: #3fd9a0; --a5: #d96a5a; --a6: #9aa7c7;
+  --sq-l: #1d201f; --sq-d: #111312;
+  --glow: .35; --glow-px: 14px;
+  --radius: 2px; --bw: 1px;
+  --shadow: 0 20px 60px #000a;
+  --font: "JetBrains Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --display-weight: 600; --display-tracking: -0.02em;
+  --frame-l: ""; --frame-r: "";
+  --piece-w: #f2e6c4; --piece-b: #e0b95a;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 14px; overflow: hidden;
+  -webkit-font-smoothing: antialiased; transition: background .4s, color .4s; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--a1); outline-offset: 2px; }
+.glow { filter: drop-shadow(0 0 calc(var(--glow-px) * var(--glow)) currentColor); }
+.glow-text { text-shadow: 0 0 calc(var(--glow-px) * var(--glow)) currentColor; }
+.dim { color: var(--dim); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; } }
+
+/* ---------- HUD (von hud.js eingefügt) ---------- */
+#lab-hud { position: fixed; left: 14px; bottom: 14px; z-index: 9999; display: flex; align-items: center; gap: 2px;
+  font: 600 11px/1 "JetBrains Mono", "DejaVu Sans Mono", monospace; color: #dfe6ff; background: #0b0d18e6;
+  border: 1px solid #2d3470; padding: 4px; backdrop-filter: blur(8px); opacity: .55; transition: opacity .25s; user-select: none; }
+#lab-hud:hover, #lab-hud:focus-within, #lab-hud.open { opacity: 1; }
+#lab-hud button { padding: 7px 9px; color: #dfe6ff; border: 1px solid transparent; min-width: 30px; }
+#lab-hud button:hover { background: #1d2142; border-color: #2d3470; }
+#lab-hud .t { padding: 0 10px; display: flex; flex-direction: column; gap: 3px; min-width: 150px; max-width: 280px; }
+#lab-hud .t b { font-size: 11px; color: #1af0ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#lab-hud .t span { font-size: 9.5px; color: #7a84b8; }
+#lab-hud .tag { font-size: 9px; padding: 2px 5px; border: 1px solid; margin-left: 4px; }
+#lab-hud .tag.core { color: #30ff8c; } #lab-hud .tag.wild { color: #ff20b6; }
+#lab-hud .sep { width: 1px; align-self: stretch; background: #2d3470; margin: 0 3px; }
+#lab-hud .th.on { color: #06060d; background: #1af0ff; }
+#lab-roast { position: fixed; left: 14px; bottom: 64px; z-index: 9998; width: min(560px, calc(100vw - 28px)); max-height: 60vh; overflow: auto;
+  background: #0b0d18f2; color: #dfe6ff; border: 1px solid #ff20b6; padding: 14px 16px; font: 12px/1.55 "JetBrains Mono", "DejaVu Sans Mono", monospace;
+  box-shadow: 0 0 24px #ff20b633; display: none; }
+#lab-roast.open { display: block; }
+#lab-roast h4 { margin: 0 0 8px; color: #ff20b6; font-size: 12px; }
+#lab-roast h5 { margin: 12px 0 4px; color: #ffd23f; font-size: 11px; }
+#lab-roast p, #lab-roast li { margin: 0 0 4px; }
+#lab-roast ul { margin: 0; padding-left: 16px; }
+@media (max-width: 720px) { #lab-hud .t { min-width: 90px; } #lab-hud .hide-s { display: none; } }
