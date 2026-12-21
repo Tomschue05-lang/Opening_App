@@ -1,6 +1,6 @@
 # Tasks: Opening-Trainer weiterentwickeln
 
-Stand 19.12.2026, geplant auf dem Stand von `main` (746d886); Runde 4 (Gruppe I, aus einer Ideen-Runde mit Opus) auf dem Stand von `main` (ae4f3b9); Runde 3 (Gruppe H, D4–D6 aktualisiert) auf dem Stand von `main` (e55c1d0). **Was** die App leisten soll, steht in [ANFORDERUNGEN.md](ANFORDERUNGEN.md) (neu: 4.7–4.10, 6, 7, 9.4, 10.13). Hier steht, **wie** es in einzelnen Arbeitspaketen umgesetzt wird. Jede Task ist so geschnitten, dass sie in einer Sitzung fertig wird, z. B. mit Sonnet.
+Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (746d886); Runde 4 (Gruppe I, aus einer Ideen-Runde mit Opus) auf dem Stand von `main` (ae4f3b9); Runde 3 (Gruppe H, D4–D6 aktualisiert) auf dem Stand von `main` (e55c1d0). **Was** die App leisten soll, steht in [ANFORDERUNGEN.md](ANFORDERUNGEN.md) (neu: 4.7–4.10, 6, 7, 9.4, 10.13). Hier steht, **wie** es in einzelnen Arbeitspaketen umgesetzt wird. Jede Task ist so geschnitten, dass sie in einer Sitzung fertig wird, z. B. mit Sonnet.
 
 ## So arbeitet ihr mit dieser Liste
 
@@ -90,6 +90,39 @@ Stand 19.12.2026, geplant auf dem Stand von `main` (746d886); Runde 4 (Gruppe I,
 | J4 | Openings-Übersicht: ohne Hero, symmetrische KPI-Leiste, kompakte Karten | J2 | M | ✅ |
 | J5 | Wiederholen/Training und Gegen Maia bündig und ohne Scrollen | J2, J3 | M | ✅ |
 | J6 | Browser-Audit und Polish (Overflow-Messung, `impeccable detect`), **zuständig: Sejat**, hinten angestellt | J5 | S | ⬜ |
+| **K** | **Runde 6: CI/CD-Pipeline auf GitHub (21.12.2026)** | | | |
+| K1 | CI-Grundgerüst: Tests, Typen, Build, `validate`, Coverage-Ratsche | – | M | ⬜ |
+| K2 | Sicherheits-Checks: CodeQL, gitleaks, pip-audit, npm audit, ruff-Sicherheitsregeln | – | S | ⬜ |
+| K3 | Codequalität: ruff, ESLint, Prettier, Duplikate (jscpd), toter Code (vulture, knip), Komplexität | – | M | ⬜ |
+| K4 | Rauchtest im Browser in der CI (Playwright gegen die gebaute App) | K1 | S | ⬜ |
+| K5 | Docker-Image mit Scan (Trivy) und SBOM als Artefakt | K1 | M | ⬜ |
+| K6 | Bestand aufräumen, Warnungen scharf schalten, Branch-Schutz für `main` | K1–K5 | M | ⬜ |
+| **L** | **Runde 6: Daten-Warehouse und Insights (21.12.2026)** | | | |
+| L1 | ⚠ Warehouse (DuckDB): Schema, lokaler Nutzer, Import der chess.com-Partien und Züge | – | L | ⬜ |
+| L2 | Lichess-Import und PGN-Upload ins Warehouse | L1 | M | ⬜ |
+| L3 | Opening-Auswertungen: Winrate nach Opening, Farbe, Zeitkontrollen (frei kombinierbar), Elo-Abstand, Zeitraum | L1 | M | ⬜ |
+| L4 | ⚠ Analyse-Worker: Hintergrund, zwei Durchgänge, Bewertungs-Cache, Browser hilft mit | L1 | L | ⬜ |
+| L5 | ⚠ Zugklassen: volle Skala mit dokumentierten Regeln | L4 | M | ⬜ |
+| L6 | ⚠ Taktik-Motive: verpasst und übersehen, inkl. Greek Gift und falscher Abtauschreihenfolge | L4, L5 | L | ⬜ |
+| L7 | Endspiele: Typen, Score, Verwertung und Halten | L4 | M | ⬜ |
+| L8 | Bauernstruktur, Entwicklung und Zeitnot | L4 | M | ⬜ |
+| L9 | Insights-Seite mit Filtern und Drill-down bis zur Stellung | L3 | L | ⬜ |
+| L10 | Taktik-Puzzles: Themen mit erklärten Musterstellungen, dann dasselbe Thema in den eigenen Partien | L6, L9 | L | ⬜ |
+| L11 | KI-Coach: Auswertungen als Kontext für den KI-Chat | L3, L6 | M | ⬜ |
+| **M** | **Runde 6: Nutzer und Login (21.12.2026, nach L3)** | | | |
+| M1 | ⚠ Nutzermodell in SQLite (SQLAlchemy, Alembic), Modus lokal/Server, verknüpfte Konten | L1 | M | ⬜ |
+| M2 | Login mit E-Mail und Passwort, Sitzung per Cookie | M1 | M | ⬜ |
+| M3 | Fortschritt, eigene Linien und Partien je Nutzer; Übernahme der bisherigen Daten | M1 | M | ⬜ |
+| M4 | Passkeys als zusätzliche Anmeldeart | M2 | M | ⬜ |
+| M5 | Mailversand: Passwort zurücksetzen, Magic-Link | M2 | M | ⬜ |
+| M6 | Konto exportieren und löschen (DSGVO) | M3 | S | ⬜ |
+
+**Runde 6, Reihenfolge und was parallel geht** (Stand 21.12.2026):
+- **Welle 1, parallel:** K1, K2, K3 (je eine eigene Workflow-Datei), L1.
+- **Welle 2:** K4, K5 (nach K1); L2, L3, L4 (nach L1).
+- **Welle 3:** L5, L7, L8 (nach L4); L9 (nach L3); M1 (nach L1, Login erst, wenn die Daten stehen).
+- **Welle 4:** L6; M2, M3; K6.
+- **Welle 5:** L10, L11; M4, M5, M6.
 
 **Runde 3, empfohlene Reihenfolge und was parallel geht** (Stand 19.12.2026):
 - **Welle 1, parallel:** H1 (nur `Board.svelte`), H2 (neue Komponente plus eine Zeile in `TrainPage.svelte`), H3 (nur `OpeningPage.svelte`), H5 (nur Backend), D4 (Maia-Seite; sein Umbau `TrainLayout.svelte` berührt `TrainPage.svelte`, deshalb H2 vorher mergen oder beim Zusammenführen aufpassen).
@@ -797,3 +830,158 @@ Braucht H5 und H6. ANFORDERUNGEN 13.5. Design-Skills nutzen, Diagramme mit `data
 ### J6 Browser-Audit und Polish
 **Zuständig: Sejat** (Entscheidung von Tom, 21.12.2026). Die Task ist hinten angestellt: Tom und seine Claude-Sitzungen setzen J6 nicht um, sondern überlassen sie Sejat; neue Tasks gehen vor.
 - Overflow per JS messen (1440×900, 1280×720, 1920×1080, 390×844), Hell- und Dunkelmodus ansehen, `impeccable detect` ohne offene Befunde (außer bewusstem `--spring`). Plan-Pfeil-Grün auf grünen Feldern kontrastreicher; schwarzer Farbstein besser sichtbar.
+
+---
+
+## K: Runde 6, CI/CD-Pipeline auf GitHub (21.12.2026)
+**Wunsch des Nutzers:** Jede Änderung und jedes spätere Deployment läuft durch eine Pipeline, die Tests, Codeabdeckung, Typen, Sicherheit, Duplikate und toten Code prüft, weil die App eine Webanwendung werden soll. Entscheidungen (21.12.2026): Repo ist öffentlich (CodeQL und SonarQube Cloud gratis); Coverage als **Ratsche**; **stufenweise** Strenge (Tests, Build, Typen, Sicherheit und `validate` blockieren sofort, Linter, Duplikate und toter Code zuerst nur als Warnung, scharf ab K6); Deploy-Ziel noch offen, deshalb vorerst nur ein geprüftes Docker-Image.
+Gemeinsam für alle K-Tasks: Workflows unter `.github/workflows/`, Auslöser `pull_request` und `push` auf `main` und `feature/**`, `concurrency` bricht alte Läufe ab, Caches für uv und npm, Werkzeugversionen fest gepinnt, Actions per Commit-SHA gepinnt, `permissions: contents: read` als Standard. Lokal gleich aufrufbar: jeder Check hat einen Befehl (z. B. `uv run ruff check`), der in README.md steht.
+
+### K1 CI-Grundgerüst
+- `ci.yml` mit zwei Jobs. **backend:** `uv sync --locked`, `uv run pytest --cov=opening_trainer --cov-report=xml --cov-report=term`, `uv run trainer validate`, `uv run mypy backend` (zuerst als Warnung). **frontend:** `npm ci`, `npm run check` (svelte-check), `npm test -- --coverage` mit `@vitest/coverage-v8`, `npm run build`. Tests, die ein laufendes Backend brauchen (`trainer.test.ts`), starten es im Job oder laufen in K4.
+- **Coverage-Ratsche:** heutigen Wert messen und als Untergrenze eintragen (`[tool.coverage.report] fail_under` in `pyproject.toml`, `coverage.thresholds` in `vitest.config.ts`). Bei Pull Requests muss neuer Code mindestens 80 % haben (`diff-cover` gegen `origin/main`). Steigt die Abdeckung, wird die Grenze angehoben, nie gesenkt.
+- Coverage-Berichte als Artefakt hochladen; Zusammenfassung in `$GITHUB_STEP_SUMMARY`.
+- `dependabot.yml` für pip/uv, npm und GitHub Actions (wöchentlich, gruppiert).
+- **Fertig, wenn** die Pipeline auf dem Branch grün läuft und eine absichtlich gesenkte Abdeckung sie rot macht.
+
+### K2 Sicherheits-Checks (blockierend)
+- `security.yml`: **CodeQL** für Python und JavaScript/TypeScript (bei PR, Push auf `main` und wöchentlich), **gitleaks** über die ganze Historie, **pip-audit** auf `uv.lock`, **npm audit --audit-level=high**, ruff mit Sicherheitsregeln (`S`, entspricht bandit).
+- Ausnahmen nur begründet in einer Datei im Repo (z. B. `.gitleaks.toml`, `# noqa: S… Grund`).
+- **Fertig, wenn** alle Checks grün sind und ein eingebauter Test-Schlüssel (auf einem Wegwerf-Branch) von gitleaks gefunden wird.
+
+### K3 Codequalität (zuerst Warnung)
+- `quality.yml`: **ruff** (`check` mit Regeln E, F, I, B, UP, SIM, C90 für Komplexität und `format --check`), **ESLint** mit `eslint-plugin-svelte`, `typescript-eslint` und `eslint-plugin-sonarjs` (kognitive Komplexität, Code-Smells), **Prettier** mit `prettier-plugin-svelte`, **jscpd** für Duplikate über Python, TS und Svelte (Bericht als Artefakt, Grenze in `.jscpd.json`), **vulture** (toter Python-Code), **knip** (ungenutzte Dateien, Exporte, Abhängigkeiten im Frontend).
+- Konfiguration im Repo (`pyproject.toml`, `eslint.config.js`, `.prettierrc`, `.jscpd.json`, `knip.json`); Jobs mit `continue-on-error: true`, bis K6 sie scharf schaltet.
+- Optional, wenn der Nutzer ein Konto anlegt: **SonarQube Cloud** als Dashboard mit Quality Gate für neuen Code (Abdeckung, Duplikate, Smells, Security Hotspots); braucht ein Token als Repository-Secret `SONAR_TOKEN` (manueller Schritt des Nutzers).
+- **Fertig, wenn** alle Werkzeuge in der Pipeline laufen und ihre Befunde im Lauf sichtbar sind; die Zahl der Befunde je Werkzeug steht im Task-Abschluss.
+
+### K4 Rauchtest im Browser in der CI
+- Job `e2e`: Frontend bauen, `uv run trainer --no-browser` im Hintergrund starten, warten bis `/` antwortet, `npm run e2e` (Playwright, Chromium) gegen `http://127.0.0.1:8000`; bei Fehlern Trace und Screenshots als Artefakt.
+- **Fertig, wenn** der Rauchtest aus I16 in der CI grün läuft.
+
+### K5 Docker-Image mit Scan
+- `Dockerfile` (mehrstufig: Node baut das Frontend, Python-Slim mit uv startet den Server, Nutzer ohne root, Daten in einem Volume), `.dockerignore`.
+- `docker.yml`: Image bauen, **Trivy** auf Lücken (HIGH/CRITICAL blockieren), **SBOM** mit syft, Image als Artefakt bzw. nach `ghcr.io` bei Push auf `main`. Kein Deployment, bis das Ziel feststeht.
+- **Fertig, wenn** das Image lokal startet (`docker run -p 8000:8000 …`) und die App ausliefert.
+
+### K6 Bestand aufräumen, scharf schalten, Branch-Schutz
+- Befunde aus K3 abarbeiten, danach `continue-on-error` entfernen; mypy blockierend.
+- Branch-Schutz für `main` (manuell durch den Nutzer in den GitHub-Einstellungen oder per API): Pull Request Pflicht, alle Checks aus K1–K5 als Pflicht-Checks.
+- **Fertig, wenn** keine Warnung mehr offen ist und ein roter Check das Mergen verhindert.
+
+---
+
+## L: Runde 6, Daten-Warehouse und Insights (21.12.2026)
+**Wunsch des Nutzers:** Für jeden Nutzer alle Partien und Züge in einer Datenbank, die wie ein Data Warehouse ausgewertet wird: welche Openings, Winrate nach verschiedenen Bezügen, bei welchen Zügen verloren, verpasste Gabeln und Fesselungen, Endspiele (z. B. „bin ich mit Türmen besser?“), kaputte Bauernstruktur und mehr. Entscheidungen (21.12.2026):
+- **Technik:** DuckDB als Warehouse (`data/warehouse.duckdb`), SQLite für Konten und Fortschritt (M1), auf dem Server später Postgres statt SQLite. Lokal und Server: gleicher Code.
+- **Schlüssel ist der Nutzer:** Jede Zeile trägt `user_id`; ein Nutzer hat beliebig viele verknüpfte Konten (chess.com, Lichess, PGN-Upload). Konten werden **frei, ohne Nachweis** verknüpft.
+- **Quellen:** chess.com, Lichess, PGN-Upload.
+- **Analyse:** im Hintergrund; beim ersten Import fragt die App: Standard die neuesten 500 Partien zuerst, wahlweise alle. Ergebnisse sind beim nächsten Aufruf da. **Zwei Durchgänge:** alle Stellungen mit Tiefe 12, kritische Stellungen nochmal mit Tiefe 18 und 3 Kandidaten (MultiPV). Rechnen auf dem Server, der Browser rechnet mit, solange die App offen ist.
+- **Filter:** alle Auswertungen frei nach Zeitkontrollen (Bullet, Blitz, Rapid, Daily und jede Kombination), Zeitraum, Farbe und Opening.
+- **Zugklassen:** volle Skala mit eigenen, dokumentierten Regeln.
+- **Nutzen:** Insights-Seite mit Taktik-Puzzles und KI-Coach.
+
+**Schema (Sternschema, Grundlage für L1):**
+| Tabelle | Inhalt |
+|---|---|
+| `dim_user` | interne `user_id` (UUID), Anzeigename; lokal ein automatischer Nutzer |
+| `dim_account` | `account_id`, `user_id`, Plattform, Name, letzter Import |
+| `dim_opening` | ECO, Name (englisch wie I19), Familie, Repertoire-Opening falls zugeordnet |
+| `dim_time_control` | Klasse (bullet/blitz/rapid/daily), Grundzeit, Inkrement |
+| `raw_game` | Rohdaten unverändert (JSON/PGN), Quelle, Abrufzeit; nichts geht verloren, alles ist neu berechenbar |
+| `fact_game` | eine Zeile je Partie und Nutzer: Farbe, Ergebnis, Ratings, Elo-Abstand, Opening, Buch verlassen bei Zug n, Endzeit, Länge, Abbruchart |
+| `fact_move` | eine Zeile je Halbzug: SAN, UCI, FEN, Stellungs-Hash, Uhrzeit (`%clk`) und verbrauchte Zeit, Material, Phase |
+| `fact_eval` | Bewertung je Stellung (Stellungs-Hash, Engine-Version, Tiefe, bester Zug, MultiPV); über alle Nutzer geteilt, damit Opening-Stellungen nur einmal gerechnet werden |
+| `fact_move_class` | Zugklasse je Halbzug (L5), mit Version der Regeln |
+| `fact_motif` | Taktik-Ereignis (L6): Motiv, verpasst/übersehen/genutzt, Halbzug, Gewinnchance vorher/nachher |
+| `fact_endgame` | Endspielphase (L7): ab Halbzug, Typ, Material-Signatur, Bewertung beim Eintritt, Ergebnis |
+| `fact_structure` | Bauernstruktur-Ereignisse (L8) |
+Ableitungen (Winrates, Quoten) sind Views oder Abfragen, keine gespeicherten Zahlen. Jede Analyse-Tabelle trägt eine Versionsnummer; ändert sich eine Regel, wird nur diese Ebene neu gerechnet.
+
+### L1 ⚠ Warehouse: Schema, lokaler Nutzer, Import
+- Modul `backend/opening_trainer/warehouse/` (DuckDB, versionierte Schema-Migrationen), Schema wie oben (`fact_eval`, `fact_move_class`, `fact_motif`, `fact_endgame`, `fact_structure` schon angelegt, gefüllt erst in L4–L8).
+- Lokaler Nutzer wird automatisch angelegt; chess.com-Partien aus dem bestehenden Cache (`chesscom.py`, `chesscom_cache.py`) und neue Abrufe landen idempotent im Warehouse (Partie-ID + `user_id` eindeutig, zweiter Import ändert nichts).
+- Uhrzeiten aus `%clk` und Stellungs-Hash je Halbzug; Opening-Zuordnung wie heute (Buch, I19).
+- Befehl `uv run trainer warehouse import [--user …]` und Aufruf nach jedem Sync.
+- **Fertig, wenn** ein Import von mehreren Tausend Partien unter einer Minute läuft (ohne Engine), ein zweiter Import nichts verändert und Tests das Schema und den Import abdecken.
+
+### L2 Lichess-Import und PGN-Upload
+- Lichess über die öffentliche API (`/api/games/user/{name}`, PGN mit Uhrzeiten, inkrementell ab der letzten Partie); PGN-Upload über einen Endpunkt mit Größenlimit, eigener Kontotyp „Upload“.
+- **Fertig, wenn** dieselben Auswertungen über alle Quellen gemeinsam oder je Konto laufen.
+
+### L3 Opening-Auswertungen
+- API `GET /api/insights/openings` mit Filtern `time_class` (mehrfach, jede Kombination), `from`/`to`, `color`, `account`; liefert je Opening Partien, Siege/Remis/Niederlagen, Score, Ø-Elo-Abstand, Buch verlassen bei Zug n, Score nach Abweichen vom Buch. Dazu Winrate nach Elo-Abstand (Stufen), Tageszeit, Wochentag, Partielänge.
+- **Fertig, wenn** jede Filterkombination getestet ist und die Antwort bei 10.000 Partien unter 200 ms kommt.
+
+### L4 ⚠ Analyse-Worker
+- Warteschlange im Backend, läuft im Hintergrund weiter und setzt nach einem Neustart fort; Reihenfolge neueste zuerst; Umfang „neueste 500“ (Standard) oder „alle“, abgefragt beim ersten Import, änderbar in den Einstellungen.
+- Durchgang 1: alle Stellungen Tiefe 12 (Engine wie `accuracy.py`). Durchgang 2: kritische Stellungen (Sprung der Gewinnchance ≥ 10 %, Opfer, nur ein Zug hält die Bewertung) mit Tiefe 18 und MultiPV 3.
+- `fact_eval` je Stellungs-Hash und Engine-Version, über Nutzer geteilt. Browser hilft: Endpunkt nimmt Bewertungen aus der Browser-Engine an (gleiche Engine-Version, Plausibilitätsprüfung).
+- Status-API (wie viele Partien analysiert, geschätzte Restzeit) für die Oberfläche.
+- **Fertig, wenn** der Worker nach Abbruch fortsetzt, keine Stellung doppelt rechnet und die Oberfläche den Fortschritt zeigt.
+
+### L5 ⚠ Zugklassen
+- Volle Skala: **Brilliant**, **Kritisch** (der Zug, der den Vorteil sichert oder die Partie entscheidet), **Only Move** (einziger Zug, der die Bewertung hält), **Bester**, **Gut**, **Ungenau**, **Fehler**, **Patzer**, **Verpasst** (Gewinn oder Taktik nicht genutzt), **Buch**.
+- Jede Klasse mit fester Regel über Gewinnchance (wie `accuracy.py`) und MultiPV, dokumentiert in `docs/anforderungen/` und als Testvektoren. Brilliant z. B.: Figurenopfer, bester oder fast bester Zug, Stellung danach nicht schlechter als gut, nicht schon völlig gewonnen.
+- **Fertig, wenn** jede Klasse Testfälle aus echten Stellungen hat und die Verteilung über eine Stichprobe plausibel ist.
+
+### L6 ⚠ Taktik-Motive
+- Erkennung mit python-chess auf der besten Engine-Linie bzw. dem gespielten Zug: **Gabel**, **Fesselung** (absolut und relativ), **Spieß**, **Abzug**, **hängende Figur**, **verpasstes Matt**, **Grundreihe**, **Greek Gift** (Lxh7+/Lxh2+ mit Springer und Dame), **falsche Abtauschreihenfolge** (Static Exchange Evaluation: andere Reihenfolge hätte Material gewonnen).
+- Je Motiv drei Richtungen: selbst verpasst, vom Gegner übersehen, selbst übersehen (Gegner hat es genutzt). Nuancen speichern (Figur, Ziel, Materialgewinn, Halbzug, Zeit auf der Uhr).
+- **Fertig, wenn** jedes Motiv Testfälle hat und die Auswertung „verpasste Gabeln je 100 Partien“ je Filter liefert.
+
+### L7 Endspiele
+- Endspielbeginn nach Material (keine Damen oder wenig Leichtfiguren, Regel dokumentiert), Typ (Bauern, Turm, Leichtfigur, Dame, gemischt) und Material-Signatur (z. B. „T+B gegen T“).
+- Score je Typ; **Verwertung** (gewonnen bei Bewertung ≥ +2 beim Eintritt) und **Halten** (nicht verloren bei ≤ −2); Vergleich mit dem eigenen Durchschnitt (z. B. „Turmendspiele: 61 % gegenüber 52 % insgesamt“).
+- **Fertig, wenn** die Auswertung „mit Türmen besser?“ als Abfrage mit Filtern läuft.
+
+### L8 Bauernstruktur, Entwicklung und Zeitnot
+- Bauernstruktur: Doppelbauern, isolierte, rückständige Bauern und Bauerninseln je Halbzug; Ereignis nur, wenn der eigene Zug sie verursacht (nicht erzwungen); Zusammenhang mit dem Ergebnis.
+- **Entwicklungszüge:** Zahl unentwickelter Figuren nach Zug 10, Rochade-Zeitpunkt, frühe Damenzüge, mehrfach gezogene Figuren im Opening.
+- **Zeitnot:** Fehler und Patzer nach verbleibender Zeit (z. B. unter 10 % der Grundzeit), Zeitverbrauch je Phase.
+- **Fertig, wenn** jede Kennzahl getestet und über die Filter abrufbar ist.
+
+### L9 Insights-Seite
+- Neue Seite in der App-Leiste: Filterleiste (Zeitkontrollen als Mehrfachauswahl, Zeitraum, Farbe, Konto, Opening), KPI-Leiste, Abschnitte Openings, Fehler und Zugklassen, Taktik, Endspiele, Struktur und Zeit; jeder Wert führt per Drill-down zu den Partien und von dort zur Stellung auf dem Brett (mit Pfeilen aus `Board.svelte`).
+- Design nach `docs/DESIGN.md` und ANFORDERUNGEN 10 (knappe Texte, ohne Seiten-Scrollen auf dem Desktop, Skills `ui-ux-pro-max`, `design-taste-frontend`, `taste-copywriting`); zeigt an, auf wie vielen analysierten Partien eine Zahl beruht.
+- **Fertig, wenn** jede Kennzahl aus L3, L5–L8 mit Filter und Drill-down erreichbar ist.
+
+### L10 Taktik-Puzzles
+- Je Taktik-Thema (aus L6) zuerst gepflegte Musterstellungen mit kurzer Erklärung in der Sprechblase und Pfeilen (Inhalte wie `content/`, mit `validate` geprüft), danach **dasselbe Thema in den eigenen Partien**: Stellungen, in denen man es verpasst oder übersehen hat, als Aufgabe.
+- Lösen wie im Trainer (Zug spielen, Feedback, Tipp); Wiederholung nach dem Verfahren aus C3; erreichbar von der Insights-Seite („Gabeln: 14 verpasst → üben“).
+- **Fertig, wenn** mindestens 5 Themen mit je 5 Musterstellungen und eigene Stellungen aus dem Warehouse spielbar sind.
+
+### L11 KI-Coach
+- Der KI-Chat (F1, `llm.py`) bekommt auf Wunsch eine kompakte Zusammenfassung der Auswertungen (gefiltert wie die Insights-Seite) als Kontext und erklärt Muster mit Beispielpartien; Datenmenge begrenzt, keine Rohdaten.
+- **Fertig, wenn** der Chat auf „Warum verliere ich Turmendspiele?“ mit Zahlen und Links zu eigenen Partien antwortet.
+
+---
+
+## M: Runde 6, Nutzer und Login (21.12.2026, nach L3)
+**Entscheidungen (21.12.2026):** Lokal läuft die App weiter **ohne Login** mit einem automatischen lokalen Nutzer; auf einem Server mit Konten. Anmeldung **hybrid in Stufen:** zuerst E-Mail und Passwort, dann Passkeys als zusätzliche Anmeldeart, mit Mailversand auch Magic-Link und Passwort zurücksetzen; ein Konto kann mehrere Anmeldearten haben. Die Login-Seite bietet „Mit Passkey anmelden“ oder E-Mail und Passwort. Zuerst die Datenbank, dann der Login.
+
+### M1 ⚠ Nutzermodell
+- SQLite über SQLAlchemy mit Alembic-Migrationen (später Postgres ohne Code-Änderung): `users`, `credentials` (Art: Passwort/Passkey), `sessions`, `linked_accounts` (frei verknüpfbar, ohne Nachweis), `user_settings`.
+- Einstellung `OPENING_TRAINER_MODE=local|server`: lokal automatischer Nutzer ohne Login, Server mit Pflicht zur Anmeldung. Die `user_id` ist dieselbe wie im Warehouse (L1).
+- **Fertig, wenn** alle bestehenden Endpunkte im lokalen Modus unverändert funktionieren und im Server-Modus ohne Sitzung 401 liefern.
+
+### M2 Login mit E-Mail und Passwort
+- Registrieren, anmelden, abmelden; Passwort mit argon2id; Sitzung serverseitig, Cookie `HttpOnly`, `Secure`, `SameSite=Lax`; Origin-Prüfung gegen CSRF (an `security.py` anschließen); Ratenbegrenzung bei Fehlversuchen; kein Token im localStorage.
+- Login-Seite im Design der App.
+- **Fertig, wenn** Tests Anmeldung, Abmeldung, falsches Passwort, Ratenbegrenzung und CSRF abdecken.
+
+### M3 Daten je Nutzer, Übernahme
+- Fortschritt (I10), eigene Linien (I6), Maia-Partien und chess.com-Daten je Nutzer; bisheriges `data/progress.json` und die Caches gehen an den lokalen Nutzer; beim ersten Login auf dem Server wird der Fortschritt aus dem Browser übernommen.
+- **Fertig, wenn** zwei Nutzer auf einem Server getrennte Daten sehen und nichts vom bisherigen Fortschritt verloren geht.
+
+### M4 Passkeys
+- WebAuthn (`py_webauthn` im Backend, Browser-API im Frontend); Passkey in den Kontoeinstellungen hinzufügen und entfernen; Anmeldung ohne Passwort.
+- **Fertig, wenn** Anmeldung per Passkey in Chrome und Safari klappt.
+
+### M5 Mailversand
+- Versand über SMTP (Zugang als Umgebungsvariable); Passwort zurücksetzen und Magic-Link mit kurzlebigen Einmal-Token.
+- **Fertig, wenn** beide Abläufe mit einem Test-Mailserver getestet sind.
+
+### M6 Konto exportieren und löschen
+- Export aller Daten eines Nutzers als JSON/ZIP; Löschen entfernt alle Zeilen mit seiner `user_id` aus SQLite und Warehouse (geteilte Bewertungen in `fact_eval` bleiben, sie enthalten keine Personendaten).
+- **Fertig, wenn** nach dem Löschen keine Zeile mit der `user_id` mehr existiert.

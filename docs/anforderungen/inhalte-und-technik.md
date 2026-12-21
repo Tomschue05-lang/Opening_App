@@ -70,6 +70,19 @@ Zusätzlich (seit 19.12.2026) werden die **Pläne** geprüft:
 
 ---
 
+### 9.5 CI/CD-Pipeline ⬜ (Tasks K1–K6)
+- Jede Änderung läuft auf GitHub durch eine Pipeline: Tests mit Coverage-Ratsche (Abdeckung sinkt nie, neuer Code ≥ 80 %), Typen, Build, `validate`, Sicherheit (CodeQL, gitleaks, pip-audit, npm audit), Codequalität (ruff, ESLint, Prettier, Duplikate, toter Code), Rauchtest im Browser, Docker-Image mit Scan.
+- Stufenweise Strenge (Entscheidung des Nutzers, 21.12.2026): Tests, Build, Typen, Sicherheit und `validate` blockieren sofort; Qualitäts-Checks zuerst als Warnung, nach dem Aufräumen (K6) ebenfalls blockierend. Das Repo ist öffentlich. Deploy-Ziel noch offen.
+
+### 9.6 Daten-Warehouse und Insights ⬜ (Tasks L1–L11)
+- Alle Partien und Züge jedes Nutzers in DuckDB (Sternschema, Schlüssel `user_id`), Quellen chess.com, Lichess und PGN-Upload; Konten frei verknüpfbar, ohne Nachweis.
+- Engine-Analyse im Hintergrund in zwei Durchgängen (Tiefe 12, kritische Stellungen Tiefe 18 mit MultiPV 3), Standard die neuesten 500 Partien, wahlweise alle; Server rechnet, der Browser hilft mit.
+- Auswertungen frei filterbar (Zeitkontrollen in jeder Kombination, Zeitraum, Farbe, Opening): Openings und Winrate, Zugklassen (volle Skala mit eigenen Regeln), Taktik-Motive, Endspiele, Bauernstruktur, Entwicklung, Zeitnot. Ergebnis: Insights-Seite mit Drill-down, Taktik-Puzzles (Musterstellungen, dann eigene Partien) und KI-Coach.
+
+### 9.7 Nutzer und Login ⬜ (Tasks M1–M6)
+- Lokal ohne Login (automatischer lokaler Nutzer), auf dem Server mit Konten; Konten und Fortschritt in SQLite, auf dem Server später Postgres.
+- Anmeldung in Stufen: E-Mail und Passwort (argon2id, Sitzung per HttpOnly-Cookie), dann Passkeys, mit Mailversand Magic-Link und Passwort zurücksetzen. Export und Löschen aller Daten eines Nutzers.
+
 ## 12. Nächste Schritte (Vorschlag)
 
 Die Arbeitspakete mit Reihenfolge, Abhängigkeiten und Abnahmekriterien stehen in **[TASKS.md](../TASKS.md)** (Stand 19.12.2026). Die Liste hier bleibt als Überblick:
