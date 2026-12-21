@@ -57,6 +57,10 @@ jobs:
       - name: Backend installieren
         run: uv sync --locked --no-dev
       - name: Server starten
+        env:
+          OPENING_TRAINER_DATA: ${{ runner.temp }}/e2e/daten
+          OPENING_TRAINER_CACHE: ${{ runner.temp }}/e2e/cache
+          OPENING_TRAINER_OFFLINE: "1"
         run: |
           nohup uv run --no-dev trainer --no-browser --port 8000 > server.log 2>&1 &
           for i in $(seq 1 60); do
