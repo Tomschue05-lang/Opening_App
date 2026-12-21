@@ -9,6 +9,7 @@ export function storeSize(store: Store): number {
     Object.keys(store.variations).length +
     Object.keys(store.activity).length +
     store.games.length +
+    Object.keys(store.puzzles.stats).length +
     store.rating.overall.games +
     Object.keys(store.rating.perOpening).length
   );

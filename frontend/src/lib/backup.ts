@@ -40,6 +40,7 @@ export function isEmptyStore(store: Store): boolean {
     Object.keys(store.variations).length === 0 &&
     Object.keys(store.activity).length === 0 &&
     store.games.length === 0 &&
+    Object.keys(store.puzzles.stats).length === 0 &&
     store.rating.overall.games === 0 &&
     Object.keys(store.rating.perOpening).length === 0
   );

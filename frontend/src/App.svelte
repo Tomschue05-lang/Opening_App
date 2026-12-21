@@ -14,6 +14,7 @@
   import LicensesPage from './pages/LicensesPage.svelte';
   import InsightsPage from './pages/InsightsPage.svelte';
   import MixedPick from './pages/MixedPick.svelte';
+  import PuzzlePage from './pages/PuzzlePage.svelte';
   import RestoreBanner from './components/RestoreBanner.svelte';
   import AppBar from './components/AppBar.svelte';
   import StreakFlames from './components/StreakFlames.svelte';
@@ -37,7 +38,7 @@
 <AppBar>{#snippet extra()}<StreakFlames />{/snippet}</AppBar>
 <RestoreBanner />
 <div class="main">
-<main class="band" class:wide={r.page === 'train' || r.page === 'mixed' || r.page === 'review' || r.page === 'learn' || r.page === 'perfect' || r.page === 'play' || r.page === 'analyse'}>
+<main class="band" class:wide={r.page === 'train' || r.page === 'mixed' || r.page === 'review' || r.page === 'learn' || r.page === 'perfect' || r.page === 'play' || r.page === 'analyse' || (r.page === 'puzzles' && r.go)}>
   {#if r.page === 'login' || auth.status === 'anon'}
     {#if auth.status === 'anon'}<LoginPage />{/if}
   {:else if !ready}
@@ -70,6 +71,8 @@
     <LicensesPage />
   {:else if r.page === 'insights' || r.page === 'insight'}
     <InsightsPage query={r.query} opening={r.page === 'insight' ? r.opening : undefined} color={r.page === 'insight' ? r.color : undefined} />
+  {:else if r.page === 'puzzles'}
+    {#key `${r.go ? 'go' : 'pick'}:${r.ids?.join(',') ?? ''}`}<PuzzlePage ids={r.ids} go={r.go} />{/key}
   {:else if r.page === 'pick'}
     <MixedPick initial={r.ids} />
   {/if}

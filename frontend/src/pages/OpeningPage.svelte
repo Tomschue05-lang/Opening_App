@@ -98,6 +98,7 @@
       <a class="btn pri" href="#/mixed/{opening.id}">Gemischt üben</a>
       {#if hasNew}<a class="btn" href="#/lernen/{opening.id}">Neu lernen</a>{/if}
       <a class="btn" href="#/perfect/{opening.id}">Perfektionieren</a>
+      <a class="btn" href="#/puzzles/go/{opening.id}">Puzzles</a>
       {#if weak.length}<button onclick={practiceWeak}>Schwachstellen üben ({weak.length})</button>{/if}
       <button onclick={playMaia}>Gegen Maia</button>
     </div>

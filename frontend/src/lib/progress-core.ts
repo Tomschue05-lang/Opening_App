@@ -1,6 +1,7 @@
 // Reine Logik für den Fortschritt (ohne Svelte-Runes, ohne Browser-Zugriff), damit vitest sie direkt testet.
 
 import { normalizeActivity } from './activity-core';
+import { emptyPuzzleData, trimStats, type PuzzleData, type PuzzleStat } from './puzzle-core';
 
 export const KEY_V1 = 'opening-trainer-v1';
 export const KEY_V2 = 'opening-trainer-v2';
@@ -67,6 +68,8 @@ export interface Settings {
   partienWeak: boolean;
   /** Neu lernen (I7): höchstens so viele nie geübte Linien pro Kalendertag */
   learnPerDay: number;
+  /** Opening-Puzzles: gewählte Openings */
+  puzzleSelection: string[];
 }
 
 export interface Store {
@@ -81,6 +84,8 @@ export interface Store {
   games: GameRecord[];
   /** IDs chess.com-Partien, deren Abweichung schon als Schwachstelle gebucht ist (I5, höchstens 2000) */
   bookedGames: string[];
+  /** Opening-Puzzles: Ergebnisse je Stellung, Serie und Tageszähler */
+  puzzles: PuzzleData;
 }
 
 export interface Run {
@@ -105,10 +110,11 @@ export function defaultStore(): Store {
     activity: {},
     learn: { day: '', n: 0 },
     variations: {},
-    settings: { bothSides: false, showEngine: true, showEval: true, sound: true, mixedSelection: [], maiaElo: 1500, maiaMode: 'free', extraPlies: 3, playSide: 'w', playSelection: [], partienWeak: true, learnPerDay: 3 },
+    settings: { bothSides: false, showEngine: true, showEval: true, sound: true, mixedSelection: [], maiaElo: 1500, maiaMode: 'free', extraPlies: 3, playSide: 'w', playSelection: [], partienWeak: true, learnPerDay: 3, puzzleSelection: [] },
     rating: { overall: newRating(), perOpening: {} },
     games: [],
     bookedGames: [],
+    puzzles: emptyPuzzleData(),
   };
 }
 
@@ -165,6 +171,27 @@ function normalizeRecord(x: unknown): VariationRecord {
   return rec;
 }
 
+const count = (x: unknown): number => Math.max(0, Math.floor(num(x) ?? 0));
+
+/** Puzzle-Statistik sicher neu aufbauen; kaputte Einträge fallen weg, höchstens 2000 bleiben. */
+function normalizePuzzles(x: unknown): PuzzleData {
+  const out = emptyPuzzleData();
+  if (!isObj(x)) return out;
+  const stats: Record<string, PuzzleStat> = {};
+  if (isObj(x.stats)) {
+    for (const [k, v] of Object.entries(x.stats)) {
+      if (!isObj(v) || count(v.n) === 0 || typeof v.last !== 'string') continue;
+      stats[k] = { n: count(v.n), ok: Math.min(count(v.n), count(v.ok)), last: v.last, again: v.again === true };
+    }
+  }
+  out.stats = trimStats(stats);
+  out.streak = count(x.streak);
+  out.best = Math.max(count(x.best), out.streak);
+  const t = x.today;
+  if (isObj(t) && typeof t.day === 'string') out.today = { day: t.day, n: count(t.n), ok: Math.min(count(t.n), count(t.ok)) };
+  return out;
+}
+
 /** Ein gespeichertes v2-Objekt gegen Standardwerte auffüllen. */
 export function normalize(raw: unknown): Store {
   const d = defaultStore();
@@ -182,7 +209,10 @@ export function normalize(raw: unknown): Store {
     },
     games: Array.isArray(r.games) ? r.games.slice(-MAX_GAMES) : [],
     bookedGames: Array.isArray(r.bookedGames) ? r.bookedGames.filter((x) => typeof x === 'string').slice(-2000) : [],
+    puzzles: normalizePuzzles(r.puzzles),
   };
+  const sel: unknown = out.settings.puzzleSelection;
+  out.settings.puzzleSelection = Array.isArray(sel) ? sel.filter((x): x is string => typeof x === 'string').slice(0, 2000) : [];
   if (isObj(r.variations)) for (const [k, v] of Object.entries(r.variations)) out.variations[k] = normalizeRecord(v);
   return out;
 }

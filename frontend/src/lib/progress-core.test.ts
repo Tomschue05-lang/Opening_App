@@ -260,3 +260,35 @@ describe('Robustheit (O2)', () => {
     expect(s.variations['a/b'].step).toBe(2);
   });
 });
+
+describe('Opening-Puzzles im Store', () => {
+  it('Standardwerte, auch für alte Stände ohne Felder und aus v1', () => {
+    const empty = { stats: {}, best: 0, streak: 0, today: { day: '', n: 0, ok: 0 } };
+    for (const s of [defaultStore(), normalize({ v: 2 }), migrate({ stars: {} })]) {
+      expect(s.puzzles).toEqual(empty);
+      expect(s.settings.puzzleSelection).toEqual([]);
+    }
+  });
+  it('normalize verwirft kaputte Einträge', () => {
+    const s = normalize({
+      v: 2,
+      settings: { puzzleSelection: ['pirc', 7, null] },
+      puzzles: {
+        stats: { a: { n: 3, ok: 9, last: '2026-12-01', again: 'ja' }, b: 5, c: { n: 0, last: 'd' }, d: { n: 1 } },
+        streak: 4,
+        best: 'x',
+        today: { day: '2026-12-21', n: 2, ok: -1 },
+      },
+    });
+    expect(s.settings.puzzleSelection).toEqual(['pirc']);
+    expect(s.puzzles).toEqual({ stats: { a: { n: 3, ok: 3, last: '2026-12-01', again: false } }, streak: 4, best: 4, today: { day: '2026-12-21', n: 2, ok: 0 } });
+    expect(normalize({ v: 2, settings: { puzzleSelection: 'x' }, puzzles: 3 }).settings.puzzleSelection).toEqual([]);
+  });
+  it('höchstens 2000 Einträge', () => {
+    const stats = Object.fromEntries(Array.from({ length: 2005 }, (_, i) => [`k${i}`, { n: 1, ok: 1, last: i < 5 ? '2026-01-01' : '2026-02-01', again: false }]));
+    const s = normalize({ v: 2, puzzles: { stats } });
+    expect(Object.keys(s.puzzles.stats).length).toBe(2000);
+    expect(s.puzzles.stats.k0).toBeUndefined();
+    expect(s.puzzles.stats.k5).toBeDefined();
+  });
+});
