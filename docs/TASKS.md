@@ -103,48 +103,49 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | L1 | ⚠ Warehouse (DuckDB): Schema, lokaler Nutzer, Import der chess.com-Partien und Züge | – | L | ✅ |
 | L2 | Lichess-Import und PGN-Upload ins Warehouse | L1 | M | ✅ |
 | L3 | Opening-Auswertungen: Winrate nach Opening, Farbe, Zeitkontrollen (frei kombinierbar), Elo-Abstand, Zeitraum | L1 | M | ✅ |
-| L4 | ⚠ Analyse-Worker: Hintergrund, zwei Durchgänge, Bewertungs-Cache, Browser hilft mit | L1 | L | ⬜ |
+| L4 | ⚠ Analyse-Worker: Hintergrund, zwei Durchgänge, Bewertungs-Cache, Browser hilft mit | L1 | L | ⬜ in Arbeit (mit P3) |
 | L5 | ⚠ Zugklassen: volle Skala mit dokumentierten Regeln | L4 | M | ⬜ |
 | L6 | ⚠ Taktik-Motive: verpasst und übersehen, inkl. Greek Gift und falscher Abtauschreihenfolge | L4, L5 | L | ⬜ |
 | L7 | Endspiele: Typen, Score, Verwertung und Halten | L4 | M | ⬜ |
 | L8 | Bauernstruktur, Entwicklung und Zeitnot | L4 | M | ⬜ |
-| L9 | Insights-Seite mit Filtern und Drill-down bis zur Stellung | L3 | L | ⬜ |
+| L9 | Insights-Seite mit Filtern und Drill-down bis zur Stellung | L3 | L | ⬜ in Arbeit |
 | L10 | Taktik-Puzzles: Themen mit erklärten Musterstellungen, dann dasselbe Thema in den eigenen Partien | L6, L9 | L | ⬜ |
 | L11 | KI-Coach: Auswertungen als Kontext für den KI-Chat | L3, L6 | M | ⬜ |
 | **M** | **Runde 6: Nutzer und Login (21.12.2026, nach L3)** | | | |
 | M1 | ⚠ Nutzermodell in SQLite (SQLAlchemy, Alembic), Modus lokal/Server, verknüpfte Konten | L1 | M | ✅ |
-| M2 | Login mit E-Mail und Passwort, Sitzung per Cookie | M1 | M | ⬜ |
+| M2 | Login mit E-Mail und Passwort, Sitzung per Cookie | M1 | M | 🟡 auf `feature/m2-login` |
 | M3 | Fortschritt, eigene Linien und Partien je Nutzer; Übernahme der bisherigen Daten | M1 | M | ⬜ |
 | M4 | Passkeys als zusätzliche Anmeldeart | M2 | M | ⬜ |
 | M5 | Mailversand: Passwort zurücksetzen, Magic-Link | M2 | M | ⬜ |
 | M6 | Konto exportieren und löschen (DSGVO) | M3 | S | ⬜ |
 | **N** | **Runde 7: Design vereinheitlichen (21.12.2026)** | | | |
-| N1 | Komponenten vereinheitlichen: Buttons, Karten, Eingabefelder, Abstände, Farben aus einer Quelle | J5 | M | 🟡 N1a und N1c in `main`, N1b (Trainings-/Spielseite) auf `feature/n1b-train-play` |
+| N1 | Komponenten vereinheitlichen: Buttons, Karten, Eingabefelder, Abstände, Farben aus einer Quelle | J5 | M | ✅ |
 | N2 | Seitenwechsel und Seitenanimationen einheitlich und ruhig | N1 | M | ✅ |
+| N3 | Restliche Tokens: `--flame-core`, `--font-mono`, aktiver Zustand für Filter-Pillen, Breakpoints auf 600/760/1024/1100 | N1 | S | ⬜ in Arbeit |
 | **O** | **Runde 7: Funde aus den Audits A–J (21.12.2026)** | | | |
 | O1 | Wertung gegen Maia: Engine-Ausfall, Matt, Analyse-Link, Opening-Name, Datum, kein Zufallszug | D4–D6 | M | ✅ |
 | O2 | Robustheit: Import härten, Router, Maia-Neuversuch, Wiederholen zählt einmal pro Tag, Zähler am Reiter, toter Code | – | M | ✅ |
 | O3 | Kleine Sicherheitslücken: String-Grenzen, Body-Limit vor dem Parsen, `/docs` aus, `.env*` ignorieren, Chat-Gleichzeitigkeit, Spoiler im Wiederholen-Chat | G5 | S | ✅ |
 | O4 | Meine Partien: Analyse-Link, lokale Tage im Filter, kein Sync bei jedem Filterwechsel, Duplikate | H7, I9 | S | ✅ |
-| O5 | Doku-Abgleich: ⬜→✅ in den Anforderungen, G1/G2/H3 gegen J2/E5, Kacheln ohne „zuletzt …“ seit J4 | – | S | ⬜ |
+| O5 | Doku-Abgleich: ⬜→✅ in den Anforderungen, G1/G2/H3 gegen J2/E5, Kacheln ohne „zuletzt …“ seit J4 | – | S | ✅ |
 | O6 | E2E-Test mit eigenen Datenordnern statt `data/` (überschreibt sonst `data/progress.json`) | K4 | S | ✅ |
 | O7 | Fortschritts-Spiegel: Backend-Stand nicht durch fast leeren Browser-Stand ersetzen, `v==2` prüfen, `.bak` vor dem Überschreiben | I10 | S | ✅ |
 | O8 | Falscher-Zug-Erklärung: Engine-Auftrag nicht verdrängen, höchstens 400 ms gesamt | I4 | S | ✅ |
-| O9 | Kleinkram aus Audit I–J: Mindestanteil 10 % je Zweig, Tabs für Lernen/Analyse, Aktivitätsraster per Tastatur, Antwortlinien 4–6 Halbzüge, Speicher-Memo begrenzen | I6, I11, I14 | S | ⬜ |
+| O9 | Kleinkram aus Audit I–J: Mindestanteil 10 % je Zweig, Tabs für Lernen/Analyse, Aktivitätsraster per Tastatur, Antwortlinien 4–6 Halbzüge, Speicher-Memo begrenzen | I6, I11, I14 | S | ✅ |
 | T1 | Testabdeckung: `stats.py` und `cli.py` (je 99 %), Ratsche 79 → 87 % | K1 | S | ✅ |
 | **P** | **Runde 7: Betrieb, Sicherheit und Recht für die Webanwendung (aus dem Architektur-Review, 21.12.2026)** | | | |
 | P1 | Server-Härtung: Security-Header und CSP, Body-Limit, Startprüfungen des Server-Modus, Fehler ohne Interna | M1 | M | ⬜ |
 | P2 | Rate-Limits und Kontingente in der Datenbank (Chat, Sync, Upload, Analyse, Login) | M2 | M | ⬜ |
-| P3 | ⚠ Job-System: Tabelle `jobs` mit Lease, eigener Worker-Prozess als einziger DuckDB-Schreiber, fair zwischen Nutzern | L1 | M | ⬜ |
-| P4 | Logging, `/healthz`/`/readyz`, Fehlertracking ohne personenbezogene Daten | – | M | ⬜ |
+| P3 | ⚠ Job-System: Tabelle `jobs` mit Lease, eigener Worker-Prozess als einziger DuckDB-Schreiber, fair zwischen Nutzern | L1 | M | ⬜ in Arbeit (mit L4) |
+| P4 | Logging, `/healthz`/`/readyz`, Fehlertracking ohne personenbezogene Daten | – | M | ⬜ in Arbeit |
 | P5 | Backups und geübte Wiederherstellung (SQLite, DuckDB) | L1, M1 | S | ⬜ |
 | P6 | Impressum und Datenschutzerklärung, Verzeichnis der Verarbeitung, Abwägung beim freien Verknüpfen | – | S | ⬜ |
-| P7 | Lizenz-Seite in der App, Quellcode-Link des ausgelieferten Commits, Lizenzprüfung aus der SBOM | K0, K5 | S | ⬜ |
+| P7 | Lizenz-Seite in der App, Quellcode-Link des ausgelieferten Commits, Lizenzprüfung aus der SBOM | K0, K5 | S | ⬜ in Arbeit |
 | P8 | Postgres-Umzug mit Zählprüfung | M1, K7 | M | ⬜ |
-| P9 | Ein Client für chess.com und Lichess: Sperre, Token-Bucket, Backoff, Circuit-Breaker | – | S | ⬜ |
+| P9 | Ein Client für chess.com und Lichess: Sperre, Token-Bucket, Backoff, Circuit-Breaker | – | S | ⬜ in Arbeit |
 | P10 | Aufbewahrung und Löschkonzept (Fristen, nächtliche GC, DuckDB-CHECKPOINT) | M6, P5 | S | ⬜ |
 | P11 | Meine Partien liest aus dem Warehouse (ein Datenweg) | L1, L2 | M | ⬜ |
-| P12 | ⚠ Spike: Engine-Durchsatz und Kosten (WASM über Node gegen natives Stockfish) | – | S | ⬜ |
+| P12 | ⚠ Spike: Engine-Durchsatz und Kosten (WASM über Node gegen natives Stockfish) | – | S | ✅ (Bericht `docs/spikes/p12-engine.md`) |
 | P13 | Admin-CLI und Widerspruch Dritter (Sperrliste von Plattform-Namen) | M1 | S | ⬜ |
 | **Q** | **Ideen zu den Insights (Vorschläge, noch nicht entschieden)** | | | |
 | Q1 | Eigener Eröffnungsbaum aus den eigenen Partien mit Score je Zug | L3 | M | ⬜ |
@@ -1092,6 +1093,11 @@ Drei Prüfungen haben A–J gegen den Code abgeglichen. Alle Tasks sind im Kern 
 - **L2/O3:** Body-Limit für `/api/warehouse/upload` auf 21 MB angehoben (Upload erlaubt 20 MB). Upload ohne `TimeControl` hat die Zeitklasse `unknown`; Lichess-Klassen stehen in `dim_time_control.platform_class`.
 - **Für M2/M3 offen (aus M1):** Login-Endpunkte, Cookie-Flags, `last_seen_at`, Origin-Pflicht bei schreibenden Anfragen im Server-Modus, Daten (`progress.json`, eigene Linien, chess.com-Endpunkte) je `user_id`, `import_after_sync` mit dem angemeldeten Nutzer, Migrationen gegen Postgres in der CI.
 - **Aufräumen später:** `warehouse/ingest.py` (L2) und `importer.py` (L1) zusammenlegen.
+
+### Notizen zum Merge vom 21.12.2026 (vorschau/2026-12-21-e → `main`, cb3b7eb)
+- **K5:** Trivy prüft das Image nur noch auf Schwachstellen (`scanners: vuln`). Der Secret-Scan meldete Muster in Docstrings des anthropic-SDK als CRITICAL (Fehlalarm). Secrets im Repo prüft gitleaks. Bei Fehlern schreibt der Job jeden Fund als Annotation (öffentlich lesbar).
+- **P12 → L4:** natives SF19 per python-chess, Prozesse à Threads=1; Browser-Werte (WASM lite) nicht in `fact_eval`. Offen: Bezug des nativen Binaries (Download oder Docker-Image).
+- **M2 offen:** Client-IP hinter Proxy (`--proxy-headers`), Aufräumen abgelaufener Sitzungen, Button „Überall abmelden“ (Konto-Seite), E2E-Test im Server-Modus, CSRF-Pflicht dokumentieren. Abweichungen: Passwort ≥ 12 Zeichen (Review), doppelte E-Mail → 409, Registrierung bis M5 zu.
 
 ## P: Runde 7, Betrieb, Sicherheit und Recht
 Aus dem Architektur-Review; nötig, bevor die App öffentlich als Webanwendung läuft. Details je Task stehen im Review-Text oben (Nachträge) und werden beim Start der Task ausgeschrieben. **Entscheidung Tom (21.12.2026):** Die chess.com-Sounds bleiben im Repo, obwohl es öffentlich ist (Risiko S11 bleibt dokumentiert).
