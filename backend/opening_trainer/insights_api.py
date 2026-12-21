@@ -9,7 +9,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Path, Query
 
 from .warehouse import WarehouseLocked, endgames, get_warehouse, move_classes, queries, structure, tactic_facts, users
 
@@ -180,3 +180,36 @@ def get_time(
                "time_trouble_games": {"with": {"games": 0, "score": None}, "without": {"games": 0, "score": None}},
                "timeouts": {"lost": 0, "won": 0, "losses": 0, "lost_share_of_losses": None}}
     return {"filters": f.as_json(), **res}
+
+
+# ───────── Eine Partie zum Durchgehen (L9c)
+
+
+@router.get("/game/{game_key:path}")
+def get_game(
+    game_key: Annotated[str, Path(min_length=1, max_length=200)],
+    user: Annotated[users.User, Depends(users.current_user)],
+):
+    """Eine eigene Partie mit allen Zügen (SAN/UCI) für die Analyse-Seite; fremde oder unbekannte 404.
+
+    Wie ``/games`` ohne Gegnernamen. Zugklassen und Taktik-Motive liefert ``/api/analysis/game/{key}/moves``.
+    """
+    def run(cur, uid):
+        row = cur.execute(
+            "SELECT game_key, end_local, color, result, my_rating, opp_rating, time_class, opening, book_exit_ply, "
+            "url, platform FROM v_game WHERE user_id = ? AND game_key = ?", [uid, game_key]).fetchone()
+        if row is None:
+            return None
+        moves = cur.execute(
+            "SELECT ply, color, by_me, san, uci FROM fact_move WHERE user_id = ? AND game_key = ? ORDER BY ply",
+            [uid, game_key]).fetchall()
+        k, end, color, result, my, opp, tc, op, bx, url, plat = row
+        return {"game_key": k, "date": end.date().isoformat() if end else None, "color": color, "result": result,
+                "my_rating": my, "opp_rating": opp, "time_class": tc, "opening": op,
+                "book_exit_move": None if bx is None else bx // 2 + 1, "url": url, "platform": plat,
+                "moves": [{"ply": p, "color": c, "by_me": me, "san": s, "uci": u} for p, c, me, s, u in moves]}
+
+    res = _run(run, queries.Filters((), None, None, None, (), None, None), user)
+    if res is None:
+        raise HTTPException(404, "Partie nicht gefunden")
+    return res

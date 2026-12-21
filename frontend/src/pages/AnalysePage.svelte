@@ -1,6 +1,6 @@
 <script lang="ts">
   // Partie durchgehen (Task I9): Zugliste, Stockfish-Bewertung je Stellung, Fehler markiert, Theorie-Ende.
-  import { onDestroy, onMount } from 'svelte';
+  import { onDestroy, onMount, untrack } from 'svelte';
   import type { Key } from '@lichess-org/chessground/types';
   import Board from '../components/Board.svelte';
   import EvalBar from '../components/EvalBar.svelte';
@@ -8,6 +8,8 @@
   import BoardNav from '../components/BoardNav.svelte';
   import MoveTable, { type MoveRow } from '../components/MoveTable.svelte';
   import { ANALYSIS_EVENT, loadAnalysisGame, type AnalysisGame } from '../lib/analysis-game';
+  import { CLASS_LABEL, loadGameByKey } from '../lib/analysis-remote';
+  import { toApiError, type ApiError } from '../lib/api';
   import { de, moveNo, pvToSan, lineText } from '../lib/chess';
   import { engine, fmtScore, type Analysis } from '../lib/engine';
   import { fetchLine } from '../lib/opening-name';
@@ -15,7 +17,13 @@
   import type { Shape } from '../lib/shapes';
   import { nullFen, requestThreat, type ThreatResult } from '../lib/threat';
 
-  let game = $state<AnalysisGame | null>(loadAnalysisGame());
+  let { gameKey }: { gameKey?: string } = $props();
+
+  // Mit Kennung (#/analyse/<key>) lädt die Seite die Partie per API, sonst aus dem Speicher (Maia, „Zur Analyse“).
+  let game = $state<AnalysisGame | null>(untrack(() => (gameKey ? null : loadAnalysisGame())));
+  let loading = $state(untrack(() => !!gameKey));
+  let loadErr = $state<ApiError | null>(null);
+  let ac: AbortController | undefined;
   const pos = $derived(game ? positionsOf(game.moves) : { fens: [], sans: [], ucis: [] });
   const n = $derived(pos.sans.length);
 
@@ -27,8 +35,27 @@
   let progress = $state(0);
   let runId = 0;
 
-  function reset() {
-    game = loadAnalysisGame();
+  async function reset() {
+    ac?.abort();
+    if (gameKey) {
+      ac = new AbortController();
+      const signal = ac.signal;
+      loading = true;
+      loadErr = null;
+      try {
+        const g = await loadGameByKey(gameKey, signal);
+        if (signal.aborted) return;
+        game = g;
+      } catch (e) {
+        if (signal.aborted) return;
+        game = null;
+        loadErr = toApiError(e);
+      } finally {
+        if (!signal.aborted) loading = false;
+      }
+    } else {
+      game = loadAnalysisGame();
+    }
     cur = Math.min(game?.startPly ?? positionsOf(game?.moves ?? []).sans.length, positionsOf(game?.moves ?? []).sans.length);
     results = [];
     theoryEnd = null;
@@ -97,19 +124,24 @@
     return u ? [u.slice(0, 2) as Key, u.slice(2, 4) as Key] : undefined;
   });
   const review = $derived(cur > 0 ? reviews[cur - 1] : undefined);
-  const bad = $derived(review && (review.kind === 'inacc' || review.kind === 'mistake' || review.kind === 'blunder'));
+  // Zugklassen aus dem Warehouse (L5) haben Vorrang vor der Browser-Rechnung, solange die Partie per Kennung geladen ist.
+  const note = $derived(cur > 0 ? game?.notes?.[cur - 1] : undefined);
+  const NOTE_BAD = ['inaccuracy', 'mistake', 'blunder', 'missed'];
+  const bad = $derived(note?.cls ? NOTE_BAD.includes(note.cls) : review && (review.kind === 'inacc' || review.kind === 'mistake' || review.kind === 'blunder'));
+  const betterUci = $derived(note?.cls ? (bad ? note.best : undefined) : review?.better);
   const betterSan = $derived.by(() => {
-    if (!review?.better || !bad) return '';
-    const m = pvToSan(pos.fens[cur - 1], [review.better], 1)[0];
+    if (!betterUci || !bad) return '';
+    const m = pvToSan(pos.fens[cur - 1], [betterUci], 1)[0];
     return m ? de(m.san) : '';
   });
-
+  const tone = (c: string): string => (c === 'inaccuracy' || c === 'missed' ? 'inacc' : c === 'mistake' || c === 'blunder' ? c : c === 'book' ? 'book' : 'good');
+  const noteMark: Record<string, string> = { inaccuracy: '?!', mistake: '?', blunder: '??', missed: '?!', brilliant: '!!' };
   const shapes = $derived.by<Shape[]>(() => {
     const out: Shape[] = [];
     const b = here?.lines[0]?.pv[0];
     if (b) out.push({ orig: b.slice(0, 2), dest: b.slice(2, 4), color: 'blue' });
-    if (bad && review?.better) {
-      const u = review.better;
+    if (bad && betterUci) {
+      const u = betterUci;
       out.push({ orig: u.slice(0, 2), dest: u.slice(2, 4), color: 'green' });
     }
     const t = threat?.arrow;
@@ -190,7 +222,15 @@
 
 <svelte:window onkeydown={onkey} />
 
-{#if !game || !n}
+{#if loading}
+  <section class="empty" role="status"><p>Partie wird geladen …</p></section>
+{:else if loadErr}
+  <section class="empty">
+    <h2>Partie nicht geladen</h2>
+    <p>{loadErr.kind === 'not_found' ? 'Diese Partie gibt es nicht in deinen Partien.' : loadErr.message}</p>
+    <div class="go-on"><a class="btn pri" href="#/insights">Zu den Insights</a><a class="btn" href="#/partien">Meine Partien</a></div>
+  </section>
+{:else if !game || !n}
   <section class="empty">
     <h2>Keine Partie zum Analysieren</h2>
     <p>Spiele eine Partie gegen Maia oder öffne eine aus „Meine Partien“.</p>
@@ -218,9 +258,14 @@
       <section class="side">
         <OpeningName moves={pos.sans} ply={cur} />
         <div class="verdict" class:warn={bad}>
-          {#if review}
+          {#if note?.cls}
+            <b class="k {tone(note.cls)}">{de(pos.sans[cur - 1])}: {CLASS_LABEL[note.cls] ?? note.cls}</b>
+            {#if betterSan}<span class="muted">Besser war {betterSan}.</span>{/if}
+            {#if note.tactic}<span class="tac">{note.tactic}</span>{/if}
+          {:else if review}
             <b class="k {review.kind}">{de(pos.sans[cur - 1])}: {KIND_LABEL[review.kind]}</b>
             {#if betterSan}<span class="muted">Besser war {betterSan}.</span>{/if}
+            {#if note?.tactic}<span class="tac">{note.tactic}</span>{/if}
           {:else if cur === 0}
             <span class="muted">Grundstellung. Mit ← und → durch die Partie gehen.</span>
           {:else}
@@ -241,7 +286,9 @@
           <MoveTable {rows} {cur} onpick={go} label="Zugliste" empty="">
             {#snippet after(m)}
               {@const rv = reviews[m.i]}
-              {#if rv && mark[rv.kind]}<i class="m {rv.kind}" title={KIND_LABEL[rv.kind]}>{mark[rv.kind]}</i>{/if}
+              {@const nt = game?.notes?.[m.i]}
+              {#if nt?.cls && noteMark[nt.cls]}<i class="m {tone(nt.cls)}" title={CLASS_LABEL[nt.cls]}>{noteMark[nt.cls]}</i>
+              {:else if !nt?.cls && rv && mark[rv.kind]}<i class="m {rv.kind}" title={KIND_LABEL[rv.kind]}>{mark[rv.kind]}</i>{/if}
               {#if theoryEnd === m.i}<i class="m th" title="Hier endet die Theorie">⎯</i>{/if}
             {/snippet}
           </MoveTable>
@@ -279,6 +326,8 @@
   .k { font-size: var(--t-base); }
   .k.best, .k.good { color: var(--good); }
   .k.inacc { color: var(--warn); }
+  .k.book { color: var(--mute); }
+  .tac { font-size: var(--t-s); color: var(--bad); font-weight: 600; }
   .k.mistake, .k.blunder { color: var(--bad); }
   .evh { display: flex; align-items: baseline; gap: var(--s-3); flex-wrap: wrap; }
   .evn { font: 700 1.5rem var(--font-head); font-variant-numeric: tabular-nums; }

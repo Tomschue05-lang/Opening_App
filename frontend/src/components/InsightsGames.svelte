@@ -1,6 +1,6 @@
 <script lang="ts">
   // Partienliste je Opening (L9b): neueste zuerst, 50 je Seite, „Mehr laden“. Link zur Partie auf der Plattform.
-  // „Durchgehen“ fehlt bewusst: Die Analyse-Seite lädt nur Partien aus dem Speicher des Browsers, nicht per Kennung.
+  // „Durchgehen“ öffnet die Partie auf der Analyse-Seite per Kennung (#/analyse/<game_key>, L9c).
   import { toApiError, type ApiError } from '../lib/api';
   import { insightsApi } from '../lib/insights-api';
   import type { Color, InsightFilters } from '../lib/insights-filters';
@@ -67,7 +67,7 @@
             <th scope="col" class="n" title="Deine Wertung · Wertung des Gegners">Elo</th>
             <th scope="col">Zeit</th>
             <th scope="col" class="n" title="Zug, in dem die Partie das Buch verlässt">Buch bis</th>
-            <th scope="col"><span class="sr-only">Partie öffnen</span></th>
+            <th scope="col"><span class="sr-only">Partie durchgehen oder öffnen</span></th>
           </tr>
         </thead>
         <tbody>
@@ -81,6 +81,7 @@
               <td>{timeClassLabel(g.time_class)}</td>
               <td class="n">{g.book_exit_move ?? '–'}</td>
               <td class="go">
+                <a href={`#/analyse/${encodeURIComponent(g.game_key)}`}>Durchgehen<span class="sr-only"> (Partie vom {fmtDate(g.date)})</span></a>
                 {#if url}
                   <a href={url} target="_blank" rel="noopener noreferrer">Öffnen<span class="sr-only"> (neuer Tab, {g.platform === 'lichess' ? 'Lichess' : 'chess.com'})</span></a>
                 {/if}
@@ -170,6 +171,10 @@
   }
   .go {
     text-align: right;
+    white-space: nowrap;
+  }
+  .go a + a {
+    margin-left: var(--s-3);
   }
   .go a {
     color: var(--acc);
