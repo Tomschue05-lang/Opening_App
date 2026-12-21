@@ -39,3 +39,10 @@ data/local-user.json
 
 # Konten-Datenbank (M1): SQLite mit WAL
 data/accounts.sqlite*
+
+# P5: Backups und alle lokalen Datenbanken (personenbezogene Daten, Repo ist öffentlich)
+data/backups/
+data/.restore-*/
+data/*.sqlite*
+data/*.duckdb*
+data/*.db
