@@ -103,12 +103,12 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | L1 | ⚠ Warehouse (DuckDB): Schema, lokaler Nutzer, Import der chess.com-Partien und Züge | – | L | ✅ |
 | L2 | Lichess-Import und PGN-Upload ins Warehouse | L1 | M | ✅ |
 | L3 | Opening-Auswertungen: Winrate nach Opening, Farbe, Zeitkontrollen (frei kombinierbar), Elo-Abstand, Zeitraum | L1 | M | ✅ |
-| L3b | Opening-Filter in den Auswertungen, Partienliste je Opening (ohne Gegnernamen), chess.com-Sync ins Warehouse per API | L3 | S | 🟡 auf `feature/l3b-insights-api` |
-| L4 | ⚠ Analyse-Worker: Hintergrund, zwei Durchgänge, Bewertungs-Cache, Browser hilft mit | L1 | L | 🟡 auf `feature/l4-analyse-worker` |
-| L5 | ⚠ Zugklassen: volle Skala mit dokumentierten Regeln | L4 | M | ⬜ in Arbeit |
-| L6 | ⚠ Taktik-Motive: verpasst und übersehen, inkl. Greek Gift und falscher Abtauschreihenfolge | L4, L5 | L | ⬜ |
-| L7 | Endspiele: Typen, Score, Verwertung und Halten | L4 | M | ⬜ |
-| L8 | Bauernstruktur, Entwicklung und Zeitnot | L4 | M | ⬜ |
+| L3b | Opening-Filter in den Auswertungen, Partienliste je Opening (ohne Gegnernamen), chess.com-Sync ins Warehouse per API | L3 | S | ✅ |
+| L4 | ⚠ Analyse-Worker: Hintergrund, zwei Durchgänge, Bewertungs-Cache, Browser hilft mit | L1 | L | ✅ |
+| L5 | ⚠ Zugklassen: volle Skala mit dokumentierten Regeln | L4 | M | ✅ |
+| L6 | ⚠ Taktik-Motive: verpasst und übersehen, inkl. Greek Gift und falscher Abtauschreihenfolge | L4, L5 | L | ⬜ in Arbeit |
+| L7 | Endspiele: Typen, Score, Verwertung und Halten | L4 | M | ⬜ in Arbeit |
+| L8 | Bauernstruktur, Entwicklung und Zeitnot | L4 | M | ⬜ in Arbeit |
 | L9 | Insights-Seite mit Filtern und Drill-down bis zur Stellung | L3 | L | ✅ |
 | L10 | Taktik-Puzzles: Themen mit erklärten Musterstellungen, dann dasselbe Thema in den eigenen Partien | L6, L9 | L | ⬜ |
 | L11 | KI-Coach: Auswertungen als Kontext für den KI-Chat | L3, L6 | M | ⬜ |
@@ -135,11 +135,11 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | O9 | Kleinkram aus Audit I–J: Mindestanteil 10 % je Zweig, Tabs für Lernen/Analyse, Aktivitätsraster per Tastatur, Antwortlinien 4–6 Halbzüge, Speicher-Memo begrenzen | I6, I11, I14 | S | ✅ |
 | T1 | Testabdeckung: `stats.py` und `cli.py` (je 99 %), Ratsche 79 → 87 % | K1 | S | ✅ |
 | **P** | **Runde 7: Betrieb, Sicherheit und Recht für die Webanwendung (aus dem Architektur-Review, 21.12.2026)** | | | |
-| P1 | Server-Härtung: Security-Header und CSP, Body-Limit, Startprüfungen des Server-Modus, Fehler ohne Interna | M1 | M | ⬜ in Arbeit |
+| P1 | Server-Härtung: Security-Header und CSP, Body-Limit, Startprüfungen des Server-Modus, Fehler ohne Interna | M1 | M | ✅ |
 | P2 | Rate-Limits und Kontingente in der Datenbank (Chat, Sync, Upload, Analyse, Login) | M2 | M | ⬜ |
-| P3 | ⚠ Job-System: Tabelle `jobs` mit Lease, eigener Worker-Prozess als einziger DuckDB-Schreiber, fair zwischen Nutzern | L1 | M | 🟡 auf `feature/l4-analyse-worker` (Worker als Thread im Server-Prozess; eigener Prozess offen) |
+| P3 | ⚠ Job-System: Tabelle `jobs` mit Lease, eigener Worker-Prozess als einziger DuckDB-Schreiber, fair zwischen Nutzern | L1 | M | ✅ |
 | P4 | Logging, `/healthz`/`/readyz`, Fehlertracking ohne personenbezogene Daten | – | M | ✅ |
-| P5 | Backups und geübte Wiederherstellung (SQLite, DuckDB) | L1, M1 | S | ⬜ in Arbeit |
+| P5 | Backups und geübte Wiederherstellung (SQLite, DuckDB) | L1, M1 | S | ✅ |
 | P6 | Impressum und Datenschutzerklärung, Verzeichnis der Verarbeitung, Abwägung beim freien Verknüpfen | – | S | ⬜ |
 | P7 | Lizenz-Seite in der App, Quellcode-Link des ausgelieferten Commits, Lizenzprüfung aus der SBOM | K0, K5 | S | ✅ |
 | P8 | Postgres-Umzug mit Zählprüfung | M1, K7 | M | ⬜ |
@@ -1127,10 +1127,13 @@ Gefunden beim Zusammenführen von M2, P4, P7, P9, N3, L9 und beim Abschluss von 
 
 | Nr | Aufgabe | Abh. | Größe | Status |
 |---|---|---|---|---|
-| L9b | Insights je Opening: Muster-Diagramme mit dem neuen `opening`-Filter, Partienliste mit Sprung zur Partie, chess.com-Sync-Knopf auf der Insights-Seite | L3b, L9 | M | ⬜ |
-| L4b | Analyse in der Oberfläche: Umfang beim ersten Import abfragen (neueste 500 oder alle), Fortschritt und Restzeit anzeigen | L4 | S | ⬜ |
+| L9b | Insights je Opening: Muster-Diagramme mit dem neuen `opening`-Filter, Partienliste mit Sprung zur Partie, chess.com-Sync-Knopf auf der Insights-Seite | L3b, L9 | M | ✅ |
+| L4b | Analyse in der Oberfläche: Umfang beim ersten Import abfragen (neueste 500 oder alle), Fortschritt und Restzeit anzeigen | L4 | S | ⬜ in Arbeit |
 | L4c | ⚠ Server-Modus: Worker als eigener Prozess trotz DuckDB-Einzelschreiber (Lese-Snapshot oder alle Schreibvorgänge als Jobs); vorhandene Lichess-Bewertungen übernehmen; Kontingent je Nutzer | L4, P3 | M | ⬜ |
 | L12 | `ingest.py` und `importer.py` zusammenführen (ein Importweg); öffentliche Warehouse-Prüffunktion für `/readyz` (P4) | L2, P4 | S | ⬜ |
-| M2b | Login-Nachträge: Proxy-Header (echte Client-IP für Rate-Limit), Aufräumen abgelaufener Sitzungen, „Überall abmelden“, E2E-Test im Server-Modus | M2 | S | ⬜ |
+| M2b | Login-Nachträge: Proxy-Header (echte Client-IP für Rate-Limit), Aufräumen abgelaufener Sitzungen, „Überall abmelden“, E2E-Test im Server-Modus | M2 | S | ✅ |
 | N3b | Letzte Breakpoints vereinheitlichen: AppBar 900 → 1024 oder 760, Meine Partien 960 → 1024 | N3 | S | ⬜ |
-
+| L5b | Schwellen der Zugklassen entscheiden: 10/20/30 Prozentpunkte (heute, wie I9) oder 5/10/15 wie Lichess; danach Analyse-Seite und Warehouse gemeinsam umstellen und `CLASSIFY_VERSION` hochzählen | L5 | S | ⬜ Entscheidung Tom |
+| L5c | Plausibilität der Zugklassen an 200 echten Partien mit nativem Stockfish messen (Brillant < 0,5 %, Patzer 1–5 %); Testvektoren nach `frontend/src/lib/` als gemeinsame Quelle mit I9 | L5 | S | ⬜ |
+| L9c | „Durchgehen“ aus der Partienliste: Züge je `game_key` per API, Analyse-Seite lädt eine Partie per Kennung (`#/analyse/<key>`) mit Zugklassen aus L5 | L5, L9b | M | ⬜ |
+| P5b | Online-Backup aus dem laufenden Server (Endpunkt oder nächtlicher Job mit `create_backup(warehouse=…)`), damit kein Stopp nötig ist | P5 | S | ⬜ |
