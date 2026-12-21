@@ -84,7 +84,7 @@
 {#if !any}
   <div class="empty">
     <p>Noch keine Partie gegen Maia. Sobald du gespielt hast, erscheint hier deine Elo.</p>
-    <a class="btn" href="#/play">Gegen Maia spielen <span class="arrow" aria-hidden="true">→</span></a>
+    <a class="btn" href="#/play">Gegen Maia spielen</a>
   </div>
 {:else}
   <section class="hero" aria-label="Aktuelle Elo">
@@ -161,7 +161,7 @@
             <span class="gd mute">{relDay(g.date)}</span>
             <span class="gn">{nameOf(g.opening)}</span>
             {#if d !== undefined}<span class="gdelta" class:up={d > 0} class:down={d < 0}>{sign(d)}</span>{:else}<span></span>{/if}
-            {#if ag}<button type="button" class="ga" onclick={() => openAnalysis(ag)}>Analyse</button>{:else}<span></span>{/if}
+            {#if ag}<button type="button" class="link ga" onclick={() => openAnalysis(ag)}>Analyse</button>{:else}<span></span>{/if}
           </li>
         {/each}
       </ul>
@@ -183,8 +183,8 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--sp-3);
-    padding: var(--sp-2) 0;
+    gap: var(--s-3);
+    padding: var(--s-2) 0;
     color: var(--mute);
   }
   .empty p {
@@ -194,8 +194,8 @@
   .week {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--sp-1) var(--sp-5);
-    margin: 0 0 var(--sp-3);
+    gap: var(--s-1) var(--s-5);
+    margin: 0 0 var(--s-3);
     font-variant-numeric: tabular-nums;
   }
   .week strong {
@@ -212,7 +212,7 @@
   }
   .mon,
   .wd {
-    font-size: var(--fs-xs);
+    font-size: var(--t-xs);
     color: var(--mute);
     line-height: 1;
     align-self: center;
@@ -220,7 +220,7 @@
     overflow: visible;
   }
   .mon {
-    padding-bottom: var(--sp-1);
+    padding-bottom: var(--s-1);
   }
   .cell {
     display: block;
@@ -254,9 +254,9 @@
   .legend {
     display: flex;
     align-items: center;
-    gap: var(--sp-1);
-    margin-top: var(--sp-2);
-    font-size: var(--fs-xs);
+    gap: var(--s-1);
+    margin-top: var(--s-2);
+    font-size: var(--t-xs);
   }
   .legend .cell {
     width: 0.75rem;
@@ -292,7 +292,7 @@
   .trend small {
     font-weight: 400;
     color: var(--mute);
-    font-size: var(--fs-md);
+    font-size: var(--t-s);
   }
   .up {
     color: var(--good);
@@ -302,7 +302,7 @@
   }
   .chart {
     border: 1px solid var(--line);
-    border-radius: var(--r-md);
+    border-radius: var(--r-l);
     background: var(--panel);
     padding: 0.5rem 0;
     min-height: 8rem;
@@ -366,7 +366,7 @@
   th {
     text-align: left;
     font-weight: 600;
-    font-size: var(--fs-md);
+    font-size: var(--t-s);
     color: var(--mute);
   }
   th,
@@ -377,19 +377,11 @@
   .n {
     text-align: right;
   }
-  td a,
+  td a {
+    color: var(--acc);
+  }
   .ga {
     justify-self: end;
-    border: 0;
-    background: none;
-    padding: 0;
-    font: inherit;
-    font-weight: 500;
-    color: var(--acc);
-    cursor: pointer;
-  }
-  .ga:hover {
-    text-decoration: underline;
   }
   td a:hover {
     text-decoration: underline;
@@ -418,7 +410,7 @@
     }
     .gd {
       grid-column: 1 / -1;
-      font-size: var(--fs-sm);
+      font-size: var(--t-xs);
     }
     .ga {
       grid-column: 1 / -1;

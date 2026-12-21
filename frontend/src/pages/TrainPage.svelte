@@ -805,7 +805,7 @@
               {/if}
               {#if coach.lead}<span class="lead">{coach.lead}</span>{/if}
               {#if coach.rest}
-                <button class="more" class:open={more} aria-expanded={more} aria-label={more ? 'Weniger anzeigen' : 'Mehr anzeigen'} onclick={() => (more = !more)}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 6.5l3 3 3-3" /></svg></button>
+                <button class="plain more" class:open={more} aria-expanded={more} aria-label={more ? 'Weniger anzeigen' : 'Mehr anzeigen'} onclick={() => (more = !more)}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 6.5l3 3 3-3" /></svg></button>
               {/if}
             </p>
             {#if more}<p class="rest" role="note">{coach.rest}</p>{/if}
@@ -836,23 +836,23 @@
       {#if watch}
         <div class="ctrl under">
           {#if view === plies}
-            {#if learn}<button class="btn pri" onclick={next}>Jetzt üben <span aria-hidden="true">→</span></button>{:else}<a class="btn pri" href="#/o/{openingId}/v/{variationId}">Jetzt üben <span aria-hidden="true">→</span></a>{/if}
+            {#if learn}<button class="sm pri" onclick={next}>Jetzt üben</button>{:else}<a class="btn sm pri" href="#/o/{openingId}/v/{variationId}">Jetzt üben</a>{/if}
           {:else if learn}
-            <button class="btn" onclick={next}>Direkt üben</button>
+            <button class="sm" onclick={next}>Direkt üben</button>
           {:else}
-            <a class="btn" href="#/o/{openingId}/v/{variationId}">Direkt üben</a>
+            <a class="btn sm" href="#/o/{openingId}/v/{variationId}">Direkt üben</a>
           {/if}
         </div>
       {:else if quizActive}
         <div class="ctrl under">
-          <button onclick={() => (quizState = 'shown')}>Zeig mir den Plan</button>
+          <button class="sm" onclick={() => (quizState = 'shown')}>Zeig mir den Plan</button>
         </div>
       {:else if mode === 'train' && trainer.phase === 'play' && !noAssist}
         <div class="ctrl under">
-          <button aria-keyshortcuts="H" title="Tipp (H)" onclick={() => trainer!.hint()} disabled={!trainer.userTurn || view !== null}>Tipp</button>
-          <button aria-keyshortcuts="Z" title="Zug zeigen (Z)" onclick={() => trainer!.showMove()} disabled={!trainer.userTurn || view !== null}>Zug zeigen</button>
+          <button class="sm" aria-keyshortcuts="H" title="Tipp (H)" onclick={() => trainer!.hint()} disabled={!trainer.userTurn || view !== null}>Tipp</button>
+          <button class="sm" aria-keyshortcuts="Z" title="Zug zeigen (Z)" onclick={() => trainer!.showMove()} disabled={!trainer.userTurn || view !== null}>Zug zeigen</button>
           {#if variation && !review && !learn && trainer.myMovesDone === 0 && view === null}
-            <a class="btn" href="#/o/{openingId}/v/{variationId}/ansehen" aria-keyshortcuts="A" title="Erst ansehen (A)">Erst ansehen</a>
+            <a class="btn sm" href="#/o/{openingId}/v/{variationId}/ansehen" aria-keyshortcuts="A" title="Erst ansehen (A)">Erst ansehen</a>
           {/if}
         </div>
       {:else}
@@ -894,7 +894,7 @@
                   <span class="no">{r.no}.</span>
                   {#each [r.w, r.b] as m}
                     {#if m}
-                      <button class="mv" class:pre={m.pre} class:on={m.i + 1 === navCur} onclick={() => go(m.i + 1)}>{m.san}</button>
+                      <button class="plain mv" class:pre={m.pre} class:on={m.i + 1 === navCur} onclick={() => go(m.i + 1)}>{m.san}</button>
                     {:else}
                       <span class="mv empty">{r === rows[0] && !r.w ? '…' : ''}</span>
                     {/if}
@@ -989,7 +989,7 @@
     color: var(--mute);
     margin: 0 0 0.75rem;
   }
-  /* Layout ab 1101px: drei Spalten füllen die Höhe des Hauptbereichs (kein Seiten-Scrollen); das Brett
+  /* Layout ab 1024px: drei Spalten füllen die Höhe des Hauptbereichs (kein Seiten-Scrollen); das Brett
      (samt Bewertungsleiste) wird aus Höhe und Breite dieses Bereichs berechnet, alle Spalten schließen bündig ab.
      Darunter bleibt es ein normales Raster, das mit der Seite scrollt. */
   .fit {
@@ -1019,7 +1019,7 @@
     grid-area: right;
     min-width: 0;
   }
-  @media (min-width: 1101px) {
+  @media (min-width: 1024px) {
     :global(.band.wide:has(> .fit)) {
       height: 100%;
       display: flex;
@@ -1059,8 +1059,8 @@
       grid-template-areas: 'center' 'right' 'left';
     }
   }
-  /* Mitte: Status-Strip, Brett mit senkrechter Bewertungsleiste, Aktionsleiste; ab 1101px vertikal zentriert */
-  @media (min-width: 1101px) {
+  /* Mitte: Status-Strip, Brett mit senkrechter Bewertungsleiste, Aktionsleiste; ab 1024px vertikal zentriert */
+  @media (min-width: 1024px) {
     .center {
       container-type: size;
       display: flex;
@@ -1088,6 +1088,13 @@
       justify-self: center;
     }
   }
+  /* ab 1024px: gleiche Rechnung wie mit Leiste (--cw minus Leiste), damit Sprechblase und Aktionsleiste
+     bündig mit den Spalten links und rechts abschließen, z. B. beim Perfektionieren */
+  @media (min-width: 1024px) {
+    .center:has(.bw.noeval) {
+      width: calc(var(--cw) - var(--bar));
+    }
+  }
   /* Höhe der Leiste = Höhe des (quadratischen) Bretts = Breite des Bretts: Breite von .bw minus Leiste und Lücke */
   .evcol :global(.evbar) {
     height: calc(100cqi - 1.875rem);
@@ -1103,14 +1110,6 @@
     height: 2.75rem;
     margin-top: var(--s-3);
   }
-  .ctrl.under button,
-  .ctrl.under .btn {
-    min-height: 2.25rem;
-    padding: var(--s-1) var(--s-4);
-    font-size: var(--t-s);
-    justify-content: center;
-    white-space: nowrap;
-  }
   /* Fortschrittspunkte: ein Punkt je eigenem Zug */
   .dots {
     display: flex;
@@ -1124,7 +1123,7 @@
     border-radius: 50%;
     background: color-mix(in srgb, var(--ink) 9%, transparent);
     box-shadow: var(--ring-soft-in);
-    transition: background 0.3s var(--spring);
+    transition: background var(--dur-2) var(--spring);
   }
   .dots i.f {
     background: var(--good);
@@ -1145,7 +1144,7 @@
   }
   .sess {
     margin: var(--s-2) 0 0;
-    font-size: var(--fs-sm);
+    font-size: var(--t-xs);
     color: var(--mute);
   }
   /* Status-Strip über dem Brett: feste Höhe, damit das Brett nie springt; „mehr“ klappt als Overlay auf */
@@ -1174,10 +1173,10 @@
   }
   .coach.good,
   .coach.done {
-    background: color-mix(in srgb, #5fb54a 22%, var(--bg));
+    background: color-mix(in srgb, var(--badge-good) 22%, var(--bg));
   }
   .coach.bad {
-    background: color-mix(in srgb, #ef4444 16%, var(--bg));
+    background: color-mix(in srgb, var(--badge-bad) 16%, var(--bg));
   }
   .coach .txt .rest {
     position: absolute;
@@ -1201,8 +1200,8 @@
     height: 1.75rem;
     border-radius: 50%;
     font-weight: 700;
-    font-size: var(--fs-md);
-    color: #fff;
+    font-size: var(--t-s);
+    color: var(--badge-ink);
     background: var(--mute);
     margin-top: 0;
   }
@@ -1210,24 +1209,24 @@
     width: 1rem;
     height: 1rem;
     fill: none;
-    stroke: #fff;
+    stroke: var(--badge-ink);
     stroke-width: 1.9;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
   .done .ico svg path {
-    fill: #fff;
+    fill: var(--badge-ink);
     stroke-width: 1.2;
     /* Abschluss: der Stern zeichnet sich ein und füllt sich dann („Checkmark draw“ aus dem Design von toms-branch) */
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
     fill-opacity: 0;
     animation:
-      star-draw 0.55s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards,
-      star-fill 0.3s ease 0.65s forwards;
+      star-draw var(--dur-4) var(--ease-in-out) 0.2s forwards,
+      star-fill var(--dur-2) var(--ease-out) 0.65s forwards;
   }
   .done .ico {
-    animation: ico-pop 0.45s var(--spring) both;
+    animation: ico-pop var(--dur-3) var(--spring) both;
   }
   @keyframes star-draw {
     to {
@@ -1247,10 +1246,10 @@
   }
   .good .ico,
   .done .ico {
-    background: #5fb54a;
+    background: var(--badge-good);
   }
   .bad .ico {
-    background: #ef4444;
+    background: var(--badge-bad);
   }
   .txt p {
     margin: 0;
@@ -1267,14 +1266,12 @@
   }
   /* „mehr“: nur ein dezenter Pfeil am Ende des Satzes */
   button.more {
-    all: unset;
-    box-sizing: border-box;
     display: inline-grid;
     place-items: center;
     vertical-align: middle;
     width: 1.5rem;
     height: 1.5rem;
-    border-radius: var(--r-sm);
+    border-radius: var(--r-s);
     color: var(--mute);
     cursor: pointer;
   }
@@ -1283,7 +1280,7 @@
     background: color-mix(in srgb, var(--ink) 8%, transparent);
   }
   button.more:focus-visible {
-    outline: 2px solid var(--plan);
+    outline: var(--focus-w) solid var(--focus);
   }
   button.more svg {
     width: 1rem;
@@ -1293,7 +1290,7 @@
     stroke-width: 1.8;
     stroke-linecap: round;
     stroke-linejoin: round;
-    transition: transform 0.18s ease;
+    transition: transform var(--dur-1) var(--ease-out);
   }
   button.more.open svg {
     transform: rotate(180deg);
@@ -1319,7 +1316,7 @@
     align-items: flex-start;
     gap: var(--s-2);
     margin: var(--s-1) 0 0;
-    padding-left: 2rem; /* bündig mit dem Titeltext neben dem Pfeil */
+    padding-left: 0;
     font-size: var(--t-s);
     color: var(--mute);
   }
@@ -1335,8 +1332,14 @@
     color: var(--warn);
     font-weight: 600;
   }
+  /* König in der eigenen Farbe; füllt die Spalte des Aufklapp-Pfeils, der Text steht bündig mit dem Titel */
   .piece {
-    display: none;
+    flex: none;
+    width: 1.5rem;
+    text-align: center;
+    font-size: var(--t-l);
+    line-height: 1.2;
+    color: var(--ink);
   }
   .title {
     font-size: var(--t-xl);
@@ -1417,7 +1420,7 @@
     height: 100%;
     border-radius: inherit;
     background: var(--good);
-    transition: width 0.35s ease;
+    transition: width var(--dur-3) var(--ease-out);
   }
   .scroll {
     flex: 1;
@@ -1453,33 +1456,32 @@
     grid-template-columns: 2.5rem 1fr 1fr;
     align-items: center;
     min-height: 2.5rem;
-    font-size: var(--fs-lg);
-    border-radius: var(--r-sm);
+    font-size: var(--t-l);
+    border-radius: var(--r-s);
   }
   .mtable li.none {
     grid-template-columns: 2.5rem 1fr;
     color: var(--mute);
-    font-size: var(--fs-md);
+    font-size: var(--t-s);
   }
   .mtable .no {
     color: var(--mute);
     padding-left: 0.625rem;
-    font-size: var(--fs-sm);
+    font-size: var(--t-xs);
   }
   .mtable .mv {
-    all: unset;
     justify-self: start;
     padding: 0.1875rem 0.5rem;
-    border-radius: var(--r-sm);
+    border-radius: var(--r-s);
     font-weight: 600;
-    font-size: var(--fs-lg);
+    font-size: var(--t-l);
     cursor: pointer;
   }
   .mtable button.mv:hover {
     background: var(--accbg);
   }
   .mtable button.mv:focus-visible {
-    outline: 2px solid var(--plan);
+    outline: var(--focus-w) solid var(--focus);
   }
   .mtable .mv.pre {
     color: var(--mute);
@@ -1500,19 +1502,9 @@
     padding: var(--s-2);
     border-top: 1px solid var(--line);
   }
-  .ib {
+  .navbar .ib {
     flex: 1;
-    justify-content: center;
-    min-height: 2.5rem;
-    padding: 0;
-    border-radius: var(--r-md);
-    border-color: transparent;
-    background: none;
-    box-shadow: none;
-  }
-  .ib:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--ink) 8%, transparent);
-    border-color: transparent;
+    width: auto;
   }
   .ib.hot {
     background: var(--ink);
@@ -1520,15 +1512,6 @@
   }
   .ib.hot:hover:not(:disabled) {
     background: var(--ink);
-  }
-  .ib svg {
-    width: 1.125rem;
-    height: 1.125rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.7;
-    stroke-linecap: round;
-    stroke-linejoin: round;
   }
   .sep {
     width: 1px;
@@ -1541,12 +1524,8 @@
     padding: var(--s-3);
     border-top: 1px solid var(--line);
   }
-  .actions button {
-    justify-content: center;
-    min-height: 2.5rem;
-  }
-  .actions button:not(.pri):not(.ghost) {
-    background: var(--bg);
+  .actions :is(button, .btn) {
+    width: 100%;
   }
   .actions .two {
     display: grid;
@@ -1558,7 +1537,7 @@
     min-height: 2rem;
   }
   /* mittlere und schmale Breite: Karte so hoch wie ihr Inhalt */
-  @media (max-width: 1100px) {
+  @media (max-width: 1023px) {
     .card {
       contain: none;
       height: auto;
@@ -1566,12 +1545,6 @@
     .scroll {
       max-height: 30vh;
     }
-  }
-  button.ghost {
-    background: none;
-  }
-  .small {
-    font-size: var(--fs-sm);
   }
   .stars {
     color: var(--warn);

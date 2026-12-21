@@ -114,7 +114,7 @@
     flex-wrap: wrap;
     gap: 0.25rem 1rem;
     color: var(--mute);
-    font-size: var(--fs-sm);
+    font-size: var(--t-xs);
     margin: 0 0 0.5rem;
   }
   .legend i {
@@ -132,13 +132,13 @@
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: var(--fs-base);
+    font-size: var(--t-base);
   }
   th {
     text-align: left;
     font-weight: 500;
     color: var(--mute);
-    font-size: var(--fs-sm);
+    font-size: var(--t-xs);
     padding: 0 0.5rem 0.375rem 0;
   }
   td {
@@ -162,11 +162,11 @@
     font-weight: 400;
   }
   .small {
-    font-size: var(--fs-sm);
+    font-size: var(--t-xs);
   }
   .rep {
     margin-left: 0.375rem;
-    font-size: var(--fs-xs);
+    font-size: var(--t-xs);
     font-weight: 500;
     color: var(--acc);
   }
@@ -186,7 +186,7 @@
     grid-column: 1 / -1;
   }
   .lines .n {
-    font-size: var(--fs-sm);
+    font-size: var(--t-xs);
   }
   .bar {
     display: flex;
@@ -194,7 +194,7 @@
     border-radius: var(--r-xs);
     overflow: hidden;
     border: 1px solid var(--line);
-    font-size: var(--fs-xs);
+    font-size: var(--t-xs);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     line-height: 1.25rem;
@@ -229,7 +229,7 @@
   figcaption {
     margin-top: 0.5rem;
     color: var(--mute);
-    font-size: var(--fs-md);
+    font-size: var(--t-s);
   }
   @media (max-width: 860px) {
     .stats {

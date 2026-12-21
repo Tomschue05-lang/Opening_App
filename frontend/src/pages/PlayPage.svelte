@@ -404,7 +404,7 @@
     {:else if status && !status.available}
       <div class="note" role="status">
         <p><strong>Maia ist nicht verfügbar.</strong> {status.reason}</p>
-        <p><button type="button" class="retry" onclick={refresh}>Nochmal</button></p>
+        <p><button type="button" class="sm" onclick={refresh}>Nochmal</button></p>
       </div>
     {:else if loadingModel}
       <p class="load" role="status"><span class="spin" aria-hidden="true"></span> Maia wird geladen{status?.loading ? ' (beim ersten Mal lädt das Modell, ca. 280 MB)' : ''} …</p>
@@ -425,15 +425,15 @@
           <h2 class="rep-h">Partie</h2>
           <div class="opt">
             <h2>Deine Seite</h2>
-            <PillTabs full label="Seite" bind:value={side} options={[{ value: 'w', label: 'Weiß' }, { value: 'b', label: 'Schwarz' }, { value: 'r', label: 'Zufall' }]} />
+            <PillTabs full size="m" label="Seite" bind:value={side} options={[{ value: 'w', label: 'Weiß' }, { value: 'b', label: 'Schwarz' }, { value: 'r', label: 'Zufall' }]} />
           </div>
           <div class="opt">
             <h2>Nach der Theorie weiterspielen</h2>
-            <PillTabs full label="Halbzüge nach der Theorie" bind:value={extra} options={[{ value: '0', label: '0 Züge' }, { value: '3', label: '3 Züge' }, { value: '6', label: '6 Züge' }]} />
+            <PillTabs full size="m" label="Halbzüge nach der Theorie" bind:value={extra} options={[{ value: '0', label: '0 Züge' }, { value: '3', label: '3 Züge' }, { value: '6', label: '6 Züge' }]} />
           </div>
           <div class="opt" title="Frei: spielt wie ein Mensch. Repertoire: bleibt in deinem Repertoire.">
             <h2>Gegner</h2>
-            <PillTabs full label="Gegner" bind:value={mode} options={[{ value: 'free', label: 'Frei' }, { value: 'repertoire', label: 'Repertoire' }]} />
+            <PillTabs full size="m" label="Gegner" bind:value={mode} options={[{ value: 'free', label: 'Frei' }, { value: 'repertoire', label: 'Repertoire' }]} />
           </div>
           <div class="opt">
             <h2 class="strength"><span>Stärke des Gegners</span><span class="num elo">{elo}</span></h2>
@@ -442,7 +442,7 @@
         </div>
         <div class="start">
           <p class="count" aria-live="polite"><strong>{pickCount} {pickCount === 1 ? 'Opening' : 'Openings'}</strong> · {pickVars} {pickVars === 1 ? 'Variation' : 'Variationen'}</p>
-          <button type="button" class="pri" disabled={pickCount === 0 || startDisabled} onclick={() => startGame(pickIds)}>Partie starten</button>
+          <button type="button" class="pri lg" disabled={pickCount === 0 || startDisabled} onclick={() => startGame(pickIds)}>Partie starten</button>
         </div>
       </section>
     </div>
@@ -455,8 +455,8 @@
       <h2 class="title">Gegen Maia, {elo}</h2>
       <p class="intro">Der Gegner {modeText}. Keine Hilfen: Nach jedem Zug zeigt nur ein Symbol, ob er Theorie war.</p>
       <ul class="legend">
-        <li><span class="lg good"><svg viewBox="0 0 16 16"><path d={ICON.good} /></svg></span> Repertoire-Zug</li>
-        <li><span class="lg"><svg viewBox="0 0 16 16"><path d={BOOK} /></svg></span> anderer Buchzug</li>
+        <li><span class="lgd good"><svg viewBox="0 0 16 16"><path d={ICON.good} /></svg></span> Repertoire-Zug</li>
+        <li><span class="lgd"><svg viewBox="0 0 16 16"><path d={BOOK} /></svg></span> anderer Buchzug</li>
       </ul>
       {#if phase === 'result' && rated}
         <div aria-live="polite"><GameResult result={rated} openingName={rated.perOpening ? nameOfOpening(rated.perOpening.id) : undefined} onAnalyse={analyse} /></div>
@@ -479,7 +479,7 @@
       <div class="coach {coach.kind}" aria-live="polite">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d={ICON[coach.kind]} /></svg></span>
         <div class="txt"><p><b>{coach.title}</b>{#if coach.text}<span class="lead">{coach.text}</span>{/if}</p></div>
-        {#if error}<button class="retry" onclick={retry}>Nochmal versuchen</button>{/if}
+        {#if error}<button class="sm retry" onclick={retry}>Nochmal versuchen</button>{/if}
       </div>
       <div class="bwrap">
         <Board {...board} orientation={flipped ? (mySide === 'w' ? 'black' : 'white') : myColor} {onmove} />
@@ -541,7 +541,7 @@
   .note {
     margin: 0 0 1.5rem;
     padding: 1rem 1.25rem;
-    border-radius: var(--r-md);
+    border-radius: var(--r-l);
     background: var(--panel);
     border: 1px solid var(--line);
   }
@@ -603,7 +603,7 @@
     min-width: 0;
     min-height: 0;
     padding: var(--s-5);
-    border-radius: var(--r-lg);
+    border-radius: var(--r-l);
     background: var(--panel);
   }
   .optlist {
@@ -611,11 +611,6 @@
     flex-direction: column;
     gap: var(--s-5);
     min-width: 0;
-  }
-  /* Größere Segment-Schalter in den Einstellungen */
-  .opts :global(.tabs.full button) {
-    height: 2.5rem;
-    font-size: var(--t-m);
   }
   /* Auswahl und Start unten in der Karte „Partie“ */
   .start {
@@ -633,11 +628,6 @@
   .start .count strong {
     color: var(--ink);
   }
-  .start .pri {
-    justify-content: center;
-    min-height: 3rem;
-    font-size: var(--t-m);
-  }
   .opts .rep-h {
     margin: 0;
   }
@@ -651,7 +641,7 @@
   }
   .opt h2 {
     margin: 0 0 var(--s-2);
-    font: 600 var(--fs-base) var(--font);
+    font: 600 var(--t-base) var(--font);
     letter-spacing: 0;
     color: var(--mute);
   }
@@ -662,7 +652,7 @@
     gap: var(--s-3);
   }
   .strength .elo {
-    font: 700 var(--fs-xl) / 1 var(--font-head);
+    font: 700 var(--t-xl) / 1 var(--font-head);
     color: var(--ink);
   }
   .rep {
@@ -673,7 +663,7 @@
   }
   .rep-h {
     margin: 0 0 var(--s-3);
-    font-size: var(--fs-xl);
+    font-size: var(--t-xl);
   }
   @media (min-width: 1024px) {
     :global(.band.wide:has(> .setup)),
@@ -718,7 +708,7 @@
   .left {
     grid-area: left;
     padding: var(--s-5);
-    border-radius: var(--r-lg);
+    border-radius: var(--r-l);
     background: var(--panel);
     min-width: 0;
     min-height: 0;
@@ -768,7 +758,7 @@
     }
   }
   .bwrap {
-    border-radius: 0 0 var(--r-sm) var(--r-sm);
+    border-radius: 0 0 var(--r-s) var(--r-s);
     overflow: hidden;
   }
   .who {
@@ -776,11 +766,11 @@
     align-items: center;
     gap: 0.5rem;
     margin: 0 0 0.5rem;
-    font-size: var(--fs-md);
+    font-size: var(--t-s);
     color: var(--mute);
   }
   .piece {
-    font-size: var(--fs-xl);
+    font-size: var(--t-xl);
     line-height: 1;
     color: var(--ink);
   }
@@ -792,7 +782,7 @@
   .intro {
     margin: 0 0 1rem;
     color: var(--mute);
-    font-size: var(--fs-base);
+    font-size: var(--t-base);
   }
   .legend {
     list-style: none;
@@ -800,14 +790,14 @@
     padding: 0;
     display: grid;
     gap: 0.5rem;
-    font-size: var(--fs-base);
+    font-size: var(--t-base);
   }
   .legend li {
     display: flex;
     align-items: center;
     gap: 0.625rem;
   }
-  .lg {
+  .lgd {
     display: grid;
     place-items: center;
     width: 1.375rem;
@@ -815,10 +805,10 @@
     border-radius: 50%;
     background: var(--badge-book);
   }
-  .lg.good {
+  .lgd.good {
     background: var(--badge-good);
   }
-  .lg svg {
+  .lgd svg {
     width: 0.875rem;
     height: 0.875rem;
     fill: none;
@@ -834,7 +824,7 @@
   }
   .res h3 {
     margin: 0 0 0.625rem;
-    font-size: var(--fs-lg);
+    font-size: var(--t-l);
   }
   .res dl {
     display: grid;
@@ -843,13 +833,13 @@
   }
   .res dt {
     color: var(--mute);
-    font-size: var(--fs-sm);
+    font-size: var(--t-xs);
     margin-top: 0.5rem;
   }
   .res dd {
     margin: 0;
     font-weight: 600;
-    font-size: var(--fs-lg);
+    font-size: var(--t-l);
     font-variant-numeric: tabular-nums;
   }
   .res p {
@@ -858,7 +848,7 @@
   .mute {
     color: var(--mute);
     font-weight: 400;
-    font-size: var(--fs-sm);
+    font-size: var(--t-xs);
   }
 
   /* Sprechblase über dem Brett */
@@ -870,7 +860,7 @@
     box-sizing: border-box;
     overflow-y: auto;
     padding: 0.5rem 0.875rem;
-    border-radius: var(--r-md) var(--r-md) 0 0;
+    border-radius: var(--r-l) var(--r-l) 0 0;
     background: var(--panel);
     line-height: 1.3;
   }
@@ -917,8 +907,6 @@
   }
   .retry {
     margin-left: auto;
-    min-height: 2.25rem;
-    flex: none;
   }
 
   /* Rechte Karte */
@@ -928,7 +916,7 @@
     height: 100%;
     contain: size;
     background: var(--panel);
-    border-radius: var(--r-lg);
+    border-radius: var(--r-l);
     overflow: hidden;
   }
   .panelin {
@@ -946,7 +934,7 @@
   .pline {
     display: flex;
     justify-content: space-between;
-    font-size: var(--fs-sm);
+    font-size: var(--t-xs);
     color: var(--mute);
   }
   .pcount {
@@ -971,17 +959,17 @@
     grid-template-columns: 2.5rem 1fr 1fr;
     align-items: center;
     min-height: 2.5rem;
-    font-size: var(--fs-lg);
+    font-size: var(--t-l);
   }
   .mtable li.none {
     grid-template-columns: 2.5rem 1fr;
     color: var(--mute);
-    font-size: var(--fs-md);
+    font-size: var(--t-s);
   }
   .mtable .no {
     color: var(--mute);
     padding-left: 0.625rem;
-    font-size: var(--fs-sm);
+    font-size: var(--t-xs);
   }
   .mtable .mv {
     display: inline-flex;
@@ -1010,28 +998,9 @@
     padding: 0.375rem;
     border-top: 1px solid var(--line);
   }
-  .ib {
+  .navbar .ib {
     flex: 1;
-    justify-content: center;
-    min-height: 2.5rem;
-    padding: 0;
-    border-radius: var(--r-md);
-    border-color: transparent;
-    background: none;
-    box-shadow: none;
-  }
-  .ib:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--ink) 8%, transparent);
-    border-color: transparent;
-  }
-  .ib svg {
-    width: 1.125rem;
-    height: 1.125rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.7;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    width: auto;
   }
   .actions {
     display: grid;
@@ -1039,13 +1008,7 @@
     padding: 0.375rem 0.75rem 0.75rem;
   }
   .actions button {
-    justify-content: center;
-  }
-  .actions button {
-    min-height: 2.75rem;
-  }
-  button.ghost {
-    background: none;
+    width: 100%;
   }
   @media (max-width: 1100px) {
     .card {

@@ -30,7 +30,7 @@
     onkeydown={(e) => e.key === 'Escape' && (value ? (value = '') : input.blur())}
   />
   {#if value}
-    <button type="button" class="clear" aria-label="Suche leeren" onclick={() => { value = ''; input.focus(); }}>×</button>
+    <button type="button" class="ib sm round clear" aria-label="Suche leeren" onclick={() => { value = ''; input.focus(); }}>×</button>
   {:else}
     <kbd aria-hidden="true">{mac ? '⌘K' : 'Strg K'}</kbd>
   {/if}
@@ -62,7 +62,7 @@
   .search:focus-within {
     background: var(--bg);
     border-color: var(--acc);
-    box-shadow: var(--shadow-menu), var(--ring-acc);
+    box-shadow: var(--e-2), var(--ring-acc);
   }
   svg {
     flex: none;
@@ -96,7 +96,7 @@
     font: 600 0.6875rem var(--font);
     color: var(--mute);
     border: 1px solid var(--line);
-    border-radius: var(--r-sm);
+    border-radius: var(--r-s);
     padding: 0.125rem 0.375rem;
     background: var(--bg);
   }
@@ -106,17 +106,7 @@
     }
   }
   .clear {
-    min-height: 0;
-    width: 1.625rem;
-    height: 1.625rem;
-    padding: 0;
-    justify-content: center;
-    border-radius: var(--r-pill);
-    border: 0;
-    background: color-mix(in srgb, var(--ink) 8%, transparent);
-    color: var(--ink);
-    font-size: var(--fs-lg);
+    font-size: var(--t-l);
     line-height: 1;
-    box-shadow: none;
   }
 </style>

@@ -21,7 +21,7 @@
 <div class="moves" aria-label="Zugliste">
   {#each ana.hist as san, i}
     {#if label(i)}<b>{label(i)}</b>{/if}
-    <button class="mv" class:on={i + 1 === ana.cur} class:side={ana.isOffLine(i)} onclick={() => ana.goto(i + 1)}>{de(san)}</button>
+    <button class="plain mv" class:on={i + 1 === ana.cur} class:side={ana.isOffLine(i)} onclick={() => ana.goto(i + 1)}>{de(san)}</button>
   {/each}
 </div>
 
@@ -41,7 +41,7 @@
   {/if}
 
   <div class="thr">
-    <button class="pillbtn" onclick={() => ana.showThreat()} disabled={!ana.canThreat || ana.threatBusy}>{ana.threatBusy ? 'Rechnet …' : 'Was droht?'}</button>
+    <button class="sm" onclick={() => ana.showThreat()} disabled={!ana.canThreat || ana.threatBusy}>{ana.threatBusy ? 'Rechnet …' : 'Was droht?'}</button>
     {#if ana.threat}<span class="tt" class:real={ana.threat.real}>{ana.threat.text}</span>{/if}
   </div>
 
@@ -54,7 +54,7 @@
         {@const ms = pvToSan(ana.fen, l.pv, 8)}
         {#if ms.length}
           <li>
-            <button onclick={() => ana.playUci(l.pv[0])}>
+            <button class="plain" onclick={() => ana.playUci(l.pv[0])}>
               <span class="sc">{fmtScore(l.score)}</span>
               <span class="mv1">{de(ms[0].san)}</span>
               <span class="pv">{lineText(ana.fen, ms)}</span>
@@ -73,14 +73,6 @@
     gap: 0.625rem;
     flex-wrap: wrap;
     margin: 0.5rem 0;
-  }
-  .pillbtn {
-    border-radius: var(--r-pill);
-    padding: var(--s-1) 0.875rem;
-    cursor: pointer;
-  }
-  .pillbtn:disabled {
-    cursor: default;
   }
   .tt {
     color: var(--mute);
@@ -102,8 +94,6 @@
     padding: 0.125rem 0 0.125rem var(--s-1);
   }
   .mv {
-    all: unset;
-    cursor: pointer;
     padding: 0.125rem 0.375rem;
     border-radius: var(--r-s);
   }
@@ -130,9 +120,9 @@
   }
   .cls {
     font-weight: 600;
-    border-radius: var(--r-sm);
+    border-radius: var(--r-s);
     padding: 0.125rem var(--s-2);
-    font-size: var(--fs-md);
+    font-size: var(--t-s);
   }
   .cls.best {
     background: color-mix(in srgb, var(--good) 18%, var(--bg));
@@ -158,8 +148,6 @@
     gap: 0.375rem;
   }
   .lines button {
-    all: unset;
-    box-sizing: border-box;
     width: 100%;
     display: grid;
     grid-template-columns: auto auto 1fr;
@@ -167,7 +155,7 @@
     align-items: baseline;
     background: var(--bg);
     border: 1px solid var(--line);
-    border-radius: var(--r-md);
+    border-radius: var(--r-l);
     padding: 0.5rem 0.625rem;
     cursor: pointer;
   }
@@ -180,7 +168,7 @@
     font-variant-numeric: tabular-nums;
     min-width: 3.25rem;
     text-align: center;
-    border-radius: var(--r-sm);
+    border-radius: var(--r-s);
     padding: 0.0625rem 0.375rem;
     background: var(--panel);
   }
@@ -190,7 +178,7 @@
   .pv {
     grid-column: 1 / -1;
     color: var(--mute);
-    font-size: var(--fs-md);
+    font-size: var(--t-s);
     overflow-wrap: anywhere;
   }
 </style>

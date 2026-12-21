@@ -29,12 +29,12 @@
   <div class="restore" role="status">
     {#if confirming}
       <span>Gesicherten Stand überschreiben?</span>
-      <button class="pri" onclick={() => (found = null)}>Behalten</button>
-      <button onclick={overwrite}>Überschreiben</button>
+      <button class="sm pri" onclick={() => (found = null)}>Behalten</button>
+      <button class="sm" onclick={overwrite}>Überschreiben</button>
     {:else}
       <span>Fortschritt{shortDate(found.savedAt) ? ` vom ${shortDate(found.savedAt)}` : ''} wiederherstellen?</span>
-      <button class="pri" onclick={yes}>Ja</button>
-      <button onclick={() => (confirming = true)}>Nein</button>
+      <button class="sm pri" onclick={yes}>Ja</button>
+      <button class="sm" onclick={() => (confirming = true)}>Nein</button>
     {/if}
   </div>
 {/if}
@@ -51,10 +51,5 @@
     border-bottom: 1px solid var(--line);
     background: var(--panel);
     font-size: var(--t-s);
-  }
-  .restore button {
-    min-height: 1.75rem;
-    padding: 0 var(--s-3);
-    font-size: var(--t-xs);
   }
 </style>

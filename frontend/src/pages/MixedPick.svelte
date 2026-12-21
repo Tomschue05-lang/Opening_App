@@ -44,12 +44,7 @@
   });
 </script>
 
-<nav class="crumbs"><a href="#/">Openings</a> › <span>Gemischt üben</span></nav>
-
-<header class="page-head">
-  <div class="row"><h1>Gemischt üben</h1></div>
-  <p class="sub">Wähle die Openings, die durcheinander kommen. Du weißt nicht, welche Linie dran ist.</p>
-</header>
+<h1 class="sr-only">Gemischt üben</h1>
 
 {#if failed}
   <ErrorNotice text={failed.message} hint={failed.kind === 'offline' ? 'Starte ihn mit „uv run trainer“.' : ''} onretry={load} />
@@ -65,6 +60,3 @@
     ]}
   />
 {/if}
-
-<style>
-</style>

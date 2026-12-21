@@ -10,6 +10,7 @@
     tabs,
     full = false,
     nav = false,
+    size = 's',
   }: {
     options: { value: T; label: string; href?: string; disabled?: boolean; count?: number }[];
     value: T | undefined;
@@ -17,6 +18,8 @@
     tabs?: string;
     full?: boolean;
     nav?: boolean;
+    /** s: 2rem hohe Optionen (Leisten, Tabs), m: 2.5rem (Einstellungen) */
+    size?: 's' | 'm';
   } = $props();
 
   import { untrack } from 'svelte';
@@ -56,7 +59,7 @@
 
 <svelte:window onresize={measure} />
 
-<svelte:element this={nav ? 'nav' : 'div'} class="tabs" class:full role={nav ? undefined : tabs ? 'tablist' : 'radiogroup'} aria-label={label}>
+<svelte:element this={nav ? 'nav' : 'div'} class="tabs" class:full class:m={size === 'm'} role={nav ? undefined : tabs ? 'tablist' : 'radiogroup'} aria-label={label}>
   <span class="pill" class:ready style:transform="translateX({pill.x}px)" style:width="{pill.w}px" aria-hidden="true"></span>
   {#each options as o, i}
     {#if nav}
@@ -97,7 +100,7 @@
     border-radius: var(--r-pill);
     background: var(--pri-bg);
     color: var(--pri-fg);
-    font-size: var(--fs-sm);
+    font-size: var(--t-xs);
     font-variant-numeric: tabular-nums;
     text-align: center;
   }
@@ -122,12 +125,12 @@
     left: 0;
     border-radius: var(--r-pill);
     background: var(--bg);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--e-1);
   }
   .pill.ready {
     transition:
-      transform 0.4s cubic-bezier(0.34, 1.3, 0.64, 1),
-      width 0.4s cubic-bezier(0.34, 1.3, 0.64, 1);
+      transform var(--dur-3) var(--spring-soft),
+      width var(--dur-3) var(--spring-soft);
   }
   button,
   .opt {
@@ -145,9 +148,9 @@
     background: none;
     box-shadow: none;
     color: var(--mute);
-    font-size: var(--fs-md);
+    font-size: var(--t-s);
     border-radius: var(--r-pill);
-    transition: color 0.2s;
+    transition: color var(--dur-1) var(--ease-out);
   }
   button:hover,
   a.opt:hover {
@@ -157,16 +160,17 @@
   .opt.on {
     color: var(--ink);
   }
+  .tabs.m :is(button, .opt) {
+    height: 2.5rem;
+    font-size: var(--t-m);
+  }
   .opt.off {
     opacity: 0.55;
     cursor: default;
   }
   a.opt:focus-visible {
-    outline: 3px solid var(--plan);
+    outline: var(--focus-w) solid var(--focus);
     outline-offset: 2px;
-  }
-  button:active {
-    transform: none;
   }
   /* Handy: lange Beschriftungen umbrechen, statt aus dem Kasten zu laufen */
   @media (max-width: 599px) {

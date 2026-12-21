@@ -195,7 +195,6 @@
   </section>
 {:else}
   <div class="ana">
-    <nav class="crumbs"><a href="#/">Openings</a> › <span>Analyse</span></nav>
     <div class="grid">
       <div class="boardcol">
         <div class="head">
@@ -209,10 +208,10 @@
           </div>
         </div>
         <div class="ctl">
-          <button onclick={() => go(0)} disabled={cur === 0} aria-label="Zum Anfang">⏮</button>
-          <button onclick={() => go(cur - 1)} disabled={cur === 0} aria-label="Ein Zug zurück">←</button>
-          <button onclick={() => go(cur + 1)} disabled={cur === n} aria-label="Ein Zug vor">→</button>
-          <button onclick={() => go(n)} disabled={cur === n} aria-label="Zum Ende">⏭</button>
+          <button class="ib" onclick={() => go(0)} disabled={cur === 0} aria-label="Zum Anfang">⏮</button>
+          <button class="ib" onclick={() => go(cur - 1)} disabled={cur === 0} aria-label="Ein Zug zurück">←</button>
+          <button class="ib" onclick={() => go(cur + 1)} disabled={cur === n} aria-label="Ein Zug vor">→</button>
+          <button class="ib" onclick={() => go(n)} disabled={cur === n} aria-label="Zum Ende">⏭</button>
           <button onclick={() => (flipped = !flipped)}>Brett drehen</button>
         </div>
       </div>
@@ -235,7 +234,7 @@
         </div>
 
         <div class="thr">
-          <button class="pillbtn" onclick={showThreat} disabled={!canThreat || threatBusy}>{threatBusy ? 'Rechnet …' : 'Was droht?'}</button>
+          <button class="sm" onclick={showThreat} disabled={!canThreat || threatBusy}>{threatBusy ? 'Rechnet …' : 'Was droht?'}</button>
           {#if threat}<span class="muted" class:real={threat.real}>{threat.text}</span>{/if}
         </div>
 
@@ -246,7 +245,7 @@
               {#each [r.w, r.b] as i}
                 {#if i !== undefined}
                   {@const rv = reviews[i]}
-                  <button class="mv" class:on={cur === i + 1} onclick={() => go(i + 1)} aria-current={cur === i + 1 ? 'true' : undefined}>
+                  <button class="plain mv" class:on={cur === i + 1} onclick={() => go(i + 1)} aria-current={cur === i + 1 ? 'true' : undefined}>
                     {de(pos.sans[i])}
                     {#if rv && mark[rv.kind]}<i class="m {rv.kind}" title={KIND_LABEL[rv.kind]}>{mark[rv.kind]}</i>{/if}
                     {#if theoryEnd === i}<i class="m th" title="Hier endet die Theorie">⎯</i>{/if}
@@ -258,7 +257,7 @@
         </div>
 
         {#if jump !== null}
-          <button class="th-btn" onclick={() => go(jump)}>Zum Theorie-Ende ({moveNo(jump)}{jump < n ? ` ${de(pos.sans[jump])} verlässt` : ''})</button>
+          <button class="sm th-btn" onclick={() => go(jump)}>Zum Theorie-Ende ({moveNo(jump)}{jump < n ? ` ${de(pos.sans[jump])} verlässt` : ''})</button>
         {/if}
 
         <dl class="sum">
@@ -271,44 +270,42 @@
 {/if}
 
 <style>
-  .empty { max-width: 32rem; margin: var(--sp-7) auto; text-align: center; }
-  .crumbs { color: var(--mute); font-size: var(--fs-md); margin-bottom: var(--sp-3); }
-  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem); gap: var(--sp-5); align-items: start; }
+  .empty { max-width: 32rem; margin: var(--s-7) auto; text-align: center; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem); gap: var(--s-5); align-items: start; }
   .boardcol { min-width: 0; max-width: min(100%, calc(100vh - 11rem)); margin: 0 auto; width: 100%; }
-  .head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; }
+  .head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; }
   .head h2 { margin: 0; }
-  .muted { color: var(--mute); font-size: var(--fs-md); }
-  .bw { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0.375rem; margin-top: var(--sp-2); }
+  .muted { color: var(--mute); font-size: var(--t-s); }
+  .bw { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0.375rem; margin-top: var(--s-2); }
   .b { aspect-ratio: 1; min-width: 0; }
   .evcol { position: relative; }
   .evcol :global(.evbar) { position: absolute; inset: 0; }
-  .ctl { display: flex; gap: var(--sp-2); flex-wrap: wrap; margin-top: var(--sp-3); }
-  .side { background: var(--panel); border-radius: var(--r-md); padding: var(--sp-3); box-shadow: var(--ring-line); display: flex; flex-direction: column; gap: var(--sp-3); min-width: 0; }
+  .ctl { display: flex; gap: var(--s-2); flex-wrap: wrap; margin-top: var(--s-3); }
+  .side { background: var(--panel); border-radius: var(--r-l); padding: var(--s-3); box-shadow: var(--ring-line); display: flex; flex-direction: column; gap: var(--s-3); min-width: 0; }
   .verdict { min-height: 2.5rem; display: flex; flex-direction: column; gap: 0.125rem; }
-  .k { font-size: var(--fs-base); }
+  .k { font-size: var(--t-base); }
   .k.best, .k.good { color: var(--good); }
   .k.inacc { color: var(--warn); }
   .k.mistake, .k.blunder { color: var(--bad); }
-  .evh { display: flex; align-items: baseline; gap: var(--sp-3); flex-wrap: wrap; }
+  .evh { display: flex; align-items: baseline; gap: var(--s-3); flex-wrap: wrap; }
   .evn { font: 700 1.5rem var(--font-head); font-variant-numeric: tabular-nums; }
   .moves { max-height: 22rem; overflow-y: auto; font-variant-numeric: tabular-nums; }
   .row { display: grid; grid-template-columns: 2.25rem 1fr 1fr; align-items: center; }
-  .no { color: var(--mute); padding-left: var(--sp-1); }
-  .mv { all: unset; box-sizing: border-box; cursor: pointer; padding: 0.1875rem var(--sp-2); border-radius: var(--r-sm); display: flex; align-items: baseline; gap: 0.25rem; }
+  .no { color: var(--mute); padding-left: var(--s-1); }
+  .mv { padding: 0.1875rem var(--s-2); border-radius: var(--r-s); display: flex; align-items: baseline; gap: 0.25rem; }
   .mv:hover { background: var(--accbg); }
-  .mv:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
+  .mv:focus-visible { outline: var(--focus-w) solid var(--focus); outline-offset: 1px; }
   .mv.on { background: var(--acc); color: var(--bg); }
-  .m { font-style: normal; font-weight: 700; font-size: var(--fs-sm); }
+  .m { font-style: normal; font-weight: 700; font-size: var(--t-xs); }
   .m.inacc { color: var(--warn); }
   .m.mistake, .m.blunder { color: var(--bad); }
   .m.th { color: var(--acc); }
   .mv.on .m { color: inherit; }
-  .thr { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
-  .pillbtn { border-radius: 999px; }
+  .thr { display: flex; align-items: center; gap: var(--s-2); flex-wrap: wrap; }
   .thr .real { color: var(--bad); font-weight: 600; }
   .th-btn { align-self: flex-start; }
-  .sum { margin: 0; display: grid; gap: var(--sp-2); border-top: 1px solid var(--line); padding-top: var(--sp-3); }
-  .sum div { display: grid; grid-template-columns: 4.5rem auto 1fr; gap: var(--sp-2); align-items: baseline; }
+  .sum { margin: 0; display: grid; gap: var(--s-2); border-top: 1px solid var(--line); padding-top: var(--s-3); }
+  .sum div { display: grid; grid-template-columns: 4.5rem auto 1fr; gap: var(--s-2); align-items: baseline; }
   .sum dt { font-weight: 600; }
   .sum dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
   .sum dd.muted { font-weight: 400; text-align: right; }

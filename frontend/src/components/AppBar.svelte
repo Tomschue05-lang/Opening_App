@@ -112,7 +112,7 @@
     <div class="bar-extra">{@render extra?.()}</div>
     <button
       bind:this={helpBtn}
-      class="help"
+      class="ib help"
       aria-label="Hilfe und Kürzel"
       title="Hilfe und Kürzel (?)"
       aria-haspopup="dialog"
@@ -143,7 +143,7 @@
     font: 700 1.0625rem var(--font-head);
     color: var(--ink);
     text-decoration: none;
-    border-radius: var(--r-sm);
+    border-radius: var(--r-s);
   }
   .mark {
     width: 1.125rem;
@@ -175,33 +175,14 @@
   .bar-extra:empty {
     display: none;
   }
-  .help {
-    all: unset;
-    box-sizing: border-box;
-    display: grid;
-    place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: var(--r-sm);
-    cursor: pointer;
-    color: var(--ink);
-  }
-  .help:hover {
-    background: color-mix(in srgb, var(--ink) 8%, transparent);
-  }
-  .help:focus-visible,
   .brand:focus-visible {
-    outline: 3px solid var(--plan);
+    outline: var(--focus-w) solid var(--focus);
     outline-offset: 2px;
   }
   .help svg {
     width: 1.25rem;
     height: 1.25rem;
-    fill: none;
-    stroke: currentColor;
     stroke-width: 1.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
   }
   .menu-wrap {
     display: none;
@@ -209,8 +190,6 @@
     min-width: 0;
   }
   .menu-btn {
-    min-height: 2.5rem;
-    padding: 0 0.875rem 0 0.75rem;
     max-width: 100%;
   }
   .menu-btn span {
@@ -236,10 +215,10 @@
     display: flex;
     flex-direction: column;
     padding: 0.375rem;
-    border-radius: var(--r-md);
+    border-radius: var(--r-l);
     background: var(--bg);
     border: 1px solid var(--line);
-    box-shadow: var(--shadow-menu);
+    box-shadow: var(--e-2);
   }
   .panel a {
     display: flex;
@@ -247,10 +226,10 @@
     justify-content: space-between;
     min-height: 2.75rem;
     padding: 0 0.875rem;
-    border-radius: var(--r-sm);
+    border-radius: var(--r-s);
     color: var(--ink);
     text-decoration: none;
-    font: 600 var(--fs-md) var(--font);
+    font: 600 var(--t-s) var(--font);
   }
   .panel a:hover {
     background: color-mix(in srgb, var(--ink) 6%, transparent);
@@ -259,7 +238,7 @@
     background: color-mix(in srgb, var(--acc) 12%, transparent);
   }
   .panel a:focus-visible {
-    outline: 3px solid var(--plan);
+    outline: var(--focus-w) solid var(--focus);
     outline-offset: -3px;
   }
   .count {
@@ -268,7 +247,7 @@
     border-radius: var(--r-pill);
     background: var(--pri-bg);
     color: var(--pri-fg);
-    font-size: var(--fs-sm);
+    font-size: var(--t-xs);
     font-variant-numeric: tabular-nums;
     text-align: center;
   }

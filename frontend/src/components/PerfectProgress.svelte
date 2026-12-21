@@ -31,7 +31,7 @@
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    font-size: var(--fs-sm);
+    font-size: var(--t-xs);
     color: var(--mute);
   }
   .pcount {

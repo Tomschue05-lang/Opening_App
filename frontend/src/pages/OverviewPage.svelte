@@ -79,20 +79,13 @@
   const noop = () => {};
 </script>
 
-<nav class="crumbs">
-  <a href="#/">Openings</a>
-  {#if opening?.parent}› <a href="#/o/{opening.parent}">{opening.parent_name}</a>{/if}
-  › <a href="#/o/{openingId}">{opening?.name ?? ''}</a>
-  › Übersicht
-</nav>
-
 {#if failed}
   <ErrorNotice text={failed.kind === 'not_found' ? 'Dieses Opening gibt es nicht.' : failed.message} onretry={failed.kind === 'not_found' ? undefined : load} />
 {:else if opening}
   <header class="page-head">
     <div class="row">
       <h1>{opening.name}</h1>
-      <a class="btn pri" href="#/o/{opening.id}">Variationen üben <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn pri" href="#/o/{opening.id}">Variationen üben</a>
     </div>
     <p class="sub">Übersicht: Konzepte, Hebel und Pläne, du spielst {opening.side === 'w' ? 'Weiß' : 'Schwarz'}.</p>
   </header>
@@ -139,14 +132,14 @@
       </section>
     {/if}
 
-    <p class="foot handoff"><a class="btn" href="#/o/{opening.id}">Zu den Variationen <span class="arrow" aria-hidden="true">→</span></a></p>
+    <p class="foot handoff"><a class="btn" href="#/o/{opening.id}">Zu den Variationen</a></p>
   {/if}
 {:else}
   <div aria-hidden="true">
     <span class="skel" style:width="40%" style:height="2.75rem"></span>
     <span class="skel" style:width="60%" style:height="1rem" style:margin-top="1rem"></span>
     {#each [0, 1, 2] as _}
-      <span class="skel" style:width="100%" style:height="9rem" style:margin-top="1.5rem" style:border-radius="var(--r-md)"></span>
+      <span class="skel" style:width="100%" style:height="9rem" style:margin-top="1.5rem" style:border-radius="var(--r-l)"></span>
     {/each}
   </div>
 {/if}
@@ -162,7 +155,7 @@
     gap: 0.25rem 1.25rem;
     padding-bottom: 1rem;
     border-bottom: 1px solid var(--line);
-    font-size: var(--fs-md);
+    font-size: var(--t-s);
   }
   .toc a {
     color: var(--mute);
@@ -223,14 +216,14 @@
     margin: 0;
   }
   .bd {
-    border-radius: var(--r-sm);
+    border-radius: var(--r-s);
     overflow: hidden;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--e-1);
   }
   figcaption {
     margin-top: 0.5rem;
     color: var(--mute);
-    font-size: var(--fs-md);
+    font-size: var(--t-s);
     line-height: 1.45;
   }
   .foot {
