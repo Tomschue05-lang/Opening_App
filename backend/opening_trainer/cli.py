@@ -437,6 +437,9 @@ def _analyse_run(args, wh, user, queue, spec, processes) -> int:
         if r.pass_no == 3:  # L5: nur Zugklassen neu (Regeländerung), ohne Engine
             print(f"  Zugklassen: {r.games} Partien neu klassifiziert ({r.positions} Züge)", flush=True)
             return
+        if r.pass_no == 4:  # L8: Struktur und Entwicklung, ohne Engine
+            print(f"  Struktur und Entwicklung: {r.games} Partien", flush=True)
+            return
         t = totals[r.pass_no]
         t[0] += r.games
         t[1] += r.positions

@@ -45,6 +45,8 @@ TABLES = (
     "fact_motif",
     "fact_endgame",
     "fact_structure",
+    "fact_structure_game",
+    "fact_development",
 )
 
 

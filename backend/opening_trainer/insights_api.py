@@ -11,7 +11,7 @@ from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 
-from .warehouse import WarehouseLocked, get_warehouse, move_classes, queries, users
+from .warehouse import WarehouseLocked, get_warehouse, move_classes, queries, structure, users
 
 router = APIRouter(prefix="/api/insights", tags=["insights"])
 
@@ -92,4 +92,63 @@ def get_move_classes(
         empty = dict.fromkeys(move_classes.cl.CLASSES, 0)
         res = {"rule_version": move_classes.cl.CLASSIFY_VERSION, "games": 0, "moves": {"me": 0, "opponent": 0},
                "me": empty, "opponent": dict(empty)}
+    return {"filters": f.as_json(), **res}
+
+
+# ───────── Bauernstruktur, Entwicklung und Zeitnot (L8)
+
+
+@router.get("/structure")
+def get_structure(
+    f: Annotated[queries.Filters, Depends(filters)],
+    user: Annotated[users.User, Depends(users.current_user)],
+):
+    """Bauernstruktur beim Verlassen des Buchs (Zug 10 bis 15): Merkmale und Strukturtypen mit Score."""
+    res = _run(lambda cur, uid: structure.structure_stats(cur, uid, f), f, user)
+    if res is None:
+        res = {"rule_version": structure.RULE_VERSION, "games": 0, "score": None,
+               "features": [{"feature": k, "label": structure.FEATURE_LABELS[k],
+                             **{s: {"games": 0, "share": None, "score": None, "games_without": 0,
+                                    "score_without": None, "score_diff": None, "avg_count": None}
+                                for s in ("me", "opponent")}} for k in structure.FEATURES],
+               "types": []}
+    return {"filters": f.as_json(), **res}
+
+
+@router.get("/development")
+def get_development(
+    f: Annotated[queries.Filters, Depends(filters)],
+    user: Annotated[users.User, Depends(users.current_user)],
+):
+    """Entwicklung in den ersten 20 Zügen: Figuren, Rochade, Damenausflug, Ergebnis nach Entwicklungsklasse."""
+    res = _run(lambda cur, uid: structure.development_stats(cur, uid, f), f, user)
+    if res is None:
+        side = {"games": 0, "avg_score": None, "avg_undeveloped_10": None, "avg_castle_move": None, "castled_by_15": 0,
+                "castled_share": None, "avg_full_dev_move": None, "early_queen_games": 0, "early_queen_share": None,
+                "avg_repeat_moves": None}
+        res = {"rule_version": structure.RULE_VERSION, "me": side, "opponent": dict(side),
+               "by_class": [{"class": c, "label": structure.DEV_LABELS[c], "games": 0, "score": None}
+                            for c in structure.DEV_CLASSES],
+               "compare": [{"key": k, "label": lb, "with": {"games": 0, "score": None},
+                            "without": {"games": 0, "score": None}}
+                           for k, lb in (("castled", "Rochade bis Zug 15"), ("early_queen", "Damenausflug bis Zug 8"))]}
+    return {"filters": f.as_json(), **res}
+
+
+@router.get("/time")
+def get_time(
+    f: Annotated[queries.Filters, Depends(filters)],
+    user: Annotated[users.User, Depends(users.current_user)],
+):
+    """Zeitverbrauch je Phase und im Buch, Fehlerquote in Zeitnot (< 10 % der Grundzeit), Zeitüberschreitungen."""
+    res = _run(lambda cur, uid: structure.time_stats(cur, uid, f), f, user)
+    if res is None:
+        empty = {"moves": 0, "inaccuracies": 0, "mistakes": 0, "blunders": 0, "error_rate": None, "blunder_rate": None}
+        res = {"threshold": structure.PRESSURE, "games": 0, "games_with_clock": 0,
+               "phases": {p: {"moves": 0, "seconds": 0.0, "avg_seconds_per_move": None, "share": None}
+                          for p in ("opening", "middlegame", "endgame")},
+               "book": {"games": 0, "avg_share_of_base": None, "avg_seconds_per_move": None},
+               "pressure": {"pressure": dict(empty), "normal": dict(empty)},
+               "time_trouble_games": {"with": {"games": 0, "score": None}, "without": {"games": 0, "score": None}},
+               "timeouts": {"lost": 0, "won": 0, "losses": 0, "lost_share_of_losses": None}}
     return {"filters": f.as_json(), **res}

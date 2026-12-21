@@ -360,7 +360,7 @@ def write_results(cur: duckdb.DuckDBPyConnection, version: str, results: dict[in
 @dataclass
 class ChunkResult:
     user_id: str
-    pass_no: int  # 1, 2 oder 3 (nur Zugklassen neu, L5)
+    pass_no: int  # 1, 2, 3 (nur Zugklassen neu, L5) oder 4 (Struktur und Entwicklung, L8)
     games: int
     positions: int  # Stellungen der Partien (je Partie gezählt)
     computed: int  # neu gerechnet
@@ -445,6 +445,7 @@ class AnalysisWorker:
         uid = uuid.UUID(job.user_id)
         limit = scope_limit(str(job.payload.get("scope") or DEFAULT_SCOPE), job.payload.get("limit"))
         from . import move_classes as mc  # L5; spät importiert (classify importiert dieses Modul)
+        from . import structure as st  # L8: Struktur und Entwicklung, ohne Engine (wie die Zugklassen)
 
         with self.wh.cursor() as cur:
             # zuerst veraltete Zugklassen (Regel- oder Engine-Version geändert): billig, ohne Engine
@@ -456,6 +457,9 @@ class AnalysisWorker:
             if not games:
                 pass_no = 2
                 games = pending_games(cur, uid, limit, 2, self.v2, need_version=self.v1, n=CHUNK_GAMES[2])
+            if not games:  # zuletzt Struktur und Entwicklung (L8): ohne Engine, billig
+                pass_no = 4
+                games = st.pending_games(cur, uid, limit, n=CLASSIFY_CHUNK)
         if not games:
             return ChunkResult(job.user_id, 0, 0, 0, 0, 0.0, False)
         t0 = time.monotonic()
@@ -463,16 +467,20 @@ class AnalysisWorker:
             positions, computed = self._pass1(uid, games, job.id)
         elif pass_no == 2:
             positions, computed = self._pass2(uid, games, job.id)
-        else:
+        elif pass_no == 3:
             with self.wh.transaction() as cur:
                 positions, computed = mc.classify_and_write(cur, uid, games, self.v1, self.v2), 0
+        else:
+            with self.wh.transaction() as cur:
+                positions, computed = st.compute_and_write(cur, uid, games), 0
         took = time.monotonic() - t0
         if pass_no in (1, 2):
             self.rates.update(pass_no, computed, took)
         with self.wh.cursor() as cur:
             more = bool(pending_games(cur, uid, limit, 1, self.v1, n=1)
                         or pending_games(cur, uid, limit, 2, self.v2, need_version=self.v1, n=1)
-                        or mc.pending_games(cur, uid, limit, self.v1, self.v2, n=1))
+                        or mc.pending_games(cur, uid, limit, self.v1, self.v2, n=1)
+                        or st.pending_games(cur, uid, limit, n=1))
         res = ChunkResult(job.user_id, pass_no, len(games), positions, computed, took, more)
         self.current = res
         return res
