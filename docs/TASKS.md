@@ -100,7 +100,7 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | K6 | Bestand aufräumen, Warnungen scharf schalten, Branch-Schutz für `main` | K1–K5 | M | ⬜ |
 | K7 | Deploy-Ziel, Staging und CD (Entscheidungsvorlage für Tom) | K5, P1 | M | ⬜ |
 | **L** | **Runde 6: Daten-Warehouse und Insights (21.12.2026)** | | | |
-| L1 | ⚠ Warehouse (DuckDB): Schema, lokaler Nutzer, Import der chess.com-Partien und Züge | – | L | ⬜ |
+| L1 | ⚠ Warehouse (DuckDB): Schema, lokaler Nutzer, Import der chess.com-Partien und Züge | – | L | ✅ |
 | L2 | Lichess-Import und PGN-Upload ins Warehouse | L1 | M | ⬜ |
 | L3 | Opening-Auswertungen: Winrate nach Opening, Farbe, Zeitkontrollen (frei kombinierbar), Elo-Abstand, Zeitraum | L1 | M | ⬜ |
 | L4 | ⚠ Analyse-Worker: Hintergrund, zwei Durchgänge, Bewertungs-Cache, Browser hilft mit | L1 | L | ⬜ |
@@ -127,9 +127,9 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | O3 | Kleine Sicherheitslücken: String-Grenzen, Body-Limit vor dem Parsen, `/docs` aus, `.env*` ignorieren, Chat-Gleichzeitigkeit, Spoiler im Wiederholen-Chat | G5 | S | ⬜ |
 | O4 | Meine Partien: Analyse-Link, lokale Tage im Filter, kein Sync bei jedem Filterwechsel, Duplikate | H7, I9 | S | ✅ |
 | O5 | Doku-Abgleich: ⬜→✅ in den Anforderungen, G1/G2/H3 gegen J2/E5, Kacheln ohne „zuletzt …“ seit J4 | – | S | ⬜ |
-| O6 | E2E-Test mit eigenen Datenordnern statt `data/` (überschreibt sonst `data/progress.json`) | K4 | S | ⬜ |
-| O7 | Fortschritts-Spiegel: Backend-Stand nicht durch fast leeren Browser-Stand ersetzen, `v==2` prüfen, `.bak` vor dem Überschreiben | I10 | S | ⬜ |
-| O8 | Falscher-Zug-Erklärung: Engine-Auftrag nicht verdrängen, höchstens 400 ms gesamt | I4 | S | ⬜ |
+| O6 | E2E-Test mit eigenen Datenordnern statt `data/` (überschreibt sonst `data/progress.json`) | K4 | S | ✅ |
+| O7 | Fortschritts-Spiegel: Backend-Stand nicht durch fast leeren Browser-Stand ersetzen, `v==2` prüfen, `.bak` vor dem Überschreiben | I10 | S | ✅ |
+| O8 | Falscher-Zug-Erklärung: Engine-Auftrag nicht verdrängen, höchstens 400 ms gesamt | I4 | S | ✅ |
 | O9 | Kleinkram aus Audit I–J: Mindestanteil 10 % je Zweig, Tabs für Lernen/Analyse, Aktivitätsraster per Tastatur, Antwortlinien 4–6 Halbzüge, Speicher-Memo begrenzen | I6, I11, I14 | S | ⬜ |
 | **P** | **Runde 7: Betrieb, Sicherheit und Recht für die Webanwendung (aus dem Architektur-Review, 21.12.2026)** | | | |
 | P1 | Server-Härtung: Security-Header und CSP, Body-Limit, Startprüfungen des Server-Modus, Fehler ohne Interna | M1 | M | ⬜ |
