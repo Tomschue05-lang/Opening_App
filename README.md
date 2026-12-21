@@ -138,6 +138,8 @@ npx playwright install chromium   # einmalig
 npm run e2e
 ```
 
+Gegen einen schon laufenden Server testen (so macht es die CI, `.github/workflows/e2e.yml`): `E2E_BASE_URL=http://127.0.0.1:8152 npm run e2e`; dann startet Playwright keinen eigenen Server. Mit `CI=1` entstehen zusätzlich HTML-Report, Traces und Screenshots bei Fehlern.
+
 ## Aufbau
 
 ```
