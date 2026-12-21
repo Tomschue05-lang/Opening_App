@@ -39,7 +39,7 @@ def seed(wh, games=G):
         for name in sorted({g[1] for g in games}):
             accs[name] = users.link_account(cur, user.user_id, "chesscom", name)
         for cls in ("bullet", "blitz", "rapid", "daily"):
-            cur.execute("INSERT INTO dim_time_control VALUES (?, ?, 180, 0, false, ?)", [f"{cls}|x", cls, "x"])
+            cur.execute("INSERT INTO dim_time_control (tc_id, time_class, base_seconds, increment_seconds, per_move, raw) VALUES (?, ?, 180, 0, false, ?)", [f"{cls}|x", cls, "x"])
         for o in {g[10] for g in games}:
             cur.execute("INSERT INTO dim_opening VALUES (?, ?, ?, ?, ?, ?, ?)", [o, o, o, o, "A00", None, False])
         for i, (gid, acc, cls, end, color, res, my, opp, bx, plies, op) in enumerate(games):
