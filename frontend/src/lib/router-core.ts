@@ -1,4 +1,4 @@
-// Minimaler Hash-Router: #/ , #/o/pirc , #/o/pirc/uebersicht , #/o/pirc/v/g1 , #/o/pirc/v/g1/ab/5 , #/lernen , #/lernen/pirc (Neu lernen) , #/partien (Meine Partien) , #/analyse (Partie durchgehen) , #/mixed (Auswahl) , #/mixed/s/pirc,danish-gambit (Auswahl mit Vorgabe) , #/mixed/go/pirc,danish (Training) , #/mixed/pirc , #/perfect/pirc,danish-gambit (Perfektionieren; ohne IDs alle Openings)
+// Minimaler Hash-Router: #/ , #/o/pirc , #/o/pirc/uebersicht , #/o/pirc/v/g1 , #/o/pirc/v/g1/ab/5 , #/lernen , #/lernen/pirc (Neu lernen) , #/partien (Meine Partien) , #/analyse (Partie durchgehen) , #/mixed (Auswahl) , #/mixed/s/pirc,danish-gambit (Auswahl mit Vorgabe) , #/mixed/go/pirc,danish (Training) , #/mixed/pirc , #/perfect/pirc,danish-gambit (Perfektionieren; ohne IDs alle Openings) , #/insights?tc=blitz (Insights) , #/insights/o/b/Pirc%20Defense (Insights je Opening) , #/login/%2Fpartien (Anmelden, nur Server-Modus; danach zurück)
 
 export type Route =
   | { page: 'home' }
@@ -13,11 +13,31 @@ export type Route =
   | { page: 'play' }
   | { page: 'rating' }
   | { page: 'analyse' }
-  | { page: 'perfect'; openings: string[] };
+  | { page: 'licenses' }
+  | { page: 'perfect'; openings: string[] }
+  | { page: 'login'; next?: string }
+  | { page: 'insights'; query: string }
+  | { page: 'insight'; color: 'w' | 'b'; opening: string; query: string };
 
 const ids = (s?: string) => (s ?? '').split(',').filter(Boolean);
 
+/** Insights (L9): #/insights?<Filter> und #/insights/o/<w|b>/<Opening-Name>?<Filter>; sonst undefined. */
+function parseInsights(hash: string): Route | undefined {
+  const m = /^#?\/?insights(\/[^?]*)?(?:\?(.*))?$/.exec(hash);
+  if (!m) return undefined;
+  const query = m[2] ?? '';
+  const p = (m[1] ?? '').split('/').filter(Boolean);
+  if (p[0] === 'o' && (p[1] === 'w' || p[1] === 'b') && p[2]) return { page: 'insight', color: p[1], opening: decodeURIComponent(p.slice(2).join('/')), query };
+  return { page: 'insights', query };
+}
+
 export function parse(hash: string): Route {
+  try {
+    const ins = parseInsights(hash);
+    if (ins) return ins;
+  } catch {
+    return { page: 'home' };
+  }
   let parts: string[];
   try {
     parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
@@ -33,11 +53,13 @@ export function parse(hash: string): Route {
   if (parts[0] === 'partien') return { page: 'partien' };
   if (parts[0] === 'play') return { page: 'play' };
   if (parts[0] === 'analyse') return { page: 'analyse' };
+  if (parts[0] === 'lizenzen') return { page: 'licenses' };
   if (parts[0] === 'rating') return { page: 'rating' };
   if (parts[0] === 'mixed' && !parts[1]) return { page: 'pick' };
   if (parts[0] === 'mixed' && parts[1] === 's') return { page: 'pick', ids: ids(parts[2]) };
   if (parts[0] === 'mixed' && parts[1] === 'go') return { page: 'mixed', openings: ids(parts[2]) };
   if (parts[0] === 'mixed') return { page: 'mixed', opening: parts[1] };
+  if (parts[0] === 'login') return parts[1] ? { page: 'login', next: parts[1] } : { page: 'login' };
   if (parts[0] === 'perfect') return parts[1] ? { page: 'perfect', openings: ids(parts[1]) } : { page: 'perfect', openings: [] };
   return { page: 'home' };
 }

@@ -13,6 +13,7 @@ dependencies = [
     "duckdb>=2.0.1",  # Data-Warehouse (L1); Appender-API der Python-Anbindung ab 2.0
     "sqlalchemy>=2.0",  # Konten und Sitzungen (M1): SQLite lokal, Postgres per URL
     "alembic>=1.13",  # Migrationen der Konten-Datenbank (M1)
+    "argon2-cffi>=25.1.0",  # Passwort-Hashes mit argon2id (M2)
 ]
 
 [project.optional-dependencies]

@@ -3,7 +3,8 @@
 - ``config.check()`` läuft in ``app.create_app`` (Fehler sofort beim Start), ``prepare()`` im Lifespan der App:
   Migrationen auf ``head`` und lokal der automatische Nutzer.
 - ``GET /healthz``: Lebenszeichen für Docker und Load-Balancer, immer ohne Anmeldung.
-- ``/api/auth/*`` (ab M2: Registrieren, Anmelden, Abmelden) ist ohne Sitzung erreichbar, siehe ``PUBLIC_API_PREFIXES``.
+- ``/api/auth/*`` (Registrieren, Anmelden, Abmelden, ``me``; ``auth.py``, M2) ist ohne Sitzung erreichbar, siehe
+  ``PUBLIC_API_PREFIXES``.
 """
 
 from __future__ import annotations
@@ -17,7 +18,7 @@ from . import config, db, local
 log = logging.getLogger(__name__)
 
 # Ohne Sitzung erreichbar (alles andere unter /api verlangt im Server-Modus eine Anmeldung)
-PUBLIC_API_PREFIXES = ("/api/auth/",)
+PUBLIC_API_PREFIXES = ("/api/auth/", "/api/about")
 
 router = APIRouter()
 

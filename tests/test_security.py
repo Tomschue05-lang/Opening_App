@@ -215,7 +215,9 @@ def test_unhandled_error_is_problem_json_without_internals(caplog):
     assert body["status"] == 500 and body["error_id"] in body["detail"]
     assert "hunter2" not in r.text and "Traceback" not in r.text and "/home" not in r.text
     assert "x-content-type-options" in r.headers
-    assert any(body["error_id"] in rec.getMessage() and rec.exc_info for rec in caplog.records)
+    # P4 fängt zuerst: error_id ist die request_id (steht im Log-Kontext), der Stacktrace nur im Log
+    assert body["error_id"] == r.headers["x-request-id"]
+    assert any(rec.exc_info for rec in caplog.records)
 
 
 @pytest.mark.parametrize("env,value,msg", [

@@ -5,7 +5,7 @@ from pathlib import Path
 import httpx
 import pytest
 from fastapi.testclient import TestClient
-from opening_trainer import cli
+from opening_trainer import cli, platform_client
 from opening_trainer.app import CONTENT_DIR, create_app
 from opening_trainer.book import Book
 from opening_trainer.warehouse import api as wh_api
@@ -28,7 +28,7 @@ def wh(tmp_path):
 
 def test_client_headers():
     c = lichess.__dict__["_client"]()
-    assert c.headers["accept"] == "application/x-ndjson" and c.headers["user-agent"] == "opening-trainer"
+    assert c.headers["accept"] == "application/x-ndjson" and c.headers["user-agent"] == platform_client.USER_AGENT
     assert not c.follow_redirects
 
 
@@ -110,7 +110,7 @@ def test_lichess_incremental_and_idempotent(net, wh, classifier):
 def test_lichess_429_waits_once_then_gives_up(net, wh, classifier):
     net.status[:] = [429, 200]
     res = lichess.import_lichess("litester", classifier=classifier, warehouse=wh)
-    assert net.slept == [60.0] and res.games_new == 5
+    assert len(net.slept) == 1 and 60.0 <= net.slept[0] <= 66.0 and res.games_new == 5  # 60 s plus Jitter
     net.status[:] = [429]
     with pytest.raises(lichess.LichessError, match="429"):
         lichess.import_lichess("andere", classifier=classifier, warehouse=wh)

@@ -231,7 +231,7 @@
     color: var(--mute);
     font-size: var(--t-s);
   }
-  @media (max-width: 860px) {
+  @media (max-width: 760px) {
     .stats {
       grid-template-columns: minmax(0, 1fr);
     }

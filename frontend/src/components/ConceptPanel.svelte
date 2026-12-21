@@ -183,14 +183,14 @@
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 0.125rem;
+    gap: var(--s-0);
   }
   .idea {
     display: flex;
     align-items: center;
-    gap: 0.625rem;
+    gap: var(--s-2h);
     width: 100%;
-    padding: 0.375rem 0.625rem;
+    padding: var(--s-1h) var(--s-2h);
     margin-left: -0.625rem;
     width: calc(100% + 1.25rem);
     border-radius: var(--r-s);

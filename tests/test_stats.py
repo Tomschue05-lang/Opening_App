@@ -1,9 +1,8 @@
 """Tests für stats.py (Lichess-Explorer): ohne Netz, mit Fake-Explorer bzw. gemocktem urlopen."""
 
-import io
 import json
-import urllib.error
 
+import httpx
 import pytest
 from opening_trainer import stats
 from opening_trainer.content import load_all
@@ -28,19 +27,16 @@ class FakeExplorer:
         return self.tree.get(",".join(ucis), {"white": 0, "draws": 0, "black": 0, "moves": []})
 
 
-class _Resp(io.BytesIO):
-    def __enter__(self):
-        return self
-
-    def __exit__(self, *a):
-        return False
-
-
 @pytest.fixture
 def no_sleep(monkeypatch):
+    monkeypatch.delenv("OPENING_TRAINER_OFFLINE", raising=False)
     sleeps = []
     monkeypatch.setattr(stats.time, "sleep", sleeps.append)
     return sleeps
+
+
+def _mock(monkeypatch, handler):
+    monkeypatch.setattr(stats, "_client", lambda: httpx.Client(transport=httpx.MockTransport(handler)))
 
 
 def test_helpers():
@@ -54,56 +50,49 @@ def test_helpers():
 def test_explorer_source_und_cache(monkeypatch, no_sleep):
     seen = []
 
-    def fake_urlopen(req, timeout):
+    def handler(req):
         seen.append(req)
-        return _Resp(json.dumps({"white": 1}).encode())
+        return httpx.Response(200, json={"white": 1})
 
-    monkeypatch.setattr(stats.urllib.request, "urlopen", fake_urlopen)
+    _mock(monkeypatch, handler)
     ex = stats.Explorer()
     assert ex.source == "masters"
     assert ex.fetch(["e2e4"]) == {"white": 1}
     assert ex.fetch(["e2e4"]) == {"white": 1}  # aus dem Cache
     assert len(seen) == 1
-    assert "explorer.lichess.ovh/masters" in seen[0].full_url
-    assert "Authorization" not in seen[0].headers
+    assert "explorer.lichess.ovh/masters" in str(seen[0].url)
+    assert "authorization" not in seen[0].headers
 
     ex2 = stats.Explorer(token="abc")  # noqa: S106
     assert ex2.source == "lichess"
     ex2.fetch([])
-    assert "/lichess" in seen[1].full_url and "variant=standard" in seen[1].full_url
-    assert seen[1].get_header("Authorization") == "Bearer abc"
+    assert "/lichess" in str(seen[1].url) and "variant=standard" in str(seen[1].url)
+    assert seen[1].headers["authorization"] == "Bearer abc"
 
 
 def test_explorer_rate_limit_und_retry(monkeypatch, no_sleep):
-    answers = iter([
-        urllib.error.HTTPError("u", 429, "slow", {}, None),
-        urllib.error.URLError("down"),
-        _Resp(b'{"white": 5}'),
-    ])
+    answers = iter([httpx.Response(429), httpx.ConnectError("down"), httpx.Response(200, json={"white": 5})])
 
-    def fake_urlopen(req, timeout):
+    def handler(req):
         a = next(answers)
         if isinstance(a, Exception):
             raise a
         return a
 
-    monkeypatch.setattr(stats.urllib.request, "urlopen", fake_urlopen)
+    _mock(monkeypatch, handler)
     assert stats.Explorer(delay=0).fetch(["e2e4"]) == {"white": 5}
-    assert 61 in no_sleep  # 429: eine Minute warten
+    assert any(61 <= s <= 68 for s in no_sleep)  # 429: eine Minute warten (plus Jitter)
 
 
 def test_explorer_http_fehler_und_aufgeben(monkeypatch, no_sleep):
-    def boom(req, timeout):
-        raise urllib.error.HTTPError("u", 500, "err", {}, None)
-
-    monkeypatch.setattr(stats.urllib.request, "urlopen", boom)
-    with pytest.raises(urllib.error.HTTPError):
+    _mock(monkeypatch, lambda req: httpx.Response(404))
+    with pytest.raises(httpx.HTTPStatusError):
         stats.Explorer(delay=0).fetch([])
 
-    def down(req, timeout):
-        raise TimeoutError
+    def down(req):
+        raise httpx.ConnectTimeout("t")
 
-    monkeypatch.setattr(stats.urllib.request, "urlopen", down)
+    _mock(monkeypatch, down)
     with pytest.raises(RuntimeError, match="nicht erreichbar"):
         stats.Explorer(delay=0).fetch([])
 

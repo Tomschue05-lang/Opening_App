@@ -47,7 +47,7 @@
     margin: 0 calc(-1 * var(--s-2));
     padding: 0;
     display: grid;
-    gap: 0.125rem;
+    gap: var(--s-0);
     flex: 1;
     min-height: 0;
     overflow-y: auto;

@@ -9,6 +9,8 @@
   ``OPENING_TRAINER_PUBLIC_BASE_URL`` (https, Grundlage für Links in Mails ab M5 und die Origin-Prüfung ab M2),
   ``OPENING_TRAINER_SECRET`` (mindestens 32 Zeichen; Schlüssel für die Hashes der Sitzungs-Token) und
   ``TRAINER_ALLOWED_HOSTS`` (aus ``security.py``) ohne ``*`` und mit dem Host der öffentlichen URL.
+- ``OPENING_TRAINER_REGISTRATION``: ``closed`` (Standard) oder ``open``; nur im Server-Modus. Bis zum Mailversand (M5)
+  bleibt die Registrierung zu, Konten legt der Betreiber mit ``trainer accounts create-user`` an (M2).
 - ``OPENING_TRAINER_ALLOW_REMOTE=1``: erlaubt im lokalen Modus einen Start auf einer anderen Adresse als Loopback
   (nur für den Docker-Container, dessen Port auf dem Rechner an 127.0.0.1 hängt).
 """
@@ -28,6 +30,7 @@ DB_URL_ENV = "OPENING_TRAINER_DB_URL"
 PUBLIC_URL_ENV = "OPENING_TRAINER_PUBLIC_BASE_URL"
 SECRET_ENV = "OPENING_TRAINER_SECRET"  # noqa: S105 (Name der Variable, kein Geheimnis)
 ALLOW_REMOTE_ENV = "OPENING_TRAINER_ALLOW_REMOTE"
+REGISTRATION_ENV = "OPENING_TRAINER_REGISTRATION"
 DB_FILE = "accounts.sqlite"
 MIN_SECRET_LEN = 32
 
@@ -61,6 +64,31 @@ def db_url() -> str:
     return os.environ.get(DB_URL_ENV) or f"sqlite:///{progress_store.data_dir() / DB_FILE}"
 
 
+def registration_open() -> bool:
+    """Registrieren erlaubt? Nur im Server-Modus mit ``OPENING_TRAINER_REGISTRATION=open`` (Standard: zu)."""
+    value = (os.environ.get(REGISTRATION_ENV) or "closed").strip().lower()
+    if value not in ("open", "closed"):
+        raise ConfigError(f"{REGISTRATION_ENV}={value!r} ist unbekannt; erlaubt sind 'open' und 'closed'")
+    return mode() == "server" and value == "open"
+
+
+def public_origin() -> str | None:
+    """Origin (``https://host[:port]``) aus ``OPENING_TRAINER_PUBLIC_BASE_URL``; Vergleichswert der CSRF-Prüfung."""
+    url = urlsplit(os.environ.get(PUBLIC_URL_ENV) or "")
+    if not url.scheme or not url.hostname:
+        return None
+    return origin_of(url.scheme, url.hostname, url.port)
+
+
+def origin_of(scheme: str, host: str, port: int | None) -> str:
+    """Normalisierter Origin wie ihn Browser senden: klein, Standard-Port weggelassen, IPv6 in Klammern."""
+    scheme, host = scheme.lower(), host.lower()
+    if ":" in host:
+        host = f"[{host}]"
+    default = {"https": 443, "http": 80}.get(scheme)
+    return f"{scheme}://{host}" if port in (None, default) else f"{scheme}://{host}:{port}"
+
+
 def load() -> Settings:
     """Aktuelle Einstellungen (bei jedem Aufruf neu gelesen, damit Tests die Umgebung umstellen können)."""
     return Settings(mode(), db_url(), os.environ.get(PUBLIC_URL_ENV) or None, os.environ.get(SECRET_ENV) or None)
@@ -80,6 +108,10 @@ def check(settings: Settings | None = None) -> Settings:
     if not s.secret or len(s.secret) < MIN_SECRET_LEN:
         problems.append(f"{SECRET_ENV} fehlt oder ist kürzer als {MIN_SECRET_LEN} Zeichen "
                         "(erzeugen: python -c 'import secrets; print(secrets.token_urlsafe(48))')")
+    try:
+        registration_open()
+    except ConfigError as e:
+        problems.append(str(e))
     hosts = security.allowed_hosts()
     if "*" in hosts:
         problems.append(f"{security.ALLOWED_HOSTS_ENV} darf im Server-Modus kein '*' enthalten")
