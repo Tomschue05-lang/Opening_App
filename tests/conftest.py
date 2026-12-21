@@ -10,6 +10,9 @@ def _isolated_data(tmp_path, monkeypatch):
     monkeypatch.setenv("OPENING_TRAINER_DATA", str(tmp_path / "daten"))
     monkeypatch.setenv("OPENING_TRAINER_OFFLINE", "1")  # kein Netz in Tests
     yield
+    aapi = sys.modules.get("opening_trainer.warehouse.analysis_api")
+    if aapi is not None:
+        aapi.runner.shutdown()  # Analyse-Worker (L4) zuerst stoppen, sonst hält er die DuckDB-Verbindung
     db = sys.modules.get("opening_trainer.warehouse.db")
     if db is not None:
         db.close_all()  # DuckDB-Dateien der Tests schließen (Warehouse, L1)

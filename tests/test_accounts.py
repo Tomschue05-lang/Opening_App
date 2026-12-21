@@ -242,6 +242,7 @@ def server_client(server_env, tmp_path, monkeypatch):
 
     monkeypatch.setattr(llm, "status", no_status)  # kein Netz
     monkeypatch.setattr(llm, "warmup", lambda: None)
+    monkeypatch.setenv("OPENING_TRAINER_ANALYSIS_WORKER", "off")  # L4: kein echter Stockfish-Lauf im Routen-Test
     dist = tmp_path / "dist"
     (dist / "assets").mkdir(parents=True)
     (dist / "index.html").write_text("<!doctype html>")
