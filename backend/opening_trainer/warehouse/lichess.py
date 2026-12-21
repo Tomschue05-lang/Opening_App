@@ -7,8 +7,9 @@
 - **Inkrementell:** ``since`` = ``dim_account.sync_cursor`` (createdAt der neuesten gesehenen Partie) minus
   ``OVERLAP`` (ein Tag: Partien, die beim letzten Abruf noch liefen). Doppelte erkennt ``raw_game``. Nicht erfasst:
   Fernpartien (Daily), die vor dem Cursor begannen und erst danach endeten; ``full=True`` holt alles neu.
-- **Höflich:** höchstens ein Abruf gleichzeitig im Prozess (``_lock``), kein Parallelbetrieb; bei 429 eine Minute
-  warten und einmal wiederholen, danach Abbruch mit Meldung (``LichessError``). Bereits geschriebene Gruppen bleiben.
+- **Höflich:** läuft über ``platform_client`` (höchstens ein Abruf gleichzeitig im Prozess, Token-Bucket, Circuit-Breaker);
+  bei 429 eine Minute warten und einmal wiederholen, danach Abbruch mit Meldung (``LichessError``). Bereits geschriebene
+  Gruppen bleiben.
 - **Zeitklassen:** ultraBullet und bullet -> bullet, blitz -> blitz, rapid und classical -> rapid, correspondence ->
   daily (Migration 0003); die Klasse der Quelle steht in ``dim_time_control.platform_class``.
 - **Offline:** ``OPENING_TRAINER_OFFLINE`` schaltet jeden Abruf ab (``LichessOffline``).
@@ -17,9 +18,7 @@
 from __future__ import annotations
 
 import json
-import os
 import re
-import threading
 import time
 import uuid
 from collections.abc import Iterator
@@ -27,23 +26,20 @@ from datetime import UTC, datetime, timedelta
 
 import httpx
 
+from .. import platform_client as pc
 from . import ingest as ing
 from . import moves
 from .db import Warehouse, get_warehouse
 from .users import User, account_id_for, local_user
 
 API = "https://lichess.org/api/games/user"
-USER_AGENT = "opening-trainer"
+USER_AGENT = pc.USER_AGENT
 USER_RE = re.compile(r"^[A-Za-z0-9_-]{2,30}$")
 PLATFORM = "lichess"
 OVERLAP = timedelta(days=1)
-RATE_WAIT = 60.0  # Sekunden nach 429
-TIMEOUT = httpx.Timeout(15.0, read=60.0)
 SPEED_CLASS = {"ultrabullet": "bullet", "bullet": "bullet", "blitz": "blitz", "rapid": "rapid",
                "classical": "rapid", "correspondence": "daily"}
 STATUS_UNFINISHED = {"created", "started", "aborted", "noStart"}
-
-_lock = threading.Lock()  # ein Abruf auf einmal
 
 
 class LichessError(Exception):
@@ -65,8 +61,7 @@ def check_user(name: str) -> str:
 
 
 def _client() -> httpx.Client:
-    return httpx.Client(headers={"User-Agent": USER_AGENT, "Accept": "application/x-ndjson"}, timeout=TIMEOUT,
-                        follow_redirects=False)
+    return pc.new_client(pc.LICHESS, accept="application/x-ndjson")
 
 
 def _sleep(seconds: float) -> None:
@@ -85,35 +80,31 @@ def params(since: datetime | None, limit: int | None = None) -> dict[str, str]:
 
 def stream_games(name: str, since: datetime | None = None, limit: int | None = None) -> Iterator[tuple[str, dict]]:
     """Zeilen der NDJSON-Antwort als ``(Rohtext, Objekt)``; Zeilen ohne gültiges JSON-Objekt werden übergangen."""
-    if os.environ.get("OPENING_TRAINER_OFFLINE"):
-        raise LichessOffline("Netzzugriffe sind abgeschaltet (OPENING_TRAINER_OFFLINE)")
     url = f"{API}/{check_user(name)}"
-    with _lock:
-        try:
-            with _client() as client:
-                for attempt in (0, 1):
-                    with client.stream("GET", url, params=params(since, limit)) as r:
-                        if r.status_code == 429 and attempt == 0:
-                            _sleep(RATE_WAIT)
-                            continue
-                        if r.status_code == 429:
-                            raise LichessError("Lichess begrenzt die Anfragen (429), bitte in einigen Minuten erneut")
-                        if r.status_code == 404:
-                            raise UnknownLichessUser("Konto bei Lichess nicht gefunden")
-                        if r.status_code != 200:
-                            raise LichessError(f"Lichess antwortet mit Status {r.status_code}")
-                        for line in r.iter_lines():
-                            if not line.strip():
-                                continue
-                            try:
-                                obj = json.loads(line)
-                            except ValueError:
-                                continue
-                            if isinstance(obj, dict):
-                                yield line, obj
-                        return
-        except httpx.HTTPError as e:
-            raise LichessError(f"Lichess nicht erreichbar: {type(e).__name__}") from e
+    try:
+        with pc.stream(url, params=params(since, limit), client_factory=lambda: _client(),
+                       sleep=lambda s: _sleep(s)) as r:
+            if r.status_code == 429:
+                raise LichessError("Lichess begrenzt die Anfragen (429), bitte in einigen Minuten erneut")
+            if r.status_code == 404:
+                raise UnknownLichessUser("Konto bei Lichess nicht gefunden")
+            if r.status_code != 200:
+                raise LichessError(f"Lichess antwortet mit Status {r.status_code}")
+            for line in r.iter_lines():
+                if not line.strip():
+                    continue
+                try:
+                    obj = json.loads(line)
+                except ValueError:
+                    continue
+                if isinstance(obj, dict):
+                    yield line, obj
+    except pc.PlatformOffline as e:
+        raise LichessOffline(str(e)) from e
+    except pc.PlatformError as e:
+        raise LichessError(str(e)) from e
+    except httpx.HTTPError as e:
+        raise LichessError(f"Lichess nicht erreichbar: {type(e).__name__}") from e
 
 
 def candidate(line: str, g: dict, name: str, fetched_at: datetime) -> ing.Candidate | None:

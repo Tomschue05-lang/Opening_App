@@ -1,7 +1,7 @@
 """chess.com: eigene Partien laden (öffentliche API), zwischenspeichern und Openings zuordnen.
 
 Nur lesender Zugriff auf ``https://api.chess.com/pub/player/<name>/…``, ohne Login. Der Benutzername wird
-per Muster geprüft, es gibt keine freien URLs. Anfragen laufen nacheinander (eine Sperre für alle Threads).
+per Muster geprüft, es gibt keine freien URLs. Anfragen laufen über ``platform_client`` (nacheinander, Backoff, Breaker).
 """
 
 from __future__ import annotations
@@ -10,7 +10,6 @@ import io
 import json
 import os
 import re
-import threading
 import time
 from collections import Counter
 from dataclasses import dataclass, field
@@ -21,31 +20,32 @@ import chess
 import chess.pgn
 import httpx
 
+from . import platform_client as pc
 from .book import Book, epd_of
 from .content import load_all
 from .opening_names import family_of, in_family, matches_any
 
 API = "https://api.chess.com/pub/player"
-USER_AGENT = "opening-trainer"
+USER_AGENT = pc.USER_AGENT
 USER_RE = re.compile(r"^[A-Za-z0-9_-]{3,25}$")
 MONTH_RE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
 ARCHIVE_RE = re.compile(r"/games/(\d{4})/(0[1-9]|1[0-2])/?$")
 TIME_CLASSES = ("bullet", "blitz", "rapid", "daily")
 DEFAULT_TIME_CLASSES = ("bullet", "blitz", "rapid")  # alle außer Daily
 MIN_REPERTOIRE_PLIES = 3
-MAX_RETRIES = 4
-MAX_WAIT = 30.0
-TIMEOUT = httpx.Timeout(15.0)
 CACHE_ENV = "OPENING_TRAINER_CACHE"
 
 DRAW_RESULTS = {"agreed", "repetition", "stalemate", "insufficient", "50move", "timevsinsufficient"}
 
-_lock = threading.Lock()  # alle Netzaufrufe nacheinander
 _sleep = time.sleep  # in Tests ersetzbar
 
 
 class ChesscomError(Exception):
     """Netzwerk- oder Antwortfehler (HTTP 502)."""
+
+
+class ChesscomOffline(ChesscomError):
+    """Netzzugriffe abgeschaltet (OPENING_TRAINER_OFFLINE)."""
 
 
 class InvalidUser(ValueError):
@@ -117,36 +117,29 @@ def read_cached_month(user: str, month: str) -> list[dict] | None:
 
 
 def _client() -> httpx.Client:
-    return httpx.Client(headers={"User-Agent": USER_AGENT}, timeout=TIMEOUT, follow_redirects=False)
+    return pc.new_client(pc.CHESSCOM)
 
 
 def _get_json(url: str) -> dict:
-    """GET mit Wiederholung bei 429. 404 -> UnknownUser. Sonst ChesscomError."""
+    """GET über den Plattform-Client (seriell, Backoff bei 429/5xx). 404 -> UnknownUser, sonst ChesscomError."""
     if not url.startswith(API + "/"):
         raise ChesscomError("Nur api.chess.com ist erlaubt")
-    with _lock:
-        try:
-            with _client() as client:
-                for attempt in range(MAX_RETRIES):
-                    r = client.get(url)
-                    if r.status_code == 429:
-                        try:
-                            wait = float(r.headers.get("Retry-After", ""))
-                        except ValueError:
-                            wait = 2.0 * (attempt + 1)
-                        _sleep(min(max(wait, 0.0), MAX_WAIT))
-                        continue
-                    if r.status_code in (404, 410):
-                        raise UnknownUser("Konto oder Monat bei chess.com nicht gefunden")
-                    if r.status_code != 200:
-                        raise ChesscomError(f"chess.com antwortet mit Status {r.status_code}")
-                    try:
-                        return r.json()
-                    except ValueError as e:
-                        raise ChesscomError("Unlesbare Antwort von chess.com") from e
-                raise ChesscomError("chess.com begrenzt die Anfragen (429), bitte später erneut versuchen")
-        except httpx.HTTPError as e:
-            raise ChesscomError(f"chess.com nicht erreichbar: {type(e).__name__}") from e
+    try:
+        r = pc.get(url, client_factory=lambda: _client(), sleep=lambda s: _sleep(s))
+    except pc.PlatformOffline as e:
+        raise ChesscomOffline(str(e)) from e
+    except pc.PlatformError as e:
+        raise ChesscomError(str(e)) from e
+    if r.status_code == 429:
+        raise ChesscomError("chess.com begrenzt die Anfragen (429), bitte später erneut versuchen")
+    if r.status_code in (404, 410):
+        raise UnknownUser("Konto oder Monat bei chess.com nicht gefunden")
+    if r.status_code != 200:
+        raise ChesscomError(f"chess.com antwortet mit Status {r.status_code}")
+    try:
+        return r.json()
+    except ValueError as e:
+        raise ChesscomError("Unlesbare Antwort von chess.com") from e
 
 
 def fetch_archives(user: str) -> list[str]:

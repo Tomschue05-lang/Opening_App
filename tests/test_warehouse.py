@@ -323,6 +323,7 @@ def test_skip_reasons():
 
 @pytest.fixture
 def net(tmp_path, monkeypatch):
+    monkeypatch.delenv("OPENING_TRAINER_OFFLINE", raising=False)
     monkeypatch.setenv(chesscom.CACHE_ENV, str(tmp_path / "cache"))
     month = {"games": [raw("s1", DANISH), raw("s2", PIRC, me="b", res=("resigned", "win"), result="0-1")]}
 
