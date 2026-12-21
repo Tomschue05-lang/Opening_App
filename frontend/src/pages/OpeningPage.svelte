@@ -243,7 +243,7 @@
   .list a:not(.way) {
     display: grid;
     grid-template-columns: 1fr auto;
-    gap: 0.125rem var(--s-3);
+    gap: var(--s-0) var(--s-3);
     padding: var(--s-3) var(--s-4);
     border: 1px solid var(--line);
     border-radius: var(--r-l);

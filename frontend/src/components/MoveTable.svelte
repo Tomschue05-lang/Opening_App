@@ -82,14 +82,14 @@
   }
   .no {
     color: var(--mute);
-    padding-left: 0.625rem;
+    padding-left: var(--s-2h);
     font-size: var(--t-xs);
   }
   .mv {
     justify-self: start;
     display: inline-flex;
     align-items: center;
-    gap: 0.375rem;
+    gap: var(--s-1h);
     padding: 0.1875rem var(--s-2);
     border-radius: var(--r-s);
     font-weight: 600;

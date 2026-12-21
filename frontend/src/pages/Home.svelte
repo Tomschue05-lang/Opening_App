@@ -379,12 +379,12 @@
     padding: var(--s-6) 0;
   }
 
-  @media (max-width: 1279px) {
+  @media (max-width: 1100px) {
     .grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
-  @media (max-width: 899px) {
+  @media (max-width: 760px) {
     .kpis {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }

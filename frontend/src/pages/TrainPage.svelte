@@ -1018,7 +1018,7 @@
   .bw {
     display: grid;
     grid-template-columns: 1.5rem minmax(0, 1fr);
-    gap: 0.375rem;
+    gap: var(--s-1h);
     align-items: start;
     container-type: inline-size;
   }
@@ -1058,7 +1058,7 @@
   .dots {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.375rem;
+    gap: var(--s-1h);
     margin: var(--s-3) 0 0;
   }
   .dots i {
@@ -1089,11 +1089,11 @@
   .stars {
     color: var(--warn);
     letter-spacing: -1px;
-    margin-right: 0.375rem;
+    margin-right: var(--s-1h);
   }
   .mute {
     color: var(--mute);
-    margin-right: 0.375rem;
+    margin-right: var(--s-1h);
   }
   .sess {
     margin: var(--s-2) 0 0;
@@ -1183,7 +1183,7 @@
     flex: 1;
     min-height: 0;
     overflow-y: auto;
-    padding: 0.375rem var(--s-2);
+    padding: var(--s-1h) var(--s-2);
   }
   .scroll > :global(.moves) {
     margin-top: var(--s-1);
