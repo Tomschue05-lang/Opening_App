@@ -91,12 +91,14 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | J5 | Wiederholen/Training und Gegen Maia bündig und ohne Scrollen | J2, J3 | M | ✅ |
 | J6 | Browser-Audit und Polish (Overflow-Messung, `impeccable detect`), **zuständig: Sejat**, hinten angestellt | J5 | S | ⬜ |
 | **K** | **Runde 6: CI/CD-Pipeline auf GitHub (21.12.2026)** | | | |
+| K0 | LICENSE (GPLv3) und THIRD_PARTY.md; chess.com-Sounds bleiben (Entscheidung Tom) | – | S | ⬜ in Arbeit |
 | K1 | CI-Grundgerüst: Tests, Typen, Build, `validate`, Coverage-Ratsche | – | M | 🟡 auf `feature/k1-ci-grundgeruest` |
 | K2 | Sicherheits-Checks: CodeQL, gitleaks, pip-audit, npm audit, ruff-Sicherheitsregeln | – | S | 🟡 auf `feature/k2-sicherheit` (CI grün) |
-| K3 | Codequalität: ruff, ESLint, Prettier, Duplikate (jscpd), toter Code (vulture, knip), Komplexität | – | M | ⬜ |
-| K4 | Rauchtest im Browser in der CI (Playwright gegen die gebaute App) | K1 | S | ⬜ |
-| K5 | Docker-Image mit Scan (Trivy) und SBOM als Artefakt | K1 | M | ⬜ |
+| K3 | Codequalität: ruff, ESLint, Prettier, Duplikate (jscpd), toter Code (vulture, knip), Komplexität | – | M | 🟡 auf `feature/k3-codequalitaet` |
+| K4 | Rauchtest im Browser in der CI (Playwright gegen die gebaute App) | K1 | S | 🟡 auf `feature/k4-e2e-ci` |
+| K5 | Docker-Image mit Scan (Trivy) und SBOM als Artefakt | K1 | M | 🟡 auf `feature/k5-docker` |
 | K6 | Bestand aufräumen, Warnungen scharf schalten, Branch-Schutz für `main` | K1–K5 | M | ⬜ |
+| K7 | Deploy-Ziel, Staging und CD (Entscheidungsvorlage für Tom) | K5, P1 | M | ⬜ |
 | **L** | **Runde 6: Daten-Warehouse und Insights (21.12.2026)** | | | |
 | L1 | ⚠ Warehouse (DuckDB): Schema, lokaler Nutzer, Import der chess.com-Partien und Züge | – | L | ⬜ |
 | L2 | Lichess-Import und PGN-Upload ins Warehouse | L1 | M | ⬜ |
@@ -119,6 +121,35 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | **N** | **Runde 7: Design vereinheitlichen (21.12.2026)** | | | |
 | N1 | Komponenten vereinheitlichen: Buttons, Karten, Eingabefelder, Abstände, Farben aus einer Quelle | J5 | M | ⬜ |
 | N2 | Seitenwechsel und Seitenanimationen einheitlich und ruhig | N1 | M | ⬜ |
+| **O** | **Runde 7: Funde aus den Audits A–J (21.12.2026)** | | | |
+| O1 | Wertung gegen Maia: Engine-Ausfall, Matt, Analyse-Link, Opening-Name, Datum, kein Zufallszug | D4–D6 | M | ⬜ in Arbeit |
+| O2 | Robustheit: Import härten, Router, Maia-Neuversuch, Wiederholen zählt einmal pro Tag, Zähler am Reiter, toter Code | – | M | ⬜ in Arbeit |
+| O3 | Kleine Sicherheitslücken: String-Grenzen, Body-Limit vor dem Parsen, `/docs` aus, `.env*` ignorieren, Chat-Gleichzeitigkeit, Spoiler im Wiederholen-Chat | G5 | S | ⬜ |
+| O4 | Meine Partien: Analyse-Link, lokale Tage im Filter, kein Sync bei jedem Filterwechsel, Duplikate | H7, I9 | S | ⬜ in Arbeit |
+| O5 | Doku-Abgleich: ⬜→✅ in den Anforderungen, G1/G2/H3 gegen J2/E5, Kacheln ohne „zuletzt …“ seit J4 | – | S | ⬜ |
+| **P** | **Runde 7: Betrieb, Sicherheit und Recht für die Webanwendung (aus dem Architektur-Review, 21.12.2026)** | | | |
+| P1 | Server-Härtung: Security-Header und CSP, Body-Limit, Startprüfungen des Server-Modus, Fehler ohne Interna | M1 | M | ⬜ |
+| P2 | Rate-Limits und Kontingente in der Datenbank (Chat, Sync, Upload, Analyse, Login) | M2 | M | ⬜ |
+| P3 | ⚠ Job-System: Tabelle `jobs` mit Lease, eigener Worker-Prozess als einziger DuckDB-Schreiber, fair zwischen Nutzern | L1 | M | ⬜ |
+| P4 | Logging, `/healthz`/`/readyz`, Fehlertracking ohne personenbezogene Daten | – | M | ⬜ |
+| P5 | Backups und geübte Wiederherstellung (SQLite, DuckDB) | L1, M1 | S | ⬜ |
+| P6 | Impressum und Datenschutzerklärung, Verzeichnis der Verarbeitung, Abwägung beim freien Verknüpfen | – | S | ⬜ |
+| P7 | Lizenz-Seite in der App, Quellcode-Link des ausgelieferten Commits, Lizenzprüfung aus der SBOM | K0, K5 | S | ⬜ |
+| P8 | Postgres-Umzug mit Zählprüfung | M1, K7 | M | ⬜ |
+| P9 | Ein Client für chess.com und Lichess: Sperre, Token-Bucket, Backoff, Circuit-Breaker | – | S | ⬜ |
+| P10 | Aufbewahrung und Löschkonzept (Fristen, nächtliche GC, DuckDB-CHECKPOINT) | M6, P5 | S | ⬜ |
+| P11 | Meine Partien liest aus dem Warehouse (ein Datenweg) | L1, L2 | M | ⬜ |
+| P12 | ⚠ Spike: Engine-Durchsatz und Kosten (WASM über Node gegen natives Stockfish) | – | S | ⬜ |
+| P13 | Admin-CLI und Widerspruch Dritter (Sperrliste von Plattform-Namen) | M1 | S | ⬜ |
+| **Q** | **Ideen zu den Insights (Vorschläge, noch nicht entschieden)** | | | |
+| Q1 | Eigener Eröffnungsbaum aus den eigenen Partien mit Score je Zug | L3 | M | ⬜ |
+| Q2 | Repertoire-Lücken aus dem Warehouse direkt als Übungslinie | L3, I6 | S | ⬜ |
+| Q3 | Kennzahlen über die Zeit (Monatsverlauf) | L3–L8 | S | ⬜ |
+| Q4 | Größte eigene Fehler je Partie als Karten in der Wiederholung | L5 | M | ⬜ |
+| Q5 | Lichess-Puzzle-Datenbank (CC0) als Quelle für L10 | L10 | S | ⬜ |
+| Q6 | Tilt- und Sitzungsanalyse (Winrate nach Niederlagen in Folge) | L3 | S | ⬜ |
+| Q7 | Tablebase-Prüfung in Endspielen (≤ 7 Steine) | L7 | S | ⬜ |
+| Q8 | Zeitmanagement-Profil (Bedenkzeit gegen Kritikalität) | L4, L8 | S | ⬜ |
 
 **Runde 6, Reihenfolge und was parallel geht** (Stand 21.12.2026):
 - **Welle 1, parallel:** K1, K2, K3 (je eine eigene Workflow-Datei), L1.
@@ -126,7 +157,7 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 - **Welle 3:** L5, L7, L8 (nach L4); L9 (nach L3); M1 (nach L1, Login erst, wenn die Daten stehen).
 - **Welle 4:** L6; M2, M3; K6.
 - **Welle 5:** L10, L11; M4, M5, M6.
-- **Runde 7:** N1 nach der Design-Inventur, N2 nach N1; beide vor L9, damit die Insights-Seite gleich die einheitlichen Komponenten nutzt.
+- **Runde 7:** O1, O2, O4 und K0 laufen parallel; O3 nach L1 (beide ändern `app.py`). P12 vor L4, P3 vor L4 im Server-Modus. N1 nach O1/O2 (gleiche Seiten) und, N2 nach N1; beide vor L9, damit die Insights-Seite gleich die einheitlichen Komponenten nutzt.
 
 **Runde 3, empfohlene Reihenfolge und was parallel geht** (Stand 19.12.2026):
 - **Welle 1, parallel:** H1 (nur `Board.svelte`), H2 (neue Komponente plus eine Zeile in `TrainPage.svelte`), H3 (nur `OpeningPage.svelte`), H5 (nur Backend), D4 (Maia-Seite; sein Umbau `TrainLayout.svelte` berührt `TrainPage.svelte`, deshalb H2 vorher mergen oder beim Zusammenführen aufpassen).
@@ -1005,3 +1036,51 @@ Ableitungen (Winrates, Quoten) sind Views oder Abfragen, keine gespeicherten Zah
 - Ein Übergang für alle Seitenwechsel (View Transitions API mit Fallback ohne Animation), gleiche Dauer und Easing aus Bewegungs-Tokens (`--dur-*`, `--ease-*`, `--spring`), kein Layout-Springen; Elemente innerhalb der Seiten (Listen, Karten, Sprechblase) mit einheitlichem, dezentem Einblenden.
 - Bei `prefers-reduced-motion` keine Bewegung, nur sofortiger Wechsel.
 - **Fertig, wenn** alle Seitenwechsel denselben Übergang haben, nichts springt und reduzierte Bewegung überall greift.
+
+---
+
+## Nachträge aus dem Architektur-Review (21.12.2026)
+Ein kritisches Review der Gruppen K, L und M hat Lücken gefunden. Diese Punkte gelten zusätzlich zu den Task-Texten oben:
+- **L1:** Alle neuen Endpunkte hängen an einer Abhängigkeit `current_user()` (lokal: lokaler Nutzer, später M1); Konten nur über `account_id`, die dem Nutzer gehören muss (kein IDOR). Master der `user_id` ist SQLite/Postgres, `dim_user` nur Spiegel; die lokale UUID steht in `data/local-user.json`. `raw_game` eindeutig über `(platform, platform_game_id)` ohne `user_id`, `fact_game` über `(user_id, game_key)`; nur Standardschach ab Startstellung, Rest mit Status `skipped`. Alle Zeiten in UTC, Tageszeit über die Zeitzone des Nutzers.
+- **DuckDB:** Genau ein Prozess schreibt; Web-Prozess mit Threads und je einem Cursor, Warteschlange in SQLite/Postgres (P3), uvicorn mit einem Worker, bis P3 steht.
+- **L2:** PGN-Upload höchstens 20 MB bzw. 10.000 Partien, 600 Halbzüge je Partie, gestreamt geparst, kein ZIP; der Nutzer wählt seinen Spielernamen; Lichess als NDJSON-Stream mit `since`-Cursor, bei 429 eine Minute warten. Ratings nur je Plattform vergleichen.
+- **L3:** Jede Zahl trägt n; unter 10 grau mit Hinweis. Score = Sieg 1, Remis ½.
+- **L4:** Braucht P12 (Engine-Entscheidung) und im Server-Modus P3. Durchgang 1 mit Tiefe 12 und MultiPV 2 ohne Zeitgrenze (sonst ist „Only Move“ nicht erkennbar); „Opfer“ = Materialbilanz sinkt nach 2 Halbzügen um ≥ 2. Bewertungen aus dem Browser nur in `fact_eval_contrib` des Nutzers, in die gemeinsame `fact_eval` nur Serverwerte oder vom Server nachgerechnete Stichproben; lokal ist die Browser-Hilfe aus. Vorhandene Bewertungen (Lichess `evals`, I1) übernehmen. Kontingent und Round-Robin im Server-Modus.
+- **L5:** Eine Quelle für die Klassenregeln (gemeinsame Testvektoren mit I9). Plausibel heißt auf 200 Partien: Brilliant < 0,5 %, Patzer 1–5 %.
+- **L6:** Eigenes SEE-Modul; je Motiv 30 markierte Stellungen, Präzision ≥ 80 %, Trefferquote ≥ 60 %; nur werten ab ≥ 15 % Gewinnchance.
+- **L7/L8:** Schwellen über die Gewinnchance (≥ 75 % / ≤ 25 %); „erzwungen“ = jede Alternative verliert ≥ 10 %.
+- **L9:** braucht L3 und I9; Abschnitte für L5–L8 erscheinen als leerer Zustand, bis Daten da sind; Abschnitte als Tabs, damit nichts scrollt.
+- **L10:** Jeder Zug innerhalb von 5 % Gewinnchance des besten zählt als richtig.
+- **L11:** Im Kontext nur Kennzahlen und Partie-IDs, keine freien Texte aus PGN; im Server-Modus nur nach Einwilligung („geht an Anthropic“), Budget je Nutzer.
+- **M1:** `local` startet nur auf Loopback; `server` nur mit `PUBLIC_BASE_URL` (https), Secret, Hosts ohne `*`; öffentlich sind nur SPA, `/api/auth/*`, `/healthz`. Migrationen in der CI gegen SQLite und Postgres.
+- **M2:** Im Server-Modus verlangt jede schreibende Anfrage `Origin` oder `Sec-Fetch-Site: same-origin`. Cookie `__Host-session`, neue Sitzungs-ID nach Login, nur Hash gespeichert, Ablauf 1/30/90 Tage, „Überall abmelden“. Gleiche Antwort und Laufzeit, ob die E-Mail existiert. Ratenbegrenzung in der Datenbank. Passwort ≥ 12 Zeichen ohne Komplexitätsregeln. Registrierung auf dem Server geschlossen, bis M5 steht.
+- **M3:** Fortschritt mit Revision (ETag), Konflikte zusammenführen; Übernahme beim ersten Login nur nach Rückfrage; eigene Linien je `user_id` statt global.
+- **M4:** Challenge serverseitig, einmalig, 5 min; `residentKey` und `userVerification` required; letzte Anmeldeart nicht entfernbar; CI-Test mit virtuellem Authenticator.
+- **M5:** Links nur aus `PUBLIC_BASE_URL`; der Link öffnet eine Seite, erst ein Klick löst ein (Mailscanner); Token 32 Byte, als Hash, 15/30 min; Reset beendet alle Sitzungen; E-Mail-Bestätigung bei der Registrierung.
+- **M6:** Löschen per Tombstone, Warehouse asynchron mit `CHECKPOINT`; der Test prüft alle Tabellen mit `user_id` über `information_schema` und alle Dateiablagen; Löschen nur nach erneuter Anmeldung.
+- **K1:** Engine im Backend-Job installiert, `pytest -rs` (umgesetzt). **K6:** Branch-Schutz heißt: Vorschau-Branch per Pull Request nach `main` (CLAUDE.md und ANFORDERUNGEN 11 dann anpassen).
+
+## O: Runde 7, Funde aus den Audits (21.12.2026)
+Drei Prüfungen haben A–J gegen den Code abgeglichen. Alle Tasks sind im Kern umgesetzt; diese Fehler und Lücken bleiben:
+### O1 Wertung gegen Maia
+- Engine-Ausfall oder Zeitüberschreitung → Partie nicht werten, „Stellung nicht bewertet“; Matt als Matt durchreichen und anzeigen; „Analyse“ je Partie auf der Rating-Seite öffnet die Partie; Opening-Name statt ID im Ergebnis; Zeitpunkt statt UTC-Tag; kein Zufallszug des Gegners vor Halbzug 10.
+### O2 Robustheit
+- Import (`normalize`) baut Rating, Wiederholung und Sterne sicher neu auf; Router fängt kaputte URLs ab; Maia versucht es nach einem Ladefehler erneut; Wiederholen steigt höchstens einmal pro Linie und Tag; Zahl fälliger Linien am Desktop-Reiter; toter Code entfernt.
+### O3 Kleine Sicherheitslücken
+- `max_length` je Listeneintrag (SAN/UCI, `pv`, Ideen), Body-Limit als Middleware vor dem Parsen, `docs_url`/`openapi_url` aus, `.env*` in `.gitignore`, Semaphore für gleichzeitige Chat-Anfragen, `weights` nur endliche Zahlen, Antwort-Cache begrenzt, Spoiler-Leck: im Modus „Wiederholen“ gehen Opening und Variation nicht an den Chat.
+### O4 Meine Partien
+- „Analyse“ öffnet die Partie (I9), Zeitraumfilter nach lokalen Tagen, Sync nicht bei jedem Filterwechsel, `.sw`/`.dot`-Duplikate durch `SideDot` und globale Regeln ersetzt.
+### O5 Doku-Abgleich
+- ⬜ in `docs/anforderungen/*.md` für fertige Tasks auf ✅; G1, G2, H3 und B2/E4 an J2, E5 und J4 angleichen.
+
+## P: Runde 7, Betrieb, Sicherheit und Recht
+Aus dem Architektur-Review; nötig, bevor die App öffentlich als Webanwendung läuft. Details je Task stehen im Review-Text oben (Nachträge) und werden beim Start der Task ausgeschrieben. **Entscheidung Tom (21.12.2026):** Die chess.com-Sounds bleiben im Repo, obwohl es öffentlich ist (Risiko S11 bleibt dokumentiert).
+
+## N: Entscheidungen zur Design-Inventur (21.12.2026)
+Die Inventur hat gezeigt: keine einheitliche Button-Basis (8 lokale Größen, 10 `all: unset`-Resets, Höhen von 1,5 bis 3 rem), 15 verschiedene Dauern und 5 Easings, kein Seitenwechsel-Übergang, Duplikate zwischen Trainings- und Spielseite, feste Farben statt Tokens. Für N1/N2 gilt (Entscheidung Claude im Auftrag von Tom, „Freilauf“; Tom kann jederzeit umentscheiden):
+1. **Textbuttons bleiben Pillen** (Toms Entscheidung aus 10.1 hat Vorrang vor DESIGN.md §6); Icon-Buttons quadratisch mit `--r-s`, Schließen/Leeren rund.
+2. **Zeilen und Karten ohne Schatten und ohne Verschiebung** beim Hover, nur Fläche und Rahmen (DESIGN.md, wie die Startkarten).
+3. **Breadcrumbs entfallen** (DESIGN.md §3 ist verbindlich).
+4. **Seitenwechsel per View Transitions API** mit Fallback; AppBar steht still, Richtung vorwärts/zurück/Tab, raus 140 ms, rein 220 ms, ohne Blur; bei reduzierter Bewegung kein Übergang.
+5. Neue Tokens: Steuerhöhen `--ctl-s/m/l` (2,25/2,75/3 rem, Tap-Ziel mindestens 44 px), `--t-base`, `--focus`, Dauern `--dur-1…4`, Kurven `--ease-out`, `--ease-in-out`, `--spring`, `--spring-soft`; Legacy-Aliase (`--sp-*`, `--fs-*`, `--r-sm/md/lg`) werden migriert und entfernt; Breakpoints 600, 760, 1024, 1100.
+6. Ablauf: N1a Fundament (`app.css`, `App.svelte`, Router, gemeinsame Komponente für Trainings- und Spielseite) zuerst, dann N1b Komponenten und Spielseiten und N1c Übersichtsseiten parallel, N2 danach.
