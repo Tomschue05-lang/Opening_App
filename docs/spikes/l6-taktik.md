@@ -117,3 +117,33 @@ je Zug, Richtung und Motiv wird eine Zeile gespeichert.
 - **Mehrfachzählung:** Ein Zug kann mehrere Motive tragen; Summen über Motive sind keine Zahl der Fehler.
 - **Begriff „missed“** gibt es zweimal: als Zugklasse (L5, Vorteil verschenkt) und als Richtung hier (Motiv nicht
   gespielt). Die Tabellen sind getrennt.
+
+## Güte der Erkennung (L6b, Regelversion `t2`)
+
+Messung mit `uv run python scripts/measure_tactics.py` an `tests/fixtures/lichess-puzzles-sample.csv` (539 Puzzles aus den
+ersten 300.000 Zeilen der Lichess-Puzzle-Datenbank, CC0, Rating 1000–2000). Je Motiv 30 positive (Lichess-Thema vorhanden)
+und 30 negative Puzzles (Thema fehlt); Linie = Lösungszüge nach dem ersten Gegnerzug, ohne Engine-Bewertung (Ertrag aus
+Matt/Material der Linie). Mapping: `overload` ← deflection/attraction, `mate` ← mateIn1–3. `exchange_order` und
+`greek_gift` haben kein Lichess-Thema und sind nicht gemessen (nur Testvektoren).
+
+| Motiv | Präzision t1 | Trefferquote t1 | Präzision t2 | Trefferquote t2 |
+|---|---|---|---|---|
+| fork | 100 % | 93 % | 100 % | 93 % |
+| pin | 91 % | 33 % | 95 % | 67 % |
+| skewer | 100 % | 93 % | 100 % | 93 % |
+| discovered | 95 % | 60 % | 95 % | 60 % |
+| double_check | 100 % | 97 % | 100 % | 97 % |
+| back_rank | 91 % | 100 % | 91 % | 100 % |
+| hanging | 90 % | 93 % | 90 % | 93 % |
+| overload | 75 % | 10 % | 75 % | 10 % |
+| mate | 100 % | 100 % | 100 % | 100 % |
+
+Änderung `t2`: Fesselung erkennt zusätzlich bestehende absolute Fesselungen, die im Zug wirken (die gefesselte Figur darf
+das geschlagene bzw. mattgesetzte Feld nicht decken, oder sie wird selbst geschlagen); Überlastung zählt auch ein
+stilles Opfer, das sofort genommen wird (ohne messbaren Effekt).
+
+**Grenzen:** `overload` bleibt weit unter dem Ziel (Trefferquote 10 %): Lichess-„deflection/attraction“ ist viel weiter
+gefasst als die enge Regel (Ablenkung eines Verteidigers, der im übernächsten Zug ein Ziel freigibt); viele Puzzles
+gewinnen erst später oder durch Matt. `discovered` liegt genau an der Grenze (60 %), `pin` knapp darüber. Die
+negativen Stichproben sind nach Lichess-Themen etikettiert; ein Puzzle ohne „fork“ kann trotzdem eine Gabel enthalten, die
+gemessene Präzision ist daher eher eine untere Schranke. Mindestwerte sichert `tests/test_tactics_quality.py`.
