@@ -49,11 +49,12 @@ export function whiteWin(fen: string, score?: { cp: number } | { mate: number })
   return score ? winPercent(cpFromScore(score)) : undefined;
 }
 
-/** Klasse eines Zugs nach dem Verlust an Gewinnchance (Prozentpunkte) wie bei Lichess: ab 10 Ungenauigkeit, 20 Fehler, 30 Patzer. */
+/** Klasse eines Zugs nach dem Verlust an Gewinnchance (Prozentpunkte) wie bei chess.com: ab 5 Ungenauigkeit, 10 Fehler, 20 Patzer.
+ *  Gleiche Schwellen wie warehouse/classify.py (L5b). */
 export function kindFromLoss(loss: number, isBest: boolean): MoveKind {
-  if (loss >= 30) return 'blunder';
-  if (loss >= 20) return 'mistake';
-  if (loss >= 10) return 'inacc';
+  if (loss >= 20) return 'blunder';
+  if (loss >= 10) return 'mistake';
+  if (loss >= 5) return 'inacc';
   return isBest || loss < 2 ? 'best' : 'good';
 }
 

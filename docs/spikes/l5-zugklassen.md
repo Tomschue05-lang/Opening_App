@@ -35,8 +35,8 @@ Code: `warehouse/classify.py` (reine Regeln), `warehouse/move_classes.py` (Daten
 
 | Konstante | Wert | Begründung / Quelle |
 |---|---|---|
-| `INACCURACY` / `MISTAKE` / `BLUNDER` | 10 / 20 / 30 | Gleich wie I9 (`kindFromLoss` in `frontend/src/lib/game-analysis.ts`), damit Analyse-Seite und Insights dieselbe Klasse zeigen (Review: „eine Quelle für die Klassenregeln“). |
-| Lichess zum Vergleich | 5 / 10 / 15 | Lichess (`lila`, `Advice.scala`) nutzt 0,1 / 0,2 / 0,3 auf der Skala −1…+1 der „winning chances“; auf 0–100 sind das 5 / 10 / 15 Prozentpunkte. Unsere Stufen sind also doppelt so großzügig. Der Kommentar „wie bei Lichess“ in I9 stimmt deshalb nicht. **Offen (Entscheidung Nutzer):** bei 10/20/30 bleiben oder beide Seiten auf Lichess 5/10/15 umstellen (dann `CLASSIFY_VERSION` hochzählen). |
+| `INACCURACY` / `MISTAKE` / `BLUNDER` | 5 / 10 / 20 | **Wie chess.com** (Expected Points 0,05 / 0,10 / 0,20), Entscheidung Tom 21.12.2026 (L5b, Regelversion c2). Gleich in I9 (`kindFromLoss` in `frontend/src/lib/game-analysis.ts`), damit Analyse-Seite und Insights dieselbe Klasse zeigen. Vorher (c1): 10 / 20 / 30. Die Anpassung an die Wertungszahl, die chess.com zusätzlich macht, ist bewusst weggelassen. |
+| Lichess zum Vergleich | 5 / 10 / 15 | Lichess (`lila`, `Advice.scala`) nutzt 0,1 / 0,2 / 0,3 auf der Skala −1…+1 der „winning chances“; auf 0–100 sind das 5 / 10 / 15 Prozentpunkte. chess.com liegt mit 5 / 10 / 20 dazwischen (Patzer erst ab 20). |
 | chess.com zum Vergleich | 5 / 10 / 20 | chess.com rechnet in „Expected Points“ 0–1: Ungenau 0,05–0,10, Fehler 0,10–0,20, Patzer ≥ 0,20 (veröffentlichte Hilfe-Seite „How are moves classified?“), Exzellent ≤ 0,02, Gut ≤ 0,05. |
 | `EXCELLENT` | 2 | I9 zählt unter 2 noch als „bester“; chess.com: Exzellent bis 0,02. |
 | `BEST_TIE` | 0,5 | Gleichwertige Linien (Rundung der Engine) zählen als bester Zug. |

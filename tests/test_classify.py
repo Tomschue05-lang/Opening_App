@@ -113,7 +113,7 @@ def test_game_legal_mate_brilliant_and_critical():
         },
     )
     got = [c.cls for c in cl.classify_game(moves, lines_for, book_exit_ply=4, rep_exit_ply=None)]
-    assert got == ["book"] * 4 + ["best"] * 4 + ["brilliant", "mistake", "critical", "best", "critical"]
+    assert got == ["book"] * 4 + ["best"] * 4 + ["brilliant", "blunder", "critical", "best", "critical"]  # …Lxd1?? ist ab c2 (chess.com-Schwellen) ein Patzer
 
 
 def test_game_recapture_is_not_only_move():
@@ -136,8 +136,8 @@ def test_game_missed_after_opponent_gift():
         },
     )
     res = cl.classify_game(moves, lines_for, 0, None)
-    assert win_percent(-30) - win_percent(-280) >= cl.MISTAKE and win_percent(280) < cl.WINNING
-    assert [c.cls for c in res][3:] == ["mistake", "missed"]
+    assert win_percent(-30) - win_percent(-280) >= cl.BLUNDER and win_percent(280) < cl.WINNING
+    assert [c.cls for c in res][3:] == ["blunder", "missed"]  # Geschenk des Gegners ist ab c2 ein Patzer
 
 
 def test_book_rules():

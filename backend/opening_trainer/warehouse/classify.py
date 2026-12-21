@@ -43,7 +43,7 @@ from .analysis import ONLY_MOVE_GAP, MoveRow, is_sacrifice
 from .engine import Line
 
 # Version der Regeln: bei jeder Änderung an Schwellen oder Reihenfolge hochzählen → Worker rechnet neu.
-CLASSIFY_VERSION = "c1"
+CLASSIFY_VERSION = "c2"  # c2: Schwellen wie chess.com 5/10/20 (L5b, Entscheidung Tom 21.12.2026)
 
 CLASSES = (
     "book",
@@ -62,9 +62,9 @@ CLASSES = (
 # Schwellen in Prozentpunkten Gewinnchance (0–100). Begründung: docs/spikes/l5-zugklassen.md
 BEST_TIE = 0.5  # gleichwertige Linie zählt als bester Zug
 EXCELLENT = 2.0  # wie I9 (kindFromLoss: unter 2 noch „bester“)
-INACCURACY = 10.0  # wie I9; Lichess 0,1 Gewinnanteil = 5 Prozentpunkte
-MISTAKE = 20.0
-BLUNDER = 30.0
+INACCURACY = 5.0  # wie chess.com (Expected Points 0,05) und I9; Entscheidung Tom 21.12.2026 (L5b)
+MISTAKE = 10.0
+BLUNDER = 20.0
 WINNING = 75.0  # „gewonnen“ wie L7 (≥ 75 %)
 LOSING = 25.0  # „verloren“ wie L7 (≤ 25 %)
 BRILLIANT_MIN_AFTER = 50.0  # nach dem Opfer mindestens ausgeglichen
