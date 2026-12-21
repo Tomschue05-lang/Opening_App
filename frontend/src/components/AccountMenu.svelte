@@ -6,13 +6,13 @@
   import { progress, save } from '../lib/progress.svelte';
   import { loadProfile, profile, removeChesscom, saveChesscom } from '../lib/profile.svelte';
   import { runWeakBooking } from '../lib/partien-weak-sync';
+  import { importBox } from '../lib/partien-store.svelte';
 
   let open = $state(false);
   let editing = $state(false);
   let input = $state('');
   let error = $state('');
   let busy = $state(false);
-  let justSaved = $state(false);
   /** Name, dessen Bild sich nicht laden ließ */
   let broken = $state('');
   let root: HTMLElement | undefined = $state();
@@ -41,7 +41,6 @@
     open = !open;
     if (!open) return;
     editing = false;
-    justSaved = false;
     input = '';
     error = '';
     focusFirst();
@@ -61,7 +60,6 @@
     try {
       await saveChesscom(input);
       editing = false;
-      justSaved = true;
       if (open) focusFirst();
     } catch (err) {
       error = err instanceof Error ? err.message : 'Das hat nicht geklappt.';
@@ -74,14 +72,19 @@
     error = '';
     try {
       await removeChesscom();
-      justSaved = false;
-      input = '';
+        input = '';
       if (open) focusFirst();
     } catch (err) {
       error = err instanceof Error ? err.message : 'Das hat nicht geklappt.';
     } finally {
       busy = false;
     }
+  }
+  /** Lichess, PGN-Datei und chess.com: der Kasten dazu steht auf Insights. */
+  function load() {
+    importBox.open = true;
+    open = false;
+    location.hash = '#/insights';
   }
   function weakChanged() {
     save();
@@ -163,7 +166,6 @@
             </a>
           </div>
         </div>
-        {#if justSaved}<a class="load" href="#/insights" onclick={() => (open = false)}>Partien laden</a>{/if}
         <div class="block">
           <label class="sw">
             <input type="checkbox" bind:checked={progress.settings.partienWeak} onchange={weakChanged} />Fehler aus meinen Partien üben
@@ -175,6 +177,10 @@
         </div>
       {/if}
       {#if error}<p class="err" role="alert">{error}</p>{/if}
+
+      <div class="block">
+        <button class="ghost sm" onclick={load}>Partien laden (Lichess, PGN)</button>
+      </div>
 
       {#if auth.status === 'authed'}
         <div class="block session">
@@ -292,11 +298,6 @@
     font-size: var(--t-s);
     text-underline-offset: 0.15em;
     border-radius: var(--r-xs);
-  }
-  .load {
-    display: inline-block;
-    margin-top: var(--s-2);
-    font-weight: 600;
   }
   .block {
     display: flex;

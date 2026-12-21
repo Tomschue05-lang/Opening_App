@@ -8,6 +8,7 @@
 
 <style>
   .dot {
+    display: inline-block;
     flex: none;
     width: 0.75rem;
     height: 0.75rem;

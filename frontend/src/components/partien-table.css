@@ -56,8 +56,12 @@
   vertical-align: middle;
 }
 .pt td a:not(.btn) {
-  color: var(--acc);
+  color: inherit;
   text-underline-offset: 0.2em;
+  text-decoration-color: var(--line);
+}
+.pt td a:not(.btn):hover {
+  text-decoration-color: currentColor;
 }
 @media (max-width: 760px) {
   .pt {

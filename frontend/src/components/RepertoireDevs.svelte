@@ -1,6 +1,7 @@
 <script lang="ts">
   // Wo die Partien aus dem Repertoire fallen: ab der Stelle üben oder die Antwort lernen (I6).
   import { customLinesApi, toApiError } from '../lib/api';
+  import { de } from '../lib/chess';
   import { canLearn, moveLabel, practiceHref, type Deviation } from '../lib/partien-core';
 
   let { devs, nameOf }: { devs: Deviation[]; nameOf: (id: string) => string } = $props();
@@ -22,17 +23,17 @@
   <ul class="devs">
     {#each devs as d (d.key)}
       <li>
-        <span class="mv">{moveLabel(d.ply, d.played)}</span>
-        <span class="what">statt <b>{moveLabel(d.ply, d.expected)}</b> in {nameOf(d.opening)}</span>
+        <span class="mv">{moveLabel(d.ply, de(d.played))}</span>
+        <span class="what">statt <b>{moveLabel(d.ply, de(d.expected))}</b> in {nameOf(d.opening)}</span>
         <span class="by" class:me={d.by === 'me'}>{d.by === 'me' ? 'du' : 'Gegner'}</span>
-        <span class="cnt">{d.count}×</span>
+        <span class="cnt">{d.count.toLocaleString('de-DE')}×</span>
         <span class="acts">
           {#if canLearn(d)}
             {@const st = learn[d.key]}
             {#if st?.href}
               <a class="btn sm pri" href={st.href}>Linie üben</a>
             {:else}
-              <button class="sm" disabled={st?.busy} onclick={() => learnAnswer(d)} title="Antwort suchen und als eigene Übungslinie speichern">{st?.busy ? 'Suche …' : 'Antwort lernen'}</button>
+              <button class="ghost sm" disabled={st?.busy} onclick={() => learnAnswer(d)} title="Antwort suchen und als eigene Übungslinie speichern">{st?.busy ? 'Suche …' : 'Antwort lernen'}</button>
             {/if}
           {/if}
           <a class="btn sm" href={practiceHref(d)}>Ab hier üben</a>
@@ -61,7 +62,7 @@
   }
   .devs li {
     display: grid;
-    grid-template-columns: 6rem 1fr 4.5rem 3rem auto;
+    grid-template-columns: 6rem minmax(0, 1fr) 4.5rem 3rem 16.5rem;
     align-items: center;
     gap: var(--s-3);
     padding: var(--s-3) var(--s-4);

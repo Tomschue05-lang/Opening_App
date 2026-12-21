@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { apiParams, dateRange, DEFAULT_FILTERS, insightsPath, isDefault, parseQuery, toggle, toQuery } from './insights-filters';
-import { appliesOpening, bars, rowBuckets, extremes, nextSort, pct, repertoireId, signed, sortRows, tickEvery, wdlParts, type Bucket, type OpeningRow } from './insights-core';
+import { appliesOpening, bars, rowBuckets, extremes, nextSort, pct, repertoireId, signed, sortRows, tickEvery, wdlParts, sideTotals, type Bucket, type OpeningRow } from './insights-core';
 import { parse } from './router-core';
 import { appendPage, EMPTY_GAMES, fmtDate, gamesParams, hasMore, pollSync, resultLabel, safeUrl, syncErrorText, syncLabel, syncPercent, timeClassLabel, type CcStatus, type GameRow } from './insights-games';
 
@@ -241,5 +241,16 @@ describe('chess.com-Sync (L9b)', () => {
     expect((await pollSync(async () => ({ state: 'idle' }), () => {}, { sleep: noSleep }))?.kind).toBe('error');
     expect(await pollSync(async () => ({ state: 'running' }), () => {}, { sleep: noSleep, stop: () => true })).toBeNull();
     expect((await pollSync(async () => ({ state: 'running' }), () => {}, { sleep: noSleep, maxPolls: 3 }))?.kind).toBe('error');
+  });
+});
+
+describe('sideTotals', () => {
+  it('summiert die Opening-Zeilen je Farbe', () => {
+    const row = (color: 'w' | 'b', wins: number, draws: number, losses: number) =>
+      ({ color, games: wins + draws + losses, wins, draws, losses }) as OpeningRow;
+    const s = sideTotals([row('w', 2, 1, 1), row('w', 0, 1, 1), row('b', 1, 0, 0)]);
+    expect(s.w).toEqual({ games: 6, wins: 2, draws: 2, losses: 2, score: 0.5 });
+    expect(s.b.score).toBe(1);
+    expect(sideTotals([]).w).toEqual({ games: 0, wins: 0, draws: 0, losses: 0, score: null });
   });
 });

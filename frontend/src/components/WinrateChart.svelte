@@ -21,7 +21,7 @@
 </script>
 
 <figure class="chart" aria-labelledby="{id}-t">
-  <figcaption id="{id}-t"><span class="t">{name}</span><span class="n num">{total} Partien</span></figcaption>
+  <figcaption id="{id}-t"><span class="t">{name}</span><span class="n num">{total.toLocaleString('de-DE')} Partien</span></figcaption>
   <div class="plot" bind:clientWidth={w} bind:clientHeight={h} aria-hidden="true">
     {#if loading}
       <span class="skel fill"></span>

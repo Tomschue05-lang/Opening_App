@@ -24,6 +24,17 @@ export interface OpeningRow extends Counts {
   after_book: { own_deviation: AfterBook; opponent_deviation: AfterBook };
 }
 
+/** Summen je Farbe aus den Opening-Zeilen (für „Mit Weiß“ und „Mit Schwarz“). */
+export function sideTotals(rows: readonly OpeningRow[]): Record<Color, Counts> {
+  const sum = (color: Color): Counts => {
+    const own = rows.filter((r) => r.color === color);
+    const add = (k: 'games' | 'wins' | 'draws' | 'losses') => own.reduce((n, r) => n + r[k], 0);
+    const [games, wins, draws, losses] = [add('games'), add('wins'), add('draws'), add('losses')];
+    return { games, wins, draws, losses, score: games ? (wins + draws / 2) / games : null };
+  };
+  return { w: sum('w'), b: sum('b') };
+}
+
 export interface OpeningsResponse {
   filters: Record<string, unknown>;
   total: Counts;

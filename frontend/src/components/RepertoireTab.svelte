@@ -5,8 +5,7 @@
   import type { InsightFilters } from '../lib/insights-filters';
   import { getAccuracy } from '../lib/partien-accuracy';
   import { aggregateOpenings, autoAnalyse, deviations, gamesFor, LOAD_MONTHS, weakGames } from '../lib/partien-core';
-  import { analysePartien, cancelAnalysis, loadGames, partien } from '../lib/partien-store.svelte';
-  import { bookedCount } from '../lib/partien-weak';
+  import { analysePartien, loadGames, partien } from '../lib/partien-store.svelte';
   import { bookWeak } from '../lib/partien-weak-sync';
   import { profile } from '../lib/profile.svelte';
   import { progress } from '../lib/progress.svelte';
@@ -30,7 +29,6 @@
   const nameOf = (id: string) => openings.find((o) => o.id === id)?.name ?? id;
   const devs = $derived(deviations(games, nameOf));
   const classGames = $derived(weakGames(all, filters.tc));
-  const weakBooked = $derived(progress.settings.partienWeak ? bookedCount(progress, classGames) : 0);
   const reload = () => user && loadGames(user, LOAD_MONTHS[filters.period], true);
 
   // Stellen buchen, sobald Partien da sind oder der Schalter im Konto-Menü angeht
@@ -39,13 +37,9 @@
     if (progress.settings.partienWeak) untrack(() => bookWeak(list));
   });
 
-  // Stockfish rechnet erst, wenn das Laden durch ist; ältere und Daily-Partien nur auf Knopfdruck
-  let withOlder = $state(false);
-  const auto = $derived(autoAnalyse(games, filters.tc));
-  const toAnalyse = $derived(withOlder ? games : auto);
-  const skipped = $derived(games.length - toAnalyse.length);
+  // Stockfish rechnet still im Hintergrund, sobald das Laden durch ist (letzte 6 Monate, siehe autoAnalyse)
   $effect(() => {
-    const [name, list, ready] = [user, toAnalyse, loaded && !partien.loading];
+    const [name, list, ready] = [user, autoAnalyse(games, filters.tc), loaded && !partien.loading];
     if (name && ready) untrack(() => analysePartien(name, list));
   });
 </script>
@@ -56,44 +50,13 @@
   <p class="empty">Trag deinen chess.com-Namen oben rechts beim Konto-Symbol ein, dann siehst du hier dein Repertoire in deinen Partien.</p>
 {:else}
   <div class="rp">
-    <div class="tools">
-      <b>{user}</b>
-      <button class="sm" disabled={!mine || partien.loading} onclick={reload} title="Neue Partien bei chess.com abholen">Aktualisieren</button>
-    </div>
-
-    {#if weakBooked}
-      <p class="progress weak">{weakBooked === 1 ? '1 Stelle aus deinen Partien ist' : `${weakBooked} Stellen aus deinen Partien sind`} jetzt in <a href="#/review">Wiederholen</a>.</p>
-    {/if}
-
     {#if mine && partien.error}<ErrorNotice text={partien.error} onretry={reload} />{/if}
 
-    {#if all.length && partien.loading}
-      <p class="progress quiet" role="status">Aktualisiere …{partien.syncMsg ? ` ${partien.syncMsg}` : ''}</p>
-    {:else if !all.length && (!loaded || partien.loading)}
-      <p class="progress" role="status"><span class="spin" aria-hidden="true"></span>{mine && partien.syncMsg ? `Lade Partien: ${partien.syncMsg}` : 'Lade Partien …'}</p>
-    {/if}
-
-    {#if loaded && !partien.loading && !partien.error && !games.length}
+    {#if !all.length && (!loaded || partien.loading)}
+      <div class="skel sk" role="status" aria-label="Lade Partien"></div>
+    {:else if loaded && !partien.loading && !partien.error && !games.length}
       <p class="empty">In diesem Zeitraum gibt es keine Partien. Wähle einen längeren Zeitraum oder eine andere Zeitkontrolle.</p>
     {:else if games.length}
-      {#if partien.accRunning && partien.acc.done < partien.acc.total}
-        <p class="progress" role="status">
-          <span class="spin" aria-hidden="true"></span>{partien.acc.done} von {partien.acc.total} Partien analysiert
-          <button class="link" onclick={cancelAnalysis}>Abbrechen</button>
-        </p>
-      {:else if partien.acc.total && partien.acc.done >= partien.acc.total}
-        <p class="progress">Alle {partien.acc.total} Partien im Opening analysiert und gespeichert.</p>
-      {:else if partien.acc.total && !partien.accRunning}
-        <p class="progress">{partien.acc.done} von {partien.acc.total} Partien im Opening analysiert.</p>
-      {/if}
-
-      {#if skipped}
-        <p class="progress quiet">
-          Analysiert werden die letzten 6 Monate.
-          <button class="link" onclick={() => (withOlder = true)}>Auch {skipped === 1 ? '1 weitere Partie' : `${skipped.toLocaleString('de-DE')} weitere Partien`} analysieren</button>
-        </p>
-      {/if}
-
       <h2>Wo du aus dem Repertoire fällst</h2>
       <RepertoireDevs {devs} {nameOf} />
 
@@ -113,51 +76,12 @@
     gap: var(--s-3);
     min-width: 0;
   }
-  .tools {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--s-3);
-  }
-  .progress {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--s-2);
-    color: var(--mute);
-    margin: 0;
-  }
-  .progress.weak {
-    display: block;
-  }
-  .progress.quiet {
-    font-size: var(--t-s);
-  }
-  .progress.weak a {
-    color: var(--acc);
-    text-underline-offset: 0.2em;
-  }
-  .spin {
-    width: 0.875rem;
-    height: 0.875rem;
-    border: 0.125rem solid var(--line);
-    border-top-color: var(--acc);
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-  }
-  @keyframes spin {
-    to {
-      rotate: 360deg;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .spin {
-      animation: none;
-    }
-  }
   h2 {
     margin: var(--s-4) 0 0;
     font-size: var(--t-l);
+  }
+  h2:first-of-type {
+    margin-top: var(--s-2);
   }
   .empty {
     margin: 0;

@@ -16,12 +16,12 @@ class Partien {
   loading = $state(false);
   syncMsg = $state('');
   error = $state('');
-  acc = $state({ done: 0, total: 0 });
-  accRunning = $state(false);
   /** zählt hoch, wenn neue Genauigkeiten da sind (die Ergebnisse selbst liegen nicht im $state) */
   accTick = $state(0);
 }
 export const partien = new Partien();
+/** „Partien laden“ (Lichess, PGN, chess.com) wird im Konto-Menü geöffnet und auf Insights gezeigt. */
+export const importBox = $state({ open: false });
 
 const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
 
@@ -63,7 +63,6 @@ function reset(user: string) {
   partien.loading = false;
   partien.syncMsg = '';
   partien.error = '';
-  partien.acc = { done: 0, total: 0 };
 }
 
 /** Gespeicherten Stand aus dem Browser sofort zeigen (I18). */
@@ -137,10 +136,9 @@ export function forgetPartien(user: string) {
 let accCtl: AbortController | undefined;
 let accKey = '';
 
-export function cancelAnalysis() {
+function cancelAnalysis() {
   accCtl?.abort();
   accKey = '';
-  partien.accRunning = false;
 }
 
 /** Im Backend gespeicherte Ergebnisse holen (bedingt per ETag) und lokal gerechnete, die dort fehlen, nachreichen (I1). */
@@ -163,26 +161,20 @@ export async function analysePartien(user: string, todo: ChesscomGame[]): Promis
   cancelAnalysis();
   accKey = key;
   const ctl = (accCtl = new AbortController());
-  partien.acc = { done: 0, total: 0 };
   await loadStored(user, todo.map((g) => g.id));
   if (ctl.signal.aborted) return;
   // Nur der Rest wird im Browser gerechnet; schon gespeicherte zählen sofort als fertig
   const rest = todo.filter((g) => !getAccuracy(g.id));
-  const before = todo.length - rest.length;
-  partien.acc = { done: before, total: todo.length };
   partien.accTick++;
   const pending: AccuracyResult[] = [];
   const flush = () => {
     if (pending.length) chesscomApi.saveAnalysis(user, pending.splice(0)).catch(() => {});
   };
-  partien.accRunning = true;
   try {
     await analyzeGames(
       rest.map((g) => ({ id: g.id, moves: g.moves, side: g.side, theoryEnd: g.theory_end })),
-      (done) => {
-        if (ctl.signal.aborted) return;
-        partien.acc = { done: before + done, total: todo.length };
-        partien.accTick++;
+      () => {
+        if (!ctl.signal.aborted) partien.accTick++;
       },
       ctl.signal,
       (r) => {
@@ -192,20 +184,17 @@ export async function analysePartien(user: string, todo: ChesscomGame[]): Promis
     );
   } finally {
     flush();
-    if (accCtl === ctl) {
-      accKey = '';
-      partien.accRunning = false;
-    }
+    if (accCtl === ctl) accKey = '';
   }
 }
 
 // ── Warehouse (Zahlen der anderen Insights-Abschnitte)
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
-/** Neue Partien ins Warehouse holen, still und höchstens alle 10 Minuten. true, wenn ein Abruf fertig wurde. */
-export async function syncWarehouse(user: string, stop: () => boolean): Promise<boolean> {
+/** Neue Partien ins Warehouse holen, höchstens alle 10 Minuten (`force`: sofort). true, wenn ein Abruf fertig wurde. */
+export async function syncWarehouse(user: string, stop: () => boolean, force = false): Promise<boolean> {
   const key = `wh:${user}`;
-  if (!syncDue(mark(key))) return false;
+  if (!force && !syncDue(mark(key))) return false;
   setMarks({ [key]: Date.now() });
   try {
     await insightsApi.chesscomSync(user);

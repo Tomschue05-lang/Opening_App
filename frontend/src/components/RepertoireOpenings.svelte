@@ -19,7 +19,7 @@
   }
   const aria = (k: SortKey) => (sortKey === k ? (sortDir === 'desc' ? 'descending' : 'ascending') : 'none');
   const arrow = (k: SortKey) => (sortKey === k ? (sortDir === 'desc' ? '↓' : '↑') : '');
-  const fmt = (n: number) => Math.round(n).toString();
+  const fmt = (n: number) => Math.round(n).toLocaleString('de-DE');
 </script>
 
 <div class="pt">
@@ -41,7 +41,7 @@
             <SideDot side={r.side} />
             {#if r.id}<a href="#/o/{r.id}">{r.name}</a>{:else}<span>{r.name}</span>{/if}
           </td>
-          <td data-label="Partien" class="num">{r.games} <small>{fmt(r.share * 100)} %</small></td>
+          <td data-label="Partien" class="num">{fmt(r.games)} <small>{fmt(r.share * 100)} %</small></td>
           <td data-label="Gewinnquote">
             <span class="wq">
               <span class="wdl" role="img" aria-label="{r.win} Siege, {r.draw} Remis, {r.loss} Niederlagen">
@@ -109,13 +109,11 @@
     white-space: nowrap;
   }
   .yes {
-    color: var(--acc);
-    font-weight: 600;
-    margin-right: var(--s-2);
+    margin-right: var(--s-3);
   }
+  .yes,
   .suggest {
-    color: var(--warn);
-    font-weight: 600;
+    color: var(--mute);
   }
   @media (max-width: 760px) {
     .wq {

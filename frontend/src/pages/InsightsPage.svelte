@@ -15,7 +15,7 @@
   import { pushInsights } from '../lib/insights-nav';
   import { insightsApi, type WarehouseAccount } from '../lib/insights-api';
   import { apiParams, DEFAULT_FILTERS, insightsPath, isDefault, parseQuery, PERIODS, PERIOD_LABEL, TC_LABEL, TIME_CLASSES, type Color, type InsightFilters } from '../lib/insights-filters';
-  import { appliesOpening, fmtPct, isThin, repertoireId, rowBuckets, signed, wdlParts, WINRATE_BY, type Bucket, type Counts, type OpeningRow, type OpeningsResponse, type WinrateBy, type WinrateResponse } from '../lib/insights-core';
+  import { appliesOpening, fmtPct, isThin, repertoireId, rowBuckets, sideTotals, signed, wdlParts, WINRATE_BY, type Bucket, type Counts, type OpeningRow, type OpeningsResponse, type WinrateBy, type WinrateResponse } from '../lib/insights-core';
   import PillTabs from '../components/PillTabs.svelte';
   import ErrorNotice from '../components/ErrorNotice.svelte';
   import InsightsFilters from '../components/InsightsFilters.svelte';
@@ -25,7 +25,7 @@
   import WinrateChart from '../components/WinrateChart.svelte';
   import RepertoireTab from '../components/RepertoireTab.svelte';
   import { gamesFor, LOAD_MONTHS, totals } from '../lib/partien-core';
-  import { loadGames, partien, syncWarehouse } from '../lib/partien-store.svelte';
+  import { importBox, loadGames, partien, syncWarehouse } from '../lib/partien-store.svelte';
   import { loadProfile, profile } from '../lib/profile.svelte';
 
   let { query, opening, color }: { query: string; opening?: string; color?: Color } = $props();
@@ -68,6 +68,20 @@
     const [name, months] = [profile.chesscom, LOAD_MONTHS[f.period]];
     if (name) untrack(() => autoSync(name, months));
   });
+
+  // ── „Aktualisieren“: sofort bei chess.com abholen und alle Zahlen neu laden
+  let updating = $state(false);
+  async function update() {
+    updating = true;
+    const name = profile.chesscom;
+    if (name) {
+      await loadGames(name, LOAD_MONTHS[f.period], true);
+      if (!dead) await syncWarehouse(name, () => dead, true);
+    }
+    if (dead) return;
+    refresh();
+    updating = false;
+  }
 
   // ── Repertoire (für „Üben“)
   let repertoire = $state<OpeningOverview[]>([]);
@@ -159,14 +173,18 @@
   const total = $derived<Counts | undefined>(detail ? row : data?.total);
   const parts = $derived(total ? wdlParts(total) : ([0, 0, 0] as const));
   const filtered = $derived(!isDefault(f));
-  let showImport = $state(false);
   const sideName = (c: Color) => (c === 'w' ? 'Weiß' : 'Schwarz');
   const games = (n: number) => `${n} ${n === 1 ? 'Partie' : 'Partien'}`;
   // ── Kennzahlen im Abschnitt „Repertoire“: aus den chess.com-Partien, mit Weiß/Schwarz
   const rep = $derived(!detail && shown === 'repertoire' && !!profile.chesscom);
   const repTot = $derived(partien.loaded || partien.games.length ? totals(gamesFor(partien.games, f)) : undefined);
-  const repCounts = $derived<Counts | undefined>(repTot && { games: repTot.games, wins: repTot.win, draws: repTot.draw, losses: repTot.loss, score: repTot.games ? repTot.score / 100 : null });
-  const bySide = (k: string, s: { games: number; score: number } | undefined) => ({ k, v: s?.games ? `${fmtPct(s.score / 100)} · ${s.games}` : '–', title: 'Gewinnquote · Partien', thin: isThin(s?.games ?? 0) });
+  const toCounts = (t: { games: number; win: number; draw: number; loss: number; score: number }): Counts => ({ games: t.games, wins: t.win, draws: t.draw, losses: t.loss, score: t.games ? t.score / 100 : null });
+  const repCounts = $derived<Counts | undefined>(repTot && toCounts(repTot));
+  const sides = $derived(data ? sideTotals(data.openings) : undefined);
+  const num = (n: number) => n.toLocaleString('de-DE');
+  // dieselben Kennzahlen auf jedem Reiter: rechts „Mit Weiß“ und „Mit Schwarz“
+  const bySide = (s: Record<Color, Counts> | undefined) =>
+    (['w', 'b'] as const).map((c) => ({ k: `Mit ${sideName(c)}`, v: s?.[c].games ? `${fmtPct(s[c].score)} · ${num(s[c].games)}` : '–', title: 'Score · Partien', thin: isThin(s?.[c].games ?? 0) }));
   // Das Importfeld bleibt offen, damit „Fertig: n neue Partien“ lesbar bleibt; die Daten laden neu.
   const imported = refresh;
 </script>
@@ -184,7 +202,7 @@
     <div class="kpi wdl">
       <span class="k">Siege · Remis · Niederlagen</span>
       {#if c}
-        <strong class="num">{c.wins} · {c.draws} · {c.losses}</strong>
+        <strong class="num">{num(c.wins)} · {num(c.draws)} · {num(c.losses)}</strong>
         <span class="wbar" role="img" aria-label="{parts[0]} % Siege, {parts[1]} % Remis, {parts[2]} % Niederlagen">
           <i class="w" style:width="{parts[0]}%"></i><i class="d" style:width="{parts[1]}%"></i><i class="l" style:width="{parts[2]}%"></i>
         </span>
@@ -237,11 +255,18 @@
   {:else if accounts || accErr}
     <div class="top">
       <InsightsFilters filters={f} accounts={accounts ?? []} onchange={setFilters} />
-      <button type="button" class="ghost sm" aria-expanded={showImport} aria-controls="ins-import" onclick={() => (showImport = !showImport)}>Partien laden</button>
+      <button type="button" class="sm" disabled={updating} onclick={update} title="Neue Partien abholen">{updating ? partien.syncMsg || 'Lädt …' : 'Aktualisieren'}</button>
     </div>
-    {#if showImport}
-      <section id="ins-import" class="importbox enter" aria-label="Partien laden"><InsightsImport accounts={accounts ?? []} onimported={imported} /></section>
+    {#if importBox.open}
+      <section class="importbox enter" aria-label="Partien laden">
+        <div class="ihead">
+          <h2>Partien laden</h2>
+          <button type="button" class="ghost sm" onclick={() => (importBox.open = false)}>Schließen</button>
+        </div>
+        <InsightsImport accounts={accounts ?? []} onimported={imported} />
+      </section>
     {/if}
+    {#if partien.error && shown !== 'repertoire' && !detail}<ErrorNotice text={partien.error} onretry={update} />{/if}
 
     {#if detail}
       <div class="head">
@@ -274,10 +299,10 @@
         {#if detail && row}<InsightsGames filters={f} {detail} reload={reload} />{/if}
       {/if}
     {:else}
-      {#if rep}
-        {@render kpis(repCounts, [bySide('Mit Weiß', repTot?.white), bySide('Mit Schwarz', repTot?.black)])}
+      {#if rep && noGames}
+        {@render kpis(repCounts, bySide(repTot && { w: toCounts(repTot.white), b: toCounts(repTot.black) }))}
       {:else if !accErr && !err && !noGames && data?.total.games !== 0}
-        {@render kpis(data?.total, [{ k: 'Openings', v: String(data?.openings.length ?? 0) }])}
+        {@render kpis(data?.total, bySide(sides))}
       {/if}
       <PillTabs tabs="ins" label="Abschnitte" bind:value={() => shown, pick} options={[
         { value: 'openings', label: 'Openings' },
@@ -308,13 +333,13 @@
         {:else if shown === 'muster'}
           {@render charts()}
         {:else}
+          <p class="note">Kommt, sobald die Engine deine Partien analysiert hat.</p>
           <ul class="soon enter">
             <li><strong>Zugklassen</strong><span>Beste Züge, Ungenauigkeiten, Fehler, Patzer</span></li>
             <li><strong>Taktik</strong><span>Verpasste und übersehene Motive</span></li>
             <li><strong>Endspiele</strong><span>Verwerten und Halten je Typ</span></li>
             <li><strong>Struktur und Zeit</strong><span>Bauern, Entwicklung, Zeitnot</span></li>
           </ul>
-          <p class="note">Kommt, sobald die Engine deine Partien analysiert hat.</p>
         {/if}
       </div>
     {/if}
@@ -395,6 +420,17 @@
     justify-content: space-between;
     gap: var(--s-3);
     flex-wrap: wrap;
+  }
+  .ihead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+    margin-bottom: var(--s-3);
+  }
+  .ihead h2 {
+    margin: 0;
+    font-size: var(--t-l);
   }
   .importbox {
     padding: var(--s-4);
@@ -566,26 +602,21 @@
   }
   .soon {
     list-style: none;
-    margin: 0 0 var(--s-3);
+    margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--s-3);
+    border-top: 1px solid var(--line);
   }
   .soon li {
-    display: flex;
-    flex-direction: column;
-    gap: var(--s-1);
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    gap: var(--s-3);
     padding: var(--s-3) var(--s-4);
-    border: 1px dashed var(--line);
-    border-radius: var(--r-l);
+    border-bottom: 1px solid var(--line);
+    color: var(--mute);
   }
   .soon strong {
     font-weight: 600;
-  }
-  .soon span {
-    font-size: var(--t-s);
-    color: var(--mute);
+    color: var(--ink);
   }
   @media (max-width: 899px) {
     .kpis {
@@ -601,7 +632,7 @@
   }
   @media (max-width: 599px) {
     .charts,
-    .soon {
+    .soon li {
       grid-template-columns: minmax(0, 1fr);
     }
     .charts :global(.plot) {
