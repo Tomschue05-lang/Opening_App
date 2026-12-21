@@ -1,0 +1,110 @@
+# Sicherheits-Checks (Task K2). Alle Jobs sind blockierend (kein continue-on-error).
+# Actions sind auf Commit-SHAs gepinnt (Versionskommentar dahinter), Werkzeugversionen fest.
+name: Sicherheit
+
+on:
+  pull_request:
+  push:
+    branches: [main, "feature/**"]
+  schedule:
+    - cron: "17 4 * * 1" # CodeQL zusätzlich wöchentlich (montags 04:17 UTC)
+
+concurrency:
+  group: security-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  codeql:
+    name: CodeQL (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write # Ergebnisse in den Code-scanning-Bereich schreiben
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, javascript-typescript]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          category: /language:${{ matrix.language }}
+
+  gitleaks:
+    name: Geheimnisse (gitleaks)
+    # Die Binary statt gitleaks-action: Die Action braucht für Organisationen eine Lizenz.
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      GITLEAKS_VERSION: "8.30.1"
+      # SHA-256 von gitleaks_8.30.1_linux_x64.tar.gz (aus gitleaks_8.30.1_checksums.txt des Releases)
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # ganze Historie prüfen
+          persist-credentials: false
+      - name: gitleaks installieren (Prüfsumme verifizieren)
+        run: |
+          set -euo pipefail
+          curl -sSfL -o "$RUNNER_TEMP/gitleaks.tar.gz" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/gitleaks"
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP/gitleaks" gitleaks
+      - name: Historie scannen
+        run: '"$RUNNER_TEMP/gitleaks/gitleaks" git --no-banner --redact --verbose .'
+
+  pip-audit:
+    name: Python-Abhängigkeiten (pip-audit)
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          enable-cache: false
+      # Ohne --all-extras: Die optionale Gruppe "maia" (PyTorch) gehört nicht zur Web-App.
+      # Stand 21.12.2026 hat torch 2.8.0 dort 9 bekannte Lücken; die laufen nur lokal mit
+      # `uv run --extra maia` und sind nicht Teil eines Deployments.
+      - name: Gesperrte Abhängigkeiten exportieren
+        run: uv export --frozen --no-hashes --no-emit-project --format requirements-txt > "$RUNNER_TEMP/req.txt"
+      # --no-deps/--disable-pip: Es wird genau der gesperrte Stand geprüft, kein neues Auflösen.
+      - name: pip-audit
+        run: uvx pip-audit==2.10.1 -r "$RUNNER_TEMP/req.txt" --strict --no-deps --disable-pip
+
+  npm-audit:
+    name: Frontend-Abhängigkeiten (npm audit)
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - run: npm ci --ignore-scripts
+      # Inklusive dev-Abhängigkeiten (kein --omit=dev), ab Schwere "high" blockierend.
+      - run: npm audit --audit-level=high
