@@ -43,6 +43,9 @@ jobs:
           severity: HIGH,CRITICAL
           ignore-unfixed: true
           exit-code: "1"
+          # Nur Schwachstellen: Der Secret-Scan meldet Muster in Docstrings fremder Pakete unter /opt/venv
+          # (z. B. anthropic-SDK, „gcp-service-account“) als CRITICAL. Secrets im Repo prüft gitleaks (security.yml).
+          scanners: vuln
           # uv.lock liegt im Image, weil uv sync es beim Bauen braucht. Trivy würde daraus auch die
           # optionale Gruppe maia (torch, soupsieve) lesen, die im Image gar nicht installiert ist.
           # Geprüft werden die tatsächlich installierten Pakete in /opt/venv und das Betriebssystem.
@@ -51,7 +54,7 @@ jobs:
       - name: Trivy-Befund als Annotationen (nur bei Fehler)
         if: failure()
         run: |
-          trivy image --quiet --format json --severity HIGH,CRITICAL --ignore-unfixed \
+          trivy image --quiet --scanners vuln --format json --severity HIGH,CRITICAL --ignore-unfixed \
             --skip-files /app/uv.lock opening-trainer:ci > trivy.json || true
           jq -r '.Results[]? as $r
             | ($r.Vulnerabilities[]? | "::error title=Trivy \(.VulnerabilityID)::\(.PkgName) \(.InstalledVersion) → \(.FixedVersion) (\(.Severity)) in \($r.Target)"),
