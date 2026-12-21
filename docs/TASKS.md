@@ -1153,5 +1153,5 @@ Gefunden beim Zusammenführen von M2, P4, P7, P9, N3, L9 und beim Abschluss von 
 | N3c | Tableiste zwischen 760 und 1023 px: Sie scrollt waagerecht mit versteckter Scrollleiste, bei 768 px sind „Gegen Maia“ und „Insights“ nicht zu sehen. Entscheidung Tom: Menü-Button schon unter 1024 px oder Verlauf am Rand als Hinweis auf weitere Tabs | N3b | S | ❓ |
 | N3d | Menü-Button unter 760 px kürzt „Openings“ zu „Ope…“; Beschriftung muss vollständig passen | N3b | S | ✅ (21.12.2026; unter 600 px Streak und Hilfe im Menü-Panel; gemessen 320–600 px ohne Überlauf) |
 | K7b | Deploy-Vorlage `docs/betrieb/k7-deploy-vorlage.md` und `docs/CYBERSECURITY_FINDINGS.md` an „kein Login, nur lokal“ anpassen (beschreiben noch Server-Modus, Secret und Login-Empfehlungen) | M7 | S | ⬜ |
-| M8 | Prüfen, ob `linked_accounts` und `users.deleted_at` noch gebraucht werden (App-Code nutzt `linked_accounts` nicht, nur Tests); sonst per Migration entfernen | M7 | S | ⬜ |
+| M8 | Prüfen, ob `linked_accounts` und `users.deleted_at` noch gebraucht werden (App-Code nutzt `linked_accounts` nicht, nur Tests); sonst per Migration entfernen | M7 | S | 🟡 auf `feature/m8-nutzermodell-rest` (beides ungenutzt, Migration 0004 entfernt es) |
 | O10 | Unbekannte `/api`-Pfade lieferten 200 mit der Oberfläche (SPA-Fallback), jetzt 404 als JSON | M7 | S | 🟡 auf `feature/o10-api-404` |
