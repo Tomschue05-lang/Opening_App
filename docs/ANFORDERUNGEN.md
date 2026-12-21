@@ -22,7 +22,7 @@ Status: ✅ umgesetzt · 🟡 teilweise · ⬜ offen
 - **Design (Details 10):** ruhig, hell, Grün als Akzent; alle Farben, Schriften, Schatten und `--spring` aus `frontend/src/app.css`, hell und dunkel; Größen in `rem`; Pillen nur für Buttons, Schalter, Suche, Filter und Tabs, keine Deko-Pillen, keine Großbuchstaben-Labels; Bewegung dezent und bei reduzierter Bewegung aus; Tastaturfokus sichtbar. Verworfenes (10.11) nicht wieder einbauen.
 - **Training (10.6):** großes Brett in der Mitte, Erklärung kurz in der Sprechblase über dem Brett, das Warum über Pfeile (gezeichnet von `Board.svelte`, nicht chessground).
 - **Lernen ohne viel lesen (10.10):** `intro` und `why` je ein Satz, höchstens 3 Pläne mit je höchstens ca. 8 Wörtern, möglichst mit Pfeil; nach Inhaltsänderungen `uv run trainer validate` ohne Fehler.
-- **Local-first (9.1):** `uv run trainer` startet alles auf `http://127.0.0.1:8000`; Fortschritt im `localStorage`; später deploybar.
+- **Local-first (9.1):** `uv run trainer` startet alles auf `http://127.0.0.1:8000`; Fortschritt im `localStorage`; nur lokal ohne Anmeldung (Login entfernt, 9.7).
 - **Lizenz:** GPLv3 wegen Stockfish und chessground.
 
 ## 1. Ziel und Idee

@@ -114,9 +114,10 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | L9 | Insights-Seite mit Filtern und Drill-down bis zur Stellung | L3 | L | ✅ |
 | L10 | Taktik-Puzzles: Themen mit erklärten Musterstellungen, dann dasselbe Thema in den eigenen Partien | L6, L9 | L | ⬜ |
 | L11 | KI-Coach: Auswertungen als Kontext für den KI-Chat | L3, L6 | M | ⬜ |
-| **M** | **Runde 6: Nutzer und Login – Login gestrichen (Tom, 21.12.2026); M1, M2, M2b liegen als Code in `main`, ob er entfernt wird, ist offen** | | | |
-| M1 | ⚠ Nutzermodell in SQLite (SQLAlchemy, Alembic), Modus lokal/Server, verknüpfte Konten | L1 | M | ✅ |
-| M2 | Login mit E-Mail und Passwort, Sitzung per Cookie | M1 | M | ✅ |
+| **M** | **Runde 6: Nutzer und Login – Login gestrichen und mit M7 aus dem Code entfernt (Tom, 21.12.2026)** | | | |
+| M1 | ⚠ Nutzermodell in SQLite (SQLAlchemy, Alembic), Modus lokal/Server, verknüpfte Konten | L1 | M | ✅ (Server-Modus durch M7 entfernt; lokaler Nutzer und Einstellungen bleiben) |
+| M2 | Login mit E-Mail und Passwort, Sitzung per Cookie | M1 | M | entfernt (M7) |
+| M7 | Login-Code aus `main` entfernen: Anmeldung, Sitzungen, Server-Modus, Login-Seite, e2e im Server-Modus; lokaler Nutzer und Einstellungen bleiben (Migration 0003) | M1 | M | ✅ (21.12.2026) |
 | **N** | **Runde 7: Design vereinheitlichen (21.12.2026)** | | | |
 | N1 | Komponenten vereinheitlichen: Buttons, Karten, Eingabefelder, Abstände, Farben aus einer Quelle | J5 | M | ✅ |
 | N2 | Seitenwechsel und Seitenanimationen einheitlich und ruhig | N1 | M | ✅ |
@@ -133,8 +134,8 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | O9 | Kleinkram aus Audit I–J: Mindestanteil 10 % je Zweig, Tabs für Lernen/Analyse, Aktivitätsraster per Tastatur, Antwortlinien 4–6 Halbzüge, Speicher-Memo begrenzen | I6, I11, I14 | S | ✅ |
 | T1 | Testabdeckung: `stats.py` und `cli.py` (je 99 %), Ratsche 79 → 87 % | K1 | S | ✅ |
 | **P** | **Runde 7: Betrieb, Sicherheit und Recht für die Webanwendung (aus dem Architektur-Review, 21.12.2026)** | | | |
-| P1 | Server-Härtung: Security-Header und CSP, Body-Limit, Startprüfungen des Server-Modus, Fehler ohne Interna | M1 | M | ✅ |
-| P2 | Rate-Limits und Kontingente in der Datenbank (Chat, Sync, Upload, Analyse, Login) | M2 | M | ⬜ |
+| P1 | Server-Härtung: Security-Header und CSP, Body-Limit, Startprüfungen des Server-Modus, Fehler ohne Interna | M1 | M | ✅ (Server-Modus-Teile durch M7 entfernt) |
+| P2 | Rate-Limits und Kontingente in der Datenbank (Chat, Sync, Upload, Analyse) | – | M | ⬜ (ohne Konten nur noch für einen öffentlichen Betrieb nötig) |
 | P3 | ⚠ Job-System: Tabelle `jobs` mit Lease, eigener Worker-Prozess als einziger DuckDB-Schreiber, fair zwischen Nutzern | L1 | M | ✅ |
 | P4 | Logging, `/healthz`/`/readyz`, Fehlertracking ohne personenbezogene Daten | – | M | ✅ |
 | P5 | Backups und geübte Wiederherstellung (SQLite, DuckDB) | L1, M1 | S | ✅ |
@@ -1014,7 +1015,7 @@ Ableitungen (Winrates, Quoten) sind Views oder Abfragen, keine gespeicherten Zah
 ---
 
 ## M: Runde 6, Nutzer und Login (21.12.2026, nach L3)
-**Login gestrichen (Tom, 21.12.2026):** Alle weiteren Login-Arbeiten (Daten je Nutzer, Passkeys, Mailversand, Konto exportieren und löschen) sind gestrichen, ihre Branches gelöscht. M1, M2 und M2b sind schon in `main` und bleiben als Beschreibung des vorhandenen Codes stehen, bis entschieden ist, ob der Code entfernt wird.
+**Login gestrichen (Tom, 21.12.2026):** Alle weiteren Login-Arbeiten (Daten je Nutzer, Passkeys, Mailversand, Konto exportieren und löschen) sind gestrichen, ihre Branches gelöscht. M1, M2 und M2b waren schon in `main`; M7 hat den Login-Code am 21.12.2026 entfernt, es bleiben lokaler Nutzer und Einstellungen.
 
 **Entscheidungen (21.12.2026):** Lokal läuft die App weiter **ohne Login** mit einem automatischen lokalen Nutzer; auf einem Server mit Konten. Anmeldung **hybrid in Stufen:** zuerst E-Mail und Passwort, dann Passkeys als zusätzliche Anmeldeart, mit Mailversand auch Magic-Link und Passwort zurücksetzen; ein Konto kann mehrere Anmeldearten haben. Die Login-Seite bietet „Mit Passkey anmelden“ oder E-Mail und Passwort. Zuerst die Datenbank, dann der Login.
 
@@ -1129,7 +1130,7 @@ Gefunden beim Zusammenführen von M2, P4, P7, P9, N3, L9 und beim Abschluss von 
 | L4b | Analyse in der Oberfläche: Umfang beim ersten Import abfragen (neueste 500 oder alle), Fortschritt und Restzeit anzeigen | L4 | S | ✅ |
 | L4c | ⚠ Server-Modus: Worker als eigener Prozess trotz DuckDB-Einzelschreiber (Lese-Snapshot oder alle Schreibvorgänge als Jobs); vorhandene Lichess-Bewertungen übernehmen; Kontingent je Nutzer | L4, P3 | M | ⬜ |
 | L12 | `ingest.py` und `importer.py` zusammenführen (ein Importweg); öffentliche Warehouse-Prüffunktion für `/readyz` (P4) | L2, P4 | S | ⬜ |
-| M2b | Login-Nachträge: Proxy-Header (echte Client-IP für Rate-Limit), Aufräumen abgelaufener Sitzungen, „Überall abmelden“, E2E-Test im Server-Modus | M2 | S | ✅ |
+| M2b | Login-Nachträge: Proxy-Header (echte Client-IP für Rate-Limit), Aufräumen abgelaufener Sitzungen, „Überall abmelden“, E2E-Test im Server-Modus | M2 | S | entfernt (M7) |
 | N3b | Letzte Breakpoints vereinheitlichen: AppBar 900 → 1024 oder 760, Meine Partien 960 → 1024 | N3 | S | ✅ (21.12.2026; AppBar und Insights 1023, Taktik 760, Hilfe 599; „Meine Partien 960“ gab es nicht mehr) |
 | L5b | Schwellen der Zugklassen entscheiden: 10/20/30 Prozentpunkte (heute, wie I9) oder 5/10/15 wie Lichess; danach Analyse-Seite und Warehouse gemeinsam umstellen und `CLASSIFY_VERSION` hochzählen | L5 | S | ✅ chess.com-Schwellen 5/10/20 (Entscheidung Tom 21.12.2026, Regelversion c2) |
 | L5c | Plausibilität der Zugklassen an 200 echten Partien mit nativem Stockfish messen (Brillant < 0,5 %, Patzer 1–5 %); Testvektoren nach `frontend/src/lib/` als gemeinsame Quelle mit I9 | L5 | S | ⬜ |
@@ -1151,3 +1152,5 @@ Gefunden beim Zusammenführen von M2, P4, P7, P9, N3, L9 und beim Abschluss von 
 | K10 | Alte Agenten-Worktrees aufräumen: rund 50 Worktrees unter `.claude/worktrees/`, alle sauber und in `main`; `git worktree remove` und zugehörige lokale Branches löschen (nur auf Anweisung des Nutzers) | – | S | ⬜ |
 | N3c | Tableiste zwischen 760 und 1023 px: Sie scrollt waagerecht mit versteckter Scrollleiste, bei 768 px sind „Gegen Maia“ und „Insights“ nicht zu sehen. Entscheidung Tom: Menü-Button schon unter 1024 px oder Verlauf am Rand als Hinweis auf weitere Tabs | N3b | S | ❓ |
 | N3d | Menü-Button unter 760 px kürzt „Openings“ zu „Ope…“; Beschriftung muss vollständig passen | N3b | S | ✅ (21.12.2026; unter 600 px Streak und Hilfe im Menü-Panel; gemessen 320–600 px ohne Überlauf) |
+| K7b | Deploy-Vorlage `docs/betrieb/k7-deploy-vorlage.md` und `docs/CYBERSECURITY_FINDINGS.md` an „kein Login, nur lokal“ anpassen (beschreiben noch Server-Modus, Secret und Login-Empfehlungen) | M7 | S | ⬜ |
+| M8 | Prüfen, ob `linked_accounts` und `users.deleted_at` noch gebraucht werden (App-Code nutzt `linked_accounts` nicht, nur Tests); sonst per Migration entfernen | M7 | S | ⬜ |
