@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Entwurf A: Konto</title>
+<!-- Entwurf A „Ruhig und vertraut“ für Nutzerkonten und Anmeldung. Seite 2: Konto als Einstellungsseite mit Tabs. Nur Entwurf, nicht Teil der App. Tokens aus frontend/src/app.css. Alle Namen und Zahlen sind Beispieldaten. -->
+<script>try{var t=localStorage.getItem('opening-trainer-entwurf-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>@font-face{font-family:'Inter Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(../../../frontend/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(../../../frontend/node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2) format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Bricolage Grotesque Variable';font-style:normal;font-display:swap;font-weight:200 800;src:url(../../../frontend/node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Grundlayout, Farben und Komponenten. Beschreibung des Designs: docs/ANFORDERUNGEN.md, Abschnitt 10. */
+:root {
+  color-scheme: light dark;
+  /* Flächen: --bg (Seite), --panel (Karten, Zeilen), --surface-2 (aufliegend), --line (Haarlinie) */
+  --bg: light-dark(#fbfbf8, #141a17);
+  --ink: light-dark(#121a16, #e8efe9);
+  --mute: light-dark(#5a665f, #9aa8a0);
+  --line: light-dark(#dde3df, #26302b);
+  --panel: light-dark(#f1f3ee, #1c2420);
+  --surface-2: light-dark(#e8ece6, #232d28);
+  /* Exakt eine gedämpfte grüne Akzentfarbe (Logo, Fortschritt, Schalter, Zug-Highlight) */
+  --acc: light-dark(#1d5c43, #5fae8a);
+  --accbg: light-dark(#e3f1ea, #16382a);
+  --good: light-dark(#1f7a3f, #5fcf86);
+  --bad: light-dark(#b3261e, #ff8a80);
+  --warn: light-dark(#a86200, #f2b24c);
+  --plan: light-dark(#15781b, #5fae8a);
+  --threat: light-dark(#882020, #ff8a80);
+  /* Hauptbutton und Schalterknopf: ruhig, kein reines Weiß auf Dunkel */
+  --pri-bg: light-dark(#121a16, #2a4638);
+  --pri-fg: light-dark(#fbfbf8, #eef4ef);
+  --knob: light-dark(#ffffff, #c9d3cc);
+  --knob-ink: light-dark(#2b2f2d, #1c2420);
+  /* Streak-Flammen: rot = Tage in Folge, blau = Linien in Folge fehlerfrei */
+  --flame: light-dark(#e2471b, #ff7a45);
+  --flame-blue: light-dark(#1f83d4, #5cb8ff);
+  --fire: var(--flame);
+  --ice: var(--flame-blue);
+  /* Weiß/Schwarz-Anteile (Bewertungsleiste, Ergebnisbalken) */
+  --pc-white: #f4f4f0;
+  --pc-black: #2b2b2b;
+  --pc-white-ink: #2b302d;
+  --pc-draw: #a3aba6;
+  --pc-draw-ink: #ffffff;
+  --eval-mid: #cc3333;
+  /* Schriften: Inter für Text, Bricolage Grotesque für Überschriften */
+  --font: 'Inter Variable', Inter, system-ui, -apple-system, sans-serif;
+  --font-head: 'Bricolage Grotesque Variable', 'Inter Variable', system-ui, sans-serif;
+  /* Brett (Chess.com-nah). Im Dark Mode sind die Felder auf ca. 90 % Helligkeit abgedunkelt: über eigene Werte,
+     nicht per Filter, damit Figuren und Pfeile unverändert bleiben. */
+  --board-light: light-dark(#ebecd0, #d4d5bb);
+  --board-dark: light-dark(#739552, #688549);
+  --sq-light: var(--board-light);
+  --sq-dark: var(--board-dark);
+  --hl-last: light-dark(rgb(255 255 51 / 0.5), rgb(255 255 51 / 0.42));
+  --hl-select: light-dark(rgb(255 255 51 / 0.62), rgb(255 255 51 / 0.52));
+  --dot-legal: rgb(0 0 0 / 0.14);
+  --arrow-default: #ffa600;
+  --arrow-good: #7fcf3a;
+  --arrow-danger: #f2545b;
+  --arrow-alt: #3fa9f5;
+  /* Symbole auf dem Brett (Zug-Bewertung) */
+  --badge-good: #5fb54a;
+  --badge-bad: #ef4444;
+  --badge-book: #6b7a72;
+  --badge-alt: #f2b21b;
+  --badge-ink: #ffffff;
+  /* Größe der Hauptüberschrift */
+  --h1-size: clamp(1.875rem, 4vw, 2.75rem);
+  --h1-line: 1.05;
+  /* Abstände (4px-Raster) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  /* Rundungen */
+  --r-xs: 0.25rem;
+  --r-s: 0.5rem;
+  --r-m: 0.625rem;
+  --r-l: 0.75rem;
+  --r-pill: 999px;
+  /* Schatten: 1 Haarschatten, 2 schwebendes Menü, 3 Dialog/gezogene Figur. Karten, Zeilen, Nebenbuttons ohne. */
+  --e-1: 0 1px 2px rgb(0 0 0 / 0.08);
+  --e-2: 0 0.5rem 1.5rem -0.5rem rgb(0 0 0 / 0.18);
+  --e-3: 0 0.125rem 0.25rem rgb(0 0 0 / 0.06), 0 0.75rem 1.75rem -0.625rem rgb(0 0 0 / 0.35);
+  /* Schriftgrößen */
+  --t-xs: 0.8125rem;
+  --t-s: 0.875rem;
+  --t-m: 1rem;
+  --t-l: 1.125rem;
+  --t-xl: 1.375rem;
+  --t-2xl: 1.75rem;
+  /* Ältere Namen, die Komponenten noch nutzen (Aliase auf die Skalen oben) */
+  --sp-1: var(--s-1);
+  --sp-2: var(--s-2);
+  --sp-3: var(--s-3);
+  --sp-4: var(--s-4);
+  --sp-5: var(--s-5);
+  --sp-6: var(--s-6);
+  --sp-7: var(--s-7);
+  --r-sm: var(--r-s);
+  --r-md: var(--r-l);
+  --r-lg: var(--r-l);
+  --shadow-sm: var(--e-1);
+  --shadow-md: var(--e-1);
+  --shadow-lg: var(--e-3);
+  --shadow-menu: var(--e-2);
+  --shadow-knob: 0 1px 2px rgb(0 0 0 / 0.2);
+  --shadow-inset: inset 0 1px 2px rgb(0 0 0 / 0.12);
+  --fs-xs: 0.75rem;
+  --fs-sm: var(--t-xs);
+  --fs-md: var(--t-s);
+  --fs-base: 0.9375rem;
+  --fs-lg: var(--t-l);
+  --fs-xl: var(--t-xl);
+  /* Ringe (Rahmen und Fokus) */
+  --ring-line: 0 0 0 1px var(--line);
+  --ring-line-in: inset 0 0 0 1px var(--line);
+  --ring-line-in2: inset 0 0 0 2px var(--line);
+  --ring-soft-in: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 15%, transparent);
+  --ring-good-in: inset 0 0 0 0.125rem var(--good);
+  --ring-acc: 0 0 0 0.25rem color-mix(in srgb, var(--acc) 22%, transparent);
+  --ring-acc-sm: 0 0 0 0.1875rem color-mix(in srgb, var(--acc) 18%, transparent);
+  --bar-acc: inset 3px 0 0 var(--acc);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+/* Eigene Wahl über den Schalter (data-theme an <html>); ohne Wahl gilt die Systemeinstellung */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+/* Beim Wechsel des Modus kein Überblenden: theme.svelte.ts lässt das neue Schema wellig wie Wasser aufziehen */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Grundgröße wächst mit der Bildschirmbreite (14–18 px, ca. 16 px bei 1280–1440 px Breite).
+   Alle Größen sind in rem angegeben und skalieren damit mit. */
+html {
+  font-size: clamp(0.875rem, 0.5rem + 0.6vw, 1.125rem);
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 1rem/1.55 var(--font);
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+}
+.shell > :not(.main) {
+  flex-shrink: 0;
+}
+/* App-Hülle: Leiste oben, Hauptbereich darunter. Ab 1024px füllt sie genau das Fenster, die Seite scrollt
+   nicht mehr als Ganzes, sondern nur .main (dezente Scrollbar), damit lange Seiten erreichbar bleiben. */
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  min-width: 0;
+}
+.main {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+@media (min-width: 1024px) {
+  .shell {
+    height: 100dvh;
+    width: 100%;
+    overflow: hidden;
+  }
+  .main {
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--ink) 25%, transparent) transparent;
+  }
+}
+.band {
+  padding: clamp(1rem, 2.5vw, 2rem) max(4vw, 1rem);
+  max-width: 77.5rem;
+  margin: 0 auto;
+}
+/* Trainingsseite: volle Breite, damit das Brett in der Mitte groß werden kann */
+.band.wide {
+  max-width: none;
+  overflow-x: clip; /* Koordinaten von chessground ragen auf dem Handy minimal über den Rand */
+}
+/* Zahlen (Elo, Züge, 6/11, Bewertung, Zeit) in gleich breiten Ziffern */
+.num {
+  font-variant-numeric: tabular-nums;
+}
+h1 {
+  font: 700 var(--h1-size)/var(--h1-line) var(--font-head);
+  letter-spacing: -0.025em;
+  margin: 0 0 0.375rem;
+}
+h2 {
+  font: 700 1.375rem/1.2 var(--font-head);
+  margin: 0 0 0.375rem;
+  letter-spacing: -0.01em;
+}
+h3 {
+  font: 600 0.9375rem var(--font);
+  margin: 1rem 0 0.375rem;
+}
+.sub {
+  color: var(--mute);
+  margin: 0 0 0.875rem;
+  max-width: 70ch;
+}
+button,
+.btn {
+  font: 600 0.9375rem var(--font);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: var(--r-pill);
+  padding: 0.5625rem 1.125rem;
+  cursor: pointer;
+  min-height: 2.75rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  box-shadow: none;
+  transition:
+    scale 0.18s var(--spring),
+    box-shadow 0.2s,
+    border-color 0.2s,
+    background 0.2s;
+}
+button:hover,
+.btn:hover {
+  border-color: color-mix(in srgb, var(--ink) 28%, var(--line));
+}
+/* Eindrücken beim Klick */
+button:active:not(:disabled),
+.btn:active {
+  scale: 0.96;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 0.1875rem solid var(--plan);
+  outline-offset: 2px;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+  box-shadow: none;
+}
+/* Hauptbutton: ruhige, flache Pille ohne Schatten (hell dunkel, dunkel gedämpftes Grün) */
+button.pri,
+.btn.pri {
+  background: var(--pri-bg);
+  border-color: var(--pri-bg);
+  color: var(--pri-fg);
+}
+button.pri:hover:not(:disabled),
+.btn.pri:hover {
+  border-color: var(--pri-bg);
+  background: color-mix(in srgb, var(--pri-bg) 88%, var(--pri-fg));
+}
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 1rem 1.125rem;
+}
+.tag {
+  display: inline-block;
+  font: 600 0.8125rem var(--font);
+  padding: 0.1875rem 0.625rem;
+  border-radius: var(--r-pill);
+  background: var(--accbg);
+  color: var(--acc);
+  margin-bottom: 0.5rem;
+}
+.ctrl {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.625rem;
+  align-items: center;
+}
+.fb {
+  border-radius: var(--r-md);
+  padding: 0.625rem 0.75rem;
+  margin: 0.625rem 0;
+  font-size: 0.9375rem;
+}
+.fb.good {
+  background: color-mix(in srgb, var(--good) 14%, var(--bg));
+  border: 1px solid var(--good);
+}
+.fb.bad {
+  background: color-mix(in srgb, var(--bad) 12%, var(--bg));
+  border: 1px solid var(--bad);
+}
+.fb.info {
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.fb p {
+  margin: 0 0 0.375rem;
+}
+.fb p:last-child {
+  margin: 0;
+}
+.msg {
+  color: var(--mute);
+  font-size: 0.875rem;
+}
+.sw {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--mute);
+  cursor: pointer;
+  min-height: 2.25rem;
+}
+.sw input {
+  margin: 0;
+}
+/* Schalter mit „Toggle squash“: Beim Drücken wird der Knopf länger, beim Loslassen gleitet er federnd
+   auf die andere Seite. Gilt für Checkboxen in .sw und für .switch-Buttons (Hell/Dunkel). */
+.sw input,
+.switch {
+  --sw-w: 2.75rem;
+  --sw-h: 1.625rem;
+  --k: calc(var(--sw-h) - 0.375rem);
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: var(--sw-w);
+  height: var(--sw-h);
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--ink) 18%, var(--bg));
+  box-shadow: var(--shadow-inset);
+  cursor: pointer;
+  transition: background 0.25s;
+}
+.sw input::after,
+.switch .knob {
+  content: '';
+  position: absolute;
+  top: 0.1875rem;
+  left: 0.1875rem;
+  width: var(--k);
+  height: calc(var(--sw-h) - 0.375rem);
+  border-radius: var(--r-pill);
+  background: var(--knob);
+  box-shadow: var(--shadow-knob);
+  display: grid;
+  place-items: center;
+  transition:
+    left 0.38s var(--spring),
+    width 0.2s ease;
+}
+.sw input:active,
+.switch:active {
+  --k: calc((var(--sw-h) - 0.375rem) * 1.4);
+  scale: 1;
+}
+.sw input:checked,
+.switch[aria-checked='true'] {
+  background: var(--acc);
+}
+.sw input:checked::after,
+.switch[aria-checked='true'] .knob {
+  left: calc(100% - 0.1875rem - var(--k));
+}
+.bar {
+  height: 0.25rem;
+  border-radius: var(--r-xs);
+  background: var(--line);
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--acc);
+}
+.foot {
+  color: var(--mute);
+  font-size: 0.8125rem;
+  margin-top: 2rem;
+  max-width: 90ch;
+}
+
+/* ===== Entwurf A: Komponenten (nur Tokens aus app.css) ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.appbar{display:flex;align-items:center;gap:var(--s-5);flex-shrink:0;height:3.5rem;padding:0 max(3vw,1rem);border-bottom:1px solid var(--line);position:relative;background:var(--bg)}
+.brand{display:flex;align-items:center;gap:.625rem;flex:none;font:700 1.0625rem var(--font-head);color:var(--ink);text-decoration:none;border-radius:var(--r-s)}
+.brand:focus-visible,.icon-btn:focus-visible,.link:focus-visible,.menu a:focus-visible,.menu button:focus-visible{outline:.1875rem solid var(--plan);outline-offset:2px}
+.mark{width:1.125rem;height:1.125rem;border-radius:var(--r-xs);background:conic-gradient(var(--acc) 0 25%,var(--accbg) 0 50%,var(--acc) 0 75%,var(--accbg) 0)}
+.seg{margin:0 auto;overflow-x:auto;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}
+.right{display:flex;align-items:center;gap:var(--s-3);flex:none;margin-left:auto}
+.seg + .right{margin-left:0}
+.theme{--sw-w:3.25rem;--sw-h:1.875rem}
+.theme[aria-checked='true']{background:color-mix(in srgb,var(--ink) 16%,var(--bg))}
+.theme svg{width:.875rem;height:.875rem;fill:none;stroke:var(--knob-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.theme[aria-checked='true'] svg{fill:var(--knob-ink);stroke:none}
+.tabs{position:relative;display:inline-flex;padding:var(--s-1);border-radius:var(--r-pill);background:color-mix(in srgb,var(--ink) 7%,var(--bg))}
+.tabs.full{display:flex}.tabs.full button,.tabs.full .opt{flex:1;justify-content:center}
+.tabs .pill{position:absolute;top:var(--s-1);bottom:var(--s-1);left:0;border-radius:var(--r-pill);background:var(--bg);box-shadow:var(--e-1);width:0}
+.tabs .pill.ready{transition:transform .4s cubic-bezier(.34,1.3,.64,1),width .4s cubic-bezier(.34,1.3,.64,1)}
+.tabs button,.tabs .opt{display:inline-flex;align-items:center;white-space:nowrap;text-decoration:none;font-weight:600;position:relative;z-index:1;min-height:0;height:2rem;padding:0 var(--s-4);border:0;background:none;box-shadow:none;color:var(--mute);font-size:var(--t-s);border-radius:var(--r-pill);transition:color .2s}
+.tabs button:hover,.tabs .opt:hover{color:var(--ink);border:0}
+.tabs button.on,.tabs .opt.on{color:var(--ink)}
+.tabs button:active{scale:1}
+.tabs .opt:focus-visible{outline:.1875rem solid var(--plan);outline-offset:2px}
+@media (max-width:599px){.tabs{max-width:100%;display:flex}.tabs button{flex:1 1 auto;justify-content:center;white-space:normal;height:auto;min-height:2rem;padding:var(--s-1) var(--s-3);line-height:1.2}}
+.icon-btn{all:unset;box-sizing:border-box;display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:var(--r-s);cursor:pointer;color:var(--ink)}
+.icon-btn:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.avatar{all:unset;box-sizing:border-box;display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:var(--r-pill);background:var(--accbg);color:var(--acc);font:700 var(--t-s) var(--font);cursor:pointer;box-shadow:var(--ring-line-in);transition:scale .18s var(--spring)}
+.avatar:active{scale:.94}
+.avatar:focus-visible{outline:.1875rem solid var(--plan);outline-offset:2px}
+.avatar[aria-expanded='true']{box-shadow:inset 0 0 0 .125rem var(--acc)}
+.avatar svg{width:1.125rem;height:1.125rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.who{position:relative}
+.who[hidden]{display:none}
+.menu{position:absolute;z-index:30;top:calc(100% + var(--s-2));right:0;width:min(19rem,calc(100vw - 2rem));padding:var(--s-2);border-radius:var(--r-l);background:var(--bg);border:1px solid var(--line);box-shadow:var(--e-2);transform-origin:top right;animation:pop .22s var(--spring)}
+.menu[hidden]{display:none}
+.menu-head{display:flex;gap:var(--s-3);align-items:center;padding:var(--s-3);border-bottom:1px solid var(--line);margin-bottom:var(--s-2)}
+.menu-head .avatar{cursor:default;box-shadow:none;flex:none;width:2.5rem;height:2.5rem}
+.menu-head b{display:block;font:600 var(--t-s) var(--font);line-height:1.3}
+.menu-head span{line-height:1.3}
+.menu-head div span{display:block;color:var(--mute);font-size:var(--t-xs);overflow-wrap:anywhere}
+.menu a{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);min-height:2.75rem;padding:0 var(--s-3);border-radius:var(--r-s);color:var(--ink);text-decoration:none;font:600 var(--t-s) var(--font)}
+.menu a:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.menu a[aria-current]{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.menu .note{margin:0;padding:var(--s-2) var(--s-3) var(--s-3);color:var(--mute);font-size:var(--t-xs);line-height:1.45}
+.menu .mini{padding:var(--s-1) var(--s-3) var(--s-3);color:var(--mute);font-size:var(--t-xs)}
+.menu .mini .bar{margin-top:var(--s-2)}
+.menu hr{border:0;border-top:1px solid var(--line);margin:var(--s-2) 0}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(-.25rem)}}
+.draft{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-4);align-items:center;justify-content:center;padding:var(--s-3) max(3vw,1rem)}
+.draft .cap{color:var(--mute);font-size:var(--t-xs);margin:0}
+.annot{color:var(--mute);font-size:var(--t-xs);text-align:center;max-width:34rem;margin:var(--s-3) auto 0}
+.stage{display:flex;flex-direction:column;align-items:center;padding:var(--s-4) max(4vw,1rem) var(--s-6)}
+.stage>section[hidden]{display:none}
+.card{width:100%;max-width:26rem;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-l);padding:var(--s-6)}
+.card.wide{max-width:34rem}
+.card h1{font-size:var(--t-2xl);line-height:1.15;margin:0 0 var(--s-1)}
+.card .sub{margin:0 0 var(--s-5);font-size:var(--t-s)}
+.card>.tabs{margin-bottom:var(--s-5)}
+.field{display:flex;flex-direction:column;gap:var(--s-1);margin-bottom:var(--s-4)}
+.field label{font:600 var(--t-s) var(--font)}
+.field .hint{color:var(--mute);font-size:var(--t-xs);margin:0}
+.input{width:100%;min-height:2.75rem;padding:0 var(--s-3);border:1px solid var(--line);border-radius:var(--r-m);background:var(--bg);color:var(--ink);font:400 var(--t-m) var(--font);transition:border-color .2s,box-shadow .2s}
+.input::placeholder{color:var(--mute)}
+.input:hover{border-color:color-mix(in srgb,var(--ink) 28%,var(--line))}
+.input:focus{border-color:var(--acc);box-shadow:var(--ring-acc-sm)}
+.input[aria-invalid='true']{border-color:var(--bad)}
+.input:disabled{opacity:.55}
+.input[readonly]{background:transparent;color:var(--mute)}
+.pw{position:relative}.pw .input{padding-right:5.25rem}
+.pw .show{position:absolute;right:var(--s-1);top:50%;translate:0 -50%;min-height:2.25rem;padding:0 var(--s-3);border:0;background:none;color:var(--mute);font-size:var(--t-s);border-radius:var(--r-pill)}
+.pw .show:hover{color:var(--ink);border:0}
+.btn.full,button.full{width:100%;justify-content:center}
+.btn.ghost,button.ghost{background:transparent}
+.btn.danger,button.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 55%,var(--line))}
+.btn.danger:hover,button.danger:hover{border-color:var(--bad)}
+.btn.danger.pri,button.danger.pri{background:var(--bad);border-color:var(--bad);color:var(--bg)}
+button.sm,.btn.sm{min-height:2.25rem;padding:.25rem var(--s-4);font-size:var(--t-s)}
+.link{all:unset;box-sizing:border-box;color:var(--acc);font:600 var(--t-s) var(--font);cursor:pointer;border-radius:var(--r-xs);text-decoration:underline;text-underline-offset:.2em}
+.link:hover{text-decoration-thickness:2px}
+.link:focus-visible{outline:.1875rem solid var(--plan);outline-offset:2px}
+.or{display:flex;align-items:center;gap:var(--s-3);color:var(--mute);font-size:var(--t-xs);margin:var(--s-4) 0}
+.or::before,.or::after{content:'';flex:1;border-top:1px solid var(--line)}
+.row-between{display:flex;justify-content:space-between;align-items:center;gap:var(--s-3);flex-wrap:wrap}
+.spin{width:1rem;height:1rem;border-radius:50%;border:.125rem solid color-mix(in srgb,currentColor 30%,transparent);border-top-color:currentColor;animation:spin .8s linear infinite;flex:none}
+.spin[hidden]{display:none}
+@keyframes spin{to{rotate:360deg}}
+.ico{width:1.125rem;height:1.125rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fb{display:flex;gap:var(--s-2);align-items:flex-start;font-size:var(--t-s);margin:0 0 var(--s-4)}
+.fb .ico{margin-top:.125rem}
+.fb.warn{background:color-mix(in srgb,var(--warn) 12%,var(--bg));border:1px solid var(--warn)}
+.list{border:1px solid var(--line);border-radius:var(--r-m);background:var(--bg);overflow:hidden}
+.list>.li{display:flex;align-items:center;gap:var(--s-3);padding:var(--s-3) var(--s-4);flex-wrap:wrap}
+.list>.li+.li{border-top:1px solid var(--line)}
+.list>.li.block{display:block}.list>.li[hidden]{display:none}
+.li .grow{flex:1 1 12rem}
+.li b{display:block;font:600 var(--t-s) var(--font);line-height:1.35}
+.li small{display:block;color:var(--mute);font-size:var(--t-xs);line-height:1.4}
+.li .bar{margin-top:var(--s-2);max-width:18rem}
+.badge{display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:var(--r-s);background:var(--accbg);color:var(--acc);font:700 var(--t-xs) var(--font);flex:none}
+.state{color:var(--mute);font-size:var(--t-xs)}
+.state.ok{color:var(--good)}
+h2.sec{font-size:var(--t-l);margin:var(--s-5) 0 var(--s-2)}
+h2.sec:first-child{margin-top:0}
+.sec-sub{color:var(--mute);font-size:var(--t-s);margin:0 0 var(--s-3)}
+.opt-card{display:flex;gap:var(--s-3);align-items:flex-start;padding:var(--s-4);border:1px solid var(--line);border-radius:var(--r-m);background:var(--bg);cursor:pointer;margin-bottom:var(--s-3);transition:border-color .2s,background .2s}
+.opt-card:hover{border-color:color-mix(in srgb,var(--ink) 28%,var(--line))}
+.opt-card:has(input:checked){border-color:var(--acc);background:var(--accbg)}
+.opt-card:has(input:focus-visible){outline:.1875rem solid var(--plan);outline-offset:2px}
+.opt-card input{accent-color:var(--acc);width:1.125rem;height:1.125rem;margin:.1875rem 0 0;flex:none}
+.opt-card b{display:block;font:600 var(--t-m) var(--font)}
+.opt-card small{display:block;color:var(--mute);font-size:var(--t-s)}
+.steps{display:flex;gap:var(--s-1);margin:0 0 var(--s-5)}
+.steps i{flex:1;height:.25rem;border-radius:var(--r-xs);background:var(--line)}
+.steps i.on{background:var(--acc)}
+.actions{display:flex;gap:var(--s-3);justify-content:space-between;align-items:center;margin-top:var(--s-5)}
+.actions.end{justify-content:flex-end}
+dialog{border:1px solid var(--line);border-radius:var(--r-l);background:var(--bg);color:var(--ink);padding:var(--s-6);max-width:min(28rem,calc(100vw - 2rem));box-shadow:var(--e-3)}
+dialog::backdrop{background:rgb(0 0 0 / .4)}
+dialog[open]{animation:pop .22s var(--spring)}
+dialog h2{margin:0 0 var(--s-2)}
+@media (max-width:759px){.seg{display:none}.card{padding:var(--s-5)}.appbar{gap:var(--s-3)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.spin{opacity:.7}}
+</style></head>
+<body>
+<div class="shell">
+<header class="appbar"><a class="brand" href="#"><span class="mark" aria-hidden="true"></span>Opening-Trainer</a>
+<div class="seg"><nav class="tabs" aria-label="Bereiche"><span class="pill" aria-hidden="true"></span><a class="opt" href="#">Openings</a><a class="opt" href="#">Wiederholen</a><a class="opt" href="#">Perfektionieren</a><a class="opt" href="#">Gegen Maia</a><a class="opt" href="#">Meine Partien</a><a class="opt" href="#">Rating</a></nav></div>
+<div class="right"><button class="switch theme" role="switch" aria-checked="false" aria-label="Dunkler Modus"><span class="knob" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span></button><div class="who"><button class="avatar" aria-label="Konto von Tom" aria-current="page">T</button></div></div></header>
+<main class="main"><div class="band" style="max-width:46rem">
+<div style="margin-bottom:var(--s-5)"><h1 style="margin:0">Konto</h1><p class="sub" style="margin:var(--s-1) 0 0">tom@beispiel.de · angemeldet seit 12.11.2026</p></div>
+<div id="ktabs" class="tabs full" role="tablist" data-role="tab" aria-label="Konto" ><span class="pill" aria-hidden="true"></span><button type="button" role="tab" id="k-profil" data-v="profil" aria-selected="true" aria-controls="k-panel-profil" tabindex="0" class=on>Profil</button><button type="button" role="tab" id="k-schach" data-v="schach" aria-selected="false" aria-controls="k-panel-schach" tabindex="-1">Schachkonten</button><button type="button" role="tab" id="k-login" data-v="login" aria-selected="false" aria-controls="k-panel-login" tabindex="-1">Anmeldung</button><button type="button" role="tab" id="k-daten" data-v="daten" aria-selected="false" aria-controls="k-panel-daten" tabindex="-1">Daten</button></div>
+<div style="height:var(--s-5)"></div>
+
+<section id="k-panel-profil" role="tabpanel" aria-labelledby="k-profil">
+ <div class="card wide" style="max-width:none">
+  <h2 class="sec">Profil</h2>
+  <div class="field"><label for="name">Anzeigename</label><input class="input" id="name" value="Tom" autocomplete="nickname"><p class="hint">Sichtbar nur für dich.</p></div>
+  <div class="field"><label for="mail">E-Mail</label><div class="row-between" style="flex-wrap:nowrap"><input class="input" id="mail" value="tom@beispiel.de" readonly aria-describedby="mailh"><button class="btn" type="button">Ändern</button></div><p class="hint" id="mailh">Wir senden einen Link an die neue Adresse.</p></div>
+  <div class="field"><label for="elo">Eigene Spielstärke</label><input class="input" id="elo" inputmode="numeric" value="1650" style="max-width:8rem"><p class="hint">Startwert für den Gegner bei „Gegen Maia“.</p></div>
+  <div class="actions"><button class="btn ghost" type="button">Abmelden</button><button class="btn pri" type="button">Speichern</button></div>
+ </div>
+</section>
+
+<section id="k-panel-schach" role="tabpanel" aria-labelledby="k-schach" hidden>
+ <div class="card" style="max-width:none">
+  <h2 class="sec">Verknüpfte Konten</h2>
+  <p class="sec-sub">Wir laden nur öffentliche Partien. Ein Nachweis ist nicht nötig.</p>
+  <div class="list">
+   <div class="li"><span class="badge" aria-hidden="true">cc</span><div class="grow"><b>chess.com · tom_schach</b><small>512 Partien importiert · Analyse 340 von 500</small><div class="bar" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"><i style="width:68%"></i></div></div><span class="state">Analyse läuft</span><button class="btn sm" type="button">Pausieren</button><button class="btn sm ghost" type="button" aria-label="chess.com-Konto entfernen">Entfernen</button></div>
+   <div class="li"><span class="badge" aria-hidden="true">Li</span><div class="grow"><b>Lichess · tomschue</b><small>Import läuft: 120 Partien geladen</small><div class="bar" role="progressbar" aria-label="Import" aria-valuetext="läuft"><i style="width:24%"></i></div></div><span class="state">Import läuft</span><button class="btn sm ghost" type="button" aria-label="Lichess-Konto entfernen">Entfernen</button></div>
+   <div class="li"><span class="badge" aria-hidden="true">PGN</span><div class="grow"><b>meine-partien.pgn</b><small>84 Partien · Analyse fertig</small></div><span class="state ok">Fertig</span><button class="btn sm ghost" type="button" aria-label="PGN-Datei entfernen">Entfernen</button></div>
+  </div>
+  <h2 class="sec">Konto hinzufügen</h2>
+  <div class="tabs" style="margin-bottom:var(--s-3)" role="radiogroup" data-role="radio" aria-label="Quelle" id="src"><span class="pill" aria-hidden="true"></span><button type="button" role="radio" class="on" data-v="cc" aria-checked="true">chess.com</button><button type="button" role="radio" data-v="li" aria-checked="false" tabindex="-1">Lichess</button><button type="button" role="radio" data-v="pgn" aria-checked="false" tabindex="-1">PGN-Datei</button></div>
+  <div class="row-between" style="flex-wrap:nowrap;align-items:flex-end"><div class="field" style="flex:1;margin:0"><label for="nick">Nutzername bei chess.com</label><input class="input" id="nick" autocomplete="off" placeholder="z. B. tom_schach"></div><button class="btn pri" type="button">Verknüpfen</button></div>
+  <h2 class="sec">Analyse-Umfang</h2>
+  <p class="sec-sub">Gilt für neue Importe. Die Analyse läuft im Hintergrund.</p>
+  <div class="tabs" role="radiogroup" data-role="radio" aria-label="Analyse-Umfang" id="scope"><span class="pill" aria-hidden="true"></span><button type="button" role="radio" class="on" data-v="500" aria-checked="true">Neueste 500</button><button type="button" role="radio" data-v="all" aria-checked="false" tabindex="-1">Alle Partien</button></div>
+ </div>
+</section>
+
+<section id="k-panel-login" role="tabpanel" aria-labelledby="k-login" hidden>
+ <div class="card" style="max-width:none">
+  <h2 class="sec">Anmeldearten</h2>
+  <p class="sec-sub">Du kannst mehrere nutzen. Mindestens eine bleibt immer aktiv.</p>
+  <div class="list">
+   <div class="li"><div class="grow"><b>Passwort</b><small>Zuletzt geändert am 12.11.2026</small></div><button class="btn sm" type="button" id="pwtoggle" aria-expanded="false" aria-controls="pwform">Ändern</button></div>
+   <form class="li block" id="pwform" hidden onsubmit="return false">
+    <div class="field"><label for="p0">Aktuelles Passwort</label><input class="input" id="p0" type="password" autocomplete="current-password"></div>
+    <div class="field"><label for="p1">Neues Passwort</label><input class="input" id="p1" type="password" autocomplete="new-password" aria-describedby="p1h"><p class="hint" id="p1h">Mindestens 10 Zeichen.</p></div>
+    <div class="field"><label for="p2">Neues Passwort wiederholen</label><input class="input" id="p2" type="password" autocomplete="new-password"></div>
+    <div class="actions end" style="margin:0"><button class="btn sm" type="button" id="pwcancel">Abbrechen</button><button class="btn pri sm" type="submit">Passwort speichern</button></div>
+   </form>
+   <div class="li"><div class="grow"><b>Anmelde-Link per E-Mail</b><small>Kommt später. Du bekommst einen Link statt eines Passworts.</small></div><label class="sw"><input type="checkbox" disabled aria-label="Anmelde-Link per E-Mail"></label></div>
+  </div>
+  <h2 class="sec">Passkeys</h2>
+  <p class="sec-sub">Melde dich mit Fingerabdruck, Gesicht oder Geräte-PIN an.</p>
+  <div class="list">
+   <div class="li"><span class="badge" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8m-3 3 3 3"/></svg></span><div class="grow"><b>MacBook · Touch ID</b><small>Hinzugefügt am 12.11.2026 · zuletzt heute genutzt</small></div><button class="btn sm ghost" type="button" aria-label="Passkey MacBook entfernen">Entfernen</button></div>
+   <div class="li"><span class="badge" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8m-3 3 3 3"/></svg></span><div class="grow"><b>iPhone · Face ID</b><small>Hinzugefügt am 03.12.2026 · zuletzt vor 6 Tagen genutzt</small></div><button class="btn sm ghost" type="button" aria-label="Passkey iPhone entfernen">Entfernen</button></div>
+  </div>
+  <div class="actions end" style="margin-top:var(--s-3)"><button class="btn" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8m-3 3 3 3"/></svg>Passkey hinzufügen</button></div>
+ </div>
+</section>
+
+<section id="k-panel-daten" role="tabpanel" aria-labelledby="k-daten" hidden>
+ <div class="card" style="max-width:none">
+  <h2 class="sec">Daten exportieren</h2>
+  <p class="sec-sub">Eine ZIP-Datei mit Fortschritt, Partien und Analysen als JSON und PGN.</p>
+  <button class="btn" type="button">Export herunterladen</button>
+  <h2 class="sec" style="margin-top:var(--s-6)">Konto löschen</h2>
+  <p class="sec-sub">Entfernt dein Konto, alle Partien, Analysen und deinen Fortschritt. Das lässt sich nicht rückgängig machen.</p>
+  <button class="btn danger" type="button" id="del">Konto löschen …</button>
+ </div>
+</section>
+</div></main></div>
+<dialog id="dlg" aria-labelledby="dh" aria-describedby="dd">
+ <form method="dialog" onsubmit="return false">
+  <h2 id="dh">Konto löschen?</h2>
+  <p id="dd" class="sec-sub">Alle Daten werden gelöscht. Tippe zur Bestätigung deine E-Mail-Adresse: <b style="color:var(--ink)">tom@beispiel.de</b></p>
+  <div class="field"><label for="conf" class="sr">E-Mail zur Bestätigung</label><input class="input" id="conf" autocomplete="off" placeholder="tom@beispiel.de"></div>
+  <div class="actions end" style="margin-top:var(--s-4)"><button class="btn" type="button" id="cancel">Abbrechen</button><button class="btn danger pri" type="submit" id="go" disabled>Endgültig löschen</button></div>
+ </form>
+</dialog>
+<script>
+(function(){
+var root=document.documentElement,K='opening-trainer-entwurf-theme';
+function isDark(){return root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+function sync(){document.querySelectorAll('.theme').forEach(function(b){var d=isDark();b.setAttribute('aria-checked',d);b.title=d?'Heller Modus':'Dunkler Modus'})}
+document.addEventListener('click',function(e){var b=e.target.closest('.theme');if(!b)return;var n=isDark()?'light':'dark';root.dataset.theme=n;try{localStorage.setItem(K,n)}catch(x){}sync()});
+sync();
+window.glide=function(t){var p=t.querySelector('.pill'),b=t.querySelector('.on');if(!p||!b)return;p.style.transform='translateX('+b.offsetLeft+'px)';p.style.width=b.offsetWidth+'px'};
+window.initTabs=function(sel,onchange){document.querySelectorAll(sel).forEach(function(t){
+ var bs=[].slice.call(t.querySelectorAll('button'));
+ function pick(b,focus){bs.forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute(t.dataset.role==='radio'?'aria-checked':'aria-selected',on);x.tabIndex=on?0:-1});glide(t);if(focus)b.focus();if(onchange)onchange(t,b.dataset.v)}
+ bs.forEach(function(b,i){b.addEventListener('click',function(){pick(b)});b.addEventListener('keydown',function(e){var k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:bs.length-1}[e.key];if(k===undefined)return;e.preventDefault();pick(bs[(k+bs.length)%bs.length],true)})});
+ glide(t);requestAnimationFrame(function(){t.querySelector('.pill').classList.add('ready')});});
+ addEventListener('resize',function(){document.querySelectorAll('.tabs').forEach(glide)});
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){document.querySelectorAll('.tabs').forEach(glide)});
+};
+document.querySelectorAll('[data-pw]').forEach(function(b){b.addEventListener('click',function(){var i=document.getElementById(b.dataset.pw);var s=i.type==='password';i.type=s?'text':'password';b.textContent=s?'Verbergen':'Anzeigen';b.setAttribute('aria-pressed',s)})});
+})();
+
+
+var panels=['profil','schach','login','daten'];
+initTabs('.tabs',function(t,v){if(t.id!=='ktabs')return;panels.forEach(function(p){document.getElementById('k-panel-'+p).hidden=p!==v});
+ document.querySelectorAll('.tabs').forEach(glide)});
+document.getElementById('src').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ var n={cc:'chess.com',li:'Lichess',pgn:'PGN-Datei'}[b.dataset.v];var f=document.getElementById('nick');
+ f.closest('.field').style.display=b.dataset.v==='pgn'?'none':'';
+ document.querySelector('label[for=nick]').textContent='Nutzername bei '+n;});
+var tg=document.getElementById('pwtoggle'),pf=document.getElementById('pwform');
+tg.onclick=function(){var o=pf.hidden;pf.hidden=!o;tg.setAttribute('aria-expanded',o);tg.textContent=o?'Schließen':'Ändern';if(o)document.getElementById('p0').focus()};
+document.getElementById('pwcancel').onclick=function(){tg.click();tg.focus()};
+var dlg=document.getElementById('dlg'),conf=document.getElementById('conf'),go=document.getElementById('go');
+document.getElementById('del').onclick=function(){conf.value='';go.disabled=true;dlg.showModal();conf.focus()};
+document.getElementById('cancel').onclick=function(){dlg.close();document.getElementById('del').focus()};
+conf.oninput=function(){go.disabled=conf.value.trim().toLowerCase()!=='tom@beispiel.de'};
+</script>
+</body></html>
