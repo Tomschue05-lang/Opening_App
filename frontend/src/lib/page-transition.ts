@@ -20,6 +20,7 @@ const PLACE: Record<Route['page'], { tab: string; depth: number }> = {
   analyse: { tab: 'partien', depth: 1 },
   rating: { tab: 'rating', depth: 0 },
   login: { tab: 'login', depth: 0 },
+  licenses: { tab: 'licenses', depth: 0 },
 };
 
 /**

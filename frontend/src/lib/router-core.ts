@@ -13,6 +13,7 @@ export type Route =
   | { page: 'play' }
   | { page: 'rating' }
   | { page: 'analyse' }
+  | { page: 'licenses' }
   | { page: 'perfect'; openings: string[] }
   | { page: 'login'; next?: string };
 
@@ -34,6 +35,7 @@ export function parse(hash: string): Route {
   if (parts[0] === 'partien') return { page: 'partien' };
   if (parts[0] === 'play') return { page: 'play' };
   if (parts[0] === 'analyse') return { page: 'analyse' };
+  if (parts[0] === 'lizenzen') return { page: 'licenses' };
   if (parts[0] === 'rating') return { page: 'rating' };
   if (parts[0] === 'mixed' && !parts[1]) return { page: 'pick' };
   if (parts[0] === 'mixed' && parts[1] === 's') return { page: 'pick', ids: ids(parts[2]) };

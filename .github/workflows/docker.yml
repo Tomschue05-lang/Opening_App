@@ -32,6 +32,7 @@ jobs:
           load: true
           push: false
           tags: opening-trainer:ci
+          build-args: OPENING_TRAINER_COMMIT=${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -72,6 +73,9 @@ jobs:
         with:
           name: sbom-spdx
           path: sbom.spdx.json
+
+      - name: Lizenzen der SBOM prüfen (nur Warnungen)
+        run: python3 .github/scripts/check_licenses.py sbom.spdx.json
 
       - name: Rauchtest
         run: |
@@ -121,4 +125,5 @@ jobs:
           tags: |
             ${{ env.IMAGE }}:latest
             ${{ env.IMAGE }}:${{ github.sha }}
+          build-args: OPENING_TRAINER_COMMIT=${{ github.sha }}
           cache-from: type=gha

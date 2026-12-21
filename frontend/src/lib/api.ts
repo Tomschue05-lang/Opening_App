@@ -219,7 +219,15 @@ async function get<T>(url: string): Promise<T> {
   return (await apiFetch(url)).json();
 }
 
+export interface About {
+  version: string | null;
+  commit: string | null;
+  repo_url: string;
+  source_url: string;
+}
+
 export const api = {
+  about: (): Promise<About> => fetch('/api/about').then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))),
   openings: () => get<{ openings: OpeningOverview[]; errors: string[] }>('/api/openings'),
   opening: (id: string) => get<Opening>(`/api/openings/${encodeURIComponent(id)}`),
   /** Gemischter Modus: ein Opening, mehrere Openings oder einzelne Variationen (`opening/variation`); ohne Angabe alles. */
