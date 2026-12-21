@@ -31,3 +31,6 @@ jscpd-report/
 # Data-Warehouse (L1): DuckDB-Datei mit WAL, lokale Nutzer-ID
 data/warehouse.duckdb*
 data/local-user.json
+
+# Konten-Datenbank (M1): SQLite mit WAL
+data/accounts.sqlite*

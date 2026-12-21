@@ -9,7 +9,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 import chess
-from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request
+from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
@@ -19,7 +19,10 @@ from pydantic import BaseModel, Field
 from . import accuracy as acc_store
 from . import chesscom, chesscom_cache, custom_lines, llm, maia, progress_store, security
 from . import warehouse
+from .accounts import api as accounts_api
+from .accounts import config as accounts_config
 from .warehouse import importer as wh_importer
+from .warehouse import users as wh_users
 from .book import Book
 from .cache import ContentCache
 from .content import build_tree
@@ -107,9 +110,11 @@ def create_app(
     """``custom_dir``: eigene Linien (Standard ``data/eigene-linien``); ``line_sources(openings)`` liefert die
     Quellen für neue Linien (Standard Repertoire, Lichess-Meister, Stockfish; in Tests ersetzt)."""
     custom_dir = custom_dir if custom_dir is not None else custom_lines.lines_dir()
+    accounts_settings = accounts_config.check()  # M1: Server-Modus ohne Secret, https-URL, Hosts -> Abbruch
 
     @asynccontextmanager
     async def lifespan(_app):
+        accounts_api.prepare(accounts_settings)  # Migrationen, lokaler Nutzer (M1)
         # Zuordnung der Partien aller bekannten chess.com-Konten im Hintergrund vorrechnen (I18)
         def warm_all():
             for u in chesscom_cache.known_users():
@@ -118,10 +123,12 @@ def create_app(
         threading.Thread(target=warm_all, daemon=True, name="chesscom-warm").start()
         yield
 
-    app = FastAPI(title="Opening-Trainer", lifespan=lifespan)
+    # M1: im Server-Modus 401 ohne Sitzung für alle /api-Pfade außer /api/auth/* (eine Stelle für alle Router)
+    app = FastAPI(title="Opening-Trainer", lifespan=lifespan, dependencies=[Depends(wh_users.require_session)])
     line_sources = line_sources or custom_lines.default_sources
     security.install(app)
     app.add_middleware(GZipMiddleware, minimum_size=1000)
+    app.include_router(accounts_api.router)  # /healthz
     app.include_router(progress_store.router)
     book = Book(content_dir, custom_dir=custom_dir)
     # Im Speicher gehalten; Dateiänderungen in content/ oder den eigenen Linien ändern die Signatur.
