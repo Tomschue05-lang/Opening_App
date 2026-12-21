@@ -1,4 +1,4 @@
-// Minimaler Hash-Router: #/ , #/o/pirc , #/o/pirc/uebersicht , #/o/pirc/v/g1 , #/o/pirc/v/g1/ab/5 , #/lernen , #/lernen/pirc (Neu lernen) , #/partien (alt, führt zu Insights) , #/analyse (Partie durchgehen) , #/mixed (Auswahl) , #/mixed/s/pirc,danish-gambit (Auswahl mit Vorgabe) , #/mixed/go/pirc,danish (Training) , #/puzzles (Puzzle-Auswahl) , #/puzzles/s/pirc (Auswahl mit Vorgabe) , #/puzzles/go/pirc,caro-kann (Puzzles) , #/mixed/pirc , #/perfect/pirc,danish-gambit (Perfektionieren; ohne IDs alle Openings) , #/insights?tc=blitz (Insights) , #/insights/o/b/Pirc%20Defense (Insights je Opening) , #/login/%2Fpartien (Anmelden, nur Server-Modus; danach zurück)
+// Minimaler Hash-Router: #/ , #/o/pirc , #/o/pirc/uebersicht , #/o/pirc/v/g1 , #/o/pirc/v/g1/ab/5 , #/lernen , #/lernen/pirc (Neu lernen) , #/partien (alt, führt zu Insights) , #/analyse (Partie durchgehen) , #/analyse/chesscom%3A123 (Partie aus dem Warehouse per Kennung) , #/mixed (Auswahl) , #/mixed/s/pirc,danish-gambit (Auswahl mit Vorgabe) , #/mixed/go/pirc,danish (Training) , #/puzzles (Puzzle-Auswahl) , #/puzzles/s/pirc (Auswahl mit Vorgabe) , #/puzzles/go/pirc,caro-kann (Puzzles) , #/mixed/pirc , #/perfect/pirc,danish-gambit (Perfektionieren; ohne IDs alle Openings) , #/insights?tc=blitz (Insights) , #/insights/o/b/Pirc%20Defense (Insights je Opening) , #/login/%2Fpartien (Anmelden, nur Server-Modus; danach zurück)
 
 export type Route =
   | { page: 'home' }
@@ -12,7 +12,7 @@ export type Route =
   | { page: 'learn'; opening?: string }
   | { page: 'play' }
   | { page: 'rating' }
-  | { page: 'analyse' }
+  | { page: 'analyse'; key?: string }
   | { page: 'licenses' }
   | { page: 'perfect'; openings: string[] }
   | { page: 'login'; next?: string }
@@ -55,7 +55,7 @@ export function parse(hash: string): Route {
   if (parts[0] === 'lernen') return parts[1] ? { page: 'learn', opening: parts[1] } : { page: 'learn' };
   if (parts[0] === 'partien') return { page: 'insights', query: '' }; // „Meine Partien“ ging in Insights auf
   if (parts[0] === 'play') return { page: 'play' };
-  if (parts[0] === 'analyse') return { page: 'analyse' };
+  if (parts[0] === 'analyse') return parts[1] ? { page: 'analyse', key: parts[1] } : { page: 'analyse' };
   if (parts[0] === 'lizenzen') return { page: 'licenses' };
   if (parts[0] === 'rating') return { page: 'rating' };
   if (parts[0] === 'mixed' && !parts[1]) return { page: 'pick' };

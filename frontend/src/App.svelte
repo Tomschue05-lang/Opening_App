@@ -84,7 +84,7 @@
   {:else if r.page === 'play'}
     <PlayPage />
   {:else if r.page === 'analyse'}
-    <AnalysePage />
+    {#key r.key ?? ''}<AnalysePage gameKey={r.key} />{/key}
   {:else if r.page === 'rating'}
     <RatingPage />
   {:else if r.page === 'licenses'}

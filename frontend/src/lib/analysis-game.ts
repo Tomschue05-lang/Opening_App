@@ -3,6 +3,16 @@
 
 import { navigate } from './router.svelte';
 
+/** Angaben der Warehouse-Analyse zu einem Zug (L5/L6), Schlüssel = Index des Zugs (0 = erster Halbzug). */
+export interface MoveNote {
+  /** Zugklasse, z. B. mistake, missed, brilliant */
+  cls?: string;
+  /** bester Zug (UCI) laut Analyse */
+  best?: string;
+  /** knapper Text zu Taktik-Motiven, z. B. „Verpasst: Gabel“ */
+  tactic?: string;
+}
+
 export interface AnalysisGame {
   /** Züge als SAN oder UCI */
   moves: string[];
@@ -11,6 +21,9 @@ export interface AnalysisGame {
   title: string;
   /** Halbzug, bei dem die Ansicht startet (Standard: Ende der Partie) */
   startPly?: number;
+  /** Kennung (game_key) bei Partien aus dem Warehouse */
+  key?: string;
+  notes?: Record<number, MoveNote>;
 }
 
 const KEY = 'analysis-game';

@@ -1,12 +1,13 @@
 <script lang="ts" module>
-  type Section = 'openings' | 'muster' | 'engine' | 'repertoire';
+  type Section = 'openings' | 'muster' | 'taktik' | 'spielweise' | 'engine' | 'repertoire';
   // Gemerkt, damit man nach „Zur Analyse“ oder „Üben“ wieder im selben Abschnitt landet
   let lastSection: Section | undefined;
 </script>
 
 <script lang="ts">
   // Insights (L9): Auswertung der eigenen Partien aus dem Warehouse. Filter stehen in der Adresse (teilbar, Zurück
-  // stellt sie wieder her). Übersicht: Kennzahlen, Abschnitte als Tabs (Openings, Muster, Engine-Analyse, Repertoire).
+  // stellt sie wieder her). Übersicht: Kennzahlen, Abschnitte als Tabs (Openings, Muster, Taktik, Spielweise,
+  // Engine-Analyse, Repertoire).
   // „Repertoire“ liest die chess.com-Partien des gespeicherten Namens direkt (RepertoireTab), auch ohne Warehouse.
   // Mit `opening`: Drill-down auf ein Opening mit Winrate nach Elo-Abstand, Tageszeit, Wochentag und Länge.
   import { onDestroy, untrack } from 'svelte';
@@ -23,6 +24,8 @@
   import InsightsImport from '../components/InsightsImport.svelte';
   import InsightsGames from '../components/InsightsGames.svelte';
   import InsightsAnalysis from '../components/InsightsAnalysis.svelte';
+  import InsightsTactics from '../components/InsightsTactics.svelte';
+  import InsightsStyle from '../components/InsightsStyle.svelte';
   import { analysisApi, needsStart } from '../lib/insights-analysis';
   import WinrateChart from '../components/WinrateChart.svelte';
   import RepertoireTab from '../components/RepertoireTab.svelte';
@@ -332,10 +335,12 @@
       <PillTabs tabs="ins" label="Abschnitte" bind:value={() => shown, pick} options={[
         { value: 'openings', label: 'Openings' },
         { value: 'muster', label: 'Muster' },
+        { value: 'taktik', label: 'Taktik' },
+        { value: 'spielweise', label: 'Spielweise' },
         { value: 'engine', label: 'Engine-Analyse' },
         { value: 'repertoire', label: 'Repertoire' },
       ]} />
-      <div id="ins-panel" class="body" class:scroll={shown === 'openings' || shown === 'engine' || shown === 'repertoire' || noGames} role="tabpanel" aria-labelledby="ins-tab-{shown}">
+      <div id="ins-panel" class="body" class:scroll={shown !== 'muster' || noGames} role="tabpanel" aria-labelledby="ins-tab-{shown}">
         {#if shown === 'repertoire'}
           <RepertoireTab filters={f} openings={repertoire} />
         {:else if accErr}
@@ -357,6 +362,10 @@
           {/if}
         {:else if shown === 'muster'}
           {@render charts()}
+        {:else if shown === 'taktik'}
+          <div class="enter"><InsightsTactics filters={f} {reload} onanalysis={() => pick('engine')} /></div>
+        {:else if shown === 'spielweise'}
+          <div class="enter"><InsightsStyle filters={f} {reload} /></div>
         {:else}
           <div class="enter"><InsightsAnalysis filters={f} {reload} /></div>
         {/if}

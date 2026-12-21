@@ -30,11 +30,9 @@ from pydantic import BaseModel, Field
 
 from .. import jobs as jobs_mod
 from . import analysis as an
-from . import endgames as eg
 from . import engine as eng_mod
 from . import move_classes as mc
 from . import tactic_facts as tf
-from . import structure as st
 from .db import WarehouseError, get_warehouse
 from .users import User, current_user
 
@@ -134,8 +132,7 @@ def _enqueue_reclassify(q: jobs_mod.JobQueue) -> None:
         return
     v1, v2 = spec.version(*an.PASS1), spec.version(*an.PASS2)
     with wh.cursor() as cur:
-        stale = dict.fromkeys(mc.users_pending(cur, v1, v2) + tf.users_pending(cur, v1, v2)
-                              + eg.users_pending(cur) + st.users_pending(cur))  # L5, L6, L7, L8
+        stale = dict.fromkeys(u for p in an.engineless_passes() for u in p.users_pending(cur, v1, v2))
     for user_id in stale:
         q.enqueue(an.JOB_KIND, user_id, {"scope": an.get_scope(user_id)})
 

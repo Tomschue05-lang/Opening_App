@@ -1,0 +1,5 @@
+# Caddy holt und erneuert das HTTPS-Zertifikat selbst.
+<domain> {
+	encode zstd gzip
+	reverse_proxy trainer:8000
+}

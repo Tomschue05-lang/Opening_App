@@ -24,7 +24,7 @@ import chess
 from .engine import MATE_CP, Line
 
 # Version der Regeln: bei jeder Änderung an Schwellen oder Erkennung hochzählen → Worker rechnet ohne Engine neu.
-TACTICS_VERSION = "t1"
+TACTICS_VERSION = "t2"
 
 MOTIFS = (
     "fork",  # Gabel
@@ -327,6 +327,20 @@ def pin(ctx: Ctx, i: int) -> Hit | None:
             gain = ctx.payoff(i)
             if gain is not None:
                 return Hit("pin", _sym(a, to), _names([s]), gain, i)
+    # (c) Bestehende absolute Fesselung wirkt: Der Zug schlägt (oder setzt matt auf) ein Feld, das die gefesselte
+    # Figur nur deshalb nicht mehr decken darf, oder der Angreifer schlägt die gefesselte Figur (kein Bauer) selbst.
+    b = ctx.boards[i]
+    captured = to if (b.is_capture(ctx.pv[i]) or a.is_checkmate()) else None
+    for s in chess.SquareSet(a.occupied_co[them]):
+        pt = a.piece_type_at(s)
+        if pt in (None, chess.KING) or not a.is_pinned(them, s):
+            continue
+        if (captured is not None and s != captured and captured in b.attacks(s)) or (
+            VALUE[pt] > 100 and ctx.captures_on(i, {s})
+        ):
+            gain = ctx.payoff(i)
+            if gain is not None:
+                return Hit("pin", _sym(a, to), _names([s]), gain, i)
     return None
 
 
@@ -432,7 +446,8 @@ def back_rank(ctx: Ctx, i: int) -> Hit | None:
 
 
 def overload(ctx: Ctx, i: int) -> Hit | None:
-    """**Überlastung / Ablenkung:** Der Zug (Schlagzug oder Schach) zwingt eine Verteidigerfigur D zu antworten
+    """**Überlastung / Ablenkung:** Der Zug (Schlagzug, Schach, sofort genommenes Opfer) zwingt eine
+    Verteidigerfigur D zu antworten
     (``pv[i+1]`` zieht D, schlagend oder gegen das Schach); D hat vorher ein Feld t gedeckt, auf dem eine
     gegnerische Figur (mindestens Leichtfigur) steht, und nach dem Wegziehen deckt niemand mehr t. Der Angreifer
     schlägt dort im nächsten Zug (``pv[i+2]``) mit einer anderen Figur als der aus ``pv[i]`` oder setzt matt;
@@ -441,7 +456,7 @@ def overload(ctx: Ctx, i: int) -> Hit | None:
         return None
     b, a = ctx.boards[i], ctx.boards[i + 1]
     mv, reply, follow = ctx.pv[i], ctx.pv[i + 1], ctx.pv[i + 2]
-    if not (b.is_capture(mv) or a.is_check()):
+    if not (b.is_capture(mv) or a.is_check() or reply.to_square == mv.to_square):  # auch stilles Opfer
         return None
     them = not ctx.attacker
     d = reply.from_square
