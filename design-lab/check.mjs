@@ -20,7 +20,7 @@ for (const f of files) {
   await p.addInitScript((t) => localStorage.setItem("lab-theme", t), opt.theme || "neon");
   await p.goto("http://127.0.0.1:8000/design-lab/" + f);
   await p.waitForTimeout(+(opt.wait || 1500));
-  for (const sel of (opt.click || "").split(",").filter(Boolean)) { await p.click(sel).catch((e) => errs.push("click " + sel + ": " + e.message.split("\n")[0])); await p.waitForTimeout(1600); }
+  for (const sel of (opt.click || "").split(",").filter(Boolean)) { await p.click(sel, { force: true, timeout: 5000 }).catch((e) => errs.push("click " + sel + ": " + e.message.split("\n")[0])); await p.waitForTimeout(1600); }
   const name = f.replace(".html", "") + (opt.theme ? "-" + opt.theme : "") + (opt.click ? "-click" : "") + ".png";
   await p.screenshot({ path: shots + "/" + name });
   console.log(errs.length ? "FEHLER " : "ok     ", f, errs.length ? "\n  " + [...new Set(errs)].join("\n  ") : "", "->", shots + "/" + name);
