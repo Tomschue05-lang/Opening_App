@@ -2,7 +2,7 @@
 
 Stand: 19.12.2026, geprüfter Commit `8fd3b5e` (main). Geprüft wurden Backend (FastAPI, `backend/opening_trainer/`), Frontend (Svelte, `frontend/src/`), Inhalte (`content/`), Abhängigkeiten, Konfiguration und Git-Historie. Ein Teil wurde nicht nur gelesen, sondern gegen einen laufenden lokalen Server ausprobiert (markiert mit **getestet**).
 
-Die App läuft heute **lokal** auf `127.0.0.1:8000` und hat keine Konten. Viele Punkte sind deshalb heute gering und werden erst bei einem Web-Launch wichtig. Jedes Finding nennt darum zwei Stufen: **lokal** (heute) und **Web** (nach einem Launch).
+Die App läuft heute **lokal** auf `127.0.0.1:8000` und hat keine Konten. Seit M7 (21.12.2026) sind Login, Konten und Sitzungen entfallen; Empfehlungen dazu sind unten als „entfallen (M7)“ gekennzeichnet. Viele Punkte sind deshalb heute gering und werden erst bei einem Web-Launch wichtig. Jedes Finding nennt darum zwei Stufen: **lokal** (heute) und **Web** (nach einem Launch).
 
 Stufen: 🔴 hoch · 🟠 mittel · 🟡 niedrig · ⚪ nur Hinweis
 
@@ -17,7 +17,7 @@ Stufen: 🔴 hoch · 🟠 mittel · 🟡 niedrig · ⚪ nur Hinweis
 | S3 | Keine Begrenzung von Anfragegröße und Listenlängen (Maia, Buch) | 🟡 | 🔴 |
 | S4 | Keine Rate-Limits auf keinem Endpunkt | 🟡 | 🔴 |
 | S5 | Keine Sicherheits-Header (CSP, Frame-Schutz usw.) | 🟡 | 🟠 |
-| S6 | Keine Anmeldung, keine Autorisierung | ⚪ | 🔴 |
+| S6 | Keine Anmeldung, keine Autorisierung: entfallen (M7), bewusst kein Login | ⚪ | entfällt |
 | S7 | Prompt-Injection im KI-Chat | 🟡 | 🟠 |
 | S8 | `{@html}` im Frontend (KI-Antworten, Übersichtsseiten) | 🟡 | 🟠 |
 | S9 | Maia-Modell: Download und `torch.load` (Pickle) aus fremder Quelle | 🟠 | 🟠 |
@@ -93,7 +93,6 @@ Mit mehreren MB großen Bodies und parallelen Anfragen lässt sich der Server au
 **Abhilfe:**
 - Im Reverse-Proxy ein Limit pro IP setzen.
 - In der App zusätzlich ein Limit pro Konto, z. B. mit `slowapi` oder einem Token-Bucket in Redis.
-- Für Login und Registrierung strengere Limits (S6).
 
 ### S5 Keine Sicherheits-Header · lokal 🟡, Web 🟠
 
@@ -115,7 +114,7 @@ Strict-Transport-Security: max-age=31536000; includeSubDomains   (nur im Web, mi
 
 ### S6 Keine Anmeldung und Autorisierung · Web 🔴
 
-Heute bewusst so (local-first). Vor einem Launch ist das der wichtigste Baustein. Konzept in Abschnitt 3.
+**Entfallen (M7, 21.12.2026):** Login und Konten gibt es nicht mehr, die App läuft nur lokal ohne Anmeldung. Wer sie ins Netz stellt, sichert sie selbst ab (z. B. `basic_auth` im Proxy, HTTPS).
 
 ### S7 Prompt-Injection im KI-Chat · lokal 🟡, Web 🟠
 
@@ -191,10 +190,10 @@ Beide laufen über `lib/markdown.ts`. Der Text wird **zuerst escaped** (`&`, `<`
 
 **Befund:** Fortschritt, Streaks, Theme und Chat-Anbieter liegen im `localStorage`, Perfektionieren im `sessionStorage`. Lokal ist das unkritisch. Die Daten werden beim Laden geparst und normalisiert (`loadStore`, `parseStreak`).
 
-**Risiko im Web:** Werte wie Streaks oder die künftige Opening-Elo lassen sich im Browser beliebig setzen. Für eine Rangliste taugen sie also nicht. Eine XSS-Lücke könnte alles auslesen, ein Session-Token gehört deshalb **nie** in den `localStorage`.
+**Risiko im Web:** Werte wie Streaks oder die künftige Opening-Elo lassen sich im Browser beliebig setzen. Für eine Rangliste taugen sie also nicht. Eine XSS-Lücke könnte alles auslesen, Token gehören **nie** in den `localStorage`.
 
 **Abhilfe:**
-- Im Web den Fortschritt serverseitig pro Konto speichern.
+- Konten entfallen (M7): Fortschritt bleibt lokal, Rangliste gibt es nicht.
 - Wertungsrelevante Dinge (Rating, Ranglisten) nur auf dem Server berechnen.
 - Den `localStorage` höchstens als Offline-Cache nutzen.
 
@@ -234,22 +233,24 @@ Beide laufen über `lib/markdown.ts`. Der Text wird **zuerst escaped** (`&`, `<`
 
 ---
 
-## 3. Vorbereitung für einen Web-Launch mit Konten
+## 3. Vorbereitung für einen Web-Launch (Konten entfallen, M7)
+
+**Stand 21.12.2026:** Login, Konten, Sitzungen und Passwörter wurden entfernt (M7). Die Unterabschnitte 3.2 bis 3.4 zu Anmeldung, Sitzungen, Autorisierung und Kontodaten sind **entfallen**; sie bleiben nur als Hintergrund stehen, falls das je wieder aufgenommen wird. Was weiter gilt: Header, CSP, Body-Limits, Rate-Limits im Proxy, Loopback-Schutz, Secrets, Abhängigkeiten.
 
 ### 3.1 Architektur
 
 ```
 Browser ──HTTPS──> Reverse-Proxy (Caddy/nginx: TLS, HSTS, Header, Body-Limit, Rate-Limit pro IP)
                      └──> FastAPI (uvicorn, mehrere Worker, nur intern erreichbar)
-                            ├── Postgres (Konten, Fortschritt, Sitzungen, Audit-Log)
-                            ├── Redis (Rate-Limits, Sitzungs-Cache, Chat-Budgets)
+                            ├── [entfallen, M7: Postgres für Konten/Sitzungen; Redis für Sitzungen]
+                            ├── Rate-Limits und Chat-Budgets (im Proxy)
                             ├── Claude-API (Key nur hier, aus Secret-Store)
                             └── Maia (eigener Worker, begrenzte Parallelität)
 ```
-- Das Frontend bleibt eine statische SPA unter derselben Domain. So sind keine CORS-Freigaben nötig, und Cookies können `SameSite=Lax`/`Strict` nutzen.
+- Das Frontend bleibt eine statische SPA unter derselben Domain. So sind keine CORS-Freigaben nötig, und (Cookies gibt es nicht mehr, M7).
 - Stockfish läuft weiter im Browser. Das kostet den Server nichts.
 
-### 3.2 Anmeldung (Empfehlung)
+### 3.2 Anmeldung (Empfehlung) · entfallen (M7, 21.12.2026)
 
 1. **Am liebsten keine eigenen Passwörter:** Login über einen etablierten Anbieter, also OAuth/OIDC mit Google, Apple, GitHub oder **Lichess** (passt zur Zielgruppe, Lichess bietet OAuth). Ergänzend **Passkeys** (WebAuthn). Alternativ ein gehosteter Dienst (Auth0, Clerk, Supabase Auth, Keycloak selbst betrieben).
 2. **Wenn doch Passwörter:**
@@ -266,13 +267,13 @@ Browser ──HTTPS──> Reverse-Proxy (Caddy/nginx: TLS, HSTS, Header, Body-L
    - Logout und „überall abmelden“ löschen die Sitzungen serverseitig.
 4. **CSRF:** Bei Cookie-Sitzungen `SameSite=Lax` plus eine `Origin`-Prüfung bei allen schreibenden Anfragen. Zusätzlich ein CSRF-Token (Double-Submit) oder nur `application/json` mit Preflight akzeptieren. Ein Teil davon greift heute schon (S1).
 
-### 3.3 Autorisierung
+### 3.3 Autorisierung · entfallen (M7, 21.12.2026)
 
 - Jeder Datensatz (Fortschritt, Chat-Verlauf, Rating) gehört einer `user_id`. Jede Abfrage filtert serverseitig danach, IDs aus dem Client werden nie ungeprüft genutzt (gegen IDOR).
 - Rollen: `user` und `admin`. Nur Admins pflegen Inhalte. Das Pflegen der Inhalte bleibt am besten weiterhin über Git und Deploy, nicht über eine Web-Oberfläche.
 - Der Claude-Chat ist nur für angemeldete und bestätigte Konten freigeschaltet und hat ein Budget pro Konto (S2).
 
-### 3.4 Daten und Datenschutz (DSGVO)
+### 3.4 Daten und Datenschutz (DSGVO) · Konten- und Cookie-Teile entfallen (M7)
 
 - **Datensparsam:** E-Mail (oder nur die OAuth-ID), Anzeigename, Fortschritt. Keine IP-Adressen dauerhaft speichern, Logs nach z. B. 14 Tagen löschen.
 - **Chat-Inhalte:** Sie gehen an Anthropic (Auftragsverarbeitung). Das muss in der Datenschutzerklärung stehen, und mit Anthropic braucht es einen AVV/DPA. Chat-Verläufe nicht oder nur kurz speichern.
@@ -284,7 +285,7 @@ Browser ──HTTPS──> Reverse-Proxy (Caddy/nginx: TLS, HSTS, Header, Body-L
 
 - Den Claude-API-Key in einem Secret-Store ablegen (Umgebungsvariable des Hosters, Docker Secrets, Vault), nie im Repo oder Image. Pro Umgebung ein eigener Key (dev, prod) mit Ausgabenlimit in der Console. Den Key regelmäßig rotieren.
 - Container läuft als Nicht-Root mit schreibgeschütztem Dateisystem. Nur der Proxy-Port ist öffentlich, Datenbank, Redis und Ollama nicht.
-- **Logging und Überwachung:** strukturierte Logs ohne Tokens, Passwörter und Chat-Inhalte. Alarme bei vielen fehlgeschlagenen Logins, ungewöhnlich hohen Claude-Kosten oder 5xx-Spitzen.
+- **Logging und Überwachung:** strukturierte Logs (`OPENING_TRAINER_LOG_FORMAT=json`) ohne Tokens und Chat-Inhalte. Alarme bei ungewöhnlich hohen Claude-Kosten oder 5xx-Spitzen.
 - **Updates:** Dependabot und ein wöchentliches Rebuild des Images mit aktuellen Basis-Images.
 - Ein Backup- und Wiederherstellungstest vor dem Launch.
 
@@ -294,13 +295,13 @@ Browser ──HTTPS──> Reverse-Proxy (Caddy/nginx: TLS, HSTS, Header, Body-L
 - [ ] S2: `max_tokens` gesenkt, Verlauf gekürzt, Budget pro Konto, Ausgabenlimit in der Console
 - [ ] S3/S4: Grenzen in allen Pydantic-Modellen, Body-Limit, Rate-Limits
 - [ ] S5: Sicherheits-Header inklusive CSP, zuerst als Report-Only getestet
-- [ ] S6: Anmeldung nach 3.2, Sitzungen per `__Host-`-Cookie
+- S6: entfallen (M7), kein Login; Schutz im Proxy (`basic_auth`)
 - [ ] S7: Chat-Kontext serverseitig aus `content/`
 - [ ] S8: `esc` erweitert, XSS-Tests für `renderAnswer`
 - [ ] S9: Modell-Hash geprüft, Gewichte im Image
 - [ ] S10: CI mit Audits, Dependabot
 - [ ] S11: Sounds ersetzt und aus der Historie entfernt
-- [ ] S12: Fortschritt serverseitig
+- [ ] S12: Fortschritt bleibt lokal (ohne Konten kein serverseitiger Fortschritt, M7)
 - [ ] S14/S15: Inhalte gecacht, `/docs` aus, Fehlerdetails nur im Log
 - [ ] S16: Branch-Protection, Secret-Scanning, 2FA
 - [ ] Datenschutzerklärung, Impressum, AVV mit Anthropic
@@ -332,7 +333,7 @@ Browser ──HTTPS──> Reverse-Proxy (Caddy/nginx: TLS, HSTS, Header, Body-L
    - S8 (`esc` erweitern + Test)
 2. **Vor einem öffentlichen Repo:** S11 (Sounds samt Historie), S16 (Branch-Schutz, Secret-Scanning).
 3. **Vor dem Web-Launch:**
-   - Abschnitt 3 komplett: Anmeldung, serverseitiger Fortschritt, Rate-Limits, Header, Betrieb
+   - Abschnitt 3 ohne Anmeldung (entfallen, M7): Rate-Limits, Header, Betrieb, Schutz im Proxy
    - dazu S7, S9, S10, S14, S15
 
 ## Status G5 (Sofortmaßnahmen), Branch `feature/g5-sicherheit`
