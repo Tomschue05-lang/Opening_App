@@ -7,39 +7,52 @@
   import HelpDialog from './HelpDialog.svelte';
   import PillTabs from './PillTabs.svelte';
   import AccountMenu from './AccountMenu.svelte';
-  import { progress } from '../lib/progress.svelte';
-  import { dueVariations } from '../lib/progress-core';
+  import SubNav from './SubNav.svelte';
 
+  interface Sub {
+    label: string;
+    href: string;
+    pages: string[];
+  }
   interface Item {
     label: string;
     href: string;
-    enabled: boolean;
     /** Seiten des Routers, auf denen der Eintrag aktiv ist */
     pages: string[];
+    /** Unterkategorien (Unterleiste); der Eintrag selbst öffnet die erste */
+    subs?: Sub[];
   }
   const items: Item[] = [
-    { label: 'Openings', href: '#/', enabled: true, pages: ['home', 'opening', 'overview', 'train', 'mixed', 'pick', 'learn'] },
-    { label: 'Wiederholen', href: '#/review', enabled: true, pages: ['review'] },
-    { label: 'Perfektionieren', href: '#/perfect', enabled: true, pages: ['perfect'] },
-    { label: 'Puzzles', href: '#/puzzles', enabled: true, pages: ['puzzles'] },
-    { label: 'Gegen Maia', href: '#/play', enabled: true, pages: ['play', 'rating'] },
-    { label: 'Insights', href: '#/insights', enabled: true, pages: ['insights', 'insight', 'analyse'] },
+    { label: 'Openings', href: '#/', pages: ['home', 'opening', 'overview', 'train', 'mixed', 'pick', 'learn'] },
+    {
+      label: 'Train',
+      href: '#/perfect',
+      pages: ['perfect', 'puzzles'],
+      subs: [
+        { label: 'Perfektionieren', href: '#/perfect', pages: ['perfect'] },
+        { label: 'Puzzles', href: '#/puzzles', pages: ['puzzles'] },
+      ],
+    },
+    {
+      label: 'Tools',
+      href: '#/play',
+      pages: ['play', 'rating', 'analyse'],
+      subs: [
+        { label: 'Gegen Maia', href: '#/play', pages: ['play', 'rating'] },
+        { label: 'Analyse', href: '#/analyse', pages: ['analyse'] },
+      ],
+    },
+    { label: 'Insights', href: '#/insights', pages: ['insights', 'insight'] },
   ];
 
   let { extra }: { extra?: Snippet } = $props();
   const page = $derived(router.route.page as string);
   // gleiche gleitende Pille wie der Seiten-Filter auf der Startseite
-  const active = $derived(items.find((it) => it.pages.includes(page))?.label);
-  const due = $derived(dueVariations(progress).length);
-  const options = $derived(
-    items.map((it) => ({
-      value: it.label,
-      label: it.label,
-      href: it.href,
-      disabled: !it.enabled,
-      count: it.href === '#/review' ? due : 0,
-    })),
-  );
+  const current = $derived(items.find((it) => it.pages.includes(page)));
+  const active = $derived(current?.label);
+  const activeSub = $derived(current?.subs?.find((s) => s.pages.includes(page))?.label);
+  const options = $derived(items.map((it) => ({ value: it.label, label: it.label, href: it.href })));
+  const subOptions = $derived((current?.subs ?? []).map((s) => ({ value: s.label, label: s.label, href: s.href })));
   let helpOpen = $state(false);
   let helpBtn: HTMLButtonElement | undefined = $state();
 
@@ -87,81 +100,92 @@
 
 <svelte:window onkeydown={onWindowKey} onpointerdown={onWindowPointer} onresize={() => innerWidth >= 760 && (menuOpen = false)} />
 
-<header class="appbar">
-  <a class="brand" href="#/"><span class="mark" aria-hidden="true"></span>Opening-Trainer</a>
+<header class="bar">
+  <div class="appbar">
+    <a class="brand" href="#/"><span class="mark" aria-hidden="true"></span>Opening-Trainer</a>
 
-  <div class="seg"><PillTabs nav label="Bereiche" value={active} {options} /></div>
+    <div class="seg"><PillTabs nav label="Bereiche" value={active} {options} /></div>
 
-  <div class="menu-wrap" onfocusout={onFocusOut}>
-    <button
-      bind:this={menuBtn}
-      class="menu-btn"
-      aria-expanded={menuOpen}
-      aria-controls="app-menu"
-      aria-haspopup="true"
-      onclick={() => (menuOpen = !menuOpen)}
-    >
-      <svg viewBox="0 0 16 16" aria-hidden="true">
-        {#if menuOpen}<path d="m3.5 3.5 9 9m0-9-9 9" />{:else}<path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" />{/if}
-      </svg>
-      <span>{menuOpen ? 'Schließen' : (items.find((it) => it.label === active)?.label ?? 'Menü')}</span>
-    </button>
-    {#if menuOpen}
-      <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-      <nav id="app-menu" class="panel" aria-label="Bereiche" bind:this={panel} onkeydown={onPanelKey}>
-        {#each items as it (it.href)}
-          <a href={it.href} aria-current={it.label === active ? 'page' : undefined} onclick={() => closeMenu()}>
-            {it.label}
-            {#if it.href === '#/review' && due > 0}<span class="count" aria-label="{due} fällig">{due}</span>{/if}
-          </a>
-        {/each}
-        <!-- unter 600px liegen Streak und Hilfe hier statt in der Leiste (Platz für die Beschriftung des Menü-Buttons) -->
-        <div class="panel-extra">
-          <div class="panel-streak">{@render extra?.()}</div>
-          <button
-            class="ghost panel-help"
-            onclick={() => {
-              closeMenu();
-              helpOpen = true;
-            }}
-          >
-            Hilfe und Kürzel
-          </button>
-        </div>
-      </nav>
-    {/if}
+    <div class="menu-wrap" onfocusout={onFocusOut}>
+      <button
+        bind:this={menuBtn}
+        class="menu-btn"
+        aria-expanded={menuOpen}
+        aria-controls="app-menu"
+        aria-haspopup="true"
+        onclick={() => (menuOpen = !menuOpen)}
+      >
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          {#if menuOpen}<path d="m3.5 3.5 9 9m0-9-9 9" />{:else}<path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" />{/if}
+        </svg>
+        <span>{menuOpen ? 'Schließen' : (items.find((it) => it.label === active)?.label ?? 'Menü')}</span>
+      </button>
+      {#if menuOpen}
+        <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+        <nav id="app-menu" class="panel" aria-label="Bereiche" bind:this={panel} onkeydown={onPanelKey}>
+          {#each items as it (it.label)}
+            {#if it.subs}
+              <span class="group">{it.label}</span>
+              {#each it.subs as sub (sub.href)}
+                <a class="sub" href={sub.href} aria-current={sub.label === activeSub ? 'page' : undefined} onclick={() => closeMenu()}>
+                  {sub.label}
+                </a>
+              {/each}
+            {:else}
+              <a href={it.href} aria-current={it.label === active ? 'page' : undefined} onclick={() => closeMenu()}>{it.label}</a>
+            {/if}
+          {/each}
+          <!-- unter 600px liegen Streak und Hilfe hier statt in der Leiste (Platz für die Beschriftung des Menü-Buttons) -->
+          <div class="panel-extra">
+            <div class="panel-streak">{@render extra?.()}</div>
+            <button
+              class="ghost panel-help"
+              onclick={() => {
+                closeMenu();
+                helpOpen = true;
+              }}
+            >
+              Hilfe und Kürzel
+            </button>
+          </div>
+        </nav>
+      {/if}
+    </div>
+
+    <div class="right">
+      <div class="bar-extra">{@render extra?.()}</div>
+      <button
+        bind:this={helpBtn}
+        class="ib help"
+        aria-label="Hilfe und Kürzel"
+        title="Hilfe und Kürzel (?)"
+        aria-haspopup="dialog"
+        onclick={() => (helpOpen = true)}
+      >
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.25" /><path d="M6.2 6.2a1.8 1.8 0 1 1 2.6 1.6c-.5.3-.8.7-.8 1.3M8 11.4v.1" />
+        </svg>
+      </button>
+      <ThemeToggle />
+      <AccountMenu />
+    </div>
   </div>
-
-  <div class="right">
-    <div class="bar-extra">{@render extra?.()}</div>
-    <button
-      bind:this={helpBtn}
-      class="ib help"
-      aria-label="Hilfe und Kürzel"
-      title="Hilfe und Kürzel (?)"
-      aria-haspopup="dialog"
-      onclick={() => (helpOpen = true)}
-    >
-      <svg viewBox="0 0 16 16" aria-hidden="true">
-        <circle cx="8" cy="8" r="6.25" /><path d="M6.2 6.2a1.8 1.8 0 1 1 2.6 1.6c-.5.3-.8.7-.8 1.3M8 11.4v.1" />
-      </svg>
-    </button>
-    <ThemeToggle />
-    <AccountMenu />
-  </div>
+  {#if current?.subs}<SubNav label="{current.label}: Bereiche" value={activeSub} options={subOptions} />{/if}
 </header>
 <HelpDialog bind:open={helpOpen} />
 
 <style>
+  .bar {
+    flex-shrink: 0;
+    border-bottom: 1px solid var(--line);
+  }
   .appbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: var(--s-5);
-    flex-shrink: 0;
     height: 3.5rem;
     padding: 0 max(3vw, 1rem);
-    border-bottom: 1px solid var(--line);
   }
   .brand {
     display: flex;
@@ -273,15 +297,21 @@
     outline: var(--focus-w) solid var(--focus);
     outline-offset: -3px;
   }
-  .count {
-    min-width: 1.5rem;
-    padding: 0.125rem 0.5rem;
-    border-radius: var(--r-pill);
-    background: var(--pri-bg);
-    color: var(--pri-fg);
-    font-size: var(--t-xs);
-    font-variant-numeric: tabular-nums;
-    text-align: center;
+  .panel .group {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.875rem;
+    color: var(--ink);
+    font: 600 var(--t-s) var(--font);
+  }
+  .panel a.sub {
+    min-height: 2.5rem;
+    padding-left: 1.75rem;
+    color: var(--mute);
+  }
+  .panel a.sub[aria-current] {
+    color: var(--ink);
   }
   @media (max-width: 759px) {
     .seg {
