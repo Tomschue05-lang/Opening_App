@@ -11,7 +11,7 @@ from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 
-from .warehouse import WarehouseLocked, get_warehouse, move_classes, queries, users
+from .warehouse import WarehouseLocked, endgames, get_warehouse, move_classes, queries, users
 
 router = APIRouter(prefix="/api/insights", tags=["insights"])
 
@@ -93,3 +93,13 @@ def get_move_classes(
         res = {"rule_version": move_classes.cl.CLASSIFY_VERSION, "games": 0, "moves": {"me": 0, "opponent": 0},
                "me": empty, "opponent": dict(empty)}
     return {"filters": f.as_json(), **res}
+
+
+@router.get("/endgames")
+def get_endgames(
+    f: Annotated[queries.Filters, Depends(filters)],
+    user: Annotated[users.User, Depends(users.current_user)],
+):
+    """Endspiele (L7): je Typ Partien, Score (gegenüber allen Partien), Verwertung und Halten mit n, gleiche Filter."""
+    res = _run(lambda cur, uid: endgames.overview(cur, uid, f), f, user)
+    return {"filters": f.as_json(), **(res or endgames.empty_overview())}

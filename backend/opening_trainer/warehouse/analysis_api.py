@@ -28,6 +28,7 @@ from pydantic import BaseModel, Field
 
 from .. import jobs as jobs_mod
 from . import analysis as an
+from . import endgames as eg
 from . import engine as eng_mod
 from . import move_classes as mc
 from .db import WarehouseError, get_warehouse
@@ -128,6 +129,7 @@ def _enqueue_reclassify(q: jobs_mod.JobQueue) -> None:
         return
     with wh.cursor() as cur:
         stale = mc.users_pending(cur, spec.version(*an.PASS1), spec.version(*an.PASS2))
+        stale += [u for u in eg.users_pending(cur) if u not in stale]  # L7
     for user_id in stale:
         q.enqueue(an.JOB_KIND, user_id, {"scope": an.get_scope(user_id)})
 

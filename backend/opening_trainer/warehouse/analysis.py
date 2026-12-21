@@ -14,6 +14,8 @@
   hat (lokal der Server, sonst der Befehl ``trainer analyse run``). Rechnen läuft außerhalb der Transaktion.
 - **Zugklassen (L5):** nach Durchgang 2 einer Partie in derselben Transaktion (``move_classes``); ändert sich
   ``classify.CLASSIFY_VERSION`` oder die Engine, rechnet ein Paket „Durchgang 3“ die Klassen ohne Engine neu.
+- **Endspiele (L7):** ``endgames``: nach Durchgang 1 einer Partie (mit der Bewertung der Eintrittsstellung, gleiche
+  Transaktion) und als letztes Paket ohne Engine für Partien ohne Stand der aktuellen Regel.
 - **Browser-Beiträge** (``check_contrib``/``save_contrib``) landen nur in ``fact_eval_contrib``, nie in
   ``fact_eval``.
 """
@@ -444,8 +446,10 @@ class AnalysisWorker:
     def _chunk(self, job: jobs_mod.Job) -> ChunkResult:
         uid = uuid.UUID(job.user_id)
         limit = scope_limit(str(job.payload.get("scope") or DEFAULT_SCOPE), job.payload.get("limit"))
+        from . import endgames as eg  # L7
         from . import move_classes as mc  # L5; spät importiert (classify importiert dieses Modul)
 
+        endgames_only = False
         with self.wh.cursor() as cur:
             # zuerst veraltete Zugklassen (Regel- oder Engine-Version geändert): billig, ohne Engine
             games = mc.pending_games(cur, uid, limit, self.v1, self.v2, n=CLASSIFY_CHUNK)
@@ -456,6 +460,10 @@ class AnalysisWorker:
             if not games:
                 pass_no = 2
                 games = pending_games(cur, uid, limit, 2, self.v2, need_version=self.v1, n=CHUNK_GAMES[2])
+            if not games:  # zuletzt Endspiele (L7) ohne Stand der Regel, ohne Engine
+                pass_no = 3
+                games = eg.pending_games(cur, uid, limit, n=CLASSIFY_CHUNK)
+                endgames_only = bool(games)
         if not games:
             return ChunkResult(job.user_id, 0, 0, 0, 0, 0.0, False)
         t0 = time.monotonic()
@@ -463,6 +471,9 @@ class AnalysisWorker:
             positions, computed = self._pass1(uid, games, job.id)
         elif pass_no == 2:
             positions, computed = self._pass2(uid, games, job.id)
+        elif endgames_only:
+            with self.wh.transaction() as cur:
+                positions, computed = eg.compute_and_write(cur, uid, games), 0
         else:
             with self.wh.transaction() as cur:
                 positions, computed = mc.classify_and_write(cur, uid, games, self.v1, self.v2), 0
@@ -472,7 +483,8 @@ class AnalysisWorker:
         with self.wh.cursor() as cur:
             more = bool(pending_games(cur, uid, limit, 1, self.v1, n=1)
                         or pending_games(cur, uid, limit, 2, self.v2, need_version=self.v1, n=1)
-                        or mc.pending_games(cur, uid, limit, self.v1, self.v2, n=1))
+                        or mc.pending_games(cur, uid, limit, self.v1, self.v2, n=1)
+                        or eg.pending_games(cur, uid, limit, n=1))
         res = ChunkResult(job.user_id, pass_no, len(games), positions, computed, took, more)
         self.current = res
         return res
@@ -498,8 +510,11 @@ class AnalysisWorker:
                    for gk, pos in per_game.items()]
         if not self.queue.heartbeat(job_id, self.owner, lease_s=LEASE_S):
             raise LostLease()
+        from . import endgames as eg  # L7
+
         with self.wh.transaction() as cur:
             write_results(cur, self.v1, results, markers)
+            eg.compute_and_write(cur, uid, per_game)  # Endspiele mit Bewertung beim Eintritt, gleiche Transaktion
         return sum(len(p) for p in per_game.values()), len(results)
 
     def _pass2(self, uid: uuid.UUID, games: list[str], job_id: int) -> tuple[int, int]:
