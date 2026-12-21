@@ -67,7 +67,7 @@
     if (menuOpen && !(e.target as Element).closest('.menu-wrap')) closeMenu();
   }
   function onPanelKey(e: KeyboardEvent) {
-    const links = [...panel!.querySelectorAll<HTMLElement>('a')];
+    const links = [...panel!.querySelectorAll<HTMLElement>('a, button')].filter((el) => el.offsetParent !== null);
     const i = links.indexOf(document.activeElement as HTMLElement);
     const k = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: links.length - 1 }[e.key];
     if (k === undefined) return;
@@ -109,6 +109,11 @@
             {#if it.href === '#/review' && due > 0}<span class="count" aria-label="{due} fällig">{due}</span>{/if}
           </a>
         {/each}
+        <!-- unter 600px liegen Streak und Hilfe hier statt in der Leiste (Platz für die Beschriftung des Menü-Buttons) -->
+        <div class="panel-extra">
+          <div class="panel-streak">{@render extra?.()}</div>
+          <button class="ghost panel-help" onclick={() => { closeMenu(); helpOpen = true; }}>Hilfe und Kürzel</button>
+        </div>
       </nav>
     {/if}
   </div>
@@ -201,6 +206,10 @@
   }
   .menu-btn {
     max-width: 100%;
+    flex: none;
+  }
+  .panel-extra {
+    display: none;
   }
   .menu-btn span {
     overflow: hidden;
@@ -274,6 +283,38 @@
     }
     .right {
       gap: 0.5rem;
+    }
+  }
+  /* Unter 600px: Streak und Hilfe wandern ins Menü-Panel. Breitenrechnung (Grundschrift 14px bis 1000px Breite):
+     320px: Inhalt 288 = Marke 16 + 2 Lücken à 7 + Menü-Button ca. 151 (Padding 2×10,5 + Rahmen 2 + Icon 16 + Lücke 3,5
+     + „Perfektionieren“ ca. 108) + Hell/Dunkel 45,5 + Konto 31,5 + Lücke 7 = 265 → ca. 23px Reserve.
+     375px: Inhalt 343, gleiche Summe → ca. 78px Reserve. */
+  @media (max-width: 599px) {
+    .appbar {
+      gap: var(--s-2);
+    }
+    .right {
+      gap: var(--s-2);
+    }
+    .bar-extra,
+    .help {
+      display: none;
+    }
+    .menu-btn {
+      --btn-px: var(--s-3);
+      gap: var(--s-1);
+    }
+    .panel-extra {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-3);
+      margin-top: var(--s-1);
+      padding: var(--s-2) var(--s-3) var(--s-1);
+      border-top: 1px solid var(--line);
+    }
+    .panel-streak :global(.streak) {
+      margin-right: 0;
     }
   }
   @media (max-width: 1023px) {
