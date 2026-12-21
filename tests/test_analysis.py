@@ -651,3 +651,48 @@ def test_integration_real_engine():
     assert out == again  # Threads = 1, ucinewgame: reproduzierbar
     assert mate[0].mate == 1 and mate[0].best_move == "d1d8"
     assert spec.version(12, 2).endswith("-d12-mpv2-f1")
+
+
+# ───────── L14: Registry der Durchgänge
+
+
+def test_pass_values_are_stable():
+    from opening_trainer.warehouse.passes import Pass
+
+    assert [int(p) for p in Pass] == [1, 2, 3, 4, 5]  # gespeichert in fact_analysis_game.pass und im Job-Fortschritt
+    assert (Pass.ENGINE_FAST, Pass.ENGINE_DEEP, Pass.CLASSIFY, Pass.ENDGAMES, Pass.STRUCTURE) == (1, 2, 3, 4, 5)
+
+
+def test_registry_order_and_completeness():
+    from opening_trainer.warehouse.passes import Pass, engineless_passes
+
+    reg = engineless_passes()
+    assert [p.pass_no for p in reg] == [Pass.CLASSIFY, Pass.ENDGAMES, Pass.STRUCTURE]
+    assert [p.before_engine for p in reg] == [True, False, False]  # Zugklassen vor, der Rest nach der Engine
+    assert len({p.pass_no for p in reg}) == len(reg)
+    assert not {p.pass_no for p in reg} & {Pass.ENGINE_FAST, Pass.ENGINE_DEEP}
+    assert all(p.label and "{games}" in p.cli_text for p in reg)
+
+
+def test_fake_pass_needs_no_change_in_chunk(wh, q):
+    """Eine zusätzliche Auswertung ohne Engine läuft allein durch einen Registry-Eintrag (nach Engine und Struktur)."""
+    from opening_trainer.warehouse.passes import EnginelessPass, engineless_passes
+
+    todo = ["g1", "g2"]
+    ran: list[list[str]] = []
+    fake = EnginelessPass(
+        99, "Fake", "  Fake: {games}", False,  # type: ignore[arg-type]
+        lambda cur, uid_, limit, v1, v2, n: list(todo),
+        lambda cur, v1, v2: ["u"],
+        lambda cur, uid_, games, v1, v2: (ran.append(list(games)), todo.clear(), len(games))[2])
+    q.enqueue(an.JOB_KIND, str(uid()), {"scope": "all"})
+    w = worker(wh, q)
+    w.passes = lambda: (*engineless_passes(), fake)  # type: ignore[method-assign]
+    seen = []
+    w.on_chunk = lambda r: seen.append(r.pass_no)
+    try:
+        w.run()
+    finally:
+        w.close()
+    assert ran == [["g1", "g2"]] and seen[-1] == 99 and seen.count(99) == 1
+    assert q.latest(an.JOB_KIND, str(uid())).status == "done"
