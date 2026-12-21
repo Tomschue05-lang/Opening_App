@@ -6,7 +6,7 @@
 <div class="notice" role="status">
   <p class="txt">{text}</p>
   {#if hint}<p class="hint">{hint}</p>{/if}
-  {#if onretry}<button type="button" class="again" onclick={onretry}>{label}</button>{/if}
+  {#if onretry}<button type="button" class="sm" onclick={onretry}>{label}</button>{/if}
 </div>
 
 <style>
@@ -14,42 +14,24 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--sp-2) var(--sp-4);
-    margin: var(--sp-4) 0;
-    padding: var(--sp-3) var(--sp-4);
+    gap: var(--s-2) var(--s-4);
+    margin: var(--s-4) 0;
+    padding: var(--s-3) var(--s-4);
     background: var(--panel, var(--bg));
     border: 1px solid var(--line);
-    border-radius: var(--r-md);
+    border-radius: var(--r-l);
     color: var(--ink);
   }
   .txt {
     margin: 0;
-    font-size: var(--fs-base);
+    font-size: var(--t-base);
     flex: 1 1 14rem;
   }
   .hint {
     margin: 0;
     flex-basis: 100%;
     order: 3;
-    font-size: var(--fs-sm);
+    font-size: var(--t-xs);
     color: var(--mute);
-  }
-  .again {
-    border: 1px solid var(--line);
-    background: transparent;
-    color: var(--ink);
-    border-radius: var(--r-pill);
-    padding: var(--sp-1) var(--sp-4);
-    font: inherit;
-    font-size: var(--fs-md);
-    cursor: pointer;
-  }
-  .again:hover {
-    border-color: var(--acc);
-    color: var(--acc);
-  }
-  .again:focus-visible {
-    outline: 2px solid var(--acc);
-    outline-offset: 2px;
   }
 </style>

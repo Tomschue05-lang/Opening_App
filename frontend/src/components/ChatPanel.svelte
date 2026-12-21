@@ -172,7 +172,7 @@
         <p class="lead">Frag zur Stellung auf dem Brett.</p>
         <p class="note">Stockfish rechnet, die KI erklärt.{hide ? ' Solange du die Linie spielst, verrät sie deine Züge nicht.' : ''}</p>
         <div class="sugg">
-          {#each SUGGESTIONS as s}<button onclick={() => send(s)}>{s}</button>{/each}
+          {#each SUGGESTIONS as s}<button class="sm" onclick={() => send(s)}>{s}</button>{/each}
         </div>
         {#each missing as p}
           {@const s = status.providers[p]}
@@ -248,7 +248,7 @@
     border-color: color-mix(in srgb, var(--ink) 28%, var(--line));
   }
   .pick select:focus-visible {
-    outline: 3px solid var(--plan);
+    outline: var(--focus-w) solid var(--focus);
     outline-offset: 2px;
   }
   .pick svg {
@@ -276,7 +276,7 @@
     min-height: 0;
     overflow-y: auto;
     padding: 0.75rem 1rem;
-    font-size: var(--fs-base);
+    font-size: var(--t-base);
     line-height: 1.5;
     overscroll-behavior: contain;
   }
@@ -287,10 +287,10 @@
   .note {
     margin: 0.25rem 0 0;
     color: var(--mute);
-    font-size: var(--fs-md);
+    font-size: var(--t-s);
   }
   .note.small {
-    font-size: var(--fs-sm);
+    font-size: var(--t-xs);
     margin-top: 0.875rem;
   }
   .mute {
@@ -304,16 +304,13 @@
   .sugg button {
     justify-content: flex-start;
     text-align: left;
-    font-weight: 500;
-    font-size: var(--fs-md);
-    background: var(--bg);
   }
   .calm p {
     margin: 0 0 0.5rem;
   }
   .setup {
     margin: 0.75rem 0;
-    font-size: var(--fs-md);
+    font-size: var(--t-s);
   }
   .cmds {
     list-style: none;
@@ -326,7 +323,7 @@
     font: 500 0.8125rem ui-monospace, 'SF Mono', Menlo, monospace;
     background: var(--bg);
     border: 1px solid var(--line);
-    border-radius: var(--r-sm);
+    border-radius: var(--r-s);
     padding: 0.0625rem 0.375rem;
     user-select: all;
   }
@@ -340,7 +337,7 @@
     margin: 0;
     max-width: 88%;
     padding: 0.5rem 0.75rem;
-    border-radius: var(--r-lg) var(--r-lg) var(--r-xs) var(--r-lg);
+    border-radius: var(--r-l) var(--r-l) var(--r-xs) var(--r-l);
     background: var(--bg);
     border: 1px solid var(--line);
     white-space: pre-wrap;
@@ -348,7 +345,7 @@
   .pos {
     display: block;
     color: var(--mute);
-    font-size: var(--fs-xs);
+    font-size: var(--t-xs);
     margin-bottom: 0.25rem;
   }
   /* Antwort: ohne Kasten, volle Breite, gut lesbar */
@@ -420,7 +417,7 @@
     color: var(--ink);
     background: var(--bg);
     border: 1px solid var(--line);
-    border-radius: var(--r-lg);
+    border-radius: var(--r-l);
     transition:
       border-color 0.2s,
       box-shadow 0.2s;
@@ -431,7 +428,7 @@
   textarea:focus {
     outline: none;
     border-color: var(--acc);
-    box-shadow: var(--ring-acc-sm), var(--shadow-sm);
+    box-shadow: var(--ring-acc-sm), var(--e-1);
   }
   .row button {
     flex: none;

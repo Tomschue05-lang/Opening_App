@@ -82,7 +82,7 @@
   <div class="in">
     <header>
       <h2 id="help-title">Kürzel</h2>
-      <button class="x" aria-label="Schließen" onclick={() => dlg.close()}>
+      <button class="ib round x" aria-label="Schließen" onclick={() => dlg.close()}>
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" /></svg>
       </button>
     </header>
@@ -122,10 +122,10 @@
     max-height: calc(100dvh - 2rem);
     padding: 0;
     border: 1px solid var(--line);
-    border-radius: var(--r-lg);
+    border-radius: var(--r-l);
     background: var(--bg);
     color: var(--ink);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--e-3);
   }
   dialog[open] {
     animation: pop 0.25s var(--spring);
@@ -156,23 +156,6 @@
   h2 {
     margin: 0;
   }
-  .x {
-    width: 2.25rem;
-    min-height: 2.25rem;
-    padding: 0;
-    justify-content: center;
-    border-color: transparent;
-    background: none;
-    box-shadow: none;
-  }
-  .x svg {
-    width: 1.125rem;
-    height: 1.125rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.7;
-    stroke-linecap: round;
-  }
   section {
     margin-top: 0.875rem;
   }
@@ -199,16 +182,16 @@
   }
   dd {
     margin: 0;
-    font-size: var(--fs-md);
+    font-size: var(--t-s);
   }
   kbd {
     font: inherit;
-    font-size: var(--fs-sm);
+    font-size: var(--t-xs);
     font-weight: 600;
     padding: 0.0625rem 0.4375rem;
     border: 1px solid var(--line);
     border-bottom-width: 2px;
-    border-radius: var(--r-sm);
+    border-radius: var(--r-s);
     background: var(--panel);
   }
   .acts {
@@ -221,11 +204,11 @@
   .note {
     margin: 0.5rem 0 0;
     color: var(--mute);
-    font-size: var(--fs-sm);
+    font-size: var(--t-xs);
   }
   .or {
     color: var(--mute);
-    font-size: var(--fs-sm);
+    font-size: var(--t-xs);
   }
   @media (max-width: 480px) {
     dl > div {

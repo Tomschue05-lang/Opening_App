@@ -156,14 +156,14 @@
   .pane .row {
     min-height: 2.75rem;
     padding: var(--s-1) var(--s-4);
-    font-size: var(--fs-base);
+    font-size: var(--t-base);
     gap: var(--s-3);
   }
   .pane .head {
     padding: 0 calc(var(--s-4) + 1px);
   }
   .pane .sec h2 {
-    font-size: var(--fs-lg);
+    font-size: var(--t-l);
   }
   .pane .name {
     overflow: hidden;
@@ -181,10 +181,6 @@
     gap: 0.5rem;
     margin-bottom: 2rem;
   }
-  .q {
-    min-height: 2.75rem;
-    padding-inline: 1.25rem;
-  }
   .q.on {
     border-color: var(--acc);
     color: var(--acc);
@@ -199,7 +195,7 @@
   }
   .sec h2 {
     margin: 0;
-    font-size: var(--fs-xl);
+    font-size: var(--t-xl);
   }
   ul {
     list-style: none;
@@ -219,13 +215,13 @@
   .row {
     min-height: 3.25rem;
     padding: 0.5rem 1.25rem;
-    font-size: var(--fs-lg);
+    font-size: var(--t-l);
     border: 1px solid var(--line);
-    border-radius: var(--r-lg);
+    border-radius: var(--r-l);
     background: var(--panel);
     transition:
-      border-color 0.2s,
-      background 0.2s;
+      border-color var(--dur-1) var(--ease-out),
+      background-color var(--dur-1) var(--ease-out);
   }
   .row:hover {
     border-color: color-mix(in srgb, var(--ink) 22%, var(--line));
@@ -234,7 +230,7 @@
     border-color: color-mix(in srgb, var(--acc) 55%, var(--line));
   }
   .row:has(input:focus-visible) {
-    outline: 3px solid var(--plan);
+    outline: var(--focus-w) solid var(--focus);
     outline-offset: 2px;
   }
   .row.off {
@@ -260,7 +256,7 @@
   }
   .n {
     color: var(--mute);
-    font-size: var(--fs-base);
+    font-size: var(--t-base);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }

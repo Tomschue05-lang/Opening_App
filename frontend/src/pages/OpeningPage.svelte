@@ -87,12 +87,6 @@
   }
 </script>
 
-<nav class="crumbs">
-  <a href="#/">Openings</a>
-  {#if opening?.parent}› <a href="#/o/{opening.parent}">{opening.parent_name}</a>{/if}
-  › {opening?.name ?? ''}
-</nav>
-
 {#if failed}
   <ErrorNotice text={failed.kind === 'not_found' ? 'Dieses Opening gibt es nicht.' : failed.message} onretry={failed.kind === 'not_found' ? undefined : load} />
 {:else if opening}
@@ -100,7 +94,7 @@
     <h1>{opening.name}</h1>
     <p class="sub">{opening.description}</p>
     <div class="actions">
-      <a class="btn pri" href="#/mixed/{opening.id}">Gemischt üben <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn pri" href="#/mixed/{opening.id}">Gemischt üben</a>
       {#if hasNew}<a class="btn" href="#/lernen/{opening.id}">Neu lernen</a>{/if}
       <a class="btn" href="#/perfect/{opening.id}">Perfektionieren</a>
       {#if weak.length}<button onclick={practiceWeak}>Schwachstellen üben ({weak.length})</button>{/if}
@@ -113,7 +107,7 @@
       <li>
         <a class="deeper" href="#/o/{opening.id}/uebersicht">
           <span class="title">Übersicht: Konzepte und Pläne</span>
-          <span class="len go">Lesen <span class="arrow" aria-hidden="true">→</span></span>
+          <span class="len go">Lesen</span>
           <span class="line">Hebel, wichtige Felder, Stärken, Schwächen, Risiken und die meistgespielten Züge mit Gewinnquoten</span>
         </a>
       </li>
@@ -137,7 +131,7 @@
                 {c.name}
                 {#if c.side !== opening.side}<span class="tag">mit {sideName(c.side)}</span>{/if}
               </span>
-              <span class="len go">{c.variation_count} Variationen <span class="arrow" aria-hidden="true">→</span></span>
+              <span class="len go">{c.variation_count} Variationen</span>
               <span class="line">{c.description}</span>
             </a>
           </li>
@@ -174,14 +168,14 @@
               </span>
             </a>
             <span class="ways">
-              <a class="way" href="#/o/{opening.id}/v/{v.id}/ansehen" aria-label="{v.title} ansehen" title="Ansehen">
+              <a class="btn ib sm way" href="#/o/{opening.id}/v/{v.id}/ansehen" aria-label="{v.title} ansehen" title="Ansehen">
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /><circle cx="8" cy="8" r="2" fill="currentColor" /></svg>
               </a>
-              <a class="way" href="#/o/{opening.id}/v/{v.id}" aria-label="{v.title} spielen" title="Spielen">
+              <a class="btn ib sm way" href="#/o/{opening.id}/v/{v.id}" aria-label="{v.title} spielen" title="Spielen">
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.5 8z" fill="currentColor" /></svg>
               </a>
               {#if v.custom}
-                <button class="way del" onclick={() => removeLine(v)} aria-label="{v.title} löschen" title="Löschen">
+                <button class="ib sm way del" onclick={() => removeLine(v)} aria-label="{v.title} löschen" title="Löschen">
                   <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
                 </button>
               {/if}
@@ -201,7 +195,7 @@
     <span class="skel" style:width="17rem" style:height="2.5rem" style:margin-top="1.5rem" style:border-radius="var(--r-pill)"></span>
     <span class="skel" style:width="10rem" style:height="1.375rem" style:margin-top="1.5rem"></span>
     {#each [0, 1, 2, 3] as _}
-      <span class="skel" style:width="100%" style:height="4.25rem" style:margin-top="0.5rem" style:border-radius="var(--r-md)"></span>
+      <span class="skel" style:width="100%" style:height="4.25rem" style:margin-top="0.5rem" style:border-radius="var(--r-l)"></span>
     {/each}
   </div>
 {/if}
@@ -232,32 +226,28 @@
     display: grid;
     gap: 0.5rem;
   }
-  .list a {
+  .list a:not(.way) {
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 2px 0.75rem;
     padding: 0.75rem 0.875rem;
     border: 1px solid var(--line);
-    border-radius: var(--r-md);
+    border-radius: var(--r-l);
     background: var(--panel);
     color: inherit;
     text-decoration: none;
   }
 
-  .list a {
-    transition:
-      border-color 0.2s,
-      box-shadow 0.25s,
-      translate 0.25s var(--spring);
+  /* Zeilen beim Hover: nur Rahmen, kein Schatten, keine Verschiebung */
+  .list a:not(.way) {
+    transition: border-color var(--dur-1) var(--ease-out);
   }
-  .list a:hover,
-  .list a:focus-visible {
+  .list a:not(.way):hover,
+  .list a:not(.way):focus-visible {
     border-color: color-mix(in srgb, var(--ink) 22%, var(--line));
-    box-shadow: var(--shadow-sm);
-    translate: 0.125rem 0;
   }
   /* Feste Spalten: Symbol | Titel | Sterne | Züge | zuletzt | Platz für die Wege – in allen Zeilen gleich */
-  .list a {
+  .list a:not(.way) {
     grid-template-columns: minmax(0, 1fr) 4.5rem 5rem 9.5rem 5.5rem;
     align-items: center;
     column-gap: 0.5rem;
@@ -298,7 +288,7 @@
     display: flex;
     gap: 0.375rem;
     opacity: 0;
-    transition: opacity 0.2s;
+    transition: opacity var(--dur-1) var(--ease-out);
   }
   .list li.var:hover .ways,
   .list li.var:focus-within .ways {
@@ -310,34 +300,14 @@
     }
   }
   .list .way {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    min-height: 0;
-    padding: 0;
-    border-radius: 50%;
-    background: var(--bg);
     color: var(--acc);
   }
-  .list .way svg {
-    width: 1rem;
-    height: 1rem;
-  }
   .list .way.del {
-    border: 1px solid var(--line);
     color: var(--mute);
-    cursor: pointer;
   }
   .list .way.del:hover,
   .list .way.del:focus-visible {
     color: var(--bad);
-  }
-  .list .way:hover,
-  .list .way:focus-visible {
-    translate: 0;
-    border-color: var(--acc);
   }
   .actions {
     display: flex;
@@ -347,7 +317,7 @@
   }
   .title {
     font-weight: 600;
-    font-size: var(--fs-lg);
+    font-size: var(--t-l);
     display: flex;
     gap: 0.5rem;
     align-items: center;
@@ -422,7 +392,7 @@
   .line,
   .len {
     color: var(--mute);
-    font-size: var(--fs-md);
+    font-size: var(--t-s);
   }
   .line {
     overflow-wrap: anywhere;
@@ -433,12 +403,5 @@
   }
   .go {
     white-space: nowrap;
-  }
-  .go .arrow {
-    display: inline-block;
-    transition: translate 0.25s var(--spring);
-  }
-  .list a.deeper:hover .arrow {
-    translate: 0.1875rem 0;
   }
 </style>

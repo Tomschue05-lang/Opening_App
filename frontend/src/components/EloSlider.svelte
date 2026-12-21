@@ -78,10 +78,10 @@
     margin: 0 0.75rem;
     cursor: pointer;
     touch-action: none;
-    border-radius: var(--r-sm);
+    border-radius: var(--r-s);
   }
   .rail:focus-visible {
-    outline: 3px solid var(--plan);
+    outline: var(--focus-w) solid var(--focus);
     outline-offset: 0.375rem;
   }
   .line,
@@ -124,7 +124,7 @@
     border-radius: 50%;
     background: var(--bg);
     border: 2px solid var(--acc);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--e-1);
     transition:
       left 0.25s var(--spring),
       scale 0.2s var(--spring);
@@ -137,7 +137,7 @@
     justify-content: space-between;
     margin-top: 0.25rem;
     color: var(--mute);
-    font-size: var(--fs-md);
+    font-size: var(--t-s);
   }
   @media (prefers-reduced-motion: reduce) {
     .knob,

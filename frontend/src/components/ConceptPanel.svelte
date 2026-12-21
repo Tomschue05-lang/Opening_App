@@ -45,7 +45,7 @@
 
 <div class="concept">
   <h2 class="head">
-    <button class="toggle" aria-expanded={open} aria-controls="concept-body" onclick={() => (open = !open)}>
+    <button class="plain toggle" aria-expanded={open} aria-controls="concept-body" onclick={() => (open = !open)}>
       <span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 4l4 4-4 4" /></svg></span>
       <span class="t">{title}</span>
     </button>
@@ -67,7 +67,7 @@
                 <li>
                   {#if idea.shapes.length && arrows}
                     <button
-                      class="idea"
+                      class="plain idea"
                       class:on={pinned === key}
                       aria-pressed={pinned === key}
                       onmouseenter={() => (hover = key)}
@@ -116,8 +116,6 @@
     text-wrap: balance;
   }
   .toggle {
-    all: unset;
-    box-sizing: border-box;
     display: grid;
     grid-template-columns: 1.5rem minmax(0, 1fr);
     gap: 0.5rem;
@@ -125,10 +123,10 @@
     width: 100%;
     cursor: pointer;
     font: inherit;
-    border-radius: var(--r-sm);
+    border-radius: var(--r-s);
   }
   .toggle:focus-visible {
-    outline: 3px solid var(--plan);
+    outline: var(--focus-w) solid var(--focus);
     outline-offset: 3px;
   }
   /* der Pfeil als eigenes Feld links neben dem Titel */
@@ -138,7 +136,7 @@
     width: 1.5rem;
     height: 1.5rem;
     margin-top: 0;
-    border-radius: var(--r-sm);
+    border-radius: var(--r-s);
   }
   .toggle:hover .chev {
     background: color-mix(in srgb, var(--ink) 8%, transparent);
@@ -151,7 +149,7 @@
     stroke-width: 2.2;
     stroke-linecap: round;
     stroke-linejoin: round;
-    transition: transform 0.18s ease;
+    transition: transform var(--dur-1) var(--ease-out);
   }
   .toggle[aria-expanded='true'] .chev svg {
     transform: rotate(90deg);
@@ -162,7 +160,7 @@
     display: grid;
     gap: var(--s-3);
     font-size: var(--t-s);
-    animation: drop 0.18s ease-out;
+    animation: drop var(--dur-2) var(--ease-out);
   }
   .core {
     margin: 0;
@@ -188,8 +186,6 @@
     gap: 0.125rem;
   }
   .idea {
-    all: unset;
-    box-sizing: border-box;
     display: flex;
     align-items: center;
     gap: 0.625rem;
@@ -197,7 +193,7 @@
     padding: 0.375rem 0.625rem;
     margin-left: -0.625rem;
     width: calc(100% + 1.25rem);
-    border-radius: var(--r-sm);
+    border-radius: var(--r-s);
     line-height: 1.35;
     text-wrap: pretty;
     cursor: pointer;
@@ -211,7 +207,7 @@
     background: color-mix(in srgb, var(--ink) 7%, transparent);
   }
   button.idea:focus-visible {
-    outline: 2px solid var(--plan);
+    outline: var(--focus-w) solid var(--focus);
   }
   button.idea.on {
     box-shadow: var(--bar-acc);
@@ -228,10 +224,10 @@
     stroke-linejoin: round;
   }
   .me .arr {
-    color: #7fcf3a;
+    color: var(--arrow-good);
   }
   .op .arr {
-    color: #f2545b;
+    color: var(--arrow-danger);
   }
   /* ruhiger Stichpunkt während der Linie, die Pfeile kommen erst am Ende */
   .dot {
@@ -243,10 +239,10 @@
     background: currentColor;
   }
   .me .dot {
-    color: #7fcf3a;
+    color: var(--arrow-good);
   }
   .op .dot {
-    color: #f2545b;
+    color: var(--arrow-danger);
   }
   .cont {
     margin: 0;

@@ -166,7 +166,7 @@
     <defs>
       <!-- weicher Schatten nur für die Zug-Symbole -->
       <filter id={fid} x="-20%" y="-20%" width="140%" height="140%">
-        <feDropShadow dx="0" dy="0.025" stdDeviation="0.03" flood-color="#000" flood-opacity="0.35" />
+        <feDropShadow dx="0" dy="0.025" stdDeviation="0.03" style:flood-color="var(--e-color)" flood-opacity="0.35" />
       </filter>
     </defs>
     {#each arrows as s (`${s.orig}${s.dest}${s.color}${s.faint ? 'f' : ''}${orientation}`)}
@@ -318,7 +318,7 @@
   }
   .board :global(cg-board piece.dragging) {
     will-change: transform;
-    filter: drop-shadow(0 0.25rem 0.3rem rgb(0 0 0 / 0.3));
+    filter: drop-shadow(var(--e-drag));
   }
 
   /* ---------- Pfeile und Symbole ---------- */
@@ -332,7 +332,7 @@
     z-index: 3; /* über den Figuren, unter einer gerade gezogenen Figur */
   }
   .arrow {
-    animation: arrow-in 0.16s ease-out;
+    animation: arrow-in var(--dur-1) var(--ease-out);
   }
   @keyframes arrow-in {
     from {
@@ -342,7 +342,7 @@
   .badge {
     transform-box: fill-box;
     transform-origin: center;
-    animation: badge-in 0.22s var(--spring, cubic-bezier(0.34, 1.56, 0.64, 1));
+    animation: badge-in var(--dur-2) var(--spring);
   }
   @keyframes badge-in {
     from {

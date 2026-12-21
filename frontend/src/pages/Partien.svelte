@@ -332,7 +332,7 @@
 {:else}
   <div class="tools">
     <span class="acct"><b>{user}</b></span>
-    <button class="btn small" disabled={loading || refreshing} onclick={() => run(user, months, classes, true)} title="Neue Partien bei chess.com abholen">Aktualisieren</button>
+    <button class="sm" disabled={loading || refreshing} onclick={() => run(user, months, classes, true)} title="Neue Partien bei chess.com abholen">Aktualisieren</button>
     <PillTabs
       label="Zeitraum"
       bind:value={months}
@@ -403,10 +403,10 @@
       <table class="rows">
         <thead>
           <tr>
-            <th aria-sort={aria('name')}><button onclick={() => sortBy('name')}>Opening {arrow('name')}</button></th>
-            <th class="num" aria-sort={aria('games')}><button onclick={() => sortBy('games')}>Partien {arrow('games')}</button></th>
-            <th aria-sort={aria('score')}><button onclick={() => sortBy('score')}>Gewinnquote {arrow('score')}</button></th>
-            <th class="num" aria-sort={aria('accuracy')}><button onclick={() => sortBy('accuracy')} title="Genauigkeit der eigenen Züge in der Eröffnungsphase">Genauigkeit {arrow('accuracy')}</button></th>
+            <th aria-sort={aria('name')}><button class="plain" onclick={() => sortBy('name')}>Opening {arrow('name')}</button></th>
+            <th class="num" aria-sort={aria('games')}><button class="plain" onclick={() => sortBy('games')}>Partien {arrow('games')}</button></th>
+            <th aria-sort={aria('score')}><button class="plain" onclick={() => sortBy('score')}>Gewinnquote {arrow('score')}</button></th>
+            <th class="num" aria-sort={aria('accuracy')}><button class="plain" onclick={() => sortBy('accuracy')} title="Genauigkeit der eigenen Züge in der Eröffnungsphase">Genauigkeit {arrow('accuracy')}</button></th>
             <th>Repertoire</th>
           </tr>
         </thead>
@@ -425,7 +425,7 @@
               <td data-label="Repertoire" class="rep">
                 {#if r.inRepertoire}
                   <span class="yes">im Repertoire</span>
-                  {#if r.id}<a class="btn small" href="#/o/{r.id}">Üben</a>{/if}
+                  {#if r.id}<a class="btn sm" href="#/o/{r.id}">Üben</a>{/if}
                 {:else if r.suggest}
                   <span class="suggest">nicht im Repertoire</span>
                 {:else}
@@ -451,12 +451,12 @@
               {#if canLearn(d)}
                 {@const st = learn[d.key]}
                 {#if st?.href}
-                  <a class="btn small pri" href={st.href}>Linie üben</a>
+                  <a class="btn sm pri" href={st.href}>Linie üben</a>
                 {:else}
-                  <button class="btn small" disabled={st?.busy} onclick={() => learnAnswer(d)} title="Antwort suchen und als eigene Übungslinie speichern">{st?.busy ? 'Suche …' : 'Antwort lernen'}</button>
+                  <button class="sm" disabled={st?.busy} onclick={() => learnAnswer(d)} title="Antwort suchen und als eigene Übungslinie speichern">{st?.busy ? 'Suche …' : 'Antwort lernen'}</button>
                 {/if}
               {/if}
-              <a class="btn small" href={practiceHref(d)}>Ab hier üben</a>
+              <a class="btn sm" href={practiceHref(d)}>Ab hier üben</a>
             </span>
             {#if learn[d.key]?.error}<p class="lerr" role="alert">{learn[d.key].error}</p>{/if}
           </li>
@@ -504,7 +504,7 @@
     max-width: 30rem;
     padding: 1.25rem;
     border: 1px solid var(--line);
-    border-radius: var(--r-lg);
+    border-radius: var(--r-l);
     background: var(--panel);
   }
   .connect label {
@@ -534,7 +534,7 @@
   }
   .hint {
     margin: 0.625rem 0 0;
-    font-size: var(--fs-md);
+    font-size: var(--t-s);
     color: var(--mute);
   }
   .hint.err {
@@ -589,12 +589,6 @@
     color: var(--acc);
     text-underline-offset: 0.2em;
   }
-  .link {
-    all: unset;
-    cursor: pointer;
-    color: var(--acc);
-    text-decoration: underline;
-  }
   .stats {
     display: grid;
     grid-template-columns: 1fr 2fr 1fr 1fr;
@@ -607,7 +601,7 @@
     gap: 0.25rem;
     padding: 1rem 1.125rem;
     border: 1px solid var(--line);
-    border-radius: var(--r-lg);
+    border-radius: var(--r-l);
     background: var(--panel);
   }
   .num {
@@ -615,14 +609,14 @@
   }
   .lbl {
     color: var(--mute);
-    font-size: var(--fs-md);
+    font-size: var(--t-s);
   }
   .legend {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.25rem 0.5rem;
-    font-size: var(--fs-sm);
+    font-size: var(--t-xs);
     color: var(--mute);
   }
   .legend i,
@@ -664,14 +658,14 @@
   }
   .table-wrap {
     border: 1px solid var(--line);
-    border-radius: var(--r-lg);
+    border-radius: var(--r-l);
     overflow-x: auto;
     background: var(--panel);
   }
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: var(--fs-base);
+    font-size: var(--t-base);
   }
   th,
   td {
@@ -685,21 +679,15 @@
   }
   th {
     font-weight: 600;
-    font-size: var(--fs-sm);
+    font-size: var(--t-xs);
     color: var(--mute);
     white-space: nowrap;
   }
   th button {
-    all: unset;
-    cursor: pointer;
     border-radius: var(--r-xs);
   }
   th button:hover {
     color: var(--ink);
-  }
-  th button:focus-visible {
-    outline: 3px solid var(--plan);
-    outline-offset: 2px;
   }
   .rows .num {
     text-align: right;
@@ -707,12 +695,12 @@
     font-variant-numeric: tabular-nums;
   }
   th.num {
-    font-size: var(--fs-sm);
+    font-size: var(--t-xs);
   }
   small {
     margin-left: 0.375rem;
     color: var(--mute);
-    font-size: var(--fs-sm);
+    font-size: var(--t-xs);
   }
   .mute {
     color: var(--mute);
@@ -756,10 +744,7 @@
     color: var(--warn);
     font-weight: 600;
   }
-  .btn.small {
-    min-height: 2rem;
-    padding: 0 0.875rem;
-    font-size: var(--fs-sm);
+  .sm {
     vertical-align: middle;
   }
   .devs {
@@ -767,7 +752,7 @@
     margin: 0;
     padding: 0;
     border: 1px solid var(--line);
-    border-radius: var(--r-lg);
+    border-radius: var(--r-l);
     background: var(--panel);
   }
   .devs li {
@@ -802,7 +787,7 @@
     grid-column: 1 / -1;
     margin: 0;
     color: var(--bad);
-    font-size: var(--fs-sm);
+    font-size: var(--t-xs);
   }
   .cnt {
     text-align: right;
@@ -868,7 +853,7 @@
       padding: 0.75rem 0.875rem;
       margin-bottom: 0.625rem;
       border: 1px solid var(--line);
-      border-radius: var(--r-lg);
+      border-radius: var(--r-l);
       background: var(--panel);
     }
     td {
@@ -880,7 +865,7 @@
     td::before {
       content: attr(data-label);
       display: block;
-      font-size: var(--fs-xs);
+      font-size: var(--t-xs);
       color: var(--mute);
     }
     td.name {
