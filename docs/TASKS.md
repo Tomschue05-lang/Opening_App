@@ -1113,6 +1113,9 @@ Drei Prüfungen haben A–J gegen den Code abgeglichen. Alle Tasks sind im Kern 
 ## P: Runde 7, Betrieb, Sicherheit und Recht
 Aus dem Architektur-Review; nötig, bevor die App öffentlich als Webanwendung läuft. Details je Task stehen im Review-Text oben (Nachträge) und werden beim Start der Task ausgeschrieben. **Entscheidung Tom (21.12.2026):** Die chess.com-Sounds bleiben im Repo, obwohl es öffentlich ist (Risiko S11 bleibt dokumentiert).
 
+## U2: Konto-Symbol, „Meine Partien“ geht in Insights auf ✅ (21.12.2026)
+**Wunsch des Nutzers:** ein Reiter statt zwei; chess.com-Name hinter einem Konto-Symbol mit Profilbild; Insights entsloppt. Regeln: ANFORDERUNGEN 13. Damit sind die Teile von P11 und N3b, die die Seite „Meine Partien“ betreffen, überholt; der Reiter „Repertoire“ liest noch direkt die chess.com-Partien (P11 bleibt offen).
+
 ## N: Entscheidungen zur Design-Inventur (21.12.2026)
 Die Inventur hat gezeigt: keine einheitliche Button-Basis (8 lokale Größen, 10 `all: unset`-Resets, Höhen von 1,5 bis 3 rem), 15 verschiedene Dauern und 5 Easings, kein Seitenwechsel-Übergang, Duplikate zwischen Trainings- und Spielseite, feste Farben statt Tokens. Für N1/N2 gilt (Entscheidung Claude im Auftrag von Tom, „Freilauf“; Tom kann jederzeit umentscheiden):
 1. **Textbuttons bleiben Pillen** (Toms Entscheidung aus 10.1 hat Vorrang vor DESIGN.md §6); Icon-Buttons quadratisch mit `--r-s`, Schließen/Leeren rund.

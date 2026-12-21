@@ -14,7 +14,7 @@ Status: ✅ umgesetzt · 🟡 teilweise · ⬜ offen
 | 7 | Gegen Maia spielen, Theorie-Ende, Opening-Elo ✅ (Seite „Gegen Maia“, Wertung, Rating-Seite) | [maia.md](anforderungen/maia.md) |
 | 8, 9, 12 | Inhalte pflegen (PGN, TOML, validate), Technik und Stack, CI/CD (9.5) 🟡, Daten-Warehouse und Insights (9.6) 🟡, Nutzer und Login (9.7) 🟡, nächste Schritte | [inhalte-und-technik.md](anforderungen/inhalte-und-technik.md) |
 | 10 | Design und Oberfläche (Farben, Schrift, Komponenten, Pfeile, Bewegung, Verworfenes); Design entsloppen 🟡 (10.14, verbindlich [DESIGN.md](DESIGN.md)), einheitliche Komponenten 🟡 (10.15) | [design.md](anforderungen/design.md) |
-| 13 | Meine Partien: chess.com verbinden, Openings mit Häufigkeit, Gewinnquote und Genauigkeit ✅ | [chesscom.md](anforderungen/chesscom.md) |
+| 13 | chess.com verbinden (Konto-Symbol mit Profilbild), eigene Partien in Insights: Häufigkeit, Gewinnquote, Genauigkeit, Repertoire ✅ | [chesscom.md](anforderungen/chesscom.md) |
 
 ## Regeln, die fast jede Aufgabe braucht
 - **Sprache:** Oberfläche und Inhalte auf Deutsch, Züge in deutscher Notation (K D T L S, 0-0); intern SAN/UCI. Ausnahme: Opening-Namen englisch wie bei chess.com, z. B. „Caro-Kann Defense“ (Entscheidung des Nutzers, 20.12.2026).
