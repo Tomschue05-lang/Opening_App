@@ -117,6 +117,10 @@ def check(settings: Settings | None = None) -> Settings:
         problems.append(f"{security.ALLOWED_HOSTS_ENV} darf im Server-Modus kein '*' enthalten")
     elif url.hostname and url.hostname not in hosts:
         problems.append(f"{security.ALLOWED_HOSTS_ENV} muss den Host {url.hostname!r} aus {PUBLIC_URL_ENV} enthalten")
+    if security.docs_enabled():
+        problems.append(f"{security.DOCS_ENV}=1 (Schnittstellen-Doku) ist im Server-Modus nicht erlaubt")
+    if s.secret and s.secret.lower().startswith(("changeme", "change-me", "secret", "password")):
+        problems.append(f"{SECRET_ENV} ist ein Platzhalter; zufälligen Wert erzeugen")
     if problems:
         raise ConfigError("Server-Modus nicht startbar:\n- " + "\n- ".join(problems))
     return s

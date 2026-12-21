@@ -167,9 +167,10 @@ def create_app(
         openapi_url="/openapi.json" if docs else None,
     )
     line_sources = line_sources or custom_lines.default_sources
-    security.install(app)
+    security.install(app, frontend_dist)
     app.add_middleware(GZipMiddleware, minimum_size=1000)
-    logging_setup.install(app)  # P4: äußerste Schicht (request_id, Request-Log, Fehlerfang)
+    logging_setup.install(app)  # P4: request_id, Request-Log, Fehlerfang
+    security.install_headers(app)  # P1: äußerste Schicht, Header auch auf Fehlerantworten
     app.include_router(accounts_api.router)  # /healthz
     app.include_router(accounts_auth.router)  # /api/auth/* (M2)
     app.include_router(about.router)

@@ -138,10 +138,14 @@ class RequestLogMiddleware:
                 error_log.exception("Unbehandelte Ausnahme", extra={"method": scope["method"], "path": template})
                 if sent_start:
                     raise
-                body = json.dumps({"detail": f"Interner Fehler, Code {rid}"}, ensure_ascii=False).encode()
+                # gleiche Form wie der Rückfall-Handler in security.py (P1): Problem-JSON, Code = request_id
+                problem = {"type": "about:blank", "title": "Interner Fehler", "status": 500,
+                           "detail": f"Interner Fehler, Code {rid}", "error_id": rid}
+                body = json.dumps(problem, ensure_ascii=False).encode()
                 await send_with_id(
                     {"type": "http.response.start", "status": 500,
-                     "headers": [(b"content-type", b"application/json"), (b"content-length", str(len(body)).encode())]}
+                     "headers": [(b"content-type", b"application/problem+json"),
+                                 (b"content-length", str(len(body)).encode())]}
                 )
                 await send({"type": "http.response.body", "body": body})
             finally:

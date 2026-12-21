@@ -98,7 +98,9 @@ def test_unhandled_error_hides_internals(tmp_path, caplog, monkeypatch):
     caplog.set_level(logging.INFO)
     r = c.get("/api/kaputt/Max", headers={"X-Request-ID": "req-12345678"})
     assert r.status_code == 500
-    assert r.json() == {"detail": "Interner Fehler, Code req-12345678"}
+    assert r.headers["content-type"].startswith("application/problem+json")
+    assert r.json() == {"type": "about:blank", "title": "Interner Fehler", "status": 500,
+                        "detail": "Interner Fehler, Code req-12345678", "error_id": "req-12345678"}
     assert r.headers["x-request-id"] == "req-12345678"
     err = [x for x in caplog.records if x.name == "opening_trainer.error"][0]
     assert err.exc_info and "Geheimnis" in str(err.exc_info[1])
