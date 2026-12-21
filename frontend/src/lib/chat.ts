@@ -68,6 +68,8 @@ export function chatContext(s: {
   finished?: { title: string; summary: Summary } | null;
   /** Rückmeldung des Trainers zum letzten Zug (nur in der aktuellen Stellung) */
   feedback?: { kind: string; title?: string; text?: string } | null;
+  /** Wiederholen, Linie noch geheim (O3): kein Opening, keine Variation, keine Texte zur Linie */
+  hideLine?: boolean;
 }): ChatContext {
   const { moves, variation: v } = s;
   const k = moves.length;
@@ -79,6 +81,9 @@ export function chatContext(s: {
     if (k && !off) comment = v.moves[k - 1].comment;
   } else if (k && s.feedback && s.feedback.kind !== 'bad' && s.feedback.title === de(moves[k - 1])) {
     comment = s.feedback.text ?? '';
+  }
+  if (s.hideLine) {
+    return { fen: s.fen, side: s.side, moves, label: positionLabel(moves), mode: s.mode, phase: s.phase, mixed: s.mixed, off_line: false, opening: '', variation: '', intro: '', summary: null, comment: '' };
   }
   return {
     fen: s.fen,

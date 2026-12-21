@@ -32,7 +32,7 @@ from urllib.parse import urlsplit
 
 import chess
 import httpx
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 Provider = Literal["ollama", "claude"]
 
@@ -59,6 +59,40 @@ TRANSPORT: httpx.AsyncBaseTransport | None = None
 
 # --------------------------------------------------------------------------- Anfrage
 
+#: Gleichzeitige Chat-Anfragen (O3): jede belegt ein Modell bzw. kostet Token; bei voll gibt es 429.
+MAX_CONCURRENT_CHATS = 2
+_active_chats = 0
+
+
+def try_acquire_chat() -> bool:
+    global _active_chats
+    if _active_chats >= MAX_CONCURRENT_CHATS:
+        return False
+    _active_chats += 1
+    return True
+
+
+def release_chat() -> None:
+    global _active_chats
+    _active_chats = max(0, _active_chats - 1)
+
+
+async def with_slot(it: AsyncIterator[bytes]) -> AsyncIterator[bytes]:
+    """Reicht den Strom durch und gibt den Chat-Platz am Ende (auch bei Abbruch) wieder frei."""
+    try:
+        async for chunk in it:
+            yield chunk
+    finally:
+        release_chat()
+
+
+
+def _short(items: list[str], n: int) -> list[str]:
+    """Jeder Listeneintrag höchstens ``n`` Zeichen (``max_length`` der Liste gilt nur für die Länge)."""
+    if any(len(x) > n for x in items):
+        raise ValueError(f"Eintrag länger als {n} Zeichen")
+    return items
+
 
 class ChatMessage(BaseModel):
     role: Literal["user", "assistant"]
@@ -70,7 +104,12 @@ class ChatMessage(BaseModel):
 class EngineLine(BaseModel):
     cp: int | None = None  # Centipawns aus Sicht von Weiß
     mate: int | None = None  # Matt in n Zügen, positiv: Weiß setzt matt
-    pv: list[str] = Field(default_factory=list, max_length=40)  # UCI
+    pv: list[str] = Field(default_factory=list, max_length=40)  # UCI (je Zug höchstens 5 Zeichen)
+
+    @field_validator("pv")
+    @classmethod
+    def _pv_len(cls, v: list[str]) -> list[str]:
+        return _short(v, 5)
 
 
 class EngineInfo(BaseModel):
@@ -82,9 +121,14 @@ class EngineInfo(BaseModel):
 
 class Summary(BaseModel):
     why: str = Field("", max_length=2000)
-    my_ideas: list[str] = Field(default_factory=list, max_length=10)
+    my_ideas: list[str] = Field(default_factory=list, max_length=10)  # je Eintrag höchstens 500 Zeichen
     opponent_ideas: list[str] = Field(default_factory=list, max_length=10)
     continuation: str = Field("", max_length=2000)
+
+    @field_validator("my_ideas", "opponent_ideas")
+    @classmethod
+    def _ideas_len(cls, v: list[str]) -> list[str]:
+        return _short(v, 500)
 
 
 class ChatContext(BaseModel):
@@ -102,6 +146,11 @@ class ChatContext(BaseModel):
     summary: Summary | None = None
     comment: str = Field("", max_length=4000)  # Kommentar zum letzten Zug
     engine: EngineInfo | None = None
+
+    @field_validator("moves")
+    @classmethod
+    def _moves_len(cls, v: list[str]) -> list[str]:
+        return _short(v, 12)  # SAN, längster Zug etwa „exd8=Q+“
 
 
 def spoiler_free(ctx: ChatContext) -> bool:

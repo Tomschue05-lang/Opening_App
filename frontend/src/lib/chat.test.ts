@@ -61,6 +61,14 @@ describe('KI-Chat', () => {
     expect(off.off_line).toBe(true);
   });
 
+  it('Wiederholen: Linie geheim, kein Opening, keine Variation, keine Texte', () => {
+    const v = { id: 'x', opening: 'o', title: 'Geheim', group: '', side: 'b', intro: 'I', start: 0, draft: false, summary: { why: 'W', my_ideas: ['a'], opponent_ideas: [], continuation: '' }, moves: [{ san: 'e4', comment: 'Zentrum' }] } as never;
+    const c = chatContext({ fen: 'x', side: 'b', moves: ['e4'], mode: 'train', phase: 'play', mixed: false, opening: 'Pirc', variation: v, hideLine: true });
+    expect(c).toMatchObject({ opening: '', variation: '', intro: '', summary: null, comment: '', off_line: false });
+    expect(JSON.stringify(c)).not.toMatch(/Pirc|Geheim|Zentrum/);
+    expect(chatContext({ fen: 'x', side: 'b', moves: ['e4'], mode: 'train', phase: 'play', mixed: false, opening: 'Pirc', variation: v }).opening).toBe('Pirc');
+  });
+
   it('wählt den Anbieter: gemerkt, sonst lokal, sonst Claude', () => {
     const st = (o: boolean, c: boolean) => ({ providers: { ollama: { available: o, model: '', reason: '', install: [] }, claude: { available: c, model: '', reason: '', install: [] } } });
     expect(pickProvider(st(true, true), 'claude')).toBe('claude');

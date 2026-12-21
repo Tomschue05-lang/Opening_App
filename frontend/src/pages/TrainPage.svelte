@@ -712,6 +712,7 @@
           variation,
           finished,
           feedback: mode === 'train' && view === null ? trainer.feedback : null,
+          hideLine: reviewHidden,
         })
       : null,
   );
