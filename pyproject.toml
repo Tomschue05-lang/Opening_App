@@ -51,7 +51,7 @@ source = ["opening_trainer"]
 
 [tool.coverage.report]
 # Coverage-Ratsche (K1): Untergrenze = gemessener Stand (abgerundet); nur anheben, nie senken.
-fail_under = 79
+fail_under = 87
 
 [tool.mypy]
 files = ["backend"]
