@@ -2,7 +2,7 @@
 
 Teil der [Anforderungen](../ANFORDERUNGEN.md). Abschnittsnummern wie im Gesamtdokument.
 
-## 13. Meine Partien: chess.com verbinden ⬜ (Tasks H5–H7)
+## 13. Meine Partien: chess.com verbinden ✅ (Tasks H5–H7, I1, I18, O4)
 
 Wunsch des Nutzers (19.12.2026): Man verbindet sein **chess.com-Konto**, und die App wertet **alle eigenen Partien** aus: **welche Openings man wie oft gespielt hat**, die **Gewinnquote** und die **Genauigkeit im Opening**. So sieht man, welche Eröffnungen in echten Partien sitzen und welche man üben sollte.
 

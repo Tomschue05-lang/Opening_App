@@ -44,20 +44,20 @@ Stand 19.12.2026. Dieser Abschnitt beschreibt das verbindliche Aussehen und Verh
 
 ### 10.4 Layout ✅
 - **Inhaltsbreite** höchstens 77.5rem, mittig (außer Trainingsseite, `.band.wide`); seitlicher Abstand 4vw (mindestens 1rem).
-- **Kopfleiste** über jeder Seite: rechts der Hell/Dunkel-Schalter. Auf der Trainingsseite sitzt er rechts in der Zeile der Brotkrumen-Links und nimmt keine eigene Höhe ein, damit das Brett ohne Scrollen ins Fenster passt.
-- **Kopfzeile der Übersichtsseiten** (Startseite, Opening-Seite): Überschrift links, Hauptbutton rechts **in derselben Zeile**. Der Button ist genau so hoch wie die sichtbare Schrift der Überschrift (Oberkante der Großbuchstaben bis Grundlinie, per `text-box: trim-both cap alphabetic`) und bleibt in jeder Fenstergröße bündig, auch im maximierten Fenster. Darunter der Untertitel mit etwas mehr Abstand (1.125rem). Auf sehr schmalen Bildschirmen rutscht der Button unter die Überschrift.
+- **Kopfleiste** über jeder Seite: rechts der Hell/Dunkel-Schalter. Seit N1a gibt es keine Brotkrumen-Zeile mehr; die App-Leiste (10.13) trägt die Navigation, und das Brett passt ohne Scrollen ins Fenster.
+- **Kopfzeile der Übersichtsseiten** (Opening-Seite; die Startseite hat seit J4 keine Überschrift mehr, ihr Button „Alle gemischt üben“ steht in der Werkzeugzeile): Überschrift links, Hauptbutton rechts **in derselben Zeile**. Der Button ist genau so hoch wie die sichtbare Schrift der Überschrift (Oberkante der Großbuchstaben bis Grundlinie, per `text-box: trim-both cap alphabetic`) und bleibt in jeder Fenstergröße bündig, auch im maximierten Fenster. Darunter der Untertitel mit etwas mehr Abstand (1.125rem). Auf sehr schmalen Bildschirmen rutscht der Button unter die Überschrift.
 - **Werkzeugzeile** unter der Kopfzeile: links die Suchleiste, rechts (Startseite) der Filter Alle/Weiß/Schwarz.
 - **Startseite:** Kacheln im Raster, mindestens 17.5rem breit, Abstand 1rem.
-- **Opening-Seite:** Brotkrumen-Link oben, Variationen als Liste nach Gruppen.
+- **Opening-Seite:** Variationen als Liste nach Gruppen; bei Unter-Openings oben der Link „Teil von …“ (N1c). Brotkrumen entfallen seit N1a.
 - **Trainingsseite:** volle Fensterbreite, drei Spalten mit großem Brett in der Mitte, siehe 10.6.
 
 ### 10.5 Komponenten ✅
 
 **Buttons**
-- Alle Buttons sind **Pillen** (vollständig abgerundet), mindestens 2.75rem hoch, mit weichem Schatten.
+- **Textbuttons sind Pillen** (vollständig abgerundet), Höhe `--ctl-m` (2.75rem), `.sm` 2.25rem, `.lg` 3rem. **Icon-Buttons (`.ib`) sind quadratisch mit `--r-s`**, nicht rund (N1a, abgelöst: „alle Buttons Pillen“). Schatten nur nach `--e-*`.
 - **Normaler Button:** Fläche `--panel`, 1px-Rahmen `--line`. Hover: Rahmen etwas kräftiger.
 - **Hauptbutton** (`.pri`): Pille in `--pri-bg`/`--pri-fg`, hell dunkel, im dunklen Modus gedämpftes Grün statt Weiß, ohne Schatten. Keine Pfeile „→“ in Buttons (J2, DESIGN.md §3).
-- **Klick:** Der Button drückt sich federnd leicht ein (auf 96 %).
+- **Klick:** Der Button drückt sich federnd leicht ein (auf 96 %). Tastaturfokus: Ring `--focus`.
 - **Deaktiviert:** halb durchsichtig, ohne Schatten.
 
 **Schalter** (Hell/Dunkel, „Auch die Züge des Gegners selbst ziehen“, „Top-4-Züge von Stockfish anzeigen“)
@@ -80,7 +80,7 @@ Stand 19.12.2026. Dieser Abschnitt beschreibt das verbindliche Aussehen und Verh
 - Hover: Rahmen etwas kräftiger, Fläche `--surface-2`, kein Anheben.
 
 **Variationen** (Opening-Seite)
-- Zeilen mit Fläche `--panel`, Rundung 0.75rem: Titel (halbfett), Sterne (orange), Zugvorschau und Länge in Zügen (gedämpft).
+- Zeilen mit Fläche `--panel`: Name der Linie (1.125rem, halbfett, senkrecht mittig), rechts bündig Sterne, „13 Züge“, Status und Button „Ansehen“; **keine Zugvorschau, keine „·“-Trenner** (H3, 10.11).
 - Hover: rückt leicht nach rechts (0.125rem), kleiner Schatten, kräftigerer Rahmen.
 
 **Tags**: kleine grüne Pillen (`--accbg` / `--acc`), z. B. Seite, „Entwurf“, „mit Weiß“.
@@ -96,14 +96,14 @@ Stand 19.12.2026. Dieser Abschnitt beschreibt das verbindliche Aussehen und Verh
 ### 10.6 Trainingsseite: großes Brett, Erklärungen über dem Brett (vom Kollegen auf `segads-branch`, 19.12.2026) ✅
 Wunsch des Nutzers: Das Brett war zu klein, und die Erklärungen standen zu ausführlich in der Seitenleiste. Vorbild ist **Chessigma**: kurze Erklärung direkt über dem Brett, das Warum wird mit Pfeilen gezeigt.
 - **Brett in der Mitte und groß:** Die Trainingsseite nutzt die volle Fensterbreite. Drei Spalten: links Opening und das Aufklapp-Menü der Variation, in der Mitte das Brett, rechts Fortschritt, Zugliste, Optionen und die Buttons nach dem Abschluss bzw. das Analyse-Panel.
-- **Linke Spalte linksbündig** unter dem Brotkrumen-Link „Openings“. Oben eine schlichte Zeile mit Figur-Symbol: „<Opening>, du spielst Weiß/Schwarz“ (keine Pille).
+- **Linke Spalte linksbündig** oben in der Spalte (Brotkrumen entfallen seit N1a). Oben eine schlichte Zeile mit Figur-Symbol: „<Opening>, du spielst Weiß/Schwarz“ (keine Pille).
 - **Alles zur Variation steckt in einem Aufklapp-Menü** (Komponente `ConceptPanel.svelte`). Der Pfeil ist ein **eigenes kleines Feld links neben dem Titel** (› zugeklappt, ⌄ offen), der Inhalt ist bündig mit dem Titeltext. Zugeklappt steht nur der Titel da.
   - Inhalt, bewusst knapp: **ein Satz Kernidee** (`why`, sonst `intro`, nur der erste Satz), **„Deine Pläne“** und **„Gegner“** als kurze Stichpunkte, **„So geht es weiter“** in einer Zeile.
   - **Pläne mit Pfeilen:** Enthält ein Plan `[%cal …]` oder `[%csl …]`, zeigt das Brett die Pfeile beim Darüberfahren, ein Klick hält sie fest. Weil sich die Pläne auf die Endstellung beziehen, geht das erst **nach der Linie** und in der Analyse. Vorher steht ein kurzer Hinweis.
   - **Am Ende klappt das Menü automatisch auf.** Im gemischten Modus gibt es das Menü erst, wenn feststeht, welche Variation es war.
   - Die **Einleitung** (`intro`) erscheint zum Start als „Deine Aufgabe“ in der Sprechblase über dem Brett, nicht in der Spalte.
 - **Rechte Spalte als eine geordnete Karte** (19.12.2026, vorher lose Elemente ohne Ordnung), so hoch wie Sprechblase und Brett, von oben nach unten:
-  0. **Name der Eröffnung** ⬜ (Task H2) wie bei chess.com ganz oben, direkt über der Zugliste: z. B. „Pirc Defense: Main Line, Byrne Variation“, wechselt mit jedem Zug (siehe 4.11).
+  0. **Name der Eröffnung** ✅ (Task H2) wie bei chess.com ganz oben, direkt über der Zugliste: z. B. „Pirc Defense: Main Line, Byrne Variation“, wechselt mit jedem Zug (siehe 4.11).
   1. **Fortschritt:** „Fortschritt“ links, „3 / 10“ rechts, darunter ein dünner grüner Balken.
   2. **Zugliste** als Tabelle (Nummer, Weiß, Schwarz), scrollt innen. Jeder Zug ist anklickbar und springt zu dieser Stellung. Der gezeigte Zug ist hervorgehoben. In der Analyse steht hier das Analyse-Panel.
   3. **Navigationsleiste** mit Symbolen: Anfang, zurück, vor, Ende, dann abgesetzt Brett drehen und Ton an/aus.
@@ -123,7 +123,7 @@ Wunsch des Nutzers: Das Brett war zu klein, und die Erklärungen standen zu ausf
 - Pfeile zeichnet ein **eigenes SVG über dem Brett**, markierte Felder färbt chessground als eigene Klassen ein (`mark-orange` usw.), damit sie **unter den Figuren** liegen ([frontend/src/components/Board.svelte](../../frontend/src/components/Board.svelte), Formen in [frontend/src/lib/shapes.ts](../../frontend/src/lib/shapes.ts)), nicht mehr chessground.
 - Form wie bei chess.com (seit J3, 20.12.2026): Start 35 % eines Feldes vom Ausgangszentrum abgesetzt, Schaft 20 %, **scharfe dreieckige Spitze** exakt auf dem Zielzentrum, **Springerzüge als „L“** mit rechtwinkligem Knick. Jeder Pfeil ist **ein geschlossenes Polygon** (keine Nähte), **ohne Schatten und Kontur**, Opazität 0.8; neue Pfeile blenden kurz ein.
 - **Brett** in eigenem Grün (`--sq-light`, `--sq-dark`, siehe 10.2) statt des braunen chessground-Bretts. **Letzter Zug und ausgewählte Figur** gelblich hinterlegt wie bei chess.com.
-- **Markierte Felder färben das ganze Feld** wie bei chess.com ⬜ (Wunsch des Nutzers, 19.12.2026, Task H1): Das Feld wechselt vollflächig die Farbe (halbtransparent über der Feldfarbe, unter den Figuren), **ohne Rahmen, ohne Rundung, ohne „Box“ im Feld**. Gilt für alle Markierungen: Rechtsklick, `[%csl …]` aus Kommentaren und Plänen, Tipp-Stufe 2 (Figur markieren) und das rote Feld bei einem falschen Zug. Hell und dunkel gleich. Pfeile bleiben, wie sie sind.
+- **Markierte Felder färben das ganze Feld** wie bei chess.com ✅ (Wunsch des Nutzers, 19.12.2026, Task H1): Das Feld wechselt vollflächig die Farbe (halbtransparent über der Feldfarbe, unter den Figuren), **ohne Rahmen, ohne Rundung, ohne „Box“ im Feld**. Gilt für alle Markierungen: Rechtsklick, `[%csl …]` aus Kommentaren und Plänen, Tipp-Stufe 2 (Figur markieren) und das rote Feld bei einem falschen Zug. Hell und dunkel gleich. Pfeile bleiben, wie sie sind.
 - **Zug-Symbole** (✓, ✗, !) als saubere Icons statt Schriftzeichen, mit Schatten und kurzem „Aufploppen“. Die Sprechblase nutzt dieselben Icons und Farben.
 - **Mögliche Züge** als dezente dunkle Punkte, Schlagfelder als Ring (die grünen Punkte von chessground waren auf dem grünen Brett kaum sichtbar).
 - Farben über Tokens `--arrow-default/good/danger/alt`: orange `#ffa600`, grün `#7fcf3a`, rot `#f2545b`, blau `#3fa9f5`.
@@ -144,7 +144,7 @@ Wunsch des Nutzers: Das Brett war zu klein, und die Erklärungen standen zu ausf
 
 ### 10.9 Bewegung ✅
 - **Federkurve** `--spring` (`cubic-bezier(0.34, 1.56, 0.64, 1)`) für alles, was federn soll: Eindrücken, Pfeil, Schalterknopf, Filter-Pille, Anheben beim Hover.
-- **Dauer:** Hover und Klick 0,18–0,25 s, Schalter 0,38 s, Filter-Pille 0,4 s, Einblenden 0,5 s, Häkchen 0,6 + 0,35 s.
+- **Dauer** über die Tokens `--dur-1…4` (140/220/380/500 ms) und `--ease-out`, `--ease-in-out`, `--spring` (N1a); Richtwerte: Hover und Klick 0,18–0,25 s, Schalter 0,38 s, Filter-Pille 0,4 s, Einblenden 0,5 s, Häkchen 0,6 + 0,35 s.
 - Übernommen aus dem Referenzvideo: Toggle squash, Dark mode wipe, Search expand, Tap pill glide, Skeleton handoff, Checkmark draw (als animiertes Abschluss-Symbol), Buttons im Stil „Get started →“. Pfeile, Zug-Symbole und Koordinaten auf dem Brett haben eigene kurze Animationen (10.7). Nicht übernommen, weil es in der App kein Gegenstück gibt: u. a. Hold to confirm, Origin aware menu, Velocity tilt, Liquid heart, Number odometer, Text decode, Drag lift, Avatar fan-out, Toast stack, Swipe actions, Carousel depth, Delete collapse.
 - **Barrierefreiheit:** Wer im System „Bewegung reduzieren“ eingestellt hat, bekommt alles ohne Animation (auch den Hell/Dunkel-Wechsel). Tastatur-Fokus ist überall sichtbar (3px-Rahmen in `--plan`, bei der Suche der grüne Ring). Schalter sind als `role="switch"`, der Filter als `radiogroup` ausgezeichnet.
 
@@ -172,7 +172,7 @@ Wunsch des Nutzers: Konzepte und Linien sollen sich **ganz einfach lernen lassen
 - Optional: nach jedem eigenen Zug automatisch einen Pfeil zeigen, wenn der Kommentar keinen hat.
 
 ### 10.14 Design entsloppen (Runde 5, 20.12.2026) 🟡 (Tasks J1–J6)
-Verbindlich ist [docs/DESIGN.md](../DESIGN.md): Tokens, Scroll-less-Vertrag, Brett-Spezifikation und Checkliste für neue Seiten. J2–J5 sind umgesetzt, J6 (Audit) ist offen und Sejat zugeteilt.
+Verbindlich ist [docs/DESIGN.md](../DESIGN.md): Tokens, Scroll-less-Vertrag, Brett-Spezifikation und Checkliste für neue Seiten. J1–J5 sind umgesetzt, J6 (Audit) ist offen und Sejat zugeteilt. J2 (Rundungen 4/8/10/12, ein gedämpftes Grün, Shell ohne Seiten-Scroll), J3 (Brett) und J4 (Openings-Übersicht) lösen ältere Festlegungen ab (Kacheln, Rundungen, Pfeile, Bewertungsleiste, siehe 10.2, 10.5, 10.7).
 
 ### 10.13 Design-Überarbeitung: weg vom Vorlagen-Look ✅ (Tasks B1, B3, B4, E1–E6)
 Wunsch des Nutzers (19.12.2026): Das Design wirkt noch zu sehr nach KI-Vorlage. **Das Brett bleibt, wie es ist.**
@@ -200,5 +200,9 @@ Wunsch des Nutzers (19.12.2026): Das Design wirkt noch zu sehr nach KI-Vorlage. 
 - **App-Leiste im Stil von C** auf jeder Seite: links „Opening-Trainer“, in der Mitte ein Segment-Schalter mit „Openings“, „Wiederholen“, „Perfektionieren“, „Gegen Maia“, „Rating“; rechts Streak-Flammen, „?“ und Hell/Dunkel. Die heutige Startseite bleibt unverändert und ist der Tab „Openings“; die übrigen Tabs werden später gefüllt.
 - Entwürfe A und B werden nicht umgesetzt; der Rest des Designs bleibt vorerst, wie er ist.
 
-### 10.15 Einheitliche Komponenten und Seitenwechsel ⬜ (Tasks N1, N2, 21.12.2026)
+### 10.15 Einheitliche Komponenten und Seitenwechsel 🟡 (Tasks N1, N2, 21.12.2026)
 Wunsch des Nutzers: Alle Komponenten gleich aufgebaut, besonders Buttons (gleiche Paddings, Abstände, Farben, Zustände), jede Komponente nur an einer Stelle definiert. Seitenwechsel mit einem einheitlichen, ruhigen Übergang (View Transitions API, Bewegungs-Tokens), bei reduzierter Bewegung ohne Animation.
+- **N1a ✅ (in `main`):** Buttons in einer Quelle in `app.css`: Textbuttons sind Pillen (Standard m = `--ctl-m` 2.75rem, `.sm` = `--ctl-s` 2.25rem, `.lg` = `--ctl-l` 3rem), **Icon-Buttons (`.ib`) quadratisch mit `--r-s`**, Varianten primär (`.pri`), sekundär, `.ghost`. Zustände hover, active (96 %), focus-visible, disabled. **Brotkrumen entfallen**; auf Unter-Openings steht „Teil von …“ (N1c).
+- **Neue Tokens:** `--ctl-s/m/l` (Höhen), `--dur-1…4` (140/220/380/500 ms), `--ease-out`, `--ease-in-out`, `--spring`, `--spring-soft`, `--focus` (Fokusring, = `--plan`) und `--focus-w`.
+- **N2 ✅:** Seitenwechsel per View Transitions (`lib/page-transition.ts`), bei reduzierter Bewegung sofort.
+- **N1b 🟡 auf `feature/n1b-train-play`:** Trainings- und Spielseite, noch nicht in `main`.
