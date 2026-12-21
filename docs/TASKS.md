@@ -118,9 +118,9 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | M1 | ⚠ Nutzermodell in SQLite (SQLAlchemy, Alembic), Modus lokal/Server, verknüpfte Konten | L1 | M | ✅ |
 | M2 | Login mit E-Mail und Passwort, Sitzung per Cookie | M1 | M | ✅ |
 | M3 | Fortschritt, eigene Linien und Partien je Nutzer; Übernahme der bisherigen Daten | M1 | M | 🟡 auf `feature/m3-daten-je-nutzer` (Folgeaufgaben M3b–M3d) |
-| M4 | Passkeys als zusätzliche Anmeldeart | M2 | M | ⬜ |
+| M4 | Passkeys als zusätzliche Anmeldeart | M2 | M | ⏸ abgebrochen (Tom, 21.12.2026: alle Login-Arbeiten stoppen); halbfertiger Stand nur im Worktree, nicht committet |
 | M5 | Mailversand: Passwort zurücksetzen, Magic-Link | M2 | M | 🟡 auf `feature/m5-mailversand` (beim Zusammenführen mit M3: Migration 0004 auf `down_revision = "0003"` umhängen) |
-| M6 | Konto exportieren und löschen (DSGVO) | M3 | S | ⬜ |
+| M6 | Konto exportieren und löschen (DSGVO) | M3 | S | ⏸ abgebrochen (Tom, 21.12.2026: alle Login-Arbeiten stoppen); halbfertiger Stand nur im Worktree, nicht committet |
 | **N** | **Runde 7: Design vereinheitlichen (21.12.2026)** | | | |
 | N1 | Komponenten vereinheitlichen: Buttons, Karten, Eingabefelder, Abstände, Farben aus einer Quelle | J5 | M | ✅ |
 | N2 | Seitenwechsel und Seitenanimationen einheitlich und ruhig | N1 | M | ✅ |
