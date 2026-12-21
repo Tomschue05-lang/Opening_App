@@ -97,7 +97,7 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | K3 | Codequalität: ruff, ESLint, Prettier, Duplikate (jscpd), toter Code (vulture, knip), Komplexität | – | M | ✅ |
 | K4 | Rauchtest im Browser in der CI (Playwright gegen die gebaute App) | K1 | S | ✅ |
 | K5 | Docker-Image mit Scan (Trivy) und SBOM als Artefakt | K1 | M | ✅ |
-| K6 | Bestand aufräumen, Warnungen scharf schalten, Branch-Schutz für `main` | K1–K5 | M | ⬜ |
+| K6 | Bestand aufräumen, Warnungen scharf schalten, Branch-Schutz für `main` | K1–K5 | M | 🟡 Branch-Schutz und Dependabot-Auto-Merge ✅ (21.12.2026); offen: Bestand aufräumen (ruff/eslint) und Warnungen scharf schalten |
 | K7 | Deploy-Ziel, Staging und CD (Entscheidungsvorlage für Tom) | K5, P1 | M | ⏸ auf Hold, **zuständig: Sejat** (Vorlage `docs/betrieb/k7-deploy-vorlage.md`; offen: Anbieter, Budget, Domain, Analyse auf dem Server) |
 | **L** | **Runde 6: Daten-Warehouse und Insights (21.12.2026)** | | | |
 | L1 | ⚠ Warehouse (DuckDB): Schema, lokaler Nutzer, Import der chess.com-Partien und Züge | – | L | ✅ |
