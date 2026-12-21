@@ -54,3 +54,38 @@ def test_corrupt_file_counts_as_empty(client, tmp_path):
     d.mkdir()
     (d / "progress.json").write_text("{kaputt", encoding="utf-8")
     assert client.get("/api/progress").json() == {"exists": False}
+
+
+@pytest.mark.parametrize("body", [{"n": 1}, {"v": 1}, {"v": "2"}])
+def test_wrong_version_rejected(client, body):
+    assert client.put("/api/progress", json=body).status_code == 422
+    assert client.get("/api/progress").json() == {"exists": False}
+
+
+def test_backup_of_previous_state(client, tmp_path):
+    client.put("/api/progress", json={"v": 2, "n": 1})
+    assert not (tmp_path / "daten" / "progress.json.bak").exists()
+    client.put("/api/progress", json={"v": 2, "n": 2})
+    import json
+
+    bak = json.loads((tmp_path / "daten" / "progress.json.bak").read_text())
+    assert bak["n"] == 1
+    assert client.get("/api/progress").json()["store"]["n"] == 2
+
+
+def test_tmp_names_unique_and_cleaned(client, tmp_path, monkeypatch):
+    import tempfile
+
+    names = []
+    real = tempfile.mkstemp
+
+    def spy(*a, **k):
+        fd, name = real(*a, **k)
+        names.append(name)
+        return fd, name
+
+    monkeypatch.setattr(tempfile, "mkstemp", spy)
+    client.put("/api/progress", json={"v": 2, "n": 1})
+    client.put("/api/progress", json={"v": 2, "n": 2})
+    assert len(set(names)) == 2
+    assert not list((tmp_path / "daten").glob("*.tmp"))

@@ -1,6 +1,7 @@
 // Fortschritt im Browser (localStorage, Schlüssel opening-trainer-v2). Später ggf. über das Backend pro Nutzer.
 // Die Rechenlogik steht in progress-core.ts; hier liegt nur der $state.
-import { backendRestorable, shouldMirror, type BackendProgress } from './backup';
+import { shouldMirror, type BackendProgress } from './backup';
+import { decideMirror, nextGuardState, type GuardState } from './mirror-guard';
 import { logMaiaGame, logRun } from './activity-core';
 import type { ChesscomGame } from './chesscom-api';
 import { bookPartienWeak } from './partien-weak';
@@ -31,12 +32,50 @@ const MIRROR_MS = 3000;
 let mirrorTimer: ReturnType<typeof setTimeout> | undefined;
 let mirrorDirty = false;
 
-function putMirror(keepalive = false) {
+// O7: Vor dem ersten PUT einer Sitzung den Backend-Stand ansehen. Hat das Backend mehr, wird nicht gespiegelt.
+let guardState: GuardState = 'unchecked';
+let offered: { store: Store; savedAt?: string } | null = null;
+let checking: Promise<void> | undefined;
+
+async function checkBackend(): Promise<void> {
+  if (guardState !== 'unchecked') return;
+  checking ??= (async () => {
+    try {
+      const r = await fetch('/api/progress');
+      if (!r.ok) return; // nicht erreichbar: später erneut prüfen, vorerst nicht spiegeln
+      const d = decideMirror(progress, (await r.json()) as BackendProgress);
+      guardState = nextGuardState(d);
+      offered = d.action === 'block' ? { store: d.store, savedAt: d.savedAt } : null;
+    } catch {
+      /* Backend nicht erreichbar: nicht spiegeln, später erneut prüfen */
+    } finally {
+      checking = undefined;
+    }
+  })();
+  await checking;
+}
+
+async function putMirror(keepalive = false) {
   mirrorDirty = false;
   if (!shouldMirror(progress)) return;
+  if (guardState === 'unchecked') {
+    if (keepalive) return; // beim Schließen nicht erst fragen
+    await checkBackend();
+  }
+  if (guardState !== 'allowed') {
+    mirrorDirty = guardState === 'unchecked'; // Backend war nicht erreichbar: beim nächsten Speichern erneut versuchen
+    return;
+  }
   fetch('/api/progress', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(progress), keepalive }).catch(() => {
     /* Backend nicht erreichbar: der nächste Speichervorgang versucht es erneut */
   });
+}
+
+/** Spiegeln bewusst erlauben (nach Wiederherstellen oder bewusstem Überschreiben) und den Stand sichern. */
+export function allowMirror() {
+  guardState = 'allowed';
+  offered = null;
+  scheduleMirror();
 }
 
 function scheduleMirror() {
@@ -57,17 +96,10 @@ export function replaceProgress(next: Store) {
   save();
 }
 
-/** Backend-Stand holen; nur wenn lokal nichts ist und das Backend etwas hat, kommt ein Stand zurück. */
+/** Backend-Stand holen; angeboten wird er, wenn das Backend mehr enthält als der Browser (leer oder kleiner). */
 export async function fetchRestorable(): Promise<{ store: Store; savedAt?: string } | null> {
-  try {
-    const r = await fetch('/api/progress');
-    if (!r.ok) return null;
-    const b = (await r.json()) as BackendProgress;
-    const store = backendRestorable(progress, b);
-    return store ? { store, savedAt: b.savedAt } : null;
-  } catch {
-    return null;
-  }
+  await checkBackend();
+  return offered;
 }
 
 export function record(opening: string, variation: string, run: Run) {
