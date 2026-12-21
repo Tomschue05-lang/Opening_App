@@ -1,8 +1,74 @@
 """Gemeinsame Test-Einstellungen: lokale Daten (Fortschritt, eigene Linien) nie im echten data/-Ordner."""
 
+import pickle
 import sys
 
 import pytest
+
+_OPENING_CACHE: dict[tuple, bytes] = {}  # je Worker; gepickelt, damit jeder Test eigene Kopien bekommt
+
+
+@pytest.fixture(scope="session", autouse=True)
+def _opening_load_cache():
+    """K9: ``content.load_opening`` parst Inhalte (PGN, TOML) je Aufruf neu und kostete den Großteil der Testzeit.
+
+    Je Worker einmal laden, danach pro Aufruf eine frische Kopie (pickle); der Schlüssel enthält Pfad sowie
+    Größe und Änderungszeit aller Dateien im Ordner, geänderte Inhalte werden also neu geladen. Die App selbst
+    lädt weiterhin bei jedem Aufruf neu (nur in Tests ersetzt).
+    """
+    from opening_trainer import content
+
+    original = content.load_opening
+
+    def cached(folder, issues=None):
+        sig = tuple((str(f), f.stat().st_mtime_ns, f.stat().st_size) for f in sorted(folder.rglob("*")) if f.is_file())
+        key = (str(folder), sig)
+        if key not in _OPENING_CACHE:
+            own: list = []
+            opening = original(folder, own)
+            _OPENING_CACHE[key] = pickle.dumps((opening, own))
+        opening, own = pickle.loads(_OPENING_CACHE[key])  # noqa: S301
+        if issues is not None:
+            issues.extend(own)
+        return opening
+
+    from opening_trainer import book, chesscom
+
+    def tree_sig(*dirs):
+        """Pfad, Größe und Änderungszeit aller Dateien unter den Ordnern (None und fehlende Ordner zählen nicht)."""
+        return tuple(
+            (str(f), f.stat().st_mtime_ns, f.stat().st_size)
+            for d in dirs
+            if d is not None and d.exists()
+            for f in sorted(d.rglob("*"))
+            if f.is_file()
+        )
+
+    def memo(key, build):
+        if key not in _OPENING_CACHE:
+            _OPENING_CACHE[key] = pickle.dumps(build())
+        return pickle.loads(_OPENING_CACHE[key])  # noqa: S301
+
+    original_rep = chesscom.load_repertoire
+    original_load = book.Book._load
+
+    def cached_rep(content_dir, custom_dir=None):
+        return memo(("rep", tree_sig(content_dir, custom_dir)), lambda: original_rep(content_dir, custom_dir))
+
+    def cached_book_load(self):
+        key = ("book", tree_sig(self.data_dir, self.content_dir, self.custom_dir))
+        if key not in _OPENING_CACHE:
+            original_load(self)
+            _OPENING_CACHE[key] = pickle.dumps((self._names, self._rep, self._extra))
+        else:
+            self._names, self._rep, self._extra = pickle.loads(_OPENING_CACHE[key])  # noqa: S301
+
+    mp = pytest.MonkeyPatch()
+    mp.setattr(content, "load_opening", cached)
+    mp.setattr(chesscom, "load_repertoire", cached_rep)
+    mp.setattr(book.Book, "_load", cached_book_load)
+    yield
+    mp.undo()
 
 
 @pytest.fixture(autouse=True)

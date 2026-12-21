@@ -15,6 +15,11 @@ updates:
     groups:
       npm:
         patterns: ["*"]
+    # TypeScript 7 (nativer Compiler) passt noch nicht zu typescript-eslint und svelte-check
+    # (npm ERESOLVE, PR #10). Major-Sprünge erst übernehmen, wenn beide es unterstützen.
+    ignore:
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:

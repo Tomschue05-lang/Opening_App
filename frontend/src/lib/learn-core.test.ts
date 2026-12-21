@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { advanceStep, buildSession, currentStep, learnOffer, learnPerDay, newCount, noteLearned, orderedLines, pickNew, progressOf, remainingToday } from './learn-core';
+import { advanceStep, buildSession, currentStep, learnPerDay, noteLearned, orderedLines, pickNew, progressOf, remainingToday } from './learn-core';
 import { defaultStore, recordRun, dueVariations, today } from './progress-core';
 
 const NOW = new Date(2026, 11, 20, 10, 0);
@@ -78,16 +78,5 @@ describe('learn-core', () => {
     expect(s.variations['pirc/a1'].due).toBe(due);
     expect(dueVariations(s, NOW)).toEqual([]);
     expect(dueVariations(s, new Date(2026, 11, 21))).toEqual(['pirc/a1']);
-  });
-
-  it('Startseite: Angebot nur mit neuen Linien und freiem Limit', () => {
-    const s = defaultStore();
-    const ops = [{ id: 'pirc', variation_count: 5 }, { id: 'dg', variation_count: 1 }];
-    expect(learnOffer(s, ops, NOW)).toBe(3);
-    recordRun(s, 'dg/x', clean, NOW);
-    expect(newCount(s, 'dg', 1)).toBe(0);
-    expect(learnOffer(s, [{ id: 'dg', variation_count: 1 }], NOW)).toBe(0);
-    for (let i = 0; i < 3; i++) noteLearned(s, NOW);
-    expect(learnOffer(s, ops, NOW)).toBe(0);
   });
 });

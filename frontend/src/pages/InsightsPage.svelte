@@ -642,7 +642,7 @@
     width: 100%;
     margin-top: var(--s-2);
   }
-  @media (max-width: 899px) {
+  @media (max-width: 1023px) {
     .kpis {
       grid-auto-flow: row;
       grid-template-columns: repeat(2, minmax(0, 1fr));

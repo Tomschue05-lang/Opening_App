@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import functools
 import io
 import urllib.request
 from collections.abc import Iterator
@@ -38,6 +39,28 @@ def update_data(data_dir: Path = DATA_DIR) -> list[Path]:
     return out
 
 
+@functools.cache
+def _tsv_names(sig: tuple) -> dict[str, tuple[str, str]]:
+    """epd -> (eco, name) aus den TSV-Dateien; je Dateistand (Pfad, mtime, Größe) nur einmal geparst, nur lesen."""
+    names: dict[str, tuple[str, str]] = {}
+    for path_s, _mtime, _size in sig:
+        for line in Path(path_s).read_text(encoding="utf-8").splitlines()[1:]:
+            parts = line.split("\t")
+            if len(parts) < 3:
+                continue
+            eco, name, pgn = parts[0], parts[1], parts[2]
+            game = chess.pgn.read_game(io.StringIO(pgn))
+            if game is None:
+                continue
+            board = game.board()
+            for mv in game.mainline_moves():
+                board.push(mv)
+            key = epd_of(board)
+            if key not in names or len(name) > len(names[key][1]):
+                names[key] = (eco, name)
+    return names
+
+
 class Book:
     def __init__(self, content_dir: Path, data_dir: Path = DATA_DIR, custom_dir: Path | None = None):
         self.content_dir = content_dir
@@ -72,25 +95,13 @@ class Book:
             self._sig = sig
 
     def _load(self) -> None:
-        names: dict[str, tuple[str, str]] = {}
-        for fn in TSV_FILES:
-            path = self.data_dir / fn
-            if not path.exists():
-                continue
-            for line in path.read_text(encoding="utf-8").splitlines()[1:]:
-                parts = line.split("\t")
-                if len(parts) < 3:
-                    continue
-                eco, name, pgn = parts[0], parts[1], parts[2]
-                game = chess.pgn.read_game(io.StringIO(pgn))
-                if game is None:
-                    continue
-                board = game.board()
-                for mv in game.mainline_moves():
-                    board.push(mv)
-                key = epd_of(board)
-                if key not in names or len(name) > len(names[key][1]):
-                    names[key] = (eco, name)
+        names = _tsv_names(
+            tuple(
+                (str(p), p.stat().st_mtime_ns, p.stat().st_size)
+                for p in (self.data_dir / fn for fn in TSV_FILES)
+                if p.exists()
+            )
+        )
         rep: set[str] = set()
         extra: set[str] = set()
         if self.content_dir.exists():

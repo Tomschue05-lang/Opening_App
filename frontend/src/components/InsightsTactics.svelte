@@ -172,7 +172,7 @@
     font-variant-numeric: tabular-nums;
     font-weight: 600;
   }
-  @media (max-width: 699px) {
+  @media (max-width: 760px) {
     .cols {
       grid-template-columns: minmax(0, 1fr);
     }

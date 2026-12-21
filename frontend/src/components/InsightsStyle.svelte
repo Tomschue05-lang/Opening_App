@@ -122,7 +122,7 @@
     gap: var(--s-5) var(--s-6);
     align-items: start;
   }
-  @media (max-width: 899px) {
+  @media (max-width: 1023px) {
     .two {
       grid-template-columns: minmax(0, 1fr);
     }

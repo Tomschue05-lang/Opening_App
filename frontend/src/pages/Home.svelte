@@ -3,8 +3,7 @@
   import ErrorNotice from '../components/ErrorNotice.svelte';
   import { progress } from '../lib/progress.svelte';
   import { matches } from '../lib/motion';
-  import { tileStatus, todaySummary } from '../lib/home-core';
-  import { learnOffer } from '../lib/learn-core';
+  import { tileStatus } from '../lib/home-core';
   import SearchBar from '../components/SearchBar.svelte';
   import PillTabs from '../components/PillTabs.svelte';
   import PerfectMark from '../components/PerfectMark.svelte';
@@ -16,7 +15,6 @@
   let side = $state<'all' | 'w' | 'b'>('all');
   let errors = $state<string[]>([]);
   let failed = $state<ApiError | null>(null);
-  let resumeTitle = $state('');
 
   function load() {
     failed = null;
@@ -33,23 +31,6 @@
   load();
 
   const sideName = (s: string) => (s === 'w' ? 'Weiß' : 'Schwarz');
-  const today = $derived(todaySummary(progress));
-  const resume = $derived(today.resume);
-  const learnN = $derived(learnOffer(progress, openings));
-  const resumeOpening = $derived(resume ? openings.find((o) => o.id === resume.opening) : undefined);
-
-  // Titel der zuletzt gespielten Variation nachladen (nur diese eine)
-  $effect(() => {
-    const r = resume;
-    resumeTitle = '';
-    if (!r) return;
-    let live = true;
-    api
-      .opening(r.opening)
-      .then((o) => live && (resumeTitle = o.variations.find((v) => v.id === r.variation)?.title ?? ''))
-      .catch(() => {});
-    return () => (live = false);
-  });
 
   // Suche über Name, Beschreibung, Seite und Gruppen; der Filter schränkt auf eine Seite ein
   const shown = $derived(
@@ -64,7 +45,6 @@
     const i = name.indexOf(':');
     return i > 0 && name.slice(i + 1).trim() ? name.slice(i + 1).trim() : name;
   };
-  const trendText = (t: number) => (t > 0 ? `+${t}` : t < 0 ? `−${-t}` : '');
 </script>
 
 <div class="home">
@@ -74,50 +54,6 @@
 {#if errors.length}
   <details class="fb bad"><summary>{errors.length} Fehler in den Inhalten</summary><ul>{#each errors as e}<li>{e}</li>{/each}</ul></details>
 {/if}
-
-<section class="kpis" aria-label="Heute">
-  {#if today.due}
-    <a class="kpi link hot" href="#/review">
-      <span class="k">Heute fällig</span>
-      <strong class="num">{today.due} {today.due === 1 ? 'Linie' : 'Linien'}</strong>
-    </a>
-  {:else}
-    <div class="kpi">
-      <span class="k">Heute fällig</span>
-      <strong class="num zero">0 Linien</strong>
-    </div>
-  {/if}
-  {#if resume}
-    <a class="kpi link" href="#/o/{resume.opening}/v/{resume.variation}" title={resumeTitle || undefined}>
-      <span class="k">Weiter mit</span>
-      <strong>{resumeOpening?.name ?? resume.opening}</strong>
-    </a>
-  {:else}
-    <div class="kpi">
-      <span class="k">Weiter mit</span>
-      <strong class="zero">–</strong>
-    </div>
-  {/if}
-  <a class="kpi link" href="#/rating">
-    <span class="k">Opening-Elo</span>
-    {#if today.elo}
-      <strong class="num">{today.elo.rating}{#if today.elo.trend}<span class="trend" class:up={today.elo.trend > 0} class:down={today.elo.trend < 0}>{trendText(today.elo.trend)}</span>{/if}</strong>
-    {:else}
-      <strong class="zero">–</strong>
-    {/if}
-  </a>
-  {#if learnN}
-    <a class="kpi link" href="#/lernen">
-      <span class="k">Neu lernen</span>
-      <strong class="num">{learnN} {learnN === 1 ? 'Linie' : 'Linien'}</strong>
-    </a>
-  {:else}
-    <div class="kpi">
-      <span class="k">Neu lernen</span>
-      <strong class="num zero">0 Linien</strong>
-    </div>
-  {/if}
-</section>
 
 <div class="tools">
   <SearchBar bind:value={query} placeholder="Openings suchen …" label="Openings suchen" />
@@ -198,70 +134,6 @@
       scrollbar-width: thin;
       scrollbar-color: color-mix(in srgb, var(--ink) 25%, transparent) transparent;
     }
-  }
-
-  .kpis {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    border: 1px solid var(--line);
-    border-radius: var(--r-l);
-    background: var(--panel);
-    overflow: hidden;
-  }
-  .kpi {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: var(--s-1);
-    min-width: 0;
-    min-height: 4rem;
-    padding: var(--s-3) var(--s-4);
-    color: inherit;
-    text-decoration: none;
-  }
-  .kpi + .kpi {
-    border-left: 1px solid var(--line);
-  }
-  .kpi .k {
-    font-size: var(--t-xs);
-    color: var(--mute);
-    line-height: 1.2;
-  }
-  .kpi strong {
-    font-size: var(--t-l);
-    line-height: 1.25;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    min-width: 0;
-  }
-  .kpi strong.zero {
-    color: var(--mute);
-    font-weight: 500;
-  }
-  .kpi.hot strong {
-    color: var(--acc);
-  }
-  .kpi.link {
-    transition: background-color var(--dur-1) var(--ease-out);
-  }
-  .kpi.link:hover,
-  .kpi.link:focus-visible {
-    background: var(--surface-2);
-  }
-  .kpi.link:focus-visible {
-    outline-offset: -3px;
-  }
-  .trend {
-    margin-left: var(--s-2);
-    font-size: var(--t-xs);
-    font-weight: 600;
-  }
-  .trend.up {
-    color: var(--good);
-  }
-  .trend.down {
-    color: var(--bad);
   }
 
   .tools {
@@ -385,15 +257,6 @@
     }
   }
   @media (max-width: 760px) {
-    .kpis {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .kpi:nth-child(3) {
-      border-left: 0;
-    }
-    .kpi:nth-child(n + 3) {
-      border-top: 1px solid var(--line);
-    }
     .grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -409,7 +272,6 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .kpi.link,
     .card {
       transition: none;
     }
