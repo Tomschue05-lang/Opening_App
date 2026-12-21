@@ -31,17 +31,17 @@ Ziel: Aufgaben so schnell wie möglich erledigen, indem alles Unabhängige gleic
 2. **Jeden Schritt einstufen und ein Modell wählen** (immer `model` angeben, sonst erbt der Subagent das Hauptmodell):
    - **Standard → Sonnet** (`model: "sonnet"`): jede Task mit klarer Vorgabe in docs/TASKS.md, auch über mehrere Dateien.
    - **Opus** (`model: "opus"`) nur für ⚠-Tasks, Architektur ohne Vorgabe und unklare Fehler. Wird nur Rat gebraucht (Architektur, unklare Ursache, zwei gescheiterte Versuche): Agent-Typ `denker`. Er liest und empfiehlt, umgesetzt wird danach mit Sonnet.
-   - **Mechanisches → Haiku:** Agent-Typ `helfer` für eindeutige Aufträge ohne Entscheidungen: Tests, `uv run trainer validate` und Build laufen lassen und Fehler melden, Logs auswerten, Umbenennungen und gleichförmige Änderungen in vielen Dateien. Seine Änderungen prüft der Hauptagent am Diff.
+   - **Handarbeit → Haiku:** Agent-Typ `helfer`, immer und ohne Nachfrage: Tests, `uv run trainer validate`, Lint und Build laufen lassen und Fehler melden, den Server auf 8000 starten und prüfen, Screenshots machen und anhand einer Checkliste beschreiben, Logs auswerten, Commit und Push nach Vorgabe (nie Merge, Löschen oder Force), Dateien nach Vorlage, Doku-Einträge, Umbenennungen und gleichförmige Änderungen. Neuen Code schreibt Sonnet. Der Hauptagent prüft die Ergebnisse, Änderungen am Diff.
    - **Reine Suche:** Agent-Typ `Explore` mit `model: "haiku"`.
    - `helfer` und `denker` sind persönliche Agenten in `~/.claude/agents/`. Fehlen sie, `general-purpose` mit `model: "haiku"` bzw. `model: "opus"` nehmen. Beide laden diese Datei nicht: Nötige Regeln in den Auftrag schreiben.
    - **Fable wird nie genutzt**, weder für Subagenten noch als Hauptmodell (Entscheidung des Nutzers, 19.12.2026).
 3. **Subaufgaben bilden und parallel starten:** Alle voneinander unabhängigen Schritte gleichzeitig als Subagenten starten (mehrere Agent-Aufrufe in einer Antwort), jeweils mit dem Modell aus Schritt 2. Reine Suche und Recherche mit dem Agent-Typ `Explore`.
    - Subagenten kennen den Chat nicht: Jeder Auftrag nennt Ziel, Dateien, die geltenden Regeln aus dieser Datei und den ANFORDERUNGEN und was zurückgemeldet werden soll.
    - Nie zwei Subagenten an derselben Datei. Was aufeinander aufbaut, läuft nacheinander.
-   - Jedes Feature läuft in einem eigenen Worktree (`isolation: "worktree"`) auf Basis von `origin/main`. Subagenten committen nicht und bauen nicht im Hauptordner; der Hauptagent committet jedes Ergebnis auf seinen Feature-Branch und pusht ihn. `uv run trainer validate`, Tests, Build und Vorschau macht der Hauptagent am Ende einmal (Tests, `validate` und Build auch über `helfer`).
+   - Jedes Feature läuft in einem eigenen Worktree (`isolation: "worktree"`) auf Basis von `origin/main`. Umsetzende Subagenten committen nicht und bauen nicht im Hauptordner; der Hauptagent lässt jedes geprüfte Ergebnis auf seinen Feature-Branch committen und pushen. `uv run trainer validate`, Tests, Build und Vorschau laufen am Ende einmal, über `helfer`.
 4. **Zusammenführen und prüfen:** Ergebnisse lesen, Widersprüche auflösen, testen, validieren, bauen, dann die Pflichten unten erfüllen.
 
-Ausnahme: Kleine Aufgaben (eine Frage, wenige Zeilen in einer Datei) erledigt der Hauptagent selbst, ohne Subagenten, weil das Starten länger dauert als die Aufgabe. Anforderungen und Next Steps dann in ein bis zwei Zeilen.
+Ausnahme: Kleine Aufgaben (eine Frage, wenige Zeilen in einer Datei) erledigt der Hauptagent selbst, ohne Subagenten, weil das Starten länger dauert als die Aufgabe. Testläufe, Builds und Screenshots gehen auch dann an `helfer`. Anforderungen und Next Steps dann in ein bis zwei Zeilen.
 
 ## Pflicht nach jeder Änderung an der Oberfläche
 
