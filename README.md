@@ -124,6 +124,8 @@ Alle Partien und Halbzüge landen zusätzlich in `data/warehouse.duckdb` (Ordner
 uv run trainer warehouse import               # alle chess.com-Konten im Zwischenspeicher
 uv run trainer warehouse import --user <name> # nur dieses Konto
 uv run trainer warehouse stats                # Zeilen je Tabelle, verknüpfte Konten
+uv run trainer warehouse import --lichess <name>              # neue Lichess-Partien (inkrementell; --full: alles)
+uv run trainer warehouse import --pgn datei.pgn --player <name> # PGN-Upload (höchstens 20 MB, 10.000 Partien)
 ```
 
 - Der Import ist idempotent: Ein zweiter Lauf ändert nichts. Rund 4.600 Partien brauchen etwa 10–15 s (ohne Engine).

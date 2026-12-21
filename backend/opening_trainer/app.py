@@ -19,6 +19,7 @@ from pydantic import BaseModel, Field
 from . import accuracy as acc_store
 from . import chesscom, chesscom_cache, custom_lines, llm, maia, progress_store, security
 from . import warehouse
+from .warehouse import api as wh_api
 from .warehouse import importer as wh_importer
 from .book import Book
 from .cache import ContentCache
@@ -123,6 +124,7 @@ def create_app(
     security.install(app)
     app.add_middleware(GZipMiddleware, minimum_size=1000)
     app.include_router(progress_store.router)
+    app.include_router(wh_api.router)
     book = Book(content_dir, custom_dir=custom_dir)
     # Im Speicher gehalten; Dateiänderungen in content/ oder den eigenen Linien ändern die Signatur.
     cache = ContentCache(content_dir, custom_dir)
