@@ -318,3 +318,81 @@ def test_cli_create_user(server_env, monkeypatch, capsys):
     with pytest.raises(SystemExit) as e:  # zweimal dieselbe Adresse
         cli_main()
     assert e.value.code == 1
+
+
+# ───────── M2b: Proxy-Header, Aufräumen
+
+
+class _Req:
+    def __init__(self, peer, xff=()):
+        from starlette.datastructures import Headers
+
+        self.client = type("C", (), {"host": peer})() if peer else None
+        self.headers = Headers(raw=[(b"x-forwarded-for", v.encode()) for v in xff])
+
+
+def test_client_ip_ignores_header_without_trusted_proxies(monkeypatch):
+    monkeypatch.delenv(config.TRUSTED_PROXIES_ENV, raising=False)
+    assert auth.client_ip(_Req("10.0.0.5", ["1.2.3.4"])) == "10.0.0.5"
+    assert auth.client_ip(_Req(None)) == "unknown"
+
+
+def test_client_ip_uses_header_only_from_trusted_peer(monkeypatch):
+    monkeypatch.setenv(config.TRUSTED_PROXIES_ENV, "10.0.0.0/8, 192.168.1.1")
+    assert auth.client_ip(_Req("10.0.0.5", ["203.0.113.7"])) == "203.0.113.7"
+    # von rechts: gefälschter linker Eintrag zählt nicht, Proxy-Hops werden übersprungen
+    assert auth.client_ip(_Req("10.0.0.5", ["6.6.6.6, 203.0.113.7, 10.0.0.9"])) == "203.0.113.7"
+    assert auth.client_ip(_Req("10.0.0.5", ["6.6.6.6", "203.0.113.7"])) == "203.0.113.7"
+    # fremde Gegenstelle: Header wird ignoriert
+    assert auth.client_ip(_Req("198.51.100.1", ["6.6.6.6"])) == "198.51.100.1"
+    # Müll im Header: Rückfall auf die Gegenstelle
+    assert auth.client_ip(_Req("10.0.0.5", ["203.0.113.7, müll"])) == "10.0.0.5"
+    # nur Proxys im Header
+    assert auth.client_ip(_Req("10.0.0.5", ["10.0.0.7"])) == "10.0.0.5"
+
+
+def test_invalid_trusted_proxies_stop_start(server_env, monkeypatch):
+    monkeypatch.setenv(config.TRUSTED_PROXIES_ENV, "kein-netz")
+    with pytest.raises(config.ConfigError, match="CIDR"):
+        config.check()
+
+
+def test_cleanup_removes_expired_sessions_and_old_attempts(server_env):
+    uid = auth.create_user("anna@example.org", PW)
+    live = sessions.create_session(uid)
+    old = sessions.create_session(uid, days=1)
+    revoked = sessions.create_session(uid)
+    sessions.revoke(revoked)
+    now = datetime.now(UTC)
+    with db.session() as s:
+        for sess in s.scalars(select(models.Session)):
+            if sess.token_hash == sessions.hash_token(old):
+                sess.expires_at = now - timedelta(minutes=1)
+            if sess.token_hash == sessions.hash_token(revoked):
+                sess.revoked_at = now - timedelta(days=8)
+        s.add(models.LoginAttempt(scope="login_ip", key_hash="x", created_at=now - timedelta(days=2)))
+        s.add(models.LoginAttempt(scope="login_ip", key_hash="y", created_at=now))
+    assert sessions.cleanup() == (2, 1)
+    assert sessions.lookup(live) is not None
+    with db.session() as s:
+        assert len(s.scalars(select(models.Session)).all()) == 1
+        assert len(s.scalars(select(models.LoginAttempt)).all()) == 1
+
+
+def test_cleanup_if_due_runs_at_most_hourly(server_env, monkeypatch):
+    calls = []
+    monkeypatch.setattr(sessions, "cleanup", lambda url=None: calls.append(1) or (0, 0))
+    monkeypatch.setattr(sessions, "_last_cleanup", None)
+    assert sessions.cleanup_if_due() is True
+    assert sessions.cleanup_if_due() is False
+    assert sessions.cleanup_if_due(force=True) is True
+    monkeypatch.setattr(sessions, "_last_cleanup", datetime.now(UTC) - timedelta(hours=2))
+    assert sessions.cleanup_if_due() is True
+    assert len(calls) == 3
+
+
+def test_cli_accounts_cleanup(server_env, monkeypatch, capsys):
+    monkeypatch.setattr("sys.argv", ["trainer", "accounts", "cleanup"])
+    with pytest.raises(SystemExit) as e:
+        cli_main()
+    assert e.value.code == 0 and "Aufgeräumt" in capsys.readouterr().out

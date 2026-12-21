@@ -74,6 +74,9 @@ jobs:
       - name: Rauchtest
         working-directory: frontend
         run: npm run e2e
+      - name: Server-Modus (Konten, Anmelden, Überall abmelden)
+        working-directory: frontend
+        run: npm run e2e:server
       - name: Server-Log bei Fehler
         if: failure()
         run: cat server.log || true
@@ -84,5 +87,6 @@ jobs:
           name: playwright-report
           path: |
             frontend/playwright-report
+            frontend/playwright-report-server
             frontend/test-results
           if-no-files-found: ignore

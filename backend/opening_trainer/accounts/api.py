@@ -13,7 +13,7 @@ import logging
 
 from fastapi import APIRouter
 
-from . import config, db, local
+from . import config, db, local, sessions
 
 log = logging.getLogger(__name__)
 
@@ -45,6 +45,8 @@ def prepare(settings: config.Settings | None = None) -> config.Settings:
         db.ensure_migrated(settings.db_url)
         if not settings.is_server:
             local.ensure_local_user(settings.db_url)
+        else:
+            sessions.cleanup_if_due(settings.db_url, force=True)
     except local.IdentityConflict:
         raise
     except Exception:

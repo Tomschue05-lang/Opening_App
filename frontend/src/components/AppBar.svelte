@@ -35,6 +35,7 @@
   const options = $derived(items.map((it) => ({ value: it.label, label: it.label, href: it.href, disabled: !it.enabled, count: it.href === '#/review' ? due : 0 })));
   // M2: Auf der Login-Seite nur Marke und Hell/Dunkel; Abmelden nur im Server-Modus mit Sitzung
   const bare = $derived(page === 'login' || auth.status === 'anon');
+  let acctOpen = $state(false);
   let helpOpen = $state(false);
   let helpBtn: HTMLButtonElement | undefined = $state();
 
@@ -57,13 +58,21 @@
     page;
     menuOpen = false;
   });
+  function onAcctFocusOut(e: FocusEvent) {
+    if (acctOpen && e.relatedTarget && !(e.currentTarget as Element).contains(e.relatedTarget as Node)) acctOpen = false;
+  }
   function onWindowKey(e: KeyboardEvent) {
+    if (acctOpen && e.key === 'Escape') {
+      e.stopPropagation();
+      acctOpen = false;
+    }
     if (menuOpen && e.key === 'Escape') {
       e.stopPropagation();
       closeMenu(true);
     }
   }
   function onWindowPointer(e: PointerEvent) {
+    if (acctOpen && !(e.target as Element).closest('.acct')) acctOpen = false;
     if (menuOpen && !(e.target as Element).closest('.menu-wrap')) closeMenu();
   }
   function onPanelKey(e: KeyboardEvent) {
@@ -129,9 +138,18 @@
     </button>
     {/if}
     {#if auth.status === 'authed'}
-      <button class="ib logout" aria-label="Abmelden" title={auth.user?.email ? `Abmelden (${auth.user.email})` : 'Abmelden'} onclick={() => logout()}>
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 2.75h-3v10.5h3M10 5l3 3-3 3M13 8H6.5" /></svg>
-      </button>
+      <div class="acct" onfocusout={onAcctFocusOut}>
+        <button class="ib logout" aria-label="Konto" title={auth.user?.email ?? 'Konto'} aria-haspopup="true" aria-expanded={acctOpen} aria-controls="acct-menu" onclick={() => (acctOpen = !acctOpen)}>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 2.75h-3v10.5h3M10 5l3 3-3 3M13 8H6.5" /></svg>
+        </button>
+        {#if acctOpen}
+          <div id="acct-menu" class="acct-panel" role="group" aria-label="Konto">
+            {#if auth.user?.email}<p class="acct-mail">{auth.user.email}</p>{/if}
+            <button class="ghost sm" onclick={() => logout()}>Abmelden</button>
+            <button class="ghost sm" onclick={() => logout(true)}>Überall abmelden</button>
+          </div>
+        {/if}
+      </div>
     {/if}
     <ThemeToggle />
   </div>
@@ -198,6 +216,37 @@
     width: 1.25rem;
     height: 1.25rem;
     stroke-width: 1.5;
+  }
+  .acct {
+    position: relative;
+  }
+  .acct-panel {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 0.25rem);
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.125rem;
+    min-width: 12rem;
+    padding: 0.375rem;
+    border-radius: var(--r-l);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    box-shadow: var(--e-2);
+  }
+  .acct-mail {
+    margin: 0;
+    padding: 0.375rem 0.875rem;
+    color: var(--mute);
+    font: var(--t-xs) var(--font);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .acct-panel button {
+    justify-content: flex-start;
   }
   .menu-wrap {
     display: none;

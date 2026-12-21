@@ -283,6 +283,12 @@ def cmd_accounts(args: argparse.Namespace) -> int:
     url = accounts_config.db_url()
     if args.acc_cmd == "create-user":
         return _create_user(args, url)
+    if args.acc_cmd == "cleanup":
+        from .accounts import sessions
+
+        n_sessions, n_attempts = sessions.cleanup(url)
+        print(f"Aufgeräumt: {n_sessions} Sitzungen, {n_attempts} Anmeldeversuche gelöscht.")
+        return 0
     if args.acc_cmd == "upgrade":
         accounts_db.migrate(url, args.revision)
     elif args.acc_cmd == "downgrade":
@@ -539,6 +545,7 @@ def main() -> None:
     acs.add_parser("upgrade", help="Schema auf den neuesten Stand").add_argument("revision", nargs="?", default="head")
     acs.add_parser("downgrade", help="Schema zurück").add_argument("revision", nargs="?", default="-1")
     acs.add_parser("current", help="aktuelle Revision zeigen")
+    acs.add_parser("cleanup", help="Abgelaufene Sitzungen und alte Anmeldeversuche löschen")
     cu = acs.add_parser("create-user", help="Konto mit E-Mail und Passwort anlegen (Passwort wird abgefragt)")
     cu.add_argument("--email", required=True)
     cu.add_argument("--name", default="", help="Anzeigename (Standard: Teil der E-Mail vor dem @)")

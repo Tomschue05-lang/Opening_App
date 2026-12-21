@@ -14,11 +14,12 @@ from __future__ import annotations
 import hashlib
 import hmac
 import secrets
+import threading
 import uuid
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 
-from sqlalchemy import select
+from sqlalchemy import delete, or_, select
 
 from . import config, db, models
 
@@ -28,6 +29,10 @@ DEFAULT_DAYS = 30  # „Angemeldet bleiben“
 SHORT_DAYS = 1  # ohne „Angemeldet bleiben“
 MAX_DAYS = 90  # harte Grenze ab der Anmeldung, auch beim gleitenden Ablauf
 TOUCH_INTERVAL = timedelta(minutes=5)
+REVOKED_KEEP = timedelta(days=7)  # beendete Sitzungen bleiben so lange für Nachfragen in der Tabelle
+CLEANUP_INTERVAL = timedelta(hours=1)
+_cleanup_lock = threading.Lock()
+_last_cleanup: datetime | None = None
 
 
 class NoSecret(RuntimeError):
@@ -131,3 +136,34 @@ def revoke(token: str, url: str | None = None) -> bool:
             return False
         sess.revoked_at = datetime.now(UTC)
         return True
+
+
+def cleanup(url: str | None = None) -> tuple[int, int]:
+    """Abgelaufene (und vor ``REVOKED_KEEP`` beendete) Sitzungen sowie alte Anmeldeversuche löschen.
+
+    Gibt ``(Sitzungen, Versuche)`` zurück."""
+    from . import ratelimit  # spät: ratelimit importiert dieses Modul
+
+    now = datetime.now(UTC)
+    with db.session(url) as s:
+        n = s.execute(delete(models.Session).where(
+            or_(models.Session.expires_at < now, models.Session.revoked_at < now - REVOKED_KEEP))).rowcount
+    return n or 0, ratelimit.cleanup(url)
+
+
+def cleanup_if_due(url: str | None = None, force: bool = False) -> bool:
+    """Aufräumen beim Start und höchstens stündlich (z. B. beim Login). Fehler stören nie den Aufrufer."""
+    global _last_cleanup
+    now = datetime.now(UTC)
+    with _cleanup_lock:
+        if not force and _last_cleanup is not None and now - _last_cleanup < CLEANUP_INTERVAL:
+            return False
+        _last_cleanup = now
+    try:
+        cleanup(url)
+    except Exception:  # noqa: BLE001 - Aufräumen ist Kür
+        import logging
+
+        logging.getLogger(__name__).exception("Aufräumen der Konten-Datenbank fehlgeschlagen")
+        return False
+    return True
