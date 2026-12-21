@@ -235,6 +235,7 @@ def test_other_users_games_are_not_counted(wh, client):
 # ───────── Tempo
 
 
+@pytest.mark.zeit
 def test_ten_thousand_games_under_200_ms(wh, client):
     uid = users.local_user().user_id
     with wh.transaction() as cur:

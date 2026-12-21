@@ -130,6 +130,7 @@ def test_login_logout_and_me(client):
     assert client.get("/api/openings").status_code == 401
 
 
+@pytest.mark.zeit
 def test_wrong_password_and_unknown_email_look_the_same(client):
     auth.create_user("anna@example.org", PW)
     a = login(client, pw="falsches-passwort-123")

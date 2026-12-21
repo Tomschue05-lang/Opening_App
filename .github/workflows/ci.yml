@@ -18,8 +18,31 @@ env:
   UV_VERSION: "0.14.0"
 
 jobs:
+  # Der Server-Test dauert am längsten. Er entfällt nur, wenn ausschließlich Oberfläche oder Doku
+  # geändert wurden; auf main läuft er immer. accuracy* liest auch das Backend (gemeinsame Testvektoren).
+  aenderungen:
+    name: Server betroffen?
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      backend: ${{ steps.diff.outputs.backend }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # Vergleich mit dem Zielbranch
+
+      - id: diff
+        env:
+          REF: ${{ github.ref }}
+          BASIS: ${{ github.base_ref || 'main' }}
+        run: bash .github/scripts/server-betroffen.sh "$REF" "origin/$BASIS" >> "$GITHUB_OUTPUT"
+
   backend:
     name: Backend (pytest, Coverage, validate, mypy)
+    needs: aenderungen
+    # "!= 'false'": schlägt die Prüfung oben fehl, läuft der Test trotzdem. Ein übersprungener Job
+    # gilt für den Branch-Schutz als bestanden.
+    if: ${{ !cancelled() && needs.aenderungen.outputs.backend != 'false' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -48,7 +71,10 @@ jobs:
         run: npm ci --ignore-scripts
 
       - name: "Tests mit Coverage (Untergrenze: fail_under in pyproject.toml)"
-        run: uv run pytest -rs --cov=opening_trainer --cov-report=xml --cov-report=term
+        # Erst parallel auf allen Kernen, dann die Tests mit Zeitmessung einzeln; die Grenze gilt für beides zusammen.
+        run: |
+          uv run pytest -n auto -m "not zeit" -rs --cov=opening_trainer --cov-report= --cov-fail-under=0
+          uv run pytest -m zeit -rs --cov=opening_trainer --cov-append --cov-report=xml --cov-report=term
 
       - name: Inhalte prüfen
         run: uv run trainer validate
