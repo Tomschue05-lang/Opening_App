@@ -286,6 +286,41 @@ def cmd_accounts(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_backup(args: argparse.Namespace) -> int:
+    """Backups (P5): create, list, verify, restore."""
+    from pathlib import Path
+
+    from . import backup
+
+    try:
+        if args.bk_cmd == "create":
+            out = Path(args.out) if args.out else None
+            path = backup.create_backup(out, keep=args.keep)
+            print(f"Backup: {path} ({path.stat().st_size / 1e6:.1f} MB)")
+        elif args.bk_cmd == "list":
+            items = backup.list_backups(Path(args.out) if args.out else None)
+            for p in items:
+                print(f"{p.name}  {p.stat().st_size / 1e6:.1f} MB")
+            if not items:
+                print(f"Keine Backups in {args.out or backup.backups_dir()}.")
+        elif args.bk_cmd == "verify":
+            for line in backup.verify_backup(Path(args.archive)).lines:
+                print(line)
+            print("Archiv in Ordnung.")
+        else:
+            if not args.yes:
+                print("Restore ersetzt die Daten in data/. Mit --yes bestätigen (Server muss gestoppt sein).", file=sys.stderr)
+                return 2
+            safety = backup.restore_backup(Path(args.archive))
+            if safety:
+                print(f"Sicherheits-Backup des alten Stands: {safety}")
+            print("Wiederhergestellt.")
+    except backup.BackupError as e:
+        print(e, file=sys.stderr)
+        return 1
+    return 0
+
+
 def _warehouse_import_sources(args: argparse.Namespace, path) -> int:
     """``warehouse import --lichess NAME`` und ``--pgn DATEI --player NAME`` (L2)."""
     from .warehouse import WarehouseError, get_warehouse, ingest, lichess, pgn_upload
@@ -358,7 +393,18 @@ def main() -> None:
     acs.add_parser("upgrade", help="Schema auf den neuesten Stand").add_argument("revision", nargs="?", default="head")
     acs.add_parser("downgrade", help="Schema zurück").add_argument("revision", nargs="?", default="-1")
     acs.add_parser("current", help="aktuelle Revision zeigen")
+    bk = sub.add_parser("backup", help="Backups (P5): Datenbanken sichern, prüfen, wiederherstellen")
+    bks = bk.add_subparsers(dest="bk_cmd", required=True)
+    b = bks.add_parser("create", help="Archiv aller Datenbanken anlegen")
+    b.add_argument("--out", help="Zielordner (Standard: data/backups)")
+    b.add_argument("--keep", type=int, help="nur die neuesten N Archive behalten")
+    b = bks.add_parser("list", help="Archive auflisten")
+    b.add_argument("--out", help="Ordner (Standard: data/backups)")
+    bks.add_parser("verify", help="Hashes und Datenbanken eines Archivs prüfen").add_argument("archive")
+    b = bks.add_parser("restore", help="Archiv wiederherstellen (Server gestoppt)")
+    b.add_argument("archive")
+    b.add_argument("--yes", action="store_true", help="ohne Rückfrage ausführen")
     args = p.parse_args()
-    cmds = {"validate": cmd_validate, "stats": cmd_stats, "book": cmd_book, "chesscom-analyze": cmd_chesscom_analyze,
+    cmds = {"backup": cmd_backup, "validate": cmd_validate, "stats": cmd_stats, "book": cmd_book, "chesscom-analyze": cmd_chesscom_analyze,
             "warehouse": cmd_warehouse, "accounts": cmd_accounts}
     sys.exit(cmds.get(args.cmd, cmd_serve)(args))
