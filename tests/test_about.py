@@ -3,7 +3,6 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 
 from opening_trainer import about
-from opening_trainer.accounts import api as accounts_api
 from opening_trainer.app import CONTENT_DIR, create_app
 
 
@@ -36,7 +35,3 @@ def test_about_without_commit(monkeypatch):
 
 def test_about_rejects_non_hash(monkeypatch):
     assert get(monkeypatch, "<script>").json()["commit"] is None
-
-
-def test_about_is_public():
-    assert accounts_api.is_public("/api/about")

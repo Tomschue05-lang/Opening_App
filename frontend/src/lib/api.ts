@@ -195,12 +195,6 @@ async function detailOf(r: Response): Promise<string> {
   }
 }
 
-// Server-Modus (M2): 401 heißt „Sitzung abgelaufen“; auth.svelte.ts meldet sich hier an und leitet zur Anmeldung.
-let unauthorized: (() => void) | undefined;
-export function onUnauthorized(fn: () => void) {
-  unauthorized = fn;
-}
-
 /** fetch, das bei fehlender Verbindung oder Fehlerstatus einen ApiError wirft. */
 export async function apiFetch(url: string, init?: RequestInit): Promise<Response> {
   let r: Response;
@@ -210,7 +204,6 @@ export async function apiFetch(url: string, init?: RequestInit): Promise<Respons
     if (init?.signal?.aborted) throw e;
     throw toApiError(e);
   }
-  if (r.status === 401) unauthorized?.();
   if (!r.ok) throw new ApiError(r.status, await detailOf(r));
   return r;
 }

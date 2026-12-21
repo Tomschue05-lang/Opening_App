@@ -1,7 +1,6 @@
 """``GET /api/about``: Version, Commit und Quellcode-Adresse für die Lizenzseite (P7).
 
-Öffentlich auch im Server-Modus (``accounts.api.PUBLIC_API_PREFIXES``): Das Angebot des Quellcodes (GPLv3)
-soll ohne Anmeldung erreichbar sein. Enthält nur öffentliche Angaben.
+Das Angebot des Quellcodes (GPLv3); enthält nur öffentliche Angaben.
 """
 
 from __future__ import annotations

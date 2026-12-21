@@ -1,6 +1,5 @@
 // chess.com-Name des Kontos: sofort aus dem localStorage, dann mit dem Backend abgeglichen (Regeln in profile-core.ts).
 import { apiFetch, toApiError } from './api';
-import { auth } from './auth.svelte';
 import { chesscomApi } from './chesscom-api';
 import { insightsApi } from './insights-api';
 import { NAME_RE, readLocal, resolveName, writeName, writeRemoved } from './profile-core';
@@ -32,7 +31,6 @@ function failure(e: unknown): Error {
 }
 
 let loading: Promise<void> | undefined;
-let loadedFor: string | undefined;
 /** zählt Speichern und Entfernen: ein älterer Abgleich überschreibt sie nicht */
 let generation = 0;
 
@@ -41,8 +39,8 @@ async function sync(): Promise<void> {
   let backend: string | null | undefined;
   try {
     backend = (await request('GET')).username ?? null;
-  } catch (e) {
-    if (toApiError(e).status === 401) loading = undefined; // nach der Anmeldung neu versuchen
+  } catch {
+    /* Backend nicht erreichbar: es gilt der localStorage */
   }
   const local = readLocal(localStorage);
   const askWarehouse = backend === null && !local.user && local.removed === null;
@@ -61,13 +59,9 @@ async function sync(): Promise<void> {
     );
 }
 
-/** Idempotent je angemeldetem Nutzer. */
+/** Idempotent: lädt einmal je Seitenaufruf. */
 export async function loadProfile(): Promise<void> {
-  const who = auth.user?.id ?? '';
-  if (!loading || loadedFor !== who) {
-    loadedFor = who;
-    loading = sync();
-  }
+  loading ??= sync();
   return loading;
 }
 

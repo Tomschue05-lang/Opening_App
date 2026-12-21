@@ -98,14 +98,12 @@ def set_scope(user_id: uuid.UUID | str, scope: str) -> None:
     """Speichert den Umfang (``latest500`` | ``all``) in ``user_settings``."""
     if scope not in SCOPES:
         raise ValueError(f"Unbekannter Umfang: {scope!r}")
-    from ..accounts import config as acc_config
     from ..accounts import db as acc_db
     from ..accounts import local as acc_local
     from ..accounts import models
 
     uid = uuid.UUID(str(user_id))
-    if acc_config.mode() == "local":
-        acc_local.ensure_local_user()  # Fremdschlüssel: der lokale Nutzer muss in users stehen
+    acc_local.ensure_local_user()  # Fremdschlüssel: der lokale Nutzer muss in users stehen
     with acc_db.session() as s:
         row = s.get(models.UserSetting, (uid, SETTING_KEY))
         if row is None:
@@ -634,13 +632,9 @@ class RateLimited(RuntimeError):
 
 
 def contrib_enabled() -> bool:
-    """Lokal ist die Browser-Hilfe aus (der Rechner rechnet selbst), im Server-Modus an; per Umgebung schaltbar."""
-    from ..accounts import config as acc_config
-
+    """Browser-Hilfe: standardmäßig aus (der Rechner rechnet selbst), per ``OPENING_TRAINER_BROWSER_CONTRIB`` an."""
     env = os.environ.get(CONTRIB_ENV)
-    if env is not None:
-        return env.strip() not in ("", "0", "false", "off")
-    return acc_config.mode() == "server"
+    return env is not None and env.strip() not in ("", "0", "false", "off")
 
 
 class TokenBucket:

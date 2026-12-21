@@ -77,16 +77,6 @@ def test_readyz_503_without_internals(client, monkeypatch):
     assert "geheimer" not in r.text
 
 
-def test_readyz_public_in_server_mode(monkeypatch, tmp_path):
-    monkeypatch.setenv("OPENING_TRAINER_MODE", "server")
-    monkeypatch.setenv("OPENING_TRAINER_SECRET", "x" * 40)
-    monkeypatch.setenv("OPENING_TRAINER_PUBLIC_BASE_URL", "https://trainer.example.org")
-    monkeypatch.setenv("TRAINER_ALLOWED_HOSTS", "trainer.example.org")
-    c = TestClient(create_app(CONTENT_DIR, tmp_path / "dist", custom_dir=tmp_path / "eigene"))
-    r = c.get("/readyz")
-    assert r.status_code == 200 and "konten_db" in r.json()["checks"]
-
-
 def test_unhandled_error_hides_internals(tmp_path, caplog, monkeypatch):
     app = create_app(CONTENT_DIR, tmp_path / "dist", custom_dir=tmp_path / "eigene")
 
@@ -108,9 +98,16 @@ def test_unhandled_error_hides_internals(tmp_path, caplog, monkeypatch):
     assert request_records(caplog)[-1].status == 500
 
 
-def test_json_formatter_server_mode():
+def test_json_formatter():
     rec = logging.LogRecord("opening_trainer.request", logging.INFO, __file__, 1, "GET %s %s", ("/x", 200), None)
     rec.method, rec.path, rec.status, rec.duration_ms, rec.request_id = "GET", "/x", 200, 1.5, "abc12345"
     data = json.loads(logging_setup.JsonFormatter().format(rec))
     assert data["level"] == "INFO" and data["request_id"] == "abc12345" and data["duration_ms"] == 1.5
     assert set(data) >= {"ts", "level", "logger", "msg", "method", "path", "status"}
+
+
+def test_log_format_from_env(monkeypatch):
+    monkeypatch.delenv(logging_setup.FORMAT_ENV, raising=False)
+    assert not logging_setup.json_logs()
+    monkeypatch.setenv(logging_setup.FORMAT_ENV, "JSON")
+    assert logging_setup.json_logs()

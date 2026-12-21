@@ -6,13 +6,12 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 from opening_trainer import chesscom, profile_api
-from opening_trainer.accounts import auth, config, db, models
+from opening_trainer.accounts import db, models
 from opening_trainer.app import CONTENT_DIR, create_app
+from opening_trainer.warehouse import users
 from sqlalchemy import select
 
 URL = "/api/profile/chesscom"
-ORIGIN = "https://trainer.example.org"
-PW = "richtig-langes-passwort"
 
 
 @pytest.fixture(autouse=True)
@@ -87,24 +86,9 @@ def test_database_unavailable_503(client, monkeypatch):
     assert client.delete(URL).status_code == 503
 
 
-def test_server_mode_stores_per_user(tmp_path, monkeypatch):
-    monkeypatch.setenv(config.MODE_ENV, "server")
-    monkeypatch.setenv(config.SECRET_ENV, "s" * 40)
-    monkeypatch.setenv(config.PUBLIC_URL_ENV, ORIGIN)
-    monkeypatch.setenv("TRAINER_ALLOWED_HOSTS", "trainer.example.org")
-    a = app(tmp_path)
-    same = {"Origin": ORIGIN}
-
-    def login(email):
-        auth.create_user(email, PW)
-        c = TestClient(a, base_url="https://testserver")
-        assert c.post("/api/auth/login", json={"email": email, "password": PW}, headers=same).status_code == 200
-        return c
-
-    anna, ben = login("anna@example.org"), login("ben@example.org")
-    assert TestClient(a, base_url="https://testserver").get(URL).status_code == 401
-    assert anna.put(URL, json={"username": "AnnaSpielt"}, headers=same).status_code == 200
-    assert anna.get(URL).json() == {"username": "AnnaSpielt"}
-    assert ben.get(URL).json() == {"username": None}
+def test_saved_for_local_user(client):
+    assert client.put(URL, json={"username": "TestSpieler"}).status_code == 200
     with db.session() as s:
-        assert s.scalars(select(models.UserSetting.key)).all() == ["chesscom_username"]
+        rows = s.scalars(select(models.UserSetting)).all()
+    assert [(r.user_id, r.key, r.value) for r in rows] == [
+        (users.local_user().user_id, "chesscom_username", "TestSpieler")]

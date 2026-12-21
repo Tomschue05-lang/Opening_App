@@ -61,9 +61,24 @@ def alembic_config(url: str | None = None) -> Config:
 def _run(fn, url: str | None, revision: str) -> None:
     eng = engine(url)
     cfg = alembic_config(url)
-    with eng.begin() as con:
-        cfg.attributes["connection"] = con
-        fn(cfg, revision)
+    sqlite = eng.dialect.name == "sqlite"
+    with eng.connect() as con:
+        if sqlite:
+            # SQLite ändert Spalten per Tabellen-Kopie (batch): DROP TABLE users würde mit Fremdschlüsseln per
+            # ON DELETE CASCADE user_settings und linked_accounts leeren. Umschalten geht nur außerhalb einer
+            # Transaktion.
+            con.exec_driver_sql("PRAGMA foreign_keys=OFF")
+            con.commit()
+        try:
+            with con.begin():
+                cfg.attributes["connection"] = con
+                fn(cfg, revision)
+                if sqlite and con.exec_driver_sql("PRAGMA foreign_key_check").first() is not None:
+                    raise RuntimeError("Migration hat Fremdschlüssel verletzt; zurückgerollt")
+        finally:
+            if sqlite:
+                con.exec_driver_sql("PRAGMA foreign_keys=ON")
+                con.commit()
 
 
 def migrate(url: str | None = None, revision: str = "head") -> None:

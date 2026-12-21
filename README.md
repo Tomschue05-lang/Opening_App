@@ -158,25 +158,15 @@ uv run trainer analyse status                                           # Partie
   (`OPENING_TRAINER_JOBS_URL` für Postgres).
 - Wie beim Import: Läuft der Server, kann `trainer analyse run` das Warehouse nicht öffnen; dann über die App starten.
 
-## Lokal oder Server (`OPENING_TRAINER_MODE`)
+## Nutzer und Konten-Datenbank
 
-- `local` (Standard): ohne Login, ein automatischer lokaler Nutzer (ID aus `data/local-user.json`); startet nur auf
-  127.0.0.1 (Ausnahme im Docker-Image: `OPENING_TRAINER_ALLOW_REMOTE=1`).
-- `server`: Konten; jede Anfrage unter `/api` außer `/api/auth/*` braucht eine Sitzung (Cookie `__Host-session`),
-  sonst 401. Öffentlich sind nur die Oberfläche, `/healthz` und `/api/auth/*`. Pflicht beim Start:
-  `OPENING_TRAINER_PUBLIC_BASE_URL` (https), `OPENING_TRAINER_SECRET` (≥ 32 Zeichen) und `TRAINER_ALLOWED_HOSTS`
-  mit dem Host der URL, ohne `*`.
+Die App läuft nur lokal und ohne Login: Es gibt einen automatischen lokalen Nutzer (ID aus `data/local-user.json`).
+Sie startet nur auf 127.0.0.1; für `--host 0.0.0.0` braucht es `OPENING_TRAINER_ALLOW_REMOTE=1` (im Docker-Image
+gesetzt, dessen Port auf dem Rechner an 127.0.0.1 hängt).
 
-**Anmelden (M2):** Im Server-Modus leitet die App ohne Sitzung zur Seite `#/login` (E-Mail und Passwort, mindestens
-12 Zeichen, argon2id). Die Registrierung ist zu, bis der Mailversand steht (`OPENING_TRAINER_REGISTRATION=open` öffnet
-sie); Konten legt der Betreiber an: `uv run trainer accounts create-user --email name@example.org` (fragt das Passwort ab).
-Fünf Fehlversuche je E-Mail (zwanzig je IP) in 15 Minuten sperren die Anmeldung kurz (429). Schreibende Anfragen
-brauchen im Server-Modus `Origin` = `OPENING_TRAINER_PUBLIC_BASE_URL` oder `Sec-Fetch-Site: same-origin` (sonst 403).
-Lokal ändert sich nichts: kein Login, `/api/auth/me` liefert den lokalen Nutzer.
-
-Konten und Sitzungen liegen in `data/accounts.sqlite` (SQLAlchemy, Migrationen mit Alembic, beim Start automatisch);
-Postgres über `OPENING_TRAINER_DB_URL=postgresql+psycopg://…` (Treiber nachinstallieren). Migrationen von Hand:
-`uv run trainer accounts upgrade|downgrade|current`.
+Einstellungen je Nutzer (chess.com-Name, Analyse-Umfang) liegen in `data/accounts.sqlite` (SQLAlchemy, Migrationen mit
+Alembic, beim Start automatisch); Postgres über `OPENING_TRAINER_DB_URL=postgresql+psycopg://…` (Treiber
+nachinstallieren). Migrationen von Hand: `uv run trainer accounts upgrade|downgrade|current`.
 
 ## Docker
 
@@ -184,12 +174,14 @@ Image bauen und starten (Fortschritt und eigene Linien liegen im Volume `/data`)
 
 ```bash
 docker build -t opening-trainer .
-docker run --rm -p 8000:8000 -v opening-trainer-data:/data opening-trainer
+docker run --rm -p 127.0.0.1:8000:8000 -v opening-trainer-data:/data opening-trainer
 ```
 
 Hinter einem eigenen Hostnamen (Reverse Proxy, Server) den Namen erlauben, sonst antwortet der Host-Schutz mit 400:
 `-e TRAINER_ALLOWED_HOSTS=trainer.example.org` (kommagetrennt, nur Hostnamen ohne Port, `*` erlaubt alle).
-Weitere Umgebungsvariablen: `OPENING_TRAINER_DATA` (Standard im Image `/data`), `ANTHROPIC_API_KEY` für den KI-Chat.
+Weitere Umgebungsvariablen: `OPENING_TRAINER_DATA` (Standard im Image `/data`), `ANTHROPIC_API_KEY` für den KI-Chat,
+`OPENING_TRAINER_LOG_FORMAT=json` für Log-Zeilen als JSON. Die App hat kein Login: den Port wie oben nur an 127.0.0.1
+binden oder selbst absichern, nie offen ins Netz stellen.
 
 Das Image enthält kein Node und kein PyTorch: Die Analyse läuft im Browser, „Gegen Maia spielen“ und die serverseitige Genauigkeitsanalyse (`accuracy.py`) sind darin nicht verfügbar. Die CI (`.github/workflows/docker.yml`) baut das Image, scannt es mit Trivy (HIGH/CRITICAL mit Fix blockieren), legt ein SBOM ab und pusht auf `main` nach `ghcr.io`.
 

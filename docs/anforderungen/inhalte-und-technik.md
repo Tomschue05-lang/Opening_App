@@ -44,7 +44,7 @@ Zusätzlich (seit 19.12.2026) werden die **Pläne** geprüft:
 
 ### 9.1 Betrieb ✅
 - **Local-first:** Die App wird zunächst von Einzelpersonen lokal betrieben. Sie muss **einfach zu starten** sein: `uv run trainer` baut beim ersten Mal das Frontend, startet den Server auf `http://127.0.0.1:8000` und öffnet den Browser.
-- **Später deploybar:** Die Architektur soll einen Betrieb auf einem Server erlauben, z. B. per Docker, mit Benutzerkonten im Backend, ohne dass das Frontend umgebaut werden muss.
+- **Nur lokal ohne Anmeldung (Tom, 21.12.2026, M7):** Kein Server-Modus und keine Konten. Das Docker-Image ist für den eigenen Rechner gedacht (Port an 127.0.0.1); wer die App ins Netz stellt, muss sie selbst absichern (z. B. basic_auth im Proxy). Abgelöst: „später deploybar mit Benutzerkonten im Backend“.
 - Der **Fortschritt** liegt vorerst im `localStorage` des Browsers.
 
 ### 9.2 Stack (Entscheidungen des Nutzers)
@@ -66,7 +66,7 @@ Zusätzlich (seit 19.12.2026) werden die **Pläne** geprüft:
 ### 9.4 Fortschritt: Datenmodell v2 ✅ (Task A2; Export/Import und Backend-Spiegel I10, O7)
 - Der Fortschritt im `localStorage` wird erweitert (neuer Schlüssel `opening-trainer-v2`, alte Sterne werden übernommen): je Variation beste Sterne, Anzahl Durchgänge, zuletzt geübt, perfekt seit, Stufe und Termin der Wiederholung, unsichere Züge; dazu Einstellungen, gemerkte Auswahl, Elo gesamt und je Opening sowie die letzten 200 Partien gegen Maia.
 - Die Rechenlogik (Datum nach Kalendertagen, Wiederholung, Elo) liegt in eigenen Modulen ohne Svelte und ist mit vitest getestet.
-- Später mit Benutzerkonten im Backend (9.1); deshalb ist das Format als JSON exportierbar zu halten.
+- Das Format bleibt als JSON exportierbar (Sicherung, Umzug auf einen anderen Rechner).
 
 ---
 
@@ -81,9 +81,9 @@ Zusätzlich (seit 19.12.2026) werden die **Pläne** geprüft:
 - Auswertungen frei filterbar (Zeitkontrollen in jeder Kombination, Zeitraum, Farbe, Opening): Openings und Winrate, Zugklassen (volle Skala mit eigenen Regeln), Taktik-Motive, Endspiele, Bauernstruktur, Entwicklung, Zeitnot. Ergebnis: Insights-Seite mit Drill-down, Taktik-Puzzles (Musterstellungen, dann eigene Partien) und KI-Coach.
 - **Umgesetzt (L1–L3, in `main`):** DuckDB-Sternschema im Paket `backend/opening_trainer/warehouse/` (`raw_game` je Plattform und Partie-ID, `fact_game` je `(user_id, game_key)`, Dimensionen wie `dim_user`, `dim_time_control`), lokaler Nutzer, Import der chess.com-Partien und Züge (L1); Lichess-Import (NDJSON) und PGN-Upload `POST /api/warehouse/upload` mit eigenem, größerem Body-Limit (L2); Insights-API `/api/insights/openings` und `/api/insights/winrate` (Winrate nach Opening, Farbe, Zeitkontrolle, Elo-Abstand, Wochentag, Uhrzeit, Länge, Zeitraum; Konto per Parameter geprüft, ungültige Werte 422) (L3). Noch nicht da: Analyse-Worker, Zugklassen, Motive, Endspiele, Insights-Seite, Puzzles, KI-Coach (L4–L11).
 
-### 9.7 Nutzer und Login – gestrichen
+### 9.7 Nutzer und Login – gestrichen und entfernt
 - **Login gestrichen (Tom, 21.12.2026):** Es gibt keine weiteren Login-Funktionen (keine Daten je Nutzer, keine Passkeys, kein Mailversand, kein Konto-Export oder -Löschen). Die App ist local-first ohne Anmeldung (9.1).
-- **Vorhanden in `main`:** Das Nutzermodell und der Login mit E-Mail und Passwort aus M1/M2 (Paket `backend/opening_trainer/accounts/`, Login-Seite, Modus `OPENING_TRAINER_MODE` = `local` als Standard oder `server`). Lokal ändert das nichts. Ob dieser Code entfernt wird, ist offen (Entscheidung Tom).
+- **Login-Code entfernt (M7, 21.12.2026):** Es bleiben der automatische lokale Nutzer und `accounts.sqlite` mit `users`, `user_settings` (chess.com-Name, Analyse-Umfang) und `linked_accounts`. Migration 0003 löscht `credentials`, `sessions`, `login_attempts` und die E-Mail-Spalten. `OPENING_TRAINER_MODE` gibt es nicht mehr; JSON-Logs über `OPENING_TRAINER_LOG_FORMAT=json`, Browser-Hilfe der Analyse über `OPENING_TRAINER_BROWSER_CONTRIB`. Start nur auf Loopback, außer mit `OPENING_TRAINER_ALLOW_REMOTE=1` (Docker-Image).
 
 ## 12. Nächste Schritte (Vorschlag)
 

@@ -566,7 +566,7 @@ def test_token_bucket_refills():
 def test_contrib_enabled_defaults(monkeypatch):
     monkeypatch.delenv(an.CONTRIB_ENV, raising=False)
     assert not an.contrib_enabled()
-    monkeypatch.setenv("OPENING_TRAINER_MODE", "server")
+    monkeypatch.setenv(an.CONTRIB_ENV, "1")
     assert an.contrib_enabled()
     monkeypatch.setenv(an.CONTRIB_ENV, "0")
     assert not an.contrib_enabled()

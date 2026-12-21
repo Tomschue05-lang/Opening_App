@@ -1,6 +1,6 @@
 """``GET /readyz`` (P4): Bereitschaft mit kurzer Check-Liste, ohne Interna oder Pfade.
 
-Öffentlich wie ``/healthz`` (liegt außerhalb von ``/api``, siehe ``accounts.api.is_public``).
+Wie ``/healthz`` außerhalb von ``/api``.
 """
 
 from __future__ import annotations
@@ -13,7 +13,6 @@ from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 
 from . import progress_store
-from .accounts import config as accounts_config
 
 log = logging.getLogger(__name__)
 router = APIRouter()
@@ -29,16 +28,6 @@ def check_data_dir(_request: Request) -> bool:
     d.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryFile(dir=d):
         pass
-    return True
-
-
-def check_accounts_db(_request: Request) -> bool:
-    from sqlalchemy import text
-
-    from .accounts import db
-
-    with db.engine().connect() as con:
-        con.execute(text("SELECT 1"))
     return True
 
 
@@ -66,11 +55,7 @@ def check_warehouse(_request: Request) -> bool:
 
 
 def _checks() -> dict[str, Callable[[Request], bool]]:
-    checks: dict[str, Callable[[Request], bool]] = {"inhalte": check_content, "datenordner": check_data_dir}
-    if accounts_config.mode() == "server":
-        checks["konten_db"] = check_accounts_db
-    checks["warehouse"] = check_warehouse
-    return checks
+    return {"inhalte": check_content, "datenordner": check_data_dir, "warehouse": check_warehouse}
 
 
 @router.get("/readyz", include_in_schema=False)

@@ -2,7 +2,6 @@
 ``trainer chesscom-analyze <name>`` analysiert alle chess.com-Partien einmal (I1),
 ``trainer warehouse import|stats`` füllt bzw. zeigt das Data-Warehouse (L1),
 ``trainer accounts upgrade|downgrade|current`` migriert die Konten-Datenbank (M1),
-``trainer accounts create-user --email …`` legt ein Konto mit Passwort an (M2, Passwort wird abgefragt).
 ``trainer analyse run|status`` bewertet die Stellungen im Warehouse mit Stockfish (L4)."""
 
 from __future__ import annotations
@@ -44,7 +43,6 @@ def cmd_serve(args: argparse.Namespace) -> int:
 
     try:
         accounts_config.check_bind(args.host)
-        accounts_config.check()
     except accounts_config.ConfigError as e:
         print(e, file=sys.stderr)
         return 1
@@ -281,14 +279,6 @@ def cmd_accounts(args: argparse.Namespace) -> int:
     from .accounts import db as accounts_db
 
     url = accounts_config.db_url()
-    if args.acc_cmd == "create-user":
-        return _create_user(args, url)
-    if args.acc_cmd == "cleanup":
-        from .accounts import sessions
-
-        n_sessions, n_attempts = sessions.cleanup(url)
-        print(f"Aufgeräumt: {n_sessions} Sitzungen, {n_attempts} Anmeldeversuche gelöscht.")
-        return 0
     if args.acc_cmd == "upgrade":
         accounts_db.migrate(url, args.revision)
     elif args.acc_cmd == "downgrade":
@@ -298,30 +288,6 @@ def cmd_accounts(args: argparse.Namespace) -> int:
         with accounts_db.engine(url).connect() as con:
             cfg.attributes["connection"] = con
             command.current(cfg)
-    return 0
-
-
-def _create_user(args: argparse.Namespace, url: str) -> int:
-    """Konto für den Server-Modus anlegen; das Passwort kommt verdeckt über die Tastatur, nie als Argument."""
-    import getpass
-
-    from .accounts import auth, passwords
-
-    try:
-        email = auth.check_email(args.email)
-        pw = getpass.getpass(f"Passwort für {email} (mindestens {passwords.MIN_LENGTH} Zeichen): ")
-        passwords.check_rules(pw, email)
-        if getpass.getpass("Passwort wiederholen: ") != pw:
-            print("Die Passwörter stimmen nicht überein.", file=sys.stderr)
-            return 1
-        uid = auth.create_user(email, pw, args.name, url=url)
-    except (auth.InvalidEmail, passwords.PasswordRejected) as e:
-        print(e, file=sys.stderr)
-        return 1
-    except auth.EmailTaken:
-        print(f"Es gibt schon ein Konto mit {email}.", file=sys.stderr)
-        return 1
-    print(f"Konto angelegt: {email} (user_id {uid})")
     return 0
 
 
@@ -546,10 +512,6 @@ def main() -> None:
     acs.add_parser("upgrade", help="Schema auf den neuesten Stand").add_argument("revision", nargs="?", default="head")
     acs.add_parser("downgrade", help="Schema zurück").add_argument("revision", nargs="?", default="-1")
     acs.add_parser("current", help="aktuelle Revision zeigen")
-    acs.add_parser("cleanup", help="Abgelaufene Sitzungen und alte Anmeldeversuche löschen")
-    cu = acs.add_parser("create-user", help="Konto mit E-Mail und Passwort anlegen (Passwort wird abgefragt)")
-    cu.add_argument("--email", required=True)
-    cu.add_argument("--name", default="", help="Anzeigename (Standard: Teil der E-Mail vor dem @)")
     bk = sub.add_parser("backup", help="Backups (P5): Datenbanken sichern, prüfen, wiederherstellen")
     bks = bk.add_subparsers(dest="bk_cmd", required=True)
     b = bks.add_parser("create", help="Archiv aller Datenbanken anlegen")

@@ -1,15 +1,13 @@
 # Beispiel für Option A (Hetzner VPS). Platzhalter in <> ersetzen; Geheimnisse nur in der .env auf dem Server.
+# Achtung: Die App hat kein Login (gestrichen, 21.12.2026). So nicht offen ins Netz stellen, sondern vorher selbst
+# absichern (z. B. basic_auth in Caddy) oder nur im eigenen Netz betreiben.
 services:
   trainer:
     image: ghcr.io/<github-nutzer>/<repo>:v0.1.0   # fester Tag; Rollback = alten Tag eintragen
     restart: unless-stopped
     environment:
-      OPENING_TRAINER_MODE: server
-      OPENING_TRAINER_PUBLIC_BASE_URL: https://<domain>
-      OPENING_TRAINER_SECRET: ${OPENING_TRAINER_SECRET}   # >= 32 Zeichen, aus .env
       TRAINER_ALLOWED_HOSTS: <domain>
-      OPENING_TRAINER_TRUSTED_PROXIES: 172.16.0.0/12      # Docker-Netz, in dem Caddy läuft
-      OPENING_TRAINER_REGISTRATION: closed
+      OPENING_TRAINER_LOG_FORMAT: json
     volumes:
       - trainer-data:/data        # DuckDB + SQLite; genau ein Container darf darauf schreiben
     expose: ["8000"]              # nicht nach außen, nur über Caddy

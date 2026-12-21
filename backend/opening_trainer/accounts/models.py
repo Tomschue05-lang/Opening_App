@@ -19,8 +19,6 @@ from sqlalchemy import (
     DateTime,
     ForeignKey,
     Index,
-    Integer,
-    LargeBinary,
     MetaData,
     String,
     TypeDecorator,
@@ -30,7 +28,6 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
-CREDENTIAL_KINDS = ("password", "passkey")
 PLATFORMS = ("chesscom", "lichess", "upload")  # wie warehouse.users.PLATFORMS
 
 # Feste Namen für Constraints, damit Alembic sie auf SQLite und Postgres gleich findet
@@ -73,14 +70,12 @@ class Base(DeclarativeBase):
 class User(Base):
     """Ein Nutzer. ``id`` ist dieselbe ``user_id`` wie im Warehouse (``dim_user`` ist nur Spiegel).
 
-    ``is_local``: der automatische Nutzer des lokalen Modus (höchstens einer). ``email`` klein geschrieben, eindeutig,
-    fehlt beim lokalen Nutzer. ``deleted_at``: Tombstone für M6 (Löschen läuft asynchron, Warehouse danach)."""
+    ``is_local``: der automatische lokale Nutzer (höchstens einer). ``deleted_at``: Tombstone (Löschen läuft
+    asynchron, Warehouse danach)."""
 
     __tablename__ = "users"
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
-    email: Mapped[str | None] = mapped_column(String(320), unique=True)
-    email_verified_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
     display_name: Mapped[str] = mapped_column(String(80))
     time_zone: Mapped[str] = mapped_column(String(64), default="UTC")
     is_local: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
@@ -92,55 +87,6 @@ class User(Base):
         Index("uq_users_local", "is_local", unique=True,
               sqlite_where=text("is_local"), postgresql_where=text("is_local")),
     )
-
-
-class Credential(Base):
-    """Eine Anmeldeart eines Nutzers; ein Konto kann mehrere haben (Login-Logik ab M2/M4).
-
-    ``password``: ``secret_hash`` (argon2id, M2), höchstens eines je Nutzer. ``passkey``: ``credential_id``,
-    ``public_key``, ``sign_count`` (WebAuthn, M4)."""
-
-    __tablename__ = "credentials"
-
-    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
-    user_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey("users.id", ondelete="CASCADE"), index=True)
-    kind: Mapped[str] = mapped_column(String(16))
-    secret_hash: Mapped[str | None] = mapped_column(String(255))
-    credential_id: Mapped[bytes | None] = mapped_column(LargeBinary(1024), unique=True)
-    public_key: Mapped[bytes | None] = mapped_column(LargeBinary(4096))
-    sign_count: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
-    transports: Mapped[list[str] | None] = mapped_column(JSON)
-    label: Mapped[str | None] = mapped_column(String(80))
-    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
-    last_used_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
-
-    __table_args__ = (
-        CheckConstraint("kind IN ('password', 'passkey')", name="kind"),
-        CheckConstraint(
-            "(kind = 'password' AND secret_hash IS NOT NULL AND credential_id IS NULL)"
-            " OR (kind = 'passkey' AND credential_id IS NOT NULL AND public_key IS NOT NULL AND secret_hash IS NULL)",
-            name="fields",
-        ),
-        Index("uq_credentials_password", "user_id", unique=True,
-              sqlite_where=text("kind = 'password'"), postgresql_where=text("kind = 'password'")),
-    )
-
-
-class Session(Base):
-    """Eine Anmeldung. Gespeichert wird nur ``token_hash`` (HMAC-SHA256 mit dem Server-Secret), nie das Token.
-
-    Gültig, solange ``revoked_at`` leer und ``expires_at`` in der Zukunft ist (Abmelden setzt ``revoked_at``)."""
-
-    __tablename__ = "sessions"
-
-    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
-    user_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey("users.id", ondelete="CASCADE"), index=True)
-    token_hash: Mapped[str] = mapped_column(String(64), unique=True)
-    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
-    expires_at: Mapped[datetime] = mapped_column(UTCDateTime, index=True)
-    last_seen_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
-    revoked_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
-    user_agent: Mapped[str | None] = mapped_column(String(255))
 
 
 class LinkedAccount(Base):
@@ -172,21 +118,3 @@ class UserSetting(Base):
     key: Mapped[str] = mapped_column(String(64), primary_key=True)
     value: Mapped[Any] = mapped_column(JSON)
     updated_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow, onupdate=utcnow)
-
-
-class LoginAttempt(Base):
-    """Ein Fehlversuch (Anmelden) oder eine Registrierung, für die Ratenbegrenzung in der Datenbank (M2).
-
-    ``scope``: ``login_email``, ``login_ip`` oder ``register_ip``. ``key_hash``: HMAC-SHA256 der E-Mail bzw. IP mit dem
-    Server-Secret, damit die Tabelle weder Adressen noch IPs im Klartext hält. Alte Zeilen löscht ``ratelimit``."""
-
-    __tablename__ = "login_attempts"
-
-    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    scope: Mapped[str] = mapped_column(String(16))
-    key_hash: Mapped[str] = mapped_column(String(64))
-    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow, index=True)
-
-    __table_args__ = (
-        Index("ix_login_attempts_scope_key_created", "scope", "key_hash", "created_at"),
-    )

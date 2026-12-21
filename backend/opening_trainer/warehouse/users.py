@@ -5,9 +5,8 @@
   gelöscht und neu aufgebaut wird. Ab M1 führt SQLite die Nutzer, mit derselben ID (``local_user`` ist die Stelle,
   an der M1 die Quelle umstellt).
 - **Konten** (chess.com, später Lichess und PGN-Upload) werden frei verknüpft, ohne Nachweis.
-- **current_user()** ist die FastAPI-Abhängigkeit für Endpunkte: lokal immer der lokale Nutzer, im Server-Modus
-  (M1) der Nutzer der Sitzung im Cookie ``__Host-session``, sonst 401. ``require_session`` hängt als globale
-  Abhängigkeit an der App und verlangt die Sitzung für alle ``/api``-Pfade außer ``/api/auth/*``.
+- **current_user()** ist die FastAPI-Abhängigkeit für Endpunkte: immer der lokale Nutzer (die App hat kein Login,
+  Entscheidung des Nutzers 21.12.2026).
 - Ab M1 führt die Konten-Datenbank (``opening_trainer.accounts``) die Nutzer; der lokale Nutzer steht dort mit
   derselben ID wie in ``local-user.json``.
 """
@@ -23,12 +22,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import duckdb
-from fastapi import HTTPException, Request
 
 from .. import progress_store
-from ..accounts import api as accounts_api
-from ..accounts import config as accounts_config
-from ..accounts import sessions as accounts_sessions
 
 LOCAL_NAME = "Lokal"
 LOCAL_FILE = "local-user.json"
@@ -90,32 +85,9 @@ def local_user(path: Path | None = None) -> User:
         return user
 
 
-def current_user(request: Request = None) -> User:  # type: ignore[assignment]  # FastAPI setzt die Anfrage ein
-    """FastAPI-Abhängigkeit (``user: User = Depends(current_user)``).
-
-    Lokal (ohne Login) immer der lokale Nutzer. Im Server-Modus der Nutzer der gültigen Sitzung aus dem Cookie
-    ``__Host-session`` (je Anfrage einmal nachgeschlagen), sonst 401."""
-    if accounts_config.mode() == "local":
-        return local_user()
-    if request is None:
-        raise RuntimeError("current_user braucht im Server-Modus die Anfrage (als FastAPI-Abhängigkeit nutzen)")
-    cached = getattr(request.state, "user", None)
-    if isinstance(cached, User):
-        return cached
-    found = accounts_sessions.lookup(request.cookies.get(accounts_sessions.COOKIE_NAME))
-    if found is None:
-        raise HTTPException(401, "Anmeldung erforderlich")
-    user = User(found.user_id, found.display_name, found.created_at, found.time_zone, is_local=False)
-    request.state.user = user
-    return user
-
-
-def require_session(request: Request) -> None:
-    """Globale Abhängigkeit der App: im Server-Modus braucht jede ``/api``-Anfrage außer den öffentlichen
-    (``accounts.api.is_public``) eine gültige Sitzung. Lokal ohne Wirkung."""
-    if accounts_config.mode() == "local" or accounts_api.is_public(request.url.path):
-        return
-    current_user(request)
+def current_user() -> User:
+    """FastAPI-Abhängigkeit (``user: User = Depends(current_user)``): der lokale Nutzer."""
+    return local_user()
 
 
 def mirror_user(cur: duckdb.DuckDBPyConnection, user: User) -> uuid.UUID:

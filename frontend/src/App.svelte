@@ -1,9 +1,6 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import { router, navigate } from './lib/router.svelte';
-  import { auth, loadMe } from './lib/auth.svelte';
-  import { authRedirect } from './lib/auth-core';
-  import LoginPage from './pages/LoginPage.svelte';
+  import { router } from './lib/router.svelte';
   import Home from './pages/Home.svelte';
   import OpeningPage from './pages/OpeningPage.svelte';
   import TrainPage from './pages/TrainPage.svelte';
@@ -28,19 +25,8 @@
 
   const r = $derived(router.route);
 
-  // M2: Anmeldung nur im Server-Modus; lokal liefert /api/auth/me sofort „local“ und nichts ändert sich
-  loadMe();
-  $effect(() => {
-    const to = authRedirect(auth.status, r, location.hash);
-    if (to !== null) navigate(to);
-  });
-  // Seiten erst zeigen, wenn klar ist, ob eine Anmeldung nötig ist (sonst feuern sie Anfragen ins 401)
-  const ready = $derived(auth.status === 'local' || auth.status === 'authed');
-
   // chess.com-Name aus dem Konto-Menü: laden, bei Wechsel den Browser-Zwischenspeicher leeren, Abweichungen buchen (I5)
-  $effect(() => {
-    if (ready) untrack(() => loadProfile());
-  });
+  loadProfile();
   let lastName = '';
   $effect(() => {
     const name = profile.chesscom ?? '';
@@ -52,7 +38,7 @@
   });
   $effect(() => {
     const name = profile.chesscom;
-    if (ready && name && progress.settings.partienWeak) untrack(() => runWeakBooking(name));
+    if (name && progress.settings.partienWeak) untrack(() => runWeakBooking(name));
   });
 </script>
 
@@ -61,11 +47,7 @@
 <RestoreBanner />
 <div class="main">
 <main class="band" class:wide={r.page === 'train' || r.page === 'mixed' || r.page === 'review' || r.page === 'learn' || r.page === 'perfect' || r.page === 'play' || r.page === 'analyse' || (r.page === 'puzzles' && r.go)}>
-  {#if r.page === 'login' || auth.status === 'anon'}
-    {#if auth.status === 'anon'}<LoginPage />{/if}
-  {:else if !ready}
-    <!-- /api/auth/me läuft noch -->
-  {:else if r.page === 'home'}
+  {#if r.page === 'home'}
     <Home />
   {:else if r.page === 'opening'}
     {#key r.opening}<OpeningPage openingId={r.opening} />{/key}

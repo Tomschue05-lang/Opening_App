@@ -9,7 +9,6 @@
   import AccountMenu from './AccountMenu.svelte';
   import { progress } from '../lib/progress.svelte';
   import { dueVariations } from '../lib/progress-core';
-  import { auth } from '../lib/auth.svelte';
 
   interface Item {
     label: string;
@@ -33,8 +32,6 @@
   const active = $derived(items.find((it) => it.pages.includes(page))?.label);
   const due = $derived(dueVariations(progress).length);
   const options = $derived(items.map((it) => ({ value: it.label, label: it.label, href: it.href, disabled: !it.enabled, count: it.href === '#/review' ? due : 0 })));
-  // M2: Auf der Login-Seite nur Marke und Hell/Dunkel
-  const bare = $derived(page === 'login' || auth.status === 'anon');
   let helpOpen = $state(false);
   let helpBtn: HTMLButtonElement | undefined = $state();
 
@@ -85,7 +82,6 @@
 <header class="appbar">
   <a class="brand" href="#/"><span class="mark" aria-hidden="true"></span>Opening-Trainer</a>
 
-  {#if !bare}
   <div class="seg"><PillTabs nav label="Bereiche" value={active} {options} /></div>
 
   <div class="menu-wrap" onfocusout={onFocusOut}>
@@ -117,10 +113,8 @@
       </nav>
     {/if}
   </div>
-  {/if}
 
   <div class="right">
-    {#if !bare}
     <div class="bar-extra">{@render extra?.()}</div>
     <button
       bind:this={helpBtn}
@@ -132,9 +126,8 @@
     >
       <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" /><path d="M6.2 6.2a1.8 1.8 0 1 1 2.6 1.6c-.5.3-.8.7-.8 1.3M8 11.4v.1" /></svg>
     </button>
-    {/if}
     <ThemeToggle />
-    {#if !bare}<AccountMenu />{/if}
+    <AccountMenu />
   </div>
 </header>
 <HelpDialog bind:open={helpOpen} />
