@@ -180,7 +180,7 @@ def test_security_headers_everywhere(tmp_path):
         assert h["referrer-policy"] == "no-referrer"
         assert "camera=()" in h["permissions-policy"]
         assert "frame-ancestors 'none'" in h["content-security-policy"]
-        assert "strict-transport-security" not in h  # lokaler Modus
+        assert "strict-transport-security" not in h  # nur http auf Loopback
     csp = c.get("/").headers["content-security-policy"]
     assert "worker-src 'self' blob:" in csp and "'unsafe-eval'" not in csp
     assert "script-src 'self' 'wasm-unsafe-eval' 'sha256-" in csp
@@ -190,15 +190,6 @@ def test_security_headers_everywhere(tmp_path):
 def test_host_rejection_has_headers(client):
     r = client.get("/api/openings", headers={"Host": "evil.example"})
     assert r.status_code == 400 and r.headers["x-content-type-options"] == "nosniff"
-
-
-def test_hsts_only_in_server_mode(monkeypatch):
-    monkeypatch.setenv("OPENING_TRAINER_MODE", "server")
-    monkeypatch.setenv("OPENING_TRAINER_PUBLIC_BASE_URL", "https://trainer.example")
-    monkeypatch.setenv("OPENING_TRAINER_SECRET", "abcdefghijklmnopqrstuvwxyz0123456789ABCD")
-    monkeypatch.setenv("TRAINER_ALLOWED_HOSTS", "trainer.example")
-    c = TestClient(create_app(CONTENT_DIR, Path("nonexistent")), base_url="https://trainer.example")
-    assert "max-age=" in c.get("/healthz").headers["strict-transport-security"]
 
 
 def test_unhandled_error_is_problem_json_without_internals(caplog):
@@ -218,20 +209,3 @@ def test_unhandled_error_is_problem_json_without_internals(caplog):
     # P4 fängt zuerst: error_id ist die request_id (steht im Log-Kontext), der Stacktrace nur im Log
     assert body["error_id"] == r.headers["x-request-id"]
     assert any(rec.exc_info for rec in caplog.records)
-
-
-@pytest.mark.parametrize("env,value,msg", [
-    ("TRAINER_DOCS", "1", "TRAINER_DOCS"),
-    ("OPENING_TRAINER_SECRET", "changeme-" + "x1y2z3q4w5" * 3, "Platzhalter"),
-])
-def test_server_mode_startup_checks(monkeypatch, env, value, msg):
-    from opening_trainer.accounts import config
-
-    monkeypatch.setenv("OPENING_TRAINER_MODE", "server")
-    monkeypatch.setenv("OPENING_TRAINER_PUBLIC_BASE_URL", "https://trainer.example")
-    monkeypatch.setenv("OPENING_TRAINER_SECRET", "abcdefghijklmnopqrstuvwxyz0123456789ABCD")
-    monkeypatch.setenv("TRAINER_ALLOWED_HOSTS", "trainer.example")
-    config.check()
-    monkeypatch.setenv(env, value)
-    with pytest.raises(config.ConfigError, match=msg):
-        config.check()

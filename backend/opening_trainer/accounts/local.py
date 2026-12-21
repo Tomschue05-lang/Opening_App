@@ -1,4 +1,4 @@
-"""Der automatische Nutzer des lokalen Modus in der Konten-Datenbank.
+"""Der automatische lokale Nutzer in der Konten-Datenbank (die App hat kein Login).
 
 Seine ``user_id`` kommt aus ``<data>/local-user.json`` (L1, ``warehouse.users.local_user``); die Datei wird
 übernommen, nie neu erzeugt, solange sie existiert. ``users`` erhält eine Zeile mit derselben ID und
@@ -12,6 +12,7 @@ import uuid
 
 from sqlalchemy import select
 
+from ..warehouse import users as wh_users
 from . import db, models
 
 
@@ -20,8 +21,6 @@ class IdentityConflict(RuntimeError):
 
 
 def ensure_local_user(url: str | None = None) -> uuid.UUID:
-    from ..warehouse import users as wh_users  # spät: warehouse.users importiert dieses Paket
-
     user = wh_users.local_user()
     with db.session(url) as s:
         row = s.scalar(select(models.User).where(models.User.is_local.is_(True)))

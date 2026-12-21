@@ -9,7 +9,7 @@
   Je Halbzug zusätzlich ``tactics``: Taktik-Motive (L6), die der Zug verpasst oder zugelassen hat
   (``tactics_source``, ``tactics_version``).
 - ``POST /api/analysis/contrib``: Bewertungen aus dem Browser in ``fact_eval_contrib`` (nie ``fact_eval``), mit
-  Plausibilitätsprüfung und Rate je Nutzer. Lokal aus (403), im Server-Modus an (``OPENING_TRAINER_BROWSER_CONTRIB``).
+  Plausibilitätsprüfung und Rate je Nutzer. Standardmäßig aus (403), an mit ``OPENING_TRAINER_BROWSER_CONTRIB=1``.
 
 **Prozessmodell:** Der Worker läuft als Thread im Prozess, der das Warehouse offen hat (DuckDB: ein schreibender
 Prozess). Er startet bei ``POST /start`` und beim Hochfahren, wenn noch Jobs warten (``resume``), und endet, wenn

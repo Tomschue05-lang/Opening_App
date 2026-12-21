@@ -13,8 +13,7 @@
     "e2e": "playwright test",
     "lint": "eslint .",
     "format:check": "prettier --check .",
-    "knip": "knip",
-    "e2e:server": "playwright test -c playwright.server.config.ts"
+    "knip": "knip"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.2",

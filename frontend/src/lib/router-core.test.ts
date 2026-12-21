@@ -38,6 +38,9 @@ describe('router Meine Partien (abgeschafft)', () => {
     expect(legacyHash('#/insights')).toBeNull();
     expect(legacyHash('#/login/%2Fpartien')).toBeNull();
   });
+  it('alte Login-Adressen führen zur Startseite (Login gestrichen)', () => {
+    expect(parse('#/login/%2Fpartien')).toEqual({ page: 'home' });
+  });
 });
 
 describe('router Analyse', () => {

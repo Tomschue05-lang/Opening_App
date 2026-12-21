@@ -1,10 +1,9 @@
 <script lang="ts">
-  // Konto-Symbol oben rechts: chess.com-Profilbild, dahinter Name speichern und (nur mit Anmeldung) Abmelden.
-  import { tick, untrack } from 'svelte';
-  import { auth, logout } from '../lib/auth.svelte';
+  // Konto-Symbol oben rechts: chess.com-Profilbild, dahinter Name speichern, ändern oder entfernen.
+  import { tick } from 'svelte';
   import { router } from '../lib/router.svelte';
   import { progress, save } from '../lib/progress.svelte';
-  import { loadProfile, profile, removeChesscom, saveChesscom } from '../lib/profile.svelte';
+  import { profile, removeChesscom, saveChesscom } from '../lib/profile.svelte';
   import { runWeakBooking } from '../lib/partien-weak-sync';
   import { importBox } from '../lib/partien-store.svelte';
 
@@ -22,11 +21,6 @@
   const name = $derived(profile.chesscom);
   const form = $derived(!name || editing);
 
-  // erst laden, wenn klar ist, wer angemeldet ist
-  $effect(() => {
-    // beim Abmelden verschwindet das Menü (AppBar), nach der Anmeldung lädt es neu
-    if (auth.status === 'local' || auth.status === 'authed') untrack(() => loadProfile());
-  });
   // Seitenwechsel schließt das Menü
   $effect(() => {
     if (router.route) open = false;
@@ -120,7 +114,7 @@
     bind:this={btn}
     class="ib sm konto"
     aria-label="Konto"
-    title={name ?? auth.user?.email ?? 'Konto'}
+    title={name ?? 'Konto'}
     aria-expanded={open}
     aria-controls="acct-menu"
     onclick={toggle}
@@ -181,14 +175,6 @@
       <div class="block">
         <button class="ghost sm" onclick={load}>Partien laden (Lichess, PGN)</button>
       </div>
-
-      {#if auth.status === 'authed'}
-        <div class="block session">
-          {#if auth.user?.email}<p class="mail">{auth.user.email}</p>{/if}
-          <button class="ghost sm" onclick={() => logout()}>Abmelden</button>
-          <button class="ghost sm" onclick={() => logout(true)}>Überall abmelden</button>
-        </div>
-      {/if}
     </div>
   {/if}
 </div>
@@ -272,8 +258,7 @@
     gap: var(--s-2);
   }
   .hint,
-  .err,
-  .mail {
+  .err {
     margin: 0;
     font-size: var(--t-xs);
     color: var(--mute);
@@ -306,18 +291,5 @@
     margin-top: var(--s-3);
     padding-top: var(--s-3);
     border-top: 1px solid var(--line);
-  }
-  .session {
-    align-items: stretch;
-    gap: var(--s-0);
-  }
-  .session button {
-    justify-content: flex-start;
-  }
-  .mail {
-    padding: 0 var(--s-3) var(--s-1);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
   }
 </style>

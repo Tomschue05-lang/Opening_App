@@ -3,7 +3,7 @@
 - ``GET``/``PUT``/``DELETE /api/profile/chesscom``: Benutzername je Nutzer in ``user_settings`` der Konten-Datenbank.
 - ``GET /api/chesscom/{user}/avatar``: Profilbild über das eigene Backend (die CSP erlaubt keine fremden Bilder).
 
-Schutz vor fremden Seiten (Origin-Prüfung) und Sitzungspflicht kommen global aus ``security`` und ``app``.
+Schutz vor fremden Seiten (Origin-Prüfung) kommt global aus ``security``.
 """
 
 from __future__ import annotations
@@ -20,7 +20,6 @@ from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from . import chesscom
-from .accounts import config as accounts_config
 from .accounts import db as accounts_db
 from .accounts import local as accounts_local
 from .accounts import models
@@ -44,7 +43,7 @@ def _database() -> Iterator[Session]:
     try:
         with accounts_db.session() as s:
             yield s
-    except Exception as e:  # lokal läuft die App auch ohne Konten-Datenbank (M1)
+    except Exception as e:  # die App läuft auch ohne Konten-Datenbank (M1)
         log.warning("Konten-Datenbank nicht verfügbar", exc_info=True)
         raise HTTPException(503, "Die Konten-Datenbank ist nicht verfügbar") from e
 
@@ -70,8 +69,7 @@ def put_chesscom_profile(req: ChesscomProfile, user: CurrentUser) -> dict[str, s
     except chesscom.ChesscomError as e:
         raise HTTPException(502, str(e)) from e
     with _database() as s:
-        if accounts_config.mode() == "local":
-            accounts_local.ensure_local_user()  # Fremdschlüssel: der lokale Nutzer muss in users stehen
+        accounts_local.ensure_local_user()  # Fremdschlüssel: der lokale Nutzer muss in users stehen
         row = s.get(models.UserSetting, (user.user_id, SETTING_KEY))
         if row is None:
             s.add(models.UserSetting(user_id=user.user_id, key=SETTING_KEY, value=name))

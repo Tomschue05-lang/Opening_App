@@ -1,6 +1,6 @@
 """Strukturiertes Logging, Request-Log und Fehlertracking ohne personenbezogene Daten (P4).
 
-- ``configure()``: JSON-Zeilen im Server-Modus (``OPENING_TRAINER_MODE=server``), lokal lesbarer Text.
+- ``configure()``: lesbarer Text, JSON-Zeilen mit ``OPENING_TRAINER_LOG_FORMAT=json`` (z. B. im Container).
 - ``RequestLogMiddleware`` (reine ASGI-Middleware): je Anfrage eine Zeile mit Methode, Pfad-Template
   (``/api/chesscom/{username}/games`` statt des echten Pfads), Status, Dauer in ms und ``request_id``.
   ``X-Request-ID`` wird übernommen, wenn gültig, sonst erzeugt; die Antwort trägt ihn immer.
@@ -23,7 +23,7 @@ from datetime import UTC, datetime
 
 from fastapi import FastAPI
 
-MODE_ENV = "OPENING_TRAINER_MODE"
+FORMAT_ENV = "OPENING_TRAINER_LOG_FORMAT"
 LEVEL_ENV = "OPENING_TRAINER_LOG_LEVEL"
 REQUEST_ID_HEADER = "x-request-id"
 _VALID_REQUEST_ID = re.compile(r"[A-Za-z0-9_-]{8,64}")
@@ -74,16 +74,16 @@ class TextFormatter(logging.Formatter):
         return line
 
 
-def is_server_mode() -> bool:
-    return (os.environ.get(MODE_ENV) or "local").strip().lower() == "server"
+def json_logs() -> bool:
+    return (os.environ.get(FORMAT_ENV) or "text").strip().lower() == "json"
 
 
 def configure() -> None:
-    """Hängt (einmal) einen Handler an den Root-Logger; das Format folgt der Betriebsart."""
+    """Hängt (einmal) einen Handler an den Root-Logger; das Format folgt ``OPENING_TRAINER_LOG_FORMAT``."""
     root = logging.getLogger()
     level = os.environ.get(LEVEL_ENV, "INFO").upper()
     root.setLevel(level if level in logging.getLevelNamesMapping() else "INFO")
-    formatter: logging.Formatter = JsonFormatter() if is_server_mode() else TextFormatter()
+    formatter: logging.Formatter = JsonFormatter() if json_logs() else TextFormatter()
     for h in root.handlers:
         if getattr(h, _HANDLER_MARK, False):
             h.setFormatter(formatter)
