@@ -4,17 +4,16 @@
   import { toApiError } from '../lib/api';
   import { insightsApi, type WarehouseAccount } from '../lib/insights-api';
   import { CC_NAME_RE, pollSync, syncErrorText, syncLabel, syncPercent, type CcStatus } from '../lib/insights-games';
+  import { profile } from '../lib/profile.svelte';
 
   let { accounts = [], onimported }: { accounts?: WarehouseAccount[]; onimported: () => void } = $props();
 
   let name = $state('');
-  let prefilled = false;
+  let typed = false;
+  // Vorbelegt mit dem Namen aus dem Konto-Menü, sonst mit dem schon importierten Konto
   $effect(() => {
-    const known = accounts.find((a) => a.platform === 'chesscom')?.username;
-    if (known && !prefilled && !name) {
-      name = known;
-      prefilled = true;
-    }
+    const known = profile.chesscom ?? accounts.find((a) => a.platform === 'chesscom')?.username;
+    if (known && !typed) name = known;
   });
 
   let busy = $state(false);
@@ -49,7 +48,7 @@
 <form class="src" onsubmit={start}>
   <label for="ins-cc">chess.com</label>
   <div class="line">
-    <input id="ins-cc" bind:value={name} placeholder="chess.com-Name" autocomplete="off" spellcheck="false" disabled={busy} />
+    <input id="ins-cc" bind:value={name} oninput={() => (typed = true)} placeholder="chess.com-Name" autocomplete="off" spellcheck="false" disabled={busy} />
     <button class="pri" disabled={busy || !name.trim()}>{busy ? 'Lädt …' : 'Abrufen'}</button>
   </div>
   {#if busy && pct !== null}

@@ -193,8 +193,8 @@
 {#if !game || !n}
   <section class="empty">
     <h2>Keine Partie zum Analysieren</h2>
-    <p>Spiele eine Partie gegen Maia oder öffne eine aus „Meine Partien“.</p>
-    <div class="go-on"><a class="btn pri" href="#/play">Gegen Maia spielen</a><a class="btn" href="#/partien">Meine Partien</a></div>
+    <p>Spiele eine Partie gegen Maia oder öffne eine aus „Insights“.</p>
+    <div class="go-on"><a class="btn pri" href="#/play">Gegen Maia spielen</a><a class="btn" href="#/insights">Insights</a></div>
   </section>
 {:else}
   <div class="ana">

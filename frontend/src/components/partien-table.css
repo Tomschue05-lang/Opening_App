@@ -1,0 +1,106 @@
+/* Tabellen im Insights-Abschnitt „Repertoire“; unter 760px werden die Zeilen zu Karten. */
+.pt {
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  overflow-x: auto;
+  background: var(--panel);
+}
+.pt table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-base);
+}
+.pt th,
+.pt td {
+  text-align: left;
+  padding: var(--s-3) var(--s-4);
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.pt tbody tr:last-child td {
+  border-bottom: 0;
+}
+.pt th {
+  font-weight: 600;
+  font-size: var(--t-xs);
+  color: var(--mute);
+  white-space: nowrap;
+}
+.pt th button {
+  border-radius: var(--r-xs);
+}
+.pt th button:hover {
+  color: var(--ink);
+}
+.pt .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.pt small {
+  margin-left: var(--s-2);
+  color: var(--mute);
+  font-size: var(--t-xs);
+}
+.pt .mute {
+  color: var(--mute);
+}
+.pt td.name {
+  min-width: 11rem;
+}
+.pt .name > * {
+  vertical-align: middle;
+}
+.pt .name .dot {
+  margin-right: var(--s-3);
+  vertical-align: middle;
+}
+.pt td a:not(.btn) {
+  color: var(--acc);
+  text-underline-offset: 0.2em;
+}
+@media (max-width: 760px) {
+  .pt {
+    border: 0;
+    background: none;
+    overflow: visible;
+  }
+  .pt table,
+  .pt tbody {
+    display: block;
+  }
+  .pt thead {
+    position: absolute;
+    left: -999rem; /* nur für Screenreader; Sortierung steht in der Reihenfolge */
+  }
+  .pt tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-1) var(--s-3);
+    padding: var(--s-3) var(--s-4);
+    margin-bottom: var(--s-3);
+    border: 1px solid var(--line);
+    border-radius: var(--r-l);
+    background: var(--panel);
+  }
+  .pt td {
+    display: block;
+    padding: 0;
+    border: 0;
+    text-align: left !important;
+  }
+  .pt td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: var(--t-xs);
+    color: var(--mute);
+  }
+  .pt td.name {
+    grid-column: 1 / -1;
+    min-width: 0;
+    font-weight: 600;
+  }
+  .pt td.name::before {
+    display: none;
+  }
+}

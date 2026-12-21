@@ -91,7 +91,9 @@ ant auth login               # oder: export ANTHROPIC_API_KEY=…
 API: `GET /api/chat/status` (beide Anbieter), `POST /api/chat` (`{messages, context, provider}`, Antwort als NDJSON),
 `POST /api/chat/warmup`. Beschreibung in `backend/opening_trainer/llm.py`.
 
-## Meine Partien (chess.com)
+## Eigene Partien (chess.com)
+
+Den chess.com-Namen trägt man oben rechts beim Konto-Symbol ein. Unter „Insights“, Abschnitt „Repertoire“, stehen dann die Abweichungen vom Repertoire, die Genauigkeit im Opening und die letzten Partien. Neue Partien holt die App höchstens alle 10 Minuten.
 
 Das Backend kann die öffentlichen Partien eines chess.com-Kontos laden und Openings zuordnen. Es braucht nur den Benutzernamen, kein Login. Abgerufen wird ausschließlich `https://api.chess.com/pub/player/<name>/…`, nacheinander und mit dem neutralen User-Agent `opening-trainer`.
 
@@ -102,7 +104,7 @@ Das Backend kann die öffentlichen Partien eines chess.com-Kontos laden und Open
 
 ### Alle Partien einmal analysieren
 
-Die Genauigkeit im Opening wird je Partie einmal gerechnet und dauerhaft in `<Zwischenspeicher>/<name>/analysis.json` gespeichert (`GET`/`POST /api/chesscom/<name>/analysis`). Die Seite „Meine Partien“ nutzt diese Ergebnisse und rechnet im Browser nur, was noch fehlt. Alles auf einmal, ohne Browser:
+Die Genauigkeit im Opening wird je Partie einmal gerechnet und dauerhaft in `<Zwischenspeicher>/<name>/analysis.json` gespeichert (`GET`/`POST /api/chesscom/<name>/analysis`). Der Abschnitt „Repertoire“ der Insights nutzt diese Ergebnisse und rechnet im Browser nur, was noch fehlt. Alles auf einmal, ohne Browser:
 
 ```bash
 cd frontend && npm install && cd ..   # einmalig: Stockfish (WASM) aus dem npm-Paket
@@ -117,8 +119,8 @@ uv run trainer chesscom-analyze <name>
 ### Data-Warehouse (DuckDB)
 
 Alle Partien und Halbzüge landen zusätzlich in `data/warehouse.duckdb` (Ordner wie beim Fortschritt über
-`OPENING_TRAINER_DATA`), als Sternschema für spätere Auswertungen (Insights). Nach jedem erfolgreichen Laden unter
-„Meine Partien“ importiert die App das Konto im Hintergrund. Von Hand:
+`OPENING_TRAINER_DATA`), als Sternschema für spätere Auswertungen (Insights). Nach jedem erfolgreichen Laden der
+chess.com-Partien importiert die App das Konto im Hintergrund. Von Hand:
 
 ```bash
 uv run trainer warehouse import               # alle chess.com-Konten im Zwischenspeicher

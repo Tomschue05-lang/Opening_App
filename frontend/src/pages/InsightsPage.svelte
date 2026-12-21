@@ -1,7 +1,15 @@
+<script lang="ts" module>
+  type Section = 'openings' | 'muster' | 'engine' | 'repertoire';
+  // Gemerkt, damit man nach „Zur Analyse“ oder „Üben“ wieder im selben Abschnitt landet
+  let lastSection: Section | undefined;
+</script>
+
 <script lang="ts">
   // Insights (L9): Auswertung der eigenen Partien aus dem Warehouse. Filter stehen in der Adresse (teilbar, Zurück
-  // stellt sie wieder her). Übersicht: Kennzahlen, Abschnitte als Tabs (Openings, Muster, Engine-Analyse).
+  // stellt sie wieder her). Übersicht: Kennzahlen, Abschnitte als Tabs (Openings, Muster, Engine-Analyse, Repertoire).
+  // „Repertoire“ liest die chess.com-Partien des gespeicherten Namens direkt (RepertoireTab), auch ohne Warehouse.
   // Mit `opening`: Drill-down auf ein Opening mit Winrate nach Elo-Abstand, Tageszeit, Wochentag und Länge.
+  import { onDestroy, untrack } from 'svelte';
   import { api, toApiError, type ApiError, type OpeningOverview } from '../lib/api';
   import { navigate } from '../lib/router.svelte';
   import { pushInsights } from '../lib/insights-nav';
@@ -15,6 +23,10 @@
   import InsightsImport from '../components/InsightsImport.svelte';
   import InsightsGames from '../components/InsightsGames.svelte';
   import WinrateChart from '../components/WinrateChart.svelte';
+  import RepertoireTab from '../components/RepertoireTab.svelte';
+  import { gamesFor, LOAD_MONTHS, totals } from '../lib/partien-core';
+  import { loadGames, partien, syncWarehouse } from '../lib/partien-store.svelte';
+  import { loadProfile, profile } from '../lib/profile.svelte';
 
   let { query, opening, color }: { query: string; opening?: string; color?: Color } = $props();
 
@@ -38,7 +50,24 @@
       .catch((e) => !ac.signal.aborted && (accErr = toApiError(e)));
     return () => ac.abort();
   });
-  const noGames = $derived(accounts !== null && accounts.reduce((n, a) => n + a.games, 0) === 0);
+  const stored = $derived(accounts?.reduce((n, a) => n + a.games, 0));
+  const noGames = $derived(stored === 0);
+
+  // ── Automatischer Abgleich, wenn ein chess.com-Name gespeichert ist (je höchstens alle 10 Minuten, still)
+  loadProfile();
+  let dead = false;
+  onDestroy(() => (dead = true));
+  async function autoSync(name: string, months: number) {
+    await loadGames(name, months); // zuerst: füllt den Zwischenspeicher, den auch das Warehouse liest
+    if (dead || !(await syncWarehouse(name, () => dead)) || dead) return;
+    // Nur neu laden, wenn wirklich Partien dazugekommen sind (sonst flackern die Zahlen)
+    const now = await insightsApi.accounts().catch(() => null);
+    if (!dead && now && now.reduce((n, a) => n + a.games, 0) !== stored) refresh();
+  }
+  $effect(() => {
+    const [name, months] = [profile.chesscom, LOAD_MONTHS[f.period]];
+    if (name) untrack(() => autoSync(name, months));
+  });
 
   // ── Repertoire (für „Üben“)
   let repertoire = $state<OpeningOverview[]>([]);
@@ -68,11 +97,16 @@
   });
 
   // ── Abschnitte der Übersicht
-  type Section = 'openings' | 'muster' | 'engine';
-  let section = $state<Section>('openings');
+  let section = $state(lastSection);
+  // Ohne Warehouse-Partien, aber mit Name: direkt zum Abschnitt, der schon etwas zeigen kann
+  $effect(() => {
+    if (!section && noGames && profile.chesscom) section = 'repertoire';
+  });
+  const shown = $derived<Section>(section ?? 'openings');
+  const pick = (s: Section | undefined) => (section = lastSection = s);
 
   // ── Winrate je Bezug: Übersicht im Abschnitt „Muster“, im Detail immer (mit Opening-Filter)
-  const wantWinrate = $derived(!!detail || section === 'muster');
+  const wantWinrate = $derived(!!detail || shown === 'muster');
   const wrParams = $derived(apiParams(f, new Date(), detail ? { color: detail.color, opening: detail.name } : {}).toString());
   let winrate = $state<Partial<Record<WinrateBy, WinrateResponse>>>({});
   let wrLoading = $state(false);
@@ -128,12 +162,17 @@
   let showImport = $state(false);
   const sideName = (c: Color) => (c === 'w' ? 'Weiß' : 'Schwarz');
   const games = (n: number) => `${n} ${n === 1 ? 'Partie' : 'Partien'}`;
+  // ── Kennzahlen im Abschnitt „Repertoire“: aus den chess.com-Partien, mit Weiß/Schwarz
+  const rep = $derived(!detail && shown === 'repertoire' && !!profile.chesscom);
+  const repTot = $derived(partien.loaded || partien.games.length ? totals(gamesFor(partien.games, f)) : undefined);
+  const repCounts = $derived<Counts | undefined>(repTot && { games: repTot.games, wins: repTot.win, draws: repTot.draw, losses: repTot.loss, score: repTot.games ? repTot.score / 100 : null });
+  const bySide = (k: string, s: { games: number; score: number } | undefined) => ({ k, v: s?.games ? `${fmtPct(s.score / 100)} · ${s.games}` : '–', title: 'Gewinnquote · Partien', thin: isThin(s?.games ?? 0) });
   // Das Importfeld bleibt offen, damit „Fertig: n neue Partien“ lesbar bleibt; die Daten laden neu.
   const imported = refresh;
 </script>
 
 {#snippet kpis(c: Counts | undefined, extra: { k: string; v: string; title?: string; thin?: boolean }[])}
-  <section class="kpis" aria-label="Kennzahlen" class:dim={loading} class:detail={!!detail}>
+  <section class="kpis" aria-label="Kennzahlen" class:dim={loading && !rep} class:wide-wdl={extra.length !== 1}>
     <div class="kpi">
       <span class="k">Partien</span>
       {#if c}<strong class="num">{c.games.toLocaleString('de-DE')}</strong>{:else}<span class="skel line"></span>{/if}
@@ -160,6 +199,15 @@
   </section>
 {/snippet}
 
+{#snippet empty()}
+  <section class="empty enter" aria-labelledby="ins-empty">
+    <h2 id="ins-empty">Noch keine Partien</h2>
+    <p class="mute">Lade deine Partien, dann siehst du, mit welchen Openings du punktest.</p>
+    {#if !profile.chesscom}<p class="mute">Deinen chess.com-Namen trägst du oben rechts beim Konto-Symbol ein.</p>{/if}
+    <InsightsImport accounts={accounts ?? []} onimported={imported} />
+  </section>
+{/snippet}
+
 {#snippet charts()}
   {#if wrErr}
     <ErrorNotice text={wrErr.message} hint={wrErr.detail} onretry={refresh} />
@@ -182,21 +230,17 @@
 <div class="ins" class:detail={!!detail}>
   <h1 class="sr-only">Insights{detail ? `: ${detail.name}` : ''}</h1>
 
-  {#if accErr}
+  {#if accErr && (detail || !profile.chesscom)}
     <ErrorNotice text={accErr.message} hint={accErr.detail} onretry={refresh} />
-  {:else if noGames}
-    <section class="empty enter" aria-labelledby="ins-empty">
-      <h2 id="ins-empty">Noch keine Partien</h2>
-      <p class="mute">Lade deine Partien, dann siehst du, mit welchen Openings du punktest.</p>
-      <InsightsImport onimported={imported} />
-    </section>
-  {:else if accounts}
+  {:else if noGames && (detail || (profile.ready && !profile.chesscom))}
+    {@render empty()}
+  {:else if accounts || accErr}
     <div class="top">
-      <InsightsFilters filters={f} {accounts} onchange={setFilters} />
+      <InsightsFilters filters={f} accounts={accounts ?? []} onchange={setFilters} />
       <button type="button" class="ghost sm" aria-expanded={showImport} aria-controls="ins-import" onclick={() => (showImport = !showImport)}>Partien laden</button>
     </div>
     {#if showImport}
-      <section id="ins-import" class="importbox enter" aria-label="Partien laden"><InsightsImport {accounts} onimported={imported} /></section>
+      <section id="ins-import" class="importbox enter" aria-label="Partien laden"><InsightsImport accounts={accounts ?? []} onimported={imported} /></section>
     {/if}
 
     {#if detail}
@@ -230,40 +274,49 @@
         {#if detail && row}<InsightsGames filters={f} {detail} reload={reload} />{/if}
       {/if}
     {:else}
-      {#if err}
-        <ErrorNotice text={err.message} hint={err.detail} onretry={refresh} />
-      {:else if data && data.total.games === 0}
-        <div class="none enter">
-          <p>Keine Partien für diese Filter.</p>
-          <button type="button" class="sm" onclick={() => setFilters({ ...DEFAULT_FILTERS })}>Filter zurücksetzen</button>
-        </div>
-      {:else}
+      {#if rep}
+        {@render kpis(repCounts, [bySide('Mit Weiß', repTot?.white), bySide('Mit Schwarz', repTot?.black)])}
+      {:else if !accErr && !err && !noGames && data?.total.games !== 0}
         {@render kpis(data?.total, [{ k: 'Openings', v: String(data?.openings.length ?? 0) }])}
-        <PillTabs tabs="ins" label="Abschnitte" bind:value={section} options={[
-          { value: 'openings', label: 'Openings' },
-          { value: 'muster', label: 'Muster' },
-          { value: 'engine', label: 'Engine-Analyse' },
-        ]} />
-        <div id="ins-panel" class="body" class:scroll={section === 'openings'} role="tabpanel" aria-labelledby="ins-tab-{section}">
-          {#if section === 'openings'}
-            {#if data}
-              <div class="enter" class:dim={loading}><InsightsTable rows={data.openings} filters={f} /></div>
-            {:else}
-              <div class="skel tbl"></div>
-            {/if}
-          {:else if section === 'muster'}
-            {@render charts()}
-          {:else}
-            <ul class="soon enter">
-              <li><strong>Zugklassen</strong><span>Beste Züge, Ungenauigkeiten, Fehler, Patzer</span></li>
-              <li><strong>Taktik</strong><span>Verpasste und übersehene Motive</span></li>
-              <li><strong>Endspiele</strong><span>Verwerten und Halten je Typ</span></li>
-              <li><strong>Struktur und Zeit</strong><span>Bauern, Entwicklung, Zeitnot</span></li>
-            </ul>
-            <p class="note">Kommt, sobald die Engine deine Partien analysiert hat.</p>
-          {/if}
-        </div>
       {/if}
+      <PillTabs tabs="ins" label="Abschnitte" bind:value={() => shown, pick} options={[
+        { value: 'openings', label: 'Openings' },
+        { value: 'muster', label: 'Muster' },
+        { value: 'engine', label: 'Engine-Analyse' },
+        { value: 'repertoire', label: 'Repertoire' },
+      ]} />
+      <div id="ins-panel" class="body" class:scroll={shown === 'openings' || shown === 'repertoire' || noGames} role="tabpanel" aria-labelledby="ins-tab-{shown}">
+        {#if shown === 'repertoire'}
+          <RepertoireTab filters={f} openings={repertoire} />
+        {:else if accErr}
+          <ErrorNotice text={accErr.message} hint={accErr.detail} onretry={refresh} />
+        {:else if noGames}
+          {@render empty()}
+        {:else if err}
+          <ErrorNotice text={err.message} hint={err.detail} onretry={refresh} />
+        {:else if data && data.total.games === 0}
+          <div class="none enter">
+            <p>Keine Partien für diese Filter.</p>
+            <button type="button" class="sm" onclick={() => setFilters({ ...DEFAULT_FILTERS })}>Filter zurücksetzen</button>
+          </div>
+        {:else if shown === 'openings'}
+          {#if data}
+            <div class="enter" class:dim={loading}><InsightsTable rows={data.openings} filters={f} /></div>
+          {:else}
+            <div class="skel tbl"></div>
+          {/if}
+        {:else if shown === 'muster'}
+          {@render charts()}
+        {:else}
+          <ul class="soon enter">
+            <li><strong>Zugklassen</strong><span>Beste Züge, Ungenauigkeiten, Fehler, Patzer</span></li>
+            <li><strong>Taktik</strong><span>Verpasste und übersehene Motive</span></li>
+            <li><strong>Endspiele</strong><span>Verwerten und Halten je Typ</span></li>
+            <li><strong>Struktur und Zeit</strong><span>Bauern, Entwicklung, Zeitnot</span></li>
+          </ul>
+          <p class="note">Kommt, sobald die Engine deine Partien analysiert hat.</p>
+        {/if}
+      </div>
     {/if}
   {:else}
     <div class="skel bar1"></div>
@@ -301,6 +354,9 @@
       min-height: 0;
       display: flex;
       flex-direction: column;
+    }
+    .body.scroll > :global(*) {
+      flex-shrink: 0;
     }
     .body.scroll {
       overflow-y: auto;
@@ -536,7 +592,7 @@
       grid-auto-flow: row;
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .kpis.detail .wdl {
+    .kpis.wide-wdl .wdl {
       grid-column: span 2;
     }
     .wdl .k {

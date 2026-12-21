@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import { router, navigate } from './lib/router.svelte';
   import { auth, loadMe } from './lib/auth.svelte';
   import { authRedirect } from './lib/auth-core';
@@ -7,7 +8,6 @@
   import OpeningPage from './pages/OpeningPage.svelte';
   import TrainPage from './pages/TrainPage.svelte';
   import OverviewPage from './pages/OverviewPage.svelte';
-  import Partien from './pages/Partien.svelte';
   import AnalysePage from './pages/AnalysePage.svelte';
   import PlayPage from './pages/PlayPage.svelte';
   import RatingPage from './pages/RatingPage.svelte';
@@ -19,6 +19,10 @@
   import AppBar from './components/AppBar.svelte';
   import StreakFlames from './components/StreakFlames.svelte';
   import { startStreak } from './lib/streak.svelte';
+  import { loadProfile, profile } from './lib/profile.svelte';
+  import { forgetPartien } from './lib/partien-store.svelte';
+  import { runWeakBooking } from './lib/partien-weak-sync';
+  import { progress } from './lib/progress.svelte';
 
   startStreak();
 
@@ -32,6 +36,24 @@
   });
   // Seiten erst zeigen, wenn klar ist, ob eine Anmeldung nötig ist (sonst feuern sie Anfragen ins 401)
   const ready = $derived(auth.status === 'local' || auth.status === 'authed');
+
+  // chess.com-Name aus dem Konto-Menü: laden, bei Wechsel den Browser-Zwischenspeicher leeren, Abweichungen buchen (I5)
+  $effect(() => {
+    if (ready) untrack(() => loadProfile());
+  });
+  let lastName = '';
+  $effect(() => {
+    const name = profile.chesscom ?? '';
+    if (lastName && lastName.toLowerCase() !== name.toLowerCase()) {
+      const old = lastName;
+      untrack(() => forgetPartien(old));
+    }
+    lastName = name;
+  });
+  $effect(() => {
+    const name = profile.chesscom;
+    if (ready && name && progress.settings.partienWeak) untrack(() => runWeakBooking(name));
+  });
 </script>
 
 <div class="shell">
@@ -59,8 +81,6 @@
     {#key r.opening ?? ''}<TrainPage learn openingId={r.opening} />{/key}
   {:else if r.page === 'perfect'}
     {#key `p:${r.openings.join(',')}`}<TrainPage perfect={r.openings} />{/key}
-  {:else if r.page === 'partien'}
-    <Partien />
   {:else if r.page === 'play'}
     <PlayPage />
   {:else if r.page === 'analyse'}

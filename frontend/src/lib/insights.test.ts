@@ -90,7 +90,7 @@ describe('Router und Übergang', () => {
     expect(parse('#/insights/o/w/%E0%A4%A')).toEqual({ page: 'home' });
   });
   it('eigener Bereich, Opening eine Ebene tiefer', () => {
-    expect(direction({ page: 'partien' }, { page: 'insights', query: '' })).toBe('tab');
+    expect(direction({ page: 'play' }, { page: 'insights', query: '' })).toBe('tab');
     expect(direction({ page: 'insights', query: '' }, { page: 'insight', color: 'w', opening: 'a', query: '' })).toBe('forward');
     expect(direction({ page: 'insight', color: 'w', opening: 'a', query: '' }, { page: 'insights', query: '' })).toBe('back');
   });

@@ -1,4 +1,4 @@
-// Letzte Antworten für „Meine Partien“ im Browser (I18): sofort anzeigen, dann im Hintergrund mit ETag prüfen.
+// Letzte Antworten zu den chess.com-Partien im Browser (I18): sofort anzeigen, dann im Hintergrund mit ETag prüfen.
 // IndexedDB, weil die Partien für localStorage zu groß sind. Ohne IndexedDB (Tests, privates Fenster) im Speicher.
 
 export const CACHE_VERSION = 1;

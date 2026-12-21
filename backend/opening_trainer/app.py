@@ -19,7 +19,7 @@ from pydantic import BaseModel, Field, field_validator
 
 from . import accuracy as acc_store
 from . import chesscom, chesscom_cache, custom_lines, llm, maia, progress_store, security
-from . import about, health, insights_api, logging_setup, warehouse
+from . import about, health, insights_api, logging_setup, profile_api, warehouse
 from .accounts import api as accounts_api
 from .accounts import auth as accounts_auth
 from .accounts import config as accounts_config
@@ -179,6 +179,7 @@ def create_app(
     app.include_router(about.router)
     app.include_router(health.router)  # /readyz (P4)
     app.include_router(progress_store.router)
+    app.include_router(profile_api.router)  # /api/profile/chesscom, Profilbild
     app.include_router(insights_api.router)
     app.include_router(wh_api.router)
     app.include_router(analysis_api.router)  # L4: /api/analysis/*

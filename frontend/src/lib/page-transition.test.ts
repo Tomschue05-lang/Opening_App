@@ -5,7 +5,11 @@ const { direction } = await import('./page-transition');
 describe('direction', () => {
   it('Tab ↔ Tab überblendet', () => {
     expect(direction({ page: 'home' }, { page: 'rating' })).toBe('tab');
-    expect(direction({ page: 'play' }, { page: 'partien' })).toBe('tab');
+    expect(direction({ page: 'play' }, { page: 'insights', query: '' })).toBe('tab');
+  });
+  it('Analyse gehört zu Insights', () => {
+    expect(direction({ page: 'insights', query: '' }, { page: 'analyse' })).toBe('forward');
+    expect(direction({ page: 'analyse' }, { page: 'insight', color: 'w', opening: 'a', query: '' })).toBe('back');
   });
   it('tiefer = forward, höher = back', () => {
     expect(direction({ page: 'home' }, { page: 'opening', opening: 'a' })).toBe('forward');
