@@ -10,7 +10,7 @@ Wunsch des Nutzers (19.12.2026): Man verbindet sein **chess.com-Konto**, und die
 
 ### 13.1 Verbinden
 - **Nur der Benutzername**, kein Login und kein Passwort: chess.com stellt Partien über die öffentliche API bereit (`https://api.chess.com/pub/player/<name>/games/archives`, danach ein Archiv pro Monat mit PGN, Ergebnis, Zeitkontrolle, Elo und, falls die Partie bei chess.com analysiert wurde, `accuracies`).
-- **Konto-Symbol** ganz rechts in der App-Leiste, mit dem chess.com-Profilbild (ohne Bild der Anfangsbuchstabe, ohne Name ein Personen-Symbol). Im Menü den Namen speichern, ändern oder entfernen; er wird geprüft (existiert das Konto?), je Nutzer im Backend und im Browser gespeichert. „Entfernen“ löscht den Namen und die Zwischenspeicher im Browser, geladene Partien bleiben. Das Profilbild holt das Backend (die CSP erlaubt keine fremden Bilder).
+- **Konto-Symbol** ganz rechts in der App-Leiste, mit dem chess.com-Profilbild (ohne Bild der Anfangsbuchstabe, ohne Name ein Personen-Symbol). Im Menü den Namen speichern, ändern oder entfernen; er wird geprüft (existiert das Konto?), beim lokalen Nutzer im Backend (`user_settings`) und im Browser gespeichert. „Entfernen“ löscht den Namen und die Zwischenspeicher im Browser, geladene Partien bleiben. Das Profilbild holt das Backend (die CSP erlaubt keine fremden Bilder).
 - Im selben Menü: Schalter „Fehler aus meinen Partien üben“ und „Partien laden“ (Lichess, PGN-Datei, chess.com).
 - **Datenschutz:** Es werden nur öffentliche Partien gelesen. Nichts verlässt den Rechner außer den Anfragen an chess.com. Der Benutzername kommt nicht ins Repo.
 
