@@ -1,5 +1,5 @@
 import { Chess } from 'chess.js';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { describeWrongMove, fenAfter, fmtPawns, materialLoss } from './wrong-move';
 
 const pos = (...san: string[]) => {
@@ -87,5 +87,60 @@ describe('materialLoss', () => {
   it('Schlagen und Zurückschlagen ist ausgeglichen', () => {
     const fen = pos('e4', 'd5');
     expect(materialLoss(fen, ['e4d5', 'd8d5'], 'b').net).toBe(0);
+  });
+});
+
+describe('requestWrongMove (Engine gemockt)', () => {
+  const fen = pos('e4', 'e5', 'Nf3', 'd6');
+  const bad = { fen: '', lines: [{ score: { cp: -250 }, pv: ['d8g5'], depth: 12 }], depth: 12, done: true };
+
+  async function load(analyse: (fen: string, o: { movetime?: number }, cb: (a: unknown) => void) => void, cached: () => unknown = () => undefined) {
+    vi.resetModules();
+    vi.doMock('./engine', async (orig) => ({
+      ...(await orig<typeof import('./engine')>()),
+      engine: { failed: false, analyse, cached },
+    }));
+    return import('./wrong-move');
+  }
+
+  it('eine Suche, Budget insgesamt höchstens 400 ms', async () => {
+    const times: number[] = [];
+    const m = await load(
+      (_f, o, cb) => {
+        times.push(o.movetime ?? 0);
+        cb(bad);
+      },
+      () => ({ lines: [{ score: { cp: 40 }, pv: [], depth: 10 }] }),
+    );
+    const r = await m.requestWrongMove(fen, 'f3g5', 'g1f3');
+    expect(times).toEqual([400]);
+    expect(r?.kind).toBe('bad');
+  });
+
+  it('ohne Cache teilen sich beide Suchen das Budget', async () => {
+    const times: number[] = [];
+    const m = await load((_f, o, cb) => {
+      times.push(o.movetime ?? 0);
+      cb(bad);
+    });
+    await m.requestWrongMove(fen, 'f3g5', 'g1f3');
+    expect(times.reduce((a, b) => a + b, 0)).toBeLessThanOrEqual(400);
+  });
+
+  it('verdrängte Suche wird einmal wiederholt', async () => {
+    let n = 0;
+    const m = await load(
+      (_f, _o, cb) => cb(n++ === 0 ? { fen: '', lines: [], depth: 0, done: true, aborted: true } : bad),
+      () => ({ lines: [{ score: { cp: 40 }, pv: [], depth: 10 }] }),
+    );
+    const r = await m.requestWrongMove(fen, 'f3g5', 'g1f3');
+    expect(n).toBe(2);
+    expect(r?.arrow).toBeDefined();
+  });
+
+  it('zweimal abgebrochen: Kurzform ohne Pfeil', async () => {
+    const m = await load((_f, _o, cb) => cb({ fen: '', lines: [], depth: 0, done: true, aborted: true }));
+    const r = await m.requestWrongMove(fen, 'f3g5', 'g1f3');
+    expect(r).toEqual({ kind: 'bad', text: 'Schwächer als der Zug der Linie.' });
   });
 });
