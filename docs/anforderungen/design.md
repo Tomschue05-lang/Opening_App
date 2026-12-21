@@ -205,4 +205,5 @@ Wunsch des Nutzers: Alle Komponenten gleich aufgebaut, besonders Buttons (gleich
 - **N1a ✅ (in `main`):** Buttons in einer Quelle in `app.css`: Textbuttons sind Pillen (Standard m = `--ctl-m` 2.75rem, `.sm` = `--ctl-s` 2.25rem, `.lg` = `--ctl-l` 3rem), **Icon-Buttons (`.ib`) quadratisch mit `--r-s`**, Varianten primär (`.pri`), sekundär, `.ghost`. Zustände hover, active (96 %), focus-visible, disabled. **Brotkrumen entfallen**; auf Unter-Openings steht „Teil von …“ (N1c).
 - **Neue Tokens:** `--ctl-s/m/l` (Höhen), `--dur-1…4` (140/220/380/500 ms), `--ease-out`, `--ease-in-out`, `--spring`, `--spring-soft`, `--focus` (Fokusring, = `--plan`) und `--focus-w`.
 - **N2 ✅:** Seitenwechsel per View Transitions (`lib/page-transition.ts`), bei reduzierter Bewegung sofort.
-- **N1b 🟡 auf `feature/n1b-train-play`:** Trainings- und Spielseite, noch nicht in `main`.
+- **N1b ✅:** Trainings- und Spielseite.
+- **N3 ✅:** restliche Tokens `--flame-core`, `--font-mono`, Abstände `--s-0`, `--s-1h`, `--s-2h`, `--s-3h`, `--s-4h`; aktiver Zustand von Filter-Pillen und Schaltern über `aria-pressed` in der Button-Basis; Breakpoints auf 600/760/1024/1100 vereinheitlicht (offen: AppBar 900, Meine Partien 960).
