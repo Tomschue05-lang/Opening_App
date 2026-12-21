@@ -1,6 +1,6 @@
 <script lang="ts">
   // Insights (L9): Auswertung der eigenen Partien aus dem Warehouse. Filter stehen in der Adresse (teilbar, Zurück
-  // stellt sie wieder her). Übersicht: Kennzahlen, Abschnitte als Tabs (Openings, Muster, Engine-Analyse).
+  // stellt sie wieder her). Übersicht: Kennzahlen, Abschnitte als Tabs (Openings, Muster, Taktik, Spielweise, Engine-Analyse).
   // Mit `opening`: Drill-down auf ein Opening mit Winrate nach Elo-Abstand, Tageszeit, Wochentag und Länge.
   import { api, toApiError, type ApiError, type OpeningOverview } from '../lib/api';
   import { navigate } from '../lib/router.svelte';
@@ -15,6 +15,8 @@
   import InsightsImport from '../components/InsightsImport.svelte';
   import InsightsGames from '../components/InsightsGames.svelte';
   import InsightsAnalysis from '../components/InsightsAnalysis.svelte';
+  import InsightsTactics from '../components/InsightsTactics.svelte';
+  import InsightsStyle from '../components/InsightsStyle.svelte';
   import { analysisApi, needsStart } from '../lib/insights-analysis';
   import WinrateChart from '../components/WinrateChart.svelte';
 
@@ -70,7 +72,7 @@
   });
 
   // ── Abschnitte der Übersicht
-  type Section = 'openings' | 'muster' | 'engine';
+  type Section = 'openings' | 'muster' | 'taktik' | 'spielweise' | 'engine';
   let section = $state<Section>('openings');
 
   // ── Winrate je Bezug: Übersicht im Abschnitt „Muster“, im Detail immer (mit Opening-Filter)
@@ -264,9 +266,11 @@
         <PillTabs tabs="ins" label="Abschnitte" bind:value={section} options={[
           { value: 'openings', label: 'Openings' },
           { value: 'muster', label: 'Muster' },
+          { value: 'taktik', label: 'Taktik' },
+          { value: 'spielweise', label: 'Spielweise' },
           { value: 'engine', label: 'Engine-Analyse' },
         ]} />
-        <div id="ins-panel" class="body" class:scroll={section === 'openings'} role="tabpanel" aria-labelledby="ins-tab-{section}">
+        <div id="ins-panel" class="body" class:scroll={section === 'openings' || section === 'taktik' || section === 'spielweise'} role="tabpanel" aria-labelledby="ins-tab-{section}">
           {#if section === 'openings'}
             {#if data}
               <div class="enter" class:dim={loading}><InsightsTable rows={data.openings} filters={f} /></div>
@@ -275,6 +279,10 @@
             {/if}
           {:else if section === 'muster'}
             {@render charts()}
+          {:else if section === 'taktik'}
+            <div class="enter"><InsightsTactics filters={f} {reload} onanalysis={() => (section = 'engine')} /></div>
+          {:else if section === 'spielweise'}
+            <div class="enter"><InsightsStyle filters={f} {reload} /></div>
           {:else}
             <div class="enter"><InsightsAnalysis filters={f} {reload} /></div>
           {/if}
