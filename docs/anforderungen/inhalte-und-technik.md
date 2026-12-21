@@ -70,7 +70,7 @@ Zusätzlich (seit 19.12.2026) werden die **Pläne** geprüft:
 
 ---
 
-### 9.5 CI/CD-Pipeline 🟡 (Tasks K1–K9; K0–K5 und K8 ✅, K6 Aufräumen/Branch-Schutz, K7 Deploy und K9 ⬜)
+### 9.5 CI/CD-Pipeline 🟡 (Tasks K1–K9; K0–K5, K8 und K9 ✅, K6 Aufräumen offen, K7 Deploy auf Hold)
 - Jede Änderung läuft auf GitHub durch eine Pipeline: Tests mit Coverage-Ratsche (Abdeckung sinkt nie, neuer Code ≥ 80 %), Typen, Build, `validate`, Sicherheit (CodeQL, gitleaks, pip-audit, npm audit), Codequalität (ruff, ESLint, Prettier, Duplikate, toter Code), Rauchtest im Browser, Docker-Image mit Scan.
 - Stufenweise Strenge (Entscheidung des Nutzers, 21.12.2026): Tests, Build, Typen, Sicherheit und `validate` blockieren sofort; Qualitäts-Checks zuerst als Warnung, nach dem Aufräumen (K6) ebenfalls blockierend. Das Repo ist öffentlich. Deploy-Ziel noch offen.
 - **Laufzeit (K8, 21.12.2026):** Der Server-Test läuft parallel (`pytest-xdist`, Zeit-Tests einzeln) und entfällt bei reinen Oberflächen- oder Doku-Änderungen (Job „Server betroffen?“); auf `main` und im Zweifel läuft er immer. Vorher 10 bis 17 Minuten, jetzt rund 5. Weitere Beschleunigung: K9.

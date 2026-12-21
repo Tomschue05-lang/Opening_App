@@ -100,7 +100,7 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | K6 | Bestand aufräumen, Warnungen scharf schalten, Branch-Schutz für `main` | K1–K5 | M | 🟡 Branch-Schutz und Dependabot-Auto-Merge ✅ (21.12.2026); offen: Bestand aufräumen (ruff/eslint) und Warnungen scharf schalten |
 | K7 | Deploy-Ziel, Staging und CD (Entscheidungsvorlage für Tom) | K5, P1 | M | ⏸ auf Hold, **zuständig: Sejat** (Vorlage `docs/betrieb/k7-deploy-vorlage.md`; offen: Anbieter, Budget, Domain, Analyse auf dem Server) |
 | K8 | Server-Test schneller: parallel (pytest-xdist), bei reinen Oberflächen- und Doku-Änderungen übersprungen | K1 | S | ✅ (21.12.2026, PR #14) |
-| K9 | Server-Test weiter beschleunigen: Eröffnungsbuch und Inhalte nur einmal laden, langsamste Testdateien prüfen | K8 | S | 🟡 auf `feature/k9-tests-schneller` (seriell 159 s → 53 s) |
+| K9 | Server-Test weiter beschleunigen: Eröffnungsbuch und Inhalte nur einmal laden, langsamste Testdateien prüfen | K8 | S | ✅ (21.12.2026; seriell 159 s → 53 s, Server-Test auf GitHub 2:46 min) |
 | **L** | **Runde 6: Daten-Warehouse und Insights (21.12.2026)** | | | |
 | L1 | ⚠ Warehouse (DuckDB): Schema, lokaler Nutzer, Import der chess.com-Partien und Züge | – | L | ✅ |
 | L2 | Lichess-Import und PGN-Upload ins Warehouse | L1 | M | ✅ |
@@ -158,7 +158,7 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | **U** | **Runde 8: Opening-Puzzles (21.12.2026)** | | | |
 | U1 | Opening-Puzzles: Openings wählen, mitten im Opening 2–3 Buchzüge finden | C1 | L | ✅ |
 | **V** | **Runde 9: Verschlankung, Tab für Tab (21.12.2026, Arbeitsliste [VERSCHLANKUNG.md](VERSCHLANKUNG.md))** | | | |
-| V1 | Tab „Openings“: KPI-Leiste (Heute fällig, Weiter mit, Opening-Elo, Neu lernen) aus dem Repo entfernen, Suche und Kacheln rücken nach oben | – | S | 🟡 auf `feature/v1-openings`; offen: V1.3 |
+| V1 | Tab „Openings“: KPI-Leiste (Heute fällig, Weiter mit, Opening-Elo, Neu lernen) aus dem Repo entfernen, Suche und Kacheln rücken nach oben | – | S | ✅ (21.12.2026); offen: V1.3 |
 | V2–V6 | Tabs Wiederholen, Perfektionieren, Puzzles, Gegen Maia, Insights; danach Tab-Folge | V1 | – | ⬜ noch nicht besprochen |
 
 **Runde 6, Reihenfolge und was parallel geht** (Stand 21.12.2026):
@@ -1130,7 +1130,7 @@ Gefunden beim Zusammenführen von M2, P4, P7, P9, N3, L9 und beim Abschluss von 
 | L4c | ⚠ Server-Modus: Worker als eigener Prozess trotz DuckDB-Einzelschreiber (Lese-Snapshot oder alle Schreibvorgänge als Jobs); vorhandene Lichess-Bewertungen übernehmen; Kontingent je Nutzer | L4, P3 | M | ⬜ |
 | L12 | `ingest.py` und `importer.py` zusammenführen (ein Importweg); öffentliche Warehouse-Prüffunktion für `/readyz` (P4) | L2, P4 | S | ⬜ |
 | M2b | Login-Nachträge: Proxy-Header (echte Client-IP für Rate-Limit), Aufräumen abgelaufener Sitzungen, „Überall abmelden“, E2E-Test im Server-Modus | M2 | S | ✅ |
-| N3b | Letzte Breakpoints vereinheitlichen: AppBar 900 → 1024 oder 760, Meine Partien 960 → 1024 | N3 | S | 🟡 auf `feature/n3b-breakpoints` (AppBar und Insights 1023, Taktik 760, Hilfe 599; „Meine Partien 960“ gab es nicht mehr) |
+| N3b | Letzte Breakpoints vereinheitlichen: AppBar 900 → 1024 oder 760, Meine Partien 960 → 1024 | N3 | S | ✅ (21.12.2026; AppBar und Insights 1023, Taktik 760, Hilfe 599; „Meine Partien 960“ gab es nicht mehr) |
 | L5b | Schwellen der Zugklassen entscheiden: 10/20/30 Prozentpunkte (heute, wie I9) oder 5/10/15 wie Lichess; danach Analyse-Seite und Warehouse gemeinsam umstellen und `CLASSIFY_VERSION` hochzählen | L5 | S | ✅ chess.com-Schwellen 5/10/20 (Entscheidung Tom 21.12.2026, Regelversion c2) |
 | L5c | Plausibilität der Zugklassen an 200 echten Partien mit nativem Stockfish messen (Brillant < 0,5 %, Patzer 1–5 %); Testvektoren nach `frontend/src/lib/` als gemeinsame Quelle mit I9 | L5 | S | ⬜ |
 | L9c | „Durchgehen“ aus der Partienliste: Züge je `game_key` per API, Analyse-Seite lädt eine Partie per Kennung (`#/analyse/<key>`) mit Zugklassen aus L5 | L5, L9b | M | ✅ |
@@ -1147,7 +1147,7 @@ Gefunden beim Zusammenführen von M2, P4, P7, P9, N3, L9 und beim Abschluss von 
 
 | Nr | Aufgabe | Abh. | Größe | Status |
 |---|---|---|---|---|
-| K6b | Dependabot: TypeScript-Major-Sprünge ignorieren, solange typescript-eslint und svelte-check TypeScript 7 nicht unterstützen (PR #10 scheitert an `npm ERESOLVE`); danach PR #10 schließen | K6 | S | 🟡 auf `feature/k6-dependabot-ts` |
+| K6b | Dependabot: TypeScript-Major-Sprünge ignorieren, solange typescript-eslint und svelte-check TypeScript 7 nicht unterstützen (PR #10 scheitert an `npm ERESOLVE`); danach PR #10 schließen | K6 | S | ✅ (21.12.2026); PR #10 danach schließen |
 | K10 | Alte Agenten-Worktrees aufräumen: rund 50 Worktrees unter `.claude/worktrees/`, alle sauber und in `main`; `git worktree remove` und zugehörige lokale Branches löschen (nur auf Anweisung des Nutzers) | – | S | ⬜ |
 | N3c | Tableiste zwischen 760 und 1023 px: Sie scrollt waagerecht mit versteckter Scrollleiste, bei 768 px sind „Gegen Maia“ und „Insights“ nicht zu sehen. Entscheidung Tom: Menü-Button schon unter 1024 px oder Verlauf am Rand als Hinweis auf weitere Tabs | N3b | S | ❓ |
-| N3d | Menü-Button unter 760 px kürzt „Openings“ zu „Ope…“; Beschriftung muss vollständig passen | N3b | S | 🟡 auf `feature/n3d-menue-label` (unter 600 px Streak und Hilfe im Menü-Panel; gemessen 320–600 px ohne Überlauf) |
+| N3d | Menü-Button unter 760 px kürzt „Openings“ zu „Ope…“; Beschriftung muss vollständig passen | N3b | S | ✅ (21.12.2026; unter 600 px Streak und Hilfe im Menü-Panel; gemessen 320–600 px ohne Überlauf) |

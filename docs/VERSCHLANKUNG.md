@@ -24,11 +24,11 @@ Besprochen wird in dieser Reihenfolge. ❓ Die Reihenfolge der Tabs und was in w
 
 ---
 
-## V1 · Tab „Openings“ (Startseite `#/`) 🟡 auf `feature/v1-openings`
+## V1 · Tab „Openings“ (Startseite `#/`) ✅ (V1.1, V1.2; V1.3 offen)
 
 **Zweck (Nutzer, 21.12.2026):** Die Startseite dient nur dazu, ein Opening zu **suchen**, das man lernen oder zu dem man Puzzles machen will. Kennzahlen und Einstiege in andere Modi gehören nicht hierher.
 
-### V1.1 KPI-Leiste entfernen 🟡
+### V1.1 KPI-Leiste entfernen ✅
 - Die gesamte obere Leiste mit den vier Feldern **„Heute fällig“, „Weiter mit“, „Opening-Elo“, „Neu lernen“** fällt weg, komplett und aus dem Repo.
 - Betroffen in [Home.svelte](../frontend/src/pages/Home.svelte):
   - Markup `<section class="kpis">…</section>`,
@@ -39,7 +39,7 @@ Besprochen wird in dieser Reihenfolge. ❓ Die Reihenfolge der Tabs und was in w
   - `learnOffer` in [learn-core.ts](../frontend/src/lib/learn-core.ts) plus seine Tests in `learn-core.test.ts`.
 - **Nicht** entfernen: die Funktionen dahinter. Wiederholen (`#/review`, eigener Tab), Rating-Seite (`#/rating`, über „Gegen Maia“) und „Neu lernen“ (`#/lernen/<id>`, Button auf der Opening-Seite) bleiben erreichbar; über sie wird bei ihren Tabs entschieden.
 
-### V1.2 Rest der Seite nachrücken und neu ausrichten 🟡
+### V1.2 Rest der Seite nachrücken und neu ausrichten ✅
 - Werkzeugzeile (Suche, Filter Alle/Weiß/Schwarz) wird die oberste Zeile; das Kachelraster rückt direkt darunter.
 - Abstände oben neu setzen, damit die Seite ohne die Leiste nicht leer oder verrutscht wirkt: Suche als klarer Einstieg oben, bündig mit dem Raster (gleiche linke und rechte Kante). Ab Desktop scrollt weiter nur das Raster.
 - Mit den Design-Skills prüfen und eine Vorschau zeigen (hell und dunkel, Breiten 375 / 768 / 1280 / 1440).
