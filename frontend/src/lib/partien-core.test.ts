@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { fixtureAccuracy, fixtureGames } from './chesscom-fixture';
-import { aggregateOpenings, canLearn, deviations, formatDate, inRange, moveLabel, practiceHref, score, sortRows, totals, wdl } from './partien-core';
+import { aggregateOpenings, canLearn, deviations, formatDate, inRange, localIso, moveLabel, syncDue, SYNC_INTERVAL_MS, practiceHref, score, sortRows, totals, wdl } from './partien-core';
 
 const games = fixtureGames();
 
@@ -79,5 +79,23 @@ describe('partien-core', () => {
     expect(inRange({ date: '2026-12-01' } as never, 3, now)).toBe(true);
     expect(inRange({ date: '2026-06-01' } as never, 3, now)).toBe(false);
     expect(inRange({ date: '2020-01-01' } as never, 0, now)).toBe(true);
+  });
+
+  it('filtert nach lokalen Kalendertagen, auch um Mitternacht', () => {
+    // 00:30 lokal: toISOString() läge in Zeitzonen östlich von UTC noch am Vortag
+    const now = new Date(2026, 11, 19, 0, 30);
+    expect(localIso(now)).toBe('2026-12-19');
+    expect(inRange({ date: '2026-09-19' } as never, 3, now)).toBe(true);
+    expect(inRange({ date: '2026-09-18' } as never, 3, now)).toBe(false);
+    const late = new Date(2026, 11, 19, 23, 59);
+    expect(localIso(late)).toBe('2026-12-19');
+    expect(inRange({ date: '2026-09-19' } as never, 3, late)).toBe(true);
+  });
+
+  it('gleicht höchstens alle 10 Minuten automatisch ab', () => {
+    expect(syncDue(undefined, 1000)).toBe(true);
+    expect(syncDue(1000, 1000 + SYNC_INTERVAL_MS - 1)).toBe(false);
+    expect(syncDue(1000, 1000 + SYNC_INTERVAL_MS)).toBe(true);
+    expect(syncDue(5000, 1000)).toBe(true); // Uhr zurückgestellt
   });
 });
