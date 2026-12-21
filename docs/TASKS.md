@@ -98,7 +98,7 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | K4 | Rauchtest im Browser in der CI (Playwright gegen die gebaute App) | K1 | S | ✅ |
 | K5 | Docker-Image mit Scan (Trivy) und SBOM als Artefakt | K1 | M | ✅ |
 | K6 | Bestand aufräumen, Warnungen scharf schalten, Branch-Schutz für `main` | K1–K5 | M | ⬜ |
-| K7 | Deploy-Ziel, Staging und CD (Entscheidungsvorlage für Tom) | K5, P1 | M | 🟡 Vorlage in `docs/betrieb/k7-deploy-vorlage.md`, Entscheidung Tom (Anbieter, Budget, Domain) |
+| K7 | Deploy-Ziel, Staging und CD (Entscheidungsvorlage für Tom) | K5, P1 | M | ⏸ auf Hold, **zuständig: Sejat** (Vorlage `docs/betrieb/k7-deploy-vorlage.md`; offen: Anbieter, Budget, Domain, Analyse auf dem Server) |
 | **L** | **Runde 6: Daten-Warehouse und Insights (21.12.2026)** | | | |
 | L1 | ⚠ Warehouse (DuckDB): Schema, lokaler Nutzer, Import der chess.com-Partien und Züge | – | L | ✅ |
 | L2 | Lichess-Import und PGN-Upload ins Warehouse | L1 | M | ✅ |
@@ -140,7 +140,7 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | P3 | ⚠ Job-System: Tabelle `jobs` mit Lease, eigener Worker-Prozess als einziger DuckDB-Schreiber, fair zwischen Nutzern | L1 | M | ✅ |
 | P4 | Logging, `/healthz`/`/readyz`, Fehlertracking ohne personenbezogene Daten | – | M | ✅ |
 | P5 | Backups und geübte Wiederherstellung (SQLite, DuckDB) | L1, M1 | S | ✅ |
-| P6 | Impressum und Datenschutzerklärung, Verzeichnis der Verarbeitung, Abwägung beim freien Verknüpfen | – | S | ⬜ |
+| P6 | Impressum und Datenschutzerklärung, Verzeichnis der Verarbeitung, Abwägung beim freien Verknüpfen | – | S | ⏸ auf Hold, **zuständig: Sejat** (braucht Name, ladungsfähige Anschrift, E-Mail; erst wenn K7 öffentlich wird) |
 | P7 | Lizenz-Seite in der App, Quellcode-Link des ausgelieferten Commits, Lizenzprüfung aus der SBOM | K0, K5 | S | ✅ |
 | P8 | Postgres-Umzug mit Zählprüfung | M1, K7 | M | ⬜ |
 | P9 | Ein Client für chess.com und Lichess: Sperre, Token-Bucket, Backoff, Circuit-Breaker | – | S | ✅ |
@@ -1133,7 +1133,7 @@ Gefunden beim Zusammenführen von M2, P4, P7, P9, N3, L9 und beim Abschluss von 
 | L12 | `ingest.py` und `importer.py` zusammenführen (ein Importweg); öffentliche Warehouse-Prüffunktion für `/readyz` (P4) | L2, P4 | S | ⬜ |
 | M2b | Login-Nachträge: Proxy-Header (echte Client-IP für Rate-Limit), Aufräumen abgelaufener Sitzungen, „Überall abmelden“, E2E-Test im Server-Modus | M2 | S | ✅ |
 | N3b | Letzte Breakpoints vereinheitlichen: AppBar 900 → 1024 oder 760, Meine Partien 960 → 1024 | N3 | S | ⬜ |
-| L5b | Schwellen der Zugklassen entscheiden: 10/20/30 Prozentpunkte (heute, wie I9) oder 5/10/15 wie Lichess; danach Analyse-Seite und Warehouse gemeinsam umstellen und `CLASSIFY_VERSION` hochzählen | L5 | S | ⬜ Entscheidung Tom |
+| L5b | Schwellen der Zugklassen entscheiden: 10/20/30 Prozentpunkte (heute, wie I9) oder 5/10/15 wie Lichess; danach Analyse-Seite und Warehouse gemeinsam umstellen und `CLASSIFY_VERSION` hochzählen | L5 | S | ✅ chess.com-Schwellen 5/10/20 (Entscheidung Tom 21.12.2026, Regelversion c2) |
 | L5c | Plausibilität der Zugklassen an 200 echten Partien mit nativem Stockfish messen (Brillant < 0,5 %, Patzer 1–5 %); Testvektoren nach `frontend/src/lib/` als gemeinsame Quelle mit I9 | L5 | S | ⬜ |
 | L9c | „Durchgehen“ aus der Partienliste: Züge je `game_key` per API, Analyse-Seite lädt eine Partie per Kennung (`#/analyse/<key>`) mit Zugklassen aus L5 | L5, L9b | M | ✅ |
 | P5b | Online-Backup aus dem laufenden Server (Endpunkt oder nächtlicher Job mit `create_backup(warehouse=…)`), damit kein Stopp nötig ist | P5 | S | ⬜ |
