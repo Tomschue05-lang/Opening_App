@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { Chess } from 'chess.js';
 
 // Meldungen, die keine App-Fehler sind (jeweils begründet):
 const HARMLOS: RegExp[] = [
@@ -79,12 +80,19 @@ test.describe('Training', () => {
       await expect(page.locator('.coach.good, .coach.done').first()).toBeVisible({ timeout: 5000 });
       await page.waitForTimeout(1800); // Antwort des Gegners abwarten
     }
-    // Falscher Zug: ein legaler Zug, der nicht der Linie entspricht (Bauernzug a- oder h-Linie)
+    // Falscher Zug: legaler Randbauernzug, der weder Linienzug noch bekannte Alternative an dieser Stelle ist
     const n = meine[3];
     expect(n).toBeTruthy();
-    const schlecht = v.side === 'w' ? 'a2a3' : 'a7a6';
-    expect(schlecht).not.toBe(n.uci);
-    await zieh(page, schlecht);
+    const brett = new Chess();
+    for (const m of v.moves.slice(0, n.i)) brett.move({ from: m.uci.slice(0, 2), to: m.uci.slice(2, 4), promotion: m.uci[4] });
+    const bekannt = new Set([n.uci, ...n.alternatives.map((x) => x.uci)]);
+    const schlecht = brett
+      .moves({ verbose: true })
+      .filter((z) => z.piece === 'p' && /^[ah]/.test(z.from))
+      .map((z) => z.from + z.to)
+      .find((u) => !bekannt.has(u));
+    expect(schlecht, 'kein geeigneter Testzug gefunden').toBeTruthy();
+    await zieh(page, schlecht!);
     await expect(page.locator('.coach.bad').first()).toBeVisible({ timeout: 5000 });
     expect(fehler).toEqual([]);
   });
