@@ -99,6 +99,8 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | K5 | Docker-Image mit Scan (Trivy) und SBOM als Artefakt | K1 | M | ✅ |
 | K6 | Bestand aufräumen, Warnungen scharf schalten, Branch-Schutz für `main` | K1–K5 | M | 🟡 Branch-Schutz und Dependabot-Auto-Merge ✅ (21.12.2026); offen: Bestand aufräumen (ruff/eslint) und Warnungen scharf schalten |
 | K7 | Deploy-Ziel, Staging und CD (Entscheidungsvorlage für Tom) | K5, P1 | M | ⏸ auf Hold, **zuständig: Sejat** (Vorlage `docs/betrieb/k7-deploy-vorlage.md`; offen: Anbieter, Budget, Domain, Analyse auf dem Server) |
+| K8 | Server-Test schneller: parallel (pytest-xdist), bei reinen Oberflächen- und Doku-Änderungen übersprungen | K1 | S | ✅ (21.12.2026, PR #14) |
+| K9 | Server-Test weiter beschleunigen: Eröffnungsbuch und Inhalte nur einmal laden, langsamste Testdateien prüfen | K8 | S | ⬜ |
 | **L** | **Runde 6: Daten-Warehouse und Insights (21.12.2026)** | | | |
 | L1 | ⚠ Warehouse (DuckDB): Schema, lokaler Nutzer, Import der chess.com-Partien und Züge | – | L | ✅ |
 | L2 | Lichess-Import und PGN-Upload ins Warehouse | L1 | M | ✅ |
@@ -912,6 +914,17 @@ Gemeinsam für alle K-Tasks: Workflows unter `.github/workflows/`, Auslöser `pu
 - Befunde aus K3 abarbeiten, danach `continue-on-error` entfernen; mypy blockierend.
 - Branch-Schutz für `main` (manuell durch den Nutzer in den GitHub-Einstellungen oder per API): Pull Request Pflicht, alle Checks aus K1–K5 als Pflicht-Checks.
 - **Fertig, wenn** keine Warnung mehr offen ist und ein roter Check das Mergen verhindert.
+
+### K8 Server-Test schneller ✅ (21.12.2026, PR #14)
+**Anlass:** Der Server-Test (Backend-Job in `ci.yml`) brauchte 10 bis 17 Minuten, im Schnitt rund 13; die Abbruchgrenze liegt bei 20. Jeder Merge nach `main` wartete darauf, auch bei reinen Oberflächen- oder Doku-Änderungen.
+- **Parallel:** `pytest-xdist` (`-n auto`, auf GitHub 4 Kerne). Die Tests sind dafür geeignet, weil jeder Test eigene Daten in `tmp_path` bekommt (`tests/conftest.py`). Tests mit Zeitmessung tragen die Marke `zeit` (`test_ten_thousand_games_under_200_ms`, `test_wrong_password_and_unknown_email_look_the_same`) und laufen danach einzeln, sonst scheitern sie unter Last zufällig. Die Coverage-Grenze (`fail_under`) gilt für beide Läufe zusammen (`--cov-append`). Lokal bleibt `uv run pytest` seriell; auf dem Laptop nicht ohne Speichergrenze parallel laufen lassen.
+- **Überspringen:** Der Job „Server betroffen?“ (`.github/scripts/server-betroffen.sh`) vergleicht mit `origin/main`. Der Server-Test entfällt nur, wenn ausschließlich `docs/`, `*.md` im Stamm, `frontend/src/` oder `frontend/e2e/` geändert sind. Ausnahme `frontend/src/lib/accuracy*`: Diese Dateien lesen die Server-Tests (gemeinsame Testvektoren). Auf `main` und im Zweifel läuft der Test; schlägt der Job selbst fehl, läuft er ebenfalls (`!= 'false'`). Ein übersprungener Job gilt für den Branch-Schutz als bestanden.
+- **Messung:** Server-Test auf dem Branch 342 s, im PR 302 s (vorher typisch ca. 13 min). 759 Tests grün, Coverage 91,9 %. Die Überspring-Regel ist an Beispielen geprüft; auf GitHub greift sie zum ersten Mal bei der nächsten reinen Frontend- oder Doku-PR (dann prüfen, dass der Pflicht-Check „Backend“ als bestanden gilt).
+- **uv-Version:** Die Lock-Datei nur mit derselben uv-Version wie die CI ändern (`UV_VERSION` in `ci.yml`, derzeit 0.14.0); eine ältere lokale Version schreibt die ganze Datei um.
+
+### K9 Server-Test weiter beschleunigen ⬜
+- Ein Teil der Zeit geht dafür drauf, dass Tests Eröffnungsbuch (`book.py`) und alle Inhalte (`content.load_all`) neu laden und Partien einsortieren, besonders `test_chesscom.py`, `test_warehouse_sources.py`, `test_chesscom_cache.py`, `test_structure.py` und `test_analysis.py` (zusammen ca. 60 % der Zeit im seriellen Lauf). Prüfen, ob sich Buch und Inhalte einmal je Testlauf laden und zwischen Tests teilen lassen, ohne dass die Tests voneinander abhängen.
+- **Fertig, wenn** der Server-Test auf GitHub spürbar kürzer ist (Ziel unter 4 Minuten) und alle Tests unverändert grün sind.
 
 ---
 
