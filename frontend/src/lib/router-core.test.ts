@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parse } from './router-core';
+import { legacyHash, parse } from './router-core';
 
 describe('router parse', () => {
   it('kennt normale Routen', () => {
@@ -26,5 +26,16 @@ describe('router Puzzles', () => {
     expect(parse('#/puzzles')).toEqual({ page: 'puzzles' });
     expect(parse('#/puzzles/s/pirc')).toEqual({ page: 'puzzles', ids: ['pirc'] });
     expect(parse('#/puzzles/go/pirc,caro-kann')).toEqual({ page: 'puzzles', ids: ['pirc', 'caro-kann'], go: true });
+  });
+});
+
+describe('router Meine Partien (abgeschafft)', () => {
+  it('führt zu Insights', () => {
+    expect(parse('#/partien')).toEqual({ page: 'insights', query: '' });
+    expect(legacyHash('#/partien')).toBe('#/insights');
+  });
+  it('lässt andere Adressen in Ruhe', () => {
+    expect(legacyHash('#/insights')).toBeNull();
+    expect(legacyHash('#/login/%2Fpartien')).toBeNull();
   });
 });

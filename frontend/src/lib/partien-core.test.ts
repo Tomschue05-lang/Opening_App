@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { fixtureAccuracy, fixtureGames } from './chesscom-fixture';
-import { aggregateOpenings, canLearn, deviations, formatDate, inRange, localIso, moveLabel, syncDue, SYNC_INTERVAL_MS, practiceHref, score, sortRows, totals, wdl } from './partien-core';
+import { aggregateOpenings, autoAnalyse, canLearn, deviations, formatDate, gamesFor, LOAD_MONTHS, moveLabel, syncDue, SYNC_INTERVAL_MS, practiceHref, score, sortRows, totals, wdl, weakGames, wider } from './partien-core';
 
 const games = fixtureGames();
 
@@ -74,22 +74,31 @@ describe('partien-core', () => {
     expect(formatDate('2026-12-05')).toBe('05.12.26');
   });
 
-  it('filtert nach Zeitraum', () => {
-    const now = new Date('2026-12-19T12:00:00Z');
-    expect(inRange({ date: '2026-12-01' } as never, 3, now)).toBe(true);
-    expect(inRange({ date: '2026-06-01' } as never, 3, now)).toBe(false);
-    expect(inRange({ date: '2020-01-01' } as never, 0, now)).toBe(true);
+  it('filtert nach Zeitraum, Zeitkontrolle und Farbe der Insights-Filter', () => {
+    const g = (date: string, time_class: string, side: string) => ({ date, time_class, side }) as never;
+    const list = [g('2026-12-01', 'blitz', 'w'), g('2026-09-19', 'daily', 'b'), g('2026-09-18', 'rapid', 'w')];
+    const now = new Date(2026, 11, 19, 0, 30); // lokale Kalendertage, auch um Mitternacht
+    const f = { tc: [], period: 'all' as const, color: null };
+    expect(gamesFor(list, f, now)).toHaveLength(3);
+    expect(gamesFor(list, { ...f, period: '3m' }, now)).toEqual([list[0], list[1]]);
+    expect(gamesFor(list, { ...f, tc: ['daily'] }, now)).toEqual([list[1]]);
+    expect(gamesFor(list, { ...f, color: 'w' }, now)).toEqual([list[0], list[2]]);
   });
 
-  it('filtert nach lokalen Kalendertagen, auch um Mitternacht', () => {
-    // 00:30 lokal: toISOString() läge in Zeitzonen östlich von UTC noch am Vortag
-    const now = new Date(2026, 11, 19, 0, 30);
-    expect(localIso(now)).toBe('2026-12-19');
-    expect(inRange({ date: '2026-09-19' } as never, 3, now)).toBe(true);
-    expect(inRange({ date: '2026-09-18' } as never, 3, now)).toBe(false);
-    const late = new Date(2026, 11, 19, 23, 59);
-    expect(localIso(late)).toBe('2026-12-19');
-    expect(inRange({ date: '2026-09-19' } as never, 3, late)).toBe(true);
+  it('bucht ohne Auswahl keine Daily-Partien', () => {
+    const list = [{ time_class: 'blitz' }, { time_class: 'daily' }] as never[];
+    expect(weakGames(list)).toEqual([list[0]]);
+    expect(weakGames(list, ['daily'])).toEqual([list[1]]);
+  });
+
+  it('lädt nach, wenn ein längerer Zeitraum gewählt wird', () => {
+    expect(LOAD_MONTHS.all).toBe(0);
+    expect(wider(2, undefined)).toBe(true);
+    expect(wider(13, 2)).toBe(true);
+    expect(wider(0, 13)).toBe(true);
+    expect(wider(2, 13)).toBe(false);
+    expect(wider(0, 0)).toBe(false);
+    expect(wider(13, 0)).toBe(false);
   });
 
   it('gleicht höchstens alle 10 Minuten automatisch ab', () => {
@@ -97,5 +106,16 @@ describe('partien-core', () => {
     expect(syncDue(1000, 1000 + SYNC_INTERVAL_MS - 1)).toBe(false);
     expect(syncDue(1000, 1000 + SYNC_INTERVAL_MS)).toBe(true);
     expect(syncDue(5000, 1000)).toBe(true); // Uhr zurückgestellt
+  });
+});
+
+describe('autoAnalyse', () => {
+  const g = (date: string, time_class = 'blitz') => ({ ...games[0], date, time_class }) as (typeof games)[number];
+  const today = new Date(2026, 11, 21);
+
+  it('nimmt nur die letzten 6 Monate ohne Daily', () => {
+    const list = [g('2026-12-01'), g('2026-05-01'), g('2026-12-02', 'daily')];
+    expect(autoAnalyse(list, [], today)).toEqual([list[0]]);
+    expect(autoAnalyse(list, ['daily'], today)).toEqual([list[2]]);
   });
 });

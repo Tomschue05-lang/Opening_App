@@ -10,8 +10,10 @@ import io
 import json
 import os
 import re
+import tempfile
 import time
 from collections import Counter
+from contextlib import suppress
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -33,6 +35,10 @@ ARCHIVE_RE = re.compile(r"/games/(\d{4})/(0[1-9]|1[0-2])/?$")
 TIME_CLASSES = ("bullet", "blitz", "rapid", "daily")
 DEFAULT_TIME_CLASSES = ("bullet", "blitz", "rapid")  # alle außer Daily
 MIN_REPERTOIRE_PLIES = 3
+AVATAR_TYPES = ("image/jpeg", "image/png", "image/gif", "image/webp")  # kein SVG
+AVATAR_MAX_BYTES = 512 * 1024
+AVATAR_MAX_AGE_S = 7 * 24 * 3600
+AVATAR_FILE = "avatar.img"  # leer = Konto ohne (brauchbares) Bild
 CACHE_ENV = "OPENING_TRAINER_CACHE"
 
 DRAW_RESULTS = {"agreed", "repetition", "stalemate", "insufficient", "50move", "timevsinsufficient"}
@@ -184,6 +190,109 @@ def fetch_month(user: str, month: str, force: bool = False) -> tuple[list[dict],
     tmp.write_text(json.dumps(blob, ensure_ascii=False), encoding="utf-8")
     tmp.replace(path)
     return games, False
+
+
+# ───────── Profilbild
+
+
+def fetch_profile(user: str) -> dict:
+    """Öffentliches Profil (``/pub/player/<name>``)."""
+    check_user(user)
+    data = _get_json(f"{API}/{user.lower()}")
+    if not isinstance(data, dict):
+        raise ChesscomError("Unlesbare Antwort von chess.com")
+    return data
+
+
+def avatar_type(data: bytes) -> str | None:
+    """Bildtyp anhand der ersten Bytes; ``None``, wenn es kein erlaubtes Bild ist."""
+    if data.startswith(b"\xff\xd8\xff"):
+        return "image/jpeg"
+    if data.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "image/png"
+    if data.startswith((b"GIF87a", b"GIF89a")):
+        return "image/gif"
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return "image/webp"
+    return None
+
+
+def _avatar_url(value: object) -> str | None:
+    """Nur ``https://images.chesscomfiles.com/…``; alles andere wird nie abgerufen."""
+    if not isinstance(value, str):
+        return None
+    try:
+        url = httpx.URL(value)
+    except httpx.InvalidURL:
+        return None
+    if url.scheme != "https" or url.host != pc.CHESSCOM_IMAGES or url.port is not None or url.userinfo:
+        return None
+    return str(url)
+
+
+def _download_avatar(url: str) -> bytes | None:
+    """``None``, wenn das Bild nicht taugt (Status, Typ, Größe); ``ChesscomError`` bei Netzfehler, 429 und 5xx.
+
+    Weiterleitungen folgt der Client nicht."""
+    data = bytearray()
+    try:
+        with pc.stream(url, client_factory=lambda: _client(), sleep=lambda s: _sleep(s)) as r:
+            if r.status_code == 429 or r.status_code >= 500:
+                raise ChesscomError(f"chess.com antwortet mit Status {r.status_code}")
+            kind = r.headers.get("content-type", "").split(";")[0].strip().lower()
+            if r.status_code != 200 or kind not in AVATAR_TYPES:
+                return None
+            for chunk in r.iter_bytes(65536):
+                data += chunk
+                if len(data) > AVATAR_MAX_BYTES:
+                    return None
+    except pc.PlatformOffline as e:
+        raise ChesscomOffline(str(e)) from e
+    except (pc.PlatformError, httpx.HTTPError) as e:
+        raise ChesscomError(f"Profilbild nicht ladbar: {type(e).__name__}") from e
+    image = bytes(data)
+    return image if avatar_type(image) else None
+
+
+def _write_atomic(path: Path, data: bytes) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=path.name + ".", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+        os.replace(tmp, path)
+    finally:
+        Path(tmp).unlink(missing_ok=True)
+
+
+def fetch_avatar(user: str) -> bytes | None:
+    """Profilbild aus dem Zwischenspeicher (7 Tage gültig) oder von chess.com; ``None``: kein Bild.
+
+    Bei Netzfehlern gilt der alte Stand, auch wenn er abgelaufen ist."""
+    path = cache_dir(user) / AVATAR_FILE
+    old: bytes | None = None
+    fresh = False
+    try:
+        old = path.read_bytes()
+        fresh = time.time() - path.stat().st_mtime < AVATAR_MAX_AGE_S
+    except OSError:
+        pass
+    if old and not avatar_type(old):
+        old, fresh = None, False
+    if old is not None and fresh:
+        return old or None
+    try:
+        url = _avatar_url(fetch_profile(user).get("avatar"))
+        data = _download_avatar(url) if url else None
+    except UnknownUser:
+        raise
+    except ChesscomError:
+        if old is None:
+            raise
+        return old or None
+    with suppress(OSError):  # ohne Zwischenspeicher trotzdem ausliefern
+        _write_atomic(path, data or b"")
+    return data
 
 
 # ───────── Partie lesen

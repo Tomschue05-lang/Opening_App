@@ -1,4 +1,4 @@
-// Genauigkeit im Opening für „Meine Partien“: nutzt die Analyse-Warteschlange aus H6 (accuracy-queue.ts).
+// Genauigkeit im Opening für die chess.com-Partien: nutzt die Analyse-Warteschlange aus H6 (accuracy-queue.ts).
 export {
   analyzeGames,
   analyzedCount,
@@ -10,5 +10,5 @@ export {
 } from './accuracy-queue';
 import { clearAccuracyCache } from './accuracy-queue';
 
-/** „Trennen“ löscht die Genauigkeiten im Browser; die im Backend gespeicherten bleiben (I1). */
+/** Kontowechsel/„Trennen“ löscht die Genauigkeiten im Browser; die im Backend gespeicherten bleiben (I1). */
 export const clearAccuracies = () => clearAccuracyCache();

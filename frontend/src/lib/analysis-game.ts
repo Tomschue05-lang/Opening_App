@@ -1,7 +1,6 @@
 // Übergabe einer Partie an die Seite „Analyse“ (#/analyse). Die Partie liegt im sessionStorage.
-// Von „Gegen Maia“ benutzt, später auch von „Meine Partien“ (openPgnAnalysis für chess.com-Partien).
+// Von „Gegen Maia“ und Insights (chess.com-Partien im Abschnitt „Repertoire“) benutzt.
 
-import { Chess } from 'chess.js';
 import { navigate } from './router.svelte';
 
 export interface AnalysisGame {
@@ -37,18 +36,4 @@ export function openAnalysis(game: AnalysisGame) {
   }
   dispatchEvent(new Event(ANALYSIS_EVENT));
   navigate('/analyse');
-}
-
-/** Für „Meine Partien“: eine chess.com-Partie als PGN öffnen. Gibt false zurück, wenn das PGN keine Züge enthält. */
-export function openPgnAnalysis(pgn: string, side: 'w' | 'b', title: string, startPly?: number): boolean {
-  const g = new Chess();
-  try {
-    g.loadPgn(pgn);
-  } catch {
-    return false;
-  }
-  const moves = g.history();
-  if (!moves.length) return false;
-  openAnalysis({ moves, side, title, startPly });
-  return true;
 }

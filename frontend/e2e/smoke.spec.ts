@@ -25,7 +25,7 @@ async function ersteVariation(page: Page) {
 }
 
 test.describe('Routen ohne Konsolenfehler', () => {
-  const routen = ['#/', '#/o/pirc', '#/o/pirc/uebersicht', '#/mixed', '#/mixed/pirc', '#/play', '#/rating', '#/partien', '#/review', '#/perfect/pirc', '#/insights', '#/insights/o/w/Pirc%20Defense'];
+  const routen = ['#/', '#/o/pirc', '#/o/pirc/uebersicht', '#/mixed', '#/mixed/pirc', '#/play', '#/rating', '#/review', '#/perfect/pirc', '#/insights', '#/insights/o/w/Pirc%20Defense'];
   for (const route of routen) {
     test(route, async ({ page }) => {
       const fehler = beobachte(page);
@@ -45,6 +45,11 @@ test.describe('Routen ohne Konsolenfehler', () => {
     await page.waitForTimeout(500);
     expect(fehler).toEqual([]);
   });
+});
+
+test('alte Adresse #/partien landet auf Insights', async ({ page }) => {
+  await page.goto('/#/partien');
+  await expect(page).toHaveURL(/#\/insights/);
 });
 
 /** Mittelpunkt eines Feldes (z. B. "e2") in Seitenkoordinaten, berücksichtigt die Brettdrehung. */
@@ -100,7 +105,7 @@ test.describe('Training', () => {
 
 test.describe('Handy 390x844', () => {
   test.use({ viewport: { width: 390, height: 844 } });
-  for (const route of ['#/', '#/o/pirc', '#/partien']) {
+  for (const route of ['#/', '#/o/pirc', '#/insights']) {
     test(`kein waagerechtes Scrollen auf ${route}`, async ({ page }) => {
       await page.goto('/' + route);
       await page.waitForLoadState('networkidle');

@@ -1,5 +1,6 @@
-// Reine Rechenlogik der Seite „Meine Partien“ (ohne Svelte): Aggregation, Sortierung, Abweichungen.
-import type { ChesscomGame, GameResult } from './chesscom-api';
+// Reine Rechenlogik zu den chess.com-Partien (Insights, Abschnitt „Repertoire“): Aggregation, Sortierung, Abweichungen.
+import type { ChesscomGame, GameResult, TimeClass } from './chesscom-api';
+import { dateRange, type InsightFilters, type Period } from './insights-filters';
 
 export interface Wdl {
   win: number;
@@ -149,16 +150,30 @@ export function practiceHref(d: Pick<Deviation, 'opening' | 'variation' | 'ply'>
   return d.variation ? `#/o/${d.opening}/v/${d.variation}/ab/${Math.max(0, d.ply - 1)}` : `#/o/${d.opening}`;
 }
 
-/** Lokaler Kalendertag als JJJJ-MM-TT (nicht UTC, sonst verschiebt sich der Filter um Mitternacht). */
-export function localIso(d: Date): string {
-  const p = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+/** Partien passend zu den Insights-Filtern (Zeitkontrolle, Zeitraum, Farbe). Der Konten-Filter gilt hier nicht. */
+export function gamesFor(games: ChesscomGame[], f: Pick<InsightFilters, 'tc' | 'period' | 'color'>, today: Date = new Date()): ChesscomGame[] {
+  const { from } = dateRange(f.period, today); // lokale Kalendertage
+  return games.filter((g) => (!from || g.date >= from) && (!f.tc.length || f.tc.includes(g.time_class)) && (!f.color || g.side === f.color));
 }
 
-export function inRange(g: ChesscomGame, months: number, now: Date = new Date()): boolean {
-  if (!months) return true;
-  const from = new Date(now.getFullYear(), now.getMonth() - months, now.getDate());
-  return g.date >= localIso(from);
+/** Was in „Wiederholen“ gebucht wird: die gewählten Zeitkontrollen, ohne Auswahl alles außer Daily (I5). */
+export function weakGames(games: ChesscomGame[], tc: TimeClass[] = []): ChesscomGame[] {
+  return games.filter((g) => (tc.length ? tc.includes(g.time_class) : g.time_class !== 'daily'));
+}
+
+/** Von selbst analysiert Stockfish wie früher nur ein halbes Jahr ohne Daily, mehr auf Wunsch (sonst tausende Partien). */
+export function autoAnalyse(games: ChesscomGame[], tc: TimeClass[] = [], today: Date = new Date()): ChesscomGame[] {
+  const from = new Date(today.getFullYear(), today.getMonth() - 6, today.getDate()).getTime();
+  return weakGames(games, tc).filter((g) => new Date(`${g.date}T00:00`).getTime() >= from);
+}
+
+/** Kalendermonate, die für einen Zeitraum geladen werden müssen (0 = alle). */
+export const LOAD_MONTHS: Record<Period, number> = { '30d': 2, '3m': 4, '12m': 13, all: 0 };
+
+/** Verlangt `want` mehr Monate als schon geladen (`have`; 0 = alle, undefined = nichts)? */
+export function wider(want: number, have: number | undefined): boolean {
+  if (have === undefined) return true;
+  return have !== 0 && (want === 0 || want > have);
 }
 
 /** Automatischer Abgleich mit chess.com höchstens alle 10 Minuten. */

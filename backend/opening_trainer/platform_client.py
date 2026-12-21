@@ -36,6 +36,7 @@ USER_AGENT = "Opening-Trainer (+https://github.com/Tomschue05-lang/Opening_App)"
 OFFLINE_ENV = "OPENING_TRAINER_OFFLINE"
 
 CHESSCOM = "api.chess.com"
+CHESSCOM_IMAGES = "images.chesscomfiles.com"  # nur Profilbilder
 LICHESS = "lichess.org"
 EXPLORER = "explorer.lichess.ovh"
 
@@ -83,6 +84,7 @@ class HostConfig:
 #: Pause nach 429; der Explorer ist langsamer und wird nur von Skripten und der Maia-Zugwahl genutzt.
 DEFAULTS: dict[str, HostConfig] = {
     CHESSCOM: HostConfig(rate=2.0, burst=2, max_attempts=4, rate_limit_wait=2.0, max_wait=30.0, read_timeout=15.0),
+    CHESSCOM_IMAGES: HostConfig(rate=2.0, burst=2, max_attempts=2, max_wait=10.0),
     LICHESS: HostConfig(rate=1.0, burst=1, max_attempts=2, rate_limit_wait=60.0, max_wait=120.0, jitter=0.1,
                         read_timeout=60.0),
     EXPLORER: HostConfig(rate=0.9, burst=1, max_attempts=5, base_wait=5.0, rate_limit_wait=61.0, max_wait=120.0,

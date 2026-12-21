@@ -1,13 +1,14 @@
 """H5: chess.com-Anbindung. Keine echten Netzaufrufe, alles über httpx.MockTransport."""
 
 import json
+import os
 from pathlib import Path
 
 import httpx
 import pytest
 from fastapi.testclient import TestClient
 
-from opening_trainer import chesscom
+from opening_trainer import chesscom, chesscom_cache
 from opening_trainer.app import CONTENT_DIR, create_app
 
 NAME = "TestSpieler"
@@ -276,3 +277,118 @@ def test_sub_opening_takes_family_without_own_parent():
     c = _classify_str("e4 c6 Bc4 d5 exd5 cxd5", "w")
     assert c["opening"]["id"] == "alien-gambit"
     assert c["left_repertoire_at"]["who"] == "me"
+
+
+# ───────── Profilbild
+
+AVATAR_URL = "https://images.chesscomfiles.com/uploads/v1/user/123.abc.200x200o.def.jpg"
+JPEG = b"\xff\xd8\xff" + b"bild" * 20
+
+
+@pytest.fixture
+def pics(net, monkeypatch):
+    """Profil und Bildserver; die Werte im Rückgabe-Dict stellt der Test um."""
+    state = {"calls": [], "avatar": AVATAR_URL, "status": 200, "type": "image/jpeg", "body": JPEG, "down": False}
+
+    def handler(req: httpx.Request):
+        state["calls"].append(str(req.url))
+        if state["down"]:
+            raise httpx.ConnectError("weg", request=req)
+        if req.url.host == "images.chesscomfiles.com":
+            headers = {"Content-Type": state["type"], "Location": "https://boese.example.com/x.jpg"}
+            return httpx.Response(state["status"], content=state["body"], headers=headers)
+        assert req.url.host == "api.chess.com"
+        if "nobody" in req.url.path:
+            return httpx.Response(404)
+        return httpx.Response(200, json={"username": NAME.lower(), **(
+            {"avatar": state["avatar"]} if state["avatar"] else {})})
+
+    monkeypatch.setattr(chesscom, "_client", lambda: httpx.Client(transport=httpx.MockTransport(handler)))
+    return state
+
+
+def avatar(client, user=NAME, **kw):
+    return client.get(f"/api/chesscom/{user}/avatar", **kw)
+
+
+def expire_avatar():
+    path = chesscom.cache_dir(NAME) / chesscom.AVATAR_FILE
+    old = path.stat().st_mtime - chesscom.AVATAR_MAX_AGE_S - 60
+    os.utime(path, (old, old))
+
+
+def test_avatar_headers_cache_and_etag(client, pics):
+    r = avatar(client)
+    assert r.status_code == 200 and r.content == JPEG
+    assert r.headers["content-type"] == "image/jpeg"
+    assert r.headers["cache-control"] == "private, max-age=86400"
+    n = len(pics["calls"])
+    assert n == 2  # Profil und Bild
+    r2 = avatar(client, headers={"If-None-Match": r.headers["etag"]})
+    assert r2.status_code == 304 and r2.headers["etag"] == r.headers["etag"]
+    assert len(pics["calls"]) == n  # aus dem Zwischenspeicher
+    assert chesscom_cache.known_users() == []  # ein Bild allein ist kein Konto mit Partien
+    expire_avatar()
+    assert avatar(client).status_code == 200 and len(pics["calls"]) == n + 2
+
+
+def test_avatar_stale_on_network_error(client, pics):
+    assert avatar(client).status_code == 200
+    expire_avatar()
+    pics["down"] = True
+    r = avatar(client)
+    assert r.status_code == 200 and r.content == JPEG
+    pics["down"], pics["status"] = False, 503
+    assert avatar(client).content == JPEG
+
+
+def test_avatar_network_error_without_cache_502(client, pics):
+    pics["down"] = True
+    assert avatar(client).status_code == 502
+
+
+@pytest.mark.parametrize("url", [
+    None,
+    "https://boese.example.com/a.jpg",
+    "http://images.chesscomfiles.com/a.jpg",
+    "https://images.chesscomfiles.com.boese.example.com/a.jpg",
+    "https://images.chesscomfiles.com@boese.example.com/a.jpg",
+    "https://user@images.chesscomfiles.com/a.jpg",
+    "https://images.chesscomfiles.com:8443/a.jpg",
+    "https://[kaputt/a.jpg",
+    123,
+])
+def test_avatar_foreign_url_never_fetched(client, pics, url):
+    pics["avatar"] = url
+    assert avatar(client).status_code == 404
+    assert [httpx.URL(u).host for u in pics["calls"]] == ["api.chess.com"]
+    assert avatar(client).status_code == 404 and len(pics["calls"]) == 1  # auch „kein Bild“ wird gemerkt
+
+
+@pytest.mark.parametrize("change", [
+    {"type": "image/svg+xml", "body": b"<svg xmlns='http://www.w3.org/2000/svg'/>"},
+    {"type": "image/jpeg", "body": b"<svg/>"},
+    {"type": "text/html"},
+    {"status": 302},  # Weiterleitung auf fremden Host wird nicht verfolgt
+    {"status": 404},
+    {"body": b"\xff\xd8\xff" + b"0" * (512 * 1024)},
+])
+def test_avatar_unusable_image_404(client, pics, change):
+    pics.update(change)
+    assert avatar(client).status_code == 404
+    assert len(pics["calls"]) == 2
+
+
+@pytest.mark.parametrize(("kind", "head"), [
+    ("image/png", b"\x89PNG\r\n\x1a\n"), ("image/gif", b"GIF89a"), ("image/webp", b"RIFF0000WEBP"),
+])
+def test_avatar_other_image_types(client, pics, kind, head):
+    pics["type"], pics["body"] = kind, head + b"x" * 10
+    r = avatar(client)
+    assert r.status_code == 200 and r.headers["content-type"] == kind
+
+
+def test_avatar_unknown_and_invalid_user(client, pics):
+    assert avatar(client, "nobody1").status_code == 404
+    assert not chesscom.cache_dir("nobody1").exists()
+    assert avatar(client, "ab").status_code == 400

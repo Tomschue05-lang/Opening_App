@@ -19,7 +19,7 @@ describe('fromMe', () => {
 
 describe('safeNext und loginPath', () => {
   it('nimmt nur Pfade der App', () => {
-    expect(safeNext('/partien')).toBe('/partien');
+    expect(safeNext('/rating')).toBe('/rating');
     expect(safeNext(undefined)).toBe('/');
     expect(safeNext('https://boese.example.com')).toBe('/');
     expect(safeNext('//boese.example.com')).toBe('/');
@@ -37,22 +37,22 @@ describe('safeNext und loginPath', () => {
 
 describe('authRedirect', () => {
   const home = parse('#/');
-  const partien = parse('#/partien');
-  const login = parse('#/login/%2Fpartien');
+  const rating = parse('#/rating');
+  const login = parse('#/login/%2Frating');
   it('wartet, solange /api/auth/me läuft', () => {
-    expect(authRedirect('loading', partien, '#/partien')).toBeNull();
+    expect(authRedirect('loading', rating, '#/rating')).toBeNull();
   });
   it('Server-Modus ohne Sitzung: zur Anmeldung, mit Rückweg', () => {
-    expect(authRedirect('anon', partien, '#/partien')).toBe('/login/%2Fpartien');
+    expect(authRedirect('anon', rating, '#/rating')).toBe('/login/%2Frating');
     expect(authRedirect('anon', home, '#/')).toBe('/login');
-    expect(authRedirect('anon', login, '#/login/%2Fpartien')).toBeNull();
+    expect(authRedirect('anon', login, '#/login/%2Frating')).toBeNull();
   });
   it('angemeldet: Login-Seite führt zurück, sonst bleiben', () => {
-    expect(authRedirect('authed', login, '')).toBe('/partien');
-    expect(authRedirect('authed', partien, '#/partien')).toBeNull();
+    expect(authRedirect('authed', login, '')).toBe('/rating');
+    expect(authRedirect('authed', rating, '#/rating')).toBeNull();
   });
   it('lokal gibt es keine Login-Seite', () => {
     expect(authRedirect('local', parse('#/login'), '#/login')).toBe('/');
-    expect(authRedirect('local', partien, '#/partien')).toBeNull();
+    expect(authRedirect('local', rating, '#/rating')).toBeNull();
   });
 });
