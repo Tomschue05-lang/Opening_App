@@ -67,7 +67,8 @@ def _raw_path(user: str, month: str) -> Path:
     return chesscom.cache_dir(user) / f"{chesscom.check_month(month)}.json"
 
 
-_raw_memo: dict[tuple, str] = {}
+_RAW_MEMO_MAX = 64
+_raw_memo: OrderedDict[tuple, str] = OrderedDict()
 
 
 def raw_fingerprint(raw: Path, st: os.stat_result) -> str:
@@ -75,13 +76,17 @@ def raw_fingerprint(raw: Path, st: os.stat_result) -> str:
     gleiche Partien geben trotzdem denselben Hash, also keine Neuberechnung."""
     sig = (str(raw), st.st_mtime_ns, st.st_size)
     hit = _raw_memo.get(sig)
-    if hit is None:
+    if hit is not None:
+        _raw_memo.move_to_end(sig)
+    else:
         try:
             games = json.loads(raw.read_text(encoding="utf-8")).get("games")
         except (OSError, ValueError, AttributeError):
             games = None
         hit = _sha(json.dumps(games, sort_keys=True, ensure_ascii=False))
         _raw_memo[sig] = hit
+        while len(_raw_memo) > _RAW_MEMO_MAX:
+            _raw_memo.popitem(last=False)
     return hit
 
 

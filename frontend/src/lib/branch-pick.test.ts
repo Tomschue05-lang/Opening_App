@@ -24,6 +24,23 @@ describe('branchShares', () => {
   });
 });
 
+describe('branchShares, iterativ', () => {
+  it('kein Zweig unter 10 Prozent nach dem Anheben (0,02/0,10/0,88)', () => {
+    const s = branchShares(opts(0.02, 0.1, 0.88));
+    expect(Math.min(...s)).toBeGreaterThanOrEqual(0.1 - 1e-9);
+    expect(s.reduce((a, b) => a + b, 0)).toBeCloseTo(1);
+  });
+  it('Kaskade: 0,05/0,11/0,84', () => {
+    const s = branchShares(opts(0.05, 0.11, 0.84));
+    expect(Math.min(...s)).toBeGreaterThanOrEqual(0.1 - 1e-9);
+    expect(s.reduce((a, b) => a + b, 0)).toBeCloseTo(1);
+  });
+  it('mehr als 10 Zweige: gleich verteilt', () => {
+    const s = branchShares(opts(...Array.from({ length: 11 }, (_, i) => (i === 0 ? 100 : 1))));
+    expect(s.every((x) => Math.abs(x - 1 / 11) < 1e-9)).toBe(true);
+  });
+});
+
 describe('pickBranch', () => {
   it('wählt mit festem Zufall nach Verteilung', () => {
     const o = opts(0.7, 0.3);

@@ -22,6 +22,7 @@
   // Aktivität (I14): Raster der letzten 12 Wochen
   const grid = $derived(weekGrid(progress.activity ?? {}, 12));
   const week = $derived(thisWeek(progress.activity ?? {}));
+  const activeDays = $derived(grid.flat().filter((c) => !c.future && (c.lines || c.maia)).reverse());
   const due = $derived(dueWithin(progress, 7));
   const total = $derived(grid.flat().reduce((n, c) => n + c.lines, 0));
   const weekdays = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
@@ -67,7 +68,12 @@
     <span>Diese Woche: <strong>{week.lines} {week.lines === 1 ? 'Linie' : 'Linien'}</strong>{#if week.cleanPct !== null}, <strong>{week.cleanPct} %</strong> fehlerfrei{/if}</span>
     <span class="mute">In den nächsten 7 Tagen fällig: <strong>{due}</strong></span>
   </p>
-  <div class="heat" role="img" aria-label={gridLabel}>
+  <p class="sr-only">{gridLabel}</p>
+  <ul class="sr-only" aria-label="Aktivität je Tag">
+    {#each activeDays as c}<li>{cellTitle(c)}</li>{/each}
+    {#if !activeDays.length}<li>Keine Aktivität in den letzten 12 Wochen.</li>{/if}
+  </ul>
+  <div class="heat" aria-hidden="true">
     <span></span>
     {#each grid as col, i}<span class="mon" aria-hidden="true">{monthLabel(i)}</span>{/each}
     {#each weekdays as wd, r}

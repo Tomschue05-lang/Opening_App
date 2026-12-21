@@ -214,3 +214,14 @@ def test_san_de_and_label():
     assert custom_lines.san_de("e8=Q+") == "e8=D+"
     assert custom_lines.move_label(0, "e4") == "1.e4"
     assert custom_lines.move_label(7, "Nc6") == "4...Sc6"
+
+
+def test_continue_line_is_four_to_six_plies_and_ends_on_own_move():
+    def always_first(b):
+        return next(iter(b.legal_moves))
+
+    for asked in (1, 3, 5, 8, 20):
+        out, _ = custom_lines.continue_line(chess.Board(), [always_first], plies=asked)
+        assert len(out) == 5  # 4–6 Halbzüge, endet mit eigenem Zug
+    out, _ = custom_lines.continue_line(chess.Board(), [always_first])
+    assert len(out) == 5

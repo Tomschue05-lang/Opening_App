@@ -17,11 +17,11 @@
     pages: string[];
   }
   const items: Item[] = [
-    { label: 'Openings', href: '#/', enabled: true, pages: ['home', 'opening', 'overview', 'train', 'mixed', 'pick'] },
+    { label: 'Openings', href: '#/', enabled: true, pages: ['home', 'opening', 'overview', 'train', 'mixed', 'pick', 'learn'] },
     { label: 'Wiederholen', href: '#/review', enabled: true, pages: ['review'] },
     { label: 'Perfektionieren', href: '#/perfect', enabled: true, pages: ['perfect'] },
     { label: 'Gegen Maia', href: '#/play', enabled: true, pages: ['play'] },
-    { label: 'Meine Partien', href: '#/partien', enabled: true, pages: ['partien'] },
+    { label: 'Meine Partien', href: '#/partien', enabled: true, pages: ['partien', 'analyse'] },
     { label: 'Rating', href: '#/rating', enabled: true, pages: ['rating'] },
   ];
 
