@@ -8,7 +8,7 @@ Status: ✅ umgesetzt · 🟡 teilweise · ⬜ offen
 |---|---|---|
 | 1, 2, 11 | Ziel, Begriffe, Branches | diese Datei |
 | 3 | Navigation und Seiten (Start, Opening-Seite, Übersicht) ✅, Variationszeilen aufräumen ✅ (3.2) | [seiten-und-modi.md](anforderungen/seiten-und-modi.md) |
-| 4, 4a | Training einer Variation ✅, Perfektionieren ✅, Wiederholung, Lernprinzipien, Streak-Flammen ✅, neue Linien zuerst ansehen ✅ (4.10), Opening-Name über der Zugliste ✅ (4.11), Opening-Puzzles 🟡 auf `feature/u1-opening-puzzles` (4.12) | [seiten-und-modi.md](anforderungen/seiten-und-modi.md) |
+| 4, 4a | Training einer Variation ✅, Perfektionieren ✅, Wiederholung, Lernprinzipien, Streak-Flammen ✅, neue Linien zuerst ansehen ✅ (4.10), Opening-Name über der Zugliste ✅ (4.11), Opening-Puzzles ✅ (4.12) | [seiten-und-modi.md](anforderungen/seiten-und-modi.md) |
 | 5 | Analyse mit Stockfish ✅, KI-Chat (Qwen lokal oder Claude) ✅ | [seiten-und-modi.md](anforderungen/seiten-und-modi.md) |
 | 6 | Gemischter Modus ✅ | [seiten-und-modi.md](anforderungen/seiten-und-modi.md) |
 | 7 | Gegen Maia spielen, Theorie-Ende, Opening-Elo ✅ (Seite „Gegen Maia“, Wertung, Rating-Seite) | [maia.md](anforderungen/maia.md) |

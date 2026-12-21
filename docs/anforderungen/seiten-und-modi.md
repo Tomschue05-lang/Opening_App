@@ -134,7 +134,7 @@ Vorbild ist chess.com („Spiel vs. Bots“): Über der Zugliste steht, welche E
 - **Wo:** Training, Ansehen, Analyse und gegen Maia (dort schon in D4 vorgesehen). In Modi mit verborgenem Titel (gemischt, Wiederholen, Perfektionieren) erscheint der Name erst am Ende der Linie, damit er nichts verrät.
 - Vor dem ersten Zug und ohne Treffer bleibt die Zeile ruhig leer (keine Platzhalter wie „Unbekannt“).
 
-### 4.12 Opening-Puzzles 🟡 auf `feature/u1-opening-puzzles` (Wunsch des Nutzers, 21.12.2026, Task U1)
+### 4.12 Opening-Puzzles ✅ (Wunsch des Nutzers, 21.12.2026, Task U1)
 Man steht mitten in einem Opening und findet die nächsten Buchzüge. Bereich „Puzzles“ in der App-Leiste.
 - **Auswahl:** welche Openings dabei sind (wie „Gemischt üben“, eigene gemerkte Auswahl). Danach unbegrenzt Puzzles. Die Opening-Seite startet direkt mit ihrem Opening.
 - **Stellung:** frühestens nach Halbzug 4, die Repertoire-Seite ist am Zug; der letzte Gegnerzug wird sichtbar vorgespielt. Gezeigt werden Opening, Variation (wenn eindeutig) und der Buchname (4.11).

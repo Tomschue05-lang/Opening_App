@@ -158,7 +158,7 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | Q7 | Tablebase-Prüfung in Endspielen (≤ 7 Steine) | L7 | S | ⬜ |
 | Q8 | Zeitmanagement-Profil (Bedenkzeit gegen Kritikalität) | L4, L8 | S | ⬜ |
 | **U** | **Runde 8: Opening-Puzzles (21.12.2026)** | | | |
-| U1 | Opening-Puzzles: Openings wählen, mitten im Opening 2–3 Buchzüge finden | C1 | L | 🟡 auf `feature/u1-opening-puzzles` |
+| U1 | Opening-Puzzles: Openings wählen, mitten im Opening 2–3 Buchzüge finden | C1 | L | ✅ |
 
 **Runde 6, Reihenfolge und was parallel geht** (Stand 21.12.2026):
 - **Welle 1, parallel:** K1, K2, K3 (je eine eigene Workflow-Datei), L1.
