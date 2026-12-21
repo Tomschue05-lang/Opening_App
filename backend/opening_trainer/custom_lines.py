@@ -37,6 +37,7 @@ ID_RE = re.compile(r"^p-[0-9a-f]{10}$")
 OID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
 MAX_PREFIX = 40  # Halbzüge bis zur Abweichung
 ANSWER_PLIES = 5  # Antwort + 4 weitere Halbzüge, endet mit einem eigenen Zug
+MIN_PLIES, MAX_PLIES = 5, 6  # Antwortlinie 4–6 Halbzüge; endet mit eigenem Zug, also praktisch 5
 ENGINE_DEPTH = 16
 MASTERS_URL = "https://explorer.lichess.ovh/masters"
 EXPLORER_TIMEOUT = 4.0
@@ -273,7 +274,12 @@ def parse_prefix(moves: list[str]) -> tuple[chess.Board, list[chess.Move]]:
 
 
 def continue_line(board: chess.Board, sources: list, plies: int = ANSWER_PLIES) -> tuple[list[chess.Move], str]:
-    """Antwort und Folgezüge; Rückgabe: Züge und Quelle der Antwort. NoAnswer, wenn es keine Antwort gibt."""
+    """Antwort und Folgezüge; Rückgabe: Züge und Quelle der Antwort. NoAnswer, wenn es keine Antwort gibt.
+
+    Die Länge liegt bei 4 bis 6 Halbzügen (`plies` wird auf 5–6 begrenzt; die Quellen füllen der Reihe nach auf,
+    bis hin zu Stockfish). Weil die Linie mit einem eigenen Zug enden soll, ergeben sich 5 Halbzüge.
+    Kürzer wird sie nur, wenn die Partie vorher endet (Matt/Remis) oder keine Quelle einen Zug kennt."""
+    plies = max(MIN_PLIES, min(MAX_PLIES, plies))
     b = board.copy()
     out: list[chess.Move] = []
     first = ""

@@ -164,3 +164,14 @@ def test_analysis_etag_changes_after_save(env):
     assert client.post(url, json=body).status_code == 200
     r2 = client.get(url, headers={"If-None-Match": etag})
     assert r2.status_code == 200 and r2.json()["count"] == 1 and r2.headers["etag"] != etag
+
+
+def test_raw_memo_is_bounded(tmp_path):
+    chesscom_cache._raw_memo.clear()
+    f = tmp_path / "raw.json"
+    for i in range(chesscom_cache._RAW_MEMO_MAX + 10):
+        f.write_text(json.dumps({"games": [{"n": i}]}), encoding="utf-8")
+        os.utime(f, ns=(i + 1, i + 1))
+        chesscom_cache.raw_fingerprint(f, f.stat())
+    assert len(chesscom_cache._raw_memo) == chesscom_cache._RAW_MEMO_MAX
+    chesscom_cache._raw_memo.clear()

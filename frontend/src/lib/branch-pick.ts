@@ -28,14 +28,23 @@ export function branchShares(options: { weight?: number }[], minShare = MIN_SHAR
   const w = options.map((o) => o.weight);
   if (w.some((x) => x === undefined || !(x > 0))) return w.map(() => 1 / n);
   const sum = (w as number[]).reduce((a, b) => a + b, 0);
-  const floor = Math.min(minShare, 1 / n);
+  // Mehr Zweige als 100 % / Untergrenze fassen: dann gleich verteilt.
+  if (n * minShare >= 1) return w.map(() => 1 / n);
   let shares = (w as number[]).map((x) => x / sum);
-  // Zu kleine Anteile auf die Untergrenze heben, den Rest von den übrigen anteilig abziehen.
-  const low = shares.map((s) => s < floor);
-  if (low.some(Boolean)) {
-    const fixed = low.filter(Boolean).length * floor;
-    const restSum = shares.reduce((a, s, i) => a + (low[i] ? 0 : s), 0);
-    shares = shares.map((s, i) => (low[i] ? floor : (s / restSum) * (1 - fixed)));
+  // Zu kleine Anteile auf die Untergrenze heben, den Rest anteilig abziehen; wiederholen, bis keiner mehr darunter liegt.
+  const low = shares.map(() => false);
+  for (let k = 0; k <= n; k++) {
+    let changed = false;
+    shares.forEach((s, i) => {
+      if (!low[i] && s < minShare - 1e-12) {
+        low[i] = true;
+        changed = true;
+      }
+    });
+    if (!changed) break;
+    const fixed = low.filter(Boolean).length * minShare;
+    const restSum = (w as number[]).reduce((a, x, i) => a + (low[i] ? 0 : x), 0);
+    shares = (w as number[]).map((x, i) => (low[i] ? minShare : (x / restSum) * (1 - fixed)));
   }
   return shares;
 }
