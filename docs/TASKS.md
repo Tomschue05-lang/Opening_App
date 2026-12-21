@@ -106,9 +106,9 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | L3b | Opening-Filter in den Auswertungen, Partienliste je Opening (ohne Gegnernamen), chess.com-Sync ins Warehouse per API | L3 | S | ✅ |
 | L4 | ⚠ Analyse-Worker: Hintergrund, zwei Durchgänge, Bewertungs-Cache, Browser hilft mit | L1 | L | ✅ |
 | L5 | ⚠ Zugklassen: volle Skala mit dokumentierten Regeln | L4 | M | ✅ |
-| L6 | ⚠ Taktik-Motive: verpasst und übersehen, inkl. Greek Gift und falscher Abtauschreihenfolge | L4, L5 | L | ⬜ in Arbeit |
-| L7 | Endspiele: Typen, Score, Verwertung und Halten | L4 | M | ⬜ in Arbeit |
-| L8 | Bauernstruktur, Entwicklung und Zeitnot | L4 | M | ⬜ in Arbeit |
+| L6 | ⚠ Taktik-Motive: verpasst und übersehen, inkl. Greek Gift und falscher Abtauschreihenfolge | L4, L5 | L | ✅ |
+| L7 | Endspiele: Typen, Score, Verwertung und Halten | L4 | M | ✅ |
+| L8 | Bauernstruktur, Entwicklung und Zeitnot | L4 | M | ✅ |
 | L9 | Insights-Seite mit Filtern und Drill-down bis zur Stellung | L3 | L | ✅ |
 | L10 | Taktik-Puzzles: Themen mit erklärten Musterstellungen, dann dasselbe Thema in den eigenen Partien | L6, L9 | L | ⬜ |
 | L11 | KI-Coach: Auswertungen als Kontext für den KI-Chat | L3, L6 | M | ⬜ |
@@ -1128,7 +1128,7 @@ Gefunden beim Zusammenführen von M2, P4, P7, P9, N3, L9 und beim Abschluss von 
 | Nr | Aufgabe | Abh. | Größe | Status |
 |---|---|---|---|---|
 | L9b | Insights je Opening: Muster-Diagramme mit dem neuen `opening`-Filter, Partienliste mit Sprung zur Partie, chess.com-Sync-Knopf auf der Insights-Seite | L3b, L9 | M | ✅ |
-| L4b | Analyse in der Oberfläche: Umfang beim ersten Import abfragen (neueste 500 oder alle), Fortschritt und Restzeit anzeigen | L4 | S | ⬜ in Arbeit |
+| L4b | Analyse in der Oberfläche: Umfang beim ersten Import abfragen (neueste 500 oder alle), Fortschritt und Restzeit anzeigen | L4 | S | ✅ |
 | L4c | ⚠ Server-Modus: Worker als eigener Prozess trotz DuckDB-Einzelschreiber (Lese-Snapshot oder alle Schreibvorgänge als Jobs); vorhandene Lichess-Bewertungen übernehmen; Kontingent je Nutzer | L4, P3 | M | ⬜ |
 | L12 | `ingest.py` und `importer.py` zusammenführen (ein Importweg); öffentliche Warehouse-Prüffunktion für `/readyz` (P4) | L2, P4 | S | ⬜ |
 | M2b | Login-Nachträge: Proxy-Header (echte Client-IP für Rate-Limit), Aufräumen abgelaufener Sitzungen, „Überall abmelden“, E2E-Test im Server-Modus | M2 | S | ✅ |
@@ -1137,3 +1137,6 @@ Gefunden beim Zusammenführen von M2, P4, P7, P9, N3, L9 und beim Abschluss von 
 | L5c | Plausibilität der Zugklassen an 200 echten Partien mit nativem Stockfish messen (Brillant < 0,5 %, Patzer 1–5 %); Testvektoren nach `frontend/src/lib/` als gemeinsame Quelle mit I9 | L5 | S | ⬜ |
 | L9c | „Durchgehen“ aus der Partienliste: Züge je `game_key` per API, Analyse-Seite lädt eine Partie per Kennung (`#/analyse/<key>`) mit Zugklassen aus L5 | L5, L9b | M | ⬜ |
 | P5b | Online-Backup aus dem laufenden Server (Endpunkt oder nächtlicher Job mit `create_backup(warehouse=…)`), damit kein Stopp nötig ist | P5 | S | ⬜ |
+| L13 | Insights-Oberfläche für L6–L8: Tabs „Taktik“ (Motive verpasst/zugelassen je 100 Partien), „Endspiele“ (Score, Verwertung, Halten je Typ), „Struktur“ (Merkmale, Strukturtypen, Entwicklung) und „Zeit“ (Phasen, Buch, Fehlerquote in Zeitnot) mit den vorhandenen Filtern | L6, L7, L8 | L | ⬜ |
+| L6b | Präzision und Trefferquote der Taktik-Motive messen (30 markierte Stellungen je Motiv, z. B. aus der Lichess-Puzzle-Datenbank, Q5); Ziel Präzision ≥ 80 %, Trefferquote ≥ 60 % | L6, Q5 | M | ⬜ |
+| L14 | Worker-Durchgänge als benannte Konstanten statt Nummern (1/2 Engine, 3 Zugklassen+Motive, 4 Endspiele, 5 Struktur) und eine Registry für Durchgänge ohne Engine, damit neue Auswertungen nicht `_chunk`, CLI und Neustart-Jobs einzeln anfassen | L5–L8 | S | ⬜ |
