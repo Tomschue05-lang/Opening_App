@@ -12,6 +12,8 @@
   ``fact_analysis_game``; nach einem Neustart sucht der Worker einfach die Partien ohne Eintrag.
 - **Ein Schreiber:** Der Worker schreibt nur über ``Warehouse.transaction()`` im Prozess, der das Warehouse offen
   hat (lokal der Server, sonst der Befehl ``trainer analyse run``). Rechnen läuft außerhalb der Transaktion.
+- **Zugklassen (L5):** nach Durchgang 2 einer Partie in derselben Transaktion (``move_classes``); ändert sich
+  ``classify.CLASSIFY_VERSION`` oder die Engine, rechnet ein Paket „Durchgang 3“ die Klassen ohne Engine neu.
 - **Browser-Beiträge** (``check_contrib``/``save_contrib``) landen nur in ``fact_eval_contrib``, nie in
   ``fact_eval``.
 """
@@ -51,6 +53,7 @@ SCOPES: dict[str, int | None] = {"latest500": 500, "all": None}
 DEFAULT_SCOPE = "latest500"
 SETTING_KEY = "analysis_scope"
 CHUNK_GAMES = {1: 25, 2: 10}
+CLASSIFY_CHUNK = 200  # Partien je Paket „nur Zugklassen neu“ (L5, ohne Engine)
 LEASE_S = 300
 HEARTBEAT_S = 20.0
 
@@ -125,6 +128,15 @@ def _win(lines: list[Line] | None, sign: int, rank: int = 1) -> float | None:
     return win_percent(sign * lines[rank - 1].white_cp())
 
 
+def is_sacrifice(m: MoveRow, later: MoveRow | None) -> bool:
+    """Opfer: Die Materialbilanz des Ziehenden ist zwei Halbzüge später (``later`` = Halbzug ``m.ply + 2``) um
+    mindestens ``SAC_DROP`` gesunken. Ohne ``later`` (Partie endet vorher) kein Opfer. Auch für L5 (Brillant)."""
+    if later is None:
+        return False
+    sign = 1 if m.color == "w" else -1
+    return sign * ((m.material_w - m.material_b) - (later.material_w - later.material_b)) >= SAC_DROP
+
+
 def critical_plies(moves: list[MoveRow], evals: dict[int, list[Line]]) -> dict[int, list[str]]:
     """Halbzüge, deren Stellung (``hash_before``) in Durchgang 2 genauer gerechnet wird, mit Gründen.
 
@@ -144,12 +156,8 @@ def critical_plies(moves: list[MoveRow], evals: dict[int, list[Line]]) -> dict[i
         w2 = _win(before, sign, 2)
         if wb is not None and w2 is not None and wb - w2 >= ONLY_MOVE_GAP:
             reasons.append("only_move")
-        later = by_ply.get(m.ply + 2)
-        if later is not None:
-            bal_now = sign * (m.material_w - m.material_b)
-            bal_later = sign * (later.material_w - later.material_b)
-            if bal_now - bal_later >= SAC_DROP:
-                reasons.append("sacrifice")
+        if is_sacrifice(m, by_ply.get(m.ply + 2)):
+            reasons.append("sacrifice")
         if reasons:
             out[m.ply] = reasons
     return out
@@ -352,7 +360,7 @@ def write_results(cur: duckdb.DuckDBPyConnection, version: str, results: dict[in
 @dataclass
 class ChunkResult:
     user_id: str
-    pass_no: int
+    pass_no: int  # 1, 2 oder 3 (nur Zugklassen neu, L5)
     games: int
     positions: int  # Stellungen der Partien (je Partie gezählt)
     computed: int  # neu gerechnet
@@ -436,9 +444,15 @@ class AnalysisWorker:
     def _chunk(self, job: jobs_mod.Job) -> ChunkResult:
         uid = uuid.UUID(job.user_id)
         limit = scope_limit(str(job.payload.get("scope") or DEFAULT_SCOPE), job.payload.get("limit"))
+        from . import move_classes as mc  # L5; spät importiert (classify importiert dieses Modul)
+
         with self.wh.cursor() as cur:
-            games = pending_games(cur, uid, limit, 1, self.v1, n=CHUNK_GAMES[1])
-            pass_no = 1
+            # zuerst veraltete Zugklassen (Regel- oder Engine-Version geändert): billig, ohne Engine
+            games = mc.pending_games(cur, uid, limit, self.v1, self.v2, n=CLASSIFY_CHUNK)
+            pass_no = 3
+            if not games:
+                pass_no = 1
+                games = pending_games(cur, uid, limit, 1, self.v1, n=CHUNK_GAMES[1])
             if not games:
                 pass_no = 2
                 games = pending_games(cur, uid, limit, 2, self.v2, need_version=self.v1, n=CHUNK_GAMES[2])
@@ -447,13 +461,18 @@ class AnalysisWorker:
         t0 = time.monotonic()
         if pass_no == 1:
             positions, computed = self._pass1(uid, games, job.id)
-        else:
+        elif pass_no == 2:
             positions, computed = self._pass2(uid, games, job.id)
+        else:
+            with self.wh.transaction() as cur:
+                positions, computed = mc.classify_and_write(cur, uid, games, self.v1, self.v2), 0
         took = time.monotonic() - t0
-        self.rates.update(pass_no, computed, took)
+        if pass_no in (1, 2):
+            self.rates.update(pass_no, computed, took)
         with self.wh.cursor() as cur:
             more = bool(pending_games(cur, uid, limit, 1, self.v1, n=1)
-                        or pending_games(cur, uid, limit, 2, self.v2, need_version=self.v1, n=1))
+                        or pending_games(cur, uid, limit, 2, self.v2, need_version=self.v1, n=1)
+                        or mc.pending_games(cur, uid, limit, self.v1, self.v2, n=1))
         res = ChunkResult(job.user_id, pass_no, len(games), positions, computed, took, more)
         self.current = res
         return res
@@ -505,8 +524,11 @@ class AnalysisWorker:
                    for gk, hs in crit_per_game.items()]
         if not self.queue.heartbeat(job_id, self.owner, lease_s=LEASE_S):
             raise LostLease()
+        from . import move_classes as mc
+
         with self.wh.transaction() as cur:
             write_results(cur, self.v2, results, markers)
+            mc.classify_and_write(cur, uid, games, self.v1, self.v2)  # L5: Zugklassen gleich mit, gleiche Transaktion
         return sum(len(h) for h in crit_per_game.values()), len(results)
 
 

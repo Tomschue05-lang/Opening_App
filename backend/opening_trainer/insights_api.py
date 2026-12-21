@@ -11,7 +11,7 @@ from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 
-from .warehouse import WarehouseLocked, get_warehouse, queries, users
+from .warehouse import WarehouseLocked, get_warehouse, move_classes, queries, users
 
 router = APIRouter(prefix="/api/insights", tags=["insights"])
 
@@ -65,3 +65,17 @@ def get_winrate(
         rows = [{"key": k, "label": lb, "games": 0, "wins": 0, "draws": 0, "losses": 0, "score": None}
                 for k, lb in queries.dimension(by)[1]]
     return {"by": by, "filters": f.as_json(), "buckets": rows}
+
+
+@router.get("/move-classes")
+def get_move_classes(
+    f: Annotated[queries.Filters, Depends(filters)],
+    user: Annotated[users.User, Depends(users.current_user)],
+):
+    """Zahl der Züge je Zugklasse (L5), eigene und gegnerische, mit denselben Filtern wie die anderen Auswertungen."""
+    res = _run(lambda cur, uid: move_classes.counts(cur, uid, f), f, user)
+    if res is None:
+        empty = dict.fromkeys(move_classes.cl.CLASSES, 0)
+        res = {"rule_version": move_classes.cl.CLASSIFY_VERSION, "games": 0, "moves": {"me": 0, "opponent": 0},
+               "me": empty, "opponent": dict(empty)}
+    return {"filters": f.as_json(), **res}

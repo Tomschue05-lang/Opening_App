@@ -4,6 +4,8 @@
   aktive Engine, Zustand des Jobs.
 - ``POST /api/analysis/start`` (Body ``{"scope": "latest500" | "all"}``, optional): Umfang speichern, Job anlegen
   (einer je Nutzer), Worker starten. 202 mit dem Status.
+- ``GET  /api/analysis/game/{game_key}/moves``: Zugklasse je Halbzug einer eigenen Partie (L5); fremde oder
+  unbekannte Partien 404. Gespeichert vom Worker, sonst beim Abruf aus ``fact_eval`` gerechnet (``source``).
 - ``POST /api/analysis/contrib``: Bewertungen aus dem Browser in ``fact_eval_contrib`` (nie ``fact_eval``), mit
   Plausibilitätsprüfung und Rate je Nutzer. Lokal aus (403), im Server-Modus an (``OPENING_TRAINER_BROWSER_CONTRIB``).
 
@@ -20,13 +22,14 @@ import os
 import threading
 from typing import Annotated, Any, Literal
 
-from fastapi import APIRouter, Body, Depends, HTTPException
+from fastapi import APIRouter, Body, Depends, HTTPException, Path
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
 from .. import jobs as jobs_mod
 from . import analysis as an
 from . import engine as eng_mod
+from . import move_classes as mc
 from .db import WarehouseError, get_warehouse
 from .users import User, current_user
 
@@ -106,10 +109,27 @@ def resume() -> None:
     try:
         q = jobs_mod.get_queue()
         q.recover()
+        _enqueue_reclassify(q)
         if q.pending((an.JOB_KIND,)):
             runner.ensure()
     except Exception:  # noqa: BLE001 (Start der App nie blockieren)
         log.exception("Analyse-Warteschlange nicht lesbar")
+
+
+def _enqueue_reclassify(q: jobs_mod.JobQueue) -> None:
+    """L5: Haben sich Regeln (``CLASSIFY_VERSION``) geändert, für jeden betroffenen Nutzer einen Job anlegen; der
+    Worker klassifiziert dann ohne Engine neu. Ohne Engine oder Warehouse-Datei passiert nichts."""
+    try:
+        spec, _ = engine_provider()
+    except eng_mod.EngineUnavailable:
+        return
+    wh = get_warehouse()
+    if not wh.path.exists():
+        return
+    with wh.cursor() as cur:
+        stale = mc.users_pending(cur, spec.version(*an.PASS1), spec.version(*an.PASS2))
+    for user_id in stale:
+        q.enqueue(an.JOB_KIND, user_id, {"scope": an.get_scope(user_id)})
 
 
 def shutdown() -> None:
@@ -135,6 +155,14 @@ def _status(user: User) -> dict[str, Any]:
     except WarehouseError as e:
         raise HTTPException(503, str(e)) from e
     out["worker"] = {"running": runner.running(), "error": runner.error}
+    out["games"]["classified"] = 0  # L5: Partien mit Zugklassen der aktuellen Regelversion
+    wh = get_warehouse()
+    if wh.path.exists():
+        try:
+            with wh.cursor() as cur:
+                out["games"]["classified"] = mc.classified_games(cur, user.user_id, an.scope_limit(out["scope"]))
+        except WarehouseError as e:
+            raise HTTPException(503, str(e)) from e
     return out
 
 
@@ -169,3 +197,25 @@ async def analysis_contrib(req: ContribRequest, user: CurrentUser) -> dict[str, 
         raise HTTPException(422, str(e)) from e
     except WarehouseError as e:
         raise HTTPException(503, str(e)) from e
+
+
+@router.get("/game/{game_key:path}/moves")  # Schlüssel kann „/“ enthalten (URL als Partie-ID)
+def analysis_game_moves(user: CurrentUser,
+                        game_key: Annotated[str, Path(min_length=1, max_length=200)]) -> dict[str, Any]:
+    v1 = v2 = None
+    try:
+        spec, _ = engine_provider()
+        v1, v2 = spec.version(*an.PASS1), spec.version(*an.PASS2)
+    except eng_mod.EngineUnavailable:
+        pass  # gespeicherte Klassen gibt es trotzdem
+    wh = get_warehouse()
+    if not wh.path.exists():
+        raise HTTPException(404, "Partie nicht gefunden")
+    try:
+        with wh.cursor() as cur:
+            res = mc.game_classes(cur, user.user_id, game_key, v1, v2)
+    except WarehouseError as e:
+        raise HTTPException(503, str(e)) from e
+    if res is None:
+        raise HTTPException(404, "Partie nicht gefunden")
+    return res
