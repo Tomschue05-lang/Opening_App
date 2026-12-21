@@ -101,8 +101,8 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | K7 | Deploy-Ziel, Staging und CD (Entscheidungsvorlage für Tom) | K5, P1 | M | ⬜ |
 | **L** | **Runde 6: Daten-Warehouse und Insights (21.12.2026)** | | | |
 | L1 | ⚠ Warehouse (DuckDB): Schema, lokaler Nutzer, Import der chess.com-Partien und Züge | – | L | ✅ |
-| L2 | Lichess-Import und PGN-Upload ins Warehouse | L1 | M | ⬜ |
-| L3 | Opening-Auswertungen: Winrate nach Opening, Farbe, Zeitkontrollen (frei kombinierbar), Elo-Abstand, Zeitraum | L1 | M | ⬜ |
+| L2 | Lichess-Import und PGN-Upload ins Warehouse | L1 | M | ✅ |
+| L3 | Opening-Auswertungen: Winrate nach Opening, Farbe, Zeitkontrollen (frei kombinierbar), Elo-Abstand, Zeitraum | L1 | M | ✅ |
 | L4 | ⚠ Analyse-Worker: Hintergrund, zwei Durchgänge, Bewertungs-Cache, Browser hilft mit | L1 | L | ⬜ |
 | L5 | ⚠ Zugklassen: volle Skala mit dokumentierten Regeln | L4 | M | ⬜ |
 | L6 | ⚠ Taktik-Motive: verpasst und übersehen, inkl. Greek Gift und falscher Abtauschreihenfolge | L4, L5 | L | ⬜ |
@@ -112,25 +112,26 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | L10 | Taktik-Puzzles: Themen mit erklärten Musterstellungen, dann dasselbe Thema in den eigenen Partien | L6, L9 | L | ⬜ |
 | L11 | KI-Coach: Auswertungen als Kontext für den KI-Chat | L3, L6 | M | ⬜ |
 | **M** | **Runde 6: Nutzer und Login (21.12.2026, nach L3)** | | | |
-| M1 | ⚠ Nutzermodell in SQLite (SQLAlchemy, Alembic), Modus lokal/Server, verknüpfte Konten | L1 | M | ⬜ |
+| M1 | ⚠ Nutzermodell in SQLite (SQLAlchemy, Alembic), Modus lokal/Server, verknüpfte Konten | L1 | M | ✅ |
 | M2 | Login mit E-Mail und Passwort, Sitzung per Cookie | M1 | M | ⬜ |
 | M3 | Fortschritt, eigene Linien und Partien je Nutzer; Übernahme der bisherigen Daten | M1 | M | ⬜ |
 | M4 | Passkeys als zusätzliche Anmeldeart | M2 | M | ⬜ |
 | M5 | Mailversand: Passwort zurücksetzen, Magic-Link | M2 | M | ⬜ |
 | M6 | Konto exportieren und löschen (DSGVO) | M3 | S | ⬜ |
 | **N** | **Runde 7: Design vereinheitlichen (21.12.2026)** | | | |
-| N1 | Komponenten vereinheitlichen: Buttons, Karten, Eingabefelder, Abstände, Farben aus einer Quelle | J5 | M | ⬜ |
-| N2 | Seitenwechsel und Seitenanimationen einheitlich und ruhig | N1 | M | ⬜ |
+| N1 | Komponenten vereinheitlichen: Buttons, Karten, Eingabefelder, Abstände, Farben aus einer Quelle | J5 | M | 🟡 N1a und N1c in `main`, N1b (Trainings-/Spielseite) auf `feature/n1b-train-play` |
+| N2 | Seitenwechsel und Seitenanimationen einheitlich und ruhig | N1 | M | ✅ |
 | **O** | **Runde 7: Funde aus den Audits A–J (21.12.2026)** | | | |
 | O1 | Wertung gegen Maia: Engine-Ausfall, Matt, Analyse-Link, Opening-Name, Datum, kein Zufallszug | D4–D6 | M | ✅ |
 | O2 | Robustheit: Import härten, Router, Maia-Neuversuch, Wiederholen zählt einmal pro Tag, Zähler am Reiter, toter Code | – | M | ✅ |
-| O3 | Kleine Sicherheitslücken: String-Grenzen, Body-Limit vor dem Parsen, `/docs` aus, `.env*` ignorieren, Chat-Gleichzeitigkeit, Spoiler im Wiederholen-Chat | G5 | S | ⬜ |
+| O3 | Kleine Sicherheitslücken: String-Grenzen, Body-Limit vor dem Parsen, `/docs` aus, `.env*` ignorieren, Chat-Gleichzeitigkeit, Spoiler im Wiederholen-Chat | G5 | S | ✅ |
 | O4 | Meine Partien: Analyse-Link, lokale Tage im Filter, kein Sync bei jedem Filterwechsel, Duplikate | H7, I9 | S | ✅ |
 | O5 | Doku-Abgleich: ⬜→✅ in den Anforderungen, G1/G2/H3 gegen J2/E5, Kacheln ohne „zuletzt …“ seit J4 | – | S | ⬜ |
 | O6 | E2E-Test mit eigenen Datenordnern statt `data/` (überschreibt sonst `data/progress.json`) | K4 | S | ✅ |
 | O7 | Fortschritts-Spiegel: Backend-Stand nicht durch fast leeren Browser-Stand ersetzen, `v==2` prüfen, `.bak` vor dem Überschreiben | I10 | S | ✅ |
 | O8 | Falscher-Zug-Erklärung: Engine-Auftrag nicht verdrängen, höchstens 400 ms gesamt | I4 | S | ✅ |
 | O9 | Kleinkram aus Audit I–J: Mindestanteil 10 % je Zweig, Tabs für Lernen/Analyse, Aktivitätsraster per Tastatur, Antwortlinien 4–6 Halbzüge, Speicher-Memo begrenzen | I6, I11, I14 | S | ⬜ |
+| T1 | Testabdeckung: `stats.py` und `cli.py` (je 99 %), Ratsche 79 → 87 % | K1 | S | ✅ |
 | **P** | **Runde 7: Betrieb, Sicherheit und Recht für die Webanwendung (aus dem Architektur-Review, 21.12.2026)** | | | |
 | P1 | Server-Härtung: Security-Header und CSP, Body-Limit, Startprüfungen des Server-Modus, Fehler ohne Interna | M1 | M | ⬜ |
 | P2 | Rate-Limits und Kontingente in der Datenbank (Chat, Sync, Upload, Analyse, Login) | M2 | M | ⬜ |
@@ -1085,6 +1086,12 @@ Drei Prüfungen haben A–J gegen den Code abgeglichen. Alle Tasks sind im Kern 
 - Eine Suche mit höchstens 400 ms statt zwei mit je 350 ms; die Engine hält eigene Warteplätze für Erklärung und Bewertungsleiste oder startet `trainEval` erst danach. Kommt kein Ergebnis, einmal neu versuchen, sonst ruhige Kurzform.
 ### O9 Kleinkram (I6, I11, I14, R6, R12, R16)
 - `branchShares` normalisiert wiederholt, bis kein Zweig unter 10 % liegt; `learn` und `analyse` haben einen Tab in der AppBar; Aktivitätsraster mit Tageswerten für Tastatur und Screenreader; eigene Antwortlinien 4–6 Halbzüge; `_raw_memo` in `chesscom_cache.py` begrenzt; Rating-Seite öffnet Partien über `openAnalysis` (Ergänzung zu O4).
+
+### Notizen zum Merge vom 21.12.2026 (vorschau/2026-12-21-d → `main`)
+- **M1:** Lokal startet die App nur noch auf Loopback; für `--host 0.0.0.0` braucht es `OPENING_TRAINER_ALLOW_REMOTE=1` (im Docker-Image gesetzt). Im Server-Modus sind nur Oberfläche, `/healthz` und `/api/auth/*` öffentlich.
+- **L2/O3:** Body-Limit für `/api/warehouse/upload` auf 21 MB angehoben (Upload erlaubt 20 MB). Upload ohne `TimeControl` hat die Zeitklasse `unknown`; Lichess-Klassen stehen in `dim_time_control.platform_class`.
+- **Für M2/M3 offen (aus M1):** Login-Endpunkte, Cookie-Flags, `last_seen_at`, Origin-Pflicht bei schreibenden Anfragen im Server-Modus, Daten (`progress.json`, eigene Linien, chess.com-Endpunkte) je `user_id`, `import_after_sync` mit dem angemeldeten Nutzer, Migrationen gegen Postgres in der CI.
+- **Aufräumen später:** `warehouse/ingest.py` (L2) und `importer.py` (L1) zusammenlegen.
 
 ## P: Runde 7, Betrieb, Sicherheit und Recht
 Aus dem Architektur-Review; nötig, bevor die App öffentlich als Webanwendung läuft. Details je Task stehen im Review-Text oben (Nachträge) und werden beim Start der Task ausgeschrieben. **Entscheidung Tom (21.12.2026):** Die chess.com-Sounds bleiben im Repo, obwohl es öffentlich ist (Risiko S11 bleibt dokumentiert).
