@@ -14,6 +14,8 @@
   import InsightsTable from '../components/InsightsTable.svelte';
   import InsightsImport from '../components/InsightsImport.svelte';
   import InsightsGames from '../components/InsightsGames.svelte';
+  import InsightsAnalysis from '../components/InsightsAnalysis.svelte';
+  import { analysisApi, needsStart } from '../lib/insights-analysis';
   import WinrateChart from '../components/WinrateChart.svelte';
 
   let { query, opening, color }: { query: string; opening?: string; color?: Color } = $props();
@@ -129,7 +131,20 @@
   const sideName = (c: Color) => (c === 'w' ? 'Weiß' : 'Schwarz');
   const games = (n: number) => `${n} ${n === 1 ? 'Partie' : 'Partien'}`;
   // Das Importfeld bleibt offen, damit „Fertig: n neue Partien“ lesbar bleibt; die Daten laden neu.
-  const imported = refresh;
+  // Nach einem Import: kurzer Hinweis auf die Analyse, wenn die Partien noch nicht geprüft sind.
+  let analyseHint = $state(false);
+  const imported = () => {
+    refresh();
+    analysisApi
+      .status()
+      .then((s) => (analyseHint = s.engine.available && (needsStart(s) || s.games.analysed < s.games.total) && s.state !== 'running' && s.state !== 'queued'))
+      .catch(() => (analyseHint = false));
+  };
+  function toAnalysis() {
+    analyseHint = false;
+    section = 'engine';
+    if (detail) navigate(insightsPath(f));
+  }
 </script>
 
 {#snippet kpis(c: Counts | undefined, extra: { k: string; v: string; title?: string; thin?: boolean }[])}
@@ -198,6 +213,13 @@
     {#if showImport}
       <section id="ins-import" class="importbox enter" aria-label="Partien laden"><InsightsImport {accounts} onimported={imported} /></section>
     {/if}
+    {#if analyseHint}
+      <div class="hintbar enter" role="status">
+        <span>Neue Partien geladen. Die Engine kann sie jetzt prüfen.</span>
+        <button type="button" class="sm" onclick={toAnalysis}>Zur Analyse</button>
+        <button type="button" class="ghost sm" onclick={() => (analyseHint = false)}>Später</button>
+      </div>
+    {/if}
 
     {#if detail}
       <div class="head">
@@ -254,13 +276,7 @@
           {:else if section === 'muster'}
             {@render charts()}
           {:else}
-            <ul class="soon enter">
-              <li><strong>Zugklassen</strong><span>Beste Züge, Ungenauigkeiten, Fehler, Patzer</span></li>
-              <li><strong>Taktik</strong><span>Verpasste und übersehene Motive</span></li>
-              <li><strong>Endspiele</strong><span>Verwerten und Halten je Typ</span></li>
-              <li><strong>Struktur und Zeit</strong><span>Bauern, Entwicklung, Zeitnot</span></li>
-            </ul>
-            <p class="note">Kommt, sobald die Engine deine Partien analysiert hat.</p>
+            <div class="enter"><InsightsAnalysis filters={f} {reload} /></div>
           {/if}
         </div>
       {/if}
@@ -339,6 +355,20 @@
     justify-content: space-between;
     gap: var(--s-3);
     flex-wrap: wrap;
+  }
+  .hintbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2) var(--s-3);
+    padding: var(--s-3) var(--s-4);
+    border: 1px solid var(--line);
+    border-radius: var(--r-l);
+    background: var(--accbg);
+    font-size: var(--t-s);
+  }
+  .hintbar span {
+    flex: 1 1 14rem;
   }
   .importbox {
     padding: var(--s-4);
@@ -508,29 +538,6 @@
     width: 100%;
     margin-top: var(--s-2);
   }
-  .soon {
-    list-style: none;
-    margin: 0 0 var(--s-3);
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--s-3);
-  }
-  .soon li {
-    display: flex;
-    flex-direction: column;
-    gap: var(--s-1);
-    padding: var(--s-3) var(--s-4);
-    border: 1px dashed var(--line);
-    border-radius: var(--r-l);
-  }
-  .soon strong {
-    font-weight: 600;
-  }
-  .soon span {
-    font-size: var(--t-s);
-    color: var(--mute);
-  }
   @media (max-width: 899px) {
     .kpis {
       grid-auto-flow: row;
@@ -544,8 +551,7 @@
     }
   }
   @media (max-width: 599px) {
-    .charts,
-    .soon {
+    .charts {
       grid-template-columns: minmax(0, 1fr);
     }
     .charts :global(.plot) {
