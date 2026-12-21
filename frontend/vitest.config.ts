@@ -6,6 +6,8 @@ export default defineConfig({
   test: {
     include: ['src/**/*.test.ts'],
     exclude: ['e2e/**', 'node_modules/**'],
+    // Einige Tests sprechen die echte API an (z. B. 40 Runden im gemischten Modus); auf GitHub-Runnern dauert das länger als 5 s.
+    testTimeout: 30_000,
     coverage: {
       provider: 'v8',
       include: ['src/**/*.ts'],
