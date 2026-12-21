@@ -126,29 +126,43 @@ export function materialLoss(fen: string, pv: string[], mover: 'w' | 'b'): { net
   return { net, top };
 }
 
-/** Eine kurze Suche; liefert die beste Linie oder undefined (Engine fehlt, Zeit abgelaufen). */
+/** Gesamtbudget an Rechenzeit für die Erklärung eines falschen Zugs. */
+export const WRONG_BUDGET_MS = 400;
+
+/** Eine kurze Suche; liefert die beste Linie oder undefined (Engine fehlt, abgebrochen, Zeit abgelaufen). */
 function search(fen: string, ms: number): Promise<Line | undefined> {
   return new Promise((resolve) => {
     const timer = setTimeout(() => resolve(undefined), ms + 1500);
     engine.analyse(fen, { multipv: 1, depth: 14, movetime: ms }, (a) => {
       if (!a.done) return;
       clearTimeout(timer);
-      resolve(a.lines[0]);
+      resolve(a.aborted ? undefined : a.lines[0]);
     });
   });
 }
 
+/** Ruhige Kurzform, wenn die Engine nichts liefert: kein Pfeil, kein Zahlenwert. */
+const SHORT: WrongMoveResult = { kind: 'bad', text: 'Schwächer als der Zug der Linie.' };
+
 /**
- * Engine fragen: Stellung nach dem falschen Zug und nach dem Repertoire-Zug, je höchstens `ms` Millisekunden.
- * Liefert null, wenn die Engine nicht verfügbar oder zu langsam ist.
+ * Engine fragen: eine Suche nach dem falschen Zug, höchstens `budget` Millisekunden insgesamt.
+ * Die Vergleichsbewertung kommt aus dem Cache (Bewertungsleiste); fehlt sie, bekommt sie einen kleinen Teil des Budgets.
+ * Wird die Suche verdrängt, einmal neu versuchen, dann die Kurzform. null nur, wenn die Engine fehlt.
  */
-export async function requestWrongMove(fen: string, uci: string, refUci: string | undefined, ms = 350): Promise<WrongMoveResult | null> {
+export async function requestWrongMove(fen: string, uci: string, refUci: string | undefined, budget = WRONG_BUDGET_MS): Promise<WrongMoveResult | null> {
   if (engine.failed) return null;
   const fa = fenAfter(fen, uci);
   if (!fa) return null;
-  const after = await search(fa, ms);
-  if (!after || engine.failed) return null;
   const fr = refUci ? fenAfter(fen, refUci) : null;
-  const ref = fr ? (await search(fr, ms))?.score : engine.cached(fen)?.lines[0]?.score;
-  return describeWrongMove(fen, uci, after, ref ?? engine.cached(fen)?.lines[0]?.score);
+  const cachedRef = () => (fr ? engine.cached(fr)?.lines[0]?.score : undefined) ?? engine.cached(fen)?.lines[0]?.score;
+  const needRef = !cachedRef();
+  const afterMs = needRef ? Math.round(budget * 0.6) : budget;
+  const refMs = budget - afterMs;
+  let after: Line | undefined;
+  for (let attempt = 0; attempt < 2 && !after && !engine.failed; attempt++) after = await search(fa, afterMs);
+  if (engine.failed) return null;
+  if (!after) return SHORT;
+  let ref = cachedRef();
+  if (!ref && fr) ref = (await search(fr, refMs))?.score;
+  return describeWrongMove(fen, uci, after, ref) ?? SHORT;
 }

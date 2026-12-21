@@ -15,6 +15,8 @@ export interface Analysis {
   lines: Line[];
   depth: number;
   done: boolean;
+  /** Suche verdrängt oder gestoppt: done=true ohne Ergebnis, nicht im Cache */
+  aborted?: boolean;
 }
 
 interface Job {
@@ -112,8 +114,15 @@ export class Engine {
     } else if (line.startsWith('bestmove')) {
       this.current = null;
       if (!job.stopped) this.emit(job, true);
+      else this.abort(job);
       this.kick();
     }
+  }
+
+  /** Verdrängten oder gestoppten Auftrag sauber beenden, damit wartende Aufrufer nicht hängen */
+  private abort(job: Job) {
+    job.stopped = true;
+    job.onUpdate({ fen: job.fen, lines: [], depth: 0, done: true, aborted: true });
   }
 
   private emit(job: Job, done: boolean) {
@@ -148,7 +157,7 @@ export class Engine {
       onUpdate(cached);
       return;
     }
-    if (this.next) this.next.stopped = true;
+    if (this.next) this.abort(this.next);
     this.next = {
       fen,
       multipv,
@@ -167,7 +176,7 @@ export class Engine {
   }
 
   stop() {
-    if (this.next) this.next.stopped = true;
+    if (this.next) this.abort(this.next);
     this.next = null;
     if (this.current) {
       this.current.stopped = true;
