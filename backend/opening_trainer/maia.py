@@ -26,6 +26,7 @@ import os
 import random
 import sys
 import threading
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Iterable
@@ -80,10 +81,19 @@ def _has_module(name: str) -> bool:
         return False
 
 
+#: Nach einem Ladefehler frühestens nach so vielen Sekunden neu versuchen (Warmup versucht sofort).
+RETRY_AFTER_S = 60.0
+
+
 def available() -> tuple[bool, str]:
     """(verfügbar, Grund). Importiert nichts Schweres und wirft nie."""
-    if _engine.error:
+    if _engine.error and not _engine.can_retry():
         return False, _engine.error
+    return _installed()
+
+
+def _installed() -> tuple[bool, str]:
+    """Sind Python-Version und Pakete in Ordnung (ohne den letzten Ladefehler zu beachten)?"""
     if not PY_OK:
         return False, (
             f"Maia-2 braucht Python 3.11 oder 3.12 (läuft: {sys.version_info.major}."
@@ -102,17 +112,26 @@ class _Engine:
     lock: threading.Lock = field(default_factory=threading.Lock)
     predictor: RawPredictor | None = None
     error: str = ""
+    error_at: float = 0.0  # time.monotonic() des letzten Ladefehlers
     loading: bool = False
 
-    def get(self) -> RawPredictor:
+    def can_retry(self) -> bool:
+        """Ist der letzte Ladefehler alt genug für einen neuen Versuch?"""
+        return time.monotonic() - self.error_at >= RETRY_AFTER_S
+
+    def get(self, force: bool = False) -> RawPredictor:
         # ``loading`` ist true, solange ein Thread das Modell lädt (Status für die Ladeanzeige)
         with self.lock:
             if self.predictor is None:
+                if self.error and not force and not self.can_retry():
+                    raise RuntimeError(self.error)
                 self.loading = True
                 try:
                     self.predictor = _load_predictor()
-                except Exception as e:  # Download/Ladefehler: merken, nicht jedes Mal neu versuchen
+                    self.error = ""
+                except Exception as e:  # Download/Ladefehler: merken, erst nach RETRY_AFTER_S oder per Warmup neu versuchen
                     self.error = f"Maia konnte nicht geladen werden: {e}"
+                    self.error_at = time.monotonic()
                     raise RuntimeError(self.error) from e
                 finally:
                     self.loading = False
@@ -122,6 +141,7 @@ class _Engine:
         with self.lock:
             self.predictor = None
             self.error = ""
+            self.error_at = 0.0
 
 
 _engine = _Engine()
@@ -159,9 +179,9 @@ def is_ready() -> bool:
 
 def warmup() -> None:
     """Lädt das Modell vorab (für Hintergrundaufgaben); Fehler stehen danach in ``available()``."""
-    if available()[0]:
+    if _installed()[0]:
         try:
-            _engine.get()
+            _engine.get(force=True)  # ausdrücklicher Warmup: ein alter Fehler sperrt nicht
         except RuntimeError:
             pass
 

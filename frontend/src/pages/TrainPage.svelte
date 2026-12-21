@@ -38,8 +38,31 @@
   let { openingId: openingIdProp, openingIds, variationId: variationIdProp, mixed = false, watch: watchProp = false, ab, review: reviewProp = false, perfect, learn = false }: { openingId?: string; openingIds?: string[]; variationId?: string; mixed?: boolean; watch?: boolean; ab?: number; review?: boolean; perfect?: string[]; learn?: boolean } = $props();
 
   // Wiederholen (#/review): fällige Linien einzeln nacheinander; die aktuelle Linie ersetzt die Route-Parameter
-  let rq = $state<ReviewQueue | null>(untrack(() => (reviewProp ? buildQueue(dueVariations(progress)) : null)));
-  let revItem = $state<ReviewItem | null>(rq ? current(rq) : null);
+  // Die Warteschlange entsteht erst, wenn feststeht, welche fälligen Linien es noch gibt (gelöschte fallen heraus)
+  let rq = $state<ReviewQueue | null>(null);
+  let revItem = $state<ReviewItem | null>(null);
+  let rReady = $state(untrack(() => !reviewProp));
+  $effect(() => {
+    if (!reviewProp) return;
+    untrack(async () => {
+      const keys = dueVariations(progress);
+      const known = new Map<string, Set<string>>();
+      try {
+        for (const id of new Set(keys.map((k) => k.split('/')[0]))) {
+          try {
+            known.set(id, new Set((await api.opening(id)).variations.map((v) => v.id)));
+          } catch {
+            known.set(id, new Set()); // Opening gibt es nicht mehr
+          }
+        }
+      } catch {
+        /* ohne Prüfung weiter */
+      }
+      rq = buildQueue(keys, (o, v) => known.get(o)?.has(v) ?? true);
+      revItem = current(rq);
+      rReady = true;
+    });
+  });
   // Neu lernen (#/lernen): nächste neue Linien als Ansehen, Üben, am Ende gemischte Abschluss-Runde; der Schritt ersetzt die Route-Parameter
   let lq = $state<LearnSession | null>(null);
   let lReady = $state(false);
@@ -50,7 +73,7 @@
   const review = $derived(reviewProp || lStep?.phase === 'recap');
   const openingId = $derived(learn ? lStep?.opening : reviewProp ? revItem?.opening : openingIdProp);
   const variationId = $derived(learn ? lStep?.variation : reviewProp ? revItem?.variation : variationIdProp);
-  const reviewEnd = $derived(reviewProp && !revItem);
+  const reviewEnd = $derived(reviewProp && rReady && !revItem);
   const learnEnd = $derived(learn && lReady && !lStep);
 
 

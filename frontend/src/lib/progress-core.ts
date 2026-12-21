@@ -19,6 +19,7 @@ export interface VariationRecord {
   perfect?: string; // Tag (YYYY-MM-DD), an dem sie zuletzt perfektioniert wurde
   step: number; // Stufe der Wiederholung, 0 = neu
   due?: string; // nächster fälliger Tag (YYYY-MM-DD)
+  stepUp?: string; // Tag (YYYY-MM-DD) des letzten Stufenaufstiegs: höchstens einer pro Tag
   weak: Record<number, WeakPly>; // Halbzug -> wie oft falsch
 }
 
@@ -129,6 +130,41 @@ export function migrate(v1: unknown): Store {
   return s;
 }
 
+const num = (x: unknown): number | null => (typeof x === 'number' && Number.isFinite(x) ? x : null);
+
+/** Rating-Zustand sicher neu aufbauen; kaputte Verlaufseinträge fallen weg. */
+function normalizeRating(x: unknown): RatingState {
+  const r = newRating();
+  if (!isObj(x)) return r;
+  r.rating = num(x.rating) ?? r.rating;
+  r.games = Math.max(0, Math.floor(num(x.games) ?? 0));
+  if (Array.isArray(x.history)) {
+    r.history = x.history
+      .filter((h): h is { date: string; rating: number } => isObj(h) && typeof h.date === 'string' && num(h.rating) !== null)
+      .map((h) => ({ date: h.date, rating: h.rating }))
+      .slice(-MAX_GAMES);
+  }
+  return r;
+}
+
+/** Eintrag einer Variation sicher neu aufbauen (Zahlen geprüft, Schwachstellen einzeln). */
+function normalizeRecord(x: unknown): VariationRecord {
+  const rec = newRecord();
+  if (!isObj(x)) return rec;
+  rec.stars = Math.min(3, Math.max(0, Math.round(num(x.stars) ?? 0)));
+  rec.plays = Math.max(0, Math.floor(num(x.plays) ?? 0));
+  rec.step = Math.min(STEPS.length, Math.max(0, Math.floor(num(x.step) ?? 0)));
+  for (const k of ['lastPlayed', 'perfect', 'due', 'stepUp'] as const) if (typeof x[k] === 'string') rec[k] = x[k] as string;
+  if (isObj(x.weak)) {
+    for (const [ply, w] of Object.entries(x.weak)) {
+      const n = isObj(w) ? num(w.n) : null;
+      if (!/^\d+$/.test(ply) || n === null || n <= 0) continue;
+      rec.weak[Number(ply)] = { n: Math.floor(n), last: isObj(w) && typeof w.last === 'string' ? w.last : '' };
+    }
+  }
+  return rec;
+}
+
 /** Ein gespeichertes v2-Objekt gegen Standardwerte auffüllen. */
 export function normalize(raw: unknown): Store {
   const d = defaultStore();
@@ -141,13 +177,13 @@ export function normalize(raw: unknown): Store {
     variations: {},
     settings: { ...d.settings, ...(isObj(r.settings) ? r.settings : {}) },
     rating: {
-      overall: { ...newRating(), ...(isObj(r.rating?.overall) ? r.rating!.overall : {}) },
-      perOpening: isObj(r.rating?.perOpening) ? r.rating!.perOpening : {},
+      overall: normalizeRating(r.rating?.overall),
+      perOpening: Object.fromEntries(Object.entries(isObj(r.rating?.perOpening) ? r.rating!.perOpening : {}).map(([k, v]) => [k, normalizeRating(v)])),
     },
     games: Array.isArray(r.games) ? r.games.slice(-MAX_GAMES) : [],
     bookedGames: Array.isArray(r.bookedGames) ? r.bookedGames.filter((x) => typeof x === 'string').slice(-2000) : [],
   };
-  if (isObj(r.variations)) for (const [k, v] of Object.entries(r.variations)) out.variations[k] = { ...newRecord(), ...(isObj(v) ? v : {}) };
+  if (isObj(r.variations)) for (const [k, v] of Object.entries(r.variations)) out.variations[k] = normalizeRecord(v);
   return out;
 }
 
@@ -213,7 +249,17 @@ export function nextStep(step: number, run: Pick<Run, 'errors' | 'hints' | 'fail
 }
 
 function schedule(rec: VariationRecord, run: Run, now: Date) {
-  rec.step = nextStep(rec.step, run);
+  const next = nextStep(rec.step, run);
+  const day = today(now);
+  // Höchstens ein Stufenaufstieg pro Linie und Kalendertag (z. B. „Nochmal“ im Wiederholen)
+  if (next > rec.step) {
+    if (rec.stepUp === day) {
+      rec.lastPlayed = now.toISOString();
+      return;
+    }
+    rec.stepUp = day;
+  }
+  rec.step = next;
   rec.due = dayPlus(STEPS[rec.step - 1], now);
 }
 

@@ -258,3 +258,39 @@ def test_warmup_loads_model(client, fake_maia):
 
 def test_warmup_without_maia(client, no_maia):
     assert client.post("/api/maia/warmup").json() == {"ok": False}
+
+
+def test_load_error_is_retried_after_timeout_and_by_warmup(fake_maia, monkeypatch):
+    """Ein Ladefehler sperrt Maia nicht dauerhaft (O2)."""
+    import opening_trainer.maia as m
+
+    boom = {"on": True}
+    real = m._load_predictor
+
+    def flaky():
+        if boom["on"]:
+            raise OSError("Netz weg")
+        return real()
+
+    monkeypatch.setattr(m, "_load_predictor", flaky)
+    fen = fen_after(RUY)
+    with pytest.raises(RuntimeError):
+        m.predict(fen, 1500, 1500)
+    ok, why = m.available()
+    assert not ok and "Netz weg" in why
+    boom["on"] = False
+    with pytest.raises(RuntimeError):  # innerhalb der Wartezeit noch gesperrt
+        m.predict(fen, 1500, 1500)
+    # nach Ablauf der Wartezeit klappt es von selbst
+    m._engine.error_at -= m.RETRY_AFTER_S + 1
+    assert m.available()[0]
+    assert m.predict(fen, 1500, 1500)["probs"]
+
+
+def test_warmup_retries_immediately_after_error(fake_maia, monkeypatch):
+    import opening_trainer.maia as m
+
+    m._engine.error, m._engine.error_at = "Maia konnte nicht geladen werden: x", __import__("time").monotonic()
+    assert not m.available()[0]
+    m.warmup()
+    assert m.is_ready() and m.available()[0]
