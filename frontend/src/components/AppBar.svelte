@@ -100,7 +100,7 @@
 
 <svelte:window onkeydown={onWindowKey} onpointerdown={onWindowPointer} onresize={() => innerWidth >= 760 && (menuOpen = false)} />
 
-<header class="bar">
+<header class="app-head">
   <div class="appbar">
     <a class="brand" href="#/"><span class="mark" aria-hidden="true"></span>Opening-Trainer</a>
 
@@ -175,7 +175,7 @@
 <HelpDialog bind:open={helpOpen} />
 
 <style>
-  .bar {
+  .app-head {
     flex-shrink: 0;
     border-bottom: 1px solid var(--line);
   }
