@@ -134,6 +134,9 @@ tools/            convert_poc.py: hat die Daten der POC (pirc-lernapp.html) nach
   Hat das Repertoire in einer Stellung zwei eigene Züge, gelten im gemischten Modus beide als richtig.
 - **Fortschritt** (Sterne) liegt im `localStorage` des Browsers.
 
-## Lizenzen
+## Lizenz
 
-Stockfish und chessground stehen unter GPLv3. Wer die App weitergibt, muss sie ebenfalls unter GPLv3 stellen.
+Der Opening-Trainer steht unter der GPLv3, siehe [LICENSE](LICENSE). Das ist nötig, weil Stockfish und chessground
+unter GPLv3 stehen; wer die App weitergibt, muss sie ebenfalls unter GPLv3 stellen. Alle Fremdbestandteile mit ihren
+Lizenzen (u. a. Figurensatz staunty nur nicht kommerziell, Schriften, Eröffnungsdaten) stehen in
+[THIRD_PARTY.md](THIRD_PARTY.md).
