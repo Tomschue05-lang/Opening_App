@@ -117,7 +117,7 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | **M** | **Runde 6: Nutzer und Login (21.12.2026, nach L3)** | | | |
 | M1 | ⚠ Nutzermodell in SQLite (SQLAlchemy, Alembic), Modus lokal/Server, verknüpfte Konten | L1 | M | ✅ |
 | M2 | Login mit E-Mail und Passwort, Sitzung per Cookie | M1 | M | ✅ |
-| M3 | Fortschritt, eigene Linien und Partien je Nutzer; Übernahme der bisherigen Daten | M1 | M | 🟡 in Arbeit (`feature/m3-daten-je-nutzer`) |
+| M3 | Fortschritt, eigene Linien und Partien je Nutzer; Übernahme der bisherigen Daten | M1 | M | 🟡 auf `feature/m3-daten-je-nutzer` (Folgeaufgaben M3b–M3d) |
 | M4 | Passkeys als zusätzliche Anmeldeart | M2 | M | ⬜ |
 | M5 | Mailversand: Passwort zurücksetzen, Magic-Link | M2 | M | ⬜ |
 | M6 | Konto exportieren und löschen (DSGVO) | M3 | S | ⬜ |
@@ -1173,3 +1173,7 @@ Gefunden beim Zusammenführen von M2, P4, P7, P9, N3, L9 und beim Abschluss von 
 | K10 | Alte Agenten-Worktrees aufräumen: rund 50 Worktrees unter `.claude/worktrees/`, alle sauber und in `main`; `git worktree remove` und zugehörige lokale Branches löschen (nur auf Anweisung des Nutzers) | – | S | ⬜ |
 | N3c | Tableiste zwischen 760 und 1023 px: Sie scrollt waagerecht mit versteckter Scrollleiste, bei 768 px sind „Gegen Maia“ und „Insights“ nicht zu sehen. Entscheidung Tom: Menü-Button schon unter 1024 px oder Verlauf am Rand als Hinweis auf weitere Tabs | N3b | S | ❓ |
 | N3d | Menü-Button unter 760 px kürzt „Openings“ zu „Ope…“; Beschriftung muss vollständig passen | N3b | S | ⬜ |
+| M3b | Konflikterkennung für `PUT /api/progress` per ETag/If-Match (die Revision aus M3 wird schon gezählt), damit zwei offene Tabs sich nicht überschreiben | M3 | S | ⬜ |
+| M3c | Abmelden: Browser-Fortschritt im localStorage aufräumen oder bewusst behalten (heute schützt nur der Besitzer-Marker vor Vermischung); dazu CLI `trainer accounts import-progress` für ein bestehendes `progress.json` | M3 | S | ⬜ |
+| M3d | Speicher im Server-Modus: Buch und Inhalts-Cache je Nutzer mit eigenen Linien werden nie freigegeben (LRU oder Grenze), alte Zuordnungs-Caches in `chesscom_cache._shared` aufräumen | M3 | S | ⬜ |
+| P5c | Backup um `data/users/` (eigene Linien je Nutzer, nicht nachladbar) und lokal `data/eigene-linien/` erweitern; den chess.com-Zwischenspeicher `@nutzer/` bewusst auslassen (nachladbar) | M3, P5 | S | ⬜ |
