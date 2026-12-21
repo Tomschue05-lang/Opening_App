@@ -39,7 +39,7 @@ test.describe('Routen ohne Konsolenfehler', () => {
     '#/mixed/pirc',
     '#/play',
     '#/rating',
-    '#/review',
+    '#/review', // alte Adresse leitet zu Perfektionieren
     '#/perfect/pirc',
     '#/insights',
     '#/insights/o/w/Pirc%20Defense',

@@ -4,7 +4,7 @@ import { legacyHash, parse } from './router-core';
 describe('router parse', () => {
   it('kennt normale Routen', () => {
     expect(parse('#/o/pirc')).toEqual({ page: 'opening', opening: 'pirc' });
-    expect(parse('#/review')).toEqual({ page: 'review' });
+    expect(parse('#/review')).toEqual({ page: 'perfect', openings: [] });
   });
   it('dekodiert Prozent-Zeichen', () => {
     expect(parse('#/o/a%20b')).toEqual({ page: 'opening', opening: 'a b' });

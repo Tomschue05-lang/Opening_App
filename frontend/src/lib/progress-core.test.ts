@@ -215,7 +215,7 @@ describe('verteilte Wiederholung', () => {
     expect(s.variations['a/x']).toMatchObject({ step: 1, due: '2026-01-11' });
     const d2 = new Date(2026, 0, 11, 9);
     expect(dueVariations(s, d2)).toEqual(['a/x']);
-    recordRun(s, 'a/x', run({ mode: 'review' }), d2);
+    recordRun(s, 'a/x', run({ mode: 'train' }), d2);
     expect(s.variations['a/x']).toMatchObject({ step: 2, due: '2026-01-14' });
     expect(dueVariations(s, new Date(2026, 0, 13, 23))).toEqual([]);
     expect(dueVariations(s, new Date(2026, 0, 14, 0, 5))).toEqual(['a/x']);
@@ -286,7 +286,7 @@ describe('Robustheit (O2)', () => {
   it('höchstens ein Stufenaufstieg pro Linie und Tag', () => {
     const s = defaultStore();
     const now = new Date(2026, 0, 10, 9);
-    const run = { stars: 3, errors: 0, hints: 0, mode: 'review' as const, wrongPlies: [] };
+    const run = { stars: 3, errors: 0, hints: 0, mode: 'train' as const, wrongPlies: [] };
     recordRun(s, 'a/b', run, now);
     recordRun(s, 'a/b', run, now);
     expect(s.variations['a/b'].step).toBe(1);
