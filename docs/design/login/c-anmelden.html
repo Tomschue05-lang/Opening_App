@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Entwurf C: Anmelden</title>
+<!-- Entwurf C „Passwortlos und schnell“: Anmelden. Eigenständig; Schriften aus frontend/node_modules, sonst Systemschrift. Alle Daten sind Beispieldaten. Tokens aus frontend/src/app.css. -->
+<script>try{const t=localStorage.getItem("opening-trainer-entwurf-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>@font-face{font-family:'Inter Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(../../../frontend/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(../../../frontend/node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2) format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Bricolage Grotesque Variable';font-style:normal;font-display:swap;font-weight:200 800;src:url(../../../frontend/node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root {
+  color-scheme: light dark;
+  /* Flächen: --bg (Seite), --panel (Karten, Zeilen), --surface-2 (aufliegend), --line (Haarlinie) */
+  --bg: light-dark(#fbfbf8, #141a17);
+  --ink: light-dark(#121a16, #e8efe9);
+  --mute: light-dark(#5a665f, #9aa8a0);
+  --line: light-dark(#dde3df, #26302b);
+  --panel: light-dark(#f1f3ee, #1c2420);
+  --surface-2: light-dark(#e8ece6, #232d28);
+  /* Exakt eine gedämpfte grüne Akzentfarbe (Logo, Fortschritt, Schalter, Zug-Highlight) */
+  --acc: light-dark(#1d5c43, #5fae8a);
+  --accbg: light-dark(#e3f1ea, #16382a);
+  --good: light-dark(#1f7a3f, #5fcf86);
+  --bad: light-dark(#b3261e, #ff8a80);
+  --warn: light-dark(#a86200, #f2b24c);
+  --plan: light-dark(#15781b, #5fae8a);
+  --threat: light-dark(#882020, #ff8a80);
+  /* Hauptbutton und Schalterknopf: ruhig, kein reines Weiß auf Dunkel */
+  --pri-bg: light-dark(#121a16, #2a4638);
+  --pri-fg: light-dark(#fbfbf8, #eef4ef);
+  --knob: light-dark(#ffffff, #c9d3cc);
+  --knob-ink: light-dark(#2b2f2d, #1c2420);
+  /* Streak-Flammen: rot = Tage in Folge, blau = Linien in Folge fehlerfrei */
+  --flame: light-dark(#e2471b, #ff7a45);
+  --flame-blue: light-dark(#1f83d4, #5cb8ff);
+  --fire: var(--flame);
+  --ice: var(--flame-blue);
+  /* Weiß/Schwarz-Anteile (Bewertungsleiste, Ergebnisbalken) */
+  --pc-white: #f4f4f0;
+  --pc-black: #2b2b2b;
+  --pc-white-ink: #2b302d;
+  --pc-draw: #a3aba6;
+  --pc-draw-ink: #ffffff;
+  --eval-mid: #cc3333;
+  /* Schriften: Inter für Text, Bricolage Grotesque für Überschriften */
+  --font: 'Inter Variable', Inter, system-ui, -apple-system, sans-serif;
+  --font-head: 'Bricolage Grotesque Variable', 'Inter Variable', system-ui, sans-serif;
+  /* Brett (Chess.com-nah). Im Dark Mode sind die Felder auf ca. 90 % Helligkeit abgedunkelt: über eigene Werte,
+     nicht per Filter, damit Figuren und Pfeile unverändert bleiben. */
+  --board-light: light-dark(#ebecd0, #d4d5bb);
+  --board-dark: light-dark(#739552, #688549);
+  --sq-light: var(--board-light);
+  --sq-dark: var(--board-dark);
+  --hl-last: light-dark(rgb(255 255 51 / 0.5), rgb(255 255 51 / 0.42));
+  --hl-select: light-dark(rgb(255 255 51 / 0.62), rgb(255 255 51 / 0.52));
+  --dot-legal: rgb(0 0 0 / 0.14);
+  --arrow-default: #ffa600;
+  --arrow-good: #7fcf3a;
+  --arrow-danger: #f2545b;
+  --arrow-alt: #3fa9f5;
+  /* Symbole auf dem Brett (Zug-Bewertung) */
+  --badge-good: #5fb54a;
+  --badge-bad: #ef4444;
+  --badge-book: #6b7a72;
+  --badge-alt: #f2b21b;
+  --badge-ink: #ffffff;
+  /* Größe der Hauptüberschrift */
+  --h1-size: clamp(1.875rem, 4vw, 2.75rem);
+  --h1-line: 1.05;
+  /* Abstände (4px-Raster) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  /* Rundungen */
+  --r-xs: 0.25rem;
+  --r-s: 0.5rem;
+  --r-m: 0.625rem;
+  --r-l: 0.75rem;
+  --r-pill: 999px;
+  /* Schatten: 1 Haarschatten, 2 schwebendes Menü, 3 Dialog/gezogene Figur. Karten, Zeilen, Nebenbuttons ohne. */
+  --e-1: 0 1px 2px rgb(0 0 0 / 0.08);
+  --e-2: 0 0.5rem 1.5rem -0.5rem rgb(0 0 0 / 0.18);
+  --e-3: 0 0.125rem 0.25rem rgb(0 0 0 / 0.06), 0 0.75rem 1.75rem -0.625rem rgb(0 0 0 / 0.35);
+  /* Schriftgrößen */
+  --t-xs: 0.8125rem;
+  --t-s: 0.875rem;
+  --t-m: 1rem;
+  --t-l: 1.125rem;
+  --t-xl: 1.375rem;
+  --t-2xl: 1.75rem;
+  /* Ältere Namen, die Komponenten noch nutzen (Aliase auf die Skalen oben) */
+  --sp-1: var(--s-1);
+  --sp-2: var(--s-2);
+  --sp-3: var(--s-3);
+  --sp-4: var(--s-4);
+  --sp-5: var(--s-5);
+  --sp-6: var(--s-6);
+  --sp-7: var(--s-7);
+  --r-sm: var(--r-s);
+  --r-md: var(--r-l);
+  --r-lg: var(--r-l);
+  --shadow-sm: var(--e-1);
+  --shadow-md: var(--e-1);
+  --shadow-lg: var(--e-3);
+  --shadow-menu: var(--e-2);
+  --shadow-knob: 0 1px 2px rgb(0 0 0 / 0.2);
+  --shadow-inset: inset 0 1px 2px rgb(0 0 0 / 0.12);
+  --fs-xs: 0.75rem;
+  --fs-sm: var(--t-xs);
+  --fs-md: var(--t-s);
+  --fs-base: 0.9375rem;
+  --fs-lg: var(--t-l);
+  --fs-xl: var(--t-xl);
+  /* Ringe (Rahmen und Fokus) */
+  --ring-line: 0 0 0 1px var(--line);
+  --ring-line-in: inset 0 0 0 1px var(--line);
+  --ring-line-in2: inset 0 0 0 2px var(--line);
+  --ring-soft-in: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 15%, transparent);
+  --ring-good-in: inset 0 0 0 0.125rem var(--good);
+  --ring-acc: 0 0 0 0.25rem color-mix(in srgb, var(--acc) 22%, transparent);
+  --ring-acc-sm: 0 0 0 0.1875rem color-mix(in srgb, var(--acc) 18%, transparent);
+  --bar-acc: inset 3px 0 0 var(--acc);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+:root[data-theme='light']{color-scheme:light}
+:root[data-theme='dark']{color-scheme:dark}
+
+
+html{font-size:clamp(0.875rem,0.5rem + 0.6vw,1.125rem)}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:1rem/1.55 var(--font);-webkit-font-smoothing:antialiased;margin:0}
+.shell{display:flex;flex-direction:column;min-height:100dvh}
+.shell>:not(.main){flex-shrink:0}
+.main{flex:1;min-height:0}
+@media (min-width:1024px){.shell{height:100dvh;overflow:hidden}.main{overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 25%,transparent) transparent}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+h1{font:700 var(--t-2xl)/1.15 var(--font-head);letter-spacing:-0.02em;margin:0 0 var(--s-2)}
+h2{font:700 var(--t-xl)/1.2 var(--font-head);letter-spacing:-0.01em;margin:0 0 var(--s-2)}
+h3{font:600 var(--t-m) var(--font);margin:0 0 var(--s-1)}
+p{margin:0}
+.mute{color:var(--mute)}
+.small{font-size:var(--t-s)}
+.num{font-variant-numeric:tabular-nums}
+a{color:var(--acc);text-underline-offset:0.2em}
+a:hover{color:var(--ink)}
+button,.btn{font:600 var(--t-m) var(--font);border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:var(--r-pill);padding:0.5625rem 1.125rem;cursor:pointer;min-height:2.75rem;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);transition:scale .18s var(--spring),border-color .2s,background .2s}
+button:hover,.btn:hover{border-color:color-mix(in srgb,var(--ink) 28%,var(--line));color:var(--ink)}
+button:active:not(:disabled),.btn:active{scale:.96}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:.1875rem solid var(--plan);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+button.pri,.btn.pri{background:var(--pri-bg);border-color:var(--pri-bg);color:var(--pri-fg)}
+button.pri:hover:not(:disabled),.btn.pri:hover{background:color-mix(in srgb,var(--pri-bg) 88%,var(--pri-fg));border-color:var(--pri-bg);color:var(--pri-fg)}
+button.danger{background:transparent;border-color:var(--bad);color:var(--bad)}
+button.danger:hover:not(:disabled){background:color-mix(in srgb,var(--bad) 10%,var(--bg));border-color:var(--bad);color:var(--bad)}
+button.danger.solid{background:var(--bad);color:var(--bg)}
+button.danger.solid:hover:not(:disabled){background:color-mix(in srgb,var(--bad) 88%,var(--ink));color:var(--bg)}
+button.sm,.btn.sm{min-height:2.25rem;padding:.25rem var(--s-4);font-size:var(--t-s)}
+button.block,.btn.block{width:100%}
+button.link{all:unset;box-sizing:border-box;color:var(--acc);text-decoration:underline;text-underline-offset:.2em;cursor:pointer;border-radius:var(--r-xs)}
+button.link:hover{color:var(--ink)}
+button.link:focus-visible{outline:.1875rem solid var(--plan);outline-offset:2px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-l);padding:var(--s-4) var(--s-5)}
+.ico{width:1.25rem;height:1.25rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* Schalter wie in app.css */
+.switch{--sw-w:2.75rem;--sw-h:1.625rem;--k:calc(var(--sw-h) - .375rem);appearance:none;position:relative;flex:none;width:var(--sw-w);height:var(--sw-h);min-height:0;padding:0;border:0;border-radius:var(--r-pill);background:color-mix(in srgb,var(--ink) 18%,var(--bg));box-shadow:var(--shadow-inset);cursor:pointer;transition:background .25s}
+.switch .knob{position:absolute;top:.1875rem;left:.1875rem;width:var(--k);height:calc(var(--sw-h) - .375rem);border-radius:var(--r-pill);background:var(--knob);box-shadow:var(--shadow-knob);display:grid;place-items:center;transition:left .38s var(--spring),width .2s ease}
+.switch:active{--k:calc((var(--sw-h) - .375rem)*1.4);scale:1}
+.switch[aria-checked='true']{background:var(--acc)}
+.switch[aria-checked='true'] .knob{left:calc(100% - .1875rem - var(--k))}
+.switch.theme{--sw-w:3.25rem;--sw-h:1.875rem}
+.switch.theme[aria-checked='true']{background:color-mix(in srgb,var(--ink) 16%,var(--bg))}
+.switch.theme svg{width:.875rem;height:.875rem;fill:none;stroke:var(--knob-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.switch.theme[aria-checked='true'] svg{fill:var(--knob-ink);stroke:none}
+/* Formularfelder */
+.field{display:flex;flex-direction:column;gap:var(--s-1);margin-bottom:var(--s-4)}
+.field>label,.lbl{font:600 var(--t-s) var(--font)}
+input[type=text],input[type=email],input[type=password],input[type=search]{width:100%;min-height:2.75rem;border:1px solid color-mix(in srgb,var(--ink) 28%,var(--line));background:var(--bg);color:var(--ink);border-radius:var(--r-s);padding:0 var(--s-3);font:var(--t-m) var(--font)}
+input::placeholder{color:var(--mute)}
+input[aria-invalid=true]{border-color:var(--bad)}
+.hint{font-size:var(--t-s);color:var(--mute)}
+.err{font-size:var(--t-s);color:var(--bad);display:flex;gap:var(--s-2);align-items:flex-start}
+.pw{position:relative;display:flex}
+.pw input{padding-right:5.5rem}
+.pw button{position:absolute;right:var(--s-1);top:var(--s-1);bottom:var(--s-1);min-height:0;border:0;background:none;padding:0 var(--s-3);font-size:var(--t-s);color:var(--mute)}
+.pw button:hover{color:var(--ink)}
+.bar{height:.25rem;border-radius:var(--r-xs);background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .4s ease,background .3s}
+.bar.bad i{background:var(--bad)}.bar.warn i{background:var(--warn)}.bar.good i{background:var(--good)}
+.dot{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:var(--mute);margin-right:var(--s-2);vertical-align:.0625rem}
+.dot.good{background:var(--good)}.dot.warn{background:var(--warn)}.dot.bad{background:var(--bad)}
+.dot.run{background:var(--acc);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.fb{border-radius:var(--r-l);padding:var(--s-3) var(--s-4);margin:0 0 var(--s-4);font-size:var(--t-s);display:flex;gap:var(--s-3);align-items:flex-start;border:1px solid var(--line);background:var(--bg)}
+.fb.bad{background:color-mix(in srgb,var(--bad) 12%,var(--bg));border-color:var(--bad)}
+.fb.warn{background:color-mix(in srgb,var(--warn) 14%,var(--bg));border-color:var(--warn)}
+.fb.good{background:color-mix(in srgb,var(--good) 14%,var(--bg));border-color:var(--good)}
+.fb .ico{margin-top:.125rem}
+.spin{width:1.5rem;height:1.5rem;border-radius:50%;border:.1875rem solid var(--line);border-top-color:var(--acc);animation:spin .9s linear infinite;flex:none}
+@keyframes spin{to{rotate:1turn}}
+.skel{display:block;border-radius:var(--r-s);background:linear-gradient(90deg,transparent 0%,color-mix(in srgb,var(--bg) 70%,transparent) 50%,transparent 100%) 0 0/200% 100% no-repeat,color-mix(in srgb,var(--ink) 8%,var(--bg));animation:shimmer 1.3s linear infinite}
+@keyframes shimmer{from{background-position:150% 0,0 0}to{background-position:-50% 0,0 0}}
+h1:focus{outline:none}
+.handoff{animation:handoff .5s cubic-bezier(.22,1,.36,1) both}
+@keyframes handoff{from{opacity:0;filter:blur(.25rem);translate:0 .375rem}}
+/* App-Leiste (Nachbau von AppBar.svelte) */
+.appbar{display:flex;align-items:center;gap:var(--s-5);height:3.5rem;padding:0 max(3vw,1rem);border-bottom:1px solid var(--line);position:relative}
+.brand{display:flex;align-items:center;gap:.625rem;flex:none;font:700 1.0625rem var(--font-head);color:var(--ink);text-decoration:none;border-radius:var(--r-s)}
+.brand:hover{color:var(--ink)}
+.mark{width:1.125rem;height:1.125rem;border-radius:var(--r-xs);background:conic-gradient(var(--acc) 0 25%,var(--accbg) 0 50%,var(--acc) 0 75%,var(--accbg) 0)}
+.seg{margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.tabs{display:inline-flex;padding:var(--s-1);border-radius:var(--r-pill);background:color-mix(in srgb,var(--ink) 7%,var(--bg))}
+.tabs .opt,.tabs button{display:inline-flex;align-items:center;white-space:nowrap;text-decoration:none;font-weight:600;height:2rem;min-height:0;padding:0 var(--s-4);border:0;background:none;color:var(--mute);font-size:var(--t-s);border-radius:var(--r-pill);transition:color .2s,background .2s}
+.tabs .opt,.tabs button{flex:none}
+.tabs .opt:hover,.tabs button:hover{color:var(--ink)}
+.tabs .opt.on,.tabs button.on{color:var(--ink);background:var(--bg);box-shadow:var(--e-1)}
+.right{display:flex;align-items:center;gap:var(--s-3);flex:none;margin-left:auto}
+.seg+.right{margin-left:0}
+.ibtn{all:unset;box-sizing:border-box;display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:var(--r-s);cursor:pointer;color:var(--ink)}
+.ibtn:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.ibtn:focus-visible{outline:.1875rem solid var(--plan);outline-offset:2px}
+.menu-btn{display:none;min-height:2.5rem;padding:0 var(--s-4) 0 var(--s-3)}
+/* Nutzer-Menü */
+.um{position:relative}
+.ubtn{min-height:2.5rem;padding:0 var(--s-3) 0 var(--s-1);gap:var(--s-2);font-size:var(--t-s)}
+.ubtn.local{padding:0 var(--s-4) 0 var(--s-3)}
+.avatar{width:2rem;height:2rem;border-radius:50%;background:var(--accbg);color:var(--acc);display:grid;place-items:center;font:700 var(--t-xs) var(--font-head);flex:none}
+.umenu{position:absolute;z-index:30;right:0;top:calc(100% + var(--s-2));width:19rem;max-width:calc(100vw - 2rem);background:var(--bg);border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--e-2);padding:var(--s-2)}
+.umenu[hidden]{display:none}
+.umenu .who{padding:var(--s-2) var(--s-3) var(--s-3);border-bottom:1px solid var(--line);margin-bottom:var(--s-2)}
+.umenu .who b{display:block;font:600 var(--t-m) var(--font)}
+.umenu a,.umenu button.mi{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:var(--s-3);width:100%;min-height:2.75rem;padding:0 var(--s-3);border-radius:var(--r-s);color:var(--ink);font:600 var(--t-s) var(--font);cursor:pointer;text-decoration:none}
+.umenu a:hover,.umenu button.mi:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.umenu a:focus-visible,.umenu button.mi:focus-visible{outline:.1875rem solid var(--plan);outline-offset:-.1875rem}
+.umenu hr{border:0;border-top:1px solid var(--line);margin:var(--s-2) 0}
+.umenu .note{padding:var(--s-1) var(--s-3) var(--s-2);font-size:var(--t-xs);color:var(--mute)}
+@media (max-width:759px){.seg{display:none}.menu-btn{display:inline-flex}.appbar{gap:var(--s-3)}.menu-btn{margin-right:auto}}
+@media (max-width:900px){.brand{font-size:0;gap:0}}
+/* Entwurfs-Leiste (nur für die Vorschau) */
+.demo{display:flex;align-items:center;gap:var(--s-3);padding:var(--s-3) max(3vw,1rem);border-bottom:1px solid var(--line);background:var(--panel);font-size:var(--t-s);color:var(--mute)}
+.demo .tabs{overflow-x:auto;scrollbar-width:none;max-width:100%}
+.demo .tabs::-webkit-scrollbar{display:none}
+.demo b{font-weight:600;flex:none}
+@media (max-width:599px){.demo{flex-direction:column;align-items:flex-start;gap:var(--s-2)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+.main{display:flex;flex-direction:column}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:var(--s-5) max(4vw,1rem)}
+.card{width:100%;max-width:28rem;padding:var(--s-6)}
+.card h1{margin-bottom:var(--s-2)}
+.lead{color:var(--mute);margin-bottom:var(--s-5)}
+.stack{display:flex;flex-direction:column;gap:var(--s-2)}
+.sep{display:flex;align-items:center;gap:var(--s-3);color:var(--mute);font-size:var(--t-s);margin:var(--s-4) 0}
+.sep::before,.sep::after{content:'';flex:1;border-top:1px solid var(--line)}
+.who{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);border:1px solid var(--line);background:var(--bg);border-radius:var(--r-s);padding:var(--s-2) var(--s-3);margin-bottom:var(--s-4);font-size:var(--t-s)}
+.who b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.foot{margin-top:var(--s-5);font-size:var(--t-s);color:var(--mute);text-align:center}
+.status{display:flex;gap:var(--s-3);align-items:center;margin-bottom:var(--s-4)}
+.hero{width:2.75rem;height:2.75rem;border-radius:var(--r-l);display:grid;place-items:center;background:var(--accbg);color:var(--acc);margin-bottom:var(--s-4)}
+.hero .ico{width:1.5rem;height:1.5rem}
+.hero.warn{background:color-mix(in srgb,var(--warn) 16%,var(--bg));color:var(--warn)}
+.hero.bad{background:color-mix(in srgb,var(--bad) 14%,var(--bg));color:var(--bad)}
+.rules{list-style:none;margin:var(--s-2) 0 0;padding:0;display:grid;gap:var(--s-1);font-size:var(--t-s)}
+.rules li{display:flex;gap:var(--s-2);align-items:center;color:var(--mute)}
+.rules li .ico{width:1rem;height:1rem;opacity:.5}
+.rules li.ok{color:var(--ink)}.rules li.ok .ico{color:var(--good);opacity:1}
+.meter{display:flex;align-items:center;gap:var(--s-3);margin-top:var(--s-2);font-size:var(--t-s)}
+.meter .bar{flex:1}
+.timer{font-variant-numeric:tabular-nums}
+@media (max-width:599px){.card{padding:var(--s-5) var(--s-4);border-radius:var(--r-l)}.stage{align-items:flex-start;padding-top:var(--s-4)}}
+</style></head><body><div class="shell"><header class="appbar"><a class="brand" href="#"><span class="mark" aria-hidden="true"></span>Opening-Trainer</a><div class="right"><a class="btn sm" href="#" id="skip">Ohne Konto weiter</a><button class="ibtn" aria-label="Hilfe und Kürzel" title="Hilfe und Kürzel (?)"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M6.2 6.2a1.8 1.8 0 1 1 2.6 1.6c-.5.3-.8.7-.8 1.3M8 11.4v.1"/></svg></button><button class="switch theme" role="switch" aria-checked="false" aria-label="Dunkles Farbschema" data-theme-toggle><span class="knob"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.6"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M3.4 12.6l.9-.9M11.7 4.3l.9-.9"/></svg></span></button></div></header>
+<div class="demo"><b>Entwurf C, Zustand:</b>
+<div class="tabs" role="tablist" aria-label="Zustand der Seite" id="demo"></div></div>
+<main class="main"><div class="stage"><section class="panel card" id="card" aria-live="polite" aria-busy="false"></section></div></main>
+</div><script>
+const SUN='<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.6"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M3.4 12.6l.9-.9M11.7 4.3l.9-.9"/></svg>',MOON='<svg viewBox="0 0 16 16"><path d="M13.2 10.1A5.6 5.6 0 0 1 5.9 2.8a5.6 5.6 0 1 0 7.3 7.3z"/></svg>';
+(function(){const k='opening-trainer-entwurf-theme';let t=localStorage.getItem(k)||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+const ap=()=>{document.documentElement.dataset.theme=t;document.querySelectorAll('[data-theme-toggle]').forEach(b=>{b.setAttribute('aria-checked',t==='dark');b.querySelector('.knob').innerHTML=t==='dark'?MOON:SUN})};ap();
+document.querySelectorAll('[data-theme-toggle]').forEach(b=>b.onclick=()=>{t=t==='dark'?'light':'dark';localStorage.setItem(k,t);ap()})})();
+
+
+const IC={"key": "<svg class=\"ico\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"5.5\" cy=\"8\" r=\"2.5\"/><path d=\"M8 8h6M12 8v2.5M10 8v1.5\"/></svg>", "lock": "<svg class=\"ico\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"3\" y=\"7\" width=\"10\" height=\"6.5\" rx=\"1.5\"/><path d=\"M5.2 7V5.2a2.8 2.8 0 0 1 5.6 0V7\"/></svg>", "mail": "<svg class=\"ico\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"2\" y=\"3.5\" width=\"12\" height=\"9\" rx=\"1.5\"/><path d=\"m2.5 5 5.5 4 5.5-4\"/></svg>", "warn": "<svg class=\"ico\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 2 14.2 13H1.8z\"/><path d=\"M8 6.5v3M8 11.4v.1\"/></svg>", "info": "<svg class=\"ico\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.25\"/><path d=\"M8 7.2v3.6M8 5v.1\"/></svg>", "check": "<svg class=\"ico\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"m3.5 8.5 3 3 6-6.5\"/></svg>"};
+const $=s=>document.querySelector(s), card=$('#card');
+let email='', fails=0, timer=null;
+const STATES={email:'E-Mail',passkey:'Passkey',passwort:'Passwort',link:'Link gesendet',registrieren:'Registrieren',falsch:'Falsche Daten',limit:'Zu viele Versuche',nopasskey:'Passkey nicht verfügbar',abgelaufen:'Link abgelaufen',laden:'Laden'};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const who=()=>`<div class="who"><b>${esc(email||'name@beispiel.de')}</b><button class="link" data-go="email" type="button">Ändern</button></div>`;
+const alt=(skip)=>`<div class="sep"><span>oder</span></div><div class="stack">`+
+ (skip!=='passkey'?`<button class="btn block" data-go="passkey" type="button">${IC.key}Mit Passkey anmelden</button>`:'')+
+ (skip!=='passwort'?`<button class="btn block" data-go="passwort" type="button">${IC.lock}Mit Passwort anmelden</button>`:'')+
+ (skip!=='link'?`<button class="btn block" data-send type="button">${IC.mail}Link per E-Mail senden</button>`:'')+`</div>`;
+const T={
+email:()=>`<h1>Anmelden oder Konto anlegen</h1><p class="lead">Gib deine E-Mail-Adresse ein. Wir zeigen dir, wie du weitermachst.</p>
+<form id="f-email" novalidate><div class="field"><label for="em">E-Mail</label>
+<input id="em" type="email" name="email" autocomplete="username webauthn" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="name@beispiel.de" value="${esc(email)}" aria-describedby="em-msg" required>
+<div id="em-msg" class="hint">Mit Passkey brauchst du kein Passwort.</div></div>
+<button class="btn pri block" type="submit">Weiter</button></form>
+<div class="sep"><span>neu hier</span></div><button class="btn block" data-go="registrieren" type="button">Konto mit Passwort anlegen</button>
+<p class="foot">Du kannst auch <a href="#" id="local">ohne Konto lokal üben</a>. Dein Fortschritt bleibt dann in diesem Browser.</p>`,
+passkey:()=>`<h1>Passkey bestätigen</h1><p class="lead">Dein Browser fragt jetzt nach Fingerabdruck, Gesicht oder Geräte-PIN.</p>${who()}
+<div class="status"><span class="spin" aria-hidden="true"></span><span>Warte auf die Bestätigung im Dialog deines Browsers …</span></div>
+<button class="btn block" type="button" data-go="email">Abbrechen</button>${alt('passkey')}`,
+passwort:()=>`<h1>Mit Passwort anmelden</h1><p class="lead">Gib das Passwort für dein Konto ein.</p>${who()}
+<form id="f-pw" novalidate><div class="field"><label for="pw">Passwort</label><div class="pw"><input id="pw" type="password" autocomplete="current-password" required><button type="button" data-show aria-pressed="false" aria-controls="pw">Anzeigen</button></div>
+<div><button class="link small" data-send type="button">Passwort vergessen? Wir schicken dir einen Link.</button></div></div>
+<button class="btn pri block" type="submit">Anmelden</button></form>${alt('passwort')}`,
+link:()=>`<div class="hero">${IC.mail}</div><h1>Schau in dein Postfach</h1><p class="lead">Wir haben einen Link an <b class="num" style="color:var(--ink)">${esc(email||'name@beispiel.de')}</b> geschickt. Er gilt 15 Minuten und nur einmal. Öffne ihn auf diesem Gerät.</p>
+<button class="btn block" id="resend" type="button" disabled>Erneut senden in <span class="timer" id="cd">0:45</span></button>
+<p class="foot">Keine E-Mail da? Sieh im Spam-Ordner nach oder <button class="link" data-go="email" type="button">gib eine andere Adresse ein</button>.</p>`,
+registrieren:()=>`<h1>Konto anlegen</h1><p class="lead">Mit Passwort. Einen Passkey legst du danach in den Kontoeinstellungen an.</p>
+<form id="f-reg" novalidate>
+<div class="field"><label for="nm">Name</label><input id="nm" type="text" autocomplete="name" placeholder="Wie sollen wir dich nennen?" required></div>
+<div class="field"><label for="re">E-Mail</label><input id="re" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="name@beispiel.de" value="${esc(email)}" required></div>
+<div class="field"><label for="rp">Passwort</label><div class="pw"><input id="rp" type="password" autocomplete="new-password" aria-describedby="rules meter" required><button type="button" data-show aria-pressed="false" aria-controls="rp">Anzeigen</button></div>
+<div class="meter" id="meter" aria-live="polite"><div class="bar" aria-hidden="true"><i style="width:0"></i></div><span id="mtxt">Noch leer</span></div>
+<ul class="rules" id="rules"><li data-r="len">${IC.check}<span>Mindestens 12 Zeichen<span class="sr"> (offen)</span></span></li><li data-r="mail">${IC.check}<span>Enthält nicht deine E-Mail oder deinen Namen<span class="sr"> (offen)</span></span></li><li data-r="common">${IC.check}<span>Kein häufiges Passwort<span class="sr"> (offen)</span></span></li></ul>
+<p class="hint" style="margin-top:var(--s-2)">Tipp: Vier zufällige Wörter sind stark und leicht zu merken.</p></div>
+<button class="btn pri block" type="submit">Konto anlegen</button></form>
+<p class="foot">Schon ein Konto? <button class="link" data-go="email" type="button">Anmelden</button></p>`,
+falsch:()=>`<h1>Mit Passwort anmelden</h1><p class="lead">Gib das Passwort für dein Konto ein.</p>${who()}
+<div class="fb bad" role="alert">${IC.warn}<span>E-Mail oder Passwort stimmt nicht. Prüfe beides oder melde dich mit Passkey oder Link an.</span></div>
+<form id="f-pw" novalidate><div class="field"><label for="pw">Passwort</label><div class="pw"><input id="pw" type="password" autocomplete="current-password" aria-invalid="true" required><button type="button" data-show aria-pressed="false" aria-controls="pw">Anzeigen</button></div>
+<div><button class="link small" data-send type="button">Passwort vergessen? Wir schicken dir einen Link.</button></div></div>
+<button class="btn pri block" type="submit">Erneut versuchen</button></form>${alt('passwort')}`,
+limit:()=>`<div class="hero warn">${IC.warn}</div><h1>Zu viele Versuche</h1><p class="lead">Aus Sicherheitsgründen pausiert die Anmeldung für diese Adresse. Das gilt für jede Adresse gleich.</p>
+<div class="fb warn" role="alert">${IC.info}<span>Versuche es in <b class="timer" id="cd">4:32</b> erneut.</span></div>
+<button class="btn pri block" type="button" disabled>Anmelden</button>
+<div class="sep"><span>sofort weiter</span></div><div class="stack"><button class="btn block" data-send type="button">${IC.mail}Link per E-Mail senden</button><button class="btn block" data-go="passkey" type="button">${IC.key}Mit Passkey anmelden</button></div>`,
+nopasskey:()=>`<h1>Passkey nicht verfügbar</h1><p class="lead">Mit diesem Passkey hat es nicht geklappt.</p>${who()}
+<div class="fb" role="status">${IC.info}<span>Das kann an Browser, Gerät oder abgebrochenem Dialog liegen. Wähle eine andere Anmeldeart.</span></div>
+<div class="stack"><button class="btn pri block" data-send type="button">${IC.mail}Link per E-Mail senden</button><button class="btn block" data-go="passwort" type="button">${IC.lock}Mit Passwort anmelden</button><button class="btn block" data-go="passkey" type="button">${IC.key}Passkey erneut versuchen</button></div>`,
+abgelaufen:()=>`<div class="hero bad">${IC.warn}</div><h1>Dieser Link gilt nicht mehr</h1><p class="lead">Er ist abgelaufen oder wurde schon benutzt. Links gelten 15 Minuten und nur einmal.</p>
+<div class="stack"><button class="btn pri block" data-send type="button">${IC.mail}Neuen Link senden</button><button class="btn block" data-go="email" type="button">Zurück zur Anmeldung</button></div>`,
+laden:()=>`<h1>Einen Moment</h1><p class="lead">Wir prüfen deine Anmeldung.</p>
+<div class="status"><span class="spin" aria-hidden="true"></span><span>Prüfe Passkey …</span></div>
+<div class="field"><span class="skel" style="height:2.75rem"></span></div><span class="skel" style="height:2.75rem;display:block;border-radius:var(--r-pill)"></span>`};
+function tick(n,cb){clearInterval(timer);const el=$('#cd');if(!el)return;let s=n;const f=()=>{el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s--<=0){clearInterval(timer);cb&&cb()}};f();timer=setInterval(f,1000)}
+function go(k,focus=true){clearInterval(timer);card.setAttribute('aria-busy',k==='laden');card.innerHTML=T[k]();card.classList.remove('handoff');void card.offsetWidth;card.classList.add('handoff');
+ document.querySelectorAll('#demo button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));history.replaceState(null,'','#'+k);document.title='Entwurf C: '+STATES[k];
+ if(k==='link')tick(45,()=>{const r=$('#resend');r.disabled=false;r.textContent='Erneut senden'});
+ if(k==='limit')tick(272);
+ if(k==='registrieren')bindReg();
+ if(focus){const t=card.querySelector('h1');t.tabIndex=-1;t.focus({preventScroll:true})}}
+const COMMON=['passwort','password','123456789012','qwertzuiopasdf'];
+function bindReg(){const p=$('#rp'),b=$('#meter .bar'),i=b.querySelector('i'),tx=$('#mtxt');
+ const upd=()=>{const v=p.value,m=($('#re').value||'').split('@')[0].toLowerCase(),n=($('#nm').value||'').toLowerCase();
+  const r={len:v.length>=12,mail:v.length>0&&!(m.length>2&&v.toLowerCase().includes(m))&&!(n.length>2&&v.toLowerCase().includes(n)),common:v.length>0&&!COMMON.includes(v.toLowerCase())};
+  document.querySelectorAll('#rules li').forEach(li=>{const ok=r[li.dataset.r];li.classList.toggle('ok',ok);li.querySelector('.sr').textContent=ok?' (erfüllt)':' (offen)'});
+  let sc=0;if(v.length>=12)sc++;if(v.length>=16)sc++;if(/[a-z]/.test(v)&&/[A-Z0-9 ]/.test(v))sc++;if(r.mail&&r.common&&v.length>=8)sc++;if(!v)sc=0;
+  const L=['Noch leer','Schwach','Geht so','Gut','Stark'],C=['','bad','warn','good','good'];
+  i.style.width=(sc*25)+'%';b.className='bar '+C[sc];tx.textContent=(v?'Stärke: ':'')+L[sc]};
+ p.addEventListener('input',upd);$('#re').addEventListener('input',upd);$('#nm').addEventListener('input',upd);upd()}
+card.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-send],[data-show]');if(!t)return;
+ if(t.dataset.go){go(t.dataset.go)}
+ else if('send' in t.dataset){go('link')}
+ else{const inp=$('#'+t.getAttribute('aria-controls')),on=inp.type==='password';inp.type=on?'text':'password';t.textContent=on?'Verbergen':'Anzeigen';t.setAttribute('aria-pressed',on)}});
+card.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id;
+ if(id==='f-email'){const v=$('#em').value.trim(),m=$('#em-msg');
+  if(!/^\S+@\S+\.\S+$/.test(v)){$('#em').setAttribute('aria-invalid','true');m.className='err';m.setAttribute('role','alert');m.innerHTML=IC.warn+'<span>Gib eine E-Mail-Adresse ein, zum Beispiel name@beispiel.de.</span>';return}
+  email=v;go('passkey')}
+ if(id==='f-pw'){fails++;go(fails>=3?'limit':'falsch')}
+ if(id==='f-reg'){const v=$('#re').value.trim();if(/^\S+@\S+\.\S+$/.test(v)){email=v;go('link')}else{$('#re').setAttribute('aria-invalid','true');$('#re').focus()}}});
+$('#demo').innerHTML=Object.entries(STATES).map(([k,l])=>`<button type="button" data-k="${k}" role="tab">${l}</button>`).join('');
+$('#demo').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){if(b.dataset.k==='link'&&!email)email='max@beispiel.de';if(['passkey','passwort','falsch','nopasskey'].includes(b.dataset.k)&&!email)email='max@beispiel.de';go(b.dataset.k)}});
+const h=location.hash.slice(1);if(STATES[h]&&h!=='email'&&!email)email='max@beispiel.de';go(STATES[h]?h:'email',false);
+</script></body></html>
