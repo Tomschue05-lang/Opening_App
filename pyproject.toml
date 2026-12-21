@@ -21,7 +21,11 @@ maia = ["maia2>=0.11,<0.12"]
 trainer = "opening_trainer.cli:main"
 
 [dependency-groups]
-dev = ["pytest>=8"]
+dev = [
+    "pytest>=8",
+    "ruff>=0.8",
+    "vulture>=2.11",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -37,3 +41,22 @@ override-dependencies = ["chess>=2"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+# --- Codequalität (K3): zunächst nur Warnungen in CI, scharf ab K6 ---
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+extend-exclude = ["frontend", "data", "content", "tools"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "C90", "S"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 12
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]  # assert ist in Tests normal
+
+[tool.vulture]
+paths = ["backend", "tests/vulture_whitelist.py"]
+min_confidence = 80

@@ -1,0 +1,104 @@
+# Qualitäts-Checks (Task K3): zunächst NUR WARNEN. Jeder Schritt hat continue-on-error,
+# damit Befunde den Lauf nicht rot färben. Scharf geschaltet wird in Task K6.
+name: Qualität
+
+on:
+  pull_request:
+  push:
+    branches: [main, "feature/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-qualitaet:
+    name: Python (ruff, vulture)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+      - name: Abhängigkeiten installieren
+        run: uv sync --group dev
+        continue-on-error: true
+      - name: ruff check
+        continue-on-error: true
+        run: |
+          n=$(uv run ruff check --output-format concise . | grep -c -E '^[^ ]+:[0-9]+:[0-9]+:' || true)
+          uv run ruff check . || true
+          echo "- ruff check: $n Befunde" >> "$GITHUB_STEP_SUMMARY"
+      - name: ruff format --check
+        continue-on-error: true
+        run: |
+          n=$(uv run ruff format --check . 2>&1 | grep -c -E '^\s*-->' || true)
+          echo "- ruff format: $n Dateien würden umformatiert" >> "$GITHUB_STEP_SUMMARY"
+          uv run ruff format --check .
+      - name: vulture (toter Code)
+        continue-on-error: true
+        run: |
+          uv run vulture > vulture.txt || true
+          cat vulture.txt
+          echo "- vulture: $(grep -c . vulture.txt || true) Befunde" >> "$GITHUB_STEP_SUMMARY"
+
+  frontend-qualitaet:
+    name: Frontend (ESLint, Prettier, knip)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Abhängigkeiten installieren
+        run: npm ci
+      - name: ESLint
+        continue-on-error: true
+        run: |
+          npx eslint . -f json -o eslint.json || true
+          n=$(node -e "const d=require('./eslint.json');console.log(d.reduce((s,f)=>s+f.messages.length,0))")
+          echo "- ESLint: $n Befunde" >> "$GITHUB_STEP_SUMMARY"
+          npm run lint
+      - name: Prettier
+        continue-on-error: true
+        run: |
+          n=$(npx prettier --check . 2>&1 | grep -c '^\[warn\] [^C]' || true)
+          echo "- Prettier: $n Dateien weichen ab" >> "$GITHUB_STEP_SUMMARY"
+          npm run format:check
+      - name: knip (ungenutzter Code)
+        continue-on-error: true
+        run: |
+          npx knip > knip.txt || true
+          cat knip.txt
+          echo "- knip: $(grep -c -E '^[A-Za-z_].*:[0-9]+:[0-9]+' knip.txt || true) Befunde" >> "$GITHUB_STEP_SUMMARY"
+
+  duplikate:
+    name: Duplikate (jscpd)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - name: jscpd
+        continue-on-error: true
+        run: |
+          npx --yes jscpd@4.0.5 || true
+          node -e "const t=require('./jscpd-report/jscpd-report.json').statistics.total;console.log('- jscpd: '+t.clones+' Duplikate, '+t.percentage+' % der Zeilen')" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: jscpd-bericht
+          path: jscpd-report/
+          if-no-files-found: ignore

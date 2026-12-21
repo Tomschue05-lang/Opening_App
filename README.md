@@ -26,6 +26,21 @@ uv run trainer book --update  # Eröffnungsliste (Lichess chess-openings, CC0) i
 uv run pytest                # Backend-Tests
 ```
 
+## Codequalität
+
+Die CI (`.github/workflows/quality.yml`) warnt zunächst nur; scharf wird sie in Task K6. Lokal:
+
+```bash
+uv run ruff check .            # Lint (Fehler, Sicherheit, Komplexität)
+uv run ruff format --check .   # Formatierung prüfen
+uv run vulture                 # toter Python-Code
+cd frontend
+npm run lint                   # ESLint (Svelte, TypeScript, sonarjs)
+npm run format:check           # Prettier
+npm run knip                   # ungenutzte Dateien, Exporte, Abhängigkeiten
+cd .. && npx jscpd@4.0.5       # Duplikate, Bericht in jscpd-report/
+```
+
 ## Gegen Maia spielen (optional)
 
 Der Gegner im Modus „Gegen Maia“ ist [Maia-2](https://github.com/CSSLab/maia2) (MIT-Lizenz), ein Netz, das wie ein
