@@ -36,8 +36,8 @@
   #stage .big:hover, #stage .big:focus-visible { opacity: 1; filter: none; outline: none; } .big:hover .m, .big:focus-visible .m { transform: scale(1.1); text-shadow: 0 0 calc(var(--glow-px) * var(--glow) * 5) var(--c), 0 0 calc(var(--glow-px) * var(--glow) * 2) var(--c); }
   .big:hover .i, .big:focus-visible .i { opacity: 1; transform: none; } .big:hover .n { color: var(--c); }
   [data-theme="paper"] .big .m { -webkit-text-stroke: 0; text-shadow: 6px 6px 0 var(--text); } [data-theme="paper"] .big:hover .m { text-shadow: 10px 10px 0 var(--text); }
-  #ghost { position: fixed; z-index: 2; left: 50%; bottom: -8vh; width: min(120vh, 96vw); translate: -50% 0; transform: perspective(1100px) rotateX(62deg); transform-origin: 50% 100%; opacity: 0; transition: opacity .6s; pointer-events: none; -webkit-mask-image: linear-gradient(to top, #000 15%, transparent 92%); mask-image: linear-gradient(to top, #000 15%, transparent 92%); }
-  #ghost.on { opacity: .55; } #ghost svg { display: block; width: 100%; }
+  #ghost { position: fixed; z-index: 2; left: 50%; bottom: 3vh; width: min(110vh, 90vw); translate: -50% 0; transform: perspective(1100px) rotateX(58deg); transform-origin: 50% 100%; opacity: 0; transition: opacity .6s; pointer-events: none; -webkit-mask-image: linear-gradient(to top, #000 15%, transparent 92%); mask-image: linear-gradient(to top, #000 15%, transparent 92%); }
+  #ghost.on { opacity: .8; } #ghost svg { display: block; width: 100%; }
   #peek-old { position: fixed; z-index: 11; width: 190px; pointer-events: none; opacity: 0; transition: opacity .25s, transform .35s cubic-bezier(.3,1.5,.5,1); transform: scale(.85); border: var(--bw) solid var(--line2); box-shadow: var(--shadow), 0 0 calc(var(--glow-px) * var(--glow) * 2) var(--c, var(--a1)); background: var(--panel); }
   #peek.on { opacity: 1; transform: none; } #peek svg { display: block; width: 100%; }
   #hero.zoom { pointer-events: none; } #hero.zoom .big { opacity: 0; animation: none; } #hero.zoom .big.pick { opacity: 1; transform: scale(14); filter: blur(10px); transition: transform 1s cubic-bezier(.7,0,.3,1), filter 1s, opacity .9s .1s; opacity: 0; }
