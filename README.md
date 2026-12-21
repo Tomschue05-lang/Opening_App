@@ -110,6 +110,24 @@ cd frontend && npm run dev           # Frontend mit Hot Reload auf :5173 (leitet
 
 Frontend-Tests (`cd frontend && npm test`) brauchen ein laufendes Backend (Standard: `http://127.0.0.1:8000`, sonst `API=…` setzen).
 
+## CI
+
+GitHub Actions (`.github/workflows/ci.yml`) läuft bei Pull Requests und Pushes auf `main` und `feature/**`. Lokal dasselbe:
+
+```bash
+# Backend (Coverage-Untergrenze: fail_under in pyproject.toml)
+uv run pytest --cov=opening_trainer --cov-report=xml --cov-report=term
+uv run trainer validate
+uv run mypy backend          # in der CI nur eine Warnung
+uv run diff-cover coverage.xml --compare-branch=origin/main --fail-under=80   # neuer Code ≥ 80 %
+
+# Frontend (Untergrenzen: coverage.thresholds in frontend/vitest.config.ts)
+uv run trainer --no-browser &   # die API-Tests brauchen ein laufendes Backend
+cd frontend && npm ci && npm run check && npm test -- --coverage && npm run build
+```
+
+Coverage-Ratsche: Die Untergrenzen entsprechen dem Stand bei Einführung und werden nur angehoben, nie gesenkt. Der Browser-Rauchtest (Playwright) läuft noch nicht in der CI.
+
 ## Rauchtest im Browser
 
 Playwright (Chromium, headless, stumm) öffnet alle Seiten und prüft Konsolenfehler, spielt in einer Variation drei richtige Züge und einen falschen, prüft die Handy-Breite (390×844) und den Hell/Dunkel-Schalter. Der Trainer startet dafür selbst auf Port 8147 (`E2E_PORT` ändert ihn, nie 8000); fehlt `frontend/dist`, wird gebaut.
