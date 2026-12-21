@@ -552,7 +552,8 @@ def create_app(
 
         @app.get("/{path:path}")
         def spa(path: str):
-            if path == "api" or path.startswith("api/"):  # unbekannte API-Pfade: 404 als JSON, nicht die Oberfläche (O10)
+            # unbekannte API-Pfade: 404 als JSON, nicht die Oberfläche (O10)
+            if path == "api" or path.startswith("api/"):
                 raise HTTPException(404, "Unbekannter API-Pfad")
             f = frontend_dist / path
             if path and f.is_file() and f.resolve().is_relative_to(frontend_dist.resolve()):
