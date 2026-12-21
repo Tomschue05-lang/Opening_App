@@ -513,13 +513,13 @@
 <style>
   .note {
     margin: 0 0 var(--s-5);
-    padding: var(--s-4) 1.25rem;
+    padding: var(--s-4) var(--s-4h);
     border-radius: var(--r-l);
     background: var(--panel);
     border: 1px solid var(--line);
   }
   .note p {
-    margin: 0 0 0.375rem;
+    margin: 0 0 var(--s-1h);
   }
   .note p:last-child {
     margin: 0;
@@ -528,7 +528,7 @@
   .load {
     display: flex;
     align-items: center;
-    gap: 0.625rem;
+    gap: var(--s-2h);
     margin: 0 0 var(--s-5);
     color: var(--mute);
   }
@@ -760,7 +760,7 @@
   .legend li {
     display: flex;
     align-items: center;
-    gap: 0.625rem;
+    gap: var(--s-2h);
   }
   .lgd {
     display: grid;
@@ -784,16 +784,16 @@
   }
   .res {
     margin-top: var(--s-5);
-    padding-top: 1.25rem;
+    padding-top: var(--s-4h);
     border-top: 1px solid var(--line);
   }
   .res h3 {
-    margin: 0 0 0.625rem;
+    margin: 0 0 var(--s-2h);
     font-size: var(--t-l);
   }
   .res dl {
     display: grid;
-    gap: 0.125rem;
+    gap: var(--s-0);
     margin: 0 0 var(--s-3);
   }
   .res dt {
@@ -821,7 +821,7 @@
     flex: 1;
     min-height: 0;
     overflow-y: auto;
-    padding: 0.375rem var(--s-2);
+    padding: var(--s-1h) var(--s-2);
   }
   .mk {
     width: 1rem;

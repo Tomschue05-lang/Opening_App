@@ -242,7 +242,7 @@
   .foot {
     margin-top: var(--s-5);
   }
-  @media (max-width: 860px) {
+  @media (max-width: 760px) {
     .sec.has-board {
       grid-template-columns: minmax(0, 1fr);
     }

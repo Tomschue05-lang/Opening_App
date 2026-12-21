@@ -44,7 +44,7 @@
     display: flex;
     align-items: center;
     gap: var(--s-3);
-    margin-right: 0.875rem;
+    margin-right: var(--s-3h);
     user-select: none;
   }
   .item {
@@ -62,7 +62,7 @@
     fill: var(--c);
   }
   .flame .core {
-    fill: color-mix(in srgb, var(--c) 35%, #fff3c4);
+    fill: color-mix(in srgb, var(--c) 35%, var(--flame-core));
   }
   .red {
     --c: var(--flame);

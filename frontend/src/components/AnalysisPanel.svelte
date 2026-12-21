@@ -70,7 +70,7 @@
   .thr {
     display: flex;
     align-items: center;
-    gap: 0.625rem;
+    gap: var(--s-2h);
     flex-wrap: wrap;
     margin: var(--s-2) 0;
   }
@@ -84,17 +84,17 @@
   .moves {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.125rem 0.1875rem;
+    gap: var(--s-0) 0.1875rem;
     margin: var(--s-2) 0 var(--s-3);
     font-variant-numeric: tabular-nums;
   }
   .moves b {
     color: var(--mute);
     font-weight: 500;
-    padding: 0.125rem 0 0.125rem var(--s-1);
+    padding: var(--s-0) 0 var(--s-0) var(--s-1);
   }
   .mv {
-    padding: 0.125rem 0.375rem;
+    padding: var(--s-0) var(--s-1h);
     border-radius: var(--r-s);
   }
   .mv:hover {
@@ -111,7 +111,7 @@
   .evh {
     display: flex;
     align-items: baseline;
-    gap: 0.625rem;
+    gap: var(--s-2h);
     flex-wrap: wrap;
   }
   .evn {
@@ -121,7 +121,7 @@
   .cls {
     font-weight: 600;
     border-radius: var(--r-s);
-    padding: 0.125rem var(--s-2);
+    padding: var(--s-0) var(--s-2);
     font-size: var(--t-s);
   }
   .cls.best {
@@ -142,21 +142,21 @@
   }
   .lines {
     list-style: none;
-    margin: 0.375rem 0;
+    margin: var(--s-1h) 0;
     padding: 0;
     display: grid;
-    gap: 0.375rem;
+    gap: var(--s-1h);
   }
   .lines button {
     width: 100%;
     display: grid;
     grid-template-columns: auto auto 1fr;
-    gap: var(--s-1) 0.625rem;
+    gap: var(--s-1) var(--s-2h);
     align-items: baseline;
     background: var(--bg);
     border: 1px solid var(--line);
     border-radius: var(--r-l);
-    padding: var(--s-2) 0.625rem;
+    padding: var(--s-2) var(--s-2h);
     cursor: pointer;
   }
   .lines button:hover,
@@ -169,7 +169,7 @@
     min-width: 3.25rem;
     text-align: center;
     border-radius: var(--r-s);
-    padding: 0.0625rem 0.375rem;
+    padding: 0.0625rem var(--s-1h);
     background: var(--panel);
   }
   .mv1 {

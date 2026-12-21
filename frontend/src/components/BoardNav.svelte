@@ -88,7 +88,7 @@
   }
   .sep {
     width: 1px;
-    margin: 0.375rem 0.125rem;
+    margin: var(--s-1h) var(--s-0);
     background: var(--line);
   }
 </style>

@@ -97,7 +97,7 @@
     color: var(--mute);
     border: 1px solid var(--line);
     border-radius: var(--r-s);
-    padding: 0.125rem 0.375rem;
+    padding: var(--s-0) var(--s-1h);
     background: var(--bg);
   }
   @media (pointer: coarse) {
