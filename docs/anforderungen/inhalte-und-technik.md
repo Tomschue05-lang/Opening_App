@@ -70,9 +70,10 @@ Zusätzlich (seit 19.12.2026) werden die **Pläne** geprüft:
 
 ---
 
-### 9.5 CI/CD-Pipeline 🟡 (Tasks K1–K7; K0–K5 ✅, K6 Aufräumen/Branch-Schutz und K7 Deploy ⬜)
+### 9.5 CI/CD-Pipeline 🟡 (Tasks K1–K9; K0–K5 und K8 ✅, K6 Aufräumen/Branch-Schutz, K7 Deploy und K9 ⬜)
 - Jede Änderung läuft auf GitHub durch eine Pipeline: Tests mit Coverage-Ratsche (Abdeckung sinkt nie, neuer Code ≥ 80 %), Typen, Build, `validate`, Sicherheit (CodeQL, gitleaks, pip-audit, npm audit), Codequalität (ruff, ESLint, Prettier, Duplikate, toter Code), Rauchtest im Browser, Docker-Image mit Scan.
 - Stufenweise Strenge (Entscheidung des Nutzers, 21.12.2026): Tests, Build, Typen, Sicherheit und `validate` blockieren sofort; Qualitäts-Checks zuerst als Warnung, nach dem Aufräumen (K6) ebenfalls blockierend. Das Repo ist öffentlich. Deploy-Ziel noch offen.
+- **Laufzeit (K8, 21.12.2026):** Der Server-Test läuft parallel (`pytest-xdist`, Zeit-Tests einzeln) und entfällt bei reinen Oberflächen- oder Doku-Änderungen (Job „Server betroffen?“); auf `main` und im Zweifel läuft er immer. Vorher 10 bis 17 Minuten, jetzt rund 5. Weitere Beschleunigung: K9.
 
 ### 9.6 Daten-Warehouse und Insights 🟡 (Tasks L1–L11; L1–L3 ✅, L4–L11 ⬜)
 - Alle Partien und Züge jedes Nutzers in DuckDB (Sternschema, Schlüssel `user_id`), Quellen chess.com, Lichess und PGN-Upload; Konten frei verknüpfbar, ohne Nachweis.
