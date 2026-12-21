@@ -89,7 +89,7 @@ Stand 19.12.2026, geplant auf dem Stand von `main` (746d886); Runde 4 (Gruppe I,
 | J3 | Brett-Upgrade: staunty-Figuren, Koordinaten, Pfeile gerade/L als ein Polygon, senkrechte EvalBar | J2 | M | ✅ |
 | J4 | Openings-Übersicht: ohne Hero, symmetrische KPI-Leiste, kompakte Karten | J2 | M | ✅ |
 | J5 | Wiederholen/Training und Gegen Maia bündig und ohne Scrollen | J2, J3 | M | ✅ |
-| J6 | Browser-Audit und Polish (Overflow-Messung, `impeccable detect`) | J5 | S | ⬜ |
+| J6 | Browser-Audit und Polish (Overflow-Messung, `impeccable detect`), **zuständig: Sejat**, hinten angestellt | J5 | S | ⬜ |
 
 **Runde 3, empfohlene Reihenfolge und was parallel geht** (Stand 19.12.2026):
 - **Welle 1, parallel:** H1 (nur `Board.svelte`), H2 (neue Komponente plus eine Zeile in `TrainPage.svelte`), H3 (nur `OpeningPage.svelte`), H5 (nur Backend), D4 (Maia-Seite; sein Umbau `TrainLayout.svelte` berührt `TrainPage.svelte`, deshalb H2 vorher mergen oder beim Zusammenführen aufpassen).
@@ -795,4 +795,5 @@ Braucht H5 und H6. ANFORDERUNGEN 13.5. Design-Skills nutzen, Diagramme mit `data
 - **Fertig, wenn** bei 1280×720 und 1440×900 nichts scrollt und alle Spalten oben und unten bündig sind.
 
 ### J6 Browser-Audit und Polish
+**Zuständig: Sejat** (Entscheidung von Tom, 21.12.2026). Die Task ist hinten angestellt: Tom und seine Claude-Sitzungen setzen J6 nicht um, sondern überlassen sie Sejat; neue Tasks gehen vor.
 - Overflow per JS messen (1440×900, 1280×720, 1920×1080, 390×844), Hell- und Dunkelmodus ansehen, `impeccable detect` ohne offene Befunde (außer bewusstem `--spring`). Plan-Pfeil-Grün auf grünen Feldern kontrastreicher; schwarzer Farbstein besser sichtbar.

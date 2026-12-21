@@ -172,7 +172,7 @@ Wunsch des Nutzers: Konzepte und Linien sollen sich **ganz einfach lernen lassen
 - Optional: nach jedem eigenen Zug automatisch einen Pfeil zeigen, wenn der Kommentar keinen hat.
 
 ### 10.14 Design entsloppen (Runde 5, 20.12.2026) 🟡 (Tasks J1–J6)
-Verbindlich ist [docs/DESIGN.md](../DESIGN.md): Tokens, Scroll-less-Vertrag, Brett-Spezifikation und Checkliste für neue Seiten. J2–J4 sind umgesetzt, J5 (Training, Gegen Maia) und J6 (Audit) offen.
+Verbindlich ist [docs/DESIGN.md](../DESIGN.md): Tokens, Scroll-less-Vertrag, Brett-Spezifikation und Checkliste für neue Seiten. J2–J5 sind umgesetzt, J6 (Audit) ist offen und Sejat zugeteilt.
 
 ### 10.13 Design-Überarbeitung: weg vom Vorlagen-Look ✅ (Tasks B1, B3, B4, E1–E6)
 Wunsch des Nutzers (19.12.2026): Das Design wirkt noch zu sehr nach KI-Vorlage. **Das Brett bleibt, wie es ist.**
