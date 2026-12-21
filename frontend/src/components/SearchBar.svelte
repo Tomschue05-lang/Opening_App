@@ -40,20 +40,20 @@
   .search {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--s-2);
     width: min(100%, 17rem);
-    height: 2.5rem;
-    padding: 0 0.5rem 0 0.875rem;
+    height: var(--ctl-m);
+    padding: 0 var(--s-2) 0 var(--s-4);
     border: 1px solid var(--line);
     border-radius: var(--r-pill);
     background: var(--panel);
     color: var(--mute);
     cursor: text;
     transition:
-      width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.25s,
-      border-color 0.2s,
-      background 0.2s;
+      width var(--dur-3) var(--ease-out),
+      box-shadow var(--dur-2) var(--ease-out),
+      border-color var(--dur-1) var(--ease-out),
+      background-color var(--dur-1) var(--ease-out);
   }
   .search:focus-within,
   .search.filled {
@@ -62,7 +62,7 @@
   .search:focus-within {
     background: var(--bg);
     border-color: var(--acc);
-    box-shadow: var(--e-2), var(--ring-acc);
+    box-shadow: var(--ring-acc);
   }
   svg {
     flex: none;
@@ -78,7 +78,7 @@
     border: 0;
     background: none;
     color: var(--ink);
-    font: 500 0.9375rem var(--font);
+    font: 500 var(--t-base) var(--font);
     outline: none;
     height: 100%;
   }
@@ -108,5 +108,10 @@
   .clear {
     font-size: var(--t-l);
     line-height: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .search {
+      transition: none;
+    }
   }
 </style>

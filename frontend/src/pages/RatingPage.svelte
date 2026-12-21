@@ -171,10 +171,10 @@
 
 <style>
   section {
-    margin-bottom: 2rem;
+    margin-bottom: var(--s-5);
   }
   h2 {
-    margin: 0 0 0.75rem;
+    margin: 0 0 var(--s-3);
   }
   .mute {
     color: var(--mute);
@@ -206,7 +206,7 @@
     --cell: 1.625rem;
     display: grid;
     grid-template-columns: 1.5rem repeat(12, minmax(0, var(--cell)));
-    gap: 0.25rem;
+    gap: var(--s-1);
     max-width: 100%;
     width: fit-content;
   }
@@ -271,9 +271,9 @@
   .hero {
     display: flex;
     align-items: baseline;
-    gap: 1.25rem;
+    gap: var(--s-4);
     flex-wrap: wrap;
-    margin-bottom: 2rem;
+    margin-bottom: var(--s-5);
   }
   .num {
     font: 700 clamp(3rem, 8vw, 4.5rem) / 1 var(--font-head);
@@ -283,7 +283,7 @@
   .meta {
     display: flex;
     flex-direction: column;
-    gap: 0.125rem;
+    gap: var(--s-1);
   }
   .trend {
     font-weight: 600;
@@ -304,7 +304,7 @@
     border: 1px solid var(--line);
     border-radius: var(--r-l);
     background: var(--panel);
-    padding: 0.5rem 0;
+    padding: var(--s-2) 0;
     min-height: 8rem;
   }
   .chart svg {
@@ -312,7 +312,7 @@
     touch-action: pan-y;
   }
   .pad {
-    padding: 1.5rem;
+    padding: var(--s-5);
     margin: 0;
   }
   .grid {
@@ -371,7 +371,7 @@
   }
   th,
   td {
-    padding: 0.625rem 0.75rem;
+    padding: var(--s-3);
     border-bottom: 1px solid var(--line);
   }
   .n {
@@ -394,9 +394,9 @@
   .games li {
     display: grid;
     grid-template-columns: 8rem 1fr 4rem 9rem;
-    gap: 0.75rem;
+    gap: var(--s-3);
     align-items: baseline;
-    padding: 0.625rem 0.75rem;
+    padding: var(--s-3);
     border-bottom: 1px solid var(--line);
   }
   .gdelta {

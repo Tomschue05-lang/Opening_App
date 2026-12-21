@@ -91,6 +91,7 @@
   <ErrorNotice text={failed.kind === 'not_found' ? 'Dieses Opening gibt es nicht.' : failed.message} onretry={failed.kind === 'not_found' ? undefined : load} />
 {:else if opening}
   <header class="page-head">
+    {#if opening.parent}<a class="btn link parent" href="#/o/{opening.parent}">Teil von {opening.parent_name}</a>{/if}
     <h1>{opening.name}</h1>
     <p class="sub">{opening.description}</p>
     <div class="actions">
@@ -191,46 +192,59 @@
 {:else}
   <div aria-hidden="true">
     <span class="skel" style:width="40%" style:height="2.75rem"></span>
-    <span class="skel" style:width="70%" style:height="1rem" style:margin-top="1rem"></span>
-    <span class="skel" style:width="17rem" style:height="2.5rem" style:margin-top="1.5rem" style:border-radius="var(--r-pill)"></span>
-    <span class="skel" style:width="10rem" style:height="1.375rem" style:margin-top="1.5rem"></span>
+    <span class="skel" style:width="70%" style:height="1rem" style:margin-top="var(--s-4)"></span>
+    <span class="skel" style:width="17rem" style:height="var(--ctl-m)" style:margin-top="var(--s-5)" style:border-radius="var(--r-pill)"></span>
+    <span class="skel" style:width="10rem" style:height="1.375rem" style:margin-top="var(--s-5)"></span>
     {#each [0, 1, 2, 3] as _}
-      <span class="skel" style:width="100%" style:height="4.25rem" style:margin-top="0.5rem" style:border-radius="var(--r-l)"></span>
+      <span class="skel" style:width="100%" style:height="4.25rem" style:margin-top="var(--s-3)" style:border-radius="var(--r-l)"></span>
     {/each}
   </div>
 {/if}
 
 <style>
+  /* Abstände: Abschnitt --s-5, Karten und Zeilen --s-3 (gilt für alle Übersichtsseiten) */
   section {
-    margin-top: 1.5rem;
+    margin-top: var(--s-5);
+  }
+  .btn.parent {
+    display: inline-block;
+    margin-bottom: var(--s-3);
+    color: var(--mute);
+    font-size: var(--t-s);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .btn.parent:hover {
+    color: var(--acc);
+    text-decoration: underline;
   }
   /* Übersicht: eigener Block mit Luft zur Beschreibung darüber und zur Suche darunter */
   .list.guide {
-    margin: 1.75rem 0 2.25rem;
+    margin: var(--s-5) 0;
   }
   .tools {
     display: flex;
     align-items: center;
-    gap: 0.75rem 1rem;
+    gap: var(--s-3) var(--s-4);
     flex-wrap: wrap;
   }
   .empty {
     color: var(--mute);
     text-align: center;
-    padding: 2rem 0;
+    padding: var(--s-6) 0;
   }
   .list {
     list-style: none;
     padding: 0;
-    margin: 0.5rem 0 0;
+    margin: var(--s-3) 0 0;
     display: grid;
-    gap: 0.5rem;
+    gap: var(--s-3);
   }
   .list a:not(.way) {
     display: grid;
     grid-template-columns: 1fr auto;
-    gap: 2px 0.75rem;
-    padding: 0.75rem 0.875rem;
+    gap: 0.125rem var(--s-3);
+    padding: var(--s-3) var(--s-4);
     border: 1px solid var(--line);
     border-radius: var(--r-l);
     background: var(--panel);
@@ -250,12 +264,12 @@
   .list a:not(.way) {
     grid-template-columns: minmax(0, 1fr) 4.5rem 5rem 9.5rem 5.5rem;
     align-items: center;
-    column-gap: 0.5rem;
+    column-gap: var(--s-2);
     min-height: 3.5rem;
   }
   .list a.main {
     grid-template-columns: 1.25rem minmax(0, 1fr) 4.5rem 5rem 9.5rem 5.5rem;
-    column-gap: 0.75rem;
+    column-gap: var(--s-3);
   }
   .list li.var {
     position: relative;
@@ -282,11 +296,11 @@
   /* Wege „Ansehen“ und „Spielen“: Symbolbuttons, beim Darüberfahren und bei Tastaturfokus sichtbar, auf Touch immer */
   .ways {
     position: absolute;
-    right: 0.75rem;
+    right: var(--s-3);
     top: 50%;
     translate: 0 -50%;
     display: flex;
-    gap: 0.375rem;
+    gap: var(--s-1);
     opacity: 0;
     transition: opacity var(--dur-1) var(--ease-out);
   }
@@ -312,14 +326,14 @@
   .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.625rem;
-    margin-top: 1.25rem;
+    gap: var(--s-2);
+    margin-top: var(--s-4);
   }
   .title {
     font-weight: 600;
     font-size: var(--t-l);
     display: flex;
-    gap: 0.5rem;
+    gap: var(--s-2);
     align-items: center;
     flex-wrap: wrap;
   }
@@ -352,7 +366,7 @@
     /* Übersicht-Karte: eine Spalte, sonst quetscht die feste Spaltenaufteilung den Titel und der Text läuft über */
     .list a.deeper {
       grid-template-columns: minmax(0, 1fr) auto;
-      row-gap: 0.25rem;
+      row-gap: var(--s-1);
     }
     .list a.deeper > .go {
       grid-column: 2;
@@ -362,7 +376,7 @@
     }
     .list a.main {
       grid-template-columns: 1.25rem 1fr auto;
-      row-gap: 0.25rem;
+      row-gap: var(--s-1);
       padding-right: 6rem;
     }
     .list a.main > .title {
@@ -403,5 +417,11 @@
   }
   .go {
     white-space: nowrap;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ways,
+    .list a:not(.way) {
+      transition: none;
+    }
   }
 </style>

@@ -83,6 +83,7 @@
   <ErrorNotice text={failed.kind === 'not_found' ? 'Dieses Opening gibt es nicht.' : failed.message} onretry={failed.kind === 'not_found' ? undefined : load} />
 {:else if opening}
   <header class="page-head">
+    {#if opening.parent}<a class="btn link parent" href="#/o/{opening.parent}">Teil von {opening.parent_name}</a>{/if}
     <div class="row">
       <h1>{opening.name}</h1>
       <a class="btn pri" href="#/o/{opening.id}">Variationen üben</a>
@@ -137,23 +138,35 @@
 {:else}
   <div aria-hidden="true">
     <span class="skel" style:width="40%" style:height="2.75rem"></span>
-    <span class="skel" style:width="60%" style:height="1rem" style:margin-top="1rem"></span>
+    <span class="skel" style:width="60%" style:height="1rem" style:margin-top="var(--s-4)"></span>
     {#each [0, 1, 2] as _}
-      <span class="skel" style:width="100%" style:height="9rem" style:margin-top="1.5rem" style:border-radius="var(--r-l)"></span>
+      <span class="skel" style:width="100%" style:height="9rem" style:margin-top="var(--s-5)" style:border-radius="var(--r-l)"></span>
     {/each}
   </div>
 {/if}
 
 <style>
+  .btn.parent {
+    display: inline-block;
+    margin-bottom: var(--s-3);
+    color: var(--mute);
+    font-size: var(--t-s);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .btn.parent:hover {
+    color: var(--acc);
+    text-decoration: underline;
+  }
   .empty {
     color: var(--mute);
-    padding: 2rem 0;
+    padding: var(--s-6) 0;
   }
   .toc {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 1.25rem;
-    padding-bottom: 1rem;
+    gap: var(--s-1) var(--s-4);
+    padding-bottom: var(--s-4);
     border-bottom: 1px solid var(--line);
     font-size: var(--t-s);
   }
@@ -167,8 +180,8 @@
   .sec {
     display: grid;
     grid-template-columns: minmax(0, 42rem);
-    gap: 1rem 3rem;
-    padding: 1.75rem 0;
+    gap: var(--s-4) var(--s-7);
+    padding: var(--s-5) 0;
     border-bottom: 1px solid var(--line);
     scroll-margin-top: 1rem;
   }
@@ -180,20 +193,20 @@
   }
   .sec > h2,
   .text h2 {
-    margin: 0 0 0.625rem;
+    margin: 0 0 var(--s-2);
   }
   .text :global(h3) {
-    margin: 1.25rem 0 0.375rem;
+    margin: var(--s-4) 0 var(--s-2);
   }
   .text :global(p) {
-    margin: 0 0 0.75rem;
+    margin: 0 0 var(--s-3);
     max-width: 70ch;
   }
   .text :global(ul) {
-    margin: 0 0 0.75rem;
-    padding-left: 1.125rem;
+    margin: 0 0 var(--s-3);
+    padding-left: var(--s-4);
     display: grid;
-    gap: 0.375rem;
+    gap: var(--s-2);
   }
   .text :global(li::marker) {
     color: var(--acc);
@@ -203,13 +216,13 @@
   }
   /* Merksatz */
   .text :global(p.key) {
-    border-left: 3px solid var(--acc);
-    padding: 0.125rem 0 0.125rem 0.875rem;
+    box-shadow: var(--bar-acc);
+    padding: var(--s-1) 0 var(--s-1) var(--s-3);
     font-weight: 500;
   }
   .boards {
     display: grid;
-    gap: 1.25rem;
+    gap: var(--s-4);
     align-content: start;
   }
   figure {
@@ -218,16 +231,16 @@
   .bd {
     border-radius: var(--r-s);
     overflow: hidden;
-    box-shadow: var(--e-1);
+    box-shadow: var(--ring-line);
   }
   figcaption {
-    margin-top: 0.5rem;
+    margin-top: var(--s-2);
     color: var(--mute);
     font-size: var(--t-s);
     line-height: 1.45;
   }
   .foot {
-    margin-top: 1.75rem;
+    margin-top: var(--s-5);
   }
   @media (max-width: 860px) {
     .sec.has-board {

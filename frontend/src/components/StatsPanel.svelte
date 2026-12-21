@@ -104,7 +104,7 @@
     gap: var(--s-4) var(--s-7);
   }
   .meta {
-    margin: 0 0 0.5rem;
+    margin: 0 0 var(--s-2);
   }
   .meta strong {
     font-weight: 600;
@@ -112,22 +112,22 @@
   .legend {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 1rem;
+    gap: var(--s-1) var(--s-4);
     color: var(--mute);
     font-size: var(--t-xs);
-    margin: 0 0 0.5rem;
+    margin: 0 0 var(--s-2);
   }
   .legend i {
     display: inline-block;
     width: 0.75rem;
     height: 0.75rem;
     border-radius: var(--r-xs);
-    margin-right: 0.375rem;
+    margin-right: var(--s-2);
     vertical-align: -0.0625rem;
     box-shadow: var(--ring-line-in);
   }
   h3 {
-    margin: 1.25rem 0 0.5rem;
+    margin: var(--s-4) 0 var(--s-2);
   }
   table {
     width: 100%;
@@ -139,10 +139,10 @@
     font-weight: 500;
     color: var(--mute);
     font-size: var(--t-xs);
-    padding: 0 0.5rem 0.375rem 0;
+    padding: 0 var(--s-2) var(--s-2) 0;
   }
   td {
-    padding: 0.375rem 0.5rem 0.375rem 0;
+    padding: var(--s-2) var(--s-2) var(--s-2) 0;
     border-top: 1px solid var(--line);
     vertical-align: middle;
   }
@@ -165,7 +165,7 @@
     font-size: var(--t-xs);
   }
   .rep {
-    margin-left: 0.375rem;
+    margin-left: var(--s-2);
     font-size: var(--t-xs);
     font-weight: 500;
     color: var(--acc);
@@ -178,8 +178,8 @@
   .lines li {
     display: grid;
     grid-template-columns: 1fr auto;
-    gap: 0.25rem 0.75rem;
-    padding: 0.5rem 0;
+    gap: var(--s-1) var(--s-3);
+    padding: var(--s-2) 0;
     border-top: 1px solid var(--line);
   }
   .lines li .bar {
@@ -227,7 +227,7 @@
     overflow: hidden;
   }
   figcaption {
-    margin-top: 0.5rem;
+    margin-top: var(--s-2);
     color: var(--mute);
     font-size: var(--t-s);
   }
