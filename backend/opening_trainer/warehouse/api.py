@@ -28,7 +28,6 @@ from fastapi.concurrency import run_in_threadpool
 
 from .. import chesscom
 from . import importer, lichess, pgn_upload
-from . import ingest as ing
 from .db import WarehouseError, default_path, get_warehouse
 from .users import User, current_user
 
@@ -40,9 +39,9 @@ _jobs: dict[tuple[str, str], dict] = {}  # (user_id, Name) -> Stand des Lichess-
 _jobs_lock = threading.Lock()
 
 
-def _classifier(request: Request) -> ing.Classifier:
+def _classifier(request: Request) -> importer.Classifier:
     cache = request.app.state.chesscom_cache  # Buch und Inhalte wie in der App
-    return ing.Classifier(cache.book, cache.content_dir, cache.custom_dir)
+    return importer.Classifier(cache.book, cache.content_dir, cache.custom_dir)
 
 
 @router.get("/accounts")
@@ -71,9 +70,9 @@ def accounts(user: CurrentUser) -> list[dict]:
 
 
 def _run_lichess(
-    job: dict, name: str, user: User, classifier: ing.Classifier, path: Path, full: bool, limit: int | None
+    job: dict, name: str, user: User, classifier: importer.Classifier, path: Path, full: bool, limit: int | None
 ) -> None:
-    res = ing.IngestResult(lichess.PLATFORM, name)
+    res = importer.IngestResult(lichess.PLATFORM, name)
     try:
         lichess.import_lichess(
             name, classifier=classifier, warehouse=get_warehouse(path), user=user, full=full, limit=limit, result=res

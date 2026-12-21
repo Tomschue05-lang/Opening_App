@@ -12,7 +12,7 @@ from opening_trainer.app import CONTENT_DIR, create_app
 from opening_trainer.book import Book
 from opening_trainer.warehouse import analysis as an
 from opening_trainer.warehouse import classify as cl
-from opening_trainer.warehouse import db, get_warehouse, ingest, pgn_upload, queries, users
+from opening_trainer.warehouse import db, get_warehouse, importer, pgn_upload, queries, users
 from opening_trainer.warehouse import engine as eng
 from opening_trainer.warehouse import structure as st
 
@@ -216,7 +216,7 @@ def wh(tmp_path):
 
 @pytest.fixture
 def seeded(wh, tmp_path):
-    clf = ingest.Classifier(Book(CONTENT_DIR, custom_dir=tmp_path / "eigene"), CONTENT_DIR, tmp_path / "eigene")
+    clf = importer.Classifier(Book(CONTENT_DIR, custom_dir=tmp_path / "eigene"), CONTENT_DIR, tmp_path / "eigene")
     res = pgn_upload.import_pgn(G1 + G2 + G3, "tester", classifier=clf, warehouse=wh)
     assert res.games_new == 3
     user = users.local_user()

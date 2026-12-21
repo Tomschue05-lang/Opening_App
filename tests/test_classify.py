@@ -14,7 +14,7 @@ from fastapi.testclient import TestClient
 from opening_trainer.accuracy import win_percent
 from opening_trainer.app import CONTENT_DIR, create_app
 from opening_trainer.warehouse import analysis as an
-from opening_trainer.warehouse import analysis_api, ingest, pgn_upload, users
+from opening_trainer.warehouse import analysis_api, importer, pgn_upload, users
 from opening_trainer.warehouse import classify as cl
 from opening_trainer.warehouse import move_classes as mc
 from opening_trainer.warehouse.engine import Line, terminal_lines
@@ -248,7 +248,7 @@ def test_api_game_moves(client, wh, q, book):  # noqa: F811
     pgn_upload.import_pgn(
         pgn_text({"2021.01.01": "1. f4 e5 1-0"}),
         "Tester",
-        classifier=ingest.Classifier(bk, CONTENT_DIR, custom),
+        classifier=importer.Classifier(bk, CONTENT_DIR, custom),
         warehouse=wh,
         user=other,
     )

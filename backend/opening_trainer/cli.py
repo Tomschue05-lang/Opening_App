@@ -347,14 +347,14 @@ def cmd_backup(args: argparse.Namespace) -> int:
 
 def _warehouse_import_sources(args: argparse.Namespace, path) -> int:
     """``warehouse import --lichess NAME`` und ``--pgn DATEI --player NAME`` (L2)."""
-    from .warehouse import WarehouseError, get_warehouse, ingest, lichess, pgn_upload
+    from .warehouse import WarehouseError, get_warehouse, importer, lichess, pgn_upload
 
     if args.lichess and args.pgn:
         print("Entweder --lichess oder --pgn angeben, nicht beides.", file=sys.stderr)
         return 2
     try:
         wh = get_warehouse(path).open()
-        classifier = ingest.default_classifier(CONTENT_DIR)
+        classifier = importer.default_classifier(CONTENT_DIR)
         if args.lichess:
             print(f"Lade Partien von lichess.org/@/{args.lichess} …")
             r = lichess.import_lichess(
