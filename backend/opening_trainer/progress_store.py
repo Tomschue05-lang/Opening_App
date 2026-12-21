@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -53,11 +55,21 @@ def write_progress(raw: bytes) -> int:
         raise HTTPException(400, "Kein gültiges JSON") from None
     if not isinstance(store, dict):
         raise HTTPException(400, "Erwartet ein JSON-Objekt")
+    if store.get("v") != 2:
+        raise HTTPException(422, "Erwartet einen Fortschritt mit v == 2")
     path = progress_path()
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + ".tmp")
-    tmp.write_bytes(raw)
-    os.replace(tmp, path)
+    if path.exists():
+        shutil.copy2(path, path.with_name(path.name + ".bak"))  # Vorgänger sichern
+    # eindeutiger tmp-Name pro Schreibvorgang, im selben Ordner, damit os.replace atomar bleibt
+    fd, tmp_name = tempfile.mkstemp(dir=path.parent, prefix=path.name + ".", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(raw)
+        os.replace(tmp_name, path)
+    except BaseException:
+        Path(tmp_name).unlink(missing_ok=True)
+        raise
     return len(raw)
 
 

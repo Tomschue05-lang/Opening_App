@@ -1,7 +1,7 @@
 <script lang="ts">
   // Ruhiger Hinweis, wenn der Browser leer ist, das Backend aber einen Fortschritt kennt (I10).
   import { onMount } from 'svelte';
-  import { fetchRestorable, replaceProgress } from '../lib/progress.svelte';
+  import { allowMirror, fetchRestorable, replaceProgress } from '../lib/progress.svelte';
   import { shortDate } from '../lib/backup';
   import type { Store } from '../lib/progress-core';
 
@@ -11,17 +11,31 @@
     found = await fetchRestorable();
   });
 
+  let confirming = $state(false);
+
   function yes() {
     if (found) replaceProgress(found.store);
+    allowMirror();
+    found = null;
+  }
+  // „Nein“ überschreibt nichts: Der Backend-Stand bleibt, bis der Nutzer das Überschreiben bestätigt.
+  function overwrite() {
+    allowMirror();
     found = null;
   }
 </script>
 
 {#if found}
   <div class="restore" role="status">
-    <span>Fortschritt{shortDate(found.savedAt) ? ` vom ${shortDate(found.savedAt)}` : ''} wiederherstellen?</span>
-    <button class="pri" onclick={yes}>Ja</button>
-    <button onclick={() => (found = null)}>Nein</button>
+    {#if confirming}
+      <span>Gesicherten Stand überschreiben?</span>
+      <button class="pri" onclick={() => (found = null)}>Behalten</button>
+      <button onclick={overwrite}>Überschreiben</button>
+    {:else}
+      <span>Fortschritt{shortDate(found.savedAt) ? ` vom ${shortDate(found.savedAt)}` : ''} wiederherstellen?</span>
+      <button class="pri" onclick={yes}>Ja</button>
+      <button onclick={() => (confirming = true)}>Nein</button>
+    {/if}
   </div>
 {/if}
 
