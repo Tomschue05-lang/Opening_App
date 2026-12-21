@@ -23,6 +23,7 @@ Cookies gibt es nur im Server-Modus, der ohnehin nur mit einer https-URL startet
 
 from __future__ import annotations
 
+import ipaddress
 import re
 import uuid
 from datetime import UTC, datetime
@@ -94,8 +95,30 @@ def create_user(email: str, password: str, display_name: str = "", url: str | No
     return uid
 
 
+def _ip(value: str) -> ipaddress.IPv4Address | ipaddress.IPv6Address | None:
+    try:
+        return ipaddress.ip_address(value.strip().strip("[]"))
+    except ValueError:
+        return None
+
+
 def client_ip(request: Request) -> str:
-    return request.client.host if request.client else "unknown"
+    """IP des Clients für die Ratenbegrenzung. ``X-Forwarded-For`` zählt nur, wenn die direkte Gegenstelle ein
+    vertrauenswürdiger Proxy ist (``OPENING_TRAINER_TRUSTED_PROXIES``); dann von rechts: die erste Adresse, die
+    nicht selbst ein vertrauenswürdiger Proxy ist. Ungültige Einträge: Rückfall auf die Gegenstelle."""
+    peer = request.client.host if request.client else "unknown"
+    nets = config.trusted_proxies()
+    peer_ip = _ip(peer)
+    if not nets or peer_ip is None or not any(peer_ip in n for n in nets):
+        return peer
+    hops = [h for v in request.headers.getlist("x-forwarded-for") for h in v.split(",")]
+    for hop in reversed(hops):
+        ip = _ip(hop)
+        if ip is None:
+            return peer
+        if not any(ip in n for n in nets):
+            return str(ip)
+    return peer
 
 
 def _user_json(user_id: uuid.UUID, email: str | None, display_name: str) -> dict:
@@ -156,6 +179,7 @@ def me(request: Request):
 @router.post("/login")
 def login(body: LoginBody, request: Request, response: Response):
     _require_server()
+    sessions.cleanup_if_due()
     email = normalize_email(body.email)
     limits = ratelimit.login_limits(email, client_ip(request))
     wait = ratelimit.retry_after(limits)

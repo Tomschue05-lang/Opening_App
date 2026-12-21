@@ -70,8 +70,14 @@ def record(limits: list[Limit], url: str | None = None) -> None:
     with db.session(url) as s:
         for lim in limits:
             s.add(models.LoginAttempt(scope=lim.scope, key_hash=key_hash(lim.scope, lim.key), created_at=now))
-        oldest_kept = now - max(WINDOW, REGISTER_WINDOW)
-        s.execute(delete(models.LoginAttempt).where(models.LoginAttempt.created_at < oldest_kept))
+    cleanup(url)
+
+
+def cleanup(url: str | None = None) -> int:
+    """Versuche löschen, die in keinem Fenster mehr zählen."""
+    oldest_kept = datetime.now(UTC) - max(WINDOW, REGISTER_WINDOW)
+    with db.session(url) as s:
+        return s.execute(delete(models.LoginAttempt).where(models.LoginAttempt.created_at < oldest_kept)).rowcount or 0
 
 
 def clear(scope: str, key: str, url: str | None = None) -> None:

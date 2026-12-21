@@ -11,6 +11,8 @@
   ``TRAINER_ALLOWED_HOSTS`` (aus ``security.py``) ohne ``*`` und mit dem Host der öffentlichen URL.
 - ``OPENING_TRAINER_REGISTRATION``: ``closed`` (Standard) oder ``open``; nur im Server-Modus. Bis zum Mailversand (M5)
   bleibt die Registrierung zu, Konten legt der Betreiber mit ``trainer accounts create-user`` an (M2).
+- ``OPENING_TRAINER_TRUSTED_PROXIES``: Komma-getrennte IPs/CIDR der Reverse-Proxys, deren ``X-Forwarded-For`` gilt
+  (nur für die Client-IP der Ratenbegrenzung, ``auth.client_ip``). Ohne Angabe wird der Header ignoriert.
 - ``OPENING_TRAINER_ALLOW_REMOTE=1``: erlaubt im lokalen Modus einen Start auf einer anderen Adresse als Loopback
   (nur für den Docker-Container, dessen Port auf dem Rechner an 127.0.0.1 hängt).
 """
@@ -31,6 +33,7 @@ PUBLIC_URL_ENV = "OPENING_TRAINER_PUBLIC_BASE_URL"
 SECRET_ENV = "OPENING_TRAINER_SECRET"  # noqa: S105 (Name der Variable, kein Geheimnis)
 ALLOW_REMOTE_ENV = "OPENING_TRAINER_ALLOW_REMOTE"
 REGISTRATION_ENV = "OPENING_TRAINER_REGISTRATION"
+TRUSTED_PROXIES_ENV = "OPENING_TRAINER_TRUSTED_PROXIES"
 DB_FILE = "accounts.sqlite"
 MIN_SECRET_LEN = 32
 
@@ -72,6 +75,18 @@ def registration_open() -> bool:
     return mode() == "server" and value == "open"
 
 
+def trusted_proxies() -> list[ipaddress.IPv4Network | ipaddress.IPv6Network]:
+    """Vertrauenswürdige Proxys aus ``OPENING_TRAINER_TRUSTED_PROXIES`` (leer = keine)."""
+    nets = []
+    for part in (os.environ.get(TRUSTED_PROXIES_ENV) or "").split(","):
+        if part.strip():
+            try:
+                nets.append(ipaddress.ip_network(part.strip(), strict=False))
+            except ValueError as e:
+                raise ConfigError(f"{TRUSTED_PROXIES_ENV}: {part.strip()!r} ist keine IP oder kein Netz (CIDR)") from e
+    return nets
+
+
 def public_origin() -> str | None:
     """Origin (``https://host[:port]``) aus ``OPENING_TRAINER_PUBLIC_BASE_URL``; Vergleichswert der CSRF-Prüfung."""
     url = urlsplit(os.environ.get(PUBLIC_URL_ENV) or "")
@@ -108,10 +123,11 @@ def check(settings: Settings | None = None) -> Settings:
     if not s.secret or len(s.secret) < MIN_SECRET_LEN:
         problems.append(f"{SECRET_ENV} fehlt oder ist kürzer als {MIN_SECRET_LEN} Zeichen "
                         "(erzeugen: python -c 'import secrets; print(secrets.token_urlsafe(48))')")
-    try:
-        registration_open()
-    except ConfigError as e:
-        problems.append(str(e))
+    for check_fn in (registration_open, trusted_proxies):
+        try:
+            check_fn()
+        except ConfigError as e:
+            problems.append(str(e))
     hosts = security.allowed_hosts()
     if "*" in hosts:
         problems.append(f"{security.ALLOWED_HOSTS_ENV} darf im Server-Modus kein '*' enthalten")
