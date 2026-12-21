@@ -187,6 +187,17 @@ def test_security_headers_everywhere(tmp_path):
     assert len(security.inline_script_hashes(tmp_path / "index.html")) == 1  # Modul-Skript zählt nicht
 
 
+def test_unknown_api_path_is_404_not_spa(tmp_path):
+    """O10: Unbekannte /api-Pfade liefern 404 als JSON, die Oberfläche bleibt für alle anderen Pfade."""
+    c = TestClient(create_app(CONTENT_DIR, _dist(tmp_path)))
+    for path in ["/api/gibt-es-nicht", "/api/auth/me", "/api"]:
+        r = c.get(path)
+        assert r.status_code == 404, path
+        assert r.headers["content-type"].startswith("application/json"), path
+    r = c.get("/irgendeine/seite")
+    assert r.status_code == 200 and r.text.startswith("<html>")
+
+
 def test_host_rejection_has_headers(client):
     r = client.get("/api/openings", headers={"Host": "evil.example"})
     assert r.status_code == 400 and r.headers["x-content-type-options"] == "nosniff"
