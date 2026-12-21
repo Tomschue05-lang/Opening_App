@@ -5,7 +5,7 @@ Teil der [Anforderungen](../ANFORDERUNGEN.md). Abschnittsnummern wie im Gesamtdo
 ## 3. Navigation und Seiten
 
 ### 3.1 Startseite ✅
-- Seit J4 (20.12.2026) **ohne Überschrift und Erklärtext** (abgelöst: Überschrift mit Untertitel). Darüber eine symmetrische KPI-Leiste mit immer 4 gleichen Feldern; der Button **„Alle gemischt üben“** steht in der Werkzeugzeile.
+- **Zweck (Verschlankung V1, Tom 21.12.2026):** Die Startseite dient nur dazu, ein Opening zu suchen, das man lernen oder zu dem man Puzzles machen will. Seit J4 (20.12.2026) **ohne Überschrift und Erklärtext**. Die KPI-Leiste („Heute fällig“, „Weiter mit“, „Opening-Elo“, „Neu lernen“) ist **abgelöst durch V1** und aus dem Code entfernt; die Werkzeugzeile ist die oberste Zeile, der Button **„Alle gemischt üben“** steht darin (ob er bleibt, ist offen: VERSCHLANKUNG V1.3). Fällige Linien zeigt der Tab „Wiederholen“, die Opening-Elo die Seite „Gegen Maia“, „Neu lernen“ die Opening-Seite.
 - In der Werkzeugzeile eine **Suchleiste** („Openings suchen …“, ⌘K / Strg+K oder `/` springt hinein) und rechts daneben ein Filter **Alle / Weiß / Schwarz**. Die Suche findet Openings über Name, Beschreibung, Seite und Gruppen, ohne Rücksicht auf Groß-/Kleinschreibung und Umlaute. Passt nichts, erscheint ein Hinweis.
 - Darunter eine **Kachel pro Opening** (J4: 5rem hoch, 4 Spalten ab 1280px, nur das Raster scrollt). Die Kacheln sind bewusst kompakt und zeigen nur:
   - einen kleinen **Farbstein** Weiß/Schwarz, ohne „mit“ und ohne „Entwurf“,
@@ -104,7 +104,7 @@ Wunsch des Nutzers: Ein Opening „perfektionieren“, also jede Variante einmal
 ### 4.8 Zuletzt geübt und Wiederholung ✅
 - **Zuletzt geübt:** Für jedes Opening und jede Variation wird angezeigt, wann sie zuletzt geübt wurde, als „heute“, „gestern“, „vor 3 Tagen“, „vor 2 Wochen“ oder „noch nie geübt“ (Startseite, Opening-Seite, Trainingsseite). Gezählt wird jeder abgeschlossene Durchgang in jedem Modus. Nach mehr als 14 Tagen erscheint der Hinweis „auffrischen“.
 - **Heute fällig (verteilte Wiederholung):** Jede gespielte Variation bekommt einen nächsten Termin. Stufen 1, 3, 7, 14, 30, 60, 120 Tage. Fehlerfrei: eine Stufe hoch; 1–2 Fehler oder Tipps: Stufe bleibt; mehr Fehler: zurück auf 1 Tag.
-- Die Startseite zeigt, wie viele Linien heute fällig sind. „Wiederholen“ spielt jede fällige Variation **genau einmal** in zufälliger Reihenfolge, mit verborgenem Titel.
+- Wie viele Linien heute fällig sind, zeigen der Tab „Wiederholen“ (Zähler am Reiter) und die Kacheln (abgelöst: Anzeige oben auf der Startseite, V1). „Wiederholen“ spielt jede fällige Variation **genau einmal** in zufälliger Reihenfolge, mit verborgenem Titel.
 
 ### 4.9 Lernprinzipien (warum diese Modi)
 Die Modi folgen bewährten Lerntechniken. Neue Funktionen sollen mindestens eine davon stärken:

@@ -70,7 +70,7 @@ Zusätzlich (seit 19.12.2026) werden die **Pläne** geprüft:
 
 ---
 
-### 9.5 CI/CD-Pipeline 🟡 (Tasks K1–K9; K0–K5 und K8 ✅, K6 Aufräumen/Branch-Schutz, K7 Deploy und K9 ⬜)
+### 9.5 CI/CD-Pipeline 🟡 (Tasks K1–K9; K0–K5, K8 und K9 ✅, K6 Aufräumen offen, K7 Deploy auf Hold)
 - Jede Änderung läuft auf GitHub durch eine Pipeline: Tests mit Coverage-Ratsche (Abdeckung sinkt nie, neuer Code ≥ 80 %), Typen, Build, `validate`, Sicherheit (CodeQL, gitleaks, pip-audit, npm audit), Codequalität (ruff, ESLint, Prettier, Duplikate, toter Code), Rauchtest im Browser, Docker-Image mit Scan.
 - Stufenweise Strenge (Entscheidung des Nutzers, 21.12.2026): Tests, Build, Typen, Sicherheit und `validate` blockieren sofort; Qualitäts-Checks zuerst als Warnung, nach dem Aufräumen (K6) ebenfalls blockierend. Das Repo ist öffentlich. Deploy-Ziel noch offen.
 - **Laufzeit (K8, 21.12.2026):** Der Server-Test läuft parallel (`pytest-xdist`, Zeit-Tests einzeln) und entfällt bei reinen Oberflächen- oder Doku-Änderungen (Job „Server betroffen?“); auf `main` und im Zweifel läuft er immer. Vorher 10 bis 17 Minuten, jetzt rund 5. Weitere Beschleunigung: K9.
@@ -81,10 +81,9 @@ Zusätzlich (seit 19.12.2026) werden die **Pläne** geprüft:
 - Auswertungen frei filterbar (Zeitkontrollen in jeder Kombination, Zeitraum, Farbe, Opening): Openings und Winrate, Zugklassen (volle Skala mit eigenen Regeln), Taktik-Motive, Endspiele, Bauernstruktur, Entwicklung, Zeitnot. Ergebnis: Insights-Seite mit Drill-down, Taktik-Puzzles (Musterstellungen, dann eigene Partien) und KI-Coach.
 - **Umgesetzt (L1–L3, in `main`):** DuckDB-Sternschema im Paket `backend/opening_trainer/warehouse/` (`raw_game` je Plattform und Partie-ID, `fact_game` je `(user_id, game_key)`, Dimensionen wie `dim_user`, `dim_time_control`), lokaler Nutzer, Import der chess.com-Partien und Züge (L1); Lichess-Import (NDJSON) und PGN-Upload `POST /api/warehouse/upload` mit eigenem, größerem Body-Limit (L2); Insights-API `/api/insights/openings` und `/api/insights/winrate` (Winrate nach Opening, Farbe, Zeitkontrolle, Elo-Abstand, Wochentag, Uhrzeit, Länge, Zeitraum; Konto per Parameter geprüft, ungültige Werte 422) (L3). Noch nicht da: Analyse-Worker, Zugklassen, Motive, Endspiele, Insights-Seite, Puzzles, KI-Coach (L4–L11).
 
-### 9.7 Nutzer und Login 🟡 (Tasks M1–M6; M1 ✅, M2–M6 ⬜)
-- Lokal ohne Login (automatischer lokaler Nutzer), auf dem Server mit Konten; Konten und Fortschritt in SQLite, auf dem Server später Postgres.
-- Anmeldung in Stufen: E-Mail und Passwort (argon2id, Sitzung per HttpOnly-Cookie), dann Passkeys, mit Mailversand Magic-Link und Passwort zurücksetzen. Export und Löschen aller Daten eines Nutzers.
-- **Umgesetzt (M1, in `main`):** Nutzermodell in SQLite (SQLAlchemy, Alembic) im Paket `backend/opening_trainer/accounts/`, Modus über `OPENING_TRAINER_MODE` = `local` (Standard, ohne Login, automatischer lokaler Nutzer) oder `server`; verknüpfte Plattform-Konten. Lokal startet die App nur auf Loopback; für `--host 0.0.0.0` braucht es `OPENING_TRAINER_ALLOW_REMOTE=1` (im Docker-Image gesetzt). Im Server-Modus sind nur Oberfläche, `/healthz` und `/api/auth/*` öffentlich, alles andere verlangt eine Anmeldung. Login, Sitzungen, Passkeys, Mail, Export/Löschen (M2–M6) sind offen.
+### 9.7 Nutzer und Login – gestrichen
+- **Login gestrichen (Tom, 21.12.2026):** Es gibt keine weiteren Login-Funktionen (keine Daten je Nutzer, keine Passkeys, kein Mailversand, kein Konto-Export oder -Löschen). Die App ist local-first ohne Anmeldung (9.1).
+- **Vorhanden in `main`:** Das Nutzermodell und der Login mit E-Mail und Passwort aus M1/M2 (Paket `backend/opening_trainer/accounts/`, Login-Seite, Modus `OPENING_TRAINER_MODE` = `local` als Standard oder `server`). Lokal ändert das nichts. Ob dieser Code entfernt wird, ist offen (Entscheidung Tom).
 
 ## 12. Nächste Schritte (Vorschlag)
 

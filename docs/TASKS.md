@@ -100,7 +100,7 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | K6 | Bestand aufräumen, Warnungen scharf schalten, Branch-Schutz für `main` | K1–K5 | M | 🟡 Branch-Schutz und Dependabot-Auto-Merge ✅ (21.12.2026); offen: Bestand aufräumen (ruff/eslint) und Warnungen scharf schalten |
 | K7 | Deploy-Ziel, Staging und CD (Entscheidungsvorlage für Tom) | K5, P1 | M | ⏸ auf Hold, **zuständig: Sejat** (Vorlage `docs/betrieb/k7-deploy-vorlage.md`; offen: Anbieter, Budget, Domain, Analyse auf dem Server) |
 | K8 | Server-Test schneller: parallel (pytest-xdist), bei reinen Oberflächen- und Doku-Änderungen übersprungen | K1 | S | ✅ (21.12.2026, PR #14) |
-| K9 | Server-Test weiter beschleunigen: Eröffnungsbuch und Inhalte nur einmal laden, langsamste Testdateien prüfen | K8 | S | ⬜ |
+| K9 | Server-Test weiter beschleunigen: Eröffnungsbuch und Inhalte nur einmal laden, langsamste Testdateien prüfen | K8 | S | ✅ (21.12.2026; seriell 159 s → 53 s, Server-Test auf GitHub 2:46 min) |
 | **L** | **Runde 6: Daten-Warehouse und Insights (21.12.2026)** | | | |
 | L1 | ⚠ Warehouse (DuckDB): Schema, lokaler Nutzer, Import der chess.com-Partien und Züge | – | L | ✅ |
 | L2 | Lichess-Import und PGN-Upload ins Warehouse | L1 | M | ✅ |
@@ -114,13 +114,9 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | L9 | Insights-Seite mit Filtern und Drill-down bis zur Stellung | L3 | L | ✅ |
 | L10 | Taktik-Puzzles: Themen mit erklärten Musterstellungen, dann dasselbe Thema in den eigenen Partien | L6, L9 | L | ⬜ |
 | L11 | KI-Coach: Auswertungen als Kontext für den KI-Chat | L3, L6 | M | ⬜ |
-| **M** | **Runde 6: Nutzer und Login (21.12.2026, nach L3)** | | | |
+| **M** | **Runde 6: Nutzer und Login – Login gestrichen (Tom, 21.12.2026); M1, M2, M2b liegen als Code in `main`, ob er entfernt wird, ist offen** | | | |
 | M1 | ⚠ Nutzermodell in SQLite (SQLAlchemy, Alembic), Modus lokal/Server, verknüpfte Konten | L1 | M | ✅ |
 | M2 | Login mit E-Mail und Passwort, Sitzung per Cookie | M1 | M | ✅ |
-| M3 | Fortschritt, eigene Linien und Partien je Nutzer; Übernahme der bisherigen Daten | M1 | M | ⬜ |
-| M4 | Passkeys als zusätzliche Anmeldeart | M2 | M | ⬜ |
-| M5 | Mailversand: Passwort zurücksetzen, Magic-Link | M2 | M | ⬜ |
-| M6 | Konto exportieren und löschen (DSGVO) | M3 | S | ⬜ |
 | **N** | **Runde 7: Design vereinheitlichen (21.12.2026)** | | | |
 | N1 | Komponenten vereinheitlichen: Buttons, Karten, Eingabefelder, Abstände, Farben aus einer Quelle | J5 | M | ✅ |
 | N2 | Seitenwechsel und Seitenanimationen einheitlich und ruhig | N1 | M | ✅ |
@@ -146,7 +142,7 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | P7 | Lizenz-Seite in der App, Quellcode-Link des ausgelieferten Commits, Lizenzprüfung aus der SBOM | K0, K5 | S | ✅ |
 | P8 | Postgres-Umzug mit Zählprüfung | M1, K7 | M | ⬜ |
 | P9 | Ein Client für chess.com und Lichess: Sperre, Token-Bucket, Backoff, Circuit-Breaker | – | S | ✅ |
-| P10 | Aufbewahrung und Löschkonzept (Fristen, nächtliche GC, DuckDB-CHECKPOINT) | M6, P5 | S | ⬜ |
+| P10 | Aufbewahrung und Löschkonzept (Fristen, nächtliche GC, DuckDB-CHECKPOINT) | P5 | S | ⬜ |
 | P11 | Meine Partien liest aus dem Warehouse (ein Datenweg) | L1, L2 | M | ⬜ |
 | P12 | ⚠ Spike: Engine-Durchsatz und Kosten (WASM über Node gegen natives Stockfish) | – | S | ✅ (Bericht `docs/spikes/p12-engine.md`) |
 | P13 | Admin-CLI und Widerspruch Dritter (Sperrliste von Plattform-Namen) | M1 | S | ⬜ |
@@ -161,13 +157,16 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | Q8 | Zeitmanagement-Profil (Bedenkzeit gegen Kritikalität) | L4, L8 | S | ⬜ |
 | **U** | **Runde 8: Opening-Puzzles (21.12.2026)** | | | |
 | U1 | Opening-Puzzles: Openings wählen, mitten im Opening 2–3 Buchzüge finden | C1 | L | ✅ |
+| **V** | **Runde 9: Verschlankung, Tab für Tab (21.12.2026, Arbeitsliste [VERSCHLANKUNG.md](VERSCHLANKUNG.md))** | | | |
+| V1 | Tab „Openings“: KPI-Leiste (Heute fällig, Weiter mit, Opening-Elo, Neu lernen) aus dem Repo entfernen, Suche und Kacheln rücken nach oben | – | S | ✅ (21.12.2026); offen: V1.3 |
+| V2–V6 | Tabs Wiederholen, Perfektionieren, Puzzles, Gegen Maia, Insights; danach Tab-Folge | V1 | – | ⬜ noch nicht besprochen |
 
 **Runde 6, Reihenfolge und was parallel geht** (Stand 21.12.2026):
 - **Welle 1, parallel:** K1, K2, K3 (je eine eigene Workflow-Datei), L1.
 - **Welle 2:** K4, K5 (nach K1); L2, L3, L4 (nach L1).
 - **Welle 3:** L5, L7, L8 (nach L4); L9 (nach L3); M1 (nach L1, Login erst, wenn die Daten stehen).
-- **Welle 4:** L6; M2, M3; K6.
-- **Welle 5:** L10, L11; M4, M5, M6.
+- **Welle 4:** L6; M2; K6.
+- **Welle 5:** L10, L11.
 - **Runde 7:** O1, O2, O4 und K0 laufen parallel; O3 nach L1 (beide ändern `app.py`). P12 vor L4, P3 vor L4 im Server-Modus. N1 nach O1/O2 (gleiche Seiten) und, N2 nach N1; beide vor L9, damit die Insights-Seite gleich die einheitlichen Komponenten nutzt.
 
 **Runde 3, empfohlene Reihenfolge und was parallel geht** (Stand 19.12.2026):
@@ -1015,6 +1014,8 @@ Ableitungen (Winrates, Quoten) sind Views oder Abfragen, keine gespeicherten Zah
 ---
 
 ## M: Runde 6, Nutzer und Login (21.12.2026, nach L3)
+**Login gestrichen (Tom, 21.12.2026):** Alle weiteren Login-Arbeiten (Daten je Nutzer, Passkeys, Mailversand, Konto exportieren und löschen) sind gestrichen, ihre Branches gelöscht. M1, M2 und M2b sind schon in `main` und bleiben als Beschreibung des vorhandenen Codes stehen, bis entschieden ist, ob der Code entfernt wird.
+
 **Entscheidungen (21.12.2026):** Lokal läuft die App weiter **ohne Login** mit einem automatischen lokalen Nutzer; auf einem Server mit Konten. Anmeldung **hybrid in Stufen:** zuerst E-Mail und Passwort, dann Passkeys als zusätzliche Anmeldeart, mit Mailversand auch Magic-Link und Passwort zurücksetzen; ein Konto kann mehrere Anmeldearten haben. Die Login-Seite bietet „Mit Passkey anmelden“ oder E-Mail und Passwort. Zuerst die Datenbank, dann der Login.
 
 ### M1 ⚠ Nutzermodell
@@ -1027,21 +1028,6 @@ Ableitungen (Winrates, Quoten) sind Views oder Abfragen, keine gespeicherten Zah
 - Login-Seite im Design der App.
 - **Fertig, wenn** Tests Anmeldung, Abmeldung, falsches Passwort, Ratenbegrenzung und CSRF abdecken.
 
-### M3 Daten je Nutzer, Übernahme
-- Fortschritt (I10), eigene Linien (I6), Maia-Partien und chess.com-Daten je Nutzer; bisheriges `data/progress.json` und die Caches gehen an den lokalen Nutzer; beim ersten Login auf dem Server wird der Fortschritt aus dem Browser übernommen.
-- **Fertig, wenn** zwei Nutzer auf einem Server getrennte Daten sehen und nichts vom bisherigen Fortschritt verloren geht.
-
-### M4 Passkeys
-- WebAuthn (`py_webauthn` im Backend, Browser-API im Frontend); Passkey in den Kontoeinstellungen hinzufügen und entfernen; Anmeldung ohne Passwort.
-- **Fertig, wenn** Anmeldung per Passkey in Chrome und Safari klappt.
-
-### M5 Mailversand
-- Versand über SMTP (Zugang als Umgebungsvariable); Passwort zurücksetzen und Magic-Link mit kurzlebigen Einmal-Token.
-- **Fertig, wenn** beide Abläufe mit einem Test-Mailserver getestet sind.
-
-### M6 Konto exportieren und löschen
-- Export aller Daten eines Nutzers als JSON/ZIP; Löschen entfernt alle Zeilen mit seiner `user_id` aus SQLite und Warehouse (geteilte Bewertungen in `fact_eval` bleiben, sie enthalten keine Personendaten).
-- **Fertig, wenn** nach dem Löschen keine Zeile mit der `user_id` mehr existiert.
 
 ---
 
@@ -1063,7 +1049,7 @@ Ableitungen (Winrates, Quoten) sind Views oder Abfragen, keine gespeicherten Zah
 ---
 
 ## Nachträge aus dem Architektur-Review (21.12.2026)
-Ein kritisches Review der Gruppen K, L und M hat Lücken gefunden. Diese Punkte gelten zusätzlich zu den Task-Texten oben:
+Ein kritisches Review der Gruppen K, L und M hat Lücken gefunden (M3–M6 seit 21.12.2026 gestrichen). Diese Punkte gelten zusätzlich zu den Task-Texten oben:
 - **L1:** Alle neuen Endpunkte hängen an einer Abhängigkeit `current_user()` (lokal: lokaler Nutzer, später M1); Konten nur über `account_id`, die dem Nutzer gehören muss (kein IDOR). Master der `user_id` ist SQLite/Postgres, `dim_user` nur Spiegel; die lokale UUID steht in `data/local-user.json`. `raw_game` eindeutig über `(platform, platform_game_id)` ohne `user_id`, `fact_game` über `(user_id, game_key)`; nur Standardschach ab Startstellung, Rest mit Status `skipped`. Alle Zeiten in UTC, Tageszeit über die Zeitzone des Nutzers.
 - **DuckDB:** Genau ein Prozess schreibt; Web-Prozess mit Threads und je einem Cursor, Warteschlange in SQLite/Postgres (P3), uvicorn mit einem Worker, bis P3 steht.
 - **L2:** PGN-Upload höchstens 20 MB bzw. 10.000 Partien, 600 Halbzüge je Partie, gestreamt geparst, kein ZIP; der Nutzer wählt seinen Spielernamen; Lichess als NDJSON-Stream mit `since`-Cursor, bei 429 eine Minute warten. Ratings nur je Plattform vergleichen.
@@ -1077,10 +1063,6 @@ Ein kritisches Review der Gruppen K, L und M hat Lücken gefunden. Diese Punkte 
 - **L11:** Im Kontext nur Kennzahlen und Partie-IDs, keine freien Texte aus PGN; im Server-Modus nur nach Einwilligung („geht an Anthropic“), Budget je Nutzer.
 - **M1:** `local` startet nur auf Loopback; `server` nur mit `PUBLIC_BASE_URL` (https), Secret, Hosts ohne `*`; öffentlich sind nur SPA, `/api/auth/*`, `/healthz`. Migrationen in der CI gegen SQLite und Postgres.
 - **M2:** Im Server-Modus verlangt jede schreibende Anfrage `Origin` oder `Sec-Fetch-Site: same-origin`. Cookie `__Host-session`, neue Sitzungs-ID nach Login, nur Hash gespeichert, Ablauf 1/30/90 Tage, „Überall abmelden“. Gleiche Antwort und Laufzeit, ob die E-Mail existiert. Ratenbegrenzung in der Datenbank. Passwort ≥ 12 Zeichen ohne Komplexitätsregeln. Registrierung auf dem Server geschlossen, bis M5 steht.
-- **M3:** Fortschritt mit Revision (ETag), Konflikte zusammenführen; Übernahme beim ersten Login nur nach Rückfrage; eigene Linien je `user_id` statt global.
-- **M4:** Challenge serverseitig, einmalig, 5 min; `residentKey` und `userVerification` required; letzte Anmeldeart nicht entfernbar; CI-Test mit virtuellem Authenticator.
-- **M5:** Links nur aus `PUBLIC_BASE_URL`; der Link öffnet eine Seite, erst ein Klick löst ein (Mailscanner); Token 32 Byte, als Hash, 15/30 min; Reset beendet alle Sitzungen; E-Mail-Bestätigung bei der Registrierung.
-- **M6:** Löschen per Tombstone, Warehouse asynchron mit `CHECKPOINT`; der Test prüft alle Tabellen mit `user_id` über `information_schema` und alle Dateiablagen; Löschen nur nach erneuter Anmeldung.
 - **K1:** Engine im Backend-Job installiert, `pytest -rs` (umgesetzt). **K6:** Branch-Schutz heißt: Vorschau-Branch per Pull Request nach `main` (CLAUDE.md und ANFORDERUNGEN 11 dann anpassen).
 
 ## O: Runde 7, Funde aus den Audits (21.12.2026)
@@ -1107,7 +1089,7 @@ Drei Prüfungen haben A–J gegen den Code abgeglichen. Alle Tasks sind im Kern 
 ### Notizen zum Merge vom 21.12.2026 (vorschau/2026-12-21-d → `main`)
 - **M1:** Lokal startet die App nur noch auf Loopback; für `--host 0.0.0.0` braucht es `OPENING_TRAINER_ALLOW_REMOTE=1` (im Docker-Image gesetzt). Im Server-Modus sind nur Oberfläche, `/healthz` und `/api/auth/*` öffentlich.
 - **L2/O3:** Body-Limit für `/api/warehouse/upload` auf 21 MB angehoben (Upload erlaubt 20 MB). Upload ohne `TimeControl` hat die Zeitklasse `unknown`; Lichess-Klassen stehen in `dim_time_control.platform_class`.
-- **Für M2/M3 offen (aus M1):** Login-Endpunkte, Cookie-Flags, `last_seen_at`, Origin-Pflicht bei schreibenden Anfragen im Server-Modus, Daten (`progress.json`, eigene Linien, chess.com-Endpunkte) je `user_id`, `import_after_sync` mit dem angemeldeten Nutzer, Migrationen gegen Postgres in der CI.
+- **Für M2 offen (aus M1):** in M2/M2b erledigt; der Teil zu M3 (Daten je `user_id`) ist mit dem Login gestrichen. Achtung: `import_after_sync` schreibt Partien weiter dem lokalen Nutzer zu.
 - **Aufräumen später:** `warehouse/ingest.py` (L2) und `importer.py` (L1) zusammenlegen.
 
 ### Notizen zum Merge vom 21.12.2026 (vorschau/2026-12-21-e → `main`, cb3b7eb)
@@ -1148,7 +1130,7 @@ Gefunden beim Zusammenführen von M2, P4, P7, P9, N3, L9 und beim Abschluss von 
 | L4c | ⚠ Server-Modus: Worker als eigener Prozess trotz DuckDB-Einzelschreiber (Lese-Snapshot oder alle Schreibvorgänge als Jobs); vorhandene Lichess-Bewertungen übernehmen; Kontingent je Nutzer | L4, P3 | M | ⬜ |
 | L12 | `ingest.py` und `importer.py` zusammenführen (ein Importweg); öffentliche Warehouse-Prüffunktion für `/readyz` (P4) | L2, P4 | S | ⬜ |
 | M2b | Login-Nachträge: Proxy-Header (echte Client-IP für Rate-Limit), Aufräumen abgelaufener Sitzungen, „Überall abmelden“, E2E-Test im Server-Modus | M2 | S | ✅ |
-| N3b | Letzte Breakpoints vereinheitlichen: AppBar 900 → 1024 oder 760, Meine Partien 960 → 1024 | N3 | S | ⬜ |
+| N3b | Letzte Breakpoints vereinheitlichen: AppBar 900 → 1024 oder 760, Meine Partien 960 → 1024 | N3 | S | ✅ (21.12.2026; AppBar und Insights 1023, Taktik 760, Hilfe 599; „Meine Partien 960“ gab es nicht mehr) |
 | L5b | Schwellen der Zugklassen entscheiden: 10/20/30 Prozentpunkte (heute, wie I9) oder 5/10/15 wie Lichess; danach Analyse-Seite und Warehouse gemeinsam umstellen und `CLASSIFY_VERSION` hochzählen | L5 | S | ✅ chess.com-Schwellen 5/10/20 (Entscheidung Tom 21.12.2026, Regelversion c2) |
 | L5c | Plausibilität der Zugklassen an 200 echten Partien mit nativem Stockfish messen (Brillant < 0,5 %, Patzer 1–5 %); Testvektoren nach `frontend/src/lib/` als gemeinsame Quelle mit I9 | L5 | S | ⬜ |
 | L9c | „Durchgehen“ aus der Partienliste: Züge je `game_key` per API, Analyse-Seite lädt eine Partie per Kennung (`#/analyse/<key>`) mit Zugklassen aus L5 | L5, L9b | M | ✅ |
@@ -1156,3 +1138,16 @@ Gefunden beim Zusammenführen von M2, P4, P7, P9, N3, L9 und beim Abschluss von 
 | L13 | Insights-Oberfläche für L6–L8: Tabs „Taktik“ (Motive verpasst/zugelassen je 100 Partien), „Endspiele“ (Score, Verwertung, Halten je Typ), „Struktur“ (Merkmale, Strukturtypen, Entwicklung) und „Zeit“ (Phasen, Buch, Fehlerquote in Zeitnot) mit den vorhandenen Filtern | L6, L7, L8 | L | ✅ |
 | L6b | Präzision und Trefferquote der Taktik-Motive messen (30 markierte Stellungen je Motiv, z. B. aus der Lichess-Puzzle-Datenbank, Q5); Ziel Präzision ≥ 80 %, Trefferquote ≥ 60 % | L6, Q5 | M | ✅ (Überlastung nur 10 % Trefferquote, dokumentiert) |
 | L14 | Worker-Durchgänge als benannte Konstanten statt Nummern (1/2 Engine, 3 Zugklassen+Motive, 4 Endspiele, 5 Struktur) und eine Registry für Durchgänge ohne Engine, damit neue Auswertungen nicht `_chunk`, CLI und Neustart-Jobs einzeln anfassen | L5–L8 | S | ✅ |
+
+## Freilauf 21.12.2026 abends: Welle und Funde
+
+**Welle (parallel):** K9, N3b, V1 (dazu M3, M5 und begonnen M4, M6: alle gestrichen, siehe Gruppe M). **Bewusst zurückgestellt:**
+- **K6 (Bestand aufräumen, Warnungen scharf):** berührt fast alle Dateien; erst, wenn K9, N3b, N3d und V1 in `main` sind, sonst Konflikte auf jedem Branch.
+- **L10, L11:** warten auf die Verschlankung von Puzzles (V4) und Insights (V6), damit keine Funktion gebaut wird, die danach gestrichen wird.
+
+| Nr | Aufgabe | Abh. | Größe | Status |
+|---|---|---|---|---|
+| K6b | Dependabot: TypeScript-Major-Sprünge ignorieren, solange typescript-eslint und svelte-check TypeScript 7 nicht unterstützen (PR #10 scheitert an `npm ERESOLVE`); danach PR #10 schließen | K6 | S | ✅ (21.12.2026); PR #10 danach schließen |
+| K10 | Alte Agenten-Worktrees aufräumen: rund 50 Worktrees unter `.claude/worktrees/`, alle sauber und in `main`; `git worktree remove` und zugehörige lokale Branches löschen (nur auf Anweisung des Nutzers) | – | S | ⬜ |
+| N3c | Tableiste zwischen 760 und 1023 px: Sie scrollt waagerecht mit versteckter Scrollleiste, bei 768 px sind „Gegen Maia“ und „Insights“ nicht zu sehen. Entscheidung Tom: Menü-Button schon unter 1024 px oder Verlauf am Rand als Hinweis auf weitere Tabs | N3b | S | ❓ |
+| N3d | Menü-Button unter 760 px kürzt „Openings“ zu „Ope…“; Beschriftung muss vollständig passen | N3b | S | ✅ (21.12.2026; unter 600 px Streak und Hilfe im Menü-Panel; gemessen 320–600 px ohne Überlauf) |

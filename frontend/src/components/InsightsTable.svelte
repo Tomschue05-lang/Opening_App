@@ -228,7 +228,7 @@
     min-width: 1.75rem;
     text-align: left;
   }
-  @media (max-width: 899px) {
+  @media (max-width: 1023px) {
     .wide {
       display: none;
     }
