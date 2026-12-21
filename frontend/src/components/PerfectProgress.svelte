@@ -3,42 +3,21 @@
   // (gefüllt = in dieser Sitzung perfekt, Ring = schon früher perfekt, grau = offen).
   // Die aktuelle Variante wird bewusst nicht markiert, sonst verriete ihre Stelle den Titel.
   import type { DotState } from '../lib/perfect-core';
+  import CardHead from './CardHead.svelte';
 
   let { dots, fresh }: { dots: { key: string; state: DotState }[]; fresh?: string } = $props();
   const done = $derived(dots.filter((d) => d.state === 'now').length);
 </script>
 
-<header class="phead">
-  <div class="pline">
-    <span>Perfekt</span>
-    <span class="pcount">{done} / {dots.length}</span>
-  </div>
+<CardHead label="Perfekt" count="{done} / {dots.length}">
   <ol class="dots" aria-label="{done} von {dots.length} Varianten in dieser Sitzung perfekt">
     {#each dots as d (d.key)}
       <li class={d.state} class:fresh={d.key === fresh && d.state === 'now'} aria-hidden="true"></li>
     {/each}
   </ol>
-</header>
+</CardHead>
 
 <style>
-  .phead {
-    display: grid;
-    gap: 0.5rem;
-    padding: 0.875rem 1rem 0.75rem;
-    border-bottom: 1px solid var(--line);
-  }
-  .pline {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    font-size: var(--t-xs);
-    color: var(--mute);
-  }
-  .pcount {
-    font-weight: 600;
-    color: var(--ink);
-    font-variant-numeric: tabular-nums;
-  }
   .dots {
     list-style: none;
     margin: 0;
@@ -53,8 +32,8 @@
     border-radius: 50%;
     background: var(--line);
     transition:
-      background 0.3s ease,
-      box-shadow 0.3s ease;
+      background-color var(--dur-3) var(--ease-out),
+      box-shadow var(--dur-3) var(--ease-out);
   }
   .dots li.before {
     background: transparent;
@@ -64,7 +43,7 @@
     background: var(--good);
   }
   .dots li.fresh {
-    animation: dot-pop 0.45s var(--spring);
+    animation: dot-pop var(--dur-4) var(--spring);
   }
   @keyframes dot-pop {
     from {

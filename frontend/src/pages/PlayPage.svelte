@@ -23,6 +23,11 @@
   import { openAnalysis } from '../lib/analysis-game';
   import OpeningPicker from '../components/OpeningPicker.svelte';
   import PillTabs from '../components/PillTabs.svelte';
+  import CoachBubble, { type CoachKind } from '../components/CoachBubble.svelte';
+  import MoveTable, { type MoveCell, type MoveRow } from '../components/MoveTable.svelte';
+  import BoardNav from '../components/BoardNav.svelte';
+  import SideCard from '../components/SideCard.svelte';
+  import CardHead from '../components/CardHead.svelte';
 
   /** Wertung (D5): Elo berechnen und speichern, Ergebnis anzeigen. Nur bei regulär beendeten Partien (nicht bei „Aufgeben“) und nur, wenn Stockfish die Endstellung bewerten konnte. */
   let rated = $state<GameResultData | null>(null);
@@ -100,8 +105,7 @@
 
   // ---------- Partie ----------
   type Phase = 'setup' | 'play' | 'eval' | 'result';
-  interface Cell {
-    san: string;
+  interface Cell extends MoveCell {
     mark: 'rep' | 'book' | null;
   }
   let phase = $state<Phase>('setup');
@@ -339,9 +343,9 @@
     };
   });
   const rows = $derived.by(() => {
-    const out: { no: number; w?: Cell; b?: Cell }[] = [];
+    const out: MoveRow<Cell>[] = [];
     sans.forEach((san, i) => {
-      const cell: Cell = { san: de(san), mark: isMine(i) ? markOf(line, i) : null };
+      const cell: Cell = { san: de(san), i, mark: isMine(i) ? markOf(line, i) : null };
       if (i % 2 === 0) out.push({ no: i / 2 + 1, w: cell });
       else if (out.length && !out[out.length - 1].b && out[out.length - 1].no === (i + 1) / 2) out[out.length - 1].b = cell;
       else out.push({ no: (i + 1) / 2, b: cell });
@@ -357,7 +361,7 @@
   function reasonText(r?: EndReason) {
     return r === 'theory' ? 'Die Theorie ist zu Ende.' : r === 'mate' ? 'Matt.' : r === 'draw' ? 'Remis.' : r === 'limit' ? `Nach ${MAX_PLIES} Halbzügen beendet.` : '';
   }
-  const coach = $derived.by(() => {
+  const coach = $derived.by((): { kind: CoachKind; title: string; text: string } => {
     if (error) return { kind: 'bad', title: 'Fehler', text: error };
     if (phase === 'eval') return { kind: 'info', title: 'Stellung wird bewertet …', text: '' };
     if (phase === 'result') return { kind: 'done', title: 'Partie beendet', text: reasonText(result?.reason) };
@@ -369,17 +373,8 @@
     }
     return { kind: 'info', title: busy ? 'Gegner denkt …' : de(sans[i]), text: busy ? '' : 'Du bist am Zug' };
   });
-  const ICON: Record<string, string> = {
-    good: 'M4.5 8.2l2.3 2.3 4.7-4.9',
-    bad: 'M5.3 5.3l5.4 5.4M10.7 5.3l-5.4 5.4',
-    info: 'M8 7.4v4M8 4.9v.1',
-    done: 'M8 3.6l1.3 2.8 3 .4-2.2 2.1.6 3L8 10.4l-2.7 1.5.6-3-2.2-2.1 3-.4z',
-  };
-  const NAV = {
-    flip: 'M5 3v10M2.75 10.75 5 13l2.25-2.25M11 13V3M8.75 5.25 11 3l2.25 2.25',
-    soundOn: 'M2.5 6.25h2.25L8 3.5v9L4.75 9.75H2.5zM10.75 5.75a3.25 3.25 0 0 1 0 4.5M12.5 4a5.75 5.75 0 0 1 0 8',
-    soundOff: 'M2.5 6.25h2.25L8 3.5v9L4.75 9.75H2.5zM10.5 6.25l3.5 3.5M14 6.25l-3.5 3.5',
-  };
+  // Symbol „Repertoire-Zug“ (Haken wie auf dem Brett)
+  const OK = 'M4.5 8.2l2.3 2.3 4.7-4.9';
   const theoryText = $derived.by(() => {
     const r = result;
     if (!r) return '';
@@ -397,7 +392,7 @@
 
 {#if phase === 'setup'}
   <div class="setup">
-    <h1 class="sr">Gegen Maia</h1>
+    <h1 class="sr-only">Gegen Maia</h1>
 
     {#if statusErr}
       <ErrorNotice text={statusErr} onretry={() => { statusErr = ''; loadOpenings(); refresh(); }} />
@@ -455,7 +450,7 @@
       <h2 class="title">Gegen Maia, {elo}</h2>
       <p class="intro">Der Gegner {modeText}. Keine Hilfen: Nach jedem Zug zeigt nur ein Symbol, ob er Theorie war.</p>
       <ul class="legend">
-        <li><span class="lgd good"><svg viewBox="0 0 16 16"><path d={ICON.good} /></svg></span> Repertoire-Zug</li>
+        <li><span class="lgd good"><svg viewBox="0 0 16 16"><path d={OK} /></svg></span> Repertoire-Zug</li>
         <li><span class="lgd"><svg viewBox="0 0 16 16"><path d={BOOK} /></svg></span> anderer Buchzug</li>
       </ul>
       {#if phase === 'result' && rated}
@@ -476,62 +471,40 @@
     </aside>
 
     <div class="center">
-      <div class="coach {coach.kind}" aria-live="polite">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d={ICON[coach.kind]} /></svg></span>
-        <div class="txt"><p><b>{coach.title}</b>{#if coach.text}<span class="lead">{coach.text}</span>{/if}</p></div>
-        {#if error}<button class="sm retry" onclick={retry}>Nochmal versuchen</button>{/if}
-      </div>
+      <CoachBubble kind={coach.kind} title={coach.title} lead={coach.text} live>
+        {#snippet action()}
+          {#if error}<button class="sm" onclick={retry}>Nochmal versuchen</button>{/if}
+        {/snippet}
+      </CoachBubble>
       <div class="bwrap">
         <Board {...board} orientation={flipped ? (mySide === 'w' ? 'black' : 'white') : myColor} {onmove} />
       </div>
     </div>
 
     <section class="right">
-      <div class="card">
-        <div class="panelin">
-          <header class="phead">
-            <div class="pline">
-              <span class="plabel">Eröffnung</span>
-              <span class="pcount">{Math.ceil(sans.length / 2)}. Zug</span>
-            </div>
-            <OpeningName moves={sans} ply={sans.length} />
-          </header>
-          <div class="scroll">
-            <ol class="mtable" aria-label="Gespielte Züge">
-              {#each rows as r}
-                <li>
-                  <span class="no">{r.no}.</span>
-                  {#each [r.w, r.b] as m}
-                    {#if m}
-                      <span class="mv">
-                        {m.san}
-                        {#if m.mark === 'rep'}<svg class="mk good" viewBox="0 0 16 16" aria-label="Repertoire-Zug"><path d={ICON.good} /></svg>
-                        {:else if m.mark === 'book'}<svg class="mk book" viewBox="0 0 16 16" aria-label="Buchzug"><path d={BOOK} /></svg>{/if}
-                      </span>
-                    {:else}
-                      <span class="mv empty">{r === rows[0] && !r.w ? '…' : ''}</span>
-                    {/if}
-                  {/each}
-                </li>
-              {:else}
-                <li class="none"><span class="no">1.</span><span class="wait">{turnColor === 'white' ? 'Weiß beginnt' : 'Schwarz am Zug'}</span></li>
-              {/each}
-            </ol>
-          </div>
+      <SideCard>
+        <OpeningName moves={sans} ply={sans.length} />
+        <CardHead label="Eröffnung" count="{Math.ceil(sans.length / 2)}. Zug" />
+        <div class="scroll">
+          <MoveTable {rows} empty={turnColor === 'white' ? 'Weiß beginnt' : 'Schwarz am Zug'}>
+            {#snippet after(m)}
+              {#if m.mark === 'rep'}<svg class="mk good" viewBox="0 0 16 16" aria-label="Repertoire-Zug"><path d={OK} /></svg>
+              {:else if m.mark === 'book'}<svg class="mk book" viewBox="0 0 16 16" aria-label="Buchzug"><path d={BOOK} /></svg>{/if}
+            {/snippet}
+          </MoveTable>
         </div>
-        <div class="navbar" role="toolbar" aria-label="Brett">
-          <button class="ib" aria-label="Brett drehen" title="Brett drehen" onclick={() => (flipped = !flipped)}><svg viewBox="0 0 16 16"><path d={NAV.flip} /></svg></button>
-          <button class="ib" aria-label={progress.settings.sound ? 'Ton aus' : 'Ton an'} title={progress.settings.sound ? 'Ton aus' : 'Ton an'} aria-pressed={progress.settings.sound} onclick={() => { progress.settings.sound = !progress.settings.sound; save(); if (progress.settings.sound) play('move'); }}><svg viewBox="0 0 16 16"><path d={progress.settings.sound ? NAV.soundOn : NAV.soundOff} /></svg></button>
-        </div>
-        <footer class="actions">
+        {#snippet nav()}
+          <BoardNav label="Brett" onflip={() => (flipped = !flipped)} sound />
+        {/snippet}
+        {#snippet actions()}
           {#if phase === 'result'}
             <button class="pri" onclick={again}>Nochmal</button>
             <button onclick={() => (phase = 'setup')}>Einstellungen</button>
           {:else}
             <button class="ghost" onclick={resign} disabled={phase === 'eval'}>Aufgeben</button>
           {/if}
-        </footer>
-      </div>
+        {/snippet}
+      </SideCard>
     </section>
    </div>
   </div>
@@ -539,8 +512,8 @@
 
 <style>
   .note {
-    margin: 0 0 1.5rem;
-    padding: 1rem 1.25rem;
+    margin: 0 0 var(--s-5);
+    padding: var(--s-4) 1.25rem;
     border-radius: var(--r-l);
     background: var(--panel);
     border: 1px solid var(--line);
@@ -556,14 +529,14 @@
     display: flex;
     align-items: center;
     gap: 0.625rem;
-    margin: 0 0 1.5rem;
+    margin: 0 0 var(--s-5);
     color: var(--mute);
   }
   .spin {
     width: 1rem;
     height: 1rem;
     border-radius: 50%;
-    border: 2px solid var(--line);
+    border: 0.125rem solid var(--line);
     border-top-color: var(--acc);
     animation: spin 0.8s linear infinite;
   }
@@ -571,14 +544,6 @@
     to {
       rotate: 360deg;
     }
-  }
-  .sr {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
   }
   /* Einrichtung: links Repertoire (innen scrollend), rechts die Karte „Partie“ mit Einstellungen und Start */
   .setup {
@@ -690,8 +655,8 @@
   .wrap {
     --side: clamp(15rem, 22vw, 23rem);
     --side-r: clamp(17rem, 24vw, 26rem);
-    --gap: clamp(1rem, 2vw, 2rem);
-    --coach: 4rem;
+    --gap: clamp(var(--s-4), 2vw, var(--s-6));
+    --coach: var(--s-7); /* Höhe der Sprechblase (CoachBubble) */
     --bs: max(18rem, min(calc(100dvh - 12rem), calc(100vw - var(--side) - var(--side-r) - 2 * var(--gap) - 8vw - 1.5rem)));
     min-width: 0;
     min-height: 0;
@@ -758,14 +723,14 @@
     }
   }
   .bwrap {
-    border-radius: 0 0 var(--r-s) var(--r-s);
+    border-radius: 0 0 var(--r-xs) var(--r-xs);
     overflow: hidden;
   }
   .who {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    margin: 0 0 0.5rem;
+    gap: var(--s-2);
+    margin: 0 0 var(--s-2);
     font-size: var(--t-s);
     color: var(--mute);
   }
@@ -777,10 +742,10 @@
   .title {
     font-size: clamp(1.5rem, 1.9vw, 1.875rem);
     line-height: 1.15;
-    margin: 0.5rem 0 0.25rem;
+    margin: var(--s-2) 0 var(--s-1);
   }
   .intro {
-    margin: 0 0 1rem;
+    margin: 0 0 var(--s-4);
     color: var(--mute);
     font-size: var(--t-base);
   }
@@ -789,7 +754,7 @@
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 0.5rem;
+    gap: var(--s-2);
     font-size: var(--t-base);
   }
   .legend li {
@@ -818,7 +783,7 @@
     stroke-linejoin: round;
   }
   .res {
-    margin-top: 1.5rem;
+    margin-top: var(--s-5);
     padding-top: 1.25rem;
     border-top: 1px solid var(--line);
   }
@@ -829,12 +794,12 @@
   .res dl {
     display: grid;
     gap: 0.125rem;
-    margin: 0 0 0.75rem;
+    margin: 0 0 var(--s-3);
   }
   .res dt {
     color: var(--mute);
     font-size: var(--t-xs);
-    margin-top: 0.5rem;
+    margin-top: var(--s-2);
   }
   .res dd {
     margin: 0;
@@ -851,132 +816,12 @@
     font-size: var(--t-xs);
   }
 
-  /* Sprechblase über dem Brett */
-  .coach {
-    display: flex;
-    gap: 0.75rem;
-    align-items: center;
-    height: var(--coach);
-    box-sizing: border-box;
-    overflow-y: auto;
-    padding: 0.5rem 0.875rem;
-    border-radius: var(--r-l) var(--r-l) 0 0;
-    background: var(--panel);
-    line-height: 1.3;
-  }
-  .coach.good,
-  .coach.done {
-    background: color-mix(in srgb, var(--badge-good) 22%, var(--bg));
-  }
-  .coach.bad {
-    background: color-mix(in srgb, var(--badge-bad) 16%, var(--bg));
-  }
-  .ico {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 50%;
-    background: var(--mute);
-  }
-  .ico svg {
-    width: 1rem;
-    height: 1rem;
-    fill: none;
-    stroke: var(--badge-ink);
-    stroke-width: 1.9;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .good .ico,
-  .done .ico {
-    background: var(--badge-good);
-  }
-  .bad .ico {
-    background: var(--badge-bad);
-  }
-  .txt p {
-    margin: 0;
-  }
-  .txt b {
-    margin-right: 0.5rem;
-  }
-  .txt .lead {
-    color: var(--mute);
-  }
-  .retry {
-    margin-left: auto;
-  }
-
-  /* Rechte Karte */
-  .card {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    contain: size;
-    background: var(--panel);
-    border-radius: var(--r-l);
-    overflow: hidden;
-  }
-  .panelin {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-  }
-  .phead {
-    display: grid;
-    gap: 0.375rem;
-    padding: 0.875rem 1rem 0.375rem;
-    border-bottom: 1px solid var(--line);
-  }
-  .pline {
-    display: flex;
-    justify-content: space-between;
-    font-size: var(--t-xs);
-    color: var(--mute);
-  }
-  .pcount {
-    font-weight: 600;
-    color: var(--ink);
-    font-variant-numeric: tabular-nums;
-  }
+  /* Rechte Karte (SideCard): Zugliste scrollt innen; Symbole hinter den eigenen Zügen */
   .scroll {
     flex: 1;
     min-height: 0;
     overflow-y: auto;
-    padding: 0.375rem 0.5rem;
-  }
-  .mtable {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    font-variant-numeric: tabular-nums;
-  }
-  .mtable li {
-    display: grid;
-    grid-template-columns: 2.5rem 1fr 1fr;
-    align-items: center;
-    min-height: 2.5rem;
-    font-size: var(--t-l);
-  }
-  .mtable li.none {
-    grid-template-columns: 2.5rem 1fr;
-    color: var(--mute);
-    font-size: var(--t-s);
-  }
-  .mtable .no {
-    color: var(--mute);
-    padding-left: 0.625rem;
-    font-size: var(--t-xs);
-  }
-  .mtable .mv {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    padding: 0.1875rem 0.5rem;
-    font-weight: 600;
+    padding: 0.375rem var(--s-2);
   }
   .mk {
     width: 1rem;
@@ -992,26 +837,9 @@
   .mk.book {
     stroke: var(--mute);
   }
-  .navbar {
-    display: flex;
-    gap: 0.25rem;
-    padding: 0.375rem;
-    border-top: 1px solid var(--line);
-  }
-  .navbar .ib {
-    flex: 1;
-    width: auto;
-  }
-  .actions {
-    display: grid;
-    gap: 0.625rem;
-    padding: 0.375rem 0.75rem 0.75rem;
-  }
-  .actions button {
-    width: 100%;
-  }
+  /* bis 1100px stehen Brett und Karte nebeneinander über der linken Spalte: Karte so hoch wie ihr Inhalt */
   @media (max-width: 1100px) {
-    .card {
+    .right :global(.card) {
       contain: none;
       height: auto;
     }

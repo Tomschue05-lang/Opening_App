@@ -39,7 +39,7 @@
     right: 0;
     bottom: 0;
     background: var(--pc-white);
-    transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: height var(--dur-3) var(--ease-out);
   }
   .flipped .white {
     top: 0;
@@ -63,7 +63,7 @@
     font: 700 0.6875rem/1 var(--font);
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
-    padding: 0.25rem 0;
+    padding: var(--s-1) 0;
     color: var(--pc-white);
   }
   .label.top {

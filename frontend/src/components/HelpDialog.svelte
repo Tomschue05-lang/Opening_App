@@ -128,7 +128,7 @@
     box-shadow: var(--e-3);
   }
   dialog[open] {
-    animation: pop 0.25s var(--spring);
+    animation: pop var(--dur-2) var(--spring);
   }
   dialog::backdrop {
     background: color-mix(in srgb, var(--ink) 35%, transparent);
@@ -145,13 +145,13 @@
     }
   }
   .in {
-    padding: 1rem 1.25rem 1.25rem;
+    padding: var(--s-4) 1.25rem 1.25rem;
   }
   header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 0.5rem;
+    margin-bottom: var(--s-2);
   }
   h2 {
     margin: 0;
@@ -160,7 +160,7 @@
     margin-top: 0.875rem;
   }
   h3 {
-    margin: 0 0 0.25rem;
+    margin: 0 0 var(--s-1);
     color: var(--mute);
   }
   dl {
@@ -170,7 +170,7 @@
     display: grid;
     grid-template-columns: 11rem 1fr;
     align-items: center;
-    gap: 0.75rem;
+    gap: var(--s-3);
     padding: 0.375rem 0;
     border-top: 1px solid var(--line);
   }
@@ -178,7 +178,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.25rem;
+    gap: var(--s-1);
   }
   dd {
     margin: 0;
@@ -190,19 +190,19 @@
     font-weight: 600;
     padding: 0.0625rem 0.4375rem;
     border: 1px solid var(--line);
-    border-bottom-width: 2px;
+    border-bottom-width: 0.125rem;
     border-radius: var(--r-s);
     background: var(--panel);
   }
   .acts {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
-    padding-top: 0.5rem;
+    gap: var(--s-2);
+    padding-top: var(--s-2);
     border-top: 1px solid var(--line);
   }
   .note {
-    margin: 0.5rem 0 0;
+    margin: var(--s-2) 0 0;
     color: var(--mute);
     font-size: var(--t-xs);
   }
@@ -213,7 +213,7 @@
   @media (max-width: 480px) {
     dl > div {
       grid-template-columns: 1fr;
-      gap: 0.25rem;
+      gap: var(--s-1);
     }
   }
 </style>

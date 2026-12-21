@@ -154,7 +154,7 @@
     gap: var(--s-2);
   }
   .pane .row {
-    min-height: 2.75rem;
+    min-height: var(--ctl-m);
     padding: var(--s-1) var(--s-4);
     font-size: var(--t-base);
     gap: var(--s-3);
@@ -178,8 +178,8 @@
   .quick {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 2rem;
+    gap: var(--s-2);
+    margin-bottom: var(--s-6);
   }
   .q.on {
     border-color: var(--acc);
@@ -189,7 +189,7 @@
   .cols {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-    gap: 2rem clamp(1.5rem, 3vw, 2.5rem);
+    gap: var(--s-6) clamp(var(--s-5), 3vw, 2.5rem);
     max-width: 64rem;
     align-items: start;
   }
@@ -203,18 +203,18 @@
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: var(--s-2);
   }
   .head,
   .row {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: var(--s-4);
     cursor: pointer;
   }
   .row {
     min-height: 3.25rem;
-    padding: 0.5rem 1.25rem;
+    padding: var(--s-2) 1.25rem;
     font-size: var(--t-l);
     border: 1px solid var(--line);
     border-radius: var(--r-l);
@@ -231,7 +231,7 @@
   }
   .row:has(input:focus-visible) {
     outline: var(--focus-w) solid var(--focus);
-    outline-offset: 2px;
+    outline-offset: 0.125rem;
   }
   .row.off {
     opacity: 0.5;
@@ -267,9 +267,9 @@
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 0.75rem 1.5rem;
-    margin-top: 2rem;
-    padding: 1rem 0;
+    gap: var(--s-3) var(--s-5);
+    margin-top: var(--s-6);
+    padding: var(--s-4) 0;
     background: var(--bg);
     border-top: 1px solid var(--line);
   }
@@ -283,6 +283,6 @@
   .starts {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: var(--s-2);
   }
 </style>

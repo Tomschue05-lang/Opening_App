@@ -72,7 +72,7 @@
     align-items: center;
     gap: 0.625rem;
     flex-wrap: wrap;
-    margin: 0.5rem 0;
+    margin: var(--s-2) 0;
   }
   .tt {
     color: var(--mute);
@@ -151,12 +151,12 @@
     width: 100%;
     display: grid;
     grid-template-columns: auto auto 1fr;
-    gap: 0.25rem 0.625rem;
+    gap: var(--s-1) 0.625rem;
     align-items: baseline;
     background: var(--bg);
     border: 1px solid var(--line);
     border-radius: var(--r-l);
-    padding: 0.5rem 0.625rem;
+    padding: var(--s-2) 0.625rem;
     cursor: pointer;
   }
   .lines button:hover,

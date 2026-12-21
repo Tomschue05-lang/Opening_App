@@ -5,6 +5,8 @@
   import Board from '../components/Board.svelte';
   import EvalBar from '../components/EvalBar.svelte';
   import OpeningName from '../components/OpeningName.svelte';
+  import BoardNav from '../components/BoardNav.svelte';
+  import MoveTable, { type MoveRow } from '../components/MoveTable.svelte';
   import { ANALYSIS_EVENT, loadAnalysisGame, type AnalysisGame } from '../lib/analysis-game';
   import { de, moveNo, pvToSan, lineText } from '../lib/chess';
   import { engine, fmtScore, type Analysis } from '../lib/engine';
@@ -127,8 +129,9 @@
   const noDests = new Map<Key, Key[]>();
 
   const rows = $derived.by(() => {
-    const out: { no: number; w?: number; b?: number }[] = [];
-    for (let i = 0; i < n; i += 2) out.push({ no: i / 2 + 1, w: i, b: i + 1 < n ? i + 1 : undefined });
+    const out: MoveRow[] = [];
+    const cell = (i: number) => ({ san: de(pos.sans[i]), i });
+    for (let i = 0; i < n; i += 2) out.push({ no: i / 2 + 1, w: cell(i), b: i + 1 < n ? cell(i + 1) : undefined });
     return out;
   });
 
@@ -208,11 +211,7 @@
           </div>
         </div>
         <div class="ctl">
-          <button class="ib" onclick={() => go(0)} disabled={cur === 0} aria-label="Zum Anfang">⏮</button>
-          <button class="ib" onclick={() => go(cur - 1)} disabled={cur === 0} aria-label="Ein Zug zurück">←</button>
-          <button class="ib" onclick={() => go(cur + 1)} disabled={cur === n} aria-label="Ein Zug vor">→</button>
-          <button class="ib" onclick={() => go(n)} disabled={cur === n} aria-label="Zum Ende">⏭</button>
-          <button onclick={() => (flipped = !flipped)}>Brett drehen</button>
+          <BoardNav label="Züge durchgehen" {cur} len={n} {go} onflip={() => (flipped = !flipped)} />
         </div>
       </div>
 
@@ -238,22 +237,14 @@
           {#if threat}<span class="muted" class:real={threat.real}>{threat.text}</span>{/if}
         </div>
 
-        <div class="moves" aria-label="Zugliste">
-          {#each rows as r}
-            <div class="row">
-              <span class="no">{r.no}.</span>
-              {#each [r.w, r.b] as i}
-                {#if i !== undefined}
-                  {@const rv = reviews[i]}
-                  <button class="plain mv" class:on={cur === i + 1} onclick={() => go(i + 1)} aria-current={cur === i + 1 ? 'true' : undefined}>
-                    {de(pos.sans[i])}
-                    {#if rv && mark[rv.kind]}<i class="m {rv.kind}" title={KIND_LABEL[rv.kind]}>{mark[rv.kind]}</i>{/if}
-                    {#if theoryEnd === i}<i class="m th" title="Hier endet die Theorie">⎯</i>{/if}
-                  </button>
-                {:else}<span></span>{/if}
-              {/each}
-            </div>
-          {/each}
+        <div class="moves">
+          <MoveTable {rows} {cur} onpick={go} label="Zugliste" empty="">
+            {#snippet after(m)}
+              {@const rv = reviews[m.i]}
+              {#if rv && mark[rv.kind]}<i class="m {rv.kind}" title={KIND_LABEL[rv.kind]}>{mark[rv.kind]}</i>{/if}
+              {#if theoryEnd === m.i}<i class="m th" title="Hier endet die Theorie">⎯</i>{/if}
+            {/snippet}
+          </MoveTable>
         </div>
 
         {#if jump !== null}
@@ -280,7 +271,7 @@
   .b { aspect-ratio: 1; min-width: 0; }
   .evcol { position: relative; }
   .evcol :global(.evbar) { position: absolute; inset: 0; }
-  .ctl { display: flex; gap: var(--s-2); flex-wrap: wrap; margin-top: var(--s-3); }
+  .ctl { margin-top: var(--s-2); }
   .side { background: var(--panel); border-radius: var(--r-l); padding: var(--s-3); box-shadow: var(--ring-line); display: flex; flex-direction: column; gap: var(--s-3); min-width: 0; }
   .verdict { min-height: 2.5rem; display: flex; flex-direction: column; gap: 0.125rem; }
   .k { font-size: var(--t-base); }
@@ -289,18 +280,12 @@
   .k.mistake, .k.blunder { color: var(--bad); }
   .evh { display: flex; align-items: baseline; gap: var(--s-3); flex-wrap: wrap; }
   .evn { font: 700 1.5rem var(--font-head); font-variant-numeric: tabular-nums; }
-  .moves { max-height: 22rem; overflow-y: auto; font-variant-numeric: tabular-nums; }
-  .row { display: grid; grid-template-columns: 2.25rem 1fr 1fr; align-items: center; }
-  .no { color: var(--mute); padding-left: var(--s-1); }
-  .mv { padding: 0.1875rem var(--s-2); border-radius: var(--r-s); display: flex; align-items: baseline; gap: 0.25rem; }
-  .mv:hover { background: var(--accbg); }
-  .mv:focus-visible { outline: var(--focus-w) solid var(--focus); outline-offset: 1px; }
-  .mv.on { background: var(--acc); color: var(--bg); }
+  .moves { max-height: 22rem; overflow-y: auto; }
   .m { font-style: normal; font-weight: 700; font-size: var(--t-xs); }
   .m.inacc { color: var(--warn); }
   .m.mistake, .m.blunder { color: var(--bad); }
   .m.th { color: var(--acc); }
-  .mv.on .m { color: inherit; }
+  :global(.mv.on) .m { color: inherit; }
   .thr { display: flex; align-items: center; gap: var(--s-2); flex-wrap: wrap; }
   .thr .real { color: var(--bad); font-weight: 600; }
   .th-btn { align-self: flex-start; }

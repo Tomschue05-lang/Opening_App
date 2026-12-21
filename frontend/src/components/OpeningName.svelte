@@ -38,11 +38,11 @@
   .oname {
     flex: none;
     min-height: 1.5rem;
-    padding: 0.25rem 0.5rem 0.5rem;
+    padding: var(--s-1) var(--s-2) var(--s-2);
     font-size: var(--t-s);
     line-height: 1.3;
     border-bottom: 1px solid var(--line);
-    margin-bottom: 0.25rem;
+    margin-bottom: var(--s-1);
   }
   .oname.empty {
     border-bottom-color: transparent; /* Platz bleibt reserviert, damit die Zugliste nicht springt */

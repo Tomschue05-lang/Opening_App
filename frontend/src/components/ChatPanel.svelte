@@ -226,7 +226,7 @@
     min-height: 0;
   }
   .head {
-    padding: 0.625rem 0.75rem 0;
+    padding: 0.625rem var(--s-3) 0;
   }
   .pick {
     position: relative;
@@ -235,21 +235,17 @@
   }
   .pick select {
     appearance: none;
-    font: 600 0.8125rem var(--font);
+    font: 600 var(--t-xs) var(--font);
     color: var(--ink);
     background: var(--bg);
     border: 1px solid var(--line);
     border-radius: var(--r-pill);
-    padding: 0.3125rem 1.875rem 0.3125rem 0.75rem;
+    padding: 0.3125rem 1.875rem 0.3125rem var(--s-3);
     cursor: pointer;
-    transition: border-color 0.2s;
+    transition: border-color var(--dur-2) var(--ease-out);
   }
   .pick select:hover:not(:disabled) {
     border-color: color-mix(in srgb, var(--ink) 28%, var(--line));
-  }
-  .pick select:focus-visible {
-    outline: var(--focus-w) solid var(--focus);
-    outline-offset: 2px;
   }
   .pick svg {
     position: absolute;
@@ -275,17 +271,17 @@
     flex: 1;
     min-height: 0;
     overflow-y: auto;
-    padding: 0.75rem 1rem;
+    padding: var(--s-3) var(--s-4);
     font-size: var(--t-base);
     line-height: 1.5;
     overscroll-behavior: contain;
   }
   .lead {
-    margin: 0 0 0.25rem;
+    margin: 0 0 var(--s-1);
     font-weight: 600;
   }
   .note {
-    margin: 0.25rem 0 0;
+    margin: var(--s-1) 0 0;
     color: var(--mute);
     font-size: var(--t-s);
   }
@@ -298,18 +294,18 @@
   }
   .sugg {
     display: grid;
-    gap: 0.5rem;
-    margin-top: 1rem;
+    gap: var(--s-2);
+    margin-top: var(--s-4);
   }
   .sugg button {
     justify-content: flex-start;
     text-align: left;
   }
   .calm p {
-    margin: 0 0 0.5rem;
+    margin: 0 0 var(--s-2);
   }
   .setup {
-    margin: 0.75rem 0;
+    margin: var(--s-3) 0;
     font-size: var(--t-s);
   }
   .cmds {
@@ -317,10 +313,10 @@
     margin: 0.375rem 0 0;
     padding: 0;
     display: grid;
-    gap: 0.25rem;
+    gap: var(--s-1);
   }
   code {
-    font: 500 0.8125rem ui-monospace, 'SF Mono', Menlo, monospace;
+    font: 500 var(--t-xs) ui-monospace, 'SF Mono', Menlo, monospace;
     background: var(--bg);
     border: 1px solid var(--line);
     border-radius: var(--r-s);
@@ -331,12 +327,12 @@
   .q {
     display: grid;
     justify-items: end;
-    margin: 0.25rem 0 0.875rem;
+    margin: var(--s-1) 0 0.875rem;
   }
   .q p {
     margin: 0;
     max-width: 88%;
-    padding: 0.5rem 0.75rem;
+    padding: var(--s-2) var(--s-3);
     border-radius: var(--r-l) var(--r-l) var(--r-xs) var(--r-l);
     background: var(--bg);
     border: 1px solid var(--line);
@@ -346,7 +342,7 @@
     display: block;
     color: var(--mute);
     font-size: var(--t-xs);
-    margin-bottom: 0.25rem;
+    margin-bottom: var(--s-1);
   }
   /* Antwort: ohne Kasten, volle Breite, gut lesbar */
   .a {
@@ -363,7 +359,7 @@
     margin: 0.1875rem 0;
   }
   .md :global(h3) {
-    font: 600 0.9375rem var(--font);
+    font: 600 var(--t-base) var(--font);
     margin: 0.875rem 0 0.375rem;
   }
   .md :global(h3:first-child) {
@@ -374,19 +370,19 @@
   }
   .md :global(.key) {
     padding-left: 0.625rem;
-    border-left: 2px solid var(--acc);
+    border-left: 0.125rem solid var(--acc);
   }
   .wait {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--s-2);
   }
   .dot {
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 50%;
     background: var(--acc);
-    animation: pulse 1.1s ease-in-out infinite;
+    animation: pulse 1.1s var(--ease-in-out) infinite;
   }
   @keyframes pulse {
     50% {
@@ -395,32 +391,32 @@
     }
   }
   .ask {
-    padding: 0.5rem 0.75rem 0.75rem;
+    padding: var(--s-2) var(--s-3) var(--s-3);
     border-top: 1px solid var(--line);
   }
   .ask .pos {
-    margin: 0 0 0.375rem 0.25rem;
+    margin: 0 0 0.375rem var(--s-1);
   }
   .row {
     display: flex;
-    gap: 0.5rem;
+    gap: var(--s-2);
     align-items: flex-end;
   }
   textarea {
     flex: 1;
     resize: none;
     field-sizing: content;
-    min-height: 2.75rem;
+    min-height: var(--ctl-m);
     max-height: 9rem;
     padding: 0.625rem 0.875rem;
-    font: 0.9375rem/1.4 var(--font);
+    font: var(--t-base)/1.4 var(--font);
     color: var(--ink);
     background: var(--bg);
     border: 1px solid var(--line);
     border-radius: var(--r-l);
     transition:
-      border-color 0.2s,
-      box-shadow 0.2s;
+      border-color var(--dur-2) var(--ease-out),
+      box-shadow var(--dur-2) var(--ease-out);
   }
   textarea::placeholder {
     color: var(--mute);
