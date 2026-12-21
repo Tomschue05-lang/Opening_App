@@ -1,44 +1,5 @@
-// Reine Logik der Startseite: „Heute“-Bereich, Kachel-Status, Stellung für das Mini-Brett.
+// Reine Logik der Startseite: Kachel-Status.
 import { dueVariations, isStale, latestPlayed, type Store } from './progress-core';
-import { hasRating, trend } from './rating-view';
-import { START_RATING } from './progress-core';
-
-export interface Resume {
-  opening: string;
-  variation: string;
-  lastPlayed: string;
-}
-
-/** Zuletzt gespielte Variation (jüngster `lastPlayed`), ohne Treffer `undefined`. */
-export function lastPlayedVariation(store: Pick<Store, 'variations'>): Resume | undefined {
-  let best: Resume | undefined;
-  for (const [k, r] of Object.entries(store.variations)) {
-    const i = k.indexOf('/');
-    if (i < 1 || !r.lastPlayed || (best && r.lastPlayed <= best.lastPlayed)) continue;
-    best = { opening: k.slice(0, i), variation: k.slice(i + 1), lastPlayed: r.lastPlayed };
-  }
-  return best;
-}
-
-export interface Today {
-  /** Anzahl fälliger Linien */
-  due: number;
-  /** in wie vielen Openings */
-  dueOpenings: number;
-  resume?: Resume;
-  /** Opening-Elo samt Trend (letzte 10 Partien); nur wenn schon Partien gewertet sind */
-  elo?: { rating: number; trend: number; games: number };
-  /** Gibt es überhaupt etwas Persönliches zu zeigen? Sonst steht oben ein ruhiger Satz. */
-  empty: boolean;
-}
-
-export function todaySummary(store: Store, now: Date = new Date()): Today {
-  const keys = dueVariations(store, now);
-  const resume = lastPlayedVariation(store);
-  const o = store.rating?.overall;
-  const elo = hasRating(store) && o ? { rating: o.rating ?? START_RATING, trend: trend(o.history), games: o.games ?? 0 } : undefined;
-  return { due: keys.length, dueOpenings: new Set(keys.map((k) => k.split('/')[0])).size, resume, elo, empty: !keys.length && !resume && !elo };
-}
 
 export type TileKind = 'new' | 'started';
 

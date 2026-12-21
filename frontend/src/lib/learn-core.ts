@@ -85,15 +85,3 @@ export function progressOf(s: LearnSession): { phase: LearnPhase; n: number; tot
   if (st.phase === 'recap') return { phase: st.phase, n: s.steps.slice(0, s.idx + 1).filter((x) => x.phase === 'recap').length, total };
   return { phase: st.phase, n: Math.floor(s.idx / 2) + 1, total };
 }
-
-/** Grobe Zahl neuer Linien eines Openings aus dem Fortschritt (für die Startseite, ohne die Linien zu laden). */
-export function newCount(store: Store, openingId: string, total: number): number {
-  const done = Object.entries(store.variations).filter(([k, r]) => k.startsWith(openingId + '/') && (r.plays > 0 || r.stars > 0)).length;
-  return Math.max(0, total - done);
-}
-
-/** Startseite: Zahl der Linien, die „Neu lernen“ heute bringt; 0, wenn es keine neuen gibt oder das Tageslimit erreicht ist. */
-export function learnOffer(store: Store, openings: { id: string; variation_count: number }[], now: Date = new Date()): number {
-  const fresh = openings.reduce((n, o) => n + newCount(store, o.id, o.variation_count), 0);
-  return Math.min(fresh, remainingToday(store, now));
-}
