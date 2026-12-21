@@ -66,7 +66,8 @@ def test_rejected_names_are_not_saved(client, name, status):
 def test_chesscom_down_502(client, net):
     net["status"] = 500
     r = client.put(URL, json={"username": "TestSpieler"})
-    assert r.status_code == 502 and "chess.com" in r.json()["detail"]
+    assert r.status_code == 502
+    assert r.json()["detail"] == "chess.com antwortet mit Status 500"
 
 
 def test_foreign_origin_403(client, net):
