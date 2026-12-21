@@ -1,5 +1,6 @@
 """Kommandozeile: ``trainer`` startet die App, ``trainer validate`` prüft die Inhalte,
-``trainer chesscom-analyze <name>`` analysiert alle chess.com-Partien einmal (I1)."""
+``trainer chesscom-analyze <name>`` analysiert alle chess.com-Partien einmal (I1),
+``trainer warehouse import|stats`` füllt bzw. zeigt das Data-Warehouse (L1)."""
 
 from __future__ import annotations
 
@@ -186,6 +187,73 @@ def cmd_chesscom_analyze(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_warehouse(args: argparse.Namespace) -> int:
+    """Data-Warehouse (L1): chess.com-Partien aus dem Zwischenspeicher importieren oder Zahlen je Tabelle zeigen."""
+    from . import chesscom, chesscom_cache
+    from .warehouse import WarehouseError, default_path, get_warehouse, importer
+
+    for stream in (sys.stdout, sys.stderr):  # Windows-Konsole: Umlaute und Zeichen ohne Absturz
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
+    path = default_path()
+
+    if args.wh_cmd == "stats":
+        if not path.exists():
+            print(f"Noch kein Warehouse in {path}. Zuerst `uv run trainer warehouse import` ausführen.")
+            return 0
+        try:
+            wh = get_warehouse(path).open()
+            counts = wh.counts()
+            with wh.cursor() as cur:
+                accounts = cur.execute(
+                    "SELECT a.platform, a.username, count(g.game_key), a.last_import FROM dim_account a "
+                    "LEFT JOIN fact_game g ON g.account_id = a.account_id GROUP BY ALL ORDER BY 1, 2"
+                ).fetchall()
+        except WarehouseError as e:
+            print(e, file=sys.stderr)
+            return 1
+        print(f"Warehouse: {path} (Schema-Version {wh.schema_version}, {path.stat().st_size / 1e6:.1f} MB)")
+        width = max(len(t) for t in counts)
+        for table, n in counts.items():
+            print(f"  {table:<{width}}  {n:>10,}".replace(",", "."))
+        for platform, name, games, last in accounts:
+            when = last.strftime("%Y-%m-%d %H:%M UTC") if last else "noch nie"
+            print(f"  Konto {platform}/{name}: {games} Partien, letzter Import {when}")
+        return 0
+
+    if args.user:
+        try:
+            users = [chesscom.check_user(args.user).lower()]
+        except chesscom.InvalidUser as e:
+            print(e, file=sys.stderr)
+            return 2
+        if not chesscom.cached_months(users[0]):
+            print(f"Keine Partien von {users[0]} im Zwischenspeicher ({chesscom.cache_dir(users[0])}). "
+                  "Erst in der App unter „Meine Partien“ laden.", file=sys.stderr)
+            return 1
+    else:
+        users = chesscom_cache.known_users()
+        if not users:
+            print(f"Keine chess.com-Partien im Zwischenspeicher ({chesscom.cache_root()}).")
+            return 0
+    try:
+        wh = get_warehouse(path).open()
+    except WarehouseError as e:
+        print(e, file=sys.stderr)
+        return 1
+    print(f"Warehouse: {path}")
+    cache = importer.default_cache(CONTENT_DIR)
+    for user in users:
+        try:
+            r = importer.import_chesscom(user, cache=cache, warehouse=wh)
+        except WarehouseError as e:
+            print(e, file=sys.stderr)
+            return 1
+        print(f"{user}: {r.games_seen} Partien im Zwischenspeicher, {r.games_new} neu ({r.moves_new} Halbzüge), "
+              f"{r.games_updated} neu zugeordnet, {r.skipped} übersprungen ({r.seconds:.1f} s)")
+    return 0
+
+
 def main() -> None:
     p = argparse.ArgumentParser(prog="trainer", description="Schach-Opening-Trainer")
     sub = p.add_subparsers(dest="cmd")
@@ -208,6 +276,12 @@ def main() -> None:
     ca.add_argument("--jobs", type=int, default=0, help="parallele Stockfish-Prozesse (Standard: Kerne - 1, höchstens 8)")
     ca.add_argument("--limit", type=int, default=0, help="höchstens N Partien in diesem Lauf")
     ca.add_argument("--no-sync", action="store_true", help="nichts von chess.com laden, nur den Zwischenspeicher")
+    wh = sub.add_parser("warehouse", help="Data-Warehouse (DuckDB): Partien importieren, Zahlen anzeigen")
+    whs = wh.add_subparsers(dest="wh_cmd", required=True)
+    wi = whs.add_parser("import", help="chess.com-Partien aus dem Zwischenspeicher übernehmen (idempotent)")
+    wi.add_argument("--user", help="nur dieses chess.com-Konto (Standard: alle im Zwischenspeicher)")
+    whs.add_parser("stats", help="Zeilen je Tabelle und verknüpfte Konten")
     args = p.parse_args()
-    cmds = {"validate": cmd_validate, "stats": cmd_stats, "book": cmd_book, "chesscom-analyze": cmd_chesscom_analyze}
+    cmds = {"validate": cmd_validate, "stats": cmd_stats, "book": cmd_book, "chesscom-analyze": cmd_chesscom_analyze,
+            "warehouse": cmd_warehouse}
     sys.exit(cmds.get(args.cmd, cmd_serve)(args))

@@ -10,6 +10,7 @@ dependencies = [
     "chess>=1.11",
     "httpx>=0.27",  # KI-Chat: Ollama (lokal)
     "anthropic>=1.0",  # KI-Chat: Claude über die API (offizielles SDK)
+    "duckdb>=2.0.1",  # Data-Warehouse (L1); Appender-API der Python-Anbindung ab 2.0
 ]
 
 [project.optional-dependencies]
