@@ -189,3 +189,15 @@ export function boardSVG(fen, opts = {}) {
 }
 export const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 export const el = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+
+/* Pfeile als SVG-Fragment (viewBox 0 0 800 800), für Overlays. */
+export function arrowsSVG(arrows = [], flip = false) {
+  const xy = (name) => { let f = name.charCodeAt(0) - 97, r = 8 - +name[1]; if (flip) { f = 7 - f; r = 7 - r; } return [f * 100 + 50, r * 100 + 50]; };
+  return arrows.map((ar) => {
+    const [x1, y1] = xy(ar.from), [x2, y2] = xy(ar.to), w = ar.w || 16, col = ar.color || "var(--a1)";
+    const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, hd = w * 2.3;
+    const ex = x2 - ux * hd * 0.9, ey = y2 - uy * hd * 0.9;
+    return `<g style="color:${col};filter:drop-shadow(0 0 calc(9px * var(--glow)) ${col})" opacity="${ar.o ?? 0.9}"><line x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>` +
+      `<polygon points="${x2},${y2} ${ex - uy * hd * 0.72},${ey + ux * hd * 0.72} ${ex + uy * hd * 0.72},${ey - ux * hd * 0.72}" fill="${col}"/></g>`;
+  }).join("");
+}

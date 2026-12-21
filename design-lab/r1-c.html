@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de" data-theme="neon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R1-C · Hologramm-Brett</title>
+<link rel="stylesheet" href="shared/lab.css">
+<link rel="stylesheet" href="r1-c.css">
+<script src="shared/hud.js"></script>
+</head>
+<body>
+<div id="bgfx" aria-hidden="true"></div>
+<div id="cam"><div id="board" aria-label="Schachbrett"></div></div>
+
+<header id="top">
+  <div class="brand" id="brand" role="button" tabindex="0" title="Zurück zur Ausgangsstellung">HOLO-BRETT</div>
+  <div id="stat" aria-live="polite"></div>
+  <button id="searchBtn" class="chip search" type="button"><span>Opening suchen</span><kbd>⌘K</kbd></button>
+</header>
+
+<aside id="rail" class="pn" aria-label="Bisheriger Weg">
+  <h3>Weg</h3>
+  <ol id="tl"></ol>
+  <div class="hint"><kbd>⌫</kbd> ein Zug zurück</div>
+</aside>
+
+<aside id="side" class="pn" aria-label="Erreichte Openings">
+  <div id="sideTop"></div>
+  <div id="sideList"></div>
+</aside>
+
+<footer id="bar">
+  <div class="grp" role="group" aria-label="Filter">
+    <button class="chip on" data-f="all" type="button">Alle <kbd>1</kbd></button>
+    <button class="chip" data-f="white" type="button">Weiß <kbd>2</kbd></button>
+    <button class="chip" data-f="black" type="button">Schwarz <kbd>3</kbd></button>
+    <button class="chip" data-f="due" type="button">Fällig <kbd>4</kbd></button>
+    <button class="chip" data-f="new" type="button">Neu <kbd>5</kbd></button>
+  </div>
+  <div class="grp" role="group" aria-label="Pfeilfarbe">
+    <button class="chip on" data-c="win" type="button">Gewinn</button>
+    <button class="chip" data-c="learn" type="button">Lernstand</button>
+  </div>
+  <div id="legend"></div>
+</footer>
+
+<div id="holo" role="status"></div>
+<div id="toast" role="status"></div>
+<div id="candlist" class="sr" aria-label="Fortsetzungen"></div>
+
+<div id="search" hidden>
+  <div class="box pn" role="dialog" aria-label="Opening suchen">
+    <input id="q" type="text" placeholder="Opening, ECO oder Zug …" autocomplete="off" spellcheck="false">
+    <ul id="res"></ul>
+    <div class="hint"><kbd>↑</kbd><kbd>↓</kbd> wählen · <kbd>Enter</kbd> Kameraflug · <kbd>Esc</kbd> schließen</div>
+  </div>
+</div>
+<script type="module" src="r1-c.js"></script>
+</body>
+</html>
