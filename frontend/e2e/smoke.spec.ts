@@ -25,7 +25,7 @@ async function ersteVariation(page: Page) {
 }
 
 test.describe('Routen ohne Konsolenfehler', () => {
-  const routen = ['#/', '#/o/pirc', '#/o/pirc/uebersicht', '#/mixed', '#/mixed/pirc', '#/play', '#/rating', '#/partien', '#/review', '#/perfect/pirc', '#/insights', '#/insights/o/w/Pirc%20Defense'];
+  const routen = ['#/', '#/o/pirc', '#/o/pirc/uebersicht', '#/mixed', '#/mixed/pirc', '#/play', '#/rating', '#/partien', '#/review', '#/perfect/pirc', '#/insights', '#/insights/o/w/Pirc%20Defense', '#/analyse'];
   for (const route of routen) {
     test(route, async ({ page }) => {
       const fehler = beobachte(page);
@@ -36,6 +36,11 @@ test.describe('Routen ohne Konsolenfehler', () => {
       expect(fehler).toEqual([]);
     });
   }
+
+  test('Analyse mit unbekannter Kennung zeigt den Hinweis (404 erwartet)', async ({ page }) => {
+    await page.goto('/#/analyse/chesscom%3Aunbekannt');
+    await expect(page.getByRole('heading', { name: 'Partie nicht geladen' })).toBeVisible();
+  });
 
   test('Variation (erste aus pirc)', async ({ page }) => {
     const fehler = beobachte(page);

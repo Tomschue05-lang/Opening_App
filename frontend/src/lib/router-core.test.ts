@@ -28,3 +28,11 @@ describe('router Puzzles', () => {
     expect(parse('#/puzzles/go/pirc,caro-kann')).toEqual({ page: 'puzzles', ids: ['pirc', 'caro-kann'], go: true });
   });
 });
+
+describe('router Analyse', () => {
+  it('kennt #/analyse mit und ohne Partie-Kennung', () => {
+    expect(parse('#/analyse')).toEqual({ page: 'analyse' });
+    expect(parse('#/analyse/chesscom%3Ag1')).toEqual({ page: 'analyse', key: 'chesscom:g1' });
+    expect(parse('#/analyse/https%3A%2F%2Fx.test%2Fgame%2F1')).toEqual({ page: 'analyse', key: 'https://x.test/game/1' });
+  });
+});

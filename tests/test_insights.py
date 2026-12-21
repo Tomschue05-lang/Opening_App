@@ -346,3 +346,37 @@ def test_chesscom_sync_endpoint(client, monkeypatch):
 
 def test_chesscom_sync_offline(client):
     assert client.post("/api/warehouse/chesscom/tomx/sync").status_code == 503
+
+
+def test_game_detail_moves_and_ownership(client, wh):
+    user = users.local_user()
+    with wh.transaction() as cur:
+        for ply, (san, uci) in enumerate([("e4", "e2e4"), ("d6", "d7d6")]):
+            cur.execute(
+                "INSERT INTO fact_move (user_id, game_key, ply, color, by_me, san, uci, fen_before, hash_before,"
+                " hash_after, material_w, material_b, phase) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                [user.user_id, "chesscom:g1", ply, "wb"[ply], ply == 0, san, uci, "x", 1, 2, 39, 39, "opening"])
+    r = client.get("/api/insights/game/chesscom:g1")
+    assert r.status_code == 200, r.text
+    g = r.json()
+    assert (g["game_key"], g["date"], g["color"], g["result"], g["my_rating"], g["opp_rating"]) == ("chesscom:g1", "2020-03-01", "w", "win", 1500, 1400)
+    assert g["book_exit_move"] == 5 and g["opening"] == "Pirc"
+    assert [(m["ply"], m["san"], m["uci"], m["by_me"]) for m in g["moves"]] == [(0, "e4", "e2e4", True), (1, "d6", "d7d6", False)]
+    assert "opp_name" not in r.text
+    assert client.get("/api/insights/game/chesscom:gibtesnicht").status_code == 404
+
+
+def test_game_detail_foreign_user_and_slash_key(client, wh):
+    other = uuid.uuid4()
+    with wh.transaction() as cur:
+        cur.execute("INSERT INTO dim_user (user_id, display_name, time_zone, created_at) VALUES (?, ?, ?, now())", [other, "Fremd", TZ])
+        acc = cur.execute("SELECT account_id FROM fact_game LIMIT 1").fetchone()[0]
+        cur.execute(
+            "INSERT INTO fact_game (user_id, game_key, account_id, end_time, color, result, termination, tc_id, opening_id, plies, imported_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            [other, "https://x.test/game/1", acc, _dt("2020-03-01 10:00"), "w", "win", "resignation", "blitz|x", "Pirc", 4, _dt("2020-04-01 00:00")])
+    assert client.get("/api/insights/game/https://x.test/game/1").status_code == 404  # gehört einem anderen Nutzer
+
+
+def test_game_detail_empty_without_warehouse(tmp_path):
+    c = TestClient(create_app(CONTENT_DIR, Path("nonexistent")))
+    assert c.get("/api/insights/game/chesscom:g1").status_code == 404
