@@ -100,7 +100,7 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | K6 | Bestand aufräumen, Warnungen scharf schalten, Branch-Schutz für `main` | K1–K5 | M | 🟡 Branch-Schutz und Dependabot-Auto-Merge ✅ (21.12.2026); offen: Bestand aufräumen (ruff/eslint) und Warnungen scharf schalten |
 | K7 | Deploy-Ziel, Staging und CD (Entscheidungsvorlage für Tom) | K5, P1 | M | ⏸ auf Hold, **zuständig: Sejat** (Vorlage `docs/betrieb/k7-deploy-vorlage.md`; offen: Anbieter, Budget, Domain, Analyse auf dem Server) |
 | K8 | Server-Test schneller: parallel (pytest-xdist), bei reinen Oberflächen- und Doku-Änderungen übersprungen | K1 | S | ✅ (21.12.2026, PR #14) |
-| K9 | Server-Test weiter beschleunigen: Eröffnungsbuch und Inhalte nur einmal laden, langsamste Testdateien prüfen | K8 | S | ⬜ |
+| K9 | Server-Test weiter beschleunigen: Eröffnungsbuch und Inhalte nur einmal laden, langsamste Testdateien prüfen | K8 | S | 🟡 in Arbeit (`feature/k9-tests-schneller`) |
 | **L** | **Runde 6: Daten-Warehouse und Insights (21.12.2026)** | | | |
 | L1 | ⚠ Warehouse (DuckDB): Schema, lokaler Nutzer, Import der chess.com-Partien und Züge | – | L | ✅ |
 | L2 | Lichess-Import und PGN-Upload ins Warehouse | L1 | M | ✅ |
@@ -117,7 +117,7 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | **M** | **Runde 6: Nutzer und Login (21.12.2026, nach L3)** | | | |
 | M1 | ⚠ Nutzermodell in SQLite (SQLAlchemy, Alembic), Modus lokal/Server, verknüpfte Konten | L1 | M | ✅ |
 | M2 | Login mit E-Mail und Passwort, Sitzung per Cookie | M1 | M | ✅ |
-| M3 | Fortschritt, eigene Linien und Partien je Nutzer; Übernahme der bisherigen Daten | M1 | M | ⬜ |
+| M3 | Fortschritt, eigene Linien und Partien je Nutzer; Übernahme der bisherigen Daten | M1 | M | 🟡 in Arbeit (`feature/m3-daten-je-nutzer`) |
 | M4 | Passkeys als zusätzliche Anmeldeart | M2 | M | ⬜ |
 | M5 | Mailversand: Passwort zurücksetzen, Magic-Link | M2 | M | ⬜ |
 | M6 | Konto exportieren und löschen (DSGVO) | M3 | S | ⬜ |
@@ -161,6 +161,9 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | Q8 | Zeitmanagement-Profil (Bedenkzeit gegen Kritikalität) | L4, L8 | S | ⬜ |
 | **U** | **Runde 8: Opening-Puzzles (21.12.2026)** | | | |
 | U1 | Opening-Puzzles: Openings wählen, mitten im Opening 2–3 Buchzüge finden | C1 | L | ✅ |
+| **V** | **Runde 9: Verschlankung, Tab für Tab (21.12.2026, Arbeitsliste [VERSCHLANKUNG.md](VERSCHLANKUNG.md))** | | | |
+| V1 | Tab „Openings“: KPI-Leiste (Heute fällig, Weiter mit, Opening-Elo, Neu lernen) aus dem Repo entfernen, Suche und Kacheln rücken nach oben | – | S | 🟡 in Arbeit (`feature/v1-openings`); offen: V1.3 |
+| V2–V6 | Tabs Wiederholen, Perfektionieren, Puzzles, Gegen Maia, Insights; danach Tab-Folge | V1 | – | ⬜ noch nicht besprochen |
 
 **Runde 6, Reihenfolge und was parallel geht** (Stand 21.12.2026):
 - **Welle 1, parallel:** K1, K2, K3 (je eine eigene Workflow-Datei), L1.
@@ -1148,7 +1151,7 @@ Gefunden beim Zusammenführen von M2, P4, P7, P9, N3, L9 und beim Abschluss von 
 | L4c | ⚠ Server-Modus: Worker als eigener Prozess trotz DuckDB-Einzelschreiber (Lese-Snapshot oder alle Schreibvorgänge als Jobs); vorhandene Lichess-Bewertungen übernehmen; Kontingent je Nutzer | L4, P3 | M | ⬜ |
 | L12 | `ingest.py` und `importer.py` zusammenführen (ein Importweg); öffentliche Warehouse-Prüffunktion für `/readyz` (P4) | L2, P4 | S | ⬜ |
 | M2b | Login-Nachträge: Proxy-Header (echte Client-IP für Rate-Limit), Aufräumen abgelaufener Sitzungen, „Überall abmelden“, E2E-Test im Server-Modus | M2 | S | ✅ |
-| N3b | Letzte Breakpoints vereinheitlichen: AppBar 900 → 1024 oder 760, Meine Partien 960 → 1024 | N3 | S | ⬜ |
+| N3b | Letzte Breakpoints vereinheitlichen: AppBar 900 → 1024 oder 760, Meine Partien 960 → 1024 | N3 | S | 🟡 in Arbeit (`feature/n3b-breakpoints`) |
 | L5b | Schwellen der Zugklassen entscheiden: 10/20/30 Prozentpunkte (heute, wie I9) oder 5/10/15 wie Lichess; danach Analyse-Seite und Warehouse gemeinsam umstellen und `CLASSIFY_VERSION` hochzählen | L5 | S | ✅ chess.com-Schwellen 5/10/20 (Entscheidung Tom 21.12.2026, Regelversion c2) |
 | L5c | Plausibilität der Zugklassen an 200 echten Partien mit nativem Stockfish messen (Brillant < 0,5 %, Patzer 1–5 %); Testvektoren nach `frontend/src/lib/` als gemeinsame Quelle mit I9 | L5 | S | ⬜ |
 | L9c | „Durchgehen“ aus der Partienliste: Züge je `game_key` per API, Analyse-Seite lädt eine Partie per Kennung (`#/analyse/<key>`) mit Zugklassen aus L5 | L5, L9b | M | ✅ |
@@ -1156,3 +1159,16 @@ Gefunden beim Zusammenführen von M2, P4, P7, P9, N3, L9 und beim Abschluss von 
 | L13 | Insights-Oberfläche für L6–L8: Tabs „Taktik“ (Motive verpasst/zugelassen je 100 Partien), „Endspiele“ (Score, Verwertung, Halten je Typ), „Struktur“ (Merkmale, Strukturtypen, Entwicklung) und „Zeit“ (Phasen, Buch, Fehlerquote in Zeitnot) mit den vorhandenen Filtern | L6, L7, L8 | L | ✅ |
 | L6b | Präzision und Trefferquote der Taktik-Motive messen (30 markierte Stellungen je Motiv, z. B. aus der Lichess-Puzzle-Datenbank, Q5); Ziel Präzision ≥ 80 %, Trefferquote ≥ 60 % | L6, Q5 | M | ✅ (Überlastung nur 10 % Trefferquote, dokumentiert) |
 | L14 | Worker-Durchgänge als benannte Konstanten statt Nummern (1/2 Engine, 3 Zugklassen+Motive, 4 Endspiele, 5 Struktur) und eine Registry für Durchgänge ohne Engine, damit neue Auswertungen nicht `_chunk`, CLI und Neustart-Jobs einzeln anfassen | L5–L8 | S | ✅ |
+
+## Freilauf 21.12.2026 abends: Welle und Funde
+
+**Welle (parallel):** M3 (Engpass für M6, P8, P10; mit mehr Aufwand), K9, N3b, V1. **Bewusst zurückgestellt:**
+- **K6 (Bestand aufräumen, Warnungen scharf):** berührt fast alle Dateien; erst, wenn M3, K9, N3b und V1 in `main` sind, sonst Konflikte auf jedem Branch.
+- **M5, M4:** ändern dieselben Dateien wie M3 (`app.py`, `accounts/`); nach M3, nacheinander.
+- **L10, L11:** warten auf die Verschlankung von Puzzles (V4) und Insights (V6), damit keine Funktion gebaut wird, die danach gestrichen wird.
+
+| Nr | Aufgabe | Abh. | Größe | Status |
+|---|---|---|---|---|
+| K6b | Dependabot: TypeScript-Major-Sprünge ignorieren, solange typescript-eslint und svelte-check TypeScript 7 nicht unterstützen (PR #10 scheitert an `npm ERESOLVE`); danach PR #10 schließen | K6 | S | 🟡 auf `feature/k6-dependabot-ts` |
+| K10 | Alte Agenten-Worktrees aufräumen: rund 50 Worktrees unter `.claude/worktrees/`, alle sauber und in `main`; `git worktree remove` und zugehörige lokale Branches löschen (nur auf Anweisung des Nutzers) | – | S | ⬜ |
+
