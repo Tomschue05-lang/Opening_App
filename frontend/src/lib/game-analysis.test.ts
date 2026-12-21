@@ -14,12 +14,13 @@ describe('positionsOf', () => {
 });
 
 describe('kindFromLoss', () => {
-  it('Grenzen wie Lichess', () => {
+  it('Grenzen wie chess.com (5/10/20)', () => {
     expect(kindFromLoss(0, true)).toBe('best');
-    expect(kindFromLoss(5, false)).toBe('good');
-    expect(kindFromLoss(10, false)).toBe('inacc');
-    expect(kindFromLoss(20, false)).toBe('mistake');
-    expect(kindFromLoss(35, false)).toBe('blunder');
+    expect(kindFromLoss(4.9, false)).toBe('good');
+    expect(kindFromLoss(5, false)).toBe('inacc');
+    expect(kindFromLoss(10, false)).toBe('mistake');
+    expect(kindFromLoss(19.9, false)).toBe('mistake');
+    expect(kindFromLoss(20, false)).toBe('blunder');
   });
 });
 
