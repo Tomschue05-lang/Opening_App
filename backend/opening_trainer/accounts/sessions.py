@@ -3,7 +3,10 @@
 - Das Token (32 Byte, URL-sicher) kennt nur der Browser, im Cookie ``__Host-session`` (M2 setzt es mit
   ``HttpOnly``, ``Secure``, ``SameSite=Lax``, ``Path=/``). Die Datenbank hält nur ``HMAC-SHA256(secret, token)``:
   Wer die Datenbank liest, kann sich damit nicht anmelden; ein neues ``OPENING_TRAINER_SECRET`` beendet alle Sitzungen.
-- ``create_session`` ist der Baustein für den Login in M2; bis dahin nutzen ihn nur Tests.
+- Ablauf (M2): „Angemeldet bleiben“ 30 Tage, sonst 1 Tag, jeweils **gleitend**: ``lookup`` verlängert ``expires_at``
+  um die gewählte Dauer, schreibt aber höchstens alle ``TOUCH_INTERVAL`` (5 min) in die Datenbank. Unabhängig davon
+  endet jede Sitzung spätestens ``MAX_DAYS`` (90) Tage nach der Anmeldung; dann neu anmelden.
+- ``revoke`` beendet eine Sitzung (Abmelden), ``revoke_all`` alle eines Nutzers („Überall abmelden“).
 """
 
 from __future__ import annotations
@@ -21,7 +24,10 @@ from . import config, db, models
 
 COOKIE_NAME = "__Host-session"
 TOKEN_BYTES = 32
-DEFAULT_DAYS = 30  # M2: Ablauf 1/30/90 Tage je nach „Angemeldet bleiben“
+DEFAULT_DAYS = 30  # „Angemeldet bleiben“
+SHORT_DAYS = 1  # ohne „Angemeldet bleiben“
+MAX_DAYS = 90  # harte Grenze ab der Anmeldung, auch beim gleitenden Ablauf
+TOUCH_INTERVAL = timedelta(minutes=5)
 
 
 class NoSecret(RuntimeError):
@@ -36,9 +42,10 @@ class SessionUser:
     time_zone: str
     created_at: datetime
     expires_at: datetime
+    email: str | None = None
 
 
-def _secret() -> bytes:
+def secret() -> bytes:
     s = config.load().secret
     if not s:
         raise NoSecret(f"{config.SECRET_ENV} fehlt")
@@ -46,7 +53,7 @@ def _secret() -> bytes:
 
 
 def hash_token(token: str) -> str:
-    return hmac.new(_secret(), token.encode(), hashlib.sha256).hexdigest()
+    return hmac.new(secret(), token.encode(), hashlib.sha256).hexdigest()
 
 
 def create_session(user_id: uuid.UUID, days: int = DEFAULT_DAYS, user_agent: str | None = None,
@@ -82,7 +89,33 @@ def lookup(token: str | None, url: str | None = None) -> SessionUser | None:
         # hmac.compare_digest: der Index findet den Hash, der Vergleich hier ist zeitkonstant (Schutz in der Tiefe)
         if not hmac.compare_digest(sess.token_hash, digest):
             return None
-        return SessionUser(sess.id, user.id, user.display_name, user.time_zone, user.created_at, sess.expires_at)
+        _slide(sess, now)
+        return SessionUser(sess.id, user.id, user.display_name, user.time_zone, user.created_at, sess.expires_at,
+                           user.email)
+
+
+def _slide(sess: models.Session, now: datetime) -> None:
+    """Gleitender Ablauf: höchstens alle ``TOUCH_INTERVAL`` ``last_seen_at`` und ``expires_at`` fortschreiben.
+
+    Die gewählte Dauer (1 oder 30 Tage) ergibt sich aus ``expires_at - (last_seen_at oder created_at)`` und bleibt
+    dadurch erhalten, ohne eigene Spalte."""
+    seen = sess.last_seen_at or sess.created_at
+    if sess.last_seen_at is not None and now - sess.last_seen_at < TOUCH_INTERVAL:
+        return
+    lifetime = max(sess.expires_at - seen, timedelta(0))
+    sess.last_seen_at = now
+    sess.expires_at = min(now + lifetime, sess.created_at + timedelta(days=MAX_DAYS))
+
+
+def revoke_all(user_id: uuid.UUID, url: str | None = None) -> int:
+    """Alle offenen Sitzungen eines Nutzers beenden; gibt ihre Zahl zurück."""
+    now = datetime.now(UTC)
+    with db.session(url) as s:
+        rows = s.scalars(select(models.Session).where(models.Session.user_id == user_id,
+                                                      models.Session.revoked_at.is_(None))).all()
+        for sess in rows:
+            sess.revoked_at = now
+        return len(rows)
 
 
 def revoke(token: str, url: str | None = None) -> bool:

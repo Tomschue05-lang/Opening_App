@@ -255,13 +255,18 @@ def test_routes_were_found():
 
 
 @pytest.mark.parametrize(("method", "path"), ROUTES, ids=[f"{m} {p}" for m, p in ROUTES])
-def test_server_mode_requires_session(server_client, method, path):
+def test_server_mode_requires_session(server_client, monkeypatch, method, path):
+    monkeypatch.setenv(config.REGISTRATION_ENV, "open")  # sonst antwortet /api/auth/register mit 403 (geschlossen)
     url = re.sub(r"\{[^}]+\}", "-", path)  # Pfadparameter: ungültiger Wert, damit nichts Echtes passiert
     public = api.is_public(path)
-    r = server_client.request(method, url)
-    assert (r.status_code == 401) != public, (r.status_code, r.text[:200])
+    origin = {"Origin": "https://trainer.example.org"}  # M2: schreibende Anfragen brauchen im Server-Modus Origin
+    r = server_client.request(method, url, headers=origin)
+    if public:  # me und logout-all prüfen die Sitzung selbst (401 mit Meldung), die übrigen brauchen keine
+        assert r.status_code != 401 or path in ("/api/auth/me", "/api/auth/logout-all"), (r.status_code, r.text[:200])
+    else:
+        assert r.status_code == 401, (r.status_code, r.text[:200])
     token = sessions.create_session(make_user())
-    r = server_client.request(method, url, headers={"Cookie": f"{sessions.COOKIE_NAME}={token}"})
+    r = server_client.request(method, url, headers={"Cookie": f"{sessions.COOKIE_NAME}={token}", **origin})
     assert r.status_code not in (401, 403), (r.status_code, r.text[:200])
 
 

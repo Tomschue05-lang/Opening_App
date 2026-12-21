@@ -172,3 +172,21 @@ class UserSetting(Base):
     key: Mapped[str] = mapped_column(String(64), primary_key=True)
     value: Mapped[Any] = mapped_column(JSON)
     updated_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow, onupdate=utcnow)
+
+
+class LoginAttempt(Base):
+    """Ein Fehlversuch (Anmelden) oder eine Registrierung, für die Ratenbegrenzung in der Datenbank (M2).
+
+    ``scope``: ``login_email``, ``login_ip`` oder ``register_ip``. ``key_hash``: HMAC-SHA256 der E-Mail bzw. IP mit dem
+    Server-Secret, damit die Tabelle weder Adressen noch IPs im Klartext hält. Alte Zeilen löscht ``ratelimit``."""
+
+    __tablename__ = "login_attempts"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    scope: Mapped[str] = mapped_column(String(16))
+    key_hash: Mapped[str] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow, index=True)
+
+    __table_args__ = (
+        Index("ix_login_attempts_scope_key_created", "scope", "key_hash", "created_at"),
+    )
