@@ -63,25 +63,27 @@ Zusätzlich (seit 19.12.2026) werden die **Pläne** geprüft:
 - Pfeile, Felder und Zug-Symbole zeichnet die App selbst (SVG über dem Brett). chessground ist nur noch für Figuren, Züge und Premoves zuständig, sein eigenes Zeichnen ist abgeschaltet.
 - **Lizenz:** Stockfish und chessground stehen unter GPLv3. Wer die App weitergibt, muss sie ebenfalls unter GPLv3 stellen.
 
-### 9.4 Fortschritt: Datenmodell v2 ⬜ (Task A2)
+### 9.4 Fortschritt: Datenmodell v2 ✅ (Task A2; Export/Import und Backend-Spiegel I10, O7)
 - Der Fortschritt im `localStorage` wird erweitert (neuer Schlüssel `opening-trainer-v2`, alte Sterne werden übernommen): je Variation beste Sterne, Anzahl Durchgänge, zuletzt geübt, perfekt seit, Stufe und Termin der Wiederholung, unsichere Züge; dazu Einstellungen, gemerkte Auswahl, Elo gesamt und je Opening sowie die letzten 200 Partien gegen Maia.
 - Die Rechenlogik (Datum nach Kalendertagen, Wiederholung, Elo) liegt in eigenen Modulen ohne Svelte und ist mit vitest getestet.
 - Später mit Benutzerkonten im Backend (9.1); deshalb ist das Format als JSON exportierbar zu halten.
 
 ---
 
-### 9.5 CI/CD-Pipeline ⬜ (Tasks K1–K6)
+### 9.5 CI/CD-Pipeline 🟡 (Tasks K1–K7; K0–K5 ✅, K6 Aufräumen/Branch-Schutz und K7 Deploy ⬜)
 - Jede Änderung läuft auf GitHub durch eine Pipeline: Tests mit Coverage-Ratsche (Abdeckung sinkt nie, neuer Code ≥ 80 %), Typen, Build, `validate`, Sicherheit (CodeQL, gitleaks, pip-audit, npm audit), Codequalität (ruff, ESLint, Prettier, Duplikate, toter Code), Rauchtest im Browser, Docker-Image mit Scan.
 - Stufenweise Strenge (Entscheidung des Nutzers, 21.12.2026): Tests, Build, Typen, Sicherheit und `validate` blockieren sofort; Qualitäts-Checks zuerst als Warnung, nach dem Aufräumen (K6) ebenfalls blockierend. Das Repo ist öffentlich. Deploy-Ziel noch offen.
 
-### 9.6 Daten-Warehouse und Insights ⬜ (Tasks L1–L11)
+### 9.6 Daten-Warehouse und Insights 🟡 (Tasks L1–L11; L1–L3 ✅, L4–L11 ⬜)
 - Alle Partien und Züge jedes Nutzers in DuckDB (Sternschema, Schlüssel `user_id`), Quellen chess.com, Lichess und PGN-Upload; Konten frei verknüpfbar, ohne Nachweis.
 - Engine-Analyse im Hintergrund in zwei Durchgängen (Tiefe 12, kritische Stellungen Tiefe 18 mit MultiPV 3), Standard die neuesten 500 Partien, wahlweise alle; Server rechnet, der Browser hilft mit.
 - Auswertungen frei filterbar (Zeitkontrollen in jeder Kombination, Zeitraum, Farbe, Opening): Openings und Winrate, Zugklassen (volle Skala mit eigenen Regeln), Taktik-Motive, Endspiele, Bauernstruktur, Entwicklung, Zeitnot. Ergebnis: Insights-Seite mit Drill-down, Taktik-Puzzles (Musterstellungen, dann eigene Partien) und KI-Coach.
+- **Umgesetzt (L1–L3, in `main`):** DuckDB-Sternschema im Paket `backend/opening_trainer/warehouse/` (`raw_game` je Plattform und Partie-ID, `fact_game` je `(user_id, game_key)`, Dimensionen wie `dim_user`, `dim_time_control`), lokaler Nutzer, Import der chess.com-Partien und Züge (L1); Lichess-Import (NDJSON) und PGN-Upload `POST /api/warehouse/upload` mit eigenem, größerem Body-Limit (L2); Insights-API `/api/insights/openings` und `/api/insights/winrate` (Winrate nach Opening, Farbe, Zeitkontrolle, Elo-Abstand, Wochentag, Uhrzeit, Länge, Zeitraum; Konto per Parameter geprüft, ungültige Werte 422) (L3). Noch nicht da: Analyse-Worker, Zugklassen, Motive, Endspiele, Insights-Seite, Puzzles, KI-Coach (L4–L11).
 
-### 9.7 Nutzer und Login ⬜ (Tasks M1–M6)
+### 9.7 Nutzer und Login 🟡 (Tasks M1–M6; M1 ✅, M2–M6 ⬜)
 - Lokal ohne Login (automatischer lokaler Nutzer), auf dem Server mit Konten; Konten und Fortschritt in SQLite, auf dem Server später Postgres.
 - Anmeldung in Stufen: E-Mail und Passwort (argon2id, Sitzung per HttpOnly-Cookie), dann Passkeys, mit Mailversand Magic-Link und Passwort zurücksetzen. Export und Löschen aller Daten eines Nutzers.
+- **Umgesetzt (M1, in `main`):** Nutzermodell in SQLite (SQLAlchemy, Alembic) im Paket `backend/opening_trainer/accounts/`, Modus über `OPENING_TRAINER_MODE` = `local` (Standard, ohne Login, automatischer lokaler Nutzer) oder `server`; verknüpfte Plattform-Konten. Lokal startet die App nur auf Loopback; für `--host 0.0.0.0` braucht es `OPENING_TRAINER_ALLOW_REMOTE=1` (im Docker-Image gesetzt). Im Server-Modus sind nur Oberfläche, `/healthz` und `/api/auth/*` öffentlich, alles andere verlangt eine Anmeldung. Login, Sitzungen, Passkeys, Mail, Export/Löschen (M2–M6) sind offen.
 
 ## 12. Nächste Schritte (Vorschlag)
 

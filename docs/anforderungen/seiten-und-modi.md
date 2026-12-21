@@ -5,30 +5,29 @@ Teil der [Anforderungen](../ANFORDERUNGEN.md). Abschnittsnummern wie im Gesamtdo
 ## 3. Navigation und Seiten
 
 ### 3.1 Startseite ✅
-- Überschrift „Opening-Trainer“, darunter ein kurzer Untertitel.
-- Der Button **„Alle Openings gemischt üben“** steht **rechtsbündig in derselben Zeile wie die Überschrift**, vertikal mittig.
-- Darunter eine **Suchleiste** („Openings suchen …“, ⌘K / Strg+K oder `/` springt hinein) und rechts daneben ein Filter **Alle / Weiß / Schwarz**. Die Suche findet Openings über Name, Beschreibung, Seite und Gruppen, ohne Rücksicht auf Groß-/Kleinschreibung und Umlaute. Passt nichts, erscheint ein Hinweis.
-- Darunter eine **Kachel pro Opening**. Die Kacheln sind bewusst kompakt und zeigen nur:
-  - oben hervorgehoben **nur „Weiß“ oder „Schwarz“**, ohne „mit“ und ohne „Entwurf“,
-  - den **Namen** des Openings,
-  - unten die **Anzahl der Variationen**, die **Anzahl gelöster Variationen** und einen **Fortschrittsbalken**.
-  - **Keine** Beschreibung und keine Zugfolge in der Kachel.
+- Seit J4 (20.12.2026) **ohne Überschrift und Erklärtext** (abgelöst: Überschrift mit Untertitel). Darüber eine symmetrische KPI-Leiste mit immer 4 gleichen Feldern; der Button **„Alle gemischt üben“** steht in der Werkzeugzeile.
+- In der Werkzeugzeile eine **Suchleiste** („Openings suchen …“, ⌘K / Strg+K oder `/` springt hinein) und rechts daneben ein Filter **Alle / Weiß / Schwarz**. Die Suche findet Openings über Name, Beschreibung, Seite und Gruppen, ohne Rücksicht auf Groß-/Kleinschreibung und Umlaute. Passt nichts, erscheint ein Hinweis.
+- Darunter eine **Kachel pro Opening** (J4: 5rem hoch, 4 Spalten ab 1280px, nur das Raster scrollt). Die Kacheln sind bewusst kompakt und zeigen nur:
+  - einen kleinen **Farbstein** Weiß/Schwarz, ohne „mit“ und ohne „Entwurf“,
+  - den **Namen** des Openings (bei „Familie: Variante“ nur der Teil nach dem Doppelpunkt),
+  - **gelöst/gesamt** und „x fällig“ sowie einen dünnen **Fortschrittsbalken**, auch bei 0 % als Spur.
+  - **Keine** Beschreibung, keine Zugfolge und kein „zuletzt …“ in der Kachel.
 - Klick auf eine Kachel öffnet die Opening-Seite.
 - **Unter-Openings** (z. B. Alapin-Variante unter Sizilianisch) haben eine eigene Kachel, ohne Untertitel; die Suche findet sie auch über den Namen des Eltern-Openings.
-- **Alle Kacheln sind gleich aufgebaut** (Wunsch des Nutzers, 19.12.2026): Seite, Titel in einer Zeile (zu lang: „…“), unten fest „11 Variationen · 0 gelöst“ links und „zuletzt gestern“ / „noch nie geübt“ / „auffrischen“ rechts in derselben Zeile, darunter der Balken.
+- **Alle Kacheln sind gleich aufgebaut** (Wunsch des Nutzers, 19.12.2026): Titel in einer Zeile (zu lang: „…“), darunter immer an derselben Stelle `gelöst/gesamt` und der Balken. Die frühere Zeile „zuletzt gestern“ / „noch nie geübt“ / „auffrischen“ in der Kachel ist durch J4 abgelöst; B2 gilt dort nicht mehr (Opening-Seite und Training zeigen es weiter).
 
 ### 3.2 Opening-Seite ✅
 - Name und Beschreibung des Openings sowie der Button „Alle Variationen gemischt üben“, der nur dieses Opening mischt.
 - Eine **Suchleiste** für die Variationen: findet über Titel, Einleitung, Gruppe und Züge, in deutscher wie englischer Notation (z. B. „Sf3“ oder „Nf3“). Angezeigt wird, wie viele Variationen passen.
 - Die Variationen werden **nach Gruppen** aufgelistet. Jede Variation zeigt Titel, ihre Länge in Zügen, die erreichten Sterne und wann sie zuletzt geübt wurde (die Zugvorschau entfällt, siehe unten).
 - Klick auf eine Variation startet das Training dieser Linie.
-- **Variationszeilen aufgeräumt** ⬜ (Wunsch des Nutzers, 19.12.2026, Task H3):
+- **Variationszeilen aufgeräumt** ✅ (Wunsch des Nutzers, 19.12.2026, Task H3):
   - **Keine Zugnotation** mehr in der Zeile (die Vorschau „… 11.Ld2 Sgf6 12.0-0-0 Le7“ entfällt, siehe 10.11). Die Suche findet Variationen weiter über ihre Züge.
   - **Der Name der Linie** ist das Wichtigste: größer als heute (etwa 1.125rem, halbfett) und **senkrecht mittig** in der Zeile.
   - **Rechts eine ruhige Gruppe auf einer Linie**, senkrecht mittig: Sterne, „13 Züge“, der Status („noch nie geübt“, „zuletzt gestern“, „auffrischen“, „fällig“) und direkt daneben der Button **„Ansehen“**. Gleiche Abstände, gleiche Höhe, in jeder Zeile an derselben Stelle, so dass die Spalten untereinander bündig sind. Keine Mittelpunkte „·“ als Trenner.
   - Klick auf die Zeile: siehe 4.10 („Erst ansehen“ bei nie geübten Linien).
 
-- **Unter-Openings** erscheinen in der Gruppe, zu der sie gehören, als eigener Eintrag mit grünem Rahmen: Name, Anzahl Variationen mit Pfeil „→“, Beschreibung und „mit Weiß/Schwarz“, wenn die Seite abweicht. Klick öffnet die Opening-Seite des Unter-Openings; die Brotkrumen zeigen Openings › Eltern › Unter-Opening (auch auf der Trainingsseite). Wunsch des Nutzers (19.12.2026): Openings mit sehr vielen Buchzügen spalten sich eine Ebene tiefer auf, z. B. Sizilianisch › Alapin.
+- **Unter-Openings** erscheinen in der Gruppe, zu der sie gehören, als eigener Eintrag mit grünem Rahmen: Name, Anzahl Variationen mit Pfeil „→“, Beschreibung und „mit Weiß/Schwarz“, wenn die Seite abweicht. Klick öffnet die Opening-Seite des Unter-Openings; oben auf dem Unter-Opening steht der Link „Teil von <Eltern-Opening>“ (N1c; Brotkrumen entfallen seit N1a, abgelöst). Wunsch des Nutzers (19.12.2026): Openings mit sehr vielen Buchzügen spalten sich eine Ebene tiefer auf, z. B. Sizilianisch › Alapin.
 
 ### 3.2a Übersichtsseite je Opening ✅
 Wunsch des Nutzers (19.12.2026): Für jedes Opening, auch für Unter-Openings, gibt es eine Übersichtsseite (`#/o/<id>/uebersicht`). Sie wird auf der Opening-Seite über einen Eintrag im Stil einer Variation geöffnet („Übersicht: Konzepte und Pläne“, grüner Rahmen, über der Suche).
@@ -94,7 +93,7 @@ Inhaltlich fehlen bei Pirc noch „Warum“ und „So geht es weiter“, weil di
 
 Danach stehen zur Wahl: **Zur Analyse**, **Nochmal**, **Nächste Variation**.
 
-### 4.7 Perfektionieren ⬜ (Task C2)
+### 4.7 Perfektionieren ✅ (Task C2)
 Wunsch des Nutzers: Ein Opening „perfektionieren“, also jede Variante einmal fehlerfrei aus dem Kopf spielen.
 - Es kommt **zufällig eine Variante** aus der Auswahl (ein Opening oder mehrere), die in dieser Sitzung noch nicht perfekt war, nie zweimal dieselbe hintereinander. Der Titel ist bis zum Ende verborgen.
 - **Ohne Hilfen:** kein Tipp, kein „Zug zeigen“, keine Erklärungen, keine Pfeile, keine Bewertungsleiste. Die Sprechblase zeigt nur ✓ oder ✗.
@@ -119,7 +118,7 @@ Die Modi folgen bewährten Lerntechniken. Neue Funktionen sollen mindestens eine
 ### 4.10 Schwachstellen, Ansehen, Plan-Quiz ✅
 - **Schwachstellen üben:** Jeder falsche Zug wird mit seiner Stelle gezählt, ein späterer richtiger Zug zählt ihn wieder herunter. Am Ende einer Linie steht „Noch unsicher: …“; auf der Opening-Seite startet „Schwachstellen üben“ die Variationen direkt vor den unsicheren Zügen.
 - **Erst ansehen:** Noch nie gespielte Variationen kann man zuerst Zug für Zug mit Erklärung und Pfeilen ansehen, ohne Wertung. Danach „Jetzt selbst spielen“.
-- **Ansehen als Standard für neue Linien** ⬜ (Wunsch des Nutzers, 19.12.2026, Task H4):
+- **Ansehen als Standard für neue Linien** ✅ (Wunsch des Nutzers, 19.12.2026, Task H4):
   - Ein Klick auf eine **noch nie geübte** Variation öffnet zuerst das **Ansehen** (`#/o/<id>/v/<vid>/ansehen`), nicht das Training. Man klickt sich mit → bzw. dem Vor-Button durch die Linie.
   - Am Ende des Ansehens steht als Hauptbutton **„Jetzt üben →“**. Er startet das normale Training dieser Linie, in dem Fehler wie gewohnt angezeigt und gezählt werden (4.2).
   - Wer die Linie schon kennt, kann jederzeit mit einem zweiten, ruhigen Button „Direkt üben“ ins Training springen.
@@ -127,7 +126,7 @@ Die Modi folgen bewährten Lerntechniken. Neue Funktionen sollen mindestens eine
   - Gilt auch für den Button „Nächste“ nach einer Linie: Ist die nächste Variation neu, beginnt sie im Ansehen.
 - **Plan-Quiz (optional):** Am Ende zeichnet man den Plan selbst als Pfeil, bevor die App ihn zeigt. Braucht ein eigenes Inhaltsfeld mit Frage und Lösung.
 
-### 4.11 Name der Eröffnung über der Zugliste ⬜ (Wunsch des Nutzers, 19.12.2026, Task H2)
+### 4.11 Name der Eröffnung über der Zugliste ✅ (Wunsch des Nutzers, 19.12.2026, Task H2)
 Vorbild ist chess.com („Spiel vs. Bots“): Über der Zugliste steht, welche Eröffnung und Variation gerade auf dem Brett ist, und der Name wechselt mit jedem Zug.
 - **Ort:** ganz oben in der rechten Karte, im Tab „Züge“ direkt über der Zugliste, eine Zeile, bei Überlänge mit „…“ und vollem Namen im Tooltip (10.6).
 - **Inhalt:** der Name der tiefsten benannten Stellung, die bisher erreicht wurde, aus dem Buch (D3: benannte Linien von Lichess, Englisch wie bei chess.com), z. B. „Pirc Defense“ nach 1.e4 d6 2.d4, „Pirc Defense: Main Line, Byrne Variation“ nach 4.Lg5. Zugumstellungen werden erkannt. Verlässt die Partie das Buch, bleibt der letzte Name stehen.
@@ -137,7 +136,7 @@ Vorbild ist chess.com („Spiel vs. Bots“): Über der Zugliste steht, welche E
 
 ---
 
-## 4a. Serien (Streak-Flammen) ⬜ (Task F3, Branch `feature/f3-streak-flammen`)
+## 4a. Serien (Streak-Flammen) ✅ (Task F3, Branch `feature/f3-streak-flammen`)
 Wunsch des Nutzers (19.12.2026): Oben rechts auf jeder Seite, neben dem Hell/Dunkel-Schalter:
 - **rote Flamme mit Zahl:** Tage in Folge, an denen die App geöffnet wurde (es gibt noch keine Konten; ein ausgelassener Tag setzt auf 1 zurück);
 - **kleinere blaue Flamme mit Zahl:** Linien in Folge ohne Fehler und ohne Tipp; ein falscher Zug setzt sie sofort auf 0.
@@ -154,11 +153,11 @@ Wunsch des Nutzers (19.12.2026): Oben rechts auf jeder Seite, neben dem Hell/Dun
 - **Bewertung des eigenen Zugs:** bester Zug, guter Zug, ungenau, Fehler oder grober Fehler, dazu was Stockfish gespielt hätte und wie viele Bauern der Zug kostet.
 - Stockfish 19 läuft **lokal im Browser** (WASM, „lite single-threaded“), ohne CDN und offline-fähig.
 
-### 5.2 Offen ⬜
-- **Automatisch erzeugte Ideen unter den Engine-Zügen** („greift den Läufer an“, „Bauernhebel gegen e5“). Die POC hatte das, es wurde noch nicht übernommen.
-- **Drohungsanalyse:** „Was der Gegner vorhat“, über einen Nullzug. Auch das war in der POC vorhanden und ist noch nicht übernommen.
+### 5.2 Offen 🟡
+- **Automatisch erzeugte Ideen unter den Engine-Zügen** („greift den Läufer an“, „Bauernhebel gegen e5“). Die POC hatte das, es wurde noch nicht übernommen. ⬜
+- **Drohungsanalyse:** „Was der Gegner vorhat“, über einen Nullzug ✅ (Task I13, „Was droht?“ in der Analyse).
 
-### 5.3 KI-Chat zur Stellung ⬜ (Task F1, Branch `feature/f1-ki-chat`)
+### 5.3 KI-Chat zur Stellung ✅ (Task F1, Branch `feature/f1-ki-chat`)
 Wunsch des Nutzers (19.12.2026): Die rechte Karte der Trainingsseite hat oben **zwei Tabs: „Züge“** (Zugliste wie bisher) **und „KI-Chat“**. Im Chat fragt man zur Stellung auf dem Brett, und die KI erklärt ausführlich Bewertung, Drohungen und Pläne. Das Design bleibt wie in Abschnitt 10.
 - **Lokal:** Qwen über Ollama, Standard `qwen3.5:9b` (Nachfolger von Qwen3-8B, ca. 6,6 GB, passt auf 16 GB RAM), austauschbar über `TRAINER_LLM_MODEL`. Ohne Ollama erscheint ein ruhiger Hinweis zur Installation; der Rest der App läuft unverändert.
 - **Das Modell rechnet nicht.** Bewertung und beste Züge kommen von Stockfish, Material, Drohungen und Bauernstruktur von python-chess. Das Modell formuliert nur und nennt nur Züge aus diesem Kontext.
@@ -176,5 +175,5 @@ Wunsch des Nutzers (19.12.2026): Die rechte Karte der Trainingsseite hat oben **
 - Falsche Züge werden **nicht akzeptiert**, sondern wie im Trainingsmodus als falsch markiert und zurückgenommen. Tipps sind verfügbar.
 - Sieht das Repertoire in einer Stellung **zwei eigene Züge** vor, gelten im gemischten Modus **beide als richtig**, und es geht im jeweiligen Ast weiter. Die POC hatte genau hier Widersprüche: Je nach zufällig gezogener Aufgabe galt ein anderer Zug als richtig.
 - Am Ende erscheint die Zusammenfassung der Variation, in der man gelandet ist.
-- ⬜ **Offen:** Die Auswahl der gegnerischen Züge ist bisher gleich verteilt zufällig. Geplant ist eine Gewichtung nach realer Häufigkeit und Elo (siehe Abschnitt 7).
-- ✅ **Auswahl der Openings** (Wunsch des Nutzers, Task C1; Seite `#/mixed`, Auswahl in der URL als `#/mixed/s/<ids>`, Training `#/mixed/go/<ids>`): „Alle Openings gemischt üben“ öffnet zuerst eine Auswahl. Openings in zwei Spalten nach Weiß und Schwarz, alle Zeilen gleich breit und groß (ca. 3,75rem hoch); Unter-Openings nur innen eingerückt mit einem kleinen Verbindungsstrich, mit Schnellwahl Alle / Keine / Nur Weiß / Nur Schwarz und der Zahl der gewählten Variationen. Die Auswahl wird gemerkt und steht in der URL. Der Button auf der Opening-Seite startet weiterhin direkt mit diesem Opening.
+- ✅ **Gewichtung** (Task I11): Die gegnerischen Züge werden nach realer Häufigkeit gewichtet (Mindestanteil 10 % je Zweig, O9); Elo-Gewichtung siehe Abschnitt 7.
+- ✅ **Auswahl der Openings** (Wunsch des Nutzers, Task C1; Seite `#/mixed`, Auswahl in der URL als `#/mixed/s/<ids>`, Training `#/mixed/go/<ids>`): „Alle Openings gemischt üben“ öffnet zuerst eine Auswahl. Openings in zwei Spalten nach Weiß und Schwarz, alle Zeilen gleich breit und groß (ca. 3,75rem hoch, Rundung `--r-l` statt 1.25rem, G2 abgelöst durch J2); Unter-Openings (Center Game, Alien Gambit, Alapin) als eigene normale Zeile direkt hinter ihrem Eltern-Opening, ohne Einrückung und Verbindungsstrich (G1), mit Schnellwahl Alle / Keine / Nur Weiß / Nur Schwarz und der Zahl der gewählten Variationen. Die Auswahl wird gemerkt und steht in der URL. Der Button auf der Opening-Seite startet weiterhin direkt mit diesem Opening.
