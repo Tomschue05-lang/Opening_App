@@ -434,8 +434,11 @@ def _analyse_run(args, wh, user, queue, spec, processes) -> int:
     def on_chunk(r: an.ChunkResult) -> None:
         if not r.pass_no:
             return
-        if r.pass_no == 3:  # L5: nur Zugklassen neu (Regeländerung), ohne Engine
+        if r.pass_no == 3:  # L5/L6: Zugklassen und Motive neu (Regeländerung), ohne Engine
             print(f"  Zugklassen: {r.games} Partien neu klassifiziert ({r.positions} Züge)", flush=True)
+            return
+        if r.pass_no == 4:  # L7: Endspiele ohne Engine
+            print(f"  Endspiele: {r.games} Partien ausgewertet", flush=True)
             return
         t = totals[r.pass_no]
         t[0] += r.games
