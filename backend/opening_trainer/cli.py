@@ -52,12 +52,17 @@ def cmd_serve(args: argparse.Namespace) -> int:
     print(f"Opening-Trainer läuft auf {url}  (Beenden mit Strg+C)")
     if not args.no_browser and not args.api_only:
         threading.Timer(1.2, lambda: webbrowser.open(url)).start()
+    from . import logging_setup
+
+    logging_setup.configure()
     uvicorn.run(
         "opening_trainer.app:create_app",
         factory=True,
         host=args.host,
         port=args.port,
         reload=args.reload,
+        log_config=None,  # P4: Logging richtet logging_setup ein
+        access_log=False,  # ersetzt durch das Request-Log ohne Query-String
         reload_dirs=[str(ROOT / "backend")] if args.reload else None,
     )
     return 0
