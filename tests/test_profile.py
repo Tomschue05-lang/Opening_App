@@ -91,4 +91,5 @@ def test_saved_for_local_user(client):
     with db.session() as s:
         rows = s.scalars(select(models.UserSetting)).all()
     assert [(r.user_id, r.key, r.value) for r in rows] == [
-        (users.local_user().user_id, "chesscom_username", "TestSpieler")]
+        (users.local_user().user_id, "chesscom_username", "TestSpieler")
+    ]

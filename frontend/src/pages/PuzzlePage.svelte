@@ -17,7 +17,17 @@
   import { de, dests, promotionFor, toUci, tryMove, uciMove } from '../lib/chess';
   import { progress, save } from '../lib/progress.svelte';
   import { today } from '../lib/progress-core';
-  import { MAX_OWN, collectPuzzles, judgeMove, newSession, noteResult, opponentReply, pickPuzzle, recordResult, type Puzzle } from '../lib/puzzle-core';
+  import {
+    MAX_OWN,
+    collectPuzzles,
+    judgeMove,
+    newSession,
+    noteResult,
+    opponentReply,
+    pickPuzzle,
+    recordResult,
+    type Puzzle,
+  } from '../lib/puzzle-core';
   import { navigate, replaceHash } from '../lib/router.svelte';
   import { concise, KIND_COLOR, type Badge, type Shape } from '../lib/shapes';
   import { isEditableTarget, keyLabel, shortcutFor, type KeyLike } from '../lib/shortcuts';
@@ -175,7 +185,10 @@
     own++;
     fails = 0;
     badge = { square: m.to, kind: 'good' };
-    shapes = [...(child.marks ?? []).map((s) => ({ orig: s, color: KIND_COLOR.mark })), ...(child.arrows ?? []).map(([a, b, k]) => ({ orig: a, dest: b, color: KIND_COLOR[k] }))];
+    shapes = [
+      ...(child.marks ?? []).map((s) => ({ orig: s, color: KIND_COLOR.mark })),
+      ...(child.arrows ?? []).map(([a, b, k]) => ({ orig: a, dest: b, color: KIND_COLOR[k] })),
+    ];
     coach = { kind: 'good', title: 'Richtig', text: concise(child.comment).lead };
     const reply = own < MAX_OWN ? opponentReply(child) : null;
     if (!reply) return finish();
@@ -239,7 +252,17 @@
     const g = new Chess(fen);
     const turnColor = g.turn() === 'w' ? ('white' as const) : ('black' as const);
     const mine = side === 'w' ? ('white' as const) : ('black' as const);
-    return { fen, turnColor, movable: phase === 'play' ? mine : undefined, dests: dests(g), lastMove, check: g.isCheck(), shapes, badge, version };
+    return {
+      fen,
+      turnColor,
+      movable: phase === 'play' ? mine : undefined,
+      dests: dests(g),
+      lastMove,
+      check: g.isCheck(),
+      shapes,
+      badge,
+      version,
+    };
   });
   const orientation = $derived((side === 'w') !== flipped ? ('white' as const) : ('black' as const));
   const rows = $derived.by(() => {
@@ -254,7 +277,11 @@
   const stats = $derived(progress.puzzles);
   const day = $derived(stats.today.day === today() ? stats.today : { n: 0, ok: 0 });
   const quote = $derived(day.n ? Math.round((day.ok / day.n) * 100) : undefined);
-  const lineHref = $derived(puzzle?.context.opening && puzzle.context.variation ? `/o/${encodeURIComponent(puzzle.context.opening)}/v/${encodeURIComponent(puzzle.context.variation)}` : null);
+  const lineHref = $derived(
+    puzzle?.context.opening && puzzle.context.variation
+      ? `/o/${encodeURIComponent(puzzle.context.opening)}/v/${encodeURIComponent(puzzle.context.variation)}`
+      : null,
+  );
 
   function onkey(e: KeyboardEvent) {
     if (!go || !puzzle || isEditableTarget(e.target as HTMLElement)) return;
@@ -281,19 +308,31 @@
 {:else if loading}
   <div class="skel" style:height="12rem" aria-hidden="true"></div>
 {:else if !go}
-  <OpeningPicker {openings} bind:selected starts={[{ label: 'Puzzles starten', onstart: (sel) => navigate('/puzzles/go/' + sel.map(encodeURIComponent).join(',')) }]} />
+  <OpeningPicker
+    {openings}
+    bind:selected
+    starts={[{ label: 'Puzzles starten', onstart: (sel) => navigate('/puzzles/go/' + sel.map(encodeURIComponent).join(',')) }]}
+  />
 {:else if !puzzle}
   <p class="empty">Für diese Auswahl gibt es noch keine Puzzles. <a href="#/puzzles">Auswahl ändern</a></p>
 {:else}
   <div class="wrap">
     <div class="grid">
       <aside class="left">
-        <p class="who"><span class="piece" aria-hidden="true">{side === 'w' ? '♔' : '♚'}</span> Du spielst {side === 'w' ? 'Weiß' : 'Schwarz'}</p>
+        <p class="who">
+          <span class="piece" aria-hidden="true">{side === 'w' ? '♔' : '♚'}</span> Du spielst {side === 'w' ? 'Weiß' : 'Schwarz'}
+        </p>
         <h2 class="title">{puzzle.context.openingName ?? 'Gemischte Stellung'}</h2>
         {#if puzzle.context.title}<p class="var">{puzzle.context.title}</p>{/if}
         <dl class="score">
-          <div><dt>Serie</dt><dd>{stats.streak}</dd></div>
-          <div><dt>Beste Serie</dt><dd>{stats.best}</dd></div>
+          <div>
+            <dt>Serie</dt>
+            <dd>{stats.streak}</dd>
+          </div>
+          <div>
+            <dt>Beste Serie</dt>
+            <dd>{stats.best}</dd>
+          </div>
         </dl>
         <p class="links">
           {#if phase === 'done' && lineHref}<a class="btn" href="#{lineHref}">Linie üben</a>{/if}

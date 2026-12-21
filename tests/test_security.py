@@ -4,7 +4,6 @@ from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
-
 from opening_trainer import llm
 from opening_trainer.app import CONTENT_DIR, create_app
 
@@ -123,7 +122,7 @@ def test_long_list_entry_422(client):
 
 @pytest.mark.parametrize("bad", ["NaN", "Infinity", "-1", "1e999"])
 def test_weights_must_be_finite(client, bad):
-    raw = '{"fen": "%s", "restrict": ["e2e4"], "weights": {"e2e4": %s}}' % (FEN, bad)
+    raw = f'{{"fen": "{FEN}", "restrict": ["e2e4"], "weights": {{"e2e4": {bad}}}}}'
     r = client.post("/api/maia/move", content=raw, headers={"content-type": "application/json"})
     assert r.status_code == 422
 
@@ -163,10 +162,12 @@ def test_response_cache_is_bounded(monkeypatch):
 
 # --- P1: Security-Header, Fehler ohne Interna -------------------------------------------------
 
+
 def _dist(tmp_path):
     (tmp_path / "assets").mkdir()
     (tmp_path / "index.html").write_text(
-        '<html><head><script>var t=1;</script><script type="module" src="/assets/a.js"></script></head></html>')
+        '<html><head><script>var t=1;</script><script type="module" src="/assets/a.js"></script></head></html>'
+    )
     return tmp_path
 
 
@@ -185,6 +186,17 @@ def test_security_headers_everywhere(tmp_path):
     assert "worker-src 'self' blob:" in csp and "'unsafe-eval'" not in csp
     assert "script-src 'self' 'wasm-unsafe-eval' 'sha256-" in csp
     assert len(security.inline_script_hashes(tmp_path / "index.html")) == 1  # Modul-Skript zählt nicht
+
+
+def test_unknown_api_path_is_404_not_spa(tmp_path):
+    """O10: Unbekannte /api-Pfade liefern 404 als JSON, die Oberfläche bleibt für alle anderen Pfade."""
+    c = TestClient(create_app(CONTENT_DIR, _dist(tmp_path)))
+    for path in ["/api/gibt-es-nicht", "/api/auth/me", "/api"]:
+        r = c.get(path)
+        assert r.status_code == 404, path
+        assert r.headers["content-type"].startswith("application/json"), path
+    r = c.get("/irgendeine/seite")
+    assert r.status_code == 200 and r.text.startswith("<html>")
 
 
 def test_host_rejection_has_headers(client):

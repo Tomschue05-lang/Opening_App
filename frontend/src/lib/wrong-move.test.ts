@@ -94,7 +94,10 @@ describe('requestWrongMove (Engine gemockt)', () => {
   const fen = pos('e4', 'e5', 'Nf3', 'd6');
   const bad = { fen: '', lines: [{ score: { cp: -250 }, pv: ['d8g5'], depth: 12 }], depth: 12, done: true };
 
-  async function load(analyse: (fen: string, o: { movetime?: number }, cb: (a: unknown) => void) => void, cached: () => unknown = () => undefined) {
+  async function load(
+    analyse: (fen: string, o: { movetime?: number }, cb: (a: unknown) => void) => void,
+    cached: () => unknown = () => undefined,
+  ) {
     vi.resetModules();
     vi.doMock('./engine', async (orig) => ({
       ...(await orig<typeof import('./engine')>()),

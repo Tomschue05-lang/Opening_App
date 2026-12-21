@@ -53,20 +53,47 @@
 
 <div class="navbar" role="toolbar" aria-label={label}>
   {#if go}
-    <button class="ib" aria-label="Zum Anfang" title={k('Zum Anfang', '↑')} disabled={cur === 0} onclick={() => go(0)}><svg viewBox="0 0 16 16"><path d={NAV.first} /></svg></button>
-    <button class="ib" aria-label="Zug zurück" title={k('Zug zurück', '←')} disabled={cur === 0} onclick={() => go(cur - 1)}><svg viewBox="0 0 16 16"><path d={NAV.prev} /></svg></button>
-    <button class="ib" class:hot aria-label="Zug vor" title={k('Zug vor', '→')} disabled={cur === len} onclick={() => go(cur + 1)}><svg viewBox="0 0 16 16"><path d={NAV.next} /></svg></button>
-    <button class="ib" aria-label="Zum Ende" title={keys ? 'Zur aktuellen Stellung (↓)' : 'Zum Ende'} disabled={cur === len} onclick={() => go(len)}><svg viewBox="0 0 16 16"><path d={NAV.last} /></svg></button>
+    <button class="ib" aria-label="Zum Anfang" title={k('Zum Anfang', '↑')} disabled={cur === 0} onclick={() => go(0)}>
+      <svg viewBox="0 0 16 16"><path d={NAV.first} /></svg>
+    </button>
+    <button class="ib" aria-label="Zug zurück" title={k('Zug zurück', '←')} disabled={cur === 0} onclick={() => go(cur - 1)}>
+      <svg viewBox="0 0 16 16"><path d={NAV.prev} /></svg>
+    </button>
+    <button class="ib" class:hot aria-label="Zug vor" title={k('Zug vor', '→')} disabled={cur === len} onclick={() => go(cur + 1)}>
+      <svg viewBox="0 0 16 16"><path d={NAV.next} /></svg>
+    </button>
+    <button
+      class="ib"
+      aria-label="Zum Ende"
+      title={keys ? 'Zur aktuellen Stellung (↓)' : 'Zum Ende'}
+      disabled={cur === len}
+      onclick={() => go(len)}
+    >
+      <svg viewBox="0 0 16 16"><path d={NAV.last} /></svg>
+    </button>
     {#if onflip || sound || onhelp}<span class="sep" aria-hidden="true"></span>{/if}
   {/if}
   {#if onflip}
-    <button class="ib" aria-label="Brett drehen" title={k('Brett drehen', 'F')} aria-keyshortcuts={keys ? 'F' : undefined} onclick={onflip}><svg viewBox="0 0 16 16"><path d={NAV.flip} /></svg></button>
+    <button class="ib" aria-label="Brett drehen" title={k('Brett drehen', 'F')} aria-keyshortcuts={keys ? 'F' : undefined} onclick={onflip}>
+      <svg viewBox="0 0 16 16"><path d={NAV.flip} /></svg>
+    </button>
   {/if}
   {#if sound}
-    <button class="ib" aria-label={soundLabel} title={k(soundLabel, 'M')} aria-keyshortcuts={keys ? 'M' : undefined} aria-pressed={progress.settings.sound} onclick={toggleSound}><svg viewBox="0 0 16 16"><path d={progress.settings.sound ? NAV.soundOn : NAV.soundOff} /></svg></button>
+    <button
+      class="ib"
+      aria-label={soundLabel}
+      title={k(soundLabel, 'M')}
+      aria-keyshortcuts={keys ? 'M' : undefined}
+      aria-pressed={progress.settings.sound}
+      onclick={toggleSound}
+    >
+      <svg viewBox="0 0 16 16"><path d={progress.settings.sound ? NAV.soundOn : NAV.soundOff} /></svg>
+    </button>
   {/if}
   {#if onhelp}
-    <button class="ib" aria-label="Hilfe und Kürzel" title="Hilfe und Kürzel (?)" aria-haspopup="dialog" onclick={onhelp}><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25" /><path d={NAV.help} /></svg></button>
+    <button class="ib" aria-label="Hilfe und Kürzel" title="Hilfe und Kürzel (?)" aria-haspopup="dialog" onclick={onhelp}>
+      <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25" /><path d={NAV.help} /></svg>
+    </button>
   {/if}
 </div>
 

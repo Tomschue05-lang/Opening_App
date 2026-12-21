@@ -48,7 +48,12 @@ class Explorer:
             return self.cache[key]
         params = {"play": key, "moves": 12, "topGames": 0}
         if self.token:
-            params |= {"variant": "standard", "speeds": "blitz,rapid,classical", "ratings": "1600,1800,2000,2200", "recentGames": 0}
+            params |= {
+                "variant": "standard",
+                "speeds": "blitz,rapid,classical",
+                "ratings": "1600,1800,2000,2200",
+                "recentGames": 0,
+            }
         url = LICHESS if self.token else MASTERS
         headers = {"Accept": "application/json"}
         if self.token:
@@ -105,7 +110,7 @@ def root_moves(o: Opening, content_dir: Path | None = None) -> list[str]:
     if not lines:
         return []
     prefix = []
-    for col in zip(*lines):
+    for col in zip(*lines, strict=False):
         if any(x != col[0] for x in col):
             break
         prefix.append(col[0])
@@ -150,7 +155,7 @@ def opening_stats(o: Opening, ex: Explorer, content_dir: Path | None = None) -> 
 
     fetches = 1
     heap: list[tuple[int, list[str], dict]] = [(-total, [], data)]
-    nodes = {(): data}
+    nodes: dict[tuple[str, ...], dict] = {(): data}
     while heap and len(lines) < LINE_COUNT:
         neg, path, stats = heapq.heappop(heap)
         if len(path) == LINE_PLIES or (path and fetches >= FETCH_BUDGET):
@@ -168,7 +173,7 @@ def opening_stats(o: Opening, ex: Explorer, content_dir: Path | None = None) -> 
             continue
         for m in children[:4]:
             heapq.heappush(heap, (-_total(m), path + [m["uci"]], m))
-    lines.sort(key=lambda l: -l["games"])
+    lines.sort(key=lambda line: -line["games"])
 
     return {
         "source": ex.source,
@@ -198,5 +203,7 @@ def write_all(content_dir: Path, only: list[str] | None = None, log=lambda m: pr
         if only and o.id not in only:
             continue
         stats = opening_stats(o, ex, content_dir)
-        (content_dir / o.id / "stats.json").write_text(json.dumps(stats, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        (content_dir / o.id / "stats.json").write_text(
+            json.dumps(stats, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+        )
         log(f"{o.id}: {stats['games']} Partien ab {' '.join(stats['root'])}, {len(stats['lines'])} Linien")

@@ -1,5 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { cellTitle, dayLabel, dueWithin, levelOf, logMaiaGame, logRun, mondayOf, normalizeActivity, thisWeek, weekGrid, weekdayIndex, MAX_ACTIVITY_DAYS } from './activity-core';
+import {
+  cellTitle,
+  dayLabel,
+  dueWithin,
+  levelOf,
+  logMaiaGame,
+  logRun,
+  mondayOf,
+  normalizeActivity,
+  thisWeek,
+  weekGrid,
+  weekdayIndex,
+  MAX_ACTIVITY_DAYS,
+} from './activity-core';
 import { defaultStore, normalize, newRecord } from './progress-core';
 
 const at = (y: number, m: number, d: number, h = 12) => new Date(y, m - 1, d, h, 30);
@@ -40,7 +53,12 @@ describe('Log', () => {
   it('normalize: alte Stände ohne Log, kaputte Einträge', () => {
     expect(normalize({ v: 2 }).activity).toEqual({});
     expect(defaultStore().activity).toEqual({});
-    const n = normalizeActivity({ '2026-12-01': { lines: 2, clean: 5 }, kaputt: { lines: 1 }, '2026-12-02': 'x', '2026-12-03': { lines: -1 } });
+    const n = normalizeActivity({
+      '2026-12-01': { lines: 2, clean: 5 },
+      kaputt: { lines: 1 },
+      '2026-12-02': 'x',
+      '2026-12-03': { lines: -1 },
+    });
     expect(n).toEqual({ '2026-12-01': { lines: 2, clean: 2, maia: 0 } });
     expect(normalizeActivity(null)).toEqual({});
   });
@@ -74,7 +92,9 @@ describe('Raster', () => {
     expect(thisWeek({}, now).cleanPct).toBeNull();
   });
   it('Sonntag gehört zur Woche davor', () => {
-    expect(thisWeek({ '2026-12-20': { lines: 2, clean: 2, maia: 0 }, '2026-12-14': { lines: 1, clean: 0, maia: 0 } }, at(2026, 12, 20)).lines).toBe(3);
+    expect(
+      thisWeek({ '2026-12-20': { lines: 2, clean: 2, maia: 0 }, '2026-12-14': { lines: 1, clean: 0, maia: 0 } }, at(2026, 12, 20)).lines,
+    ).toBe(3);
   });
 });
 

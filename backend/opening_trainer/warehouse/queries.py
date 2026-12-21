@@ -18,8 +18,11 @@ from __future__ import annotations
 import uuid
 from dataclasses import dataclass
 from datetime import date
+from typing import Any
 
 import duckdb
+
+from .db import fetch_row
 
 TIME_CLASSES = ("bullet", "blitz", "rapid", "daily")
 COLORS = ("w", "b")
@@ -57,7 +60,8 @@ class Filters:
 
 
 def _where(user_id: uuid.UUID, f: Filters) -> tuple[str, list]:
-    clauses, params = ["user_id = ?"], [user_id]
+    clauses: list[str] = ["user_id = ?"]
+    params: list[Any] = [user_id]
     if f.time_classes:
         clauses.append("list_contains(?, time_class)")
         params.append(list(f.time_classes))
@@ -94,9 +98,11 @@ def _round(x, n=4):
 
 # ───────── Openings
 
-_COUNTS = ("count(*) AS games, count(*) FILTER (WHERE result = 'win') AS wins, "
-           "count(*) FILTER (WHERE result = 'draw') AS draws, count(*) FILTER (WHERE result = 'loss') AS losses, "
-           "avg(score) AS score")
+_COUNTS = (
+    "count(*) AS games, count(*) FILTER (WHERE result = 'win') AS wins, "
+    "count(*) FILTER (WHERE result = 'draw') AS draws, count(*) FILTER (WHERE result = 'loss') AS losses, "
+    "avg(score) AS score"
+)
 # Der Zug, der das Buch verlassen hat, gehört mir: gerade Halbzug <-> ich bin Weiß.
 _OWN_EXIT = "book_exit_ply IS NOT NULL AND ((book_exit_ply % 2 = 0) = (color = 'w'))"
 _OPP_EXIT = "book_exit_ply IS NOT NULL AND ((book_exit_ply % 2 = 0) <> (color = 'w'))"
@@ -117,22 +123,46 @@ def openings(cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID, f: Filters) -> 
         f"FROM v_game WHERE {where} GROUP BY opening, color ORDER BY games DESC, opening, color"
     )
     out = []
-    for (name, color, in_rep, games, wins, draws, losses, score, elo, exit_move,
-         own_n, own_score, opp_n, opp_score) in cur.execute(sql, params).fetchall():
-        out.append({
-            "opening": name, "color": color, "in_repertoire": bool(in_rep),
-            "games": games, "wins": wins, "draws": draws, "losses": losses, "score": _round(score),
-            "avg_elo_diff": _round(elo, 1),
-            "avg_book_exit_move": _round(exit_move, 1),
-            "after_book": {"own_deviation": _after_book(own_n, own_score),
-                           "opponent_deviation": _after_book(opp_n, opp_score)},
-        })
+    for (
+        name,
+        color,
+        in_rep,
+        games,
+        wins,
+        draws,
+        losses,
+        score,
+        elo,
+        exit_move,
+        own_n,
+        own_score,
+        opp_n,
+        opp_score,
+    ) in cur.execute(sql, params).fetchall():
+        out.append(
+            {
+                "opening": name,
+                "color": color,
+                "in_repertoire": bool(in_rep),
+                "games": games,
+                "wins": wins,
+                "draws": draws,
+                "losses": losses,
+                "score": _round(score),
+                "avg_elo_diff": _round(elo, 1),
+                "avg_book_exit_move": _round(exit_move, 1),
+                "after_book": {
+                    "own_deviation": _after_book(own_n, own_score),
+                    "opponent_deviation": _after_book(opp_n, opp_score),
+                },
+            }
+        )
     return out
 
 
 def totals(cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID, f: Filters) -> dict:
     where, params = _where(user_id, f)
-    row = cur.execute(f"SELECT {_COUNTS} FROM v_game WHERE {where}", params).fetchone()  # noqa: S608
+    row = fetch_row(cur.execute(f"SELECT {_COUNTS} FROM v_game WHERE {where}", params))  # noqa: S608
     return {"games": row[0], "wins": row[1], "draws": row[2], "losses": row[3], "score": _round(row[4])}
 
 
@@ -170,8 +200,17 @@ def winrate(cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID, f: Filters, by: 
     out = []
     for k, label in steps:
         games, wins, draws, losses, score = found.get(k, (0, 0, 0, 0, None))
-        out.append({"key": k, "label": label, "games": games, "wins": wins, "draws": draws, "losses": losses,
-                    "score": _round(score)})
+        out.append(
+            {
+                "key": k,
+                "label": label,
+                "games": games,
+                "wins": wins,
+                "draws": draws,
+                "losses": losses,
+                "score": _round(score),
+            }
+        )
     return out
 
 
@@ -187,18 +226,29 @@ def games(cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID, f: Filters, limit:
     die Partie ist über ``url`` bzw. ``game_key`` auffindbar. ``date`` ist der lokale Tag des Nutzers.
     """
     where, params = _where(user_id, f)
-    total = cur.execute(f"SELECT count(*) FROM v_game WHERE {where}", params).fetchone()[0]  # noqa: S608
+    total = fetch_row(cur.execute(f"SELECT count(*) FROM v_game WHERE {where}", params))[0]  # noqa: S608
     rows = cur.execute(
         "SELECT game_key, end_local, color, opp_rating, my_rating, result, time_class, opening, "  # noqa: S608
         f"book_exit_ply, url, platform, account FROM v_game WHERE {where} "
         "ORDER BY end_time DESC, game_key LIMIT ? OFFSET ?",
         [*params, limit, offset],
     ).fetchall()
-    out = [{
-        "game_key": k, "date": end.date().isoformat() if end else None,
-        "end_local": end.isoformat(sep=" ", timespec="minutes") if end else None,
-        "color": color, "opp_rating": opp, "my_rating": my, "result": result, "time_class": tc, "opening": op,
-        "book_exit_move": None if bx is None else bx // 2 + 1,  # voller Zug, in dem das Buch endet
-        "url": url, "platform": plat, "account": acc,
-    } for k, end, color, opp, my, result, tc, op, bx, url, plat, acc in rows]
+    out = [
+        {
+            "game_key": k,
+            "date": end.date().isoformat() if end else None,
+            "end_local": end.isoformat(sep=" ", timespec="minutes") if end else None,
+            "color": color,
+            "opp_rating": opp,
+            "my_rating": my,
+            "result": result,
+            "time_class": tc,
+            "opening": op,
+            "book_exit_move": None if bx is None else bx // 2 + 1,  # voller Zug, in dem das Buch endet
+            "url": url,
+            "platform": plat,
+            "account": acc,
+        }
+        for k, end, color, opp, my, result, tc, op, bx, url, plat, acc in rows
+    ]
     return {"total": total, "limit": limit, "offset": offset, "games": out}

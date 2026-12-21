@@ -67,6 +67,12 @@ describe('Laden', () => {
     expect(parseStreak({ days: 'drei', lines: -2, lastDay: 'gestern' })).toEqual(emptyStreak());
   });
   it('übernimmt gültige Werte, Bestwert mindestens aktuelle Serie', () => {
-    expect(parseStreak({ days: 5, daysBest: 3, lastDay: '2026-12-18', lines: 4, linesBest: 9 })).toEqual({ days: 5, daysBest: 5, lastDay: '2026-12-18', lines: 4, linesBest: 9 });
+    expect(parseStreak({ days: 5, daysBest: 3, lastDay: '2026-12-18', lines: 4, linesBest: 9 })).toEqual({
+      days: 5,
+      daysBest: 5,
+      lastDay: '2026-12-18',
+      lines: 4,
+      linesBest: 9,
+    });
   });
 });

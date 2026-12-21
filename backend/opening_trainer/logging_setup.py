@@ -38,7 +38,7 @@ EXTRA_FIELDS = ("method", "path", "status", "duration_ms")
 
 
 def valid_request_id(value: str | None) -> bool:
-    return bool(value) and _VALID_REQUEST_ID.fullmatch(value) is not None
+    return value is not None and value != "" and _VALID_REQUEST_ID.fullmatch(value) is not None
 
 
 def _fields(record: logging.LogRecord) -> dict:
@@ -139,13 +139,23 @@ class RequestLogMiddleware:
                 if sent_start:
                     raise
                 # gleiche Form wie der Rückfall-Handler in security.py (P1): Problem-JSON, Code = request_id
-                problem = {"type": "about:blank", "title": "Interner Fehler", "status": 500,
-                           "detail": f"Interner Fehler, Code {rid}", "error_id": rid}
+                problem = {
+                    "type": "about:blank",
+                    "title": "Interner Fehler",
+                    "status": 500,
+                    "detail": f"Interner Fehler, Code {rid}",
+                    "error_id": rid,
+                }
                 body = json.dumps(problem, ensure_ascii=False).encode()
                 await send_with_id(
-                    {"type": "http.response.start", "status": 500,
-                     "headers": [(b"content-type", b"application/problem+json"),
-                                 (b"content-length", str(len(body)).encode())]}
+                    {
+                        "type": "http.response.start",
+                        "status": 500,
+                        "headers": [
+                            (b"content-type", b"application/problem+json"),
+                            (b"content-length", str(len(body)).encode()),
+                        ],
+                    }
                 )
                 await send({"type": "http.response.body", "body": body})
             finally:
@@ -154,7 +164,10 @@ class RequestLogMiddleware:
                 quiet = template in ("/healthz", "/readyz")
                 request_log.log(
                     logging.DEBUG if quiet else logging.INFO,
-                    "%s %s %s", scope["method"], template, status,
+                    "%s %s %s",
+                    scope["method"],
+                    template,
+                    status,
                     extra={"method": scope["method"], "path": template, "status": status, "duration_ms": ms},
                 )
         finally:

@@ -1,10 +1,8 @@
 from pathlib import Path
 
-from fastapi.testclient import TestClient
-
-from opening_trainer.app import create_app
 import chess
-
+from fastapi.testclient import TestClient
+from opening_trainer.app import create_app
 from opening_trainer.content import Issue, build_tree, check_plan_shapes, load_all, parse_variation_pgn, validate
 
 CONTENT = Path(__file__).resolve().parents[1] / "content"
@@ -101,7 +99,8 @@ def test_overview_blocks_and_diagram_checks(tmp_path):
 
     md = tmp_path / "overview.md"
     md.write_text(
-        "> Merksatz\n\n## Idee\nText.\n\n```brett\nzüge: 1.e4 e5 2.f4\npfeile: [%cal Gf4e5,Rd8h4] [%csl Ye5]\ntext: Bild\n```\n\n## Mehr\n- Punkt\n",
+        "> Merksatz\n\n## Idee\nText.\n\n```brett\nzüge: 1.e4 e5 2.f4\n"
+        "pfeile: [%cal Gf4e5,Rd8h4] [%csl Ye5]\ntext: Bild\n```\n\n## Mehr\n- Punkt\n",
         encoding="utf-8",
     )
     issues: list[Issue] = []
@@ -125,7 +124,9 @@ def test_every_opening_has_an_overview():
 def _quiz_content(tmp_path, quiz: str) -> Path:
     folder = tmp_path / "content" / "t"
     folder.mkdir(parents=True)
-    (folder / "v.pgn").write_text("1. e4 { Idee. [%hint Bauer.] } e5 2. Nf3 { Idee. [%hint Springer.] } Nc6 *", encoding="utf-8")
+    (folder / "v.pgn").write_text(
+        "1. e4 { Idee. [%hint Bauer.] } e5 2. Nf3 { Idee. [%hint Springer.] } Nc6 *", encoding="utf-8"
+    )
     (folder / "opening.toml").write_text(
         'name = "T"\nside = "white"\n[[variations]]\nid = "v"\nfile = "v.pgn"\ntitle = "V"\n'
         f'intro = "Intro."\nquiz = "{quiz}"\n[variations.summary]\nwhy = "Weil."\n',
@@ -139,9 +140,17 @@ def test_quiz_field_is_loaded_and_checked(tmp_path):
     assert load_all(ok)["t"].variations[0].quiz == "Wohin zieht der Lf1? [%cal Gf1c4]"
     assert not [i for i in validate(ok) if i.level == "error"]
     # Pfeil von einer schwarzen Figur, kein Pfeil, keine Frage
-    assert any("gehört nicht Weiß" in i.message for i in validate(_quiz_content(tmp_path / "b", "Frage? [%cal Gc6e5]")) if i.level == "error")
-    assert any("Lösung" in i.message for i in validate(_quiz_content(tmp_path / "c", "Nur eine Frage?")) if i.level == "error")
-    assert any("ohne Frage" in i.message for i in validate(_quiz_content(tmp_path / "d", "[%cal Gf1c4]")) if i.level == "error")
+    assert any(
+        "gehört nicht Weiß" in i.message
+        for i in validate(_quiz_content(tmp_path / "b", "Frage? [%cal Gc6e5]"))
+        if i.level == "error"
+    )
+    assert any(
+        "Lösung" in i.message for i in validate(_quiz_content(tmp_path / "c", "Nur eine Frage?")) if i.level == "error"
+    )
+    assert any(
+        "ohne Frage" in i.message for i in validate(_quiz_content(tmp_path / "d", "[%cal Gf1c4]")) if i.level == "error"
+    )
 
 
 def test_shipped_quizzes_exist_across_openings():

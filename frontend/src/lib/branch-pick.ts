@@ -1,17 +1,13 @@
 /** Wahl eines Gegnerzugs an einer Verzweigung, gewichtet nach realer Häufigkeit. */
 
-export const MIN_SHARE = 0.1;
+const MIN_SHARE = 0.1;
 
 /**
  * Wählt einen Eintrag. `weight` ist die Häufigkeit unter den Geschwistern; fehlt bei einem Eintrag die Angabe,
  * wird gleich verteilt. Jeder Zweig bekommt mindestens `minShare`, damit seltene Linien nicht verschwinden.
  * `rnd` (0 bis unter 1) ist einspritzbar für Tests.
  */
-export function pickBranch<T extends { weight?: number }>(
-  options: T[],
-  rnd: () => number = Math.random,
-  minShare = MIN_SHARE,
-): T {
+export function pickBranch<T extends { weight?: number }>(options: T[], rnd: () => number = Math.random, minShare = MIN_SHARE): T {
   const shares = branchShares(options, minShare);
   let r = rnd();
   for (let i = 0; i < options.length; i++) {
@@ -26,6 +22,8 @@ export function branchShares(options: { weight?: number }[], minShare = MIN_SHAR
   const n = options.length;
   if (n === 0) return [];
   const w = options.map((o) => o.weight);
+  // `!(x > 0)` mit Absicht: auch NaN zählt als ungültiges Gewicht (`x <= 0` ließe es durch)
+  // eslint-disable-next-line sonarjs/no-inverted-boolean-check
   if (w.some((x) => x === undefined || !(x > 0))) return w.map(() => 1 / n);
   const sum = (w as number[]).reduce((a, b) => a + b, 0);
   // Mehr Zweige als 100 % / Untergrenze fassen: dann gleich verteilt.

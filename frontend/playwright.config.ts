@@ -24,16 +24,18 @@ export default defineConfig({
     launchOptions: { args: ['--mute-audio'] },
   },
   projects: [{ name: 'chromium', use: { browserName: 'chromium', headless: true } }],
-  webServer: EXTERNAL ? undefined : {
-    command: `node frontend/e2e/ensure-dist.mjs && uv run trainer --no-browser --port ${PORT}`,
-    cwd: '..',
-    url: `http://127.0.0.1:${PORT}/api/openings`,
-    env: {
-      OPENING_TRAINER_DATA: join(TMP, 'daten'),
-      OPENING_TRAINER_CACHE: join(TMP, 'cache'),
-      OPENING_TRAINER_OFFLINE: '1',
-    },
-    reuseExistingServer: false,
-    timeout: 120_000,
-  },
+  webServer: EXTERNAL
+    ? undefined
+    : {
+        command: `node frontend/e2e/ensure-dist.mjs && uv run trainer --no-browser --port ${PORT}`,
+        cwd: '..',
+        url: `http://127.0.0.1:${PORT}/api/openings`,
+        env: {
+          OPENING_TRAINER_DATA: join(TMP, 'daten'),
+          OPENING_TRAINER_CACHE: join(TMP, 'cache'),
+          OPENING_TRAINER_OFFLINE: '1',
+        },
+        reuseExistingServer: false,
+        timeout: 120_000,
+      },
 });

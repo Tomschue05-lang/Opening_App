@@ -21,7 +21,11 @@ export function shuffle<T>(xs: readonly T[], rnd: () => number = Math.random): T
 }
 
 /** Aus Schlüsseln `opening/variation`; `exists` filtert Linien, die es nicht mehr gibt. */
-export function buildQueue(keys: string[], exists: (opening: string, variation: string) => boolean = () => true, rnd?: () => number): ReviewQueue {
+export function buildQueue(
+  keys: string[],
+  exists: (opening: string, variation: string) => boolean = () => true,
+  rnd?: () => number,
+): ReviewQueue {
   const items = keys
     .map((k) => {
       const i = k.indexOf('/');

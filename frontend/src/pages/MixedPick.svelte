@@ -19,16 +19,16 @@
     failed = null;
     loading = true;
     api
-    .openings()
-    .then((r) => {
-      openings = r.openings;
-      const known = new Set(r.openings.filter((o) => o.variation_count > 0).map((o) => o.id));
-      const start = initial ?? (progress.settings.mixedSelection.length ? progress.settings.mixedSelection : [...known]);
-      selected = start.filter((id) => known.has(id));
-      ready = true;
-    })
-    .catch((e) => (failed = toApiError(e)))
-    .finally(() => (loading = false));
+      .openings()
+      .then((r) => {
+        openings = r.openings;
+        const known = new Set(r.openings.filter((o) => o.variation_count > 0).map((o) => o.id));
+        const start = initial ?? (progress.settings.mixedSelection.length ? progress.settings.mixedSelection : [...known]);
+        selected = start.filter((id) => known.has(id));
+        ready = true;
+      })
+      .catch((e) => (failed = toApiError(e)))
+      .finally(() => (loading = false));
   }
   load();
 

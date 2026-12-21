@@ -127,14 +127,17 @@
   // Zugklassen aus dem Warehouse (L5) haben Vorrang vor der Browser-Rechnung, solange die Partie per Kennung geladen ist.
   const note = $derived(cur > 0 ? game?.notes?.[cur - 1] : undefined);
   const NOTE_BAD = ['inaccuracy', 'mistake', 'blunder', 'missed'];
-  const bad = $derived(note?.cls ? NOTE_BAD.includes(note.cls) : review && (review.kind === 'inacc' || review.kind === 'mistake' || review.kind === 'blunder'));
+  const bad = $derived(
+    note?.cls ? NOTE_BAD.includes(note.cls) : review && (review.kind === 'inacc' || review.kind === 'mistake' || review.kind === 'blunder'),
+  );
   const betterUci = $derived(note?.cls ? (bad ? note.best : undefined) : review?.better);
   const betterSan = $derived.by(() => {
     if (!betterUci || !bad) return '';
     const m = pvToSan(pos.fens[cur - 1], [betterUci], 1)[0];
     return m ? de(m.san) : '';
   });
-  const tone = (c: string): string => (c === 'inaccuracy' || c === 'missed' ? 'inacc' : c === 'mistake' || c === 'blunder' ? c : c === 'book' ? 'book' : 'good');
+  const tone = (c: string): string =>
+    c === 'inaccuracy' || c === 'missed' ? 'inacc' : c === 'mistake' || c === 'blunder' ? c : c === 'book' ? 'book' : 'good';
   const noteMark: Record<string, string> = { inaccuracy: '?!', mistake: '?', blunder: '??', missed: '?!', brilliant: '!!' };
   const shapes = $derived.by<Shape[]>(() => {
     const out: Shape[] = [];
@@ -242,12 +245,27 @@
       <div class="boardcol">
         <div class="head">
           <h2>{game.title}</h2>
-          <span class="muted">{progress < pos.fens.length && !engineFailed ? `Stockfish rechnet … ${analysed}/${pos.fens.length}` : engineFailed ? 'Engine nicht verfügbar' : 'Alle Stellungen bewertet'}</span>
+          <span class="muted">
+            {progress < pos.fens.length && !engineFailed
+              ? `Stockfish rechnet … ${analysed}/${pos.fens.length}`
+              : engineFailed
+                ? 'Engine nicht verfügbar'
+                : 'Alle Stellungen bewertet'}
+          </span>
         </div>
         <div class="bw">
           <div class="evcol"><EvalBar {score} {turn} flipped={orientation === 'black'} /></div>
           <div class="b">
-            <Board {fen} {orientation} turnColor={turn === 'w' ? 'white' : 'black'} dests={noDests} lastMove={last} {shapes} {badge} onmove={() => {}} />
+            <Board
+              {fen}
+              {orientation}
+              turnColor={turn === 'w' ? 'white' : 'black'}
+              dests={noDests}
+              lastMove={last}
+              {shapes}
+              {badge}
+              onmove={() => {}}
+            />
           </div>
         </div>
         <div class="ctl">
@@ -295,12 +313,22 @@
         </div>
 
         {#if jump !== null}
-          <button class="sm th-btn" onclick={() => go(jump)}>Zum Theorie-Ende ({moveNo(jump)}{jump < n ? ` ${de(pos.sans[jump])} verlässt` : ''})</button>
+          <button class="sm th-btn" onclick={() => go(jump)}>
+            Zum Theorie-Ende ({moveNo(jump)}{jump < n ? ` ${de(pos.sans[jump])} verlässt` : ''})
+          </button>
         {/if}
 
         <dl class="sum">
-          <div><dt>Weiß</dt><dd>{summary.w.moves ? `${Math.round(summary.w.accuracy)} %` : '–'}</dd><dd class="muted">{summary.w.inacc} ungenau · {summary.w.mistake} Fehler · {summary.w.blunder} Patzer</dd></div>
-          <div><dt>Schwarz</dt><dd>{summary.b.moves ? `${Math.round(summary.b.accuracy)} %` : '–'}</dd><dd class="muted">{summary.b.inacc} ungenau · {summary.b.mistake} Fehler · {summary.b.blunder} Patzer</dd></div>
+          <div>
+            <dt>Weiß</dt>
+            <dd>{summary.w.moves ? `${Math.round(summary.w.accuracy)} %` : '–'}</dd>
+            <dd class="muted">{summary.w.inacc} ungenau · {summary.w.mistake} Fehler · {summary.w.blunder} Patzer</dd>
+          </div>
+          <div>
+            <dt>Schwarz</dt>
+            <dd>{summary.b.moves ? `${Math.round(summary.b.accuracy)} %` : '–'}</dd>
+            <dd class="muted">{summary.b.inacc} ungenau · {summary.b.mistake} Fehler · {summary.b.blunder} Patzer</dd>
+          </div>
         </dl>
       </section>
     </div>
@@ -308,44 +336,177 @@
 {/if}
 
 <style>
-  .empty { max-width: 32rem; margin: var(--s-7) auto; text-align: center; }
-  .empty p { color: var(--mute); }
-  .go-on { display: flex; justify-content: center; gap: var(--s-2); flex-wrap: wrap; }
-  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem); gap: var(--s-5); align-items: start; }
-  .boardcol { min-width: 0; max-width: min(100%, calc(100vh - 11rem)); margin: 0 auto; width: 100%; }
-  .head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; }
-  .head h2 { margin: 0; }
-  .muted { color: var(--mute); font-size: var(--t-s); }
-  .bw { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0.375rem; margin-top: var(--s-2); }
-  .b { aspect-ratio: 1; min-width: 0; }
-  .evcol { position: relative; }
-  .evcol :global(.evbar) { position: absolute; inset: 0; }
-  .ctl { margin-top: var(--s-2); }
-  .side { background: var(--panel); border-radius: var(--r-l); padding: var(--s-3); box-shadow: var(--ring-line); display: flex; flex-direction: column; gap: var(--s-3); min-width: 0; }
-  .verdict { min-height: 2.5rem; display: flex; flex-direction: column; gap: 0.125rem; }
-  .k { font-size: var(--t-base); }
-  .k.best, .k.good { color: var(--good); }
-  .k.inacc { color: var(--warn); }
-  .k.book { color: var(--mute); }
-  .tac { font-size: var(--t-s); color: var(--bad); font-weight: 600; }
-  .k.mistake, .k.blunder { color: var(--bad); }
-  .evh { display: flex; align-items: baseline; gap: var(--s-3); flex-wrap: wrap; }
-  .evn { font: 700 1.5rem var(--font-head); font-variant-numeric: tabular-nums; }
-  .moves { max-height: 22rem; overflow-y: auto; }
-  .m { font-style: normal; font-weight: 700; font-size: var(--t-xs); }
-  .m.inacc { color: var(--warn); }
-  .m.mistake, .m.blunder { color: var(--bad); }
-  .m.th { color: var(--acc); }
-  :global(.mv.on) .m { color: inherit; }
-  .thr { display: flex; align-items: center; gap: var(--s-2); flex-wrap: wrap; }
-  .thr .real { color: var(--bad); font-weight: 600; }
-  .th-btn { align-self: flex-start; }
-  .sum { margin: 0; display: grid; gap: var(--s-2); border-top: 1px solid var(--line); padding-top: var(--s-3); }
-  .sum div { display: grid; grid-template-columns: 4.5rem auto 1fr; gap: var(--s-2); align-items: baseline; }
-  .sum dt { font-weight: 600; }
-  .sum dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .sum dd.muted { font-weight: 400; text-align: right; }
+  .empty {
+    max-width: 32rem;
+    margin: var(--s-7) auto;
+    text-align: center;
+  }
+  .empty p {
+    color: var(--mute);
+  }
+  .go-on {
+    display: flex;
+    justify-content: center;
+    gap: var(--s-2);
+    flex-wrap: wrap;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem);
+    gap: var(--s-5);
+    align-items: start;
+  }
+  .boardcol {
+    min-width: 0;
+    max-width: min(100%, calc(100vh - 11rem));
+    margin: 0 auto;
+    width: 100%;
+  }
+  .head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s-3);
+    flex-wrap: wrap;
+  }
+  .head h2 {
+    margin: 0;
+  }
+  .muted {
+    color: var(--mute);
+    font-size: var(--t-s);
+  }
+  .bw {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    gap: 0.375rem;
+    margin-top: var(--s-2);
+  }
+  .b {
+    aspect-ratio: 1;
+    min-width: 0;
+  }
+  .evcol {
+    position: relative;
+  }
+  .evcol :global(.evbar) {
+    position: absolute;
+    inset: 0;
+  }
+  .ctl {
+    margin-top: var(--s-2);
+  }
+  .side {
+    background: var(--panel);
+    border-radius: var(--r-l);
+    padding: var(--s-3);
+    box-shadow: var(--ring-line);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+    min-width: 0;
+  }
+  .verdict {
+    min-height: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+  .k {
+    font-size: var(--t-base);
+  }
+  .k.best,
+  .k.good {
+    color: var(--good);
+  }
+  .k.inacc {
+    color: var(--warn);
+  }
+  .k.book {
+    color: var(--mute);
+  }
+  .tac {
+    font-size: var(--t-s);
+    color: var(--bad);
+    font-weight: 600;
+  }
+  .k.mistake,
+  .k.blunder {
+    color: var(--bad);
+  }
+  .evh {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-3);
+    flex-wrap: wrap;
+  }
+  .evn {
+    font: 700 1.5rem var(--font-head);
+    font-variant-numeric: tabular-nums;
+  }
+  .moves {
+    max-height: 22rem;
+    overflow-y: auto;
+  }
+  .m {
+    font-style: normal;
+    font-weight: 700;
+    font-size: var(--t-xs);
+  }
+  .m.inacc {
+    color: var(--warn);
+  }
+  .m.mistake,
+  .m.blunder {
+    color: var(--bad);
+  }
+  .m.th {
+    color: var(--acc);
+  }
+  :global(.mv.on) .m {
+    color: inherit;
+  }
+  .thr {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    flex-wrap: wrap;
+  }
+  .thr .real {
+    color: var(--bad);
+    font-weight: 600;
+  }
+  .th-btn {
+    align-self: flex-start;
+  }
+  .sum {
+    margin: 0;
+    display: grid;
+    gap: var(--s-2);
+    border-top: 1px solid var(--line);
+    padding-top: var(--s-3);
+  }
+  .sum div {
+    display: grid;
+    grid-template-columns: 4.5rem auto 1fr;
+    gap: var(--s-2);
+    align-items: baseline;
+  }
+  .sum dt {
+    font-weight: 600;
+  }
+  .sum dd {
+    margin: 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .sum dd.muted {
+    font-weight: 400;
+    text-align: right;
+  }
   @media (max-width: 56rem) {
-    .grid { grid-template-columns: minmax(0, 1fr); }
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

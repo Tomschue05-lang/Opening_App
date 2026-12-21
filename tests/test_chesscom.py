@@ -7,7 +7,6 @@ from pathlib import Path
 import httpx
 import pytest
 from fastapi.testclient import TestClient
-
 from opening_trainer import chesscom, chesscom_cache
 from opening_trainer.app import CONTENT_DIR, create_app
 
@@ -17,14 +16,24 @@ T = 1583000000  # 2020-02-29/03-01 UTC
 
 
 def pgn(moves: str, result="1-0", extra=""):
-    return (
-        '[Event "Live Chess"]\n[Site "Chess.com"]\n[Date "2020.03.01"]\n[Result "%s"]\n%s\n\n%s %s\n'
-        % (result, extra, moves, result)
-    )
+    head = f'[Event "Live Chess"]\n[Site "Chess.com"]\n[Date "2020.03.01"]\n[Result "{result}"]\n'
+    return f"{head}{extra}\n\n{moves} {result}\n"
 
 
-def game(uuid, moves, white=NAME, black="gegner", wres="win", bres="resigned", rules="chess", tc="blitz",
-         result="1-0", extra="", acc=None, t=T):
+def game(
+    uuid,
+    moves,
+    white=NAME,
+    black="gegner",
+    wres="win",
+    bres="resigned",
+    rules="chess",
+    tc="blitz",
+    result="1-0",
+    extra="",
+    acc=None,
+    t=T,
+):
     g = {
         "url": f"https://www.chess.com/game/live/{uuid}",
         "uuid": uuid,
@@ -43,15 +52,24 @@ def game(uuid, moves, white=NAME, black="gegner", wres="win", bres="resigned", r
 
 DANISH = "1. e4 e5 2. d4 exd4 3. c3 dxc3 4. Bc4 cxb2 5. Bxb2"
 GAMES = [
-    game("w1", DANISH + " d5 6. Bxd5 Nf6", acc={"white": 91.2, "black": 80.0}, extra='[ECO "C21"]\n[ECOUrl "https://www.chess.com/openings/Danish-Gambit-Accepted"]'),
+    game(
+        "w1",
+        DANISH + " d5 6. Bxd5 Nf6",
+        acc={"white": 91.2, "black": 80.0},
+        extra='[ECO "C21"]\n[ECOUrl "https://www.chess.com/openings/Danish-Gambit-Accepted"]',
+    ),
     game("d1", "1. Nf3 d5 2. g3 Nf6 3. Bg2 e6", wres="agreed", bres="agreed", result="1/2-1/2"),
     game("l1", "1. Nf3 d5 2. g3 Nf6 3. Bg2 e6", wres="resigned", bres="win", result="0-1"),
     game("f1", "1. e4 e5 2. Nf3 Nc6", rules="chess960"),
     game("b1", "1. e4 d6 2. d4 Nf6 3. Nc3 g6", white="gegner", black=NAME, wres="resigned", bres="win", result="0-1"),
     game("dy", "1. e4 e5 2. d4 d6", tc="daily"),
 ]
-ARCHIVES = {"archives": [f"https://api.chess.com/pub/player/{NAME.lower()}/games/2020/03",
-                         f"https://api.chess.com/pub/player/{NAME.lower()}/games/2020/02"]}
+ARCHIVES = {
+    "archives": [
+        f"https://api.chess.com/pub/player/{NAME.lower()}/games/2020/03",
+        f"https://api.chess.com/pub/player/{NAME.lower()}/games/2020/02",
+    ]
+}
 
 
 @pytest.fixture
@@ -80,7 +98,8 @@ def net(tmp_path, monkeypatch):
         return httpx.Response(404)
 
     monkeypatch.setattr(
-        chesscom, "_client",
+        chesscom,
+        "_client",
         lambda: httpx.Client(transport=httpx.MockTransport(handler), headers={"User-Agent": chesscom.USER_AGENT}),
     )
     return state
@@ -144,6 +163,7 @@ def test_current_month_is_reloaded(net):
     cur = chesscom.current_month()
     # laufender Monat: jedes Mal neu
     import opening_trainer.chesscom as c
+
     c._get_json_orig = c._get_json
     seen = []
     c._get_json = lambda url: (seen.append(url), {"games": []})[1]
@@ -203,8 +223,11 @@ def test_assignment_to_repertoire(client):
 
 def _classify(side, moves, rep=None):
     from opening_trainer.book import Book
+
     book = Book(CONTENT_DIR)
-    return chesscom.classify({"moves": moves, "side": side, "eco_name": ""}, book, rep or chesscom.load_repertoire(CONTENT_DIR))
+    return chesscom.classify(
+        {"moves": moves, "side": side, "eco_name": ""}, book, rep or chesscom.load_repertoire(CONTENT_DIR)
+    )
 
 
 def test_deviation_me_and_opponent():
@@ -300,8 +323,9 @@ def pics(net, monkeypatch):
         assert req.url.host == "api.chess.com"
         if "nobody" in req.url.path:
             return httpx.Response(404)
-        return httpx.Response(200, json={"username": NAME.lower(), **(
-            {"avatar": state["avatar"]} if state["avatar"] else {})})
+        return httpx.Response(
+            200, json={"username": NAME.lower(), **({"avatar": state["avatar"]} if state["avatar"] else {})}
+        )
 
     monkeypatch.setattr(chesscom, "_client", lambda: httpx.Client(transport=httpx.MockTransport(handler)))
     return state
@@ -347,17 +371,20 @@ def test_avatar_network_error_without_cache_502(client, pics):
     assert avatar(client).status_code == 502
 
 
-@pytest.mark.parametrize("url", [
-    None,
-    "https://boese.example.com/a.jpg",
-    "http://images.chesscomfiles.com/a.jpg",
-    "https://images.chesscomfiles.com.boese.example.com/a.jpg",
-    "https://images.chesscomfiles.com@boese.example.com/a.jpg",
-    "https://user@images.chesscomfiles.com/a.jpg",
-    "https://images.chesscomfiles.com:8443/a.jpg",
-    "https://[kaputt/a.jpg",
-    123,
-])
+@pytest.mark.parametrize(
+    "url",
+    [
+        None,
+        "https://boese.example.com/a.jpg",
+        "http://images.chesscomfiles.com/a.jpg",
+        "https://images.chesscomfiles.com.boese.example.com/a.jpg",
+        "https://images.chesscomfiles.com@boese.example.com/a.jpg",
+        "https://user@images.chesscomfiles.com/a.jpg",
+        "https://images.chesscomfiles.com:8443/a.jpg",
+        "https://[kaputt/a.jpg",
+        123,
+    ],
+)
 def test_avatar_foreign_url_never_fetched(client, pics, url):
     pics["avatar"] = url
     assert avatar(client).status_code == 404
@@ -365,23 +392,31 @@ def test_avatar_foreign_url_never_fetched(client, pics, url):
     assert avatar(client).status_code == 404 and len(pics["calls"]) == 1  # auch „kein Bild“ wird gemerkt
 
 
-@pytest.mark.parametrize("change", [
-    {"type": "image/svg+xml", "body": b"<svg xmlns='http://www.w3.org/2000/svg'/>"},
-    {"type": "image/jpeg", "body": b"<svg/>"},
-    {"type": "text/html"},
-    {"status": 302},  # Weiterleitung auf fremden Host wird nicht verfolgt
-    {"status": 404},
-    {"body": b"\xff\xd8\xff" + b"0" * (512 * 1024)},
-])
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"type": "image/svg+xml", "body": b"<svg xmlns='http://www.w3.org/2000/svg'/>"},
+        {"type": "image/jpeg", "body": b"<svg/>"},
+        {"type": "text/html"},
+        {"status": 302},  # Weiterleitung auf fremden Host wird nicht verfolgt
+        {"status": 404},
+        {"body": b"\xff\xd8\xff" + b"0" * (512 * 1024)},
+    ],
+)
 def test_avatar_unusable_image_404(client, pics, change):
     pics.update(change)
     assert avatar(client).status_code == 404
     assert len(pics["calls"]) == 2
 
 
-@pytest.mark.parametrize(("kind", "head"), [
-    ("image/png", b"\x89PNG\r\n\x1a\n"), ("image/gif", b"GIF89a"), ("image/webp", b"RIFF0000WEBP"),
-])
+@pytest.mark.parametrize(
+    ("kind", "head"),
+    [
+        ("image/png", b"\x89PNG\r\n\x1a\n"),
+        ("image/gif", b"GIF89a"),
+        ("image/webp", b"RIFF0000WEBP"),
+    ],
+)
 def test_avatar_other_image_types(client, pics, kind, head):
     pics["type"], pics["body"] = kind, head + b"x" * 10
     r = avatar(client)

@@ -19,7 +19,7 @@
     /** Plan-Quiz offen: Pläne und Fortsetzung verraten die Lösung und bleiben verborgen. */
     hidePlans?: boolean;
   }
-  let { title, intro = '', summary, side, open = $bindable(), arrows, onshow, sub, hidePlans = false }: Props = $props();
+  let { title, intro = '', summary, open = $bindable(), arrows, onshow, sub, hidePlans = false }: Props = $props();
 
   const sum = $derived(hidePlans ? undefined : summary);
   const core = $derived(concise(parseNotes(sum?.why || intro).text).lead);
@@ -29,7 +29,9 @@
 
   let pinned = $state<string | null>(null);
   let hover = $state<string | null>(null);
-  const all = $derived(new Map<string, Shape[]>([...mine.map((x, i) => [`m${i}`, x.shapes] as const), ...theirs.map((x, i) => [`o${i}`, x.shapes] as const)]));
+  const all = $derived(
+    new Map<string, Shape[]>([...mine.map((x, i) => [`m${i}`, x.shapes] as const), ...theirs.map((x, i) => [`o${i}`, x.shapes] as const)]),
+  );
   $effect(() => {
     const key = hover ?? pinned;
     onshow(key && all.get(key)?.length ? all.get(key)! : null);
@@ -62,7 +64,7 @@
           <div class="grp {cls}">
             <span class="lbl">{label}</span>
             <ul>
-              {#each list as idea, i}
+              {#each list as idea, i (i)}
                 {@const key = `${prefix}${i}`}
                 <li>
                   {#if idea.shapes.length && arrows}
@@ -81,7 +83,9 @@
                     </button>
                   {:else}
                     <span class="idea plain">
-                      {#if arrows}<svg class="arr" viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h17M14 1.5 22 6l-8 4.5z" /></svg>{:else}<i class="dot" aria-hidden="true"></i>{/if}
+                      {#if arrows}<svg class="arr" viewBox="0 0 24 12" aria-hidden="true">
+                          <path d="M1 6h17M14 1.5 22 6l-8 4.5z" />
+                        </svg>{:else}<i class="dot" aria-hidden="true"></i>{/if}
                       <span>{idea.text}</span>
                     </span>
                   {/if}

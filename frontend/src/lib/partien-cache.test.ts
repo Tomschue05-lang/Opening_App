@@ -37,7 +37,9 @@ describe('partien-cache', () => {
 
   it('304 ohne eigenen Stand holt ohne ETag neu', async () => {
     const c = createPartienCache(memoryKV());
-    const fetcher = vi.fn(async (etag?: string): Promise<Fetched<number[]>> => (etag === undefined && fetcher.mock.calls.length > 1 ? { data: [3] } : { notModified: true }));
+    const fetcher = vi.fn(async (etag?: string): Promise<Fetched<number[]>> =>
+      etag === undefined && fetcher.mock.calls.length > 1 ? { data: [3] } : { notModified: true },
+    );
     expect(await c.refresh('anna', 'games', fetcher)).toEqual({ data: [3], changed: true });
     expect(fetcher).toHaveBeenCalledTimes(2);
   });

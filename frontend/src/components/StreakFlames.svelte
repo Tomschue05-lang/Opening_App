@@ -20,20 +20,31 @@
     prev = { days, lines };
   });
 
-  const FLAME = 'M12 2.2c.5 3.3 2.7 5 4.5 7 1.6 1.8 2.8 3.8 2.8 6.3A7.3 7.3 0 0 1 12 22.8a7.3 7.3 0 0 1-7.3-7.3c0-2.7 1.4-4.8 3-6.3.3 1.9 1.2 3.2 2.5 3.7-.5-4 .6-7.8 1.8-10.7Z';
+  const FLAME =
+    'M12 2.2c.5 3.3 2.7 5 4.5 7 1.6 1.8 2.8 3.8 2.8 6.3A7.3 7.3 0 0 1 12 22.8a7.3 7.3 0 0 1-7.3-7.3c0-2.7 1.4-4.8 3-6.3.3 1.9 1.2 3.2 2.5 3.7-.5-4 .6-7.8 1.8-10.7Z';
   const CORE = 'M12 13.2c1.7 1.6 2.8 3 2.8 4.8a2.8 2.8 0 0 1-5.6 0c0-1.8 1.1-3.2 2.8-4.8Z';
 </script>
 
 <div class="streak">
   <span class="item red" role="img" aria-label={daysLabel} title={daysLabel}>
     {#key popDays}
-      <svg class="flame" class:flicker={popDays > 0} viewBox="0 0 24 24" aria-hidden="true"><path d={FLAME} /><path class="core" d={CORE} /></svg>
+      <svg class="flame" class:flicker={popDays > 0} viewBox="0 0 24 24" aria-hidden="true">
+        <path d={FLAME} /><path class="core" d={CORE} />
+      </svg>
       <span class="n" class:pop={popDays > 0} aria-hidden="true">{s.days}</span>
     {/key}
   </span>
   <span class="item blue" class:off={s.lines === 0} role="img" aria-label={linesLabel} title={linesLabel}>
     {#key `${popLines}/${dropLines}`}
-      <svg class="flame" class:flicker={popLines > 0 && s.lines > 0} class:shake={dropLines > 0 && s.lines === 0} viewBox="0 0 24 24" aria-hidden="true"><path d={FLAME} /><path class="core" d={CORE} /></svg>
+      <svg
+        class="flame"
+        class:flicker={popLines > 0 && s.lines > 0}
+        class:shake={dropLines > 0 && s.lines === 0}
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path d={FLAME} /><path class="core" d={CORE} />
+      </svg>
       <span class="n" class:pop={popLines > 0 && s.lines > 0} aria-hidden="true">{s.lines}</span>
     {/key}
   </span>

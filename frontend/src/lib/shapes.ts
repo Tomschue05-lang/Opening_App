@@ -37,7 +37,7 @@ export const ARROW_SHAFT = 0.2;
 /** Gesamtbreite der Spitze (Flügelbreite). */
 export const ARROW_HEAD_W = 0.45;
 /** Länge der Spitze. */
-export const ARROW_HEAD_L = 0.4;
+const ARROW_HEAD_L = 0.4;
 
 export type Pt = [number, number];
 
@@ -88,7 +88,7 @@ export function arrowOutline(orig: string, dest: string, orientation: 'white' | 
   const corner = (i: number, side: 1 | -1): Pt => {
     const n1 = norm(dirs[i - 1]);
     const n2 = norm(dirs[i]);
-    const k = side * h / (1 + n1[0] * n2[0] + n1[1] * n2[1]);
+    const k = (side * h) / (1 + n1[0] * n2[0] + n1[1] * n2[1]);
     return [way[i][0] + (n1[0] + n2[0]) * k, way[i][1] + (n1[1] + n2[1]) * k];
   };
   const n0 = norm(dirs[0]);
@@ -105,7 +105,9 @@ export function arrowOutline(orig: string, dest: string, orientation: 'white' | 
 
 /** `points`-Wert für ein SVG-`<polygon>`. */
 export function arrowPoints(orig: string, dest: string, orientation: 'white' | 'black'): string {
-  return arrowOutline(orig, dest, orientation).map((p) => `${p[0].toFixed(3)},${p[1].toFixed(3)}`).join(' ');
+  return arrowOutline(orig, dest, orientation)
+    .map((p) => `${p[0].toFixed(3)},${p[1].toFixed(3)}`)
+    .join(' ');
 }
 
 /** Welche Farbe welche Art von Pfeil bekommt. */
@@ -135,8 +137,11 @@ const LETTER: Record<string, ShapeColor> = { G: 'green', R: 'red', Y: 'orange', 
 export function parseNotes(raw: string): { text: string; shapes: Shape[] } {
   const shapes: Shape[] = [];
   const text = raw
-    .replace(/\[%(cal|csl)\s+([^\]]*)\]/g, (_, kind: string, list: string) => {
-      for (const item of list.split(',').map((x) => x.trim()).filter(Boolean)) {
+    .replace(/\[%(cal|csl)\s([^\]]*)\]/g, (_, kind: string, list: string) => {
+      for (const item of list
+        .split(',')
+        .map((x) => x.trim())
+        .filter(Boolean)) {
         const color = LETTER[item[0]] ?? 'green';
         const sq = item.slice(1);
         if (kind === 'cal' && /^[a-h][1-8][a-h][1-8]$/.test(sq)) shapes.push({ orig: sq.slice(0, 2), dest: sq.slice(2), color });

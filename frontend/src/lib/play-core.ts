@@ -78,6 +78,3 @@ export function countOwn(line: BookLine, sans: string[], mySide: Side) {
 
 export const deviatedBy = (theoryEnd: number | null, mySide: Side): 'me' | 'opponent' | null =>
   theoryEnd === null ? null : (theoryEnd % 2 === 0) === (mySide === 'w') ? 'me' : 'opponent';
-
-/** Bewertung in Centipawns (Weiß) -> aus Sicht des Lernenden. */
-export const cpForMe = (cpWhite: number, mySide: Side) => (mySide === 'w' ? cpWhite : -cpWhite);

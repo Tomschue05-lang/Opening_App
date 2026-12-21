@@ -48,60 +48,65 @@
 </script>
 
 <div class="home">
-{#if failed}
-  <ErrorNotice text={failed.message} hint={failed.kind === 'offline' ? 'Starte ihn mit „uv run trainer“.' : ''} onretry={load} />
-{/if}
-{#if errors.length}
-  <details class="fb bad"><summary>{errors.length} Fehler in den Inhalten</summary><ul>{#each errors as e}<li>{e}</li>{/each}</ul></details>
-{/if}
+  {#if failed}
+    <ErrorNotice text={failed.message} hint={failed.kind === 'offline' ? 'Starte ihn mit „uv run trainer“.' : ''} onretry={load} />
+  {/if}
+  {#if errors.length}
+    <details class="fb bad">
+      <summary>{errors.length} Fehler in den Inhalten</summary>
+      <ul>
+        {#each errors as e, ei (ei)}<li>{e}</li>{/each}
+      </ul>
+    </details>
+  {/if}
 
-<div class="tools">
-  <SearchBar bind:value={query} placeholder="Openings suchen …" label="Openings suchen" />
-  <PillTabs
-    label="Seite"
-    bind:value={side}
-    options={[
-      { value: 'all', label: 'Alle' },
-      { value: 'w', label: 'Weiß' },
-      { value: 'b', label: 'Schwarz' },
-    ]}
-  />
-  <a class="btn mix" href="#/mixed">Alle gemischt üben</a>
-</div>
+  <div class="tools">
+    <SearchBar bind:value={query} placeholder="Openings suchen …" label="Openings suchen" />
+    <PillTabs
+      label="Seite"
+      bind:value={side}
+      options={[
+        { value: 'all', label: 'Alle' },
+        { value: 'w', label: 'Weiß' },
+        { value: 'b', label: 'Schwarz' },
+      ]}
+    />
+    <a class="btn mix" href="#/mixed">Alle gemischt üben</a>
+  </div>
 
-<div class="grid">
-  {#if loading}
-    {#each [0, 1, 2, 3] as _}
-      <div class="card skeleton" aria-hidden="true">
-        <span class="skel" style:width="60%" style:height="1.25rem"></span>
-        <span class="skel" style:width="100%" style:height="0.25rem"></span>
-      </div>
+  <div class="grid">
+    {#if loading}
+      {#each { length: 4 }, i (i)}
+        <div class="card skeleton" aria-hidden="true">
+          <span class="skel" style:width="60%" style:height="1.25rem"></span>
+          <span class="skel" style:width="100%" style:height="0.25rem"></span>
+        </div>
+      {/each}
+    {/if}
+    {#each shown as o, i (o.id)}
+      {@const t = tileStatus(progress, o.id, o.variation_count)}
+      <a class="card handoff" style:animation-delay="{i * 40}ms" href="#/o/{o.id}">
+        <div class="top">
+          <SideDot side={o.side} />
+          <h2 title={o.name}>{shortName(o.name)}</h2>
+        </div>
+        <div class="meta">
+          <span class="count num" class:zero={t.kind === 'new'}>
+            {#if t.perfect}<PerfectMark label="{t.perfect} perfekt" />{/if}{t.solved}/{t.total}
+          </span>
+          {#if t.due}
+            <span class="st due num">{t.due} fällig</span>
+          {:else if t.stale}
+            <span class="st stale">auffrischen</span>
+          {/if}
+        </div>
+        <div class="bar" role="presentation"><i style:width="{t.pct}%"></i></div>
+      </a>
     {/each}
-  {/if}
-  {#each shown as o, i (o.id)}
-    {@const t = tileStatus(progress, o.id, o.variation_count)}
-    <a class="card handoff" style:animation-delay="{i * 40}ms" href="#/o/{o.id}">
-      <div class="top">
-        <SideDot side={o.side} />
-        <h2 title={o.name}>{shortName(o.name)}</h2>
-      </div>
-      <div class="meta">
-        <span class="count num" class:zero={t.kind === 'new'}>
-          {#if t.perfect}<PerfectMark label="{t.perfect} perfekt" />{/if}{t.solved}/{t.total}
-        </span>
-        {#if t.due}
-          <span class="st due num">{t.due} fällig</span>
-        {:else if t.stale}
-          <span class="st stale">auffrischen</span>
-        {/if}
-      </div>
-      <div class="bar" role="presentation"><i style:width="{t.pct}%"></i></div>
-    </a>
-  {/each}
-  {#if !loading && !failed && !shown.length}
-    <p class="empty handoff">Kein Opening{side !== 'all' ? ` mit ${sideName(side)}` : ''}{query ? ` passt zu „${query}“` : ''}.</p>
-  {/if}
-</div>
+    {#if !loading && !failed && !shown.length}
+      <p class="empty handoff">Kein Opening{side !== 'all' ? ` mit ${sideName(side)}` : ''}{query ? ` passt zu „${query}“` : ''}.</p>
+    {/if}
+  </div>
 </div>
 
 <style>

@@ -22,12 +22,14 @@ Umgebungsvariablen:
 
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 import re
 import shutil
 import time
-from typing import Any, AsyncIterator, Callable, Literal
+from collections.abc import AsyncIterator, Callable
+from typing import Any, Literal
 from urllib.parse import urlsplit
 
 import chess
@@ -84,7 +86,6 @@ async def with_slot(it: AsyncIterator[bytes]) -> AsyncIterator[bytes]:
             yield chunk
     finally:
         release_chat()
-
 
 
 def _short(items: list[str], n: int) -> list[str]:
@@ -284,6 +285,12 @@ def _home(sq: int, color: chess.Color) -> int:
     return sq if color == chess.WHITE else chess.square_mirror(sq)
 
 
+def _value(board: chess.Board, sq: int) -> int:
+    """Materialwert der Figur auf ``sq`` (die Felder, die hier geprüft werden, sind immer besetzt)."""
+    pt = board.piece_type_at(sq)
+    return VALUE[pt] if pt is not None else 0
+
+
 def piece_name(board: chess.Board, sq: int) -> str:
     """„Sf3“ für Figuren, „Bauer e4“ für Bauern."""
     p = board.piece_at(sq)
@@ -320,7 +327,11 @@ def material(board: chess.Board) -> str:
             n = abs(total)
             bal = f"insgesamt {'Weiß' if total > 0 else 'Schwarz'} {n} Bauerneinheit{'' if n == 1 else 'en'} vorn"
         text = f"{'; '.join(diffs)} ({bal})"
-    pair = [c for c in chess.COLORS if len(board.pieces(chess.BISHOP, c)) >= 2 and len(board.pieces(chess.BISHOP, not c)) < 2]
+    pair = [
+        c
+        for c in chess.COLORS
+        if len(board.pieces(chess.BISHOP, c)) >= 2 and len(board.pieces(chess.BISHOP, not c)) < 2
+    ]
     if pair:
         text += f". {COLOR_NAME[pair[0]]} hat das Läuferpaar"
     return text
@@ -366,13 +377,13 @@ def attacked(board: chess.Board, color: chess.Color) -> list[str]:
     out = []
     for sq in chess.SquareSet(board.occupied_co[color]):
         pt = board.piece_type_at(sq)
-        if pt == chess.KING:
+        if pt is None or pt == chess.KING:
             continue
         defenders = board.attackers(color, sq)
         att = [a for a in board.attackers(not color, sq) if not (board.piece_type_at(a) == chess.KING and defenders)]
         if not att:
             continue
-        low = min(VALUE[board.piece_type_at(a)] or 100 for a in att)
+        low = min(_value(board, a) or 100 for a in att)
         if not defenders:
             tag = "ungedeckt"
         elif low < VALUE[pt]:
@@ -380,7 +391,10 @@ def attacked(board: chess.Board, color: chess.Color) -> list[str]:
         else:
             continue
         names = ", ".join(piece_name(board, a) for a in sorted(att))
-        out.append(f"{COLOR_NAME[color]}: {piece_name(board, sq)} wird von {COLOR_NAME[not color]} ({names}) angegriffen, {tag}")
+        out.append(
+            f"{COLOR_NAME[color]}: {piece_name(board, sq)} wird von {COLOR_NAME[not color]} ({names}) "
+            f"angegriffen, {tag}"
+        )
     return out
 
 
@@ -416,7 +430,7 @@ def pins(board: chess.Board, color: chess.Color) -> list[str]:
                         first = s
                     else:
                         if p.color == color and (
-                            p.piece_type == chess.KING or VALUE[p.piece_type] > VALUE[board.piece_type_at(first)]
+                            p.piece_type == chess.KING or VALUE[p.piece_type] > _value(board, first)
                         ):
                             target = "den König" if p.piece_type == chess.KING else piece_name(board, s)
                             out.append(
@@ -546,7 +560,10 @@ def _clean(text: str, limit: int = 600) -> str:
 
 
 _MODE = {
-    ("train", "play"): "Modus: Training. Der Lernende spielt die Linie gerade Zug für Zug selbst, sie ist noch nicht fertig.",
+    (
+        "train",
+        "play",
+    ): "Modus: Training. Der Lernende spielt die Linie gerade Zug für Zug selbst, sie ist noch nicht fertig.",
     ("train", "done"): "Modus: Training. Die Linie ist geschafft.",
     ("watch", "play"): "Modus: Ansehen. Der Lernende sieht sich die Linie Zug für Zug an.",
     ("watch", "done"): "Modus: Ansehen. Der Lernende sieht sich die Linie Zug für Zug an.",
@@ -578,7 +595,9 @@ def _situation(ctx: ChatContext) -> list[str]:
         if s.my_ideas:
             out.append(f"Pläne für {me} (Endstellung der Linie): " + "; ".join(_clean(x, 200) for x in s.my_ideas))
         if s.opponent_ideas:
-            out.append(f"Pläne für {opp} (Endstellung der Linie): " + "; ".join(_clean(x, 200) for x in s.opponent_ideas))
+            out.append(
+                f"Pläne für {opp} (Endstellung der Linie): " + "; ".join(_clean(x, 200) for x in s.opponent_ideas)
+            )
         if s.continuation:
             out.append(f"So geht es nach der Linie weiter: {_clean(s.continuation)}")
     if ctx.comment:
@@ -628,7 +647,8 @@ def _engine_facts(ctx: ChatContext, board: chess.Board) -> list[str]:
                 return out
             out.append(
                 f"- Drohung (Nullzug-Analyse): Müsste {COLOR_NAME[board.turn]} jetzt passen, spielte {who} "
-                f"{line_text(nb, pv[:1])} (Hauptvariante: {line_text(nb, pv)}; danach {eval_words(t.cp, t.mate)}). {verdict}"
+                f"{line_text(nb, pv[:1])} (Hauptvariante: {line_text(nb, pv)}; "
+                f"danach {eval_words(t.cp, t.mate)}). {verdict}"
             )
     return out
 
@@ -656,7 +676,10 @@ def facts_text(ctx: ChatContext) -> str:
     learner_threatens = (not board.turn) == (ctx.side == "w")
     mt = [] if spoiler_free(ctx) and learner_threatens else mate_threats(board)
     if mt:
-        out.append(f"Mattdrohung: Müsste {COLOR_NAME[board.turn]} passen, setzte {COLOR_NAME[not board.turn]} mit {', '.join(mt)} matt.")
+        out.append(
+            f"Mattdrohung: Müsste {COLOR_NAME[board.turn]} passen, "
+            f"setzte {COLOR_NAME[not board.turn]} mit {', '.join(mt)} matt."
+        )
     # Stockfish vor den Einzelheiten zum Brett, damit die Bewertung nicht untergeht
     i = out.index(f"Am Zug: {COLOR_NAME[board.turn]} (Zug {board.fullmove_number})")
     out[i:i] = [*_engine_facts(ctx, board), ""]
@@ -714,7 +737,7 @@ def host() -> str:
     raw = os.environ.get(HOST_ENV, "").strip() or DEFAULT_HOST
     u = urlsplit(raw if "://" in raw else f"http://{raw}")
     name = u.hostname or "127.0.0.1"
-    if name in ("0.0.0.0", "::"):
+    if name in ("0.0.0.0", "::"):  # noqa: S104 (Vergleich, kein Bind: Wildcard wird zu Loopback)
         name = "127.0.0.1"
     if ":" in name:
         name = f"[{name}]"
@@ -742,7 +765,9 @@ async def ollama_status() -> dict:
         return {
             "available": False,
             "model": model,
-            "reason": "Ollama ist installiert, läuft aber nicht." if installed else "Ollama ist noch nicht installiert.",
+            "reason": "Ollama ist installiert, läuft aber nicht."
+            if installed
+            else "Ollama ist noch nicht installiert.",
             "install": ([] if installed else ["brew install ollama"]) + ["ollama serve", f"ollama pull {model}"],
         }
     names = {n for t in tags for n in (t.get("name"), t.get("model")) if n}
@@ -758,11 +783,11 @@ async def ollama_status() -> dict:
 
 async def warmup() -> None:
     """Lädt das lokale Modell schon in den Speicher (gleiche num_ctx wie im Chat, sonst lädt Ollama neu)."""
-    try:
+    with contextlib.suppress(httpx.HTTPError):
         async with _client(httpx.Timeout(5.0, read=180.0)) as c:
-            await c.post("/api/generate", json={"model": model_name(), "keep_alive": KEEP_ALIVE, "options": {"num_ctx": NUM_CTX}})
-    except httpx.HTTPError:
-        pass
+            await c.post(
+                "/api/generate", json={"model": model_name(), "keep_alive": KEEP_ALIVE, "options": {"num_ctx": NUM_CTX}}
+            )
 
 
 def _ollama_error(code: int, body: str, model: str) -> str:
@@ -808,8 +833,8 @@ class _ThinkFilter:
         return out
 
 
-async def stream_ollama(system: str, history: list[dict]) -> AsyncIterator[bytes]:
-    """Antwort von Ollama als NDJSON: ``{"delta": …}`` je Stück, am Ende ``{"done": true, …}``, sonst ``{"error": …}``."""
+async def stream_ollama(system: str, history: list[dict]) -> AsyncIterator[bytes]:  # noqa: C901 (Bestand, Aufteilen wäre ein Umbau)
+    """Ollama-Antwort als NDJSON: ``{"delta": …}`` je Stück, zuletzt ``{"done": true, …}`` oder ``{"error": …}``."""
     model = model_name()
     payload = {
         "model": model,
@@ -823,36 +848,38 @@ async def stream_ollama(system: str, history: list[dict]) -> AsyncIterator[bytes
     first: float | None = None
     think = _ThinkFilter()
     try:
-        async with _client(httpx.Timeout(10.0, read=180.0)) as c:
-            async with c.stream("POST", "/api/chat", json=payload) as r:
-                if r.status_code != 200:
-                    body = (await r.aread()).decode(errors="replace")
-                    yield _ndjson({"error": _ollama_error(r.status_code, body, model)})
+        async with (
+            _client(httpx.Timeout(10.0, read=180.0)) as c,
+            c.stream("POST", "/api/chat", json=payload) as r,
+        ):
+            if r.status_code != 200:
+                body = (await r.aread()).decode(errors="replace")
+                yield _ndjson({"error": _ollama_error(r.status_code, body, model)})
+                return
+            async for raw in r.aiter_lines():
+                if not raw.strip():
+                    continue
+                try:
+                    data = json.loads(raw)
+                except ValueError:
+                    continue
+                if data.get("error"):
+                    yield _ndjson({"error": f"Ollama meldet einen Fehler: {data['error']}"})
                     return
-                async for raw in r.aiter_lines():
-                    if not raw.strip():
-                        continue
-                    try:
-                        data = json.loads(raw)
-                    except ValueError:
-                        continue
-                    if data.get("error"):
-                        yield _ndjson({"error": f"Ollama meldet einen Fehler: {data['error']}"})
-                        return
-                    delta = think.feed((data.get("message") or {}).get("content") or "")
-                    if data.get("done"):
-                        delta += think.flush()
-                    if delta:
-                        if first is None:
-                            first = time.perf_counter() - t0
-                        yield _ndjson({"delta": delta})
-                    if data.get("done"):
-                        yield _ndjson(_done("ollama", model, t0, first, data.get("eval_count")))
-                        return
-                rest = think.flush()
-                if rest:
-                    yield _ndjson({"delta": rest})
-                yield _ndjson(_done("ollama", model, t0, first, None))
+                delta = think.feed((data.get("message") or {}).get("content") or "")
+                if data.get("done"):
+                    delta += think.flush()
+                if delta:
+                    if first is None:
+                        first = time.perf_counter() - t0
+                    yield _ndjson({"delta": delta})
+                if data.get("done"):
+                    yield _ndjson(_done("ollama", model, t0, first, data.get("eval_count")))
+                    return
+            rest = think.flush()
+            if rest:
+                yield _ndjson({"delta": rest})
+            yield _ndjson(_done("ollama", model, t0, first, None))
     except httpx.ConnectError:
         yield _ndjson({"error": "Ollama ist nicht erreichbar. Läuft „ollama serve“?"})
     except httpx.HTTPError as e:
@@ -893,7 +920,9 @@ claude_client: Callable[[], Any] = _new_claude_client
 
 
 def _has_credentials(client: Any) -> bool:
-    return bool(getattr(client, "api_key", None) or getattr(client, "auth_token", None) or getattr(client, "credentials", None))
+    return bool(
+        getattr(client, "api_key", None) or getattr(client, "auth_token", None) or getattr(client, "credentials", None)
+    )
 
 
 async def claude_status() -> dict:
@@ -902,27 +931,42 @@ async def claude_status() -> dict:
     try:
         client = claude_client()
     except ImportError:
-        return {"available": False, "model": model, "reason": "Das Paket anthropic fehlt (uv sync).", "install": ["uv sync"]}
+        return {
+            "available": False,
+            "model": model,
+            "reason": "Das Paket anthropic fehlt (uv sync).",
+            "install": ["uv sync"],
+        }
     except Exception:  # Anmeldedaten nicht lesbar (z. B. kaputtes Profil)
-        return {"available": False, "model": model, "reason": "Die Anmeldung bei Claude ließ sich nicht lesen.", "install": install}
+        return {
+            "available": False,
+            "model": model,
+            "reason": "Die Anmeldung bei Claude ließ sich nicht lesen.",
+            "install": install,
+        }
     try:
         if not _has_credentials(client):
-            return {"available": False, "model": model, "reason": "Keine Anmeldung für die Claude-API gefunden.", "install": install}
+            return {
+                "available": False,
+                "model": model,
+                "reason": "Keine Anmeldung für die Claude-API gefunden.",
+                "install": install,
+            }
         return {"available": True, "model": model, "reason": "", "install": []}
     finally:
         close = getattr(client, "close", None)
         if close:
-            try:
+            with contextlib.suppress(Exception):
                 await close()
-            except Exception:
-                pass
 
 
 def _claude_error(e: Exception) -> str:
     import anthropic
 
     if isinstance(e, anthropic.AuthenticationError):
-        return "Claude lehnt die Anmeldung ab. Im Terminal neu anmelden: ant auth login (oder ANTHROPIC_API_KEY prüfen)."
+        return (
+            "Claude lehnt die Anmeldung ab. Im Terminal neu anmelden: ant auth login (oder ANTHROPIC_API_KEY prüfen)."
+        )
     if isinstance(e, anthropic.PermissionDeniedError):
         return "Dieser Zugang darf das Claude-Modell nicht nutzen."
     if isinstance(e, anthropic.NotFoundError):
@@ -967,20 +1011,22 @@ async def stream_claude(system: str, history: list[dict]) -> AsyncIterator[bytes
                     yield _ndjson({"delta": text})
             final = await s.get_final_message()
         if final.stop_reason == "refusal":
-            yield _ndjson({"delta": "\n\nZu dieser Frage möchte Claude keine Antwort geben. Frag gern anders zur Stellung."})
+            yield _ndjson(
+                {"delta": "\n\nZu dieser Frage möchte Claude keine Antwort geben. Frag gern anders zur Stellung."}
+            )
         elif final.stop_reason == "max_tokens":
             yield _ndjson({"delta": "\n\n(Die Antwort wurde gekürzt.)"})
         usage = getattr(final, "usage", None)
-        yield _ndjson(_done("claude", getattr(final, "model", model) or model, t0, first, getattr(usage, "output_tokens", None)))
+        yield _ndjson(
+            _done("claude", getattr(final, "model", model) or model, t0, first, getattr(usage, "output_tokens", None))
+        )
     except (anthropic.APIError, anthropic.APIConnectionError) as e:
         yield _ndjson({"error": _claude_error(e)})
     finally:
         close = getattr(client, "close", None)
         if close:
-            try:
+            with contextlib.suppress(Exception):
                 await close()
-            except Exception:
-                pass
 
 
 # --------------------------------------------------------------------------- beide

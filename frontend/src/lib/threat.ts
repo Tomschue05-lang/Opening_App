@@ -71,6 +71,7 @@ function attackTarget(fenAfter: string, sq: string): string | null {
  * @param line Beste Linie der Null-Stellung (Gegner am Zug)
  * @param base Bewertung der echten Stellung (aus Sicht Weiß), falls bekannt
  */
+// eslint-disable-next-line sonarjs/cognitive-complexity -- Bestand (K6): Aufteilen wäre ein Umbau
 export function describeThreat(fen: string, line: Line | undefined, base?: Score): ThreatResult {
   const none: ThreatResult = { text: 'Keine direkte Drohung', real: false };
   const nf = nullFen(fen);
@@ -85,7 +86,10 @@ export function describeThreat(fen: string, line: Line | undefined, base?: Score
   }
   const arrow = { from: m.from, to: m.to };
   const san = de(m.san);
-  if (g.isCheckmate() || ('mate' in line.score && line.score.mate !== 0 && line.score.mate * (m.color === 'w' ? 1 : -1) > 0 && Math.abs(line.score.mate) <= 3)) {
+  if (
+    g.isCheckmate() ||
+    ('mate' in line.score && line.score.mate !== 0 && line.score.mate * (m.color === 'w' ? 1 : -1) > 0 && Math.abs(line.score.mate) <= 3)
+  ) {
     return { text: g.isCheckmate() ? `Droht ${san}: Matt` : 'Droht Matt', arrow, real: true };
   }
   // Gewinn aus Sicht des Gegners (Zugrecht im Nullzug), gegenüber der echten Stellung
@@ -95,7 +99,10 @@ export function describeThreat(fen: string, line: Line | undefined, base?: Score
   if (m.captured) return { text: `Droht ${san} und gewinnt ${ACC[m.captured]}`, arrow, real: true };
   if (m.promotion) return { text: `Droht ${san} mit Umwandlung`, arrow, real: true };
   const target = attackTarget(g.fen(), m.to);
-  if (g.inCheck()) return { text: `Droht ${san} mit Schach${target ? ` und Angriff auf ${target}` : ''}`, arrow, real: true };
+  if (g.inCheck()) {
+    const extra = target ? ` und Angriff auf ${target}` : '';
+    return { text: `Droht ${san} mit Schach${extra}`, arrow, real: true };
+  }
   if (target) return { text: `Droht ${san} mit Angriff auf ${target}`, arrow, real: true };
   return { text: `Droht ${san}`, arrow, real: true };
 }

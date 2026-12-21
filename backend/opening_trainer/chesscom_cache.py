@@ -2,8 +2,8 @@
 
 Je Monat liegt ``<cache>/<user>/classified/<JJJJ-MM>.json`` mit zwei Schlüsseln:
 
-- ``parse_key``: Inhalt der Rohdatei des Monats (Hash über die Partien, gemerkt je mtime und Größe) und Code-Hash. Passt er, werden die gelesenen Partien
-  wiederverwendet.
+- ``parse_key``: Inhalt der Rohdatei des Monats (Hash über die Partien, gemerkt je mtime und Größe)
+  und Code-Hash. Passt er, werden die gelesenen Partien wiederverwendet.
 - ``class_key``: ``parse_key`` plus Inhalts-Signatur (content/, eigene Linien, Buchdaten). Passt auch er, wird nichts
   neu gerechnet.
 
@@ -14,6 +14,7 @@ bei vielen Partien parallel in mehreren Prozessen. Fertige Antworten (JSON und g
 
 from __future__ import annotations
 
+import contextlib
 import gzip
 import hashlib
 import json
@@ -41,7 +42,7 @@ _code_memo: tuple[tuple, str] | None = None
 
 
 def _sha(*parts: Any) -> str:
-    return hashlib.sha1(repr(parts).encode()).hexdigest()
+    return hashlib.sha1(repr(parts).encode(), usedforsecurity=False).hexdigest()
 
 
 def code_hash() -> str:
@@ -51,7 +52,7 @@ def code_hash() -> str:
     sig = tuple((f.name, f.stat().st_mtime_ns, f.stat().st_size) for f in files if f.exists())
     if _code_memo and _code_memo[0] == sig:
         return _code_memo[1]
-    h = hashlib.sha1(f"format {FORMAT}\n".encode())
+    h = hashlib.sha1(f"format {FORMAT}\n".encode(), usedforsecurity=False)
     for f in files:
         if f.exists():
             h.update(f.name.encode() + b"\0" + f.read_bytes() + b"\0")
@@ -113,8 +114,11 @@ def _work(job: tuple) -> tuple[str, list[dict], list[dict]]:
     """Ein Monat in einem Arbeitsprozess: lesen (falls nötig) und zuordnen."""
     month, raw_path, user, parsed, content_dir, custom_dir, data_dir, ckey = job
     if _worker.get("key") != ckey:
-        _worker.update(key=ckey, book=Book(content_dir, data_dir=data_dir, custom_dir=custom_dir),
-                       rep=chesscom.load_repertoire(content_dir, custom_dir))
+        _worker.update(
+            key=ckey,
+            book=Book(content_dir, data_dir=data_dir, custom_dir=custom_dir),
+            rep=chesscom.load_repertoire(content_dir, custom_dir),
+        )
     if parsed is None:
         parsed = _parse(raw_path, user)
     return month, parsed, _classify_all(parsed, _worker["book"], _worker["rep"])
@@ -177,7 +181,7 @@ class ClassifiedCache:
                     data = json.loads(classified_path(user, month).read_text(encoding="utf-8"))
                     if data.get("format") == FORMAT and data.get("parse_key") == pkey:
                         if data.get("class_key") == ckey_m:
-                            games = [{**p, **c} for p, c in zip(data["parsed"], data["cls"])]
+                            games = [{**p, **c} for p, c in zip(data["parsed"], data["cls"], strict=False)]
                             self._mem[(user.lower(), month)] = (ckey_m, games)
                             out[month] = games
                             continue
@@ -194,8 +198,10 @@ class ClassifiedCache:
         results: dict[str, tuple[list[dict], list[dict]]] = {}
         sizes = sum(p.stat().st_size for _, p, *_ in todo) // 600  # grob: ~600 Byte je Partie im Rohformat
         if self.workers > 1 and len(todo) > 1 and sizes >= POOL_MIN_GAMES:
-            jobs = [(m, raw, user, parsed, self.content_dir, self.custom_dir, self.book.data_dir, ckey)
-                    for m, raw, _, _, parsed in todo]
+            jobs = [
+                (m, raw, user, parsed, self.content_dir, self.custom_dir, self.book.data_dir, ckey)
+                for m, raw, _, _, parsed in todo
+            ]
             try:
                 with ProcessPoolExecutor(max_workers=min(self.workers, len(jobs))) as ex:
                     for month, parsed, cls in ex.map(_work, jobs):
@@ -211,7 +217,7 @@ class ClassifiedCache:
             rep = rep if rep is not None else self._repertoire(ckey)
             results[month] = (parsed, _classify_all(parsed, self.book, rep))
         out = {}
-        for month, raw, pkey, ckey_m, was_parsed in todo:
+        for month, _raw, pkey, ckey_m, was_parsed in todo:
             parsed, cls = results[month]
             self.computed += 1
             self.parsed += was_parsed is None
@@ -224,7 +230,7 @@ class ClassifiedCache:
                 tmp.replace(path)
             except OSError:
                 pass  # ohne Platte bleibt der Speicher-Cache
-            games = [{**p, **c} for p, c in zip(parsed, cls)]
+            games = [{**p, **c} for p, c in zip(parsed, cls, strict=False)]
             self._mem[(user.lower(), month)] = (ckey_m, games)
             out[month] = games
         return out
@@ -238,10 +244,8 @@ class ClassifiedCache:
 
     def warm(self, user: str) -> None:
         """Alle gespeicherten Monate eines Nutzers vorrechnen (im Hintergrund nach sync und beim Start)."""
-        try:
+        with contextlib.suppress(Exception):  # Vorwärmen darf nie stören
             self.month_games(user, chesscom.cached_months(user))
-        except Exception:  # noqa: BLE001 (Vorwärmen darf nie stören)
-            pass
 
     def response(self, etag: str, build: Callable[[], Any]) -> tuple[bytes, bytes]:
         """JSON und gzip einer Antwort; ``build`` läuft nur, wenn der ETag noch nicht im Speicher liegt."""
@@ -266,7 +270,11 @@ def known_users() -> list[str]:
         return []
     out = []
     for d in root.iterdir():
-        if d.is_dir() and chesscom.USER_RE.fullmatch(d.name) and any(chesscom.MONTH_RE.fullmatch(p.stem) for p in d.glob("*.json")):
+        if (
+            d.is_dir()
+            and chesscom.USER_RE.fullmatch(d.name)
+            and any(chesscom.MONTH_RE.fullmatch(p.stem) for p in d.glob("*.json"))
+        ):
             out.append(d.name)
     return sorted(out)
 

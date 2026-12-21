@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { advanceStep, buildSession, currentStep, learnPerDay, noteLearned, orderedLines, pickNew, progressOf, remainingToday } from './learn-core';
+import {
+  advanceStep,
+  buildSession,
+  currentStep,
+  learnPerDay,
+  noteLearned,
+  orderedLines,
+  pickNew,
+  progressOf,
+  remainingToday,
+} from './learn-core';
 import { defaultStore, recordRun, dueVariations, today } from './progress-core';
 
 const NOW = new Date(2026, 11, 20, 10, 0);

@@ -1,6 +1,7 @@
 """Tests für den KI-Chat (llm.py): Fakten, Prompt, Spoiler-Schutz und Endpunkte.
 
-Laufen ohne Netz, ohne Ollama und ohne Anthropic-Key: Ollama über ``httpx.MockTransport``, Claude über einen Fake-Client.
+Laufen ohne Netz, ohne Ollama und ohne Anthropic-Key: Ollama über ``httpx.MockTransport``,
+Claude über einen Fake-Client.
 """
 
 import json
@@ -12,7 +13,6 @@ import httpx
 import httpx2
 import pytest
 from fastapi.testclient import TestClient
-
 from opening_trainer import llm
 from opening_trainer.app import CONTENT_DIR, create_app
 
@@ -38,7 +38,11 @@ def ctx(**kw):
 
 
 def msgs(*pairs):
-    return [llm.ChatMessage(role=r, content=c, **({"label": l} if l else {})) for r, c, *rest in pairs for l in [rest[0] if rest else ""]]
+    return [
+        llm.ChatMessage(role=r, content=c, **({"label": label} if label else {}))
+        for r, c, *rest in pairs
+        for label in [rest[0] if rest else ""]
+    ]
 
 
 def lines(resp):
@@ -47,7 +51,13 @@ def lines(resp):
 
 @pytest.fixture(autouse=True)
 def clean_env(monkeypatch):
-    for k in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_PROFILE", "TRAINER_CLAUDE_MODEL", "TRAINER_CLAUDE_EFFORT"):
+    for k in (
+        "ANTHROPIC_API_KEY",
+        "ANTHROPIC_AUTH_TOKEN",
+        "ANTHROPIC_PROFILE",
+        "TRAINER_CLAUDE_MODEL",
+        "TRAINER_CLAUDE_EFFORT",
+    ):
         monkeypatch.delenv(k, raising=False)
     monkeypatch.setenv("TRAINER_LLM_MODEL", "qwen-test:1b")
     monkeypatch.setenv("OLLAMA_HOST", "http://ollama.test:11434")
@@ -129,7 +139,9 @@ def engine(**kw):
 
 
 def test_spoiler_protection_in_play_phase():
-    summary = llm.Summary(why="Kernidee", my_ideas=["Lb2 drückt auf g7"], opponent_ideas=["Gegner droht"], continuation="weiter")
+    summary = llm.Summary(
+        why="Kernidee", my_ideas=["Lb2 drückt auf g7"], opponent_ideas=["Gegner droht"], continuation="weiter"
+    )
     threat = llm.EngineLine(cp=20, pv=["e7e5"])
     c = ctx(side="b", mode="train", phase="play", summary=summary, engine=engine(threat=threat))
     system, _ = llm.build_prompt(c, msgs(("user", "Wie geht es weiter?")))
@@ -155,13 +167,20 @@ def test_analysis_mode_reveals_moves_and_plans():
 
 def test_done_phase_reveals_plans():
     summary = llm.Summary(why="Warum", my_ideas=["Plan A"])
-    system, _ = llm.build_prompt(ctx(mode="train", phase="done", summary=summary, engine=engine()), msgs(("user", "Warum?")))
+    system, _ = llm.build_prompt(
+        ctx(mode="train", phase="done", summary=summary, engine=engine()), msgs(("user", "Warum?"))
+    )
     assert "Plan A" in system and "Beste Züge für Weiß" in system
     assert "Verrate keinen Zug" not in system
 
 
 def test_history_label_prefix_and_leading_assistant_dropped():
-    m = msgs(("assistant", "Hallo"), ("user", "Erste Frage", "Stellung nach 1.e4"), ("assistant", "Antwort"), ("user", "Zweite"))
+    m = msgs(
+        ("assistant", "Hallo"),
+        ("user", "Erste Frage", "Stellung nach 1.e4"),
+        ("assistant", "Antwort"),
+        ("user", "Zweite"),
+    )
     _, hist = llm.build_prompt(ctx(), m)
     assert hist[0] == {"role": "user", "content": "[Stellung nach 1.e4] Erste Frage"}
     assert [h["role"] for h in hist] == ["user", "assistant", "user"]

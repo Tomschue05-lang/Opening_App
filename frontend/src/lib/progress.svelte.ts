@@ -6,7 +6,19 @@ import { logMaiaGame, logRun } from './activity-core';
 import type { ChesscomGame } from './chesscom-api';
 import { bookPartienWeak } from './partien-weak';
 import { applyGame, type RatingInput } from './rating';
-import { KEY_V2, isNeverPlayed, defaultStore, loadStore, isStale, latestPlayed, recordRun, relDay, starsIn, type Run, type Store } from './progress-core';
+import {
+  KEY_V2,
+  isNeverPlayed,
+  defaultStore,
+  loadStore,
+  isStale,
+  latestPlayed,
+  recordRun,
+  relDay,
+  starsIn,
+  type Run,
+  type Store,
+} from './progress-core';
 
 function load(): Store {
   try {
@@ -66,7 +78,12 @@ async function putMirror(keepalive = false) {
     mirrorDirty = guardState === 'unchecked'; // Backend war nicht erreichbar: beim nächsten Speichern erneut versuchen
     return;
   }
-  fetch('/api/progress', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(progress), keepalive }).catch(() => {
+  fetch('/api/progress', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(progress),
+    keepalive,
+  }).catch(() => {
     /* Backend nicht erreichbar: der nächste Speichervorgang versucht es erneut */
   });
 }
@@ -117,9 +134,11 @@ export function lastSeen(prefix: string) {
 }
 
 /** Zielpfad für eine Variation: nie geübt, dann zuerst Ansehen. */
-export const variationPath = (opening: string, variation: string) => `/o/${opening}/v/${variation}${isNeverPlayed(progress, opening, variation) ? '/ansehen' : ''}`;
+export const variationPath = (opening: string, variation: string) =>
+  `/o/${opening}/v/${variation}${isNeverPlayed(progress, opening, variation) ? '/ansehen' : ''}`;
 /** Eine Partie gegen Maia werten und speichern (Gesamt- und Opening-Elo, GameRecord). */
 export function recordGame(input: RatingInput) {
+  // eslint-disable-next-line svelte/prefer-svelte-reactivity -- Zeitpunkt für die Rechnung, kein Zustand
   const res = applyGame(progress, input, new Date());
   logMaiaGame(progress.activity);
   save();

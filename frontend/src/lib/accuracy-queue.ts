@@ -5,7 +5,7 @@
 import { Chess } from 'chess.js';
 import { Engine, type Score } from './engine';
 import { ACCURACY_VERSION, accuracyFromEvals, cpFromScore, neededPlies, openingPlies } from './accuracy';
-import { cleanAll, countAnalyzed, isCurrent, mergeStored, missingRemote, type AccuracyResult } from './accuracy-store';
+import { cleanAll, isCurrent, mergeStored, missingRemote, type AccuracyResult } from './accuracy-store';
 
 export type { AccuracyResult } from './accuracy-store';
 
@@ -17,7 +17,7 @@ export interface AccuracyInput {
 }
 
 /** Gemessen: Tiefe 12 braucht im Schnitt etwa 55 ms je Stellung (Tiefe 14: etwa 190 ms). */
-export const ACCURACY_DEPTH = 12;
+const ACCURACY_DEPTH = 12;
 const KEY = 'opening-trainer-accuracy-v1';
 
 let store: Record<string, AccuracyResult> | null = null;
@@ -55,8 +55,6 @@ export function importAccuracies(remote: Record<string, unknown>): number {
 
 /** Lokal gerechnete Ergebnisse, die das Backend noch nicht hat (z. B. aus der Zeit vor I1). */
 export const unsavedAccuracies = (remoteIds: Set<string>, ids: string[]) => missingRemote(load(), remoteIds, ids);
-
-export const analyzedCount = (ids: string[]) => countAnalyzed(load(), ids);
 
 export function clearAccuracyCache() {
   store = {};

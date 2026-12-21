@@ -4,7 +4,17 @@
   import { toApiError, type ApiError } from '../lib/api';
   import { insightsApi } from '../lib/insights-api';
   import type { Color, InsightFilters } from '../lib/insights-filters';
-  import { appendPage, EMPTY_GAMES, fmtDate, gamesParams, hasMore, resultLabel, safeUrl, timeClassLabel, type GamesState } from '../lib/insights-games';
+  import {
+    appendPage,
+    EMPTY_GAMES,
+    fmtDate,
+    gamesParams,
+    hasMore,
+    resultLabel,
+    safeUrl,
+    timeClassLabel,
+    type GamesState,
+  } from '../lib/insights-games';
   import ErrorNotice from './ErrorNotice.svelte';
 
   let { filters, detail, reload = 0 }: { filters: InsightFilters; detail: { name: string; color: Color }; reload?: number } = $props();
@@ -18,7 +28,7 @@
 
   const key = $derived(JSON.stringify([filters, detail, reload, retry]));
   $effect(() => {
-    key;
+    void key;
     const id = ++seq;
     const ac = new AbortController();
     loaded = false;
@@ -81,9 +91,13 @@
               <td>{timeClassLabel(g.time_class)}</td>
               <td class="n">{g.book_exit_move ?? '–'}</td>
               <td class="go">
-                <a href={`#/analyse/${encodeURIComponent(g.game_key)}`}>Durchgehen<span class="sr-only"> (Partie vom {fmtDate(g.date)})</span></a>
+                <a href={`#/analyse/${encodeURIComponent(g.game_key)}`}>
+                  Durchgehen<span class="sr-only"> (Partie vom {fmtDate(g.date)})</span>
+                </a>
                 {#if url}
-                  <a href={url} target="_blank" rel="noopener noreferrer">Öffnen<span class="sr-only"> (neuer Tab, {g.platform === 'lichess' ? 'Lichess' : 'chess.com'})</span></a>
+                  <a href={url} target="_blank" rel="noopener noreferrer">
+                    Öffnen<span class="sr-only"> (neuer Tab, {g.platform === 'lichess' ? 'Lichess' : 'chess.com'})</span>
+                  </a>
                 {/if}
               </td>
             </tr>

@@ -1,7 +1,7 @@
 // Reine Logik der Startseite: Kachel-Status.
 import { dueVariations, isStale, latestPlayed, type Store } from './progress-core';
 
-export type TileKind = 'new' | 'started';
+type TileKind = 'new' | 'started';
 
 export interface TileStatus {
   kind: TileKind;

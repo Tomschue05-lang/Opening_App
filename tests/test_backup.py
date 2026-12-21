@@ -98,10 +98,16 @@ def test_restore_refuses_when_locked(tmp_path):
     arc = backup.create_backup(tmp_path / "out", data=data)
     # DuckDB-Sperren gelten zwischen Prozessen: ein zweiter Prozess spielt den Server
     holder = subprocess.Popen(  # noqa: S603
-        [sys.executable, "-c",
-         "import duckdb,sys;c=duckdb.connect(sys.argv[1]);print('ready',flush=True);sys.stdin.read()",
-         str(data / "warehouse.duckdb")],
-        stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+        [
+            sys.executable,
+            "-c",
+            "import duckdb,sys;c=duckdb.connect(sys.argv[1]);print('ready',flush=True);sys.stdin.read()",
+            str(data / "warehouse.duckdb"),
+        ],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        text=True,
+    )
     assert holder.stdout.readline().strip() == "ready"
     try:
         with pytest.raises(backup.ServerRunning):

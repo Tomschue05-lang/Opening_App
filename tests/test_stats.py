@@ -11,8 +11,12 @@ from opening_trainer.content import load_all
 def _node(*moves):
     """Explorer-Antwort: moves = (san, uci, white, draws, black)."""
     ms = [{"san": s, "uci": u, "white": w, "draws": d, "black": b} for s, u, w, d, b in moves]
-    return {"white": sum(m["white"] for m in ms), "draws": sum(m["draws"] for m in ms),
-            "black": sum(m["black"] for m in ms), "moves": ms}
+    return {
+        "white": sum(m["white"] for m in ms),
+        "draws": sum(m["draws"] for m in ms),
+        "black": sum(m["black"] for m in ms),
+        "moves": ms,
+    }
 
 
 class FakeExplorer:
@@ -117,7 +121,8 @@ def _opening(tmp_path):
         'name = "Test"\nside = "white"\ndescription = "x"\n'
         '[[variations]]\nid = "a"\nfile = "a.pgn"\ntitle = "A"\nintro = "i"\n'
         '[[variations]]\nid = "b"\nfile = "b.pgn"\ntitle = "B"\nintro = "i"\n',
-        encoding="utf-8")
+        encoding="utf-8",
+    )
     (d / "a.pgn").write_text("1. e4 e5 2. Nf3 Nc6 *\n", encoding="utf-8")
     (d / "b.pgn").write_text("1. e4 e5 2. Nf3 Nf6 *\n", encoding="utf-8")
     return tmp_path / "content", d

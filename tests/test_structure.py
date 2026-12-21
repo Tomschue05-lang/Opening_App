@@ -27,7 +27,9 @@ def board_after(sans: str) -> chess.Board:
 
 
 def feats(fen: str, color: chess.Color) -> dict:
-    return {k: (n, [chess.square_name(s) for s in sq]) for k, (n, sq) in st.pawn_features(chess.Board(fen), color).items()}
+    return {
+        k: (n, [chess.square_name(s) for s in sq]) for k, (n, sq) in st.pawn_features(chess.Board(fen), color).items()
+    }
 
 
 # ───────── Merkmale auf echten Stellungen
@@ -83,18 +85,21 @@ def test_hanging_pawns():
     assert "hanging" not in feats("rnbqkb1r/pp2pppp/5n2/8/2PP4/2N2N2/PP3PPP/R1BQKB1R b KQkq - 0 7", chess.WHITE)
 
 
-@pytest.mark.parametrize("moves, expected", [
-    ("e4 c6 d4 d5 e5", "caro_kann"),
-    ("e4 e6 d4 d5 e5", "french_advance"),
-    ("e4 c6 d4 d5 e5 Bf5 Nf3 e6", "caro_kann"),  # gleiche Bauern wie Französisch plus c6: Caro-Kann
-    ("d4 d5 c4 c6", "slav"),
-    ("d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5", "kings_indian"),
-    ("e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6", "sicilian"),
-    ("e4 e5 Nf3 Nc6", None),
-    ("d4 d5 c4 c6 e3", "slav"),  # der e-Bauer auf e3 ändert nichts
-    ("d4 d5 c4 c6 cxd5 cxd5", None),  # Abtausch: das c6/d5-Paar ist weg
-    ("e4 c6 d4 d5 exd5 cxd5", None),  # Tauschvariante: kein c6/d5-Paar
-])
+@pytest.mark.parametrize(
+    "moves, expected",
+    [
+        ("e4 c6 d4 d5 e5", "caro_kann"),
+        ("e4 e6 d4 d5 e5", "french_advance"),
+        ("e4 c6 d4 d5 e5 Bf5 Nf3 e6", "caro_kann"),  # gleiche Bauern wie Französisch plus c6: Caro-Kann
+        ("d4 d5 c4 c6", "slav"),
+        ("d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5", "kings_indian"),
+        ("e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6", "sicilian"),
+        ("e4 e5 Nf3 Nc6", None),
+        ("d4 d5 c4 c6 e3", "slav"),  # der e-Bauer auf e3 ändert nichts
+        ("d4 d5 c4 c6 cxd5 cxd5", None),  # Abtausch: das c6/d5-Paar ist weg
+        ("e4 c6 d4 d5 exd5 cxd5", None),  # Tauschvariante: kein c6/d5-Paar
+    ],
+)
 def test_structure_types(moves, expected):
     assert st.structure_type(board_after(moves)) == expected
 
@@ -124,21 +129,39 @@ QUEEN = "e4 Nf6 Qf3 Ng8 Qg3 Nf6 Qe3 Ng8 Qf3 Nf6 Qg3 Ng8 Qe3 Nf6 Qd3 Ng8 Qe3 Nf6 
 
 def test_development_good_game():
     d = st.development(own(ITALIAN, "w"), "w")
-    assert d == {"undeveloped_10": 0, "castle_move": 6, "full_dev_move": 9, "early_queen_moves": 0, "repeat_moves": 1, "score": 95}
+    assert d == {
+        "undeveloped_10": 0,
+        "castle_move": 6,
+        "full_dev_move": 9,
+        "early_queen_moves": 0,
+        "repeat_moves": 1,
+        "score": 95,
+    }
     assert st.dev_class(9) == "early" and st.dev_class(11) == "late" and st.dev_class(None) == "unfinished"
 
 
 def test_development_bad_game():
     w = st.development(own(QUEEN, "w"), "w")
-    assert w == {"undeveloped_10": 4, "castle_move": None, "full_dev_move": None, "early_queen_moves": 7, "repeat_moves": 0, "score": 17}
+    assert w == {
+        "undeveloped_10": 4,
+        "castle_move": None,
+        "full_dev_move": None,
+        "early_queen_moves": 7,
+        "repeat_moves": 0,
+        "score": 17,
+    }
     b = st.development(own(QUEEN, "b"), "b")  # Springer pendelt: g8 verlassen, dann 9 Wiederholungszüge
     assert b["undeveloped_10"] == 3 and b["repeat_moves"] == 9 and b["score"] == 29
 
 
 def test_development_edge_cases():
     assert st.development([], "w")["undeveloped_10"] == 4
-    assert st.development_score({"undeveloped_10": 4, "castle_move": None, "early_queen_moves": 1, "repeat_moves": 9}) == 2
-    assert st.development_score({"undeveloped_10": 0, "castle_move": 16, "early_queen_moves": 0, "repeat_moves": 0}) == 80
+    assert (
+        st.development_score({"undeveloped_10": 4, "castle_move": None, "early_queen_moves": 1, "repeat_moves": 9}) == 2
+    )
+    assert (
+        st.development_score({"undeveloped_10": 0, "castle_move": 16, "early_queen_moves": 0, "repeat_moves": 0}) == 80
+    )
     # Dame nach Entwicklung (nur 1 Leichtfigur zu Hause) ist kein früher Ausflug
     late_q = own("e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Bc5 Qe2 d6", "w")
     assert st.development(late_q, "w")["early_queen_moves"] == 0 and st.development(late_q, "w")["undeveloped_10"] == 1
@@ -160,17 +183,28 @@ def pgn(white, black, sans, spends, tc, result, term, date, *, base=None):
         else:
             text += f"{san} "
         parts.append(text)
-    return (f'[Event "x"]\n[Site "https://example.org/{white}{date}"]\n[White "{white}"]\n[Black "{black}"]\n'
-            f'[Result "{result}"]\n[UTCDate "2020.03.0{date}"]\n[UTCTime "12:00:00"]\n[TimeControl "{tc}"]\n'
-            f'[Termination "{term}"]\n\n{"".join(parts)}{result}\n\n')
+    return (
+        f'[Event "x"]\n[Site "https://example.org/{white}{date}"]\n[White "{white}"]\n[Black "{black}"]\n'
+        f'[Result "{result}"]\n[UTCDate "2020.03.0{date}"]\n[UTCTime "12:00:00"]\n[TimeControl "{tc}"]\n'
+        f'[Termination "{term}"]\n\n{"".join(parts)}{result}\n\n'
+    )
 
 
-CARO = ("e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 Ne7 O-O Nd7 Nbd2 h6 Nb3 Nb6 Bd3 Bxd3 Qxd3 Qd7 Re1 Rc8 Bd2 Ng6")
-TARRASCH = ("d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6 Bg2 Be7 O-O O-O Bg5 cxd4 Nxd4 h6 Be3 Re8 Nxc6 bxc6")
+CARO = "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 Ne7 O-O Nd7 Nbd2 h6 Nb3 Nb6 Bd3 Bxd3 Qxd3 Qd7 Re1 Rc8 Bd2 Ng6"
+TARRASCH = "d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6 Bg2 Be7 O-O O-O Bg5 cxd4 Nxd4 h6 Be3 Re8 Nxc6 bxc6"
 BLACK_SPENDS = [4] * 8 + [29, 30, 5, 2]  # Schwarz: Zeit je Zug; vor Zug 11 bleiben 9 s (< 10 % von 100 s)
 
-G1 = pgn("Gegner", "tester", CARO, [x for pair in zip([3] * 12, BLACK_SPENDS, strict=True) for x in pair], "100+0", "1-0",
-         "Time forfeit", 1, base=100)
+G1 = pgn(
+    "Gegner",
+    "tester",
+    CARO,
+    [x for pair in zip([3] * 12, BLACK_SPENDS, strict=True) for x in pair],
+    "100+0",
+    "1-0",
+    "Time forfeit",
+    1,
+    base=100,
+)
 G2 = pgn("tester", "Gegner2", ITALIAN, [6] * 20, "180+0", "1-0", "Normal", 2, base=180)
 G3 = pgn("Gegner3", "tester", TARRASCH, [], "300", "1-0", "Normal", 3)
 
@@ -191,11 +225,26 @@ def seeded(wh, tmp_path):
         for suffix, ply in (("Gegner1", 6), ("tester2", 8), ("Gegner33", 20)):
             cur.execute("UPDATE fact_game SET book_exit_ply = ? WHERE url LIKE ?", [ply, f"%{suffix}"])
         g1 = cur.execute("SELECT game_key FROM fact_game WHERE url LIKE '%Gegner1'").fetchone()[0]
-        classes = {1: "book", 3: "book", 5: "mistake", 7: "good", 9: "inaccuracy", 11: "best", 13: "good", 15: "good",
-                   17: "good", 19: "blunder", 21: "blunder", 23: "mistake"}  # Schwarz: Zug k = Halbzug 2k-1
+        classes = {
+            1: "book",
+            3: "book",
+            5: "mistake",
+            7: "good",
+            9: "inaccuracy",
+            11: "best",
+            13: "good",
+            15: "good",
+            17: "good",
+            19: "blunder",
+            21: "blunder",
+            23: "mistake",
+        }  # Schwarz: Zug k = Halbzug 2k-1
         for ply, c in classes.items():
-            cur.execute("INSERT INTO fact_move_class (user_id, game_key, ply, class, rule_version, classified_at) "
-                        "VALUES (?, ?, ?, ?, ?, ?)", [user.user_id, g1, ply, c, cl.CLASSIFY_VERSION, datetime.now(UTC)])
+            cur.execute(
+                "INSERT INTO fact_move_class (user_id, game_key, ply, class, rule_version, classified_at) "
+                "VALUES (?, ?, ?, ?, ?, ?)",
+                [user.user_id, g1, ply, c, cl.CLASSIFY_VERSION, datetime.now(UTC)],
+            )
     return wh, user
 
 
@@ -208,10 +257,14 @@ def compute_all(wh, user):
 def test_clocks_imported(seeded):
     wh, user = seeded
     with wh.cursor() as cur:
-        spent = cur.execute("SELECT sum(time_spent_ms) FROM fact_move WHERE by_me AND game_key IN "
-                            "(SELECT game_key FROM fact_game WHERE url LIKE '%Gegner1')").fetchone()[0]
-        none = cur.execute("SELECT count(*) FROM fact_move WHERE clock_ms IS NOT NULL AND game_key IN "
-                           "(SELECT game_key FROM fact_game WHERE url LIKE '%Gegner33')").fetchone()[0]
+        spent = cur.execute(
+            "SELECT sum(time_spent_ms) FROM fact_move WHERE by_me AND game_key IN "
+            "(SELECT game_key FROM fact_game WHERE url LIKE '%Gegner1')"
+        ).fetchone()[0]
+        none = cur.execute(
+            "SELECT count(*) FROM fact_move WHERE clock_ms IS NOT NULL AND game_key IN "
+            "(SELECT game_key FROM fact_game WHERE url LIKE '%Gegner33')"
+        ).fetchone()[0]
     assert spent == sum(BLACK_SPENDS) * 1000 and none == 0
 
 
@@ -222,12 +275,25 @@ def test_compute_write_idempotent(seeded):
     for _ in range(2):  # zweiter Lauf ersetzt, doppelt nichts
         compute_all(wh, user)
         with wh.cursor() as cur:
-            snapshot.append([cur.execute(f"SELECT count(*) FROM {t}").fetchone()[0]  # noqa: S608
-                             for t in ("fact_structure_game", "fact_structure", "fact_development")])
+            snapshot.append(
+                [
+                    cur.execute(f"SELECT count(*) FROM {t}").fetchone()[0]  # noqa: S608
+                    for t in ("fact_structure_game", "fact_structure", "fact_development")
+                ]
+            )
     assert snapshot[0] == snapshot[1] and snapshot[0][0] == 3 and snapshot[0][2] == 6
     with wh.cursor() as cur:
-        assert cur.execute("SELECT count(*) FROM fact_structure_game WHERE rule_version = ?", [st.RULE_VERSION]).fetchone()[0] == 3
-        types = dict(cur.execute("SELECT g.url, s.structure_type FROM fact_structure_game s JOIN fact_game g USING (game_key)").fetchall())
+        assert (
+            cur.execute(
+                "SELECT count(*) FROM fact_structure_game WHERE rule_version = ?", [st.RULE_VERSION]
+            ).fetchone()[0]
+            == 3
+        )
+        types = dict(
+            cur.execute(
+                "SELECT g.url, s.structure_type FROM fact_structure_game s JOIN fact_game g USING (game_key)"
+            ).fetchall()
+        )
     assert sorted(v for v in types.values() if v) == ["caro_kann"]
     with wh.cursor() as cur:
         assert st.pending_games(cur, user.user_id, None) == []
@@ -267,7 +333,10 @@ def test_development_stats(seeded):
     assert by["early"] == {"class": "early", "label": st.DEV_LABELS["early"], "games": 1, "score": 1.0}
     assert by["unfinished"]["games"] == 2 and by["unfinished"]["score"] == 0.0 and by["late"]["score"] is None
     cmp = {c["key"]: c for c in r["compare"]}
-    assert cmp["castled"]["with"] == {"games": 2, "score": 0.5} and cmp["castled"]["without"] == {"games": 1, "score": 0.0}
+    assert cmp["castled"]["with"] == {"games": 2, "score": 0.5} and cmp["castled"]["without"] == {
+        "games": 1,
+        "score": 0.0,
+    }
     assert cmp["early_queen"]["with"]["games"] == 0 and cmp["early_queen"]["without"]["games"] == 3
 
 
@@ -298,7 +367,11 @@ def test_time_stats_filters_and_empty(seeded):
         w = st.time_stats(cur, user.user_id, queries.Filters(color="w"))
         none = st.time_stats(cur, user.user_id, queries.Filters(time_classes=("daily",)))
     assert w["games"] == 1 and w["pressure"]["pressure"]["moves"] == 0 and w["timeouts"]["lost"] == 0
-    assert none["games"] == 0 and none["book"]["avg_share_of_base"] is None and none["timeouts"]["lost_share_of_losses"] is None
+    assert (
+        none["games"] == 0
+        and none["book"]["avg_share_of_base"] is None
+        and none["timeouts"]["lost_share_of_losses"] is None
+    )
 
 
 def test_time_ignores_daily(wh):
@@ -308,9 +381,11 @@ def test_time_ignores_daily(wh):
         aid = users.link_account(cur, user.user_id, "chesscom", "x")
         cur.execute("INSERT INTO dim_time_control VALUES ('daily|1/86400', 'daily', 86400, 0, true, '1/86400', NULL)")
         cur.execute("INSERT INTO dim_opening VALUES ('o', 'o', 'o', 'o', 'A00', NULL, false)")
-        cur.execute("INSERT INTO fact_game (user_id, game_key, account_id, end_time, color, result, termination, tc_id, "
-                    "opening_id, plies, imported_at) VALUES (?, 'k', ?, now(), 'w', 'loss', 'timeout', 'daily|1/86400', 'o', 30, now())",
-                    [user.user_id, aid])
+        cur.execute(
+            "INSERT INTO fact_game (user_id, game_key, account_id, end_time, color, result, termination, tc_id, "
+            "opening_id, plies, imported_at) VALUES (?, 'k', ?, now(), 'w', 'loss', 'timeout', 'daily|1/86400', 'o', 30, now())",
+            [user.user_id, aid],
+        )
     with wh.cursor() as cur:
         r = st.time_stats(cur, user.user_id, queries.Filters())
     assert r["games"] == 0 and r["timeouts"]["lost"] == 0
@@ -368,7 +443,12 @@ def test_worker_runs_structure_pass_last(seeded):
         w.close()
     assert seen[-1] == (5, 3) and {p for p, _ in seen} >= {1, 2, 5} and seen.index((5, 3)) == len(seen) - 1
     with wh.cursor() as cur:
-        assert cur.execute("SELECT count(*) FROM fact_structure_game WHERE rule_version = ?", [st.RULE_VERSION]).fetchone()[0] == 3
+        assert (
+            cur.execute(
+                "SELECT count(*) FROM fact_structure_game WHERE rule_version = ?", [st.RULE_VERSION]
+            ).fetchone()[0]
+            == 3
+        )
         assert cur.execute("SELECT count(*) FROM fact_development").fetchone()[0] == 6
     assert q.latest(an.JOB_KIND, str(user.user_id)).status == "done"
 
@@ -382,7 +462,11 @@ def client(seeded):
 
 def test_api_endpoints(client):
     s = client.get("/api/insights/structure").json()
-    assert s["games"] == 3 and {f["feature"] for f in s["features"]} == set(st.FEATURES) and s["rule_version"] == st.RULE_VERSION
+    assert (
+        s["games"] == 3
+        and {f["feature"] for f in s["features"]} == set(st.FEATURES)
+        and s["rule_version"] == st.RULE_VERSION
+    )
     assert s["filters"]["color"] is None
     d = client.get("/api/insights/development", params={"color": "b", "time_class": ["bullet", "blitz"]}).json()
     assert d["filters"]["color"] == "b" and d["me"]["games"] == 2 and d["filters"]["time_class"] == ["bullet", "blitz"]

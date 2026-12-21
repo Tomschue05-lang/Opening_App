@@ -42,8 +42,7 @@ export function cleanAll(raw: unknown): Record<string, AccuracyResult> {
   return out;
 }
 
-export const isCurrent = (r: AccuracyResult | undefined, version = ACCURACY_VERSION): r is AccuracyResult =>
-  !!r && r.v === version;
+export const isCurrent = (r: AccuracyResult | undefined, version = ACCURACY_VERSION): r is AccuracyResult => !!r && r.v === version;
 
 /**
  * Gespeicherte Ergebnisse vom Backend in den lokalen Bestand übernehmen. Übernommen wird alles mit der

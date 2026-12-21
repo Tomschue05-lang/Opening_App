@@ -22,7 +22,7 @@
       .catch((e) => (failed = toApiError(e)));
   }
   $effect(() => {
-    openingId;
+    void openingId;
     load();
   });
 
@@ -43,6 +43,7 @@
 
   // Blöcke zu Abschnitten zusammenfassen: eine ##-Überschrift beginnt einen neuen Abschnitt,
   // Bretter gehören zu dem Abschnitt, in dem sie stehen.
+  // eslint-disable-next-line sonarjs/cognitive-complexity -- Bestand (K6): Aufteilen wäre ein Umbau
   const sections = $derived.by(() => {
     const out: Section[] = [{ title: '', id: 'start', html: '', boards: [] }];
     for (const b of opening?.guide ?? []) {
@@ -67,7 +68,12 @@
 
   // Statistik steht direkt nach dem ersten Abschnitt („Die Idee“)
   const stats = $derived(opening?.stats?.lines ? (opening.stats as OpeningStats) : null);
-  const statsAfter = $derived(Math.max(0, sections.findIndex((s) => s.title)));
+  const statsAfter = $derived(
+    Math.max(
+      0,
+      sections.findIndex((s) => s.title),
+    ),
+  );
   const STATS_TITLE = 'Was gespielt wird';
   const toc = $derived.by(() => {
     const t = sections.filter((s) => s.title).map((s) => ({ id: s.id, title: s.title }));
@@ -80,7 +86,10 @@
 </script>
 
 {#if failed}
-  <ErrorNotice text={failed.kind === 'not_found' ? 'Dieses Opening gibt es nicht.' : failed.message} onretry={failed.kind === 'not_found' ? undefined : load} />
+  <ErrorNotice
+    text={failed.kind === 'not_found' ? 'Dieses Opening gibt es nicht.' : failed.message}
+    onretry={failed.kind === 'not_found' ? undefined : load}
+  />
 {:else if opening}
   <header class="page-head">
     {#if opening.parent}<a class="btn link parent" href="#/o/{opening.parent}">Teil von {opening.parent_name}</a>{/if}
@@ -95,8 +104,16 @@
     <p class="empty">Für dieses Opening gibt es noch keine Übersicht.</p>
   {:else}
     <nav class="toc handoff" aria-label="Abschnitte">
-      {#each toc as s}
-        <a href="#/o/{opening.id}/uebersicht" onclick={(e) => { e.preventDefault(); document.getElementById(s.id)?.scrollIntoView({ behavior: 'smooth' }); }}>{s.title}</a>
+      {#each toc as s (s.id)}
+        <a
+          href="#/o/{opening.id}/uebersicht"
+          onclick={(e) => {
+            e.preventDefault();
+            document.getElementById(s.id)?.scrollIntoView({ behavior: 'smooth' });
+          }}
+        >
+          {s.title}
+        </a>
       {/each}
     </nav>
 
@@ -104,14 +121,24 @@
       <section class="sec handoff" class:has-board={s.boards.length} id={s.id}>
         <div class="text">
           {#if s.title}<h2>{s.title}</h2>{/if}
+          <!-- s.html kommt aus renderMarkdown (escaped zuerst, siehe markdown.ts) -->
+          <!-- eslint-disable-next-line svelte/no-at-html-tags -->
           {@html s.html}
         </div>
         {#if s.boards.length}
           <div class="boards">
-            {#each s.boards as d}
+            {#each s.boards as d, di (di)}
               <figure>
                 <div class="bd">
-                  <Board fen={d.fen} orientation={d.orientation} turnColor={d.turn} dests={noDests} lastMove={d.lastMove} shapes={d.shapes} onmove={noop} />
+                  <Board
+                    fen={d.fen}
+                    orientation={d.orientation}
+                    turnColor={d.turn}
+                    dests={noDests}
+                    lastMove={d.lastMove}
+                    shapes={d.shapes}
+                    onmove={noop}
+                  />
                 </div>
                 {#if d.caption}<figcaption>{d.caption}</figcaption>{/if}
               </figure>
@@ -139,7 +166,7 @@
   <div aria-hidden="true">
     <span class="skel" style:width="40%" style:height="2.75rem"></span>
     <span class="skel" style:width="60%" style:height="1rem" style:margin-top="var(--s-4)"></span>
-    {#each [0, 1, 2] as _}
+    {#each { length: 3 }, i (i)}
       <span class="skel" style:width="100%" style:height="9rem" style:margin-top="var(--s-5)" style:border-radius="var(--r-l)"></span>
     {/each}
   </div>

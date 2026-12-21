@@ -17,8 +17,9 @@ import re
 import threading
 from collections.abc import Iterator
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 import duckdb
 
@@ -27,6 +28,15 @@ from .. import progress_store
 FILE_NAME = "warehouse.duckdb"
 MIGRATIONS_DIR = Path(__file__).resolve().parent / "migrations"
 _MIGRATION_RE = re.compile(r"^(\d{4})_([a-z0-9_]+)\.sql$")
+
+
+def fetch_row(result: duckdb.DuckDBPyConnection) -> tuple[Any, ...]:
+    """Die Zeile einer Abfrage, die immer genau eine liefert (count, max, avg …); ``fetchone()`` darf ``None`` sein."""
+    row = result.fetchone()
+    if row is None:
+        raise LookupError("Abfrage ohne Ergebniszeile")
+    return row
+
 
 # Alle Tabellen (ohne schema_version), in der Reihenfolge für ``trainer warehouse stats``.
 TABLES = (
@@ -86,7 +96,7 @@ def migrate(con: duckdb.DuckDBPyConnection) -> int:
         "CREATE TABLE IF NOT EXISTS schema_version ("
         "version INTEGER PRIMARY KEY, name VARCHAR NOT NULL, applied_at TIMESTAMPTZ NOT NULL)"
     )
-    current = con.execute("SELECT coalesce(max(version), 0) FROM schema_version").fetchone()[0]
+    current = fetch_row(con.execute("SELECT coalesce(max(version), 0) FROM schema_version"))[0]
     steps = migrations()
     latest = steps[-1][0] if steps else 0
     if current > latest:
@@ -99,7 +109,7 @@ def migrate(con: duckdb.DuckDBPyConnection) -> int:
         con.execute("BEGIN TRANSACTION")
         try:
             con.execute(sql)
-            con.execute("INSERT INTO schema_version VALUES (?, ?, ?)", [version, name, datetime.now(timezone.utc)])
+            con.execute("INSERT INTO schema_version VALUES (?, ?, ?)", [version, name, datetime.now(UTC)])
             con.execute("COMMIT")
         except BaseException as e:
             con.execute("ROLLBACK")
@@ -175,7 +185,7 @@ class Warehouse:
     def counts(self) -> dict[str, int]:
         """Zeilen je Tabelle."""
         with self.cursor() as cur:
-            return {t: cur.execute(f"SELECT count(*) FROM {t}").fetchone()[0] for t in TABLES}  # noqa: S608 (feste Namen)
+            return {t: fetch_row(cur.execute(f"SELECT count(*) FROM {t}"))[0] for t in TABLES}  # noqa: S608 (feste Namen)
 
     def close(self) -> None:
         with self.write_lock, self._lock:

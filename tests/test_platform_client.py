@@ -59,8 +59,9 @@ def test_token_bucket_fuellt_sich_wieder(clock):
 
 def test_backoff_beachtet_retry_after(clock):
     pc.configure(pc.CHESSCOM, rate=0.0, max_attempts=4)
-    answers = iter([httpx.Response(429, headers={"Retry-After": "7"}), httpx.Response(503),
-                    httpx.Response(200, json={"ok": 1})])
+    answers = iter(
+        [httpx.Response(429, headers={"Retry-After": "7"}), httpx.Response(503), httpx.Response(200, json={"ok": 1})]
+    )
     r = pc.get(URL, client_factory=factory(lambda req: next(answers)), sleep=clock.sleep)
     assert r.json() == {"ok": 1}
     assert clock.slept == [7.0, 4.0]  # Retry-After genau; 5xx: base_wait 2 * 2**1
@@ -73,8 +74,9 @@ def test_backoff_ohne_retry_after_und_deckel(clock):
     assert clock.slept == [20.0, 30.0]  # 20*1, 20*2 gedeckelt auf 30
     pc.configure(pc.CHESSCOM, rate=0.0, max_attempts=2)
     clock.slept.clear()
-    pc.get(URL, client_factory=factory(lambda req: httpx.Response(429, headers={"Retry-After": "999"})),
-           sleep=clock.sleep)
+    pc.get(
+        URL, client_factory=factory(lambda req: httpx.Response(429, headers={"Retry-After": "999"})), sleep=clock.sleep
+    )
     assert clock.slept == [30.0]
 
 

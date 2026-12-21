@@ -27,7 +27,16 @@
     set(min + ((e.clientX - r.left) / r.width) * (max - min));
   }
   function onkeydown(e: KeyboardEvent) {
-    const k: Record<string, number> = { ArrowRight: value + step, ArrowUp: value + step, ArrowLeft: value - step, ArrowDown: value - step, Home: min, End: max, PageUp: value + 3 * step, PageDown: value - 3 * step };
+    const k: Record<string, number> = {
+      ArrowRight: value + step,
+      ArrowUp: value + step,
+      ArrowLeft: value - step,
+      ArrowDown: value - step,
+      Home: min,
+      End: max,
+      PageUp: value + 3 * step,
+      PageDown: value - 3 * step,
+    };
     if (!(e.key in k)) return;
     e.preventDefault();
     e.stopPropagation();
@@ -59,7 +68,7 @@
   >
     <span class="line"></span>
     <span class="fill" style:width="{pct}%"></span>
-    {#each stops as s, i}
+    {#each stops as s, i (s)}
       <span class="dot" class:on={s <= value} style:left="{(i / (stops.length - 1)) * 100}%"></span>
     {/each}
     <span class="knob" class:drag={dragging} style:left="{pct}%"></span>

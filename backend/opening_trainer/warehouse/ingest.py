@@ -230,8 +230,14 @@ def ingest(
 
 
 def _write(  # noqa: C901 (eine Transaktion, wie importer.import_chesscom)
-    wh: Warehouse, platform: str, account: str, classifier: Classifier, user: User | None,
-    batch: list[Candidate], seen: set[str], res: IngestResult,
+    wh: Warehouse,
+    platform: str,
+    account: str,
+    classifier: Classifier,
+    user: User | None,
+    batch: list[Candidate],
+    seen: set[str],
+    res: IngestResult,
 ) -> None:
     now = datetime.now(UTC)
     with wh.transaction() as cur:
@@ -239,15 +245,21 @@ def _write(  # noqa: C901 (eine Transaktion, wie importer.import_chesscom)
         aid = link_account(cur, uid, platform, account)
         res.user_id, res.account_id = str(uid), str(aid)
         ids = [c.game_id for c in batch]
-        have_raw = dict(cur.execute(
-            "SELECT platform_game_id, status FROM raw_game WHERE platform = ? AND list_contains(?, platform_game_id)",
-            [platform, ids]).fetchall())
+        have_raw = dict(
+            cur.execute(
+                "SELECT platform_game_id, status FROM raw_game "
+                "WHERE platform = ? AND list_contains(?, platform_game_id)",
+                [platform, ids],
+            ).fetchall()
+        )
         keys = [f"{platform}:{i}" for i in ids]
         have_game = {
             r[0]: (r[1], tuple(r[2:]))
             for r in cur.execute(
                 f"SELECT game_key, account_id, {', '.join(CLASS_COLUMNS)} FROM fact_game "  # noqa: S608 (feste Namen)
-                "WHERE user_id = ? AND list_contains(?, game_key)", [uid, keys]).fetchall()
+                "WHERE user_id = ? AND list_contains(?, game_key)",
+                [uid, keys],
+            ).fetchall()
         }
         tcs: dict[str, tuple] = {}
         openings: dict[str, tuple] = {}
@@ -270,8 +282,9 @@ def _write(  # noqa: C901 (eine Transaktion, wie importer.import_chesscom)
                 res.skipped += 1
                 res.skip_reasons[c.skip.split(":")[0]] = res.skip_reasons.get(c.skip.split(":")[0], 0) + 1
                 if c.store_skipped and c.game_id not in have_raw:
-                    raw_rows.append((platform, c.game_id, gid, c.format, c.payload, "skipped", c.skip,
-                                     c.fetched_at, now))
+                    raw_rows.append(
+                        (platform, c.game_id, gid, c.format, c.payload, "skipped", c.skip, c.fetched_at, now)
+                    )
                     have_raw[c.game_id] = "skipped"
                     res.raw_new += 1
                 continue
@@ -294,15 +307,36 @@ def _write(  # noqa: C901 (eine Transaktion, wie importer.import_chesscom)
                 continue
             tc = moves.parse_time_control(c.time_control)
             tc_id = tc.key(c.time_class)
-            tcs.setdefault(tc_id, (tc_id, c.time_class, tc.base_seconds, tc.increment_seconds, tc.per_move, tc.raw,
-                                   c.platform_class))
+            tcs.setdefault(
+                tc_id,
+                (tc_id, c.time_class, tc.base_seconds, tc.increment_seconds, tc.per_move, tc.raw, c.platform_class),
+            )
             openings[orow[0]] = orow
             rp = moves.replay(c.pgn, c.sans, tc)
-            game_rows.append((
-                uid, gid, aid, c.url, c.start_time or rp.start_time, c.end_time, c.side, c.result, c.termination,
-                c.my_rating, c.opp_rating, c.opp_name, c.rated, tc_id, *cls, len(c.sans), c.acc_me, c.acc_opp,
-                rp.final_fen, now,
-            ))
+            game_rows.append(
+                (
+                    uid,
+                    gid,
+                    aid,
+                    c.url,
+                    c.start_time or rp.start_time,
+                    c.end_time,
+                    c.side,
+                    c.result,
+                    c.termination,
+                    c.my_rating,
+                    c.opp_rating,
+                    c.opp_name,
+                    c.rated,
+                    tc_id,
+                    *cls,
+                    len(c.sans),
+                    c.acc_me,
+                    c.acc_opp,
+                    rp.final_fen,
+                    now,
+                )
+            )
             move_rows.extend((uid, gid, r[0], r[1], r[1] == c.side, *r[2:]) for r in rp.moves)
             have_game[gid] = (aid, cls)
             res.games_new += 1
@@ -317,18 +351,27 @@ def _write(  # noqa: C901 (eine Transaktion, wie importer.import_chesscom)
             cur.execute(
                 "CREATE TEMP TABLE wh_reclassify (game_key VARCHAR, opening_id VARCHAR, book_exit_ply SMALLINT, "
                 "rep_exit_ply SMALLINT, rep_exit_by VARCHAR, rep_exit_played VARCHAR, rep_exit_expected VARCHAR, "
-                "rep_exit_variation VARCHAR)")
+                "rep_exit_variation VARCHAR)"
+            )
             _append(cur, "wh_reclassify", ("game_key", *CLASS_COLUMNS), updates)
             sets = ", ".join(f"{c} = u.{c}" for c in CLASS_COLUMNS)
             cur.execute(
                 f"UPDATE fact_game AS g SET {sets} FROM wh_reclassify AS u "  # noqa: S608 (feste Spaltennamen)
-                "WHERE g.user_id = ? AND g.game_key = u.game_key", [uid])
+                "WHERE g.user_id = ? AND g.game_key = u.game_key",
+                [uid],
+            )
             cur.execute("DROP TABLE wh_reclassify")
         if now_imported:
-            cur.execute("UPDATE raw_game SET status = 'imported', skip_reason = NULL "
-                        "WHERE platform = ? AND list_contains(?, platform_game_id)", [platform, now_imported])
+            cur.execute(
+                "UPDATE raw_game SET status = 'imported', skip_reason = NULL "
+                "WHERE platform = ? AND list_contains(?, platform_game_id)",
+                [platform, now_imported],
+            )
         if raw_rows or game_rows or updates:
             cur.execute("UPDATE dim_account SET last_import = ? WHERE account_id = ?", [now, aid])
         if newest is not None:
-            cur.execute("UPDATE dim_account SET sync_cursor = ? WHERE account_id = ? "
-                        "AND (sync_cursor IS NULL OR sync_cursor < ?)", [newest, aid, newest])
+            cur.execute(
+                "UPDATE dim_account SET sync_cursor = ? WHERE account_id = ? "
+                "AND (sync_cursor IS NULL OR sync_cursor < ?)",
+                [newest, aid, newest],
+            )

@@ -2,10 +2,20 @@
   // Filterleiste der Insights-Seite (L9): Zeitklassen und Konten mehrfach, Zeitraum und Farbe einfach.
   // Mehrfachauswahl: nichts gewählt = alle (alle Chips an); der letzte abgewählte Chip schaltet wieder alle an.
   import PillTabs from './PillTabs.svelte';
-  import { PERIODS, PERIOD_LABEL, TC_LABEL, TIME_CLASSES, toggle, type Color, type InsightFilters, type Period } from '../lib/insights-filters';
+  import {
+    PERIODS,
+    PERIOD_LABEL,
+    TC_LABEL,
+    TIME_CLASSES,
+    toggle,
+    type Color,
+    type InsightFilters,
+    type Period,
+  } from '../lib/insights-filters';
   import { accountKey, type WarehouseAccount } from '../lib/insights-api';
 
-  let { filters, accounts, onchange }: { filters: InsightFilters; accounts: WarehouseAccount[]; onchange: (f: InsightFilters) => void } = $props();
+  let { filters, accounts, onchange }: { filters: InsightFilters; accounts: WarehouseAccount[]; onchange: (f: InsightFilters) => void } =
+    $props();
 
   /** Umschalten mit „nichts = alle“: gibt die neue Liste zurück (leer, wenn alle oder keiner gewählt ist). */
   function flip<T>(all: readonly T[], cur: readonly T[], v: T): T[] {
@@ -21,8 +31,15 @@
 
 <div class="fbar" role="group" aria-label="Filter">
   <div class="chips" role="group" aria-label="Zeitklassen">
-    {#each TIME_CLASSES as t}
-      <button type="button" class="chip" aria-pressed={on(filters.tc, t)} onclick={() => onchange({ ...filters, tc: flip(TIME_CLASSES, filters.tc, t) })}>{TC_LABEL[t]}</button>
+    {#each TIME_CLASSES as t (t)}
+      <button
+        type="button"
+        class="chip"
+        aria-pressed={on(filters.tc, t)}
+        onclick={() => onchange({ ...filters, tc: flip(TIME_CLASSES, filters.tc, t) })}
+      >
+        {TC_LABEL[t]}
+      </button>
     {/each}
   </div>
   <PillTabs
@@ -32,13 +49,27 @@
   />
   <PillTabs
     label="Farbe"
-    options={[{ value: 'all', label: 'Alle' }, { value: 'w', label: 'Weiß' }, { value: 'b', label: 'Schwarz' }]}
-    bind:value={() => colorVal, (v: 'all' | Color | undefined) => v && v !== colorVal && onchange({ ...filters, color: v === 'all' ? null : v })}
+    options={[
+      { value: 'all', label: 'Alle' },
+      { value: 'w', label: 'Weiß' },
+      { value: 'b', label: 'Schwarz' },
+    ]}
+    bind:value={
+      () => colorVal, (v: 'all' | Color | undefined) => v && v !== colorVal && onchange({ ...filters, color: v === 'all' ? null : v })
+    }
   />
   {#if accounts.length > 1}
     <div class="chips" role="group" aria-label="Konten">
-      {#each accounts as a, i}
-        <button type="button" class="chip" aria-pressed={on(filters.accounts, accKeys[i])} title="{PLATFORM[a.platform] ?? a.platform}: {a.username}" onclick={() => onchange({ ...filters, accounts: flip(accKeys, filters.accounts, accKeys[i]) })}>{a.username}</button>
+      {#each accounts as a, i (accKeys[i])}
+        <button
+          type="button"
+          class="chip"
+          aria-pressed={on(filters.accounts, accKeys[i])}
+          title="{PLATFORM[a.platform] ?? a.platform}: {a.username}"
+          onclick={() => onchange({ ...filters, accounts: flip(accKeys, filters.accounts, accKeys[i]) })}
+        >
+          {a.username}
+        </button>
       {/each}
     </div>
   {/if}

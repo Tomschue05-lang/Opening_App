@@ -239,7 +239,10 @@
     error = '';
     const minPly = status?.min_ply ?? 10;
     try {
-      const reps = repertoireReplies(trees.map((x) => x.tree), sans).map((r) => r.uci);
+      const reps = repertoireReplies(
+        trees.map((x) => x.tree),
+        sans,
+      ).map((r) => r.uci);
       let restrict: string[] | undefined;
       if ((sans.length < minPly || mode === 'repertoire') && reps.length) restrict = reps;
       else if (sans.length < minPly) restrict = await bookCandidates();
@@ -272,7 +275,8 @@
     phase = 'eval';
     busy = true;
     let score: EndScore = { cpEnd: 0 };
-    if (why === 'mate') score = checkmateScore(g.turn(), mySide); // der Spieler am Zug ist matt
+    if (why === 'mate')
+      score = checkmateScore(g.turn(), mySide); // der Spieler am Zug ist matt
     else if (why !== 'draw') {
       const best = await evaluate(engine, fen, { depth: 18, movetime: 4000 });
       if (best) score = endScore(best.score, mySide);
@@ -355,12 +359,26 @@
   const nameOfOpening = (id: string) => openings.find((o) => o.id === id)?.name ?? id;
   function analyse() {
     if (!result) return;
-    openAnalysis({ moves: result.moves, side: result.side, title: `Gegen Maia, ${result.eloOpp}`, startPly: result.theoryEnd ?? undefined });
+    openAnalysis({
+      moves: result.moves,
+      side: result.side,
+      title: `Gegen Maia, ${result.eloOpp}`,
+      startPly: result.theoryEnd ?? undefined,
+    });
   }
 
   function reasonText(r?: EndReason) {
-    return r === 'theory' ? 'Die Theorie ist zu Ende.' : r === 'mate' ? 'Matt.' : r === 'draw' ? 'Remis.' : r === 'limit' ? `Nach ${MAX_PLIES} Halbzügen beendet.` : '';
+    return r === 'theory'
+      ? 'Die Theorie ist zu Ende.'
+      : r === 'mate'
+        ? 'Matt.'
+        : r === 'draw'
+          ? 'Remis.'
+          : r === 'limit'
+            ? `Nach ${MAX_PLIES} Halbzügen beendet.`
+            : '';
   }
+  // eslint-disable-next-line sonarjs/cognitive-complexity -- Bestand (K6): Aufteilen wäre ein Umbau
   const coach = $derived.by((): { kind: CoachKind; title: string; text: string } => {
     if (error) return { kind: 'bad', title: 'Fehler', text: error };
     if (phase === 'eval') return { kind: 'info', title: 'Stellung wird bewertet …', text: '' };
@@ -369,7 +387,11 @@
     const i = sans.length - 1;
     if (isMine(i)) {
       const k = markOf(line, i);
-      return { kind: k === 'rep' ? 'good' : 'info', title: de(sans[i]), text: k === 'rep' ? 'Repertoire-Zug' : k === 'book' ? 'Buchzug' : 'Kein Buchzug' };
+      return {
+        kind: k === 'rep' ? 'good' : 'info',
+        title: de(sans[i]),
+        text: k === 'rep' ? 'Repertoire-Zug' : k === 'book' ? 'Buchzug' : 'Kein Buchzug',
+      };
     }
     return { kind: 'info', title: busy ? 'Gegner denkt …' : de(sans[i]), text: busy ? '' : 'Du bist am Zug' };
   });
@@ -395,14 +417,25 @@
     <h1 class="sr-only">Gegen Maia</h1>
 
     {#if statusErr}
-      <ErrorNotice text={statusErr} onretry={() => { statusErr = ''; loadOpenings(); refresh(); }} />
+      <ErrorNotice
+        text={statusErr}
+        onretry={() => {
+          statusErr = '';
+          loadOpenings();
+          refresh();
+        }}
+      />
     {:else if status && !status.available}
       <div class="note" role="status">
         <p><strong>Maia ist nicht verfügbar.</strong> {status.reason}</p>
         <p><button type="button" class="sm" onclick={refresh}>Nochmal</button></p>
       </div>
     {:else if loadingModel}
-      <p class="load" role="status"><span class="spin" aria-hidden="true"></span> Maia wird geladen{status?.loading ? ' (beim ersten Mal lädt das Modell, ca. 280 MB)' : ''} …</p>
+      <p class="load" role="status">
+        <span class="spin" aria-hidden="true"></span> Maia wird geladen{status?.loading
+          ? ' (beim ersten Mal lädt das Modell, ca. 280 MB)'
+          : ''} …
+      </p>
     {/if}
 
     <div class="cols">
@@ -423,15 +456,44 @@
           </div>
           <div class="opt">
             <h2>Deine Seite</h2>
-            <PillTabs full size="m" label="Seite" bind:value={side} options={[{ value: 'w', label: 'Weiß' }, { value: 'b', label: 'Schwarz' }, { value: 'r', label: 'Zufall' }]} />
+            <PillTabs
+              full
+              size="m"
+              label="Seite"
+              bind:value={side}
+              options={[
+                { value: 'w', label: 'Weiß' },
+                { value: 'b', label: 'Schwarz' },
+                { value: 'r', label: 'Zufall' },
+              ]}
+            />
           </div>
           <div class="opt">
             <h2>Nach der Theorie weiterspielen</h2>
-            <PillTabs full size="m" label="Halbzüge nach der Theorie" bind:value={extra} options={[{ value: '0', label: '0 Züge' }, { value: '3', label: '3 Züge' }, { value: '6', label: '6 Züge' }]} />
+            <PillTabs
+              full
+              size="m"
+              label="Halbzüge nach der Theorie"
+              bind:value={extra}
+              options={[
+                { value: '0', label: '0 Züge' },
+                { value: '3', label: '3 Züge' },
+                { value: '6', label: '6 Züge' },
+              ]}
+            />
           </div>
           <div class="opt" title="Frei: spielt wie ein Mensch. Repertoire: bleibt in deinem Repertoire.">
             <h2>Gegner</h2>
-            <PillTabs full size="m" label="Gegner" bind:value={mode} options={[{ value: 'free', label: 'Frei' }, { value: 'repertoire', label: 'Repertoire' }]} />
+            <PillTabs
+              full
+              size="m"
+              label="Gegner"
+              bind:value={mode}
+              options={[
+                { value: 'free', label: 'Frei' },
+                { value: 'repertoire', label: 'Repertoire' },
+              ]}
+            />
           </div>
           <div class="opt">
             <h2 class="strength"><span>Stärke des Gegners</span><span class="num elo">{elo}</span></h2>
@@ -439,77 +501,97 @@
           </div>
         </div>
         <div class="start">
-          <p class="count" aria-live="polite"><strong>{pickCount} {pickCount === 1 ? 'Opening' : 'Openings'}</strong> · {pickVars} {pickVars === 1 ? 'Variation' : 'Variationen'}</p>
-          <button type="button" class="pri lg" disabled={pickCount === 0 || startDisabled} onclick={() => startGame(pickIds)}>Partie starten</button>
+          <p class="count" aria-live="polite">
+            <strong>{pickCount} {pickCount === 1 ? 'Opening' : 'Openings'}</strong> · {pickVars}
+            {pickVars === 1 ? 'Variation' : 'Variationen'}
+          </p>
+          <button type="button" class="pri lg" disabled={pickCount === 0 || startDisabled} onclick={() => startGame(pickIds)}>
+            Partie starten
+          </button>
         </div>
       </section>
     </div>
   </div>
 {:else}
   <div class="wrap">
-   <div class="grid">
-    <aside class="left">
-      <p class="who"><span class="piece" aria-hidden="true">{mySide === 'w' ? '♔' : '♚'}</span> Du spielst {mySide === 'w' ? 'Weiß' : 'Schwarz'}</p>
-      <h2 class="title">Gegen Maia, {elo}</h2>
-      <p class="intro">Der Gegner {modeText}. Keine Hilfen: Nach jedem Zug zeigt nur ein Symbol, ob er Theorie war.</p>
-      <ul class="legend">
-        <li><span class="lgd good"><svg viewBox="0 0 16 16"><path d={OK} /></svg></span> Repertoire-Zug</li>
-        <li><span class="lgd"><svg viewBox="0 0 16 16"><path d={BOOK} /></svg></span> anderer Buchzug</li>
-      </ul>
-      {#if phase === 'result' && rated}
-        <div aria-live="polite"><GameResult result={rated} openingName={rated.perOpening ? nameOfOpening(rated.perOpening.id) : undefined} onAnalyse={analyse} /></div>
-      {:else if phase === 'result' && result}
-        <div class="res" aria-live="polite">
-          <h3>Ergebnis</h3>
-          <dl>
-            <dt>Stellung am Ende</dt>
-            <dd>{#if evalFailed}Stellung nicht bewertet <span class="mute">Partie zählt nicht für die Elo</span>{:else}{fmtScore({ cp: result.cpEnd })} <span class="mute">aus deiner Sicht</span>{/if}</dd>
-            <dt>Buchzüge</dt>
-            <dd>{result.ownBookMoves} von {result.ownMovesUntilTheoryEnd} <span class="mute">davon {result.ownRepertoireMoves} im Repertoire</span></dd>
-          </dl>
-          <p>{theoryText}</p>
-          <p><button class="pri" onclick={analyse}>Zur Analyse</button></p>
-        </div>
-      {/if}
-    </aside>
+    <div class="grid">
+      <aside class="left">
+        <p class="who">
+          <span class="piece" aria-hidden="true">{mySide === 'w' ? '♔' : '♚'}</span> Du spielst {mySide === 'w' ? 'Weiß' : 'Schwarz'}
+        </p>
+        <h2 class="title">Gegen Maia, {elo}</h2>
+        <p class="intro">Der Gegner {modeText}. Keine Hilfen: Nach jedem Zug zeigt nur ein Symbol, ob er Theorie war.</p>
+        <ul class="legend">
+          <li><span class="lgd good"><svg viewBox="0 0 16 16"><path d={OK} /></svg></span> Repertoire-Zug</li>
+          <li><span class="lgd"><svg viewBox="0 0 16 16"><path d={BOOK} /></svg></span> anderer Buchzug</li>
+        </ul>
+        {#if phase === 'result' && rated}
+          <div aria-live="polite">
+            <GameResult
+              result={rated}
+              openingName={rated.perOpening ? nameOfOpening(rated.perOpening.id) : undefined}
+              onAnalyse={analyse}
+            />
+          </div>
+        {:else if phase === 'result' && result}
+          <div class="res" aria-live="polite">
+            <h3>Ergebnis</h3>
+            <dl>
+              <dt>Stellung am Ende</dt>
+              <dd>
+                {#if evalFailed}Stellung nicht bewertet <span class="mute">Partie zählt nicht für die Elo</span>{:else}{fmtScore({
+                    cp: result.cpEnd,
+                  })} <span class="mute">aus deiner Sicht</span>{/if}
+              </dd>
+              <dt>Buchzüge</dt>
+              <dd>
+                {result.ownBookMoves} von {result.ownMovesUntilTheoryEnd}
+                <span class="mute">davon {result.ownRepertoireMoves} im Repertoire</span>
+              </dd>
+            </dl>
+            <p>{theoryText}</p>
+            <p><button class="pri" onclick={analyse}>Zur Analyse</button></p>
+          </div>
+        {/if}
+      </aside>
 
-    <div class="center">
-      <CoachBubble kind={coach.kind} title={coach.title} lead={coach.text} live>
-        {#snippet action()}
-          {#if error}<button class="sm" onclick={retry}>Nochmal versuchen</button>{/if}
-        {/snippet}
-      </CoachBubble>
-      <div class="bwrap">
-        <Board {...board} orientation={flipped ? (mySide === 'w' ? 'black' : 'white') : myColor} {onmove} />
+      <div class="center">
+        <CoachBubble kind={coach.kind} title={coach.title} lead={coach.text} live>
+          {#snippet action()}
+            {#if error}<button class="sm" onclick={retry}>Nochmal versuchen</button>{/if}
+          {/snippet}
+        </CoachBubble>
+        <div class="bwrap">
+          <Board {...board} orientation={flipped ? (mySide === 'w' ? 'black' : 'white') : myColor} {onmove} />
+        </div>
       </div>
-    </div>
 
-    <section class="right">
-      <SideCard>
-        <OpeningName moves={sans} ply={sans.length} />
-        <CardHead label="Eröffnung" count="{Math.ceil(sans.length / 2)}. Zug" />
-        <div class="scroll">
-          <MoveTable {rows} empty={turnColor === 'white' ? 'Weiß beginnt' : 'Schwarz am Zug'}>
-            {#snippet after(m)}
-              {#if m.mark === 'rep'}<svg class="mk good" viewBox="0 0 16 16" aria-label="Repertoire-Zug"><path d={OK} /></svg>
-              {:else if m.mark === 'book'}<svg class="mk book" viewBox="0 0 16 16" aria-label="Buchzug"><path d={BOOK} /></svg>{/if}
-            {/snippet}
-          </MoveTable>
-        </div>
-        {#snippet nav()}
-          <BoardNav label="Brett" onflip={() => (flipped = !flipped)} sound />
-        {/snippet}
-        {#snippet actions()}
-          {#if phase === 'result'}
-            <button class="pri" onclick={again}>Nochmal</button>
-            <button onclick={() => (phase = 'setup')}>Einstellungen</button>
-          {:else}
-            <button class="ghost" onclick={resign} disabled={phase === 'eval'}>Aufgeben</button>
-          {/if}
-        {/snippet}
-      </SideCard>
-    </section>
-   </div>
+      <section class="right">
+        <SideCard>
+          <OpeningName moves={sans} ply={sans.length} />
+          <CardHead label="Eröffnung" count="{Math.ceil(sans.length / 2)}. Zug" />
+          <div class="scroll">
+            <MoveTable {rows} empty={turnColor === 'white' ? 'Weiß beginnt' : 'Schwarz am Zug'}>
+              {#snippet after(m)}
+                {#if m.mark === 'rep'}<svg class="mk good" viewBox="0 0 16 16" aria-label="Repertoire-Zug"><path d={OK} /></svg>
+                {:else if m.mark === 'book'}<svg class="mk book" viewBox="0 0 16 16" aria-label="Buchzug"><path d={BOOK} /></svg>{/if}
+              {/snippet}
+            </MoveTable>
+          </div>
+          {#snippet nav()}
+            <BoardNav label="Brett" onflip={() => (flipped = !flipped)} sound />
+          {/snippet}
+          {#snippet actions()}
+            {#if phase === 'result'}
+              <button class="pri" onclick={again}>Nochmal</button>
+              <button onclick={() => (phase = 'setup')}>Einstellungen</button>
+            {:else}
+              <button class="ghost" onclick={resign} disabled={phase === 'eval'}>Aufgeben</button>
+            {/if}
+          {/snippet}
+        </SideCard>
+      </section>
+    </div>
   </div>
 {/if}
 

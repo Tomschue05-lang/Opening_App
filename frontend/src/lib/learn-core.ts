@@ -2,8 +2,8 @@
 import { isNeverPlayed, today, type Store } from './progress-core';
 import { shuffle } from './review-core';
 
-export const LEARN_DEFAULT = 3;
-export const LEARN_MAX = 10;
+const LEARN_DEFAULT = 3;
+const LEARN_MAX = 10;
 
 export interface LearnItem {
   opening: string;
@@ -17,10 +17,11 @@ export function learnPerDay(store: Pick<Store, 'settings'>): number {
 }
 
 /** Heute schon gelernte neue Linien. */
-export const learnedToday = (store: Pick<Store, 'learn'>, now: Date = new Date()): number => (store.learn?.day === today(now) ? store.learn.n : 0);
+const learnedToday = (store: Pick<Store, 'learn'>, now: Date = new Date()): number => (store.learn?.day === today(now) ? store.learn.n : 0);
 
 /** Wie viele neue Linien heute noch gelernt werden dürfen. */
-export const remainingToday = (store: Pick<Store, 'settings' | 'learn'>, now: Date = new Date()): number => Math.max(0, learnPerDay(store) - learnedToday(store, now));
+export const remainingToday = (store: Pick<Store, 'settings' | 'learn'>, now: Date = new Date()): number =>
+  Math.max(0, learnPerDay(store) - learnedToday(store, now));
 
 /** Eine neue Linie als gelernt zählen (verändert den Store). */
 export function noteLearned(store: Pick<Store, 'learn'>, now: Date = new Date()) {

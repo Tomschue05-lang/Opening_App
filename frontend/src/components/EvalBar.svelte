@@ -15,7 +15,13 @@
   }
 </script>
 
-<div class="evbar" class:flipped role="img" aria-label="Bewertung aus Sicht von Weiß: {score ? fmtScore(score) : 'offen'}" title="Bewertung aus Sicht von Weiß: {score ? fmtScore(score) : 'offen'}">
+<div
+  class="evbar"
+  class:flipped
+  role="img"
+  aria-label="Bewertung aus Sicht von Weiß: {score ? fmtScore(score) : 'offen'}"
+  title="Bewertung aus Sicht von Weiß: {score ? fmtScore(score) : 'offen'}"
+>
   <div class="white" style:height="{share}%"></div>
   <div class="mid"></div>
   {#if score}

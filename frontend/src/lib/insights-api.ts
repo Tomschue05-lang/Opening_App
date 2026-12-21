@@ -37,7 +37,8 @@ export const insightsApi = {
     return json<WinrateResponse>(`/api/insights/winrate?${p}`, { signal });
   },
   games: (q: URLSearchParams, signal?: AbortSignal) => json<GamesResponse>(`/api/insights/games?${q}`, { signal }),
-  chesscomSync: (name: string, months = 6) => json<CcStatus>(`/api/warehouse/chesscom/${encodeURIComponent(name)}/sync?months=${months}`, { method: 'POST' }),
+  chesscomSync: (name: string, months = 6) =>
+    json<CcStatus>(`/api/warehouse/chesscom/${encodeURIComponent(name)}/sync?months=${months}`, { method: 'POST' }),
   chesscomStatus: (name: string) => json<CcStatus>(`/api/warehouse/chesscom/${encodeURIComponent(name)}/sync`),
   accounts: (signal?: AbortSignal) => json<WarehouseAccount[]>('/api/warehouse/accounts', { signal }),
   lichessSync: (name: string) => json<SyncState>(`/api/warehouse/lichess/${encodeURIComponent(name)}/sync`, { method: 'POST' }),

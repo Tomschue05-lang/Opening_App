@@ -155,8 +155,16 @@ def _status(user: User) -> dict[str, Any]:
     worker = runner.worker
     processes = worker.processes if worker else eng_mod.default_processes()
     try:
-        out = an.status(get_warehouse(), user.user_id, an.get_scope(user.user_id), spec, job, processes,
-                        worker.rates if worker else None, err)
+        out = an.status(
+            get_warehouse(),
+            user.user_id,
+            an.get_scope(user.user_id),
+            spec,
+            job,
+            processes,
+            worker.rates if worker else None,
+            err,
+        )
     except WarehouseError as e:
         raise HTTPException(503, str(e)) from e
     out["worker"] = {"running": runner.running(), "error": runner.error}
@@ -205,8 +213,9 @@ async def analysis_contrib(req: ContribRequest, user: CurrentUser) -> dict[str, 
 
 
 @router.get("/game/{game_key:path}/moves")  # Schlüssel kann „/“ enthalten (URL als Partie-ID)
-def analysis_game_moves(user: CurrentUser,
-                        game_key: Annotated[str, Path(min_length=1, max_length=200)]) -> dict[str, Any]:
+def analysis_game_moves(
+    user: CurrentUser, game_key: Annotated[str, Path(min_length=1, max_length=200)]
+) -> dict[str, Any]:
     v1 = v2 = None
     try:
         spec, _ = engine_provider()

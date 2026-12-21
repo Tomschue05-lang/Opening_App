@@ -150,22 +150,40 @@ class Job:
     def from_row(cls, row: Any) -> Job:
         m = row._mapping
         return cls(
-            id=m["id"], kind=m["kind"], user_id=m["user_id"], key=m["key"],
-            payload=dict(m["payload"] or {}), priority=m["priority"], status=m["status"], owner=m["owner"],
-            lease_until=_utc(m["lease_until"]), attempts=m["attempts"], max_attempts=m["max_attempts"],
-            progress=dict(m["progress"]) if m["progress"] else None, error=m["error"],
+            id=m["id"],
+            kind=m["kind"],
+            user_id=m["user_id"],
+            key=m["key"],
+            payload=dict(m["payload"] or {}),
+            priority=m["priority"],
+            status=m["status"],
+            owner=m["owner"],
+            lease_until=_utc(m["lease_until"]),
+            attempts=m["attempts"],
+            max_attempts=m["max_attempts"],
+            progress=dict(m["progress"]) if m["progress"] else None,
+            error=m["error"],
             created_at=_utc(m["created_at"]),  # type: ignore[arg-type]
             updated_at=_utc(m["updated_at"]),  # type: ignore[arg-type]
-            started_at=_utc(m["started_at"]), finished_at=_utc(m["finished_at"]),
+            started_at=_utc(m["started_at"]),
+            finished_at=_utc(m["finished_at"]),
         )
 
     def as_dict(self) -> dict[str, Any]:
         def iso(d: datetime | None) -> str | None:
             return d.isoformat() if d else None
 
-        return {"id": self.id, "kind": self.kind, "status": self.status, "attempts": self.attempts,
-                "progress": self.progress, "error": self.error, "created_at": iso(self.created_at),
-                "started_at": iso(self.started_at), "finished_at": iso(self.finished_at)}
+        return {
+            "id": self.id,
+            "kind": self.kind,
+            "status": self.status,
+            "attempts": self.attempts,
+            "progress": self.progress,
+            "error": self.error,
+            "created_at": iso(self.created_at),
+            "started_at": iso(self.started_at),
+            "finished_at": iso(self.finished_at),
+        }
 
 
 def _sqlite_pragmas(dbapi_con: Any, _record: Any) -> None:
@@ -209,25 +227,51 @@ class JobQueue:
 
     # ───────── Anlegen und lesen
 
-    def enqueue(self, kind: str, user_id: str, payload: dict[str, Any] | None = None, *, key: str = "",
-                priority: int = 0, max_attempts: int = DEFAULT_MAX_ATTEMPTS) -> tuple[Job, bool]:
+    def enqueue(
+        self,
+        kind: str,
+        user_id: str,
+        payload: dict[str, Any] | None = None,
+        *,
+        key: str = "",
+        priority: int = 0,
+        max_attempts: int = DEFAULT_MAX_ATTEMPTS,
+    ) -> tuple[Job, bool]:
         """Legt einen Job an. Wartet oder läuft schon einer mit gleicher Art, Nutzer und Schlüssel, wird dessen
         Payload aktualisiert und er zurückgegeben. Rückgabe ``(job, neu_angelegt)``."""
         now = utcnow()
         payload = json.loads(json.dumps(payload or {}))  # nur JSON-Werte
         with self._tx() as con:
-            row = con.execute(select(jobs).where(
-                jobs.c.kind == kind, jobs.c.user_id == user_id, jobs.c.key == key,
-                jobs.c.status.in_(("queued", "running")),
-            ).order_by(jobs.c.id).limit(1)).first()
+            row = con.execute(
+                select(jobs)
+                .where(
+                    jobs.c.kind == kind,
+                    jobs.c.user_id == user_id,
+                    jobs.c.key == key,
+                    jobs.c.status.in_(("queued", "running")),
+                )
+                .order_by(jobs.c.id)
+                .limit(1)
+            ).first()
             if row is not None:
                 con.execute(update(jobs).where(jobs.c.id == row.id).values(payload=payload, updated_at=now))
                 created = False
                 job_id = row.id
             else:
-                res = con.execute(jobs.insert().values(
-                    kind=kind, user_id=user_id, key=key, payload=payload, priority=priority, status="queued",
-                    attempts=0, max_attempts=max_attempts, created_at=now, updated_at=now))
+                res = con.execute(
+                    jobs.insert().values(
+                        kind=kind,
+                        user_id=user_id,
+                        key=key,
+                        payload=payload,
+                        priority=priority,
+                        status="queued",
+                        attempts=0,
+                        max_attempts=max_attempts,
+                        created_at=now,
+                        updated_at=now,
+                    )
+                )
                 job_id = res.inserted_primary_key[0]  # type: ignore[index]
                 created = True
             job = Job.from_row(con.execute(select(jobs).where(jobs.c.id == job_id)).one())
@@ -242,8 +286,12 @@ class JobQueue:
         """Neuester Job dieser Art für den Nutzer (aktiver vor beendetem)."""
         active = jobs.c.status.in_(("queued", "running"))
         with self.engine.connect() as con:
-            row = con.execute(select(jobs).where(jobs.c.kind == kind, jobs.c.user_id == user_id, jobs.c.key == key)
-                              .order_by(active.desc(), jobs.c.id.desc()).limit(1)).first()
+            row = con.execute(
+                select(jobs)
+                .where(jobs.c.kind == kind, jobs.c.user_id == user_id, jobs.c.key == key)
+                .order_by(active.desc(), jobs.c.id.desc())
+                .limit(1)
+            ).first()
         return Job.from_row(row) if row else None
 
     def pending(self, kinds: tuple[str, ...] | None = None) -> int:
@@ -263,8 +311,11 @@ class JobQueue:
         host = socket.gethostname()
         n = 0
         with self._tx() as con:
-            rows = con.execute(select(jobs.c.id, jobs.c.owner, jobs.c.lease_until, jobs.c.attempts,
-                                      jobs.c.max_attempts).where(jobs.c.status == "running")).all()
+            rows = con.execute(
+                select(jobs.c.id, jobs.c.owner, jobs.c.lease_until, jobs.c.attempts, jobs.c.max_attempts).where(
+                    jobs.c.status == "running"
+                )
+            ).all()
             for jid, owner, lease_until, attempts, max_attempts in rows:
                 expired = lease_until is None or _utc(lease_until) < now  # type: ignore[operator]
                 dead = False
@@ -275,39 +326,62 @@ class JobQueue:
                 if not (expired or dead):
                     continue
                 failed = attempts + 1 >= max_attempts
-                con.execute(update(jobs).where(jobs.c.id == jid, jobs.c.status == "running", jobs.c.owner == owner)
-                            .values(status="failed" if failed else "queued", owner=None, lease_until=None,
-                                    attempts=attempts + 1, updated_at=now,
-                                    finished_at=now if failed else None,
-                                    error="Lease abgelaufen" if failed else None))
+                con.execute(
+                    update(jobs)
+                    .where(jobs.c.id == jid, jobs.c.status == "running", jobs.c.owner == owner)
+                    .values(
+                        status="failed" if failed else "queued",
+                        owner=None,
+                        lease_until=None,
+                        attempts=attempts + 1,
+                        updated_at=now,
+                        finished_at=now if failed else None,
+                        error="Lease abgelaufen" if failed else None,
+                    )
+                )
                 n += 1
         return n
 
-    def claim(self, owner: str, kinds: tuple[str, ...], lease_s: int = DEFAULT_LEASE_S,
-              now: datetime | None = None) -> Job | None:
+    def claim(
+        self, owner: str, kinds: tuple[str, ...], lease_s: int = DEFAULT_LEASE_S, now: datetime | None = None
+    ) -> Job | None:
         """Holt den nächsten Job (Round-Robin über Nutzer) oder ``None``."""
         now = now or utcnow()
         self.recover(now)
         for _ in range(5):  # verliert ein Wettlauf, nochmal
             with self._tx() as con:
                 served = select(job_users.c.user_id, job_users.c.last_served).subquery()
-                q = (select(jobs.c.id)
-                     .select_from(jobs.outerjoin(served, served.c.user_id == jobs.c.user_id))
-                     .where(jobs.c.status == "queued", jobs.c.kind.in_(kinds))
-                     .order_by(served.c.last_served.is_(None).desc(), served.c.last_served.asc(),
-                               jobs.c.priority.desc(), jobs.c.id.asc())
-                     .limit(1))
+                q = (
+                    select(jobs.c.id)
+                    .select_from(jobs.outerjoin(served, served.c.user_id == jobs.c.user_id))
+                    .where(jobs.c.status == "queued", jobs.c.kind.in_(kinds))
+                    .order_by(
+                        served.c.last_served.is_(None).desc(),
+                        served.c.last_served.asc(),
+                        jobs.c.priority.desc(),
+                        jobs.c.id.asc(),
+                    )
+                    .limit(1)
+                )
                 jid = con.execute(q).scalar()
                 if jid is None:
                     return None
-                res = con.execute(update(jobs).where(jobs.c.id == jid, jobs.c.status == "queued").values(
-                    status="running", owner=owner, lease_until=now + timedelta(seconds=lease_s),
-                    started_at=now, updated_at=now, error=None))
+                res = con.execute(
+                    update(jobs)
+                    .where(jobs.c.id == jid, jobs.c.status == "queued")
+                    .values(
+                        status="running",
+                        owner=owner,
+                        lease_until=now + timedelta(seconds=lease_s),
+                        started_at=now,
+                        updated_at=now,
+                        error=None,
+                    )
+                )
                 if res.rowcount != 1:
                     continue
                 job = Job.from_row(con.execute(select(jobs).where(jobs.c.id == jid)).one())
-                u = con.execute(update(job_users).where(job_users.c.user_id == job.user_id)
-                                .values(last_served=now))
+                u = con.execute(update(job_users).where(job_users.c.user_id == job.user_id).values(last_served=now))
                 if u.rowcount == 0:
                     con.execute(job_users.insert().values(user_id=job.user_id, last_served=now))
                 return job
@@ -316,8 +390,9 @@ class JobQueue:
     def _owned(self, job_id: int, owner: str) -> Any:
         return and_(jobs.c.id == job_id, jobs.c.status == "running", jobs.c.owner == owner)
 
-    def heartbeat(self, job_id: int, owner: str, lease_s: int = DEFAULT_LEASE_S,
-                  progress: dict[str, Any] | None = None) -> bool:
+    def heartbeat(
+        self, job_id: int, owner: str, lease_s: int = DEFAULT_LEASE_S, progress: dict[str, Any] | None = None
+    ) -> bool:
         """Verlängert die Lease; ``False``, wenn der Job nicht mehr diesem Besitzer gehört (dann abbrechen)."""
         now = utcnow()
         values: dict[str, Any] = {"lease_until": now + timedelta(seconds=lease_s), "updated_at": now}
@@ -337,8 +412,14 @@ class JobQueue:
 
     def complete(self, job_id: int, owner: str, progress: dict[str, Any] | None = None) -> bool:
         now = utcnow()
-        values: dict[str, Any] = {"status": "done", "owner": None, "lease_until": None, "updated_at": now,
-                                  "finished_at": now, "error": None}
+        values: dict[str, Any] = {
+            "status": "done",
+            "owner": None,
+            "lease_until": None,
+            "updated_at": now,
+            "finished_at": now,
+            "error": None,
+        }
         if progress is not None:
             values["progress"] = json.loads(json.dumps(progress))
         with self._tx() as con:
@@ -353,25 +434,38 @@ class JobQueue:
                 return False
             attempts = row.attempts + 1
             final = not retry or attempts >= row.max_attempts
-            con.execute(update(jobs).where(self._owned(job_id, owner)).values(
-                status="failed" if final else "queued", owner=None, lease_until=None, attempts=attempts,
-                error=error[:2000], updated_at=now, finished_at=now if final else None))
+            con.execute(
+                update(jobs)
+                .where(self._owned(job_id, owner))
+                .values(
+                    status="failed" if final else "queued",
+                    owner=None,
+                    lease_until=None,
+                    attempts=attempts,
+                    error=error[:2000],
+                    updated_at=now,
+                    finished_at=now if final else None,
+                )
+            )
         return True
 
     def cancel(self, kind: str, user_id: str, key: str = "") -> int:
         """Wartende Jobs entfernen (laufende enden beim nächsten Heartbeat nicht, sie laufen ihren Teil zu Ende)."""
         now = utcnow()
         with self._tx() as con:
-            return con.execute(update(jobs).where(
-                jobs.c.kind == kind, jobs.c.user_id == user_id, jobs.c.key == key, jobs.c.status == "queued")
-                .values(status="failed", error="abgebrochen", updated_at=now, finished_at=now)).rowcount
+            return con.execute(
+                update(jobs)
+                .where(jobs.c.kind == kind, jobs.c.user_id == user_id, jobs.c.key == key, jobs.c.status == "queued")
+                .values(status="failed", error="abgebrochen", updated_at=now, finished_at=now)
+            ).rowcount
 
     def purge(self, older_than: timedelta = timedelta(days=30)) -> int:
         """Beendete Jobs löschen, die älter sind als ``older_than``."""
         cutoff = utcnow() - older_than
         with self._tx() as con:
-            return con.execute(jobs.delete().where(
-                jobs.c.status.in_(("done", "failed")), jobs.c.finished_at < cutoff)).rowcount
+            return con.execute(
+                jobs.delete().where(jobs.c.status.in_(("done", "failed")), jobs.c.finished_at < cutoff)
+            ).rowcount
 
     def dispose(self) -> None:
         self.engine.dispose()

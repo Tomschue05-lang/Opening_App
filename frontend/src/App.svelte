@@ -43,41 +43,60 @@
 </script>
 
 <div class="shell">
-<AppBar>{#snippet extra()}<StreakFlames />{/snippet}</AppBar>
-<RestoreBanner />
-<div class="main">
-<main class="band" class:wide={r.page === 'train' || r.page === 'mixed' || r.page === 'review' || r.page === 'learn' || r.page === 'perfect' || r.page === 'play' || r.page === 'analyse' || (r.page === 'puzzles' && r.go)}>
-  {#if r.page === 'home'}
-    <Home />
-  {:else if r.page === 'opening'}
-    {#key r.opening}<OpeningPage openingId={r.opening} />{/key}
-  {:else if r.page === 'overview'}
-    {#key r.opening}<OverviewPage openingId={r.opening} />{/key}
-  {:else if r.page === 'train'}
-    {#key `${r.opening}/${r.variation}/${r.watch ? 'w' : ''}/${r.ab ?? ''}`}<TrainPage openingId={r.opening} variationId={r.variation} watch={r.watch} ab={r.ab} />{/key}
-  {:else if r.page === 'mixed'}
-    {#key `${r.opening ?? ''}|${r.openings?.join(',') ?? ''}`}<TrainPage openingId={r.opening} openingIds={r.openings} mixed />{/key}
-  {:else if r.page === 'review'}
-    <TrainPage review />
-  {:else if r.page === 'learn'}
-    {#key r.opening ?? ''}<TrainPage learn openingId={r.opening} />{/key}
-  {:else if r.page === 'perfect'}
-    {#key `p:${r.openings.join(',')}`}<TrainPage perfect={r.openings} />{/key}
-  {:else if r.page === 'play'}
-    <PlayPage />
-  {:else if r.page === 'analyse'}
-    {#key r.key ?? ''}<AnalysePage gameKey={r.key} />{/key}
-  {:else if r.page === 'rating'}
-    <RatingPage />
-  {:else if r.page === 'licenses'}
-    <LicensesPage />
-  {:else if r.page === 'insights' || r.page === 'insight'}
-    <InsightsPage query={r.query} opening={r.page === 'insight' ? r.opening : undefined} color={r.page === 'insight' ? r.color : undefined} />
-  {:else if r.page === 'puzzles'}
-    {#key `${r.go ? 'go' : 'pick'}:${r.ids?.join(',') ?? ''}`}<PuzzlePage ids={r.ids} go={r.go} />{/key}
-  {:else if r.page === 'pick'}
-    <MixedPick initial={r.ids} />
-  {/if}
-</main>
-</div>
+  <AppBar>{#snippet extra()}<StreakFlames />{/snippet}</AppBar>
+  <RestoreBanner />
+  <div class="main">
+    <main
+      class="band"
+      class:wide={r.page === 'train' ||
+        r.page === 'mixed' ||
+        r.page === 'review' ||
+        r.page === 'learn' ||
+        r.page === 'perfect' ||
+        r.page === 'play' ||
+        r.page === 'analyse' ||
+        (r.page === 'puzzles' && r.go)}
+    >
+      {#if r.page === 'home'}
+        <Home />
+      {:else if r.page === 'opening'}
+        {#key r.opening}<OpeningPage openingId={r.opening} />{/key}
+      {:else if r.page === 'overview'}
+        {#key r.opening}<OverviewPage openingId={r.opening} />{/key}
+      {:else if r.page === 'train'}
+        {#key `${r.opening}/${r.variation}/${r.watch ? 'w' : ''}/${r.ab ?? ''}`}<TrainPage
+            openingId={r.opening}
+            variationId={r.variation}
+            watch={r.watch}
+            ab={r.ab}
+          />{/key}
+      {:else if r.page === 'mixed'}
+        {#key `${r.opening ?? ''}|${r.openings?.join(',') ?? ''}`}<TrainPage openingId={r.opening} openingIds={r.openings} mixed />{/key}
+      {:else if r.page === 'review'}
+        <TrainPage review />
+      {:else if r.page === 'learn'}
+        {#key r.opening ?? ''}<TrainPage learn openingId={r.opening} />{/key}
+      {:else if r.page === 'perfect'}
+        {#key `p:${r.openings.join(',')}`}<TrainPage perfect={r.openings} />{/key}
+      {:else if r.page === 'play'}
+        <PlayPage />
+      {:else if r.page === 'analyse'}
+        {#key r.key ?? ''}<AnalysePage gameKey={r.key} />{/key}
+      {:else if r.page === 'rating'}
+        <RatingPage />
+      {:else if r.page === 'licenses'}
+        <LicensesPage />
+      {:else if r.page === 'insights' || r.page === 'insight'}
+        <InsightsPage
+          query={r.query}
+          opening={r.page === 'insight' ? r.opening : undefined}
+          color={r.page === 'insight' ? r.color : undefined}
+        />
+      {:else if r.page === 'puzzles'}
+        {#key `${r.go ? 'go' : 'pick'}:${r.ids?.join(',') ?? ''}`}<PuzzlePage ids={r.ids} go={r.go} />{/key}
+      {:else if r.page === 'pick'}
+        <MixedPick initial={r.ids} />
+      {/if}
+    </main>
+  </div>
 </div>

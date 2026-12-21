@@ -14,14 +14,14 @@ async function call(url: string, init?: RequestInit): Promise<Response> {
   return r;
 }
 
-const post = (url: string, body: unknown) =>
-  call(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then((r) => json<any>(r));
+const post = <T>(url: string, body: unknown) =>
+  call(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then((r) => json<T>(r));
 
 export const playApi = {
   status: () => call('/api/maia/status').then((r) => json<MaiaStatus>(r)),
   /** Lädt das Modell im Hintergrund vor; Fehler sind egal. */
   warmup: () => fetch('/api/maia/warmup', { method: 'POST' }).catch(() => undefined),
-  book: (moves: string[]) => post('/api/book/line', { moves }) as Promise<BookLine>,
+  book: (moves: string[]) => post<BookLine>('/api/book/line', { moves }),
   move: (body: { fen: string; elo: number; elo_self: number; temperature?: number; restrict?: string[] }) =>
-    post('/api/maia/move', { temperature: 1, ...body }) as Promise<MaiaMove>,
+    post<MaiaMove>('/api/maia/move', { temperature: 1, ...body }),
 };

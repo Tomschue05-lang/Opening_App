@@ -97,7 +97,7 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | K3 | Codequalität: ruff, ESLint, Prettier, Duplikate (jscpd), toter Code (vulture, knip), Komplexität | – | M | ✅ |
 | K4 | Rauchtest im Browser in der CI (Playwright gegen die gebaute App) | K1 | S | ✅ |
 | K5 | Docker-Image mit Scan (Trivy) und SBOM als Artefakt | K1 | M | ✅ |
-| K6 | Bestand aufräumen, Warnungen scharf schalten, Branch-Schutz für `main` | K1–K5 | M | 🟡 Branch-Schutz und Dependabot-Auto-Merge ✅ (21.12.2026); offen: Bestand aufräumen (ruff/eslint) und Warnungen scharf schalten |
+| K6 | Bestand aufräumen, Warnungen scharf schalten, Branch-Schutz für `main` | K1–K5 | M | 🟡 Branch-Schutz und Dependabot-Auto-Merge ✅ (21.12.2026); offen: Bestand aufräumen (ruff/eslint) und Warnungen scharf schalten; in Arbeit auf `feature/k6-aufraeumen` |
 | K7 | Deploy-Ziel, Staging und CD (Entscheidungsvorlage für Tom) | K5, P1 | M | ⏸ auf Hold, **zuständig: Sejat** (Vorlage `docs/betrieb/k7-deploy-vorlage.md`; offen: Anbieter, Budget, Domain, Analyse auf dem Server) |
 | K8 | Server-Test schneller: parallel (pytest-xdist), bei reinen Oberflächen- und Doku-Änderungen übersprungen | K1 | S | ✅ (21.12.2026, PR #14) |
 | K9 | Server-Test weiter beschleunigen: Eröffnungsbuch und Inhalte nur einmal laden, langsamste Testdateien prüfen | K8 | S | ✅ (21.12.2026; seriell 159 s → 53 s, Server-Test auf GitHub 2:46 min) |
@@ -1154,3 +1154,4 @@ Gefunden beim Zusammenführen von M2, P4, P7, P9, N3, L9 und beim Abschluss von 
 | N3d | Menü-Button unter 760 px kürzt „Openings“ zu „Ope…“; Beschriftung muss vollständig passen | N3b | S | ✅ (21.12.2026; unter 600 px Streak und Hilfe im Menü-Panel; gemessen 320–600 px ohne Überlauf) |
 | K7b | Deploy-Vorlage `docs/betrieb/k7-deploy-vorlage.md` und `docs/CYBERSECURITY_FINDINGS.md` an „kein Login, nur lokal“ anpassen (beschreiben noch Server-Modus, Secret und Login-Empfehlungen) | M7 | S | ⬜ |
 | M8 | Prüfen, ob `linked_accounts` und `users.deleted_at` noch gebraucht werden (App-Code nutzt `linked_accounts` nicht, nur Tests); sonst per Migration entfernen | M7 | S | ⬜ |
+| O10 | Unbekannte `/api`-Pfade lieferten 200 mit der Oberfläche (SPA-Fallback), jetzt 404 als JSON | M7 | S | 🟡 auf `feature/o10-api-404` |

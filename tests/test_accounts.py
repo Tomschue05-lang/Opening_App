@@ -93,8 +93,11 @@ def test_foreign_keys_cascade():
     uid = make_user()
     with db.session() as s:
         s.add(models.UserSetting(user_id=uid, key="theme", value={"dark": True}))
-        s.add(models.LinkedAccount(id=users.account_id_for(uid, "chesscom", "hikaru"), user_id=uid,
-                                   platform="chesscom", username="hikaru"))
+        s.add(
+            models.LinkedAccount(
+                id=users.account_id_for(uid, "chesscom", "hikaru"), user_id=uid, platform="chesscom", username="hikaru"
+            )
+        )
     with pytest.raises(Exception, match="(?i)constraint"), db.session() as s:  # unbekannte Plattform
         s.add(models.LinkedAccount(id=uuid.uuid4(), user_id=uid, platform="icc", username="x"))
     with db.session() as s:
@@ -118,8 +121,16 @@ def test_local_user_takes_existing_file():
     path = users.local_user_path()
     path.parent.mkdir(parents=True, exist_ok=True)
     known = uuid.UUID("12345678-1234-5678-1234-567812345678")
-    path.write_text(json.dumps({"user_id": str(known), "display_name": "Lokal",
-                                "created_at": "2026-12-01T10:00:00+00:00", "time_zone": "Europe/Berlin"}))
+    path.write_text(
+        json.dumps(
+            {
+                "user_id": str(known),
+                "display_name": "Lokal",
+                "created_at": "2026-12-01T10:00:00+00:00",
+                "time_zone": "Europe/Berlin",
+            }
+        )
+    )
     before = path.read_text()
     assert local.ensure_local_user() == known
     assert local.ensure_local_user() == known  # idempotent
@@ -153,21 +164,52 @@ def test_migration_0003_keeps_users_settings_and_accounts(tmp_path):
     now = datetime.now(UTC).replace(tzinfo=None).isoformat(" ")
     with db.engine(url).begin() as con:
         p = {"id": uid.hex, "now": now, "x": uuid.uuid4().hex}
-        con.execute(text("INSERT INTO users (id, email, display_name, time_zone, is_local, created_at) "
-                         "VALUES (:id, 'a@example.org', 'Lokal', 'Europe/Berlin', 1, :now)"), p)
-        con.execute(text("INSERT INTO user_settings (user_id, key, value, updated_at) "
-                         "VALUES (:id, 'chesscom_username', '\"hikaru\"', :now)"), p)
-        con.execute(text("INSERT INTO linked_accounts (id, user_id, platform, username, created_at) "
-                         "VALUES (:x, :id, 'chesscom', 'hikaru', :now)"), p)
-        con.execute(text("INSERT INTO credentials (id, user_id, kind, secret_hash, sign_count, created_at) "
-                         "VALUES (:x, :id, 'password', 'h', 0, :now)"), p)
-        con.execute(text("INSERT INTO sessions (id, user_id, token_hash, created_at, expires_at) "
-                         "VALUES (:x, :id, 't', :now, :now)"), p)
+        con.execute(
+            text(
+                "INSERT INTO users (id, email, display_name, time_zone, is_local, created_at) "
+                "VALUES (:id, 'a@example.org', 'Lokal', 'Europe/Berlin', 1, :now)"
+            ),
+            p,
+        )
+        con.execute(
+            text(
+                "INSERT INTO user_settings (user_id, key, value, updated_at) "
+                "VALUES (:id, 'chesscom_username', '\"hikaru\"', :now)"
+            ),
+            p,
+        )
+        con.execute(
+            text(
+                "INSERT INTO linked_accounts (id, user_id, platform, username, created_at) "
+                "VALUES (:x, :id, 'chesscom', 'hikaru', :now)"
+            ),
+            p,
+        )
+        con.execute(
+            text(
+                "INSERT INTO credentials (id, user_id, kind, secret_hash, sign_count, created_at) "
+                "VALUES (:x, :id, 'password', 'h', 0, :now)"
+            ),
+            p,
+        )
+        con.execute(
+            text(
+                "INSERT INTO sessions (id, user_id, token_hash, created_at, expires_at) "
+                "VALUES (:x, :id, 't', :now, :now)"
+            ),
+            p,
+        )
     db.migrate(url)
     insp = inspect(db.engine(url))
     assert not set(insp.get_table_names()) & LOGIN_TABLES
     assert {c["name"] for c in insp.get_columns("users")} == {
-        "id", "display_name", "time_zone", "is_local", "created_at", "deleted_at"}
+        "id",
+        "display_name",
+        "time_zone",
+        "is_local",
+        "created_at",
+        "deleted_at",
+    }
     with db.session(url) as s:
         assert s.get(models.User, uid).is_local
         assert s.get(models.UserSetting, (uid, "chesscom_username")).value == "hikaru"
@@ -202,8 +244,9 @@ def _api_routes() -> list[tuple[str, str]]:
     """Alle /api-Routen der App (Methode, Pfad), ermittelt aus app.routes."""
     with tempfile.TemporaryDirectory() as d, mock.patch.dict(os.environ, {"OPENING_TRAINER_DATA": d}):
         app = create_app(CONTENT_DIR, Path("nonexistent"), custom_dir=Path(d) / "eigene")
-        return sorted({(m, path) for r, path in _walk(app.routes) if path.startswith("/api")
-                       for m in r.methods if m != "HEAD"})
+        return sorted(
+            {(m, path) for r, path in _walk(app.routes) if path.startswith("/api") for m in r.methods if m != "HEAD"}
+        )
 
 
 ROUTES = _api_routes()

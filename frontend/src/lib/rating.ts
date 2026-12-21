@@ -17,14 +17,14 @@ export interface RatingInput {
   openingId?: string; // Repertoire-Opening mit den meisten eigenen Zügen
 }
 
-export const MATE_CP = 100000;
-export const MIN_OPENING_MOVES = 3;
-export const WEIGHT_POSITION = 0.6;
-export const WEIGHT_BOOK = 0.4;
-export const OTHER_BOOK_WEIGHT = 0.8;
-export const K_NEW = 40;
-export const K_NORMAL = 20;
-export const K_GAMES = 10;
+const MATE_CP = 100000;
+const MIN_OPENING_MOVES = 3;
+const WEIGHT_POSITION = 0.6;
+const WEIGHT_BOOK = 0.4;
+const OTHER_BOOK_WEIGHT = 0.8;
+const K_NEW = 40;
+const K_NORMAL = 20;
+const K_GAMES = 10;
 
 /** Gewinnchance nach Lichess, cp aus Sicht des Lernenden. */
 export const winChance = (cp: number): number => 1 / (1 + Math.exp(-0.00368208 * cp));
@@ -40,6 +40,8 @@ export function positionScore(cp: number, mate?: number): number {
 /** B: Anteil Buchzüge, Repertoire voll, andere 0,8; ohne eigenen Zug 0. */
 export function bookScore(i: Pick<RatingInput, 'ownBookMoves' | 'ownRepertoireMoves' | 'ownMovesUntilTheoryEnd'>): number {
   const n = i.ownMovesUntilTheoryEnd;
+  // `!(n > 0)` mit Absicht: NaN gibt ebenfalls 0 (`n <= 0` ließe es durch)
+  // eslint-disable-next-line sonarjs/no-inverted-boolean-check
   if (!(n > 0)) return 0;
   const rep = Math.min(Math.max(i.ownRepertoireMoves, 0), n);
   const other = Math.max(Math.min(i.ownBookMoves, n) - rep, 0);
@@ -48,12 +50,12 @@ export function bookScore(i: Pick<RatingInput, 'ownBookMoves' | 'ownRepertoireMo
 
 export const expectedScore = (eloMe: number, eloOpp: number): number => 1 / (1 + Math.pow(10, (eloOpp - eloMe) / 400));
 export const kFactor = (gamesPlayed: number): number => (gamesPlayed < K_GAMES ? K_NEW : K_NORMAL);
-export const combine = (P: number, B: number): number => WEIGHT_POSITION * P + WEIGHT_BOOK * B;
+const combine = (P: number, B: number): number => WEIGHT_POSITION * P + WEIGHT_BOOK * B;
 
 /** Math.round rundet bei .5 zu +unendlich; für negative Werte ist das gewollt symmetrisch zu vermeiden, hier bewusst einfach. */
 export const eloDelta = (K: number, S: number, E: number): number => Math.round(K * (S - E));
 
-export interface Breakdown {
+interface Breakdown {
   cpEnd: number;
   mate: number; // 0, 1 oder -1
   P: number;

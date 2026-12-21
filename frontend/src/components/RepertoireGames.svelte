@@ -46,7 +46,9 @@
           <td data-label="Opening" class="name"><SideDot side={g.side} /><span>{g.opening.name}</span></td>
           <td data-label="Genauigkeit" class="num">
             {#if a !== undefined}{fmt(a)} %{:else}<span class="mute">–</span>{/if}
-            {#if g.accuracies?.me !== undefined}<small title="Genauigkeit der ganzen Partie bei chess.com">chess.com {fmt(g.accuracies.me)} %</small>{/if}
+            {#if g.accuracies?.me !== undefined}<small title="Genauigkeit der ganzen Partie bei chess.com">
+                chess.com {fmt(g.accuracies.me)} %
+              </small>{/if}
           </td>
           <td data-label="Links" class="links">
             <a href={g.url} target="_blank" rel="noopener noreferrer">chess.com</a>

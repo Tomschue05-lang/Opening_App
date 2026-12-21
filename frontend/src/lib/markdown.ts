@@ -2,7 +2,8 @@
 // Unterstützt: ## und ### Überschriften, Absätze, Listen mit "- ", > Merksatz, **fett** und *kursiv*.
 // Der Text wird zuerst escaped, eigenes HTML aus den Inhalten ist also nicht möglich.
 
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const esc = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
 function inline(s: string): string {
   return esc(s)
@@ -11,6 +12,7 @@ function inline(s: string): string {
 }
 
 /** Zerlegt Markdown in HTML-Stücke; mit Überschrift (##) beginnt ein neuer Abschnitt. */
+// eslint-disable-next-line sonarjs/cognitive-complexity -- Bestand (K6): Aufteilen wäre ein Umbau
 export function renderMarkdown(md: string): { title: string; html: string }[] {
   const out: { title: string; html: string }[] = [{ title: '', html: '' }];
   let list: string[] = [];
@@ -18,7 +20,10 @@ export function renderMarkdown(md: string): { title: string; html: string }[] {
   const cur = () => out[out.length - 1];
   const flush = () => {
     if (para.length) cur().html += `<p>${inline(para.join(' '))}</p>`;
-    if (list.length) cur().html += `<ul>${list.map((li) => `<li>${inline(li)}</li>`).join('')}</ul>`;
+    if (list.length) {
+      const items = list.map((li) => `<li>${inline(li)}</li>`).join('');
+      cur().html += `<ul>${items}</ul>`;
+    }
     para = [];
     list = [];
   };

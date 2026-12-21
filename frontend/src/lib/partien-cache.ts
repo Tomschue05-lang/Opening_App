@@ -1,7 +1,7 @@
 // Letzte Antworten zu den chess.com-Partien im Browser (I18): sofort anzeigen, dann im Hintergrund mit ETag prüfen.
 // IndexedDB, weil die Partien für localStorage zu groß sind. Ohne IndexedDB (Tests, privates Fenster) im Speicher.
 
-export const CACHE_VERSION = 1;
+const CACHE_VERSION = 1;
 
 export interface CacheEntry<T> {
   etag?: string;
@@ -52,8 +52,16 @@ export function idbKV(): KV {
     );
   return {
     get: (k) => run('readonly', (s) => s.get(k)).catch(() => undefined),
-    set: (k, v) => run('readwrite', (s) => s.put(v, k)).then(() => undefined, () => undefined),
-    del: (k) => run('readwrite', (s) => s.delete(k)).then(() => undefined, () => undefined),
+    set: (k, v) =>
+      run('readwrite', (s) => s.put(v, k)).then(
+        () => undefined,
+        () => undefined,
+      ),
+    del: (k) =>
+      run('readwrite', (s) => s.delete(k)).then(
+        () => undefined,
+        () => undefined,
+      ),
   };
 }
 
@@ -105,5 +113,4 @@ export function createPartienCache(kv: KV = idbKV()) {
   };
 }
 
-export type PartienCache = ReturnType<typeof createPartienCache>;
 export const partienCache = createPartienCache();

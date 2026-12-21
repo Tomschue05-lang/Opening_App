@@ -26,7 +26,7 @@ import logging
 import time
 import uuid
 from dataclasses import asdict, dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import chess
@@ -42,16 +42,46 @@ log = logging.getLogger(__name__)
 SOURCE = "chesscom"
 
 RAW_COLUMNS = (
-    "platform", "platform_game_id", "game_key", "format", "payload", "status", "skip_reason", "fetched_at", "imported_at",
+    "platform",
+    "platform_game_id",
+    "game_key",
+    "format",
+    "payload",
+    "status",
+    "skip_reason",
+    "fetched_at",
+    "imported_at",
 )
 CLASS_COLUMNS = (
-    "opening_id", "book_exit_ply", "rep_exit_ply", "rep_exit_by", "rep_exit_played", "rep_exit_expected",
+    "opening_id",
+    "book_exit_ply",
+    "rep_exit_ply",
+    "rep_exit_by",
+    "rep_exit_played",
+    "rep_exit_expected",
     "rep_exit_variation",
 )
 GAME_COLUMNS = (
-    "user_id", "game_key", "account_id", "url", "start_time", "end_time", "color", "result", "termination",
-    "my_rating", "opp_rating", "opp_name", "rated", "tc_id", *CLASS_COLUMNS, "plies", "my_accuracy", "opp_accuracy",
-    "final_fen", "imported_at",
+    "user_id",
+    "game_key",
+    "account_id",
+    "url",
+    "start_time",
+    "end_time",
+    "color",
+    "result",
+    "termination",
+    "my_rating",
+    "opp_rating",
+    "opp_name",
+    "rated",
+    "tc_id",
+    *CLASS_COLUMNS,
+    "plies",
+    "my_accuracy",
+    "opp_accuracy",
+    "final_fen",
+    "imported_at",
 )
 MOVE_COLUMNS = ("user_id", "game_key", "ply", "color", "by_me", *moves.MOVE_COLUMNS[2:])
 TC_COLUMNS = ("tc_id", "time_class", "base_seconds", "increment_seconds", "per_move", "raw")
@@ -106,9 +136,9 @@ def _time(value: object) -> datetime | None:
             t = datetime.fromisoformat(value)
         except ValueError:
             return None
-        return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+        return t if t.tzinfo else t.replace(tzinfo=UTC)
     if _int(value):
-        return datetime.fromtimestamp(value, timezone.utc)  # type: ignore[arg-type]
+        return datetime.fromtimestamp(value, UTC)  # type: ignore[arg-type]
     return None
 
 
@@ -154,7 +184,7 @@ def opening_row(game: dict) -> tuple:
         o.get("id") or None,
         bool(o.get("in_repertoire")),
     )
-    oid = hashlib.sha1(json.dumps(values, ensure_ascii=False).encode()).hexdigest()[:16]
+    oid = hashlib.sha1(json.dumps(values, ensure_ascii=False).encode(), usedforsecurity=False).hexdigest()[:16]
     return (oid, *values)
 
 
@@ -189,7 +219,7 @@ def _insert_missing(cur: duckdb.DuckDBPyConnection, table: str, columns: tuple, 
 # ───────── Import
 
 
-def import_chesscom(
+def import_chesscom(  # noqa: C901 (Bestand, Aufteilen wäre ein Umbau)
     username: str,
     *,
     cache: chesscom_cache.ClassifiedCache,
@@ -213,8 +243,9 @@ def import_chesscom(
         uid = user_id or ensure_local_user(cur)
         aid = link_account(cur, uid, SOURCE, name)
         res.user_id, res.account_id = str(uid), str(aid)
-        have_raw = dict(cur.execute("SELECT platform_game_id, status FROM raw_game WHERE platform = ?",
-                                    [SOURCE]).fetchall())
+        have_raw = dict(
+            cur.execute("SELECT platform_game_id, status FROM raw_game WHERE platform = ?", [SOURCE]).fetchall()
+        )
         now_imported: list[str] = []  # früher übersprungen, jetzt lesbar
         have_game = {
             r[0]: (r[1], tuple(r[2:]))
@@ -223,7 +254,7 @@ def import_chesscom(
                 [uid],
             ).fetchall()
         }
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         tcs: dict[str, tuple] = {}
         openings: dict[str, tuple] = {}
         updates: list[tuple] = []
@@ -271,22 +302,40 @@ def import_chesscom(
 
                 tc = moves.parse_time_control(c.get("time_control"))
                 tc_id = tc.key(c.get("time_class") or "")
-                tcs.setdefault(tc_id, (tc_id, c.get("time_class") or "", tc.base_seconds, tc.increment_seconds,
-                                       tc.per_move, tc.raw))
+                tcs.setdefault(
+                    tc_id,
+                    (tc_id, c.get("time_class") or "", tc.base_seconds, tc.increment_seconds, tc.per_move, tc.raw),
+                )
                 openings[orow[0]] = orow
                 rp = moves.replay(g.get("pgn") or "", c["moves"], tc)
                 white, black = g.get("white") or {}, g.get("black") or {}
                 acc = c.get("accuracies") or {}
                 y, m = month.split("-")
-                end_time = _time(c.get("end_time")) or datetime(int(y), int(m), 1, tzinfo=timezone.utc)
-                game_rows.append((
-                    uid, gid, aid, c.get("url") or None, rp.start_time or _time(g.get("start_time")), end_time,
-                    c["side"], c["result"], moves.termination(white.get("result"), black.get("result")),
-                    _int((c.get("me") or {}).get("rating")), _int((c.get("opponent") or {}).get("rating")),
-                    (c.get("opponent") or {}).get("name") or None,
-                    g.get("rated") if isinstance(g.get("rated"), bool) else None,
-                    tc_id, *cls, len(c["moves"]), _num(acc.get("me")), _num(acc.get("opponent")), rp.final_fen, now,
-                ))
+                end_time = _time(c.get("end_time")) or datetime(int(y), int(m), 1, tzinfo=UTC)
+                game_rows.append(
+                    (
+                        uid,
+                        gid,
+                        aid,
+                        c.get("url") or None,
+                        rp.start_time or _time(g.get("start_time")),
+                        end_time,
+                        c["side"],
+                        c["result"],
+                        moves.termination(white.get("result"), black.get("result")),
+                        _int((c.get("me") or {}).get("rating")),
+                        _int((c.get("opponent") or {}).get("rating")),
+                        (c.get("opponent") or {}).get("name") or None,
+                        g.get("rated") if isinstance(g.get("rated"), bool) else None,
+                        tc_id,
+                        *cls,
+                        len(c["moves"]),
+                        _num(acc.get("me")),
+                        _num(acc.get("opponent")),
+                        rp.final_fen,
+                        now,
+                    )
+                )
                 side = c["side"]
                 move_rows.extend((uid, gid, r[0], r[1], r[1] == side, *r[2:]) for r in rp.moves)
                 have_game[gid] = (aid, cls)

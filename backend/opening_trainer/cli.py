@@ -31,8 +31,8 @@ def ensure_frontend() -> bool:
         return False
     print("Frontend wird einmalig gebaut …")
     fe = ROOT / "frontend"
-    subprocess.run([npm, "install"], cwd=fe, check=True)
-    subprocess.run([npm, "run", "build"], cwd=fe, check=True)
+    subprocess.run([npm, "install"], cwd=fe, check=True)  # noqa: S603 (npm aus shutil.which, feste Argumente)
+    subprocess.run([npm, "run", "build"], cwd=fe, check=True)  # noqa: S603 (wie oben)
     return True
 
 
@@ -102,11 +102,11 @@ def cmd_book(args: argparse.Namespace) -> int:
     return 0
 
 
-def cmd_chesscom_analyze(args: argparse.Namespace) -> int:
+def cmd_chesscom_analyze(args: argparse.Namespace) -> int:  # noqa: C901 (Bestand, Aufteilen wäre ein Umbau)
     """Alle Partien laden (sync) und die Genauigkeit im Opening einmal rechnen; fortsetzbar."""
     from . import accuracy, chesscom
-    from .custom_lines import lines_dir
     from .book import Book
+    from .custom_lines import lines_dir
 
     for stream in (sys.stdout, sys.stderr):  # Windows-Konsole: Umlaute und Zeichen ohne Absturz
         if hasattr(stream, "reconfigure"):
@@ -136,11 +136,17 @@ def cmd_chesscom_analyze(args: argparse.Namespace) -> int:
             except chesscom.ChesscomError as e:
                 print(f"\nchess.com, Monat {month}: {e}", file=sys.stderr)
                 return 1
-            print(f"\rPartien laden: Monat {i} von {len(todo)} ({month}, {len(raw)} Partien"
-                  f"{', Zwischenspeicher' if cached else ''})   ", end="", flush=True)
+            print(
+                f"\rPartien laden: Monat {i} von {len(todo)} ({month}, {len(raw)} Partien"
+                f"{', Zwischenspeicher' if cached else ''})   ",
+                end="",
+                flush=True,
+            )
         print()
     window = chesscom.cached_months(user) if args.months == 0 else chesscom.month_window(args.months)
-    games, missing = chesscom.classified_games(user, window, classes, Book(CONTENT_DIR, custom_dir=lines_dir()), CONTENT_DIR, lines_dir())
+    games, missing = chesscom.classified_games(
+        user, window, classes, Book(CONTENT_DIR, custom_dir=lines_dir()), CONTENT_DIR, lines_dir()
+    )
     if missing and args.no_sync:
         print(f"Hinweis: {len(missing)} Monate fehlen im Zwischenspeicher (ohne --no-sync laden).")
     done = accuracy.read_analysis(user)
@@ -157,7 +163,10 @@ def cmd_chesscom_analyze(args: argparse.Namespace) -> int:
     except accuracy.EngineError as e:
         print(e, file=sys.stderr)
         return 1
-    print(f"Stockfish (Tiefe {accuracy.ACCURACY_DEPTH}) mit {jobs} Prozessen: {js.name}  (Abbrechen mit Strg+C, später fortsetzen)")
+    print(
+        f"Stockfish (Tiefe {accuracy.ACCURACY_DEPTH}) mit {jobs} Prozessen: {js.name}"
+        "  (Abbrechen mit Strg+C, später fortsetzen)"
+    )
 
     pending: list[dict] = []
     state = {"n": 0, "errors": 0, "saved_at": time.monotonic()}
@@ -175,8 +184,11 @@ def cmd_chesscom_analyze(args: argparse.Namespace) -> int:
         n = state["n"]
         per = (time.monotonic() - start) / n
         left = per * (len(rest) - n)
-        print(f"\r{n} von {len(rest)} analysiert · {per:.1f} s je Partie · noch etwa {left / 60:.0f} min   ",
-              end="", flush=True)
+        print(
+            f"\r{n} von {len(rest)} analysiert · {per:.1f} s je Partie · noch etwa {left / 60:.0f} min   ",
+            end="",
+            flush=True,
+        )
         if len(pending) >= 25 or time.monotonic() - state["saved_at"] > 15:
             flush()
 
@@ -184,8 +196,7 @@ def cmd_chesscom_analyze(args: argparse.Namespace) -> int:
         state["errors"] += 1
 
     try:
-        accuracy.run_analysis(rest, jobs, on_result, on_error,
-                              engine_factory=lambda: accuracy.UciEngine(node, js))
+        accuracy.run_analysis(rest, jobs, on_result, on_error, engine_factory=lambda: accuracy.UciEngine(node, js))
     except KeyboardInterrupt:
         flush()
         print(f"\nAbgebrochen. {state['n']} Partien gespeichert; derselbe Befehl macht weiter.")
@@ -201,7 +212,7 @@ def cmd_chesscom_analyze(args: argparse.Namespace) -> int:
     return 0
 
 
-def cmd_warehouse(args: argparse.Namespace) -> int:
+def cmd_warehouse(args: argparse.Namespace) -> int:  # noqa: C901 (Bestand, Aufteilen wäre ein Umbau)
     """Data-Warehouse (L1): chess.com-Partien aus dem Zwischenspeicher importieren oder Zahlen je Tabelle zeigen."""
     from . import chesscom, chesscom_cache
     from .warehouse import WarehouseError, default_path, get_warehouse, importer
@@ -245,8 +256,11 @@ def cmd_warehouse(args: argparse.Namespace) -> int:
             print(e, file=sys.stderr)
             return 2
         if not chesscom.cached_months(users[0]):
-            print(f"Keine Partien von {users[0]} im Zwischenspeicher ({chesscom.cache_dir(users[0])}). "
-                  "Erst in der App unter „Meine Partien“ laden.", file=sys.stderr)
+            print(
+                f"Keine Partien von {users[0]} im Zwischenspeicher ({chesscom.cache_dir(users[0])}). "
+                "Erst in der App unter „Meine Partien“ laden.",
+                file=sys.stderr,
+            )
             return 1
     else:
         users = chesscom_cache.known_users()
@@ -266,8 +280,10 @@ def cmd_warehouse(args: argparse.Namespace) -> int:
         except WarehouseError as e:
             print(e, file=sys.stderr)
             return 1
-        print(f"{user}: {r.games_seen} Partien im Zwischenspeicher, {r.games_new} neu ({r.moves_new} Halbzüge), "
-              f"{r.games_updated} neu zugeordnet, {r.skipped} übersprungen ({r.seconds:.1f} s)")
+        print(
+            f"{user}: {r.games_seen} Partien im Zwischenspeicher, {r.games_new} neu ({r.moves_new} Halbzüge), "
+            f"{r.games_updated} neu zugeordnet, {r.skipped} übersprungen ({r.seconds:.1f} s)"
+        )
     return 0
 
 
@@ -314,7 +330,10 @@ def cmd_backup(args: argparse.Namespace) -> int:
             print("Archiv in Ordnung.")
         else:
             if not args.yes:
-                print("Restore ersetzt die Daten in data/. Mit --yes bestätigen (Server muss gestoppt sein).", file=sys.stderr)
+                print(
+                    "Restore ersetzt die Daten in data/. Mit --yes bestätigen (Server muss gestoppt sein).",
+                    file=sys.stderr,
+                )
                 return 2
             safety = backup.restore_backup(Path(args.archive))
             if safety:
@@ -338,8 +357,9 @@ def _warehouse_import_sources(args: argparse.Namespace, path) -> int:
         classifier = ingest.default_classifier(CONTENT_DIR)
         if args.lichess:
             print(f"Lade Partien von lichess.org/@/{args.lichess} …")
-            r = lichess.import_lichess(args.lichess, classifier=classifier, warehouse=wh, full=args.full,
-                                       limit=args.max or None)
+            r = lichess.import_lichess(
+                args.lichess, classifier=classifier, warehouse=wh, full=args.full, limit=args.max or None
+            )
         else:
             if not args.player:
                 print("Mit --pgn auch --player <Name> angeben (Name wie im PGN).", file=sys.stderr)
@@ -350,14 +370,17 @@ def _warehouse_import_sources(args: argparse.Namespace, path) -> int:
             if file.stat().st_size > pgn_upload.MAX_BYTES:
                 print(f"{file} ist größer als {pgn_upload.MAX_BYTES // (1024 * 1024)} MB.", file=sys.stderr)
                 return 1
-            r = pgn_upload.import_pgn(pgn_upload.decode(file.read_bytes()), args.player, classifier=classifier,
-                                      warehouse=wh)
+            r = pgn_upload.import_pgn(
+                pgn_upload.decode(file.read_bytes()), args.player, classifier=classifier, warehouse=wh
+            )
     except (WarehouseError, lichess.LichessError, pgn_upload.UploadError, ValueError, OSError) as e:
         print(e, file=sys.stderr)
         return 1
     why = ", ".join(f"{k}: {v}" for k, v in sorted(r.skip_reasons.items()))
-    print(f"{r.platform}/{r.account}: {r.seen} Partien gelesen, {r.games_new} neu ({r.moves_new} Halbzüge), "
-          f"{r.games_updated} neu zugeordnet, {r.skipped} übersprungen{f' ({why})' if why else ''} ({r.seconds:.1f} s)")
+    print(
+        f"{r.platform}/{r.account}: {r.seen} Partien gelesen, {r.games_new} neu ({r.moves_new} Halbzüge), "
+        f"{r.games_updated} neu zugeordnet, {r.skipped} übersprungen{f' ({why})' if why else ''} ({r.seconds:.1f} s)"
+    )
     return 0
 
 
@@ -372,8 +395,9 @@ def _analyse_status(wh, user, queue, spec, err, processes) -> int:
     from .warehouse import analysis as an
 
     scope = an.get_scope(user.user_id)
-    st = an.status(wh, user.user_id, scope, spec, queue.latest(an.JOB_KIND, str(user.user_id)), processes,
-                   engine_error=err)
+    st = an.status(
+        wh, user.user_id, scope, spec, queue.latest(an.JOB_KIND, str(user.user_id)), processes, engine_error=err
+    )
     g, p = st["games"], st["positions"]
     print(f"Umfang: {scope}, Job: {st['state']}")
     print(f"Engine: {spec.name + ', ' + str(processes) + ' Prozesse' if spec else err}")
@@ -391,8 +415,10 @@ def _analyse_run(args, wh, user, queue, spec, processes) -> int:
         an.set_scope(user.user_id, args.scope)
     payload = {"scope": scope, **({"limit": args.max} if args.max else {})}
     job, _ = queue.enqueue(an.JOB_KIND, str(user.user_id), payload)
-    print(f"Analyse: {spec.name}, {processes} Prozesse, Umfang {scope}"
-          f"{f', höchstens {args.max} Partien' if args.max else ''} (Job {job.id})")
+    print(
+        f"Analyse: {spec.name}, {processes} Prozesse, Umfang {scope}"
+        f"{f', höchstens {args.max} Partien' if args.max else ''} (Job {job.id})"
+    )
     print(f"Versionen: {spec.version(*an.PASS1)} / {spec.version(*an.PASS2)}")
     worker = an.AnalysisWorker(wh, queue, spec, processes=processes)
     totals = {1: [0, 0, 0, 0.0], 2: [0, 0, 0, 0.0]}  # Partien, Stellungen, neu gerechnet, Sekunden
@@ -410,8 +436,11 @@ def _analyse_run(args, wh, user, queue, spec, processes) -> int:
         t[2] += r.computed
         t[3] += r.seconds
         rate = r.computed / r.seconds if r.seconds else 0
-        print(f"  Durchgang {r.pass_no}: {r.games} Partien, {r.positions} Stellungen, {r.computed} neu gerechnet "
-              f"in {r.seconds:.1f} s ({rate:.1f}/s)", flush=True)
+        print(
+            f"  Durchgang {r.pass_no}: {r.games} Partien, {r.positions} Stellungen, {r.computed} neu gerechnet "
+            f"in {r.seconds:.1f} s ({rate:.1f}/s)",
+            flush=True,
+        )
 
     worker.on_chunk = on_chunk
     start = time.monotonic()
@@ -425,8 +454,10 @@ def _analyse_run(args, wh, user, queue, spec, processes) -> int:
     took = time.monotonic() - start
     for n, (games, pos, comp, secs) in totals.items():
         if games:
-            print(f"Durchgang {n}: {games} Partien, {pos} Stellungen, {comp} neu in {secs:.1f} s"
-                  f" ({comp / secs if secs else 0:.1f} Stellungen/s)")
+            print(
+                f"Durchgang {n}: {games} Partien, {pos} Stellungen, {comp} neu in {secs:.1f} s"
+                f" ({comp / secs if secs else 0:.1f} Stellungen/s)"
+            )
     print(f"Fertig in {_fmt_secs(took)}.")
     return 0
 
@@ -455,8 +486,7 @@ def cmd_analyse(args: argparse.Namespace) -> int:
         job = queue.latest(an.JOB_KIND, str(user.user_id))
         if job:
             print(f"Job: {job.status}, {job.progress or {}}", file=sys.stderr)
-        print("Läuft der Server, rechnet er selbst: in der App starten oder POST /api/analysis/start.",
-              file=sys.stderr)
+        print("Läuft der Server, rechnet er selbst: in der App starten oder POST /api/analysis/start.", file=sys.stderr)
         return 1
     spec = None
     err = None
@@ -494,7 +524,9 @@ def main() -> None:
     ca.add_argument("user", help="chess.com-Benutzername")
     ca.add_argument("--months", type=int, default=0, help="nur die letzten N Monate (0 = alle, Standard)")
     ca.add_argument("--time-classes", default="", help="z. B. blitz,rapid (Standard: alle)")
-    ca.add_argument("--jobs", type=int, default=0, help="parallele Stockfish-Prozesse (Standard: Kerne - 1, höchstens 8)")
+    ca.add_argument(
+        "--jobs", type=int, default=0, help="parallele Stockfish-Prozesse (Standard: Kerne - 1, höchstens 8)"
+    )
     ca.add_argument("--limit", type=int, default=0, help="höchstens N Partien in diesem Lauf")
     ca.add_argument("--no-sync", action="store_true", help="nichts von chess.com laden, nur den Zwischenspeicher")
     wh = sub.add_parser("warehouse", help="Data-Warehouse (DuckDB): Partien importieren, Zahlen anzeigen")
@@ -531,6 +563,14 @@ def main() -> None:
     ar.add_argument("--jobs", type=int, default=0, help="Engine-Prozesse (Standard: Kerne - 2, höchstens 8)")
     ans.add_parser("status", help="Stand der Analyse")
     args = p.parse_args()
-    cmds = {"backup": cmd_backup, "validate": cmd_validate, "stats": cmd_stats, "book": cmd_book, "chesscom-analyze": cmd_chesscom_analyze,
-            "warehouse": cmd_warehouse, "accounts": cmd_accounts, "analyse": cmd_analyse}
+    cmds = {
+        "backup": cmd_backup,
+        "validate": cmd_validate,
+        "stats": cmd_stats,
+        "book": cmd_book,
+        "chesscom-analyze": cmd_chesscom_analyze,
+        "warehouse": cmd_warehouse,
+        "accounts": cmd_accounts,
+        "analyse": cmd_analyse,
+    }
     sys.exit(cmds.get(args.cmd, cmd_serve)(args))

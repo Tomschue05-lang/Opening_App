@@ -86,16 +86,16 @@
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" /></svg>
       </button>
     </header>
-    {#each groups as g}
+    {#each groups as g (g.title)}
       <section>
         <h3>{g.title}</h3>
         <dl>
-          {#each g.rows as r}
+          {#each g.rows as r (r.text)}
             <div>
               <dt>
-                {#each r.keys as combo, i}
+                {#each r.keys as combo, i (i)}
                   {#if i > 0}<span class="or">/</span>{/if}
-                  {#each combo as k, j}{#if j > 0}<span class="or">+</span>{/if}<kbd>{k}</kbd>{/each}
+                  {#each combo as k, j (j)}{#if j > 0}<span class="or">+</span>{/if}<kbd>{k}</kbd>{/each}
                 {/each}
               </dt>
               <dd>{r.text}</dd>

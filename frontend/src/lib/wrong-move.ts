@@ -54,6 +54,7 @@ export function fenAfter(fen: string, uci: string): string | null {
  * @param ref Bewertung nach dem Repertoire-Zug (oder vor dem Zug), aus Sicht von Weiß
  * @returns null, wenn sich nichts Sinnvolles sagen lässt (dann bleibt das bisherige Feedback)
  */
+// eslint-disable-next-line sonarjs/cognitive-complexity -- Bestand (K6): Aufteilen wäre ein Umbau
 export function describeWrongMove(fen: string, uci: string, after: Line | undefined, ref: Score | undefined): WrongMoveResult | null {
   const fa = fenAfter(fen, uci);
   if (!fa || !after || !ref) return null;
@@ -77,7 +78,7 @@ export function describeWrongMove(fen: string, uci: string, after: Line | undefi
 
   // Matt für den Gegner
   const s = after.score;
-  if ('mate' in s && s.mate !== 0 && (s.mate > 0) === (opp === 'w')) {
+  if ('mate' in s && s.mate !== 0 && s.mate > 0 === (opp === 'w')) {
     const n = Math.abs(s.mate);
     return { kind: 'bad', text: n === 1 ? `Erlaubt Matt: ${san}` : `Erlaubt Matt in ${n}`, arrow };
   }
@@ -102,6 +103,7 @@ export function describeWrongMove(fen: string, uci: string, after: Line | undefi
  * Materialverlust des Ziehenden über die Züge `pv` (Bauerneinheiten, Rückschläge abgezogen),
  * dazu seine wertvollste geschlagene Figur. Mit 4 Halbzügen endet die Folge nach seinem Zug.
  */
+// eslint-disable-next-line sonarjs/cognitive-complexity -- Bestand (K6): Aufteilen wäre ein Umbau
 export function materialLoss(fen: string, pv: string[], mover: 'w' | 'b'): { net: number; top: PieceSymbol | null } {
   const g = new Chess(fen);
   let net = 0;
@@ -149,7 +151,12 @@ const SHORT: WrongMoveResult = { kind: 'bad', text: 'Schwächer als der Zug der 
  * Die Vergleichsbewertung kommt aus dem Cache (Bewertungsleiste); fehlt sie, bekommt sie einen kleinen Teil des Budgets.
  * Wird die Suche verdrängt, einmal neu versuchen, dann die Kurzform. null nur, wenn die Engine fehlt.
  */
-export async function requestWrongMove(fen: string, uci: string, refUci: string | undefined, budget = WRONG_BUDGET_MS): Promise<WrongMoveResult | null> {
+export async function requestWrongMove(
+  fen: string,
+  uci: string,
+  refUci: string | undefined,
+  budget = WRONG_BUDGET_MS,
+): Promise<WrongMoveResult | null> {
   if (engine.failed) return null;
   const fa = fenAfter(fen, uci);
   if (!fa) return null;

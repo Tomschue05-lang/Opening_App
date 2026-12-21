@@ -1,8 +1,6 @@
 // Hash-Router (Routen und parse() stehen in router-core.ts, damit vitest sie ohne Browser testet).
-import { legacyHash, parse, type Route } from './router-core';
+import { legacyHash, parse } from './router-core';
 import { transitionPage } from './page-transition';
-
-export type { Route };
 
 /** Alte Adressen in der Leiste ersetzen (ohne neuen Verlaufseintrag). */
 function replaceLegacy() {

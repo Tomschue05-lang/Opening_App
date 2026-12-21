@@ -33,7 +33,14 @@
             {#if st?.href}
               <a class="btn sm pri" href={st.href}>Linie üben</a>
             {:else}
-              <button class="ghost sm" disabled={st?.busy} onclick={() => learnAnswer(d)} title="Antwort suchen und als eigene Übungslinie speichern">{st?.busy ? 'Suche …' : 'Antwort lernen'}</button>
+              <button
+                class="ghost sm"
+                disabled={st?.busy}
+                onclick={() => learnAnswer(d)}
+                title="Antwort suchen und als eigene Übungslinie speichern"
+              >
+                {st?.busy ? 'Suche …' : 'Antwort lernen'}
+              </button>
             {/if}
           {/if}
           <a class="btn sm" href={practiceHref(d)}>Ab hier üben</a>

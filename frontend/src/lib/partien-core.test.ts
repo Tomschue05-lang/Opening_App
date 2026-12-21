@@ -1,6 +1,24 @@
 import { describe, expect, it } from 'vitest';
 import { fixtureAccuracy, fixtureGames } from './chesscom-fixture';
-import { aggregateOpenings, autoAnalyse, canLearn, deviations, formatDate, gamesFor, LOAD_MONTHS, moveLabel, syncDue, SYNC_INTERVAL_MS, practiceHref, score, sortRows, totals, wdl, weakGames, wider } from './partien-core';
+import {
+  aggregateOpenings,
+  autoAnalyse,
+  canLearn,
+  deviations,
+  formatDate,
+  gamesFor,
+  LOAD_MONTHS,
+  moveLabel,
+  syncDue,
+  SYNC_INTERVAL_MS,
+  practiceHref,
+  score,
+  sortRows,
+  totals,
+  wdl,
+  weakGames,
+  wider,
+} from './partien-core';
 
 const games = fixtureGames();
 

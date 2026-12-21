@@ -66,8 +66,12 @@ def positions(name):
 
 @pytest.mark.parametrize(
     ("name", "typ", "ply", "sig"),
-    [("rook", "rook", 36, "RR+2P-RR+3P"), ("minor", "minor", 57, "BNN+3P-B+2P"),
-     ("mixed", "mixed", 50, "RN+P-BB+2P".replace("+P", "+1P")), ("mixed2", "mixed", 37, "QRN+3P-N+2P")],
+    [
+        ("rook", "rook", 36, "RR+2P-RR+3P"),
+        ("minor", "minor", 57, "BNN+3P-B+2P"),
+        ("mixed", "mixed", 50, "RN+P-BB+2P".replace("+P", "+1P")),
+        ("mixed2", "mixed", 37, "QRN+3P-N+2P"),
+    ],
 )
 def test_find_entry(name, typ, ply, sig):
     pos, n = positions(name)
@@ -90,8 +94,10 @@ def test_entry_too_late_to_count():
 
 
 def pgn(white, black, result, name, date):
-    return (f'[Event "x"]\n[White "{white}"]\n[Black "{black}"]\n[Result "{result}"]\n[UTCDate "{date}"]\n'
-            f'[UTCTime "10:00:00"]\n[TimeControl "180+2"]\n\n{SANS[name]} {result}\n')
+    return (
+        f'[Event "x"]\n[White "{white}"]\n[Black "{black}"]\n[Result "{result}"]\n[UTCDate "{date}"]\n'
+        f'[UTCTime "10:00:00"]\n[TimeControl "180+2"]\n\n{SANS[name]} {result}\n'
+    )
 
 
 SHORT = "1. e4 e5 2. Bc4 Nc6 3. Qh5 Nf6 4. Qxf7# 1-0"
@@ -112,16 +118,24 @@ def wh(book):  # noqa: F811
     bk, custom = book
     w = get_warehouse().open()
     text = "\n".join(pgn(a, b, r, n, d) for a, b, r, n, d, _ in SETUP)
-    text += (f'\n[White "Tester"]\n[Black "G"]\n[Result "1-0"]\n[UTCDate "2020.01.06"]\n[UTCTime "10:00:00"]\n\n'
-             f"{SHORT}\n")
-    pgn_upload.import_pgn(text, "Tester", classifier=ingest.Classifier(bk, CONTENT_DIR, custom), warehouse=w,
-                          user=users.local_user())
+    text += (
+        f'\n[White "Tester"]\n[Black "G"]\n[Result "1-0"]\n[UTCDate "2020.01.06"]\n[UTCTime "10:00:00"]\n\n{SHORT}\n'
+    )
+    pgn_upload.import_pgn(
+        text, "Tester", classifier=ingest.Classifier(bk, CONTENT_DIR, custom), warehouse=w, user=users.local_user()
+    )
     return w
 
 
 def entry_fens(w):
-    return {r[0]: r[1] for r in rows(w, "SELECT game_key, fen_before FROM fact_move m WHERE ply = "
-                                        "(SELECT entry_ply FROM fact_endgame e WHERE e.game_key = m.game_key)")}
+    return {
+        r[0]: r[1]
+        for r in rows(
+            w,
+            "SELECT game_key, fen_before FROM fact_move m WHERE ply = "
+            "(SELECT entry_ply FROM fact_endgame e WHERE e.game_key = m.game_key)",
+        )
+    }
 
 
 def f(**kw):
@@ -156,7 +170,7 @@ def test_worker_without_and_with_evals(wh, q):  # noqa: F811
         assert eg.pending_games(cur, uid(), None) == []  # ohne Bewertung wartet nichts, solange Durchgang 1 fehlt
 
     # Bewertungen: Durchgang 1 der Partien; die Eintrittsstellungen bekommen gewählte Werte
-    for (_, _, _, name, _, cp) in SETUP:
+    for _, _, _, name, _, cp in SETUP:
         pos, _ = positions(name)
         entry = eg.find_entry(pos, len(pos), chess.WHITE)
         FakeEngine.overrides[entry.fen] = [cp, cp - 10, cp - 20]
@@ -171,10 +185,15 @@ def test_worker_without_and_with_evals(wh, q):  # noqa: F811
     assert rows(wh, "SELECT count(*) FROM fact_endgame WHERE win_at_entry IS NULL") == [(0,)]
     w400 = win_percent(400)
     got = rows(wh, "SELECT signature, eval_cp, round(win_at_entry, 6) FROM fact_endgame ORDER BY game_key")
-    assert sorted(got) == sorted([  # 5 Zeilen: Weiß mit +400 / −400, Schwarz mit −400 (Vorzeichen gedreht)
-        ("RR+2P-RR+3P", 400, round(w400, 6)), ("BNN+3P-B+2P", 400, round(w400, 6)),
-        ("RN+1P-BB+2P", -400, round(100 - w400, 6)), ("QRN+3P-N+2P", -400, round(100 - w400, 6)),
-        ("RR+3P-RR+2P", -400, round(100 - w400, 6))])
+    assert sorted(got) == sorted(
+        [  # 5 Zeilen: Weiß mit +400 / −400, Schwarz mit −400 (Vorzeichen gedreht)
+            ("RR+2P-RR+3P", 400, round(w400, 6)),
+            ("BNN+3P-B+2P", 400, round(w400, 6)),
+            ("RN+1P-BB+2P", -400, round(100 - w400, 6)),
+            ("QRN+3P-N+2P", -400, round(100 - w400, 6)),
+            ("RR+3P-RR+2P", -400, round(100 - w400, 6)),
+        ]
+    )
     # Verwertung: rook (+400, Sieg), minor (+400, Niederlage)
     # Halten: mixed (−400: Remis, Niederlage), rook (−400, Sieg)
     assert t["rook"]["conversion"] == {"n": 1, "rate": 1.0, "low_n": True}
@@ -233,7 +252,10 @@ def test_filters_and_user_isolation(wh):
     assert other["games_with_endgame"] == 0 and other["overall"]["games"] == 0
     # Matrix: je Zeile genau eine Partie im Typ „rook“ pro Spielfarbe (Zählung stimmt mit der Rohtabelle)
     assert rows(wh, "SELECT type, count(*) FROM fact_endgame GROUP BY ALL ORDER BY 1") == [
-        ("minor", 1), ("mixed", 2), ("rook", 2)]
+        ("minor", 1),
+        ("mixed", 2),
+        ("rook", 2),
+    ]
 
 
 def test_late_entries_skipped_in_db(wh):

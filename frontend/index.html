@@ -1,19 +1,19 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Opening-Trainer</title>
-  <script>
-    // Gewählten Modus (hell/dunkel) vor dem ersten Zeichnen setzen, damit nichts aufblitzt
-    try {
-      var t = localStorage.getItem('opening-trainer-theme');
-      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
-    } catch (e) {}
-  </script>
-</head>
-<body>
-  <div id="app"></div>
-  <script type="module" src="/src/main.ts"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Opening-Trainer</title>
+    <script>
+      // Gewählten Modus (hell/dunkel) vor dem ersten Zeichnen setzen, damit nichts aufblitzt
+      try {
+        var t = localStorage.getItem('opening-trainer-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>

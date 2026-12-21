@@ -24,6 +24,7 @@ import duckdb
 
 from . import analysis as an
 from . import classify as cl
+from .db import fetch_row
 from .queries import Filters, game_where
 
 RULE_VERSION = "l8-1"  # Strukturmerkmale, Strukturtypen, Entwicklung und Score; bei jeder Regeländerung erhöhen
@@ -35,18 +36,28 @@ PRESSURE = 0.10  # Zeitnot: Restzeit unter 10 % der Grundzeit
 
 FEATURES = ("isolated", "doubled", "backward", "passed", "islands", "iqp", "hanging")
 FEATURE_LABELS = {
-    "isolated": "Isolierte Bauern", "doubled": "Doppelbauern", "backward": "Rückständige Bauern",
-    "passed": "Freibauern", "islands": "Mehrere Bauerninseln", "iqp": "Isolierter Damenbauer",
+    "isolated": "Isolierte Bauern",
+    "doubled": "Doppelbauern",
+    "backward": "Rückständige Bauern",
+    "passed": "Freibauern",
+    "islands": "Mehrere Bauerninseln",
+    "iqp": "Isolierter Damenbauer",
     "hanging": "Hängende Bauern",
 }
 TYPES = ("kings_indian", "french_advance", "slav", "caro_kann", "sicilian")
 TYPE_LABELS = {
-    "kings_indian": "Königsindische Kette", "french_advance": "Französische Vorstoßkette", "slav": "Slawische Kette",
-    "caro_kann": "Caro-Kann-Kette", "sicilian": "Sizilianisch (offen)",
+    "kings_indian": "Königsindische Kette",
+    "french_advance": "Französische Vorstoßkette",
+    "slav": "Slawische Kette",
+    "caro_kann": "Caro-Kann-Kette",
+    "sicilian": "Sizilianisch (offen)",
 }
 DEV_CLASSES = ("early", "late", "unfinished")
-DEV_LABELS = {"early": "Früh entwickelt (bis Zug 10)", "late": "Spät entwickelt (Zug 11–20)",
-              "unfinished": "Bis Zug 20 nicht fertig"}
+DEV_LABELS = {
+    "early": "Früh entwickelt (bis Zug 10)",
+    "late": "Spät entwickelt (Zug 11–20)",
+    "unfinished": "Bis Zug 20 nicht fertig",
+}
 
 _WHITE_HOME = {chess.B1, chess.G1, chess.C1, chess.F1}
 _BLACK_HOME = {chess.B8, chess.G8, chess.C8, chess.F8}
@@ -119,15 +130,25 @@ def pawn_features(board: chess.Board, color: chess.Color) -> dict[str, tuple[int
 
 def _is_passed(sq: int, step: int, enemy_files: dict[int, list[int]]) -> bool:
     f = chess.square_file(sq)
-    return not any((chess.square_rank(e) - chess.square_rank(sq)) * step > 0
-                   for ff in (f - 1, f, f + 1) for e in enemy_files.get(ff, []))
+    return not any(
+        (chess.square_rank(e) - chess.square_rank(sq)) * step > 0
+        for ff in (f - 1, f, f + 1)
+        for e in enemy_files.get(ff, [])
+    )
 
 
 def _hanging(by_file: dict[int, list[int]], enemy_files: dict[int, list[int]], color: chess.Color) -> list[int]:
     c, d = by_file.get(2, []), by_file.get(3, [])
-    if (len(c) == 1 and len(d) == 1 and not by_file.get(1) and not by_file.get(4)
-            and _rel_rank(c[0], color) == _rel_rank(d[0], color) and _rel_rank(c[0], color) in (3, 4)
-            and not enemy_files.get(2) and not enemy_files.get(3)):
+    if (
+        len(c) == 1
+        and len(d) == 1
+        and not by_file.get(1)
+        and not by_file.get(4)
+        and _rel_rank(c[0], color) == _rel_rank(d[0], color)
+        and _rel_rank(c[0], color) in (3, 4)
+        and not enemy_files.get(2)
+        and not enemy_files.get(3)
+    ):
         return c + d
     return []
 
@@ -153,8 +174,7 @@ def structure_type(board: chess.Board) -> str | None:
             return "slav"
         if (_has(board, W, sq("e4")) or _has(board, W, sq("e5"))) and not _has(board, W, sq("c4")):
             return "caro_kann"
-    if _has(board, W, sq("e4")) and _file_empty(board, W, 3) and _has(board, B, sq("d6")) \
-            and _file_empty(board, B, 2):
+    if _has(board, W, sq("e4")) and _file_empty(board, W, 3) and _has(board, B, sq("d6")) and _file_empty(board, B, 2):
         return "sicilian"
     return None
 
@@ -206,8 +226,13 @@ def development(moves: Iterable[tuple[str, str]], color: str) -> dict[str, Any]:
             full = n
         if n <= 10:
             undeveloped_10 = 4 - len(left)
-    res = {"undeveloped_10": undeveloped_10, "castle_move": castle, "full_dev_move": full,
-           "early_queen_moves": early_queen, "repeat_moves": repeat}
+    res = {
+        "undeveloped_10": undeveloped_10,
+        "castle_move": castle,
+        "full_dev_move": full,
+        "early_queen_moves": early_queen,
+        "repeat_moves": repeat,
+    }
     res["score"] = development_score(res)
     return res
 
@@ -238,15 +263,21 @@ def pending_games(cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID, limit: int
         "WHERE NOT EXISTS (SELECT 1 FROM fact_structure_game c WHERE c.user_id = $uid AND c.game_key = s.game_key "
         "AND c.rule_version = $rv) ORDER BY s.end_time DESC, s.game_key LIMIT $n"
     )
-    return [r[0] for r in cur.execute(
-        sql, {"uid": user_id, "lim": limit or an.NO_LIMIT, "rv": RULE_VERSION, "n": n}).fetchall()]
+    return [
+        r[0]
+        for r in cur.execute(sql, {"uid": user_id, "lim": limit or an.NO_LIMIT, "rv": RULE_VERSION, "n": n}).fetchall()
+    ]
 
 
 def users_pending(cur: duckdb.DuckDBPyConnection) -> list[str]:
     """Nutzer mit gespeicherten Ergebnissen einer älteren Regelversion (für den Neustart nach einer Regeländerung).
     Nutzer ohne jede Zeile bekommen ihr Paket beim normalen Analyse-Auftrag."""
-    return [str(r[0]) for r in cur.execute(
-        "SELECT DISTINCT user_id FROM fact_structure_game WHERE rule_version <> ?", [RULE_VERSION]).fetchall()]
+    return [
+        str(r[0])
+        for r in cur.execute(
+            "SELECT DISTINCT user_id FROM fact_structure_game WHERE rule_version <> ?", [RULE_VERSION]
+        ).fetchall()
+    ]
 
 
 def analyse_game(game: dict[str, Any], rows: list[tuple]) -> dict[str, Any]:
@@ -269,9 +300,14 @@ def analyse_game(game: dict[str, Any], rows: list[tuple]) -> dict[str, Any]:
 
 
 def compute(cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID, game_keys: list[str]) -> dict[str, dict[str, Any]]:
-    games = {r[0]: {"book_exit_ply": r[1], "plies": r[2], "final_fen": r[3]} for r in cur.execute(
-        "SELECT game_key, book_exit_ply, plies, final_fen FROM fact_game WHERE user_id = ? "
-        "AND list_contains(?, game_key)", [user_id, game_keys]).fetchall()}
+    games = {
+        r[0]: {"book_exit_ply": r[1], "plies": r[2], "final_fen": r[3]}
+        for r in cur.execute(
+            "SELECT game_key, book_exit_ply, plies, final_fen FROM fact_game WHERE user_id = ? "
+            "AND list_contains(?, game_key)",
+            [user_id, game_keys],
+        ).fetchall()
+    }
     moves: dict[str, list[tuple]] = {k: [] for k in games}
     for gk, ply, color, san, uci, fen in cur.execute(
         "SELECT game_key, ply, color, san, uci, fen_before FROM fact_move WHERE user_id = ? "
@@ -282,7 +318,8 @@ def compute(cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID, game_keys: list[
     # Entwicklung braucht Züge bis Halbzug DEV_PLIES, die Struktur nur bis SNAPSHOT_MAX: zweite, schmale Abfrage
     for gk, ply, color, san, uci in cur.execute(
         "SELECT game_key, ply, color, san, uci FROM fact_move WHERE user_id = ? AND list_contains(?, game_key) "
-        "AND ply > ? AND ply < ? ORDER BY game_key, ply", [user_id, game_keys, SNAPSHOT_MAX, DEV_PLIES],
+        "AND ply > ? AND ply < ? ORDER BY game_key, ply",
+        [user_id, game_keys, SNAPSHOT_MAX, DEV_PLIES],
     ).fetchall():
         moves[gk].append((ply, color, san, uci, ""))
     return {k: analyse_game(g, moves[k]) for k, g in games.items()}
@@ -295,23 +332,49 @@ def write(cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID, results: dict[str,
     keys = list(results)
     now = datetime.now(UTC)
     for table in ("fact_structure", "fact_development", "fact_structure_game"):
-        cur.execute(f"DELETE FROM {table} WHERE user_id = ? AND list_contains(?, game_key)",  # noqa: S608 (feste Namen)
-                    [user_id, keys])
+        cur.execute(
+            f"DELETE FROM {table} WHERE user_id = ? AND list_contains(?, game_key)",  # noqa: S608 (feste Namen)
+            [user_id, keys],
+        )
     game_rows, struct_rows, dev_rows = [], [], []
     for gk, r in results.items():
         game_rows.append((user_id, gk, RULE_VERSION, r["snapshot_ply"], r["type"], now))
         for color, feats in r["structure"].items():
             for name, (count, squares) in feats.items():
-                struct_rows.append((user_id, gk, r["snapshot_ply"], RULE_VERSION, color, name, count,
-                                    " ".join(chess.square_name(s) for s in squares)))
+                struct_rows.append(
+                    (
+                        user_id,
+                        gk,
+                        r["snapshot_ply"],
+                        RULE_VERSION,
+                        color,
+                        name,
+                        count,
+                        " ".join(chess.square_name(s) for s in squares),
+                    )
+                )
         for color, d in r["development"].items():
-            dev_rows.append((user_id, gk, RULE_VERSION, color, d["undeveloped_10"], d["castle_move"],
-                             d["full_dev_move"], d["early_queen_moves"], d["repeat_moves"], d["score"]))
+            dev_rows.append(
+                (
+                    user_id,
+                    gk,
+                    RULE_VERSION,
+                    color,
+                    d["undeveloped_10"],
+                    d["castle_move"],
+                    d["full_dev_move"],
+                    d["early_queen_moves"],
+                    d["repeat_moves"],
+                    d["score"],
+                )
+            )
     cur.executemany("INSERT INTO fact_structure_game VALUES (?, ?, ?, ?, ?, ?)", game_rows)
     if struct_rows:
         cur.executemany(
             "INSERT INTO fact_structure (user_id, game_key, ply, rule_version, color, feature, count, squares) "
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?)", struct_rows)
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            struct_rows,
+        )
     if dev_rows:
         cur.executemany("INSERT INTO fact_development VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", dev_rows)
     return len(results)
@@ -337,30 +400,40 @@ def structure_stats(cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID, f: Filte
     """Je Merkmal und Seite (``me``/``opponent``): Partien mit dem Merkmal, Anteil, Score mit und ohne; dazu
     Strukturtypen mit Score je eigene Farbe. Nur Partien mit Momentaufnahme der aktuellen Regelversion."""
     games_sql, params = _games_cte(user_id, f)
-    base = cur.execute(
-        f"WITH g AS ({games_sql}) SELECT count(*), avg(g.score) FROM g JOIN fact_structure_game s "  # noqa: S608
-        "ON s.user_id = ? AND s.game_key = g.game_key WHERE s.rule_version = ? AND s.snapshot_ply IS NOT NULL",
-        [*params, user_id, RULE_VERSION]).fetchone()
+    base = fetch_row(
+        cur.execute(
+            f"WITH g AS ({games_sql}) SELECT count(*), avg(g.score) FROM g JOIN fact_structure_game s "  # noqa: S608
+            "ON s.user_id = ? AND s.game_key = g.game_key WHERE s.rule_version = ? AND s.snapshot_ply IS NOT NULL",
+            [*params, user_id, RULE_VERSION],
+        )
+    )
     total = base[0]
     feats = []
     for feature in FEATURES:
         row: dict[str, Any] = {"feature": feature, "label": FEATURE_LABELS[feature]}
         for side, cond in (("me", "x.color = g.color"), ("opponent", "x.color <> g.color")):
-            r = cur.execute(
-                f"WITH g AS ({games_sql}), s AS (SELECT g.game_key, g.score, "  # noqa: S608 (feste Ausdrücke)
-                "(SELECT sum(x.count) FROM fact_structure x WHERE x.user_id = ? AND x.game_key = g.game_key "
-                f"AND x.rule_version = ? AND x.feature = ? AND {cond}) AS n "
-                "FROM g JOIN fact_structure_game sg ON sg.user_id = ? AND sg.game_key = g.game_key "
-                "WHERE sg.rule_version = ? AND sg.snapshot_ply IS NOT NULL) "
-                "SELECT count(*) FILTER (WHERE n IS NOT NULL), avg(score) FILTER (WHERE n IS NOT NULL), "
-                "count(*) FILTER (WHERE n IS NULL), avg(score) FILTER (WHERE n IS NULL), "
-                "avg(n) FILTER (WHERE n IS NOT NULL) FROM s",
-                [*params, user_id, RULE_VERSION, feature, user_id, RULE_VERSION]).fetchone()
+            r = fetch_row(
+                cur.execute(
+                    f"WITH g AS ({games_sql}), s AS (SELECT g.game_key, g.score, "  # noqa: S608 (feste Ausdrücke)
+                    "(SELECT sum(x.count) FROM fact_structure x WHERE x.user_id = ? AND x.game_key = g.game_key "
+                    f"AND x.rule_version = ? AND x.feature = ? AND {cond}) AS n "
+                    "FROM g JOIN fact_structure_game sg ON sg.user_id = ? AND sg.game_key = g.game_key "
+                    "WHERE sg.rule_version = ? AND sg.snapshot_ply IS NOT NULL) "
+                    "SELECT count(*) FILTER (WHERE n IS NOT NULL), avg(score) FILTER (WHERE n IS NOT NULL), "
+                    "count(*) FILTER (WHERE n IS NULL), avg(score) FILTER (WHERE n IS NULL), "
+                    "avg(n) FILTER (WHERE n IS NOT NULL) FROM s",
+                    [*params, user_id, RULE_VERSION, feature, user_id, RULE_VERSION],
+                )
+            )
             with_n, with_score, without_n, without_score, avg_count = r
             row[side] = {
-                "games": with_n, "share": _round(with_n / total) if total else None, "score": _round(with_score),
-                "games_without": without_n, "score_without": _round(without_score),
-                "score_diff": None if with_score is None or without_score is None
+                "games": with_n,
+                "share": _round(with_n / total) if total else None,
+                "score": _round(with_score),
+                "games_without": without_n,
+                "score_without": _round(without_score),
+                "score_diff": None
+                if with_score is None or without_score is None
                 else _round(with_score - without_score),
                 "avg_count": _round(avg_count, 2),
             }
@@ -388,37 +461,58 @@ def development_stats(cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID, f: Fil
     p = [*params, user_id, RULE_VERSION]
     out: dict[str, Any] = {"rule_version": RULE_VERSION}
     for side, flag in (("me", True), ("opponent", False)):
-        r = cur.execute(
-            cte + "SELECT count(*), avg(dev_score), avg(undeveloped_10), avg(castle_move), "  # noqa: S608
-            "count(*) FILTER (WHERE castle_move <= 15), avg(full_dev_move), "
-            "count(*) FILTER (WHERE early_queen_moves > 0), avg(repeat_moves) FROM d WHERE mine = ?",
-            [*p, flag]).fetchone()
+        r = fetch_row(
+            cur.execute(
+                cte + "SELECT count(*), avg(dev_score), avg(undeveloped_10), avg(castle_move), "  # noqa: S608
+                "count(*) FILTER (WHERE castle_move <= 15), avg(full_dev_move), "
+                "count(*) FILTER (WHERE early_queen_moves > 0), avg(repeat_moves) FROM d WHERE mine = ?",
+                [*p, flag],
+            )
+        )
         n = r[0]
         out[side] = {
-            "games": n, "avg_score": _round(r[1], 1), "avg_undeveloped_10": _round(r[2], 2),
-            "avg_castle_move": _round(r[3], 1), "castled_by_15": r[4], "castled_share": _round(r[4] / n) if n else None,
-            "avg_full_dev_move": _round(r[5], 1), "early_queen_games": r[6],
-            "early_queen_share": _round(r[6] / n) if n else None, "avg_repeat_moves": _round(r[7], 2),
+            "games": n,
+            "avg_score": _round(r[1], 1),
+            "avg_undeveloped_10": _round(r[2], 2),
+            "avg_castle_move": _round(r[3], 1),
+            "castled_by_15": r[4],
+            "castled_share": _round(r[4] / n) if n else None,
+            "avg_full_dev_move": _round(r[5], 1),
+            "early_queen_games": r[6],
+            "early_queen_share": _round(r[6] / n) if n else None,
+            "avg_repeat_moves": _round(r[7], 2),
         }
     # Ergebnis aus Sicht des Nutzers nach seiner eigenen Entwicklung
-    classes = {c: {"games": 0, "score": None} for c in DEV_CLASSES}
+    classes: dict[str, dict[str, Any]] = {c: {"games": 0, "score": None} for c in DEV_CLASSES}
     for name, n, score in cur.execute(
         cte + "SELECT CASE WHEN full_dev_move IS NULL THEN 'unfinished' WHEN full_dev_move <= 10 THEN 'early' "  # noqa: S608
-        "ELSE 'late' END, count(*), avg(game_score) FROM d WHERE mine GROUP BY 1", p,
+        "ELSE 'late' END, count(*), avg(game_score) FROM d WHERE mine GROUP BY 1",
+        p,
     ).fetchall():
         classes[name] = {"games": n, "score": _round(score)}
     out["by_class"] = [{"class": c, "label": DEV_LABELS[c], **classes[c]} for c in DEV_CLASSES]
     compare = []
-    for key, label, cond in (("castled", "Rochade bis Zug 15", "castle_move <= 15"),
-                             ("early_queen", "Damenausflug bis Zug 8", "early_queen_moves > 0")):
+    for key, label, cond in (
+        ("castled", "Rochade bis Zug 15", "castle_move <= 15"),
+        ("early_queen", "Damenausflug bis Zug 8", "early_queen_moves > 0"),
+    ):
         # NULL (keine Rochade) zählt als „nicht erfüllt“
         c = f"coalesce({cond}, false)"
-        r = cur.execute(
-            cte + f"SELECT count(*) FILTER (WHERE {c}), avg(game_score) FILTER (WHERE {c}), "  # noqa: S608
-            f"count(*) FILTER (WHERE NOT {c}), avg(game_score) FILTER (WHERE NOT {c}) FROM d WHERE mine", p,
-        ).fetchone()
-        compare.append({"key": key, "label": label, "with": {"games": r[0], "score": _round(r[1])},
-                        "without": {"games": r[2], "score": _round(r[3])}})
+        r = fetch_row(
+            cur.execute(
+                cte + f"SELECT count(*) FILTER (WHERE {c}), avg(game_score) FILTER (WHERE {c}), "  # noqa: S608
+                f"count(*) FILTER (WHERE NOT {c}), avg(game_score) FILTER (WHERE NOT {c}) FROM d WHERE mine",
+                p,
+            )
+        )
+        compare.append(
+            {
+                "key": key,
+                "label": label,
+                "with": {"games": r[0], "score": _round(r[1])},
+                "without": {"games": r[2], "score": _round(r[3])},
+            }
+        )
     out["compare"] = compare
     return out
 
@@ -433,9 +527,11 @@ def time_stats(cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID, f: Filters) -
     - Zeit verloren/gewonnen: Partien mit Abbruchart ``timeout``.
     """
     where, params = game_where(user_id, f)
-    gcte = (f"g AS (SELECT game_key, base_seconds, book_plies, termination, result, score FROM v_game "  # noqa: S608
-            f"WHERE {where} AND base_seconds > 0 "
-            "AND tc_id IN (SELECT tc_id FROM dim_time_control WHERE NOT per_move))")
+    gcte = (
+        f"g AS (SELECT game_key, base_seconds, book_plies, termination, result, score FROM v_game "  # noqa: S608
+        f"WHERE {where} AND base_seconds > 0 "
+        "AND tc_id IN (SELECT tc_id FROM dim_time_control WHERE NOT per_move))"
+    )
     gparams = params
     mcte = (
         "m AS (SELECT m.game_key, m.ply, m.phase, m.by_me, m.time_spent_ms, g.base_seconds * 1000 AS base_ms, "
@@ -445,56 +541,91 @@ def time_stats(cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID, f: Filters) -
         "AND m.game_key IN (SELECT game_key FROM fact_move WHERE user_id = ? AND clock_ms IS NOT NULL))"
     )
     # Partien mit Uhr
-    n_all = cur.execute(f"WITH {gcte} SELECT count(*) FROM g", gparams).fetchone()[0]  # noqa: S608
-    n_clock = cur.execute(
-        f"WITH {gcte} SELECT count(DISTINCT m.game_key) FROM fact_move m JOIN g ON g.game_key = m.game_key "  # noqa: S608
-        "WHERE m.user_id = ? AND m.clock_ms IS NOT NULL", [*gparams, user_id]).fetchone()[0]
+    n_all = fetch_row(cur.execute(f"WITH {gcte} SELECT count(*) FROM g", gparams))[0]  # noqa: S608
+    n_clock = fetch_row(
+        cur.execute(
+            f"WITH {gcte} SELECT count(DISTINCT m.game_key) FROM fact_move m JOIN g ON g.game_key = m.game_key "  # noqa: S608
+            "WHERE m.user_id = ? AND m.clock_ms IS NOT NULL",
+            [*gparams, user_id],
+        )
+    )[0]
     phases = {}
     rows = cur.execute(
         f"WITH {gcte}, {mcte} SELECT phase, count(*), sum(time_spent_ms), avg(time_spent_ms) FROM m "  # noqa: S608
-        "WHERE by_me AND time_spent_ms IS NOT NULL GROUP BY phase", [*gparams, user_id, user_id]).fetchall()
+        "WHERE by_me AND time_spent_ms IS NOT NULL GROUP BY phase",
+        [*gparams, user_id, user_id],
+    ).fetchall()
     total_ms = sum(r[2] for r in rows) or 0
     for phase in ("opening", "middlegame", "endgame"):
         hit = next((r for r in rows if r[0] == phase), None)
         phases[phase] = {
-            "moves": hit[1] if hit else 0, "seconds": _round(hit[2] / 1000, 1) if hit else 0.0,
+            "moves": hit[1] if hit else 0,
+            "seconds": _round(hit[2] / 1000, 1) if hit else 0.0,
             "avg_seconds_per_move": _round(hit[3] / 1000, 2) if hit else None,
             "share": _round(hit[2] / total_ms) if hit and total_ms else None,
         }
-    book = cur.execute(
-        f"WITH {gcte}, {mcte}, b AS (SELECT game_key, sum(time_spent_ms) AS spent, any_value(base_ms) AS base_ms, "  # noqa: S608
-        "count(*) AS moves FROM m WHERE by_me AND time_spent_ms IS NOT NULL AND ply < book_plies GROUP BY game_key) "
-        "SELECT count(*), avg(spent / base_ms), avg(spent / 1000.0 / moves) FROM b",
-        [*gparams, user_id, user_id]).fetchone()
+    book = fetch_row(
+        cur.execute(
+            f"WITH {gcte}, {mcte}, b AS (SELECT game_key, sum(time_spent_ms) AS spent, any_value(base_ms) AS base_ms, "  # noqa: S608
+            "count(*) AS moves FROM m WHERE by_me AND time_spent_ms IS NOT NULL AND ply < book_plies "
+            "GROUP BY game_key) "
+            "SELECT count(*), avg(spent / base_ms), avg(spent / 1000.0 / moves) FROM b",
+            [*gparams, user_id, user_id],
+        )
+    )
     pr = {}
     for label, cond in (("pressure", "before_ms < ? * base_ms"), ("normal", "before_ms >= ? * base_ms")):
-        r = cur.execute(
-            f"WITH {gcte}, {mcte} SELECT count(*), count(*) FILTER (WHERE c.class = 'inaccuracy'), "  # noqa: S608
-            "count(*) FILTER (WHERE c.class = 'mistake'), count(*) FILTER (WHERE c.class = 'blunder') "
-            "FROM m JOIN fact_move_class c ON c.user_id = ? AND c.game_key = m.game_key AND c.ply = m.ply "
-            f"WHERE m.by_me AND m.before_ms IS NOT NULL AND c.rule_version = ? AND c.class <> 'book' AND {cond}",
-            [*gparams, user_id, user_id, user_id, cl.CLASSIFY_VERSION, PRESSURE]).fetchone()
+        r = fetch_row(
+            cur.execute(
+                f"WITH {gcte}, {mcte} SELECT count(*), count(*) FILTER (WHERE c.class = 'inaccuracy'), "  # noqa: S608
+                "count(*) FILTER (WHERE c.class = 'mistake'), count(*) FILTER (WHERE c.class = 'blunder') "
+                "FROM m JOIN fact_move_class c ON c.user_id = ? AND c.game_key = m.game_key AND c.ply = m.ply "
+                f"WHERE m.by_me AND m.before_ms IS NOT NULL AND c.rule_version = ? AND c.class <> 'book' AND {cond}",
+                [*gparams, user_id, user_id, user_id, cl.CLASSIFY_VERSION, PRESSURE],
+            )
+        )
         moves_n, inacc, mist, blun = r
-        pr[label] = {"moves": moves_n, "inaccuracies": inacc, "mistakes": mist, "blunders": blun,
-                     "error_rate": _round((mist + blun) / moves_n) if moves_n else None,
-                     "blunder_rate": _round(blun / moves_n) if moves_n else None}
-    trouble = cur.execute(
-        f"WITH {gcte}, {mcte}, t AS (SELECT game_key, bool_or(before_ms < ? * base_ms) AS trouble FROM m "  # noqa: S608
-        "WHERE by_me AND before_ms IS NOT NULL GROUP BY game_key) "
-        "SELECT count(*) FILTER (WHERE t.trouble), avg(g.score) FILTER (WHERE t.trouble), "
-        "count(*) FILTER (WHERE NOT t.trouble), avg(g.score) FILTER (WHERE NOT t.trouble) "
-        "FROM t JOIN g ON g.game_key = t.game_key", [*gparams, user_id, user_id, PRESSURE]).fetchone()
-    flags = cur.execute(
-        f"WITH {gcte} SELECT count(*) FILTER (WHERE termination = 'timeout' AND result = 'loss'), "  # noqa: S608
-        "count(*) FILTER (WHERE termination = 'timeout' AND result = 'win'), "
-        "count(*) FILTER (WHERE result = 'loss') FROM g", gparams).fetchone()
+        pr[label] = {
+            "moves": moves_n,
+            "inaccuracies": inacc,
+            "mistakes": mist,
+            "blunders": blun,
+            "error_rate": _round((mist + blun) / moves_n) if moves_n else None,
+            "blunder_rate": _round(blun / moves_n) if moves_n else None,
+        }
+    trouble = fetch_row(
+        cur.execute(
+            f"WITH {gcte}, {mcte}, t AS (SELECT game_key, bool_or(before_ms < ? * base_ms) AS trouble FROM m "  # noqa: S608
+            "WHERE by_me AND before_ms IS NOT NULL GROUP BY game_key) "
+            "SELECT count(*) FILTER (WHERE t.trouble), avg(g.score) FILTER (WHERE t.trouble), "
+            "count(*) FILTER (WHERE NOT t.trouble), avg(g.score) FILTER (WHERE NOT t.trouble) "
+            "FROM t JOIN g ON g.game_key = t.game_key",
+            [*gparams, user_id, user_id, PRESSURE],
+        )
+    )
+    flags = fetch_row(
+        cur.execute(
+            f"WITH {gcte} SELECT count(*) FILTER (WHERE termination = 'timeout' AND result = 'loss'), "  # noqa: S608
+            "count(*) FILTER (WHERE termination = 'timeout' AND result = 'win'), "
+            "count(*) FILTER (WHERE result = 'loss') FROM g",
+            gparams,
+        )
+    )
     return {
-        "threshold": PRESSURE, "games": n_all, "games_with_clock": n_clock,
+        "threshold": PRESSURE,
+        "games": n_all,
+        "games_with_clock": n_clock,
         "phases": phases,
         "book": {"games": book[0], "avg_share_of_base": _round(book[1]), "avg_seconds_per_move": _round(book[2], 2)},
         "pressure": pr,
-        "time_trouble_games": {"with": {"games": trouble[0], "score": _round(trouble[1])},
-                               "without": {"games": trouble[2], "score": _round(trouble[3])}},
-        "timeouts": {"lost": flags[0], "won": flags[1], "losses": flags[2],
-                     "lost_share_of_losses": _round(flags[0] / flags[2]) if flags[2] else None},
+        "time_trouble_games": {
+            "with": {"games": trouble[0], "score": _round(trouble[1])},
+            "without": {"games": trouble[2], "score": _round(trouble[3])},
+        },
+        "timeouts": {
+            "lost": flags[0],
+            "won": flags[1],
+            "losses": flags[2],
+            "lost_share_of_losses": _round(flags[0] / flags[2]) if flags[2] else None,
+        },
     }

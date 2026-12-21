@@ -31,6 +31,13 @@ def ensure_local_user(url: str | None = None) -> uuid.UUID:
                     f"{wh_users.local_user_path()}; eine der beiden Angaben prüfen"
                 )
             return row.id
-        s.add(models.User(id=user.user_id, display_name=user.display_name, time_zone=user.time_zone,
-                          is_local=True, created_at=user.created_at))
+        s.add(
+            models.User(
+                id=user.user_id,
+                display_name=user.display_name,
+                time_zone=user.time_zone,
+                is_local=True,
+                created_at=user.created_at,
+            )
+        )
     return user.user_id

@@ -17,8 +17,9 @@ TS = sa.DateTime(timezone=True)  # Spalten vom Typ models.UTCDateTime
 
 
 def _fk_user(table: str) -> sa.ForeignKeyConstraint:
-    return sa.ForeignKeyConstraint(["user_id"], ["users.id"], name=op.f(f"fk_{table}_user_id_users"),
-                                   ondelete="CASCADE")
+    return sa.ForeignKeyConstraint(
+        ["user_id"], ["users.id"], name=op.f(f"fk_{table}_user_id_users"), ondelete="CASCADE"
+    )
 
 
 def upgrade() -> None:
@@ -35,8 +36,14 @@ def upgrade() -> None:
         sa.PrimaryKeyConstraint("id", name=op.f("pk_users")),
         sa.UniqueConstraint("email", name=op.f("uq_users_email")),
     )
-    op.create_index("uq_users_local", "users", ["is_local"], unique=True,
-                    sqlite_where=sa.text("is_local"), postgresql_where=sa.text("is_local"))
+    op.create_index(
+        "uq_users_local",
+        "users",
+        ["is_local"],
+        unique=True,
+        sqlite_where=sa.text("is_local"),
+        postgresql_where=sa.text("is_local"),
+    )
 
     op.create_table(
         "credentials",
@@ -62,8 +69,14 @@ def upgrade() -> None:
         sa.UniqueConstraint("credential_id", name=op.f("uq_credentials_credential_id")),
     )
     op.create_index(op.f("ix_credentials_user_id"), "credentials", ["user_id"])
-    op.create_index("uq_credentials_password", "credentials", ["user_id"], unique=True,
-                    sqlite_where=sa.text("kind = 'password'"), postgresql_where=sa.text("kind = 'password'"))
+    op.create_index(
+        "uq_credentials_password",
+        "credentials",
+        ["user_id"],
+        unique=True,
+        sqlite_where=sa.text("kind = 'password'"),
+        postgresql_where=sa.text("kind = 'password'"),
+    )
 
     op.create_table(
         "sessions",

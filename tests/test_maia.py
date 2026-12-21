@@ -9,7 +9,6 @@ from pathlib import Path
 import chess
 import pytest
 from fastapi.testclient import TestClient
-
 from opening_trainer import maia
 from opening_trainer.app import CONTENT_DIR, create_app
 
@@ -41,7 +40,7 @@ def fake_maia(monkeypatch, tmp_path):
         legal = sorted(m.uci() for m in board.legal_moves)
         weights = [0.5**i for i in range(len(legal))]
         total = sum(weights) + 0.1
-        probs = {u: w / total for u, w in zip(legal, weights)}
+        probs = {u: w / total for u, w in zip(legal, weights, strict=False)}
         probs["a1a8"] = 0.1 / total  # illegal, muss herausgefiltert werden
         return dict(sorted(probs.items(), key=lambda x: -x[1])), 0.42
 
@@ -188,9 +187,7 @@ def test_move_without_maia_is_503(client, no_maia):
 
 
 def test_move_with_maia(client, fake_maia):
-    r = client.post(
-        "/api/maia/move", json={"fen": fen_after(RUY), "elo": 1500, "elo_self": 1300, "temperature": 0}
-    )
+    r = client.post("/api/maia/move", json={"fen": fen_after(RUY), "elo": 1500, "elo_self": 1300, "temperature": 0})
     assert r.status_code == 200, r.text
     d = r.json()
     assert d["source"] == "maia"

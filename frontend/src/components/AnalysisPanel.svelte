@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { AnalysisBoard } from '../lib/analysis.svelte';
   import { de, lineText, pvToSan } from '../lib/chess';
-  import { engine, fmtScore } from '../lib/engine';
+  import { fmtScore } from '../lib/engine';
   import { progress, save } from '../lib/progress.svelte';
 
   let { ana, engineReady, engineFailed }: { ana: AnalysisBoard; engineReady: boolean; engineFailed: boolean } = $props();
@@ -19,7 +19,7 @@
 </script>
 
 <div class="moves" aria-label="Zugliste">
-  {#each ana.hist as san, i}
+  {#each ana.hist as san, i (i)}
     {#if label(i)}<b>{label(i)}</b>{/if}
     <button class="plain mv" class:on={i + 1 === ana.cur} class:side={ana.isOffLine(i)} onclick={() => ana.goto(i + 1)}>{de(san)}</button>
   {/each}
@@ -37,20 +37,26 @@
     {/if}
   </div>
   {#if ana.classification?.best}
-    <p class="msg">Stockfish hätte {de(ana.classification.best)} gespielt ({(ana.classification.loss / 100).toFixed(1).replace('.', ',')} Bauern Verlust).</p>
+    <p class="msg">
+      Stockfish hätte {de(ana.classification.best)} gespielt ({(ana.classification.loss / 100).toFixed(1).replace('.', ',')} Bauern Verlust).
+    </p>
   {/if}
 
   <div class="thr">
-    <button class="sm" onclick={() => ana.showThreat()} disabled={!ana.canThreat || ana.threatBusy}>{ana.threatBusy ? 'Rechnet …' : 'Was droht?'}</button>
+    <button class="sm" onclick={() => ana.showThreat()} disabled={!ana.canThreat || ana.threatBusy}>
+      {ana.threatBusy ? 'Rechnet …' : 'Was droht?'}
+    </button>
     {#if ana.threat}<span class="tt" class:real={ana.threat.real}>{ana.threat.text}</span>{/if}
   </div>
 
-  <label class="sw"><input type="checkbox" bind:checked={progress.settings.showEngine} onchange={save} /> Top-4-Züge von Stockfish anzeigen</label>
+  <label class="sw">
+    <input type="checkbox" bind:checked={progress.settings.showEngine} onchange={save} /> Top-4-Züge von Stockfish anzeigen
+  </label>
 
   {#if progress.settings.showEngine && r?.lines.length}
     <h3>Beste Züge für {turnName}</h3>
     <ol class="lines">
-      {#each r.lines.slice(0, 4) as l}
+      {#each r.lines.slice(0, 4) as l, li (li)}
         {@const ms = pvToSan(ana.fen, l.pv, 8)}
         {#if ms.length}
           <li>

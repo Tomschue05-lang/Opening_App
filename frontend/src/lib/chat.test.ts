@@ -6,7 +6,9 @@ describe('KI-Chat', () => {
   it('beschriftet die Stellung', () => {
     expect(positionLabel([])).toBe('Ausgangsstellung');
     expect(positionLabel(['e4'])).toBe('Stellung nach 1.e4');
-    expect(positionLabel(['e4', 'd6', 'd4', 'Nf6', 'Nc3', 'g6', 'f4', 'Bg7', 'Nf3', 'O-O', 'Bd3', 'Na6', 'O-O', 'Bg4'])).toBe('Stellung nach 7…Lg4');
+    expect(positionLabel(['e4', 'd6', 'd4', 'Nf6', 'Nc3', 'g6', 'f4', 'Bg7', 'Nf3', 'O-O', 'Bd3', 'Na6', 'O-O', 'Bg4'])).toBe(
+      'Stellung nach 7…Lg4',
+    );
   });
 
   it('macht Züge fett, Felder nicht', () => {
@@ -48,12 +50,28 @@ describe('KI-Chat', () => {
   });
 
   it('Nullzug: Seite wechselt, nicht im Schach', () => {
-    expect(nullMoveFen('rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1')).toBe('rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2');
+    expect(nullMoveFen('rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1')).toBe(
+      'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2',
+    );
     expect(nullMoveFen('rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3')).toBeNull();
   });
 
   it('Kommentar nur, solange die Stellung zur Linie gehört', () => {
-    const v = { id: 'x', opening: 'o', title: 'T', group: '', side: 'b', intro: 'I', start: 0, draft: false, summary: { why: '', my_ideas: [], opponent_ideas: [], continuation: '' }, moves: [{ san: 'e4', comment: 'Zentrum' }, { san: 'd6', comment: 'Pirc' }] } as never;
+    const v = {
+      id: 'x',
+      opening: 'o',
+      title: 'T',
+      group: '',
+      side: 'b',
+      intro: 'I',
+      start: 0,
+      draft: false,
+      summary: { why: '', my_ideas: [], opponent_ideas: [], continuation: '' },
+      moves: [
+        { san: 'e4', comment: 'Zentrum' },
+        { san: 'd6', comment: 'Pirc' },
+      ],
+    } as never;
     const base = { fen: 'x', side: 'b' as const, mode: 'analysis' as const, phase: 'done' as const, mixed: false, variation: v };
     expect(chatContext({ ...base, moves: ['e4'] }).comment).toBe('Zentrum');
     const off = chatContext({ ...base, moves: ['d4'] });
@@ -62,15 +80,44 @@ describe('KI-Chat', () => {
   });
 
   it('Wiederholen: Linie geheim, kein Opening, keine Variation, keine Texte', () => {
-    const v = { id: 'x', opening: 'o', title: 'Geheim', group: '', side: 'b', intro: 'I', start: 0, draft: false, summary: { why: 'W', my_ideas: ['a'], opponent_ideas: [], continuation: '' }, moves: [{ san: 'e4', comment: 'Zentrum' }] } as never;
-    const c = chatContext({ fen: 'x', side: 'b', moves: ['e4'], mode: 'train', phase: 'play', mixed: false, opening: 'Pirc', variation: v, hideLine: true });
+    const v = {
+      id: 'x',
+      opening: 'o',
+      title: 'Geheim',
+      group: '',
+      side: 'b',
+      intro: 'I',
+      start: 0,
+      draft: false,
+      summary: { why: 'W', my_ideas: ['a'], opponent_ideas: [], continuation: '' },
+      moves: [{ san: 'e4', comment: 'Zentrum' }],
+    } as never;
+    const c = chatContext({
+      fen: 'x',
+      side: 'b',
+      moves: ['e4'],
+      mode: 'train',
+      phase: 'play',
+      mixed: false,
+      opening: 'Pirc',
+      variation: v,
+      hideLine: true,
+    });
     expect(c).toMatchObject({ opening: '', variation: '', intro: '', summary: null, comment: '', off_line: false });
     expect(JSON.stringify(c)).not.toMatch(/Pirc|Geheim|Zentrum/);
-    expect(chatContext({ fen: 'x', side: 'b', moves: ['e4'], mode: 'train', phase: 'play', mixed: false, opening: 'Pirc', variation: v }).opening).toBe('Pirc');
+    expect(
+      chatContext({ fen: 'x', side: 'b', moves: ['e4'], mode: 'train', phase: 'play', mixed: false, opening: 'Pirc', variation: v })
+        .opening,
+    ).toBe('Pirc');
   });
 
   it('wählt den Anbieter: gemerkt, sonst lokal, sonst Claude', () => {
-    const st = (o: boolean, c: boolean) => ({ providers: { ollama: { available: o, model: '', reason: '', install: [] }, claude: { available: c, model: '', reason: '', install: [] } } });
+    const st = (o: boolean, c: boolean) => ({
+      providers: {
+        ollama: { available: o, model: '', reason: '', install: [] },
+        claude: { available: c, model: '', reason: '', install: [] },
+      },
+    });
     expect(pickProvider(st(true, true), 'claude')).toBe('claude');
     expect(pickProvider(st(true, true), null)).toBe('ollama');
     expect(pickProvider(st(false, true), 'ollama')).toBe('claude');

@@ -2,8 +2,17 @@ import { describe, expect, it } from 'vitest';
 import { tacticText, toAnalysisGame, type GameDetail } from './analysis-remote';
 
 const d: GameDetail = {
-  game_key: 'chesscom:g1', date: '2020-03-01', color: 'b', result: 'loss', my_rating: 1500, opp_rating: 1400,
-  time_class: 'blitz', opening: 'Pirc Defense', book_exit_move: 5, url: null, platform: 'chesscom',
+  game_key: 'chesscom:g1',
+  date: '2020-03-01',
+  color: 'b',
+  result: 'loss',
+  my_rating: 1500,
+  opp_rating: 1400,
+  time_class: 'blitz',
+  opening: 'Pirc Defense',
+  book_exit_move: 5,
+  url: null,
+  platform: 'chesscom',
   moves: [
     { ply: 0, color: 'w', by_me: false, san: 'e4', uci: 'e2e4' },
     { ply: 1, color: 'b', by_me: true, san: 'd6', uci: 'd7d6' },
@@ -31,7 +40,12 @@ describe('toAnalysisGame', () => {
 describe('tacticText', () => {
   it('knapp und je Richtung', () => {
     expect(tacticText(undefined)).toBe('');
-    expect(tacticText([{ motif: 'pin', kind: 'allowed' }, { motif: 'fork', kind: 'missed' }])).toBe('Zugelassen: Fesselung · Verpasst: Gabel');
+    expect(
+      tacticText([
+        { motif: 'pin', kind: 'allowed' },
+        { motif: 'fork', kind: 'missed' },
+      ]),
+    ).toBe('Zugelassen: Fesselung · Verpasst: Gabel');
     expect(tacticText([{ motif: 'zzz', kind: 'missed' }])).toBe('Verpasst: zzz');
   });
 });

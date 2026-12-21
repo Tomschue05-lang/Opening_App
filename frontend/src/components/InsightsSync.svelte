@@ -29,11 +29,18 @@
     const n = name.trim();
     error = '';
     status = null;
-    if (!CC_NAME_RE.test(n)) return (error = 'Der chess.com-Name ist ungültig.');
+    if (!CC_NAME_RE.test(n)) {
+      error = 'Der chess.com-Name ist ungültig.';
+      return;
+    }
     busy = true;
     try {
       status = await insightsApi.chesscomSync(n);
-      const out = await pollSync(() => insightsApi.chesscomStatus(n), (s) => (status = s), { sleep, stop: () => dead });
+      const out = await pollSync(
+        () => insightsApi.chesscomStatus(n),
+        (s) => (status = s),
+        { sleep, stop: () => dead },
+      );
       if (out?.kind === 'error') error = out.message;
       else if (out?.kind === 'done') onimported();
     } catch (e2) {
@@ -48,11 +55,21 @@
 <form class="src" onsubmit={start}>
   <label for="ins-cc">chess.com</label>
   <div class="line">
-    <input id="ins-cc" bind:value={name} oninput={() => (typed = true)} placeholder="chess.com-Name" autocomplete="off" spellcheck="false" disabled={busy} />
+    <input
+      id="ins-cc"
+      bind:value={name}
+      oninput={() => (typed = true)}
+      placeholder="chess.com-Name"
+      autocomplete="off"
+      spellcheck="false"
+      disabled={busy}
+    />
     <button class="pri" disabled={busy || !name.trim()}>{busy ? 'Lädt …' : 'Abrufen'}</button>
   </div>
   {#if busy && pct !== null}
-    <div class="bar" role="progressbar" aria-label="Fortschritt chess.com" aria-valuemin="0" aria-valuemax="100" aria-valuenow={pct}><i style:width="{pct}%"></i></div>
+    <div class="bar" role="progressbar" aria-label="Fortschritt chess.com" aria-valuemin="0" aria-valuemax="100" aria-valuenow={pct}>
+      <i style:width="{pct}%"></i>
+    </div>
   {/if}
   <p class="msg" role="status">{error ? '' : status ? syncLabel(status) : ''}</p>
   {#if error}<p class="err" role="alert">{error}</p>{/if}

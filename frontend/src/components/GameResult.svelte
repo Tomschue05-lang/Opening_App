@@ -15,7 +15,11 @@
   const sign = (n: number) => (n > 0 ? '+' : n < 0 ? '−' : '±');
   const pct = (x: number) => `${Math.round(x * 100)} %`;
   const pawns = $derived(
-    b.mate ? (b.mate > 0 ? 'Matt für dich' : 'Matt gegen dich') : `${b.cpEnd >= 0 ? '+' : '−'}${(Math.abs(b.cpEnd) / 100).toFixed(1).replace('.', ',')}`,
+    b.mate
+      ? b.mate > 0
+        ? 'Matt für dich'
+        : 'Matt gegen dich'
+      : `${b.cpEnd >= 0 ? '+' : '−'}${(Math.abs(b.cpEnd) / 100).toFixed(1).replace('.', ',')}`,
   );
   const rows = $derived([
     { k: 'Stellung am Ende', v: b.mate ? `${pawns}` : `${pawns} (${pct(b.P)})` },
@@ -29,7 +33,8 @@
     if (b.theoryEnd == null) return 'Theorie bis zum Schluss nicht verlassen';
     const who = b.deviatedBy === 'me' ? 'du' : b.deviatedBy === 'opponent' ? 'Gegner' : '';
     const mv = b.leavingMove ? `${moveNo(b.theoryEnd)}${de(b.leavingMove)}` : `Halbzug ${b.theoryEnd + 1}`;
-    return `Theorie verlassen mit ${mv}${who ? ` (${who})` : ''}`;
+    const by = who ? ` (${who})` : '';
+    return `Theorie verlassen mit ${mv}${by}`;
   });
 
   // Zahl zählt hoch; bei reduzierter Bewegung sofort fertig.
@@ -59,36 +64,93 @@
   </div>
   {#if result.perOpening}
     <p class="open">
-      {openingName ?? result.perOpening.id}: {sign(result.perOpening.delta)}{Math.abs(result.perOpening.delta)}, jetzt {result.perOpening.newRating}
+      {openingName ?? result.perOpening.id}: {sign(result.perOpening.delta)}{Math.abs(result.perOpening.delta)}, jetzt {result.perOpening
+        .newRating}
     </p>
   {/if}
   <dl>
-    {#each rows as r}
-      <div><dt>{r.k}</dt><dd>{r.v}</dd></div>
+    {#each rows as r (r.k)}
+      <div>
+        <dt>{r.k}</dt>
+        <dd>{r.v}</dd>
+      </div>
     {/each}
   </dl>
   <p class="theory">{leaving}</p>
   {#if onAnalyse || onAgain || onSettings}
-  <div class="acts">
-    {#if onAnalyse}<button class="pri" onclick={onAnalyse}>Zur Analyse</button>{/if}
-    {#if onAgain}<button onclick={onAgain}>Nochmal</button>{/if}
-    {#if onSettings}<button onclick={onSettings}>Einstellungen</button>{/if}
-  </div>
+    <div class="acts">
+      {#if onAnalyse}<button class="pri" onclick={onAnalyse}>Zur Analyse</button>{/if}
+      {#if onAgain}<button onclick={onAgain}>Nochmal</button>{/if}
+      {#if onSettings}<button onclick={onSettings}>Einstellungen</button>{/if}
+    </div>
   {/if}
 </section>
 
 <style>
-  .gr { display: flex; flex-direction: column; gap: 0.875rem; min-width: 0; }
-  .big { display: flex; align-items: baseline; gap: var(--s-4); flex-wrap: wrap; color: var(--mute); }
-  .num { font-family: var(--font-head); font-weight: 800; font-size: 2.5rem; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ink); }
-  .up .num { color: var(--good); }
-  .down .num { color: var(--bad); }
-  .elo { font-weight: 600; }
-  .open { margin: 0; color: var(--mute); font-size: var(--t-base); }
-  dl { margin: 0; display: flex; flex-direction: column; }
-  dl div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--s-1) var(--s-4); padding: var(--s-2) 0; border-top: 1px solid var(--line); }
-  dt { color: var(--mute); }
-  dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
-  .theory { margin: 0; font-weight: 600; }
-  .acts { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .gr {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    min-width: 0;
+  }
+  .big {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-4);
+    flex-wrap: wrap;
+    color: var(--mute);
+  }
+  .num {
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: 2.5rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .up .num {
+    color: var(--good);
+  }
+  .down .num {
+    color: var(--bad);
+  }
+  .elo {
+    font-weight: 600;
+  }
+  .open {
+    margin: 0;
+    color: var(--mute);
+    font-size: var(--t-base);
+  }
+  dl {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-4);
+    padding: var(--s-2) 0;
+    border-top: 1px solid var(--line);
+  }
+  dt {
+    color: var(--mute);
+  }
+  dd {
+    margin: 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .theory {
+    margin: 0;
+    font-weight: 600;
+  }
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+  }
 </style>

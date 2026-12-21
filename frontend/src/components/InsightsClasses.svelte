@@ -86,15 +86,37 @@
     font-variant-numeric: tabular-nums;
   }
   /* Farben nur aus app.css; Abstufungen per color-mix, damit hell und dunkel passen */
-  .c-book { background: var(--mute); }
-  .c-brilliant { background: var(--ice); }
-  .c-critical { background: color-mix(in srgb, var(--ice) 55%, var(--acc)); }
-  .c-only_move { background: var(--acc); }
-  .c-best { background: var(--good); }
-  .c-excellent { background: color-mix(in srgb, var(--good) 60%, var(--bg)); }
-  .c-good { background: color-mix(in srgb, var(--good) 35%, var(--bg)); }
-  .c-inaccuracy { background: var(--warn); }
-  .c-mistake { background: var(--flame); }
-  .c-blunder { background: var(--bad); }
-  .c-missed { background: color-mix(in srgb, var(--bad) 55%, var(--bg)); }
+  .c-book {
+    background: var(--mute);
+  }
+  .c-brilliant {
+    background: var(--ice);
+  }
+  .c-critical {
+    background: color-mix(in srgb, var(--ice) 55%, var(--acc));
+  }
+  .c-only_move {
+    background: var(--acc);
+  }
+  .c-best {
+    background: var(--good);
+  }
+  .c-excellent {
+    background: color-mix(in srgb, var(--good) 60%, var(--bg));
+  }
+  .c-good {
+    background: color-mix(in srgb, var(--good) 35%, var(--bg));
+  }
+  .c-inaccuracy {
+    background: var(--warn);
+  }
+  .c-mistake {
+    background: var(--flame);
+  }
+  .c-blunder {
+    background: var(--bad);
+  }
+  .c-missed {
+    background: color-mix(in srgb, var(--bad) 55%, var(--bg));
+  }
 </style>

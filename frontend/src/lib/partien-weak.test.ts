@@ -7,10 +7,22 @@ const NOW = new Date(2026, 11, 20, 12);
 const known = (o: string, v: string) => o === 'pirc' && v !== 'weg';
 const day = (back: number) => today(new Date(2026, 11, 20 - back));
 
-function game(id: string, over: Partial<ChesscomGame> = {}, left: Partial<NonNullable<ChesscomGame['left_repertoire_at']>> | null = {}): ChesscomGame {
+function game(
+  id: string,
+  over: Partial<ChesscomGame> = {},
+  left: Partial<NonNullable<ChesscomGame['left_repertoire_at']>> | null = {},
+): ChesscomGame {
   return {
-    id, date: day(2), side: 'b', opponent: { name: 'Fantasia', rating: 1200 }, result: 'loss', time_class: 'blitz', moves: [], url: '',
-    opening: { id: 'pirc', name: 'Pirc', in_repertoire: true }, theory_end: 6,
+    id,
+    date: day(2),
+    side: 'b',
+    opponent: { name: 'Fantasia', rating: 1200 },
+    result: 'loss',
+    time_class: 'blitz',
+    moves: [],
+    url: '',
+    opening: { id: 'pirc', name: 'Pirc', in_repertoire: true },
+    theory_end: 6,
     left_repertoire_at: left === null ? undefined : { ply: 6, played: 'Lc4', expected: 'Sf3', by: 'me', variation: 'klassisch', ...left },
     ...over,
   };
@@ -43,7 +55,13 @@ describe('partien-weak', () => {
 
   it('nur eigene Abweichungen mit bekannter Variation', () => {
     const s = defaultStore();
-    const gs = [game('g', {}, { by: 'opponent' }), game('h', {}, { variation: undefined }), game('i', {}, { variation: 'weg' }), game('j', {}, null), game('k', { opening: { name: 'x', in_repertoire: false } })];
+    const gs = [
+      game('g', {}, { by: 'opponent' }),
+      game('h', {}, { variation: undefined }),
+      game('i', {}, { variation: 'weg' }),
+      game('j', {}, null),
+      game('k', { opening: { name: 'x', in_repertoire: false } }),
+    ];
     expect(bookPartienWeak(s, gs, known, NOW)).toBe(0);
     expect(s.variations).toEqual({});
     expect(s.bookedGames).toEqual([]);
@@ -63,7 +81,7 @@ describe('partien-weak', () => {
     const s = defaultStore();
     s.bookedGames = Array.from({ length: MAX_BOOKED }, (_, i) => `x${i}`);
     bookPartienWeak(s, [game('neu')], known, NOW);
-    expect(s.bookedGames.length).toBe(MAX_BOOKED);
+    expect(s.bookedGames).toHaveLength(MAX_BOOKED);
     expect(s.bookedGames.at(-1)).toBe('neu');
     const old = normalize({ v: 2, variations: {}, settings: {} });
     expect(old.bookedGames).toEqual([]);

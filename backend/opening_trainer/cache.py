@@ -6,8 +6,9 @@ from __future__ import annotations
 import json
 import threading
 from collections import OrderedDict
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from .content import Issue, load_all
 
@@ -69,7 +70,9 @@ class ContentCache:
                 hit = json.dumps(build(*self._data), ensure_ascii=False, separators=(",", ":")).encode()  # type: ignore[misc]
                 self._responses[key] = hit
                 self._response_bytes += len(hit)
-                while len(self._responses) > 1 and (len(self._responses) > MAX_RESPONSES or self._response_bytes > MAX_RESPONSE_BYTES):
+                while len(self._responses) > 1 and (
+                    len(self._responses) > MAX_RESPONSES or self._response_bytes > MAX_RESPONSE_BYTES
+                ):
                     _, old = self._responses.popitem(last=False)
                     self._response_bytes -= len(old)
             else:

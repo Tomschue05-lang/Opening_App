@@ -78,9 +78,7 @@
     if (!q || busy || !provider) return;
     const c = { ...ctx };
     const p = provider;
-    const history = msgs
-      .filter((m) => m.content.trim())
-      .map((m) => ({ role: m.role, content: m.content, label: m.label }));
+    const history = msgs.filter((m) => m.content.trim()).map((m) => ({ role: m.role, content: m.content, label: m.label }));
     msgs.push({ role: 'user', content: q, label: c.label });
     msgs.push({ role: 'assistant', content: '', provider: p });
     const a = msgs[msgs.length - 1];
@@ -95,14 +93,18 @@
       const engine = await engineFacts(c.fen, { moves: !spoilerFree(c), threat: !spoilerFree(c) || learnerToMove, reuse, signal });
       if (signal.aborted) throw new DOMException('abgebrochen', 'AbortError');
       busy = 'llm';
-      await chatApi.ask({ messages: [...history, { role: 'user', content: q, label: c.label }], context: { ...c, engine }, provider: p }, signal, (e) => {
-        if (e.delta) {
-          const stick = nearBottom();
-          a.content += e.delta;
-          if (stick) scrollDown(true);
-        }
-        if (e.error) a.error = e.error;
-      });
+      await chatApi.ask(
+        { messages: [...history, { role: 'user', content: q, label: c.label }], context: { ...c, engine }, provider: p },
+        signal,
+        (e) => {
+          if (e.delta) {
+            const stick = nearBottom();
+            a.content += e.delta;
+            if (stick) scrollDown(true);
+          }
+          if (e.error) a.error = e.error;
+        },
+      );
     } catch (e) {
       if ((e as Error).name === 'AbortError') a.stopped = true;
       else a.error = `Die KI hat nicht geantwortet: ${(e as Error).message}`;
@@ -134,8 +136,10 @@
       <label class="pick">
         <span class="vh">Modell</span>
         <select value={provider} onchange={(e) => choose(e.currentTarget.value as ChatProvider)} disabled={!!busy}>
-          {#each PROVIDERS as p}
-            <option value={p} disabled={!status.providers[p]?.available}>{providerLabel(p, status.providers[p]?.model ?? '')}{status.providers[p]?.available ? '' : ' (nicht eingerichtet)'}</option>
+          {#each PROVIDERS as p (p)}
+            <option value={p} disabled={!status.providers[p]?.available}>
+              {providerLabel(p, status.providers[p]?.model ?? '')}{status.providers[p]?.available ? '' : ' (nicht eingerichtet)'}
+            </option>
           {/each}
         </select>
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5" /></svg>
@@ -154,13 +158,15 @@
     {:else if !any}
       <div class="calm">
         <p class="lead">Der KI-Chat braucht ein Sprachmodell.</p>
-        {#each PROVIDERS as p}
+        {#each PROVIDERS as p (p)}
           {@const s = status.providers[p]}
           <div class="setup">
             <p><b>{providerLabel(p, s.model)}</b><br /><span class="mute">{s.reason}</span></p>
             {#if s.install.length}
               <ul class="cmds">
-                {#each s.install as c}<li>{#if c.startsWith('oder ')}<span class="mute">oder</span> <code>{c.slice(5)}</code>{:else}<code>{c}</code>{/if}</li>{/each}
+                {#each s.install as c (c)}<li>
+                    {#if c.startsWith('oder ')}<span class="mute">oder</span> <code>{c.slice(5)}</code>{:else}<code>{c}</code>{/if}
+                  </li>{/each}
               </ul>
             {/if}
           </div>
@@ -172,18 +178,20 @@
         <p class="lead">Frag zur Stellung auf dem Brett.</p>
         <p class="note">Stockfish rechnet, die KI erklärt.{hide ? ' Solange du die Linie spielst, verrät sie deine Züge nicht.' : ''}</p>
         <div class="sugg">
-          {#each SUGGESTIONS as s}<button class="sm" onclick={() => send(s)}>{s}</button>{/each}
+          {#each SUGGESTIONS as s (s)}<button class="sm" onclick={() => send(s)}>{s}</button>{/each}
         </div>
-        {#each missing as p}
+        {#each missing as p (p)}
           {@const s = status.providers[p]}
           <p class="note small">
             {providerLabel(p, s.model)}: {s.reason}
-            {#each s.install as c, i}{i ? ' ' : ''}{#if c.startsWith('oder ')}oder <code>{c.slice(5)}</code>{:else}<code>{c}</code>{/if}{/each}
+            {#each s.install as c, i (i)}{i ? ' ' : ''}{#if c.startsWith('oder ')}oder <code>{c.slice(5)}</code>{:else}<code>
+                  {c}
+                </code>{/if}{/each}
           </p>
         {/each}
       </div>
     {:else}
-      {#each msgs as m}
+      {#each msgs as m, mi (mi)}
         {#if m.role === 'user'}
           <div class="q">
             <span class="pos">{m.label}</span>
@@ -191,9 +199,13 @@
           </div>
         {:else}
           <div class="a">
+            <!-- renderAnswer maskiert alles HTML (chat.test.ts prüft das), nur eigene Tags bleiben -->
+            <!-- eslint-disable-next-line svelte/no-at-html-tags -->
             {#if m.content}<div class="md">{@html renderAnswer(m.content)}</div>{/if}
             {#if pending(m)}
-              <p class="note wait"><span class="dot" aria-hidden="true"></span>{busy === 'engine' ? 'Stockfish rechnet …' : 'Die KI schreibt …'}</p>
+              <p class="note wait">
+                <span class="dot" aria-hidden="true"></span>{busy === 'engine' ? 'Stockfish rechnet …' : 'Die KI schreibt …'}
+              </p>
             {/if}
             {#if m.stopped}<p class="note">Abgebrochen.</p>{/if}
             {#if m.error}<p class="note">{m.error}</p>{/if}
@@ -204,7 +216,13 @@
   </div>
 
   {#if any && provider}
-    <form class="ask" onsubmit={(e) => { e.preventDefault(); send(input); }}>
+    <form
+      class="ask"
+      onsubmit={(e) => {
+        e.preventDefault();
+        send(input);
+      }}
+    >
       <p class="pos">{ctx.label}</p>
       <div class="row">
         <textarea bind:value={input} rows="1" placeholder="Deine Frage …" aria-label="Frage an die KI" {onkeydown}></textarea>

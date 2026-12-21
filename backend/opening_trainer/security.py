@@ -111,7 +111,13 @@ class BodyLimitMiddleware:
     @staticmethod
     async def _reject(send, limit: int) -> None:
         body = json.dumps({"detail": f"Anfrage zu groß (über {limit // 1024} KB)"}, ensure_ascii=False).encode()
-        await send({"type": "http.response.start", "status": 413, "headers": [(b"content-type", b"application/json"), (b"content-length", str(len(body)).encode())]})
+        await send(
+            {
+                "type": "http.response.start",
+                "status": 413,
+                "headers": [(b"content-type", b"application/json"), (b"content-length", str(len(body)).encode())],
+            }
+        )
         await send({"type": "http.response.body", "body": body})
 
 
@@ -123,7 +129,7 @@ _INLINE_SCRIPT = re.compile(r"<script(?![^>]*\bsrc=)(?![^>]*type=[\"']module)[^>
 
 
 def inline_script_hashes(index_html: Path) -> list[str]:
-    """CSP-Hashes der Inline-Skripte der gebauten ``index.html`` (Theme-Skript), damit kein ``unsafe-inline`` nötig ist."""
+    """CSP-Hashes der Inline-Skripte der gebauten ``index.html`` (Theme-Skript), damit ``unsafe-inline`` entfällt."""
     try:
         html = index_html.read_text(encoding="utf-8")
     except OSError:
@@ -143,21 +149,23 @@ def content_security_policy(script_hashes: list[str] | None = None) -> str:
       (chess.com und Lichess laufen über das Backend); ``media-src``: Sounds und Web-Audio-Puffer.
     """
     scripts = " ".join(["'self'", "'wasm-unsafe-eval'", *(script_hashes or [])])
-    return "; ".join([
-        "default-src 'none'",
-        f"script-src {scripts}",
-        "style-src 'self' 'unsafe-inline'",
-        "img-src 'self' data:",
-        "font-src 'self'",
-        "connect-src 'self'",
-        "media-src 'self' blob:",
-        "worker-src 'self' blob:",
-        "manifest-src 'self'",
-        "base-uri 'none'",
-        "form-action 'self'",
-        "frame-ancestors 'none'",
-        "object-src 'none'",
-    ])
+    return "; ".join(
+        [
+            "default-src 'none'",
+            f"script-src {scripts}",
+            "style-src 'self' 'unsafe-inline'",
+            "img-src 'self' data:",
+            "font-src 'self'",
+            "connect-src 'self'",
+            "media-src 'self' blob:",
+            "worker-src 'self' blob:",
+            "manifest-src 'self'",
+            "base-uri 'none'",
+            "form-action 'self'",
+            "frame-ancestors 'none'",
+            "object-src 'none'",
+        ]
+    )
 
 
 STATIC_HEADERS = {
@@ -188,7 +196,9 @@ class SecurityHeadersMiddleware:
         async def send_with_headers(msg):
             if msg["type"] == "http.response.start":
                 present = {k.lower() for k, _ in msg.get("headers", [])}
-                extra = [(k.encode(), v.encode()) for k, v in security_headers(self.csp).items() if k.encode() not in present]
+                extra = [
+                    (k.encode(), v.encode()) for k, v in security_headers(self.csp).items() if k.encode() not in present
+                ]
                 msg = {**msg, "headers": [*msg.get("headers", []), *extra]}
             await send(msg)
 
@@ -226,8 +236,11 @@ def install(app: FastAPI, frontend_dist: Path | None = None) -> None:
 
     @app.exception_handler(RequestValidationError)
     async def validation_error(_request: Request, exc: RequestValidationError):
-        # ohne die Eingabewerte: NaN/Inf ließen sich nicht als JSON ausgeben, und eingesandter Text wird nicht zurückgespiegelt
-        errors = [{"loc": list(e.get("loc", ())), "msg": e.get("msg", ""), "type": e.get("type", "")} for e in exc.errors()]
+        # ohne die Eingabewerte: NaN/Inf ließen sich nicht als JSON ausgeben,
+        # und eingesandter Text wird nicht zurückgespiegelt
+        errors = [
+            {"loc": list(e.get("loc", ())), "msg": e.get("msg", ""), "type": e.get("type", "")} for e in exc.errors()
+        ]
         return JSONResponse({"detail": errors}, status_code=422)
 
     @app.exception_handler(Exception)
@@ -235,8 +248,13 @@ def install(app: FastAPI, frontend_dist: Path | None = None) -> None:
         # P1: keine Interna nach außen; Fehler-ID verbindet Antwort und Log (Pfad ohne Query, keine Eingaben)
         error_id = uuid.uuid4().hex[:12]
         log.error("Unbehandelte Ausnahme %s bei %s %s", error_id, request.method, request.url.path, exc_info=exc)
-        body = {"type": "about:blank", "title": "Interner Fehler", "status": 500,
-                "detail": f"Interner Fehler, Code {error_id}", "error_id": error_id}
+        body = {
+            "type": "about:blank",
+            "title": "Interner Fehler",
+            "status": 500,
+            "detail": f"Interner Fehler, Code {error_id}",
+            "error_id": error_id,
+        }
         return JSONResponse(body, status_code=500, media_type="application/problem+json", headers=security_headers(csp))
 
     # zuletzt hinzugefügt = äußerste Schicht: der Host wird vor allem anderen geprüft

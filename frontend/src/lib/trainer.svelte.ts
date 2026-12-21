@@ -3,7 +3,7 @@
 import { pickBranch } from './branch-pick';
 import { Chess } from 'chess.js';
 import type { Key } from '@lichess-org/chessground/types';
-import type { ArrowKind, Side, TreeNode } from './api';
+import type { Side, TreeNode } from './api';
 import { de, moveNo, promotionFor, START_FEN, tryMove } from './chess';
 import { KIND_COLOR, type Badge, type Shape } from './shapes';
 
@@ -156,7 +156,6 @@ export class Trainer {
     return this.played.filter((p) => !p.pre && p.color === this.side).length;
   }
 
-
   destroy() {
     clearTimeout(this.timer);
   }
@@ -196,7 +195,8 @@ export class Trainer {
     }
     let text: string;
     if (alt?.comment) text = alt.comment;
-    else if (alt?.verdict === 'ok') text = `${de(m.san)} ist auch spielbar, aber in dieser Linie lernst du einen anderen Zug. Versuch es noch einmal.`;
+    else if (alt?.verdict === 'ok')
+      text = `${de(m.san)} ist auch spielbar, aber in dieser Linie lernst du einen anderen Zug. Versuch es noch einmal.`;
     else text = 'Denk an den Plan dieses Systems und versuch es noch einmal. Mit „Tipp“ bekommst du Hilfe.';
     this.feedback = { kind: 'bad', title: `${de(m.san)} ist nicht der Zug dieser Linie.`, text };
     this.shapes = [

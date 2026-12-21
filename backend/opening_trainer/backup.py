@@ -31,6 +31,7 @@ from pathlib import Path
 import duckdb
 
 from . import progress_store
+from .warehouse.db import fetch_row
 
 MANIFEST = "manifest.json"
 PREFIX = "opening-trainer-backup-"
@@ -96,8 +97,12 @@ def _sqlite_info(path: Path) -> dict:
     """Schema-Version (alembic_version oder user_version) und Zeilen je Tabelle."""
     con = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
     try:
-        tables = [r[0] for r in con.execute(
-            "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name")]
+        tables = [
+            r[0]
+            for r in con.execute(
+                "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
+            )
+        ]
         counts = {t: con.execute(f'SELECT count(*) FROM "{t}"').fetchone()[0] for t in tables}  # noqa: S608
         schema: str
         if "alembic_version" in tables:
@@ -121,19 +126,23 @@ def _duckdb_info(path: Path) -> dict:
     except duckdb.Error as e:
         raise BackupError(f"{path.name}: keine lesbare DuckDB-Datenbank ({e})") from e
     try:
-        names = [r[0] for r in con.execute(
-            "SELECT table_name FROM information_schema.tables WHERE table_schema='main' ORDER BY 1").fetchall()]
-        counts = {t: con.execute(f'SELECT count(*) FROM "{t}"').fetchone()[0] for t in names}  # noqa: S608, E501
+        names = [
+            r[0]
+            for r in con.execute(
+                "SELECT table_name FROM information_schema.tables WHERE table_schema='main' ORDER BY 1"
+            ).fetchall()
+        ]
+        counts = {t: fetch_row(con.execute(f'SELECT count(*) FROM "{t}"'))[0] for t in names}  # noqa: S608, E501
         schema = "unbekannt"
         if "schema_version" in names:
-            v = con.execute("SELECT coalesce(max(version), 0) FROM schema_version").fetchone()[0]
+            v = fetch_row(con.execute("SELECT coalesce(max(version), 0) FROM schema_version"))[0]
             schema = f"schema_version:{v}"
         return {"schema": schema, "tables": counts}
     finally:
         con.close()
 
 
-def _info(path: Path, kind: str) -> dict:
+def _info(path: Path, kind: str | None) -> dict:
     if kind == "sqlite":
         return _sqlite_info(path)
     if kind == "duckdb":
@@ -183,8 +192,9 @@ def _copy_duckdb(src: Path, dst: Path, warehouse=None) -> None:
         con.close()
 
 
-def create_backup(out: Path | None = None, *, data: Path | None = None, keep: int | None = None,
-                  prefix: str = PREFIX, warehouse=None) -> Path:
+def create_backup(
+    out: Path | None = None, *, data: Path | None = None, keep: int | None = None, prefix: str = PREFIX, warehouse=None
+) -> Path:
     """Legt ein Archiv in ``out`` an (Standard ``<data>/backups``) und gibt seinen Pfad zurück."""
     data = Path(data or progress_store.data_dir())
     out = Path(out) if out else data / "backups"
@@ -262,8 +272,8 @@ def _safe_extract(archive: Path, dest: Path) -> dict:
         raise BackupError("Archiv ohne gültiges manifest.json.") from e
     if manifest.get("format") != FORMAT or not isinstance(manifest.get("files"), list):
         raise BackupError("Unbekanntes Archivformat.")
-    for e in manifest["files"]:
-        n = e.get("name", "")
+    for entry in manifest["files"]:
+        n = entry.get("name", "")
         if not n or n != Path(n).name or n in (".", ".."):
             raise BackupError(f"Manifest enthält einen unzulässigen Namen: {n!r}")
     return manifest
@@ -294,8 +304,9 @@ def verify_backup(archive: Path) -> VerifyResult:
             if info["tables"] != e.get("tables", {}):
                 raise BackupError(f"{e['name']}: Zeilenzahlen weichen vom Manifest ab.")
             rows = sum(info["tables"].values())
-            lines.append(f"{e['name']}: ok ({e['kind']}, Schema {info['schema']}, "
-                         f"{len(info['tables'])} Tabellen, {rows} Zeilen)")
+            lines.append(
+                f"{e['name']}: ok ({e['kind']}, Schema {info['schema']}, {len(info['tables'])} Tabellen, {rows} Zeilen)"
+            )
         return VerifyResult(manifest, lines)
 
 

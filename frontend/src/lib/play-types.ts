@@ -31,7 +31,7 @@ export interface FinishedGame {
 }
 
 /** Antwort von POST /api/book/line */
-export interface BookPly {
+interface BookPly {
   in_book: boolean;
   in_repertoire: boolean;
   name: string;

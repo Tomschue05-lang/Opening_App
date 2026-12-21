@@ -2,7 +2,21 @@
   // Tab „Taktik“ (L13): Motive, die ich verpasst oder zugelassen habe (L6), und Endspiele je Typ (L7).
   // Beides braucht die Engine-Analyse; ohne sie ein Hinweis mit Link zum Tab „Engine-Analyse“.
   import type { InsightFilters } from '../lib/insights-filters';
-  import { barWidth, endgameLabel, endgameRows, fmtPer100, fmtPoints, fmtRate, maxPer100, motifRows, patternsApi, trend, TREND_MARK, type EndgamesResponse, type TacticsResponse } from '../lib/insights-patterns';
+  import {
+    barWidth,
+    endgameLabel,
+    endgameRows,
+    fmtPer100,
+    fmtPoints,
+    fmtRate,
+    maxPer100,
+    motifRows,
+    patternsApi,
+    trend,
+    TREND_MARK,
+    type EndgamesResponse,
+    type TacticsResponse,
+  } from '../lib/insights-patterns';
   import { fmtPct } from '../lib/insights-core';
   import InsightsLoad from './InsightsLoad.svelte';
   import StatTable, { type Cell } from './StatTable.svelte';
@@ -15,16 +29,28 @@
     return { missed, allowed, max: maxPer100(missed, allowed) };
   };
   const diff = (d: number | null): Cell => ({ t: fmtPoints(d), tone: trend(d), mark: TREND_MARK[trend(d)] });
-  const rate = (r: { n: number; rate: number | null; low_n: boolean }): Cell => ({ t: fmtRate(r), sub: r.n ? `n ${r.n}${r.low_n ? ', wenige' : ''}` : undefined });
+  const rate = (r: { n: number; rate: number | null; low_n: boolean }): Cell => ({
+    t: fmtRate(r),
+    sub: r.n ? `n ${r.n}${r.low_n ? ', wenige' : ''}` : undefined,
+  });
   const endRows = (e: EndgamesResponse) =>
     endgameRows(e.types).map((r) => ({
       thin: r.low_n,
-      cells: [{ t: endgameLabel(r.type) }, { t: String(r.games), sub: r.games && r.low_n ? 'wenige Partien' : undefined }, { t: fmtPct(r.score) }, diff(r.vs_overall), rate(r.conversion), rate(r.holding)],
+      cells: [
+        { t: endgameLabel(r.type) },
+        { t: String(r.games), sub: r.games && r.low_n ? 'wenige Partien' : undefined },
+        { t: fmtPct(r.score) },
+        diff(r.vs_overall),
+        rate(r.conversion),
+        rate(r.holding),
+      ],
     }));
 </script>
 
 {#snippet noAnalysis()}
-  <p class="hint">Dafür muss die Engine deine Partien erst prüfen. <button type="button" class="link" onclick={onanalysis}>Zur Engine-Analyse</button></p>
+  <p class="hint">
+    Dafür muss die Engine deine Partien erst prüfen. <button type="button" class="link" onclick={onanalysis}>Zur Engine-Analyse</button>
+  </p>
 {/snippet}
 
 <div class="tac">
@@ -40,7 +66,7 @@
         {:else}
           <p class="sub">Eigene Züge, je 100 Partien ({t.games.toLocaleString('de-DE')} analysiert)</p>
           <div class="cols">
-            {#each [{ k: 'Verpasst', d: 'Das Motiv lag auf dem Brett, du hast es nicht gespielt.', rows: l.missed, c: 'm' }, { k: 'Zugelassen', d: 'Dein Zug hat dem Gegner das Motiv erlaubt.', rows: l.allowed, c: 'a' }] as col}
+            {#each [{ k: 'Verpasst', d: 'Das Motiv lag auf dem Brett, du hast es nicht gespielt.', rows: l.missed, c: 'm' }, { k: 'Zugelassen', d: 'Dein Zug hat dem Gegner das Motiv erlaubt.', rows: l.allowed, c: 'a' }] as col (col.k)}
               <div class="list">
                 <h4>{col.k}</h4>
                 <p class="d">{col.d}</p>
@@ -74,8 +100,16 @@
         {:else if !e.games_with_endgame}
           <p class="hint">Keine Partie mit Endspiel für diese Filter.</p>
         {:else}
-          <StatTable quiet caption="Endspiele nach Typ" cols={['Typ', 'Partien', 'Score', 'Zum Gesamt-Score', 'Verwertung', 'Halten']} rows={endRows(e)} />
-          <p class="foot">Gesamt-Score {fmtPct(e.overall.score)} in {e.overall.games.toLocaleString('de-DE')} Partien. Verwertung: gewonnen aus besserer Stellung. Halten: nicht verloren aus schlechterer. „wenige“: unter 10 Partien, noch unsicher.</p>
+          <StatTable
+            quiet
+            caption="Endspiele nach Typ"
+            cols={['Typ', 'Partien', 'Score', 'Zum Gesamt-Score', 'Verwertung', 'Halten']}
+            rows={endRows(e)}
+          />
+          <p class="foot">
+            Gesamt-Score {fmtPct(e.overall.score)} in {e.overall.games.toLocaleString('de-DE')} Partien. Verwertung: gewonnen aus besserer Stellung.
+            Halten: nicht verloren aus schlechterer. „wenige“: unter 10 Partien, noch unsicher.
+          </p>
         {/if}
       {/snippet}
     </InsightsLoad>

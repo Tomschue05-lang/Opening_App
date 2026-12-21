@@ -84,8 +84,9 @@ class User(Base):
 
     __table_args__ = (
         # höchstens ein lokaler Nutzer (partieller Index, SQLite und Postgres)
-        Index("uq_users_local", "is_local", unique=True,
-              sqlite_where=text("is_local"), postgresql_where=text("is_local")),
+        Index(
+            "uq_users_local", "is_local", unique=True, sqlite_where=text("is_local"), postgresql_where=text("is_local")
+        ),
     )
 
 
