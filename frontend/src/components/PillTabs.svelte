@@ -11,7 +11,7 @@
     full = false,
     nav = false,
   }: {
-    options: { value: T; label: string; href?: string; disabled?: boolean }[];
+    options: { value: T; label: string; href?: string; disabled?: boolean; count?: number }[];
     value: T | undefined;
     label: string;
     tabs?: string;
@@ -33,7 +33,8 @@
   // Neu messen, wenn sich die Auswahl ändert (nur „value“ wird beobachtet)
   $effect(() => {
     value;
-    untrack(measure);
+    options.map((o) => o.count); // Zähler ändert die Breite
+    untrack(() => requestAnimationFrame(measure));
   });
   // erst nach der ersten Messung animieren, damit die Pille nicht von links hereinfliegt
   $effect(() => {
@@ -62,7 +63,7 @@
       {#if o.disabled || !o.href}
         <span bind:this={buttons[i]} class="opt off" aria-disabled="true" title="kommt bald">{o.label}</span>
       {:else}
-        <a bind:this={buttons[i]} class="opt" class:on={value === o.value} href={o.href} aria-current={value === o.value ? 'page' : undefined}>{o.label}</a>
+        <a bind:this={buttons[i]} class="opt" class:on={value === o.value} href={o.href} aria-current={value === o.value ? 'page' : undefined}>{o.label}{#if o.count}<span class="count" aria-label="{o.count} fällig">{o.count}</span>{/if}</a>
       {/if}
     {:else if tabs}
       <button
@@ -89,6 +90,17 @@
 </svelte:element>
 
 <style>
+  .count {
+    min-width: 1.5rem;
+    margin-left: 0.5rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: var(--r-pill);
+    background: var(--pri-bg);
+    color: var(--pri-fg);
+    font-size: var(--fs-sm);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
   .tabs {
     position: relative;
     display: inline-flex;

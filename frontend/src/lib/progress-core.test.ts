@@ -1,6 +1,6 @@
 import type { Run } from './progress-core';
 import { describe, expect, it } from 'vitest';
-import { KEY_V1, KEY_V2, daysBetween, defaultStore, loadStore, migrate, plyLabel, recordRun, today, weakPlies, weakQueue, weakStart, relDay, latestPlayed, isStale, newRecord, STEPS, dayPlus, nextStep, dueVariations, isDue, isNeverPlayed } from './progress-core';
+import { KEY_V1, KEY_V2, daysBetween, defaultStore, loadStore, migrate, plyLabel, recordRun, today, weakPlies, weakQueue, weakStart, relDay, latestPlayed, isStale, newRecord, STEPS, dayPlus, nextStep, dueVariations, isDue, isNeverPlayed, normalize } from './progress-core';
 
 describe('migrate', () => {
   it('übernimmt Sterne und Einstellungen', () => {
@@ -196,8 +196,8 @@ describe('verteilte Wiederholung', () => {
     recordRun(s, 'a/x', run(), day);
     recordRun(s, 'a/x', run({ errors: 2 }), day);
     expect(s.variations['a/x'].step).toBe(1);
-    recordRun(s, 'a/x', run(), day);
-    recordRun(s, 'a/x', run(), day);
+    recordRun(s, 'a/x', run(), new Date(2026, 0, 11));
+    recordRun(s, 'a/x', run(), new Date(2026, 0, 12));
     expect(s.variations['a/x'].step).toBe(3);
     recordRun(s, 'a/x', run({ mode: 'perfect', failed: true, errors: 1 }), day);
     expect(s.variations['a/x']).toMatchObject({ step: 1, due: '2026-01-11' });
@@ -227,5 +227,36 @@ describe('isNeverPlayed', () => {
     expect(isNeverPlayed(s, 'pirc', 'g2')).toBe(false);
     s.variations['pirc/g3'] = newRecord();
     expect(isNeverPlayed(s, 'pirc', 'g3')).toBe(true);
+  });
+});
+
+describe('Robustheit (O2)', () => {
+  it('normalize repariert kaputte Rating- und Variationseinträge', () => {
+    const raw = {
+      v: 2,
+      rating: { overall: { rating: 'x', history: 5 }, perOpening: { pirc: { rating: 1300 }, bad: 7, ok: { rating: 1250, games: 2, history: [{ date: 'd', rating: 1250 }, { nope: 1 }] } } },
+      variations: { 'a/b': { stars: 'viel', plays: -3, step: 99, weak: { '3': { n: 2, last: 'd' }, x: { n: 1 }, '4': { n: 'z' } } }, 'c/d': 5 },
+    };
+    const s = normalize(raw);
+    expect(s.rating.overall).toEqual({ rating: 1200, games: 0, history: [] });
+    expect(s.rating.perOpening.pirc.history).toEqual([]);
+    expect(s.rating.perOpening.bad.rating).toBe(1200);
+    expect(s.rating.perOpening.ok.history).toEqual([{ date: 'd', rating: 1250 }]);
+    expect(s.variations['a/b']).toMatchObject({ stars: 0, plays: 0, step: 7, weak: { 3: { n: 2, last: 'd' } } });
+    expect(Object.keys(s.variations['a/b'].weak)).toEqual(['3']);
+    expect(s.variations['c/d']).toMatchObject({ stars: 0, step: 0, weak: {} });
+  });
+
+  it('höchstens ein Stufenaufstieg pro Linie und Tag', () => {
+    const s = defaultStore();
+    const now = new Date(2026, 0, 10, 9);
+    const run = { stars: 3, errors: 0, hints: 0, mode: 'review' as const, wrongPlies: [] };
+    recordRun(s, 'a/b', run, now);
+    recordRun(s, 'a/b', run, now);
+    expect(s.variations['a/b'].step).toBe(1);
+    recordRun(s, 'a/b', run, new Date(2026, 0, 11));
+    expect(s.variations['a/b'].step).toBe(2);
+    recordRun(s, 'a/b', run, new Date(2026, 0, 11, 20));
+    expect(s.variations['a/b'].step).toBe(2);
   });
 });

@@ -1,5 +1,5 @@
 // Reine Logik der Startseite: „Heute“-Bereich, Kachel-Status, Stellung für das Mini-Brett.
-import { dueVariations, isStale, latestPlayed, relDay, type Store } from './progress-core';
+import { dueVariations, isStale, latestPlayed, type Store } from './progress-core';
 import { hasRating, trend } from './rating-view';
 import { START_RATING } from './progress-core';
 
@@ -47,10 +47,6 @@ export interface TileStatus {
   total: number;
   solved: number;
   perfect: number;
-  /** „4 / 11 perfekt“ bzw. „4 / 11 gelöst“; bei neuen Openings „Noch nicht begonnen“ */
-  label: string;
-  /** „zuletzt vor 3 Tagen“, „auffrischen“ oder leer, solange nie geübt */
-  seen: string;
   stale: boolean;
   /** Anteil gelöster Variationen in Prozent (0 bei neuen) */
   pct: number;
@@ -66,44 +62,7 @@ export function tileStatus(store: Store, id: string, total: number, now: Date = 
   const started = recs.some(([, r]) => r.stars > 0 || r.plays > 0 || !!r.lastPlayed);
   const iso = latestPlayed(store, prefix);
   const due = dueVariations(store, now).filter((k) => k.startsWith(prefix)).length;
-  if (!started) return { kind: 'new', total, solved: 0, perfect: 0, label: 'Noch nicht begonnen', seen: '', stale: false, pct: 0, due };
-  const label = perfect > 0 ? `${perfect} / ${total} perfekt` : `${solved} / ${total} gelöst`;
+  if (!started) return { kind: 'new', total, solved: 0, perfect: 0, stale: false, pct: 0, due };
   const stale = isStale(iso, now);
-  return { kind: 'started', total, solved, perfect, label, seen: iso ? (stale ? 'auffrischen' : `zuletzt ${relDay(iso, now)}`) : '', stale, pct: total ? Math.round((100 * solved) / total) : 0, due };
-}
-
-export interface MiniPiece {
-  /** 0 = a-Linie, 0 = oberste Reihe (Rang 8) */
-  file: number;
-  row: number;
-  color: 'white' | 'black';
-  role: 'pawn' | 'knight' | 'bishop' | 'rook' | 'queen' | 'king';
-}
-
-const ROLES: Record<string, MiniPiece['role']> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
-
-/** Figuren aus dem Brettteil einer FEN; ungültige Eingaben ergeben eine leere Liste. */
-export function fenPieces(fen: string | undefined): MiniPiece[] {
-  const rows = (fen ?? '').split(' ')[0].split('/');
-  if (rows.length !== 8) return [];
-  const out: MiniPiece[] = [];
-  rows.forEach((r, row) => {
-    let file = 0;
-    for (const ch of r) {
-      if (/[1-8]/.test(ch)) file += Number(ch);
-      else {
-        const role = ROLES[ch.toLowerCase()];
-        if (role && file < 8) out.push({ file, row, color: ch === ch.toLowerCase() ? 'black' : 'white', role });
-        file++;
-      }
-    }
-  });
-  return out;
-}
-
-/** Prozentposition (links, oben) eines Feldes; aus Sicht von Schwarz ist das Brett gedreht. */
-export function pieceSpot(p: Pick<MiniPiece, 'file' | 'row'>, flipped: boolean): { left: number; top: number } {
-  const f = flipped ? 7 - p.file : p.file;
-  const r = flipped ? 7 - p.row : p.row;
-  return { left: f * 12.5, top: r * 12.5 };
+  return { kind: 'started', total, solved, perfect, stale, pct: total ? Math.round((100 * solved) / total) : 0, due };
 }

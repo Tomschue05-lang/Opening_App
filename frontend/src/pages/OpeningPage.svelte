@@ -2,14 +2,12 @@
   import ErrorNotice from '../components/ErrorNotice.svelte';
   import { api, customLinesApi, toApiError, type ApiError, type Opening, type Variation } from '../lib/api';
   import { lastSeen, progress, save, starsOf } from '../lib/progress.svelte';
-  import { isDue, isNeverPlayed, weakQueue } from '../lib/progress-core';
+  import { isNeverPlayed, weakQueue } from '../lib/progress-core';
   import { remainingToday } from '../lib/learn-core';
   import { navigate } from '../lib/router.svelte';
   import { startSession } from '../lib/weak-session';
   import { matches } from '../lib/motion';
   import SearchBar from '../components/SearchBar.svelte';
-  import PerfectMark from '../components/PerfectMark.svelte';
-  import { relDay } from '../lib/progress-core';
   import { STATUS_LABEL, variationStatus } from '../lib/variation-status';
 
   let { openingId }: { openingId: string } = $props();

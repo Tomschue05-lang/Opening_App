@@ -29,12 +29,12 @@
   const page = $derived(router.route.page as string);
   // gleiche gleitende Pille wie der Seiten-Filter auf der Startseite
   const active = $derived(items.find((it) => it.pages.includes(page))?.label);
-  const options = items.map((it) => ({ value: it.label, label: it.label, href: it.href, disabled: !it.enabled }));
+  const due = $derived(dueVariations(progress).length);
+  const options = $derived(items.map((it) => ({ value: it.label, label: it.label, href: it.href, disabled: !it.enabled, count: it.href === '#/review' ? due : 0 })));
   let helpOpen = $state(false);
   let helpBtn: HTMLButtonElement;
 
   // Handy (< 760px): Menü-Button statt Tabs, Panel mit allen Bereichen
-  const due = $derived(dueVariations(progress).length);
   let menuOpen = $state(false);
   let menuBtn: HTMLButtonElement;
   let panel: HTMLElement | undefined = $state();
