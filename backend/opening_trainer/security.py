@@ -1,8 +1,11 @@
 """Schutz vor fremden Webseiten und DNS-Rebinding (G5, S1).
 
 - ``TrustedHostMiddleware``: nur Anfragen mit Host 127.0.0.1 oder localhost (jeder Port).
-- Origin-Prüfung bei POST/PUT/DELETE/PATCH: fehlender Origin ist erlaubt (curl, Tests),
-  ein fremder Origin ergibt 403.
+- Origin-Prüfung bei POST/PUT/DELETE/PATCH (``csrf_problem``):
+  - lokal: fehlender Origin ist erlaubt (curl, Tests), ein fremder Origin ergibt 403;
+  - im Server-Modus (M2, Schutz vor CSRF mit dem Sitzungs-Cookie): ``Origin`` muss genau der Origin von
+    ``OPENING_TRAINER_PUBLIC_BASE_URL`` sein; fehlt er, muss ``Sec-Fetch-Site: same-origin`` dastehen, sonst 403.
+    Browser senden bei ``fetch`` mit POST/PUT/DELETE immer eines von beiden; curl setzt den Header selbst.
 
 Für ein späteres Deployment weitere Hosts in ``TRAINER_ALLOWED_HOSTS`` eintragen
 (kommagetrennt, nur Hostnamen, ohne Port; ``*`` erlaubt alle).
@@ -114,17 +117,47 @@ def allowed_hosts() -> list[str]:
     return [*DEFAULT_HOSTS, *extra]
 
 
+def _origin_key(origin: str) -> str | None:
+    from .accounts import config as accounts_config  # spät: accounts.config importiert dieses Modul
+
+    try:
+        u = urlsplit(origin)
+        return accounts_config.origin_of(u.scheme, u.hostname, u.port) if u.scheme and u.hostname else None
+    except ValueError:
+        return None
+
+
+def csrf_problem(method: str, origin: str | None, fetch_site: str | None, hosts: list[str]) -> str | None:
+    """Grund für ein 403 bei schreibenden Anfragen, sonst ``None``."""
+    if method not in UNSAFE_METHODS:
+        return None
+    from .accounts import config as accounts_config  # spät: accounts.config importiert dieses Modul
+
+    if accounts_config.mode() == "server":
+        if origin is not None:
+            expected = accounts_config.public_origin()
+            if origin == "null" or expected is None or _origin_key(origin) != expected:
+                return "Fremder Origin nicht erlaubt"
+            return None
+        if (fetch_site or "").lower() != "same-origin":
+            return "Origin oder Sec-Fetch-Site fehlt"
+        return None
+    if origin is not None:
+        host = urlsplit(origin).hostname if origin != "null" else None
+        if "*" not in hosts and host not in hosts:
+            return "Fremder Origin nicht erlaubt"
+    return None
+
+
 def install(app: FastAPI) -> None:
     hosts = allowed_hosts()
 
     @app.middleware("http")
     async def check_origin(request: Request, call_next):
-        if request.method in UNSAFE_METHODS:
-            origin = request.headers.get("origin")
-            if origin is not None:
-                host = urlsplit(origin).hostname if origin != "null" else None
-                if "*" not in hosts and host not in hosts:
-                    return JSONResponse({"detail": "Fremder Origin nicht erlaubt"}, status_code=403)
+        problem = csrf_problem(request.method, request.headers.get("origin"),
+                               request.headers.get("sec-fetch-site"), hosts)
+        if problem:
+            return JSONResponse({"detail": problem}, status_code=403)
         return await call_next(request)
 
     app.add_middleware(BodyLimitMiddleware)

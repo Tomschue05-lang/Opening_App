@@ -143,7 +143,14 @@ uv run trainer warehouse import --pgn datei.pgn --player <name> # PGN-Upload (h�
 - `server`: Konten; jede Anfrage unter `/api` außer `/api/auth/*` braucht eine Sitzung (Cookie `__Host-session`),
   sonst 401. Öffentlich sind nur die Oberfläche, `/healthz` und `/api/auth/*`. Pflicht beim Start:
   `OPENING_TRAINER_PUBLIC_BASE_URL` (https), `OPENING_TRAINER_SECRET` (≥ 32 Zeichen) und `TRAINER_ALLOWED_HOSTS`
-  mit dem Host der URL, ohne `*`. Anmelden kommt mit M2; bis dahin gibt es im Server-Modus noch keinen Weg zu einer Sitzung.
+  mit dem Host der URL, ohne `*`.
+
+**Anmelden (M2):** Im Server-Modus leitet die App ohne Sitzung zur Seite `#/login` (E-Mail und Passwort, mindestens
+12 Zeichen, argon2id). Die Registrierung ist zu, bis der Mailversand steht (`OPENING_TRAINER_REGISTRATION=open` öffnet
+sie); Konten legt der Betreiber an: `uv run trainer accounts create-user --email name@example.org` (fragt das Passwort ab).
+Fünf Fehlversuche je E-Mail (zwanzig je IP) in 15 Minuten sperren die Anmeldung kurz (429). Schreibende Anfragen
+brauchen im Server-Modus `Origin` = `OPENING_TRAINER_PUBLIC_BASE_URL` oder `Sec-Fetch-Site: same-origin` (sonst 403).
+Lokal ändert sich nichts: kein Login, `/api/auth/me` liefert den lokalen Nutzer.
 
 Konten und Sitzungen liegen in `data/accounts.sqlite` (SQLAlchemy, Migrationen mit Alembic, beim Start automatisch);
 Postgres über `OPENING_TRAINER_DB_URL=postgresql+psycopg://…` (Treiber nachinstallieren). Migrationen von Hand:
