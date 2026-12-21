@@ -166,7 +166,7 @@ def create_app(
         openapi_url="/openapi.json" if docs else None,
     )
     line_sources = line_sources or custom_lines.default_sources
-    security.install(app)
+    security.install(app, frontend_dist)
     app.add_middleware(GZipMiddleware, minimum_size=1000)
     app.include_router(accounts_api.router)  # /healthz
     app.include_router(progress_store.router)
