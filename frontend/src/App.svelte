@@ -12,6 +12,7 @@
   import PlayPage from './pages/PlayPage.svelte';
   import RatingPage from './pages/RatingPage.svelte';
   import LicensesPage from './pages/LicensesPage.svelte';
+  import InsightsPage from './pages/InsightsPage.svelte';
   import MixedPick from './pages/MixedPick.svelte';
   import RestoreBanner from './components/RestoreBanner.svelte';
   import AppBar from './components/AppBar.svelte';
@@ -67,6 +68,8 @@
     <RatingPage />
   {:else if r.page === 'licenses'}
     <LicensesPage />
+  {:else if r.page === 'insights' || r.page === 'insight'}
+    <InsightsPage query={r.query} opening={r.page === 'insight' ? r.opening : undefined} color={r.page === 'insight' ? r.color : undefined} />
   {:else if r.page === 'pick'}
     <MixedPick initial={r.ids} />
   {/if}
