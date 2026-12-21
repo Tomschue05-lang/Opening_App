@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="neon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening-Orbit · Sonnensystem</title>
+<link rel="stylesheet" href="shared/lab.css">
+<link rel="stylesheet" href="r1-b.css">
+<script src="shared/hud.js"></script>
+</head>
+<body>
+<div class="app">
+  <main class="stage" id="stage" aria-label="Opening-Sonnensystem">
+    <canvas id="cv" aria-hidden="true"></canvas>
+
+    <header class="top">
+      <div class="brand"><span class="brand-t">Opening-Orbit</span><span class="brand-s">Sonnensystem der Eröffnungen</span></div>
+      <nav class="crumbs" id="crumbs" aria-label="Bahn"></nav>
+    </header>
+
+    <button class="searchbtn" id="searchBtn" type="button" aria-label="Suche öffnen"><span>Suche</span><kbd>⌘K</kbd></button>
+
+    <div class="tip" id="tip" role="status" aria-live="polite"></div>
+
+    <div class="legend" aria-label="Legende">
+      <span class="lg"><i class="lg-size"></i>Größe: Partien</span>
+      <span class="lg"><i class="lg-col"></i>Farbe: Schwarz ◂ ▸ Weiß</span>
+      <span class="lg"><i class="lg-ring"></i>Ring: Lernstand</span>
+      <span class="lg"><i class="lg-moon"></i>Mond: fällig</span>
+      <span class="lg keys"><kbd>1</kbd>–<kbd>8</kbd> Zug <kbd>⌫</kbd> zurück <kbd>G</kbd> Gürtel <kbd>/</kbd> Suche</span>
+    </div>
+    <div class="readout" id="readout"></div>
+  </main>
+
+  <aside class="panel" id="panel" aria-label="Details zur Stellung">
+    <div class="p-head" id="pHead"></div>
+    <div class="p-board" id="pBoard"></div>
+    <div class="p-cap" id="pCap"></div>
+    <div class="p-chips" id="pChips" role="group" aria-label="Folgezüge"></div>
+    <div class="p-stats" id="pStats"></div>
+    <div class="p-actions">
+      <button type="button" class="act act-main" id="actTrain">Üben</button>
+      <button type="button" class="act" id="actRepeat">Wiederholen</button>
+      <button type="button" class="act" id="actView">Ansehen</button>
+    </div>
+    <div class="p-list" id="pList"></div>
+  </aside>
+</div>
+
+<div class="srch" id="srch" hidden>
+  <div class="srch-box" role="dialog" aria-label="Opening suchen">
+    <div class="srch-in"><span class="srch-pre">&gt;</span><input id="srchIn" type="text" placeholder="Opening, ECO oder Züge, z. B. Najdorf, B90, e4 c5" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+    <div class="srch-hint" id="srchHint"></div>
+    <ul class="srch-res" id="srchRes" role="listbox"></ul>
+  </div>
+</div>
+
+<script type="module" src="r1-b.js"></script>
+</body>
+</html>
