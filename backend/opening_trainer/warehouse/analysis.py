@@ -47,6 +47,7 @@ from ..accuracy import win_percent
 from . import engine as eng_mod
 from .db import Warehouse
 from .engine import EngineSpec, Line
+from .passes import EnginelessPass, Pass, engineless_passes
 
 log = logging.getLogger(__name__)
 
@@ -364,7 +365,7 @@ def write_results(cur: duckdb.DuckDBPyConnection, version: str, results: dict[in
 @dataclass
 class ChunkResult:
     user_id: str
-    pass_no: int  # 1, 2, 3 (Zugklassen und Motive neu, L5/L6), 4 (Endspiele, L7), 5 (Struktur/Entwicklung, L8)
+    pass_no: int  # Wert von ``Pass`` (0: nichts getan)
     games: int
     positions: int  # Stellungen der Partien (je Partie gezählt)
     computed: int  # neu gerechnet
@@ -420,7 +421,7 @@ class AnalysisWorker:
             log.exception("Analyse-Job %s fehlgeschlagen", job.id)
             self.queue.fail(job.id, self.owner, f"{type(e).__name__}: {e}")
             raise
-        progress = {"pass": res.pass_no, "rates": {str(k): round(v, 2) for k, v in self.rates.per_pass.items()},
+        progress = {"pass": res.pass_no, "rates": {str(int(k)): round(v, 2) for k, v in self.rates.per_pass.items()},
                     "engine": self.spec.name, "processes": self.processes}
         if res.remaining:
             self.queue.requeue(job.id, self.owner, progress)
@@ -445,57 +446,51 @@ class AnalysisWorker:
                 raise LostLease()
         return tick
 
+    def passes(self) -> tuple[EnginelessPass, ...]:
+        """Registry der Durchgänge ohne Engine (L14); ein Test kann sie überschreiben."""
+        return engineless_passes()
+
     def _chunk(self, job: jobs_mod.Job) -> ChunkResult:
         uid = uuid.UUID(job.user_id)
         limit = scope_limit(str(job.payload.get("scope") or DEFAULT_SCOPE), job.payload.get("limit"))
-        from . import endgames as eg  # L7
-        from . import move_classes as mc  # L5; spät importiert (classify importiert dieses Modul)
-        from . import tactic_facts as tf  # L6, ebenso
-        from . import structure as st  # L8: Struktur und Entwicklung, ohne Engine (wie die Zugklassen)
-
+        passes = self.passes()
+        pass_no: int = 0
+        games: list[str] = []
         with self.wh.cursor() as cur:
             # zuerst veraltete Zugklassen oder Motive (Regel- oder Engine-Version geändert): billig, ohne Engine
-            games = mc.pending_games(cur, uid, limit, self.v1, self.v2, n=CLASSIFY_CHUNK) or tf.pending_games(
-                cur, uid, limit, self.v1, self.v2, n=CLASSIFY_CHUNK)
-            pass_no = 3
+            for p in (p for p in passes if p.before_engine):
+                pass_no, games = p.pass_no, p.pending_games(cur, uid, limit, self.v1, self.v2, CLASSIFY_CHUNK)
+                if games:
+                    break
             if not games:
-                pass_no = 1
+                pass_no = Pass.ENGINE_FAST
                 games = pending_games(cur, uid, limit, 1, self.v1, n=CHUNK_GAMES[1])
             if not games:
-                pass_no = 2
+                pass_no = Pass.ENGINE_DEEP
                 games = pending_games(cur, uid, limit, 2, self.v2, need_version=self.v1, n=CHUNK_GAMES[2])
-            if not games:  # dann Endspiele (L7) ohne Stand der Regel, ohne Engine
-                pass_no = 4
-                games = eg.pending_games(cur, uid, limit, n=CLASSIFY_CHUNK)
-            if not games:  # zuletzt Struktur und Entwicklung (L8): ohne Engine, billig
-                pass_no = 5
-                games = st.pending_games(cur, uid, limit, n=CLASSIFY_CHUNK)
+            if not games:  # zuletzt die Auswertungen ohne Engine, die auf den Engine-Durchgängen aufbauen
+                for p in (p for p in passes if not p.before_engine):
+                    pass_no, games = p.pass_no, p.pending_games(cur, uid, limit, self.v1, self.v2, CLASSIFY_CHUNK)
+                    if games:
+                        break
         if not games:
             return ChunkResult(job.user_id, 0, 0, 0, 0, 0.0, False)
         t0 = time.monotonic()
-        if pass_no == 1:
+        if pass_no == Pass.ENGINE_FAST:
             positions, computed = self._pass1(uid, games, job.id)
-        elif pass_no == 2:
+        elif pass_no == Pass.ENGINE_DEEP:
             positions, computed = self._pass2(uid, games, job.id)
-        elif pass_no == 4:
-            with self.wh.transaction() as cur:
-                positions, computed = eg.compute_and_write(cur, uid, games), 0
-        elif pass_no == 3:
-            with self.wh.transaction() as cur:
-                positions, computed = tf.classify_and_detect(cur, uid, games, self.v1, self.v2), 0
         else:
+            run = next(p.run for p in passes if p.pass_no == pass_no)
             with self.wh.transaction() as cur:
-                positions, computed = st.compute_and_write(cur, uid, games), 0
+                positions, computed = run(cur, uid, games, self.v1, self.v2), 0
         took = time.monotonic() - t0
-        if pass_no in (1, 2):
+        if pass_no in (Pass.ENGINE_FAST, Pass.ENGINE_DEEP):
             self.rates.update(pass_no, computed, took)
         with self.wh.cursor() as cur:
             more = bool(pending_games(cur, uid, limit, 1, self.v1, n=1)
                         or pending_games(cur, uid, limit, 2, self.v2, need_version=self.v1, n=1)
-                        or mc.pending_games(cur, uid, limit, self.v1, self.v2, n=1)
-                        or tf.pending_games(cur, uid, limit, self.v1, self.v2, n=1)
-                        or eg.pending_games(cur, uid, limit, n=1)
-                        or st.pending_games(cur, uid, limit, n=1))
+                        or any(p.pending_games(cur, uid, limit, self.v1, self.v2, 1) for p in passes))
         res = ChunkResult(job.user_id, pass_no, len(games), positions, computed, took, more)
         self.current = res
         return res
