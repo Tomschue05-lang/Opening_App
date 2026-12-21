@@ -128,7 +128,7 @@ function computeCamera(vis) {
   for (const r of vis.values()) { if (r.x >= (path.length - 1) * COL) { minY = Math.min(minY, r.y); maxY = Math.max(maxY, r.y); } }
   const ext = (maxY - minY) + NH + 110;
   const availW = vw - (vw < 900 ? 0 : Math.min(420, vw * 0.34)), availH = vh - 90;
-  let s = Math.min(1.15, availH / ext, availW / (COL * 2.4));
+  let s = Math.min(1.0, availH / ext, availW / (COL * 2.6));
   s = Math.max(0.55, s);
   W.cs.t = held ? 0.3 : s;
   const cxw = Math.max(0, path.length - 1) * COL + COL * 0.52;

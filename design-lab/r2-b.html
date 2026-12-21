@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de" data-theme="neon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R2-B · Sammelalbum (Karten-Deck)</title>
+<link rel="stylesheet" href="shared/lab.css">
+<link rel="stylesheet" href="r2-b.css">
+<script src="shared/hud.js"></script>
+</head>
+<body>
+<main id="stage" aria-label="Opening-Sammelalbum">
+  <div id="table" aria-hidden="true"><div class="felt"></div><div class="ring" id="ring"></div></div>
+
+  <header id="hdr">
+    <div class="hl">
+      <div class="row"><h1>Sammelalbum</h1><p class="prog" aria-live="polite"><b id="pc">0</b><span>/</span><span id="pt">0</span> Karten gesammelt</p></div>
+      <div id="strip" aria-label="Album: alle Openings, Klick fliegt hin"></div>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Deck filtern">
+      <button data-f="all" class="on">Alle<i></i></button>
+      <button data-f="white">Weiß<i></i></button>
+      <button data-f="black">Schwarz<i></i></button>
+      <button data-f="due">Fällig<i></i></button>
+      <button data-f="neu">Neu<i></i></button>
+      <button data-f="later" id="chip-later" hidden>Später<i></i></button>
+    </div>
+    <button id="sbtn" class="sbtn" aria-label="Suche öffnen">Suche <kbd>⌘K</kbd></button>
+  </header>
+
+  <div id="cap" class="cap">
+    <div class="l1"><span class="lbl">Dein Weg</span> <span id="pgn"></span></div>
+    <div id="cb-info"></div>
+    <div class="acts"><button id="bk" class="ab">Zurück <kbd>⌫</kbd></button><button id="fl" class="ab pri">Umdrehen <kbd>F</kbd></button></div>
+  </div>
+
+  <div class="pile deck" id="deck" aria-hidden="true"><i class="pb"><b class="bm">♞</b></i><i class="pb"></i><i class="pb"></i><span class="pl">Deck <b id="deck-n">0</b></span></div>
+  <button class="pile later" id="later" aria-label="Ablage: später ansehen"><i class="pb"></i><i class="pb"></i><span class="pl">Später <b id="later-n">0</b></span></button>
+
+  <div id="cards"></div>
+  <div id="probe"></div>
+
+  <div id="zl" class="zone l"><span>später</span></div>
+  <div id="zr" class="zone r"><span>später</span></div>
+  <div id="fanmsg"></div>
+  <button id="moreL" class="more" hidden></button>
+  <button id="moreR" class="more" hidden></button>
+  <div id="fanzone" aria-hidden="true"></div>
+
+  <div id="flip" class="ov" hidden>
+    <div class="ov-bg" id="flip-bg"></div>
+    <div id="flip-layer"></div>
+    <div class="ov-tabs" id="flip-tabs"></div>
+    <button class="ov-x" id="flip-x">Schließen <kbd>F</kbd></button>
+  </div>
+
+  <div id="search" class="ov" hidden>
+    <div class="ov-bg" id="search-bg"></div>
+    <div class="sbox" role="dialog" aria-label="Suche">
+      <input id="sin" type="text" placeholder="Opening, ECO oder Zug …" autocomplete="off" spellcheck="false" aria-label="Suche">
+      <ul id="sres" role="listbox"></ul>
+      <p class="hint">↑ ↓ wählen · Enter: Karten fliegen auf den Stapel · Esc schließt</p>
+    </div>
+  </div>
+</main>
+<script type="module" src="r2-b.js"></script>
+</body>
+</html>
