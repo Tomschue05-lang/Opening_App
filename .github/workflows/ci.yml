@@ -1,0 +1,145 @@
+# CI-Grundgerüst (Task K1): Backend- und Frontend-Prüfung bei jedem Pull Request und Push.
+# Actions sind per Commit-SHA gepinnt (Version im Kommentar); Dependabot hält sie aktuell.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, "feature/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_VERSION: "0.14.0"
+
+jobs:
+  backend:
+    name: Backend (pytest, Coverage, validate, mypy)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # für diff-cover (Vergleich mit origin/main)
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true # uv-Cache, Schlüssel aus uv.lock
+
+      - name: Abhängigkeiten installieren (Python-Version aus .python-version)
+        run: uv sync --locked
+
+      # Node und Stockfish-WASM für test_accuracy.py: ohne Engine würde der Test still übersprungen
+      # und die Abdeckung fiele unter die Ratsche.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Engine installieren (npm ci im Frontend)
+        working-directory: frontend
+        run: npm ci --ignore-scripts
+
+      - name: "Tests mit Coverage (Untergrenze: fail_under in pyproject.toml)"
+        run: uv run pytest -rs --cov=opening_trainer --cov-report=xml --cov-report=term
+
+      - name: Inhalte prüfen
+        run: uv run trainer validate
+
+      - name: Typprüfung (nur Warnung)
+        continue-on-error: true
+        run: uv run mypy backend
+
+      - name: Neuer Code braucht mindestens 80 % Abdeckung (nur Pull Requests)
+        if: github.event_name == 'pull_request'
+        run: uv run diff-cover coverage.xml --compare-branch=origin/${{ github.base_ref }} --fail-under=80 --markdown-report diff-cover.md
+
+      - name: Zusammenfassung
+        if: always()
+        run: |
+          {
+            echo "### Backend-Coverage"
+            if [ -f coverage.xml ]; then
+              python3 -c "import xml.etree.ElementTree as E; r=E.parse('coverage.xml').getroot(); print(f\"Zeilen: {float(r.get('line-rate'))*100:.1f} %\")"
+            fi
+            if [ -f diff-cover.md ]; then cat diff-cover.md; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: coverage-backend
+          path: coverage.xml
+          if-no-files-found: ignore
+
+  frontend:
+    name: Frontend (svelte-check, vitest, Build)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22" # Vite 8 braucht Node >= 20.19 oder >= 22.12
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+          working-directory: .
+
+      - run: npm ci
+
+      - name: Typprüfung (svelte-check)
+        run: npm run check
+
+      # Einige Tests (trainer.test.ts u. a.) sprechen die echte API an: Backend im Hintergrund starten.
+      # Der Browser-Rauchtest (Playwright) kommt in K4 und läuft hier nicht.
+      - name: Backend für die Tests starten
+        working-directory: .
+        run: |
+          uv sync --locked --no-dev
+          # --api-only: kein Frontend-Build beim Start (sonst ruft der Server npm install auf)
+          nohup uv run --no-dev trainer --api-only --no-browser --port 8000 > backend.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -sf http://127.0.0.1:8000/api/chat/status > /dev/null && exit 0
+            sleep 1
+          done
+          cat backend.log
+          exit 1
+
+      - name: "Tests mit Coverage (Untergrenzen: coverage.thresholds in vitest.config.ts)"
+        run: npm test -- --coverage
+
+      - name: Build
+        run: npm run build
+
+      - name: Zusammenfassung
+        if: always()
+        run: |
+          {
+            echo "### Frontend-Coverage"
+            if [ -f coverage/coverage-summary.json ]; then
+              node -e "const t=require('./coverage/coverage-summary.json').total;for(const k of ['statements','branches','functions','lines'])console.log('- '+k+': '+t[k].pct+' %')"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: coverage-frontend
+          path: frontend/coverage
+          if-no-files-found: ignore
