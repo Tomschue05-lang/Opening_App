@@ -11,6 +11,8 @@ dependencies = [
     "httpx>=0.27",  # KI-Chat: Ollama (lokal)
     "anthropic>=1.0",  # KI-Chat: Claude über die API (offizielles SDK)
     "duckdb>=2.0.1",  # Data-Warehouse (L1); Appender-API der Python-Anbindung ab 2.0
+    "sqlalchemy>=2.0",  # Konten und Sitzungen (M1): SQLite lokal, Postgres per URL
+    "alembic>=1.13",  # Migrationen der Konten-Datenbank (M1)
 ]
 
 [project.optional-dependencies]

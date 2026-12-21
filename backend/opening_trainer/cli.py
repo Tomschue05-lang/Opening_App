@@ -1,6 +1,7 @@
 """Kommandozeile: ``trainer`` startet die App, ``trainer validate`` prüft die Inhalte,
 ``trainer chesscom-analyze <name>`` analysiert alle chess.com-Partien einmal (I1),
-``trainer warehouse import|stats`` füllt bzw. zeigt das Data-Warehouse (L1)."""
+``trainer warehouse import|stats`` füllt bzw. zeigt das Data-Warehouse (L1),
+``trainer accounts upgrade|downgrade|current`` migriert die Konten-Datenbank (M1)."""
 
 from __future__ import annotations
 
@@ -37,6 +38,14 @@ def ensure_frontend() -> bool:
 def cmd_serve(args: argparse.Namespace) -> int:
     import uvicorn
 
+    from .accounts import config as accounts_config
+
+    try:
+        accounts_config.check_bind(args.host)
+        accounts_config.check()
+    except accounts_config.ConfigError as e:
+        print(e, file=sys.stderr)
+        return 1
     if not args.api_only and not ensure_frontend():
         return 1
     url = f"http://{args.host}:{args.port}"
@@ -254,6 +263,26 @@ def cmd_warehouse(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_accounts(args: argparse.Namespace) -> int:
+    """Migrationen der Konten-Datenbank (SQLite oder ``OPENING_TRAINER_DB_URL``)."""
+    from alembic import command
+
+    from .accounts import config as accounts_config
+    from .accounts import db as accounts_db
+
+    url = accounts_config.db_url()
+    if args.acc_cmd == "upgrade":
+        accounts_db.migrate(url, args.revision)
+    elif args.acc_cmd == "downgrade":
+        accounts_db.downgrade(url, args.revision)
+    else:
+        cfg = accounts_db.alembic_config(url)
+        with accounts_db.engine(url).connect() as con:
+            cfg.attributes["connection"] = con
+            command.current(cfg)
+    return 0
+
+
 def main() -> None:
     p = argparse.ArgumentParser(prog="trainer", description="Schach-Opening-Trainer")
     sub = p.add_subparsers(dest="cmd")
@@ -281,7 +310,12 @@ def main() -> None:
     wi = whs.add_parser("import", help="chess.com-Partien aus dem Zwischenspeicher übernehmen (idempotent)")
     wi.add_argument("--user", help="nur dieses chess.com-Konto (Standard: alle im Zwischenspeicher)")
     whs.add_parser("stats", help="Zeilen je Tabelle und verknüpfte Konten")
+    ac = sub.add_parser("accounts", help="Konten-Datenbank (M1): Migrationen")
+    acs = ac.add_subparsers(dest="acc_cmd", required=True)
+    acs.add_parser("upgrade", help="Schema auf den neuesten Stand").add_argument("revision", nargs="?", default="head")
+    acs.add_parser("downgrade", help="Schema zurück").add_argument("revision", nargs="?", default="-1")
+    acs.add_parser("current", help="aktuelle Revision zeigen")
     args = p.parse_args()
     cmds = {"validate": cmd_validate, "stats": cmd_stats, "book": cmd_book, "chesscom-analyze": cmd_chesscom_analyze,
-            "warehouse": cmd_warehouse}
+            "warehouse": cmd_warehouse, "accounts": cmd_accounts}
     sys.exit(cmds.get(args.cmd, cmd_serve)(args))

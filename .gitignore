@@ -36,3 +36,6 @@ data/local-user.json
 .env
 .env.*
 !.env.example
+
+# Konten-Datenbank (M1): SQLite mit WAL
+data/accounts.sqlite*

@@ -134,6 +134,19 @@ uv run trainer warehouse stats                # Zeilen je Tabelle, verknüpfte K
   und `warehouse/migrations/`. Abfrage-Beispiel (Winrate je Opening für Blitz und Rapid):
   `SELECT opening, color, count(*), avg(score) FROM v_game WHERE list_contains(['blitz','rapid'], time_class) GROUP BY ALL`.
 
+## Lokal oder Server (`OPENING_TRAINER_MODE`)
+
+- `local` (Standard): ohne Login, ein automatischer lokaler Nutzer (ID aus `data/local-user.json`); startet nur auf
+  127.0.0.1 (Ausnahme im Docker-Image: `OPENING_TRAINER_ALLOW_REMOTE=1`).
+- `server`: Konten; jede Anfrage unter `/api` außer `/api/auth/*` braucht eine Sitzung (Cookie `__Host-session`),
+  sonst 401. Öffentlich sind nur die Oberfläche, `/healthz` und `/api/auth/*`. Pflicht beim Start:
+  `OPENING_TRAINER_PUBLIC_BASE_URL` (https), `OPENING_TRAINER_SECRET` (≥ 32 Zeichen) und `TRAINER_ALLOWED_HOSTS`
+  mit dem Host der URL, ohne `*`. Anmelden kommt mit M2; bis dahin gibt es im Server-Modus noch keinen Weg zu einer Sitzung.
+
+Konten und Sitzungen liegen in `data/accounts.sqlite` (SQLAlchemy, Migrationen mit Alembic, beim Start automatisch);
+Postgres über `OPENING_TRAINER_DB_URL=postgresql+psycopg://…` (Treiber nachinstallieren). Migrationen von Hand:
+`uv run trainer accounts upgrade|downgrade|current`.
+
 ## Docker
 
 Image bauen und starten (Fortschritt und eigene Linien liegen im Volume `/data`):
