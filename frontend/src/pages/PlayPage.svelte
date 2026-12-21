@@ -646,6 +646,38 @@
       grid-template-columns: minmax(0, 1fr) minmax(18rem, 21rem);
       grid-template-rows: minmax(0, 1fr);
     }
+    /* Einstellungen scrollen innen, Auswahl und „Partie starten“ bleiben sichtbar (DESIGN.md 5.2) */
+    .optlist {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+    /* knappere Abstände, damit bei 900px Höhe samt Maia-Hinweis alles ohne Scrollen passt */
+    .opts,
+    .optlist {
+      gap: var(--s-4);
+    }
+    .opts {
+      padding: var(--s-4);
+    }
+    .start {
+      padding-top: var(--s-3);
+    }
+    .note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-4);
+      margin-bottom: var(--s-4);
+      padding: var(--s-3) var(--s-4);
+    }
+    .note p {
+      margin: 0;
+    }
+    .note p:last-child {
+      flex: none;
+    }
     .rep :global(.cols) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }

@@ -59,7 +59,6 @@
 
 <header class="page-head">
   <div class="row"><h1>Rating</h1></div>
-  <p class="sub">Dein Üben auf einen Blick und deine Opening-Elo aus den Partien gegen Maia.</p>
 </header>
 
 <section class="act" aria-labelledby="act-h">

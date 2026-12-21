@@ -221,9 +221,6 @@
   .row:hover {
     border-color: color-mix(in srgb, var(--ink) 22%, var(--line));
   }
-  .row:has(input:checked) {
-    border-color: color-mix(in srgb, var(--acc) 55%, var(--line));
-  }
   .row:has(input:focus-visible) {
     outline: var(--focus-w) solid var(--focus);
     outline-offset: 0.125rem;
