@@ -20,3 +20,11 @@ describe('router Lizenzen', () => {
     expect(parse('#/lizenzen')).toEqual({ page: 'licenses' });
   });
 });
+
+describe('router Puzzles', () => {
+  it('kennt Auswahl, Vorgabe und Start', () => {
+    expect(parse('#/puzzles')).toEqual({ page: 'puzzles' });
+    expect(parse('#/puzzles/s/pirc')).toEqual({ page: 'puzzles', ids: ['pirc'] });
+    expect(parse('#/puzzles/go/pirc,caro-kann')).toEqual({ page: 'puzzles', ids: ['pirc', 'caro-kann'], go: true });
+  });
+});

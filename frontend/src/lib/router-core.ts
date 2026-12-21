@@ -1,4 +1,4 @@
-// Minimaler Hash-Router: #/ , #/o/pirc , #/o/pirc/uebersicht , #/o/pirc/v/g1 , #/o/pirc/v/g1/ab/5 , #/lernen , #/lernen/pirc (Neu lernen) , #/partien (Meine Partien) , #/analyse (Partie durchgehen) , #/mixed (Auswahl) , #/mixed/s/pirc,danish-gambit (Auswahl mit Vorgabe) , #/mixed/go/pirc,danish (Training) , #/mixed/pirc , #/perfect/pirc,danish-gambit (Perfektionieren; ohne IDs alle Openings) , #/insights?tc=blitz (Insights) , #/insights/o/b/Pirc%20Defense (Insights je Opening) , #/login/%2Fpartien (Anmelden, nur Server-Modus; danach zurück)
+// Minimaler Hash-Router: #/ , #/o/pirc , #/o/pirc/uebersicht , #/o/pirc/v/g1 , #/o/pirc/v/g1/ab/5 , #/lernen , #/lernen/pirc (Neu lernen) , #/partien (Meine Partien) , #/analyse (Partie durchgehen) , #/mixed (Auswahl) , #/mixed/s/pirc,danish-gambit (Auswahl mit Vorgabe) , #/mixed/go/pirc,danish (Training) , #/puzzles (Puzzle-Auswahl) , #/puzzles/s/pirc (Auswahl mit Vorgabe) , #/puzzles/go/pirc,caro-kann (Puzzles) , #/mixed/pirc , #/perfect/pirc,danish-gambit (Perfektionieren; ohne IDs alle Openings) , #/insights?tc=blitz (Insights) , #/insights/o/b/Pirc%20Defense (Insights je Opening) , #/login/%2Fpartien (Anmelden, nur Server-Modus; danach zurück)
 
 export type Route =
   | { page: 'home' }
@@ -7,6 +7,7 @@ export type Route =
   | { page: 'train'; opening: string; variation: string; watch?: boolean; ab?: number }
   | { page: 'mixed'; opening?: string; openings?: string[] }
   | { page: 'pick'; ids?: string[] }
+  | { page: 'puzzles'; ids?: string[]; go?: boolean }
   | { page: 'review' }
   | { page: 'learn'; opening?: string }
   | { page: 'partien' }
@@ -59,6 +60,9 @@ export function parse(hash: string): Route {
   if (parts[0] === 'mixed' && parts[1] === 's') return { page: 'pick', ids: ids(parts[2]) };
   if (parts[0] === 'mixed' && parts[1] === 'go') return { page: 'mixed', openings: ids(parts[2]) };
   if (parts[0] === 'mixed') return { page: 'mixed', opening: parts[1] };
+  if (parts[0] === 'puzzles' && parts[1] === 'go') return { page: 'puzzles', ids: ids(parts[2]), go: true };
+  if (parts[0] === 'puzzles' && parts[1] === 's') return { page: 'puzzles', ids: ids(parts[2]) };
+  if (parts[0] === 'puzzles') return { page: 'puzzles' };
   if (parts[0] === 'login') return parts[1] ? { page: 'login', next: parts[1] } : { page: 'login' };
   if (parts[0] === 'perfect') return parts[1] ? { page: 'perfect', openings: ids(parts[1]) } : { page: 'perfect', openings: [] };
   return { page: 'home' };
