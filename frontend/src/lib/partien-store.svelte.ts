@@ -85,7 +85,12 @@ async function sync(user: string, months: number, signal: AbortSignal) {
   let syncError: unknown;
   // Scheitert chess.com, bleiben die Partien aus dem Zwischenspeicher
   try {
-    await chesscomApi.sync(user, { months, timeClasses: ALL_CLASSES }, (p) => (partien.syncMsg = p.finished ? '' : `Monat ${p.done} von ${p.total}`), signal);
+    await chesscomApi.sync(
+      user,
+      { months, timeClasses: ALL_CLASSES },
+      (p) => (partien.syncMsg = p.finished ? '' : `Monat ${p.done} von ${p.total}`),
+      signal,
+    );
     const before = mark(`m:${user}`);
     setMarks({ [user]: Date.now(), [`m:${user}`]: wider(months, before) ? months : before! });
   } catch (err) {
@@ -161,7 +166,10 @@ export async function analysePartien(user: string, todo: ChesscomGame[]): Promis
   cancelAnalysis();
   accKey = key;
   const ctl = (accCtl = new AbortController());
-  await loadStored(user, todo.map((g) => g.id));
+  await loadStored(
+    user,
+    todo.map((g) => g.id),
+  );
   if (ctl.signal.aborted) return;
   // Nur der Rest wird im Browser gerechnet; schon gespeicherte zählen sofort als fertig
   const rest = todo.filter((g) => !getAccuracy(g.id));
@@ -198,7 +206,11 @@ export async function syncWarehouse(user: string, stop: () => boolean, force = f
   setMarks({ [key]: Date.now() });
   try {
     await insightsApi.chesscomSync(user);
-    const out = await pollSync(() => insightsApi.chesscomStatus(user), () => {}, { sleep, stop });
+    const out = await pollSync(
+      () => insightsApi.chesscomStatus(user),
+      () => {},
+      { sleep, stop },
+    );
     return out?.kind === 'done';
   } catch {
     return false; // offline, läuft schon o. ä.: die Seite zeigt weiter den vorhandenen Stand

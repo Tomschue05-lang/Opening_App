@@ -39,12 +39,18 @@ function mixed(w: [string, string][], b: [string, string][] = []): MixedData {
   const variations: MixedData['variations'] = {};
   for (const [, id] of [...w, ...b]) {
     const opening = id.split('/')[0];
-    variations[id] = { title: `T ${id}`, opening, opening_name: opening.toUpperCase(), summary: { why: '', my_ideas: [], opponent_ideas: [], continuation: '' } };
+    variations[id] = {
+      title: `T ${id}`,
+      opening,
+      opening_name: opening.toUpperCase(),
+      summary: { why: '', my_ideas: [], opponent_ideas: [], continuation: '' },
+    };
   }
   return { trees: { w: tree(w), b: tree(b) }, counts: { w: w.length, b: b.length }, variations };
 }
 
-const fake = (n: number): Puzzle[] => Array.from({ length: n }, (_, i) => ({ key: `k${i}`, side: 'w', path: [], start: node(), context: {} }));
+const fake = (n: number): Puzzle[] =>
+  Array.from({ length: n }, (_, i) => ({ key: `k${i}`, side: 'w', path: [], start: node(), context: {} }));
 
 /** Fester Zufall für wiederholbare Läufe. */
 function seeded(seed = 1) {
@@ -75,9 +81,19 @@ describe('collectPuzzles', () => {
   it('Kontext eindeutig und mehrdeutig', () => {
     const one = collectPuzzles(mixed([['a b c d e', 'o/v']]))[0];
     expect(one.context).toEqual({ opening: 'o', openingName: 'O', variation: 'v', title: 'T o/v' });
-    const sameOpening = collectPuzzles(mixed([['a b c d e f g', 'o/v'], ['a b c d e x g', 'o/w']]))[0];
+    const sameOpening = collectPuzzles(
+      mixed([
+        ['a b c d e f g', 'o/v'],
+        ['a b c d e x g', 'o/w'],
+      ]),
+    )[0];
     expect(sameOpening.context).toEqual({ opening: 'o', openingName: 'O' });
-    const two = collectPuzzles(mixed([['a b c d e f g', 'o/v'], ['a b c d e x g', 'p/w']]))[0];
+    const two = collectPuzzles(
+      mixed([
+        ['a b c d e f g', 'o/v'],
+        ['a b c d e x g', 'p/w'],
+      ]),
+    )[0];
     expect(two.context).toEqual({});
   });
 });
@@ -163,7 +179,10 @@ describe('Sitzung und Auswahl', () => {
   });
   it('falsch gelöste kommen nach 3 bis 6 anderen wieder', () => {
     for (const size of [3, 20]) {
-      for (const [r, wait] of [[0, 3], [0.99, 6]]) {
+      for (const [r, wait] of [
+        [0, 3],
+        [0.99, 6],
+      ]) {
         const all = fake(size);
         const rnd = seeded(3);
         let s = noteResult(newSession(), 'k0', false, () => r);

@@ -1,11 +1,13 @@
 """chess.com: eigene Partien laden (öffentliche API), zwischenspeichern und Openings zuordnen.
 
 Nur lesender Zugriff auf ``https://api.chess.com/pub/player/<name>/…``, ohne Login. Der Benutzername wird
-per Muster geprüft, es gibt keine freien URLs. Anfragen laufen über ``platform_client`` (nacheinander, Backoff, Breaker).
+per Muster geprüft, es gibt keine freien URLs. Anfragen laufen über ``platform_client``
+(nacheinander, Backoff, Breaker).
 """
 
 from __future__ import annotations
 
+import contextlib
 import io
 import json
 import os
@@ -15,7 +17,7 @@ import time
 from collections import Counter
 from contextlib import suppress
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import chess
@@ -87,7 +89,7 @@ def cache_dir(user: str) -> Path:
 
 
 def current_month() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m")
+    return datetime.now(UTC).strftime("%Y-%m")
 
 
 def month_window(months: int, now: str | None = None) -> list[str]:
@@ -182,7 +184,7 @@ def fetch_month(user: str, month: str, force: bool = False) -> tuple[list[dict],
     path.parent.mkdir(parents=True, exist_ok=True)
     blob = {
         "month": month,
-        "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "fetched_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "complete": month < current_month(),
         "games": games,
     }
@@ -272,11 +274,9 @@ def fetch_avatar(user: str) -> bytes | None:
     path = cache_dir(user) / AVATAR_FILE
     old: bytes | None = None
     fresh = False
-    try:
+    with contextlib.suppress(OSError):
         old = path.read_bytes()
         fresh = time.time() - path.stat().st_mtime < AVATAR_MAX_AGE_S
-    except OSError:
-        pass
     if old and not avatar_type(old):
         old, fresh = None, False
     if old is not None and fresh:
@@ -345,7 +345,7 @@ def parse_game(g: dict, user: str) -> dict | None:
     return {
         "id": str(g.get("uuid") or url),
         "url": url,
-        "date": datetime.fromtimestamp(end_time, timezone.utc).strftime("%Y-%m-%d") if end_time else "",
+        "date": datetime.fromtimestamp(end_time, UTC).strftime("%Y-%m-%d") if end_time else "",
         "end_time": end_time,
         "side": side,
         "me": {"name": me.get("username", ""), "rating": me.get("rating")},
@@ -433,7 +433,7 @@ def rep_families(r: RepOpening, book: Book) -> set[str]:
     return r._families
 
 
-def classify(game: dict, book: Book, repertoire: list[RepOpening]) -> dict:
+def classify(game: dict, book: Book, repertoire: list[RepOpening]) -> dict:  # noqa: C901 (Bestand, Aufteilen wäre ein Umbau)
     """Ordnet eine Partie einem Opening zu und findet Theorie-Ende und Abweichung vom Repertoire.
 
     Rückgabe: ``opening`` {id, name, family, full_name, eco, in_repertoire}, ``theory_end`` (Index des ersten
@@ -503,13 +503,23 @@ def classify(game: dict, book: Book, repertoire: list[RepOpening]) -> dict:
             }
         opening = {"id": r.id, "name": r.name, "family": family, "full_name": full, "eco": eco, "in_repertoire": True}
     else:
-        opening = {"id": None, "name": family or "Unbekannt", "family": family, "full_name": full, "eco": eco,
-                   "in_repertoire": False}
+        opening = {
+            "id": None,
+            "name": family or "Unbekannt",
+            "family": family,
+            "full_name": full,
+            "eco": eco,
+            "in_repertoire": False,
+        }
     return {"opening": opening, "theory_end": info["theory_end"], "left_repertoire_at": left}
 
 
 def classified_games(
-    user: str, months: list[str], time_classes: set[str], book: Book, content_dir: Path,
+    user: str,
+    months: list[str],
+    time_classes: set[str],
+    book: Book,
+    content_dir: Path,
     custom_dir: Path | None = None,
 ) -> tuple[list[dict], list[str]]:
     """Aus dem Zwischenspeicher gelesene, zugeordnete Partien (neueste zuerst) und fehlende Monate.

@@ -67,8 +67,7 @@ export function toggle<T>(list: readonly T[], v: T): T[] {
   return list.includes(v) ? list.filter((x) => x !== v) : [...list, v];
 }
 
-const ymd = (d: Date) =>
-  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const ymd = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
 /** Zeitraum als lokale Tage (beide Grenzen einschließlich, wie die API); „alles“ ohne Grenzen. */
 export function dateRange(period: Period, today: Date): { from?: string; to?: string } {

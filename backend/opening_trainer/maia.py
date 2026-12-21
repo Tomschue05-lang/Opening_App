@@ -27,9 +27,9 @@ import random
 import sys
 import threading
 import time
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Callable, Iterable
 
 import chess
 
@@ -129,7 +129,9 @@ class _Engine:
                 try:
                     self.predictor = _load_predictor()
                     self.error = ""
-                except Exception as e:  # Download/Ladefehler: merken, erst nach RETRY_AFTER_S oder per Warmup neu versuchen
+                except (
+                    Exception
+                ) as e:  # Download/Ladefehler: merken, erst nach RETRY_AFTER_S oder per Warmup neu versuchen
                     self.error = f"Maia konnte nicht geladen werden: {e}"
                     self.error_at = time.monotonic()
                     raise RuntimeError(self.error) from e
@@ -180,10 +182,8 @@ def is_ready() -> bool:
 def warmup() -> None:
     """Lädt das Modell vorab (für Hintergrundaufgaben); Fehler stehen danach in ``available()``."""
     if _installed()[0]:
-        try:
+        with contextlib.suppress(RuntimeError):
             _engine.get(force=True)  # ausdrücklicher Warmup: ein alter Fehler sperrt nicht
-        except RuntimeError:
-            pass
 
 
 def reset() -> None:
@@ -275,6 +275,6 @@ def choose_book(
     if sum(raw) <= 0:
         raw = [1.0] * len(moves)
     total = sum(raw)
-    dist = sorted(((u, w / total) for u, w in zip(moves, raw)), key=lambda x: -x[1])
+    dist = sorted(((u, w / total) for u, w in zip(moves, raw, strict=False)), key=lambda x: -x[1])
     cands = [(u, p) for u, p in dist if p > 0]
     return _sample(cands, temperature, rng), dist

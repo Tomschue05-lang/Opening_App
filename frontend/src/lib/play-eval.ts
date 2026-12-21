@@ -2,7 +2,7 @@
 import type { Analysis, Line, Score } from './engine';
 
 /** Ersatzwert in cpEnd bei Matt (die Anzeige nutzt dann `mate`). */
-export const MATE_CP_END = 10000;
+const MATE_CP_END = 10000;
 
 /** Das, was die Seite von der Engine braucht (entspricht `Engine` aus engine.ts). */
 export interface EngineLike {
@@ -16,12 +16,20 @@ export interface EngineLike {
  * Bewertet eine Stellung. Liefert die beste Linie oder `null`, wenn die Engine fehlt, ausfällt
  * oder nicht innerhalb von `timeoutMs` fertig wird (dann gilt die Stellung als nicht bewertet).
  */
-export function evaluate(engine: EngineLike, fen: string, opts: { depth?: number; movetime?: number }, timeoutMs = 20000): Promise<Line | null> {
+export function evaluate(
+  engine: EngineLike,
+  fen: string,
+  opts: { depth?: number; movetime?: number },
+  timeoutMs = 20000,
+): Promise<Line | null> {
   if (engine.failed) return Promise.resolve(null);
   return new Promise((resolve) => {
     let settled = false;
+    // let mit Absicht: settle() liest off und timer, bevor sie unten gesetzt sind (const wäre dort noch nicht initialisiert)
+    /* eslint-disable prefer-const */
     let off: (() => unknown) | undefined;
     let timer: ReturnType<typeof setTimeout> | undefined;
+    /* eslint-enable prefer-const */
     const settle = (v: Line | null, abort = false) => {
       if (settled) return;
       settled = true;

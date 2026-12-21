@@ -66,7 +66,7 @@
     error = '';
     try {
       await removeChesscom();
-        input = '';
+      input = '';
       if (open) focusFirst();
     } catch (err) {
       error = err instanceof Error ? err.message : 'Das hat nicht geklappt.';

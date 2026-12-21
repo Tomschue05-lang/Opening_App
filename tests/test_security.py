@@ -4,7 +4,6 @@ from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
-
 from opening_trainer import llm
 from opening_trainer.app import CONTENT_DIR, create_app
 
@@ -123,7 +122,7 @@ def test_long_list_entry_422(client):
 
 @pytest.mark.parametrize("bad", ["NaN", "Infinity", "-1", "1e999"])
 def test_weights_must_be_finite(client, bad):
-    raw = '{"fen": "%s", "restrict": ["e2e4"], "weights": {"e2e4": %s}}' % (FEN, bad)
+    raw = f'{{"fen": "{FEN}", "restrict": ["e2e4"], "weights": {{"e2e4": {bad}}}}}'
     r = client.post("/api/maia/move", content=raw, headers={"content-type": "application/json"})
     assert r.status_code == 422
 
@@ -163,10 +162,12 @@ def test_response_cache_is_bounded(monkeypatch):
 
 # --- P1: Security-Header, Fehler ohne Interna -------------------------------------------------
 
+
 def _dist(tmp_path):
     (tmp_path / "assets").mkdir()
     (tmp_path / "index.html").write_text(
-        '<html><head><script>var t=1;</script><script type="module" src="/assets/a.js"></script></head></html>')
+        '<html><head><script>var t=1;</script><script type="module" src="/assets/a.js"></script></head></html>'
+    )
     return tmp_path
 
 

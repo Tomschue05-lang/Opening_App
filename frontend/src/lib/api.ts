@@ -3,14 +3,14 @@
 export type Side = 'w' | 'b';
 export type ArrowKind = 'plan' | 'threat' | 'key' | 'engine';
 
-export interface Alternative {
+interface Alternative {
   san: string;
   uci: string;
   verdict: 'ok' | 'bad';
   comment: string;
 }
 
-export interface Move {
+interface Move {
   ply: number;
   san: string;
   uci: string;
@@ -47,7 +47,7 @@ export interface Variation {
   custom?: boolean;
 }
 
-export interface Group {
+interface Group {
   id: string;
   name: string;
   description: string;
@@ -86,12 +86,11 @@ export interface OpeningStats extends WDB {
 }
 
 /** Block der Übersichtsseite: Markdown-Text oder ein Brett-Diagramm */
-export type GuideBlock =
-  | { type: 'text'; md: string }
-  | { type: 'board'; fen: string; last_move: string[]; shapes: string; caption: string; orientation: Side };
+type GuideBlock =
+  { type: 'text'; md: string } | { type: 'board'; fen: string; last_move: string[]; shapes: string; caption: string; orientation: Side };
 
 /** Ein Unter-Opening, wie es auf der Seite des Eltern-Openings erscheint */
-export interface ChildRef {
+interface ChildRef {
   id: string;
   name: string;
   side: Side;
@@ -126,7 +125,7 @@ export interface TreeNode {
   ends: { opening: string; variation: string }[];
 }
 
-export interface VariationRef {
+interface VariationRef {
   title: string;
   opening: string;
   opening_name: string;
@@ -277,7 +276,7 @@ export function variationTree(v: Variation): TreeNode {
 
 export type ChatProvider = 'ollama' | 'claude';
 
-export interface ChatProviderStatus {
+interface ChatProviderStatus {
   available: boolean;
   model: string;
   /** Was fehlt (leer, wenn verfügbar) */
@@ -322,8 +321,17 @@ export const chatApi = {
   /** Lädt das lokale Modell vorab in den Speicher; Fehler sind egal. */
   warmup: () => fetch('/api/chat/warmup', { method: 'POST' }).catch(() => undefined),
   /** Frage stellen; jede Zeile der Antwort geht an `on`. Abbrechen über `signal`. */
-  async ask(body: { messages: { role: 'user' | 'assistant'; content: string; label?: string }[]; context: unknown; provider: ChatProvider }, signal: AbortSignal, on: (e: ChatEvent) => void) {
-    const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal });
+  async ask(
+    body: { messages: { role: 'user' | 'assistant'; content: string; label?: string }[]; context: unknown; provider: ChatProvider },
+    signal: AbortSignal,
+    on: (e: ChatEvent) => void,
+  ) {
+    const r = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      signal,
+    });
     if (!r.ok || !r.body) {
       let detail = `${r.status}`;
       try {

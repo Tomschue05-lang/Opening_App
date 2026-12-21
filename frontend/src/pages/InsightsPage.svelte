@@ -15,8 +15,36 @@
   import { navigate } from '../lib/router.svelte';
   import { pushInsights } from '../lib/insights-nav';
   import { insightsApi, type WarehouseAccount } from '../lib/insights-api';
-  import { apiParams, DEFAULT_FILTERS, insightsPath, isDefault, parseQuery, PERIODS, PERIOD_LABEL, TC_LABEL, TIME_CLASSES, type Color, type InsightFilters } from '../lib/insights-filters';
-  import { appliesOpening, fmtPct, isThin, repertoireId, rowBuckets, sideTotals, signed, wdlParts, WINRATE_BY, type Bucket, type Counts, type OpeningRow, type OpeningsResponse, type WinrateBy, type WinrateResponse } from '../lib/insights-core';
+  import {
+    apiParams,
+    DEFAULT_FILTERS,
+    insightsPath,
+    isDefault,
+    parseQuery,
+    PERIODS,
+    PERIOD_LABEL,
+    TC_LABEL,
+    TIME_CLASSES,
+    type Color,
+    type InsightFilters,
+  } from '../lib/insights-filters';
+  import {
+    appliesOpening,
+    fmtPct,
+    isThin,
+    repertoireId,
+    rowBuckets,
+    sideTotals,
+    signed,
+    wdlParts,
+    WINRATE_BY,
+    type Bucket,
+    type Counts,
+    type OpeningRow,
+    type OpeningsResponse,
+    type WinrateBy,
+    type WinrateResponse,
+  } from '../lib/insights-core';
   import PillTabs from '../components/PillTabs.svelte';
   import ErrorNotice from '../components/ErrorNotice.svelte';
   import InsightsFilters from '../components/InsightsFilters.svelte';
@@ -46,7 +74,7 @@
   let accounts = $state<WarehouseAccount[] | null>(null);
   let accErr = $state<ApiError | null>(null);
   $effect(() => {
-    reload;
+    void reload;
     const ac = new AbortController();
     accErr = null;
     insightsApi
@@ -104,7 +132,7 @@
   let loading = $state(false);
   let err = $state<ApiError | null>(null);
   $effect(() => {
-    reload;
+    void reload;
     if (accounts === null || noGames) return;
     const q = new URLSearchParams(params);
     const ac = new AbortController();
@@ -134,7 +162,7 @@
   let wrLoading = $state(false);
   let wrErr = $state<ApiError | null>(null);
   $effect(() => {
-    reload;
+    void reload;
     if (!wantWinrate || accounts === null || noGames) return;
     const q = new URLSearchParams(wrParams);
     const ac = new AbortController();
@@ -151,7 +179,7 @@
   let splitLoading = $state(false);
   const splitKey = $derived(detail ? `${detail.color}|${detail.name}|${query}` : '');
   $effect(() => {
-    reload;
+    void reload;
     if (!splitKey || !detail || accounts === null || noGames) return;
     const d = detail;
     const today = new Date();
@@ -164,8 +192,14 @@
         const find = (r: OpeningsResponse) => r.openings.find((o) => o.opening === d.name && o.color === d.color);
         const rows = rs.map(find);
         split = {
-          tc: rowBuckets(tcs.map((t) => ({ label: TC_LABEL[t] })), rows.slice(0, tcs.length)),
-          period: rowBuckets(PERIODS.map((p) => ({ label: PERIOD_LABEL[p] })), rows.slice(tcs.length)),
+          tc: rowBuckets(
+            tcs.map((t) => ({ label: TC_LABEL[t] })),
+            rows.slice(0, tcs.length),
+          ),
+          period: rowBuckets(
+            PERIODS.map((p) => ({ label: PERIOD_LABEL[p] })),
+            rows.slice(tcs.length),
+          ),
         };
       })
       .catch((e) => !ac.signal.aborted && (wrErr = toApiError(e)))
@@ -182,17 +216,27 @@
   const parts = $derived(total ? wdlParts(total) : ([0, 0, 0] as const));
   const filtered = $derived(!isDefault(f));
   const sideName = (c: Color) => (c === 'w' ? 'Weiß' : 'Schwarz');
-  const games = (n: number) => `${n} ${n === 1 ? 'Partie' : 'Partien'}`;
   // ── Kennzahlen im Abschnitt „Repertoire“: aus den chess.com-Partien, mit Weiß/Schwarz
   const rep = $derived(!detail && shown === 'repertoire' && !!profile.chesscom);
   const repTot = $derived(partien.loaded || partien.games.length ? totals(gamesFor(partien.games, f)) : undefined);
-  const toCounts = (t: { games: number; win: number; draw: number; loss: number; score: number }): Counts => ({ games: t.games, wins: t.win, draws: t.draw, losses: t.loss, score: t.games ? t.score / 100 : null });
+  const toCounts = (t: { games: number; win: number; draw: number; loss: number; score: number }): Counts => ({
+    games: t.games,
+    wins: t.win,
+    draws: t.draw,
+    losses: t.loss,
+    score: t.games ? t.score / 100 : null,
+  });
   const repCounts = $derived<Counts | undefined>(repTot && toCounts(repTot));
   const sides = $derived(data ? sideTotals(data.openings) : undefined);
   const num = (n: number) => n.toLocaleString('de-DE');
   // dieselben Kennzahlen auf jedem Reiter: rechts „Mit Weiß“ und „Mit Schwarz“
   const bySide = (s: Record<Color, Counts> | undefined) =>
-    (['w', 'b'] as const).map((c) => ({ k: `Mit ${sideName(c)}`, v: s?.[c].games ? `${fmtPct(s[c].score)} · ${num(s[c].games)}` : '–', title: 'Score · Partien', thin: isThin(s?.[c].games ?? 0) }));
+    (['w', 'b'] as const).map((c) => ({
+      k: `Mit ${sideName(c)}`,
+      v: s?.[c].games ? `${fmtPct(s[c].score)} · ${num(s[c].games)}` : '–',
+      title: 'Score · Partien',
+      thin: isThin(s?.[c].games ?? 0),
+    }));
   // Das Importfeld bleibt offen, damit „Fertig: n neue Partien“ lesbar bleibt; die Daten laden neu.
   // Nach einem Import: kurzer Hinweis auf die Analyse, wenn die Partien noch nicht geprüft sind.
   let analyseHint = $state(false);
@@ -200,7 +244,11 @@
     refresh();
     analysisApi
       .status()
-      .then((s) => (analyseHint = s.engine.available && (needsStart(s) || s.games.analysed < s.games.total) && s.state !== 'running' && s.state !== 'queued'))
+      .then(
+        (s) =>
+          (analyseHint =
+            s.engine.available && (needsStart(s) || s.games.analysed < s.games.total) && s.state !== 'running' && s.state !== 'queued'),
+      )
       .catch(() => (analyseHint = false));
   };
   function toAnalysis() {
@@ -229,7 +277,7 @@
         </span>
       {:else}<span class="skel line"></span>{/if}
     </div>
-    {#each extra as x}
+    {#each extra as x (x.k)}
       <div class="kpi" title={x.title}>
         <span class="k">{x.k}</span>
         {#if c}<strong class="num" class:thin={x.thin}>{x.v}</strong>{:else}<span class="skel line"></span>{/if}
@@ -257,12 +305,14 @@
         <WinrateChart title="Zeitraum" games={split?.period.at(-1)?.games} buckets={split?.period ?? []} loading={splitLoading && !split} />
       {/if}
       {#if wrForOpening}
-        {#each WINRATE_BY as by}
+        {#each WINRATE_BY as by (by)}
           <WinrateChart {by} buckets={winrate[by]?.buckets ?? []} loading={wrLoading && !winrate[by]} />
         {/each}
       {/if}
     </div>
-    {#if !wrForOpening}<p class="note">Elo-Abstand, Tageszeit, Wochentag und Länge gibt es je Opening noch nicht, nur unter „Muster“ für alle Partien.</p>{/if}
+    {#if !wrForOpening}<p class="note">
+        Elo-Abstand, Tageszeit, Wochentag und Länge gibt es je Opening noch nicht, nur unter „Muster“ für alle Partien.
+      </p>{/if}
   {/if}
 {/snippet}
 
@@ -276,7 +326,9 @@
   {:else if accounts || accErr}
     <div class="top">
       <InsightsFilters filters={f} accounts={accounts ?? []} onchange={setFilters} />
-      <button type="button" class="sm" disabled={updating} onclick={update} title="Neue Partien abholen">{updating ? partien.syncMsg || 'Lädt …' : 'Aktualisieren'}</button>
+      <button type="button" class="sm" disabled={updating} onclick={update} title="Neue Partien abholen">
+        {updating ? partien.syncMsg || 'Lädt …' : 'Aktualisieren'}
+      </button>
     </div>
     {#if importBox.open}
       <section class="importbox enter" aria-label="Partien laden">
@@ -301,7 +353,9 @@
         <button type="button" class="ghost sm back" onclick={() => navigate(insightsPath(f))}>
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" /></svg>Alle Openings
         </button>
-        <h2 class="title"><span class="dot {detail.color}" aria-hidden="true"></span>{detail.name}<span class="side">mit {sideName(detail.color)}</span></h2>
+        <h2 class="title">
+          <span class="dot {detail.color}" aria-hidden="true"></span>{detail.name}<span class="side">mit {sideName(detail.color)}</span>
+        </h2>
         {#if repId}
           <a class="btn pri sm" href="#/o/{repId}">Üben</a>
         {:else if data && row && !row.in_repertoire}
@@ -313,18 +367,37 @@
       {:else if data && !row}
         <div class="none enter">
           <p>Keine Partien mit diesem Opening für diese Filter.</p>
-          {#if filtered}<button type="button" class="sm" onclick={() => setFilters({ ...DEFAULT_FILTERS })}>Filter zurücksetzen</button>{/if}
+          {#if filtered}<button type="button" class="sm" onclick={() => setFilters({ ...DEFAULT_FILTERS })}>
+              Filter zurücksetzen
+            </button>{/if}
         </div>
       {:else}
         {@render kpis(row, [
           { k: 'Ø Elo-Abstand', v: signed(row?.avg_elo_diff), title: 'Deine Wertung minus die des Gegners' },
-          { k: 'Buch bis Zug', v: row?.avg_book_exit_move == null ? '–' : `Ø ${row.avg_book_exit_move.toLocaleString('de-DE', { maximumFractionDigits: 1 })}` },
-          { k: 'Ich weiche ab', v: row?.after_book.own_deviation.games ? `${fmtPct(row.after_book.own_deviation.score)} · ${row.after_book.own_deviation.games}` : '–', title: 'Score, wenn du zuerst vom Buch abweichst (Score · Partien)', thin: isThin(row?.after_book.own_deviation.games ?? 0) },
-          { k: 'Gegner weicht ab', v: row?.after_book.opponent_deviation.games ? `${fmtPct(row.after_book.opponent_deviation.score)} · ${row.after_book.opponent_deviation.games}` : '–', title: 'Score, wenn der Gegner zuerst vom Buch abweicht (Score · Partien)', thin: isThin(row?.after_book.opponent_deviation.games ?? 0) },
+          {
+            k: 'Buch bis Zug',
+            v: row?.avg_book_exit_move == null ? '–' : `Ø ${row.avg_book_exit_move.toLocaleString('de-DE', { maximumFractionDigits: 1 })}`,
+          },
+          {
+            k: 'Ich weiche ab',
+            v: row?.after_book.own_deviation.games
+              ? `${fmtPct(row.after_book.own_deviation.score)} · ${row.after_book.own_deviation.games}`
+              : '–',
+            title: 'Score, wenn du zuerst vom Buch abweichst (Score · Partien)',
+            thin: isThin(row?.after_book.own_deviation.games ?? 0),
+          },
+          {
+            k: 'Gegner weicht ab',
+            v: row?.after_book.opponent_deviation.games
+              ? `${fmtPct(row.after_book.opponent_deviation.score)} · ${row.after_book.opponent_deviation.games}`
+              : '–',
+            title: 'Score, wenn der Gegner zuerst vom Buch abweicht (Score · Partien)',
+            thin: isThin(row?.after_book.opponent_deviation.games ?? 0),
+          },
         ])}
         {#if row && isThin(row.games)}<p class="note">Unter 10 Partien: Die Werte sind noch unsicher.</p>{/if}
         <div class="body enter">{@render charts()}</div>
-        {#if detail && row}<InsightsGames filters={f} {detail} reload={reload} />{/if}
+        {#if detail && row}<InsightsGames filters={f} {detail} {reload} />{/if}
       {/if}
     {:else}
       {#if rep && noGames}
@@ -332,14 +405,19 @@
       {:else if !accErr && !err && !noGames && data?.total.games !== 0}
         {@render kpis(data?.total, bySide(sides))}
       {/if}
-      <PillTabs tabs="ins" label="Abschnitte" bind:value={() => shown, pick} options={[
-        { value: 'openings', label: 'Openings' },
-        { value: 'muster', label: 'Muster' },
-        { value: 'taktik', label: 'Taktik' },
-        { value: 'spielweise', label: 'Spielweise' },
-        { value: 'engine', label: 'Engine-Analyse' },
-        { value: 'repertoire', label: 'Repertoire' },
-      ]} />
+      <PillTabs
+        tabs="ins"
+        label="Abschnitte"
+        bind:value={() => shown, pick}
+        options={[
+          { value: 'openings', label: 'Openings' },
+          { value: 'muster', label: 'Muster' },
+          { value: 'taktik', label: 'Taktik' },
+          { value: 'spielweise', label: 'Spielweise' },
+          { value: 'engine', label: 'Engine-Analyse' },
+          { value: 'repertoire', label: 'Repertoire' },
+        ]}
+      />
       <div id="ins-panel" class="body" class:scroll={shown !== 'muster' || noGames} role="tabpanel" aria-labelledby="ins-tab-{shown}">
         {#if shown === 'repertoire'}
           <RepertoireTab filters={f} openings={repertoire} />

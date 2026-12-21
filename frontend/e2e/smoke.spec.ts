@@ -21,11 +21,30 @@ function beobachte(page: Page) {
 async function ersteVariation(page: Page) {
   const r = await page.request.get('/api/openings/pirc');
   expect(r.ok()).toBeTruthy();
-  return (await r.json()) as { variations: { id: string; side: 'w' | 'b'; moves: { uci: string; color: 'w' | 'b'; alternatives: { uci: string; verdict: string }[] }[] }[] };
+  return (await r.json()) as {
+    variations: {
+      id: string;
+      side: 'w' | 'b';
+      moves: { uci: string; color: 'w' | 'b'; alternatives: { uci: string; verdict: string }[] }[];
+    }[];
+  };
 }
 
 test.describe('Routen ohne Konsolenfehler', () => {
-  const routen = ['#/', '#/o/pirc', '#/o/pirc/uebersicht', '#/mixed', '#/mixed/pirc', '#/play', '#/rating', '#/review', '#/perfect/pirc', '#/insights', '#/insights/o/w/Pirc%20Defense', '#/analyse'];
+  const routen = [
+    '#/',
+    '#/o/pirc',
+    '#/o/pirc/uebersicht',
+    '#/mixed',
+    '#/mixed/pirc',
+    '#/play',
+    '#/rating',
+    '#/review',
+    '#/perfect/pirc',
+    '#/insights',
+    '#/insights/o/w/Pirc%20Defense',
+    '#/analyse',
+  ];
   for (const route of routen) {
     test(route, async ({ page }) => {
       const fehler = beobachte(page);
@@ -60,7 +79,10 @@ test('alte Adresse #/partien landet auf Insights', async ({ page }) => {
 /** Mittelpunkt eines Feldes (z. B. "e2") in Seitenkoordinaten, berücksichtigt die Brettdrehung. */
 async function feld(page: Page, sq: string) {
   const box = (await page.locator('cg-board').boundingBox())!;
-  const schwarzUnten = await page.locator('.cg-wrap').first().evaluate((el) => el.classList.contains('orientation-black'));
+  const schwarzUnten = await page
+    .locator('.cg-wrap')
+    .first()
+    .evaluate((el) => el.classList.contains('orientation-black'));
   const f = sq.charCodeAt(0) - 97;
   const r = Number(sq[1]) - 1;
   const s = box.width / 8;

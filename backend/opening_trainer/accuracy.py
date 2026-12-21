@@ -10,6 +10,7 @@ UCI-Prozess. So stimmen die Bewertungen mit dem Browser überein (gleiche Engine
 
 from __future__ import annotations
 
+import contextlib
 import json
 import math
 import os
@@ -19,8 +20,9 @@ import subprocess
 import threading
 import time
 from collections.abc import Callable, Iterable
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 import chess
 
@@ -99,7 +101,7 @@ def needed_plies(plies: list[int]) -> list[int]:
 
 def accuracy_from_evals(moves: list[str], side: str, plies: list[int], cp: Callable[[int], float]) -> dict:
     sign = 1 if side == "w" else -1
-    per_move = [
+    per_move: list[dict[str, Any]] = [
         {"ply": p, "san": moves[p], "acc": move_accuracy(win_percent(sign * cp(p)), win_percent(sign * cp(p + 1)))}
         for p in plies
     ]
@@ -186,7 +188,7 @@ def save_results(user: str, results: Iterable[dict], version: str = ACCURACY_VER
         blob = {
             "format": FORMAT,
             "version": version,
-            "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "updated_at": datetime.now(UTC).isoformat(timespec="seconds"),
             "results": current,
         }
         tmp = path.with_name(f"{FILE_NAME}.{os.getpid()}.{threading.get_ident()}.tmp")
@@ -214,7 +216,9 @@ def find_engine() -> tuple[str, Path]:
     """Node und die Stockfish-WASM-Datei des Frontends finden."""
     node = shutil.which("node")
     if not node:
-        raise EngineError("Node.js wurde nicht gefunden. Installiere Node.js (https://nodejs.org) und versuche es erneut.")
+        raise EngineError(
+            "Node.js wurde nicht gefunden. Installiere Node.js (https://nodejs.org) und versuche es erneut."
+        )
     for d in ENGINE_DIRS:
         if (d / ENGINE_FILE).exists() and (d / ENGINE_FILE.replace(".js", ".wasm")).exists():
             return node, d / ENGINE_FILE
@@ -225,8 +229,8 @@ class UciEngine:
     """Ein Stockfish-Prozess, Bewertung wie ``engine.ts`` im Browser (letzte info-Zeile mit pv, ohne Schranken)."""
 
     def __init__(self, node: str, js: Path):
-        flags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
-        self.proc = subprocess.Popen(
+        flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) if os.name == "nt" else 0
+        self.proc = subprocess.Popen(  # noqa: S603 (node und Skript stammen aus der eigenen Installation)
             [node, str(js)],
             cwd=str(js.parent),
             stdin=subprocess.PIPE,
@@ -245,14 +249,16 @@ class UciEngine:
 
     def _send(self, cmd: str) -> None:
         try:
-            assert self.proc.stdin
+            if self.proc.stdin is None:
+                raise EngineError("Engine beendet")
             self.proc.stdin.write(cmd + "\n")
             self.proc.stdin.flush()
         except (OSError, ValueError) as e:
             raise EngineError("Engine beendet") from e
 
     def _lines(self):
-        assert self.proc.stdout
+        if self.proc.stdout is None:
+            raise EngineError("Engine beendet")
         while True:
             line = self.proc.stdout.readline()
             if not line:
@@ -304,10 +310,8 @@ class UciEngine:
         return None
 
     def close(self) -> None:
-        try:
+        with contextlib.suppress(EngineError):
             self._send("quit")
-        except EngineError:
-            pass
         try:
             self.proc.wait(timeout=2)
         except subprocess.TimeoutExpired:
@@ -340,7 +344,7 @@ def analyse_game(game: dict, evaluate: Callable[[str], float]) -> dict:
     return {"id": game["id"], **accuracy_from_evals(sans, side, plies, cp.__getitem__)}
 
 
-def run_analysis(
+def run_analysis(  # noqa: C901 (Bestand, Aufteilen wäre ein Umbau)
     games: list[dict],
     jobs: int,
     on_result: Callable[[dict], None],
@@ -397,10 +401,8 @@ def run_analysis(
                 except Exception as e:  # noqa: BLE001 (ungültige Partie überspringen)
                     out.put(("err", g, e))
         finally:
-            try:
+            with contextlib.suppress(Exception):  # Schließen darf nie stören
                 eng.close()
-            except Exception:  # noqa: BLE001
-                pass
             out.put(("exit", None, None))
 
     threads = [threading.Thread(target=worker, daemon=True) for _ in range(max(1, min(jobs, len(games))))]
@@ -428,10 +430,8 @@ def run_analysis(
         stop.set()
         with lock:
             for e in engines:
-                try:
+                with contextlib.suppress(Exception):  # Aufräumen darf nie stören
                     e.kill()
-                except Exception:  # noqa: BLE001
-                    pass
         raise
     if fatal and not stop.is_set() and not todo.empty():
         raise EngineError(f"Engine-Fehler: {fatal}")

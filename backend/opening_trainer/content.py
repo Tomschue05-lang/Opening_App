@@ -83,7 +83,8 @@ class Variation:
     moves: list[Move]
     summary: Summary
     draft: bool = False
-    # Plan-Quiz am Ende der Linie: Frage mit der Lösung als [%cal …] (Endstellung), z. B. "Wohin springt der Sg3? [%cal Gg3f5]"
+    # Plan-Quiz am Ende der Linie: Frage mit der Lösung als [%cal …] (Endstellung),
+    # z. B. "Wohin springt der Sg3? [%cal Gg3f5]"
     quiz: str = ""
     custom: bool = False  # eigene Linie aus „Meine Partien“ (data/eigene-linien), löschbar
 
@@ -116,12 +117,14 @@ class Opening:
     stats: dict = field(default_factory=dict)
 
     def preview_fen(self, max_plies: int = 10) -> str:
-        """Stellung nach den gemeinsamen ersten Zügen aller Variationen (höchstens `max_plies` Halbzüge), für die Kachel."""
+        """Stellung nach den gemeinsamen Zügen aller Variationen (höchstens `max_plies` Halbzüge) für die Kachel."""
         lines = [v.moves for v in self.variations if v.moves]
         if not lines:
             return ""
         n = 0
-        while n < max_plies and n < len(lines[0]) - 1 and all(len(m) > n and m[n].uci == lines[0][n].uci for m in lines):
+        while (
+            n < max_plies and n < len(lines[0]) - 1 and all(len(m) > n and m[n].uci == lines[0][n].uci for m in lines)
+        ):
             n += 1
         return lines[0][n].fen_before
 
@@ -222,9 +225,7 @@ def parse_variation_pgn(text: str, where: str, issues: list[Issue]) -> list[Move
         for alt in node.variations[1:]:
             alt_comment, _ = _parse_comment(" ".join(alt.comments))
             verdict = "bad" if alt.nags & BAD_NAGS else "ok"
-            alts.append(
-                Alternative(board.san(alt.move), alt.move.uci(), verdict, alt_comment)
-            )
+            alts.append(Alternative(board.san(alt.move), alt.move.uci(), verdict, alt_comment))
         moves.append(
             Move(
                 ply=ply,
@@ -471,7 +472,7 @@ def _stat_counts(stats: dict, path: list[str]) -> dict[str, int]:
     root = stats.get("root") or []
     if path[: len(root)] != root:
         return {}
-    rel = path[len(root):]
+    rel = path[len(root) :]
     out: dict[str, int] = {}
     if not rel:
         for m in stats.get("moves", []):
@@ -496,7 +497,7 @@ def _add_weights(node: dict, path: list[str], stats: dict[str, dict], opening_id
         if known:
             floor = min(known)  # Kinder ohne Daten zählen wie das seltenste bekannte
             raw = [total.get(c["san"], 0) or floor for c in kids]
-            for c, r in zip(kids, raw):
+            for c, r in zip(kids, raw, strict=False):
                 c["weight"] = round(r / sum(raw), 4)
     for c in kids:
         _add_weights(c, path + [c["san"]], stats, opening_ids)
@@ -548,7 +549,7 @@ def find_conflicts(variations: list[Variation]) -> list[str]:
             key = (v.side, " ".join(x.uci for x in v.moves[: m.ply]))
             seen.setdefault(key, {}).setdefault(m.san, v.id)
     out = []
-    for (side, _), answers in seen.items():
+    for (_side, _), answers in seen.items():
         if len(answers) > 1:
             out.append(", ".join(f"{san} ({vid})" for san, vid in answers.items()))
     return out
@@ -626,12 +627,14 @@ def validate(content_dir: Path, custom_dir: Path | None = None) -> list[Issue]:
             _validate_variation(v, f"{o.id}/{v.id}", issues, curated=True)
         for c in find_conflicts(o.variations):
             issues.append(
-                Issue("warning", o.id, f"zwei eigene Züge in derselben Stellung: {c} – im gemischten Modus gelten beide")
+                Issue(
+                    "warning", o.id, f"zwei eigene Züge in derselben Stellung: {c} – im gemischten Modus gelten beide"
+                )
             )
     return issues
 
 
-def _validate_variation(v: Variation, where: str, issues: list[Issue], curated: bool = False) -> None:
+def _validate_variation(v: Variation, where: str, issues: list[Issue], curated: bool = False) -> None:  # noqa: C901 (Bestand, Aufteilen wäre ein Umbau)
     """Legalität, Pfeile und (nur bei gepflegten Inhalten) Tipps, Zusammenfassung und Länge der Pläne."""
     mine = [m for m in v.moves[v.start :] if m.color == v.side]
     if not mine:
@@ -676,8 +679,10 @@ def _validate_variation(v: Variation, where: str, issues: list[Issue], curated: 
         for a, b, _ in m.arrows:
             sq = chess.parse_square(a)
             if before.piece_at(sq) is None and after.piece_at(sq) is None:
-                issues.append(Issue("warning", where, f"Kommentar zu {m.san}: Pfeil {a}-{b} beginnt auf einem leeren Feld"))
+                issues.append(
+                    Issue("warning", where, f"Kommentar zu {m.san}: Pfeil {a}-{b} beginnt auf einem leeren Feld")
+                )
     for m in v.moves:
-        for a in m.alternatives:
-            if a.uci == m.uci:
-                issues.append(Issue("error", where, f"Alternative {a.san} ist der Hauptzug"))
+        for alt in m.alternatives:
+            if alt.uci == m.uci:
+                issues.append(Issue("error", where, f"Alternative {alt.san} ist der Hauptzug"))

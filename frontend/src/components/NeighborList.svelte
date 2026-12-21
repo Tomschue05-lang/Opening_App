@@ -15,11 +15,13 @@
   <nav class="nb" aria-label="Weitere Linien dieser Gruppe">
     <h3>{group?.name || 'Weitere Linien'}</h3>
     <ul>
-      {#each list as v}
+      {#each list as v (v.id)}
         <li>
           <a href="#{variationPath(opening.id, v.id)}" class:on={v.id === current} aria-current={v.id === current ? 'page' : undefined}>
             <span class="t">{v.title}</span>
-            <span class="s" aria-label="{stars(v.id)} von 3 Sternen">{#if stars(v.id)}{'★'.repeat(stars(v.id))}{/if}</span>
+            <span class="s" aria-label="{stars(v.id)} von 3 Sternen">
+              {#if stars(v.id)}{'★'.repeat(stars(v.id))}{/if}
+            </span>
           </a>
         </li>
       {/each}

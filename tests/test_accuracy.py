@@ -7,7 +7,6 @@ from pathlib import Path
 import chess
 import pytest
 from fastapi.testclient import TestClient
-
 from opening_trainer import accuracy as A
 from opening_trainer import chesscom
 from opening_trainer.app import CONTENT_DIR, create_app
@@ -69,7 +68,7 @@ def test_game_vectors_through_analyse_game():
         by_fen = {fens[int(i)]: cp for i, cp in g["evals"].items()}
         seen = []
 
-        def evaluate(fen):
+        def evaluate(fen, seen=seen, by_fen=by_fen):
             seen.append(fen)
             return by_fen[fen]
 
@@ -78,7 +77,7 @@ def test_game_vectors_through_analyse_game():
         assert r["accuracy"] == pytest.approx(g["expected"]["accuracy"], abs=1e-9)
         assert [m["ply"] for m in r["perMove"]] == g["plies"]
         assert [m["san"] for m in r["perMove"]] == [m["san"] for m in g["expected"]["perMove"]]
-        for a, b in zip(r["perMove"], g["expected"]["perMove"]):
+        for a, b in zip(r["perMove"], g["expected"]["perMove"], strict=False):
             assert a["acc"] == pytest.approx(b["acc"], abs=1e-9)
 
 
@@ -114,15 +113,18 @@ def test_broken_file_reads_empty(cache):
     assert set(A.read_analysis(NAME)) == {"a"}
 
 
-@pytest.mark.parametrize("bad", [
-    {"id": "", "accuracy": 1, "perMove": []},
-    {"id": "x" * 201, "accuracy": 1, "perMove": []},
-    {"id": "a", "accuracy": 101, "perMove": []},
-    {"id": "a", "accuracy": float("nan"), "perMove": []},
-    {"id": "a", "accuracy": 50, "perMove": [{"ply": 0, "san": "e4", "acc": 50}] * 16},
-    {"id": "a", "accuracy": 50, "perMove": [{"ply": -1, "san": "e4", "acc": 50}]},
-    {"id": "a", "accuracy": 50, "perMove": [{"ply": 0, "san": "x" * 11, "acc": 50}]},
-])
+@pytest.mark.parametrize(
+    "bad",
+    [
+        {"id": "", "accuracy": 1, "perMove": []},
+        {"id": "x" * 201, "accuracy": 1, "perMove": []},
+        {"id": "a", "accuracy": 101, "perMove": []},
+        {"id": "a", "accuracy": float("nan"), "perMove": []},
+        {"id": "a", "accuracy": 50, "perMove": [{"ply": 0, "san": "e4", "acc": 50}] * 16},
+        {"id": "a", "accuracy": 50, "perMove": [{"ply": -1, "san": "e4", "acc": 50}]},
+        {"id": "a", "accuracy": 50, "perMove": [{"ply": 0, "san": "x" * 11, "acc": 50}]},
+    ],
+)
 def test_invalid_results_rejected(cache, bad):
     with pytest.raises(A.InvalidResult):
         A.save_results(NAME, [bad])
@@ -217,8 +219,9 @@ def test_run_analysis_engine_failure_raises():
         raise A.EngineError("kaputt")
 
     with pytest.raises(A.EngineError):
-        A.run_analysis([{"id": "a", "moves": ["e4"], "side": "w", "theory_end": 0}], 2, lambda r: None,
-                       engine_factory=broken)
+        A.run_analysis(
+            [{"id": "a", "moves": ["e4"], "side": "w", "theory_end": 0}], 2, lambda r: None, engine_factory=broken
+        )
 
 
 def test_evaluate_without_legal_moves_needs_no_engine():

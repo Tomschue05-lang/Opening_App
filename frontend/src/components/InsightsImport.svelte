@@ -24,7 +24,10 @@
     const name = lichess.trim();
     err = null;
     msg = '';
-    if (!LICHESS_RE.test(name)) return (msg = 'Lichess-Namen haben 2 bis 30 Zeichen: Buchstaben, Ziffern, „_“ oder „-“.');
+    if (!LICHESS_RE.test(name)) {
+      msg = 'Lichess-Namen haben 2 bis 30 Zeichen: Buchstaben, Ziffern, „_“ oder „-“.';
+      return;
+    }
     busy = 'lichess';
     try {
       let s = await insightsApi.lichessSync(name);
@@ -50,11 +53,15 @@
     if (!file) return;
     err = null;
     msg = '';
-    if (!player.trim()) return (msg = 'Erst deinen Spielernamen aus der PGN eingeben.');
+    if (!player.trim()) {
+      msg = 'Erst deinen Spielernamen aus der PGN eingeben.';
+      return;
+    }
     busy = 'pgn';
     try {
       const r = await insightsApi.upload(player.trim(), file);
-      msg = `Fertig: ${games(r.games_new)}${r.skipped ? `, ${r.skipped} übersprungen` : ''}.`;
+      const skipped = r.skipped ? `, ${r.skipped} übersprungen` : '';
+      msg = `Fertig: ${games(r.games_new)}${skipped}.`;
       onimported();
     } catch (e2) {
       err = toApiError(e2);
@@ -76,9 +83,24 @@
   <div class="src">
     <label for="ins-player">PGN-Datei</label>
     <div class="line">
-      <input id="ins-player" bind:value={player} placeholder="Dein Name in der PGN" autocomplete="off" spellcheck="false" disabled={!!busy} />
+      <input
+        id="ins-player"
+        bind:value={player}
+        placeholder="Dein Name in der PGN"
+        autocomplete="off"
+        spellcheck="false"
+        disabled={!!busy}
+      />
       <button disabled={!!busy || !player.trim()} onclick={() => fileInput.click()}>{busy === 'pgn' ? 'Lädt …' : 'Datei wählen'}</button>
-      <input bind:this={fileInput} class="sr-only" type="file" accept=".pgn,text/plain,application/x-chess-pgn" tabindex="-1" aria-hidden="true" onchange={upload} />
+      <input
+        bind:this={fileInput}
+        class="sr-only"
+        type="file"
+        accept=".pgn,text/plain,application/x-chess-pgn"
+        tabindex="-1"
+        aria-hidden="true"
+        onchange={upload}
+      />
     </div>
   </div>
   <p class="msg" role="status">{msg}</p>

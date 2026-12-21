@@ -2,7 +2,6 @@ import shutil
 from pathlib import Path
 
 from fastapi.testclient import TestClient
-
 from opening_trainer.app import CONTENT_DIR, create_app
 
 

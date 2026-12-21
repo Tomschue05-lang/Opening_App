@@ -2,7 +2,6 @@ from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
-
 from opening_trainer.app import CONTENT_DIR, create_app
 from opening_trainer.content import load_all
 

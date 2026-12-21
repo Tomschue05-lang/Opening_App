@@ -12,7 +12,7 @@ import json
 import os
 import shutil
 import tempfile
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException, Request
@@ -39,7 +39,7 @@ def read_progress() -> dict:
         store = json.loads(raw)
         if not isinstance(store, dict):
             raise ValueError
-        saved = datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).isoformat()
+        saved = datetime.fromtimestamp(path.stat().st_mtime, UTC).isoformat()
     except (OSError, ValueError):
         return {"exists": False}
     return {"exists": True, "savedAt": saved, "store": store}

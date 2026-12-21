@@ -5,7 +5,7 @@ import { apiParams, type InsightFilters } from './insights-filters';
 import { signed } from './insights-core';
 
 // ── Taktik
-export const MOTIF_LABEL: Record<string, string> = {
+const MOTIF_LABEL: Record<string, string> = {
   fork: 'Gabel',
   pin: 'Fesselung',
   skewer: 'Spieß',
@@ -20,7 +20,7 @@ export const MOTIF_LABEL: Record<string, string> = {
 };
 export const motifLabel = (key: string) => MOTIF_LABEL[key] ?? key;
 
-export type MotifCounts = Record<string, number>;
+type MotifCounts = Record<string, number>;
 export interface TacticsResponse {
   rule_version: string;
   motifs: string[];
@@ -52,7 +52,13 @@ export const barWidth = (v: number, max: number) => (max > 0 ? Math.max(2, Math.
 export const fmtPer100 = (v: number) => v.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 // ── Endspiele
-export const ENDGAME_LABEL: Record<string, string> = { pawn: 'Bauern', rook: 'Turm', minor: 'Leichtfiguren', queen: 'Dame', mixed: 'Gemischt' };
+const ENDGAME_LABEL: Record<string, string> = {
+  pawn: 'Bauern',
+  rook: 'Turm',
+  minor: 'Leichtfiguren',
+  queen: 'Dame',
+  mixed: 'Gemischt',
+};
 export interface Rate {
   n: number;
   rate: number | null;
@@ -76,7 +82,8 @@ export interface EndgamesResponse {
 }
 export const endgameLabel = (t: string) => ENDGAME_LABEL[t] ?? t;
 /** Typen mit Partien zuerst (nach Anzahl), leere Typen am Ende in fester Reihenfolge. */
-export const endgameRows = (types: EndgameType[]) => [...types].sort((a, b) => Number(b.games > 0) - Number(a.games > 0) || b.games - a.games);
+export const endgameRows = (types: EndgameType[]) =>
+  [...types].sort((a, b) => Number(b.games > 0) - Number(a.games > 0) || b.games - a.games);
 /** Abweichung zum Gesamt-Score in Prozentpunkten: „+8 Pkt.“ */
 export const fmtPoints = (d: number | null | undefined) => (d == null ? '–' : `${signed(d * 100)} Pkt.`);
 export const fmtRate = (r: Rate) => (r.rate == null ? '–' : `${Math.round(r.rate * 100)} %`);
@@ -89,7 +96,7 @@ export function trend(d: number | null | undefined): 'up' | 'down' | 'flat' | 'n
 export const TREND_MARK = { up: '▲', down: '▼', flat: '●', none: '' } as const;
 
 // ── Struktur und Entwicklung
-export interface FeatureSide {
+interface FeatureSide {
   games: number;
   share: number | null;
   score: number | null;
@@ -104,7 +111,7 @@ export interface StructureResponse {
   features: { feature: string; label: string; me: FeatureSide; opponent: FeatureSide }[];
   types: { type: string; label: string; color: string; games: number; score: number | null }[];
 }
-export interface DevSide {
+interface DevSide {
   games: number;
   avg_score: number | null;
   castled_by_15: number;
@@ -116,7 +123,12 @@ export interface DevelopmentResponse {
   me: DevSide;
   opponent: DevSide;
   by_class: { class: string; label: string; games: number; score: number | null }[];
-  compare: { key: string; label: string; with: { games: number; score: number | null }; without: { games: number; score: number | null } }[];
+  compare: {
+    key: string;
+    label: string;
+    with: { games: number; score: number | null };
+    without: { games: number; score: number | null };
+  }[];
 }
 
 /** Merkmale mit mindestens einer eigenen Partie, nach Betrag der Score-Differenz absteigend. */
@@ -129,7 +141,7 @@ export const hasDevelopment = (d: DevelopmentResponse | null) => !!d && d.me.gam
 export const COLOR_NAME: Record<string, string> = { w: 'Weiß', b: 'Schwarz' };
 
 // ── Zeit
-export interface PressureSide {
+interface PressureSide {
   moves: number;
   error_rate: number | null;
   blunder_rate: number | null;

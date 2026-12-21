@@ -80,8 +80,10 @@ GAMES = {  # Datum -> Züge (Weiß = Tester)
 def pgn_text(games=GAMES, white="Tester"):
     out = []
     for date, moves in games.items():
-        out.append(f'[Event "x"]\n[White "{white}"]\n[Black "Gegner"]\n[Result "1-0"]\n[UTCDate "{date}"]\n'
-                   f'[UTCTime "10:00:00"]\n[TimeControl "180+2"]\n\n{moves}\n')
+        out.append(
+            f'[Event "x"]\n[White "{white}"]\n[Black "Gegner"]\n[Result "1-0"]\n[UTCDate "{date}"]\n'
+            f'[UTCTime "10:00:00"]\n[TimeControl "180+2"]\n\n{moves}\n'
+        )
     return "\n".join(out)
 
 
@@ -95,8 +97,13 @@ def book(tmp_path_factory):
 def wh(book):
     bk, custom = book
     w = get_warehouse().open()
-    pgn_upload.import_pgn(pgn_text(), "Tester", classifier=ingest.Classifier(bk, CONTENT_DIR, custom), warehouse=w,
-                          user=users.local_user())
+    pgn_upload.import_pgn(
+        pgn_text(),
+        "Tester",
+        classifier=ingest.Classifier(bk, CONTENT_DIR, custom),
+        warehouse=w,
+        user=users.local_user(),
+    )
     return w
 
 
@@ -243,8 +250,15 @@ def lines(*cps):
 
 def test_critical_plies():
     # MultiPV-Linien aus Sicht von Weiß, beste Linie für die Seite am Zug zuerst
-    evals = {1: lines(0, -10), 2: lines(300), 3: lines(300, 290), 4: lines(250, 700), 5: lines(250),
-             6: lines(240), 7: lines(230)}
+    evals = {
+        1: lines(0, -10),
+        2: lines(300),
+        3: lines(300, 290),
+        4: lines(250, 700),
+        5: lines(250),
+        6: lines(240),
+        7: lines(230),
+    }
     moves = [
         mv(0, 1, 2),  # Weiß: 0 -> +300, Sprung der Gewinnchance
         mv(1, 2, 3),  # nichts
@@ -312,8 +326,13 @@ def test_shared_evals_across_users(wh, q, book):
     first = sum(FakeEngine.calls.values())
     other = users.User(uuid.uuid4(), "B", datetime.now(UTC), "UTC", is_local=False)
     bk, custom = book
-    pgn_upload.import_pgn(pgn_text({"2021.01.01": GAMES["2020.01.02"]}), "Tester",
-                          classifier=ingest.Classifier(bk, CONTENT_DIR, custom), warehouse=wh, user=other)
+    pgn_upload.import_pgn(
+        pgn_text({"2021.01.01": GAMES["2020.01.02"]}),
+        "Tester",
+        classifier=ingest.Classifier(bk, CONTENT_DIR, custom),
+        warehouse=wh,
+        user=other,
+    )
     q.enqueue(an.JOB_KIND, str(other.user_id), {"scope": "all"})
     w.run()
     w.close()
@@ -499,15 +518,22 @@ def test_resume_on_startup(wh, q):
 
 def contrib_item(board, **kw):
     m = sorted(board.legal_moves, key=lambda x: x.uci())[0].uci()
-    d = {"position_hash": str(chess.polyglot.zobrist_hash(board)), "fen": board.fen(), "depth": 12, "multipv": 1,
-         "cp": 25, "pv": [m]}
+    d = {
+        "position_hash": str(chess.polyglot.zobrist_hash(board)),
+        "fen": board.fen(),
+        "depth": 12,
+        "multipv": 1,
+        "cp": 25,
+        "pv": [m],
+    }
     d.update(kw)
     return d
 
 
 def test_contrib_local_off(client):
-    r = client.post("/api/analysis/contrib", json={"engine_version": "sf19lite-d12-mpv2-f1",
-                                                   "evals": [contrib_item(chess.Board())]})
+    r = client.post(
+        "/api/analysis/contrib", json={"engine_version": "sf19lite-d12-mpv2-f1", "evals": [contrib_item(chess.Board())]}
+    )
     assert r.status_code == 403
 
 
@@ -539,13 +565,19 @@ def test_contrib_checks(client, wh, monkeypatch):
     assert got == [(uid(), "sf19lite-d12-mpv2-f1", 25, None), (uid(), "sf19lite-d12-mpv2-f1", None, -3)]
     assert rows(wh, "SELECT count(*) FROM fact_eval")[0][0] == 0  # nie in die gemeinsame Tabelle
     # gleiche Bewertung nochmal: idempotent
-    assert client.post("/api/analysis/contrib", json={"engine_version": "sf19lite-d12-mpv2-f1",
-                                                      "evals": evals[:1]}).json()["accepted"] == 1
+    assert (
+        client.post(
+            "/api/analysis/contrib", json={"engine_version": "sf19lite-d12-mpv2-f1", "evals": evals[:1]}
+        ).json()["accepted"]
+        == 1
+    )
     assert rows(wh, "SELECT count(*) FROM fact_eval_contrib")[0][0] == 2
     bad = client.post("/api/analysis/contrib", json={"engine_version": "sf19-native-d12-mpv2-f1", "evals": evals[:1]})
     assert bad.status_code == 422
-    assert client.post("/api/analysis/contrib", json={"engine_version": "sf19lite-d12-mpv2-f1",
-                                                      "evals": []}).status_code == 422
+    assert (
+        client.post("/api/analysis/contrib", json={"engine_version": "sf19lite-d12-mpv2-f1", "evals": []}).status_code
+        == 422
+    )
 
 
 def test_contrib_rate_limit(client, monkeypatch):
@@ -681,10 +713,14 @@ def test_fake_pass_needs_no_change_in_chunk(wh, q):
     todo = ["g1", "g2"]
     ran: list[list[str]] = []
     fake = EnginelessPass(
-        99, "Fake", "  Fake: {games}", False,  # type: ignore[arg-type]
+        99,
+        "Fake",
+        "  Fake: {games}",
+        False,  # type: ignore[arg-type]
         lambda cur, uid_, limit, v1, v2, n: list(todo),
         lambda cur, v1, v2: ["u"],
-        lambda cur, uid_, games, v1, v2: (ran.append(list(games)), todo.clear(), len(games))[2])
+        lambda cur, uid_, games, v1, v2: (ran.append(list(games)), todo.clear(), len(games))[2],
+    )
     q.enqueue(an.JOB_KIND, str(uid()), {"scope": "all"})
     w = worker(wh, q)
     w.passes = lambda: (*engineless_passes(), fake)  # type: ignore[method-assign]

@@ -30,7 +30,21 @@
     drawn?: Shape[];
   }
 
-  let { fen, orientation, turnColor, movable, dests, lastMove, check = false, shapes = [], badge, version = 0, premove = false, onmove, drawn = $bindable([]) }: Props = $props();
+  let {
+    fen,
+    orientation,
+    turnColor,
+    movable,
+    dests,
+    lastMove,
+    check = false,
+    shapes = [],
+    badge,
+    version = 0,
+    premove = false,
+    onmove,
+    drawn = $bindable([]),
+  }: Props = $props();
 
   let wrap: HTMLDivElement;
   let el: HTMLDivElement;
@@ -150,6 +164,7 @@
   const arrows = $derived(all.filter((s) => s.dest && s.dest !== s.orig));
   // Felder färbt chessground ein, damit sie wie bei chess.com unter den Figuren liegen
   $effect(() => {
+    // eslint-disable-next-line svelte/prefer-svelte-reactivity -- lokal, geht nur an chessground (kein Zustand)
     const m = new Map<Key, string>();
     for (const s of squares) m.set(s.orig as Key, `mark-${s.color}${s.faint ? ' faint' : ''}`);
     cg?.set({ highlight: { custom: m } });
@@ -171,7 +186,12 @@
     </defs>
     {#each arrows as s (`${s.orig}${s.dest}${s.color}${s.faint ? 'f' : ''}${orientation}`)}
       <!-- ein einziges geschlossenes Polygon je Pfeil: keine Nähte bei Transparenz, kein Schatten, keine Kontur -->
-      <polygon class="arrow" points={arrowPoints(s.orig, s.dest!, orientation)} style:fill={COLORS[s.color]} style:opacity={s.faint ? 0.45 : 0.8} />
+      <polygon
+        class="arrow"
+        points={arrowPoints(s.orig, s.dest!, orientation)}
+        style:fill={COLORS[s.color]}
+        style:opacity={s.faint ? 0.45 : 0.8}
+      />
     {/each}
     {#if badge && badgeAt}
       {#key `${badge.square}${badge.kind}`}
@@ -181,7 +201,9 @@
             {#if badge.kind === 'good'}
               <path d="M-0.085 0.004 L-0.022 0.066 L0.092 -0.058" />
             {:else if badge.kind === 'book'}
-              <path d="M0 -0.07 L0 0.08 M0 -0.07 C-0.04 -0.09 -0.08 -0.09 -0.1 -0.08 L-0.1 0.06 C-0.08 0.05 -0.04 0.05 0 0.08 C0.04 0.05 0.08 0.05 0.1 0.06 L0.1 -0.08 C0.08 -0.09 0.04 -0.09 0 -0.07" />
+              <path
+                d="M0 -0.07 L0 0.08 M0 -0.07 C-0.04 -0.09 -0.08 -0.09 -0.1 -0.08 L-0.1 0.06 C-0.08 0.05 -0.04 0.05 0 0.08 C0.04 0.05 0.08 0.05 0.1 0.06 L0.1 -0.08 C0.08 -0.09 0.04 -0.09 0 -0.07"
+              />
             {:else if badge.kind === 'bad'}
               <path d="M-0.065 -0.065 L0.065 0.065 M0.065 -0.065 L-0.065 0.065" />
             {:else}
@@ -309,7 +331,12 @@
     background-color: color-mix(in srgb, var(--arrow-alt) 40%, transparent);
   }
   .board :global(cg-board square.check) {
-    background-image: radial-gradient(circle closest-side, var(--arrow-danger) 0, color-mix(in srgb, var(--arrow-danger) 70%, transparent) 30%, transparent 95%);
+    background-image: radial-gradient(
+      circle closest-side,
+      var(--arrow-danger) 0,
+      color-mix(in srgb, var(--arrow-danger) 70%, transparent) 30%,
+      transparent 95%
+    );
   }
 
   /* ---------- Figuren beim Ziehen: folgen dem Cursor mit kleinem Schatten, keine Geisterfigur ---------- */

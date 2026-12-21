@@ -1,6 +1,29 @@
 import type { Run } from './progress-core';
 import { describe, expect, it } from 'vitest';
-import { KEY_V1, KEY_V2, daysBetween, defaultStore, loadStore, migrate, plyLabel, recordRun, today, weakPlies, weakQueue, weakStart, relDay, latestPlayed, isStale, newRecord, STEPS, dayPlus, nextStep, dueVariations, isDue, isNeverPlayed, normalize } from './progress-core';
+import {
+  KEY_V1,
+  KEY_V2,
+  daysBetween,
+  defaultStore,
+  loadStore,
+  migrate,
+  plyLabel,
+  recordRun,
+  today,
+  weakPlies,
+  weakQueue,
+  weakStart,
+  relDay,
+  latestPlayed,
+  isStale,
+  newRecord,
+  dayPlus,
+  nextStep,
+  dueVariations,
+  isDue,
+  isNeverPlayed,
+  normalize,
+} from './progress-core';
 
 describe('migrate', () => {
   it('übernimmt Sterne und Einstellungen', () => {
@@ -122,7 +145,14 @@ describe('relDay', () => {
 
 describe('Schwachstellen (C4)', () => {
   const now = new Date(2026, 11, 19, 12);
-  const run = (wrong: number[], right: number[] = []) => ({ stars: 1, errors: wrong.length, hints: 0, mode: 'train' as const, wrongPlies: wrong, rightPlies: right });
+  const run = (wrong: number[], right: number[] = []) => ({
+    stars: 1,
+    errors: wrong.length,
+    hints: 0,
+    mode: 'train' as const,
+    wrongPlies: wrong,
+    rightPlies: right,
+  });
 
   it('zählt Fehler hoch und baut sie mit richtigen Zügen ab, bei 0 wird gelöscht', () => {
     const s = defaultStore();
@@ -234,8 +264,14 @@ describe('Robustheit (O2)', () => {
   it('normalize repariert kaputte Rating- und Variationseinträge', () => {
     const raw = {
       v: 2,
-      rating: { overall: { rating: 'x', history: 5 }, perOpening: { pirc: { rating: 1300 }, bad: 7, ok: { rating: 1250, games: 2, history: [{ date: 'd', rating: 1250 }, { nope: 1 }] } } },
-      variations: { 'a/b': { stars: 'viel', plays: -3, step: 99, weak: { '3': { n: 2, last: 'd' }, x: { n: 1 }, '4': { n: 'z' } } }, 'c/d': 5 },
+      rating: {
+        overall: { rating: 'x', history: 5 },
+        perOpening: { pirc: { rating: 1300 }, bad: 7, ok: { rating: 1250, games: 2, history: [{ date: 'd', rating: 1250 }, { nope: 1 }] } },
+      },
+      variations: {
+        'a/b': { stars: 'viel', plays: -3, step: 99, weak: { '3': { n: 2, last: 'd' }, x: { n: 1 }, '4': { n: 'z' } } },
+        'c/d': 5,
+      },
     };
     const s = normalize(raw);
     expect(s.rating.overall).toEqual({ rating: 1200, games: 0, history: [] });
@@ -281,13 +317,20 @@ describe('Opening-Puzzles im Store', () => {
       },
     });
     expect(s.settings.puzzleSelection).toEqual(['pirc']);
-    expect(s.puzzles).toEqual({ stats: { a: { n: 3, ok: 3, last: '2026-12-01', again: false } }, streak: 4, best: 4, today: { day: '2026-12-21', n: 2, ok: 0 } });
+    expect(s.puzzles).toEqual({
+      stats: { a: { n: 3, ok: 3, last: '2026-12-01', again: false } },
+      streak: 4,
+      best: 4,
+      today: { day: '2026-12-21', n: 2, ok: 0 },
+    });
     expect(normalize({ v: 2, settings: { puzzleSelection: 'x' }, puzzles: 3 }).settings.puzzleSelection).toEqual([]);
   });
   it('höchstens 2000 Einträge', () => {
-    const stats = Object.fromEntries(Array.from({ length: 2005 }, (_, i) => [`k${i}`, { n: 1, ok: 1, last: i < 5 ? '2026-01-01' : '2026-02-01', again: false }]));
+    const stats = Object.fromEntries(
+      Array.from({ length: 2005 }, (_, i) => [`k${i}`, { n: 1, ok: 1, last: i < 5 ? '2026-01-01' : '2026-02-01', again: false }]),
+    );
     const s = normalize({ v: 2, puzzles: { stats } });
-    expect(Object.keys(s.puzzles.stats).length).toBe(2000);
+    expect(Object.keys(s.puzzles.stats)).toHaveLength(2000);
     expect(s.puzzles.stats.k0).toBeUndefined();
     expect(s.puzzles.stats.k5).toBeDefined();
   });

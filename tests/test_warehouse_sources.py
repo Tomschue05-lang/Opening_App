@@ -52,8 +52,10 @@ def net(monkeypatch):
 
 def dump(wh):
     with wh.cursor() as cur:
-        return {t: sorted(map(repr, cur.execute(f"SELECT * FROM {t}").fetchall()))  # noqa: S608
-                for t in db.TABLES}
+        return {
+            t: sorted(map(repr, cur.execute(f"SELECT * FROM {t}").fetchall()))  # noqa: S608
+            for t in db.TABLES
+        }
 
 
 def query(wh, sql, *args):
@@ -73,21 +75,46 @@ def test_lichess_import(net, wh, classifier):
     assert "since" not in req.url.params
     assert req.url.params["clocks"] == "true" and req.url.params["opening"] == "true"
 
-    rows = {r[0]: r for r in query(wh, "SELECT game_key, platform, account, color, result, termination, time_class, "
-                                       "(SELECT platform_class FROM dim_time_control t WHERE t.tc_id = v_game.tc_id), "
-                                       "time_control, my_rating, opp_rating, my_accuracy, url, "
-                                       "opening, eco FROM v_game")}
+    rows = {
+        r[0]: r
+        for r in query(
+            wh,
+            "SELECT game_key, platform, account, color, result, termination, time_class, "
+            "(SELECT platform_class FROM dim_time_control t WHERE t.tc_id = v_game.tc_id), "
+            "time_control, my_rating, opp_rating, my_accuracy, url, "
+            "opening, eco FROM v_game",
+        )
+    }
     assert set(rows) == {f"lichess:{i}" for i in ("aaaa1111", "bbbb2222", "dddd4444", "eeee5555", "ffff6666")}
     a = rows["lichess:aaaa1111"]
-    assert a[1:] == ("lichess", "litester", "w", "win", "resignation", "blitz", "blitz", "180+2", 1500, 1450, 91.0,
-                     "https://lichess.org/aaaa1111", a[13], "B07") and "Pirc" in a[13]
+    assert (
+        a[1:]
+        == (
+            "lichess",
+            "litester",
+            "w",
+            "win",
+            "resignation",
+            "blitz",
+            "blitz",
+            "180+2",
+            1500,
+            1450,
+            91.0,
+            "https://lichess.org/aaaa1111",
+            a[13],
+            "B07",
+        )
+        and "Pirc" in a[13]
+    )
     assert rows["lichess:bbbb2222"][3:6] == ("b", "loss", "checkmate")
     assert rows["lichess:dddd4444"][5:8] == ("agreement", "bullet", "ultraBullet")  # ultraBullet -> bullet
     assert rows["lichess:eeee5555"][4:8] == ("win", "timeout", "rapid", "classical")  # classical -> rapid
     assert rows["lichess:ffff6666"][6:9] == ("daily", "correspondence", "1/259200")
     # Variante bleibt als Rohpartie, ausgewertet wird sie nicht
     assert query(wh, "SELECT status, skip_reason FROM raw_game WHERE game_key = 'lichess:cccc3333'") == [
-        ("skipped", "variant:crazyhouse")]
+        ("skipped", "variant:crazyhouse")
+    ]
     # Uhrzeit je Halbzug aus dem PGN (%clk)
     with_clock = "SELECT count(*) FROM fact_move WHERE game_key = 'lichess:aaaa1111' AND clock_ms IS NOT NULL"
     assert query(wh, with_clock)[0][0] == 6
@@ -139,8 +166,11 @@ def test_upload_import_and_idempotency(wh, classifier):
     # 5 Partien: 2 gespielt, Chess960 und 'TimeControl -' (dritte gültige) ; Fremde nicht abgelegt
     assert (res.seen, res.games_new, res.skipped, res.raw_new) == (5, 3, 2, 4)
     assert res.skip_reasons == {"variant": 1, "not_a_player": 1}
-    rows = query(wh, "SELECT game_key, account, platform, color, result, termination, time_class, my_rating, "
-                     "opp_rating, opp_name, eco FROM v_game ORDER BY end_time, game_key")
+    rows = query(
+        wh,
+        "SELECT game_key, account, platform, color, result, termination, time_class, my_rating, "
+        "opp_rating, opp_name, eco FROM v_game ORDER BY end_time, game_key",
+    )
     assert {r[2] for r in rows} == {"upload"} and {r[1] for r in rows} == {"upspieler"}
     by_color = {(r[3], r[4], r[5], r[6]) for r in rows}
     assert ("w", "win", "resignation", "blitz") in by_color
@@ -174,6 +204,7 @@ def test_upload_illegal_move_and_plies_limit(classifier, wh, monkeypatch):
 
 
 # ───────── Sichten über alle Quellen
+
 
 def test_views_across_sources_and_per_account(net, wh, classifier):
     lichess.import_lichess("litester", classifier=classifier, warehouse=wh)
@@ -220,8 +251,9 @@ def test_api_lichess_conflict_error_and_offline(client, net, monkeypatch):
 
 
 def test_api_upload(client):
-    r = client.post("/api/warehouse/upload", params={"player": "UpSpieler"}, content=UPLOAD,
-                    headers={"content-type": "text/plain"})
+    r = client.post(
+        "/api/warehouse/upload", params={"player": "UpSpieler"}, content=UPLOAD, headers={"content-type": "text/plain"}
+    )
     assert r.status_code == 200 and r.json()["games_new"] == 3 and r.json()["platform"] == "upload"
     again = client.post("/api/warehouse/upload", params={"player": "UpSpieler"}, content=UPLOAD).json()
     assert again["games_new"] == 0 and again["raw_new"] == 0

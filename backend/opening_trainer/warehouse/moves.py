@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import io
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import chess
 import chess.pgn
@@ -99,10 +99,9 @@ def phase_of(board: chess.Board, previous: str = "opening") -> str:
         return "endgame"
     if previous == "middlegame":
         return previous
-    sparse = (
-        (board.occupied_co[chess.WHITE] & chess.BB_RANK_1).bit_count() < 4
-        or (board.occupied_co[chess.BLACK] & chess.BB_RANK_8).bit_count() < 4
-    )
+    sparse = (board.occupied_co[chess.WHITE] & chess.BB_RANK_1).bit_count() < 4 or (
+        board.occupied_co[chess.BLACK] & chess.BB_RANK_8
+    ).bit_count() < 4
     return "middlegame" if pieces <= 10 or sparse else "opening"
 
 
@@ -117,15 +116,25 @@ class Replay:
 
 
 MOVE_COLUMNS = (
-    "ply", "color", "san", "uci", "fen_before", "hash_before", "hash_after",
-    "clock_ms", "time_spent_ms", "material_w", "material_b", "phase",
+    "ply",
+    "color",
+    "san",
+    "uci",
+    "fen_before",
+    "hash_before",
+    "hash_after",
+    "clock_ms",
+    "time_spent_ms",
+    "material_w",
+    "material_b",
+    "phase",
 )
 
 
 def _utc_start(headers: chess.pgn.Headers) -> datetime | None:
     date, time = headers.get("UTCDate", ""), headers.get("UTCTime", "")
     try:
-        return datetime.strptime(f"{date} {time}", "%Y.%m.%d %H:%M:%S").replace(tzinfo=timezone.utc)
+        return datetime.strptime(f"{date} {time}", "%Y.%m.%d %H:%M:%S").replace(tzinfo=UTC)
     except ValueError:
         return None
 
@@ -175,8 +184,22 @@ def replay(pgn: str, sans: list[str], tc: TimeControl) -> Replay:
                 spent_ms = max(0, min(MAX_INT32, prev + (0 if tc.per_move else inc_ms) - clock_ms))
         last[color] = clock_ms
 
-        out.moves.append((ply, "w" if color == chess.WHITE else "b", san, move.uci(), fen, h_before, h_after,
-                          clock_ms, spent_ms, mw, mb, phase))
+        out.moves.append(
+            (
+                ply,
+                "w" if color == chess.WHITE else "b",
+                san,
+                move.uci(),
+                fen,
+                h_before,
+                h_after,
+                clock_ms,
+                spent_ms,
+                mw,
+                mb,
+                phase,
+            )
+        )
         h_before = h_after
     out.final_fen = board.fen()
     return out

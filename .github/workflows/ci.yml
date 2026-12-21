@@ -79,8 +79,7 @@ jobs:
       - name: Inhalte prüfen
         run: uv run trainer validate
 
-      - name: Typprüfung (nur Warnung)
-        continue-on-error: true
+      - name: Typprüfung (mypy)
         run: uv run mypy backend
 
       - name: Neuer Code braucht mindestens 80 % Abdeckung (nur Pull Requests)

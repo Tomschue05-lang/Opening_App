@@ -111,7 +111,10 @@ function toGame(r: RawGame): ChesscomGame {
     accuracies: r.accuracies ? { me: r.accuracies.me ?? undefined, opponent: r.accuracies.opponent ?? undefined } : undefined,
     opening: { id: r.opening.id ?? undefined, name: r.opening.name, in_repertoire: r.opening.in_repertoire },
     theory_end: r.theory_end ?? r.moves.length,
-    left_repertoire_at: l && l.expected ? { ply: l.ply + 1, played: l.played, expected: l.expected, by: l.who, variation: l.variation ?? undefined } : undefined,
+    left_repertoire_at:
+      l && l.expected
+        ? { ply: l.ply + 1, played: l.played, expected: l.expected, by: l.who, variation: l.variation ?? undefined }
+        : undefined,
   };
 }
 function toSync(r: RawSync): SyncProgress {
@@ -177,7 +180,7 @@ export interface StoredAnalysis {
 }
 
 /** Höchstens so viele Ergebnisse je Anfrage (das Backend lehnt mehr ab). */
-export const SAVE_BATCH = 200;
+const SAVE_BATCH = 200;
 
 export const chesscomApi = {
   status: (user: string) =>
@@ -199,8 +202,7 @@ export const chesscomApi = {
   analysisIf: (user: string, etag?: string) =>
     ccIf(`${base(user)}/analysis?version=${encodeURIComponent(ACCURACY_VERSION)}`, etag, json<StoredAnalysis>),
 
-  analysis: (user: string) =>
-    cc(`${base(user)}/analysis?version=${encodeURIComponent(ACCURACY_VERSION)}`).then(json<StoredAnalysis>),
+  analysis: (user: string) => cc(`${base(user)}/analysis?version=${encodeURIComponent(ACCURACY_VERSION)}`).then(json<StoredAnalysis>),
 
   /** Im Browser gerechnete Ergebnisse dauerhaft speichern (in Paketen zu SAVE_BATCH). */
   async saveAnalysis(user: string, results: AccuracyResult[]): Promise<void> {

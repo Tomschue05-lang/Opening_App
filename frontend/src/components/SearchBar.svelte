@@ -1,6 +1,10 @@
 <script lang="ts">
   // „Search expand“: schmale Pille, die sich beim Fokus verbreitert und anhebt. ⌘K / Strg+K oder / springt hinein.
-  let { value = $bindable(''), placeholder = 'Suchen …', label = 'Suchen' }: { value?: string; placeholder?: string; label?: string } = $props();
+  let {
+    value = $bindable(''),
+    placeholder = 'Suchen …',
+    label = 'Suchen',
+  }: { value?: string; placeholder?: string; label?: string } = $props();
 
   let input: HTMLInputElement;
   const mac = /Mac|iPhone|iPad/.test(navigator.platform);
@@ -27,10 +31,24 @@
     aria-label={label}
     autocomplete="off"
     spellcheck="false"
-    onkeydown={(e) => e.key === 'Escape' && (value ? (value = '') : input.blur())}
+    onkeydown={(e) => {
+      if (e.key !== 'Escape') return;
+      if (value) value = '';
+      else input.blur();
+    }}
   />
   {#if value}
-    <button type="button" class="ib sm round clear" aria-label="Suche leeren" onclick={() => { value = ''; input.focus(); }}>×</button>
+    <button
+      type="button"
+      class="ib sm round clear"
+      aria-label="Suche leeren"
+      onclick={() => {
+        value = '';
+        input.focus();
+      }}
+    >
+      ×
+    </button>
   {:else}
     <kbd aria-hidden="true">{mac ? '⌘K' : 'Strg K'}</kbd>
   {/if}

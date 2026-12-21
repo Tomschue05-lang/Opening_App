@@ -52,8 +52,8 @@ export function totals(games: ChesscomGame[]) {
 }
 
 /** Ab so vielen Partien (oder diesem Anteil) gilt ein Opening außerhalb des Repertoires als „oft gespielt“. */
-export const SUGGEST_MIN_GAMES = 3;
-export const SUGGEST_MIN_SHARE = 0.05;
+const SUGGEST_MIN_GAMES = 3;
+const SUGGEST_MIN_SHARE = 0.05;
 
 export function aggregateOpenings(games: ChesscomGame[], accuracyOf: (id: string) => number | undefined = () => undefined): OpeningRow[] {
   const groups = new Map<string, ChesscomGame[]>();
@@ -93,7 +93,8 @@ export function sortRows(rows: OpeningRow[], key: SortKey, dir: 'asc' | 'desc'):
     .map((r, i) => [r, i] as const)
     .sort(([a, ia], [b, ib]) => {
       if (key === 'name') return sign * a.name.localeCompare(b.name, 'de') || ia - ib;
-      const va = a[key], vb = b[key];
+      const va = a[key],
+        vb = b[key];
       if (va === undefined && vb === undefined) return ia - ib;
       if (va === undefined) return 1;
       if (vb === undefined) return -1;
@@ -125,13 +126,25 @@ export function deviations(games: ChesscomGame[], nameOf: (id: string) => string
     const key = [g.opening.id, l.variation ?? '', l.ply, l.played, l.expected, l.by].join('|');
     const d = m.get(key);
     if (d) d.count++;
-    else m.set(key, { key, opening: g.opening.id, openingName: nameOf(g.opening.id), variation: l.variation, ply: l.ply, played: l.played, expected: l.expected, by: l.by, count: 1, moves: g.moves.slice(0, l.ply) });
+    else
+      m.set(key, {
+        key,
+        opening: g.opening.id,
+        openingName: nameOf(g.opening.id),
+        variation: l.variation,
+        ply: l.ply,
+        played: l.played,
+        expected: l.expected,
+        by: l.by,
+        count: 1,
+        moves: g.moves.slice(0, l.ply),
+      });
   }
   return [...m.values()].sort((a, b) => b.count - a.count || a.ply - b.ply).slice(0, limit);
 }
 
 /** Ab so vielen Partien lohnt eine eigene Übungslinie (I6). */
-export const LEARN_MIN_COUNT = 2;
+const LEARN_MIN_COUNT = 2;
 
 /** „Antwort lernen“ gibt es nur, wenn der Gegner abwich, das mindestens zweimal und die Züge bekannt sind. */
 export function canLearn(d: Pick<Deviation, 'by' | 'count' | 'moves' | 'ply'>): boolean {
@@ -151,9 +164,15 @@ export function practiceHref(d: Pick<Deviation, 'opening' | 'variation' | 'ply'>
 }
 
 /** Partien passend zu den Insights-Filtern (Zeitkontrolle, Zeitraum, Farbe). Der Konten-Filter gilt hier nicht. */
-export function gamesFor(games: ChesscomGame[], f: Pick<InsightFilters, 'tc' | 'period' | 'color'>, today: Date = new Date()): ChesscomGame[] {
+export function gamesFor(
+  games: ChesscomGame[],
+  f: Pick<InsightFilters, 'tc' | 'period' | 'color'>,
+  today: Date = new Date(),
+): ChesscomGame[] {
   const { from } = dateRange(f.period, today); // lokale Kalendertage
-  return games.filter((g) => (!from || g.date >= from) && (!f.tc.length || f.tc.includes(g.time_class)) && (!f.color || g.side === f.color));
+  return games.filter(
+    (g) => (!from || g.date >= from) && (!f.tc.length || f.tc.includes(g.time_class)) && (!f.color || g.side === f.color),
+  );
 }
 
 /** Was in „Wiederholen“ gebucht wird: die gewählten Zeitkontrollen, ohne Auswahl alles außer Daily (I5). */

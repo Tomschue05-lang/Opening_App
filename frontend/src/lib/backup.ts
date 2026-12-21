@@ -1,7 +1,7 @@
 // Fortschritt sichern (I10): Export/Import und Vergleich mit dem Backend-Spiegel. Reine Funktionen.
 import { normalize, type Store } from './progress-core';
 
-export const EXPORT_FORMAT = 'opening-trainer-fortschritt';
+const EXPORT_FORMAT = 'opening-trainer-fortschritt';
 
 export interface BackendProgress {
   exists: boolean;

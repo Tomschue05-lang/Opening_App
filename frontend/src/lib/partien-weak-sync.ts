@@ -14,7 +14,10 @@ export async function bookWeak(list: ChesscomGame[]): Promise<void> {
   const vars = new Map<string, Set<string>>();
   await Promise.all(
     [...new Set(todo.map((g) => g.opening.id!))].map((id) =>
-      api.opening(id).then((o) => vars.set(id, new Set(o.variations.map((v) => v.id)))).catch(() => {}),
+      api
+        .opening(id)
+        .then((o) => vars.set(id, new Set(o.variations.map((v) => v.id))))
+        .catch(() => {}),
     ),
   );
   bookPartien(todo, (o, v) => !!vars.get(o)?.has(v));

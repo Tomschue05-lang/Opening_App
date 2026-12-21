@@ -113,7 +113,13 @@ def test_game_legal_mate_brilliant_and_critical():
         },
     )
     got = [c.cls for c in cl.classify_game(moves, lines_for, book_exit_ply=4, rep_exit_ply=None)]
-    assert got == ["book"] * 4 + ["best"] * 4 + ["brilliant", "blunder", "critical", "best", "critical"]  # …Lxd1?? ist ab c2 (chess.com-Schwellen) ein Patzer
+    assert got == ["book"] * 4 + ["best"] * 4 + [
+        "brilliant",
+        "blunder",
+        "critical",
+        "best",
+        "critical",
+    ]  # …Lxd1?? ist ab c2 (chess.com-Schwellen) ein Patzer
 
 
 def test_game_recapture_is_not_only_move():

@@ -128,8 +128,16 @@ class UciEngine:
                 continue
             w = score.white()
             pv = tuple(m.uci() for m in info.get("pv", ()))
-            out.append(Line(int(info.get("multipv", i)), w.score(), w.mate(), pv, int(info.get("depth", depth)),
-                            info.get("nodes")))
+            out.append(
+                Line(
+                    int(info.get("multipv", i)),
+                    w.score(),
+                    w.mate(),
+                    pv,
+                    int(info.get("depth", depth)),
+                    info.get("nodes"),
+                )
+            )
         out.sort(key=lambda line: line.multipv)
         return out
 

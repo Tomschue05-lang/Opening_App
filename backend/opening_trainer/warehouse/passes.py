@@ -58,17 +58,30 @@ def engineless_passes() -> tuple[EnginelessPass, ...]:
 
     return (
         EnginelessPass(
-            Pass.CLASSIFY, "Zugklassen", "  Zugklassen: {games} Partien neu klassifiziert ({positions} Züge)", True,
-            classify_pending, classify_users,
-            lambda cur, uid, games, v1, v2: tf.classify_and_detect(cur, uid, games, v1, v2)),
+            Pass.CLASSIFY,
+            "Zugklassen",
+            "  Zugklassen: {games} Partien neu klassifiziert ({positions} Züge)",
+            True,
+            classify_pending,
+            classify_users,
+            lambda cur, uid, games, v1, v2: tf.classify_and_detect(cur, uid, games, v1, v2),
+        ),
         EnginelessPass(
-            Pass.ENDGAMES, "Endspiele", "  Endspiele: {games} Partien ausgewertet", False,
+            Pass.ENDGAMES,
+            "Endspiele",
+            "  Endspiele: {games} Partien ausgewertet",
+            False,
             lambda cur, uid, limit, v1, v2, n: eg.pending_games(cur, uid, limit, n=n),
             lambda cur, v1, v2: eg.users_pending(cur),
-            lambda cur, uid, games, v1, v2: eg.compute_and_write(cur, uid, games)),
+            lambda cur, uid, games, v1, v2: eg.compute_and_write(cur, uid, games),
+        ),
         EnginelessPass(
-            Pass.STRUCTURE, "Struktur und Entwicklung", "  Struktur und Entwicklung: {games} Partien", False,
+            Pass.STRUCTURE,
+            "Struktur und Entwicklung",
+            "  Struktur und Entwicklung: {games} Partien",
+            False,
             lambda cur, uid, limit, v1, v2, n: st.pending_games(cur, uid, limit, n=n),
             lambda cur, v1, v2: st.users_pending(cur),
-            lambda cur, uid, games, v1, v2: st.compute_and_write(cur, uid, games)),
+            lambda cur, uid, games, v1, v2: st.compute_and_write(cur, uid, games),
+        ),
     )

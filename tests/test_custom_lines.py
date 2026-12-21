@@ -6,7 +6,6 @@ from pathlib import Path
 import chess
 import pytest
 from fastapi.testclient import TestClient
-
 from opening_trainer import custom_lines
 from opening_trainer.app import CONTENT_DIR, create_app
 from opening_trainer.content import load_all, validate
@@ -98,10 +97,14 @@ def test_repertoire_source_wins_when_position_is_known():
 
 def test_explorer_source_picks_most_played_and_turns_off_on_error(monkeypatch):
     monkeypatch.delenv("OPENING_TRAINER_OFFLINE", raising=False)
-    ex = custom_lines.ExplorerSource(fetch=lambda fen: {"moves": [
-        {"uci": "e2e4", "white": 5, "draws": 1, "black": 2},
-        {"uci": "d2d4", "white": 20, "draws": 10, "black": 5},
-    ]})
+    ex = custom_lines.ExplorerSource(
+        fetch=lambda fen: {
+            "moves": [
+                {"uci": "e2e4", "white": 5, "draws": 1, "black": 2},
+                {"uci": "d2d4", "white": 20, "draws": 10, "black": 5},
+            ]
+        }
+    )
     assert ex(chess.Board()).uci() == "d2d4"
 
     def boom(fen):
@@ -124,7 +127,12 @@ def test_no_answer_and_wrong_side(tmp_path):
 
 
 def test_path_safety(tmp_path):
-    for oid, lid in (("..", "p-0123456789"), ("pirc", "../x"), ("pirc", "p-0123456789/../../a"), ("a/b", "p-0123456789")):
+    for oid, lid in (
+        ("..", "p-0123456789"),
+        ("pirc", "../x"),
+        ("pirc", "p-0123456789/../../a"),
+        ("a/b", "p-0123456789"),
+    ):
         with pytest.raises(custom_lines.LineError):
             custom_lines.line_path(tmp_path, oid, lid)
     assert custom_lines.line_path(tmp_path, "pirc", "p-0123456789").name == "p-0123456789.pgn"

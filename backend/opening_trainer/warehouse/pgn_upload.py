@@ -79,8 +79,16 @@ def _date(h: chess.pgn.Headers) -> datetime | None:
 
 
 def game_id(h: chess.pgn.Headers, sans: list[str]) -> str:
-    core = "\x1f".join([h.get("White", ""), h.get("Black", ""), h.get("UTCDate") or h.get("Date", ""),
-                        h.get("UTCTime") or h.get("Time", ""), h.get("Result", ""), " ".join(sans)])
+    core = "\x1f".join(
+        [
+            h.get("White", ""),
+            h.get("Black", ""),
+            h.get("UTCDate") or h.get("Date", ""),
+            h.get("UTCTime") or h.get("Time", ""),
+            h.get("Result", ""),
+            " ".join(sans),
+        ]
+    )
     return hashlib.sha256(core.encode("utf-8")).hexdigest()[:32]
 
 
@@ -96,8 +104,12 @@ def candidate(game: chess.pgn.Game, player: str, fetched_at: datetime) -> ing.Ca
     if game.errors:  # unzulässiger Zug: der Export enthält nur den Teil davor
         why = "unparseable"
     # Die ID auch bei Fehlern aus den Köpfen und Zügen bilden, soweit lesbar.
-    c = ing.Candidate(game_id=game_id(h, sans or [m.uci() for m in game.mainline_moves()]), format="pgn", payload=pgn,
-                      fetched_at=fetched_at)
+    c = ing.Candidate(
+        game_id=game_id(h, sans or [m.uci() for m in game.mainline_moves()]),
+        format="pgn",
+        payload=pgn,
+        fetched_at=fetched_at,
+    )
     white, black = h.get("White", ""), h.get("Black", "")
     mine = {"white": white, "black": black}
     key = player.casefold()

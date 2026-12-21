@@ -2,7 +2,24 @@
   // Analyse-Bereich der Insights-Seite (L4b): Stand, Fortschritt, Start mit Umfang und Zugklassen der eigenen Züge.
   // Der Stand wird nur abgefragt, solange die Analyse wartet oder läuft; beim Verlassen der Seite hört das auf.
   import { toApiError, type ApiError } from '../lib/api';
-  import { analysisApi, engineLabel, fmtEta, isActive, keepPolling, needsStart, passLine, percent, POLL_MS, progressLine, SCOPE_LABEL, SCOPES, startErrorText, type AnalysisStatus, type MoveClassesResponse, type Scope } from '../lib/insights-analysis';
+  import {
+    analysisApi,
+    engineLabel,
+    fmtEta,
+    isActive,
+    keepPolling,
+    needsStart,
+    passLine,
+    percent,
+    POLL_MS,
+    progressLine,
+    SCOPE_LABEL,
+    SCOPES,
+    startErrorText,
+    type AnalysisStatus,
+    type MoveClassesResponse,
+    type Scope,
+  } from '../lib/insights-analysis';
   import type { InsightFilters } from '../lib/insights-filters';
   import ErrorNotice from './ErrorNotice.svelte';
   import InsightsClasses from './InsightsClasses.svelte';
@@ -22,8 +39,8 @@
 
   // Stand laden; solange aktiv, nach POLL_MS erneut. Aufräumen bricht Anfrage und Timer ab.
   $effect(() => {
-    reload;
-    tick;
+    void reload;
+    void tick;
     const ac = new AbortController();
     let timer: ReturnType<typeof setTimeout> | undefined;
     analysisApi
@@ -44,8 +61,8 @@
   // Zugklassen: erst wenn Partien Klassen haben; nach jedem Stand-Wechsel der Analyse und bei Filtern neu.
   const classified = $derived(status?.games.classified ?? 0);
   $effect(() => {
-    reload;
-    classified;
+    void reload;
+    void classified;
     if (classified <= 0) {
       classes = null;
       return;
@@ -92,7 +109,15 @@
           <strong>{progressLine(status)}</strong>
           {#if active}<span class="mute">{passLine(status)}</span>{/if}
         </div>
-        <div class="track" role="progressbar" aria-label="Analyse-Fortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow={percent(status)} aria-valuetext="{percent(status)} %">
+        <div
+          class="track"
+          role="progressbar"
+          aria-label="Analyse-Fortschritt"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow={percent(status)}
+          aria-valuetext="{percent(status)} %"
+        >
           <i class:run={active} style:width="{percent(status)}%"></i>
         </div>
         <p class="meta mute">
@@ -115,7 +140,9 @@
             options={SCOPES.map((s) => ({ value: s, label: SCOPE_LABEL[s] }))}
             bind:value={() => scope, (v: Scope | undefined) => v && ((touched = true), (scope = v))}
           />
-          <button type="button" class="pri" disabled={starting || noEngine} onclick={start}>{starting ? 'Startet …' : 'Partien analysieren'}</button>
+          <button type="button" class="pri" disabled={starting || noEngine} onclick={start}>
+            {starting ? 'Startet …' : 'Partien analysieren'}
+          </button>
         </div>
         {#if noEngine}<p class="warn" role="status">Keine Engine gefunden. Stockfish muss installiert sein.</p>{/if}
       </div>
@@ -184,8 +211,12 @@
     animation: sweep 1.8s linear infinite;
   }
   @keyframes sweep {
-    from { background-position: 200% 0; }
-    to { background-position: -100% 0; }
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -100% 0;
+    }
   }
   .meta,
   .lead,

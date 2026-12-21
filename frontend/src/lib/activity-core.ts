@@ -2,7 +2,7 @@
 import { dayPlus, today, type Run, type Store } from './progress-core';
 
 /** Ein Tag: gespielte Linien, davon fehlerfrei, und Partien gegen Maia. */
-export interface DayActivity {
+interface DayActivity {
   lines: number;
   clean: number;
   maia: number;
@@ -18,7 +18,10 @@ const num = (x: unknown) => (typeof x === 'number' && Number.isFinite(x) && x > 
 export function normalizeActivity(raw: unknown): ActivityLog {
   const out: ActivityLog = {};
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return out;
-  const keys = Object.keys(raw).filter((k) => DAY_RE.test(k)).sort().slice(-MAX_ACTIVITY_DAYS);
+  const keys = Object.keys(raw)
+    .filter((k) => DAY_RE.test(k))
+    .sort()
+    .slice(-MAX_ACTIVITY_DAYS);
   for (const k of keys) {
     const v = (raw as Record<string, Record<string, unknown>>)[k] ?? {};
     const lines = num(v.lines);
@@ -109,7 +112,9 @@ export interface WeekSummary {
 export function thisWeek(log: ActivityLog, now: Date = new Date()): WeekSummary {
   const t = today(now);
   const mon = mondayOf(t);
-  let lines = 0, clean = 0, maia = 0;
+  let lines = 0,
+    clean = 0,
+    maia = 0;
   for (const [k, a] of Object.entries(log)) {
     if (k >= mon && k <= t) {
       lines += a.lines;

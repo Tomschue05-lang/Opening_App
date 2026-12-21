@@ -14,8 +14,6 @@ export function dests(game: Chess): Map<Key, Key[]> {
   return d;
 }
 
-export const color = (game: Chess) => (game.turn() === 'w' ? 'white' : 'black');
-
 /** Zug ausführen, ohne dass chess.js bei illegalen Zügen eine Exception wirft. */
 export function tryMove(game: Chess, mv: string | { from: string; to: string; promotion?: string }): Move | null {
   try {

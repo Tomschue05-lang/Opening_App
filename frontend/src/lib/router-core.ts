@@ -26,13 +26,15 @@ function parseInsights(hash: string): Route | undefined {
   if (!m) return undefined;
   const query = m[2] ?? '';
   const p = (m[1] ?? '').split('/').filter(Boolean);
-  if (p[0] === 'o' && (p[1] === 'w' || p[1] === 'b') && p[2]) return { page: 'insight', color: p[1], opening: decodeURIComponent(p.slice(2).join('/')), query };
+  if (p[0] === 'o' && (p[1] === 'w' || p[1] === 'b') && p[2])
+    return { page: 'insight', color: p[1], opening: decodeURIComponent(p.slice(2).join('/')), query };
   return { page: 'insights', query };
 }
 
 /** Neue Adresse für eine abgeschaffte Seite, sonst null. */
 export const legacyHash = (hash: string): string | null => (/^#?\/?partien(?=$|[/?])/.test(hash) ? '#/insights' : null);
 
+// eslint-disable-next-line sonarjs/cognitive-complexity -- Bestand (K6): Aufteilen wäre ein Umbau
 export function parse(hash: string): Route {
   try {
     const ins = parseInsights(hash);
@@ -46,8 +48,12 @@ export function parse(hash: string): Route {
   } catch {
     return { page: 'home' }; // kaputte Prozent-Kodierung: Startseite statt Absturz
   }
-  if (parts[0] === 'o' && parts[1] && parts[2] === 'v' && parts[3] && parts[4] === 'ab' && /^\d+$/.test(parts[5] ?? '')) return { page: 'train', opening: parts[1], variation: parts[3], ab: Number(parts[5]) };
-  if (parts[0] === 'o' && parts[1] && parts[2] === 'v' && parts[3]) return parts[4] === 'ansehen' ? { page: 'train', opening: parts[1], variation: parts[3], watch: true } :  { page: 'train', opening: parts[1], variation: parts[3] };
+  if (parts[0] === 'o' && parts[1] && parts[2] === 'v' && parts[3] && parts[4] === 'ab' && /^\d+$/.test(parts[5] ?? ''))
+    return { page: 'train', opening: parts[1], variation: parts[3], ab: Number(parts[5]) };
+  if (parts[0] === 'o' && parts[1] && parts[2] === 'v' && parts[3])
+    return parts[4] === 'ansehen'
+      ? { page: 'train', opening: parts[1], variation: parts[3], watch: true }
+      : { page: 'train', opening: parts[1], variation: parts[3] };
   if (parts[0] === 'o' && parts[1] && parts[2] === 'uebersicht') return { page: 'overview', opening: parts[1] };
   if (parts[0] === 'o' && parts[1]) return { page: 'opening', opening: parts[1] };
   if (parts[0] === 'review') return { page: 'review' };
@@ -67,4 +73,3 @@ export function parse(hash: string): Route {
   if (parts[0] === 'perfect') return parts[1] ? { page: 'perfect', openings: ids(parts[1]) } : { page: 'perfect', openings: [] };
   return { page: 'home' };
 }
-

@@ -3,7 +3,12 @@
   // oder eigener Inhalt (z. B. die Punkte beim Perfektionieren).
   import type { Snippet } from 'svelte';
 
-  let { label, count, pct, children }: { label: string; count: string; /** 0–100; ohne Wert kein Balken */ pct?: number; children?: Snippet } = $props();
+  let {
+    label,
+    count,
+    pct,
+    children,
+  }: { label: string; count: string; /** 0–100; ohne Wert kein Balken */ pct?: number; children?: Snippet } = $props();
 </script>
 
 <header class="phead">

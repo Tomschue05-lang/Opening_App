@@ -1,16 +1,6 @@
 {
   "$schema": "https://unpkg.com/knip@5/schema.json",
-  "entry": [
-    "src/main.ts",
-    "scripts/*.mjs",
-    "e2e/**/*.ts"
-  ],
-  "project": [
-    "src/**/*.{ts,svelte}",
-    "scripts/**",
-    "e2e/**"
-  ],
-  "ignoreDependencies": [
-    "stockfish"
-  ]
+  "entry": ["src/main.ts", "scripts/*.mjs", "e2e/**/*.ts"],
+  "project": ["src/**/*.{ts,svelte}", "scripts/**", "e2e/**"],
+  "ignoreDependencies": ["stockfish"]
 }

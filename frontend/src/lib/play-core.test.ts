@@ -8,7 +8,11 @@ const tree = node(undefined, undefined, node('e4', 'e2e4', node('e5', 'e7e5', no
 
 describe('Repertoire-Baum', () => {
   it('liefert die Antworten nach dem Weg', () => {
-    expect(repertoireReplies([tree], ['e4']).map((r) => r.san).sort()).toEqual(['c5', 'e5']);
+    expect(
+      repertoireReplies([tree], ['e4'])
+        .map((r) => r.san)
+        .sort(),
+    ).toEqual(['c5', 'e5']);
     expect(repertoireReplies([tree], ['e4', 'e5']).map((r) => r.san)).toEqual(['Nf3']);
     expect(repertoireReplies([tree], ['d4'])).toEqual([]);
   });
@@ -33,9 +37,17 @@ describe('Buch', () => {
   });
   it('zählt eigene Züge bis zum Theorie-Ende', () => {
     // Weiß: Halbzüge 0 und 2 (beide Buch, einer Repertoire); Halbzug 4 liegt hinter dem Ende
-    expect(countOwn(line, ['e4', 'e5', 'Nf3', 'a6', 'h4'], 'w')).toEqual({ ownMovesUntilTheoryEnd: 2, ownBookMoves: 2, ownRepertoireMoves: 1 });
+    expect(countOwn(line, ['e4', 'e5', 'Nf3', 'a6', 'h4'], 'w')).toEqual({
+      ownMovesUntilTheoryEnd: 2,
+      ownBookMoves: 2,
+      ownRepertoireMoves: 1,
+    });
     // Schwarz: Halbzug 1 (Buch) und 3 (abweichend, kein Buch)
-    expect(countOwn(line, ['e4', 'e5', 'Nf3', 'a6', 'h4'], 'b')).toEqual({ ownMovesUntilTheoryEnd: 2, ownBookMoves: 1, ownRepertoireMoves: 0 });
+    expect(countOwn(line, ['e4', 'e5', 'Nf3', 'a6', 'h4'], 'b')).toEqual({
+      ownMovesUntilTheoryEnd: 2,
+      ownBookMoves: 1,
+      ownRepertoireMoves: 0,
+    });
   });
   it('letzter bekannter Name', () => {
     expect(nameOf(line)).toBe('A');

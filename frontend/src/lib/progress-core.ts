@@ -6,9 +6,9 @@ import { emptyPuzzleData, trimStats, type PuzzleData, type PuzzleStat } from './
 export const KEY_V1 = 'opening-trainer-v1';
 export const KEY_V2 = 'opening-trainer-v2';
 
-export type RunMode = 'train' | 'mixed' | 'perfect' | 'review' | 'weak' | 'recap';
+type RunMode = 'train' | 'mixed' | 'perfect' | 'review' | 'weak' | 'recap';
 
-export interface WeakPly {
+interface WeakPly {
   n: number;
   last: string;
 }
@@ -51,7 +51,7 @@ export interface GameRecord {
   [k: string]: unknown;
 }
 
-export interface Settings {
+interface Settings {
   bothSides: boolean;
   showEngine: boolean;
   /** Bewertungsleiste unter dem Brett (im Training; beim Perfektionieren und gegen Maia immer aus) */
@@ -110,7 +110,21 @@ export function defaultStore(): Store {
     activity: {},
     learn: { day: '', n: 0 },
     variations: {},
-    settings: { bothSides: false, showEngine: true, showEval: true, sound: true, mixedSelection: [], maiaElo: 1500, maiaMode: 'free', extraPlies: 3, playSide: 'w', playSelection: [], partienWeak: true, learnPerDay: 3, puzzleSelection: [] },
+    settings: {
+      bothSides: false,
+      showEngine: true,
+      showEval: true,
+      sound: true,
+      mixedSelection: [],
+      maiaElo: 1500,
+      maiaMode: 'free',
+      extraPlies: 3,
+      playSide: 'w',
+      playSelection: [],
+      partienWeak: true,
+      learnPerDay: 3,
+      puzzleSelection: [],
+    },
     rating: { overall: newRating(), perOpening: {} },
     games: [],
     bookedGames: [],
@@ -154,6 +168,7 @@ function normalizeRating(x: unknown): RatingState {
 }
 
 /** Eintrag einer Variation sicher neu aufbauen (Zahlen geprüft, Schwachstellen einzeln). */
+// eslint-disable-next-line sonarjs/cognitive-complexity -- Bestand (K6): Aufteilen wäre ein Umbau
 function normalizeRecord(x: unknown): VariationRecord {
   const rec = newRecord();
   if (!isObj(x)) return rec;
@@ -200,12 +215,17 @@ export function normalize(raw: unknown): Store {
   const out: Store = {
     v: 2,
     activity: normalizeActivity(r.activity),
-    learn: isObj(r.learn) && typeof r.learn.day === 'string' && Number.isFinite(Number(r.learn.n)) ? { day: r.learn.day, n: Math.max(0, Math.floor(Number(r.learn.n))) } : { day: '', n: 0 },
+    learn:
+      isObj(r.learn) && typeof r.learn.day === 'string' && Number.isFinite(Number(r.learn.n))
+        ? { day: r.learn.day, n: Math.max(0, Math.floor(Number(r.learn.n))) }
+        : { day: '', n: 0 },
     variations: {},
     settings: { ...d.settings, ...(isObj(r.settings) ? r.settings : {}) },
     rating: {
       overall: normalizeRating(r.rating?.overall),
-      perOpening: Object.fromEntries(Object.entries(isObj(r.rating?.perOpening) ? r.rating!.perOpening : {}).map(([k, v]) => [k, normalizeRating(v)])),
+      perOpening: Object.fromEntries(
+        Object.entries(isObj(r.rating?.perOpening) ? r.rating!.perOpening : {}).map(([k, v]) => [k, normalizeRating(v)]),
+      ),
     },
     games: Array.isArray(r.games) ? r.games.slice(-MAX_GAMES) : [],
     bookedGames: Array.isArray(r.bookedGames) ? r.bookedGames.filter((x) => typeof x === 'string').slice(-2000) : [],
@@ -261,7 +281,7 @@ export function daysBetween(a: string | Date, b: string | Date): number {
 }
 
 /** Abstände der verteilten Wiederholung in Tagen; Stufe n (1-basiert) = STEPS[n-1]. */
-export const STEPS = [1, 3, 7, 14, 30, 60, 120];
+const STEPS = [1, 3, 7, 14, 30, 60, 120];
 
 /** Tag (YYYY-MM-DD) in `days` Kalendertagen ab `now`, in lokaler Zeit (sommerzeitfest). */
 export function dayPlus(days: number, now: Date = new Date()): string {
@@ -334,12 +354,13 @@ export function recordRun(store: Store, key: string, run: Run, now: Date = new D
 }
 
 /** Noch nie abgeschlossen: kein Durchgang gespeichert. Solche Linien startet man zuerst im Ansehen. */
-export const isNeverPlayed = (store: Store, opening: string, variation: string) => (r => !r || (r.plays === 0 && r.stars === 0))(store.variations[`${opening}/${variation}`]);
+export const isNeverPlayed = (store: Store, opening: string, variation: string) =>
+  ((r) => !r || (r.plays === 0 && r.stars === 0))(store.variations[`${opening}/${variation}`]);
 
 export const starsIn = (store: Store, opening: string, variation: string) => store.variations[`${opening}/${variation}`]?.stars ?? 0;
 
 /** Ab so vielen Tagen gilt ein schon geübtes Opening als „auffrischen“. */
-export const STALE_DAYS = 14;
+const STALE_DAYS = 14;
 
 /** Wann zuletzt geübt, als Text: „heute“, „gestern“, „vor 3 Tagen“, „vor 2 Wochen“, „vor 3 Monaten“. Ohne Wert: „noch nie geübt“. */
 export function relDay(iso: string | undefined, now: Date = new Date()): string {

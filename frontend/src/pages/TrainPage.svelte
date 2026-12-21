@@ -20,7 +20,17 @@
   import SideCard from '../components/SideCard.svelte';
   import CardHead from '../components/CardHead.svelte';
   import { chatContext } from '../lib/chat';
-  import { api, ApiError, toApiError, variationTree, type MixedData, type Opening, type Side, type Summary, type Variation } from '../lib/api';
+  import {
+    api,
+    ApiError,
+    toApiError,
+    variationTree,
+    type MixedData,
+    type Opening,
+    type Side,
+    type Summary,
+    type Variation,
+  } from '../lib/api';
   import { de, dests } from '../lib/chess';
   import { engine, type Score } from '../lib/engine';
   import { requestWrongMove } from '../lib/wrong-move';
@@ -30,17 +40,61 @@
   import { navigate } from '../lib/router.svelte';
   import { dueVariations, plyLabel, weakPlies, weakStart } from '../lib/progress-core';
   import { advance, buildQueue, current, type ReviewItem, type ReviewQueue } from '../lib/review-core';
-  import { advanceStep, buildSession, currentStep, noteLearned, orderedLines, pickNew, progressOf, type LearnItem, type LearnSession } from '../lib/learn-core';
+  import {
+    advanceStep,
+    buildSession,
+    currentStep,
+    noteLearned,
+    orderedLines,
+    pickNew,
+    progressOf,
+    type LearnItem,
+    type LearnSession,
+  } from '../lib/learn-core';
   import { isNeverPlayed } from '../lib/progress-core';
   import { endSession, inSession, nextInSession, sessionInfo } from '../lib/weak-session';
   import { concise, KIND_COLOR, type Shape } from '../lib/shapes';
   import { checkGuess, parseQuiz } from '../lib/quiz-core';
   import { play, preload, soundFor } from '../lib/sound';
   import { isEditableTarget, shortcutFor, type ShortcutAction, type ShortcutContext } from '../lib/shortcuts';
-  import { dotStates, finishAttempt, isComplete, loadSession, openSession, pause, pickNext, position, restartSession, saveSession, selectionKey, summaryText, type PerfectSession } from '../lib/perfect-core';
+  import {
+    dotStates,
+    finishAttempt,
+    isComplete,
+    loadSession,
+    openSession,
+    pause,
+    pickNext,
+    position,
+    restartSession,
+    saveSession,
+    selectionKey,
+    summaryText,
+    type PerfectSession,
+  } from '../lib/perfect-core';
   import { streakLine, streakWrong } from '../lib/streak.svelte';
 
-  let { openingId: openingIdProp, openingIds, variationId: variationIdProp, mixed = false, watch: watchProp = false, ab, review: reviewProp = false, perfect, learn = false }: { openingId?: string; openingIds?: string[]; variationId?: string; mixed?: boolean; watch?: boolean; ab?: number; review?: boolean; perfect?: string[]; learn?: boolean } = $props();
+  let {
+    openingId: openingIdProp,
+    openingIds,
+    variationId: variationIdProp,
+    mixed = false,
+    watch: watchProp = false,
+    ab,
+    review: reviewProp = false,
+    perfect,
+    learn = false,
+  }: {
+    openingId?: string;
+    openingIds?: string[];
+    variationId?: string;
+    mixed?: boolean;
+    watch?: boolean;
+    ab?: number;
+    review?: boolean;
+    perfect?: string[];
+    learn?: boolean;
+  } = $props();
 
   // Wiederholen (#/review): fällige Linien einzeln nacheinander; die aktuelle Linie ersetzt die Route-Parameter
   // Die Warteschlange entsteht erst, wenn feststeht, welche fälligen Linien es noch gibt (gelöschte fallen heraus)
@@ -51,6 +105,7 @@
     if (!reviewProp) return;
     untrack(async () => {
       const keys = dueVariations(progress);
+      // eslint-disable-next-line svelte/prefer-svelte-reactivity -- lokal in dieser Funktion, kein Zustand
       const known = new Map<string, Set<string>>();
       try {
         for (const id of new Set(keys.map((k) => k.split('/')[0]))) {
@@ -80,7 +135,6 @@
   const variationId = $derived(learn ? lStep?.variation : reviewProp ? revItem?.variation : variationIdProp);
   const reviewEnd = $derived(reviewProp && rReady && !revItem);
   const learnEnd = $derived(learn && lReady && !lStep);
-
 
   let error = $state('');
   let reload = $state(0); // Zähler: „Nochmal“ lädt die Daten neu
@@ -113,9 +167,13 @@
   let quizWrong = $state(false);
   let quizGuess = $state<Shape[]>([]); // selbst gezeichnete Pfeile (an das Brett gebunden)
   const quiz = $derived(parseQuiz(variation?.quiz));
-  const quizActive = $derived(!!quiz && quizState === 'ask' && trainer?.phase === 'done' && mode === 'train' && !watch && !perfect && !review && !mixed);
+  const quizActive = $derived(
+    !!quiz && quizState === 'ask' && trainer?.phase === 'done' && mode === 'train' && !watch && !perfect && !review && !mixed,
+  );
   // Plan-Quiz offen oder noch nicht dran: Pläne links bleiben verborgen, sonst verraten sie die Lösung
-  const hidePlans = $derived(!!quiz && mode === 'train' && !watch && !perfect && !review && !mixed && (trainer?.phase === 'play' || quizState === 'ask'));
+  const hidePlans = $derived(
+    !!quiz && mode === 'train' && !watch && !perfect && !review && !mixed && (trainer?.phase === 'play' || quizState === 'ask'),
+  );
   const quizShapes = $derived(quiz && quizState !== 'ask' ? quiz.solution : null);
   let flipped = $state(false);
   let score = $state<Score | undefined>();
@@ -147,9 +205,10 @@
   // Daten laden, sobald sich die Route ändert
   $effect(() => {
     const [oid, vid, mx, oids, pids] = [openingId, variationId, mixed, openingIds, perfect];
-    reload;
+    void reload;
     void (lq?.idx ?? 0); // neuer Schritt beim Neu-Lernen: Linie neu aufbauen
     error = '';
+    // eslint-disable-next-line sonarjs/cognitive-complexity -- Bestand (K6): Aufteilen wäre ein Umbau
     (async () => {
       try {
         if (mx) {
@@ -192,7 +251,14 @@
     quizState = 'ask';
     quizWrong = false;
     quizGuess = [];
-    startTrainer(new Trainer(variationTree(v), { side: v.side, mixed: false, start: ab !== undefined ? Math.min(weakStart(ab), v.moves.length - 1) : v.start, bothSides: () => progress.settings.bothSides }));
+    startTrainer(
+      new Trainer(variationTree(v), {
+        side: v.side,
+        mixed: false,
+        start: ab !== undefined ? Math.min(weakStart(ab), v.moves.length - 1) : v.start,
+        bothSides: () => progress.settings.bothSides,
+      }),
+    );
     if (watch) trainer?.destroy(); // Ansehen: der Trainer liefert nur Seite und Brett, er spielt nicht mit
   }
 
@@ -275,7 +341,18 @@
     untrack(() => {
       if (learn && lStep?.phase === 'train' && isNeverPlayed(progress, lStep.opening, lStep.variation)) noteLearned(progress); // zählt für das Tageslimit
     });
-    untrack(() => t.ends.forEach((e) => record(e.opening, e.variation, { stars: t.stars, errors: t.errors, hints: t.hints, mode: lStep?.phase === 'recap' ? 'recap' : review ? 'review' : mixed ? 'mixed' : ab !== undefined ? 'weak' : 'train', wrongPlies: [...t.wrongPlies], rightPlies: [...t.rightPlies] })));
+    untrack(() =>
+      t.ends.forEach((e) =>
+        record(e.opening, e.variation, {
+          stars: t.stars,
+          errors: t.errors,
+          hints: t.hints,
+          mode: lStep?.phase === 'recap' ? 'recap' : review ? 'review' : mixed ? 'mixed' : ab !== undefined ? 'weak' : 'train',
+          wrongPlies: [...t.wrongPlies],
+          rightPlies: [...t.rightPlies],
+        }),
+      ),
+    );
   });
 
   // Was am Ende gezeigt wird
@@ -337,6 +414,7 @@
   }
 
   // Brett-Props je nach Modus
+  // eslint-disable-next-line sonarjs/cognitive-complexity -- Bestand (K6): Aufteilen wäre ein Umbau
   const board = $derived.by(() => {
     if (mode === 'analysis' && ana) {
       const g = new Chess(ana.fen);
@@ -459,14 +537,20 @@
       progress.settings.sound = !progress.settings.sound;
       save();
       if (progress.settings.sound) play('move');
-    } else progress.settings.showEval = !progress.settings.showEval, save();
+    } else {
+      progress.settings.showEval = !progress.settings.showEval;
+      save();
+    }
   }
 
   function onkey(e: KeyboardEvent) {
     const t = e.target as HTMLElement;
     if (isEditableTarget(t) || e.altKey || e.ctrlKey || e.metaKey) return;
     if (helpOpen) return;
-    const sc = shortcutFor({ key: e.key, ctrlKey: e.ctrlKey, altKey: e.altKey, metaKey: e.metaKey, repeat: e.repeat, isComposing: e.isComposing, target: t }, shortcutCtx);
+    const sc = shortcutFor(
+      { key: e.key, ctrlKey: e.ctrlKey, altKey: e.altKey, metaKey: e.metaKey, repeat: e.repeat, isComposing: e.isComposing, target: t },
+      shortcutCtx,
+    );
     if (sc) {
       e.preventDefault();
       runShortcut(sc);
@@ -513,11 +597,18 @@
   });
 
   // Sprechblase über dem Brett: kurz und prägnant, Rest auf Wunsch
+  // eslint-disable-next-line sonarjs/cognitive-complexity -- Bestand (K6): Aufteilen wäre ein Umbau
   const coach = $derived.by(() => {
     if (!trainer || mode !== 'train') return null;
     if (watch && variation && view !== null) {
       const p = list[view - 1];
-      if (!p) return { kind: 'info' as const, title: 'Ansehen', ...concise(variation.intro), lead: concise(variation.intro).lead || 'Mit → geht es Zug für Zug weiter.' };
+      if (!p)
+        return {
+          kind: 'info' as const,
+          title: 'Ansehen',
+          ...concise(variation.intro),
+          lead: concise(variation.intro).lead || 'Mit → geht es Zug für Zug weiter.',
+        };
       const own = p.color === trainer.side;
       return {
         kind: (own ? 'good' : 'info') as 'good' | 'info',
@@ -529,7 +620,9 @@
       const p = trainer.played[view - 1];
       return {
         kind: 'info' as const,
-        title: p ? `Rückblick: ${Math.floor((view - 1) / 2) + 1}${p.color === 'w' ? '.' : '...'} ${de(p.san)}` : 'Rückblick: Ausgangsstellung',
+        title: p
+          ? `Rückblick: ${Math.floor((view - 1) / 2) + 1}${p.color === 'w' ? '.' : '...'} ${de(p.san)}`
+          : 'Rückblick: Ausgangsstellung',
         lead: 'Mit → oder ↓ zurück zur aktuellen Stellung.',
         rest: '',
       };
@@ -538,9 +631,15 @@
     if (perfect && pSession && trainer.phase !== 'failed') {
       if (trainer.phase === 'done') {
         const all = isComplete(pSession);
-        return { kind: 'done' as const, title: all ? 'Alles perfekt!' : 'Perfekt!', lead: all ? summaryText(pSession, Date.now()) : `Es war „${finished?.title ?? ''}“.`, rest: '' };
+        return {
+          kind: 'done' as const,
+          title: all ? 'Alles perfekt!' : 'Perfekt!',
+          lead: all ? summaryText(pSession, Date.now()) : `Es war „${finished?.title ?? ''}“.`,
+          rest: '',
+        };
       }
-      if (trainer.feedback?.kind !== 'good') return { kind: 'info' as const, title: 'Ohne Hilfen', lead: 'Der erste Fehler beendet den Versuch.', rest: '' };
+      if (trainer.feedback?.kind !== 'good')
+        return { kind: 'info' as const, title: 'Ohne Hilfen', lead: 'Der erste Fehler beendet den Versuch.', rest: '' };
     }
     const f = trainer.feedback;
     if (quizActive && quiz) {
@@ -557,7 +656,12 @@
       return { kind: 'info' as const, title: 'Deine Aufgabe', ...concise(variation.intro) };
     }
     if (!f) {
-      return { kind: 'info' as const, title: trainer.opponentThinking ? 'Der Gegner zieht …' : `Du bist dran · ${board?.turnColor === 'black' ? 'Schwarz' : 'Weiß'}`, lead: '', rest: '' };
+      return {
+        kind: 'info' as const,
+        title: trainer.opponentThinking ? 'Der Gegner zieht …' : `Du bist dran · ${board?.turnColor === 'black' ? 'Schwarz' : 'Weiß'}`,
+        lead: '',
+        rest: '',
+      };
     }
     return { kind: f.kind, title: f.title ?? '', ...concise(f.text) };
   });
@@ -565,9 +669,10 @@
   let conceptOpen = $state(untrack(() => !perfect && !review)); // wie Entwurf C: Kernidee und Pläne sichtbar, außer wenn die Linie geheim ist
   let ideaShapes = $state<Shape[] | null>(null);
   const conceptSummary = $derived(variation?.summary ?? finished?.summary); // hidePlans blendet Pläne bei offenem Quiz aus
+  const analysisSuffix = $derived(variation ? `: ${variation.title}` : finished ? `: ${finished.title}` : '');
   const heading = $derived(
     mode === 'analysis'
-      ? `Analyse${variation ? `: ${variation.title}` : finished ? `: ${finished.title}` : ''}`
+      ? `Analyse${analysisSuffix}`
       : variation
         ? variation.title
         : finished
@@ -591,8 +696,24 @@
   });
 
   // Zuletzt geübt: eine Variation direkt, im gemischten Modus das Opening bzw. alles
-  const seen = $derived(lastSeen(perfect ? (pIds.length === 1 ? `${pIds[0]}/` : '') : mixed ? (openingId ? `${openingId}/` : '') : `${openingId}/${variationId}`));
-  const crumb = $derived(perfect ? (opening ? `${opening.name} · perfektionieren` : 'Perfektionieren') : mixed ? (opening ? `${opening.name} · gemischt` : openingIds ? 'Gemischt' : 'Alle Openings · gemischt') : (opening?.name ?? ''));
+  const seen = $derived(
+    lastSeen(
+      perfect ? (pIds.length === 1 ? `${pIds[0]}/` : '') : mixed ? (openingId ? `${openingId}/` : '') : `${openingId}/${variationId}`,
+    ),
+  );
+  const crumb = $derived(
+    perfect
+      ? opening
+        ? `${opening.name} · perfektionieren`
+        : 'Perfektionieren'
+      : mixed
+        ? opening
+          ? `${opening.name} · gemischt`
+          : openingIds
+            ? 'Gemischt'
+            : 'Alle Openings · gemischt'
+        : (opening?.name ?? ''),
+  );
   // „Gemischt: Pirc, Danish Gambit und 3 weitere“ (nur bei einer Auswahl aus mehreren Openings)
   const pickSummary = $derived.by(() => {
     if (!openingIds || !mixedData) return '';
@@ -665,7 +786,15 @@
     if (!perfect || !t || !pCur || (ph !== 'done' && ph !== 'failed')) return;
     untrack(() => {
       const v = pCur!;
-      record(v.opening, v.id, { stars: t.stars, errors: t.errors, hints: t.hints, mode: 'perfect', failed: ph === 'failed', wrongPlies: [...t.wrongPlies], rightPlies: [...t.rightPlies] });
+      record(v.opening, v.id, {
+        stars: t.stars,
+        errors: t.errors,
+        hints: t.hints,
+        mode: 'perfect',
+        failed: ph === 'failed',
+        wrongPlies: [...t.wrongPlies],
+        rightPlies: [...t.rightPlies],
+      });
       if (pSession) storePerfect(finishAttempt(pSession, pKey(v), ph === 'done', Date.now()));
     });
   });
@@ -705,214 +834,302 @@
 {:else if reviewEnd}
   <section class="revend">
     <h2>{rq?.items.length ? 'Alles wiederholt' : 'Nichts fällig'}</h2>
-    <p>{rq?.items.length ? `${rq.items.length} ${rq.items.length === 1 ? 'Linie' : 'Linien'} geschafft. Die nächste Wiederholung kommt von selbst.` : 'Heute ist keine Linie zur Wiederholung dran.'}</p>
+    <p>
+      {rq?.items.length
+        ? `${rq.items.length} ${rq.items.length === 1 ? 'Linie' : 'Linien'} geschafft. Die nächste Wiederholung kommt von selbst.`
+        : 'Heute ist keine Linie zur Wiederholung dran.'}
+    </p>
     <a class="btn pri" href="#/">Zur Startseite</a>
   </section>
 {:else if learnEnd}
   <section class="revend">
     <h2>{lCount ? 'Neu gelernt' : 'Nichts Neues'}</h2>
-    <p>{lCount ? `${lCount} ${lCount === 1 ? 'neue Linie' : 'neue Linien'} geschafft. Sie sind morgen zur Wiederholung dran.` : 'Heute gibt es keine neue Linie mehr. Das Tageslimit ist erreicht oder alles wurde schon geübt.'}</p>
+    <p>
+      {lCount
+        ? `${lCount} ${lCount === 1 ? 'neue Linie' : 'neue Linien'} geschafft. Sie sind morgen zur Wiederholung dran.`
+        : 'Heute gibt es keine neue Linie mehr. Das Tageslimit ist erreicht oder alles wurde schon geübt.'}
+    </p>
     <a class="btn pri" href="#/">Zur Startseite</a>
   </section>
 {:else if trainer && board}
   <div class="fit">
-  <div class="wrap">
-    <!-- links: worum es geht -->
-    <aside class="side left">
-      {#snippet sub()}
-        <p class="who">
-          <span class="piece" aria-hidden="true">{trainer!.side === 'w' ? '♔' : '♚'}</span>
-          <span class="wt">
-            <span class="on">{reviewHidden ? 'Wiederholen' : crumb} · {trainer!.side === 'w' ? 'Weiß' : 'Schwarz'}</span>
-            <span class="seen" class:stale={seen.stale}>{seen.never ? seen.text : `zuletzt ${seen.text}`}{seen.stale ? ' · auffrischen' : ''}</span>
-          </span>
-        </p>
-        {#if mode === 'train' && !watch && !perfect && !review && trainer!.myMovesTotal > 0}
-          <div class="dots" role="img" aria-label="{trainer!.myMovesDone} von {trainer!.myMovesTotal} eigenen Zügen">
-            {#each { length: trainer!.myMovesTotal } as _, i}<i class:f={i < trainer!.myMovesDone}></i>{/each}
-          </div>
-        {/if}
-        {#if lProg}<p class="sess">{lProg.phase === 'recap' ? 'Abschluss' : 'Neu'} {lProg.n} / {lProg.total}</p>{/if}
-        {#if sessionPos}<p class="sess">Schwachstellen üben: Stelle {sessionPos.idx + 1} von {sessionPos.total}</p>{/if}
-        {#if openingIds}
-          <p class="pick">
-            Gemischt: {pickSummary}
-            <a href="#/mixed/s/{openingIds.map(encodeURIComponent).join(',')}">Auswahl ändern</a>
-          </p>
-        {/if}
-        {#if perfect && pIds.length > 1}
-          <p class="pick">
-            Perfektionieren: {pPick}
-            <a href="#/mixed/s/{pIds.map(encodeURIComponent).join(',')}">Auswahl ändern</a>
-          </p>
-        {/if}
-      {/snippet}
-      {#if canExplain}
-        <ConceptPanel
-          title={heading2}
-          intro={variation?.intro}
-          summary={conceptSummary}
-          side={trainer.side}
-          bind:open={conceptOpen}
-          arrows={mode === 'analysis' || (trainer.phase === 'done' && !quizActive) || (watch && view === plies)}
-          onshow={(sh) => (ideaShapes = sh)}
-          {hidePlans}
-          {sub}
-        />
-        {#if opening && variation && !review && !mixed && !perfect}<NeighborList {opening} current={variation.id} />{/if}
-      {:else}
-        <h2 class="title">{heading2}</h2>
-        {@render sub()}
-        {#if !review}<p class="intro">{perfect ? 'Erkenne sie am Zug des Gegners und spiel sie fehlerfrei.' : 'Du weißt nicht, welche Variation kommt. Reagiere einfach auf den Gegner.'}</p>{/if}
-      {/if}
-    </aside>
-
-    <!-- Mitte: Sprechblase und Brett -->
-    <div class="center">
-      {#if coach}
-        <CoachBubble kind={coach.kind} title={coach.title} lead={coach.lead} rest={coach.rest} live>
-          {#snippet extra()}
-            {#if coach.kind === 'done' && !perfect}
-              <span class="stars" aria-label="{trainer!.stars} von 3 Sternen">{'★'.repeat(trainer!.stars)}{'☆'.repeat(3 - trainer!.stars)}</span>
-              <span class="mute">{trainer!.errors} Fehler · {trainer!.hints} Tipps</span>
-            {/if}
-            {#if coach.kind === 'done' && unsure.length}
-              <span class="unsure">Noch unsicher:
-                {#each unsure as u, i}<a href="#/o/{openingId}/v/{variation?.id}/ab/{u.ply}">{u.label}</a>{i < unsure.length - 1 ? ', ' : ''}{/each}
+    <div class="wrap">
+      <!-- links: worum es geht -->
+      <aside class="side left">
+        {#snippet sub()}
+          <p class="who">
+            <span class="piece" aria-hidden="true">{trainer!.side === 'w' ? '♔' : '♚'}</span>
+            <span class="wt">
+              <span class="on">{reviewHidden ? 'Wiederholen' : crumb} · {trainer!.side === 'w' ? 'Weiß' : 'Schwarz'}</span>
+              <span class="seen" class:stale={seen.stale}>
+                {seen.never ? seen.text : `zuletzt ${seen.text}`}{seen.stale ? ' · auffrischen' : ''}
               </span>
-            {/if}
-          {/snippet}
-        </CoachBubble>
-      {:else if ana?.classification}
-        {@const c = ana.classification}
-        <CoachBubble kind={c.kind === 'bad' ? 'bad' : c.kind === 'inacc' ? 'inacc' : 'good'} title="{de(c.san)}: {c.label}" lead={c.best ? `Besser war ${de(c.best)}.` : ''} />
-      {:else}
-        <CoachBubble kind="info" title="Analyse" lead="Zieh frei für beide Seiten weiter." />
-      {/if}
+            </span>
+          </p>
+          {#if mode === 'train' && !watch && !perfect && !review && trainer!.myMovesTotal > 0}
+            <div class="dots" role="img" aria-label="{trainer!.myMovesDone} von {trainer!.myMovesTotal} eigenen Zügen">
+              {#each { length: trainer!.myMovesTotal }, i (i)}<i class:f={i < trainer!.myMovesDone}></i>{/each}
+            </div>
+          {/if}
+          {#if lProg}<p class="sess">{lProg.phase === 'recap' ? 'Abschluss' : 'Neu'} {lProg.n} / {lProg.total}</p>{/if}
+          {#if sessionPos}<p class="sess">Schwachstellen üben: Stelle {sessionPos.idx + 1} von {sessionPos.total}</p>{/if}
+          {#if openingIds}
+            <p class="pick">
+              Gemischt: {pickSummary}
+              <a href="#/mixed/s/{openingIds.map(encodeURIComponent).join(',')}">Auswahl ändern</a>
+            </p>
+          {/if}
+          {#if perfect && pIds.length > 1}
+            <p class="pick">
+              Perfektionieren: {pPick}
+              <a href="#/mixed/s/{pIds.map(encodeURIComponent).join(',')}">Auswahl ändern</a>
+            </p>
+          {/if}
+        {/snippet}
+        {#if canExplain}
+          <ConceptPanel
+            title={heading2}
+            intro={variation?.intro}
+            summary={conceptSummary}
+            side={trainer.side}
+            bind:open={conceptOpen}
+            arrows={mode === 'analysis' || (trainer.phase === 'done' && !quizActive) || (watch && view === plies)}
+            onshow={(sh) => (ideaShapes = sh)}
+            {hidePlans}
+            {sub}
+          />
+          {#if opening && variation && !review && !mixed && !perfect}<NeighborList {opening} current={variation.id} />{/if}
+        {:else}
+          <h2 class="title">{heading2}</h2>
+          {@render sub()}
+          {#if !review}<p class="intro">
+              {perfect
+                ? 'Erkenne sie am Zug des Gegners und spiel sie fehlerfrei.'
+                : 'Du weißt nicht, welche Variation kommt. Reagiere einfach auf den Gegner.'}
+            </p>{/if}
+        {/if}
+      </aside>
 
-      <div class="bw" class:noeval={!evalOn || engineFailed}>
-        <!-- Bewertungsleiste senkrecht links am Brett; ohne Bewertung entfällt die Spalte, damit Sprechblase und Brett bündig abschließen -->
-        {#if evalOn && !engineFailed}<div class="evcol"><EvalBar {score} turn={board.turnColor === 'white' ? 'w' : 'b'} flipped={flipped} /></div>{/if}
-        <div class="bwrap">
-          <Board {...board} orientation={flipped ? 'black' : 'white'} {onmove} bind:drawn={quizGuess} />
+      <!-- Mitte: Sprechblase und Brett -->
+      <div class="center">
+        {#if coach}
+          <CoachBubble kind={coach.kind} title={coach.title} lead={coach.lead} rest={coach.rest} live>
+            {#snippet extra()}
+              {#if coach.kind === 'done' && !perfect}
+                <span class="stars" aria-label="{trainer!.stars} von 3 Sternen">
+                  {'★'.repeat(trainer!.stars)}{'☆'.repeat(3 - trainer!.stars)}
+                </span>
+                <span class="mute">{trainer!.errors} Fehler · {trainer!.hints} Tipps</span>
+              {/if}
+              {#if coach.kind === 'done' && unsure.length}
+                <span class="unsure">
+                  Noch unsicher:
+                  {#each unsure as u, i (u.ply)}<a href="#/o/{openingId}/v/{variation?.id}/ab/{u.ply}">{u.label}</a>{i < unsure.length - 1
+                      ? ', '
+                      : ''}{/each}
+                </span>
+              {/if}
+            {/snippet}
+          </CoachBubble>
+        {:else if ana?.classification}
+          {@const c = ana.classification}
+          <CoachBubble
+            kind={c.kind === 'bad' ? 'bad' : c.kind === 'inacc' ? 'inacc' : 'good'}
+            title="{de(c.san)}: {c.label}"
+            lead={c.best ? `Besser war ${de(c.best)}.` : ''}
+          />
+        {:else}
+          <CoachBubble kind="info" title="Analyse" lead="Zieh frei für beide Seiten weiter." />
+        {/if}
+
+        <div class="bw" class:noeval={!evalOn || engineFailed}>
+          <!-- Bewertungsleiste senkrecht links am Brett; ohne Bewertung entfällt die Spalte, damit Sprechblase und Brett bündig abschließen -->
+          {#if evalOn && !engineFailed}<div class="evcol">
+              <EvalBar {score} turn={board.turnColor === 'white' ? 'w' : 'b'} {flipped} />
+            </div>{/if}
+          <div class="bwrap">
+            <Board {...board} orientation={flipped ? 'black' : 'white'} {onmove} bind:drawn={quizGuess} />
+          </div>
         </div>
+
+        {#if watch}
+          <div class="ctrl under">
+            {#if view === plies}
+              {#if learn}<button class="sm pri" onclick={next}>Jetzt üben</button>{:else}<a
+                  class="btn sm pri"
+                  href="#/o/{openingId}/v/{variationId}"
+                >
+                  Jetzt üben
+                </a>{/if}
+            {:else if learn}
+              <button class="sm" onclick={next}>Direkt üben</button>
+            {:else}
+              <a class="btn sm" href="#/o/{openingId}/v/{variationId}">Direkt üben</a>
+            {/if}
+          </div>
+        {:else if quizActive}
+          <div class="ctrl under">
+            <button class="sm" onclick={() => (quizState = 'shown')}>Zeig mir den Plan</button>
+          </div>
+        {:else if mode === 'train' && trainer.phase === 'play' && !noAssist}
+          <div class="ctrl under">
+            <button
+              class="sm"
+              aria-keyshortcuts="H"
+              title="Tipp (H)"
+              onclick={() => trainer!.hint()}
+              disabled={!trainer.userTurn || view !== null}
+            >
+              Tipp
+            </button>
+            <button
+              class="sm"
+              aria-keyshortcuts="Z"
+              title="Zug zeigen (Z)"
+              onclick={() => trainer!.showMove()}
+              disabled={!trainer.userTurn || view !== null}
+            >
+              Zug zeigen
+            </button>
+            {#if variation && !review && !learn && trainer.myMovesDone === 0 && view === null}
+              <a class="btn sm" href="#/o/{openingId}/v/{variationId}/ansehen" aria-keyshortcuts="A" title="Erst ansehen (A)">
+                Erst ansehen
+              </a>
+            {/if}
+          </div>
+        {:else}
+          <div class="ctrl under"></div>
+        {/if}
       </div>
 
-      {#if watch}
-        <div class="ctrl under">
-          {#if view === plies}
-            {#if learn}<button class="sm pri" onclick={next}>Jetzt üben</button>{:else}<a class="btn sm pri" href="#/o/{openingId}/v/{variationId}">Jetzt üben</a>{/if}
-          {:else if learn}
-            <button class="sm" onclick={next}>Direkt üben</button>
-          {:else}
-            <a class="btn sm" href="#/o/{openingId}/v/{variationId}">Direkt üben</a>
-          {/if}
-        </div>
-      {:else if quizActive}
-        <div class="ctrl under">
-          <button class="sm" onclick={() => (quizState = 'shown')}>Zeig mir den Plan</button>
-        </div>
-      {:else if mode === 'train' && trainer.phase === 'play' && !noAssist}
-        <div class="ctrl under">
-          <button class="sm" aria-keyshortcuts="H" title="Tipp (H)" onclick={() => trainer!.hint()} disabled={!trainer.userTurn || view !== null}>Tipp</button>
-          <button class="sm" aria-keyshortcuts="Z" title="Zug zeigen (Z)" onclick={() => trainer!.showMove()} disabled={!trainer.userTurn || view !== null}>Zug zeigen</button>
-          {#if variation && !review && !learn && trainer.myMovesDone === 0 && view === null}
-            <a class="btn sm" href="#/o/{openingId}/v/{variationId}/ansehen" aria-keyshortcuts="A" title="Erst ansehen (A)">Erst ansehen</a>
-          {/if}
-        </div>
-      {:else}
-        <div class="ctrl under"></div>
-      {/if}
-    </div>
-
-    <!-- rechts: eine Karte, von oben nach unten: Fortschritt, Züge, Navigation, Aktionen -->
-    {#snippet cardTabs()}
-      <PillTabs label="Rechte Spalte" tabs="rcard" full bind:value={cardTab} options={[{ value: 'moves', label: 'Züge' }, { value: 'chat', label: 'KI-Chat' }]} />
-    {/snippet}
-    <section class="side right">
-      <SideCard tabs={chatAllowed ? cardTabs : undefined}>
-        <div class="pane" hidden={showChat} role={chatAllowed ? 'tabpanel' : undefined} id={chatAllowed && !showChat ? 'rcard-panel' : undefined} aria-labelledby={chatAllowed ? 'rcard-tab-moves' : undefined}>
-          <OpeningName moves={mode === 'analysis' && ana ? ana.hist : list.map((p) => p.san)} ply={navCur} hidden={(mixed || review || !!perfect) && mode === 'train' && trainer?.phase !== 'done'} />
-          {#if mode === 'train'}
-            {@const total = trainer.myMovesTotal}
-            {#if perfect && pSession}
-              <PerfectProgress dots={pDots} fresh={pSession.last} />
-            {:else if watch}
-              <CardHead label="Ansehen" count="{navCur} / {plies}" pct={(navCur / Math.max(1, plies)) * 100} />
-            {:else}
-              <CardHead
-                label={review && rq ? `Wiederholung ${rq.idx + 1} / ${rq.items.length}` : trainer.phase === 'done' ? 'Geschafft' : progress.settings.bothSides ? 'Du ziehst beide Seiten' : 'Fortschritt'}
-                count="{trainer.myMovesDone} / {total}"
-                pct={(trainer.myMovesDone / Math.max(1, total)) * 100}
-              />
+      <!-- rechts: eine Karte, von oben nach unten: Fortschritt, Züge, Navigation, Aktionen -->
+      {#snippet cardTabs()}
+        <PillTabs
+          label="Rechte Spalte"
+          tabs="rcard"
+          full
+          bind:value={cardTab}
+          options={[
+            { value: 'moves', label: 'Züge' },
+            { value: 'chat', label: 'KI-Chat' },
+          ]}
+        />
+      {/snippet}
+      <section class="side right">
+        <SideCard tabs={chatAllowed ? cardTabs : undefined}>
+          <div
+            class="pane"
+            hidden={showChat}
+            role={chatAllowed ? 'tabpanel' : undefined}
+            id={chatAllowed && !showChat ? 'rcard-panel' : undefined}
+            aria-labelledby={chatAllowed ? 'rcard-tab-moves' : undefined}
+          >
+            <OpeningName
+              moves={mode === 'analysis' && ana ? ana.hist : list.map((p) => p.san)}
+              ply={navCur}
+              hidden={(mixed || review || !!perfect) && mode === 'train' && trainer?.phase !== 'done'}
+            />
+            {#if mode === 'train'}
+              {@const total = trainer.myMovesTotal}
+              {#if perfect && pSession}
+                <PerfectProgress dots={pDots} fresh={pSession.last} />
+              {:else if watch}
+                <CardHead label="Ansehen" count="{navCur} / {plies}" pct={(navCur / Math.max(1, plies)) * 100} />
+              {:else}
+                <CardHead
+                  label={review && rq
+                    ? `Wiederholung ${rq.idx + 1} / ${rq.items.length}`
+                    : trainer.phase === 'done'
+                      ? 'Geschafft'
+                      : progress.settings.bothSides
+                        ? 'Du ziehst beide Seiten'
+                        : 'Fortschritt'}
+                  count="{trainer.myMovesDone} / {total}"
+                  pct={(trainer.myMovesDone / Math.max(1, total)) * 100}
+                />
+              {/if}
+              <div class="scroll">
+                <MoveTable {rows} cur={navCur} onpick={go} empty={board.turnColor === 'white' ? 'Weiß beginnt' : 'Schwarz am Zug'} />
+              </div>
+            {:else if ana}
+              <div class="scroll"><AnalysisPanel {ana} {engineReady} {engineFailed} /></div>
             {/if}
-            <div class="scroll">
-              <MoveTable {rows} cur={navCur} onpick={go} empty={board.turnColor === 'white' ? 'Weiß beginnt' : 'Schwarz am Zug'} />
-            </div>
-          {:else if ana}
-            <div class="scroll"><AnalysisPanel {ana} {engineReady} {engineFailed} /></div>
-          {/if}
-        </div>
-        {#if chatAllowed && chatCtx}
-          <div class="pane" hidden={!showChat} role="tabpanel" id={showChat ? 'rcard-panel' : undefined} aria-labelledby="rcard-tab-chat">
-            {#key trainer}<ChatPanel ctx={chatCtx} active={showChat} reuse={mode === 'analysis' && ana ? () => ana?.result ?? null : undefined} />{/key}
           </div>
-        {/if}
-        {#snippet nav()}
-          <BoardNav
-            label="Züge durchgehen"
-            cur={navCur}
-            len={navLen}
-            {go}
-            hot={view !== null && !watch}
-            onflip={() => (flipped = !flipped)}
-            sound
-            onhelp={(e) => {
-              helpTrigger = e.currentTarget;
-              helpOpen = true;
-            }}
-            keys
-          />
-        {/snippet}
-        {#snippet actions()}
-          {#if mode === 'analysis' && ana}
-            <button class="pri" onclick={next}>{perfect ? (pAll ? 'Alle nochmal' : 'Nächste Variante') : mixed ? 'Nächste Runde' : 'Nächste Variation'}</button>
-            <div class="two">
-              <button onclick={() => ana!.goto(ana!.reference.length)}>Endstellung</button>
-              <button onclick={restart}>Nochmal</button>
+          {#if chatAllowed && chatCtx}
+            <div class="pane" hidden={!showChat} role="tabpanel" id={showChat ? 'rcard-panel' : undefined} aria-labelledby="rcard-tab-chat">
+              {#key trainer}<ChatPanel
+                  ctx={chatCtx}
+                  active={showChat}
+                  reuse={mode === 'analysis' && ana ? () => ana?.result ?? null : undefined}
+                />{/key}
             </div>
-          {:else if watch}
-            <button class="ghost" onclick={() => go(0)}>Von vorn</button>
-          {:else if perfect}
-            {#if trainer!.phase === 'play'}
-              <button class="ghost" onclick={restart}>Neu starten</button>
+          {/if}
+          {#snippet nav()}
+            <BoardNav
+              label="Züge durchgehen"
+              cur={navCur}
+              len={navLen}
+              {go}
+              hot={view !== null && !watch}
+              onflip={() => (flipped = !flipped)}
+              sound
+              onhelp={(e) => {
+                helpTrigger = e.currentTarget;
+                helpOpen = true;
+              }}
+              keys
+            />
+          {/snippet}
+          {#snippet actions()}
+            {#if mode === 'analysis' && ana}
+              <button class="pri" onclick={next}>
+                {perfect ? (pAll ? 'Alle nochmal' : 'Nächste Variante') : mixed ? 'Nächste Runde' : 'Nächste Variation'}
+              </button>
+              <div class="two">
+                <button onclick={() => ana!.goto(ana!.reference.length)}>Endstellung</button>
+                <button onclick={restart}>Nochmal</button>
+              </div>
+            {:else if watch}
+              <button class="ghost" onclick={() => go(0)}>Von vorn</button>
+            {:else if perfect}
+              {#if trainer!.phase === 'play'}
+                <button class="ghost" onclick={restart}>Neu starten</button>
+              {:else}
+                <button class="pri" onclick={next}>{pAll ? 'Alle nochmal' : 'Nächste Variante'}</button>
+                {#if trainer!.phase === 'failed'}<button onclick={restart}>Diese nochmal</button>{:else}<button onclick={toAnalysis}>
+                    Zur Analyse
+                  </button>{/if}
+              {/if}
+            {:else if trainer!.phase === 'done'}
+              <button class="pri" onclick={toAnalysis}>Zur Analyse</button>
+              <div class="two">
+                <button onclick={restart}>Nochmal</button>
+                <button onclick={next}>{mixed ? 'Nächste Runde' : inWeakSession ? 'Nächste Stelle' : learn ? 'Weiter' : 'Nächste'}</button>
+              </div>
             {:else}
-              <button class="pri" onclick={next}>{pAll ? 'Alle nochmal' : 'Nächste Variante'}</button>
-              {#if trainer!.phase === 'failed'}<button onclick={restart}>Diese nochmal</button>{:else}<button onclick={toAnalysis}>Zur Analyse</button>{/if}
+              <button class="ghost" onclick={restart}>Neu starten</button>
+              <label class="sw">
+                <input
+                  type="checkbox"
+                  bind:checked={progress.settings.bothSides}
+                  onchange={() => {
+                    save();
+                    trainer!.resume();
+                  }}
+                />
+                Gegnerzüge selbst ziehen
+              </label>
             {/if}
-          {:else if trainer!.phase === 'done'}
-            <button class="pri" onclick={toAnalysis}>Zur Analyse</button>
-            <div class="two">
-              <button onclick={restart}>Nochmal</button>
-              <button onclick={next}>{mixed ? 'Nächste Runde' : inWeakSession ? 'Nächste Stelle' : learn ? 'Weiter' : 'Nächste'}</button>
-            </div>
-          {:else}
-            <button class="ghost" onclick={restart}>Neu starten</button>
-            <label class="sw">
-              <input type="checkbox" bind:checked={progress.settings.bothSides} onchange={() => { save(); trainer!.resume(); }} />
-              Gegnerzüge selbst ziehen
-            </label>
-          {/if}
-          {#if !perfect}
-            <label class="sw">
-              <input type="checkbox" bind:checked={progress.settings.showEval} onchange={save} />
-              Bewertung anzeigen
-            </label>
-          {/if}
-        {/snippet}
-      </SideCard>
-    </section>
-  </div>
+            {#if !perfect}
+              <label class="sw">
+                <input type="checkbox" bind:checked={progress.settings.showEval} onchange={save} />
+                Bewertung anzeigen
+              </label>
+            {/if}
+          {/snippet}
+        </SideCard>
+      </section>
+    </div>
   </div>
   <HelpDialog bind:open={helpOpen} />
 {:else}

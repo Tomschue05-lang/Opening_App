@@ -44,7 +44,15 @@
       <span class="no">{r.no}.</span>
       {#each [r.w, r.b] as m, j (j)}
         {#if m && onpick}
-          <button class="plain mv" class:pre={m.pre} class:on={m.i + 1 === cur} aria-current={m.i + 1 === cur ? 'true' : undefined} onclick={() => onpick(m.i + 1)}>{m.san}{@render after?.(m)}</button>
+          <button
+            class="plain mv"
+            class:pre={m.pre}
+            class:on={m.i + 1 === cur}
+            aria-current={m.i + 1 === cur ? 'true' : undefined}
+            onclick={() => onpick(m.i + 1)}
+          >
+            {m.san}{@render after?.(m)}
+          </button>
         {:else if m}
           <span class="mv" class:pre={m.pre} class:on={m.i + 1 === cur}>{m.san}{@render after?.(m)}</span>
         {:else}

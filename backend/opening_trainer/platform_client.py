@@ -21,6 +21,7 @@ Antwort zurück, auch bei 429 oder 5xx: Der Aufrufer entscheidet über seine Mel
 
 from __future__ import annotations
 
+import contextlib
 import os
 import random
 import threading
@@ -29,6 +30,7 @@ from collections.abc import Callable, Iterator, Mapping
 from contextlib import contextmanager
 from dataclasses import dataclass, replace
 from email.utils import parsedate_to_datetime
+from typing import Any
 
 import httpx
 
@@ -85,10 +87,19 @@ class HostConfig:
 DEFAULTS: dict[str, HostConfig] = {
     CHESSCOM: HostConfig(rate=2.0, burst=2, max_attempts=4, rate_limit_wait=2.0, max_wait=30.0, read_timeout=15.0),
     CHESSCOM_IMAGES: HostConfig(rate=2.0, burst=2, max_attempts=2, max_wait=10.0),
-    LICHESS: HostConfig(rate=1.0, burst=1, max_attempts=2, rate_limit_wait=60.0, max_wait=120.0, jitter=0.1,
-                        read_timeout=60.0),
-    EXPLORER: HostConfig(rate=0.9, burst=1, max_attempts=5, base_wait=5.0, rate_limit_wait=61.0, max_wait=120.0,
-                         jitter=0.1, read_timeout=30.0),
+    LICHESS: HostConfig(
+        rate=1.0, burst=1, max_attempts=2, rate_limit_wait=60.0, max_wait=120.0, jitter=0.1, read_timeout=60.0
+    ),
+    EXPLORER: HostConfig(
+        rate=0.9,
+        burst=1,
+        max_attempts=5,
+        base_wait=5.0,
+        rate_limit_wait=61.0,
+        max_wait=120.0,
+        jitter=0.1,
+        read_timeout=30.0,
+    ),
 }
 FALLBACK = HostConfig()
 
@@ -163,7 +174,7 @@ def config(host: str) -> HostConfig:
     return _overrides.get(host) or DEFAULTS.get(host) or FALLBACK
 
 
-def configure(host: str, **changes: float) -> HostConfig:
+def configure(host: str, **changes: Any) -> HostConfig:
     """Werte eines Hosts ändern (Betrieb, Tests). Setzt den Zustand dieses Hosts zurück."""
     cfg = replace(config(host), **changes)
     with _registry:
@@ -200,8 +211,9 @@ def new_client(host: str | None = None, *, accept: str | None = None) -> httpx.C
     headers = {"User-Agent": USER_AGENT}
     if accept:
         headers["Accept"] = accept
-    return httpx.Client(headers=headers, timeout=httpx.Timeout(cfg.connect_timeout, read=cfg.read_timeout),
-                        follow_redirects=False)
+    return httpx.Client(
+        headers=headers, timeout=httpx.Timeout(cfg.connect_timeout, read=cfg.read_timeout), follow_redirects=False
+    )
 
 
 def retry_after(r: httpx.Response) -> float | None:
@@ -209,10 +221,8 @@ def retry_after(r: httpx.Response) -> float | None:
     raw = r.headers.get("Retry-After", "").strip()
     if not raw:
         return None
-    try:
+    with contextlib.suppress(ValueError):
         return max(float(raw), 0.0)
-    except ValueError:
-        pass
     try:
         when = parsedate_to_datetime(raw)
         return max(when.timestamp() - time.time(), 0.0)
@@ -244,7 +254,7 @@ def stream(
     url: str,
     *,
     method: str = "GET",
-    params: Mapping[str, object] | None = None,
+    params: Mapping[str, str | int | float | bool | None] | None = None,
     headers: Mapping[str, str] | None = None,
     accept: str | None = None,
     client_factory: Callable[[], httpx.Client] | None = None,

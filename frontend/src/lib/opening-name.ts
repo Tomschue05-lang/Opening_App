@@ -1,6 +1,6 @@
 // Name der Eröffnung über der Zugliste (Task H2): Buchabfrage mit Cache, reine Logik ohne Runes.
 
-export interface BookPly {
+interface BookPly {
   in_book: boolean;
   in_repertoire: boolean;
   name: string;

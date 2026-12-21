@@ -28,7 +28,7 @@ describe('Trainer', () => {
     expect(t.errors).toBe(1);
     expect(t.feedback?.kind).toBe('bad');
     expect(t.feedback?.text).toMatch(/auch spielbar/);
-    expect(t.played.length).toBe(1);
+    expect(t.played).toHaveLength(1);
 
     // Tipps in drei Stufen
     t.hint();
@@ -70,12 +70,11 @@ describe('Trainer', () => {
       const side = round % 2 ? 'w' : 'b';
       const t = new Trainer(d.trees[side], { side, mixed: true });
       // Wir laufen parallel durch den Baum und spielen jeweils eine zufällige Repertoire-Antwort
-      let node = d.trees[side];
       for (let i = 0; i < 200 && t.phase === 'play'; i++) {
         vi.runAllTimers();
         if (t.phase !== 'play') break;
         // Knoten entlang der gespielten Züge bestimmen
-        node = d.trees[side];
+        let node = d.trees[side];
         for (const p of t.played) node = node.children.find((c) => c.san === p.san)!;
         const pick = node.children[Math.floor(Math.random() * node.children.length)];
         expect(play(t, pick.san!)).toBe(true);
@@ -95,7 +94,7 @@ describe('Trainer', () => {
     t.hint();
     t.showMove();
     expect(t.hints).toBe(0);
-    expect(t.played.length).toBe(0);
+    expect(t.played).toHaveLength(0);
     expect(play(t, v.moves[0].san)).toBe(true);
     expect(t.feedback?.kind).toBe('good');
     expect(t.feedback?.text).toBeUndefined();
@@ -128,7 +127,7 @@ describe('Trainer', () => {
     expect(t.wrongPlies).toEqual([1]);
     expect(t.userTurn).toBe(false);
     expect(play(t, 'd6')).toBe(false); // nach dem Scheitern geht nichts mehr
-    expect(t.played.length).toBe(1);
+    expect(t.played).toHaveLength(1);
     vi.useRealTimers();
   });
 

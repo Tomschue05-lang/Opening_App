@@ -3,7 +3,18 @@
   // Werte unter 10 Partien grau (Nachtrag L3), n steht als Zahl daneben bzw. im Titel.
   import { navigate } from '../lib/router.svelte';
   import { insightsPath, type InsightFilters } from '../lib/insights-filters';
-  import { fmtPct, isThin, nextSort, pct, signed, sortRows, type AfterBook, type OpeningRow, type SortDir, type SortKey } from '../lib/insights-core';
+  import {
+    fmtPct,
+    isThin,
+    nextSort,
+    pct,
+    signed,
+    sortRows,
+    type AfterBook,
+    type OpeningRow,
+    type SortDir,
+    type SortKey,
+  } from '../lib/insights-core';
 
   let { rows, filters }: { rows: OpeningRow[]; filters: InsightFilters } = $props();
 
@@ -29,7 +40,9 @@
 
 {#snippet dev(a: AfterBook)}
   {#if a.games}
-    <span class:thin={isThin(a.games)} title="{fmtPct(a.score)} aus {games(a.games)}{isThin(a.games) ? ' (unter 10, unsicher)' : ''}">{fmtPct(a.score)}</span><small>{a.games}</small>
+    <span class:thin={isThin(a.games)} title="{fmtPct(a.score)} aus {games(a.games)}{isThin(a.games) ? ' (unter 10, unsicher)' : ''}">
+      {fmtPct(a.score)}
+    </span><small>{a.games}</small>
   {:else}<span class="thin">–</span>{/if}
 {/snippet}
 
@@ -38,10 +51,17 @@
     <caption class="sr-only">Openings mit Partien und Score, sortiert nach {cols.find((c) => c.key === sort.key)?.label}</caption>
     <thead>
       <tr>
-        {#each cols as c}
+        {#each cols as c (c.key)}
           <th class={c.cls} aria-sort={sort.key === c.key ? (sort.dir === 'asc' ? 'ascending' : 'descending') : undefined} scope="col">
             <button type="button" class="plain sortb" title={c.title} onclick={() => (sort = nextSort(sort, c.key))}>
-              {c.label}<svg viewBox="0 0 10 10" aria-hidden="true" class:on={sort.key === c.key} class:up={sort.key === c.key && sort.dir === 'asc'}><path d="M2.5 4 5 6.5 7.5 4" /></svg>
+              {c.label}<svg
+                viewBox="0 0 10 10"
+                aria-hidden="true"
+                class:on={sort.key === c.key}
+                class:up={sort.key === c.key && sort.dir === 'asc'}
+              >
+                <path d="M2.5 4 5 6.5 7.5 4" />
+              </svg>
             </button>
           </th>
         {/each}
@@ -61,7 +81,9 @@
             <span class="pv">{fmtPct(r.score)}</span>
           </td>
           <td class="n wide">{signed(r.avg_elo_diff)}</td>
-          <td class="n wide">{r.avg_book_exit_move == null ? '–' : r.avg_book_exit_move.toLocaleString('de-DE', { maximumFractionDigits: 1 })}</td>
+          <td class="n wide">
+            {r.avg_book_exit_move == null ? '–' : r.avg_book_exit_move.toLocaleString('de-DE', { maximumFractionDigits: 1 })}
+          </td>
           <td class="n wide">{@render dev(r.after_book.own_deviation)}</td>
           <td class="n wide">{@render dev(r.after_book.opponent_deviation)}</td>
         </tr>

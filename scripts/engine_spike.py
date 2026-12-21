@@ -1,7 +1,8 @@
 """P12-Spike: Engine-Durchsatz und Kosten (WASM über Node gegen natives Stockfish, python-chess als UCI-Treiber).
 
 Nur Messung, kein Produktionscode. Aufruf (Warehouse nur lesend):
-  uv run python scripts/engine_spike.py --db data/warehouse.duckdb --native /pfad/stockfish -n 150 --crit 12 --procs 8 --out ergebnis.json
+  uv run python scripts/engine_spike.py --db data/warehouse.duckdb --native /pfad/stockfish
+  -n 150 --crit 12 --procs 8 --out ergebnis.json
 """
 
 from __future__ import annotations
@@ -9,8 +10,8 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import random
-import resource
 import shutil
 import statistics
 import sys
@@ -22,8 +23,6 @@ import chess
 import chess.engine
 
 ROOT = Path(__file__).resolve().parents[1]
-import os
-
 WASM_JS = Path(os.environ.get("WASM_JS", ROOT / "frontend/node_modules/stockfish/bin/stockfish-19-lite-single.js"))
 HASH = 32
 
@@ -42,11 +41,7 @@ def load_positions(db: str, n: int, seed: int) -> list[dict]:
     ).fetchall()
     total = len(rows)
     random.Random(seed).shuffle(rows)
-    pos = [
-        {"hash": str(h), "fen": f}
-        for h, f, _ in rows
-        if not chess.Board(f).is_game_over()
-    ][:n]
+    pos = [{"hash": str(h), "fen": f} for h, f, _ in rows if not chess.Board(f).is_game_over()][:n]
     return pos, total
 
 
@@ -69,7 +64,13 @@ def analyse(eng, fen: str, depth: int, multipv: int) -> dict:
     out = []
     for i in infos:
         s = i["score"].white()
-        out.append({"cp": s.score(mate_score=10000), "move": i["pv"][0].uci() if i.get("pv") else None, "nodes": i.get("nodes")})
+        out.append(
+            {
+                "cp": s.score(mate_score=10000),
+                "move": i["pv"][0].uci() if i.get("pv") else None,
+                "nodes": i.get("nodes"),
+            }
+        )
     return {"lines": out, "t": dt}
 
 
@@ -105,15 +106,15 @@ def rss_mb(kind, native) -> float:
     eng = spawn(kind, native)
     analyse(eng, chess.STARTING_FEN, 12, 1)
     pid = eng.transport.get_pid()
-    out = subprocess.run(["ps", "-o", "rss=", "-p", str(pid)], capture_output=True, text=True).stdout.strip()
+    out = subprocess.run(["ps", "-o", "rss=", "-p", str(pid)], capture_output=True, text=True).stdout.strip()  # noqa: S603, S607
     eng.quit()
     return int(out) / 1024 if out else float("nan")
 
 
 def compare(a, b):
-    d = [abs(x["lines"][0]["cp"] - y["lines"][0]["cp"]) for x, y in zip(a, b)]
-    dw = [abs(win(x["lines"][0]["cp"]) - win(y["lines"][0]["cp"])) for x, y in zip(a, b)]
-    same = sum(x["lines"][0]["move"] == y["lines"][0]["move"] for x, y in zip(a, b)) / len(a)
+    d = [abs(x["lines"][0]["cp"] - y["lines"][0]["cp"]) for x, y in zip(a, b, strict=False)]
+    dw = [abs(win(x["lines"][0]["cp"]) - win(y["lines"][0]["cp"])) for x, y in zip(a, b, strict=False)]
+    same = sum(x["lines"][0]["move"] == y["lines"][0]["move"] for x, y in zip(a, b, strict=False)) / len(a)
     return {
         "cp_median": statistics.median(d),
         "cp_mean": statistics.mean(d),
@@ -161,7 +162,7 @@ def main():
         base = R[f"{kind}_d12"]["single_res"]
         R[f"{kind}_determinism"] = sum(
             [x["lines"][0]["cp"], x["lines"][0]["move"]] == [y["lines"][0]["cp"], y["lines"][0]["move"]]
-            for x, y in zip(base, again)
+            for x, y in zip(base, again, strict=False)
         ) / len(small)
         # und: dasselbe Ergebnis bei 1 Prozess und bei N Prozessen (Verteilung egal)?
         multi = R[f"{kind}_d12"]["res"]
@@ -186,7 +187,12 @@ def main():
             res.append(r)
             t.append(r["t"])
         eng.quit()
-        R[f"{kind}_d18mpv3"] = {"median_s": statistics.median(t), "mean_s": statistics.mean(t), "max_s": max(t), "res": res}
+        R[f"{kind}_d18mpv3"] = {
+            "median_s": statistics.median(t),
+            "mean_s": statistics.mean(t),
+            "max_s": max(t),
+            "res": res,
+        }
         print(kind, "d18", R[f"{kind}_d18mpv3"]["median_s"], flush=True)
     R["cmp_d18"] = compare(R["wasm_d18mpv3"]["res"], R["native_d18mpv3"]["res"])
     # native mit 4 Threads bei d18 (Wanduhr), nur Information
@@ -212,11 +218,12 @@ def jump_share(a, R, k=60):
 
     con = duckdb.connect(a.db, read_only=True)
     rows = con.sql(
-        "select fen_before, uci, color, by_me from fact_move where ply between 6 and 30 using sample 400 rows (reservoir, 7)"
+        "select fen_before, uci, color, by_me from fact_move where ply between 6 and 30 "
+        "using sample 400 rows (reservoir, 7)"
     ).fetchall()[:k]
     eng = spawn("native", a.native)
     losses = []
-    for fen, uci, color, by_me in rows:
+    for fen, uci, _color, _by_me in rows:
         b = chess.Board(fen)
         before = analyse(eng, fen, 12, 1)["lines"][0]["cp"]
         b.push_uci(uci)
@@ -227,7 +234,7 @@ def jump_share(a, R, k=60):
         losses.append(win(sign * before) - win(sign * after))
     eng.quit()
     n = len(losses)
-    return {"n": n, "share_ge10": sum(l >= 10 for l in losses) / n, "share_ge5": sum(l >= 5 for l in losses) / n}
+    return {"n": n, "share_ge10": sum(x >= 10 for x in losses) / n, "share_ge5": sum(x >= 5 for x in losses) / n}
 
 
 if __name__ == "__main__":

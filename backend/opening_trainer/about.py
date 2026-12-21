@@ -30,8 +30,8 @@ def _version() -> str | None:
 
 def _git_head() -> str | None:
     try:
-        out = subprocess.run(
-            ["git", "rev-parse", "HEAD"],
+        out = subprocess.run(  # noqa: S603 (feste Argumente)
+            ["git", "rev-parse", "HEAD"],  # noqa: S607 (git aus dem PATH)
             cwd=Path(__file__).resolve().parent,
             capture_output=True,
             text=True,

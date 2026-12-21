@@ -5,7 +5,12 @@
   import { toApiError, type ApiError } from '../lib/api';
   import ErrorNotice from './ErrorNotice.svelte';
 
-  let { load, reload = 0, rows = 4, children }: { load: (signal: AbortSignal) => Promise<T>; reload?: number; rows?: number; children: Snippet<[T]> } = $props();
+  let {
+    load,
+    reload = 0,
+    rows = 4,
+    children,
+  }: { load: (signal: AbortSignal) => Promise<T>; reload?: number; rows?: number; children: Snippet<[T]> } = $props();
 
   let data = $state<T | null>(null);
   let err = $state<ApiError | null>(null);
@@ -13,8 +18,8 @@
   let retry = $state(0);
 
   $effect(() => {
-    reload;
-    retry;
+    void reload;
+    void retry;
     const ac = new AbortController();
     loading = true;
     err = null;
@@ -30,7 +35,7 @@
   <ErrorNotice text={err.message} hint={err.detail} onretry={() => retry++} />
 {:else if data === null}
   <div class="sk" aria-busy="true" aria-label="Lädt">
-    {#each Array(rows) as _}<span class="skel row"></span>{/each}
+    {#each { length: rows }, i (i)}<span class="skel row"></span>{/each}
   </div>
 {:else}
   <div class="ok" class:dim={loading}>{@render children(data)}</div>

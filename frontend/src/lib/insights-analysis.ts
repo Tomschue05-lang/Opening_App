@@ -16,7 +16,19 @@ export interface AnalysisStatus {
   worker?: { running: boolean; error: string | null };
 }
 
-export const CLASS_KEYS = ['book', 'brilliant', 'critical', 'only_move', 'best', 'excellent', 'good', 'inaccuracy', 'mistake', 'blunder', 'missed'] as const;
+export const CLASS_KEYS = [
+  'book',
+  'brilliant',
+  'critical',
+  'only_move',
+  'best',
+  'excellent',
+  'good',
+  'inaccuracy',
+  'mistake',
+  'blunder',
+  'missed',
+] as const;
 export type MoveClass = (typeof CLASS_KEYS)[number];
 export type ClassCounts = Record<MoveClass, number>;
 
@@ -97,7 +109,11 @@ export function passLine(s: AnalysisStatus): string {
 /** Zugklassen als Anteile für die Balken: nur Klassen mit Zügen, Anteil an allen Zügen in Prozent (eine Nachkommastelle). */
 export function classShares(c: ClassCounts): { key: MoveClass; n: number; pct: number }[] {
   const total = CLASS_KEYS.reduce((a, k) => a + (c[k] ?? 0), 0);
-  return CLASS_KEYS.filter((k) => (c[k] ?? 0) > 0).map((key) => ({ key, n: c[key], pct: total ? Math.round((c[key] / total) * 1000) / 10 : 0 }));
+  return CLASS_KEYS.filter((k) => (c[k] ?? 0) > 0).map((key) => ({
+    key,
+    n: c[key],
+    pct: total ? Math.round((c[key] / total) * 1000) / 10 : 0,
+  }));
 }
 
 export const fmtShare = (pct: number): string => `${pct.toLocaleString('de-DE', { maximumFractionDigits: 1 })} %`;
@@ -108,7 +124,13 @@ export const keepPolling = (s: AnalysisStatus | null): boolean => !!s && isActiv
 export const analysisApi = {
   status: async (signal?: AbortSignal) => (await apiFetch('/api/analysis/status', { signal })).json() as Promise<AnalysisStatus>,
   start: async (scope: Scope) =>
-    (await apiFetch('/api/analysis/start', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scope }) })).json() as Promise<AnalysisStatus>,
+    (
+      await apiFetch('/api/analysis/start', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ scope }),
+      })
+    ).json() as Promise<AnalysisStatus>,
   moveClasses: async (f: InsightFilters, signal?: AbortSignal) =>
     (await apiFetch(`/api/insights/move-classes?${apiParams(f, new Date())}`, { signal })).json() as Promise<MoveClassesResponse>,
 };

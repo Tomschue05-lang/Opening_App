@@ -3,7 +3,7 @@ import type { ChesscomGame } from './chesscom-api';
 import { daysBetween, newRecord, today, type Store } from './progress-core';
 
 /** Nur Partien der letzten so vielen Tage zählen, ältere sind Geschichte. */
-export const WEAK_DAYS = 30;
+const WEAK_DAYS = 30;
 /** So viele gebuchte Partie-IDs werden höchstens gemerkt. */
 export const MAX_BOOKED = 2000;
 
@@ -19,7 +19,12 @@ export function bookable(g: ChesscomGame, now: Date = new Date()): boolean {
  * Bucht die Abweichungen als Schwachstelle (Halbzug 0-basiert wie im Training) und setzt die Variation auf „fällig heute“.
  * `known(opening, variation)` sagt, ob es die Variation gibt. Verändert den Store; gibt die neu gebuchten Partien zurück.
  */
-export function bookPartienWeak(store: Store, games: ChesscomGame[], known: (opening: string, variation: string) => boolean, now: Date = new Date()): number {
+export function bookPartienWeak(
+  store: Store,
+  games: ChesscomGame[],
+  known: (opening: string, variation: string) => boolean,
+  now: Date = new Date(),
+): number {
   const seen = new Set(store.bookedGames);
   const day = today(now);
   let booked = 0;

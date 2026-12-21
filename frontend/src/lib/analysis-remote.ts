@@ -35,7 +35,7 @@ export const CLASS_LABEL: Record<string, string> = {
   book: 'Buchzug',
 };
 
-export const MOTIF_LABEL: Record<string, string> = {
+const MOTIF_LABEL: Record<string, string> = {
   fork: 'Gabel',
   pin: 'Fesselung',
   skewer: 'Spieß',

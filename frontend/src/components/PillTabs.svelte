@@ -24,6 +24,8 @@
 
   import { untrack } from 'svelte';
 
+  // bind:this unten füllt die Liste; die Regel sieht das nicht
+  /* eslint-disable sonarjs/no-empty-collection */
   let buttons: HTMLElement[] = [];
   let pill = $state({ x: 0, w: 0 });
   let ready = $state(false);
@@ -37,7 +39,7 @@
 
   // Neu messen, wenn sich die Auswahl ändert (nur „value“ wird beobachtet)
   $effect(() => {
-    value;
+    void value;
     options.map((o) => o.count); // Zähler ändert die Breite
     untrack(() => requestAnimationFrame(measure));
   });
@@ -65,14 +67,30 @@
 
 <svelte:window onresize={measure} />
 
-<svelte:element this={nav ? 'nav' : 'div'} class="tabs" class:nav class:full class:m={size === 'm'} role={nav ? undefined : tabs ? 'tablist' : 'radiogroup'} aria-label={label}>
+<svelte:element
+  this={nav ? 'nav' : 'div'}
+  class="tabs"
+  class:nav
+  class:full
+  class:m={size === 'm'}
+  role={nav ? undefined : tabs ? 'tablist' : 'radiogroup'}
+  aria-label={label}
+>
   <span class="pill" class:ready style:transform="translateX({pill.x}px)" style:width="{pill.w}px" aria-hidden="true"></span>
-  {#each options as o, i}
+  {#each options as o, i (o.value)}
     {#if nav}
       {#if o.disabled || !o.href}
         <span bind:this={buttons[i]} class="opt off" aria-disabled="true" title="kommt bald">{o.label}</span>
       {:else}
-        <a bind:this={buttons[i]} class="opt" class:on={value === o.value} href={o.href} aria-current={value === o.value ? 'page' : undefined}>{o.label}{#if o.count}<span class="count" aria-label="{o.count} fällig">{o.count}</span>{/if}</a>
+        <a
+          bind:this={buttons[i]}
+          class="opt"
+          class:on={value === o.value}
+          href={o.href}
+          aria-current={value === o.value ? 'page' : undefined}
+        >
+          {o.label}{#if o.count}<span class="count" aria-label="{o.count} fällig">{o.count}</span>{/if}
+        </a>
       {/if}
     {:else if tabs}
       <button
@@ -84,16 +102,20 @@
         tabindex={value === o.value ? 0 : -1}
         class:on={value === o.value}
         onclick={() => (value = o.value)}
-        {onkeydown}>{o.label}</button
+        {onkeydown}
       >
+        {o.label}
+      </button>
     {:else}
       <button
         bind:this={buttons[i]}
         role="radio"
         aria-checked={value === o.value}
         class:on={value === o.value}
-        onclick={() => (value = o.value)}>{o.label}</button
+        onclick={() => (value = o.value)}
       >
+        {o.label}
+      </button>
     {/if}
   {/each}
 </svelte:element>

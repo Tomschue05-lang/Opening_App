@@ -30,7 +30,10 @@ describe('nameAt', () => {
 
 describe('splitName', () => {
   it('trennt Familie und Variante', () => {
-    expect(splitName('Pirc Defense: Main Line, Byrne Variation')).toEqual({ family: 'Pirc Defense', variant: 'Main Line, Byrne Variation' });
+    expect(splitName('Pirc Defense: Main Line, Byrne Variation')).toEqual({
+      family: 'Pirc Defense',
+      variant: 'Main Line, Byrne Variation',
+    });
     expect(splitName('Pirc Defense')).toEqual({ family: 'Pirc Defense', variant: '' });
   });
 });

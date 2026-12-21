@@ -53,7 +53,15 @@
       {@render extra?.()}
       {#if lead}<span class="lead">{lead}</span>{/if}
       {#if rest}
-        <button class="ib more" class:open={more} aria-expanded={more} aria-label={more ? 'Weniger anzeigen' : 'Mehr anzeigen'} onclick={() => (openFor = more ? null : lead)}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 6.5l3 3 3-3" /></svg></button>
+        <button
+          class="ib more"
+          class:open={more}
+          aria-expanded={more}
+          aria-label={more ? 'Weniger anzeigen' : 'Mehr anzeigen'}
+          onclick={() => (openFor = more ? null : lead)}
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 6.5l3 3 3-3" /></svg>
+        </button>
       {/if}
     </p>
     {#if more}<p class="rest" role="note">{rest}</p>{/if}

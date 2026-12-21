@@ -89,7 +89,8 @@ export function fmtDuration(ms: number): string {
 export function summaryText(s: PerfectSession, now: number): string {
   const n = s.keys.length;
   const a = s.attempts;
-  return `${n === 1 ? 'Die Variante' : `Alle ${n} Varianten`} in ${fmtDuration(elapsedMs(s, now))}, ${a} ${a === 1 ? 'Versuch' : 'Versuche'}.`;
+  const which = n === 1 ? 'Die Variante' : `Alle ${n} Varianten`;
+  return `${which} in ${fmtDuration(elapsedMs(s, now))}, ${a} ${a === 1 ? 'Versuch' : 'Versuche'}.`;
 }
 
 /** Wie viele Varianten mit diesem Präfix (z. B. `pirc/`) schon einmal perfekt waren. */

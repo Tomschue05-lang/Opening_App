@@ -16,13 +16,73 @@ TZ = "Europe/Berlin"  # Winter UTC+1: 23:30 UTC ist schon der nächste lokale Ta
 
 # (id, account, time_class, end UTC, color, result, my, opp, book_exit_ply, plies, opening)
 G = [
-    ("g1", "tom", "blitz", "2020-03-01 10:00", "w", "win", 1500, 1400, 8, 40, "Pirc"),       # Sonntag, 11 Uhr, eigener Abzug... ply 8 gerade, Weiß = eigen
-    ("g2", "tom", "blitz", "2020-03-01 23:30", "b", "loss", 1500, 1720, 5, 61, "Pirc"),      # lokal 02.03. 00:30 Montag; Ply 5 ungerade, Schwarz = eigen
-    ("g3", "tom", "bullet", "2020-03-02 08:15", "w", "draw", 1450, 1500, 7, 20, "Pirc"),     # ply 7 ungerade, Weiß: Gegner wich ab
+    (
+        "g1",
+        "tom",
+        "blitz",
+        "2020-03-01 10:00",
+        "w",
+        "win",
+        1500,
+        1400,
+        8,
+        40,
+        "Pirc",
+    ),  # Sonntag, 11 Uhr, eigener Abzug... ply 8 gerade, Weiß = eigen
+    (
+        "g2",
+        "tom",
+        "blitz",
+        "2020-03-01 23:30",
+        "b",
+        "loss",
+        1500,
+        1720,
+        5,
+        61,
+        "Pirc",
+    ),  # lokal 02.03. 00:30 Montag; Ply 5 ungerade, Schwarz = eigen
+    (
+        "g3",
+        "tom",
+        "bullet",
+        "2020-03-02 08:15",
+        "w",
+        "draw",
+        1450,
+        1500,
+        7,
+        20,
+        "Pirc",
+    ),  # ply 7 ungerade, Weiß: Gegner wich ab
     ("g4", "tom", "rapid", "2020-03-03 17:00", "b", "win", 1400, 1400, None, 10, "Danish"),  # immer im Buch
-    ("g5", "tom", "daily", "2020-03-04 12:00", "w", "loss", 1500, 1290, 4, 35, "Danish"),    # ply 4 gerade, Weiß: eigen
-    ("g6", "zweit", "blitz", "2020-03-05 19:45", "b", "win", 1480, 1500, 6, 48, "Danish"),   # ply 6 gerade, Schwarz: Gegner
-    ("g7", "tom", "blitz", "2020-03-06 21:10", "w", "win", None, None, 9, 5, "Danish"),      # ohne Ratings; ply 9 ungerade, Weiß: Gegner
+    ("g5", "tom", "daily", "2020-03-04 12:00", "w", "loss", 1500, 1290, 4, 35, "Danish"),  # ply 4 gerade, Weiß: eigen
+    (
+        "g6",
+        "zweit",
+        "blitz",
+        "2020-03-05 19:45",
+        "b",
+        "win",
+        1480,
+        1500,
+        6,
+        48,
+        "Danish",
+    ),  # ply 6 gerade, Schwarz: Gegner
+    (
+        "g7",
+        "tom",
+        "blitz",
+        "2020-03-06 21:10",
+        "w",
+        "win",
+        None,
+        None,
+        9,
+        5,
+        "Danish",
+    ),  # ohne Ratings; ply 9 ungerade, Weiß: Gegner
 ]
 
 
@@ -39,15 +99,33 @@ def seed(wh, games=G):
         for name in sorted({g[1] for g in games}):
             accs[name] = users.link_account(cur, user.user_id, "chesscom", name)
         for cls in ("bullet", "blitz", "rapid", "daily"):
-            cur.execute("INSERT INTO dim_time_control (tc_id, time_class, base_seconds, increment_seconds, per_move, raw) VALUES (?, ?, 180, 0, false, ?)", [f"{cls}|x", cls, "x"])
+            cur.execute(
+                "INSERT INTO dim_time_control (tc_id, time_class, base_seconds, increment_seconds, per_move, raw) VALUES (?, ?, 180, 0, false, ?)",
+                [f"{cls}|x", cls, "x"],
+            )
         for o in {g[10] for g in games}:
             cur.execute("INSERT INTO dim_opening VALUES (?, ?, ?, ?, ?, ?, ?)", [o, o, o, o, "A00", None, False])
         for i, (gid, acc, cls, end, color, res, my, opp, bx, plies, op) in enumerate(games):
             cur.execute(
                 "INSERT INTO fact_game (user_id, game_key, account_id, end_time, color, result, termination, my_rating,"
                 " opp_rating, tc_id, opening_id, book_exit_ply, plies, imported_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                [user.user_id, f"chesscom:{gid}", accs[acc], _dt(end), color, res, "resignation", my, opp,
-                 f"{cls}|x", op, bx, plies, _dt("2020-04-01 00:00")])
+                [
+                    user.user_id,
+                    f"chesscom:{gid}",
+                    accs[acc],
+                    _dt(end),
+                    color,
+                    res,
+                    "resignation",
+                    my,
+                    opp,
+                    f"{cls}|x",
+                    op,
+                    bx,
+                    plies,
+                    _dt("2020-04-01 00:00"),
+                ],
+            )
     return user
 
 
@@ -124,16 +202,28 @@ def test_winrate_elo_diff(client):
     b = client.get("/api/insights/winrate", params={"by": "elo_diff"}).json()["buckets"]
     games = {x["label"]: x["games"] for x in b}
     # Abstände: g1 +100, g2 -220, g3 -50, g4 0, g5 +210, g6 -20; g7 ohne Elo fehlt
-    assert games == {"≤ -200": 1, "-200 bis -101": 0, "-100 bis -51": 0, "-50 bis -1": 2, "0 bis 49": 1,
-                     "50 bis 99": 0, "100 bis 199": 1, "≥ 200": 1}
-    assert b[0]["score"] == 0.0 and b[-1]["score"] == 0.0 and b[3]["score"] == 0.75  # Stufe -50..-1: g3 (Remis), g6 (Sieg)
+    assert games == {
+        "≤ -200": 1,
+        "-200 bis -101": 0,
+        "-100 bis -51": 0,
+        "-50 bis -1": 2,
+        "0 bis 49": 1,
+        "50 bis 99": 0,
+        "100 bis 199": 1,
+        "≥ 200": 1,
+    }
+    assert (
+        b[0]["score"] == 0.0 and b[-1]["score"] == 0.0 and b[3]["score"] == 0.75
+    )  # Stufe -50..-1: g3 (Remis), g6 (Sieg)
 
 
 def test_winrate_hour_weekday_length(client):
     h = {x["key"]: x for x in client.get("/api/insights/winrate", params={"by": "hour"}).json()["buckets"]}
     assert len(h) == 24
     assert h[11]["games"] == 1 and h[0]["games"] == 1 and h[9]["games"] == 1  # g1 11 Uhr, g2 00:30, g3 09:15
-    w = {x["label"]: x["games"] for x in client.get("/api/insights/winrate", params={"by": "weekday"}).json()["buckets"]}
+    w = {
+        x["label"]: x["games"] for x in client.get("/api/insights/winrate", params={"by": "weekday"}).json()["buckets"]
+    }
     assert w == {"Mo": 2, "Di": 1, "Mi": 1, "Do": 1, "Fr": 1, "Sa": 0, "So": 1}  # g2+g3 Montag
     n = {x["label"]: x["games"] for x in client.get("/api/insights/winrate", params={"by": "length"}).json()["buckets"]}
     # Züge: g1 20, g2 31, g3 10, g4 5, g5 18, g6 24, g7 3
@@ -145,6 +235,7 @@ def test_winrate_hour_weekday_length(client):
 
 def reference(games, classes, color, d_from, d_to):
     from zoneinfo import ZoneInfo
+
     out = []
     for gid, _acc, cls, end, col, res, my, opp, bx, plies, op in games:
         local = _dt(end).astimezone(ZoneInfo(TZ)).date()
@@ -190,11 +281,20 @@ def test_every_filter_combination(client, classes, color, rng):
 # ───────── Validierung und leere Daten
 
 
-@pytest.mark.parametrize("params", [
-    {"time_class": "classical"}, {"color": "x"}, {"from": "01.03.2020"}, {"to": "morgen"},
-    {"from": "2020-03-05", "to": "2020-03-01"}, {"account": "a b;DROP"}, {"account": "x" * 81},
-    {"time_class": ["bullet", "blitz", "rapid", "daily", "bullet"]}, {"account": ["a"] * 21},
-])
+@pytest.mark.parametrize(
+    "params",
+    [
+        {"time_class": "classical"},
+        {"color": "x"},
+        {"from": "01.03.2020"},
+        {"to": "morgen"},
+        {"from": "2020-03-05", "to": "2020-03-01"},
+        {"account": "a b;DROP"},
+        {"account": "x" * 81},
+        {"time_class": ["bullet", "blitz", "rapid", "daily", "bullet"]},
+        {"account": ["a"] * 21},
+    ],
+)
 def test_invalid_parameters_are_rejected(client, params):
     assert client.get("/api/insights/openings", params=params).status_code == 422
 
@@ -228,7 +328,8 @@ def test_other_users_games_are_not_counted(wh, client):
         cur.execute(
             "INSERT INTO fact_game (user_id, game_key, account_id, end_time, color, result, termination, tc_id,"
             " opening_id, plies, imported_at) VALUES (?, 'chesscom:x1', ?, now(), 'w', 'win', 'x', 'blitz|x', 'Pirc', 9, now())",
-            [other, aid])
+            [other, aid],
+        )
     assert opening_rows(client)["total"]["games"] == 7
 
 
@@ -241,8 +342,10 @@ def test_ten_thousand_games_under_200_ms(wh, client):
     with wh.transaction() as cur:
         aid = cur.execute("SELECT account_id FROM dim_account LIMIT 1").fetchone()[0]
         for i in range(40):
-            cur.execute("INSERT INTO dim_opening VALUES (?, ?, ?, ?, ?, ?, ?)",
-                        [f"o{i}", f"Opening {i}", f"Opening {i}", f"Opening {i}", "B00", None, i % 3 == 0])
+            cur.execute(
+                "INSERT INTO dim_opening VALUES (?, ?, ?, ?, ?, ?, ?)",
+                [f"o{i}", f"Opening {i}", f"Opening {i}", f"Opening {i}", "B00", None, i % 3 == 0],
+            )
         cur.execute(
             "INSERT INTO fact_game (user_id, game_key, account_id, end_time, color, result, termination, my_rating,"
             " opp_rating, tc_id, opening_id, book_exit_ply, plies, imported_at) "
@@ -252,7 +355,9 @@ def test_ten_thousand_games_under_200_ms(wh, client):
             "1200 + i % 600, 1200 + (i * 7) % 600, "
             "CASE i % 4 WHEN 0 THEN 'bullet|x' WHEN 1 THEN 'blitz|x' WHEN 2 THEN 'rapid|x' ELSE 'daily|x' END, "
             "'o' || (i % 40), CASE WHEN i % 5 = 0 THEN NULL ELSE i % 20 END, 10 + i % 90, now() "
-            "FROM range(10000) t(i)", [uid, aid])
+            "FROM range(10000) t(i)",
+            [uid, aid],
+        )
     assert opening_rows(client)["total"]["games"] == 10007
     params = {"time_class": ["blitz", "rapid"], "from": "2020-02-01", "to": "2020-09-01", "color": "w"}
     paths = [("/api/insights/openings", {}), *(("/api/insights/winrate", {"by": b}) for b in queries.WINRATE_BY)]
@@ -276,7 +381,9 @@ def test_opening_filter_and_combinations(client):
     assert d["total"]["games"] == 3 and {r["opening"] for r in d["openings"]} == {"Pirc"}
     assert d["filters"]["opening"] == "Pirc" and d["filters"]["opening_color"] is None
     assert opening_rows(client, opening="Danish", time_class="blitz")["total"]["games"] == 2  # g6, g7
-    assert opening_rows(client, opening="Danish", color="w", time_class=["blitz", "daily"])["total"]["games"] == 2  # g5, g7
+    assert (
+        opening_rows(client, opening="Danish", color="w", time_class=["blitz", "daily"])["total"]["games"] == 2
+    )  # g5, g7
     d = opening_rows(client, opening="Pirc", opening_color="b")
     assert d["total"]["games"] == 1 and d["filters"]["opening_color"] == "b"
     assert opening_rows(client, opening="Gibtsnicht")["total"]["games"] == 0
@@ -336,9 +443,11 @@ def test_chesscom_sync_endpoint(client, monkeypatch):
     # laufender Abruf -> 409
     wh_api._jobs[(str(users.local_user().user_id), "chesscom:busy1")] = {"state": "running"}
     assert client.post("/api/warehouse/chesscom/busy1/sync").status_code == 409
+
     # Fehler im Stand
     def boom(u):
         raise chesscom.UnknownUser("Konto oder Monat bei chess.com nicht gefunden")
+
     monkeypatch.setattr(chesscom, "fetch_archives", boom)
     client.post("/api/warehouse/chesscom/niemand/sync")
     st = client.get("/api/warehouse/chesscom/niemand/sync").json()
@@ -356,13 +465,24 @@ def test_game_detail_moves_and_ownership(client, wh):
             cur.execute(
                 "INSERT INTO fact_move (user_id, game_key, ply, color, by_me, san, uci, fen_before, hash_before,"
                 " hash_after, material_w, material_b, phase) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                [user.user_id, "chesscom:g1", ply, "wb"[ply], ply == 0, san, uci, "x", 1, 2, 39, 39, "opening"])
+                [user.user_id, "chesscom:g1", ply, "wb"[ply], ply == 0, san, uci, "x", 1, 2, 39, 39, "opening"],
+            )
     r = client.get("/api/insights/game/chesscom:g1")
     assert r.status_code == 200, r.text
     g = r.json()
-    assert (g["game_key"], g["date"], g["color"], g["result"], g["my_rating"], g["opp_rating"]) == ("chesscom:g1", "2020-03-01", "w", "win", 1500, 1400)
+    assert (g["game_key"], g["date"], g["color"], g["result"], g["my_rating"], g["opp_rating"]) == (
+        "chesscom:g1",
+        "2020-03-01",
+        "w",
+        "win",
+        1500,
+        1400,
+    )
     assert g["book_exit_move"] == 5 and g["opening"] == "Pirc"
-    assert [(m["ply"], m["san"], m["uci"], m["by_me"]) for m in g["moves"]] == [(0, "e4", "e2e4", True), (1, "d6", "d7d6", False)]
+    assert [(m["ply"], m["san"], m["uci"], m["by_me"]) for m in g["moves"]] == [
+        (0, "e4", "e2e4", True),
+        (1, "d6", "d7d6", False),
+    ]
     assert "opp_name" not in r.text
     assert client.get("/api/insights/game/chesscom:gibtesnicht").status_code == 404
 
@@ -370,11 +490,27 @@ def test_game_detail_moves_and_ownership(client, wh):
 def test_game_detail_foreign_user_and_slash_key(client, wh):
     other = uuid.uuid4()
     with wh.transaction() as cur:
-        cur.execute("INSERT INTO dim_user (user_id, display_name, time_zone, created_at) VALUES (?, ?, ?, now())", [other, "Fremd", TZ])
+        cur.execute(
+            "INSERT INTO dim_user (user_id, display_name, time_zone, created_at) VALUES (?, ?, ?, now())",
+            [other, "Fremd", TZ],
+        )
         acc = cur.execute("SELECT account_id FROM fact_game LIMIT 1").fetchone()[0]
         cur.execute(
             "INSERT INTO fact_game (user_id, game_key, account_id, end_time, color, result, termination, tc_id, opening_id, plies, imported_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-            [other, "https://x.test/game/1", acc, _dt("2020-03-01 10:00"), "w", "win", "resignation", "blitz|x", "Pirc", 4, _dt("2020-04-01 00:00")])
+            [
+                other,
+                "https://x.test/game/1",
+                acc,
+                _dt("2020-03-01 10:00"),
+                "w",
+                "win",
+                "resignation",
+                "blitz|x",
+                "Pirc",
+                4,
+                _dt("2020-04-01 00:00"),
+            ],
+        )
     assert client.get("/api/insights/game/https://x.test/game/1").status_code == 404  # gehört einem anderen Nutzer
 
 

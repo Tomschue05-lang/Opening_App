@@ -3,7 +3,19 @@
   // Stufen unter 10 Partien grau; Textalternative als Tabelle für Screenreader.
   import { bars, extremes, fmtPct, tickEvery, WINRATE_TITLE, type Bucket, type WinrateBy } from '../lib/insights-core';
 
-  let { by, title, buckets, loading = false, games }: { by?: WinrateBy; title?: string; buckets: Bucket[]; loading?: boolean; /** Partienzahl oben rechts, wenn sich Stufen überschneiden */ games?: number } = $props();
+  let {
+    by,
+    title,
+    buckets,
+    loading = false,
+    games,
+  }: {
+    by?: WinrateBy;
+    title?: string;
+    buckets: Bucket[];
+    loading?: boolean;
+    /** Partienzahl oben rechts, wenn sich Stufen überschneiden */ games?: number;
+  } = $props();
   const name = $derived(title ?? (by ? WINRATE_TITLE[by] : ''));
 
   let w = $state(0);
@@ -27,18 +39,20 @@
       <span class="skel fill"></span>
     {:else if w && h}
       <svg width={w} height={h}>
-        {#each [0, 0.5, 1] as v}
+        {#each [0, 0.5, 1] as v (v)}
           <line class="grid" class:mid={v === 0.5} x1={m.l} x2={w - m.r} y1={y(v)} y2={y(v)} />
           <text class="ax" x={m.l - 6} y={y(v) + 4} text-anchor="end">{v * 100} %</text>
         {/each}
-        {#each rows as b, i}
+        {#each rows as b, i (b.key)}
           {@const bw = Math.min(56, Math.max(1, slot - gap))}
           {@const x = m.l + i * slot + (slot - bw) / 2}
           <g>
-            <title>{b.label}: {b.games ? `${fmtPct(b.score)} aus ${b.games} ${b.games === 1 ? 'Partie' : 'Partien'}` : 'keine Partien'}</title>
+            <title>
+              {b.label}: {b.games ? `${fmtPct(b.score)} aus ${b.games} ${b.games === 1 ? 'Partie' : 'Partien'}` : 'keine Partien'}
+            </title>
             <rect class="hit" x={m.l + i * slot} y={m.t} width={slot} height={ih} />
             {#if b.games}
-              <rect class="col" class:thin={b.thin} x={x} y={y(b.h)} width={bw} height={Math.max(1.5, ih * b.h)} rx="2" />
+              <rect class="col" class:thin={b.thin} {x} y={y(b.h)} width={bw} height={Math.max(1.5, ih * b.h)} rx="2" />
             {/if}
             {#if b.tick}<text class="ax" x={m.l + i * slot + slot / 2} y={h - 5} text-anchor="middle">{b.tick}</text>{/if}
           </g>
@@ -47,15 +61,20 @@
     {/if}
   </div>
   <p class="cap">
-    {#if ex.best && ex.worst}Stark: <strong>{ex.best.label}</strong> <span class="num">{fmtPct(ex.best.score)}</span> · schwach: <strong>{ex.worst.label}</strong> <span class="num">{fmtPct(ex.worst.score)}</span>{:else if !loading}<span class="mute">Zu wenige Partien je Stufe.</span>{/if}
+    {#if ex.best && ex.worst}Stark: <strong>{ex.best.label}</strong> <span class="num">{fmtPct(ex.best.score)}</span> · schwach:
+      <strong>{ex.worst.label}</strong> <span class="num">{fmtPct(ex.worst.score)}</span>{:else if !loading}<span class="mute">
+        Zu wenige Partien je Stufe.
+      </span>{/if}
   </p>
-  <div class="sr-only"><table>
-    <caption>Score nach {name}</caption>
-    <thead><tr><th>Stufe</th><th>Partien</th><th>Score</th></tr></thead>
-    <tbody>
-      {#each buckets as b}<tr><td>{b.label}</td><td>{b.games}</td><td>{fmtPct(b.score)}</td></tr>{/each}
-    </tbody>
-  </table></div>
+  <div class="sr-only">
+    <table>
+      <caption>Score nach {name}</caption>
+      <thead><tr><th>Stufe</th><th>Partien</th><th>Score</th></tr></thead>
+      <tbody>
+        {#each buckets as b (b.key)}<tr><td>{b.label}</td><td>{b.games}</td><td>{fmtPct(b.score)}</td></tr>{/each}
+      </tbody>
+    </table>
+  </div>
 </figure>
 
 <style>

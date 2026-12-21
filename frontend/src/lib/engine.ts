@@ -84,6 +84,7 @@ export class Engine {
     this.worker?.postMessage(cmd);
   }
 
+  // eslint-disable-next-line sonarjs/cognitive-complexity -- Bestand (K6): Aufteilen wäre ein Umbau
   private onLine(line: string) {
     if (line === 'uciok') {
       this.send('setoption name Hash value 32');

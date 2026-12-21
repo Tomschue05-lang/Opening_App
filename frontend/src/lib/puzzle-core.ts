@@ -8,11 +8,11 @@ import { pickBranch } from './branch-pick';
 export const MAX_OWN = 3;
 export const MAX_STATS = 2000;
 /** So viele zuletzt gezeigte Startstellungen kommen nicht erneut (ausgenommen die Wiedervorlage). */
-export const RECENT = 10;
+const RECENT = 10;
 /** Anteil, mit dem früher nicht sauber gelöste Stellungen vorgezogen werden. */
-export const AGAIN_SHARE = 0.3;
+const AGAIN_SHARE = 0.3;
 
-export interface PuzzleContext {
+interface PuzzleContext {
   opening?: string;
   openingName?: string;
   variation?: string;

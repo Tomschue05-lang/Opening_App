@@ -552,22 +552,21 @@ button.plain:disabled {
 .skel {
   display: block;
   border-radius: var(--r-s);
-  background: linear-gradient(
-      90deg,
-      transparent 0%,
-      color-mix(in srgb, var(--bg) 70%, transparent) 50%,
-      transparent 100%
-    )
-    0 0 / 200% 100% no-repeat,
+  background:
+    linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--bg) 70%, transparent) 50%, transparent 100%) 0 0 / 200% 100% no-repeat,
     color-mix(in srgb, var(--ink) 8%, var(--bg));
   animation: shimmer 1.3s linear infinite;
 }
 @keyframes shimmer {
   from {
-    background-position: 150% 0, 0 0;
+    background-position:
+      150% 0,
+      0 0;
   }
   to {
-    background-position: -50% 0, 0 0;
+    background-position:
+      -50% 0,
+      0 0;
   }
 }
 .handoff {

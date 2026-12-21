@@ -20,8 +20,9 @@ TS = sa.DateTime(timezone=True)  # Spalten vom Typ models.UTCDateTime
 
 
 def _fk_user(table: str) -> sa.ForeignKeyConstraint:
-    return sa.ForeignKeyConstraint(["user_id"], ["users.id"], name=op.f(f"fk_{table}_user_id_users"),
-                                   ondelete="CASCADE")
+    return sa.ForeignKeyConstraint(
+        ["user_id"], ["users.id"], name=op.f(f"fk_{table}_user_id_users"), ondelete="CASCADE"
+    )
 
 
 def upgrade() -> None:
@@ -40,8 +41,14 @@ def upgrade() -> None:
         batch.drop_constraint(op.f("uq_users_email"), type_="unique")
         batch.drop_column("email_verified_at")
         batch.drop_column("email")
-    op.create_index("uq_users_local", "users", ["is_local"], unique=True,
-                    sqlite_where=sa.text("is_local"), postgresql_where=sa.text("is_local"))
+    op.create_index(
+        "uq_users_local",
+        "users",
+        ["is_local"],
+        unique=True,
+        sqlite_where=sa.text("is_local"),
+        postgresql_where=sa.text("is_local"),
+    )
 
 
 def downgrade() -> None:
@@ -50,8 +57,14 @@ def downgrade() -> None:
         batch.add_column(sa.Column("email", sa.String(length=320), nullable=True))
         batch.add_column(sa.Column("email_verified_at", TS, nullable=True))
         batch.create_unique_constraint(op.f("uq_users_email"), ["email"])
-    op.create_index("uq_users_local", "users", ["is_local"], unique=True,
-                    sqlite_where=sa.text("is_local"), postgresql_where=sa.text("is_local"))
+    op.create_index(
+        "uq_users_local",
+        "users",
+        ["is_local"],
+        unique=True,
+        sqlite_where=sa.text("is_local"),
+        postgresql_where=sa.text("is_local"),
+    )
 
     op.create_table(
         "credentials",
@@ -77,8 +90,14 @@ def downgrade() -> None:
         sa.UniqueConstraint("credential_id", name=op.f("uq_credentials_credential_id")),
     )
     op.create_index(op.f("ix_credentials_user_id"), "credentials", ["user_id"])
-    op.create_index("uq_credentials_password", "credentials", ["user_id"], unique=True,
-                    sqlite_where=sa.text("kind = 'password'"), postgresql_where=sa.text("kind = 'password'"))
+    op.create_index(
+        "uq_credentials_password",
+        "credentials",
+        ["user_id"],
+        unique=True,
+        sqlite_where=sa.text("kind = 'password'"),
+        postgresql_where=sa.text("kind = 'password'"),
+    )
 
     op.create_table(
         "sessions",

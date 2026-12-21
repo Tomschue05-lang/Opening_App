@@ -8,7 +8,7 @@ import { de, moveNo, strip } from './chess';
 import { engine, type Analysis, type Line } from './engine';
 import { renderMarkdown } from './markdown';
 
-export interface EngineWire {
+interface EngineWire {
   cp?: number;
   mate?: number;
   pv: string[];
@@ -83,7 +83,21 @@ export function chatContext(s: {
     comment = s.feedback.text ?? '';
   }
   if (s.hideLine) {
-    return { fen: s.fen, side: s.side, moves, label: positionLabel(moves), mode: s.mode, phase: s.phase, mixed: s.mixed, off_line: false, opening: '', variation: '', intro: '', summary: null, comment: '' };
+    return {
+      fen: s.fen,
+      side: s.side,
+      moves,
+      label: positionLabel(moves),
+      mode: s.mode,
+      phase: s.phase,
+      mixed: s.mixed,
+      off_line: false,
+      opening: '',
+      variation: '',
+      intro: '',
+      summary: null,
+      comment: '',
+    };
   }
   return {
     fen: s.fen,
@@ -104,7 +118,8 @@ export function chatContext(s: {
 
 // ---- Stockfish ----
 
-const wire = (l: Line): EngineWire => ('cp' in l.score ? { cp: l.score.cp, pv: l.pv.slice(0, 10) } : { mate: l.score.mate, pv: l.pv.slice(0, 10) });
+const wire = (l: Line): EngineWire =>
+  'cp' in l.score ? { cp: l.score.cp, pv: l.pv.slice(0, 10) } : { mate: l.score.mate, pv: l.pv.slice(0, 10) };
 
 /** Stellung mit vertauschter Seite am Zug (Nullzug), für „Was droht?“. Null bei Schach oder Partieende. */
 export function nullMoveFen(fen: string): string | null {
@@ -121,7 +136,12 @@ export function nullMoveFen(fen: string): string | null {
 }
 
 /** Eine Suche, die auf jeden Fall endet: mit dem Ergebnis, dem letzten Zwischenstand oder null. */
-function search(fen: string, opts: { multipv: number; depth: number; movetime: number }, wait: number, signal: AbortSignal): Promise<Analysis | null> {
+function search(
+  fen: string,
+  opts: { multipv: number; depth: number; movetime: number },
+  wait: number,
+  signal: AbortSignal,
+): Promise<Analysis | null> {
   return new Promise((resolve) => {
     let last: Analysis | null = null;
     const end = () => {
@@ -157,7 +177,11 @@ function waitFor(get: () => Analysis | null, fen: string, wait: number, signal: 
  * der Seite am Zug (Nullzug). `reuse` liefert im Analysemodus die dort laufende Suche, damit sie nicht
  * abgebrochen wird. `threat`: ob die Drohung gesucht werden darf.
  */
-export async function engineFacts(fen: string, o: { moves: boolean; threat: boolean; reuse?: () => Analysis | null; signal: AbortSignal }): Promise<ChatContext['engine']> {
+// eslint-disable-next-line sonarjs/cognitive-complexity -- Bestand (K6): Aufteilen wäre ein Umbau
+export async function engineFacts(
+  fen: string,
+  o: { moves: boolean; threat: boolean; reuse?: () => Analysis | null; signal: AbortSignal },
+): Promise<ChatContext['engine']> {
   if (engine.failed) return null;
   let main: Analysis | null = null;
   if (o.reuse) main = await waitFor(o.reuse, fen, 6500, o.signal);
@@ -246,7 +270,8 @@ export function boldMoves(md: string): string {
     .join('**');
 }
 
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const esc = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
 /** Antwort des Modells als HTML (über lib/markdown.ts, escaped). Nummerierte Listen werden zu Stichpunkten. */
 export function renderAnswer(md: string): string {

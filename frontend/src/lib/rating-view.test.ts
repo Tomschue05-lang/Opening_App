@@ -18,13 +18,10 @@ describe('rating-view', () => {
     expect(lastPoints([{ date: 'x', rating: NaN }])).toEqual([]);
   });
   it('openingRows sortiert und findet zuletzt gespielt', () => {
-    const rows = openingRows(
-      { a: { rating: 1250, games: 2, history: [] }, b: { rating: 1190, games: 5, history: [] } },
-      [
-        { date: '2026-12-01', opening: 'a' },
-        { date: '2026-12-05', opening: 'a' },
-      ],
-    );
+    const rows = openingRows({ a: { rating: 1250, games: 2, history: [] }, b: { rating: 1190, games: 5, history: [] } }, [
+      { date: '2026-12-01', opening: 'a' },
+      { date: '2026-12-05', opening: 'a' },
+    ]);
     expect(rows.map((r) => r.id)).toEqual(['b', 'a']);
     expect(rows[1].lastPlayed).toBe('2026-12-05');
     expect(rows[0].lastPlayed).toBeUndefined();

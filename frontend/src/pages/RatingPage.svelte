@@ -22,13 +22,23 @@
   // Aktivität (I14): Raster der letzten 12 Wochen
   const grid = $derived(weekGrid(progress.activity ?? {}, 12));
   const week = $derived(thisWeek(progress.activity ?? {}));
-  const activeDays = $derived(grid.flat().filter((c) => !c.future && (c.lines || c.maia)).reverse());
+  const activeDays = $derived(
+    grid
+      .flat()
+      .filter((c) => !c.future && (c.lines || c.maia))
+      .reverse(),
+  );
   const due = $derived(dueWithin(progress, 7));
   const total = $derived(grid.flat().reduce((n, c) => n + c.lines, 0));
   const weekdays = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
   const monthOf = (day: string) => new Date(day + 'T12:00:00').toLocaleDateString('de-DE', { month: 'short' });
-  const monthLabel = (i: number) => ((i === 0 && monthOf(grid[1].at(0)!.day) === monthOf(grid[0][0].day)) || (i > 0 && monthOf(grid[i][0].day) !== monthOf(grid[i - 1][0].day)) ? monthOf(grid[i][0].day) : '');
-  const gridLabel = $derived(`Aktivität der letzten 12 Wochen: ${total} Linien. Diese Woche ${week.lines} Linien${week.cleanPct === null ? '' : `, ${week.cleanPct} % fehlerfrei`}.`);
+  const monthLabel = (i: number) =>
+    (i === 0 && monthOf(grid[1].at(0)!.day) === monthOf(grid[0][0].day)) ||
+    (i > 0 && monthOf(grid[i][0].day) !== monthOf(grid[i - 1][0].day))
+      ? monthOf(grid[i][0].day)
+      : '';
+  const weekClean = $derived(week.cleanPct === null ? '' : `, ${week.cleanPct} % fehlerfrei`);
+  const gridLabel = $derived(`Aktivität der letzten 12 Wochen: ${total} Linien. Diese Woche ${week.lines} Linien${weekClean}.`);
   const sign = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${Math.abs(n)}` : '±0');
 
   // Liniengrafik: Breite und Höhe folgen dem Container (die Seite füllt genau das Fenster)
@@ -62,16 +72,16 @@
     <h2 id="act-h">Aktivität</h2>
     <p class="sr-only">{gridLabel}</p>
     <ul class="sr-only" aria-label="Aktivität je Tag">
-      {#each activeDays as c}<li>{cellTitle(c)}</li>{/each}
+      {#each activeDays as c, ci (ci)}<li>{cellTitle(c)}</li>{/each}
       {#if !activeDays.length}<li>Keine Aktivität in den letzten 12 Wochen.</li>{/if}
     </ul>
     <div class="act-row">
       <div class="heat" aria-hidden="true">
         <span></span>
-        {#each grid as col, i}<span class="mon">{monthLabel(i)}</span>{/each}
-        {#each weekdays as wd, r}
+        {#each { length: grid.length }, i (i)}<span class="mon">{monthLabel(i)}</span>{/each}
+        {#each weekdays as wd, r (wd)}
           <span class="wd">{r % 2 === 0 ? wd : ''}</span>
-          {#each grid as col}
+          {#each grid as col, ci (ci)}
             {@const c = col[r]}
             <span class="cell l{c.level}" class:future={c.future} title={c.future ? undefined : cellTitle(c)}></span>
           {/each}
@@ -81,11 +91,14 @@
         <dl>
           <dt>Diese Woche</dt>
           <dd>{week.lines} {week.lines === 1 ? 'Linie' : 'Linien'}</dd>
-          {#if week.cleanPct !== null}<dt>Fehlerfrei</dt><dd>{week.cleanPct} %</dd>{/if}
+          {#if week.cleanPct !== null}<dt>Fehlerfrei</dt>
+            <dd>{week.cleanPct} %</dd>{/if}
           <dt>In 7 Tagen fällig</dt>
           <dd>{due}</dd>
         </dl>
-        <div class="legend mute" aria-hidden="true">weniger <i class="cell l0"></i><i class="cell l1"></i><i class="cell l2"></i><i class="cell l3"></i><i class="cell l4"></i> mehr</div>
+        <div class="legend mute" aria-hidden="true">
+          weniger <i class="cell l0"></i><i class="cell l1"></i><i class="cell l2"></i><i class="cell l3"></i><i class="cell l4"></i> mehr
+        </div>
       </div>
     </div>
   </section>
@@ -111,33 +124,46 @@
           </div>
           <div class="chart" bind:clientWidth={w} bind:clientHeight={H}>
             {#if points.length}
-            <svg width={w} height={H} role="img" aria-label="Elo-Verlauf der letzten {points.length} Partien, aktuell {points.at(-1)?.rating}" onpointermove={move} onpointerleave={() => (hover = null)}>
-              {#each ticks as t}
-                <line class="grid" x1={m.l} x2={w - m.r} y1={y(t)} y2={y(t)} />
-                <text class="ax" x={m.l - 8} y={y(t) + 4} text-anchor="end">{t}</text>
-              {/each}
-              {#if points.length > 1}<path class="ln" d={path} />{/if}
-              {#each points as p, i}
-                {#if points.length <= 25 || i === points.length - 1}<circle class="dot" cx={x(i)} cy={y(p.rating)} r="4" />{/if}
-              {/each}
-              <text class="ax" x={m.l} y={H - 6}>{fmtDate(points[0].date)}</text>
-              {#if points.length > 1}<text class="ax" x={w - m.r} y={H - 6} text-anchor="end">{fmtDate(points.at(-1)!.date)}</text>{/if}
-              {#if hover !== null}
-                {@const p = points[hover]}
-                <line class="cross" x1={x(hover)} x2={x(hover)} y1={m.t} y2={H - m.b} />
-                <circle class="dot big" cx={x(hover)} cy={y(p.rating)} r="5.5" />
-                <g transform="translate({Math.min(Math.max(x(hover), m.l + 44), w - m.r - 44)} {Math.max(y(p.rating) - 14, 12)})">
-                  <rect class="tip" x="-44" y="-17" width="88" height="22" rx="6" />
-                  <text class="tipt" text-anchor="middle" y="-2">{p.rating} · {fmtDate(p.date)}</text>
-                </g>
-              {/if}
-            </svg>
+              <svg
+                width={w}
+                height={H}
+                role="img"
+                aria-label="Elo-Verlauf der letzten {points.length} Partien, aktuell {points.at(-1)?.rating}"
+                onpointermove={move}
+                onpointerleave={() => (hover = null)}
+              >
+                {#each ticks as t (t)}
+                  <line class="grid" x1={m.l} x2={w - m.r} y1={y(t)} y2={y(t)} />
+                  <text class="ax" x={m.l - 8} y={y(t) + 4} text-anchor="end">{t}</text>
+                {/each}
+                {#if points.length > 1}<path class="ln" d={path} />{/if}
+                {#each points as p, i (i)}
+                  {#if points.length <= 25 || i === points.length - 1}<circle class="dot" cx={x(i)} cy={y(p.rating)} r="4" />{/if}
+                {/each}
+                <text class="ax" x={m.l} y={H - 6}>{fmtDate(points[0].date)}</text>
+                {#if points.length > 1}<text class="ax" x={w - m.r} y={H - 6} text-anchor="end">{fmtDate(points.at(-1)!.date)}</text>{/if}
+                {#if hover !== null}
+                  {@const p = points[hover]}
+                  <line class="cross" x1={x(hover)} x2={x(hover)} y1={m.t} y2={H - m.b} />
+                  <circle class="dot big" cx={x(hover)} cy={y(p.rating)} r="5.5" />
+                  <g transform="translate({Math.min(Math.max(x(hover), m.l + 44), w - m.r - 44)} {Math.max(y(p.rating) - 14, 12)})">
+                    <rect class="tip" x="-44" y="-17" width="88" height="22" rx="6" />
+                    <text class="tipt" text-anchor="middle" y="-2">{p.rating} · {fmtDate(p.date)}</text>
+                  </g>
+                {/if}
+              </svg>
             {:else}
               <p class="mute">Noch kein Verlauf gespeichert.</p>
             {/if}
           </div>
           {#if points.length}
-            <div class="sr-only"><table><caption>Elo-Verlauf</caption><tbody>{#each points as p}<tr><td>{p.date}</td><td>{p.rating}</td></tr>{/each}</tbody></table></div>
+            <div class="sr-only">
+              <table>
+                <caption>Elo-Verlauf</caption><tbody>
+                  {#each points as p, pi (pi)}<tr><td>{p.date}</td><td>{p.rating}</td></tr>{/each}
+                </tbody>
+              </table>
+            </div>
           {/if}
         </section>
         {@render activity()}
@@ -151,7 +177,7 @@
               <table>
                 <thead><tr><th>Opening</th><th class="n">Elo</th><th class="n">Partien</th><th class="n">Zuletzt</th></tr></thead>
                 <tbody>
-                  {#each rows as r}
+                  {#each rows as r (r.id)}
                     <tr>
                       <td><a href="#/o/{r.id}">{nameOf(r.id)}</a></td>
                       <td class="n">{r.rating}</td>
@@ -169,7 +195,7 @@
           <section class="card list" aria-labelledby="games-h">
             <h2 id="games-h">Letzte Partien</h2>
             <ul class="scroll games">
-              {#each games as g}
+              {#each games as g, gi (gi)}
                 {@const d = gameDelta(g)}
                 {@const ag = analysisGame(g)}
                 <li>

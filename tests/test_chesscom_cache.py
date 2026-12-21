@@ -6,7 +6,6 @@ from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
-
 from opening_trainer import chesscom, chesscom_cache
 from opening_trainer.app import CONTENT_DIR, create_app
 from opening_trainer.book import Book
@@ -17,11 +16,18 @@ T = 1583000000
 
 
 def raw_game(uuid, moves, tc="blitz", t=T):
-    pgn = '[Event "Live Chess"]\n[Result "1-0"]\n\n%s 1-0\n' % moves
-    return {"url": f"https://www.chess.com/game/live/{uuid}", "uuid": uuid, "pgn": pgn, "time_class": tc,
-            "time_control": "180", "rules": "chess", "end_time": t,
-            "white": {"username": NAME, "rating": 1500, "result": "win"},
-            "black": {"username": "gegner", "rating": 1480, "result": "resigned"}}
+    pgn = f'[Event "Live Chess"]\n[Result "1-0"]\n\n{moves} 1-0\n'
+    return {
+        "url": f"https://www.chess.com/game/live/{uuid}",
+        "uuid": uuid,
+        "pgn": pgn,
+        "time_class": tc,
+        "time_control": "180",
+        "rules": "chess",
+        "end_time": t,
+        "white": {"username": NAME, "rating": 1500, "result": "win"},
+        "black": {"username": "gegner", "rating": 1480, "result": "resigned"},
+    }
 
 
 DANISH = "1. e4 e5 2. d4 exd4 3. c3 dxc3 4. Bc4 cxb2 5. Bxb2 d5"
@@ -30,7 +36,9 @@ DANISH = "1. e4 e5 2. d4 exd4 3. c3 dxc3 4. Bc4 cxb2 5. Bxb2 d5"
 def write_month(month, games, fetched="2020-04-01T00:00:00+00:00"):
     path = chesscom.cache_dir(NAME) / f"{month}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps({"month": month, "fetched_at": fetched, "complete": True, "games": games}), encoding="utf-8")
+    path.write_text(
+        json.dumps({"month": month, "fetched_at": fetched, "complete": True, "games": games}), encoding="utf-8"
+    )
     return path
 
 
@@ -131,20 +139,28 @@ def test_etag_and_304(env):
     r = client.get(url, params={"months": 0, "time_classes": "bullet,blitz,rapid,daily"})
     assert r.status_code == 200 and r.json()["count"] == 2
     etag = r.headers["etag"]
-    r2 = client.get(url, params={"months": 0, "time_classes": "bullet,blitz,rapid,daily"}, headers={"If-None-Match": etag})
+    r2 = client.get(
+        url, params={"months": 0, "time_classes": "bullet,blitz,rapid,daily"}, headers={"If-None-Match": etag}
+    )
     assert r2.status_code == 304 and r2.content == b"" and r2.headers["etag"] == etag
     # Andere Filter: anderer ETag
     r3 = client.get(url, params={"months": 0, "time_classes": "blitz"}, headers={"If-None-Match": etag})
     assert r3.status_code == 200 and r3.json()["count"] == 1
     # Neue Partie im Monat: anderer ETag
     write_month(MONTH, [raw_game("a", DANISH), raw_game("b", "1. d4 d5", tc="rapid"), raw_game("c", "1. e4 c5")])
-    r4 = client.get(url, params={"months": 0, "time_classes": "bullet,blitz,rapid,daily"}, headers={"If-None-Match": etag})
+    r4 = client.get(
+        url, params={"months": 0, "time_classes": "bullet,blitz,rapid,daily"}, headers={"If-None-Match": etag}
+    )
     assert r4.status_code == 200 and r4.json()["count"] == 3 and r4.headers["etag"] != etag
     # summary ebenso
     s = client.get(f"/api/chesscom/{NAME}/summary", params={"months": 0})
     assert s.status_code == 200
-    assert client.get(f"/api/chesscom/{NAME}/summary", params={"months": 0},
-                      headers={"If-None-Match": s.headers["etag"]}).status_code == 304
+    assert (
+        client.get(
+            f"/api/chesscom/{NAME}/summary", params={"months": 0}, headers={"If-None-Match": s.headers["etag"]}
+        ).status_code
+        == 304
+    )
 
 
 def test_gzip_bytes(env):
@@ -160,7 +176,10 @@ def test_analysis_etag_changes_after_save(env):
     etag = r.headers["etag"]
     assert r.json()["count"] == 0
     assert client.get(url, headers={"If-None-Match": etag}).status_code == 304
-    body = {"version": r.json()["version"], "results": [{"id": "a", "accuracy": 90, "perMove": [{"ply": 0, "san": "e4", "acc": 90}]}]}
+    body = {
+        "version": r.json()["version"],
+        "results": [{"id": "a", "accuracy": 90, "perMove": [{"ply": 0, "san": "e4", "acc": 90}]}],
+    }
     assert client.post(url, json=body).status_code == 200
     r2 = client.get(url, headers={"If-None-Match": etag})
     assert r2.status_code == 200 and r2.json()["count"] == 1 and r2.headers["etag"] != etag

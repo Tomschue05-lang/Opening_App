@@ -1,7 +1,9 @@
 import importlib.util
 from pathlib import Path
 
-spec = importlib.util.spec_from_file_location("check_licenses", Path(__file__).parents[1] / ".github" / "scripts" / "check_licenses.py")
+spec = importlib.util.spec_from_file_location(
+    "check_licenses", Path(__file__).parents[1] / ".github" / "scripts" / "check_licenses.py"
+)
 cl = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cl)
 

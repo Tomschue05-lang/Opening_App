@@ -34,6 +34,7 @@ import duckdb
 from ..accuracy import win_percent
 from . import analysis as an
 from .classify import LOSING, WINNING
+from .db import fetch_row
 from .engine import Line
 from .moves import material
 from .queries import Filters, game_where
@@ -71,8 +72,14 @@ def endgame_type(board: chess.Board) -> str | None:
     if n == 0:
         return "pawn" if board.pawns else None
     kinds = {
-        t for t, bb in ((chess.QUEEN, board.queens), (chess.ROOK, board.rooks),
-                        (chess.BISHOP, board.bishops), (chess.KNIGHT, board.knights)) if bb
+        t
+        for t, bb in (
+            (chess.QUEEN, board.queens),
+            (chess.ROOK, board.rooks),
+            (chess.BISHOP, board.bishops),
+            (chess.KNIGHT, board.knights),
+        )
+        if bb
     }
     if kinds == {chess.QUEEN}:
         return "queen"
@@ -87,8 +94,12 @@ def side_signature(board: chess.Board, color: chess.Color) -> str:
     side = board.occupied_co[color]
     letters = "".join(
         _SYMBOL[t] * (bb & side).bit_count()
-        for t, bb in ((chess.QUEEN, board.queens), (chess.ROOK, board.rooks),
-                      (chess.BISHOP, board.bishops), (chess.KNIGHT, board.knights))
+        for t, bb in (
+            (chess.QUEEN, board.queens),
+            (chess.ROOK, board.rooks),
+            (chess.BISHOP, board.bishops),
+            (chess.KNIGHT, board.knights),
+        )
     )
     pawns = (board.pawns & side).bit_count()
     if pawns:
@@ -135,7 +146,8 @@ def _best_lines(cur: duckdb.DuckDBPyConnection, hashes: list[int]) -> dict[int, 
         "SELECT position_hash, cp, mate, depth, engine_version FROM fact_eval "
         "WHERE multipv = 1 AND list_contains(?::UBIGINT[], position_hash) "
         "QUALIFY row_number() OVER (PARTITION BY position_hash ORDER BY depth DESC, engine_version) = 1",
-        [hashes]).fetchall()
+        [hashes],
+    ).fetchall()
     return {h: (Line(1, cp, mate, (), depth), ev) for h, cp, mate, depth, ev in rows}
 
 
@@ -147,19 +159,24 @@ def compute(cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID, game_keys: list[
         gk: (color, plies)
         for gk, color, plies in cur.execute(
             "SELECT game_key, color, plies FROM fact_game WHERE user_id = ? AND list_contains(?, game_key)",
-            [user_id, game_keys]).fetchall()
+            [user_id, game_keys],
+        ).fetchall()
     }
     # phase = 'endgame' (≤ 6 Figuren, ``moves.phase_of``) ist ein Vorfilter: unsere Regel (≤ 4) ist strenger.
     moves_by_game: dict[str, list[tuple[int, str, int]]] = {}
     for gk, ply, fen, hb in cur.execute(
         "SELECT game_key, ply, fen_before, hash_before FROM fact_move "
         "WHERE user_id = ? AND list_contains(?, game_key) AND phase = 'endgame' ORDER BY game_key, ply",
-        [user_id, game_keys]).fetchall():
+        [user_id, game_keys],
+    ).fetchall():
         moves_by_game.setdefault(gk, []).append((ply, fen, hb))
     done1 = {
-        r[0] for r in cur.execute(
+        r[0]
+        for r in cur.execute(
             "SELECT DISTINCT game_key FROM fact_analysis_game WHERE user_id = ? AND pass = 1 "
-            "AND list_contains(?, game_key)", [user_id, game_keys]).fetchall()
+            "AND list_contains(?, game_key)",
+            [user_id, game_keys],
+        ).fetchall()
     }
     entries: dict[str, tuple[Entry, int]] = {}
     for gk, rows in moves_by_game.items():
@@ -196,20 +213,35 @@ def write(cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID, results: dict[str,
     cur.execute("DELETE FROM fact_endgame WHERE user_id = ? AND list_contains(?, game_key)", [user_id, keys])
     cur.execute("DELETE FROM fact_endgame_game WHERE user_id = ? AND list_contains(?, game_key)", [user_id, keys])
     rows = [
-        (user_id, gk, r.entry.ply, RULE_VERSION, r.entry.type, r.entry.signature, r.entry.my_material,
-         r.entry.opp_material, r.eval_cp, r.win, r.engine_version, now)
-        for gk, r in results.items() if r.entry is not None
+        (
+            user_id,
+            gk,
+            r.entry.ply,
+            RULE_VERSION,
+            r.entry.type,
+            r.entry.signature,
+            r.entry.my_material,
+            r.entry.opp_material,
+            r.eval_cp,
+            r.win,
+            r.engine_version,
+            now,
+        )
+        for gk, r in results.items()
+        if r.entry is not None
     ]
     if rows:
         cur.executemany(
             "INSERT INTO fact_endgame (user_id, game_key, entry_ply, rule_version, type, signature, my_material, "
             "opp_material, eval_cp, win_at_entry, engine_version, computed_at) "
             "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-            rows)
+            rows,
+        )
     cur.executemany(
         "INSERT INTO fact_endgame_game (user_id, game_key, rule_version, eval_done, computed_at) "
         "VALUES (?, ?, ?, ?, ?)",
-        [(user_id, gk, RULE_VERSION, r.eval_done, now) for gk, r in results.items()])
+        [(user_id, gk, RULE_VERSION, r.eval_done, now) for gk, r in results.items()],
+    )
     return len(rows)
 
 
@@ -230,8 +262,10 @@ def pending_games(cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID, limit: int
         "ON e.user_id = $uid AND e.game_key = s.game_key "
         f"WHERE {_PENDING.format(uid='$uid', gk='s.game_key')} ORDER BY s.end_time DESC, s.game_key LIMIT $n"
     )
-    return [r[0] for r in cur.execute(sql, {"uid": user_id, "lim": limit or an.NO_LIMIT, "rv": RULE_VERSION,
-                                            "n": n}).fetchall()]
+    return [
+        r[0]
+        for r in cur.execute(sql, {"uid": user_id, "lim": limit or an.NO_LIMIT, "rv": RULE_VERSION, "n": n}).fetchall()
+    ]
 
 
 def users_pending(cur: duckdb.DuckDBPyConnection) -> list[str]:
@@ -253,10 +287,24 @@ def _rate(n: int, k: int) -> dict[str, Any]:
 def empty_overview() -> dict[str, Any]:
     """Antwort ohne Warehouse-Datei oder ohne Partien."""
     return {
-        "rule_version": RULE_VERSION, "thresholds": {"winning": WINNING, "losing": LOSING},
-        "overall": {"games": 0, "score": None}, "games_analysed": 0, "games_with_endgame": 0,
-        "types": [{"type": t, "games": 0, "score": None, "low_n": True, "vs_overall": None, "evaluated": 0,
-                   "conversion": _rate(0, 0), "holding": _rate(0, 0)} for t in TYPES],
+        "rule_version": RULE_VERSION,
+        "thresholds": {"winning": WINNING, "losing": LOSING},
+        "overall": {"games": 0, "score": None},
+        "games_analysed": 0,
+        "games_with_endgame": 0,
+        "types": [
+            {
+                "type": t,
+                "games": 0,
+                "score": None,
+                "low_n": True,
+                "vs_overall": None,
+                "evaluated": 0,
+                "conversion": _rate(0, 0),
+                "holding": _rate(0, 0),
+            }
+            for t in TYPES
+        ],
     }
 
 
@@ -271,7 +319,7 @@ def overview(cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID, f: Filters) -> 
     Jede Quote trägt ``n`` und ``low_n`` (n < 10: nur ein Hinweis).
     """
     where, params = game_where(user_id, f)
-    total = cur.execute(f"SELECT count(*), avg(score) FROM v_game WHERE {where}", params).fetchone()  # noqa: S608
+    total = fetch_row(cur.execute(f"SELECT count(*), avg(score) FROM v_game WHERE {where}", params))  # noqa: S608
     overall = {"games": total[0], "score": None if total[1] is None else round(float(total[1]), 4)}
     rows = cur.execute(
         "SELECT e.type, count(*), avg(g.score), count(e.win_at_entry), "  # noqa: S608 (feste Ausdrücke)
@@ -282,20 +330,38 @@ def overview(cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID, f: Filters) -> 
         "FROM fact_endgame e JOIN v_game g ON g.user_id = e.user_id AND g.game_key = e.game_key "
         f"WHERE e.rule_version = ? AND e.game_key IN (SELECT game_key FROM v_game WHERE {where}) "
         "AND e.user_id = ? GROUP BY e.type",
-        [WINNING, WINNING, LOSING, LOSING, RULE_VERSION, *params, user_id]).fetchall()
+        [WINNING, WINNING, LOSING, LOSING, RULE_VERSION, *params, user_id],
+    ).fetchall()
     found = {r[0]: r[1:] for r in rows}
     types = []
     for t in TYPES:
         n, score, ev, won_n, won, lost_n, held = found.get(t, (0, None, 0, 0, 0, 0, 0))
         score = None if score is None else round(float(score), 4)
-        types.append({
-            "type": t, "games": n, "score": score, "low_n": n < MIN_N,
-            "vs_overall": None if score is None or overall["score"] is None else round(score - overall["score"], 4),
-            "evaluated": ev, "conversion": _rate(won_n, won), "holding": _rate(lost_n, held),
-        })
+        types.append(
+            {
+                "type": t,
+                "games": n,
+                "score": score,
+                "low_n": n < MIN_N,
+                "vs_overall": None if score is None or overall["score"] is None else round(score - overall["score"], 4),
+                "evaluated": ev,
+                "conversion": _rate(won_n, won),
+                "holding": _rate(lost_n, held),
+            }
+        )
     with_endgame = sum(t["games"] for t in types)
-    analysed = cur.execute(
-        "SELECT count(*) FROM fact_endgame_game WHERE user_id = ? AND rule_version = ? "  # noqa: S608
-        f"AND game_key IN (SELECT game_key FROM v_game WHERE {where})", [user_id, RULE_VERSION, *params]).fetchone()[0]
-    return {"rule_version": RULE_VERSION, "thresholds": {"winning": WINNING, "losing": LOSING},
-            "overall": overall, "games_analysed": analysed, "games_with_endgame": with_endgame, "types": types}
+    analysed = fetch_row(
+        cur.execute(
+            "SELECT count(*) FROM fact_endgame_game WHERE user_id = ? AND rule_version = ? "  # noqa: S608
+            f"AND game_key IN (SELECT game_key FROM v_game WHERE {where})",
+            [user_id, RULE_VERSION, *params],
+        )
+    )[0]
+    return {
+        "rule_version": RULE_VERSION,
+        "thresholds": {"winning": WINNING, "losing": LOSING},
+        "overall": overall,
+        "games_analysed": analysed,
+        "games_with_endgame": with_endgame,
+        "types": types,
+    }

@@ -18,12 +18,13 @@ import os
 import threading
 import uuid
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import duckdb
 
 from .. import progress_store
+from .db import fetch_row
 
 LOCAL_NAME = "Lokal"
 LOCAL_FILE = "local-user.json"
@@ -47,7 +48,7 @@ def system_time_zone() -> str:
     """IANA-Zone des Rechners (DuckDB/ICU erkennt sie), sonst 'UTC'."""
     try:
         with duckdb.connect() as con:
-            tz = con.execute("SELECT current_setting('TimeZone')").fetchone()[0]
+            tz = fetch_row(con.execute("SELECT current_setting('TimeZone')"))[0]
         return tz if isinstance(tz, str) and tz else "UTC"
     except duckdb.Error:
         return "UTC"
@@ -60,8 +61,12 @@ def local_user_path() -> Path:
 def _read(path: Path) -> User | None:
     try:
         d = json.loads(path.read_text(encoding="utf-8"))
-        return User(uuid.UUID(d["user_id"]), str(d.get("display_name") or LOCAL_NAME),
-                    datetime.fromisoformat(d["created_at"]), str(d.get("time_zone") or "UTC"))
+        return User(
+            uuid.UUID(d["user_id"]),
+            str(d.get("display_name") or LOCAL_NAME),
+            datetime.fromisoformat(d["created_at"]),
+            str(d.get("time_zone") or "UTC"),
+        )
     except (OSError, ValueError, KeyError, TypeError):
         return None
 
@@ -75,12 +80,22 @@ def local_user(path: Path | None = None) -> User:
             return user
         if path.exists():  # kaputte Datei nicht still überschreiben: sie hält die Identität
             raise ValueError(f"{path} ist nicht lesbar; bitte prüfen oder löschen (neue user_id)")
-        user = User(uuid.uuid4(), LOCAL_NAME, datetime.now(timezone.utc), system_time_zone())
+        user = User(uuid.uuid4(), LOCAL_NAME, datetime.now(UTC), system_time_zone())
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
-        tmp.write_text(json.dumps({"user_id": str(user.user_id), "display_name": user.display_name,
-                                   "created_at": user.created_at.isoformat(), "time_zone": user.time_zone},
-                                  ensure_ascii=False, indent=2), encoding="utf-8")
+        tmp.write_text(
+            json.dumps(
+                {
+                    "user_id": str(user.user_id),
+                    "display_name": user.display_name,
+                    "created_at": user.created_at.isoformat(),
+                    "time_zone": user.time_zone,
+                },
+                ensure_ascii=False,
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
         os.replace(tmp, path)
         return user
 
@@ -118,6 +133,6 @@ def link_account(cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID, platform: s
     if not cur.execute("SELECT 1 FROM dim_account WHERE account_id = ?", [aid]).fetchone():
         cur.execute(
             "INSERT INTO dim_account (account_id, user_id, platform, username, created_at) VALUES (?, ?, ?, ?, ?)",
-            [aid, user_id, platform, name, datetime.now(timezone.utc)],
+            [aid, user_id, platform, name, datetime.now(UTC)],
         )
     return aid

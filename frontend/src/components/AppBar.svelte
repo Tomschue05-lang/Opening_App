@@ -31,7 +31,15 @@
   // gleiche gleitende Pille wie der Seiten-Filter auf der Startseite
   const active = $derived(items.find((it) => it.pages.includes(page))?.label);
   const due = $derived(dueVariations(progress).length);
-  const options = $derived(items.map((it) => ({ value: it.label, label: it.label, href: it.href, disabled: !it.enabled, count: it.href === '#/review' ? due : 0 })));
+  const options = $derived(
+    items.map((it) => ({
+      value: it.label,
+      label: it.label,
+      href: it.href,
+      disabled: !it.enabled,
+      count: it.href === '#/review' ? due : 0,
+    })),
+  );
   let helpOpen = $state(false);
   let helpBtn: HTMLButtonElement | undefined = $state();
 
@@ -51,7 +59,7 @@
   });
   // Seitenwechsel oder breites Fenster schließen das Menü
   $effect(() => {
-    page;
+    void page;
     menuOpen = false;
   });
   function onWindowKey(e: KeyboardEvent) {
@@ -93,13 +101,15 @@
       aria-haspopup="true"
       onclick={() => (menuOpen = !menuOpen)}
     >
-      <svg viewBox="0 0 16 16" aria-hidden="true">{#if menuOpen}<path d="m3.5 3.5 9 9m0-9-9 9" />{:else}<path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" />{/if}</svg>
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        {#if menuOpen}<path d="m3.5 3.5 9 9m0-9-9 9" />{:else}<path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" />{/if}
+      </svg>
       <span>{menuOpen ? 'Schließen' : (items.find((it) => it.label === active)?.label ?? 'Menü')}</span>
     </button>
     {#if menuOpen}
       <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
       <nav id="app-menu" class="panel" aria-label="Bereiche" bind:this={panel} onkeydown={onPanelKey}>
-        {#each items as it}
+        {#each items as it (it.href)}
           <a href={it.href} aria-current={it.label === active ? 'page' : undefined} onclick={() => closeMenu()}>
             {it.label}
             {#if it.href === '#/review' && due > 0}<span class="count" aria-label="{due} fällig">{due}</span>{/if}
@@ -108,7 +118,15 @@
         <!-- unter 600px liegen Streak und Hilfe hier statt in der Leiste (Platz für die Beschriftung des Menü-Buttons) -->
         <div class="panel-extra">
           <div class="panel-streak">{@render extra?.()}</div>
-          <button class="ghost panel-help" onclick={() => { closeMenu(); helpOpen = true; }}>Hilfe und Kürzel</button>
+          <button
+            class="ghost panel-help"
+            onclick={() => {
+              closeMenu();
+              helpOpen = true;
+            }}
+          >
+            Hilfe und Kürzel
+          </button>
         </div>
       </nav>
     {/if}
@@ -124,7 +142,9 @@
       aria-haspopup="dialog"
       onclick={() => (helpOpen = true)}
     >
-      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" /><path d="M6.2 6.2a1.8 1.8 0 1 1 2.6 1.6c-.5.3-.8.7-.8 1.3M8 11.4v.1" /></svg>
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <circle cx="8" cy="8" r="6.25" /><path d="M6.2 6.2a1.8 1.8 0 1 1 2.6 1.6c-.5.3-.8.7-.8 1.3M8 11.4v.1" />
+      </svg>
     </button>
     <ThemeToggle />
     <AccountMenu />

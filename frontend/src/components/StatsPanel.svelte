@@ -20,8 +20,7 @@
   }
 
   const rep = $derived(variations.map((v) => v.moves.map((m) => strip(m.san))));
-  const inRepertoire = (sans: string[]) =>
-    rep.some((v) => sans.every((s, i) => v[r + i] === strip(s)));
+  const inRepertoire = (sans: string[]) => rep.some((v) => sans.every((s, i) => v[r + i] === strip(s)));
 
   // Die drei häufigsten Züge als Pfeile, der häufigste kräftig
   const shapes = $derived<Shape[]>(
@@ -46,7 +45,9 @@
 <div class="stats">
   <div class="text">
     <p class="meta">
-      {num(stats.games)} Partien nach <strong>{line(stats.root, 0)}</strong>. Quelle: {source}, Stand {new Date(stats.date).toLocaleDateString('de-DE')}.
+      {num(stats.games)} Partien nach <strong>{line(stats.root, 0)}</strong>. Quelle: {source}, Stand {new Date(
+        stats.date,
+      ).toLocaleDateString('de-DE')}.
     </p>
     <p class="legend">
       <span><i class="w"></i>Weiß gewinnt</span>
@@ -58,7 +59,7 @@
     <table>
       <thead><tr><th>Zug</th><th class="n">Anteil</th><th class="n">Partien</th><th>Ergebnis</th></tr></thead>
       <tbody>
-        {#each stats.moves as m}
+        {#each stats.moves as m (m.san)}
           <tr>
             <td class="mv">
               {line([m.san], r)}
@@ -74,7 +75,7 @@
 
     <h3>Meistgespielte Linien</h3>
     <ol class="lines">
-      {#each stats.lines as l}
+      {#each stats.lines as l (l.moves.join(' '))}
         <li>
           <span class="mv">
             {line(l.moves, r)}
@@ -91,7 +92,14 @@
   </div>
   <figure>
     <div class="bd">
-      <Board fen={stats.root_fen} orientation={side === 'w' ? 'white' : 'black'} turnColor={turn} dests={noDests} {shapes} onmove={() => {}} />
+      <Board
+        fen={stats.root_fen}
+        orientation={side === 'w' ? 'white' : 'black'}
+        turnColor={turn}
+        dests={noDests}
+        {shapes}
+        onmove={() => {}}
+      />
     </div>
     <figcaption>Die drei häufigsten Züge in dieser Stellung, der häufigste kräftig.</figcaption>
   </figure>

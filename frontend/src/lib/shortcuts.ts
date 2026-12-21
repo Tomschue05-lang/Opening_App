@@ -5,7 +5,7 @@ export type ShortcutAction = 'hint' | 'showMove' | 'watch' | 'restart' | 'next' 
 /** Welche Aktionen gerade als Button sichtbar und bedienbar sind. */
 export type ShortcutContext = Partial<Record<ShortcutAction, boolean>>;
 
-export const SHORTCUT_KEYS: Record<ShortcutAction, string> = {
+const SHORTCUT_KEYS: Record<ShortcutAction, string> = {
   hint: 'h',
   showMove: 'z',
   watch: 'a',

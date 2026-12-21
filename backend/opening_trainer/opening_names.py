@@ -13,7 +13,7 @@ def family_of(name: str) -> str:
 
 
 def in_family(name: str, family: str) -> bool:
-    """Gehört ``name`` (Familie oder voller Name) zu ``family``? Gleich oder mit Leerzeichen/Komma/Doppelpunkt dahinter."""
+    """Gehört ``name`` (Familie oder voller Name) zu ``family``? Gleich oder mit Trennzeichen dahinter."""
     if not name or not family:
         return False
     if name == family:

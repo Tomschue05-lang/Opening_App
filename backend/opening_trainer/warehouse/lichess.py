@@ -7,7 +7,8 @@
 - **Inkrementell:** ``since`` = ``dim_account.sync_cursor`` (createdAt der neuesten gesehenen Partie) minus
   ``OVERLAP`` (ein Tag: Partien, die beim letzten Abruf noch liefen). Doppelte erkennt ``raw_game``. Nicht erfasst:
   Fernpartien (Daily), die vor dem Cursor begannen und erst danach endeten; ``full=True`` holt alles neu.
-- **Höflich:** läuft über ``platform_client`` (höchstens ein Abruf gleichzeitig im Prozess, Token-Bucket, Circuit-Breaker);
+- **Höflich:** läuft über ``platform_client`` (höchstens ein Abruf gleichzeitig im Prozess, Token-Bucket,
+  Circuit-Breaker);
   bei 429 eine Minute warten und einmal wiederholen, danach Abbruch mit Meldung (``LichessError``). Bereits geschriebene
   Gruppen bleiben.
 - **Zeitklassen:** ultraBullet und bullet -> bullet, blitz -> blitz, rapid und classical -> rapid, correspondence ->
@@ -37,8 +38,14 @@ USER_AGENT = pc.USER_AGENT
 USER_RE = re.compile(r"^[A-Za-z0-9_-]{2,30}$")
 PLATFORM = "lichess"
 OVERLAP = timedelta(days=1)
-SPEED_CLASS = {"ultrabullet": "bullet", "bullet": "bullet", "blitz": "blitz", "rapid": "rapid",
-               "classical": "rapid", "correspondence": "daily"}
+SPEED_CLASS = {
+    "ultrabullet": "bullet",
+    "bullet": "bullet",
+    "blitz": "blitz",
+    "rapid": "rapid",
+    "classical": "rapid",
+    "correspondence": "daily",
+}
 STATUS_UNFINISHED = {"created", "started", "aborted", "noStart"}
 
 
@@ -69,8 +76,15 @@ def _sleep(seconds: float) -> None:
 
 
 def params(since: datetime | None, limit: int | None = None) -> dict[str, str]:
-    p = {"pgnInJson": "true", "clocks": "true", "opening": "true", "evals": "true", "accuracy": "true",
-         "literate": "false", "sort": "asc"}
+    p = {
+        "pgnInJson": "true",
+        "clocks": "true",
+        "opening": "true",
+        "evals": "true",
+        "accuracy": "true",
+        "literate": "false",
+        "sort": "asc",
+    }
     if since is not None:
         p["since"] = str(int(since.timestamp() * 1000))
     if limit:
@@ -82,8 +96,9 @@ def stream_games(name: str, since: datetime | None = None, limit: int | None = N
     """Zeilen der NDJSON-Antwort als ``(Rohtext, Objekt)``; Zeilen ohne gültiges JSON-Objekt werden übergangen."""
     url = f"{API}/{check_user(name)}"
     try:
-        with pc.stream(url, params=params(since, limit), client_factory=lambda: _client(),
-                       sleep=lambda s: _sleep(s)) as r:
+        with pc.stream(
+            url, params=params(since, limit), client_factory=lambda: _client(), sleep=lambda s: _sleep(s)
+        ) as r:
             if r.status_code == 429:
                 raise LichessError("Lichess begrenzt die Anfragen (429), bitte in einigen Minuten erneut")
             if r.status_code == 404:
@@ -112,8 +127,9 @@ def candidate(line: str, g: dict, name: str, fetched_at: datetime) -> ing.Candid
     gid = str(g.get("id") or "")
     if not gid:
         return None
-    c = ing.Candidate(game_id=gid, format="json", payload=line, fetched_at=fetched_at,
-                      created_at=ing.utc(g.get("createdAt")))
+    c = ing.Candidate(
+        game_id=gid, format="json", payload=line, fetched_at=fetched_at, created_at=ing.utc(g.get("createdAt"))
+    )
     variant = str(g.get("variant") or "standard")
     players = g.get("players") or {}
     names = {s: str(((players.get(s) or {}).get("user") or {}).get("name", "")).lower() for s in ("white", "black")}
@@ -173,8 +189,9 @@ def _float(x: object) -> float | None:
 
 def cursor_of(wh: Warehouse, user_id: uuid.UUID, name: str) -> datetime | None:
     with wh.cursor() as cur:
-        row = cur.execute("SELECT sync_cursor FROM dim_account WHERE account_id = ?",
-                          [account_id_for(user_id, PLATFORM, name)]).fetchone()
+        row = cur.execute(
+            "SELECT sync_cursor FROM dim_account WHERE account_id = ?", [account_id_for(user_id, PLATFORM, name)]
+        ).fetchone()
     return row[0] if row else None
 
 
@@ -202,5 +219,12 @@ def import_lichess(
             if c is not None:
                 yield c
 
-    return ing.ingest(candidates(), platform=PLATFORM, account=name, classifier=classifier, warehouse=wh,
-                      user=user, result=result or ing.IngestResult(PLATFORM, name))
+    return ing.ingest(
+        candidates(),
+        platform=PLATFORM,
+        account=name,
+        classifier=classifier,
+        warehouse=wh,
+        user=user,
+        result=result or ing.IngestResult(PLATFORM, name),
+    )

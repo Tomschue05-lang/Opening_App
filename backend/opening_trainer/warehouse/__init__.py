@@ -38,8 +38,9 @@ Thread nimmt einen eigenen Cursor, Schreiben läuft nacheinander in Transaktione
   ``hash_after`` ergänzt die Stellung danach, auch die Endstellung, für Bewertung vorher/nachher per Join.
 - *Hash:* Polyglot-Zobrist (``chess.polyglot.zobrist_hash``, ``UBIGINT``), ohne Zugzähler, also gleich bei
   Zugumstellung. In JSON-Antworten später als Text ausgeben (über 2^53).
-- *Zeit:* alle Zeitpunkte ``TIMESTAMPTZ`` in UTC, die Verbindung läuft mit ``TimeZone = 'UTC'``. Tageszeit und Wochentag rechnet
-  ``v_game`` in der Zone des Nutzers (``dim_user.time_zone``, lokal die Zone des Rechners).
+- *Zeit:* alle Zeitpunkte ``TIMESTAMPTZ`` in UTC, die Verbindung läuft mit ``TimeZone = 'UTC'``.
+  Tageszeit und Wochentag rechnet ``v_game`` in der Zone des Nutzers
+  (``dim_user.time_zone``, lokal die Zone des Rechners).
 - *Ply* zählt ab 0 wie ``theory_end`` in ``chesscom.classify``.
 - *Kein Primärschlüssel auf* ``fact_move`` (Index wäre bei Millionen Zeilen teuer); eindeutig je
   ``(user_id, game_key, ply)``, weil Züge nur zusammen mit ihrer ``fact_game``-Zeile entstehen.

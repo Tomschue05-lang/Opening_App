@@ -62,7 +62,18 @@ describe('Matt', () => {
     expect(checkmateScore('w', 'w').mate).toBe(-1);
   });
   it('Wertung: Matt zählt als Matt (P=1/0), nicht als Stellung', () => {
-    const base: RatingInput = { date: '', side: 'w', eloOpp: 1500, moves: ['e4'], theoryEnd: null, deviatedBy: null, cpEnd: 0, ownBookMoves: 1, ownRepertoireMoves: 1, ownMovesUntilTheoryEnd: 1 };
+    const base: RatingInput = {
+      date: '',
+      side: 'w',
+      eloOpp: 1500,
+      moves: ['e4'],
+      theoryEnd: null,
+      deviatedBy: null,
+      cpEnd: 0,
+      ownBookMoves: 1,
+      ownRepertoireMoves: 1,
+      ownMovesUntilTheoryEnd: 1,
+    };
     const win = applyGame(defaultStore(), { ...base, ...checkmateScore('b', 'w') });
     expect(win.breakdown.mate).toBe(1);
     expect(win.breakdown.P).toBe(1);

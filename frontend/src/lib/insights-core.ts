@@ -63,7 +63,7 @@ export const WINRATE_TITLE: Record<WinrateBy, string> = {
 };
 
 /** Unter dieser Zahl Partien ist ein Wert unsicher (grau mit Hinweis, Nachtrag L3). */
-export const MIN_GAMES = 10;
+const MIN_GAMES = 10;
 export const isThin = (n: number) => n < MIN_GAMES;
 
 /** Score als ganze Prozent (null bleibt null). */
@@ -113,7 +113,7 @@ const VALUE: Record<SortKey, (r: OpeningRow) => string | number | null> = {
 };
 
 /** Sinnvolle erste Richtung je Spalte (Name A–Z, Zahlen absteigend). */
-export const firstDir = (k: SortKey): SortDir => (k === 'opening' ? 'asc' : 'desc');
+const firstDir = (k: SortKey): SortDir => (k === 'opening' ? 'asc' : 'desc');
 
 /** Sortiert stabil; leere Werte immer ans Ende; Gleichstand nach Partien, dann Name. */
 export function sortRows(rows: readonly OpeningRow[], key: SortKey, dir: SortDir): OpeningRow[] {
@@ -178,11 +178,11 @@ export function tickEvery(count: number, width: number, minGap: number): number 
 }
 
 /** Kurze Achsenbeschriftung: Stunden als Zahl, sonst die Beschriftung der API. */
-export function shortLabel(by: WinrateBy | undefined, b: Pick<Bucket, 'key' | 'label'>): string {
+function shortLabel(by: WinrateBy | undefined, b: Pick<Bucket, 'key' | 'label'>): string {
   if (by === 'hour') return String(b.key);
   if (by === 'elo_diff') {
     // Untergrenze der Stufe als Marke („ab“), die volle Spanne steht im Titel und in der Tabelle
-    const m = /^(≤|≥)?\s*(-?\d+)/.exec(b.label);
+    const m = /^([≤≥])?\s*(-?\d+)/.exec(b.label);
     if (!m) return b.label;
     const n = Number(m[2]);
     return (m[1] ?? '') + (n > 0 && !m[1] ? '+' : '') + String(n).replace('-', '−');
@@ -206,7 +206,15 @@ export function bars(by: WinrateBy | undefined, buckets: readonly Bucket[], ever
 export function rowBuckets(steps: readonly { label: string }[], rows: readonly (Counts | undefined)[]): Bucket[] {
   return steps.map((s, key) => {
     const r = rows[key];
-    return { key, label: s.label, games: r?.games ?? 0, wins: r?.wins ?? 0, draws: r?.draws ?? 0, losses: r?.losses ?? 0, score: r?.games ? r.score : null };
+    return {
+      key,
+      label: s.label,
+      games: r?.games ?? 0,
+      wins: r?.wins ?? 0,
+      draws: r?.draws ?? 0,
+      losses: r?.losses ?? 0,
+      score: r?.games ? r.score : null,
+    };
   });
 }
 

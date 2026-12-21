@@ -102,7 +102,12 @@ describe('Anzeige und Speicher', () => {
   });
   it('speichert je Auswahl, setzt fort und beginnt abgeschlossene neu', () => {
     const data: Record<string, string> = {};
-    const st = { getItem: (k: string) => data[k] ?? null, setItem: (k: string, v: string) => void (data[k] = v) };
+    const st = {
+      getItem: (k: string) => data[k] ?? null,
+      setItem: (k: string, v: string) => {
+        data[k] = v;
+      },
+    };
     const sel = selectionKey(['b', 'a', 'a']);
     expect(sel).toBe('a,b');
     expect(loadSession(st, sel, keys)).toBeNull();

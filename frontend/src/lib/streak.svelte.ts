@@ -22,7 +22,7 @@ function set(next: Streak) {
 }
 
 /** App geöffnet oder wieder sichtbar (läuft die App über Mitternacht, zählt der neue Tag) */
-export const streakVisit = () => set(visit(streak.s, new Date()));
+const streakVisit = () => set(visit(streak.s, new Date()));
 export const streakLine = (errors: number, hints: number) => set(finishLine(streak.s, errors, hints));
 export const streakWrong = () => set(wrongMove(streak.s));
 

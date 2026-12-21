@@ -28,10 +28,7 @@
       return {
         side,
         name: side === 'w' ? 'Weiß' : 'Schwarz',
-        rows: roots.flatMap((r) => [
-          { o: r },
-          ...own.filter((c) => c.parent === r.id).map((c) => ({ o: c })),
-        ]),
+        rows: roots.flatMap((r) => [{ o: r }, ...own.filter((c) => c.parent === r.id).map((c) => ({ o: c }))]),
       };
     }),
   );
@@ -57,69 +54,78 @@
   const quick = [
     { label: 'Alle', run: () => set(openings), active: () => count === usable.length && usable.length > 0 },
     { label: 'Keine', run: () => (selected = []), active: () => count === 0 },
-    { label: 'Nur Weiß', run: () => set(openings.filter((o) => o.side === 'w')), active: () => count > 0 && usable.every((o) => chosen.has(o.id) === (o.side === 'w')) },
-    { label: 'Nur Schwarz', run: () => set(openings.filter((o) => o.side === 'b')), active: () => count > 0 && usable.every((o) => chosen.has(o.id) === (o.side === 'b')) },
+    {
+      label: 'Nur Weiß',
+      run: () => set(openings.filter((o) => o.side === 'w')),
+      active: () => count > 0 && usable.every((o) => chosen.has(o.id) === (o.side === 'w')),
+    },
+    {
+      label: 'Nur Schwarz',
+      run: () => set(openings.filter((o) => o.side === 'b')),
+      active: () => count > 0 && usable.every((o) => chosen.has(o.id) === (o.side === 'b')),
+    },
   ];
   const go = (s: Start) => s.onstart(usable.filter((o) => chosen.has(o.id)).map((o) => o.id));
 </script>
 
 <div class="pick" class:pane>
-<div class="quick" role="group" aria-label="Schnellwahl">
-  {#each quick as q}
-    <button type="button" class="q" aria-pressed={q.active()} onclick={q.run}>{q.label}</button>
-  {/each}
-</div>
-
-<div class="cols">
-  {#each sections as sec}
-    {@const st = sectionState(sec.side)}
-    {#if sec.rows.length}
-      <section class="sec" aria-labelledby="sec-{sec.side}">
-        <label class="head">
-          <input
-            type="checkbox"
-            checked={st.all}
-            indeterminate={st.some}
-            disabled={st.none}
-            onchange={(e) => toggleSide(sec.side, e.currentTarget.checked)}
-          />
-          <h2 id="sec-{sec.side}">{sec.name}</h2>
-        </label>
-        <ul>
-          {#each sec.rows as { o } (o.id)}
-            <li>
-              <label class="row" class:off={!o.variation_count}>
-                <input
-                  type="checkbox"
-                  checked={chosen.has(o.id)}
-                  disabled={!o.variation_count}
-                  onchange={(e) => toggle(o.id, e.currentTarget.checked)}
-                />
-                <span class="name">{o.name}</span>
-                <span class="n">{o.variation_count} {o.variation_count === 1 ? 'Variation' : 'Variationen'}</span>
-              </label>
-            </li>
-          {/each}
-        </ul>
-      </section>
-    {/if}
-  {/each}
-</div>
-
-{#if starts.length}
-<div class="bar-start" role="region" aria-label="Auswahl starten">
-  <p class="count" aria-live="polite">
-    <strong>{count} {count === 1 ? 'Opening' : 'Openings'}</strong> · {vars} {vars === 1 ? 'Variation' : 'Variationen'}
-  </p>
-  <div class="starts">
-    {#each starts as s}
-      <button type="button" class:pri={s.primary ?? true} disabled={count === 0 || s.disabled} onclick={() => go(s)}>
-        {s.label}
-      </button>
+  <div class="quick" role="group" aria-label="Schnellwahl">
+    {#each quick as q (q.label)}
+      <button type="button" class="q" aria-pressed={q.active()} onclick={q.run}>{q.label}</button>
     {/each}
   </div>
-</div>
-{/if}
+
+  <div class="cols">
+    {#each sections as sec (sec.side)}
+      {@const st = sectionState(sec.side)}
+      {#if sec.rows.length}
+        <section class="sec" aria-labelledby="sec-{sec.side}">
+          <label class="head">
+            <input
+              type="checkbox"
+              checked={st.all}
+              indeterminate={st.some}
+              disabled={st.none}
+              onchange={(e) => toggleSide(sec.side, e.currentTarget.checked)}
+            />
+            <h2 id="sec-{sec.side}">{sec.name}</h2>
+          </label>
+          <ul>
+            {#each sec.rows as { o } (o.id)}
+              <li>
+                <label class="row" class:off={!o.variation_count}>
+                  <input
+                    type="checkbox"
+                    checked={chosen.has(o.id)}
+                    disabled={!o.variation_count}
+                    onchange={(e) => toggle(o.id, e.currentTarget.checked)}
+                  />
+                  <span class="name">{o.name}</span>
+                  <span class="n">{o.variation_count} {o.variation_count === 1 ? 'Variation' : 'Variationen'}</span>
+                </label>
+              </li>
+            {/each}
+          </ul>
+        </section>
+      {/if}
+    {/each}
+  </div>
+
+  {#if starts.length}
+    <div class="bar-start" role="region" aria-label="Auswahl starten">
+      <p class="count" aria-live="polite">
+        <strong>{count} {count === 1 ? 'Opening' : 'Openings'}</strong> · {vars}
+        {vars === 1 ? 'Variation' : 'Variationen'}
+      </p>
+      <div class="starts">
+        {#each starts as s (s.label)}
+          <button type="button" class:pri={s.primary ?? true} disabled={count === 0 || s.disabled} onclick={() => go(s)}>
+            {s.label}
+          </button>
+        {/each}
+      </div>
+    </div>
+  {/if}
 </div>
 
 <style>

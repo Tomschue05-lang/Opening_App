@@ -1,8 +1,38 @@
 import { describe, expect, it, vi } from 'vitest';
 import { apiParams, dateRange, DEFAULT_FILTERS, insightsPath, isDefault, parseQuery, toggle, toQuery } from './insights-filters';
-import { appliesOpening, bars, rowBuckets, extremes, nextSort, pct, repertoireId, signed, sortRows, tickEvery, wdlParts, sideTotals, type Bucket, type OpeningRow } from './insights-core';
+import {
+  appliesOpening,
+  bars,
+  rowBuckets,
+  extremes,
+  nextSort,
+  pct,
+  repertoireId,
+  signed,
+  sortRows,
+  tickEvery,
+  wdlParts,
+  sideTotals,
+  type Bucket,
+  type OpeningRow,
+} from './insights-core';
 import { parse } from './router-core';
-import { appendPage, EMPTY_GAMES, fmtDate, gamesParams, hasMore, pollSync, resultLabel, safeUrl, syncErrorText, syncLabel, syncPercent, timeClassLabel, type CcStatus, type GameRow } from './insights-games';
+import {
+  appendPage,
+  EMPTY_GAMES,
+  fmtDate,
+  gamesParams,
+  hasMore,
+  pollSync,
+  resultLabel,
+  safeUrl,
+  syncErrorText,
+  syncLabel,
+  syncPercent,
+  timeClassLabel,
+  type CcStatus,
+  type GameRow,
+} from './insights-games';
 
 vi.stubGlobal('window', globalThis);
 const { direction } = await import('./page-transition');
@@ -46,7 +76,9 @@ describe('Filter ↔ Hash', () => {
   });
   it('Pfad für Übersicht und Opening', () => {
     expect(insightsPath(DEFAULT_FILTERS)).toBe('/insights');
-    expect(insightsPath({ ...DEFAULT_FILTERS, tc: ['blitz'] }, { name: 'Pirc Defense', color: 'b' })).toBe('/insights/o/b/Pirc%20Defense?tc=blitz');
+    expect(insightsPath({ ...DEFAULT_FILTERS, tc: ['blitz'] }, { name: 'Pirc Defense', color: 'b' })).toBe(
+      '/insights/o/b/Pirc%20Defense?tc=blitz',
+    );
   });
   it('toggle', () => {
     expect(toggle(['a'], 'b')).toEqual(['a', 'b']);
@@ -63,7 +95,12 @@ describe('Zeitraum und API-Parameter', () => {
     expect(dateRange('12m', today)).toEqual({ from: '2025-12-21', to: '2026-12-21' });
   });
   it('mehrfache Parameter, Farbe überschreibbar', () => {
-    const f = { tc: ['blitz', 'rapid'] as ('blitz' | 'rapid')[], period: '30d' as const, color: 'w' as const, accounts: ['chesscom:a', 'lichess:b'] };
+    const f = {
+      tc: ['blitz', 'rapid'] as ('blitz' | 'rapid')[],
+      period: '30d' as const,
+      color: 'w' as const,
+      accounts: ['chesscom:a', 'lichess:b'],
+    };
     const q = apiParams(f, today);
     expect(q.getAll('time_class')).toEqual(['blitz', 'rapid']);
     expect(q.getAll('account')).toEqual(['chesscom:a', 'lichess:b']);
@@ -127,7 +164,10 @@ describe('Sortierung', () => {
     expect(sortRows(rows, 'opening', 'asc').map((r) => r.opening)).toEqual(['A', 'B', 'C']);
   });
   it('Abweichung ohne Partien zählt als leer', () => {
-    const r = [row({ opening: 'X' }), row({ opening: 'Y', after_book: { own_deviation: { games: 3, score: 0 }, opponent_deviation: { games: 0, score: null } } })];
+    const r = [
+      row({ opening: 'X' }),
+      row({ opening: 'Y', after_book: { own_deviation: { games: 3, score: 0 }, opponent_deviation: { games: 0, score: null } } }),
+    ];
     expect(sortRows(r, 'own', 'desc').map((x) => x.opening)).toEqual(['Y', 'X']);
   });
   it('Klick: neue Spalte mit erster Richtung, gleiche Spalte dreht', () => {
@@ -153,7 +193,15 @@ describe('Repertoire und API-Fähigkeit', () => {
 });
 
 describe('Balken', () => {
-  const b = (key: number, games: number, score: number | null): Bucket => ({ key, label: `${key}:00`, games, wins: 0, draws: 0, losses: 0, score });
+  const b = (key: number, games: number, score: number | null): Bucket => ({
+    key,
+    label: `${key}:00`,
+    games,
+    wins: 0,
+    draws: 0,
+    losses: 0,
+    score,
+  });
   it('Höhe = Score auf fester Skala, leere Stufen flach', () => {
     const r = bars('hour', [b(0, 20, 0.75), b(1, 0, null), b(2, 5, 1.2)]);
     expect(r.map((x) => x.h)).toEqual([0.75, 0, 1]);
@@ -167,7 +215,10 @@ describe('Balken', () => {
   });
   it('Elo-Stufen kurz als Untergrenze', () => {
     const labels = ['≤ -200', '-200 bis -101', '-50 bis -1', '0 bis 49', '50 bis 99', '≥ 200'];
-    const r = bars('elo_diff', labels.map((label, key) => ({ key, label, games: 1, wins: 0, draws: 0, losses: 0, score: 0 })));
+    const r = bars(
+      'elo_diff',
+      labels.map((label, key) => ({ key, label, games: 1, wins: 0, draws: 0, losses: 0, score: 0 })),
+    );
     expect(r.map((x) => x.tick)).toEqual(['≤−200', '−200', '−50', '0', '+50', '≥200']);
   });
   it('Stufen aus Einzelabfragen, fehlende Zeile = 0 Partien', () => {
@@ -186,7 +237,20 @@ describe('Balken', () => {
 });
 
 describe('Partienliste (L9b)', () => {
-  const g = (k: string): GameRow => ({ game_key: k, date: '2026-12-21', color: 'w', opp_rating: 1500, my_rating: 1520, result: 'win', time_class: 'blitz', opening: 'Pirc Defense', book_exit_move: 5, url: null, platform: 'chesscom', account: 'x' });
+  const g = (k: string): GameRow => ({
+    game_key: k,
+    date: '2026-12-21',
+    color: 'w',
+    opp_rating: 1500,
+    my_rating: 1520,
+    result: 'win',
+    time_class: 'blitz',
+    opening: 'Pirc Defense',
+    book_exit_move: 5,
+    url: null,
+    platform: 'chesscom',
+    account: 'x',
+  });
   it('Parameter: Opening, Farbe und Seite zusätzlich zu den Filtern', () => {
     const q = gamesParams({ ...DEFAULT_FILTERS, tc: ['blitz'] }, new Date(2026, 11, 21), { name: 'Pirc Defense', color: 'b' }, 100);
     expect(q.get('opening')).toBe('Pirc Defense');
@@ -230,17 +294,53 @@ describe('chess.com-Sync (L9b)', () => {
     expect(syncErrorText(500)).toMatch(/fehlgeschlagen/);
   });
   it('Polling läuft bis done und meldet jeden Zwischenstand', async () => {
-    const seq: CcStatus[] = [{ state: 'running' }, { state: 'running', months_done: 1, months_total: 2 }, { state: 'done', result: { games_new: 4 } }];
+    const seq: CcStatus[] = [
+      { state: 'running' },
+      { state: 'running', months_done: 1, months_total: 2 },
+      { state: 'done', result: { games_new: 4 } },
+    ];
     const ticks: CcStatus[] = [];
-    const r = await pollSync(async () => seq.shift()!, (s) => ticks.push(s), { sleep: noSleep });
+    const r = await pollSync(
+      async () => seq.shift()!,
+      (s) => ticks.push(s),
+      { sleep: noSleep },
+    );
     expect(r?.kind).toBe('done');
     expect(ticks).toHaveLength(3);
   });
   it('Polling: error, idle, Abbruch und Obergrenze', async () => {
-    expect(await pollSync(async () => ({ state: 'error', message: 'kaputt' }), () => {}, { sleep: noSleep })).toEqual({ kind: 'error', message: 'kaputt' });
-    expect((await pollSync(async () => ({ state: 'idle' }), () => {}, { sleep: noSleep }))?.kind).toBe('error');
-    expect(await pollSync(async () => ({ state: 'running' }), () => {}, { sleep: noSleep, stop: () => true })).toBeNull();
-    expect((await pollSync(async () => ({ state: 'running' }), () => {}, { sleep: noSleep, maxPolls: 3 }))?.kind).toBe('error');
+    expect(
+      await pollSync(
+        async () => ({ state: 'error', message: 'kaputt' }),
+        () => {},
+        { sleep: noSleep },
+      ),
+    ).toEqual({ kind: 'error', message: 'kaputt' });
+    expect(
+      (
+        await pollSync(
+          async () => ({ state: 'idle' }),
+          () => {},
+          { sleep: noSleep },
+        )
+      )?.kind,
+    ).toBe('error');
+    expect(
+      await pollSync(
+        async () => ({ state: 'running' }),
+        () => {},
+        { sleep: noSleep, stop: () => true },
+      ),
+    ).toBeNull();
+    expect(
+      (
+        await pollSync(
+          async () => ({ state: 'running' }),
+          () => {},
+          { sleep: noSleep, maxPolls: 3 },
+        )
+      )?.kind,
+    ).toBe('error');
   });
 });
 

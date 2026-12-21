@@ -53,31 +53,52 @@ def accounts(user: CurrentUser) -> list[dict]:
             rows = cur.execute(
                 "SELECT a.platform, a.username, count(g.game_key), a.last_import, a.sync_cursor "
                 "FROM dim_account a LEFT JOIN fact_game g ON g.account_id = a.account_id "
-                "WHERE a.user_id = ? GROUP BY ALL ORDER BY 1, 2", [user.user_id]).fetchall()
+                "WHERE a.user_id = ? GROUP BY ALL ORDER BY 1, 2",
+                [user.user_id],
+            ).fetchall()
     except WarehouseError as e:
         raise HTTPException(503, str(e)) from e
-    return [{"platform": p, "username": n, "games": k, "last_import": li and li.isoformat(),
-             "sync_cursor": sc and sc.isoformat()} for p, n, k, li, sc in rows]
+    return [
+        {
+            "platform": p,
+            "username": n,
+            "games": k,
+            "last_import": li and li.isoformat(),
+            "sync_cursor": sc and sc.isoformat(),
+        }
+        for p, n, k, li, sc in rows
+    ]
 
 
-def _run_lichess(job: dict, name: str, user: User, classifier: ing.Classifier, path: Path, full: bool,
-                 limit: int | None) -> None:
+def _run_lichess(
+    job: dict, name: str, user: User, classifier: ing.Classifier, path: Path, full: bool, limit: int | None
+) -> None:
     res = ing.IngestResult(lichess.PLATFORM, name)
     try:
-        lichess.import_lichess(name, classifier=classifier, warehouse=get_warehouse(path), user=user, full=full,
-                               limit=limit, result=res)
+        lichess.import_lichess(
+            name, classifier=classifier, warehouse=get_warehouse(path), user=user, full=full, limit=limit, result=res
+        )
         job.update(state="done", result=res.as_dict())
     except Exception as e:  # noqa: BLE001 (Hintergrund: Fehler in den Stand schreiben, nie werfen)
         if not isinstance(e, lichess.LichessError | WarehouseError):
             log.exception("Lichess-Import fehlgeschlagen")
-        job.update(state="error", result=res.as_dict(),
-                   message=str(e) if isinstance(e, lichess.LichessError | WarehouseError) else "Import fehlgeschlagen")
+        job.update(
+            state="error",
+            result=res.as_dict(),
+            message=str(e) if isinstance(e, lichess.LichessError | WarehouseError) else "Import fehlgeschlagen",
+        )
     job["finished_at"] = datetime.now(UTC).isoformat()
 
 
 @router.post("/lichess/{name}/sync", status_code=202)
-def lichess_sync(name: str, request: Request, tasks: BackgroundTasks, user: CurrentUser, full: bool = False,
-                 max: Annotated[int | None, Query(ge=1, le=1_000_000)] = None) -> dict:
+def lichess_sync(
+    name: str,
+    request: Request,
+    tasks: BackgroundTasks,
+    user: CurrentUser,
+    full: bool = False,
+    max: Annotated[int | None, Query(ge=1, le=1_000_000)] = None,
+) -> dict:
     try:
         name = lichess.check_user(name)
     except ValueError as e:
@@ -128,8 +149,13 @@ def _cc_name(name: str) -> str:
 
 
 @router.post("/chesscom/{name}/sync", status_code=202)
-def chesscom_sync(name: str, request: Request, tasks: BackgroundTasks, user: CurrentUser,
-                  months: Annotated[int, Query(ge=0, le=240)] = 6) -> dict:
+def chesscom_sync(
+    name: str,
+    request: Request,
+    tasks: BackgroundTasks,
+    user: CurrentUser,
+    months: Annotated[int, Query(ge=0, le=240)] = 6,
+) -> dict:
     name = _cc_name(name)
     if os.environ.get("OPENING_TRAINER_OFFLINE"):
         raise HTTPException(503, "Netzzugriffe sind abgeschaltet (OPENING_TRAINER_OFFLINE)")
@@ -167,8 +193,8 @@ async def upload(request: Request, user: CurrentUser, player: str = "") -> dict:
     path = default_path()
     try:
         res = await run_in_threadpool(
-            lambda: pgn_upload.import_pgn(text, player, classifier=classifier, warehouse=get_warehouse(path),
-                                          user=user))
+            lambda: pgn_upload.import_pgn(text, player, classifier=classifier, warehouse=get_warehouse(path), user=user)
+        )
     except pgn_upload.UploadTooLarge as e:
         raise HTTPException(413, str(e)) from e
     except pgn_upload.UploadError as e:

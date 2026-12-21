@@ -53,7 +53,10 @@ describe('applyGame', () => {
     expect(r.newRating).toBe(1208);
   });
   it('sofort raus und schlechter stehen: negativ', () => {
-    const r = applyGame(defaultStore(), base({ cpEnd: -300, ownBookMoves: 0, ownRepertoireMoves: 0, ownMovesUntilTheoryEnd: 1, theoryEnd: 1, deviatedBy: 'me' }));
+    const r = applyGame(
+      defaultStore(),
+      base({ cpEnd: -300, ownBookMoves: 0, ownRepertoireMoves: 0, ownMovesUntilTheoryEnd: 1, theoryEnd: 1, deviatedBy: 'me' }),
+    );
     expect(r.delta).toBeLessThan(0);
   });
   it('Matt für mich: P = 1', () => {

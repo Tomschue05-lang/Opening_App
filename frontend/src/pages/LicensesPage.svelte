@@ -17,9 +17,11 @@
   <section>
     <h2>Dieser Trainer</h2>
     <p>
-      Der Opening-Trainer steht unter der <a href="{repo}/blob/main/LICENSE" target="_blank" rel="noopener">GPLv3</a>. Den Quellcode dieser Version gibt es hier:
+      Der Opening-Trainer steht unter der <a href="{repo}/blob/main/LICENSE" target="_blank" rel="noopener">GPLv3</a>. Den Quellcode dieser
+      Version gibt es hier:
       {#if about?.commit}
-        <a href={about.source_url} target="_blank" rel="noopener">Commit <code>{shortCommit(about.commit)}</code></a>{#if about.version}, Version {about.version}{/if}.
+        <a href={about.source_url} target="_blank" rel="noopener">Commit <code>{shortCommit(about.commit)}</code></a>{#if about.version},
+          Version {about.version}{/if}.
       {:else if about}
         <a href={about.source_url} target="_blank" rel="noopener">{repo.replace('https://', '')}</a> (der genaue Commit ist hier nicht bekannt).
       {:else if failed}
@@ -33,7 +35,8 @@
   <section>
     <h2>Figuren</h2>
     <p>
-      <a href={PIECES.href} target="_blank" rel="noopener">{PIECES.name}</a>, {PIECES.license}: nur nicht kommerziell, Share-Alike. Die App darf damit nicht kommerziell vertrieben werden, sonst müssen die Figuren ersetzt werden.
+      <a href={PIECES.href} target="_blank" rel="noopener">{PIECES.name}</a>, {PIECES.license}: nur nicht kommerziell, Share-Alike. Die App
+      darf damit nicht kommerziell vertrieben werden, sonst müssen die Figuren ersetzt werden.
     </p>
   </section>
 
@@ -45,7 +48,7 @@
   <section>
     <h2>Weitere Bestandteile</h2>
     <ul class="parts">
-      {#each PARTS as p}
+      {#each PARTS as p (p.name)}
         <li>
           <a href={p.href} target="_blank" rel="noopener">{p.name}</a>
           <span class="use">{p.use}</span>
@@ -53,7 +56,15 @@
         </li>
       {/each}
     </ul>
-    <p class="note">Maßgeblich sind die Lockfiles im Quellcode; vollständige Liste in <a href="{repo}/blob/main/THIRD_PARTY.md" target="_blank" rel="noopener">THIRD_PARTY.md</a>.</p>
+    <p class="note">
+      Maßgeblich sind die Lockfiles im Quellcode; vollständige Liste in <a
+        href="{repo}/blob/main/THIRD_PARTY.md"
+        target="_blank"
+        rel="noopener"
+      >
+        THIRD_PARTY.md
+      </a>.
+    </p>
   </section>
 </article>
 

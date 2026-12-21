@@ -27,9 +27,15 @@
     <thead>
       <tr>
         <th aria-sort={aria('name')}><button class="plain" onclick={() => sortBy('name')}>Opening {arrow('name')}</button></th>
-        <th class="num" aria-sort={aria('games')}><button class="plain" onclick={() => sortBy('games')}>Partien {arrow('games')}</button></th>
+        <th class="num" aria-sort={aria('games')}>
+          <button class="plain" onclick={() => sortBy('games')}>Partien {arrow('games')}</button>
+        </th>
         <th aria-sort={aria('score')}><button class="plain" onclick={() => sortBy('score')}>Gewinnquote {arrow('score')}</button></th>
-        <th class="num" aria-sort={aria('accuracy')}><button class="plain" onclick={() => sortBy('accuracy')} title="Genauigkeit der eigenen Züge in der Eröffnungsphase">Genauigkeit {arrow('accuracy')}</button></th>
+        <th class="num" aria-sort={aria('accuracy')}>
+          <button class="plain" onclick={() => sortBy('accuracy')} title="Genauigkeit der eigenen Züge in der Eröffnungsphase">
+            Genauigkeit {arrow('accuracy')}
+          </button>
+        </th>
         <th>Repertoire</th>
       </tr>
     </thead>
@@ -45,12 +51,19 @@
           <td data-label="Gewinnquote">
             <span class="wq">
               <span class="wdl" role="img" aria-label="{r.win} Siege, {r.draw} Remis, {r.loss} Niederlagen">
-                <i class="w" style:width="{pct(r.win, n)}%"></i><i class="d" style:width="{pct(r.draw, n)}%"></i><i class="l" style:width="{pct(r.loss, n)}%"></i>
+                <i class="w" style:width="{pct(r.win, n)}%"></i><i class="d" style:width="{pct(r.draw, n)}%"></i><i
+                  class="l"
+                  style:width="{pct(r.loss, n)}%"
+                ></i>
               </span>
               <small>{fmt(r.score)} %</small>
             </span>
           </td>
-          <td data-label="Genauigkeit" class="num">{#if r.accuracy !== undefined}{fmt(r.accuracy)} %{#if r.analyzed < r.games}<small>{r.analyzed} von {r.games}</small>{/if}{:else}<span class="mute">–</span>{/if}</td>
+          <td data-label="Genauigkeit" class="num">
+            {#if r.accuracy !== undefined}{fmt(r.accuracy)} %{#if r.analyzed < r.games}<small>
+                  {r.analyzed} von {r.games}
+                </small>{/if}{:else}<span class="mute">–</span>{/if}
+          </td>
           <td data-label="Repertoire" class="rep">
             {#if r.inRepertoire}
               <span class="yes">im Repertoire</span>

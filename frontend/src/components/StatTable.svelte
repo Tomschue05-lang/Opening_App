@@ -8,7 +8,13 @@
     tone?: 'up' | 'down' | 'flat' | 'none';
     mark?: string;
   }
-  let { caption, cols, rows, num = true, quiet = false }: { quiet?: boolean; caption: string; cols: string[]; rows: { cells: Cell[]; thin?: boolean }[]; num?: boolean } = $props();
+  let {
+    caption,
+    cols,
+    rows,
+    num = true,
+    quiet = false,
+  }: { quiet?: boolean; caption: string; cols: string[]; rows: { cells: Cell[]; thin?: boolean }[]; num?: boolean } = $props();
 </script>
 
 <div class="wrap">
@@ -16,15 +22,17 @@
     <caption class:sr-only={quiet}>{caption}</caption>
     <thead>
       <tr>
-        {#each cols as c, i}<th scope="col" class:n={num && i > 0}>{c}</th>{/each}
+        {#each cols as c, i (i)}<th scope="col" class:n={num && i > 0}>{c}</th>{/each}
       </tr>
     </thead>
     <tbody>
-      {#each rows as r}
+      {#each rows as r, ri (ri)}
         <tr class:thin={r.thin}>
-          {#each r.cells as c, i}
+          {#each r.cells as c, i (i)}
             {#if i === 0}
-              <th scope="row"><span>{c.t}</span>{#if c.sub}<small>{c.sub}</small>{/if}</th>
+              <th scope="row">
+                <span>{c.t}</span>{#if c.sub}<small>{c.sub}</small>{/if}
+              </th>
             {:else}
               <td class:n={num} class={c.tone}>
                 {#if c.mark}<span class="mk" aria-hidden="true">{c.mark}</span>{/if}{c.t}{#if c.sub}<small>{c.sub}</small>{/if}

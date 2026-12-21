@@ -1,5 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { CLASS_KEYS, CLASS_LABEL, classShares, engineLabel, fmtEta, fmtShare, isActive, keepPolling, needsStart, passLine, percent, progressLine, startErrorText, type AnalysisStatus, type ClassCounts } from './insights-analysis';
+import {
+  CLASS_KEYS,
+  CLASS_LABEL,
+  classShares,
+  engineLabel,
+  fmtEta,
+  fmtShare,
+  isActive,
+  keepPolling,
+  needsStart,
+  passLine,
+  percent,
+  progressLine,
+  startErrorText,
+  type AnalysisStatus,
+  type ClassCounts,
+} from './insights-analysis';
 
 const st = (o: Omit<Partial<AnalysisStatus>, 'games'> & { games?: Partial<AnalysisStatus['games']> } = {}): AnalysisStatus => ({
   scope: 'latest500',

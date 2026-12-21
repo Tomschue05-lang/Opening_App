@@ -216,8 +216,9 @@ class EnginePool:
         finally:
             self._idle.put(e)
 
-    def evaluate(self, items: list[tuple[int, str]], depth: int, multipv: int,
-                 tick: Callable[[int], None] | None = None) -> dict[int, list[Line]]:
+    def evaluate(
+        self, items: list[tuple[int, str]], depth: int, multipv: int, tick: Callable[[int], None] | None = None
+    ) -> dict[int, list[Line]]:
         """Bewertet ``(hash, fen)``-Paare parallel. ``tick(fertig)`` läuft regelmäßig im aufrufenden Thread."""
         futures = {self._pool.submit(self._one, fen, depth, multipv): h for h, fen in items}
         out: dict[int, list[Line]] = {}
@@ -254,24 +255,37 @@ def scope_limit(scope: str, limit: int | None = None) -> int | None:
 
 
 # Partien im Umfang, neueste zuerst; Parameter $uid und $lim (ohne Grenze: NO_LIMIT).
-SCOPE_CTE = ("WITH scope AS (SELECT game_key, end_time FROM fact_game WHERE user_id = $uid "
-             "ORDER BY end_time DESC, game_key LIMIT $lim)")
+SCOPE_CTE = (
+    "WITH scope AS (SELECT game_key, end_time FROM fact_game WHERE user_id = $uid "
+    "ORDER BY end_time DESC, game_key LIMIT $lim)"
+)
 NO_LIMIT = 2**31 - 1
 
 
-def pending_games(cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID, limit: int | None, pass_no: int,
-                  version: str, need_version: str | None = None, n: int = 25) -> list[str]:
+def pending_games(
+    cur: duckdb.DuckDBPyConnection,
+    user_id: uuid.UUID,
+    limit: int | None,
+    pass_no: int,
+    version: str,
+    need_version: str | None = None,
+    n: int = 25,
+) -> list[str]:
     """Neueste Partien im Umfang ohne Eintrag für diesen Durchgang (und, für Durchgang 2, mit Durchgang 1)."""
     need = ""
     params: dict[str, Any] = {"uid": user_id, "lim": limit or NO_LIMIT, "p": pass_no, "v": version, "n": n}
     if need_version:
-        need = ("AND EXISTS (SELECT 1 FROM fact_analysis_game b WHERE b.user_id = $uid AND b.game_key = s.game_key "
-                "AND b.pass = 1 AND b.engine_version = $nv)")
+        need = (
+            "AND EXISTS (SELECT 1 FROM fact_analysis_game b WHERE b.user_id = $uid AND b.game_key = s.game_key "
+            "AND b.pass = 1 AND b.engine_version = $nv)"
+        )
         params["nv"] = need_version
     # feste Teile, Werte als Parameter
-    sql = (f"{SCOPE_CTE} SELECT s.game_key FROM scope s WHERE NOT EXISTS (SELECT 1 FROM fact_analysis_game a "  # noqa: S608
-           "WHERE a.user_id = $uid AND a.game_key = s.game_key AND a.pass = $p AND a.engine_version = $v) "
-           f"{need} ORDER BY s.end_time DESC, s.game_key LIMIT $n")
+    sql = (
+        f"{SCOPE_CTE} SELECT s.game_key FROM scope s WHERE NOT EXISTS (SELECT 1 FROM fact_analysis_game a "  # noqa: S608
+        "WHERE a.user_id = $uid AND a.game_key = s.game_key AND a.pass = $p AND a.engine_version = $v) "
+        f"{need} ORDER BY s.end_time DESC, s.game_key LIMIT $n"
+    )
     return [r[0] for r in cur.execute(sql, params).fetchall()]
 
 
@@ -281,13 +295,15 @@ def _final_fen(fen_before: str, uci: str) -> str:
     return b.fen()
 
 
-def game_positions(cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID,
-                   game_keys: list[str]) -> dict[str, dict[int, str]]:
+def game_positions(
+    cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID, game_keys: list[str]
+) -> dict[str, dict[int, str]]:
     """Je Partie alle Stellungen ``hash -> FEN``: vor jedem Halbzug und die Endstellung."""
     rows = cur.execute(
         "SELECT game_key, ply, hash_before, fen_before, hash_after, uci FROM fact_move "
         "WHERE user_id = ? AND list_contains(?, game_key) ORDER BY game_key, ply",
-        [user_id, game_keys]).fetchall()
+        [user_id, game_keys],
+    ).fetchall()
     out: dict[str, dict[int, str]] = {g: {} for g in game_keys}
     last: dict[str, tuple[int, str, str]] = {}
     for gk, _ply, hb, fen, ha, uci in rows:
@@ -299,11 +315,14 @@ def game_positions(cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID,
     return out
 
 
-def game_moves(cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID,
-               game_keys: list[str]) -> dict[str, list[tuple[MoveRow, str, str]]]:
+def game_moves(
+    cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID, game_keys: list[str]
+) -> dict[str, list[tuple[MoveRow, str, str]]]:
     rows = cur.execute(
         "SELECT game_key, ply, color, hash_before, hash_after, material_w, material_b, fen_before, uci FROM fact_move "
-        "WHERE user_id = ? AND list_contains(?, game_key) ORDER BY game_key, ply", [user_id, game_keys]).fetchall()
+        "WHERE user_id = ? AND list_contains(?, game_key) ORDER BY game_key, ply",
+        [user_id, game_keys],
+    ).fetchall()
     out: dict[str, list[tuple[MoveRow, str, str]]] = {g: [] for g in game_keys}
     for gk, ply, color, hb, ha, mw, mb, fen, uci in rows:
         out[gk].append((MoveRow(ply, color, hb, ha, mw, mb), fen, uci))
@@ -317,7 +336,8 @@ def load_evals(cur: duckdb.DuckDBPyConnection, hashes: Iterable[int], version: s
     rows = cur.execute(
         "SELECT position_hash, multipv, cp, mate, pv, depth, nodes FROM fact_eval "
         "WHERE engine_version = ? AND list_contains(?::UBIGINT[], position_hash) ORDER BY position_hash, multipv",
-        [version, hs]).fetchall()
+        [version, hs],
+    ).fetchall()
     out: dict[int, list[Line]] = {}
     for h, mpv, cp, mate, pv, depth, nodes in rows:
         out.setdefault(h, []).append(Line(mpv, cp, mate, tuple(pv.split()) if pv else (), depth, nodes))
@@ -328,33 +348,74 @@ def known_hashes(cur: duckdb.DuckDBPyConnection, hashes: Iterable[int], version:
     hs = list(set(hashes))
     if not hs:
         return set()
-    return {r[0] for r in cur.execute(
-        "SELECT position_hash FROM fact_eval WHERE engine_version = ? AND multipv = 1 "
-        "AND list_contains(?::UBIGINT[], position_hash)", [version, hs]).fetchall()}
+    return {
+        r[0]
+        for r in cur.execute(
+            "SELECT position_hash FROM fact_eval WHERE engine_version = ? AND multipv = 1 "
+            "AND list_contains(?::UBIGINT[], position_hash)",
+            [version, hs],
+        ).fetchall()
+    }
 
 
-EVAL_COLUMNS = ("position_hash", "engine_version", "depth", "multipv", "best_move", "cp", "mate", "pv", "nodes",
-                "source")
+EVAL_COLUMNS = (
+    "position_hash",
+    "engine_version",
+    "depth",
+    "multipv",
+    "best_move",
+    "cp",
+    "mate",
+    "pv",
+    "nodes",
+    "source",
+)
 
 
-def write_results(cur: duckdb.DuckDBPyConnection, version: str, results: dict[int, list[Line]],
-                  markers: list[tuple], source: str = "server") -> None:
+def write_results(
+    cur: duckdb.DuckDBPyConnection,
+    version: str,
+    results: dict[int, list[Line]],
+    markers: list[tuple],
+    source: str = "server",
+) -> None:
     """Bewertungen (doppelte Schlüssel werden übersprungen) und Fortschritt je Partie in einer Transaktion."""
     # Matt in der Stellung: mate = 0 und cp = ±10000 (engine.terminal_lines), sonst cp NULL bei Matt-Werten.
-    rows = [(h, version, line.depth, line.multipv, line.best_move, line.cp, line.mate, " ".join(line.pv) or None,
-             line.nodes, source) for h, lines in results.items() for line in lines]
+    rows = [
+        (
+            h,
+            version,
+            line.depth,
+            line.multipv,
+            line.best_move,
+            line.cp,
+            line.mate,
+            " ".join(line.pv) or None,
+            line.nodes,
+            source,
+        )
+        for h, lines in results.items()
+        for line in lines
+    ]
     if rows:
-        cur.execute("CREATE TEMP TABLE IF NOT EXISTS wh_eval_in AS SELECT position_hash, engine_version, depth, "
-                    "multipv, best_move, cp, mate, pv, nodes, source FROM fact_eval LIMIT 0")
+        cur.execute(
+            "CREATE TEMP TABLE IF NOT EXISTS wh_eval_in AS SELECT position_hash, engine_version, depth, "
+            "multipv, best_move, cp, mate, pv, nodes, source FROM fact_eval LIMIT 0"
+        )
         cur.execute("DELETE FROM wh_eval_in")
         with cur.appender("wh_eval_in", columns=list(EVAL_COLUMNS)) as ap:
             ap.append_rows(rows)
-        cur.execute(f"INSERT INTO fact_eval ({', '.join(EVAL_COLUMNS)}) SELECT * FROM wh_eval_in "  # noqa: S608
-                    "ON CONFLICT DO NOTHING")
+        cur.execute(
+            f"INSERT INTO fact_eval ({', '.join(EVAL_COLUMNS)}) SELECT * FROM wh_eval_in "  # noqa: S608
+            "ON CONFLICT DO NOTHING"
+        )
         cur.execute("DROP TABLE wh_eval_in")
     if markers:
-        cur.executemany("INSERT INTO fact_analysis_game (user_id, game_key, pass, engine_version, positions, computed, "
-                        "analysed_at) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT DO NOTHING", markers)
+        cur.executemany(
+            "INSERT INTO fact_analysis_game (user_id, game_key, pass, engine_version, positions, computed, "
+            "analysed_at) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT DO NOTHING",
+            markers,
+        )
 
 
 # ───────── Worker
@@ -388,8 +449,15 @@ class Rates:
 class AnalysisWorker:
     """Holt Jobs aus der Warteschlange und rechnet sie paketweise. Einziger Schreiber der Analyse-Ergebnisse."""
 
-    def __init__(self, warehouse: Warehouse, job_queue: jobs_mod.JobQueue, spec: EngineSpec,
-                 factory: EngineFactory | None = None, processes: int | None = None, owner: str | None = None):
+    def __init__(
+        self,
+        warehouse: Warehouse,
+        job_queue: jobs_mod.JobQueue,
+        spec: EngineSpec,
+        factory: EngineFactory | None = None,
+        processes: int | None = None,
+        owner: str | None = None,
+    ):
         self.wh = warehouse
         self.queue = job_queue
         self.spec = spec
@@ -419,8 +487,12 @@ class AnalysisWorker:
             log.exception("Analyse-Job %s fehlgeschlagen", job.id)
             self.queue.fail(job.id, self.owner, f"{type(e).__name__}: {e}")
             raise
-        progress = {"pass": res.pass_no, "rates": {str(int(k)): round(v, 2) for k, v in self.rates.per_pass.items()},
-                    "engine": self.spec.name, "processes": self.processes}
+        progress = {
+            "pass": res.pass_no,
+            "rates": {str(int(k)): round(v, 2) for k, v in self.rates.per_pass.items()},
+            "engine": self.spec.name,
+            "processes": self.processes,
+        }
         if res.remaining:
             self.queue.requeue(job.id, self.owner, progress)
         else:
@@ -442,6 +514,7 @@ class AnalysisWorker:
         def tick(_done: int) -> None:
             if not self.queue.heartbeat(job_id, self.owner, lease_s=LEASE_S):
                 raise LostLease()
+
         return tick
 
     def passes(self) -> tuple[EnginelessPass, ...]:
@@ -486,15 +559,18 @@ class AnalysisWorker:
         if pass_no in (Pass.ENGINE_FAST, Pass.ENGINE_DEEP):
             self.rates.update(pass_no, computed, took)
         with self.wh.cursor() as cur:
-            more = bool(pending_games(cur, uid, limit, 1, self.v1, n=1)
-                        or pending_games(cur, uid, limit, 2, self.v2, need_version=self.v1, n=1)
-                        or any(p.pending_games(cur, uid, limit, self.v1, self.v2, 1) for p in passes))
+            more = bool(
+                pending_games(cur, uid, limit, 1, self.v1, n=1)
+                or pending_games(cur, uid, limit, 2, self.v2, need_version=self.v1, n=1)
+                or any(p.pending_games(cur, uid, limit, self.v1, self.v2, 1) for p in passes)
+            )
         res = ChunkResult(job.user_id, pass_no, len(games), positions, computed, took, more)
         self.current = res
         return res
 
-    def _compute(self, items: dict[int, str], version: str, depth: int, multipv: int,
-                 job_id: int) -> dict[int, list[Line]]:
+    def _compute(
+        self, items: dict[int, str], version: str, depth: int, multipv: int, job_id: int
+    ) -> dict[int, list[Line]]:
         with self.wh.cursor() as cur:
             have = known_hashes(cur, items, version)
         todo = [(h, fen) for h, fen in items.items() if h not in have]
@@ -510,8 +586,9 @@ class AnalysisWorker:
             items[chess.polyglot.zobrist_hash(chess.Board())] = chess.STARTING_FEN
         results = self._compute(items, self.v1, *PASS1, job_id=job_id)
         now = datetime.now(UTC)
-        markers = [(uid, gk, 1, self.v1, len(pos), sum(1 for h in pos if h in results), now)
-                   for gk, pos in per_game.items()]
+        markers = [
+            (uid, gk, 1, self.v1, len(pos), sum(1 for h in pos if h in results), now) for gk, pos in per_game.items()
+        ]
         if not self.queue.heartbeat(job_id, self.owner, lease_s=LEASE_S):
             raise LostLease()
         from . import endgames as eg  # L7
@@ -539,8 +616,9 @@ class AnalysisWorker:
             crit_per_game[gk] = hs
         results = self._compute(items, self.v2, *PASS2, job_id=job_id) if items else {}
         now = datetime.now(UTC)
-        markers = [(uid, gk, 2, self.v2, len(hs), sum(1 for h in hs if h in results), now)
-                   for gk, hs in crit_per_game.items()]
+        markers = [
+            (uid, gk, 2, self.v2, len(hs), sum(1 for h in hs if h in results), now) for gk, hs in crit_per_game.items()
+        ]
         if not self.queue.heartbeat(job_id, self.owner, lease_s=LEASE_S):
             raise LostLease()
         from . import tactic_facts as tf
@@ -555,18 +633,33 @@ class AnalysisWorker:
 # ───────── Status
 
 
-def status(wh: Warehouse | None, user_id: uuid.UUID, scope: str, spec: EngineSpec | None,
-           job: jobs_mod.Job | None, processes: int, rates: Rates | None = None,
-           engine_error: str | None = None) -> dict[str, Any]:
+def status(
+    wh: Warehouse | None,
+    user_id: uuid.UUID,
+    scope: str,
+    spec: EngineSpec | None,
+    job: jobs_mod.Job | None,
+    processes: int,
+    rates: Rates | None = None,
+    engine_error: str | None = None,
+) -> dict[str, Any]:
     """Stand der Analyse des Nutzers für die Oberfläche."""
     limit = scope_limit(scope)
     out: dict[str, Any] = {
         "scope": scope,
         "state": job.status if job else "idle",
         "job": job.as_dict() if job else None,
-        "engine": ({"available": True, "kind": spec.kind, "name": spec.name, "processes": processes,
-                    "versions": {"pass1": spec.version(*PASS1), "pass2": spec.version(*PASS2)}}
-                   if spec else {"available": False, "error": engine_error}),
+        "engine": (
+            {
+                "available": True,
+                "kind": spec.kind,
+                "name": spec.name,
+                "processes": processes,
+                "versions": {"pass1": spec.version(*PASS1), "pass2": spec.version(*PASS2)},
+            }
+            if spec
+            else {"available": False, "error": engine_error}
+        ),
         "games": {"total": 0, "pass1": 0, "pass2": 0, "analysed": 0},
         "positions": {"total": 0, "evaluated": 0, "critical": 0},
         "eta_seconds": None,
@@ -577,33 +670,52 @@ def status(wh: Warehouse | None, user_id: uuid.UUID, scope: str, spec: EngineSpe
     v2 = spec.version(*PASS2) if spec else None
     with wh.cursor() as cur:
         lim = limit or NO_LIMIT
-        games_total = cur.execute(SCOPE_CTE + " SELECT count(*) FROM scope",  # noqa: S608 (feste Teile)
-                                  {"uid": user_id, "lim": lim}).fetchone() or (0,)
+        games_total = cur.execute(
+            SCOPE_CTE + " SELECT count(*) FROM scope",  # noqa: S608 (feste Teile)
+            {"uid": user_id, "lim": lim},
+        ).fetchone() or (0,)
         games_total = games_total[0]
-        done = {p: (g, c or 0) for p, g, c in cur.execute(
-            SCOPE_CTE + " SELECT a.pass, count(DISTINCT a.game_key), sum(a.positions) "  # noqa: S608 (feste Teile)
-            "FROM fact_analysis_game a JOIN scope s USING (game_key) WHERE a.user_id = $uid "
-            "AND ((a.pass = 1 AND coalesce(a.engine_version = $v1, true)) "
-            "OR (a.pass = 2 AND coalesce(a.engine_version = $v2, true))) GROUP BY a.pass",
-            {"uid": user_id, "lim": lim, "v1": v1, "v2": v2}).fetchall()}
-        pos_total, pos_eval = cur.execute(
-            SCOPE_CTE + ", pos AS (SELECT DISTINCT m.hash_before AS h FROM fact_move m JOIN scope s "  # noqa: S608
-            "USING (game_key) WHERE m.user_id = $uid) SELECT count(*), count(e.position_hash) FROM pos "
-            "LEFT JOIN (SELECT DISTINCT position_hash FROM fact_eval WHERE multipv = 1 AND "
-            "coalesce(engine_version = $v1, source = 'server')) e ON e.position_hash = pos.h",
-            {"uid": user_id, "lim": lim, "v1": v1}).fetchone() or (0, 0)
+        done = {
+            p: (g, c or 0)
+            for p, g, c in cur.execute(
+                SCOPE_CTE + " SELECT a.pass, count(DISTINCT a.game_key), sum(a.positions) "  # noqa: S608 (feste Teile)
+                "FROM fact_analysis_game a JOIN scope s USING (game_key) WHERE a.user_id = $uid "
+                "AND ((a.pass = 1 AND coalesce(a.engine_version = $v1, true)) "
+                "OR (a.pass = 2 AND coalesce(a.engine_version = $v2, true))) GROUP BY a.pass",
+                {"uid": user_id, "lim": lim, "v1": v1, "v2": v2},
+            ).fetchall()
+        }
+        pos_total, pos_eval = (
+            cur.execute(
+                SCOPE_CTE + ", pos AS (SELECT DISTINCT m.hash_before AS h FROM fact_move m JOIN scope s "  # noqa: S608
+                "USING (game_key) WHERE m.user_id = $uid) SELECT count(*), count(e.position_hash) FROM pos "
+                "LEFT JOIN (SELECT DISTINCT position_hash FROM fact_eval WHERE multipv = 1 AND "
+                "coalesce(engine_version = $v1, source = 'server')) e ON e.position_hash = pos.h",
+                {"uid": user_id, "lim": lim, "v1": v1},
+            ).fetchone()
+            or (0, 0)
+        )
     g1, _ = done.get(1, (0, 0))
     g2, crit_done = done.get(2, (0, 0))
     out["games"] = {"total": games_total, "pass1": g1, "pass2": g2, "analysed": g2}
     out["positions"] = {"total": pos_total, "evaluated": pos_eval, "critical": crit_done}
     if spec and games_total:
-        out["eta_seconds"] = _eta(spec.kind, processes, pos_total - pos_eval, games_total, g2, crit_done,
-                                  pos_total, rates)
+        out["eta_seconds"] = _eta(
+            spec.kind, processes, pos_total - pos_eval, games_total, g2, crit_done, pos_total, rates
+        )
     return out
 
 
-def _eta(kind: str, processes: int, left1: int, games_total: int, g2: int, crit_done: int, pos_total: int,
-         rates: Rates | None) -> int:
+def _eta(
+    kind: str,
+    processes: int,
+    left1: int,
+    games_total: int,
+    g2: int,
+    crit_done: int,
+    pos_total: int,
+    rates: Rates | None,
+) -> int:
     speedup = 1 + (processes - 1) / 3  # P12: 8 Prozesse ≈ 3,2×
     r1 = (rates.per_pass.get(1) if rates else None) or DEFAULT_RATE[(kind, 1)] * speedup
     r2 = (rates.per_pass.get(2) if rates else None) or DEFAULT_RATE[(kind, 2)] * speedup
@@ -756,10 +868,15 @@ def save_contrib(wh: Warehouse, user_id: uuid.UUID, version: str, items: list[di
     rows: list[tuple] = []
     if checked:
         with wh.cursor() as cur:
-            mine = {r[0] for r in cur.execute(
-                "SELECT DISTINCT h FROM (SELECT hash_before AS h FROM fact_move WHERE user_id = $u "
-                "UNION ALL SELECT hash_after FROM fact_move WHERE user_id = $u) WHERE list_contains($hs::UBIGINT[], h)",
-                {"u": user_id, "hs": list({r[0] for _, r in checked})}).fetchall()}
+            mine = {
+                r[0]
+                for r in cur.execute(
+                    "SELECT DISTINCT h FROM (SELECT hash_before AS h FROM fact_move WHERE user_id = $u "
+                    "UNION ALL SELECT hash_after FROM fact_move WHERE user_id = $u) "
+                    "WHERE list_contains($hs::UBIGINT[], h)",
+                    {"u": user_id, "hs": list({r[0] for _, r in checked})},
+                ).fetchall()
+            }
         for i, r in checked:
             if r[0] in mine:
                 rows.append(r)
@@ -771,5 +888,6 @@ def save_contrib(wh: Warehouse, user_id: uuid.UUID, version: str, items: list[di
             cur.executemany(
                 "INSERT INTO fact_eval_contrib (user_id, position_hash, engine_version, depth, multipv, best_move, cp, "
                 "mate, pv) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT DO NOTHING",
-                [(user_id, *r) for r in rows])
+                [(user_id, *r) for r in rows],
+            )
     return {"accepted": len(rows), "rejected": rejected}

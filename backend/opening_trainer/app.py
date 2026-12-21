@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import json
 import math
 import random
@@ -14,19 +15,31 @@ from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
-
 from pydantic import BaseModel, Field, field_validator
 
+from . import (
+    about,
+    chesscom,
+    chesscom_cache,
+    custom_lines,
+    health,
+    insights_api,
+    llm,
+    logging_setup,
+    maia,
+    profile_api,
+    progress_store,
+    security,
+    warehouse,
+)
 from . import accuracy as acc_store
-from . import chesscom, chesscom_cache, custom_lines, llm, maia, progress_store, security
-from . import about, health, insights_api, logging_setup, profile_api, warehouse
 from .accounts import api as accounts_api
-from .warehouse import analysis_api
-from .warehouse import api as wh_api
-from .warehouse import importer as wh_importer
 from .book import Book
 from .cache import ContentCache
 from .content import build_tree
+from .warehouse import analysis_api
+from .warehouse import api as wh_api
+from .warehouse import importer as wh_importer
 
 ROOT = Path(__file__).resolve().parents[2]
 CONTENT_DIR = ROOT / "content"
@@ -42,6 +55,7 @@ class CustomLineRequest(BaseModel):
     @classmethod
     def _moves_len(cls, v: list[str]) -> list[str]:
         return llm._short(v, 12)
+
     count: int = Field(0, ge=0, le=100000)  # so oft kam die Abweichung vor (für den Einleitungstext)
 
 
@@ -55,7 +69,7 @@ class BookLineRequest(BaseModel):
 
 
 class SyncRequest(BaseModel):
-    months: int = Field(6, ge=0, le=240)  # 0 = alle Monate
+    months: int = Field(default=6, ge=0, le=240)  # 0 = alle Monate
     time_classes: list[str] = Field(default_factory=lambda: list(chesscom.DEFAULT_TIME_CLASSES), max_length=4)
 
     @field_validator("time_classes")
@@ -114,12 +128,10 @@ class MaiaMoveRequest(BaseModel):
 
 def _parse_move(board: chess.Board, move: str) -> str:
     """UCI oder SAN -> UCI; ValueError, wenn der Zug nicht legal ist."""
-    try:
+    with contextlib.suppress(ValueError):
         m = chess.Move.from_uci(move)
         if m in board.legal_moves:
             return m.uci()
-    except ValueError:
-        pass
     try:
         return board.parse_san(move).uci()
     except ValueError:
@@ -127,12 +139,10 @@ def _parse_move(board: chess.Board, move: str) -> str:
 
 
 def _with_san(board: chess.Board, probs: list[tuple[str, float]], n: int = 5) -> list[dict]:
-    return [
-        {"uci": u, "san": board.san(chess.Move.from_uci(u)), "p": round(p, 4)} for u, p in probs[:n]
-    ]
+    return [{"uci": u, "san": board.san(chess.Move.from_uci(u)), "p": round(p, 4)} for u, p in probs[:n]]
 
 
-def create_app(
+def create_app(  # noqa: C901 (Bestand, Aufteilen wäre ein Umbau)
     content_dir: Path = CONTENT_DIR,
     frontend_dist: Path = FRONTEND_DIST,
     custom_dir: Path | None = None,
@@ -145,6 +155,7 @@ def create_app(
     @asynccontextmanager
     async def lifespan(_app):
         accounts_api.prepare()  # Migrationen, lokaler Nutzer (M1)
+
         # Zuordnung der Partien aller bekannten chess.com-Konten im Hintergrund vorrechnen (I18)
         def warm_all():
             for u in chesscom_cache.known_users():
@@ -225,27 +236,25 @@ def create_app(
             if not any(x.id == v for x in data[o].variations):
                 raise HTTPException(404, f"Variation {vid!r} nicht gefunden")
         if oids or vids:
-            chosen = [
-                v
-                for o in data.values()
-                for v in o.variations
-                if o.id in oids or f"{o.id}/{v.id}" in vids
-            ]
+            chosen = [v for o in data.values() for v in o.variations if o.id in oids or f"{o.id}/{v.id}" in vids]
         else:
             chosen = [v for o in data.values() for v in o.variations]
-        return cached_json(("mixed", tuple(v.opening + "/" + v.id for v in chosen)), lambda d, _i: {
-            "trees": {s: build_tree(chosen, s, {o.id: o.stats for o in data.values()}) for s in ("w", "b")},
-            "counts": {s: sum(v.side == s for v in chosen) for s in ("w", "b")},
-            "variations": {
-                f"{v.opening}/{v.id}": {
-                    "title": v.title,
-                    "opening": v.opening,
-                    "opening_name": data[v.opening].name,
-                    "summary": v.summary.__dict__,
-                }
-                for v in chosen
+        return cached_json(
+            ("mixed", tuple(v.opening + "/" + v.id for v in chosen)),
+            lambda d, _i: {
+                "trees": {s: build_tree(chosen, s, {o.id: o.stats for o in data.values()}) for s in ("w", "b")},
+                "counts": {s: sum(v.side == s for v in chosen) for s in ("w", "b")},
+                "variations": {
+                    f"{v.opening}/{v.id}": {
+                        "title": v.title,
+                        "opening": v.opening,
+                        "opening_name": data[v.opening].name,
+                        "summary": v.summary.__dict__,
+                    }
+                    for v in chosen
+                },
             },
-        })
+        )
 
     @app.post("/api/book/line")
     def book_line(req: BookLineRequest):
@@ -358,8 +367,16 @@ def create_app(
                     yield line({"type": "error", "month": month, "message": str(e)})
                     return
                 games += len(raw)
-                yield line({"type": "progress", "month": month, "index": i, "total": total,
-                            "cached": cached, "games": len(raw)})
+                yield line(
+                    {
+                        "type": "progress",
+                        "month": month,
+                        "index": i,
+                        "total": total,
+                        "cached": cached,
+                        "games": len(raw),
+                    }
+                )
             yield line({"type": "done", "total": total, "games": games})
             synced.set()
             threading.Thread(target=cc_cache.warm, args=(user,), daemon=True).start()
@@ -395,16 +412,33 @@ def create_app(
     def chesscom_games(request: Request, user: str, months: int = Query(6, ge=0, le=240), time_classes: str = ""):
         """Zugeordnete Partien aus dem Zwischenspeicher (kein Netzaufruf), neueste zuerst. ETag/304 (I18)."""
         games, missing, classes, key = cc_games(user, months, time_classes)
-        return cc_send(request, chesscom_cache.etag_of("games", user, months, classes, key), lambda: {
-            "user": user, "months": months, "time_classes": classes,
-            "missing_months": missing, "count": len(games), "games": games})
+        return cc_send(
+            request,
+            chesscom_cache.etag_of("games", user, months, classes, key),
+            lambda: {
+                "user": user,
+                "months": months,
+                "time_classes": classes,
+                "missing_months": missing,
+                "count": len(games),
+                "games": games,
+            },
+        )
 
     @app.get("/api/chesscom/{user}/summary")
     def chesscom_summary(request: Request, user: str, months: int = Query(6, ge=0, le=240), time_classes: str = ""):
         games, missing, classes, key = cc_games(user, months, time_classes)
-        return cc_send(request, chesscom_cache.etag_of("summary", user, months, classes, key), lambda: {
-            "user": user, "months": months, "time_classes": classes,
-            "missing_months": missing, **chesscom.summarize(games)})
+        return cc_send(
+            request,
+            chesscom_cache.etag_of("summary", user, months, classes, key),
+            lambda: {
+                "user": user,
+                "months": months,
+                "time_classes": classes,
+                "missing_months": missing,
+                **chesscom.summarize(games),
+            },
+        )
 
     @app.get("/api/chesscom/{user}/analysis")
     def chesscom_analysis(request: Request, user: str):
@@ -431,7 +465,9 @@ def create_app(
         if int(request.headers.get("content-length") or 0) > acc_store.MAX_BODY_BYTES:
             raise HTTPException(413, "Zu viele Daten auf einmal")
         if req.version != acc_store.ACCURACY_VERSION:
-            raise HTTPException(409, f"Andere Version der Analyse: {req.version!r} statt {acc_store.ACCURACY_VERSION!r}")
+            raise HTTPException(
+                409, f"Andere Version der Analyse: {req.version!r} statt {acc_store.ACCURACY_VERSION!r}"
+            )
         try:
             saved, total = acc_store.save_results(user, [r.model_dump() for r in req.results])
         except acc_store.InvalidResult as e:
@@ -453,7 +489,7 @@ def create_app(
 
     @app.post("/api/maia/warmup")
     def maia_warmup(tasks: BackgroundTasks):
-        """Lädt das Modell im Hintergrund (beim Öffnen von ``#/play``); ``/api/maia/status`` meldet ``loading``/``ready``."""
+        """Lädt das Modell im Hintergrund (beim Öffnen von ``#/play``); ``/api/maia/status`` meldet den Stand."""
         ok, _ = maia.available()
         if ok and not maia.is_ready() and not maia.is_loading():
             tasks.add_task(maia.warmup)
@@ -543,7 +579,9 @@ def create_app(
             raise HTTPException(400, str(e)) from e
         if not llm.try_acquire_chat():
             raise HTTPException(429, "Der KI-Chat ist gerade ausgelastet. Bitte gleich noch einmal versuchen.")
-        return StreamingResponse(llm.with_slot(llm.stream(req.provider, system, history)), media_type="application/x-ndjson")
+        return StreamingResponse(
+            llm.with_slot(llm.stream(req.provider, system, history)), media_type="application/x-ndjson"
+        )
 
     if frontend_dist.exists():
         app.mount("/assets", StaticFiles(directory=frontend_dist / "assets"), name="assets")

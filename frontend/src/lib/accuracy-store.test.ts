@@ -17,7 +17,13 @@ describe('gemeinsame Testvektoren (gleich in tests/test_accuracy.py)', () => {
     for (const [a, b, r] of vectors.move_accuracy) expect(A.moveAccuracy(a, b)).toBeCloseTo(r, 9);
     for (const [xs, r] of vectors.game_accuracy) expect(A.gameAccuracy(xs as number[])).toBeCloseTo(r as number, 9);
     for (const [n, s, t, r] of vectors.opening_plies)
-      expect(A.openingPlies(Array.from({ length: n as number }, () => 'x'), s as 'w' | 'b', t as number | null)).toEqual(r);
+      expect(
+        A.openingPlies(
+          Array.from({ length: n as number }, () => 'x'),
+          s as 'w' | 'b',
+          t as number | null,
+        ),
+      ).toEqual(r);
   });
   it('ganze Partien aus Bewertungen', () => {
     for (const g of vectors.games) {

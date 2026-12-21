@@ -2,7 +2,7 @@
 import type { Color } from './insights-filters';
 import { apiParams, TC_LABEL, type InsightFilters, type TimeClass } from './insights-filters';
 
-export const PAGE_SIZE = 50;
+const PAGE_SIZE = 50;
 
 export interface GameRow {
   game_key: string;
@@ -50,7 +50,7 @@ export function appendPage(prev: GamesState, page: GamesResponse): GamesState {
 
 export const hasMore = (s: GamesState) => s.rows.length < s.total;
 
-export const RESULT_LABEL = { win: 'Sieg', draw: 'Remis', loss: 'Niederlage' } as const;
+const RESULT_LABEL = { win: 'Sieg', draw: 'Remis', loss: 'Niederlage' } as const;
 export const resultLabel = (r: GameRow['result']) => (r ? RESULT_LABEL[r] : '–');
 export const timeClassLabel = (t: string | null) => (t && t in TC_LABEL ? TC_LABEL[t as TimeClass] : (t ?? '–'));
 

@@ -30,8 +30,15 @@ def filters(
 ) -> queries.Filters:
     if from_ and to and from_ > to:
         raise HTTPException(422, "„from“ liegt nach „to“")
-    return queries.Filters(tuple(dict.fromkeys(time_class or ())), from_, to, color,
-                           tuple(dict.fromkeys(account or ())), opening, opening_color)
+    return queries.Filters(
+        tuple(dict.fromkeys(time_class or ())),
+        from_,
+        to,
+        color,
+        tuple(dict.fromkeys(account or ())),
+        opening,
+        opening_color,
+    )
 
 
 def _run(fn, f: queries.Filters, user: users.User):
@@ -64,8 +71,10 @@ def get_winrate(
 ):
     rows = _run(lambda cur, uid: queries.winrate(cur, uid, f, by), f, user)
     if rows is None:
-        rows = [{"key": k, "label": lb, "games": 0, "wins": 0, "draws": 0, "losses": 0, "score": None}
-                for k, lb in queries.dimension(by)[1]]
+        rows = [
+            {"key": k, "label": lb, "games": 0, "wins": 0, "draws": 0, "losses": 0, "score": None}
+            for k, lb in queries.dimension(by)[1]
+        ]
     return {"by": by, "filters": f.as_json(), "buckets": rows}
 
 
@@ -90,8 +99,13 @@ def get_move_classes(
     res = _run(lambda cur, uid: move_classes.counts(cur, uid, f), f, user)
     if res is None:
         empty = dict.fromkeys(move_classes.cl.CLASSES, 0)
-        res = {"rule_version": move_classes.cl.CLASSIFY_VERSION, "games": 0, "moves": {"me": 0, "opponent": 0},
-               "me": empty, "opponent": dict(empty)}
+        res = {
+            "rule_version": move_classes.cl.CLASSIFY_VERSION,
+            "games": 0,
+            "moves": {"me": 0, "opponent": 0},
+            "me": empty,
+            "opponent": dict(empty),
+        }
     return {"filters": f.as_json(), **res}
 
 
@@ -108,8 +122,15 @@ def get_tactics(
         def empty():
             return {k: dict.fromkeys(tc.MOTIFS, 0) for k in tc.KINDS}
 
-        res = {"rule_version": tc.TACTICS_VERSION, "motifs": list(tc.MOTIFS), "games": 0, "me": empty(),
-               "opponent": empty(), "exploited": dict.fromkeys(tc.MOTIFS, 0), "per_100_games": None}
+        res = {
+            "rule_version": tc.TACTICS_VERSION,
+            "motifs": list(tc.MOTIFS),
+            "games": 0,
+            "me": empty(),
+            "opponent": empty(),
+            "exploited": dict.fromkeys(tc.MOTIFS, 0),
+            "per_100_games": None,
+        }
     return {"filters": f.as_json(), **res}
 
 
@@ -134,12 +155,31 @@ def get_structure(
     """Bauernstruktur beim Verlassen des Buchs (Zug 10 bis 15): Merkmale und Strukturtypen mit Score."""
     res = _run(lambda cur, uid: structure.structure_stats(cur, uid, f), f, user)
     if res is None:
-        res = {"rule_version": structure.RULE_VERSION, "games": 0, "score": None,
-               "features": [{"feature": k, "label": structure.FEATURE_LABELS[k],
-                             **{s: {"games": 0, "share": None, "score": None, "games_without": 0,
-                                    "score_without": None, "score_diff": None, "avg_count": None}
-                                for s in ("me", "opponent")}} for k in structure.FEATURES],
-               "types": []}
+        res = {
+            "rule_version": structure.RULE_VERSION,
+            "games": 0,
+            "score": None,
+            "features": [
+                {
+                    "feature": k,
+                    "label": structure.FEATURE_LABELS[k],
+                    **{
+                        s: {
+                            "games": 0,
+                            "share": None,
+                            "score": None,
+                            "games_without": 0,
+                            "score_without": None,
+                            "score_diff": None,
+                            "avg_count": None,
+                        }
+                        for s in ("me", "opponent")
+                    },
+                }
+                for k in structure.FEATURES
+            ],
+            "types": [],
+        }
     return {"filters": f.as_json(), **res}
 
 
@@ -151,15 +191,30 @@ def get_development(
     """Entwicklung in den ersten 20 Zügen: Figuren, Rochade, Damenausflug, Ergebnis nach Entwicklungsklasse."""
     res = _run(lambda cur, uid: structure.development_stats(cur, uid, f), f, user)
     if res is None:
-        side = {"games": 0, "avg_score": None, "avg_undeveloped_10": None, "avg_castle_move": None, "castled_by_15": 0,
-                "castled_share": None, "avg_full_dev_move": None, "early_queen_games": 0, "early_queen_share": None,
-                "avg_repeat_moves": None}
-        res = {"rule_version": structure.RULE_VERSION, "me": side, "opponent": dict(side),
-               "by_class": [{"class": c, "label": structure.DEV_LABELS[c], "games": 0, "score": None}
-                            for c in structure.DEV_CLASSES],
-               "compare": [{"key": k, "label": lb, "with": {"games": 0, "score": None},
-                            "without": {"games": 0, "score": None}}
-                           for k, lb in (("castled", "Rochade bis Zug 15"), ("early_queen", "Damenausflug bis Zug 8"))]}
+        side = {
+            "games": 0,
+            "avg_score": None,
+            "avg_undeveloped_10": None,
+            "avg_castle_move": None,
+            "castled_by_15": 0,
+            "castled_share": None,
+            "avg_full_dev_move": None,
+            "early_queen_games": 0,
+            "early_queen_share": None,
+            "avg_repeat_moves": None,
+        }
+        res = {
+            "rule_version": structure.RULE_VERSION,
+            "me": side,
+            "opponent": dict(side),
+            "by_class": [
+                {"class": c, "label": structure.DEV_LABELS[c], "games": 0, "score": None} for c in structure.DEV_CLASSES
+            ],
+            "compare": [
+                {"key": k, "label": lb, "with": {"games": 0, "score": None}, "without": {"games": 0, "score": None}}
+                for k, lb in (("castled", "Rochade bis Zug 15"), ("early_queen", "Damenausflug bis Zug 8"))
+            ],
+        }
     return {"filters": f.as_json(), **res}
 
 
@@ -172,13 +227,19 @@ def get_time(
     res = _run(lambda cur, uid: structure.time_stats(cur, uid, f), f, user)
     if res is None:
         empty = {"moves": 0, "inaccuracies": 0, "mistakes": 0, "blunders": 0, "error_rate": None, "blunder_rate": None}
-        res = {"threshold": structure.PRESSURE, "games": 0, "games_with_clock": 0,
-               "phases": {p: {"moves": 0, "seconds": 0.0, "avg_seconds_per_move": None, "share": None}
-                          for p in ("opening", "middlegame", "endgame")},
-               "book": {"games": 0, "avg_share_of_base": None, "avg_seconds_per_move": None},
-               "pressure": {"pressure": dict(empty), "normal": dict(empty)},
-               "time_trouble_games": {"with": {"games": 0, "score": None}, "without": {"games": 0, "score": None}},
-               "timeouts": {"lost": 0, "won": 0, "losses": 0, "lost_share_of_losses": None}}
+        res = {
+            "threshold": structure.PRESSURE,
+            "games": 0,
+            "games_with_clock": 0,
+            "phases": {
+                p: {"moves": 0, "seconds": 0.0, "avg_seconds_per_move": None, "share": None}
+                for p in ("opening", "middlegame", "endgame")
+            },
+            "book": {"games": 0, "avg_share_of_base": None, "avg_seconds_per_move": None},
+            "pressure": {"pressure": dict(empty), "normal": dict(empty)},
+            "time_trouble_games": {"with": {"games": 0, "score": None}, "without": {"games": 0, "score": None}},
+            "timeouts": {"lost": 0, "won": 0, "losses": 0, "lost_share_of_losses": None},
+        }
     return {"filters": f.as_json(), **res}
 
 
@@ -194,20 +255,34 @@ def get_game(
 
     Wie ``/games`` ohne Gegnernamen. Zugklassen und Taktik-Motive liefert ``/api/analysis/game/{key}/moves``.
     """
+
     def run(cur, uid):
         row = cur.execute(
             "SELECT game_key, end_local, color, result, my_rating, opp_rating, time_class, opening, book_exit_ply, "
-            "url, platform FROM v_game WHERE user_id = ? AND game_key = ?", [uid, game_key]).fetchone()
+            "url, platform FROM v_game WHERE user_id = ? AND game_key = ?",
+            [uid, game_key],
+        ).fetchone()
         if row is None:
             return None
         moves = cur.execute(
             "SELECT ply, color, by_me, san, uci FROM fact_move WHERE user_id = ? AND game_key = ? ORDER BY ply",
-            [uid, game_key]).fetchall()
+            [uid, game_key],
+        ).fetchall()
         k, end, color, result, my, opp, tc, op, bx, url, plat = row
-        return {"game_key": k, "date": end.date().isoformat() if end else None, "color": color, "result": result,
-                "my_rating": my, "opp_rating": opp, "time_class": tc, "opening": op,
-                "book_exit_move": None if bx is None else bx // 2 + 1, "url": url, "platform": plat,
-                "moves": [{"ply": p, "color": c, "by_me": me, "san": s, "uci": u} for p, c, me, s, u in moves]}
+        return {
+            "game_key": k,
+            "date": end.date().isoformat() if end else None,
+            "color": color,
+            "result": result,
+            "my_rating": my,
+            "opp_rating": opp,
+            "time_class": tc,
+            "opening": op,
+            "book_exit_move": None if bx is None else bx // 2 + 1,
+            "url": url,
+            "platform": plat,
+            "moves": [{"ply": p, "color": c, "by_me": me, "san": s, "uci": u} for p, c, me, s, u in moves],
+        }
 
     res = _run(run, queries.Filters((), None, None, None, (), None, None), user)
     if res is None:

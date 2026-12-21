@@ -15,9 +15,32 @@ from pathlib import Path
 
 # Erlaubt (GPLv3-kompatibel), kleingeschrieben. Eintrag mit „*“ am Ende gilt als Präfix (Familie).
 ALLOWED = (
-    "mit*", "mit-0", "bsd*", "apache-2.0", "isc", "psf*", "python-2.0*", "mpl-2.0", "lgpl*", "gpl*",
-    "unlicense", "cc0-1.0", "0bsd", "zlib", "blueoak-1.0.0", "hpnd*", "ofl-1.1*", "cc-by-4.0",
-    "public-domain", "bsl-1.0", "x11", "curl", "openssl", "libpng*", "sleepycat", "bzip2-1.0.6",
+    "mit*",
+    "mit-0",
+    "bsd*",
+    "apache-2.0",
+    "isc",
+    "psf*",
+    "python-2.0*",
+    "mpl-2.0",
+    "lgpl*",
+    "gpl*",
+    "unlicense",
+    "cc0-1.0",
+    "0bsd",
+    "zlib",
+    "blueoak-1.0.0",
+    "hpnd*",
+    "ofl-1.1*",
+    "cc-by-4.0",
+    "public-domain",
+    "bsl-1.0",
+    "x11",
+    "curl",
+    "openssl",
+    "libpng*",
+    "sleepycat",
+    "bzip2-1.0.6",
 )
 _TOKEN = re.compile(r"\(|\)|[^\s()]+")
 _UNKNOWN = {"", "noassertion", "none"}
@@ -85,7 +108,14 @@ def find_violations(sbom: dict) -> list[tuple[str, str, str]]:
         name = p.get("name", "?")
         if name.startswith("Image") or p.get("primaryPackagePurpose") in {"CONTAINER", "FILE"}:
             continue
-        lic = next((v for v in (p.get("licenseConcluded"), p.get("licenseDeclared")) if v and v.upper() not in {"NOASSERTION", "NONE"}), "")
+        lic = next(
+            (
+                v
+                for v in (p.get("licenseConcluded"), p.get("licenseDeclared"))
+                if v and v.upper() not in {"NOASSERTION", "NONE"}
+            ),
+            "",
+        )
         if evaluate(lic) is not True:
             out.append((name, p.get("versionInfo", ""), lic or "unbekannt"))
     return out

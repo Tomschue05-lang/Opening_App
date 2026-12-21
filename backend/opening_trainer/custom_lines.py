@@ -10,6 +10,7 @@ Lichess-Meisterdatenbank (nur mit Netz, kurzer Timeout, keine persönlichen Date
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import json
 import os
@@ -17,8 +18,9 @@ import re
 import threading
 from collections import Counter
 from collections.abc import Callable, Iterable
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import chess
 import chess.pgn
@@ -28,6 +30,9 @@ from . import platform_client as pc
 from . import progress_store
 from .book import epd_of
 from .content import ContentError, Group, Issue, Opening, Summary, Variation, parse_variation_pgn
+
+if TYPE_CHECKING:
+    from .accuracy import UciEngine
 
 DIR_NAME = "eigene-linien"
 GROUP_ID = "aus-partien"
@@ -60,7 +65,7 @@ def lines_dir() -> Path:
 
 def line_id(prefix_uci: Iterable[str]) -> str:
     """Gleiche Lücke = gleiche ID: eine zweite Anfrage erzeugt keine doppelte Linie."""
-    return "p-" + hashlib.sha1(" ".join(prefix_uci).encode()).hexdigest()[:10]
+    return "p-" + hashlib.sha1(" ".join(prefix_uci).encode(), usedforsecurity=False).hexdigest()[:10]
 
 
 def line_path(root: Path, oid: str, lid: str, suffix: str = ".pgn") -> Path:
@@ -108,8 +113,9 @@ def attach(openings: dict[str, Opening], root: Path, issues: list[Issue]) -> Non
             issues += [Issue("warning", str(pgn), i.message) for i in local]
             if not moves or any(i.level == "error" for i in local):
                 continue
-            side = meta.get("side") if meta.get("side") in ("w", "b") else o.side
-            start = meta.get("start") if isinstance(meta.get("start"), int) else 0
+            raw_side, raw_start = meta.get("side"), meta.get("start")
+            side = str(raw_side) if raw_side in ("w", "b") else o.side
+            start = raw_start if isinstance(raw_start, int) else 0
             v = Variation(
                 id=pgn.stem,
                 opening=o.id,
@@ -133,6 +139,7 @@ def attach(openings: dict[str, Opening], root: Path, issues: list[Issue]) -> Non
 
 
 # ───────── Quellen für die Antwort
+
 
 class RepertoireSource:
     """Häufigster Zug der gepflegten Variationen in genau dieser Stellung (auch über Zugumstellung).
@@ -211,7 +218,7 @@ class EngineSource:
 
     def __init__(self, depth: int = ENGINE_DEPTH):
         self.depth = depth
-        self.engine = None
+        self.engine: UciEngine | None = None
         self.off = False
 
     def __call__(self, board: chess.Board) -> chess.Move | None:
@@ -228,7 +235,7 @@ class EngineSource:
             self.off = True
             return None
         mv = chess.Move.from_uci(uci) if uci else None
-        return mv if mv in board.legal_moves else None
+        return mv if mv is not None and mv in board.legal_moves else None
 
     def close(self) -> None:
         if self.engine is not None:
@@ -359,8 +366,14 @@ def create_line(
     label = move_label(len(prefix) - 1, opp_san)
     if pgn_path.exists():
         meta = _read_meta(meta_path)
-        return {"id": lid, "opening": opening.id, "created": False, "source": meta.get("source", ""),
-                "title": meta.get("title", ""), "moves": len(prefix)}
+        return {
+            "id": lid,
+            "opening": opening.id,
+            "created": False,
+            "source": meta.get("source", ""),
+            "title": meta.get("title", ""),
+            "moves": len(prefix),
+        }
     for s in sources:
         if hasattr(s, "prefer"):
             s.prefer = opening.id
@@ -368,14 +381,16 @@ def create_line(
     pgn = build_pgn(prefix, answer)
     meta = {
         "title": f"Gegen {label}",
-        "intro": f"Deine Gegner spielten hier {count}× {label}." if count >= 2 else f"Dein Gegner spielte hier {label}.",
+        "intro": f"Deine Gegner spielten hier {count}× {label}."
+        if count >= 2
+        else f"Dein Gegner spielte hier {label}.",
         "why": SOURCE_WHY.get(source, ""),
         "side": side,
         "start": len(prefix) - 1,  # der Gegnerzug wird vom Trainer gespielt, dann ist man dran
         "source": source,
         "from_variation": variation or "",
         "count": count,
-        "created": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "created": datetime.now(UTC).isoformat(timespec="seconds"),
     }
     with _write_lock:
         pgn_path.parent.mkdir(parents=True, exist_ok=True)
@@ -383,8 +398,14 @@ def create_line(
             tmp = path.with_name(path.name + ".tmp")
             tmp.write_text(text, encoding="utf-8")
             os.replace(tmp, path)
-    return {"id": lid, "opening": opening.id, "created": True, "source": source, "title": meta["title"],
-            "moves": len(prefix) + len(answer)}
+    return {
+        "id": lid,
+        "opening": opening.id,
+        "created": True,
+        "source": source,
+        "title": meta["title"],
+        "moves": len(prefix) + len(answer),
+    }
 
 
 def delete_line(root: Path, oid: str, lid: str) -> bool:
@@ -394,8 +415,6 @@ def delete_line(root: Path, oid: str, lid: str) -> bool:
     with _write_lock:
         pgn_path.unlink(missing_ok=True)
         pgn_path.with_suffix(".json").unlink(missing_ok=True)
-        try:
+        with contextlib.suppress(OSError):
             pgn_path.parent.rmdir()  # leeren Opening-Ordner aufräumen
-        except OSError:
-            pass
     return True

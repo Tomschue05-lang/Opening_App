@@ -23,7 +23,7 @@
       .catch((e) => (failed = toApiError(e)));
   }
   $effect(() => {
-    openingId;
+    void openingId;
     load();
   });
 
@@ -50,16 +50,22 @@
     sections
       .map((s) => ({
         ...s,
-        variations: s.variations.filter((v) => matches(query, v.title, v.intro ?? '', s.name, sans(v).join(' '), v.moves.map((m) => m.san).join(' '))),
+        variations: s.variations.filter((v) =>
+          matches(query, v.title, v.intro ?? '', s.name, sans(v).join(' '), v.moves.map((m) => m.san).join(' ')),
+        ),
         children: s.children.filter((c) => matches(query, c.name, c.description, s.name)),
       }))
       .filter((s) => s.variations.length || s.children.length),
   );
   const hits = $derived(filtered.reduce((n, s) => n + s.variations.length, 0));
   // Neu lernen (I7): nur, wenn es nie geübte Linien gibt und das Tageslimit nicht erreicht ist
-  const hasNew = $derived(!!opening && opening.variations.some((v) => isNeverPlayed(progress, opening!.id, v.id)) && remainingToday(progress) > 0);
+  const hasNew = $derived(
+    !!opening && opening.variations.some((v) => isNeverPlayed(progress, opening!.id, v.id)) && remainingToday(progress) > 0,
+  );
   // Schwachstellen (C4): alle unsicheren Stellen dieses Openings, häufigste zuerst
-  const weak = $derived(opening ? weakQueue(progress, opening.id, Object.fromEntries(opening.variations.map((v) => [v.id, v.moves.length]))) : []);
+  const weak = $derived(
+    opening ? weakQueue(progress, opening.id, Object.fromEntries(opening.variations.map((v) => [v.id, v.moves.length]))) : [],
+  );
   function practiceWeak() {
     const first = opening && startSession(opening.id, weak);
     if (first) navigate(`/o/${opening!.id}/v/${first.variation}/ab/${first.ply}`);
@@ -88,7 +94,10 @@
 </script>
 
 {#if failed}
-  <ErrorNotice text={failed.kind === 'not_found' ? 'Dieses Opening gibt es nicht.' : failed.message} onretry={failed.kind === 'not_found' ? undefined : load} />
+  <ErrorNotice
+    text={failed.kind === 'not_found' ? 'Dieses Opening gibt es nicht.' : failed.message}
+    onretry={failed.kind === 'not_found' ? undefined : load}
+  />
 {:else if opening}
   <header class="page-head">
     {#if opening.parent}<a class="btn link parent" href="#/o/{opening.parent}">Teil von {opening.parent_name}</a>{/if}
@@ -137,7 +146,7 @@
             </a>
           </li>
         {/each}
-        {#each s.variations as v}
+        {#each s.variations as v (v.id)}
           {@const key = `${opening.id}/${v.id}`}
           {@const st = starsOf(opening.id, v.id)}
           {@const ls = lastSeen(key)}
@@ -151,9 +160,23 @@
                   {:else if kind === 'practiced'}
                     <circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.75" />
                   {:else if kind === 'perfect'}
-                    <circle cx="8" cy="8" r="7" fill="currentColor" /><path d="M5 8.2l2.2 2.2L11 6" fill="none" stroke="var(--panel)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="8" cy="8" r="7" fill="currentColor" /><path
+                      d="M5 8.2l2.2 2.2L11 6"
+                      fill="none"
+                      stroke="var(--panel)"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
                   {:else}
-                    <circle cx="8" cy="8" r="7" fill="currentColor" /><path d="M8 4.5V8l2.2 1.5" fill="none" stroke="var(--panel)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="8" cy="8" r="7" fill="currentColor" /><path
+                      d="M8 4.5V8l2.2 1.5"
+                      fill="none"
+                      stroke="var(--panel)"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
                   {/if}
                 </svg>
               </span>
@@ -165,19 +188,38 @@
               <span class="stars" aria-label="{st} von 3 Sternen">{st ? '★'.repeat(st) + '☆'.repeat(3 - st) : ''}</span>
               <span class="len moves">{Math.ceil(v.moves.length / 2)} Züge</span>
               <span class="len status">
-                {#if kind === 'due'}<span class="due">fällig</span>{:else if ls.stale}<span class="stale">auffrischen</span>{:else if !ls.never}zuletzt {ls.text}{/if}
+                {#if kind === 'due'}<span class="due">fällig</span>{:else if ls.stale}<span class="stale">
+                    auffrischen
+                  </span>{:else if !ls.never}zuletzt {ls.text}{/if}
               </span>
             </a>
             <span class="ways">
               <a class="btn ib sm way" href="#/o/{opening.id}/v/{v.id}/ansehen" aria-label="{v.title} ansehen" title="Ansehen">
-                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /><circle cx="8" cy="8" r="2" fill="currentColor" /></svg>
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path
+                    d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linejoin="round"
+                  /><circle cx="8" cy="8" r="2" fill="currentColor" />
+                </svg>
               </a>
               <a class="btn ib sm way" href="#/o/{opening.id}/v/{v.id}" aria-label="{v.title} spielen" title="Spielen">
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.5 8z" fill="currentColor" /></svg>
               </a>
               {#if v.custom}
                 <button class="ib sm way del" onclick={() => removeLine(v)} aria-label="{v.title} löschen" title="Löschen">
-                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path
+                      d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
                 </button>
               {/if}
             </span>
@@ -193,9 +235,10 @@
   <div aria-hidden="true">
     <span class="skel" style:width="40%" style:height="2.75rem"></span>
     <span class="skel" style:width="70%" style:height="1rem" style:margin-top="var(--s-4)"></span>
-    <span class="skel" style:width="17rem" style:height="var(--ctl-m)" style:margin-top="var(--s-5)" style:border-radius="var(--r-pill)"></span>
+    <span class="skel" style:width="17rem" style:height="var(--ctl-m)" style:margin-top="var(--s-5)" style:border-radius="var(--r-pill)"
+    ></span>
     <span class="skel" style:width="10rem" style:height="1.375rem" style:margin-top="var(--s-5)"></span>
-    {#each [0, 1, 2, 3] as _}
+    {#each { length: 4 }, i (i)}
       <span class="skel" style:width="100%" style:height="4.25rem" style:margin-top="var(--s-3)" style:border-radius="var(--r-l)"></span>
     {/each}
   </div>
