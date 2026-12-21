@@ -12,6 +12,8 @@ RUN npm run build
 
 # ---- Stufe 2: Laufzeit ----
 FROM python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 AS runtime
+# Commit des ausgelieferten Stands (für die Lizenzseite, P7); nach FROM, damit die Stufe ihn kennt
+ARG OPENING_TRAINER_COMMIT=
 # uv 0.14.0
 COPY --from=ghcr.io/astral-sh/uv@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f /uv /usr/local/bin/uv
 
@@ -22,7 +24,8 @@ ENV UV_LINK_MODE=copy \
     PATH="/opt/venv/bin:$PATH" \
     PYTHONUNBUFFERED=1 \
     OPENING_TRAINER_DATA=/data \
-    OPENING_TRAINER_ALLOW_REMOTE=1
+    OPENING_TRAINER_ALLOW_REMOTE=1 \
+    OPENING_TRAINER_COMMIT=${OPENING_TRAINER_COMMIT}
 
 WORKDIR /app
 

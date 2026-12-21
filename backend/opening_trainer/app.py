@@ -19,7 +19,7 @@ from pydantic import BaseModel, Field, field_validator
 
 from . import accuracy as acc_store
 from . import chesscom, chesscom_cache, custom_lines, llm, maia, progress_store, security
-from . import insights_api, warehouse
+from . import about, insights_api, warehouse
 from .accounts import api as accounts_api
 from .accounts import config as accounts_config
 from .warehouse import api as wh_api
@@ -169,6 +169,7 @@ def create_app(
     security.install(app)
     app.add_middleware(GZipMiddleware, minimum_size=1000)
     app.include_router(accounts_api.router)  # /healthz
+    app.include_router(about.router)
     app.include_router(progress_store.router)
     app.include_router(insights_api.router)
     app.include_router(wh_api.router)

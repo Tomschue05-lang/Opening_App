@@ -17,7 +17,7 @@ from . import config, db, local
 log = logging.getLogger(__name__)
 
 # Ohne Sitzung erreichbar (alles andere unter /api verlangt im Server-Modus eine Anmeldung)
-PUBLIC_API_PREFIXES = ("/api/auth/",)
+PUBLIC_API_PREFIXES = ("/api/auth/", "/api/about")
 
 router = APIRouter()
 

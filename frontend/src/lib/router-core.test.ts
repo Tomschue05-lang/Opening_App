@@ -14,3 +14,9 @@ describe('router parse', () => {
     expect(parse('#/%')).toEqual({ page: 'home' });
   });
 });
+
+describe('router Lizenzen', () => {
+  it('kennt #/lizenzen', () => {
+    expect(parse('#/lizenzen')).toEqual({ page: 'licenses' });
+  });
+});

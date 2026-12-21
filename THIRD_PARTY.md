@@ -19,5 +19,5 @@ Der Opening-Trainer selbst steht unter GPLv3 (siehe [LICENSE](LICENSE)). Mitgeli
 
 ## Hinweise
 
-- **staunty:** Die Lizenz verbietet kommerzielle Nutzung. Die App darf also nicht kommerziell vertrieben werden, sonst müssen die Figuren ersetzt werden (z. B. „maestro“, CC BY-SA 4.0). Lizenzhinweis im Repo: `frontend/src/assets/pieces/staunty/LICENSE.md`. Eine Namensnennung in der Oberfläche der App gibt es bisher nicht.
+- **staunty:** Die Lizenz verbietet kommerzielle Nutzung. Die App darf also nicht kommerziell vertrieben werden, sonst müssen die Figuren ersetzt werden (z. B. „maestro“, CC BY-SA 4.0). Lizenzhinweis im Repo: `frontend/src/assets/pieces/staunty/LICENSE.md`. Namensnennung in der App: Seite „Lizenzen und Quellcode“ (`#/lizenzen`, Link im Hilfe-Dialog). Die Liste dort steht in `frontend/src/lib/licenses.ts` und wird mit dieser Datei mitgepflegt.
 - Die Lizenzen der npm- und Python-Pakete gelten in der jeweils aktuellen Fassung; maßgeblich sind `frontend/package-lock.json` und `uv.lock`.
