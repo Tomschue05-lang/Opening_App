@@ -98,7 +98,7 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | K4 | Rauchtest im Browser in der CI (Playwright gegen die gebaute App) | K1 | S | ✅ |
 | K5 | Docker-Image mit Scan (Trivy) und SBOM als Artefakt | K1 | M | ✅ |
 | K6 | Bestand aufräumen, Warnungen scharf schalten, Branch-Schutz für `main` | K1–K5 | M | ⬜ |
-| K7 | Deploy-Ziel, Staging und CD (Entscheidungsvorlage für Tom) | K5, P1 | M | ⬜ |
+| K7 | Deploy-Ziel, Staging und CD (Entscheidungsvorlage für Tom) | K5, P1 | M | 🟡 Vorlage in `docs/betrieb/k7-deploy-vorlage.md`, Entscheidung Tom (Anbieter, Budget, Domain) |
 | **L** | **Runde 6: Daten-Warehouse und Insights (21.12.2026)** | | | |
 | L1 | ⚠ Warehouse (DuckDB): Schema, lokaler Nutzer, Import der chess.com-Partien und Züge | – | L | ✅ |
 | L2 | Lichess-Import und PGN-Upload ins Warehouse | L1 | M | ✅ |
@@ -1135,8 +1135,8 @@ Gefunden beim Zusammenführen von M2, P4, P7, P9, N3, L9 und beim Abschluss von 
 | N3b | Letzte Breakpoints vereinheitlichen: AppBar 900 → 1024 oder 760, Meine Partien 960 → 1024 | N3 | S | ⬜ |
 | L5b | Schwellen der Zugklassen entscheiden: 10/20/30 Prozentpunkte (heute, wie I9) oder 5/10/15 wie Lichess; danach Analyse-Seite und Warehouse gemeinsam umstellen und `CLASSIFY_VERSION` hochzählen | L5 | S | ⬜ Entscheidung Tom |
 | L5c | Plausibilität der Zugklassen an 200 echten Partien mit nativem Stockfish messen (Brillant < 0,5 %, Patzer 1–5 %); Testvektoren nach `frontend/src/lib/` als gemeinsame Quelle mit I9 | L5 | S | ⬜ |
-| L9c | „Durchgehen“ aus der Partienliste: Züge je `game_key` per API, Analyse-Seite lädt eine Partie per Kennung (`#/analyse/<key>`) mit Zugklassen aus L5 | L5, L9b | M | ⬜ |
+| L9c | „Durchgehen“ aus der Partienliste: Züge je `game_key` per API, Analyse-Seite lädt eine Partie per Kennung (`#/analyse/<key>`) mit Zugklassen aus L5 | L5, L9b | M | ✅ |
 | P5b | Online-Backup aus dem laufenden Server (Endpunkt oder nächtlicher Job mit `create_backup(warehouse=…)`), damit kein Stopp nötig ist | P5 | S | ⬜ |
-| L13 | Insights-Oberfläche für L6–L8: Tabs „Taktik“ (Motive verpasst/zugelassen je 100 Partien), „Endspiele“ (Score, Verwertung, Halten je Typ), „Struktur“ (Merkmale, Strukturtypen, Entwicklung) und „Zeit“ (Phasen, Buch, Fehlerquote in Zeitnot) mit den vorhandenen Filtern | L6, L7, L8 | L | ⬜ |
-| L6b | Präzision und Trefferquote der Taktik-Motive messen (30 markierte Stellungen je Motiv, z. B. aus der Lichess-Puzzle-Datenbank, Q5); Ziel Präzision ≥ 80 %, Trefferquote ≥ 60 % | L6, Q5 | M | ⬜ |
-| L14 | Worker-Durchgänge als benannte Konstanten statt Nummern (1/2 Engine, 3 Zugklassen+Motive, 4 Endspiele, 5 Struktur) und eine Registry für Durchgänge ohne Engine, damit neue Auswertungen nicht `_chunk`, CLI und Neustart-Jobs einzeln anfassen | L5–L8 | S | ⬜ |
+| L13 | Insights-Oberfläche für L6–L8: Tabs „Taktik“ (Motive verpasst/zugelassen je 100 Partien), „Endspiele“ (Score, Verwertung, Halten je Typ), „Struktur“ (Merkmale, Strukturtypen, Entwicklung) und „Zeit“ (Phasen, Buch, Fehlerquote in Zeitnot) mit den vorhandenen Filtern | L6, L7, L8 | L | ✅ |
+| L6b | Präzision und Trefferquote der Taktik-Motive messen (30 markierte Stellungen je Motiv, z. B. aus der Lichess-Puzzle-Datenbank, Q5); Ziel Präzision ≥ 80 %, Trefferquote ≥ 60 % | L6, Q5 | M | ⬜ in Arbeit |
+| L14 | Worker-Durchgänge als benannte Konstanten statt Nummern (1/2 Engine, 3 Zugklassen+Motive, 4 Endspiele, 5 Struktur) und eine Registry für Durchgänge ohne Engine, damit neue Auswertungen nicht `_chunk`, CLI und Neustart-Jobs einzeln anfassen | L5–L8 | S | ✅ |
