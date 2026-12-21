@@ -440,6 +440,9 @@ def _analyse_run(args, wh, user, queue, spec, processes) -> int:
         if r.pass_no == 4:  # L7: Endspiele ohne Engine
             print(f"  Endspiele: {r.games} Partien ausgewertet", flush=True)
             return
+        if r.pass_no == 5:  # L8: Struktur und Entwicklung, ohne Engine
+            print(f"  Struktur und Entwicklung: {r.games} Partien", flush=True)
+            return
         t = totals[r.pass_no]
         t[0] += r.games
         t[1] += r.positions

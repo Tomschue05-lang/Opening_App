@@ -364,7 +364,7 @@ def write_results(cur: duckdb.DuckDBPyConnection, version: str, results: dict[in
 @dataclass
 class ChunkResult:
     user_id: str
-    pass_no: int  # 1, 2, 3 (Zugklassen und Motive neu, L5/L6) oder 4 (Endspiele, L7)
+    pass_no: int  # 1, 2, 3 (Zugklassen und Motive neu, L5/L6), 4 (Endspiele, L7), 5 (Struktur/Entwicklung, L8)
     games: int
     positions: int  # Stellungen der Partien (je Partie gezählt)
     computed: int  # neu gerechnet
@@ -451,6 +451,7 @@ class AnalysisWorker:
         from . import endgames as eg  # L7
         from . import move_classes as mc  # L5; spät importiert (classify importiert dieses Modul)
         from . import tactic_facts as tf  # L6, ebenso
+        from . import structure as st  # L8: Struktur und Entwicklung, ohne Engine (wie die Zugklassen)
 
         with self.wh.cursor() as cur:
             # zuerst veraltete Zugklassen oder Motive (Regel- oder Engine-Version geändert): billig, ohne Engine
@@ -463,9 +464,12 @@ class AnalysisWorker:
             if not games:
                 pass_no = 2
                 games = pending_games(cur, uid, limit, 2, self.v2, need_version=self.v1, n=CHUNK_GAMES[2])
-            if not games:  # zuletzt Endspiele (L7) ohne Stand der Regel, ohne Engine
+            if not games:  # dann Endspiele (L7) ohne Stand der Regel, ohne Engine
                 pass_no = 4
                 games = eg.pending_games(cur, uid, limit, n=CLASSIFY_CHUNK)
+            if not games:  # zuletzt Struktur und Entwicklung (L8): ohne Engine, billig
+                pass_no = 5
+                games = st.pending_games(cur, uid, limit, n=CLASSIFY_CHUNK)
         if not games:
             return ChunkResult(job.user_id, 0, 0, 0, 0, 0.0, False)
         t0 = time.monotonic()
@@ -476,9 +480,12 @@ class AnalysisWorker:
         elif pass_no == 4:
             with self.wh.transaction() as cur:
                 positions, computed = eg.compute_and_write(cur, uid, games), 0
-        else:
+        elif pass_no == 3:
             with self.wh.transaction() as cur:
                 positions, computed = tf.classify_and_detect(cur, uid, games, self.v1, self.v2), 0
+        else:
+            with self.wh.transaction() as cur:
+                positions, computed = st.compute_and_write(cur, uid, games), 0
         took = time.monotonic() - t0
         if pass_no in (1, 2):
             self.rates.update(pass_no, computed, took)
@@ -487,7 +494,8 @@ class AnalysisWorker:
                         or pending_games(cur, uid, limit, 2, self.v2, need_version=self.v1, n=1)
                         or mc.pending_games(cur, uid, limit, self.v1, self.v2, n=1)
                         or tf.pending_games(cur, uid, limit, self.v1, self.v2, n=1)
-                        or eg.pending_games(cur, uid, limit, n=1))
+                        or eg.pending_games(cur, uid, limit, n=1)
+                        or st.pending_games(cur, uid, limit, n=1))
         res = ChunkResult(job.user_id, pass_no, len(games), positions, computed, took, more)
         self.current = res
         return res
