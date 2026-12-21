@@ -39,6 +39,10 @@
     options.map((o) => o.count); // Zähler ändert die Breite
     untrack(() => requestAnimationFrame(measure));
   });
+  // Nachladende Schriften verschieben die Optionen: dann noch einmal messen
+  $effect(() => {
+    document.fonts?.ready.then(() => requestAnimationFrame(measure));
+  });
   // erst nach der ersten Messung animieren, damit die Pille nicht von links hereinfliegt
   $effect(() => {
     requestAnimationFrame(() => (ready = true));

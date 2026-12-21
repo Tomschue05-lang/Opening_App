@@ -31,9 +31,9 @@
   const gridLabel = $derived(`Aktivität der letzten 12 Wochen: ${total} Linien. Diese Woche ${week.lines} Linien${week.cleanPct === null ? '' : `, ${week.cleanPct} % fehlerfrei`}.`);
   const sign = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${Math.abs(n)}` : '±0');
 
-  // Liniengrafik: Breite folgt dem Container, Höhe fest
+  // Liniengrafik: Breite und Höhe folgen dem Container (die Seite füllt genau das Fenster)
   let w = $state(640);
-  const H = 220;
+  let H = $state(200);
   const m = { l: 44, r: 16, t: 14, b: 26 };
   const sc = $derived(chartScale(points));
   const x = (i: number) => m.l + (points.length < 2 ? (w - m.l - m.r) / 2 : (i * (w - m.l - m.r)) / (points.length - 1));
@@ -57,159 +57,239 @@
   const fmtDate = (d: string) => new Date(d).toLocaleDateString('de-DE', { day: 'numeric', month: 'short' });
 </script>
 
-<header class="page-head">
-  <div class="row"><h1>Rating</h1></div>
-  <p class="sub">Dein Üben auf einen Blick und deine Opening-Elo aus den Partien gegen Maia.</p>
-</header>
-
-<section class="act" aria-labelledby="act-h">
-  <h2 id="act-h">Aktivität</h2>
-  <p class="week">
-    <span>Diese Woche: <strong>{week.lines} {week.lines === 1 ? 'Linie' : 'Linien'}</strong>{#if week.cleanPct !== null}, <strong>{week.cleanPct} %</strong> fehlerfrei{/if}</span>
-    <span class="mute">In den nächsten 7 Tagen fällig: <strong>{due}</strong></span>
-  </p>
-  <p class="sr-only">{gridLabel}</p>
-  <ul class="sr-only" aria-label="Aktivität je Tag">
-    {#each activeDays as c}<li>{cellTitle(c)}</li>{/each}
-    {#if !activeDays.length}<li>Keine Aktivität in den letzten 12 Wochen.</li>{/if}
-  </ul>
-  <div class="heat" aria-hidden="true">
-    <span></span>
-    {#each grid as col, i}<span class="mon" aria-hidden="true">{monthLabel(i)}</span>{/each}
-    {#each weekdays as wd, r}
-      <span class="wd" aria-hidden="true">{r % 2 === 0 ? wd : ''}</span>
-      {#each grid as col}
-        {@const c = col[r]}
-        <span class="cell l{c.level}" class:future={c.future} title={c.future ? undefined : cellTitle(c)}></span>
-      {/each}
-    {/each}
-  </div>
-  <div class="legend mute" aria-hidden="true">weniger <i class="cell l0"></i><i class="cell l1"></i><i class="cell l2"></i><i class="cell l3"></i><i class="cell l4"></i> mehr</div>
-</section>
-
-{#if !any}
-  <div class="empty">
-    <p>Noch keine Partie gegen Maia. Sobald du gespielt hast, erscheint hier deine Elo.</p>
-    <a class="btn" href="#/play">Gegen Maia spielen</a>
-  </div>
-{:else}
-  <section class="hero" aria-label="Aktuelle Elo">
-    <div class="num">{overall?.rating ?? 1200}</div>
-    <div class="meta">
-      <span class="trend" class:up={tr > 0} class:down={tr < 0}>{sign(tr)} <small>in den letzten 10 Partien</small></span>
-      <span class="mute">{overall?.games ?? 0} {(overall?.games ?? 0) === 1 ? 'Partie' : 'Partien'}</span>
-    </div>
-  </section>
-
-  <section>
-    <h2>Verlauf</h2>
-    <div class="chart" bind:clientWidth={w}>
-      {#if points.length}
-        <svg width={w} height={H} role="img" aria-label="Elo-Verlauf der letzten {points.length} Partien, aktuell {points.at(-1)?.rating}" onpointermove={move} onpointerleave={() => (hover = null)}>
-          {#each ticks as t}
-            <line class="grid" x1={m.l} x2={w - m.r} y1={y(t)} y2={y(t)} />
-            <text class="ax" x={m.l - 8} y={y(t) + 4} text-anchor="end">{t}</text>
+{#snippet activity()}
+  <section class="card act" aria-labelledby="act-h">
+    <h2 id="act-h">Aktivität</h2>
+    <p class="sr-only">{gridLabel}</p>
+    <ul class="sr-only" aria-label="Aktivität je Tag">
+      {#each activeDays as c}<li>{cellTitle(c)}</li>{/each}
+      {#if !activeDays.length}<li>Keine Aktivität in den letzten 12 Wochen.</li>{/if}
+    </ul>
+    <div class="act-row">
+      <div class="heat" aria-hidden="true">
+        <span></span>
+        {#each grid as col, i}<span class="mon">{monthLabel(i)}</span>{/each}
+        {#each weekdays as wd, r}
+          <span class="wd">{r % 2 === 0 ? wd : ''}</span>
+          {#each grid as col}
+            {@const c = col[r]}
+            <span class="cell l{c.level}" class:future={c.future} title={c.future ? undefined : cellTitle(c)}></span>
           {/each}
-          {#if points.length > 1}<path class="ln" d={path} />{/if}
-          {#each points as p, i}
-            {#if points.length <= 25 || i === points.length - 1}<circle class="dot" cx={x(i)} cy={y(p.rating)} r="4" />{/if}
-          {/each}
-          <text class="ax" x={m.l} y={H - 6}>{fmtDate(points[0].date)}</text>
-          {#if points.length > 1}<text class="ax" x={w - m.r} y={H - 6} text-anchor="end">{fmtDate(points.at(-1)!.date)}</text>{/if}
-          {#if hover !== null}
-            {@const p = points[hover]}
-            <line class="cross" x1={x(hover)} x2={x(hover)} y1={m.t} y2={H - m.b} />
-            <circle class="dot big" cx={x(hover)} cy={y(p.rating)} r="5.5" />
-            <g transform="translate({Math.min(Math.max(x(hover), m.l + 44), w - m.r - 44)} {Math.max(y(p.rating) - 14, 12)})">
-              <rect class="tip" x="-44" y="-17" width="88" height="22" rx="6" />
-              <text class="tipt" text-anchor="middle" y="-2">{p.rating} · {fmtDate(p.date)}</text>
-            </g>
-          {/if}
-        </svg>
-      {:else}
-        <p class="mute pad">Noch kein Verlauf gespeichert.</p>
-      {/if}
-    </div>
-    {#if points.length}
-      <table class="sr"><caption>Elo-Verlauf</caption><tbody>{#each points as p}<tr><td>{p.date}</td><td>{p.rating}</td></tr>{/each}</tbody></table>
-    {/if}
-  </section>
-
-  {#if rows.length}
-    <section>
-      <h2>Je Opening</h2>
-      <div class="tbl">
-        <table>
-          <thead><tr><th>Opening</th><th class="n">Elo</th><th class="n">Partien</th><th>Zuletzt</th></tr></thead>
-          <tbody>
-            {#each rows as r}
-              <tr>
-                <td><a href="#/o/{r.id}">{nameOf(r.id)}</a></td>
-                <td class="n">{r.rating}</td>
-                <td class="n">{r.games}</td>
-                <td class="mute">{r.lastPlayed ? relDay(r.lastPlayed) : '–'}</td>
-              </tr>
-            {/each}
-          </tbody>
-        </table>
-      </div>
-    </section>
-  {/if}
-
-  {#if games.length}
-    <section>
-      <h2>Letzte Partien</h2>
-      <ul class="games">
-        {#each games as g}
-          {@const d = gameDelta(g)}
-          {@const ag = analysisGame(g)}
-          <li>
-            <span class="gd mute">{relDay(g.date)}</span>
-            <span class="gn">{nameOf(g.opening)}</span>
-            {#if d !== undefined}<span class="gdelta" class:up={d > 0} class:down={d < 0}>{sign(d)}</span>{:else}<span></span>{/if}
-            {#if ag}<button type="button" class="link ga" onclick={() => openAnalysis(ag)}>Analyse</button>{:else}<span></span>{/if}
-          </li>
         {/each}
-      </ul>
-    </section>
+      </div>
+      <div class="week">
+        <dl>
+          <dt>Diese Woche</dt>
+          <dd>{week.lines} {week.lines === 1 ? 'Linie' : 'Linien'}</dd>
+          {#if week.cleanPct !== null}<dt>Fehlerfrei</dt><dd>{week.cleanPct} %</dd>{/if}
+          <dt>In 7 Tagen fällig</dt>
+          <dd>{due}</dd>
+        </dl>
+        <div class="legend mute" aria-hidden="true">weniger <i class="cell l0"></i><i class="cell l1"></i><i class="cell l2"></i><i class="cell l3"></i><i class="cell l4"></i> mehr</div>
+      </div>
+    </div>
+  </section>
+{/snippet}
+
+<div class="rpage" class:none={!any}>
+  <header class="top">
+    <h1>Rating</h1>
+    <a class="btn sm" href="#/play">Gegen Maia spielen</a>
+  </header>
+
+  {#if !any}
+    <p class="empty">Noch keine Partie gegen Maia. Sobald du gespielt hast, erscheint hier deine Elo.</p>
+    {@render activity()}
+  {:else}
+    <div class="body">
+      <div class="col">
+        <section class="card elo" aria-label="Elo und Verlauf">
+          <div class="hero">
+            <div class="num">{overall?.rating ?? 1200}</div>
+            <span class="trend" class:up={tr > 0} class:down={tr < 0}>{sign(tr)} <small>in den letzten 10 Partien</small></span>
+            <span class="mute count">{overall?.games ?? 0} {(overall?.games ?? 0) === 1 ? 'Partie' : 'Partien'}</span>
+          </div>
+          <div class="chart" bind:clientWidth={w} bind:clientHeight={H}>
+            {#if points.length}
+            <svg width={w} height={H} role="img" aria-label="Elo-Verlauf der letzten {points.length} Partien, aktuell {points.at(-1)?.rating}" onpointermove={move} onpointerleave={() => (hover = null)}>
+              {#each ticks as t}
+                <line class="grid" x1={m.l} x2={w - m.r} y1={y(t)} y2={y(t)} />
+                <text class="ax" x={m.l - 8} y={y(t) + 4} text-anchor="end">{t}</text>
+              {/each}
+              {#if points.length > 1}<path class="ln" d={path} />{/if}
+              {#each points as p, i}
+                {#if points.length <= 25 || i === points.length - 1}<circle class="dot" cx={x(i)} cy={y(p.rating)} r="4" />{/if}
+              {/each}
+              <text class="ax" x={m.l} y={H - 6}>{fmtDate(points[0].date)}</text>
+              {#if points.length > 1}<text class="ax" x={w - m.r} y={H - 6} text-anchor="end">{fmtDate(points.at(-1)!.date)}</text>{/if}
+              {#if hover !== null}
+                {@const p = points[hover]}
+                <line class="cross" x1={x(hover)} x2={x(hover)} y1={m.t} y2={H - m.b} />
+                <circle class="dot big" cx={x(hover)} cy={y(p.rating)} r="5.5" />
+                <g transform="translate({Math.min(Math.max(x(hover), m.l + 44), w - m.r - 44)} {Math.max(y(p.rating) - 14, 12)})">
+                  <rect class="tip" x="-44" y="-17" width="88" height="22" rx="6" />
+                  <text class="tipt" text-anchor="middle" y="-2">{p.rating} · {fmtDate(p.date)}</text>
+                </g>
+              {/if}
+            </svg>
+            {:else}
+              <p class="mute">Noch kein Verlauf gespeichert.</p>
+            {/if}
+          </div>
+          {#if points.length}
+            <div class="sr-only"><table><caption>Elo-Verlauf</caption><tbody>{#each points as p}<tr><td>{p.date}</td><td>{p.rating}</td></tr>{/each}</tbody></table></div>
+          {/if}
+        </section>
+        {@render activity()}
+      </div>
+
+      <div class="col">
+        {#if rows.length}
+          <section class="card list" aria-labelledby="op-h">
+            <h2 id="op-h">Je Opening</h2>
+            <div class="scroll">
+              <table>
+                <thead><tr><th>Opening</th><th class="n">Elo</th><th class="n">Partien</th><th class="n">Zuletzt</th></tr></thead>
+                <tbody>
+                  {#each rows as r}
+                    <tr>
+                      <td><a href="#/o/{r.id}">{nameOf(r.id)}</a></td>
+                      <td class="n">{r.rating}</td>
+                      <td class="n">{r.games}</td>
+                      <td class="n mute">{r.lastPlayed ? relDay(r.lastPlayed) : '–'}</td>
+                    </tr>
+                  {/each}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        {/if}
+
+        {#if games.length}
+          <section class="card list" aria-labelledby="games-h">
+            <h2 id="games-h">Letzte Partien</h2>
+            <ul class="scroll games">
+              {#each games as g}
+                {@const d = gameDelta(g)}
+                {@const ag = analysisGame(g)}
+                <li>
+                  <span class="gn">{nameOf(g.opening)} <span class="mute gd">{relDay(g.date)}</span></span>
+                  {#if d !== undefined}<span class="gdelta" class:up={d > 0} class:down={d < 0}>{sign(d)}</span>{:else}<span></span>{/if}
+                  {#if ag}<button type="button" class="link" onclick={() => openAnalysis(ag)}>Analyse</button>{:else}<span></span>{/if}
+                </li>
+              {/each}
+            </ul>
+          </section>
+        {/if}
+      </div>
+    </div>
   {/if}
-{/if}
+</div>
 
 <style>
-  section {
-    margin-bottom: var(--s-5);
+  .rpage {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-4);
+    min-width: 0;
+    min-height: 0;
+  }
+  .rpage.none {
+    max-width: 40rem;
+    margin: 0 auto;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.375rem;
   }
   h2 {
     margin: 0 0 var(--s-3);
+    font-size: var(--t-l);
   }
   .mute {
     color: var(--mute);
   }
   .empty {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--s-3);
-    padding: var(--s-2) 0;
+    margin: 0;
     color: var(--mute);
   }
-  .empty p {
-    margin: 0;
-    max-width: 38ch;
-  }
-  .week {
+  .body,
+  .col {
     display: flex;
+    flex-direction: column;
+    gap: var(--s-4);
+    min-width: 0;
+    min-height: 0;
+  }
+  .card {
+    min-width: 0;
+    min-height: 0;
+    padding: var(--s-4);
+    border-radius: var(--r-l);
+    background: var(--panel);
+  }
+  .elo,
+  .list {
+    display: flex;
+    flex-direction: column;
+  }
+  .hero {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-4);
     flex-wrap: wrap;
-    gap: var(--s-1) var(--s-5);
-    margin: 0 0 var(--s-3);
+  }
+  .num {
+    font: 700 3rem / 1 var(--font-head);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  .trend {
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
-  .week strong {
-    font-weight: 600;
-    color: var(--ink);
+  .trend small {
+    font-weight: 400;
+    color: var(--mute);
+    font-size: var(--t-s);
+  }
+  .count {
+    margin-left: auto;
+    font-size: var(--t-s);
+  }
+  .up {
+    color: var(--good);
+  }
+  .down {
+    color: var(--bad);
+  }
+  .chart {
+    position: relative;
+    flex: 1;
+    min-height: 9rem;
+    margin-top: var(--s-3);
+  }
+  .chart svg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    touch-action: pan-y;
+  }
+  .act-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--s-4);
   }
   .heat {
-    --cell: 1.625rem;
+    --cell: 1.125rem;
     display: grid;
     grid-template-columns: 1.5rem repeat(12, minmax(0, var(--cell)));
     gap: var(--s-1);
@@ -257,69 +337,31 @@
     background: none;
     box-shadow: none;
   }
+  .week dl {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: var(--s-1) var(--s-4);
+    margin: 0 0 var(--s-3);
+    font-size: var(--t-s);
+  }
+  .week dt {
+    color: var(--mute);
+  }
+  .week dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
   .legend {
     display: flex;
     align-items: center;
     gap: var(--s-1);
-    margin-top: var(--s-2);
     font-size: var(--t-xs);
   }
   .legend .cell {
     width: 0.75rem;
     aspect-ratio: 1;
-  }
-  @media (max-width: 600px) {
-    .heat {
-      --cell: 1.5rem;
-      gap: 0.1875rem;
-    }
-  }
-  .hero {
-    display: flex;
-    align-items: baseline;
-    gap: var(--s-4);
-    flex-wrap: wrap;
-    margin-bottom: var(--s-5);
-  }
-  .num {
-    font: 700 clamp(3rem, 8vw, 4.5rem) / 1 var(--font-head);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.02em;
-  }
-  .meta {
-    display: flex;
-    flex-direction: column;
-    gap: var(--s-1);
-  }
-  .trend {
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-  }
-  .trend small {
-    font-weight: 400;
-    color: var(--mute);
-    font-size: var(--t-s);
-  }
-  .up {
-    color: var(--good);
-  }
-  .down {
-    color: var(--bad);
-  }
-  .chart {
-    border: 1px solid var(--line);
-    border-radius: var(--r-l);
-    background: var(--panel);
-    padding: var(--s-2) 0;
-    min-height: 8rem;
-  }
-  .chart svg {
-    display: block;
-    touch-action: pan-y;
-  }
-  .pad {
-    padding: var(--s-5);
-    margin: 0;
   }
   .grid {
     stroke: var(--line);
@@ -354,40 +396,38 @@
     fill: var(--bg);
     font: 600 0.6875rem var(--font);
   }
-  .sr {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+  .scroll {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    scrollbar-width: thin;
   }
-  .tbl {
-    overflow-x: auto;
-  }
-  table:not(.sr) {
+  .scroll table {
     width: 100%;
     border-collapse: collapse;
+    font-size: var(--t-s);
     font-variant-numeric: tabular-nums;
   }
   th {
+    position: sticky;
+    top: 0;
+    background: var(--panel);
     text-align: left;
     font-weight: 600;
-    font-size: var(--t-s);
     color: var(--mute);
   }
   th,
   td {
-    padding: var(--s-3);
+    padding: var(--s-2) var(--s-2) var(--s-2) 0;
     border-bottom: 1px solid var(--line);
   }
   .n {
     text-align: right;
+    white-space: nowrap;
   }
   td a {
-    color: var(--acc);
-  }
-  .ga {
-    justify-self: end;
+    color: var(--ink);
+    text-decoration: none;
   }
   td a:hover {
     text-decoration: underline;
@@ -399,28 +439,46 @@
   }
   .games li {
     display: grid;
-    grid-template-columns: 8rem 1fr 4rem 9rem;
+    grid-template-columns: minmax(0, 1fr) 3rem auto;
     gap: var(--s-3);
-    align-items: baseline;
-    padding: var(--s-3);
+    align-items: center;
+    padding: var(--s-1) 0;
     border-bottom: 1px solid var(--line);
+    font-size: var(--t-s);
+  }
+  .gd {
+    display: block;
+    font-size: var(--t-xs);
   }
   .gdelta {
     text-align: right;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
-  @media (max-width: 600px) {
-    .games li {
-      grid-template-columns: 1fr auto;
+  /* Ab 1024px: genau eine Fensterhöhe, nur die Listen scrollen innen (DESIGN.md 5) */
+  @media (min-width: 1024px) {
+    :global(.band:has(> .rpage)) {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      box-sizing: border-box;
     }
-    .gd {
-      grid-column: 1 / -1;
-      font-size: var(--t-xs);
+    .rpage {
+      flex: 1;
     }
-    .ga {
-      grid-column: 1 / -1;
-      justify-self: start;
+    .rpage.none {
+      flex: none;
+      width: 100%;
+    }
+    .body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+    }
+    .elo,
+    .list {
+      flex: 1;
     }
   }
 </style>

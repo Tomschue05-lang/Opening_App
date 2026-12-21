@@ -22,10 +22,9 @@
     { label: 'Wiederholen', href: '#/review', enabled: true, pages: ['review'] },
     { label: 'Perfektionieren', href: '#/perfect', enabled: true, pages: ['perfect'] },
     { label: 'Puzzles', href: '#/puzzles', enabled: true, pages: ['puzzles'] },
-    { label: 'Gegen Maia', href: '#/play', enabled: true, pages: ['play'] },
+    { label: 'Gegen Maia', href: '#/play', enabled: true, pages: ['play', 'rating'] },
     { label: 'Meine Partien', href: '#/partien', enabled: true, pages: ['partien', 'analyse'] },
     { label: 'Insights', href: '#/insights', enabled: true, pages: ['insights', 'insight'] },
-    { label: 'Rating', href: '#/rating', enabled: true, pages: ['rating'] },
   ];
 
   let { extra }: { extra?: Snippet } = $props();

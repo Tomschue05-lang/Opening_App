@@ -315,9 +315,6 @@
     <h1>Meine Partien</h1>
     {#if user}<button class="btn" onclick={disconnect}>Trennen</button>{/if}
   </div>
-  <p class="sub">
-    {#if user}Deine Partien bei chess.com, ausgewertet nach Openings: wie oft gespielt, wie oft gewonnen, wo du aus dem Repertoire fällst.{:else}Verbinde dein chess.com-Konto und sieh, welche Eröffnungen in echten Partien sitzen.{/if}
-  </p>
 </header>
 
 {#if !user}

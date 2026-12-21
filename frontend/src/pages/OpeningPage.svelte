@@ -110,7 +110,6 @@
         <a class="deeper" href="#/o/{opening.id}/uebersicht">
           <span class="title">Übersicht: Konzepte und Pläne</span>
           <span class="len go">Lesen</span>
-          <span class="line">Hebel, wichtige Felder, Stärken, Schwächen, Risiken und die meistgespielten Züge mit Gewinnquoten</span>
         </a>
       </li>
     </ul>
@@ -415,6 +414,9 @@
   /* Unter-Opening: führt eine Ebene tiefer, etwas kräftiger als eine Variation */
   .list a.deeper {
     border-color: color-mix(in srgb, var(--acc) 35%, var(--line));
+  }
+  .list.guide a.deeper {
+    border-color: var(--line);
   }
   .go {
     white-space: nowrap;

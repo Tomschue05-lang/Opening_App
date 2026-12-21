@@ -192,9 +192,9 @@
 
 {#if !game || !n}
   <section class="empty">
-    <h1>Keine Partie zum Analysieren</h1>
+    <h2>Keine Partie zum Analysieren</h2>
     <p>Spiele eine Partie gegen Maia oder öffne eine aus „Meine Partien“.</p>
-    <p><a href="#/play">Gegen Maia spielen</a> · <a href="#/partien">Meine Partien</a></p>
+    <div class="go-on"><a class="btn pri" href="#/play">Gegen Maia spielen</a><a class="btn" href="#/partien">Meine Partien</a></div>
   </section>
 {:else}
   <div class="ana">
@@ -262,6 +262,8 @@
 
 <style>
   .empty { max-width: 32rem; margin: var(--s-7) auto; text-align: center; }
+  .empty p { color: var(--mute); }
+  .go-on { display: flex; justify-content: center; gap: var(--s-2); flex-wrap: wrap; }
   .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem); gap: var(--s-5); align-items: start; }
   .boardcol { min-width: 0; max-width: min(100%, calc(100vh - 11rem)); margin: 0 auto; width: 100%; }
   .head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; }
