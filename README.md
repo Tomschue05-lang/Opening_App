@@ -99,6 +99,26 @@ uv run trainer chesscom-analyze <name>
 - Optionen: `--months 12`, `--time-classes blitz,rapid`, `--jobs 4`, `--limit 100`, `--no-sync`.
 - Ergebnisse tragen eine Version (Tiefe und Formel). Ändert sie sich, wird neu gerechnet. Die Formel ist in Python und TypeScript gleich, geprüft über `frontend/src/lib/accuracy-vectors.json`.
 
+### Data-Warehouse (DuckDB)
+
+Alle Partien und Halbzüge landen zusätzlich in `data/warehouse.duckdb` (Ordner wie beim Fortschritt über
+`OPENING_TRAINER_DATA`), als Sternschema für spätere Auswertungen (Insights). Nach jedem erfolgreichen Laden unter
+„Meine Partien“ importiert die App das Konto im Hintergrund. Von Hand:
+
+```bash
+uv run trainer warehouse import               # alle chess.com-Konten im Zwischenspeicher
+uv run trainer warehouse import --user <name> # nur dieses Konto
+uv run trainer warehouse stats                # Zeilen je Tabelle, verknüpfte Konten
+```
+
+- Der Import ist idempotent: Ein zweiter Lauf ändert nichts. Rund 4.600 Partien brauchen etwa 10–15 s (ohne Engine).
+- Nur ein Prozess darf die Datei öffnen. Läuft der Server, meldet der Befehl das; dann den Server beenden oder über
+  die App laden.
+- Der lokale Nutzer hat eine feste ID in `data/local-user.json`; jede Zeile im Warehouse trägt diese `user_id`.
+- Schema, Sichten (`v_game`, `v_move`) und Entscheidungen: Docstring in `backend/opening_trainer/warehouse/__init__.py`
+  und `warehouse/migrations/`. Abfrage-Beispiel (Winrate je Opening für Blitz und Rapid):
+  `SELECT opening, color, count(*), avg(score) FROM v_game WHERE list_contains(['blitz','rapid'], time_class) GROUP BY ALL`.
+
 ## Entwicklung
 
 Zwei Terminals:

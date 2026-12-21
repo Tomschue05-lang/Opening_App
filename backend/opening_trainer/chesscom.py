@@ -334,9 +334,10 @@ def rep_families(r: RepOpening, book: Book) -> set[str]:
 def classify(game: dict, book: Book, repertoire: list[RepOpening]) -> dict:
     """Ordnet eine Partie einem Opening zu und findet Theorie-Ende und Abweichung vom Repertoire.
 
-    Rückgabe: ``opening`` {id, name, family, eco, in_repertoire}, ``theory_end`` (Index des ersten Halbzugs
-    außerhalb des Buchs oder None) und ``left_repertoire_at`` (None oder {ply, played, expected, expected_all,
-    who, variation}).
+    Rückgabe: ``opening`` {id, name, family, full_name, eco, in_repertoire}, ``theory_end`` (Index des ersten
+    Halbzugs außerhalb des Buchs oder None) und ``left_repertoire_at`` (None oder {ply, played, expected,
+    expected_all, who, variation}). ``full_name`` ist der genaueste englische Name (Buch, sonst chess.com), ``eco``
+    sein ECO-Code; beide nutzt das Warehouse (L1).
     """
     moves = game["moves"]
     side = game["side"]
@@ -364,7 +365,7 @@ def classify(game: dict, book: Book, repertoire: list[RepOpening]) -> dict:
     full, eco = "", ""
     for p in info["plies"]:
         if p["name"]:
-            full = p["name"]
+            full, eco = p["name"], p.get("eco", "")
     if not full and game.get("eco_name"):
         full, eco = game["eco_name"], game.get("eco", "")
     family = family_of(full)
@@ -398,9 +399,10 @@ def classify(game: dict, book: Book, repertoire: list[RepOpening]) -> dict:
                 "who": who,
                 "variation": options[0][1] if options else None,
             }
-        opening = {"id": r.id, "name": r.name, "family": family, "eco": eco, "in_repertoire": True}
+        opening = {"id": r.id, "name": r.name, "family": family, "full_name": full, "eco": eco, "in_repertoire": True}
     else:
-        opening = {"id": None, "name": family or "Unbekannt", "family": family, "eco": eco, "in_repertoire": False}
+        opening = {"id": None, "name": family or "Unbekannt", "family": family, "full_name": full, "eco": eco,
+                   "in_repertoire": False}
     return {"opening": opening, "theory_end": info["theory_end"], "left_repertoire_at": left}
 
 

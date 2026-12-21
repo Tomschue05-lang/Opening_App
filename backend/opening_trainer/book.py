@@ -166,7 +166,7 @@ class Book:
         board = chess.Board()
         plies = []
         theory_end = None
-        name = ""
+        name, eco = "", ""
         for i, san in enumerate(moves):
             try:
                 board.push_san(san)
@@ -174,12 +174,12 @@ class Book:
                 raise ValueError(f"Illegaler Zug {i + 1}: {san}") from e
             hit = self._lookup(epd_of(board))
             if hit is None:
-                name = ""
+                name, eco = "", ""
                 if theory_end is None:
                     theory_end = i
-                plies.append({"in_book": False, "in_repertoire": False, "name": ""})
+                plies.append({"in_book": False, "in_repertoire": False, "name": "", "eco": ""})
                 continue
             if hit["name"]:
-                name = hit["name"]
-            plies.append({"in_book": True, "in_repertoire": hit["in_repertoire"], "name": name})
+                name, eco = hit["name"], hit["eco"]
+            plies.append({"in_book": True, "in_repertoire": hit["in_repertoire"], "name": name, "eco": eco})
         return {"plies": plies, "theory_end": theory_end}

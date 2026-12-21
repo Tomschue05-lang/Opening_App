@@ -18,6 +18,8 @@ from pydantic import BaseModel, Field
 
 from . import accuracy as acc_store
 from . import chesscom, chesscom_cache, custom_lines, llm, maia, progress_store, security
+from . import warehouse
+from .warehouse import importer as wh_importer
 from .book import Book
 from .cache import ContentCache
 from .content import build_tree
@@ -275,8 +277,11 @@ def create_app(
         }
 
     @app.post("/api/chesscom/{user}/sync")
-    def chesscom_sync(user: str, req: SyncRequest | None = None):
-        """Lädt fehlende Monate. Antwort: NDJSON-Stream, eine JSON-Zeile je Ereignis."""
+    def chesscom_sync(user: str, tasks: BackgroundTasks, req: SyncRequest | None = None):
+        """Lädt fehlende Monate. Antwort: NDJSON-Stream, eine JSON-Zeile je Ereignis.
+
+        Nach erfolgreichem Sync übernimmt ein Hintergrund-Task die Partien ins Warehouse (L1); er läuft erst nach
+        dem Ende der Antwort, und ein Fehler dort lässt den Sync nicht scheitern (nur Log)."""
         req = req or SyncRequest()
         cc_user(user)
         cc_classes(req.time_classes)
@@ -303,8 +308,17 @@ def create_app(
                 yield line({"type": "progress", "month": month, "index": i, "total": total,
                             "cached": cached, "games": len(raw)})
             yield line({"type": "done", "total": total, "games": games})
+            synced.set()
             threading.Thread(target=cc_cache.warm, args=(user,), daemon=True).start()
 
+        synced = threading.Event()
+        wh_path = warehouse.default_path()  # jetzt auflösen, nicht erst im Hintergrund
+
+        def to_warehouse():
+            if synced.is_set():
+                wh_importer.import_after_sync(user, cc_cache, wh_path)
+
+        tasks.add_task(to_warehouse)
         return StreamingResponse(stream(), media_type="application/x-ndjson")
 
     def cc_send(request: Request, etag: str, build) -> Response:

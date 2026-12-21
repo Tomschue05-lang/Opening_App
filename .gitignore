@@ -18,3 +18,7 @@ data/progress.json.tmp
 
 # Eigene Übungslinien aus „Meine Partien“ (I6)
 data/eigene-linien/
+
+# Data-Warehouse (L1): DuckDB-Datei mit WAL, lokale Nutzer-ID
+data/warehouse.duckdb*
+data/local-user.json
