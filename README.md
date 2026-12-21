@@ -99,6 +99,21 @@ uv run trainer chesscom-analyze <name>
 - Optionen: `--months 12`, `--time-classes blitz,rapid`, `--jobs 4`, `--limit 100`, `--no-sync`.
 - Ergebnisse tragen eine Version (Tiefe und Formel). Ändert sie sich, wird neu gerechnet. Die Formel ist in Python und TypeScript gleich, geprüft über `frontend/src/lib/accuracy-vectors.json`.
 
+## Docker
+
+Image bauen und starten (Fortschritt und eigene Linien liegen im Volume `/data`):
+
+```bash
+docker build -t opening-trainer .
+docker run --rm -p 8000:8000 -v opening-trainer-data:/data opening-trainer
+```
+
+Hinter einem eigenen Hostnamen (Reverse Proxy, Server) den Namen erlauben, sonst antwortet der Host-Schutz mit 400:
+`-e TRAINER_ALLOWED_HOSTS=trainer.example.org` (kommagetrennt, nur Hostnamen ohne Port, `*` erlaubt alle).
+Weitere Umgebungsvariablen: `OPENING_TRAINER_DATA` (Standard im Image `/data`), `ANTHROPIC_API_KEY` für den KI-Chat.
+
+Das Image enthält kein Node und kein PyTorch: Die Analyse läuft im Browser, „Gegen Maia spielen“ und die serverseitige Genauigkeitsanalyse (`accuracy.py`) sind darin nicht verfügbar. Die CI (`.github/workflows/docker.yml`) baut das Image, scannt es mit Trivy (HIGH/CRITICAL mit Fix blockieren), legt ein SBOM ab und pusht auf `main` nach `ghcr.io`.
+
 ## Entwicklung
 
 Zwei Terminals:
