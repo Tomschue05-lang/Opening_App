@@ -46,12 +46,13 @@ def test_nonsense_leaves_book_early(client):
 
 def test_every_repertoire_position_is_book(book):
     count = 0
-    for o in load_all(CONTENT_DIR, []).values():
-        for v in o.variations:
-            for m in v.moves:
-                hit = book.lookup(epd_of(chess.Board(m.fen_before)))
-                assert hit is not None and hit["in_repertoire"], f"{o.id}/{v.id} Zug {m.ply}"
-                count += 1
+    with book.frozen():  # Dateien nur einmal prüfen statt bei jeder Abfrage (K9)
+        for o in load_all(CONTENT_DIR, []).values():
+            for v in o.variations:
+                for m in v.moves:
+                    hit = book.lookup(epd_of(chess.Board(m.fen_before)))
+                    assert hit is not None and hit["in_repertoire"], f"{o.id}/{v.id} Zug {m.ply}"
+                    count += 1
     assert count > 100
 
 
