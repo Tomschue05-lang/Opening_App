@@ -1,0 +1,67 @@
+"""Auswertungen über das Warehouse (Task L3): ``/api/insights/...``.
+
+Der Nutzer kommt aus ``users.current_user``. Filter werden hier validiert (Whitelists, Datumsformat, Höchstzahl),
+die Abfragen stehen in ``warehouse/queries.py``. Gibt es noch kein Warehouse (nichts importiert), sind die Listen leer.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from typing import Annotated, Literal
+
+from fastapi import APIRouter, Depends, HTTPException, Query
+
+from .warehouse import WarehouseLocked, get_warehouse, queries, users
+
+router = APIRouter(prefix="/api/insights", tags=["insights"])
+
+TimeClass = Literal["bullet", "blitz", "rapid", "daily"]
+Account = Annotated[str, Query(min_length=1, max_length=80, pattern=r"^[A-Za-z0-9_:.\-]+$")]
+
+
+def filters(
+    time_class: Annotated[list[TimeClass] | None, Query(max_length=4)] = None,
+    from_: Annotated[date | None, Query(alias="from")] = None,
+    to: Annotated[date | None, Query()] = None,
+    color: Literal["w", "b"] | None = None,
+    account: Annotated[list[Account] | None, Query(max_length=20)] = None,
+) -> queries.Filters:
+    if from_ and to and from_ > to:
+        raise HTTPException(422, "„from“ liegt nach „to“")
+    return queries.Filters(tuple(dict.fromkeys(time_class or ())), from_, to, color,
+                           tuple(dict.fromkeys(account or ())))
+
+
+def _run(fn, f: queries.Filters, user: users.User):
+    """Führt ``fn(cursor, user_id)`` aus; ohne Warehouse-Datei (nichts importiert) ``None``."""
+    wh = get_warehouse()
+    if not wh.path.exists():
+        return None
+    try:
+        with wh.cursor() as cur:
+            return fn(cur, user.user_id)
+    except WarehouseLocked as e:
+        raise HTTPException(503, str(e)) from e
+
+
+@router.get("/openings")
+def get_openings(
+    f: Annotated[queries.Filters, Depends(filters)],
+    user: Annotated[users.User, Depends(users.current_user)],
+):
+    res = _run(lambda cur, uid: (queries.totals(cur, uid, f), queries.openings(cur, uid, f)), f, user)
+    total, rows = res or ({"games": 0, "wins": 0, "draws": 0, "losses": 0, "score": None}, [])
+    return {"filters": f.as_json(), "total": total, "openings": rows}
+
+
+@router.get("/winrate")
+def get_winrate(
+    by: Literal["elo_diff", "hour", "weekday", "length"],
+    f: Annotated[queries.Filters, Depends(filters)],
+    user: Annotated[users.User, Depends(users.current_user)],
+):
+    rows = _run(lambda cur, uid: queries.winrate(cur, uid, f, by), f, user)
+    if rows is None:
+        rows = [{"key": k, "label": lb, "games": 0, "wins": 0, "draws": 0, "losses": 0, "score": None}
+                for k, lb in queries.dimension(by)[1]]
+    return {"by": by, "filters": f.as_json(), "buckets": rows}
