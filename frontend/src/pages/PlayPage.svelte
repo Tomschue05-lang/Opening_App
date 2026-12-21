@@ -417,7 +417,10 @@
 
       <section class="opts" aria-label="Einstellungen">
         <div class="optlist">
-          <h2 class="rep-h">Partie</h2>
+          <div class="opts-head">
+            <h2 class="rep-h">Partie</h2>
+            <a class="btn sm" href="#/rating">Mein Rating</a>
+          </div>
           <div class="opt">
             <h2>Deine Seite</h2>
             <PillTabs full size="m" label="Seite" bind:value={side} options={[{ value: 'w', label: 'Weiß' }, { value: 'b', label: 'Schwarz' }, { value: 'r', label: 'Zufall' }]} />
@@ -595,6 +598,12 @@
   }
   .opts .rep-h {
     margin: 0;
+  }
+  .opts-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
   }
   /* Lange Opening-Namen umbrechen statt abschneiden */
   .rep :global(.pane .name) {
