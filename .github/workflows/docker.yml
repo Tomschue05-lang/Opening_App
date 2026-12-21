@@ -12,8 +12,7 @@ concurrency:
 permissions:
   contents: read
 
-env:
-  IMAGE: ghcr.io/${{ github.repository }}
+# Der Image-Name wird im Push-Job aus github.repository in Kleinbuchstaben gebildet (ghcr.io verlangt das).
 
 jobs:
   build-scan:
@@ -108,6 +107,11 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Image-Name in Kleinbuchstaben
+        env:
+          REPO: ${{ github.repository }}
+        run: echo "IMAGE=ghcr.io/${REPO,,}" >> "$GITHUB_ENV"
 
       - name: Image bauen und nach ghcr.io pushen
         uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
