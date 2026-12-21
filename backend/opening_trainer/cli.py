@@ -1,7 +1,8 @@
 """Kommandozeile: ``trainer`` startet die App, ``trainer validate`` prüft die Inhalte,
 ``trainer chesscom-analyze <name>`` analysiert alle chess.com-Partien einmal (I1),
 ``trainer warehouse import|stats`` füllt bzw. zeigt das Data-Warehouse (L1),
-``trainer accounts upgrade|downgrade|current`` migriert die Konten-Datenbank (M1)."""
+``trainer accounts upgrade|downgrade|current`` migriert die Konten-Datenbank (M1),
+``trainer analyse run|status`` bewertet die Stellungen im Warehouse mit Stockfish (L4)."""
 
 from __future__ import annotations
 
@@ -321,6 +322,116 @@ def _warehouse_import_sources(args: argparse.Namespace, path) -> int:
     return 0
 
 
+def _fmt_secs(s: float | None) -> str:
+    if s is None:
+        return "unbekannt"
+    s = int(s)
+    return f"{s // 3600} h {s % 3600 // 60} min" if s >= 3600 else f"{s // 60} min {s % 60} s"
+
+
+def _analyse_status(wh, user, queue, spec, err, processes) -> int:
+    from .warehouse import analysis as an
+
+    scope = an.get_scope(user.user_id)
+    st = an.status(wh, user.user_id, scope, spec, queue.latest(an.JOB_KIND, str(user.user_id)), processes,
+                   engine_error=err)
+    g, p = st["games"], st["positions"]
+    print(f"Umfang: {scope}, Job: {st['state']}")
+    print(f"Engine: {spec.name + ', ' + str(processes) + ' Prozesse' if spec else err}")
+    print(f"Partien: {g['analysed']}/{g['total']} fertig (Durchgang 1: {g['pass1']}, Durchgang 2: {g['pass2']})")
+    print(f"Stellungen: {p['evaluated']}/{p['total']} bewertet, {p['critical']} kritische genauer")
+    print(f"Restzeit (geschätzt): {_fmt_secs(st['eta_seconds'])}")
+    return 0
+
+
+def _analyse_run(args, wh, user, queue, spec, processes) -> int:
+    from .warehouse import analysis as an
+
+    scope = args.scope or an.get_scope(user.user_id)
+    if args.scope:
+        an.set_scope(user.user_id, args.scope)
+    payload = {"scope": scope, **({"limit": args.max} if args.max else {})}
+    job, _ = queue.enqueue(an.JOB_KIND, str(user.user_id), payload)
+    print(f"Analyse: {spec.name}, {processes} Prozesse, Umfang {scope}"
+          f"{f', höchstens {args.max} Partien' if args.max else ''} (Job {job.id})")
+    print(f"Versionen: {spec.version(*an.PASS1)} / {spec.version(*an.PASS2)}")
+    worker = an.AnalysisWorker(wh, queue, spec, processes=processes)
+    totals = {1: [0, 0, 0, 0.0], 2: [0, 0, 0, 0.0]}  # Partien, Stellungen, neu gerechnet, Sekunden
+
+    def on_chunk(r: an.ChunkResult) -> None:
+        if not r.pass_no:
+            return
+        t = totals[r.pass_no]
+        t[0] += r.games
+        t[1] += r.positions
+        t[2] += r.computed
+        t[3] += r.seconds
+        rate = r.computed / r.seconds if r.seconds else 0
+        print(f"  Durchgang {r.pass_no}: {r.games} Partien, {r.positions} Stellungen, {r.computed} neu gerechnet "
+              f"in {r.seconds:.1f} s ({rate:.1f}/s)", flush=True)
+
+    worker.on_chunk = on_chunk
+    start = time.monotonic()
+    try:
+        worker.run()
+    except KeyboardInterrupt:
+        print("\nAbgebrochen; der nächste Lauf setzt fort.", file=sys.stderr)
+        return 130
+    finally:
+        worker.close()
+    took = time.monotonic() - start
+    for n, (games, pos, comp, secs) in totals.items():
+        if games:
+            print(f"Durchgang {n}: {games} Partien, {pos} Stellungen, {comp} neu in {secs:.1f} s"
+                  f" ({comp / secs if secs else 0:.1f} Stellungen/s)")
+    print(f"Fertig in {_fmt_secs(took)}.")
+    return 0
+
+
+def cmd_analyse(args: argparse.Namespace) -> int:
+    """Analyse-Worker (L4) im Vordergrund oder Stand anzeigen; lokaler Nutzer."""
+    from . import jobs
+    from .warehouse import WarehouseError, default_path, get_warehouse
+    from .warehouse import analysis as an
+    from .warehouse import engine as eng
+    from .warehouse import users as wh_users
+
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
+    path = default_path()
+    if not path.exists():
+        print(f"Noch kein Warehouse in {path}. Zuerst `uv run trainer warehouse import` ausführen.")
+        return 0 if args.an_cmd == "status" else 1
+    user = wh_users.local_user()
+    queue = jobs.get_queue()
+    try:
+        wh = get_warehouse(path).open()
+    except WarehouseError as e:
+        print(e, file=sys.stderr)
+        job = queue.latest(an.JOB_KIND, str(user.user_id))
+        if job:
+            print(f"Job: {job.status}, {job.progress or {}}", file=sys.stderr)
+        print("Läuft der Server, rechnet er selbst: in der App starten oder POST /api/analysis/start.",
+              file=sys.stderr)
+        return 1
+    spec = None
+    err = None
+    try:
+        spec = eng.detect()
+    except eng.EngineUnavailable as e:
+        err = str(e)
+    processes = args.jobs if getattr(args, "jobs", 0) else eng.default_processes()
+
+    if args.an_cmd == "status":
+        return _analyse_status(wh, user, queue, spec, err, processes)
+
+    if spec is None:
+        print(err, file=sys.stderr)
+        return 1
+    return _analyse_run(args, wh, user, queue, spec, processes)
+
+
 def main() -> None:
     p = argparse.ArgumentParser(prog="trainer", description="Schach-Opening-Trainer")
     sub = p.add_subparsers(dest="cmd")
@@ -358,7 +469,14 @@ def main() -> None:
     acs.add_parser("upgrade", help="Schema auf den neuesten Stand").add_argument("revision", nargs="?", default="head")
     acs.add_parser("downgrade", help="Schema zurück").add_argument("revision", nargs="?", default="-1")
     acs.add_parser("current", help="aktuelle Revision zeigen")
+    an = sub.add_parser("analyse", help="Stellungen im Warehouse mit Stockfish bewerten (L4)")
+    ans = an.add_subparsers(dest="an_cmd", required=True)
+    ar = ans.add_parser("run", help="Analyse im Vordergrund rechnen (setzt fort, wo der letzte Lauf aufhörte)")
+    ar.add_argument("--max", type=int, default=0, help="nur die neuesten N Partien des Umfangs")
+    ar.add_argument("--scope", choices=["latest500", "all"], help="Umfang speichern: neueste 500 (Standard) oder alle")
+    ar.add_argument("--jobs", type=int, default=0, help="Engine-Prozesse (Standard: Kerne - 2, höchstens 8)")
+    ans.add_parser("status", help="Stand der Analyse")
     args = p.parse_args()
     cmds = {"validate": cmd_validate, "stats": cmd_stats, "book": cmd_book, "chesscom-analyze": cmd_chesscom_analyze,
-            "warehouse": cmd_warehouse, "accounts": cmd_accounts}
+            "warehouse": cmd_warehouse, "accounts": cmd_accounts, "analyse": cmd_analyse}
     sys.exit(cmds.get(args.cmd, cmd_serve)(args))

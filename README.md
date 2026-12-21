@@ -136,6 +136,26 @@ uv run trainer warehouse import --pgn datei.pgn --player <name> # PGN-Upload (h�
   und `warehouse/migrations/`. Abfrage-Beispiel (Winrate je Opening für Blitz und Rapid):
   `SELECT opening, color, count(*), avg(score) FROM v_game WHERE list_contains(['blitz','rapid'], time_class) GROUP BY ALL`.
 
+### Analyse mit Stockfish (L4)
+
+Der Analyse-Worker bewertet alle Stellungen der Partien im Warehouse (Durchgang 1: Tiefe 12, MultiPV 2) und danach
+die kritischen Stellungen genauer (Durchgang 2: Tiefe 18, MultiPV 3), neueste Partien zuerst, Umfang „neueste 500“
+(Standard) oder „alle“. Ergebnisse stehen in `fact_eval` (über Nutzer geteilt) und je Partie in `fact_analysis_game`.
+
+```bash
+uv run trainer analyse run [--max N] [--scope latest500|all] [--jobs K]  # im Vordergrund; setzt nach Abbruch fort
+uv run trainer analyse status                                           # Partien, Stellungen, Restzeit, Engine
+```
+
+- **Engine:** natives Stockfish aus `OPENING_TRAINER_STOCKFISH` (Pfad zur Datei) oder `stockfish` im `PATH`; sonst die
+  WASM-Datei des Frontends über Node (langsamer, eigene Version, nie mit nativen Werten gemischt).
+  Je Prozess 1 Thread und 32 MB Hash, Kerne − 2 Prozesse (höchstens 8).
+- **Im Server:** `POST /api/analysis/start` (Body `{"scope": "all"}` optional) startet einen Worker-Thread im Server;
+  `GET /api/analysis/status` zeigt den Stand. Wartende Jobs laufen nach einem Neustart weiter
+  (`OPENING_TRAINER_ANALYSIS_WORKER=off` schaltet das ab). Die Warteschlange liegt in `data/jobs.sqlite`
+  (`OPENING_TRAINER_JOBS_URL` für Postgres).
+- Wie beim Import: Läuft der Server, kann `trainer analyse run` das Warehouse nicht öffnen; dann über die App starten.
+
 ## Lokal oder Server (`OPENING_TRAINER_MODE`)
 
 - `local` (Standard): ohne Login, ein automatischer lokaler Nutzer (ID aus `data/local-user.json`); startet nur auf

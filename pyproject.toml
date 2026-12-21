@@ -47,6 +47,7 @@ override-dependencies = ["chess>=2"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["engine: rechnet mit echtem Stockfish (nativ oder WASM über Node), sonst übersprungen"]
 
 [tool.coverage.run]
 source = ["opening_trainer"]

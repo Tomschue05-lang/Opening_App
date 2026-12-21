@@ -13,3 +13,6 @@ def _isolated_data(tmp_path, monkeypatch):
     db = sys.modules.get("opening_trainer.warehouse.db")
     if db is not None:
         db.close_all()  # DuckDB-Dateien der Tests schließen (Warehouse, L1)
+    jobs = sys.modules.get("opening_trainer.jobs")
+    if jobs is not None:
+        jobs.close_all()  # Warteschlangen der Tests schließen (P3)

@@ -47,7 +47,10 @@ Thread nimmt einen eigenen Cursor, Schreiben läuft nacheinander in Transaktione
 Module: ``db`` (Verbindung, Migrationen), ``users`` (lokaler Nutzer, Konten), ``moves`` (Halbzüge aus dem PGN),
 ``importer`` (Import aus dem chess.com-Zwischenspeicher); ab L2 ``ingest`` (gemeinsamer Import für PGN-Quellen),
 ``lichess`` (NDJSON-Abruf, Cursor, 429), ``pgn_upload`` (Limits, Inhalts-Hash) und ``api`` (Router
-``/api/warehouse/…``). Zeitklassen der Quellen: Migration ``0003_lichess_upload.sql``.
+``/api/warehouse/…``). Zeitklassen der Quellen: Migration ``0003_lichess_upload.sql``. Ab L4 ``engine`` (Stockfish
+nativ oder WASM), ``analysis`` (Worker, kritische Stellungen, Status, Browser-Beiträge) und ``analysis_api``
+(``/api/analysis/…``); Tabellen ``fact_eval_contrib`` und ``fact_analysis_game`` in ``0004_analysis.sql``, die
+Warteschlange in ``opening_trainer.jobs`` (SQLite/Postgres, nicht DuckDB).
 """
 
 from .db import Warehouse, WarehouseError, WarehouseLocked, close_all, default_path, get_warehouse

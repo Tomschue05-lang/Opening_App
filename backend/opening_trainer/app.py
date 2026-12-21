@@ -22,6 +22,7 @@ from . import chesscom, chesscom_cache, custom_lines, llm, maia, progress_store,
 from . import insights_api, warehouse
 from .accounts import api as accounts_api
 from .accounts import config as accounts_config
+from .warehouse import analysis_api
 from .warehouse import api as wh_api
 from .warehouse import importer as wh_importer
 from .warehouse import users as wh_users
@@ -153,7 +154,9 @@ def create_app(
                 cc_cache.warm(u)
 
         threading.Thread(target=warm_all, daemon=True, name="chesscom-warm").start()
+        analysis_api.resume()  # L4: wartende Analyse-Jobs nach einem Neustart fortsetzen
         yield
+        analysis_api.shutdown()
 
     docs = security.docs_enabled()  # O3: Schnittstellen-Doku nur per TRAINER_DOCS=1
     # M1: im Server-Modus 401 ohne Sitzung für alle /api-Pfade außer /api/auth/* (eine Stelle für alle Router)
@@ -172,6 +175,7 @@ def create_app(
     app.include_router(progress_store.router)
     app.include_router(insights_api.router)
     app.include_router(wh_api.router)
+    app.include_router(analysis_api.router)  # L4: /api/analysis/*
     book = Book(content_dir, custom_dir=custom_dir)
     # Im Speicher gehalten; Dateiänderungen in content/ oder den eigenen Linien ändern die Signatur.
     cache = ContentCache(content_dir, custom_dir)
