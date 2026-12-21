@@ -11,7 +11,7 @@ from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 
-from .warehouse import WarehouseLocked, get_warehouse, move_classes, queries, users
+from .warehouse import WarehouseLocked, get_warehouse, move_classes, queries, tactic_facts, users
 
 router = APIRouter(prefix="/api/insights", tags=["insights"])
 
@@ -92,4 +92,22 @@ def get_move_classes(
         empty = dict.fromkeys(move_classes.cl.CLASSES, 0)
         res = {"rule_version": move_classes.cl.CLASSIFY_VERSION, "games": 0, "moves": {"me": 0, "opponent": 0},
                "me": empty, "opponent": dict(empty)}
+    return {"filters": f.as_json(), **res}
+
+
+@router.get("/tactics")
+def get_tactics(
+    f: Annotated[queries.Filters, Depends(filters)],
+    user: Annotated[users.User, Depends(users.current_user)],
+):
+    """Taktik-Motive (L6) je Motiv und Richtung (verpasst/zugelassen), eigene und gegnerische Züge, mit Filtern."""
+    res = _run(lambda cur, uid: tactic_facts.counts(cur, uid, f), f, user)
+    if res is None:
+        tc = tactic_facts.tc
+
+        def empty():
+            return {k: dict.fromkeys(tc.MOTIFS, 0) for k in tc.KINDS}
+
+        res = {"rule_version": tc.TACTICS_VERSION, "motifs": list(tc.MOTIFS), "games": 0, "me": empty(),
+               "opponent": empty(), "exploited": dict.fromkeys(tc.MOTIFS, 0), "per_100_games": None}
     return {"filters": f.as_json(), **res}

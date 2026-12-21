@@ -6,6 +6,8 @@
   (einer je Nutzer), Worker starten. 202 mit dem Status.
 - ``GET  /api/analysis/game/{game_key}/moves``: Zugklasse je Halbzug einer eigenen Partie (L5); fremde oder
   unbekannte Partien 404. Gespeichert vom Worker, sonst beim Abruf aus ``fact_eval`` gerechnet (``source``).
+  Je Halbzug zusätzlich ``tactics``: Taktik-Motive (L6), die der Zug verpasst oder zugelassen hat
+  (``tactics_source``, ``tactics_version``).
 - ``POST /api/analysis/contrib``: Bewertungen aus dem Browser in ``fact_eval_contrib`` (nie ``fact_eval``), mit
   Plausibilitätsprüfung und Rate je Nutzer. Lokal aus (403), im Server-Modus an (``OPENING_TRAINER_BROWSER_CONTRIB``).
 
@@ -30,6 +32,7 @@ from .. import jobs as jobs_mod
 from . import analysis as an
 from . import engine as eng_mod
 from . import move_classes as mc
+from . import tactic_facts as tf
 from .db import WarehouseError, get_warehouse
 from .users import User, current_user
 
@@ -117,8 +120,9 @@ def resume() -> None:
 
 
 def _enqueue_reclassify(q: jobs_mod.JobQueue) -> None:
-    """L5: Haben sich Regeln (``CLASSIFY_VERSION``) geändert, für jeden betroffenen Nutzer einen Job anlegen; der
-    Worker klassifiziert dann ohne Engine neu. Ohne Engine oder Warehouse-Datei passiert nichts."""
+    """L5/L6: Haben sich Regeln (``CLASSIFY_VERSION``, ``TACTICS_VERSION``) geändert, für jeden betroffenen Nutzer
+    einen Job anlegen; der Worker klassifiziert bzw. sucht dann ohne Engine neu. Ohne Engine oder Warehouse-Datei
+    passiert nichts."""
     try:
         spec, _ = engine_provider()
     except eng_mod.EngineUnavailable:
@@ -126,8 +130,9 @@ def _enqueue_reclassify(q: jobs_mod.JobQueue) -> None:
     wh = get_warehouse()
     if not wh.path.exists():
         return
+    v1, v2 = spec.version(*an.PASS1), spec.version(*an.PASS2)
     with wh.cursor() as cur:
-        stale = mc.users_pending(cur, spec.version(*an.PASS1), spec.version(*an.PASS2))
+        stale = dict.fromkeys(mc.users_pending(cur, v1, v2) + tf.users_pending(cur, v1, v2))
     for user_id in stale:
         q.enqueue(an.JOB_KIND, user_id, {"scope": an.get_scope(user_id)})
 
@@ -214,6 +219,12 @@ def analysis_game_moves(user: CurrentUser,
     try:
         with wh.cursor() as cur:
             res = mc.game_classes(cur, user.user_id, game_key, v1, v2)
+            if res is not None:  # L6: Motive je Halbzug
+                source, by_ply = tf.game_tactics(cur, user.user_id, game_key, v1, v2)
+                res["tactics_version"] = tf.tc.TACTICS_VERSION
+                res["tactics_source"] = source
+                for m in res["moves"]:
+                    m["tactics"] = by_ply.get(m["ply"], [])
     except WarehouseError as e:
         raise HTTPException(503, str(e)) from e
     if res is None:

@@ -14,6 +14,8 @@
   hat (lokal der Server, sonst der Befehl ``trainer analyse run``). Rechnen läuft außerhalb der Transaktion.
 - **Zugklassen (L5):** nach Durchgang 2 einer Partie in derselben Transaktion (``move_classes``); ändert sich
   ``classify.CLASSIFY_VERSION`` oder die Engine, rechnet ein Paket „Durchgang 3“ die Klassen ohne Engine neu.
+- **Taktik-Motive (L6):** gleich mit den Zugklassen (``tactic_facts.classify_and_detect``); ändert sich
+  ``tactics.TACTICS_VERSION``, rechnet Durchgang 3 Klassen und Motive ohne Engine neu.
 - **Browser-Beiträge** (``check_contrib``/``save_contrib``) landen nur in ``fact_eval_contrib``, nie in
   ``fact_eval``.
 """
@@ -445,10 +447,12 @@ class AnalysisWorker:
         uid = uuid.UUID(job.user_id)
         limit = scope_limit(str(job.payload.get("scope") or DEFAULT_SCOPE), job.payload.get("limit"))
         from . import move_classes as mc  # L5; spät importiert (classify importiert dieses Modul)
+        from . import tactic_facts as tf  # L6, ebenso
 
         with self.wh.cursor() as cur:
-            # zuerst veraltete Zugklassen (Regel- oder Engine-Version geändert): billig, ohne Engine
-            games = mc.pending_games(cur, uid, limit, self.v1, self.v2, n=CLASSIFY_CHUNK)
+            # zuerst veraltete Zugklassen oder Motive (Regel- oder Engine-Version geändert): billig, ohne Engine
+            games = mc.pending_games(cur, uid, limit, self.v1, self.v2, n=CLASSIFY_CHUNK) or tf.pending_games(
+                cur, uid, limit, self.v1, self.v2, n=CLASSIFY_CHUNK)
             pass_no = 3
             if not games:
                 pass_no = 1
@@ -465,14 +469,15 @@ class AnalysisWorker:
             positions, computed = self._pass2(uid, games, job.id)
         else:
             with self.wh.transaction() as cur:
-                positions, computed = mc.classify_and_write(cur, uid, games, self.v1, self.v2), 0
+                positions, computed = tf.classify_and_detect(cur, uid, games, self.v1, self.v2), 0
         took = time.monotonic() - t0
         if pass_no in (1, 2):
             self.rates.update(pass_no, computed, took)
         with self.wh.cursor() as cur:
             more = bool(pending_games(cur, uid, limit, 1, self.v1, n=1)
                         or pending_games(cur, uid, limit, 2, self.v2, need_version=self.v1, n=1)
-                        or mc.pending_games(cur, uid, limit, self.v1, self.v2, n=1))
+                        or mc.pending_games(cur, uid, limit, self.v1, self.v2, n=1)
+                        or tf.pending_games(cur, uid, limit, self.v1, self.v2, n=1))
         res = ChunkResult(job.user_id, pass_no, len(games), positions, computed, took, more)
         self.current = res
         return res
@@ -524,11 +529,12 @@ class AnalysisWorker:
                    for gk, hs in crit_per_game.items()]
         if not self.queue.heartbeat(job_id, self.owner, lease_s=LEASE_S):
             raise LostLease()
-        from . import move_classes as mc
+        from . import tactic_facts as tf
 
         with self.wh.transaction() as cur:
             write_results(cur, self.v2, results, markers)
-            mc.classify_and_write(cur, uid, games, self.v1, self.v2)  # L5: Zugklassen gleich mit, gleiche Transaktion
+            # L5/L6: Zugklassen und Taktik-Motive gleich mit, gleiche Transaktion
+            tf.classify_and_detect(cur, uid, games, self.v1, self.v2)
         return sum(len(h) for h in crit_per_game.values()), len(results)
 
 
