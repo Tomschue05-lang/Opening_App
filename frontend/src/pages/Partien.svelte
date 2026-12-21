@@ -502,7 +502,7 @@
 <style>
   .connect {
     max-width: 30rem;
-    padding: 1.25rem;
+    padding: var(--s-4);
     border: 1px solid var(--line);
     border-radius: var(--r-l);
     background: var(--panel);
@@ -510,22 +510,25 @@
   .connect label {
     display: block;
     font-weight: 600;
-    margin-bottom: 0.5rem;
+    margin-bottom: var(--s-2);
   }
   .line {
     display: flex;
-    gap: 0.625rem;
+    gap: var(--s-2);
   }
   input {
     flex: 1;
     min-width: 0;
-    height: 2.75rem;
-    padding: 0 1.125rem;
+    height: var(--ctl-m);
+    padding: 0 var(--s-4);
     border: 1px solid var(--line);
     border-radius: var(--r-pill);
     background: var(--bg);
     color: var(--ink);
-    font: inherit;
+    font: 500 var(--t-base) var(--font);
+    transition:
+      border-color var(--dur-1) var(--ease-out),
+      box-shadow var(--dur-1) var(--ease-out);
   }
   input:focus {
     outline: none;
@@ -533,7 +536,7 @@
     box-shadow: var(--ring-acc);
   }
   .hint {
-    margin: 0.625rem 0 0;
+    margin: var(--s-3) 0 0;
     font-size: var(--t-s);
     color: var(--mute);
   }
@@ -544,8 +547,8 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.75rem 1rem;
-    margin-bottom: 1.25rem;
+    gap: var(--s-3) var(--s-4);
+    margin-bottom: var(--s-4);
   }
   .acct {
     margin-right: auto;
@@ -553,14 +556,14 @@
   .progress {
     display: flex;
     align-items: center;
-    gap: 0.625rem;
+    gap: var(--s-2);
     color: var(--mute);
-    margin: 0.75rem 0;
+    margin: var(--s-3) 0;
   }
   .spin {
     width: 0.875rem;
     height: 0.875rem;
-    border: 2px solid var(--line);
+    border: 0.125rem solid var(--line);
     border-top-color: var(--acc);
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
@@ -583,7 +586,7 @@
     display: block;
   }
   .progress.quiet {
-    font-size: 0.875rem;
+    font-size: var(--t-s);
   }
   .progress.weak a {
     color: var(--acc);
@@ -592,14 +595,14 @@
   .stats {
     display: grid;
     grid-template-columns: 1fr 2fr 1fr 1fr;
-    gap: 0.75rem;
-    margin-bottom: 1.5rem;
+    gap: var(--s-3);
+    margin-bottom: var(--s-5);
   }
   .stat {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
-    padding: 1rem 1.125rem;
+    gap: var(--s-1);
+    padding: var(--s-4);
     border: 1px solid var(--line);
     border-radius: var(--r-l);
     background: var(--panel);
@@ -615,7 +618,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.25rem 0.5rem;
+    gap: var(--s-1) var(--s-2);
     font-size: var(--t-xs);
     color: var(--mute);
   }
@@ -645,7 +648,7 @@
     border-radius: var(--r-xs);
     overflow: hidden;
     background: var(--line);
-    margin: 0.375rem 0;
+    margin: var(--s-2) 0;
   }
   .wdl i {
     height: 100%;
@@ -654,7 +657,7 @@
     border-left: 1px solid var(--panel);
   }
   h2 {
-    margin: 2rem 0 0.75rem;
+    margin: var(--s-5) 0 var(--s-3);
   }
   .table-wrap {
     border: 1px solid var(--line);
@@ -670,7 +673,7 @@
   th,
   td {
     text-align: left;
-    padding: 0.625rem 0.875rem;
+    padding: var(--s-3) var(--s-4);
     border-bottom: 1px solid var(--line);
     vertical-align: middle;
   }
@@ -698,7 +701,7 @@
     font-size: var(--t-xs);
   }
   small {
-    margin-left: 0.375rem;
+    margin-left: var(--s-2);
     color: var(--mute);
     font-size: var(--t-xs);
   }
@@ -708,7 +711,7 @@
   .name {
     display: flex;
     align-items: center;
-    gap: 0.625rem;
+    gap: var(--s-3);
     min-width: 11rem;
   }
   td.name {
@@ -718,13 +721,13 @@
     vertical-align: middle;
   }
   .name :global(.dot) {
-    margin-right: 0.625rem;
+    margin-right: var(--s-3);
     vertical-align: middle;
   }
   .wq {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--s-2);
     min-width: 9rem;
   }
   .wq small {
@@ -738,7 +741,7 @@
   .yes {
     color: var(--acc);
     font-weight: 600;
-    margin-right: 0.5rem;
+    margin-right: var(--s-2);
   }
   .suggest {
     color: var(--warn);
@@ -759,8 +762,8 @@
     display: grid;
     grid-template-columns: 6rem 1fr 4.5rem 3rem auto;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.625rem 0.875rem;
+    gap: var(--s-3);
+    padding: var(--s-3) var(--s-4);
     border-bottom: 1px solid var(--line);
   }
   .devs li:last-child {
@@ -780,7 +783,7 @@
   .acts {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: var(--s-2);
     justify-content: flex-end;
   }
   .lerr {
@@ -809,16 +812,16 @@
     white-space: nowrap;
   }
   .links .link {
-    margin-left: 0.875rem;
+    margin-left: var(--s-4);
   }
   .more {
     text-align: center;
-    margin: 1rem 0 0;
+    margin: var(--s-4) 0 0;
   }
   .empty {
     text-align: center;
     color: var(--mute);
-    padding: 2rem 0;
+    padding: var(--s-6) 0;
   }
   @media (max-width: 960px) {
     .stats {
@@ -832,6 +835,9 @@
   @media (max-width: 760px) {
     .line {
       flex-direction: column;
+    }
+    input {
+      flex: none; /* in der Spalte sonst auf 0 Höhe zusammengedrückt */
     }
     .table-wrap {
       border: 0;
@@ -849,9 +855,9 @@
     tr {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.25rem 0.75rem;
-      padding: 0.75rem 0.875rem;
-      margin-bottom: 0.625rem;
+      gap: var(--s-1) var(--s-3);
+      padding: var(--s-3) var(--s-4);
+      margin-bottom: var(--s-3);
       border: 1px solid var(--line);
       border-radius: var(--r-l);
       background: var(--panel);

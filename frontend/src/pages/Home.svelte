@@ -173,7 +173,7 @@
   .home {
     display: flex;
     flex-direction: column;
-    gap: var(--s-3);
+    gap: var(--s-4);
     min-width: 0;
     min-height: 0;
   }
@@ -243,7 +243,7 @@
     color: var(--acc);
   }
   .kpi.link {
-    transition: background 0.15s;
+    transition: background-color var(--dur-1) var(--ease-out);
   }
   .kpi.link:hover,
   .kpi.link:focus-visible {
@@ -298,8 +298,8 @@
     color: inherit;
     text-decoration: none;
     transition:
-      border-color 0.15s,
-      background 0.15s;
+      border-color var(--dur-1) var(--ease-out),
+      background-color var(--dur-1) var(--ease-out);
   }
   .card:hover,
   .card:focus-visible {
@@ -331,7 +331,7 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--s-2);
-    min-height: 1rem;
+    min-height: var(--s-4);
     font-size: var(--t-xs);
     color: var(--mute);
   }
@@ -357,7 +357,7 @@
     color: var(--warn);
   }
   .bar {
-    height: 0.25rem;
+    height: var(--s-1);
     border-radius: var(--r-pill);
     background: var(--line);
     overflow: hidden;
