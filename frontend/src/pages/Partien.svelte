@@ -6,10 +6,12 @@
   import { chesscomApi, type ChesscomGame, type StoredAnalysis, type TimeClass } from '../lib/chesscom-api';
   import { partienCache } from '../lib/partien-cache';
   import { analyzeGames, clearAccuracies, getAccuracy, importAccuracies, unsavedAccuracies, type AccuracyResult } from '../lib/partien-accuracy';
-  import { aggregateOpenings, canLearn, deviations, formatDate, inRange, moveLabel, pct, practiceHref, sortRows, totals, type Deviation, type SortKey } from '../lib/partien-core';
+  import { aggregateOpenings, canLearn, deviations, formatDate, inRange, moveLabel, pct, practiceHref, sortRows, syncDue, totals, type Deviation, type SortKey } from '../lib/partien-core';
   import { bookable, bookedCount } from '../lib/partien-weak';
   import { bookPartien, progress, save } from '../lib/progress.svelte';
   import PillTabs from '../components/PillTabs.svelte';
+  import SideDot from '../components/SideDot.svelte';
+  import { openAnalysis } from '../lib/analysis-game';
 
   const KEY = 'opening-trainer-chesscom';
   const NAME_RE = /^[A-Za-z0-9_-]{3,25}$/;
@@ -43,7 +45,31 @@
   let accRunning = $state(false);
   let abort: AbortController | undefined;
 
-  const persist = () => localStorage.setItem(KEY, JSON.stringify({ user, months, classes }));
+  const persist = () => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ user, months, classes }));
+    } catch {
+      /* Speicher voll oder gesperrt: Einstellung gilt nur für diese Sitzung */
+    }
+  };
+  const SYNC_KEY = 'opening-trainer-chesscom-sync';
+  const lastSync = (name: string): number | undefined => {
+    try {
+      const v = JSON.parse(localStorage.getItem(SYNC_KEY) ?? '{}')[name.toLowerCase()];
+      return typeof v === 'number' ? v : undefined;
+    } catch {
+      return undefined;
+    }
+  };
+  const markSync = (name: string) => {
+    try {
+      const all = JSON.parse(localStorage.getItem(SYNC_KEY) ?? '{}');
+      all[name.toLowerCase()] = Date.now();
+      localStorage.setItem(SYNC_KEY, JSON.stringify(all));
+    } catch {
+      /* ohne Zeitstempel wird beim nächsten Laden eben wieder abgeglichen */
+    }
+  };
   const classList = (c: Classes): TimeClass[] => (c === 'standard' ? ['bullet', 'blitz', 'rapid'] : [c]);
   const nameOf = (id: string) => openings.find((o) => o.id === id)?.name ?? id;
 
@@ -85,7 +111,11 @@
     abort?.abort();
     clearAccuracies();
     if (user) partienCache.clear(user);
-    localStorage.removeItem(KEY);
+    try {
+      localStorage.removeItem(KEY);
+    } catch {
+      /* gesperrter Speicher */
+    }
     user = '';
     input = '';
     allGames = [];
@@ -111,7 +141,8 @@
     }
   }
 
-  async function run(name: string, m: string, c: Classes) {
+  /** `force`: chess.com abgleichen, egal wann zuletzt (Laden, Kontowechsel, „Aktualisieren“). Sonst höchstens alle 10 Minuten. */
+  async function run(name: string, m: string, c: Classes, force = false) {
     abort?.abort();
     const ctl = (abort = new AbortController());
     loading = true;
@@ -122,22 +153,26 @@
     try {
       await showCached(name);
       if (ctl.signal.aborted) return;
-      refreshing = allGames.length > 0;
-      // Fehlende Monate bei chess.com holen; scheitert das, bleiben die Partien aus dem Zwischenspeicher
+      const doSync = (force || syncDue(lastSync(name))) || !allGames.length;
       let syncError: unknown;
-      try {
-        await chesscomApi.sync(name, q, (p) => (syncMsg = p.finished ? '' : `Monat ${p.done} von ${p.total}`), ctl.signal);
-      } catch (err) {
+      if (doSync) {
+        refreshing = allGames.length > 0;
+        // Fehlende Monate bei chess.com holen; scheitert das, bleiben die Partien aus dem Zwischenspeicher
+        try {
+          await chesscomApi.sync(name, q, (p) => (syncMsg = p.finished ? '' : `Monat ${p.done} von ${p.total}`), ctl.signal);
+          markSync(name);
+        } catch (err) {
+          if (ctl.signal.aborted) return;
+          syncError = err;
+        }
+        syncMsg = '';
+        // Alle Monate und Zeitkontrollen; Zeitraum und Zeitkontrolle filtert die Seite selbst
+        const r = await partienCache.refresh(name, 'games', (etag) => chesscomApi.allGames(name, etag));
         if (ctl.signal.aborted) return;
-        syncError = err;
-      }
-      syncMsg = '';
-      // Alle Monate und Zeitkontrollen; Zeitraum und Zeitkontrolle filtert die Seite selbst
-      const r = await partienCache.refresh(name, 'games', (etag) => chesscomApi.allGames(name, etag));
-      if (ctl.signal.aborted) return;
-      if (r.changed || shownUser !== name.toLowerCase()) {
-        allGames = r.data;
-        shownUser = name.toLowerCase();
+        if (r.changed || shownUser !== name.toLowerCase()) {
+          allGames = r.data;
+          shownUser = name.toLowerCase();
+        }
       }
       if (syncError && !allGames.length) throw syncError;
       if (syncError) loadError = toApiError(syncError).message;
@@ -199,13 +234,19 @@
     accTick++;
   }
 
-  // Beim Verbinden und bei jeder Änderung von Zeitraum oder Zeitkontrolle neu laden
+  // Laden und Kontowechsel: mit Abgleich. Zeitraum und Zeitkontrolle filtern nur lokal neu (kein /sync).
+  let loadedUser = '';
   $effect(() => {
-    if (!user) return;
+    if (!user) {
+      loadedUser = '';
+      return;
+    }
     const [n, m, c] = [user, months, classes];
     untrack(() => {
       persist();
-      run(n, m, c);
+      const newUser = loadedUser !== n;
+      loadedUser = n;
+      run(n, m, c, newUser);
     });
   });
 
@@ -235,9 +276,19 @@
   const aria = (k: SortKey) => (sortKey === k ? (sortDir === 'desc' ? 'descending' : 'ascending') : 'none');
   const arrow = (k: SortKey) => (sortKey === k ? (sortDir === 'desc' ? '↓' : '↑') : '');
   const fmt = (n: number) => Math.round(n).toString();
-  const sideName = (s: 'w' | 'b') => (s === 'w' ? 'Weiß' : 'Schwarz');
   const resultText = { win: 'Sieg', draw: 'Remis', loss: 'Niederlage' } as const;
   const accOfGame = (g: ChesscomGame) => accOf(g.id);
+
+  /** I9: die Partie selbst in der Analyse öffnen, Start bei Theorie-Ende. */
+  function analyse(g: ChesscomGame) {
+    if (!g.moves.length) return;
+    openAnalysis({
+      moves: g.moves,
+      side: g.side,
+      title: `${g.opening.name} gegen ${g.opponent.name}`,
+      startPly: Math.min(Math.max(g.theory_end, 0), g.moves.length),
+    });
+  }
 
   // „Antwort lernen“ (I6): Lücke des Gegners als eigene Übungslinie speichern
   let learn = $state<Record<string, { busy?: boolean; href?: string; error?: string }>>({});
@@ -257,10 +308,6 @@
   <span class="wdl" role="img" aria-label="{w.win} Siege, {w.draw} Remis, {w.loss} Niederlagen">
     <i class="w" style:width="{pct(w.win, n)}%"></i><i class="d" style:width="{pct(w.draw, n)}%"></i><i class="l" style:width="{pct(w.loss, n)}%"></i>
   </span>
-{/snippet}
-
-{#snippet sideDot(s: 'w' | 'b')}
-  <span class="dot {s}" title={sideName(s)} role="img" aria-label={sideName(s)}></span>
 {/snippet}
 
 <header class="page-head">
@@ -285,6 +332,7 @@
 {:else}
   <div class="tools">
     <span class="acct"><b>{user}</b></span>
+    <button class="btn small" disabled={loading || refreshing} onclick={() => run(user, months, classes, true)} title="Neue Partien bei chess.com abholen">Aktualisieren</button>
     <PillTabs
       label="Zeitraum"
       bind:value={months}
@@ -316,7 +364,7 @@
     <p class="progress weak">{weakBooked === 1 ? '1 Stelle aus deinen Partien ist' : `${weakBooked} Stellen aus deinen Partien sind`} jetzt in <a href="#/review">Wiederholen</a>.</p>
   {/if}
 
-  {#if loadError}<ErrorNotice text={loadError} onretry={() => run(user, months, classes)} />{/if}
+  {#if loadError}<ErrorNotice text={loadError} onretry={() => run(user, months, classes, true)} />{/if}
 
   {#if allGames.length && refreshing}
     <p class="progress quiet" role="status">Aktualisiere …{syncMsg ? ` ${syncMsg}` : ''}</p>
@@ -366,7 +414,7 @@
           {#each sorted as r (r.key)}
             <tr>
               <td data-label="Opening" class="name">
-                {@render sideDot(r.side)}
+                <SideDot side={r.side} />
                 {#if r.id}<a href="#/o/{r.id}">{r.name}</a>{:else}<span>{r.name}</span>{/if}
               </td>
               <td data-label="Partien" class="num">{r.games} <small>{fmt(r.share * 100)} %</small></td>
@@ -431,14 +479,14 @@
               <td data-label="Datum">{formatDate(g.date)}</td>
               <td data-label="Gegner">{g.opponent.name} <small>{g.opponent.rating}</small></td>
               <td data-label="Ergebnis"><span class="res {g.result}">{resultText[g.result]}</span></td>
-              <td data-label="Opening" class="name">{@render sideDot(g.side)}<span>{g.opening.name}</span></td>
+              <td data-label="Opening" class="name"><SideDot side={g.side} /><span>{g.opening.name}</span></td>
               <td data-label="Genauigkeit" class="num">
                 {#if a !== undefined}{fmt(a)} %{:else}<span class="mute">–</span>{/if}
                 {#if g.accuracies?.me !== undefined}<small title="Genauigkeit der ganzen Partie bei chess.com">chess.com {fmt(g.accuracies.me)} %</small>{/if}
               </td>
               <td data-label="Links" class="links">
                 <a href={g.url} target="_blank" rel="noopener noreferrer">chess.com</a>
-                {#if g.opening.id}<a href="#/o/{g.opening.id}">Zur Analyse</a>{/if}
+                <button class="link" onclick={() => analyse(g)} title="Die Partie auf dem Brett analysieren">Zur Analyse</button>
               </td>
             </tr>
           {/each}
@@ -530,16 +578,6 @@
   td a:not(.btn) {
     color: var(--acc);
     text-underline-offset: 0.2em;
-  }
-  .sw {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--mute);
-    cursor: pointer;
-  }
-  .sw input {
-    accent-color: var(--acc);
   }
   .progress.weak {
     display: block;
@@ -691,20 +729,9 @@
   .name > * {
     vertical-align: middle;
   }
-  .dot {
-    display: inline-block;
-    width: 0.875rem;
-    height: 0.875rem;
+  .name :global(.dot) {
     margin-right: 0.625rem;
-    border-radius: 50%;
-    border: 1.5px solid var(--ink);
     vertical-align: middle;
-  }
-  .dot.w {
-    background: #fff;
-  }
-  .dot.b {
-    background: #121a16;
   }
   .wq {
     display: flex;
@@ -796,7 +823,7 @@
   .links {
     white-space: nowrap;
   }
-  .links a + a {
+  .links .link {
     margin-left: 0.875rem;
   }
   .more {

@@ -149,10 +149,24 @@ export function practiceHref(d: Pick<Deviation, 'opening' | 'variation' | 'ply'>
   return d.variation ? `#/o/${d.opening}/v/${d.variation}/ab/${Math.max(0, d.ply - 1)}` : `#/o/${d.opening}`;
 }
 
+/** Lokaler Kalendertag als JJJJ-MM-TT (nicht UTC, sonst verschiebt sich der Filter um Mitternacht). */
+export function localIso(d: Date): string {
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
 export function inRange(g: ChesscomGame, months: number, now: Date = new Date()): boolean {
   if (!months) return true;
   const from = new Date(now.getFullYear(), now.getMonth() - months, now.getDate());
-  return g.date >= from.toISOString().slice(0, 10);
+  return g.date >= localIso(from);
+}
+
+/** Automatischer Abgleich mit chess.com höchstens alle 10 Minuten. */
+export const SYNC_INTERVAL_MS = 10 * 60 * 1000;
+
+/** Abgleich nötig? `last` ist der Zeitstempel des letzten Abgleichs (ms) oder undefined. */
+export function syncDue(last: number | undefined, now: number = Date.now()): boolean {
+  return last === undefined || !Number.isFinite(last) || now - last >= SYNC_INTERVAL_MS || now < last;
 }
 
 export function formatDate(iso: string): string {
