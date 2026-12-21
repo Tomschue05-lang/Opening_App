@@ -83,6 +83,11 @@ def _where(user_id: uuid.UUID, f: Filters) -> tuple[str, list]:
     return " AND ".join(clauses), params
 
 
+def game_where(user_id: uuid.UUID, f: Filters) -> tuple[str, list]:
+    """Bedingung auf ``v_game`` für Nutzer und Filter (für Abfragen anderer Module, z. B. Zugklassen L5)."""
+    return _where(user_id, f)
+
+
 def _round(x, n=4):
     return None if x is None else round(float(x), n)
 

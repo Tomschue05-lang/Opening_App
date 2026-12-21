@@ -41,6 +41,7 @@ TABLES = (
     "fact_eval_contrib",
     "fact_analysis_game",
     "fact_move_class",
+    "fact_move_class_game",
     "fact_motif",
     "fact_endgame",
     "fact_structure",
