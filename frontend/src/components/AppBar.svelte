@@ -22,6 +22,7 @@
     { label: 'Perfektionieren', href: '#/perfect', enabled: true, pages: ['perfect'] },
     { label: 'Gegen Maia', href: '#/play', enabled: true, pages: ['play'] },
     { label: 'Meine Partien', href: '#/partien', enabled: true, pages: ['partien', 'analyse'] },
+    { label: 'Insights', href: '#/insights', enabled: true, pages: ['insights', 'insight'] },
     { label: 'Rating', href: '#/rating', enabled: true, pages: ['rating'] },
   ];
 
