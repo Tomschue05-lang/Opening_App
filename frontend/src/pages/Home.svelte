@@ -71,7 +71,6 @@
         { value: 'b', label: 'Schwarz' },
       ]}
     />
-    <a class="btn mix" href="#/mixed">Alle gemischt üben</a>
   </div>
 
   <div class="grid">
@@ -85,18 +84,16 @@
     {/if}
     {#each shown as o, i (o.id)}
       {@const t = tileStatus(progress, o.id, o.variation_count)}
-      <a class="card handoff" style:animation-delay="{i * 40}ms" href="#/o/{o.id}">
+      <a class="card handoff" class:gold={t.gold} style:animation-delay="{i * 40}ms" href="#/o/{o.id}">
         <div class="top">
           <SideDot side={o.side} />
           <h2 title={o.name}>{shortName(o.name)}</h2>
         </div>
         <div class="meta">
           <span class="count num" class:zero={t.kind === 'new'}>
-            {#if t.perfect}<PerfectMark label="{t.perfect} perfekt" />{/if}{t.solved}/{t.total}
+            {#if t.mastered}<PerfectMark label="{t.mastered} gemeistert" />{/if}{t.solved}/{t.total}
           </span>
-          {#if t.due}
-            <span class="st due num">{t.due} fällig</span>
-          {:else if t.stale}
+          {#if t.stale}
             <span class="st stale">auffrischen</span>
           {/if}
         </div>
@@ -148,9 +145,6 @@
     flex-wrap: wrap;
     min-width: 0;
   }
-  .tools .mix {
-    margin-left: auto;
-  }
 
   .grid {
     display: grid;
@@ -182,6 +176,15 @@
   .card:focus-visible {
     border-color: color-mix(in srgb, var(--ink) 28%, var(--line));
     background: var(--surface-2);
+  }
+  .card.gold {
+    background: var(--gold-bg);
+    border-color: color-mix(in srgb, var(--gold) 45%, var(--line));
+  }
+  .card.gold:hover,
+  .card.gold:focus-visible {
+    border-color: var(--gold);
+    background: var(--gold-bg);
   }
   .card.skeleton {
     pointer-events: none;
@@ -227,9 +230,6 @@
     white-space: nowrap;
     font-weight: 600;
   }
-  .st.due {
-    color: var(--good);
-  }
   .st.stale {
     color: var(--warn);
   }
@@ -248,6 +248,14 @@
     height: 100%;
     border-radius: inherit;
     background: var(--acc);
+  }
+  .card.gold .bar,
+  .card.gold:hover .bar,
+  .card.gold:focus-visible .bar {
+    background: color-mix(in srgb, var(--gold) 22%, var(--line));
+  }
+  .card.gold .bar i {
+    background: var(--gold);
   }
   .empty {
     grid-column: 1 / -1;
@@ -269,11 +277,6 @@
   @media (max-width: 599px) {
     .grid {
       grid-template-columns: minmax(0, 1fr);
-    }
-    .tools .mix {
-      margin-left: 0;
-      flex: 1 1 100%;
-      justify-content: center;
     }
   }
   @media (prefers-reduced-motion: reduce) {

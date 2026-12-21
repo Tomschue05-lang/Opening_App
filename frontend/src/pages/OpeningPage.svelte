@@ -8,6 +8,7 @@
   import { startSession } from '../lib/weak-session';
   import { matches } from '../lib/motion';
   import SearchBar from '../components/SearchBar.svelte';
+  import { isMastered } from '../lib/mastery-core';
   import { STATUS_LABEL, variationStatus } from '../lib/variation-status';
 
   let { openingId }: { openingId: string } = $props();
@@ -151,11 +152,27 @@
           {@const st = starsOf(opening.id, v.id)}
           {@const ls = lastSeen(key)}
           {@const kind = variationStatus(progress.variations[key])}
-          <li class="var">
+          {@const gold = isMastered(progress.variations[key])}
+          <li class="var" class:gold>
             <a class="main" href="#/o/{opening.id}/v/{v.id}{kind === 'new' ? '/ansehen' : ''}">
-              <span class="state {kind}" role="img" aria-label={STATUS_LABEL[kind]} title={STATUS_LABEL[kind]}>
+              <span
+                class="state {kind}"
+                class:gold
+                role="img"
+                aria-label={gold ? 'gemeistert' : STATUS_LABEL[kind]}
+                title={gold ? 'gemeistert' : STATUS_LABEL[kind]}
+              >
                 <svg viewBox="0 0 16 16" aria-hidden="true">
-                  {#if kind === 'new'}
+                  {#if gold}
+                    <circle cx="8" cy="8" r="7" fill="currentColor" /><path
+                      d="M5 8.2l2.2 2.2L11 6"
+                      fill="none"
+                      stroke="var(--gold-bg)"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  {:else if kind === 'new'}
                     <circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.2 2.2" />
                   {:else if kind === 'practiced'}
                     <circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.75" />
@@ -335,6 +352,18 @@
   }
   .state.due {
     color: var(--warn);
+  }
+  /* Gemeistert (W3): goldene Zeile, gleiche Rundung wie die übrigen Zeilen */
+  .list li.var.gold a.main {
+    background: var(--gold-bg);
+    border-color: color-mix(in srgb, var(--gold) 45%, var(--line));
+  }
+  .list li.var.gold a.main:hover,
+  .list li.var.gold a.main:focus-visible {
+    border-color: var(--gold);
+  }
+  .state.gold {
+    color: var(--gold);
   }
   /* Wege „Ansehen“ und „Spielen“: Symbolbuttons, beim Darüberfahren und bei Tastaturfokus sichtbar, auf Touch immer */
   .ways {

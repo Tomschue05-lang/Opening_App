@@ -1,6 +1,6 @@
 <script lang="ts">
-  // Perfekt-Symbol: Häkchen im Kreis, bewusst keine Pille (ANFORDERUNGEN 4.7, 10.1).
-  let { label = 'perfekt' }: { label?: string } = $props();
+  // Meister-Symbol (W3): goldenes Häkchen im Kreis, bewusst keine Pille (ANFORDERUNGEN 4.7, 10.1).
+  let { label = 'gemeistert' }: { label?: string } = $props();
 </script>
 
 <svg class="pmark" viewBox="0 0 16 16" role="img" aria-label={label}>
@@ -17,7 +17,7 @@
     vertical-align: -0.15em;
   }
   circle {
-    fill: var(--good);
+    fill: var(--gold);
   }
   path {
     fill: none;

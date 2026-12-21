@@ -14,6 +14,9 @@
   --good: light-dark(#1f7a3f, #5fcf86);
   --bad: light-dark(#b3261e, #ff8a80);
   --warn: light-dark(#a86200, #f2b24c);
+  /* Gemeistert (W3): ruhiges Gold, Text auf --gold-bg erreicht AA */
+  --gold: light-dark(#8a6100, #e2b54f);
+  --gold-bg: light-dark(#f6ecd0, #33290f);
   --plan: light-dark(#15781b, #5fae8a);
   --threat: light-dark(#882020, #ff8a80);
   /* Hauptbutton und Schalterknopf: ruhig, kein reines Weiß auf Dunkel */
