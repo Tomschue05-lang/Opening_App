@@ -1,0 +1,20 @@
+# K6: Dependabot-Updates werden automatisch gemergt, sobald alle Pflichtprüfungen grün sind.
+# Nur für PRs von Dependabot; alle anderen PRs merged ein Mensch (Auto-Merge bleibt dort aus).
+name: Dependabot Auto-Merge
+
+on: pull_request
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  automerge:
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.actor == 'dependabot[bot]'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Auto-Merge einschalten (wartet auf die Pflichtprüfungen)
+        run: gh pr merge --auto --squash "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
