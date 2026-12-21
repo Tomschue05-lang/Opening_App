@@ -230,6 +230,9 @@ def cmd_warehouse(args: argparse.Namespace) -> int:
             print(f"  Konto {platform}/{name}: {games} Partien, letzter Import {when}")
         return 0
 
+    if getattr(args, "lichess", None) or getattr(args, "pgn", None):
+        return _warehouse_import_sources(args, path)
+
     if args.user:
         try:
             users = [chesscom.check_user(args.user).lower()]
@@ -283,6 +286,41 @@ def cmd_accounts(args: argparse.Namespace) -> int:
     return 0
 
 
+def _warehouse_import_sources(args: argparse.Namespace, path) -> int:
+    """``warehouse import --lichess NAME`` und ``--pgn DATEI --player NAME`` (L2)."""
+    from .warehouse import WarehouseError, get_warehouse, ingest, lichess, pgn_upload
+
+    if args.lichess and args.pgn:
+        print("Entweder --lichess oder --pgn angeben, nicht beides.", file=sys.stderr)
+        return 2
+    try:
+        wh = get_warehouse(path).open()
+        classifier = ingest.default_classifier(CONTENT_DIR)
+        if args.lichess:
+            print(f"Lade Partien von lichess.org/@/{args.lichess} …")
+            r = lichess.import_lichess(args.lichess, classifier=classifier, warehouse=wh, full=args.full,
+                                       limit=args.max or None)
+        else:
+            if not args.player:
+                print("Mit --pgn auch --player <Name> angeben (Name wie im PGN).", file=sys.stderr)
+                return 2
+            from pathlib import Path
+
+            file = Path(args.pgn)
+            if file.stat().st_size > pgn_upload.MAX_BYTES:
+                print(f"{file} ist größer als {pgn_upload.MAX_BYTES // (1024 * 1024)} MB.", file=sys.stderr)
+                return 1
+            r = pgn_upload.import_pgn(pgn_upload.decode(file.read_bytes()), args.player, classifier=classifier,
+                                      warehouse=wh)
+    except (WarehouseError, lichess.LichessError, pgn_upload.UploadError, ValueError, OSError) as e:
+        print(e, file=sys.stderr)
+        return 1
+    why = ", ".join(f"{k}: {v}" for k, v in sorted(r.skip_reasons.items()))
+    print(f"{r.platform}/{r.account}: {r.seen} Partien gelesen, {r.games_new} neu ({r.moves_new} Halbzüge), "
+          f"{r.games_updated} neu zugeordnet, {r.skipped} übersprungen{f' ({why})' if why else ''} ({r.seconds:.1f} s)")
+    return 0
+
+
 def main() -> None:
     p = argparse.ArgumentParser(prog="trainer", description="Schach-Opening-Trainer")
     sub = p.add_subparsers(dest="cmd")
@@ -309,6 +347,11 @@ def main() -> None:
     whs = wh.add_subparsers(dest="wh_cmd", required=True)
     wi = whs.add_parser("import", help="chess.com-Partien aus dem Zwischenspeicher übernehmen (idempotent)")
     wi.add_argument("--user", help="nur dieses chess.com-Konto (Standard: alle im Zwischenspeicher)")
+    wi.add_argument("--lichess", metavar="NAME", help="neue Partien dieses Lichess-Kontos laden (inkrementell)")
+    wi.add_argument("--full", action="store_true", help="mit --lichess: alles neu laden statt ab dem letzten Stand")
+    wi.add_argument("--max", type=int, default=0, help="mit --lichess: höchstens N Partien")
+    wi.add_argument("--pgn", metavar="DATEI", help="PGN-Datei importieren (mit --player)")
+    wi.add_argument("--player", help="mit --pgn: dein Name im PGN (White/Black)")
     whs.add_parser("stats", help="Zeilen je Tabelle und verknüpfte Konten")
     ac = sub.add_parser("accounts", help="Konten-Datenbank (M1): Migrationen")
     acs = ac.add_subparsers(dest="acc_cmd", required=True)

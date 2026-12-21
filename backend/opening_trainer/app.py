@@ -22,6 +22,7 @@ from . import chesscom, chesscom_cache, custom_lines, llm, maia, progress_store,
 from . import insights_api, warehouse
 from .accounts import api as accounts_api
 from .accounts import config as accounts_config
+from .warehouse import api as wh_api
 from .warehouse import importer as wh_importer
 from .warehouse import users as wh_users
 from .book import Book
@@ -170,6 +171,7 @@ def create_app(
     app.include_router(accounts_api.router)  # /healthz
     app.include_router(progress_store.router)
     app.include_router(insights_api.router)
+    app.include_router(wh_api.router)
     book = Book(content_dir, custom_dir=custom_dir)
     # Im Speicher gehalten; Dateiänderungen in content/ oder den eigenen Linien ändern die Signatur.
     cache = ContentCache(content_dir, custom_dir)

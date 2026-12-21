@@ -27,7 +27,7 @@ UNSAFE_METHODS = {"POST", "PUT", "DELETE", "PATCH"}
 DEFAULT_BODY_LIMIT = 1024 * 1024
 BODY_LIMITS: dict[str, int] = {
     "/api/progress": 6 * 1024 * 1024,  # progress_store.MAX_BYTES = 5 MB plus Rand
-    "/api/warehouse/upload": 8 * 1024 * 1024,  # L2: Upload bis ca. 5 MB
+    "/api/warehouse/upload": 21 * 1024 * 1024,  # pgn_upload.MAX_BYTES = 20 MB plus Rand (L2)
 }
 DOCS_ENV = "TRAINER_DOCS"  # "1": /docs, /redoc und /openapi.json für die Entwicklung einschalten
 

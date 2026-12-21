@@ -45,7 +45,9 @@ Thread nimmt einen eigenen Cursor, Schreiben läuft nacheinander in Transaktione
   ``(user_id, game_key, ply)``, weil Züge nur zusammen mit ihrer ``fact_game``-Zeile entstehen.
 
 Module: ``db`` (Verbindung, Migrationen), ``users`` (lokaler Nutzer, Konten), ``moves`` (Halbzüge aus dem PGN),
-``importer`` (Import aus dem chess.com-Zwischenspeicher).
+``importer`` (Import aus dem chess.com-Zwischenspeicher); ab L2 ``ingest`` (gemeinsamer Import für PGN-Quellen),
+``lichess`` (NDJSON-Abruf, Cursor, 429), ``pgn_upload`` (Limits, Inhalts-Hash) und ``api`` (Router
+``/api/warehouse/…``). Zeitklassen der Quellen: Migration ``0003_lichess_upload.sql``.
 """
 
 from .db import Warehouse, WarehouseError, WarehouseLocked, close_all, default_path, get_warehouse
