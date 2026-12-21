@@ -156,6 +156,8 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | Q6 | Tilt- und Sitzungsanalyse (Winrate nach Niederlagen in Folge) | L3 | S | ⬜ |
 | Q7 | Tablebase-Prüfung in Endspielen (≤ 7 Steine) | L7 | S | ⬜ |
 | Q8 | Zeitmanagement-Profil (Bedenkzeit gegen Kritikalität) | L4, L8 | S | ⬜ |
+| **U** | **Runde 8: Opening-Puzzles (21.12.2026)** | | | |
+| U1 | Opening-Puzzles: Openings wählen, mitten im Opening 2–3 Buchzüge finden | C1 | L | 🟡 auf `feature/u1-opening-puzzles` |
 
 **Runde 6, Reihenfolge und was parallel geht** (Stand 21.12.2026):
 - **Welle 1, parallel:** K1, K2, K3 (je eine eigene Workflow-Datei), L1.
@@ -1098,6 +1100,14 @@ Drei Prüfungen haben A–J gegen den Code abgeglichen. Alle Tasks sind im Kern 
 - **K5:** Trivy prüft das Image nur noch auf Schwachstellen (`scanners: vuln`). Der Secret-Scan meldete Muster in Docstrings des anthropic-SDK als CRITICAL (Fehlalarm). Secrets im Repo prüft gitleaks. Bei Fehlern schreibt der Job jeden Fund als Annotation (öffentlich lesbar).
 - **P12 → L4:** natives SF19 per python-chess, Prozesse à Threads=1; Browser-Werte (WASM lite) nicht in `fact_eval`. Offen: Bezug des nativen Binaries (Download oder Docker-Image).
 - **M2 offen:** Client-IP hinter Proxy (`--proxy-headers`), Aufräumen abgelaufener Sitzungen, Button „Überall abmelden“ (Konto-Seite), E2E-Test im Server-Modus, CSRF-Pflicht dokumentieren. Abweichungen: Passwort ≥ 12 Zeichen (Review), doppelte E-Mail → 409, Registrierung bis M5 zu.
+
+## U: Runde 8, Opening-Puzzles (21.12.2026)
+
+### U1 Opening-Puzzles
+**Wunsch des Nutzers:** Puzzles mitten aus einem Opening, mit Namen von Opening und Variation; man findet den nächsten Buchzug. Openings auswählbar, danach unbegrenzt. Regeln: ANFORDERUNGEN 4.12.
+- Puzzles entstehen im Frontend aus dem Zugbaum von `/api/mixed` (`puzzle-core.ts`), keine Backend-Änderung.
+- Seite `PuzzlePage.svelte`, Routen `#/puzzles`, `#/puzzles/s/<ids>`, `#/puzzles/go/<ids>`; Statistik in `progress.puzzles`.
+- **Fertig, wenn** vitest für `puzzle-core` grün ist, ein falsch gelöstes Puzzle wiederkommt und Auswahl und Statistik das Neuladen überstehen.
 
 ## P: Runde 7, Betrieb, Sicherheit und Recht
 Aus dem Architektur-Review; nötig, bevor die App öffentlich als Webanwendung läuft. Details je Task stehen im Review-Text oben (Nachträge) und werden beim Start der Task ausgeschrieben. **Entscheidung Tom (21.12.2026):** Die chess.com-Sounds bleiben im Repo, obwohl es öffentlich ist (Risiko S11 bleibt dokumentiert).
