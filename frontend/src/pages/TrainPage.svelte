@@ -14,6 +14,11 @@
   import PillTabs from '../components/PillTabs.svelte';
   import OpeningName from '../components/OpeningName.svelte';
   import ChatPanel from '../components/ChatPanel.svelte';
+  import CoachBubble from '../components/CoachBubble.svelte';
+  import MoveTable, { type MoveRow } from '../components/MoveTable.svelte';
+  import BoardNav from '../components/BoardNav.svelte';
+  import SideCard from '../components/SideCard.svelte';
+  import CardHead from '../components/CardHead.svelte';
   import { chatContext } from '../lib/chat';
   import { api, ApiError, toApiError, variationTree, type MixedData, type Opening, type Side, type Summary, type Variation } from '../lib/api';
   import { de, dests } from '../lib/chess';
@@ -508,7 +513,6 @@
   });
 
   // Sprechblase über dem Brett: kurz und prägnant, Rest auf Wunsch
-  let more = $state(false);
   const coach = $derived.by(() => {
     if (!trainer || mode !== 'train') return null;
     if (watch && variation && view !== null) {
@@ -557,30 +561,6 @@
     }
     return { kind: f.kind, title: f.title ?? '', ...concise(f.text) };
   });
-  $effect(() => {
-    void coach?.lead;
-    more = false;
-  });
-  // Symbole der Sprechblase als SVG-Pfade (gleiche Formen wie die Symbole auf dem Brett)
-  const ICON: Record<string, string> = {
-    good: 'M4.5 8.2l2.3 2.3 4.7-4.9',
-    bad: 'M5.3 5.3l5.4 5.4M10.7 5.3l-5.4 5.4',
-    info: 'M8 7.4v4M8 4.9v.1',
-    inacc: 'M8 4.6v4.2M8 11.2v.1',
-    done: 'M8 3.6l1.3 2.8 3 .4-2.2 2.1.6 3L8 10.4l-2.7 1.5.6-3-2.2-2.1 3-.4z',
-  };
-  // Symbole der Navigationsleiste
-  const NAV = {
-    first: 'M4.5 4v8M11.5 4 7.5 8l4 4',
-    prev: 'M10 4 6 8l4 4',
-    next: 'M6 4l4 4-4 4',
-    last: 'M11.5 4v8M4.5 4l4 4-4 4',
-    flip: 'M5 3v10M2.75 10.75 5 13l2.25-2.25M11 13V3M8.75 5.25 11 3l2.25 2.25',
-    soundOn: 'M2.5 6.25h2.25L8 3.5v9L4.75 9.75H2.5zM10.75 5.75a3.25 3.25 0 0 1 0 4.5M12.5 4a5.75 5.75 0 0 1 0 8',
-    soundOff: 'M2.5 6.25h2.25L8 3.5v9L4.75 9.75H2.5zM10.5 6.25l3.5 3.5M14 6.25l-3.5 3.5',
-    help: 'M6.1 6.2a2 2 0 1 1 2.9 1.8c-.7.4-1 .8-1 1.6M8 12v.1',
-  };
-
   // Linke Spalte: Titel als Aufklapp-Menü mit Kernidee, Plänen und Fortsetzung
   let conceptOpen = $state(untrack(() => !perfect && !review)); // wie Entwurf C: Kernidee und Pläne sichtbar, außer wenn die Linie geheim ist
   let ideaShapes = $state<Shape[] | null>(null);
@@ -601,7 +581,7 @@
 
   // Rechte Spalte: Züge als Tabelle (Nummer, Weiß, Schwarz)
   const rows = $derived.by(() => {
-    const out: { no: number; w?: { san: string; pre: boolean; i: number }; b?: { san: string; pre: boolean; i: number } }[] = [];
+    const out: MoveRow[] = [];
     list.forEach((p, i) => {
       const no = Math.floor(i / 2) + 1;
       if (p.color === 'w' || !out.length) out.push({ no });
@@ -789,40 +769,24 @@
     <!-- Mitte: Sprechblase und Brett -->
     <div class="center">
       {#if coach}
-        <div class="coach {coach.kind}" class:open={more} aria-live="polite">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d={ICON[coach.kind]} pathLength="1" /></svg></span>
-          <div class="txt">
-            <p>
-              {#if coach.title}<b>{coach.title}</b>{/if}
-              {#if coach.kind === 'done' && !perfect}
-                <span class="stars" aria-label="{trainer.stars} von 3 Sternen">{'★'.repeat(trainer.stars)}{'☆'.repeat(3 - trainer.stars)}</span>
-                <span class="mute">{trainer.errors} Fehler · {trainer.hints} Tipps</span>
-              {/if}
-              {#if coach.kind === 'done' && unsure.length}
-                <span class="unsure">Noch unsicher:
-                  {#each unsure as u, i}<a href="#/o/{openingId}/v/{variation?.id}/ab/{u.ply}">{u.label}</a>{i < unsure.length - 1 ? ', ' : ''}{/each}
-                </span>
-              {/if}
-              {#if coach.lead}<span class="lead">{coach.lead}</span>{/if}
-              {#if coach.rest}
-                <button class="plain more" class:open={more} aria-expanded={more} aria-label={more ? 'Weniger anzeigen' : 'Mehr anzeigen'} onclick={() => (more = !more)}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 6.5l3 3 3-3" /></svg></button>
-              {/if}
-            </p>
-            {#if more}<p class="rest" role="note">{coach.rest}</p>{/if}
-          </div>
-        </div>
+        <CoachBubble kind={coach.kind} title={coach.title} lead={coach.lead} rest={coach.rest} live>
+          {#snippet extra()}
+            {#if coach.kind === 'done' && !perfect}
+              <span class="stars" aria-label="{trainer!.stars} von 3 Sternen">{'★'.repeat(trainer!.stars)}{'☆'.repeat(3 - trainer!.stars)}</span>
+              <span class="mute">{trainer!.errors} Fehler · {trainer!.hints} Tipps</span>
+            {/if}
+            {#if coach.kind === 'done' && unsure.length}
+              <span class="unsure">Noch unsicher:
+                {#each unsure as u, i}<a href="#/o/{openingId}/v/{variation?.id}/ab/{u.ply}">{u.label}</a>{i < unsure.length - 1 ? ', ' : ''}{/each}
+              </span>
+            {/if}
+          {/snippet}
+        </CoachBubble>
       {:else if ana?.classification}
-        <div class="coach {ana.classification.kind === 'bad' ? 'bad' : ana.classification.kind === 'inacc' ? 'info' : 'good'}">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d={ICON[ana.classification.kind === 'bad' ? 'bad' : ana.classification.kind === 'inacc' ? 'inacc' : 'good']} /></svg></span>
-          <div class="txt">
-            <p>
-              <b>{de(ana.classification.san)}: {ana.classification.label}</b>
-              {#if ana.classification.best}<span class="lead">Besser war {de(ana.classification.best)}.</span>{/if}
-            </p>
-          </div>
-        </div>
+        {@const c = ana.classification}
+        <CoachBubble kind={c.kind === 'bad' ? 'bad' : c.kind === 'inacc' ? 'inacc' : 'good'} title="{de(c.san)}: {c.label}" lead={c.best ? `Besser war ${de(c.best)}.` : ''} />
       {:else}
-        <div class="coach info"><span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d={ICON.info} /></svg></span><div class="txt"><p><b>Analyse</b> <span class="lead">Zieh frei für beide Seiten weiter.</span></p></div></div>
+        <CoachBubble kind="info" title="Analyse" lead="Zieh frei für beide Seiten weiter." />
       {/if}
 
       <div class="bw" class:noeval={!evalOn || engineFailed}>
@@ -861,76 +825,55 @@
     </div>
 
     <!-- rechts: eine Karte, von oben nach unten: Fortschritt, Züge, Navigation, Aktionen -->
+    {#snippet cardTabs()}
+      <PillTabs label="Rechte Spalte" tabs="rcard" full bind:value={cardTab} options={[{ value: 'moves', label: 'Züge' }, { value: 'chat', label: 'KI-Chat' }]} />
+    {/snippet}
     <section class="side right">
-      <div class="card">
-        {#if chatAllowed}
-          <div class="tabbar">
-            <PillTabs label="Rechte Spalte" tabs="rcard" full bind:value={cardTab} options={[{ value: 'moves', label: 'Züge' }, { value: 'chat', label: 'KI-Chat' }]} />
-          </div>
-        {/if}
-        <div class="panel">
+      <SideCard tabs={chatAllowed ? cardTabs : undefined}>
         <div class="pane" hidden={showChat} role={chatAllowed ? 'tabpanel' : undefined} id={chatAllowed && !showChat ? 'rcard-panel' : undefined} aria-labelledby={chatAllowed ? 'rcard-tab-moves' : undefined}>
-        <OpeningName moves={mode === 'analysis' && ana ? ana.hist : list.map((p) => p.san)} ply={navCur} hidden={(mixed || review || !!perfect) && mode === 'train' && trainer?.phase !== 'done'} />
-        {#if mode === 'train'}
-          {@const total = trainer.myMovesTotal}
-          {#if perfect && pSession}<PerfectProgress dots={pDots} fresh={pSession.last} />{:else}
-          <header class="phead">
-            <div class="pline">
-              {#if watch}
-                <span class="plabel">Ansehen</span>
-                <span class="pcount">{navCur} / {plies}</span>
-              {:else}
-                <span class="plabel">{review && rq ? `Wiederholung ${rq.idx + 1} / ${rq.items.length}` : trainer.phase === 'done' ? 'Geschafft' : progress.settings.bothSides ? 'Du ziehst beide Seiten' : 'Fortschritt'}</span>
-                <span class="pcount">{trainer.myMovesDone} / {total}</span>
-              {/if}
+          <OpeningName moves={mode === 'analysis' && ana ? ana.hist : list.map((p) => p.san)} ply={navCur} hidden={(mixed || review || !!perfect) && mode === 'train' && trainer?.phase !== 'done'} />
+          {#if mode === 'train'}
+            {@const total = trainer.myMovesTotal}
+            {#if perfect && pSession}
+              <PerfectProgress dots={pDots} fresh={pSession.last} />
+            {:else if watch}
+              <CardHead label="Ansehen" count="{navCur} / {plies}" pct={(navCur / Math.max(1, plies)) * 100} />
+            {:else}
+              <CardHead
+                label={review && rq ? `Wiederholung ${rq.idx + 1} / ${rq.items.length}` : trainer.phase === 'done' ? 'Geschafft' : progress.settings.bothSides ? 'Du ziehst beide Seiten' : 'Fortschritt'}
+                count="{trainer.myMovesDone} / {total}"
+                pct={(trainer.myMovesDone / Math.max(1, total)) * 100}
+              />
+            {/if}
+            <div class="scroll">
+              <MoveTable {rows} cur={navCur} onpick={go} empty={board.turnColor === 'white' ? 'Weiß beginnt' : 'Schwarz am Zug'} />
             </div>
-            <div class="bar"><i style:width="{watch ? (navCur / Math.max(1, plies)) * 100 : (trainer.myMovesDone / Math.max(1, total)) * 100}%"></i></div>
-          </header>
+          {:else if ana}
+            <div class="scroll"><AnalysisPanel {ana} {engineReady} {engineFailed} /></div>
           {/if}
-          <div class="scroll">
-            <ol class="mtable" aria-label="Gespielte Züge">
-              {#each rows as r}
-                <li>
-                  <span class="no">{r.no}.</span>
-                  {#each [r.w, r.b] as m}
-                    {#if m}
-                      <button class="plain mv" class:pre={m.pre} class:on={m.i + 1 === navCur} onclick={() => go(m.i + 1)}>{m.san}</button>
-                    {:else}
-                      <span class="mv empty">{r === rows[0] && !r.w ? '…' : ''}</span>
-                    {/if}
-                  {/each}
-                </li>
-              {:else}
-                <li class="none">
-                  <span class="no">1.</span>
-                  <span class="wait">{board.turnColor === 'white' ? 'Weiß beginnt' : 'Schwarz am Zug'}</span>
-                </li>
-              {/each}
-            </ol>
-          </div>
-        {:else if ana}
-          <div class="scroll"><AnalysisPanel {ana} {engineReady} {engineFailed} /></div>
-        {/if}
         </div>
         {#if chatAllowed && chatCtx}
           <div class="pane" hidden={!showChat} role="tabpanel" id={showChat ? 'rcard-panel' : undefined} aria-labelledby="rcard-tab-chat">
             {#key trainer}<ChatPanel ctx={chatCtx} active={showChat} reuse={mode === 'analysis' && ana ? () => ana?.result ?? null : undefined} />{/key}
           </div>
         {/if}
-
-        </div>
-        <div class="navbar" role="toolbar" aria-label="Züge durchgehen">
-          <button class="ib" aria-label="Zum Anfang" title="Zum Anfang (↑)" disabled={navCur === 0} onclick={() => go(0)}><svg viewBox="0 0 16 16"><path d={NAV.first} /></svg></button>
-          <button class="ib" aria-label="Zug zurück" title="Zug zurück (←)" disabled={navCur === 0} onclick={() => go(navCur - 1)}><svg viewBox="0 0 16 16"><path d={NAV.prev} /></svg></button>
-          <button class="ib" class:hot={view !== null && !watch} aria-label="Zug vor" title="Zug vor (→)" disabled={navCur === navLen} onclick={() => go(navCur + 1)}><svg viewBox="0 0 16 16"><path d={NAV.next} /></svg></button>
-          <button class="ib" aria-label="Zum Ende" title="Zur aktuellen Stellung (↓)" disabled={navCur === navLen} onclick={() => go(navLen)}><svg viewBox="0 0 16 16"><path d={NAV.last} /></svg></button>
-          <span class="sep" aria-hidden="true"></span>
-          <button class="ib" aria-label="Brett drehen" title="Brett drehen (F)" aria-keyshortcuts="F" onclick={() => (flipped = !flipped)}><svg viewBox="0 0 16 16"><path d={NAV.flip} /></svg></button>
-          <button class="ib" aria-label={progress.settings.sound ? 'Ton aus' : 'Ton an'} title={(progress.settings.sound ? 'Ton aus' : 'Ton an') + ' (M)'} aria-keyshortcuts="M" aria-pressed={progress.settings.sound} onclick={() => { progress.settings.sound = !progress.settings.sound; save(); if (progress.settings.sound) play('move'); }}><svg viewBox="0 0 16 16"><path d={progress.settings.sound ? NAV.soundOn : NAV.soundOff} /></svg></button>
-          <button class="ib" aria-label="Hilfe und Kürzel" title="Hilfe und Kürzel (?)" aria-haspopup="dialog" onclick={(e) => { helpTrigger = e.currentTarget; helpOpen = true; }}><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25" /><path d={NAV.help} /></svg></button>
-        </div>
-
-        <footer class="actions">
+        {#snippet nav()}
+          <BoardNav
+            label="Züge durchgehen"
+            cur={navCur}
+            len={navLen}
+            {go}
+            hot={view !== null && !watch}
+            onflip={() => (flipped = !flipped)}
+            sound
+            onhelp={(e) => {
+              helpTrigger = e.currentTarget;
+              helpOpen = true;
+            }}
+            keys
+          />
+        {/snippet}
+        {#snippet actions()}
           {#if mode === 'analysis' && ana}
             <button class="pri" onclick={next}>{perfect ? (pAll ? 'Alle nochmal' : 'Nächste Variante') : mixed ? 'Nächste Runde' : 'Nächste Variation'}</button>
             <div class="two">
@@ -940,13 +883,13 @@
           {:else if watch}
             <button class="ghost" onclick={() => go(0)}>Von vorn</button>
           {:else if perfect}
-            {#if trainer.phase === 'play'}
+            {#if trainer!.phase === 'play'}
               <button class="ghost" onclick={restart}>Neu starten</button>
             {:else}
               <button class="pri" onclick={next}>{pAll ? 'Alle nochmal' : 'Nächste Variante'}</button>
-              {#if trainer.phase === 'failed'}<button onclick={restart}>Diese nochmal</button>{:else}<button onclick={toAnalysis}>Zur Analyse</button>{/if}
+              {#if trainer!.phase === 'failed'}<button onclick={restart}>Diese nochmal</button>{:else}<button onclick={toAnalysis}>Zur Analyse</button>{/if}
             {/if}
-          {:else if trainer.phase === 'done'}
+          {:else if trainer!.phase === 'done'}
             <button class="pri" onclick={toAnalysis}>Zur Analyse</button>
             <div class="two">
               <button onclick={restart}>Nochmal</button>
@@ -965,8 +908,8 @@
               Bewertung anzeigen
             </label>
           {/if}
-        </footer>
-      </div>
+        {/snippet}
+      </SideCard>
     </section>
   </div>
   </div>
@@ -983,11 +926,11 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.75rem;
+    gap: var(--s-3);
   }
   .revend p {
     color: var(--mute);
-    margin: 0 0 0.75rem;
+    margin: 0 0 var(--s-3);
   }
   /* Layout ab 1024px: drei Spalten füllen die Höhe des Hauptbereichs (kein Seiten-Scrollen); das Brett
      (samt Bewertungsleiste) wird aus Höhe und Breite dieses Bereichs berechnet, alle Spalten schließen bündig ab.
@@ -996,7 +939,7 @@
     display: contents;
   }
   .wrap {
-    --gap: clamp(1rem, 2vw, 2rem);
+    --gap: clamp(var(--s-4), 2vw, var(--s-6));
     --pad: calc(8vw + 1.5rem); /* Seitenrand des Bandes (2 × 4vw) plus Scrollleiste */
     --bs: max(18rem, min(calc(100dvh - 14rem), calc(100vw - 20rem - var(--gap) - var(--pad))));
     display: grid;
@@ -1107,7 +1050,7 @@
     justify-content: center;
     flex-wrap: nowrap;
     gap: var(--s-2);
-    height: 2.75rem;
+    height: var(--ctl-m);
     margin-top: var(--s-3);
   }
   /* Fortschrittspunkte: ein Punkt je eigenem Zug */
@@ -1130,10 +1073,10 @@
     box-shadow: none;
   }
 
-  /* Sprechblase über dem Brett (wie bei Chessigma) */
+  /* Zusätze in der Sprechblase (CoachBubble): Sterne, Fehler und Tipps, noch unsichere Stellen */
   .unsure {
     display: block;
-    margin-top: 0.25rem;
+    margin-top: var(--s-1);
     font-weight: 500;
   }
   .unsure a {
@@ -1142,163 +1085,19 @@
     text-decoration: underline;
     text-underline-offset: 0.15em;
   }
+  .stars {
+    color: var(--warn);
+    letter-spacing: -1px;
+    margin-right: 0.375rem;
+  }
+  .mute {
+    color: var(--mute);
+    margin-right: 0.375rem;
+  }
   .sess {
     margin: var(--s-2) 0 0;
     font-size: var(--t-xs);
     color: var(--mute);
-  }
-  /* Status-Strip über dem Brett: feste Höhe, damit das Brett nie springt; „mehr“ klappt als Overlay auf */
-  .coach {
-    position: relative;
-    display: flex;
-    gap: var(--s-3);
-    align-items: center;
-    height: 3rem;
-    padding: 0 var(--s-3);
-    border-radius: var(--r-m) var(--r-m) 0 0;
-    background: var(--panel);
-    font-size: var(--t-s);
-    line-height: 1.3;
-  }
-  .coach .txt {
-    min-width: 0;
-    flex: 1;
-  }
-  .coach .txt > p:first-child {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    overflow: hidden;
-  }
-  .coach.good,
-  .coach.done {
-    background: color-mix(in srgb, var(--badge-good) 22%, var(--bg));
-  }
-  .coach.bad {
-    background: color-mix(in srgb, var(--badge-bad) 16%, var(--bg));
-  }
-  .coach .txt .rest {
-    position: absolute;
-    z-index: 5;
-    left: 0;
-    right: 0;
-    top: 100%;
-    max-height: 9rem;
-    overflow-y: auto;
-    padding: var(--s-2) var(--s-3);
-    border-radius: 0 0 var(--r-m) var(--r-m);
-    background: var(--surface-2);
-    box-shadow: var(--e-2);
-    color: var(--ink);
-  }
-  .ico {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 1.75rem;
-    height: 1.75rem;
-    border-radius: 50%;
-    font-weight: 700;
-    font-size: var(--t-s);
-    color: var(--badge-ink);
-    background: var(--mute);
-    margin-top: 0;
-  }
-  .ico svg {
-    width: 1rem;
-    height: 1rem;
-    fill: none;
-    stroke: var(--badge-ink);
-    stroke-width: 1.9;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .done .ico svg path {
-    fill: var(--badge-ink);
-    stroke-width: 1.2;
-    /* Abschluss: der Stern zeichnet sich ein und füllt sich dann („Checkmark draw“ aus dem Design von toms-branch) */
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    fill-opacity: 0;
-    animation:
-      star-draw var(--dur-4) var(--ease-in-out) 0.2s forwards,
-      star-fill var(--dur-2) var(--ease-out) 0.65s forwards;
-  }
-  .done .ico {
-    animation: ico-pop var(--dur-3) var(--spring) both;
-  }
-  @keyframes star-draw {
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
-  @keyframes star-fill {
-    to {
-      fill-opacity: 1;
-    }
-  }
-  @keyframes ico-pop {
-    from {
-      scale: 0.4;
-      opacity: 0;
-    }
-  }
-  .good .ico,
-  .done .ico {
-    background: var(--badge-good);
-  }
-  .bad .ico {
-    background: var(--badge-bad);
-  }
-  .txt p {
-    margin: 0;
-  }
-  .txt b {
-    margin-right: 0.375rem;
-  }
-  .txt .lead {
-    margin-right: 0.375rem;
-  }
-  .txt .mute {
-    color: var(--mute);
-    margin-right: 0.375rem;
-  }
-  /* „mehr“: nur ein dezenter Pfeil am Ende des Satzes */
-  button.more {
-    display: inline-grid;
-    place-items: center;
-    vertical-align: middle;
-    width: 1.5rem;
-    height: 1.5rem;
-    border-radius: var(--r-s);
-    color: var(--mute);
-    cursor: pointer;
-  }
-  button.more:hover {
-    color: var(--ink);
-    background: color-mix(in srgb, var(--ink) 8%, transparent);
-  }
-  button.more:focus-visible {
-    outline: var(--focus-w) solid var(--focus);
-  }
-  button.more svg {
-    width: 1rem;
-    height: 1rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    transition: transform var(--dur-1) var(--ease-out);
-  }
-  button.more.open svg {
-    transform: rotate(180deg);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    button.more svg {
-      transition: none;
-    }
   }
 
   .pick {
@@ -1366,72 +1165,9 @@
   .left > :global(.nb) {
     flex: 1 1 8rem;
   }
-  /* Rechte Karte: eine flache Fläche, Bereiche nur durch 1px-Linien getrennt (kein Box-in-Box) */
+  /* Rechte Karte (SideCard): Inhalt je Tab; Zugliste und Analyse scrollen innen */
   .right {
     align-self: stretch;
-  }
-  .card {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    contain: size; /* bestimmt die Zeilenhöhe nicht mit, nimmt nur die Höhe von Brett und Kopfzeile an */
-    background: var(--panel);
-    border-radius: var(--r-l);
-    overflow: hidden;
-  }
-  .panel {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: none;
-  }
-  .phead {
-    display: grid;
-    gap: var(--s-2);
-    padding: var(--s-3) var(--s-4);
-    border-bottom: 1px solid var(--line);
-  }
-  .pline {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    font-size: var(--t-s);
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .pcount {
-    font-size: var(--t-m);
-    font-weight: 700;
-    color: var(--ink);
-    font-variant-numeric: tabular-nums;
-  }
-  .bar {
-    height: 0.375rem;
-    border-radius: var(--r-pill);
-    background: var(--line);
-    overflow: hidden;
-  }
-  .bar i {
-    display: block;
-    height: 100%;
-    border-radius: inherit;
-    background: var(--good);
-    transition: width var(--dur-3) var(--ease-out);
-  }
-  .scroll {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    padding: 0.375rem 0.5rem;
-  }
-  /* Tabs „Züge“ / „KI-Chat“ oben in der Karte; der Inhalt darunter wechselt, Navigation und Aktionen bleiben */
-  .tabbar {
-    padding: var(--s-2) var(--s-3);
-    border-bottom: 1px solid var(--line);
   }
   .pane {
     flex: 1;
@@ -1442,113 +1178,19 @@
   .pane[hidden] {
     display: none;
   }
-  .card :global(.scroll > .moves) {
-    margin-top: 0.25rem;
-  }
-  .mtable {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    font-variant-numeric: tabular-nums;
-  }
-  .mtable li {
-    display: grid;
-    grid-template-columns: 2.5rem 1fr 1fr;
-    align-items: center;
-    min-height: 2.5rem;
-    font-size: var(--t-l);
-    border-radius: var(--r-s);
-  }
-  .mtable li.none {
-    grid-template-columns: 2.5rem 1fr;
-    color: var(--mute);
-    font-size: var(--t-s);
-  }
-  .mtable .no {
-    color: var(--mute);
-    padding-left: 0.625rem;
-    font-size: var(--t-xs);
-  }
-  .mtable .mv {
-    justify-self: start;
-    padding: 0.1875rem 0.5rem;
-    border-radius: var(--r-s);
-    font-weight: 600;
-    font-size: var(--t-l);
-    cursor: pointer;
-  }
-  .mtable button.mv:hover {
-    background: var(--accbg);
-  }
-  .mtable button.mv:focus-visible {
-    outline: var(--focus-w) solid var(--focus);
-  }
-  .mtable .mv.pre {
-    color: var(--mute);
-    font-weight: 400;
-  }
-  .mtable .mv.on {
-    background: var(--acc);
-    color: var(--bg);
-  }
-  .mtable .mv.empty {
-    cursor: default;
-    color: var(--mute);
-  }
-  /* Navigationsleiste: ⏮ ◀ ▶ ⏭ | drehen, Ton */
-  .navbar {
-    display: flex;
-    gap: 0.25rem;
-    padding: var(--s-2);
-    border-top: 1px solid var(--line);
-  }
-  .navbar .ib {
+  .scroll {
     flex: 1;
-    width: auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0.375rem var(--s-2);
   }
-  .ib.hot {
-    background: var(--ink);
-    color: var(--bg);
+  .scroll > :global(.moves) {
+    margin-top: var(--s-1);
   }
-  .ib.hot:hover:not(:disabled) {
-    background: var(--ink);
-  }
-  .sep {
-    width: 1px;
-    margin: 0.375rem 0.125rem;
-    background: var(--line);
-  }
-  .actions {
-    display: grid;
-    gap: var(--s-2);
-    padding: var(--s-3);
-    border-top: 1px solid var(--line);
-  }
-  .actions :is(button, .btn) {
-    width: 100%;
-  }
-  .actions .two {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
-  }
-  .actions .sw {
-    font-size: var(--t-s);
-    min-height: 2rem;
-  }
-  /* mittlere und schmale Breite: Karte so hoch wie ihr Inhalt */
+  /* mittlere und schmale Breite: Karte so hoch wie ihr Inhalt, die Liste begrenzt */
   @media (max-width: 1023px) {
-    .card {
-      contain: none;
-      height: auto;
-    }
     .scroll {
       max-height: 30vh;
     }
-  }
-  .stars {
-    color: var(--warn);
-    letter-spacing: -1px;
-    margin-right: 0.375rem;
   }
 </style>

@@ -95,8 +95,8 @@
 <style>
   .count {
     min-width: 1.5rem;
-    margin-left: 0.5rem;
-    padding: 0.125rem 0.5rem;
+    margin-left: var(--s-2);
+    padding: 0.125rem var(--s-2);
     border-radius: var(--r-pill);
     background: var(--pri-bg);
     color: var(--pri-fg);
@@ -107,7 +107,7 @@
   .tabs {
     position: relative;
     display: inline-flex;
-    padding: 0.25rem;
+    padding: var(--s-1);
     border-radius: var(--r-pill);
     background: color-mix(in srgb, var(--ink) 7%, var(--bg));
   }
@@ -143,7 +143,7 @@
     z-index: 1;
     min-height: 0;
     height: 2rem;
-    padding: 0 1rem;
+    padding: 0 var(--s-4);
     border: 0;
     background: none;
     box-shadow: none;
@@ -170,7 +170,7 @@
   }
   a.opt:focus-visible {
     outline: var(--focus-w) solid var(--focus);
-    outline-offset: 2px;
+    outline-offset: 0.125rem;
   }
   /* Handy: lange Beschriftungen umbrechen, statt aus dem Kasten zu laufen */
   @media (max-width: 599px) {
@@ -185,7 +185,7 @@
       white-space: normal;
       height: auto;
       min-height: 2rem;
-      padding: 0.25rem 0.75rem;
+      padding: var(--s-1) var(--s-3);
       line-height: 1.2;
     }
   }

@@ -74,8 +74,8 @@
   }
   .rail {
     position: relative;
-    height: 2.25rem;
-    margin: 0 0.75rem;
+    height: var(--ctl-s);
+    margin: 0 var(--s-3);
     cursor: pointer;
     touch-action: none;
     border-radius: var(--r-s);
@@ -99,7 +99,7 @@
   }
   .fill {
     background: var(--acc);
-    transition: width 0.25s var(--spring);
+    transition: width var(--dur-2) var(--spring);
   }
   .dot {
     position: absolute;
@@ -123,11 +123,11 @@
     margin: -0.75rem 0 0 -0.75rem;
     border-radius: 50%;
     background: var(--bg);
-    border: 2px solid var(--acc);
+    border: 0.125rem solid var(--acc);
     box-shadow: var(--e-1);
     transition:
-      left 0.25s var(--spring),
-      scale 0.2s var(--spring);
+      left var(--dur-2) var(--spring),
+      scale var(--dur-2) var(--spring);
   }
   .knob.drag {
     scale: 1.15;
@@ -135,7 +135,7 @@
   .ends {
     display: flex;
     justify-content: space-between;
-    margin-top: 0.25rem;
+    margin-top: var(--s-1);
     color: var(--mute);
     font-size: var(--t-s);
   }

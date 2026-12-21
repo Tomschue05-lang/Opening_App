@@ -43,14 +43,14 @@
   .streak {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: var(--s-3);
     margin-right: 0.875rem;
     user-select: none;
   }
   .item {
     display: inline-flex;
     align-items: center;
-    gap: 0.25rem;
+    gap: var(--s-1);
     cursor: default;
   }
   .flame {
@@ -101,13 +101,13 @@
   }
 
   .pop {
-    animation: pop 0.5s var(--spring);
+    animation: pop var(--dur-4) var(--spring);
   }
   .flicker {
-    animation: flicker 0.6s ease-out;
+    animation: flicker var(--dur-4) var(--ease-out);
   }
   .shake {
-    animation: shake 0.45s ease-out;
+    animation: shake var(--dur-4) var(--ease-out);
   }
   @keyframes pop {
     0% {

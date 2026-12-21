@@ -118,7 +118,7 @@
   .toggle {
     display: grid;
     grid-template-columns: 1.5rem minmax(0, 1fr);
-    gap: 0.5rem;
+    gap: var(--s-2);
     align-items: start;
     width: 100%;
     cursor: pointer;
@@ -127,7 +127,7 @@
   }
   .toggle:focus-visible {
     outline: var(--focus-w) solid var(--focus);
-    outline-offset: 3px;
+    outline-offset: 0.1875rem;
   }
   /* der Pfeil als eigenes Feld links neben dem Titel */
   .chev {
