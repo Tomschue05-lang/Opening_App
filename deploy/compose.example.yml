@@ -1,0 +1,28 @@
+# Beispiel für Option A (Hetzner VPS). Platzhalter in <> ersetzen; Geheimnisse nur in der .env auf dem Server.
+services:
+  trainer:
+    image: ghcr.io/<github-nutzer>/<repo>:v0.1.0   # fester Tag; Rollback = alten Tag eintragen
+    restart: unless-stopped
+    environment:
+      OPENING_TRAINER_MODE: server
+      OPENING_TRAINER_PUBLIC_BASE_URL: https://<domain>
+      OPENING_TRAINER_SECRET: ${OPENING_TRAINER_SECRET}   # >= 32 Zeichen, aus .env
+      TRAINER_ALLOWED_HOSTS: <domain>
+      OPENING_TRAINER_TRUSTED_PROXIES: 172.16.0.0/12      # Docker-Netz, in dem Caddy läuft
+      OPENING_TRAINER_REGISTRATION: closed
+    volumes:
+      - trainer-data:/data        # DuckDB + SQLite; genau ein Container darf darauf schreiben
+    expose: ["8000"]              # nicht nach außen, nur über Caddy
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on: [trainer]
+
+volumes:
+  trainer-data:
+  caddy-data:
