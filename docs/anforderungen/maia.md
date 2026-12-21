@@ -32,7 +32,7 @@ Wunsch des Nutzers: Das Repertoire gegen einen Gegner spielen, der **wie ein Men
   - **Buchzüge (40 %):** Anteil der eigenen Züge bis zum Theorie-Ende, die Buchzüge waren; Repertoire-Züge zählen voll, andere Buchzüge zu 80 %.
 - Wie beim Schach-Elo: erwartetes Ergebnis E aus der eigenen Elo und der des Gegners, Änderung `K · (S − E)`, K = 40 in den ersten 10 Partien, danach 20. Start bei 1200.
 - Es gibt eine **Gesamt-Elo** und eine **Elo je Opening** (das Repertoire-Opening, in dem die Partie die meisten eigenen Züge lief).
-- **Nach der Partie:** die Punkte groß („+12“) mit der Rechnung dahinter (Stellung am Ende, Buchzüge, erwartetes Ergebnis), wo die Theorie verlassen wurde und von wem, dazu „Zur Analyse“ und „Nochmal“. Eine Rating-Seite zeigt den Verlauf.
+- **Nach der Partie:** die Punkte groß („+12“) mit der Rechnung dahinter (Stellung am Ende, Buchzüge, erwartetes Ergebnis), wo die Theorie verlassen wurde und von wem, dazu „Zur Analyse“ und „Nochmal“. Eine Rating-Seite zeigt den Verlauf. Seit 21.12.2026 steht „Rating“ nicht mehr in der App-Leiste, sondern ist über „Mein Rating“ bei „Gegen Maia“ erreichbar (Wunsch des Nutzers); die Seite passt am Desktop ohne Seiten-Scrollen ins Fenster, lange Listen scrollen innen.
 - Die Gewichte sind erste Annahmen und werden nach etwa 20 Testpartien kalibriert. Die endgültigen Werte kommen hierher.
 
 ### 7.5 Später
