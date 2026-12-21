@@ -91,8 +91,8 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | J5 | Wiederholen/Training und Gegen Maia bündig und ohne Scrollen | J2, J3 | M | ✅ |
 | J6 | Browser-Audit und Polish (Overflow-Messung, `impeccable detect`), **zuständig: Sejat**, hinten angestellt | J5 | S | ⬜ |
 | **K** | **Runde 6: CI/CD-Pipeline auf GitHub (21.12.2026)** | | | |
-| K1 | CI-Grundgerüst: Tests, Typen, Build, `validate`, Coverage-Ratsche | – | M | ⬜ |
-| K2 | Sicherheits-Checks: CodeQL, gitleaks, pip-audit, npm audit, ruff-Sicherheitsregeln | – | S | ⬜ |
+| K1 | CI-Grundgerüst: Tests, Typen, Build, `validate`, Coverage-Ratsche | – | M | 🟡 auf `feature/k1-ci-grundgeruest` |
+| K2 | Sicherheits-Checks: CodeQL, gitleaks, pip-audit, npm audit, ruff-Sicherheitsregeln | – | S | 🟡 auf `feature/k2-sicherheit` (CI grün) |
 | K3 | Codequalität: ruff, ESLint, Prettier, Duplikate (jscpd), toter Code (vulture, knip), Komplexität | – | M | ⬜ |
 | K4 | Rauchtest im Browser in der CI (Playwright gegen die gebaute App) | K1 | S | ⬜ |
 | K5 | Docker-Image mit Scan (Trivy) und SBOM als Artefakt | K1 | M | ⬜ |
@@ -116,6 +116,9 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | M4 | Passkeys als zusätzliche Anmeldeart | M2 | M | ⬜ |
 | M5 | Mailversand: Passwort zurücksetzen, Magic-Link | M2 | M | ⬜ |
 | M6 | Konto exportieren und löschen (DSGVO) | M3 | S | ⬜ |
+| **N** | **Runde 7: Design vereinheitlichen (21.12.2026)** | | | |
+| N1 | Komponenten vereinheitlichen: Buttons, Karten, Eingabefelder, Abstände, Farben aus einer Quelle | J5 | M | ⬜ |
+| N2 | Seitenwechsel und Seitenanimationen einheitlich und ruhig | N1 | M | ⬜ |
 
 **Runde 6, Reihenfolge und was parallel geht** (Stand 21.12.2026):
 - **Welle 1, parallel:** K1, K2, K3 (je eine eigene Workflow-Datei), L1.
@@ -123,6 +126,7 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 - **Welle 3:** L5, L7, L8 (nach L4); L9 (nach L3); M1 (nach L1, Login erst, wenn die Daten stehen).
 - **Welle 4:** L6; M2, M3; K6.
 - **Welle 5:** L10, L11; M4, M5, M6.
+- **Runde 7:** N1 nach der Design-Inventur, N2 nach N1; beide vor L9, damit die Insights-Seite gleich die einheitlichen Komponenten nutzt.
 
 **Runde 3, empfohlene Reihenfolge und was parallel geht** (Stand 19.12.2026):
 - **Welle 1, parallel:** H1 (nur `Board.svelte`), H2 (neue Komponente plus eine Zeile in `TrainPage.svelte`), H3 (nur `OpeningPage.svelte`), H5 (nur Backend), D4 (Maia-Seite; sein Umbau `TrainLayout.svelte` berührt `TrainPage.svelte`, deshalb H2 vorher mergen oder beim Zusammenführen aufpassen).
@@ -985,3 +989,19 @@ Ableitungen (Winrates, Quoten) sind Views oder Abfragen, keine gespeicherten Zah
 ### M6 Konto exportieren und löschen
 - Export aller Daten eines Nutzers als JSON/ZIP; Löschen entfernt alle Zeilen mit seiner `user_id` aus SQLite und Warehouse (geteilte Bewertungen in `fact_eval` bleiben, sie enthalten keine Personendaten).
 - **Fertig, wenn** nach dem Löschen keine Zeile mit der `user_id` mehr existiert.
+
+---
+
+## N: Runde 7, Design vereinheitlichen (21.12.2026)
+**Wunsch des Nutzers:** Das Design auf Abweichungen prüfen und alle Komponenten gleich aufziehen, besonders die Buttons: gleiche Paddings, gleiche Abstände, gleiche Farben, gleiche Zustände. Dazu ordentliche Animationen auf den Seiten und bei Seitenwechseln. Grundlage ist eine Design-Inventur (Buttons, Karten, Eingabefelder, feste Werte statt Tokens, Übergänge). Abgegrenzt von J6 (Sejat): Overflow-Messung, `impeccable detect`, Plan-Pfeil-Kontrast und Farbstein gehören nicht hierher.
+
+### N1 Komponenten vereinheitlichen
+- Eine Quelle je Komponente: Button-Varianten (primär, sekundär, ghost, Icon, Tab/Segment) und Größen (s, m) als globale Klassen oder Svelte-Komponente in `app.css` bzw. `components/`, lokale Kopien in den Seiten entfernen.
+- Gleiche Höhe, Padding, Schrift, Rundung und Zustände (hover, active, focus-visible, disabled) für alle Buttons; Karten, Panels und Eingabefelder mit einem Standard aus den Tokens (`--s-*`, `--r-*`, `--e-*`, `--t-*`).
+- Feste Farben, px-Werte und Abstände ohne Token in `.svelte`-Dateien durch Tokens ersetzen (Ausnahme: Brettfarben, 1px-Linien, Breakpoints).
+- **Fertig, wenn** jede Button-Art in einer Datei definiert ist, keine Seite eigene Button-Stile mehr hat und `npm run check`, Tests und Build grün sind.
+
+### N2 Seitenwechsel und Seitenanimationen
+- Ein Übergang für alle Seitenwechsel (View Transitions API mit Fallback ohne Animation), gleiche Dauer und Easing aus Bewegungs-Tokens (`--dur-*`, `--ease-*`, `--spring`), kein Layout-Springen; Elemente innerhalb der Seiten (Listen, Karten, Sprechblase) mit einheitlichem, dezentem Einblenden.
+- Bei `prefers-reduced-motion` keine Bewegung, nur sofortiger Wechsel.
+- **Fertig, wenn** alle Seitenwechsel denselben Übergang haben, nichts springt und reduzierte Bewegung überall greift.

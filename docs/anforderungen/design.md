@@ -200,3 +200,5 @@ Wunsch des Nutzers (19.12.2026): Das Design wirkt noch zu sehr nach KI-Vorlage. 
 - **App-Leiste im Stil von C** auf jeder Seite: links „Opening-Trainer“, in der Mitte ein Segment-Schalter mit „Openings“, „Wiederholen“, „Perfektionieren“, „Gegen Maia“, „Rating“; rechts Streak-Flammen, „?“ und Hell/Dunkel. Die heutige Startseite bleibt unverändert und ist der Tab „Openings“; die übrigen Tabs werden später gefüllt.
 - Entwürfe A und B werden nicht umgesetzt; der Rest des Designs bleibt vorerst, wie er ist.
 
+### 10.15 Einheitliche Komponenten und Seitenwechsel ⬜ (Tasks N1, N2, 21.12.2026)
+Wunsch des Nutzers: Alle Komponenten gleich aufgebaut, besonders Buttons (gleiche Paddings, Abstände, Farben, Zustände), jede Komponente nur an einer Stelle definiert. Seitenwechsel mit einem einheitlichen, ruhigen Übergang (View Transitions API, Bewegungs-Tokens), bei reduzierter Bewegung ohne Animation.
