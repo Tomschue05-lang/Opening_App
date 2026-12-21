@@ -48,6 +48,15 @@ jobs:
           # Geprüft werden die tatsächlich installierten Pakete in /opt/venv und das Betriebssystem.
           skip-files: /app/uv.lock
 
+      - name: Trivy-Befund als Annotationen (nur bei Fehler)
+        if: failure()
+        run: |
+          trivy image --quiet --format json --severity HIGH,CRITICAL --ignore-unfixed \
+            --skip-files /app/uv.lock opening-trainer:ci > trivy.json || true
+          jq -r '.Results[]? as $r
+            | ($r.Vulnerabilities[]? | "::error title=Trivy \(.VulnerabilityID)::\(.PkgName) \(.InstalledVersion) → \(.FixedVersion) (\(.Severity)) in \($r.Target)"),
+              ($r.Secrets[]? | "::error title=Trivy Secret::\(.RuleID) in \($r.Target):\(.StartLine) (\(.Severity))")' trivy.json | head -40
+
       - name: SBOM erzeugen
         uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
