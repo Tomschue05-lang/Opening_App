@@ -1,24 +1,4 @@
 [Event "Skandinavisch mit Schwarz: 2...Sf6 3.Lb5+"]
 [Result "*"]
 
-1. e4
-1... d5 { [%cal Gd5e4] [%hint Der d-Bauer zwei Felder.] }
-2. exd5
-2... Nf6 { [%cal Gf6d5] [%hint Entwickle den Springer nach f6.] }
-3. Bb5+
-3... Bd7 { Läufer blockt das Schach, beste Antwort. [%hint Block das Schach mit dem Läufer.] }
-4. Bxd7+
-4... Qxd7 { Die Dame holt den Läufer zurück. [%hint Nimm den Läufer mit der Dame.] }
-5. c4
-5... e6 { Hebel gegen d5. [%hint Spiel e6 gegen den Bauern d5.] }
-6. dxe6
-6... Qxe6+ { Mit Schach, dann Damentausch. [%hint Nimm den Bauern e6 mit Schach.] }
-7. Qe2
-7... Qxe2+ { [%hint Tausche die Damen auf e2.] }
-8. Nxe2
-8... Nc6 { [%hint Entwickle den Springer nach c6.] }
-9. O-O
-9... Be7 { [%hint Entwickle den Läufer nach e7.] }
-10. d3
-10... O-O { [%hint Rochiere kurz.] }
-*
+1. e4 d5 { [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] } 2. exd5 Nf6 { [%cal Gf6d5] [%hint Bring den Königsspringer ins Spiel.] } 3. Bb5+ Bd7 { Läufer blockt das Schach, beste Antwort. [%hint Block das Schach mit dem Läufer.] } 4. Bxd7+ Qxd7 { Die Dame holt den Läufer zurück. [%hint Nimm mit der Dame zurück.] } 5. c4 e6 { Hebel gegen d5. [%hint Greif den feindlichen Bauern an.] } 6. dxe6 Qxe6+ { Mit Schach, dann Damentausch. [%hint Nimm mit der Dame zurück.] } 7. Qe2 Qxe2+ { [%hint Schlag mit der Dame, aber sicher.] } 8. Nxe2 Nc6 { [%hint Entwickle den Damenspringer zum Zentrum.] } 9. O-O Be7 { [%hint Bring den Königsläufer ins Spiel.] } 10. d3 O-O { [%hint Sichere den König und aktiviere den Turm.] } *

@@ -1,13 +1,4 @@
 [Event "Trompowsky: 2...d5 3.e3 c5"]
 [Result "*"]
 
-1. d4 { [%hint Der Damenbauer zwei Felder.] }
-1... Nf6 2. Bg5 { [%cal Gg5f6] [%hint Entwickle den Läufer auf g5.] }
-2... d5 3. e3 { Öffnet den Läufer f1. [%cal Ge3d4] [%hint Stütze d4 und öffne den Läufer.] }
-3... c5 4. Bxf6 { [%cal Gg5f6] [%hint Schlage den Springer.] }
-4... gxf6 5. dxc5 { Gewinnt einen Bauern, Schwarz holt ihn zurück. [%cal Gd4c5] [%hint Nimm den Bauern c5.] }
-5... e6 6. Nc3 { [%cal Gb1c3] [%hint Entwickle den Damenspringer.] }
-6... Nc6 7. Nf3 { [%cal Gg1f3] [%hint Entwickle den Springer.] }
-7... Bxc5 8. Bb5 { [%cal Gf1b5] [%hint Fessele den Springer c6.] }
-8... Bd7 *
-*
+1. d4 { [%hint Erobere Raum im Zentrum.] } 1... Nf6 2. Bg5 { [%cal Gg5f6] [%hint Entwickle den Läufer mit Druck auf den Springer.] } 2... d5 3. e3 { Öffnet den Läufer f1. [%cal Ge3d4] [%hint Stütze d4 und öffne den Läufer.] } 3... c5 4. Bxf6 { [%cal Gg5f6] [%hint Tausche gegen den Springer.] } 4... gxf6 5. dxc5 { Gewinnt einen Bauern, Schwarz holt ihn zurück. [%cal Gd4c5] [%hint Hol den Bauern mit einem Bauern zurück.] } 5... e6 6. Nc3 { [%cal Gb1c3] [%hint Entwickle den Damenspringer zum Zentrum.] } 6... Nc6 7. Nf3 { [%cal Gg1f3] [%hint Bring den Königsspringer ins Spiel.] } 7... Bxc5 8. Bb5 { [%cal Gf1b5] [%hint Fessele den Springer c6.] } 8... Bd7 *

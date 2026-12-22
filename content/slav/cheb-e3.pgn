@@ -1,24 +1,4 @@
 [Event "Slav Defense: 4...a6 5.e3 b5 6.b3"]
 [Result "*"]
 
-1. d4
-1... d5 { [%hint Zieh den Bauern nach d5.] }
-2. c4
-2... c6 { [%hint Zieh den Bauern nach c6.] }
-3. Nf3
-3... Nf6 { [%hint Zieh den Springer nach f6.] }
-4. Nc3
-4... a6 { Chebanenko: ...a6 und ...b5 setzen gleich Druck am Damenflügel. [%hint Zieh den Bauern nach a6.] }
-5. e3
-5... b5 { Der Bauer greift c4 an. [%hint Zieh den Bauern nach b5.] }
-6. b3
-6... Bg4 { Der Läufer fesselt den Springer f3. [%hint Zieh den Läufer nach g4.] }
-7. Be2
-7... e6 { Jetzt kann der Läufer nach d6. [%hint Zieh den Bauern nach e6.] }
-8. O-O
-8... Nbd7 { Entwickelt den Springer. [%hint Zieh den Springer nach d7.] }
-9. h3
-9... Bh5 { Der Läufer bleibt auf der Diagonale. [%hint Zieh den Läufer nach h5.] }
-10. Bb2
-10... Bd6 { Der Läufer zielt auf h2. [%hint Zieh den Läufer nach d6.] }
-*
+1. d4 d5 { [%hint Besetze das Zentrum mit einem Bauern.] } 2. c4 c6 { [%hint Stütze das Zentrum und gib der Dame Raum.] } 3. Nf3 Nf6 { [%hint Entwickle den Königsspringer zum Zentrum.] } 4. Nc3 a6 { Chebanenko: ...a6 und ...b5 setzen gleich Druck am Damenflügel. [%hint Gewinne Raum am Damenflügel.] } 5. e3 b5 { Der Bauer greift c4 an. [%hint Greif den feindlichen Bauern an.] } 6. b3 Bg4 { Der Läufer fesselt den Springer f3. [%hint Entwickle den Läufer mit Druck auf den Springer.] } 7. Be2 e6 { Jetzt kann der Läufer nach d6. [%hint Stütze das Zentrum und öffne den Läufer.] } 8. O-O Nbd7 { Entwickelt den Springer. [%hint Entwickle den Damenspringer zum Zentrum.] } 9. h3 Bh5 { Der Läufer bleibt auf der Diagonale. [%hint Setz den Springer mit dem Läufer unter Druck.] } 10. Bb2 Bd6 { Der Läufer zielt auf h2. [%hint Bring den Königsläufer ins Spiel.] } *
