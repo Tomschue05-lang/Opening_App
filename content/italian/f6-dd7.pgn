@@ -1,0 +1,12 @@
+[Event "Italienisch: 3...f6? 4.d4 d6 5.c3 Lg4 6.Db3"]
+[Result "*"]
+
+1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] } 1... e5 2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] } 2... Nc6 3. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum schwächsten Punkt f7.] }
+3... f6 { Ein Fehler: f6 nimmt dem Springer das beste Feld und öffnet die Diagonale zum König. }
+4. d4 { Sofort ins Zentrum, während Schwarz unentwickelt ist. [%cal Gd4e5] [%hint Öffne die Mitte.] }
+4... d6 5. c3 { Stützt d4 und öffnet der Dame den Weg nach b3. [%cal Gd1b3] [%hint Stütze d4 und mach der Dame Platz.] }
+5... Bg4 6. Qb3 { Dame und Läufer zielen auf g8, die Dame auch auf b7. [%cal Gb3g8,Gb3b7] [%hint Die Dame geht auf die Diagonale zu Schwarz.] }
+6... Qd7 { Ein großer Fehler: Der Springer g8 bleibt zu schwach gedeckt. }
+7. Bxg8 { Erst den Springer nehmen, die Dame dahinter wartet. [%cal Gb3g8] [%hint Schlag den Springer auf g8.] }
+7... Rxg8 8. Qxg8 { Ein ganzer Turm gewonnen. [%hint Die Dame holt den Turm.] }
+*

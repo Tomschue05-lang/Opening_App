@@ -27,22 +27,35 @@ text: Evans-Gambit: b4 lenkt den Läufer ab, dann c3 und d4 mit Tempo.
 - **g5**: Für Sg5 gegen f7 und für Lg5, das den Springer f6 fesselt.
 - **e5**: Nach d4 und dxe5 kann dein Bauer den Springer f6 vertreiben.
 
+## Wohin die Figuren gehören
+- **Lc4** auf der Diagonale gegen f7, notfalls nach **b3** oder **c2** zurück.
+- **Sf3**, der Damenspringer über **d2-f1-g3**, 0-0 und **Te1**.
+
+## Wann Sg5 und Lxf7+ klappen
+**Sg5** passt im Zweispringerspiel (3...Sf6). Hat Schwarz ...h6 gezogen, geht der Springer auf g5 verloren. **Lxf7+** lohnt nur, wenn danach ein Damenschach oder eine Gabel Material zurückholt.
+
+## Wenn Schwarz vom Buch abweicht
+- **Trödelt er** (...h6, ...Sh6, ...f6): Sofort d4.
+- **3...h6 4.d4 Sf6?** e5 ist zu schwach: Sxe5.
+- **Greift er mit ...f5 an:** Nicht schlagen, sondern d4.
+- **Dame oder König stehen auf der e-Linie:** Te1.
+- **Schach, das du blocken kannst?** Blocken mit Entwicklung (Sc3 oder Ld2).
+
 ## Stärken
-- Natürliche Entwicklung: Jede Figur steht auf einem logischen Feld.
-- Sowohl scharfe Gambits als auch ruhiges Manövrieren sind möglich.
-- Viele Fallen für den Gegner, etwa die Lolli-Falle oder das Seekadettenmatt.
+- Jede Figur steht auf einem logischen Feld.
+- Scharfes Gambit oder ruhiges Manövrieren: Du wählst.
 
 ## Schwächen
-- Der Lc4 kann mit ...Sa5 oder ...d5 abgetauscht oder vertrieben werden.
+- Der Lc4 kann mit ...Sa5 oder ...d5 vertrieben werden.
 - Ein zu frühes d4 ohne Vorbereitung lässt Schwarz mit ...d5 befreien.
-- Im ruhigen Aufbau mit d3 ist der Vorteil klein, man muss lange manövrieren.
+- Mit d3 ist der Vorteil klein.
 
 ## Langfristige Chancen
-- Ruhiger Plan: d3, 0-0, Te1, Sbd2-f1-g3 und später d4 oder ein Angriff am Königsflügel.
+- Ruhiger Plan: d3, dann später d4 oder ein Angriff am Königsflügel.
 - Im Evans-Gambit: offene Linien und Angriff gegen den König in der Mitte.
 - Der Lc4 wird nach a4 und Lc2/La2 zu einer starken Figur auf der Diagonale gegen f7.
 
 ## Risiken
-- 4.Sg5 im Zweispringerspiel lohnt sich nur, wenn du die Linien nach 4...d5 kennst. Gegen 4...Lc5 (Traxler) drohen Gegenangriffe auf f2.
+- Nach 4.Sg5 solltest du 4...d5 kennen. 4...Lc5 (Traxler) greift f2 an.
 - Im Evans-Gambit fehlt dir ein Bauer: Ohne Initiative stehst du schlechter.
 - Fesselungen mit ...Lg4 gegen den Sf3 können lästig werden.

@@ -1,0 +1,13 @@
+[Event "Läuferspiel: 2...d6 3.Sf3 Sf6 ruhig entwickeln"]
+[Result "*"]
+
+1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] } 1... e5 2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
+2... d6 { Vorsichtig: Schwarz stützt e5, sperrt aber seinen Läufer f8 etwas ein. }
+3. Nf3 { Entwickeln mit Druck auf e5. [%cal Gf3e5] [%hint Bring den Königsspringer mit Druck auf e5 heraus.] }
+3... Nf6 4. Nc3 { Deckt e4 und hält d5 im Blick. [%cal Gc3e4,Gc3d5] [%hint Decke e4 mit einer Figur.] }
+4... Be7 5. d4 { Jetzt ins Zentrum: Du bekommst mehr Platz. [%cal Gd4e5] [%hint Greif e5 mit dem d-Bauern an.] }
+5... exd4 6. Nxd4 { Der Springer steht zentral. [%hint Nimm mit dem Springer zurück.] }
+6... O-O 7. O-O { König in Sicherheit, der Turm kommt ins Spiel. [%hint Bring deinen König weg.] }
+7... Nc6 8. Nxc6 { Der Tausch schwächt die schwarzen Bauern. [%cal Gd4c6] [%hint Tausch so, dass Schwarz doppelte Bauern bekommt.] }
+8... bxc6 9. Bf4 { Entwickelt mit Blick auf d6. [%cal Gf4d6] [%hint Entwickle den letzten Läufer.] }
+*

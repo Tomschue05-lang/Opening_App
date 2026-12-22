@@ -1,0 +1,14 @@
+[Event "Italienisch: 3...Lc5 4.c3 h6? 5.d4"]
+[Result "*"]
+
+1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] } 1... e5 2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] } 2... Nc6 3. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum schwächsten Punkt f7.] }
+3... Bc5 4. c3 { Bereitet d4 vor. [%cal Gd2d4] [%hint Bereite d4 mit einem Bauern vor.] }
+4... h6 { Ein Fehler: Ein Wartezug, während du das Zentrum baust. }
+5. d4 { Jetzt der Stoß ins Zentrum. [%cal Gd4c5] [%hint Ins Zentrum mit dem d-Bauern.] }
+5... exd4 6. cxd4 { Zwei Bauern im Zentrum, mehr Platz für deine Figuren. [%cal Gd4c5] [%hint Nimm mit dem c-Bauern zurück.] }
+6... Bb4+ 7. Nc3 { Blocken und dabei entwickeln. [%hint Stell eine Figur zwischen das Schach.] }
+7... Nf6 8. e5 { Vertreibt den Springer. [%cal Ge5f6] [%hint Greif den Springer mit einem Bauern an.] }
+8... d5 { Ein großer Fehler: Der Springer bleibt hängen. }
+9. exf6 { Nimm ihn. [%hint Schlag den Springer.] }
+9... dxc4 10. d5 { Greift den Sc6 an und gewinnt eine Figur. [%cal Gd5c6] [%hint Der d-Bauer greift den nächsten Springer an.] }
+*
