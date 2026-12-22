@@ -8,7 +8,7 @@
     "find": "Alle 73 sichtbar, Najdorf mit 1 Klick oder 6 Tasten.",
     "cut": "Leere Lernstand-Balken bei neuen Openings.",
     "trust": "Werkzeug. Nüchtern, etwas streifig.",
-    "scale": "Bis etwa 90 ohne Scrollen, danach wird es eng.",
+    "scale": "Gemessen: 100 von 100 sichtbar.",
     "motion": [
      [
       "Figur gleitet, 200 ms",
@@ -38,7 +38,7 @@
     "find": "28 von 73 sichtbar. Najdorf mit 6 Tasten, ohne Suche 1 Klick plus Scrollen.",
     "cut": "Spalte Zugfolge: abgeschnitten hilft sie kaum, das Panel zeigt sie ganz.",
     "trust": "Am meisten von allen drei.",
-    "scale": "100 Zeilen gehen, aber nur mit Scrollen.",
+    "scale": "Gemessen: 28 von 100 sichtbar, der Rest mit Scrollen.",
     "motion": [
      [
       "Figur gleitet, 200 ms",
@@ -68,7 +68,7 @@
     "find": "Najdorf 4 Klicks, Marshall Attack 5. Mit Suche 6 Tasten.",
     "cut": "Tastenlegende unten, Beschriftung der Linienbreite.",
     "trust": "Solide, wirkt aber wie ein Analysewerkzeug.",
-    "scale": "Ja, weil nur ein Ast offen ist. Dafür fehlt der Überblick.",
+    "scale": "Trägt 100, weil nur ein Ast offen ist. Dafür fehlt der Überblick (14 Zeilen sichtbar).",
     "motion": [
      [
       "Figur gleitet, 200 ms",
@@ -110,7 +110,7 @@
     "find": "Alle 73 sichtbar, Najdorf mit 1 Klick oder 6 Tasten. 6 Namen gekürzt.",
     "cut": "Den Balken schmaler oder ganz weg.",
     "trust": "Werkzeug, das man offen lässt.",
-    "scale": "100 passen rechnerisch, bei etwa 27 Zeilen je Spalte.",
+    "scale": "Gemessen: 100 von 100 sichtbar, 6 Namen gekürzt.",
     "motion": [
      [
       "Figur gleitet, 200 ms",
@@ -140,7 +140,7 @@
     "find": "2 Klicks zu jedem Opening, Zug für Zug 5. Mit Suche 6 Tasten.",
     "cut": "Den Seiten-Punkt neben dem Lernstand-Symbol.",
     "trust": "Hoch, jeder kennt das Prinzip vom Dateimanager.",
-    "scale": "Sehr gut, eine Familie mit 30 Openings passt noch.",
+    "scale": "Sehr gut: 2 Klicks bleiben 2 Klicks, sichtbar ist je eine Familie.",
     "motion": [
      [
       "Figur gleitet, 200 ms",
@@ -170,7 +170,7 @@
     "find": "Alle 73 sichtbar, aber ohne Lesereihenfolge. Sicher schnell nur mit Suche.",
     "cut": "Die Fläche als Maß. Ein Raster mit gleicher Kachelgröße sagt dasselbe.",
     "trust": "Eher Bericht als Werkzeug.",
-    "scale": "Schlecht. Bei 100 Openings werden die Namen gekürzt.",
+    "scale": "Gemessen: 100 von 100 sichtbar, keiner gekürzt. Das Lesen wird aber nicht leichter.",
     "motion": [
      [
       "Figur gleitet, 200 ms",
@@ -212,7 +212,7 @@
     "find": "Alle 73 sichtbar, Najdorf mit 1 Klick oder 6 Tasten. 4 Namen gekürzt.",
     "cut": "Den Häufigkeitsbalken, die Gruppe Häufigkeit reicht.",
     "trust": "Ja. Verhält sich jedes Mal gleich.",
-    "scale": "100 passen mit kleinerer Zeilenhöhe.",
+    "scale": "Gemessen: 100 von 100 sichtbar, 4 Namen gekürzt.",
     "motion": [
      [
       "Figur gleitet, 200 ms",
@@ -242,7 +242,7 @@
     "find": "Alle 73 sichtbar, aber man sucht in vier Spalten. Mit Suche 6 Tasten.",
     "cut": "Die Balken in der Spalte Neu, sie sind fast gleich lang.",
     "trust": "Ja, weil nichts von Hand verschoben wird.",
-    "scale": "Bis etwa 100, dann scrollt die Spalte Lernen.",
+    "scale": "Gemessen: 100 von 100 sichtbar, aber 43 Namen gekürzt.",
     "motion": [
      [
       "Figur gleitet, 200 ms",
@@ -272,7 +272,7 @@
     "find": "Alle 73 sichtbar, Najdorf mit 1 Klick oder 6 Tasten, 0 Namen gekürzt.",
     "cut": "Die Summenzeile, die Zahlen stehen schon in den Filtern.",
     "trust": "Am höchsten: Zahlen, die man anklicken und prüfen kann.",
-    "scale": "Sehr gut. Bei 100 scrollt nur die Liste, die Matrix bleibt.",
+    "scale": "Gemessen: 75 von 100 sichtbar. Nur die Liste scrollt, die Matrix bleibt.",
     "motion": [
      [
       "Figur gleitet, 200 ms",
@@ -302,6 +302,106 @@
    "Fälliges nach Dringlichkeit, mit einem Knopf für alles.",
    "Fällig überall gleich zählen: in Übersichten Openings, am Opening Linien.",
    "Suche in die Kopfzeile, damit sie in jeder Ansicht da ist."
+  ]
+ },
+ "r4": {
+  "summary": "Die Kern-Version ist fertig genug zum Bauen. Suche zuerst ist die schnellste für Leute, die wissen, was sie wollen. Der Zugfluss ist das beste Bild für die Opening-Seite, nicht für die Übersicht.",
+  "versions": {
+   "r4-a": {
+    "score": "9",
+    "roast": "Drei Ansichten, ein Panel, eine Auswahl, die überall bleibt. Ohne Häufigkeitsbalken ist kein Name mehr gekürzt. Wiederholen sortiert nach Dringlichkeit und startet alles mit einem Knopf. Schwach: Nach einem Zellfilter steht eine kurze Liste in einer großen leeren Fläche, und Insights zeigt keinen Verlauf über die Zeit.",
+    "find": "Alle 73 sichtbar, Najdorf mit 1 Klick oder 6 Tasten, 0 Namen gekürzt.",
+    "cut": "Die Gruppe Seite, dafür gibt es die Filter.",
+    "trust": "Ja. Das ist die Version, die ich täglich öffnen würde.",
+    "scale": "Gemessen: 100 von 100 sichtbar, keiner gekürzt.",
+    "motion": [
+     [
+      "Figur gleitet, 200 ms",
+      "zeigt, welcher Zug gespielt wurde",
+      "bleibt"
+     ],
+     [
+      "Hover-Farbe, 100 ms",
+      "zeigt, was klickbar ist",
+      "bleibt"
+     ],
+     [
+      "Balkenbreite, 200 ms",
+      "zeigt die Änderung nach dem Training",
+      "bleibt"
+     ],
+     [
+      "Training einblenden, 150 ms",
+      "trennt Üben von der Übersicht",
+      "bleibt"
+     ]
+    ]
+   },
+   "r4-b": {
+    "score": "8.5",
+    "roast": "Wer den Namen weiß, ist hier am schnellsten, weil das Feld schon wartet. „schwarz fällig“ als Eingabe ersetzt zwei Filter. Die Startliste beantwortet gleich die Frage nach heute. Aber Openings stehen doppelt auf der Seite, die Filter oben und die Worte im Feld konkurrieren, und T und R tippen im Feld Buchstaben.",
+    "find": "Alle 73 sichtbar. Najdorf mit 5 Tasten, ohne Strg K.",
+    "cut": "Die Filterleiste oben, das Feld kann das auch.",
+    "trust": "Ja, wenn man Tastatur mag. Für Einsteiger etwas leer erklärt.",
+    "scale": "Gemessen: 87 von 100 sichtbar, der Rest mit kurzem Scrollen.",
+    "motion": [
+     [
+      "Figur gleitet, 200 ms",
+      "zeigt, welcher Zug gespielt wurde",
+      "bleibt"
+     ],
+     [
+      "Hover-Farbe, 100 ms",
+      "zeigt, was klickbar ist",
+      "bleibt"
+     ],
+     [
+      "Balkenbreite, 200 ms",
+      "zeigt die Änderung nach dem Training",
+      "bleibt"
+     ],
+     [
+      "Training einblenden, 150 ms",
+      "trennt Üben von der Übersicht",
+      "bleibt"
+     ]
+    ]
+   },
+   "r4-c": {
+    "score": "8",
+    "roast": "Endlich ein Diagramm, das man lesen kann: Caro-Kann verzweigt nach d5 in drei Linien, und man sieht, welche gespielt wird. Ohne Überkreuzungen, ohne Verlauf. Als Startseite zeigt es immer nur eine Familie. Dünne Bänder trifft man schlecht, und die Zug-Knoten gehen nur mit der Maus.",
+    "find": "2 Klicks (Familie, Name), nie alle 73 zugleich. Mit Suche 6 Tasten.",
+    "cut": "Die Balken in der Familienleiste.",
+    "trust": "Ja, wirkt wie eine gute Fachgrafik.",
+    "scale": "Gemessen: 20 Zeilen einer Familie passen. Ab etwa 24 wird innen gescrollt oder aufgeteilt.",
+    "motion": [
+     [
+      "Figur gleitet, 200 ms",
+      "zeigt, welcher Zug gespielt wurde",
+      "bleibt"
+     ],
+     [
+      "Hover-Farbe, 100 ms",
+      "zeigt, was klickbar ist",
+      "bleibt"
+     ],
+     [
+      "Balkenbreite, 200 ms",
+      "zeigt die Änderung nach dem Training",
+      "bleibt"
+     ],
+     [
+      "Training einblenden, 150 ms",
+      "trennt Üben von der Übersicht",
+      "bleibt"
+     ]
+    ]
+   }
+  },
+  "carry": [
+   "Bauen: Übersicht aus r4-a, Matrix aus r3-c, Sätze in der Suche aus r4-b.",
+   "Zugfluss auf die Seite eines einzelnen Openings, nicht in die Übersicht.",
+   "Tabelle aus r1-b als zweite Ansicht, wenn jemand sortieren will."
   ]
  }
 }

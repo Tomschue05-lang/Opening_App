@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zugfluss, Design-Lab 2</title>
+<link rel="stylesheet" href="shared/themes.css">
+<script src="shared/hud.js"></script>
+<style>
+  main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(21rem, 28vw, 25rem); min-height: 0; }
+  .pane { display: grid; grid-template-rows: auto auto minmax(0, 1fr); min-height: 0; min-width: 0; }
+  #fams { display: flex; gap: var(--s1); padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line); }
+  #fams button { flex: 1 1 0; min-width: 0; padding: var(--s1) var(--s2); border-radius: var(--r-s); display: grid; gap: .3125rem; align-content: start; transition: background-color var(--m-hover); }
+  #fams button:hover { background: var(--panel); } #fams button[aria-pressed="true"] { background: var(--acc-bg); } #fams button:disabled { color: var(--mute); background: none; cursor: default; }
+  #fams b { font-weight: 550; font-size: var(--t-s); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #fams .meter { height: .25rem; }
+  #fams small { font-size: var(--t-xs); color: var(--mute); display: flex; justify-content: space-between; gap: var(--s1); white-space: nowrap; overflow: hidden; }
+  #axis { position: relative; height: 1.75rem; font-size: var(--t-xs); color: var(--mute); }
+  #axis span { position: absolute; top: .375rem; transform: translateX(-50%); }
+  #chart { min-height: 0; }
+  .canvas { position: relative; } .canvas > svg { position: absolute; inset: 0 auto auto 0; overflow: visible; }
+  .grid { stroke: var(--line); stroke-width: 1; }
+  .rib { fill: color-mix(in srgb, var(--mute) 34%, var(--bg)); cursor: pointer; transition: fill var(--m-hover); }
+  .rib:hover, .rib.hov { fill: var(--line2); } .rib.on { fill: var(--acc); }
+  .mv, .more { position: absolute; transform: translate(-50%, -50%); line-height: 1.125rem; padding: 0 .25rem; border-radius: .25rem; background: var(--bg); white-space: nowrap; font-size: var(--t-s); }
+  .mv { text-align: center; font-weight: 550; transition: background-color var(--m-hover); } .mv:hover { background: var(--raised); }
+  .mv.on { background: var(--acc-bg); box-shadow: 0 0 0 1px var(--acc); }
+  .more { transform: translate(-100%, -50%); color: var(--mute); font-size: var(--t-xs); pointer-events: none; }
+  .name { position: absolute; display: flex; align-items: center; gap: var(--s2); padding: 0 var(--s2); border-radius: var(--r-s); transition: background-color var(--m-hover); }
+  .name:hover { background: var(--panel); } .name[aria-pressed="true"] { background: var(--acc-bg); }
+  .name b { flex: 1; min-width: 0; font-weight: 500; font-size: var(--t-s); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .name .due { font-size: var(--t-xs); min-width: 1.25rem; text-align: right; }
+  #pick { display: none; }
+  @media (max-width: 1279px) { #fams { gap: 2px; padding-inline: var(--s2); } #fams button { padding-inline: .25rem; } #fams b { font-size: var(--t-xs); } #fams small .n { display: none; } }
+  @media (max-width: 1023px) {
+    main { display: block; } .pane { height: 100%; grid-template-rows: auto minmax(0, 1fr); } #fams, #axis { display: none; }
+    #pick { display: flex; padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line); } #pick select { flex: 1; min-width: 0; }
+    .name { position: relative; width: 100%; min-height: 3.25rem; padding: var(--s1) var(--s3); border-radius: 0; border-bottom: 1px solid var(--line); gap: var(--s3); }
+    .name span.t { flex: 1; min-width: 0; display: grid; } .name b { font-size: var(--t-b); }
+    .name small { color: var(--mute); font-size: var(--t-xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .name .meter { width: 3.5rem; flex: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app"><header class="bar"></header><main><div class="pane">
+  <div id="fams" role="group" aria-label="Familie (Komma und Punkt wechseln)"></div>
+  <label class="sel" id="pick"><span class="sr">Familie</span><select></select></label>
+  <div id="axis" aria-hidden="true"></div>
+  <div id="chart" class="scroll" role="group" aria-label="Zugfluss"></div>
+</div><aside class="detail"></aside></main></div>
+<script type="module" src="r4-c.js"></script>
+</body>
+</html>
