@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { PromotionPiece } from '../lib/promotion';
   // Training einer Variation oder gemischt, danach Zusammenfassung und Analyse.
   import { onDestroy, untrack } from 'svelte';
   import { Chess } from 'chess.js';
@@ -422,8 +423,8 @@
     };
   });
 
-  function onmove(from: Key, to: Key) {
-    if (mode === 'analysis') ana?.move(from, to);
+  function onmove(from: Key, to: Key, promotion?: PromotionPiece) {
+    if (mode === 'analysis') ana?.move(from, to, promotion);
     else trainer?.userMove(from, to);
   }
 
@@ -898,7 +899,13 @@
               <EvalBar {score} turn={board.turnColor === 'white' ? 'w' : 'b'} {flipped} />
             </div>{/if}
           <div class="bwrap">
-            <Board {...board} orientation={flipped ? 'black' : 'white'} {onmove} bind:drawn={quizGuess} />
+            <Board
+              {...board}
+              orientation={flipped ? 'black' : 'white'}
+              {onmove}
+              choosePromotion={mode === 'analysis'}
+              bind:drawn={quizGuess}
+            />
           </div>
         </div>
 
