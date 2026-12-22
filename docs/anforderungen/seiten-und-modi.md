@@ -4,7 +4,7 @@ Teil der [Anforderungen](../ANFORDERUNGEN.md). Abschnittsnummern wie im Gesamtdo
 
 ## 3. Navigation und Seiten
 
-### 3.1 Startseite: Repertoire-Baum 🟡 (auf `feature/repertoire-baum`, Task X1)
+### 3.1 Startseite: Repertoire-Baum ✅ (Task X1)
 Wunsch des Nutzers (22.12.2026, nach Design-Lab 3): Man klickt sich Zug für Zug durch das eigene Repertoire, bis man bei einem Opening ist.
 - **Links das Brett, rechts die nächsten Züge** als Karten mit kleinem Brett, dahinter die Namen der Openings auf diesem Ast. Äste verbinden sie, alle gleich dick; farbig ist nur der Ast zur hervorgehobenen Karte.
 - **Klick auf dem Brett:** Ein Klick auf das Zielfeld (z. B. e4) spielt den Zug und springt sofort in den Ast. Figur wählen oder ziehen geht auch. Steht ein Zug nicht im Repertoire, sagt das eine kurze Zeile unter dem Brett.
@@ -19,7 +19,7 @@ Wunsch des Nutzers (22.12.2026, nach Design-Lab 3): Man klickt sich Zug für Zug
 - Adressen: `#/`, `#/z/e4,e5`, `#/o/<id>`. Wo ein Opening im Baum steht: gemeinsame Züge aller Variationen oder `position` (8.1).
 - **Liste** (`#/liste`): die bisherige Startseite mit einer Kachel pro Opening (J4: 5rem hoch, 4 Spalten ab 1280px, nur das Raster scrollt). Kachel: **Farbstein**, **Name** (bei „Familie: Variante“ nur der Teil nach dem Doppelpunkt), **gelöst/gesamt**, dünner **Fortschrittsbalken**, auch bei 0 % als Spur. Keine Beschreibung, keine Zugfolge. „x fällig“ entfällt (4.8). Unter-Openings haben eine eigene Kachel; die Suche findet sie auch über das Eltern-Opening.
 
-### 3.2 Opening-Seite 🟡 (auf `feature/repertoire-baum`, Task X1)
+### 3.2 Opening-Seite ✅ (Task X1)
 Letzter Halt im Baum (`#/o/<id>`), ersetzt die frühere Seite `OpeningPage.svelte`.
 - **Links die Variationen** nach Gruppen. **Der Name ist das Deutlichste** in der Zeile, die Züge stehen klein darunter. Besteht ein Titel nur aus Zügen, steht der englische Buchname vorn („Voronezh Variation“ statt „5.exd6 cxd6“). Rechts: Sterne, „Als Nächstes“ für den Vorschlag, „Falle“, „mit Weiß“, dann das Zeichen für den Lernstand, an dem der Ast vom Brett andockt.
 - **Überfahren** zeigt die Stellung der Variation auf dem Brett und ihren Merksatz darunter. **Klick** startet; nie geübte Linien beginnen im Ansehen (4.10).
@@ -38,7 +38,7 @@ Wunsch des Nutzers (19.12.2026): Für jedes Opening, auch für Unter-Openings, g
 - Format: `content/<id>/overview.md`, siehe [content/README.md](../../content/README.md). `validate` prüft die Diagramme (legale Züge, Pfeile passend zur Stellung).
 
 ### 3.3 Allgemein ✅
-- **Design-Menü** oben rechts auf jeder Seite: Hell, Dunkel, Modern, Neon (10.16; 🟡 auf `feature/repertoire-baum`, vorher Hell/Dunkel-Schalter). Ohne eigene Wahl gilt die Systemeinstellung; die Wahl wird im Browser gespeichert.
+- **Design-Menü** oben rechts auf jeder Seite: Hell, Dunkel, Modern, Neon (10.16; vorher Hell/Dunkel-Schalter). Ohne eigene Wahl gilt die Systemeinstellung; die Wahl wird im Browser gespeichert.
 - **Kein Notationshinweis** am Seitenende, auf keiner Seite (entfernt am 19.12.2026).
 - Navigation über Hash-URLs, z. B. `#/`, `#/z/e4,e5`, `#/liste`, `#/o/pirc`, `#/o/pirc/v/g1`, `#/mixed`, `#/mixed/pirc`.
 
@@ -101,7 +101,7 @@ Wunsch des Nutzers: Ein Opening „perfektionieren“, also jede Variante einmal
 - **Fehlerfrei bis zum Ende = perfekt.** Das Datum wird gespeichert. Fortschritt als „Perfekt 7 / 11“ mit einem Punkt je Variante.
 - Variationen und Opening-Kacheln zeigen den Perfekt-Status (Symbol, keine Pille).
 
-### 4.8 Zuletzt geübt 🟡 (Wiederholung entfallen, auf `feature/repertoire-baum`)
+### 4.8 Zuletzt geübt ✅ (Wiederholung entfallen)
 - **Zuletzt geübt:** Die Trainingsseite zeigt, wann eine Variation zuletzt geübt wurde („heute“, „gestern“, „vor 3 Tagen“, „noch nie geübt“). Die Startseite verlinkt die zuletzt geübten Openings. Gezählt wird jeder abgeschlossene Durchgang in jedem Modus.
 - **Fällige Wiederholung entfällt grundsätzlich** (Wunsch des Nutzers, 22.12.2026): keine Termine, keine Stufen, kein „fällig“ und kein „auffrischen“, nirgends in der App. Der Reiter „Wiederholen“ war schon mit W2 weg. Alte Termine in gespeicherten Daten werden ignoriert und fallen beim nächsten Speichern weg; Sterne, Spielzahl, Meisterung und Schwachstellen bleiben.
 

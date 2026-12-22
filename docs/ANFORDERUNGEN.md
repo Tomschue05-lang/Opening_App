@@ -1,19 +1,19 @@
 # Anforderungen: Opening-Trainer
 
-Stand: 22.12.2026 (Repertoire-Baum als Startseite, vier Designs, fällige Wiederholung entfällt: 3.1, 3.2, 4.8, 10.16, 🟡 auf `feature/repertoire-baum`; davor: Login gestrichen, 9.7; Abgleich O5: Status der fertigen Tasks nachgezogen; neu seit 19.12.: Design entsloppen J1–J5 (10.14), CI/CD K0–K5 (9.5), Warehouse L1–L3 (9.6), Nutzermodell M1 (9.7), einheitliche Komponenten und Seitenwechsel N1a/N1c/N2 (10.15), Wertung und Robustheit O1–O4, O6–O8). Was die App fachlich leisten soll, welche Entscheidungen gefallen sind und was offen ist. Diese Datei enthält nur das, was fast jede Aufgabe braucht; die Details stehen in `docs/anforderungen/`, mit denselben Abschnittsnummern. Wird eine Anforderung umgesetzt oder geändert, wird die passende Datei mitgepflegt. Jede Unterdatei kann auf ihrem eigenen Branch geändert werden, das verringert Merge-Konflikte.
+Stand: 22.12.2026 (Repertoire-Baum als Startseite, vier Designs, fällige Wiederholung entfällt: 3.1, 3.2, 4.8, 10.16; davor: Login gestrichen, 9.7; Abgleich O5: Status der fertigen Tasks nachgezogen; neu seit 19.12.: Design entsloppen J1–J5 (10.14), CI/CD K0–K5 (9.5), Warehouse L1–L3 (9.6), Nutzermodell M1 (9.7), einheitliche Komponenten und Seitenwechsel N1a/N1c/N2 (10.15), Wertung und Robustheit O1–O4, O6–O8). Was die App fachlich leisten soll, welche Entscheidungen gefallen sind und was offen ist. Diese Datei enthält nur das, was fast jede Aufgabe braucht; die Details stehen in `docs/anforderungen/`, mit denselben Abschnittsnummern. Wird eine Anforderung umgesetzt oder geändert, wird die passende Datei mitgepflegt. Jede Unterdatei kann auf ihrem eigenen Branch geändert werden, das verringert Merge-Konflikte.
 
 Status: ✅ umgesetzt · 🟡 teilweise · ⬜ offen
 
 | Abschnitt | Inhalt | Datei |
 |---|---|---|
 | 1, 2, 11 | Ziel, Begriffe, Branches | diese Datei |
-| 3 | Navigation und Seiten: Repertoire-Baum als Start- und Opening-Seite 🟡 (3.1, 3.2), Liste, Übersicht ✅ | [seiten-und-modi.md](anforderungen/seiten-und-modi.md) |
+| 3 | Navigation und Seiten: Repertoire-Baum als Start- und Opening-Seite ✅ (3.1, 3.2), Liste, Übersicht ✅ | [seiten-und-modi.md](anforderungen/seiten-und-modi.md) |
 | 4, 4a | Training einer Variation ✅, Perfektionieren ✅, Lernprinzipien, Streak-Flammen ✅, neue Linien zuerst ansehen ✅ (4.10), Opening-Name über der Zugliste ✅ (4.11), Opening-Puzzles ✅ (4.12) | [seiten-und-modi.md](anforderungen/seiten-und-modi.md) |
 | 5 | Analyse mit Stockfish ✅, KI-Chat (Qwen lokal oder Claude) ✅ | [seiten-und-modi.md](anforderungen/seiten-und-modi.md) |
 | 6 | Gemischter Modus ✅ | [seiten-und-modi.md](anforderungen/seiten-und-modi.md) |
 | 7 | Gegen Maia spielen, Theorie-Ende, Opening-Elo ✅ (Seite „Gegen Maia“, Wertung, Rating-Seite) | [maia.md](anforderungen/maia.md) |
 | 8, 9, 12 | Inhalte pflegen (PGN, TOML, validate), Technik und Stack, CI/CD (9.5) 🟡, Daten-Warehouse und Insights (9.6) 🟡, Nutzer und Login (9.7) gestrichen, nächste Schritte | [inhalte-und-technik.md](anforderungen/inhalte-und-technik.md) |
-| 10 | Design und Oberfläche (Farben, Schrift, Komponenten, Pfeile, Bewegung, Verworfenes); Design entsloppen 🟡 (10.14, verbindlich [DESIGN.md](DESIGN.md)), einheitliche Komponenten 🟡 (10.15), Repertoire-Baum und vier Designs 🟡 (10.16) | [design.md](anforderungen/design.md) |
+| 10 | Design und Oberfläche (Farben, Schrift, Komponenten, Pfeile, Bewegung, Verworfenes); Design entsloppen 🟡 (10.14, verbindlich [DESIGN.md](DESIGN.md)), einheitliche Komponenten 🟡 (10.15), Repertoire-Baum und vier Designs ✅ (10.16) | [design.md](anforderungen/design.md) |
 | 13 | chess.com verbinden (Konto-Symbol mit Profilbild), eigene Partien in Insights: Häufigkeit, Gewinnquote, Genauigkeit, Repertoire ✅ | [chesscom.md](anforderungen/chesscom.md) |
 
 ## Regeln, die fast jede Aufgabe braucht

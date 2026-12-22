@@ -171,10 +171,10 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | W1 | Navigation: vier Tabs, Unterleiste Train (Perfektionieren, Puzzles) und Tools (Gegen Maia, Analyse) | – | S | ✅ (PR #20, 22.12.2026) |
 | W2 | Wiederholen entfernen (Route, Modus, Hilfe), alte Daten laden weiter | – | S | ✅ (PR #20, 22.12.2026) |
 | W3 | Meisterung und Gold: Kacheln ohne „x fällig“ und ohne „Alle gemischt üben“, Perfektionieren nur Ungemeistertes, goldene Varianten und Kacheln, Auswahl mit Fortschritt | – | M | ✅ (PR #21, 22.12.2026, mit W3b Gold als Liquid Glass) |
-| W4 | Zusammenführen W1–W3: tote Fälligkeits-Logik in `progress-core.ts` entfernen, Anforderungen 3, 4.7, 4.8 nachziehen | W1–W3 | S | 🟡 auf `feature/repertoire-baum` |
+| W4 | Zusammenführen W1–W3: tote Fälligkeits-Logik in `progress-core.ts` entfernen, Anforderungen 3, 4.7, 4.8 nachziehen | W1–W3 | S | ✅ (22.12.2026) |
 | **X** | **Runde 10: Repertoire-Baum (Wunsch des Nutzers, 22.12.2026, nach Design-Lab 3)** | | | |
-| X1 | Repertoire-Baum als Start- und Opening-Seite: Züge auf dem Brett anklicken und per Klick auf das markierte Feld zurücknehmen, Baum bis zum Opening, dort Variationen links mit Name vorn, Suche über alle Variationen, bisherige Kacheln unter `#/liste` | W1 | L | 🟡 auf `feature/repertoire-baum` |
-| X2 | Vier Designs statt Hell/Dunkel: Hell, Dunkel, Modern, Neon (Design-Menü, Schriften lokal, Neon-Figuren) | X1 | M | 🟡 auf `feature/repertoire-baum` |
+| X1 | Repertoire-Baum als Start- und Opening-Seite: Züge auf dem Brett anklicken und per Klick auf das markierte Feld zurücknehmen, Baum bis zum Opening, dort Variationen links mit Name vorn, Suche über alle Variationen, bisherige Kacheln unter `#/liste` | W1 | L | ✅ (22.12.2026) |
+| X2 | Vier Designs statt Hell/Dunkel: Hell, Dunkel, Modern, Neon (Design-Menü, Schriften lokal, Neon-Figuren) | X1 | M | ✅ (22.12.2026) |
 | X3 | Notation in den Inhalten vereinheitlichen: „O-O“ in Plänen, Titeln und Kommentaren als „0-0“, „Ba6“ und „Bb7“ in Titeln der Damenindischen als „La6“ und „Lb7“ (Titel zeigt die App schon richtig an) | – | S | ⬜ |
 
 **Runde 6, Reihenfolge und was parallel geht** (Stand 21.12.2026):
