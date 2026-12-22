@@ -1,0 +1,11 @@
+[Event "Bird: 1...Sf6 2.Sf3 g6"]
+[Result "*"]
+
+1. f4 { [%hint Spiele den f-Bauern zwei Felder.] }
+1... Nf6 2. Nf3 { [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+2... g6 3. g3 { [%hint Spiele g3.] }
+3... Bg7 4. Bg2 { [%cal Gg2b7] [%hint Läufer nach g2.] }
+4... O-O 5. O-O { [%hint Rochiere kurz.] }
+5... d6 6. d3 { [%cal Gd3e4] [%hint Spiele d3.] }
+6... Nc6 7. c3 { Stützt d4 und e4 und schafft Platz für die Dame. [%cal Gc3d4] [%hint Spiele c3.] }
+*

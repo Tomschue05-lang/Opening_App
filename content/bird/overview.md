@@ -1,0 +1,37 @@
+> Der f-Bauer kontrolliert e5, dazu Sf3, e3 und Lb2 oder Le2: Du baust eine feste Struktur und spielst auf dem Königsflügel.
+
+## Die Idee
+Mit 1.f4 greifst du e5 an und baust die Holländische Verteidigung mit vertauschten Farben auf. Dein Läufer geht nach e2 oder über b3 nach b2, der Springer nach f3 und e5, die Dame wandert nach e1 und h4. Gegen 1...e5 kommt das From-Gambit: Du nimmst den Bauern und bleibst solide.
+
+```brett
+züge: 1.f4 d5 2.Nf3 Nf6 3.e3 g6 4.Be2 Bg7
+pfeile: [%cal Gf3e5,Gf4e5] [%csl Ye5]
+text: Bird-Aufbau: f4 und Sf3 kontrollieren e5.
+```
+
+## Bauernhebel
+- **e2-e4**: Der Hebel im Zentrum, sobald d3 und Sc3 stehen.
+- **d2-d4** im From-Gambit, um das Zentrum zu besetzen.
+- Schwarz kontert mit **...c5** und **...e5**.
+
+## Wichtige Felder
+- **e5**: Zentralfeld für Se5, gedeckt von f4.
+- **e4**: Wird mit d3 gestützt, später e4.
+- **h4**: Ziel der Dame auf dem Königsflügel.
+- **g7**: Ziel des Lb2 auf der langen Diagonale.
+
+## Stärken
+- Eine feste Struktur, in der du den Königsflügel kontrollierst.
+- Wenig Theorie, überraschend gegen viele Gegner.
+
+## Schwächen
+- Der Bauer f4 schwächt den Königsflügel und die Diagonale a7-g1.
+- Der Läufer auf c1 kommt oft spät ins Spiel.
+
+## Langfristige Chancen
+- Se5, Dh4 und Te1 für einen Angriff auf dem Königsflügel.
+- Ein stabiles Zentrum mit d3, c3 und später e4.
+
+## Risiken
+- Im From-Gambit wird Schwarz mit ...g5 und ...g4 gefährlich, wenn du die Linie nicht kennst.
+- Ohne Kontrolle über e4 gerät dein Zentrum in Not.
