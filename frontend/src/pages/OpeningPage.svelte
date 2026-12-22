@@ -8,6 +8,7 @@
   import { startSession } from '../lib/weak-session';
   import { matches } from '../lib/motion';
   import SearchBar from '../components/SearchBar.svelte';
+  import { isMastered } from '../lib/mastery-core';
   import { STATUS_LABEL, variationStatus } from '../lib/variation-status';
 
   let { openingId }: { openingId: string } = $props();
@@ -151,11 +152,26 @@
           {@const st = starsOf(opening.id, v.id)}
           {@const ls = lastSeen(key)}
           {@const kind = variationStatus(progress.variations[key])}
-          <li class="var">
+          {@const gold = isMastered(progress.variations[key])}
+          <li class="var" class:gold>
             <a class="main" href="#/o/{opening.id}/v/{v.id}{kind === 'new' ? '/ansehen' : ''}">
-              <span class="state {kind}" role="img" aria-label={STATUS_LABEL[kind]} title={STATUS_LABEL[kind]}>
+              <span
+                class="state {kind}"
+                class:gold
+                role="img"
+                aria-label={gold ? 'gemeistert' : STATUS_LABEL[kind]}
+                title={gold ? 'gemeistert' : STATUS_LABEL[kind]}
+              >
                 <svg viewBox="0 0 16 16" aria-hidden="true">
-                  {#if kind === 'new'}
+                  {#if gold}
+                    <path
+                      d="M8 1.2l2 4.3 4.7.6-3.4 3.2.9 4.7L8 11.7l-4.2 2.3.9-4.7L1.3 6.1 6 5.5z"
+                      fill="currentColor"
+                      stroke="currentColor"
+                      stroke-width="0.8"
+                      stroke-linejoin="round"
+                    />
+                  {:else if kind === 'new'}
                     <circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.2 2.2" />
                   {:else if kind === 'practiced'}
                     <circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.75" />
@@ -335,6 +351,41 @@
   }
   .state.due {
     color: var(--warn);
+  }
+  /* Gemeistert (W3b): Liquid-Glass-Gold, gleiche Form wie die übrigen Zeilen */
+  .list li.var.gold a.main {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--gold-fill);
+    backdrop-filter: blur(0.875rem) saturate(1.5);
+    border-color: var(--gold-line);
+    color: var(--gold-ink);
+    box-shadow:
+      inset 0 1px 0 var(--gold-edge),
+      inset 0 -1px 0 rgb(160 110 0 / 0.2),
+      0 0.5rem 1.25rem -0.5rem var(--gold-shadow);
+  }
+  /* Glanz: heller Verlauf oben und diagonaler Streifen */
+  .list li.var.gold a.main::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(105deg, transparent 38%, var(--gold-sheen) 50%, transparent 62%),
+      linear-gradient(180deg, var(--gold-sheen-top), transparent 55%);
+  }
+  .list li.var.gold a.main:hover,
+  .list li.var.gold a.main:focus-visible {
+    border-color: var(--gold);
+  }
+  .list li.var.gold a.main :is(.len, .stars, .stale, .tag) {
+    color: var(--gold-ink);
+  }
+  .state.gold {
+    color: var(--gold-mark);
   }
   /* Wege „Ansehen“ und „Spielen“: Symbolbuttons, beim Darüberfahren und bei Tastaturfokus sichtbar, auf Touch immer */
   .ways {

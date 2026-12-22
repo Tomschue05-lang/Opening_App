@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
   SESSION_KEY,
-  countPerfect,
   dotStates,
   elapsedMs,
   finishAttempt,
@@ -17,6 +16,7 @@ import {
   resume,
   saveSession,
   selectionKey,
+  sessionKeys,
   summaryText,
   syncKeys,
 } from './perfect-core';
@@ -75,14 +75,50 @@ describe('Sitzung', () => {
   it('„Alle nochmal“ setzt nur die Sitzung zurück', () => {
     let s = newSession(keys, 0);
     for (const k of keys) s = finishAttempt(s, k, true, 5000);
-    s = restartSession(s, 9000);
-    expect(s).toMatchObject({ keys, perfect: [], attempts: 0, elapsed: 0, since: 9000, last: 'a/3' });
+    s = restartSession(s, 9000, () => false);
+    expect(s).toMatchObject({ keys, all: keys, perfect: [], attempts: 0, elapsed: 0, since: 9000, last: 'a/3' });
   });
   it('passt sich an geänderte Inhalte an', () => {
     const s = syncKeys({ ...newSession(keys, 0), perfect: ['a/1', 'x/9'], last: 'x/9' }, ['a/1', 'a/4']);
     expect(s.keys).toEqual(['a/1', 'a/4']);
     expect(s.perfect).toEqual(['a/1']);
     expect(s.last).toBeUndefined();
+  });
+  it('sessionKeys: ohne Gemeisterte alle, teilweise nur offene, alle gemeistert wieder alle', () => {
+    expect(sessionKeys(keys, () => false)).toEqual(keys);
+    expect(sessionKeys(keys, (k) => k === 'a/2')).toEqual(['a/1', 'a/3']);
+    expect(sessionKeys(keys, () => true)).toEqual(keys);
+  });
+  it('neue Sitzung ohne die gemeisterten Varianten, `all` bleibt vollständig', () => {
+    const s = openSession(null, keys, 0, (k) => k === 'a/1');
+    expect(s.keys).toEqual(['a/2', 'a/3']);
+    expect(s.all).toEqual(keys);
+  });
+  it('abgeschlossene gespeicherte Sitzung wird zu einer neuen gefilterten', () => {
+    let done = newSession(keys, 0);
+    for (const k of keys) done = finishAttempt(done, k, true, 0);
+    const s = openSession(done, keys, 5, (k) => k === 'a/3');
+    expect(s.keys).toEqual(['a/1', 'a/2']);
+    expect(s.all).toEqual(keys);
+    expect(s.perfect).toEqual([]);
+  });
+  it('Neustart nach dem Meistern des Rests nimmt wieder alle', () => {
+    const s = openSession(null, keys, 0, (k) => k === 'a/1');
+    const again = restartSession(s, 9, () => true);
+    expect(again.keys).toEqual(keys);
+    expect(again.all).toEqual(keys);
+    expect(restartSession(s, 9, (k) => k !== 'a/3').keys).toEqual(['a/3']);
+  });
+  it('syncKeys ergänzt `all` in alten Sitzungen', () => {
+    const old = { ...newSession(['a/1'], 0), all: undefined };
+    const s = syncKeys(old, ['a/1', 'a/2']);
+    expect(s.all).toEqual(['a/1', 'a/2']);
+    expect(s.keys).toEqual(['a/1', 'a/2']);
+  });
+  it('ein Fehler lässt die Variante offen', () => {
+    const s = finishAttempt(newSession(keys, 0), 'a/1', false, 0);
+    expect(s.perfect).toEqual([]);
+    expect(sessionKeys(s.all!, (k) => s.perfect.includes(k))).toEqual(keys);
   });
   it('Punkte: in dieser Sitzung, schon früher, offen', () => {
     const s = finishAttempt(newSession(keys, 0), 'a/2', true, 0);
@@ -96,9 +132,6 @@ describe('Anzeige und Speicher', () => {
     expect(fmtDuration(724000)).toBe('12:04 min');
     expect(fmtDuration(3723000)).toBe('1:02:03 h');
     expect(summaryText({ ...newSession(['a/1'], 0), attempts: 1, since: undefined }, 0)).toBe('Die Variante in 0:00 min, 1 Versuch.');
-  });
-  it('countPerfect', () => {
-    expect(countPerfect({ 'a/1': { perfect: '2026-12-19' }, 'a/2': {}, 'ab/1': { perfect: '2026-12-01' } }, 'a/')).toBe(1);
   });
   it('speichert je Auswahl, setzt fort und beginnt abgeschlossene neu', () => {
     const data: Record<string, string> = {};
@@ -121,11 +154,13 @@ describe('Anzeige und Speicher', () => {
     expect(elapsedMs(s, 101000)).toBe(6000);
     let done = s;
     for (const k of keys) done = finishAttempt(done, k, true, 0);
-    expect(openSession(done, keys, 7).perfect).toEqual([]);
-    expect(openSession(null, keys, 7)).toEqual(newSession(keys, 7));
+    expect(openSession(done, keys, 7, () => false).perfect).toEqual([]);
+    expect(openSession(null, keys, 7, () => false)).toEqual(newSession(keys, 7));
     data[SESSION_KEY] = '{kaputt';
     expect(loadSession(st, sel, keys)).toBeNull();
     data[SESSION_KEY] = JSON.stringify({ [sel]: { keys: 'x' } });
+    expect(loadSession(st, sel, keys)).toBeNull();
+    data[SESSION_KEY] = JSON.stringify({ [sel]: { ...newSession(keys, 0), all: [1] } });
     expect(loadSession(st, sel, keys)).toBeNull();
   });
 });

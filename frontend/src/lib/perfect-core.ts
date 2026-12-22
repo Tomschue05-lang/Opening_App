@@ -1,10 +1,16 @@
 // Perfektionieren (C2): reine Logik ohne Svelte-Runes und ohne Backend, damit vitest sie direkt testet.
 // Eine Sitzung gilt für eine Auswahl von Openings. Jede Variante (Schlüssel "opening/variation") soll
 // einmal fehlerfrei gespielt werden; welche als Nächstes kommt, ist zufällig.
+// Eine Sitzung enthält nur noch nicht gemeisterte Varianten (W3); sind alle gemeistert, wieder alle.
+
+import { isMastered } from './mastery-core';
+import { loadStore } from './progress-core';
 
 export interface PerfectSession {
-  /** alle Varianten der Auswahl, in fester Reihenfolge (Reihenfolge der Punkte) */
+  /** Varianten dieser Sitzung (nicht gemeisterte, sonst alle), in fester Reihenfolge (Reihenfolge der Punkte) */
   keys: string[];
+  /** alle Varianten der Auswahl, auch gemeisterte; fehlt in alten Sitzungen */
+  all?: string[];
   /** in dieser Sitzung perfekt gespielt */
   perfect: string[];
   /** zuletzt gespielte Variante; sie kommt nicht direkt noch einmal */
@@ -17,8 +23,24 @@ export interface PerfectSession {
   since?: number;
 }
 
-export function newSession(keys: string[], now: number): PerfectSession {
-  return { keys: [...new Set(keys)], perfect: [], attempts: 0, elapsed: 0, since: now };
+/** Varianten einer neuen Sitzung: nur die nicht gemeisterten; sind alle gemeistert, wieder alle. */
+export function sessionKeys(all: string[], mastered: (k: string) => boolean): string[] {
+  const open = all.filter((k) => !mastered(k));
+  return open.length ? open : all;
+}
+
+/** Meisterung aus dem gespeicherten Fortschritt (localStorage); ohne Speicher gilt nichts als gemeistert. */
+function savedMastered(): (k: string) => boolean {
+  try {
+    const v = loadStore(localStorage).variations;
+    return (k) => isMastered(v[k]);
+  } catch {
+    return () => false;
+  }
+}
+
+export function newSession(keys: string[], now: number, all: string[] = keys): PerfectSession {
+  return { keys: [...new Set(keys)], all: [...new Set(all)], perfect: [], attempts: 0, elapsed: 0, since: now };
 }
 
 export const isComplete = (s: PerfectSession) => s.keys.length > 0 && s.keys.every((k) => s.perfect.includes(k));
@@ -58,15 +80,22 @@ export function finishAttempt(s: PerfectSession, key: string, ok: boolean, now: 
   return isComplete(next) ? pause(next, now) : next;
 }
 
-/** „Alle nochmal“: setzt nur die Sitzung zurück (der gespeicherte Perfekt-Status bleibt). */
-export function restartSession(s: PerfectSession, now: number): PerfectSession {
-  return { keys: s.keys, perfect: [], last: s.last, attempts: 0, elapsed: 0, since: now };
+/** „Nochmal“: setzt nur die Sitzung zurück (die Meisterung bleibt), wieder mit den noch offenen Varianten. */
+export function restartSession(s: PerfectSession, now: number, mastered: (k: string) => boolean = savedMastered()): PerfectSession {
+  const all = s.all ?? s.keys;
+  return { keys: sessionKeys(all, mastered), all, perfect: [], last: s.last, attempts: 0, elapsed: 0, since: now };
 }
 
 /** Gespeicherte Sitzung an die aktuellen Varianten anpassen (Inhalte können sich geändert haben). */
 export function syncKeys(s: PerfectSession, keys: string[]): PerfectSession {
   const set = new Set(keys);
-  return { ...s, keys: [...set], perfect: s.perfect.filter((k) => set.has(k)), last: s.last && set.has(s.last) ? s.last : undefined };
+  return {
+    ...s,
+    keys: [...set],
+    all: [...new Set(keys)],
+    perfect: s.perfect.filter((k) => set.has(k)),
+    last: s.last && set.has(s.last) ? s.last : undefined,
+  };
 }
 
 export type DotState = 'now' | 'before' | 'open';
@@ -93,11 +122,6 @@ export function summaryText(s: PerfectSession, now: number): string {
   return `${which} in ${fmtDuration(elapsedMs(s, now))}, ${a} ${a === 1 ? 'Versuch' : 'Versuche'}.`;
 }
 
-/** Wie viele Varianten mit diesem Präfix (z. B. `pirc/`) schon einmal perfekt waren. */
-export function countPerfect(variations: Record<string, { perfect?: string }>, prefix: string): number {
-  return Object.entries(variations).filter(([k, r]) => k.startsWith(prefix) && !!r.perfect).length;
-}
-
 // ---------- Sitzung im sessionStorage: überlebt Neuladen und Seitenwechsel, endet mit dem Tab ----------
 
 export const SESSION_KEY = 'opening-trainer-perfect';
@@ -117,6 +141,7 @@ function valid(x: unknown): x is PerfectSession {
   const s = x as Record<string, unknown>;
   return (
     isStrList(s.keys) &&
+    (s.all === undefined || isStrList(s.all)) &&
     isStrList(s.perfect) &&
     Number.isFinite(s.attempts) &&
     Number.isFinite(s.elapsed) &&
@@ -150,9 +175,14 @@ export function saveSession(storage: StorageLike, sel: string, s: PerfectSession
 
 /**
  * Sitzung beim Öffnen: die gespeicherte fortsetzen (Uhr läuft weiter), sonst eine neue.
- * Eine schon abgeschlossene Sitzung beginnt von vorn.
+ * Eine neue oder schon abgeschlossene Sitzung beginnt mit den noch nicht gemeisterten Varianten.
  */
-export function openSession(stored: PerfectSession | null, keys: string[], now: number): PerfectSession {
-  if (!stored || isComplete(stored) || !stored.keys.length) return newSession(keys, now);
+export function openSession(
+  stored: PerfectSession | null,
+  keys: string[],
+  now: number,
+  mastered: (k: string) => boolean = savedMastered(),
+): PerfectSession {
+  if (!stored || isComplete(stored) || !stored.keys.length) return newSession(sessionKeys(keys, mastered), now, keys);
   return resume(stored, now);
 }
