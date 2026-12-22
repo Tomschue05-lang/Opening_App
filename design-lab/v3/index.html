@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de" data-theme="standard">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repertoire-Baum, Opening-Trainer</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header id="top">
+  <button id="home" type="button" aria-label="Zum Anfang des Baums"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h5M7 10c4 0 4-6 8-6h3M7 10h11M7 10c4 0 4 6 8 6h3"/></svg><span>Repertoire</span></button>
+  <div id="filters" role="group" aria-label="Filter"></div>
+  <div id="find"><label><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 3.8 3.8"/></svg><span class="sr">Opening suchen</span><input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="res" autocomplete="off" spellcheck="false" placeholder="Suchen"><kbd id="kq"></kbd></label><div id="res" role="listbox" aria-label="Treffer" hidden></div></div>
+  <div id="themes" role="group" aria-label="Design"><button type="button" data-t="standard">Standard</button><button type="button" data-t="modern">Modern</button><button type="button" data-t="neon">Neon</button></div>
+</header>
+<main id="stage">
+  <div id="world">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div id="cards" role="group" aria-label="Nächste Züge"></div>
+    <div id="names" role="group" aria-label="Openings in diesem Zweig"></div>
+    <div id="boards"></div>
+    <div id="plies" aria-hidden="true"></div>
+    <section id="head" aria-live="polite"></section>
+    <section id="below"></section>
+    <section id="say" role="status" hidden></section>
+    <section id="ctl" hidden></section>
+  </div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
