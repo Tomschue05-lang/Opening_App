@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de" data-theme="neon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R4-C · Periodensystem der Eröffnungen</title>
+<link rel="stylesheet" href="shared/lab.css">
+<link rel="stylesheet" href="r4-c.css">
+<script src="shared/hud.js"></script>
+</head>
+<body>
+<div id="app">
+
+  <header id="top">
+    <div class="row1">
+      <div class="ttl">
+        <h1>Periodensystem</h1>
+        <p id="meta">&nbsp;</p>
+      </div>
+      <div class="ctl">
+        <div class="sw"><span class="cap">Gruppieren</span>
+          <div class="seg" id="grp" role="group" aria-label="Gruppieren nach">
+            <button type="button" data-g="family" class="on">Familie</button>
+            <button type="button" data-g="side">Seite</button>
+            <button type="button" data-g="mastery">Lernstand</button>
+            <button type="button" data-g="freq">Häufigkeit</button>
+            <button type="button" data-g="cplx">Komplexität</button>
+          </div>
+        </div>
+        <div class="sw"><span class="cap">Zeigen</span>
+          <div class="seg" id="flt" role="group" aria-label="Filter">
+            <button type="button" data-f="all" class="on">Alle</button>
+            <button type="button" data-f="white">Weiß</button>
+            <button type="button" data-f="black">Schwarz</button>
+            <button type="button" data-f="due">Fällig</button>
+            <button type="button" data-f="new">Neu</button>
+          </div>
+        </div>
+        <button id="sbtn" class="sbtn" type="button" aria-label="Suche öffnen">Suche <kbd>⌘K</kbd></button>
+      </div>
+    </div>
+    <div id="legend" class="row2" aria-label="Legende">
+      <span class="lg"><i class="lg-tube"></i>Füllstand = Lernstand</span>
+      <span class="lg"><i class="lg-due"></i>fällig</span>
+      <span class="lg"><i class="lg-s"></i>Weiß<i class="lg-d"></i>Schwarz</span>
+      <span class="lg-sep"></span>
+      <span id="lg-groups"></span>
+      <span class="lg lg-r">Ordnungszahl = ECO · Atomgewicht = Partien</span>
+    </div>
+  </header>
+
+  <main id="wallbox" aria-label="Periodensystem der Openings">
+    <div id="sizer">
+      <div id="wall" data-mode="family">
+        <div id="heads"></div>
+        <div id="tiles"></div>
+        <div id="ripples"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="read" aria-live="polite"></footer>
+
+  <svg id="links" aria-hidden="true"></svg>
+
+  <aside id="det" hidden aria-label="Opening-Details">
+    <div class="d-in">
+      <button class="d-x" type="button" data-act="close" aria-label="Schließen">✕</button>
+      <div class="d-head" id="d-head"></div>
+      <div class="d-main">
+        <div class="d-bd">
+          <div id="dboard"></div>
+          <div class="d-mv" id="d-mv"></div>
+        </div>
+        <div class="d-info">
+          <section class="d-ls" id="d-ls"></section>
+          <section class="d-wdb" id="d-wdb"></section>
+          <section class="d-rel"><h3>Verwandte Elemente</h3><div id="d-rel"></div></section>
+        </div>
+      </div>
+      <div class="d-act">
+        <button type="button" class="pri" data-act="train">Üben</button>
+        <button type="button" data-act="review">Wiederholen</button>
+        <button type="button" data-act="view">Ansehen</button>
+      </div>
+    </div>
+  </aside>
+
+  <div id="search" hidden>
+    <div class="s-box" role="dialog" aria-label="Opening suchen">
+      <div class="s-in"><span class="s-ic">⌕</span><input id="sq" type="text" placeholder="Opening, ECO oder Zug suchen …" autocomplete="off" spellcheck="false" aria-label="Suche"><kbd>Esc</kbd></div>
+      <ul id="sres" role="listbox"></ul>
+    </div>
+  </div>
+</div>
+<script type="module" src="r4-c.js"></script>
+</body>
+</html>
