@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de" data-theme="neon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R3-B · Strömung (Sankey-Zeitstrahl)</title>
+<link rel="stylesheet" href="shared/lab.css">
+<link rel="stylesheet" href="r3-b.css">
+<script src="shared/hud.js"></script>
+</head>
+<body>
+<div id="app">
+  <main id="stage" aria-label="Opening-Strömung">
+    <header id="top">
+      <div class="ttl"><h1>Strömung</h1><p id="meta"></p></div>
+      <button id="sbtn" class="sb" aria-label="Suche öffnen">Suchen <kbd>⌘K</kbd></button>
+      <div class="ctl">
+      <div class="seg" id="filters" role="group" aria-label="Filter">
+        <button data-f="all" class="on">Alle<i></i></button>
+        <button data-f="white">Weiß<i></i></button>
+        <button data-f="black">Schwarz<i></i></button>
+        <button data-f="due">Fällig<i></i></button>
+        <button data-f="new">Neu<i></i></button>
+      </div>
+      <div class="seg" id="modes" role="group" aria-label="Färbung">
+        <button data-m="win" class="on">Gewinnquote</button>
+        <button data-m="learn">Lernstand</button>
+        <button data-m="due">Fällig</button>
+      </div>
+      </div>
+    </header>
+
+    <div id="river">
+      <canvas id="cv" tabindex="0" aria-label="Fluss der Openings. Ziehen verschiebt, Mausrad zoomt, Klick wählt einen Strom."></canvas>
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <div id="legend"></div>
+      <div id="tip" hidden></div>
+    </div>
+
+    <footer id="foot">
+      <div id="mapw"><canvas id="mini" aria-label="Minimap des gesamten Flusses"></canvas><span class="lbl">Gesamtfluss</span></div>
+      <div id="row2">
+        <p id="hints"><kbd>Rad</kbd> Zoom <kbd>Ziehen</kbd> Pan <kbd>⌫</kbd> zurück <kbd>J</kbd><kbd>K</kbd> Nachbar <kbd>↵</kbd> hinein <kbd>0</kbd> Übersicht</p>
+        <button id="home" class="ghost">Übersicht</button>
+      </div>
+    </footer>
+  </main>
+
+  <aside id="panel" aria-label="Auswahl">
+    <div class="pn-top"><span id="eco" class="eco">—</span><span id="side" class="sidetag"></span></div>
+    <h2 id="pname">Startstellung</h2>
+    <div id="chips" class="chips" aria-label="Pfad"></div>
+    <div class="bwrap"><div id="bd"></div><span id="prev" class="prev" hidden>Vorschau</span></div>
+    <div class="stats">
+      <div><span class="k">Partien</span><b id="s-games">–</b></div>
+      <div><span class="k">Lernstand</span><b id="s-mast">–</b></div>
+      <div><span class="k">Fällig</span><b id="s-due">–</b></div>
+    </div>
+    <div class="wdb" id="wdb" aria-label="Weiß, Remis, Schwarz"></div>
+    <div class="acts">
+      <button class="act pri" data-a="Üben">Üben</button>
+      <button class="act" data-a="Wiederholen">Wiederholen<i id="dueb" hidden></i></button>
+      <button class="act" data-a="Ansehen">Ansehen</button>
+    </div>
+    <p id="toast" aria-live="polite"></p>
+    <h3 class="sec">Fortsetzungen</h3>
+    <ul id="conts"></ul>
+  </aside>
+</div>
+
+<div id="srch" hidden>
+  <div class="box" role="dialog" aria-label="Opening suchen">
+    <input id="q" type="text" placeholder="Opening, ECO oder Zug suchen" autocomplete="off" spellcheck="false" aria-label="Suche">
+    <ul id="res"></ul>
+    <p class="sh"><kbd>↑</kbd><kbd>↓</kbd> wählen <kbd>↵</kbd> hinfliegen <kbd>Esc</kbd> schließen</p>
+  </div>
+</div>
+<script type="module" src="r3-b.js"></script>
+</body>
+</html>

@@ -55,6 +55,14 @@
    "kind": "core",
    "round": 3,
    "concept": "Linien-Kompression: Züge ohne Abzweigung werden zu einem Knoten (+N Züge). Tiefe Linien bleiben lesbar."
+  },
+  {
+   "id": "r3-b",
+   "file": "r3-b.html",
+   "title": "Strömung",
+   "kind": "wild",
+   "round": 3,
+   "concept": "Sankey-Fluss: Zeitstrahl mit Halbzügen, Ströme nach Partien, Farbe = Gewinnquote/Lernstand, Minimap, Kamerafokus."
   }
  ]
 }
