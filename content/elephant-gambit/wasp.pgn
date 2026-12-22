@@ -1,12 +1,12 @@
 [Event "Elephant Gambit: Wasp-Variation 4.Lc4 Dg5"]
 [Result "*"]
-1. e4 { Der Königsbauer zwei Felder. } 1... e5 { Spiegelt Weiß: Du kämpfst um die Mitte. Tipp: Der e-Bauer zwei Felder. }
-2. Nf3 { Greift e5 an. } 2... d5 { Der Elefant: Du greifst sofort e4 an. [%cal Gd5e4] Tipp: Der d-Bauer greift e4 an. }
-3. Nxe5 3... dxe4 { Du schlägst e4 und öffnest die d-Linie. Tipp: Schlag e4. }
-4. Bc4 { Weiß greift f7 an. } 4... Qg5 { Die Dame greift e5 und g2 an. [%cal Gd8g5,Gg5g2] Tipp: Die Dame zieht nach g5. }
-5. Bxf7+ 5... Kd8 { Der König geht auf d8 und bleibt gedeckt. [%cal Ge8d8] Tipp: Der König geht nach d8. }
-6. d4 6... Qxg2 { Die Dame schlägt den Bauern und greift den Turm an. [%cal Gg5g2] Tipp: Schlag g2 mit der Dame. }
-7. Rf1 7... Nf6 { Entwickelt und deckt die Dame. [%cal Gg8f6] Tipp: Entwickle den Königsspringer. }
-8. Bc4 8... Nc6 { Greift e5 an. [%cal Gb8c6] Tipp: Entwickle den Damenspringer. }
-9. Be3 9... Ke8 { Der König kehrt zurück. [%cal Gd8e8] Tipp: Der König geht nach e8. }
+1. e4 { Der Königsbauer zwei Felder. } 1... e5 { Spiegelt Weiß: Du kämpfst um die Mitte. [%hint Spiegle den Zug des Gegners.] }
+2. Nf3 { Greift e5 an. } 2... d5 { Der Elefant: Du greifst sofort e4 an. [%cal Gd5e4] [%hint Greif das Zentrum sofort mit dem Damenbauern an.] }
+3. Nxe5 3... dxe4 { Du schlägst e4 und öffnest die d-Linie. [%hint Nimm den Bauern und öffne die d-Linie.] }
+4. Bc4 { Weiß greift f7 an. } 4... Qg5 { Die Dame greift e5 und g2 an. [%cal Gd8g5,Gg5g2] [%hint Die Dame greift e5 und g2 an.] }
+5. Bxf7+ 5... Kd8 { Der König geht auf d8 und bleibt gedeckt. [%cal Ge8d8] [%hint Der König bleibt gedeckt.] }
+6. d4 6... Qxg2 { Die Dame schlägt den Bauern und greift den Turm an. [%cal Gg5g2] [%hint Die Dame holt den Bauern und greift den Turm an.] }
+7. Rf1 7... Nf6 { Entwickelt und deckt die Dame. [%cal Gg8f6] [%hint Entwickle den Königsspringer.] }
+8. Bc4 8... Nc6 { Greift e5 an. [%cal Gb8c6] [%hint Entwickle den Damenspringer.] }
+9. Be3 9... Ke8 { Der König kehrt zurück. [%cal Gd8e8] [%hint Der König kehrt zurück.] }
 *

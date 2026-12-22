@@ -1,15 +1,15 @@
 [Event "Grünfeld: Abtausch 7.Sf3 c5 8.Tb1"]
 [Result "*"]
 
-1. d4 Nf6 2. c4 g6 3. Nc3 d5 { Du greifst das Zentrum sofort an. [%cal Gd5c4] [%hint Greif c4 mit dem d-Bauern an.] }
-4. cxd5 Nxd5 { Du schlägst zurück und hast Zentrumsdruck. [%hint Schlag auf d5 mit dem Springer.] }
-5. e4 Nxc3 { Tausch gegen den starken Springer. [%hint Schlag den Springer auf c3.] }
-6. bxc3 Bg7 { Der Läufer zielt auf c3 und a1. [%cal Gg7c3] [%hint Fianchettiere den Königsläufer.] }
-7. Nf3 c5 { Du greifst das weiße Zentrum an. [%cal Gc5d4] [%hint Greif d4 mit dem c-Bauern an.] }
+1. d4 Nf6 { [%hint Entwickle den Springer mit Druck auf e4.] } 2. c4 g6 { [%hint Bereite das Fianchetto vor.] } 3. Nc3 d5 { Du greifst das Zentrum sofort an. [%cal Gd5c4] [%hint Greif das Zentrum sofort an.] }
+4. cxd5 Nxd5 { Du schlägst zurück und hast Zentrumsdruck. [%hint Schlag zurück und behalte den Druck.] }
+5. e4 Nxc3 { Tausch gegen den starken Springer. [%hint Tausche den starken Springer ab.] }
+6. bxc3 Bg7 { Der Läufer zielt auf c3 und a1. [%cal Gg7c3] [%hint Der Läufer zielt auf das Zentrum.] }
+7. Nf3 c5 { Du greifst das weiße Zentrum an. [%cal Gc5d4] [%hint Greif d4 mit einem Flügelbauern an.] }
 8. Rb1 O-O { [%hint Bring den König in Sicherheit.] }
-9. Be2 cxd4 { [%hint Schlag auf d4.] }
-10. cxd4 Qa5+ { Schach mit Gewinn des a-Bauern. [%cal Gd8a5] [%hint Schach auf der a5-e1-Diagonale.] }
-11. Bd2 Qxa2 { Der Bauer fällt, Gegenspiel kommt über die Linien. [%hint Nimm den Bauern a2.] }
-12. O-O Bg4 { Druck auf Sf3 und d4. [%cal Gg4f3] [%hint Fessle den Springer f3.] }
+9. Be2 cxd4 { [%hint Nimm den Bauern im Zentrum.] }
+10. cxd4 Qa5+ { Schach mit Gewinn des a-Bauern. [%cal Gd8a5] [%hint Die Dame übt Druck auf c3 und e4 aus.] }
+11. Bd2 Qxa2 { Der Bauer fällt, Gegenspiel kommt über die Linien. [%hint Nimm den Bauern, Gegenspiel kommt über die Linien.] }
+12. O-O Bg4 { Druck auf Sf3 und d4. [%cal Gg4f3] [%hint Fessle den Springer.] }
 13. Bg5 h6 { [%hint Frag den Läufer.] }
 *
