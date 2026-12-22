@@ -63,5 +63,37 @@
    "Keine Fächer am Bildschirmrand: wichtige Elemente immer vollständig im Viewport.",
    "Nächste Wildcards: Sankey-Fluss (Zeitstrahl) und Kinetic-Poster. Beide müssen mit echter Interaktion (Auswahl, Brett) überzeugen, nicht nur mit Optik."
   ]
+ },
+ "r3": {
+  "summary": "Runde 3: Die Strömung ist das erste Konzept, das 73 Openings wirklich auf einen Blick zeigt, ohne Chaos. Das Plakat ist der lauteste Auftritt, der Zugbaum bekommt mit Ketten und Minimap endlich Skalierung. Alle drei wirken fertiger als in Runde 1.",
+  "versions": {
+   "r3-a": {
+    "score": "8",
+    "roast": "Ketten zu einem Knoten und die Minimap lösen das Skalierungsproblem sauber. Aber jetzt ist es ein sehr guter Baum, kein WOW: Die Kamera bleibt eine 2D-Kamera, der Hero-Moment ist nach dem ersten Klick vorbei. Der Baum braucht eine Aktion, die ihn lohnend macht: das Training.",
+    "wow": "Hero ja, Baum solide.",
+    "scale": "Ja: Ketten, 7er-Fenster und Minimap.",
+    "motion": "Federn gut, Kamerafahrt immer noch zahm."
+   },
+   "r3-b": {
+    "score": "8.5",
+    "roast": "Das ist das Bild, das man auf eine Website stellt: ruhig, dicht, lesbar, und die Hierarchie stimmt. Die Daten sind überzeugend, die Minimap tragfähig. Schwächen: Namen überlappen an dichten Stellen, die Übersicht hat viel Leerraum, und ohne Hover erklärt sich nicht, was die Farbe bedeutet.",
+    "wow": "Ja, durch Ruhe und Dichte.",
+    "scale": "Beste Antwort bisher auf 50+ Openings.",
+    "motion": "Partikel im Strom haben Sinn (Richtung, Menge)."
+   },
+   "r3-c": {
+    "score": "8",
+    "roast": "Mutig und laut: Das Plakat ist das einzige Konzept, das eine Haltung hat. Riesenzahlen, Outline-Wörter, Namensteppich. Aber im Fokus-Panel kollidieren Zahl, Text und Brett, Lernstand überlappt mit dem Teppich, und die Buttons sind Beiwerk. Beeindruckt, ermüdet aber nach drei Klicks.",
+    "wow": "Ja, sofort.",
+    "scale": "Gut durch Typo-Größe als Hierarchie, aber nicht lernfreundlich.",
+    "motion": "Kreis-Wipe und Brotkrumen-Typo sind stark, das Atmen der Buchstaben ist Dekoration."
+   }
+  },
+  "carry": [
+   "Training muss im Kern-Konzept spielbar sein (r4-a): Entdecken → Üben ohne Bruch.",
+   "Strom-Metapher (Breite = Häufigkeit) ist die beste Art, Häufigkeit zu zeigen. Weiter nutzen.",
+   "Plakat-Typografie sparsam einsetzen: nur im Hero und im Finale, nicht im Arbeitsbild.",
+   "Nächste Wildcards: U-Bahn-Netzplan und Periodensystem (Kachelwand mit FLIP-Filtern). Beide müssen auf 73 Openings lesbar bleiben."
+  ]
  }
 }
