@@ -1,16 +1,16 @@
 [Event "Italienisch: 3...Sd4 (Shilling-Falle vermeiden)"]
 [Result "*"]
 
-1. e4 { [%hint Der Königsbauer zwei Felder.] }
+1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
 1... e5 2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
 2... Nc6 3. Bc4 { Die Italienische Partie: Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum schwächsten Punkt f7.] }
 3... Nd4 { Eine Falle: Nach Sxe5? kommt ...Dg5! }
 4. Nxd4 { Tausch den Springer, nimm nicht auf e5. [%hint Schlag den Springer auf d4.] }
 ( 4. Nxe5?? { Die Shilling-Falle: ...Dg5 greift e5 und g2 an, nach Sxf7 Dxg2 droht Matt. } )
-4... exd4 5. O-O { [%hint Rochiere.] }
+4... exd4 5. O-O { Rochiere: Schwarz hat noch keine Figur im Spiel. [%hint Rochiere.] }
 5... d6 6. c3 { Greift d4 an. [%cal Gc3d4] [%hint Greif den Bauern d4 an.] }
 6... dxc3 7. Nxc3 { Weit voraus in der Entwicklung. [%hint Nimm mit dem Springer zurück.] }
 7... Nf6 8. Qb3 { Doppelangriff auf f7 und b7. [%cal Gb3f7,Gb3b7] [%hint Die Dame zielt auf f7 und b7.] }
-8... Be6 9. Bxe6 { [%hint Tausch die Läufer.] }
+8... Be6 9. Bxe6 { Danach steht auf e6 ein schwacher Bauer. [%cal Gb3e6] [%hint Tausch die Läufer.] }
 9... fxe6 10. Qxe6+ { Ein Bauer mehr, und der König steht offen. [%hint Schlag auf e6 mit Schach.] }
 *

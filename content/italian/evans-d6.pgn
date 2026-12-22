@@ -1,7 +1,7 @@
 [Event "Italienisch: Evans-Gambit 6...d6"]
 [Result "*"]
 
-1. e4 { [%hint Der Königsbauer zwei Felder.] }
+1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
 1... e5 2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
 2... Nc6 3. Bc4 { Die Italienische Partie: Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum schwächsten Punkt f7.] }
 3... Bc5 4. b4 { Das Evans-Gambit: Der b-Bauer lenkt den Läufer ab. [%cal Gb4c5] [%hint Biete den b-Bauern an.] }
@@ -9,6 +9,6 @@
 5... Ba5 6. d4 { Großes Zentrum, schnelle Entwicklung. [%cal Gd4e5] [%hint Ins Zentrum mit dem d-Bauern.] }
 6... d6 7. Qb3 { Doppelangriff auf f7. [%cal Gb3f7] [%hint Die Dame zielt zusammen mit dem Läufer auf f7.] }
 7... Qd7 8. dxe5 { Öffne die Linien. [%hint Schlag auf e5.] }
-8... Bb6 9. Nbd2 { [%hint Entwickle den Damenspringer.] }
+8... Bb6 9. Nbd2 { Entwickelt und deckt den Lc4. [%cal Gd2c4] [%hint Entwickle den Damenspringer.] }
 9... Na5 10. Qc2 { Die Dame bleibt aktiv, der Lc4 ist bedroht. [%hint Weiche mit der Dame aus.] }
 *
