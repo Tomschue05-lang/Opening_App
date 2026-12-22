@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de" data-theme="neon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R4-B · Linienplan (U-Bahn-Netz)</title>
+<link rel="stylesheet" href="shared/lab.css">
+<link rel="stylesheet" href="r4-b.css">
+<script src="shared/hud.js"></script>
+</head>
+<body>
+<div id="app">
+
+  <aside id="legend" aria-label="Linien">
+    <header class="lg-head">
+      <h1>Linienplan</h1>
+      <p id="meta">&nbsp;</p>
+    </header>
+    <div class="lg-cap"><span>Linien</span><button id="lg-all" class="lk" type="button">Alle zeigen</button></div>
+    <ul id="lines"></ul>
+    <div id="key" aria-label="Zeichenerklärung">
+      <div class="k-row"><span class="kd k0"></span><span class="kd k1"></span><span class="kd k2"></span><em>Lernstand: neu, halb, gelernt</em></div>
+      <div class="k-row"><span class="kd kdue"></span><em>Wiederholung fällig</em></div>
+      <div class="k-row"><span class="kd kx"></span><em>Umsteigen in andere Linie</em></div>
+      <div class="k-row"><span class="kd kw"></span><em>Dicke und Größe: Partien</em></div>
+    </div>
+  </aside>
+
+  <main id="map" aria-label="Opening-Liniennetz">
+    <header id="bar">
+      <div class="seg" id="filters" role="group" aria-label="Filter">
+        <button type="button" data-f="all" class="on">Alle<i></i></button>
+        <button type="button" data-f="white">Weiß<i></i></button>
+        <button type="button" data-f="black">Schwarz<i></i></button>
+        <button type="button" data-f="due">Fällig<i></i></button>
+        <button type="button" data-f="new">Neu<i></i></button>
+      </div>
+      <button id="sbtn" class="sb" type="button" aria-label="Fahrplanauskunft öffnen">Fahrplanauskunft <kbd>⌘K</kbd></button>
+    </header>
+    <div id="stage">
+      <canvas id="cv" tabindex="0" aria-label="Liniennetz der Openings. Ziehen verschiebt, Mausrad zoomt, Klick auf eine Station startet die Fahrt dorthin. Plus und Minus zoomen, Null passt an."></canvas>
+      <div id="tip" hidden></div>
+      <div id="zoomctl" role="group" aria-label="Zoom">
+        <button type="button" id="zin" aria-label="Hineinzoomen">+</button>
+        <button type="button" id="zout" aria-label="Herauszoomen">−</button>
+        <button type="button" id="zfit" aria-label="Netz anpassen" title="Anpassen (Doppelklick)">⤢</button>
+      </div>
+      <div id="hint">Ziehen · Mausrad zoomt · Klick auf Station: Fahrt</div>
+      <div id="stop" hidden></div>
+    </div>
+  </main>
+
+  <aside id="panel" aria-label="Station">
+    <div id="p-status" class="p-status"></div>
+    <div class="p-head">
+      <span id="p-badge" class="bd"></span>
+      <div><h2 id="p-name">Grundstellung</h2><p id="p-sub"></p></div>
+    </div>
+    <div id="board-wrap"><div id="board"></div></div>
+    <div id="p-moves" class="p-moves" aria-label="Zugfolge"></div>
+    <div id="p-stats" class="p-stats"></div>
+    <div class="p-act">
+      <button type="button" class="act primary" data-a="Üben">Üben</button>
+      <button type="button" class="act" data-a="Wiederholen" id="a-rep">Wiederholen</button>
+      <button type="button" class="act" data-a="Ansehen">Ansehen</button>
+    </div>
+    <div id="p-toast" class="toast" aria-live="polite"></div>
+    <div id="p-next" class="p-next"></div>
+    <div id="p-xfer" class="p-next"></div>
+  </aside>
+</div>
+
+<div id="search" hidden>
+  <div class="s-card" role="dialog" aria-label="Fahrplanauskunft">
+    <div class="s-head"><span>Fahrplanauskunft</span><em>von Grundstellung nach …</em></div>
+    <input id="sq" type="text" autocomplete="off" spellcheck="false" placeholder="Opening, ECO-Code oder Zugfolge" aria-label="Suche">
+    <ul id="sres" role="listbox"></ul>
+    <div class="s-foot"><kbd>↑</kbd><kbd>↓</kbd> wählen · <kbd>↵</kbd> Fahrt starten · <kbd>Esc</kbd> schließen</div>
+  </div>
+</div>
+
+<script type="module" src="r4-b.js"></script>
+</body>
+</html>
