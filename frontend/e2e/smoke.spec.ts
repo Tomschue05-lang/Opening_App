@@ -74,11 +74,13 @@ test.describe('Routen ohne Konsolenfehler', () => {
 });
 
 test.describe('Repertoire-Baum', () => {
-  /** Klick auf ein Feld des Baum-Bretts (Weiß unten) */
-  async function klick(page: Page, sq: string) {
+  /** Klick auf ein Feld des Baum-Bretts; `schwarz`: Schwarz steht unten, `mal`: 2 für einen Doppelklick */
+  async function klick(page: Page, sq: string, { schwarz = false, mal = 1 } = {}) {
     const box = (await page.locator('[data-board]').boundingBox())!;
     const s = box.width / 8;
-    await page.mouse.click(box.x + (sq.charCodeAt(0) - 97 + 0.5) * s, box.y + (8 - Number(sq[1]) + 0.5) * s);
+    const [f, r] = [sq.charCodeAt(0) - 97, Number(sq[1]) - 1];
+    const [x, y] = schwarz ? [7 - f, r] : [f, 7 - r];
+    await page.mouse.click(box.x + (x + 0.5) * s, box.y + (y + 0.5) * s, { clickCount: mal, delay: 20 });
   }
 
   test('Klick auf das Zielfeld geht direkt in den Zug, zurück geht es mit der Zurück-Taste', async ({ page }) => {
@@ -97,6 +99,42 @@ test.describe('Repertoire-Baum', () => {
     expect(fehler).toEqual([]);
   });
 
+  test('Klick auf das markierte Feld nimmt den Zug zurück, ein Doppelklick zählt einmal', async ({ page }) => {
+    const fehler = beobachte(page);
+    await page.goto('/#/');
+    await expect(page.getByRole('heading', { name: 'Erster Zug' })).toBeVisible();
+    await page.waitForTimeout(600);
+    await klick(page, 'd4', { mal: 2 });
+    await page.waitForTimeout(700);
+    await expect(page).toHaveURL(/#\/z\/d4$/);
+    await klick(page, 'd4');
+    await expect(page).toHaveURL(/#\/$/);
+    // Die Karte, aus der man kommt, bleibt hervorgehoben (nur in der Szene suchen: die alte blendet daneben noch aus)
+    await expect(page.locator('.scene [data-card].active')).toContainText('1.d4');
+    expect(fehler).toEqual([]);
+  });
+
+  test('am Opening: Zeigt ein Pfeil auf das markierte Feld, geht es weiter, das andere nimmt zurück', async ({ page }) => {
+    const schwarz = { schwarz: true };
+    const anzahl = page.locator('header .sub');
+    await page.goto('/#/o/caro-kann');
+    await expect(page.getByRole('region', { name: 'Variationen' }).getByRole('listitem').first()).toBeVisible();
+    await page.waitForTimeout(600);
+    await klick(page, 'd4', schwarz); // 2.d4 d5: markiert sind d7 und d5, auf d5 schlägt 3.exd5
+    await expect(anzahl).toContainText(' von ');
+    const nachD4 = (await anzahl.textContent())!;
+    await page.waitForTimeout(600);
+    await klick(page, 'd5', schwarz); // 3.exd5 cxd5: markiert sind c6 und d5
+    await expect(anzahl).not.toHaveText(nachD4);
+    await expect(anzahl).toContainText(' von ');
+    await page.waitForTimeout(600);
+    await klick(page, 'c6', schwarz);
+    await expect(anzahl).toHaveText(nachD4);
+    await page.waitForTimeout(500);
+    await klick(page, 'd7', schwarz);
+    await expect(anzahl).not.toContainText(' von ');
+  });
+
   test('am Opening endet der Baum: Liste der Variationen, ein Klick startet das Training', async ({ page }) => {
     const fehler = beobachte(page);
     const o = await ersteVariation(page);
@@ -113,6 +151,7 @@ test.describe('Repertoire-Baum', () => {
   test('Suche springt zum Opening', async ({ page }) => {
     await page.goto('/#/');
     await page.getByRole('searchbox').fill('caro');
+    await expect(page.getByRole('option').first()).toBeVisible();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/#\/o\/caro-kann/);
   });

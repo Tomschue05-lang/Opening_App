@@ -43,7 +43,7 @@
   class:opening
   {href}
   data-card={id}
-  onpointerenter={(e) => e.pointerType === 'mouse' && onactive()}
+  onpointermove={(e) => e.pointerType === 'mouse' && onactive()}
   onfocus={onactive}
 >
   <span class="mini" data-mini><TreeBoard {position} {side} /></span>

@@ -75,6 +75,7 @@
   /* Repertoire-Baum: Äste (alle gleich dick) und Pfeile zu den nächsten Zügen */
   --branch: light-dark(#b9c4bd, #3d4a43);
   --arrow-tree: var(--arrow-default);
+  --arrow-back: #26332b; /* Zug zurücknehmen, nur beim Überfahren */
   /* Größe der Hauptüberschrift */
   --h1-size: clamp(1.875rem, 4vw, 2.75rem);
   --h1-line: 1.05;
@@ -177,6 +178,7 @@
   --hl-select: rgb(255 125 92 / 0.6);
   --branch: #4b4f55;
   --arrow-tree: #ff7d5c;
+  --arrow-back: #23262b;
   --font: 'Schibsted Grotesk Variable', system-ui, sans-serif;
   --font-head: 'Schibsted Grotesk Variable', system-ui, sans-serif;
   --r-s: 0.1875rem;
@@ -215,6 +217,7 @@
   --pc-draw: #5a66b0;
   --branch: #37428a;
   --arrow-tree: #22e6ff;
+  --arrow-back: #f2f6ff;
   --arrow-alt: #a78bfa;
   --font: 'Oxanium Variable', system-ui, sans-serif;
   --font-head: 'Oxanium Variable', system-ui, sans-serif;

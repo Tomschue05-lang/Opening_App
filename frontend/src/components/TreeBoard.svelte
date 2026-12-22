@@ -1,6 +1,7 @@
 <script lang="ts">
   // Leichtes Brett für den Repertoire-Baum: klein auf den Karten, groß in der Mitte. Figuren behalten ihr Element und
   // gleiten von Feld zu Feld. Ein Klick auf das Zielfeld spielt den Zug sofort; Figur wählen oder ziehen geht auch.
+  // Ein Klick auf ein markiertes Feld des letzten Zugs nimmt ihn zurück.
   import '../assets/pieces/staunty/staunty.css';
   import { pieceAt, turnOf, type Position } from '../lib/position';
   import { arrowPoints } from '../lib/shapes';
@@ -15,6 +16,7 @@
     onpick,
     onhover,
     onmiss,
+    onback,
   }: {
     position: Position;
     /** Seite unten */
@@ -29,12 +31,16 @@
     onhover?: (uci: string) => void;
     /** Zug, der nicht weiterführt */
     onmiss?: (from: string, to: string) => void;
+    /** Letzten Zug zurücknehmen; ohne ist hier Anfang */
+    onback?: () => void;
   } = $props();
 
   let el: HTMLElement;
   let picked = $state('');
   let drag = $state<{ square: string; x: number; y: number; dx: number; dy: number; on: boolean; again: boolean } | null>(null);
   let missed = $state<string[]>([]);
+  /** Was ein Klick unter dem Zeiger täte: Zug (UCI), 'back' oder nichts. Nur dieser Pfeil ist kräftig. */
+  let over = $state('');
 
   const live = $derived(!!onpick);
   const moves = $derived(ucis.map((uci) => ({ uci, from: uci.slice(0, 2), to: uci.slice(2, 4) })));
@@ -52,14 +58,16 @@
     const [x, y] = place(square);
     return `translate(${x * 100}%, ${y * 100}%)`;
   };
-  const arrows = $derived([...moves].sort((a, b) => Number(a.uci === active) - Number(b.uci === active)));
+  const strong = $derived(over || active);
+  const arrows = $derived([...moves].sort((a, b) => Number(a.uci === strong) - Number(b.uci === strong)));
   const targets = $derived(picked ? moves.filter((m) => m.from === picked) : []);
 
-  // Neue Stellung: Auswahl und Fehlermarke der alten verfallen
+  // Neue Stellung: Auswahl und Marken der alten verfallen
   $effect(() => {
     void position;
     picked = '';
     missed = [];
+    over = '';
   });
 
   function squareAt(e: PointerEvent): string {
@@ -75,6 +83,14 @@
     const hits = moves.filter((m) => m.to === square && (!from || m.from === from));
     return hits.find((m) => m.uci === active) ?? hits[0];
   };
+  /** Markiertes Feld, das den letzten Zug zurücknimmt. Zeigt ein Pfeil dorthin (meist Schlagen), geht es dort weiter; das
+      andere Feld des Zugs ist dann immer frei. */
+  const undoes = (square: string) => !!onback && !!position.last?.includes(square) && !moveTo(square);
+
+  /** Zweiter Klick eines Doppelklicks: Er träfe schon das neue Brett und höbe den ersten gleich wieder auf. */
+  let acted: PointerEvent | undefined;
+  const twice = (e: PointerEvent) =>
+    !!acted && e.timeStamp - acted.timeStamp < 400 && Math.hypot(e.clientX - acted.clientX, e.clientY - acted.clientY) < 16;
 
   function attempt(from: string, to: string) {
     const move = moveTo(to, from);
@@ -86,15 +102,18 @@
     }
   }
 
-  /** Feld gewählt: Zielfeld spielt den Zug, eine eigene Figur wird ausgewählt (dann true). */
-  function press(square: string): boolean {
+  /** Feld gewählt: Zielfeld spielt den Zug, markiertes Feld nimmt den letzten zurück, eine eigene Figur wird ausgewählt (dann true). */
+  function press(square: string, e: PointerEvent): boolean {
     missed = [];
     if (picked && square !== picked && !own(square)) {
       attempt(picked, square);
       return false;
     }
     const move = picked ? undefined : moveTo(square);
+    const back = !picked && undoes(square);
+    if (move || back) acted = e;
     if (move) onpick?.(move.uci);
+    else if (back) onback?.();
     else picked = own(square) ? square : '';
     return !move && !!picked;
   }
@@ -105,9 +124,9 @@
     const square = squareAt(e);
     // Finger: erst beim Loslassen, denn mit dem Finger auf dem Brett scrollt man auch die Seite
     if (e.pointerType === 'touch') tap = square;
-    else if (square) {
+    else if (square && !twice(e)) {
       const again = picked === square;
-      if (!press(square)) return;
+      if (!press(square, e)) return;
       drag = { square, x: e.clientX, y: e.clientY, dx: 0, dy: 0, on: false, again };
       el.setPointerCapture(e.pointerId);
     }
@@ -121,13 +140,14 @@
     }
     const square = squareAt(e);
     const hit = moveTo(square) ?? moves.find((m) => m.from === square);
-    el.style.cursor = hit || own(square) ? 'pointer' : '';
+    over = hit?.uci ?? (!picked && undoes(square) ? 'back' : '');
+    el.style.cursor = over || own(square) ? 'pointer' : '';
     if (hit && hit.uci !== active) onhover?.(hit.uci);
   }
   function up(e: PointerEvent) {
-    if (tap && tap === squareAt(e)) {
+    if (tap && tap === squareAt(e) && !twice(e)) {
       if (picked === tap) picked = '';
-      else press(tap);
+      else press(tap, e);
     }
     tap = '';
     if (!drag) return;
@@ -151,9 +171,11 @@
   role={label ? 'img' : undefined}
   aria-label={label || undefined}
   aria-hidden={label ? undefined : 'true'}
+  title={over === 'back' ? 'Zug zurücknehmen' : undefined}
   onpointerdown={down}
   onpointermove={move}
   onpointerup={up}
+  onpointerleave={() => (over = '')}
   onpointercancel={() => {
     drag = null;
     tap = '';
@@ -183,11 +205,14 @@
     ></i>
   {/each}
   {#each targets as m (m.uci)}<i class="sq dot" style:transform={at(m.to)}></i>{/each}
-  {#if arrows.length}
+  {#if arrows.length || over === 'back'}
     <svg viewBox="0 0 8 8" aria-hidden="true">
       {#each arrows as m (m.uci)}
-        <polygon points={arrowPoints(m.from, m.to, orientation)} class:on={m.uci === active} />
+        <polygon points={arrowPoints(m.from, m.to, orientation)} class:on={m.uci === strong} />
       {/each}
+      {#if over === 'back' && position.last}
+        <polygon class="on back" points={arrowPoints(position.last[1], position.last[0], orientation)} />
+      {/if}
     </svg>
   {/if}
 </div>
@@ -256,6 +281,10 @@
   }
   polygon.on {
     opacity: 0.92;
+  }
+  polygon.back {
+    fill: var(--arrow-back);
+    opacity: 0.78;
   }
   .coords span {
     position: absolute;

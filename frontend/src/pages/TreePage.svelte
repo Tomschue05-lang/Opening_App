@@ -314,7 +314,9 @@
     stop = to;
     trail = [];
     miss = '';
-    active = '';
+    // Zurück: Die Karte, aus der man kommt, bleibt hervorgehoben; derselbe Klick (oder →) führt wieder hinein
+    const home = hop === 'up' && from ? cards.find((c) => isBelow(c.stop, from)) : undefined;
+    active = home?.key ?? '';
     resting = true;
     failed = null;
     full = undefined;
@@ -326,22 +328,22 @@
     remeasure();
     if (geo) reveal(geo, suggested);
     finish();
-    if (!reducedMotion()) arrive(to.branch, hop, start, from);
+    if (!reducedMotion()) arrive(to.branch, hop, start, home);
     if (focused && !scene?.contains(document.activeElement)) heading?.focus({ preventScroll: true });
   }
 
-  function arrive(to: Branch, hop: Hop, start: Departure, from?: Branch) {
+  function arrive(to: Branch, hop: Hop, start: Departure, home?: Card) {
     if (!geo) return;
     // Zurück: Das alte Brett schrumpft auf die Karte, aus der es kam
-    const home = hop === 'up' && from && start.board ? cards.find((c) => isBelow(c.stop, from)) : undefined;
-    enter(geo, { hop, from: start.mini, home: home && { key: home.key, from: start.board! } });
+    enter(geo, { hop, from: start.mini, home: home && start.board && { key: home.key, from: start.board } });
     linesEl?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, delay: 90, fill: 'backwards' });
     // Lange Wege spielen schneller, damit das Ziel nach gut einer halben Sekunde steht
     if (hop === 'down') {
       resting = false;
       playLine(ucis(to), { wait: 60, gap: Math.min(110, 550 / to.path.length) }).then((done) => done && (resting = true));
     }
-    if (hop !== 'first' && to.parent) play(soundFor(to.san, false));
+    if (hop === 'up') play('opponent');
+    else if (hop !== 'first') play(soundFor(to.san, false));
   }
 
   const parent = $derived(branch?.parent ? stopsTo(branch, side).at(-2) : undefined);
@@ -350,6 +352,7 @@
       trail = trail.slice(0, -1);
       active = '';
       playLine(base);
+      play('opponent');
     } else if (parent) navigate(hrefOf(parent).slice(1));
   }
 
@@ -598,6 +601,7 @@
               onpick={pickMove}
               onhover={hoverMove}
               onmiss={missMove}
+              onback={resting && (trail.length || parent) ? up : undefined}
             />
           </div>
         </div>
@@ -644,11 +648,11 @@
             <ul data-of={t.card.key} style:top="{t.top}rem">
               {#each t.names as o (o.id)}
                 <li data-name>
-                  <a href="#/o/{o.id}" onpointerenter={() => activate(t.card)}><SideDot side={o.side} /><span>{shortName(o.name)}</span></a>
+                  <a href="#/o/{o.id}" onpointermove={() => activate(t.card)}><SideDot side={o.side} /><span>{shortName(o.name)}</span></a>
                 </li>
               {/each}
               {#if t.rest}
-                <li data-name><a class="more" href={t.card.href} onpointerenter={() => activate(t.card)}>{t.rest} weitere</a></li>
+                <li data-name><a class="more" href={t.card.href} onpointermove={() => activate(t.card)}>{t.rest} weitere</a></li>
               {/if}
             </ul>
           {/each}
