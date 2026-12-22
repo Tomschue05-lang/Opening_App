@@ -202,5 +202,106 @@
    "Lücken je Familie zeigen, aber als Matrix mit fester Leserichtung statt als Treemap.",
    "Nie zwei runde Symbole mit verschiedener Bedeutung nebeneinander."
   ]
+ },
+ "r3": {
+  "summary": "Die stärkste Runde. Alle drei zeigen 73 Openings ohne Scrollen und unterscheiden sich nur in der Frage, die sie zuerst beantworten: Wo ist es? Was ist dran? Wo sind Lücken?",
+  "versions": {
+   "r3-a": {
+    "score": "8.5",
+    "roast": "Einrückung statt Sortierlogik: Man findet Caro-Kann Classical jetzt dort, wo man es erwartet. Tastatur ist vollständig und steht hinter einem Fragezeichen, nicht im Weg. Der Häufigkeitsbalken ist immer noch da und sagt immer noch wenig.",
+    "find": "Alle 73 sichtbar, Najdorf mit 1 Klick oder 6 Tasten. 4 Namen gekürzt.",
+    "cut": "Den Häufigkeitsbalken, die Gruppe Häufigkeit reicht.",
+    "trust": "Ja. Verhält sich jedes Mal gleich.",
+    "scale": "100 passen mit kleinerer Zeilenhöhe.",
+    "motion": [
+     [
+      "Figur gleitet, 200 ms",
+      "zeigt, welcher Zug gespielt wurde",
+      "bleibt"
+     ],
+     [
+      "Hover-Farbe, 100 ms",
+      "zeigt, was klickbar ist",
+      "bleibt"
+     ],
+     [
+      "Balkenbreite, 200 ms",
+      "zeigt die Änderung nach dem Training",
+      "bleibt"
+     ],
+     [
+      "Training einblenden, 150 ms",
+      "trennt Üben von der Übersicht",
+      "bleibt"
+     ]
+    ]
+   },
+   "r3-b": {
+    "score": "8.5",
+    "roast": "Beantwortet als einzige Version sofort: Was mache ich jetzt? Fälliges oben, je Spalte eine passende Aktion. Dafür muss man den Lernstand eines Openings kennen, um es zu finden, und nach dem Üben steht es woanders. Schwarz und Weiß als Punkte lesen sich in der dichten Liste gut.",
+    "find": "Alle 73 sichtbar, aber man sucht in vier Spalten. Mit Suche 6 Tasten.",
+    "cut": "Die Balken in der Spalte Neu, sie sind fast gleich lang.",
+    "trust": "Ja, weil nichts von Hand verschoben wird.",
+    "scale": "Bis etwa 100, dann scrollt die Spalte Lernen.",
+    "motion": [
+     [
+      "Figur gleitet, 200 ms",
+      "zeigt, welcher Zug gespielt wurde",
+      "bleibt"
+     ],
+     [
+      "Hover-Farbe, 100 ms",
+      "zeigt, was klickbar ist",
+      "bleibt"
+     ],
+     [
+      "Balkenbreite, 200 ms",
+      "zeigt die Änderung nach dem Training",
+      "bleibt"
+     ],
+     [
+      "Training einblenden, 150 ms",
+      "trennt Üben von der Übersicht",
+      "bleibt"
+     ]
+    ]
+   },
+   "r3-c": {
+    "score": "9",
+    "roast": "Die Matrix macht aus der Statistik eine Bedienung: Ein Klick auf Offene Spiele, Lernen zeigt genau diese zehn. Lücken sieht man ohne Diagramm. Die Tabelle nimmt aber ein Drittel der Höhe, auch wenn man nur ein Opening sucht, und Fällig zählt hier Openings, anderswo Linien.",
+    "find": "Alle 73 sichtbar, Najdorf mit 1 Klick oder 6 Tasten, 0 Namen gekürzt.",
+    "cut": "Die Summenzeile, die Zahlen stehen schon in den Filtern.",
+    "trust": "Am höchsten: Zahlen, die man anklicken und prüfen kann.",
+    "scale": "Sehr gut. Bei 100 scrollt nur die Liste, die Matrix bleibt.",
+    "motion": [
+     [
+      "Figur gleitet, 200 ms",
+      "zeigt, welcher Zug gespielt wurde",
+      "bleibt"
+     ],
+     [
+      "Hover-Farbe, 100 ms",
+      "zeigt, was klickbar ist",
+      "bleibt"
+     ],
+     [
+      "Balkenbreite, 200 ms",
+      "zeigt die Änderung nach dem Training",
+      "bleibt"
+     ],
+     [
+      "Training einblenden, 150 ms",
+      "trennt Üben von der Übersicht",
+      "bleibt"
+     ]
+    ]
+   }
+  },
+  "carry": [
+   "Matrix als Insights in die Kern-Version, Klick auf eine Zelle filtert die Openings.",
+   "Fälliges nach Dringlichkeit, mit einem Knopf für alles.",
+   "Fällig überall gleich zählen: in Übersichten Openings, am Opening Linien.",
+   "Suche in die Kopfzeile, damit sie in jeder Ansicht da ist."
+  ]
  }
 }

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matrix, Design-Lab 2</title>
+<link rel="stylesheet" href="shared/themes.css">
+<script src="shared/hud.js"></script>
+<style>
+  main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(21rem, 28vw, 25rem); grid-template-rows: minmax(0, 1fr); min-height: 0; }
+  #left { display: flex; flex-direction: column; min-height: 0; min-width: 0; padding: var(--s2) var(--s4) 0; }
+
+  /* Matrix: Tönung trennt die Zellen, sonst keine Rahmen */
+  #matrix { flex: none; width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 2px; margin: 0 -2px; width: calc(100% + 4px); font-size: var(--t-s); }
+  #matrix th, #matrix td { padding: 0; height: 2.25rem; font-weight: 400; }
+  #matrix .c-fam { width: 13rem; }
+  #matrix thead th { height: 1.875rem; font-weight: 550; color: var(--mute); text-align: center; }
+  #matrix button { display: flex; align-items: center; justify-content: center; gap: .375rem; width: 100%; height: 2.25rem; border-radius: var(--r-s); white-space: nowrap; overflow: hidden; transition: background-color var(--m-hover); }
+  #matrix thead button { height: 1.875rem; }
+  #matrix tbody th button, #matrix tfoot th { justify-content: flex-start; text-align: left; padding: 0 .375rem; gap: var(--s2); }
+  #matrix th b { font-weight: 550; } #matrix th small { font-size: var(--t-xs); color: var(--mute); overflow: hidden; text-overflow: ellipsis; }
+  #matrix button:hover { background: var(--raised); }
+  #matrix button[data-l] { background: color-mix(in srgb, var(--tone, var(--acc)) var(--mix), var(--bg)); font-size: var(--t-m); }
+  #matrix button[data-l]:hover { box-shadow: inset 0 0 0 1px var(--text); }
+  #matrix button[data-l="1"] { --mix: 8%; } #matrix button[data-l="2"] { --mix: 16%; } #matrix button[data-l="3"] { --mix: 24%; } #matrix button[data-l="4"] { --mix: 33%; } #matrix button[data-l="5"] { --mix: 42%; }
+  #matrix td.gold button { --tone: var(--gold); }
+  #matrix button.cur { box-shadow: inset 0 0 0 2px var(--mute); }
+  #matrix button[aria-pressed="true"] { background: var(--acc); color: var(--on-acc); font-weight: 700; }
+  #matrix button[aria-pressed="true"] * { color: var(--on-acc); }
+  #matrix button[aria-pressed="true"].cur { box-shadow: inset 0 0 0 2px var(--on-acc); }
+  #matrix button:disabled { visibility: hidden; }
+  #matrix tfoot th, #matrix tfoot td { border-top: 1px solid var(--line2); height: calc(2.25rem + 3px); vertical-align: bottom; }
+  #matrix tfoot th { line-height: 2.25rem; font-weight: 550; }
+  #matrix :focus-visible { outline-offset: -2px; } #matrix [aria-pressed="true"]:focus-visible { outline-color: var(--text); }
+
+  .pick { flex: none; display: flex; align-items: center; gap: var(--s2); min-height: 2.5rem; border-bottom: 1px solid var(--line); }
+  .pick p { flex: 1; min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pick .btn { height: 2rem; padding: 0 var(--s3); }
+
+  #list { flex: 1; min-height: 0; padding: var(--s1) 0 var(--s1); }
+  .cols { columns: 4; column-gap: var(--s4); font-size: var(--t-s); }
+  .cols h3 { font: 600 var(--t-xs)/1.375rem var(--font); color: var(--mute); padding: 0 .25rem; break-after: avoid; break-inside: avoid; }
+  .cols li { break-inside: avoid; }
+  .cols button { display: flex; align-items: center; gap: .375rem; width: 100%; height: 1.375rem; padding: 0 .25rem; border-radius: var(--r-s); transition: background-color var(--m-hover); }
+  .cols button:hover { background: var(--panel); } .cols button[aria-current="true"] { background: var(--acc-bg); }
+  .cols button span:not(.due) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cols .due { font-size: var(--t-xs); }
+  .cols :focus-visible { outline-offset: -2px; }
+
+  .short-h { display: none; }
+  @media (max-width: 1279px) { .cols { columns: 3; } #matrix thead .st { display: none; } #matrix .c-fam { width: 12rem; } }
+  @media (max-width: 1023px) {
+    main { display: block; } #left { display: block; height: 100%; overflow: auto; padding: var(--s1) var(--s1) 0; }
+    #matrix { border-spacing: 1px; margin: 0; width: 100%; }
+    #matrix .c-fam { width: 6rem; }
+    #matrix th, #matrix td, #matrix button, #matrix thead th, #matrix thead button { height: 2.75rem; }
+    #matrix thead .st { display: block; width: 1.125rem; height: 1.125rem; } #matrix .long-h { display: none; } #matrix .short-h { display: inline; }
+    #matrix tbody th button { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; line-height: 1.2; }
+    #matrix th small { max-width: 100%; white-space: nowrap; }
+    #matrix tfoot th, #matrix tfoot td { height: calc(2.75rem + 3px); } #matrix tfoot th { line-height: 2.75rem; }
+    .pick { flex-wrap: wrap; padding: var(--s1) var(--s2); gap: var(--s2); } .pick p { flex: 1 1 100%; line-height: 2rem; } .pick .btn { height: var(--ctl); flex: 1; }
+    #list { overflow: visible; padding: var(--s1) var(--s1) var(--s3); }
+    .cols { columns: 1; font-size: var(--t-b); } .cols h3 { padding-top: var(--s2); font-size: var(--t-s); }
+    .cols button { height: 2.75rem; gap: var(--s2); }
+  }
+</style>
+</head>
+<body>
+<div class="app"><header class="bar"></header><main><div id="left"><table id="matrix" aria-label="Familien nach Lernstand"></table>
+<div class="pick"><p role="status"></p><button type="button" class="btn" data-a="clear">Auswahl aufheben</button><button type="button" class="btn pri" data-a="all"></button></div>
+<div id="list" class="scroll"></div></div><aside class="detail"></aside></main></div>
+<script type="module" src="r3-c.js"></script>
+</body>
+</html>

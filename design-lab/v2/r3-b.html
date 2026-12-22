@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lernstand-Spalten, Design-Lab 2</title>
+<link rel="stylesheet" href="shared/themes.css">
+<script src="shared/hud.js"></script>
+<style>
+  main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(21rem, 28vw, 25rem); min-height: 0; }
+  #board { display: grid; grid-template-rows: minmax(0, 1fr); min-height: 0; min-width: 0; }
+  .col { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+  .col + .col { border-left: 1px solid var(--line); }
+  .col header { padding: var(--s2) var(--s2) var(--s1); flex: none; }
+  .col h2 { display: flex; align-items: center; gap: .375rem; font: 600 var(--t-m)/1.5rem var(--font); white-space: nowrap; }
+  .col h2 .n { color: var(--mute); font-weight: 400; } .col h2 .due { margin-left: auto; font-size: var(--t-xs); }
+  .act-row { height: 1.75rem; }
+  .act { height: 1.75rem; margin-left: -.375rem; padding: 0 .375rem; border-radius: var(--r-s); color: var(--acc); font-weight: 550; font-size: var(--t-s); white-space: nowrap; transition: background-color var(--m-hover); }
+  .act:hover { background: var(--raised); }
+  .body { flex: 1; min-height: 0; padding: 0 .125rem var(--s2); }
+  .col.two ul { columns: 2; column-gap: var(--s1); }
+  li { break-inside: avoid; }
+  .row { display: flex; align-items: center; gap: .3125rem; width: 100%; height: 1.75rem; padding: 0 var(--s1); border-radius: var(--r-s); font-size: var(--t-s); transition: background-color var(--m-hover); }
+  .row:hover { background: var(--panel); } .row[aria-current="true"] { background: var(--acc-bg); }
+  .row:focus-visible { outline-offset: -2px; }
+  .row b { flex: 1; min-width: 0; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .val { flex: none; font-size: var(--t-xs); }
+  .row .meter { flex: none; width: 2rem; height: .25rem; }
+  /* Haarlinie zwischen Fällig und Rest ohne eigene Höhe, damit die Zeilen beider Teilspalten auf einer Linie bleiben */
+  li { position: relative; } li.cut::before { content: ""; position: absolute; inset: 0 var(--s1) auto; border-top: 1px solid var(--line2); }
+  .body .empty { padding: var(--s1); }
+  #tabs { display: none; }
+  .none { grid-column: 1 / -1; }
+  @media (min-width: 1024px) and (max-height: 859px) { .row { height: 1.5rem; } }
+  @media (min-width: 1024px) and (max-width: 1279px) { .col header { padding-inline: .375rem; } .body { padding-inline: .125rem; } .row { gap: .25rem; } .row .meter { width: 1.25rem; } }
+  @media (max-width: 1023px) {
+    main { display: flex; flex-direction: column; }
+    #tabs { display: flex; margin: var(--s2) var(--s3) 0; } #tabs button { display: inline-flex; align-items: center; justify-content: center; gap: .375rem; }
+    #board { display: block; flex: 1; }
+    .col { display: none; height: 100%; } .col.on { display: flex; } .col + .col { border: 0; }
+    .col header { display: flex; align-items: center; gap: var(--s3); padding: var(--s1) var(--s3); } .col h2 { flex: 1; }
+    .act-row, .act { height: 2.75rem; } .act-row:empty { display: none; }
+    .col header { min-height: 3.25rem; }
+    .body { padding: 0 var(--s2) var(--s2); }
+    .row { height: 2.75rem; gap: var(--s2); padding: 0 var(--s2); font-size: var(--t-b); } .row .val { font-size: var(--t-s); } .row .meter { width: 3rem; }
+    .bar h1 { order: -2; } .bar .sel { order: -1; } .bar .sel span { display: none; } .sel select { font-size: 1rem; max-width: 14rem; }
+  }
+</style>
+</head>
+<body>
+<div class="app"><header class="bar"></header><main><div id="tabs" class="seg" role="group" aria-label="Lernstand"></div><div id="board"></div><aside class="detail"></aside></main></div>
+<script type="module" src="r3-b.js"></script>
+</body>
+</html>
