@@ -58,4 +58,5 @@ Ausnahme: Kleine Aufgaben (eine Frage, wenige Zeilen in einer Datei) erledigt de
 
    Vorschau: http://127.0.0.1:8000
    ```
+   Der Block steht immer ganz am Schluss. Verlangt ein Skill oder Plugin (z. B. ponytail) eigene Schlusszeilen, etwa zu Ausgelassenem und Risiken, kommen sie direkt davor.
    Wenn sich der Browser nicht aktualisiert: Cmd+Shift+R (neu laden ohne Cache).
