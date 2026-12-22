@@ -213,7 +213,7 @@ Wunsch des Nutzers: Alle Komponenten gleich aufgebaut, besonders Buttons (gleich
 ### 10.16 Repertoire-Baum und vier Designs ✅ (Tasks X1, X2, 22.12.2026)
 Wunsch des Nutzers nach drei Design-Labs: ein Design mit starken, aber dezenten Animationen, bei dem man sich einfach durchklicken will, dazu mehrere Designs. Wo dieser Abschnitt älteren Festlegungen widerspricht (10.2 nur Hell und Dunkel, 10.11 Mini-Bretter), gilt er.
 - **Äste:** alle 2px, kein Unterschied nach Größe des Zweigs. Form je Design: geschwungen (Hell, Dunkel), rund abgebogen (Modern), geknickt (Neon). Viele Äste durch einen schmalen Spalt teilen sich einen Stamm, sonst lägen sie als dickes Band übereinander.
-- **Bewegung** (Task X4, 🟡 auf `feature/x4-baum-ohne-zoom`; Rückmeldung an den Nutzer, 22.12.2026): Beim Ziehen bewegen sich nur die Figuren. Das Brett steht still, der Baum daneben ist sofort umgestellt. Öffnet man ein Opening, rückt das Brett ohne Animation in die Mitte, weil links die Variationen stehen; dreht es sich dabei, stehen die Figuren sofort richtig.
+- **Bewegung** (Task X4; Rückmeldung an den Nutzer, 22.12.2026): Beim Ziehen bewegen sich nur die Figuren. Das Brett steht still, der Baum daneben ist sofort umgestellt. Öffnet man ein Opening, rückt das Brett ohne Animation in die Mitte, weil links die Variationen stehen; dreht es sich dabei, stehen die Figuren sofort richtig.
 - **Vorschau nur bei echter Mausbewegung:** Rutscht eine Zeile oder Karte unter den stehenden Zeiger, passiert nichts.
 - **Reduzierte Bewegung:** Auch die Figuren stehen sofort.
 
