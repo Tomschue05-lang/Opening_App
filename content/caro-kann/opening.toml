@@ -153,3 +153,15 @@ why = "f3 schwächt die Diagonale zum König, du greifst d4 und e4 an."
 my_ideas = ["...c5 gegen d4 [%cal Gc6c5]", "...f5 oder ...e5 [%cal Gf7f5]"]
 opponent_ideas = ["e5 gewinnt Raum [%cal Re4e5]", "Le3 und Dd2 [%cal Rd2e3]"]
 continuation = "9.Le3 c5 10.e5: ausgeglichen."
+
+[[variations]]
+id = "karpov"
+file = "karpov.pgn"
+group = "kl"
+title = "Karpov 4...Sd7 5.Sg5"
+intro = "Du entwickelst den Springer d7 und gehst ohne Bauernschwäche in die Mitte."
+[variations.summary]
+why = "Der Springer d7 verhindert ...Lf5-Probleme, das Läuferpaar bleibt dein Gegengewicht."
+my_ideas = ["...e5 oder ...c5 öffnet das Zentrum [%cal Gc6c5]", "...Sf6 und ...O-O [%cal Gd7f6]"]
+opponent_ideas = ["Lf4 und O-O-O [%cal Rc1f4]", "Sxf7? scheitert an ...Kxf7 [%csl Rf7]"]
+continuation = "11.O-O Nf6 12.Qe2 c5: Gleichgewicht."

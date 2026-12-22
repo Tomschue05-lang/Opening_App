@@ -143,3 +143,15 @@ why = "Sxd4 und c3: Der Springerzug kostet Schwarz nur Zeit."
 my_ideas = ["Te1 gegen den König in der Mitte [%cal Gf1e1]", "d4 und Te1 [%cal Gd2d4]"]
 opponent_ideas = ["...De7 tauscht die Damen [%cal Rd8e7]", "...Le7 und ...0-0 [%cal Rf8e7]"]
 continuation = "10...De7 11.Dxe7+ Lxe7 12.d4: Weiß hat einen Bauern mehr."
+
+[[variations]]
+id = "gp-d4"
+file = "gp-d4.pgn"
+group = "giuoco"
+title = "Giuoco Piano: 5.d4 exd4 6.cxd4"
+intro = "Mit c3 und d4 baust du ein Bauernzentrum und gewinnst Tempi."
+[variations.summary]
+why = "Das Bauernzentrum e4 und d4 gibt dir Raum und Entwicklungsvorsprung."
+my_ideas = ["Db3 greift b7 an [%cal Gb3b7]", "Sd2-e4 und Se5 [%cal Gd2e4]"]
+opponent_ideas = ["...Sf5 und ...Sg6 [%cal Re7f5]", "...Lf5 und ...Dd6 [%cal Rc8f5]"]
+continuation = "13.Ne4 Nf5 14.Nc5: Weiß hat die bessere Stellung."
