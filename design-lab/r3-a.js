@@ -192,6 +192,7 @@ function flipBoard() {
   });
 }
 function renderCrumbs() {
+  if (typeof drawMM === "function") { if (!mmN.length) buildMM(); drawMM(); }
   const c = $("#crumbs"); c.innerHTML = "";
   path.forEach((n, i) => { const b = document.createElement("button"); b.textContent = (i % 2 === 0 ? (i / 2 + 1) + "." : "") + n.san; b.onclick = () => setPath(path.slice(0, i + 1)); c.appendChild(b); });
   c.scrollLeft = 9999;
@@ -201,6 +202,7 @@ function renderChips() {
   for (const k in FILTERS) { const b = document.createElement("button"); b.className = "chip" + (k === filter ? " on" : ""); b.textContent = FILTERS[k][0]; b.onclick = () => { filter = k; renderChips(); fullRefresh(); }; c.appendChild(b); }
 }
 function fullRefresh() {
+  buildMM();
   // Pfad auf gültige Knoten kürzen
   let ok = []; for (const n of path) { if (cnt(n) > 0) ok.push(n); else break; }
   path = ok; for (const w of W.map.values()) w.rec = w.rec;
@@ -288,6 +290,35 @@ addEventListener("keydown", (e) => {
   else if ((e.key === "Enter" || e.key === " ") && hi >= 0 && kids[hi]) { choose(kids[hi][kids[hi].length - 1], "child"); e.preventDefault(); }
   else if (e.key === "Backspace") { path.length > 1 ? setPath(path.slice(0, -1)) : backToHero(); e.preventDefault(); }
 });
+
+/* ---------- Minimap: der ganze Baum auf einen Blick ---------- */
+const mmc = $("#mm"), mx = mmc.getContext("2d"); let mmN = [], mmMaxPly = 1, mmRows = 1, mmHover = null;
+function buildMM() {
+  mmN = []; let row = 0; mmMaxPly = 1;
+  (function dfs(n) { const ks = kidsOf(n); let y; if (!ks.length) y = row++; else { const ys = ks.map(dfs); y = (ys[0] + ys[ys.length - 1]) / 2; } if (n.san) { mmN.push({ n, y }); mmMaxPly = Math.max(mmMaxPly, n.ply); } return y; })(root);
+  mmRows = Math.max(1, row);
+}
+const mmPos = (o) => { const W = mmc.clientWidth, H = mmc.clientHeight; return [10 + (o.n.ply - 1) / Math.max(1, mmMaxPly - 1) * (W - 20), 10 + o.y / Math.max(1, mmRows - 1) * (H - 20)]; };
+function drawMM() {
+  const dpr = Math.min(2, devicePixelRatio || 1), W = mmc.clientWidth, H = mmc.clientHeight; if (!W) return;
+  if (mmc.width !== W * dpr) { mmc.width = W * dpr; mmc.height = H * dpr; }
+  mx.setTransform(dpr, 0, 0, dpr, 0, 0); mx.clearRect(0, 0, W, H);
+  const line = D.css("--line2"), a1 = D.css("--a1"), a2 = D.css("--a2"), a4 = D.css("--a4"), dim = D.css("--faint");
+  const onPath = new Set(path.map((n) => n.id)); const byId = new Map(mmN.map((o) => [o.n.id, o]));
+  mx.lineWidth = 1; mx.strokeStyle = line; mx.globalAlpha = 0.7; mx.beginPath();
+  for (const o of mmN) { const p = o.n.parent && byId.get(o.n.parent.id); const [x, y] = mmPos(o); if (p) { const [px, py] = mmPos(p); mx.moveTo(px, py); mx.lineTo(x, y); } else { mx.moveTo(4, y); mx.lineTo(x, y); } }
+  mx.stroke(); mx.globalAlpha = 1;
+  for (const o of mmN) { const [x, y] = mmPos(o); const m = mastery(o.n); mx.fillStyle = onPath.has(o.n.id) ? a1 : m > 0.45 ? a4 : dim; mx.globalAlpha = onPath.has(o.n.id) ? 1 : 0.75; mx.fillRect(x - 1.5, y - 1.5, 3, 3); }
+  mx.globalAlpha = 1; mx.strokeStyle = a1; mx.lineWidth = 2; mx.shadowColor = a1; mx.shadowBlur = 8 * (+D.css("--glow") || 0); mx.beginPath();
+  path.forEach((n, i) => { const o = byId.get(n.id); if (!o) return; const [x, y] = mmPos(o); i ? mx.lineTo(x, y) : mx.moveTo(x, y); }); mx.stroke(); mx.shadowBlur = 0;
+  const s = sel(), so = byId.get(s.id); if (so) { const [x, y] = mmPos(so); mx.fillStyle = a2; mx.beginPath(); mx.arc(x, y, 4.5, 0, 7); mx.fill(); }
+  if (mmHover) { const [x, y] = mmPos(mmHover); mx.strokeStyle = a2; mx.lineWidth = 1.5; mx.strokeRect(x - 5, y - 5, 10, 10); mx.fillStyle = D.css("--text"); mx.font = "11px " + D.css("--font"); const t = mmHover.n.here[0] ? mmHover.n.here[0].name : D.pgn(mmHover.n.path.slice(-3)); mx.textAlign = x > W / 2 ? "right" : "left"; mx.fillText(t, x + (x > W / 2 ? -9 : 9), Math.max(14, y - 8)); }
+}
+function mmNear(e) { const r = mmc.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top; let best = null, bd = 14; for (const o of mmN) { const [x, y] = mmPos(o), d = Math.hypot(x - px, y - py); if (d < bd) { bd = d; best = o; } } return best; }
+mmc.addEventListener("pointermove", (e) => { mmHover = mmNear(e); drawMM(); });
+mmc.addEventListener("pointerleave", () => { mmHover = null; drawMM(); });
+mmc.addEventListener("click", (e) => { const o = mmNear(e); if (!o) return; const trail = []; for (let x = o.n; x && x.san; x = x.parent) trail.unshift(x); setPath(trail); });
+addEventListener("labtheme", () => drawMM());
 
 /* ---------- Render-Schleife ---------- */
 const bg = $("#bg"), bx = bg.getContext("2d"); let dpr = 1;
