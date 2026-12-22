@@ -65,9 +65,10 @@ def test_ensure_frontend(monkeypatch, tmp_path, capsys):
 
     monkeypatch.setattr(cli.shutil, "which", lambda n: "/usr/bin/npm")
     calls = []
+    monkeypatch.setattr(cli, "needs_npm_ci", lambda fe: True)
     monkeypatch.setattr(cli.subprocess, "run", lambda cmd, **k: calls.append(cmd))
     assert cli.ensure_frontend() is True
-    assert [c[1] for c in calls] == ["install", "run"]
+    assert [c[1] for c in calls] == ["ci", "run"]
 
     (tmp_path / "index.html").write_text("x")
     calls.clear()

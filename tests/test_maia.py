@@ -53,6 +53,7 @@ def fake_maia(monkeypatch, tmp_path):
     pkg.model, pkg.inference = model_mod, inf_mod
     torch_mod = types.ModuleType("torch")
     torch_mod.set_num_threads = lambda n: None
+    torch_mod.load = lambda *a, **k: None
 
     monkeypatch.setitem(sys.modules, "maia2", pkg)
     monkeypatch.setitem(sys.modules, "maia2.model", model_mod)
@@ -274,7 +275,7 @@ def test_load_error_is_retried_after_timeout_and_by_warmup(fake_maia, monkeypatc
     with pytest.raises(RuntimeError):
         m.predict(fen, 1500, 1500)
     ok, why = m.available()
-    assert not ok and "Netz weg" in why
+    assert not ok and "Maia konnte nicht geladen werden" in why and "Netz weg" not in why
     boom["on"] = False
     with pytest.raises(RuntimeError):  # innerhalb der Wartezeit noch gesperrt
         m.predict(fen, 1500, 1500)
@@ -291,3 +292,43 @@ def test_warmup_retries_immediately_after_error(fake_maia, monkeypatch):
     assert not m.available()[0]
     m.warmup()
     assert m.is_ready() and m.available()[0]
+
+
+def test_verify_weights_richtiger_und_falscher_hash(tmp_path, monkeypatch):
+    import hashlib
+
+    f = tmp_path / "rapid_model.pt"
+    f.write_bytes(b"dummy")
+    monkeypatch.setenv(maia.SHA256_ENV, hashlib.sha256(b"dummy").hexdigest())
+    maia.verify_weights(f, "rapid")  # wirft nicht
+    monkeypatch.setenv(maia.SHA256_ENV, "0" * 64)
+    with pytest.raises(RuntimeError, match="falsche SHA-256"):
+        maia.verify_weights(f, "rapid")
+
+
+def test_verify_weights_ohne_hash_verweigert(tmp_path, monkeypatch):
+    monkeypatch.delenv(maia.SHA256_ENV, raising=False)
+    f = tmp_path / "blitz_model.pt"
+    f.write_bytes(b"x")
+    with pytest.raises(RuntimeError, match="Keine Prüfsumme"):
+        maia.verify_weights(f, "blitz")
+
+
+def test_verified_torch_load_blockiert_manipulierte_datei(tmp_path, monkeypatch):
+    f = tmp_path / "rapid_model.pt"
+    f.write_bytes(b"manipuliert")
+    loaded = []
+    torch_stub = types.SimpleNamespace(load=lambda p, *a, **k: loaded.append(p))
+    original = torch_stub.load
+    monkeypatch.delenv(maia.SHA256_ENV, raising=False)
+    with maia._verified_torch_load(torch_stub), pytest.raises(RuntimeError):
+        torch_stub.load(f)
+    assert loaded == []
+    assert torch_stub.load is original  # wiederhergestellt
+
+
+def test_lokale_gewichtsdatei_passt_zur_konstante():
+    f = Path.home() / ".cache" / "opening-trainer" / "maia2" / "rapid_model.pt"
+    if not f.exists():
+        pytest.skip("keine lokale Gewichtsdatei")
+    maia.verify_weights(f, "rapid")

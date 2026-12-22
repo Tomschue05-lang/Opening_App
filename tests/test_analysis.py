@@ -395,7 +395,8 @@ def test_engine_error_fails_job(wh, q):
     with pytest.raises(ValueError):
         w.run_once()
     w.close()
-    assert q.get(j.id).status == "queued" and "kaputt" in q.get(j.id).error
+    err = q.get(j.id).error
+    assert q.get(j.id).status == "queued" and "Details im Server-Log" in err and "kaputt" not in err
 
 
 def test_engine_pool_replaces_crashed_engine():
@@ -497,7 +498,7 @@ def test_api_engine_missing(client, monkeypatch):
     monkeypatch.setattr(analysis_api, "engine_provider", missing)
     assert client.post("/api/analysis/start").status_code == 503
     st = client.get("/api/analysis/status").json()
-    assert st["engine"] == {"available": False, "error": "kein Stockfish"}
+    assert st["engine"] == {"available": False, "error": "Stockfish ist nicht verfügbar. Bitte Installation prüfen."}
 
 
 def test_worker_off(client, monkeypatch):

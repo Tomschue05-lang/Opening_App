@@ -1,8 +1,12 @@
 # Cybersecurity Findings: Opening-Trainer
 
-Stand: 19.12.2026, geprüfter Commit `8fd3b5e` (main). Geprüft wurden Backend (FastAPI, `backend/opening_trainer/`), Frontend (Svelte, `frontend/src/`), Inhalte (`content/`), Abhängigkeiten, Konfiguration und Git-Historie. Ein Teil wurde nicht nur gelesen, sondern gegen einen laufenden lokalen Server ausprobiert (markiert mit **getestet**).
+Stand: 22.12.2026. Die Ursprungsprüfung vom 19.12.2026 (Commit `8fd3b5e`) umfasste Backend (FastAPI, `backend/opening_trainer/`), Frontend (Svelte, `frontend/src/`), Inhalte (`content/`), Abhängigkeiten, Konfiguration und Git-Historie; Befunde mit **getestet** wurden damals gegen einen laufenden lokalen Server ausprobiert. Am 22.12.2026 (K7b) wurde jedes Finding gegen den Code von `main` (`49d1aa5`) abgeglichen: gelesen, nicht erneut angegriffen.
 
-Die App läuft heute **lokal** auf `127.0.0.1:8000` und hat keine Konten. Seit M7 (21.12.2026) sind Login, Konten und Sitzungen entfallen; Empfehlungen dazu sind unten als „entfallen (M7)“ gekennzeichnet. Viele Punkte sind deshalb heute gering und werden erst bei einem Web-Launch wichtig. Jedes Finding nennt darum zwei Stufen: **lokal** (heute) und **Web** (nach einem Launch).
+Die App läuft **nur lokal** auf `127.0.0.1:8000`, ohne Anmeldung. Login, Konten, Sitzungen, Server-Modus und Session-Secret sind seit M7 (21.12.2026, ANFORDERUNGEN 9.7) gestrichen. Im Code gibt es dafür nichts mehr: `OPENING_TRAINER_MODE`, `OPENING_TRAINER_SECRET` und `OPENING_TRAINER_PUBLIC_BASE_URL` kommen nicht mehr vor, `accounts/` enthält nur noch den automatischen lokalen Nutzer (`local.py`) und `accounts.sqlite`. Der Start auf einer anderen Adresse als Loopback wird abgelehnt (`accounts/config.py`, `check_bind`), außer mit `OPENING_TRAINER_ALLOW_REMOTE=1` (setzt das Docker-Image, dessen Port auf dem Rechner an `127.0.0.1` hängt, siehe [betrieb/k7-deploy-vorlage.md](betrieb/k7-deploy-vorlage.md)). Wer die App trotzdem ins Netz stellt, sichert sie selbst ab (Proxy mit `basic_auth`, HTTPS, `TRAINER_ALLOWED_HOSTS` ohne `*`).
+
+Jedes Finding nennt **lokal** (heute, der vorgesehene Betrieb) und **Web** (nur falls jemand die App selbst ins Netz stellt; ein Web-Launch ist nicht geplant). Findings, die nur mit Login, Konten oder einem öffentlichen Server zu tun hatten, sind als „entfällt (M7)“ markiert und nicht gelöscht.
+
+Stufen: **lokal** (heute) und **Web** (nach einem Launch).
 
 Stufen: 🔴 hoch · 🟠 mittel · 🟡 niedrig · ⚪ nur Hinweis
 
@@ -10,25 +14,25 @@ Stufen: 🔴 hoch · 🟠 mittel · 🟡 niedrig · ⚪ nur Hinweis
 
 ## 1. Übersicht
 
-| # | Finding | Lokal | Web |
-|---|---|---|---|
-| S1 | DNS-Rebinding: der Server prüft den `Host`-Header nicht, fremde Webseiten können die lokale API nutzen | 🟠 | 🔴 (in anderer Form, siehe S6) |
-| S2 | KI-Chat ohne Begrenzung: jede Anfrage kann bis zu 64.000 Ausgabe-Tokens auf Kosten des eigenen Claude-Kontos auslösen | 🟠 | 🔴 |
-| S3 | Keine Begrenzung von Anfragegröße und Listenlängen (Maia, Buch) | 🟡 | 🔴 |
-| S4 | Keine Rate-Limits auf keinem Endpunkt | 🟡 | 🔴 |
-| S5 | Keine Sicherheits-Header (CSP, Frame-Schutz usw.) | 🟡 | 🟠 |
-| S6 | Keine Anmeldung, keine Autorisierung: entfallen (M7), bewusst kein Login | ⚪ | entfällt |
-| S7 | Prompt-Injection im KI-Chat | 🟡 | 🟠 |
-| S8 | `{@html}` im Frontend (KI-Antworten, Übersichtsseiten) | 🟡 | 🟠 |
-| S9 | Maia-Modell: Download und `torch.load` (Pickle) aus fremder Quelle | 🟠 | 🟠 |
-| S10 | Lieferkette: keine Hash-Pins, kein automatischer Audit, `npm install` beim ersten Start | 🟡 | 🟠 |
-| S11 | Sounddateien von chess.com in der Git-Historie (rechtlich, nicht technisch) | 🟠 | 🔴 |
-| S12 | Fortschritt nur im `localStorage`: manipulierbar, geht verloren | ⚪ | 🟠 |
-| S13 | `--host 0.0.0.0` öffnet die App ungeschützt im ganzen Netz | 🟡 | – |
-| S14 | Inhalte werden bei jedem API-Aufruf neu von der Platte geladen (Last) | ⚪ | 🟠 |
-| S15 | Fehlermeldungen geben interne Details zurück | ⚪ | 🟡 |
-| S16 | Kein Branch-Schutz und keine CI auf GitHub | 🟡 | 🟠 |
-| S17 | Ollama-Endpunkt (`OLLAMA_HOST`) und Ollama selbst | 🟡 | 🟠 |
+| # | Finding | Lokal | Web | Status 22.12.2026 |
+|---|---|---|---|---|
+| S1 | DNS-Rebinding: der Server prüfte den `Host`-Header nicht | 🟠 | 🔴 | ✅ behoben (G5): Host- und Origin-Prüfung |
+| S2 | KI-Chat ohne Begrenzung: bis zu 64.000 Ausgabe-Tokens je Anfrage auf Kosten des eigenen Claude-Kontos | 🟠 | 🔴 | 🟡 teilweise: `max_tokens` 2000, sonst offen |
+| S3 | Keine Begrenzung von Anfragegröße und Listenlängen (Maia, Buch) | 🟡 | 🔴 | ✅ behoben (G5, O3) |
+| S4 | Keine Rate-Limits auf den Endpunkten | 🟡 | 🔴 | ⬜ offen (nur ausgehende Limits für chess.com/Lichess) |
+| S5 | Keine Sicherheits-Header (CSP, Frame-Schutz usw.) | 🟡 | 🟠 | ✅ behoben (P1), HSTS nur mit HTTPS im Proxy |
+| S6 | Keine Anmeldung, keine Autorisierung | ⚪ | – | entfällt (M7, kein Login, nur lokal) |
+| S7 | Prompt-Injection im KI-Chat | 🟡 | 🟠 | ⬜ offen |
+| S8 | `{@html}` im Frontend (KI-Antworten, Übersichtsseiten) | 🟡 | 🟠 | ✅ behoben (G5): `esc` escaped auch `"` und `'` |
+| S9 | Maia-Modell: Download und `torch.load` (Pickle) aus fremder Quelle | 🟠 | 🟠 | ⬜ offen |
+| S10 | Lieferkette: keine Hash-Pins, Audit, `npm install` beim ersten Start | 🟡 | 🟠 | 🟡 teilweise: CI-Audits und Dependabot da, `npm install` im Start bleibt |
+| S11 | Sounddateien von chess.com in der Git-Historie (rechtlich, nicht technisch) | 🟠 | 🔴 | ⬜ offen, bewusst (Dateien bleiben, solange das Repo privat ist) |
+| S12 | Fortschritt nur im `localStorage`: manipulierbar, geht verloren | ⚪ | – | lokal unverändert; Web-Teil entfällt (M7, keine Konten, keine Rangliste) |
+| S13 | Öffnen ins Netz mit `--host 0.0.0.0` | 🟡 | – | ✅ behoben: Start nur auf Loopback, Ausnahme per `OPENING_TRAINER_ALLOW_REMOTE=1` |
+| S14 | Inhalte werden bei jedem API-Aufruf neu von der Platte geladen (Last) | ⚪ | 🟠 | ✅ behoben: Cache mit Signatur der Dateien (`cache.py`) |
+| S15 | Fehlermeldungen geben interne Details zurück | ⚪ | 🟡 | 🟡 teilweise: `/docs` aus, 500 mit Fehler-ID; `str(e)` in 400ern bleibt |
+| S16 | Kein Branch-Schutz und keine CI auf GitHub | 🟡 | 🟠 | ✅ behoben (K0–K6): CI, gitleaks, CodeQL, Branch-Schutz |
+| S17 | Ollama-Endpunkt (`OLLAMA_HOST`) und Ollama selbst | 🟡 | 🟠 | unverändert, siehe S17 |
 
 Was bereits gut ist, steht in Abschnitt 4.
 
@@ -37,6 +41,8 @@ Was bereits gut ist, steht in Abschnitt 4.
 ## 2. Findings im Detail
 
 ### S1 DNS-Rebinding auf die lokale API · lokal 🟠
+
+**Stand 22.12.2026: behoben (G5).** `security.py` setzt `TrustedHostMiddleware` (erlaubt: `127.0.0.1`, `localhost`, plus `TRAINER_ALLOWED_HOSTS`) und prüft bei `POST`/`PUT`/`DELETE`/`PATCH` den `Origin`: fremder Origin → 403, fehlender erlaubt (curl, Tests). Offen bleibt nur das optionale Sitzungs-Token pro Serverstart (nicht nötig, solange Host und Origin geprüft werden). Der Befund unten ist der Zustand vom 19.12.
 
 **Befund (getestet):** Der Server beantwortet Anfragen mit beliebigem `Host`-Header, z. B. `Host: evil.example` → `200`. Es gibt keine `TrustedHostMiddleware`.
 
@@ -54,6 +60,8 @@ Was bereits gut ist, steht in Abschnitt 4.
 - Optional ein zufälliges Sitzungs-Token pro Serverstart, das `index.html` einbettet und der Client als Header mitschickt (so macht es z. B. Jupyter).
 
 ### S2 Kosten-Missbrauch beim KI-Chat · lokal 🟠, Web 🔴
+
+**Stand 22.12.2026: teilweise.** Umgesetzt: `CLAUDE_MAX_TOKENS = 2000` (`llm.py`). Offen: Verlauf wird nicht serverseitig gekürzt (weiter bis zu 40 Nachrichten zu 6.000 Zeichen, `app.py`/`llm.py`), kein Limit pro Zeit, kein Tagesbudget, keine Begrenzung gleichzeitiger Anfragen für Ollama. „Pro Nutzer“ und „angemeldete Nutzer“ in der Abhilfe entfallen (M7): lokal gibt es einen Nutzer, das Limit gälte pro App. Das Ausgabenlimit in der Claude-Console bleibt die wichtigste Bremse. Der Befund unten ist der Zustand vom 19.12.
 
 **Befund:**
 - `llm.py` setzt `CLAUDE_MAX_TOKENS = 64000`.
@@ -73,6 +81,8 @@ Was bereits gut ist, steht in Abschnitt 4.
 
 ### S3 Unbegrenzte Anfragegrößen · lokal 🟡, Web 🔴
 
+**Stand 22.12.2026: behoben (G5, O3).** `restrict` und `weights` höchstens 100 Einträge, `elo`/`elo_self` 0 bis 4000, `moves` höchstens 600 (`app.py`, `llm.py`). Zusätzlich `BodyLimitMiddleware`: 1 MB allgemein, 6 MB für `/api/progress`, 21 MB für den PGN-Upload (Upload selbst: 20 MB, 10.000 Partien, `pgn_upload.py`). Maia-Inferenz läuft unter einem Lock (`_infer_lock`); ein Timeout ist nicht nachgewiesen. Der Befund unten ist der Zustand vom 19.12.
+
 **Befund (getestet):** `POST /api/maia/move` hat eine Anfrage mit 200.000 Einträgen in `restrict` (ca. 1,4 MB) angenommen und in 0,57 s verarbeitet. Dabei wird jeder Eintrag als Zug geparst. Unbegrenzt sind:
 - `MaiaMoveRequest.restrict` (Liste) und `weights` (Dict),
 - `BookLineRequest.moves` (Liste),
@@ -88,6 +98,8 @@ Mit mehreren MB großen Bodies und parallelen Anfragen lässt sich der Server au
 
 ### S4 Keine Rate-Limits · lokal 🟡, Web 🔴
 
+**Stand 22.12.2026: offen.** Eingehende Anfragen haben kein Limit. Die Limits in `platform_client.py` (Token-Bucket, Circuit-Breaker) gelten nur für ausgehende Abrufe bei chess.com und Lichess. Lokal gering; hinter einem Proxy dort setzen. „Pro Konto“ in der Abhilfe entfällt (M7).
+
 **Befund:** Kein Endpunkt hat ein Limit. Teuer sind `/api/chat`, `/api/maia/move`, `/api/mixed` (baut Zugbäume) und jeder Aufruf, der Inhalte lädt (S14).
 
 **Abhilfe:**
@@ -95,6 +107,8 @@ Mit mehreren MB großen Bodies und parallelen Anfragen lässt sich der Server au
 - In der App zusätzlich ein Limit pro Konto, z. B. mit `slowapi` oder einem Token-Bucket in Redis.
 
 ### S5 Keine Sicherheits-Header · lokal 🟡, Web 🟠
+
+**Stand 22.12.2026: behoben (P1).** `SecurityHeadersMiddleware` setzt auf jede Antwort CSP (`default-src 'none'`, Hash für das Theme-Skript, `wasm-unsafe-eval` für Stockfish, `frame-ancestors 'none'`), `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`. Nicht gesetzt: HSTS (nur mit HTTPS im Proxy sinnvoll). Der Befund und der Vorschlag unten sind der Zustand vom 19.12.
 
 **Befund (getestet):** Antworten enthalten weder `Content-Security-Policy` noch `X-Content-Type-Options`, `X-Frame-Options`/`frame-ancestors`, `Referrer-Policy` oder `Permissions-Policy`. Auch CORS ist nicht gesetzt, das ist für eine Same-Origin-App richtig.
 
@@ -112,11 +126,13 @@ Strict-Transport-Security: max-age=31536000; includeSubDomains   (nur im Web, mi
 - Stockfish-WASM braucht `'wasm-unsafe-eval'`.
 - Die CSP vorher im Modus `Content-Security-Policy-Report-Only` testen.
 
-### S6 Keine Anmeldung und Autorisierung · Web 🔴
+### S6 Keine Anmeldung und Autorisierung · entfällt (M7)
 
-**Entfallen (M7, 21.12.2026):** Login und Konten gibt es nicht mehr, die App läuft nur lokal ohne Anmeldung. Wer sie ins Netz stellt, sichert sie selbst ab (z. B. `basic_auth` im Proxy, HTTPS).
+**Entfällt (M7, kein Login, nur lokal).** Login, Konten und Sitzungen sind gestrichen (21.12.2026, ANFORDERUNGEN 9.7), die App ist bewusst für den eigenen Rechner gedacht. Das Finding (fehlende Anmeldung und Autorisierung) trifft damit nicht mehr zu. Wer die App ins Netz stellt, sichert sie selbst ab (z. B. `basic_auth` im Proxy, HTTPS).
 
 ### S7 Prompt-Injection im KI-Chat · lokal 🟡, Web 🟠
+
+**Stand 22.12.2026: offen.** Der Client schickt weiter Freitext-Kontext (`ChatContext`: Kommentar, Intro, Pläne, Eröffnungsname) und den Verlauf; die Längen sind begrenzt, der Server prüft den Inhalt nicht gegen `content/`. Lokal ist der Nutzer selbst der Absender; relevant wird es durch fremde Seiten (S1, jetzt abgewehrt) oder im Netz.
 
 **Befund:**
 - Der Client schickt `context` mit Freitext an `build_prompt`: Kommentar, Intro, Pläne, Eröffnungsname, Variation. Dazu kommt der ganze Verlauf, auch frühere Antworten des Assistenten.
@@ -136,6 +152,8 @@ Strict-Transport-Security: max-age=31536000; includeSubDomains   (nur im Web, mi
 
 ### S8 `{@html}` im Frontend · lokal 🟡, Web 🟠
 
+**Stand 22.12.2026: behoben (G5).** `esc` in `lib/markdown.ts` escaped `&`, `<`, `>`, `"` und `'`; Test in `chat.test.ts`. Bei neuen Links im Renderer weiter nur `https:` zulassen.
+
 **Befund:** Zwei Stellen rendern HTML:
 - `ChatPanel.svelte`: `{@html renderAnswer(m.content)}` für KI-Antworten,
 - `OverviewPage.svelte`: `{@html s.html}` für `overview.md`.
@@ -152,6 +170,8 @@ Beide laufen über `lib/markdown.ts`. Der Text wird **zuerst escaped** (`&`, `<`
 
 ### S9 Maia-Modell aus fremder Quelle laden · 🟠
 
+**Stand 22.12.2026: offen.** `maia.py` lädt weiter über `model.from_pretrained(...)` (Zeile 162); keine Prüfsumme, kein `weights_only`. `maia2` ist auf `>=0.11,<0.12` gepinnt. Das Modell ist optional (Extra `maia`) und wird nur für „Gegen Maia“ geladen.
+
 **Befund:** `maia.py` ruft `maia2.model.from_pretrained(..., save_root=…)` auf. Die Bibliothek lädt die Gewichte beim ersten Start aus dem Netz und lädt sie dann mit PyTorch. Ältere PyTorch-Formate sind Pickle: Wer die Datei oder den Download-Weg kontrolliert, kann damit **Code auf dem Rechner ausführen**. Eine Prüfsumme wird nicht kontrolliert.
 
 **Abhilfe:**
@@ -161,6 +181,8 @@ Beide laufen über `lib/markdown.ts`. Der Text wird **zuerst escaped** (`&`, `<`
 - `maia2` auf eine Version pinnen (`<0.12` ist schon gesetzt).
 
 ### S10 Lieferkette · lokal 🟡, Web 🟠
+
+**Stand 22.12.2026: teilweise.** Vorhanden: `.github/workflows/security.yml` (pip-audit, `npm audit --audit-level=high`, gitleaks, CodeQL), `.github/dependabot.yml`, CI mit `npm ci --ignore-scripts` für Audit und Engine, Docker-Build mit `npm ci`, Lizenzprüfung (`.github/scripts/check_licenses.py`). Offen: `cli.py` führt beim ersten Start weiter `npm install` aus (mit Install-Skripten), Python-Hashes werden nicht erzwungen.
 
 **Befund:**
 - `npm audit`: **0 Schwachstellen**. `pip-audit` auf dem exportierten Lock: **keine bekannten Schwachstellen**.
@@ -177,6 +199,8 @@ Beide laufen über `lib/markdown.ts`. Der Text wird **zuerst escaped** (`&`, `<`
 
 ### S11 Sounddateien von chess.com im Repo · 🟠 / Web 🔴 (rechtlich)
 
+**Stand 22.12.2026: offen, bewusst.** Die Sounds liegen weiter in `frontend/public/sounds/` und bleiben (Entscheidung des Nutzers); das ist nur vertretbar, solange das Repo privat ist. Vor einem öffentlichen Repo entfernen (siehe Abhilfe).
+
 **Befund:** Seit `41ae46b` liegen 12 MP3s von chess.com unter `frontend/public/sounds/`. In den Anforderungen steht schon: nur vertretbar, solange das Repo privat ist.
 
 **Risiko:** Mit einem öffentlichen Repo oder einem Web-Launch werden die Dateien verbreitet (Urheberrecht). Sie zu löschen reicht nicht, denn sie bleiben in der Git-Historie.
@@ -187,6 +211,8 @@ Beide laufen über `lib/markdown.ts`. Der Text wird **zuerst escaped** (`&`, `<`
 - Den Repo-Status „privat“ regelmäßig prüfen.
 
 ### S12 Fortschritt im `localStorage` · Web 🟠
+
+**Stand 22.12.2026:** Lokal unverändert (kein Sicherheitsproblem). Der Web-Teil entfällt (M7): keine Konten, keine Rangliste, kein serverseitiger Fortschritt. Wertungen (Opening-Elo) sind lokale Anzeigen.
 
 **Befund:** Fortschritt, Streaks, Theme und Chat-Anbieter liegen im `localStorage`, Perfektionieren im `sessionStorage`. Lokal ist das unkritisch. Die Daten werden beim Laden geparst und normalisiert (`loadStore`, `parseStreak`).
 
@@ -199,11 +225,15 @@ Beide laufen über `lib/markdown.ts`. Der Text wird **zuerst escaped** (`&`, `<`
 
 ### S13 Öffnen ins Netz mit `--host` · lokal 🟡
 
+**Stand 22.12.2026: behoben, anders als vorgeschlagen.** `cli.py` ruft `accounts_config.check_bind(host)` auf: ein Start auf einer Nicht-Loopback-Adresse bricht mit Fehlermeldung ab, außer `OPENING_TRAINER_ALLOW_REMOTE=1` ist gesetzt (nur das Docker-Image setzt es, Port an `127.0.0.1`). Die Variable `TRAINER_ALLOW_REMOTE_CLAUDE` aus dem Vorschlag gibt es nicht und sie wird nicht gebraucht.
+
 **Befund:** Standard ist `127.0.0.1`, das ist gut. `--host 0.0.0.0` macht die App ohne Schutz im ganzen WLAN erreichbar. Dann kann jeder im Netz den Claude-Chat auf Kosten des Besitzers nutzen (S2).
 
 **Abhilfe:** Beim Start mit einer anderen Adresse als Loopback eine Warnung ausgeben. Der Claude-Chat ist dann nur erlaubt, wenn `TRAINER_ALLOW_REMOTE_CLAUDE=1` gesetzt ist.
 
 ### S14 Inhalte bei jedem Aufruf neu laden · Web 🟠
+
+**Stand 22.12.2026: behoben.** `cache.py` hält die geladenen Inhalte im Speicher; der Schlüssel ist die Signatur (Pfad, Änderungszeit, Größe) aller Dateien in `content/` und den eigenen Linien. Änderungen sind trotzdem sofort sichtbar, ein Neuparsen passiert nur bei geänderten Dateien.
 
 **Befund:** `openings_data()` lädt und parst bei **jedem** API-Aufruf alle TOML- und PGN-Dateien. Lokal ist das gewollt, damit Änderungen sofort sichtbar sind. Im Web lässt sich damit sehr leicht CPU-Last erzeugen.
 
@@ -211,11 +241,15 @@ Beide laufen über `lib/markdown.ts`. Der Text wird **zuerst escaped** (`&`, `<`
 
 ### S15 Fehlermeldungen mit Details · Web 🟡
 
+**Stand 22.12.2026: teilweise.** Umgesetzt: `/docs`, `/redoc` und `/openapi.json` sind aus (nur mit `TRAINER_DOCS=1`), unbehandelte Fehler liefern 500 mit Fehler-ID und schreiben Einzelheiten nur ins Log, 422 gibt die Eingabewerte nicht mehr zurück (`security.py`). Offen: mehrere `HTTPException(400, str(e))` in `app.py` und `errors` aus der Validierung in `/api/openings`. Lokal unkritisch.
+
 **Befund:** `HTTPException(400, str(e))` gibt Fehlertexte aus python-chess und Pydantic weiter, und `/api/openings` liefert `errors` aus der Validierung. Der Validierungsfehler von FastAPI gibt die ganze Eingabe zurück (getestet). Die Claude-Fehler werden in feste deutsche Texte übersetzt, das ist gut.
 
 **Abhilfe:** Im Web keine internen Validierungsfehler der Inhalte ausliefern, die Docs (`/docs`, `/openapi.json`) abschalten (`FastAPI(docs_url=None, redoc_url=None, openapi_url=None)`) und Fehlerdetails nur ins Server-Log schreiben.
 
 ### S16 Repo-Schutz · 🟡 / Web 🟠
+
+**Stand 22.12.2026: behoben (K0–K6).** `.github/workflows/` enthält `ci.yml`, `e2e.yml`, `quality.yml`, `security.yml`, `docker.yml` und `dependabot-automerge.yml`; `.gitignore` enthält `.env` und `.env.*`. Den Branch-Schutz auf `main` (Pflichtprüfungen, nur per Pull Request) beschreibt ANFORDERUNGEN 11; er liegt in den GitHub-Einstellungen und ist aus dem Code nicht prüfbar. 2FA für Mitwirkende ebenso nicht.
 
 **Befund:** Es gibt keinen Ordner `.github/` (keine CI) und keine nachweisbare Branch-Protection auf `main`. Ein Secret-Scan der Git-Historie hat **keine echten Schlüssel** gefunden, nur den Platzhalter `ANTHROPIC_API_KEY=…` in der Doku. `.claude/settings.local.json` steht in `.gitignore`, das ist gut.
 
@@ -227,15 +261,17 @@ Beide laufen über `lib/markdown.ts`. Der Text wird **zuerst escaped** (`&`, `<`
 
 ### S17 Ollama · 🟡 / Web 🟠
 
+**Stand 22.12.2026: unverändert.** `OLLAMA_HOST` kommt nur aus der Umgebung (`llm.py`), nicht aus der Anfrage. Ollama nur auf `127.0.0.1` betreiben.
+
 **Befund:** Die Adresse kommt nur aus der Umgebungsvariable `OLLAMA_HOST` und nicht aus der Anfrage. SSRF über die API ist damit ausgeschlossen. Ollama selbst hat **keine Anmeldung**. Läuft es mit `OLLAMA_HOST=0.0.0.0`, kann jeder im Netz Modelle laden, löschen und nutzen.
 
 **Abhilfe:** Ollama nur auf `127.0.0.1` binden. Im Web läuft Ollama in einem internen Netz ohne öffentlichen Port, oder es entfällt ganz und der Chat geht nur über Claude.
 
 ---
 
-## 3. Vorbereitung für einen Web-Launch (Konten entfallen, M7)
+## 3. Falls jemand die App selbst ins Netz stellt (Konten entfallen, M7)
 
-**Stand 21.12.2026:** Login, Konten, Sitzungen und Passwörter wurden entfernt (M7). Die Unterabschnitte 3.2 bis 3.4 zu Anmeldung, Sitzungen, Autorisierung und Kontodaten sind **entfallen**; sie bleiben nur als Hintergrund stehen, falls das je wieder aufgenommen wird. Was weiter gilt: Header, CSP, Body-Limits, Rate-Limits im Proxy, Loopback-Schutz, Secrets, Abhängigkeiten.
+**Stand 22.12.2026:** Ein Web-Launch ist nicht geplant; dieser Abschnitt ist nur Hintergrund. Login, Konten, Sitzungen und Passwörter wurden entfernt (M7), ebenso Server-Modus und Session-Secret. Die Unterabschnitte 3.2 bis 3.4 zu Anmeldung, Sitzungen, Autorisierung und Kontodaten sind **entfallen (M7)**; sie bleiben nur als Hintergrund stehen, falls das je wieder aufgenommen wird. Was weiter gilt: Header (schon in der App, S5), Body-Limits (schon in der App, S3), Rate-Limits im Proxy (S4), Loopback-Schutz, Schlüssel für den KI-Chat, Abhängigkeiten.
 
 ### 3.1 Architektur
 
@@ -281,7 +317,7 @@ Browser ──HTTPS──> Reverse-Proxy (Caddy/nginx: TLS, HSTS, Header, Body-L
 - Export und Löschung des eigenen Kontos in der App (Art. 15/17 DSGVO).
 - Hosting in der EU bevorzugen. Backups der Datenbank verschlüsselt anlegen.
 
-### 3.5 Secrets und Betrieb
+### 3.5 Schlüssel und Betrieb (gilt weiter, soweit der KI-Chat genutzt wird)
 
 - Den Claude-API-Key in einem Secret-Store ablegen (Umgebungsvariable des Hosters, Docker Secrets, Vault), nie im Repo oder Image. Pro Umgebung ein eigener Key (dev, prod) mit Ausgabenlimit in der Console. Den Key regelmäßig rotieren.
 - Container läuft als Nicht-Root mit schreibgeschütztem Dateisystem. Nur der Proxy-Port ist öffentlich, Datenbank, Redis und Ollama nicht.
@@ -289,23 +325,25 @@ Browser ──HTTPS──> Reverse-Proxy (Caddy/nginx: TLS, HSTS, Header, Body-L
 - **Updates:** Dependabot und ein wöchentliches Rebuild des Images mit aktuellen Basis-Images.
 - Ein Backup- und Wiederherstellungstest vor dem Launch.
 
-### 3.6 Checkliste vor dem Launch
+### 3.6 Checkliste vor einem Betrieb im Netz
 
-- [ ] S1: Host- und Origin-Prüfung aktiv
-- [ ] S2: `max_tokens` gesenkt, Verlauf gekürzt, Budget pro Konto, Ausgabenlimit in der Console
-- [ ] S3/S4: Grenzen in allen Pydantic-Modellen, Body-Limit, Rate-Limits
-- [ ] S5: Sicherheits-Header inklusive CSP, zuerst als Report-Only getestet
-- S6: entfallen (M7), kein Login; Schutz im Proxy (`basic_auth`)
-- [ ] S7: Chat-Kontext serverseitig aus `content/`
-- [ ] S8: `esc` erweitert, XSS-Tests für `renderAnswer`
-- [ ] S9: Modell-Hash geprüft, Gewichte im Image
-- [ ] S10: CI mit Audits, Dependabot
-- [ ] S11: Sounds ersetzt und aus der Historie entfernt
-- [ ] S12: Fortschritt bleibt lokal (ohne Konten kein serverseitiger Fortschritt, M7)
-- [ ] S14/S15: Inhalte gecacht, `/docs` aus, Fehlerdetails nur im Log
-- [ ] S16: Branch-Protection, Secret-Scanning, 2FA
-- [ ] Datenschutzerklärung, Impressum, AVV mit Anthropic
-- [ ] Ein externer Penetrationstest oder mindestens OWASP ZAP gegen die Staging-Umgebung
+Nur relevant, wenn jemand die App ins Netz stellt. Status vom 22.12.2026; ✅ ist im Code erledigt, ⬜ offen, „entfällt“ wegen M7.
+
+- ✅ S1: Host- und Origin-Prüfung aktiv (`TRAINER_ALLOWED_HOSTS` auf die eigene Domain setzen, ohne `*`)
+- ⬜ S2: Verlauf kürzen, Budget für den Chat; `max_tokens` ist schon 2000; Ausgabenlimit in der Console setzen
+- ✅ S3: Grenzen in den Pydantic-Modellen und Body-Limit; ⬜ S4: Rate-Limits im Proxy
+- ✅ S5: Sicherheits-Header inklusive CSP; ⬜ HSTS im Proxy (HTTPS)
+- S6: entfällt (M7), kein Login; Schutz im Proxy (`basic_auth`)
+- ⬜ S7: Chat-Kontext serverseitig aus `content/`
+- ✅ S8: `esc` erweitert, Test vorhanden
+- ⬜ S9: Modell-Hash geprüft, Gewichte im Image
+- 🟡 S10: CI mit Audits und Dependabot da; `npm install` im Start offen
+- ⬜ S11: Sounds ersetzt und aus der Historie entfernt (vor einem öffentlichen Repo)
+- S12: entfällt für den Web-Teil (M7), Fortschritt bleibt lokal
+- ✅ S14: Inhalte gecacht; 🟡 S15: `/docs` aus, Fehlerdetails in 400ern noch offen
+- ✅ S16: Branch-Schutz, Secret-Scanning (gitleaks); 2FA nicht prüfbar
+- entfällt (M7): Datenschutzerklärung und AVV für Konten; bei Nutzung des Claude-Chats gehen Inhalte an Anthropic
+- ⬜ Ein externer Penetrationstest oder mindestens OWASP ZAP gegen eine Staging-Umgebung
 
 ---
 
@@ -320,21 +358,22 @@ Browser ──HTTPS──> Reverse-Proxy (Caddy/nginx: TLS, HSTS, Header, Body-L
 - **Spoiler-Schutz:** Die Regel setzt der Server durch, nicht nur der Client.
 - **Abhängigkeiten ohne bekannte Lücken:** `npm audit` und `pip-audit` ohne Funde, Versionen per Lockfile gepinnt.
 - **Keine Secrets in der Git-Historie** gefunden.
-- **Standardmäßig nur Loopback:** `127.0.0.1`.
+- **Standardmäßig nur Loopback:** `127.0.0.1`; ein Start auf einer anderen Adresse wird abgelehnt (`check_bind`).
+- **Seit dem 19.12. dazugekommen:** Host- und Origin-Prüfung, Security-Header mit CSP, Body-Limits, Fehler-ID statt Interna bei 500, Inhalts-Cache, CI mit Audits, gitleaks und CodeQL, Dependabot.
+- **Kein Konten- und Sitzungscode mehr (M7):** Die dazugehörigen Angriffsflächen (Passwörter, Cookies, Sitzungen, IDOR) gibt es nicht.
 
 ---
 
-## 5. Empfohlene Reihenfolge
+## 5. Empfohlene Reihenfolge (Stand 22.12.2026)
 
-1. **Sofort, auch lokal sinnvoll und klein:**
-   - S1 (`TrustedHostMiddleware` + Origin-Prüfung)
-   - S2 (`max_tokens` runter, Verlauf kürzen, Ausgabenlimit in der Console)
-   - S3 (Pydantic-Grenzen)
-   - S8 (`esc` erweitern + Test)
-2. **Vor einem öffentlichen Repo:** S11 (Sounds samt Historie), S16 (Branch-Schutz, Secret-Scanning).
-3. **Vor dem Web-Launch:**
-   - Abschnitt 3 ohne Anmeldung (entfallen, M7): Rate-Limits, Header, Betrieb, Schutz im Proxy
-   - dazu S7, S9, S10, S14, S15
+1. **Erledigt (G5, P1, O3, K0–K6):** S1, S3, S5, S8, S13, S14, S16.
+2. **Lokal noch sinnvoll und klein:**
+   - S2: Verlauf serverseitig kürzen, Ausgabenlimit in der Claude-Console setzen
+   - S9: Prüfsumme und `weights_only` für das Maia-Modell
+   - S10: `npm install` im Start durch `npm ci --ignore-scripts` ersetzen (im Test prüfen)
+   - S15: `str(e)` in den 400ern durch feste Texte ersetzen
+3. **Vor einem öffentlichen Repo:** S11 (Sounds samt Historie entfernen).
+4. **Nur falls jemand die App ins Netz stellt:** S4 (Rate-Limits im Proxy), HSTS, S7, `basic_auth` und HTTPS im Proxy (siehe [betrieb/k7-deploy-vorlage.md](betrieb/k7-deploy-vorlage.md)).
 
 ## Status G5 (Sofortmaßnahmen), Branch `feature/g5-sicherheit`
-S1, S2, S3 und S8 umgesetzt: `security.py` (Host-/Origin-Prüfung, `TRAINER_ALLOWED_HOSTS`), `CLAUDE_MAX_TOKENS = 2000`, Grenzen für Maia- und Buch-Anfragen, `esc` escaped `"` und `'`. Tests: `tests/test_security.py`, `chat.test.ts`.
+S1, S2, S3 und S8 wurden umgesetzt: `security.py` (Host-/Origin-Prüfung, `TRAINER_ALLOWED_HOSTS`), `CLAUDE_MAX_TOKENS = 2000`, Grenzen für Maia- und Buch-Anfragen, `esc` escaped `"` und `'`. Tests: `tests/test_security.py`, `chat.test.ts`. Von S2 ist nur die Token-Grenze umgesetzt (siehe oben).
