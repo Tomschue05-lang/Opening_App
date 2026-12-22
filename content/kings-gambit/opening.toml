@@ -149,3 +149,15 @@ why = "Nach dem Abtausch hast du Entwicklung, Schwarz eine schwache Struktur."
 my_ideas = ["Lxf4 und Sc3 [%cal Gc1f4]", "cxd7+ holt noch einen Bauern [%cal Gc6d7]"]
 opponent_ideas = ["...fxg3 öffnet [%cal Rf4g3]", "...Dg5 gegen c1 [%cal Rh4g5]"]
 continuation = "8...fxg3 9.hxg3: scharf, Weiß ist voraus in der Entwicklung."
+
+[[variations]]
+id = "bishops"
+file = "bishops.pgn"
+group = "ang"
+title = "Läuferspiel 3.Lc4 Dh4+"
+intro = "Du bietest den Königsbauern an und ziehst den Läufer sofort aufs Diagonal."
+[variations.summary]
+why = "Der Läufer c4 zielt auf f7 und hält den schwarzen König fest."
+my_ideas = ["Se5 gegen f7 [%cal Gf3e5]", "Sd5 nutzt das Feld [%cal Gc3d5]"]
+opponent_ideas = ["...Sg4 greift h2 an [%cal Rf6g4]", "...d6 und ...O-O [%cal Rd7d6]"]
+continuation = "8.Qd3 d6 9.Nd5: Weiß hat Initiative für den Bauern."

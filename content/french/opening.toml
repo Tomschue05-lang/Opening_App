@@ -27,6 +27,11 @@ id = "and"
 name = "Andere Aufbauten"
 description = "Königsindischer Angriff mit 2.d3"
 
+[[groups]]
+id = "win"
+name = "Winawer und Rubinstein"
+description = "Die Hauptlinien nach 3.Sc3"
+
 [[variations]]
 id = "vor-c4"
 file = "vor-c4.pgn"
@@ -158,3 +163,27 @@ why = "Weiß greift am Königsflügel an, du schneller am Damenflügel."
 my_ideas = ["...a4 und ...b4 [%cal Ga5a4,Gb5b4]", "...Lb7 und ...Te8 [%cal Gc8b7]"]
 opponent_ideas = ["h4 und Sh2-g4 [%cal Rh2h4]", "Lf4 und Se3 [%cal Rc1f4]"]
 continuation = "11.h4 b4 12.Lf4 a4: Angriff auf beiden Flügeln."
+
+[[variations]]
+id = "winawer"
+file = "winawer.pgn"
+group = "win"
+title = "Winawer 3.Sc3 Lb4 4.e5"
+intro = "Du gibst das Läuferpaar ab und greifst Weiß' Bauernkette an."
+[variations.summary]
+why = "Die zerstörte Bauernstruktur und der Hebel ...c5 wiegen Weiß' Läuferpaar auf."
+my_ideas = ["...dxc3 öffnet die Linien [%cal Gd4c3]", "...Sf5 gegen d4 und g3 [%cal Ge7f5]"]
+opponent_ideas = ["Dxh7 raubt Bauern, die Dame steht abseits [%csl Rh7]", "Ld3 und Sg3 [%cal Rf1d3]"]
+continuation = "12.Qd3 dxc3 13.Kd1: scharfes Spiel um die Initiative."
+
+[[variations]]
+id = "rubinstein"
+file = "rubinstein.pgn"
+group = "win"
+title = "Rubinstein 3.Sc3 dxe4"
+intro = "Du tauschst die Mitte ab und bekommst eine solide, gleiche Stellung."
+[variations.summary]
+why = "Nach dem Abtausch der Springer läuft ...c5 ohne Probleme."
+my_ideas = ["...b6 und ...Lb7 [%cal Gb7b6]", "...Sg4 greift h2 an [%cal Gf6g4]"]
+opponent_ideas = ["Lg5 und Tfd1 [%cal Rc1g5]", "Ld3 zielt auf h7 [%cal Rd3h7]"]
+continuation = "11.Bg5 b6 12.Rad1 Bb7: solide Stellung."
