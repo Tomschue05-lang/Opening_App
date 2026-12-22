@@ -1,0 +1,138 @@
+name = "Philidor Defense"
+side = "black"
+description = "1.e4 e5 2.Sf3 d6: solide Verteidigung, du hältst e5 und baust kompakt auf."
+
+[[groups]]
+id = "hanham"
+name = "Hanham 3.d4 Sf6 4.Sc3 Sbd7"
+description = "Du hältst e5 mit Sbd7, c6 und Le7"
+
+[[groups]]
+id = "tausch"
+name = "Abtausch 3.d4 exd4"
+description = "Nach dem Tausch bekommst du freie Entwicklung"
+
+[[groups]]
+id = "andere"
+name = "Andere Aufbauten"
+description = "Ruhige Systeme mit Lc4"
+
+[[variations]]
+id = "hanham-a4"
+file = "hanham-a4.pgn"
+group = "hanham"
+title = "5.Lc4 Le7 6.0-0 0-0 7.a4 c6"
+intro = "Die Hanham-Hauptlinie: Du hältst e5 mit Sd7, c6 und Le7."
+[variations.summary]
+why = "Du hältst e5 solide und wartest, bis Weiß das Zentrum öffnet."
+my_ideas = ["...exd4 und ...Sc5 [%cal Ge5d4,Gd7c5]", "...b6 und ...Lb7 [%cal Gb7b6]"]
+opponent_ideas = ["dxe5 öffnet das Zentrum [%cal Rd4e5]", "Lb3 und Sh4 [%cal Rc4b3]"]
+continuation = "9.h3 Qc7 10.Ba2 Nb6: ausgeglichen."
+
+[[variations]]
+id = "hanham-qe2"
+file = "hanham-qe2.pgn"
+group = "hanham"
+title = "5.Lc4 Le7 6.0-0 0-0 7.De2 c6"
+intro = "Mit De2 deckt Weiß e4 und bereitet a4 vor."
+[variations.summary]
+why = "Du bleibst kompakt und lässt Weiß die Spannung lösen."
+my_ideas = ["...exd4 und ...Sc5 [%cal Ge5d4,Gd7c5]", "...Sf8 und ...Se6 möglich [%cal Gd7f8]"]
+opponent_ideas = ["dxe5 und Lg5 [%cal Rd4e5]", "Lb3 und Ld2 [%cal Rc4b3]"]
+continuation = "10.Bb3 Nb6 11.Bg5: ausgeglichen."
+
+[[variations]]
+id = "hanham-re1"
+file = "hanham-re1.pgn"
+group = "hanham"
+title = "5.Lc4 Le7 6.0-0 0-0 7.Te1 c6"
+intro = "Weiß deckt e4 mit dem Turm und spielt Lb3."
+[variations.summary]
+why = "Der Gegenstoß ...b5 gewinnt Raum, wenn Lb3 nichts mehr bewirkt."
+my_ideas = ["...Sb6 gegen den Läufer [%cal Gd7b6]", "...Te8 und ...Lf8 [%cal Gf8e8]"]
+opponent_ideas = ["a4 gegen b5 [%cal Ra2a4]", "Lg5 fesselt Sf6 [%cal Rc1g5]"]
+continuation = "10.a4 b4 11.Nb1: ausgeglichen."
+
+[[variations]]
+id = "hanham-be2"
+file = "hanham-be2.pgn"
+group = "hanham"
+title = "5.Le2 c6 6.a4 Le7 7.0-0 0-0"
+intro = "Der ruhige Aufbau: Weiß deckt d4 und wartet."
+[variations.summary]
+why = "Du hältst die Zentrumsspannung und rochierst ohne Eile."
+my_ideas = ["...Te8 und ...Lf8 [%cal Gf8e8]", "...Sf8 und ...Se6 [%cal Gd7f8]"]
+opponent_ideas = ["dxe5 und Dxd8 [%cal Rd4e5]", "Lf1 und Lc4 [%cal Re2f1]"]
+continuation = "9.Bf1 Re8 10.h3: ausgeglichen."
+
+[[variations]]
+id = "hanham-g3"
+file = "hanham-g3.pgn"
+group = "hanham"
+title = "5.g3 c6 6.Lg2 Le7 7.0-0 0-0"
+intro = "Weiß fianchettiert; du antwortest mit demselben soliden Schema."
+[variations.summary]
+why = "Gegen das Fianchetto hältst du e5 und wartest auf dxe5."
+my_ideas = ["...exd4 und ...Sc5 [%cal Ge5d4,Gd7c5]", "...Sf8 und ...Se6 [%cal Gd7f8]"]
+opponent_ideas = ["dxe5 öffnet die Diagonale g2 [%cal Rd4e5]", "Lg5 fesselt Sf6 [%cal Rc1g5]"]
+continuation = "10.h3 exd4 11.Nxd4 Nc5: ausgeglichen."
+
+[[variations]]
+id = "tausch-antoshin"
+file = "tausch-antoshin.pgn"
+group = "tausch"
+title = "3.d4 exd4 4.Dxd4 Sc6: Antoshin"
+intro = "Weiß tauscht früh die Bauern; mit ...Sc6 gewinnst du ein Tempo auf die Dame."
+[variations.summary]
+why = "Die Damen kommen früh, aber deine Stellung bleibt kompakt."
+my_ideas = ["...Sd5 oder ...Te8 [%cal Gf6d5]", "...Dd7 und ...Tfe8 [%cal Gd8d7]"]
+opponent_ideas = ["Lxf6 gibt das Läuferpaar [%cal Rg5f6]", "Td1 und Dd2 [%cal Rd1d2]"]
+continuation = "10.Rhe1 Re8 11.Qd2: ausgeglichen."
+
+[[variations]]
+id = "tausch-nxd4-be2"
+file = "tausch-nxd4-be2.pgn"
+group = "tausch"
+title = "3.d4 exd4 4.Sxd4 Sf6 5.Sc3 Le7 6.Le2"
+intro = "Der Hauptweg: Weiß hat mehr Raum, du das solide Zentrum."
+[variations.summary]
+why = "Mit ...c5 vertreibst du den Springer und gewinnst Raum."
+my_ideas = ["...Sxd4 tauscht den Springer [%cal Gc6d4]", "...Le6 und ...Dd7 [%cal Gc8e6]"]
+opponent_ideas = ["Lf3 und Le3 [%cal Re2f3]", "f4 gewinnt Raum [%cal Rf2f4]"]
+continuation = "9.Be3 Be6 10.Qd2: ausgeglichen."
+
+[[variations]]
+id = "tausch-g6"
+file = "tausch-g6.pgn"
+group = "tausch"
+title = "3.d4 exd4 4.Sxd4 g6"
+intro = "Du fianchettierst, ähnlich wie in der Pirc-Struktur."
+[variations.summary]
+why = "Der Läufer auf g7 drückt gegen d4 und den Springer."
+my_ideas = ["...Sxd4 tauscht den Springer [%cal Gc6d4]", "...Lg4 oder ...Te8 [%cal Gc8g4]"]
+opponent_ideas = ["h4-h5 am Königsflügel [%cal Rh2h4]", "Lh6 gegen den Läufer [%cal Re3h6]"]
+continuation = "9.Nxc6 bxc6 10.Bh6: ausgeglichen."
+
+[[variations]]
+id = "tausch-g3"
+file = "tausch-g3.pgn"
+group = "tausch"
+title = "3.d4 exd4 4.Sxd4 Sf6 5.Sc3 Le7 6.g3"
+intro = "Der Fianchetto-Weg: Weiß wartet ab, du baust solide auf."
+[variations.summary]
+why = "Du baust ein sicheres Zentrum und wartest auf Weiß."
+my_ideas = ["...Te8 und ...Lf8 [%cal Gf8e8]", "...Sc5 oder ...Sb6 [%cal Gd7b6]"]
+opponent_ideas = ["Sb3 und Lg5 [%cal Rd4b3]", "Lg5 fesselt Sf6 [%cal Rc1g5]"]
+continuation = "9.h3 Re8 10.Re1: ausgeglichen."
+
+[[variations]]
+id = "lc4-c3"
+file = "lc4-c3.pgn"
+group = "andere"
+title = "3.Lc4 Le7 4.c3 Sf6 5.d3"
+intro = "Weiß spielt wie in der Italienischen Partie; du hältst e5."
+[variations.summary]
+why = "Du lässt dich nicht stören und baust ein sicheres Zentrum."
+my_ideas = ["...b5 und ...Lb7 [%cal Gb7b5]", "...Sb6 gegen den Läufer [%cal Gd7b6]"]
+opponent_ideas = ["Lb3 und Sbd2 [%cal Rc4b3]", "d4 öffnet das Zentrum [%cal Rd3d4]"]
+continuation = "9.Nbd2 b5 10.Bb3: ausgeglichen."
