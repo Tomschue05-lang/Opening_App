@@ -129,3 +129,10 @@ def test_etag_aendert_sich_bei_neuer_zuordnung(client):
     r = client.get(url, params={"months": 0}, headers={"If-None-Match": etag})
     assert r.status_code == 200 and r.headers["etag"] != etag
     assert {g["id"]: g for g in r.json()["games"]}["d1"]["theory_end"] == 1
+
+
+def test_import_nur_im_fenster(client):
+    res = importer.import_chesscom(
+        NAME, cache=client.app.state.chesscom_cache, warehouse=get_warehouse(), window=["2020-03"]
+    )
+    assert res.months == 1 and res.games_seen == 4  # b1, b2, dy, w1

@@ -37,6 +37,7 @@ import httpx
 USER_AGENT = "Opening-Trainer (+https://github.com/Tomschue05-lang/Opening_App)"
 OFFLINE_ENV = "OPENING_TRAINER_OFFLINE"
 
+IPV6_ENV = "OPENING_TRAINER_IPV6"
 CHESSCOM = "api.chess.com"
 CHESSCOM_IMAGES = "images.chesscomfiles.com"  # nur Profilbilder
 LICHESS = "lichess.org"
@@ -211,8 +212,15 @@ def new_client(host: str | None = None, *, accept: str | None = None) -> httpx.C
     headers = {"User-Agent": USER_AGENT}
     if accept:
         headers["Accept"] = accept
+    # httpx probiert ohne „Happy Eyeballs“ erst IPv6: Ist IPv6 nur scheinbar da (Verbindung versandet), wartet jede
+    # Verbindung bis zum Timeout (gemessen ca. 24 s, ein Sync dauerte so über eine Minute). Darum IPv4, außer
+    # OPENING_TRAINER_IPV6=1 (reine IPv6-Netze).
+    transport = None if os.environ.get(IPV6_ENV) == "1" else httpx.HTTPTransport(local_address="0.0.0.0")  # noqa: S104
     return httpx.Client(
-        headers=headers, timeout=httpx.Timeout(cfg.connect_timeout, read=cfg.read_timeout), follow_redirects=False
+        headers=headers,
+        timeout=httpx.Timeout(cfg.connect_timeout, read=cfg.read_timeout),
+        follow_redirects=False,
+        transport=transport,
     )
 
 

@@ -132,7 +132,9 @@ def _run_chesscom(job: dict, name: str, user: User, cache, path: Path, months: i
         for i, month in enumerate(todo, 1):
             chesscom.fetch_month(name, month)
             job["months_done"] = i
-        res = importer.import_chesscom(name, cache=cache, warehouse=get_warehouse(path), user_id=user.user_id)
+        res = importer.import_chesscom(
+            name, cache=cache, warehouse=get_warehouse(path), user_id=user.user_id, window=None if months == 0 else todo
+        )
         job.update(state="done", result=res.as_dict())
     except Exception as e:  # noqa: BLE001 (Hintergrund: Fehler in den Stand schreiben, nie werfen)
         known = isinstance(e, chesscom.ChesscomError | WarehouseError)

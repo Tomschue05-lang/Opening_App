@@ -629,13 +629,17 @@ def import_chesscom(
     cache: chesscom_cache.ClassifiedCache,
     warehouse: Warehouse | None = None,
     user_id: uuid.UUID | None = None,
+    window: list[str] | None = None,
 ) -> ImportResult:
     """Alle zwischengespeicherten Partien des chess.com-Kontos ``username`` für den Nutzer ``user_id``
-    (Standard: lokaler Nutzer) ins Warehouse übernehmen. Das Konto wird dabei mit dem Nutzer verknüpft."""
+    (Standard: lokaler Nutzer) ins Warehouse übernehmen. Das Konto wird dabei mit dem Nutzer verknüpft.
+    ``window``: nur diese Monate (``JJJJ-MM``) zuordnen und übernehmen, Standard alle gespeicherten."""
     t0 = time.perf_counter()
     name = chesscom.check_user(username).lower()
     res = ImportResult(user=name)
     months = chesscom.cached_months(name)
+    if window is not None:
+        months = [m for m in months if m in set(window)]
     res.months = len(months)
     if not months:
         res.seconds = time.perf_counter() - t0
