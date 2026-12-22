@@ -46,7 +46,7 @@ Thread nimmt einen eigenen Cursor, Schreiben läuft nacheinander in Transaktione
   ``(user_id, game_key, ply)``, weil Züge nur zusammen mit ihrer ``fact_game``-Zeile entstehen.
 
 Module: ``db`` (Verbindung, Migrationen), ``users`` (lokaler Nutzer, Konten), ``moves`` (Halbzüge aus dem PGN),
-``importer`` (Import aus dem chess.com-Zwischenspeicher); ab L2 ``ingest`` (gemeinsamer Import für PGN-Quellen),
+``importer`` (der eine Importweg: chess.com-Zwischenspeicher, Lichess, PGN-Upload; L12),
 ``lichess`` (NDJSON-Abruf, Cursor, 429), ``pgn_upload`` (Limits, Inhalts-Hash) und ``api`` (Router
 ``/api/warehouse/…``). Zeitklassen der Quellen: Migration ``0003_lichess_upload.sql``. Ab L4 ``engine`` (Stockfish
 nativ oder WASM), ``analysis`` (Worker, kritische Stellungen, Status, Browser-Beiträge) und ``analysis_api``

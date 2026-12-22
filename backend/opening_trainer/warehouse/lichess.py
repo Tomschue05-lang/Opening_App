@@ -28,7 +28,7 @@ from datetime import UTC, datetime, timedelta
 import httpx
 
 from .. import platform_client as pc
-from . import ingest as ing
+from . import importer as ing
 from . import moves
 from .db import Warehouse, get_warehouse
 from .users import User, account_id_for, local_user

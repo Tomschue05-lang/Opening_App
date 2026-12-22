@@ -13,6 +13,7 @@ from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 
 from . import progress_store
+from .warehouse import db as wh
 
 log = logging.getLogger(__name__)
 router = APIRouter()
@@ -32,26 +33,7 @@ def check_data_dir(_request: Request) -> bool:
 
 
 def check_warehouse(_request: Request) -> bool:
-    """Nicht gesperrt und lesbar; legt die Datei nicht an (fehlende Datei gilt als bereit)."""
-    import duckdb
-
-    from .warehouse import db as wh
-
-    path = wh.default_path()
-    if not path.exists():
-        return True
-    with wh._instances_lock:
-        inst = wh._instances.get(path)
-    if inst is not None and getattr(inst, "_con", None) is not None:
-        with inst.cursor() as cur:
-            cur.execute("SELECT 1")
-        return True
-    con = duckdb.connect(str(path), read_only=True)
-    try:
-        con.execute("SELECT 1")
-    finally:
-        con.close()
-    return True
+    return wh.check_ready()
 
 
 def _checks() -> dict[str, Callable[[Request], bool]]:

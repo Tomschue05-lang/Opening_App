@@ -19,7 +19,7 @@ from opening_trainer import accuracy, cli, jobs
 from opening_trainer.app import CONTENT_DIR, create_app
 from opening_trainer.book import Book
 from opening_trainer.warehouse import analysis as an
-from opening_trainer.warehouse import analysis_api, get_warehouse, ingest, pgn_upload, users
+from opening_trainer.warehouse import analysis_api, get_warehouse, importer, pgn_upload, users
 from opening_trainer.warehouse import engine as eng
 from opening_trainer.warehouse.engine import EngineSpec, Line
 
@@ -100,7 +100,7 @@ def wh(book):
     pgn_upload.import_pgn(
         pgn_text(),
         "Tester",
-        classifier=ingest.Classifier(bk, CONTENT_DIR, custom),
+        classifier=importer.Classifier(bk, CONTENT_DIR, custom),
         warehouse=w,
         user=users.local_user(),
     )
@@ -329,7 +329,7 @@ def test_shared_evals_across_users(wh, q, book):
     pgn_upload.import_pgn(
         pgn_text({"2021.01.01": GAMES["2020.01.02"]}),
         "Tester",
-        classifier=ingest.Classifier(bk, CONTENT_DIR, custom),
+        classifier=importer.Classifier(bk, CONTENT_DIR, custom),
         warehouse=wh,
         user=other,
     )

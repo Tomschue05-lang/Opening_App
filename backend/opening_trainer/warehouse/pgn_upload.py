@@ -25,7 +25,7 @@ from datetime import UTC, datetime
 
 import chess.pgn
 
-from . import ingest as ing
+from . import importer as ing
 from . import moves
 
 PLATFORM = "upload"
