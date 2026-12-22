@@ -1,0 +1,139 @@
+name = "Queen's Indian Defense"
+side = "black"
+description = "1.d4 Sf6 2.c4 e6 3.Sf3 b6: Der Läufer zieht auf die lange Diagonale und kontrolliert e4."
+
+[[groups]]
+id = "fi"
+name = "Fianchetto 4.g3"
+description = "Läufer nach g2, du kontrollierst e4"
+
+[[groups]]
+id = "pet"
+name = "Petrosjan 4.a3"
+description = "Weiß verhindert ...Lb4"
+
+[[groups]]
+id = "and"
+name = "Weitere Varianten"
+description = "4.e3 mit dem Aufbau Ld3"
+
+[[variations]]
+id = "q-b3"
+file = "q-b3.pgn"
+group = "fi"
+title = "4.g3 Ba6 5.b3: Hauptlinie"
+intro = "Weiß deckt c4 mit b3. Du kommst mit ...Bb4+ und ...c6 ins Spiel."
+[variations.summary]
+why = "Du tauschst den Läufer und stützt ...d5 mit ...c6."
+my_ideas = ["...c5 greift d4 an [%cal Gc6c5]", "...Tc8 [%cal Ga8c8]", "...Sf6 [%cal Gd7f6]"]
+opponent_ideas = ["Se4 [%cal Rd2e4]", "Dc2 [%cal Rd1c2]"]
+continuation = "22...O-O: ausgeglichen."
+
+[[variations]]
+id = "q-qc2"
+file = "q-qc2.pgn"
+group = "fi"
+title = "4.g3 Ba6 5.Dc2"
+intro = "Weiß deckt c4 mit der Dame. Du antwortest mit ...c5."
+[variations.summary]
+why = "...c5 und ...exd5 geben dir freies Spiel."
+my_ideas = ["...d5 [%cal Gd7d5]", "...Tc8 [%cal Ga8c8]", "...Dc7 [%cal Gd8c7]"]
+opponent_ideas = ["Sc3 [%cal Rb1c3]", "Lf4 [%cal Rc1f4]"]
+continuation = "22...Nf6: ausgeglichen."
+
+[[variations]]
+id = "q-qa4"
+file = "q-qa4.pgn"
+group = "fi"
+title = "4.g3 Ba6 5.Da4"
+intro = "Weiß greift den Läufer an. Du kehrst nach b7 zurück und stützt mit ...c5."
+[variations.summary]
+why = "...c5 und ...Lxc5 bringen dich ins Gleichgewicht."
+my_ideas = ["...Dc8 [%cal Gd8c8]", "...Sc5 [%cal Ga6c5]", "...Tc8 [%cal Ga8c8]"]
+opponent_ideas = ["Se5 [%cal Rf3e5]", "Lf4 [%cal Rc1f4]"]
+continuation = "20...Na6: ausgeglichen."
+
+[[variations]]
+id = "q-nbd2"
+file = "q-nbd2.pgn"
+group = "fi"
+title = "4.g3 Ba6 5.Sbd2"
+intro = "Weiß entwickelt solide. Du antwortest mit ...Lb7 und ...c5."
+[variations.summary]
+why = "...c5 und ...cxd4 geben dir die c-Linie."
+my_ideas = ["...Sc6 [%cal Gb8c6]", "...Lc5 [%cal Gf8c5]", "...d5 [%cal Gd7d5]"]
+opponent_ideas = ["Sxd4 [%cal Rf3d4]", "Lxb7 [%cal Rg2b7]"]
+continuation = "14...cxd4: ausgeglichen."
+
+[[variations]]
+id = "q-oo"
+file = "q-oo.pgn"
+group = "fi"
+title = "4.g3 Bb7 5.Lg2 Le7 6.0-0 0-0"
+intro = "Der Klassiker: Beide Seiten entwickeln. Du setzt auf ...Se4 und ...f5."
+[variations.summary]
+why = "...Se4 und ...f5 geben dir Kontrolle über e4."
+my_ideas = ["...Sc5 [%cal Ga6c5]", "...exd5 [%cal Ge6d5]", "...Sxd2 [%cal Ge4d2]"]
+opponent_ideas = ["Sxe4 [%cal Rc3e4]", "dxe6 [%cal Rd5e6]"]
+continuation = "20...Na6: ausgeglichen."
+
+[[variations]]
+id = "q-nc3"
+file = "q-nc3.pgn"
+group = "fi"
+title = "4.g3 Bb7 5.Lg2 Le7 6.Sc3"
+intro = "Weiß entwickelt zuerst den Springer. Du stützt e4 mit dem Springer."
+[variations.summary]
+why = "...Se4 und ...Lf6 setzen Druck aufs Zentrum."
+my_ideas = ["...Sxd2 [%cal Ge4d2]", "...Lxd4 [%cal Gf6d4]", "...Sxc3 [%cal Ge4c3]"]
+opponent_ideas = ["Sxe4 [%cal Rc3e4]", "Dc2 [%cal Rd1c2]"]
+continuation = "14...Bf6: ausgeglichen."
+
+[[variations]]
+id = "q-bb4"
+file = "q-bb4.pgn"
+group = "fi"
+title = "4.g3 Bb7 5.Lg2 Lb4+"
+intro = "Du fesselst früh und tauschst Läufer."
+[variations.summary]
+why = "...Le7 und ...d5 sichern dir das Zentrum."
+my_ideas = ["...c5 [%cal Gc7c5]", "...Sbd7 [%cal Gb8d7]", "...dxc4 [%cal Gd5c4]"]
+opponent_ideas = ["cxd5 [%cal Rc4d5]", "Se5 [%cal Rf3e5]"]
+continuation = "16...d5: aktive Stellung."
+
+[[variations]]
+id = "q-a3"
+file = "q-a3.pgn"
+group = "pet"
+title = "4.a3: Petrosjan-System"
+intro = "Weiß verhindert ...Lb4. Du kontrollierst e4 mit ...Lb7 und schlägst mit ...d5 zu."
+[variations.summary]
+why = "Du bekommst ein stabiles Zentrum und ...c5."
+my_ideas = ["...cxd4 [%cal Gc5d4]", "...Sc6 [%cal Gb8c6]", "...Sd7 [%cal Gb8d7]"]
+opponent_ideas = ["d5 [%cal Rd4d5]", "e5 [%cal Re4e5]"]
+continuation = "22...Qc7: ausgeglichen."
+
+[[variations]]
+id = "q-a3-ba6"
+file = "q-a3-ba6.pgn"
+group = "pet"
+title = "4.a3 Ba6"
+intro = "Weiß kann den Läufer nicht so leicht bremsen. Du holst ihn nach b7 und greifst mit ...c5 an."
+[variations.summary]
+why = "...c5 und ...Lxc5 geben dir Gegenspiel."
+my_ideas = ["...Se4 [%cal Gf6e4]", "...De7 [%cal Gd8e7]", "...Tc8 [%cal Ga8c8]"]
+opponent_ideas = ["Ld3 [%cal Rf1d3]", "Sb5 [%cal Rc3b5]"]
+continuation = "18...Nc6: ausgeglichen."
+
+[[variations]]
+id = "q-e3"
+file = "q-e3.pgn"
+group = "and"
+title = "4.e3: Läufer ins Zentrum"
+intro = "Weiß spielt ruhig. Du bist schnell fertig und stützt mit ...d5."
+[variations.summary]
+why = "...d5 und ...Ld6 geben dir ein solides Zentrum."
+my_ideas = ["...c5 [%cal Gc7c5]", "...Sbd7 [%cal Gb8d7]", "...Se4 [%cal Gf6e4]"]
+opponent_ideas = ["e4 [%cal Re3e4]", "Se5 [%cal Rf3e5]"]
+continuation = "14...O-O: solide Stellung."
+

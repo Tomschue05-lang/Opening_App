@@ -1,0 +1,12 @@
+[Event "Queen's Indian Defense: 4.g3 Bb7 5.Lg2 Lb4+"]
+[Result "*"]
+
+1. d4 Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Springer nach f6.] }
+2. c4 e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Bauer nach e6.] }
+3. Nf3 b6 { Flügel-Läufer: Lb7 kontrolliert e4 und die lange Diagonale. [%cal Gc8b7,Gb7e4] [%hint Bauer nach b6.] }
+4. g3 Bb7 { Der Läufer drückt auf die lange Diagonale. [%cal Gb7e4] [%hint Läufer nach b7.] }
+5. Bg2 Bb4+ { Schach: Weiß muss den Läufer abdecken. [%cal Gb4e1] [%hint Läufer nach b4.] }
+6. Bd2 Be7 { Der Läufer zieht zurück. [%hint Läufer nach e7.] }
+7. Nc3 O-O { Rochiere. [%hint Rochiere.] }
+8. O-O d5 { Zentrum besetzen. [%cal Gd7d5] [%hint Bauer nach d5.] }
+*

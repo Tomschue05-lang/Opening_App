@@ -1,0 +1,15 @@
+[Event "Queen's Indian Defense: 4.g3 Ba6 5.b3: Hauptlinie"]
+[Result "*"]
+
+1. d4 Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Springer nach f6.] }
+2. c4 e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Bauer nach e6.] }
+3. Nf3 b6 { Flügel-Läufer: Lb7 kontrolliert e4 und die lange Diagonale. [%cal Gc8b7,Gb7e4] [%hint Bauer nach b6.] }
+4. g3 Ba6 { Der Läufer greift c4 an und lenkt vom Damenflügel ab. [%cal Gc8a6,Ga6c4] [%hint Läufer nach a6.] }
+5. b3 Bb4+ { Schach: Du zwingst Weiß zur Antwort. [%cal Gb4e1] [%hint Läufer nach b4.] }
+6. Bd2 Be7 { Der Läufer zieht zurück, bevor es Probleme gibt. [%hint Läufer nach e7.] }
+7. Bg2 c6 { Der c-Bauer stützt d5. [%cal Gc7c6] [%hint Bauer nach c6.] }
+8. Bc3 d5 { Zentrum besetzen. [%cal Gd7d5] [%hint Bauer nach d5.] }
+9. Ne5 Nfd7 { Der Springer geht zum Tausch. [%cal Gf6d7] [%hint Springer nach d7.] }
+10. Nxd7 Nxd7 { Du hast die Figur schön getauscht. [%hint Springer schlägt auf d7.] }
+11. Nd2 O-O { Rochiere. [%hint Rochiere.] }
+*
