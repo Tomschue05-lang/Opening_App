@@ -25,7 +25,7 @@ from opening_trainer.warehouse import users
 from sqlalchemy import inspect, select, text
 
 CurrentUser = Annotated[users.User, Depends(users.current_user)]
-TABLES = {"users", "linked_accounts", "user_settings"}
+TABLES = {"users", "user_settings"}
 LOGIN_TABLES = {"credentials", "sessions", "login_attempts"}
 
 
@@ -93,18 +93,10 @@ def test_foreign_keys_cascade():
     uid = make_user()
     with db.session() as s:
         s.add(models.UserSetting(user_id=uid, key="theme", value={"dark": True}))
-        s.add(
-            models.LinkedAccount(
-                id=users.account_id_for(uid, "chesscom", "hikaru"), user_id=uid, platform="chesscom", username="hikaru"
-            )
-        )
-    with pytest.raises(Exception, match="(?i)constraint"), db.session() as s:  # unbekannte Plattform
-        s.add(models.LinkedAccount(id=uuid.uuid4(), user_id=uid, platform="icc", username="x"))
     with db.session() as s:
         s.delete(s.get(models.User, uid))
     with db.session() as s:
-        for table in (models.UserSetting, models.LinkedAccount):
-            assert s.scalars(select(table)).all() == []
+        assert s.scalars(select(models.UserSetting)).all() == []
 
 
 def test_times_are_utc():
@@ -199,7 +191,7 @@ def test_migration_0003_keeps_users_settings_and_accounts(tmp_path):
             ),
             p,
         )
-    db.migrate(url)
+    db.migrate(url, "0003")
     insp = inspect(db.engine(url))
     assert not set(insp.get_table_names()) & LOGIN_TABLES
     assert {c["name"] for c in insp.get_columns("users")} == {
@@ -210,14 +202,19 @@ def test_migration_0003_keeps_users_settings_and_accounts(tmp_path):
         "created_at",
         "deleted_at",
     }
-    with db.session(url) as s:
-        assert s.get(models.User, uid).is_local
-        assert s.get(models.UserSetting, (uid, "chesscom_username")).value == "hikaru"
-        assert [a.username for a in s.scalars(select(models.LinkedAccount))] == ["hikaru"]
+    with db.engine(url).connect() as con:  # kein db.session: das würde auf head migrieren
+        assert con.execute(text("SELECT is_local FROM users")).scalar() == 1
+        assert con.execute(text("SELECT value FROM user_settings")).scalar() == '"hikaru"'
+        assert con.execute(text("SELECT username FROM linked_accounts")).scalars().all() == ["hikaru"]
     with db.engine(url).connect() as con:  # Fremdschlüssel nach der Migration wieder an
         assert con.exec_driver_sql("PRAGMA foreign_keys").scalar() == 1
-    with pytest.raises(Exception, match="(?i)unique"), db.session(url) as s:  # partieller Index blieb
-        s.add(models.User(id=uuid.uuid4(), display_name="Zweiter", is_local=True))
+    with pytest.raises(Exception, match="(?i)unique"), db.engine(url).begin() as con:  # partieller Index blieb
+        con.execute(
+            text(
+                "INSERT INTO users (id, display_name, time_zone, is_local, created_at) VALUES (:x, 'Z', 'UTC', 1, :n)"
+            ),
+            {"x": uuid.uuid4().hex, "n": now},
+        )
 
     db.downgrade(url, "0002")  # Tabellen und Spalten kommen leer zurück, Daten bleiben
     insp = inspect(db.engine(url))
@@ -226,6 +223,49 @@ def test_migration_0003_keeps_users_settings_and_accounts(tmp_path):
     with db.engine(url).connect() as con:
         assert con.execute(text("SELECT count(*) FROM credentials")).scalar() == 0
         assert con.execute(text("SELECT count(*) FROM user_settings")).scalar() == 1
+
+
+# ───────── Migration 0004: linked_accounts und users.deleted_at fallen weg, Daten bleiben
+
+
+def test_migration_0004_keeps_users_and_settings(tmp_path):
+    url = f"sqlite:///{tmp_path / 'alt4.sqlite'}"
+    db.migrate(url, "0003")
+    uid = uuid.uuid4()
+    now = datetime.now(UTC).replace(tzinfo=None).isoformat(" ")
+    with db.engine(url).begin() as con:
+        p = {"id": uid.hex, "now": now, "x": uuid.uuid4().hex}
+        con.execute(
+            text(
+                "INSERT INTO users (id, display_name, time_zone, is_local, created_at) "
+                "VALUES (:id, 'Lokal', 'Europe/Berlin', 1, :now)"
+            ),
+            p,
+        )
+        con.execute(
+            text("INSERT INTO user_settings (user_id, key, value, updated_at) VALUES (:id, 'theme', '\"dark\"', :now)"),
+            p,
+        )
+    db.migrate(url)
+    insp = inspect(db.engine(url))
+    assert set(insp.get_table_names()) - {"alembic_version"} == TABLES
+    assert "deleted_at" not in {c["name"] for c in insp.get_columns("users")}
+    with db.session(url) as s:
+        row = s.get(models.User, uid)
+        assert (row.is_local, row.time_zone) == (True, "Europe/Berlin")
+        assert s.get(models.UserSetting, (uid, "theme")).value == "dark"
+    with db.engine(url).connect() as con:
+        assert con.exec_driver_sql("PRAGMA foreign_keys").scalar() == 1
+    with pytest.raises(Exception, match="(?i)unique"), db.session(url) as s:  # partieller Index blieb
+        s.add(models.User(id=uuid.uuid4(), display_name="Zweiter", is_local=True))
+
+    db.downgrade(url, "0003")  # Tabelle und Spalte kommen leer zurück, Daten bleiben
+    insp = inspect(db.engine(url))
+    assert "linked_accounts" in insp.get_table_names()
+    assert "deleted_at" in {c["name"] for c in insp.get_columns("users")}
+    with db.engine(url).connect() as con:
+        assert con.execute(text("SELECT count(*) FROM user_settings")).scalar() == 1
+        assert con.execute(text("SELECT count(*) FROM users")).scalar() == 1
 
 
 # ───────── Alle Routen ohne Login

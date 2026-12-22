@@ -1,13 +1,12 @@
 [Event "Albin: 5.Sbd2 Sge7"]
 [Result "*"]
 
-1. d4 { } 1... d5 {  [%hint Ziehe den Bauern nach d5.] }
-2. c4 { } 2... e5 {  [%hint Ziehe den Bauern nach e5.] }
-3. dxe5 { } 3... d4 {  [%hint Ziehe den Bauern nach d4.] }
-4. Nf3 { } 4... Nc6 {  [%hint Ziehe den Springer nach c6.] }
-5. Nbd2 { } 5... Nge7 { Der Springer holt sich e5 über g6 zurück. [%cal Ge7g6] [%hint Ziehe den Springer nach e7.] }
-6. g3 { } 6... Ng6 { Weiter gegen e5. [%cal Gg6e5] [%hint Ziehe den Springer nach g6.] }
-7. Bg2 { } 7... Ngxe5 { Bauer zurückgewonnen. [%cal Gg6e5] [%hint Ziehe den Springer nach e5.] }
-8. Nxe5 { } 8... Nxe5 { Gleiches Material, d4 bleibt stark. [%hint Ziehe den Springer nach e5.] }
-9. O-O { } 9... Be7 { Entwickeln und rochieren. [%cal Ge7f6] [%hint Ziehe den Läufer nach e7.] }
-*
+1. d4 { } 1... d5 { [%hint Nimm Raum im Zentrum.] }
+2. c4 { } 2... e5 { [%hint Greif das Zentrum mit dem e-Bauern an.] }
+3. dxe5 { } 3... d4 { [%hint Dränge mit dem d-Bauern nach vorn.] }
+4. Nf3 { } 4... Nc6 { [%hint Entwickle den Damenspringer aktiv.] }
+5. Nbd2 { } 5... Nge7 { Der Springer holt sich e5 über g6 zurück. [%cal Ge7g6] [%hint Entwickle den Königsspringer zum Zentrum.] }
+6. g3 { } 6... Ng6 { Weiter gegen e5. [%cal Gg6e5] [%hint Greif mit dem Springer einen Bauern an.] }
+7. Bg2 { } 7... Ngxe5 { Bauer zurückgewonnen. [%cal Gg6e5] [%hint Gewinn einen Bauern.] }
+8. Nxe5 { } 8... Nxe5 { Gleiches Material, d4 bleibt stark. [%hint Hol die Figur zurück.] }
+9. O-O { } 9... Be7 { Entwickeln und rochieren. [%cal Ge7f6] [%hint Der Läufer sucht seine Diagonale.] } *

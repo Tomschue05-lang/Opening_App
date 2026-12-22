@@ -1,4 +1,10 @@
 [Event "Alekhine's Defense: 5.exd6 exd6"]
 [Result "*"]
 
-1. e4 1... Nf6 { Der Springer provoziert e5. [%cal Gf6e4] } 2. e5 2... Nd5 { Der Springer zieht sich nach d5 zurück, Weiß hat ein überdehntes Zentrum. [%cal Gd5e5] } 3. d4 3... d6 { ...d6 greift e5 an. [%cal Gd6e5] } 4. c4 4... Nb6 { Der Springer greift c4 an. [%cal Gb6c4] } 5. exd6 5... exd6 { Der e-Bauer schlägt, der Läufer f8 wird frei. [%cal Ge7d6] } 6. Nc3 6... Be7 { Der Läufer kommt nach e7. [%cal Gf8e7] } 7. Bd3 7... O-O { Rochiere kurz. [%hint Rochiere kurz.] } *
+1. e4 1... Nf6 { Der Springer provoziert e5. [%cal Gf6e4] [%hint Entwickle den Königsspringer zum Zentrum.] }
+2. e5 2... Nd5 { Der Springer zieht sich nach d5 zurück, Weiß hat ein überdehntes Zentrum. [%cal Gd5e5] [%hint Weich mit dem Springer aus.] }
+3. d4 3... d6 { ...d6 greift e5 an. [%cal Gd6e5] [%hint Greif mit dem d-Bauern das Zentrum an.] }
+4. c4 4... Nb6 { Der Springer greift c4 an. [%cal Gb6c4] [%hint Weich mit dem Springer aus.] }
+5. exd6 5... exd6 { Der e-Bauer schlägt, der Läufer f8 wird frei. [%cal Ge7d6] [%hint Tausche Bauern und öffne die e-Linie.] }
+6. Nc3 6... Be7 { Der Läufer kommt nach e7. [%cal Gf8e7] [%hint Der Läufer sucht seine Diagonale.] }
+7. Bd3 7... O-O { Rochiere kurz. [%hint Sichere den König und aktiviere den Turm.] } *

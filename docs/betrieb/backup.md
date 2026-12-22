@@ -1,6 +1,6 @@
 # Backups und Wiederherstellung (P5)
 
-Gesichert wird alles Top-Level in `data/` (oder `OPENING_TRAINER_DATA`): alle `*.sqlite`/`*.db` (Konten, Warteschlange …),
+Gesichert wird alles Top-Level in `data/` (oder `OPENING_TRAINER_DATA`): alle `*.sqlite`/`*.db` (Warteschlange …; Konten entfallen seit M7),
 das DuckDB-Warehouse `*.duckdb` und `progress.json`. Neue SQLite-Dateien sind automatisch dabei.
 
 ```

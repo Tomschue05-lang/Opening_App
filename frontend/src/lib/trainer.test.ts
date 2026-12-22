@@ -86,6 +86,19 @@ describe('Trainer', () => {
     }
     vi.useRealTimers();
   });
+  it('Unterverwandlung aus dem Repertoire wird angenommen (Albin, Lasker-Falle 7...fxg1=S+)', async () => {
+    vi.useFakeTimers();
+    const o = await get<Opening>('/api/openings/albin');
+    const v = o.variations.find((x) => x.id === 'lasker')!;
+    const t = new Trainer(variationTree(v), { side: v.side, mixed: false });
+    while (t.phase === 'play') {
+      vi.runAllTimers();
+      if (t.phase === 'play' && t.userTurn) expect(play(t, v.moves[t.played.length].san)).toBe(true);
+    }
+    expect(t.played.at(-1)?.san).toBe('fxg1=N+');
+    expect(t.errors).toBe(0);
+    vi.useRealTimers();
+  });
   it('ohne Hilfen (assist: false): keine Tipps, keine Kommentare, keine Pfeile', async () => {
     vi.useFakeTimers();
     const o = await get<Opening>('/api/openings/danish-gambit');

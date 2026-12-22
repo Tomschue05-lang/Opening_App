@@ -9,7 +9,7 @@ from opening_trainer import cli, platform_client
 from opening_trainer.app import CONTENT_DIR, create_app
 from opening_trainer.book import Book
 from opening_trainer.warehouse import api as wh_api
-from opening_trainer.warehouse import db, get_warehouse, ingest, lichess, pgn_upload, users
+from opening_trainer.warehouse import db, get_warehouse, importer, lichess, pgn_upload, users
 
 FIX = Path(__file__).parent / "fixtures"
 NDJSON = (FIX / "lichess_games.ndjson").read_text(encoding="utf-8")
@@ -18,7 +18,7 @@ UPLOAD = (FIX / "upload.pgn").read_text(encoding="utf-8")
 
 @pytest.fixture
 def classifier(tmp_path):
-    return ingest.Classifier(Book(CONTENT_DIR, custom_dir=tmp_path / "eigene"), CONTENT_DIR, tmp_path / "eigene")
+    return importer.Classifier(Book(CONTENT_DIR, custom_dir=tmp_path / "eigene"), CONTENT_DIR, tmp_path / "eigene")
 
 
 @pytest.fixture
@@ -197,7 +197,7 @@ def test_upload_rejects_bad_input(classifier, wh):
 
 def test_upload_illegal_move_and_plies_limit(classifier, wh, monkeypatch):
     bad = '[White "X"]\n[Black "Y"]\n[Result "1-0"]\n[Date "2020.01.01"]\n\n1. e4 e5 2. Ke5 1-0\n'
-    monkeypatch.setattr(ingest, "MAX_PLIES", 2)
+    monkeypatch.setattr(importer, "MAX_PLIES", 2)
     long = '[White "X"]\n[Black "Y"]\n[Result "1-0"]\n[Date "2020.01.02"]\n\n1. e4 e5 2. Nf3 1-0\n'
     res = pgn_upload.import_pgn(bad + "\n" + long, "x", classifier=classifier, warehouse=wh)
     assert res.games_new == 0 and res.skip_reasons == {"unparseable": 1, "too_long": 1}

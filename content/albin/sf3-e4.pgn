@@ -1,10 +1,9 @@
 [Event "Albin: 3.Sf3 e4"]
 [Result "*"]
 
-1. d4 { } 1... d5 {  [%hint Ziehe den Bauern nach d5.] }
-2. c4 { } 2... e5 {  [%hint Ziehe den Bauern nach e5.] }
-3. Nf3 { } 3... e4 { Der Bauer vertreibt den Springer. [%cal Ge4f3] [%hint Ziehe den Bauern nach e4.] }
-4. Nfd2 { } 4... Nf6 { Entwickle mit Tempo auf e4. [%cal Gf6e4] [%hint Ziehe den Springer nach f6.] }
-5. Nc3 { } 5... Nbd7 { Deckt e5 und c5. [%cal Gd7e5] [%hint Ziehe den Springer nach d7.] }
-6. e3 { } 6... c6 { Stützt d5 solide. [%cal Gc6d5] [%hint Ziehe den Bauern nach c6.] }
-*
+1. d4 { } 1... d5 { [%hint Nimm Raum im Zentrum.] }
+2. c4 { } 2... e5 { [%hint Greif das Zentrum mit dem e-Bauern an.] }
+3. Nf3 { } 3... e4 { Der Bauer vertreibt den Springer. [%cal Ge4f3] [%hint Der Bauer greift den Springer an.] }
+4. Nfd2 { } 4... Nf6 { Entwickle mit Tempo auf e4. [%cal Gf6e4] [%hint Der Königsspringer kommt ins Spiel.] }
+5. Nc3 { } 5... Nbd7 { Deckt e5 und c5. [%cal Gd7e5] [%hint Entwickle den Damenspringer zum Zentrum.] }
+6. e3 { } 6... c6 { Stützt d5 solide. [%cal Gc6d5] [%hint Der c-Bauer arbeitet gegen das Zentrum.] } *

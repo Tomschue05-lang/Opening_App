@@ -1,26 +1,4 @@
 [Event "Skandinavisch mit Schwarz: 2...Sf6 3.d4 Sxd5 4...g6"]
 [Result "*"]
 
-1. e4
-1... d5 { [%cal Gd5e4] [%hint Der d-Bauer zwei Felder.] }
-2. exd5
-2... Nf6 { Der Springer holt den Bauern, die Dame bleibt zu Hause. [%cal Gf6d5] [%hint Entwickle den Springer nach f6.] }
-3. d4
-3... Nxd5 { [%hint Nimm den Bauern d5 mit dem Springer.] }
-4. Nf3
-4... g6 { Fianchetto gegen d4. [%hint Spiel den g-Bauern ein Feld.] }
-5. c4
-5... Nb6 { Der Springer weicht aus, ohne den Läufer c8 zu blocken. [%hint Zieh den Springer nach b6.] }
-6. Nc3
-6... Bg7 { Läufer zielt auf d4. [%cal Gg7d4] [%hint Entwickle den Läufer nach g7.] }
-7. h3
-7... O-O { [%hint Rochiere kurz.] }
-8. Be3
-8... Nc6 { Druck auf d4. [%cal Gc6d4] [%hint Greif d4 mit dem Springer an.] }
-9. Qd2
-9... e5 { Der klassische Hebel. [%hint Spiel e5 gegen das Zentrum.] }
-10. d5
-10... Ne7 { Der Springer geht nach e7, dann ...f5. [%hint Weich mit dem Springer nach e7 aus.] }
-11. g4
-11... f5 { Der Gegenhebel. [%hint Spiel f5 gegen den Bauern e4.] }
-*
+1. e4 d5 { [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] } 2. exd5 Nf6 { Der Springer holt den Bauern, die Dame bleibt zu Hause. [%cal Gf6d5] [%hint Entwickle den Königsspringer zum Zentrum.] } 3. d4 Nxd5 { [%hint Hol den Bauern zurück.] } 4. Nf3 g6 { Fianchetto gegen d4. [%hint Bereite das Fianchetto vor.] } 5. c4 Nb6 { Der Springer weicht aus, ohne den Läufer c8 zu blocken. [%hint Der Springer zieht um: mehr Wirkung.] } 6. Nc3 Bg7 { Läufer zielt auf d4. [%cal Gg7d4] [%hint Bring den Läufer auf die lange Diagonale.] } 7. h3 O-O { [%hint Bring den König in Sicherheit.] } 8. Be3 Nc6 { Druck auf d4. [%cal Gc6d4] [%hint Greif d4 mit dem Springer an.] } 9. Qd2 e5 { Der klassische Hebel. [%hint Erobere Raum im Zentrum.] } 10. d5 Ne7 { Der Springer geht nach e7, dann ...f5. [%hint Bring den Springer auf ein aktives Feld.] } 11. g4 f5 { Der Gegenhebel. [%hint Greif den feindlichen Bauern an.] } *

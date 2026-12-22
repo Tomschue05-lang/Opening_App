@@ -1,12 +1,11 @@
 [Event "Bird: Larsen-Aufbau mit b3"]
 [Result "*"]
 
-1. f4 { [%hint Spiele den f-Bauern zwei Felder.] }
-1... d5 2. Nf3 { [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
-2... Nf6 3. e3 { [%hint Öffne den Läufer mit e3.] }
-3... g6 4. b3 { Der Läufer geht nach b2 und zielt auf die lange Diagonale. [%cal Gc1b2] [%hint Bereite das Fianchetto vor.] }
-4... Bg7 5. Bb2 { Der Läufer drückt auf e5 und g7. [%cal Gb2g7] [%hint Läufer nach b2.] }
-5... O-O 6. Be2 { [%hint Entwickle den anderen Läufer.] }
-6... c5 7. O-O { [%hint Rochiere kurz.] }
-7... Nc6 8. Ne5 { Der Springer besetzt e5, gestützt vom Bauern f4 und dem Lb2. [%cal Gf3e5] [%hint Springer nach e5.] }
-*
+1. f4 { [%hint Der f-Bauer greift ins Zentrum ein.] } 1... d5
+2. Nf3 { [%cal Gf3e5] [%hint Entwickle den Königsspringer aktiv.] } 2... Nf6
+3. e3 { [%hint Stütze das Zentrum solide.] } 3... g6
+4. b3 { Der Läufer geht nach b2 und zielt auf die lange Diagonale. [%cal Gc1b2] [%hint Bereite das Fianchetto vor.] } 4... Bg7
+5. Bb2 { Der Läufer drückt auf e5 und g7. [%cal Gb2g7] [%hint Das Fianchetto vollendet den Aufbau.] } 5... O-O
+6. Be2 { [%hint Befreie den Läufer auf eine aktive Diagonale.] } 6... c5
+7. O-O { [%hint Bring den König in Sicherheit.] } 7... Nc6
+8. Ne5 { Der Springer besetzt e5, gestützt vom Bauern f4 und dem Lb2. [%cal Gf3e5] [%hint Der Springer setzt einen Bauern unter Druck.] } *

@@ -3,12 +3,14 @@
   // Pfeile, Felder und Zug-Symbole zeichnet ein eigenes SVG darüber, im Stil von chess.com.
   // Rechtsklick (ziehen) zeichnet selbst Pfeile: ohne Taste orange, Shift grün, Strg rot, Alt blau.
   // Rechtsklick auf ein Feld färbt es ein, Linksklick löscht alles Selbstgezeichnete.
-  import { onDestroy, onMount } from 'svelte';
+  import { onDestroy, onMount, untrack } from 'svelte';
   import { Chessground } from '@lichess-org/chessground';
   import type { Api } from '@lichess-org/chessground/api';
   import type { Color, Key } from '@lichess-org/chessground/types';
   import '@lichess-org/chessground/assets/chessground.base.css';
   import '../assets/pieces/staunty/staunty.css';
+  import PromotionPicker from './PromotionPicker.svelte';
+  import { promotionColor, type PromotionPiece } from '../lib/promotion';
   import { COLORS, arrowPoints, squareCenter, type Badge, type Shape, type ShapeColor } from '../lib/shapes';
 
   interface Props {
@@ -25,7 +27,10 @@
     /** Erzwingt ein Neusetzen der Stellung, auch wenn sich die FEN nicht geändert hat. */
     version?: number;
     premove?: boolean;
-    onmove: (from: Key, to: Key) => void;
+    /** `promotion` kommt nur mit `choosePromotion` und ist dann die gewählte Figur. */
+    onmove: (from: Key, to: Key, promotion?: PromotionPiece) => void;
+    /** Bei Umwandlung erst die Figur wählen lassen (Gegen Maia, Puzzles, Analyse). Aus: Seite entscheidet selbst. */
+    choosePromotion?: boolean;
     /** Selbst gezeichnete Pfeile (Rechtsklick). Bindbar, damit die Seite sie lesen und umfärben kann (Plan-Quiz). */
     drawn?: Shape[];
   }
@@ -43,6 +48,7 @@
     version = 0,
     premove = false,
     onmove,
+    choosePromotion = false,
     drawn = $bindable([]),
   }: Props = $props();
 
@@ -57,7 +63,7 @@
       coordinates: true,
       animation: { enabled: true, duration: 180 },
       highlight: { lastMove: true, check: true },
-      movable: { free: false, showDests: true, events: { after: (o, d) => onmove(o, d) } },
+      movable: { free: false, showDests: true, events: { after: (o, d) => handleMove(o, d) } },
       premovable: { enabled: true },
       // keine halbtransparente Geisterfigur am Ursprungsfeld: das Feld bleibt leer, die Figur folgt dem Cursor
       draggable: { showGhost: false },
@@ -80,9 +86,38 @@
     cg?.destroy();
   });
 
+  // Offene Umwandlung: der Bauer steht schon auf dem Zielfeld, der Zug wird erst nach der Wahl gemeldet
+  let pending = $state<{ from: Key; to: Key; color: 'w' | 'b'; fen: string } | null>(null);
+
+  function handleMove(from: Key, to: Key) {
+    const color = choosePromotion ? promotionColor(fen, from, to) : null;
+    if (color) pending = { from, to, color, fen };
+    else onmove(from, to);
+  }
+  function pick(piece: PromotionPiece) {
+    const p = pending;
+    pending = null;
+    if (p) onmove(p.from, p.to, piece);
+  }
+  function cancelPick() {
+    pending = null;
+    sync(); // Bauer zurück aufs Ausgangsfeld
+  }
+  // Nur eine andere Stellung von außen (z. B. anderer Zug in der Zugliste) bricht eine offene Wahl ab.
+  // Neue Pfeile, Bewertungen oder Zugziele (laufende Analyse) lassen sie offen.
+  $effect(() => {
+    const f = fen;
+    if (untrack(() => pending)?.fen !== f && untrack(() => pending)) pending = null;
+  });
+
   $effect(() => {
     void version;
-    if (!cg) return;
+    sync();
+  });
+
+  function sync() {
+    // Während der Wahl steht der Bauer auf dem Zielfeld: kein Neusetzen, sonst springt er zurück
+    if (!cg || untrack(() => pending)) return;
     cg.set({
       fen,
       orientation,
@@ -96,7 +131,7 @@
       premovable: { enabled: premove },
     });
     if (premove && movable === turnColor) cg.playPremove();
-  });
+  }
 
   // ---------- selbst gezeichnete Pfeile ----------
   let drawing = $state<{ orig: string; dest: string; color: ShapeColor } | null>(null);
@@ -215,6 +250,9 @@
       {/key}
     {/if}
   </svg>
+  {#if pending}
+    <PromotionPicker to={pending.to} color={pending.color} {orientation} onpick={pick} oncancel={cancelPick} />
+  {/if}
 </div>
 
 <style>

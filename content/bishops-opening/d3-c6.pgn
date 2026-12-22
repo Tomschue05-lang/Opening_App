@@ -1,4 +1,11 @@
 [Event "Läuferspiel: Läuferspiel: ruhig mit d3 gegen ...c6/...d5"]
 [Result "*"]
 
-1. e4 { Der Königsbauer zwei Felder. } 1... e5 2. Bc4 { Läufer auf die Diagonale gegen f7. } 2... Nf6 3. d3 { Deckt e4 und öffnet den Damenläufer. } 3... c6 4. Nf3 { Entwickeln mit Druck auf e5. } 4... d5 5. Bb3 { Der Läufer weicht aus und bleibt auf der Diagonale. } 5... Bd6 6. O-O { Rochiere. } 6... O-O 7. Nc3 { Entwickle den Damenspringer. } 7... Nbd7 8. Re1 { Turm stützt e4. } 8... Re8 *
+1. e4 { Der Königsbauer zwei Felder. [%hint Besetze das Zentrum mit dem e-Bauern.] } 1... e5
+2. Bc4 { Läufer auf die Diagonale gegen f7. [%hint Der Läufer zielt auf einen Bauern.] } 2... Nf6
+3. d3 { Deckt e4 und öffnet den Damenläufer. [%hint Stütze das Zentrum solide.] } 3... c6
+4. Nf3 { Entwickeln mit Druck auf e5. [%hint Der Königsspringer kommt ins Spiel.] } 4... d5
+5. Bb3 { Der Läufer weicht aus und bleibt auf der Diagonale. [%hint Weich mit dem Läufer aus.] } 5... Bd6
+6. O-O { Rochiere. [%hint Bring den König in Sicherheit.] } 6... O-O
+7. Nc3 { Entwickle den Damenspringer. [%hint Entwickle den Damenspringer mit Druck.] } 7... Nbd7
+8. Re1 { Turm stützt e4. [%hint Aktiviere den Turm.] } 8... Re8 *

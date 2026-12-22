@@ -10,6 +10,8 @@ Alle Endpunkte hängen an ``users.current_user`` und arbeiten nur mit Konten die
 - ``POST /api/warehouse/chesscom/{name}/sync?months=6``: chess.com-Abruf (fehlende Monate, ``months=0`` = alle) und
   danach Warehouse-Import im Hintergrund (202); ``GET`` zeigt den Stand wie bei Lichess. 409 bei laufendem Abruf,
   503 offline, 422 bei ungültigem Namen, Fehler (z. B. unbekanntes Konto) im Stand (``state = error``).
+- ``GET  /api/warehouse/chesscom/{name}/games?months=6&time_classes=``: die eigenen Partien im Format von
+  ``GET /api/chesscom/{name}/games`` (P11a), aus dem Warehouse statt aus dem Zwischenspeicher; ETag/304.
 - ``POST /api/warehouse/upload?player=<Name>``: Body = PGN-Text (``text/plain``), höchstens 20 MB und 10.000
   Partien; Antwort mit Zählern. 413 bei zu großem Body (auch ohne ``Content-Length``), 422 bei falschen Angaben.
 """
@@ -23,12 +25,11 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Annotated
 
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Request
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Request, Response
 from fastapi.concurrency import run_in_threadpool
 
-from .. import chesscom
-from . import importer, lichess, pgn_upload
-from . import ingest as ing
+from .. import chesscom, chesscom_cache
+from . import importer, lichess, pgn_upload, queries
 from .db import WarehouseError, default_path, get_warehouse
 from .users import User, current_user
 
@@ -40,9 +41,9 @@ _jobs: dict[tuple[str, str], dict] = {}  # (user_id, Name) -> Stand des Lichess-
 _jobs_lock = threading.Lock()
 
 
-def _classifier(request: Request) -> ing.Classifier:
+def _classifier(request: Request) -> importer.Classifier:
     cache = request.app.state.chesscom_cache  # Buch und Inhalte wie in der App
-    return ing.Classifier(cache.book, cache.content_dir, cache.custom_dir)
+    return importer.Classifier(cache.book, cache.content_dir, cache.custom_dir)
 
 
 @router.get("/accounts")
@@ -71,9 +72,9 @@ def accounts(user: CurrentUser) -> list[dict]:
 
 
 def _run_lichess(
-    job: dict, name: str, user: User, classifier: ing.Classifier, path: Path, full: bool, limit: int | None
+    job: dict, name: str, user: User, classifier: importer.Classifier, path: Path, full: bool, limit: int | None
 ) -> None:
-    res = ing.IngestResult(lichess.PLATFORM, name)
+    res = importer.IngestResult(lichess.PLATFORM, name)
     try:
         lichess.import_lichess(
             name, classifier=classifier, warehouse=get_warehouse(path), user=user, full=full, limit=limit, result=res
@@ -172,6 +173,65 @@ def chesscom_sync(
 def chesscom_status(name: str, user: CurrentUser) -> dict:
     name = _cc_name(name)
     return dict(_jobs.get((str(user.user_id), "chesscom:" + name)) or {"state": "idle"})
+
+
+@router.get("/chesscom/{name}/games")
+def chesscom_games(
+    name: str,
+    request: Request,
+    user: CurrentUser,
+    months: Annotated[int, Query(ge=0, le=240)] = 6,
+    time_classes: str = "",
+) -> Response:
+    """Wie ``GET /api/chesscom/{name}/games``, aber aus dem Warehouse (kein Netz, keine Monatsdateien).
+
+    ``months=0`` heißt alle Monate. Ohne Warehouse-Datei oder Konto kommt eine leere Liste."""
+    try:
+        chesscom.check_user(name)
+    except chesscom.InvalidUser as e:
+        raise HTTPException(400, str(e)) from e
+    items = [x.strip() for x in time_classes.split(",") if x.strip()] or list(chesscom.DEFAULT_TIME_CLASSES)
+    bad = [x for x in items if x not in chesscom.TIME_CLASSES]
+    if bad:
+        raise HTTPException(400, f"Unbekannte Zeitkontrolle: {bad[0]!r}")
+    classes = sorted(set(items))
+    window = chesscom.month_window(months) if months else None
+    wh = get_warehouse(default_path())
+    try:
+        if wh.path.exists():
+            with wh.cursor() as cur:
+                sig = queries.chesscom_games_signature(cur, user.user_id, name, classes, window)
+        else:
+            sig = "leer"
+    except WarehouseError as e:
+        raise HTTPException(503, str(e)) from e
+    etag = chesscom_cache.etag_of("wh-games", str(user.user_id), name.lower(), months, classes, window, sig)
+    headers = {"ETag": etag, "Cache-Control": "no-cache", "Vary": "Accept-Encoding"}
+    if etag in [t.strip() for t in request.headers.get("if-none-match", "").split(",")]:
+        return Response(status_code=304, headers=headers)
+
+    def build() -> dict:
+        games: list[dict] = []
+        missing: list[str] = list(window or [])
+        if wh.path.exists():
+            with wh.cursor() as cur:
+                games, missing = queries.chesscom_games(cur, user.user_id, name, classes, window)
+        return {
+            "user": name,
+            "months": months,
+            "time_classes": classes,
+            "missing_months": missing,
+            "count": len(games),
+            "games": games,
+        }
+
+    try:
+        body, gz = request.app.state.chesscom_cache.response(etag, build)
+    except WarehouseError as e:
+        raise HTTPException(503, str(e)) from e
+    if "gzip" in request.headers.get("accept-encoding", ""):
+        return Response(gz, media_type="application/json", headers={**headers, "Content-Encoding": "gzip"})
+    return Response(body, media_type="application/json", headers=headers)
 
 
 @router.post("/upload")

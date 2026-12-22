@@ -65,7 +65,7 @@ def _run(fn, url: str | None, revision: str) -> None:
     with eng.connect() as con:
         if sqlite:
             # SQLite ändert Spalten per Tabellen-Kopie (batch): DROP TABLE users würde mit Fremdschlüsseln per
-            # ON DELETE CASCADE user_settings und linked_accounts leeren. Umschalten geht nur außerhalb einer
+            # ON DELETE CASCADE user_settings leeren. Umschalten geht nur außerhalb einer
             # Transaktion.
             con.exec_driver_sql("PRAGMA foreign_keys=OFF")
             con.commit()

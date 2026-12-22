@@ -1,3 +1,14 @@
 [Event "Budapest Gambit: 4.e4 Sxe5 5.f4: Alekhine-Variante"]
 [Result "*"]
-1. d4 Nf6 { Du antwortest auf 1.d4 mit dem Springer. [%hint Zieh den Springer nach f6.] } 2. c4 e5 { Das Budapester Gambit: du opferst den e-Bauern für schnelle Entwicklung. [%cal Ge7e5] [%hint Bauer nach e5.] } 3. dxe5 Ng4 { Der Springer greift e5 an und zielt auf f2. [%cal Gg4e5,Gg4f2] [%hint Zieh den Springer nach g4.] } 4. e4 Nxe5 { Du holst den Bauern zurück. [%hint Schlag mit dem Springer auf e5.] } 5. f4 Nec6 { Der Springer weicht aus und stützt e5. [%hint Zieh den Springer nach c6.] } 6. Be3 Bb4+ { Schach auf e1. [%cal Gf8b4] [%hint Zieh den Läufer nach b4.] } 7. Nc3 Qh4+ { Du zerstörst die Bauernstruktur von Weiß. [%cal Gd8h4] [%hint Zieh die Dame nach h4.] } 8. g3 Bxc3+ { Du zerstörst die Bauern von Weiß. [%hint Schlag mit dem Läufer auf c3.] } 9. bxc3 Qe7 { Die Dame weicht aus. [%hint Zieh die Dame nach e7.] } 10. Bg2 d6 { Der d-Bauer deckt e5. [%hint Bauer nach d6.] } 11. Ne2 *
+
+1. d4 Nf6 { Du antwortest auf 1.d4 mit dem Springer. [%hint Der Königsspringer kommt ins Spiel.] }
+2. c4 e5 { Das Budapester Gambit: du opferst den e-Bauern für schnelle Entwicklung. [%cal Ge7e5] [%hint Greif das Zentrum mit dem e-Bauern an.] }
+3. dxe5 Ng4 { Der Springer greift e5 an und zielt auf f2. [%cal Gg4e5,Gg4f2] [%hint Weich mit dem Springer aus.] }
+4. e4 Nxe5 { Du holst den Bauern zurück. [%hint Gewinn einen Bauern.] }
+5. f4 Nec6 { Der Springer weicht aus und stützt e5. [%hint Weich mit dem Springer aus.] }
+6. Be3 Bb4+ { Schach auf e1. [%cal Gf8b4] [%hint Schach mit dem Läufer gewinnt Zeit.] }
+7. Nc3 Qh4+ { Du zerstörst die Bauernstruktur von Weiß. [%cal Gd8h4] [%hint Schach mit der Dame gewinnt Zeit.] }
+8. g3 Bxc3+ { Du zerstörst die Bauern von Weiß. [%hint Nimm den Springer des Gegners.] }
+9. bxc3 Qe7 { Die Dame weicht aus. [%hint Setz mit der Dame einen Bauern unter Druck.] }
+10. Bg2 d6 { Der d-Bauer deckt e5. [%hint Stütze das Zentrum solide.] }
+11. Ne2 *

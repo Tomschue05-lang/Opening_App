@@ -215,3 +215,22 @@ def close_all() -> None:
         _instances.clear()
     for wh in items:
         wh.close()
+
+
+def check_ready(path: Path | None = None) -> bool:
+    """Bereitschaft für ``/readyz``: nicht gesperrt und lesbar. Legt die Datei nicht an (fehlende Datei = bereit)."""
+    p = path or default_path()
+    if not p.exists():
+        return True
+    with _instances_lock:
+        inst = _instances.get(p)
+    if inst is not None and inst._con is not None:
+        with inst.cursor() as cur:
+            cur.execute("SELECT 1")
+        return True
+    con = duckdb.connect(str(p), read_only=True)
+    try:
+        con.execute("SELECT 1")
+    finally:
+        con.close()
+    return True

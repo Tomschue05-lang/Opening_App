@@ -1,15 +1,14 @@
 [Event "Blackmar-Diemer: Gunderam-Verteidigung 5...Lf5"]
 [Result "*"]
 
-1. d4 { [%hint Der Damenbauer zwei Felder.] }
-1... d5 2. e4 { Das Gambit. [%cal Ge2e4] [%hint Spiele e4 gegen d5.] }
-2... dxe4 3. Nc3 { [%cal Gc3e4] [%hint Entwickle den Springer nach c3.] }
-3... Nf6 4. f3 { Das Gambit: Du willst e4 zurückgewinnen. [%cal Gf2f3] [%hint Spiele f3 gegen e4.] }
-4... exf3 5. Nxf3 { [%hint Schlage mit dem Springer auf f3.] }
-5... Bf5 6. Ne5 { Der Springer springt ins Zentrum und deckt g4. [%cal Gf3e5] [%hint Springe nach e5.] }
-6... e6 7. g4 { Jagt den Läufer. [%cal Gg4f5] [%hint Spiele g4 gegen den Läufer.] }
-7... Bg6 8. h4 { Droht h5 und gewinnt den Läufer. [%cal Gh4h5] [%hint Spiele h4.] }
-8... h6 9. h5 { [%hint Spiele h5 gegen den Läufer.] }
-9... Bh7 10. Bd3 { Tauscht den Läufer. [%cal Gd3h7] [%hint Entwickle den Läufer nach d3.] }
-10... Bxd3 11. Qxd3 { [%hint Schlage mit der Dame auf d3.] }
-*
+1. d4 { [%hint Besetze das Zentrum mit dem d-Bauern.] } 1... d5
+2. e4 { Das Gambit. [%cal Ge2e4] [%hint Greif das Zentrum mit dem e-Bauern an.] } 2... dxe4
+3. Nc3 { [%cal Gc3e4] [%hint Entwickle den Damenspringer mit Druck.] } 3... Nf6
+4. f3 { Das Gambit: Du willst e4 zurückgewinnen. [%cal Gf2f3] [%hint Greif den e-Bauern im Zentrum an.] } 4... exf3
+5. Nxf3 { [%hint Hol den Bauern zurück.] } 5... Bf5
+6. Ne5 { Der Springer springt ins Zentrum und deckt g4. [%cal Gf3e5] [%hint Der Springer setzt einen Bauern unter Druck.] } 6... e6
+7. g4 { Jagt den Läufer. [%cal Gg4f5] [%hint Vertreib den Läufer mit dem Bauern.] } 7... Bg6
+8. h4 { Droht h5 und gewinnt den Läufer. [%cal Gh4h5] [%hint Der Randbauer stützt den Plan am Flügel.] } 8... h6
+9. h5 { [%hint Vertreib den Läufer mit dem Bauern.] } 9... Bh7
+10. Bd3 { Tauscht den Läufer. [%cal Gd3h7] [%hint Entwickle den Läufer mit Druck auf den Läufer.] } 10... Bxd3
+11. Qxd3 { [%hint Schlag zurück.] } *

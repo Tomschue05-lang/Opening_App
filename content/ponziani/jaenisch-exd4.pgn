@@ -1,13 +1,13 @@
 [Event "Ponziani: Jaenisch 4.d4 exd4 5.e5"]
 [Result "*"]
 
-1. e4 { [%hint Der Königsbauer zwei Felder.] }
-1... e5 2. Nf3 { [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
-2... Nc6 3. c3 { Bereitet d4 vor. [%cal Gc3d4] [%hint Ein Bauer deckt d4: c3.] }
-3... Nf6 4. d4 { [%cal Gd4e5] [%hint Setze den d-Bauern nach d4.] }
-4... exd4 5. e5 { Vertreibt den Springer. [%cal Ge5f6] [%hint Stoß mit e5 auf den Springer.] }
-5... Nd5 6. cxd4 { Der Bauer baut das Zentrum auf. [%cal Gc3d4] [%hint Nimm mit dem c-Bauern zurück.] }
-6... Bb4+ 7. Bd2 { Läufer statt Springer: Der Sb1 bleibt flexibel. [%cal Gc1d2] [%hint Blocke mit dem Läufer.] }
-7... Bxd2+ 8. Nbxd2 { Der Springer geht nach b3 oder c4. [%cal Gb1d2] [%hint Nimm mit dem Springer zurück.] }
-8... O-O 9. Qb3 { Druck auf d5 und b7. [%cal Gb3d5,Gb3b7] [%hint Die Dame nach b3.] }
+1. e4 { [%hint Besetze das Zentrum mit dem Königsbauern.] }
+1... e5 2. Nf3 { [%cal Gf3e5] [%hint Greif e5 an und entwickle.] }
+2... Nc6 3. c3 { Bereitet d4 vor. [%cal Gc3d4] [%hint Bereite d4 vor.] }
+3... Nf6 4. d4 { [%cal Gd4e5] [%hint Greif das Zentrum an.] }
+4... exd4 5. e5 { Vertreibt den Springer. [%cal Ge5f6] [%hint Vertreib den Springer.] }
+5... Nd5 6. cxd4 { Der Bauer baut das Zentrum auf. [%cal Gc3d4] [%hint Bau das Zentrum mit einem Bauern auf.] }
+6... Bb4+ 7. Bd2 { Läufer statt Springer: Der Sb1 bleibt flexibel. [%cal Gc1d2] [%hint Beantworte das Schach, der Springer bleibt flexibel.] }
+7... Bxd2+ 8. Nbxd2 { Der Springer geht nach b3 oder c4. [%cal Gb1d2] [%hint Schlag mit dem Springer zurück.] }
+8... O-O 9. Qb3 { Druck auf d5 und b7. [%cal Gb3d5,Gb3b7] [%hint Setz d5 und b7 unter Druck.] }
 9... Nb6 *

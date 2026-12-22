@@ -11,7 +11,7 @@ from opening_trainer.accuracy import win_percent
 from opening_trainer.app import CONTENT_DIR, create_app
 from opening_trainer.warehouse import analysis as an
 from opening_trainer.warehouse import endgames as eg
-from opening_trainer.warehouse import ingest, pgn_upload, queries, users
+from opening_trainer.warehouse import importer, pgn_upload, queries, users
 from test_analysis import FAKE, FakeEngine, _reset, book, q, rows, uid, worker  # noqa: F401
 
 SANS = json.loads((Path(__file__).parent / "fixtures" / "endgame-games.json").read_text(encoding="utf-8"))
@@ -122,7 +122,7 @@ def wh(book):  # noqa: F811
         f'\n[White "Tester"]\n[Black "G"]\n[Result "1-0"]\n[UTCDate "2020.01.06"]\n[UTCTime "10:00:00"]\n\n{SHORT}\n'
     )
     pgn_upload.import_pgn(
-        text, "Tester", classifier=ingest.Classifier(bk, CONTENT_DIR, custom), warehouse=w, user=users.local_user()
+        text, "Tester", classifier=importer.Classifier(bk, CONTENT_DIR, custom), warehouse=w, user=users.local_user()
     )
     return w
 

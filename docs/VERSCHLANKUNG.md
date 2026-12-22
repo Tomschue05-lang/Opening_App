@@ -72,4 +72,4 @@ _Noch nicht besprochen._
 _Noch nicht besprochen._
 
 ## Tab-Folge und Zuordnung ❓
-_Am Ende der Runde festlegen: Reihenfolge der Tabs, welche Seiten in welchem Tab liegen, ob Tabs zusammengelegt oder gestrichen werden._
+**Entschieden (Tom, 21.12.2026):** Hauptleiste **Openings · Train · Tools · Insights** (gleiche Komponente). Train: Perfektionieren, Puzzles. Tools: Gegen Maia, Analyse. **Wiederholen entfällt.** Openings: ohne „Alle gemischt üben“ (V1.3 entschieden), Kacheln ohne Fälligkeit. Meisterung: einmal fehlerfrei im Perfektionieren = dauerhaft Gold; Perfektionieren zeigt nur Ungemeistertes, bei allem gemeistert wieder alles; goldene Opening-Kachel, wenn alle Varianten gemeistert sind. Umsetzung: Tasks W1–W4 in TASKS.md.

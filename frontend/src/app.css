@@ -595,10 +595,10 @@ button.plain:disabled {
   }
 }
 
-/* Seitenwechsel (N2, lib/page-transition.ts): Nur .main wird überblendet, die AppBar steht still (bleibt im root, der nicht animiert).
+/* Seitenwechsel (N2, lib/page-transition.ts): Nur .shell > .main wird überblendet (nicht jedes .main, z. B. die Variationszeilen), die AppBar steht still (bleibt im root, der nicht animiert).
    Der Name gilt nur während des Wechsels (html[data-vt]), damit der Theme-Wechsel (root) unberührt bleibt.
    Richtung: data-vt-dir = tab (nur Überblenden) | forward (von rechts) | back (von links). Raus --dur-1, rein --dur-2, ohne Blur. */
-html[data-vt='page'] .main {
+html[data-vt='page'] .shell > .main {
   view-transition-name: page;
 }
 ::view-transition-group(page) {

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { PromotionPiece } from '../lib/promotion';
   // „Gegen Maia“ (Task D4): Einstellungen unter #/play, danach eine freie Partie gegen Maia, bis man aus der Theorie ist.
   // Eigene Seite, bewusst ohne TrainPage: Gerüst und Stile folgen der Trainingsseite (drei Spalten, Sprechblase, rechte Karte).
   import { onDestroy, onMount, untrack } from 'svelte';
@@ -172,12 +173,12 @@
     else busy = false;
   }
 
-  function onmove(from: Key, to: Key) {
+  function onmove(from: Key, to: Key, promotion?: PromotionPiece) {
     if (phase !== 'play' || busy || g.turn() !== mySide) {
       version++;
       return;
     }
-    const m = tryMove(g, { from, to, promotion: promotionFor(g, from, to) });
+    const m = tryMove(g, { from, to, promotion: promotion ?? promotionFor(g, from, to) });
     if (!m) {
       version++;
       return;
@@ -562,7 +563,7 @@
           {/snippet}
         </CoachBubble>
         <div class="bwrap">
-          <Board {...board} orientation={flipped ? (mySide === 'w' ? 'black' : 'white') : myColor} {onmove} />
+          <Board {...board} orientation={flipped ? (mySide === 'w' ? 'black' : 'white') : myColor} {onmove} choosePromotion />
         </div>
       </div>
 

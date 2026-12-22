@@ -1,4 +1,10 @@
 [Event "Alekhine's Defense: 4.Sf3 Sb6 5.a4 a5"]
 [Result "*"]
 
-1. e4 1... Nf6 { Der Springer provoziert e5. [%cal Gf6e4] } 2. e5 2... Nd5 { Der Springer zieht sich nach d5 zurück, Weiß hat ein überdehntes Zentrum. [%cal Gd5e5] } 3. d4 3... d6 { ...d6 greift e5 an. [%cal Gd6e5] } 4. Nf3 4... Nb6 { Der Springer bleibt im Spiel. [%cal Gd5b6] } 5. a4 5... a5 { ...a5 stoppt den Bauernvorstoß. [%cal Ga7a5] } 6. exd6 6... exd6 { Der e-Bauer schlägt, f8 wird frei. [%cal Ge7d6] } 7. Nc3 7... Be7 { Der Läufer kommt nach e7. [%cal Gf8e7] } *
+1. e4 1... Nf6 { Der Springer provoziert e5. [%cal Gf6e4] [%hint Entwickle den Königsspringer zum Zentrum.] }
+2. e5 2... Nd5 { Der Springer zieht sich nach d5 zurück, Weiß hat ein überdehntes Zentrum. [%cal Gd5e5] [%hint Weich mit dem Springer aus.] }
+3. d4 3... d6 { ...d6 greift e5 an. [%cal Gd6e5] [%hint Greif mit dem d-Bauern das Zentrum an.] }
+4. Nf3 4... Nb6 { Der Springer bleibt im Spiel. [%cal Gd5b6] [%hint Der Springer wechselt auf ein aktives Feld.] }
+5. a4 5... a5 { ...a5 stoppt den Bauernvorstoß. [%cal Ga7a5] [%hint Gewinn Raum am Flügel.] }
+6. exd6 6... exd6 { Der e-Bauer schlägt, f8 wird frei. [%cal Ge7d6] [%hint Ein Bauerntausch öffnet das Spiel.] }
+7. Nc3 7... Be7 { Der Läufer kommt nach e7. [%cal Gf8e7] [%hint Befreie den Läufer auf eine aktive Diagonale.] } *

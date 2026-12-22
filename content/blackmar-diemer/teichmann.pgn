@@ -1,16 +1,15 @@
 [Event "Blackmar-Diemer: Teichmann-Verteidigung 5...Lg4"]
 [Result "*"]
 
-1. d4 { [%hint Der Damenbauer zwei Felder.] }
-1... d5 2. e4 { Das Gambit: Du opferst einen Bauern für Entwicklung. [%cal Ge2e4] [%hint Spiele e4 gegen d5.] }
-2... dxe4 3. Nc3 { Der Springer greift e4 an. [%cal Gc3e4] [%hint Entwickle den Springer nach c3.] }
-3... Nf6 4. f3 { Das Gambit: Du willst e4 zurückgewinnen und die f-Linie öffnen. [%cal Gf2f3] [%hint Spiele f3 gegen e4.] }
-4... exf3 5. Nxf3 { Entwicklung mit Tempo. [%hint Schlage mit dem Springer auf f3.] }
-5... Bg4 6. h3 { Fragt den Läufer. [%cal Gh3g4] [%hint Spiele h3 gegen den Läufer.] }
-6... Bxf3 7. Qxf3 { Die Dame schaut auf f7. [%cal Gf3f7] [%hint Schlage mit der Dame auf f3.] }
-7... c6 8. Be3 { Entwickelt und schützt d4. [%cal Gc1e3] [%hint Entwickle den Läufer nach e3.] }
-8... e6 9. O-O-O { Lange Rochade: Die Türme stehen für den Sturm bereit. [%hint Rochiere lang.] }
-9... Nbd7 10. g4 { Der Bauernsturm beginnt. [%cal Gg4g5] [%hint Spiele g4.] }
-10... Be7 11. g5 { Der Springer f6 muss weichen. [%cal Gg5f6] [%hint Spiele g5 gegen den Springer.] }
-11... Nd5 12. Nxd5 { [%hint Schlage auf d5.] }
-*
+1. d4 { [%hint Besetze das Zentrum mit dem d-Bauern.] } 1... d5
+2. e4 { Das Gambit: Du opferst einen Bauern für Entwicklung. [%cal Ge2e4] [%hint Greif das Zentrum mit dem e-Bauern an.] } 2... dxe4
+3. Nc3 { Der Springer greift e4 an. [%cal Gc3e4] [%hint Entwickle den Damenspringer mit Druck.] } 3... Nf6
+4. f3 { Das Gambit: Du willst e4 zurückgewinnen und die f-Linie öffnen. [%cal Gf2f3] [%hint Greif den e-Bauern im Zentrum an.] } 4... exf3
+5. Nxf3 { Entwicklung mit Tempo. [%hint Hol den Bauern zurück.] } 5... Bg4
+6. h3 { Fragt den Läufer. [%cal Gh3g4] [%hint Vertreib den Läufer mit dem Bauern.] } 6... Bxf3
+7. Qxf3 { Die Dame schaut auf f7. [%cal Gf3f7] [%hint Hol die Figur zurück.] } 7... c6
+8. Be3 { Entwickelt und schützt d4. [%cal Gc1e3] [%hint Der Läufer sucht seine Diagonale.] } 8... e6
+9. O-O-O { Lange Rochade: Die Türme stehen für den Sturm bereit. [%hint Sichere den König, der Turm kommt ins Zentrum.] } 9... Nbd7
+10. g4 { Der Bauernsturm beginnt. [%cal Gg4g5] [%hint Gewinn Raum am Flügel.] } 10... Be7
+11. g5 { Der Springer f6 muss weichen. [%cal Gg5f6] [%hint Vertreib den Springer mit dem Bauern.] } 11... Nd5
+12. Nxd5 { [%hint Gleiche das Material wieder aus.] } *

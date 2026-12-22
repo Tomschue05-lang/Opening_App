@@ -1,20 +1,4 @@
 [Event "Skandinavisch mit Schwarz: 2.Sc3"]
 [Result "*"]
 
-1. e4
-1... d5 { [%cal Gd5e4] [%hint Der d-Bauer zwei Felder.] }
-2. Nc3
-2... d4 { Vertreibt den Springer. [%hint Stoß mit dem d-Bauern vor.] }
-3. Nce2
-3... e5 { Stütze d4 und nimm Raum. [%hint Spiel e5 zur Bauernkette.] }
-4. Ng3
-4... g6 { Läuferfianchetto. [%hint Spiel den g-Bauern ein Feld.] }
-5. Nf3
-5... Bg7 { [%cal Gg7e5] [%hint Zieh den Läufer nach g7.] }
-6. d3
-6... Nc6 { [%cal Gc6e5] [%hint Entwickle den Springer nach c6.] }
-7. Be2
-7... Nge7 { [%hint Entwickle den Springer nach e7.] }
-8. O-O
-8... O-O { [%hint Rochiere kurz.] }
-*
+1. e4 d5 { [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] } 2. Nc3 d4 { Vertreibt den Springer. [%hint Stoß mit dem d-Bauern vor.] } 3. Nce2 e5 { Stütze d4 und nimm Raum. [%hint Erobere Raum im Zentrum.] } 4. Ng3 g6 { Läuferfianchetto. [%hint Bereite das Fianchetto vor.] } 5. Nf3 Bg7 { [%cal Gg7e5] [%hint Bring den Läufer auf die lange Diagonale.] } 6. d3 Nc6 { [%cal Gc6e5] [%hint Bring den Damenspringer ins Spiel.] } 7. Be2 Nge7 { [%hint Entwickle den Königsspringer zum Zentrum.] } 8. O-O O-O { [%hint Bring den König in Sicherheit.] } *

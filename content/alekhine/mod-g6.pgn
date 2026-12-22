@@ -1,4 +1,11 @@
 [Event "Alekhine's Defense: 4.Sf3 g6 5.Lc4"]
 [Result "*"]
 
-1. e4 1... Nf6 { Der Springer provoziert e5. [%cal Gf6e4] } 2. e5 2... Nd5 { Der Springer zieht sich nach d5 zurück, Weiß hat ein überdehntes Zentrum. [%cal Gd5e5] } 3. d4 3... d6 { ...d6 greift e5 an. [%cal Gd6e5] } 4. Nf3 4... g6 { ...g6 bereitet den Läufer vor. [%cal Gg7g6] } 5. Bc4 5... Nb6 { Der Springer weicht dem Läufer aus. [%cal Gd5b6] } 6. Bb3 6... Bg7 { Der Läufer drückt auf d4. [%cal Gf8g7] } 7. a4 7... a5 { ...a5 stoppt a4-a5. [%cal Ga7a5] } 8. Nbd2 8... O-O { Rochiere kurz. [%hint Rochiere kurz.] } *
+1. e4 1... Nf6 { Der Springer provoziert e5. [%cal Gf6e4] [%hint Entwickle den Königsspringer zum Zentrum.] }
+2. e5 2... Nd5 { Der Springer zieht sich nach d5 zurück, Weiß hat ein überdehntes Zentrum. [%cal Gd5e5] [%hint Weich mit dem Springer aus.] }
+3. d4 3... d6 { ...d6 greift e5 an. [%cal Gd6e5] [%hint Greif mit dem d-Bauern das Zentrum an.] }
+4. Nf3 4... g6 { ...g6 bereitet den Läufer vor. [%cal Gg7g6] [%hint Mach den Läufer für die lange Diagonale frei.] }
+5. Bc4 5... Nb6 { Der Springer weicht dem Läufer aus. [%cal Gd5b6] [%hint Der Springer attackiert den Läufer.] }
+6. Bb3 6... Bg7 { Der Läufer drückt auf d4. [%cal Gf8g7] [%hint Das Fianchetto vollendet den Aufbau.] }
+7. a4 7... a5 { ...a5 stoppt a4-a5. [%cal Ga7a5] [%hint Ein Randbauer nimmt Raum.] }
+8. Nbd2 8... O-O { Rochiere kurz. [%hint Sichere den König und aktiviere den Turm.] } *

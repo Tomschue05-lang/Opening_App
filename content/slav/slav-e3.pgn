@@ -1,28 +1,4 @@
 [Event "Slav Defense: 5.a4 Lf5 6.e3 e6 7.Lxc4 Lb4"]
 [Result "*"]
 
-1. d4
-1... d5 { [%hint Zieh den Bauern nach d5.] }
-2. c4
-2... c6 { [%hint Zieh den Bauern nach c6.] }
-3. Nf3
-3... Nf6 { [%hint Zieh den Springer nach f6.] }
-4. Nc3
-4... dxc4 { [%hint Schlag mit dem Bauern auf c4.] }
-5. a4
-5... Bf5 { [%hint Zieh den Läufer nach f5.] }
-6. e3
-6... e6 { Jetzt ist der Läufer draußen, ...e6 ist sicher. [%hint Zieh den Bauern nach e6.] }
-7. Bxc4
-7... Bb4 { Fesselt Sc3 und hält e4 im Auge. [%hint Zieh den Läufer nach b4.] }
-8. O-O
-8... O-O { Rochade. [%hint Rochiere.] }
-9. Qe2
-9... Nbd7 { Entwickelt den letzten Springer. [%hint Zieh den Springer nach d7.] }
-10. e4
-10... Bg6 { Der Läufer weicht aus und bleibt aktiv. [%hint Zieh den Läufer nach g6.] }
-11. Bd3
-11... Bh5 { Der Läufer fesselt den Springer f3. [%hint Zieh den Läufer nach h5.] }
-12. e5
-12... Nd5 { Du tauschst den Springer, bevor e5 stört. [%hint Zieh den Springer nach d5.] }
-*
+1. d4 d5 { [%hint Erobere Raum im Zentrum.] } 2. c4 c6 { [%hint Stütze das Zentrum und gib der Dame Raum.] } 3. Nf3 Nf6 { [%hint Entwickle den Königsspringer zum Zentrum.] } 4. Nc3 dxc4 { [%hint Schlag zur Seite und lenk die Struktur um.] } 5. a4 Bf5 { [%hint Bring den Damenläufer ins Spiel.] } 6. e3 e6 { Jetzt ist der Läufer draußen, ...e6 ist sicher. [%hint Bau dein Zentrum solide auf.] } 7. Bxc4 Bb4 { Fesselt Sc3 und hält e4 im Auge. [%hint Entwickle den Läufer mit Druck auf den Springer.] } 8. O-O O-O { Rochade. [%hint Bring den König in Sicherheit.] } 9. Qe2 Nbd7 { Entwickelt den letzten Springer. [%hint Bring den Damenspringer ins Spiel.] } 10. e4 Bg6 { Der Läufer weicht aus und bleibt aktiv. [%hint Rette den angegriffenen Läufer.] } 11. Bd3 Bh5 { Der Läufer fesselt den Springer f3. [%hint Setz den Springer mit dem Läufer unter Druck.] } 12. e5 Nd5 { Du tauschst den Springer, bevor e5 stört. [%hint Besetze das Zentrum mit dem Springer.] } *
