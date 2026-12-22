@@ -1,0 +1,155 @@
+{
+ "source": "masters",
+ "date": "2026-12-22",
+ "root": [
+  "e4",
+  "e5",
+  "Nf3",
+  "d6"
+ ],
+ "root_fen": "rnbqkbnr/ppp2ppp/3p4/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+ "games": 6612,
+ "white": 2671,
+ "draws": 2303,
+ "black": 1638,
+ "moves": [
+  {
+   "san": "d4",
+   "uci": "d2d4",
+   "games": 5860,
+   "white": 2381,
+   "draws": 2030,
+   "black": 1449
+  },
+  {
+   "san": "Bc4",
+   "uci": "f1c4",
+   "games": 590,
+   "white": 233,
+   "draws": 212,
+   "black": 145
+  },
+  {
+   "san": "Nc3",
+   "uci": "b1c3",
+   "games": 126,
+   "white": 46,
+   "draws": 51,
+   "black": 29
+  }
+ ],
+ "lines": [
+  {
+   "moves": [
+    "d4",
+    "Nf6",
+    "Nc3",
+    "Nbd7",
+    "Bc4",
+    "Be7"
+   ],
+   "games": 9609,
+   "white": 3568,
+   "draws": 3657,
+   "black": 2384
+  },
+  {
+   "moves": [
+    "d4",
+    "exd4",
+    "Nxd4",
+    "Nf6",
+    "Nc3",
+    "Be7"
+   ],
+   "games": 3567,
+   "white": 1343,
+   "draws": 1317,
+   "black": 907
+  },
+  {
+   "moves": [
+    "d4",
+    "exd4",
+    "Nxd4",
+    "g6",
+    "Nc3",
+    "Bg7"
+   ],
+   "games": 347,
+   "white": 170,
+   "draws": 103,
+   "black": 74
+  },
+  {
+   "moves": [
+    "d4",
+    "Nf6",
+    "Nc3",
+    "Nbd7",
+    "g4",
+    "Nxg4"
+   ],
+   "games": 327,
+   "white": 160,
+   "draws": 70,
+   "black": 97
+  },
+  {
+   "moves": [
+    "d4",
+    "Nd7",
+    "Bc4",
+    "c6",
+    "O-O",
+    "Be7"
+   ],
+   "games": 244,
+   "white": 132,
+   "draws": 63,
+   "black": 49
+  },
+  {
+   "moves": [
+    "d4",
+    "Nf6",
+    "Nc3",
+    "Nbd7",
+    "g3",
+    "Be7"
+   ],
+   "games": 239,
+   "white": 79,
+   "draws": 93,
+   "black": 67
+  },
+  {
+   "moves": [
+    "d4",
+    "Nf6",
+    "Nc3",
+    "Nbd7",
+    "Rg1",
+    "c6"
+   ],
+   "games": 208,
+   "white": 92,
+   "draws": 54,
+   "black": 62
+  },
+  {
+   "moves": [
+    "d4",
+    "exd4",
+    "Nxd4",
+    "Nf6",
+    "Nc3",
+    "g6"
+   ],
+   "games": 196,
+   "white": 82,
+   "draws": 60,
+   "black": 54
+  }
+ ]
+}

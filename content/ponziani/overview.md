@@ -1,0 +1,20 @@
+> c3 bereitet d4 vor: Du baust ein Bauernzentrum auf und zwingst Schwarz zu einer Antwort im Zentrum.
+
+## Die Idee
+Nach 3.c3 droht 4.d4 mit einem Bauernzentrum e4/d4. Schwarz muss sofort handeln: mit 3...d5 oder 3...Sf6 greift er das Zentrum an, mit 3...d6 baut er passiv auf. Dein c-Bauer deckt d4 und gibt der Dame das Feld c2.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.c3
+pfeile: [%cal Gc3d4,Gd2d4] [%csl Yd4]
+text: Ponziani: c3 bereitet d4 vor.
+```
+
+## Bauernhebel
+- **d2-d4**: der zentrale Hebel, meist sofort nach 3...Sf6.
+- **e4xd5** gegen 3...d5: Du holst Raum und öffnest die Stellung.
+- Schwarz kontert mit **...d5** oder **...exd4**.
+
+## Stärken und Schwächen
+- Stärke: Du kennst die Pläne, wenig Theorie nötig.
+- Schwäche: Der Sb1 hat nicht das Feld c3.
+- Chance: Gegen 3...Sf6 4.d4 Sxe4 5.d5 gewinnst du Raum.

@@ -1,0 +1,12 @@
+[Event "Bird: 2...Sf6 3.e3 g6 4.Le2"]
+[Result "*"]
+
+1. f4 { [%cal Gf4e5] [%hint Spiele den f-Bauern zwei Felder.] }
+1... d5 2. Nf3 { Entwickeln und e5 kontrollieren. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+2... Nf6 3. e3 { Öffnet den Läufer und stützt d4. [%cal Gf1e2] [%hint Öffne den Läufer mit e3.] }
+3... g6 4. Be2 { [%cal Ge2f3] [%hint Entwickle den Läufer.] }
+4... Bg7 5. O-O { [%hint Rochiere kurz.] }
+5... O-O 6. d3 { Stützt e4, der Bauer auf f4 hält e5 unter Kontrolle. [%cal Gd3e4] [%hint Spiele d3.] }
+6... c5 7. Qe1 { Die Dame schwenkt zum Königsflügel. [%cal Ge1h4] [%hint Dame nach e1.] }
+7... Nc6 8. Nc3 { Entwickelt und wacht über e4 und d5. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
+*

@@ -1,0 +1,163 @@
+{
+ "source": "masters",
+ "date": "2026-12-22",
+ "root": [
+  "e4",
+  "b6",
+  "d4",
+  "Bb7"
+ ],
+ "root_fen": "rn1qkbnr/pbpppppp/1p6/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+ "games": 2291,
+ "white": 1058,
+ "draws": 660,
+ "black": 573,
+ "moves": [
+  {
+   "san": "Bd3",
+   "uci": "f1d3",
+   "games": 1571,
+   "white": 751,
+   "draws": 453,
+   "black": 367
+  },
+  {
+   "san": "Nc3",
+   "uci": "b1c3",
+   "games": 534,
+   "white": 223,
+   "draws": 150,
+   "black": 161
+  },
+  {
+   "san": "Nd2",
+   "uci": "b1d2",
+   "games": 129,
+   "white": 55,
+   "draws": 48,
+   "black": 26
+  },
+  {
+   "san": "f3",
+   "uci": "f2f3",
+   "games": 40,
+   "white": 22,
+   "draws": 8,
+   "black": 10
+  }
+ ],
+ "lines": [
+  {
+   "moves": [
+    "Bd3",
+    "e6",
+    "Nf3",
+    "c5",
+    "c3",
+    "Nf6"
+   ],
+   "games": 518,
+   "white": 232,
+   "draws": 161,
+   "black": 125
+  },
+  {
+   "moves": [
+    "Nc3",
+    "e6",
+    "Nf3",
+    "Bb4",
+    "Bd3",
+    "Nf6"
+   ],
+   "games": 298,
+   "white": 99,
+   "draws": 101,
+   "black": 98
+  },
+  {
+   "moves": [
+    "Bd3",
+    "Nf6",
+    "Qe2",
+    "Nc6",
+    "c3",
+    "e5"
+   ],
+   "games": 174,
+   "white": 84,
+   "draws": 53,
+   "black": 37
+  },
+  {
+   "moves": [
+    "Bd3",
+    "e6",
+    "Nf3",
+    "d6",
+    "O-O",
+    "Nd7"
+   ],
+   "games": 134,
+   "white": 48,
+   "draws": 38,
+   "black": 48
+  },
+  {
+   "moves": [
+    "Bd3",
+    "Nf6",
+    "Qe2",
+    "e6",
+    "Nf3",
+    "d5"
+   ],
+   "games": 121,
+   "white": 66,
+   "draws": 30,
+   "black": 25
+  },
+  {
+   "moves": [
+    "Bd3",
+    "e6",
+    "Nf3",
+    "c5",
+    "O-O",
+    "cxd4"
+   ],
+   "games": 97,
+   "white": 42,
+   "draws": 29,
+   "black": 26
+  },
+  {
+   "moves": [
+    "Bd3",
+    "e6",
+    "Nf3",
+    "c5",
+    "c3",
+    "d6"
+   ],
+   "games": 79,
+   "white": 38,
+   "draws": 23,
+   "black": 18
+  },
+  {
+   "moves": [
+    "Bd3",
+    "e6",
+    "Nf3",
+    "Nf6",
+    "Qe2",
+    "c5"
+   ],
+   "games": 73,
+   "white": 36,
+   "draws": 18,
+   "black": 19
+  }
+ ]
+}

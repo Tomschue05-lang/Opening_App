@@ -1,0 +1,11 @@
+[Event "Albin: 4.e4 Sc6"]
+[Result "*"]
+
+1. d4 { } 1... d5 {  [%hint Ziehe den Bauern nach d5.] }
+2. c4 { } 2... e5 {  [%hint Ziehe den Bauern nach e5.] }
+3. dxe5 { } 3... d4 {  [%hint Ziehe den Bauern nach d4.] }
+4. e4 { } 4... Nc6 { Greift e5 an. [%cal Gc6e5] [%hint Ziehe den Springer nach c6.] }
+5. Nf3 { } 5... Bg4 { Fesselt den Sf3. [%cal Gg4f3] [%hint Ziehe den Läufer nach g4.] }
+6. Bd3 { } 6... Qd7 { Dame deckt und bereitet ...0-0-0 vor. [%cal Gd7d8] [%hint Ziehe die Dame nach d7.] }
+7. O-O { } 7... O-O-O { Der Turm geht gegen d3 und d4. [%cal Gd8d4] [%hint Rochiere lang.] }
+*

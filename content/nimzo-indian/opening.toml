@@ -1,0 +1,163 @@
+name = "Nimzo-Indian Defense"
+side = "black"
+description = "1.d4 Sf6 2.c4 e6 3.Sc3 Lb4: Du fesselst den Springer und bestimmst früh die Struktur."
+
+[[groups]]
+id = "klass"
+name = "Klassisch 4.Dc2"
+description = "Weiß vermeidet Doppelbauern, du tauschst oder spielst ...d5"
+
+[[groups]]
+id = "rub"
+name = "Rubinstein 4.e3"
+description = "Solide Entwicklung, Kampf um das Zentrum"
+
+[[groups]]
+id = "and"
+name = "Weitere Varianten"
+description = "4.f3, 4.Sf3, 4.Lg5 und 4.a3"
+
+[[variations]]
+id = "n-qc2"
+file = "n-qc2.pgn"
+group = "klass"
+title = "4.Dc2: Klassische Variante"
+intro = "Weiß schützt sich vor Doppelbauern. Du tauschst trotzdem auf c3 und baust mit ...b6 auf."
+[variations.summary]
+why = "Der Läufer gegen Springer gibt dir Raum für ...Lb7 und ...d5."
+my_ideas = ["...c5 greift d4 an [%cal Gc7c5]", "...Sxc3 gewinnt Zeit [%cal Gd5c3]", "...Lb7 drückt auf g2 [%cal Gb7g2]"]
+opponent_ideas = ["Lxd8 tauscht Damen [%cal Rh4d8]", "e4 vertreibt den Sd5 [%cal Re3e4]"]
+continuation = "22...Nxd5: Damentausch folgt, ausgeglichen."
+
+[[variations]]
+id = "n-qc2-d5"
+file = "n-qc2-d5.pgn"
+group = "klass"
+title = "4.Dc2 d5: früher Zentrumsschlag"
+intro = "Du besetzt sofort das Zentrum und holst den Läufer auf der e-Linie ein."
+[variations.summary]
+why = "Mit ...c5 und ...g5 gewinnst du Raum im Zentrum."
+my_ideas = ["...Lxc3+ zerstört die Struktur [%cal Gb4c3]", "...Sxg3 tauscht den Läufer [%cal Ge4g3]", "...Sc6 entwickelt [%cal Gb8c6]"]
+opponent_ideas = ["Sxe4 dxe4 [%cal Rc3e4]", "Dxe4 [%cal Rc2e4]"]
+continuation = "18...Ne4: scharfes, offenes Spiel."
+
+[[variations]]
+id = "n-qc2-c5"
+file = "n-qc2-c5.pgn"
+group = "klass"
+title = "4.Dc2 c5"
+intro = "Du greifst d4 an und holst mit ...Lxc5 den Bauern zurück."
+[variations.summary]
+why = "Du lenkst Weiß aufs Zentrum, bevor er Raum gewinnt."
+my_ideas = ["...d5 öffnet das Zentrum [%cal Gd7d5]", "...Sb4 greift die Dame an [%cal Gc6b4]", "...Se4 [%cal Gf6e4]"]
+opponent_ideas = ["Sb5 [%cal Rc3b5]", "e4 [%cal Re2e4]"]
+continuation = "18...Nc6: ausgeglichen."
+
+[[variations]]
+id = "n-rub-d5"
+file = "n-rub-d5.pgn"
+group = "rub"
+title = "Rubinstein 4.e3: 5.Ld3 d5"
+intro = "Weiß entwickelt solide. Du schlägst im Zentrum mit ...d5 und ...c5 zu."
+[variations.summary]
+why = "Mit ...c5 und ...dxc4 gewinnst du Raum und Zentrum."
+my_ideas = ["...c4 gewinnt Raum [%cal Gc5c4]", "...Lg4 fesselt den Sf3 [%cal Gc8g4]", "...Se4 [%cal Gf6e4]"]
+opponent_ideas = ["La3 [%cal Rc1a3]", "Sg5 gegen h7 [%cal Rf3g5]"]
+continuation = "22...Re8: ausgeglichen."
+
+[[variations]]
+id = "n-rub-ne2"
+file = "n-rub-ne2.pgn"
+group = "rub"
+title = "Rubinstein 4.e3: 5.Se2"
+intro = "Weiß vermeidet Doppelbauern. Du baust das Zentrum mit ...d5 und ...c6 auf."
+[variations.summary]
+why = "...d5, ...Le7 und ...c6 geben dir ein solides Zentrum."
+my_ideas = ["...Sb6 [%cal Gd7b6]", "...Lg4 [%cal Gc8g4]", "...Se4 [%cal Gf6e4]"]
+opponent_ideas = ["Sh5 [%cal Rf4h5]", "Df3 [%cal Rd1f3]"]
+continuation = "20...Nbd7: ruhige Stellung."
+
+[[variations]]
+id = "n-e3-c5"
+file = "n-e3-c5.pgn"
+group = "rub"
+title = "4.e3 c5"
+intro = "Du greifst früh d4 an. Nach ...Lxc3+ hast du Raum und Zentrum."
+[variations.summary]
+why = "...Sc6 und ...e5 bringen dich schnell ins Zentrum."
+my_ideas = ["...e4 vertreibt den Ld3 [%cal Ge5e4]", "...Lf5 [%cal Gc8f5]", "...Te8 [%cal Gf8e8]"]
+opponent_ideas = ["Sc4 [%cal Rd2c4]", "e4 [%cal Re3e4]"]
+continuation = "18...O-O: ausgeglichen, Weiß hat Doppelbauern."
+
+[[variations]]
+id = "n-e3-b6"
+file = "n-e3-b6.pgn"
+group = "rub"
+title = "4.e3 b6"
+intro = "Du entwickelst den Läufer nach a6 oder b7 und tauschst auf c3."
+[variations.summary]
+why = "...Lxc3 und ...d5 lassen Weiß das Läuferpaar, du bist aktiv."
+my_ideas = ["...Lxc4 gewinnt den Bauern [%cal Ga6c4]", "...Sc6 [%cal Gb8c6]", "...Se4 [%cal Gf6e4]"]
+opponent_ideas = ["Sb5 [%cal Rc3b5]", "Da4+ [%cal Rd1a4]"]
+continuation = "14...d5: aktiv, das Zentrum gehört dir."
+
+[[variations]]
+id = "n-f3"
+file = "n-f3.pgn"
+group = "and"
+title = "4.f3: Kmoch-Variante"
+intro = "Weiß will mit e4 ein großes Zentrum. Du stoppst es mit ...d5 und ...c5."
+[variations.summary]
+why = "...c5 und ...Sc6 gegen d4 nehmen Weiß das Zentrum."
+my_ideas = ["...b6 gegen c5 [%cal Gb7b6]", "...Sbc6 [%cal Gb8c6]", "...Dxc5 [%cal Gc7c5]"]
+opponent_ideas = ["Lf4 gegen die Dame [%cal Re3f4]", "Sh3 [%cal Rg1h3]"]
+continuation = "22...Qc7: scharfes Spiel."
+
+[[variations]]
+id = "n-nf3-b6"
+file = "n-nf3-b6.pgn"
+group = "and"
+title = "4.Sf3 b6"
+intro = "Weiß entwickelt locker. Du fesselst, tauschst und stürmst mit ...g5."
+[variations.summary]
+why = "...g5 und ...Se4 fangen den Läufer ein."
+my_ideas = ["...Sxg3 tauscht den Läufer [%cal Ge4g3]", "...Sc6 [%cal Gb8c6]", "...De7 [%cal Gd8e7]"]
+opponent_ideas = ["Lxe4 fxe4 [%cal Rd3e4]", "Sxg5 [%cal Rf3g5]"]
+continuation = "22...f5: scharfes Spiel."
+
+[[variations]]
+id = "n-nf3-c5"
+file = "n-nf3-c5.pgn"
+group = "and"
+title = "4.Sf3 c5 5.g3"
+intro = "Weiß fianchettiert. Du schlägst im Zentrum und rochierst."
+[variations.summary]
+why = "...d5 und ...Sc6 geben dir freies Spiel."
+my_ideas = ["...Lxc3 [%cal Gb4c3]", "...Sxc3 [%cal Gd5c3]", "...Dc7 [%cal Gd8c7]"]
+opponent_ideas = ["Sxc6 [%cal Rd4c6]", "Lxd5 [%cal Rg2d5]"]
+continuation = "18...Nc6: Gleichgewicht."
+
+[[variations]]
+id = "n-bg5"
+file = "n-bg5.pgn"
+group = "and"
+title = "4.Lg5: Leningrader Variante"
+intro = "Weiß fesselt. Du fragst den Läufer und greifst d4 mit ...c5 an."
+[variations.summary]
+why = "...c5, ...d6 und ...e5 geben dir ein starkes Zentrum."
+my_ideas = ["...Sbd7 [%cal Gb8d7]", "...g5 vertreibt den Lh4 [%cal Gg7g5]", "...Lf5 [%cal Gc8f5]"]
+opponent_ideas = ["Ld3 [%cal Rf1d3]", "Sf3 [%cal Rg1f3]"]
+continuation = "16...e5: starkes Zentrum, Weiß hat Doppelbauern."
+
+[[variations]]
+id = "n-a3"
+file = "n-a3.pgn"
+group = "and"
+title = "Sämisch 4.a3"
+intro = "Weiß fragt den Läufer sofort. Du tauschst und bekommst Doppelbauern für Weiß."
+[variations.summary]
+why = "...c5, ...Sc6 und ...b6 greifen die Bauernschwächen an."
+my_ideas = ["...f5 [%cal Gf7f5]", "...Lb7 [%cal Gc8b7]", "...Sa5 greift c4 an [%cal Gc6a5]"]
+opponent_ideas = ["Sg3 [%cal Re2g3]", "Tb1 [%cal Ra1b1]"]
+continuation = "18...Ne8: wartet auf ...f5."
+

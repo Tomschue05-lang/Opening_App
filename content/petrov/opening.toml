@@ -1,0 +1,134 @@
+name = "Petrov's Defense"
+side = "black"
+description = "1.e4 e5 2.Sf3 Sf6: spiegelbildlicher Konter, nach 3.Sxe5 d6 holst du den Bauern e4 zurück."
+
+[[groups]]
+id = "klassisch"
+name = "Klassisch 3.Sxe5 d6 4.Sf3 Sxe4"
+description = "Du holst e4 zurück und baust mit ...d5 im Zentrum auf."
+
+[[groups]]
+id = "andere"
+name = "3.d4 und Cochrane-Gambit"
+description = "Weiß vermeidet die Hauptlinie: du hältst das Gleichgewicht."
+
+[[variations]]
+id = "kl-nc6"
+file = "kl-nc6.pgn"
+group = "klassisch"
+title = "5.d4 d5 6.Ld3 Sc6: Hauptlinie"
+intro = "Weiß greift mit c4 an: du stellst Sb4 und Lf5 dagegen."
+[variations.summary]
+why = "Dein Springer tauscht den Sc3, die Figuren stehen aktiv."
+my_ideas = ["...Lf5 hält c2 im Visier [%cal Gf5c2]", "...Te8 gegen die e-Linie [%cal Ge8e1]"]
+opponent_ideas = ["Te1 gegen Te8 [%cal Re1e8]", "Db3 greift b7 an [%cal Rd1b3]"]
+continuation = "14.cxd5 Dxd5: ausgeglichen."
+
+[[variations]]
+id = "kl-be7"
+file = "kl-be7.pgn"
+group = "klassisch"
+title = "6.Ld3 Le7 7.0-0 Lg4"
+intro = "Du fesselst den Sf3 und stützt e4 mit ...f5."
+[variations.summary]
+why = "Der Lg4 bremst Weißens Entwicklung, ...f5 sichert deinen Springer e4."
+my_ideas = ["...f5 stützt Se4 [%cal Gf5e4]", "...Lg4 fesselt Sf3 [%cal Gg4f3]"]
+opponent_ideas = ["Sbd2 tauscht den Se4 [%cal Rd2e4]", "Ld3 und Dc2 gegen h7 [%cal Rd3h7]"]
+continuation = "13.b4 a6: ausgeglichen."
+
+[[variations]]
+id = "kl-nc3"
+file = "kl-nc3.pgn"
+group = "klassisch"
+title = "5.Sc3 Sxc3 6.dxc3"
+intro = "Weiß tauscht die Damen aus der Eröffnung heraus und rochiert lang."
+[variations.summary]
+why = "Dein solides Spiel mit ...Sf6 und ...c5 gibt dir Gegenspiel am Damenflügel."
+my_ideas = ["...Da5 aktiviert die Dame [%cal Ga5a2]", "...Sf6 und ...Le6 [%cal Gf6e4]"]
+opponent_ideas = ["c4 tauscht die Damen [%cal Rd2a5]", "Ld3 zielt auf h7 [%cal Rd3h7]"]
+continuation = "13.c4 Dxd2 14.Sxd2 Tfe8: ausgeglichen."
+
+[[variations]]
+id = "kl-qe2"
+file = "kl-qe2.pgn"
+group = "klassisch"
+title = "5.De2 De7 6.d3 Sf6"
+intro = "Weiß stellt die Dame auf die e-Linie: du antwortest mit ...De7 und tauschst."
+[variations.summary]
+why = "Nach dem Damentausch hast du ein solides Endspiel mit starkem Springerspiel."
+my_ideas = ["...Sc7 und ...d5 [%cal Gc7d5]", "...Le7 deckt f6 [%cal Ge7f6]"]
+opponent_ideas = ["Se4 tauscht Springer [%cal Rc3e4]", "Lg5xf6 [%cal Rg5f6]"]
+continuation = "12.Se4 Sxe4 13.dxe4: ausgeglichen."
+
+[[variations]]
+id = "kl-c4"
+file = "kl-c4.pgn"
+group = "klassisch"
+title = "5.c4 Le7: scharfes Zentrum"
+intro = "Weiß baut ein großes Zentrum: du antwortest mit Druck auf e1 und g5."
+[variations.summary]
+why = "Der Lg5 und ...Te8+ zwingen Weiß, den König in der Mitte zu lassen."
+my_ideas = ["...Te8+ nutzt die e-Linie [%cal Ge8e1]", "...h6 deckt g5 [%cal Gh6g5]"]
+opponent_ideas = ["Lxg5 tauscht den Läufer [%cal Rc1g5]", "Dh5 droht [%cal Rh5g5]"]
+continuation = "11.Lxg5 Dxg5 12.Dxg5 hxg5: ausgeglichen."
+
+[[variations]]
+id = "kl-bd3"
+file = "kl-bd3.pgn"
+group = "klassisch"
+title = "5.Ld3 Sf6 6.0-0 Le7"
+intro = "Weiß setzt auf Entwicklung statt auf Tempo: du ziehst zurück und baust solide auf."
+[variations.summary]
+why = "Du hast die gleiche Struktur wie in der Hauptlinie und nur wenig Risiko."
+my_ideas = ["...Lg4 fesselt den Sf3 [%cal Gg4f3]", "...Sd7 deckt e5 [%cal Gd7e5]"]
+opponent_ideas = ["Sbd2 und Se1 [%cal Rb1d2]", "h3 jagt den Lg4 [%cal Rh2h3]"]
+continuation = "10.Sbd2: ausgeglichen."
+
+[[variations]]
+id = "kl-d3"
+file = "kl-d3.pgn"
+group = "klassisch"
+title = "5.d3 Sf6 6.d4 d5"
+intro = "Weiß zieht d3 und d4: du hältst mit ...d5 und ...Ld6 das Gleichgewicht."
+[variations.summary]
+why = "Du baust ein solides Zentrum und hast leichte Figurenspiele."
+my_ideas = ["...Tfe8 gegen die e-Linie [%cal Gf8e8]", "...Sd7 deckt e5 [%cal Gd7e5]"]
+opponent_ideas = ["Te1 und Lh4 [%cal Rf1e1]", "h3 gegen den Lg4 [%cal Rh2h3]"]
+continuation = "13.Tfe1 Tfe8: ausgeglichen."
+
+[[variations]]
+id = "d4-nxe4"
+file = "d4-nxe4.pgn"
+group = "andere"
+title = "3.d4 Sxe4 4.Ld3 d5"
+intro = "Weiß spielt im Zentrum: du hältst e4 mit ...d5 und tauschst die Springer."
+[variations.summary]
+why = "Nach dem Tausch auf d7 hast du gutes Figurenspiel und eine solide Struktur."
+my_ideas = ["...Lg4 oder ...Te8 [%cal Gd7g4]", "...Dc7 nutzt die c-Linie [%cal Gd8c7]"]
+opponent_ideas = ["Dh5 greift an [%cal Rd1h5]"]
+continuation = "12.Dh5 g6 13.Dxd5 Dc7: ausgeglichen."
+
+[[variations]]
+id = "d4-exd4"
+file = "d4-exd4.pgn"
+group = "andere"
+title = "3.d4 exd4 4.e5 Se4"
+intro = "Weiß gewinnt den Bauern zurück: du entwickelst schnell."
+[variations.summary]
+why = "Deine Figuren stehen aktiv, Weiß hat keine Mehrbauern."
+my_ideas = ["...Sf5 und ...Ld6 [%cal Gf5d4]", "...Dxe4 tauscht die Damen [%cal Ge7e4]"]
+opponent_ideas = ["Lg5 fesselt [%cal Rc1g5]", "Dxe7 tauscht die Damen [%cal Re4e7]"]
+continuation = "12.Te1 Dxe4 13.Sxe4: ausgeglichen."
+
+[[variations]]
+id = "cochrane"
+file = "cochrane.pgn"
+group = "andere"
+title = "Cochrane-Gambit 4.Sxf7"
+intro = "Weiß opfert einen Springer für zwei Bauern: du nimmst an und baust einen sicheren König."
+[variations.summary]
+why = "Du hast eine Figur mehr und Weiß hat nur Zentrum und Angriff."
+my_ideas = ["...Kxe6 und ...Sd5 [%cal Gf6d5]", "...Dd7 stützt den König [%cal Gd8d7]"]
+opponent_ideas = ["Dd5+ [%cal Rd1d5]", "Lg5 [%cal Rc1g5]"]
+continuation = "9.0-0: Schwarz hat eine Figur für zwei Bauern."
+

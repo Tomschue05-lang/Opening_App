@@ -178,3 +178,27 @@ why = "Da4+ holt den Bauern c6: Du hast einen Bauern mehr."
 my_ideas = ["Sf3 und e3 [%cal Gg1f3]", "d5 jagt den Sc6 [%cal Gd4d5]"]
 opponent_ideas = ["...e5 öffnet [%cal Re7e5]", "...Db6 gegen b2 [%cal Rd8b6]"]
 continuation = "6...e5 7.d5: Weiß hat einen Bauern mehr."
+
+[[variations]]
+id = "qga-nf3"
+file = "qga-nf3.pgn"
+group = "qga"
+title = "Angenommen 3.Sf3 Sf6 4.e3"
+intro = "Du holst den Bauern c4 zurück und baust am Damenflügel auf."
+[variations.summary]
+why = "Der Läufer c4 und der Springer c3 lassen Schwarz kaum Raum zum Gegenspiel."
+my_ideas = ["Lb3 zielt auf e6 [%cal Gb3e6]", "e4 und d5 erobern das Zentrum [%cal Ge3e4]"]
+opponent_ideas = ["...cxd4 und ...Ld6 [%cal Rc5d4]", "...b4 vertreibt den Sc3 [%cal Rb5b4]"]
+continuation = "11.Bd2 Be7 12.Rac1: Weiß hat mehr Raum."
+
+[[variations]]
+id = "qgd-orth"
+file = "qgd-orth.pgn"
+group = "qgd"
+title = "Orthodox 4.Lg5 Le7 5.e3"
+intro = "Du fesselst den Sf6 und baust solide auf, ohne Raum abzugeben."
+[variations.summary]
+why = "Nach dem Abtausch auf e7 bleibt dir der Raumvorteil im Zentrum."
+my_ideas = ["Dc2 und Tfd1 [%cal Gd1c2]", "dxe5 oder e4 öffnet das Zentrum [%cal Gd4e5]"]
+opponent_ideas = ["...exd4 und ...Sf6 [%cal Re5d4]", "...Sb6 vertreibt den Lc4 [%cal Rd7b6]"]
+continuation = "13.Qc2 exd4 14.exd4: Weiß hat Raum, Schwarz solide Stellung."

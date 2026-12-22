@@ -1,0 +1,169 @@
+name = "Modern Defense"
+side = "black"
+description = "1.e4 g6: Schwarz lässt Weiß das Zentrum aufbauen und greift es mit Läufer und Hebeln an."
+stats_from = "1.e4 g6"
+
+[[groups]]
+id = "be3"
+name = "150-Angriff 4.Le3"
+description = "Le3, Dd2, f3 und Lh6: Weiß greift am Königsflügel an"
+
+[[groups]]
+id = "f4"
+name = "Österreichischer Angriff 4.f4"
+description = "Das große Zentrum: du greifst es mit ...c5 an"
+
+[[groups]]
+id = "sf3"
+name = "Klassisch 4.Sf3"
+description = "Ruhige Entwicklung, Kampf um e5 und c5"
+
+[[groups]]
+id = "and"
+name = "Andere Aufbauten"
+description = "3.Sf3, 3.c3, 3.c4 und der Fianchetto-Aufbau"
+
+[[variations]]
+id = "be3-a6"
+file = "be3-a6.pgn"
+group = "be3"
+title = "4.Le3 a6: ...b5-Plan"
+intro = "Weiß baut das 150-Angriff-System auf, du gewinnst mit ...a6 und ...b5 Raum."
+[variations.summary]
+why = "Der Damenflügel-Raum kostet Weiß die Angriffszeit."
+my_ideas = ["...Lb7 drückt auf e4 [%cal Gb7e4]", "...c5 sprengt das Zentrum [%cal Gc7c5]"]
+opponent_ideas = ["Dd2 und Lh6 gegen g7 [%cal Rd2h6]"]
+continuation = "9.O-O-O: scharf, beide Seiten greifen an."
+
+[[variations]]
+id = "be3-c6"
+file = "be3-c6.pgn"
+group = "be3"
+title = "4.Le3 c6: ...b5"
+intro = "Mit ...c6 und ...b5 stützt du das Zentrum und lässt ...Lh6 zu."
+[variations.summary]
+why = "Der Läuferabtausch auf g7 nimmt Weiß den Angriffstrumpf."
+my_ideas = ["...Lxh6 tauscht den Angreifer [%cal Gg7h6]", "...e5 oder ...c5 hebelt [%cal Ge7e5]"]
+opponent_ideas = ["Dd2 und h4-h5 [%cal Rd2h6]"]
+continuation = "9.Lxg7 Kxg7 10.O-O-O: Weiß hat mehr Raum, du bist solide."
+
+[[variations]]
+id = "be3-nf6"
+file = "be3-nf6.pgn"
+group = "be3"
+title = "4.Le3 Sf6: Dd2 und f3"
+intro = "Weiß errichtet das volle Zentrum, du rochierst und spielst ...c6."
+[variations.summary]
+why = "Schnell rochieren und ...c6 stützt ...d5."
+my_ideas = ["...c6 und ...d5 [%cal Gc6d5]", "...Lg7 bleibt auf der langen Diagonale [%cal Gg7b2]"]
+opponent_ideas = ["Lh6 tauscht deinen Läufer [%cal Rd2h6]"]
+continuation = "7.Lh6 Lxh6 8.Dxh6 Se8: ausgeglichen."
+
+[[variations]]
+id = "f4-nf6"
+file = "f4-nf6.pgn"
+group = "f4"
+title = "4.f4 Sf6 5.Sf3 O-O"
+intro = "Weiß baut das große Zentrum, du spielst ...Sf6, ...O-O und ...c5."
+[variations.summary]
+why = "...c5 greift d4 an, bevor Weiß e5 spielt."
+my_ideas = ["...e6 oder ...b5 [%cal Ge7e6]", "...Lg4 fesselt den Sf3 [%cal Gg4f3]"]
+opponent_ideas = ["e5 vertreibt den Sf6 [%cal Re4e5]"]
+continuation = "9.Dd3 oder Lb5: ausgeglichen."
+
+[[variations]]
+id = "f4-a6"
+file = "f4-a6.pgn"
+group = "f4"
+title = "4.f4 a6 5.Sf3 b5"
+intro = "Gegen den Österreichischen Angriff kommt ...a6 und ...b5 mit Raum am Damenflügel."
+[variations.summary]
+why = "...Lb7 drückt auf e4, bevor Weiß e5 spielen kann."
+my_ideas = ["...Lb7 gegen e4 [%cal Gb7e4]", "...Sd7 und ...c5 [%cal Gd7b6]"]
+opponent_ideas = ["e5 vertreibt deine Figuren [%cal Re4e5]"]
+continuation = "8.Dd3 oder Se1: unklares Spiel."
+
+[[variations]]
+id = "sf3-nf6"
+file = "sf3-nf6.pgn"
+group = "sf3"
+title = "4.Sf3 Sf6 5.Le2 O-O"
+intro = "Klassisch: Rochade, ...Lg4 und ...Sc6, dann ...e5."
+[variations.summary]
+why = "...Lg4 und ...Sc6 erhöhen den Druck auf d4."
+my_ideas = ["...exd4 öffnet das Zentrum [%cal Ge5d4]", "...Lg4 fesselt Sf3 [%cal Gg4f3]"]
+opponent_ideas = ["d5 oder dxe5 klärt das Zentrum [%cal Rd4d5]"]
+continuation = "9.dxe5 dxe5 10.h3: ausgeglichen."
+
+[[variations]]
+id = "sf3-a6"
+file = "sf3-a6.pgn"
+group = "sf3"
+title = "4.Sf3 a6 5.a4"
+intro = "...a6 verhindert Sb5, dann ...Sf6 und ...O-O."
+[variations.summary]
+why = "...a6 und ...b6 bringen den Läufer auf die Diagonale."
+my_ideas = ["...b6 und ...Lb7 [%cal Gc8b7]", "...e5 oder ...c5 [%cal Ge7e5]"]
+opponent_ideas = ["Sb5 ist nach ...a6 verhindert [%cal Rc3b5]"]
+continuation = "8.Te1 Lb7: ausgeglichen."
+
+[[variations]]
+id = "sf3-c6"
+file = "sf3-c6.pgn"
+group = "sf3"
+title = "4.Sf3 c6 5.Le2"
+intro = "...c6 stützt d5 und e5, dann ...Sd7 und ...e5."
+[variations.summary]
+why = "...c6 und ...Sd7 bereiten ...e5 ohne Schwächen vor."
+my_ideas = ["...exd4 öffnet das Zentrum [%cal Ge5d4]", "...Dc7 [%cal Gd8c7]"]
+opponent_ideas = ["Te1 drückt auf e5 [%cal Re1e5]"]
+continuation = "8.Te1 Sgf6: Spiel wie im Pirc."
+
+[[variations]]
+id = "bc4"
+file = "bc4.pgn"
+group = "and"
+title = "3.Sf3 d6 4.Lc4"
+intro = "Weiß zielt mit Lc4 auf f7, du rochierst und stellst ...c6 dagegen."
+[variations.summary]
+why = "...c6 und ...b5 jagen den Läufer weg."
+my_ideas = ["...c6 und ...b5 [%cal Gc6b5]", "...Sf6 greift e4 an [%cal Gf6e4]"]
+opponent_ideas = ["e5 vertreibt den Sf6 [%cal Re4e5]"]
+continuation = "8.Lb3 a5: ausgeglichen, Weiß hat mehr Raum."
+
+[[variations]]
+id = "c3"
+file = "c3.pgn"
+group = "and"
+title = "3.Sf3 d6 4.c3"
+intro = "Weiß baut ruhig mit c3 und Ld3, du entwickelst und hebelst mit ...e5."
+[variations.summary]
+why = "...Sc6 und ...e5 kontern das ruhige Zentrum."
+my_ideas = ["...exd4 [%cal Ge5d4]", "...Sc6 drückt auf d4 [%cal Gc6d4]"]
+opponent_ideas = ["Te1 drückt auf e5 [%cal Re1e5]"]
+continuation = "8.Sbd2 e5 oder 8...Lg4: ausgeglichen."
+
+[[variations]]
+id = "c4"
+file = "c4.pgn"
+group = "and"
+title = "3.c4 d6 4.Sc3 Sf6"
+intro = "Mit c4 baut Weiß ein breites Zentrum, du antwortest wie im Königsindischen mit ...e5."
+[variations.summary]
+why = "...e5 und ...Sc6 setzen auf Königsindisch-Strukturen."
+my_ideas = ["...f5 am Königsflügel [%cal Gf7f5]", "...Sg6 [%cal Ge7g6]"]
+opponent_ideas = ["c5 und Sd5 am Damenflügel [%cal Rc4c5]"]
+continuation = "9.Le3 f5: Königsindisch."
+
+[[variations]]
+id = "g3"
+file = "g3.pgn"
+group = "and"
+title = "4.g3 Sf6 5.Lg2"
+intro = "Weiß fianchettiert wie ein Königsindisch mit Farbtausch, du spielst ...e5."
+[variations.summary]
+why = "...e5 und ...c6 geben dir ein solides Zentrum."
+my_ideas = ["...exd4 [%cal Ge5d4]", "...Sbd7 [%cal Gb8d7]"]
+opponent_ideas = ["f4 greift an [%cal Rf2f4]"]
+continuation = "8.h3 Se8: Spiel um das Zentrum."
+

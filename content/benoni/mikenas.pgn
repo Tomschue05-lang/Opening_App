@@ -1,0 +1,26 @@
+[Event "Modern Benoni: Mikenas 8.e5"]
+[Result "*"]
+
+1. d4
+1... Nf6 { Flexibel: kein Bauer im Zentrum, erst entwickeln. [%hint Entwickle den Königsspringer.] }
+2. c4
+2... c5 { Du greifst d4 an und drohst d5 zu erzwingen. [%cal Gc5d4] [%hint Greif d4 mit dem c-Bauern an.] }
+3. d5
+3... e6 { Du öffnest die e-Linie gegen den Bauern d5. [%cal Ge6d5] [%hint Hebel gegen d5 mit dem e-Bauern.] }
+4. Nc3
+4... exd5 { Du öffnest die e-Linie. [%cal Ge6d5] [%hint Schlag auf d5.] }
+5. cxd5
+5... d6 { Du stützt dich auf die Struktur: Weiß hat Raum, du hast offene Linien. [%cal Gd7d6] [%hint Der d-Bauer ein Feld.] }
+6. e4
+6... g6 { Fianchetto: Der Läufer wird dein bester Spieler. [%cal Gf8g7] [%hint Bereite das Fianchetto vor.] }
+7. f4
+7... Bg7 { Der Läufer zielt auf c3 und e5. [%cal Gg7c3] [%hint Läufer auf die lange Diagonale.] }
+8. e5
+8... dxe5 { Du nimmst den Bauern, Weiß hat jetzt keinen Mittelbauern mehr. [%cal Gd6e5] [%hint Schlag auf e5.] }
+9. fxe5
+9... Nfd7 { Der Springer greift e5 an. [%cal Gd7e5] [%hint Greif e5 mit dem Springer an.] }
+10. e6
+10... fxe6 { Du schlägst den Bauern ab. [%cal Gf7e6] [%hint Schlag auf e6.] }
+11. dxe6
+11... Ne5 { Starkes Feld für den Springer, e6 ist schwach. [%csl Ye5] [%cal Ge5c4] [%hint Springer nach e5.] }
+*

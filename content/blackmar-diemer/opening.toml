@@ -1,0 +1,168 @@
+name = "Blackmar-Diemer Gambit"
+side = "white"
+description = "1.d4 d5 2.e4: Ein Bauer für schnelle Entwicklung, offene f-Linie und Angriff auf den schwarzen König."
+stats_from = "1.d4 d5 2.e4 dxe4 3.Nc3 Nf6 4.f3"   # Statistik ab dem Gambitzug
+
+[[groups]]
+id = "klassisch"
+name = "Angenommen 4...exf3 5.Sxf3: Lg4 und e6"
+description = "Schwarz entwickelt sich klassisch"
+
+[[groups]]
+id = "fianchetto"
+name = "Angenommen 4...exf3 5.Sxf3: g6 und Lf5"
+description = "Schwarz fianchettiert oder aktiviert den Läufer"
+
+[[groups]]
+id = "gegenspiel"
+name = "Abgelehnt und Gegenspiel"
+description = "Schwarz weicht mit ...Lf5, ...c6 oder ...e5 aus"
+
+[[groups]]
+id = "andere"
+name = "Schwarz lehnt früh ab: 2...e6 und 2...c6"
+description = "Du spielst Sc3 und wechselst in bekannte Strukturen"
+
+[[variations]]
+id = "teichmann"
+file = "teichmann.pgn"
+group = "klassisch"
+title = "Teichmann-Verteidigung 5...Lg4"
+intro = "Nach dem Läufertausch auf f3 rochierst du lang und stürmst mit g4-g5."
+[variations.summary]
+why = "Lange Rochade und g4-g5 treiben Schwarz zurück, bevor sein Bauernvorteil zählt."
+my_ideas = ["Sd5 greift e7 an [%cal Gd5e7]", "Lf1-d3 zielt auf h7 [%cal Gf1d3]", "Df3 drückt auf f7 [%cal Gf3f7]"]
+opponent_ideas = ["...Lxg5 nimmt den Bauern [%cal Re7g5]"]
+continuation = "12...cxd5 13.Ld3: aktive Figuren für den Bauern."
+
+[[variations]]
+id = "euwe"
+file = "euwe.pgn"
+group = "klassisch"
+title = "Euwe-Verteidigung 5...e6"
+intro = "Lg5 fesselt den Springer f6, Ld3 und Dh4 zielen auf den König."
+[variations.summary]
+why = "Schnelle Entwicklung und Lg5 geben dir Druck auf f6 und h7."
+my_ideas = ["Dh4 gegen den Springer f6 [%cal Ge1h4]", "Ld3 zielt auf h7 [%cal Gd3h7]", "Lxf6 zerstört die Deckung [%cal Gg5f6]"]
+opponent_ideas = ["...c5 greift d4 an [%cal Rc7c5]", "...Sd5 tauscht Figuren [%cal Rf6d5]"]
+continuation = "9...c5 10.Lxf6: Druck gegen den schwarzen König."
+
+[[variations]]
+id = "studier"
+file = "studier.pgn"
+group = "fianchetto"
+title = "Bogoljubow-Verteidigung 5...g6, Studier-Angriff"
+intro = "Lc4, kurze Rochade und De1-h4 gegen den fianchettierten König."
+[variations.summary]
+why = "Schwarz rochiert in dein Feuer: De1-h4 und Lc4 zielen auf den Königsflügel."
+my_ideas = ["Dh4 zielt auf h7 [%cal Gh4h7]", "Lc4 drückt auf f7 [%cal Gc4f7]", "Sf3 und d4 halten das Zentrum [%cal Gf3e5]"]
+opponent_ideas = ["...Sxd4 gewinnt den Bauern [%cal Rc6d4]", "...Lg4 fesselt den Sf3 [%cal Rc8g4]"]
+continuation = "9...Lg4 10.Lg5: Entwicklungsvorsprung gegen den König."
+
+[[variations]]
+id = "bogoljubow-lf4"
+file = "bogoljubow-lf4.pgn"
+group = "fianchetto"
+title = "Bogoljubow-Verteidigung 5...g6, Lf4"
+intro = "Lf4, Dd2 und lange Rochade: ein ruhigerer Aufbau gegen g6."
+[variations.summary]
+why = "Lf4 und Dd2 bereiten die lange Rochade und einen Bauernsturm vor."
+my_ideas = ["h4-h5 öffnet die h-Linie [%cal Gh2h4]", "Lh6 tauscht den Fianchetto-Läufer [%cal Gf4h6]", "Le5 gegen Lg7 [%cal Gf4e5]"]
+opponent_ideas = ["...c5 greift d4 an [%cal Rc7c5]", "...Sc6 drückt auf d4 [%cal Rb8c6]"]
+continuation = "8...c5 9.dxc5: Zentrum öffnen, Entwicklung nutzen."
+
+[[variations]]
+id = "gunderam"
+file = "gunderam.pgn"
+group = "fianchetto"
+title = "Gunderam-Verteidigung 5...Lf5"
+intro = "Se5 und g4 jagen den Läufer, h4-h5 gewinnt weiteren Raum."
+[variations.summary]
+why = "Schwarz zieht den Läufer früh heraus: g4 und h4-h5 gewinnen Tempi."
+my_ideas = ["g4 vertreibt den Läufer [%cal Gg4g5]", "Dd3 zielt auf h7 [%cal Gd3h7]", "Sg6 klemmt den Läufer ein [%cal Ge5g6]"]
+opponent_ideas = ["...Sc6 greift d4 an [%cal Rb8c6]", "...Sbd7 greift e5 an [%cal Rb8d7]"]
+continuation = "10.Ld3 Lxd3 11.Dxd3: du hast Raum am Königsflügel."
+
+[[variations]]
+id = "ziegler"
+file = "ziegler.pgn"
+group = "klassisch"
+title = "Ziegler-Verteidigung 5...c6"
+intro = "Lc4 und Le3 entwickeln ruhig, h3 und Dxf3 setzen auf f7."
+[variations.summary]
+why = "Schnelle Entwicklung vor dem Rückgewinn des Läufers zahlt sich aus."
+my_ideas = ["Df3 drückt auf f7 [%cal Gf3f7]", "Lc4 zielt auf f7 [%cal Gc4f7]", "Tad1 und d5 öffnen das Zentrum [%cal Gd4d5]"]
+opponent_ideas = ["...Dc7 [%cal Rd8c7]"]
+continuation = "10...Dc7 11.Tad1: Du hast Entwicklungsvorsprung."
+
+[[variations]]
+id = "vienna"
+file = "vienna.pgn"
+group = "gegenspiel"
+title = "Vienna-Verteidigung 4...Lf5"
+intro = "g4 jagt den Läufer, g5 vertreibt den Springer, dann fällt e4."
+[variations.summary]
+why = "Mit g4-g5 gewinnst du Tempi und holst den Bauern zurück."
+my_ideas = ["Le3-g5 nutzt die offene Diagonale [%cal Ge3g5]", "Ld3 gegen den Läufer g6 [%cal Gf1d3]"]
+opponent_ideas = ["...Lb4 fesselt den Sc3 [%cal Rf8b4]"]
+continuation = "9...Lb4 10.Ld3: Raumvorteil, Schwarz hat keine Rochade."
+
+[[variations]]
+id = "okelly"
+file = "okelly.pgn"
+group = "gegenspiel"
+title = "O'Kelly-Verteidigung 4...c6"
+intro = "Lc4 entwickelt, fxe4 holt den Bauern zurück."
+[variations.summary]
+why = "Du holst den Bauern zurück und hast die bessere Entwicklung."
+my_ideas = ["Lc4 zielt auf f7 [%cal Gc4f7]", "Dd3 gegen den Springer e4 [%cal Gd1d3]", "Le3 stützt d4 [%cal Gc1e3]"]
+opponent_ideas = ["...Ld6 [%cal Rf8d6]"]
+continuation = "9...Ld6 10.Le3: Entwicklungsvorsprung."
+
+[[variations]]
+id = "lemberger"
+file = "lemberger.pgn"
+group = "gegenspiel"
+title = "Lemberger-Gegengambit 3...e5"
+intro = "dxe5 tauscht die Damen, Schwarz verliert die Rochade."
+[variations.summary]
+why = "Nach dem Damentausch bleibt der schwarze König in der Mitte."
+my_ideas = ["Sd5 greift c7 an [%cal Ge4d6]", "Lf4 aktiviert den Läufer [%cal Gf4e5]"]
+opponent_ideas = ["...Sf6 aktiviert [%cal Rg8f6]"]
+continuation = "9...Sf6: ausgeglichenes Endspiel."
+
+[[variations]]
+id = "bogoljubow-ne5"
+file = "bogoljubow-ne5.pgn"
+group = "fianchetto"
+title = "Bogoljubow-Verteidigung, Nimzowitsch-Angriff 7.Se5"
+intro = "Se5 blockiert den Lg7, Lf4 und Sxc6 zerstören die Bauern."
+[variations.summary]
+why = "Se5 sperrt die Diagonale des Fianchetto-Läufers."
+my_ideas = ["Lf4 aktiviert den Läufer [%cal Gf4e5]", "Dd2 und Tae1 [%cal Gd1d2]"]
+opponent_ideas = ["...Sd5 [%cal Rf6d5]"]
+continuation = "10...Sd5 11.Lg3: ein Bauer für Entwicklung."
+
+[[variations]]
+id = "franzoesisch"
+file = "franzoesisch.pgn"
+group = "andere"
+title = "2...e6 3.Sc3: Französisch-Struktur"
+intro = "Nach 3...Sf6 4.e5 spielst du eine Vorstoßvariante mit f4."
+[variations.summary]
+why = "Du gehst in eine Französisch-Vorstoßstruktur mit Raumvorteil."
+my_ideas = ["f4 stützt e5 [%cal Gf4e5]", "Ld3 [%cal Gf1d3]"]
+opponent_ideas = ["...cxd4 gegen d4 [%cal Rc5d4]"]
+continuation = "7...cxd4 8.Sxd4: Raumvorteil."
+
+[[variations]]
+id = "caro"
+file = "caro.pgn"
+group = "andere"
+title = "2...c6 3.Sc3: Caro-Kann-Struktur"
+intro = "Nach 3...dxe4 4.Sxe4 Lf5 vertreibst du den Läufer mit Sg3 und h4."
+[variations.summary]
+why = "h4-h5 gewinnt Raum und Tempi gegen den Läufer."
+my_ideas = ["Dd3 zielt auf h7 [%cal Gd3h7]", "Le3 [%cal Gc1e3]"]
+opponent_ideas = ["...Sgf6 [%cal Rg8f6]"]
+continuation = "10...Sgf6: klassisches Caro-Kann mit Raumvorteil."

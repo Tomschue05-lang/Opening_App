@@ -1,0 +1,133 @@
+name = "Four Knights Game"
+side = "white"
+description = "1.e4 e5 2.Sf3 Sc6 3.Sc3 Sf6: Beide Seiten entwickeln solide, Weiß wählt zwischen Spanisch, Schottisch und Italienisch."
+
+[[groups]]
+id = "spanisch"
+name = "Spanisch 4.Lb5 Lb4"
+description = "Doppelspanisch mit Lg5 und d4"
+
+[[groups]]
+id = "rubinstein"
+name = "Rubinstein 4.Lb5 Sd4"
+description = "Der schärfste Gegenzug auf 4.Lb5"
+
+[[groups]]
+id = "schottisch"
+name = "Schottisch 4.d4"
+description = "Zentrum öffnen, Schwarz bekommt Doppelbauern"
+
+[[groups]]
+id = "italienisch"
+name = "Italienisch 4.Lc4"
+description = "Selten, aber mit Fallen"
+
+[[variations]]
+id = "double-spanish"
+file = "double-spanish.pgn"
+group = "spanisch"
+title = "Doppelspanisch: Lg5 und d4"
+intro = "Ruhig mit d3 und Lg5, dann d4 im Zentrum."
+quiz = "Welchen Springer fesselt dein Lg5? [%cal Gg5f6]"
+[variations.summary]
+why = "Lg5 und d4 nutzen das Läuferpaar gegen den schwarzen Springerzug."
+my_ideas = ["Lg5 fesselt den Sf6 [%cal Gg5f6]", "e5 vertreibt den Sf6 [%cal Ge4e5]"]
+opponent_ideas = ["...Se6 greift d4 an [%cal Rd8e6]"]
+continuation = "10.d4: Weiß hat leicht mehr Raum."
+
+[[variations]]
+id = "janowski"
+file = "janowski.pgn"
+group = "spanisch"
+title = "Doppelspanisch: Janowski-Variante"
+intro = "Nach dem Läufertausch auf c3 kommt Te1 und d4."
+[variations.summary]
+why = "Weiß hat das Läuferpaar und baut ein starkes Zentrum."
+my_ideas = ["e5 nimmt Raum [%cal Ge4e5]", "Sg5 gegen h7 [%cal Gf3g5]"]
+opponent_ideas = ["...Lg4 fesselt den Sf3 [%cal Rc8g4]"]
+continuation = "9...Sg6 10.Lf1: Weiß hat das Läuferpaar."
+
+[[variations]]
+id = "nimzowitsch"
+file = "nimzowitsch.pgn"
+group = "spanisch"
+title = "Doppelspanisch: Nimzowitsch 6.Lxc6"
+intro = "Du tauschst auf c6 und gewinnst den Bauern e5, Schwarz bekommt Aktivität."
+[variations.summary]
+why = "Schwarz hat Doppelbauern, dafür aber offene Linien für seine Figuren."
+my_ideas = ["Df3 gegen c6 [%cal Gf3c6]", "Lf4 gegen d6 [%cal Gc1f4]"]
+opponent_ideas = ["...Lg4 greift die Dame an [%cal Rc8g4]"]
+continuation = "10...Sd6 11.Lf4: ausgeglichen."
+
+[[variations]]
+id = "rubinstein-marshall"
+file = "rubinstein-marshall.pgn"
+group = "rubinstein"
+title = "Rubinstein: Nxe5 mit Nd3"
+intro = "Nach Lc5 schlägst du auf e5 und vertreibst den Lb6 mit e5."
+[variations.summary]
+why = "Nxe5 funktioniert, weil Schwarz Lxf2+ nicht stark spielen kann."
+my_ideas = ["Sd5 stört den Lb6 [%cal Gd5b6]", "exd6 öffnet [%cal Ge5d6]"]
+opponent_ideas = ["...dxe5 öffnet die Linie [%cal Rd6e5]"]
+continuation = "9...d6 10.exd6: Weiß hat einen Bauern mehr."
+
+[[variations]]
+id = "rubinstein-c6"
+file = "rubinstein-c6.pgn"
+group = "rubinstein"
+title = "Rubinstein: 5.La4 c6"
+intro = "Schwarz stützt d4 mit c6, du nimmst e5 und baust mit d3 auf."
+[variations.summary]
+why = "Der Bauer e5 ist nur scheinbar gedeckt, Weiß gewinnt ihn."
+my_ideas = ["Lb3 zielt auf f7 [%cal Ga4b3]", "Sxd4 tauscht [%cal Gf3d4]"]
+opponent_ideas = ["...b5 vertreibt den Läufer [%cal Rb7b5]", "...Sxf3+ gxf3 [%cal Rd4f3]"]
+continuation = "8...Sxf3+ 9.gxf3: Weiß hat das Läuferpaar."
+
+[[variations]]
+id = "rubinstein-nxd4"
+file = "rubinstein-nxd4.pgn"
+group = "rubinstein"
+title = "Rubinstein: 5.Sxd4 und e5"
+intro = "Du tauschst den Sd4, spielst e5 und gehst ins Endspiel."
+[variations.summary]
+why = "Nach dem Damentausch hat Weiß das Läuferpaar und eine gesunde Struktur."
+my_ideas = ["Lf3 zielt auf b7 [%cal Ge2f3]", "0-0 und Te1 [%cal Gh1f1]"]
+opponent_ideas = ["...Lg4 und ...d6 [%cal Rc8g4]"]
+continuation = "10...d6 11.Lf3: ausgeglichenes Endspiel."
+
+[[variations]]
+id = "scotch-mieses"
+file = "scotch-mieses.pgn"
+group = "schottisch"
+title = "Schottisch: Hauptlinie 12.Tae1"
+intro = "Du öffnest das Zentrum, tauschst auf c6 und baust Druck auf f6 auf."
+quiz = "Wohin geht dein Läufer für Druck auf den Sf6? [%cal Gg5f6]"
+[variations.summary]
+why = "Schwarz hat Doppelbauern, du hast aktive Figuren."
+my_ideas = ["Lxf6 und Dxf6 [%cal Gg5f6]", "Te1 auf der e-Linie [%cal Ge1e7]", "Ld3 gegen h7 [%cal Gd3h7]"]
+opponent_ideas = ["...h6 fragt den Lg5 [%cal Rh7h6]"]
+continuation = "12...Te8 13.Sa4: Weiß hat leicht mehr Raum."
+
+[[variations]]
+id = "scotch-na4"
+file = "scotch-na4.pgn"
+group = "schottisch"
+title = "Schottisch: 11.Sa4 h6 12.Lh4"
+intro = "Sa4 greift c5 an, Lh4 hält die Fesselung."
+[variations.summary]
+why = "Sa4 lenkt von der Verteidigung ab, Lh4 hält den Druck."
+my_ideas = ["Sc5 greift an [%cal Ga4c5]", "Lh4 hält die Fesselung [%cal Gh4f6]", "Df3 gegen f6 [%cal Gd1f3]"]
+opponent_ideas = ["...Sd7 tauscht [%cal Rf6d7]"]
+continuation = "12...Te8 13.c4: Weiß hat leicht mehr Raum."
+
+[[variations]]
+id = "italian"
+file = "italian.pgn"
+group = "italienisch"
+title = "Italienisch: 4...Sxe4 5.Sxe4 d5"
+intro = "Schwarz opfert einen Springer für zwei Bauern, den Gewinn behält Weiß."
+[variations.summary]
+why = "Nach Ld3 gewinnst du den Springer zurück und hast Mehrmaterial."
+my_ideas = ["d4 öffnet [%cal Gd2d4]", "Lxc6+ [%cal Ge4c6]"]
+opponent_ideas = ["...Dh4 greift an [%cal Rd8h4]"]
+continuation = "8...O-O 9.d4: Weiß steht leicht besser."

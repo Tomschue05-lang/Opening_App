@@ -1,0 +1,133 @@
+name = "Closed Sicilian"
+side = "white"
+description = "1.e4 c5 2.Sc3: Weiß verzichtet auf d4 und baut mit g3, Lg2, d3 und f4 eine ruhige, aber gefährliche Angriffsstellung auf."
+
+[[groups]]
+id = "sc6"
+name = "2...Sc6"
+description = "Die häufigste Antwort, Schwarz entwickelt den Damenspringer"
+
+[[groups]]
+id = "andere"
+name = "Andere Antworten"
+description = "2...d6, 2...e6, 2...a6, 2...g6, 2...Sf6"
+
+[[variations]]
+id = "sc6-g6-f4"
+file = "sc6-g6-f4.pgn"
+group = "sc6"
+title = "2...Sc6 3.g3 g6 mit f4"
+intro = "Schwarz fianchettiert den Läufer, du baust mit f4 auf."
+[variations.summary]
+why = "Mit f4 und Sf3 baust du einen Königsangriff statt Zentrumsspannung."
+my_ideas = ["f5 als Hebel [%cal Gf4f5]", "Dd2 und Tad1 [%cal Gd1d2]", "Lh6 tauscht den Läufer [%cal Ge3h6]"]
+opponent_ideas = ["...f5 [%cal Rf7f5]", "...d5 [%cal Rd6d5]"]
+continuation = "9.Le3: Weiß hat eine solide Angriffsstellung."
+
+[[variations]]
+id = "sc6-g6-be3"
+file = "sc6-g6-be3.pgn"
+group = "sc6"
+title = "2...Sc6 3.g3 g6 mit Le3"
+intro = "Schwarz fianchettiert, du setzt auf Le3 und Dd2."
+[variations.summary]
+why = "Le3 und Dd2 geben dir ein stabiles Zentrum und Druck auf h6."
+my_ideas = ["Lh6 tauscht den Läufer [%cal Ge3h6]", "f4 als Hebel [%cal Gf2f4]", "Sd5 als Vorposten [%cal Gc3d5]"]
+opponent_ideas = ["...b4 vertreibt Sc3 [%cal Rb5b4]", "...Sd4 [%cal Rc6d4]"]
+continuation = "9.0-0 b5: Beide Seiten spielen am Flügel."
+
+[[variations]]
+id = "sc6-e5"
+file = "sc6-e5.pgn"
+group = "sc6"
+title = "2...Sc6 3.g3 e5"
+intro = "Schwarz besetzt das Zentrum mit ...e5."
+[variations.summary]
+why = "Gegen ...e5 spielst du Le3 und Dd2 und sicherst d4 für den Springer."
+my_ideas = ["Lh6 tauscht den Läufer [%cal Ge3h6]", "f4 als Hebel [%cal Gf2f4]", "Sd5 als Vorposten [%cal Gc3d5]"]
+opponent_ideas = ["...d5 sprengt das Zentrum [%cal Rd6d5]", "...f5 greift e4 an [%cal Rf7f5]"]
+continuation = "9.0-0: Weiß hat ruhiges Spiel."
+
+[[variations]]
+id = "sc6-e6"
+file = "sc6-e6.pgn"
+group = "sc6"
+title = "2...Sc6 3.g3 e6"
+intro = "Schwarz spielt ruhig ...e6 und ...Sge7."
+[variations.summary]
+why = "Du entwickelst nach Plan: Lg2, d3, Le3 und Dd2."
+my_ideas = ["Lh6 tauscht den Läufer [%cal Ge3h6]", "f4 als Hebel [%cal Gf2f4]", "Sd5 als Vorposten [%cal Gc3d5]"]
+opponent_ideas = ["...d5 sprengt das Zentrum [%cal Rd6d5]", "...f5 greift e4 an [%cal Rf7f5]"]
+continuation = "9.0-0: Beide Seiten bleiben solide."
+
+[[variations]]
+id = "sc6-d6"
+file = "sc6-d6.pgn"
+group = "sc6"
+title = "2...Sc6 3.g3 d6"
+intro = "Schwarz hält mit ...d6 und ...Sf6 den Bauern e4 im Blick."
+[variations.summary]
+why = "Mit d3 deckst du e4, danach Le3 und Dd2."
+my_ideas = ["Lh6 tauscht den Läufer [%cal Ge3h6]", "f4 als Hebel [%cal Gf2f4]", "Sd5 als Vorposten [%cal Gc3d5]"]
+opponent_ideas = ["...b5 und ...b4 [%cal Rb7b5]", "...d5 sprengt das Zentrum [%cal Rd6d5]"]
+continuation = "9.0-0: Weiß steht solide."
+
+[[variations]]
+id = "sc6-f4"
+file = "sc6-f4.pgn"
+group = "sc6"
+title = "2...Sc6 3.f4"
+intro = "Du spielst sofort f4 und lässt g3 weg, mit Sf3 und Lc4."
+[variations.summary]
+why = "Mit f4 und Lc4 greifst du auf dem Königsflügel an (Grand-Prix-Stil)."
+my_ideas = ["fxg6 bricht auf [%cal Gf5g6]", "Lg5 gegen die Dame [%cal Gc1g5]", "Sg5 gegen e6 [%cal Gf3g5]"]
+opponent_ideas = ["...exf5 [%cal Re6f5]", "...Sd4 [%cal Rc6d4]"]
+continuation = "8.0-0 0-0: Weiß hat Druck am Königsflügel."
+
+[[variations]]
+id = "d6"
+file = "d6.pgn"
+group = "andere"
+title = "2...d6"
+intro = "Schwarz spielt flexibel ...d6 und wartet mit ...Sc6."
+[variations.summary]
+why = "Hier hilft f4 und Sf3, du verzichtest auf g3 und baust schnell auf."
+my_ideas = ["Lc4 zielt auf e6 [%cal Gc4e6]", "f5 als Hebel [%cal Gf4f5]", "Dh4 am Königsflügel [%cal Ge1h4]"]
+opponent_ideas = ["...d5 sprengt das Zentrum [%cal Rd6d5]", "...Sd4 als Vorposten [%cal Rc6d4]"]
+continuation = "8.d3: Weiß hat Spiel am Königsflügel."
+
+[[variations]]
+id = "e6"
+file = "e6.pgn"
+group = "andere"
+title = "2...e6"
+intro = "Schwarz spielt ...e6 und ...d5 gegen das Zentrum."
+[variations.summary]
+why = "Nach ...d5 greifst du mit g3 und Lg2 an und besetzt das Zentrum."
+my_ideas = ["c3 gegen d4 [%cal Gc2c3]", "Sf4 als Vorposten [%cal Ge2f4]", "Lf4 [%cal Gc1f4]"]
+opponent_ideas = ["...Lg4 fesselt Sf3 [%cal Rc8g4]", "...Dd7 [%cal Rd8d7]"]
+continuation = "9.0-0: Weiß hat ein stabiles Zentrum."
+
+[[variations]]
+id = "a6"
+file = "a6.pgn"
+group = "andere"
+title = "2...a6"
+intro = "Schwarz bereitet ...b5 mit ...a6 vor."
+[variations.summary]
+why = "Mit g3 und d3 antwortest du ruhig, f4 folgt später."
+my_ideas = ["Sd5 als Vorposten [%cal Gc3d5]", "e5 als Hebel [%cal Ge4e5]", "Lg2 gegen b7 [%cal Gg2b7]"]
+opponent_ideas = ["...b4 vertreibt Sc3 [%cal Rb5b4]", "...d5 sprengt das Zentrum [%cal Rd6d5]"]
+continuation = "8.0-0: Weiß steht solide."
+
+[[variations]]
+id = "sf6"
+file = "sf6.pgn"
+group = "andere"
+title = "2...Sf6"
+intro = "Schwarz greift e4 sofort mit ...Sf6 an."
+[variations.summary]
+why = "Du gibst e4 mit g3 und Lg2 auf und tauschst im Zentrum ab."
+my_ideas = ["Sg5 gegen e6 und f7 [%cal Gf3g5]", "d5 greift auf [%cal Gd4d5]", "Lh6 tauscht den Läufer [%cal Gc1h6]"]
+opponent_ideas = ["...cxd4 öffnet die c-Linie [%cal Rc5d4]", "...Sc6 greift d4 an [%cal Rb8c6]"]
+continuation = "9.d4: Weiß hat ein starkes Zentrum."

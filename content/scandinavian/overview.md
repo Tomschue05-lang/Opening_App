@@ -1,0 +1,47 @@
+> Greif e4 sofort an und hol die Dame ins Spiel: Du stehst solide und flexibel.
+
+## Die Idee
+Nach 1.e4 d5 zwingst du Weiß zur Entscheidung. Nach 2.exd5 holst du den Bauern mit der Dame (2...Dxd5) oder dem Springer (2...Sf6) zurück. Nach 3.Sc3 Da5 gewinnst du Tempo gegen die Dame, entwickelst dann Läufer und Springer und rochierst.
+
+```brett
+züge: 1.e4 d5 2.exd5 Qxd5 3.Nc3 Qa5
+pfeile: [%cal Ga5a2] [%csl Ya5]
+text: Die Dame geht nach a5, du entwickelst dann ruhig.
+seite: schwarz
+```
+
+## Bauernhebel
+- **...c6** stützt d5 und gibt der Dame c7.
+- **...e6** öffnet den Läufer f8 und stützt d5.
+- **...e5** als Gegenstoß in Fianchetto-Aufbauten.
+- **...f5** als scharfer Gegenhebel.
+
+```brett
+züge: 1.e4 d5 2.exd5 Nf6 3.d4 Nxd5 4.Nf3 g6 5.c4 Nb6
+pfeile: [%cal Gb6c4]
+text: Gegen c4 weicht der Springer nach b6 aus.
+seite: schwarz
+```
+
+## Wichtige Felder
+- **d5**: Zentrumsfeld für Springer oder Dame.
+- **f5**: Aktives Feld für den Läufer vor ...e6.
+- **d4**: Ziel für Druck mit ...Sc6 und ...Lf6.
+- **e6**: Feld für den Läufer oder Bauern.
+
+## Stärken
+- Die Dame steht aktiv und die Stellung ist solide.
+- Der Läufer c8 kommt vor ...e6 heraus.
+- Wenig Theorie nötig, Pläne sind leicht zu merken.
+
+## Schwächen
+- Weiß hat Zentrum und Raum.
+- Die Dame kann angegriffen werden und muss ausweichen.
+
+## Langfristige Chancen
+- Druck gegen d4 mit ...Sc6 und ...Lf6.
+- Gegenspiel auf der c-Linie nach ...c5.
+
+## Risiken
+- Gegen 3...Lg4 (Portugiesisch) nicht gierig sein: der Bauer geht erst verloren.
+- Lc4 und Sf3 zielen schnell auf f7.

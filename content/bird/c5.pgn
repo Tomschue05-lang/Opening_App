@@ -1,0 +1,13 @@
+[Event "Bird: 2...c5 mit b3"]
+[Result "*"]
+
+1. f4 { [%hint Spiele den f-Bauern zwei Felder.] }
+1... d5 2. Nf3 { [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+2... c5 3. e3 { [%hint Öffne den Läufer mit e3.] }
+3... Nf6 4. b3 { [%cal Gc1b2] [%hint Bereite das Fianchetto vor.] }
+4... e6 5. Bb2 { Der Läufer wirkt über die lange Diagonale. [%cal Gb2f6] [%hint Läufer nach b2.] }
+5... Be7 6. Bd3 { Der Läufer zielt auf den Königsflügel. [%cal Gd3h7] [%hint Läufer nach d3.] }
+6... b6 7. O-O { [%hint Rochiere kurz.] }
+7... Bb7 8. Nc3 { [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
+8... Nbd7 9. Qe2 { Die Dame bereitet Te1 und e4 vor. [%cal Ge2e4] [%hint Dame nach e2.] }
+*

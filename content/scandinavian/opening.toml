@@ -1,0 +1,155 @@
+name = "Scandinavian Defense"
+side = "black"
+description = "1.e4 d5: Du greifst e4 sofort an. Die Dame kommt früh heraus, dafür steht das Zentrum frei."
+
+[[groups]]
+id = "da5"
+name = "2...Dxd5 3.Sc3 Da5"
+description = "Die Hauptlinie: Dame auf a5, dann ...c6, ...Lf5 und ...e6"
+
+[[groups]]
+id = "dd6"
+name = "3...Dd6 und 3...Dd8"
+description = "Die Dame weicht zentral oder ganz zurück aus"
+
+[[groups]]
+id = "sf6"
+name = "2...Sf6 Moderne Variante"
+description = "Erst den Springer entwickeln, dann den Bauern holen"
+
+[[groups]]
+id = "ab"
+name = "Weiße Abweichungen"
+description = "Wenn Weiß nicht auf d5 nimmt: 2.e5 und 2.Sc3"
+
+[[variations]]
+id = "da5-haupt"
+file = "da5-haupt.pgn"
+group = "da5"
+title = "3...Da5 mit ...Lf5 und ...Lb4"
+intro = "Die Dame geht nach a5, du entwickelst mit ...c6, ...Lf5 und ...e6."
+[variations.summary]
+why = "Die Fesselung ...Lb4 tauscht Weißes Läufer und nimmt Druck vom Zentrum."
+my_ideas = ["...Sd5 tauscht den Lc3 [%cal Gd5c3]", "...Dc7 greift e5 an [%cal Gc7e5]", "...Lf5 zielt auf c2 [%cal Gf5c2]"]
+opponent_ideas = ["Lc4 greift d5 an [%cal Rc4d5]"]
+continuation = "13...Sd5 14.Ld2: ausgeglichen, du hast ein solides Zentrum."
+
+[[variations]]
+id = "da5-lg4"
+file = "da5-lg4.pgn"
+group = "da5"
+title = "3...Da5 5...Lg4"
+intro = "Du fesselst den Sf3 und tauschst ihn gegen deinen Läufer ab."
+[variations.summary]
+why = "Nach ...Lxf3 hat Weiß das Läuferpaar, du eine feste Struktur."
+my_ideas = ["...Da5 drückt auf c3 [%cal Ga5c3]", "...c5 als Hebel [%cal Gc6c5]", "...Se4 als Vorposten [%cal Gf6e4]"]
+opponent_ideas = ["Ld3 zielt auf h7 [%cal Rd3h7]"]
+continuation = "11...0-0: ausgeglichen, Weiß hat das Läuferpaar."
+
+[[variations]]
+id = "dd6-g3"
+file = "dd6-g3.pgn"
+group = "dd6"
+title = "3...Dd6 5...a6 gegen g3"
+intro = "Mit ...a6 verhinderst du Sb5, dann rochierst du lang."
+[variations.summary]
+why = "Du tauschst Läufer und Springer ab und lässt Weiß wenig Angriff."
+my_ideas = ["...Sd5 greift Lf4 an [%cal Gf6d5]", "...Ld6 tauscht den Lf4 [%cal Gf8d6]", "...Te8 auf die e-Linie [%cal Gd8e8]"]
+opponent_ideas = ["Dame zielt auf b7 [%cal Rf3b7]"]
+continuation = "14.Lg5: ausgeglichen, Weiß hat die bessere Entwicklung."
+
+[[variations]]
+id = "dd6-c6"
+file = "dd6-c6.pgn"
+group = "dd6"
+title = "3...Dd6 5...c6 gegen Se5"
+intro = "Mit ...c6 stützt du d5 und tauschst Weißes Zentrumsspringer ab."
+[variations.summary]
+why = "Weiß jagt die Dame, du gewinnst die Tempi mit Sb6 zurück."
+my_ideas = ["...Sd5 greift Lf4 an [%cal Gf6d5]", "...Ld6 tauscht den Lf4 [%cal Gf8d6]", "...c5 als Hebel [%cal Gc6c5]"]
+opponent_ideas = ["Lf4 zielt auf b8 [%cal Rf4b8]"]
+continuation = "11...e6 12.Lc4: Weiß hat leichten Entwicklungsvorsprung."
+
+[[variations]]
+id = "dd8"
+file = "dd8.pgn"
+group = "dd6"
+title = "3...Dd8"
+intro = "Die Dame geht zurück, du entwickelst ruhig und tauschst Läufer gegen Springer."
+[variations.summary]
+why = "Die Dame steht sicher, Weiß verliert keine Tempi mehr."
+my_ideas = ["...Ld6 zielt auf h2 [%cal Gd6h2]", "...e5 als Hebel [%cal Ge6e5]", "...Dc7 [%cal Gd8c7]"]
+opponent_ideas = ["Ld3 zielt auf h7 [%cal Rd3h7]"]
+continuation = "11...0-0 12.Se4: Weiß hat leichten Vorteil."
+
+[[variations]]
+id = "sf6-g6"
+file = "sf6-g6.pgn"
+group = "sf6"
+title = "2...Sf6 4...g6"
+intro = "Du holst den Bauern mit dem Springer und fianchettierst den Läufer."
+[variations.summary]
+why = "Ohne Dame im Spiel kommst du zu schneller Entwicklung."
+my_ideas = ["...fxg4 öffnet die f-Linie [%cal Gf5g4]", "...Sxc4 gewinnt den Bauern [%cal Gb6c4]", "...e4 vertreibt Sf3 [%cal Ge5e4]"]
+opponent_ideas = ["g4 greift f5 an [%cal Rg4f5]"]
+continuation = "11...f5 12.0-0-0: scharfe Stellung, Weiß hat Raum."
+
+[[variations]]
+id = "sf6-lg4"
+file = "sf6-lg4.pgn"
+group = "sf6"
+title = "2...Sf6 4...Lg4"
+intro = "Du fesselst den Sf3 und rochierst schnell."
+[variations.summary]
+why = "Druck auf d4 verhindert, dass Weiß sein Zentrum frei aufbaut."
+my_ideas = ["...Lxf3 nimmt den Springer [%cal Gg4f3]", "...Sxd4 greift d4 an [%cal Gc6d4]", "...Lf6 drückt auf d4 [%cal Gf6d4]"]
+opponent_ideas = ["d5 als Durchbruch [%cal Rd4d5]"]
+continuation = "10...Lf6: ausgeglichen."
+
+[[variations]]
+id = "portugiesisch"
+file = "portugiesisch.pgn"
+group = "sf6"
+title = "Portugiesisch 3...Lg4"
+intro = "Du opferst kurz den Bauern und holst ihn mit ...Lxe6 zurück."
+[variations.summary]
+why = "Der Läufer g4 bleibt aktiv und der Bauer d5 geht verloren."
+my_ideas = ["...Lxc3+ nimmt den Springer [%cal Gb4c3]", "...a6 gegen Lb5 [%cal Ga7a6]", "...Sb6 gegen c4 [%cal Gd7b6]"]
+opponent_ideas = ["Lb5 fesselt den Sd7 [%cal Rb5d7]"]
+continuation = "10...0-0: ausgeglichen."
+
+[[variations]]
+id = "lb5"
+file = "lb5.pgn"
+group = "sf6"
+title = "3.Lb5+ Ld7"
+intro = "Auf das Läuferschach blockst du mit dem Läufer und tauschst die Damen."
+[variations.summary]
+why = "Nach Damentausch ist die Stellung ruhig und ausgeglichen."
+my_ideas = ["...Sd4 [%cal Gc6d4]", "...Td8 auf die offene Linie [%cal Ga8d8]", "...Lb4+ [%cal Ge7b4]"]
+opponent_ideas = ["Sbc3 entwickelt sich [%cal Rb1c3]"]
+continuation = "10...0-0: ausgeglichenes Endspiel."
+
+[[variations]]
+id = "e5"
+file = "e5.pgn"
+group = "ab"
+title = "2.e5 Lf5"
+intro = "Gegen den Vorstoß holst du den Läufer vor ...e6 heraus."
+[variations.summary]
+why = "Der Läufer steht außerhalb der Bauernkette, Weiß hat nur Raum."
+my_ideas = ["...Sg6 greift e5 an [%cal Ge7g6]", "...Sxe5 gewinnt den Bauern [%cal Gc6e5]", "...Dd7 [%cal Gd8d7]"]
+opponent_ideas = ["d4 festigt e5 [%cal Rd3d4]"]
+continuation = "6...h6: ausgeglichen, Weiß hat mehr Raum."
+
+[[variations]]
+id = "sc3"
+file = "sc3.pgn"
+group = "ab"
+title = "2.Sc3 d4"
+intro = "Du vertreibst den Springer mit ...d4 und nimmst Raum."
+[variations.summary]
+why = "Weiß hat den Zentrumsbauern e4 verloren, du hast Raum."
+my_ideas = ["...f5 hebelt gegen e4 [%cal Gf7f5]", "...Sb4 [%cal Gc6b4]", "...Dd7 [%cal Gd8d7]"]
+opponent_ideas = ["Sh5 greift g7 an [%cal Rg3h5]"]
+continuation = "8...0-0: ausgeglichen, du hast Raum."

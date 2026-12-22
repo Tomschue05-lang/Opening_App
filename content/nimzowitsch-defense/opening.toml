@@ -1,0 +1,145 @@
+name = "Nimzowitsch Defense"
+side = "black"
+description = "1.e4 Sc6: Schwarz lässt das Zentrum offen und greift es mit Figuren an, bevor er Bauern einsetzt."
+
+stats_from = "1.e4 Nc6"
+
+[[groups]]
+id = "sf3"
+name = "Williams 2.Sf3 d6"
+description = "Der Läufer fesselt den Sf3, ...e6 und ...Le7 bleiben solide"
+
+[[groups]]
+id = "d4d5"
+name = "Skandinavisch 2.d4 d5"
+description = "Wie die Skandinavische, nur der Springer steht schon auf c6"
+
+[[groups]]
+id = "kennedy"
+name = "Kennedy 2.d4 e5"
+description = "Du greifst d4 sofort an"
+
+[[groups]]
+id = "sc3"
+name = "2.Sc3"
+description = "Wiener Struktur, du antwortest mit ...e5"
+
+[[variations]]
+id = "wil-le3"
+file = "wil-le3.pgn"
+group = "sf3"
+title = "Williams 5.Le3"
+intro = "Du fesselst den Sf3 und bereitest ...d5 vor."
+[variations.summary]
+why = "Du fesselst den Sf3 und bereitest ...d5 vor."
+my_ideas = ["...Sc6 drückt auf d4 [%cal Gc6d4]", "...d5 sprengt das Zentrum [%cal Gd6d5]", "...Lxf3 nimmt Weiß den Springer [%cal Gh5f3]"]
+opponent_ideas = ["Dd2 und 0-0-0 [%cal Rd1d2]", "Sd5 oder e5 [%cal Rc3d5]"]
+continuation = "9.Dd3 d5: ausgeglichen."
+
+[[variations]]
+id = "wil-be2"
+file = "wil-be2.pgn"
+group = "sf3"
+title = "Williams 5.Le2"
+intro = "Gleicher Aufbau gegen die ruhige Läuferentwicklung."
+[variations.summary]
+why = "Du fesselst den Springer und stellst alles solide auf."
+my_ideas = ["...Sc6 drückt auf d4 [%cal Gc6d4]", "...d5 als Befreiung [%cal Gd6d5]", "...Lxf3 tauscht die Fesselfigur [%cal Gh5f3]"]
+opponent_ideas = ["Sd5 oder d5 [%cal Rc3d5]", "Dd3 und Tad1 [%cal Rd1d3]"]
+continuation = "10.Dd2 d5: ausgeglichen."
+
+[[variations]]
+id = "wil-g6"
+file = "wil-g6.pgn"
+group = "sf3"
+title = "Williams 4...g6"
+intro = "Du fianchettierst statt ...e6."
+[variations.summary]
+why = "Pirc-artiger Aufbau mit dem Läufer auf g7."
+my_ideas = ["...Lg4 fesselt den Sf3 [%cal Gg4f3]", "...e5 sprengt das Zentrum [%cal Ge7e5]", "...Lg7 drückt auf d4 [%cal Gg7d4]"]
+opponent_ideas = ["Dd2 und Lh6 [%cal Rd1d2]", "h3 vertreibt den Läufer [%cal Rh2h3]"]
+continuation = "8.h3 Bxf3 9.Bxf3: ausgeglichen."
+
+[[variations]]
+id = "adv-nf3"
+file = "adv-nf3.pgn"
+group = "d4d5"
+title = "Vorstoß 3.e5 4.Sf3"
+intro = "Weiß stützt den Vorstoß mit Sf3, du baust ...e6 auf."
+[variations.summary]
+why = "Läufer raus, dann ...f6 gegen die Spitze e5."
+my_ideas = ["...f6 greift e5 an [%cal Gf7f6]", "...Sg6 drückt auf e5 [%cal Gg6e5]", "...Dd7 verbindet die Türme [%cal Gd8d7]"]
+opponent_ideas = ["f4 stützt e5 [%cal Rf2f4]", "Sbd2 und Sb3 [%cal Rb1d2]"]
+continuation = "9.Sa3 f6: ausgeglichen."
+
+[[variations]]
+id = "adv-c3"
+file = "adv-c3.pgn"
+group = "d4d5"
+title = "Vorstoß 3.e5 4.c3"
+intro = "Weiß stützt mit c3, du bleibst bei ...e6 und ...f6."
+[variations.summary]
+why = "Gleiches Aufbauschema, der f-Bauer greift e5 an."
+my_ideas = ["...f6 greift e5 an [%cal Gf6e5]", "...Sg6 drückt auf e5 [%cal Gg6e5]", "...Dd7 verbindet die Türme [%cal Gd8d7]"]
+opponent_ideas = ["Sc2 und Se3 gegen den Läufer [%cal Ra3c2]", "exf6 öffnet die Linie [%cal Re5f6]"]
+continuation = "9.exf6 Bxf6: Schwarz steht aktiv."
+
+[[variations]]
+id = "exch"
+file = "exch.pgn"
+group = "d4d5"
+title = "Abtausch 3.exd5"
+intro = "Weiß tauscht, deine Dame steht früh, aber sicher."
+[variations.summary]
+why = "Dame früh heraus, aber Weiß gewinnt kaum Tempi."
+my_ideas = ["...Lg4 fesselt den Sf3 [%cal Gg4f3]", "...The8 und ...e5 [%cal Gh8e8]", "...Ld6 zielt auf h2 [%cal Gd6h2]"]
+opponent_ideas = ["Dc2 und 0-0 [%cal Rd1c2]", "Lf4 gegen den Ld6 [%cal Re3f4]"]
+continuation = "9.O-O Rhe8: ausgeglichen."
+
+[[variations]]
+id = "ken-dxe5"
+file = "ken-dxe5.pgn"
+group = "kennedy"
+title = "Kennedy 3.dxe5"
+intro = "Du tauschst die Damen und stehst solide."
+[variations.summary]
+why = "Früher Damentausch: Du stehst ausgeglichen und solide."
+my_ideas = ["...d5 befreit dich [%cal Gd6d5]", "...Sd5 oder ...Sd7 [%cal Gf6d5]", "...Te8 und ...Le6 [%cal Gf8e8]"]
+opponent_ideas = ["e5 gegen den Sf6 [%cal Re4e5]", "Lg5 und Tfe1 [%cal Rc1g5]"]
+continuation = "11.Lg5 Sd7: ausgeglichen."
+
+[[variations]]
+id = "ken-d5"
+file = "ken-d5.pgn"
+group = "kennedy"
+title = "Kennedy 3.d5"
+intro = "Weiß gewinnt Raum, du suchst Gegenspiel mit ...Lc5."
+[variations.summary]
+why = "Weiß gewinnt Raum, du spielst solide mit ...f5-Gegenspiel."
+my_ideas = ["...Lc5 zielt auf f2 [%cal Gc5f2]", "...d6 und ...Sf6 [%cal Gd6d5]", "...f5 als Hebel gegen e4 [%cal Gf7f5]"]
+opponent_ideas = ["Raumvorteil am Damenflügel [%cal Rc4c5]", "Sd2 und f4 [%cal Rf3d2]"]
+continuation = "9.Sd2 a5: ausgeglichen."
+
+[[variations]]
+id = "ken-nf3"
+file = "ken-nf3.pgn"
+group = "kennedy"
+title = "Kennedy 3.Sf3"
+intro = "Offene Stellung wie in der Schottischen."
+[variations.summary]
+why = "Wie in der Schottischen Partie: aktive Figuren statt Bauernstruktur."
+my_ideas = ["...Ba6 schlägt auf c4 [%cal Ga6c4]", "...Sb6 oder ...Sb4 [%cal Gd5b6]", "...Dxe5 gewinnt den Bauern [%cal Ge7e5]"]
+opponent_ideas = ["cxd5 öffnet die Linie [%cal Rc4d5]", "Sc3 und b3 [%cal Rb1c3]"]
+continuation = "9.b3 Nb6: ausgeglichen."
+
+[[variations]]
+id = "nc3-e5"
+file = "nc3-e5.pgn"
+group = "sc3"
+title = "2.Sc3 e5 3.Sf3 Sf6"
+intro = "Du landest im Vierspringerspiel."
+[variations.summary]
+why = "Transposition ins Vierspringerspiel, solide Spiegelaufstellung."
+my_ideas = ["...Se6 greift den Lg5 an [%cal Ge6g5]", "...Se4 oder ...Sd5 [%cal Gf6e4]", "...c5 gegen d4 [%cal Gc7c5]"]
+opponent_ideas = ["d5 und Läuferpaar-Tausch [%cal Rd4d5]", "Sh4 und Lxf6 [%cal Rf3h4]"]
+continuation = "11.Sh4 g6: ausgeglichen."

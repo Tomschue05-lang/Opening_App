@@ -1,0 +1,15 @@
+[Event "Queen's Indian Defense: 4.g3 Ba6 5.Dc2"]
+[Result "*"]
+
+1. d4 Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Springer nach f6.] }
+2. c4 e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Bauer nach e6.] }
+3. Nf3 b6 { Flügel-Läufer: Lb7 kontrolliert e4 und die lange Diagonale. [%cal Gc8b7,Gb7e4] [%hint Bauer nach b6.] }
+4. g3 Ba6 { Der Läufer greift c4 an. [%cal Gc8a6] [%hint Läufer nach a6.] }
+5. Qc2 c5 { Gegenschlag im Zentrum. [%cal Gc7c5] [%hint Bauer nach c5.] }
+6. d5 exd5 { Du nimmst auf d5. [%cal Ge6d5] [%hint Bauer schlägt auf d5.] }
+7. cxd5 Bb7 { Zurück auf die lange Diagonale. [%cal Ga6b7] [%hint Läufer nach b7.] }
+8. Bg2 Nxd5 { Du holst den Bauern zurück. [%cal Gf6d5] [%hint Springer schlägt auf d5.] }
+9. O-O Be7 { Der Läufer bereitet die Rochade vor. [%hint Läufer nach e7.] }
+10. Rd1 Nc6 { Springer entwickelt sich. [%cal Gb8c6] [%hint Springer nach c6.] }
+11. Qa4 Nf6 { Der Springer zieht nach f6. [%hint Springer nach f6.] }
+*

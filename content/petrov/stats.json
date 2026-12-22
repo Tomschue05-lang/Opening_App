@@ -1,0 +1,163 @@
+{
+ "source": "masters",
+ "date": "2026-12-22",
+ "root": [
+  "e4",
+  "e5",
+  "Nf3",
+  "Nf6"
+ ],
+ "root_fen": "rnbqkb1r/pppp1ppp/5n2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+ "games": 36198,
+ "white": 9501,
+ "draws": 22441,
+ "black": 4256,
+ "moves": [
+  {
+   "san": "Nxe5",
+   "uci": "f3e5",
+   "games": 24693,
+   "white": 6016,
+   "draws": 16047,
+   "black": 2630
+  },
+  {
+   "san": "d4",
+   "uci": "d2d4",
+   "games": 6743,
+   "white": 1975,
+   "draws": 4003,
+   "black": 765
+  },
+  {
+   "san": "Nc3",
+   "uci": "b1c3",
+   "games": 3985,
+   "white": 1215,
+   "draws": 2085,
+   "black": 685
+  },
+  {
+   "san": "d3",
+   "uci": "d2d3",
+   "games": 572,
+   "white": 232,
+   "draws": 225,
+   "black": 115
+  }
+ ],
+ "lines": [
+  {
+   "moves": [
+    "Nxe5",
+    "d6",
+    "Nf3",
+    "Nxe4",
+    "d4",
+    "d5"
+   ],
+   "games": 12528,
+   "white": 2887,
+   "draws": 8478,
+   "black": 1163
+  },
+  {
+   "moves": [
+    "Nc3",
+    "Nc6",
+    "d4",
+    "exd4",
+    "Nxd4",
+    "Bb4"
+   ],
+   "games": 6901,
+   "white": 1213,
+   "draws": 4434,
+   "black": 1254
+  },
+  {
+   "moves": [
+    "Nxe5",
+    "d6",
+    "Nf3",
+    "Nxe4",
+    "Nc3",
+    "Nxc3"
+   ],
+   "games": 5087,
+   "white": 1281,
+   "draws": 3247,
+   "black": 559
+  },
+  {
+   "moves": [
+    "d4",
+    "Nxe4",
+    "Bd3",
+    "d5",
+    "Nxe5",
+    "Nd7"
+   ],
+   "games": 3682,
+   "white": 866,
+   "draws": 2458,
+   "black": 358
+  },
+  {
+   "moves": [
+    "Nc3",
+    "Nc6",
+    "Bb5",
+    "Bb4",
+    "O-O",
+    "O-O"
+   ],
+   "games": 2677,
+   "white": 774,
+   "draws": 1361,
+   "black": 542
+  },
+  {
+   "moves": [
+    "Nxe5",
+    "d6",
+    "Nf3",
+    "Nxe4",
+    "Qe2",
+    "Qe7"
+   ],
+   "games": 2152,
+   "white": 179,
+   "draws": 1819,
+   "black": 154
+  },
+  {
+   "moves": [
+    "Nc3",
+    "Nc6",
+    "g3",
+    "Bc5",
+    "Bg2",
+    "d6"
+   ],
+   "games": 907,
+   "white": 274,
+   "draws": 414,
+   "black": 219
+  },
+  {
+   "moves": [
+    "Nxe5",
+    "d6",
+    "Nf3",
+    "Nxe4",
+    "d3",
+    "Nf6"
+   ],
+   "games": 836,
+   "white": 223,
+   "draws": 498,
+   "black": 115
+  }
+ ]
+}

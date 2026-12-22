@@ -12,6 +12,16 @@ id = "anti"
 name = "Anti-Sizilianer"
 description = "Wenn Weiß nicht mit 2.Sf3 und 3.d4 öffnet"
 
+[[groups]]
+id = "drache"
+name = "Drachenvariante 5...g6"
+description = "Fianchetto des Läufers g7 und scharfe Rochaden"
+
+[[groups]]
+id = "sveshn"
+name = "Sveshnikov 2...Sc6"
+description = "Der Gegenschlag ...e5 mit Loch auf d5"
+
 [[variations]]
 id = "n-le3"
 file = "n-le3.pgn"
@@ -156,3 +166,27 @@ why = "Weiß bekommt einen isolierten d-Bauern, du blockierst ihn."
 my_ideas = ["...0-0, dann ...Td8 gegen d4 [%cal Ge8g8]", "...Sb4 und ...Sbd5 [%cal Gc6b4]"]
 opponent_ideas = ["Lg5 und Tc1 [%cal Rc1g5]", "d5 bricht durch [%cal Rd4d5]"]
 continuation = "10.Lg5 0-0 11.Tc1: ausgeglichen."
+
+[[variations]]
+id = "d-jugo"
+file = "d-jugo.pgn"
+group = "drache"
+title = "Drache: Jugoslawischer Angriff"
+intro = "Weiß rochiert lang und stürmt am Königsflügel, du konterst auf der c-Linie."
+[variations.summary]
+why = "Dein Drachenläufer und der Turm auf c8 wiegen Weiß' Bauernsturm auf."
+my_ideas = ["...Se5 und ...Sc4 gegen den Lb3 [%cal Ge5c4]", "...Txc3 opfert die Qualität [%cal Gc8c3]"]
+opponent_ideas = ["h4-h5 öffnet die h-Linie [%cal Rh4h5]", "Lh6 tauscht den Drachenläufer [%cal Re3h6]"]
+continuation = "13.h5 Nxh5 14.g4: scharf, beide greifen an."
+
+[[variations]]
+id = "sveshnikov"
+file = "sveshnikov.pgn"
+group = "sveshn"
+title = "Sveshnikov 2...Sc6 5...e5"
+intro = "Du lässt ein Loch auf d5 zu und gewinnst dafür Raum und Figurenspiel."
+[variations.summary]
+why = "Das Loch auf d5 ist der Preis für die kompakte Bauernkette und ...f5."
+my_ideas = ["...f5 sprengt das Zentrum [%cal Gf7f5]", "...Lg5 und ...Le6 [%cal Gf6g5]"]
+opponent_ideas = ["Sc2-e3 besetzt d5 dauerhaft [%cal Rc2e3]", "a4 schwächt b5 [%cal Ra2a4]"]
+continuation = "13.Ne3 Bg5 14.Nd5: Weiß hat das Loch, du das Läuferpaar."

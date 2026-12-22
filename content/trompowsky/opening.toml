@@ -1,0 +1,143 @@
+name = "Trompowsky Attack"
+side = "white"
+description = "1.d4 Sf6 2.Lg5: Der Läufer fesselt den Sf6, bevor Schwarz sich einrichten kann."
+
+[[groups]]
+id = "ne4"
+name = "2...Se4 3.Lf4"
+description = "Schwarz greift den Läufer an, du ziehst ihn zurück"
+
+[[groups]]
+id = "e6"
+name = "2...e6"
+description = "Die häufigste Antwort: Sf3 oder e4"
+
+[[groups]]
+id = "c5"
+name = "2...c5"
+description = "Du tauschst auf f6 und stößt mit d5 vor"
+
+[[groups]]
+id = "and"
+name = "2...d5 und 2...g6"
+description = "Ruhigere Antworten: Lxf6 oder e3"
+
+[[variations]]
+id = "ne4-c5"
+file = "ne4-c5.pgn"
+group = "ne4"
+title = "3...c5 4.f3 Da5+"
+intro = "Du vertreibst den Springer mit f3 und stößt mit d5 vor."
+[variations.summary]
+why = "Mit f3 und c3 baust du ein breites Zentrum, Schwarz hat die Dame früh bewegt."
+my_ideas = ["Lf4 hält den Druck auf d6 [%cal Gf4d6]", "Sb3 und Lb5+ [%cal Gd2b3,Gf1b5]"]
+opponent_ideas = ["...Lf5 entwickelt aktiv [%cal Rc8f5]", "...Dxb2 droht auf der b-Linie [%cal Rb6b2]"]
+continuation = "9...d6: Weiß hat mehr Raum."
+
+[[variations]]
+id = "ne4-d5"
+file = "ne4-d5.pgn"
+group = "ne4"
+title = "3...d5 4.e3"
+intro = "Ruhig mit e3, Ld3 und Sbd2 gegen den vorgeschobenen Springer."
+[variations.summary]
+why = "Du tauschst den Sf6/e4 ab und behältst das Läuferpaar."
+my_ideas = ["Sd2-e4 tauscht den Springer [%cal Gd2e4]", "Ld3xf5 tauscht den Läufer [%cal Gd3f5]"]
+opponent_ideas = ["...Lxd3 tauscht [%cal Rf5d3]", "...Sb4 gegen Ld3 [%cal Rc6b4]"]
+continuation = "8.0-0: gleichwertig, du hast das Läuferpaar."
+
+[[variations]]
+id = "e6-sf3-c5"
+file = "e6-sf3-c5.pgn"
+group = "e6"
+title = "2...e6 3.Sf3 c5"
+intro = "Die häufigste Antwort: Du baust ruhig mit e3 auf mit gesunder Struktur."
+[variations.summary]
+why = "Nach exd4 hast du mehr Raum und eine gesunde Struktur."
+my_ideas = ["Ld3 zielt auf h7 [%cal Gd3h7]", "Sf3-e5 besetzt das Zentrum [%cal Gf3e5]"]
+opponent_ideas = ["...Sb6 kommt zu c4 [%cal Rd7b6]", "...Te8 [%cal Rf8e8]"]
+continuation = "8...0-0: ausgeglichen."
+
+[[variations]]
+id = "e6-sf3-d5"
+file = "e6-sf3-d5.pgn"
+group = "e6"
+title = "2...e6 3.Sf3 d5 4.e3"
+intro = "Ein ruhiger Aufbau mit Sbd2, Ld3 und kurzer Rochade."
+[variations.summary]
+why = "Du hältst die Fesselung mit Lh4 und entwickelst dich harmonisch."
+my_ideas = ["Lh4 hält die Fesselung [%cal Gh4f6]", "c4 öffnet das Zentrum [%cal Gc2c4]"]
+opponent_ideas = ["...c5 gegen d4 [%cal Rc7c5]", "...Sbd7 [%cal Rb8d7]"]
+continuation = "8...Lb7: ausgeglichen."
+
+[[variations]]
+id = "e6-c3"
+file = "e6-c3.pgn"
+group = "e6"
+title = "2...e6 3.e4 h6 4.Lxf6 Dxf6 5.c3"
+intro = "Eine ruhige Alternative zu Sc3 mit c3 und e5."
+[variations.summary]
+why = "Nach e5 muss die Dame zurück und du hast das Zentrum."
+my_ideas = ["Sbd2 entwickelt [%cal Gb1d2]", "Ld3 zielt auf h7 [%cal Gd3h7]"]
+opponent_ideas = ["...Sb4 gegen Ld3 [%cal Rc6b4]", "...Lg5 [%cal Re7g5]"]
+continuation = "9...Le7: ausgeglichen."
+
+[[variations]]
+id = "e6"
+file = "e6.pgn"
+group = "e6"
+title = "2...e6 3.e4 h6 4.Lxf6 Dxf6 5.Sc3"
+intro = "Du baust das Zentrum auf und zerstörst die Bauernstruktur des Gegners."
+[variations.summary]
+why = "Nach Lxf6 und e4 hast du das Zentrum, Schwarz hat Läufer-Springer-Problem."
+my_ideas = ["Sb5 zielt auf c7 [%cal Gc3b5]", "Dh5 greift an [%cal Gd1h5]"]
+opponent_ideas = ["...Sd4 besetzt ein Feld [%cal Rc6d4]", "...Dxf6 Druck auf d4 [%cal Rf6d4]"]
+continuation = "9...e5: ausgeglichen."
+
+[[variations]]
+id = "d5-e3"
+file = "d5-e3.pgn"
+group = "and"
+title = "2...d5 3.e3 c5 4.Lxf6"
+intro = "Du tauschst auf f6 und holst dir den Bauern c5."
+[variations.summary]
+why = "Doppelbauern und ein Mehrbauer zwingen Schwarz zu Aktivität."
+my_ideas = ["Lxc6+ zerstört die Bauern [%cal Gb5c6]", "Sd4 tauscht Läufer [%cal Gf3d4]"]
+opponent_ideas = ["...Ld4 besetzt das Zentrum [%cal Rc5d4]", "...Sd4 gegen Sf3 [%cal Rc6d4]"]
+continuation = "8...Ld7: ausgeglichen."
+
+[[variations]]
+id = "d5-lxf6"
+file = "d5-lxf6.pgn"
+group = "and"
+title = "2...d5 3.Lxf6 exf6"
+intro = "Du schlägst früh auf f6 und baust das Zentrum mit e3 und c3."
+[variations.summary]
+why = "Schwarz hat Doppelbauern, du spielst Zentrum und Sd2-f3."
+my_ideas = ["Ld3 zielt auf h7 [%cal Gd3h7]", "Dc2 und Tae1 [%cal Gd1c2]"]
+opponent_ideas = ["...Sb6 macht Platz [%cal Rd7b6]", "...Te8 auf der e-Linie [%cal Rf8e8]"]
+continuation = "8...0-0 9.0-0: ausgeglichen mit Strukturvorteil."
+
+[[variations]]
+id = "c5-lxf6"
+file = "c5-lxf6.pgn"
+group = "c5"
+title = "2...c5 3.Lxf6 gxf6 4.d5"
+intro = "Du tauschst den Läufer gegen den Springer und stößt mit d5 vor."
+[variations.summary]
+why = "Doppelbauern und mehr Raum: Du spielst auf das Zentrum."
+my_ideas = ["Sxe5 tauscht den Springer [%cal Gf3e5]", "Dh6 greift an [%cal Gc1h6]"]
+opponent_ideas = ["...Sc4 [%cal Re5c4]", "...Dxb2 droht [%cal Rb6b2]"]
+continuation = "8...Se5: Weiß hat mehr Raum."
+
+[[variations]]
+id = "g6-lxf6"
+file = "g6-lxf6.pgn"
+group = "and"
+title = "2...g6 3.Lxf6 exf6"
+intro = "Schwarz baut ein Fianchetto, du verdoppelst die Bauern."
+[variations.summary]
+why = "Mit e3 und c3 hältst du die Struktur und spielst auf das Zentrum."
+my_ideas = ["Sbd2 entwickelt [%cal Gb1d2]", "Dc2 [%cal Gd1c2]"]
+opponent_ideas = ["...Sd7 [%cal Rb8d7]", "...Lf5 gegen Ld3 [%cal Rc8f5]"]
+continuation = "8.0-0: ausgeglichen."

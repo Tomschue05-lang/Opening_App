@@ -1,0 +1,138 @@
+name = "Albin Countergambit"
+side = "black"
+description = "1.d4 d5 2.c4 e5: Schwarz opfert einen Bauern für Raum und Tempo mit dem Keil auf d4."
+
+[[groups]]
+id = "hl"
+name = "Hauptlinie 3.dxe5 d4 4.Sf3 Sc6"
+description = "Weiß hält den Mehrbauern, du entwickelst schnell"
+
+[[groups]]
+id = "sc"
+name = "Andere vierte Züge"
+description = "Lasker-Falle 4.e3, 4.a3 und 4.e4"
+
+[[groups]]
+id = "and"
+name = "Andere dritte Züge"
+description = "3.Sf3 und 3.e3 lassen den Bauern stehen"
+
+[[variations]]
+id = "hauptlinie"
+file = "hauptlinie.pgn"
+group = "hl"
+title = "5.g3 Le6: Hauptlinie"
+intro = "Weiß fianchettiert, du rochierst lang und greifst e5 an."
+[variations.summary]
+why = "Der Bauer d4 nimmt Weiß Raum, deine Figuren kommen schneller heraus."
+my_ideas = ["...Sge7-g6 gegen e5 [%cal Ge7g6]", "...Lh3 gegen Lg2 [%cal Ge6h3]", "...f6 öffnet Linien [%cal Gf7f6]"]
+opponent_ideas = ["Sb3 greift d4 an [%cal Rd2b3]", "Lxb7+? holt Material [%cal Rg2b7]"]
+continuation = "9.Sb3 f6: scharfes Spiel mit Kompensation."
+
+[[variations]]
+id = "a3"
+file = "a3.pgn"
+group = "hl"
+title = "5.a3 Le6"
+intro = "Weiß verhindert ...Lb4+ und du bleibst bei der Entwicklung."
+[variations.summary]
+why = "Mit ...f6 öffnest du Linien, solange Weiß noch zurückliegt."
+my_ideas = ["...Sf6-g4 gegen e5 [%cal Gf6g4]", "...0-0-0 auf der d-Linie [%cal Ge8c8]"]
+opponent_ideas = ["Sb3 greift d4 an [%cal Rd2b3]"]
+continuation = "9.Sb3 Lxb3: Entwicklungsvorsprung bleibt."
+
+[[variations]]
+id = "nbd2"
+file = "nbd2.pgn"
+group = "hl"
+title = "5.Sbd2 Sge7"
+intro = "Du holst den Bauern über g6 zurück."
+[variations.summary]
+why = "Der Springer auf g6 nimmt e5 mit, danach ist der Bauer d4 stark."
+my_ideas = ["...Lf6 auf der langen Diagonale [%cal Ge7f6]", "...Dd7 und ...0-0-0 [%cal Gd8d7]"]
+opponent_ideas = ["Sb3 greift d4 an [%cal Rd2b3]"]
+continuation = "10.Sb3 Lf6: ausgeglichen."
+
+[[variations]]
+id = "sf3-e4"
+file = "sf3-e4.pgn"
+group = "and"
+title = "3.Sf3 e4"
+intro = "Weiß nimmt nicht, du vertreibst den Springer."
+[variations.summary]
+why = "Der Bauer e4 gewinnt Raum und Tempo gegen den Springer."
+my_ideas = ["...c6 stützt d5 [%cal Gc6d5]", "...Sf6 gegen e4 [%cal Gf6e4]"]
+opponent_ideas = ["cxd5 öffnet die c-Linie [%cal Rc4d5]"]
+continuation = "7.cxd5 cxd5 8.Db3: Weiß steht angenehm."
+
+[[variations]]
+id = "g4"
+file = "g4.pgn"
+group = "hl"
+title = "5.g3 Lg4"
+intro = "Statt ...Le6 fesselst du den Sf3."
+[variations.summary]
+why = "Die Fesselung bindet den Sf3 und schützt deinen Keil auf d4."
+my_ideas = ["...Sge7 gegen e5 [%cal Ge7g6]", "...Dd7 und ...0-0-0 [%cal Gd7d4]"]
+opponent_ideas = ["h3 verjagt den Läufer [%cal Rh2h3]"]
+continuation = "9.h3 Lxf3: Weiß verliert das Läuferpaar."
+
+[[variations]]
+id = "nge7"
+file = "nge7.pgn"
+group = "hl"
+title = "5.g3 Sge7"
+intro = "Morozevich-Zug: der Springer holt e5 über g6 zurück."
+[variations.summary]
+why = "Der Springer auf g6 gewinnt e5 zurück, ohne den Läufer festzulegen."
+my_ideas = ["...Lf6 auf der Diagonale [%cal Ge7f6]", "...Dd7 und ...0-0-0 [%cal Gd8d7]"]
+opponent_ideas = ["Sb3 greift d4 an [%cal Rd2b3]"]
+continuation = "10.Sb3 Lf6: ausgeglichen."
+
+[[variations]]
+id = "lasker"
+file = "lasker.pgn"
+group = "sc"
+title = "4.e3? Lasker-Falle"
+intro = "Weiß nimmt die Falle, du wandelst mit Schach um."
+[variations.summary]
+why = "Nach 6.Lxb4?? gewinnt ...exf2+ mit Umwandlung Material."
+my_ideas = ["Sg1 greift e2 und f3 an [%cal Gg1f3]", "...Dh4 gegen den König [%cal Gd8h4]"]
+opponent_ideas = ["Txg1 nimmt den Springer zurück [%cal Rh1g1]"]
+continuation = "Du stehst deutlich besser."
+
+[[variations]]
+id = "a3-sc6"
+file = "a3-sc6.pgn"
+group = "sc"
+title = "4.a3 Sc6"
+intro = "Weiß verhindert ...Lb4+, du entwickelst weiter."
+[variations.summary]
+why = "Du hältst den Keil und entwickelst schneller als Weiß."
+my_ideas = ["...fxe5 holt den Bauern [%cal Gf6e5]", "...Sge7 und ...Sg6 [%cal Gg8e7]"]
+opponent_ideas = ["b4 gewinnt Raum [%cal Rb2b4]"]
+continuation = "9.Sbd2 fxe5: Kompensation für den Bauern."
+
+[[variations]]
+id = "e4"
+file = "e4.pgn"
+group = "sc"
+title = "4.e4 Sc6"
+intro = "Weiß stützt e5 nicht, du machst Druck auf e5 und fesselst den Sf3."
+[variations.summary]
+why = "Die Fesselung auf f3 hält Weiß im Zaum und stützt den Keil auf d4."
+my_ideas = ["...0-0-0 mit Druck auf d3 [%cal Gd8d3]", "...Sge7 und ...Sg6 [%cal Gg8e7]"]
+opponent_ideas = ["f4 stützt e5 [%cal Rf2f4]"]
+continuation = "8.Sbd2 Sge7: Du hast Kompensation."
+
+[[variations]]
+id = "e3"
+file = "e3.pgn"
+group = "and"
+title = "3.e3 exd4"
+intro = "Weiß lässt das Zentrum offen, du nimmst und gewinnst die Mitte."
+[variations.summary]
+why = "Nach dem Tausch auf d4 steht dein Bauer auf c4 fest und du entwickelst frei."
+my_ideas = ["...Ld6 gegen h2 [%cal Gd6h2]", "...0-0 und ...Sc6 [%cal Gb8c6]"]
+opponent_ideas = ["Se5 besetzt die Mitte [%cal Rf3e5]"]
+continuation = "7.Sc3 0-0: ausgeglichen."

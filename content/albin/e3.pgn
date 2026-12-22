@@ -1,0 +1,10 @@
+[Event "Albin: 3.e3"]
+[Result "*"]
+
+1. d4 { } 1... d5 {  [%hint Ziehe den Bauern nach d5.] }
+2. c4 { } 2... e5 {  [%hint Ziehe den Bauern nach e5.] }
+3. e3 { } 3... exd4 { Du nimmst den Bauern. [%cal Ge5d4] [%hint Ziehe den Bauern nach d4.] }
+4. exd4 { } 4... dxc4 { Bauer geschlagen. [%cal Gd5c4] [%hint Ziehe den Bauern nach c4.] }
+5. Bxc4 { } 5... Nf6 { Entwickeln. [%cal Gf6e4] [%hint Ziehe den Springer nach f6.] }
+6. Nf3 { } 6... Bd6 { Läufer aktiv auf der Diagonale. [%cal Gd6h2] [%hint Ziehe den Läufer nach d6.] }
+*
