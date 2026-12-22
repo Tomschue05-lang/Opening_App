@@ -1,0 +1,157 @@
+{
+ "source": "masters",
+ "date": "2026-12-22",
+ "root": [
+  "e4",
+  "e5",
+  "Nf3",
+  "Nc6",
+  "Bc4",
+  "Nf6"
+ ],
+ "root_fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+ "games": 22458,
+ "white": 7002,
+ "draws": 9902,
+ "black": 5554,
+ "moves": [
+  {
+   "san": "d3",
+   "uci": "d2d3",
+   "games": 16724,
+   "white": 5245,
+   "draws": 7485,
+   "black": 3994
+  },
+  {
+   "san": "Ng5",
+   "uci": "f3g5",
+   "games": 3646,
+   "white": 1184,
+   "draws": 1582,
+   "black": 880
+  },
+  {
+   "san": "d4",
+   "uci": "d2d4",
+   "games": 1775,
+   "white": 493,
+   "draws": 721,
+   "black": 561
+  }
+ ],
+ "lines": [
+  {
+   "moves": [
+    "d3",
+    "Bc5",
+    "c3",
+    "d6",
+    "O-O",
+    "O-O"
+   ],
+   "games": 3437,
+   "white": 662,
+   "draws": 2325,
+   "black": 450
+  },
+  {
+   "moves": [
+    "d3",
+    "Bc5",
+    "c3",
+    "d6",
+    "O-O",
+    "a6"
+   ],
+   "games": 3141,
+   "white": 868,
+   "draws": 1654,
+   "black": 619
+  },
+  {
+   "moves": [
+    "d3",
+    "Be7",
+    "O-O",
+    "O-O",
+    "Re1",
+    "d6"
+   ],
+   "games": 3117,
+   "white": 1041,
+   "draws": 1409,
+   "black": 667
+  },
+  {
+   "moves": [
+    "Ng5",
+    "d5",
+    "exd5",
+    "Na5",
+    "Bb5+",
+    "c6"
+   ],
+   "games": 2657,
+   "white": 799,
+   "draws": 1254,
+   "black": 604
+  },
+  {
+   "moves": [
+    "d4",
+    "exd4",
+    "e5",
+    "d5",
+    "Bb5",
+    "Ne4"
+   ],
+   "games": 1839,
+   "white": 588,
+   "draws": 767,
+   "black": 484
+  },
+  {
+   "moves": [
+    "d3",
+    "Bc5",
+    "c3",
+    "d6",
+    "O-O",
+    "a5"
+   ],
+   "games": 1712,
+   "white": 351,
+   "draws": 1054,
+   "black": 307
+  },
+  {
+   "moves": [
+    "d3",
+    "Bc5",
+    "c3",
+    "O-O",
+    "O-O",
+    "d5"
+   ],
+   "games": 1090,
+   "white": 303,
+   "draws": 530,
+   "black": 257
+  },
+  {
+   "moves": [
+    "d3",
+    "Bc5",
+    "c3",
+    "a6",
+    "O-O",
+    "Ba7"
+   ],
+   "games": 1002,
+   "white": 290,
+   "draws": 482,
+   "black": 230
+  }
+ ]
+}
