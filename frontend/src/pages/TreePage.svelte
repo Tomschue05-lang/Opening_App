@@ -1,7 +1,7 @@
 <script lang="ts">
   // Repertoire-Baum (Start- und Opening-Seite): links das Brett, rechts die nächsten Züge. Am Opening endet der Baum; dort
-  // steht links die Liste der Variationen. Ein Halt = eine Adresse (#/, #/z/e4,e5, #/o/pirc), dazwischen bewegt sich alles
-  // weiter, statt neu zu laden. Auftritte: lib/tree-scene.ts, Bewegung: lib/spring.ts, Baum: lib/repertoire-tree.ts.
+  // steht links die Liste der Variationen. Ein Halt = eine Adresse (#/, #/z/e4,e5, #/o/pirc). Beim Wechsel ziehen
+  // nur die Figuren, alles andere steht sofort da. Äste: lib/tree-scene.ts, Baum: lib/repertoire-tree.ts.
   import { onMount, tick, untrack } from 'svelte';
   import { Chess } from 'chess.js';
   import ErrorNotice from '../components/ErrorNotice.svelte';
@@ -33,7 +33,6 @@
     buildTree,
     familyName,
     isBelow,
-    journey,
     kidsOf,
     movesText,
     openingsAt,
@@ -49,10 +48,9 @@
   import { navigate, router } from '../lib/router.svelte';
   import { isEditableTarget } from '../lib/shortcuts';
   import { play, soundFor } from '../lib/sound';
-  import { finish, onFrame, reducedMotion, wake } from '../lib/spring';
   import { theme } from '../lib/theme.svelte';
   import { cardHeight, nameGroups } from '../lib/tree-layout';
-  import { enter, enterRows, leave, linesOf, measure, reveal, type Departure, type Geometry, type Hop } from '../lib/tree-scene';
+  import { linesOf, measure, reveal, type Geometry } from '../lib/tree-scene';
   import { SIDES, treeView, VIEWS } from '../lib/tree-view.svelte';
   import { nextVariation } from '../lib/variation-status';
   import { nextMoves, ownPly, sharedPly, startsWith } from '../lib/variation-line';
@@ -123,9 +121,8 @@
         full = o;
         await tick();
         remeasure();
-        if (!geo) return;
-        reveal(geo, suggested);
-        if (!reducedMotion()) enterRows(geo);
+        if (geo) reveal(geo, suggested);
+        draw();
       },
       (e) => (failed = toApiError(e)),
     );
@@ -181,6 +178,7 @@
   let resting = $state(true); // steht auf der Grundstellung des Halts (dann gelten Pfeile und Klicks)
   let playId = 0;
   const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function set(next: string[]) {
     let k = 0;
@@ -269,7 +267,6 @@
 
   // ---------- Von Halt zu Halt ----------
   let scene: HTMLElement | undefined = $state();
-  let layer: HTMLElement | undefined = $state();
   let heading: HTMLElement | undefined = $state();
   let flight = 0;
 
@@ -285,18 +282,10 @@
       stop = to;
       return backToBase();
     }
-    if (!stop || reducedMotion()) return show(to, 'first');
-    const legs = journey(stop.branch, stopsTo(to.branch, side));
-    const loaded = settled(to);
-    for (const [i, { branch, hop, via }] of legs.entries()) {
-      const last = i === legs.length - 1;
-      if (i) await pause(280);
-      if (last) await loaded;
-      if (id !== flight) return;
-      await show(last ? to : stopAt(branch), hop, via);
-    }
+    if (stop) await settled(to);
+    if (id === flight) await show(to);
   }
-  /** Die Variationen kurz abwarten: Dann tritt alles in einer Bewegung auf, statt nachzurutschen. */
+  /** Die Variationen kurz abwarten: Dann wechselt alles auf einmal, statt nachzurutschen. */
   async function settled({ opening }: Stop) {
     if (opening && !peekOpening(opening.id)) await Promise.race([loadOpening(opening.id).catch(() => {}), pause(220)]);
   }
@@ -307,43 +296,34 @@
     playLine(base);
   }
 
-  async function show(to: Stop, hop: Hop, via = '') {
+  async function show(to: Stop) {
     const from = stop?.branch;
-    const start = from && scene && layer ? leave(scene, layer, hop, via) : {};
+    const down = !!from && from !== to.branch && isBelow(from, to.branch);
+    const back = !!from && from !== to.branch && isBelow(to.branch, from);
     const focused = !!scene?.contains(document.activeElement);
     stop = to;
     trail = [];
     miss = '';
     // Zurück: Die Karte, aus der man kommt, bleibt hervorgehoben; derselbe Klick (oder →) führt wieder hinein
-    const home = hop === 'up' && from ? cards.find((c) => isBelow(c.stop, from)) : undefined;
-    active = home?.key ?? '';
-    resting = true;
+    active = (back && cards.find((c) => isBelow(c.stop, from))?.key) || '';
+    resting = !down;
     failed = null;
     full = undefined;
     playId++;
-    // Beim Weitergehen zeigt das neue Brett erst die alte Stellung, dann ziehen die Figuren
-    set(ucis(hop === 'down' && from ? from : to.branch));
+    // Beim Weitergehen zeigt das Brett erst die alte Stellung, dann ziehen die Figuren
+    set(ucis(down ? from : to.branch));
     if (to.opening) loadFull(to.opening.id);
     await tick();
     remeasure();
     if (geo) reveal(geo, suggested);
-    finish();
-    if (!reducedMotion()) arrive(to.branch, hop, start, home);
+    draw();
     if (focused && !scene?.contains(document.activeElement)) heading?.focus({ preventScroll: true });
-  }
-
-  function arrive(to: Branch, hop: Hop, start: Departure, home?: Card) {
-    if (!geo) return;
-    // Zurück: Das alte Brett schrumpft auf die Karte, aus der es kam
-    enter(geo, { hop, from: start.mini, home: home && start.board && { key: home.key, from: start.board } });
-    linesEl?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, delay: 90, fill: 'backwards' });
+    if (back) play('opponent');
+    else if (from) play(soundFor(to.branch.san, false));
+    if (!down) return;
     // Lange Wege spielen schneller, damit das Ziel nach gut einer halben Sekunde steht
-    if (hop === 'down') {
-      resting = false;
-      playLine(ucis(to), { wait: 60, gap: Math.min(110, 550 / to.path.length) }).then((done) => done && (resting = true));
-    }
-    if (hop === 'up') play('opponent');
-    else if (hop !== 'first') play(soundFor(to.san, false));
+    const way = ucis(to.branch);
+    if (await playLine(way, { wait: 60, gap: Math.min(110, 550 / way.length) })) resting = true;
   }
 
   const parent = $derived(branch?.parent ? stopsTo(branch, side).at(-2) : undefined);
@@ -370,7 +350,6 @@
   let geo: Geometry | null = null;
   let height = $state(0);
   let wide = $state(true);
-  let linesEl: SVGSVGElement | undefined = $state();
   let baseEl: SVGPathElement | undefined = $state();
   let hotEl: SVGPathElement | undefined = $state();
   let namesEl: SVGPathElement | undefined = $state();
@@ -390,15 +369,10 @@
     hotEl?.setAttribute('d', l.hot);
     namesEl?.setAttribute('d', l.names);
   }
-  // Neue Hervorhebung: Die Farbe läuft vom Brett aus den Ast entlang
   $effect(() => {
     void lit;
     void shape;
     untrack(draw);
-    if (reducedMotion()) return;
-    const flow = [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }];
-    hotEl?.animate(flow, { duration: 260, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
-    namesEl?.animate(flow, { duration: 260, delay: 120, fill: 'backwards', easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
   });
   // Liste kürzer oder länger (eingegrenzt, nachgeladen): Plätze neu messen
   $effect(() => {
@@ -407,17 +381,15 @@
     untrack(() =>
       tick().then(() => {
         remeasure();
-        wake();
+        draw();
       }),
     );
   });
   onMount(() => {
-    const off = onFrame(draw);
     remeasure();
     if (geo) reveal(geo, came || suggested);
     draw();
     const watch = new ResizeObserver(() => {
-      finish();
       remeasure();
       draw();
     });
@@ -427,7 +399,6 @@
       draw();
     });
     return () => {
-      off();
       watch.disconnect();
       playId++;
       flight++;
@@ -543,16 +514,15 @@
   {/if}
 
   <div class="stage">
-    <div class="layer" bind:this={layer}></div>
     <div class="scene" class:at-opening={!!stop?.opening} class:has-cards={!!cards.length} bind:this={scene} style:--card-h="{cardH}rem">
-      <svg class="lines" aria-hidden="true" data-part="lines" bind:this={linesEl}>
+      <svg class="lines" aria-hidden="true">
         <path bind:this={baseEl} />
-        <path class="hot" bind:this={hotEl} pathLength="1" />
-        <path class="hot" bind:this={namesEl} pathLength="1" />
+        <path class="hot" bind:this={hotEl} />
+        <path class="hot" bind:this={namesEl} />
       </svg>
 
       {#if stop?.opening}
-        <section class="list" data-part="list" aria-label="Variationen">
+        <section class="list" aria-label="Variationen">
           {#if full}
             <VariationList
               opening={full}
@@ -574,7 +544,7 @@
 
       <div class="center">
         {#key stop && idOf(stop)}
-          <header data-part="head">
+          <header>
             {#if stop}
               <h1 bind:this={heading} tabindex="-1">{title}</h1>
               <p class="sub">
@@ -591,7 +561,7 @@
           </header>
         {/key}
         <div class="slot">
-          <div class="board" data-board data-part="board">
+          <div class="board" data-board>
             <TreeBoard
               {position}
               side={stop?.opening?.side ?? 'w'}
@@ -605,9 +575,9 @@
             />
           </div>
         </div>
-        <footer data-part="foot">
+        <footer>
           {#if stop?.opening || miss}
-            {#key caption}<p class="caption" class:miss>{caption}</p>{/key}
+            <p class="caption" class:miss>{caption}</p>
           {:else if stop && branch?.parent}
             <a class="btn" href="#/mixed/go/{count.map((o) => o.id).join(',')}">Diesen Zweig gemischt üben</a>
           {:else if stop && recent.length}
@@ -621,7 +591,7 @@
         </footer>
       </div>
 
-      <div class="right" data-part="cards">
+      <div class="right">
         {#if full}<OpeningActions opening={full} only={shown.length === 1 && trail.length ? shown[0] : undefined} />{/if}
         {#if stop?.opening && cards.length}<h2>Weitere Openings</h2>{/if}
         {#each cards as c (c.key)}
@@ -643,7 +613,7 @@
       </div>
 
       {#if twigs.length}
-        <div class="twigs" data-part="names">
+        <div class="twigs">
           {#each twigs as t (t.card.key)}
             <ul data-of={t.card.key} style:top="{t.top}rem">
               {#each t.names as o (o.id)}
@@ -713,7 +683,7 @@
     font-weight: 600;
   }
 
-  /* Bühne: Das Layout steht fest in diesem Raster, bewegt wird nur über transform (lib/spring.ts) */
+  /* Bühne: Das Layout steht fest in diesem Raster */
   .stage {
     position: relative;
     flex: 1;
@@ -721,15 +691,9 @@
     container-type: size;
     overflow: clip;
   }
-  .layer,
   .scene {
     position: absolute;
     inset: 0;
-  }
-  .layer {
-    pointer-events: none;
-  }
-  .scene {
     --chrome: 9.5rem;
     --bs: round(down, min(100cqh - var(--chrome), 40cqw), 8px);
     display: grid;
@@ -753,7 +717,6 @@
   }
   .hot {
     stroke: var(--acc);
-    stroke-dasharray: 1;
   }
 
   .center {
@@ -769,7 +732,6 @@
   header {
     align-self: end;
     padding-bottom: var(--s-3);
-    animation: enter var(--dur-3) var(--ease-out) 80ms both;
   }
   h1 {
     margin: 0;
@@ -816,7 +778,6 @@
     -webkit-line-clamp: 3;
     line-clamp: 3;
     overflow: hidden;
-    animation: enter var(--dur-2) var(--ease-out);
   }
   .caption.miss {
     color: var(--bad);

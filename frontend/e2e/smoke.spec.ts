@@ -87,7 +87,6 @@ test.describe('Repertoire-Baum', () => {
     const fehler = beobachte(page);
     await page.goto('/#/');
     await expect(page.getByRole('heading', { name: 'Erster Zug' })).toBeVisible();
-    await page.waitForTimeout(600); // Auftritt abwarten: Das Brett steht erst dann an seinem Platz
     await klick(page, 'e4');
     await expect(page).toHaveURL(/#\/z\/e4$/);
     await page.waitForTimeout(600);
@@ -97,6 +96,31 @@ test.describe('Repertoire-Baum', () => {
     await expect(page).toHaveURL(/#\/z\/e4$/);
     await expect(page.locator('[data-card]').first()).toBeVisible();
     expect(fehler).toEqual([]);
+  });
+
+  test('beim Ziehen steht das Brett still, nur der Baum daneben wechselt', async ({ page }) => {
+    await page.goto('/#/');
+    await expect(page.getByRole('heading', { name: 'Erster Zug' })).toBeVisible();
+    // Platz und Größe aller großen Bretter in jedem Bild mitschreiben
+    await page.evaluate(() => {
+      const plaetze = new Set<string>();
+      Object.assign(window, { plaetze });
+      const bild = () => {
+        for (const b of document.querySelectorAll('[data-board]')) {
+          const r = b.getBoundingClientRect();
+          plaetze.add([r.x, r.y, r.width].map(Math.round).join(' '));
+        }
+        requestAnimationFrame(bild);
+      };
+      bild();
+    });
+    await klick(page, 'e4');
+    await expect(page).toHaveURL(/#\/z\/e4$/);
+    await page.waitForTimeout(500);
+    await page.keyboard.press('ArrowLeft');
+    await expect(page.locator('[data-card].active')).toContainText('1.e4');
+    await page.waitForTimeout(500);
+    expect(await page.evaluate(() => [...(window as unknown as { plaetze: Set<string> }).plaetze])).toHaveLength(1);
   });
 
   test('Klick auf das markierte Feld nimmt den Zug zurück, ein Doppelklick zählt einmal', async ({ page }) => {
@@ -109,8 +133,8 @@ test.describe('Repertoire-Baum', () => {
     await expect(page).toHaveURL(/#\/z\/d4$/);
     await klick(page, 'd4');
     await expect(page).toHaveURL(/#\/$/);
-    // Die Karte, aus der man kommt, bleibt hervorgehoben (nur in der Szene suchen: die alte blendet daneben noch aus)
-    await expect(page.locator('.scene [data-card].active')).toContainText('1.d4');
+    // Die Karte, aus der man kommt, bleibt hervorgehoben
+    await expect(page.locator('[data-card].active')).toContainText('1.d4');
     expect(fehler).toEqual([]);
   });
 

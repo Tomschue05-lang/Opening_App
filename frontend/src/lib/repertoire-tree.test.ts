@@ -6,7 +6,6 @@ import {
   buildTree,
   familyName,
   isBelow,
-  journey,
   kidsOf,
   movesText,
   openingsAt,
@@ -89,31 +88,6 @@ describe('Halte', () => {
     expect(isBelow(at('e4'), at('e4 c5 c3'))).toBe(true);
     expect(isBelow(at('e4 c5'), at('e4 e5'))).toBe(false);
     expect(isBelow(root, at('e4'))).toBe(true);
-  });
-});
-
-describe('journey', () => {
-  const legs = (from: string, to: string) =>
-    journey(from ? at(from) : root, stopsTo(to ? at(to) : root)).map((l) =>
-      [l.hop, l.branch.id || 'Start', l.via && `über ${l.via}`].filter(Boolean).join(' '),
-    );
-
-  it('geht zum nächsten Halt', () => {
-    expect(legs('', 'e4')).toEqual(['down e4 über e4']);
-  });
-  it('geht einen weiten Weg in einem Zug, aus der Karte am Anfang des Wegs', () => {
-    expect(legs('', 'e4 e5 Nf3 Nc6 Bc4')).toEqual(['down e4 e5 Nf3 Nc6 Bc4 über e4']);
-  });
-  it('geht in einem Schritt zurück', () => {
-    expect(legs('e4 c5 c3', 'e4')).toEqual(['up e4']);
-    expect(legs('e4 c5 c3', '')).toEqual(['up Start']);
-  });
-  it('geht zum Nachbarast über die gemeinsame Stelle', () => {
-    expect(legs('e4 c5 c3', 'e4 e5 Nf3 Nc6')).toEqual(['up e4', 'down e4 e5 Nf3 Nc6 über e4 e5 Nf3 Nc6']);
-    expect(legs('c4', 'e4')).toEqual(['up Start', 'down e4 über e4']);
-  });
-  it('bleibt bei einem anderen Opening derselben Stellung stehen', () => {
-    expect(legs('e4', 'e4')).toEqual(['side e4']);
   });
 });
 

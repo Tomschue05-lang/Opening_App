@@ -194,16 +194,19 @@
   {/if}
   {#if picked}<i class="sq last" style:transform={at(picked)}></i>{/if}
   {#each missed as square (square)}<i class="sq miss" style:transform={at(square)}></i>{/each}
-  {#each position.pieces as p (p.id)}
-    {@const held = drag?.on && drag.square === p.square && !p.gone ? drag : null}
-    <i
-      class="piece"
-      class:gone={p.gone}
-      class:held={!!held}
-      data-piece={p.side + p.role}
-      style:transform={held ? `translate(${held.dx}px, ${held.dy}px) ${at(p.square)}` : at(p.square)}
-    ></i>
-  {/each}
+  <!-- Dreht sich das Brett, stehen die Figuren sofort richtig, statt alle quer hinüberzugleiten -->
+  {#key flip}
+    {#each position.pieces as p (p.id)}
+      {@const held = drag?.on && drag.square === p.square && !p.gone ? drag : null}
+      <i
+        class="piece"
+        class:gone={p.gone}
+        class:held={!!held}
+        data-piece={p.side + p.role}
+        style:transform={held ? `translate(${held.dx}px, ${held.dy}px) ${at(p.square)}` : at(p.square)}
+      ></i>
+    {/each}
+  {/key}
   {#each targets as m (m.uci)}<i class="sq dot" style:transform={at(m.to)}></i>{/each}
   {#if arrows.length || over === 'back'}
     <svg viewBox="0 0 8 8" aria-hidden="true">

@@ -1,6 +1,6 @@
 <script lang="ts">
   // Karte im Repertoire-Baum: kleines Brett mit der nächsten Stellung. Führt sie zu einem Opening, steht dessen Name vorn,
-  // sonst der Zug. Beim Klick wächst das kleine Brett zum großen (lib/tree-scene.ts).
+  // sonst der Zug.
   import TreeBoard from './TreeBoard.svelte';
   import PerfectMark from './PerfectMark.svelte';
   import type { Position } from '../lib/position';
@@ -46,7 +46,7 @@
   onpointermove={(e) => e.pointerType === 'mouse' && onactive()}
   onfocus={onactive}
 >
-  <span class="mini" data-mini><TreeBoard {position} {side} /></span>
+  <span class="mini"><TreeBoard {position} {side} /></span>
   <span class="text">
     <span class="title">{title}</span>
     <span class="sub">
@@ -90,7 +90,6 @@
   .mini {
     display: block;
     width: calc(var(--card-h, 4.75rem) - 1rem);
-    z-index: 1;
   }
   .text {
     display: grid;
