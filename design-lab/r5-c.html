@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de" data-theme="neon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R5-C · Eröffnungs-Gebirge</title>
+<link rel="stylesheet" href="shared/lab.css">
+<script src="shared/hud.js"></script>
+<link rel="stylesheet" href="r5-c.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <canvas id="ter" aria-hidden="true"></canvas>
+  <canvas id="ov" tabindex="0" aria-label="Gelände der Openings. Ziehen: Kamera schwenken, Mausrad: Höhe, W S vor und zurück, A D drehen, Q E Höhe. Gipfel anklicken oder mit Strg+K suchen."></canvas>
+</div>
+
+<header id="top">
+  <div class="brand"><span class="mk" aria-hidden="true"></span><b>Gebirge</b><small id="count"></small></div>
+  <nav id="chips" class="chips" aria-label="Filter"></nav>
+  <span class="sp"></span>
+  <button id="btn-ov" class="tb" title="Zurück in die Übersicht (O)">Übersicht</button>
+  <button id="btn-search" class="tb" aria-label="Suche öffnen (Strg+K oder /)">Suche <kbd>⌘K</kbd></button>
+</header>
+
+<div id="compass" aria-hidden="true">
+  <svg viewBox="-32 -32 64 64"><circle r="26" class="cr"/><g id="needle"><path d="M0-24 L5 2 L0 -2 L-5 2Z" class="nn"/><path d="M0 24 L5 2 L0 6 L-5 2Z" class="ns"/></g><text y="-27.5" text-anchor="middle" class="nt">N</text></svg>
+</div>
+
+<aside id="bcard" hidden aria-label="Gipfelansicht: Brett">
+  <div class="bh"><small id="b-eco"></small><b id="b-name"></b></div>
+  <div id="b-host"></div>
+  <p id="b-moves"></p>
+</aside>
+
+<aside id="panel" aria-label="Gipfeldetails">
+  <button id="p-toggle" aria-expanded="true" aria-label="Panel ein- oder ausklappen" title="Panel ein-/ausklappen">›</button>
+  <div id="p-body"></div>
+</aside>
+
+<canvas id="mini" aria-label="Minikarte" title="Minikarte: klicken zum Hinfliegen"></canvas>
+<div id="flag" hidden></div>
+
+<div id="search" hidden role="dialog" aria-label="Suche">
+  <div class="sbox">
+    <input id="q" type="text" placeholder="Opening, ECO oder Zug …" autocomplete="off" spellcheck="false" aria-label="Suchbegriff">
+    <ul id="sres" role="listbox"></ul>
+    <p class="sh"><kbd>↑</kbd><kbd>↓</kbd> wählen · <kbd>Enter</kbd> hinfliegen · <kbd>Esc</kbd> schließen</p>
+  </div>
+</div>
+
+<div id="hint">Ziehen: Kamera · Rad: Höhe · WASD · Q/E</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="r5-c.js"></script>
+</body>
+</html>
