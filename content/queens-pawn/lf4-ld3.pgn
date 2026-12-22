@@ -1,0 +1,24 @@
+[Event "Queen's Pawn Game: London: Läufer tauschen, dann ...c5"]
+[Result "*"]
+
+1. d4
+d5 { Nimm dir auch einen Platz in der Mitte und bewach e4. [%cal Gd5e4] [%hint Besetze die Mitte mit einem Bauern.] }
+2. Bf4
+c6 { Stützt d5 und öffnet der Dame den Weg nach b6. [%cal Gd8b6] [%hint Stütze das Zentrum mit einem kleinen Bauernzug.] }
+3. e3
+Bf5 { Der Läufer geht hinaus, bevor ...e6 ihn einsperrt. [%cal Gf5c2] [%hint Welche Figur käme nach ...e6 nicht mehr heraus?] }
+4. Nf3
+e6 { Der Läufer ist draußen, jetzt stützt du d5 sicher. [%hint Stütze d5 und öffne den Läufer f8.] }
+5. Bd3
+Bxd3 { Tausche seinen guten Läufer ab, bevor er angreift. [%hint Welche weiße Figur ist für dich am gefährlichsten?] }
+6. Qxd3
+Nf6 { Der Springer bewacht e4 und macht die Rochade bereit. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+7. Nbd2
+Bd6 { Du bietest den Tausch seines aktiven Läufers f4 an. [%cal Gd6f4] [%hint Frag den starken weißen Läufer, ob er tauschen will.] }
+8. Bxd6
+Qxd6 { Die Dame steht aktiv und stützt später ...c5. [%cal Gd6c5] [%hint Nimm mit der Figur zurück, die dabei aktiv wird.] }
+9. O-O
+O-O { Der König ist sicher, der Turm kommt ins Spiel. [%hint Bring den König in Sicherheit.] }
+10. c3
+c5 { Jetzt der Hebel: Du greifst d4 an und bekommst Raum. [%cal Gc5d4] [%hint Welcher Bauernzug greift die weiße Mitte an?] }
+*

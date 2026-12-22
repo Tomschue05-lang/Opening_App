@@ -114,27 +114,6 @@ export const branchOf = (root: Branch, opening: string): Branch | null => {
 /** Liegt `b` hinter `a` (oder ist es selbst)? */
 export const isBelow = (a: Branch, b: Branch) => a.path.every((san, i) => b.path[i] === san);
 
-/** Eine Bewegung im Baum: zurück, weiter oder zu einem anderen Opening derselben Stellung. */
-export interface Leg {
-  branch: Branch;
-  hop: 'up' | 'down' | 'side';
-  /** Karte (Kennung), aus der das neue Brett wächst */
-  via?: string;
-}
-
-/**
- * Bewegungen vom Halt `from` bis ans Ende von `way` (alle Halte ab der Grundstellung): erst zurück bis zur letzten
- * gemeinsamen Stelle, dann in einem Zug ans Ziel. So bleibt auch ein weiter Sprung aus der Suche kurz.
- */
-export function journey(from: Branch, way: Branch[]): Leg[] {
-  let i = 0;
-  while (i + 1 < way.length && isBelow(way[i + 1], from)) i++;
-  const branch = way[way.length - 1];
-  const on: Leg[] = i + 1 < way.length ? [{ branch, hop: 'down', via: way[i + 1].id }] : [];
-  if (way[i].id !== from.id) return [{ branch: way[i], hop: 'up' }, ...on];
-  return on.length ? on : [{ branch, hop: 'side' }];
-}
-
 /** Züge in deutscher Notation mit Zugnummern, z. B. „2.Sf3 Sc6“; `from` ist der erste Halbzug (0-basiert). */
 export const movesText = (sans: string[], from: number) =>
   sans.map((san, i) => ((from + i) % 2 === 0 || i === 0 ? moveNo(from + i) : '') + de(san)).join(' ');

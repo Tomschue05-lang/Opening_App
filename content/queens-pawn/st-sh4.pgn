@@ -1,0 +1,22 @@
+[Event "Queen's Pawn Game: 5.Sh4?? verliert den Springer"]
+[Result "*"]
+
+1. d4
+d5 { Nimm dir auch einen Platz in der Mitte und bewach e4. [%cal Gd5e4] [%hint Besetze die Mitte mit einem Bauern.] }
+2. Nf3
+c6 { Stützt d5 und öffnet der Dame den Weg nach b6. [%cal Gd8b6] [%hint Stütze das Zentrum mit einem kleinen Bauernzug.] }
+3. Bf4
+Bf5 { Der Läufer geht hinaus, bevor ...e6 ihn einsperrt. [%cal Gf5c2] [%hint Welche Figur käme nach ...e6 nicht mehr heraus?] }
+4. e3
+e6 { Der Läufer ist draußen, jetzt stützt du d5 sicher. [%hint Stütze d5 und öffne den Läufer f8.] }
+5. Nh4 { Ein grober Fehler: Nach ...e6 reicht deine Dame bis h4. [%cal Gd8h4] }
+5... Qxh4 { Der Springer ist ungedeckt: eine ganze Figur. [%hint Schau, ob der Springer überhaupt gedeckt ist.] }
+6. g3 { Weiß greift deine Dame an. [%cal Rg3h4] }
+6... Qd8 { Die Dame geht sicher nach Hause, die Figur bleibt dein. [%hint Rette die Dame auf ihr sicherstes Feld.] }
+7. c4
+Nf6 { Mit Figur mehr entwickelst du einfach in Ruhe. [%hint Entwickle den Königsspringer.] }
+8. Nc3
+dxc4 { Jeder Tausch hilft dir mit einer Figur mehr. [%hint Löse die Spannung in der Mitte.] }
+9. Bxc4
+Nbd7 { Der Springer will nach b6 und den Lc4 angreifen. [%cal Gd7b6] [%hint Entwickle den Damenspringer.] }
+*

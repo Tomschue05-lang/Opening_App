@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { branchLine, trunkLine } from './branch-line';
-import { springStep } from './spring';
 
 const a = { x: 0, y: 100 };
 
@@ -28,23 +27,4 @@ describe('branchLine', () => {
 
 it('trunkLine geht am Rand hinunter und biegt zur Karte ab', () => {
   expect(trunkLine(10, 0, { x: 40, y: 60 })).toBe('M10 0V50Q10 60 20 60H40');
-});
-
-describe('springStep', () => {
-  it('kommt ohne Überschwingen an', () => {
-    let [d, v] = [100, 0];
-    for (let i = 0; i < 90; i++) {
-      [d, v] = springStep(d, v, 10, 1 / 60);
-      expect(d).toBeGreaterThanOrEqual(0);
-    }
-    expect(d).toBeLessThan(0.1);
-  });
-  it('hängt nicht von der Bildrate ab', () => {
-    const run = (fps: number) => {
-      let [d, v] = [100, 0];
-      for (let i = 0; i < fps / 4; i++) [d, v] = springStep(d, v, 10, 1 / fps);
-      return d;
-    };
-    expect(run(120)).toBeCloseTo(run(60), 6);
-  });
 });

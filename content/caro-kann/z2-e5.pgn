@@ -1,0 +1,14 @@
+[Event "Caro-Kann: 2.e5: Übergang in den Vorstoß"]
+[Result "*"]
+
+1. e4 c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
+2. e5 d5 { Setz dich in die Mitte, e5 kommt nicht weiter. [%hint Zieh den d-Bauern zwei Felder.] }
+3. d4 Bf5 { Jetzt ist es die Vorstoßvariante. [%cal Gf5c2] [%hint Bring den Damenläufer heraus, bevor du den e-Bauern ziehst.] }
+4. Nf3 e6 { Stützt d5. Der Damenläufer ist schon draußen, er wird nicht eingesperrt. [%hint Stütze d5 und öffne den Läufer f8.] }
+5. Be2 c5 { Greif d4 an: Auf ihn stützt sich der Bauer e5. [%cal Gc5d4] [%hint Greif d4 mit einem Bauern an.] }
+6. O-O Nc6 { Zweiter Angreifer auf d4. [%cal Gc6d4] [%hint Erhöhe den Druck auf d4.] }
+7. c3 cxd4 { Öffnet die c-Linie für deinen Turm. [%hint Löse die Spannung in der Mitte.] }
+8. cxd4 Nge7 { Über e7, denn f6 bewacht der Bauer e5. [%cal Re5f6] [%hint Entwickle den zweiten Springer.] }
+9. Nc3 Nc8 { Der Springer will nach b6, der Weg führt über c8. So wird auch der Lf8 frei. [%cal Gc8b6] [%hint Bring den Springer e7 auf den Weg zum Damenflügel.] }
+10. Be3 Nb6 { Von hier schaut er nach c4. [%cal Gb6c4] [%hint Führe die Springerreise zu Ende.] }
+*

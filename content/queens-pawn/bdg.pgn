@@ -1,0 +1,24 @@
+[Event "Queen's Pawn Game: Blackmar-Diemer: sicher abwehren"]
+[Result "*"]
+
+1. d4
+d5 { Nimm dir auch einen Platz in der Mitte und bewach e4. [%cal Gd5e4] [%hint Besetze die Mitte mit einem Bauern.] }
+2. e4 { Weiß bietet einen Bauern für schnelle Entwicklung. [%cal Re4d5] }
+2... dxe4 { Nimm an: Mit ruhiger Entwicklung behältst du den Bauern. [%hint Nimm den angebotenen Bauern.] }
+3. Nc3
+Nf6 { Der Springer deckt den Bauern e4. [%cal Gf6e4] [%hint Deck deinen Bauern mit einer Entwicklung.] }
+4. f3
+exf3 { Nimm auch diesen Bauern, sonst öffnet Weiß Linien mit fxe4. [%hint Tausch den Bauern, der deinen e4 angreift.] }
+5. Nxf3
+c6 { Nimmt dem Springer c3 die Felder b5 und d5. [%cal Gc6d5] [%hint Sperre den weißen Springer mit einem Bauern aus.] }
+6. Bc4
+Bf5 { Der Läufer geht hinaus, bevor ...e6 ihn einsperrt. [%cal Gf5c2] [%hint Welche Figur käme nach ...e6 nicht mehr heraus?] }
+7. O-O
+e6 { e6 schützt f7 vor dem Lc4. [%cal Rc4f7] [%hint Dein Feld f7 braucht eine Mauer.] }
+8. Ne5
+Bg6 { Er deckt f7. Nimmt Weiß ihn, bekommt dein Turm die h-Linie. [%cal Gg6f7] [%hint Zieh den Läufer dorthin, wo er f7 schützt.] }
+9. Bg5
+Be7 { Löst die Fesselung: Der Sf6 ist wieder gut gedeckt. [%hint Stell eine Figur zwischen Läufer g5 und deine Dame.] }
+10. Nxg6
+hxg6 { Nimm zur Mitte hin: Der Turm bekommt die h-Linie. [%cal Gh8h2] [%hint Schlag so zurück, dass dein Turm eine Linie bekommt.] }
+*

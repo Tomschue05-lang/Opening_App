@@ -1,16 +1,16 @@
 [Event "Italienisch: Zweispringer 4...Lc5 (Traxler)"]
 [Result "*"]
 
-1. e4 { [%hint Der Königsbauer zwei Felder.] }
-1... e5 2. Nf3 { [%hint Entwickle den Königsspringer mit Angriff.] }
-2... Nc6 3. Bc4 { [%hint Entwickle den Läufer zum schwächsten Punkt f7.] }
-3... Nf6 4. Ng5 { [%hint Greif f7 zweimal an.] }
+1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
+1... e5 2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 3. Bc4 { Die Italienische Partie: Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum schwächsten Punkt f7.] }
+3... Nf6 4. Ng5 { Springer und Läufer greifen beide f7 an. [%cal Gg5f7,Gc4f7] [%hint Greif f7 zweimal an.] }
 4... Bc5 { Der Traxler: Schwarz ignoriert f7 und zielt auf f2. [%cal Rc5f2] }
 5. Bxf7+ { Nimm f7 mit Schach, der König muss ziehen. [%hint Schlag auf f7 mit Schach.] }
 ( 5. Nxf7 { Auch spielbar, aber nach ...Lxf2+ wird es sehr wild. } )
 5... Ke7 6. Bc4 { Der Läufer zieht sich zurück, du hast einen Bauern mehr. [%hint Zieh den Läufer nach c4 zurück.] }
 6... Qe8 7. c3 { Nimmt dem Springer d4, bereitet d4 vor. [%cal Gc3d4] [%hint Nimm dem Springer das Feld d4.] }
 7... d6 8. d3 { Solide, e4 gedeckt. [%hint Decke e4.] }
-8... h6 9. Nf3 { [%hint Zieh den Springer zurück.] }
+8... h6 9. Nf3 { Der h-Bauer greift ihn an, also zurück. [%cal Rh6g5] [%hint Zieh den Springer zurück.] }
 9... Rf8 10. O-O { Ein Bauer mehr, der schwarze König steht in der Mitte. [%hint Rochiere.] }
 *

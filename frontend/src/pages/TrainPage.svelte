@@ -899,7 +899,7 @@
           {#if evalOn && !engineFailed}<div class="evcol">
               <EvalBar {score} turn={board.turnColor === 'white' ? 'w' : 'b'} {flipped} />
             </div>{/if}
-          <div class="bwrap" data-board>
+          <div class="bwrap">
             <Board
               {...board}
               orientation={flipped ? 'black' : 'white'}

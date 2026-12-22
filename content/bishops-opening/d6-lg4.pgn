@@ -1,0 +1,14 @@
+[Event "Läuferspiel: 2...d6 3.Sf3 Lg4 Seekadettenmatt"]
+[Result "*"]
+
+1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] } 1... e5 2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
+2... d6 3. Nf3 { Erst entwickeln, mit Blick auf e5. [%cal Gf3e5] [%hint Bring den Königsspringer mit Druck auf e5 heraus.] }
+3... Bg4 { Fesselt deinen Springer an die Dame. [%cal Rg4d1] }
+4. Nc3 { Ruhig entwickeln, der zweite Springer kann nach d5 springen. [%cal Gc3d5] [%hint Entwickle den zweiten Springer.] }
+( 4. Ng5?? { Der Springer verlässt die Dame: ...Lxd1 nimmt sie einfach. [%cal Rg4d1] } )
+4... h6 { Ein Fehler: Kein schwarzer Springer deckt e5 oder d5. Genau dann klappt der Trick. [%csl Ye5,Yd5] }
+5. Nxe5 { Trotz Fesselung! Nimmt Schwarz die Dame, folgt Matt. [%cal Gc4f7,Gc3d5] [%hint Schlag auf e5, auch wenn deine Dame dann hängt.] }
+5... Bxd1 { Schwarz greift zu. Besser wäre ...dxe5 6.Dxg4, dann hast du nur einen Bauern mehr. }
+6. Bxf7+ { Schach: Der König hat nur e7. [%cal Gc4f7] [%hint Gib mit dem Läufer Schach.] }
+6... Ke7 7. Nd5# { Matt mit drei Leichtfiguren. [%cal Gd5e7] [%hint Der zweite Springer setzt matt.] }
+*
