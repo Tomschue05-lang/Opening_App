@@ -1,6 +1,5 @@
 // Reine Logik für „Neu lernen“ (I7): Auswahl der nächsten neuen Linien, Tageslimit, Sitzungsplan (ohne Runes, testbar).
 import { isNeverPlayed, today, type Store } from './progress-core';
-import { shuffle } from './review-core';
 
 const LEARN_DEFAULT = 3;
 const LEARN_MAX = 10;
@@ -85,4 +84,14 @@ export function progressOf(s: LearnSession): { phase: LearnPhase; n: number; tot
   const total = s.steps.filter((x) => x.phase === 'train').length;
   if (st.phase === 'recap') return { phase: st.phase, n: s.steps.slice(0, s.idx + 1).filter((x) => x.phase === 'recap').length, total };
   return { phase: st.phase, n: Math.floor(s.idx / 2) + 1, total };
+}
+
+/** Fisher-Yates mit austauschbarer Zufallsquelle. */
+export function shuffle<T>(xs: readonly T[], rnd: () => number = Math.random): T[] {
+  const a = [...xs];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
 }

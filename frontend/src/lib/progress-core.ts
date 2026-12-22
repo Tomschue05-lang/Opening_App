@@ -6,7 +6,7 @@ import { emptyPuzzleData, trimStats, type PuzzleData, type PuzzleStat } from './
 export const KEY_V1 = 'opening-trainer-v1';
 export const KEY_V2 = 'opening-trainer-v2';
 
-type RunMode = 'train' | 'mixed' | 'perfect' | 'review' | 'weak' | 'recap';
+type RunMode = 'train' | 'mixed' | 'perfect' | 'weak' | 'recap';
 
 interface WeakPly {
   n: number;

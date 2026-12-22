@@ -13,7 +13,6 @@ const PLACE: Record<Route['page'], { tab: string; depth: number }> = {
   train: { tab: 'openings', depth: 2 },
   mixed: { tab: 'openings', depth: 2 },
   learn: { tab: 'openings', depth: 1 },
-  review: { tab: 'review', depth: 0 },
   perfect: { tab: 'perfect', depth: 0 },
   puzzles: { tab: 'puzzles', depth: 0 },
   play: { tab: 'play', depth: 0 },
