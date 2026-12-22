@@ -1,0 +1,122 @@
+name = "Bird's Opening"
+side = "white"
+description = "1.f4: Der Bauer kontrolliert e5, dazu Sf3, e3 und Fianchetto. Gegen 1...e5 gibt es das From-Gambit."
+
+[[groups]]
+id = "from"
+name = "1...e5 From-Gambit"
+description = "Schwarz geht ins Gambit: Nach fxe5 d6 greift er mit Tempo an"
+
+[[groups]]
+id = "d5"
+name = "1...d5 Holländisch-Umkehr"
+description = "Der Bird-Aufbau: e3, Le2 oder b3 mit Lb2, dazu d3 und Se5"
+
+[[groups]]
+id = "e6"
+name = "1...e6 Stonewall"
+description = "Schwarz baut eine Stonewall-Struktur, du antwortest mit Fianchetto"
+
+[[groups]]
+id = "andere"
+name = "Andere Aufbauten"
+description = "Königsindische Struktur"
+
+[[variations]]
+id = "from-bxd6"
+file = "from-bxd6.pgn"
+group = "from"
+title = "From-Gambit 3...Lxd6 4.Sf3 g5"
+intro = "Du nimmst den Gambitbauern, Schwarz greift mit ...g5 an: Du antwortest im Zentrum und tauschst die Damen."
+quiz = "Wohin entwickelst du den Lc1 gegen den Springer auf c6? [%cal Gc1f4]"
+[variations.summary]
+why = "Nach d4 und Se5 steht Weiß im Endspiel dank Läuferpaar sicher."
+my_ideas = ["Lf4 und Lc4 entwickeln [%cal Gc1f4,Gf1c4]"]
+opponent_ideas = ["...Lf5 entwickelt sich mit Tempo [%cal Rc8f5]"]
+continuation = "9...Lf5 10.Sa3: Weiß hat das Läuferpaar und einen soliden Bauern auf e5."
+
+[[variations]]
+id = "from-nf6"
+file = "from-nf6.pgn"
+group = "from"
+title = "From-Gambit 4...Sf6 5.g3"
+intro = "Schwarz entwickelt sich ruhig, du fianchettierst den Läufer und rochierst kurz."
+[variations.summary]
+why = "Fianchetto und d3: kein Angriffsziel für Schwarz, du bleibst solide."
+my_ideas = ["Lg5 greift den Sf6 an [%cal Gc1g5]", "Se5 besetzt das starke Feld [%cal Gf3e5]"]
+opponent_ideas = ["...Sd5 wird frei [%cal Rf6d5]"]
+continuation = "8...Lc5 9.Sc3: Weiß ist solide und entwickelt, die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "main"
+file = "main.pgn"
+group = "d5"
+title = "Hauptlinie 2...Sf6 3.e3 g6 4.Le2"
+intro = "Der klassische Bird-Aufbau: e3, Le2, 0-0, d3 und die Dame nach e1."
+quiz = "Wohin geht deine Dame für den Angriff auf dem Königsflügel? [%cal Ge1h4]"
+[variations.summary]
+why = "Mit De1-h4 und Se5 wird der Königsflügel zur Angriffsbasis."
+my_ideas = ["Dh4 zum Königsflügel [%cal Ge1h4]", "Sb5 zielt auf c7 [%cal Gc3b5]"]
+opponent_ideas = ["...Sb4 gegen d3 und c2 [%cal Rc6b4]", "...Se4 stört dein Zentrum [%cal Rf6e4]"]
+continuation = "8...d4 9.Sb5: Weiß hat gute Figuren und Spiel am Königsflügel."
+
+[[variations]]
+id = "larsen"
+file = "larsen.pgn"
+group = "d5"
+title = "Larsen-Aufbau mit b3"
+intro = "Mit b3 und Lb2 drückst du auf der langen Diagonale gegen e5 und g7."
+quiz = "Wohin zielt dein Lb2 über die lange Diagonale? [%cal Gb2g7]"
+[variations.summary]
+why = "Der Springer auf e5 ist von f4 und Lb2 gedeckt und lähmt Schwarz."
+my_ideas = ["Ld4 tauscht Läufer gegen Springer [%cal Gb2d4]", "Sc6 tauscht den gegnerischen Springer [%cal Ge5c6]"]
+opponent_ideas = ["...Sxe5 beseitigt den Springer [%cal Rc6e5]", "...Db6 gegen b3 [%cal Rd8b6]"]
+continuation = "8...Sxe5 9.fxe5: Weiß hat die f-Linie und Druck."
+
+[[variations]]
+id = "g6-g3"
+file = "g6-g3.pgn"
+group = "d5"
+title = "2...g6 3.g3 Fianchetto"
+intro = "Beide Seiten fianchettieren: Du spielst d3 und c3, die Dame geht nach e1."
+[variations.summary]
+why = "Das Doppel-Fianchetto ist ruhig, du hast f4 als Raumvorteil."
+my_ideas = ["Dh4 zum Angriff [%cal Ge1h4]", "Sbd2 und e4 [%cal Gb1d2]"]
+opponent_ideas = ["...Lg4 fesselt den Sf3 [%cal Rc8g4]"]
+continuation = "8...Lg4 9.Sbd2: Weiß hat e4 im Visier."
+
+[[variations]]
+id = "c5"
+file = "c5.pgn"
+group = "d5"
+title = "2...c5 3.e3 Sf6 4.b3"
+intro = "Du baust mit Lb2 und Ld3 ein starkes Zentrum gegen den ...c5-Aufbau."
+[variations.summary]
+why = "Läufer auf b2 und d3 zielen auf h7 und die lange Diagonale."
+my_ideas = ["Lxh7 droht am Königsflügel [%cal Gd3h7]", "Se5 bringt den Springer ins Zentrum [%cal Gf3e5]", "Te1 und e4 [%cal Ga1e1]"]
+opponent_ideas = ["...Se4 stört [%cal Rf6e4]", "...Ld6 drückt gegen f4 [%cal Re7d6]"]
+continuation = "9...O-O 10.Tae1: Weiß hat leichten Vorteil und e4 als Ziel."
+
+[[variations]]
+id = "e6-stonewall"
+file = "e6-stonewall.pgn"
+group = "e6"
+title = "1...e6 2.Sf3 d5"
+intro = "Schwarz baut eine Stonewall-Struktur, du antwortest mit Fianchetto und Se5."
+[variations.summary]
+why = "Se5 ist durch f4 gedeckt und stört Schwarz, ohne Material zu geben."
+my_ideas = ["Lf3 greift d5 an [%cal Ge2f3]", "Sc6 tauscht den Springer [%cal Ge5c6]"]
+opponent_ideas = ["...Se4 stört dein Zentrum [%cal Rf6e4]", "...c5 öffnet den Damenflügel [%cal Rc7c5]"]
+continuation = "8...c5 9.Lf3: Weiß hat das bessere Zentrum."
+
+[[variations]]
+id = "nf6-g6"
+file = "nf6-g6.pgn"
+group = "andere"
+title = "1...Sf6 2.Sf3 g6 3.g3"
+intro = "Schwarz wählt Königsindisch, du spiegelst mit g3, Lg2 und d3."
+[variations.summary]
+why = "Mit c3 bereitest du e4 vor und hältst den Bauernhebel parat."
+my_ideas = ["Db3 gegen b7 [%cal Gd1b3]", "Se5 besetzt das Feld [%cal Gf3e5]"]
+opponent_ideas = ["...Se4 stört dein Zentrum [%cal Rf6e4]"]
+continuation = "7...e5 8.fxe5: Weiß hat den Bauernhebel und ein gutes Zentrum."

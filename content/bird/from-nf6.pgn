@@ -1,0 +1,12 @@
+[Event "Bird: From-Gambit 4...Sf6"]
+[Result "*"]
+
+1. f4 { [%cal Gf4e5] [%hint Spiele den f-Bauern zwei Felder.] }
+1... e5 2. fxe5 { [%hint Schlage auf e5.] }
+2... d6 3. exd6 { [%hint Nimm weiter auf d6.] }
+3... Bxd6 4. Nf3 { [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+4... Nf6 5. g3 { Der Läufer geht nach g2, der König rochiert kurz. [%cal Gf1g2] [%hint Bereite den Fianchetto-Läufer vor.] }
+5... O-O 6. Bg2 { Der Läufer zielt auf das Zentrum und b7. [%cal Gg2b7] [%hint Fianchetto auf g2.] }
+6... Nc6 7. O-O { [%hint Rochiere kurz.] }
+7... Re8 8. d3 { Stützt e4 und öffnet den Damenflügel. [%cal Gd3e4] [%hint Stütze e4 mit d3.] }
+*
