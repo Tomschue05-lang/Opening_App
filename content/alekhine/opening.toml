@@ -1,0 +1,104 @@
+name = "Alekhine's Defense"
+side = "black"
+description = "1.e4 Sf6 2.e5 Sd5: Schwarz lockt die Bauern nach vorn und greift das Zentrum später an."
+stats_from = "1.e4 Nf6"
+
+[[groups]]
+id = "vier"
+name = "Vierbauern und Tausch 4.c4"
+description = "4.c4 Sb6: Weiß baut das Zentrum, du greifst es an"
+
+[[groups]]
+id = "mod"
+name = "Moderne Variante 4.Sf3"
+description = "Ruhige Entwicklung, ...Lg4 oder ...g6"
+
+[[groups]]
+id = "chase"
+name = "Chase-Variante 3.c4"
+description = "Weiß vertreibt den Springer sofort"
+
+[[variations]]
+id = "vier"
+file = "vier.pgn"
+group = "vier"
+title = "5.f4: Vierbauernangriff"
+intro = "Weiß baut vier Bauern in die Mitte, du greifst sie mit ...dxe5 und ...Lf5 an."
+[variations.summary]
+why = "...dxe5, dann ...Sc6 und ...Lf5 greifen die Basis d4 an."
+my_ideas = ["...Lf5 und ...e6 [%cal Gf5c2]", "...Sc6 gegen d4 [%cal Gc6d4]"]
+opponent_ideas = ["e5-e6 oder d5 mit Raum [%cal Re5e6]"]
+continuation = "11.O-O f6: Schwarz hebelt das Zentrum."
+
+[[variations]]
+id = "tausch-cxd6"
+file = "tausch-cxd6.pgn"
+group = "vier"
+title = "5.exd6 cxd6"
+intro = "Weiß tauscht auf d6, du schlägst mit dem c-Bauern und baust ...g6 auf."
+[variations.summary]
+why = "...d5 und ...Lg7 machen Weiß das Zentrum schwer."
+my_ideas = ["...Lg7 drückt auf d4 [%cal Gg7d4]", "...Sc6 und ...Lf5 [%cal Gb8c6]"]
+opponent_ideas = ["Lh6 tauscht den Läufer [%cal Re3h6]"]
+continuation = "10.cxd5 Sxd5: ausgeglichen."
+
+[[variations]]
+id = "tausch-exd6"
+file = "tausch-exd6.pgn"
+group = "vier"
+title = "5.exd6 exd6"
+intro = "Weiß tauscht auf d6, du schlägst mit dem e-Bauern und entwickelst solide."
+[variations.summary]
+why = "Der e-Bauer öffnet den Läufer f8, ...O-O ist schnell möglich."
+my_ideas = ["...Lf5 und ...O-O [%cal Gc8f5]", "...Lxd6 oder ...d5 [%cal Ge7d6]"]
+opponent_ideas = ["Ld3 zielt auf h7 [%cal Rd3h7]"]
+continuation = "8.Sge2 Sc6: ausgeglichen."
+
+[[variations]]
+id = "mod-bg4"
+file = "mod-bg4.pgn"
+group = "mod"
+title = "4.Sf3 Lg4"
+intro = "Du fesselst den Sf3 und baust dann mit ...e6 und ...Le7 ein solides Zentrum auf."
+[variations.summary]
+why = "...Lg4 und ...e6 geben dir eine solide, flexible Struktur."
+my_ideas = ["...Sb6 greift c4 an [%cal Gb6c4]", "...Lh5 fesselt den Sf3 [%cal Gh5f3]"]
+opponent_ideas = ["c5 vertreibt den Sb6 [%cal Rc4c5]"]
+continuation = "11.Dc2 Sd7: Schwarz steht solide."
+
+[[variations]]
+id = "mod-g6"
+file = "mod-g6.pgn"
+group = "mod"
+title = "4.Sf3 g6 5.Lc4"
+intro = "Du fianchettierst den Läufer, Weiß greift den Springer an, du ziehst nach b6."
+[variations.summary]
+why = "Der Springer auf b6 ist sicher, der Läufer g7 drückt auf d4."
+my_ideas = ["...Lg7 gegen d4 [%cal Gg7d4]", "...O-O und ...a5 [%cal Gg8g7]"]
+opponent_ideas = ["Lb3 und a4-a5 [%cal Rb3f7]"]
+continuation = "8.Sbd2 O-O: Weiß hat Raum, du hast Gegenspiel."
+
+[[variations]]
+id = "mod-nb6"
+file = "mod-nb6.pgn"
+group = "mod"
+title = "4.Sf3 Sb6 5.a4 a5"
+intro = "Du hältst den Springer auf b6 und stoppst a5 mit ...a5."
+[variations.summary]
+why = "...a5 verhindert a4-a5 und sichert den Springer."
+my_ideas = ["...Lg4 und ...e6 [%cal Gc8g4]", "...dxe5 [%cal Gd6e5]"]
+opponent_ideas = ["a4 und a5 jagen den Springer [%cal Ra4a5]"]
+continuation = "8.Bd3 Be7: ausgeglichen."
+
+[[variations]]
+id = "chase"
+file = "chase.pgn"
+group = "chase"
+title = "3.c4 Sb6 4.c5 Sd5"
+intro = "Weiß jagt den Springer sofort, du gehst nach d5 und tauschst auf c3."
+[variations.summary]
+why = "Der Tausch auf c3 beseitigt Weißs Raumvorteil."
+my_ideas = ["...dxc5 [%cal Gd6c5]", "...Sc6 und ...Le7 [%cal Gb8c6]"]
+opponent_ideas = ["Lc4 zielt auf e6 [%cal Rc4e6]"]
+continuation = "7...d6 8.cxd6 Lxd6: Schwarz entwickelt sich."
+
