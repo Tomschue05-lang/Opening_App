@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de" data-theme="neon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R5-B · Tresor-Trommeln</title>
+<link rel="stylesheet" href="shared/lab.css">
+<script src="shared/hud.js"></script>
+<link rel="stylesheet" href="r5-b.css">
+</head>
+<body>
+<svg id="defs" width="0" height="0" aria-hidden="true" style="position:absolute"><defs></defs></svg>
+<div id="app">
+  <header id="top">
+    <div class="brand"><span class="bk">Tresor</span><small>Opening-Schloss</small></div>
+    <nav id="chips" class="chips" aria-label="Filter"></nav>
+    <span class="sp"></span>
+    <button id="snd" class="chip" aria-pressed="true" title="Klickgeräusch beim Einrasten">Ton an</button>
+    <button id="srchbtn" class="chip search" aria-label="Suche öffnen (Strg+K oder /)"><span>Suche</span><kbd>⌘K</kbd></button>
+  </header>
+
+  <section id="flap" aria-live="polite" aria-label="Aktuelle Linie">
+    <div class="fl-row" id="fr1"></div>
+    <div class="fl-row" id="fr2"></div>
+  </section>
+
+  <main id="main">
+    <section id="lock" aria-label="Kombinationsschloss">
+      <div class="housing">
+        <div class="lockbar">
+          <button id="shl" class="mini" aria-label="Schloss nach links schieben">‹</button>
+          <button id="shr" class="mini" aria-label="Schloss nach rechts schieben">›</button>
+          <span id="range" class="dim">Zug 1–6</span>
+          <span class="sp"></span>
+          <span class="dim lb">Glücksrad</span>
+          <div id="wheelsw" class="seg" role="group" aria-label="Glücksrad-Modus">
+            <button data-w="freq" aria-pressed="true">Häufig</button>
+            <button data-w="due" aria-pressed="false">Fällig</button>
+            <button data-w="new" aria-pressed="false">Neu</button>
+          </div>
+        </div>
+        <div class="winwrap">
+          <div class="ptr l"></div><div class="ptr r"></div>
+          <div class="win" id="win"><div class="track" id="track"></div></div>
+        </div>
+        <i class="screw s1"></i><i class="screw s2"></i><i class="screw s3"></i><i class="screw s4"></i>
+      </div>
+      <div class="lever" aria-label="Hebel">
+        <span class="lv-cap">Hebel</span>
+        <div class="lv-slot" id="lvslot"><div class="lv-rod" id="lvrod"></div><button class="lv-knob" id="lvknob" aria-label="Hebel ziehen: zufälliges Opening üben"></button></div>
+        <span class="lv-sub" id="lvsub">Zufall</span>
+      </div>
+    </section>
+
+    <aside id="side">
+      <div class="bhead"><span id="bcap" class="dim">Position</span><button id="bend" class="mini wide">Ende zeigen</button></div>
+      <div id="board" class="bd"></div>
+      <div class="wins" id="wins" aria-label="Ergebnisse"><i class="w"></i><i class="d"></i><i class="b"></i></div>
+      <div class="wl dim" id="wlab"></div>
+      <div class="keys">
+        <button class="key" style="--kc:var(--a4)" data-a="Üben"><span>Üben</span></button>
+        <button class="key" style="--kc:var(--a3)" data-a="Wiederholen"><span>Wiederholen</span><em id="dueb"></em></button>
+        <button class="key" style="--kc:var(--a1)" data-a="Ansehen"><span>Ansehen</span></button>
+      </div>
+    </aside>
+  </main>
+
+  <footer id="foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> Trommel drehen</span>
+    <span><kbd>Tab</kbd> Trommel wechseln</span>
+    <span><kbd>Enter</kbd> Hebel ziehen</span>
+    <span><kbd>/</kbd> Suche</span>
+  </footer>
+</div>
+
+<div id="srch" role="dialog" aria-label="Opening suchen" hidden>
+  <div class="sbox">
+    <input id="sin" type="text" placeholder="Opening, ECO oder Zugfolge" autocomplete="off" spellcheck="false" aria-label="Suche">
+    <ul id="sres"></ul>
+    <div class="shint dim">↑↓ wählen · Enter rollt alle Trommeln auf die Linie · Esc schließt</div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+<script type="module" src="r5-b.js"></script>
+</body>
+</html>
