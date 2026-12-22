@@ -176,6 +176,7 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | X1 | Repertoire-Baum als Start- und Opening-Seite: Züge auf dem Brett anklicken und per Klick auf das markierte Feld zurücknehmen, Baum bis zum Opening, dort Variationen links mit Name vorn, Suche über alle Variationen, bisherige Kacheln unter `#/liste` | W1 | L | ✅ (22.12.2026) |
 | X2 | Vier Designs statt Hell/Dunkel: Hell, Dunkel, Modern, Neon (Design-Menü, Schriften lokal, Neon-Figuren) | X1 | M | ✅ (22.12.2026) |
 | X3 | Notation in den Inhalten vereinheitlichen: „O-O“ in Plänen, Titeln und Kommentaren als „0-0“, „Ba6“ und „Bb7“ in Titeln der Damenindischen als „La6“ und „Lb7“ (Titel zeigt die App schon richtig an) | – | S | ⬜ |
+| X4 | Repertoire-Baum ohne Zoom: Das Brett steht beim Ziehen still, der Baum wechselt sofort, nur die Figuren ziehen; auch zwischen Baum und Training kein Brett-Zoom | X1 | S | 🟡 auf `feature/x4-baum-ohne-zoom` |
 
 **Runde 6, Reihenfolge und was parallel geht** (Stand 21.12.2026):
 - **Welle 1, parallel:** K1, K2, K3 (je eine eigene Workflow-Datei), L1.

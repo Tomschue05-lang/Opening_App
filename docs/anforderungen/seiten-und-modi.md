@@ -9,7 +9,7 @@ Wunsch des Nutzers (22.12.2026, nach Design-Lab 3): Man klickt sich Zug für Zug
 - **Links das Brett, rechts die nächsten Züge** als Karten mit kleinem Brett, dahinter die Namen der Openings auf diesem Ast. Äste verbinden sie, alle gleich dick; farbig ist nur der Ast zur hervorgehobenen Karte.
 - **Klick auf dem Brett:** Ein Klick auf das Zielfeld (z. B. e4) spielt den Zug und springt sofort in den Ast. Figur wählen oder ziehen geht auch. Steht ein Zug nicht im Repertoire, sagt das eine kurze Zeile unter dem Brett.
 - **Zug zurücknehmen** (Wunsch des Nutzers, 22.12.2026): Ein Klick auf ein markiertes Feld des letzten Zugs geht einen Schritt zurück, wie der Zurück-Knopf; auch nach Zügen auf der Opening-Seite. Zeigt ein Pfeil auf das Feld (meist ein Schlagzug), geht es dort weiter; das andere Feld des Zugs nimmt dann zurück (beide sind nie zugleich belegt). Beim Überfahren ist nur der Pfeil kräftig, dem der Klick folgt, zum Zurücknehmen zeigt er rückwärts. Ein Doppelklick zählt einmal.
-- **Übergang:** Das kleine Brett der Karte wächst zum großen. Das alte Brett blendet sofort nach links aus, dahinter bleibt nichts stehen. Zurück läuft es umgekehrt, und die Karte, aus der man kommt, bleibt hervorgehoben.
+- **Übergang** (Task X4, 🟡 auf `feature/x4-baum-ohne-zoom`): Das Brett bleibt stehen, nur die Figuren ziehen. Karten, Äste, Namen und Texte wechseln sofort, ohne Animation. Beim Zurückgehen bleibt die Karte, aus der man kommt, hervorgehoben.
 - **Halte nur, wo es etwas zu wählen gibt:** Züge ohne Alternative laufen durch. Die Zugfolge oben führt zu jedem Halt zurück.
 - **Der Baum endet am Opening** (3.2), nicht bei den einzelnen Variationen.
 - **Suche** (⌘K / Strg+K oder `/`) über Openings und jede einzelne Variation, ohne Rücksicht auf Groß-/Kleinschreibung und Umlaute. Treffer erscheinen darunter; ein Opening öffnet den Baum an seiner Stelle, eine Variation startet direkt.
@@ -27,7 +27,7 @@ Letzter Halt im Baum (`#/o/<id>`), ersetzt die frühere Seite `OpeningPage.svelt
 - Ab 13 Variationen steht über der Liste ein eigenes Suchfeld (Titel, Einleitung, Gruppe, Züge in deutscher und englischer Notation).
 - **Rechts die Aktionen:** Hauptbutton nach Lernstand („Neu lernen“ oder „Gemischt üben“), dazu Schwachstellen, Perfektionieren, Puzzles, Gegen Maia, Konzepte und Pläne. Darunter „Weitere Openings“, die hinter dieser Stellung liegen.
 - **Unter-Openings** stehen im Baum an ihrer eigenen Stelle; oben „Teil von <Eltern-Opening>“.
-- Zurück aus dem Training wandert das Brett an seinen Platz, und die eben geübte Variation ist in der Liste zu sehen.
+- Zurück aus dem Training ist die eben geübte Variation in der Liste zu sehen. Das Brett zoomt nicht zwischen Baum und Training, die Seiten blenden über wie überall (10.15).
 
 ### 3.2a Übersichtsseite je Opening ✅
 Wunsch des Nutzers (19.12.2026): Für jedes Opening, auch für Unter-Openings, gibt es eine Übersichtsseite (`#/o/<id>/uebersicht`). Sie wird auf der Opening-Seite über einen Eintrag im Stil einer Variation geöffnet („Übersicht: Konzepte und Pläne“, grüner Rahmen, über der Suche).

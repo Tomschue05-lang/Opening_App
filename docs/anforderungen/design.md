@@ -164,7 +164,8 @@ Wunsch des Nutzers: Konzepte und Linien sollen sich **ganz einfach lernen lassen
 - **Notationshinweis** am Seitenende.
 - **Markierte Felder als abgerundeter Rahmen mit leichter Füllung** („Box im Feld“); am 19.12.2026 ersetzt durch vollflächig gefärbte Felder (10.7).
 - **Zugvorschau in den Variationszeilen** der Opening-Seite („… 11.Ld2 Sgf6 12.0-0-0“); am 19.12.2026 vom Nutzer als unnötig entfernt (3.2, Task H3). Die Suche findet Variationen weiter über ihre Züge. Seit 10.16 stehen nur die Züge, die eine Variation ausmachen, klein unter dem Namen.
-- **Mini-Bretter auf den Kacheln der Startseite** (Stellung des Openings als kleines Brett, Task E4); am 20.12.2026 vom Nutzer wieder entfernt: Man erkennt das Opening am Namen, die Bilder helfen nicht. Gilt weiter für die Liste. Im Repertoire-Baum sind sie gewollt, weil dort das kleine Brett zum großen wird (10.16).
+- **Mini-Bretter auf den Kacheln der Startseite** (Stellung des Openings als kleines Brett, Task E4); am 20.12.2026 vom Nutzer wieder entfernt: Man erkennt das Opening am Namen, die Bilder helfen nicht. Gilt weiter für die Liste. Im Repertoire-Baum sind sie gewollt, weil sie dort die nächste Stellung zeigen (10.16).
+- **Zoom des Bretts im Repertoire-Baum** (kleines Brett wächst zum großen und zurück, Karten fächern sich auf; X1, entfernt mit X4): anstrengend anzusehen und ohne Nutzen.
 
 ### 10.12 Offen ⬜
 - Das Design wird weiter gemeinsam verfeinert, insbesondere die Analyseseite (Zugliste, Engine-Züge), die noch weitgehend dem Stand der POC entspricht.
@@ -212,9 +213,9 @@ Wunsch des Nutzers: Alle Komponenten gleich aufgebaut, besonders Buttons (gleich
 ### 10.16 Repertoire-Baum und vier Designs ✅ (Tasks X1, X2, 22.12.2026)
 Wunsch des Nutzers nach drei Design-Labs: ein Design mit starken, aber dezenten Animationen, bei dem man sich einfach durchklicken will, dazu mehrere Designs. Wo dieser Abschnitt älteren Festlegungen widerspricht (10.2 nur Hell und Dunkel, 10.11 Mini-Bretter), gilt er.
 - **Äste:** alle 2px, kein Unterschied nach Größe des Zweigs. Form je Design: geschwungen (Hell, Dunkel), rund abgebogen (Modern), geknickt (Neon). Viele Äste durch einen schmalen Spalt teilen sich einen Stamm, sonst lägen sie als dickes Band übereinander.
-- **Bewegung:** Alles startet versetzt und läuft per Feder an seinen Platz, ohne Überschwingen (`lib/spring.ts`). Ein neuer Klick biegt die laufende Bewegung um, niemand muss warten. Das alte Brett ist nach einer Viertelsekunde weg, das neue nach gut einer halben da. Weite Sprünge aus der Suche brauchen höchstens zwei Bewegungen. Texte überlagern sich unterwegs nicht.
+- **Bewegung** (Task X4, 🟡 auf `feature/x4-baum-ohne-zoom`; Rückmeldung an den Nutzer, 22.12.2026): Beim Ziehen bewegen sich nur die Figuren. Das Brett steht still, der Baum daneben ist sofort umgestellt. Öffnet man ein Opening, rückt das Brett ohne Animation in die Mitte, weil links die Variationen stehen; dreht es sich dabei, stehen die Figuren sofort richtig.
 - **Vorschau nur bei echter Mausbewegung:** Rutscht eine Zeile oder Karte unter den stehenden Zeiger, passiert nichts.
-- **Reduzierte Bewegung:** Jeder Wechsel ist sofort da.
+- **Reduzierte Bewegung:** Auch die Figuren stehen sofort.
 
 | Design | Grund | Akzent | Schrift | Brett |
 |---|---|---|---|---|
