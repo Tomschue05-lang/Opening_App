@@ -1,5 +1,5 @@
 // Aktivität je Kalendertag (lokales Datum): reine Funktionen für Tageslog und Wochenraster.
-import { dayPlus, today, type Run, type Store } from './progress-core';
+import { dayPlus, today, type Run } from './progress-core';
 
 /** Ein Tag: gespielte Linien, davon fehlerfrei, und Partien gegen Maia. */
 interface DayActivity {
@@ -123,12 +123,6 @@ export function thisWeek(log: ActivityLog, now: Date = new Date()): WeekSummary 
     }
   }
   return { lines, clean, maia, cleanPct: lines ? Math.round((clean / lines) * 100) : null };
-}
-
-/** Anzahl Variationen, die in den nächsten `days` Tagen (inkl. heute und überfälliger) fällig werden. */
-export function dueWithin(store: Store, days = 7, now: Date = new Date()): number {
-  const limit = dayPlus(days, now);
-  return Object.values(store.variations).filter((r) => r.due && r.due <= limit).length;
 }
 
 /** Kurzer Wochentag + Datum für Tooltips: „Di 17.12.“ */

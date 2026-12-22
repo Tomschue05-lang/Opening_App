@@ -1,7 +1,7 @@
 // Helfer für die Suche.
 
 /** Text für die Suche vergleichbar machen: klein, ohne Akzente, ß → ss. */
-const fold = (s: string) =>
+export const fold = (s: string) =>
   s
     .toLowerCase()
     .normalize('NFD')

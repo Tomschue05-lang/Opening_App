@@ -3,6 +3,7 @@
   // Weitere Bereiche: Eintrag mit `href` und `enabled: true` ergänzen bzw. freischalten.
   import type { Snippet } from 'svelte';
   import { router } from '../lib/router.svelte';
+  import { isEditableTarget } from '../lib/shortcuts';
   import ThemeToggle from './ThemeToggle.svelte';
   import HelpDialog from './HelpDialog.svelte';
   import PillTabs from './PillTabs.svelte';
@@ -23,7 +24,7 @@
     subs?: Sub[];
   }
   const items: Item[] = [
-    { label: 'Openings', href: '#/', pages: ['home', 'opening', 'overview', 'train', 'mixed', 'pick', 'learn'] },
+    { label: 'Openings', href: '#/', pages: ['home', 'list', 'opening', 'overview', 'train', 'mixed', 'pick', 'learn'] },
     {
       label: 'Train',
       href: '#/perfect',
@@ -80,6 +81,8 @@
       e.stopPropagation();
       closeMenu(true);
     }
+    // Im Training öffnet „?“ die Hilfe der Seite selbst
+    if (e.key === '?' && ['home', 'list', 'opening'].includes(page) && !isEditableTarget(e.target as HTMLElement)) helpOpen = true;
   }
   function onWindowPointer(e: PointerEvent) {
     if (menuOpen && !(e.target as Element).closest('.menu-wrap')) closeMenu();

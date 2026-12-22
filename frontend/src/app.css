@@ -72,6 +72,10 @@
   --badge-book: #6b7a72;
   --badge-alt: #f2b21b;
   --badge-ink: #ffffff;
+  /* Repertoire-Baum: Äste (alle gleich dick) und Pfeile zu den nächsten Zügen */
+  --branch: light-dark(#b9c4bd, #3d4a43);
+  --arrow-tree: var(--arrow-default);
+  --arrow-back: #26332b; /* Zug zurücknehmen, nur beim Überfahren */
   /* Größe der Hauptüberschrift */
   --h1-size: clamp(1.875rem, 4vw, 2.75rem);
   --h1-line: 1.05;
@@ -94,10 +98,12 @@
   --r-m: 0.625rem;
   --r-l: 0.75rem;
   --r-pill: 999px;
+  --r-board: 0.1875rem;
   /* Schatten: 1 Haarschatten, 2 schwebendes Menü, 3 Dialog/gezogene Figur. Karten, Zeilen, Nebenbuttons ohne. */
   --e-1: 0 1px 2px rgb(0 0 0 / 0.08);
   --e-2: 0 0.5rem 1.5rem -0.5rem rgb(0 0 0 / 0.18);
   --e-3: 0 0.125rem 0.25rem rgb(0 0 0 / 0.06), 0 0.75rem 1.75rem -0.625rem rgb(0 0 0 / 0.35);
+  --e-board: none; /* nur Neon: Leuchtrand um das große Brett */
   /* Schatten der gezogenen Figur (drop-shadow) und Farbe für SVG-Schatten (Zug-Symbole auf dem Brett) */
   --e-drag: 0 0.25rem 0.3rem rgb(0 0 0 / 0.3);
   --e-color: #000;
@@ -145,6 +151,83 @@
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
+}
+/* Modern: Graphit mit einem warmen Akzent, eine Groteske für alles, kleine Rundungen */
+:root[data-theme='modern'] {
+  color-scheme: dark;
+  --bg: #17181a;
+  --ink: #f3f1ec;
+  --mute: #a5a6a8;
+  --line: #303337;
+  --panel: #222427;
+  --surface-2: #2b2e32;
+  --acc: #ff7d5c;
+  --accbg: #3a241d;
+  --good: #8ed6a5;
+  --bad: #ff8f8a;
+  --warn: #f0b45a;
+  --gold: #e6bf5e;
+  --gold-mark: #e6bf5e;
+  --plan: #8ed6a5;
+  --pri-bg: #ff7d5c;
+  --pri-fg: #1d0f0a;
+  --focus: #ff7d5c;
+  --board-light: #d8d5ce;
+  --board-dark: #9b9ca1;
+  --hl-last: rgb(255 125 92 / 0.5);
+  --hl-select: rgb(255 125 92 / 0.6);
+  --branch: #4b4f55;
+  --arrow-tree: #ff7d5c;
+  --arrow-back: #23262b;
+  --font: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  --font-head: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  --r-s: 0.1875rem;
+  --r-m: 0.25rem;
+  --r-l: 0.375rem;
+  --r-pill: 0.375rem;
+  --r-board: 0.125rem;
+}
+/* Neon: fast schwarzes Blau, Cyan leuchtet nur an dem, was gerade gewählt ist; gerade Kanten */
+:root[data-theme='neon'] {
+  color-scheme: dark;
+  --bg: #070812;
+  --ink: #e4ebff;
+  --mute: #929cd0;
+  --line: #232a57;
+  --panel: #10132a;
+  --surface-2: #181c3d;
+  --acc: #22e6ff;
+  --accbg: #0b2b3d;
+  --good: #45f59b;
+  --bad: #ff6b7d;
+  --warn: #ff7ac4;
+  --gold: #ffd84a;
+  --gold-mark: #ffd84a;
+  --plan: #45f59b;
+  --pri-bg: #22e6ff;
+  --pri-fg: #04121a;
+  --focus: #22e6ff;
+  --board-light: #3a4894;
+  --board-dark: #1c2456;
+  --hl-last: rgb(34 230 255 / 0.34);
+  --hl-select: rgb(34 230 255 / 0.44);
+  --dot-legal: rgb(255 255 255 / 0.28);
+  --pc-white: #d9f4ff;
+  --pc-black: #e0348f;
+  --pc-draw: #5a66b0;
+  --branch: #37428a;
+  --arrow-tree: #22e6ff;
+  --arrow-back: #f2f6ff;
+  --arrow-alt: #a78bfa;
+  --font: 'Oxanium Variable', system-ui, sans-serif;
+  --font-head: 'Oxanium Variable', system-ui, sans-serif;
+  --r-xs: 0;
+  --r-s: 0;
+  --r-m: 0;
+  --r-l: 0;
+  --r-pill: 0;
+  --r-board: 0;
+  --e-board: 0 0 0 1px var(--acc), 0 0 2rem rgb(34 230 255 / 0.18);
 }
 /* Beim Wechsel des Modus kein Überblenden: theme.svelte.ts lässt das neue Schema wellig wie Wasser aufziehen */
 ::view-transition-old(root),
@@ -208,6 +291,18 @@ body {
 .band.wide {
   max-width: none;
   overflow-x: clip; /* Koordinaten von chessground ragen auf dem Handy minimal über den Rand */
+}
+/* Repertoire-Baum: randlos, füllt den Hauptbereich */
+.band.tree {
+  max-width: none;
+  height: 100%;
+  padding: 0;
+}
+@media (max-width: 1023px) {
+  .band.tree {
+    height: auto;
+    overflow-x: clip;
+  }
 }
 /* Nur für Screenreader sichtbar (z. B. Seitentitel, wenn der aktive Tab die Seite benennt) */
 .sr-only {
@@ -629,6 +724,18 @@ html[data-vt-dir='forward'] {
 html[data-vt-dir='back'] {
   --vt-out-x: 0.5rem;
   --vt-in-x: -1rem;
+}
+/* Baum und Training: Dasselbe Brett wandert an seinen neuen Platz, der Rest blendet über */
+html[data-vt='page'] :is(.scene, .fit) [data-board] {
+  view-transition-name: board;
+}
+::view-transition-group(board) {
+  animation-duration: var(--dur-3);
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-old(board),
+::view-transition-new(board) {
+  animation-duration: var(--dur-2);
 }
 /* Einblend-Utility für Elemente innerhalb einer Seite (Listen, Karten): class="enter", optional style="animation-delay:…".
    Dezent: Einblenden mit 0,25rem Versatz über --dur-2; bei reduzierter Bewegung sofort (globale Regel unten). */

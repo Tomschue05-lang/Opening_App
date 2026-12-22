@@ -3,6 +3,7 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 from opening_trainer.app import CONTENT_DIR, create_app
+from opening_trainer.cache import content_signature
 
 
 def make(tmp_path):
@@ -43,3 +44,12 @@ def test_gzip_for_large_responses(tmp_path):
     r = c.get("/api/mixed", headers={"accept-encoding": "gzip"})
     assert r.headers["content-encoding"] == "gzip"
     assert r.json()["trees"]
+
+
+def test_signature_sees_nested_files_and_ignores_missing_folders(tmp_path):
+    (tmp_path / "a" / "b").mkdir(parents=True)
+    (tmp_path / "a" / "b" / "x.pgn").write_text("1", encoding="utf-8")
+    first = content_signature(tmp_path, None, tmp_path / "fehlt")
+    assert [(Path(p).name, size) for p, _, size in first] == [("x.pgn", 1)]
+    (tmp_path / "a" / "neu.toml").write_text("", encoding="utf-8")
+    assert content_signature(tmp_path) != first

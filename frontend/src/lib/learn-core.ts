@@ -28,7 +28,7 @@ export function noteLearned(store: Pick<Store, 'learn'>, now: Date = new Date())
   store.learn = { day, n: (store.learn?.day === day ? store.learn.n : 0) + 1 };
 }
 
-interface OpeningLike {
+export interface OpeningLike {
   id: string;
   groups: { id: string }[];
   variations: { id: string; group: string }[];

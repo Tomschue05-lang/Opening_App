@@ -27,6 +27,7 @@ from . import (
     llm,
     logging_setup,
     maia,
+    opening_names,
     profile_api,
     progress_store,
     public_errors,
@@ -37,7 +38,7 @@ from . import accuracy as acc_store
 from .accounts import api as accounts_api
 from .book import Book
 from .cache import ContentCache
-from .content import build_tree
+from .content import Opening, build_tree
 from .warehouse import analysis_api
 from .warehouse import api as wh_api
 from .warehouse import importer as wh_importer
@@ -143,6 +144,31 @@ def _with_san(board: chess.Board, probs: list[tuple[str, float]], n: int = 5) ->
     return [{"uci": u, "san": board.san(chess.Move.from_uci(u)), "p": round(p, 4)} for u, p in probs[:n]]
 
 
+def _book_name(sans: list[str], root: int) -> str:
+    """Buchname der tiefsten benannten Stellung einer Linie hinter der Grundstellung des Openings (``root`` Halbzüge).
+
+    Viele Titel bestehen nur aus Zügen („5.exd6 cxd6“); mit dem Buchnamen kann die App „Voronezh Variation“ zeigen.
+    """
+    named = {k: n for k, n in opening_names.tree_names([sans]).items() if k.count(" ") >= root}
+    return named[max(named, key=len)] if named else ""
+
+
+def _with_book_names(opening: dict) -> dict:
+    """``book_name`` je Variation ergänzen."""
+    for v in opening["variations"]:
+        v["book_name"] = _book_name([m["san"] for m in v["moves"]], len(opening["line"]))
+    return opening
+
+
+def _titles(opening: Opening) -> list[dict]:
+    """Alle Variationen mit Titel und Buchname: Damit findet die Suche auf der Startseite jede Linie."""
+    root = len(opening.root_moves())
+    return [
+        {"id": v.id, "title": v.title, "book_name": _book_name([m.san for m in v.moves], root)}
+        for v in opening.variations
+    ]
+
+
 def create_app(  # noqa: C901 (Bestand, Aufteilen wäre ein Umbau)
     content_dir: Path = CONTENT_DIR,
     frontend_dist: Path = FRONTEND_DIST,
@@ -204,7 +230,9 @@ def create_app(  # noqa: C901 (Bestand, Aufteilen wäre ein Umbau)
         return cached_json(
             "list",
             lambda data, issues: {
-                "openings": [o.overview() for o in data.values()],
+                "openings": [{**o.overview(), "titles": _titles(o)} for o in data.values()],
+                # Namen der Stellungen auf dem Weg dorthin, für den Repertoire-Baum
+                "names": opening_names.tree_names([m.san for m in o.root_moves()] for o in data.values()),
                 "errors": [str(i) for i in issues if i.level == "error"],
             },
         )
@@ -214,7 +242,7 @@ def create_app(  # noqa: C901 (Bestand, Aufteilen wäre ein Umbau)
         data, _ = openings_data()
         if oid not in data:
             raise HTTPException(404, f"Opening {oid!r} nicht gefunden")
-        return cached_json(("opening", oid), lambda d, _i: d[oid].to_dict())
+        return cached_json(("opening", oid), lambda d, _i: _with_book_names(d[oid].to_dict()))
 
     @app.get("/api/mixed")
     def mixed(opening: str | None = None, openings: str | None = None, variations: str | None = None):

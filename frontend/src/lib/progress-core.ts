@@ -6,7 +6,7 @@ import { emptyPuzzleData, trimStats, type PuzzleData, type PuzzleStat } from './
 export const KEY_V1 = 'opening-trainer-v1';
 export const KEY_V2 = 'opening-trainer-v2';
 
-type RunMode = 'train' | 'mixed' | 'perfect' | 'weak' | 'recap';
+type RunMode = 'train' | 'mixed' | 'perfect' | 'weak';
 
 interface WeakPly {
   n: number;
@@ -18,9 +18,6 @@ export interface VariationRecord {
   plays: number; // wie oft zu Ende gespielt
   lastPlayed?: string; // ISO-Zeitpunkt des letzten Durchgangs
   perfect?: string; // Tag (YYYY-MM-DD), an dem sie zuletzt perfektioniert wurde
-  step: number; // Stufe der Wiederholung, 0 = neu
-  due?: string; // nächster fälliger Tag (YYYY-MM-DD)
-  stepUp?: string; // Tag (YYYY-MM-DD) des letzten Stufenaufstiegs: höchstens einer pro Tag
   weak: Record<number, WeakPly>; // Halbzug -> wie oft falsch
 }
 
@@ -102,7 +99,7 @@ export const START_RATING = 1200;
 export const MAX_GAMES = 200;
 
 export const newRating = (): RatingState => ({ rating: START_RATING, games: 0, history: [] });
-export const newRecord = (): VariationRecord => ({ stars: 0, plays: 0, step: 0, weak: {} });
+export const newRecord = (): VariationRecord => ({ stars: 0, plays: 0, weak: {} });
 
 export function defaultStore(): Store {
   return {
@@ -174,8 +171,7 @@ function normalizeRecord(x: unknown): VariationRecord {
   if (!isObj(x)) return rec;
   rec.stars = Math.min(3, Math.max(0, Math.round(num(x.stars) ?? 0)));
   rec.plays = Math.max(0, Math.floor(num(x.plays) ?? 0));
-  rec.step = Math.min(STEPS.length, Math.max(0, Math.floor(num(x.step) ?? 0)));
-  for (const k of ['lastPlayed', 'perfect', 'due', 'stepUp'] as const) if (typeof x[k] === 'string') rec[k] = x[k] as string;
+  for (const k of ['lastPlayed', 'perfect'] as const) if (typeof x[k] === 'string') rec[k] = x[k] as string;
   if (isObj(x.weak)) {
     for (const [ply, w] of Object.entries(x.weak)) {
       const n = isObj(w) ? num(w.n) : null;
@@ -280,48 +276,9 @@ export function daysBetween(a: string | Date, b: string | Date): number {
   return Math.round(dayNumber(b) - dayNumber(a));
 }
 
-/** Abstände der verteilten Wiederholung in Tagen; Stufe n (1-basiert) = STEPS[n-1]. */
-const STEPS = [1, 3, 7, 14, 30, 60, 120];
-
 /** Tag (YYYY-MM-DD) in `days` Kalendertagen ab `now`, in lokaler Zeit (sommerzeitfest). */
 export function dayPlus(days: number, now: Date = new Date()): string {
   return today(new Date(now.getFullYear(), now.getMonth(), now.getDate() + days));
-}
-
-/** Neue Stufe nach einem Durchgang: neu -> 1; fehlerfrei und ohne Tipp -> eine hoch; 1–2 Fehler/Tipps -> gleich; mehr oder gescheitert -> 1. */
-export function nextStep(step: number, run: Pick<Run, 'errors' | 'hints' | 'failed'>): number {
-  const cur = Math.min(STEPS.length, Math.max(0, Math.floor(step) || 0));
-  if (run.failed) return 1;
-  if (cur === 0) return 1;
-  const bad = run.errors + run.hints;
-  if (bad === 0) return Math.min(STEPS.length, cur + 1);
-  return bad <= 2 ? cur : 1;
-}
-
-function schedule(rec: VariationRecord, run: Run, now: Date) {
-  const next = nextStep(rec.step, run);
-  const day = today(now);
-  // Höchstens ein Stufenaufstieg pro Linie und Kalendertag (z. B. „Nochmal“ im Wiederholen)
-  if (next > rec.step) {
-    if (rec.stepUp === day) {
-      rec.lastPlayed = now.toISOString();
-      return;
-    }
-    rec.stepUp = day;
-  }
-  rec.step = next;
-  rec.due = dayPlus(STEPS[rec.step - 1], now);
-}
-
-/** Fällig heute oder früher (nur geübte Variationen mit Fälligkeitstag). */
-export const isDue = (rec: VariationRecord | undefined, now: Date = new Date()): boolean => !!rec?.due && rec.due <= today(now);
-
-/** Schlüssel (`opening/variation`) aller fälligen Variationen, am längsten überfällige zuerst. */
-export function dueVariations(store: Store, now: Date = new Date()): string[] {
-  return Object.entries(store.variations)
-    .filter(([, r]) => isDue(r, now))
-    .sort((a, b) => (a[1].due! < b[1].due! ? -1 : a[1].due! > b[1].due! ? 1 : 0))
-    .map(([k]) => k);
 }
 
 /** Trägt einen Durchgang ein (verändert den Store). Bei `failed` zählt nur die Schwachstelle, nicht der Durchgang. */
@@ -341,13 +298,8 @@ export function recordRun(store: Store, key: string, run: Run, now: Date = new D
     else rec.weak[ply] = { n: w.n - 1, last: day };
   }
   rec.lastPlayed = now.toISOString();
-  if (run.failed) {
-    if (rec.plays > 0 || rec.step > 0) schedule(rec, run, now);
-    return rec;
-  }
+  if (run.failed) return rec;
   rec.plays += 1;
-  const scheduled = run.mode !== 'weak' && run.mode !== 'recap'; // Schwachstelle und Abschluss-Runde beim Neu-Lernen ändern den Wiederholungsplan nicht
-  if (scheduled) schedule(rec, run, now);
   if (run.mode !== 'weak') rec.stars = Math.max(rec.stars, Math.min(3, Math.max(0, run.stars)));
   if (run.mode === 'perfect' && run.errors === 0 && run.hints === 0) rec.perfect = day;
   return rec;
@@ -358,9 +310,6 @@ export const isNeverPlayed = (store: Store, opening: string, variation: string) 
   ((r) => !r || (r.plays === 0 && r.stars === 0))(store.variations[`${opening}/${variation}`]);
 
 export const starsIn = (store: Store, opening: string, variation: string) => store.variations[`${opening}/${variation}`]?.stars ?? 0;
-
-/** Ab so vielen Tagen gilt ein schon geübtes Opening als „auffrischen“. */
-const STALE_DAYS = 14;
 
 /** Wann zuletzt geübt, als Text: „heute“, „gestern“, „vor 3 Tagen“, „vor 2 Wochen“, „vor 3 Monaten“. Ohne Wert: „noch nie geübt“. */
 export function relDay(iso: string | undefined, now: Date = new Date()): string {
@@ -383,10 +332,6 @@ export function latestPlayed(store: Store, prefix: string): string | undefined {
   return best;
 }
 
-/** Schon geübt und länger als 14 Tage her. */
-export function isStale(iso: string | undefined, now: Date = new Date()): boolean {
-  return !!iso && daysBetween(iso, now) > STALE_DAYS;
-}
 /** Schwache Halbzüge einer Variation, häufigste zuerst (bei Gleichstand der jüngste, dann der frühere Zug). */
 export function weakPlies(rec: VariationRecord | undefined): number[] {
   return Object.entries(rec?.weak ?? {})

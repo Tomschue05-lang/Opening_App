@@ -115,18 +115,35 @@ class Opening:
     guide: list[dict] = field(default_factory=list)
     # Meistgespielte Züge und Linien (stats.json, erzeugt mit ``trainer stats``)
     stats: dict = field(default_factory=dict)
+    # Platz im Repertoire-Baum (SAN), wenn die gemeinsamen Züge aller Variationen zu früh enden (``position``)
+    position: list[str] = field(default_factory=list)
 
-    def preview_fen(self, max_plies: int = 10) -> str:
-        """Stellung nach den gemeinsamen Zügen aller Variationen (höchstens `max_plies` Halbzüge) für die Kachel."""
-        lines = [v.moves for v in self.variations if v.moves]
+    def root_moves(self, max_plies: int = 10) -> list[Move]:
+        """Züge bis zur Grundstellung des Openings, sein Platz im Repertoire-Baum: ``position`` aus der opening.toml,
+        sonst die gemeinsamen Züge aller Variationen (höchstens `max_plies` Halbzüge). Eigene Linien zählen nicht mit:
+        Eine Abweichung aus einer gespielten Partie soll das Opening nicht verschieben."""
+        lines = [v.moves for v in self.variations if v.moves and not v.custom]
+        for m in lines:
+            if self.position and [x.san for x in m[: len(self.position)]] == self.position:
+                return m[: len(self.position)]
         if not lines:
-            return ""
+            return []
         n = 0
         while (
             n < max_plies and n < len(lines[0]) - 1 and all(len(m) > n and m[n].uci == lines[0][n].uci for m in lines)
         ):
             n += 1
-        return lines[0][n].fen_before
+        return lines[0][:n]
+
+    def preview_fen(self) -> str:
+        """Grundstellung des Openings (nach `root_moves`), leer ohne Variationen."""
+        line = next((v.moves for v in self.variations if v.moves), None)
+        if line is None:
+            return ""
+        board = chess.Board()
+        for m in self.root_moves():
+            board.push_uci(m.uci)
+        return board.fen()
 
     def overview(self) -> dict:
         return {
@@ -137,6 +154,8 @@ class Opening:
             "draft": self.draft,
             "variation_count": len(self.variations),
             "fen": self.preview_fen(),
+            # Platz im Repertoire-Baum: die Züge bis zur Grundstellung
+            "line": [{"san": m.san, "uci": m.uci} for m in self.root_moves()],
             "groups": [asdict(g) for g in self.groups],
             "parent": self.parent,
             "parent_name": self.parent_name,
@@ -153,7 +172,7 @@ class Opening:
         }
 
     def to_dict(self) -> dict:
-        return asdict(self)
+        return {**asdict(self), "line": [{"san": m.san, "uci": m.uci} for m in self.root_moves()]}
 
 
 @dataclass
@@ -313,7 +332,17 @@ def load_opening(folder: Path, issues: list[Issue] | None = None) -> Opening:
         parent_group=meta.get("parent_group", ""),
         guide=load_overview(folder / "overview.md", oid, side, issues),
         stats=_load_stats(folder / "stats.json", oid, issues),
+        position=_tree_position(str(meta.get("position", "")), variations, oid, issues),
     )
+
+
+def _tree_position(text: str, variations: list[Variation], oid: str, issues: list[Issue]) -> list[str]:
+    """``position`` aus der opening.toml als SAN-Züge; mindestens eine Variation muss durch diese Stellung gehen."""
+    sans = _san_moves(text)
+    if sans and not any([m.san for m in v.moves[: len(sans)]] == sans for v in variations):
+        issues.append(Issue("error", oid, f"position {text!r}: keine Variation beginnt mit diesen Zügen"))
+        return []
+    return sans
 
 
 def _load_stats(path: Path, oid: str, issues: list[Issue]) -> dict:
