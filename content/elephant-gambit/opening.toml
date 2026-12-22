@@ -1,0 +1,167 @@
+name = "Elephant Gambit"
+side = "black"
+description = "1.e4 e5 2.Sf3 d5: Schwarz greift e4 sofort an. Objektiv zweifelhaft, aber voller Fallen und Gegenspiel."
+
+[[groups]]
+id = "a"
+name = "3.exd5 e4"
+description = "Der Hauptzug: Der Bauer e4 vertreibt den Springer."
+
+[[groups]]
+id = "b"
+name = "3.exd5 Ld6"
+description = "Maróczy-Gambit: Der Läufer deckt e5."
+
+[[groups]]
+id = "c"
+name = "3.Sxe5"
+description = "Weiß nimmt den Bauern: ...dxe4 oder ...Ld6."
+
+[[groups]]
+id = "d"
+name = "Andere dritte Züge"
+description = "3.d4 und 3.Sc3."
+
+[[variations]]
+id = "qe2"
+file = "qe2.pgn"
+group = "a"
+title = "3.exd5 e4 4.De2: Fesselung auf e4"
+intro = "Weiß setzt mit De2 auf die Fesselung, du holst den Bauern zurück."
+[variations.summary]
+why = "Du gewinnst d5 zurück und entwickelst dich mit Tempo auf die Dame."
+my_ideas = ["Dg6 und Sg4 zielen auf e4 und f2 [%cal Gg6e4,Gg4f2]", "Lange Rochade, Turm auf die d-Linie [%cal Gd8d4]"]
+opponent_ideas = ["Lc4 zielt auf f7 [%cal Rc4f7]"]
+continuation = "12.Lb5 a6 13.Lxc6 Lxc6: Weiß steht leicht besser."
+
+[[variations]]
+id = "qe2-tausch"
+file = "qe2-tausch.pgn"
+group = "a"
+title = "4.De2: Damentausch auf e4"
+intro = "Weiß lässt die Damen tauschen, du hast den Bauern zurück."
+[variations.summary]
+why = "Nach dem Damentausch ist Material gleich und deine Figuren sind aktiv."
+my_ideas = ["Lc5 und Sc6 entwickeln [%cal Gd6c5]", "Te8 gegen die offene e-Linie [%cal Gf8e8]"]
+opponent_ideas = ["Td1 auf die offene d-Linie [%cal Rd1d8]"]
+continuation = "11.Sd4 Sd7: ausgeglichen."
+
+[[variations]]
+id = "ne5"
+file = "ne5.pgn"
+group = "a"
+title = "3.exd5 e4 4.Se5: Bauer en passant"
+intro = "Weiß stellt den Springer auf e5, du holst den Bauern und schlägst en passant."
+[variations.summary]
+why = "Du gleichst das Material aus und hast schnelle Entwicklung."
+my_ideas = ["Lg4-Idee und Te8 [%cal Gc8g4]", "Sd5 greift c3 an [%cal Gf6d5]"]
+opponent_ideas = ["Lf3 drückt auf b7 [%cal Rf3b7]"]
+continuation = "12.Lf3 Sc6 13.Sxc6: ausgeglichen."
+
+[[variations]]
+id = "ne5-falle"
+file = "ne5-falle.pgn"
+group = "a"
+title = "4.Se5 5.Sc3? (Falle)"
+intro = "Weiß greift die Dame mit Sc3 an und vergisst e5."
+[variations.summary]
+why = "Die Dame schlägt den Springer e5 und gewinnt eine Figur."
+my_ideas = ["Lb4+ und 0-0 entwickeln [%cal Ge7f6]"]
+opponent_ideas = ["Sb5 droht Sc7+ [%cal Rb5c7]"]
+continuation = "Mit einer Figur mehr entwickeln und die Rochade."
+
+[[variations]]
+id = "maroczy"
+file = "maroczy.pgn"
+group = "b"
+title = "Maróczy 3...Ld6: 4.d4 e4"
+intro = "Mit ...Ld6 stützt du e5 und gehst im Zentrum voran."
+[variations.summary]
+why = "Du tauschst den starken Springer ab und holst den Bauern zurück."
+my_ideas = ["Df5 und Tfe8 [%cal Ge5f5]", "Lb4 gegen c3 [%cal Gd6b4]"]
+opponent_ideas = ["Lh6 gegen g7 [%cal Re3h6]"]
+continuation = "12.0-0-0 a6 13.Ld4 Df5: ausgeglichen."
+
+[[variations]]
+id = "maroczy-sc3"
+file = "maroczy-sc3.pgn"
+group = "b"
+title = "Maróczy 4.Sc3 Sf6 5.Lb5+"
+intro = "Weiß macht Schach auf b5, du öffnest die Linien und opferst einen Bauern."
+[variations.summary]
+why = "Du bekommst Figurenspiel und Druck auf b2, e5 und f4 für einen Bauern."
+my_ideas = ["Dxb2-Idee: Df6 zielt auf b2 [%cal Gf6b2]", "Tab8 auf die b-Linie [%cal Gf8b8]"]
+opponent_ideas = ["Sxc6 und Dd2 [%cal Re5c6]"]
+continuation = "13.Sxc6 Dxc6: Du hast Gegenspiel für den Bauern."
+
+[[variations]]
+id = "nxe5-dxe4"
+file = "nxe5-dxe4.pgn"
+group = "c"
+title = "3.Sxe5 dxe4 4.Sc3"
+intro = "Du holst den Bauern e4, Weiß greift ihn mit Sc3 an."
+[variations.summary]
+why = "Du hast Material zurück und entwickelst dich mit Tempo."
+my_ideas = ["Lg7 fianchettiert [%cal Gf8g7]", "Sd5 und Dxe4 [%cal Gf6d5]"]
+opponent_ideas = ["Sb5 greift c7 an [%cal Rc3b5]"]
+continuation = "12.Sb5 Sd5: ausgeglichen."
+
+[[variations]]
+id = "wasp"
+file = "wasp.pgn"
+group = "c"
+title = "Wasp-Variation 4.Lc4 Dg5"
+intro = "Die scharfe Wasp-Variation: Du opferst für Initiative und holst g2."
+[variations.summary]
+why = "Du holst g2 und hast Gegenspiel, stehst aber objektiv schlechter."
+my_ideas = ["Dxg2 hält den Druck auf h1 [%cal Gg2h1]", "Sc6 und Lf5 entwickeln [%cal Gc6e5]"]
+opponent_ideas = ["Lf7+ ist stets möglich [%cal Rc4f7]"]
+continuation = "10.Lf7+ Ke7 11.Lb3: Weiß steht besser."
+
+[[variations]]
+id = "nxe5-ld6"
+file = "nxe5-ld6.pgn"
+group = "c"
+title = "3.Sxe5 Ld6 4.d4"
+intro = "Du greifst den Springer sofort mit dem Läufer an."
+[variations.summary]
+why = "Du bekommst starke Figuren, Weiß hat aber den Raumvorteil."
+my_ideas = ["Td8 auf die d-Linie [%cal Gd8d5]", "Se7 tauscht auf d5 [%cal Ge7d5]"]
+opponent_ideas = ["Bauer e5 ist angreifbar, aber sicher [%cal Rf4e5]"]
+continuation = "12.0-0-0 Sxd5: ausgeglichen."
+
+[[variations]]
+id = "d4"
+file = "d4.pgn"
+group = "d"
+title = "3.d4 dxe4 4.Sxe5"
+intro = "Weiß spielt d4, du schlägst e4 und holst dir Figurenspiel."
+[variations.summary]
+why = "Du kommst mit Fianchetto und schneller Rochade zu einer soliden Stellung."
+my_ideas = ["Lg7 und Lxd4 [%cal Gf6d4]", "Dd7 und c5 [%cal Gd7d4]"]
+opponent_ideas = ["Sxe4 und Lc4 [%cal Rc3e4]"]
+continuation = "13.Sxe4 Lg7: ausgeglichen, Weiß etwas besser."
+
+[[variations]]
+id = "sc3"
+file = "sc3.pgn"
+group = "d"
+title = "3.Sc3 d4: Rückzug 4.Sb1"
+intro = "Weiß spielt Sc3, du jagst den Springer mit d4 nach hinten."
+[variations.summary]
+why = "Du gewinnst Raum und Tempo, die weiße Entwicklung ist gehemmt."
+my_ideas = ["f5 hebelt e4 [%cal Gf7f5]", "Lb4/Dc7 verstärken [%cal Gc5c4]"]
+opponent_ideas = ["b4 stört die Bauernkette [%cal Rb2b4]"]
+continuation = "12.cxd4 cxd4 13.Sb3: ausgeglichen, Schwarz hat gutes Spiel."
+
+[[variations]]
+id = "sc3-falle"
+file = "sc3-falle.pgn"
+group = "d"
+title = "3.Sc3 d4 4.Sxe5? (Falle)"
+intro = "Weiß schlägt zu früh auf e5, du gewinnst eine Figur."
+[variations.summary]
+why = "Nach ...d4 und ...Qe7 gewinnst du Material und behältst den Angriff."
+my_ideas = ["Sxa6 und Lxb4 nehmen die Figuren [%cal Gb4a6]", "Txb7 holt die Figur [%cal Gb8b7]"]
+opponent_ideas = ["Sd6+ droht [%cal Rb7d6]"]
+continuation = "Mit einer Figur mehr stabilisieren."
