@@ -44,7 +44,7 @@ nav?.addEventListener('navigate', (e) => (lastNavType = (e as Event & { navigati
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** Startseite und Opening-Seite sind derselbe Baum: Er bewegt sich selbst weiter, statt überblendet zu werden. */
+/** Startseite und Opening-Seite sind derselbe Baum: Das Brett bleibt stehen, deshalb wird nicht überblendet. */
 const inTree = (r: Route) => r.page === 'home' || r.page === 'opening';
 export const staysInTree = (from: Route, to: Route) => inTree(from) && inTree(to);
 
@@ -66,7 +66,7 @@ export function transitionPage(from: Route, to: Route, apply: () => void) {
     .startViewTransition(async () => {
       apply();
       await tick();
-      // Liegen die Daten schon im Speicher, steht das neue Brett zwei Schritte später und kann mitwandern
+      // Liegen die Daten schon im Speicher, steht die neue Seite zwei Schritte später und blendet fertig ein
       await Promise.resolve();
       await tick();
     })

@@ -725,18 +725,6 @@ html[data-vt-dir='back'] {
   --vt-out-x: 0.5rem;
   --vt-in-x: -1rem;
 }
-/* Baum und Training: Dasselbe Brett wandert an seinen neuen Platz, der Rest blendet über */
-html[data-vt='page'] :is(.scene, .fit) [data-board] {
-  view-transition-name: board;
-}
-::view-transition-group(board) {
-  animation-duration: var(--dur-3);
-  animation-timing-function: var(--ease-out);
-}
-::view-transition-old(board),
-::view-transition-new(board) {
-  animation-duration: var(--dur-2);
-}
 /* Einblend-Utility für Elemente innerhalb einer Seite (Listen, Karten): class="enter", optional style="animation-delay:…".
    Dezent: Einblenden mit 0,25rem Versatz über --dur-2; bei reduzierter Bewegung sofort (globale Regel unten). */
 .enter {
