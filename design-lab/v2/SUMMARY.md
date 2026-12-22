@@ -77,6 +77,7 @@ Per Suche überall Strg K, „najd“, Enter (6 Anschläge, in `r4-b` 5). Die Ob
 
 ## 5. Bekannte Schwächen
 - Bei 1024×768 scrollen Matrix, Lernstand-Spalten und Suche-zuerst innen, das Raster nicht.
+- In den Lernstand-Spalten (`r3-b`) sind bei 1024 px mehrere lange Namen gekürzt.
 - Minimap (`r1-c`) und Zug-Knoten (`r4-c`) gehen nur mit der Maus.
 - In `r4-b` tippen T und R im Suchfeld Buchstaben, statt Theme und Kritik zu schalten.
 - „Fällig“ zählt in `r2-b` und `r1-c` je Ast Linien, sonst Openings.
