@@ -1,0 +1,157 @@
+{
+ "source": "masters",
+ "date": "2026-12-22",
+ "root": [
+  "d4",
+  "d5",
+  "c4",
+  "e6",
+  "Nc3",
+  "c5"
+ ],
+ "root_fen": "rnbqkbnr/pp3ppp/4p3/2pp4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 4",
+ "games": 5401,
+ "white": 1969,
+ "draws": 2423,
+ "black": 1009,
+ "moves": [
+  {
+   "san": "cxd5",
+   "uci": "c4d5",
+   "games": 4554,
+   "white": 1662,
+   "draws": 2075,
+   "black": 817
+  },
+  {
+   "san": "e3",
+   "uci": "e2e3",
+   "games": 688,
+   "white": 254,
+   "draws": 290,
+   "black": 144
+  },
+  {
+   "san": "Nf3",
+   "uci": "g1f3",
+   "games": 143,
+   "white": 49,
+   "draws": 52,
+   "black": 42
+  }
+ ],
+ "lines": [
+  {
+   "moves": [
+    "cxd5",
+    "exd5",
+    "Nf3",
+    "Nc6",
+    "g3",
+    "Nf6"
+   ],
+   "games": 3253,
+   "white": 1185,
+   "draws": 1545,
+   "black": 523
+  },
+  {
+   "moves": [
+    "e3",
+    "Nf6",
+    "Nf3",
+    "Nc6",
+    "a3",
+    "a6"
+   ],
+   "games": 1102,
+   "white": 340,
+   "draws": 574,
+   "black": 188
+  },
+  {
+   "moves": [
+    "e3",
+    "Nf6",
+    "Nf3",
+    "Nc6",
+    "cxd5",
+    "exd5"
+   ],
+   "games": 955,
+   "white": 327,
+   "draws": 464,
+   "black": 164
+  },
+  {
+   "moves": [
+    "cxd5",
+    "cxd4",
+    "Qa4+",
+    "Bd7",
+    "Qxd4",
+    "exd5"
+   ],
+   "games": 594,
+   "white": 268,
+   "draws": 184,
+   "black": 142
+  },
+  {
+   "moves": [
+    "cxd5",
+    "exd5",
+    "Nf3",
+    "Nc6",
+    "dxc5",
+    "d4"
+   ],
+   "games": 571,
+   "white": 185,
+   "draws": 355,
+   "black": 31
+  },
+  {
+   "moves": [
+    "e3",
+    "Nf6",
+    "Nf3",
+    "a6",
+    "cxd5",
+    "exd5"
+   ],
+   "games": 540,
+   "white": 210,
+   "draws": 210,
+   "black": 120
+  },
+  {
+   "moves": [
+    "e3",
+    "Nf6",
+    "Nf3",
+    "Nc6",
+    "a3",
+    "cxd4"
+   ],
+   "games": 508,
+   "white": 162,
+   "draws": 218,
+   "black": 128
+  },
+  {
+   "moves": [
+    "e3",
+    "Nf6",
+    "Nf3",
+    "Nc6",
+    "cxd5",
+    "Nxd5"
+   ],
+   "games": 330,
+   "white": 124,
+   "draws": 161,
+   "black": 45
+  }
+ ]
+}
