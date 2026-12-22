@@ -1,13 +1,13 @@
 [Event "Dutch: Stonewall 5.0-0 Ld6"]
 [Result "*"]
 
-1. d4 f5 { [%hint Spiel den f-Bauern zwei Felder.] }
-2. g3 Nf6 { [%hint Entwickle den Königsspringer.] }
-3. Bg2 e6 { Stonewall: ...e6 und ...d5 bilden die Mauer. [%cal Ge6d5] [%hint Öffne den Läufer f8.] }
-4. Nf3 d5 { Die Bauernkette f5-e6-d5 hält e4. [%csl Ye4] [%hint Spiel den d-Bauern zwei Felder.] }
+1. d4 f5 { [%hint Kontrolliere e4 mit dem Flügelbauern.] }
+2. g3 Nf6 { [%hint Entwickle den Springer, er deckt e4.] }
+3. Bg2 e6 { Stonewall: ...e6 und ...d5 bilden die Mauer. [%cal Ge6d5] [%hint Öffne den Läufer f8 und stütze d5.] }
+4. Nf3 d5 { Die Bauernkette f5-e6-d5 hält e4. [%csl Ye4] [%hint Besetze das Zentrum mit dem Damenbauern.] }
 5. O-O Bd6 { Der Läufer zielt auf den Königsflügel. [%cal Gd6h2] [%hint Entwickle den Läufer aktiv.] }
-6. c4 c6 { Stützt d5, die Mauer steht. [%cal Gc6d5] [%hint Stütze d5 mit dem c-Bauern.] }
-7. Nc3 O-O { [%hint Rochiere.] }
-8. Qc2 Qe8 { Dame auf den Königsflügel, Ziel ...Dh5. [%cal Gd8e8] [%hint Zieh die Dame nach e8.] }
+6. c4 c6 { Stützt d5, die Mauer steht. [%cal Gc6d5] [%hint Stütze d5 mit einem Bauern.] }
+7. Nc3 O-O { [%hint Bring den König in Sicherheit.] }
+8. Qc2 Qe8 { Dame auf den Königsflügel, Ziel ...Dh5. [%cal Gd8e8] [%hint Die Dame wandert zum Königsflügel.] }
 9. Bg5 Nbd7 { Solide: Springer deckt f6. [%hint Entwickle den Damenspringer.] }
 *
