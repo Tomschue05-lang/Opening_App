@@ -1,24 +1,13 @@
 [Event "Modern Benoni: Läuferschach 8.Lb5+"]
 [Result "*"]
 
-1. d4
-1... Nf6 { Flexibel: kein Bauer im Zentrum, erst entwickeln. [%hint Entwickle den Königsspringer.] }
-2. c4
-2... c5 { Du greifst d4 an und drohst d5 zu erzwingen. [%cal Gc5d4] [%hint Greif d4 mit dem c-Bauern an.] }
-3. d5
-3... e6 { Du öffnest die e-Linie gegen den Bauern d5. [%cal Ge6d5] [%hint Hebel gegen d5 mit dem e-Bauern.] }
-4. Nc3
-4... exd5 { Du öffnest die e-Linie. [%cal Ge6d5] [%hint Schlag auf d5.] }
-5. cxd5
-5... d6 { Du stützt dich auf die Struktur: Weiß hat Raum, du hast offene Linien. [%cal Gd7d6] [%hint Der d-Bauer ein Feld.] }
-6. e4
-6... g6 { Fianchetto: Der Läufer wird dein bester Spieler. [%cal Gf8g7] [%hint Bereite das Fianchetto vor.] }
-7. Nf3
-7... Bg7 { Der Läufer drückt auf die lange Diagonale. [%cal Gg7c3] [%hint Läufer auf die lange Diagonale.] }
-8. Bb5+
-8... Nfd7 { Der Springer deckt das Schach und macht Platz für ...a6. [%cal Gf6d7] [%hint Decke das Schach mit dem Königsspringer.] }
-9. a4
-9... O-O { [%hint Rochiere.] }
-10. O-O
-10... Na6 { Du tauschst nach ...Sb4 den Läufer oder setzt Druck auf c3. [%cal Ga6b4] [%hint Springer nach a6.] }
-*
+1. d4 1... Nf6 { Flexibel: kein Bauer im Zentrum, erst entwickeln. [%hint Der Königsspringer kommt ins Spiel.] }
+2. c4 2... c5 { Du greifst d4 an und drohst d5 zu erzwingen. [%cal Gc5d4] [%hint Greif den d-Bauern im Zentrum an.] }
+3. d5 3... e6 { Du öffnest die e-Linie gegen den Bauern d5. [%cal Ge6d5] [%hint Greif mit dem e-Bauern das Zentrum an.] }
+4. Nc3 4... exd5 { Du öffnest die e-Linie. [%cal Ge6d5] [%hint Schlag mit dem e-Bauern, öffne die Linie.] }
+5. cxd5 5... d6 { Du stützt dich auf die Struktur: Weiß hat Raum, du hast offene Linien. [%cal Gd7d6] [%hint Öffne den Läufer und stütze das Zentrum.] }
+6. e4 6... g6 { Fianchetto: Der Läufer wird dein bester Spieler. [%cal Gf8g7] [%hint Schaff dem Läufer die lange Diagonale.] }
+7. Nf3 7... Bg7 { Der Läufer drückt auf die lange Diagonale. [%cal Gg7c3] [%hint Läufer auf die lange Diagonale.] }
+8. Bb5+ 8... Nfd7 { Der Springer deckt das Schach und macht Platz für ...a6. [%cal Gf6d7] [%hint Bring den Springer auf ein besseres Feld.] }
+9. a4 9... O-O { [%hint Sichere den König und aktiviere den Turm.] }
+10. O-O 10... Na6 { Du tauschst nach ...Sb4 den Läufer oder setzt Druck auf c3. [%cal Ga6b4] [%hint Der Damenspringer kommt ins Spiel.] } *

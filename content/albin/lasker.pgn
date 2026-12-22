@@ -1,11 +1,10 @@
 [Event "Albin: Lasker-Falle 4.e3?"]
 [Result "*"]
 
-1. d4 { } 1... d5 {  [%hint Ziehe den Bauern nach d5.] }
-2. c4 { } 2... e5 {  [%hint Ziehe den Bauern nach e5.] }
-3. dxe5 { } 3... d4 {  [%hint Ziehe den Bauern nach d4.] }
-4. e3 { } 4... Bb4+ { Schach: Weiß muss den Läufer stellen. [%cal Gf8b4] [%hint Ziehe den Läufer nach b4.] }
-5. Bd2 { } 5... dxe3 { Du öffnest die Diagonale gegen f2. [%cal Gd4e3] [%hint Ziehe den Bauern nach e3.] }
-6. Bxb4 { } 6... exf2+ { Die Falle: Läufer genommen, doch jetzt schlägt dein Bauer mit Schach. [%cal Ge3f2] [%hint Ziehe den Bauern nach f2.] }
-7. Ke2 { } 7... fxg1=N+ { Umwandlung mit Schach und Springergabel. [%cal Gf2g1] [%hint Ziehe den Bauern nach g1.] }
-*
+1. d4 { } 1... d5 { [%hint Nimm Raum im Zentrum.] }
+2. c4 { } 2... e5 { [%hint Greif das Zentrum mit dem e-Bauern an.] }
+3. dxe5 { } 3... d4 { [%hint Dränge mit dem d-Bauern nach vorn.] }
+4. e3 { } 4... Bb4+ { Schach: Weiß muss den Läufer stellen. [%cal Gf8b4] [%hint Schach mit dem Läufer gewinnt Zeit.] }
+5. Bd2 { } 5... dxe3 { Du öffnest die Diagonale gegen f2. [%cal Gd4e3] [%hint Tausche Bauern und öffne die d-Linie.] }
+6. Bxb4 { } 6... exf2+ { Die Falle: Läufer genommen, doch jetzt schlägt dein Bauer mit Schach. [%cal Ge3f2] [%hint Ein Bauerntausch öffnet das Spiel.] }
+7. Ke2 { } 7... fxg1=N+ { Umwandlung mit Schach und Springergabel. [%cal Gf2g1] [%hint Schlag den Springer mit dem Bauern.] } *

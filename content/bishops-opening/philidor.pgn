@@ -1,4 +1,12 @@
 [Event "Läuferspiel: Philidor-Variante 2...Lc5 3.Sf3 d6"]
 [Result "*"]
 
-1. e4 { Der Königsbauer zwei Felder. } 1... e5 2. Bc4 { Läufer auf die Diagonale gegen f7. } 2... Bc5 3. Nf3 { Entwickeln mit Druck auf e5. } 3... d6 4. c3 { Bereitet d4 vor. } 4... Nf6 5. d3 { Solide: e4 gedeckt. } 5... a6 6. O-O { Rochiere. } 6... O-O 7. Re1 { Turm hinter e4. } 7... Nc6 8. Nbd2 { Der Springer geht nach f1 und g3. } 8... Ba7 9. Bb3 { Der Läufer zieht sich vor ...b5 zurück. } *
+1. e4 { Der Königsbauer zwei Felder. [%hint Besetze das Zentrum mit dem e-Bauern.] } 1... e5
+2. Bc4 { Läufer auf die Diagonale gegen f7. [%hint Der Läufer zielt auf einen Bauern.] } 2... Bc5
+3. Nf3 { Entwickeln mit Druck auf e5. [%hint Entwickle den Königsspringer mit Druck.] } 3... d6
+4. c3 { Bereitet d4 vor. [%hint Stütze das Zentrum von der Flanke.] } 4... Nf6
+5. d3 { Solide: e4 gedeckt. [%hint Der d-Bauer sichert die Mitte.] } 5... a6
+6. O-O { Rochiere. [%hint Bring den König in Sicherheit.] } 6... O-O
+7. Re1 { Turm hinter e4. [%hint Verbinde die Türme.] } 7... Nc6
+8. Nbd2 { Der Springer geht nach f1 und g3. [%hint Entwickle den Damenspringer aktiv.] } 8... Ba7
+9. Bb3 { Der Läufer zieht sich vor ...b5 zurück. [%hint Der Läufer zielt auf einen Bauern.] } *

@@ -1,4 +1,10 @@
 [Event "Alekhine's Defense: 3.c4 Sb6 4.c5 Sd5"]
 [Result "*"]
 
-1. e4 1... Nf6 { Der Springer provoziert e5. [%cal Gf6e4] } 2. e5 2... Nd5 { Der Springer zieht sich nach d5 zurück, Weiß hat ein überdehntes Zentrum. [%cal Gd5e5] } 3. c4 3... Nb6 { Der Springer geht zurück. [%cal Gd5b6] } 4. c5 4... Nd5 { Der Springer geht auf das gedeckte Feld. [%cal Gb6d5] } 5. Bc4 5... e6 { ...e6 deckt den Springer und d5. [%cal Ge7e6] } 6. Nc3 6... Nxc3 { Tausch beseitigt Weißs Raumvorteil. [%cal Gd5c3] } 7. dxc3 7... d6 { ...d6 hebelt am Zentrum. [%cal Gd7d6] } *
+1. e4 1... Nf6 { Der Springer provoziert e5. [%cal Gf6e4] [%hint Entwickle den Königsspringer zum Zentrum.] }
+2. e5 2... Nd5 { Der Springer zieht sich nach d5 zurück, Weiß hat ein überdehntes Zentrum. [%cal Gd5e5] [%hint Weich mit dem Springer aus.] }
+3. c4 3... Nb6 { Der Springer geht zurück. [%cal Gd5b6] [%hint Weich mit dem Springer aus.] }
+4. c5 4... Nd5 { Der Springer geht auf das gedeckte Feld. [%cal Gb6d5] [%hint Weich mit dem Springer aus.] }
+5. Bc4 5... e6 { ...e6 deckt den Springer und d5. [%cal Ge7e6] [%hint Öffne den Läufer und stütze das Zentrum.] }
+6. Nc3 6... Nxc3 { Tausch beseitigt Weißs Raumvorteil. [%cal Gd5c3] [%hint Schlag zurück.] }
+7. dxc3 7... d6 { ...d6 hebelt am Zentrum. [%cal Gd7d6] [%hint Greif das Zentrum mit einem Bauern an.] } *

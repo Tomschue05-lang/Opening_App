@@ -1,12 +1,11 @@
 [Event "Albin: 5.a3 Be6"]
 [Result "*"]
 
-1. d4 { } 1... d5 {  [%hint Ziehe den Bauern nach d5.] }
-2. c4 { } 2... e5 {  [%hint Ziehe den Bauern nach e5.] }
-3. dxe5 { } 3... d4 {  [%hint Ziehe den Bauern nach d4.] }
-4. Nf3 { } 4... Nc6 { Greift e5 an. [%cal Gc6e5] [%hint Ziehe den Springer nach c6.] }
-5. a3 { } 5... Be6 { Entwickeln statt ...Lb4 zuzulassen. [%cal Ge6c4] [%hint Ziehe den Läufer nach e6.] }
-6. Nbd2 { } 6... Qd7 { Dame deckt d4 und c6. [%cal Gd7d4] [%hint Ziehe die Dame nach d7.] }
-7. g3 { } 7... f6 { Bauernhebel gegen e5. [%cal Gf7f6] [%hint Ziehe den Bauern nach f6.] }
-8. exf6 { } 8... Nxf6 { Du hast Entwicklungsvorsprung. [%cal Gf6g4] [%hint Ziehe den Springer nach f6.] }
-*
+1. d4 { } 1... d5 { [%hint Nimm Raum im Zentrum.] }
+2. c4 { } 2... e5 { [%hint Greif das Zentrum mit dem e-Bauern an.] }
+3. dxe5 { } 3... d4 { [%hint Dränge mit dem d-Bauern nach vorn.] }
+4. Nf3 { } 4... Nc6 { Greift e5 an. [%cal Gc6e5] [%hint Entwickle den Damenspringer aktiv.] }
+5. a3 { } 5... Be6 { Entwickeln statt ...Lb4 zuzulassen. [%cal Ge6c4] [%hint Setz einen Bauern unter Druck.] }
+6. Nbd2 { } 6... Qd7 { Dame deckt d4 und c6. [%cal Gd7d4] [%hint Aktiviere die Dame vorsichtig.] }
+7. g3 { } 7... f6 { Bauernhebel gegen e5. [%cal Gf7f6] [%hint Greif das Zentrum mit einem Bauern an.] }
+8. exf6 { } 8... Nxf6 { Du hast Entwicklungsvorsprung. [%cal Gf6g4] [%hint Gewinn den Bauern zurück.] } *

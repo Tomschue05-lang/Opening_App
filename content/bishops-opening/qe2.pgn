@@ -1,4 +1,11 @@
 [Event "Läuferspiel: Boi-Variante 3.De2"]
 [Result "*"]
 
-1. e4 { Der Königsbauer zwei Felder. } 1... e5 2. Bc4 { Läufer auf die Diagonale gegen f7. } 2... Bc5 3. Qe2 { Deckt e4 und bereitet f4 vor. } 3... Nf6 4. d3 { Solide: e4 gedeckt. } 4... c6 5. Nf3 { Entwickeln mit Druck auf e5. } 5... d5 6. Bb3 { Der Läufer weicht aus und bleibt aktiv. } 6... Bd6 7. O-O { Rochiere. } 7... O-O 8. Nbd2 { Der Springer stützt e4. } *
+1. e4 { Der Königsbauer zwei Felder. [%hint Besetze das Zentrum mit dem e-Bauern.] } 1... e5
+2. Bc4 { Läufer auf die Diagonale gegen f7. [%hint Der Läufer zielt auf einen Bauern.] } 2... Bc5
+3. Qe2 { Deckt e4 und bereitet f4 vor. [%hint Die Dame sichert wichtige Felder.] } 3... Nf6
+4. d3 { Solide: e4 gedeckt. [%hint Öffne den Läufer und stütze das Zentrum.] } 4... c6
+5. Nf3 { Entwickeln mit Druck auf e5. [%hint Entwickle den Königsspringer mit Druck.] } 5... d5
+6. Bb3 { Der Läufer weicht aus und bleibt aktiv. [%hint Weich mit dem Läufer aus.] } 6... Bd6
+7. O-O { Rochiere. [%hint Bring den König in Sicherheit.] } 7... O-O
+8. Nbd2 { Der Springer stützt e4. [%hint Entwickle den Damenspringer aktiv.] } *

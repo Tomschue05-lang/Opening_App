@@ -1,4 +1,13 @@
 [Event "Läuferspiel: Läuferspiel: 3.d4 mit Zweispringer-Struktur"]
 [Result "*"]
 
-1. e4 { Der Königsbauer zwei Felder. } 1... e5 2. Bc4 { Läufer auf die Diagonale gegen f7. } 2... Nf6 3. d4 { Greift das Zentrum an. } 3... exd4 4. Nf3 { Entwickeln mit Druck. } 4... Nc6 5. O-O { Rochiere, e4 ist ein Köder. } 5... Nxe4 6. Re1 { Turm gegen den Se4. } 6... d5 7. Bxd5 { Tauscht Läufer gegen Bauer d5. } 7... Qxd5 8. Nc3 { Gewinnt Tempo auf die Dame. } 8... Qa5 9. Nxe4 { Der Springer nimmt auf e4. } 9... Be6 10. Neg5 { Drohung gegen e6 und f7. } 10... O-O-O *
+1. e4 { Der Königsbauer zwei Felder. [%hint Besetze das Zentrum mit dem e-Bauern.] } 1... e5
+2. Bc4 { Läufer auf die Diagonale gegen f7. [%hint Der Läufer zielt auf einen Bauern.] } 2... Nf6
+3. d4 { Greift das Zentrum an. [%hint Greif das Zentrum mit dem d-Bauern an.] } 3... exd4
+4. Nf3 { Entwickeln mit Druck. [%hint Der Königsspringer kommt ins Spiel.] } 4... Nc6
+5. O-O { Rochiere, e4 ist ein Köder. [%hint Bring den König in Sicherheit.] } 5... Nxe4
+6. Re1 { Turm gegen den Se4. [%hint Turm auf die offene Linie.] } 6... d5
+7. Bxd5 { Tauscht Läufer gegen Bauer d5. [%hint Hol den Bauern zurück.] } 7... Qxd5
+8. Nc3 { Gewinnt Tempo auf die Dame. [%hint Greif mit dem Springer die Dame an.] } 8... Qa5
+9. Nxe4 { Der Springer nimmt auf e4. [%hint Tausche den Springer ab.] } 9... Be6
+10. Neg5 { Drohung gegen e6 und f7. [%hint Greif mit dem Springer den Läufer an.] } 10... O-O-O *

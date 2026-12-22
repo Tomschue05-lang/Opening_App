@@ -1,4 +1,13 @@
 [Event "Catalan: Schach 3...Lb4+ 4.Ld2 Lxd2+"]
 [Result "*"]
 
-1. d4 { Das Damenbauern-Spiel. [%hint Der Damenbauer zwei Felder.] } Nf6 2. c4 { [%hint Ein Bauernzug passend zum Plan.] } e6 3. g3 { Katalanisch: Der Läufer geht nach g2 und drückt auf b7 und d5. [%cal Gg2b7] [%hint Baue das Fianchetto auf: g3.] } Bb4+ 4. Bd2 { [%hint Der Läufer sucht seine Diagonale.] } Bxd2+ 5. Qxd2 { [%hint Die Dame geht auf ein aktives Feld.] } d5 6. Bg2 { Der Läufer beherrscht die lange Diagonale. [%cal Gg2b7] [%hint Der Läufer geht nach g2.] } O-O 7. Nf3 { [%hint Entwickle oder versetze den Springer.] } Nbd7 8. O-O { [%hint Bring den König in Sicherheit.] } c6 9. Qc2 { [%hint Die Dame geht auf ein aktives Feld.] } b6 10. Nc3 { [%hint Entwickle oder versetze den Springer.] } Bb7 *
+1. d4 { Das Damenbauern-Spiel. [%hint Besetze das Zentrum mit dem d-Bauern.] } Nf6
+2. c4 { [%hint Der c-Bauer arbeitet gegen das Zentrum.] } e6
+3. g3 { Katalanisch: Der Läufer geht nach g2 und drückt auf b7 und d5. [%cal Gg2b7] [%hint Mach den Läufer für die lange Diagonale frei.] } Bb4+
+4. Bd2 { [%hint Entwickle den Läufer mit Druck auf den Läufer.] } Bxd2+
+5. Qxd2 { [%hint Schlag zurück.] } d5
+6. Bg2 { Der Läufer beherrscht die lange Diagonale. [%cal Gg2b7] [%hint Läufer auf die lange Diagonale.] } O-O
+7. Nf3 { [%hint Entwickle den Königsspringer zum Zentrum.] } Nbd7
+8. O-O { [%hint Bring den König in Sicherheit.] } c6
+9. Qc2 { [%hint Die Dame greift einen Bauern an.] } b6
+10. Nc3 { [%hint Der Damenspringer kommt ins Spiel.] } Bb7 *

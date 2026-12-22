@@ -1,13 +1,12 @@
 [Event "Blackmar-Diemer: Euwe-Verteidigung 5...e6"]
 [Result "*"]
 
-1. d4 { [%hint Der Damenbauer zwei Felder.] }
-1... d5 2. e4 { Das Gambit. [%cal Ge2e4] [%hint Spiele e4 gegen d5.] }
-2... dxe4 3. Nc3 { [%cal Gc3e4] [%hint Entwickle den Springer nach c3.] }
-3... Nf6 4. f3 { Das Gambit: Du willst e4 zurückgewinnen. [%cal Gf2f3] [%hint Spiele f3 gegen e4.] }
-4... exf3 5. Nxf3 { [%hint Schlage mit dem Springer auf f3.] }
-5... e6 6. Bg5 { Fesselt den Springer f6. [%cal Gg5f6] [%hint Entwickle den Läufer nach g5.] }
-6... Be7 7. Bd3 { Zielt auf h7. [%cal Gd3h7] [%hint Entwickle den Läufer nach d3.] }
-7... Nbd7 8. O-O { [%hint Rochiere kurz.] }
-8... O-O 9. Qe1 { Die Dame schwingt sich nach h4. [%cal Ge1h4] [%hint Spiele die Dame nach e1.] }
-*
+1. d4 { [%hint Besetze das Zentrum mit dem d-Bauern.] } 1... d5
+2. e4 { Das Gambit. [%cal Ge2e4] [%hint Greif das Zentrum mit dem e-Bauern an.] } 2... dxe4
+3. Nc3 { [%cal Gc3e4] [%hint Entwickle den Damenspringer mit Druck.] } 3... Nf6
+4. f3 { Das Gambit: Du willst e4 zurückgewinnen. [%cal Gf2f3] [%hint Greif den e-Bauern im Zentrum an.] } 4... exf3
+5. Nxf3 { [%hint Hol den Bauern zurück.] } 5... e6
+6. Bg5 { Fesselt den Springer f6. [%cal Gg5f6] [%hint Entwickle den Läufer mit Druck auf den Springer.] } 6... Be7
+7. Bd3 { Zielt auf h7. [%cal Gd3h7] [%hint Der Läufer zielt auf einen Bauern.] } 7... Nbd7
+8. O-O { [%hint Bring den König in Sicherheit.] } 8... O-O
+9. Qe1 { Die Dame schwingt sich nach h4. [%cal Ge1h4] [%hint Die Dame greift einen Bauern an.] } *
