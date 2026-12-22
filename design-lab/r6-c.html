@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de" data-theme="neon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R6-C · Bibliothek</title>
+<link rel="stylesheet" href="shared/lab.css">
+<script src="shared/hud.js"></script>
+<link rel="stylesheet" href="r6-c.css">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <div class="brand"><span class="mk" aria-hidden="true"></span><b>Eröffnungs-Archiv</b><small id="count"></small></div>
+    <div class="grp" id="sortG" role="group" aria-label="Ordnung">
+      <span class="gl">ORDNUNG</span>
+      <button data-sort="fam" class="on">Familie</button><button data-sort="games">Häufigkeit</button><button data-sort="mastery">Lernstand</button><button data-sort="eco">ECO</button>
+    </div>
+    <div class="grp" id="filtG" role="group" aria-label="Bestand">
+      <span class="gl">BESTAND</span>
+      <button data-f="all" class="on">Alle</button><button data-f="white">Weiß</button><button data-f="black">Schwarz</button><button data-f="due">Fällig</button><button data-f="new">Neu</button>
+    </div>
+    <span class="sp-grow"></span>
+    <button id="btn-search" aria-label="Katalog durchsuchen (Strg+K oder /)"><span>Katalog</span><kbd>⌘K</kbd></button>
+  </header>
+  <main id="viewport">
+    <div id="wall"><div id="case" aria-label="Bücherregal mit Openings"></div></div>
+    <div id="plinth" aria-hidden="true">
+      <span class="lg"><i class="fresh"></i>ungelesen: glänzend</span>
+      <span class="lg"><i class="worn"></i>gelernt: abgegriffen</span>
+      <span class="lg"><i class="grn"></i>grünes Band: sicher</span>
+      <span class="lg"><i class="red"></i>rotes Band: fällig</span>
+      <span class="lg">Höhe = Partien · Dicke = Linien</span>
+    </div>
+  </main>
+</div>
+<div id="tip" hidden></div>
+<div id="idx" aria-hidden="true">
+  <div class="card" role="dialog" aria-label="Katalogkarte: Opening suchen">
+    <div class="tabh">KATALOGKARTE</div><i class="hole"></i>
+    <div class="qrow"><i>&gt;</i><input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="Name, ECO oder Züge …" aria-label="Suche"></div>
+    <ul id="res"></ul>
+    <div class="ft"><span>↑↓ wählen</span><span>↵ aufschlagen</span><span>Esc schließen</span></div>
+  </div>
+</div>
+<div id="reader" hidden>
+  <div id="scrim"></div>
+  <div id="fly"></div>
+  <div id="spread">
+    <div id="frame"></div>
+    <div id="pgL" class="slot"></div><div id="pgR" class="slot"></div>
+    <div class="leaf" id="leafC"><div class="face f"></div><div class="face b"></div></div>
+    <div class="leaf" id="leafT"><div class="face f"></div><div class="face b"></div></div>
+  </div>
+  <div id="pane"><button data-p="L" class="on">Inhalt</button><button data-p="R">Brett</button></div>
+  <button id="btn-close" aria-label="Buch zurückstellen">Zurückstellen<kbd>Z</kbd></button>
+  <div id="hint"><kbd>N</kbd> weiter <kbd>P</kbd> zurück · Ecken anklicken blättert</div>
+  <div id="stash"></div>
+</div>
+<script type="module" src="r6-c.js"></script>
+</body>
+</html>
