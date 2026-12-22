@@ -160,6 +160,13 @@ export class Trainer {
     clearTimeout(this.timer);
   }
 
+  /** Umwandlungsfigur: die aus dem Repertoire (z. B. 7...fxg1=S+), sonst die Dame. */
+  private promotion(from: string, to: string): string | undefined {
+    if (!promotionFor(this.game, from, to)) return undefined;
+    const rep = this.expected.find((c) => c.uci?.length === 5 && c.uci.startsWith(from + to))?.uci;
+    return rep ? rep[4] : 'q';
+  }
+
   /** Zug des Lernenden. Gibt true zurück, wenn er angenommen wurde. */
   userMove(from: string, to: string): boolean {
     this.wrong = null;
@@ -167,7 +174,7 @@ export class Trainer {
       this.version++;
       return false;
     }
-    const m = tryMove(this.game, { from, to, promotion: promotionFor(this.game, from, to) });
+    const m = tryMove(this.game, { from, to, promotion: this.promotion(from, to) });
     if (!m) {
       this.version++;
       return false;
