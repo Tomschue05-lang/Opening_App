@@ -3,7 +3,7 @@
   import { api } from '../lib/api';
   import { progress } from '../lib/progress.svelte';
   import { relDay } from '../lib/progress-core';
-  import { cellTitle, dueWithin, thisWeek, weekGrid } from '../lib/activity-core';
+  import { cellTitle, thisWeek, weekGrid } from '../lib/activity-core';
   import { analysisGame, chartScale, gameDelta, hasRating, lastPoints, openingRows, recentGames, trend } from '../lib/rating-view';
 
   let names = $state<Record<string, string>>({});
@@ -28,7 +28,6 @@
       .filter((c) => !c.future && (c.lines || c.maia))
       .reverse(),
   );
-  const due = $derived(dueWithin(progress, 7));
   const total = $derived(grid.flat().reduce((n, c) => n + c.lines, 0));
   const weekdays = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
   const monthOf = (day: string) => new Date(day + 'T12:00:00').toLocaleDateString('de-DE', { month: 'short' });
@@ -93,8 +92,6 @@
           <dd>{week.lines} {week.lines === 1 ? 'Linie' : 'Linien'}</dd>
           {#if week.cleanPct !== null}<dt>Fehlerfrei</dt>
             <dd>{week.cleanPct} %</dd>{/if}
-          <dt>In 7 Tagen fällig</dt>
-          <dd>{due}</dd>
         </dl>
         <div class="legend mute" aria-hidden="true">
           weniger <i class="cell l0"></i><i class="cell l1"></i><i class="cell l2"></i><i class="cell l3"></i><i class="cell l4"></i> mehr

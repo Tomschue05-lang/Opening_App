@@ -4,12 +4,20 @@
     value = $bindable(''),
     placeholder = 'Suchen …',
     label = 'Suchen',
-  }: { value?: string; placeholder?: string; label?: string } = $props();
+    hotkey = true,
+  }: {
+    value?: string;
+    placeholder?: string;
+    label?: string;
+    /** ⌘K und / springen hierher; aus bei einem zweiten Suchfeld auf der Seite */
+    hotkey?: boolean;
+  } = $props();
 
   let input: HTMLInputElement;
   const mac = /Mac|iPhone|iPad/.test(navigator.platform);
 
   function onkeydown(e: KeyboardEvent) {
+    if (!hotkey) return;
     const typing = e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement;
     if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) {
       e.preventDefault();
@@ -49,7 +57,7 @@
     >
       ×
     </button>
-  {:else}
+  {:else if hotkey}
     <kbd aria-hidden="true">{mac ? '⌘K' : 'Strg K'}</kbd>
   {/if}
 </label>

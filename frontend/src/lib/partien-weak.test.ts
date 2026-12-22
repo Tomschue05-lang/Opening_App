@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { ChesscomGame } from './chesscom-api';
 import { bookPartienWeak, bookedCount, MAX_BOOKED } from './partien-weak';
-import { defaultStore, dueVariations, normalize, today } from './progress-core';
+import { defaultStore, normalize, today } from './progress-core';
 
 const NOW = new Date(2026, 11, 20, 12);
 const known = (o: string, v: string) => o === 'pirc' && v !== 'weg';
@@ -29,13 +29,11 @@ function game(
 }
 
 describe('partien-weak', () => {
-  it('bucht eigene Abweichung als Schwachstelle (0-basiert) und setzt fällig heute', () => {
+  it('bucht eigene Abweichung als Schwachstelle (0-basiert)', () => {
     const s = defaultStore();
     expect(bookPartienWeak(s, [game('a')], known, NOW)).toBe(1);
     const rec = s.variations['pirc/klassisch'];
     expect(rec.weak[5]).toEqual({ n: 1, last: day(0) });
-    expect(rec.due).toBe(day(0));
-    expect(dueVariations(s, NOW)).toEqual(['pirc/klassisch']);
   });
 
   it('bucht nichts doppelt', () => {
@@ -65,16 +63,6 @@ describe('partien-weak', () => {
     expect(bookPartienWeak(s, gs, known, NOW)).toBe(0);
     expect(s.variations).toEqual({});
     expect(s.bookedGames).toEqual([]);
-  });
-
-  it('setzt eine spätere Fälligkeit auf heute vor, lässt frühere stehen', () => {
-    const s = defaultStore();
-    s.variations['pirc/klassisch'] = { stars: 3, plays: 2, step: 3, due: day(-10), weak: {} };
-    bookPartienWeak(s, [game('a')], known, NOW);
-    expect(s.variations['pirc/klassisch'].due).toBe(day(0));
-    s.variations['pirc/klassisch'].due = day(5);
-    bookPartienWeak(s, [game('b')], known, NOW);
-    expect(s.variations['pirc/klassisch'].due).toBe(day(5));
   });
 
   it('merkt höchstens MAX_BOOKED IDs; normalize füllt alte Stände auf', () => {

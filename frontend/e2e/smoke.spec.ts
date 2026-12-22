@@ -33,6 +33,8 @@ async function ersteVariation(page: Page) {
 test.describe('Routen ohne Konsolenfehler', () => {
   const routen = [
     '#/',
+    '#/z/e4',
+    '#/liste',
     '#/o/pirc',
     '#/o/pirc/uebersicht',
     '#/mixed',
@@ -68,6 +70,51 @@ test.describe('Routen ohne Konsolenfehler', () => {
     await page.waitForSelector('cg-board');
     await page.waitForTimeout(500);
     expect(fehler).toEqual([]);
+  });
+});
+
+test.describe('Repertoire-Baum', () => {
+  /** Klick auf ein Feld des Baum-Bretts (Weiß unten) */
+  async function klick(page: Page, sq: string) {
+    const box = (await page.locator('[data-board]').boundingBox())!;
+    const s = box.width / 8;
+    await page.mouse.click(box.x + (sq.charCodeAt(0) - 97 + 0.5) * s, box.y + (8 - Number(sq[1]) + 0.5) * s);
+  }
+
+  test('Klick auf das Zielfeld geht direkt in den Zug, zurück geht es mit der Zurück-Taste', async ({ page }) => {
+    const fehler = beobachte(page);
+    await page.goto('/#/');
+    await expect(page.getByRole('heading', { name: 'Erster Zug' })).toBeVisible();
+    await page.waitForTimeout(600); // Auftritt abwarten: Das Brett steht erst dann an seinem Platz
+    await klick(page, 'e4');
+    await expect(page).toHaveURL(/#\/z\/e4$/);
+    await page.waitForTimeout(600);
+    await klick(page, 'c5');
+    await expect(page).toHaveURL(/#\/o\/sicilian$/);
+    await page.goBack();
+    await expect(page).toHaveURL(/#\/z\/e4$/);
+    await expect(page.locator('[data-card]').first()).toBeVisible();
+    expect(fehler).toEqual([]);
+  });
+
+  test('am Opening endet der Baum: Liste der Variationen, ein Klick startet das Training', async ({ page }) => {
+    const fehler = beobachte(page);
+    const o = await ersteVariation(page);
+    await page.goto('/#/o/pirc');
+    const zeilen = page.getByRole('region', { name: 'Variationen' }).getByRole('listitem');
+    await expect(zeilen).toHaveCount(o.variations.length);
+    await zeilen.first().getByRole('link').first().click();
+    await expect(page).toHaveURL(/#\/o\/pirc\/v\//);
+    await page.waitForSelector('cg-board piece');
+    await expect(page.getByRole('link', { name: 'Pirc Defense' })).toHaveAttribute('href', '#/o/pirc');
+    expect(fehler).toEqual([]);
+  });
+
+  test('Suche springt zum Opening', async ({ page }) => {
+    await page.goto('/#/');
+    await page.getByRole('searchbox').fill('caro');
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/#\/o\/caro-kann/);
   });
 });
 
@@ -132,7 +179,7 @@ test.describe('Training', () => {
 
 test.describe('Handy 390x844', () => {
   test.use({ viewport: { width: 390, height: 844 } });
-  for (const route of ['#/', '#/o/pirc', '#/insights']) {
+  for (const route of ['#/', '#/z/e4', '#/liste', '#/o/pirc', '#/insights']) {
     test(`kein waagerechtes Scrollen auf ${route}`, async ({ page }) => {
       await page.goto('/' + route);
       await page.waitForLoadState('networkidle');
@@ -143,15 +190,17 @@ test.describe('Handy 390x844', () => {
   }
 });
 
-test('Hell/Dunkel-Schalter', async ({ page }) => {
+test('Design-Menü wechselt das Design und merkt es sich', async ({ page }) => {
   await page.goto('/#/');
-  const schalter = page.getByRole('switch', { name: 'Dunkler Modus' });
-  await expect(schalter).toBeVisible();
-  const vorher = await schalter.getAttribute('aria-checked');
-  const themeVorher = await page.evaluate(() => document.documentElement.dataset.theme);
-  await schalter.click();
-  await expect(schalter).not.toHaveAttribute('aria-checked', vorher!);
-  await expect.poll(() => page.evaluate(() => document.documentElement.dataset.theme)).not.toBe(themeVorher);
-  await schalter.click();
-  await expect(schalter).toHaveAttribute('aria-checked', vorher!);
+  const design = () => page.evaluate(() => document.documentElement.dataset.theme);
+  const waehle = async (name: string) => {
+    await page.getByRole('button', { name: 'Design' }).click();
+    await page.getByRole('menuitemradio', { name }).click();
+  };
+  await waehle('Neon');
+  await expect.poll(design).toBe('neon');
+  await page.reload();
+  expect(await design()).toBe('neon');
+  await waehle('Hell');
+  await expect.poll(design).toBe('light');
 });

@@ -1,12 +1,18 @@
-// Heller und dunkler Modus. Ohne eigene Wahl folgt die App der Systemeinstellung.
+// Design der App: Hell, Dunkel, Modern oder Neon. Ohne eigene Wahl folgt die App der Systemeinstellung (hell/dunkel).
 // Die Wahl liegt im localStorage; index.html setzt sie schon vor dem ersten Zeichnen (kein Aufblitzen).
 
-export type Theme = 'light' | 'dark';
+export type Theme = 'light' | 'dark' | 'modern' | 'neon';
+export const THEMES: { value: Theme; label: string }[] = [
+  { value: 'light', label: 'Hell' },
+  { value: 'dark', label: 'Dunkel' },
+  { value: 'modern', label: 'Modern' },
+  { value: 'neon', label: 'Neon' },
+];
 const KEY = 'opening-trainer-theme';
 
 function initial(): Theme {
-  const t = document.documentElement.dataset.theme;
-  if (t === 'light' || t === 'dark') return t;
+  const known = THEMES.find((t) => t.value === document.documentElement.dataset.theme);
+  if (known) return known.value;
   return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
@@ -39,9 +45,9 @@ function blob(cx: number, cy: number, r: number, wobble: number, t: number, wave
   return `polygon(${pts.join(',')})`;
 }
 
-/** Wechselt den Modus. Mit Startpunkt (Klick) breitet sich das neue Farbschema wie Wasser von dort aus. */
-export function toggleTheme(from?: { x: number; y: number }) {
-  const next: Theme = theme.current === 'dark' ? 'light' : 'dark';
+/** Wechselt das Design. Mit Startpunkt (Klick) breiten sich die neuen Farben wie Wasser von dort aus. */
+export function setTheme(next: Theme, from?: { x: number; y: number }) {
+  if (next === theme.current) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!document.startViewTransition || reduce || !from) {
     apply(next);

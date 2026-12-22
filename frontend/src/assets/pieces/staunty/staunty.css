@@ -1,51 +1,63 @@
 /* Figuren „staunty“ (Lichess, sadsnake1, CC BY-NC-SA 4.0), siehe LICENSE.md.
    Die Figur ist etwas kleiner als das Feld und mittig, damit sie die Koordinaten in den Ecken nicht berührt. */
 
-.cg-wrap piece.pawn.white {
+.cg-wrap piece.pawn.white,
+[data-piece='wp'] {
   background-image: url('./wP.svg');
 }
 
-.cg-wrap piece.pawn.black {
+.cg-wrap piece.pawn.black,
+[data-piece='bp'] {
   background-image: url('./bP.svg');
 }
 
-.cg-wrap piece.knight.white {
+.cg-wrap piece.knight.white,
+[data-piece='wn'] {
   background-image: url('./wN.svg');
 }
 
-.cg-wrap piece.knight.black {
+.cg-wrap piece.knight.black,
+[data-piece='bn'] {
   background-image: url('./bN.svg');
 }
 
-.cg-wrap piece.bishop.white {
+.cg-wrap piece.bishop.white,
+[data-piece='wb'] {
   background-image: url('./wB.svg');
 }
 
-.cg-wrap piece.bishop.black {
+.cg-wrap piece.bishop.black,
+[data-piece='bb'] {
   background-image: url('./bB.svg');
 }
 
-.cg-wrap piece.rook.white {
+.cg-wrap piece.rook.white,
+[data-piece='wr'] {
   background-image: url('./wR.svg');
 }
 
-.cg-wrap piece.rook.black {
+.cg-wrap piece.rook.black,
+[data-piece='br'] {
   background-image: url('./bR.svg');
 }
 
-.cg-wrap piece.queen.white {
+.cg-wrap piece.queen.white,
+[data-piece='wq'] {
   background-image: url('./wQ.svg');
 }
 
-.cg-wrap piece.queen.black {
+.cg-wrap piece.queen.black,
+[data-piece='bq'] {
   background-image: url('./bQ.svg');
 }
 
-.cg-wrap piece.king.white {
+.cg-wrap piece.king.white,
+[data-piece='wk'] {
   background-image: url('./wK.svg');
 }
 
-.cg-wrap piece.king.black {
+.cg-wrap piece.king.black,
+[data-piece='bk'] {
   background-image: url('./bK.svg');
 }
 
@@ -53,4 +65,54 @@
   background-size: 90% 90%;
   background-position: center;
   background-repeat: no-repeat;
+}
+
+/* Design „Neon“: dieselben Figuren umgefärbt (Cyan und Magenta), siehe ../staunty-neon/LICENSE.md */
+:root[data-theme='neon'] .cg-wrap piece.pawn.white,
+:root[data-theme='neon'] [data-piece='wp'] {
+  background-image: url('../staunty-neon/wP.svg');
+}
+:root[data-theme='neon'] .cg-wrap piece.pawn.black,
+:root[data-theme='neon'] [data-piece='bp'] {
+  background-image: url('../staunty-neon/bP.svg');
+}
+:root[data-theme='neon'] .cg-wrap piece.knight.white,
+:root[data-theme='neon'] [data-piece='wn'] {
+  background-image: url('../staunty-neon/wN.svg');
+}
+:root[data-theme='neon'] .cg-wrap piece.knight.black,
+:root[data-theme='neon'] [data-piece='bn'] {
+  background-image: url('../staunty-neon/bN.svg');
+}
+:root[data-theme='neon'] .cg-wrap piece.bishop.white,
+:root[data-theme='neon'] [data-piece='wb'] {
+  background-image: url('../staunty-neon/wB.svg');
+}
+:root[data-theme='neon'] .cg-wrap piece.bishop.black,
+:root[data-theme='neon'] [data-piece='bb'] {
+  background-image: url('../staunty-neon/bB.svg');
+}
+:root[data-theme='neon'] .cg-wrap piece.rook.white,
+:root[data-theme='neon'] [data-piece='wr'] {
+  background-image: url('../staunty-neon/wR.svg');
+}
+:root[data-theme='neon'] .cg-wrap piece.rook.black,
+:root[data-theme='neon'] [data-piece='br'] {
+  background-image: url('../staunty-neon/bR.svg');
+}
+:root[data-theme='neon'] .cg-wrap piece.queen.white,
+:root[data-theme='neon'] [data-piece='wq'] {
+  background-image: url('../staunty-neon/wQ.svg');
+}
+:root[data-theme='neon'] .cg-wrap piece.queen.black,
+:root[data-theme='neon'] [data-piece='bq'] {
+  background-image: url('../staunty-neon/bQ.svg');
+}
+:root[data-theme='neon'] .cg-wrap piece.king.white,
+:root[data-theme='neon'] [data-piece='wk'] {
+  background-image: url('../staunty-neon/wK.svg');
+}
+:root[data-theme='neon'] .cg-wrap piece.king.black,
+:root[data-theme='neon'] [data-piece='bk'] {
+  background-image: url('../staunty-neon/bK.svg');
 }

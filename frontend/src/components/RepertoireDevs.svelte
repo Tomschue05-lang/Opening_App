@@ -2,6 +2,7 @@
   // Wo die Partien aus dem Repertoire fallen: ab der Stelle üben oder die Antwort lernen (I6).
   import { customLinesApi, toApiError } from '../lib/api';
   import { de } from '../lib/chess';
+  import { forgetOpenings } from '../lib/opening-cache';
   import { canLearn, moveLabel, practiceHref, type Deviation } from '../lib/partien-core';
 
   let { devs, nameOf }: { devs: Deviation[]; nameOf: (id: string) => string } = $props();
@@ -12,6 +13,7 @@
     learn[d.key] = { busy: true };
     try {
       const r = await customLinesApi.create({ opening: d.opening, variation: d.variation, moves: d.moves!, count: d.count });
+      forgetOpenings(); // die neue Linie gehört sofort in Baum und Liste
       learn[d.key] = { href: `#/o/${r.opening}/v/${r.id}` };
     } catch (err) {
       learn[d.key] = { error: toApiError(err).message || 'Keine Antwort gefunden.' };

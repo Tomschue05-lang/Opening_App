@@ -7,6 +7,7 @@ export type Direction = 'tab' | 'forward' | 'back';
 /** Hauptbereich (AppBar-Tab) und Tiefe in der Hierarchie je Seite; Tiefe 0 = Wurzel des Bereichs. */
 const PLACE: Record<Route['page'], { tab: string; depth: number }> = {
   home: { tab: 'openings', depth: 0 },
+  list: { tab: 'openings', depth: 0 },
   opening: { tab: 'openings', depth: 1 },
   pick: { tab: 'openings', depth: 1 },
   overview: { tab: 'openings', depth: 2 },
@@ -43,10 +44,14 @@ nav?.addEventListener('navigate', (e) => (lastNavType = (e as Event & { navigati
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/** Startseite und Opening-Seite sind derselbe Baum: Er bewegt sich selbst weiter, statt überblendet zu werden. */
+const inTree = (r: Route) => r.page === 'home' || r.page === 'opening';
+export const staysInTree = (from: Route, to: Route) => inTree(from) && inTree(to);
+
 /** Führt `apply` (Route setzen, Scrollen) aus, animiert wenn möglich. Die AppBar liegt außerhalb von `.main` und steht still. */
 export function transitionPage(from: Route, to: Route, apply: () => void) {
   const doc = document as Document & { startViewTransition?: (cb: () => Promise<void>) => { finished: Promise<void> } };
-  if (!doc.startViewTransition || reduced() || document.documentElement.dataset.vt) {
+  if (!doc.startViewTransition || reduced() || document.documentElement.dataset.vt || staysInTree(from, to)) {
     apply();
     return;
   }
@@ -60,6 +65,9 @@ export function transitionPage(from: Route, to: Route, apply: () => void) {
   doc
     .startViewTransition(async () => {
       apply();
+      await tick();
+      // Liegen die Daten schon im Speicher, steht das neue Brett zwei Schritte später und kann mitwandern
+      await Promise.resolve();
       await tick();
     })
     .finished.then(clear, clear);

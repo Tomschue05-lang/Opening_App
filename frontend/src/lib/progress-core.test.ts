@@ -1,4 +1,3 @@
-import type { Run } from './progress-core';
 import { describe, expect, it } from 'vitest';
 import {
   KEY_V1,
@@ -15,12 +14,8 @@ import {
   weakStart,
   relDay,
   latestPlayed,
-  isStale,
   newRecord,
   dayPlus,
-  nextStep,
-  dueVariations,
-  isDue,
   isNeverPlayed,
   normalize,
 } from './progress-core';
@@ -29,7 +24,7 @@ describe('migrate', () => {
   it('übernimmt Sterne und Einstellungen', () => {
     const s = migrate({ stars: { 'pirc/g1': 3, 'pirc/g2': 1 }, bothSides: true, showEngine: false, sound: false });
     expect(s.v).toBe(2);
-    expect(s.variations['pirc/g1']).toMatchObject({ stars: 3, plays: 0, step: 0, weak: {} });
+    expect(s.variations['pirc/g1']).toMatchObject({ stars: 3, plays: 0, weak: {} });
     expect(s.variations['pirc/g2'].stars).toBe(1);
     expect(s.settings).toMatchObject({ bothSides: true, showEngine: false, sound: false });
   });
@@ -83,7 +78,7 @@ describe('recordRun', () => {
   it('legt Datensatz an und zählt', () => {
     const s = defaultStore();
     const r = recordRun(s, 'pirc/g1', run, now);
-    expect(r).toMatchObject({ stars: 2, plays: 1, step: 1, lastPlayed: now.toISOString() });
+    expect(r).toMatchObject({ stars: 2, plays: 1, lastPlayed: now.toISOString() });
     expect(r.weak[3]).toEqual({ n: 1, last: '2026-12-19' });
   });
   it('behält beste Sterne und summiert Schwachstellen', () => {
@@ -129,7 +124,7 @@ describe('relDay', () => {
     expect(relDay(new Date(2026, 11, 25).toISOString(), now)).toBe('heute');
     expect(relDay('kaputt', now)).toBe('noch nie geübt');
   });
-  it('latestPlayed und isStale', () => {
+  it('latestPlayed', () => {
     const s = defaultStore();
     s.variations['a/1'] = { ...newRecord(), lastPlayed: ago(30) };
     s.variations['a/2'] = { ...newRecord(), lastPlayed: ago(3) };
@@ -137,9 +132,6 @@ describe('relDay', () => {
     s.variations['a/3'] = newRecord();
     expect(latestPlayed(s, 'a/')).toBe(ago(3));
     expect(latestPlayed(s, 'c/')).toBeUndefined();
-    expect(isStale(ago(14), now)).toBe(false);
-    expect(isStale(ago(15), now)).toBe(true);
-    expect(isStale(undefined, now)).toBe(false);
   });
 });
 
@@ -198,46 +190,7 @@ describe('Schwachstellen (C4)', () => {
   });
 });
 
-describe('verteilte Wiederholung', () => {
-  const run = (o: Partial<Run> = {}): Run => ({ stars: 3, errors: 0, hints: 0, mode: 'train', wrongPlies: [], ...o });
-  const day = new Date(2026, 0, 10, 12);
-  it('Stufen: neu -> 1, fehlerfrei hoch, 1–2 gleich, mehr oder gescheitert zurück', () => {
-    expect(nextStep(0, run())).toBe(1);
-    expect(nextStep(1, run())).toBe(2);
-    expect(nextStep(7, run())).toBe(7);
-    expect(nextStep(3, run({ errors: 1, hints: 1 }))).toBe(3);
-    expect(nextStep(3, run({ errors: 3 }))).toBe(1);
-    expect(nextStep(4, run({ failed: true }))).toBe(1);
-  });
-  it('recordRun setzt step und due; erst nach 3 Tagen wieder fällig', () => {
-    const s = defaultStore();
-    recordRun(s, 'a/x', run(), day);
-    expect(s.variations['a/x']).toMatchObject({ step: 1, due: '2026-01-11' });
-    const d2 = new Date(2026, 0, 11, 9);
-    expect(dueVariations(s, d2)).toEqual(['a/x']);
-    recordRun(s, 'a/x', run({ mode: 'train' }), d2);
-    expect(s.variations['a/x']).toMatchObject({ step: 2, due: '2026-01-14' });
-    expect(dueVariations(s, new Date(2026, 0, 13, 23))).toEqual([]);
-    expect(dueVariations(s, new Date(2026, 0, 14, 0, 5))).toEqual(['a/x']);
-    expect(isDue(undefined)).toBe(false);
-  });
-  it('Fehler und Scheitern', () => {
-    const s = defaultStore();
-    recordRun(s, 'a/x', run(), day);
-    recordRun(s, 'a/x', run({ errors: 2 }), day);
-    expect(s.variations['a/x'].step).toBe(1);
-    recordRun(s, 'a/x', run(), new Date(2026, 0, 11));
-    recordRun(s, 'a/x', run(), new Date(2026, 0, 12));
-    expect(s.variations['a/x'].step).toBe(3);
-    recordRun(s, 'a/x', run({ mode: 'perfect', failed: true, errors: 1 }), day);
-    expect(s.variations['a/x']).toMatchObject({ step: 1, due: '2026-01-11' });
-  });
-  it('Schwachstellen-Durchgang ändert den Plan nicht', () => {
-    const s = defaultStore();
-    recordRun(s, 'a/x', run(), day);
-    recordRun(s, 'a/x', run({ mode: 'weak' }), day);
-    expect(s.variations['a/x'].step).toBe(1);
-  });
+describe('dayPlus', () => {
   it('Monatsgrenze und Sommerzeit', () => {
     expect(dayPlus(3, new Date(2026, 0, 30, 20))).toBe('2026-02-02');
     expect(dayPlus(120, new Date(2026, 11, 19))).toBe('2027-04-18');
@@ -269,7 +222,7 @@ describe('Robustheit (O2)', () => {
         perOpening: { pirc: { rating: 1300 }, bad: 7, ok: { rating: 1250, games: 2, history: [{ date: 'd', rating: 1250 }, { nope: 1 }] } },
       },
       variations: {
-        'a/b': { stars: 'viel', plays: -3, step: 99, weak: { '3': { n: 2, last: 'd' }, x: { n: 1 }, '4': { n: 'z' } } },
+        'a/b': { stars: 'viel', plays: -3, step: 99, due: '2026-12-24', weak: { '3': { n: 2, last: 'd' }, x: { n: 1 }, '4': { n: 'z' } } },
         'c/d': 5,
       },
     };
@@ -278,22 +231,8 @@ describe('Robustheit (O2)', () => {
     expect(s.rating.perOpening.pirc.history).toEqual([]);
     expect(s.rating.perOpening.bad.rating).toBe(1200);
     expect(s.rating.perOpening.ok.history).toEqual([{ date: 'd', rating: 1250 }]);
-    expect(s.variations['a/b']).toMatchObject({ stars: 0, plays: 0, step: 7, weak: { 3: { n: 2, last: 'd' } } });
-    expect(Object.keys(s.variations['a/b'].weak)).toEqual(['3']);
-    expect(s.variations['c/d']).toMatchObject({ stars: 0, step: 0, weak: {} });
-  });
-
-  it('höchstens ein Stufenaufstieg pro Linie und Tag', () => {
-    const s = defaultStore();
-    const now = new Date(2026, 0, 10, 9);
-    const run = { stars: 3, errors: 0, hints: 0, mode: 'train' as const, wrongPlies: [] };
-    recordRun(s, 'a/b', run, now);
-    recordRun(s, 'a/b', run, now);
-    expect(s.variations['a/b'].step).toBe(1);
-    recordRun(s, 'a/b', run, new Date(2026, 0, 11));
-    expect(s.variations['a/b'].step).toBe(2);
-    recordRun(s, 'a/b', run, new Date(2026, 0, 11, 20));
-    expect(s.variations['a/b'].step).toBe(2);
+    expect(s.variations['a/b']).toEqual({ stars: 0, plays: 0, weak: { 3: { n: 2, last: 'd' } } }); // ohne die alten Termine (step, due)
+    expect(s.variations['c/d']).toEqual({ stars: 0, plays: 0, weak: {} });
   });
 });
 

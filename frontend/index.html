@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Opening-Trainer</title>
     <script>
-      // Gewählten Modus (hell/dunkel) vor dem ersten Zeichnen setzen, damit nichts aufblitzt
+      // Gewähltes Design vor dem ersten Zeichnen setzen, damit nichts aufblitzt
       try {
         var t = localStorage.getItem('opening-trainer-theme');
-        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        if (['light', 'dark', 'modern', 'neon'].indexOf(t) >= 0) document.documentElement.dataset.theme = t;
       } catch (e) {}
     </script>
   </head>

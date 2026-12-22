@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import {
   cellTitle,
   dayLabel,
-  dueWithin,
   levelOf,
   logMaiaGame,
   logRun,
@@ -13,7 +12,7 @@ import {
   weekdayIndex,
   MAX_ACTIVITY_DAYS,
 } from './activity-core';
-import { defaultStore, normalize, newRecord } from './progress-core';
+import { defaultStore, normalize } from './progress-core';
 
 const at = (y: number, m: number, d: number, h = 12) => new Date(y, m - 1, d, h, 30);
 
@@ -98,13 +97,7 @@ describe('Raster', () => {
   });
 });
 
-describe('Fällig und Texte', () => {
-  it('dueWithin zählt überfällige und bis +7 Tage', () => {
-    const s = defaultStore();
-    const r = (due?: string) => ({ ...newRecord(), due });
-    s.variations = { a: r('2026-12-10'), b: r('2026-12-24'), c: r('2026-12-25'), d: r(undefined) };
-    expect(dueWithin(s, 7, at(2026, 12, 17))).toBe(2);
-  });
+describe('Texte', () => {
   it('Beschriftung', () => {
     expect(dayLabel('2026-12-15')).toBe('Di 15.12.');
     expect(cellTitle({ day: '2026-12-15', lines: 6, clean: 5, maia: 0 })).toBe('Di 15.12.: 6 Linien, 5 fehlerfrei');

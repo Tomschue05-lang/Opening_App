@@ -38,6 +38,15 @@
 
   const groups: { title: string; rows: { keys: string[][]; text: string }[] }[] = [
     {
+      title: 'Im Baum',
+      rows: [
+        { keys: [['↑'], ['↓']], text: 'Karte oder Variation wählen' },
+        { keys: [['→'], ['Enter']], text: 'Zug spielen, öffnen' },
+        { keys: [['←'], ['Esc']], text: 'Einen Schritt zurück' },
+        { keys: [['1'], ['9']], text: 'Karte direkt öffnen (1 bis 9)' },
+      ],
+    },
+    {
       title: 'Züge durchgehen',
       rows: [
         { keys: [['←'], ['→']], text: 'Zug zurück, Zug vor' },
