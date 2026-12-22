@@ -4,30 +4,29 @@ Teil der [Anforderungen](../ANFORDERUNGEN.md). Abschnittsnummern wie im Gesamtdo
 
 ## 3. Navigation und Seiten
 
-### 3.1 Startseite ✅
-- **Zweck (Verschlankung V1, Tom 21.12.2026):** Die Startseite dient nur dazu, ein Opening zu suchen, das man lernen oder zu dem man Puzzles machen will. Seit J4 (20.12.2026) **ohne Überschrift und Erklärtext**. Die KPI-Leiste („Heute fällig“, „Weiter mit“, „Opening-Elo“, „Neu lernen“) ist **abgelöst durch V1** und aus dem Code entfernt; die Werkzeugzeile ist die oberste Zeile, der Button **„Alle gemischt üben“** steht darin (ob er bleibt, ist offen: VERSCHLANKUNG V1.3). Fällige Linien zeigt der Tab „Wiederholen“, die Opening-Elo die Seite „Gegen Maia“, „Neu lernen“ die Opening-Seite.
-- In der Werkzeugzeile eine **Suchleiste** („Openings suchen …“, ⌘K / Strg+K oder `/` springt hinein) und rechts daneben ein Filter **Alle / Weiß / Schwarz**. Die Suche findet Openings über Name, Beschreibung, Seite und Gruppen, ohne Rücksicht auf Groß-/Kleinschreibung und Umlaute. Passt nichts, erscheint ein Hinweis.
-- Darunter eine **Kachel pro Opening** (J4: 5rem hoch, 4 Spalten ab 1280px, nur das Raster scrollt). Die Kacheln sind bewusst kompakt und zeigen nur:
-  - einen kleinen **Farbstein** Weiß/Schwarz, ohne „mit“ und ohne „Entwurf“,
-  - den **Namen** des Openings (bei „Familie: Variante“ nur der Teil nach dem Doppelpunkt),
-  - **gelöst/gesamt** und „x fällig“ sowie einen dünnen **Fortschrittsbalken**, auch bei 0 % als Spur.
-  - **Keine** Beschreibung, keine Zugfolge und kein „zuletzt …“ in der Kachel.
-- Klick auf eine Kachel öffnet die Opening-Seite.
-- **Unter-Openings** (z. B. Alapin-Variante unter Sizilianisch) haben eine eigene Kachel, ohne Untertitel; die Suche findet sie auch über den Namen des Eltern-Openings.
-- **Alle Kacheln sind gleich aufgebaut** (Wunsch des Nutzers, 19.12.2026): Titel in einer Zeile (zu lang: „…“), darunter immer an derselben Stelle `gelöst/gesamt` und der Balken. Die frühere Zeile „zuletzt gestern“ / „noch nie geübt“ / „auffrischen“ in der Kachel ist durch J4 abgelöst; B2 gilt dort nicht mehr (Opening-Seite und Training zeigen es weiter).
+### 3.1 Startseite: Repertoire-Baum 🟡 (auf `feature/repertoire-baum`, Task X1)
+Wunsch des Nutzers (22.12.2026, nach Design-Lab 3): Man klickt sich Zug für Zug durch das eigene Repertoire, bis man bei einem Opening ist.
+- **Links das Brett, rechts die nächsten Züge** als Karten mit kleinem Brett, dahinter die Namen der Openings auf diesem Ast. Äste verbinden sie, alle gleich dick; farbig ist nur der Ast zur hervorgehobenen Karte.
+- **Klick auf dem Brett:** Ein Klick auf das Zielfeld (z. B. e4) spielt den Zug und springt sofort in den Ast. Figur wählen oder ziehen geht auch. Steht ein Zug nicht im Repertoire, sagt das eine kurze Zeile unter dem Brett.
+- **Übergang:** Das kleine Brett der Karte wächst zum großen. Das alte Brett blendet sofort nach links aus, dahinter bleibt nichts stehen. Zurück läuft es umgekehrt.
+- **Halte nur, wo es etwas zu wählen gibt:** Züge ohne Alternative laufen durch. Die Zugfolge oben führt zu jedem Halt zurück.
+- **Der Baum endet am Opening** (3.2), nicht bei den einzelnen Variationen.
+- **Suche** (⌘K / Strg+K oder `/`) über Openings und jede einzelne Variation, ohne Rücksicht auf Groß-/Kleinschreibung und Umlaute. Treffer erscheinen darunter; ein Opening öffnet den Baum an seiner Stelle, eine Variation startet direkt.
+- Filter **Alle / Weiß / Schwarz** und Umschalter **Baum / Liste**. Der Filter gilt für beide Ansichten, bis die App neu geladen wird.
+- Unter dem Brett am Anfang „Zuletzt geübt“ (bis zu drei Openings), in einem Ast „Diesen Zweig gemischt üben“.
+- **Tastatur:** ↑/↓ und Ziffern wählen eine Karte, → oder Enter geht hinein, ←, Rücktaste und Esc gehen zurück.
+- Adressen: `#/`, `#/z/e4,e5`, `#/o/<id>`. Wo ein Opening im Baum steht: gemeinsame Züge aller Variationen oder `position` (8.1).
+- **Liste** (`#/liste`): die bisherige Startseite mit einer Kachel pro Opening (J4: 5rem hoch, 4 Spalten ab 1280px, nur das Raster scrollt). Kachel: **Farbstein**, **Name** (bei „Familie: Variante“ nur der Teil nach dem Doppelpunkt), **gelöst/gesamt**, dünner **Fortschrittsbalken**, auch bei 0 % als Spur. Keine Beschreibung, keine Zugfolge. „x fällig“ entfällt (4.8). Unter-Openings haben eine eigene Kachel; die Suche findet sie auch über das Eltern-Opening.
 
-### 3.2 Opening-Seite ✅
-- Name und Beschreibung des Openings sowie der Button „Alle Variationen gemischt üben“, der nur dieses Opening mischt.
-- Eine **Suchleiste** für die Variationen: findet über Titel, Einleitung, Gruppe und Züge, in deutscher wie englischer Notation (z. B. „Sf3“ oder „Nf3“). Angezeigt wird, wie viele Variationen passen.
-- Die Variationen werden **nach Gruppen** aufgelistet. Jede Variation zeigt Titel, ihre Länge in Zügen, die erreichten Sterne und wann sie zuletzt geübt wurde (die Zugvorschau entfällt, siehe unten).
-- Klick auf eine Variation startet das Training dieser Linie.
-- **Variationszeilen aufgeräumt** ✅ (Wunsch des Nutzers, 19.12.2026, Task H3):
-  - **Keine Zugnotation** mehr in der Zeile (die Vorschau „… 11.Ld2 Sgf6 12.0-0-0 Le7“ entfällt, siehe 10.11). Die Suche findet Variationen weiter über ihre Züge.
-  - **Der Name der Linie** ist das Wichtigste: größer als heute (etwa 1.125rem, halbfett) und **senkrecht mittig** in der Zeile.
-  - **Rechts eine ruhige Gruppe auf einer Linie**, senkrecht mittig: Sterne, „13 Züge“, der Status („noch nie geübt“, „zuletzt gestern“, „auffrischen“, „fällig“) und direkt daneben der Button **„Ansehen“**. Gleiche Abstände, gleiche Höhe, in jeder Zeile an derselben Stelle, so dass die Spalten untereinander bündig sind. Keine Mittelpunkte „·“ als Trenner.
-  - Klick auf die Zeile: siehe 4.10 („Erst ansehen“ bei nie geübten Linien).
-
-- **Unter-Openings** erscheinen in der Gruppe, zu der sie gehören, als eigener Eintrag mit grünem Rahmen: Name, Anzahl Variationen mit Pfeil „→“, Beschreibung und „mit Weiß/Schwarz“, wenn die Seite abweicht. Klick öffnet die Opening-Seite des Unter-Openings; oben auf dem Unter-Opening steht der Link „Teil von <Eltern-Opening>“ (N1c; Brotkrumen entfallen seit N1a, abgelöst). Wunsch des Nutzers (19.12.2026): Openings mit sehr vielen Buchzügen spalten sich eine Ebene tiefer auf, z. B. Sizilianisch › Alapin.
+### 3.2 Opening-Seite 🟡 (auf `feature/repertoire-baum`, Task X1)
+Letzter Halt im Baum (`#/o/<id>`), ersetzt die frühere Seite `OpeningPage.svelte`.
+- **Links die Variationen** nach Gruppen. **Der Name ist das Deutlichste** in der Zeile, die Züge stehen klein darunter. Besteht ein Titel nur aus Zügen, steht der englische Buchname vorn („Voronezh Variation“ statt „5.exd6 cxd6“). Rechts: Sterne, „Als Nächstes“ für den Vorschlag, „Falle“, „mit Weiß“, dann das Zeichen für den Lernstand, an dem der Ast vom Brett andockt.
+- **Überfahren** zeigt die Stellung der Variation auf dem Brett und ihren Merksatz darunter. **Klick** startet; nie geübte Linien beginnen im Ansehen (4.10).
+- **Züge auf dem Brett** grenzen die Liste ein (Caro-Kann: d4 → 11, e5 → 3 Variationen). Bleibt eine übrig, startet der Hauptbutton genau diese.
+- Ab 13 Variationen steht über der Liste ein eigenes Suchfeld (Titel, Einleitung, Gruppe, Züge in deutscher und englischer Notation).
+- **Rechts die Aktionen:** Hauptbutton nach Lernstand („Neu lernen“ oder „Gemischt üben“), dazu Schwachstellen, Perfektionieren, Puzzles, Gegen Maia, Konzepte und Pläne. Darunter „Weitere Openings“, die hinter dieser Stellung liegen.
+- **Unter-Openings** stehen im Baum an ihrer eigenen Stelle; oben „Teil von <Eltern-Opening>“.
+- Zurück aus dem Training wandert das Brett an seinen Platz, und die eben geübte Variation ist in der Liste zu sehen.
 
 ### 3.2a Übersichtsseite je Opening ✅
 Wunsch des Nutzers (19.12.2026): Für jedes Opening, auch für Unter-Openings, gibt es eine Übersichtsseite (`#/o/<id>/uebersicht`). Sie wird auf der Opening-Seite über einen Eintrag im Stil einer Variation geöffnet („Übersicht: Konzepte und Pläne“, grüner Rahmen, über der Suche).
@@ -38,9 +37,9 @@ Wunsch des Nutzers (19.12.2026): Für jedes Opening, auch für Unter-Openings, g
 - Format: `content/<id>/overview.md`, siehe [content/README.md](../../content/README.md). `validate` prüft die Diagramme (legale Züge, Pfeile passend zur Stellung).
 
 ### 3.3 Allgemein ✅
-- **Hell/Dunkel-Schalter** oben rechts auf jeder Seite. Ohne eigene Wahl gilt die Systemeinstellung; die Wahl wird im Browser gespeichert.
+- **Design-Menü** oben rechts auf jeder Seite: Hell, Dunkel, Modern, Neon (10.16; 🟡 auf `feature/repertoire-baum`, vorher Hell/Dunkel-Schalter). Ohne eigene Wahl gilt die Systemeinstellung; die Wahl wird im Browser gespeichert.
 - **Kein Notationshinweis** am Seitenende, auf keiner Seite (entfernt am 19.12.2026).
-- Navigation über Hash-URLs, z. B. `#/`, `#/o/pirc`, `#/o/pirc/v/g1`, `#/mixed`, `#/mixed/pirc`.
+- Navigation über Hash-URLs, z. B. `#/`, `#/z/e4,e5`, `#/liste`, `#/o/pirc`, `#/o/pirc/v/g1`, `#/mixed`, `#/mixed/pirc`.
 
 ### 3.4 Verworfener Entwurf (zur Info)
 Am 19.12.2026 wurde ausprobiert: eine Seitenleiste links mit „Start“ und „Opening Trainer“, eine eigene Startseite mit Platzhalter-Icon, auf der Trainer-Seite zwei aufklappbare Buttons „Weiß“ und „Schwarz“ mit den Kacheln darunter und große Zurück-Buttons statt Brotkrumen-Links. Der Nutzer hat diesen Stand **komplett zurückgenommen**. Er ist nicht beauftragt, darf aber als Idee wieder aufgegriffen werden, wenn der Nutzer danach fragt.
@@ -101,16 +100,15 @@ Wunsch des Nutzers: Ein Opening „perfektionieren“, also jede Variante einmal
 - **Fehlerfrei bis zum Ende = perfekt.** Das Datum wird gespeichert. Fortschritt als „Perfekt 7 / 11“ mit einem Punkt je Variante.
 - Variationen und Opening-Kacheln zeigen den Perfekt-Status (Symbol, keine Pille).
 
-### 4.8 Zuletzt geübt und Wiederholung ✅
-- **Zuletzt geübt:** Für jedes Opening und jede Variation wird angezeigt, wann sie zuletzt geübt wurde, als „heute“, „gestern“, „vor 3 Tagen“, „vor 2 Wochen“ oder „noch nie geübt“ (Startseite, Opening-Seite, Trainingsseite). Gezählt wird jeder abgeschlossene Durchgang in jedem Modus. Nach mehr als 14 Tagen erscheint der Hinweis „auffrischen“.
-- **Heute fällig (verteilte Wiederholung):** Jede gespielte Variation bekommt einen nächsten Termin. Stufen 1, 3, 7, 14, 30, 60, 120 Tage. Fehlerfrei: eine Stufe hoch; 1–2 Fehler oder Tipps: Stufe bleibt; mehr Fehler: zurück auf 1 Tag.
-- Wie viele Linien heute fällig sind, zeigen der Tab „Wiederholen“ (Zähler am Reiter) und die Kacheln (abgelöst: Anzeige oben auf der Startseite, V1). „Wiederholen“ spielt jede fällige Variation **genau einmal** in zufälliger Reihenfolge, mit verborgenem Titel.
+### 4.8 Zuletzt geübt 🟡 (Wiederholung entfallen, auf `feature/repertoire-baum`)
+- **Zuletzt geübt:** Die Trainingsseite zeigt, wann eine Variation zuletzt geübt wurde („heute“, „gestern“, „vor 3 Tagen“, „noch nie geübt“). Die Startseite verlinkt die zuletzt geübten Openings. Gezählt wird jeder abgeschlossene Durchgang in jedem Modus.
+- **Fällige Wiederholung entfällt grundsätzlich** (Wunsch des Nutzers, 22.12.2026): keine Termine, keine Stufen, kein „fällig“ und kein „auffrischen“, nirgends in der App. Der Reiter „Wiederholen“ war schon mit W2 weg. Alte Termine in gespeicherten Daten werden ignoriert und fallen beim nächsten Speichern weg; Sterne, Spielzahl, Meisterung und Schwachstellen bleiben.
 
 ### 4.9 Lernprinzipien (warum diese Modi)
 Die Modi folgen bewährten Lerntechniken. Neue Funktionen sollen mindestens eine davon stärken:
 - **Abrufen statt Lesen:** Man spielt die Züge selbst aus dem Gedächtnis; Texte sind kurz (10.10).
-- **Verteilt wiederholen:** Fällige Linien kommen nach wachsenden Abständen wieder (4.8).
-- **Mischen:** Im gemischten Modus und beim Wiederholen weiß man nicht, welche Linie kommt (6, 4.8).
+- **Verteilt wiederholen:** ohne feste Termine (4.8). Alte Linien kommen beim gemischten Üben, in Puzzles und über die Schwachstellen wieder.
+- **Mischen:** Im gemischten Modus weiß man nicht, welche Linie kommt (6).
 - **Fehler gezielt üben:** Züge, die oft falsch waren, kommen gezielt wieder (4.10).
 - **Erst ein Beispiel, dann selbst:** Neue Linien kann man sich zuerst ansehen (4.10).
 - **Prüfung ohne Hilfe:** Perfektionieren und das Spiel gegen Maia zeigen, ob es wirklich sitzt (4.7, 7).

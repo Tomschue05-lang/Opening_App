@@ -30,7 +30,7 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | **C** | **Lernmodi** | | | |
 | C1 | Gemischt üben mit Auswahl der Openings | A2 | M | ✅ |
 | C2 | Perfektionieren-Modus | A2, C1 | L | ✅ |
-| C3 | Heute fällig: verteilte Wiederholung | A2, C1 | M | ✅ |
+| C3 | Heute fällig: verteilte Wiederholung | A2, C1 | M | abgelöst (22.12.2026): entfällt grundsätzlich, siehe W2, W4 |
 | C4 | Schwachstellen üben | A2 | M | ✅ |
 | C5 | Erst ansehen, dann spielen | – | M | ✅ |
 | C6 | Plan-Quiz (optional) | – | M | ✅ |
@@ -157,7 +157,7 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | N5 | CI auf main rot (seit PR #22): Unterverwandlung 7...fxg1=S+ (Albin, Lasker-Falle) war im Training nicht spielbar, weil immer in eine Dame verwandelt wurde; der Trainer nimmt jetzt die Figur aus dem Repertoire | – | S | ✅ (22.12.2026) |
 | N6 | Figurenauswahl bei der Umwandlung im freien Spiel (Gegen Maia, Puzzles, Analyse): heute immer Dame | N5 | S | ✅ (22.12.2026) |
 | Q3 | Kennzahlen über die Zeit (Monatsverlauf) | L3–L8 | S | ⬜ |
-| Q4 | Größte eigene Fehler je Partie als Karten in der Wiederholung | L5 | M | ⬜ |
+| Q4 | Größte eigene Fehler je Partie als Karten (nicht mehr in der Wiederholung, die entfällt; Ort offen, z. B. Schwachstellen) | L5 | M | ⬜ |
 | Q5 | Lichess-Puzzle-Datenbank (CC0) als Quelle für L10 | L10 | S | ⬜ |
 | Q6 | Tilt- und Sitzungsanalyse (Winrate nach Niederlagen in Folge) | L3 | S | ⬜ |
 | Q7 | Tablebase-Prüfung in Endspielen (≤ 7 Steine) | L7 | S | ⬜ |
@@ -171,7 +171,11 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | W1 | Navigation: vier Tabs, Unterleiste Train (Perfektionieren, Puzzles) und Tools (Gegen Maia, Analyse) | – | S | ✅ (PR #20, 22.12.2026) |
 | W2 | Wiederholen entfernen (Route, Modus, Hilfe), alte Daten laden weiter | – | S | ✅ (PR #20, 22.12.2026) |
 | W3 | Meisterung und Gold: Kacheln ohne „x fällig“ und ohne „Alle gemischt üben“, Perfektionieren nur Ungemeistertes, goldene Varianten und Kacheln, Auswahl mit Fortschritt | – | M | ✅ (PR #21, 22.12.2026, mit W3b Gold als Liquid Glass) |
-| W4 | Zusammenführen W1–W3: tote Fälligkeits-Logik in `progress-core.ts` entfernen, Anforderungen 3, 4.7, 4.8 nachziehen | W1–W3 | S | ⬜ |
+| W4 | Zusammenführen W1–W3: tote Fälligkeits-Logik in `progress-core.ts` entfernen, Anforderungen 3, 4.7, 4.8 nachziehen | W1–W3 | S | 🟡 auf `feature/repertoire-baum` |
+| **X** | **Runde 10: Repertoire-Baum (Wunsch des Nutzers, 22.12.2026, nach Design-Lab 3)** | | | |
+| X1 | Repertoire-Baum als Start- und Opening-Seite: Züge auf dem Brett anklicken, Baum bis zum Opening, dort Variationen links mit Name vorn, Suche über alle Variationen, bisherige Kacheln unter `#/liste` | W1 | L | 🟡 auf `feature/repertoire-baum` |
+| X2 | Vier Designs statt Hell/Dunkel: Hell, Dunkel, Modern, Neon (Design-Menü, Schriften lokal, Neon-Figuren) | X1 | M | 🟡 auf `feature/repertoire-baum` |
+| X3 | Notation in den Inhalten vereinheitlichen: „O-O“ in Plänen, Titeln und Kommentaren als „0-0“, „Ba6“ und „Bb7“ in Titeln der Damenindischen als „La6“ und „Lb7“ (Titel zeigt die App schon richtig an) | – | S | ⬜ |
 
 **Runde 6, Reihenfolge und was parallel geht** (Stand 21.12.2026):
 - **Welle 1, parallel:** K1, K2, K3 (je eine eigene Workflow-Datei), L1.
