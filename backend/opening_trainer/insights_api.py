@@ -11,6 +11,7 @@ from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Query
 
+from . import public_errors
 from .warehouse import WarehouseLocked, endgames, get_warehouse, move_classes, queries, structure, tactic_facts, users
 
 router = APIRouter(prefix="/api/insights", tags=["insights"])
@@ -50,7 +51,7 @@ def _run(fn, f: queries.Filters, user: users.User):
         with wh.cursor() as cur:
             return fn(cur, user.user_id)
     except WarehouseLocked as e:
-        raise HTTPException(503, str(e)) from e
+        raise public_errors.warehouse_fail(e) from e
 
 
 @router.get("/openings")

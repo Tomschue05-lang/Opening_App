@@ -483,9 +483,9 @@ class AnalysisWorker:
         except LostLease:
             log.warning("Analyse-Job %s: Lease verloren, Paket verworfen", job.id)
             return ChunkResult(job.user_id, 0, 0, 0, 0, 0.0, True)
-        except Exception as e:
+        except Exception:
             log.exception("Analyse-Job %s fehlgeschlagen", job.id)
-            self.queue.fail(job.id, self.owner, f"{type(e).__name__}: {e}")
+            self.queue.fail(job.id, self.owner, "Die Analyse ist unerwartet abgebrochen (Details im Server-Log).")
             raise
         progress = {
             "pass": res.pass_no,

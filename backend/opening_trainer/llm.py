@@ -658,7 +658,7 @@ def facts_text(ctx: ChatContext) -> str:
     try:
         board = chess.Board(ctx.fen)
     except ValueError as e:
-        raise ValueError(f"Ungültige FEN: {e}") from e
+        raise ValueError("Ungültige FEN") from e
     if not board.is_valid():
         raise ValueError("Die Stellung ist nicht gültig.")
     out = ["Fakten zur Stellung", "", "Lernsituation", *_situation(ctx), ""]

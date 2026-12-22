@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import contextlib
 import importlib.util
+import logging
 import os
 import random
 import sys
@@ -32,6 +33,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import chess
+
+log = logging.getLogger(__name__)
 
 ELO_MIN = 1100
 ELO_MAX = 2000
@@ -132,7 +135,8 @@ class _Engine:
                 except (
                     Exception
                 ) as e:  # Download/Ladefehler: merken, erst nach RETRY_AFTER_S oder per Warmup neu versuchen
-                    self.error = f"Maia konnte nicht geladen werden: {e}"
+                    log.warning("Maia konnte nicht geladen werden: %s", e, exc_info=True)
+                    self.error = "Maia konnte nicht geladen werden. Bitte später erneut versuchen."
                     self.error_at = time.monotonic()
                     raise RuntimeError(self.error) from e
                 finally:
