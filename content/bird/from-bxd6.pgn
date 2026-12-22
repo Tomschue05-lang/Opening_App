@@ -1,13 +1,12 @@
 [Event "Bird: From-Gambit Hauptlinie"]
 [Result "*"]
 
-1. f4 { Der Bauer kontrolliert e5 und baut die Stonewall-Struktur auf. [%cal Gf4e5] [%hint Spiele den f-Bauern zwei Felder.] }
-1... e5 2. fxe5 { Du nimmst den Gambitbauern. [%cal Gf4e5] [%hint Schlage auf e5.] }
-2... d6 3. exd6 { [%hint Nimm weiter auf d6.] }
-3... Bxd6 4. Nf3 { Entwickeln und e5 im Auge behalten. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
-4... g5 5. d4 { Das Zentrum besetzen, bevor der g-Bauer weiterläuft. [%cal Gd2d4] [%hint Besetze das Zentrum.] }
-5... g4 6. Ne5 { Der Springer zieht auf das starke Feld. [%cal Gf3e5] [%hint Springer nach e5.] }
-6... Bxe5 7. dxe5 { [%hint Nimm mit dem Bauern zurück.] }
-7... Qxd1+ 8. Kxd1 { Die Damen sind weg, dein Läuferpaar zählt. [%hint Nimm die Dame mit dem König.] }
-8... Nc6 9. c3 { Sichert d4 und b4, der König ist sicher genug. [%cal Gc2c3] [%hint Stütze das Zentrum mit c3.] }
-*
+1. f4 { Der Bauer kontrolliert e5 und baut die Stonewall-Struktur auf. [%cal Gf4e5] [%hint Der f-Bauer greift ins Zentrum ein.] } 1... e5
+2. fxe5 { Du nimmst den Gambitbauern. [%cal Gf4e5] [%hint Ein Bauerntausch öffnet das Spiel.] } 2... d6
+3. exd6 { [%hint Schlag mit dem e-Bauern, öffne die Linie.] } 3... Bxd6
+4. Nf3 { Entwickeln und e5 im Auge behalten. [%cal Gf3e5] [%hint Entwickle den Königsspringer zum Zentrum.] } 4... g5
+5. d4 { Das Zentrum besetzen, bevor der g-Bauer weiterläuft. [%cal Gd2d4] [%hint Greif das Zentrum mit dem d-Bauern an.] } 5... g4
+6. Ne5 { Der Springer zieht auf das starke Feld. [%cal Gf3e5] [%hint Weich mit dem Springer aus.] } 6... Bxe5
+7. dxe5 { [%hint Nimm die Figur mit dem d-Bauern.] } 7... Qxd1+
+8. Kxd1 { Die Damen sind weg, dein Läuferpaar zählt. [%hint Schlag zurück.] } 8... Nc6
+9. c3 { Sichert d4 und b4, der König ist sicher genug. [%cal Gc2c3] [%hint Greif das Zentrum von der Flanke an.] } *

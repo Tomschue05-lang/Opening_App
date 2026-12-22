@@ -1,4 +1,13 @@
 [Event "Catalan: Schach 3...Lb4+ 4.Ld2 Le7"]
 [Result "*"]
 
-1. d4 { Das Damenbauern-Spiel. [%hint Der Damenbauer zwei Felder.] } Nf6 2. c4 { [%hint Ein Bauernzug passend zum Plan.] } e6 3. g3 { Katalanisch: Der Läufer geht nach g2 und drückt auf b7 und d5. [%cal Gg2b7] [%hint Baue das Fianchetto auf: g3.] } Bb4+ 4. Bd2 { [%hint Der Läufer sucht seine Diagonale.] } Be7 5. Bg2 { Der Läufer beherrscht die lange Diagonale. [%cal Gg2b7] [%hint Der Läufer geht nach g2.] } O-O 6. Nf3 { [%hint Entwickle oder versetze den Springer.] } d5 7. O-O { [%hint Bring den König in Sicherheit.] } Nbd7 8. Qc2 { [%hint Die Dame geht auf ein aktives Feld.] } c6 9. Nc3 { [%hint Entwickle oder versetze den Springer.] } b6 10. Rad1 { [%hint Der Turm geht auf seine Linie.] } Bb7 *
+1. d4 { Das Damenbauern-Spiel. [%hint Besetze das Zentrum mit dem d-Bauern.] } Nf6
+2. c4 { [%hint Der c-Bauer arbeitet gegen das Zentrum.] } e6
+3. g3 { Katalanisch: Der Läufer geht nach g2 und drückt auf b7 und d5. [%cal Gg2b7] [%hint Mach den Läufer für die lange Diagonale frei.] } Bb4+
+4. Bd2 { [%hint Entwickle den Läufer mit Druck auf den Läufer.] } Be7
+5. Bg2 { Der Läufer beherrscht die lange Diagonale. [%cal Gg2b7] [%hint Das Fianchetto vollendet den Aufbau.] } O-O
+6. Nf3 { [%hint Der Königsspringer kommt ins Spiel.] } d5
+7. O-O { [%hint Bring den König in Sicherheit.] } Nbd7
+8. Qc2 { [%hint Die Dame greift einen Bauern an.] } c6
+9. Nc3 { [%hint Entwickle den Damenspringer mit Druck.] } b6
+10. Rad1 { [%hint Verbinde die Türme.] } Bb7 *

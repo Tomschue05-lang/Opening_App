@@ -1,14 +1,13 @@
 [Event "Blackmar-Diemer: 2...c6 3.Sc3"]
 [Result "*"]
 
-1. d4 { [%hint Der Damenbauer zwei Felder.] }
-1... d5 2. e4 { Das Gambit. [%cal Ge2e4] [%hint Spiele e4 gegen d5.] }
-2... c6 3. Nc3 { Entwickelt und stützt e4: eine Caro-Kann-Struktur. [%hint Entwickle den Springer nach c3.] }
-3... dxe4 4. Nxe4 { [%hint Schlage mit dem Springer auf e4.] }
-4... Bf5 5. Ng3 { Jagt den Läufer. [%cal Gg3f5] [%hint Springe nach g3.] }
-5... Bg6 6. h4 { Droht h5 und gewinnt den Läufer. [%cal Gh4h5] [%hint Spiele h4.] }
-6... h6 7. Nf3 { [%hint Entwickle den Springer nach f3.] }
-7... Nd7 8. h5 { [%hint Spiele h5 gegen den Läufer.] }
-8... Bh7 9. Bd3 { Tauscht den Läufer. [%cal Gd3h7] [%hint Entwickle den Läufer nach d3.] }
-9... Bxd3 10. Qxd3 { [%hint Schlage mit der Dame auf d3.] }
-*
+1. d4 { [%hint Besetze das Zentrum mit dem d-Bauern.] } 1... d5
+2. e4 { Das Gambit. [%cal Ge2e4] [%hint Greif das Zentrum mit dem e-Bauern an.] } 2... c6
+3. Nc3 { Entwickelt und stützt e4: eine Caro-Kann-Struktur. [%hint Entwickle den Damenspringer mit Druck.] } 3... dxe4
+4. Nxe4 { [%hint Hol den Bauern zurück.] } 4... Bf5
+5. Ng3 { Jagt den Läufer. [%cal Gg3f5] [%hint Greif mit dem Springer den Läufer an.] } 5... Bg6
+6. h4 { Droht h5 und gewinnt den Läufer. [%cal Gh4h5] [%hint Ein Randbauer nimmt Raum.] } 6... h6
+7. Nf3 { [%hint Entwickle den Königsspringer zum Zentrum.] } 7... Nd7
+8. h5 { [%hint Vertreib den Läufer mit dem Bauern.] } 8... Bh7
+9. Bd3 { Tauscht den Läufer. [%cal Gd3h7] [%hint Entwickle den Läufer mit Druck auf den Läufer.] } 9... Bxd3
+10. Qxd3 { [%hint Hol die Figur zurück.] } *

@@ -1,4 +1,13 @@
 [Event "Catalan: Geschlossen: 6...Sbd7"]
 [Result "*"]
 
-1. d4 { Das Damenbauern-Spiel. [%hint Der Damenbauer zwei Felder.] } Nf6 2. c4 { [%hint Ein Bauernzug passend zum Plan.] } e6 3. g3 { Katalanisch: Der Läufer geht nach g2 und drückt auf b7 und d5. [%cal Gg2b7] [%hint Baue das Fianchetto auf: g3.] } d5 4. Bg2 { Der Läufer beherrscht die lange Diagonale. [%cal Gg2b7] [%hint Der Läufer geht nach g2.] } Be7 5. Nf3 { [%hint Entwickle oder versetze den Springer.] } O-O 6. O-O { [%hint Bring den König in Sicherheit.] } Nbd7 7. Qc2 { [%hint Die Dame geht auf ein aktives Feld.] } c6 8. Nbd2 { [%hint Entwickle oder versetze den Springer.] } b6 9. e4 { [%hint Ein Bauernzug passend zum Plan.] } Bb7 10. Rd1 { [%hint Der Turm geht auf seine Linie.] } Rc8 *
+1. d4 { Das Damenbauern-Spiel. [%hint Besetze das Zentrum mit dem d-Bauern.] } Nf6
+2. c4 { [%hint Der c-Bauer arbeitet gegen das Zentrum.] } e6
+3. g3 { Katalanisch: Der Läufer geht nach g2 und drückt auf b7 und d5. [%cal Gg2b7] [%hint Mach den Läufer für die lange Diagonale frei.] } d5
+4. Bg2 { Der Läufer beherrscht die lange Diagonale. [%cal Gg2b7] [%hint Der Läufer nimmt die lange Diagonale.] } Be7
+5. Nf3 { [%hint Entwickle den Königsspringer aktiv.] } O-O
+6. O-O { [%hint Bring den König in Sicherheit.] } Nbd7
+7. Qc2 { [%hint Die Dame greift einen Bauern an.] } c6
+8. Nbd2 { [%hint Entwickle den Damenspringer aktiv.] } b6
+9. e4 { [%hint Greif das Zentrum mit dem e-Bauern an.] } Bb7
+10. Rd1 { [%hint Verbinde die Türme.] } Rc8 *

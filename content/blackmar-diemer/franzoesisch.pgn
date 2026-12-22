@@ -1,11 +1,10 @@
 [Event "Blackmar-Diemer: 2...e6 3.Sc3"]
 [Result "*"]
 
-1. d4 { [%hint Der Damenbauer zwei Felder.] }
-1... d5 2. e4 { Das Gambit. [%cal Ge2e4] [%hint Spiele e4 gegen d5.] }
-2... e6 3. Nc3 { Entwickelt und stützt e4: eine französische Struktur. [%hint Entwickle den Springer nach c3.] }
-3... Nf6 4. e5 { Vertreibt den Springer. [%cal Ge5f6] [%hint Spiele e5 gegen den Springer.] }
-4... Nfd7 5. f4 { Stützt e5. [%cal Gf4e5] [%hint Spiele f4.] }
-5... c5 6. Nf3 { [%hint Entwickle den Springer nach f3.] }
-6... Nc6 7. Be3 { Deckt d4. [%hint Entwickle den Läufer nach e3.] }
-*
+1. d4 { [%hint Besetze das Zentrum mit dem d-Bauern.] } 1... d5
+2. e4 { Das Gambit. [%cal Ge2e4] [%hint Greif das Zentrum mit dem e-Bauern an.] } 2... e6
+3. Nc3 { Entwickelt und stützt e4: eine französische Struktur. [%hint Entwickle den Damenspringer mit Druck.] } 3... Nf6
+4. e5 { Vertreibt den Springer. [%cal Ge5f6] [%hint Vertreib den Springer mit dem Bauern.] } 4... Nfd7
+5. f4 { Stützt e5. [%cal Gf4e5] [%hint Der f-Bauer greift ins Zentrum ein.] } 5... c5
+6. Nf3 { [%hint Der Königsspringer kommt ins Spiel.] } 6... Nc6
+7. Be3 { Deckt d4. [%hint Entwickle den Läufer aktiv.] } *

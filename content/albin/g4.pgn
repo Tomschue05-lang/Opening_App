@@ -1,12 +1,11 @@
 [Event "Albin: 5.g3 Lg4"]
 [Result "*"]
 
-1. d4 { } 1... d5 {  [%hint Ziehe den Bauern nach d5.] }
-2. c4 { } 2... e5 {  [%hint Ziehe den Bauern nach e5.] }
-3. dxe5 { } 3... d4 {  [%hint Ziehe den Bauern nach d4.] }
-4. Nf3 { } 4... Nc6 {  [%hint Ziehe den Springer nach c6.] }
-5. g3 { } 5... Bg4 { Fesselt den Sf3 und greift d1 an. [%cal Gg4f3] [%hint Ziehe den Läufer nach g4.] }
-6. Bg2 { } 6... Qd7 { Verbindet und deckt d4. [%cal Gd7d4] [%hint Ziehe die Dame nach d7.] }
-7. Nbd2 { } 7... O-O-O { Der Turm steht auf der d-Linie. [%cal Gd8d4] [%hint Rochiere lang.] }
-8. O-O { } 8... Nge7 { Springer zielt auf g6 und e5. [%cal Ge7g6] [%hint Ziehe den Springer nach e7.] }
-*
+1. d4 { } 1... d5 { [%hint Nimm Raum im Zentrum.] }
+2. c4 { } 2... e5 { [%hint Greif das Zentrum mit dem e-Bauern an.] }
+3. dxe5 { } 3... d4 { [%hint Dränge mit dem d-Bauern nach vorn.] }
+4. Nf3 { } 4... Nc6 { [%hint Entwickle den Damenspringer aktiv.] }
+5. g3 { } 5... Bg4 { Fesselt den Sf3 und greift d1 an. [%cal Gg4f3] [%hint Entwickle den Läufer mit Angriff.] }
+6. Bg2 { } 6... Qd7 { Verbindet und deckt d4. [%cal Gd7d4] [%hint Aktiviere die Dame vorsichtig.] }
+7. Nbd2 { } 7... O-O-O { Der Turm steht auf der d-Linie. [%cal Gd8d4] [%hint Der König geht auf die Damenseite in Sicherheit.] }
+8. O-O { } 8... Nge7 { Springer zielt auf g6 und e5. [%cal Ge7g6] [%hint Entwickle den Königsspringer zum Zentrum.] } *
