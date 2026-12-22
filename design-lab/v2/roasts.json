@@ -1,0 +1,104 @@
+{
+ "r1": {
+  "summary": "Das Raster gewinnt beim Finden, die Tabelle beim Entscheiden. Der Baum erklärt Zusammenhänge, taugt aber nicht als Startseite.",
+  "versions": {
+   "r1-a": {
+    "score": "7.5",
+    "roast": "Alles auf einen Blick, nichts springt. Aber zwei Dinge stören täglich: Der grüne Balken unter jedem Namen macht 73 Unterstreichungen, und die Flanken-Spalte hat andere Zeilenhöhen als der Rest. Beim Filtern bleiben abgeblendete Zeilen als Rauschen stehen.",
+    "find": "Alle 73 sichtbar, Najdorf mit 1 Klick oder 6 Tasten.",
+    "cut": "Leere Lernstand-Balken bei neuen Openings.",
+    "trust": "Werkzeug. Nüchtern, etwas streifig.",
+    "scale": "Bis etwa 90 ohne Scrollen, danach wird es eng.",
+    "motion": [
+     [
+      "Figur gleitet, 200 ms",
+      "zeigt, welcher Zug gespielt wurde",
+      "bleibt"
+     ],
+     [
+      "Hover-Farbe, 100 ms",
+      "zeigt, was klickbar ist",
+      "bleibt"
+     ],
+     [
+      "Balkenbreite, 200 ms",
+      "zeigt die Änderung nach dem Training",
+      "bleibt"
+     ],
+     [
+      "Training einblenden, 150 ms",
+      "trennt Üben von der Übersicht",
+      "bleibt"
+     ]
+    ]
+   },
+   "r1-b": {
+    "score": "8.5",
+    "roast": "Die beste Ansicht für die Frage: Was mache ich heute? Fälliges steht oben, jede Spalte sortiert. Zum Stöbern zu eng: 28 von 73 Zeilen sichtbar, danach scrollt man. Der Partien-Balken ist bei 60 von 73 Zeilen ein Stummel und kostet Breite.",
+    "find": "28 von 73 sichtbar. Najdorf mit 6 Tasten, ohne Suche 1 Klick plus Scrollen.",
+    "cut": "Spalte Zugfolge: abgeschnitten hilft sie kaum, das Panel zeigt sie ganz.",
+    "trust": "Am meisten von allen drei.",
+    "scale": "100 Zeilen gehen, aber nur mit Scrollen.",
+    "motion": [
+     [
+      "Figur gleitet, 200 ms",
+      "zeigt, welcher Zug gespielt wurde",
+      "bleibt"
+     ],
+     [
+      "Hover-Farbe, 100 ms",
+      "zeigt, was klickbar ist",
+      "bleibt"
+     ],
+     [
+      "Balkenbreite, 200 ms",
+      "zeigt die Änderung nach dem Training",
+      "bleibt"
+     ],
+     [
+      "Training einblenden, 150 ms",
+      "trennt Üben von der Übersicht",
+      "bleibt"
+     ]
+    ]
+   },
+   "r1-c": {
+    "score": "6.5",
+    "roast": "Fachlich richtig, praktisch umständlich. Vier Klicks bis Najdorf, und wer den vierten Zug nicht kennt, rät. Im Ruhezustand ist die halbe Fläche leer. Die Minimap zeigt Form, aber keinen Namen. Als zweite Ansicht wertvoll, als erste nicht.",
+    "find": "Najdorf 4 Klicks, Marshall Attack 5. Mit Suche 6 Tasten.",
+    "cut": "Tastenlegende unten, Beschriftung der Linienbreite.",
+    "trust": "Solide, wirkt aber wie ein Analysewerkzeug.",
+    "scale": "Ja, weil nur ein Ast offen ist. Dafür fehlt der Überblick.",
+    "motion": [
+     [
+      "Figur gleitet, 200 ms",
+      "zeigt, welcher Zug gespielt wurde",
+      "bleibt"
+     ],
+     [
+      "Hover-Farbe, 100 ms",
+      "zeigt, was klickbar ist",
+      "bleibt"
+     ],
+     [
+      "Balkenbreite, 200 ms",
+      "zeigt die Änderung nach dem Training",
+      "bleibt"
+     ],
+     [
+      "Training einblenden, 150 ms",
+      "trennt Üben von der Übersicht",
+      "bleibt"
+     ]
+    ]
+   }
+  },
+  "carry": [
+   "Lernstand als Symbol vor dem Namen statt Balken darunter.",
+   "Ein gemeinsames Zeilenraster für alle Spalten.",
+   "Filter entfernt Zeilen, blendet nicht ab. Gruppierung umschaltbar.",
+   "Spalten statt Baum: gleiche Information, keine leere Fläche.",
+   "Zweitansichten müssen den Überblick behalten."
+  ]
+ }
+}

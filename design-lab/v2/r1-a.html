@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raster, Design-Lab 2</title>
+<link rel="stylesheet" href="shared/themes.css">
+<script src="shared/hud.js"></script>
+<style>
+  main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(21rem, 28vw, 25rem); min-height: 0; }
+  #grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); padding: var(--s2) var(--s4) var(--s3); min-height: 0; }
+  .col { display: flex; flex-direction: column; min-height: 0; }
+  .col h2 { font: 600 var(--t-s)/1.75rem var(--font); display: flex; gap: var(--s2); white-space: nowrap; } .col h2 span { color: var(--mute); font-weight: 400; }
+  .col h2:not(:first-child) { margin-top: var(--s2); }
+  .tile { flex: 0 1 2.5rem; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; gap: .125rem var(--s2); padding: 0 .375rem; border-radius: var(--r-s); transition: background-color var(--m-hover); }
+  .tile:hover { background: var(--panel); } .tile[aria-pressed="true"] { background: var(--acc-bg); }
+  .tile b { font-weight: 500; font-size: var(--t-s); line-height: 1.125rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tile .due { font-size: var(--t-xs); line-height: 1.125rem; } .tile .meter { grid-column: 1 / -1; height: .1875rem; }
+  .tile.off { opacity: .28; }
+  @media (max-width: 1023px) {
+    main { display: block; } #grid { display: block; height: 100%; overflow: auto; }
+    .tile { width: 100%; min-height: 2.75rem; } .col { margin-bottom: var(--s3); } .tile.off { display: none; } .tile b { font-size: var(--t-b); }
+  }
+</style>
+</head>
+<body>
+<div class="app"><header class="bar"></header><main><div id="grid"></div><aside class="detail"></aside></main></div>
+<script type="module" src="r1-a.js"></script>
+</body>
+</html>

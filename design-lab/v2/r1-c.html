@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repertoire-Baum, Design-Lab 2</title>
+<link rel="stylesheet" href="shared/themes.css">
+<script src="shared/hud.js"></script>
+<style>
+  main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(21rem, 28vw, 25rem); grid-template-rows: minmax(0, 1fr); min-height: 0; }
+  .area { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; min-width: 0; }
+  #tree { min-height: 0; min-width: 0; }
+  .canvas { position: relative; margin: var(--s2) var(--s4); }
+  .canvas > svg { position: absolute; inset: 0; overflow: visible; fill: none; pointer-events: none; }
+  .canvas path { stroke: var(--line2); } .canvas path.on { stroke: var(--acc); }
+  .node, .start { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: .375rem; padding: 0 .375rem; border-radius: var(--r-s); white-space: nowrap; font-size: var(--t-s); }
+  .start { color: var(--mute); }
+  .node { transition: background-color var(--m-hover); }
+  .node:hover { background: var(--panel); } .node[aria-current="true"] { background: var(--acc-bg); }
+  .node .mv { color: var(--mute); } .node .mv.solo { color: var(--text); font-weight: 550; }
+  .node b { font-weight: 500; } .node b.dim { color: var(--mute); font-weight: 400; }
+  .node .n { color: var(--mute); font-size: var(--t-xs); } .node .due { font-size: var(--t-xs); }
+  .node[aria-current="true"] :is(.mv, .n, b.dim) { color: var(--text); }
+  .foot { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s4); padding: var(--s2) var(--s4) var(--s3); border-top: 1px solid var(--line); }
+  .legend { font-size: var(--t-xs); color: var(--mute); display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); }
+  #map { width: 11.25rem; height: 7.5rem; flex: none; border: 1px solid var(--line2); border-radius: var(--r-s); cursor: pointer; }
+  #map svg { display: block; width: 100%; height: 100%; fill: none; }
+  #map path { stroke: var(--line2); stroke-width: 1; vector-effect: non-scaling-stroke; } #map path.on { stroke: var(--acc); stroke-width: 2; }
+  #map circle { fill: var(--acc); }
+  @media (max-width: 1023px) {
+    main { display: block; } .area { height: 100%; grid-template-rows: minmax(0, 1fr); } #tree { height: 100%; } .foot { display: none; }
+    .row { display: flex; align-items: stretch; padding-left: calc(var(--d) * .875rem); border-bottom: 1px solid var(--line); }
+    .tog, .pad { width: 2.75rem; flex: none; } .tog { display: grid; place-items: center; min-height: 2.75rem; } .tog svg { width: 1.125rem; height: 1.125rem; color: var(--mute); }
+    .row .node { position: static; flex: 1; min-width: 0; min-height: 2.75rem; flex-wrap: wrap; white-space: normal; font-size: var(--t-b); padding: var(--s1) var(--s3) var(--s1) var(--s1); column-gap: var(--s2); row-gap: 0; }
+    .row .node .n { margin-left: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="app"><header class="bar"></header><main><div class="area"><div id="tree" class="scroll" role="group" aria-label="Repertoire-Baum"></div>
+  <div class="foot"><p class="legend"><span>Linienbreite: Häufigkeit</span><span>↑ ↓ wählen</span><span><kbd>.</kbd> aufklappen</span><span><kbd>,</kbd> zurück</span></p><div id="map" role="img" aria-label="Übersicht des ganzen Baums"></div></div></div>
+  <aside class="detail"></aside></main></div>
+<script type="module" src="r1-c.js"></script>
+</body>
+</html>

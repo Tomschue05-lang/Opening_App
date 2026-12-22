@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design-Lab 2, Opening-Trainer</title>
+<link rel="stylesheet" href="shared/themes.css">
+<script src="shared/hud.js"></script>
+<style>
+  main { overflow: auto; padding: var(--s5) var(--s4); }
+  .in { max-width: 70rem; margin: 0 auto; }
+  h1 { font-size: 1.75rem; } .in > p { color: var(--mute); margin-top: var(--s1); }
+  table { width: 100%; border-collapse: collapse; margin-top: var(--s4); }
+  th { text-align: left; font-weight: 500; color: var(--mute); padding: 0 var(--s3) var(--s1) 0; }
+  td { border-top: 1px solid var(--line); padding: var(--s3) var(--s3) var(--s3) 0; vertical-align: top; }
+  tbody + tbody td { } tr.first td { border-top-color: var(--line2); }
+  a { color: var(--acc); font-weight: 600; font-size: var(--t-b); text-underline-offset: .1875rem; }
+  .n { text-align: right; padding-right: 0; white-space: nowrap; } td.k { white-space: nowrap; color: var(--mute); }
+  @media (max-width: 1023px) { thead, td.k { display: none; } td { padding: var(--s2) var(--s2) var(--s2) 0; } a { display: inline-flex; min-height: 2.75rem; align-items: center; } }
+</style>
+</head>
+<body>
+<div class="app" style="grid-template-rows:minmax(0,1fr)"><main><div class="in">
+  <h1>Design-Lab 2</h1>
+  <p>Ruhige Werkzeug-Oberflächen für die Openings-Übersicht. Beispieldaten.</p>
+  <table><thead><tr><th>Runde</th><th>Version</th><th>Aufbau</th><th>Art</th><th class="n">Note</th></tr></thead><tbody id="list"></tbody></table>
+</div></main></div>
+<script type="module" src="shared/gallery.js"></script>
+</body>
+</html>
