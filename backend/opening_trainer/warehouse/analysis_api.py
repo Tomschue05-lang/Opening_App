@@ -29,6 +29,7 @@ from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
 from .. import jobs as jobs_mod
+from .. import public_errors
 from . import analysis as an
 from . import engine as eng_mod
 from . import move_classes as mc
@@ -90,9 +91,9 @@ class _Runner:
             self.worker = worker
             self.error = None
             worker.run(self.stop)
-        except Exception as e:  # noqa: BLE001 (Hintergrund: Fehler im Status zeigen)
+        except Exception:  # noqa: BLE001 (Hintergrund: Fehler im Status zeigen)
             log.exception("Analyse-Worker beendet")
-            self.error = f"{type(e).__name__}: {e}"
+            self.error = "Die Analyse wurde unerwartet beendet."
         finally:
             if worker is not None:
                 worker.close()
@@ -150,7 +151,8 @@ def _status(user: User) -> dict[str, Any]:
     try:
         spec, _ = engine_provider()
     except eng_mod.EngineUnavailable as e:
-        err = str(e)
+        public_errors.log_detail("Engine", e)
+        err = public_errors.ENGINE_DOWN
     job = jobs_mod.get_queue().latest(an.JOB_KIND, str(user.user_id))
     worker = runner.worker
     processes = worker.processes if worker else eng_mod.default_processes()
@@ -166,7 +168,7 @@ def _status(user: User) -> dict[str, Any]:
             err,
         )
     except WarehouseError as e:
-        raise HTTPException(503, str(e)) from e
+        raise public_errors.warehouse_fail(e) from e
     out["worker"] = {"running": runner.running(), "error": runner.error}
     out["games"]["classified"] = 0  # L5: Partien mit Zugklassen der aktuellen Regelversion
     wh = get_warehouse()
@@ -175,7 +177,7 @@ def _status(user: User) -> dict[str, Any]:
             with wh.cursor() as cur:
                 out["games"]["classified"] = mc.classified_games(cur, user.user_id, an.scope_limit(out["scope"]))
         except WarehouseError as e:
-            raise HTTPException(503, str(e)) from e
+            raise public_errors.warehouse_fail(e) from e
     return out
 
 
@@ -189,7 +191,7 @@ def analysis_start(user: CurrentUser, req: Annotated[StartRequest | None, Body()
     try:
         engine_provider()
     except eng_mod.EngineUnavailable as e:
-        raise HTTPException(503, str(e)) from e
+        raise public_errors.engine_fail(e) from e
     scope = req.scope if req and req.scope else an.get_scope(user.user_id)
     if req and req.scope:
         an.set_scope(user.user_id, req.scope)
@@ -209,7 +211,7 @@ async def analysis_contrib(req: ContribRequest, user: CurrentUser) -> dict[str, 
     except an.ContribRejected as e:
         raise HTTPException(422, str(e)) from e
     except WarehouseError as e:
-        raise HTTPException(503, str(e)) from e
+        raise public_errors.warehouse_fail(e) from e
 
 
 @router.get("/game/{game_key:path}/moves")  # Schlüssel kann „/“ enthalten (URL als Partie-ID)
@@ -235,7 +237,7 @@ def analysis_game_moves(
                 for m in res["moves"]:
                     m["tactics"] = by_ply.get(m["ply"], [])
     except WarehouseError as e:
-        raise HTTPException(503, str(e)) from e
+        raise public_errors.warehouse_fail(e) from e
     if res is None:
         raise HTTPException(404, "Partie nicht gefunden")
     return res

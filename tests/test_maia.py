@@ -275,7 +275,7 @@ def test_load_error_is_retried_after_timeout_and_by_warmup(fake_maia, monkeypatc
     with pytest.raises(RuntimeError):
         m.predict(fen, 1500, 1500)
     ok, why = m.available()
-    assert not ok and "Netz weg" in why
+    assert not ok and "Maia konnte nicht geladen werden" in why and "Netz weg" not in why
     boom["on"] = False
     with pytest.raises(RuntimeError):  # innerhalb der Wartezeit noch gesperrt
         m.predict(fen, 1500, 1500)

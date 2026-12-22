@@ -28,7 +28,7 @@ from typing import Annotated
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Request, Response
 from fastapi.concurrency import run_in_threadpool
 
-from .. import chesscom, chesscom_cache
+from .. import chesscom, chesscom_cache, public_errors
 from . import importer, lichess, pgn_upload, queries
 from .db import WarehouseError, default_path, get_warehouse
 from .users import User, current_user
@@ -58,7 +58,7 @@ def accounts(user: CurrentUser) -> list[dict]:
                 [user.user_id],
             ).fetchall()
     except WarehouseError as e:
-        raise HTTPException(503, str(e)) from e
+        raise public_errors.warehouse_fail(e) from e
     return [
         {
             "platform": p,
@@ -86,7 +86,7 @@ def _run_lichess(
         job.update(
             state="error",
             result=res.as_dict(),
-            message=str(e) if isinstance(e, lichess.LichessError | WarehouseError) else "Import fehlgeschlagen",
+            message=_job_message(e, "Import fehlgeschlagen"),
         )
     job["finished_at"] = datetime.now(UTC).isoformat()
 
@@ -138,8 +138,15 @@ def _run_chesscom(job: dict, name: str, user: User, cache, path: Path, months: i
         known = isinstance(e, chesscom.ChesscomError | WarehouseError)
         if not known:
             log.exception("chess.com-Sync fehlgeschlagen")
-        job.update(state="error", message=str(e) if known else "Sync fehlgeschlagen")
+        job.update(state="error", message=_job_message(e, "Sync fehlgeschlagen"))
     job["finished_at"] = datetime.now(UTC).isoformat()
+
+
+def _job_message(e: Exception, fallback: str) -> str:
+    """Job-Stand: Lichess-/chess.com-Meldungen sind feste Texte; Warehouse-Fehler werden ersetzt."""
+    if isinstance(e, WarehouseError):
+        return public_errors.warehouse_text(e)
+    return str(e) if isinstance(e, lichess.LichessError | chesscom.ChesscomError) else fallback
 
 
 def _cc_name(name: str) -> str:
@@ -204,7 +211,7 @@ def chesscom_games(
         else:
             sig = "leer"
     except WarehouseError as e:
-        raise HTTPException(503, str(e)) from e
+        raise public_errors.warehouse_fail(e) from e
     etag = chesscom_cache.etag_of("wh-games", str(user.user_id), name.lower(), months, classes, window, sig)
     headers = {"ETag": etag, "Cache-Control": "no-cache", "Vary": "Accept-Encoding"}
     if etag in [t.strip() for t in request.headers.get("if-none-match", "").split(",")]:
@@ -228,7 +235,7 @@ def chesscom_games(
     try:
         body, gz = request.app.state.chesscom_cache.response(etag, build)
     except WarehouseError as e:
-        raise HTTPException(503, str(e)) from e
+        raise public_errors.warehouse_fail(e) from e
     if "gzip" in request.headers.get("accept-encoding", ""):
         return Response(gz, media_type="application/json", headers={**headers, "Content-Encoding": "gzip"})
     return Response(body, media_type="application/json", headers=headers)
@@ -260,5 +267,5 @@ async def upload(request: Request, user: CurrentUser, player: str = "") -> dict:
     except pgn_upload.UploadError as e:
         raise HTTPException(422, str(e)) from e
     except WarehouseError as e:
-        raise HTTPException(503, str(e)) from e
+        raise public_errors.warehouse_fail(e) from e
     return res.as_dict()

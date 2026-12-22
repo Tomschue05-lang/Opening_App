@@ -29,6 +29,7 @@ from . import (
     maia,
     profile_api,
     progress_store,
+    public_errors,
     security,
     warehouse,
 )
@@ -516,7 +517,7 @@ def create_app(  # noqa: C901 (Bestand, Aufteilen wäre ein Umbau)
         try:
             board = chess.Board(req.fen)
         except ValueError as e:
-            raise HTTPException(400, f"Ungültige FEN: {e}") from e
+            raise HTTPException(400, public_errors.INVALID_FEN) from e
         if board.is_game_over(claim_draw=False):
             raise HTTPException(400, "Die Partie ist beendet (Matt oder Patt), es gibt keinen Zug.")
         rng = random.Random(req.seed)
