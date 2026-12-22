@@ -1,0 +1,13 @@
+[Event "Ponziani: 3...d5 4.Da4 f6 5.d3"]
+[Result "*"]
+
+1. e4 { [%hint Der Königsbauer zwei Felder.] }
+1... e5 2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 3. c3 { Ponziani: Bereitet d4 vor. [%cal Gc3d4,Gd2d4] [%hint Ein Bauer deckt d4: c3.] }
+3... d5 4. Qa4 { Die Dame fesselt den Sc6 gegen e4. [%cal Ga4c6] [%hint Fessle den Springer mit der Dame.] }
+4... f6 5. d3 { Ruhig: e4 ist gedeckt, die Dame steht sicher. [%cal Gd3e4] [%hint Decke e4 mit dem d-Bauern.] }
+( 5. Bb5 { Auch spielbar, siehe andere Linie. } )
+5... Be6 6. Be2 { Der Läufer macht Platz für die Rochade. [%cal Gf1e2] [%hint Entwickle den Läufer nach e2.] }
+6... Ne7 7. O-O { [%hint Rochiere.] }
+7... Qd7 8. Nbd2 { Der Springer geht nach c4 oder b3. [%cal Gb1d2] [%hint Entwickle den Damenspringer.] }
+8... a6 *
