@@ -1,0 +1,103 @@
+name = "Tarrasch Defense"
+side = "black"
+description = "1.d4 d5 2.c4 e6 3.Sc3 c5: Du opferst die Struktur für aktives Figurenspiel und einen freien Läufer."
+stats_from = "1.d4 d5 2.c4 e6 3.Nc3 c5"
+
+[[groups]]
+id = "haupt"
+name = "Hauptlinie 4.cxd5 exd5 5.Sf3 Sc6"
+description = "Isolani gegen aktive Figuren: g3 ist die Hauptlinie"
+
+[[groups]]
+id = "abw"
+name = "Abweichungen von Weiß"
+description = "Weiß ändert die Zugfolge: 6.dxc5, Schwedisch und Semi-Tarrasch"
+
+[[groups]]
+id = "ruhig"
+name = "Ruhige Aufbauten"
+description = "Weiß spielt e3 statt g3"
+
+[[variations]]
+id = "main-g3"
+file = "main-g3.pgn"
+group = "haupt"
+title = "6.g3 Sf6 7.Lg2 Le7 8.0-0 0-0 9.Lg5: Hauptlinie"
+intro = "Du tauschst auf d4 und stellst ...h6 gegen den Lg5."
+[variations.summary]
+why = "Dein Isolani auf d5 wird durch aktive Figuren und Druck auf d4 aufgewogen."
+my_ideas = ["...Se5 und ...Le6 [%cal Gc6e5]", "...Lb4 gegen den Sc3 [%cal Ge7b4]"]
+opponent_ideas = ["Sb5 greift d6 und c7 an [%cal Rd4b5]"]
+continuation = "12.Tc1 Lf8 13.Sxc6 bxc6: spielbar."
+
+[[variations]]
+id = "main-dxc5"
+file = "main-dxc5.pgn"
+group = "haupt"
+title = "9.dxc5 Lxc5 10.Lg5 d4"
+intro = "Weiß gibt die Spannung auf. Du holst den Bauern zurück und stößt ...d4."
+[variations.summary]
+why = "Ein freier d-Bauer und aktive Läufer gleichen den Isolani aus."
+my_ideas = ["...Dc5 und ...Lg4 [%cal Gc8g4]", "...Tfe8 und ...Td8 [%cal Gf8e8]"]
+opponent_ideas = ["Sd2 und Sb3 greifen d4 an [%cal Rf3d2]"]
+continuation = "14.Sxd4 Sxd4 15.Dxd4 Dxd4: ausgeglichen."
+
+[[variations]]
+id = "main-dxc5-d4"
+file = "main-dxc5-d4.pgn"
+group = "abw"
+title = "6.dxc5 d4 7.Sa4"
+intro = "Weiß nimmt sofort auf c5. Du stößt ...d4 und holst die Figur zurück."
+[variations.summary]
+why = "Der Raumvorteil auf d4 und die aktive Dame wiegen den fehlenden Bauern auf."
+my_ideas = ["...Lg4 und ...Sf6 [%cal Gc8g4]", "...Td8 gegen d4 [%cal Ge8d8]"]
+opponent_ideas = ["Sxd4 gewinnt den Bauern [%cal Rf3d4]"]
+continuation = "10.Dxd4? Dxd4 11.Sxd4 Sxd4: ausgeglichen."
+
+[[variations]]
+id = "swedish"
+file = "swedish.pgn"
+group = "abw"
+title = "6.g3 c4: Schwedische Variante"
+intro = "Du gewinnst Raum mit ...c4 und setzt den Sc3 mit ...Lb4 unter Druck."
+[variations.summary]
+why = "Der Bauer c4 hält b3 unter Kontrolle und gibt dir Raum."
+my_ideas = ["...Lg4 und ...Sf5 [%cal Gc8g4]", "...Dd6 und ...Tfe8 [%cal Gd8d6]"]
+opponent_ideas = ["Sxc6 und Lxd5 greifen d5 an [%cal Re5c6]"]
+continuation = "11.Sxc6 Sxc6 12.Lxd5? Dxd5: Weiß verliert Material."
+
+[[variations]]
+id = "semi"
+file = "semi.pgn"
+group = "abw"
+title = "4.Sf3 Sf6 5.cxd5 Sxd5: Semi-Tarrasch"
+intro = "Du holst den Bauern mit dem Springer zurück und tauschst auf c3."
+[variations.summary]
+why = "Nach dem Tausch auf c3 und d2 steht dein Zentrum gegen d4 unter Druck."
+my_ideas = ["...Sa5 gegen Lc4 [%cal Gc6a5]", "...b6 und ...Lb7 [%cal Gb7b6]"]
+opponent_ideas = ["Ld3 und Dc2 greifen h7 an [%cal Rc4d3]"]
+continuation = "12.0-0 b6 13.Tfd1 Lb7: ausgeglichen."
+
+[[variations]]
+id = "e3-a6"
+file = "e3-a6.pgn"
+group = "ruhig"
+title = "4.e3 Sf6 5.Sf3 Sc6 6.a3 a6 7.dxc5"
+intro = "Weiß wartet ab und tauscht auf c5. Du greifst b4 an."
+[variations.summary]
+why = "Nach ...a6 und ...Ld6 hast du freie Figuren und Druck auf h2."
+my_ideas = ["...dxc4 und ...b5 [%cal Gd5c4]", "...Dc7 und ...e5 [%cal Gd8c7]"]
+opponent_ideas = ["Ld3 und 0-0 mit Druck auf h7 [%cal Rf1d3]"]
+continuation = "10.Lxc4? e5 11.0-0 Dc7: ausgeglichen."
+
+[[variations]]
+id = "e3-isolani"
+file = "e3-isolani.pgn"
+group = "ruhig"
+title = "4.cxd5 exd5 5.e3 Sf6 6.Sf3 Sc6 7.Le2 Le7"
+intro = "Weiß baut ruhig auf. Du wählst das Tarrasch-Standardsetup."
+[variations.summary]
+why = "Mit Springern auf c6 und f6 hältst du d5 und e4 im Griff."
+my_ideas = ["...Lg4 und ...Sa5 [%cal Gc8g4]", "...Te8 und ...Lf8 [%cal Gf8e8]"]
+opponent_ideas = ["dxc5 Lxc5 b3 und Lb2 [%cal Rd4c5]"]
+continuation = "10.dxc5 Lxc5 11.b3 Lg4: ausgeglichen."
