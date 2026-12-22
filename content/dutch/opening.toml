@@ -1,0 +1,156 @@
+name = "Dutch Defense"
+side = "black"
+description = "1.d4 f5: Du kämpfst sofort um e4 mit Leningrad, Stonewall oder Klassisch."
+stats_from = "1.d4 f5"
+
+[[groups]]
+id = "len"
+name = "Leningrad ...g6"
+description = "Fianchetto mit ...Lg7, ...d6 und ...De8"
+
+[[groups]]
+id = "stone"
+name = "Stonewall ...e6 und ...d5"
+description = "Feste Bauernkette f5-e6-d5, Springer nach e4"
+
+[[groups]]
+id = "kl"
+name = "Klassisch ...e6 und ...Le7"
+description = "Flexibel mit ...d6, ...De8 und ...Dh5"
+
+[[groups]]
+id = "anti"
+name = "Gegen 2.e4, 2.Lg5, 2.Sc3, 2.Sf3"
+description = "Staunton-Gambit und andere Aufbauten"
+
+[[variations]]
+id = "len-main"
+file = "len-main.pgn"
+group = "len"
+title = "Leningrad 6.c4 d6 7.Sc3 De8"
+intro = "Der Läufer auf g7 und die Dame auf e8 bereiten ...e5 vor."
+[variations.summary]
+why = "Die Dame auf e8 macht Platz für ...Sa6-c5 und ...e5."
+my_ideas = ["...Sc5 und ...a5 [%cal Gc5e4,Ga5a4]", "...c6 oder ...e5 öffnet das Zentrum [%cal Gd6e5]"]
+opponent_ideas = ["Tb1 und b4 am Damenflügel [%cal Rb1b4]"]
+continuation = "11.b4 axb4 12.Sa4: komplizierter Kampf."
+
+[[variations]]
+id = "len-b3"
+file = "len-b3.pgn"
+group = "len"
+title = "Leningrad 7.b3"
+intro = "Weiß fianchettiert auch den Damenläufer und hält d5 offen."
+[variations.summary]
+why = "Wieder De8 und Sa6-c5: du zielst auf ...e5 und ...c6."
+my_ideas = ["...Sc5 und ...a5 [%cal Gc5e4,Ga5a4]", "...e5 als Hebel [%cal Gd6e5]"]
+opponent_ideas = ["d5 und e4 im Zentrum [%cal Rd4d5]"]
+continuation = "11.Tab1 c6: ausgeglichen."
+
+[[variations]]
+id = "stone-main"
+file = "stone-main.pgn"
+group = "stone"
+title = "Stonewall 5.0-0 Ld6"
+intro = "Du baust die Kette f5-e6-d5 und bekommst e4."
+[variations.summary]
+why = "Die Mauer nimmt Weiß das Feld e4, du spielst auf Angriff."
+my_ideas = ["...Se4 besetzen [%cal Gf6e4]", "...De8 und ...Dh5 [%cal Ge8h5]"]
+opponent_ideas = ["Lg5 drückt auf f6 [%cal Rg5f6]"]
+continuation = "10.e3 Ne4: Initiative am Königsflügel."
+
+[[variations]]
+id = "stone-b3"
+file = "stone-b3.pgn"
+group = "stone"
+title = "Stonewall 6.b3"
+intro = "Weiß will mit Lb2 und Se5 das Feld e5 besetzen."
+[variations.summary]
+why = "Tausche den Springer auf e5, dann spielst du ...De8 und ...Se4."
+my_ideas = ["...Sxe5 tauscht den Vorposten [%cal Gd7e5]", "...De8 und ...Dh5 [%cal Ge8h5]"]
+opponent_ideas = ["Se5 als Vorposten [%cal Re5d7]"]
+continuation = "10.f3 Qe8: Kampf um e4."
+
+[[variations]]
+id = "cl-main"
+file = "cl-main.pgn"
+group = "kl"
+title = "Klassisch 7.0-0 De8 8.Te1"
+intro = "Weiß öffnet mit e4 das Zentrum, du hast die Dame auf h5."
+[variations.summary]
+why = "Die Dame auf h5 und der Tausch auf e4 geben dir Aktivität."
+my_ideas = ["...Dh5 mit Druck auf f3 [%cal Gh5f3]", "...Sc6 gegen d4 [%cal Gc6d4]"]
+opponent_ideas = ["Lg5 und e4-e5 [%cal Rc1g5]"]
+continuation = "12.Be3 Bd7: ausgeglichen."
+
+[[variations]]
+id = "cl-d6"
+file = "cl-d6.pgn"
+group = "kl"
+title = "Klassisch 2.Sf3 7.Sc3"
+intro = "Weiß hält sein Zentrum, du stellst Dame und Springer aktiv."
+[variations.summary]
+why = "Dame h5 und ...Sc6 drücken auf Zentrum und Königsflügel."
+my_ideas = ["...Dh5 und ...Sc6 [%cal Gh5h2,Gc6d4]", "...e5 als Hebel [%cal Gd6e5]"]
+opponent_ideas = ["d5 und e4 aufbrechen [%cal Rd4d5]"]
+continuation = "10.Bb2 Bd7: ausgeglichen."
+
+[[variations]]
+id = "cl-nimzo"
+file = "cl-nimzo.pgn"
+group = "kl"
+title = "Nimzo-Holländisch 3.Sc3 Lb4"
+intro = "Du fesselst den Springer und tauschst den Läufer gegen Sc3."
+[variations.summary]
+why = "Nach dem Tausch hast du Zentrumskontrolle ohne Schwäche."
+my_ideas = ["...Lb7 und ...Se4 [%cal Gb7e4,Gf6e4]", "...h6 gegen Lg5 [%cal Gh6g5]"]
+opponent_ideas = ["Läuferpaar und Zentrum [%cal Rc3c5]"]
+continuation = "10.Bh4 Ne4: ausgeglichen."
+
+[[variations]]
+id = "staunton"
+file = "staunton.pgn"
+group = "anti"
+title = "Staunton-Gambit 2.e4"
+intro = "Weiß opfert einen Bauern für Entwicklung, du behältst ihn."
+[variations.summary]
+why = "Mit ...Sc6-e5-f7 und Damentausch bleibst du Bauer vorn."
+my_ideas = ["Sf7 hält e5 und d6 [%cal Gf7e5]", "Damen tauschen, Bauer vorn [%cal Ge7e4]"]
+opponent_ideas = ["Dxe4 tauscht die Damen [%cal Re4e7]"]
+continuation = "9.Nxe4 Qxe4+: du bist Bauer vorn."
+
+[[variations]]
+id = "bg5"
+file = "bg5.pgn"
+group = "anti"
+title = "Lg5-Angriff 2.Lg5"
+intro = "Tausch auf f6 gibt dir ein starkes Zentrum und offenes Spiel."
+[variations.summary]
+why = "...d5 und ...c6 bilden eine feste Mitte, das Läuferpaar ist egal."
+my_ideas = ["...d5 und ...c6 stützen das Zentrum [%cal Gc6d5]", "...Ld6 und ...0-0 [%cal Gd6h2]"]
+opponent_ideas = ["Ld3 und 0-0 [%cal Rd3f5]"]
+continuation = "8.Nbd2 Nd7: solide für Schwarz."
+
+[[variations]]
+id = "nc3"
+file = "nc3.pgn"
+group = "anti"
+title = "2.Sc3 und 3.Lg5"
+intro = "Weiß lockt auf e4, du tauschst auf f6 und hast zwei Läufer."
+[variations.summary]
+why = "Mit ...Le7xf6 bekommst du Läuferpaar und Druck auf d4."
+my_ideas = ["...Lb7 über b6 [%cal Gc8b7]", "Läuferpaar, Druck auf d4 [%cal Gf6d4]"]
+opponent_ideas = ["Sf3 und c3 [%cal Rf3d4]"]
+continuation = "9.Bd3 Bb7: ausgeglichen."
+
+[[variations]]
+id = "london"
+file = "london.pgn"
+group = "anti"
+title = "gegen London 2.Sf3 3.Lf4"
+intro = "Du hältst e4 mit ...Le7 und ...b6 gegen das London-System."
+[variations.summary]
+why = "Läufer b7, ...De8 und ...Se4 geben Gegenspiel am Königsflügel."
+my_ideas = ["...Lb7 und ...Se4 [%cal Gb7e4,Gf6e4]", "...De8 und ...Dh5 [%cal Ge8h5]"]
+opponent_ideas = ["Sd2 und c3 [%cal Rd2c4]"]
+continuation = "9.Ne5 Nxe5: ausgeglichen."
