@@ -1,13 +1,13 @@
 [Event "Ponziani: 3...d5 4.Da4 f6 5.Lb5"]
 [Result "*"]
 
-1. e4 { [%hint Der Königsbauer zwei Felder.] }
-1... e5 2. Nf3 { [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
-2... Nc6 3. c3 { Bereitet d4 vor. [%cal Gc3d4] [%hint Ein Bauer deckt d4: c3.] }
-3... d5 4. Qa4 { Fesselt den Sc6. [%cal Ga4c6] [%hint Fessle den Springer mit der Dame.] }
-4... f6 5. Bb5 { Verstärkt die Fesselung auf c6. [%cal Gb5c6] [%hint Der Läufer verstärkt die Fesselung.] }
-5... Ne7 6. exd5 { Öffnet die Stellung, bevor Schwarz sich sortiert. [%cal Ge4d5] [%hint Nimm den d-Bauern.] }
-6... Qxd5 7. d4 { Zentrum: Jetzt kommt der Bauer nach d4. [%cal Gd2d4] [%hint Setze den d-Bauern nach d4.] }
-7... Bg4 8. c4 { Gewinnt ein Tempo auf die Dame. [%cal Gc4d5] [%hint Jage die Dame mit c4.] }
-8... Qe4+ 9. Be3 { Blockt das Schach und entwickelt. [%cal Gc1e3] [%hint Blocke mit dem Läufer.] }
+1. e4 { [%hint Besetze das Zentrum mit dem Königsbauern.] }
+1... e5 2. Nf3 { [%cal Gf3e5] [%hint Greif e5 an und entwickle.] }
+2... Nc6 3. c3 { Bereitet d4 vor. [%cal Gc3d4] [%hint Bereite d4 vor.] }
+3... d5 4. Qa4 { Fesselt den Sc6. [%cal Ga4c6] [%hint Fessle den Springer.] }
+4... f6 5. Bb5 { Verstärkt die Fesselung auf c6. [%cal Gb5c6] [%hint Verstärke die Fesselung.] }
+5... Ne7 6. exd5 { Öffnet die Stellung, bevor Schwarz sich sortiert. [%cal Ge4d5] [%hint Öffne die Stellung.] }
+6... Qxd5 7. d4 { Zentrum: Jetzt kommt der Bauer nach d4. [%cal Gd2d4] [%hint Greif das Zentrum mit dem Bauern an.] }
+7... Bg4 8. c4 { Gewinnt ein Tempo auf die Dame. [%cal Gc4d5] [%hint Greif die Dame mit dem Bauern an.] }
+8... Qe4+ 9. Be3 { Blockt das Schach und entwickelt. [%cal Gc1e3] [%hint Blocke das Schach und entwickle.] }
 9... Bxf3 *

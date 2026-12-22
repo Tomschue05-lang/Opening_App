@@ -1,13 +1,13 @@
 [Event "Ponziani: Caro-Gambit 4...Ld7"]
 [Result "*"]
 
-1. e4 { [%hint Der Königsbauer zwei Felder.] }
-1... e5 2. Nf3 { [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
-2... Nc6 3. c3 { Bereitet d4 vor. [%cal Gc3d4] [%hint Ein Bauer deckt d4: c3.] }
-3... d5 4. Qa4 { Fesselt den Sc6. [%cal Ga4c6] [%hint Fessle den Springer mit der Dame.] }
-4... Bd7 5. exd5 { Der Bauer gewinnt Raum, der Sc6 ist angegriffen. [%cal Ge4d5] [%hint Nimm auf d5.] }
-5... Nd4 6. Qd1 { Die Dame weicht aus und deckt f3. [%cal Ga4d1] [%hint Zieh die Dame zurück.] }
-6... Nxf3+ 7. Qxf3 { Die Dame nimmt zurück, Druck auf f7. [%cal Gf3f7] [%hint Nimm mit der Dame zurück.] }
-7... Nf6 8. Bc4 { Läufer auf die Diagonale gegen f7. [%cal Gc4f7] [%hint Entwickle den Läufer nach c4.] }
-8... e4 9. Qe2 { Die Dame muss weichen. [%cal Gf3e2] [%hint Zieh die Dame nach e2.] }
+1. e4 { [%hint Besetze das Zentrum mit dem Königsbauern.] }
+1... e5 2. Nf3 { [%cal Gf3e5] [%hint Greif e5 an und entwickle.] }
+2... Nc6 3. c3 { Bereitet d4 vor. [%cal Gc3d4] [%hint Bereite d4 vor.] }
+3... d5 4. Qa4 { Fesselt den Sc6. [%cal Ga4c6] [%hint Fessle den Springer.] }
+4... Bd7 5. exd5 { Der Bauer gewinnt Raum, der Sc6 ist angegriffen. [%cal Ge4d5] [%hint Gewinne Raum und greif den Springer an.] }
+5... Nd4 6. Qd1 { Die Dame weicht aus und deckt f3. [%cal Ga4d1] [%hint Weiche mit der Dame aus und deck f3.] }
+6... Nxf3+ 7. Qxf3 { Die Dame nimmt zurück, Druck auf f7. [%cal Gf3f7] [%hint Schlag zurück und setz f7 unter Druck.] }
+7... Nf6 8. Bc4 { Läufer auf die Diagonale gegen f7. [%cal Gc4f7] [%hint Richte den Läufer gegen f7.] }
+8... e4 9. Qe2 { Die Dame muss weichen. [%cal Gf3e2] [%hint Zieh die Dame aus dem Angriff.] }
 9... Bd6 *

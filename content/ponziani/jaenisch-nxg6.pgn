@@ -1,14 +1,14 @@
 [Event "Ponziani: Jaenisch 4.d4 Sxe4 5.d5"]
 [Result "*"]
 
-1. e4 { [%hint Der Königsbauer zwei Felder.] }
-1... e5 2. Nf3 { [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
-2... Nc6 3. c3 { Bereitet d4 vor. [%cal Gc3d4] [%hint Ein Bauer deckt d4: c3.] }
-3... Nf6 4. d4 { Das Zentrum: Du zielst auf e5. [%cal Gd4e5] [%hint Setze den d-Bauern nach d4.] }
+1. e4 { [%hint Besetze das Zentrum mit dem Königsbauern.] }
+1... e5 2. Nf3 { [%cal Gf3e5] [%hint Greif e5 an und entwickle.] }
+2... Nc6 3. c3 { Bereitet d4 vor. [%cal Gc3d4] [%hint Bereite d4 vor.] }
+3... Nf6 4. d4 { Das Zentrum: Du zielst auf e5. [%cal Gd4e5] [%hint Greif das Zentrum an.] }
 ( 4. d3 { Auch spielbar, siehe andere Linie. } )
-4... Nxe4 5. d5 { Gewinnt ein Tempo auf den Sc6. [%cal Gd5c6] [%hint Stoß mit d5 auf den Springer.] }
-5... Ne7 6. Nxe5 { Du gewinnst den Bauern e5 zurück. [%cal Gf3e5] [%hint Nimm den Bauern auf e5.] }
-6... Ng6 7. Nxg6 { Tauscht den starken Springer ab. [%cal Ge5g6] [%hint Nimm den Springer auf g6.] }
-7... hxg6 8. Bd3 { Greift den Se4 an und entwickelt. [%cal Gd3e4] [%hint Entwickle den Läufer nach d3.] }
-8... Nf6 9. O-O { [%hint Rochiere.] }
+4... Nxe4 5. d5 { Gewinnt ein Tempo auf den Sc6. [%cal Gd5c6] [%hint Gewinne ein Tempo auf den Springer.] }
+5... Ne7 6. Nxe5 { Du gewinnst den Bauern e5 zurück. [%cal Gf3e5] [%hint Hol den Bauern zurück.] }
+6... Ng6 7. Nxg6 { Tauscht den starken Springer ab. [%cal Ge5g6] [%hint Tausche den starken Springer.] }
+7... hxg6 8. Bd3 { Greift den Se4 an und entwickelt. [%cal Gd3e4] [%hint Greif den Springer an und entwickle.] }
+8... Nf6 9. O-O { [%hint Bring den König in Sicherheit.] }
 9... Bc5 *
