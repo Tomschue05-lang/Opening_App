@@ -1,0 +1,42 @@
+> Läufer nach b5 gegen den Sc6: Du erhöhst den Druck auf e5 und baust ein festes Zentrum mit c3 und d4.
+
+## Die Idee
+Nach 3.Lb5 greifst du den Sc6 an, der e5 deckt. Nimmst du irgendwann auf c6, fällt e5. Meist hält Schwarz die Spannung, und du baust mit c3, h3 und d4 ein Zentrum auf. Das Spiel ist strategisch: viele Züge, wenig Taktik.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.c3 O-O 9.h3
+pfeile: [%cal Gc3d4,Gb3f7] [%csl Yd4,Yf7]
+text: Geschlossene Spanische: c3 bereitet d4 vor, der Lb3 zielt auf f7.
+```
+
+## Bauernhebel
+- **c2-c3 und d2-d4**: Der zentrale Hebel. Nach exd4 nimmst du mit dem c-Bauern zurück.
+- **a2-a4** gegen die b5-Kette, besonders im Breyer-System.
+- Schwarz kontert mit **...c5** und **...d5**: Im Marshall-Angriff ist ...d5 das Opfer.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 O-O 8.c3 d5
+pfeile: [%cal Ge4d5] [%csl Rd5]
+text: Marshall-Angriff: Schwarz opfert einen Bauern für Angriff.
+```
+
+## Wichtige Felder
+- **e5**: Dein Ziel, Schwarz muss es ständig decken.
+- **d4 und d5**: Wer das Zentrum hält, bestimmt das Spiel.
+- **f7**: Ziel für den Lb3 hinter dem Zentrum.
+- **g3 und f5**: Der Sf1-g3 wandert zum Königsflügel.
+
+## Stärken
+- Natürlicher Druck von Beginn an, ohne viel Theorie.
+- Viele Jahrzehnte Praxis: Du kannst dich lange auf Pläne verlassen.
+- Klare Pläne in allen Systemen.
+
+## Schwächen
+- Schwarz hat mit der Berliner Mauer eine sehr solide Antwort.
+- Im Marshall-Angriff droht Gefahr, wenn man nicht vorbereitet ist.
+- Es braucht Geduld, Vorteile sind meist klein.
+
+## Langfristige Chancen
+- Raumvorteil und Druck am Damenflügel führen oft zu Endspielvorteilen.
+- Der Springer wandert über f1 und g3 zum Angriff am Königsflügel.
+- Risiko: Der Läufer b3 wird eingesperrt, wenn Schwarz ...a5-a4 spielt.
