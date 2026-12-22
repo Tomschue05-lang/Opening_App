@@ -213,7 +213,7 @@ Wunsch des Nutzers: Alle Komponenten gleich aufgebaut, besonders Buttons (gleich
 Wunsch des Nutzers nach drei Design-Labs: ein Design mit starken, aber dezenten Animationen, bei dem man sich einfach durchklicken will, dazu mehrere Designs. Wo dieser Abschnitt älteren Festlegungen widerspricht (10.2 nur Hell und Dunkel, 10.11 Mini-Bretter), gilt er.
 - **Äste:** alle 2px, kein Unterschied nach Größe des Zweigs. Form je Design: geschwungen (Hell, Dunkel), rund abgebogen (Modern), geknickt (Neon). Viele Äste durch einen schmalen Spalt teilen sich einen Stamm, sonst lägen sie als dickes Band übereinander.
 - **Bewegung:** Alles startet versetzt und läuft per Feder an seinen Platz, ohne Überschwingen (`lib/spring.ts`). Ein neuer Klick biegt die laufende Bewegung um, niemand muss warten. Das alte Brett ist nach einer Viertelsekunde weg, das neue nach gut einer halben da. Weite Sprünge aus der Suche brauchen höchstens zwei Bewegungen. Texte überlagern sich unterwegs nicht.
-- **Vorschau nur bei echter Mausbewegung:** Rutscht eine Zeile unter den stehenden Zeiger, passiert nichts.
+- **Vorschau nur bei echter Mausbewegung:** Rutscht eine Zeile oder Karte unter den stehenden Zeiger, passiert nichts.
 - **Reduzierte Bewegung:** Jeder Wechsel ist sofort da.
 
 | Design | Grund | Akzent | Schrift | Brett |
