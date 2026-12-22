@@ -107,7 +107,7 @@ Das Backend kann die öffentlichen Partien eines chess.com-Kontos laden und Open
 Die Genauigkeit im Opening wird je Partie einmal gerechnet und dauerhaft in `<Zwischenspeicher>/<name>/analysis.json` gespeichert (`GET`/`POST /api/chesscom/<name>/analysis`). Der Abschnitt „Repertoire“ der Insights nutzt diese Ergebnisse und rechnet im Browser nur, was noch fehlt. Alles auf einmal, ohne Browser:
 
 ```bash
-cd frontend && npm install && cd ..   # einmalig: Stockfish (WASM) aus dem npm-Paket
+cd frontend && npm ci && cd ..        # einmalig: Stockfish (WASM) aus dem npm-Paket
 uv run trainer chesscom-analyze <name>
 ```
 
