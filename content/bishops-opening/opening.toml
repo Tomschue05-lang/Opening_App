@@ -1,0 +1,114 @@
+name = "Bishop's Opening"
+side = "white"
+description = "1.e4 e5 2.Lc4: Der Läufer zielt früh auf f7, Weiß wählt danach ruhig d3 oder aktiv d4 und Sc3."
+
+[[groups]]
+id = "ruhig"
+name = "2...Sf6 3.d3"
+description = "Solider Aufbau, das Zentrum bleibt geschlossen"
+
+[[groups]]
+id = "aktiv"
+name = "2...Sf6 mit d4 oder Sc3"
+description = "Zentrumsangriff und Entwicklung"
+
+[[groups]]
+id = "lc5"
+name = "2...Lc5"
+description = "Symmetrisch: d3, c3 und Dame e2"
+
+[[variations]]
+id = "d3-c6"
+file = "d3-c6.pgn"
+group = "ruhig"
+title = "3.d3 c6 4.Sf3 d5"
+intro = "Schwarz baut ein Zentrum, du ziehst den Läufer nach b3 zurück."
+[variations.summary]
+why = "Mit d3 und Lb3 bleibt e4 gedeckt und der Läufer aktiv."
+my_ideas = ["Lg5 fesselt den Sf6 [%cal Gc1g5]", "Sb5 gegen d6 [%cal Gc3b5]"]
+opponent_ideas = ["...dxe4 öffnet die d-Linie [%cal Rd5e4]"]
+continuation = "8...Re8 9.Lg5: Weiß hat leicht mehr Raum."
+
+[[variations]]
+id = "d3-nc6"
+file = "d3-nc6.pgn"
+group = "ruhig"
+title = "3.d3 Sc6 4.Sf3 Le7"
+intro = "Du baust ruhig auf und bereitest d4 mit c3 und Te1 vor."
+[variations.summary]
+why = "c3 und Te1 machen d4 stark, ohne Risiko."
+my_ideas = ["d4 öffnet das Zentrum [%cal Gd3d4]", "Sbd2-f1-g3 [%cal Gb1d2]"]
+opponent_ideas = ["...c5 nimmt d4 unter Druck [%cal Rc7c5]"]
+continuation = "9...c5 10.Sbd2: ausgeglichen mit ruhigem Spiel."
+
+[[variations]]
+id = "d3-d5"
+file = "d3-d5.pgn"
+group = "ruhig"
+title = "3.d3 Sc6 4.Sf3 d5"
+intro = "Schwarz bricht sofort im Zentrum auf, du tauschst auf d5 und rochierst."
+[variations.summary]
+why = "Nach exd5 und Te1 steht die e-Linie unter deiner Kontrolle."
+my_ideas = ["Te1 gegen e5 und e7 [%cal Ge1e7]", "Lxd5 tauscht den Springer [%cal Gc4d5]"]
+opponent_ideas = ["...Sb6 greift den Lc4 an [%cal Rd5b6]"]
+continuation = "8...Sxc3 9.bxc3: Weiß hat das Läuferpaar."
+
+[[variations]]
+id = "urusov"
+file = "urusov.pgn"
+group = "aktiv"
+title = "Urusov-Gambit 3.d4"
+intro = "Du lässt den e-Bauern und holst ihn mit der Dame zurück."
+[variations.summary]
+why = "Schneller Zentrumsangriff: Dame und Lg5 üben Druck auf f6 aus."
+my_ideas = ["Lg5 und Dh4 gegen f6 [%cal Gg5f6,Gh4f6]", "Td1 auf die d-Linie [%cal Gd1d7]"]
+opponent_ideas = ["...d5 befreit das Spiel [%cal Rd7d5]"]
+continuation = "9...d6 10.Lxf6: Weiß hat die aktivere Stellung."
+
+[[variations]]
+id = "two-knights-d4"
+file = "two-knights-d4.pgn"
+group = "aktiv"
+title = "3.d4 exd4 4.Sf3 Sc6 5.0-0"
+intro = "Du opferst e4 und gewinnst Tempi gegen die schwarze Dame."
+[variations.summary]
+why = "Nach Lxd5 und Sc3 ist die schwarze Dame auf der Flucht."
+my_ideas = ["Sxe6 oder Sg5 gegen e6 [%cal Gg5e6]", "Te1 auf die offene e-Linie [%cal Ge1e6]"]
+opponent_ideas = ["...Sd4-Fesselung nutzen [%cal Rc6d4]"]
+continuation = "10...0-0-0 11.Sxe6 fxe6 12.Txe6: scharfes Spiel."
+
+[[variations]]
+id = "nc3-bb4"
+file = "nc3-bb4.pgn"
+group = "aktiv"
+title = "3.Sc3 Sc6 4.Sf3 Lb4"
+intro = "Du entwickelst mit Sc3 und Sf3 und nimmst nach ...Lxc3 mit dem b-Bauern."
+[variations.summary]
+why = "Die Doppelbauern geben dir die b-Linie und die Fesselung auf f6."
+my_ideas = ["Lxf6 schwächt den Königsflügel [%cal Gh4f6]", "Sh4 und f4 [%cal Gf3h4]"]
+opponent_ideas = ["...Sh5 tauscht den Läufer [%cal Rf6h5]"]
+continuation = "11...Qe7 12.Sd2: ausgeglichen, Läuferpaar bei Weiß."
+
+[[variations]]
+id = "philidor"
+file = "philidor.pgn"
+group = "lc5"
+title = "2...Lc5 3.Sf3 d6 4.c3"
+intro = "Du baust wie in der Italienischen Partie auf, mit d3 statt d4."
+[variations.summary]
+why = "c3, d3 und Te1 sichern das Zentrum für ein späteres d4."
+my_ideas = ["Sd2-f1-g3 [%cal Gd2f1]", "d4 im richtigen Moment [%cal Gd3d4]"]
+opponent_ideas = ["...b5 gegen den Läufer [%cal Ra6b5]"]
+continuation = "13...Sg4 14.h3: Weiß hat leicht mehr Raum."
+
+[[variations]]
+id = "qe2"
+file = "qe2.pgn"
+group = "lc5"
+title = "3.De2 Sf6 4.d3 c6"
+intro = "Die Dame deckt e4, du entwickelst ohne Eile."
+[variations.summary]
+why = "De2 und d3 halten e4 und bereiten f4 vor."
+my_ideas = ["f4 gegen e5 [%cal Gf2f4]", "Sd2-c4 gegen d6 [%cal Gd2c4]"]
+opponent_ideas = ["...Sbd7 und ...Te8 [%cal Rb8d7]"]
+continuation = "8.Sbd2: Weiß steht solide."
