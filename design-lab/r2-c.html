@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de" data-theme="neon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R2-C · Kontrollraum (Terminal)</title>
+<link rel="stylesheet" href="shared/lab.css">
+<link rel="stylesheet" href="r2-c.css">
+<script src="shared/hud.js"></script>
+</head>
+<body>
+<div id="app">
+  <header id="bar">
+    <div class="brand" title="Opening-Trainer">OPENING-TRAINER</div>
+    <nav id="tabs" aria-label="Ansichten">
+      <button class="tab on" data-do="view" data-v="con" aria-pressed="true"><i>&gt;&gt;&gt;</i> Konsole <i>&lt;&lt;&lt;</i></button>
+      <button class="tab" data-do="view" data-v="top" aria-pressed="false"><i>&gt;&gt;&gt;</i> Top <i>&lt;&lt;&lt;</i></button>
+      <button class="tab" data-do="view" data-v="tree" aria-pressed="false"><i>&gt;&gt;&gt;</i> Baum <i>&lt;&lt;&lt;</i></button>
+    </nav>
+    <div class="grow"></div>
+    <div id="flt" role="group" aria-label="Filter">
+      <span class="fl">filter</span>
+      <button data-do="flt" data-f="all" class="on">alle</button>
+      <button data-do="flt" data-f="white">weiß</button>
+      <button data-do="flt" data-f="black">schwarz</button>
+      <button data-do="flt" data-f="due">fällig</button>
+      <button data-do="flt" data-f="new">neu</button>
+    </div>
+    <div id="clock" aria-hidden="true">00:00:00</div>
+  </header>
+
+  <div id="prog" aria-live="polite">
+    <span id="pl">Lernstand</span>
+    <div class="track"><div id="pfill"></div></div>
+    <span id="pr">0%</span>
+  </div>
+
+  <section id="left" class="pane" aria-label="Konsole">
+    <div class="ph" id="lph"></div>
+    <div class="pb">
+      <div id="views">
+        <div id="v-con" class="view"><div id="out" aria-live="polite"></div></div>
+        <div id="v-top" class="view" hidden></div>
+        <div id="v-tree" class="view" hidden></div>
+      </div>
+      <div id="quick" role="group" aria-label="Schnellbefehle"></div>
+      <div id="prompt">
+        <div id="pop" hidden></div>
+        <label for="cmd" class="sr">Befehl</label>
+        <span id="ps1"></span>
+        <span id="inwrap"><span id="mirror" aria-hidden="true"></span><input id="cmd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="" aria-label="Befehl eingeben"></span>
+        <span id="kh" class="dm">/ tippen</span>
+      </div>
+    </div>
+    <div class="pf" id="lpf"></div>
+  </section>
+
+  <div id="right">
+    <section id="rb" class="pane" aria-label="Brett">
+      <div class="ph" id="bph"></div>
+      <div class="pb"><div id="bwrap"><div id="board"></div></div></div>
+      <div class="pf" id="bpf"></div>
+    </section>
+    <section id="ri" class="pane" aria-label="Aktuelle Linie">
+      <div class="ph" id="iph"></div>
+      <div class="pb"><div id="info"></div></div>
+      <div class="pf" id="ipf"></div>
+    </section>
+  </div>
+
+  <footer id="stat" aria-label="Statuszeile"></footer>
+</div>
+<div id="crt" aria-hidden="true"></div>
+<script type="module" src="r2-c.js"></script>
+</body>
+</html>

@@ -31,5 +31,37 @@
    "Größere Schrift und Knoten im Baum, mehr Kontrast zwischen Spine und Geschwistern.",
    "Nächste Wildcards: Karten-Fächer und Terminal. Keine weiteren Brett- oder Orbit-Varianten."
   ]
+ },
+ "r2": {
+  "summary": "Runde 2: Das Terminal ist die Überraschung: Es sieht nach Werkzeug aus, funktioniert ohne Maus und ist mit Abstand die dichteste Oberfläche. Das Sammelalbum ist charmant, aber der Fächer klebt unten am Rand. Der Zugbaum ist besser (Gewicht, Brett), aber noch immer ein Baum.",
+  "versions": {
+   "r2-a": {
+    "score": "7.5",
+    "roast": "Die Kanten haben jetzt Gewicht, das Brett lebt, der Hero hat eine Bühne. Es bleibt ein Diagramm, in dem man klickt, statt eine Welt, in der man fliegt. Lange Linien sind ein Problem: 14 Knoten in einer Reihe sind keine Navigation.",
+    "wow": "Hero: ja. Baum: mittel.",
+    "scale": "Besser, aber tiefe Linien ziehen sich endlos. Fix in R3: Ketten zu einem Knoten.",
+    "motion": "Gleitende Figuren sind der beste neue Effekt. Die Kamera zoomt noch immer nur."
+   },
+   "r2-b": {
+    "score": "8",
+    "roast": "Karten mit Seltenheit sind eine echte Idee, weil sie Sammeln mit Lernen verbinden. Aber der Fächer wird unten abgeschnitten, das HUD verdeckt Karten, und viele Kleinteile (Stempel, Pips, Foil) konkurrieren. Das Wurfen fühlt sich gut an, das Mischen wie Zucken.",
+    "wow": "Ja, beim ersten Wurf.",
+    "scale": "Mäßig: 7 Karten sichtbar, der Rest per Rad. Das Album-Raster oben ist der eigentliche Überblick.",
+    "motion": "Wurfphysik und Tilt sind purposeful. Das Mischen nicht."
+   },
+   "r2-c": {
+    "score": "9",
+    "roast": "Das ist das Beste der Runde: tmux-Panes, Doppelrahmen, Neon-Pfeile mit Nummern, Tabelle mit Balken, klickbar und tippbar. Es wirkt wie ein Werkzeug, nicht wie eine Demo. Schwach: Die Statuszeile reserviert zu viel für das HUD, auf kleinen Bildschirmen wird die Info-Pane abgeschnitten, und Anfänger brauchen `help`.",
+    "wow": "Ja, für Leute, die Terminals mögen. Für alle anderen braucht es mehr Bild.",
+    "scale": "Sehr gut: find, top und tree skalieren auf Hunderte Openings.",
+    "motion": "Dezent und passend: Tippmaschine, Glitch, Cursor."
+   }
+  },
+  "carry": [
+   "Terminal-Dichte (Tabellen mit Balken, Zifferntasten) als Vorbild für Listenansichten.",
+   "Ketten zu einem Knoten (R3-A) statt langer Spuren.",
+   "Keine Fächer am Bildschirmrand: wichtige Elemente immer vollständig im Viewport.",
+   "Nächste Wildcards: Sankey-Fluss (Zeitstrahl) und Kinetic-Poster. Beide müssen mit echter Interaktion (Auswahl, Brett) überzeugen, nicht nur mit Optik."
+  ]
  }
 }
