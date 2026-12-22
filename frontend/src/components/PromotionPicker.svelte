@@ -78,7 +78,7 @@
     height: 50%; /* vier Felder; aspect-ratio in der Flex-Spalte ergab Höhe 0 */
     display: flex;
     flex-direction: column;
-    background: var(--panel);
+    background: var(--board-light); /* in beiden Modi hell, damit schwarze und weiße Figuren erkennbar bleiben */
     border: 1px solid var(--line);
     border-radius: 0.5rem;
     box-shadow: var(--e-3);
@@ -111,7 +111,7 @@
   }
   .pc:hover,
   .pc:focus-visible {
-    background: var(--surface-2);
+    background: color-mix(in srgb, var(--board-dark) 30%, var(--board-light));
   }
   .pc:hover img,
   .pc:focus-visible img {

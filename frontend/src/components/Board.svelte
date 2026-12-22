@@ -3,7 +3,7 @@
   // Pfeile, Felder und Zug-Symbole zeichnet ein eigenes SVG darüber, im Stil von chess.com.
   // Rechtsklick (ziehen) zeichnet selbst Pfeile: ohne Taste orange, Shift grün, Strg rot, Alt blau.
   // Rechtsklick auf ein Feld färbt es ein, Linksklick löscht alles Selbstgezeichnete.
-  import { onDestroy, onMount } from 'svelte';
+  import { onDestroy, onMount, untrack } from 'svelte';
   import { Chessground } from '@lichess-org/chessground';
   import type { Api } from '@lichess-org/chessground/api';
   import type { Color, Key } from '@lichess-org/chessground/types';
@@ -87,11 +87,11 @@
   });
 
   // Offene Umwandlung: der Bauer steht schon auf dem Zielfeld, der Zug wird erst nach der Wahl gemeldet
-  let pending = $state<{ from: Key; to: Key; color: 'w' | 'b' } | null>(null);
+  let pending = $state<{ from: Key; to: Key; color: 'w' | 'b'; fen: string } | null>(null);
 
   function handleMove(from: Key, to: Key) {
     const color = choosePromotion ? promotionColor(fen, from, to) : null;
-    if (color) pending = { from, to, color };
+    if (color) pending = { from, to, color, fen };
     else onmove(from, to);
   }
   function pick(piece: PromotionPiece) {
@@ -103,11 +103,11 @@
     pending = null;
     sync(); // Bauer zurück aufs Ausgangsfeld
   }
-  // Neue Stellung oder Seitenwechsel: eine offene Wahl verfällt
+  // Nur eine andere Stellung von außen (z. B. anderer Zug in der Zugliste) bricht eine offene Wahl ab.
+  // Neue Pfeile, Bewertungen oder Zugziele (laufende Analyse) lassen sie offen.
   $effect(() => {
-    void fen;
-    void version;
-    pending = null;
+    const f = fen;
+    if (untrack(() => pending)?.fen !== f && untrack(() => pending)) pending = null;
   });
 
   $effect(() => {
@@ -116,7 +116,8 @@
   });
 
   function sync() {
-    if (!cg) return;
+    // Während der Wahl steht der Bauer auf dem Zielfeld: kein Neusetzen, sonst springt er zurück
+    if (!cg || untrack(() => pending)) return;
     cg.set({
       fen,
       orientation,
