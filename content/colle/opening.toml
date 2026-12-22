@@ -1,6 +1,7 @@
 name = "Colle System"
 side = "white"
 description = "1.d4 d5 2.Sf3 Sf6 3.e3: Ein fester Aufbau mit Ld3, c3 und dem Zentrumsstoß e4."
+position = "1.d4 d5 2.Nf3 Nf6 3.e3"   # Platz im Repertoire-Baum: gemeinsam ist allen Linien nur der Anfang davor
 
 [[groups]]
 id = "e6"
