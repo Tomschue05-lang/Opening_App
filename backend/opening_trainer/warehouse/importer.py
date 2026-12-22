@@ -656,14 +656,3 @@ def import_chesscom(
     res.skipped += r.skipped
     res.seconds = time.perf_counter() - t0
     return res
-
-
-def import_after_sync(username: str, cache: chesscom_cache.ClassifiedCache, path: Path) -> ImportResult | None:
-    """Für den Hintergrund nach ``POST /api/chesscom/{user}/sync``: Fehler werden protokolliert, nie geworfen."""
-    try:
-        res = import_chesscom(username, cache=cache, warehouse=get_warehouse(path))
-    except Exception:  # noqa: BLE001 (der Sync ist schon fertig und darf nicht scheitern)
-        log.exception("Warehouse-Import nach dem Sync fehlgeschlagen")
-        return None
-    log.info("Warehouse-Import: %s", res.as_dict())
-    return res

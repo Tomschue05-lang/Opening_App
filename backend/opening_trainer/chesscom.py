@@ -14,7 +14,6 @@ import os
 import re
 import tempfile
 import time
-from collections import Counter
 from contextlib import suppress
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -529,48 +528,3 @@ def classified_games(
 
     games, missing, _ = shared_cache(book, content_dir, custom_dir).games(user, months, time_classes)
     return games, missing
-
-
-def _tally(items: list[dict]) -> dict:
-    c = Counter(g["result"] for g in items)
-    return {"games": len(items), "wins": c["win"], "draws": c["draw"], "losses": c["loss"]}
-
-
-def summarize(games: list[dict]) -> dict:
-    """Je Opening und Seite: Partien, Ergebnisse, mittleres Theorie-Ende, häufigste Abweichungen."""
-    groups: dict[tuple, list[dict]] = {}
-    for g in games:
-        o = g["opening"]
-        groups.setdefault((o["id"] or "name:" + o["name"], g["side"]), []).append(g)
-    total = len(games)
-    rows = []
-    for (_, side), items in groups.items():
-        o = items[0]["opening"]
-        ends = [g["theory_end"] if g["theory_end"] is not None else len(g["moves"]) for g in items]
-        dev: Counter = Counter()
-        for g in items:
-            left = g["left_repertoire_at"]
-            if left and left["expected"]:
-                dev[(left["ply"], left["played"], left["expected"], left["who"], left["variation"])] += 1
-        top = sorted(dev.items(), key=lambda kv: (-kv[1], kv[0][0]))[:5]
-        rows.append(
-            {
-                "opening_id": o["id"],
-                "name": o["name"],
-                "side": side,
-                "in_repertoire": o["in_repertoire"],
-                **_tally(items),
-                "share": round(len(items) / total, 4) if total else 0.0,
-                "avg_theory_end": round(sum(ends) / len(ends), 1),
-                "deviations": [
-                    {"ply": ply, "played": pl, "expected": ex, "who": who, "variation": var, "count": n}
-                    for (ply, pl, ex, who, var), n in top
-                ],
-            }
-        )
-    rows.sort(key=lambda r: (-r["games"], r["name"]))
-    return {
-        "total": _tally(games),
-        "by_side": {s: _tally([g for g in games if g["side"] == s]) for s in ("w", "b")},
-        "openings": rows,
-    }

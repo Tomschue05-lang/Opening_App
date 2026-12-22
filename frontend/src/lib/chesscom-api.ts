@@ -1,4 +1,4 @@
-// Typen und Aufrufe der chess.com-Schnittstelle des Backends (Task H5, gespeicherte Analyse I1).
+// Typen und Aufrufe für die eigenen chess.com-Partien: Partien aus dem Warehouse (P11b), gespeicherte Analyse I1.
 import { ACCURACY_VERSION } from './accuracy';
 import type { AccuracyResult } from './accuracy-store';
 import { ApiError, errorKind, toApiError } from './api';
@@ -46,22 +46,6 @@ export interface ChesscomGame {
   left_repertoire_at?: LeftRepertoire;
 }
 
-export interface ChesscomStatus {
-  exists: boolean;
-  /** Monate mit Partien insgesamt und schon geladen */
-  months_total: number;
-  months_cached: number;
-}
-
-export interface SyncProgress {
-  /** fertige Monate und alle Monate, z. B. „Monat 4 von 12“ */
-  done: number;
-  total: number;
-  month?: string;
-  finished?: boolean;
-  error?: string;
-}
-
 export interface GamesQuery {
   months: number; // 0 = alles
   timeClasses: TimeClass[];
@@ -85,17 +69,6 @@ interface RawGame {
   /** ply 0-basiert; expected null heißt: das Repertoire endet hier, keine echte Abweichung */
   left_repertoire_at: { ply: number; played: string; expected: string | null; who: 'me' | 'opponent'; variation: string | null } | null;
 }
-interface RawStatus {
-  exists: boolean;
-  months_total: number;
-  cached_count: number;
-}
-type RawSync =
-  | { type: 'start'; total: number }
-  | { type: 'progress'; month: string; index: number; total: number }
-  | { type: 'done'; total: number }
-  | { type: 'error'; month?: string; message: string };
-
 function toGame(r: RawGame): ChesscomGame {
   const l = r.left_repertoire_at;
   return {
@@ -117,14 +90,8 @@ function toGame(r: RawGame): ChesscomGame {
         : undefined,
   };
 }
-function toSync(r: RawSync): SyncProgress {
-  if (r.type === 'start') return { done: 0, total: r.total };
-  if (r.type === 'progress') return { done: r.index, total: r.total, month: r.month };
-  if (r.type === 'done') return { done: r.total, total: r.total, finished: true };
-  return { done: 0, total: 0, month: r.month, error: r.message };
-}
-
 const base = (user: string) => `/api/chesscom/${encodeURIComponent(user)}`;
+const warehouse = (user: string) => `/api/warehouse/chesscom/${encodeURIComponent(user)}`;
 
 /** Sätze für chess.com; alles andere kommt aus ERROR_TEXT. */
 export function chesscomText(status?: number, detail = ''): string | undefined {
@@ -169,7 +136,7 @@ async function ccIf<T>(url: string, etag: string | undefined, map: (r: Response)
 }
 
 /** Alle Zeitkontrollen; die Seite filtert selbst. */
-export const ALL_CLASSES: TimeClass[] = ['bullet', 'blitz', 'rapid', 'daily'];
+const ALL_CLASSES: TimeClass[] = ['bullet', 'blitz', 'rapid', 'daily'];
 
 const q = (p: GamesQuery) => `months=${p.months}&time_classes=${p.timeClasses.join(',')}`;
 
@@ -183,18 +150,9 @@ export interface StoredAnalysis {
 const SAVE_BATCH = 200;
 
 export const chesscomApi = {
-  status: (user: string) =>
-    cc(`${base(user)}/status`)
-      .then(json<RawStatus>)
-      .then((r): ChesscomStatus => ({ exists: r.exists, months_total: r.months_total, months_cached: r.cached_count })),
-  games: (user: string, p: GamesQuery) =>
-    cc(`${base(user)}/games?${q(p)}`)
-      .then(json<{ games: RawGame[] }>)
-      .then((r) => r.games.map(toGame)),
-
-  /** Alle gespeicherten Monate und Zeitkontrollen auf einmal, bedingt per ETag (I18). */
+  /** Alle Monate und Zeitkontrollen aus dem Warehouse auf einmal, bedingt per ETag (I18, P11b). */
   allGames: (user: string, etag?: string) =>
-    ccIf(`${base(user)}/games?${q({ months: 0, timeClasses: ALL_CLASSES })}`, etag, (res) =>
+    ccIf(`${warehouse(user)}/games?${q({ months: 0, timeClasses: ALL_CLASSES })}`, etag, (res) =>
       json<{ games: RawGame[] }>(res).then((r) => r.games.map(toGame)),
     ),
 
@@ -214,31 +172,5 @@ export const chesscomApi = {
         body: JSON.stringify({ version: ACCURACY_VERSION, results: part }),
       }).then(json<unknown>);
     }
-  },
-
-  /** Lädt fehlende Monate; der Fortschritt kommt als NDJSON-Zeilen. */
-  async sync(user: string, p: GamesQuery, onProgress: (s: SyncProgress) => void, signal?: AbortSignal): Promise<void> {
-    const res = await cc(`${base(user)}/sync`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ months: p.months, time_classes: p.timeClasses }),
-      signal,
-    });
-    if (!res.body) throw new ApiError(0);
-    const reader = res.body.getReader();
-    const dec = new TextDecoder();
-    let buf = '';
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      buf += dec.decode(value, { stream: true });
-      let nl: number;
-      while ((nl = buf.indexOf('\n')) >= 0) {
-        const line = buf.slice(0, nl).trim();
-        buf = buf.slice(nl + 1);
-        if (line) onProgress(toSync(JSON.parse(line) as RawSync));
-      }
-    }
-    if (buf.trim()) onProgress(toSync(JSON.parse(buf) as RawSync));
   },
 };

@@ -1,6 +1,6 @@
 // chess.com-Name des Kontos: sofort aus dem localStorage, dann mit dem Backend abgeglichen (Regeln in profile-core.ts).
 import { apiFetch, toApiError } from './api';
-import { chesscomApi } from './chesscom-api';
+import { chesscomText } from './chesscom-api';
 import { insightsApi } from './insights-api';
 import { NAME_RE, readLocal, resolveName, writeName, writeRemoved } from './profile-core';
 
@@ -68,16 +68,16 @@ export async function loadProfile(): Promise<void> {
 export async function saveChesscom(input: string): Promise<void> {
   let name = input.trim();
   if (!NAME_RE.test(name)) throw new Error('Der Name hat 3 bis 25 Zeichen: Buchstaben, Ziffern, „_“ oder „-“.');
-  try {
-    if (!(await chesscomApi.status(name)).exists) throw new Error('Diesen Namen gibt es bei chess.com nicht.');
-  } catch (e) {
-    if (!unreachable(e)) throw e instanceof Error ? e : failure(e);
-  }
   generation++;
   try {
+    // Das Backend prüft beim Speichern, ob es das Konto bei chess.com gibt
     name = (await request('PUT', name)).username || name;
   } catch (e) {
-    if (!unreachable(e)) throw failure(e);
+    if (!unreachable(e)) {
+      const err = toApiError(e);
+      const own = chesscomText(err.status, err.detail);
+      throw own ? new Error(own) : failure(e);
+    }
   }
   writeName(localStorage, name);
   profile.chesscom = name;

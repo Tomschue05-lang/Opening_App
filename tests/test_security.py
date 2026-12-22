@@ -79,7 +79,7 @@ def test_book_line_limit(client):
 
 @pytest.mark.parametrize("user", ["..", "a/../b", "ab", "x" * 26, "a b", "a%2Fb", "a;b"])
 def test_chesscom_user_validation(client, user):
-    r = client.get(f"/api/chesscom/{user}/status")
+    r = client.get(f"/api/chesscom/{user}/analysis")
     assert r.status_code in (400, 404, 405)
     assert r.status_code != 200
 

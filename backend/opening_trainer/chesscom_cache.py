@@ -14,7 +14,6 @@ bei vielen Partien parallel in mehreren Prozessen. Fertige Antworten (JSON und g
 
 from __future__ import annotations
 
-import contextlib
 import gzip
 import hashlib
 import json
@@ -241,11 +240,6 @@ class ClassifiedCache:
         games = [g for m in months for g in by_month.get(m, ()) if g["time_class"] in time_classes]
         games.sort(key=lambda g: g["end_time"], reverse=True)
         return games, missing, key
-
-    def warm(self, user: str) -> None:
-        """Alle gespeicherten Monate eines Nutzers vorrechnen (im Hintergrund nach sync und beim Start)."""
-        with contextlib.suppress(Exception):  # Vorwärmen darf nie stören
-            self.month_games(user, chesscom.cached_months(user))
 
     def response(self, etag: str, build: Callable[[], Any]) -> tuple[bytes, bytes]:
         """JSON und gzip einer Antwort; ``build`` läuft nur, wenn der ETag noch nicht im Speicher liegt."""

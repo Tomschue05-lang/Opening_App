@@ -389,22 +389,33 @@ def net(tmp_path, monkeypatch):
     monkeypatch.setattr(chesscom, "_client", lambda: httpx.Client(transport=httpx.MockTransport(handler)))
 
 
+def _warte(client, url):
+    for _ in range(100):
+        st = client.get(url).json()
+        if st["state"] != "running":
+            return st
+    raise AssertionError("Job läuft noch")
+
+
 def test_sync_imports_into_warehouse(net):
     client = TestClient(create_app(CONTENT_DIR, Path("nonexistent")))
-    r = client.post(f"/api/chesscom/{NAME}/sync", json={"months": 0})
-    assert r.status_code == 200 and r.text.strip().splitlines()[-1].startswith('{"type": "done"')
-    wh = get_warehouse(db.default_path())  # Hintergrund-Task ist im TestClient schon gelaufen
+    url = f"/api/warehouse/chesscom/{NAME}/sync"
+    assert client.post(url, params={"months": 0}).status_code == 202
+    st = _warte(client, url)  # Hintergrund-Task ist im TestClient schon gelaufen
+    assert st["state"] == "done" and st["months_done"] == st["months_total"] == 1
+    wh = get_warehouse(db.default_path())
     assert wh.counts()["fact_game"] == 2 and wh.counts()["fact_move"] == len(DANISH) + len(PIRC)
 
 
-def test_sync_survives_import_error(net, monkeypatch):
+def test_sync_reports_import_error(net, monkeypatch):
     def boom(*a, **k):
-        raise RuntimeError("Warehouse kaputt")
+        raise importer.WarehouseError("Warehouse kaputt")
 
     monkeypatch.setattr(importer, "import_chesscom", boom)
     client = TestClient(create_app(CONTENT_DIR, Path("nonexistent")))
-    r = client.post(f"/api/chesscom/{NAME}/sync", json={"months": 0})
-    assert r.status_code == 200 and '"type": "done"' in r.text
+    url = f"/api/warehouse/chesscom/{NAME}/sync"
+    assert client.post(url, params={"months": 0}).status_code == 202
+    assert _warte(client, url)["state"] == "error"
 
 
 def test_cli_import_and_stats(env, monkeypatch, capsys, book):

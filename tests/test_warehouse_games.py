@@ -1,4 +1,4 @@
-"""P11a: Warehouse-Endpunkt für „Meine Partien“ liefert dasselbe wie ``/api/chesscom/{user}/games``."""
+"""P11a: Warehouse-Endpunkt für „Meine Partien“ liefert dasselbe wie die direkte Zuordnung aus dem Zwischenspeicher."""
 
 import pytest
 from fastapi.testclient import TestClient
@@ -45,10 +45,15 @@ def normiert(g):
 
 
 def beide(client, **params):
-    alt = client.get(f"/api/chesscom/{NAME}/games", params=params)
+    """Alt: direkt aus dem Zwischenspeicher zugeordnet (Weg A, nur noch Vergleichswert); neu: Warehouse-Endpunkt."""
+    months = params.get("months", 6)
+    classes = sorted(set((params.get("time_classes") or ",".join(chesscom.DEFAULT_TIME_CLASSES)).split(",")))
+    window = chesscom.cached_months(NAME) if months == 0 else chesscom.month_window(months)
+    games, _, _ = client.app.state.chesscom_cache.games(NAME, window, set(classes))
+    alt = {"user": NAME, "months": months, "time_classes": classes, "count": len(games), "games": games}
     neu = client.get(f"/api/warehouse/chesscom/{NAME}/games", params=params)
-    assert alt.status_code == neu.status_code == 200, (alt.text, neu.text)
-    return alt.json(), neu.json()
+    assert neu.status_code == 200, neu.text
+    return alt, neu.json()
 
 
 @pytest.mark.parametrize(

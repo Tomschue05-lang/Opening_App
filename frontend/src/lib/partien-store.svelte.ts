@@ -1,9 +1,9 @@
 // chess.com-Partien des gespeicherten Kontos (Insights, Abschnitt „Repertoire“; I5, I18). Der Stand liegt im Modul,
 // damit Laden und Stockfish-Lauf beim Tab- oder Seitenwechsel weiterlaufen und nichts doppelt startet.
-import { toApiError } from './api';
-import { ALL_CLASSES, chesscomApi, type ChesscomGame, type StoredAnalysis } from './chesscom-api';
+import { ApiError, toApiError } from './api';
+import { chesscomApi, type ChesscomGame, type StoredAnalysis } from './chesscom-api';
 import { insightsApi } from './insights-api';
-import { pollSync } from './insights-games';
+import { pollSync, syncErrorText } from './insights-games';
 import { analyzeGames, clearAccuracies, getAccuracy, importAccuracies, unsavedAccuracies, type AccuracyResult } from './partien-accuracy';
 import { partienCache } from './partien-cache';
 import { syncDue, wider } from './partien-core';
@@ -50,12 +50,12 @@ function setMarks(values: Record<string, number>) {
 
 // ── Laden: gespeicherter Stand sofort, dann Abgleich mit chess.com (höchstens alle 10 Minuten)
 let loadCtl = new AbortController();
-let chain: Promise<void> = Promise.resolve();
+let chain: Promise<boolean> = Promise.resolve(false);
 
 function reset(user: string) {
   loadCtl.abort();
   loadCtl = new AbortController();
-  chain = Promise.resolve();
+  chain = Promise.resolve(false);
   cancelAnalysis();
   partien.user = user;
   partien.games = [];
@@ -78,39 +78,69 @@ async function showCached(user: string, signal: AbortSignal) {
   }
 }
 
-/** Fehlende Monate bei chess.com holen und die Partien aus dem Backend übernehmen (bedingt per ETag). */
-async function sync(user: string, months: number, signal: AbortSignal) {
-  partien.loading = true;
-  partien.error = '';
-  let syncError: unknown;
-  // Scheitert chess.com, bleiben die Partien aus dem Zwischenspeicher
+const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+/** Abruf starten (läuft schon: mitverfolgen) und bis zum Ende verfolgen. Ergebnis: Fehlertext, '' bei Erfolg, null bei Abbruch. */
+async function fetchMonths(user: string, months: number, signal: AbortSignal): Promise<string | null> {
   try {
-    await chesscomApi.sync(
-      user,
-      { months, timeClasses: ALL_CLASSES },
-      (p) => (partien.syncMsg = p.finished ? '' : `Monat ${p.done} von ${p.total}`),
-      signal,
+    try {
+      await insightsApi.chesscomSync(user, months);
+    } catch (err) {
+      if (!(err instanceof ApiError && err.status === 409)) throw err; // läuft schon (z. B. anderer Tab)
+    }
+    const out = await pollSync(
+      () => insightsApi.chesscomStatus(user),
+      (s) => {
+        const total = s.months_total;
+        if (!signal.aborted)
+          partien.syncMsg = s.state === 'running' && total ? `Monat ${Math.min(s.months_done ?? 0, total)} von ${total}` : '';
+      },
+      { sleep, stop: () => signal.aborted },
     );
+    if (!out) return null;
+    if (out.kind === 'error') return out.message;
     const before = mark(`m:${user}`);
     setMarks({ [user]: Date.now(), [`m:${user}`]: wider(months, before) ? months : before! });
+    return '';
   } catch (err) {
-    if (signal.aborted) return;
-    syncError = err;
+    if (signal.aborted) return null;
+    return err instanceof ApiError ? syncErrorText(err.status) : toApiError(err).message;
   }
-  partien.syncMsg = '';
-  // Alle Monate und Zeitkontrollen; Zeitraum und Zeitkontrolle filtert die Seite selbst
-  const r = await partienCache.refresh(user, 'games', (etag) => chesscomApi.allGames(user, etag));
-  if (signal.aborted) return;
-  if (r.changed || !partien.games.length) partien.games = r.data;
-  if (syncError) partien.error = toApiError(syncError).message;
 }
 
-async function run(user: string, months: number, force: boolean, signal: AbortSignal) {
-  if (signal.aborted) return;
+/**
+ * Neue Monate bei chess.com holen und ins Warehouse übernehmen (Job mit Fortschritt „Monat x von y“), dann die Partien
+ * aus dem Warehouse übernehmen (bedingt per ETag). true, wenn der Abruf fertig wurde.
+ */
+async function sync(user: string, months: number, signal: AbortSignal): Promise<boolean> {
+  partien.loading = true;
+  partien.error = '';
+  // Scheitert der Abruf, bleiben die Partien aus dem Zwischenspeicher
+  let failed = await fetchMonths(user, months, signal);
+  if (failed === null) return false;
+  partien.syncMsg = '';
+  const ok = failed === '';
+  // Alle Monate und Zeitkontrollen; Zeitraum und Zeitkontrolle filtert die Seite selbst
+  try {
+    const r = await partienCache.refresh(user, 'games', (etag) => chesscomApi.allGames(user, etag));
+    if (signal.aborted) return false;
+    if (r.changed || !partien.games.length) partien.games = r.data;
+  } catch (err) {
+    if (signal.aborted) return false;
+    failed ||= toApiError(err).message;
+  }
+  if (failed) partien.error = failed;
+  return ok;
+}
+
+async function run(user: string, months: number, force: boolean, signal: AbortSignal): Promise<boolean> {
+  if (signal.aborted) return false;
+  let synced = false;
   try {
     await showCached(user, signal);
-    if (signal.aborted) return;
-    if (force || !partien.games.length || syncDue(mark(user)) || wider(months, mark(`m:${user}`))) await sync(user, months, signal);
+    if (signal.aborted) return false;
+    if (force || !partien.games.length || syncDue(mark(user)) || wider(months, mark(`m:${user}`)))
+      synced = await sync(user, months, signal);
   } catch (err) {
     if (!signal.aborted) partien.error = toApiError(err).message;
   } finally {
@@ -120,10 +150,14 @@ async function run(user: string, months: number, force: boolean, signal: AbortSi
       partien.loaded = true;
     }
   }
+  return synced && !signal.aborted;
 }
 
-/** Partien laden; Aufrufe laufen nacheinander. `force`: abgleichen, egal wann zuletzt. Fehler stehen in `partien.error`. */
-export function loadGames(user: string, months: number, force = false): Promise<void> {
+/**
+ * Partien laden; Aufrufe laufen nacheinander. `force`: abgleichen, egal wann zuletzt. Fehler stehen in `partien.error`.
+ * Ergebnis: true, wenn ein Abgleich mit chess.com fertig wurde (die Partien im Warehouse können sich geändert haben).
+ */
+export function loadGames(user: string, months: number, force = false): Promise<boolean> {
   if (!same(user, partien.user)) reset(user);
   const { signal } = loadCtl;
   chain = chain.then(() => run(user, months, force, signal));
@@ -193,26 +227,5 @@ export async function analysePartien(user: string, todo: ChesscomGame[]): Promis
   } finally {
     flush();
     if (accCtl === ctl) accKey = '';
-  }
-}
-
-// ── Warehouse (Zahlen der anderen Insights-Abschnitte)
-const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
-
-/** Neue Partien ins Warehouse holen, höchstens alle 10 Minuten (`force`: sofort). true, wenn ein Abruf fertig wurde. */
-export async function syncWarehouse(user: string, stop: () => boolean, force = false): Promise<boolean> {
-  const key = `wh:${user}`;
-  if (!force && !syncDue(mark(key))) return false;
-  setMarks({ [key]: Date.now() });
-  try {
-    await insightsApi.chesscomSync(user);
-    const out = await pollSync(
-      () => insightsApi.chesscomStatus(user),
-      () => {},
-      { sleep, stop },
-    );
-    return out?.kind === 'done';
-  } catch {
-    return false; // offline, läuft schon o. ä.: die Seite zeigt weiter den vorhandenen Stand
   }
 }

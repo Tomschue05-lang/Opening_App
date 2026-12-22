@@ -1,6 +1,5 @@
 """H5: chess.com-Anbindung. Keine echten Netzaufrufe, alles über httpx.MockTransport."""
 
-import json
 import os
 from pathlib import Path
 
@@ -9,6 +8,7 @@ import pytest
 from fastapi.testclient import TestClient
 from opening_trainer import chesscom, chesscom_cache
 from opening_trainer.app import CONTENT_DIR, create_app
+from opening_trainer.book import Book
 
 NAME = "TestSpieler"
 MONTH = "2020-03"
@@ -110,16 +110,25 @@ def client(net):
     return TestClient(create_app(CONTENT_DIR, Path("nonexistent")))
 
 
-def sync(client, months=0, user=NAME):
-    r = client.post(f"/api/chesscom/{user}/sync", json={"months": months})
-    assert r.status_code == 200, r.text
-    return [json.loads(x) for x in r.text.splitlines()]
+def sync(client=None, months=0, user=NAME):
+    """Wie der Warehouse-Sync: fehlende Monate in den Zwischenspeicher laden; ein Ereignis je Monat."""
+    todo = chesscom.fetch_archives(user)
+    if months:
+        todo = [m for m in todo if m in set(chesscom.month_window(months))]
+    ev = []
+    for m in todo:
+        raw, cached = chesscom.fetch_month(user, m)
+        ev.append({"month": m, "cached": cached, "games": len(raw)})
+    return ev
 
 
 def games(client, **q):
-    r = client.get(f"/api/chesscom/{NAME}/games", params={"months": 0, **q})
-    assert r.status_code == 200, r.text
-    return {g["id"]: g for g in r.json()["games"]}
+    """Zugeordnete Partien aus dem Zwischenspeicher (wie sie der Warehouse-Import übernimmt), nach id."""
+    classes = set((q.get("time_classes") or ",".join(chesscom.DEFAULT_TIME_CLASSES)).split(","))
+    out, _ = chesscom.classified_games(
+        NAME, chesscom.cached_months(NAME), classes, Book(CONTENT_DIR), CONTENT_DIR, Path("nonexistent")
+    )
+    return {g["id"]: g for g in out}
 
 
 def test_archives_and_user_agent(net):
@@ -128,33 +137,12 @@ def test_archives_and_user_agent(net):
     assert net["calls"][0] == f"https://api.chess.com/pub/player/{NAME.lower()}/games/archives"
 
 
-def test_invalid_name_400(client):
-    for bad in ("ab", "a" * 26, "a$b%c", "x.y.z"):
-        assert client.get(f"/api/chesscom/{bad}/status").status_code in (400, 404)
-    assert client.get("/api/chesscom/ab/status").status_code == 400
-    assert client.get("/api/chesscom/a b c/games").status_code == 400
-    assert client.post("/api/chesscom/ab/sync", json={}).status_code == 400
-
-
-def test_unknown_user_404(client):
-    assert client.get("/api/chesscom/nobody1/status").status_code == 404
-    assert client.post("/api/chesscom/nobody1/sync", json={}).status_code == 404
-
-
-def test_status(client):
-    r = client.get(f"/api/chesscom/{NAME}/status").json()
-    assert r["exists"] and r["months_total"] == 2 and r["cached_count"] == 0
-    sync(client)
-    assert client.get(f"/api/chesscom/{NAME}/status").json()["cached_months"] == ["2020-02", "2020-03"]
-
-
-def test_sync_stream_and_cache_never_reloads_closed_months(client, net):
+def test_cache_never_reloads_closed_months(client, net):
     ev = sync(client)
-    assert [e["type"] for e in ev] == ["start", "progress", "progress", "done"]
-    assert ev[1]["index"] == 1 and ev[1]["total"] == 2 and ev[1]["cached"] is False
+    assert [e["month"] for e in ev] == ["2020-02", "2020-03"] and not any(e["cached"] for e in ev)
     n = len(net["calls"])
     ev2 = sync(client)
-    assert all(e.get("cached") for e in ev2 if e["type"] == "progress")
+    assert all(e["cached"] for e in ev2)
     assert len(net["calls"]) == n + 1  # nur das Archiv, keine Monate
     assert (chesscom.cache_dir(NAME) / "2020-03.json").exists()
 
@@ -191,8 +179,6 @@ def test_results_variants_and_filters(client):
     assert g["w1"]["result"] == "win" and g["d1"]["result"] == "draw" and g["l1"]["result"] == "loss"
     assert g["b1"]["side"] == "b" and g["b1"]["result"] == "win"
     assert "dy" in games(client, time_classes="daily,blitz")
-    assert client.get(f"/api/chesscom/{NAME}/games?time_classes=foo").status_code == 400
-    assert client.get(f"/api/chesscom/{NAME}/games?months=999").status_code == 422
 
 
 def test_game_fields(client):
@@ -239,23 +225,6 @@ def test_deviation_me_and_opponent():
     opp = _classify("w", ["e4", "e5", "d4", "d6"])
     assert opp["left_repertoire_at"]["who"] == "opponent"
     assert opp["left_repertoire_at"]["ply"] == 3
-
-
-def test_summary(client):
-    sync(client)
-    s = client.get(f"/api/chesscom/{NAME}/summary", params={"months": 0}).json()
-    assert s["total"]["games"] == 4  # w1, d1, l1, b1
-    assert s["by_side"]["w"]["games"] == 3 and s["by_side"]["b"]["games"] == 1
-    rows = {(r["name"], r["side"]): r for r in s["openings"]}
-    ruy = next(r for r in s["openings"] if not r["in_repertoire"] and r["side"] == "w")
-    assert ruy["games"] == 2 and ruy["draws"] == 1 and ruy["losses"] == 1 and ruy["wins"] == 0
-    assert abs(sum(r["share"] for r in s["openings"]) - 1) < 0.01
-    assert rows
-
-
-def test_games_without_sync_lists_missing(client):
-    r = client.get(f"/api/chesscom/{NAME}/games", params={"months": 2}).json()
-    assert r["count"] == 0 and len(r["missing_months"]) == 2
 
 
 # ───────── Einheitliche englische Opening-Namen (I19)

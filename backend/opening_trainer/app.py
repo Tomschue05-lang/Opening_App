@@ -3,15 +3,13 @@
 from __future__ import annotations
 
 import contextlib
-import json
 import math
 import random
-import threading
 from contextlib import asynccontextmanager
 from pathlib import Path
 
 import chess
-from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request
+from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
@@ -31,7 +29,6 @@ from . import (
     progress_store,
     public_errors,
     security,
-    warehouse,
 )
 from . import accuracy as acc_store
 from .accounts import api as accounts_api
@@ -40,7 +37,6 @@ from .cache import ContentCache
 from .content import build_tree
 from .warehouse import analysis_api
 from .warehouse import api as wh_api
-from .warehouse import importer as wh_importer
 
 ROOT = Path(__file__).resolve().parents[2]
 CONTENT_DIR = ROOT / "content"
@@ -67,16 +63,6 @@ class BookLineRequest(BaseModel):
     @classmethod
     def _moves_len(cls, v: list[str]) -> list[str]:
         return llm._short(v, 12)
-
-
-class SyncRequest(BaseModel):
-    months: int = Field(default=6, ge=0, le=240)  # 0 = alle Monate
-    time_classes: list[str] = Field(default_factory=lambda: list(chesscom.DEFAULT_TIME_CLASSES), max_length=4)
-
-    @field_validator("time_classes")
-    @classmethod
-    def _tc_len(cls, v: list[str]) -> list[str]:
-        return llm._short(v, 20)
 
 
 class MoveAccIn(BaseModel):
@@ -157,12 +143,6 @@ def create_app(  # noqa: C901 (Bestand, Aufteilen wäre ein Umbau)
     async def lifespan(_app):
         accounts_api.prepare()  # Migrationen, lokaler Nutzer (M1)
 
-        # Zuordnung der Partien aller bekannten chess.com-Konten im Hintergrund vorrechnen (I18)
-        def warm_all():
-            for u in chesscom_cache.known_users():
-                cc_cache.warm(u)
-
-        threading.Thread(target=warm_all, daemon=True, name="chesscom-warm").start()
         analysis_api.resume()  # L4: wartende Analyse-Jobs nach einem Neustart fortsetzen
         yield
         analysis_api.shutdown()
@@ -307,91 +287,6 @@ def create_app(  # noqa: C901 (Bestand, Aufteilen wäre ein Umbau)
         except chesscom.InvalidUser as e:
             raise HTTPException(400, str(e)) from e
 
-    def cc_classes(value) -> set[str]:
-        items = value if isinstance(value, list) else [x.strip() for x in (value or "").split(",") if x.strip()]
-        if not items:
-            items = list(chesscom.DEFAULT_TIME_CLASSES)
-        bad = [x for x in items if x not in chesscom.TIME_CLASSES]
-        if bad:
-            raise HTTPException(400, f"Unbekannte Zeitkontrolle: {bad[0]!r}")
-        return set(items)
-
-    def cc_archives(user: str) -> list[str]:
-        try:
-            return chesscom.fetch_archives(user)
-        except chesscom.UnknownUser as e:
-            raise HTTPException(404, f"Konto {user!r} bei chess.com nicht gefunden") from e
-        except chesscom.ChesscomError as e:
-            raise HTTPException(502, str(e)) from e
-
-    @app.get("/api/chesscom/{user}/status")
-    def chesscom_status(user: str):
-        """Existiert das Konto, welche Monate gibt es, welche liegen schon im Zwischenspeicher."""
-        cc_user(user)
-        archives = cc_archives(user)
-        cached = chesscom.cached_months(user)
-        return {
-            "user": user,
-            "exists": True,
-            "months_total": len(archives),
-            "months": archives,
-            "cached_months": [m for m in cached if m in archives],
-            "cached_count": len([m for m in cached if m in archives]),
-        }
-
-    @app.post("/api/chesscom/{user}/sync")
-    def chesscom_sync(user: str, tasks: BackgroundTasks, req: SyncRequest | None = None):
-        """Lädt fehlende Monate. Antwort: NDJSON-Stream, eine JSON-Zeile je Ereignis.
-
-        Nach erfolgreichem Sync übernimmt ein Hintergrund-Task die Partien ins Warehouse (L1); er läuft erst nach
-        dem Ende der Antwort, und ein Fehler dort lässt den Sync nicht scheitern (nur Log)."""
-        req = req or SyncRequest()
-        cc_user(user)
-        cc_classes(req.time_classes)
-        archives = cc_archives(user)
-        if req.months == 0:
-            todo = archives
-        else:
-            window = set(chesscom.month_window(req.months))
-            todo = [m for m in archives if m in window]
-
-        def stream():
-            def line(obj):
-                return json.dumps(obj, ensure_ascii=False) + "\n"
-
-            total, games = len(todo), 0
-            yield line({"type": "start", "total": total})
-            for i, month in enumerate(todo, 1):
-                try:
-                    raw, cached = chesscom.fetch_month(user, month)
-                except chesscom.ChesscomError as e:
-                    yield line({"type": "error", "month": month, "message": str(e)})
-                    return
-                games += len(raw)
-                yield line(
-                    {
-                        "type": "progress",
-                        "month": month,
-                        "index": i,
-                        "total": total,
-                        "cached": cached,
-                        "games": len(raw),
-                    }
-                )
-            yield line({"type": "done", "total": total, "games": games})
-            synced.set()
-            threading.Thread(target=cc_cache.warm, args=(user,), daemon=True).start()
-
-        synced = threading.Event()
-        wh_path = warehouse.default_path()  # jetzt auflösen, nicht erst im Hintergrund
-
-        def to_warehouse():
-            if synced.is_set():
-                wh_importer.import_after_sync(user, cc_cache, wh_path)
-
-        tasks.add_task(to_warehouse)
-        return StreamingResponse(stream(), media_type="application/x-ndjson")
-
     def cc_send(request: Request, etag: str, build) -> Response:
         """Antwort mit ETag: 304 bei passendem If-None-Match, sonst fertige Bytes (gzip, falls erlaubt)."""
         headers = {"ETag": etag, "Cache-Control": "no-cache", "Vary": "Accept-Encoding"}
@@ -401,45 +296,6 @@ def create_app(  # noqa: C901 (Bestand, Aufteilen wäre ein Umbau)
         if "gzip" in request.headers.get("accept-encoding", ""):
             return Response(gz, media_type="application/json", headers={**headers, "Content-Encoding": "gzip"})
         return Response(raw, media_type="application/json", headers=headers)
-
-    def cc_games(user: str, months: int, time_classes: str):
-        cc_user(user)
-        classes = cc_classes(time_classes)
-        window = chesscom.cached_months(user) if months == 0 else chesscom.month_window(months)
-        games, missing, key = cc_cache.games(user, window, classes)
-        return games, missing, sorted(classes), key
-
-    @app.get("/api/chesscom/{user}/games")
-    def chesscom_games(request: Request, user: str, months: int = Query(6, ge=0, le=240), time_classes: str = ""):
-        """Zugeordnete Partien aus dem Zwischenspeicher (kein Netzaufruf), neueste zuerst. ETag/304 (I18)."""
-        games, missing, classes, key = cc_games(user, months, time_classes)
-        return cc_send(
-            request,
-            chesscom_cache.etag_of("games", user, months, classes, key),
-            lambda: {
-                "user": user,
-                "months": months,
-                "time_classes": classes,
-                "missing_months": missing,
-                "count": len(games),
-                "games": games,
-            },
-        )
-
-    @app.get("/api/chesscom/{user}/summary")
-    def chesscom_summary(request: Request, user: str, months: int = Query(6, ge=0, le=240), time_classes: str = ""):
-        games, missing, classes, key = cc_games(user, months, time_classes)
-        return cc_send(
-            request,
-            chesscom_cache.etag_of("summary", user, months, classes, key),
-            lambda: {
-                "user": user,
-                "months": months,
-                "time_classes": classes,
-                "missing_months": missing,
-                **chesscom.summarize(games),
-            },
-        )
 
     @app.get("/api/chesscom/{user}/analysis")
     def chesscom_analysis(request: Request, user: str):

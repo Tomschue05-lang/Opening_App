@@ -133,42 +133,6 @@ def test_known_users(env):
     assert chesscom_cache.known_users() == [NAME.lower()]
 
 
-def test_etag_and_304(env):
-    client = TestClient(create_app(CONTENT_DIR, Path("nonexistent"), custom_dir=env))
-    url = f"/api/chesscom/{NAME}/games"
-    r = client.get(url, params={"months": 0, "time_classes": "bullet,blitz,rapid,daily"})
-    assert r.status_code == 200 and r.json()["count"] == 2
-    etag = r.headers["etag"]
-    r2 = client.get(
-        url, params={"months": 0, "time_classes": "bullet,blitz,rapid,daily"}, headers={"If-None-Match": etag}
-    )
-    assert r2.status_code == 304 and r2.content == b"" and r2.headers["etag"] == etag
-    # Andere Filter: anderer ETag
-    r3 = client.get(url, params={"months": 0, "time_classes": "blitz"}, headers={"If-None-Match": etag})
-    assert r3.status_code == 200 and r3.json()["count"] == 1
-    # Neue Partie im Monat: anderer ETag
-    write_month(MONTH, [raw_game("a", DANISH), raw_game("b", "1. d4 d5", tc="rapid"), raw_game("c", "1. e4 c5")])
-    r4 = client.get(
-        url, params={"months": 0, "time_classes": "bullet,blitz,rapid,daily"}, headers={"If-None-Match": etag}
-    )
-    assert r4.status_code == 200 and r4.json()["count"] == 3 and r4.headers["etag"] != etag
-    # summary ebenso
-    s = client.get(f"/api/chesscom/{NAME}/summary", params={"months": 0})
-    assert s.status_code == 200
-    assert (
-        client.get(
-            f"/api/chesscom/{NAME}/summary", params={"months": 0}, headers={"If-None-Match": s.headers["etag"]}
-        ).status_code
-        == 304
-    )
-
-
-def test_gzip_bytes(env):
-    client = TestClient(create_app(CONTENT_DIR, Path("nonexistent"), custom_dir=env))
-    r = client.get(f"/api/chesscom/{NAME}/games", params={"months": 0}, headers={"Accept-Encoding": "gzip"})
-    assert r.headers.get("content-encoding") == "gzip" and r.json()["count"] == 2
-
-
 def test_analysis_etag_changes_after_save(env):
     client = TestClient(create_app(CONTENT_DIR, Path("nonexistent"), custom_dir=env))
     url = f"/api/chesscom/{NAME}/analysis"

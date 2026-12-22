@@ -58,7 +58,7 @@
   import WinrateChart from '../components/WinrateChart.svelte';
   import RepertoireTab from '../components/RepertoireTab.svelte';
   import { gamesFor, LOAD_MONTHS, totals } from '../lib/partien-core';
-  import { importBox, loadGames, partien, syncWarehouse } from '../lib/partien-store.svelte';
+  import { importBox, loadGames, partien } from '../lib/partien-store.svelte';
   import { loadProfile, profile } from '../lib/profile.svelte';
 
   let { query, opening, color }: { query: string; opening?: string; color?: Color } = $props();
@@ -91,8 +91,7 @@
   let dead = false;
   onDestroy(() => (dead = true));
   async function autoSync(name: string, months: number) {
-    await loadGames(name, months); // zuerst: füllt den Zwischenspeicher, den auch das Warehouse liest
-    if (dead || !(await syncWarehouse(name, () => dead)) || dead) return;
+    if (!(await loadGames(name, months)) || dead) return; // ein Ablauf: Abruf, Warehouse, Partien
     // Nur neu laden, wenn wirklich Partien dazugekommen sind (sonst flackern die Zahlen)
     const now = await insightsApi.accounts().catch(() => null);
     if (!dead && now && now.reduce((n, a) => n + a.games, 0) !== stored) refresh();
@@ -109,7 +108,6 @@
     const name = profile.chesscom;
     if (name) {
       await loadGames(name, LOAD_MONTHS[f.period], true);
-      if (!dead) await syncWarehouse(name, () => dead, true);
     }
     const now = await insightsApi.accounts().catch(() => null);
     if (dead) return;

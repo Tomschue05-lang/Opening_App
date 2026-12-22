@@ -32,7 +32,7 @@ def test_request_log_fields(client, caplog):
 
 def test_no_names_or_query_in_log(client, caplog):
     caplog.set_level(logging.DEBUG)
-    client.get("/api/chesscom/GeheimerName/games?email=a@b.de&token=xyz")
+    client.get("/api/chesscom/GeheimerName/analysis?email=a@b.de&token=xyz")
     ours = [r for r in caplog.records if r.name.startswith("opening_trainer")]
     text = " ".join(r.getMessage() + json.dumps(getattr(r, "path", "")) for r in ours)
     assert "GeheimerName" not in text and "a@b.de" not in text and "xyz" not in text
