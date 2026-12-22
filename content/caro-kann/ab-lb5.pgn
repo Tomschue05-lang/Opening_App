@@ -1,0 +1,15 @@
+[Event "Caro-Kann: 4.Lb5+: Schach mit ...Ld7"]
+[Result "*"]
+
+1. e4 c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
+2. Bc4 d5 { Greif das Zentrum an, c6 stützt den Bauern. [%hint Greif e4 mit dem d-Bauern an.] }
+3. exd5 cxd5 { Zurück mit dem c-Bauern, die c-Linie wird halboffen. [%hint Nimm mit dem Bauern zurück.] }
+4. Bb5+ Bd7 { Der einfachste Weg: Du blockst und bietest den Tausch an. [%cal Gd7b5] [%hint Blocke das Schach mit einer Figur, die tauschen kann.] }
+( 4... Qd7?? { Die Dame blockt, aber 5.Lxd7+ nimmt sie einfach weg. [%cal Rb5d7] } )
+5. Bxd7+ Nxd7 { Der Springer kommt dabei gleich ins Spiel. [%hint Nimm so zurück, dass sich eine Figur entwickelt.] }
+6. d4 Ngf6 { Kontrolliert e4, dein bestes Springerfeld. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+7. Nf3 e6 { Der Damenläufer ist getauscht, ...e6 sperrt also nichts ein. [%hint Stütze d5 und öffne den Läufer f8.] }
+8. O-O Bd6 { Der Läufer kontrolliert e5 und zielt auf h2. [%cal Gd6h2] [%hint Entwickle den Läufer aktiv.] }
+9. Qe2 O-O { Der König ist sicher, danach kommt der Turm auf die c-Linie. [%hint Bring den König in Sicherheit.] }
+10. b3 Rc8 { Der Turm gehört auf die halboffene c-Linie. [%cal Gc8c2] [%hint Stell einen Turm auf die halboffene Linie.] }
+*

@@ -22,6 +22,16 @@ id = "and"
 name = "Andere Aufbauten"
 description = "Zweispringer 2.Sc3 und Fantasie 3.f3"
 
+[[groups]]
+id = "zug2"
+name = "Weiß weicht im 2. Zug ab"
+description = "2.Sf3, 2.Lc4, 2.Df3, 2.f4, 2.d3 und 2.e5"
+
+[[groups]]
+id = "strafe"
+name = "Fehler bestrafen"
+description = "Typische Patzer und wie du sie nutzt"
+
 [[variations]]
 id = "kl-h4"
 file = "kl-h4.pgn"
@@ -161,7 +171,190 @@ group = "kl"
 title = "Karpov 4...Sd7 5.Sg5"
 intro = "Du entwickelst den Springer d7 und gehst ohne Bauernschwäche in die Mitte."
 [variations.summary]
-why = "Der Springer d7 verhindert ...Lf5-Probleme, das Läuferpaar bleibt dein Gegengewicht."
-my_ideas = ["...e5 oder ...c5 öffnet das Zentrum [%cal Gc6c5]", "...Sf6 und ...O-O [%cal Gd7f6]"]
-opponent_ideas = ["Lf4 und O-O-O [%cal Rc1f4]", "Sxf7? scheitert an ...Kxf7 [%csl Rf7]"]
-continuation = "11.O-O Nf6 12.Qe2 c5: Gleichgewicht."
+why = "Mit ...Sd7 kann der zweite Springer auf f6 zurücknehmen, ohne Doppelbauern."
+my_ideas = ["...e5 oder ...c5 öffnet das Zentrum [%cal Gc6c5]", "...Sf6 und ...0-0 [%cal Gd7f6]"]
+opponent_ideas = ["Lf4 und 0-0-0 [%cal Rc1f4]", "c4 nimmt Raum in der Mitte [%cal Rc2c4]"]
+continuation = "11.0-0 Sf6 12.De2 c5: Gleichgewicht."
+
+[[variations]]
+id = "ab-sf3"
+file = "ab-sf3.pgn"
+group = "ab"
+title = "2.Sf3 Abtausch: 5.Le2"
+intro = "Weiß tauscht früh auf d5, und du entwickelst alle Figuren auf natürliche Felder."
+quiz = "Welche weiße Figur tauscht dein Springer f5 ab? [%cal Gf5e3]"
+[variations.summary]
+why = "Du tauschst den Le3 und behältst eine gesunde Stellung ohne schlechte Figur."
+my_ideas = ["...Sxe3 tauscht den Läufer [%cal Gf5e3]", "Turm auf die c-Linie [%cal Ga8c8]", "...f6 bereitet ...e5 vor [%cal Gf7f6]"]
+opponent_ideas = ["Le3 weicht nach f4 aus [%cal Re3f4]", "g4 jagt deine Figuren [%cal Rg2g4]"]
+continuation = "11.Ld3 Sxe3 12.fxe3 0-0: du stehst bequem."
+
+[[variations]]
+id = "ab-h3"
+file = "ab-h3.pgn"
+group = "ab"
+title = "2.Sf3 Abtausch: 5.h3"
+intro = "Weiß verhindert ...Lg4, also geht dein Läufer nach f5."
+[variations.summary]
+why = "Ohne die weißfeldrigen Läufer ist deine Stellung leicht zu spielen."
+my_ideas = ["Turm auf die c-Linie [%cal Ga8c8]", "Dame nach b6 gegen b2 [%cal Gd8b6]", "Springer nach g6 oder f5 [%cal Ge7g6,Ge7f5]"]
+opponent_ideas = ["Se5 springt in die Mitte [%cal Rf3e5]", "c4 greift d5 an [%cal Rc3c4]"]
+continuation = "11.Lxe7 Sxe7 12.Sbd2 Db6: ausgeglichen."
+
+[[variations]]
+id = "ab-sc3"
+file = "ab-sc3.pgn"
+group = "ab"
+title = "2.Sf3 Abtausch: 4.Sc3"
+intro = "Weiß entwickelt den Springer nach c3, du fesselst den anderen mit ...Lg4."
+[variations.summary]
+why = "Weiß zieht am Königsflügel zu viele Bauern vor, und du hältst ruhig dagegen."
+my_ideas = ["...f6 greift den Se5 an [%cal Gf6e5]", "Turm c8 deckt den Sc6 [%cal Gc8c6]", "...Sge7 und ...Sf5 [%cal Gg8e7]"]
+opponent_ideas = ["h5 jagt den Läufer [%cal Rh4h5]", "Sxg6 tauscht den Läufer [%cal Re5g6]"]
+continuation = "11.Sxg6 hxg6 12.Ld3 Kf7: ausgeglichen."
+
+[[variations]]
+id = "ab-lb5"
+file = "ab-lb5.pgn"
+group = "ab"
+title = "4.Lb5+: Schach mit ...Ld7"
+intro = "Weiß gibt Schach, und du tauschst einfach die Läufer."
+[variations.summary]
+why = "Der Läufertausch nimmt Weiß jeden Schwung, und du hast die c-Linie."
+my_ideas = ["Turm drückt auf der c-Linie [%cal Gc8c2]", "Sf6 will nach e4 [%cal Gf6e4]", "...Te8 und ...e5 [%cal Gf8e8]"]
+opponent_ideas = ["c4 greift d5 an [%cal Rc2c4]", "Se5 springt in die Mitte [%cal Rf3e5]"]
+continuation = "11.c4 dxc4 12.bxc4 Dc7: du drückst gegen c4 und d4."
+
+[[variations]]
+id = "z2-sf3-e5"
+file = "z2-sf3-e5.pgn"
+group = "zug2"
+title = "2.Sf3 d5 3.e5: Läufer raus"
+intro = "Weiß schiebt ohne d4 vor, und dein Läufer geht sofort hinaus."
+[variations.summary]
+why = "...c5 greift d4 an, und dein Läufer ist schon getauscht."
+my_ideas = ["Sf5 drückt auf d4 [%cal Ge7f5]", "Turm auf der c-Linie [%cal Gc8c2]", "Dame nach b6 gegen b2 [%cal Gd8b6]"]
+opponent_ideas = ["g4 nimmt dir f5 [%cal Rg2g4]", "Sc3 und Tc1 [%cal Rb1c3]"]
+continuation = "11.Sc3 Sf5 12.Ld2 Lb4: du stehst gut."
+
+[[variations]]
+id = "z2-lc4"
+file = "z2-lc4.pgn"
+group = "zug2"
+title = "2.Lc4 d5 4.Lb3: geschenktes Tempo"
+intro = "Der Läufer muss nach dem Tausch auf d5 noch einmal ziehen, und du entwickelst dich in Ruhe."
+[variations.summary]
+why = "Du gewinnst Zeit gegen den Läufer und baust dich ohne Schwächen auf."
+my_ideas = ["...e5 öffnet die Mitte [%cal Ge6e5]", "...Lg6 hält die Diagonale [%cal Gf5g6]", "...0-0 und Turm nach e8 [%cal Ge8g8,Ga8e8]"]
+opponent_ideas = ["Lg3 tauscht deinen Ld6 [%cal Rh4g3]", "Sh4 jagt deinen Läufer [%cal Rf3h4]"]
+continuation = "11.Lg3 Lxg3 12.fxg3 0-0: ausgeglichen."
+
+[[variations]]
+id = "z2-df3"
+file = "z2-df3.pgn"
+group = "zug2"
+title = "2.Df3 d5 3.exd5: Dame im Weg"
+intro = "Die Dame steht früh auf f3, und du entwickelst dich mit Angriffen auf sie."
+quiz = "Welcher Springerzug greift den Bauern c2 an? [%cal Gc6b4,Gc6d4]"
+[variations.summary]
+why = "Weiß verliert mit der Dame Zeit, während du alle Figuren entwickelst."
+my_ideas = ["...Sb4 greift c2 an [%cal Gc6b4]", "...d4 vertreibt den Sc3 [%cal Gd5d4]", "Turm drückt auf der c-Linie [%cal Gc8c3]"]
+opponent_ideas = ["Sg5 greift h7 an [%cal Rf3g5]", "0-0-0 und g4 [%cal Rg2g4]"]
+continuation = "11.0-0 a6: ...b5 folgt, du stehst klar besser."
+
+[[variations]]
+id = "z2-f4"
+file = "z2-f4.pgn"
+group = "zug2"
+title = "2.f4: 9.Ld3? verliert den Turm a1"
+intro = "Weiß baut eine Kette mit f4 und e5, und du greifst d4 und b2 an."
+[variations.summary]
+why = "f4 lässt b2 und d4 schwach zurück, und deine Dame nutzt das sofort."
+my_ideas = ["Dxa1 holt den Turm [%cal Gb2a1]", "...cxd4 öffnet Linien [%cal Gc5d4]", "Springer nach g4 oder f5 [%cal Gh6g4,Gh6f5]"]
+opponent_ideas = ["Db5 sucht Gegenspiel [%cal Rd3b5]", "f5 sucht Gegenangriff [%cal Rf4f5]"]
+continuation = "11.0-0 Dxa1: Danach Dame zurückbringen und tauschen."
+
+[[variations]]
+id = "z2-d3"
+file = "z2-d3.pgn"
+group = "zug2"
+title = "2.d3: ruhiger Aufbau"
+intro = "Weiß spielt langsam, und du besetzt die Mitte mit beiden Bauern."
+[variations.summary]
+why = "Gegen einen ruhigen Aufbau gibt dir die breite Mitte bequemes Spiel."
+my_ideas = ["Sc5 drückt auf d3 [%cal Gc5d3]", "...dxe4 öffnet für die Figuren [%cal Gd5e4]", "...Le6 entwickelt den Läufer [%cal Gc8e6]"]
+opponent_ideas = ["d4 schlägt zurück in der Mitte [%cal Rd3d4]", "Sh4 und f4 [%cal Rf3h4]"]
+continuation = "11.Dc2 dxe4 12.dxe4 h6: ausgeglichen mit aktivem Spiel."
+
+[[variations]]
+id = "z2-e5"
+file = "z2-e5.pgn"
+group = "zug2"
+title = "2.e5: Übergang in den Vorstoß"
+intro = "Weiß schiebt sofort vor, und du spielst wie im Vorstoß."
+quiz = "Auf welches Feld will dein Springer b6? [%cal Gb6c4]"
+[variations.summary]
+why = "Der Vorstoß ohne Vorbereitung führt zu deiner bekannten Stellung mit ...c5."
+my_ideas = ["Sb6 will nach c4 [%cal Gb6c4]", "...Le7 und ...0-0 [%cal Gf8e7]", "Turm auf die c-Linie [%cal Ga8c8]"]
+opponent_ideas = ["Tc1 kämpft um die c-Linie [%cal Ra1c1]", "Se1 und f4 [%cal Rf3e1]"]
+continuation = "11.Tc1 Le7 12.b3 0-0: ausgeglichen."
+
+[[variations]]
+id = "st-lb3"
+file = "st-lb3.pgn"
+group = "strafe"
+title = "2.Lc4 d5 3.Lb3: e4 gehört dir"
+intro = "Weiß zieht den Läufer zurück und lässt e4 im Stich."
+[variations.summary]
+why = "3.Lb3 deckt e4 nicht, und du holst dir einen Bauern."
+my_ideas = ["...Sc6 oder ...Sbd7 entwickelt [%cal Gb8c6,Gb8d7]", "...e6 schließt die Diagonale [%cal Ge7e6]", "...a5 jagt den Lb3 [%cal Ga7a5]"]
+opponent_ideas = ["Lg5 fesselt [%cal Rc1g5]", "Se5 greift f7 an [%cal Rf3e5]"]
+continuation = "10.0-0 e6 11.Lg5 Sbd7: du behältst den Bauern."
+
+[[variations]]
+id = "st-d4"
+file = "st-d4.pgn"
+group = "strafe"
+title = "2.Sf3 d5 3.d4: Bauer weg"
+intro = "Weiß lässt e4 stehen, und du nimmst den Bauern mit."
+[variations.summary]
+why = "Du gewinnst den ungedeckten e4-Bauern und tauschst die Damen."
+my_ideas = ["...Se7 und ...Sd5 [%cal Gg8e7]", "Lange Rochade [%cal Ge8c8]", "Bauer e4 bleibt gedeckt [%cal Gg6e4]"]
+opponent_ideas = ["h4-h5 jagt deinen Läufer [%cal Rh2h4]"]
+continuation = "10.0-0 Se7: du hast den Bauern mehr."
+
+[[variations]]
+id = "st-df3"
+file = "st-df3.pgn"
+group = "strafe"
+title = "2.Df3: 5.Sxd5? verliert den Springer"
+intro = "Weiß schnappt auf d5 zu, rechnet aber falsch."
+[variations.summary]
+why = "5.Sxd5 gibt eine ganze Figur für einen Bauern."
+my_ideas = ["...Ld6 und ...0-0 [%cal Gf8d6]", "...Ld7 und Turm c8 [%cal Gc8d7]", "...Sdb4 greift c2 an [%cal Gd5b4]"]
+opponent_ideas = ["c4 vertreibt deinen Springer [%cal Rc2c4]", "Se5 springt in die Mitte [%cal Rf3e5]"]
+continuation = "9.Ld3 Ld6 10.0-0 0-0: du spielst mit einer Figur mehr."
+
+[[variations]]
+id = "st-se5"
+file = "st-se5.pgn"
+group = "strafe"
+title = "2.Sf3: 6.Se5? verliert die Dame"
+intro = "Weiß übersieht die Fesselung und zieht den Springer weg."
+[variations.summary]
+why = "Die Fesselung des Sf3 ist echt, denn dahinter steht die Dame."
+my_ideas = ["...cxb5 holt den Läufer [%cal Gc6b5]", "...e6 und ...Ld6 entwickeln [%cal Ge7e6]", "Dame nach a5 oder b6 [%cal Gd8b6,Gd8a5]"]
+opponent_ideas = ["Ld3 rettet den Läufer [%cal Rb5d3]", "Te1 drückt auf e7 [%cal Rh1e1]"]
+continuation = "10.Ld3 e5: mit Dame gegen Läufer gewinnst du."
+
+[[variations]]
+id = "st-g4"
+file = "st-g4.pgn"
+group = "strafe"
+title = "3.e5 Lf5: 4.g4? kostet einen Bauern"
+intro = "Weiß jagt den Läufer mit dem g-Bauern, doch g4 ist nicht gedeckt."
+[variations.summary]
+why = "4.g4 gibt einen Bauern und schwächt den weißen Königsflügel."
+my_ideas = ["...Sf5 greift Tg3 und d4 an [%cal Ge7f5]", "...Db6 drückt auf b2 und d4 [%cal Gd8b6]", "...c5 gegen d4 [%cal Gc6c5]"]
+opponent_ideas = ["Ld3 und Le3 entwickeln [%cal Rf1d3]", "Dame greift f7 an [%cal Rf3f7]"]
+continuation = "11.Ld3 Db6 12.Se2 c5: du hast den Bauern mehr."
