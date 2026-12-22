@@ -95,5 +95,36 @@
    "Plakat-Typografie sparsam einsetzen: nur im Hero und im Finale, nicht im Arbeitsbild.",
    "Nächste Wildcards: U-Bahn-Netzplan und Periodensystem (Kachelwand mit FLIP-Filtern). Beide müssen auf 73 Openings lesbar bleiben."
   ]
+ },
+ "r4": {
+  "summary": "Runde 4: Zwei Wildcards sind jetzt besser als der Kern. Der Linienplan ist grafisch das sauberste Ergebnis, das Periodensystem löst „alles auf einen Blick“ ohne Scrollen. Der Zugbaum hat endlich eine Handlung: Entdecken → Üben, aber er bleibt der Zweitbeste.",
+  "versions": {
+   "r4-a": {
+    "score": "8.5",
+    "roast": "Der Sprung von der Baumansicht in den Trainingsmodus mit morphendem Brett ist der erste Moment, in dem sich der Baum wie ein Produkt anfühlt. Aber das Trainingsbild ist generisch (Brett, Zahl, Liste), und der Baum bleibt von der Optik her, was er war.",
+    "wow": "Beim Morph ins Training ja.",
+    "scale": "Gut (Ketten, Minimap).",
+    "motion": "Brett-FLIP und Figurengleiten haben Zweck."
+   },
+   "r4-b": {
+    "score": "9",
+    "roast": "Das ist ein echter Transit-Plan: Octilinear, einheitliche Linienstärke, Legende mit Prozent je Linie, Fahrt mit Marker und Brett, das synchron zieht. Schwächen: Das Netz ist hochkant und lässt Leerraum rechts/links, Labels sind bei Zoom-Out klein, die Querverbindungen sind kuratiert statt aus Daten.",
+    "wow": "Ja, durch Handwerk, nicht durch Effekte.",
+    "scale": "Semantic Zoom trägt 73 Openings problemlos.",
+    "motion": "Die Demo-Fahrt erklärt die Idee in zwei Sekunden."
+   },
+   "r4-c": {
+    "score": "9",
+    "roast": "Alles auf einmal, nichts scrollt, jede Kachel hat Charakter (Kürzel, ECO, Reagenzglas). Die Gruppierungs-Animation ist das schönste FLIP des Labs. Schwächen: Bei geöffnetem Detailpanel schrumpft die Wand zu unlesbaren 30-px-Kacheln, die Kürzel („Qg“, „Ss“) lernt man nicht von selbst.",
+    "wow": "Ja, sofort und ohne Erklärung.",
+    "scale": "Maximal: 73 Elemente sind das Maximum der Idee, bei 300 bräuchte sie Zoom.",
+    "motion": "Lupe mit Federphysik, Wellen im Glas: schön, aber ein Stück Spielerei."
+   }
+  },
+  "carry": [
+   "Überblick ohne Scrollen (Periodensystem) und Pfad-Metapher (Linienplan) sind die stärksten Ideen für die Openings-Seite.",
+   "Detailpanel darf die Übersicht nicht verkleinern: lieber als Overlay/Seitenpanel über der Wand.",
+   "Runde 5 und 6: Eine mutige Spielform (Trommeln, Terrain) und danach der Favorit als Konsolidierung."
+  ]
  }
 }
