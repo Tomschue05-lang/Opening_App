@@ -163,8 +163,8 @@ Wunsch des Nutzers: Konzepte und Linien sollen sich **ganz einfach lernen lassen
 - **Seitenleiste und Startseite mit Platzhalter-Icon** (siehe 3.4).
 - **Notationshinweis** am Seitenende.
 - **Markierte Felder als abgerundeter Rahmen mit leichter Füllung** („Box im Feld“); am 19.12.2026 ersetzt durch vollflächig gefärbte Felder (10.7).
-- **Zugvorschau in den Variationszeilen** der Opening-Seite („… 11.Ld2 Sgf6 12.0-0-0“); am 19.12.2026 vom Nutzer als unnötig entfernt (3.2, Task H3). Die Suche findet Variationen weiter über ihre Züge.
-- **Mini-Bretter auf den Kacheln der Startseite** (Stellung des Openings als kleines Brett, Task E4); am 20.12.2026 vom Nutzer wieder entfernt: Man erkennt das Opening am Namen, die Bilder helfen nicht.
+- **Zugvorschau in den Variationszeilen** der Opening-Seite („… 11.Ld2 Sgf6 12.0-0-0“); am 19.12.2026 vom Nutzer als unnötig entfernt (3.2, Task H3). Die Suche findet Variationen weiter über ihre Züge. Seit 10.16 stehen nur die Züge, die eine Variation ausmachen, klein unter dem Namen.
+- **Mini-Bretter auf den Kacheln der Startseite** (Stellung des Openings als kleines Brett, Task E4); am 20.12.2026 vom Nutzer wieder entfernt: Man erkennt das Opening am Namen, die Bilder helfen nicht. Gilt weiter für die Liste. Im Repertoire-Baum sind sie gewollt, weil dort das kleine Brett zum großen wird (10.16).
 
 ### 10.12 Offen ⬜
 - Das Design wird weiter gemeinsam verfeinert, insbesondere die Analyseseite (Zugliste, Engine-Züge), die noch weitgehend dem Stand der POC entspricht.
@@ -208,3 +208,20 @@ Wunsch des Nutzers: Alle Komponenten gleich aufgebaut, besonders Buttons (gleich
 - **N2 ✅:** Seitenwechsel per View Transitions (`lib/page-transition.ts`), bei reduzierter Bewegung sofort.
 - **N1b ✅:** Trainings- und Spielseite.
 - **N3 ✅:** restliche Tokens `--flame-core`, `--font-mono`, Abstände `--s-0`, `--s-1h`, `--s-2h`, `--s-3h`, `--s-4h`; aktiver Zustand von Filter-Pillen und Schaltern über `aria-pressed` in der Button-Basis; Breakpoints auf 600/760/1024/1100 vereinheitlicht (offen: AppBar 900, Meine Partien 960).
+
+### 10.16 Repertoire-Baum und vier Designs 🟡 (Tasks X1, X2, auf `feature/repertoire-baum`, 22.12.2026)
+Wunsch des Nutzers nach drei Design-Labs: ein Design mit starken, aber dezenten Animationen, bei dem man sich einfach durchklicken will, dazu mehrere Designs. Wo dieser Abschnitt älteren Festlegungen widerspricht (10.2 nur Hell und Dunkel, 10.11 Mini-Bretter), gilt er.
+- **Äste:** alle 2px, kein Unterschied nach Größe des Zweigs. Form je Design: geschwungen (Hell, Dunkel), rund abgebogen (Modern), geknickt (Neon). Viele Äste durch einen schmalen Spalt teilen sich einen Stamm, sonst lägen sie als dickes Band übereinander.
+- **Bewegung:** Alles startet versetzt und läuft per Feder an seinen Platz, ohne Überschwingen (`lib/spring.ts`). Ein neuer Klick biegt die laufende Bewegung um, niemand muss warten. Das alte Brett ist nach einer Viertelsekunde weg, das neue nach gut einer halben da. Weite Sprünge aus der Suche brauchen höchstens zwei Bewegungen. Texte überlagern sich unterwegs nicht.
+- **Vorschau nur bei echter Mausbewegung:** Rutscht eine Zeile oder Karte unter den stehenden Zeiger, passiert nichts.
+- **Reduzierte Bewegung:** Jeder Wechsel ist sofort da.
+
+| Design | Grund | Akzent | Schrift | Brett |
+|---|---|---|---|---|
+| Hell | warmes Weiß | Waldgrün | Inter, Bricolage Grotesque | grün, wie bisher |
+| Dunkel | Grüngrau | gedämpftes Grün | wie Hell | grün, gedimmt |
+| Modern | Graphit | Koralle | Schibsted Grotesk | grau |
+| Neon | Nachtblau | Cyan | Oxanium | blau, Figuren hell und magenta |
+
+- Alle vier sind reine Variablen-Sätze in `app.css`; Komponenten kennen kein Design. Die Neon-Figuren sind umgefärbte Staunty-Figuren (`assets/pieces/staunty-neon/`, Lizenz siehe `THIRD_PARTY.md`). Leuchten gibt es nur in Neon und nur am großen Brett.
+- Text erreicht in allen vier Designs mindestens 4,5:1.
