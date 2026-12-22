@@ -1,0 +1,140 @@
+name = "Catalan Opening"
+side = "white"
+description = "1.d4 Sf6 2.c4 e6 3.g3: Der Läufer auf g2 drückt dauerhaft auf die lange Diagonale und auf d5."
+stats_from = "1.d4 Nf6 2.c4 e6 3.g3"
+
+[[groups]]
+id = "open"
+name = "Open Catalan 4...dxc4"
+description = "Schwarz nimmt den Bauern, Weiß gewinnt ihn zurück"
+
+[[groups]]
+id = "closed"
+name = "Geschlossen 4...Le7"
+description = "Schwarz baut solide auf, Weiß drückt aus der Entfernung"
+
+[[groups]]
+id = "bb4"
+name = "Schach 3...Lb4+"
+description = "Schwarz zeigt früh den Läufer"
+
+[[variations]]
+id = "open-a6"
+file = "open-a6.pgn"
+group = "open"
+title = "Open Catalan: ...a6 und ...Sc6"
+intro = "Schwarz nimmt c4 und baut mit ...a6, ...Sc6 und ...Tb8 den Damenflügel aus."
+[variations.summary]
+why = "Den Bauern zurückgewinnen, während der Lg2 die lange Diagonale beherrscht."
+my_ideas = ["De2 greift c4 an [%cal Ge2c4]", "Lg2 drückt auf b7 [%cal Gg2b7]"]
+opponent_ideas = ["...b4 vertreibt den Sc3 [%cal Rb5b4]"]
+continuation = "9...Bb7 10.Ne5: Weiß holt c4 zurück."
+
+[[variations]]
+id = "open-bb4"
+file = "open-bb4.pgn"
+group = "open"
+title = "Open Catalan: 5...Lb4+"
+intro = "Mit Schach und ...a5 hält Schwarz den Mehrbauern auf c4."
+[variations.summary]
+why = "Dame und Springer holen c4 zurück, danach bleibt der Lg2."
+my_ideas = ["Dc4 zentralisiert die Dame [%cal Gc2c4]", "Lg2 hält die Diagonale offen [%cal Gg2b7]"]
+opponent_ideas = ["...Dxb2 droht [%cal Rb6b2]"]
+continuation = "11...Qxb6 12.O-O: Weiß hat die Initiative."
+
+[[variations]]
+id = "open-c5"
+file = "open-c5.pgn"
+group = "open"
+title = "Open Catalan: 5...c5"
+intro = "Schwarz kontert sofort im Zentrum, Weiß drückt auf der Diagonale."
+[variations.summary]
+why = "Dame nach a4 und c4 gewinnt den Bauern mit Tempo zurück."
+my_ideas = ["Dd4 greift den Lc5 an [%cal Gd4c5]", "Lg2 drückt auf b7 [%cal Gg2b7]"]
+opponent_ideas = ["...Lc5 jagt die Dame [%cal Rc5d4]"]
+continuation = "11...Bc5 12.Qd1: ausgeglichen."
+
+[[variations]]
+id = "open-qa4"
+file = "open-qa4.pgn"
+group = "open"
+title = "Open Catalan: 5.Da4+"
+intro = "Die Dame nimmt c4 mit Schach zurück, bevor Schwarz sich festsetzt."
+[variations.summary]
+why = "Dxc4 gewinnt den Bauern sofort, danach entwickelt Weiß in Ruhe."
+my_ideas = ["Sxb5 greift den b5-Bauern an [%cal Gc3b5]", "Lg2 drückt auf b7 [%cal Gg2b7]"]
+opponent_ideas = ["...Lb7 gegen den Lg2 [%cal Rb7g2]"]
+continuation = "11...Bxc5 12.Rd1: Weiß hat leicht mehr Raum."
+
+[[variations]]
+id = "closed-dxc4"
+file = "closed-dxc4.pgn"
+group = "closed"
+title = "Geschlossen: 6...dxc4"
+intro = "Schwarz gibt das Zentrum auf und spielt ...a6, ...Ld7, ...Lc6."
+[variations.summary]
+why = "Dxc4 zurück, dann Druck mit Lg5 und Sc3."
+my_ideas = ["Lxf6 zerstört den Sf6 [%cal Gg5f6]", "Se4 zentralisiert den Springer [%cal Gc3e4]"]
+opponent_ideas = ["...Lxg2 [%cal Rf3g2]"]
+continuation = "12...Bxf3 13.Bxf3: Weiß hat das Läuferpaar."
+
+[[variations]]
+id = "closed-nbd7"
+file = "closed-nbd7.pgn"
+group = "closed"
+title = "Geschlossen: 6...Sbd7"
+intro = "Schwarz baut mit ...c6 und ...b6 ein solides Zentrum auf."
+[variations.summary]
+why = "Dc2 und Sbd2 bereiten e4 für ein starkes Zentrum vor."
+my_ideas = ["e5 nimmt Raum [%cal Ge4e5]", "Td1 stützt d4 [%cal Gd1d4]"]
+opponent_ideas = ["...c5 greift das Zentrum an [%cal Rc6c5]"]
+continuation = "10...Rc8 11.e5: Weiß hat Raumvorteil."
+
+[[variations]]
+id = "closed-b6"
+file = "closed-b6.pgn"
+group = "closed"
+title = "Geschlossen: 6...Sbd7 7.Dc2 b6"
+intro = "Schwarz tauscht auf d5 und spielt ...Lb7 gegen den Lg2."
+[variations.summary]
+why = "Nach cxd5 hat Weiß Druck auf der c-Linie, Schwarz einen isolierten Bauern-Hebel."
+my_ideas = ["Lf4 zielt auf c7 [%cal Gf4c7]", "Dc2 zielt auf c5 [%cal Gc2c5]"]
+opponent_ideas = ["...cxd4 öffnet die c-Linie [%cal Rc5d4]"]
+continuation = "11...Rc8 12.dxc5: Weiß hat kleinen Vorteil."
+
+[[variations]]
+id = "bb4-be7"
+file = "bb4-be7.pgn"
+group = "bb4"
+title = "Schach 3...Lb4+ 4.Ld2 Le7"
+intro = "Schwarz bietet den Tausch an und zieht zurück nach e7."
+[variations.summary]
+why = "Ld2 verhindert das Tauschspiel auf Weiß' Kosten."
+my_ideas = ["Sb5 zielt auf c7 [%cal Gc3b5]", "e4 öffnet das Zentrum [%cal Ge2e4]"]
+opponent_ideas = ["...Lb7 gegen den Lg2 [%cal Rb7g2]"]
+continuation = "10...Bb7 11.e4: Weiß hat mehr Raum."
+
+[[variations]]
+id = "bb4-a5"
+file = "bb4-a5.pgn"
+group = "bb4"
+title = "Schach 3...Lb4+ 4.Ld2 a5"
+intro = "Schwarz verhindert Lxb4 durch ...a5 und tauscht auf d2."
+[variations.summary]
+why = "Das Läuferpaar bleibt dir, die Diagonale auf b7 bleibt offen."
+my_ideas = ["e4 nimmt das Zentrum [%cal Ge2e4]", "Lg2 drückt auf d5 [%cal Gg2d5]"]
+opponent_ideas = ["...e5 versucht das Zentrum [%cal Re6e5]"]
+continuation = "10...Qe7: Weiß hat mehr Raum."
+
+[[variations]]
+id = "bb4-bxd2"
+file = "bb4-bxd2.pgn"
+group = "bb4"
+title = "Schach 3...Lb4+ 4.Ld2 Lxd2+"
+intro = "Schwarz tauscht früh und hofft auf ein ruhiges Spiel."
+[variations.summary]
+why = "Dxd2 hält die Struktur zusammen, dein Läufer bleibt stark."
+my_ideas = ["Lg2 beherrscht die Diagonale [%cal Gg2b7]", "e4 bereitet das Zentrum vor [%cal Ge2e4]"]
+opponent_ideas = ["...c5 greift d4 an [%cal Rc6c5]"]
+continuation = "10...Bb7 11.Rad1: Weiß hat leichten Vorteil."
+
