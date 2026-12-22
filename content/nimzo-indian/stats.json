@@ -1,0 +1,174 @@
+{
+ "source": "masters",
+ "date": "2026-12-22",
+ "root": [
+  "d4",
+  "Nf6",
+  "c4",
+  "e6",
+  "Nc3",
+  "Bb4"
+ ],
+ "root_fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+ "games": 90864,
+ "white": 26149,
+ "draws": 43061,
+ "black": 21654,
+ "moves": [
+  {
+   "san": "e3",
+   "uci": "e2e3",
+   "games": 37285,
+   "white": 11005,
+   "draws": 16894,
+   "black": 9386
+  },
+  {
+   "san": "Qc2",
+   "uci": "d1c2",
+   "games": 30591,
+   "white": 8364,
+   "draws": 15653,
+   "black": 6574
+  },
+  {
+   "san": "f3",
+   "uci": "f2f3",
+   "games": 8394,
+   "white": 2308,
+   "draws": 4205,
+   "black": 1881
+  },
+  {
+   "san": "Nf3",
+   "uci": "g1f3",
+   "games": 7181,
+   "white": 2228,
+   "draws": 3318,
+   "black": 1635
+  },
+  {
+   "san": "Bg5",
+   "uci": "c1g5",
+   "games": 2126,
+   "white": 620,
+   "draws": 862,
+   "black": 644
+  },
+  {
+   "san": "a3",
+   "uci": "a2a3",
+   "games": 1971,
+   "white": 612,
+   "draws": 703,
+   "black": 656
+  }
+ ],
+ "lines": [
+  {
+   "moves": [
+    "Qc2",
+    "O-O",
+    "a3",
+    "Bxc3+",
+    "Qxc3",
+    "b6"
+   ],
+   "games": 7022,
+   "white": 1641,
+   "draws": 4122,
+   "black": 1259
+  },
+  {
+   "moves": [
+    "e3",
+    "O-O",
+    "Bd3",
+    "d5",
+    "Nf3",
+    "c5"
+   ],
+   "games": 5231,
+   "white": 1204,
+   "draws": 3075,
+   "black": 952
+  },
+  {
+   "moves": [
+    "f3",
+    "d5",
+    "a3",
+    "Bxc3+",
+    "bxc3",
+    "c5"
+   ],
+   "games": 2559,
+   "white": 619,
+   "draws": 1501,
+   "black": 439
+  },
+  {
+   "moves": [
+    "e3",
+    "O-O",
+    "Ne2",
+    "d5",
+    "a3",
+    "Be7"
+   ],
+   "games": 2435,
+   "white": 627,
+   "draws": 1125,
+   "black": 683
+  },
+  {
+   "moves": [
+    "e3",
+    "O-O",
+    "Bd3",
+    "d5",
+    "a3"
+   ],
+   "games": 2154,
+   "white": 685,
+   "draws": 989,
+   "black": 480
+  },
+  {
+   "moves": [
+    "e3",
+    "c5",
+    "Bd3",
+    "Nc6"
+   ],
+   "games": 2088,
+   "white": 631,
+   "draws": 874,
+   "black": 583
+  },
+  {
+   "moves": [
+    "Qc2",
+    "d5",
+    "a3"
+   ],
+   "games": 1982,
+   "white": 525,
+   "draws": 1072,
+   "black": 385
+  },
+  {
+   "moves": [
+    "Qc2",
+    "d5",
+    "cxd5",
+    "exd5",
+    "Bg5"
+   ],
+   "games": 1973,
+   "white": 473,
+   "draws": 1086,
+   "black": 414
+  }
+ ]
+}
