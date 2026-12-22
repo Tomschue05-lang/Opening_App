@@ -1,0 +1,14 @@
+[Event "Trompowsky: 2...e6 3.e4 h6 4.Lxf6 Dxf6 5.c3"]
+[Result "*"]
+
+1. d4 { [%hint Der Damenbauer zwei Felder.] }
+1... Nf6 2. Bg5 { [%cal Gg5f6] [%hint Entwickle den Läufer auf g5.] }
+2... e6 3. e4 { [%cal Ge2e4] [%hint Besetze das Zentrum.] }
+3... h6 4. Bxf6 { [%cal Gg5f6] [%hint Schlage den Springer.] }
+4... Qxf6 5. c3 { Stützt d4, die Dame steht ungünstig. [%cal Gc3d4] [%hint Stütze das Zentrum mit dem c-Bauern.] }
+5... d5 6. e5 { Gewinnt Tempo gegen die Dame. [%cal Ge4e5] [%hint Stoße vor und vertreibe die Dame.] }
+6... Qd8 7. Bd3 { [%cal Gf1d3] [%hint Entwickle den Läufer.] }
+7... c5 8. Nf3 { [%cal Gg1f3] [%hint Entwickle den Springer.] }
+8... Nc6 9. O-O { [%hint Rochiere.] }
+9... Be7 *
+*
