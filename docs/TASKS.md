@@ -145,7 +145,7 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | P9 | Ein Client für chess.com und Lichess: Sperre, Token-Bucket, Backoff, Circuit-Breaker | – | S | ✅ |
 | P10 | Aufbewahrung und Löschkonzept (Fristen, nächtliche GC, DuckDB-CHECKPOINT) | P5 | S | ⬜ |
 | P11 | Meine Partien liest aus dem Warehouse (ein Datenweg) | L1, L2 | L | ⬜ (Befund 22.12.2026: zwei Wege, nur Insights-Reiter „Repertoire“ liest noch direkt aus dem chess.com-Cache; aufgeteilt in P11a–c) |
-| P11a | Warehouse-Endpunkt für Partien im bisherigen `RawGame`-Format (Züge aus `fact_move`, `rep_exit_*` → `left_repertoire_at`), mit ETag; Tests vergleichen mit `chesscom_cache.games` | L1 | M | ⬜ |
+| P11a | Warehouse-Endpunkt für Partien im bisherigen `RawGame`-Format (Züge aus `fact_move`, `rep_exit_*` → `left_repertoire_at`), mit ETag; Tests vergleichen mit `chesscom_cache.games` | L1 | M | 🟡 auf `feature/p11a-warehouse-partien` |
 | P11b | Repertoire-Reiter (`chesscom-api.ts`, `partien-store.svelte.ts`) auf den Warehouse-Endpunkt und Job-Polling umstellen, ein Sync-Ablauf statt zwei, Oberfläche unverändert (offen für Tom: Fortschritt „Monat x von y“ aus `months_done`/`months_total`) | P11a | M | ⬜ |
 | P11c | Alte Endpunkte `/api/chesscom/{user}/status,sync,games,summary` entfernen; `/analysis` bleibt im Dateispeicher; Tests anpassen | P11b | S | ⬜ |
 | P12 | ⚠ Spike: Engine-Durchsatz und Kosten (WASM über Node gegen natives Stockfish) | – | S | ✅ (Bericht `docs/spikes/p12-engine.md`) |
