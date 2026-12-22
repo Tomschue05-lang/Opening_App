@@ -4,28 +4,42 @@
 from __future__ import annotations
 
 import json
+import os
 import threading
 from collections import OrderedDict
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from pathlib import Path
 from typing import Any
 
 from .content import Issue, load_all
 
 
+def _files(folder: str | Path) -> Iterator[os.DirEntry]:
+    """Alle Dateien unter ``folder``. ``scandir`` statt ``rglob``: Das läuft bei jedem API-Aufruf über rund 700 Dateien
+    und dauert so knapp 3 statt 11 ms."""
+    try:
+        with os.scandir(folder) as entries:
+            for e in entries:
+                if e.is_dir(follow_symlinks=False):
+                    yield from _files(e.path)
+                elif e.is_file():
+                    yield e
+    except OSError:  # Ordner fehlt oder verschwindet gerade
+        return
+
+
 def content_signature(content_dir: Path, *extra: Path | None) -> tuple:
     sig = []
     for d in (content_dir, *extra):
-        if d is None or not d.exists():
+        if d is None:
             continue
-        for p in sorted(d.rglob("*")):
+        for e in _files(d):
             try:
-                if p.is_file():
-                    st = p.stat()
-                    sig.append((str(p), st.st_mtime_ns, st.st_size))
+                st = e.stat()
             except OSError:
                 continue
-    return tuple(sig)
+            sig.append((e.path, st.st_mtime_ns, st.st_size))
+    return tuple(sorted(sig))
 
 
 MAX_RESPONSES = 256  # O3: höchstens so viele fertige Antworten im Speicher (LRU)
