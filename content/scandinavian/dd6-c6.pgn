@@ -1,0 +1,26 @@
+[Event "Skandinavisch mit Schwarz: 3...Dd6 5...c6"]
+[Result "*"]
+
+1. e4
+1... d5 { [%cal Gd5e4] [%hint Der d-Bauer zwei Felder.] }
+2. exd5
+2... Qxd5 { [%hint Nimm mit der Dame zurück.] }
+3. Nc3
+3... Qd6 { [%hint Zieh die Dame nach d6.] }
+4. d4
+4... Nf6 { [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
+5. Nf3
+5... c6 { Stützt d5 und macht Platz für die Dame. [%cal Gc6d5] [%hint Spiel den c-Bauern ein Feld.] }
+6. Ne5
+6... Nbd7 { Tausch den Eindringling. [%cal Gd7e5] [%hint Greif den Springer e5 an.] }
+7. Nc4
+7... Qc7 { Dame weicht aus. [%hint Zieh die Dame nach c7.] }
+8. Qf3
+8... Nb6 { Der Springer greift Sc4 an. [%hint Spring nach b6.] }
+9. Bf4
+9... Qd7 { Stell die Dame in Sicherheit. [%hint Zieh die Dame nach d7.] }
+10. Nxb6
+10... axb6 { Offene a-Linie für den Turm. [%hint Nimm den Springer mit dem a-Bauern.] }
+11. O-O-O
+11... e6 { [%csl Ye6] [%hint Stütze d5 mit dem e-Bauern.] }
+*
