@@ -148,7 +148,7 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | P12 | ⚠ Spike: Engine-Durchsatz und Kosten (WASM über Node gegen natives Stockfish) | – | S | ✅ (Bericht `docs/spikes/p12-engine.md`) |
 | P13 | Admin-CLI und Widerspruch Dritter (Sperrliste von Plattform-Namen) | M1 | S | ⬜ |
 | **Q** | **Ideen zu den Insights (Vorschläge, noch nicht entschieden)** | | | |
-| Q1 | Eigener Eröffnungsbaum aus den eigenen Partien mit Score je Zug | L3 | M | 🟡 auf `feature/q1-tipps-a` … `-d` (alle eigenen Züge mit Tipp) |
+| Q1 | Eigener Eröffnungsbaum aus den eigenen Partien mit Score je Zug | L3 | M | ⬜ |
 | Q2 | Repertoire-Lücken aus dem Warehouse direkt als Übungslinie | L3, I6 | S | ⬜ |
 | N4 | Konsolenfehler beim Seitenwechsel beheben: „Unexpected duplicate view-transition-name: page“ und „Transition was aborted … Snapshot capture failed“ (z. B. Start → #/o/london), gefunden beim Prüflauf am 22.12.2026 | N2 | S | 🟡 auf `feature/n4-view-transition` |
 | Q3 | Kennzahlen über die Zeit (Monatsverlauf) | L3–L8 | S | ⬜ |
@@ -1155,6 +1155,6 @@ Gefunden beim Zusammenführen von M2, P4, P7, P9, N3, L9 und beim Abschluss von 
 | N3d | Menü-Button unter 760 px kürzt „Openings“ zu „Ope…“; Beschriftung muss vollständig passen | N3b | S | ✅ (21.12.2026; unter 600 px Streak und Hilfe im Menü-Panel; gemessen 320–600 px ohne Überlauf) |
 | K7b | Deploy-Vorlage `docs/betrieb/k7-deploy-vorlage.md` und `docs/CYBERSECURITY_FINDINGS.md` an „kein Login, nur lokal“ anpassen (beschreiben noch Server-Modus, Secret und Login-Empfehlungen) | M7 | S | ⬜ |
 | M8 | Prüfen, ob `linked_accounts` und `users.deleted_at` noch gebraucht werden (App-Code nutzt `linked_accounts` nicht, nur Tests); sonst per Migration entfernen | M7 | S | 🟡 auf `feature/m8-nutzermodell-rest` (beides ungenutzt, Migration 0004 entfernt es) |
-| Q1 | Inhalte-Nacharbeit der 35 neuen Openings (22.12.2026): einheitliche oder fehlende Tipps individuell schreiben (u. a. Philidor, Smith-Morra, Closed Sicilian, English, Modern, Alekhine), späte Züge gegen Theorie prüfen | Inhalte | M | 🟡 auf `feature/q1-tipps-a` … `-d` (alle eigenen Züge mit Tipp) |
-| Q2 | Linienauswahl gegen die Lichess-Online-Datenbank (Elo 1600–2000) prüfen: der Explorer verlangt seit Dezember 2026 ein Token; `LICHESS_TOKEN` setzen, `uv run trainer stats` neu laufen lassen, seltene Linien streichen und häufige ergänzen | Q1 | S | ⬜ (Token von Tom nötig) |
+| R1 | Inhalte-Nacharbeit der 35 neuen Openings (22.12.2026): einheitliche oder fehlende Tipps individuell schreiben (u. a. Philidor, Smith-Morra, Closed Sicilian, English, Modern, Alekhine), späte Züge gegen Theorie prüfen | Inhalte | M | 🟡 auf `feature/q1-tipps-a` … `-d` (alle eigenen Züge mit Tipp) |
+| R2 | Linienauswahl gegen die Lichess-Online-Datenbank (Elo 1600–2000) prüfen: der Explorer verlangt seit Dezember 2026 ein Token; `LICHESS_TOKEN` setzen, `uv run trainer stats` neu laufen lassen, seltene Linien streichen und häufige ergänzen | R1 | S | ⬜ (Token von Tom nötig) |
 | O10 | Unbekannte `/api`-Pfade lieferten 200 mit der Oberfläche (SPA-Fallback), jetzt 404 als JSON | M7 | S | 🟡 auf `feature/o10-api-404` |
