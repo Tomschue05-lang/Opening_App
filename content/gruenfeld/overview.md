@@ -1,0 +1,29 @@
+> Du gibst Weiß das große Zentrum und greifst es dann von der Seite an: mit ...c5 und dem Läufer auf g7.
+
+## Die Idee
+Die Grünfeld-Verteidigung lässt Weiß Bauern auf d4 und e4 aufbauen. Du greifst sie mit ...d5, ...c5 und Läufer g7 an. Sie ist scharf, aktiv und passt zu Spielern, die Gegenspiel suchen.
+
+```brett
+züge: 1.d4 Nf6 2.c4 g6 3.Nc3 d5 4.cxd5 Nxd5 5.e4 Nxc3 6.bxc3 Bg7
+pfeile: [%cal Gg7c3] [%csl Yd4]
+seite: schwarz
+text: Abtauschvariante: Weiß hat ein großes Zentrum, dein Läufer zielt auf c3.
+```
+
+## Bauernhebel
+- **...c5**: der wichtigste Hebel gegen d4.
+- **...e5**: seltener, gegen ein schwaches Zentrum.
+- **...dxc4**: in der russischen Variante nimmt es Druck von d5.
+
+## Wichtige Felder
+- **d4**: das Ziel deiner Figuren.
+- **c3**: der Punkt, auf den der Läufer g7 zielt.
+- **g4**: Platz für den Läufer, der den Sf3 fesselt.
+
+## Stärken
+- Aktives Spiel gegen das weiße Zentrum.
+- Viele Möglichkeiten, Materialvorteil zu gewinnen.
+
+## Schwächen
+- Viel Theorie in der Abtauschvariante.
+- Weiß hat lange Zeit mehr Raum.
