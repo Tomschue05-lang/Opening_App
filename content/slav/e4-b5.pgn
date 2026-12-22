@@ -1,0 +1,24 @@
+[Event "Slav Defense: 4.Sf3 dxc4 5.e4 b5"]
+[Result "*"]
+
+1. d4
+d5 { Besetzt das Zentrum und stoppt e2-e4. [%hint Besetze das Zentrum mit einem Bauern.] }
+2. c4
+c6 { Stützt d5, der Läufer c8 bleibt frei. [%hint Stütze das Zentrum und gib der Dame Raum.] }
+3. Nf3
+Nf6 { Der Springer deckt d5 und bewacht e4. [%hint Entwickle den Königsspringer zum Zentrum.] }
+4. Nc3
+dxc4 { Nimm den Bauern, du kannst ihn mit ...b5 halten. [%hint Schlag den Bauern am Rand des Zentrums.] }
+5. e4 { Weiß opfert c4 für ein breites Zentrum. }
+5... b5 { Halte den Bauern, c6 stützt b5. [%cal Gb5c4] [%hint Stütze deinen Bauern c4.] }
+6. e5
+Nd5 { Der Springer besetzt das starke Feld d5. [%hint Wohin kann der angegriffene Springer in die Mitte?] }
+7. a4
+e6 { Stützt den Springer d5. [%cal Ge6d5] [%hint Sichere deinen Springer in der Mitte.] }
+8. axb5
+Nxc3 { Erst tauschen, damit b5 sicher bleibt. [%hint Schlag zuerst den Angreifer von b5 ab.] }
+9. bxc3
+cxb5 { Ein Bauer mehr: a7, b5 und c4 stehen dort nur gegen c3. [%csl Ga7,Gb5,Gc4,Rc3] [%hint Hol den Bauern b5 zurück.] }
+10. Ng5
+Bb7 { Der Läufer zielt auf g2 und will nach d5. [%cal Gb7g2] [%hint Bring den Läufer auf die lange Diagonale.] }
+*

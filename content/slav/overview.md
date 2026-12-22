@@ -22,26 +22,28 @@ seite: schwarz
 text: Moskau: ...g5 und ...b5 festigen den Mehrbauern.
 ```
 
+## Wenn Weiß vom Buch abweicht
+- **4.Lg5** (nach 3.Sc3): ...Se4. Danach suchst du das Schach ...Da5+.
+- **4.Lf4** (nach 3.Sc3): ...dxc4 und den Bauern mit ...b5 halten.
+- **Db3**: Prüfe, ob b7 gedeckt ist, und ob d4 noch Schutz hat.
+- **3.Sf3 Sf6 4.Sc3**: Erst ...dxc4, dann ...Lf5. Sofortiges ...Lg4 lädt Se5 ein.
+
+## Plan im Mittelspiel
+- **e4 bremsen:** ...Lf5 und ...Sf6 schauen auf e4, ...Lb4 fesselt den Sc3.
+- **b4 nutzen:** Nach a2-a4 und dem Tausch des c-Bauern kann kein weißer Bauer mehr b4 angreifen. Dort steht dein Läufer oder Springer sicher.
+- **Dann befreien:** Rochade, ...Sbd7, und erst danach ...c5 oder ...e5 gegen d4.
+- **Nach 3.cxd5 cxd5:** ...Sc6, Damenläufer heraus, ...e6 und ein Turm auf die offene c-Linie.
+
 ## Wichtige Felder
 - **d5**: das Zentrum, gestützt von c6.
-- **c4**: der Bauer, den du hältst (...b5) oder zurückgibst.
-- **e4**: das Feld, das Weiß mit e4 erobern will.
+- **c4**: Nimmst du dort, holt Weiß den Bauern meist zurück. Dein Gewinn ist die Zeit für ...Lf5.
 - **e5**: dein Befreiungsfeld.
 
 ## Stärken
-- Sehr solide: wenig Schwächen, der Läufer c8 bleibt aktiv.
-- Viele Wege: ruhig (Slawisch) oder scharf (Halbslawisch).
-- Gute Praxis: Gegen jede Aufstellung gibt es einen klaren Plan.
-
-## Schwächen
-- Die Theorie ist lang, vor allem im Halbslawischen.
-- Weiß hat oft etwas mehr Raum.
-- Scharfe Linien (Botwinnik) verlangen genaues Wissen.
-
-## Langfristige Chancen
-- Mit ...c5 und ...e5 hast du später aktives Spiel.
-- Ein gesundes Zentrum, gute Endspiele.
+- Solide: wenig Schwächen, gute Endspiele, der Läufer c8 bleibt aktiv.
+- Du hast die Wahl: ruhig (Slawisch) oder scharf (Halbslawisch).
 
 ## Risiken
-- Spiele ...dxc4 nur, wenn du den Bauern auch halten kannst.
-- In Moskau und Botwinnik: kein Zug auslassen.
+- Weiß hat oft etwas mehr Raum. Ohne ...c5 oder ...e5 stehst du passiv.
+- Halten mit ...b5 geht gut nach 5.e3 oder 5.e4, aber nicht nach 5.a4.
+- Moskau und Botwinnik sind scharf: Spiel sie erst, wenn du die Linien kennst.
