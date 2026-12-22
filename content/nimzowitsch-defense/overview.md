@@ -1,0 +1,36 @@
+> Erst ...Sc6, dann Bauern: Du greifst das Zentrum mit Figuren an und lässt Weiß die Struktur wählen.
+
+## Die Idee
+Die Nimzowitsch-Verteidigung beginnt mit 1.e4 Sc6. Du entwickelst sofort und zielst auf d4 und e5. Je nach Aufbau von Weiß landest du in einer Skandinavischen, einer Philidor-ähnlichen oder einer Schottischen Struktur.
+
+```brett
+züge: 1.e4 Nc6 2.Nf3 d6 3.d4 Nf6 4.Nc3 Bg4
+pfeile: [%cal Gg4f3,Gc6d4] [%csl Yd4]
+seite: schwarz
+text: Williams-Variante: Der Läufer fesselt den Sf3, der Sc6 drückt auf d4.
+```
+
+## Bauernhebel
+- **...d5**: gegen e4, wie in der Skandinavischen.
+- **...e5**: gegen d4, Kennedy-Variante.
+- **...f6**: gegen die Spitze e5 im Vorstoß.
+
+```brett
+züge: 1.e4 Nc6 2.d4 d5 3.e5 Bf5 4.Nf3 e6 5.Be2 Nge7
+pfeile: [%cal Gf7f6,Gc6d4] [%csl Ye5]
+seite: schwarz
+text: Vorstoßvariante: Läufer draußen, dann ...f6 gegen e5.
+```
+
+## Wichtige Felder
+- **d4**: Dein Dauerziel für Springer und Läufer.
+- **e5**: Hier setzt du den Hebel an.
+- **f3 und g4**: Der Läufer fesselt den Sf3.
+
+## Stärken
+- Weiß hat viele Wahlmöglichkeiten und kennt oft keine Theorie.
+- Flexibel: Du kannst in bekannte Strukturen umlenken.
+
+## Schwächen
+- Weiß kann mit 2.d4 d5 3.e5 Raum gewinnen.
+- Der Sc6 blockiert den c-Bauern, ...c6 ist nicht mehr möglich.
