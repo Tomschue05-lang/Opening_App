@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de" data-theme="neon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R3-C · Plakat (Kinetic Typography)</title>
+<link rel="stylesheet" href="shared/lab.css">
+<link rel="stylesheet" href="r3-c.css">
+<script src="shared/hud.js"></script>
+</head>
+<body>
+<div id="app">
+  <div id="bgpat" aria-hidden="true"></div>
+  <div id="ghost" aria-hidden="true"></div>
+
+  <aside id="rail" aria-label="Pfad">
+    <div id="crumbs"></div>
+  </aside>
+
+  <header id="menu">
+    <nav id="filters" aria-label="Filter">
+      <button data-f="all" class="on">Alle<sup></sup></button>
+      <button data-f="white">Weiß<sup></sup></button>
+      <button data-f="black">Schwarz<sup></sup></button>
+      <button data-f="due">Fällig<sup></sup></button>
+      <button data-f="new">Neu<sup></sup></button>
+    </nav>
+    <div class="mr">
+      <button id="back" class="mb">Zurück <kbd>⌫</kbd></button>
+      <button id="sbtn" class="mb" aria-label="Suche öffnen">Suche <kbd>⌘K</kbd></button>
+    </div>
+  </header>
+
+  <main id="view" class="mode-v" aria-label="Eröffnungen">
+    <div id="list"></div>
+    <section id="panel" aria-live="polite">
+      <div class="p-top"><span id="pchap">Die fünf Eröffnungen</span><span id="pidx">01/05</span></div>
+      <div class="p-a">
+      <div class="p-numrow"><span id="pnum" class="p-num">0</span><span id="punit" class="p-unit"></span></div>
+      <div class="p-lbl" id="plbl">Partien</div>
+      </div>
+      <div class="p-b">
+      <button class="p-name" id="pname" title="Opening-Poster öffnen"><span id="pn1"></span><i id="pn2"></i></button>
+      <div class="p-bar" id="pbar"><span id="pbt">Lernstand</span></div>
+      <div class="p-wdb" id="pwdb"><i class="w"><b></b><s>W</s></i><i class="d"><b></b><s>R</s></i><i class="b"><b></b><s>S</s></i></div>
+      </div>
+      <div class="p-bd"><div id="bd" title="Klick: Zugfolge abspielen"></div></div>
+    </section>
+  </main>
+
+  <section id="poster" aria-label="Opening-Poster">
+    <div class="pt-left">
+      <div class="pt-meta" id="ptmeta"></div>
+      <h1 class="pt-name" id="ptname"></h1>
+      <div class="pt-pgn" id="ptpgn"></div>
+    </div>
+    <div class="pt-right">
+      <div class="pt-pctrow"><span class="pt-pct" id="ptpct">0</span><span class="pt-pctu">%</span></div>
+      <div class="pt-lbl" id="ptlbl"></div>
+      <div class="p-wdb" id="ptwdb"><i class="w"><b></b><s>Weiß</s></i><i class="d"><b></b><s>Remis</s></i><i class="b"><b></b><s>Schwarz</s></i></div>
+      <div class="pt-act">
+        <button class="pill hot" data-act="ueben">Üben</button>
+        <button class="pill" data-act="wiederholen">Wiederholen</button>
+        <button class="pill" data-act="ansehen">Ansehen</button>
+        <button class="pill ghostb" id="ptdeeper" hidden>Tiefer</button>
+      </div>
+      <div class="pt-bdw"><div id="pbd" title="Klick: abspielen"></div></div>
+    </div>
+  </section>
+
+  <footer id="bar">
+    <div class="bar-ticks" id="ticks" aria-hidden="true"></div>
+    <div class="bar-hint" id="hint"><span>↑↓ Rad</span><span>Enter wählen</span><span>1–9 direkt</span><span>O Poster</span><span>/ Suche</span></div>
+  </footer>
+
+  <div id="search" hidden role="dialog" aria-label="Suche">
+    <div class="s-top"><span class="s-k">Suche</span><button id="sx" class="mb">Schließen <kbd>Esc</kbd></button></div>
+    <input id="sq" type="text" placeholder="Opening tippen" autocomplete="off" spellcheck="false" aria-label="Opening suchen">
+    <ol id="sres"></ol>
+    <div class="s-foot" id="sfoot"></div>
+  </div>
+
+  <div id="flood" hidden aria-hidden="true"><span class="fw" id="fw"></span></div>
+</div>
+<script type="module" src="r3-c.js"></script>
+</body>
+</html>
