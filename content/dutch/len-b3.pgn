@@ -1,0 +1,14 @@
+[Event "Dutch: Leningrad 7.b3"]
+[Result "*"]
+
+1. d4 f5 { [%hint Spiel den f-Bauern zwei Felder.] }
+2. g3 Nf6 { [%hint Entwickle den Königsspringer.] }
+3. Bg2 g6 { Leningrad. [%hint Bereite den Fianchetto vor.] }
+4. Nf3 Bg7 { [%hint Fianchettiere den Läufer.] }
+5. O-O O-O { [%hint Rochiere.] }
+6. c4 d6 { [%hint Spiel den d-Bauern ein Feld.] }
+7. b3 Qe8 { Die Dame stützt ...e5 und ...Sc6. [%cal Gd8e8] [%hint Zieh die Dame nach e8.] }
+8. Bb2 Na6 { Springer nach c7, dann ...e5. [%cal Ga6c7] [%hint Entwickle den Springer an den Rand.] }
+9. Nc3 Nc5 { Aktiver Springer, Weiß kann ihn nicht vertreiben. [%csl Gc5] [%hint Besetze c5.] }
+10. Qd2 a5 { Sichert c5, dann ...c6 oder ...e5. [%cal Ga5b4] [%hint Stütze c5 mit dem a-Bauern.] }
+*

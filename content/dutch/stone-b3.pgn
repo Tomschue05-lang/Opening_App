@@ -1,0 +1,13 @@
+[Event "Dutch: Stonewall 6.b3"]
+[Result "*"]
+
+1. d4 f5 { [%hint Spiel den f-Bauern zwei Felder.] }
+2. g3 Nf6 { [%hint Entwickle den Königsspringer.] }
+3. Bg2 e6 { [%hint Öffne den Läufer f8.] }
+4. Nf3 d5 { Stonewall-Mauer. [%hint Spiel den d-Bauern zwei Felder.] }
+5. O-O Bd6 { [%hint Entwickle den Läufer aktiv.] }
+6. b3 O-O { [%hint Rochiere.] }
+7. Bb2 c6 { Stützt d5, dann ...Se4. [%cal Gf6e4] [%hint Stütze d5 mit dem c-Bauern.] }
+8. Ne5 Nbd7 { Tausch den starken Springer auf e5 ab. [%cal Gd7e5] [%hint Greif den Springer an.] }
+9. Nd2 Qe8 { Dame nach e8, später ...Dh5. [%cal Gd8e8] [%hint Zieh die Dame nach e8.] }
+*
