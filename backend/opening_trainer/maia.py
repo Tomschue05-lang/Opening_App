@@ -21,7 +21,9 @@ Erkenntnisse aus dem Spike (ANFORDERUNGEN 7.1):
 from __future__ import annotations
 
 import contextlib
+import hashlib
 import importlib.util
+import logging
 import os
 import random
 import sys
@@ -50,6 +52,21 @@ MODEL_DIR_ENV = "OPENING_TRAINER_MAIA_DIR"
 #: ``rapid`` (Standard) oder ``blitz``.
 MODEL_TYPE_ENV = "OPENING_TRAINER_MAIA_TYPE"
 
+#: Überschreibt die erwartete SHA-256 der Gewichtsdatei (z. B. nach einem Modell-Update).
+SHA256_ENV = "OPENING_TRAINER_MAIA_SHA256"
+
+#: Erwartete SHA-256 der Gewichtsdateien je Modelltyp. Die Dateien sind Pickles (torch.load):
+#: Eine manipulierte Datei könnte beim Laden beliebigen Code ausführen, deshalb wird vor dem
+#: Laden geprüft. Der Wert für ``rapid`` stammt aus der von maia2 heruntergeladenen
+#: ``rapid_model.pt`` (279704570 Byte, Stand 12.4.2024), nicht aus einer offiziellen Quelle
+#: (es gibt keine veröffentlichte Prüfsumme). Für ``blitz`` ist keiner hinterlegt: dort
+#: muss ``OPENING_TRAINER_MAIA_SHA256`` gesetzt sein, sonst wird nicht geladen.
+EXPECTED_SHA256: dict[str, str] = {
+    "rapid": "65aae8465eed5e65df66a24ea7370715579f9e5435098d06fe18bdb1e267e997",
+}
+
+log = logging.getLogger(__name__)
+
 #: Rohe Vorhersage: (fen, elo der Seite am Zug, elo des Gegners) -> ({uci: p}, Gewinnchance Weiß)
 RawPredictor = Callable[[str, int, int], "tuple[dict[str, float], float]"]
 
@@ -57,6 +74,65 @@ RawPredictor = Callable[[str, int, int], "tuple[dict[str, float], float]"]
 def model_dir() -> Path:
     env = os.environ.get(MODEL_DIR_ENV)
     return Path(env) if env else Path.home() / ".cache" / "opening-trainer" / "maia2"
+
+
+def expected_sha256(mtype: str) -> str | None:
+    """Erwartete Prüfsumme (Umgebungsvariable vor Konstante), kleingeschrieben."""
+    env = os.environ.get(SHA256_ENV, "").strip().lower()
+    return env or EXPECTED_SHA256.get(mtype)
+
+
+def file_sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def verify_weights(path: Path, mtype: str | None = None) -> None:
+    """Wirft RuntimeError, wenn die SHA-256 der Gewichtsdatei nicht stimmt (vor dem Laden)."""
+    mtype = mtype or model_type()
+    expected = expected_sha256(mtype)
+    if not expected:
+        msg = (
+            f"Keine Prüfsumme für das Maia-Modell '{mtype}' hinterlegt; "
+            f"Laden verweigert. {SHA256_ENV} setzen, um eine zu erlauben."
+        )
+        log.error(msg)
+        raise RuntimeError(msg)
+    actual = file_sha256(Path(path))
+    if actual != expected:
+        msg = (
+            f"Maia-Gewichte {Path(path).name} haben die falsche SHA-256 "
+            f"({actual}, erwartet {expected}); Datei wird nicht geladen."
+        )
+        log.error(msg)
+        raise RuntimeError(msg)
+
+
+@contextlib.contextmanager
+def _verified_torch_load(torch_module):
+    """Prüft jede per ``torch.load`` geladene Datei vor dem Entpickeln.
+
+    maia2 lädt die Gewichte intern mit ``torch.load`` (Pickle, ``weights_only`` lässt sich
+    von außen nicht setzen und würde das Konfigurationsobjekt im Checkpoint ablehnen).
+    Der Wrapper greift auch direkt nach dem Download. Läuft unter dem Engine-Lock.
+    """
+    original = torch_module.load
+
+    def checked(f, *args, **kwargs):
+        if isinstance(f, str | os.PathLike):
+            verify_weights(Path(f))
+        else:
+            raise RuntimeError("Maia-Gewichte ohne Dateipfad werden nicht geladen.")
+        return original(f, *args, **kwargs)
+
+    torch_module.load = checked
+    try:
+        yield
+    finally:
+        torch_module.load = original
 
 
 def model_type() -> str:
@@ -159,7 +235,8 @@ def _load_predictor() -> RawPredictor:
         torch.set_num_threads(max(1, min(4, os.cpu_count() or 1)))
         d = model_dir()
         d.mkdir(parents=True, exist_ok=True)
-        m = model.from_pretrained(type=model_type(), device="cpu", save_root=str(d))
+        with _verified_torch_load(torch):
+            m = model.from_pretrained(type=model_type(), device="cpu", save_root=str(d))
         prepared = inference.prepare()
 
     def predict(fen: str, elo_self: int, elo_oppo: int) -> tuple[dict[str, float], float]:
