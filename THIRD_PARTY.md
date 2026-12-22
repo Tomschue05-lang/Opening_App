@@ -8,8 +8,11 @@ Der Opening-Trainer selbst steht unter GPLv3 (siehe [LICENSE](LICENSE)). Mitgeli
 | chessground (`@lichess-org/chessground`) | Brett | GPLv3 | https://github.com/lichess-org/chessground |
 | chess.js | Zugregeln im Frontend | BSD-2-Clause | https://github.com/jhlywa/chess.js |
 | Figurensatz „staunty“ (`frontend/src/assets/pieces/staunty/`) | Figuren | CC BY-NC-SA 4.0 (Urheber sadsnake1; nur nicht kommerziell, Share-Alike, unverändert übernommen) | https://github.com/lichess-org/lila/tree/master/public/piece/staunty |
+| Figurensatz „staunty“, umgefärbt (`frontend/src/assets/pieces/staunty-neon/`) | Figuren im Design „Neon“ | CC BY-NC-SA 4.0 (wie das Original; bearbeitet: nur Farben) | https://github.com/lichess-org/lila/tree/master/public/piece/staunty |
 | Inter (`@fontsource-variable/inter`) | Schrift | SIL OFL 1.1 | https://rsms.me/inter/ |
 | Bricolage Grotesque (`@fontsource-variable/bricolage-grotesque`) | Überschriften | SIL OFL 1.1 | https://github.com/ateliertriay/bricolage |
+| Schibsted Grotesk (`@fontsource-variable/schibsted-grotesk`) | Schrift im Design „Modern“ | SIL OFL 1.1 | https://github.com/schibsted/schibsted-grotesk |
+| Oxanium (`@fontsource-variable/oxanium`) | Schrift im Design „Neon“ | SIL OFL 1.1 | https://github.com/sevmeyer/oxanium |
 | Eröffnungsdaten `data/openings/*.tsv` (lichess chess-openings) | Namen der Eröffnungen, `trainer book --update` | CC0 | https://github.com/lichess-org/chess-openings |
 | Maia-2 (`maia2`, optionales Extra) | Gegner „Gegen Maia“, wird nicht mitgeliefert | MIT | https://github.com/CSSLab/maia2 |
 | python-chess (`chess`) | Backend | GPLv3+ | https://github.com/niklasf/python-chess |

@@ -1,5 +1,9 @@
 <script lang="ts">
-  import { api, toApiError, type ApiError, type OpeningOverview } from '../lib/api';
+  // Alle Openings als Liste mit Lernstand (#/liste), die Alternative zum Baum.
+  import { toApiError, type ApiError, type OpeningOverview } from '../lib/api';
+  import { loadOverview, peekOverview } from '../lib/opening-cache';
+  import { shortName } from '../lib/repertoire-tree';
+  import { SIDES, treeView, VIEWS } from '../lib/tree-view.svelte';
   import ErrorNotice from '../components/ErrorNotice.svelte';
   import { progress } from '../lib/progress.svelte';
   import { matches } from '../lib/motion';
@@ -9,26 +13,22 @@
   import PerfectMark from '../components/PerfectMark.svelte';
   import SideDot from '../components/SideDot.svelte';
 
-  let openings = $state<OpeningOverview[]>([]);
-  let loading = $state(true);
+  const known = peekOverview();
+  let openings = $state.raw<OpeningOverview[]>(known?.openings ?? []);
+  let loading = $state(!known);
   let query = $state('');
-  let side = $state<'all' | 'w' | 'b'>('all');
-  let errors = $state<string[]>([]);
+  const side = $derived(treeView.side);
   let failed = $state<ApiError | null>(null);
 
   function load() {
     failed = null;
     loading = true;
-    api
-      .openings()
-      .then((r) => {
-        openings = r.openings;
-        errors = r.errors;
-      })
+    loadOverview()
+      .then((r) => (openings = r.openings))
       .catch((e) => (failed = toApiError(e)))
       .finally(() => (loading = false));
   }
-  load();
+  if (!known) load();
 
   const sideName = (s: string) => (s === 'w' ? 'Weiß' : 'Schwarz');
 
@@ -40,37 +40,17 @@
         matches(query, o.name, o.description, o.parent_name, sideName(o.side), ...o.groups.map((g) => g.name)),
     ),
   );
-  // Kartentitel: bei „Caro-Kann Defense: Alien Gambit“ nur den Teil nach dem Doppelpunkt zeigen (voller Name im Tooltip)
-  const shortName = (name: string) => {
-    const i = name.indexOf(':');
-    return i > 0 && name.slice(i + 1).trim() ? name.slice(i + 1).trim() : name;
-  };
 </script>
 
 <div class="home">
   {#if failed}
     <ErrorNotice text={failed.message} hint={failed.kind === 'offline' ? 'Starte ihn mit „uv run trainer“.' : ''} onretry={load} />
   {/if}
-  {#if errors.length}
-    <details class="fb bad">
-      <summary>{errors.length} Fehler in den Inhalten</summary>
-      <ul>
-        {#each errors as e, ei (ei)}<li>{e}</li>{/each}
-      </ul>
-    </details>
-  {/if}
 
   <div class="tools">
     <SearchBar bind:value={query} placeholder="Openings suchen …" label="Openings suchen" />
-    <PillTabs
-      label="Seite"
-      bind:value={side}
-      options={[
-        { value: 'all', label: 'Alle' },
-        { value: 'w', label: 'Weiß' },
-        { value: 'b', label: 'Schwarz' },
-      ]}
-    />
+    <PillTabs label="Seite" options={SIDES} bind:value={treeView.side} />
+    <PillTabs nav label="Ansicht" value="list" options={[...VIEWS]} />
   </div>
 
   <div class="grid">
@@ -93,9 +73,6 @@
           <span class="count num" class:zero={t.kind === 'new'}>
             {#if t.mastered}<PerfectMark label="{t.mastered} gemeistert" />{/if}{t.solved}/{t.total}
           </span>
-          {#if t.stale}
-            <span class="st stale">auffrischen</span>
-          {/if}
         </div>
         <div class="bar" role="presentation"><i style:width="{t.pct}%"></i></div>
       </a>
@@ -138,6 +115,9 @@
     }
   }
 
+  .tools :global(.search) {
+    margin-right: auto;
+  }
   .tools {
     display: flex;
     align-items: center;
@@ -249,13 +229,6 @@
   .count.zero {
     color: var(--mute);
     font-weight: 400;
-  }
-  .st {
-    white-space: nowrap;
-    font-weight: 600;
-  }
-  .st.stale {
-    color: var(--warn);
   }
   .bar {
     height: var(--s-1);

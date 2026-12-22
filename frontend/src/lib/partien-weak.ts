@@ -16,7 +16,7 @@ export function bookable(g: ChesscomGame, now: Date = new Date()): boolean {
 }
 
 /**
- * Bucht die Abweichungen als Schwachstelle (Halbzug 0-basiert wie im Training) und setzt die Variation auf „fällig heute“.
+ * Bucht die Abweichungen als Schwachstelle (Halbzug 0-basiert wie im Training).
  * `known(opening, variation)` sagt, ob es die Variation gibt. Verändert den Store; gibt die neu gebuchten Partien zurück.
  */
 export function bookPartienWeak(
@@ -36,7 +36,6 @@ export function bookPartienWeak(
     const rec = (store.variations[`${opening}/${variation}`] ??= newRecord());
     const ply = g.left_repertoire_at!.ply - 1;
     rec.weak[ply] = { n: (rec.weak[ply]?.n ?? 0) + 1, last: day };
-    if (!rec.due || rec.due > day) rec.due = day;
     seen.add(g.id);
     store.bookedGames.push(g.id);
     booked++;
@@ -45,7 +44,7 @@ export function bookPartienWeak(
   return booked;
 }
 
-/** Wie viele der Partien (letzte 30 Tage) sind als Stelle in „Wiederholen“ gebucht. */
+/** Wie viele der Partien (letzte 30 Tage) sind als Schwachstelle gebucht. */
 export function bookedCount(store: Store, games: ChesscomGame[], now: Date = new Date()): number {
   const seen = new Set(store.bookedGames);
   return games.filter((g) => seen.has(g.id) && bookable(g, now)).length;

@@ -45,6 +45,8 @@ export interface Variation {
   quiz?: string;
   /** eigene Linie aus „Meine Partien“ (I6): lokal gespeichert, löschbar */
   custom?: boolean;
+  /** Buchname der tiefsten benannten Stellung auf dem Weg (englisch), leer ohne eigenen Namen */
+  book_name?: string;
 }
 
 interface Group {
@@ -62,6 +64,10 @@ export interface OpeningOverview {
   variation_count: number;
   /** Stellung nach den gemeinsamen ersten Zügen (für das Mini-Brett), leer ohne Variationen */
   fen?: string;
+  /** Züge bis zu dieser Stellung: Platz des Openings im Repertoire-Baum */
+  line: { san: string; uci: string }[];
+  /** alle Variationen, für die Suche */
+  titles: Pick<Variation, 'id' | 'title' | 'book_name'>[];
   groups: Group[];
   /** Unter-Opening: ID und Name des Eltern-Openings (sonst leer) */
   parent: string;
@@ -211,6 +217,13 @@ async function get<T>(url: string): Promise<T> {
   return (await apiFetch(url)).json();
 }
 
+/** Alle Openings in Kurzform; `names`: Buchnamen der Stellungen auf dem Weg dorthin, Schlüssel „e4 e5 Nf3“ */
+export interface OverviewData {
+  openings: OpeningOverview[];
+  names: Record<string, string>;
+  errors: string[];
+}
+
 export interface About {
   version: string | null;
   commit: string | null;
@@ -220,7 +233,7 @@ export interface About {
 
 export const api = {
   about: (): Promise<About> => fetch('/api/about').then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))),
-  openings: () => get<{ openings: OpeningOverview[]; errors: string[] }>('/api/openings'),
+  openings: () => get<OverviewData>('/api/openings'),
   opening: (id: string) => get<Opening>(`/api/openings/${encodeURIComponent(id)}`),
   /** Gemischter Modus: ein Opening, mehrere Openings oder einzelne Variationen (`opening/variation`); ohne Angabe alles. */
   mixed: (opening?: string, openings?: string[], variations?: string[]) => {

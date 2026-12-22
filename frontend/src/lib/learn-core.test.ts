@@ -11,7 +11,7 @@ import {
   shuffle,
   remainingToday,
 } from './learn-core';
-import { defaultStore, recordRun, dueVariations, today } from './progress-core';
+import { defaultStore, recordRun } from './progress-core';
 
 const NOW = new Date(2026, 11, 20, 10, 0);
 const opening = {
@@ -76,19 +76,6 @@ describe('learn-core', () => {
     expect(progressOf(ses)).toEqual({ phase: 'recap', n: 1, total: 3 });
     while (currentStep(ses)) advanceStep(ses);
     expect(progressOf(ses)).toBeNull();
-  });
-
-  it('Üben stellt auf Stufe 1 (morgen fällig), die Abschluss-Runde ändert nichts daran', () => {
-    const s = defaultStore();
-    recordRun(s, 'pirc/a1', clean, NOW);
-    expect(s.variations['pirc/a1'].step).toBe(1);
-    const due = s.variations['pirc/a1'].due;
-    expect(due).toBe(today(new Date(2026, 11, 21)));
-    recordRun(s, 'pirc/a1', { ...clean, mode: 'recap' }, NOW);
-    expect(s.variations['pirc/a1'].step).toBe(1);
-    expect(s.variations['pirc/a1'].due).toBe(due);
-    expect(dueVariations(s, NOW)).toEqual([]);
-    expect(dueVariations(s, new Date(2026, 11, 21))).toEqual(['pirc/a1']);
   });
 });
 

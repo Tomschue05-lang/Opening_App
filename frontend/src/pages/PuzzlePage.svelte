@@ -16,6 +16,7 @@
   import SideCard from '../components/SideCard.svelte';
   import { api, toApiError, type ApiError, type OpeningOverview, type TreeNode } from '../lib/api';
   import { de, dests, promotionFor, toUci, tryMove, uciMove } from '../lib/chess';
+  import { loadOverview } from '../lib/opening-cache';
   import { progress, save } from '../lib/progress.svelte';
   import { today } from '../lib/progress-core';
   import {
@@ -55,7 +56,7 @@
         puzzles = collectPuzzles(await api.mixed(undefined, wanted));
         next();
       } else {
-        const r = await api.openings();
+        const r = await loadOverview();
         openings = r.openings;
         const known = new Set(r.openings.filter((o) => o.variation_count > 0).map((o) => o.id));
         selected = (wanted.length ? wanted : [...known]).filter((id) => known.has(id));

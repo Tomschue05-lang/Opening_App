@@ -1,9 +1,19 @@
+from dataclasses import replace
 from pathlib import Path
 
 import chess
 from fastapi.testclient import TestClient
 from opening_trainer.app import create_app
-from opening_trainer.content import Issue, build_tree, check_plan_shapes, load_all, parse_variation_pgn, validate
+from opening_trainer.content import (
+    Issue,
+    Opening,
+    build_tree,
+    check_plan_shapes,
+    load_all,
+    load_opening,
+    parse_variation_pgn,
+    validate,
+)
 
 CONTENT = Path(__file__).resolve().parents[1] / "content"
 
@@ -189,3 +199,51 @@ def test_mixed_api_has_weights_key_additive():
     client = TestClient(create_app(CONTENT, Path("/nonexistent")))
     r = client.get("/api/mixed").json()
     assert set(r) >= {"trees", "counts", "variations"}
+
+
+def _opening(tmp_path, meta: str, **pgns: str) -> tuple[Opening, list[Issue]]:
+    d = tmp_path / "test"
+    d.mkdir()
+    toml = [f'name = "Test"\nside = "white"\n{meta}\n']
+    for vid, pgn in pgns.items():
+        (d / f"{vid}.pgn").write_text(pgn, encoding="utf-8")
+        toml.append(f'[[variations]]\nid = "{vid}"\nfile = "{vid}.pgn"\ntitle = "{vid}"\n')
+    (d / "opening.toml").write_text("\n".join(toml), encoding="utf-8")
+    issues: list[Issue] = []
+    return load_opening(d, issues), issues
+
+
+def _line(o: Opening) -> list[str]:
+    return [m["san"] for m in o.overview()["line"]]
+
+
+def test_tree_line_is_the_common_start(tmp_path):
+    o, issues = _opening(tmp_path, "", a="1. d4 d5 2. Bf4 Nf6 *", b="1. d4 Nf6 2. Bf4 g6 *")
+    assert not [i for i in issues if i.level == "error"]
+    assert _line(o) == ["d4"]
+    # eigene Linien aus gespielten Partien verschieben das Opening nicht
+    own = replace(o.variations[1], id="eigen", custom=True, moves=parse_variation_pgn("1. e4 c5 *", "x", []))
+    o.variations.append(own)
+    assert _line(o) == ["d4"]
+
+
+def test_tree_position_overrides_the_common_start(tmp_path):
+    o, issues = _opening(tmp_path, 'position = "1.d4 d5 2.Bf4"', a="1. d4 d5 2. Bf4 Nf6 *", b="1. d4 Nf6 2. Bf4 g6 *")
+    assert not [i for i in issues if i.level == "error"]
+    assert _line(o) == ["d4", "d5", "Bf4"]
+    board = chess.Board()
+    for m in o.overview()["line"]:
+        assert board.san(chess.Move.from_uci(m["uci"])) == m["san"]
+        board.push_uci(m["uci"])
+    assert o.overview()["fen"] == board.fen()
+
+
+def test_tree_position_must_match_a_variation(tmp_path):
+    o, issues = _opening(tmp_path, 'position = "1.e4 e5"', a="1. d4 d5 2. Bf4 Nf6 *", b="1. d4 Nf6 2. Bf4 g6 *")
+    assert any("position" in i.message for i in issues if i.level == "error")
+    assert _line(o) == ["d4"]
+
+
+def test_opening_without_variations_has_no_place_in_the_tree(tmp_path):
+    o, _ = _opening(tmp_path, "")
+    assert _line(o) == [] and o.overview()["fen"] == ""

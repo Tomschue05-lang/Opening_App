@@ -38,6 +38,7 @@ name = "Danish Gambit"
 side = "white"                 # Seite des Lernenden: white | black
 description = "Kurzbeschreibung für die Startseite"
 draft = false                  # true = als Entwurf markiert
+# position = "1.d4 d5 2.Bf4"    # optional: Platz im Repertoire-Baum (siehe unten)
 # parent = "sicilian"          # nur bei Unter-Openings: id des Eltern-Openings
 # parent_group = "anti"        # Gruppe des Eltern-Openings, in der es erscheint
 
@@ -82,6 +83,13 @@ Das Feld ist ein kurzer Fragesatz (höchstens ca. 14 Wörter, die Lösung nicht 
 (Pfeile zur **Endstellung**, von einer Figur deiner Seite). Richtig ist ein gezeichneter Pfeil mit gleichem Start- und Zielfeld wie ein
 Lösungspfeil; mehrere Lösungspfeile (`[%cal Gb7b5,Ge7e6]`) sind alle richtig. Nur eindeutige, typische Pläne wählen (Läufer auf die Diagonale,
 Bauernhebel, Springer auf ein Vorpostenfeld). `validate` prüft Frage, Pfeil und Endstellung; das Quiz erscheint nur im normalen Training einer Linie.
+
+### Platz im Repertoire-Baum (`position`)
+
+Im Baum auf der Startseite steht ein Opening dort, wo die gemeinsamen Züge aller seiner Variationen enden (Caro-Kann
+nach 1.e4 c6). Bei Aufbau-Systemen ist das zu früh: Alle Londoner Linien haben nur 1.d4 gemeinsam. Dann legt
+`position = "1.d4 d5 2.Bf4"` die Stellung fest, unter der man das Opening im Baum findet. Mindestens eine Variation muss
+mit diesen Zügen beginnen, sonst meldet `validate` einen Fehler. Auf Training und Statistik hat die Angabe keinen Einfluss.
 
 ## overview.md: die Übersichtsseite
 

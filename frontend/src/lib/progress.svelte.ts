@@ -11,7 +11,6 @@ import {
   isNeverPlayed,
   defaultStore,
   loadStore,
-  isStale,
   latestPlayed,
   recordRun,
   relDay,
@@ -130,7 +129,7 @@ export const starsOf = (opening: string, variation: string) => starsIn(progress,
 /** „Zuletzt geübt“ für eine Variation (`opening/variation`) oder ein ganzes Opening (`opening/`, jüngster Wert); ohne Präfix über alles. */
 export function lastSeen(prefix: string) {
   const iso = prefix.endsWith('/') || !prefix ? latestPlayed(progress, prefix) : progress.variations[prefix]?.lastPlayed;
-  return { text: relDay(iso), stale: isStale(iso), never: !iso };
+  return { text: relDay(iso), never: !iso };
 }
 
 /** Zielpfad für eine Variation: nie geübt, dann zuerst Ansehen. */
