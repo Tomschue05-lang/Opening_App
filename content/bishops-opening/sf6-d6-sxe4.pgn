@@ -1,0 +1,15 @@
+[Event "Läuferspiel: 2...Sf6 3.d4 d6? 4.dxe5 Sxe4 5.Lxf7+"]
+[Result "*"]
+
+1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] } 1... e5 2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
+2... Nf6 3. d4 { Greift sofort e5 an. [%cal Gd4e5] [%hint Greif das Zentrum mit dem d-Bauern an.] }
+3... d6 { Ein Fehler: Du öffnest das Spiel, bevor Schwarz rochiert hat. }
+4. dxe5 { Greift den Sf6 an. [%cal Ge5f6] [%hint Schlag auf e5.] }
+4... Nxe4 { Der Springer steht hier ungedeckt. [%csl Re4] }
+5. Bxf7+ { Der König muss heraus, danach trifft die Dame zwei Ziele. [%cal Gc4f7,Gd1d5] [%hint Hol den König mit einem Läuferopfer heraus.] }
+5... Kxf7 6. Qd5+ { Schach und Angriff auf den Se4. [%cal Gd5f7,Gd5e4] [%hint Gib Schach und greif dabei den Springer an.] }
+6... Ke8 7. Qxe4 { Die Figur ist zurück, und Schwarz darf nicht mehr rochieren. [%hint Hol die Figur zurück.] }
+7... dxe5 8. Nf3 { Greift e5 noch einmal an. [%cal Gf3e5,Ge4e5] [%hint Entwickle mit Angriff auf den e-Bauern.] }
+8... Nc6 9. Nc3 { Alle Figuren heraus, solange der König in der Mitte steht. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
+9... Qd6 10. O-O { Jetzt kommen die Türme auf die d- und e-Linie. [%cal Gf1d1] [%hint Rochiere.] }
+*

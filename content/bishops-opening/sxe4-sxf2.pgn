@@ -1,0 +1,13 @@
+[Event "Läuferspiel: 3.d4 Sxe4 4.dxe5 Sxf2?? 5.Df3 (Falle)"]
+[Result "*"]
+
+1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] } 1... e5 2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
+2... Nf6 3. d4 { Greift sofort e5 an. [%cal Gd4e5] [%hint Greif das Zentrum mit dem d-Bauern an.] }
+3... Nxe4 { Schwarz nimmt den e-Bauern. Er sollte lieber auf d4 schlagen. }
+4. dxe5 { Jetzt droht Dd5 mit Angriff auf e4 und f7. [%cal Gd1d5] [%hint Schlag den Bauern e5.] }
+4... Nxf2 { Ein grober Fehler: Die Gabel auf Dame und Turm sieht stark aus, aber f7 ist offen. [%cal Rf2d1,Rf2h1] }
+5. Qf3 { Droht Matt auf f7. Auf 5.Kxf2 käme ...Dh4+ und holt den Lc4. [%cal Gf3f7,Gf3f2] [%hint Rette die Dame mit einer Mattdrohung.] }
+( 5. Kxf2? { Zu gierig: ...Dh4+ holt den Lc4 zurück. [%cal Rd8h4,Rh4c4] } )
+5... Nxh1 { Schwarz nimmt den Turm und übersieht das Matt. }
+6. Qxf7# { Matt: Der Lc4 deckt die Dame. [%cal Gc4f7] [%hint Setz matt.] }
+*

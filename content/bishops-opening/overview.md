@@ -16,6 +16,23 @@ text: Läufer gegen f7, d3 deckt e4.
 ## Wann Lxf7+ und Sg5 klappen
 Nur wenn danach sofort etwas folgt: eine Gabel (Sg5+ gegen König und Dame) oder ein Damenschach, das eine zweite Figur trifft. Ohne Folge gibst du den Läufer für einen Bauern her. **Sg5** braucht den Lc4 im Rücken und darf nicht einfach geschlagen werden.
 
+## Nach 2...Sf6 3.d4: ein Muster für alles
+1. **Schlag auf e5**, sobald Schwarz nicht auf d4 nimmt. Das greift den Sf6 an oder lässt einen Springer auf e4 ohne Deckung stehen.
+2. **Such die ungedeckte Figur**, meist steht sie auf e4 oder d8.
+3. **Triff zwei Ziele auf einmal**: Lxf7+ holt den König heraus, dann greift Dd5+ König und Springer an.
+
+Siehst du keine Taktik, entwickle weiter: Sf3, 0-0, Te1. Auf der offenen e-Linie steht der schwarze König schlecht.
+
+```brett
+züge: 1.e4 e5 2.Bc4 Nf6 3.d4 Nxe4 4.dxe5 Nc6 5.Bxf7+ Kxf7 6.Qd5+
+pfeile: [%cal Gd5f7,Gd5e4] [%csl Re4]
+text: Das Muster: Dd5+ trifft den König und den ungedeckten Springer.
+```
+
+- **3...exd4**: Sf3, nicht Dxd4, sonst jagt ...Sc6 deine Dame.
+- **3...d5**: dxe5, Damen tauschen, 0-0-0 mit Schach.
+- **3...Sc6**: d5 jagt den Springer. Geht er nach a5, droht nach Ld3 der Fang mit b4.
+
 ## Wenn Schwarz vom Buch abweicht
 - **Frühe Dame** (...Df6, ...Dh4): Entwickeln und f7 bzw. f2 im Auge behalten. Gegen ...Df6 hilft Sf3, gegen ...Dh4 zuerst De2, dann Sf3 mit Tempo.
 - **...h6 oder ...c6**: Zeitverlust. Sf3 und bald d4; nach 2...h6 3.Sf3 Sc6 geht es mit d4 wie im Italienischen weiter.
@@ -25,7 +42,7 @@ Nur wenn danach sofort etwas folgt: eine Gabel (Sg5+ gegen König und Dame) oder
 ## Bauernhebel
 - **d2-d4**: Der zentrale Hebel, schon im 3. Zug als Urusov-Gambit.
 - **f2-f4**: Mit De2 und d3 bereitest du den Königsangriff vor.
-- **c2-c3**: Stützt d4 (der c-Bauer nimmt zurück) und gibt dem Läufer das Rückzugsfeld c2.
+- **c2-c3**: Stützt d4 (der c-Bauer nimmt zurück) und gibt dem Läufer über b3 das Rückzugsfeld c2.
 
 ## Wichtige Felder
 - **f7**: Ziel für Lc4 und später Sg5.

@@ -162,6 +162,78 @@ opponent_ideas = ["...d6 befreit seine Figuren [%cal Rd7d6]"]
 continuation = "9...Kd8 10.Dh5 d6 11.Sf3: Du hast eine Figur mehr."
 
 [[variations]]
+id = "sf6-d5"
+file = "sf6-d5.pgn"
+group = "aktiv"
+title = "3.d4 d5: Damentausch, dann 0-0-0 mit Schach"
+intro = "Schwarz kontert in der Mitte, und du tauschst dich in ein gutes Endspiel."
+[variations.summary]
+why = "Schwarz hat zerrissene Bauern und einen König in der Mitte."
+my_ideas = ["Sd4 greift den Le6 an [%cal Ge2d4]", "Turm h1 auf die e-Linie [%cal Gh1e1]"]
+opponent_ideas = ["...b5 deckt den c-Bauern [%cal Rb7b5]"]
+continuation = "10...Lc5 11.Sd4: Du greifst die schwachen Bauern an."
+
+[[variations]]
+id = "sf6-d6"
+file = "sf6-d6.pgn"
+group = "strafe"
+title = "3.d4 d6? 4.dxe5 dxe5: 5.Lxf7+"
+intro = "Schwarz deckt e5 mit dem d-Bauern und vergisst seine Dame."
+[variations.summary]
+why = "Der König war der einzige Verteidiger der Dame auf d8."
+my_ideas = ["b3 und Lb2 gegen e5 [%cal Gb2b3]", "Kurz rochieren [%cal Ge1g1]"]
+opponent_ideas = ["...Sd4 will Springer tauschen [%cal Rc6d4]"]
+continuation = "10...a5 11.b3: ein Bauer mehr. Auf 5...Ke7 tauschst du mit 6.Dxd8+ die Damen und hast ihn auch."
+
+[[variations]]
+id = "sf6-d6-sxe4"
+file = "sf6-d6-sxe4.pgn"
+group = "strafe"
+title = "3.d4 d6? 4.dxe5 Sxe4: 5.Lxf7+"
+intro = "Der Springer e4 steht ungedeckt, das nutzt du mit einem Schach aus."
+[variations.summary]
+why = "Lxf7+ lohnt sich hier, weil Dd5+ den Springer mit Schach zurückholt."
+my_ideas = ["Td1 jagt die Dame [%cal Gf1d1]", "Lg5 entwickelt [%cal Gc1g5]"]
+opponent_ideas = ["...Le7 und ...Tf8 [%cal Rf8e7]"]
+continuation = "10...Le7 11.Td1: Der schwarze König steht unsicher in der Mitte."
+
+[[variations]]
+id = "sxe4-sc6"
+file = "sxe4-sc6.pgn"
+group = "strafe"
+title = "3.d4 Sxe4 4.dxe5 Sc6? 5.Lxf7+"
+intro = "Schwarz entwickelt, lässt aber den Springer e4 hängen."
+[variations.summary]
+why = "Dd5+ greift König und Springer zugleich an."
+my_ideas = ["Lf4 stützt e5 [%cal Gc1f4]", "Lange Rochade [%cal Ge1c1]"]
+opponent_ideas = ["...d5 löst die Stellung [%cal Rd7d5]"]
+continuation = "10...d5 11.exd6: Du behältst den Mehrbauern."
+
+[[variations]]
+id = "sxe4-sxf2"
+file = "sxe4-sxf2.pgn"
+group = "strafe"
+title = "3.d4 Sxe4 4.dxe5 Sxf2?? 5.Df3 (Falle)"
+intro = "Schwarz gabelt Dame und Turm, aber du drohst Matt."
+[variations.summary]
+why = "Eine Mattdrohung zählt mehr als der Turm."
+my_ideas = ["Dame und Läufer zusammen auf f7 [%csl Gf7]"]
+opponent_ideas = ["Richtig war 4...c6 [%csl Rc6]"]
+continuation = "Auf 5...d5 spielst du 6.Lxd5: Matt droht weiter, und der Sf2 hängt."
+
+[[variations]]
+id = "sc6-d5"
+file = "sc6-d5.pgn"
+group = "strafe"
+title = "3.d4 Sc6 4.d5 Sa5 5.Ld3 d6?? 6.b4 (Falle)"
+intro = "Schwarz stellt den Springer an den Rand, und du fängst ihn."
+[variations.summary]
+why = "Ein Springer am Rand hat wenige Felder, b4 nimmt ihm das letzte."
+my_ideas = ["Sc3 jagt die Dame [%cal Gb1c3]", "Kurz rochieren [%cal Ge1g1]"]
+opponent_ideas = ["...e4 greift zwei Figuren an [%cal Re5e4]"]
+continuation = "10...Le7 11.0-0 und Sc3: Du hast eine Figur für zwei Bauern."
+
+[[variations]]
 id = "sxe4-lc5"
 file = "sxe4-lc5.pgn"
 group = "strafe"
