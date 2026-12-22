@@ -212,7 +212,8 @@ def chesscom_games(
         return Response(status_code=304, headers=headers)
 
     def build() -> dict:
-        games, missing = [], list(window or [])
+        games: list[dict] = []
+        missing: list[str] = list(window or [])
         if wh.path.exists():
             with wh.cursor() as cur:
                 games, missing = queries.chesscom_games(cur, user.user_id, name, classes, window)
