@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import uuid
 from dataclasses import dataclass
-from datetime import date
+from datetime import UTC, date, datetime
 from typing import Any
 
 import duckdb
@@ -252,3 +252,104 @@ def games(cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID, f: Filters, limit:
         for k, end, color, opp, my, result, tc, op, bx, url, plat, acc in rows
     ]
     return {"total": total, "limit": limit, "offset": offset, "games": out}
+
+
+# ───────── Eigene chess.com-Partien im Format von „Meine Partien“ (P11a)
+
+# Gemeinsamer Teil: Partien eines Kontos in den Monaten (UTC, wie die Monatsdateien von chess.com) und Zeitklassen.
+_CC_FROM = (
+    "FROM fact_game g JOIN dim_account a ON a.account_id = g.account_id "
+    "JOIN dim_time_control t ON t.tc_id = g.tc_id JOIN dim_opening o ON o.opening_id = g.opening_id "
+    "WHERE g.user_id = ? AND a.platform = 'chesscom' AND a.username = ? AND list_contains(?, t.time_class)"
+)
+_CC_MONTH = " AND list_contains(?, strftime(timezone('UTC', g.end_time), '%Y-%m'))"
+# Spalten, die die Zuordnung oder die Anzeige bestimmen: ändert sich eine, ändert sich der ETag.
+_CC_SIGNATURE = (
+    "g.game_key, g.opening_id, g.book_exit_ply, g.rep_exit_ply, g.rep_exit_by, g.rep_exit_played, "
+    "g.rep_exit_expected, g.rep_exit_variation, g.my_accuracy, g.opp_accuracy, g.my_rating, g.opp_rating, g.opp_name"
+)
+
+
+def _cc_args(user_id: uuid.UUID, account: str, time_classes, months: list[str] | None) -> tuple[str, list]:
+    sql = _CC_FROM
+    params: list = [user_id, account.lower(), list(time_classes)]
+    if months is not None:
+        sql += _CC_MONTH
+        params.append(list(months))
+    return sql, params
+
+
+def chesscom_games_signature(
+    cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID, account: str, time_classes, months: list[str] | None
+) -> str:
+    """Kennzahl über die Treffer (Anzahl und XOR der Zeilen-Hashes), Grundlage des ETags."""
+    sql, params = _cc_args(user_id, account, time_classes, months)
+    n, h = fetch_row(cur.execute(f"SELECT count(*), bit_xor(hash({_CC_SIGNATURE})) {sql}", params))  # noqa: S608
+    return f"{n}:{h}"
+
+
+def chesscom_games(
+    cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID, account: str, time_classes, months: list[str] | None
+) -> tuple[list[dict], list[str]]:
+    """Partien eines chess.com-Kontos im selben Format wie ``chesscom_cache.ClassifiedCache.games`` (neueste zuerst).
+
+    ``months`` = Monate (``JJJJ-MM``, UTC) oder ``None`` für alle. Zweiter Rückgabewert: Monate daraus ohne
+    eine einzige Partie im Warehouse (Gegenstück zu ``missing_months``).
+
+    Nicht im Warehouse und deshalb nicht dabei: ``eco``, ``eco_url``, ``eco_name`` (PGN-Kopf), ``expected_all``,
+    Großschreibung des eigenen Namens (``me.name`` ist der kleingeschriebene Kontoname)."""
+    sql, params = _cc_args(user_id, account, time_classes, months)
+    rows = cur.execute(
+        "SELECT g.game_key, g.url, epoch(g.end_time), g.color, a.username, g.my_rating, g.opp_name, g.opp_rating, "  # noqa: S608
+        "g.result, t.time_class, t.raw, g.my_accuracy, g.opp_accuracy, o.rep_opening_id, o.display_name, o.family, "
+        "o.name, o.eco, o.in_repertoire, g.book_exit_ply, g.rep_exit_ply, g.rep_exit_played, g.rep_exit_expected, "
+        f"g.rep_exit_by, g.rep_exit_variation {sql} ORDER BY g.end_time DESC, g.game_key",
+        params,
+    ).fetchall()
+    sans: dict[str, list[str]] = {}
+    for key, san in cur.execute(
+        f"SELECT m.game_key, list(m.san ORDER BY m.ply) FROM fact_move m JOIN (SELECT g.game_key {sql}) k "  # noqa: S608
+        "ON k.game_key = m.game_key WHERE m.user_id = ? GROUP BY m.game_key",
+        [*params, user_id],
+    ).fetchall():
+        sans[key] = san
+    out = []
+    for r in rows:
+        (key, url, epoch_s, color, me, my_r, opp, opp_r, result, tclass, traw, macc, oacc, rep_id, display, family) = r[
+            :16
+        ]
+        name, eco, in_rep, theory_end, left_ply, played, expected, by, variation = r[16:]
+        end_time = int(epoch_s)
+        out.append(
+            {
+                "id": key.split(":", 1)[1],
+                "url": url or "",
+                "date": datetime.fromtimestamp(end_time, UTC).strftime("%Y-%m-%d"),
+                "end_time": end_time,
+                "side": color,
+                "me": {"name": me, "rating": my_r},
+                "opponent": {"name": opp or "", "rating": opp_r},
+                "result": result,
+                "time_class": tclass,
+                "time_control": traw,
+                "moves": sans.get(key, []),
+                "accuracies": None if macc is None and oacc is None else {"me": macc, "opponent": oacc},
+                "opening": {
+                    "id": rep_id,
+                    "name": display,
+                    "family": family or "",
+                    "full_name": name or "",
+                    "eco": eco or "",
+                    "in_repertoire": bool(in_rep),
+                },
+                "theory_end": theory_end,
+                "left_repertoire_at": None
+                if left_ply is None
+                else {"ply": left_ply, "played": played, "expected": expected, "who": by, "variation": variation},
+            }
+        )
+    missing = []
+    if months is not None:
+        have = {datetime.fromtimestamp(g["end_time"], UTC).strftime("%Y-%m") for g in out}
+        missing = [m for m in months if m not in have]
+    return out, missing
