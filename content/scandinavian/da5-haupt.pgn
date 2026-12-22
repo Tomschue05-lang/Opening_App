@@ -1,0 +1,30 @@
+[Event "Skandinavisch mit Schwarz: 3...Da5 mit ...Lf5 und ...Lb4"]
+[Result "*"]
+
+1. e4 { Weiß öffnet mit dem Königsbauern. }
+1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Der d-Bauer zwei Felder.] }
+2. exd5
+2... Qxd5 { Dame holt den Bauern zurück. [%hint Nimm mit der Dame zurück.] }
+3. Nc3 { Tempo auf die Dame. [%cal Rc3d5] }
+3... Qa5 { Die Dame steht aktiv. [%hint Zieh die Dame auf die a-Linie.] }
+4. d4
+4... Nf6 { Entwickle mit Druck aufs Zentrum. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
+5. Nf3
+5... c6 { Gibt der Dame das Feld c7. [%cal Gc6d5] [%hint Spiel den c-Bauern ein Feld.] }
+6. Bc4
+6... Bf5 { Der Läufer kommt vor ...e6 heraus. [%hint Entwickle den Damenläufer nach außen.] }
+7. Bd2
+7... e6 { Jetzt ist die Stellung solide. [%csl Ye6] [%hint Öffne die Diagonale für den Läufer f8.] }
+8. Qe2
+8... Bb4 { Fesselt den Sc3 gegen den Läufer d2. [%cal Gb4c3] [%hint Fessle den Springer auf c3.] }
+9. O-O-O
+9... Nbd7 { Entwickle den letzten Springer. [%hint Spring mit dem Damenspringer nach d7.] }
+10. a3
+10... Bxc3 { Das Läuferpaar tauscht sich gegen den Springer. [%hint Nimm den Springer auf c3.] }
+11. Bxc3
+11... Qc7 { Dame weicht aus. [%cal Gc7c3] [%hint Zieh die Dame nach c7.] }
+12. Ne5
+12... Nxe5 { Tausch hilft dem Verteidiger. [%hint Nimm den Springer auf e5.] }
+13. dxe5
+13... Nd5 { Der Springer erobert d5 mit Tempo. [%cal Gd5c3] [%hint Spring nach d5.] }
+*

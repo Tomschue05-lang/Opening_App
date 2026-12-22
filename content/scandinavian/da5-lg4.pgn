@@ -1,0 +1,26 @@
+[Event "Skandinavisch mit Schwarz: 3...Da5 5...Lg4"]
+[Result "*"]
+
+1. e4
+1... d5 { [%cal Gd5e4] [%hint Der d-Bauer zwei Felder.] }
+2. exd5
+2... Qxd5 { [%hint Nimm mit der Dame zurück.] }
+3. Nc3
+3... Qa5 { [%hint Zieh die Dame nach a5.] }
+4. d4
+4... Nf6 { [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
+5. Nf3
+5... Bg4 { Fesselt den Sf3 gegen d4. [%cal Gg4f3] [%hint Fessle den Springer auf f3.] }
+6. h3
+6... Bxf3 { Tausche, statt zu weichen. [%hint Nimm den Springer auf f3.] }
+7. Qxf3
+7... c6 { Stützt d5 und gibt der Dame c7. [%cal Gc6d5] [%hint Spiel den c-Bauern ein Feld.] }
+8. Bd2
+8... e6 { Öffnet den Läufer f8. [%csl Ye6] [%hint Stütze d5 mit dem e-Bauern.] }
+9. O-O-O
+9... Nbd7 { [%hint Entwickle den Damenspringer.] }
+10. Kb1
+10... Be7 { Danach ...0-0. [%hint Entwickle den Läufer nach e7.] }
+11. Bd3
+11... O-O { König in Sicherheit. [%hint Rochiere kurz.] }
+*
