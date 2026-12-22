@@ -8,7 +8,6 @@ export type Route =
   | { page: 'mixed'; opening?: string; openings?: string[] }
   | { page: 'pick'; ids?: string[] }
   | { page: 'puzzles'; ids?: string[]; go?: boolean }
-  | { page: 'review' }
   | { page: 'learn'; opening?: string }
   | { page: 'play' }
   | { page: 'rating' }
@@ -56,7 +55,7 @@ export function parse(hash: string): Route {
       : { page: 'train', opening: parts[1], variation: parts[3] };
   if (parts[0] === 'o' && parts[1] && parts[2] === 'uebersicht') return { page: 'overview', opening: parts[1] };
   if (parts[0] === 'o' && parts[1]) return { page: 'opening', opening: parts[1] };
-  if (parts[0] === 'review') return { page: 'review' };
+  if (parts[0] === 'review') return { page: 'perfect', openings: [] }; // alte Adresse: Wiederholen entfiel
   if (parts[0] === 'lernen') return parts[1] ? { page: 'learn', opening: parts[1] } : { page: 'learn' };
   if (parts[0] === 'partien') return { page: 'insights', query: '' }; // „Meine Partien“ ging in Insights auf
   if (parts[0] === 'play') return { page: 'play' };

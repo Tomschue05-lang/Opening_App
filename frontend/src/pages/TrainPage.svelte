@@ -38,8 +38,7 @@
   import { AnalysisBoard } from '../lib/analysis.svelte';
   import { lastSeen, progress, record, save, variationPath } from '../lib/progress.svelte';
   import { navigate } from '../lib/router.svelte';
-  import { dueVariations, plyLabel, weakPlies, weakStart } from '../lib/progress-core';
-  import { advance, buildQueue, current, type ReviewItem, type ReviewQueue } from '../lib/review-core';
+  import { plyLabel, weakPlies, weakStart } from '../lib/progress-core';
   import {
     advanceStep,
     buildSession,
@@ -81,7 +80,6 @@
     mixed = false,
     watch: watchProp = false,
     ab,
-    review: reviewProp = false,
     perfect,
     learn = false,
   }: {
@@ -91,38 +89,10 @@
     mixed?: boolean;
     watch?: boolean;
     ab?: number;
-    review?: boolean;
     perfect?: string[];
     learn?: boolean;
   } = $props();
 
-  // Wiederholen (#/review): fällige Linien einzeln nacheinander; die aktuelle Linie ersetzt die Route-Parameter
-  // Die Warteschlange entsteht erst, wenn feststeht, welche fälligen Linien es noch gibt (gelöschte fallen heraus)
-  let rq = $state<ReviewQueue | null>(null);
-  let revItem = $state<ReviewItem | null>(null);
-  let rReady = $state(untrack(() => !reviewProp));
-  $effect(() => {
-    if (!reviewProp) return;
-    untrack(async () => {
-      const keys = dueVariations(progress);
-      // eslint-disable-next-line svelte/prefer-svelte-reactivity -- lokal in dieser Funktion, kein Zustand
-      const known = new Map<string, Set<string>>();
-      try {
-        for (const id of new Set(keys.map((k) => k.split('/')[0]))) {
-          try {
-            known.set(id, new Set((await api.opening(id)).variations.map((v) => v.id)));
-          } catch {
-            known.set(id, new Set()); // Opening gibt es nicht mehr
-          }
-        }
-      } catch {
-        /* ohne Prüfung weiter */
-      }
-      rq = buildQueue(keys, (o, v) => known.get(o)?.has(v) ?? true);
-      revItem = current(rq);
-      rReady = true;
-    });
-  });
   // Neu lernen (#/lernen): nächste neue Linien als Ansehen, Üben, am Ende gemischte Abschluss-Runde; der Schritt ersetzt die Route-Parameter
   let lq = $state<LearnSession | null>(null);
   let lReady = $state(false);
@@ -130,10 +100,9 @@
   const lStep = $derived(learn && lq ? currentStep(lq) : null);
   const lProg = $derived(learn && lq ? progressOf(lq) : null);
   const watch = $derived(learn ? lStep?.phase === 'watch' : watchProp);
-  const review = $derived(reviewProp || lStep?.phase === 'recap');
-  const openingId = $derived(learn ? lStep?.opening : reviewProp ? revItem?.opening : openingIdProp);
-  const variationId = $derived(learn ? lStep?.variation : reviewProp ? revItem?.variation : variationIdProp);
-  const reviewEnd = $derived(reviewProp && rReady && !revItem);
+  const review = $derived(lStep?.phase === 'recap');
+  const openingId = $derived(learn ? lStep?.opening : openingIdProp);
+  const variationId = $derived(learn ? lStep?.variation : variationIdProp);
   const learnEnd = $derived(learn && lReady && !lStep);
 
   let error = $state('');
@@ -208,7 +177,6 @@
     void reload;
     void (lq?.idx ?? 0); // neuer Schritt beim Neu-Lernen: Linie neu aufbauen
     error = '';
-    // eslint-disable-next-line sonarjs/cognitive-complexity -- Bestand (K6): Aufteilen wäre ein Umbau
     (async () => {
       try {
         if (mx) {
@@ -225,10 +193,6 @@
           await startPerfectSession(pids);
         }
       } catch (e) {
-        if (reviewProp && rq) {
-          revItem = advance(rq); // Linie gibt es nicht mehr: überspringen
-          return;
-        }
         const ae = toApiError(e);
         error = ae.kind === 'not_found' ? 'Das gibt es nicht (mehr).' : ae.message;
       }
@@ -347,7 +311,7 @@
           stars: t.stars,
           errors: t.errors,
           hints: t.hints,
-          mode: lStep?.phase === 'recap' ? 'recap' : review ? 'review' : mixed ? 'mixed' : ab !== undefined ? 'weak' : 'train',
+          mode: lStep?.phase === 'recap' ? 'recap' : mixed ? 'mixed' : ab !== undefined ? 'weak' : 'train',
           wrongPlies: [...t.wrongPlies],
           rightPlies: [...t.rightPlies],
         }),
@@ -389,10 +353,6 @@
       trainer?.destroy();
       trainer = null; // kein veralteter Stand beim Wechsel des Schritts
       advanceStep(lq);
-      return;
-    }
-    if (reviewProp && rq) {
-      revItem = advance(rq);
       return;
     }
     if (inWeakSession && openingId) {
@@ -831,16 +791,6 @@
 
 {#if error}
   <ErrorNotice text={error} onretry={() => reload++} />
-{:else if reviewEnd}
-  <section class="revend">
-    <h2>{rq?.items.length ? 'Alles wiederholt' : 'Nichts fällig'}</h2>
-    <p>
-      {rq?.items.length
-        ? `${rq.items.length} ${rq.items.length === 1 ? 'Linie' : 'Linien'} geschafft. Die nächste Wiederholung kommt von selbst.`
-        : 'Heute ist keine Linie zur Wiederholung dran.'}
-    </p>
-    <a class="btn pri" href="#/">Zur Startseite</a>
-  </section>
 {:else if learnEnd}
   <section class="revend">
     <h2>{lCount ? 'Neu gelernt' : 'Nichts Neues'}</h2>
@@ -860,7 +810,7 @@
           <p class="who">
             <span class="piece" aria-hidden="true">{trainer!.side === 'w' ? '♔' : '♚'}</span>
             <span class="wt">
-              <span class="on">{reviewHidden ? 'Wiederholen' : crumb} · {trainer!.side === 'w' ? 'Weiß' : 'Schwarz'}</span>
+              <span class="on">{reviewHidden ? 'Abschluss' : crumb} · {trainer!.side === 'w' ? 'Weiß' : 'Schwarz'}</span>
               <span class="seen" class:stale={seen.stale}>
                 {seen.never ? seen.text : `zuletzt ${seen.text}`}{seen.stale ? ' · auffrischen' : ''}
               </span>
@@ -1037,13 +987,7 @@
                 <CardHead label="Ansehen" count="{navCur} / {plies}" pct={(navCur / Math.max(1, plies)) * 100} />
               {:else}
                 <CardHead
-                  label={review && rq
-                    ? `Wiederholung ${rq.idx + 1} / ${rq.items.length}`
-                    : trainer.phase === 'done'
-                      ? 'Geschafft'
-                      : progress.settings.bothSides
-                        ? 'Du ziehst beide Seiten'
-                        : 'Fortschritt'}
+                  label={trainer.phase === 'done' ? 'Geschafft' : progress.settings.bothSides ? 'Du ziehst beide Seiten' : 'Fortschritt'}
                   count="{trainer.myMovesDone} / {total}"
                   pct={(trainer.myMovesDone / Math.max(1, total)) * 100}
                 />

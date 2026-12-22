@@ -8,6 +8,7 @@ import {
   orderedLines,
   pickNew,
   progressOf,
+  shuffle,
   remainingToday,
 } from './learn-core';
 import { defaultStore, recordRun, dueVariations, today } from './progress-core';
@@ -88,5 +89,11 @@ describe('learn-core', () => {
     expect(s.variations['pirc/a1'].due).toBe(due);
     expect(dueVariations(s, NOW)).toEqual([]);
     expect(dueVariations(s, new Date(2026, 11, 21))).toEqual(['pirc/a1']);
+  });
+});
+
+describe('shuffle', () => {
+  it('mischt deterministisch mit Zufallsquelle', () => {
+    expect(shuffle([1, 2, 3, 4], () => 0)).toEqual([2, 3, 4, 1]);
   });
 });
