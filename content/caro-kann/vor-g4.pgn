@@ -1,0 +1,25 @@
+[Event "Caro-Kann: 4.g4: Läufer nach d7, dann ...c5"]
+[Result "*"]
+
+1. e4
+1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
+2. d4
+2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
+3. e5
+3... Bf5 { Der Läufer kommt vor ...e6 heraus. [%cal Gf5c2] [%hint Bring den Damenläufer heraus, bevor du den e-Bauern ziehst.] }
+4. g4 { Weiß jagt den Läufer. Die Dame deckt g4, schlagen geht nicht. [%cal Rd1g4] }
+4... Bd7 { Hier jagt ihn kein Bauer, und g4 hat den weißen Königsflügel gelockert. [%csl Gd7,Rg4] [%hint Zieh den Läufer dorthin, wo ihn kein Bauer jagt.] }
+( 4... e6?? { 5.gxf5 nimmt einfach deinen Läufer. [%cal Rg4f5] } )
+5. c4
+5... e6 { Stützt d5 und öffnet den Lf8. [%hint Stütze d5 und öffne den Läufer f8.] }
+6. Nc3
+6... c5 { Schlag sofort gegen die Mitte, Weiß ist noch nicht entwickelt. [%cal Gc5d4] [%hint Greif d4 mit einem Bauern an.] }
+7. cxd5
+7... exd5 { Der e-Bauer nimmt zurück, dein Ld7 bekommt Luft. [%hint Nimm mit dem Bauern zurück.] }
+8. Bg2
+8... Nc6 { Entwickelt und greift d4 an. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
+9. dxc5
+9... Bxc5 { Läufer raus mit Blick auf f2. [%cal Gc5f2] [%hint Hol den Bauern mit dem Läufer zurück.] }
+10. Qxd5 { Weiß nimmt d5, verliert dabei aber Zeit. }
+10... Qb6 { Dame hinter dem Läufer: Beide zielen auf f2. [%cal Gb6f2] [%hint Stell die Dame hinter deinen Läufer.] }
+*
