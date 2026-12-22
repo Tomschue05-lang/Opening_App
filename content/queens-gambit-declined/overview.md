@@ -1,0 +1,47 @@
+> Du hältst d5 mit ...e6 fest: ein fester Aufbau mit wenigen Schwächen.
+
+## Die Idee
+Nach 1.d4 d5 2.c4 e6 stützt du d5 mit dem e-Bauern. Dein Zentrum steht sicher, deine Figuren entwickeln sich nach f6, e7 und d7. Danach öffnest du die Stellung mit ...c5 oder ...e5, sobald es passt.
+
+```brett
+züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7
+pfeile: [%cal Ge6d5,Gf6d5]
+seite: schwarz
+text: Der klassische Aufbau: e6 und Sf6 decken d5, der Läufer geht nach e7.
+```
+
+## Bauernhebel
+- **...c5**: gegen das Zentrum, im Abtausch und in der Tartakower-Linie.
+- **...e5**: das Befreiungsmanöver in der Orthodox-Variante.
+- **...dxc4**: gibt d5 auf, wenn deine Figuren gut stehen.
+
+```brett
+züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 Nbd7 7.Rc1 c6 8.Bd3 dxc4 9.Bxc4 Nd5
+pfeile: [%cal Gd5e7,Ge6e5]
+seite: schwarz
+text: Orthodox: Nach ...Sd5 und den Tauschen kommt ...e5.
+```
+
+## Wichtige Felder
+- **d5**: dein Zentrumsbauer, gestützt von e6 und Sf6.
+- **e4**: das Feld, das Weiß mit e2-e4 erobern will.
+- **e5**: dein Befreiungsfeld.
+- **b7**: ein starkes Feld für den Läufer in der Tartakower-Linie.
+
+## Stärken
+- Sehr solide Stellung, viele Wege zum Ausgleich.
+- Gute Endspiele dank der gesunden Bauernstruktur.
+- Klare Pläne in jeder Hauptlinie.
+
+## Schwächen
+- Der Läufer c8 ist lange eingesperrt.
+- Weiß hat meist etwas mehr Raum.
+- In der Abtauschvariante droht der Minderheitsangriff.
+
+## Langfristige Chancen
+- Mit ...c5 oder ...e5 holst du dir aktives Spiel.
+- Im Endspiel hast du eine gesunde Mehrheit im Zentrum.
+
+## Risiken
+- Zu passives Spiel, bis Weiß am Damenflügel angreift.
+- Achte auf Lxf6 und e4 zur rechten Zeit.
