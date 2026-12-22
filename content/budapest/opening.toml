@@ -1,0 +1,138 @@
+name = "Budapest Gambit"
+side = "black"
+description = "1.d4 Sf6 2.c4 e5: Du opferst den e-Bauern für schnelle Entwicklung und holst ihn meist zurück."
+
+[[groups]]
+id = "rub"
+name = "Rubinstein-Variante 4.Lf4"
+description = "Weiß verteidigt e5 mit dem Läufer"
+
+[[groups]]
+id = "andere"
+name = "Weitere vierte Züge"
+description = "4.Sf3, 4.e3 und 4.e4"
+
+[[groups]]
+id = "faj"
+name = "Fajarowicz 3...Se4"
+description = "Der Springer geht nach e4 statt g4"
+
+[[variations]]
+id = "rubinstein"
+file = "rubinstein.pgn"
+group = "rub"
+title = "4.Lf4 Sc6 5.Sf3 Lb4+: Rubinstein-Hauptlinie"
+intro = "Weiß verteidigt e5 mit dem Läufer, du holst den Bauern mit Schach und Fesselung zurück."
+[variations.summary]
+why = "Dein Läufer fesselt den Springer d2, dadurch fällt e5 zurück an dich."
+my_ideas = ["Se5 greift c4 an [%cal Ge5c4]", "Dame e7 und ...d6 [%cal Ge7d6]", "Ta8 auf die e-Linie [%cal Ga8e8]"]
+opponent_ideas = ["Lf4 gegen e5 [%cal Rf4e5]", "Turm d1 auf die d-Linie [%cal Rf1d1]"]
+continuation = "11.Dxd2 d6: Bauer zurück, gleiches Spiel."
+
+[[variations]]
+id = "rub-a3"
+file = "rub-a3.pgn"
+group = "rub"
+title = "6.Sbd2 De7 7.a3"
+intro = "Weiß fragt den Läufer mit a3."
+[variations.summary]
+why = "Du nimmst e5 und tauschst auf d2, bevor der Läufer zurückweicht."
+my_ideas = ["Se5 greift c4 an [%cal Ge5c4]", "Lc8 auf die Diagonale [%cal Gc8e6]"]
+opponent_ideas = ["Lf4 gegen e5 [%cal Rf4e5]", "Dd2 und 0-0-0 [%cal Rd2c3]"]
+continuation = "11.Le2: Bauer zurück, gleiches Spiel."
+
+[[variations]]
+id = "rub-nc3"
+file = "rub-nc3.pgn"
+group = "rub"
+title = "6.Sc3 Lxc3+ 8.Dd5"
+intro = "Weiß geht mit Sc3 und Dd5 auf Angriff."
+[variations.summary]
+why = "Du gibst das Läuferpaar, bekommst aber gesunde Entwicklung und die f-Linie."
+my_ideas = ["Sf6 und ...Se4 [%cal Gf6e4]", "Dame e7 auf der e-Linie [%cal Ge7e2]"]
+opponent_ideas = ["Lf4 gegen c7 [%cal Rf4c7]", "Dd3 deckt c3 und c4 [%cal Rd3c3]"]
+continuation = "10.Dd3: aktives Spiel für den Bauern."
+
+[[variations]]
+id = "rub-g5"
+file = "rub-g5.pgn"
+group = "rub"
+title = "4.Lf4 g5: Läufer wird gejagt"
+intro = "Weiß verteidigt mit dem Läufer, du gehst mit ...g5 gegen ihn vor."
+[variations.summary]
+why = "Der Läufer muss weichen, danach gewinnst du den Bauern e5 zurück."
+my_ideas = ["Se5 greift c4 an [%cal Ge5c4]", "Lg7 auf die lange Diagonale [%cal Gg7e5]", "h5 verstärkt den Angriff [%cal Gh7h5]"]
+opponent_ideas = ["Lg3 gegen e5 [%cal Rg3e5]"]
+continuation = "10.Dd2: Bauer zurück, gleiches Spiel."
+
+[[variations]]
+id = "rub-bb4"
+file = "rub-bb4.pgn"
+group = "rub"
+title = "4.Lf4 Lb4+ 5.Sd2 d6"
+intro = "Weiß lässt das Schach zu und hält e5, du opferst weiter."
+[variations.summary]
+why = "Du öffnest mit ...d6 die Linien, die Dame wirbelt auf b2."
+my_ideas = ["Dame b2 gegen Ta1 [%cal Gb2a1]", "Sf2 droht [%cal Gg4f2]"]
+opponent_ideas = ["Tb1 jagt die Dame [%cal Ra1b1]"]
+continuation = "Scharf und taktisch: genau berechnen."
+
+[[variations]]
+id = "adler"
+file = "adler.pgn"
+group = "andere"
+title = "4.Sf3 Lc5: Adler-Variante"
+intro = "Weiß entwickelt den Springer, du stellst den Läufer auf c5."
+[variations.summary]
+why = "Der Läufer c5 und der Springer g4 drücken auf f2 und e5."
+my_ideas = ["Se5 greift c4 an [%cal Ge5c4]", "Lc5 gegen e3 [%cal Gc5e3]", "d6 festigt den Springer [%cal Gd7d6]"]
+opponent_ideas = ["Lb2 gegen e5 [%cal Rb2e5]", "Sb5 [%cal Rc3b5]"]
+continuation = "12.Lb2: Bauer zurück, gleiches Spiel."
+
+[[variations]]
+id = "e3"
+file = "e3.pgn"
+group = "andere"
+title = "4.e3 Sxe5 5.Sh3"
+intro = "Weiß lenkt den Läufer um und stützt d4."
+[variations.summary]
+why = "Du holst e5 sofort zurück und tauschst auf d2."
+my_ideas = ["Se5 greift c4 an [%cal Ge5c4]", "Lg4 entwickelt [%cal Gc8g4]"]
+opponent_ideas = ["Sf4 gegen e6 [%cal Rf4e6]", "Dd2 und 0-0 [%cal Rd2c3]"]
+continuation = "9.0-0: Bauer zurück, gleiches Spiel."
+
+[[variations]]
+id = "alekhine"
+file = "alekhine.pgn"
+group = "andere"
+title = "4.e4 Sxe5 5.f4: Alekhine-Variante"
+intro = "Weiß baut sofort ein Zentrum und jagt den Springer."
+[variations.summary]
+why = "Du setzt auf Schach und Entwicklung statt auf den Springer."
+my_ideas = ["Dame e7 gegen e3 [%cal Ge7e3]", "Lg4 entwickelt [%cal Gc8g4]", "Sc6 stützt e5 [%cal Gc6e5]"]
+opponent_ideas = ["f5 gewinnt Raum [%cal Rf4f5]", "Lg2 gegen c6 [%cal Rg2c6]"]
+continuation = "11.Se2: scharfes Spiel, deine Entwicklung ist schneller."
+
+[[variations]]
+id = "faj-nf3"
+file = "faj-nf3.pgn"
+group = "faj"
+title = "3...Se4 4.Sf3 Lb4+"
+intro = "Das Fajarowicz-Gambit: der Springer geht nach e4 statt g4."
+[variations.summary]
+why = "Du holst den Bauern über Sc6 und Fesselung zurück."
+my_ideas = ["Sc6 greift e5 an [%cal Gc6e5]", "Dame e7 auf e5 [%cal Ge7e5]"]
+opponent_ideas = ["Sf3 gegen e5 [%cal Rf3e5]", "Dc3 gegen c6 [%cal Rc3c6]"]
+continuation = "9.Dc3: du holst e5 mit ...Dxe5 zurück."
+
+[[variations]]
+id = "faj-a3"
+file = "faj-a3.pgn"
+group = "faj"
+title = "3...Se4 4.a3: Bonsdorf-Variante"
+intro = "Weiß verhindert ...Lb4+ und will den Bauern halten."
+[variations.summary]
+why = "Du öffnest mit ...d6 die Diagonale und holst den Bauern zurück."
+my_ideas = ["Dame f6 gegen b2 [%cal Gf6b2]", "Sc6 auf e5 [%cal Gc6e5]"]
+opponent_ideas = ["Dd1 auf die d-Linie [%cal Rd1d4]"]
+continuation = "Aktives Spiel für den Bauern."
