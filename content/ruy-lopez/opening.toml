@@ -1,0 +1,155 @@
+name = "Ruy Lopez"
+side = "white"
+description = "1.e4 e5 2.Sf3 Sc6 3.Lb5: Druck auf den Sc6, der e5 deckt. Der Klassiker mit dem langsamen, strategischen Spiel."
+
+[[groups]]
+id = "closed"
+name = "Geschlossen 5...Le7"
+description = "Der Hauptweg: Schwarz baut mit ...b5 und ...d6 auf"
+
+[[groups]]
+id = "open"
+name = "Offene Verteidigung 5...Sxe4"
+description = "Schwarz nimmt den Bauern, du öffnest das Zentrum"
+
+[[groups]]
+id = "berlin"
+name = "Berliner Verteidigung 3...Sf6"
+description = "Zäh und solide, oft im Endspiel"
+
+[[groups]]
+id = "other"
+name = "Abtausch und andere Antworten"
+description = "Der Tausch auf c6 und die selteneren dritten Züge"
+
+[[variations]]
+id = "chigorin"
+file = "chigorin.pgn"
+group = "closed"
+title = "Tschigorin 9...Sa5"
+intro = "Schwarz vertreibt den Läufer, du baust mit c3 und d4 das Zentrum."
+[variations.summary]
+why = "Der Sa5 steht am Rand, du hältst das Zentrum und gewinnst Raum."
+my_ideas = ["d5 gewinnt Raum [%cal Gd4d5]", "Sf1-g3 schützt den König [%cal Gd2f1]"]
+opponent_ideas = ["...Sb4 greift c2 an [%cal Rc6b4]", "...Ld7 und ...Tac8 [%cal Rc8d7]"]
+continuation = "15...a4 16.Sbd2: Weiß hat leicht mehr Raum."
+
+[[variations]]
+id = "breyer"
+file = "breyer.pgn"
+group = "closed"
+title = "Breyer 9...Sb8"
+intro = "Schwarz zieht den Springer über d7 um, du bleibst im Zentrum."
+[variations.summary]
+why = "Du hältst das Zentrum und lässt Schwarz passiv stehen."
+my_ideas = ["Sg3 und Sf5 gegen den König [%cal Gg3f5]", "a4 greift die b5-Kette an [%cal Ga4b5]"]
+opponent_ideas = ["...Lg7 und ...c5 [%cal Rf8g7]", "...c5 und ...c4 [%cal Rc7c5]"]
+continuation = "14...g6 15.a4: Weiß hat mehr Raum."
+
+[[variations]]
+id = "zaitsev"
+file = "zaitsev.pgn"
+group = "closed"
+title = "Zaitsev 9...Lb7"
+intro = "Schwarz stellt den Läufer auf b7 und zieht den Turm nach e8."
+[variations.summary]
+why = "Du hältst d4 und spielst am Damenflügel gegen die schwarzen Bauern."
+my_ideas = ["Te3 schwenkt zum Königsflügel [%cal Ga3e3]", "Sf1-g3 [%cal Gd2f1]"]
+opponent_ideas = ["...Sb6 greift d5 an [%cal Rd7b6]", "...Se5 [%cal Rd7e5]"]
+continuation = "16...Sd7 17.Ta3: Weiß hat mehr Raum."
+
+[[variations]]
+id = "marshall"
+file = "marshall.pgn"
+group = "closed"
+title = "Marshall-Angriff 8...d5"
+intro = "Schwarz opfert einen Bauern für Angriff, du hältst ihn aus."
+[variations.summary]
+why = "Du bist einen Bauern vorn und musst den Angriff abwehren."
+my_ideas = ["Sd2 deckt f3 und f1 [%cal Gb1d2]", "Lb3 drückt auf d5 [%cal Gb3d5]"]
+opponent_ideas = ["...Tae8 gegen Te1 [%cal Ra8e8]", "...Sf4 greift g2 an [%cal Rd5f4]"]
+continuation = "15...Lg4 16.Dd3: Weiß hält den Mehrbauern."
+
+[[variations]]
+id = "anti-marshall"
+file = "anti-marshall.pgn"
+group = "closed"
+title = "Anti-Marshall 8.a4"
+intro = "Statt c3 greifst du die b5-Kette an und vermeidest Marshall."
+[variations.summary]
+why = "Du vermeidest das Marshall-Gambit und spielst auf Strategie."
+my_ideas = ["cxb4 öffnet die c-Linie [%cal Gc3b4]", "Sf1-e3 [%cal Gd2f1]"]
+opponent_ideas = ["...Lb7 [%cal Rc8b7]", "...Sc6 [%cal Ra5c6]"]
+continuation = "12.c3: Weiß hat leicht mehr Raum."
+
+[[variations]]
+id = "open"
+file = "open.pgn"
+group = "open"
+title = "Offene Verteidigung 6.d4"
+intro = "Schwarz schnappt den e4-Bauern, du öffnest sofort das Zentrum."
+[variations.summary]
+why = "Du gibst einen Bauern kurz, das Spiel ist offen und scharf."
+my_ideas = ["Sxc5 [%cal Gb3c5]", "Sd4 besetzt ein Feld [%cal Gf3d4]"]
+opponent_ideas = ["...Lg4 [%cal Re6g4]", "...Sxb3 [%cal Rc5b3]"]
+continuation = "13.Lb1: Weiß hat leicht mehr Raum."
+
+[[variations]]
+id = "berlin"
+file = "berlin.pgn"
+group = "berlin"
+title = "Berliner Mauer 5.d4"
+intro = "Schwarz greift e4 an, du tauschst die Damen ab und spielst das Endspiel."
+[variations.summary]
+why = "Du zerstörst die Bauern im Endspiel, Schwarz hat das Läuferpaar."
+my_ideas = ["Sg5 greift den Le6 an [%cal Gf3g5]", "Se4 [%cal Gc3e4]"]
+opponent_ideas = ["...Sd4 [%cal Rf5d4]", "...Th6 [%cal Rh8h6]"]
+continuation = "12...Le6: ausgeglichenes Endspiel."
+
+[[variations]]
+id = "berlin-d3"
+file = "berlin-d3.pgn"
+group = "berlin"
+title = "Berlin mit 4.d3"
+intro = "Du meidest das Endspiel und baust ruhig auf."
+[variations.summary]
+why = "Du hältst die Damen auf dem Brett und spielst langsam."
+my_ideas = ["Sc4 greift d6 und e5 an [%cal Gd2c4]", "Lb3 [%cal Ga4b3]"]
+opponent_ideas = ["...Te8 [%cal Rf8e8]", "...b5 vertreibt den Läufer [%cal Rb7b5]"]
+continuation = "9.h3: Weiß hat leicht mehr Raum."
+
+[[variations]]
+id = "exchange"
+file = "exchange.pgn"
+group = "other"
+title = "Abtauschvariante 4.Lxc6"
+intro = "Du tauschst auf c6 und spielst mit besserer Bauernstruktur."
+[variations.summary]
+why = "Mit den Doppelbauern hat Schwarz ein Endspiel, das du gewinnen willst."
+my_ideas = ["fxg4 [%cal Gf3g4]", "Sc3 [%cal Gb1c3]"]
+opponent_ideas = ["...Le6 [%cal Rg4e6]", "...Ld6 [%cal Rf8d6]"]
+continuation = "10.f3 Le6 11.Sc3: Weiß hat die bessere Struktur."
+
+[[variations]]
+id = "schliemann"
+file = "schliemann.pgn"
+group = "other"
+title = "Schliemann 3...f5"
+intro = "Schwarz greift sofort an, du nimmst das Gambit an."
+[variations.summary]
+why = "Du nimmst den Bauern und gehst ins Endspiel."
+my_ideas = ["Sxc6 [%cal Ge5c6]", "Lf4 [%cal Gc1f4]"]
+opponent_ideas = ["...0-0 [%cal Re8g8]", "...d5 [%cal Rd7d5]"]
+continuation = "10.d4: Weiß hat einen Bauern mehr."
+
+[[variations]]
+id = "cozio"
+file = "cozio.pgn"
+group = "other"
+title = "Cozio 3...Sge7"
+intro = "Schwarz fianchettiert den Läufer, du baust ein starkes Zentrum."
+[variations.summary]
+why = "Mit d4 und c3 hast du ein großes Zentrum."
+my_ideas = ["Sc3 greift d5 an [%cal Gb1c3]", "Lxc6+ [%cal Gb5c6]"]
+opponent_ideas = ["...Dd7 [%cal Rd8d7]", "...f6 vertreibt Lg5 [%cal Rf7f6]"]
+continuation = "10.Lg5: Weiß hat leicht mehr Raum."
