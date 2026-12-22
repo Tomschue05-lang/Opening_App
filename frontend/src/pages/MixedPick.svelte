@@ -94,14 +94,38 @@
     border-color: color-mix(in srgb, var(--ink) 28%, var(--line));
     background: var(--surface-2);
   }
+  /* Gemeistert (W3b): Liquid-Glass-Gold, Form wie jede Kachel */
   .card.gold {
-    background: var(--gold-bg);
-    border-color: color-mix(in srgb, var(--gold) 45%, var(--line));
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--gold-fill);
+    backdrop-filter: blur(0.875rem) saturate(1.5);
+    border-color: var(--gold-line);
+    box-shadow:
+      inset 0 1px 0 var(--gold-edge),
+      inset 0 -1px 0 rgb(160 110 0 / 0.2),
+      0 0.5rem 1.25rem -0.5rem var(--gold-shadow);
+  }
+  /* Glanz: heller Verlauf oben und diagonaler Streifen */
+  .card.gold::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(105deg, transparent 38%, var(--gold-sheen) 50%, transparent 62%),
+      linear-gradient(180deg, var(--gold-sheen-top), transparent 55%);
   }
   .card.gold:hover,
   .card.gold:focus-visible {
     border-color: var(--gold);
-    background: var(--gold-bg);
+    background: var(--gold-fill);
+    box-shadow:
+      inset 0 1px 0 var(--gold-edge),
+      inset 0 -1px 0 rgb(160 110 0 / 0.2),
+      0 0.625rem 1.5rem -0.5rem var(--gold-shadow);
   }
   .card.skeleton {
     pointer-events: none;
@@ -133,7 +157,7 @@
     font-weight: 400;
   }
   .card.gold .count {
-    color: var(--gold);
+    color: var(--gold-ink);
   }
 
   @media (max-width: 1100px) {
