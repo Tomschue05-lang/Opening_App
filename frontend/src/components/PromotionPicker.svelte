@@ -75,6 +75,7 @@
     top: 0;
     z-index: 6;
     width: 12.5%;
+    height: 50%; /* vier Felder; aspect-ratio in der Flex-Spalte ergab Höhe 0 */
     display: flex;
     flex-direction: column;
     background: var(--panel);
@@ -95,7 +96,8 @@
   .pc {
     all: unset;
     box-sizing: border-box;
-    aspect-ratio: 1;
+    flex: 1 1 0; /* vier gleich hohe Felder in der Leiste */
+    min-height: 0;
     display: grid;
     place-items: center;
     cursor: pointer;
