@@ -1,0 +1,22 @@
+[Event "Slav Defense: 3.cxd5 und 5.Db3: 6.Lf4? verliert d4"]
+[Result "*"]
+
+1. d4
+d5 { Besetzt das Zentrum und stoppt e2-e4. [%hint Besetze das Zentrum mit einem Bauern.] }
+2. c4
+c6 { Stützt d5, der Läufer c8 bleibt frei. [%hint Stütze das Zentrum und gib der Dame Raum.] }
+3. cxd5
+cxd5 { Zurück mit dem c-Bauern, das Zentrum bleibt fest. [%hint Hol den Bauern mit einem Bauern zurück.] }
+4. Nc3
+Nf6 { Der Springer deckt d5 und bewacht e4. [%hint Entwickle den Königsspringer zum Zentrum.] }
+5. Qb3 { Die Dame drückt auf d5; b7 deckt dein Läufer c8. [%cal Rb3d5] }
+5... Nc6 { Die Dame hat d4 verlassen: Dein Springer greift an. [%cal Gc6d4] [%hint Entwickle mit Druck auf den weißen Bauern.] }
+6. Bf4 { Ein Fehler: Nichts deckt d4. [%cal Gc6d4] }
+6... Nxd4 { Nimm den Bauern, der Springer greift auch die Dame an. [%cal Gd4b3] [%hint Prüfe, wer den Bauern d4 noch deckt.] }
+7. Qa4+
+Nc6 { Der Springer blockt das Schach und steht wieder gut. [%hint Wehr das Schach mit dem Springer ab.] }
+8. Nf3
+e6 { Stützt d5 und öffnet den Läufer f8. [%hint Stütze d5 und entwickle weiter.] }
+9. e3
+Bd7 { Löst die Fesselung: Der Sc6 ist wieder frei. [%cal Gc6b4] [%hint Stell eine Figur zwischen Dame und König.] }
+*

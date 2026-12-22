@@ -1,0 +1,24 @@
+[Event "Queen's Pawn Game: 2.Sc3 und 3.Lf4: ...c5"]
+[Result "*"]
+
+1. d4
+d5 { Nimm dir auch einen Platz in der Mitte und bewach e4. [%cal Gd5e4] [%hint Besetze die Mitte mit einem Bauern.] }
+2. Nc3
+c6 { Stützt d5 und öffnet der Dame den Weg nach b6. [%cal Gd8b6] [%hint Stütze das Zentrum mit einem kleinen Bauernzug.] }
+3. Bf4
+Bf5 { Der Läufer geht hinaus, bevor ...e6 ihn einsperrt. [%cal Gf5c2] [%hint Welche Figur käme nach ...e6 nicht mehr heraus?] }
+4. e3
+e6 { Der Läufer ist draußen, jetzt stützt du d5 sicher. [%hint Stütze d5 und öffne den Läufer f8.] }
+5. Nf3
+Nd7 { Der Springer bereitet ...Sgf6 und später ...c5 vor. [%cal Gd7c5] [%hint Entwickle zuerst den Damenspringer.] }
+6. Bd3
+Bxd3 { Tausche seinen guten Läufer ab, bevor er angreift. [%hint Welche weiße Figur ist für dich am gefährlichsten?] }
+7. Qxd3
+Ngf6 { Der zweite Springer kontrolliert e4 und deckt d5. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+8. O-O
+Be7 { Nach diesem Zug ist die Rochade frei. [%hint Bring den Königsläufer heraus.] }
+9. h3
+O-O { Der König ist sicher, der Turm kommt ins Spiel. [%hint Bring den König in Sicherheit.] }
+10. Rfe1
+c5 { Der Hebel gegen d4: Weiß kann nicht mit c3 stützen, dort steht sein Springer. [%cal Gc5d4] [%hint Welcher Bauer greift jetzt die weiße Mitte an?] }
+*
