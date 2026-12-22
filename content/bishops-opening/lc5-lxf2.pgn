@@ -1,0 +1,14 @@
+[Event "Läuferspiel: 2...Lc5 3.Sf3 Lxf2+? Läufer verschenkt (Falle)"]
+[Result "*"]
+
+1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] } 1... e5 2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
+2... Bc5 3. Nf3 { Entwickeln mit Druck auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+3... Bxf2+ { Ein grober Fehler: Der Läufer wird für einen Bauern geopfert, und ohne Figuren gibt es keinen Angriff. }
+4. Kxf2 { Nimm einfach. Keine Angst vor ...Dh4+: Dein Sf3 schlägt dort die Dame. [%cal Gf3h4] [%hint Nimm den Läufer.] }
+( 4. Kf1?? { Du verschmähst den Läufer und stehst danach schlechter. } )
+4... Nf6
+5. d3 { Deckt e4 ganz ruhig. [%cal Gd3e4] [%hint Decke e4 mit einem Bauern.] }
+5... d5 6. Bxd5 { Tauschen ist gut: Du hast eine Figur mehr. [%cal Gc4d5] [%hint Nimm auf d5 mit dem Läufer.] }
+6... Nxd5 7. exd5 { Schlag den Springer zurück. [%hint Nimm den Springer mit dem Bauern.] }
+7... Qxd5 8. Nc3 { Entwickelt mit Tempo auf die Dame. [%cal Gc3d5] [%hint Entwickle mit Angriff auf die Dame.] }
+*

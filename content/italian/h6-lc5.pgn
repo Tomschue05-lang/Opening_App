@@ -1,0 +1,13 @@
+[Event "Italienisch: 3...h6 4.d4 exd4 5.Sxd4 Lc5?"]
+[Result "*"]
+
+1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] } 1... e5 2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] } 2... Nc6 3. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum schwächsten Punkt f7.] }
+3... h6 { Schwarz verliert Zeit, nur um Sg5 zu verhindern. }
+4. d4 { Die Zeit nutzen: Sofort ins Zentrum. [%cal Gd4e5] [%hint Öffne das Zentrum, solange Schwarz trödelt.] }
+( 4. Ng5?? { h6 deckt g5: Der Springer geht einfach verloren. [%cal Rh6g5] } )
+4... exd4 5. Nxd4 { Der Springer steht stark in der Mitte. [%hint Nimm den Bauern mit dem Springer zurück.] }
+5... Bc5 { Ein großer Fehler: Der Läufer c5 ist ungedeckt, und f7 deckt nur der König. [%csl Yc5,Yf7] }
+6. Bxf7+ { Das Opfer klappt, weil danach Dh5+ König und Läufer angreift. [%cal Gd1h5] [%hint Schlag auf f7 und denk an das Schach danach.] }
+6... Kxf7 7. Qh5+ { Doppelangriff: Schach und Angriff auf c5. [%cal Gh5f7,Gh5c5] [%hint Die Dame gibt Schach und trifft gleich noch eine Figur.] }
+7... g6 8. Qxc5 { Figur zurück und ein Bauer mehr, der schwarze König steht offen. [%hint Hol dir den Läufer.] }
+*

@@ -1,0 +1,14 @@
+[Event "Läuferspiel: 2...Lc5 3.Sf3 Sf6? 4.Sxe5"]
+[Result "*"]
+
+1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] } 1... e5 2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
+2... Bc5 3. Nf3 { Entwickeln mit Druck auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+3... Nf6 { Ein Fehler: e5 bleibt ohne Deckung. }
+4. Nxe5 { Ein Bauer gratis, und f7 ist doppelt angegriffen. [%cal Ge5f7,Gc4f7] [%hint Schau, ob e5 gedeckt ist.] }
+4... Nc6 { Greift deinen Springer an. }
+5. Bxf7+ { Erst das Schach: Der König muss ziehen und darf nicht mehr rochieren. [%cal Gc4f7] [%hint Nutz f7 mit Schach, bevor du den Springer rettest.] }
+5... Kf8 6. Nxc6 { Tausch den Springer weg, er hing ohnehin. [%hint Nimm den angreifenden Springer.] }
+6... dxc6 7. Bh5 { Hier deckt ihn deine Dame, und dein Mehrbauer bleibt. [%cal Gd1h5] [%hint Zieh den Läufer dorthin, wo deine Dame ihn deckt.] }
+7... Qd4 8. O-O { Deckt f2, denn dort drohte Matt. Den Bauern e4 darf er nehmen. [%cal Gf1f2] [%hint Decke f2 und sichere dabei den König.] }
+8... Qxe4 9. Bf3 { Der Läufer greift die Dame an. Schwarz hat keine Rochade mehr. [%cal Gf3e4] [%hint Greif die Dame mit dem Läufer an.] }
+*
