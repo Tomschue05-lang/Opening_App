@@ -1,0 +1,116 @@
+name = "Modern Benoni"
+side = "black"
+description = "1.d4 Sf6 2.c4 c5 3.d5 e6: scharf und unausgeglichen, du opferst Raum für Gegenspiel."
+stats_from = "1.d4 Nf6 2.c4 c5 3.d5 e6 4.Nc3 exd5 5.cxd5 d6"
+
+[[groups]]
+id = "e4"
+name = "Weiß mit e4: Hauptsysteme"
+description = "Weiß baut ein großes Zentrum, du greifst es mit ...Lg7, ...0-0 und ...Te8 an."
+
+[[groups]]
+id = "f4"
+name = "Angriffe mit f4"
+description = "Weiß stellt vier Bauern auf, du schlägst mit ...Lg7 und ...Sa6-b4 zurück."
+
+[[groups]]
+id = "ruhig"
+name = "Ruhige Aufbauten"
+description = "Ohne früh e4: Fianchetto oder Sd2."
+
+[[variations]]
+id = "kl"
+file = "kl.pgn"
+group = "e4"
+title = "Klassisch 7.Sf3 Lg7 8.Le2"
+intro = "Weiß rochiert und spielt Sd2-c4, du setzt auf ...Te8 und ...La6."
+[variations.summary]
+why = "Druck auf e4 und Gegenspiel am Damenflügel."
+my_ideas = ["...Sc7 und ...b5 [%cal Gc7b5]", "...La6 tauscht den Sc4 [%cal Ga6c4]", "...Te8 drückt auf e4 [%cal Ge8e4]"]
+opponent_ideas = ["Sc4 zielt auf d6 [%cal Rc4d6]", "e5-Durchbruch [%cal Re4e5]"]
+continuation = "14.Lg5 h6: Weiß hat Raum, du hast Gegenspiel."
+
+[[variations]]
+id = "lb5"
+file = "lb5.pgn"
+group = "e4"
+title = "Läuferschach 8.Lb5+"
+intro = "Weiß gewinnt mit Lb5+ ein Tempo, du antwortest ...Sfd7 und ...Sa6."
+[variations.summary]
+why = "Das Schach kostet Weiß Zeit, ...Sb4 erwidert es."
+my_ideas = ["...Sb4 greift d5 und c2 an [%cal Ga6b4]", "...Sa6-c7 und ...b5 [%cal Ga6c7]", "...Lg7 drückt auf b2 [%cal Gg7b2]"]
+opponent_ideas = ["a4-a5 gewinnt Raum [%cal Ra4a5]", "Sd2-c4 [%cal Rf3d2]"]
+continuation = "11.Te1 Sb4: ausgeglichen."
+
+[[variations]]
+id = "h3"
+file = "h3.pgn"
+group = "e4"
+title = "7.Sf3 Lg7 8.h3 (Ld3)"
+intro = "Weiß verhindert ...Lg4 und baut mit Ld3 auf, du setzt auf ...b5."
+[variations.summary]
+why = "Gegenspiel am Damenflügel statt Passivität."
+my_ideas = ["...b5 sprengt das Zentrum [%cal Gb7b5]", "...Se5 setzt sich fest [%cal Gd7e5]", "...Te8 drückt auf e4 [%cal Ge8e4]"]
+opponent_ideas = ["e5-Durchbruch [%cal Re4e5]", "Lf4 und Dc2 [%cal Rc1f4]"]
+continuation = "Weiß hat Raum, du hast Gegenspiel."
+
+[[variations]]
+id = "taimanov"
+file = "taimanov.pgn"
+group = "f4"
+title = "Taimanov-Angriff 7.f4 Lg7 8.Lb5+"
+intro = "Weiß greift mit f4 und Lb5+ an, du bleibst ruhig und zielst auf e4."
+[variations.summary]
+why = "Nach dem Schach hat Weiß viel Zentrum, aber lockere Felder."
+my_ideas = ["...Sb4 stört den Aufbau [%cal Gb4c2]", "...Se5 setzt sich fest [%cal Gd7e5]", "...Lg4 und ...Te8 [%cal Gc8g4]"]
+opponent_ideas = ["e5-Durchbruch [%cal Re4e5]", "Sd2 und Dd2 [%cal Rf3d2]"]
+continuation = "12.Lf1 Sa6: ausgeglichen."
+
+[[variations]]
+id = "mikenas"
+file = "mikenas.pgn"
+group = "f4"
+title = "Mikenas-Angriff 8.e5"
+intro = "Weiß opfert Bauern für schnellen Angriff, du nimmst und spielst ...Sd7xe5."
+[variations.summary]
+why = "Der Springer auf e5 ist stark und Weiß hat Löcher."
+my_ideas = ["...Se5 setzt sich fest [%cal Ge5c4]", "...Lg7 zielt auf b2 [%cal Gg7b2]", "...Dh4+ nutzt die offene Diagonale [%cal Gd8h4]"]
+opponent_ideas = ["Lf4 greift e5 an [%cal Rc1f4]", "Lc4 zielt auf e6 [%cal Rf1c4]"]
+continuation = "12.Lf4 Dh4+: Schwarz steht gut."
+
+[[variations]]
+id = "4p"
+file = "4p.pgn"
+group = "f4"
+title = "Vier Bauern 7.f4 Lg7 8.Sf3"
+intro = "Weiß baut das maximale Zentrum auf, du greifst es mit ...Te8 an."
+[variations.summary]
+why = "Greife das Zentrum an, bevor es durchbricht."
+my_ideas = ["...Te8 drückt auf e4 [%cal Ge8e4]", "...Se5 setzt sich fest [%cal Gd7e5]", "...Lg4 fesselt [%cal Gc8g4]"]
+opponent_ideas = ["e5-Durchbruch [%cal Re4e5]", "f4-f5 [%cal Rf4f5]"]
+continuation = "Weiß hat Zentrum, du hast Gegenspiel."
+
+[[variations]]
+id = "fianchetto"
+file = "fianchetto.pgn"
+group = "ruhig"
+title = "Fianchetto 6.Sf3 g6 7.g3"
+intro = "Weiß fianchettiert, du spielst ...Sa6-c7 und ...b5."
+[variations.summary]
+why = "Ruhiges System, dein Gegenspiel bleibt am Damenflügel."
+my_ideas = ["...Sc7 und ...b5 [%cal Gc7b5]", "...La6 tauscht [%cal Gc8a6]", "...Lg7 drückt auf b2 [%cal Gg7b2]"]
+opponent_ideas = ["Lf4 greift d6 an [%cal Rf4d6]", "a4-a5 [%cal Ra4a5]"]
+continuation = "Ausgeglichen, du hast Gegenspiel am Damenflügel."
+
+[[variations]]
+id = "ritter"
+file = "ritter.pgn"
+group = "ruhig"
+title = "Springerrundgang 6.Sf3 g6 7.Sd2"
+intro = "Weiß hält e4 stabil mit Sd2 und Le2, du spielst am Damenflügel."
+[variations.summary]
+why = "Weiß will mit Sd2-c4 und a4 Raum, du antwortest mit ...Sc7 und ...b5."
+my_ideas = ["...Sc7 und ...b5 [%cal Gc7b5]", "...La6 tauscht [%cal Gc8a6]", "...Lg7 drückt auf b2 [%cal Gg7b2]"]
+opponent_ideas = ["Sc4 zielt auf d6 [%cal Rd2c4]", "a4-a5 [%cal Ra4a5]"]
+continuation = "Ausgeglichen, du hast Gegenspiel am Damenflügel."
+
