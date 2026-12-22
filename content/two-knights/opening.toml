@@ -1,0 +1,115 @@
+name = "Two Knights Defense"
+side = "black"
+description = "1.e4 e5 2.Sf3 Sc6 3.Lc4 Sf6: aktives Spiel mit Druck auf e4, scharf gegen 4.Sg5 und 4.d4."
+
+[[groups]]
+id = "d3"
+name = "Ruhig mit 4.d3"
+description = "Weiß baut solide auf: du entwickelst den Läufer und hältst e5."
+
+[[groups]]
+id = "ng5"
+name = "Scharf mit 4.Sg5"
+description = "Weiß droht auf f7: du antwortest im Zentrum mit ...d5."
+
+[[groups]]
+id = "zentrum"
+name = "Zentrum 4.d4 und 4.Sc3"
+description = "Weiß öffnet das Spiel: du holst Bauern oder greifst an."
+
+[[variations]]
+id = "d3-bc5"
+file = "d3-bc5.pgn"
+group = "d3"
+title = "4.d3 Lc5: Hauptlinie"
+intro = "Weiß baut ruhig auf: du hältst die Diagonale gegen f2 und tauschst den Läufer c4."
+[variations.summary]
+why = "Der Lc5 bleibt aktiv, ...Le6 tauscht Weißens besten Läufer."
+my_ideas = ["...Lc5 zielt auf f2 [%cal Gc5f2]", "...Da7 stützt den Läufer [%cal Ga7c5]"]
+opponent_ideas = ["Sf1-e3 tauscht den Lc5 [%cal Rf1e3]", "Lb5 fesselt den Sc6 [%cal Rb5c6]"]
+continuation = "12.Le3 Lxe3 13.Sxe3 Se7: ausgeglichen."
+
+[[variations]]
+id = "d3-be7"
+file = "d3-be7.pgn"
+group = "d3"
+title = "4.d3 Le7: solide Aufstellung"
+intro = "Du baust kompakt auf und bremst Weiß mit ...Sa5 und ...c5."
+[variations.summary]
+why = "Nach ...Sa5 und ...c5 hat Weiß keinen Zugriff auf d5."
+my_ideas = ["...b5 oder ...Le6 gegen den La2 [%cal Gc8e6]", "...c5 und ...Sc6 halten das Zentrum [%cal Gc6d4]"]
+opponent_ideas = ["Sa3-c4 erobert d6 [%cal Ra3c4]", "Lc1-d2 und b4 [%cal Rc1d2]"]
+continuation = "11.Ld2 a6 12.h3 Tb8: ausgeglichen."
+
+[[variations]]
+id = "ng5"
+file = "ng5.pgn"
+group = "ng5"
+title = "4.Sg5 d5 5.exd5 Sa5: Hauptlinie"
+intro = "Du opferst einen Bauern für Entwicklung und Angriff auf Weißens König."
+[variations.summary]
+why = "Weiß hat einen Bauern mehr, du hast Figurenspiel und Druck auf h2."
+my_ideas = ["...f5 greift e4 an [%cal Gf5e4]", "...Dh4 gegen h2 [%cal Gd8h4]"]
+opponent_ideas = ["Sf3-e5 stört deine Figuren [%cal Rf3e5]", "Lxf5 [%cal Rd3f5]"]
+continuation = "12.Sxe5 Df6 13.Sf3 g5: scharf, ausgeglichen."
+
+[[variations]]
+id = "traxler"
+file = "traxler.pgn"
+group = "ng5"
+title = "Traxler-Gegenangriff 4...Lc5"
+intro = "Du ignorierst Sg5 und greifst f2 an: wilde Linie mit Königsmarsch."
+[variations.summary]
+why = "Die offene f-Linie und die Springer-Aktivität geben dir Ausgleich."
+my_ideas = ["...Tf8 nutzt die f-Linie [%cal Gf8f2]", "...Sxe4 holt den Bauern [%cal Gf6e4]"]
+opponent_ideas = ["Sg5-f7 gabelt [%cal Rg5f7]", "Dh5 gegen den König [%cal Rd1h5]"]
+continuation = "8.Lxc6 bxc6: unklar, aber spielbar."
+
+[[variations]]
+id = "fried-liver"
+file = "fried-liver.pgn"
+group = "ng5"
+title = "Fried-Liver-Angriff 5...Sxd5?!"
+intro = "Nach 5...Sxd5 6.Sxf7 opfert Weiß eine Figur: du musst genau verteidigen."
+[variations.summary]
+why = "Nach ...Sb4 und ...c6 wird dein König sicher und du gewinnst die Figur zurück."
+my_ideas = ["...Sb4 greift c2 an [%cal Gb4c2]", "...Dg6 zielt auf Weißens Läufer [%cal Gg6e4]"]
+opponent_ideas = ["Se4 greift an [%cal Rc3e4]", "Lg5 fesselt [%cal Rc1g5]"]
+continuation = "13.a3 Sxc3: Schwarz hat die Figur zurückgewonnen."
+
+[[variations]]
+id = "d4-nxe4"
+file = "d4-nxe4.pgn"
+group = "zentrum"
+title = "4.d4 exd4 5.0-0 Sxe4"
+intro = "Du nimmst den Bauern e4 und hältst ihn mit ...d5."
+[variations.summary]
+why = "Die Dame bleibt flink, Läufer und Springer kommen zu starkem Spiel."
+my_ideas = ["...Lxh2+ droht [%cal Gd6h2]", "...Dxa2 holt einen Bauern [%cal Ga5a2]"]
+opponent_ideas = ["Lg5 greift Td8 an [%cal Rc1g5]", "Dxd4 [%cal Rd1d4]"]
+continuation = "13.Lg5 Tde8: scharf, ausgeglichen."
+
+[[variations]]
+id = "d4-bc5"
+file = "d4-bc5.pgn"
+group = "zentrum"
+title = "4.d4 exd4 5.0-0 Lc5: Max-Lange-Angriff"
+intro = "Weiß stürmt mit e5 und Sg5: du hältst mit der Dame den Angriff."
+[variations.summary]
+why = "Genaue Züge der Dame bringen dich ins Ziel: Du hast die Figur extra."
+my_ideas = ["...Dxe4 greift an [%cal Ge5e4]", "...Lb6 stützt dich [%cal Gc5b6]"]
+opponent_ideas = ["Sxc5 tauscht den Läufer [%cal Re4c5]", "Dxd4 [%cal Rd1d4]"]
+continuation = "13.Sxe6 fxe6: scharf, ausgeglichen."
+
+[[variations]]
+id = "nc3"
+file = "nc3.pgn"
+group = "zentrum"
+title = "4.Sc3 Sxe4"
+intro = "Du nimmst den Bauern und gabelst die Figuren mit ...d5."
+[variations.summary]
+why = "Du gleichst aus: Weiß hat den Läuferpaar-Vorteil, du die bessere Struktur."
+my_ideas = ["...Sd4 greift an [%cal Gc6d4]", "...Dh4 gegen h2 [%cal Gd8h4]"]
+opponent_ideas = ["Lxh7+ opfert auf h7 [%cal Re4h7]", "d3 und Lg5 [%cal Rc1g5]"]
+continuation = "10.c3: ausgeglichen."
+
