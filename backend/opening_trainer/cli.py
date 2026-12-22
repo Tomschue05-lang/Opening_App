@@ -14,8 +14,22 @@ import sys
 import threading
 import time
 import webbrowser
+from pathlib import Path
 
 from .app import CONTENT_DIR, FRONTEND_DIST, ROOT
+
+
+def needs_npm_ci(frontend: Path) -> bool:
+    """Braucht das Frontend ein ``npm ci``? Nur wenn ``node_modules`` fehlt oder ``package-lock.json``
+    neuer ist als die Markierung, die npm nach jeder Installation in ``node_modules/.package-lock.json`` schreibt."""
+    modules = frontend / "node_modules"
+    if not modules.is_dir():
+        return True
+    marker = modules / ".package-lock.json"
+    lock = frontend / "package-lock.json"
+    if not marker.exists():
+        return True
+    return lock.exists() and lock.stat().st_mtime > marker.stat().st_mtime
 
 
 def ensure_frontend() -> bool:
@@ -31,7 +45,9 @@ def ensure_frontend() -> bool:
         return False
     print("Frontend wird einmalig gebaut …")
     fe = ROOT / "frontend"
-    subprocess.run([npm, "install"], cwd=fe, check=True)  # noqa: S603 (npm aus shutil.which, feste Argumente)
+    if needs_npm_ci(fe):
+        # `npm ci` statt `npm install`: hält sich an package-lock.json und verändert sie nie
+        subprocess.run([npm, "ci"], cwd=fe, check=True)  # noqa: S603 (npm aus shutil.which, feste Argumente)
     subprocess.run([npm, "run", "build"], cwd=fe, check=True)  # noqa: S603 (wie oben)
     return True
 
