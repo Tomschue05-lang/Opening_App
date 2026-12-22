@@ -9,6 +9,8 @@
   import type { Color, Key } from '@lichess-org/chessground/types';
   import '@lichess-org/chessground/assets/chessground.base.css';
   import '../assets/pieces/staunty/staunty.css';
+  import PromotionPicker from './PromotionPicker.svelte';
+  import { promotionColor, type PromotionPiece } from '../lib/promotion';
   import { COLORS, arrowPoints, squareCenter, type Badge, type Shape, type ShapeColor } from '../lib/shapes';
 
   interface Props {
@@ -25,7 +27,10 @@
     /** Erzwingt ein Neusetzen der Stellung, auch wenn sich die FEN nicht geändert hat. */
     version?: number;
     premove?: boolean;
-    onmove: (from: Key, to: Key) => void;
+    /** `promotion` kommt nur mit `choosePromotion` und ist dann die gewählte Figur. */
+    onmove: (from: Key, to: Key, promotion?: PromotionPiece) => void;
+    /** Bei Umwandlung erst die Figur wählen lassen (Gegen Maia, Puzzles, Analyse). Aus: Seite entscheidet selbst. */
+    choosePromotion?: boolean;
     /** Selbst gezeichnete Pfeile (Rechtsklick). Bindbar, damit die Seite sie lesen und umfärben kann (Plan-Quiz). */
     drawn?: Shape[];
   }
@@ -43,6 +48,7 @@
     version = 0,
     premove = false,
     onmove,
+    choosePromotion = false,
     drawn = $bindable([]),
   }: Props = $props();
 
@@ -57,7 +63,7 @@
       coordinates: true,
       animation: { enabled: true, duration: 180 },
       highlight: { lastMove: true, check: true },
-      movable: { free: false, showDests: true, events: { after: (o, d) => onmove(o, d) } },
+      movable: { free: false, showDests: true, events: { after: (o, d) => handleMove(o, d) } },
       premovable: { enabled: true },
       // keine halbtransparente Geisterfigur am Ursprungsfeld: das Feld bleibt leer, die Figur folgt dem Cursor
       draggable: { showGhost: false },
@@ -80,8 +86,36 @@
     cg?.destroy();
   });
 
+  // Offene Umwandlung: der Bauer steht schon auf dem Zielfeld, der Zug wird erst nach der Wahl gemeldet
+  let pending = $state<{ from: Key; to: Key; color: 'w' | 'b' } | null>(null);
+
+  function handleMove(from: Key, to: Key) {
+    const color = choosePromotion ? promotionColor(fen, from, to) : null;
+    if (color) pending = { from, to, color };
+    else onmove(from, to);
+  }
+  function pick(piece: PromotionPiece) {
+    const p = pending;
+    pending = null;
+    if (p) onmove(p.from, p.to, piece);
+  }
+  function cancelPick() {
+    pending = null;
+    sync(); // Bauer zurück aufs Ausgangsfeld
+  }
+  // Neue Stellung oder Seitenwechsel: eine offene Wahl verfällt
+  $effect(() => {
+    void fen;
+    void version;
+    pending = null;
+  });
+
   $effect(() => {
     void version;
+    sync();
+  });
+
+  function sync() {
     if (!cg) return;
     cg.set({
       fen,
@@ -96,7 +130,7 @@
       premovable: { enabled: premove },
     });
     if (premove && movable === turnColor) cg.playPremove();
-  });
+  }
 
   // ---------- selbst gezeichnete Pfeile ----------
   let drawing = $state<{ orig: string; dest: string; color: ShapeColor } | null>(null);
@@ -215,6 +249,9 @@
       {/key}
     {/if}
   </svg>
+  {#if pending}
+    <PromotionPicker to={pending.to} color={pending.color} {orientation} onpick={pick} oncancel={cancelPick} />
+  {/if}
 </div>
 
 <style>

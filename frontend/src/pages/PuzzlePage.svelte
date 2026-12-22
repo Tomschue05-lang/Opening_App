@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { PromotionPiece } from '../lib/promotion';
   // Opening-Puzzles (U1): Man steht mitten in einem Opening und findet die nächsten 2–3 Buchzüge.
   // Erst die Auswahl (#/puzzles), dann unbegrenzt Stellungen (#/puzzles/go/<ids>). Logik in puzzle-core.ts.
   import { onDestroy, untrack } from 'svelte';
@@ -160,12 +161,12 @@
     });
   }
 
-  function onmove(from: Key, to: Key) {
+  function onmove(from: Key, to: Key, promotion?: PromotionPiece) {
     if (phase !== 'play' || !node) {
       version++;
       return;
     }
-    const m = tryMove(game, { from, to, promotion: promotionFor(game, from, to) });
+    const m = tryMove(game, { from, to, promotion: promotion ?? promotionFor(game, from, to) });
     if (!m) {
       version++;
       return;
@@ -343,7 +344,7 @@
       <div class="center">
         <CoachBubble kind={coach.kind} title={coach.title} lead={coach.text} live />
         <div class="bwrap">
-          <Board {...board} {orientation} {onmove} />
+          <Board {...board} {orientation} {onmove} choosePromotion />
         </div>
       </div>
 

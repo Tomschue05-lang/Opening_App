@@ -5,6 +5,7 @@ import type { Key } from '@lichess-org/chessground/types';
 import type { Shape } from './shapes';
 import { engine, scoreNum, type Analysis as EngineResult } from './engine';
 import { requestThreat, nullFen, type ThreatResult } from './threat';
+import type { PromotionPiece } from './promotion';
 import { promotionFor, START_FEN, strip, toUci, tryMove, uciMove } from './chess';
 
 export interface Classification {
@@ -59,9 +60,9 @@ export class AnalysisBoard {
     this.run();
   }
 
-  move(from: string, to: string) {
+  move(from: string, to: string, promotion?: PromotionPiece) {
     const g = new Chess(this.fen);
-    const m = tryMove(g, { from, to, promotion: promotionFor(g, from, to) });
+    const m = tryMove(g, { from, to, promotion: promotion ?? promotionFor(g, from, to) });
     if (!m) {
       this.goto(this.cur);
       return;
