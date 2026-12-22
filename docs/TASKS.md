@@ -145,7 +145,7 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | P9 | Ein Client für chess.com und Lichess: Sperre, Token-Bucket, Backoff, Circuit-Breaker | – | S | ✅ |
 | P10 | Aufbewahrung und Löschkonzept (Fristen, nächtliche GC, DuckDB-CHECKPOINT) | P5 | S | ⬜ |
 | P11 | Meine Partien liest aus dem Warehouse (ein Datenweg) | L1, L2 | L | ⬜ (Befund 22.12.2026: zwei Wege, nur Insights-Reiter „Repertoire“ liest noch direkt aus dem chess.com-Cache; aufgeteilt in P11a–c) |
-| P11a | Warehouse-Endpunkt für Partien im bisherigen `RawGame`-Format (Züge aus `fact_move`, `rep_exit_*` → `left_repertoire_at`), mit ETag; Tests vergleichen mit `chesscom_cache.games` | L1 | M | 🟡 auf `feature/p11a-warehouse-partien` |
+| P11a | Warehouse-Endpunkt für Partien im bisherigen `RawGame`-Format (Züge aus `fact_move`, `rep_exit_*` → `left_repertoire_at`), mit ETag; Tests vergleichen mit `chesscom_cache.games` | L1 | M | ✅ (22.12.2026) |
 | P11b | Repertoire-Reiter (`chesscom-api.ts`, `partien-store.svelte.ts`) auf den Warehouse-Endpunkt und Job-Polling umstellen, ein Sync-Ablauf statt zwei, Oberfläche unverändert (offen für Tom: Fortschritt „Monat x von y“ aus `months_done`/`months_total`) | P11a | M | ⬜ |
 | P11c | Alte Endpunkte `/api/chesscom/{user}/status,sync,games,summary` entfernen; `/analysis` bleibt im Dateispeicher; Tests anpassen | P11b | S | ⬜ |
 | P12 | ⚠ Spike: Engine-Durchsatz und Kosten (WASM über Node gegen natives Stockfish) | – | S | ✅ (Bericht `docs/spikes/p12-engine.md`) |
@@ -153,9 +153,9 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | **Q** | **Ideen zu den Insights (Vorschläge, noch nicht entschieden)** | | | |
 | Q1 | Eigener Eröffnungsbaum aus den eigenen Partien mit Score je Zug | L3 | M | ⬜ |
 | Q2 | Repertoire-Lücken aus dem Warehouse direkt als Übungslinie | L3, I6 | S | ⬜ |
-| N4 | Konsolenfehler beim Seitenwechsel beheben: „Unexpected duplicate view-transition-name: page“ und „Transition was aborted … Snapshot capture failed“ (z. B. Start → #/o/london), gefunden beim Prüflauf am 22.12.2026 | N2 | S | 🟡 auf `feature/n4-view-transition` |
-| N5 | CI auf main rot (seit PR #22): Unterverwandlung 7...fxg1=S+ (Albin, Lasker-Falle) war im Training nicht spielbar, weil immer in eine Dame verwandelt wurde; der Trainer nimmt jetzt die Figur aus dem Repertoire | – | S | 🟡 auf `feature/n5-unterverwandlung` |
-| N6 | Figurenauswahl bei der Umwandlung im freien Spiel (Gegen Maia, Puzzles, Analyse): heute immer Dame | N5 | S | 🟡 auf `feature/n6-umwandlung-auswahl` (baut auf N5 auf) |
+| N4 | Konsolenfehler beim Seitenwechsel beheben: „Unexpected duplicate view-transition-name: page“ und „Transition was aborted … Snapshot capture failed“ (z. B. Start → #/o/london), gefunden beim Prüflauf am 22.12.2026 | N2 | S | ✅ (22.12.2026) |
+| N5 | CI auf main rot (seit PR #22): Unterverwandlung 7...fxg1=S+ (Albin, Lasker-Falle) war im Training nicht spielbar, weil immer in eine Dame verwandelt wurde; der Trainer nimmt jetzt die Figur aus dem Repertoire | – | S | ✅ (22.12.2026) |
+| N6 | Figurenauswahl bei der Umwandlung im freien Spiel (Gegen Maia, Puzzles, Analyse): heute immer Dame | N5 | S | ✅ (22.12.2026) |
 | Q3 | Kennzahlen über die Zeit (Monatsverlauf) | L3–L8 | S | ⬜ |
 | Q4 | Größte eigene Fehler je Partie als Karten in der Wiederholung | L5 | M | ⬜ |
 | Q5 | Lichess-Puzzle-Datenbank (CC0) als Quelle für L10 | L10 | S | ⬜ |
@@ -170,7 +170,7 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | **W** | **Runde 9b: Neue Struktur Openings · Train · Tools · Insights (Tom, 21.12.2026; Details je Task in `docs/tasks/W*.md` auf dem Branch)** | | | |
 | W1 | Navigation: vier Tabs, Unterleiste Train (Perfektionieren, Puzzles) und Tools (Gegen Maia, Analyse) | – | S | ✅ (PR #20, 22.12.2026) |
 | W2 | Wiederholen entfernen (Route, Modus, Hilfe), alte Daten laden weiter | – | S | ✅ (PR #20, 22.12.2026) |
-| W3 | Meisterung und Gold: Kacheln ohne „x fällig“ und ohne „Alle gemischt üben“, Perfektionieren nur Ungemeistertes, goldene Varianten und Kacheln, Auswahl mit Fortschritt | – | M | ⬜ segudy (`feature/w3-meisterung-gold`, Issue #19) |
+| W3 | Meisterung und Gold: Kacheln ohne „x fällig“ und ohne „Alle gemischt üben“, Perfektionieren nur Ungemeistertes, goldene Varianten und Kacheln, Auswahl mit Fortschritt | – | M | ✅ (PR #21, 22.12.2026, mit W3b Gold als Liquid Glass) |
 | W4 | Zusammenführen W1–W3: tote Fälligkeits-Logik in `progress-core.ts` entfernen, Anforderungen 3, 4.7, 4.8 nachziehen | W1–W3 | S | ⬜ |
 
 **Runde 6, Reihenfolge und was parallel geht** (Stand 21.12.2026):
@@ -1140,7 +1140,7 @@ Gefunden beim Zusammenführen von M2, P4, P7, P9, N3, L9 und beim Abschluss von 
 | L9b | Insights je Opening: Muster-Diagramme mit dem neuen `opening`-Filter, Partienliste mit Sprung zur Partie, chess.com-Sync-Knopf auf der Insights-Seite | L3b, L9 | M | ✅ |
 | L4b | Analyse in der Oberfläche: Umfang beim ersten Import abfragen (neueste 500 oder alle), Fortschritt und Restzeit anzeigen | L4 | S | ✅ |
 | L4c | ⚠ Server-Modus: Worker als eigener Prozess trotz DuckDB-Einzelschreiber (Lese-Snapshot oder alle Schreibvorgänge als Jobs); vorhandene Lichess-Bewertungen übernehmen; Kontingent je Nutzer | L4, P3 | M | gestrichen (nur lokal ohne Login, 9.7) |
-| L12 | `ingest.py` und `importer.py` zusammenführen (ein Importweg); öffentliche Warehouse-Prüffunktion für `/readyz` (P4) | L2, P4 | S | 🟡 auf `feature/l12-ein-importweg` |
+| L12 | `ingest.py` und `importer.py` zusammenführen (ein Importweg); öffentliche Warehouse-Prüffunktion für `/readyz` (P4) | L2, P4 | S | ✅ (22.12.2026) |
 | M2b | Login-Nachträge: Proxy-Header (echte Client-IP für Rate-Limit), Aufräumen abgelaufener Sitzungen, „Überall abmelden“, E2E-Test im Server-Modus | M2 | S | entfernt (M7) |
 | N3b | Letzte Breakpoints vereinheitlichen: AppBar 900 → 1024 oder 760, Meine Partien 960 → 1024 | N3 | S | ✅ (21.12.2026; AppBar und Insights 1023, Taktik 760, Hilfe 599; „Meine Partien 960“ gab es nicht mehr) |
 | L5b | Schwellen der Zugklassen entscheiden: 10/20/30 Prozentpunkte (heute, wie I9) oder 5/10/15 wie Lichess; danach Analyse-Seite und Warehouse gemeinsam umstellen und `CLASSIFY_VERSION` hochzählen | L5 | S | ✅ chess.com-Schwellen 5/10/20 (Entscheidung Tom 21.12.2026, Regelversion c2) |
@@ -1164,7 +1164,7 @@ Gefunden beim Zusammenführen von M2, P4, P7, P9, N3, L9 und beim Abschluss von 
 | N3c | Tableiste zwischen 760 und 1023 px: Sie scrollt waagerecht mit versteckter Scrollleiste, bei 768 px sind „Gegen Maia“ und „Insights“ nicht zu sehen. Entscheidung Tom: Menü-Button schon unter 1024 px oder Verlauf am Rand als Hinweis auf weitere Tabs | N3b | S | ❓ |
 | N3d | Menü-Button unter 760 px kürzt „Openings“ zu „Ope…“; Beschriftung muss vollständig passen | N3b | S | ✅ (21.12.2026; unter 600 px Streak und Hilfe im Menü-Panel; gemessen 320–600 px ohne Überlauf) |
 | K7b | Deploy-Vorlage `docs/betrieb/k7-deploy-vorlage.md` und `docs/CYBERSECURITY_FINDINGS.md` an „kein Login, nur lokal“ anpassen (beschreiben noch Server-Modus, Secret und Login-Empfehlungen) | M7 | S | ⬜ |
-| M8 | Prüfen, ob `linked_accounts` und `users.deleted_at` noch gebraucht werden (App-Code nutzt `linked_accounts` nicht, nur Tests); sonst per Migration entfernen | M7 | S | 🟡 auf `feature/m8-nutzermodell-rest` (beides ungenutzt, Migration 0004 entfernt es) |
-| R1 | Inhalte-Nacharbeit der 35 neuen Openings (22.12.2026): einheitliche oder fehlende Tipps individuell schreiben (u. a. Philidor, Smith-Morra, Closed Sicilian, English, Modern, Alekhine), späte Züge gegen Theorie prüfen | Inhalte | M | 🟡 auf `feature/q1-tipps-a` … `-d` (alle eigenen Züge mit Tipp) |
+| M8 | Prüfen, ob `linked_accounts` und `users.deleted_at` noch gebraucht werden (App-Code nutzt `linked_accounts` nicht, nur Tests); sonst per Migration entfernen | M7 | S | ✅ (22.12.2026) |
+| R1 | Inhalte-Nacharbeit der 35 neuen Openings (22.12.2026): einheitliche oder fehlende Tipps individuell schreiben (u. a. Philidor, Smith-Morra, Closed Sicilian, English, Modern, Alekhine), späte Züge gegen Theorie prüfen | Inhalte | M | ✅ (22.12.2026) |
 | R2 | Linienauswahl gegen die Lichess-Online-Datenbank (Elo 1600–2000) prüfen: der Explorer verlangt seit Dezember 2026 ein Token; `LICHESS_TOKEN` setzen, `uv run trainer stats` neu laufen lassen, seltene Linien streichen und häufige ergänzen | R1 | S | ⬜ (Token von Tom nötig) |
 | O10 | Unbekannte `/api`-Pfade lieferten 200 mit der Oberfläche (SPA-Fallback), jetzt 404 als JSON | M7 | S | 🟡 auf `feature/o10-api-404` |
