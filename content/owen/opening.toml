@@ -1,0 +1,168 @@
+name = "Owen's Defense"
+side = "black"
+description = "1.e4 b6: Der Läufer zielt von b7 auf e4, solide und flexibel."
+
+[[groups]]
+id = "e6"
+name = "3.Ld3 e6"
+description = "Der klassische Aufbau mit ...e6 gegen Ld3 und Sf3."
+
+[[groups]]
+id = "sf6"
+name = "3.Ld3 Sf6"
+description = "Weiß spielt De2 oder Sd2, du bleibst bei ...Sf6."
+
+[[groups]]
+id = "sc3"
+name = "3.Sc3"
+description = "Weiß entwickelt den Sc3, du antwortest mit ...e6."
+
+[[groups]]
+id = "and"
+name = "Andere Aufbauten"
+description = "Fianchetto mit ...g6 und die Zentrumsstütze Sd2."
+
+[[variations]]
+id = "e6-c3"
+file = "e6-c3.pgn"
+group = "e6"
+title = "3.Ld3 e6 4.Sf3 c5 5.c3"
+intro = "Weiß stützt d4 mit c3, du entwickelst solide mit ...Sf6 und ...Le7."
+[variations.summary]
+why = "Gegen die Zentrumsstütze c3 bringst du Figuren heraus und rochierst."
+my_ideas = ["...Sc6 und ...d5 [%cal Gb8c6,Gd7d5]", "...cxd4 öffnet Lb7 [%cal Gc5d4]", "Lb7 drückt auf e4 [%cal Gb7e4]"]
+opponent_ideas = ["e5 vertreibt den Springer [%cal Re4e5]", "Sbd2 und Te1 [%cal Rb1d2]"]
+continuation = "8.Sbd2 cxd4 9.cxd4 d5: ausgeglichen."
+
+[[variations]]
+id = "e6-o-o"
+file = "e6-o-o.pgn"
+group = "e6"
+title = "3.Ld3 e6 4.Sf3 c5 5.0-0"
+intro = "Weiß rochiert früh, du tauschst auf d4 und holst dir Zentrumsfelder."
+[variations.summary]
+why = "Nach dem Abtausch auf c6 steht dein Läufer aktiv auf der Diagonale."
+my_ideas = ["...Le7 und ...0-0 [%cal Gf8e7]", "Lc6 drückt auf e4 [%cal Gc6e4]"]
+opponent_ideas = ["e5 vertreibt den Sf6 [%cal Re4e5]", "Df3 gegen Lc6 [%cal Rd1f3]"]
+continuation = "9.Df3 Le7: ausgeglichen."
+
+[[variations]]
+id = "e6-d6"
+file = "e6-d6.pgn"
+group = "e6"
+title = "3.Ld3 e6 4.Sf3 d6"
+intro = "Mit ...d6 und ...Sd7 baust du ein flexibles Zentrum wie in der Altindischen Verteidigung."
+[variations.summary]
+why = "Beide Springer decken e5 und c5, der Läufer b7 wartet auf ...c5 oder ...e5."
+my_ideas = ["...c5 oder ...e5 [%cal Gc7c5,Ge6e5]", "...Dc7 [%cal Gd8c7]", "Tc8 [%cal Ga8c8]"]
+opponent_ideas = ["e5 gewinnt Raum [%cal Re4e5]", "Lc2 und Dd3 [%cal Rd3c2]"]
+continuation = "9.Lc2 c5 10.Le3: ausgeglichen."
+
+[[variations]]
+id = "sf6-d5"
+file = "sf6-d5.pgn"
+group = "sf6"
+title = "3.Ld3 Sf6 4.De2 d5"
+intro = "Du greifst nach e5 mit ...d5 und ...c5 sofort das Zentrum an."
+[variations.summary]
+why = "Nach e5 ist ...c5 der Hebel gegen die Bauernkette."
+my_ideas = ["...cxd4 gegen d4 [%cal Gc5d4]", "...f6 gegen e5 [%cal Gf7f6]", "...Le7 [%cal Gf8e7]"]
+opponent_ideas = ["Ld3 zielt auf h7 [%cal Rd3h7]", "f4 stützt e5 [%cal Rf2f4]"]
+continuation = "9.Sbd2 cxd4 10.cxd4 f6: ausgeglichen."
+
+[[variations]]
+id = "sf6-c5"
+file = "sf6-c5.pgn"
+group = "sf6"
+title = "3.Ld3 Sf6 4.De2 c5"
+intro = "Gegen die Damenaufstellung auf e2 spielst du ...c5 und ...Le7."
+[variations.summary]
+why = "Nach dem Tausch auf d4 hast du ein solides Zentrum und Druck auf e4."
+my_ideas = ["...d5 oder ...Sc6 [%cal Gd7d5]", "...Sc6 gegen d4 [%cal Gb8c6]"]
+opponent_ideas = ["e5 vertreibt den Springer [%cal Re4e5]", "Sc3 und Td1 [%cal Rb1c3]"]
+continuation = "9.Sc3 Sc6 10.Td1: ausgeglichen."
+
+[[variations]]
+id = "sf6-nc6"
+file = "sf6-nc6.pgn"
+group = "sf6"
+title = "3.Ld3 Sf6 4.De2 Sc6"
+intro = "Mit ...Sc6 und ...e5 nimmst du das Zentrum direkt wie in der Philidor-Struktur."
+[variations.summary]
+why = "Die Bauern d6 und e5 stehen stabil, Lb7 und Sc6 spielen mit."
+my_ideas = ["...Sd7 [%cal Gf6d7]", "...exd4 bei Gelegenheit [%cal Ge5d4]"]
+opponent_ideas = ["d5 sperrt dein Zentrum [%cal Rd4d5]", "Sbd2 und Sc4 [%cal Rb1d2]"]
+continuation = "8.Sbd2 0-0 9.Sc4: ausgeglichen."
+
+[[variations]]
+id = "sf6-nd2"
+file = "sf6-nd2.pgn"
+group = "sf6"
+title = "3.Ld3 Sf6 4.Sd2 e6"
+intro = "Weiß stützt e4 mit dem Springer, du antwortest mit ...c5 gegen d4."
+[variations.summary]
+why = "Du entwickelst ruhig und hältst den Hebel ...c5 bereit."
+my_ideas = ["...Sc6 und ...d6 [%cal Gb8c6]", "...cxd4 und ...d5 [%cal Gc5d4]"]
+opponent_ideas = ["e5 und Lxh7 als Falle [%cal Rd3h7]", "De2 und Te1 [%cal Rd1e2]"]
+continuation = "8.De2 Sc6 9.Te1: ausgeglichen."
+
+[[variations]]
+id = "nc3-bb4"
+file = "nc3-bb4.pgn"
+group = "sc3"
+title = "3.Sc3 e6 4.Sf3 Lb4"
+intro = "Du fesselst den Sc3 und greifst e4 mit ...d5 an."
+[variations.summary]
+why = "Die Fesselung bindet e4, danach tauschst du im Zentrum."
+my_ideas = ["...Lb4 fesselt den Sc3 [%cal Gb4c3]", "...c5 gegen d4 [%cal Gc7c5]", "...f6 gegen e5 [%cal Gf7f6]"]
+opponent_ideas = ["Lxh7+ als Falle [%cal Rd3h7]", "f4 stützt e5 [%cal Rf2f4]"]
+continuation = "9.Lxh7+? Kxh7 10.Sg5+ Kg8: Weiß hat nichts."
+
+[[variations]]
+id = "nc3-bd3"
+file = "nc3-bd3.pgn"
+group = "sc3"
+title = "3.Sc3 e6 4.Ld3 Sf6"
+intro = "Gegen Ld3 stellst du ...d5 und ...c5 auf."
+[variations.summary]
+why = "Nach e5 greifst du die Kette mit ...c5 und ...Sc6 an."
+my_ideas = ["...cxd4 öffnet Lb7 [%cal Gc5d4]", "...Le7 und ...0-0 [%cal Gf8e7]"]
+opponent_ideas = ["Sb5 und Dxe6? [%cal Rc3b5]", "f4 und Sf3 [%cal Rf4f5]"]
+continuation = "9.0-0 Le7 10.Le3: ausgeglichen."
+
+[[variations]]
+id = "nc3-a3"
+file = "nc3-a3.pgn"
+group = "sc3"
+title = "3.Sc3 e6 4.a3 Sf6"
+intro = "Weiß verhindert ...Lb4, du schlägst mit ...c5 im Zentrum zurück."
+[variations.summary]
+why = "Nach dem Tausch auf d4 entwickelst du Figuren mit Tempo."
+my_ideas = ["...Le7 und ...0-0 [%cal Gf8e7]", "...Dc7 [%cal Gd8c7]"]
+opponent_ideas = ["Sxc6 und e5 [%cal Rd4c6]", "0-0 und Df3 [%cal Rd1f3]"]
+continuation = "8.Sxc6 Lxc6 9.0-0 Le7: ausgeglichen."
+
+[[variations]]
+id = "g6"
+file = "g6.pgn"
+group = "and"
+title = "3.Ld3 g6 4.Sf3 Lg7"
+intro = "Du baust ein modernes Fianchetto: Lb7 und Lg7 zielen aufs Zentrum."
+[variations.summary]
+why = "Zwei Läufer auf der langen Diagonale setzen das Zentrum unter Druck."
+my_ideas = ["...e5 oder ...c5 [%cal Ge7e5]", "...Sbd7 und ...e5 [%cal Gb8d7]"]
+opponent_ideas = ["e5 vertreibt den Sf6 [%cal Re4e5]", "c3 und Dc2 [%cal Rc2c3]"]
+continuation = "8.c3 Sbd7 9.Dc2 e5: ausgeglichen."
+
+[[variations]]
+id = "nd2"
+file = "nd2.pgn"
+group = "and"
+title = "3.Sd2 e6 4.Sgf3 c5"
+intro = "Weiß stützt e4 mit dem Springer, du bleibst bei ...e6 und ...c5."
+[variations.summary]
+why = "Gegen die ruhige Aufstellung genügt der Hebel ...c5 mit ...d5."
+my_ideas = ["...d5 oder ...d6 [%cal Gd7d5]", "...Sc6 und ...cxd4 [%cal Gb8c6]"]
+opponent_ideas = ["e5 vertreibt den Sf6 [%cal Re4e5]", "Te1 und Dc2 [%cal Rf1e1]"]
+continuation = "8.De2 Sc6 9.Te1: ausgeglichen."
+
