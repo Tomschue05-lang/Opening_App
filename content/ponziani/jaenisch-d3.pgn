@@ -1,0 +1,11 @@
+[Event "Ponziani: Jaenisch 4.d3"]
+[Result "*"]
+
+1. e4 { [%hint Der Königsbauer zwei Felder.] }
+1... e5 2. Nf3 { [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 3. c3 { Bereitet d4 vor. [%cal Gc3d4] [%hint Ein Bauer deckt d4: c3.] }
+3... Nf6 4. d3 { Ruhig: e4 ist gedeckt. [%cal Gd3e4] [%hint Decke e4 mit dem d-Bauern.] }
+4... d5 5. Nbd2 { Der Springer deckt e4 zusätzlich. [%cal Gd2e4] [%hint Entwickle den Damenspringer.] }
+5... Be7 6. Be2 { [%cal Gf1e2] [%hint Entwickle den Läufer nach e2.] }
+6... O-O 7. O-O { [%hint Rochiere.] }
+*

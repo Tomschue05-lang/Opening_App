@@ -1,0 +1,11 @@
+[Event "Ponziani: Gegengambit 3...f5"]
+[Result "*"]
+
+1. e4 { [%hint Der Königsbauer zwei Felder.] }
+1... e5 2. Nf3 { [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 3. c3 { Bereitet d4 vor. [%cal Gc3d4] [%hint Ein Bauer deckt d4: c3.] }
+3... f5 4. d4 { Das Zentrum öffnen. [%cal Gd4e5] [%hint Setze den d-Bauern nach d4.] }
+4... fxe4 5. Nxe5 { Gewinnt den Bauern zurück, Sc6 wird angegriffen. [%cal Ge5c6] [%hint Schlag auf e5.] }
+5... Nf6 6. Bg5 { Fesselt den Sf6 und deckt den Springer. [%cal Gg5f6] [%hint Entwickle den Läufer nach g5.] }
+6... d6 7. Nxc6 { Entfernt den Verteidiger. [%cal Ge5c6] [%hint Tausch auf c6.] }
+7... bxc6 *

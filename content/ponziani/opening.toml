@@ -1,0 +1,138 @@
+name = "Ponziani Opening"
+side = "white"
+description = "1.e4 e5 2.Sf3 Sc6 3.c3: Du bereitest d4 vor und baust ein starkes Bauernzentrum, mit Dame auf a4 oder Zentrumsstoß."
+
+[[groups]]
+id = "d5"
+name = "Gegenstoß 3...d5"
+description = "Dame auf a4 oder Lb5"
+
+[[groups]]
+id = "jaenisch"
+name = "Jaenisch-Gegenangriff 3...Sf6"
+description = "Der wichtigste Zug: 4.d4 oder ruhig 4.d3"
+
+[[groups]]
+id = "andere"
+name = "Andere dritte Züge"
+description = "3...d6 und 3...f5"
+
+[[variations]]
+id = "steinitz-d3"
+file = "steinitz-d3.pgn"
+group = "d5"
+title = "Steinitz-Variante 4.Da4 f6 5.d3"
+intro = "Die Dame fesselt den Sc6, dann baust du ruhig mit d3 auf."
+[variations.summary]
+why = "d3 deckt e4, danach entwickelst du ohne Risiko."
+my_ideas = ["Sc4 gegen e5 und d6 [%cal Gd2c4]", "Dame bleibt auf a4 aktiv [%cal Ga4c6]"]
+opponent_ideas = ["...Dd7 zielt auf a4 [%cal Rd7a4]"]
+continuation = "9.Sc4 und Lb4: Weiß hat leichten Raumvorteil."
+
+[[variations]]
+id = "steinitz-bb5"
+file = "steinitz-bb5.pgn"
+group = "d5"
+title = "Steinitz-Variante 5.Lb5 Se7 6.exd5"
+intro = "Fesselung verstärken, auf d5 nehmen und d4 spielen."
+[variations.summary]
+why = "Das Zentrum öffnet sich, du hältst Initiative und Tempo."
+my_ideas = ["Le3 zielt auf a7 [%cal Ge3a7]", "Lb5 hält die Fesselung [%cal Gb5c6]"]
+opponent_ideas = ["...Lxf3 zielt auf g2 [%cal Rf3g2]"]
+continuation = "9...Lxf3 10.gxf3: Du hast das Läuferpaar."
+
+[[variations]]
+id = "caro-gambit"
+file = "caro-gambit.pgn"
+group = "d5"
+title = "Caro-Gambit 4...Ld7"
+intro = "Schwarz opfert einen Bauern für Entwicklung, du bleibst solide."
+[variations.summary]
+why = "Du gewinnst d5, tauschst Springer und hältst den Mehrbauern."
+my_ideas = ["Lc4 gegen f7 [%cal Gc4f7]", "Dame deckt Zentrum und e2 [%cal Ge2e4]"]
+opponent_ideas = ["...Ld6 mit Druck auf h2 [%cal Rd6h2]"]
+continuation = "10.d3: Weiß ist einen Bauern vorn."
+
+[[variations]]
+id = "spanish"
+file = "spanish.pgn"
+group = "d5"
+title = "Spanische Variante 4.Lb5"
+intro = "Der Läufer fesselt, nach dxe4 holst du e5 zurück."
+[variations.summary]
+why = "Du gewinnst den Zentrumsbauern zurück und hältst Druck auf c6."
+my_ideas = ["Sf3 deckt das Zentrum [%cal Gf3d4]", "Lb5 und Da4 gegen c6 [%cal Gb5c6]"]
+opponent_ideas = ["...Dd5 mit Druck auf g2 [%cal Rd5g2]"]
+continuation = "8...Ld7 9.O-O: Weiß steht gut."
+
+[[variations]]
+id = "jaenisch-nxg6"
+file = "jaenisch-nxg6.pgn"
+group = "jaenisch"
+title = "Jaenisch 4.d4 Sxe4 5.d5 Se7 6.Sxe5 Sg6 7.Sxg6"
+intro = "Du stößt mit d5, gewinnst e5 zurück und tauschst Springer."
+[variations.summary]
+why = "Schwarz ist in der Entwicklung zurück, du hast Raum."
+my_ideas = ["Ld3 gegen den Se4 [%cal Gd3e4]", "Te1 stützt e-Linie [%cal Gf1e1]"]
+opponent_ideas = ["...Lc5 mit Druck auf f2 [%cal Rc5f2]"]
+continuation = "9...Lc5 10.Te1: Weiß hat mehr Raum."
+
+[[variations]]
+id = "jaenisch-qd4"
+file = "jaenisch-qd4.pgn"
+group = "jaenisch"
+title = "Jaenisch 7.Dd4 Df6 8.Dxe4"
+intro = "Doppelangriff mit der Dame, dann Damentausch."
+[variations.summary]
+why = "Du bekommst den Mehrbauern und Entwicklungsvorsprung."
+my_ideas = ["Lf4 gegen den Se5 [%cal Gf4e5]", "Sc4 über a3 [%cal Ga3c4]"]
+opponent_ideas = ["...Se5 hat nur Feld c4 [%cal Re5c4]"]
+continuation = "11...a6 12.Sc4: Weiß hat den Vorteil."
+
+[[variations]]
+id = "jaenisch-exd4"
+file = "jaenisch-exd4.pgn"
+group = "jaenisch"
+title = "Jaenisch 4.d4 exd4 5.e5"
+intro = "Du vertreibst den Springer und baust ein Bauernzentrum auf d4."
+[variations.summary]
+why = "Das Zentrum d4 und Lb5-Druck geben dir die Initiative."
+my_ideas = ["Db3 gegen d5 und b7 [%cal Gb3d5,Gb3b7]", "Sb3 oder Sc4 [%cal Gd2b3]"]
+opponent_ideas = ["...Sb6 deckt c4 und d5 [%cal Rb6c4]"]
+continuation = "10.Le2: Weiß hat gutes Spiel."
+
+[[variations]]
+id = "jaenisch-d3"
+file = "jaenisch-d3.pgn"
+group = "jaenisch"
+title = "Jaenisch 4.d3 d5 5.Sbd2"
+intro = "Ruhiger Aufbau gegen das Zentrum, ohne Gambit."
+[variations.summary]
+why = "d3 und Sbd2 sichern e4, dann Rochade."
+my_ideas = ["Rochade und Dc2 [%cal Gd1c2]", "Sf1-g3 oder Sb3 [%cal Gd2b3]"]
+opponent_ideas = ["...a5 stoppt b4 [%cal Ra7a5]"]
+continuation = "7...a5 8.b3: ausgeglichen."
+
+[[variations]]
+id = "d6"
+file = "d6.pgn"
+group = "andere"
+title = "Philidor-Stil 3...d6 4.d4 Le7"
+intro = "Schwarz baut passiv auf, du hältst das Zentrum und fesselst c6."
+[variations.summary]
+why = "Du hast mehr Raum und baust ohne Eile auf."
+my_ideas = ["Lb5 fesselt den Sc6 [%cal Gb5c6]", "Te1 stützt e5 [%cal Ge1e5]"]
+opponent_ideas = ["...exd4 öffnet [%cal Re5d4]"]
+continuation = "8.Sbd2: Weiß hat mehr Raum."
+
+[[variations]]
+id = "f5"
+file = "f5.pgn"
+group = "andere"
+title = "Gegengambit 3...f5 4.d4 fxe4 5.Sxe5"
+intro = "Schwarz schlägt zurück, du gewinnst e5 und stellst Fallen."
+[variations.summary]
+why = "Nach Sxe5 hast du Bauern und Zentrum, Schwarz die offene f-Linie."
+my_ideas = ["Lg5 fesselt den Sf6 [%cal Gg5f6]", "Dd1 gegen e4 und g4 [%cal Gd1h5]"]
+opponent_ideas = ["...Dd5 und ...Lb4 [%cal Rd8d5]"]
+continuation = "8.Dd4: Weiß hat Initiative."
