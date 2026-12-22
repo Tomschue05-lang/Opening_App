@@ -150,6 +150,7 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | **Q** | **Ideen zu den Insights (Vorschläge, noch nicht entschieden)** | | | |
 | Q1 | Eigener Eröffnungsbaum aus den eigenen Partien mit Score je Zug | L3 | M | ⬜ |
 | Q2 | Repertoire-Lücken aus dem Warehouse direkt als Übungslinie | L3, I6 | S | ⬜ |
+| N4 | Konsolenfehler beim Seitenwechsel beheben: „Unexpected duplicate view-transition-name: page“ und „Transition was aborted … Snapshot capture failed“ (z. B. Start → #/o/london), gefunden beim Prüflauf am 22.12.2026 | N2 | S | ⬜ |
 | Q3 | Kennzahlen über die Zeit (Monatsverlauf) | L3–L8 | S | ⬜ |
 | Q4 | Größte eigene Fehler je Partie als Karten in der Wiederholung | L5 | M | ⬜ |
 | Q5 | Lichess-Puzzle-Datenbank (CC0) als Quelle für L10 | L10 | S | ⬜ |
