@@ -71,7 +71,6 @@
         { value: 'b', label: 'Schwarz' },
       ]}
     />
-    <a class="btn mix" href="#/mixed">Alle gemischt üben</a>
   </div>
 
   <div class="grid">
@@ -85,18 +84,16 @@
     {/if}
     {#each shown as o, i (o.id)}
       {@const t = tileStatus(progress, o.id, o.variation_count)}
-      <a class="card handoff" style:animation-delay="{i * 40}ms" href="#/o/{o.id}">
+      <a class="card handoff" class:gold={t.gold} style:animation-delay="{i * 40}ms" href="#/o/{o.id}">
         <div class="top">
           <SideDot side={o.side} />
           <h2 title={o.name}>{shortName(o.name)}</h2>
         </div>
         <div class="meta">
           <span class="count num" class:zero={t.kind === 'new'}>
-            {#if t.perfect}<PerfectMark label="{t.perfect} perfekt" />{/if}{t.solved}/{t.total}
+            {#if t.mastered}<PerfectMark label="{t.mastered} gemeistert" />{/if}{t.solved}/{t.total}
           </span>
-          {#if t.due}
-            <span class="st due num">{t.due} fällig</span>
-          {:else if t.stale}
+          {#if t.stale}
             <span class="st stale">auffrischen</span>
           {/if}
         </div>
@@ -148,9 +145,6 @@
     flex-wrap: wrap;
     min-width: 0;
   }
-  .tools .mix {
-    margin-left: auto;
-  }
 
   .grid {
     display: grid;
@@ -182,6 +176,39 @@
   .card:focus-visible {
     border-color: color-mix(in srgb, var(--ink) 28%, var(--line));
     background: var(--surface-2);
+  }
+  /* Gemeistert (W3b): Liquid-Glass-Gold, Form wie jede Kachel */
+  .card.gold {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--gold-fill);
+    backdrop-filter: blur(0.875rem) saturate(1.5);
+    border-color: var(--gold-line);
+    box-shadow:
+      inset 0 1px 0 var(--gold-edge),
+      inset 0 -1px 0 rgb(160 110 0 / 0.2),
+      0 0.5rem 1.25rem -0.5rem var(--gold-shadow);
+  }
+  /* Glanz: heller Verlauf oben und diagonaler Streifen */
+  .card.gold::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(105deg, transparent 38%, var(--gold-sheen) 50%, transparent 62%),
+      linear-gradient(180deg, var(--gold-sheen-top), transparent 55%);
+  }
+  .card.gold:hover,
+  .card.gold:focus-visible {
+    border-color: var(--gold);
+    background: var(--gold-fill);
+    box-shadow:
+      inset 0 1px 0 var(--gold-edge),
+      inset 0 -1px 0 rgb(160 110 0 / 0.2),
+      0 0.625rem 1.5rem -0.5rem var(--gold-shadow);
   }
   .card.skeleton {
     pointer-events: none;
@@ -227,9 +254,6 @@
     white-space: nowrap;
     font-weight: 600;
   }
-  .st.due {
-    color: var(--good);
-  }
   .st.stale {
     color: var(--warn);
   }
@@ -248,6 +272,18 @@
     height: 100%;
     border-radius: inherit;
     background: var(--acc);
+  }
+  .card.gold .bar,
+  .card.gold:hover .bar,
+  .card.gold:focus-visible .bar {
+    background: color-mix(in srgb, var(--gold-ink) 22%, transparent);
+  }
+  .card.gold .bar i {
+    background: linear-gradient(90deg, var(--gold-mark), var(--gold-ink), var(--gold-mark));
+  }
+  .card.gold .meta,
+  .card.gold .count {
+    color: var(--gold-ink);
   }
   .empty {
     grid-column: 1 / -1;
@@ -269,11 +305,6 @@
   @media (max-width: 599px) {
     .grid {
       grid-template-columns: minmax(0, 1fr);
-    }
-    .tools .mix {
-      margin-left: 0;
-      flex: 1 1 100%;
-      justify-content: center;
     }
   }
   @media (prefers-reduced-motion: reduce) {

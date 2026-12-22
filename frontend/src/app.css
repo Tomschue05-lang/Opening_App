@@ -14,6 +14,21 @@
   --good: light-dark(#1f7a3f, #5fcf86);
   --bad: light-dark(#b3261e, #ff8a80);
   --warn: light-dark(#a86200, #f2b24c);
+  /* Gemeistert (W3): ruhiges Gold, Text auf --gold-bg erreicht AA */
+  --gold: light-dark(#8a6100, #e2b54f);
+  --gold-bg: light-dark(#f6ecd0, #33290f);
+  /* Liquid-Glass-Gold (W3b): Text auf der Fläche erreicht AA (--gold-ink) */
+  --gold-ink: light-dark(#523800, #f3dd9a);
+  --gold-fill:
+    radial-gradient(circle at 10% 15%, light-dark(rgb(240 190 60 / 0.5), rgb(240 190 60 / 0.2)), transparent 60%),
+    radial-gradient(circle at 92% 95%, light-dark(rgb(29 92 67 / 0.2), rgb(95 174 138 / 0.16)), transparent 55%),
+    linear-gradient(160deg, light-dark(#fbeab0, #4a3a12), light-dark(#efd584, #2a2110));
+  --gold-mark: light-dark(#8a6200, #f0d58a);
+  --gold-edge: light-dark(rgb(255 240 190 / 0.9), rgb(255 225 140 / 0.35));
+  --gold-line: light-dark(#d4aa3c, #8a6d22);
+  --gold-shadow: light-dark(rgb(120 80 0 / 0.3), rgb(0 0 0 / 0.5));
+  --gold-sheen-top: light-dark(rgb(255 255 255 / 0.5), rgb(255 240 190 / 0.14));
+  --gold-sheen: light-dark(rgb(255 255 255 / 0.5), rgb(255 235 170 / 0.16));
   --plan: light-dark(#15781b, #5fae8a);
   --threat: light-dark(#882020, #ff8a80);
   /* Hauptbutton und Schalterknopf: ruhig, kein reines Weiß auf Dunkel */
