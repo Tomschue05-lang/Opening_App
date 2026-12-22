@@ -167,6 +167,11 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | **V** | **Runde 9: Verschlankung, Tab für Tab (21.12.2026, Arbeitsliste [VERSCHLANKUNG.md](VERSCHLANKUNG.md))** | | | |
 | V1 | Tab „Openings“: KPI-Leiste (Heute fällig, Weiter mit, Opening-Elo, Neu lernen) aus dem Repo entfernen, Suche und Kacheln rücken nach oben | – | S | ✅ (21.12.2026); offen: V1.3 |
 | V2–V6 | Tabs Wiederholen, Perfektionieren, Puzzles, Gegen Maia, Insights; danach Tab-Folge | V1 | – | ⬜ noch nicht besprochen |
+| **W** | **Runde 9b: Neue Struktur Openings · Train · Tools · Insights (Tom, 21.12.2026; Details je Task in `docs/tasks/W*.md` auf dem Branch)** | | | |
+| W1 | Navigation: vier Tabs, Unterleiste Train (Perfektionieren, Puzzles) und Tools (Gegen Maia, Analyse) | – | S | ✅ (PR #20, 22.12.2026) |
+| W2 | Wiederholen entfernen (Route, Modus, Hilfe), alte Daten laden weiter | – | S | ✅ (PR #20, 22.12.2026) |
+| W3 | Meisterung und Gold: Kacheln ohne „x fällig“ und ohne „Alle gemischt üben“, Perfektionieren nur Ungemeistertes, goldene Varianten und Kacheln, Auswahl mit Fortschritt | – | M | ⬜ segudy (`feature/w3-meisterung-gold`, Issue #19) |
+| W4 | Zusammenführen W1–W3: tote Fälligkeits-Logik in `progress-core.ts` entfernen, Anforderungen 3, 4.7, 4.8 nachziehen | W1–W3 | S | ⬜ |
 
 **Runde 6, Reihenfolge und was parallel geht** (Stand 21.12.2026):
 - **Welle 1, parallel:** K1, K2, K3 (je eine eigene Workflow-Datei), L1.
