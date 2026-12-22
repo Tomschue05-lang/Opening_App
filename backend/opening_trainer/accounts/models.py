@@ -15,14 +15,12 @@ from typing import Any
 from sqlalchemy import (
     JSON,
     Boolean,
-    CheckConstraint,
     DateTime,
     ForeignKey,
     Index,
     MetaData,
     String,
     TypeDecorator,
-    UniqueConstraint,
     Uuid,
     text,
 )
@@ -70,8 +68,7 @@ class Base(DeclarativeBase):
 class User(Base):
     """Ein Nutzer. ``id`` ist dieselbe ``user_id`` wie im Warehouse (``dim_user`` ist nur Spiegel).
 
-    ``is_local``: der automatische lokale Nutzer (höchstens einer). ``deleted_at``: Tombstone (Löschen läuft
-    asynchron, Warehouse danach)."""
+    ``is_local``: der automatische lokale Nutzer (höchstens einer)."""
 
     __tablename__ = "users"
 
@@ -80,33 +77,12 @@ class User(Base):
     time_zone: Mapped[str] = mapped_column(String(64), default="UTC")
     is_local: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
-    deleted_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
 
     __table_args__ = (
         # höchstens ein lokaler Nutzer (partieller Index, SQLite und Postgres)
         Index(
             "uq_users_local", "is_local", unique=True, sqlite_where=text("is_local"), postgresql_where=text("is_local")
         ),
-    )
-
-
-class LinkedAccount(Base):
-    """Konto auf einer Schachplattform, frei verknüpfbar ohne Nachweis.
-
-    ``id`` = ``warehouse.users.account_id_for(user_id, platform, username)``, also dieselbe ``account_id`` wie in
-    ``dim_account``. ``username`` klein geschrieben."""
-
-    __tablename__ = "linked_accounts"
-
-    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True)
-    user_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey("users.id", ondelete="CASCADE"), index=True)
-    platform: Mapped[str] = mapped_column(String(16))
-    username: Mapped[str] = mapped_column(String(64))
-    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
-
-    __table_args__ = (
-        UniqueConstraint("user_id", "platform", "username", name="uq_linked_accounts_user_platform_name"),
-        CheckConstraint("platform IN ('chesscom', 'lichess', 'upload')", name="platform"),
     )
 
 
