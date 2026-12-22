@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raster mit Gruppen, Design-Lab 2</title>
+<link rel="stylesheet" href="shared/themes.css">
+<script src="shared/hud.js"></script>
+<style>
+  main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(21rem, 28vw, 25rem); min-height: 0; }
+  #grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--rows), var(--rh)); grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--s4); padding: var(--s2) var(--s4); min-height: 0; overflow: hidden; }
+  #grid h2 { font: 600 var(--t-s)/1 var(--font); display: flex; align-items: end; gap: var(--s2); padding: 0 .375rem .375rem; white-space: nowrap; overflow: hidden; } #grid h2 span { color: var(--mute); font-weight: 400; }
+  .tile { display: grid; grid-template-columns: auto minmax(0, 1fr) 2.5rem 1rem; align-items: center; gap: var(--s2); padding: 0 .375rem; border-radius: var(--r-s); transition: background-color var(--m-hover); }
+  .tile:hover { background: var(--panel); } .tile[aria-pressed="true"] { background: var(--acc-bg); }
+  .tile b { font-weight: 500; font-size: var(--t-s); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tile .due { font-size: var(--t-xs); text-align: right; } .tile .meter { height: .25rem; background: none; } .tile .meter i { margin-left: auto; opacity: .6; }
+  @media (max-width: 1279px) and (min-width: 1024px) { .tile { grid-template-columns: auto minmax(0, 1fr) auto; gap: .375rem; } .tile .meter { display: none; } #grid { column-gap: var(--s2); padding: var(--s2); } #grid h2 span { display: none; } }
+  @media (max-width: 1023px) {
+    main { display: block; } #grid { display: block; height: 100%; overflow: auto; padding-top: 0; } .tile { width: 100%; min-height: 2.75rem; } .tile b { font-size: var(--t-b); }
+    #grid h2 { position: sticky; top: 0; background: var(--bg); height: 2.25rem; z-index: 1; }
+    .sel { flex: none; } .sel span { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app"><header class="bar"></header><main><div id="grid"></div><aside class="detail"></aside></main></div>
+<script type="module" src="r2-a.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Treemap, Design-Lab 2</title>
+<link rel="stylesheet" href="shared/themes.css">
+<script src="shared/hud.js"></script>
+<style>
+  :root { --s0: var(--panel); --s1c: color-mix(in srgb, var(--acc) 15%, var(--bg)); --s2c: color-mix(in srgb, var(--acc) 32%, var(--bg)); --s3c: color-mix(in srgb, var(--gold) 28%, var(--bg)); }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(21rem, 28vw, 25rem); min-height: 0; }
+  #left { display: flex; flex-direction: column; min-height: 0; min-width: 0; padding: var(--s1) var(--s3) var(--s3); gap: var(--s1); }
+  #legend { display: flex; align-items: center; gap: var(--s1); white-space: nowrap; }
+  #legend button { display: inline-flex; align-items: center; gap: .375rem; height: 2rem; padding: 0 var(--s2); border-radius: var(--pill); transition: background-color var(--m-hover); }
+  #legend button:hover { background: var(--raised); } #legend button[aria-pressed="true"] { background: var(--raised); box-shadow: inset 0 0 0 1px var(--line2); }
+  #legend small { font-size: var(--t-xs); color: var(--mute); } #legend button[aria-pressed="true"] small { color: var(--text); }
+  .sw { display: inline-grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: .25rem; }
+  #legend p { margin-left: auto; color: var(--mute); font-size: var(--t-xs); }
+  [data-s="0"].sw, .tile[data-s="0"] { background: var(--s0); } [data-s="1"].sw, .tile[data-s="1"] { background: var(--s1c); }
+  [data-s="2"].sw, .tile[data-s="2"] { background: var(--s2c); } [data-s="3"].sw, .tile[data-s="3"] { background: var(--s3c); }
+  #map { flex: 1; min-height: 0; position: relative; }
+  .fam { position: absolute; } .fam h2 { position: absolute; inset: 0 0 auto 0; height: 1.25rem; display: flex; gap: var(--s2); font: 600 var(--t-s)/1.125rem var(--font); white-space: nowrap; overflow: hidden; } .fam h2 span { color: var(--mute); font-weight: 400; }
+  .tile { position: absolute; display: flex; align-items: flex-start; gap: .125rem; padding: .1875rem .3125rem; border-radius: .25rem; overflow: hidden; color: var(--text); }
+  .tile:hover:not(:disabled) { outline: 1px solid var(--line2); outline-offset: -1px; }
+  .tile[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--text); }
+  .tile:focus-visible { outline: 2px solid var(--acc); outline-offset: -4px; }
+  .nm { flex: 1; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--l, 1); overflow: hidden; font-weight: 500; font-size: var(--t-s); line-height: 1rem; }
+  .nm .st { width: .75rem; height: .75rem; margin-right: .25rem; vertical-align: -.0625rem; }
+  .tile .due { font-size: var(--t-xs); line-height: 1rem; color: color-mix(in srgb, var(--warn) 60%, var(--text)); }
+  .tile .meter { display: none; }
+  .tile.off { background: var(--panel); color: color-mix(in srgb, var(--mute) 55%, var(--panel)); box-shadow: none; cursor: default; }
+  .tile.off .st { color: inherit; } .tile.off .due { display: none; }
+  .tile.off[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--line2); }
+  #map .empty { position: absolute; inset: 40% 0 auto; margin: 0 auto; width: max-content; background: var(--bg); color: var(--text); padding: var(--s3) var(--s4); border: 1px solid var(--line2); border-radius: var(--r); z-index: 1; }
+  @media (max-width: 1023px) {
+    main { display: flex; flex-direction: column; } #left { flex: 1; padding: var(--s1) var(--s2) 0; }
+    #legend { justify-content: space-between; gap: 0; } #legend button { height: 2.75rem; min-width: 2.75rem; padding: 0 .25rem; gap: .25rem; font-size: var(--t-s); } #legend p { display: none; } .sw { width: 1.125rem; height: 1.125rem; }
+    #map { overflow: auto; } #map .empty { position: static; border: 0; }
+    .fam { position: static; margin-bottom: var(--s3); } .fam h2 { position: static; line-height: 1.25rem; }
+    .tile { position: static; width: 100%; min-height: 2.75rem; align-items: center; gap: var(--s3); padding: 0 var(--s2); margin-top: 2px; }
+    .tile[data-s] { background: none; border-radius: var(--r-s); } .tile[aria-pressed="true"] { background: var(--acc-bg); box-shadow: none; }
+    .nm { font-size: var(--t-b); line-height: 1.25rem; --l: 2 !important; } .nm .st { width: .875rem; height: .875rem; margin-right: var(--s2); }
+    .tile .meter { display: block; width: 4rem; flex: none; } .tile .due { display: block; width: 1.25rem; text-align: right; font-size: var(--t-s); }
+    .tile.off, .fam.none { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app"><header class="bar"></header><main><div id="left"><div id="legend" role="group" aria-label="Lernstand hervorheben"></div><div id="map" class="scroll"></div></div><aside class="detail"></aside></main></div>
+<script type="module" src="r2-c.js"></script>
+</body>
+</html>

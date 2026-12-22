@@ -23,6 +23,30 @@
    "kind": "alt",
    "round": 1,
    "concept": "Zugbaum mit zusammengefassten Ketten, Linienbreite nach Häufigkeit, Minimap."
+  },
+  {
+   "id": "r2-a",
+   "file": "r2-a.html",
+   "title": "Raster mit Gruppen",
+   "kind": "core",
+   "round": 2,
+   "concept": "Einzeilige Einträge auf gemeinsamem Zeilenraster, gruppierbar nach Familie, Lernstand, Seite, Häufigkeit."
+  },
+  {
+   "id": "r2-b",
+   "file": "r2-b.html",
+   "title": "Spalten",
+   "kind": "alt",
+   "round": 2,
+   "concept": "Familie, Opening, dann ein Zug pro Spalte. Jedes Opening in zwei Klicks."
+  },
+  {
+   "id": "r2-c",
+   "file": "r2-c.html",
+   "title": "Treemap",
+   "kind": "alt",
+   "round": 2,
+   "concept": "Fläche zeigt Partien, Farbe zeigt Lernstand, gruppiert nach Familie."
   }
  ]
 }

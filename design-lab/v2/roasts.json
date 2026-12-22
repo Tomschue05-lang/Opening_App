@@ -100,5 +100,107 @@
    "Spalten statt Baum: gleiche Information, keine leere Fläche.",
    "Zweitansichten müssen den Überblick behalten."
   ]
+ },
+ "r2": {
+  "summary": "Die Spalten ersetzen den Baum: gleiche Information, halb so viele Klicks. Die Treemap zeigt ein Gesamtbild, hilft aber nicht beim Suchen. Das Raster ist jetzt die ruhigste Übersicht.",
+  "versions": {
+   "r2-a": {
+    "score": "8",
+    "roast": "Ein Symbol statt Balken macht die Liste ruhig. Aber die Sortierung nach Häufigkeit reißt Familien auseinander: Zwischen Caro-Kann Defense und Caro-Kann Classical stehen zehn andere. Die Häufigkeitsbalken sind fast alle gleich kurz und kürzen sechs Namen.",
+    "find": "Alle 73 sichtbar, Najdorf mit 1 Klick oder 6 Tasten. 6 Namen gekürzt.",
+    "cut": "Den Balken schmaler oder ganz weg.",
+    "trust": "Werkzeug, das man offen lässt.",
+    "scale": "100 passen rechnerisch, bei etwa 27 Zeilen je Spalte.",
+    "motion": [
+     [
+      "Figur gleitet, 200 ms",
+      "zeigt, welcher Zug gespielt wurde",
+      "bleibt"
+     ],
+     [
+      "Hover-Farbe, 100 ms",
+      "zeigt, was klickbar ist",
+      "bleibt"
+     ],
+     [
+      "Balkenbreite, 200 ms",
+      "zeigt die Änderung nach dem Training",
+      "bleibt"
+     ],
+     [
+      "Training einblenden, 150 ms",
+      "trennt Üben von der Übersicht",
+      "bleibt"
+     ]
+    ]
+   },
+   "r2-b": {
+    "score": "8",
+    "roast": "Löst das Problem des Baums: Man kommt über den Namen oder über die Züge ans Ziel, und der Weg bleibt sichtbar. Die Spalten rechts sind oft fast leer, und bei 1024 px brechen Namen um. Zwei gedämpfte Kreise nebeneinander (Lernstand und Seite) verwechselt man.",
+    "find": "2 Klicks zu jedem Opening, Zug für Zug 5. Mit Suche 6 Tasten.",
+    "cut": "Den Seiten-Punkt neben dem Lernstand-Symbol.",
+    "trust": "Hoch, jeder kennt das Prinzip vom Dateimanager.",
+    "scale": "Sehr gut, eine Familie mit 30 Openings passt noch.",
+    "motion": [
+     [
+      "Figur gleitet, 200 ms",
+      "zeigt, welcher Zug gespielt wurde",
+      "bleibt"
+     ],
+     [
+      "Hover-Farbe, 100 ms",
+      "zeigt, was klickbar ist",
+      "bleibt"
+     ],
+     [
+      "Balkenbreite, 200 ms",
+      "zeigt die Änderung nach dem Training",
+      "bleibt"
+     ],
+     [
+      "Training einblenden, 150 ms",
+      "trennt Üben von der Übersicht",
+      "bleibt"
+     ]
+    ]
+   },
+   "r2-c": {
+    "score": "6.5",
+    "roast": "Schönes Gesamtbild: Man sieht sofort, wo Lücken sind. Als Arbeitsfläche scheitert sie am Lesen, denn die Reihenfolge ist weder alphabetisch noch fachlich. Und die Fläche ist gestaucht, also zeigt sie die Häufigkeit gar nicht ehrlich.",
+    "find": "Alle 73 sichtbar, aber ohne Lesereihenfolge. Sicher schnell nur mit Suche.",
+    "cut": "Die Fläche als Maß. Ein Raster mit gleicher Kachelgröße sagt dasselbe.",
+    "trust": "Eher Bericht als Werkzeug.",
+    "scale": "Schlecht. Bei 100 Openings werden die Namen gekürzt.",
+    "motion": [
+     [
+      "Figur gleitet, 200 ms",
+      "zeigt, welcher Zug gespielt wurde",
+      "bleibt"
+     ],
+     [
+      "Hover-Farbe, 100 ms",
+      "zeigt, was klickbar ist",
+      "bleibt"
+     ],
+     [
+      "Balkenbreite, 200 ms",
+      "zeigt die Änderung nach dem Training",
+      "bleibt"
+     ],
+     [
+      "Training einblenden, 150 ms",
+      "trennt Üben von der Übersicht",
+      "bleibt"
+     ]
+    ]
+   }
+  },
+  "carry": [
+   "Varianten eingerückt unter ihre Hauptlinie.",
+   "Treffer der Suche in einer einzigen Liste nach Relevanz.",
+   "Alles ohne Maus bedienbar, Tastenübersicht mit ?.",
+   "Lücken je Familie zeigen, aber als Matrix mit fester Leserichtung statt als Treemap.",
+   "Nie zwei runde Symbole mit verschiedener Bedeutung nebeneinander."
+  ]
  }
 }
