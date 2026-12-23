@@ -1,0 +1,23 @@
+[Event "Ruy Lopez, Berlin Defense: 4.Sc3 Sd4 5.La4 Lc5 6.Sxe5 0-0"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst dagegen. [%cal Ge5d4] [%hint Stell dich symmetrisch in die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Decke e5 mit einer Figur.] }
+3. Bb5 { Spanisch: Weiß drückt auf den Verteidiger von e5. [%cal Rb5c6] }
+3... Nf6 { Die Berliner Verteidigung: Du greifst sofort e4 an. [%cal Gf6e4] [%hint Entwickle mit Gegenangriff.] }
+4. Nc3 { Weiß deckt e4: ein Vierspringerspiel. [%cal Rc3e4] }
+4... Nd4 { Du greifst den Lb5 an und weichst dem Tausch aus. [%cal Gd4b5] [%hint Spring ins Zentrum.] }
+5. Ba4 { Der Läufer bleibt auf der Diagonale. [%cal Ra4e8] }
+5... Bc5 { Du opferst e5 für Entwicklung. [%cal Gc5f2] [%hint Entwickle aktiv, statt e5 zu decken.] }
+6. Nxe5 { Weiß nimmt. [%cal Re5f7] }
+6... O-O { Du rochierst und drohst ...d6. [%cal Gd7d6] [%hint Bring den König in Sicherheit.] }
+7. Nd3 { Weiß greift den Lc5 an. [%cal Rd3c5] }
+7... Bb6 { Der Läufer bleibt auf der Diagonale. [%cal Gb6f2] [%hint Zieh den Läufer zurück.] }
+( 7... Re8? { 8.Sxc5 nimmt den Läufer. Zieh ihn weg. [%cal Rd3c5] } )
+8. e5 { Weiß vertreibt den Springer. [%cal Re5f6] }
+8... Ne8 { Danach öffnet ...d6 die Mitte. [%cal Gd7d6] [%hint Zieh den Springer zurück.] }
+( 8... Re8? { 9.0-0 deckt alles, dein Springer hängt. Zieh ihn nach e8. [%cal Re5f6,Re1g1] } )
+( 8... Ng4? { 9.Dxg4 nimmt den Springer. Zieh ihn nach e8. [%cal Rd1g4] } )
+*

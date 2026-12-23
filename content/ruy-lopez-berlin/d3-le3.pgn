@@ -1,0 +1,22 @@
+[Event "Ruy Lopez, Berlin Defense: 4.d3 Lc5 5.Le3 Lxe3 6.fxe3 0-0"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst dagegen. [%cal Ge5d4] [%hint Stell dich symmetrisch in die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Decke e5 mit einer Figur.] }
+3. Bb5 { Spanisch: Weiß drückt auf den Verteidiger von e5. [%cal Rb5c6] }
+3... Nf6 { Die Berliner Verteidigung: Du greifst sofort e4 an. [%cal Gf6e4] [%hint Entwickle mit Gegenangriff.] }
+4. d3 { Weiß deckt e4 und spielt ruhig. [%cal Rd3e4] }
+4... Bc5 { Der Läufer zielt auf f2. [%cal Gc5f2] [%hint Entwickle den Läufer aktiv.] }
+( 4... a6? { 5.Lxc6 dxc6 6.Sxe5 gewinnt einen Bauern, denn e4 ist gedeckt. Entwickle den Läufer. [%cal Rb5c6,Rf3e5] } )
+5. Be3 { Weiß bietet den Tausch an. [%cal Re3c5] }
+5... Bxe3 { Du tauschst. [%cal Ge3f2] [%hint Tausche die Läufer.] }
+( 5... d6? { 6.Lxc5 dxc5 7.Sxe5 gewinnt einen Bauern. Tausche selbst. [%cal Re3c5,Rf3e5] } )
+6. fxe3 { Weiß bekommt die f-Linie. [%cal Re1g1] }
+6... O-O { Du rochierst. [%cal Gf8e8] [%hint Bring den König in Sicherheit.] }
+7. O-O { Weiß rochiert auch. [%cal Rf1f3] }
+7... d6 { Du deckst e5. [%cal Gd6e5] [%hint Decke e5.] }
+8. Nc3 { Weiß entwickelt. [%cal Rc3d5] }
+8... Ne7 { Der Springer will nach g6. [%cal Ge7g6] [%hint Bring den Springer zum Königsflügel.] }
+*

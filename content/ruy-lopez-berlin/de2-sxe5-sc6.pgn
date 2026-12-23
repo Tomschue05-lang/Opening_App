@@ -1,0 +1,25 @@
+[Event "Ruy Lopez, Berlin Defense: 6.Sxe5? Sd4 7.Sc6+? Sxe2+: Dame gewonnen"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst dagegen. [%cal Ge5d4] [%hint Stell dich symmetrisch in die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Decke e5 mit einer Figur.] }
+3. Bb5 { Spanisch: Weiß drückt auf den Verteidiger von e5. [%cal Rb5c6] }
+3... Nf6 { Die Berliner Verteidigung: Du greifst sofort e4 an. [%cal Gf6e4] [%hint Entwickle mit Gegenangriff.] }
+4. O-O { Weiß lässt e4 stehen. [%cal Rf1e1] }
+4... Nxe4 { Du nimmst, der Bauer kommt später zurück. [%cal Ge4d6] [%hint Nimm den Bauern.] }
+( 4... a6? { 5.Lxc6 dxc6 6.Sxe5 gewinnt einen Bauern. Nimm e4. [%cal Rb5c6,Rf3e5] } )
+5. Qe2 { Weiß greift den Springer mit der Dame an. [%cal Re2e4] }
+5... Nd6 { Du weichst aus und greifst den Lb5 an. [%cal Gd6b5] [%hint Zieh den Springer mit Tempo.] }
+( 5... d5? { 6.d3 vertreibt den Springer, danach fällt e5. Spiel 5...Sd6. [%cal Rd2d3] } )
+6. Nxe5 { Weiß droht ein Abzugsschach. [%cal Re5c6,Re2e8] }
+6... Nd4 { Der Gegenangriff trifft Dame und Läufer. [%cal Gd4e2,Gd4b5] [%hint Greif die Dame an, statt b5 zu nehmen.] }
+( 6... Nxb5? { 7.Sxc6+ deckt Schach auf und gewinnt deine Dame. Greif die Dame an. [%cal Re5c6,Re2e8] } )
+( 6... Nxe5?! { 7.Dxe5+ gibt nur Ausgleich. 6...Sd4 gewinnt eine Figur. [%cal Re2e5] } )
+7. Nc6+ { Das Abzugsschach sieht stark aus. [%cal Re2e8,Rc6d8] }
+7... Nxe2+ { Du nimmst die Dame mit Schach. [%cal Ge2g1] [%hint Nimm die Figur, die Schach gibt.] }
+( 7... Be7? { 8.Sxd4 rettet Springer und Dame. Nimm die Dame. [%cal Rc6d4] } )
+8. Bxe2 { Weiß nimmt zurück. [%cal Rc6d8] }
+8... dxc6 { Du hast eine Dame für einen Läufer. [%cal Gc8f5] [%hint Nimm den Springer.] }
+*

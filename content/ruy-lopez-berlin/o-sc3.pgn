@@ -1,0 +1,26 @@
+[Event "Ruy Lopez, Berlin Defense: 5.Sc3 Sxc3 6.dxc3 d6 7.Te1 Le7"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst dagegen. [%cal Ge5d4] [%hint Stell dich symmetrisch in die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Decke e5 mit einer Figur.] }
+3. Bb5 { Spanisch: Weiß drückt auf den Verteidiger von e5. [%cal Rb5c6] }
+3... Nf6 { Die Berliner Verteidigung: Du greifst sofort e4 an. [%cal Gf6e4] [%hint Entwickle mit Gegenangriff.] }
+4. O-O { Weiß lässt e4 stehen. [%cal Rf1e1] }
+4... Nxe4 { Du nimmst, der Bauer kommt später zurück. [%cal Ge4d6] [%hint Nimm den Bauern.] }
+( 4... a6? { 5.Lxc6 dxc6 6.Sxe5 gewinnt einen Bauern. Nimm e4. [%cal Rb5c6,Rf3e5] } )
+5. Nc3 { Weiß bietet den Tausch an. [%cal Rc3e4] }
+5... Nxc3 { Du tauschst und behältst den Bauern. [%cal Gc3d1] [%hint Tausche den Springer.] }
+6. dxc3 { Weiß entwickelt schneller. [%cal Rc1g5] }
+6... d6 { Du deckst e5 und behältst den Bauern. [%cal Gd6e5] [%hint Decke e5.] }
+( 6... Bc5?! { 7.Lxc6 dxc6 8.Dxd8+ holt den Bauern zurück. Decke e5. [%cal Rb5c6] } )
+( 6... e4?! { 7.Sg5 greift den Bauern an. Decke e5. [%cal Rf3g5] } )
+7. Re1 { Weiß besetzt die e-Linie. [%cal Re1e5] }
+7... Be7 { Du bereitest die Rochade vor. [%cal Ge8g8] [%hint Entwickle den Läufer.] }
+( 7... Bg4? { 8.Sxe5 dxe5 9.Dxg4 gewinnt einen Bauern mit Angriff. Entwickle den Lf8. [%cal Rf3e5,Rd1g4] } )
+8. Bxc6+ { Weiß tauscht. [%cal Rc6e8] }
+8... bxc6 { Deine Mitte wird stärker. [%cal Gc6d5] [%hint Nimm mit dem Bauern.] }
+9. h3 { Weiß verhindert ...Lg4. [%cal Rh3g4] }
+9... O-O { Du hast einen gesunden Bauern mehr. [%cal Gf7f5] [%hint Bring den König in Sicherheit.] }
+*

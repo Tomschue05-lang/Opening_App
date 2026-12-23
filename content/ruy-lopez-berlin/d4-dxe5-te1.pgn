@@ -1,0 +1,27 @@
+[Event "Ruy Lopez, Berlin Defense: 6.dxe5 Sxb5 7.Te1? a5: Figur behalten"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst dagegen. [%cal Ge5d4] [%hint Stell dich symmetrisch in die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Decke e5 mit einer Figur.] }
+3. Bb5 { Spanisch: Weiß drückt auf den Verteidiger von e5. [%cal Rb5c6] }
+3... Nf6 { Die Berliner Verteidigung: Du greifst sofort e4 an. [%cal Gf6e4] [%hint Entwickle mit Gegenangriff.] }
+4. O-O { Weiß lässt e4 stehen. [%cal Rf1e1] }
+4... Nxe4 { Du nimmst, der Bauer kommt später zurück. [%cal Ge4d6] [%hint Nimm den Bauern.] }
+( 4... a6? { 5.Lxc6 dxc6 6.Sxe5 gewinnt einen Bauern. Nimm e4. [%cal Rb5c6,Rf3e5] } )
+5. d4 { Weiß öffnet die Mitte. [%cal Rd4e5] }
+5... Nd6 { Du greifst den Lb5 an. [%cal Gd6b5] [%hint Zieh den Springer mit Tempo.] }
+( 5... Nxd4? { 6.Sxd4 gewinnt eine Figur, denn nach ...exd4 kommt Te1. Spiel 5...Sd6. [%cal Rf3d4,Rf1e1] } )
+( 5... d6? { 6.d5 vertreibt den Sc6, dein Se4 hängt danach. Spiel 5...Sd6. [%cal Rd4d5] } )
+6. dxe5 { Weiß lässt den Läufer stehen. [%cal Re5d6] }
+6... Nxb5 { Du nimmst den Läufer. [%cal Gb5d4] [%hint Nimm die Figur.] }
+7. Re1 { Weiß droht e6 mit Abzug. [%cal Re1e8] }
+7... a5 { Du sicherst dem Springer das Feld a7. [%cal Gb5a7] [%hint Schaffe dem Sb5 einen Rückzug.] }
+( 7... Be7?! { 8.a4 holt die Figur zurück. Spiel erst 7...a5. [%cal Ra2a4] } )
+( 7... Bc5? { 8.Lg5 greift deine Dame an und holt die Figur zurück. Spiel 7...a5. [%cal Rc1g5] } )
+8. c4 { Weiß vertreibt den Springer. [%cal Rc4b5] }
+8... Nba7 { Die Figur bleibt bei dir. [%cal Gc6b4] [%hint Bring den Springer in Sicherheit.] }
+9. Nc3 { Weiß entwickelt. [%cal Rc3d5] }
+9... Be7 { Du schließt die e-Linie und rochierst. [%cal Ge8g8] [%hint Schließe die e-Linie.] }
+*

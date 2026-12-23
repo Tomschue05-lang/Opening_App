@@ -1,0 +1,25 @@
+[Event "Ruy Lopez, Berlin Defense: 6.Sxe5 Le7 7.Sc3 0-0 8.Sxc6 dxc6"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst dagegen. [%cal Ge5d4] [%hint Stell dich symmetrisch in die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Decke e5 mit einer Figur.] }
+3. Bb5 { Spanisch: Weiß drückt auf den Verteidiger von e5. [%cal Rb5c6] }
+3... Nf6 { Die Berliner Verteidigung: Du greifst sofort e4 an. [%cal Gf6e4] [%hint Entwickle mit Gegenangriff.] }
+4. O-O { Weiß lässt e4 stehen. [%cal Rf1e1] }
+4... Nxe4 { Du nimmst, der Bauer kommt später zurück. [%cal Ge4d6] [%hint Nimm den Bauern.] }
+( 4... a6? { 5.Lxc6 dxc6 6.Sxe5 gewinnt einen Bauern. Nimm e4. [%cal Rb5c6,Rf3e5] } )
+5. Re1 { Weiß greift den Springer an. [%cal Re1e4] }
+5... Nd6 { Du weichst aus und greifst den Lb5 an. [%cal Gd6b5] [%hint Zieh den Springer mit Tempo.] }
+( 5... d5? { 6.d3 vertreibt den Springer, danach fällt e5. Spiel 5...Sd6. [%cal Rd2d3] } )
+6. Nxe5 { Weiß droht ein Abzugsschach. [%cal Re5c6,Re1e8] }
+6... Be7 { Du schließt die e-Linie. [%cal Ge8g8] [%hint Schließe zuerst die e-Linie.] }
+( 6... Nxb5? { 7.Sxc6+ deckt Schach auf und gewinnt deine Dame. Schließe die Linie. [%cal Re5c6,Re1e8] } )
+7. Nc3 { Weiß will nach d5. [%cal Rc3d5] }
+7... O-O { Erst Sicherheit: Nach ...Sxb5 käme Sd5. [%cal Gd6b5] [%hint Bring den König in Sicherheit.] }
+8. Nxc6 { Weiß tauscht. [%cal Rc6d8] }
+8... dxc6 { Du greifst weiter den Lb5 an. [%cal Gc6b5] [%hint Nimm mit dem d-Bauern.] }
+9. Bd3 { Der Läufer weicht aus. [%cal Rd3h7] }
+9... Bf5 { Du tauschst den Angreifer. [%cal Gf5d3] [%hint Biete den Läufertausch an.] }
+*

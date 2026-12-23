@@ -1,0 +1,22 @@
+[Event "Ruy Lopez, Berlin Defense: 4.Sc3 Sd4 5.Sxd4 exd4 6.e5 dxc3 7.exf6 Dxf6"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst dagegen. [%cal Ge5d4] [%hint Stell dich symmetrisch in die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Decke e5 mit einer Figur.] }
+3. Bb5 { Spanisch: Weiß drückt auf den Verteidiger von e5. [%cal Rb5c6] }
+3... Nf6 { Die Berliner Verteidigung: Du greifst sofort e4 an. [%cal Gf6e4] [%hint Entwickle mit Gegenangriff.] }
+4. Nc3 { Weiß deckt e4: ein Vierspringerspiel. [%cal Rc3e4] }
+4... Nd4 { Du greifst den Lb5 an und weichst dem Tausch aus. [%cal Gd4b5] [%hint Spring ins Zentrum.] }
+5. Nxd4 { Weiß tauscht. [%cal Rd4f5] }
+5... exd4 { Du greifst den Sc3 an. [%cal Gd4c3] [%hint Nimm mit dem Bauern.] }
+6. e5 { Weiß greift zurück. [%cal Re5f6] }
+6... dxc3 { Beide nehmen. [%cal Gc3d2] [%hint Nimm den Springer.] }
+7. exf6 { Weiß nimmt auch. [%cal Rf6g7] }
+7... Qxf6 { Du nimmst sicher, statt auf d2 gierig zu sein. [%cal Gf6c3] [%hint Nimm mit der Dame.] }
+8. dxc3 { Die Stellung ist offen. [%cal Rc1e3] }
+8... Qe5+ { Das Schach greift auch den Lb5 an. [%cal Ge5e1,Ge5b5] [%hint Gib ein Schach mit Doppelangriff.] }
+9. Qe2 { Weiß deckt beides. [%cal Re2e5,Re2b5] }
+9... Qxe2+ { Du tauschst die Damen. [%cal Gf8c5] [%hint Tausche die Damen.] }
+*
