@@ -1,4 +1,22 @@
 [Event "Petrov's Defense: 4...d5 5.d3 De7 ins Endspiel"]
 [Result "*"]
 
-1. e4 { Du besetzt das Zentrum und befreist den Lf1. [%hint Beginne mit dem Königsbauern.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nf3 { Entwickelt mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle mit Druck auf das Zentrum.] } 2... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. } 3. Nxe5 { Du holst den Bauern und schaust auf d7 und f7. [%cal Ge5f7] [%hint Nimm den freien Bauern.] } 3... Nxe4 { Schwarz schlägt sofort, doch die e-Linie ist offen. [%csl Ye4] } 4. Qe2 { Die Dame greift den Se4 auf der offenen Linie an. [%cal Ge2e4] [%hint Greif den Springer mit der Dame an.] } 4... d5 { Stützt den Se4 und befreit den Lc8. [%cal Rd5e4] } 5. d3 { Greift den Se4 an, der sich nicht halten kann. [%cal Gd3e4] [%hint Stell den Springer mit einem Bauern zur Rede.] } ( 5. f3 $2 { ...Dh4+ bricht durch, und du verlierst den Turm auf h1. [%cal Rd8h4] } ) 5... Qe7 { Schwarz stellt die Dame nach e7 und greift den Springer e5 an. Droht: Dxe5. } 6. dxe4 { Du nimmst den Springer, Schwarz bekommt nur deinen zurück. [%cal Ge4d5] [%hint Schnapp dir zuerst die gegnerische Figur.] } 6... Qxe5 { Schwarz schlägt den Springer auf e5 und gewinnt Material. Droht: dxe4. } 7. exd5 { Bietet den Damentausch an und behält den Bauern. [%cal Ge2e5] [%hint Nimm in der Mitte, die Damen stehen gegenüber.] } 7... Qxe2+ { Schwarz schlägt die Dame auf e2 und gibt Schach. } 8. Bxe2 { Zurückschlagen bringt den Läufer ins Spiel. [%hint Schlag die Dame zurück und entwickle.] } 8... Bf5 { Schwarz entwickelt den Läufer nach f5 und greift den Bauern c2 an. } 9. Bf4 { Der Läufer greift c7 an. [%cal Gf4c7] [%hint Entwickle mit Angriff auf den Damenflügel.] } *
+1. e4 { Du besetzt das Zentrum und befreist den Lf1. [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nf3 { Entwickelt mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle mit Druck auf das Zentrum.] }
+2... Nf6 { Petrow: Schwarz deckt e5 nicht, sondern greift e4 an. }
+3. Nxe5 { Du holst den Bauern und schaust auf d7 und f7. [%cal Ge5f7] [%hint Nimm den freien Bauern.] }
+3... Nxe4 { Schwarz schlägt sofort, doch die e-Linie ist offen. [%csl Ye4] }
+4. Qe2 { Die Dame greift den Se4 auf der offenen Linie an. [%cal Ge2e4] [%hint Greif den Springer mit der Dame an.] }
+4... d5 { Stützt den Se4 und befreit den Lc8. [%cal Rd5e4] }
+5. d3 { Greift den Se4 an, der sich nicht halten kann. [%cal Gd3e4] [%hint Stell den Springer mit einem Bauern zur Rede.] }
+( 5. f3? { ...Dh4+ bricht durch, und du verlierst den Turm auf h1. [%cal Rd8h4] } )
+5... Qe7 { Schwarz greift den Se5 an. Droht: Dxe5. [%cal Re7e5] }
+6. dxe4 { Du nimmst den Springer, Schwarz bekommt nur deinen zurück. [%cal Ge4d5] [%hint Schnapp dir zuerst die gegnerische Figur.] }
+6... Qxe5 { Schwarz nimmt die Figur zurück. Droht: dxe4. [%cal Rd5e4] }
+7. exd5 { Bietet den Damentausch an und behält den Bauern. [%cal Ge2e5] [%hint Nimm in der Mitte, die Damen stehen gegenüber.] }
+7... Qxe2+ { Schwarz tauscht die Damen. Du hast einen Bauern mehr. }
+8. Bxe2 { Zurückschlagen bringt den Läufer ins Spiel. [%hint Schlag die Dame zurück und entwickle.] }
+8... Bf5 { Schwarz greift c2 an. Droht: Lxc2. [%cal Rf5c2] }
+9. Bf4 { Der Läufer greift c7 an. [%cal Gf4c7] [%hint Entwickle mit Angriff auf den Damenflügel.] }
+*

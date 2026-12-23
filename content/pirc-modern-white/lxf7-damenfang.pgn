@@ -1,3 +1,19 @@
 [Result "*"]
 
-1. e4 { Du besetzt die Mitte und öffnest Dame und Lf1. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] } 1... g6 { Schwarz will den Läufer nach g7 stellen. [%cal Rf8g7] } 2. d4 { Volles Zentrum, während Schwarz erst abwartet. [%cal Gd4e5] [%hint Nimm auch das zweite Zentrumsfeld.] } 2... Bg7 { Der Läufer zielt entlang der Diagonale auf d4. [%cal Rg7d4] } 3. Nf3 { Entwickelt und deckt den d4-Bauern. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] } ( 3. Nc3 ) 3... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. } 4. Bc4 { Zielt direkt auf den schwachen Punkt f7. [%cal Gc4f7] [%hint Der Läufer soll den schwächsten Punkt ansehen.] } ( 4. Nc3 ) 4... Nd7 { Grober Fehler: f7 schützt nur der König. [%csl Yf7] } 5. Bxf7+ { Läuferopfer: Der König nimmt, dann folgt Sg5+. [%cal Gf3g5] [%hint Schau genau, was nur der König deckt.] } ( 5. O-O $2 { Damit verpasst du das Opfer, dein großer Vorteil ist weg. } ) 5... Kxf7 { Schwarz schlägt den Läufer auf f7 und gewinnt Material. Droht: Ke8. } 6. Ng5+ { Schach, und der Springer strebt weiter nach e6. [%cal Gg5e6] [%hint Setz mit dem Springer Schach.] } 6... Ke8 { Schwarz zieht den König nach e8. Droht: Sf8. } 7. Ne6 { Die Dame hat kein Feld mehr. [%cal Ge6d8] [%hint Fang die Dame mit dem Springer.] } *
+1. e4 { Du besetzt die Mitte und öffnest Dame und Lf1. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... g6 { Schwarz will den Läufer nach g7 stellen. [%cal Rf8g7] }
+2. d4 { Volles Zentrum, während Schwarz erst abwartet. [%cal Gd4e5] [%hint Nimm auch das zweite Zentrumsfeld.] }
+2... Bg7 { Der Läufer zielt entlang der Diagonale auf d4. [%cal Rg7d4] }
+3. Nf3 { Entwickelt und deckt den d4-Bauern. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
+( 3. Nc3 )
+3... d6 { Schwarz stoppt e5. }
+4. Bc4 { Zielt direkt auf den schwachen Punkt f7. [%cal Gc4f7] [%hint Der Läufer soll den schwächsten Punkt ansehen.] }
+( 4. Nc3 )
+4... Nd7 { Grober Fehler: f7 schützt nur der König. [%csl Yf7] }
+5. Bxf7+ { Läuferopfer: Der König nimmt, dann folgt Sg5+. [%cal Gf3g5] [%hint Schau genau, was nur der König deckt.] }
+( 5. O-O? { Damit verpasst du das Opfer, dein großer Vorteil ist weg. } )
+5... Kxf7 { Schwarz nimmt an, dein Springer jagt gleich König und Dame. }
+6. Ng5+ { Schach, und der Springer strebt weiter nach e6. [%cal Gg5e6] [%hint Setz mit dem Springer Schach.] }
+6... Ke8 { Der König geht zurück, aber e6 ist frei für dich. Droht: Sb6. [%cal Rd7b6] }
+7. Ne6 { Die Dame hat kein Feld mehr. [%cal Ge6d8] [%hint Fang die Dame mit dem Springer.] }
+*

@@ -2,4 +2,38 @@
 [Site "Opening-Trainer"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] } ( 1... c6 ) ( 1... e5 ) ( 1... c5 ) ( 1... e6 ) 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] } ( 2... e5 ) ( 2... g6 ) ( 2... Nd7 ) 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] } ( 3... e5 ) ( 3... e6 ) ( 3... Nbd7 ) 4. f4 { Weiß zieht den Bauern nach f4 und kontrolliert e5. } 4... Bg7 { Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] } 5. Nf3 { Weiß entwickelt den Springer nach f3. } 5... O-O { König in Sicherheit. [%hint Bring den König in Sicherheit.] } ( 5... c5 ) 6. e5 { Weiß stellt einen Bauern ins Zentrum nach e5 und greift den Springer f6 an. Droht: exf6. } 6... dxe5 { Erst tauschen, dann gehen die Damen. [%cal Gd8d1] [%hint Schlag zuerst im Zentrum.] } ( 6... Nfd7 ) 7. dxe5 { Weiß schlägt den Bauern auf e5 und gewinnt Material. Droht: exf6. } 7... Qxd1+ { Damentausch mit Schach: keine Rochade mehr. [%hint Tausch die Damen mit Schach.] } 8. Kxd1 { Weiß schlägt die Dame auf d1 und gewinnt Material. Droht: exf6. } 8... Nh5 { Greift f4 an und blickt auf g3. [%cal Gh5f4] [%hint Ein Springerzug, der den Bauern f4 angreift.] } ( 8... Rd8+ $6 { Auch gut: Turm mit Tempo auf die d-Linie. } ) 9. Bd2 { Weiß entwickelt den Läufer nach d2. Droht: Sd5. } 9... Bg4 { Fesselt den Sf3, der e5 deckt. [%cal Gg4d1] [%csl Ye5] [%hint Greif den Verteidiger von e5 an.] } ( 9... Nc6 ) ( 9... Rd8 ) 10. Be2 { Weiß entwickelt den Läufer nach e2. } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+( 1... c6 )
+( 1... e5 )
+( 1... c5 )
+( 1... e6 )
+2. d4 { Weiß nimmt die volle Mitte. }
+2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
+( 2... e5 )
+( 2... g6 )
+( 2... Nd7 )
+3. Nc3 { Weiß deckt e4. }
+3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] }
+( 3... e5 )
+( 3... e6 )
+( 3... Nbd7 )
+4. f4 { Weiß zieht den Bauern nach f4 und kontrolliert e5. }
+4... Bg7 { Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] }
+5. Nf3 { Weiß entwickelt. Droht: e5. [%cal Re4e5] }
+5... O-O { König in Sicherheit. [%hint Bring den König in Sicherheit.] }
+( 5... c5 )
+6. e5 { Weiß stellt einen Bauern ins Zentrum nach e5 und greift den Springer f6 an. Droht: exf6. }
+6... dxe5 { Erst tauschen, dann gehen die Damen. [%cal Gd8d1] [%hint Schlag zuerst im Zentrum.] }
+( 6... Nfd7 )
+7. dxe5 { Weiß bietet den Damentausch an. Droht: exf6. [%cal Re5f6] }
+7... Qxd1+ { Damentausch mit Schach: keine Rochade mehr. [%hint Tausch die Damen mit Schach.] }
+8. Kxd1 { Weiß nimmt zurück und kann nicht mehr rochieren. Droht: exf6. [%cal Re5f6] }
+8... Nh5 { Greift f4 an und blickt auf g3. [%cal Gh5f4] [%hint Ein Springerzug, der den Bauern f4 angreift.] }
+( 8... Rd8+?! { Auch gut: Turm mit Tempo auf die d-Linie. } )
+9. Bd2 { Weiß deckt f4. Droht: Sd5. [%cal Rc3d5] }
+9... Bg4 { Fesselt den Sf3, der e5 deckt. [%cal Gg4d1] [%csl Ye5] [%hint Greif den Verteidiger von e5 an.] }
+( 9... Nc6 )
+( 9... Rd8 )
+10. Be2 { Weiß löst die Fesselung. }
+*

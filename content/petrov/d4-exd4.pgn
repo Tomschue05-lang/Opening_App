@@ -1,4 +1,26 @@
 [Event "Petrov: 3.d4 exd4 4.e5"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. } 1... e5 { Spiegelt Weiß im Zentrum. [%cal Ge5e4] [%hint Spiegle Weiß im Zentrum.] } 2. Nf3 { Schwarz spiegelt, Weiß greift e5 an. Droht: Sxe5. } 2... Nf6 { Petrov: Du greifst e4 an, statt e5 zu decken. [%cal Gf6e4] [%hint Greif e4 an, statt e5 zu decken.] } 3. d4 { Weiß schiebt nach. Droht: dxe5. } 3... exd4 { Du nimmst den d-Bauern. [%hint Nimm den Zentrumsbauern.] } 4. e5 { Schwarz tauscht. Droht: exf6. } 4... Ne4 { Der Springer geht auf e4 vor dem Vorstoß. [%cal Gf6e4] [%hint Weiche dem Bauernvorstoß aus.] } 5. Qxd4 { Schwarz hält den Springer, Weiß holt d4. Droht: Dxe4. } 5... d5 { Stützt den Springer und öffnet den Läufer. [%hint Stütze den Springer und öffne den Läufer.] } 6. exd6 { Schwarz stützt den Springer, Weiß tauscht. Droht: Lb5+. } 6... Nxd6 { Du holst den Bauern zurück. [%cal Ge4d6] [%hint Hol den Bauern zurück.] } 7. Nc3 { Schwarz holt d6 zurück. } 7... Nc6 { Entwickelt mit Druck auf d4. [%cal Gc6d4] [%hint Entwickle mit Druck auf d4.] } 8. Qf4 { Schwarz entwickelt, Weiß stellt die Dame. } 8... Nf5 { Schwarz zieht den Springer um. [%hint Bring den Springer auf ein aktives Feld.] } 9. Bb5 { Weiß fesselt. } 9... Bd6 { Schwarz stellt den Läufer. Droht: Lxf4. [%hint Entwickle den Läufer aktiv.] } 10. Qe4+ { Weiß gibt Schach. } 10... Qe7 { Schwarz bietet Damentausch an. [%hint Beantworte das Schach mit der Dame.] } 11. O-O { Weiß rochiert. Droht: Lxc6+. } 11... O-O { Schwarz rochiert. [%hint Bring den König in Sicherheit.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { Spiegelt Weiß im Zentrum. [%cal Ge5e4] [%hint Spiegle Weiß im Zentrum.] }
+2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
+2... Nf6 { Petrov: Du greifst e4 an, statt e5 zu decken. [%cal Gf6e4] [%hint Greif e4 an, statt e5 zu decken.] }
+3. d4 { Weiß greift e5 an. Droht: dxe5. [%cal Rd4e5] }
+3... exd4 { Du nimmst den d-Bauern. [%hint Nimm den Zentrumsbauern.] }
+4. e5 { Weiß jagt den Springer. Droht: exf6. [%cal Re5f6] }
+4... Ne4 { Der Springer geht auf e4 vor dem Vorstoß. [%cal Gf6e4] [%hint Weiche dem Bauernvorstoß aus.] }
+5. Qxd4 { Weiß greift den Se4 an. Droht: Dxe4+. [%cal Rd4e4] }
+5... d5 { Stützt den Springer und öffnet den Läufer. [%hint Stütze den Springer und öffne den Läufer.] }
+6. exd6 { Weiß nimmt im Vorbeigehen. Droht: Dxe4+. [%cal Rd4e4] }
+6... Nxd6 { Du holst den Bauern zurück. [%cal Ge4d6] [%hint Hol den Bauern zurück.] }
+7. Nc3 { Weiß entwickelt schnell. }
+7... Nc6 { Entwickelt mit Druck auf d4. [%cal Gc6d4] [%hint Entwickle mit Druck auf d4.] }
+8. Qf4 { Die Dame weicht deinem Sc6 aus. }
+8... Nf5 { Du machst d6 für den Läufer frei. [%cal Gf8d6] }
+9. Bb5 { Weiß fesselt den Sc6. Droht: Lxc6+. [%cal Rb5c6] }
+9... Bd6 { Du entwickelst mit Angriff auf die Dame. Droht: Lxf4. [%cal Gd6f4] }
+10. Qe4+ { Weiß gibt Schach und greift c6 an. Droht: Lxc6+. }
+10... Qe7 { Du blockst und bietest den Damentausch an. [%cal Ge7e4] }
+11. O-O { Weiß ist sicher. Droht: Lxc6+. [%cal Rb5c6] }
+11... O-O { Dein König ist sicher. Jetzt hängt auf c6 nichts mehr entscheidend. [%cal Gf8e8] }
+*

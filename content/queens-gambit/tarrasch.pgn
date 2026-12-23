@@ -1,4 +1,25 @@
 [Event "Damengambit: Tarrasch 3...c5"]
 [Result "*"]
 
-1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. [%hint Der Damenbauer zwei Felder.] } 1... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und kontrolliert e4. } 2. c4 { Das Damengambit: c4 greift d5 an, kein echtes Opfer. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] } 2... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. } 3. Nc3 { Weiß entwickelt den Springer nach c3. [%hint Entwickle den Damenspringer gegen d5.] } 3... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. Droht: cxd4. } 4. cxd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: dxe6. [%hint Tausch auf d5.] } 4... exd5 { Schwarz schlägt den Bauern auf d5 und tauscht ab. } 5. Nf3 { Weiß entwickelt den Springer nach f3. Droht: dxc5. [%hint Entwickle den Königsspringer.] } 5... Nc6 { Schwarz entwickelt den Springer nach c6. } 6. g3 { Fianchetto: Der Läufer drückt auf d5. [%cal Gg2d5] [%hint Bereite das Fianchetto vor.] } 6... Nf6 { Schwarz entwickelt den Springer nach f6. } 7. Bg2 { Weiß entwickelt den Läufer nach g2. [%hint Läufer auf die lange Diagonale.] } 7... Be7 { Schwarz entwickelt den Läufer nach e7. } 8. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. [%hint Rochiere.] } 8... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 9. Bg5 { Druck auf den Verteidiger von d5. [%cal Gg5f6] [%hint Fessle den Springer f6.] } 9... cxd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. Droht: dxc3. } 10. Nxd4 { Der isolierte Bauer d5 ist dein Ziel. [%csl Yd5] [%hint Nimm mit dem Springer zurück.] } 10... h6 { Schwarz zieht den Bauern nach h6 und greift den Läufer g5 an. Droht: hxg5. } 11. Be3 { Weiß zieht den Läufer nach e3. [%hint Zieh den Läufer nach e3 zurück.] } *
+1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Der Damenbauer zwei Felder.] }
+1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
+2. c4 { Das Damengambit: c4 greift d5 an, kein echtes Opfer. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] }
+2... e6 { Schwarz stützt d5, der Lc8 bleibt eingesperrt. }
+3. Nc3 { Du greifst d5 noch einmal an. [%cal Gc3d5] }
+3... c5 { Tarrasch: Schwarz greift d4 sofort an. Droht: cxd4. [%cal Rc5d4] }
+4. cxd5 { Du tauschst, damit Schwarz einen Isolani bekommt. Droht: dxe6. [%cal Gd5e6] }
+4... exd5 { Schwarz nimmt zurück. d5 wird dein Ziel. [%csl Rd5] }
+5. Nf3 { Du deckst d4. [%cal Gf3d4] }
+5... Nc6 { Schwarz greift d4 an. }
+6. g3 { Fianchetto: Der Läufer drückt auf d5. [%cal Gg2d5] [%hint Bereite das Fianchetto vor.] }
+6... Nf6 { Schwarz deckt d5. }
+7. Bg2 { Dein Läufer greift d5 an. [%cal Gg2d5] }
+7... Be7 { Schwarz macht die Rochade frei. }
+8. O-O { Dein König ist sicher. [%cal Gd4c5] }
+8... O-O { Schwarz ist sicher. }
+9. Bg5 { Druck auf den Verteidiger von d5. [%cal Gg5f6] [%hint Fessle den Springer f6.] }
+9... cxd4 { Schwarz tauscht. Droht: dxc3. [%cal Rd4c3] }
+10. Nxd4 { Der isolierte Bauer d5 ist dein Ziel. [%csl Yd5] [%hint Nimm mit dem Springer zurück.] }
+10... h6 { Schwarz fragt den Läufer. Droht: hxg5. [%cal Rh6g5] }
+11. Be3 { Der Läufer stützt den starken Sd4. [%cal Ge3d4] }
+*

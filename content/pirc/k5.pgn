@@ -2,4 +2,47 @@
 [Site "Opening-Trainer"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] } ( 1... e5 ) ( 1... e6 ) ( 1... c5 ) 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] } ( 2... e5 ) ( 2... Nd7 ) ( 2... g6 ) 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] } ( 3... e5 ) ( 3... Nbd7 ) ( 3... e6 ) 4. Nf3 { Weiß entwickelt den Springer nach f3. } 4... Bg7 { Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] } ( 4... c6 ) ( 4... a6 ) ( 4... Nc6 ) 5. h3 { Verhindert ...Lg4. [%csl Rg4] } 5... O-O { König in Sicherheit. [%hint Bring den König in Sicherheit.] } ( 5... d5 ) ( 5... c6 ) ( 5... a6 ) 6. Be3 { Weiß entwickelt den Läufer nach e3. } 6... a6 { Plan ...b5 am Damenflügel. [%cal Gb7b5] [%hint Bereite ...b5 vor.] } ( 6... d5 { Interessant, aber nicht unser Repertoire. } ) ( 6... c6 { Ebenfalls gut. } ) ( 6... e5 ) 7. a4 { Weiß zieht den Bauern nach a4. } 7... b6 { Der Läufer geht nach b7, ...c5 folgt. [%cal Gc8b7] [%hint Der Läufer will nach b7.] } ( 7... d5 ) ( 7... Nc6 ) ( 7... e6 ) 8. e5 { Weiß stellt einen Bauern ins Zentrum nach e5 und greift den Springer f6 an. Droht: exf6. } 8... dxe5 { Tauschen, bevor e5 sich festsetzt. [%cal Gd8d1] [%hint Schlag den Bauern e5.] } ( 8... Ne8 ) ( 8... Nfd7 ) 9. dxe5 { Weiß schlägt den Bauern auf e5 und gewinnt Material. Droht: exf6. } 9... Qxd1+ { Damentausch. [%hint Tausch die Damen.] } 10. Rxd1 { Weiß schlägt die Dame auf d1 und gewinnt Material. Droht: exf6. } 10... Nfd7 { Greift e5 an, Lg7 und Lb7 folgen. [%cal Gd7e5,Gg7e5] [%hint Greif den Bauern e5 an.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+( 1... e5 )
+( 1... e6 )
+( 1... c5 )
+2. d4 { Weiß nimmt die volle Mitte. }
+2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
+( 2... e5 )
+( 2... Nd7 )
+( 2... g6 )
+3. Nc3 { Weiß deckt e4. }
+3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] }
+( 3... e5 )
+( 3... Nbd7 )
+( 3... e6 )
+4. Nf3 { Klassisch: Weiß entwickelt ruhig. }
+4... Bg7 { Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] }
+( 4... c6 )
+( 4... a6 )
+( 4... Nc6 )
+5. h3 { Verhindert ...Lg4. [%csl Rg4] }
+5... O-O { König in Sicherheit. [%hint Bring den König in Sicherheit.] }
+( 5... d5 )
+( 5... c6 )
+( 5... a6 )
+6. Be3 { Weiß stützt d4 und plant Dd2. }
+6... a6 { Plan ...b5 am Damenflügel. [%cal Gb7b5] [%hint Bereite ...b5 vor.] }
+( 6... d5 { Interessant, aber nicht unser Repertoire. } )
+( 6... c6 { Ebenfalls gut. } )
+( 6... e5 )
+7. a4 { Weiß bremst b5. }
+7... b6 { Der Läufer geht nach b7, ...c5 folgt. [%cal Gc8b7] [%hint Der Läufer will nach b7.] }
+( 7... d5 )
+( 7... Nc6 )
+( 7... e6 )
+8. e5 { Weiß jagt den Springer. Droht: exf6. [%cal Re5f6] }
+8... dxe5 { Tauschen, bevor e5 sich festsetzt. [%cal Gd8d1] [%hint Schlag den Bauern e5.] }
+( 8... Ne8 )
+( 8... Nfd7 )
+9. dxe5 { Weiß nimmt zurück. Droht: exf6. [%cal Re5f6] }
+9... Qxd1+ { Damentausch. [%hint Tausch die Damen.] }
+10. Rxd1 { Weiß nimmt zurück und hat die d-Linie. Droht: exf6. [%cal Re5f6] }
+10... Nfd7 { Greift e5 an, Lg7 und Lb7 folgen. [%cal Gd7e5,Gg7e5] [%hint Greif den Bauern e5 an.] }
+*

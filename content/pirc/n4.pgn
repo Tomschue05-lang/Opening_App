@@ -2,4 +2,36 @@
 [Site "Opening-Trainer"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] } ( 1... e6 ) ( 1... e5 ) ( 1... c5 ) 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] } ( 2... e5 ) ( 2... g6 ) ( 2... Nd7 ) 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] } ( 3... e5 ) ( 3... Nbd7 ) ( 3... e6 ) 4. Bc4 { Weiß entwickelt den Läufer nach c4. } 4... Bg7 { Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] } ( 4... c6 ) ( 4... Nc6 ) ( 4... Nxe4 ) 5. Qe2 { Weiß plant e4-e5. [%cal Re4e5] } 5... Nc6 { Greift d4 an, e4-e5 klappt nicht mehr. [%cal Gc6d4] [%hint Greif d4 an, damit e4-e5 nicht mehr funktioniert.] } ( 5... O-O $6 { Falle: Nach 6.e5 fehlt dem Sf6 ein Feld. } ) 6. e5 { Weiß stellt einen Bauern ins Zentrum nach e5 und greift den Springer f6 an. Droht: exf6. } 6... Nxd4 { Mit Tempo auf die De2. [%cal Gd4e2] [%hint Nimm den Bauern d4, mit Tempo auf die Dame.] } ( 6... Ng4 ) 7. exf6 { Weiß schlägt den Springer auf f6 und tauscht ab. Droht: fxg7. } 7... Nxe2 { Dame geschlagen, aber fxg7 droht. [%cal Rf6g7] [%hint Nimm die Dame.] } 8. fxg7 { Weiß schlägt den Läufer auf g7 und gewinnt Material. Droht: gxh8=D+. } 8... Rg8 { Der Turm holt sich g7. [%cal Gg8g7] [%hint Der Turm greift g7 an.] } 9. Ngxe2 { Weiß schlägt den Springer auf e2 und gewinnt Material. Droht: Lh6. } 9... Rxg7 { Dame und zwei Bauern gegen drei Leichtfiguren. [%hint Hol den Bauern.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+( 1... e6 )
+( 1... e5 )
+( 1... c5 )
+2. d4 { Weiß nimmt die volle Mitte. }
+2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
+( 2... e5 )
+( 2... g6 )
+( 2... Nd7 )
+3. Nc3 { Weiß deckt e4. }
+3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] }
+( 3... e5 )
+( 3... Nbd7 )
+( 3... e6 )
+4. Bc4 { Weiß schaut nach f7, lässt e4 aber taktisch hängen. }
+4... Bg7 { Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] }
+( 4... c6 )
+( 4... Nc6 )
+( 4... Nxe4 )
+5. Qe2 { Weiß plant e4-e5. [%cal Re4e5] }
+5... Nc6 { Greift d4 an, e4-e5 klappt nicht mehr. [%cal Gc6d4] [%hint Greif d4 an, damit e4-e5 nicht mehr funktioniert.] }
+( 5... O-O?! { Falle: Nach 6.e5 fehlt dem Sf6 ein Feld. } )
+6. e5 { Weiß jagt den Springer. Droht: exf6. [%cal Re5f6] }
+6... Nxd4 { Mit Tempo auf die De2. [%cal Gd4e2] [%hint Nimm den Bauern d4, mit Tempo auf die Dame.] }
+( 6... Ng4 )
+7. exf6 { Weiß nimmt die Figur, du nimmst die Dame. Droht: fxg7. [%cal Rf6g7] }
+7... Nxe2 { Dame geschlagen, aber fxg7 droht. [%cal Rf6g7] [%hint Nimm die Dame.] }
+8. fxg7 { Weiß droht, eine Dame zu holen. Droht: gxh8=D+. [%cal Rg7h8] }
+8... Rg8 { Der Turm holt sich g7. [%cal Gg8g7] [%hint Der Turm greift g7 an.] }
+9. Ngxe2 { Weiß nimmt zurück. }
+9... Rxg7 { Dame und zwei Bauern gegen drei Leichtfiguren. [%hint Hol den Bauern.] }
+*

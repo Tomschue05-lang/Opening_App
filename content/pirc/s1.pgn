@@ -2,4 +2,60 @@
 [Site "Opening-Trainer"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] } ( 1... c5 ) ( 1... c6 ) ( 1... e5 ) ( 1... e6 ) 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] } ( 2... e5 ) ( 2... c6 ) ( 2... g6 ) 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] } ( 3... e5 ) ( 3... e6 ) ( 3... Nbd7 ) 4. f4 { Weiß droht e4-e5 gegen den Sf6. [%cal Re4e5] } 4... Bg7 { Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] } ( 4... c6 ) 5. Nf3 { Weiß entwickelt den Springer nach f3. } 5... O-O { König in Sicherheit. [%hint Bring den König in Sicherheit.] } ( 5... c5 ) 6. Bd3 { Deckt e4 und zielt auf h7. [%cal Rd3h7] } 6... Na6 { Stützt ...c5 und zieht über c7 weiter. [%cal Ga6c5] [%hint Ein Springer stützt ...c5, ohne den c-Bauern zu blockieren.] } ( 6... Nc6 ) ( 6... c5 ) ( 6... a6 ) 7. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 7... c5 { Der Hebel gegen d4. [%cal Gc5d4] [%hint Der Springer auf a6 hat das Feld schon vorbereitet.] } ( 7... Bg4 ) ( 7... Nb4 ) ( 7... Rb8 ) 8. d5 { Weiß stellt einen Bauern ins Zentrum nach d5. } 8... Rb8 { Der Turm geht vor ...b5 auf die b-Linie. [%cal Gb7b5] [%hint Ein Turm bereitet ...b5 vor.] } ( 8... c4 ) ( 8... Bg4 ) ( 8... Nb4 ) 9. Kh1 { Weiß zieht den König nach h1. } 9... Nc7 { Stützt ...b5 und blickt auf d5. [%cal Gc7b5] [%hint Der Springer stützt ...b5.] } ( 9... b5 ) ( 9... Nb4 ) ( 9... Bg4 ) 10. a4 { Weiß zieht den Bauern nach a4. } 10... a6 { Ein zweiter Bauer für ...b5. [%cal Ga6b5,Gb7b5] [%hint Ein zweiter Bauer für ...b5.] } ( 10... Na6 ) 11. a5 { Hält b5 fest, aber b5 wird ein Loch. [%csl Yb5] } 11... Nb5 { Das Loch auf b5 ist ein Prachtfeld. [%cal Gb5c3] [%hint Ein Loch am Damenflügel.] } 12. Bd2 { Weiß entwickelt den Läufer nach d2. Droht: De1. } 12... Nxc3 { Tausch den Wächter von e4. [%csl Ye4] [%hint Tausch den Springer, der e4 deckt.] } ( 12... c4 ) ( 12... e6 ) 13. Bxc3 { Weiß schlägt den Springer auf c3 und gewinnt Material. } 13... c4 { Greift den Ld3 an, öffnet die Diagonale. [%cal Gc4d3,Gg7c3] [%hint Ein Bauernzug, der den Ld3 angreift.] } ( 13... e6 ) 14. Bxc4 { Weiß schlägt den Bauern auf c4 und gewinnt Material. Droht: De1. } 14... Nxe4 { Bauer zurück, der Lg7 trifft c3. [%cal Gg7c3] [%hint e4 ist nicht mehr gedeckt.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+( 1... c5 )
+( 1... c6 )
+( 1... e5 )
+( 1... e6 )
+2. d4 { Weiß nimmt die volle Mitte. }
+2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
+( 2... e5 )
+( 2... c6 )
+( 2... g6 )
+3. Nc3 { Weiß deckt e4. }
+3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] }
+( 3... e5 )
+( 3... e6 )
+( 3... Nbd7 )
+4. f4 { Weiß droht e4-e5 gegen den Sf6. [%cal Re4e5] }
+4... Bg7 { Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] }
+( 4... c6 )
+5. Nf3 { Weiß entwickelt. Droht: e5. [%cal Re4e5] }
+5... O-O { König in Sicherheit. [%hint Bring den König in Sicherheit.] }
+( 5... c5 )
+6. Bd3 { Deckt e4 und zielt auf h7. [%cal Rd3h7] }
+6... Na6 { Stützt ...c5 und zieht über c7 weiter. [%cal Ga6c5] [%hint Ein Springer stützt ...c5, ohne den c-Bauern zu blockieren.] }
+( 6... Nc6 )
+( 6... c5 )
+( 6... a6 )
+7. O-O { Weiß ist sicher. Droht: e5. [%cal Re4e5] }
+7... c5 { Der Hebel gegen d4. [%cal Gc5d4] [%hint Der Springer auf a6 hat das Feld schon vorbereitet.] }
+( 7... Bg4 )
+( 7... Nb4 )
+( 7... Rb8 )
+8. d5 { Weiß geht an c5 vorbei und nimmt Raum. }
+8... Rb8 { Der Turm geht vor ...b5 auf die b-Linie. [%cal Gb7b5] [%hint Ein Turm bereitet ...b5 vor.] }
+( 8... c4 )
+( 8... Bg4 )
+( 8... Nb4 )
+9. Kh1 { Weiß geht aus der Diagonale des späteren Db6. }
+9... Nc7 { Stützt ...b5 und blickt auf d5. [%cal Gc7b5] [%hint Der Springer stützt ...b5.] }
+( 9... b5 )
+( 9... Nb4 )
+( 9... Bg4 )
+10. a4 { Weiß bremst b5. }
+10... a6 { Ein zweiter Bauer für ...b5. [%cal Ga6b5,Gb7b5] [%hint Ein zweiter Bauer für ...b5.] }
+( 10... Na6 )
+11. a5 { Hält b5 fest, aber b5 wird ein Loch. [%csl Yb5] }
+11... Nb5 { Das Loch auf b5 ist ein Prachtfeld. [%cal Gb5c3] [%hint Ein Loch am Damenflügel.] }
+12. Bd2 { Weiß stützt den Sc3. }
+12... Nxc3 { Tausch den Wächter von e4. [%csl Ye4] [%hint Tausch den Springer, der e4 deckt.] }
+( 12... c4 )
+( 12... e6 )
+13. Bxc3 { Weiß nimmt zurück. Dein c4 fängt fast den Ld3. }
+13... c4 { Greift den Ld3 an, öffnet die Diagonale. [%cal Gc4d3,Gg7c3] [%hint Ein Bauernzug, der den Ld3 angreift.] }
+( 13... e6 )
+14. Bxc4 { Weiß nimmt den Bauern, du nimmst dafür e4. }
+14... Nxe4 { Bauer zurück, der Lg7 trifft c3. [%cal Gg7c3] [%hint e4 ist nicht mehr gedeckt.] }
+*

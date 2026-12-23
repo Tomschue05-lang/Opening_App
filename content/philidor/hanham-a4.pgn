@@ -1,4 +1,20 @@
 [Event "Philidor: 5.Lc4 Le7 6.0-0 0-0 7.a4 c6"]
 [Result "*"]
 
-1. e4 { Weiß besetzt die Mitte. } 1... e5 { Besetzt e5 mit einem Bauern. [%cal Ge7e5] [%hint Besetze das Zentrum mit einem Bauern.] } 2. Nf3 { Schwarz spiegelt, Weiß entwickelt. Droht: Sxe5. } 2... d6 { Stützt e5 und gibt dem Läufer c8 Raum. [%cal Gd7d6] [%hint Stütze e5 und öffne den Läufer.] } 3. d4 { Philidor: Schwarz deckt e5 mit ...d6. Droht: dxe5. } 3... Nf6 { Greift e4 an. [%cal Gg8f6] [%hint Greif e4 an.] } 4. Nc3 { Schwarz greift e4 an, Weiß entwickelt. Droht: dxe5. } 4... Nbd7 { Der Springer stützt e5. [%cal Gb8d7] [%hint Stütze e5 mit dem Springer.] } 5. Bc4 { Schwarz stützt e5, Weiß zielt auf f7. Droht: Sg5. } 5... Be7 { Der Läufer deckt e5. [%cal Gf8e7] [%hint Entwickle den Läufer, er deckt e5.] } 6. O-O { Schwarz stellt den Läufer, Weiß rochiert. Droht: Lxf7+. } 6... O-O { Rochade. [%cal Ge8g8] [%hint Bring den König in Sicherheit.] } 7. a4 { Schwarz rochiert, Weiß nimmt Raum. } 7... c6 { Stützt d5 und e5. [%cal Gc7c6] [%hint Stütze d5 mit einem Bauern.] } 8. Re1 { Schwarz stützt ...b5, Weiß stellt den Turm. } 8... a5 { Verhindert b4 und Sb3. [%cal Ga7a5] [%hint Verhindere Weißens Vorstoß am Damenflügel.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { Besetzt e5 mit einem Bauern. [%cal Ge7e5] [%hint Besetze das Zentrum mit einem Bauern.] }
+2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
+2... d6 { Stützt e5 und gibt dem Läufer c8 Raum. [%cal Gd7d6] [%hint Stütze e5 und öffne den Läufer.] }
+3. d4 { Weiß greift e5 an. Droht: dxe5. [%cal Rd4e5] }
+3... Nf6 { Greift e4 an. [%cal Gg8f6] [%hint Greif e4 an.] }
+4. Nc3 { Weiß deckt e4. Droht: dxe5 mit Damentausch. [%cal Rd4e5] }
+4... Nbd7 { Der Springer stützt e5. [%cal Gb8d7] [%hint Stütze e5 mit dem Springer.] }
+5. Bc4 { Weiß schaut nach f7. Droht: Sg5. [%cal Rf3g5] }
+5... Be7 { Der Läufer deckt e5. [%cal Gf8e7] [%hint Entwickle den Läufer, er deckt e5.] }
+6. O-O { Weiß ist sicher. }
+6... O-O { Rochade. [%cal Ge8g8] [%hint Bring den König in Sicherheit.] }
+7. a4 { Weiß verhindert b5. }
+7... c6 { Stützt d5 und e5. [%cal Gc7c6] [%hint Stütze d5 mit einem Bauern.] }
+8. Re1 { Weiß deckt e4. }
+8... a5 { Verhindert b4 und Sb3. [%cal Ga7a5] [%hint Verhindere Weißens Vorstoß am Damenflügel.] }
+*

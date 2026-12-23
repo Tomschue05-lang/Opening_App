@@ -1,4 +1,25 @@
 [Event "Damengambit: Abtausch mit Minoritätsangriff"]
 [Result "*"]
 
-1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. [%hint Der Damenbauer zwei Felder.] } 1... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und kontrolliert e4. } 2. c4 { Das Damengambit: c4 greift d5 an, kein echtes Opfer. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] } 2... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. } 3. Nc3 { Mehr Druck auf d5. [%cal Gc3d5] [%hint Entwickle den Damenspringer gegen d5.] } 3... Nf6 { Schwarz entwickelt den Springer nach f6. } 4. cxd5 { Die Abtauschvariante: klare Struktur, klarer Plan. [%hint Tausch auf d5.] } 4... exd5 { Schwarz schlägt den Bauern auf d5 und tauscht ab. } 5. Bg5 { Fesselt den Sf6. [%cal Gg5d8] [%hint Fessle den Springer f6.] } 5... c6 { Schwarz zieht den Bauern nach c6 und kontrolliert d5. } 6. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. [%hint Öffne den Königsläufer.] } 6... Be7 { Schwarz entwickelt den Läufer nach e7. } 7. Bd3 { Weiß entwickelt den Läufer nach d3. [%hint Entwickle den Läufer nach d3.] } 7... Nbd7 { Schwarz entwickelt den Springer nach d7. } 8. Qc2 { Verhindert ...Lf5 und zielt auf h7. [%cal Gc2h7] [%hint Die Dame kontrolliert f5 und h7.] } 8... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 9. Nf3 { Weiß entwickelt den Springer nach f3. [%hint Entwickle den Königsspringer.] } 9... Re8 { Schwarz stellt den Turm nach e8. } 10. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. [%hint Rochiere.] } 10... Nf8 { Schwarz zieht den Springer nach f8. } 11. Rab1 { Der Minoritätsangriff: b4-b5 gegen c6. [%cal Gb2b4] [%hint Turm hinter den b-Bauern.] } *
+1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Der Damenbauer zwei Felder.] }
+1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
+2. c4 { Das Damengambit: c4 greift d5 an, kein echtes Opfer. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] }
+2... e6 { Schwarz stützt d5, der Lc8 bleibt eingesperrt. }
+3. Nc3 { Mehr Druck auf d5. [%cal Gc3d5] [%hint Entwickle den Damenspringer gegen d5.] }
+3... Nf6 { Schwarz deckt d5. }
+4. cxd5 { Die Abtauschvariante: klare Struktur, klarer Plan. [%hint Tausch auf d5.] }
+4... exd5 { Schwarz nimmt zurück und öffnet den Lc8. }
+5. Bg5 { Fesselt den Sf6. [%cal Gg5d8] [%hint Fessle den Springer f6.] }
+5... c6 { Schwarz stützt d5. }
+6. e3 { Du öffnest dem Lf1 den Weg. [%cal Gf1d3] }
+6... Be7 { Schwarz löst die Fesselung. }
+7. Bd3 { Dein Läufer schaut nach h7. [%cal Gd3h7] }
+7... Nbd7 { Schwarz deckt den Sf6. }
+8. Qc2 { Verhindert ...Lf5 und zielt auf h7. [%cal Gc2h7] [%hint Die Dame kontrolliert f5 und h7.] }
+8... O-O { Schwarz ist sicher. }
+9. Nf3 { Du entwickelst und kontrollierst e5. [%cal Gf3e5] }
+9... Re8 { Schwarz besetzt die halboffene e-Linie. }
+10. O-O { Dein König ist sicher. Der Plan ist b4-b5. [%cal Gb2b4] }
+10... Nf8 { Schwarz schützt h7. }
+11. Rab1 { Der Minoritätsangriff: b4-b5 gegen c6. [%cal Gb2b4] [%hint Turm hinter den b-Bauern.] }
+*

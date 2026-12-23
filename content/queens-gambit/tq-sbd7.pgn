@@ -1,4 +1,24 @@
 [Event "Damengambit: Abtausch 5...Sbd7 (Elefantenfalle)"]
 [Result "*"]
 
-1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. [%hint Der Damenbauer zwei Felder.] } 1... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und kontrolliert e4. } 2. c4 { Das Damengambit: c4 greift d5 an, kein echtes Opfer. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] } 2... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. } 3. Nc3 { Mehr Druck auf d5. [%cal Gc3d5] [%hint Entwickle den Damenspringer gegen d5.] } 3... Nf6 { Schwarz entwickelt den Springer nach f6. } 4. cxd5 { Die Abtauschvariante: klare Struktur, klarer Plan. [%hint Tausch auf d5.] } 4... exd5 { Schwarz schlägt den Bauern auf d5 und tauscht ab. } 5. Bg5 { Fesselt den Sf6. [%cal Gg5d8] [%hint Fessle den Springer f6.] } 5... Nbd7 { Sieht aus, als hinge d5. Vorsicht! } 6. e3 { Nicht Sxd5: Nach ...Sxd5 Lxd8 Lb4+ verliert Weiß eine Figur. [%hint Öffne den Königsläufer, nimm nicht auf d5.] } ( 6. Nxd5 $4 { Die Elefantenfalle: 6...Sxd5 7.Lxd8 Lb4+ 8.Dd2 Lxd2+ 9.Kxd2 Kxd8 und Schwarz hat eine Figur mehr. } ) 6... c6 { Schwarz zieht den Bauern nach c6 und kontrolliert d5. } 7. Bd3 { Weiß entwickelt den Läufer nach d3. [%hint Entwickle den Läufer nach d3.] } 7... Be7 { Schwarz entwickelt den Läufer nach e7. } 8. Qc2 { Weiß stellt die Dame nach c2. [%hint Die Dame kontrolliert f5 und h7.] } 8... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 9. Nf3 { Weiß entwickelt den Springer nach f3. [%hint Entwickle den Königsspringer.] } 9... Re8 { Schwarz stellt den Turm nach e8. } 10. O-O { Dann Tab1 und b4: Minoritätsangriff. [%cal Ga1b1] [%hint Rochiere.] } *
+1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Der Damenbauer zwei Felder.] }
+1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
+2. c4 { Das Damengambit: c4 greift d5 an, kein echtes Opfer. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] }
+2... e6 { Schwarz stützt d5, der Lc8 bleibt eingesperrt. }
+3. Nc3 { Mehr Druck auf d5. [%cal Gc3d5] [%hint Entwickle den Damenspringer gegen d5.] }
+3... Nf6 { Schwarz deckt d5. }
+4. cxd5 { Die Abtauschvariante: klare Struktur, klarer Plan. [%hint Tausch auf d5.] }
+4... exd5 { Schwarz nimmt zurück und öffnet den Lc8. }
+5. Bg5 { Fesselt den Sf6. [%cal Gg5d8] [%hint Fessle den Springer f6.] }
+5... Nbd7 { Sieht aus, als hinge d5. Vorsicht! }
+6. e3 { Nicht Sxd5: Nach ...Sxd5 Lxd8 Lb4+ verliert Weiß eine Figur. [%hint Öffne den Königsläufer, nimm nicht auf d5.] }
+( 6. Nxd5?? { Die Elefantenfalle: 6...Sxd5 7.Lxd8 Lb4+ 8.Dd2 Lxd2+ 9.Kxd2 Kxd8 und Schwarz hat eine Figur mehr. } )
+6... c6 { Schwarz stützt d5. }
+7. Bd3 { Dein Läufer schaut nach h7. [%cal Gd3h7] }
+7... Be7 { Schwarz macht die Rochade frei. }
+8. Qc2 { Du greifst h7 an und bereitest b4 vor. [%cal Gc2h7] }
+8... O-O { Schwarz ist sicher. }
+9. Nf3 { Du entwickelst und kontrollierst e5. [%cal Gf3e5] }
+9... Re8 { Schwarz besetzt die halboffene e-Linie. }
+10. O-O { Dann Tab1 und b4: Minoritätsangriff. [%cal Ga1b1] [%hint Rochiere.] }
+*

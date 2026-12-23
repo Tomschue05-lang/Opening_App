@@ -1,4 +1,21 @@
 [Event "Ponziani Opening: 4.d4 Sxe4 5.dxe5 Lc5"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Mit diesem Bauern beanspruchst du d4 und f4. [%cal Ge5d4] [%hint Halte in der Mitte symmetrisch dagegen.] } 2. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. } 2... Nc6 { Du deckst e5 und bringst die erste Figur heraus. [%cal Gc6e5] [%hint Verteidige den Bauern mit einer Figur.] } 3. c3 { Weiß zieht den Bauern nach c3 und kontrolliert d4. Droht: Lb5. } 3... Nf6 { Du greifst e4 an, bevor d4 kommt. [%cal Gf6e4] [%hint Nutze, dass c3 den Damenspringer blockiert.] } ( 3... Bc5 $2 { Mit d4 jagt Weiß den Läufer und gewinnt das Zentrum. } ) 4. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. Droht: dxe5. } 4... Nxe4 { Du gewinnst den Bauern und nistest dich zentral ein. [%cal Ge4f2] [%hint Nimm, was in der Mitte ungedeckt steht.] } 5. dxe5 { Weiß nimmt e5, statt den e4-Springer zu jagen. } 5... Bc5 { Du greifst f2 an statt zurückzuweichen. [%cal Gc5f2] [%hint Entwickle den Läufer mit einer Drohung.] } 6. Be3 { Weiß entwickelt den Läufer nach e3. Droht: Dd3. } 6... Bxe3 { Schlägt Weiß zurück, werden die e-Bauern schwach. [%cal Ge3f2] [%hint Tausch den Verteidiger von f2 ab.] } 7. fxe3 { Weiß schlägt den Läufer auf e3 und gewinnt Material. Droht: Dd5. } 7... Ng5 { Der Springer rettet sich und greift den Sf3 an. [%cal Gg5f3] [%hint Zieh den Springer mit Angriff zurück.] } 8. Nbd2 { Weiß entwickelt den Springer nach d2. Droht: Da4. } 8... Qe7 { Die Dame greift e5 an und deckt den Sg5. [%cal Ge7e5,Ge7g5] [%hint Deck deinen Springer und attackiere gleichzeitig.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { Mit diesem Bauern beanspruchst du d4 und f4. [%cal Ge5d4] [%hint Halte in der Mitte symmetrisch dagegen.] }
+2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5 und bringst die erste Figur heraus. [%cal Gc6e5] [%hint Verteidige den Bauern mit einer Figur.] }
+3. c3 { Weiß bereitet d4 vor. Droht: d4. [%cal Rd2d4] }
+3... Nf6 { Du greifst e4 an, bevor d4 kommt. [%cal Gf6e4] [%hint Nutze, dass c3 den Damenspringer blockiert.] }
+( 3... Bc5? { Mit d4 jagt Weiß den Läufer und gewinnt das Zentrum. } )
+4. d4 { Weiß greift e5 an. Droht: dxe5. [%cal Rd4e5] }
+4... Nxe4 { Du gewinnst den Bauern und nistest dich zentral ein. [%cal Ge4f2] [%hint Nimm, was in der Mitte ungedeckt steht.] }
+5. dxe5 { Weiß nimmt e5, statt den e4-Springer zu jagen. }
+5... Bc5 { Du greifst f2 an statt zurückzuweichen. [%cal Gc5f2] [%hint Entwickle den Läufer mit einer Drohung.] }
+6. Be3 { Weiß deckt f2, verdirbt sich aber die Bauern. }
+6... Bxe3 { Schlägt Weiß zurück, werden die e-Bauern schwach. [%cal Ge3f2] [%hint Tausch den Verteidiger von f2 ab.] }
+7. fxe3 { Weiß nimmt zurück und hat drei schwache e-Bauern. }
+7... Ng5 { Der Springer rettet sich und greift den Sf3 an. [%cal Gg5f3] [%hint Zieh den Springer mit Angriff zurück.] }
+8. Nbd2 { Weiß entwickelt. }
+8... Qe7 { Die Dame greift e5 an und deckt den Sg5. [%cal Ge7e5,Ge7g5] [%hint Deck deinen Springer und attackiere gleichzeitig.] }
+*

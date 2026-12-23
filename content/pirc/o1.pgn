@@ -2,4 +2,49 @@
 [Site "Opening-Trainer"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] } ( 1... e5 ) ( 1... c5 ) ( 1... e6 ) ( 1... c6 ) 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] } ( 2... e5 ) ( 2... g6 ) ( 2... Nd7 ) 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] } ( 3... e5 ) ( 3... Nbd7 ) ( 3... e6 ) ( 3... Nc6 ) 4. f4 { Weiß droht e4-e5 gegen den Sf6. [%cal Re4e5] } 4... Bg7 { Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] } 5. Nf3 { Weiß entwickelt den Springer nach f3. } 5... O-O { König in Sicherheit. [%hint Bring den König in Sicherheit.] } ( 5... c5 ) 6. Bd3 { Deckt e4 und zielt auf h7. [%cal Rd3h7] } 6... Na6 { Stützt ...c5 und zieht über c7 weiter. [%cal Ga6c5] [%hint Ein Springer stützt ...c5, ohne den c-Bauern zu blockieren.] } ( 6... Nc6 ) ( 6... c5 { Spielbar, aber nach dxc5 und e5 unangenehm. } ) ( 6... a6 ) 7. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 7... c5 { Der Hebel gegen d4. [%cal Gc5d4] [%hint Der Springer auf a6 hat das Feld schon vorbereitet.] } ( 7... Bg4 ) ( 7... Nb4 ) ( 7... Rb8 ) 8. d5 { Benoni-Struktur, das Zentrum ist halb zu. } 8... Rb8 { Der Turm geht vor ...b5 auf die b-Linie. [%cal Gb7b5] [%hint Ein Turm bereitet ...b5 vor.] } ( 8... Bg4 ) ( 8... c4 ) ( 8... b6 ) 9. Kh1 { Weiß zieht den König nach h1. } 9... Nc7 { Stützt ...b5 und blickt auf d5. [%cal Gc7b5] [%hint Der Springer auf a6 sucht ein besseres Feld, das b5 stützt.] } ( 9... Bd7 ) ( 9... Nb4 ) ( 9... Bg4 ) 10. a4 { Weiß zieht den Bauern nach a4. } 10... a6 { Gegen a4 braucht ...b5 Unterstützung. [%cal Ga6b5,Gb7b5] [%hint Gegen a4 brauchst du einen zweiten Bauern für ...b5.] } ( 10... Na6 ) ( 10... Bg4 ) *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+( 1... e5 )
+( 1... c5 )
+( 1... e6 )
+( 1... c6 )
+2. d4 { Weiß nimmt die volle Mitte. }
+2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
+( 2... e5 )
+( 2... g6 )
+( 2... Nd7 )
+3. Nc3 { Weiß deckt e4. }
+3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] }
+( 3... e5 )
+( 3... Nbd7 )
+( 3... e6 )
+( 3... Nc6 )
+4. f4 { Weiß droht e4-e5 gegen den Sf6. [%cal Re4e5] }
+4... Bg7 { Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] }
+5. Nf3 { Weiß entwickelt. Droht: e5. [%cal Re4e5] }
+5... O-O { König in Sicherheit. [%hint Bring den König in Sicherheit.] }
+( 5... c5 )
+6. Bd3 { Deckt e4 und zielt auf h7. [%cal Rd3h7] }
+6... Na6 { Stützt ...c5 und zieht über c7 weiter. [%cal Ga6c5] [%hint Ein Springer stützt ...c5, ohne den c-Bauern zu blockieren.] }
+( 6... Nc6 )
+( 6... c5 { Spielbar, aber nach dxc5 und e5 unangenehm. } )
+( 6... a6 )
+7. O-O { Weiß ist sicher. Droht: e5. [%cal Re4e5] }
+7... c5 { Der Hebel gegen d4. [%cal Gc5d4] [%hint Der Springer auf a6 hat das Feld schon vorbereitet.] }
+( 7... Bg4 )
+( 7... Nb4 )
+( 7... Rb8 )
+8. d5 { Benoni-Struktur, das Zentrum ist halb zu. }
+8... Rb8 { Der Turm geht vor ...b5 auf die b-Linie. [%cal Gb7b5] [%hint Ein Turm bereitet ...b5 vor.] }
+( 8... Bg4 )
+( 8... c4 )
+( 8... b6 )
+9. Kh1 { Weiß geht aus der Diagonale des späteren Db6. }
+9... Nc7 { Stützt ...b5 und blickt auf d5. [%cal Gc7b5] [%hint Der Springer auf a6 sucht ein besseres Feld, das b5 stützt.] }
+( 9... Bd7 )
+( 9... Nb4 )
+( 9... Bg4 )
+10. a4 { Weiß bremst b5. }
+10... a6 { Gegen a4 braucht ...b5 Unterstützung. [%cal Ga6b5,Gb7b5] [%hint Gegen a4 brauchst du einen zweiten Bauern für ...b5.] }
+( 10... Na6 )
+( 10... Bg4 ) *

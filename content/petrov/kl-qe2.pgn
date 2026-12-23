@@ -1,4 +1,26 @@
 [Event "Petrov: 5.De2 De7"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. } 1... e5 { Spiegelt Weiß im Zentrum. [%cal Ge5e4] [%hint Spiegle Weiß im Zentrum.] } 2. Nf3 { Schwarz spiegelt, Weiß greift e5 an. Droht: Sxe5. } 2... Nf6 { Petrov: Du greifst e4 an, statt e5 zu decken. [%cal Gf6e4] [%hint Greif e4 an, statt e5 zu decken.] } 3. Nxe5 { Petrov: Schwarz greift e4 an, Weiß holt e5. Droht: Lc4. } 3... d6 { Schwarz holt e5, Weiß schlägt d6. Droht: dxe5. [%hint Vertreib den Springer, bevor du e4 holst.] } 4. Nf3 { Weiß entwickelt. Droht: Sc3. } 4... Nxe4 { Schwarz holt e4. [%hint Hol den Bauern zurück.] } 5. Qe2 { Weiß stellt die Dame. Droht: Dxe4+. } 5... Qe7 { Die Dame deckt den Springer e4. [%cal Ge7e4] [%hint Decke den Springer mit der Dame.] } 6. d3 { Schwarz bietet Damentausch an. Droht: dxe4. } 6... Nf6 { Der Springer zieht zurück, Weiß hat den Tempo-Gewinn verloren. [%cal Gf6e4] [%hint Zieh den Springer zurück.] } 7. Bg5 { Schwarz entwickelt. } 7... Qxe2+ { Der Damentausch ist ruhig und gut. [%hint Tausche die Damen.] } 8. Bxe2 { Schwarz tauscht. } 8... Be7 { Entwickelt, bleib kompakt. [%hint Entwickle den Läufer, bleib kompakt.] } 9. Nc3 { Schwarz stellt den Läufer, Weiß entwickelt. } 9... c6 { Stützt d5. [%cal Gc6d5] [%hint Stütze d5 mit einem Bauern.] } 10. O-O-O { Schwarz stützt, Weiß rochiert lang. } 10... Na6 { Schwarz bringt den Springer. [%hint Bring den Springer über den Rand ins Spiel.] } 11. Rhe1 { Weiß bringt den Turm. } 11... Nc7 { Schwarz manövriert. [%hint Setz den Springer auf ein besseres Feld.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { Spiegelt Weiß im Zentrum. [%cal Ge5e4] [%hint Spiegle Weiß im Zentrum.] }
+2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
+2... Nf6 { Petrov: Du greifst e4 an, statt e5 zu decken. [%cal Gf6e4] [%hint Greif e4 an, statt e5 zu decken.] }
+3. Nxe5 { Weiß nimmt den Bauern. Spiele erst d6, nie sofort Sxe4. }
+3... d6 { Schwarz holt e5, Weiß schlägt d6. Droht: dxe5. [%hint Vertreib den Springer, bevor du e4 holst.] }
+4. Nf3 { Der Springer geht zurück. Jetzt hängt e4. }
+4... Nxe4 { Erst jetzt holst du den Bauern zurück. }
+5. Qe2 { Weiß greift den Springer an und will Damen tauschen. Droht: Dxe4+. [%cal Re2e4] }
+5... Qe7 { Die Dame deckt den Springer e4. [%cal Ge7e4] [%hint Decke den Springer mit der Dame.] }
+6. d3 { Weiß fragt den Springer. Droht: dxe4. [%cal Rd3e4] }
+6... Nf6 { Der Springer zieht zurück, Weiß hat den Tempo-Gewinn verloren. [%cal Gf6e4] [%hint Zieh den Springer zurück.] }
+7. Bg5 { Weiß bedroht die Bauern vor deinem König. Droht: Lxf6. [%cal Rg5f6] }
+7... Qxe2+ { Der Damentausch ist ruhig und gut. [%hint Tausche die Damen.] }
+8. Bxe2 { Weiß nimmt zurück. Das Spiel ist ruhig ohne Damen. }
+8... Be7 { Entwickelt, bleib kompakt. [%hint Entwickle den Läufer, bleib kompakt.] }
+9. Nc3 { Weiß entwickelt und schaut nach d5 und b5. }
+9... c6 { Stützt d5. [%cal Gc6d5] [%hint Stütze d5 mit einem Bauern.] }
+10. O-O-O { Weiß verbindet die Türme. }
+10... Na6 { Der Springer geht über c7 nach e6. [%cal Ga6c7] }
+11. Rhe1 { Weiß besetzt die e-Linie. }
+11... Nc7 { Der Springer deckt d5 und kann nach e6. [%cal Gc7e6] }
+*

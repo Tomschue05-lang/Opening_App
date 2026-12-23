@@ -2,4 +2,46 @@
 [Site "Opening-Trainer"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] } ( 1... e5 ) ( 1... c5 ) ( 1... e6 ) ( 1... c6 ) 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] } ( 2... Nd7 ) ( 2... e5 ) ( 2... g6 ) 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] } ( 3... e5 ) ( 3... Nbd7 ) ( 3... e6 ) 4. f4 { Weiß zieht den Bauern nach f4 und kontrolliert e5. } 4... Bg7 { Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] } ( 4... d5 ) 5. Nf3 { Weiß entwickelt den Springer nach f3. } 5... O-O { König in Sicherheit. [%hint Bring den König in Sicherheit.] } ( 5... c5 ) 6. Be2 { Weiß entwickelt den Läufer nach e2. } 6... c5 { Gegen Le2 geht der Hebel sofort. [%cal Gc5d4] [%hint Greif d4 mit einem Bauern an.] } 7. dxc5 { Du holst den Bauern zurück. } 7... Qa5 { Fesselt den Sc3, e4 wird schwach. [%cal Ga5e1] [%csl Ye4] [%hint Welche Fesselung macht e4 schwach?] } 8. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: cxd6. } 8... Qxc5+ { Bauer zurück, mit Schach. [%cal Gc5g1] [%hint Hol den Bauern mit Schach zurück.] } 9. Kh1 { Weiß zieht den König nach h1. } 9... Nc6 { Entwicklung mit Blick auf d4 und b4. [%cal Gc6d4,Gc6b4] [%hint Entwickle die letzte Leichtfigur am Damenflügel.] } ( 9... b6 ) ( 9... Bg4 ) ( 9... a6 ) 10. Qe1 { Weiß stellt die Dame nach e1. } 10... Bg4 { Greift den Sf3 an, Wächter von e5 und d4. [%cal Gg4f3] [%hint Greif den Springer an, der e5 deckt.] } ( 10... Re8 ) 11. Bd3 { Weiß zieht den Läufer nach d3. } 11... Nb4 { Greift den Ld3 an, den Wächter von e4. [%cal Gb4d3] [%hint Ein Springer greift den Läufer an, der e4 schützt.] } ( 11... Bxf3 ) ( 11... Rac8 ) ( 11... Qa5 ) 12. Be3 { Weiß entwickelt den Läufer nach e3 und greift die Dame c5 an. Droht: Lxc5. } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+( 1... e5 )
+( 1... c5 )
+( 1... e6 )
+( 1... c6 )
+2. d4 { Weiß nimmt die volle Mitte. }
+2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
+( 2... Nd7 )
+( 2... e5 )
+( 2... g6 )
+3. Nc3 { Weiß deckt e4. }
+3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] }
+( 3... e5 )
+( 3... Nbd7 )
+( 3... e6 )
+4. f4 { Weiß zieht den Bauern nach f4 und kontrolliert e5. }
+4... Bg7 { Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] }
+( 4... d5 )
+5. Nf3 { Weiß entwickelt. Droht: e5. [%cal Re4e5] }
+5... O-O { König in Sicherheit. [%hint Bring den König in Sicherheit.] }
+( 5... c5 )
+6. Be2 { Weiß macht die Rochade frei. }
+6... c5 { Gegen Le2 geht der Hebel sofort. [%cal Gc5d4] [%hint Greif d4 mit einem Bauern an.] }
+7. dxc5 { Du holst den Bauern zurück. }
+7... Qa5 { Fesselt den Sc3, e4 wird schwach. [%cal Ga5e1] [%csl Ye4] [%hint Welche Fesselung macht e4 schwach?] }
+8. O-O { Weiß ist sicher. Droht: cxd6. [%cal Rc5d6] }
+8... Qxc5+ { Bauer zurück, mit Schach. [%cal Gc5g1] [%hint Hol den Bauern mit Schach zurück.] }
+9. Kh1 { Weiß geht aus dem Schach. }
+9... Nc6 { Entwicklung mit Blick auf d4 und b4. [%cal Gc6d4,Gc6b4] [%hint Entwickle die letzte Leichtfigur am Damenflügel.] }
+( 9... b6 )
+( 9... Bg4 )
+( 9... a6 )
+10. Qe1 { Weiß will die Dame nach h4 bringen. }
+10... Bg4 { Greift den Sf3 an, Wächter von e5 und d4. [%cal Gg4f3] [%hint Greif den Springer an, der e5 deckt.] }
+( 10... Re8 )
+11. Bd3 { Weiß schaut nach h7. }
+11... Nb4 { Greift den Ld3 an, den Wächter von e4. [%cal Gb4d3] [%hint Ein Springer greift den Läufer an, der e4 schützt.] }
+( 11... Bxf3 )
+( 11... Rac8 )
+( 11... Qa5 )
+12. Be3 { Weiß greift deine Dame an. Droht: Lxc5. [%cal Re3c5] }
+*

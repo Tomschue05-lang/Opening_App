@@ -2,4 +2,50 @@
 [Site "Opening-Trainer"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] } ( 1... c6 ) ( 1... c5 ) ( 1... e5 ) ( 1... e6 ) 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] } ( 2... e5 ) ( 2... g6 ) ( 2... Nd7 ) 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] } ( 3... e5 ) ( 3... e6 ) ( 3... c6 ) 4. g3 { Weiß öffnet mit g3 das Feld für den Läufer (Fianchetto). } 4... Bg7 { Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] } ( 4... a5 ) ( 4... Nc6 ) ( 4... c6 ) 5. Bg2 { Weiß entwickelt den Läufer nach g2. } 5... O-O { König in Sicherheit. [%hint Der König zuerst.] } ( 5... Nc6 ) ( 5... Nbd7 ) ( 5... a5 ) 6. Nge2 { Weiß entwickelt den Springer nach e2. } 6... e5 { Gegen g3 passt der Hebel ...e5. [%cal Ge5d4] [%hint Der Hebel im Zentrum.] } ( 6... Re8 ) ( 6... c6 ) ( 6... a6 ) 7. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 7... c6 { Kontrolliert d5, bereitet ...b5 vor. [%cal Gc6d5] [%hint Kontrolliere d5.] } ( 7... Nc6 ) ( 7... exd4 ) ( 7... Re8 ) ( 7... a5 ) 8. a4 { Weiß zieht den Bauern nach a4. } 8... a5 { Stoppt a4-a5. [%csl Yb4] [%hint Halte den a-Bauern auf.] } ( 8... Na6 ) ( 8... Re8 ) ( 8... exd4 ) 9. h3 { Weiß zieht den Bauern nach h3. } 9... Na6 { Der Springer will nach b4. [%cal Ga6b4] [%hint Der Springer sucht das Loch auf b4.] } ( 9... Be6 ) ( 9... Re8 ) ( 9... Nbd7 ) *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+( 1... c6 )
+( 1... c5 )
+( 1... e5 )
+( 1... e6 )
+2. d4 { Weiß nimmt die volle Mitte. }
+2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
+( 2... e5 )
+( 2... g6 )
+( 2... Nd7 )
+3. Nc3 { Weiß deckt e4. }
+3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] }
+( 3... e5 )
+( 3... e6 )
+( 3... c6 )
+4. g3 { Weiß stellt den Läufer nach g2. }
+4... Bg7 { Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] }
+( 4... a5 )
+( 4... Nc6 )
+( 4... c6 )
+5. Bg2 { Weiß stützt e4. }
+5... O-O { König in Sicherheit. [%hint Der König zuerst.] }
+( 5... Nc6 )
+( 5... Nbd7 )
+( 5... a5 )
+6. Nge2 { Weiß lässt den f-Bauern frei. }
+6... e5 { Gegen g3 passt der Hebel ...e5. [%cal Ge5d4] [%hint Der Hebel im Zentrum.] }
+( 6... Re8 )
+( 6... c6 )
+( 6... a6 )
+7. O-O { Weiß ist sicher. }
+7... c6 { Kontrolliert d5, bereitet ...b5 vor. [%cal Gc6d5] [%hint Kontrolliere d5.] }
+( 7... Nc6 )
+( 7... exd4 )
+( 7... Re8 )
+( 7... a5 )
+8. a4 { Weiß bremst b5. }
+8... a5 { Stoppt a4-a5. [%csl Yb4] [%hint Halte den a-Bauern auf.] }
+( 8... Na6 )
+( 8... Re8 )
+( 8... exd4 )
+9. h3 { Weiß nimmt dir Lg4. }
+9... Na6 { Der Springer will nach b4. [%cal Ga6b4] [%hint Der Springer sucht das Loch auf b4.] }
+( 9... Be6 )
+( 9... Re8 )
+( 9... Nbd7 ) *

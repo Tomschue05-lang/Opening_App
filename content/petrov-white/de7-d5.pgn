@@ -1,4 +1,21 @@
 [Event "Petrov's Defense: 3...De7 4.d4 und 8.d5 (Falle)"]
 [Result "*"]
 
-1. e4 { Du besetzt das Zentrum und befreist den Lf1. [%hint Beginne mit dem Königsbauern.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nf3 { Entwickelt mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle mit Druck auf das Zentrum.] } 2... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. } 3. Nxe5 { Du holst den Bauern und schaust auf d7 und f7. [%cal Ge5f7] [%hint Nimm den freien Bauern.] } 3... Qe7 { Die Dame greift deinen Springer an und lauert auf e4. [%cal Re7e5] } 4. d4 { Deckt den Se5 und nimmt das Zentrum. [%cal Gd4e5] [%hint Stütz deinen Springer mit einem Bauern.] } ( 4. Nf3 ) 4... d6 { Schwarz zieht den Bauern nach d6 und greift den Springer e5 an. Droht: dxe5. } 5. Nf3 { Zurück mit dem Springer, du hast den Bauern mehr. [%hint Zieh den angegriffenen Springer zurück.] } 5... Nxe4 { Schwarz schlägt den Bauern auf e4 und gewinnt Material. Droht: Sc3+. } 6. Be2 { Verstellt die e-Linie, damit ...Sc3+ nichts bringt. [%csl Yc3] [%hint Schütze deinen König vor Tricks.] } ( 6. Qe2 $2 { ...d5 sichert den Se4, und dein Vorteil ist weg. } ) 6... Bg4 { Schwarz entwickelt den Läufer nach g4. Droht: Lxf3. } 7. O-O { König aus der Mitte, jetzt droht Te1 gegen den Se4. [%cal Gf1e1] [%hint Raus aus der offenen Linie.] } 7... Nc6 { Grober Fehler: d5 jagt den Springer, und du gewinnst Material. [%cal Gd4d5] } 8. d5 { Der Bauer jagt den Sc6, und der Se4 wackelt. [%cal Gd5c6] [%hint Stoß gegen den neuen Springer vor.] } *
+1. e4 { Du besetzt das Zentrum und befreist den Lf1. [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nf3 { Entwickelt mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle mit Druck auf das Zentrum.] }
+2... Nf6 { Petrow: Schwarz deckt e5 nicht, sondern greift e4 an. }
+3. Nxe5 { Du holst den Bauern und schaust auf d7 und f7. [%cal Ge5f7] [%hint Nimm den freien Bauern.] }
+3... Qe7 { Die Dame greift deinen Springer an und lauert auf e4. [%cal Re7e5] }
+4. d4 { Deckt den Se5 und nimmt das Zentrum. [%cal Gd4e5] [%hint Stütz deinen Springer mit einem Bauern.] }
+( 4. Nf3 )
+4... d6 { Schwarz fragt den Springer. Droht: dxe5. [%cal Rd6e5] }
+5. Nf3 { Zurück mit dem Springer, du hast den Bauern mehr. [%hint Zieh den angegriffenen Springer zurück.] }
+5... Nxe4 { Schwarz holt den Bauern, aber die Dame steht im Weg. Droht: Sc3+. [%cal Re4c3] }
+6. Be2 { Verstellt die e-Linie, damit ...Sc3+ nichts bringt. [%csl Yc3] [%hint Schütze deinen König vor Tricks.] }
+( 6. Qe2? { ...d5 sichert den Se4, und dein Vorteil ist weg. } )
+6... Bg4 { Schwarz fesselt den Sf3. }
+7. O-O { König aus der Mitte, jetzt droht Te1 gegen den Se4. [%cal Gf1e1] [%hint Raus aus der offenen Linie.] }
+7... Nc6 { Grober Fehler: d5 jagt den Springer, und du gewinnst Material. [%cal Gd4d5] }
+8. d5 { Der Bauer jagt den Sc6, und der Se4 wackelt. [%cal Gd5c6] [%hint Stoß gegen den neuen Springer vor.] }
+*

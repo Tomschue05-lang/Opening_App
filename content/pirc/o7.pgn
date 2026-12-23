@@ -2,4 +2,45 @@
 [Site "Opening-Trainer"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] } ( 1... e5 ) ( 1... c5 ) ( 1... e6 ) ( 1... c6 ) 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] } ( 2... e5 ) ( 2... Nd7 ) ( 2... g6 ) 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] } ( 3... e5 ) ( 3... Nbd7 ) ( 3... e6 ) 4. f4 { Weiß zieht den Bauern nach f4 und kontrolliert e5. } 4... Bg7 { Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] } ( 4... c5 ) 5. Nf3 { Weiß entwickelt den Springer nach f3. } 5... c5 { Sofort, ohne Rochade: d4 hängt. [%cal Gc5d4] [%hint Der Hebel kommt auch vor der Rochade.] } ( 5... O-O ) 6. dxc5 { Weiß schlägt den Bauern auf c5 und tauscht ab. Droht: cxd6. } 6... Qa5 { Fesselt den Sc3 und greift c5 an. [%cal Ga5e1,Ga5c5] [%hint Ein Damenzug fesselt den Sc3 und greift c5 an.] } 7. Bd3 { Weiß entwickelt den Läufer nach d3. Droht: cxd6. } 7... Qxc5 { Bauer zurück, die Dame steht aktiv. [%cal Gc5g1] [%hint Hol den Bauern zurück.] } 8. Qe2 { Weiß stellt die Dame nach e2. } 8... O-O { Jetzt den König in Sicherheit. [%hint Jetzt den König in Sicherheit.] } ( 8... Nc6 ) ( 8... Bg4 ) ( 8... a6 ) 9. Be3 { Weiß entwickelt den Läufer nach e3 und greift die Dame c5 an. Droht: Lxc5. } 9... Qa5 { Weicht aus und hält den Sc3 gefesselt. [%cal Ga5e1] [%hint Die Dame wird angegriffen. Wohin, wo sie aktiv bleibt?] } 10. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 10... Bg4 { Druck auf den Sf3, den Wächter von e5. [%cal Gg4f3] [%hint Greif den Springer f3 an.] } ( 10... Nc6 ) 11. Kh1 { Weiß zieht den König nach h1. } 11... Nc6 { Alles entwickelt: normale Pirc-Stellung. [%cal Gc6d4] [%hint Entwickle die letzte Leichtfigur.] } ( 11... Nbd7 ) ( 11... a6 ) 12. Bd2 { Weiß zieht den Läufer nach d2. } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+( 1... e5 )
+( 1... c5 )
+( 1... e6 )
+( 1... c6 )
+2. d4 { Weiß nimmt die volle Mitte. }
+2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
+( 2... e5 )
+( 2... Nd7 )
+( 2... g6 )
+3. Nc3 { Weiß deckt e4. }
+3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] }
+( 3... e5 )
+( 3... Nbd7 )
+( 3... e6 )
+4. f4 { Weiß zieht den Bauern nach f4 und kontrolliert e5. }
+4... Bg7 { Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] }
+( 4... c5 )
+5. Nf3 { Weiß entwickelt. Droht: e5. [%cal Re4e5] }
+5... c5 { Sofort, ohne Rochade: d4 hängt. [%cal Gc5d4] [%hint Der Hebel kommt auch vor der Rochade.] }
+( 5... O-O )
+6. dxc5 { Weiß nimmt den Bauern. Mit Da5 holst du ihn. Droht: cxd6. [%cal Rc5d6] }
+6... Qa5 { Fesselt den Sc3 und greift c5 an. [%cal Ga5e1,Ga5c5] [%hint Ein Damenzug fesselt den Sc3 und greift c5 an.] }
+7. Bd3 { Weiß deckt e4. Droht: cxd6. [%cal Rc5d6] }
+7... Qxc5 { Bauer zurück, die Dame steht aktiv. [%cal Gc5g1] [%hint Hol den Bauern zurück.] }
+8. Qe2 { Weiß stützt e5. }
+8... O-O { Jetzt den König in Sicherheit. [%hint Jetzt den König in Sicherheit.] }
+( 8... Nc6 )
+( 8... Bg4 )
+( 8... a6 )
+9. Be3 { Weiß greift deine Dame an. Droht: Lxc5. [%cal Re3c5] }
+9... Qa5 { Weicht aus und hält den Sc3 gefesselt. [%cal Ga5e1] [%hint Die Dame wird angegriffen. Wohin, wo sie aktiv bleibt?] }
+10. O-O { Weiß ist sicher. }
+10... Bg4 { Druck auf den Sf3, den Wächter von e5. [%cal Gg4f3] [%hint Greif den Springer f3 an.] }
+( 10... Nc6 )
+11. Kh1 { Weiß geht aus der Diagonale nach g1. }
+11... Nc6 { Alles entwickelt: normale Pirc-Stellung. [%cal Gc6d4] [%hint Entwickle die letzte Leichtfigur.] }
+( 11... Nbd7 )
+( 11... a6 )
+12. Bd2 { Weiß droht einen Abzug gegen deine Da5. }
+*

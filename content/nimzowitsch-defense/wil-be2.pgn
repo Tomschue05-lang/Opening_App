@@ -1,24 +1,24 @@
 [Event "Nimzowitsch: Williams 5.Le2"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. }
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
 1... Nc6 { Du greifst d4 an. [%cal Gc6d4] [%hint Entwickle den Springer und greif das Zentrum an.] }
-2. Nf3 { Weiß entwickelt. Droht: d4. }
+2. Nf3 { Weiß entwickelt und bereitet d4 vor. }
 2... d6 { Stützt e5. [%hint Stütze e5 mit einem Bauern.] }
-3. d4 { Schwarz bereitet ...e5, Weiß nimmt die Mitte. }
+3. d4 { Weiß nimmt die volle Mitte. }
 3... Nf6 { Druck auf e4. [%hint Setz e4 unter Druck.] }
-4. Nc3 { Schwarz entwickelt. }
+4. Nc3 { Weiß deckt e4. }
 4... Bg4 { Fesselung des Sf3. [%cal Gg4f3] [%hint Fessle den Springer.] }
-5. Be2 { Schwarz fesselt den Sf3. }
+5. Be2 { Weiß löst die Fesselung. }
 5... e6 { Öffnet den Läufer f8. [%hint Öffne den Läufer.] }
-6. O-O { Schwarz stützt e5. }
+6. O-O { Weiß ist sicher. }
 6... Be7 { Entwickelt und deckt g5. [%hint Entwickle den Läufer und decke g5.] }
-7. h3 { Schwarz stellt den Läufer. Droht: hxg4. }
+7. h3 { Weiß fragt den Läufer. Droht: hxg4. [%cal Rh3g4] }
 7... Bh5 { Du hältst die Fesselung. [%hint Halt die Fesselung aufrecht.] }
-8. Be3 { Schwarz hält die Fesselung. }
+8. Be3 { Weiß deckt d4. }
 8... d5 { Du schlägst in der Mitte zu, solange e4 schwach ist. Droht: dxe4. [%cal Gd5e4] [%hint Greife e4 mit dem Bauern an.] }
 9. exd5 { Weiß tauscht. }
 9... Nxd5 { Du nimmst mit dem Springer und greifst Le3 und Sc3 an. [%cal Gd5e3,Gd5c3] [%hint Nimm mit dem Springer zurück.] }
-10. Nxd5 { Weiß tauscht. Droht: Sxe7. }
+10. Nxd5 { Weiß tauscht. Droht: Sxe7. [%cal Rd5e7] }
 10... exd5 { Du nimmst zurück und stehst solide. [%cal Gd8d5] [%hint Nimm mit dem Bauern.] }
 *

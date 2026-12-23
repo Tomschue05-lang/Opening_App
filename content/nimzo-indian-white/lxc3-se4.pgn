@@ -1,4 +1,19 @@
 [Event "Nimzo-Indian Defense: 4...Lxc3+ 5.Dxc3 Se4 6.Dc2"]
 [Result "*"]
 
-1. d4 { Zentrum besetzen, die Diagonale des Lc1 geht auf. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] } 1... Nf6 { Schwarz entwickelt den Springer nach f6. } 2. c4 { Dein c-Bauer bestreitet das Feld d5. [%cal Gc4d5] [%hint Gewinne Raum am Damenflügel.] } 2... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. } 3. Nc3 { Der Springer stützt e4, lässt sich aber fesseln. [%cal Gc3e4] [%hint Entwickle den Damenspringer.] } 3... Bb4 { Schwarz entwickelt den Läufer nach b4 und fesselt den Springer c3. } 4. Qc2 { Die Dame deckt c3, deine Bauern bleiben heil. [%cal Gc2c3] [%hint Sichere deinen gefesselten Springer.] } 4... Bxc3+ { Schwarz tauscht mit Schach, du wählst, womit du zurückschlägst. [%cal Rc3d2] } 5. Qxc3 { Die Dame nimmt zurück und behält die Bauern heil. [%cal Gc3g7] [%hint Schlag so, dass nichts doppelt wird.] } 5... Ne4 { Schwarz zieht den Springer nach e4 und greift die Dame c3 an. Droht: Sxc3. } 6. Qc2 { Die Dame weicht und greift den Se4 an. [%cal Gc2e4] [%hint Bring die Dame aus der Gefahr.] } 6... f5 { Schwarz zieht den Bauern nach f5 und kontrolliert e4. } 7. Nf3 { Du entwickelst und näherst dich der Rochade. [%hint Der Königsspringer wartet noch zu Hause.] } 7... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 8. g3 { g3 nimmt f4 und macht g2 für den Läufer frei. [%cal Gg3f4] [%hint Bereite deinem Königsläufer einen neuen Platz.] } *
+1. d4 { Zentrum besetzen, die Diagonale des Lc1 geht auf. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... Nf6 { Schwarz kontrolliert e4 und wartet ab. }
+2. c4 { Dein c-Bauer bestreitet das Feld d5. [%cal Gc4d5] [%hint Gewinne Raum am Damenflügel.] }
+2... e6 { Schwarz bereitet d5 vor und öffnet dem Lf8 den Weg. }
+3. Nc3 { Der Springer stützt e4, lässt sich aber fesseln. [%cal Gc3e4] [%hint Entwickle den Damenspringer.] }
+3... Bb4 { Schwarz fesselt den Sc3 und kontrolliert e4. }
+4. Qc2 { Die Dame deckt c3, deine Bauern bleiben heil. [%cal Gc2c3] [%hint Sichere deinen gefesselten Springer.] }
+4... Bxc3+ { Schwarz tauscht mit Schach, du wählst, womit du zurückschlägst. [%cal Rc3d2] }
+5. Qxc3 { Die Dame nimmt zurück und behält die Bauern heil. [%cal Gc3g7] [%hint Schlag so, dass nichts doppelt wird.] }
+5... Ne4 { Schwarz greift deine Dame an. Droht: Sxc3. [%cal Re4c3] }
+6. Qc2 { Die Dame weicht und greift den Se4 an. [%cal Gc2e4] [%hint Bring die Dame aus der Gefahr.] }
+6... f5 { Schwarz stützt den Se4. }
+7. Nf3 { Du entwickelst und näherst dich der Rochade. [%hint Der Königsspringer wartet noch zu Hause.] }
+7... O-O { Schwarz ist sicher. }
+8. g3 { g3 nimmt f4 und macht g2 für den Läufer frei. [%cal Gg3f4] [%hint Bereite deinem Königsläufer einen neuen Platz.] }
+*

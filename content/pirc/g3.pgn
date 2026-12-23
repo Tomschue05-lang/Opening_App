@@ -2,4 +2,27 @@
 [Site "Opening-Trainer"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] } ( 1... e5 ) ( 1... c6 ) ( 1... c5 ) 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] } ( 2... e5 ) ( 2... g6 ) ( 2... Nd7 ) 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] } ( 3... e5 ) ( 3... Nbd7 ) ( 3... e6 ) 4. f4 { f4 stützt e5: ...e5 wäre hier falsch. [%cal Rf4e5] } 4... Bg7 { Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] } 5. Nf3 { Weiß entwickelt den Springer nach f3. } 5... O-O { König in Sicherheit. [%hint Bring den König in Sicherheit.] } ( 5... c5 ) 6. Be2 { Weiß entwickelt den Läufer nach e2. } 6... c5 { Der Hebel gegen d4, der Lg7 drückt mit. [%cal Gc5d4,Gg7d4] [%hint Gegen f4 kommt c5, nicht e5.] } ( 6... e5 $6 { Zu früh gegen f4: Es kostet einen Bauern. } ) ( 6... Na6 $6 { Bereitet ...c5 nur vor. } ) *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+( 1... e5 )
+( 1... c6 )
+( 1... c5 )
+2. d4 { Weiß nimmt die volle Mitte. }
+2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
+( 2... e5 )
+( 2... g6 )
+( 2... Nd7 )
+3. Nc3 { Weiß deckt e4. }
+3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] }
+( 3... e5 )
+( 3... Nbd7 )
+( 3... e6 )
+4. f4 { f4 stützt e5: ...e5 wäre hier falsch. [%cal Rf4e5] }
+4... Bg7 { Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] }
+5. Nf3 { Weiß entwickelt. Droht: e5. [%cal Re4e5] }
+5... O-O { König in Sicherheit. [%hint Bring den König in Sicherheit.] }
+( 5... c5 )
+6. Be2 { Weiß macht die Rochade frei. }
+6... c5 { Der Hebel gegen d4, der Lg7 drückt mit. [%cal Gc5d4,Gg7d4] [%hint Gegen f4 kommt c5, nicht e5.] }
+( 6... e5?! { Zu früh gegen f4: Es kostet einen Bauern. } )
+( 6... Na6?! { Bereitet ...c5 nur vor. } ) *

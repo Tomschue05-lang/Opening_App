@@ -1,4 +1,20 @@
 [Event "Nimzowitsch: Kennedy 3.d5"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. } 1... Nc6 { Du greifst d4 an. [%hint Entwickle den Springer und greif das Zentrum an.] } 2. d4 { Schwarz entwickelt den Springer, Weiß nimmt die Mitte. } 2... e5 { Du greifst d4 an. [%hint Greif d4 mit einem Bauern an.] } 3. d5 { Schwarz schlägt ins Zentrum. Droht: dxc6. } 3... Nce7 { Der Springer weicht aus und stützt später ...f5. [%cal Gc6e7] [%hint Weiche mit dem Springer aus.] } 4. c4 { Schwarz stellt den Springer um. } 4... Ng6 { Der Springer zielt auf f4 und h4. [%cal Gg6f4] [%hint Bring den Springer mit Blick auf f4 und h4 nach außen.] } 5. Nc3 { Schwarz bringt ihn nach g6. } 5... Bc5 { Druck auf f2. [%cal Gc5f2] [%hint Setz f2 unter Druck.] } 6. Nf3 { Schwarz stellt den Läufer auf die Diagonale. } 6... d6 { Stützt e5. [%cal Gd6e5] [%hint Stütze e5 mit einem Bauern.] } 7. Be2 { Schwarz greift e5 an. Droht: b4. } 7... Nf6 { Entwickelt, Druck auf e4. [%cal Gf6e4] [%hint Entwickle mit Druck auf e4.] } 8. O-O { Schwarz entwickelt. } 8... O-O { Rochade, Weiß hat Raum, du hast Gegenspiel. [%hint Bring den König in Sicherheit.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... Nc6 { Du greifst d4 an. [%hint Entwickle den Springer und greif das Zentrum an.] }
+2. d4 { Weiß nimmt die volle Mitte. }
+2... e5 { Du greifst d4 an. [%hint Greif d4 mit einem Bauern an.] }
+3. d5 { Weiß jagt den Springer. Droht: dxc6. [%cal Rd5c6] }
+3... Nce7 { Der Springer weicht aus und stützt später ...f5. [%cal Gc6e7] [%hint Weiche mit dem Springer aus.] }
+4. c4 { Weiß stützt d5 und nimmt Raum. }
+4... Ng6 { Der Springer zielt auf f4 und h4. [%cal Gg6f4] [%hint Bring den Springer mit Blick auf f4 und h4 nach außen.] }
+5. Nc3 { Weiß stützt e4 und d5. }
+5... Bc5 { Druck auf f2. [%cal Gc5f2] [%hint Setz f2 unter Druck.] }
+6. Nf3 { Weiß entwickelt und greift e5 an. }
+6... d6 { Stützt e5. [%cal Gd6e5] [%hint Stütze e5 mit einem Bauern.] }
+7. Be2 { Weiß macht die Rochade frei. }
+7... Nf6 { Entwickelt, Druck auf e4. [%cal Gf6e4] [%hint Entwickle mit Druck auf e4.] }
+8. O-O { Weiß ist sicher. }
+8... O-O { Rochade, Weiß hat Raum, du hast Gegenspiel. [%hint Bring den König in Sicherheit.] }
+*

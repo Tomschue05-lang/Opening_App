@@ -1,4 +1,26 @@
 [Event "Petrov: 3.d4 Sxe4"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. } 1... e5 { Spiegelt Weiß im Zentrum. [%cal Ge5e4] [%hint Spiegle Weiß im Zentrum.] } 2. Nf3 { Schwarz spiegelt, Weiß greift e5 an. Droht: Sxe5. } 2... Nf6 { Petrov: Du greifst e4 an, statt e5 zu decken. [%cal Gf6e4] [%hint Greif e4 an, statt e5 zu decken.] } 3. d4 { Weiß schiebt nach. Droht: dxe5. } 3... Nxe4 { Du nimmst den Bauern e4: Weiß hat dafür nur Zentrum. [%hint Nimm den Bauern, Weiß hat nur Zentrum.] } 4. Bd3 { Schwarz tauscht, Weiß holt mit dem Läufer. Droht: 0-0. } 4... d5 { Stützt e4 und schaltet das Zentrum aus. [%cal Gd5e4] [%hint Stütze den Springer und schalte das Zentrum aus.] } 5. Nxe5 { Schwarz besetzt das Zentrum, Weiß holt e5. } 5... Nd7 { Tauscht die Figuren und deckt e5. [%hint Tausche die Figuren.] } 6. Nxd7 { Schwarz bietet den Tausch an. Droht: Sxf8. } 6... Bxd7 { Entwickelt mit Tempo. [%hint Schlag zurück und entwickle mit Tempo.] } 7. O-O { Schwarz nimmt zurück. } 7... Bd6 { Der Läufer zielt auf h2. [%cal Gd6h2] [%hint Richte den Läufer auf h2.] } 8. c4 { Schwarz stellt den Läufer, Weiß greift d5 an. Droht: cxd5. } 8... c6 { Stützt d5. [%cal Gc6d5] [%hint Stütze d5 mit einem Bauern.] } 9. cxd5 { Schwarz stützt d5. Droht: Lxe4. } 9... cxd5 { Schwarz nimmt zurück. [%hint Schlag zurück und öffne die c-Linie.] } 10. Nc3 { Weiß entwickelt. Droht: Sxd5. } 10... Nxc3 { Schwarz tauscht. Droht: Sxd1. [%hint Tausche den Springer.] } 11. bxc3 { Weiß nimmt zurück. Droht: Te1+. } 11... O-O { Schwarz rochiert. [%hint Bring den König in Sicherheit.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { Spiegelt Weiß im Zentrum. [%cal Ge5e4] [%hint Spiegle Weiß im Zentrum.] }
+2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
+2... Nf6 { Petrov: Du greifst e4 an, statt e5 zu decken. [%cal Gf6e4] [%hint Greif e4 an, statt e5 zu decken.] }
+3. d4 { Weiß greift e5 an. Droht: dxe5. [%cal Rd4e5] }
+3... Nxe4 { Du nimmst den Bauern e4: Weiß hat dafür nur Zentrum. [%hint Nimm den Bauern, Weiß hat nur Zentrum.] }
+4. Bd3 { Weiß greift den Se4 an. Droht: Lxe4. [%cal Rd3e4] }
+4... d5 { Stützt e4 und schaltet das Zentrum aus. [%cal Gd5e4] [%hint Stütze den Springer und schalte das Zentrum aus.] }
+5. Nxe5 { Weiß nimmt den Bauern und schaut nach f7. Droht: 0-0 mit Druck auf e4. }
+5... Nd7 { Tauscht die Figuren und deckt e5. [%hint Tausche die Figuren.] }
+6. Nxd7 { Weiß tauscht. Droht: Sxf8. [%cal Rd7f8] }
+6... Bxd7 { Entwickelt mit Tempo. [%hint Schlag zurück und entwickle mit Tempo.] }
+7. O-O { Weiß ist sicher. }
+7... Bd6 { Der Läufer zielt auf h2. [%cal Gd6h2] [%hint Richte den Läufer auf h2.] }
+8. c4 { Weiß greift d5 an, die Stütze deines Springers. Droht: cxd5. [%cal Rc4d5] }
+8... c6 { Stützt d5. [%cal Gc6d5] [%hint Stütze d5 mit einem Bauern.] }
+9. cxd5 { Weiß tauscht. Droht: Lxe4. [%cal Rd3e4] }
+9... cxd5 { Du nimmst zurück und stützt den Se4. [%cal Gd5e4] }
+10. Nc3 { Weiß greift Se4 und d5 an. Droht: Sxd5. [%cal Rc3d5] }
+10... Nxc3 { Du tauschst den Angreifer. Droht: Sxd1. [%cal Gc3d1] }
+11. bxc3 { Weiß nimmt zurück und stützt d4. }
+11... O-O { Dein König ist sicher, der Ld6 schaut nach h2. [%cal Gd6h2] }
+*

@@ -1,4 +1,27 @@
 [Site "Opening-Trainer"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. } 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 2... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: Sxe4. } 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... g6 { Schwarz öffnet mit g6 das Feld für den Läufer (Fianchetto). } 4. f4 { Weiß zieht den Bauern nach f4 und kontrolliert e5. } 4... Bg7 { Schwarz entwickelt den Läufer nach g7. } 5. Nf3 { Weiß entwickelt den Springer nach f3. } 5... e5 { Gegen f4 zu früh. } 6. dxe5 { Weiß schlägt den Bauern auf e5 und tauscht ab. Droht: exf6. } 6... dxe5 { Schwarz schlägt den Bauern auf e5 und tauscht ab. Droht: Dxd1+. } 7. Qxd8+ { Weiß schlägt die Dame auf d8 und gibt Schach. } 7... Kxd8 { Schwarz schlägt die Dame auf d8 und gewinnt Material. Droht: exf4. } 8. fxe5 { Weiß schlägt den Bauern auf e5 und gewinnt Material. Droht: exf6. } 8... Ng4 { Schwarz zieht den Springer nach g4. Droht: Le6. } 9. Bg5+ { Weiß entwickelt den Läufer nach g5 und gibt Schach. } 9... Ke8 { Schwarz zieht den König nach e8. Droht: c6. } 10. Nd5 { Droht Sxc7+ mit Gabel auf König und Turm. [%cal Gd5c7] [%hint Welches Feld im schwarzen Lager ist ungedeckt? Denk an c7.] } ( 10. h3 $6 { Stark, aber nicht am wuchtigsten. } ) 10... h6 { Schwarz zieht den Bauern nach h6 und greift den Läufer g5 an. Droht: hxg5. } 11. Bh4 { Bleibt auf der Diagonale, Sxc7+ droht weiter. [%cal Gh4d8,Gd5c7] [%hint Der Läufer wird angegriffen. Bleib auf der Diagonale d8-h4.] } 11... g5 { Schwarz zieht den Bauern nach g5 und greift den Läufer h4 an. Droht: gxh4. } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. }
+2. d4 { Weiß nimmt die volle Mitte. }
+2... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: Sxe4. }
+3. Nc3 { Weiß deckt e4. }
+3... g6 { Schwarz öffnet mit g6 das Feld für den Läufer (Fianchetto). }
+4. f4 { Weiß zieht den Bauern nach f4 und kontrolliert e5. }
+4... Bg7 { Schwarz entwickelt den Läufer nach g7. }
+5. Nf3 { Weiß entwickelt. Droht: e5. [%cal Re4e5] }
+5... e5 { Gegen f4 zu früh. }
+6. dxe5 { Weiß nimmt. Droht: exf6. [%cal Re5f6] }
+6... dxe5 { Schwarz nimmt zurück. Droht: Dxd1+. [%cal Gd8d1] }
+7. Qxd8+ { Weiß tauscht die Damen und nimmt Schwarz die Rochade. }
+7... Kxd8 { Schwarz muss mit dem König nehmen. Droht: exf4. [%cal Ge5f4] }
+8. fxe5 { Weiß jagt den Springer. Droht: exf6. [%cal Re5f6] }
+8... Ng4 { Der Springer weicht aus und greift e5 an. }
+9. Bg5+ { Weiß gibt Schach und entwickelt. }
+9... Ke8 { Der König geht zurück. Droht: c6. [%cal Gc7c6] }
+10. Nd5 { Droht Sxc7+ mit Gabel auf König und Turm. [%cal Gd5c7] [%hint Welches Feld im schwarzen Lager ist ungedeckt? Denk an c7.] }
+( 10. h3?! { Stark, aber nicht am wuchtigsten. } )
+10... h6 { Schwarz fragt den Läufer. Droht: hxg5. [%cal Gh6g5] }
+11. Bh4 { Bleibt auf der Diagonale, Sxc7+ droht weiter. [%cal Gh4d8,Gd5c7] [%hint Der Läufer wird angegriffen. Bleib auf der Diagonale d8-h4.] }
+11... g5 { Schwarz fragt den Läufer erneut. Droht: gxh4. [%cal Gg5h4] }
+*

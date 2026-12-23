@@ -1,4 +1,24 @@
 [Event "Pirc Defense: 2.Sf3: Gabeltrick nach kurzer Rochade"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 und c5 kontrolliert.] } ( 1... e5 ) ( 1... e6 ) ( 1... c5 ) ( 1... c6 ) 2. Nf3 { Weiß entwickelt und hält d4 noch offen. [%cal Rf3d4] } 2... Nf6 { Greift sofort e4 an, Weiß muss reagieren. [%cal Gf6e4] [%hint Entwickle mit Druck auf den e-Bauern.] } 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... g6 { Bereitet den Läufer für das Fianchetto vor. [%csl Yg7] [%hint Mach Platz für deinen Königsläufer.] } 4. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 4... Bg7 { Zieht der Sf6, wirkt dein Läufer auf d4. [%cal Gg7d4] [%hint Stell den Läufer auf die lange Diagonale.] } 5. Bc4 { Weiß entwickelt den Läufer nach c4. } 5... O-O { Der König ist sicher, der Turm deckt f7 mit. [%cal Gf8f7] [%hint Bring den König weg.] } 6. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 6... Nxe4 { Kurzes Opfer: Schlägt Weiß, holt ...d5 die Figur zurück. [%cal Gd6d5] [%hint Gib kurz eine Figur und schau auf ...d5.] } ( 6... Nbd7 $2 { e5 jagt deinen Sf6, dann bricht e6 ein. } ) ( 6... Bg4 ) 7. Nxe4 { Weiß schlägt den Springer auf e4 und gewinnt Material. Droht: Ld3. } 7... d5 { Gabelt Lc4 und Se4, die Figur kommt zurück. [%cal Gd5c4,Gd5e4] [%hint Greif zwei Figuren mit einem Bauern an.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 und c5 kontrolliert.] }
+( 1... e5 )
+( 1... e6 )
+( 1... c5 )
+( 1... c6 )
+2. Nf3 { Weiß entwickelt und hält d4 noch offen. [%cal Rf3d4] }
+2... Nf6 { Greift sofort e4 an, Weiß muss reagieren. [%cal Gf6e4] [%hint Entwickle mit Druck auf den e-Bauern.] }
+3. Nc3 { Weiß deckt e4. }
+3... g6 { Bereitet den Läufer für das Fianchetto vor. [%csl Yg7] [%hint Mach Platz für deinen Königsläufer.] }
+4. d4 { Weiß nimmt die volle Mitte. }
+4... Bg7 { Zieht der Sf6, wirkt dein Läufer auf d4. [%cal Gg7d4] [%hint Stell den Läufer auf die lange Diagonale.] }
+5. Bc4 { Weiß schaut nach f7. Droht: e5. [%cal Re4e5] }
+5... O-O { Der König ist sicher, der Turm deckt f7 mit. [%cal Gf8f7] [%hint Bring den König weg.] }
+6. O-O { Weiß ist sicher, aber e4 hängt taktisch. Droht: e5. [%cal Re4e5] }
+6... Nxe4 { Kurzes Opfer: Schlägt Weiß, holt ...d5 die Figur zurück. [%cal Gd6d5] [%hint Gib kurz eine Figur und schau auf ...d5.] }
+( 6... Nbd7? { e5 jagt deinen Sf6, dann bricht e6 ein. } )
+( 6... Bg4 )
+7. Nxe4 { Weiß nimmt. Mit d5 gabelst du Läufer und Springer. }
+7... d5 { Gabelt Lc4 und Se4, die Figur kommt zurück. [%cal Gd5c4,Gd5e4] [%hint Greif zwei Figuren mit einem Bauern an.] }
+*

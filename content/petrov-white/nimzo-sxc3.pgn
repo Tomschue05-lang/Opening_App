@@ -1,4 +1,23 @@
 [Event "Petrov's Defense: Nimzowitsch: 5.Sc3 Sxc3 und lange Rochade"]
 [Result "*"]
 
-1. e4 { Du besetzt das Zentrum und befreist den Lf1. [%hint Beginne mit dem Königsbauern.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nf3 { Entwickelt mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle mit Druck auf das Zentrum.] } 2... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. } 3. Nxe5 { Du holst den Bauern und schaust auf d7 und f7. [%cal Ge5f7] [%hint Nimm den freien Bauern.] } 3... d6 { Schwarz verjagt erst den Springer und holt dann e4. [%cal Rf6e4] } 4. Nf3 { Der Springer weicht aus, bevor er geschlagen wird. [%hint Bring den Springer in Sicherheit.] } ( 4. Nxf7 $2 { Eine Figur für nur zwei Bauern: Der Angriff reicht nicht. } ) 4... Nxe4 { Schwarz schlägt den Bauern auf e4 und gewinnt Material. } 5. Nc3 { Stellt den Se4 sofort zur Rede. [%cal Gc3e4] [%hint Frag den Springer in der Mitte.] } ( 5. Qe2 ) 5... Nxc3 { Schwarz schlägt den Springer auf c3 und tauscht ab. Droht: Sxd1. } 6. dxc3 { Öffnet deiner Dame und dem Lc1 die Wege. [%cal Gd1d6] [%hint Schlag so, dass Linien aufgehen.] } 6... Be7 { Schwarz entwickelt den Läufer nach e7. } 7. Be3 { Der Läufer kommt raus und räumt die Grundreihe. [%hint Entwickle für die lange Rochade.] } 7... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 8. Qd2 { Die Dame schaut auf d6 und macht Platz. [%cal Gd2d6] [%hint Verbinde Dame und Läufer.] } 8... Nc6 { Schwarz entwickelt den Springer nach c6. } 9. O-O-O { Dein König ist sicher, Turm und Dame drücken auf d6. [%cal Gd2d6] [%hint Bring den König auf den Damenflügel.] } *
+1. e4 { Du besetzt das Zentrum und befreist den Lf1. [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nf3 { Entwickelt mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle mit Druck auf das Zentrum.] }
+2... Nf6 { Petrow: Schwarz deckt e5 nicht, sondern greift e4 an. }
+3. Nxe5 { Du holst den Bauern und schaust auf d7 und f7. [%cal Ge5f7] [%hint Nimm den freien Bauern.] }
+3... d6 { Schwarz verjagt erst den Springer und holt dann e4. [%cal Rf6e4] }
+4. Nf3 { Der Springer weicht aus, bevor er geschlagen wird. [%hint Bring den Springer in Sicherheit.] }
+( 4. Nxf7? { Eine Figur für nur zwei Bauern: Der Angriff reicht nicht. } )
+4... Nxe4 { Schwarz holt den Bauern zurück. }
+5. Nc3 { Stellt den Se4 sofort zur Rede. [%cal Gc3e4] [%hint Frag den Springer in der Mitte.] }
+( 5. Qe2 )
+5... Nxc3 { Schwarz tauscht. Droht: Sxd1. [%cal Rc3d1] }
+6. dxc3 { Öffnet deiner Dame und dem Lc1 die Wege. [%cal Gd1d6] [%hint Schlag so, dass Linien aufgehen.] }
+6... Be7 { Schwarz macht die Rochade frei. }
+7. Be3 { Der Läufer kommt raus und räumt die Grundreihe. [%hint Entwickle für die lange Rochade.] }
+7... O-O { Schwarz ist sicher. Du rochierst lang und greifst an. }
+8. Qd2 { Die Dame schaut auf d6 und macht Platz. [%cal Gd2d6] [%hint Verbinde Dame und Läufer.] }
+8... Nc6 { Schwarz entwickelt. }
+9. O-O-O { Dein König ist sicher, Turm und Dame drücken auf d6. [%cal Gd2d6] [%hint Bring den König auf den Damenflügel.] }
+*

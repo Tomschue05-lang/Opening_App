@@ -1,4 +1,20 @@
 [Event "Nimzowitsch: Kennedy 3.Sf3"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. } 1... Nc6 { Du greifst d4 an. [%hint Entwickle den Springer und greif das Zentrum an.] } 2. d4 { Schwarz entwickelt den Springer, Weiß nimmt die Mitte. } 2... e5 { Du greifst d4 an. [%hint Greif d4 mit einem Bauern an.] } 3. Nf3 { Weiß entwickelt. Droht: d5. } 3... exd4 { Du öffnest die Stellung. [%hint Öffne die Stellung.] } 4. Nxd4 { Schwarz nimmt d4. } 4... Nf6 { Druck auf e4. [%cal Gf6e4] [%hint Setz e4 unter Druck.] } 5. Nxc6 { Schwarz entwickelt, Weiß nimmt c6. Droht: Sxd8. } 5... bxc6 { Schwarz hat Läufer und offene b-Linie. [%hint Schlag zurück, die b-Linie wird offen.] } 6. e5 { Schwarz nimmt zurück, Weiß schiebt e5. Droht: exf6. } 6... Qe7 { Die Dame greift den Bauern e5 an. [%cal Gd8e7] [%hint Greif den Bauern e5 an.] } 7. Qe2 { Schwarz fesselt die e-Linie. Droht: exf6. } 7... Nd5 { Der Springer steht stark im Zentrum. [%cal Gf6d5] [%hint Stell den Springer zentral auf.] } 8. c4 { Schwarz stellt den Springer um. Droht: cxd5. } 8... Ba6 { Du verhinderst das Rochieren und greifst c4 an. [%cal Ga6c4] [%hint Verhindere die Rochade.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... Nc6 { Du greifst d4 an. [%hint Entwickle den Springer und greif das Zentrum an.] }
+2. d4 { Weiß nimmt die volle Mitte. }
+2... e5 { Du greifst d4 an. [%hint Greif d4 mit einem Bauern an.] }
+3. Nf3 { Weiß entwickelt und greift e5 an. Droht: d5. [%cal Rd4d5] }
+3... exd4 { Du öffnest die Stellung. [%hint Öffne die Stellung.] }
+4. Nxd4 { Weiß nimmt zurück. Der Springer in der Mitte wird gleich dein Ziel. }
+4... Nf6 { Druck auf e4. [%cal Gf6e4] [%hint Setz e4 unter Druck.] }
+5. Nxc6 { Weiß tauscht. Droht: Sxd8. [%cal Rc6d8] }
+5... bxc6 { Schwarz hat Läufer und offene b-Linie. [%hint Schlag zurück, die b-Linie wird offen.] }
+6. e5 { Weiß jagt den Springer. Droht: exf6. [%cal Re5f6] }
+6... Qe7 { Die Dame greift den Bauern e5 an. [%cal Gd8e7] [%hint Greif den Bauern e5 an.] }
+7. Qe2 { Weiß deckt e5. Droht: exf6. [%cal Re5f6] }
+7... Nd5 { Der Springer steht stark im Zentrum. [%cal Gf6d5] [%hint Stell den Springer zentral auf.] }
+8. c4 { Weiß jagt den Springer. Mit La6 fesselst du den c-Bauern. Droht: cxd5. [%cal Rc4d5] }
+8... Ba6 { Du verhinderst das Rochieren und greifst c4 an. [%cal Ga6c4] [%hint Verhindere die Rochade.] }
+*

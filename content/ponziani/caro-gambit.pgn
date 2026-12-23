@@ -1,4 +1,22 @@
 [Event "Ponziani: Caro-Gambit 4...Ld7"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. [%hint Besetze das Zentrum mit dem Königsbauern.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. [%cal Gf3e5] [%hint Greif e5 an und entwickle.] } 2... Nc6 { Schwarz entwickelt den Springer nach c6. } 3. c3 { Bereitet d4 vor. [%cal Gc3d4] [%hint Bereite d4 vor.] } 3... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Bauern e4 an. Droht: dxe4. } 4. Qa4 { Fesselt den Sc6. [%cal Ga4c6] [%hint Fessle den Springer.] } 4... Bd7 { Schwarz entwickelt den Läufer nach d7. Droht: dxe4. } 5. exd5 { Der Bauer gewinnt Raum, der Sc6 ist angegriffen. [%cal Ge4d5] [%hint Gewinne Raum und greif den Springer an.] } 5... Nd4 { Schwarz zieht den Springer nach d4. Droht: Lxa4. } 6. Qd1 { Die Dame weicht aus und deckt f3. [%cal Ga4d1] [%hint Weiche mit der Dame aus und deck f3.] } 6... Nxf3+ { Schwarz schlägt den Springer auf f3 und gibt Schach. } 7. Qxf3 { Die Dame nimmt zurück, Druck auf f7. [%cal Gf3f7] [%hint Schlag zurück und setz f7 unter Druck.] } 7... Nf6 { Schwarz entwickelt den Springer nach f6. } 8. Bc4 { Läufer auf die Diagonale gegen f7. [%cal Gc4f7] [%hint Richte den Läufer gegen f7.] } 8... e4 { Schwarz stellt einen Bauern ins Zentrum nach e4 und greift die Dame f3 an. Droht: exf3. } 9. Qe2 { Die Dame muss weichen. [%cal Gf3e2] [%hint Zieh die Dame aus dem Angriff.] } 9... Bd6 { Schwarz entwickelt den Läufer nach d6. Droht: 0-0. } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit dem Königsbauern.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nf3 { Du greifst e5 an. [%cal Gf3e5] [%hint Greif e5 an und entwickle.] }
+2... Nc6 { Schwarz deckt e5. }
+3. c3 { Bereitet d4 vor. [%cal Gc3d4] [%hint Bereite d4 vor.] }
+3... d5 { Schwarz schlägt sofort in der Mitte zurück. Droht: dxe4. [%cal Rd5e4] }
+4. Qa4 { Fesselt den Sc6. [%cal Ga4c6] [%hint Fessle den Springer.] }
+4... Bd7 { Schwarz opfert einen Bauern und droht einen Abzug. Droht: Sd4. [%cal Rc6d4] }
+5. exd5 { Der Bauer gewinnt Raum, der Sc6 ist angegriffen. [%cal Ge4d5] [%hint Gewinne Raum und greif den Springer an.] }
+5... Nd4 { Der Abzug: Der Ld7 greift deine Dame an. Droht: Lxa4. [%cal Rd7a4] }
+6. Qd1 { Die Dame weicht aus und deckt f3. [%cal Ga4d1] [%hint Weiche mit der Dame aus und deck f3.] }
+6... Nxf3+ { Schwarz tauscht mit Schach. }
+7. Qxf3 { Die Dame nimmt zurück, Druck auf f7. [%cal Gf3f7] [%hint Schlag zurück und setz f7 unter Druck.] }
+7... Nf6 { Schwarz greift d5 an. }
+8. Bc4 { Läufer auf die Diagonale gegen f7. [%cal Gc4f7] [%hint Richte den Läufer gegen f7.] }
+8... e4 { Schwarz jagt die Dame. Droht: exf3. [%cal Re4f3] }
+9. Qe2 { Die Dame muss weichen. [%cal Gf3e2] [%hint Zieh die Dame aus dem Angriff.] }
+9... Bd6 { Schwarz macht die Rochade frei. Droht: 0-0. }
+*

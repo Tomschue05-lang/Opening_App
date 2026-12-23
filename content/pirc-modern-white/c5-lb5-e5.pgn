@@ -1,4 +1,25 @@
 [Event "Pirc and Modern Defense: 5...c5 6.Lb5+ Ld7 7.e5"]
 [Result "*"]
 
-1. e4 { Du besetzt die Mitte und öffnest Dame und Lf1. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] } 1... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. } 2. d4 { Zwei Bauern im Zentrum, auch der Lc1 wird frei. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] } 2... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: Sxe4. } 3. Nc3 { Deckt e4, auf das der Sf6 zielt. [%cal Gc3e4] [%hint Schütze deinen angegriffenen Bauern mit Entwicklung.] } 3... g6 { Schwarz bereitet den Läufer gegen dein Zentrum vor. [%cal Rf8g7] } 4. f4 { Der Österreichische Angriff: Jetzt liegt e5 in der Luft. [%cal Gf4e5] [%hint Stell einen dritten Bauern ins Zentrum.] } ( 4. Nf3 ) ( 4. Be3 ) 4... Bg7 { Schwarz entwickelt den Läufer nach g7. } 5. Nf3 { Deckt d4 und hilft beim Vorstoß nach e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] } 5... c5 { Schwarz greift d4 an und will die Mitte auflösen. [%cal Rc5d4] } 6. Bb5+ { Erst Schach, bevor Schwarz auf d4 schlägt. [%cal Gb5e8] [%hint Gib zuerst ein Schach.] } 6... Bd7 { Schwarz entwickelt den Läufer nach d7. Droht: Lxb5. } 7. e5 { Der Vorstoß jagt den Sf6 sofort. [%cal Ge5f6] [%hint Greif den Springer mit dem Bauern an.] } 7... Ng4 { Schwarz zieht den Springer nach g4. Droht: Lxb5. } 8. Bxd7+ { Tauscht mit Schach, bevor Schwarz zuschlagen kann. [%cal Gd7e8] [%hint Nimm den gefährlichen Läufer mit Tempo.] } 8... Qxd7 { Schwarz schlägt den Läufer auf d7 und gewinnt Material. Droht: cxd4. } 9. d5 { Weicht dem Schlag auf d4 aus und nimmt Raum. [%cal Gd5c6] [%hint Schieb deinen angegriffenen Bauern weiter.] } 9... dxe5 { Schwarz schlägt den Bauern auf e5 und tauscht ab. Droht: exf4. } 10. h3 { Der Sg4 wird gefragt, den Bauern holst du später. [%cal Gh3g4] [%hint Vertreibe zuerst den vorwitzigen Springer.] } *
+1. e4 { Du besetzt die Mitte und öffnest Dame und Lf1. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... d6 { Schwarz lässt dir die volle Mitte und greift sie später an. }
+2. d4 { Zwei Bauern im Zentrum, auch der Lc1 wird frei. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
+2... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
+3. Nc3 { Deckt e4, auf das der Sf6 zielt. [%cal Gc3e4] [%hint Schütze deinen angegriffenen Bauern mit Entwicklung.] }
+3... g6 { Schwarz bereitet den Läufer gegen dein Zentrum vor. [%cal Rf8g7] }
+4. f4 { Der Österreichische Angriff: Jetzt liegt e5 in der Luft. [%cal Gf4e5] [%hint Stell einen dritten Bauern ins Zentrum.] }
+( 4. Nf3 )
+( 4. Be3 )
+4... Bg7 { Schwarz drückt auf d4. }
+5. Nf3 { Deckt d4 und hilft beim Vorstoß nach e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+5... c5 { Schwarz greift d4 an und will die Mitte auflösen. [%cal Rc5d4] }
+6. Bb5+ { Erst Schach, bevor Schwarz auf d4 schlägt. [%cal Gb5e8] [%hint Gib zuerst ein Schach.] }
+6... Bd7 { Schwarz blockt und greift den Läufer an. Droht: Lxb5. [%cal Rd7b5] }
+7. e5 { Der Vorstoß jagt den Sf6 sofort. [%cal Ge5f6] [%hint Greif den Springer mit dem Bauern an.] }
+7... Ng4 { Der Springer weicht aus. Droht: Lxb5. [%cal Rd7b5] }
+8. Bxd7+ { Tauscht mit Schach, bevor Schwarz zuschlagen kann. [%cal Gd7e8] [%hint Nimm den gefährlichen Läufer mit Tempo.] }
+8... Qxd7 { Schwarz nimmt zurück. }
+9. d5 { Weicht dem Schlag auf d4 aus und nimmt Raum. [%cal Gd5c6] [%hint Schieb deinen angegriffenen Bauern weiter.] }
+9... dxe5 { Schwarz nimmt. Du jagst jetzt den Springer. Droht: exf4. [%cal Re5f4] }
+10. h3 { Der Sg4 wird gefragt, den Bauern holst du später. [%cal Gh3g4] [%hint Vertreibe zuerst den vorwitzigen Springer.] }
+*

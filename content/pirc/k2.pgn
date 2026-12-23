@@ -2,4 +2,60 @@
 [Site "Opening-Trainer"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] } ( 1... e5 ) ( 1... e6 ) ( 1... c5 ) ( 1... c6 ) 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] } ( 2... e5 ) ( 2... Nd7 ) ( 2... g6 ) 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] } ( 3... e5 ) ( 3... e6 ) ( 3... Nbd7 ) 4. Nf3 { Weiß entwickelt den Springer nach f3. } 4... Bg7 { Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] } ( 4... c6 ) ( 4... Nc6 ) ( 4... a6 ) 5. Be2 { Weiß entwickelt den Läufer nach e2. } 5... O-O { König in Sicherheit. [%hint Bring den König in Sicherheit.] } ( 5... a6 ) ( 5... c5 ) ( 5... c6 ) 6. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 6... Bg4 { Greift den Sf3 an, der d4 deckt. [%cal Gg4f3] [%hint Greif den Springer an, der d4 deckt.] } ( 6... e5 ) ( 6... a6 ) ( 6... Nc6 ) ( 6... c5 ) 7. Be3 { Weiß entwickelt den Läufer nach e3. } 7... Nc6 { Zweiter Angriff auf d4, ...e5 folgt. [%cal Gc6d4,Ge7e5] [%hint Noch eine Figur gegen d4.] } ( 7... e5 ) ( 7... Nbd7 ) ( 7... e6 ) 8. d5 { Greift den Sc6 an. [%cal Rd5c6] } 8... Bxf3 { Erst tauschen, dann gehört e5 dem Springer. [%cal Gc6e5] [%hint Tausche zuerst den Verteidiger, dann hat dein Springer ein gutes Feld.] } ( 8... Ne5 $6 { Nach Sxe5 dxe5 ist die Struktur schlechter. } ) 9. Bxf3 { Weiß schlägt den Läufer auf f3 und gewinnt Material. Droht: dxc6. } 9... Ne5 { Ein Prachtfeld, mit Tempo auf den Lf3. [%cal Ge5f3] [%hint Ein zentrales Springerfeld mit Tempo.] } ( 9... Nb8 ) 10. Be2 { Weiß zieht den Läufer nach e2. } 10... c6 { Greift die Spitze d5 an. [%cal Gc6d5] [%hint Greif die Bauernspitze an.] } ( 10... Rc8 ) ( 10... Ned7 ) 11. a4 { Weiß zieht den Bauern nach a4. } 11... cxd5 { Öffnet die c-Linie. [%cal Ga8c8] [%hint Öffne die c-Linie.] } ( 11... Qa5 ) ( 11... Ned7 ) ( 11... Rc8 ) 12. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. } 12... Qa5 { Greift d5 an und blickt auf c3. [%cal Ga5d5,Ga5c3] [%hint Ein Damenzug greift d5 an.] } ( 12... Qc8 ) ( 12... a6 ) ( 12... Rc8 ) *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+( 1... e5 )
+( 1... e6 )
+( 1... c5 )
+( 1... c6 )
+2. d4 { Weiß nimmt die volle Mitte. }
+2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
+( 2... e5 )
+( 2... Nd7 )
+( 2... g6 )
+3. Nc3 { Weiß deckt e4. }
+3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] }
+( 3... e5 )
+( 3... e6 )
+( 3... Nbd7 )
+4. Nf3 { Klassisch: Weiß entwickelt ruhig. }
+4... Bg7 { Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] }
+( 4... c6 )
+( 4... Nc6 )
+( 4... a6 )
+5. Be2 { Weiß macht die Rochade frei. }
+5... O-O { König in Sicherheit. [%hint Bring den König in Sicherheit.] }
+( 5... a6 )
+( 5... c5 )
+( 5... c6 )
+6. O-O { Weiß ist sicher. Droht: e5. [%cal Re4e5] }
+6... Bg4 { Greift den Sf3 an, der d4 deckt. [%cal Gg4f3] [%hint Greif den Springer an, der d4 deckt.] }
+( 6... e5 )
+( 6... a6 )
+( 6... Nc6 )
+( 6... c5 )
+7. Be3 { Weiß stützt d4 gegen deinen Druck. }
+7... Nc6 { Zweiter Angriff auf d4, ...e5 folgt. [%cal Gc6d4,Ge7e5] [%hint Noch eine Figur gegen d4.] }
+( 7... e5 )
+( 7... Nbd7 )
+( 7... e6 )
+8. d5 { Greift den Sc6 an. [%cal Rd5c6] }
+8... Bxf3 { Erst tauschen, dann gehört e5 dem Springer. [%cal Gc6e5] [%hint Tausche zuerst den Verteidiger, dann hat dein Springer ein gutes Feld.] }
+( 8... Ne5?! { Nach Sxe5 dxe5 ist die Struktur schlechter. } )
+9. Bxf3 { Weiß nimmt zurück. Droht: dxc6. [%cal Rd5c6] }
+9... Ne5 { Ein Prachtfeld, mit Tempo auf den Lf3. [%cal Ge5f3] [%hint Ein zentrales Springerfeld mit Tempo.] }
+( 9... Nb8 )
+10. Be2 { Weiß behält das Läuferpaar. Droht: f4. [%cal Rf2f4] }
+10... c6 { Greift die Spitze d5 an. [%cal Gc6d5] [%hint Greif die Bauernspitze an.] }
+( 10... Rc8 )
+( 10... Ned7 )
+11. a4 { Weiß bremst dein Spiel am Damenflügel. }
+11... cxd5 { Öffnet die c-Linie. [%cal Ga8c8] [%hint Öffne die c-Linie.] }
+( 11... Qa5 )
+( 11... Ned7 )
+( 11... Rc8 )
+12. exd5 { Weiß nimmt zurück. Die c-Linie gehört dir. }
+12... Qa5 { Greift d5 an und blickt auf c3. [%cal Ga5d5,Ga5c3] [%hint Ein Damenzug greift d5 an.] }
+( 12... Qc8 )
+( 12... a6 )
+( 12... Rc8 ) *

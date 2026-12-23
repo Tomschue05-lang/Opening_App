@@ -1,4 +1,28 @@
 [Event "Orthodox 4.Lg5 Le7 5.e3"]
 [Result "*"]
 
-1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. [%hint Der d-Bauer zwei Felder.] } 1... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und kontrolliert e4. } 2. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. [%hint Greife d5 an.] } 2... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. } 3. Nc3 { Weiß entwickelt den Springer nach c3. [%hint Entwickle den Damenspringer.] } 3... Nf6 { Schwarz entwickelt den Springer nach f6. } 4. Bg5 { Fesselt den Sf6. [%cal Gg5f6] [%hint Fessle den Springer f6.] } 4... Be7 { Schwarz entwickelt den Läufer nach e7. } 5. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. [%hint Öffne den Läufer f1.] } 5... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 6. Nf3 { Weiß entwickelt den Springer nach f3. [%hint Entwickle den Königsspringer.] } 6... Nbd7 { Schwarz entwickelt den Springer nach d7. } 7. Rc1 { Der Turm deckt c4 und c3. [%hint Turm auf die c-Linie.] } 7... c6 { Schwarz zieht den Bauern nach c6 und kontrolliert d5. } 8. Bd3 { Weiß entwickelt den Läufer nach d3. [%hint Läufer nach d3.] } 8... dxc4 { Schwarz schlägt den Bauern auf c4 und tauscht ab. Droht: cxd3. } 9. Bxc4 { Weiß schlägt den Bauern auf c4 und gewinnt Material. [%hint Nimm zurück.] } 9... Nd5 { Schwarz zieht den Springer nach d5. Droht: Lxg5. } 10. Bxe7 { Tausch nimmt Schwarz die Verteidigung. [%hint Tausche den Läufer g5.] } 10... Qxe7 { Schwarz schlägt den Läufer auf e7 und gewinnt Material. } 11. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. [%hint Rochiere.] } 11... Nxc3 { Schwarz schlägt den Springer auf c3 und tauscht ab. Droht: Sxd1. } 12. Rxc3 { Weiß schlägt den Springer auf c3 und gewinnt Material. [%hint Nimm mit dem Turm zurück.] } 12... e5 { Schwarz befreit sich mit ...e5. [%csl Ye5] } *
+1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Der d-Bauer zwei Felder.] }
+1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
+2. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. [%hint Greife d5 an.] }
+2... e6 { Schwarz stützt d5, der Lc8 bleibt eingesperrt. }
+3. Nc3 { Du greifst d5 noch einmal an. [%cal Gc3d5] }
+3... Nf6 { Schwarz deckt d5. }
+4. Bg5 { Fesselt den Sf6. [%cal Gg5f6] [%hint Fessle den Springer f6.] }
+4... Be7 { Schwarz löst die Fesselung. }
+5. e3 { Du öffnest dem Lf1 den Weg und deckst c4. [%cal Gf1c4] }
+5... O-O { Schwarz ist sicher. }
+6. Nf3 { Du entwickelst und kontrollierst e5. [%cal Gf3e5] }
+6... Nbd7 { Schwarz deckt den Sf6 und bereitet c5 vor. }
+7. Rc1 { Der Turm deckt c4 und c3. [%hint Turm auf die c-Linie.] }
+7... c6 { Schwarz stützt d5. }
+8. Bd3 { Dein Läufer schaut nach h7. [%cal Gd3h7] }
+8... dxc4 { Schwarz wartet auf deinen Läuferzug und nimmt erst jetzt. Droht: cxd3. [%cal Rc4d3] }
+9. Bxc4 { Du nimmst zurück und hast mehr Mitte. [%cal Gc4e6] }
+9... Nd5 { Schwarz will Figuren tauschen und sich befreien. Droht: Lxg5. [%cal Re7g5] }
+10. Bxe7 { Tausch nimmt Schwarz die Verteidigung. [%hint Tausche den Läufer g5.] }
+10... Qxe7 { Schwarz nimmt zurück und plant e5. }
+11. O-O { Dein König ist sicher. [%cal Ge3e4] }
+11... Nxc3 { Schwarz tauscht weiter. Droht: Sxd1. [%cal Rc3d1] }
+12. Rxc3 { Du nimmst zurück, dein Turm steht aktiv. [%cal Gc3c8] }
+12... e5 { Schwarz befreit sich mit ...e5. [%csl Ye5] }
+*

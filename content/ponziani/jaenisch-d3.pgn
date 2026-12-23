@@ -1,4 +1,17 @@
 [Event "Ponziani: Jaenisch 4.d3"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. [%hint Besetze das Zentrum mit dem Königsbauern.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. [%cal Gf3e5] [%hint Greif e5 an und entwickle.] } 2... Nc6 { Schwarz entwickelt den Springer nach c6. } 3. c3 { Bereitet d4 vor. [%cal Gc3d4] [%hint Bereite d4 vor.] } 3... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: Sxe4. } 4. d3 { Ruhig: e4 ist gedeckt. [%cal Gd3e4] [%hint Decke e4 ruhig.] } 4... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und kontrolliert e4. Droht: dxe4. } 5. Nbd2 { Der Springer deckt e4 zusätzlich. [%cal Gd2e4] [%hint Decke e4 zusätzlich.] } 5... Be7 { Schwarz entwickelt den Läufer nach e7. } 6. Be2 { Weiß entwickelt den Läufer nach e2. [%cal Gf1e2] [%hint Entwickle den Läufer.] } 6... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 7. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. [%hint Bring den König in Sicherheit.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit dem Königsbauern.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nf3 { Du greifst e5 an. [%cal Gf3e5] [%hint Greif e5 an und entwickle.] }
+2... Nc6 { Schwarz deckt e5. }
+3. c3 { Bereitet d4 vor. [%cal Gc3d4] [%hint Bereite d4 vor.] }
+3... Nf6 { Schwarz greift e4 an. }
+4. d3 { Ruhig: e4 ist gedeckt. [%cal Gd3e4] [%hint Decke e4 ruhig.] }
+4... d5 { Schwarz nimmt die Mitte. Droht: dxe4. [%cal Rd5e4] }
+5. Nbd2 { Der Springer deckt e4 zusätzlich. [%cal Gd2e4] [%hint Decke e4 zusätzlich.] }
+5... Be7 { Schwarz macht die Rochade frei. }
+6. Be2 { Du machst die Rochade frei. [%hint Entwickle den Läufer.] }
+6... O-O { Schwarz ist sicher. }
+7. O-O { Dein König ist sicher. [%cal Gf1e1] }
+*

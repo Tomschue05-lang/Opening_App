@@ -2,7 +2,7 @@
 [Result "*"]
 
 1. e4 { Du nimmst Raum und machst Dame und Läufer frei. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
-1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
 2. Nf3 { Entwickelt und greift e5 an. [%cal Gf3e5] [%hint Entwickle mit einem Angriff.] }
 2... d6 { Schwarz deckt e5 und öffnet dem Lc8 den Weg. [%cal Rc8g4] }
 3. d4 { Fordert e5 heraus und öffnet den Lc1. [%cal Gd4e5] [%hint Greif den schwarzen Zentrumsbauern an.] }
@@ -10,16 +10,16 @@
 3... Nd7 { Schwarz deckt e5 und sperrt dabei den Lc8. [%cal Rd7e5] }
 4. Bc4 { Zielt sofort auf f7. [%cal Gc4f7] [%hint Stell den Läufer auf seine beste Diagonale.] }
 ( 4. dxe5 )
-4... c6 { Schwarz zieht den Bauern nach c6 und kontrolliert d5. }
+4... c6 { Schwarz verhindert Dd5 und deckt so f7. }
 5. dxe5 { Nimmt e5, Schwarz sollte mit dem Bauern zurückschlagen. [%cal Gd1d6] [%hint Löse die Spannung in der Mitte.] }
 ( 5. O-O )
-5... dxe5 { Schwarz schlägt den Bauern auf e5 und tauscht ab. }
+5... dxe5 { Schwarz nimmt zurück. }
 6. O-O { Erst den König sichern, f7 bleibt im Visier. [%cal Gc4f7] [%hint Bring den König weg.] }
-6... Be7 { Schwarz entwickelt den Läufer nach e7. }
+6... Be7 { Schwarz macht die Rochade frei, übersieht aber Sg5. }
 7. Ng5 { Du greifst f7 zweimal an. Droht: Sxf7. [%cal Gg5f7,Gc4f7] [%hint Welcher Punkt ist schwach?] }
 ( 7. Nc3 { Solide, verpasst aber den direkten Angriff auf f7. } )
 7... Bxg5 { Schwarz muss nehmen, sonst fällt f7. }
 8. Qh5 { Der Zwischenzug: Du greifst f7 und den Lg5 zugleich an. Droht: Dxf7#. [%cal Gh5f7,Gh5g5] [%hint Greife zwei Ziele mit der Dame an.] }
 8... Qe7 { Schwarz deckt f7 und bietet den Damentausch an. }
-9. Qxg5 { Du holst die Figur zurück und hast das Läuferpaar. [%cal Gh5g5] [%hint Hole den Läufer.] }
+9. Qxg5 { Du holst die Figur zurück und hast das Läuferpaar. [%hint Hole den Läufer.] }
 *

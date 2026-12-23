@@ -1,4 +1,22 @@
 [Event "Philidor Defense: 7.Db3 De7 8.Dxb7: Bauer mehr"]
 [Result "*"]
 
-1. e4 { Du nimmst Raum und machst Dame und Läufer frei. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nf3 { Entwickelt und greift e5 an. [%cal Gf3e5] [%hint Entwickle mit einem Angriff.] } 2... d6 { Schwarz deckt e5 und öffnet dem Lc8 den Weg. [%cal Rc8g4] } 3. d4 { Fordert e5 heraus und öffnet den Lc1. [%cal Gd4e5] [%hint Greif den schwarzen Zentrumsbauern an.] } ( 3. Bc4 ) 3... Bg4 { Der Läufer fesselt deinen Sf3 an die Dame. [%cal Rg4f3] } 4. dxe5 { Du nimmst e5, Schwarz muss erst auf f3 tauschen. [%cal Gd1d6] [%hint Schlag den Bauern in der Mitte.] } 4... Bxf3 { Schwarz schlägt den Springer auf f3 und tauscht ab. Droht: Lxd1. } 5. Qxf3 { Die Dame steht aktiv und schaut auf f7. [%cal Gf3f7] [%hint Schlag so zurück, dass nichts schwächer wird.] } 5... dxe5 { Schwarz schlägt den Bauern auf e5 und gewinnt Material. Droht: Sf6. } 6. Bc4 { Droht Matt auf f7 mit Dame und Läufer. [%cal Gc4f7,Gf3f7] [%hint Zwei Figuren gegen den schwächsten Punkt.] } 6... Nf6 { Schwarz entwickelt den Springer nach f6. Droht: Lc5. } 7. Qb3 { Greift b7 an und verstärkt den Läufer gegen f7. [%cal Gb3b7,Gc4f7] [%hint Die Dame kann zwei Punkte zugleich angreifen.] } ( 7. Bg5 $2 { Lässt b7 in Ruhe, der Damenzug macht viel mehr Druck. } ) ( 7. O-O $2 { Zu ruhig: Schwarz entwickelt sich und dein Druck schwindet. } ) 7... Qe7 { Die Dame deckt f7 und hofft auf Damentausch. [%cal Re7f7] } 8. Qxb7 { Holt den Bauern und greift den Ta8 an. [%cal Gb7a8] [%hint Nimm, was die Dame sich holen kann.] } ( 8. Nc3 ) *
+1. e4 { Du nimmst Raum und machst Dame und Läufer frei. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nf3 { Entwickelt und greift e5 an. [%cal Gf3e5] [%hint Entwickle mit einem Angriff.] }
+2... d6 { Schwarz deckt e5 und öffnet dem Lc8 den Weg. [%cal Rc8g4] }
+3. d4 { Fordert e5 heraus und öffnet den Lc1. [%cal Gd4e5] [%hint Greif den schwarzen Zentrumsbauern an.] }
+( 3. Bc4 )
+3... Bg4 { Der Läufer fesselt deinen Sf3 an die Dame. [%cal Rg4f3] }
+4. dxe5 { Du nimmst e5, Schwarz muss erst auf f3 tauschen. [%cal Gd1d6] [%hint Schlag den Bauern in der Mitte.] }
+4... Bxf3 { Schwarz muss tauschen, sonst geht ein Bauer verloren. Droht: Lxd1. [%cal Rf3d1] }
+5. Qxf3 { Die Dame steht aktiv und schaut auf f7. [%cal Gf3f7] [%hint Schlag so zurück, dass nichts schwächer wird.] }
+5... dxe5 { Schwarz holt den Bauern zurück. }
+6. Bc4 { Droht Matt auf f7 mit Dame und Läufer. [%cal Gc4f7,Gf3f7] [%hint Zwei Figuren gegen den schwächsten Punkt.] }
+6... Nf6 { Schwarz blockt das Matt auf f7. Droht: Lc5. [%cal Rf8c5] }
+7. Qb3 { Greift b7 an und verstärkt den Läufer gegen f7. [%cal Gb3b7,Gc4f7] [%hint Die Dame kann zwei Punkte zugleich angreifen.] }
+( 7. Bg5? { Lässt b7 in Ruhe, der Damenzug macht viel mehr Druck. } )
+( 7. O-O? { Zu ruhig: Schwarz entwickelt sich und dein Druck schwindet. } )
+7... Qe7 { Die Dame deckt f7 und hofft auf Damentausch. [%cal Re7f7] }
+8. Qxb7 { Holt den Bauern und greift den Ta8 an. [%cal Gb7a8] [%hint Nimm, was die Dame sich holen kann.] }
+( 8. Nc3 ) *

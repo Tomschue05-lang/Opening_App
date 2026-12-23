@@ -1,4 +1,18 @@
 [Event "Nimzowitsch: Williams 4...g6"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. } 1... Nc6 { Du greifst d4 an. [%hint Entwickle den Springer und greif das Zentrum an.] } 2. Nf3 { Weiß entwickelt. Droht: d4. } 2... d6 { Stützt e5. [%hint Stütze e5 mit einem Bauern.] } 3. d4 { Schwarz bereitet ...e5, Weiß nimmt die Mitte. } 3... Nf6 { Druck auf e4. [%hint Setz e4 unter Druck.] } 4. Nc3 { Schwarz entwickelt. } 4... g6 { Fianchetto: der Läufer zielt auf d4. [%cal Gg7d4] [%hint Bereite das Fianchetto vor.] } 5. Be2 { Schwarz fianchettiert. } 5... Bg7 { Der Läufer drückt auf d4. [%cal Gg7d4] [%hint Richte den Läufer auf d4.] } 6. O-O { Schwarz stellt den Läufer. } 6... O-O { Rochade, dann ...Lg4 oder ...e5. [%hint Bring den König in Sicherheit.] } 7. Be3 { Beide rochieren. } 7... Bg4 { Fesselt den Sf3. [%cal Gg4f3] [%hint Fessle den Springer.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... Nc6 { Du greifst d4 an. [%hint Entwickle den Springer und greif das Zentrum an.] }
+2. Nf3 { Weiß entwickelt und bereitet d4 vor. }
+2... d6 { Stützt e5. [%hint Stütze e5 mit einem Bauern.] }
+3. d4 { Weiß nimmt die volle Mitte. }
+3... Nf6 { Druck auf e4. [%hint Setz e4 unter Druck.] }
+4. Nc3 { Weiß deckt e4. }
+4... g6 { Fianchetto: der Läufer zielt auf d4. [%cal Gg7d4] [%hint Bereite das Fianchetto vor.] }
+5. Be2 { Weiß verhindert Lg4 mit Fesselung. }
+5... Bg7 { Der Läufer drückt auf d4. [%cal Gg7d4] [%hint Richte den Läufer auf d4.] }
+6. O-O { Weiß ist sicher. }
+6... O-O { Rochade, dann ...Lg4 oder ...e5. [%hint Bring den König in Sicherheit.] }
+7. Be3 { Weiß deckt d4. }
+7... Bg4 { Fesselt den Sf3. [%cal Gg4f3] [%hint Fessle den Springer.] }
+*

@@ -1,4 +1,21 @@
 [Event "Damengambit angenommen: 3.e4 e5"]
 [Result "*"]
 
-1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. [%hint Der Damenbauer zwei Felder.] } 1... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und kontrolliert e4. } 2. c4 { Das Damengambit: c4 greift d5 an, kein echtes Opfer. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] } 2... dxc4 { Angenommen: Schwarz gibt das Zentrum auf. } 3. e4 { Nimm das Zentrum, der Bauer c4 läuft nicht weg. [%csl Gd4,Ge4] [%hint Besetze das Zentrum mit dem e-Bauern.] } 3... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. Droht: Dxd4. } 4. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. [%hint Entwickle den Königsspringer.] } 4... exd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. Droht: d3. } 5. Bxc4 { Bauer zurück, Läufer auf f7. [%cal Gc4f7] [%hint Hol dir den Bauern c4 zurück.] } 5... Bb4+ { Schwarz entwickelt den Läufer nach b4 und gibt Schach. } 6. Nbd2 { Weiß entwickelt den Springer nach d2. Droht: Se5. [%hint Blocke das Schach mit dem Springer.] } 6... Nc6 { Schwarz entwickelt den Springer nach c6. Droht: Sf6. } 7. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. [%hint Rochiere.] } 7... Nf6 { Schwarz entwickelt den Springer nach f6. Droht: 0-0. } 8. e5 { Vertreib den Springer. [%cal Ge5f6] [%hint Greif den Springer an.] } 8... Nd5 { Schwarz zieht den Springer nach d5. } 9. Nb3 { Holt d4 zurück. [%cal Gb3d4] [%hint Greif den Bauern d4 an.] } *
+1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Der Damenbauer zwei Felder.] }
+1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
+2. c4 { Das Damengambit: c4 greift d5 an, kein echtes Opfer. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] }
+2... dxc4 { Angenommen: Schwarz gibt das Zentrum auf. }
+3. e4 { Nimm das Zentrum, der Bauer c4 läuft nicht weg. [%csl Gd4,Ge4] [%hint Besetze das Zentrum mit dem e-Bauern.] }
+3... e5 { Schwarz greift d4 sofort an. Droht: exd4. [%cal Re5d4] }
+4. Nf3 { Du deckst d4 und greifst e5 an. Droht: Sxe5. [%cal Gf3e5] }
+4... exd4 { Schwarz tauscht und hält kurz den Mehrbauern. }
+5. Bxc4 { Bauer zurück, Läufer auf f7. [%cal Gc4f7] [%hint Hol dir den Bauern c4 zurück.] }
+5... Bb4+ { Schwarz gibt Schach und gewinnt Zeit für die Rochade. }
+6. Nbd2 { Du blockst und behältst die Läufer. [%cal Gd2b3] }
+6... Nc6 { Schwarz deckt d4. }
+7. O-O { Dein König ist sicher. Jetzt holst du d4 mit Sb3. [%cal Gd2b3] }
+7... Nf6 { Schwarz greift e4 an. Droht: 0-0. }
+8. e5 { Vertreib den Springer. [%cal Ge5f6] [%hint Greif den Springer an.] }
+8... Nd5 { Der Springer weicht aus und blockiert die Diagonale. }
+9. Nb3 { Holt d4 zurück. [%cal Gb3d4] [%hint Greif den Bauern d4 an.] }
+*

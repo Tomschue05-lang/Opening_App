@@ -1,4 +1,20 @@
 [Event "Pirc and Modern Defense: 2...e5 3.dxe5: Endspiel ohne Damen"]
 [Result "*"]
 
-1. e4 { Du besetzt die Mitte und öffnest Dame und Lf1. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] } 1... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. } 2. d4 { Zwei Bauern im Zentrum, auch der Lc1 wird frei. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] } 2... e5 { Schwarz greift d4 an und erlaubt den Damentausch. [%cal Re5d4] } 3. dxe5 { Öffnet die d-Linie und steuert den Damentausch an. [%cal Gd1d6] [%hint Löse die Spannung im Zentrum.] } 3... dxe5 { Schwarz schlägt den Bauern auf e5 und gewinnt Material. } 4. Qxd8+ { Der König muss schlagen und verliert die Rochade. [%csl Yd8] [%hint Tausch die Damen mit Schach.] } 4... Kxd8 { Schwarz schlägt die Dame auf d8 und gewinnt Material. } 5. Nf3 { Greift e5 an und gewinnt so Zeit. [%cal Gf3e5] [%hint Entwickle mit Angriff auf einen Bauern.] } 5... f6 { Schwarz zieht den Bauern nach f6 und kontrolliert e5. } 6. Bc4 { Blickt nach g8 und stört die Entwicklung. [%cal Gc4g8] [%hint Stell den Königsläufer aktiv hin.] } ( 6. Nc3 ) 6... c6 { Schwarz zieht den Bauern nach c6 und kontrolliert d5. } 7. Be3 { Entwickelt mit Blick auf a7, der Turm folgt. [%cal Ge3a7] [%hint Bring den zweiten Läufer heraus.] } 7... Nd7 { Schwarz entwickelt den Springer nach d7. } 8. Be6 { Mitten in Schwarz' Lager, der Sd7 wird belästigt. [%cal Ge6d7] [%hint Dein Läufer kann tief eindringen.] } *
+1. e4 { Du besetzt die Mitte und öffnest Dame und Lf1. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... d6 { Schwarz lässt dir die volle Mitte und greift sie später an. }
+2. d4 { Zwei Bauern im Zentrum, auch der Lc1 wird frei. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
+2... e5 { Schwarz greift d4 an und erlaubt den Damentausch. [%cal Re5d4] }
+3. dxe5 { Öffnet die d-Linie und steuert den Damentausch an. [%cal Gd1d6] [%hint Löse die Spannung im Zentrum.] }
+3... dxe5 { Schwarz nimmt zurück und lässt den Damentausch zu. }
+4. Qxd8+ { Der König muss schlagen und verliert die Rochade. [%csl Yd8] [%hint Tausch die Damen mit Schach.] }
+4... Kxd8 { Schwarz muss mit dem König nehmen und verliert die Rochade. }
+5. Nf3 { Greift e5 an und gewinnt so Zeit. [%cal Gf3e5] [%hint Entwickle mit Angriff auf einen Bauern.] }
+5... f6 { Schwarz deckt e5. }
+6. Bc4 { Blickt nach g8 und stört die Entwicklung. [%cal Gc4g8] [%hint Stell den Königsläufer aktiv hin.] }
+( 6. Nc3 )
+6... c6 { Schwarz nimmt deinen Figuren d5 und b5. }
+7. Be3 { Entwickelt mit Blick auf a7, der Turm folgt. [%cal Ge3a7] [%hint Bring den zweiten Läufer heraus.] }
+7... Nd7 { Schwarz entwickelt. }
+8. Be6 { Mitten in Schwarz' Lager, der Sd7 wird belästigt. [%cal Ge6d7] [%hint Dein Läufer kann tief eindringen.] }
+*

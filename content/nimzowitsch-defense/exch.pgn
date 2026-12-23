@@ -1,27 +1,27 @@
 [Event "Nimzowitsch: Abtausch 3.exd5"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. }
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
 1... Nc6 { Du greifst d4 an. [%hint Entwickle den Springer und greif das Zentrum an.] }
-2. d4 { Schwarz entwickelt den Springer, Weiß nimmt die Mitte. }
+2. d4 { Weiß nimmt die volle Mitte. }
 2... d5 { Du greifst e4 an. [%hint Greif e4 mit einem Bauern an.] }
-3. exd5 { Weiß tauscht. Droht: dxc6. }
+3. exd5 { Weiß tauscht und lockt deine Dame heraus. Droht: dxc6. [%cal Rd5c6] }
 3... Qxd5 { Die Dame zieht zentral und greift g2 an. [%cal Gd5g2] [%hint Hol den Bauern mit der Dame zurück.] }
-4. Nf3 { Schwarz nimmt mit der Dame. Droht: Sc3. }
+4. Nf3 { Weiß deckt d4. Droht: Sc3 mit Angriff auf die Dame. [%cal Rb1c3] }
 4... Bg4 { Fesselt den Sf3. [%cal Gg4f3] [%hint Fessle den Springer.] }
-5. Be2 { Schwarz fesselt den Sf3. Droht: c4. }
+5. Be2 { Weiß löst die Fesselung. Droht: c4 gegen deine Dame. [%cal Rc2c4] }
 5... O-O-O { Lange Rochade, die Dame deckt d8 mit. [%hint Rochiere auf die Damenseite.] }
-6. Be3 { Schwarz rochiert lang. Droht: Sbd2. }
+6. Be3 { Weiß deckt d4 gegen deinen Turm. }
 6... Nf6 { Entwickelt, der Sf6 deckt d5. [%hint Entwickle den Springer, er deckt d5.] }
-7. Nbd2 { Schwarz entwickelt. Droht: c4. }
-7... Qf5 { Du ziehst die Dame weg, bevor c4 sie jagt, und bereitest ...e5 vor. [%cal Gd5f5,Ge7e5] [%hint Bring die Dame weg, bevor sie gejagt wird.] }
+7. Nbd2 { Weiß entwickelt. Droht: c4 gegen deine Dame. [%cal Rc2c4] }
+7... Qf5 { Du ziehst die Dame weg, bevor c4 sie jagt, und bereitest ...e5 vor. [%cal Ge7e5] [%hint Bring die Dame weg, bevor sie gejagt wird.] }
 ( 7... e6 { Zu passiv: Weiß gewinnt mit c4 und d5 Zeit. [%cal Rc2c4] } )
 8. O-O { Weiß ist sicher. }
 8... e5 { Du öffnest die d-Linie für deinen Turm. Droht: exd4. [%cal Ge5d4,Gd8d4] [%hint Spiele den Hebel gegen d4.] }
-9. Nxe5 { Weiß nimmt den Bauern. Droht: Sxf7. }
-9... Nxe5 { Du nimmst zurück. [%cal Gc6e5] [%hint Nimm den Springer.] }
-10. dxe5 { Weiß nimmt zurück und greift den Sf6 an. Droht: exf6. }
+9. Nxe5 { Weiß nimmt den Bauern. Droht: Sxf7. [%cal Re5f7] }
+9... Nxe5 { Du nimmst zurück. [%hint Nimm den Springer.] }
+10. dxe5 { Weiß nimmt zurück und greift den Sf6 an. Droht: exf6. [%cal Re5f6] }
 10... Bxe2 { Du tauschst zuerst den Läufer. Droht: Lxd1. [%cal Ge2d1] [%hint Ein Zwischenzug greift die Dame an.] }
-11. Qxe2 { Weiß nimmt zurück. Droht: exf6. }
-11... Qxe5 { Du holst den Bauern zurück, das Material ist gleich. [%cal Gf5e5] [%hint Hole den Bauern.] }
+11. Qxe2 { Weiß nimmt zurück. Droht: exf6. [%cal Re5f6] }
+11... Qxe5 { Du holst den Bauern zurück, das Material ist gleich. [%hint Hole den Bauern.] }
 *

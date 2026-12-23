@@ -1,4 +1,25 @@
 [Event "Damengambit angenommen: 3.e4 c5"]
 [Result "*"]
 
-1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. [%hint Der Damenbauer zwei Felder.] } 1... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und kontrolliert e4. } 2. c4 { Das Damengambit: c4 greift d5 an, kein echtes Opfer. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] } 2... dxc4 { Angenommen: Schwarz gibt das Zentrum auf. } 3. e4 { Nimm das Zentrum, der Bauer c4 läuft nicht weg. [%csl Gd4,Ge4] [%hint Besetze das Zentrum mit dem e-Bauern.] } 3... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. Droht: cxd4. } 4. d5 { Raum mit Tempo. [%hint Zieh am c-Bauern vorbei.] } 4... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: Sxe4. } 5. Nc3 { Weiß entwickelt den Springer nach c3. Droht: Sf3. [%hint Entwickle den Damenspringer.] } 5... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. Droht: exd5. } 6. Bxc4 { Weiß schlägt den Bauern auf c4 und gewinnt Material. Droht: Sf3. [%hint Hol dir den Bauern c4 zurück.] } 6... exd5 { Schwarz schlägt den Bauern auf d5 und tauscht ab. Droht: dxc4. } 7. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: Sf3. [%hint Nimm auf d5 mit dem Bauern.] } 7... Bd6 { Schwarz entwickelt den Läufer nach d6. Droht: 0-0. } 8. Qe2+ { Schach: Die Dame zwingt zum Tausch oder ...Kf8. [%hint Gib mit der Dame Schach.] } 8... Qe7 { Schwarz stellt die Dame nach e7 und fesselt die Dame e2. Droht: a6. } 9. Nb5 { Greift den Ld6 an. [%cal Gb5d6] [%hint Greif den Läufer mit dem Springer an.] } 9... Kd8 { Schwarz zieht den König nach d8. Droht: a6. } 10. Qxe7+ { Weiß schlägt die Dame auf e7 und gibt Schach. [%hint Tausch die Damen mit Schach.] } 10... Kxe7 { Schwarz schlägt die Dame auf e7 und gewinnt Material. Droht: Te8. } 11. Nf3 { Sxd6 folgt, der Bauer d5 ist stark. [%cal Gb5d6] [%hint Entwickle den Königsspringer.] } *
+1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Der Damenbauer zwei Felder.] }
+1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
+2. c4 { Das Damengambit: c4 greift d5 an, kein echtes Opfer. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] }
+2... dxc4 { Angenommen: Schwarz gibt das Zentrum auf. }
+3. e4 { Nimm das Zentrum, der Bauer c4 läuft nicht weg. [%csl Gd4,Ge4] [%hint Besetze das Zentrum mit dem e-Bauern.] }
+3... c5 { Schwarz greift d4 an. Droht: cxd4. [%cal Rc5d4] }
+4. d5 { Raum mit Tempo. [%hint Zieh am c-Bauern vorbei.] }
+4... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
+5. Nc3 { Du deckst e4 und d5. [%cal Gc3e4] }
+5... e6 { Schwarz greift deine Spitze d5 an. Droht: exd5. [%cal Re6d5] }
+6. Bxc4 { Du holst den Bauern zurück und stützt d5. [%cal Gc4d5] }
+6... exd5 { Schwarz tauscht. Droht: dxc4. [%cal Rd5c4] }
+7. exd5 { Du nimmst und hast einen Freibauern. [%csl Gd5] [%hint Nimm auf d5 mit dem Bauern.] }
+7... Bd6 { Schwarz blockiert den Freibauern. Droht: 0-0. }
+8. Qe2+ { Schach: Die Dame zwingt zum Tausch oder ...Kf8. [%hint Gib mit der Dame Schach.] }
+8... Qe7 { Schwarz blockt mit der Dame. Jetzt hängt d6. Droht: a6. [%cal Ra7a6] }
+9. Nb5 { Greift den Ld6 an. [%cal Gb5d6] [%hint Greif den Läufer mit dem Springer an.] }
+9... Kd8 { Der König deckt die Dame und verliert die Rochade. Droht: a6. [%cal Ra7a6] }
+10. Qxe7+ { Du tauschst die Damen und behältst den Druck auf d6. [%cal Gb5d6] }
+10... Kxe7 { Schwarz nimmt mit dem König zurück. }
+11. Nf3 { Sxd6 folgt, der Bauer d5 ist stark. [%cal Gb5d6] [%hint Entwickle den Königsspringer.] }
+*

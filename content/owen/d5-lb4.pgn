@@ -1,4 +1,19 @@
 [Event "Owen's Defense: 3.d5 e6 4.c4 Lb4+: Angriff auf die Spitze"]
 [Result "*"]
 
-1. e4 { Zentrum besetzen, Weiß beginnt. } 1... b6 { Der Läufer c8 bekommt die lange Diagonale. [%cal Gb6b7] [%hint Bereite den Läufer auf der langen Diagonale vor.] } 2. d4 { Schwarz fianchettiert früh, Weiß nimmt die Mitte. } 2... Bb7 { Lb7 drückt auf e4 und g2. [%cal Gb7e4] [%hint Richte den Läufer auf e4.] } 3. d5 { Weiß nimmt viel Raum und sperrt deinen Lb7 teilweise ein. [%csl Re6] } 3... e6 { Du greifst die weit vorgerückte Spitze d5 an. [%cal Ge6d5] [%hint Fordere den vorgeschobenen Bauern heraus.] } 4. c4 { Der Läufer auf b7 greift e4 an. Droht: Sc3. } 4... Bb4+ { Das Schach kommt, bevor Weiß sich ordnet. [%cal Gb4e1] [%hint Störe den König mit einem Figurenangriff.] } ( 4... exd5 ) 5. Bd2 { Schwarz gibt Schach und bietet den Tausch an. Droht: Lxb4. } 5... Qe7 { Die Dame deckt Lb4 und e6 gleichzeitig. [%cal Ge7b4,Ge7e6] [%hint Sichere deinen Läufer und den Bauern zugleich.] } 6. Ne2 { Schwarz stellt die Dame nach e7 gegen e4. Droht: Sbc3. } 6... exd5 { Du schlägst den Bauern und öffnest die e-Linie. [%cal Ge7e4] [%hint Löse die Spannung zu deinen Gunsten.] } 7. exd5 { Weiß tauscht. Droht: Sc3. } 7... Nf6 { Der Springer greift d5 an und bereitet die Rochade vor. [%cal Gf6d5] [%hint Entwickle gegen den vorgerückten Bauern.] } *
+1. e4 { Zentrum besetzen, Weiß beginnt. }
+1... b6 { Der Läufer c8 bekommt die lange Diagonale. [%cal Gb6b7] [%hint Bereite den Läufer auf der langen Diagonale vor.] }
+2. d4 { Weiß nimmt die volle Mitte. Du greifst e4 von der Seite an. }
+2... Bb7 { Lb7 drückt auf e4 und g2. [%cal Gb7e4] [%hint Richte den Läufer auf e4.] }
+3. d5 { Weiß nimmt viel Raum und sperrt deinen Lb7 teilweise ein. [%csl Re6] }
+3... e6 { Du greifst die weit vorgerückte Spitze d5 an. [%cal Ge6d5] [%hint Fordere den vorgeschobenen Bauern heraus.] }
+4. c4 { Weiß stützt d5. }
+4... Bb4+ { Das Schach kommt, bevor Weiß sich ordnet. [%cal Gb4e1] [%hint Störe den König mit einem Figurenangriff.] }
+( 4... exd5 )
+5. Bd2 { Weiß blockt und greift den Läufer an. Droht: Lxb4. [%cal Rd2b4] }
+5... Qe7 { Die Dame deckt Lb4 und e6 gleichzeitig. [%cal Ge7b4,Ge7e6] [%hint Sichere deinen Läufer und den Bauern zugleich.] }
+6. Ne2 { Weiß stützt den Ld2, sperrt aber den Lf1 ein. }
+6... exd5 { Du schlägst den Bauern und öffnest die e-Linie. [%cal Ge7e4] [%hint Löse die Spannung zu deinen Gunsten.] }
+7. exd5 { Weiß nimmt zurück und sperrt deinen Lb7 aus. }
+7... Nf6 { Der Springer greift d5 an und bereitet die Rochade vor. [%cal Gf6d5] [%hint Entwickle gegen den vorgerückten Bauern.] }
+*

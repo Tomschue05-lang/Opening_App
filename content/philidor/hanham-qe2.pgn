@@ -1,23 +1,23 @@
 [Event "Philidor: 5.Lc4 Le7 6.0-0 0-0 7.De2 c6"]
 [Result "*"]
 
-1. e4 { Weiß besetzt die Mitte. }
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
 1... e5 { Besetzt e5. [%cal Ge7e5] [%hint Besetze das Zentrum mit einem Bauern.] }
-2. Nf3 { Schwarz spiegelt, Weiß entwickelt. Droht: Sxe5. }
+2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
 2... d6 { Stützt e5. [%cal Gd7d6] [%hint Stütze e5 und öffne den Läufer.] }
-3. d4 { Philidor: Schwarz deckt e5 mit ...d6. Droht: dxe5. }
+3. d4 { Weiß greift e5 an. Droht: dxe5. [%cal Rd4e5] }
 3... Nf6 { Dieselbe Struktur aus anderer Reihenfolge. Droht: exd4. [%cal Gg8f6] [%hint Greif e4 an.] }
-4. Nc3 { Schwarz greift e4 an, Weiß entwickelt. Droht: dxe5. }
+4. Nc3 { Weiß deckt e4. Droht: dxe5 mit Damentausch. [%cal Rd4e5] }
 4... Nbd7 { Schwarz bringt den Springer. [%cal Gb8d7] [%hint Stütze e5 mit dem Springer.] }
-5. Bc4 { Schwarz stützt e5, Weiß zielt auf f7. Droht: Sg5. }
+5. Bc4 { Weiß schaut nach f7. Droht: Sg5. [%cal Rf3g5] }
 5... Be7 { Weiß entwickelt gegen f7. [%cal Gf8e7] [%hint Entwickle den Läufer, er deckt e5.] }
-6. O-O { Schwarz stellt den Läufer, Weiß rochiert. Droht: Lxf7+. }
+6. O-O { Weiß ist sicher. }
 6... O-O { Beide rochieren. [%cal Ge8g8] [%hint Bring den König in Sicherheit.] }
-7. Qe2 { Weiß stellt die Dame. }
+7. Qe2 { Weiß deckt e4 und schaut auf die e-Linie. }
 7... c6 { Stützt d5 und e5. [%cal Gc7c6] [%hint Stütze d5 mit einem Bauern.] }
-8. a4 { Schwarz plant ...b5. }
+8. a4 { Weiß verhindert b5. }
 8... Qc7 { Die Dame stützt e5. [%cal Gd8c7] [%hint Stütze e5 mit der Dame.] }
-9. Re1 { Schwarz stellt die Dame. }
+9. Re1 { Weiß deckt e4. Lass f7 nicht allein, sonst folgt Lxf7+. }
 9... h6 { Du nimmst Weiß das Feld g5, sonst wird f7 schwach. [%cal Gh6g5] [%hint Verhindere Sg5 gegen f7.] }
 ( 9... Re8? { Der Turm lässt f7 allein: Lxf7+ und Sg5+ folgt. [%cal Rc4f7,Rf3g5] } )
 10. Ba2 { Weiß bringt den Läufer in Sicherheit und schaut weiter nach f7. }

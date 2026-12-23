@@ -2,4 +2,46 @@
 [Site "Opening-Trainer"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] } ( 1... e5 ) ( 1... e6 ) ( 1... c6 ) ( 1... c5 ) 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] } ( 2... e5 ) ( 2... Nd7 ) ( 2... c6 ) 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] } ( 3... e5 ) ( 3... Nbd7 ) ( 3... e6 ) 4. f4 { Weiß zieht den Bauern nach f4 und kontrolliert e5. } 4... Bg7 { Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] } 5. Nf3 { Weiß entwickelt den Springer nach f3. } 5... O-O { König in Sicherheit. [%hint Bring den König in Sicherheit.] } ( 5... c5 ) 6. Be2 { Weiß entwickelt den Läufer nach e2. } 6... c5 { Der Hebel gegen d4. [%cal Gc5d4] [%hint Greif d4 mit einem Bauern an.] } ( 6... Na6 ) 7. d5 { Weiß weicht aus und gewinnt Raum. } 7... e6 { Der zweite Hebel greift d5 an. [%cal Ge6d5] [%hint Ein Bauer, der d5 angreift.] } ( 7... a6 { Spielbar, der Zentrumshebel ist besser. } ) ( 7... b5 $6 { Benko-Opfer, riskanter. } ) 8. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: dxe6. } 8... exd5 { Öffnet die e-Linie. [%cal Gf8e8] [%hint Öffne die e-Linie.] } 9. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. } 9... Re8 { Der Turm drückt auf den Le2. [%cal Ge8e2] [%hint Ein Turm auf die offene Linie.] } ( 9... Na6 ) 10. Bc4 { Weiß zieht den Läufer nach c4. Droht: Ld3. } 10... Na6 { Über c7 nach b5. [%cal Ga6c7] [%hint Der letzte Springer geht an den Rand, um über c7 weiterzuziehen.] } ( 10... Bd7 ) ( 10... a6 ) ( 10... Re7 ) 11. h3 { Weiß zieht den Bauern nach h3. } 11... Bd7 { Bereitet ...b5 vor. [%cal Gb7b5] [%hint Ein Läuferzug, der ...b5 vorbereitet.] } ( 11... Nc7 ) ( 11... Bf5 ) ( 11... Rb8 ) *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+( 1... e5 )
+( 1... e6 )
+( 1... c6 )
+( 1... c5 )
+2. d4 { Weiß nimmt die volle Mitte. }
+2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
+( 2... e5 )
+( 2... Nd7 )
+( 2... c6 )
+3. Nc3 { Weiß deckt e4. }
+3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] }
+( 3... e5 )
+( 3... Nbd7 )
+( 3... e6 )
+4. f4 { Weiß zieht den Bauern nach f4 und kontrolliert e5. }
+4... Bg7 { Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] }
+5. Nf3 { Weiß entwickelt. Droht: e5. [%cal Re4e5] }
+5... O-O { König in Sicherheit. [%hint Bring den König in Sicherheit.] }
+( 5... c5 )
+6. Be2 { Weiß macht die Rochade frei. }
+6... c5 { Der Hebel gegen d4. [%cal Gc5d4] [%hint Greif d4 mit einem Bauern an.] }
+( 6... Na6 )
+7. d5 { Weiß weicht aus und gewinnt Raum. }
+7... e6 { Der zweite Hebel greift d5 an. [%cal Ge6d5] [%hint Ein Bauer, der d5 angreift.] }
+( 7... a6 { Spielbar, der Zentrumshebel ist besser. } )
+( 7... b5?! { Benko-Opfer, riskanter. } )
+8. O-O { Weiß ist sicher. }
+8... exd5 { Öffnet die e-Linie. [%cal Gf8e8] [%hint Öffne die e-Linie.] }
+9. exd5 { Weiß nimmt zurück. Besser wäre e5. }
+9... Re8 { Der Turm drückt auf den Le2. [%cal Ge8e2] [%hint Ein Turm auf die offene Linie.] }
+( 9... Na6 )
+10. Bc4 { Weiß stützt d5. }
+10... Na6 { Über c7 nach b5. [%cal Ga6c7] [%hint Der letzte Springer geht an den Rand, um über c7 weiterzuziehen.] }
+( 10... Bd7 )
+( 10... a6 )
+( 10... Re7 )
+11. h3 { Weiß nimmt dir Lg4. }
+11... Bd7 { Bereitet ...b5 vor. [%cal Gb7b5] [%hint Ein Läuferzug, der ...b5 vorbereitet.] }
+( 11... Nc7 )
+( 11... Bf5 )
+( 11... Rb8 ) *

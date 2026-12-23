@@ -1,4 +1,20 @@
 [Event "Petrov's Defense: 3...Lc5 4.d4 Lb6 (Falle)"]
 [Result "*"]
 
-1. e4 { Du besetzt das Zentrum und befreist den Lf1. [%hint Beginne mit dem Königsbauern.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nf3 { Entwickelt mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle mit Druck auf das Zentrum.] } 2... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. } 3. Nxe5 { Du holst den Bauern und schaust auf d7 und f7. [%cal Ge5f7] [%hint Nimm den freien Bauern.] } 3... Bc5 { Schwarz zielt auf f2, statt den Bauern zurückzuholen. [%cal Rc5f2] } 4. d4 { Jagt den Läufer und sperrt seinen Weg nach f2. [%cal Gd4c5] [%hint Stoß in der Mitte mit Tempo vor.] } ( 4. d3 $2 { Zu zahm: ...0-0 und ...d5 bringen Schwarz zurück ins Spiel. } ) 4... Bb6 { Schwarz zieht den Läufer nach b6. Droht: 0-0. } 5. Nc3 { Der Springer deckt den e4-Bauern. [%cal Gc3e4] [%hint Deck deinen Bauern mit einer Figur.] } 5... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: d5. } 6. Be3 { Gibt deinem Bauern d4 eine zweite Stütze. [%cal Ge3d4] [%hint Verstärk deinen Bauern in der Mitte.] } 6... Ba5 { Schwarz zieht den Läufer nach a5 und fesselt den Springer c3. Droht: Sxe4. } 7. Bd3 { Deckt e4 und zielt später nach h7. [%cal Gd3e4] [%hint Entwickle den Königsläufer zum Schutz.] } 7... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und kontrolliert e4. Droht: dxe4. } 8. exd5 { Ein zweiter Bauer fällt, und der Ld3 bekommt Sicht. [%cal Gd3h7] [%hint Nimm den angebotenen Bauern.] } *
+1. e4 { Du besetzt das Zentrum und befreist den Lf1. [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nf3 { Entwickelt mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle mit Druck auf das Zentrum.] }
+2... Nf6 { Petrow: Schwarz deckt e5 nicht, sondern greift e4 an. }
+3. Nxe5 { Du holst den Bauern und schaust auf d7 und f7. [%cal Ge5f7] [%hint Nimm den freien Bauern.] }
+3... Bc5 { Schwarz zielt auf f2, statt den Bauern zurückzuholen. [%cal Rc5f2] }
+4. d4 { Jagt den Läufer und sperrt seinen Weg nach f2. [%cal Gd4c5] [%hint Stoß in der Mitte mit Tempo vor.] }
+( 4. d3? { Zu zahm: ...0-0 und ...d5 bringen Schwarz zurück ins Spiel. } )
+4... Bb6 { Der Läufer weicht aus. Droht: d6. [%cal Rd7d6] }
+5. Nc3 { Der Springer deckt den e4-Bauern. [%cal Gc3e4] [%hint Deck deinen Bauern mit einer Figur.] }
+5... O-O { Schwarz ist sicher. }
+6. Be3 { Gibt deinem Bauern d4 eine zweite Stütze. [%cal Ge3d4] [%hint Verstärk deinen Bauern in der Mitte.] }
+6... Ba5 { Schwarz fesselt den Sc3. Droht: d6. [%cal Rd7d6] }
+7. Bd3 { Deckt e4 und zielt später nach h7. [%cal Gd3e4] [%hint Entwickle den Königsläufer zum Schutz.] }
+7... d5 { Schwarz greift e4 an. Droht: dxe4. [%cal Rd5e4] }
+8. exd5 { Ein zweiter Bauer fällt, und der Ld3 bekommt Sicht. [%cal Gd3h7] [%hint Nimm den angebotenen Bauern.] }
+*

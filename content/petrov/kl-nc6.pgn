@@ -1,4 +1,30 @@
 [Event "Petrov: 5.d4 d5 6.Ld3 Sc6"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. } 1... e5 { Spiegelt Weiß im Zentrum. [%cal Ge5e4] [%hint Spiegle Weiß im Zentrum.] } 2. Nf3 { Schwarz spiegelt, Weiß greift e5 an. Droht: Sxe5. } 2... Nf6 { Petrov: Du greifst e4 an, statt e5 zu decken. [%cal Gf6e4] [%hint Greif e4 an, statt e5 zu decken.] } 3. Nxe5 { Petrov: Schwarz greift e4 an, Weiß holt e5. Droht: Lc4. } 3... d6 { Vertreibt den Springer, erst dann holst du e4. [%cal Gd6e5] [%hint Vertreib den Springer, bevor du e4 holst.] } 4. Nf3 { Weiß entwickelt. Droht: Sc3. } 4... Nxe4 { Jetzt nimmst du den Bauern zurück. [%cal Gf6e4] [%hint Hol den Bauern zurück.] } 5. d4 { Weiß nimmt die Mitte. } 5... d5 { Stützt den Springer und holt dir ein Zentrum. [%hint Stütze den Springer mit einem Zentrumsbauern.] } 6. Bd3 { Weiß entwickelt. } 6... Nc6 { Entwickelt mit Druck auf d4. [%cal Gc6d4] [%hint Entwickle mit Druck auf d4.] } 7. O-O { Schwarz entwickelt, Weiß rochiert. Droht: c4. } 7... Be7 { Macht Platz zum Rochieren. [%hint Mach Platz zum Rochieren.] } 8. c4 { Schwarz stellt den Läufer. Droht: cxd5. } 8... Nb4 { Greift den Ld3 an. [%cal Gb4d3] [%hint Greif den Läufer an.] } 9. Be2 { Schwarz springt nach b4. } 9... O-O { Der König ist sicher. [%hint Bring den König in Sicherheit.] } 10. Nc3 { Schwarz rochiert. } 10... Bf5 { Tauscht den starken Ld3. [%cal Gf5d3] [%hint Tausche den starken Läufer.] } 11. a3 { Schwarz stellt den Läufer. Droht: axb4. } 11... Nxc3 { Weiß tauscht. Droht: Sxe2+. [%hint Tausche den Springer.] } 12. bxc3 { Weiß nimmt zurück. Droht: axb4. } 12... Nc6 { Schwarz entwickelt. [%hint Zieh den Springer zurück ins Zentrum.] } 13. Re1 { Weiß stellt den Turm. } 13... Re8 { Schwarz stellt den Turm. [%hint Stell den Turm auf die e-Linie.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { Spiegelt Weiß im Zentrum. [%cal Ge5e4] [%hint Spiegle Weiß im Zentrum.] }
+2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
+2... Nf6 { Petrov: Du greifst e4 an, statt e5 zu decken. [%cal Gf6e4] [%hint Greif e4 an, statt e5 zu decken.] }
+3. Nxe5 { Weiß nimmt den Bauern. Spiele erst d6, nie sofort Sxe4. }
+3... d6 { Vertreibt den Springer, erst dann holst du e4. [%cal Gd6e5] [%hint Vertreib den Springer, bevor du e4 holst.] }
+4. Nf3 { Der Springer geht zurück. Jetzt hängt e4. }
+4... Nxe4 { Jetzt nimmst du den Bauern zurück. [%cal Gf6e4] [%hint Hol den Bauern zurück.] }
+5. d4 { Weiß nimmt die Mitte. }
+5... d5 { Stützt den Springer und holt dir ein Zentrum. [%hint Stütze den Springer mit einem Zentrumsbauern.] }
+6. Bd3 { Weiß greift den Se4 an. }
+6... Nc6 { Entwickelt mit Druck auf d4. [%cal Gc6d4] [%hint Entwickle mit Druck auf d4.] }
+7. O-O { Weiß ist sicher. }
+7... Be7 { Macht Platz zum Rochieren. [%hint Mach Platz zum Rochieren.] }
+8. c4 { Weiß greift d5 an. Droht: cxd5. [%cal Rc4d5] }
+8... Nb4 { Greift den Ld3 an. [%cal Gb4d3] [%hint Greif den Läufer an.] }
+9. Be2 { Weiß behält den Läufer. }
+9... O-O { Der König ist sicher. [%hint Bring den König in Sicherheit.] }
+10. Nc3 { Weiß greift den Se4 und d5 an. }
+10... Bf5 { Tauscht den starken Ld3. [%cal Gf5d3] [%hint Tausche den starken Läufer.] }
+11. a3 { Weiß jagt den Sb4. Droht: axb4. [%cal Ra3b4] }
+11... Nxc3 { Zwischenzug! Du tauschst zuerst. Droht: Sxd1. [%cal Gc3d1] }
+12. bxc3 { Weiß nimmt zurück und greift den Sb4 an. Droht: cxb4. [%cal Rc3b4] }
+12... Nc6 { Der Springer kehrt zurück und schaut auf d4. [%cal Gc6d4] }
+13. Re1 { Weiß besetzt die e-Linie. }
+13... Re8 { Du stellst dich auf der e-Linie entgegen. [%cal Ge8e1] }
+*

@@ -1,4 +1,26 @@
 [Event "Ponziani Opening: 4.d4 Sxe4 5.d5 Lc5: scharfes Gambit"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Mit diesem Bauern beanspruchst du d4 und f4. [%cal Ge5d4] [%hint Halte in der Mitte symmetrisch dagegen.] } 2. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. } 2... Nc6 { Du deckst e5 und bringst die erste Figur heraus. [%cal Gc6e5] [%hint Verteidige den Bauern mit einer Figur.] } 3. c3 { Weiß zieht den Bauern nach c3 und kontrolliert d4. Droht: Lb5. } 3... Nf6 { Du greifst e4 an, bevor d4 kommt. [%cal Gf6e4] [%hint Nutze, dass c3 den Damenspringer blockiert.] } ( 3... Bc5 $2 { Mit d4 jagt Weiß den Läufer und gewinnt das Zentrum. } ) 4. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. Droht: dxe5. } 4... Nxe4 { Du gewinnst den Bauern und nistest dich zentral ein. [%cal Ge4f2] [%hint Nimm, was in der Mitte ungedeckt steht.] } 5. d5 { Weiß stellt einen Bauern ins Zentrum nach d5 und greift den Springer c6 an. Droht: dxc6. } 5... Bc5 { Du lässt den Springer stehen und zielst auf f2. [%cal Gc5f2] [%hint Antworte mit Gegenangriff statt Rückzug.] } ( 5... Ne7 ) 6. dxc6 { Weiß schlägt den Springer auf c6 und tauscht ab. Droht: cxd7+. } 6... Bxf2+ { Das Zwischenschach lockt den König nach vorne. [%hint Gib vor dem Zurückschlagen noch ein Schach.] } 7. Ke2 { Weiß zieht den König nach e2. Droht: Dd5. } 7... Bb6 { Der Läufer zieht sich zurück und bleibt aktiv. [%cal Gb6f2] [%hint Bring den angegriffenen Läufer in Sicherheit.] } 8. Qd5 { Weiß stellt die Dame nach d5 und greift den Springer e4 an. Droht: Dxe4. } 8... Nf2 { Dein angegriffener Springer flieht nach vorn und attackiert Th1. [%cal Gf2h1] [%hint Spring in das weiße Lager hinein.] } 9. cxb7 { Weiß schlägt den Bauern auf b7 und tauscht ab. Droht: bxa8=D. } 9... Bxb7 { Der Läufer schlägt und greift die Dame an. [%cal Gb7d5] [%hint Schlag zurück und gewinne dabei Zeit.] } 10. Qxb7 { Weiß schlägt den Läufer auf b7 und gewinnt Material. Droht: Tg1. } 10... Nxh1 { Du sammelst den Turm in der Ecke ein. [%hint Hol dir die große Beute.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { Mit diesem Bauern beanspruchst du d4 und f4. [%cal Ge5d4] [%hint Halte in der Mitte symmetrisch dagegen.] }
+2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5 und bringst die erste Figur heraus. [%cal Gc6e5] [%hint Verteidige den Bauern mit einer Figur.] }
+3. c3 { Weiß bereitet d4 vor. Droht: d4. [%cal Rd2d4] }
+3... Nf6 { Du greifst e4 an, bevor d4 kommt. [%cal Gf6e4] [%hint Nutze, dass c3 den Damenspringer blockiert.] }
+( 3... Bc5? { Mit d4 jagt Weiß den Läufer und gewinnt das Zentrum. } )
+4. d4 { Weiß greift e5 an. Droht: dxe5. [%cal Rd4e5] }
+4... Nxe4 { Du gewinnst den Bauern und nistest dich zentral ein. [%cal Ge4f2] [%hint Nimm, was in der Mitte ungedeckt steht.] }
+5. d5 { Weiß jagt den Springer. Ignoriere es: Lc5 greift f2 an. Droht: dxc6. [%cal Rd5c6] }
+5... Bc5 { Du lässt den Springer stehen und zielst auf f2. [%cal Gc5f2] [%hint Antworte mit Gegenangriff statt Rückzug.] }
+( 5... Ne7 )
+6. dxc6 { Weiß nimmt die Figur. Du holst dir f2. Droht: Dd5. [%cal Rd1d5] }
+6... Bxf2+ { Das Zwischenschach lockt den König nach vorne. [%hint Gib vor dem Zurückschlagen noch ein Schach.] }
+7. Ke2 { Der König verliert die Rochade. Droht: Dd5. [%cal Rd1d5] }
+7... Bb6 { Der Läufer zieht sich zurück und bleibt aktiv. [%cal Gb6f2] [%hint Bring den angegriffenen Läufer in Sicherheit.] }
+8. Qd5 { Weiß greift Se4 und f7 an. Droht: Dxf7#. [%cal Rd5f7] }
+8... Nf2 { Dein angegriffener Springer flieht nach vorn und attackiert Th1. [%cal Gf2h1] [%hint Spring in das weiße Lager hinein.] }
+9. cxb7 { Weiß greift Lc8 und Ta8 an. Droht: bxa8=D. [%cal Rb7a8] }
+9... Bxb7 { Der Läufer schlägt und greift die Dame an. [%cal Gb7d5] [%hint Schlag zurück und gewinne dabei Zeit.] }
+10. Qxb7 { Weiß nimmt den Läufer, du nimmst den Turm. Droht: Dxa8. [%cal Rb7a8] }
+10... Nxh1 { Du sammelst den Turm in der Ecke ein. [%hint Hol dir die große Beute.] }
+*

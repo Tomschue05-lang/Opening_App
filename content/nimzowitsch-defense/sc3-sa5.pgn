@@ -1,4 +1,20 @@
 [Event "Nimzowitsch Defense: 3.Sc3 e5: mit ...Le7 und ...Sa5"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum. } 1... Nc6 { Du greifst d4 an, ohne dich festzulegen. [%cal Gc6d4] [%hint Entwickle den Springer und greif das Zentrum an.] } 2. Nf3 { Weiß entwickelt. Droht: d4. } 2... d6 { Stützt e5 und macht den Läufer c8 frei. [%cal Gd6e5] [%hint Stütze e5 mit einem Bauern.] } 3. Nc3 { Weiß deckt e4 und entwickelt sich. [%cal Rc3e4] } 3... e5 { Du besetzt das Zentrum und befreist die Dame. [%cal Ge5d4] [%hint Halte mit dem e-Bauern dagegen.] } ( 3... Bg4 ) 4. Bc4 { Schwarz bereitet ...e5, Weiß entwickelt. } 4... Be7 { Der Läufer bereitet die Rochade vor. [%cal Ge7g5] [%hint Entwickle den Königsläufer bescheiden.] } ( 4... Bg4 ) 5. d3 { Schwarz bleibt solide. } 5... Nf6 { Der Springer greift e4 an. [%cal Gf6e4] [%hint Bring den zweiten Springer in Stellung.] } 6. h3 { Schwarz entwickelt. } 6... O-O { Der König ist sicher, der Turm kommt ins Spiel. [%cal Gf8e8] [%hint Schaff jetzt den König aus der Mitte.] } 7. O-O { Beide rochieren. } 7... Na5 { Du greifst den starken Lc4 an. [%cal Ga5c4] [%hint Jage den weißen Läufer mit einem Springer.] } *
+1. e4 { Weiß nimmt das Zentrum. }
+1... Nc6 { Du greifst d4 an, ohne dich festzulegen. [%cal Gc6d4] [%hint Entwickle den Springer und greif das Zentrum an.] }
+2. Nf3 { Weiß entwickelt und bereitet d4 vor. }
+2... d6 { Stützt e5 und macht den Läufer c8 frei. [%cal Gd6e5] [%hint Stütze e5 mit einem Bauern.] }
+3. Nc3 { Weiß deckt e4 und entwickelt sich. [%cal Rc3e4] }
+3... e5 { Du besetzt das Zentrum und befreist die Dame. [%cal Ge5d4] [%hint Halte mit dem e-Bauern dagegen.] }
+( 3... Bg4 )
+4. Bc4 { Weiß schaut nach f7. }
+4... Be7 { Der Läufer bereitet die Rochade vor. [%cal Ge7g5] [%hint Entwickle den Königsläufer bescheiden.] }
+( 4... Bg4 )
+5. d3 { Weiß stützt e4. }
+5... Nf6 { Der Springer greift e4 an. [%cal Gf6e4] [%hint Bring den zweiten Springer in Stellung.] }
+6. h3 { Weiß nimmt dir Lg4. }
+6... O-O { Der König ist sicher, der Turm kommt ins Spiel. [%cal Gf8e8] [%hint Schaff jetzt den König aus der Mitte.] }
+7. O-O { Weiß ist sicher. Sa5 holt jetzt den Lc4. }
+7... Na5 { Du greifst den starken Lc4 an. [%cal Ga5c4] [%hint Jage den weißen Läufer mit einem Springer.] }
+*

@@ -1,4 +1,28 @@
 [Event "Queen's Gambit Declined: 8.Ld3 Lb7 9.0-0"]
 [Result "*"]
 
-1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und kontrolliert e4. [%hint Besetze das Zentrum mit einem Bauern.] } 2. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. } 2... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. [%hint Stütze d5 und öffne den Läufer.] } 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... Nf6 { Schwarz entwickelt den Springer nach f6. [%hint Entwickle den Springer, er deckt d5.] } 4. Bg5 { Weiß entwickelt den Läufer nach g5. } 4... Be7 { Schwarz entwickelt den Läufer nach e7. [%hint Entwickle den Läufer.] } 5. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. } 5... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. [%hint Bring den König in Sicherheit.] } 6. Nf3 { Weiß entwickelt den Springer nach f3. } 6... h6 { Schwarz zieht den Bauern nach h6 und greift den Läufer g5 an. Droht: hxg5. [%hint Frag den Läufer.] } 7. Bh4 { Weiß zieht den Läufer nach h4. } 7... b6 { Schwarz öffnet mit b6 das Feld für den Läufer (Fianchetto). [%hint Bereite das Fianchetto des Damenläufers vor.] } 8. Bd3 { Weiß entwickelt den Läufer nach d3. } 8... Bb7 { Der Läufer zielt auf die Diagonale a8-h1. [%hint Richte den Läufer auf die lange Diagonale.] } 9. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 9... Nbd7 { Der Springer deckt f6 und e5. [%hint Entwickle den Springer, er deckt f6 und e5.] } 10. Qe2 { Weiß stellt die Dame nach e2. } 10... c5 { Der Gegenschlag im Zentrum. [%hint Hebele im Zentrum.] } 11. Rfd1 { Weiß stellt den Turm nach d1. } 11... Ne4 { Ein Springer tauscht deine Schwäche weg. [%hint Tausche deine Schwäche weg.] } 12. Bg3 { Weiß zieht den Läufer nach g3. } 12... cxd4 { Du öffnest die c-Linie. [%hint Öffne die c-Linie.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... d5 { Du hältst Weiß davon ab, mit e4 das ganze Zentrum zu nehmen, und öffnest dem Lc8 den Weg. [%hint Besetze das Zentrum mit einem Bauern.] }
+2. c4 { Damengambit: Weiß greift d5 an. }
+2... e6 { Du stützt d5. [%cal Ge6d5] }
+3. Nc3 { Weiß greift d5 noch einmal an. }
+3... Nf6 { Du deckst d5. [%cal Gf6d5] }
+4. Bg5 { Weiß fesselt den Sf6. }
+4... Be7 { Du löst die Fesselung. [%cal Ge7g5] }
+5. e3 { Weiß öffnet dem Lf1 den Weg. }
+5... O-O { Dein König ist sicher. [%cal Gh7h6] }
+6. Nf3 { Weiß entwickelt und kontrolliert e5. }
+6... h6 { Du fragst den Läufer. Droht: hxg5. [%cal Gh6g5] }
+7. Bh4 { Weiß hält die Fesselung. }
+7... b6 { Tartakower: Dein Problemläufer geht nach b7. [%cal Gc8b7] }
+8. Bd3 { Weiß schaut nach h7. }
+8... Bb7 { Der Läufer zielt auf die Diagonale a8-h1. [%hint Richte den Läufer auf die lange Diagonale.] }
+9. O-O { Weiß ist sicher. }
+9... Nbd7 { Der Springer deckt f6 und e5. [%hint Entwickle den Springer, er deckt f6 und e5.] }
+10. Qe2 { Weiß verbindet die Türme. }
+10... c5 { Der Gegenschlag im Zentrum. [%hint Hebele im Zentrum.] }
+11. Rfd1 { Weiß stützt d4. }
+11... Ne4 { Ein Springer tauscht deine Schwäche weg. [%hint Tausche deine Schwäche weg.] }
+12. Bg3 { Weiß weicht dem Tausch aus. }
+12... cxd4 { Du öffnest die c-Linie. [%hint Öffne die c-Linie.] }
+*

@@ -1,4 +1,28 @@
 [Event "Petrov: 5.d4 d5 6.Ld3 Le7"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. } 1... e5 { Spiegelt Weiß im Zentrum. [%cal Ge5e4] [%hint Spiegle Weiß im Zentrum.] } 2. Nf3 { Schwarz spiegelt, Weiß greift e5 an. Droht: Sxe5. } 2... Nf6 { Petrov: Du greifst e4 an, statt e5 zu decken. [%cal Gf6e4] [%hint Greif e4 an, statt e5 zu decken.] } 3. Nxe5 { Petrov: Schwarz greift e4 an, Weiß holt e5. Droht: Lc4. } 3... d6 { Schwarz holt e5, Weiß schlägt d6. Droht: dxe5. [%hint Vertreib den Springer, bevor du e4 holst.] } 4. Nf3 { Weiß entwickelt. Droht: Sc3. } 4... Nxe4 { Schwarz holt e4. [%hint Hol den Bauern zurück.] } 5. d4 { Weiß nimmt die Mitte. } 5... d5 { Weiß schiebt vor. [%hint Stütze den Springer mit einem Zentrumsbauern.] } 6. Bd3 { Weiß entwickelt. } 6... Be7 { Entwickelt und bereitet das Rochieren vor. [%hint Entwickle den Läufer, die Rochade naht.] } 7. O-O { Schwarz rochiert. } 7... Bg4 { Fesselt den Sf3 und macht ...f5 möglich. [%cal Gg4f3] [%hint Fessle den Springer, ein Bauernvorstoß folgt.] } 8. Re1 { Schwarz fesselt, Weiß nimmt die e-Linie. Droht: c4. } 8... Nc6 { Druck auf d4. [%cal Gc6d4] [%hint Setz d4 unter Druck.] } 9. c3 { Schwarz entwickelt. } 9... f5 { Der Springer e4 bleibt gestützt. [%cal Gf5e4] [%hint Stütze den Springer mit einem Bauern.] } 10. Qb3 { Schwarz stützt e4, Weiß drückt auf b7. Droht: Dxb7. } 10... O-O { Schwarz rochiert. Droht: Lxf3. [%hint Bring den König in Sicherheit.] } 11. Nbd2 { Weiß entwickelt. Droht: Sxe4. } 11... Na5 { Schwarz bringt den Springer nach a5. Droht: Sxb3. [%hint Aktiviere den Springer über den Rand.] } 12. Qc2 { Weiß deckt. Droht: Se5. } 12... Nc6 { Schwarz entwickelt. [%hint Zieh den Springer zurück ins Zentrum.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { Spiegelt Weiß im Zentrum. [%cal Ge5e4] [%hint Spiegle Weiß im Zentrum.] }
+2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
+2... Nf6 { Petrov: Du greifst e4 an, statt e5 zu decken. [%cal Gf6e4] [%hint Greif e4 an, statt e5 zu decken.] }
+3. Nxe5 { Weiß nimmt den Bauern. Spiele erst d6, nie sofort Sxe4. }
+3... d6 { Schwarz holt e5, Weiß schlägt d6. Droht: dxe5. [%hint Vertreib den Springer, bevor du e4 holst.] }
+4. Nf3 { Der Springer geht zurück. Jetzt hängt e4. }
+4... Nxe4 { Erst jetzt holst du den Bauern zurück. }
+5. d4 { Weiß nimmt die Mitte. }
+5... d5 { Du stützt den starken Se4. [%cal Gd5e4] }
+6. Bd3 { Weiß greift den Se4 an. }
+6... Be7 { Entwickelt und bereitet das Rochieren vor. [%hint Entwickle den Läufer, die Rochade naht.] }
+7. O-O { Weiß ist sicher. }
+7... Bg4 { Fesselt den Sf3 und macht ...f5 möglich. [%cal Gg4f3] [%hint Fessle den Springer, ein Bauernvorstoß folgt.] }
+8. Re1 { Weiß greift den Se4 an. Droht: Lxe4. [%cal Rd3e4] }
+8... Nc6 { Druck auf d4. [%cal Gc6d4] [%hint Setz d4 unter Druck.] }
+9. c3 { Weiß stützt d4. }
+9... f5 { Der Springer e4 bleibt gestützt. [%cal Gf5e4] [%hint Stütze den Springer mit einem Bauern.] }
+10. Qb3 { Weiß greift b7 und d5 an. Droht: Dxb7. [%cal Rb3b7] }
+10... O-O { Du lässt b7 stehen: Entwicklung zählt mehr. Droht: Lxf3. [%cal Gg4f3] }
+11. Nbd2 { Weiß entwickelt und greift den Se4 an. }
+11... Na5 { Du jagst die Dame und deckst b7. Droht: Sxb3. [%cal Ga5b3,Ga5b7] }
+12. Qc2 { Die Dame weicht aus. Droht: Se5. [%cal Rf3e5] }
+12... Nc6 { Der Springer kehrt zurück und kontrolliert e5. [%cal Gc6e5] }
+*
