@@ -7,11 +7,11 @@
 2... d6 { Schwarz deckt e5 und öffnet dem Lc8 den Weg. [%cal Rc8g4] }
 3. Bc4 { Der Läufer zielt früh auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer aktiv.] }
 ( 3. d4 )
-3... Bg4 { Schwarz fesselt den Sf3, übersieht aber Lxf7+. }
+3... Bg4 { Schwarz fesselt den Sf3 an die Dame. Die Fesselung kann aber trügen. [%cal Rg4f3] }
 4. Nc3 { Dein Springer kommt ins Spiel und stellt eine Falle auf e5. [%cal Gf3e5] [%hint Entwickle und lass die Fesselung stehen.] }
 ( 4. h3 )
 4... g6 { Ein Fehler: Jetzt kann dein Springer auf e5 schlagen. [%csl Ye5] }
-5. Nxe5 { Dein Springer schlägt Schwarz deine Dame, folgen Lxf7+ und Sd5. [%cal Gc4f7] [%hint Ignoriere die Fesselung und schlag zu.] }
+5. Nxe5 { Dein Springer zieht trotz Fesselung. Nimmt Schwarz deine Dame, folgt Matt mit Lxf7+ und Sd5. [%cal Gc4f7] [%hint Ignoriere die Fesselung und schlag zu.] }
 5... Bxd1 { Schwarz nimmt die Dame und läuft ins Matt. [%csl Yf7] }
 6. Bxf7+ { Schach, der König muss nach e7. [%cal Gf7e8] [%hint Der Läufer kann mit Schach schlagen.] }
 6... Ke7 { Der einzige Zug. Jetzt setzt dein Springer matt. [%cal Gc3d5] }
