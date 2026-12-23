@@ -65,9 +65,9 @@ title = "7...c5: Druck auf e6"
 intro = "Schwarz greift d4 an. Du drückst mit Lc4 und De2 auf e6."
 [variations.summary]
 why = "e6 ist schwach, und der schwarze König steht offen."
-my_ideas = ["Tad1 und Lxf6 [%cal Ga1d1]", "Se5+ springt ins Zentrum [%cal Gf3e5]"]
-opponent_ideas = ["...Td8 und ...Kg8 [%cal Rh8d8]", "...Sxd4 tauscht [%cal Rc6d4]"]
-continuation = "13...Td8 14.Tad1: Schwarz hat eine Figur mehr."
+my_ideas = ["g4 und Thg1 [%cal Gg2g4]", "Se5+ springt ins Zentrum [%cal Gf3e5]"]
+opponent_ideas = ["...Kg8 bringt den König weg [%cal Rf7g8]", "...Sxd4 tauscht [%cal Rc6d4]"]
+continuation = "14.Thg1 Kg8 15.g4: Schwarz hat eine Figur mehr, du greifst an."
 
 [[variations]]
 id = "a-sbd7"
@@ -140,3 +140,51 @@ why = "Die f-Linie und e6 als Ziel geben dir Spiel für die Figur."
 my_ideas = ["0-0 und Tf1-f7 [%cal Ge1g1]", "Dg4 gegen e6 [%cal Gd1g4]"]
 opponent_ideas = ["...Dd4 tauscht die Damen [%cal Rd8d4]", "...Dd7 und ...0-0-0 [%cal Rd8d7]"]
 continuation = "11...Dd4 12.De2: Schwarz hat eine Figur mehr."
+
+[[variations]]
+id = "a-qd5"
+file = "a-qd5.pgn"
+group = "alien"
+title = "7...Dd5? (Falle)"
+intro = "Schwarz stellt die Dame vor den König. Fessle sie."
+[variations.summary]
+why = "Die Dame ist an den König gefesselt und fällt."
+my_ideas = ["0-0 und Te1 [%cal Ge1g1]"]
+opponent_ideas = ["...Sc6 entwickelt [%cal Rb8c6]"]
+continuation = "Dame gegen Läufer: klar gewonnen."
+
+[[variations]]
+id = "z-g6"
+file = "z-g6.pgn"
+group = "ohne"
+title = "5...g6? (Falle)"
+intro = "Schwarz spielt ...g6 und vergisst f7."
+[variations.summary]
+why = "Lc4 und ...Lh6?? erlauben das Opfer auf f7."
+my_ideas = ["Se6+ jagt Dame und König [%cal Gg5e6]"]
+opponent_ideas = ["...Lxg5 tauscht den Angreifer [%cal Rh6g5]"]
+continuation = "8...Lxg5 9.Lxg5: Bauer mehr, klar besser."
+
+[[variations]]
+id = "m-bh5"
+file = "m-bh5.pgn"
+group = "martian"
+title = "8...Lh5?? (Matt)"
+intro = "Schwarz zieht den Läufer falsch. Setz matt."
+[variations.summary]
+why = "Dame und Springer setzen auf g6 matt."
+my_ideas = ["Qxg6 ist matt [%cal Ge5g6]"]
+opponent_ideas = ["...Lf5 wäre richtig gewesen"]
+continuation = "Matt."
+
+[[variations]]
+id = "m-qd6"
+file = "m-qd6.pgn"
+group = "martian"
+title = "7...Dd6?!"
+intro = "Schwarz weicht mit der Dame aus und lässt f8 hängen."
+[variations.summary]
+why = "Du holst den Läufer und behältst den Vorteil."
+my_ideas = ["0-0 und Te1 [%cal Ge1g1]", "Tausch auf g6 [%cal Gd3g6]"]
+opponent_ideas = ["...Sf6 entwickelt [%cal Rg8f6]"]
+continuation = "9...Lh5 10.0-0: Weiß steht besser."

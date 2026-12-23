@@ -1,15 +1,20 @@
-[Event "Alien Gambit: 5...e6 (ohne Opfer)"]
+[Event "Alien Gambit: z-e6"]
 [Result "*"]
 
-1. e4 { [%hint Der Königsbauer zwei Felder.] }
-1... c6 2. d4 { [%hint Besetze das Zentrum mit dem Damenbauern.] }
-2... d5 3. Nc3 { Deckt e4 mit dem Springer. [%hint Decke e4 mit einer Figur.] }
-3... dxe4 4. Nxe4 { [%hint Nimm auf e4 zurück.] }
-4... Nf6 5. Ng5 { Das Alien Gambit: Der Springer zielt auf f7, den schwächsten Punkt. [%cal Gg5f7] [%hint Der Springer springt Richtung f7.] }
-5... e6 { Ohne ...h6 lohnt das Opfer nicht. Spiel normal weiter. }
-6. Bd3 { Läufer Richtung h7. [%cal Gd3h7] [%hint Entwickle den Läufer Richtung h7.] }
-6... h6 7. N5f3 { Jetzt zurück, das Opfer auf f7 klappt hier nicht. [%hint Zieh den Springer zurück.] }
-( 7. Nxf7? { Ohne Lc4+ und Se5+ fehlt der Angriff. } )
-7... c5 8. Ne2 { Deckt d4. [%cal Ge2d4] [%hint Decke d4 mit dem anderen Springer.] }
-8... Bd7 9. O-O { Ausgeglichen, Weiß hat etwas mehr Raum. [%hint Rochiere.] }
-*
+1. e4 { Du besetzt die Mitte. Droht: d4. [%cal Gd2d4] [%hint Beginne mit dem Königsbauern.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Zwei Bauern in der Mitte. [%cal Gd4e5] [%hint Stell den zweiten Bauern ins Zentrum.] }
+2... d5 { Schwarz greift e4 an. Droht: ...dxe4. [%cal Rd5e4] }
+3. Nc3 { Du deckst e4. [%cal Gc3e4] [%hint Decke e4 mit dem Springer.] }
+3... dxe4 { Schwarz tauscht in der Mitte. [%cal Rd5e4] }
+4. Nxe4 { Der Springer steht stark. [%cal Ge4g5] [%hint Schlag zurück.] }
+4... Nf6 { Schwarz greift deinen Springer an. Droht: ...Sxe4. [%cal Rf6e4] }
+5. Ng5 { Statt zu tauschen: Der Springer zielt auf f7 und e6. [%cal Gg5f7] [%hint Zieh den Springer Richtung f7, statt zu tauschen.] }
+5... e6 { Ohne ...h6: Schwarz deckt f7 indirekt und entwickelt. }
+6. Bd3 { Entwickeln, der Läufer zielt auf h7. [%cal Gd3h7] [%hint Entwickle den Läufer, opfere noch nicht.] }
+6... h6 { Jetzt fragt Schwarz den Springer. Droht: ...hxg5. }
+7. N5f3 { Zurück! Ohne offene Linie bringt das Opfer zu wenig. [%cal Gf3e5] [%hint Zieh den Springer zurück.] } ( 7. Nxf7? { Ohne ...h6 und offene Linie ist das Opfer zu wenig. } )
+7... c5 { Schwarz greift d4 an. [%cal Rc5d4] }
+8. Ne2 { Der zweite Springer kommt nach. [%cal Ge2f4] [%hint Entwickle den zweiten Springer.] }
+8... Bd7 { Entwickeln. }
+9. O-O { König sicher. [%cal Gf1e1] [%hint Rochiere.] } *

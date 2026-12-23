@@ -25,6 +25,18 @@ pfeile: [%cal Ge6d8,Ge6f8,Ge6g7] [%csl Ye6]
 text: Martian Gambit: 7.Se6 greift Dame und Läufer f8 an. Nach ...fxe6 steht der König offen.
 ```
 
+## So bestrafst du Fehler
+- **7...Lg4?** 8.Se5+ gewinnt die Figur zurück.
+- **7...Dd5??** 8.Lc4 fesselt die Dame an den König.
+- **5...g6 6.Lc4 Lh6??** 7.Lxf7+! Nimmt der König, folgt Se6+.
+- **Martian 8...Lh5??** 9.Dxh5+ g6 10.Dxg6 matt.
+
+```brett
+züge: 1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Nf6 5.Ng5 h6 6.Nxf7 Kxf7 7.Nf3 Qd5 8.Bc4
+pfeile: [%cal Gc4f7]
+text: Fesselung: Die Dame d5 kann nicht weg.
+```
+
 ## Stärken
 - Schockwert: Kaum ein Caro-Kann-Spieler hat das vorbereitet.
 - Klare Angriffsziele, wenige Varianten zu lernen.

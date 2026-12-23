@@ -1,0 +1,22 @@
+[Event "Alien Gambit: m-bh5"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. Droht: d4. [%cal Gd2d4] [%hint Beginne mit dem Königsbauern.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Zwei Bauern in der Mitte. [%cal Gd4e5] [%hint Stell den zweiten Bauern ins Zentrum.] }
+2... d5 { Schwarz greift e4 an. Droht: ...dxe4. [%cal Rd5e4] }
+3. Nc3 { Du deckst e4. [%cal Gc3e4] [%hint Decke e4 mit dem Springer.] }
+3... dxe4 { Schwarz tauscht in der Mitte. [%cal Rd5e4] }
+4. Nxe4 { Der Springer steht stark. [%cal Ge4g5] [%hint Schlag zurück.] }
+4... Bf5 { Klassisch: Der Läufer greift deinen Springer an. [%cal Rf5e4] }
+5. Ng5 { Der Springer weicht aktiv aus, Richtung e6 und f7. [%cal Gg5f7] [%hint Zieh den Springer nach vorn statt zurück.] }
+5... Bg6 { Schwarz hält den Läufer auf der Diagonale. }
+6. N1f3 { Entwickeln. Droht: Se5. [%cal Gf3e5] [%hint Bring den zweiten Springer.] }
+6... h6 { Schwarz verjagt den Springer. Droht: ...hxg5. }
+7. Ne6 { Martian Gambit: Droht Sxd8 und Sxf8. [%cal Ge6d8,Ge6f8] [%hint Spring auf das Feld, das Dame und Läufer angreift.] }
+7... fxe6 { Schwarz muss nehmen. Die Diagonale zum König ist offen. }
+8. Ne5 { Droht: Sxg6. [%cal Ge5g6] [%hint Spring ins Zentrum und greif den Läufer an.] }
+8... Bh5 { Verliert sofort! Richtig ist ...Lf5 oder ...Lh7. }
+9. Qxh5+ { Die Dame schlägt mit Schach. [%cal Gh5e8] [%hint Du kannst den Läufer mit der Dame nehmen.] }
+9... g6 { Der einzige Zug. }
+10. Qxg6# { Matt! Der Se5 deckt g6. [%cal Ge5g6] [%hint Setze matt.] } *

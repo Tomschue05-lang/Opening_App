@@ -1,0 +1,21 @@
+[Event "Alien Gambit: a-qd5"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. Droht: d4. [%cal Gd2d4] [%hint Beginne mit dem Königsbauern.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Zwei Bauern in der Mitte. [%cal Gd4e5] [%hint Stell den zweiten Bauern ins Zentrum.] }
+2... d5 { Schwarz greift e4 an. Droht: ...dxe4. [%cal Rd5e4] }
+3. Nc3 { Du deckst e4. [%cal Gc3e4] [%hint Decke e4 mit dem Springer.] }
+3... dxe4 { Schwarz tauscht in der Mitte. [%cal Rd5e4] }
+4. Nxe4 { Der Springer steht stark. [%cal Ge4g5] [%hint Schlag zurück.] }
+4... Nf6 { Schwarz greift deinen Springer an. Droht: ...Sxe4. [%cal Rf6e4] }
+5. Ng5 { Statt zu tauschen: Der Springer zielt auf f7 und e6. [%cal Gg5f7] [%hint Zieh den Springer Richtung f7, statt zu tauschen.] }
+5... h6 { Schwarz verjagt den Springer. Droht: ...hxg5. [%cal Rh6g5] }
+6. Nxf7 { Das Opfer: Du holst den König heraus. Droht: Sxh8. [%cal Gf7h8] [%hint Nicht zurückziehen. Schlag auf f7.] }
+6... Kxf7 { Schwarz nimmt. Er hat eine Figur mehr, aber keine Rochade. }
+7. Nf3 { Entwickeln. Droht: Se5+ mit Schach. [%cal Gf3e5] [%hint Entwickle den zweiten Springer Richtung e5.] }
+7... Qd5 { Fehler! Die Dame steht vor dem eigenen König. [%cal Rd5d4] }
+8. Bc4 { Fesselung: Die Dame kann nicht weg, dahinter steht der König. [%cal Gc4f7] [%hint Fessle die Dame an den König.] }
+8... Kg8 { Der König geht zur Seite, die Dame bleibt angegriffen. }
+9. Bxd5+ { Dame gewonnen. [%cal Gd5g8] [%hint Nimm die Dame.] }
+9... cxd5 { Schwarz nimmt nur den Läufer zurück. } *

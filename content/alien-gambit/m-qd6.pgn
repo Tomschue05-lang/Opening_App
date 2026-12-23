@@ -1,0 +1,20 @@
+[Event "Alien Gambit: m-qd6"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. Droht: d4. [%cal Gd2d4] [%hint Beginne mit dem Königsbauern.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Zwei Bauern in der Mitte. [%cal Gd4e5] [%hint Stell den zweiten Bauern ins Zentrum.] }
+2... d5 { Schwarz greift e4 an. Droht: ...dxe4. [%cal Rd5e4] }
+3. Nc3 { Du deckst e4. [%cal Gc3e4] [%hint Decke e4 mit dem Springer.] }
+3... dxe4 { Schwarz tauscht in der Mitte. [%cal Rd5e4] }
+4. Nxe4 { Der Springer steht stark. [%cal Ge4g5] [%hint Schlag zurück.] }
+4... Bf5 { Klassisch: Der Läufer greift deinen Springer an. [%cal Rf5e4] }
+5. Ng5 { Der Springer weicht aktiv aus, Richtung e6 und f7. [%cal Gg5f7] [%hint Zieh den Springer nach vorn statt zurück.] }
+5... Bg6 { Schwarz hält den Läufer auf der Diagonale. }
+6. N1f3 { Entwickeln. Droht: Se5. [%cal Gf3e5] [%hint Bring den zweiten Springer.] }
+6... h6 { Schwarz verjagt den Springer. Droht: ...hxg5. }
+7. Ne6 { Martian Gambit: Droht Sxd8 und Sxf8. [%cal Ge6d8,Ge6f8] [%hint Spring auf das Feld, das Dame und Läufer angreift.] }
+7... Qd6 { Ungenau: Schwarz rettet die Dame, lässt aber f8 hängen. [%cal Rd6e6] }
+8. Nxf8 { Du nimmst den Läufer und stehst besser. [%cal Gf8g6] [%hint Nimm die Figur, die hängt.] }
+8... Kxf8 { Schwarz verliert die Rochade. }
+9. Bd3 { Tausch den starken Läufer und rochiere. [%cal Gd3g6] [%hint Entwickle den Läufer gegen g6.] } *
