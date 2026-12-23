@@ -1,0 +1,22 @@
+[Event "Sicilian Defense, Accelerated Dragon: 5.Lb5 Lg7 6.Lxc6 dxc6 7.Le3? c5"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... Nc6 { Du kontrollierst d4 noch einmal. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc6d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... g6 { Der beschleunigte Drache: Ohne ...d6 kannst du später ...d5 in einem Zug spielen. [%cal Gf8g7] [%hint Mach dem Königsläufer den Weg nach g7 frei.] }
+5. Bb5 { Weiß greift deinen Springer an. [%cal Rb5c6] }
+5... Bg7 { Du greifst d4 an und lässt den Tausch zu. [%cal Gg7d4] [%hint Stell den Läufer auf die lange Diagonale.] }
+6. Bxc6 { Weiß tauscht und gibt das Läuferpaar. [%cal Rc6d7] }
+6... dxc6 { Deine Dame greift d4 jetzt mit an. [%cal Gd8d4,Gg7d4] [%hint Öffne die d-Linie.] }
+7. Be3 { Jeder zweite Gegner deckt so und läuft in ...c5. [%cal Re3d4] }
+7... c5 { Der Springer muss ziehen, dann fällt b2. [%cal Gc5d4,Gg7b2] [%hint Vertreib den Springer mit dem c-Bauern.] }
+8. Nb5 { Weiß droht auf c7. [%cal Rb5c7] }
+8... Qxd1+ { Der Tausch mit Schach nimmt Weiß die Drohung. [%cal Gg7b2] [%hint Tausche zuerst die Damen.] }
+9. Kxd1 { Der König steht in der Mitte. [%cal Rb5c7] }
+9... Bxb2 { Der Turm a1 ist gefangen. [%cal Gb2a1] [%hint Nimm den Bauern b2.] }
+*

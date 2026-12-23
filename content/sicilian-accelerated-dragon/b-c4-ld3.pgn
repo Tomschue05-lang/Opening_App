@@ -1,0 +1,19 @@
+[Event "Sicilian Defense, Accelerated Dragon: 6.Ld3? Sxd4: Figur gewonnen"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... Nc6 { Du kontrollierst d4 noch einmal. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc6d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... g6 { Der beschleunigte Drache: Ohne ...d6 kannst du später ...d5 in einem Zug spielen. [%cal Gf8g7] [%hint Mach dem Königsläufer den Weg nach g7 frei.] }
+5. c4 { Die Maróczy-Bindung: Weiß nimmt dir ...d5. [%cal Rc4d5,Re4d5] }
+5... Nf6 { Du zwingst Weiß, e4 zu decken. [%cal Gf6e4] [%hint Greif e4 an.] }
+6. Bd3 { Ein grober Fehler: Der Läufer verstellt den Schutz von d4. [%cal Rd3e4] }
+6... Nxd4 { Du gewinnst einfach eine Figur. [%cal Gd4e2] [%hint Zähle die Verteidiger von d4.] }
+( 6... Bg7? { Zwei von drei Spielern übersehen hier, dass der Sd4 hängt. Nimm ihn. [%cal Rc1e3] } )
+7. O-O { Weiß rochiert mit einer Figur weniger. [%cal Rb1c3] }
+7... Bg7 { Du deckst den Springer und entwickelst. [%cal Gg7d4] [%hint Decke den Springer mit dem Läufer.] }
+*

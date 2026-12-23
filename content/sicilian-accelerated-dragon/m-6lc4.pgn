@@ -1,0 +1,18 @@
+[Event "Sicilian Defense, Accelerated Dragon: 6.Lc4? Sxd4: Figur gewonnen"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... Nc6 { Du kontrollierst d4 noch einmal. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc6d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... g6 { Der beschleunigte Drache: Ohne ...d6 kannst du später ...d5 in einem Zug spielen. [%cal Gf8g7] [%hint Mach dem Königsläufer den Weg nach g7 frei.] }
+5. Nc3 { Weiß entwickelt und lässt c4 aus. [%cal Rc3d5] }
+5... Bg7 { Dein Läufer greift d4 an. [%cal Gg7d4,Gc6d4] [%hint Stell den Läufer auf die lange Diagonale.] }
+6. Bc4 { Ein grober Fehler: Der Sd4 hängt zweimal. [%cal Rc4f7] }
+6... Nxd4 { Du gewinnst eine Figur, dein Lg7 deckt. [%cal Gg7d4] [%hint Zähle die Angreifer auf d4.] }
+7. Be3 { Weiß greift den Springer an. [%cal Re3d4] }
+7... Nc6 { Du gehst zurück und behältst die Mehrfigur. [%cal Gg7c3] [%hint Bring den Springer in Sicherheit.] }
+*

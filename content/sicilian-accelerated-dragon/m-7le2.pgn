@@ -1,0 +1,29 @@
+[Event "Sicilian Defense, Accelerated Dragon: 7.Le2 0-0 8.0-0 d5"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... Nc6 { Du kontrollierst d4 noch einmal. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc6d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... g6 { Der beschleunigte Drache: Ohne ...d6 kannst du später ...d5 in einem Zug spielen. [%cal Gf8g7] [%hint Mach dem Königsläufer den Weg nach g7 frei.] }
+5. Nc3 { Weiß entwickelt und lässt c4 aus. [%cal Rc3d5] }
+5... Bg7 { Dein Läufer greift d4 an. [%cal Gg7d4,Gc6d4] [%hint Stell den Läufer auf die lange Diagonale.] }
+6. Be3 { Weiß deckt den Springer. [%cal Re3d4] }
+6... Nf6 { Du greifst e4 an und bereitest die Rochade vor. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+( 6... e6? { 7.Sdb5 springt nach d6, deine schwarzen Felder sind schwach. Spiel 6...Sf6. [%cal Rd4b5] } )
+7. Be2 { Weiß entwickelt ruhig. [%cal Re1g1] }
+7... O-O { Du rochierst, ...d5 folgt. [%cal Gd7d5] [%hint Bring den König in Sicherheit.] }
+8. O-O { Weiß rochiert. [%cal Rf2f4] }
+8... d5 { In einem Zug: Das ist der Sinn dieser Eröffnung. [%cal Gd5e4] [%hint Schlag in der Mitte zu.] }
+9. exd5 { Weiß nimmt. [%cal Rd5c6] }
+9... Nxd5 { Du nimmst zurück und greifst den Le3 an. [%cal Gd5e3] [%hint Nimm mit dem Springer.] }
+10. Nxd5 { Weiß tauscht. [%cal Rd1d5] }
+10... Qxd5 { Drei Figuren greifen d4 an. [%cal Gd5d4,Gc6d4,Gg7d4] [%hint Nimm mit der Dame.] }
+11. Bf3 { Der Läufer greift deine Dame an. [%cal Rf3d5] }
+11... Qa5 { Die Dame bleibt aktiv. [%cal Ga5a2] [%hint Weiche zur Seite aus.] }
+12. Nxc6 { Weiß tauscht und schwächt deine Bauern. [%cal Rf3c6] }
+12... bxc6 { Dein Lg7 zielt auf b2, das gleicht den Bauern c6 aus. [%cal Gg7b2] [%hint Nimm mit dem Bauern.] }
+*

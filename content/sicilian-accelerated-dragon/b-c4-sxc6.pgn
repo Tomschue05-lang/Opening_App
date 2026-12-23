@@ -1,0 +1,22 @@
+[Event "Sicilian Defense, Accelerated Dragon: 6.Sxc6 dxc6 7.Dxd8+ Kxd8"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... Nc6 { Du kontrollierst d4 noch einmal. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc6d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... g6 { Der beschleunigte Drache: Ohne ...d6 kannst du später ...d5 in einem Zug spielen. [%cal Gf8g7] [%hint Mach dem Königsläufer den Weg nach g7 frei.] }
+5. c4 { Die Maróczy-Bindung: Weiß nimmt dir ...d5. [%cal Rc4d5,Re4d5] }
+5... Nf6 { Du zwingst Weiß, e4 zu decken. [%cal Gf6e4] [%hint Greif e4 an.] }
+6. Nxc6 { Weiß tauscht und will die Damen vom Brett. [%cal Rd1d8] }
+6... dxc6 { Du öffnest den Lc8 und scheust den Damentausch nicht. [%cal Gc8e6] [%hint Nimm mit dem d-Bauern.] }
+7. Qxd8+ { Weiß tauscht die Damen. [%cal Rc1g5] }
+7... Kxd8 { Dein König steht im Endspiel nah an der Mitte. [%cal Gd8c7] [%hint Nimm mit dem König.] }
+8. f3 { Weiß deckt e4. [%cal Rf3e4] }
+8... e5 { Du sicherst dir d4 und c5. [%cal Gf8c5] [%hint Nimm dir die dunklen Felder.] }
+9. Be3 { Weiß kontrolliert c5. [%cal Re3c5] }
+9... Be6 { Du entwickelst, danach geht der König nach c7. [%cal Ge6c4,Gd8c7] [%hint Entwickle den Damenläufer.] }
+*

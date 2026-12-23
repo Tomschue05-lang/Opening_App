@@ -1,0 +1,24 @@
+[Event "Sicilian Defense, Accelerated Dragon: 7.Le3 Sg4 8.Sxc6 Sxe3"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... Nc6 { Du kontrollierst d4 noch einmal. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc6d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... g6 { Der beschleunigte Drache: Ohne ...d6 kannst du später ...d5 in einem Zug spielen. [%cal Gf8g7] [%hint Mach dem Königsläufer den Weg nach g7 frei.] }
+5. c4 { Die Maróczy-Bindung: Weiß nimmt dir ...d5. [%cal Rc4d5,Re4d5] }
+5... Nf6 { Du zwingst Weiß, e4 zu decken. [%cal Gf6e4] [%hint Greif e4 an.] }
+6. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+6... d6 { Du öffnest den Lc8 und bereitest den Tausch vor. [%cal Gc8e6] [%hint Festige die Mitte.] }
+7. Be3 { Weiß lässt g4 ungedeckt. [%cal Re3d4] }
+7... Ng4 { Du jagst den Läufer. [%cal Gg4e3] [%hint Greif den Läufer mit dem Springer an.] }
+8. Nxc6 { Die beste Antwort: Weiß greift deine Dame an. [%cal Rc6d8] }
+8... Nxe3 { Du greifst zurück: auch die weiße Dame hängt. [%cal Ge3d1] [%hint Greif selbst die Dame an.] }
+9. Nxd8 { Dame gegen Dame. [%cal Rd8f7] }
+9... Nxd1 { Du nimmst auch. [%cal Gd1c3] [%hint Nimm die Dame.] }
+10. Rxd1 { Weiß nimmt zurück. [%cal Rc3d5] }
+10... Kxd8 { Alles getauscht: Du hast das Läuferpaar. [%cal Gf8g7,Gc8e6] [%hint Nimm den Springer.] }
+*

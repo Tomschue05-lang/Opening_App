@@ -1,0 +1,33 @@
+[Event "Sicilian Defense, Accelerated Dragon: 7.f3 0-0 8.Dd2 d5 9.exd5 Sxd5"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... Nc6 { Du kontrollierst d4 noch einmal. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc6d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... g6 { Der beschleunigte Drache: Ohne ...d6 kannst du später ...d5 in einem Zug spielen. [%cal Gf8g7] [%hint Mach dem Königsläufer den Weg nach g7 frei.] }
+5. Nc3 { Weiß entwickelt und lässt c4 aus. [%cal Rc3d5] }
+5... Bg7 { Dein Läufer greift d4 an. [%cal Gg7d4,Gc6d4] [%hint Stell den Läufer auf die lange Diagonale.] }
+6. Be3 { Weiß deckt den Springer. [%cal Re3d4] }
+6... Nf6 { Du greifst e4 an und bereitest die Rochade vor. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+( 6... e6? { 7.Sdb5 springt nach d6, deine schwarzen Felder sind schwach. Spiel 6...Sf6. [%cal Rd4b5] } )
+7. f3 { Weiß spielt wie im Jugoslawischen Angriff. [%cal Rf3e4] }
+7... O-O { Dein König steht sicher. [%cal Gd7d5] [%hint Bring den König in Sicherheit.] }
+8. Qd2 { Weiß plant die lange Rochade. [%cal Re3h6] }
+8... d5 { Hier zahlt sich das gesparte Tempo aus. [%cal Gd5e4] [%hint Schlag in einem Zug in der Mitte zu.] }
+( 8... d6?! { Das ist der normale Drache, 9.g4 gibt Weiß Angriff. Schlag mit 8...d5 zu. [%cal Rg2g4] } )
+9. exd5 { Weiß nimmt. [%cal Rd5c6] }
+9... Nxd5 { Dein Springer greift den Le3 an. [%cal Gd5e3,Gg7d4] [%hint Nimm mit dem Springer.] }
+10. Nxd5 { Weiß tauscht. [%cal Rd2d5] }
+10... Qxd5 { Deine Dame greift a2 und d4 an. [%cal Gd5a2,Gd5d4] [%hint Nimm mit der Dame.] }
+11. Nxc6 { Weiß tauscht den angegriffenen Springer. [%cal Rd2d5] }
+11... Qxc6 { Dein Lg7 zielt frei auf b2. [%cal Gg7b2,Gc6c2] [%hint Behalte die Damen auf dem Brett.] }
+( 11... Qxd2+?! { 12.Lxd2 rettet Weiß ins Endspiel. Nimm auf c6. [%cal Re3d2] } )
+12. c3 { Weiß schließt die lange Diagonale. [%cal Rc3d4] }
+12... Be6 { Der Läufer greift a2 an. [%cal Ge6a2] [%hint Entwickle mit Blick auf a2.] }
+13. Be2 { Weiß will rochieren. [%cal Re1g1] }
+13... Rfd8 { Der Turm greift die Dame an. [%cal Gd8d2] [%hint Stell den Turm auf die offene Linie.] }
+*

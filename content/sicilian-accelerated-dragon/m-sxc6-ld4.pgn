@@ -1,0 +1,28 @@
+[Event "Sicilian Defense, Accelerated Dragon: 7.Sxc6 bxc6 8.e5 Sg8 9.Ld4 Da5"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... Nc6 { Du kontrollierst d4 noch einmal. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc6d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... g6 { Der beschleunigte Drache: Ohne ...d6 kannst du später ...d5 in einem Zug spielen. [%cal Gf8g7] [%hint Mach dem Königsläufer den Weg nach g7 frei.] }
+5. Nc3 { Weiß entwickelt und lässt c4 aus. [%cal Rc3d5] }
+5... Bg7 { Dein Läufer greift d4 an. [%cal Gg7d4,Gc6d4] [%hint Stell den Läufer auf die lange Diagonale.] }
+6. Be3 { Weiß deckt den Springer. [%cal Re3d4] }
+6... Nf6 { Du greifst e4 an und bereitest die Rochade vor. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+( 6... e6? { 7.Sdb5 springt nach d6, deine schwarzen Felder sind schwach. Spiel 6...Sf6. [%cal Rd4b5] } )
+7. Nxc6 { Weiß tauscht für den Vorstoß e5. [%cal Re4e5] }
+7... bxc6 { Du stärkst die Mitte. [%cal Gc6d5] [%hint Nimm mit dem Bauern.] }
+8. e5 { Weiß vertreibt deinen Springer. [%cal Re5f6] }
+8... Ng8 { Sieht passiv aus, aber e5 wird zur Zielscheibe. [%cal Gg7e5] [%hint Zieh den Springer zurück.] }
+( 8... Ng4? { 9.Dxg4 nimmt den ungedeckten Springer. Spiel 8...Sg8. [%cal Rd1g4] } )
+( 8... Nh5? { 9.g4 fängt den Springer. Spiel 8...Sg8. [%cal Rg2g4] } )
+( 8... Nd5?! { 9.Sxd5 cxd5 10.Dxd5 gewinnt einen Bauern. Spiel 8...Sg8. [%cal Rc3d5] } )
+9. Bd4 { Weiß deckt e5 mit dem Läufer. [%cal Rd4e5] }
+9... Qa5 { Du greifst e5 ein zweites Mal an. [%cal Ga5e5,Gg7e5] [%hint Greif e5 mit der Dame an.] }
+( 9... e6? { 10.Se4 springt nach d6. Greif e5 mit der Dame an. [%cal Rc3e4] } )
+( 9... d6?! { 10.exd6 öffnet die Stellung, und du bist nicht entwickelt. Spiel 9...Da5. [%cal Re5d6] } )
+*

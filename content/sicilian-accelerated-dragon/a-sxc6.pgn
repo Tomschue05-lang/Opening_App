@@ -1,0 +1,25 @@
+[Event "Sicilian Defense, Accelerated Dragon: 5.Sxc6 bxc6 6.Dd4 Sf6 7.e5 Sd5 8.e6 f6"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... Nc6 { Du kontrollierst d4 noch einmal. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc6d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... g6 { Der beschleunigte Drache: Ohne ...d6 kannst du später ...d5 in einem Zug spielen. [%cal Gf8g7] [%hint Mach dem Königsläufer den Weg nach g7 frei.] }
+5. Nxc6 { Weiß tauscht sofort. [%cal Rd1d4] }
+5... bxc6 { Du stärkst die Mitte. [%cal Gc6d5] [%hint Nimm mit dem Bauern.] }
+6. Qd4 { Weiß greift den Th8 an. [%cal Rd4h8] }
+6... Nf6 { Du blockst und entwickelst. [%cal Gf6e4] [%hint Verstelle die Diagonale mit dem Springer.] }
+7. e5 { Weiß greift den Springer an. [%cal Re5f6] }
+7... Nd5 { Der Springer steht zentral. [%cal Gd5b4] [%hint Weiche in die Mitte aus.] }
+8. e6 { Weiß droht Dxh8. [%cal Rd4h8] }
+8... f6 { Du schließt die Diagonale. [%cal Gd7e6] [%hint Rette zuerst den Turm.] }
+( 8... dxe6? { 9.Dxh8 nimmt den Turm. Schließ zuerst die Diagonale. [%cal Rd4h8] } )
+9. exd7+ { Weiß tauscht den Bauern mit Schach. [%cal Rd7e8] }
+9... Bxd7 { Du entwickelst mit dem Schlagen. [%cal Ge7e5] [%hint Nimm mit dem Läufer.] }
+10. Bc4 { Weiß greift den Sd5 an. [%cal Rc4d5] }
+10... e5 { Du vertreibst die Dame und nimmst die Mitte. [%cal Ge5d4] [%hint Greif die Dame mit einem Bauern an.] }
+*

@@ -1,0 +1,28 @@
+[Event "Sicilian Defense, Accelerated Dragon: 7.Le2 Sxd4 8.Dxd4 Lg7 9.Le3"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... Nc6 { Du kontrollierst d4 noch einmal. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc6d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... g6 { Der beschleunigte Drache: Ohne ...d6 kannst du später ...d5 in einem Zug spielen. [%cal Gf8g7] [%hint Mach dem Königsläufer den Weg nach g7 frei.] }
+5. c4 { Die Maróczy-Bindung: Weiß nimmt dir ...d5. [%cal Rc4d5,Re4d5] }
+5... Nf6 { Du zwingst Weiß, e4 zu decken. [%cal Gf6e4] [%hint Greif e4 an.] }
+6. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+6... d6 { Du öffnest den Lc8 und bereitest den Tausch vor. [%cal Gc8e6] [%hint Festige die Mitte.] }
+7. Be2 { Weiß entwickelt. [%cal Re1g1] }
+7... Nxd4 { Mit weniger Raum tauschst du Figuren. [%cal Gf8g7] [%hint Tausche einen Springer.] }
+8. Qxd4 { Die Dame steht bald auf deiner Diagonale. [%cal Rd4a7] }
+8... Bg7 { Du drohst Abzüge mit dem Sf6. [%cal Gg7d4] [%hint Stell den Läufer gegen die Dame.] }
+9. Be3 { Weiß stützt die Dame. [%cal Re3d4] }
+9... O-O { Du rochierst. [%cal Gc8e6] [%hint Bring den König in Sicherheit.] }
+10. Qd2 { Die Dame verlässt die Diagonale. [%cal Re3h6] }
+10... Be6 { Du greifst c4 an. [%cal Ge6c4] [%hint Entwickle mit Druck auf c4.] }
+11. O-O { Weiß rochiert. [%cal Rf2f4] }
+11... a5 { Du verhinderst b4 und planst ...a4. [%cal Ga5a4] [%hint Bremse den b-Bauern.] }
+12. Rac1 { Weiß deckt c4 indirekt. [%cal Rc1c4] }
+12... a4 { Du gewinnst Raum, b3 geht nicht mehr bequem. [%cal Gd8a5] [%hint Schieb den Randbauern weiter.] }
+*

@@ -1,0 +1,25 @@
+[Event "Sicilian Defense, Accelerated Dragon: 5.c3 Lg7 6.Le3 Sf6 7.Sd2 d5"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... Nc6 { Du kontrollierst d4 noch einmal. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc6d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... g6 { Der beschleunigte Drache: Ohne ...d6 kannst du später ...d5 in einem Zug spielen. [%cal Gf8g7] [%hint Mach dem Königsläufer den Weg nach g7 frei.] }
+5. c3 { Weiß stützt d4, nimmt aber dem Springer c3. [%cal Rc3d4] }
+5... Bg7 { Dein Läufer greift d4 an. [%cal Gg7d4] [%hint Stell den Läufer auf die lange Diagonale.] }
+6. Be3 { Weiß deckt den Springer noch einmal. [%cal Re3d4] }
+6... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+( 6... e6? { 7.Sb5 springt nach d6. Spiel 6...Sf6. [%cal Rd4b5] } )
+7. Nd2 { Weiß deckt e4 etwas unbeholfen. [%cal Rd2e4] }
+7... d5 { Niemand kontrolliert d5, also schlägst du zu. [%cal Gd5e4] [%hint Schlag in der Mitte zu.] }
+8. exd5 { Weiß nimmt. [%cal Rd5c6] }
+8... Nxd5 { Du greifst den Le3 an. [%cal Gd5e3] [%hint Nimm mit dem Springer.] }
+9. Nxc6 { Weiß tauscht. [%cal Rc6d8] }
+9... bxc6 { Dein Sd5 steht fest. [%cal Gc6d5] [%hint Nimm mit dem Bauern.] }
+10. Bd4 { Weiß will deinen Läufer tauschen. [%cal Rd4g7] }
+10... Bxd4 { Du tauschst: Weiß bekommt einen einzelnen Bauern auf d4. [%cal Gd5f4] [%hint Tausche die Läufer.] }
+*

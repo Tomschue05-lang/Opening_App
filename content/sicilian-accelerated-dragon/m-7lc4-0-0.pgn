@@ -1,0 +1,32 @@
+[Event "Sicilian Defense, Accelerated Dragon: 8.Lb3 a5 9.0-0 a4 10.Sxa4 Sxe4"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... Nc6 { Du kontrollierst d4 noch einmal. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc6d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... g6 { Der beschleunigte Drache: Ohne ...d6 kannst du später ...d5 in einem Zug spielen. [%cal Gf8g7] [%hint Mach dem Königsläufer den Weg nach g7 frei.] }
+5. Nc3 { Weiß entwickelt und lässt c4 aus. [%cal Rc3d5] }
+5... Bg7 { Dein Läufer greift d4 an. [%cal Gg7d4,Gc6d4] [%hint Stell den Läufer auf die lange Diagonale.] }
+6. Be3 { Weiß deckt den Springer. [%cal Re3d4] }
+6... Nf6 { Du greifst e4 an und bereitest die Rochade vor. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+( 6... e6? { 7.Sdb5 springt nach d6, deine schwarzen Felder sind schwach. Spiel 6...Sf6. [%cal Rd4b5] } )
+7. Bc4 { Der Läufer verhindert ...d5 und zielt auf f7. [%cal Rc4f7,Rc4d5] }
+7... O-O { Dein König steht sicher, jetzt drohen Tricks auf e4. [%cal Gf6e4] [%hint Bring den König in Sicherheit.] }
+8. Bb3 { Der genaueste Zug, er weicht deinen Tricks aus. [%cal Rb3f7] }
+8... a5 { Du drohst, den Läufer mit ...a4 zu jagen. [%cal Ga5a4] [%hint Greif den Läufer mit dem Randbauern an.] }
+9. O-O { Weiß rochiert kurz und lässt f3 aus. [%cal Rf2f4] }
+9... a4 { Du bietest einen Bauern an und holst e4. [%cal Ga4b3] [%hint Greif den Läufer mit dem Randbauern an.] }
+( 9... b6? { 10.Sxc6 dxc6 11.Dxd8 Txd8 12.Lxb6 gewinnt einen Bauern. Spiel 9...a4. [%cal Rd4c6] } )
+10. Nxa4 { Der Springer nimmt und deckt e4 nicht mehr. [%cal Ra4b6] }
+10... Nxe4 { Der Bauer ist zurück. [%cal Gg7d4] [%hint Hol dir den Mittelbauern.] }
+11. Nb5 { Weiß droht Lb6 gegen deine Dame. [%cal Re3b6] }
+11... Ra6 { Der Turm deckt b6 und c6. [%cal Ga6b6] [%hint Verhindere das Feld b6 mit dem Turm.] }
+( 11... Bxb2? { 12.Sxb2 nimmt eine Figur für zwei Bauern. Spiel 11...Ta6. [%cal Ra4b2] } )
+12. c4 { Weiß nimmt Raum und deckt d5. [%cal Rc4d5] }
+12... d6 { Du sicherst e5 und c5 und öffnest den Lc8. [%cal Gc8e6] [%hint Festige die Mitte.] }
+( 12... Bxb2? { 13.Sxb2 nimmt die Figur. Festige lieber mit 12...d6. [%cal Ra4b2] } )
+*
