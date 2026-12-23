@@ -42,6 +42,9 @@ text: Wolga: Der König steht sicher. a4 bringt den Freibauern voran.
 - Im Wolga kann Schwarz auch im Endspiel drücken. Tausche nicht blind.
 - Sichere d5, bevor du am Königsflügel angreifst.
 
+## Praxis statt Engine
+Stockfish gibt dir nach 2...c5 rund +0,5, und Weiß gewinnt in Meisterpartien 40 %, Schwarz 26 %. Der Haken: Wer nur auf den Vorteil wartet, läuft in ...b5. Spiel aktiv auf e4 und e5.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

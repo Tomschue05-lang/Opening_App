@@ -24,8 +24,11 @@ text: Hanham-Aufbau: Alles deckt e5.
 - Stärke: kaum Schwächen, klare Pläne.
 - Risiko: weniger Raum, passives Spiel bei Fehlern.
 
+## Langfristige Chancen
+- Steht deine Mauer, folgt der Gegenstoß ...b5 oder ...d5.
+
 ## Praxis statt Engine
-Solide und eng: ...d6, ...Sf6, ...Sbd7, ...Le7, ...0-0, ...c6.
+Stockfish gibt Weiß rund +0,4, denn du hast weniger Raum. Dafür ist der Aufbau immer gleich: ...d6, ...Sf6, ...Sbd7, ...Le7, ...0-0, ...c6. Unter 1800 Elo wissen viele Gegner nicht, wie sie dich angreifen sollen.
 
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):

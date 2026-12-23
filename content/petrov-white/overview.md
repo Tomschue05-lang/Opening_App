@@ -47,6 +47,9 @@ text: 5.Sc6+ ist Abzugsschach und gewinnt die Dame.
 - Im Stafford nie 6.Lg5: Schwarz schlägt e4 und du verlierst Material.
 - Nach der langen Rochade kann Schwarz am Damenflügel angreifen.
 
+## Praxis statt Engine
+Stockfish gibt dir rund +0,4, doch zwei Drittel der Meisterpartien enden remis. Unter 1800 Elo gewinnst du oft früher, weil Schwarz mit 3...Sxe4 in die Falle auf der e-Linie läuft.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

@@ -42,6 +42,9 @@ text: Mit Sf3 musst du ...Lg4 beachten. d5 ist dein Hebel.
 - Bricht d4 zusammen, ist das Endspiel für Schwarz gut.
 - Dein Vorteil ist klein. Ein ungenauer Zug im Zentrum verschenkt ihn.
 
+## Praxis statt Engine
+Stockfish gibt dir rund +0,4. Deine Mitte wirkt stark, muss aber ständig gedeckt werden. Unter 1800 Elo greifen viele Gegner sie zu spät an.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

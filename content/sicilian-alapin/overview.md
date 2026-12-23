@@ -47,6 +47,9 @@ text: Gegen 2...Sf6: Raum mit e5, dann nimmst du mit dem c-Bauern zurück und gr
 - Gegen 2...d5 mit ...Dxd5 die Dame nicht zu früh angreifen, sonst steht sie auf a5 oder d8 gut.
 - Gegen 2...Sf6 nicht zu viele Bauernzüge: Entwicklung zuerst.
 
+## Praxis statt Engine
+Stockfish gibt dir rund +0,3, doch in Meisterpartien gewinnen beide Seiten gleich oft. Der Vorteil ist praktisch: Du umgehst die sizilianische Theorie, und viele Gegner reagieren falsch auf d4.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

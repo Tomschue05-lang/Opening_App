@@ -47,6 +47,9 @@ text: 4.e5 ist ein Fehler: Schach auf h4, Läufer deckt von h6.
 - In der ...g5-Variante drohen Springergabeln auf c7.
 - Rochiere früh, die offenen Linien treffen auch dich.
 
+## Praxis statt Engine
+Stockfish sieht dich nach 2...exf4 rund 0,5 Bauern vorn. Praktisch ist es gefährlich, denn Weiß greift über die f-Linie an. Gib den Bauern lieber zurück, als im Rückstand zu bleiben.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

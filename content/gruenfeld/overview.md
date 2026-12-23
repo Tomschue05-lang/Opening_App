@@ -28,6 +28,17 @@ text: Abtauschvariante: Weiß hat ein großes Zentrum, dein Läufer zielt auf c3
 - Viel Theorie in der Abtauschvariante.
 - Weiß hat lange Zeit mehr Raum.
 
+## Langfristige Chancen
+- Im Endspiel ist deine Bauernmehrheit am Damenflügel oft ein Freibauer.
+- Fällt d4, beherrscht dein Lg7 das ganze Brett.
+
+## Risiken
+- Rückt Weiß mit d5 oder e5 ungestört vor, stehst du eng.
+- Der Lg7 ist auch dein wichtigster Verteidiger, tausch ihn nicht leichtfertig.
+
+## Praxis statt Engine
+Stockfish gibt Weiß nur rund +0,2. Ohne Wissen ist die Stellung aber schwer: Greifst du die Mitte nicht sofort mit c5 an, wirst du überrollt.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

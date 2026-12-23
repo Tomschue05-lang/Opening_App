@@ -48,6 +48,9 @@ text: Der Springer d2 ist gefesselt, e5 fällt zurück.
 - **Pro**: aktive Figuren, klare Angriffsziele auf e5 und h2.
 - **Contra**: ein Bauer weniger, wenn Weiß alles deckt; dann ruhig zurückholen statt angreifen.
 
+## Praxis statt Engine
+Stockfish gibt Weiß rund +0,7, und in Meisterpartien gewinnt Weiß 45 %. Unter 1800 Elo kennen wenige die Fallen, und du holst den Bauern meist zurück. Der Preis ist weniger Raum.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

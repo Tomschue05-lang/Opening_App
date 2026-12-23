@@ -25,8 +25,15 @@ text: Der Läufer auf g2 zielt auf b7, f4 folgt als Hebel.
 - Schwarz kann mit ...b5 und ...Sd4 am Damenflügel kontern.
 - Ohne klaren Plan wirkt die Stellung passiv.
 
+## Langfristige Chancen
+- Der Bauernsturm f4-f5 mit g4 gibt dir einen Angriff, den du kaum überstürzen kannst.
+
+## Risiken
+- Schwarz ist am Damenflügel oft schneller: Nach ...b5-b4 muss dein Sc3 weichen.
+- Ein Springer auf d4 stört deinen ganzen Aufbau.
+
 ## Praxis statt Engine
-Kaum Theorie, klarer Plan: g3, Lg2, d3, f4, Sf3, Dann Königsangriff.
+Stockfish sieht nur Gleichstand (0,0 bis +0,1). Dafür brauchst du kaum Theorie und hast einen klaren Plan: g3, Lg2, d3, f4, Sf3, dann Königsangriff.
 
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):

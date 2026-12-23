@@ -19,6 +19,21 @@ text: Ponziani: c3 bereitet d4 vor.
 - Schwäche: Der Sb1 hat nicht das Feld c3.
 - Chance: Gegen 3...Sf6 4.d4 Sxe4 5.d5 gewinnst du Raum.
 
+## Wichtige Felder
+- **d4**: Hierhin willst du den d-Bauern stellen.
+- **e4**: Dein c3 nimmt dem Springer das Feld, darum greift Schwarz genau hier an.
+- **c6**: Der Springer dort wird mit d5 vertrieben.
+
+## Langfristige Chancen
+- Bleibt deine Mitte mit d4 und e4 stehen, hast du dauerhaft mehr Raum.
+
+## Risiken
+- Gegen 3...d5 brauchst du genaue Züge, sonst ist Schwarz schneller entwickelt.
+- Der Sb1 kommt spät ins Spiel. Rochiere, bevor du angreifst.
+
+## Praxis statt Engine
+Stockfish sieht dich minimal hinten (−0,2), einen Vorteil gibt es objektiv nicht. Unter 1800 Elo kennen wenige die richtige Antwort 3...Sf6 oder 3...d5, und du bekommst oft die volle Mitte.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

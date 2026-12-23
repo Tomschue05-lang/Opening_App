@@ -46,6 +46,9 @@ seite: schwarz
 - Gegen 3...Lg4 (Portugiesisch) nicht gierig sein: der Bauer geht erst verloren.
 - Lc4 und Sf3 zielen schnell auf f7.
 
+## Praxis statt Engine
+Stockfish gibt Weiß rund +0,7, Meister spielen es deshalb selten. Unter 1800 Elo ist es praktisch: Du erzwingst deine Struktur ab Zug eins und musst wenig lernen.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

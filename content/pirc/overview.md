@@ -56,6 +56,9 @@ text: 150-Angriff: Weiß will Lh6 und h4-h5. Du konterst schnell mit ...b5-b4 ge
 - Gegen h4-h5 und Lh6 nicht zu passiv bleiben, sonst wird die h-Linie tödlich.
 - Fallen wie Lxf7+ oder e5-e6 erkennen (siehe die Fallen-Variationen).
 
+## Praxis statt Engine
+Stockfish gibt Weiß rund +0,7, objektiv ist die Pirc also nicht die beste Wahl. Dafür spielst du gegen alles denselben Aufbau und kennst die Pläne besser als viele Gegner.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

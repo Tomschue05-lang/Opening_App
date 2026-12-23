@@ -7,6 +7,12 @@ pfeile: [%cal Gg5f6]
 text: 2.Lg5
 ```
 
+## Bauernhebel
+- **e2-e4**: nimmt die Mitte, sobald Schwarz den Springer tauscht oder ...e6 spielt.
+- **d4-d5**: gegen ...c5, gewinnt Raum und sperrt den Damenflügel.
+- **c2-c4**: greift d5 an, wenn Schwarz dort aufbaut.
+- Schwarz kontert mit **...c5** und Druck auf b2.
+
 ## Wichtige Felder
 - **f6**: Der Läufer nimmt Druck, Lxf6 verdoppelt Bauern.
 - **e4**: Der Sf6 springt gern dorthin, du tauschst mit f3 oder Sd2.
@@ -22,6 +28,13 @@ text: 2.Lg5
 
 ## Langfristige Chancen
 - Das Läuferpaar und das Zentrum.
+
+## Risiken
+- Nach ...Db6 hängt b2: Deck ihn rechtzeitig mit Dc1 oder biete ihn bewusst an.
+- Nach ...Se4 und ...c5 droht ...Da5+ mit Angriff. Spiel f3 und c3 in der richtigen Reihenfolge.
+
+## Praxis statt Engine
+Stockfish sieht Gleichstand (0,0). Dafür endet die Vorbereitung des Gegners nach zwei Zügen, und in Meisterpartien gewinnt Weiß 34 %, Schwarz 28 %.
 
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):

@@ -31,6 +31,13 @@ text: c4 greift d5 an, der Springer sichert e5.
 ## Langfristige Chancen
 Mit Druck auf d5 und der langen Diagonale entstehen langfristig Chancen am Damenflügel.
 
+## Risiken
+- Wartest du zu lange, besetzt Schwarz die Mitte ganz.
+- Der Bauer c4 kann nach ...dxc4 fehlen, hol ihn mit Da4+ oder Lxc4 zurück.
+
+## Praxis statt Engine
+Stockfish sieht fast Gleichstand (+0,1). Der Gewinn ist praktisch: wenig Theorie und Stellungen, die viele Gegner nicht kennen. Du brauchst Geduld, der Druck wirkt spät.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

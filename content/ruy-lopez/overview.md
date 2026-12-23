@@ -41,6 +41,10 @@ text: Marshall-Angriff: Schwarz opfert einen Bauern für Angriff.
 - Der Springer wandert über f1 und g3 zum Angriff am Königsflügel.
 - Risiko: Der Läufer b3 wird eingesperrt, wenn Schwarz ...a5-a4 spielt.
 
+## Risiken
+- Dein Lb3 kann nach ...Sa5 oder ...c4 gefangen werden, halte ihm c2 frei.
+- Der Marshall-Angriff (...d5) kostet dich ohne Wissen schnell den König.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

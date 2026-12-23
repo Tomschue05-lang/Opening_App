@@ -48,6 +48,9 @@ text: Gegen ...Se4: b4 und Lb2 mit Blick auf g7.
 - Spiele nicht automatisch a3 und dann axb4.
 - Unterschätze den schwarzen Turm auf der h-Linie nicht.
 
+## Praxis statt Engine
+Stockfish gibt dir rund +0,7. Der Vorteil verschwindet, wenn du dich an den Bauern e5 klammerst: Gib ihn zurück und entwickle, dann bleibt dir mehr Raum.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

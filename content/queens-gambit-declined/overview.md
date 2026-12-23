@@ -46,6 +46,9 @@ text: Orthodox: Nach ...Sd5 und den Tauschen kommt ...e5.
 - Zu passives Spiel, bis Weiß am Damenflügel angreift.
 - Achte auf Lxf6 und e4 zur rechten Zeit.
 
+## Praxis statt Engine
+Stockfish gibt Weiß rund +0,3, Schwarz verliert in Meisterpartien nur 33 %, die Hälfte endet remis. Solide heißt hier nicht passiv: Such c5, sonst fehlt dir der Raum.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

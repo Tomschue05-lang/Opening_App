@@ -42,6 +42,9 @@ text: Gegen Nimzowitsch mit ...e5 wächst dein Raum am Damenflügel.
 - Nach 2...e6 und ...Dh4 musst du genau rochieren.
 - Bauern nicht vorschieben, solange Figuren fehlen.
 
+## Praxis statt Engine
+Gegen seltene Züge zeigt Stockfish meist +0,5 bis +1 für dich. Such keine Widerlegung: Mitte, Entwicklung und Rochade reichen.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

@@ -48,6 +48,9 @@ text: Die Gabel holt die Figur zurück: ein Bauer greift zwei an.
 - Gegen 3.d4 rochiert Weiß lang: kontere mit ...c6 und ...d5.
 - Weiß droht später f4, behalte e5 im Blick.
 
+## Praxis statt Engine
+Stockfish sieht fast Gleichstand (+0,1). Die Gefahr ist praktisch: Lc4 und Dame zielen auf f7. Wer Sf6 und c6 kennt, hat keine Probleme.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

@@ -44,6 +44,9 @@ text: Der Springer war mit Tempo auf d4, nun greift ...b5 den Läufer an.
 - Nie 3...Sf6 nach 3.Lc4, solange Dh5 auf f7 zielt: Matt.
 - Nie 2...g6, denn die Dame schlägt auf e5 und dann den Turm.
 
+## Praxis statt Engine
+Stockfish sieht dich nach 2.Dh5 leicht vorn. Trotzdem verlieren viele Anfänger hier in vier Zügen. Deck zuerst e5, dann f7, und greif erst danach die Dame an.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

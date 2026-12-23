@@ -20,6 +20,24 @@ text: Der Isolani d5 wird von Figuren unterstützt, c5 und c6 drücken auf d4.
 - **e4**: dein Springer-Vorposten nach ...Sf6.
 - **d4**: Ziel deines Drucks.
 
+## Stärken
+- Alle Figuren finden schnell gute Felder, auch der Lc8.
+- Offene c- und e-Linie für deine Türme.
+
+## Schwächen
+- Der Bauer d5 braucht dauerhaft Schutz.
+- Weiß kann das Feld d4 mit einem Springer besetzen.
+
+## Langfristige Chancen
+- Der Vorstoß ...d4 öffnet das Spiel, wenn deine Figuren besser stehen.
+
+## Risiken
+- Jeder Figurentausch macht den Isolani schwächer.
+- Unter Lg2, Lg5 und Sc3 kann d5 schnell verloren gehen.
+
+## Praxis statt Engine
+Stockfish gibt Weiß rund +0,3. Der Isolani ist im Endspiel schwach, im Mittelspiel stark. Spiel aktiv und tausche nicht ohne Grund Figuren.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

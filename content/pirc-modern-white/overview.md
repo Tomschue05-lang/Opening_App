@@ -48,6 +48,9 @@ text: 4...Sd7 ist ein Fehler: Lxf7+, Sg5+ und Se6 fangen die Dame.
 - Nach 4.f4 c5 ist dein Vorteil nur klein.
 - Zu frühes Vorrücken lässt Felder hinter den Bauern zurück.
 
+## Praxis statt Engine
+Stockfish gibt dir rund +0,7. Praktisch zählt der Plan: Le3, Dd2, Lh6 und h4. Ohne Angriff kontert Schwarz deine Mitte mit c5 oder e5.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

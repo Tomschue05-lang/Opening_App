@@ -50,6 +50,9 @@ text: Der Bauer greift den Springer an und nimmt Weiß Raum.
 ## Risiken
 - Nach 2.d3 und 9.d4 musst du ...Sb4 finden, sonst steht Weiß besser.
 
+## Praxis statt Engine
+Stockfish sieht fast Gleichstand (+0,1). Weiß droht lange nichts, du kannst in Ruhe deinen Aufbau wählen.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

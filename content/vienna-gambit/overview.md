@@ -47,6 +47,9 @@ text: Hauptlinie 3...d5: d3 vertreibt den Se4, Lc4 oder Le2 und 0-0 folgen. Rot:
 - Nach 3...exf4 musst du den Bauern zurückholen, sonst fehlt dir am Ende Material.
 - Nicht auf den Angriff verlassen, wenn das Zentrum offen ist: erst Entwicklung, dann f-Linie.
 
+## Praxis statt Engine
+Stockfish sieht dich nach dem richtigen 3...d5 minimal hinten (−0,1). Unter 1800 Elo nehmen aber viele mit 3...exf4, und nach 4.e5 stehst du klar besser.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

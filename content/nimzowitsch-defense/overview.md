@@ -35,6 +35,13 @@ text: Vorstoßvariante: Läufer draußen, dann ...f6 gegen e5.
 - Weiß kann mit 2.d4 d5 3.e5 Raum gewinnen.
 - Der Sc6 blockiert den c-Bauern, ...c6 ist nicht mehr möglich.
 
+## Langfristige Chancen
+- Nach ...e5 oder ...d5 hast du die Mitte zurück und normale Entwicklung.
+
+## Risiken
+- Nach d4-d5 verliert dein Sc6 Zeit.
+- Der Springer versperrt den c-Bauern, darum fehlt dir der Hebel ...c5.
+
 ## Praxis statt Engine
 Selten gespielt: du kennst die Stellung besser als der Gegner. Aufbau: ...d5, ...Lf5, ...e6, ...Sge7-g6.
 

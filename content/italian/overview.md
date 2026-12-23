@@ -60,6 +60,9 @@ text: Evans-Gambit: b4 lenkt den Läufer ab, dann c3 und d4 mit Tempo.
 - Im Evans-Gambit fehlt dir ein Bauer: Ohne Initiative stehst du schlechter.
 - Fesselungen mit ...Lg4 gegen den Sf3 können lästig werden.
 
+## Praxis statt Engine
+Stockfish sieht nur +0,1, also fast Gleichstand. Praktisch ist Italienisch trotzdem stark: Du entwickelst natürlich, und Fehler auf f7 kommen unter 1500 Elo ständig vor.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

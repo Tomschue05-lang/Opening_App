@@ -46,6 +46,9 @@ text: Falle: Dein Springer greift die Dame an und droht auf c2 zu gabeln.
 - Schlag nie mit ...exf4 nach 2...Sf6: e5 vertreibt deinen Springer.
 - Nach 4.fxe5 Sxe4 kenne 5.Df3 genau.
 
+## Praxis statt Engine
+Stockfish sieht +0,2 für Weiß. Der wichtigste Zug ist d5: Wer ihn gegen f4 kennt, steht sofort gut, wer e5xf4 spielt, gerät in Not.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

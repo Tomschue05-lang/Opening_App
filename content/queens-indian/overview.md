@@ -44,6 +44,9 @@ text: Der Se4 und der Lb7 beherrschen das Zentrum.
 - Lass Weiß nicht mit d5 das Zentrum zumachen, ohne Gegenspiel.
 - Achte auf Se5 und Ld2, die schnell Druck aufbauen.
 
+## Praxis statt Engine
+Stockfish gibt Weiß nur +0,2, mehr als die Hälfte der Meisterpartien endet remis. Du stehst solide, musst aber e4 kontrollieren, sonst wird es eng.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

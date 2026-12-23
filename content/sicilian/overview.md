@@ -49,6 +49,9 @@ text: Englischer Angriff: Weiß rochiert lang und stürmt mit g4. Dein Ziel ist 
 - Achte auf Opfer auf e6, d5 und b5 (Sd5, Sf5, Lxb5).
 - Gegen Anti-Sizilianer (Alapin, Morra, Grand Prix, Geschlossen) brauchst du eigene Pläne.
 
+## Praxis statt Engine
+Stockfish gibt Weiß rund +0,3. Du spielst dafür auf Gewinn, denn die Stellung ist nicht symmetrisch. Unter 1800 Elo triffst du öfter auf Nebenwege als auf Offenes Sizilianisch.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

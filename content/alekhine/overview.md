@@ -54,6 +54,13 @@ Die Engine sieht Weiß meist leicht vorn. Das ist der Preis für ein Spiel, in d
 - Du verlierst Tempi mit dem Springer.
 - Vierbauernangriff ist scharf und gut vorbereitet.
 
+## Langfristige Chancen
+- Überdehnt Weiß die Mitte, werden d4 und e5 im Endspiel zu Zielen.
+
+## Risiken
+- Greifst du die Mitte nicht an, erdrückt sie dich.
+- Der Springer auf b6 steht oft abseits.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

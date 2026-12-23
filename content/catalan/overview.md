@@ -31,6 +31,10 @@ text: Katalanischer Aufbau: Der Lg2 zielt auf b7 und d5.
 ## Langfristige Chancen
 Die lange Diagonale bleibt auch im Endspiel stark: ein kleiner, aber stabiler Vorteil.
 
+## Risiken
+- Hält Schwarz den Bauern c4 mit ...b5 fest, brauchst du Geduld und a4.
+- Ohne Druck auf der Diagonale bleibt nur ein ausgeglichenes Endspiel.
+
 ## Praxis statt Engine
 Ruhiger Aufbau, kleiner Vorteil. Auf 500–1800 Elo reicht: g3, Lg2, 0-0, dann c4 zurückholen.
 

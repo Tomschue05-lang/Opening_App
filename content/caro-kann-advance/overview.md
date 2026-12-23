@@ -47,6 +47,9 @@ text: Der Läufer auf g6 ist jetzt gefangen.
 - Nach 4.h4 und g4 wird dein eigener König luftig.
 - Nimmt die Dame b2, brauchst du schnelle Entwicklung für den Bauern.
 
+## Praxis statt Engine
+Stockfish gibt dir rund +0,3, ein kleiner Raumvorteil. Praktisch ist er mehr wert, denn Schwarz steht eng und muss c5 rechtzeitig finden.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

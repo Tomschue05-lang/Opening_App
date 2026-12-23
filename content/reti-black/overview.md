@@ -51,6 +51,9 @@ text: Tennison-Gambit: ...f5 jagt den Springer, du hast die Mitte.
 - ...e6 sperrt den Läufer c8 ein. Wenn möglich, zieh ihn vorher heraus.
 - Im Tennison öffnet ...f5 deinen König, rochiere lang und achte auf Lb5+.
 
+## Praxis statt Engine
+Stockfish gibt Weiß nur +0,2. Weiß droht früh nichts, will dich aber in eine fremde Struktur lenken. Mit d5 und einem festen Aufbau bleibst du auf bekanntem Boden.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

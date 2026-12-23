@@ -47,6 +47,9 @@ text: Carlsbad-Struktur: Fesselung auf f6, Turm auf die c-Linie und später b4-b
 - Im Albin-Gegengambit droht die Lasker-Falle (Unterverwandlung in einen Springer).
 - Zu passives Spiel lässt Schwarz befreien und ausgleichen.
 
+## Praxis statt Engine
+Stockfish gibt dir rund +0,2, Weiß gewinnt in Meisterpartien 31 %, Schwarz 18 %. Der Druck auf d5 wirkt langfristig. Schnelle Siege gibt es nur, wenn Schwarz den Bauern c4 festhält.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

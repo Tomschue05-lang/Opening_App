@@ -50,6 +50,9 @@ text: Schach und Angriff auf e5: Der Läufer geht verloren.
 - Nimm b2 nur, wenn du Sb5 oder Tb1 berechnet hast.
 - Nach 3.dxc5 mit ...e5 musst du genau weiterspielen, sonst bleibt nur der Minusbauer.
 
+## Praxis statt Engine
+Stockfish sieht fast Gleichstand (+0,1). London ist bequem, nicht besser. Mit c5 und Db6 stellst du sofort Fragen, statt nur mitzuspielen.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

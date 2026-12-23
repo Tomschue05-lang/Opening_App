@@ -31,6 +31,13 @@ text: c4 und das Fianchetto kontrollieren d5 und die Diagonale.
 ## Langfristige Chancen
 Mit dem Raum am Damenflügel und der Diagonale entstehen Chancen gegen Schwächen auf d6 und b7.
 
+## Risiken
+- Spielst du zu langsam, nimmt Schwarz mit ...d5 oder ...e5 die ganze Mitte.
+- Das Feld d4 ist nach c4 schwach, ein Springer dort stört dich.
+
+## Praxis statt Engine
+Stockfish gibt dir nur rund +0,2, weniger als 1.e4. Dafür kennen viele Gegner die Pläne nicht, und du bestimmst die Struktur. Schnelle Siege sind selten.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

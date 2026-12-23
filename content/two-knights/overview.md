@@ -42,6 +42,9 @@ text: Gegen Sg5: erst ...d5, dann der Springer jagt den Läufer.
 - Fried-Liver-Opfer auf f7 nach ...Sxd5.
 - Zu früher Bauerngewinn kostet Entwicklung.
 
+## Praxis statt Engine
+Stockfish sieht fast Gleichstand (+0,1). Nach 4.Sg5 ist 5...Sa5 der sichere Weg. 5...Sxd5 und der Traxler 4...Lc5 sind objektiv schlechter, aber voller Fallen.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

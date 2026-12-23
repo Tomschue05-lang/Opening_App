@@ -49,6 +49,9 @@ text: Lc4 und Db3 verhindern die schwarze Rochade.
 - 4.e4 ist nur eine Falle. Nach 4...Lg7 ist es ausgeglichen, besser ist 4.Lg3.
 - Gegen ...f4 genau rechnen, bevor du den Läufer stehen lässt.
 
+## Praxis statt Engine
+Stockfish gibt dir nach 2.Lg5 rund +0,6. Der Zug ist selten vorbereitet und stört den üblichen Aufbau mit Sf6 sofort.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

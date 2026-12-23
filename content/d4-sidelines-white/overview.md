@@ -42,6 +42,9 @@ text: Du greifst am Damenflügel an, Schwarz mit ...f5 am Königsflügel.
 - Nach 2...e5 3.dxe5 steht Schwarz trotz Königszug gut.
 - Bei Tschigorin drücken die schwarzen Figuren schnell auf e4.
 
+## Praxis statt Engine
+Gegen seltene Züge zeigt Stockfish meist +0,5 bis +1 für dich. Du musst dafür nichts auswendig wissen: Mitte besetzen, entwickeln, rochieren.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

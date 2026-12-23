@@ -47,6 +47,9 @@ text: Lettisches Gambit: Der Läufer zielt auf f7, d4 stützt den Springer.
 - Nach Turmgewinn die Dame zurückholen, bevor du weiter schlägst.
 - Gegen 3...De7 nicht Dh5+ geben, sondern 4.Sf3.
 
+## Praxis statt Engine
+Viele Nebenzüge kosten Schwarz laut Stockfish sofort einen Bauern oder mehr. Der Vorteil kommt aber nur, wenn du die Antwort kennst. Sonst reicht es, e5 und f7 anzugreifen.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

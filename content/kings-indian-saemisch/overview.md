@@ -41,6 +41,9 @@ text: Nicht 11.Lxd4: Nach ...exd4 und Dxd4 gewinnt ...Sxe4 die Dame.
 - Bei offener c-Linie ist die lange Rochade nicht automatisch sicher.
 - Gegen 6...c5 bringt der Bauerngewinn kaum Vorteil, weil Schwarz aktiv wird. Spiele lieber Sge2.
 
+## Praxis statt Engine
+Stockfish gibt dir rund +0,2, in Meisterpartien gewinnt Weiß 36 %, Schwarz 25 %. Praktisch ist dein Plan einfacher: Dd2, lange Rochade, g4 und h4.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

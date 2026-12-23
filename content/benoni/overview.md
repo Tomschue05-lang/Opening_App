@@ -35,6 +35,14 @@ text: Typische Struktur: Der Lg7 und der Sf6 setzen e4 unter Druck.
 - **10.0-0? (Vier Bauern mit ...Te8)**: 10...Sxe4! 11.Sxe4 Txe4 mit Mehrbauer.
 - **7.Lg5**: ...h6 und ...g5 vertreiben den Läufer.
 
+## Langfristige Chancen
+- Deine Mehrheit am Damenflügel läuft im Endspiel mit ...c4 und ...b5.
+- Der Lg7 wird stärker, je mehr Figuren getauscht sind.
+
+## Risiken
+- Bricht Weiß mit e5 durch, wird d5 zum gefährlichen Freibauern.
+- Ohne ...b5 oder ...f5 stehst du eng und ohne Plan.
+
 ## Praxis statt Engine
 Die Engine gibt Weiß +0,5 bis +1. Auf 500–1800 Elo gewinnt Benoni trotzdem oft: Dein Plan (...a6, ...b5, Läufer g7, Turm e8) ist klar, Weiß muss genau rechnen.
 

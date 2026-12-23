@@ -47,6 +47,9 @@ text: Abtausch: 5...Dd4 greift e5 und e4 an, den Bauern bekommst du zurück.
 - Im Marshall gibst du einen Bauern. Ohne Angriff stehst du schlechter.
 - Im Abtausch solltest du nicht passiv ins Bauernendspiel tauschen.
 
+## Praxis statt Engine
+Stockfish gibt Weiß rund +0,3. Unter 1800 Elo spielen die meisten Gegner nur die ersten fünf Züge richtig. Lerne die Ideen a6, b5, d6 und Le7 statt langer Varianten.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

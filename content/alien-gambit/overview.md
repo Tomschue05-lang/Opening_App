@@ -56,6 +56,9 @@ text: Fesselung: Die Dame d5 kann nicht weg.
 - Kein Damentausch, keine Pausen: Jeder ruhige Zug gibt Schwarz Zeit zum Konsolidieren.
 - Spiele das Gambit nicht in langen Partien gegen starke Gegner.
 
+## Praxis statt Engine
+Ehrlich: Das Opfer 6.Sxf7 ist objektiv schlecht, Stockfish sieht dich rund zwei Bauern hinten. In Blitz und Schnellschach unter etwa 1600 Elo ist der offene König trotzdem schwer zu verteidigen. In langen Partien nimm eine solide Variante.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

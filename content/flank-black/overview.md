@@ -50,6 +50,9 @@ text: Die Diagonale zum König ist offen: ...Dh4 ist matt.
 - Im From-Gambit musst du angreifen, sonst fehlt der Bauer.
 - Zieh ruhig, wenn Weiß keine Fehler macht: Viele Linien sind nur ausgeglichen.
 
+## Praxis statt Engine
+Stockfish sieht dich nach 1.f4 minimal vorn. Flügelzüge sind nicht falsch, aber sie überlassen dir die Mitte. Nimm sie dir mit d5 oder e5.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

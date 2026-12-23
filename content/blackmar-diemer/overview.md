@@ -40,6 +40,9 @@ text: Nach 5.Sxf3: schnelle Entwicklung gegen den König.
 - **Pro**: offene Linien, klarer Angriffsplan, wenig Theorie für den Gegner.
 - **Contra**: ein Bauer weniger; gute Verteidiger kommen auf gleich oder besser. Auf 500–1800 Elo selten.
 
+## Praxis statt Engine
+Ehrlich: Stockfish sieht dich nach 4.f3 rund 0,6 Bauern hinten, in Meisterpartien gewinnt Schwarz doppelt so oft. Unter 1800 Elo machen offene Linien und der Angriff auf h7 das oft wett. Erwarte aber keinen Vorteil gegen gute Verteidigung.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

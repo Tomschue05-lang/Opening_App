@@ -42,6 +42,9 @@ text: Gegen 4...b6 hast du das Zentrum: rochieren, f4 und e5.
 - Gegen 4...d5 5.cxd5 exd5 ist die Stellung ausgeglichen.
 - Jage keine Bauern, solange dein König in der Mitte steht. Bring erst den Königsflügel heraus.
 
+## Praxis statt Engine
+Stockfish sieht nur +0,1, gut die Hälfte der Meisterpartien endet remis. Mit Dc2 vermeidest du Doppelbauern und spielst auf das Läuferpaar. Der Vorteil zeigt sich erst spät.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

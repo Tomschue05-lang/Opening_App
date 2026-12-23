@@ -49,6 +49,9 @@ text: Steinitz-Variante: ...c5 gegen die Basis, später ...f6 gegen die Spitze. 
 - Achte auf das Läuferopfer Lxh7+ (der griechische Geschenkangriff), wenn dein König auf g8 steht.
 - Nicht auf ...Sxd4 nehmen, wenn Lb5+ die Dame gewinnt.
 
+## Praxis statt Engine
+Stockfish gibt Weiß rund +0,4, mehr als nach 1...e5. Dafür kennst du die Pläne immer: c5, Druck auf d4, später f6. Der Lc8 bleibt dein Sorgenkind.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

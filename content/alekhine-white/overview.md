@@ -42,6 +42,9 @@ text: 6.e6 stört den Aufbau: Schwarz muss mit dem f-Bauern schlagen.
 - Zu viele Bauern vorziehen lässt Löcher hinter ihnen.
 - Der Bauer c4 kann schwach werden, deck ihn mit b3.
 
+## Praxis statt Engine
+Stockfish gibt dir nach 1.e4 Sf6 2.e5 rund +0,7. Praktisch zählt: Dein Raumvorteil hilft nur, solange die Bauern gedeckt sind. Rücke lieber nur bis d4 und e5 vor und entwickle dann.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

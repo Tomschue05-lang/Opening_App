@@ -25,6 +25,17 @@ text: Entwicklung mit Tempo: Lc4 zielt auf f7, De2 und Td1 folgen.
 - Bei genauer Verteidigung bleibt ein Bauer weniger.
 - Du musst die Initiative halten, sonst gerät der Angriff ins Stocken.
 
+## Langfristige Chancen
+- Türme auf c1 und d1 drücken auf Dame und d-Bauer, auch ohne direkten Angriff.
+- Ein Springer auf d5 ist oft den Bauern wert.
+
+## Risiken
+- Tauscht Schwarz viele Figuren, bleibt der Mehrbauer übrig und das Endspiel ist schlecht für dich.
+- Ohne e5 oder Sd5 läuft der Angriff ins Leere.
+
+## Praxis statt Engine
+Stockfish sieht dich rund 0,2 bis 0,3 Bauern hinten, in Meisterpartien gewinnt Schwarz öfter (36 % gegen 25 %). Unter 1800 Elo ist das Gambit viel stärker, weil Schwarz unter Zeitdruck genaue Züge finden muss.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

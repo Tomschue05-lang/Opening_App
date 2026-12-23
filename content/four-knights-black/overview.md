@@ -50,6 +50,9 @@ text: Rubinstein: Der Springer greift den Läufer an und lässt e5 ungedeckt.
 - Achte nach der langen Rochade auf Sb5.
 - In den ruhigen 4.d3 und 4.d4 Linien ist das Spiel ausgeglichen.
 
+## Praxis statt Engine
+Stockfish sieht +0,2, gut die Hälfte der Meisterpartien endet remis. Unter 1800 Elo entscheidet, wer die Gabeltricks auf e4 und d5 kennt.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

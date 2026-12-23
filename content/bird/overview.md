@@ -33,6 +33,7 @@ text: Bird-Aufbau: f4 und Sf3 kontrollieren e5.
 - Ein stabiles Zentrum mit d3, c3 und später e4.
 
 ## Risiken
+- Nach 1.f4 e5 2.fxe5 d6 3.exd6 Lxd6 droht Dh4+ mit Matt. Spiel sofort 4.Sf3.
 - Im From-Gambit wird Schwarz mit ...g5 und ...g4 gefährlich, wenn du die Linie nicht kennst.
 - Ohne Kontrolle über e4 gerät dein Zentrum in Not.
 

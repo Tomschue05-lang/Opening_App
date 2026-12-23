@@ -42,6 +42,13 @@ text: Mieses: e5 vertreibt den Springer und gewinnt Raum.
 - Offene Stellung passt zu aktiven Figuren.
 - Risiko: Schwarz hat gesunde Struktur, wenn er ruhig bleibt.
 
+## Risiken
+- Dein Sd4 wird sofort angegriffen, du brauchst einen Zug zu seinem Schutz.
+- Die Mitte ist offen: Bleibt dein König stehen, wird es auf der e-Linie gefährlich.
+
+## Praxis statt Engine
+Stockfish sieht fast Gleichstand (+0,1). Praktisch bekommst du offene Linien und klare Ziele, und Schwarz muss früh genaue Züge finden.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

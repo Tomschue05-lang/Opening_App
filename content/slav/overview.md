@@ -48,6 +48,9 @@ text: Moskau: ...g5 und ...b5 festigen den Mehrbauern.
 - Halten mit ...b5 geht gut nach 5.e3 oder 5.e4, aber nicht nach 5.a4.
 - Moskau und Botwinnik sind scharf: Spiel sie erst, wenn du die Linien kennst.
 
+## Praxis statt Engine
+Stockfish gibt Weiß rund +0,3, mehr als die Hälfte der Meisterpartien endet remis. Praktisch angenehm: Dein Lc8 kommt meist heraus, und du hast kaum Schwächen.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

@@ -43,6 +43,9 @@ text: ...d5 befreit deine Stellung, der Springer hat g4 im Blick.
 - Nach 4.Sg5 h6 5.Sxf7 nimmst du und läufst mit dem König weg. Du stehst klar besser.
 - Gegen e5 muss die Fesselung oder der Gegenschlag stimmen.
 
+## Praxis statt Engine
+Stockfish sieht Gleichstand (+0,1). Die Stellung ist offen, darum zählt jeder Zug: Mit Lc5 oder Sf6 greifst du sofort an.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

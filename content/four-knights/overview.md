@@ -38,6 +38,10 @@ text: Schottisch: Nxc6 gibt Schwarz Doppelbauern.
 ## Langfristige Chancen
 - Das Läuferpaar und die Bauernstruktur geben dir im Endspiel einen kleinen Vorteil.
 
+## Risiken
+- Die Stellung ist symmetrisch: Ohne Plan wird es schnell remis.
+- Achte auf die Gabel ...Sxe4 mit ...d5.
+
 ## Praxis statt Engine
 Solide, wenig Theorie, Pläne: Te1, h3, Sc3-d5.
 

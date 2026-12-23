@@ -45,6 +45,9 @@ text: Gegen 2...Sf6: c4 vertreibt den Springer, du hast zwei Bauern im Zentrum.
 - Die Dame nicht planlos jagen: Entwicklung geht vor.
 - Gegen Portugiesisch 3...Lg4 nicht gierig werden, erst sicher rochieren.
 
+## Praxis statt Engine
+Stockfish gibt dir rund +0,7. Der Vorteil ist Entwicklung: Greif die Dame mit Figurenzügen an und rochiere schnell, statt Bauern zu jagen.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

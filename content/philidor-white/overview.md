@@ -42,6 +42,9 @@ text: Opernpartie: Dame und Läufer zielen auf f7, b7 hängt auch.
 - Lass ...d5 nicht zu, sonst befreit sich Schwarz.
 - Opfer nur, wenn die schwarzen Figuren wirklich gefesselt sind.
 
+## Praxis statt Engine
+Stockfish gibt dir rund +0,4, und Weiß gewinnt in Meisterpartien 40 %. Schwarz steht eng, aber fest. Entwickle schnell, statt sofort einen Angriff zu erzwingen.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

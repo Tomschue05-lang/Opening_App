@@ -41,6 +41,9 @@ text: Die Falle: Nach 8...Da3 greifen beide Springer c7 an.
 - Nach 6.Lc3 gewinnt Schwarz mit ...Lb4. Dieser Zug ist der Kern der Falle.
 - Halte e5 nicht um jeden Preis, Entwicklung zählt mehr.
 
+## Praxis statt Engine
+Stockfish gibt dir rund +1,4, das Gambit ist objektiv schlecht. Praktisch lebt es von einer Falle: Nach Db4+ darfst du nicht mit Ld2 und Lc3 in die Fesselung laufen.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

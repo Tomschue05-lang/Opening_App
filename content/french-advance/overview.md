@@ -48,6 +48,9 @@ text: 9.Lb5+ gibt Schach und öffnet deiner Dame den Weg nach d4.
 - Das Bauernopfer mit 6.Ld3 und 8.0-0 ist zweifelhaft.
 - f4 zu früh gezogen öffnet die Diagonale zu deinem König.
 
+## Praxis statt Engine
+Stockfish gibt dir nur +0,2. Praktisch ist die Vorstoßvariante stark, weil Schwarz eng steht. Sie kippt, sobald d4 fällt.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

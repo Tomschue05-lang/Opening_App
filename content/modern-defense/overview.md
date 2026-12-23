@@ -39,6 +39,13 @@ text: Klassisch: Läufer fesselt den Sf3, dann ...e5 gegen d4.
 - Gegen den 150-Angriff droht Lh6 und ein schneller Angriff.
 - Passives Spiel ohne Hebel wird gefährlich.
 
+## Langfristige Chancen
+- Je mehr Bauern in der Mitte verschwinden, desto stärker wird dein Lg7.
+
+## Risiken
+- Weiß bekommt die ganze Mitte. Ohne ...c5 oder ...e5 wirst du erdrückt.
+- Gegen Lh6 und h4-h5 ist eine frühe Rochade gefährlich.
+
 ## Praxis statt Engine
 Flexibel: ...g6, ...Lg7, ...d6, dann ...e5 oder ...c5.
 

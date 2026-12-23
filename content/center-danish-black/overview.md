@@ -44,6 +44,9 @@ text: Weiß hat einen einzelnen Bauern auf d4. Alle deine Figuren zielen darauf.
 - Nach 4.e5 dxc3 musst du zuerst den König sichern.
 - In der Linie 4.Dxd4 Sf6 musst du mit ...Se4 aktiv bleiben.
 
+## Praxis statt Engine
+Stockfish sieht dich nach 2...exd4 schon minimal vorn. Gefährlich wird es nur, wenn du alle Bauern nimmst und nicht entwickelst. Mit d5 gibst du einen zurück und stehst gut.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

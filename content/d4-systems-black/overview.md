@@ -50,6 +50,9 @@ text: Trompowsky: Du hast das Läuferpaar, Weiß das Zentrum.
 - Pass auf Opfer auf h7 auf, sobald e4 oder Se5 kommt.
 - Im Gambit will Weiß über die f-Linie angreifen, also entwickle erst.
 
+## Praxis statt Engine
+Stockfish sieht nur +0,2 für Weiß, und über die Hälfte der Meisterpartien endet remis. Die Systeme sind bequem, nicht gefährlich. Mit c5 nimmst du ihnen den ruhigen Verlauf.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

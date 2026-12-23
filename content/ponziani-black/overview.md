@@ -43,6 +43,9 @@ text: ...e4 greift den Springer an, du übernimmst das Zentrum.
 - Lerne die Zugfolge 6...Lxf2+ und 7...Lb6 genau.
 - Wenn dir das zu wild ist, kannst du 5...Se7 spielen.
 
+## Praxis statt Engine
+Stockfish sieht nach 3...Sf6 Gleichstand. Gefährlich ist nur Unkenntnis: Mit Sf6 oder d5 schlägst du sofort in der Mitte zurück.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 

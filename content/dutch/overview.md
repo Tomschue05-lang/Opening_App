@@ -33,6 +33,14 @@ text: Stonewall: Die Mauer sichert den Springer auf e4.
 
 > Merke: Erst e4 sichern, dann den Königsflügel angreifen.
 
+## Langfristige Chancen
+- Der Vorstoß ...e5 gibt deinen Figuren Raum für den Königsangriff.
+- Die halboffene f-Linie bleibt dir nach ...fxe4 erhalten.
+
+## Risiken
+- Das Feld e6 und die Diagonale h5-e8 sind geschwächt, achte auf frühe Schachs.
+- Kommt Weiß zu e4, steht dein König unsicher.
+
 ## Praxis statt Engine
 Ehrgeizig und asymmetrisch: ...Sf6, ...e6, ...Le7, 0-0, ...d6, ...De8, ...Dh5.
 

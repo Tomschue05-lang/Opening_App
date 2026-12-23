@@ -48,6 +48,9 @@ text: Sweschnikow: Dein Springer sitzt auf d5, der andere geht über c2.
 - Bei entgegengesetzter Rochade zählt jedes Tempo.
 - Gegen 2...g6 mit frühem ...d5 ist die Stellung nur ausgeglichen.
 
+## Praxis statt Engine
+Stockfish gibt dir rund +0,2, Weiß gewinnt in Meisterpartien 31 %, Schwarz 25 %. Offenes Sizilianisch ist scharf: Du brauchst mehr Wissen als im Alapin, bekommst aber echte Angriffe.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 
