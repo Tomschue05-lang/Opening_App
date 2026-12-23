@@ -8,7 +8,7 @@
 3. Nxe5 { Weiß nimmt den Bauern. Spiele erst d6, nie sofort Sxe4. }
 3... d6 { Schwarz holt e5, Weiß schlägt d6. Droht: dxe5. [%hint Vertreib den Springer, bevor du e4 holst.] }
 4. Nf3 { Der Springer geht zurück. Jetzt hängt e4. }
-4... Nxe4 { Erst jetzt holst du den Bauern zurück. }
+4... Nxe4 { Erst jetzt holst du den Bauern zurück. [%hint Hol den Bauern zurück.] }
 5. c4 { Weiß bremst d5. }
 5... Be7 { Der Läufer stützt den Springer und entwickelt. [%cal Gf8e7] [%hint Stütze den Springer und entwickle.] }
 6. d4 { Weiß nimmt die Mitte. }
@@ -20,5 +20,5 @@
 9. Qh5 { Doppelangriff auf h7 und g5. Droht: Dxh7#. [%cal Rh5h7] }
 9... Re8+ { Schach auf der offenen e-Linie. [%cal Gf8e8] [%hint Gib Schach auf der e-Linie.] }
 10. Kd1 { Der König weicht aus. Jetzt musst du h7 decken. Droht: Dxh7+. [%cal Rh5h7] }
-10... h6 { Du deckst Läufer und h7 mit einem Zug. Droht: Lxc1. [%cal Gh6g5] }
+10... h6 { Du deckst Läufer und h7 mit einem Zug. Droht: Lxc1. [%cal Gh6g5] [%hint Ein ruhiger Zug mit dem h-Bauern hilft hier.] }
 *

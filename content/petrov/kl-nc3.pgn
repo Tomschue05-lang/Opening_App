@@ -8,7 +8,7 @@
 3. Nxe5 { Weiß nimmt den Bauern. Spiele erst d6, nie sofort Sxe4. }
 3... d6 { Schwarz holt e5, Weiß schlägt d6. Droht: dxe5. [%hint Vertreib den Springer, bevor du e4 holst.] }
 4. Nf3 { Der Springer geht zurück. Jetzt hängt e4. }
-4... Nxe4 { Erst jetzt holst du den Bauern zurück. }
+4... Nxe4 { Erst jetzt holst du den Bauern zurück. [%hint Hol den Bauern zurück.] }
 5. Nc3 { Weiß fragt den Springer. Droht: Sxe4. [%cal Rc3e4] }
 5... Nxc3 { Tauscht den aktiven Springer. [%hint Tausche den aktiven Springer.] }
 6. dxc3 { Weiß nimmt zurück und öffnet Linien. Er plant die lange Rochade. }
@@ -18,11 +18,11 @@
 8. Qd2 { Weiß bereitet die lange Rochade vor. }
 8... Nd7 { Springer umgeht die Fesselung und geht nach f6. [%cal Gd7f6] [%hint Entkomm der Fesselung und plane den Rückweg.] }
 9. O-O-O { Weiß plant den Bauernsturm mit h4 und g4. }
-9... Nf6 { Der Springer schützt den Königsflügel und schaut nach e4 und g4. [%cal Gf6g4] }
+9... Nf6 { Der Springer schützt den Königsflügel und schaut nach e4 und g4. [%cal Gf6g4] [%hint Stell den Springer auf ein besseres Feld.] }
 10. Bd3 { Weiß schaut nach h7. }
-10... c5 { Du greifst am Damenflügel an, dort steht der weiße König. [%cal Gc5c4] }
+10... c5 { Du greifst am Damenflügel an, dort steht der weiße König. [%cal Gc5c4] [%hint Ein ruhiger Zug mit dem c-Bauern hilft hier.] }
 11. Rhe1 { Weiß besetzt die e-Linie. }
-11... Be6 { Du greifst a2 an. [%cal Ge6a2] }
+11... Be6 { Du greifst a2 an. [%cal Ge6a2] [%hint Greif einen Bauern mit dem Läufer an.] }
 12. Kb1 { Weiß deckt a2. }
-12... Qa5 { Deine Dame bedrängt den König. Droht: Lxa2+. [%cal Ge6a2,Ga5a2] }
+12... Qa5 { Deine Dame bedrängt den König. Droht: Lxa2+. [%cal Ge6a2,Ga5a2] [%hint Gib der Dame ein besseres Feld.] }
 *

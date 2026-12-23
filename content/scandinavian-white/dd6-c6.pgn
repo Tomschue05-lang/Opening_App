@@ -7,9 +7,9 @@
 2... Qxd5 { Schwarz nimmt zurück, die Dame steht früh im Freien. }
 3. Nc3 { Tempo auf die Dame. [%cal Gc3d5] [%hint Entwickle mit Angriff auf die Dame.] }
 3... Qd6 { Die Dame bleibt nahe der Mitte. Später greifst du sie mit Lf4 an. }
-4. d4 { Du nimmst die Mitte. [%cal Gc1f4] }
+4. d4 { Du nimmst die Mitte. [%cal Gc1f4] [%hint Nimm mit dem d-Bauern Einfluss auf die Mitte.] }
 4... Nf6 { Schwarz entwickelt und kontrolliert e4. }
-5. Nf3 { Du entwickelst und kontrollierst e5. [%cal Gf3e5] }
+5. Nf3 { Du entwickelst und kontrollierst e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
 5... c6 { Schwarz verhindert Sb5. }
 6. Ne5 { Springer ins Zentrum. [%csl Ge5] [%hint Springer nach vorn ins Zentrum.] }
 6... Nbd7 { Schwarz fragt den Springer. Droht: Sxe5. [%cal Rd7e5] }
@@ -19,7 +19,7 @@
 8... Nb6 { Schwarz tauscht deinen aktiven Springer. }
 9. Bf4 { Mit Tempo auf die Dame. [%cal Gf4c7] [%hint Entwickle mit Angriff auf die Dame.] }
 9... Qd7 { Die Dame weicht deinem Läufer aus. }
-10. Nxb6 { Du tauschst und gibst Schwarz Doppelbauern. Droht: Sxa8. [%cal Gb6a8] }
+10. Nxb6 { Du tauschst und gibst Schwarz Doppelbauern. Droht: Sxa8. [%cal Gb6a8] [%hint Schlag den Springer mit dem Springer.] }
 10... axb6 { Schwarz nimmt zurück und öffnet die a-Linie. Droht: Dxd4. [%cal Rd7d4] }
 11. O-O-O { Turm auf d1, König sicher. [%cal Gd1d4] [%hint Rochiere lang.] }
 *

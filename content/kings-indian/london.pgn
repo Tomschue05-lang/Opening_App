@@ -2,15 +2,15 @@
 [Result "*"]
 
 1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... Nf6 { Du verhinderst e4 und entwickelst. [%cal Gf6e4] }
+1... Nf6 { Du verhinderst e4 und entwickelst. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
 2. Nf3 { Weiß entwickelt und kontrolliert e5. }
-2... g6 { Du stellst den Läufer nach g7. [%cal Gf8g7] }
+2... g6 { Du stellst den Läufer nach g7. [%cal Gf8g7] [%hint Ein ruhiger Zug mit dem g-Bauern hilft hier.] }
 3. Bf4 { Der London-Aufbau: Weiß kontrolliert e5. }
-3... Bg7 { Der Läufer drückt auf die lange Diagonale. [%cal Gg7d4] }
+3... Bg7 { Der Läufer drückt auf die lange Diagonale. [%cal Gg7d4] [%hint Bring den Läufer auf die lange Diagonale.] }
 4. e3 { Weiß stützt d4. }
-4... d6 { Du nimmst dem Lf4 das Feld e5. [%cal Gd6e5] }
+4... d6 { Du nimmst dem Lf4 das Feld e5. [%cal Gd6e5] [%hint Stütze den Zentrumsvorstoß zuerst.] }
 5. h3 { Weiß schafft dem Läufer ein Rückzugsfeld auf h2. }
-5... O-O { Dein König ist sicher. Jetzt greifst du mit c5 an. [%cal Gc7c5] }
+5... O-O { Dein König ist sicher. Jetzt greifst du mit c5 an. [%cal Gc7c5] [%hint Bring den König in Sicherheit.] }
 6. Be2 { Weiß macht die Rochade frei. }
 6... c5 { Gegen London: Druck auf d4 und b2. [%cal Gc5d4] [%hint Greif d4 mit dem c-Bauern an.] }
 7. c3 { Weiß stützt d4. }

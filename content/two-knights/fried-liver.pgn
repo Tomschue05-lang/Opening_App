@@ -8,7 +8,7 @@
 3. Bc4 { Weiß schaut nach f7. }
 3... Nf6 { Zweispringerspiel: Druck auf e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer zum Zentrum.] }
 4. Ng5 { Weiß greift f7 doppelt an. Droht: Sxf7. [%cal Rg5f7] }
-4... d5 { Du schließt die Diagonale nach f7. Droht: dxc4. [%cal Gd5c4] }
+4... d5 { Du schließt die Diagonale nach f7. Droht: dxc4. [%cal Gd5c4] [%hint Vertreib den Läufer mit einem Bauern.] }
 5. exd5 { Weiß nimmt und greift den Sc6 an. Droht: dxc6. [%cal Rd5c6] }
 5... Nxd5 { Der gefährliche Zug: Weiß kann auf f7 opfern. [%hint Gleiche das Material aus.] }
 6. Nxf7 { Weiß opfert den Springer und zieht deinen König heraus. Droht: Sxd8. [%cal Rf7d8] }
@@ -20,9 +20,9 @@
 9. O-O { Weiß bringt den Turm. Droht: a3. [%cal Ra2a3] }
 9... c6 { Nimmt dem Springer d5. [%cal Gc6d5] [%hint Stütze das Zentrum und gib der Dame Raum.] }
 10. d4 { Weiß öffnet Linien gegen deinen König. Droht: Te1. [%cal Rf1e1] }
-10... Qf6 { Du bietest den Damentausch an. Droht: Dxf3. [%cal Gf6f3] }
+10... Qf6 { Du bietest den Damentausch an. Droht: Dxf3. [%cal Gf6f3] [%hint Gib der Dame ein besseres Feld.] }
 11. Qd1 { Weiß behält die Damen. Droht: Se4. [%cal Rc3e4] }
-11... Ke7 { Dein König verlässt die Fesselung. [%cal Ge7d8] }
+11... Ke7 { Dein König verlässt die Fesselung. [%cal Ge7d8] [%hint Der König braucht ein sichereres Feld.] }
 12. Re1 { Weiß greift e5 an. Droht: Txe5+. [%cal Re1e5] }
-12... Qg6 { Deine Dame weicht aus und zielt auf c2 und g2. [%cal Gg6c2,Gg6g2] }
+12... Qg6 { Deine Dame weicht aus und zielt auf c2 und g2. [%cal Gg6c2,Gg6g2] [%hint Gib der Dame ein besseres Feld.] }
 *

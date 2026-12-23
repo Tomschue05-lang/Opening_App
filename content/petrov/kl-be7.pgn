@@ -8,9 +8,9 @@
 3. Nxe5 { Weiß nimmt den Bauern. Spiele erst d6, nie sofort Sxe4. }
 3... d6 { Schwarz holt e5, Weiß schlägt d6. Droht: dxe5. [%hint Vertreib den Springer, bevor du e4 holst.] }
 4. Nf3 { Der Springer geht zurück. Jetzt hängt e4. }
-4... Nxe4 { Erst jetzt holst du den Bauern zurück. }
+4... Nxe4 { Erst jetzt holst du den Bauern zurück. [%hint Hol den Bauern zurück.] }
 5. d4 { Weiß nimmt die Mitte. }
-5... d5 { Du stützt den starken Se4. [%cal Gd5e4] }
+5... d5 { Du stützt den starken Se4. [%cal Gd5e4] [%hint Stütze den Springer mit einem Zentrumsbauern.] }
 6. Bd3 { Weiß greift den Se4 an. }
 6... Be7 { Entwickelt und bereitet das Rochieren vor. [%hint Entwickle den Läufer, die Rochade naht.] }
 7. O-O { Weiß ist sicher. }
@@ -20,9 +20,9 @@
 9. c3 { Weiß stützt d4. }
 9... f5 { Der Springer e4 bleibt gestützt. [%cal Gf5e4] [%hint Stütze den Springer mit einem Bauern.] }
 10. Qb3 { Weiß greift b7 und d5 an. Droht: Dxb7. [%cal Rb3b7] }
-10... O-O { Du lässt b7 stehen: Entwicklung zählt mehr. Droht: Lxf3. [%cal Gg4f3] }
+10... O-O { Du lässt b7 stehen: Entwicklung zählt mehr. Droht: Lxf3. [%cal Gg4f3] [%hint Bring den König in Sicherheit.] }
 11. Nbd2 { Weiß entwickelt und greift den Se4 an. }
-11... Na5 { Du jagst die Dame und deckst b7. Droht: Sxb3. [%cal Ga5b3,Ga5b7] }
+11... Na5 { Du jagst die Dame und deckst b7. Droht: Sxb3. [%cal Ga5b3,Ga5b7] [%hint Greif die Dame mit dem Springer an.] }
 12. Qc2 { Die Dame weicht aus. Droht: Se5. [%cal Rf3e5] }
-12... Nc6 { Der Springer kehrt zurück und kontrolliert e5. [%cal Gc6e5] }
+12... Nc6 { Der Springer kehrt zurück und kontrolliert e5. [%cal Gc6e5] [%hint Stell den Springer auf ein besseres Feld.] }
 *

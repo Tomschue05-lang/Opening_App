@@ -2,22 +2,22 @@
 [Site "Chess.com"]
 [Result "*"]
 
-1. e4 { Tipp: Der Königsbauer zwei Felder. }
+1. e4 { Tipp: Der Königsbauer zwei Felder. [%hint Der Königsbauer zwei Felder.] }
 1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. d4 { Tipp: Greif e5 mit dem Damenbauern an. }
+2. d4 { Tipp: Greif e5 mit dem Damenbauern an. [%hint Greif e5 mit dem Damenbauern an.] }
 2... exd4 { Schwarz nimmt den Bauern und lockt deine Dame früh heraus. }
-3. c3 { Tipp: Biete einen Bauern an. }
+3. c3 { Tipp: Biete einen Bauern an. [%hint Biete einen Bauern an, statt auf d4 zurückzuschlagen.] }
 3... d5 { Schwarz lehnt ab und greift sofort e4 an. }
-4. exd5 { Schlag zurück, damit das Zentrum geöffnet wird. Tipp: Nimm den angreifenden Bauern. }
+4. exd5 { Schlag zurück, damit das Zentrum geöffnet wird. Tipp: Nimm den angreifenden Bauern. [%hint Schlag den Bauern mit einem Bauern.] }
 4... Qxd5 { Schwarz holt den Bauern zurück und stellt die Dame in die Mitte. }
-5. cxd4 { Du stellst das Zentrum wieder her, d4 ist jetzt ein isolierter Bauer. [%csl Yd4] Tipp: Nimm den Bauern auf d4 zurück. }
+5. cxd4 { Du stellst das Zentrum wieder her, d4 ist jetzt ein isolierter Bauer. [%csl Yd4] Tipp: Nimm den Bauern auf d4 zurück. [%hint Schlag den Bauern mit einem Bauern.] }
 5... Nc6 { Schwarz greift d4 zweimal an. Droht: Dxd4. [%cal Rd5d4] }
-6. Nf3 { Deckt d4 und entwickelt. [%cal Gf3d4] Tipp: Deck d4 mit einer Leichtfigur. }
+6. Nf3 { Deckt d4 und entwickelt. [%cal Gf3d4] Tipp: Deck d4 mit einer Leichtfigur. [%hint Entwickle den Königsspringer.] }
 6... Bg4 { Schwarz fesselt den Verteidiger von d4. Droht: Lxf3. [%cal Rg4f3] }
-7. Be2 { Hebt die Fesselung auf. Tipp: Stell eine Figur zwischen Springer und Dame. }
+7. Be2 { Hebt die Fesselung auf. Tipp: Stell eine Figur zwischen Springer und Dame. [%hint Entwickle den Läufer und decke f3.] }
 7... Bb4+ { Schwarz gibt Schach und nimmt deinem Springer den Angriff auf die Dame. }
-8. Nc3 { Blockt das Schach und greift die Dame an. [%cal Gc3d5] Tipp: Blocke das Schach mit Tempogewinn. }
+8. Nc3 { Blockt das Schach und greift die Dame an. [%cal Gc3d5] Tipp: Blocke das Schach mit Tempogewinn. [%hint Entwickle den Damenspringer mit Druck auf die Dame.] }
 8... Bxf3 { Schwarz tauscht den Verteidiger von d4. Droht: Lxe2. [%cal Rf3e2] }
-9. Bxf3 { Der Läufer greift die Dame auf d5 an. [%cal Gf3d5] Tipp: Nimm zurück und greif die Dame an. }
+9. Bxf3 { Der Läufer greift die Dame auf d5 an. [%cal Gf3d5] Tipp: Nimm zurück und greif die Dame an. [%hint Gleiche das Material aus.] }
 9... Qc4 { Die Dame verhindert deine Rochade und schaut auf d4. Droht: Lxc3+ mit Schach auf c3. [%cal Rb4c3] }
 *

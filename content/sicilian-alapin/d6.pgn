@@ -5,11 +5,11 @@
 1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
 2. c3 { Die Alapin: Weiß bereitet d4 vor, um mit einem Bauern zurückzunehmen. [%cal Gc3d4,Gd2d4] [%hint Bereite d4 mit einem Flügelbauern vor.] }
 2... d6 { Schwarz spielt ruhig und lässt dir die Mitte. }
-3. d4 { Du nimmst die Mitte. [%cal Gd4c5] }
+3. d4 { Du nimmst die Mitte. [%cal Gd4c5] [%hint Greif die gegnerischen Bauern mit dem d-Bauern an.] }
 3... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
 4. Bd3 { Deckt e4. [%cal Gd3e4] [%hint Decke e4 mit dem Läufer.] }
 4... Nc6 { Schwarz greift d4 an. Droht: cxd4 mit Sxd4. [%cal Rc5d4] }
-5. Nf3 { Du stützt d4. [%cal Gf3d4] }
+5. Nf3 { Du stützt d4. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
 5... cxd4 { Schwarz tauscht. Droht: dxc3. [%cal Rd4c3] }
 6. cxd4 { Du nimmst zurück und hast die volle Mitte. [%csl Gd4,Ge4] [%hint Nimm mit dem Bauern zurück.] }
 6... Bg4 { Schwarz fesselt den Sf3 und greift d4 an. Droht: Lxf3. [%cal Rg4f3] }
@@ -17,9 +17,9 @@
 7... Bxf3 { Schwarz tauscht. Droht: Lxd1. [%cal Rf3d1] }
 8. Qxf3 { Das Läuferpaar gehört dir. [%hint Nimm mit der Dame zurück.] }
 8... Ne5 { Der Springer greift Dame und Läufer an. Droht: Sxf3+. [%cal Re5f3] }
-9. Bb5+ { Dein Läufer entkommt mit Schach. [%cal Gb5e8] }
+9. Bb5+ { Dein Läufer entkommt mit Schach. [%cal Gb5e8] [%hint Gib Schach mit dem Läufer.] }
 9... Ned7 { Schwarz blockt mit dem Springer. }
-10. Nc3 { Du entwickelst und stützt e4. [%cal Ge4e5] }
+10. Nc3 { Du entwickelst und stützt e4. [%cal Ge4e5] [%hint Entwickle den Damenspringer.] }
 10... g6 { Schwarz will den Läufer nach g7 stellen und schwächt f6. }
 11. Bg5 { Du greifst den Sf6 an, der an den gefesselten Sd7 gebunden ist. Droht: Lxf6. [%cal Gg5f6] [%hint Greife den überlasteten Springer an.] }
 11... h6 { Schwarz fragt den Läufer. Droht: hxg5. [%cal Rh6g5] }

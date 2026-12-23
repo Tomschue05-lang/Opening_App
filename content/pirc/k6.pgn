@@ -3,30 +3,30 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. }
+1... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
 2. d4 { Weiß nimmt die volle Mitte. }
-2... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: Sxe4. }
+2... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: Sxe4. [%hint Greif den Bauern e4 mit einer Figur an.] }
 3. Nc3 { Weiß deckt e4. }
-3... g6 { Schwarz öffnet mit g6 das Feld für den Läufer (Fianchetto). }
+3... g6 { Schwarz öffnet mit g6 das Feld für den Läufer (Fianchetto). [%hint Mach Platz für den Läufer auf g7.] }
 4. Nf3 { Klassisch: Weiß entwickelt ruhig. }
-4... Bg7 { Schwarz entwickelt den Läufer nach g7. }
+4... Bg7 { Schwarz entwickelt den Läufer nach g7. [%hint Der Läufer geht auf die lange Diagonale.] }
 5. Be2 { Weiß macht die Rochade frei. }
-5... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. }
+5... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. [%hint Bring den König in Sicherheit.] }
 6. O-O { Weiß ist sicher. Droht: e5. [%cal Re4e5] }
-6... Bg4 { Schwarz entwickelt den Läufer nach g4. }
+6... Bg4 { Schwarz entwickelt den Läufer nach g4. [%hint Greif den Springer an, der d4 deckt.] }
 7. Be3 { Weiß stützt d4 gegen deinen Druck. }
-7... Nc6 { Schwarz entwickelt den Springer nach c6. }
+7... Nc6 { Schwarz entwickelt den Springer nach c6. [%hint Noch eine Figur gegen d4.] }
 8. Qd2 { Weiß stützt d4 und plant Lh6. }
-8... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. Droht: Lxf3. }
+8... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. Droht: Lxf3. [%hint Jetzt der Hebel im Zentrum.] }
 9. d5 { Weiß jagt den Springer. Droht: dxc6. [%cal Rd5c6] }
-9... Ne7 { Schwarz zieht den Springer nach e7. }
+9... Ne7 { Schwarz zieht den Springer nach e7. [%hint Der Springer wird angegriffen. Er soll später ...f5 unterstützen.] }
 10. Rad1 { Weiß besetzt die d-Linie. }
-10... Nd7 { Schwarz öffnet dem Lg7 die Diagonale und plant f5. }
+10... Nd7 { Schwarz öffnet dem Lg7 die Diagonale und plant f5. [%hint Stell den Springer auf ein besseres Feld.] }
 11. a4 { Weiß nimmt Raum am Damenflügel. }
-11... f5 { Der Lg4 steht noch auf der Linie des Le2. }
+11... f5 { Der Lg4 steht noch auf der Linie des Le2. [%hint Greif die gegnerischen Bauern mit dem f-Bauern an.] }
 12. Ng5 { Öffnet e2-g4 und droht Se6 mit Gabel. [%cal Ge2g4,Gg5e6] [%hint Ein Springerzug, der die Linie e2-g4 öffnet.] }
 ( 12. exf5?! { Normal, verpasst aber die Taktik. } )
-12... Bxe2 { Schwarz tauscht und greift die Dame oder den Turm an. Droht: Lxf1. [%cal Ge2f1] }
+12... Bxe2 { Schwarz tauscht und greift die Dame oder den Turm an. Droht: Lxf1. [%cal Ge2f1] [%hint Schlag den Läufer mit dem Läufer.] }
 13. Qxe2 { Se6 droht weiter. [%cal Gg5e6] [%hint Schlag zurück, die Drohung Se6 bleibt.] }
-13... f4 { Schwarz greift den Le3 an, übersieht aber Se6. Droht: fxe3. [%cal Gf4e3] }
+13... f4 { Schwarz greift den Le3 an, übersieht aber Se6. Droht: fxe3. [%cal Gf4e3] [%hint Ein ruhiger Zug mit dem f-Bauern hilft hier.] }
 *

@@ -4,23 +4,23 @@
 1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
 2. c3 { Die Alapin: Weiß bereitet d4 vor, um mit einem Bauern zurückzunehmen. [%cal Gc3d4,Gd2d4] [%hint Bereite d4 mit einem Flügelbauern vor.] }
 2... d6 { Schwarz spielt ruhig und lässt dir die Mitte. }
-3. d4 { Du nimmst die Mitte. [%cal Gd4c5] }
+3. d4 { Du nimmst die Mitte. [%cal Gd4c5] [%hint Greif die gegnerischen Bauern mit dem d-Bauern an.] }
 3... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
-4. Bd3 { Du deckst e4. [%cal Gd3e4] }
+4. Bd3 { Du deckst e4. [%cal Gd3e4] [%hint Decke e4 mit dem Läufer.] }
 4... Nc6 { Schwarz greift d4 an. Droht: cxd4 mit Sxd4. [%cal Rc5d4] }
-5. Nf3 { Du stützt d4. [%cal Gf3d4] }
+5. Nf3 { Du stützt d4. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
 5... cxd4 { Schwarz tauscht. Droht: dxc3. [%cal Rd4c3] }
 6. cxd4 { Du nimmst zurück und hast die volle Mitte. [%csl Gd4,Ge4] [%hint Nimm mit dem Bauern zurück.] }
 6... Bg4 { Schwarz fesselt den Sf3 und greift d4 an. Droht: Lxf3. [%cal Rg4f3] }
-7. d5 { Du jagst den Springer. Droht: dxc6. [%cal Gd5c6] }
+7. d5 { Du jagst den Springer. Droht: dxc6. [%cal Gd5c6] [%hint Greif den Springer mit dem d-Bauern an.] }
 7... Ne5 { Ein Fehler: Der Springer steht ungedeckt im Zentrum. }
 8. Nxe5 { Opfere die Dame! [%cal Rg4d1] [%hint Nimm den Springer, auch wenn die Dame hängt.] }
 8... Bxd1 { Schwarz nimmt die Dame und übersieht dein Schach. }
 9. Bb5+ { Schach: Jetzt fehlt dem König die Luft. [%hint Gib Schach mit dem Läufer.] }
 9... Nd7 { Schwarz muss blocken. }
-10. Bxd7+ { Du nimmst mit Schach. }
+10. Bxd7+ { Du nimmst mit Schach. [%hint Schlag den Springer mit dem Läufer und gib Schach.] }
 10... Qxd7 { Schwarz muss die Dame geben. }
-11. Nxd7 { Du gewinnst die Dame zurück. }
+11. Nxd7 { Du gewinnst die Dame zurück. [%hint Nimm mit dem Springer zurück.] }
 11... Kxd7 { Schwarz nimmt. Jetzt holst du noch den Läufer auf d1. }
 12. Kxd1 { Du hast eine Figur mehr. [%hint Nimm den Läufer mit dem König.] }
 *

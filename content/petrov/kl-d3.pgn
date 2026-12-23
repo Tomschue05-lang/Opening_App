@@ -8,7 +8,7 @@
 3. Nxe5 { Weiß nimmt den Bauern. Spiele erst d6, nie sofort Sxe4. }
 3... d6 { Schwarz holt e5, Weiß schlägt d6. Droht: dxe5. [%hint Vertreib den Springer, bevor du e4 holst.] }
 4. Nf3 { Der Springer geht zurück. Jetzt hängt e4. }
-4... Nxe4 { Erst jetzt holst du den Bauern zurück. }
+4... Nxe4 { Erst jetzt holst du den Bauern zurück. [%hint Hol den Bauern zurück.] }
 5. d3 { Weiß fragt den Springer. Droht: dxe4. [%cal Rd3e4] }
 5... Nf6 { Der Springer zieht zurück. [%hint Zieh den Springer zurück.] }
 6. d4 { Weiß nimmt die Mitte. Die Stellung ist jetzt symmetrisch. }
@@ -20,9 +20,9 @@
 9. Bg5 { Weiß fesselt den Sf6. Du fesselst einfach zurück. }
 9... Bg4 { Fesselt den Sf3. [%cal Gg4f3] [%hint Fessle den Springer.] }
 10. Nbd2 { Weiß deckt den Sf3. }
-10... Nbd7 { Du entwickelst und deckst den gefesselten Sf6. [%cal Gd7f6] }
+10... Nbd7 { Du entwickelst und deckst den gefesselten Sf6. [%cal Gd7f6] [%hint Decke deinen Königsspringer mit seinem Kollegen.] }
 11. c3 { Weiß festigt d4. }
-11... c6 { Du stützt d5. [%cal Gc6d5] }
+11... c6 { Du stützt d5. [%cal Gc6d5] [%hint Befestige dein Zentrum mit einem Flügelbauern.] }
 12. Qc2 { Weiß greift h7 an. Droht: Lxh7+. [%cal Rd3h7] }
-12... Qc7 { Du schaust nach h2 und verbindest die Türme. [%cal Gd6h2] }
+12... Qc7 { Du schaust nach h2 und verbindest die Türme. [%cal Gd6h2] [%hint Gib der Dame ein besseres Feld.] }
 *

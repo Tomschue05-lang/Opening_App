@@ -2,13 +2,13 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c5 { Du greifst d4 an, ohne e4 zu spiegeln. [%cal Gc5d4] }
+1... c5 { Du greifst d4 an, ohne e4 zu spiegeln. [%cal Gc5d4] [%hint Der c-Bauer zwei Felder.] }
 2. Nf3 { Weiß entwickelt und plant d4. }
-2... Nc6 { Du kontrollierst d4 und e5. [%cal Gc6d4] }
+2... Nc6 { Du kontrollierst d4 und e5. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
 3. d4 { Offenes Sizilianisch: Weiß öffnet die Mitte. Droht: d5. [%cal Rd4d5] }
 3... cxd4 { Du tauschst deinen Flügelbauern gegen einen Mittelbauern. [%csl Gd7,Ge7] [%hint Tausche auf d4.] }
 4. Nxd4 { Weiß nimmt zurück. }
-4... Nf6 { Du greifst e4 an. Droht: Sxe4. [%cal Gf6e4] }
+4... Nf6 { Du greifst e4 an. Droht: Sxe4. [%cal Gf6e4] [%hint Greif einen Bauern mit dem Springer an.] }
 5. Nc3 { Weiß deckt e4. }
 5... e5 { Der Sveshnikov: Springer wird vertrieben. [%csl Gd5] [%hint Vertreibe den Springer d4.] }
 6. Ndb5 { Weiß will nach d6. Mit d6 sperrst du das Feld. }
@@ -20,9 +20,9 @@
 9. Nd5 { Weiß besetzt das starke Feld d5. }
 9... Be7 { Tauschfreudig: der Springer d5 wird abgetauscht. [%hint Entwickle den Läufer f8.] }
 10. Bxf6 { Weiß tauscht einen Verteidiger von d5. }
-10... Bxf6 { Du nimmst zurück und behältst das Läuferpaar. [%cal Gf6g5] }
+10... Bxf6 { Du nimmst zurück und behältst das Läuferpaar. [%cal Gf6g5] [%hint Nimm mit dem Läufer zurück.] }
 11. c3 { Weiß holt den Sa3 über c2 zurück. }
-11... O-O { Dein König ist sicher. [%cal Gf6g5] }
+11... O-O { Dein König ist sicher. [%cal Gf6g5] [%hint Bring den König in Sicherheit.] }
 12. Nc2 { Der Springer kommt zurück und schaut nach b4 und e3. }
 12... Rb8 { Der Turm deckt b5 und bereitet ...Lg5 vor. [%hint Turm auf die b-Linie.] }
 *

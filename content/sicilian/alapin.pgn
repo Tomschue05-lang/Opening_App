@@ -2,21 +2,21 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c5 { Du greifst d4 an, ohne e4 zu spiegeln. [%cal Gc5d4] }
+1... c5 { Du greifst d4 an, ohne e4 zu spiegeln. [%cal Gc5d4] [%hint Der c-Bauer zwei Felder.] }
 2. c3 { Weiß will mit d4 eine volle Bauernmitte. Droht: d4. [%cal Rd2d4] }
 2... d5 { Gegen 2.c3: sofort das Zentrum öffnen. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
 3. exd5 { Weiß tauscht, du nimmst mit der Dame zurück. }
 3... Qxd5 { Die Dame steht zentral, Sc3 ist nicht möglich. [%hint Nimm mit der Dame zurück.] }
 4. d4 { Weiß nimmt die Mitte. }
-4... Nf6 { Du entwickelst und stützt deine Dame. [%cal Gf6d5] }
+4... Nf6 { Du entwickelst und stützt deine Dame. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
 5. Nf3 { Weiß entwickelt und stützt d4. }
-5... e6 { Du machst dem Lf8 den Weg frei und stützt d5. [%cal Gf8e7] }
+5... e6 { Du machst dem Lf8 den Weg frei und stützt d5. [%cal Gf8e7] [%hint Nimm mit dem e-Bauern Einfluss auf die Mitte.] }
 6. Be2 { Weiß macht die Rochade frei. }
-6... Nc6 { Du erhöhst den Druck auf d4. [%cal Gc6d4] }
+6... Nc6 { Du erhöhst den Druck auf d4. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
 7. O-O { Weiß ist sicher. }
 7... cxd4 { Weiß bekommt einen isolierten d-Bauern. [%csl Gd4] [%hint Tausch auf d4.] }
 8. cxd4 { Weiß nimmt zurück und hat einen Isolani. [%csl Gd4] }
-8... Be7 { Du machst die Rochade frei. [%cal Ge8g8] }
+8... Be7 { Du machst die Rochade frei. [%cal Ge8g8] [%hint Entwickle den schwarzfeldrigen Läufer.] }
 9. Nc3 { Weiß greift deine Dame an. Droht: Sxd5. [%cal Rc3d5] }
 9... Qd6 { Die Dame blockiert vor dem Isolani. [%cal Gd6d4] [%hint Weiche mit der Dame aus, bleib nah an d4.] }
 *

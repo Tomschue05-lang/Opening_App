@@ -8,7 +8,7 @@
 3. Nxe5 { Weiß nimmt den Bauern. Spiele erst d6, nie sofort Sxe4. }
 3... d6 { Schwarz holt e5, Weiß schlägt d6. Droht: dxe5. [%hint Vertreib den Springer, bevor du e4 holst.] }
 4. Nf3 { Der Springer geht zurück. Jetzt hängt e4. }
-4... Nxe4 { Erst jetzt holst du den Bauern zurück. }
+4... Nxe4 { Erst jetzt holst du den Bauern zurück. [%hint Hol den Bauern zurück.] }
 5. Qe2 { Weiß greift den Springer an und will Damen tauschen. Droht: Dxe4+. [%cal Re2e4] }
 5... Qe7 { Die Dame deckt den Springer e4. [%cal Ge7e4] [%hint Decke den Springer mit der Dame.] }
 6. d3 { Weiß fragt den Springer. Droht: dxe4. [%cal Rd3e4] }
@@ -20,7 +20,7 @@
 9. Nc3 { Weiß entwickelt und schaut nach d5 und b5. }
 9... c6 { Stützt d5. [%cal Gc6d5] [%hint Stütze d5 mit einem Bauern.] }
 10. O-O-O { Weiß verbindet die Türme. }
-10... Na6 { Der Springer geht über c7 nach e6. [%cal Ga6c7] }
+10... Na6 { Der Springer geht über c7 nach e6. [%cal Ga6c7] [%hint Entwickle den Damenspringer.] }
 11. Rhe1 { Weiß besetzt die e-Linie. }
-11... Nc7 { Der Springer deckt d5 und kann nach e6. [%cal Gc7e6] }
+11... Nc7 { Der Springer deckt d5 und kann nach e6. [%cal Gc7e6] [%hint Stell den Springer auf ein besseres Feld.] }
 *
