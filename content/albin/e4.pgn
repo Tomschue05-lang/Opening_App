@@ -9,7 +9,7 @@
 3... d4 { Der Keil: d4 nimmt Weiß die Felder c3 und e3. [%cal Gd4c3,Gd4e3] [%hint Schlag nicht zurück, schieb deinen d-Bauern nach vorn.] }
 4. e4 { Weiß baut ein breites Zentrum. Droht: f4 stützt e5. [%cal Rf2f4] }
 4... Nc6 { Du greifst e5 an. [%cal Gc6e5] [%hint Entwickle den Damenspringer.] }
-5. Nf3 { Weiß greift d4 an und deckt e5. Nach e4 kann aber kein Bauer mehr den Springer stützen: Lg4 fesselt ihn. }
+5. Nf3 { Weiß greift d4 an und deckt e5. Weil der e-Bauer nicht mehr auf e2 steht, kann ...Lg4 den Springer an die Dame fesseln. [%cal Rf3d4,Rf3e5] }
 5... Bg4 { Fesselung: Der Sf3 darf nicht ziehen, sonst fällt die Dame. Droht: ...Lxf3. [%cal Gg4f3] [%hint Fessle den Verteidiger von e5.] }
 6. Bd3 { Weiß blockiert deinen Freibauern, lässt aber e5 im Stich: Der Sf3 ist gefesselt und deckt nicht mehr. }
 6... Nxe5 { Bauer zurück! Der Sf3 ist an die Dame gefesselt und schützt e5 nicht mehr. [%cal Ge5f3,Gg4d1] [%hint Der Verteidiger von e5 ist gefesselt.] }

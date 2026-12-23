@@ -14,19 +14,19 @@ Ablauf je Opening: 1. jeder Halbzug mit Idee und Drohung, 2. häufige Amateurfeh
 
 | # | Opening | Seite | Linien | Iteration | Review |
 |---|---|---|---|---|---|
-| 1 | Albin Countergambit (`albin`) | Schwarz | 15 | 3 | Texte fertig, GM-Review offen |
+| 1 | Albin Countergambit (`albin`) | Schwarz | 15 | 3 | Approved (5 Funde eingearbeitet) |
 | 2 | Alekhine's Defense (`alekhine-white`) | Weiß | 8 | 3 | Approved (1 Funde eingearbeitet) |
 | 3 | Alekhine's Defense (`alekhine`) | Schwarz | 17 | 3 | Approved (1 Funde eingearbeitet) |
 | 4 | Caro-Kann Defense: Alien Gambit (`alien-gambit`) | Weiß | 14 | 3 | Texte fertig, GM-Review offen |
-| 5 | Benko Gambit (`benko`) | Schwarz | 14 | 3 | Texte fertig, GM-Review offen |
+| 5 | Benko Gambit (`benko`) | Schwarz | 14 | 3 | Approved (28 Funde eingearbeitet) |
 | 6 | Benoni Defense and Benko Gambit (`benoni-white`) | Weiß | 9 | 3 | Texte fertig, GM-Review offen |
-| 7 | Modern Benoni (`benoni`) | Schwarz | 11 | 3 | Texte fertig, GM-Review offen |
+| 7 | Modern Benoni (`benoni`) | Schwarz | 11 | 3 | Approved (13 Funde eingearbeitet) |
 | 8 | Bird's Opening (`bird`) | Weiß | 19 | 3 | Texte fertig, GM-Review offen |
 | 9 | Bishop's Opening (`bishops-opening-black`) | Schwarz | 8 | 3 | Approved (7 Funde eingearbeitet) |
 | 10 | Bishop's Opening (`bishops-opening`) | Weiß | 27 | 3 | Approved (12 Funde eingearbeitet) |
 | 11 | Blackmar-Diemer Gambit (`blackmar-diemer`) | Weiß | 15 | 3 | Texte fertig, GM-Review offen |
 | 12 | Budapest Gambit (`budapest-white`) | Weiß | 5 | 3 | Texte fertig, GM-Review offen |
-| 13 | Budapest Gambit (`budapest`) | Schwarz | 10 | 3 | Texte fertig, GM-Review offen |
+| 13 | Budapest Gambit (`budapest`) | Schwarz | 10 | 3 | Approved (24 Funde eingearbeitet) |
 | 14 | Caro-Kann Defense (`caro-kann-advance`) | Weiß | 12 | 3 | Approved (6 Funde eingearbeitet) |
 | 15 | Caro-Kann Defense (`caro-kann`) | Schwarz | 41 | 3 | Approved (33 Funde eingearbeitet) |
 | 16 | Catalan Opening (`catalan`) | Weiß | 10 | 3 | Texte fertig, GM-Review offen |
@@ -35,37 +35,37 @@ Ablauf je Opening: 1. jeder Halbzug mit Idee und Drohung, 2. häufige Amateurfeh
 | 19 | Closed Sicilian (`closed-sicilian`) | Weiß | 10 | 3 | Texte fertig, GM-Review offen |
 | 20 | Colle System (`colle`) | Weiß | 15 | 3 | Texte fertig, GM-Review offen |
 | 21 | Rare Defenses to 1.d4 (`d4-sidelines-white`) | Weiß | 9 | 3 | Texte fertig, GM-Review offen |
-| 22 | Colle, Torre, Trompowsky and Veresov (`d4-systems-black`) | Schwarz | 11 | 3 | Texte fertig, GM-Review offen |
+| 22 | Colle, Torre, Trompowsky and Veresov (`d4-systems-black`) | Schwarz | 11 | 3 | Approved |
 | 23 | Danish Gambit (`danish-gambit`) | Weiß | 12 | 3 | Approved (14 Funde eingearbeitet) |
 | 24 | Dutch Defense (`dutch-white`) | Weiß | 9 | 3 | Texte fertig, GM-Review offen |
-| 25 | Dutch Defense (`dutch`) | Schwarz | 12 | 3 | Texte fertig, GM-Review offen |
+| 25 | Dutch Defense (`dutch`) | Schwarz | 12 | 3 | Approved (7 Funde eingearbeitet) |
 | 26 | Owen, Nimzowitsch and St. George (`e4-sidelines-white`) | Weiß | 7 | 3 | Texte fertig, GM-Review offen |
 | 27 | Wayward Queen Attack (`early-queen-black`) | Schwarz | 9 | 3 | Texte fertig, GM-Review offen |
 | 28 | Elephant Gambit (`elephant-gambit`) | Schwarz | 17 | 3 | Texte fertig, GM-Review offen |
 | 29 | English Opening (`english-black`) | Schwarz | 10 | 3 | Texte fertig, GM-Review offen |
 | 30 | English Opening (`english`) | Weiß | 19 | 3 | Texte fertig, GM-Review offen |
 | 31 | Englund Gambit (`englund-gambit-white`) | Weiß | 6 | 3 | Texte fertig, GM-Review offen |
-| 32 | Englund Gambit (`englund-gambit`) | Schwarz | 8 | 3 | Texte fertig, GM-Review offen |
+| 32 | Englund Gambit (`englund-gambit`) | Schwarz | 8 | 3 | Approved (5 Funde eingearbeitet) |
 | 33 | Flank Openings (`flank-black`) | Schwarz | 15 | 3 | Texte fertig, GM-Review offen |
 | 34 | Four Knights Game (`four-knights-black`) | Schwarz | 8 | 3 | Texte fertig, GM-Review offen |
 | 35 | Four Knights Game (`four-knights`) | Weiß | 13 | 3 | Approved (12 Funde eingearbeitet) |
 | 36 | French Defense (`french-advance`) | Weiß | 10 | 3 | Approved (3 Funde eingearbeitet) |
 | 37 | French Defense (`french`) | Schwarz | 16 | 3 | Approved (8 Funde eingearbeitet) |
 | 38 | Grünfeld Defense (`gruenfeld-white`) | Weiß | 5 | 3 | Texte fertig, GM-Review offen |
-| 39 | Grünfeld Defense (`gruenfeld`) | Schwarz | 7 | 3 | Texte fertig, GM-Review offen |
+| 39 | Grünfeld Defense (`gruenfeld`) | Schwarz | 7 | 3 | Approved (9 Funde eingearbeitet) |
 | 40 | Italian Game (`italian-black`) | Schwarz | 12 | 3 | Approved (1 Funde eingearbeitet) |
 | 41 | Italian Game (`italian`) | Weiß | 20 | 3 | Approved (3 Funde eingearbeitet) |
 | 42 | King's Gambit (`kings-gambit-black`) | Schwarz | 8 | 3 | Texte fertig, GM-Review offen |
 | 43 | King's Gambit (`kings-gambit`) | Weiß | 15 | 3 | Approved (5 Funde eingearbeitet) |
 | 44 | King's Indian Defense (`kings-indian-saemisch`) | Weiß | 7 | 3 | Texte fertig, GM-Review offen |
-| 45 | King's Indian Defense (`kings-indian`) | Schwarz | 11 | 3 | Texte fertig, GM-Review offen |
+| 45 | King's Indian Defense (`kings-indian`) | Schwarz | 11 | 3 | Approved (5 Funde eingearbeitet) |
 | 46 | Damiano, Elephant and Latvian (`kings-knight-sidelines`) | Weiß | 13 | 3 | Texte fertig, GM-Review offen |
 | 47 | Nimzo-Larsen Attack (`larsen`) | Weiß | 15 | 3 | Texte fertig, GM-Review offen |
-| 48 | London System (`london-black`) | Schwarz | 11 | 3 | Texte fertig, GM-Review offen |
+| 48 | London System (`london-black`) | Schwarz | 11 | 3 | Approved (2 Funde eingearbeitet) |
 | 49 | London System (`london`) | Weiß | 16 | 3 | Texte fertig, GM-Review offen |
 | 50 | Modern Defense (`modern-defense`) | Schwarz | 19 | 3 | Approved (6 Funde eingearbeitet) |
 | 51 | Nimzo-Indian Defense (`nimzo-indian-white`) | Weiß | 7 | 3 | Texte fertig, GM-Review offen |
-| 52 | Nimzo-Indian Defense (`nimzo-indian`) | Schwarz | 12 | 3 | Texte fertig, GM-Review offen |
+| 52 | Nimzo-Indian Defense (`nimzo-indian`) | Schwarz | 12 | 3 | Approved (8 Funde eingearbeitet) |
 | 53 | Nimzowitsch Defense (`nimzowitsch-defense`) | Schwarz | 15 | 3 | Approved (7 Funde eingearbeitet) |
 | 54 | Owen's Defense (`owen`) | Schwarz | 16 | 3 | Approved (10 Funde eingearbeitet) |
 | 55 | Petrov's Defense (`petrov-white`) | Weiß | 10 | 3 | Approved (3 Funde eingearbeitet) |
@@ -76,10 +76,10 @@ Ablauf je Opening: 1. jeder Halbzug mit Idee und Drohung, 2. häufige Amateurfeh
 | 60 | Pirc Defense (`pirc`) | Schwarz | 43 | 3 | Approved (19 Funde eingearbeitet) |
 | 61 | Ponziani Opening (`ponziani-black`) | Schwarz | 5 | 3 | Texte fertig, GM-Review offen |
 | 62 | Ponziani Opening (`ponziani`) | Weiß | 10 | 3 | Texte fertig, GM-Review offen |
-| 63 | Queen's Gambit Declined (`queens-gambit-declined`) | Schwarz | 8 | 3 | Texte fertig, GM-Review offen |
+| 63 | Queen's Gambit Declined (`queens-gambit-declined`) | Schwarz | 8 | 3 | Approved (8 Funde eingearbeitet) |
 | 64 | Queen's Gambit (`queens-gambit`) | Weiß | 16 | 3 | Texte fertig, GM-Review offen |
-| 65 | Queen's Indian Defense (`queens-indian`) | Schwarz | 10 | 3 | Texte fertig, GM-Review offen |
-| 66 | Queen's Pawn Game (`queens-pawn`) | Schwarz | 13 | 3 | Texte fertig, GM-Review offen |
+| 65 | Queen's Indian Defense (`queens-indian`) | Schwarz | 10 | 3 | Approved (8 Funde eingearbeitet) |
+| 66 | Queen's Pawn Game (`queens-pawn`) | Schwarz | 13 | 3 | Approved (6 Funde eingearbeitet) |
 | 67 | Réti Opening and King's Indian Attack (`reti-black`) | Schwarz | 9 | 3 | Texte fertig, GM-Review offen |
 | 68 | Réti Opening (`reti`) | Weiß | 18 | 3 | Texte fertig, GM-Review offen |
 | 69 | Ruy Lopez (`ruy-lopez-black`) | Schwarz | 16 | 3 | Texte fertig, GM-Review offen |
@@ -91,9 +91,9 @@ Ablauf je Opening: 1. jeder Halbzug mit Idee und Drohung, 2. häufige Amateurfeh
 | 75 | Sicilian Defense: Alapin Variation (`sicilian-alapin`) | Weiß | 14 | 3 | Approved (6 Funde eingearbeitet) |
 | 76 | Open Sicilian (`sicilian-open`) | Weiß | 13 | 3 | Approved (2 Funde eingearbeitet) |
 | 77 | Sicilian Defense (`sicilian`) | Schwarz | 21 | 3 | Approved (9 Funde eingearbeitet) |
-| 78 | Slav Defense (`slav`) | Schwarz | 20 | 3 | Texte fertig, GM-Review offen |
+| 78 | Slav Defense (`slav`) | Schwarz | 20 | 3 | Approved (7 Funde eingearbeitet) |
 | 79 | Smith-Morra Gambit (`smith-morra`) | Weiß | 10 | 3 | Approved |
-| 80 | Tarrasch Defense (`tarrasch`) | Schwarz | 7 | 3 | Texte fertig, GM-Review offen |
+| 80 | Tarrasch Defense (`tarrasch`) | Schwarz | 7 | 3 | Approved (15 Funde eingearbeitet) |
 | 81 | Trompowsky Attack (`trompowsky`) | Weiß | 11 | 3 | Texte fertig, GM-Review offen |
 | 82 | Two Knights Defense (`two-knights`) | Schwarz | 8 | 3 | Approved (12 Funde eingearbeitet) |
 | 83 | Vienna Game (`vienna-black`) | Schwarz | 9 | 3 | Approved |

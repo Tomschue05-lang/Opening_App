@@ -17,7 +17,7 @@
 8. Be2 { Ruhiger Aufbau. Droht: 0-0 und f3, dann Sc4 gegen d6. }
 8... O-O { König in Sicherheit, der Turm geht gleich nach e8. [%cal Gf8e8] [%hint Rochiere.] }
 9. O-O { Weiß rochiert. Danach geht der Springer über d2 nach c4. }
-9... Re8 { Der Turm drückt auf e4. Droht: ...Sxe4 in manchen Stellungen. [%hint Turm auf die e-Linie.] }
+9... Re8 { Dein Turm greift e4 mit an. Nur der Sc3 deckt den Bauern. Droht: ...Sxe4. [%cal Gf6e4] [%hint Turm auf die e-Linie.] }
 10. Nd2 { Der Springer will nach c4 und dort d6 angreifen. [%cal Rd2c4] }
 10... Na6 { Der Springer will nach c7 und ...b5 stützen. [%hint Bring den Springer an den Damenflügel.] }
 11. f3 { Weiß stützt e4 felsenfest, damit der Springer frei wird. }
@@ -25,5 +25,5 @@
 12. a4 { Weiß stoppt b5 und sichert dem Springer das Feld c4. }
 12... b6 { Du machst ...a6 und ...b5 doch möglich. [%hint Bereite ...La6 vor.] }
 13. Nc4 { Weiß greift d6 an. Dein La6 will diesen Springer sofort abtauschen. }
-13... Ba6 { Du tauschst den Sc4-Verteidiger. Droht: ...Lxc4. [%hint Greif c4 an.] }
+13... Ba6 { Dein Läufer greift den Sc4 an, der auf d6 drückt. Droht: ...Lxc4. [%cal Ga6c4] [%hint Greif c4 an.] }
 *
