@@ -1176,3 +1176,15 @@ Gefunden beim Zusammenführen von M2, P4, P7, P9, N3, L9 und beim Abschluss von 
 | R1 | Inhalte-Nacharbeit der 35 neuen Openings (22.12.2026): einheitliche oder fehlende Tipps individuell schreiben (u. a. Philidor, Smith-Morra, Closed Sicilian, English, Modern, Alekhine), späte Züge gegen Theorie prüfen | Inhalte | M | ✅ (22.12.2026) |
 | R2 | Linienauswahl gegen die Lichess-Online-Datenbank (Elo 1600–2000) prüfen: der Explorer verlangt seit Dezember 2026 ein Token; `LICHESS_TOKEN` setzen, `uv run trainer stats` neu laufen lassen, seltene Linien streichen und häufige ergänzen | R1 | S | ⬜ (Token von Tom nötig) |
 | O10 | Unbekannte `/api`-Pfade lieferten 200 mit der Oberfläche (SPA-Fallback), jetzt 404 als JSON | M7 | S | 🟡 auf `feature/o10-api-404` |
+
+## Y: Opening-Ausbau (Auswahl von Tom, 22.12.2026)
+
+Grundlage ist die [Opening-Recherche](recherche/opening-vorschlaege.md): Tom hat die Schritte 1 bis 4 gewählt, wo sinnvoll für beide Farben. Alles zusammen kam über `feature/y1-openings-ausbau`: 434 neue Linien, danach 84 Openings mit 1.057 Variationen.
+
+| ID | Task | braucht | Größe | Status |
+|---|---|---|---|---|
+| Y1 | 135 Linien für 34 vorhandene Openings: Antworten auf häufige Gegnerzüge, die bisher fehlten | Recherche | L | ✅ (23.12.2026) |
+| Y2 | Schwarz nach 1.e4 e5: 10 neue Openings, 93 Linien (Ruy Lopez, Italian, Scotch, Four Knights, Vienna, King's Gambit, Bishop's Opening, Center Game und Danish, frühe Dame, Ponziani) | Y1 | L | ✅ (23.12.2026) |
+| Y3 | Weiß mit 1.e4: 9 neue Openings, 93 Linien (gegen Caro-Kann, French, Sicilian, Pirc und Modern, Alekhine, Petrov, Philidor, Damiano/Elephant/Latvian, Owen/Nimzowitsch/St. George) | Y1 | L | ✅ (23.12.2026) |
+| Y4 | 1.d4 und andere erste Züge: 13 neue Openings, 113 Linien (Weiß gegen Dutch, King's Indian, Grünfeld, Nimzo-Indian, Benoni und Benko, Budapest, Englund, seltene Antworten; Schwarz gegen London, d4-Systeme, English, Réti, Flankenzüge) | Y1 | L | ✅ (23.12.2026) |
+| Y5 | Schritte 5 bis 7 der Recherche: übrige Ergänzungen (296 Linien), beliebte Systeme zum Selberwählen (271), Nische (108); vorher mit dem Bestand abgleichen, denn „Queen's Pawn Game“ und 67 weitere Linien kamen parallel dazu | Y1–Y4 | L | ⬜ (Auswahl von Tom nötig) |
