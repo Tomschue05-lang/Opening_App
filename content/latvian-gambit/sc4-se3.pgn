@@ -1,0 +1,34 @@
+[Event "Latvian Gambit: 4.Sc4 fxe4 5.Sc3 Df7 6.Se3!: die beste Linie"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... f5 { Das Lettische Gambit: Statt e5 zu decken, greifst du sofort e4 an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+3. Nxe5 { Die beste Antwort: Weiß nimmt e5 und droht Dh5+. [%cal Rd1h5] }
+3... Qf6 { Du greifst den Springer an und machst Dh5+ harmlos. [%cal Gf6e5] [%hint Greif den Springer mit der Dame an.] }
+( 3... fxe4? { 4.Dh5+ g6 5.Sxg6 gewinnt Material. [%cal Rd1h5] } )
+( 3... d6? { 4.Dh5+ g6 5.Sxg6 gewinnt Material. [%cal Rd1h5] } )
+4. Nc4 { Der Springer geht gleich zurück. [%cal Rc4e3] }
+4... fxe4 { Du hast den Bauern zurück. [%cal Gf5e4] [%hint Nimm den Bauern e4.] }
+5. Nc3 { Weiß greift e4 an, und Sd5 droht. [%cal Rc3e4,Rc3d5] }
+5... Qf7 { Die Dame greift den Sc4 an und bewacht d5. [%cal Gf7c4] [%hint Stell die Dame auf die Diagonale zum Sc4.] }
+( 5... Bc5? { 6.Dh5+ greift König und Lc5 zugleich an. [%cal Rd1h5] } )
+( 5... d5? { 6.Dh5+ greift König und d5 zugleich an. [%cal Rd1h5] } )
+( 5... Bb4? { 6.Sd5 greift Dame, Läufer und c7 an. [%cal Rc3d5] } )
+6. Ne3 { Der starke Zug: Der Springer weicht der Gabel aus. [%cal Re3d5] }
+6... c6 { Du nimmst den Springern d5 und planst ...d5. [%cal Gc6d5] [%hint Nimm den Springern das Feld d5.] }
+( 6... Bc5? { 7.Lc4 greift deine Dame an und gewinnt Zeit. [%cal Rf1c4] } )
+7. Nxe4 { Weiß nimmt den Bauern. [%cal Rc3e4] }
+7... d5 { Du gewinnst Zeit gegen den Springer. [%cal Gd5e4] [%hint Vertreibe den Springer.] }
+( 7... Nf6? { 8.Sg5 greift die Dame an, und du hast nichts für den Bauern. [%cal Re4g5] } )
+8. Ng5 { Der Springer greift die Dame an. [%cal Rg5f7] }
+8... Qf6 { Die Dame greift den Springer an. [%cal Gf6g5] [%hint Weiche aus und greif den Springer an.] }
+( 8... Qg6? { 9.h4 deckt den Springer, er bleibt lästig. [%cal Rh2h4] } )
+9. Nf3 { Der Springer geht zurück. [%cal Rg5f3] }
+9... Bd6 { Der Läufer zielt auf h2. [%cal Gd6h2] [%hint Entwickle den Läufer.] }
+( 9... Bg4? { 10.Sxg4 nimmt einfach den Läufer. [%cal Re3g4] } )
+10. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+10... Ne7 { Du entwickelst und bereitest die Rochade vor. [%cal Ge8g8] [%hint Mach die Rochade möglich.] }
+( 10... Bg4? { 11.Sxg4 nimmt einfach den Läufer. [%cal Re3g4] } )
+*

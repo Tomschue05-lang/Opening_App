@@ -1,0 +1,21 @@
+[Event "Latvian Gambit: 3.Sc3 fxe4 4.Sxe4 d5 5.Seg5? e4: Figur gewonnen"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... f5 { Das Lettische Gambit: Statt e5 zu decken, greifst du sofort e4 an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+3. Nc3 { Weiß entwickelt und deckt e4. [%cal Rc3e4] }
+3... fxe4 { Du nimmst e4 mit Angriff auf den Springer. [%cal Ge4f3] [%hint Nimm e4 mit Angriff.] }
+( 3... f4? { 4.Sxe5 nimmt den Bauern. [%cal Rf3e5] } )
+4. Nxe4 { Fast jeder nimmt so. Stärker ist 4.Sxe5. [%cal Rc3e4] }
+4... d5 { Du gewinnst Zeit gegen den Springer. [%cal Gd5e4] [%hint Vertreibe den Springer.] }
+5. Neg5 { Ein Fehler: Hier steht der Springer schlecht. [%cal Re4g5] }
+5... e4 { Du greifst den Sf3 an, der den Sg5 deckt. [%cal Ge4f3,Gd8g5] [%hint Vertreibe den Verteidiger des Sg5.] }
+6. Qe2 { Weiß fesselt den Bauern e4. [%cal Re2e4] }
+6... Qe7 { Du hebst die Fesselung auf und greifst den Sg5 an. [%cal Ge7g5] [%hint Stell deine Dame gegenüber auf.] }
+7. Nd4 { Der eine Springer flieht, der andere hängt. [%cal Rf3d4] }
+7... Qxg5 { Du gewinnst den Springer. [%cal Ge7g5] [%hint Nimm den ungedeckten Springer.] }
+8. d3 { Der Lc1 greift deine Dame an. [%cal Rc1g5] }
+8... Qe5 { Die Dame deckt e4 und greift den Sd4 an. [%cal Ge5d4,Ge5e4] [%hint Stell die Dame in die Mitte.] }
+*

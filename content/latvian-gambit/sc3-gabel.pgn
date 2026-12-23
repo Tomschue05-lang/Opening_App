@@ -1,0 +1,32 @@
+[Event "Latvian Gambit: 3.Sc3 fxe4 4.Sxe4 d5 5.Sg3 e4: wieder die Gabel"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... f5 { Das Lettische Gambit: Statt e5 zu decken, greifst du sofort e4 an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+3. Nc3 { Weiß entwickelt und deckt e4. [%cal Rc3e4] }
+3... fxe4 { Du nimmst e4 mit Angriff auf den Springer. [%cal Ge4f3] [%hint Nimm e4 mit Angriff.] }
+( 3... f4? { 4.Sxe5 nimmt den Bauern. [%cal Rf3e5] } )
+4. Nxe4 { Fast jeder nimmt so. Stärker ist 4.Sxe5. [%cal Rc3e4] }
+4... d5 { Du gewinnst Zeit gegen den Springer. [%cal Gd5e4] [%hint Vertreibe den Springer.] }
+5. Ng3 { Der Springer weicht richtig aus. [%cal Re4g3] }
+5... e4 { Du jagst den zweiten Springer. [%cal Ge4f3] [%hint Vertreibe den Springer.] }
+6. Nd4 { Der Springer geht in die Mitte. [%cal Rf3d4] }
+6... Nf6 { Du verhinderst Dh5+ und deckst e4. [%cal Gf6h5,Gf6e4] [%hint Verhindere Dh5+.] }
+( 6... c5? { 7.Dh5+ trifft deinen König. Deck h5 zuerst. [%cal Rd1h5] } )
+7. d3 { Weiß greift e4 an. [%cal Rd3e4] }
+7... c5 { Du vertreibst den Springer. [%cal Gc5d4] [%hint Greif den Springer mit dem Bauern an.] }
+8. Nb3 { Der Springer läuft in Richtung Gabel. Besser war 8.Sdf5. [%cal Rb3c5] }
+8... exd3 { Du tauschst und lockst den Läufer nach d3. [%cal Ge4d3] [%hint Tausche auf d3.] }
+( 8... c4? { 9.dxc4 nimmt einfach. Tausche erst auf d3. [%cal Rd3c4] } )
+( 8... Bg4? { 9.Le2 tauscht die Läufer, danach fällt e4. [%cal Rf1e2] } )
+9. Bxd3 { Weiß läuft in die Gabel. Richtig war 9.cxd3. [%cal Rf1d3] }
+9... c4 { Die Gabel: Dein Bauer greift Läufer und Springer an. [%cal Gc4d3,Gc4b3] [%hint Greif zwei Figuren mit einem Bauern an.] }
+( 9... Nc6? { 10.c4 verhindert die Gabel. [%cal Rc2c4] } )
+10. Bg5 { Weiß fesselt den Springer. [%cal Rg5f6] }
+10... cxd3 { Du gewinnst den Läufer. [%cal Gc4d3] [%hint Nimm den Läufer.] }
+( 10... cxb3 { Auch gut, aber der Läufer ist in offenen Stellungen meist mehr wert. [%cal Gc4b3] } )
+11. Qxd3 { Weiß hat einen Bauern für die Figur. [%cal Rd1d3] }
+11... Be7 { Du hebst die Fesselung auf und bereitest die Rochade vor. [%cal Ge8g8] [%hint Hebe die Fesselung auf.] }
+*

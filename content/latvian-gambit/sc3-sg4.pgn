@@ -1,0 +1,28 @@
+[Event "Latvian Gambit: 3.Sc3 fxe4 4.Sxe5 Sf6 5.Sg4: Endspiel mit Minusbauer"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... f5 { Das Lettische Gambit: Statt e5 zu decken, greifst du sofort e4 an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+3. Nc3 { Weiß entwickelt und deckt e4. [%cal Rc3e4] }
+3... fxe4 { Du nimmst e4 mit Angriff auf den Springer. [%cal Ge4f3] [%hint Nimm e4 mit Angriff.] }
+( 3... f4? { 4.Sxe5 nimmt den Bauern. [%cal Rf3e5] } )
+4. Nxe5 { Der stärkste Zug: Weiß droht Dh5+. [%cal Rd1h5] }
+4... Nf6 { Du verhinderst Dh5+ und deckst e4. [%cal Gf6h5,Gf6e4] [%hint Verhindere Dh5+.] }
+( 4... d6? { 5.Dh5+ g6 6.Sxg6 gewinnt Material. [%cal Rd1h5] } )
+( 4... d5? { 5.Dh5+ g6 6.Sxg6 gewinnt Material. [%cal Rd1h5] } )
+5. Ng4 { Weiß tauscht deinen Verteidiger und will e4 holen. [%cal Rg4f6] }
+5... c6 { Du nimmst dem Sc3 das Feld d5 und bereitest ...d5 vor. [%cal Gd7d5] [%hint Bereite ...d5 vor.] }
+( 5... Bc5? { 6.Sxf6+ Dxf6 7.Dh5+ gewinnt den Läufer. [%cal Rg4f6] } )
+6. Nxf6+ { Weiß tauscht. [%cal Rg4f6] }
+6... Qxf6 { Du nimmst mit der Dame zurück. [%cal Gd8f6] [%hint Nimm mit der Dame.] }
+7. Nxe4 { Weiß nimmt e4 mit Angriff auf die Dame. [%cal Re4f6] }
+7... Qe6 { Du fesselst den Springer an den König. [%cal Ge6e4] [%hint Fessle den Springer.] }
+8. Qe2 { Weiß deckt den Springer. [%cal Re2e4] }
+8... d5 { Du greifst den gefesselten Springer an. [%cal Gd5e4] [%hint Greif den gefesselten Springer an.] }
+9. Ng5 { Der Springer zieht weg, die Damen stehen sich gegenüber. [%cal Rg5e6] }
+9... Qxe2+ { Du tauschst die Damen. [%cal Ge6e2] [%hint Tausche die Damen.] }
+10. Bxe2 { Weiß nimmt zurück. [%cal Rf1e2] }
+10... Bd6 { Du entwickelst, die Rochade ist nahe. [%cal Gd6h2] [%hint Entwickle den Läufer.] }
+*

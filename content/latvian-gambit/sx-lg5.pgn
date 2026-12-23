@@ -1,0 +1,28 @@
+[Event "Latvian Gambit: 5.Sf3 fxe4 6.Lg5? Dg6: Figur gewonnen"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... f5 { Das Lettische Gambit: Statt e5 zu decken, greifst du sofort e4 an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+3. Nxe5 { Die beste Antwort: Weiß nimmt e5 und droht Dh5+. [%cal Rd1h5] }
+3... Qf6 { Du greifst den Springer an und machst Dh5+ harmlos. [%cal Gf6e5] [%hint Greif den Springer mit der Dame an.] }
+( 3... fxe4? { 4.Dh5+ g6 5.Sxg6 gewinnt Material. [%cal Rd1h5] } )
+( 3... d6? { 4.Dh5+ g6 5.Sxg6 gewinnt Material. [%cal Rd1h5] } )
+4. d4 { Weiß deckt den Springer. [%cal Rd4e5] }
+4... d6 { Du vertreibst den Springer. [%cal Gd6e5] [%hint Greif den Springer mit dem Bauern an.] }
+( 4... fxe4? { 5.Lc4 zielt auf f7, und dein König kommt nicht mehr weg. [%cal Rf1c4] } )
+5. Nf3 { Jeder zweite geht hierhin zurück. 5.Sc4 wäre stärker. [%cal Re5f3] }
+5... fxe4 { Du nimmst e4 mit Angriff auf den Springer. [%cal Ge4f3] [%hint Nimm e4 mit Angriff.] }
+6. Bg5 { Weiß greift die Dame an, aber sein Sf3 hängt. [%cal Rg5f6] }
+6... Qg6 { Jetzt hängen zwei Figuren: der Lg5 und der Sf3. [%cal Gg6g5,Ge4f3] [%hint Weiche so aus, dass zwei Figuren hängen.] }
+( 6... Qe6? { 7.Sfd2 rettet den Springer, und du hast nichts gewonnen. [%cal Rf3d2] } )
+7. Qe2 { Weiß fesselt den Bauern e4. [%cal Re2e4] }
+7... Be7 { Du hebst die Fesselung auf und greifst den Lg5 an. [%cal Ge7g5] [%hint Hebe die Fesselung mit Angriff auf.] }
+( 7... d5? { 8.h4 deckt den Läufer, und dein e-Bauer bleibt gefesselt. [%cal Rh2h4] } )
+8. Bxe7 { Weiß tauscht den Läufer. [%cal Rg5e7] }
+8... exf3 { Erst der Springer: Dein Bauer greift dabei die Dame an. [%cal Ge4f3,Gf3e2] [%hint Nimm zuerst den Springer.] }
+( 8... Nxe7? { 9.Sfd2 rettet den Springer, dir bleibt nur ein kleiner Vorteil. [%cal Rf3d2] } )
+9. Qxf3 { Weiß nimmt den Bauern. [%cal Re2f3] }
+9... Nxe7 { Du hast eine Figur für einen Bauern. [%cal Gg8e7] [%hint Nimm den Läufer.] }
+*

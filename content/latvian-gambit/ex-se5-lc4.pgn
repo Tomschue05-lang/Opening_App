@@ -1,0 +1,32 @@
+[Event "Latvian Gambit: 4.Se5 Sf6 5.Lc4 d5: Weiß verliert die Rochade"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... f5 { Das Lettische Gambit: Statt e5 zu decken, greifst du sofort e4 an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+3. exf5 { Weiß nimmt den Bauern. [%cal Re4f5] }
+3... e4 { Du jagst den Springer und gewinnst Raum. [%cal Ge4f3] [%hint Vertreibe den Springer.] }
+4. Ne5 { Weiß droht Dh5+. [%cal Rd1h5] }
+4... Nf6 { Du nimmst der Dame das Feld h5. [%cal Gf6h5] [%hint Verhindere Dh5+.] }
+( 4... d6? { 5.Dh5+ g6 6.fxg6 bricht deinen Königsflügel auf. [%cal Rd1h5] } )
+( 4... Qf6? { 5.Dh5+ g6 6.fxg6 bricht deinen Königsflügel auf. [%cal Rd1h5] } )
+5. Bc4 { Weiß droht Sf7 mit Gabel. [%cal Re5f7] }
+5... d5 { Du greifst den Läufer an und sperrst seine Diagonale. [%cal Gd5c4] [%hint Sperre die Diagonale mit Angriff.] }
+6. Bb3 { Der Läufer weicht aus und schaut auf d5. [%cal Rb3d5] }
+6... Bd6 { Du greifst den starken Springer an. [%cal Gd6e5] [%hint Greif den Springer mit dem Läufer an.] }
+7. d4 { Weiß deckt den Springer. [%cal Rd4e5] }
+7... exd3 { Du schlägst im Vorbeigehen und nimmst dem Springer die Stütze. [%cal Ge4d3] [%hint Schlag im Vorbeigehen.] }
+( 7... O-O? { 8.Lg5 fesselt deinen Springer, und d5 wird schwach. [%cal Rc1g5] } )
+8. Nxd3 { Der Springer nimmt zurück. [%cal Re5d3] }
+8... Bxf5 { Du hast den Bauern zurück. [%cal Gc8f5] [%hint Hol den Bauern zurück.] }
+( 8... O-O? { 9.Sc3 greift d5 an, und f5 bleibt bei Weiß. [%cal Rb1c3] } )
+9. Bg5 { Weiß fesselt den Springer. [%cal Rg5f6] }
+9... Qe7+ { Das Schach kostet Weiß die Rochade. [%cal Ge7e1] [%hint Gib Schach auf der e-Linie.] }
+( 9... O-O? { 10.Lxd5+ nimmt mit Schach, denn dein Sf6 ist gefesselt. [%cal Rb3d5] } )
+10. Qe2 { Weiß bietet den Damentausch an. [%cal Re2e7] }
+10... Qxe2+ { Du tauschst, der weiße König muss nehmen. [%cal Ge7e2] [%hint Tausche die Damen.] }
+11. Kxe2 { Der König steht in der Mitte. [%cal Re1e2] }
+11... Nbd7 { Du deckst den Sf6 und entwickelst. [%cal Gd7f6] [%hint Decke den Springer.] }
+( 11... O-O? { 12.Lxf6 gxf6 13.Lxd5+ gewinnt einen Bauern mit Schach. [%cal Rg5f6,Rb3d5] } )
+*

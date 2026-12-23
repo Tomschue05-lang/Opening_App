@@ -1,0 +1,23 @@
+[Event "Latvian Gambit: 4.Sd4 Sf6 5.d3 c5 6.Sb5!: die beste Antwort"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... f5 { Das Lettische Gambit: Statt e5 zu decken, greifst du sofort e4 an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+3. exf5 { Weiß nimmt den Bauern. [%cal Re4f5] }
+3... e4 { Du jagst den Springer und gewinnst Raum. [%cal Ge4f3] [%hint Vertreibe den Springer.] }
+4. Nd4 { Der Springer geht in die Mitte und deckt f5. [%cal Rd4f5] }
+4... Nf6 { Du deckst e4 und verhinderst Dh5+. [%cal Gf6h5,Gf6e4] [%hint Entwickle und stoppe Dh5+.] }
+( 4... d5? { 5.Dh5+ trifft deinen offenen König. Deck h5 zuerst mit dem Springer. [%cal Rd1h5] } )
+5. d3 { Weiß greift e4 an. [%cal Rd3e4] }
+5... c5 { Du vertreibst den Springer. [%cal Gc5d4] [%hint Greif den Springer mit dem Bauern an.] }
+( 5... d5? { 6.dxe4 dxe4 7.Sc3 greift e4 an, Weiß behält den Mehrbauern. [%cal Rd3e4] } )
+6. Nb5 { Die stärkste Antwort: Der Springer schielt nach d6 und c7. [%cal Rb5d6,Rb5c7] }
+6... a6 { Du vertreibst den Springer sofort. [%cal Ga6b5] [%hint Greif den Springer mit dem Randbauern an.] }
+( 6... d5? { 7.Lf4 droht Sc7+ mit Turmgewinn. [%cal Rc1f4,Rb5c7] } )
+7. N5c3 { Der Springer greift e4 an. [%cal Rc3e4] }
+7... exd3 { Du tauschst den angegriffenen Bauern. [%cal Ge4d3] [%hint Tausche den angegriffenen Bauern.] }
+8. Bxd3 { Weiß nimmt zurück und deckt f5. [%cal Rd3f5] }
+8... d5 { Zwei Bauern in der Mitte, und ...c4 liegt in der Luft. [%cal Gc5c4] [%hint Stell zwei Bauern in die Mitte.] }
+*

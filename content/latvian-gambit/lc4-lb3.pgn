@@ -1,0 +1,32 @@
+[Event "Latvian Gambit: 5.Sf7 Dxg2 6.Tf1 d5 7.Sxh8 Sf6 8.Lb3? Lg4"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... f5 { Das Lettische Gambit: Statt e5 zu decken, greifst du sofort e4 an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+3. Bc4 { Der Läufer zielt auf g8 und f7. [%cal Rc4g8] }
+3... fxe4 { Du nimmst e4 mit Angriff auf den Springer. [%cal Ge4f3] [%hint Nimm e4 mit Angriff.] }
+( 3... Nf6? { 4.Sxe5 nimmt den Bauern, und Sf7 droht. [%cal Rf3e5] } )
+4. Nxe5 { Weiß droht Dh5+ und Sf7. [%cal Rd1h5,Re5f7] }
+4... Qg5 { Doppelangriff auf den Springer und g2. [%cal Gg5e5,Gg5g2] [%hint Greif zwei Ziele mit der Dame an.] }
+( 4... Nf6? { 5.Sf7 greift Dame und Turm an. [%cal Re5f7] } )
+( 4... Nh6? { 5.Dh5+ g6 6.Sxg6 gewinnt Material. [%cal Rd1h5] } )
+5. Nf7 { Der Springer greift Dame und Turm an. [%cal Rf7g5,Rf7h8] }
+5... Qxg2 { Gegenangriff: Du greifst den Turm h1 an. [%cal Gg2h1] [%hint Rette die Dame mit Angriff.] }
+6. Rf1 { Weiß rettet den Turm. [%cal Rh1f1] }
+6... d5 { Du greifst den Läufer an und öffnest dem Lc8 den Weg. [%cal Gd5c4,Gc8g4] [%hint Öffne dem Lc8 den Weg mit Angriff.] }
+( 6... Bc5? { 7.Dh5 droht ein Abzugsschach mit dem Springer. [%cal Rd1h5] } )
+7. Nxh8 { Weiß nimmt den Turm. [%cal Rf7h8] }
+7... Nf6 { Du entwickelst, ...Lg4 kommt mit Angriff. [%cal Gc8g4] [%hint Entwickle, statt auf c4 zu nehmen.] }
+8. Bb3 { Weiß rettet den Läufer, aber nicht den König. Richtig war 8.Lxd5. [%cal Rc4b3] }
+8... Bg4 { Du greifst die Dame an, sie hat kein gutes Feld. [%cal Gg4d1] [%hint Greif die Dame mit dem Läufer an.] }
+( 8... Qxh2? { Ein Bauer zählt hier nicht: 9.d4 gibt Weiß Luft. [%cal Rd2d4] } )
+9. f3 { Weiß greift den Läufer an. [%cal Rf3g4] }
+9... Bxf3 { Der Läufer nimmt und greift wieder die Dame an. [%cal Gf3d1] [%hint Nimm mit dem Läufer.] }
+10. Rxf3 { Weiß nimmt den Läufer. [%cal Rf1f3] }
+10... exf3 { Dein Bauer droht ...f2+. [%cal Gf3f2] [%hint Nimm mit dem Bauern.] }
+( 10... Qxf3? { 11.Dxf3 exf3 tauscht die Damen und beendet deinen Angriff. [%cal Rd1f3] } )
+11. Qxf3 { Weiß gibt die Dame, um das Matt zu verhindern. [%cal Rd1f3] }
+11... Qxf3 { Du gewinnst die Dame. [%cal Gg2f3] [%hint Nimm die Dame.] }
+*
