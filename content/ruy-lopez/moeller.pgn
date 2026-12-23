@@ -1,0 +1,26 @@
+[Event "Spanisch: Möller 6...Lc5"]
+[Result "*"]
+
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit einem Bauern.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer zum Zentrum.] }
+2... Nc6 { Schwarz deckt e5. }
+3. Bb5 { Die Spanische Partie: Druck auf den Sc6, der e5 deckt. [%cal Gb5c6,Gc6e5] [%hint Entwickle den Läufer mit Druck auf den Deckungsspringer.] }
+3... a6 { Schwarz fragt den Läufer: tauschen oder zurückgehen? }
+4. Ba4 { Du hältst den Druck auf den Sc6. [%cal Ga4c6] [%hint Zieh den Läufer zurück, ohne den Druck aufzugeben.] }
+4... Nf6 { Schwarz entwickelt und greift e4 an. [%cal Rf6e4] }
+5. O-O { Dein König ist sicher. Nimmt Schwarz e4, wird die e-Linie für deinen Turm offen. [%hint Bring zuerst den König in Sicherheit.] }
+5... b5 { Schwarz vertreibt den Läufer sofort. [%cal Rb5a4] }
+6. Bb3 { Der Läufer zielt jetzt auf f7. [%cal Gb3f7] [%hint Weich aus und nimm f7 ins Visier.] }
+6... Bc5 { Der Läufer zielt auf f2 und kontrolliert d4. [%cal Rc5f2] }
+7. c3 { Du bereitest d4 mit Angriff auf den Läufer vor. [%cal Gc3d4] [%hint Bereite den Vorstoß d4 vor.] }
+( 7. Ng5?! { Zu früh: 7...d5 8.exd5 Sd4 gibt Schwarz starkes Spiel. [%cal Gf3g5,Rd7d5] } )
+7... d6 { Schwarz stützt e5. [%cal Rd6e5] }
+8. d4 { Zentrum mit Tempo auf den Läufer. [%cal Gd4c5,Gd4e5] [%hint Nimm das Zentrum und greif den Läufer an.] }
+8... Bb6 { Der Läufer weicht aus und drückt weiter auf d4. [%cal Rb6d4] }
+9. h3 { Du verhinderst ...Lg4 mit Druck auf d4. [%cal Rc8g4] [%hint Nimm dem schwarzen Läufer das Feld g4.] }
+9... O-O { Schwarz bringt den König in Sicherheit. }
+10. Be3 { Du stützt d4 gegen den Lb6. [%cal Ge3d4] [%hint Deck d4 mit dem Läufer.] }
+10... Bb7 { Der Läufer zielt hinter dem Sc6 auf e4. }
+11. Nbd2 { e4 ist gedeckt, alle Leichtfiguren sind entwickelt. [%cal Gd2e4] [%hint Deck e4 mit deinem letzten Springer.] }
+*

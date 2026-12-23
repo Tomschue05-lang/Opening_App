@@ -91,7 +91,7 @@ Ablauf je Opening: 1. jeder Halbzug mit Idee und Drohung, 2. häufige Amateurfeh
 | 67 | Réti Opening and King's Indian Attack (`reti-black`) | Schwarz | 9 | 4 | Approved (2 Funde eingearbeitet) |
 | 68 | Réti Opening (`reti`) | Weiß | 18 | 4 | Approved (10 Funde eingearbeitet) |
 | 69 | Ruy Lopez (`ruy-lopez-black`) | Schwarz | 16 | 4 | Approved (3 Funde eingearbeitet) |
-| 70 | Ruy Lopez (`ruy-lopez`) | Weiß | 13 | 4 | Approved (14 Funde eingearbeitet) |
+| 70 | Ruy Lopez (`ruy-lopez`) | Weiß | 19 | 4 | Approved (14 Funde eingearbeitet) |
 | 71 | Scandinavian Defense (`scandinavian-white`) | Weiß | 8 | 4 | Approved (1 Funde eingearbeitet) |
 | 72 | Scandinavian Defense (`scandinavian`) | Schwarz | 26 | 4 | Approved (13 Funde eingearbeitet) |
 | 73 | Scotch Game (`scotch-black`) | Schwarz | 11 | 4 | Approved (5 Funde eingearbeitet) |

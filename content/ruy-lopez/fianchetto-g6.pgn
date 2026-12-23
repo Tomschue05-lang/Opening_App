@@ -1,0 +1,26 @@
+[Event "Spanisch: Fianchetto 3...g6"]
+[Result "*"]
+
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit einem Bauern.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer zum Zentrum.] }
+2... Nc6 { Schwarz deckt e5. }
+3. Bb5 { Die Spanische Partie: Druck auf den Sc6, der e5 deckt. [%cal Gb5c6,Gc6e5] [%hint Entwickle den Läufer mit Druck auf den Deckungsspringer.] }
+3... g6 { Schwarz will den Läufer nach g7 stellen. }
+4. c3 { Du bereitest d4 vor. [%cal Gc3d4] [%hint Bereite das große Zentrum vor.] }
+4... a6 { Schwarz fragt den Läufer. [%cal Ra6b5] }
+5. Ba4 { Du hältst den Druck auf den Sc6. [%cal Ga4c6] [%hint Zieh den Läufer zurück, ohne den Druck aufzugeben.] }
+5... Bg7 { Der Läufer stützt e5 und schaut nach d4. [%cal Rg7e5] }
+6. d4 { Du besetzt das Zentrum. [%cal Gd4e5] [%hint Nimm das Zentrum.] }
+6... exd4 { Schwarz tauscht im Zentrum. }
+7. cxd4 { Jetzt stehen deine Bauern nebeneinander auf d4 und e4. [%csl Gd4,Ge4] [%hint Nimm mit dem Bauern zurück.] }
+7... b5 { Schwarz vertreibt den Läufer. [%cal Rb5a4] }
+8. Bc2 { Der Läufer deckt e4. [%cal Gc2e4] [%hint Zieh den Läufer dorthin, wo er e4 deckt.] }
+8... d6 { Schwarz öffnet dem Lc8 den Weg nach g4. [%cal Rc8g4] }
+9. h3 { Du verhinderst ...Lg4, denn der Sf3 muss d4 decken. [%cal Gf3d4,Rc8g4] [%hint Nimm dem schwarzen Läufer das Feld g4.] }
+( 9. O-O?! { Zu schnell: 9...Lg4 fesselt den Sf3, und dein Bauer d4 gerät unter Druck. [%cal Rc8g4] } )
+9... Nge7 { Schwarz entwickelt und will rochieren. }
+10. O-O { Dein König ist sicher. [%hint Bring den König in Sicherheit.] }
+10... O-O { Schwarz bringt den König in Sicherheit. }
+11. Nc3 { Du entwickelst und schaust nach d5 und b5. [%cal Gc3d5,Gc3b5] [%hint Entwickle den Damenspringer.] }
+*

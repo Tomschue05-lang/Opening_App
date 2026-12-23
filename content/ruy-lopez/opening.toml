@@ -18,6 +18,11 @@ name = "Berliner Verteidigung 3...Sf6"
 description = "Zäh und solide, oft im Endspiel"
 
 [[groups]]
+id = "frueh-b5"
+name = "Frühes 5...b5"
+description = "Schwarz vertreibt den Läufer sofort und stellt den eigenen aktiv auf"
+
+[[groups]]
 id = "other"
 name = "Abtausch und andere Antworten"
 description = "Der Tausch auf c6 und die selteneren dritten Züge"
@@ -183,3 +188,75 @@ why = "Das Bauernpaar in der Mitte gibt dir Raum und Zeit."
 my_ideas = ["Sd5 nutzt den Raumvorteil [%cal Gc3d5]", "Lxc6 nimmt einen Verteidiger [%cal Gb5c6]", "Te1 stützt den Bauern e4 [%cal Gf1e1]"]
 opponent_ideas = ["...0-0 bringt den König in Sicherheit [%cal Re8g8]", "...f6 fragt deinen Lg5 [%cal Rf7f6]"]
 continuation = "9...0-0 10.h3 Le8 11.Lc4: Du stehst etwas besser."
+
+[[variations]]
+id = "bird-sd4"
+file = "bird-sd4.pgn"
+group = "other"
+title = "Bird 3...Sd4"
+intro = "Schwarz bietet sofort den Springertausch an, du nimmst an und entwickelst schneller."
+[variations.summary]
+why = "Die schwarzen Doppelbauern sind unbeweglich, du hast freie Hand am Königsflügel."
+my_ideas = ["f5 engt die schwarzen Figuren ein [%cal Gf4f5]", "Dh5 bringt die Dame zum Angriff [%cal Gd1h5]", "Sf3 bringt den Springer Richtung König [%cal Gd2f3]"]
+opponent_ideas = ["...f5 stoppt deinen f-Bauern [%cal Rf7f5]", "...dxe4 öffnet das Zentrum [%cal Rd5e4]"]
+continuation = "10...Kh8 11.Dh5: Du greifst am Königsflügel an und stehst etwas besser."
+
+[[variations]]
+id = "steinitz-modern"
+file = "steinitz-modern.pgn"
+group = "other"
+title = "Moderner Steinitz 4...d6"
+intro = "Schwarz deckt e5 fest, du baust mit c3 und d4 ein großes Zentrum."
+[variations.summary]
+why = "Dein Zentrum gibt dir mehr Raum, Schwarz steht fest, aber eng."
+my_ideas = ["Sg3 zielt auf das Feld f5 [%cal Gf1g3]", "d5 gewinnt noch mehr Raum [%cal Gd4d5]", "Lc2 rettet den Läufer vor dem Tausch [%cal Ga4c2]"]
+opponent_ideas = ["...exd4 löst die Spannung im Zentrum [%cal Re5d4]", "...b5 vertreibt den La4 [%cal Rb7b5]"]
+continuation = "10...h6 11.Sg3 Lf8: Du hast mehr Raum und stehst etwas besser."
+
+[[variations]]
+id = "archangelsk"
+file = "archangelsk.pgn"
+group = "frueh-b5"
+title = "Archangelsk 6...Lb7"
+intro = "Schwarz greift mit dem Läufer von b7 aus e4 an, du deckst ruhig mit d3."
+[variations.summary]
+why = "Dein Läufer bleibt auf der starken Diagonale nach f7, die Stellung ist ausgeglichen."
+my_ideas = ["Sd5 besetzt das starke Zentrumsfeld [%cal Gc3d5]", "Te1 stützt den Bauern e4 [%cal Gf1e1]", "Der La2 drückt auf f7 [%cal Ga2f7]"]
+opponent_ideas = ["...Sd4 tauscht deinen Sf3 [%cal Rc6d4]", "...Dd7 verbindet die Türme [%cal Rd8d7]"]
+continuation = "10...Dd7 11.Te1 h6: Die Stellung ist ausgeglichen und leicht zu spielen."
+
+[[variations]]
+id = "moeller"
+file = "moeller.pgn"
+group = "frueh-b5"
+title = "Möller 6...Lc5"
+intro = "Schwarz stellt den Läufer aktiv nach c5, du greifst ihn mit c3 und d4 an."
+[variations.summary]
+why = "Du hast das stärkere Zentrum, Schwarz dafür aktive Läufer."
+my_ideas = ["Te1 stützt den Bauern e4 [%cal Gf1e1]", "Lc2 deckt e4 noch einmal [%cal Gb3c2]", "d5 sperrt den Lb7 aus [%cal Gd4d5]"]
+opponent_ideas = ["...exd4 öffnet die Linie gegen e4 [%cal Re5d4]", "...Sa5 will den Lb3 tauschen [%cal Rc6a5]"]
+continuation = "11...exd4 12.cxd4 Sa5 13.Lc2: Du behältst ein starkes Zentrum."
+
+[[variations]]
+id = "fianchetto-g6"
+file = "fianchetto-g6.pgn"
+group = "other"
+title = "Fianchetto 3...g6"
+intro = "Schwarz stellt den Läufer nach g7, du baust mit c3 und d4 das volle Zentrum auf."
+[variations.summary]
+why = "Du hast das volle Zentrum und mehr Raum für deine Figuren."
+my_ideas = ["Te1 stützt den Bauern e4 [%cal Gf1e1]", "Lg5 stört den Se7 [%cal Gc1g5]", "d5 vertreibt den Sc6 [%cal Gd4d5]"]
+opponent_ideas = ["...Lb7 zielt auf e4 [%cal Rc8b7]", "...Sa5 und ...c5 greifen das Zentrum an [%cal Rc6a5,Rc7c5]"]
+continuation = "11...Lb7 12.Te1 Sa5 13.Ld3: Du hast mehr Raum und stehst besser."
+
+[[variations]]
+id = "abtausch-lg4"
+file = "abtausch-lg4.pgn"
+group = "other"
+title = "Abtausch 5...Lg4 mit 6.h3 h5"
+intro = "Schwarz lässt den Läufer auf g4 als Köder stehen, du nimmst ihn nicht."
+[variations.summary]
+why = "Du hast die Falle umgangen und spielst gegen den König in der Mitte."
+my_ideas = ["dxe5 öffnet die d-Linie [%cal Gd4e5]", "hxg4 ist jetzt möglich, der König hat f1 [%cal Gh3g4]"]
+opponent_ideas = ["...Ld6 stützt e5 [%cal Rf8d6]", "...Sf4 greift h3 und g2 an [%cal Rg6f4]"]
+continuation = "10...Ld6 11.hxg4 hxg4 12.Sh2: Du gibst die Figur zurück, ausgeglichen."

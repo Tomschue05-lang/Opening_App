@@ -1,0 +1,24 @@
+[Event "Spanisch: Abtausch 5...Lg4 mit 6.h3 h5"]
+[Result "*"]
+
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit einem Bauern.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer zum Zentrum.] }
+2... Nc6 { Schwarz deckt e5. }
+3. Bb5 { Die Spanische Partie: Druck auf den Sc6, der e5 deckt. [%cal Gb5c6,Gc6e5] [%hint Entwickle den Läufer mit Druck auf den Deckungsspringer.] }
+3... a6 { Schwarz fragt den Läufer: tauschen oder zurückgehen? }
+4. Bxc6 { Du gibst Schwarz einen Doppelbauern. [%cal Gb5c6] [%hint Tausch den Läufer und verdirb die Bauern.] }
+4... dxc6 { Schwarz nimmt zurück und öffnet Dame und Lc8 den Weg. }
+5. O-O { Dein König ist sicher, jetzt droht Sxe5. [%cal Gf3e5] [%hint Bring den König in Sicherheit.] }
+5... Bg4 { Schwarz fesselt den Sf3 und schützt so e5. [%cal Rg4d1] }
+6. h3 { Du fragst den Läufer. [%cal Gh3g4] [%hint Frag den Läufer mit dem Randbauern.] }
+6... h5 { Der Köder: Nimmst du auf g4, öffnet Schwarz die h-Linie. [%cal Rh5g4,Rh8h1] }
+7. d3 { Du lässt den Köder stehen und deckst e4. [%cal Gd3e4] [%hint Nimm den Läufer nicht, stütze lieber e4.] }
+( 7. hxg4? { Nach 7...hxg4 verliert jeder Springerzug wegen 8...Dh4 mit Matt auf der h-Linie. [%cal Rh5g4,Rd8h4] } )
+7... Qf6 { Schwarz droht, dir mit ...Lxf3 die Bauern zu verderben. [%cal Rg4f3,Rf6f3] }
+8. Nbd2 { Der Springer deckt f3. [%cal Gd2f3] [%hint Deck den gefesselten Springer.] }
+8... Ne7 { Schwarz bringt den Springer nach g6. }
+9. Re1 { Dein König bekommt das Fluchtfeld f1. [%csl Gf1] [%hint Mach deinem König ein Feld frei.] }
+9... Ng6 { Der Springer schaut nach f4. [%cal Rg6f4] }
+10. d4 { Du öffnest das Zentrum, während der schwarze König noch dort steht. [%cal Gd4e5] [%hint Schlag im Zentrum zu.] }
+*

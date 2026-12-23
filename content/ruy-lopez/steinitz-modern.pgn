@@ -1,0 +1,24 @@
+[Event "Spanisch: Moderner Steinitz 4...d6"]
+[Result "*"]
+
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit einem Bauern.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer zum Zentrum.] }
+2... Nc6 { Schwarz deckt e5. }
+3. Bb5 { Die Spanische Partie: Druck auf den Sc6, der e5 deckt. [%cal Gb5c6,Gc6e5] [%hint Entwickle den Läufer mit Druck auf den Deckungsspringer.] }
+3... a6 { Schwarz fragt den Läufer: tauschen oder zurückgehen? }
+4. Ba4 { Du hältst den Druck auf den Sc6. [%cal Ga4c6] [%hint Zieh den Läufer zurück, ohne den Druck aufzugeben.] }
+4... d6 { Schwarz stützt e5 mit dem Bauern. [%cal Rd6e5] }
+5. c3 { Du bereitest d4 vor und gibst dem Läufer das Feld c2. [%cal Gc3d4,Ga4c2] [%hint Bereite d4 vor und schaff dem Läufer einen Rückweg.] }
+( 5. d4 { Spielbar, aber mit Falle: Nach 5...b5 6.Lb3 Sxd4 7.Sxd4 exd4 verliert 8.Dxd4? wegen 8...c5 und ...c4 den Läufer. [%cal Gd2d4] } )
+5... Bd7 { Schwarz hebt die Fesselung auf. }
+6. d4 { Du besetzt das Zentrum. [%cal Gd4e5] [%hint Nimm das Zentrum mit dem vorbereiteten Bauern.] }
+6... Nf6 { Schwarz entwickelt und greift e4 an. [%cal Rf6e4] }
+7. O-O { Auf 7...Sxe4 holt 8.Te1 den Bauern zurück. [%hint Rochiere, e4 bekommst du zurück.] }
+7... Be7 { Schwarz macht sich für die Rochade bereit. }
+8. Re1 { Jetzt ist e4 fest gedeckt. [%cal Ge1e4] [%hint Deck e4 mit dem Turm.] }
+8... O-O { Schwarz bringt den König in Sicherheit. }
+9. Nbd2 { Der Springer stützt e4 und will über f1 nach g3. [%cal Gd2f1] [%hint Entwickle den Damenspringer Richtung Königsflügel.] }
+9... Re8 { Schwarz stellt den Turm hinter den Bauern e5. }
+10. Nf1 { Der Springer geht den typisch spanischen Weg nach g3. [%cal Gf1g3] [%hint Führ den Springer weiter zum Königsflügel.] }
+*

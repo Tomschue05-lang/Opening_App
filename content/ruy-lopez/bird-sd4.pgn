@@ -1,0 +1,24 @@
+[Event "Spanisch: Bird 3...Sd4"]
+[Result "*"]
+
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit einem Bauern.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer zum Zentrum.] }
+2... Nc6 { Schwarz deckt e5. }
+3. Bb5 { Die Spanische Partie: Druck auf den Sc6, der e5 deckt. [%cal Gb5c6,Gc6e5] [%hint Entwickle den Läufer mit Druck auf den Deckungsspringer.] }
+3... Nd4 { Der Springer weicht dem Druck aus und greift Lb5 und Sf3 an. [%cal Rd4b5,Rd4f3] }
+4. Nxd4 { Du tauschst, bevor Schwarz auf f3 oder b5 schlägt. [%cal Gf3d4] [%hint Tausch den vorgerückten Springer.] }
+( 4. Nxe5? { Der Bauer ist vergiftet: 4...Sxb5 gewinnt den Läufer. [%cal Rd4b5] } )
+4... exd4 { Schwarz nimmt zurück und hat jetzt einen Doppelbauern auf der d-Linie. }
+5. O-O { Du bringst den König weg und bereitest f4 vor. [%hint Bring den König in Sicherheit.] }
+5... Bc5 { Schwarz deckt d4. [%cal Rc5d4] }
+6. d3 { Du stützt e4 und öffnest dem Lc1 den Weg. [%cal Gd3e4] [%hint Stütze e4 mit einem ruhigen Bauernzug.] }
+6... c6 { Schwarz fragt den Läufer. [%cal Rc6b5] }
+7. Ba4 { Der Läufer weicht aus und kann später nach b3. [%hint Zieh den Läufer am Damenflügel zurück.] }
+7... Ne7 { Schwarz entwickelt und bereitet ...d5 vor. }
+8. Bb3 { Der Läufer nimmt f7 ins Visier und bremst ...d5. [%cal Gb3f7] [%hint Stell den Läufer auf die Diagonale nach f7.] }
+8... d5 { Schwarz greift trotzdem im Zentrum an. [%cal Rd5e4] }
+9. Nd2 { Du deckst e4 noch einmal und entwickelst. [%cal Gd2e4] [%hint Deck e4 mit deinem letzten Springer.] }
+9... O-O { Schwarz bringt den König in Sicherheit. }
+10. f4 { Du rollst am Königsflügel los, als Nächstes kommt f5. [%cal Gf4f5] [%hint Starte den Angriff mit dem f-Bauern.] }
+*
