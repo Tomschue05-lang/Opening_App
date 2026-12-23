@@ -1,4 +1,22 @@
 [Event "Vienna Game: 3.d3 d5 und lange Rochade"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { So sicherst du dir Raum und den Weg für den Lf8. [%cal Ge5d4] [%hint Stell einen Bauern ins Zentrum.] } 2. Nc3 { Weiß entwickelt den Springer nach c3. } 2... Nf6 { Der Springer greift e4 an und wartet auf f4. [%cal Gf6e4] [%hint Entwickle den Königsspringer mit Druck.] } 3. d3 { Ein ruhiger Zug, der e4 deckt. [%cal Rd3e4] } 3... d5 { Du schlägst sofort in der Mitte zu. [%cal Gd5e4] [%hint Nutze den ruhigen Zug zum Vorstoß.] } ( 3... Bc5 ) 4. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: Sf3. } 4... Nxd5 { Der Springer schlägt zurück und greift c3 an. [%cal Gd5c3] [%hint Hole den Bauern mit einer Figur.] } 5. Nxd5 { Weiß schlägt den Springer auf d5 und tauscht ab. Droht: Sc3. } 5... Qxd5 { Die Dame steht zentral und drückt auf g2. [%cal Gd5g2] [%hint Schlag mit deiner stärksten Figur zurück.] } 6. Nf3 { Weiß entwickelt den Springer nach f3. } 6... Nc6 { Du deckst e5 und entwickelst weiter. [%cal Gc6e5] [%hint Entwickle und stütze den Königsbauern.] } ( 6... Bg4 ) 7. Be2 { Weiß entwickelt den Läufer nach e2. } 7... Bf5 { Der Läufer nimmt d3 ins Visier. [%cal Gf5d3] [%hint Bring den Läufer mit Druck heraus.] } 8. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 8... O-O-O { Rochade und Turm auf der d-Linie in einem. [%cal Gd8d3] [%hint Rochiere auf die Seite mit offener Linie.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { So sicherst du dir Raum und den Weg für den Lf8. [%cal Ge5d4] [%hint Stell einen Bauern ins Zentrum.] }
+2. Nc3 { Wiener Partie: Weiß deckt e4 und hält f4 offen. }
+2... Nf6 { Der Springer greift e4 an und wartet auf f4. [%cal Gf6e4] [%hint Entwickle den Königsspringer mit Druck.] }
+3. d3 { Ein ruhiger Zug, der e4 deckt. [%cal Rd3e4] }
+3... d5 { Du schlägst sofort in der Mitte zu. [%cal Gd5e4] [%hint Nutze den ruhigen Zug zum Vorstoß.] }
+( 3... Bc5 )
+4. exd5 { Weiß tauscht. }
+4... Nxd5 { Der Springer schlägt zurück und greift c3 an. [%cal Gd5c3] [%hint Hole den Bauern mit einer Figur.] }
+5. Nxd5 { Weiß tauscht den Springer. }
+5... Qxd5 { Die Dame steht zentral und drückt auf g2. [%cal Gd5g2] [%hint Schlag mit deiner stärksten Figur zurück.] }
+6. Nf3 { Weiß greift e5 an. }
+6... Nc6 { Du deckst e5 und entwickelst weiter. [%cal Gc6e5] [%hint Entwickle und stütze den Königsbauern.] }
+( 6... Bg4 )
+7. Be2 { Weiß macht die Rochade frei. }
+7... Bf5 { Der Läufer nimmt d3 ins Visier. [%cal Gf5d3] [%hint Bring den Läufer mit Druck heraus.] }
+8. O-O { Weiß ist sicher. }
+8... O-O-O { Rochade und Turm auf der d-Linie in einem. [%cal Gd8d3] [%hint Rochiere auf die Seite mit offener Linie.] }
+*

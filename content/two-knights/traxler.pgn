@@ -1,4 +1,20 @@
 [Event "Two Knights: Traxler 4.Sg5 Lc5"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Spiegelt Weiß im Zentrum. [%cal Ge5e4] [%hint Besetze das Zentrum mit einem Bauern.] } 2. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. } 2... Nc6 { Deckt e5. [%cal Gc6e5] [%hint Bring den Damenspringer ins Spiel.] } 3. Bc4 { Weiß entwickelt den Läufer nach c4. } 3... Nf6 { Zweispringerspiel: Druck auf e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer zum Zentrum.] } 4. Ng5 { Weiß zieht den Springer nach g5. Droht: Sxf7. } 4... Bc5 { Traxler: Der Läufer zielt auf f2. [%cal Gc5f2] [%hint Entwickle den Königsläufer auf eine aktive Diagonale.] } 5. Bxf7+ { Weiß schlägt den Bauern auf f7 und gibt Schach. } 5... Ke7 { Der König muss ziehen, Weiß hat zwei Bauern für den Läufer verloren, aber Angriff. [%hint Weich dem Schach mit dem König aus.] } 6. Bd5 { Weiß zieht den Läufer nach d5. Droht: d4. } 6... Rf8 { Der Turm nutzt die offene f-Linie. [%hint Besetze eine offene Linie mit dem Turm.] } 7. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: c3. } 7... d6 { Öffnet den Lc8 und stützt e5. [%hint Stütze das Zentrum und öffne den Läufer.] } 8. Bxc6 { Weiß schlägt den Springer auf c6 und tauscht ab. Droht: d4. } 8... bxc6 { Schwarz schlägt den Läufer auf c6 und gewinnt Material. Droht: Lg4. [%hint Gewinne den Läufer mit einem Bauernschlag.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { Spiegelt Weiß im Zentrum. [%cal Ge5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
+2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
+2... Nc6 { Deckt e5. [%cal Gc6e5] [%hint Bring den Damenspringer ins Spiel.] }
+3. Bc4 { Weiß schaut nach f7. }
+3... Nf6 { Zweispringerspiel: Druck auf e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer zum Zentrum.] }
+4. Ng5 { Weiß greift f7 doppelt an. Droht: Sxf7. [%cal Rg5f7] }
+4... Bc5 { Traxler: Der Läufer zielt auf f2. [%cal Gc5f2] [%hint Entwickle den Königsläufer auf eine aktive Diagonale.] }
+5. Bxf7+ { Weiß nimmt den Bauern. Der Läufer steht dort aber im Weg. }
+5... Ke7 { Der König muss ziehen, Weiß hat zwei Bauern für den Läufer verloren, aber Angriff. [%hint Weich dem Schach mit dem König aus.] }
+6. Bd5 { Der Läufer weicht aus und schaut auf c6. }
+6... Rf8 { Der Turm nutzt die offene f-Linie. [%hint Besetze eine offene Linie mit dem Turm.] }
+7. O-O { Weiß ist sicher. }
+7... d6 { Öffnet den Lc8 und stützt e5. [%hint Stütze das Zentrum und öffne den Läufer.] }
+8. Bxc6 { Weiß tauscht den Springer, um f7 zu sichern. Droht: d4. [%cal Rd2d4] }
+8... bxc6 { Du nimmst zurück. Droht: Lg4. [%cal Gc8g4] }
+*

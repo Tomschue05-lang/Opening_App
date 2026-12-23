@@ -1,4 +1,20 @@
 [Event "Trompowsky: 2...d5 3.e3 c5"]
 [Result "*"]
 
-1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. [%hint Erobere Raum im Zentrum.] } 1... Nf6 { Schwarz entwickelt den Springer nach f6. } 2. Bg5 { Weiß entwickelt den Läufer nach g5. [%cal Gg5f6] [%hint Entwickle den Läufer mit Druck auf den Springer.] } 2... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und kontrolliert e4. } 3. e3 { Öffnet den Läufer f1. [%cal Ge3d4] [%hint Stütze d4 und öffne den Läufer.] } 3... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. } 4. Bxf6 { Weiß schlägt den Springer auf f6 und tauscht ab. Droht: Le5. [%cal Gg5f6] [%hint Tausche gegen den Springer.] } 4... gxf6 { Schwarz schlägt den Läufer auf f6 und gewinnt Material. } 5. dxc5 { Gewinnt einen Bauern, Schwarz holt ihn zurück. [%cal Gd4c5] [%hint Hol den Bauern mit einem Bauern zurück.] } 5... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. } 6. Nc3 { Weiß entwickelt den Springer nach c3. [%cal Gb1c3] [%hint Entwickle den Damenspringer zum Zentrum.] } 6... Nc6 { Schwarz entwickelt den Springer nach c6. } 7. Nf3 { Weiß entwickelt den Springer nach f3. [%cal Gg1f3] [%hint Bring den Königsspringer ins Spiel.] } 7... Bxc5 { Schwarz schlägt den Bauern auf c5 und gewinnt Material. } 8. Bb5 { Weiß entwickelt den Läufer nach b5 und fesselt den Springer c6. [%cal Gf1b5] [%hint Fessele den Springer c6.] } 8... Bd7 { Schwarz entwickelt den Läufer nach d7. } *
+1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Erobere Raum im Zentrum.] }
+1... Nf6 { Schwarz kontrolliert e4 und wartet ab. }
+2. Bg5 { Du drohst, den Springer zu tauschen. Droht: Lxf6. [%cal Gg5f6] [%hint Entwickle den Läufer mit Druck auf den Springer.] }
+2... d5 { Schwarz besetzt die Mitte. }
+3. e3 { Öffnet den Läufer f1. [%cal Ge3d4] [%hint Stütze d4 und öffne den Läufer.] }
+3... c5 { Schwarz greift d4 an. }
+4. Bxf6 { Du verdoppelst die Bauern auf f6. [%hint Tausche gegen den Springer.] }
+4... gxf6 { Schwarz nimmt zurück und behält die e-Linie geschlossen. }
+5. dxc5 { Gewinnt einen Bauern, Schwarz holt ihn zurück. [%cal Gd4c5] [%hint Hol den Bauern mit einem Bauern zurück.] }
+5... e6 { Schwarz holt sich c5 zurück. }
+6. Nc3 { Du entwickelst und greifst d5 an. [%hint Entwickle den Damenspringer zum Zentrum.] }
+6... Nc6 { Schwarz entwickelt. }
+7. Nf3 { Du entwickelst und kontrollierst e5. [%hint Bring den Königsspringer ins Spiel.] }
+7... Bxc5 { Schwarz holt den Bauern zurück. }
+8. Bb5 { Du fesselst den Sc6. [%hint Fessele den Springer c6.] }
+8... Bd7 { Schwarz löst die Fesselung. }
+*

@@ -1,4 +1,21 @@
 [Event "Alekhine's Defense: 4...dxe5 5.Sxe5 c6: Larsen-Variante"]
 [Result "*"]
 
-1. e4 { Du besetzt das Zentrum und öffnest Läufer und Dame. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] } 1... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: Sxe4. } 2. e5 { Der Bauer jagt den Sf6 und gewinnt Raum. [%cal Ge5f6] [%hint Nimm die Einladung an und rück vor.] } 2... Nd5 { Schwarz zieht den Springer nach d5. } 3. d4 { Der d-Bauer stützt e5. [%cal Gd4e5] [%hint Deck den vorgerückten Bauern.] } 3... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. } 4. Nf3 { Der Springer verstärkt e5. [%cal Gf3e5] [%hint Entwickle eine Figur, die e5 schützt.] } ( 4. c4 ) 4... dxe5 { Schwarz löst die Spannung und schlägt auf e5. [%cal Re5d4] } 5. Nxe5 { Bauer zurück, und dein Springer schaut auf f7. [%cal Ge5f7] [%hint Schlag mit dem Springer zurück.] } ( 5. dxe5 ) 5... c6 { Schwarz zieht den Bauern nach c6 und kontrolliert d5. } 6. Bc4 { Der Läufer greift den Sd5 an. [%cal Gc4d5] [%hint Aktiviere den Läufer gegen den Springer.] } 6... Nd7 { Schwarz entwickelt den Springer nach d7. } 7. Nc3 { Ein weiterer Angreifer auf d5. [%cal Gc3d5] [%hint Erhöhe den Druck auf den Springer.] } 7... Nxe5 { Schwarz schlägt den Springer auf e5 und tauscht ab. Droht: Sxc4. } 8. dxe5 { Figur zurück, und deine Dame blickt auf d5. [%cal Gd1d5] [%hint Schlag zurück, ohne die Dame zu ziehen.] } *
+1. e4 { Du besetzt das Zentrum und öffnest Läufer und Dame. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] }
+1... Nf6 { Schwarz greift e4 an und lockt deine Bauern vor. Droht: Sxe4. [%cal Rf6e4] }
+2. e5 { Der Bauer jagt den Sf6 und gewinnt Raum. [%cal Ge5f6] [%hint Nimm die Einladung an und rück vor.] }
+2... Nd5 { Der Springer weicht aus, c4 kann ihn später jagen. }
+3. d4 { Der d-Bauer stützt e5. [%cal Gd4e5] [%hint Deck den vorgerückten Bauern.] }
+3... d6 { Schwarz greift deine Spitze e5 an. }
+4. Nf3 { Der Springer verstärkt e5. [%cal Gf3e5] [%hint Entwickle eine Figur, die e5 schützt.] }
+( 4. c4 )
+4... dxe5 { Schwarz löst die Spannung und schlägt auf e5. [%cal Re5d4] }
+5. Nxe5 { Bauer zurück, und dein Springer schaut auf f7. [%cal Ge5f7] [%hint Schlag mit dem Springer zurück.] }
+( 5. dxe5 )
+5... c6 { Schwarz stützt den Sd5. }
+6. Bc4 { Der Läufer greift den Sd5 an. [%cal Gc4d5] [%hint Aktiviere den Läufer gegen den Springer.] }
+6... Nd7 { Schwarz fragt deinen starken Springer. }
+7. Nc3 { Ein weiterer Angreifer auf d5. [%cal Gc3d5] [%hint Erhöhe den Druck auf den Springer.] }
+7... Nxe5 { Schwarz tauscht. Droht: Sxc4. [%cal Re5c4] }
+8. dxe5 { Figur zurück, und deine Dame blickt auf d5. [%cal Gd1d5] [%hint Schlag zurück, ohne die Dame zu ziehen.] }
+*

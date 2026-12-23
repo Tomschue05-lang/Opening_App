@@ -1,4 +1,24 @@
 [Event "Alapin: 2...d5 4...Sf6 5...e6"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. [%hint Der Königsbauer zwei Felder.] } 1... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. } 2. c3 { Die Alapin: Weiß bereitet d4 vor, um mit einem Bauern zurückzunehmen. [%cal Gc3d4,Gd2d4] [%hint Bereite d4 mit einem Flügelbauern vor.] } 2... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Bauern e4 an. Droht: dxe4. } 3. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: Da4+. [%hint Nimm auf d5.] } 3... Qxd5 { Schwarz schlägt den Bauern auf d5 und gewinnt Material. } 4. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. [%hint Besetze das Zentrum.] } 4... Nf6 { Schwarz entwickelt den Springer nach f6. } 5. Nf3 { Weiß entwickelt den Springer nach f3. [%hint Entwickle den Königsspringer.] } 5... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. } 6. Be3 { Deckt d4, bevor Schwarz tauscht. [%cal Ge3d4] [%hint Decke d4 mit dem Läufer.] } 6... cxd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. Droht: dxe3. } 7. cxd4 { Weiß schlägt den Bauern auf d4 und tauscht ab. [%hint Nimm mit dem Bauern zurück.] } 7... Nc6 { Schwarz entwickelt den Springer nach c6. } 8. Nc3 { Mit Tempo auf die Dame. [%cal Gc3d5] [%hint Entwickle mit Angriff auf die Dame.] } 8... Qd6 { Schwarz stellt die Dame nach d6. } 9. Bd3 { Läufer auf die Diagonale zum König. [%cal Gd3h7] [%hint Entwickle den Läufer Richtung h7.] } 9... Be7 { Schwarz entwickelt den Läufer nach e7. } 10. O-O { Dann Tc1, De2 und d5 als Durchbruch. [%cal Gd4d5] [%hint Rochiere.] } 10... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
+1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
+2. c3 { Die Alapin: Weiß bereitet d4 vor, um mit einem Bauern zurückzunehmen. [%cal Gc3d4,Gd2d4] [%hint Bereite d4 mit einem Flügelbauern vor.] }
+2... d5 { Schwarz greift e4 sofort an. Droht: dxe4. [%cal Rd5e4] }
+3. exd5 { Du tauschst und lockst die Dame heraus. }
+3... Qxd5 { Schwarz nimmt zurück. Dein c3 verhindert Sc3 vorerst. }
+4. d4 { Du nimmst die Mitte. [%cal Gd4c5] }
+4... Nf6 { Schwarz entwickelt und stützt die Dame. }
+5. Nf3 { Du entwickelst und stützt d4. [%cal Gf3d4] }
+5... e6 { Schwarz öffnet dem Lf8 den Weg. }
+6. Be3 { Deckt d4, bevor Schwarz tauscht. [%cal Ge3d4] [%hint Decke d4 mit dem Läufer.] }
+6... cxd4 { Schwarz tauscht. Droht: dxe3. [%cal Rd4e3] }
+7. cxd4 { Du nimmst zurück und machst c3 für den Springer frei. [%cal Gb1c3] }
+7... Nc6 { Schwarz greift d4 an. }
+8. Nc3 { Mit Tempo auf die Dame. [%cal Gc3d5] [%hint Entwickle mit Angriff auf die Dame.] }
+8... Qd6 { Die Dame weicht aus. }
+9. Bd3 { Läufer auf die Diagonale zum König. [%cal Gd3h7] [%hint Entwickle den Läufer Richtung h7.] }
+9... Be7 { Schwarz macht die Rochade frei. }
+10. O-O { Dann Tc1, De2 und d5 als Durchbruch. [%cal Gd4d5] [%hint Rochiere.] }
+10... O-O { Schwarz ist sicher. }
+*

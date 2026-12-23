@@ -1,4 +1,28 @@
 [Event "Slav Defense: Botwinnik 5.Lg5 dxc4"]
 [Result "*"]
 
-1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... d5 { Besetzt das Zentrum und stoppt e2-e4. [%hint Erobere Raum im Zentrum.] } 2. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. } 2... c6 { Stützt d5, der Läufer c8 bleibt frei. [%hint Stütze das Zentrum und gib der Dame Raum.] } 3. Nf3 { Weiß entwickelt den Springer nach f3. } 3... Nf6 { Der Springer deckt d5 und bewacht e4. [%hint Entwickle den Königsspringer zum Zentrum.] } 4. Nc3 { Weiß entwickelt den Springer nach c3. } 4... e6 { Stützt d5 und öffnet den Läufer f8. [%hint Bau dein Zentrum solide auf.] } 5. Bg5 { Weiß entwickelt den Läufer nach g5. } 5... dxc4 { Botwinnik: Du nimmst den Bauern sofort. [%hint Tausche Bauern und öffne eine Linie.] } 6. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. Droht: Lxc4. } 6... b5 { Der Bauer c4 bleibt gedeckt. [%hint Gewinne Raum am Damenflügel.] } 7. e5 { Weiß stellt einen Bauern ins Zentrum nach e5 und greift den Springer f6 an. Droht: exf6. } 7... h6 { Der Läufer muss weichen. [%hint Vertreib den Läufer mit einem Bauern.] } 8. Bh4 { Weiß zieht den Läufer nach h4. Droht: exf6. } 8... g5 { Du jagst den Läufer weiter. [%hint Vertreib den Läufer mit einem Bauern.] } 9. Nxg5 { Weiß schlägt den Bauern auf g5 und tauscht ab. Droht: Sxf7. } 9... hxg5 { Du nimmst den Springer, die h-Linie öffnet sich. [%hint Gewinne den Springer mit einem Bauernschlag.] } 10. Bxg5 { Weiß schlägt den Bauern auf g5 und gewinnt Material. Droht: Lxf6. } 10... Nbd7 { Deckt den gefesselten Sf6. [%cal Gd7f6] [%hint Entwickle den Damenspringer zum Zentrum.] } 11. g3 { Weiß öffnet mit g3 das Feld für den Läufer (Fianchetto). Droht: Lg2. } 11... Bb7 { Der Läufer wartet, bis ...c5 seine Diagonale öffnet. [%cal Gc6c5] [%hint Bring den Läufer auf die lange Diagonale.] } 12. Bg2 { Weiß entwickelt den Läufer nach g2. } 12... Qb6 { Die Dame zielt auf b2 und d4. [%hint Bring die Dame auf ein sicheres Feld.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... d5 { Besetzt das Zentrum und stoppt e2-e4. [%hint Erobere Raum im Zentrum.] }
+2. c4 { Damengambit: Weiß greift d5 an. }
+2... c6 { Stützt d5, der Läufer c8 bleibt frei. [%hint Stütze das Zentrum und gib der Dame Raum.] }
+3. Nf3 { Weiß entwickelt und kontrolliert e5. }
+3... Nf6 { Der Springer deckt d5 und bewacht e4. [%hint Entwickle den Königsspringer zum Zentrum.] }
+4. Nc3 { Weiß greift d5 an. }
+4... e6 { Stützt d5 und öffnet den Läufer f8. [%hint Bau dein Zentrum solide auf.] }
+5. Bg5 { Weiß fesselt den Sf6. Droht: e4 mit e5. [%cal Re2e4] }
+5... dxc4 { Botwinnik: Du nimmst den Bauern sofort. [%hint Tausche Bauern und öffne eine Linie.] }
+6. e4 { Weiß nimmt die Mitte. Droht: Lxc4. [%cal Rf1c4] }
+6... b5 { Der Bauer c4 bleibt gedeckt. [%hint Gewinne Raum am Damenflügel.] }
+7. e5 { Weiß greift den gefesselten Springer an. Droht: exf6. [%cal Re5f6] }
+7... h6 { Der Läufer muss weichen. [%hint Vertreib den Läufer mit einem Bauern.] }
+8. Bh4 { Weiß hält die Fesselung. Droht: exf6. [%cal Re5f6] }
+8... g5 { Du jagst den Läufer weiter. [%hint Vertreib den Läufer mit einem Bauern.] }
+9. Nxg5 { Weiß opfert den Springer für die Fesselung. Droht: Sxf7. [%cal Rg5f7] }
+9... hxg5 { Du nimmst den Springer, die h-Linie öffnet sich. [%hint Gewinne den Springer mit einem Bauernschlag.] }
+10. Bxg5 { Weiß holt die Figur gleich zurück. Droht: exf6. [%cal Re5f6] }
+10... Nbd7 { Deckt den gefesselten Sf6. [%cal Gd7f6] [%hint Entwickle den Damenspringer zum Zentrum.] }
+11. g3 { Weiß stellt den Läufer nach g2. }
+11... Bb7 { Der Läufer wartet, bis ...c5 seine Diagonale öffnet. [%cal Gc6c5] [%hint Bring den Läufer auf die lange Diagonale.] }
+12. Bg2 { Weiß besetzt die lange Diagonale. }
+12... Qb6 { Die Dame zielt auf b2 und d4. [%hint Bring die Dame auf ein sicheres Feld.] }
+*

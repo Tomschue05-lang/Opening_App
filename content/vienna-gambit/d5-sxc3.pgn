@@ -1,4 +1,21 @@
 [Event "Vienna Gambit: 3...d5 5...Sxc3"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nc3 { Weiß entwickelt den Springer nach c3. [%hint Entwickle den Damenspringer.] } 2... Nf6 { Schwarz entwickelt den Springer nach f6. } 3. f4 { Weiß zieht den Bauern nach f4 und greift den Bauern e5 an. Droht: fxe5. [%hint Greif e5 mit dem f-Bauern an.] } 3... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und kontrolliert e4. Droht: Sxe4. } 4. fxe5 { Weiß schlägt den Bauern auf e5 und gewinnt Material. Droht: exf6. [%hint Nimm auf e5.] } 4... Nxe4 { Schwarz schlägt den Bauern auf e4 und tauscht ab. Droht: Sxc3. } 5. Nf3 { Weiß entwickelt den Springer nach f3. [%hint Decke e5 mit einer Leichtfigur.] } 5... Nxc3 { Schwarz schlägt den Springer auf c3 und tauscht ab. Droht: Sxd1. } 6. bxc3 { Zur Mitte: c3 stützt später d4. [%cal Gc3d4] [%hint Nimm zur Mitte hin zurück.] } 6... Be7 { Schwarz entwickelt den Läufer nach e7. } 7. d4 { Starke Bauernkette c3-d4-e5. [%csl Gc3,Gd4,Ge5] [%hint Bau die Bauernkette aus.] } 7... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. } 8. Bd3 { Läufer auf die Diagonale zum König. [%cal Gd3h7] [%hint Der Läufer zielt auf h7.] } 8... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 9. O-O { Dann De1-h4 oder Tf1 mit Angriff. [%cal Gd1e1] [%hint Rochiere.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nc3 { Du deckst e4 und hältst f4 offen. [%cal Gf2f4] }
+2... Nf6 { Schwarz greift e4 an, dein Sc3 deckt. }
+3. f4 { Das Wiener Gambit: Du greifst e5 an. Droht: fxe5. [%cal Gf4e5] }
+3... d5 { Der beste Zug: Schwarz schlägt in der Mitte zurück. Droht: dxe4. [%cal Rd5e4] }
+4. fxe5 { Du nimmst und jagst den Springer. Droht: exf6. [%cal Ge5f6] }
+4... Nxe4 { Schwarz nimmt zurück. Droht: Dh4+. [%cal Rd8h4] }
+5. Nf3 { Du verhinderst Dh4+ und entwickelst. [%csl Gh4] [%hint Decke e5 mit einer Leichtfigur.] }
+5... Nxc3 { Schwarz tauscht. Droht: Sxd1. [%cal Rc3d1] }
+6. bxc3 { Zur Mitte: c3 stützt später d4. [%cal Gc3d4] [%hint Nimm zur Mitte hin zurück.] }
+6... Be7 { Schwarz verhindert Lg5 und macht die Rochade frei. }
+7. d4 { Starke Bauernkette c3-d4-e5. [%csl Gc3,Gd4,Ge5] [%hint Bau die Bauernkette aus.] }
+7... c5 { Schwarz greift d4 an. }
+8. Bd3 { Läufer auf die Diagonale zum König. [%cal Gd3h7] [%hint Der Läufer zielt auf h7.] }
+8... O-O { Schwarz ist sicher. }
+9. O-O { Dann De1-h4 oder Tf1 mit Angriff. [%cal Gd1e1] [%hint Rochiere.] }
+*

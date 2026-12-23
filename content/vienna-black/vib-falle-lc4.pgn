@@ -1,3 +1,20 @@
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { So sicherst du dir Raum und den Weg für den Lf8. [%cal Ge5d4] [%hint Stell einen Bauern ins Zentrum.] } 2. Nc3 { Weiß entwickelt den Springer nach c3. } 2... Nf6 { Der Springer greift e4 an und wartet auf f4. [%cal Gf6e4] [%hint Entwickle den Königsspringer mit Druck.] } 3. f4 { Wiener Gambit: Weiß will e5 sofort angreifen. [%cal Rf4e5] } 3... d5 { Du konterst im Zentrum, statt f4 zu nehmen. [%cal Gd5e4] [%hint Antworte auf den Flügelzug in der Mitte.] } ( 3... Nc6 $2 { Nach fxe5, d4 und e5 vertreibt Weiß deine Springer. } ) 4. fxe5 { Weiß schlägt den Bauern auf e5 und gewinnt Material. Droht: exf6. } 4... Nxe4 { Der Springer nistet sich stark im Zentrum ein. [%cal Ge4c3] [%hint Schlag den Bauern, der jetzt ungedeckt ist.] } 5. Nxe4 { Weiß tauscht den starken Springer ab. } 5... dxe4 { Dein Bauer rückt vor und nimmt Weiß f3. [%cal Ge4f3] [%hint Schlag den Springer mit dem Bauern.] } 6. Bc4 { Weiß zielt auf f7 und vergisst e5 und d4. [%cal Rc4f7] } 6... Nc6 { Du greifst den vorgerückten e5 an. [%cal Gc6e5] [%hint Entwickle und attackiere den Bauern.] } 7. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. Droht: c3. } 7... Qxd4 { Die Dame greift mehrere Figuren gleichzeitig an. [%cal Gd4c4,Gd4e5] [%hint Nimm mit der Dame und sorge für Drohungen.] } 8. Qxd4 { Weiß schlägt die Dame auf d4 und tauscht ab. Droht: Dxe4. } 8... Nxd4 { Nach dem Damentausch droht ...Sxc2+. [%cal Gd4c2] [%hint Schlag mit dem Springer zurück.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { So sicherst du dir Raum und den Weg für den Lf8. [%cal Ge5d4] [%hint Stell einen Bauern ins Zentrum.] }
+2. Nc3 { Wiener Partie: Weiß deckt e4 und hält f4 offen. }
+2... Nf6 { Der Springer greift e4 an und wartet auf f4. [%cal Gf6e4] [%hint Entwickle den Königsspringer mit Druck.] }
+3. f4 { Wiener Gambit: Weiß will e5 sofort angreifen. [%cal Rf4e5] }
+3... d5 { Du konterst im Zentrum, statt f4 zu nehmen. [%cal Gd5e4] [%hint Antworte auf den Flügelzug in der Mitte.] }
+( 3... Nc6? { Nach fxe5, d4 und e5 vertreibt Weiß deine Springer. } )
+4. fxe5 { Weiß nimmt. Droht: exf6. [%cal Re5f6] }
+4... Nxe4 { Der Springer nistet sich stark im Zentrum ein. [%cal Ge4c3] [%hint Schlag den Bauern, der jetzt ungedeckt ist.] }
+5. Nxe4 { Weiß tauscht den starken Springer ab. }
+5... dxe4 { Dein Bauer rückt vor und nimmt Weiß f3. [%cal Ge4f3] [%hint Schlag den Springer mit dem Bauern.] }
+6. Bc4 { Weiß zielt auf f7 und vergisst e5 und d4. [%cal Rc4f7] }
+6... Nc6 { Du greifst den vorgerückten e5 an. [%cal Gc6e5] [%hint Entwickle und attackiere den Bauern.] }
+7. d4 { Weiß stützt e5 und gibt dafür einen Bauern. }
+7... Qxd4 { Die Dame greift mehrere Figuren gleichzeitig an. [%cal Gd4c4,Gd4e5] [%hint Nimm mit der Dame und sorge für Drohungen.] }
+8. Qxd4 { Weiß tauscht die Damen, dein Springer greift c2 an. }
+8... Nxd4 { Nach dem Damentausch droht ...Sxc2+. [%cal Gd4c2] [%hint Schlag mit dem Springer zurück.] }
+*

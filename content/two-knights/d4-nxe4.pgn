@@ -1,4 +1,28 @@
 [Event "Two Knights: 4.d4 exd4 5.0-0 Sxe4"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Spiegelt Weiß im Zentrum. [%cal Ge5e4] [%hint Erobere Raum im Zentrum.] } 2. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. } 2... Nc6 { Deckt e5. [%cal Gc6e5] [%hint Entwickle den Damenspringer zum Zentrum.] } 3. Bc4 { Weiß entwickelt den Läufer nach c4. } 3... Nf6 { Zweispringerspiel: Druck auf e4. [%cal Gf6e4] [%hint Bring den Königsspringer ins Spiel.] } 4. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. Droht: dxe5. } 4... exd4 { Nimm im Zentrum. [%hint Öffne das Zentrum mit einem Schlag.] } 5. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: Te1. } 5... Nxe4 { Du gewinnst den Bauern, Weiß hat nur Entwicklung. [%hint Nimm den Bauern, aber achte auf Gegenspiel.] } 6. Re1 { Weiß stellt den Turm nach e1 und greift den Springer e4 an. Droht: Txe4+. } 6... d5 { Befreit dich: Der Lc4 muss schlagen oder ziehen. [%cal Gd5c4] [%hint Vertreib den Läufer mit einem Bauern.] } 7. Bxd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: Lxe4. } 7... Qxd5 { Die Dame schlägt zurück und hält e4. [%hint Nimm mit der Dame zurück.] } 8. Nc3 { Weiß entwickelt den Springer nach c3 und greift die Dame d5 an. Droht: Sxd5. } 8... Qa5 { Weicht dem Sc3 aus und fesselt. [%hint Aktiviere die Dame mit Druck auf den Springer.] } 9. Nxe4 { Weiß schlägt den Springer auf e4 und gewinnt Material. Droht: Sf6+. } 9... Be6 { Entwickelt mit Tempo auf den Springer. [%hint Bring den Damenläufer ins Spiel.] } 10. Neg5 { Weiß zieht den Springer nach g5. Droht: Sxe6. } 10... O-O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: Ld5. [%hint Sichere den König und aktiviere den Turm.] } 11. Nxe6 { Weiß schlägt den Läufer auf e6 und tauscht ab. Droht: Sxd8. } 11... fxe6 { Schwarz schlägt den Springer auf e6 und tauscht ab. Droht: Df5. [%hint Gewinne den Springer mit einem Bauernschlag.] } 12. Rxe6 { Weiß schlägt den Bauern auf e6 und gewinnt Material. Droht: Lg5. } 12... Bd6 { Schwarz entwickelt den Läufer nach d6. [%hint Entwickle den Königsläufer auf eine aktive Diagonale.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { Spiegelt Weiß im Zentrum. [%cal Ge5e4] [%hint Erobere Raum im Zentrum.] }
+2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
+2... Nc6 { Deckt e5. [%cal Gc6e5] [%hint Entwickle den Damenspringer zum Zentrum.] }
+3. Bc4 { Weiß schaut nach f7. }
+3... Nf6 { Zweispringerspiel: Druck auf e4. [%cal Gf6e4] [%hint Bring den Königsspringer ins Spiel.] }
+4. d4 { Weiß öffnet sofort die Mitte. Droht: dxe5. [%cal Rd4e5] }
+4... exd4 { Nimm im Zentrum. [%hint Öffne das Zentrum mit einem Schlag.] }
+5. O-O { Weiß bietet den Bauern e4 an. Droht: e5. [%cal Re4e5] }
+5... Nxe4 { Du gewinnst den Bauern, Weiß hat nur Entwicklung. [%hint Nimm den Bauern, aber achte auf Gegenspiel.] }
+6. Re1 { Weiß fesselt den Se4 auf der e-Linie. Droht: Txe4+. [%cal Re1e4] }
+6... d5 { Befreit dich: Der Lc4 muss schlagen oder ziehen. [%cal Gd5c4] [%hint Vertreib den Läufer mit einem Bauern.] }
+7. Bxd5 { Weiß opfert den Läufer für die Fesselung. Droht: Lxe4. [%cal Rd5e4] }
+7... Qxd5 { Die Dame schlägt zurück und hält e4. [%hint Nimm mit der Dame zurück.] }
+8. Nc3 { Weiß greift die Dame an, dein d4 ist gefesselt. Droht: Sxd5. [%cal Rc3d5] }
+8... Qa5 { Weicht dem Sc3 aus und fesselt. [%hint Aktiviere die Dame mit Druck auf den Springer.] }
+9. Nxe4 { Weiß holt die Figur zurück. }
+9... Be6 { Entwickelt mit Tempo auf den Springer. [%hint Bring den Damenläufer ins Spiel.] }
+10. Neg5 { Weiß greift e6 an. Droht: Sxe6. [%cal Rg5e6] }
+10... O-O-O { Dein König ist sicher, der Turm deckt d4. [%cal Gd8d4] }
+11. Nxe6 { Weiß tauscht den Läufer. Droht: Sxd8. [%cal Re6d8] }
+11... fxe6 { Du nimmst zurück. [%cal Gf8d6] }
+12. Rxe6 { Weiß holt den Bauern zurück. Droht: Lg5. [%cal Rc1g5] }
+12... Bd6 { Du entwickelst und schaust nach h2. [%cal Gd6h2] }
+*

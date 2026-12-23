@@ -1,4 +1,23 @@
 [Event "Open Sicilian: 6.g4: Keres-Angriff gegen ...e6"]
 [Result "*"]
 
-1. e4 { Besetze das Zentrum und öffne Läufer und Dame. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] } 1... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. } 2. Nf3 { Der Springer bereitet d4 vor. [%cal Gf3d4] [%hint Entwickle und bereite den Zentrumsvorstoß vor.] } 2... d6 { Schwarz stützt c5 und nimmt dir e5. [%csl Re5] } 3. d4 { Du öffnest das Zentrum und den Weg für den Lc1. [%cal Gd4c5] [%hint Schlag im Zentrum zu.] } 3... cxd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. } 4. Nxd4 { Dein Springer übernimmt die Mitte. [%csl Yf5,Yc6] [%hint Schlag zurück und bleib zentral.] } 4... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: Sxe4. } 5. Nc3 { Der Springer deckt e4 und kontrolliert d5. [%cal Gc3e4,Gc3d5] [%hint Deck deinen Zentrumsbauern.] } 5... e6 { Schwarz baut die kleine Zentrumskette und hält d5 fest. [%csl Rd5] } 6. g4 { Mutiger Vorstoß: g5 soll den Sf6 verjagen. [%cal Gg4g5] [%hint Greif am Königsflügel mit einem Bauern an.] } 6... h6 { Schwarz zieht den Bauern nach h6. } 7. h4 { Der h-Bauer hilft g5 durchzusetzen. [%cal Gg4g5] [%hint Stütze den Vorstoß von der Seite.] } 7... Nc6 { Schwarz entwickelt den Springer nach c6. } 8. Rg1 { Der Turm deckt g4 und stützt den Vorstoß. [%cal Gg1g4] [%hint Deck den g-Bauern mit dem Turm.] } 8... h5 { Schwarz zieht den Bauern nach h5. Droht: Sxg4. } 9. gxh5 { Ein Bauer mehr, und die g-Linie öffnet sich. [%cal Gg1g7] [%hint Nimm den angebotenen Bauern.] } 9... Nxh5 { Schwarz schlägt den Bauern auf h5 und tauscht ab. } 10. Bg5 { Der Läufer greift die Dame direkt an. [%cal Gg5d8] [%hint Setz die schwarze Dame unter Druck.] } *
+1. e4 { Besetze das Zentrum und öffne Läufer und Dame. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] }
+1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
+2. Nf3 { Der Springer bereitet d4 vor. [%cal Gf3d4] [%hint Entwickle und bereite den Zentrumsvorstoß vor.] }
+2... d6 { Schwarz stützt c5 und nimmt dir e5. [%csl Re5] }
+3. d4 { Du öffnest das Zentrum und den Weg für den Lc1. [%cal Gd4c5] [%hint Schlag im Zentrum zu.] }
+3... cxd4 { Schwarz tauscht. }
+4. Nxd4 { Dein Springer übernimmt die Mitte. [%csl Yf5,Yc6] [%hint Schlag zurück und bleib zentral.] }
+4... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
+5. Nc3 { Der Springer deckt e4 und kontrolliert d5. [%cal Gc3e4,Gc3d5] [%hint Deck deinen Zentrumsbauern.] }
+5... e6 { Schwarz baut die kleine Zentrumskette und hält d5 fest. [%csl Rd5] }
+6. g4 { Mutiger Vorstoß: g5 soll den Sf6 verjagen. [%cal Gg4g5] [%hint Greif am Königsflügel mit einem Bauern an.] }
+6... h6 { Schwarz bremst g5. }
+7. h4 { Der h-Bauer hilft g5 durchzusetzen. [%cal Gg4g5] [%hint Stütze den Vorstoß von der Seite.] }
+7... Nc6 { Schwarz greift den Sd4 an. }
+8. Rg1 { Der Turm deckt g4 und stützt den Vorstoß. [%cal Gg1g4] [%hint Deck den g-Bauern mit dem Turm.] }
+8... h5 { Schwarz schlägt zu früh zurück. }
+9. gxh5 { Ein Bauer mehr, und die g-Linie öffnet sich. [%cal Gg1g7] [%hint Nimm den angebotenen Bauern.] }
+9... Nxh5 { Schwarz nimmt zurück. }
+10. Bg5 { Der Läufer greift die Dame direkt an. [%cal Gg5d8] [%hint Setz die schwarze Dame unter Druck.] }
+*

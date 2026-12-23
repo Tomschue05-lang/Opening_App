@@ -1,4 +1,24 @@
 [Event "Slav Defense: 4.Sf3 dxc4 5.e4 b5"]
 [Result "*"]
 
-1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... d5 { Besetzt das Zentrum und stoppt e2-e4. [%hint Besetze das Zentrum mit einem Bauern.] } 2. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. } 2... c6 { Stützt d5, der Läufer c8 bleibt frei. [%hint Stütze das Zentrum und gib der Dame Raum.] } 3. Nf3 { Weiß entwickelt den Springer nach f3. } 3... Nf6 { Der Springer deckt d5 und bewacht e4. [%hint Entwickle den Königsspringer zum Zentrum.] } 4. Nc3 { Weiß entwickelt den Springer nach c3. } 4... dxc4 { Nimm den Bauern, du kannst ihn mit ...b5 halten. [%hint Schlag den Bauern am Rand des Zentrums.] } 5. e4 { Weiß opfert c4 für ein breites Zentrum. } 5... b5 { Halte den Bauern, c6 stützt b5. [%cal Gb5c4] [%hint Stütze deinen Bauern c4.] } 6. e5 { Weiß stellt einen Bauern ins Zentrum nach e5 und greift den Springer f6 an. Droht: exf6. } 6... Nd5 { Der Springer besetzt das starke Feld d5. [%hint Wohin kann der angegriffene Springer in die Mitte?] } 7. a4 { Weiß zieht den Bauern nach a4. Droht: axb5. } 7... e6 { Stützt den Springer d5. [%cal Ge6d5] [%hint Sichere deinen Springer in der Mitte.] } 8. axb5 { Weiß schlägt den Bauern auf b5 und tauscht ab. Droht: Lxc4. } 8... Nxc3 { Erst tauschen, damit b5 sicher bleibt. [%hint Schlag zuerst den Angreifer von b5 ab.] } 9. bxc3 { Weiß schlägt den Springer auf c3 und gewinnt Material. Droht: bxc6. } 9... cxb5 { Ein Bauer mehr: a7, b5 und c4 stehen dort nur gegen c3. [%csl Ga7,Gb5,Gc4,Rc3] [%hint Hol den Bauern b5 zurück.] } 10. Ng5 { Weiß zieht den Springer nach g5. Droht: Sxf7. } 10... Bb7 { Der Läufer zielt auf g2 und will nach d5. [%cal Gb7g2] [%hint Bring den Läufer auf die lange Diagonale.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... d5 { Besetzt das Zentrum und stoppt e2-e4. [%hint Besetze das Zentrum mit einem Bauern.] }
+2. c4 { Damengambit: Weiß greift d5 an. }
+2... c6 { Stützt d5, der Läufer c8 bleibt frei. [%hint Stütze das Zentrum und gib der Dame Raum.] }
+3. Nf3 { Weiß entwickelt und kontrolliert e5. }
+3... Nf6 { Der Springer deckt d5 und bewacht e4. [%hint Entwickle den Königsspringer zum Zentrum.] }
+4. Nc3 { Weiß greift d5 an. }
+4... dxc4 { Nimm den Bauern, du kannst ihn mit ...b5 halten. [%hint Schlag den Bauern am Rand des Zentrums.] }
+5. e4 { Weiß opfert c4 für ein breites Zentrum. }
+5... b5 { Halte den Bauern, c6 stützt b5. [%cal Gb5c4] [%hint Stütze deinen Bauern c4.] }
+6. e5 { Weiß jagt den Springer. Droht: exf6. [%cal Re5f6] }
+6... Nd5 { Der Springer besetzt das starke Feld d5. [%hint Wohin kann der angegriffene Springer in die Mitte?] }
+7. a4 { Weiß greift deine Bauernkette an. Droht: axb5. [%cal Ra4b5] }
+7... e6 { Stützt den Springer d5. [%cal Ge6d5] [%hint Sichere deinen Springer in der Mitte.] }
+8. axb5 { Weiß öffnet die a-Linie. Droht: Sxd5. [%cal Rc3d5] }
+8... Nxc3 { Erst tauschen, damit b5 sicher bleibt. [%hint Schlag zuerst den Angreifer von b5 ab.] }
+9. bxc3 { Weiß nimmt zurück und stützt d4. }
+9... cxb5 { Ein Bauer mehr: a7, b5 und c4 stehen dort nur gegen c3. [%csl Ga7,Gb5,Gc4,Rc3] [%hint Hol den Bauern b5 zurück.] }
+10. Ng5 { Weiß greift f7 an. Droht: Df3. [%cal Rd1f3] }
+10... Bb7 { Der Läufer zielt auf g2 und will nach d5. [%cal Gb7g2] [%hint Bring den Läufer auf die lange Diagonale.] }
+*

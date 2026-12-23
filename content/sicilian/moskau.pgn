@@ -1,4 +1,24 @@
 [Event "Sizilianisch: 3.Lb5+ (Moskauer Variante)"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. [%hint Der c-Bauer zwei Felder.] } 2. Nf3 { Weiß entwickelt den Springer nach f3. } 2... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. [%hint Der d-Bauer ein Feld.] } 3. Bb5+ { Weiß entwickelt den Läufer nach b5 und gibt Schach. } 3... Bd7 { Blocke und tausche Läufer. [%hint Blocke mit dem Läufer.] } 4. Bxd7+ { Weiß schlägt den Läufer auf d7 und gibt Schach. } 4... Qxd7 { Schwarz schlägt den Läufer auf d7 und gewinnt Material. [%hint Nimm mit der Dame zurück.] } 5. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. } 5... Nc6 { Schwarz entwickelt den Springer nach c6. [%hint Entwickle den Damenspringer.] } 6. Nc3 { Weiß entwickelt den Springer nach c3. } 6... Nf6 { Schwarz entwickelt den Springer nach f6. [%hint Entwickle den Königsspringer.] } 7. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. Droht: d5. } 7... cxd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. Droht: dxc3. [%hint Nimm auf d4.] } 8. Nxd4 { Weiß schlägt den Bauern auf d4 und tauscht ab. } 8... g6 { Fianchetto: Der Läufer drückt auf die lange Diagonale. [%cal Gf8g7] [%hint Bereite das Fianchetto vor.] } 9. f3 { Weiß zieht den Bauern nach f3 und kontrolliert e4. } 9... Bg7 { Schwarz entwickelt den Läufer nach g7. Droht: Sxe4. [%hint Läufer auf die lange Diagonale.] } 10. Be3 { Weiß entwickelt den Läufer nach e3. } 10... O-O { Dann ...a6 und ...b5 gegen c4. [%cal Ga7a6,Gb7b5] [%hint Rochiere.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... c5 { Du greifst d4 an, ohne e4 zu spiegeln. [%cal Gc5d4] }
+2. Nf3 { Weiß entwickelt und plant d4. }
+2... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. [%hint Der d-Bauer ein Feld.] }
+3. Bb5+ { Moskauer Variante: Weiß gibt Schach und vermeidet die Hauptwege. }
+3... Bd7 { Blocke und tausche Läufer. [%hint Blocke mit dem Läufer.] }
+4. Bxd7+ { Weiß tauscht die Läufer. }
+4... Qxd7 { Du nimmst zurück und lässt c6 für den Springer frei. [%cal Gb8c6] }
+5. c4 { Weiß kontrolliert d5. }
+5... Nc6 { Du kontrollierst d4. [%cal Gc6d4] }
+6. Nc3 { Weiß stützt e4 und d5. }
+6... Nf6 { Du entwickelst und greifst e4 an. [%cal Gf6e4] }
+7. d4 { Weiß öffnet die Mitte. Droht: d5. [%cal Rd4d5] }
+7... cxd4 { Du tauschst und öffnest die c-Linie. Droht: dxc3. [%cal Gd4c3] }
+8. Nxd4 { Weiß nimmt zurück. }
+8... g6 { Fianchetto: Der Läufer drückt auf die lange Diagonale. [%cal Gf8g7] [%hint Bereite das Fianchetto vor.] }
+9. f3 { Weiß stützt e4. }
+9... Bg7 { Dein Läufer drückt auf d4. [%cal Gg7d4] }
+10. Be3 { Weiß deckt den Sd4. }
+10... O-O { Dann ...a6 und ...b5 gegen c4. [%cal Ga7a6,Gb7b5] [%hint Rochiere.] }
+*

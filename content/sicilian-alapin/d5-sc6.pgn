@@ -1,4 +1,24 @@
 [Event "Alapin: 2...d5 4...Sc6"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. [%hint Der Königsbauer zwei Felder.] } 1... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. } 2. c3 { Die Alapin: Weiß bereitet d4 vor, um mit einem Bauern zurückzunehmen. [%cal Gc3d4,Gd2d4] [%hint Bereite d4 mit einem Flügelbauern vor.] } 2... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Bauern e4 an. Droht: dxe4. } 3. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: Da4+. [%hint Nimm auf d5.] } 3... Qxd5 { Schwarz schlägt den Bauern auf d5 und gewinnt Material. } 4. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. [%hint Besetze das Zentrum.] } 4... Nc6 { Schwarz entwickelt den Springer nach c6. Droht: cxd4. } 5. Nf3 { Weiß entwickelt den Springer nach f3. [%hint Entwickle den Königsspringer.] } 5... Bg4 { Schwarz entwickelt den Läufer nach g4. Droht: Lxf3. } 6. Be2 { Weiß entwickelt den Läufer nach e2. Droht: h3. [%hint Stell eine Figur zwischen Läufer und Dame.] } 6... cxd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. } 7. cxd4 { Weiß schlägt den Bauern auf d4 und tauscht ab. Droht: Sc3. [%hint Nimm mit dem Bauern zurück.] } 7... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. } 8. Nc3 { Weiß entwickelt den Springer nach c3 und greift die Dame d5 an. Droht: Sxd5. [%hint Entwickle mit Angriff auf die Dame.] } 8... Qa5 { Schwarz stellt die Dame nach a5 und fesselt den Springer c3. } 9. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: d5. [%hint Rochiere.] } 9... Nf6 { Schwarz entwickelt den Springer nach f6. } 10. h3 { Frag den Läufer, dann Le3 und a3. [%cal Gh3g4] [%hint Stell dem Läufer auf g4 eine Frage.] } 10... Bh5 { Schwarz zieht den Läufer nach h5. } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
+1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
+2. c3 { Die Alapin: Weiß bereitet d4 vor, um mit einem Bauern zurückzunehmen. [%cal Gc3d4,Gd2d4] [%hint Bereite d4 mit einem Flügelbauern vor.] }
+2... d5 { Schwarz greift e4 sofort an. Droht: dxe4. [%cal Rd5e4] }
+3. exd5 { Du tauschst und lockst die Dame heraus. }
+3... Qxd5 { Schwarz nimmt zurück. Dein c3 verhindert Sc3 vorerst. }
+4. d4 { Du nimmst die Mitte. [%cal Gd4c5] }
+4... Nc6 { Schwarz greift d4 an. }
+5. Nf3 { Du stützt d4. [%cal Gf3d4] }
+5... Bg4 { Schwarz fesselt den Sf3 und greift d4 an. }
+6. Be2 { Du löst die Fesselung und machst die Rochade frei. [%cal Ge1g1] }
+6... cxd4 { Schwarz tauscht. }
+7. cxd4 { Du nimmst zurück und drohst Sc3 mit Tempo. [%cal Gb1c3] }
+7... e6 { Schwarz stützt die Dame und öffnet dem Lf8 den Weg. }
+8. Nc3 { Du entwickelst mit Angriff auf die Dame. Droht: Sxd5. [%cal Gc3d5] }
+8... Qa5 { Die Dame weicht aus und schaut auf den Sc3. }
+9. O-O { Dein König ist sicher. Droht: d5. [%cal Gd4d5] }
+9... Nf6 { Schwarz kontrolliert d5. }
+10. h3 { Frag den Läufer, dann Le3 und a3. [%cal Gh3g4] [%hint Stell dem Läufer auf g4 eine Frage.] }
+10... Bh5 { Schwarz hält die Fesselung. }
+*

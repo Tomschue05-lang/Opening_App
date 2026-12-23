@@ -1,4 +1,28 @@
 [Event "Drache: Jugoslawischer Angriff"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... c5 { Sizilianisch: der c-Bauer zwei Felder. [%hint Spiele den c-Bauern zwei Felder.] } 2. Nf3 { Weiß entwickelt den Springer nach f3. } 2... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. [%hint Der d-Bauer ein Feld.] } 3. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. Droht: dxc5. } 3... cxd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. [%hint Tausche auf d4.] } 4. Nxd4 { Weiß schlägt den Bauern auf d4 und gewinnt Material. } 4... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: Sxe4. [%hint Greife e4 an.] } 5. Nc3 { Weiß entwickelt den Springer nach c3. } 5... g6 { Der Drache: Fianchetto gegen den Springer. [%hint Bereite das Fianchetto vor.] } 6. Be3 { Weiß entwickelt den Läufer nach e3. } 6... Bg7 { Schwarz entwickelt den Läufer nach g7. [%hint Läufer auf die lange Diagonale.] } 7. f3 { Weiß zieht den Bauern nach f3 und kontrolliert e4. } 7... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. [%hint Rochiere.] } 8. Qd2 { Weiß stellt die Dame nach d2. } 8... Nc6 { Schwarz entwickelt den Springer nach c6. [%hint Entwickle den Damenspringer.] } 9. Bc4 { Weiß entwickelt den Läufer nach c4. } 9... Bd7 { Bereitet ...Tc8 vor. [%hint Entwickle den Läufer c8.] } 10. O-O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 10... Rc8 { Druck auf die c-Linie. [%cal Gc8c3] [%hint Turm auf die c-Linie.] } 11. Bb3 { Weiß zieht den Läufer nach b3. } 11... Ne5 { Der Springer zielt auf c4. [%cal Ge5c4] [%hint Springer nach e5.] } 12. h4 { Weiß zieht den Bauern nach h4. Droht: h5. } 12... h5 { Stoppt den Bauernsturm. [%csl Gh5] [%hint Halte h4-h5 auf.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... c5 { Sizilianisch: der c-Bauer zwei Felder. [%hint Spiele den c-Bauern zwei Felder.] }
+2. Nf3 { Weiß entwickelt und plant d4. }
+2... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. [%hint Der d-Bauer ein Feld.] }
+3. d4 { Offenes Sizilianisch: Weiß öffnet die Mitte. Droht: dxc5. [%cal Rd4c5] }
+3... cxd4 { Du tauschst deinen Flügelbauern gegen einen Mittelbauern. [%csl Gd7,Ge7] [%hint Tausche auf d4.] }
+4. Nxd4 { Weiß nimmt zurück und steht zentral. }
+4... Nf6 { Du greifst e4 an und lockst Sc3 hervor. Droht: Sxe4. [%cal Gf6e4] }
+5. Nc3 { Weiß deckt e4. }
+5... g6 { Der Drache: Fianchetto gegen den Springer. [%hint Bereite das Fianchetto vor.] }
+6. Be3 { Weiß stützt den Sd4 und plant Dd2. }
+6... Bg7 { Dein Drachenläufer schaut durch die ganze Mitte. [%cal Gg7d4] }
+7. f3 { Weiß stützt e4 und nimmt dir Sg4. }
+7... O-O { Dein König ist sicher, der Gegenangriff kommt auf der c-Linie. [%cal Gc8d7] }
+8. Qd2 { Weiß plant Lh6 und die lange Rochade. }
+8... Nc6 { Du entwickelst und greifst den Sd4 an. [%cal Gc6d4] }
+9. Bc4 { Weiß schaut nach f7 und verhindert d5. }
+9... Bd7 { Bereitet ...Tc8 vor. [%hint Entwickle den Läufer c8.] }
+10. O-O-O { Weiß rochiert lang und will am Königsflügel stürmen. }
+10... Rc8 { Druck auf die c-Linie. [%cal Gc8c3] [%hint Turm auf die c-Linie.] }
+11. Bb3 { Der Läufer verlässt die c-Linie. }
+11... Ne5 { Der Springer zielt auf c4. [%cal Ge5c4] [%hint Springer nach e5.] }
+12. h4 { Weiß will die h-Linie öffnen. Droht: h5. [%cal Rh4h5] }
+12... h5 { Stoppt den Bauernsturm. [%csl Gh5] [%hint Halte h4-h5 auf.] }
+*

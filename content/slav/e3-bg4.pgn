@@ -1,4 +1,22 @@
 [Event "Slav Defense: 4.e3 Lg4 5.h3 Lh5"]
 [Result "*"]
 
-1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... d5 { Besetzt das Zentrum und stoppt e2-e4. [%hint Besetze das Zentrum mit einem Bauern.] } 2. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. } 2... c6 { Stützt d5, der Läufer c8 bleibt frei. [%hint Stütze das Zentrum und gib der Dame Raum.] } 3. Nf3 { Weiß entwickelt den Springer nach f3. } 3... Nf6 { Der Springer deckt d5 und bewacht e4. [%hint Bring den Königsspringer ins Spiel.] } 4. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. } 4... Bg4 { Der Läufer fesselt den Springer f3. [%hint Entwickle den Läufer mit Druck auf den Springer.] } 5. h3 { Weiß zieht den Bauern nach h3 und greift den Läufer g4 an. Droht: hxg4. } 5... Bh5 { Der Läufer bleibt auf der Diagonale. [%hint Setz den Springer mit dem Läufer unter Druck.] } 6. Nc3 { Weiß entwickelt den Springer nach c3. Droht: g4. } 6... e6 { Deckt d5 und öffnet f8. [%hint Stütze das Zentrum und öffne den Läufer.] } 7. g4 { Weiß zieht den Bauern nach g4 und greift den Läufer h5 an. Droht: gxh5. } 7... Bg6 { Der Läufer weicht aus. [%hint Rette den angegriffenen Läufer.] } 8. Ne5 { Weiß zieht den Springer nach e5. Droht: h4. } 8... Nbd7 { Der Springer greift e5 an. [%hint Entwickle den Damenspringer mit Druck auf den Springer.] } 9. Nxg6 { Weiß schlägt den Läufer auf g6 und tauscht ab. Droht: Sxh8. } 9... hxg6 { Du nimmst zurück und öffnest die h-Linie. [%hint Gewinne den Springer mit einem Bauernschlag.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... d5 { Besetzt das Zentrum und stoppt e2-e4. [%hint Besetze das Zentrum mit einem Bauern.] }
+2. c4 { Damengambit: Weiß greift d5 an. }
+2... c6 { Stützt d5, der Läufer c8 bleibt frei. [%hint Stütze das Zentrum und gib der Dame Raum.] }
+3. Nf3 { Weiß entwickelt und kontrolliert e5. }
+3... Nf6 { Der Springer deckt d5 und bewacht e4. [%hint Bring den Königsspringer ins Spiel.] }
+4. e3 { Weiß deckt c4 und schließt den Lc1 ein. }
+4... Bg4 { Der Läufer fesselt den Springer f3. [%hint Entwickle den Läufer mit Druck auf den Springer.] }
+5. h3 { Weiß fragt den Läufer. Droht: hxg4. [%cal Rh3g4] }
+5... Bh5 { Der Läufer bleibt auf der Diagonale. [%hint Setz den Springer mit dem Läufer unter Druck.] }
+6. Nc3 { Weiß entwickelt und greift d5 an. }
+6... e6 { Deckt d5 und öffnet f8. [%hint Stütze das Zentrum und öffne den Läufer.] }
+7. g4 { Weiß jagt den Läufer. Droht: gxh5. [%cal Rg4h5] }
+7... Bg6 { Der Läufer weicht aus. [%hint Rette den angegriffenen Läufer.] }
+8. Ne5 { Weiß greift den Lg6 an. Droht: h4. [%cal Rh3h4] }
+8... Nbd7 { Der Springer greift e5 an. [%hint Entwickle den Damenspringer mit Druck auf den Springer.] }
+9. Nxg6 { Weiß tauscht. Du bekommst die offene h-Linie. }
+9... hxg6 { Du nimmst zurück und öffnest die h-Linie. [%hint Gewinne den Springer mit einem Bauernschlag.] }
+*

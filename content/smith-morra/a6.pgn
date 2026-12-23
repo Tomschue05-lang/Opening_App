@@ -1,16 +1,16 @@
 [Event "Smith-Morra Gambit: 4...a6"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. [%hint Besetze das Zentrum mit einem Bauern.] }
-1... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. }
-2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und greift den Bauern c5 an. Droht: d5. [%hint Erobere Raum im Zentrum.] }
-2... cxd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. Droht: Sc6. }
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit einem Bauern.] }
+1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
+2. d4 { Du öffnest die Mitte sofort. Droht: dxc5. [%cal Gd4c5] }
+2... cxd4 { Schwarz nimmt den Bauern. }
 3. c3 { Der Gambitbauer c3 öffnet Linien: Du opferst einen Bauern für schnelle Entwicklung. [%cal Gc3d4,Gb1c3] [%hint Greif den feindlichen Bauern an.] }
-3... dxc3 { Schwarz schlägt den Bauern auf c3 und tauscht ab. Droht: cxb2. }
-4. Nxc3 { Weiß schlägt den Bauern auf c3 und gewinnt Material. [%hint Nimm die Figur zurück.] }
-4... a6 { Schwarz zieht den Bauern nach a6. }
-5. Bc4 { Weiß entwickelt den Läufer nach c4. Droht: Lg5. [%hint Bring den Königsläufer ins Spiel.] }
-5... b5 { Schwarz zieht den Bauern nach b5 und greift den Läufer c4 an. Droht: bxc4. }
+3... dxc3 { Schwarz nimmt an. Droht: cxb2. [%cal Rc3b2] }
+4. Nxc3 { Du bist schneller entwickelt und hast offene Linien. [%csl Gc3] [%hint Nimm die Figur zurück.] }
+4... a6 { Schwarz nimmt dir b5. }
+5. Bc4 { Dein Läufer schaut nach f7. [%cal Gc4f7] }
+5... b5 { Schwarz jagt den Läufer und lässt den Ta8 ungedeckt. Droht: bxc4. [%cal Rb5c4] }
 6. Qd5 { Doppelangriff: Du drohst Matt auf f7 und greifst den Turm a8 an. Droht: Dxf7#. [%cal Gd5f7,Gd5a8] [%hint Finde den Doppelangriff mit der Dame.] }
 ( 6. Bb3 { Solide, verpasst aber den Gewinn der Qualität. } )
 6... bxc4 { Schwarz nimmt den Läufer, das Matt ist damit weg. }

@@ -1,4 +1,26 @@
 [Event "Two Knights: 4.Sg5 d5 5.exd5 Sa5"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Spiegelt Weiß im Zentrum. [%cal Ge5e4] [%hint Besetze das Zentrum mit einem Bauern.] } 2. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. } 2... Nc6 { Deckt e5. [%cal Gc6e5] [%hint Bring den Damenspringer ins Spiel.] } 3. Bc4 { Weiß entwickelt den Läufer nach c4. } 3... Nf6 { Zweispringerspiel: Druck auf e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer zum Zentrum.] } 4. Ng5 { Weiß zieht den Springer nach g5. Droht: Sxf7. } 4... d5 { Gegen Sg5 schlägst du im Zentrum zurück. [%cal Gd5c4] [%hint Vertreib den Läufer mit einem Bauern.] } 5. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: dxc6. } 5... Na5 { Nicht ...Sxd5? wegen Sxf7. Du jagst den Läufer. [%cal Ga5c4] [%hint Der Springer sucht einen besseren Weg.] } 6. Bb5+ { Weiß zieht den Läufer nach b5 und gibt Schach. } 6... c6 { Blockt den Schach und öffnet Linien. [%hint Vertreib den Läufer mit einem Bauern.] } 7. dxc6 { Weiß schlägt den Bauern auf c6 und tauscht ab. Droht: cxb7+. } 7... bxc6 { Der Bauer droht dem Lb5. [%cal Gc6b5] [%hint Hol den Bauern mit einem Bauern zurück.] } 8. Bd3 { Weiß zieht den Läufer nach d3. Droht: 0-0. } 8... Nd5 { Schwarz zieht den Springer nach d5. Droht: Dxg5. [%hint Besetze das Zentrum mit dem Springer.] } 9. Nf3 { Weiß zieht den Springer nach f3 und greift den Bauern e5 an. Droht: 0-0. } 9... Bd6 { Schwarz entwickelt den Läufer nach d6. Droht: f5. [%hint Bring den Königsläufer ins Spiel.] } 10. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: Te1. } 10... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: f5. [%hint Bring den König in Sicherheit.] } 11. Re1 { Weiß stellt den Turm nach e1. } 11... f5 { Schwarz zieht den Bauern nach f5 und kontrolliert e4. Droht: e4. [%hint Gewinne Raum und Druck am Königsflügel.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { Spiegelt Weiß im Zentrum. [%cal Ge5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
+2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
+2... Nc6 { Deckt e5. [%cal Gc6e5] [%hint Bring den Damenspringer ins Spiel.] }
+3. Bc4 { Weiß schaut nach f7. }
+3... Nf6 { Zweispringerspiel: Druck auf e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer zum Zentrum.] }
+4. Ng5 { Weiß greift f7 doppelt an. Droht: Sxf7. [%cal Rg5f7] }
+4... d5 { Gegen Sg5 schlägst du im Zentrum zurück. [%cal Gd5c4] [%hint Vertreib den Läufer mit einem Bauern.] }
+5. exd5 { Weiß nimmt und greift den Sc6 an. Droht: dxc6. [%cal Rd5c6] }
+5... Na5 { Nicht ...Sxd5? wegen Sxf7. Du jagst den Läufer. [%cal Ga5c4] [%hint Der Springer sucht einen besseren Weg.] }
+6. Bb5+ { Weiß gibt Schach und behält den Mehrbauern. }
+6... c6 { Blockt den Schach und öffnet Linien. [%hint Vertreib den Läufer mit einem Bauern.] }
+7. dxc6 { Weiß nimmt. Droht: c7+. [%cal Rc6c7] }
+7... bxc6 { Der Bauer droht dem Lb5. [%cal Gc6b5] [%hint Hol den Bauern mit einem Bauern zurück.] }
+8. Bd3 { Der Läufer weicht aus und deckt e4. }
+8... Nd5 { Du öffnest der Dame den Weg nach g5. Droht: Dxg5. [%cal Gd8g5] }
+9. Nf3 { Der Springer weicht aus und greift e5 an. }
+9... Bd6 { Du deckst e5. [%cal Gd6e5] }
+10. O-O { Weiß ist sicher. }
+10... O-O { Dein König ist sicher. [%cal Gf7f5] }
+11. Re1 { Weiß greift e5 an. Mit f5 drohst du e4. }
+11... f5 { Du nimmst Raum. Droht: e4. [%cal Ge5e4] }
+*

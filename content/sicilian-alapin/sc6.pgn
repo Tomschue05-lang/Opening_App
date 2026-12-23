@@ -1,4 +1,23 @@
 [Event "Alapin: 2...Sc6"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. [%hint Der Königsbauer zwei Felder.] } 1... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. } 2. c3 { Die Alapin: Weiß bereitet d4 vor, um mit einem Bauern zurückzunehmen. [%cal Gc3d4,Gd2d4] [%hint Bereite d4 mit einem Flügelbauern vor.] } 2... Nc6 { Schwarz entwickelt den Springer nach c6. Droht: Sf6. } 3. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und greift den Bauern c5 an. Droht: d5. [%hint Besetze das Zentrum.] } 3... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Bauern e4 an. Droht: dxe4. } 4. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: dxc6. [%hint Nimm auf d5.] } 4... Qxd5 { Schwarz schlägt den Bauern auf d5 und gewinnt Material. Droht: cxd4. } 5. Nf3 { Weiß entwickelt den Springer nach f3. [%hint Entwickle den Königsspringer.] } 5... cxd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. Droht: e5. } 6. cxd4 { Weiß schlägt den Bauern auf d4 und tauscht ab. Droht: Sc3. [%hint Nimm mit dem Bauern zurück.] } 6... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. Droht: exd4. } 7. Nc3 { Mit Tempo auf die Dame. [%cal Gc3d5] [%hint Entwickle mit Angriff auf die Dame.] } 7... Bb4 { Schwarz entwickelt den Läufer nach b4 und fesselt den Springer c3. Droht: exd4. } 8. Bd2 { Weiß entwickelt den Läufer nach d2. Droht: Sxd5. [%hint Decke den Springer auf c3.] } 8... Bxc3 { Schwarz schlägt den Springer auf c3 und tauscht ab. Droht: Lxd4. } 9. Bxc3 { Das Läuferpaar gehört dir. [%hint Nimm mit dem Läufer zurück.] } 9... e4 { Schwarz stellt einen Bauern ins Zentrum nach e4 und greift den Springer f3 an. Droht: exf3. } 10. Ne5 { Der Springer springt ins Zentrum und droht Sxc6. [%cal Ge5c6] [%hint Springer ins Zentrum.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
+1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
+2. c3 { Die Alapin: Weiß bereitet d4 vor, um mit einem Bauern zurückzunehmen. [%cal Gc3d4,Gd2d4] [%hint Bereite d4 mit einem Flügelbauern vor.] }
+2... Nc6 { Schwarz kontrolliert d4. }
+3. d4 { Du nimmst die Mitte trotzdem. [%cal Gd4c5] }
+3... d5 { Schwarz greift e4 an. }
+4. exd5 { Du tauschst und lockst die Dame heraus. Droht: dxc6. [%cal Gd5c6] }
+4... Qxd5 { Schwarz nimmt zurück und greift d4 an. }
+5. Nf3 { Du stützt d4. [%cal Gf3d4] }
+5... cxd4 { Schwarz tauscht. }
+6. cxd4 { Du nimmst zurück und drohst Sc3 mit Tempo. [%cal Gb1c3] }
+6... e5 { Schwarz greift d4 ein drittes Mal an. Droht: exd4. [%cal Re5d4] }
+7. Nc3 { Mit Tempo auf die Dame. [%cal Gc3d5] [%hint Entwickle mit Angriff auf die Dame.] }
+7... Bb4 { Schwarz fesselt den Sc3 und rettet die Dame. }
+8. Bd2 { Du löst die Fesselung. Droht: Sxd5. [%cal Gc3d5] }
+8... Bxc3 { Schwarz tauscht deinen Springer. }
+9. Bxc3 { Das Läuferpaar gehört dir. [%hint Nimm mit dem Läufer zurück.] }
+9... e4 { Schwarz jagt den Springer. Droht: exf3. [%cal Re4f3] }
+10. Ne5 { Der Springer springt ins Zentrum und droht Sxc6. [%cal Ge5c6] [%hint Springer ins Zentrum.] }
+*

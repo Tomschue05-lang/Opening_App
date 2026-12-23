@@ -1,4 +1,24 @@
 [Event "Smith-Morra Gambit: 3...d5"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. [%hint Erobere Raum im Zentrum.] } 1... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. } 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und greift den Bauern c5 an. Droht: d5. [%hint Besetze das Zentrum mit einem Bauern.] } 2... cxd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. Droht: Sc6. } 3. c3 { Schwarz gibt den Bauern zurück. [%cal Ge4d5] [%hint Greif den feindlichen Bauern an.] } 3... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Bauern e4 an. Droht: dxe4. } 4. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: Lb5+. [%hint Hol das Material zurück.] } 4... Qxd5 { Schwarz schlägt den Bauern auf d5 und gewinnt Material. Droht: e5. } 5. cxd4 { Weiß schlägt den Bauern auf d4 und tauscht ab. Droht: Sc3. [%hint Hol den Bauern mit einem Bauern zurück.] } 5... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. } 6. Nf3 { Weiß entwickelt den Springer nach f3. [%hint Entwickle den Königsspringer zum Zentrum.] } 6... Nf6 { Schwarz entwickelt den Springer nach f6. } 7. Bd3 { Weiß entwickelt den Läufer nach d3. [%hint Bring den Königsläufer ins Spiel.] } 7... Nc6 { Schwarz entwickelt den Springer nach c6. } 8. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. [%hint Sichere den König und aktiviere den Turm.] } 8... Be7 { Schwarz entwickelt den Läufer nach e7. } 9. Nc3 { Weiß entwickelt den Springer nach c3 und greift die Dame d5 an. Droht: Sxd5. [%hint Entwickle den Damenspringer mit Druck auf die Dame.] } 9... Qd6 { Schwarz stellt die Dame nach d6. } 10. Re1 { Weiß stellt den Turm nach e1. [%hint Besetze eine offene Linie mit dem Turm.] } 10... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Erobere Raum im Zentrum.] }
+1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
+2. d4 { Du öffnest die Mitte sofort. Droht: dxc5. [%cal Gd4c5] }
+2... cxd4 { Schwarz nimmt den Bauern. }
+3. c3 { Schwarz gibt den Bauern zurück. [%cal Ge4d5] [%hint Greif den feindlichen Bauern an.] }
+3... d5 { Schwarz schlägt in der Mitte zurück. Droht: dxe4. [%cal Rd5e4] }
+4. exd5 { Du tauschst und lockst die Dame heraus. }
+4... Qxd5 { Schwarz nimmt zurück. }
+5. cxd4 { Du nimmst zurück und drohst Sc3 mit Tempo. [%cal Gb1c3] }
+5... e6 { Schwarz stützt die Dame. }
+6. Nf3 { Du entwickelst und stützt d4. [%cal Gf3d4] }
+6... Nf6 { Schwarz entwickelt. }
+7. Bd3 { Dein Läufer schaut nach h7. [%cal Gd3h7] }
+7... Nc6 { Schwarz greift d4 an. }
+8. O-O { Dein König ist sicher. [%cal Gb1c3] }
+8... Be7 { Schwarz macht die Rochade frei. }
+9. Nc3 { Du entwickelst mit Angriff auf die Dame. Droht: Sxd5. [%cal Gc3d5] }
+9... Qd6 { Die Dame weicht aus und drückt auf d4. }
+10. Re1 { Dein Turm unterstützt d5 und die e-Linie. [%cal Ge1e6] }
+10... O-O { Schwarz ist sicher. }
+*

@@ -1,4 +1,24 @@
 [Event "Open Sicilian: Magnus-Smith-Falle mit 6.Lc4 und e5 (Falle)"]
 [Result "*"]
 
-1. e4 { Besetze das Zentrum und öffne Läufer und Dame. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] } 1... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. } 2. Nf3 { Der Springer bereitet d4 vor. [%cal Gf3d4] [%hint Entwickle und bereite den Zentrumsvorstoß vor.] } 2... d6 { Schwarz stützt c5 und nimmt dir e5. [%csl Re5] } 3. d4 { Du öffnest das Zentrum und den Weg für den Lc1. [%cal Gd4c5] [%hint Schlag im Zentrum zu.] } 3... cxd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. } 4. Nxd4 { Dein Springer übernimmt die Mitte. [%csl Yf5,Yc6] [%hint Schlag zurück und bleib zentral.] } 4... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: Sxe4. } 5. Nc3 { Der Springer deckt e4 und kontrolliert d5. [%cal Gc3e4,Gc3d5] [%hint Deck deinen Zentrumsbauern.] } 5... Nc6 { Schwarz greift deinen Sd4 an und entwickelt sich. [%cal Rc6d4] } 6. Bc4 { Der Läufer zielt früh auf f7. [%cal Gc4f7] [%hint Stell den Läufer auf die schärfste Diagonale.] } ( 6. Bg5 ) 6... g6 { Schwarz öffnet mit g6 das Feld für den Läufer (Fianchetto). } 7. Nxc6 { Zuerst tauschen, damit e5 dann trifft. [%cal Ge4e5] [%hint Entferne den Springer auf c6.] } 7... bxc6 { Schwarz schlägt den Springer auf c6 und gewinnt Material. } 8. e5 { Der Bauer trifft d6 und Sf6 zugleich. [%cal Ge5f6,Ge5d6] [%hint Schlag mit dem e-Bauern vor.] } 8... dxe5 { Schwarz nimmt e5 und übersieht den Schlag auf f7. [%csl Rf7] } 9. Bxf7+ { Das Schach lockt den König von der Dame weg. [%cal Gf7e8] [%hint Ein Läuferopfer lenkt den König ab.] } 9... Kxf7 { Schwarz schlägt den Läufer auf f7 und gewinnt Material. Droht: Dd4. } 10. Qxd8 { Die Dame fällt, weil der König weglief. [%hint Nimm die ungedeckte Dame.] } *
+1. e4 { Besetze das Zentrum und öffne Läufer und Dame. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] }
+1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
+2. Nf3 { Der Springer bereitet d4 vor. [%cal Gf3d4] [%hint Entwickle und bereite den Zentrumsvorstoß vor.] }
+2... d6 { Schwarz stützt c5 und nimmt dir e5. [%csl Re5] }
+3. d4 { Du öffnest das Zentrum und den Weg für den Lc1. [%cal Gd4c5] [%hint Schlag im Zentrum zu.] }
+3... cxd4 { Schwarz tauscht. }
+4. Nxd4 { Dein Springer übernimmt die Mitte. [%csl Yf5,Yc6] [%hint Schlag zurück und bleib zentral.] }
+4... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
+5. Nc3 { Der Springer deckt e4 und kontrolliert d5. [%cal Gc3e4,Gc3d5] [%hint Deck deinen Zentrumsbauern.] }
+5... Nc6 { Schwarz greift deinen Sd4 an und entwickelt sich. [%cal Rc6d4] }
+6. Bc4 { Der Läufer zielt früh auf f7. [%cal Gc4f7] [%hint Stell den Läufer auf die schärfste Diagonale.] }
+( 6. Bg5 )
+6... g6 { Schwarz will nach g7 und übersieht die Falle mit e5. }
+7. Nxc6 { Zuerst tauschen, damit e5 dann trifft. [%cal Ge4e5] [%hint Entferne den Springer auf c6.] }
+7... bxc6 { Schwarz nimmt zurück. }
+8. e5 { Der Bauer trifft d6 und Sf6 zugleich. [%cal Ge5f6,Ge5d6] [%hint Schlag mit dem e-Bauern vor.] }
+8... dxe5 { Schwarz nimmt e5 und übersieht den Schlag auf f7. [%csl Rf7] }
+9. Bxf7+ { Das Schach lockt den König von der Dame weg. [%cal Gf7e8] [%hint Ein Läuferopfer lenkt den König ab.] }
+9... Kxf7 { Schwarz nimmt und verliert die Dame auf d8. }
+10. Qxd8 { Die Dame fällt, weil der König weglief. [%hint Nimm die ungedeckte Dame.] }
+*

@@ -1,21 +1,21 @@
 [Event "Trompowsky: Lf4 c5 f3"]
 [Result "*"]
 
-1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. [%hint Erobere Raum im Zentrum.] }
-1... Nf6 { Schwarz entwickelt den Springer nach f6. }
+1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Erobere Raum im Zentrum.] }
+1... Nf6 { Schwarz kontrolliert e4 und wartet ab. }
 2. Bg5 { Die Trompowsky: Der Läufer fesselt den Sf6. [%cal Gg5f6] [%hint Entwickle den Läufer mit Druck auf den Springer.] }
-2... Ne4 { Schwarz zieht den Springer nach e4 und greift den Läufer g5 an. Droht: Sxg5. }
+2... Ne4 { Schwarz greift deinen Läufer an. Droht: Sxg5. [%cal Re4g5] }
 3. Bf4 { Der Läufer bleibt auf der Diagonale und deckt c7 im Blick. [%cal Gf4c7] [%hint Rette den angegriffenen Läufer.] }
-3... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. Droht: Da5+. }
+3... c5 { Schwarz greift d4 an und plant Da5+. Droht: Da5+. [%cal Rd8a5] }
 4. f3 { Vertreibt den Springer. [%cal Gf3e4] [%hint Greife den Springer mit einem Bauern an.] }
-4... Qa5+ { Schwarz stellt die Dame nach a5 und gibt Schach. }
+4... Qa5+ { Schwarz gibt Schach und rettet so den Se4. }
 5. c3 { Deckt den Schach und stärkt d4. [%cal Gc3d4] [%hint Blockiere mit dem c-Bauern.] }
-5... Nf6 { Schwarz zieht den Springer nach f6. Droht: cxd4. }
+5... Nf6 { Der Springer geht zurück. Droht: cxd4. [%cal Rc5d4] }
 6. d5 { Raumgewinn, Schwarz wird gedrückt. [%cal Gd4d5] [%hint Stoße im Zentrum vor.] }
-6... Qb6 { Schwarz stellt die Dame nach b6 und greift den Bauern b2 an. Droht: Dxb2. }
+6... Qb6 { Schwarz greift b2 an. Droht: Dxb2. [%cal Rb6b2] }
 7. Bc1 { Der Läufer deckt b2. Du verlierst ein Tempo, aber die Mitte gehört dir. [%cal Gc1b2] [%hint Der Bauer b2 hängt.] }
 ( 7. Nd2 { Entwickelt, lässt aber b2 hängen. [%cal Rb6b2] } )
-7... e6 { Schwarz greift d5 an. Droht: exd5. }
+7... e6 { Schwarz greift d5 an. Droht: exd5. [%cal Re6d5] }
 8. e4 { Du stützt d5 und baust die große Mitte. [%cal Ge4d5] [%hint Stütze d5 mit dem Bauern.] }
 8... exd5 { Schwarz tauscht. }
 9. exd5 { Du nimmst zurück und engst Schwarz ein. [%cal Gd5d6] [%hint Nimm mit dem Bauern.] }

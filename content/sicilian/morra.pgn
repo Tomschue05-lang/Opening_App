@@ -1,4 +1,24 @@
 [Event "Sizilianisch: Smith-Morra-Gambit"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. [%hint Der c-Bauer zwei Felder.] } 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und greift den Bauern c5 an. } 2... cxd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. Droht: e5. [%hint Nimm auf d4.] } 3. c3 { Weiß zieht den Bauern nach c3 und greift den Bauern d4 an. Droht: cxd4. } 3... dxc3 { Nimm den Bauern an, solide entwickeln ist die beste Antwort. [%hint Nimm das Gambit an.] } 4. Nxc3 { Weiß schlägt den Bauern auf c3 und gewinnt Material. } 4... Nc6 { Schwarz entwickelt den Springer nach c6. [%hint Entwickle den Damenspringer.] } 5. Nf3 { Weiß entwickelt den Springer nach f3. } 5... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. [%hint Der d-Bauer ein Feld.] } 6. Bc4 { Weiß entwickelt den Läufer nach c4. } 6... e6 { Schließt die Diagonale gegen f7. [%cal Rc4f7] [%hint Schütze f7 mit einem Bauern.] } 7. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 7... Nf6 { Schwarz entwickelt den Springer nach f6. [%hint Entwickle den Königsspringer.] } 8. Qe2 { Weiß stellt die Dame nach e2. Droht: Td1. } 8... Be7 { Schwarz entwickelt den Läufer nach e7. [%hint Entwickle den Königsläufer.] } 9. Rd1 { Weiß stellt den Turm nach d1. Droht: e5. } 9... e5 { Blockiert die d-Linie und hält Sd5 im Blick. [%cal Ge5d4] [%hint Schließ das Zentrum mit dem e-Bauern.] } 10. h3 { Weiß zieht den Bauern nach h3. } 10... O-O { Ein Bauer mehr, sicherer König. [%hint Rochiere.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... c5 { Du greifst d4 an, ohne e4 zu spiegeln. [%cal Gc5d4] }
+2. d4 { Morra-Gambit: Weiß bietet einen Bauern an. Droht: dxc5. [%cal Rd4c5] }
+2... cxd4 { Du nimmst an. [%csl Gd4] [%hint Nimm auf d4.] }
+3. c3 { Weiß bietet den Bauern für schnelle Entwicklung an. }
+3... dxc3 { Nimm den Bauern an, solide entwickeln ist die beste Antwort. [%hint Nimm das Gambit an.] }
+4. Nxc3 { Weiß nimmt zurück und ist besser entwickelt. }
+4... Nc6 { Du kontrollierst d4 und e5. [%cal Gc6e5] }
+5. Nf3 { Weiß entwickelt. }
+5... d6 { Du bremst e5. [%cal Gd6e5] }
+6. Bc4 { Weiß schaut nach f7. }
+6... e6 { Schließt die Diagonale gegen f7. [%cal Rc4f7] [%hint Schütze f7 mit einem Bauern.] }
+7. O-O { Weiß ist sicher. }
+7... Nf6 { Du entwickelst und greifst e4 an. [%cal Gf6e4] }
+8. Qe2 { Weiß macht d1 für den Turm frei. }
+8... Be7 { Du machst die Rochade frei. [%cal Ge8g8] }
+9. Rd1 { Weiß greift auf der d-Linie an. Droht: e5. [%cal Re4e5] }
+9... e5 { Blockiert die d-Linie und hält Sd5 im Blick. [%cal Ge5d4] [%hint Schließ das Zentrum mit dem e-Bauern.] }
+10. h3 { Weiß verhindert Lg4. }
+10... O-O { Ein Bauer mehr, sicherer König. [%hint Rochiere.] }
+*

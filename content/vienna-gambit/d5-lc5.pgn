@@ -1,4 +1,21 @@
 [Event "Vienna Gambit: 3...d5 5...Lc5"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nc3 { Weiß entwickelt den Springer nach c3. [%hint Entwickle den Damenspringer.] } 2... Nf6 { Schwarz entwickelt den Springer nach f6. } 3. f4 { Weiß zieht den Bauern nach f4 und greift den Bauern e5 an. Droht: fxe5. [%hint Greif e5 mit dem f-Bauern an.] } 3... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und kontrolliert e4. Droht: Sxe4. } 4. fxe5 { Weiß schlägt den Bauern auf e5 und gewinnt Material. Droht: exf6. [%hint Nimm auf e5.] } 4... Nxe4 { Schwarz schlägt den Bauern auf e4 und tauscht ab. Droht: Sxc3. } 5. Nf3 { Weiß entwickelt den Springer nach f3. [%hint Decke e5 mit einer Leichtfigur.] } 5... Bc5 { Schwarz entwickelt den Läufer nach c5. Droht: Sf2. } 6. d4 { Läufer vertreiben, mit Tempo ins Zentrum. [%cal Gd4c5] [%hint Greif den Läufer mit einem Bauern an.] } 6... Bb4 { Schwarz zieht den Läufer nach b4 und fesselt den Springer c3. Droht: Sxc3. } 7. Bd2 { Die Fesselung wird aufgehoben. [%cal Gd2c3] [%hint Decke den Springer auf c3 mit einer Leichtfigur.] } 7... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. Droht: Sc6. } 8. Bd3 { Entwickeln mit Angriff auf den Se4. [%cal Gd3e4] [%hint Greif den Springer im Zentrum an.] } 8... Nxd2 { Schwarz schlägt den Läufer auf d2 und tauscht ab. Droht: Sxf3+. } 9. Qxd2 { Die Dame steht aktiv, gleich folgt die Rochade. [%hint Nimm mit der Dame zurück.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nc3 { Du deckst e4 und hältst f4 offen. [%cal Gf2f4] }
+2... Nf6 { Schwarz greift e4 an, dein Sc3 deckt. }
+3. f4 { Das Wiener Gambit: Du greifst e5 an. Droht: fxe5. [%cal Gf4e5] }
+3... d5 { Der beste Zug: Schwarz schlägt in der Mitte zurück. Droht: dxe4. [%cal Rd5e4] }
+4. fxe5 { Du nimmst und jagst den Springer. Droht: exf6. [%cal Ge5f6] }
+4... Nxe4 { Schwarz nimmt zurück. Droht: Dh4+. [%cal Rd8h4] }
+5. Nf3 { Du verhinderst Dh4+ und entwickelst. [%csl Gh4] [%hint Decke e5 mit einer Leichtfigur.] }
+5... Bc5 { Schwarz schaut nach f2. Droht: Sf2. [%cal Re4f2] }
+6. d4 { Läufer vertreiben, mit Tempo ins Zentrum. [%cal Gd4c5] [%hint Greif den Läufer mit einem Bauern an.] }
+6... Bb4 { Der Läufer weicht aus und fesselt den Sc3. Droht: Sxc3. [%cal Re4c3] }
+7. Bd2 { Die Fesselung wird aufgehoben. [%cal Gd2c3] [%hint Decke den Springer auf c3 mit einer Leichtfigur.] }
+7... c5 { Schwarz greift d4 an. }
+8. Bd3 { Entwickeln mit Angriff auf den Se4. [%cal Gd3e4] [%hint Greif den Springer im Zentrum an.] }
+8... Nxd2 { Schwarz tauscht deinen Läufer. Droht: Sxf3+. [%cal Rd2f3] }
+9. Qxd2 { Die Dame steht aktiv, gleich folgt die Rochade. [%hint Nimm mit der Dame zurück.] }
+*

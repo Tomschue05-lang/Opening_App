@@ -1,4 +1,19 @@
 [Event "Trompowsky: Lf4 d5 e3"]
 [Result "*"]
 
-1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. [%hint Besetze das Zentrum mit einem Bauern.] } 1... Nf6 { Schwarz entwickelt den Springer nach f6. } 2. Bg5 { Weiß entwickelt den Läufer nach g5. [%cal Gg5f6] [%hint Entwickle den Läufer mit Druck auf den Springer.] } 2... Ne4 { Schwarz zieht den Springer nach e4 und greift den Läufer g5 an. Droht: Sxg5. } 3. Bf4 { Weiß zieht den Läufer nach f4. [%cal Gf4c7] [%hint Rette den angegriffenen Läufer.] } 3... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und kontrolliert e4. } 4. e3 { Solide: Der Läufer hat Platz, f1-Läufer wird frei. [%cal Ge3d4] [%hint Öffne die Diagonale des Königsläufers.] } 4... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. Droht: cxd4. } 5. Bd3 { Zielt auf den Sh4-Springer e4. [%cal Gd3e4] [%hint Greife den Springer mit dem Läufer an.] } 5... Nc6 { Schwarz entwickelt den Springer nach c6. Droht: g5. } 6. Nf3 { Weiß entwickelt den Springer nach f3. [%cal Gf3e5] [%hint Entwickle den Königsspringer zum Zentrum.] } 6... Bf5 { Schwarz entwickelt den Läufer nach f5. } 7. Nbd2 { Tauscht den starken Springer. [%cal Gd2e4] [%hint Entwickle den Damenspringer und greife e4 an.] } 7... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. } 8. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. [%hint Sichere den König und aktiviere den Turm.] } *
+1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit einem Bauern.] }
+1... Nf6 { Schwarz kontrolliert e4 und wartet ab. }
+2. Bg5 { Du drohst, den Springer zu tauschen. Droht: Lxf6. [%cal Gg5f6] [%hint Entwickle den Läufer mit Druck auf den Springer.] }
+2... Ne4 { Schwarz greift deinen Läufer an. Droht: Sxg5. [%cal Re4g5] }
+3. Bf4 { Weiß zieht den Läufer nach f4. [%cal Gf4c7] [%hint Rette den angegriffenen Läufer.] }
+3... d5 { Schwarz stützt den Se4. }
+4. e3 { Solide: Der Läufer hat Platz, f1-Läufer wird frei. [%cal Ge3d4] [%hint Öffne die Diagonale des Königsläufers.] }
+4... c5 { Schwarz greift d4 an. }
+5. Bd3 { Zielt auf den Sh4-Springer e4. [%cal Gd3e4] [%hint Greife den Springer mit dem Läufer an.] }
+5... Nc6 { Schwarz greift d4 an. Droht: g5. [%cal Rg7g5] }
+6. Nf3 { Du stützt d4 und kontrollierst e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer zum Zentrum.] }
+6... Bf5 { Schwarz stützt den Se4. }
+7. Nbd2 { Tauscht den starken Springer. [%cal Gd2e4] [%hint Entwickle den Damenspringer und greife e4 an.] }
+7... e6 { Schwarz stützt d5. }
+8. O-O { Dein König ist sicher. [%cal Gd2e4] }
+*

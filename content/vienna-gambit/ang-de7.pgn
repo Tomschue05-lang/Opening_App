@@ -1,4 +1,21 @@
 [Event "Vienna Gambit angenommen: 4...De7"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nc3 { Weiß entwickelt den Springer nach c3. [%hint Entwickle den Damenspringer.] } 2... Nf6 { Schwarz entwickelt den Springer nach f6. } 3. f4 { Weiß zieht den Bauern nach f4 und greift den Bauern e5 an. Droht: fxe5. [%hint Greif e5 mit dem f-Bauern an.] } 3... exf4 { Schwarz schlägt den Bauern auf f4 und gewinnt Material. Droht: d5. } 4. e5 { Weiß stellt einen Bauern ins Zentrum nach e5 und greift den Springer f6 an. Droht: exf6. [%hint Greif den Springer auf f6 an.] } 4... Qe7 { Die Dame fesselt den e5-Bauern an die offene e-Linie. [%cal Re7e1] } 5. Qe2 { Dame gegen Dame: Die Fesselung ist entschärft, der Sf6 muss weg. [%cal Ge2e7] [%hint Stell die Dame auf die e-Linie.] } 5... Ng8 { Schwarz zieht den Springer nach g8. } 6. d4 { Zentrum besetzen, der Lc1 ist frei. [%hint Besetze das Zentrum.] } 6... Nc6 { Schwarz entwickelt den Springer nach c6 und greift den Bauern d4 an. Droht: Dh4+. } 7. Nf3 { Entwickeln und d4 decken. [%hint Entwickle den Königsspringer.] } 7... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und kontrolliert e4. Droht: Lg4. } 8. Nxd5 { Der Bauer d5 ist nur scheinbar gedeckt: Der Springer greift die De7 an. [%cal Gd5e7] [%hint Schlag mit Angriff auf die Dame.] } 8... Qd8 { Schwarz stellt die Dame nach d8 und greift den Springer d5 an. Droht: Dxd5. } 9. Qe4 { Deckt den Sd5 und droht Sxc7+. [%cal Gd5c7] [%hint Decke den Springer und ziele auf c7.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nc3 { Du deckst e4 und hältst f4 offen. [%cal Gf2f4] }
+2... Nf6 { Schwarz greift e4 an, dein Sc3 deckt. }
+3. f4 { Das Wiener Gambit: Du greifst e5 an. Droht: fxe5. [%cal Gf4e5] }
+3... exf4 { Schwarz nimmt an und erlaubt e5. }
+4. e5 { Du jagst den Springer. Droht: exf6. [%cal Ge5f6] }
+4... Qe7 { Die Dame fesselt den e5-Bauern an die offene e-Linie. [%cal Re7e1] }
+5. Qe2 { Dame gegen Dame: Die Fesselung ist entschärft, der Sf6 muss weg. [%cal Ge2e7] [%hint Stell die Dame auf die e-Linie.] }
+5... Ng8 { Der Springer muss zurück. }
+6. d4 { Zentrum besetzen, der Lc1 ist frei. [%hint Besetze das Zentrum.] }
+6... Nc6 { Schwarz greift d4 an. }
+7. Nf3 { Entwickeln und d4 decken. [%hint Entwickle den Königsspringer.] }
+7... d5 { Schwarz nutzt, dass e5 vorgerückt ist, verliert aber einen Bauern. }
+8. Nxd5 { Der Bauer d5 ist nur scheinbar gedeckt: Der Springer greift die De7 an. [%cal Gd5e7] [%hint Schlag mit Angriff auf die Dame.] }
+8... Qd8 { Die Dame geht deinem Springer aus dem Weg. }
+9. Qe4 { Deckt den Sd5 und droht Sxc7+. [%cal Gd5c7] [%hint Decke den Springer und ziele auf c7.] }
+*

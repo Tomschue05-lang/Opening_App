@@ -1,4 +1,21 @@
 [Event "Sicilian Defense: 3.c3 d5: Barmen mit Dxd5 und Lg4"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... c5 { Asymmetrisch: c5 kämpft um d4, ohne e5 festzulegen. [%cal Gc5d4] [%hint Der c-Bauer zwei Felder.] } 2. Nf3 { Weiß entwickelt den Springer nach f3. } 2... Nc6 { Schwarz entwickelt den Springer nach c6. [%hint Entwickle den Damenspringer.] } 3. c3 { Weiß bereitet d4 vor und baut ein Zentrum. [%csl Yd4] } 3... d5 { Gegen c3 ist der Gegenstoß ...d5 stark. [%cal Gd5e4] [%hint Antworte sofort im Zentrum.] } ( 3... e6 ) 4. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: dxc6. } 4... Qxd5 { Die Dame nimmt zurück und steht aktiv. [%cal Gd5d2,Gd5a2] [%hint Hol den Bauern mit der stärksten Figur.] } 5. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 5... Bg4 { Fesselt den Sf3 vor der Dame. [%cal Gg4f3] [%hint Nimm dem weißen Springer die Bewegungsfreiheit.] } ( 5... cxd4 ) 6. Be2 { Weiß entwickelt den Läufer nach e2. Droht: h3. } 6... e6 { Stützt die Dame und öffnet den Lf8. [%cal Ge6d5] [%hint Befestige das Zentrum und entwickle den Königsläufer.] } ( 6... cxd4 ) 7. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: h3. } 7... Nf6 { Der Springer kommt, die Rochade rückt näher. [%cal Gf6d5] [%hint Entwickle den Königsspringer zum Zentrum.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... c5 { Asymmetrisch: c5 kämpft um d4, ohne e5 festzulegen. [%cal Gc5d4] [%hint Der c-Bauer zwei Felder.] }
+2. Nf3 { Weiß entwickelt und plant d4. }
+2... Nc6 { Du kontrollierst d4 und e5. [%cal Gc6d4] }
+3. c3 { Weiß bereitet d4 vor und baut ein Zentrum. [%csl Yd4] }
+3... d5 { Gegen c3 ist der Gegenstoß ...d5 stark. [%cal Gd5e4] [%hint Antworte sofort im Zentrum.] }
+( 3... e6 )
+4. exd5 { Weiß tauscht. Droht: dxc6. [%cal Rd5c6] }
+4... Qxd5 { Die Dame nimmt zurück und steht aktiv. [%cal Gd5d2,Gd5a2] [%hint Hol den Bauern mit der stärksten Figur.] }
+5. d4 { Weiß nimmt die Mitte. }
+5... Bg4 { Fesselt den Sf3 vor der Dame. [%cal Gg4f3] [%hint Nimm dem weißen Springer die Bewegungsfreiheit.] }
+( 5... cxd4 )
+6. Be2 { Weiß löst die Fesselung. }
+6... e6 { Stützt die Dame und öffnet den Lf8. [%cal Ge6d5] [%hint Befestige das Zentrum und entwickle den Königsläufer.] }
+( 6... cxd4 )
+7. O-O { Weiß ist sicher. }
+7... Nf6 { Der Springer kommt, die Rochade rückt näher. [%cal Gf6d5] [%hint Entwickle den Königsspringer zum Zentrum.] }
+*

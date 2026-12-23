@@ -1,4 +1,17 @@
 [Event "Alapin: 2...e5"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. [%hint Der Königsbauer zwei Felder.] } 1... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. } 2. c3 { Die Alapin: Weiß bereitet d4 vor, um mit einem Bauern zurückzunehmen. [%cal Gc3d4,Gd2d4] [%hint Bereite d4 mit einem Flügelbauern vor.] } 2... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 3. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. [%hint Entwickle den Königsspringer.] } 3... Nc6 { Schwarz entwickelt den Springer nach c6. } 4. Bc4 { Läufer auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum Punkt f7.] } 4... Be7 { Schwarz entwickelt den Läufer nach e7. Droht: Sf6. } 5. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. Droht: Sxe5. [%hint Besetze das Zentrum.] } 5... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. Droht: exd4. } 6. d5 { Mit Tempo, und das Loch auf d5 ist zu. [%cal Gd5c6] [%hint Greif den Springer mit dem d-Bauern an.] } 6... Nb8 { Schwarz zieht den Springer nach b8. } 7. Bd3 { Dann c4 und Sc3: Raumvorteil. [%cal Gc3c4] [%hint Bring den Läufer zurück, mach Platz für c4.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
+1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
+2. c3 { Die Alapin: Weiß bereitet d4 vor, um mit einem Bauern zurückzunehmen. [%cal Gc3d4,Gd2d4] [%hint Bereite d4 mit einem Flügelbauern vor.] }
+2... e5 { Schwarz verhindert d4 nicht, sondern nimmt Raum. }
+3. Nf3 { Du greifst e5 an. Droht: Sxe5. [%cal Gf3e5] }
+3... Nc6 { Schwarz deckt e5. }
+4. Bc4 { Läufer auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum Punkt f7.] }
+4... Be7 { Schwarz macht die Rochade frei. }
+5. d4 { Du öffnest die Mitte. Droht: dxe5. [%cal Gd4e5] }
+5... d6 { Schwarz stützt e5, steht aber gedrückt. d5 jagt den Springer. }
+6. d5 { Mit Tempo, und das Loch auf d5 ist zu. [%cal Gd5c6] [%hint Greif den Springer mit dem d-Bauern an.] }
+6... Nb8 { Der Springer muss zurück. }
+7. Bd3 { Dann c4 und Sc3: Raumvorteil. [%cal Gc3c4] [%hint Bring den Läufer zurück, mach Platz für c4.] }
+*

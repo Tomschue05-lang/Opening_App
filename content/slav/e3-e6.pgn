@@ -1,4 +1,24 @@
 [Event "Slav Defense: 4.e3 e6 5.Ld3 Sbd7"]
 [Result "*"]
 
-1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... d5 { Besetzt das Zentrum und stoppt e2-e4. [%hint Erobere Raum im Zentrum.] } 2. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. } 2... c6 { Stützt d5, der Läufer c8 bleibt frei. [%hint Stütze das Zentrum und gib der Dame Raum.] } 3. Nf3 { Weiß entwickelt den Springer nach f3. } 3... Nf6 { Der Springer deckt d5 und bewacht e4. [%hint Entwickle den Königsspringer zum Zentrum.] } 4. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. } 4... e6 { Halbslawisch ohne Lg5. [%hint Bau dein Zentrum solide auf.] } 5. Bd3 { Weiß entwickelt den Läufer nach d3. } 5... Nbd7 { Der Springer deckt e5. [%hint Entwickle den Damenspringer zum Zentrum.] } 6. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 6... Bd6 { Der Läufer drückt auf h2. [%hint Bring den Königsläufer ins Spiel.] } 7. Nc3 { Weiß entwickelt den Springer nach c3. } 7... O-O { Rochade. [%hint Bring den König in Sicherheit.] } 8. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. Droht: e5. } 8... dxc4 { Du gewinnst Zeit. [%hint Tausche Bauern und öffne eine Linie.] } 9. Bxc4 { Weiß schlägt den Bauern auf c4 und gewinnt Material. Droht: e5. } 9... e5 { Das Zentrum wird frei. [%hint Der Bauer greift nach dem Zentrum.] } 10. Bg5 { Weiß entwickelt den Läufer nach g5. } 10... Qe7 { Die Dame deckt f6 und e5. [%hint Aktiviere die Dame, ohne sie zu gefährden.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... d5 { Besetzt das Zentrum und stoppt e2-e4. [%hint Erobere Raum im Zentrum.] }
+2. c4 { Damengambit: Weiß greift d5 an. }
+2... c6 { Stützt d5, der Läufer c8 bleibt frei. [%hint Stütze das Zentrum und gib der Dame Raum.] }
+3. Nf3 { Weiß entwickelt und kontrolliert e5. }
+3... Nf6 { Der Springer deckt d5 und bewacht e4. [%hint Entwickle den Königsspringer zum Zentrum.] }
+4. e3 { Weiß deckt c4 und schließt den Lc1 ein. }
+4... e6 { Halbslawisch ohne Lg5. [%hint Bau dein Zentrum solide auf.] }
+5. Bd3 { Weiß schaut nach h7. }
+5... Nbd7 { Der Springer deckt e5. [%hint Entwickle den Damenspringer zum Zentrum.] }
+6. O-O { Weiß ist sicher. }
+6... Bd6 { Der Läufer drückt auf h2. [%hint Bring den Königsläufer ins Spiel.] }
+7. Nc3 { Weiß bereitet e4 vor. }
+7... O-O { Rochade. [%hint Bring den König in Sicherheit.] }
+8. e4 { Weiß öffnet die Mitte. Droht: e5. [%cal Re4e5] }
+8... dxc4 { Du gewinnst Zeit. [%hint Tausche Bauern und öffne eine Linie.] }
+9. Bxc4 { Weiß nimmt zurück. Droht: e5. [%cal Re4e5] }
+9... e5 { Das Zentrum wird frei. [%hint Der Bauer greift nach dem Zentrum.] }
+10. Bg5 { Weiß fesselt den Sf6. }
+10... Qe7 { Die Dame deckt f6 und e5. [%hint Aktiviere die Dame, ohne sie zu gefährden.] }
+*

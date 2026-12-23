@@ -1,4 +1,26 @@
 [Event "Sizilianisch Najdorf: 6.Lc4"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... c5 { Asymmetrisch: c5 kämpft um d4, ohne e5 festzulegen. [%cal Gc5d4] [%hint Der c-Bauer zwei Felder.] } 2. Nf3 { Weiß entwickelt den Springer nach f3. } 2... d6 { Hält e5 unter Kontrolle und öffnet den Läufer c8. [%hint Der d-Bauer ein Feld.] } 3. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. Droht: dxc5. } 3... cxd4 { Tausch einen Flügelbauern gegen einen Zentrumsbauern. [%hint Nimm auf d4.] } 4. Nxd4 { Weiß schlägt den Bauern auf d4 und gewinnt Material. } 4... Nf6 { Greif e4 an, bevor Weiß c4 spielt. [%cal Gf6e4] [%hint Greif e4 mit dem Springer an.] } 5. Nc3 { Weiß entwickelt den Springer nach c3. } 5... a6 { Najdorf: verhindert Sb5 und Lb5 und bereitet ...e5 oder ...b5 vor. [%csl Gb5] [%hint Der a-Bauer ein Feld: nimm Weiß das Feld b5.] } 6. Bc4 { Weiß entwickelt den Läufer nach c4. } 6... e6 { Sperrt die Diagonale des Lc4. [%cal Rc4f7] [%hint Schließ die Diagonale zum Punkt f7.] } 7. Bb3 { Weiß zieht den Läufer nach b3. } 7... b5 { Raum gewinnen, ...b4 droht. [%cal Gb5b4] [%hint Gewinne Raum am Damenflügel.] } 8. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 8... Be7 { Schwarz entwickelt den Läufer nach e7. [%hint Entwickle den Königsläufer.] } 9. Qf3 { Weiß stellt die Dame nach f3. Droht: e5. } 9... Qc7 { Deckt a8 gegen e5 und Dxa8. [%cal Rf3a8] [%hint Schütze den Turm auf a8.] } 10. Qg3 { Weiß stellt die Dame nach g3 und greift den Bauern g7 an. Droht: Te1. } 10... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: b4. [%hint Rochiere.] } 11. Bh6 { Weiß entwickelt den Läufer nach h6. Droht: Dxg7#. } 11... Ne8 { Deckt g7. [%cal Ge8g7] [%hint Decke g7 mit dem Springer.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... c5 { Asymmetrisch: c5 kämpft um d4, ohne e5 festzulegen. [%cal Gc5d4] [%hint Der c-Bauer zwei Felder.] }
+2. Nf3 { Weiß entwickelt und plant d4. }
+2... d6 { Hält e5 unter Kontrolle und öffnet den Läufer c8. [%hint Der d-Bauer ein Feld.] }
+3. d4 { Offenes Sizilianisch: Weiß öffnet die Mitte. Droht: dxc5. [%cal Rd4c5] }
+3... cxd4 { Tausch einen Flügelbauern gegen einen Zentrumsbauern. [%hint Nimm auf d4.] }
+4. Nxd4 { Weiß nimmt zurück und steht zentral. }
+4... Nf6 { Greif e4 an, bevor Weiß c4 spielt. [%cal Gf6e4] [%hint Greif e4 mit dem Springer an.] }
+5. Nc3 { Weiß deckt e4. }
+5... a6 { Najdorf: verhindert Sb5 und Lb5 und bereitet ...e5 oder ...b5 vor. [%csl Gb5] [%hint Der a-Bauer ein Feld: nimm Weiß das Feld b5.] }
+6. Bc4 { Weiß schaut nach f7. Mit e6 schließt du die Diagonale. }
+6... e6 { Sperrt die Diagonale des Lc4. [%cal Rc4f7] [%hint Schließ die Diagonale zum Punkt f7.] }
+7. Bb3 { Der Läufer weicht b5 vorsorglich aus. }
+7... b5 { Raum gewinnen, ...b4 droht. [%cal Gb5b4] [%hint Gewinne Raum am Damenflügel.] }
+8. O-O { Weiß ist sicher. }
+8... Be7 { Du machst die Rochade frei. [%cal Ge8g8] }
+9. Qf3 { Weiß droht e5 mit Angriff auf den Ta8. Droht: e5. [%cal Re4e5] }
+9... Qc7 { Deckt a8 gegen e5 und Dxa8. [%cal Rf3a8] [%hint Schütze den Turm auf a8.] }
+10. Qg3 { Weiß greift g7 an. Droht: Dxg7. [%cal Rg3g7] }
+10... O-O { Du deckst g7 mit dem König. [%cal Gg8g7] }
+11. Bh6 { Weiß droht Matt. Se8 deckt g7. Droht: Dxg7#. [%cal Rg3g7] }
+11... Ne8 { Deckt g7. [%cal Ge8g7] [%hint Decke g7 mit dem Springer.] }
+*
