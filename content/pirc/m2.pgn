@@ -51,30 +51,36 @@
 23. exd5 { Du greifst die De7 mit dem Te1 an. Droht: Txe7+. [%cal Ge1e7] }
 23... Qd6 { Schwarz rettet die Dame und greift deine an. Droht: Dxf4. Jetzt der Blitz. [%cal Gd6f4] }
 24. Rxd4 { Das berühmte Turmopfer öffnet die Linien. [%cal Ge1e7] [%hint Ein Opfer auf d4 öffnet Linien.] }
+( 24. Qxd6? { 24...Txd6 tauscht die Damen, und dir fehlt ein Springer. Halte den Angriff mit 24.Txd4 am Leben. [%cal Rd8d6] } )
 24... cxd4 { Schwarz nimmt den Turm. Besser war Kb6. Droht: Dxf4. [%cal Rd6f4] }
 25. Re7+ { Turm mit Schach, ...Dxe7 scheitert an Dxd4+. [%cal Gf4d4] [%hint Der zweite Turm kommt mit Schach.] }
+( 25. Qxd6? { 25...Txd6 nimmt zurück, und dir fehlen Turm und Springer. Gib zuerst mit 25.Te7+ Schach. [%cal Rd8d6] } )
 25... Kb6 { Schwarz lehnt ab, denn Dxe7 verliert nach Dxd4+. Droht: Dxf4. [%cal Rd6f4] }
 26. Qxd4+ { Schach, der König muss aufs offene Brett. [%hint Die Dame schlägt mit Schach.] }
 26... Kxa5 { Schwarz nimmt den Springer, der König geht ins Freie. }
 27. b4+ { Der König wird weiter nach vorn getrieben. [%hint Ein Bauer gibt Schach.] }
+( 27. Qc3+? { 27...Kb6 bringt den König zurück in Sicherheit. Mit 27.b4+ treibst du ihn nach vorn. [%cal Ra5b6] } )
 27... Ka4 { Das einzige Feld. }
 28. Qc3 { Still, aber Db3 droht matt. [%cal Gc3b3] [%hint Ein stiller Damenzug mit Mattdrohung auf b3.] }
+( 28. Ra7? { 28...Sxd5 nimmt den Bauern, und dein Angriff stockt. Drohe zuerst mit 28.Dc3 Matt auf b3. [%cal Rf6d5] } )
 28... Qxd5 { Schwarz deckt b3. Droht: Dxf3. [%cal Rd5f3] }
 29. Ra7 { Der Turm greift a6 und den La8 an. Droht: Txa6#. [%cal Ra7a6] [%hint Der Turm greift den Läufer in der Ecke an.] }
-( 29. Be6 )
-( 29. Qc7 )
+( 29. Be6 { 29...fxe6 nimmt den Läufer, danach rettet sich Schwarz ins Dauerschach. [%cal Rf7e6] } )
+( 29. Qc7 { 29...Dd1+ gibt Dauerschach, es wird remis. [%cal Rd5d1] } )
 29... Bb7 { Schwarz deckt a6 und verhindert das Matt, gibt aber den Läufer. }
 30. Rxb7 { Der Läufer fällt. [%hint Schlag den Läufer.] }
-( 30. Rxa6+ )
-( 30. Qc7 )
+( 30. Rxa6+ { 30...Lxa6 31.Dc7 Dd1+ endet im Dauerschach. [%cal Rb7a6] } )
+( 30. Qc7 { 30...Dd1+ gibt Dauerschach, es wird remis. [%cal Rd5d1] } )
 30... Qc4 { Schwarz bietet den Damentausch an. Droht: Dxc3. [%cal Rc4c3] }
 31. Qxf6 { Material zurück, der König bleibt gefangen. [%hint Hol Material zurück.] }
+( 31. Qxc4? { 31...bxc4 beendet deinen Angriff, denn ohne Damen ist der König sicher. Nimm mit 31.Dxf6 den Springer. [%cal Rb5c4] } )
 31... Kxa3 { Schwarz greift selbst an. Droht: Td1#. [%cal Rd8d1] }
 32. Qxa6+ { Wieder Schach. [%hint Schach auf der a-Linie.] }
 32... Kxb4 { Der König flieht weiter. Droht: Td1+. [%cal Rd8d1] }
 33. c3+ { Noch ein Bauernopfer, der König wandert. [%hint Ein Bauernopfer mit Schach.] }
 33... Kxc3 { Der König muss nehmen. Droht: Td1#. [%cal Rd8d1] }
 34. Qa1+ { Schach, der König muss weiter. [%hint Die Dame gibt Schach aus der Ecke.] }
+( 34. Qa5+? { 34...Db4+ tauscht die Damen mit Schach. Gib mit 34.Da1+ aus der Ecke Schach. [%cal Rc4b4] } )
 34... Kd2 { Der König läuft weiter. Droht: Dc2#. [%cal Rc4c2] }
 35. Qb2+ { Weiter Schach. [%hint Wieder Schach mit der Dame.] }
 35... Kd1 { Der König steht auf der weißen Grundreihe. Droht: Dd3+. [%cal Rc4d3] }
