@@ -111,7 +111,7 @@ intro = "Schwarz holt den Bauern zurück, doch die Dame steht offen."
 [variations.summary]
 why = "Jeder deiner Züge trifft die Dame oder den König."
 my_ideas = ["g4 jagt Dame und Läufer [%cal Gg2g4]", "c4 reißt das Zentrum auf [%cal Gc2c4]", "Sc3 entwickelt gegen d5 [%cal Gb1c3]"]
-opponent_ideas = ["...Le7 blockt das Schach [%cal Rf8e7]", "...0-0-0 bringt den König weg [%cal Re8c8]"]
+opponent_ideas = ["...Le7 blockt das Schach [%cal Rf8e7]", "...0-0-0 bringt später den König weg [%cal Rf8e7,Re8c8]"]
 continuation = "10...Le7 11.g4 Lxg4 12.hxg4: Du stehst klar besser."
 
 [[variations]]
@@ -145,7 +145,7 @@ id = "lc5-opfer"
 file = "lc5-opfer.pgn"
 group = "laeufer"
 title = "2...Lc5 3.Sxe5 Sf6 4.d4"
-intro = "Schwarz greift e4 an und lässt den e5-Bauern vorerst liegen."
+intro = "Schwarz greift e4 an, statt sich um seinen verlorenen Bauern zu kümmern."
 quiz = "Welche Figur gewinnt deine Dame zurück? [%cal Gd3c3]"
 [variations.summary]
 why = "Nach dem Läuferopfer auf h7 bleibt dir ein Bauer mehr."
@@ -161,7 +161,7 @@ title = "2...Ld6 3.Lc4 Sf6 4.d3"
 intro = "Schwarz deckt e5 mit dem Läufer und blockiert sich selbst."
 [variations.summary]
 why = "Mit d4 öffnest du das Zentrum, solange Schwarz eng steht."
-my_ideas = ["Lf4 entwickelt den letzten Läufer [%cal Gc1f4]", "Kurz rochieren [%cal Ge1g1]", "Ein Turm besetzt d1 [%cal Ga1d1]"]
+my_ideas = ["Lf4 entwickelt den letzten Läufer [%cal Gc1f4]", "Kurz rochieren [%cal Ge1g1]", "Nach Lf4 besetzt ein Turm d1 [%cal Gc1f4,Ga1d1]"]
 opponent_ideas = ["...d6 befreit den Damenläufer [%cal Rd7d6]", "...Db6 bietet Damentausch an [%cal Rd8b6]"]
 continuation = "8...Db6 9.0-0 Dxd4 10.Sxd4: Du stehst etwas angenehmer."
 

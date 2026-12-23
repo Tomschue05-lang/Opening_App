@@ -32,9 +32,9 @@ title = "9.Se1: Mar-del-Plata-Angriff"
 intro = "Das Zentrum schließt sich. Du stürmst mit ...f5, ...f4 und ...g5."
 [variations.summary]
 why = "Weiß greift am Damenflügel an, du schneller am Königsflügel."
-my_ideas = ["...h5 und ...g4 [%cal Gh7h5,Gg5g4]", "...Tf7 und ...Lf8 [%cal Gf8f7]", "...Sf6 deckt und stürmt mit [%cal Gd7f6]"]
+my_ideas = ["...h5 und ...g4 [%cal Gh7h5,Gg5g4]", "...Tf7 und ...Lf8 [%cal Gf8f7]", "...Sf6 unterstützt den Vorstoß ...g4 [%cal Gd7f6]"]
 opponent_ideas = ["c5 öffnet die c-Linie [%cal Rc4c5]", "Sb5 gegen c7 [%cal Rc3b5]"]
-continuation = "14.c5 Tf7 15.cxd6 cxd6: Angriff auf beiden Seiten."
+continuation = "14.Sd3 Sf6 15.c5 Tf7: Weiß greift links an, du stürmst rechts."
 
 [[variations]]
 id = "kl-b4"
@@ -94,7 +94,7 @@ intro = "Weiß nimmt den Bauern. Du bekommst dafür schnelle Entwicklung."
 why = "Für den Bauern hast du das Feld d4 und den starken Lg7."
 my_ideas = ["...Sd4 springt ins Loch [%cal Gc6d4]", "...Sde5 und ...Sd3+ [%cal Gd7e5]"]
 opponent_ideas = ["Sd5 und 0-0-0 [%cal Rc3d5]", "f4 gegen e5 [%cal Rf3f4]"]
-continuation = "11...Sde5 12.Sc1: Kompensation für den Bauern."
+continuation = "11...Sde5 12.Sf4 b6: Für den Bauern hast du aktive Figuren und Druck auf c4."
 
 [[variations]]
 id = "vierbauern"
@@ -105,7 +105,7 @@ intro = "Weiß baut ein riesiges Zentrum. Du greifst es an der Basis an."
 [variations.summary]
 why = "...c5 und ...exd5 öffnen das Zentrum, der Lg7 wird stark."
 my_ideas = ["...Te8 gegen e4 [%cal Gf8e8]", "...Lxf3 und ...Se5 [%cal Gg4f3]"]
-opponent_ideas = ["e5 durchbrechen [%cal Re4e5]", "h3 fragt den Läufer [%cal Rh2h3]"]
+opponent_ideas = ["e5 bricht im Zentrum durch [%cal Re4e5]", "h3 fragt den Läufer [%cal Rh2h3]"]
 continuation = "11.h3 Lxf3 12.Lxf3 Te8: Schwarz greift e4 an."
 
 [[variations]]
@@ -115,10 +115,10 @@ group = "f3f4"
 title = "Awerbach 6.Lg5"
 intro = "Der Läufer fesselt. Du antwortest mit ...c5 und ...e6."
 [variations.summary]
-why = "Die offene e-Linie und ...Se4 bringen aktives Spiel."
-my_ideas = ["...Se4 tauscht [%cal Gf6e4]", "...Sbd7 und ...Se5 [%cal Gb8d7]"]
+why = "Du nutzt die offene e-Linie und entwickelst deine Figuren schnell."
+my_ideas = ["...Lg4 tauscht den Sf3 ab [%cal Gf5g4]", "...Sbd7 und ...Se5 [%cal Gb8d7]"]
 opponent_ideas = ["0-0 und Lh4 [%cal Re1g1]", "Sh4 jagt den Lf5 [%cal Rf3h4]"]
-continuation = "11.0-0 Se4 12.Sxe4 Lxe4: ausgeglichen."
+continuation = "11.0-0 Lg4 12.h3 Lxf3 13.Lxf3 Sbd7: Weiß hat das Läuferpaar, du stehst fest."
 
 [[variations]]
 id = "fianchetto"
@@ -154,6 +154,6 @@ intro = "Weiß baut wie im Londoner System auf. Du brichst mit ...e5 durch."
 quiz = "Welcher Zug stützt deinen Bauern auf e5 mit der Dame? [%cal Gd8e8]"
 [variations.summary]
 why = "Der Vorstoß greift Zentrum und Läufer an und bringt dein Spiel in Gang."
-my_ideas = ["De8 stützt den weiteren Vormarsch [%cal Gd8e8]", "h6 nimmt dem Läufer das Feld g5 [%cal Gh7h6]", "Te8 verstärkt den Druck auf der e-Linie [%cal Gf8e8]"]
+my_ideas = ["...exf4 droht und gewinnt den Läufer [%cal Ge5f4]", "...h6 fragt den Läufer auf g5 [%cal Gh7h6]", "...Te8 verstärkt den Druck auf der e-Linie [%cal Gf8e8]"]
 opponent_ideas = ["Lg3 bringt den angegriffenen Läufer weg [%cal Rf4g3]", "dxe5 löst die Spannung [%cal Rd4e5]"]
 continuation = "8.Lg5 h6 9.Lh4 Te8: Die Stellung ist ausgeglichen."

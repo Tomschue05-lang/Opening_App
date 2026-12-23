@@ -59,7 +59,7 @@ title = "5.Sd2 Db6 mit 8...Sxe4 und 9...Lf5"
 intro = "Weiß will sich mit e4 befreien. Du schlägst und fesselst den Springer."
 [variations.summary]
 why = "Die Fesselung gibt dir Spiel, das Opfer bleibt aber riskant."
-my_ideas = ["Der Lf5 hält die Fesselung aufrecht [%cal Gf5c2]", "...0-0-0 bringt den Turm auf die d-Linie [%cal Ge8c8]", "...Lg7 nimmt d4 ins Visier [%cal Gf8g7]"]
+my_ideas = ["...dxe4 droht die Figur zurückzuholen [%cal Gd5e4]", "...0-0-0 bringt den Turm auf die d-Linie [%cal Ge8c8]", "...Lg7 nimmt d4 ins Visier [%cal Gf8g7]"]
 opponent_ideas = ["f3 stützt den gefesselten Springer [%cal Rf2f3]"]
 continuation = "10.f3 h5 11.Le3: Weiß steht etwas besser, spiel genau."
 
@@ -97,9 +97,9 @@ intro = "Weiß deckt b2 mit b3. Du nimmst auf d4 und spielst gegen den Bauern d4
 quiz = "Welche deiner Figuren soll sich gegen den Lf4 stellen? [%cal Gf8d6]"
 [variations.summary]
 why = "Der Sf3 ist gefesselt und d4 braucht ständig Schutz."
-my_ideas = ["...Ld6 tauscht den Lf4 [%cal Gf8d6]", "...Tc8 drückt auf c3 [%cal Ga8c8]"]
+my_ideas = ["...Le7 und ...0-0 sichern den König [%cal Gf8e7,Ge8g8]", "...Tc8 drückt auf c3 [%cal Ga8c8]", "...Se4 greift den Bauern c3 an [%cal Gf6e4]"]
 opponent_ideas = ["h3 fragt den Läufer [%cal Rh2h3]", "c4 greift d5 an [%cal Rc3c4]"]
-continuation = "10.0-0 Ld6 11.Lxd6 Dc7: ausgeglichen, du spielst gegen d4."
+continuation = "10.0-0 Le7 11.Sbd2 0-0: ausgeglichen, du spielst gegen d4."
 
 [[variations]]
 id = "sf6-jobava-a6"
@@ -148,7 +148,7 @@ intro = "Weiß nimmt auf c5. Mit einem Schach holst du den Bauern zurück."
 quiz = "Welcher Läufer verstärkt den Druck auf c3? [%cal Gf8b4]"
 [variations.summary]
 why = "Du hast wieder gleiches Material und drückst gegen den Sc3."
-my_ideas = ["...Lb4 erhöht den Druck auf c3 [%cal Gf8b4]", "Rochiere kurz [%cal Ge8g8]", "...Ld7 entfesselt den Sc6 [%cal Gc8d7]"]
+my_ideas = ["...Lb4 erhöht den Druck auf c3 [%cal Gf8b4]", "Nach ...Lb4 kurz rochieren [%cal Gf8b4,Ge8g8]", "...Ld7 entfesselt den Sc6 [%cal Gc8d7]"]
 opponent_ideas = ["e4 öffnet die Mitte [%cal Re3e4]", "Sb3 jagt deine Dame [%cal Rd2b3]"]
 continuation = "9.e4 Lb4 10.0-0: Ausgeglichen, du hast gutes Figurenspiel."
 

@@ -30,9 +30,9 @@ title = "3...g5 4.h4: Kieseritzky 5...Sf6"
 intro = "Schwarz hält den Bauern mit ...g5. Du greifst die Kette mit h4 an."
 [variations.summary]
 why = "Nach dem Damentausch hast du aktive Figuren gegen schwache Bauern."
-my_ideas = ["Sd3 holt f4 zurück [%cal Ge5d3]", "c3 und Sd2 [%cal Gc2c3]"]
+my_ideas = ["Sc3 und Ld2 entwickeln die Figuren [%cal Gb1c3,Gc1d2]", "Sd3 greift später den Bauern f4 an [%cal Ge5d3]"]
 opponent_ideas = ["...Sd7 tauscht e5 [%cal Rb8d7]", "...f6 vertreibt den Springer [%cal Rf7f6]"]
-continuation = "12.Sd3 Sd7 13.Sc3: ausgeglichenes Endspiel."
+continuation = "12.Sc3 Te8 13.Ld2 Lf5: Schwarz steht etwas bequemer, du hast aktive Figuren."
 
 [[variations]]
 id = "kies-d6"
@@ -53,7 +53,7 @@ group = "ang"
 title = "3...d6: Fischer-Verteidigung"
 intro = "Schwarz spielt erst ...d6, dann ...g5. Du ziehst den Springer zurück."
 [variations.summary]
-why = "Für den Bauern bist du weit voraus in der Entwicklung."
+why = "Für die zwei Bauern bist du weit voraus in der Entwicklung."
 my_ideas = ["dxe5 öffnet die d-Linie [%cal Gd4e5]", "Ld3 gegen die Dame [%cal Gf1d3]"]
 opponent_ideas = ["...f5 jagt den Se4 [%cal Rf7f5]", "...exd4 öffnet [%cal Re5d4]"]
 continuation = "11...exd4 12.Dxd4: Weiß hat Initiative."
@@ -139,9 +139,9 @@ title = "2...Dh4+: das frühe Schach"
 intro = "Die Dame gibt Schach. Du blockst und entwickelst mit Tempo."
 [variations.summary]
 why = "Die Dame steht schlecht, du bist weit voraus in der Entwicklung."
-my_ideas = ["Ld3 und 0-0 [%cal Gf1d3]", "e5 vertreibt den Sf6 [%cal Ge4e5]"]
+my_ideas = ["Dd3 und dann lang rochieren [%cal Gd1d3,Ge1c1]", "e5 vertreibt den Sf6 [%cal Ge4e5]"]
 opponent_ideas = ["...Sc6 und ...Lg4 [%cal Rb8c6]", "...g6 und ...Lg7 [%cal Rg7g6]"]
-continuation = "8...Lg4 9.Ld3: Weiß steht besser."
+continuation = "8...Lg4 9.Dd3 Sc6 10.0-0-0: Du stehst etwas besser."
 
 [[variations]]
 id = "sc6"
@@ -151,7 +151,7 @@ title = "2...Sc6: d4 und d5"
 intro = "Schwarz entwickelt erst. Du jagst den Springer mit d4 und d5."
 [variations.summary]
 why = "Nach dem Abtausch hast du Entwicklung, Schwarz eine schwache Struktur."
-my_ideas = ["Lxf4 und Sc3 [%cal Gc1f4]", "cxd7+ holt noch einen Bauern [%cal Gc6d7]"]
+my_ideas = ["Lxf4 und Sc3 [%cal Gc1f4]", "cxd7+ holt noch einen Bauern [%cal Gc6d7]", "gxh4 gewinnt die Dame, wenn sie bleibt [%cal Gg3h4]"]
 opponent_ideas = ["...fxg3 öffnet [%cal Rf4g3]", "...Dg5 gegen c1 [%cal Rh4g5]"]
 continuation = "8...fxg3 9.hxg3: scharf, Weiß ist voraus in der Entwicklung."
 

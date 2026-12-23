@@ -42,7 +42,7 @@ id = "moller-lf6"
 file = "moller-lf6.pgn"
 group = "zentrum"
 title = "Møller-Angriff 9.d5 Lf6"
-intro = "Weiß opfert für Angriff. Du ziehst den Läufer zurück und gibst die Figur geschickt heraus."
+intro = "Weiß opfert für Angriff, du ziehst den Läufer zurück und gibst die Figur wieder her."
 [variations.summary]
 why = "Du bleibst mit einem Bauern mehr, musst aber noch den König sichern."
 my_ideas = ["...0-0 bringt den König weg [%cal Ge8g8]", "...Lf5 greift den Te4 an [%cal Gc8f5]", "...Sg6 verstärkt den Königsflügel [%cal Ge7g6]"]
@@ -72,7 +72,7 @@ quiz = "Welcher Bauernzug greift später das weiße Zentrum an? [%cal Gf7f6]"
 [variations.summary]
 why = "Der Zwischenzug verjagt erst den Lc4, dann zieht dein Springer nach e4."
 my_ideas = ["...Lg4 fesselt den Sf3 [%cal Gc8g4]", "...Se7 weicht dem Lb5 aus [%cal Gc6e7]", "...f6 greift den Bauern e5 an [%cal Gf7f6]"]
-opponent_ideas = ["Weiß rochiert und deckt den König [%cal Re1g1]", "Lxc6 gibt dir einen Doppelbauern [%cal Rb5c6]"]
+opponent_ideas = ["0-0 bringt den König in Sicherheit [%cal Re1g1]", "Lxc6 gibt dir einen Doppelbauern [%cal Rb5c6]"]
 continuation = "11.0-0 Se7 12.a3 La5: Die Stellung ist ausgeglichen."
 
 [[variations]]
@@ -133,7 +133,7 @@ title = "9.Lxf6 Dxf6 10.Sd5 Dd8"
 intro = "Weiß tauscht auf f6 und springt nach d5. Deine Dame weicht zurück."
 [variations.summary]
 why = "Du hast das Läuferpaar, und der Sd5 lässt sich später tauschen."
-my_ideas = ["...0-0 verbindet die Türme [%cal Ge8g8]", "...Se7 will den Sd5 abtauschen [%cal Gc6e7]", "...a6 gibt dem Lc5 das Feld a7 [%cal Ga7a6]"]
+my_ideas = ["...0-0 bringt den König in Sicherheit [%cal Ge8g8]", "...Se7 will den Sd5 abtauschen [%cal Gc6e7]", "...a6 gibt dem Lc5 das Feld a7 [%cal Ga7a6]"]
 opponent_ideas = ["c3 bereitet d4 vor [%cal Rc2c3]", "g4 jagt deinen Lh5 [%cal Rg2g4]"]
 continuation = "11.c3 a6 12.Te1 0-0: Die Stellung ist ausgeglichen."
 
