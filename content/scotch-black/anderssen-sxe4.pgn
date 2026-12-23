@@ -13,7 +13,9 @@
 5. O-O { Weiß lässt d4 stehen und will mit Te1 drücken. [%cal Rf1e1] }
 5... Nxe4 { Du holst den e-Bauern und hast zwei Bauern mehr. [%cal Ge4f2] [%hint Ein weißer Bauer steht ohne Schutz.] }
 6. Re1 { Weiß fesselt den Se4 auf der e-Linie. Droht: Txe4+. [%cal Re1e4] }
+( 6. c3? { 6...d5! deckt den Springer und greift den Läufer an. Hol ihn mit 6.Te1 zurück. [%cal Rd7d5] } )
 6... d5 { Du deckst den Se4 und greifst den Lc4 an. [%cal Gd5c4,Gd5e4] [%hint Verbinde Deckung mit Angriff.] }
+( 6... f5? { 7.Lg5 entwickelt mit Angriff auf die Dame. Decke den Springer mit 6...d5 und greife den Läufer an. [%cal Rc1g5] } )
 7. Bxd5 { Weiß opfert den Läufer für die Fesselung. Droht: Lxe4. [%cal Rd5e4] }
 7... Qxd5 { Die Dame gewinnt den Läufer und deckt den Se4. [%cal Gd5e4] [%hint Schlag den Läufer mit der Dame.] }
 8. Nc3 { Weiß greift die Dame an, dein d4 ist gefesselt. Droht: Sxd5. [%cal Rc3d5] }
@@ -23,6 +25,7 @@
 9... Be6 { Der Läufer schützt deinen König auf der e-Linie. [%cal Ge8c8] [%hint Stell eine Figur zwischen Turm und König.] }
 10. Bg5 { Weiß verhindert deine lange Rochade. }
 10... Bd6 { Der Läufer deckt das Zentrum und zielt auf h2. [%cal Gd6h2] [%hint Entwickle mit Blick auf den Königsflügel.] }
+( 10... f6?? { 11.Sxf6+! gxf6 12.Txe6+ gewinnt mit Abzug weitere Figuren. Decke die e-Linie mit 10...Ld6. [%cal Re4f6] } )
 11. Nxd6+ { Weiß tauscht mit Schach. }
 11... cxd6 { Zurückschlagen beseitigt den Springer, der Schach gab. [%csl Yd6] [%hint Nimm den Störer mit einem Bauern.] }
 *

@@ -19,9 +19,10 @@
 8... Na5 { Dein Springer greift die Dame an und gewinnt Zeit. [%cal Ga5b3] [%hint Greif die Dame mit dem Springer an.] }
 9. Bxf6 { Weiß tauscht und greift deine Dame an. Droht: Lxe7. Aber auch die weiße Dame hängt. [%cal Rf6e7] }
 9... Nxb3 { Du nimmst die Dame. Weiß nimmt gleich deine. [%cal Gb3a1] [%hint Nimm die Dame.] }
+( 9... gxf6?? { 10.Dxd5 rettet die Dame und nimmt einen Bauern. Schlag sie mit 9...Sxb3. [%cal Rb3d5] } )
 10. Bxe7 { Weiß nimmt die Dame. Dein Springer frisst jetzt den Turm. Droht: Lxf8. [%cal Re7f8] }
 10... Nxa1 { Nicht zurücknehmen: Erst den Turm a1 holen! [%cal Gb3a1] [%hint Schlag mit dem Springer, bevor er verloren geht.] }
 ( 10... Bxe7? { Nach axb3 hat Weiß eine Figur mehr. } )
 11. Bxf8 { Weiß nimmt noch einen Läufer mit. }
 11... Rxf8 { Das Material ist ausgeglichen, der Turm f8 drückt auf f2. [%cal Gf8f2] [%hint Nimm den Läufer mit dem Turm zurück.] }
-*
+( 11... Nxc2+? { Weiß nimmt den Springer mit 13.Kxc2 zurück und hat ein besseres Endspiel. Hol zuerst den Läufer mit 11...Txf8. } ) *

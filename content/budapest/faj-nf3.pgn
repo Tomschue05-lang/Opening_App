@@ -13,8 +13,11 @@
 5... Nc6 { Dein Springer greift e5 an und deckt den Lb4. [%cal Gc6e5] [%hint Entwickle den Damenspringer zum Zentrum.] }
 6. a3 { Weiß fragt den Läufer. Droht: axb4. [%cal Ra3b4] }
 6... Nxd2 { Du tauschst den Springer. [%hint Biete den Tausch gleicher Figuren an.] }
+( 6... Ba5?? { 7.b4 fängt den Läufer ein. Du musst mit 6...Lxd2+ tauschen. [%cal Rb2b4] } )
+( 6... Bc5?? { 7.Sxe4 gewinnt den Springer. Tausch zuerst mit 6...Lxd2+. [%cal Rd2e4] } )
 7. Bxd2 { Weiß nimmt zurück und greift deinen Läufer an. Droht: axb4. [%cal Ra3b4] }
 7... Bxd2+ { Du tauschst den Läufer. [%hint Gleiche das Material wieder aus.] }
+( 7... Ba5?? { 8.b4 greift den Läufer an, und du verlierst Material. Tausch mit 7...Lxd2+. [%cal Rb2b4] } )
 8. Qxd2 { Weiß nimmt mit der Dame zurück. Dein Ziel ist jetzt der Bauer e5. }
 8... Qe7 { Die Dame greift e5 an. [%cal Ge7e5] [%hint Setz mit der Dame einen Bauern unter Druck.] }
 9. Qc3 { Weiß deckt e5 noch einmal. Hol ihn mit b6 und Lb7 in Ruhe nach. }

@@ -15,8 +15,10 @@
 6... Qd6 { Die Dame steht sicher und deckt d4. [%cal Gd6d4] [%hint Weiche mit der Dame aus und decke d4.] }
 7. O-O { Weiß ist sicher. Droht: Se4. [%cal Rd2e4] }
 7... Nf6 { Du entwickelst und bewachst e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+( 7... e5?? { 8.Sxe5! nimmt den Bauern: Schlägt deine Dame, kommt Te1. Entwickle mit 7...Sf6. [%cal Rf3e5] } )
 8. Nb3 { Weiß greift d4 an und holt den Bauern zurück. }
 8... Nc6 { Dein Springer deckt d4 noch einmal. [%hint Decke d4 mit dem Damenspringer.] }
+( 8... e5? { 9.Te1 greift e5 an, und die offene e-Linie zielt auf deinen König. Entwickle mit 8...Sc6. [%cal Rf1e1] } )
 9. Nbxd4 { Weiß hat den Bauern zurück und steht aktiv. }
 9... Nxd4 { Du tauschst, um die Stellung zu entspannen. [%hint Tausch die Springer.] }
 10. Nxd4 { Weiß nimmt zurück. Droht: Sb5. [%cal Rd4b5] }

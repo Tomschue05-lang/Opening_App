@@ -9,8 +9,12 @@
 3... d4 { Der Keil: d4 nimmt Weiß die Felder c3 und e3. [%cal Gd4c3,Gd4e3] [%hint Schlag nicht zurück, schieb deinen d-Bauern nach vorn.] }
 4. e3 { Der typische Fehler: Weiß will den Keil sofort loswerden. Droht: exd4. [%cal Re3d4] }
 4... Bb4+ { Schach! Der Läufer lockt eine Figur nach d2. [%cal Gb4e1] [%hint Gib Schach.] }
+( 4... dxe3? { 5.Dxd8+ nimmt dir die Rochade, und Weiß behält den Mehrbauern. Erst stört 4...Lb4+. [%cal Rd1d8] } )
+( 4... c5? { Weiß entwickelt mit 5.Sf3 und behält den Mehrbauern. Das Schach 4...Lb4+ stört ihn sofort. } )
 5. Bd2 { Weiß blockt und greift deinen Läufer an. Droht: Lxb4. [%cal Rd2b4] }
 5... dxe3 { Lass den Läufer hängen! Droht: ...exd2+. [%cal Ge3d2,Ge3f2] [%hint Lass b4 hängen und schlag zur Mitte.] }
+( 5... Bxd2+? { 6.Dxd2 entwickelt Weiß umsonst. Mit 5...dxe3 greifst du den Ld2 und f2 an. [%cal Rd1d2] } )
+( 5... Nc6? { Nach 6.Lxb4 Sxb4 7.exd4 hat Weiß d4 und zwei Mehrbauern. Schlag zuerst auf e3. } )
 6. Bxb4 { Weiß tappt in die berühmte Lasker-Falle. Der Läufer hängt nicht wirklich: Dein e-Bauer läuft durch. }
 6... exf2+ { Schach! Der König muss ziehen, denn Kxf2 verliert die Dame d1. [%cal Gf2e1] [%hint Schlag auf f2 mit Schach.] }
 7. Ke2 { Der einzige gute Zug: Nach Kxf2 ginge die Dame verloren, denn sie verliert ihre Deckung. }

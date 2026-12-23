@@ -9,6 +9,7 @@
 3... Ng4 { Der Springer greift e5 an und zielt auf f2. [%cal Gg4e5,Gg4f2] [%hint Weich mit dem Springer aus.] }
 4. Bf4 { Weiß deckt e5 mit dem Läufer. Droht: h3. [%cal Rh2h3] }
 4... Bb4+ { Schach! Blockt Weiß mit dem Springer auf d2, ist er gefesselt. [%cal Gb4d2] [%hint Schach mit dem Läufer gewinnt Zeit.] }
+( 4... Bc5? { Weiß deckt f2 mit 5.e3, und der Läufer steht im Leeren. Das Schach 4...Lb4+ gewinnt Zeit. } )
 5. Nd2 { Weiß blockt mit dem Springer. Droht: h3. [%cal Rh2h3] }
 5... d6 { Der d-Bauer öffnet die Linie. [%hint Greif den e-Bauern im Zentrum an.] }
 6. exd6 { Weiß nimmt den Bauern und greift c7 an. Droht: dxc7. [%cal Rd6c7] }
@@ -21,4 +22,4 @@
 9... cxd6 { Du nimmst zurück. Jetzt ist Material gleich. [%cal Gc7d6] [%hint Nimm mit dem Bauern.] }
 10. Ne4 { Weiß greift d6 an. Droht: Sxd6+. }
 10... O-O { Du bringst den König weg, d6 ist dann kein Schach mehr. [%cal Gg8h8] [%hint Sichere den König.] }
-*
+( 10... Bf5? { 11.Sxd6+ nimmt mit Schach und du verlierst die Rochade. Rochiere zuerst. [%cal Re4d6] } ) *

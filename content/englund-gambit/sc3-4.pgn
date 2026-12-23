@@ -13,6 +13,9 @@
 5... Nxf3+ { Tausch mit Schach, die Dame wird frei. [%hint Schlag auf f3 mit Schach.] }
 6. gxf3 { Weiß nimmt zurück, und deine Dame hängt weiter. Droht: Sxe7. [%cal Rd5e7] }
 6... Qd8 { Die Dame weicht aus und deckt c7. [%cal Gd8c7] [%hint Zieh die Dame zurück, decke c7.] }
+( 6... Qd6?? { 7.Lf4! gewinnt die Dame oder den Bauern c7 mit Schach. Geh mit 6...Dd8 zurück und decke c7. [%cal Rc1f4] } )
+( 6... Qe5?? { 7.Lf4! greift die Dame an, danach fällt c7 mit Schach. Geh mit 6...Dd8 zurück und decke c7. [%cal Rc1f4] } )
 7. Bf4 { Weiß greift c7 noch einmal an. Droht: Sxc7+. [%cal Rd5c7] }
 7... d6 { Dein Bauer öffnet den Läufer, dann jagt ...c6 den Sd5. [%cal Gc7c6] [%hint Öffne den Damenläufer.] }
-*
+( 7... c6?? { 8.Sc7+! gewinnt die Dame für zwei Figuren, denn c7 ist von Läufer und Springer angegriffen. Decke es mit 7...d6. [%cal Rd5c7] } )
+( 7... Bd6? { 8.Lxd6 cxd6 lässt dir einen schwachen Bauern, und Dd4 greift g7 an. Schließe die Diagonale mit 7...d6. [%cal Rf4d6] } ) *

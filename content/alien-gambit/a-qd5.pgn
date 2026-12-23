@@ -16,6 +16,8 @@
 7. Nf3 { Dein Springer kommt ins Spiel. Droht: Se5+ mit Schach. [%cal Gf3e5] [%hint Entwickle den zweiten Springer Richtung e5.] }
 7... Qd5 { Fehler! Die Dame steht vor dem eigenen König. [%cal Rd5d4] }
 8. Bc4 { Fesselung: Die Dame kann nicht weg, dahinter steht der König. [%cal Gc4f7] [%hint Fessle die Dame an den König.] }
+( 8. b3?? { Du deckst nichts Wichtiges und verpasst 8.Lc4!: Der Läufer fesselt die Dame an den König. } )
+( 8. Ne5+?? { Verpasst: 8.Lc4! fesselt die Dame an den König. Se5+ kommt erst danach. } )
 8... Kg8 { Der König geht zur Seite, die Dame bleibt angegriffen. }
 9. Bxd5+ { Schach und Damengewinn: Die Dame war an den König gefesselt. [%cal Gd5g8] [%hint Nimm die Dame.] }
 9... cxd5 { Schwarz bekommt für die Dame nur Läufer und Springer. Du stehst klar auf Gewinn. }

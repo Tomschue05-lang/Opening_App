@@ -8,6 +8,7 @@
 3. Nf3 { Weiß verhindert dein Schach auf h4. Droht: d4 mit Angriff auf f4. [%cal Rd2d4] }
 3... d5 { Der Gegenstoß greift e4 an und befreit den Lc8. [%cal Gd5e4] [%hint Kontere sofort in der Mitte.] }
 4. exd5 { Weiß tauscht. Du greifst d5 mit dem Springer an. }
+( 4. e5? { 4...g5 hält f4 fest, und Schwarz behält den Mehrbauern. Nimm mit 4.exd5. [%cal Rg7g5] } )
 4... Nf6 { Du entwickelst und nimmst den Bauern d5 ins Visier. [%cal Gf6d5] [%hint Bring eine Figur gegen den Vorposten-Bauern.] }
 5. Bc4 { Weiß deckt d5 und zielt Richtung f7. [%cal Rc4d5] }
 5... Nxd5 { Der Springer gewinnt den Bauern und steht mitten im Brett. [%cal Gd5f4] [%hint Schlag den Vorposten mit deiner Figur.] }
@@ -15,6 +16,7 @@
 6... Be7 { Du entwickelst ruhig und bereitest die Rochade vor. [%cal Ge8g8] [%hint Stell den Königsläufer bescheiden auf.] }
 7. d4 { Weiß greift f4 an. }
 7... c6 { Ein Bauer deckt nun d5 und sperrt b5. [%cal Gc6d5,Gc6b5] [%hint Festige den Springer mit einem Bauern.] }
+( 7... Ne3? { 8.Lxe3 fxe3 9.Se5 greift f7 an, bevor du rochiert hast. Decke den Sd5 mit 7...c6. [%cal Rc1e3] } )
 8. Nc3 { Weiß greift den Sd5 noch einmal an. }
 8... O-O { Erst den König sichern, dann die übrigen Figuren entwickeln. [%hint Verlass die offene Mitte mit dem König.] }
 *

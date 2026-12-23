@@ -24,6 +24,7 @@
 ( 10... O-O { Nach Txb7 kommt der Turm mit Tempo über b5 zurück. [%cal Rb7b5] } )
 11. Rxb7 { Weiß nimmt den Bauern trotzdem. }
 11... Bxf3 { Du zerstörst den Königsflügel von Weiß. [%cal Gg4f3] [%hint Tausche den Verteidiger von d4.] }
+( 11... cxd4? { 12.cxd4 stärkt die weiße Mitte, und der Turm geht nach c7. Tausch zuerst auf f3. [%cal Rc3d4] } )
 12. gxf3 { Weiß nimmt zurück und hat zerrissene Bauern. }
 12... Nc6 { Du entwickelst und greifst d4 an. [%cal Gc6d4,Gc5d4] [%hint Entwickle mit Angriff auf d4.] }
-*
+( 12... cxd4? { 13.cxd4 öffnet Weiß die c-Linie, und Tc7 kommt stark. Entwickle mit 12...Sc6. [%cal Rc3d4] } ) *

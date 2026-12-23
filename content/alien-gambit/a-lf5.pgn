@@ -20,11 +20,16 @@
 9. Ne5+ { Schach: Der König findet in der Mitte keine Ruhe. [%hint Spring mit Schach ins Zentrum.] }
 9... Ke8 { Der König geht zurück in die Mitte. Er bleibt dort gefangen, das ist dein Gegenwert. }
 10. g4 { Du jagst den Läufer weg von e6. [%cal Gg4f5] [%hint Greif den Läufer mit einem Bauern an.] }
+( 10. O-O? { Schwarz deckt mit 10...Sbd7 alles. Du musst mit 10.g4 den Läufer jagen, solange der König festsitzt. } )
 10... Bh7 { Der Läufer weicht aus und steht hinter h6 fast eingesperrt. }
 11. Bxe6 { Das ist der zweite Bauer für die Figur, und der König steckt in der Mitte. [%hint Nimm den Bauern, den der Läufer nicht mehr deckt.] }
 11... Nbd7 { Schwarz greift den Springer an. Droht: Sxe5. [%cal Rd7e5] }
 12. f4 { Du stützt e5 und machst Platz für die Rochade. [%cal Gf4f5] [%hint Stütz den Springer mit dem f-Bauern.] }
+( 12. Bf7+? { Das Schach vertreibt nur den König auf ein gutes Feld. Mit 12.f4 stützt du den Se5. } )
+( 12. g5? { 12...Sxe5 13.dxe5 Dxd1+ tauscht die Damen, und dir fehlt eine Figur. Erst 12.f4 stützt den Se5. [%cal Rd7e5] } )
 12... Qe7 { Schwarz greift deinen Läufer e6 an. Droht: Dxe6. [%cal Re7e6] }
 13. Bf7+ { Schach, der Läufer rettet sich mit Tempo. [%cal Gf7e8] [%hint Rette den Läufer mit Schach.] }
+( 13. f5? { 13...Sxe5 14.dxe5 Db4+ gewinnt Material mit Schach. Zieh den Läufer erst nach b3 zurück. [%cal Rd7e5] } )
+( 13. Bxd7+? { Der Tausch nimmt dir den besten Angreifer. Mit 13.Lb3 bleibt der Läufer auf der Diagonale. } )
 13... Kd8 { Der König weicht aus. Droht: Sxe5. [%cal Rd7e5] }
 *

@@ -12,10 +12,13 @@
 5. Nf3 { Weiß greift deinen Vorposten d4 an und deckt zugleich e5. }
 5... Nge7 { Die Route über g6. Sicherer als ...Le6 mit ...f6. [%cal Ge7g6] [%hint Entwickle den Königsspringer Richtung g6.] }
 ( 5... Be6?! { Spielbar, aber gegen b4 bekommst du zu wenig für den Bauern. } )
+( 5... Bc5? { 6.b4 vertreibt den Läufer mit Tempogewinn. Der Springer geht über e7 nach g6 und holt e5 zurück. [%cal Rb2b4] } )
 6. b4 { Weiß rollt am Damenflügel vor. Bald droht b5, das vertreibt deinen Sc6, den Wächter von d4. }
 6... Ng6 { Der Springer zielt auf e5: Dort stehen dann zwei Angreifer gegen einen Verteidiger. [%cal Gg6e5] [%hint Stell den Springer auf ein besseres Feld.] }
 7. e3 { Weiß will den lästigen Bauern d4 abtauschen. Lb2 wäre genauer, denn jetzt wird der Sf3 fesselbar. Droht: exd4. [%cal Re3d4] }
 7... Bg4 { Fesselung: Zieht der Sf3 weg, hängt die Dame auf d1. So verliert e5 seinen Verteidiger. [%cal Gg4d1] [%hint Entwickle den weißfeldrigen Läufer.] }
+( 7... Ngxe5? { Nach 8.Sxe5 Sxe5 9.Dxd4 ist dein starker Bauer d4 weg. Entwickle zuerst mit 7...Lg4. } )
+( 7... Ncxe5? { Nach 8.Sxe5 Sxe5 9.Dxd4 fällt dein wichtigster Bauer. Entwickle zuerst mit 7...Lg4. } )
 8. Be2 { Weiß löst die Fesselung, der Sf3 darf wieder ziehen. Droht: exd4. [%cal Re3d4] }
 8... dxe3 { Du öffnest die d-Linie. Droht: Dxd1+ und ...exf2+. [%cal Ge3f2,Gd8d1] [%hint Löse den Keil auf, deine Dame steht gegenüber der weißen.] }
-*
+( 8... Ngxe5?? { Nach 9.Sxe5 Sxe5 10.Lxg4 ist dein Läufer weg. Er war nur durch den Springer f3 abgeschirmt. } ) *

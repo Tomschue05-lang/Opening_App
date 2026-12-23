@@ -13,14 +13,18 @@
 5. d5 { Weiß jagt den Springer. Ignoriere es: Lc5 greift f2 an. Droht: dxc6. [%cal Rd5c6] }
 5... Bc5 { Du lässt den Springer stehen und zielst auf f2. [%cal Gc5f2] [%hint Antworte mit Gegenangriff statt Rückzug.] }
 ( 5... Ne7 )
+( 5... Na5?? { 6.b4 fängt deinen Springer am Rand. Kontere mit 5...Lc5 gegen f2. [%cal Rb2b4] } )
 6. dxc6 { Weiß nimmt die Figur. Du holst dir f2. Droht: Dd5. [%cal Rd1d5] }
 6... Bxf2+ { Das Zwischenschach lockt den König nach vorne. [%hint Gib vor dem Zurückschlagen noch ein Schach.] }
 7. Ke2 { Der König verliert die Rochade. Droht: Dd5. [%cal Rd1d5] }
 7... Bb6 { Der Läufer zieht sich zurück und bleibt aktiv. [%cal Gb6f2] [%hint Bring den angegriffenen Läufer in Sicherheit.] }
+( 7... dxc6? { 8.Dxd8+ Kxd8 tauscht die Damen, und dir fehlt der Angriff. Rette den Läufer mit 7...Lb6. [%cal Rd1d8] } )
 8. Qd5 { Weiß greift deinen Se4 an. Droht: Dxe4. [%cal Rd5e4] }
 8... Nf2 { Dein angegriffener Springer flieht nach vorn und attackiert Th1. [%cal Gf2h1] [%hint Spring in das weiße Lager hinein.] }
+( 8... Nf6?? { 9.Dxe5+ nimmt den Bauern mit Schach. Greif mit 8...Sf2! den Turm h1 an. [%cal Rd5e5] } )
 9. cxb7 { Weiß greift Lc8 und Ta8 an. Droht: bxa8=D. [%cal Rb7a8] }
 9... Bxb7 { Der Läufer schlägt und greift die Dame an. [%cal Gb7d5] [%hint Schlag zurück und gewinne dabei Zeit.] }
+( 9... Nxh1?? { 10.Dxe5+! gibt Schach, danach wird bxa8 zur Dame. Nimm zuerst mit 9...Lxb7. [%cal Rd5e5] } )
 10. Qxb7 { Weiß nimmt den Läufer, du nimmst den Turm. Deine Dame deckt den Ta8. [%cal Rb7a8] }
 10... Nxh1 { Du sammelst den Turm in der Ecke ein. [%hint Hol dir die große Beute.] }
 *

@@ -9,8 +9,12 @@
 3... d4 { Der Keil: d4 nimmt Weiß die Felder c3 und e3. [%cal Gd4c3,Gd4e3] [%hint Schlag nicht zurück, schieb deinen d-Bauern nach vorn.] }
 4. e3 { Der typische Fehler: Weiß will den Keil sofort loswerden. Droht: exd4. [%cal Re3d4] }
 4... Bb4+ { Schach! Der Läufer lockt eine Figur nach d2. [%cal Gb4e1] [%hint Gib Schach.] }
+( 4... dxe3? { 5.Dxd8+ nimmt dir die Rochade, und Weiß behält den Mehrbauern. Erst stört 4...Lb4+. [%cal Rd1d8] } )
+( 4... c5? { Weiß entwickelt mit 5.Sf3 und behält den Mehrbauern. Das Schach 4...Lb4+ stört ihn sofort. } )
 5. Bd2 { Weiß blockt und greift deinen Läufer an. Droht: Lxb4. [%cal Rd2b4] }
 5... dxe3 { Statt den Läufer zu retten, schlägst du auf e3. Dein Bauer greift Ld2 und f2 an. [%cal Ge3d2,Ge3f2] [%hint Lass b4 hängen und schlag zur Mitte.] }
+( 5... Bxd2+? { 6.Dxd2 entwickelt Weiß umsonst. Mit 5...dxe3 greifst du den Ld2 und f2 an. [%cal Rd1d2] } )
+( 5... Nc6? { Nach 6.Lxb4 Sxb4 7.exd4 hat Weiß d4 und zwei Mehrbauern. Schlag zuerst auf e3. } )
 6. fxe3 { Weiß fällt nicht sofort herein. Aber sein König steht jetzt offen. }
 6... Qh4+ { Schach auf der Diagonale, die der f-Bauer eben geöffnet hat. [%cal Gh4e1] [%hint Nutz die offene Diagonale zum König.] }
 7. g3 { Weiß blockt und greift die Dame an, lässt aber den Turm auf h1 ohne Schutz. Droht: gxh4. [%cal Rg3h4] }

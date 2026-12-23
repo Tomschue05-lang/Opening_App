@@ -13,6 +13,7 @@
 ( 2... Nd7 )
 ( 2... g6 )
 3. Nc3 { Weiß deckt e4. }
+( 3. e5? { 3...dxe5 4.dxe5 Dxd1+ nimmt dir die Rochade, und ...Sg4 greift e5 an. Decke e4 mit 3.Sc3. [%cal Rd6e5] } )
 3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] }
 ( 3... e5 )
 ( 3... Nbd7 )
@@ -45,4 +46,4 @@
 9... Qxd1+ { Damentausch. [%hint Tausch die Damen.] }
 10. Rxd1 { Weiß nimmt zurück und hat die d-Linie. Droht: exf6. [%cal Re5f6] }
 10... Nfd7 { Springer und Lg7 greifen jetzt gemeinsam e5 an, ...Lb7 folgt. [%cal Gd7e5,Gg7e5] [%hint Greif den Bauern e5 an.] }
-*
+( 10... Nh5?? { 11.g4 fängt den Springer am Rand. Geh mit 10...Sfd7 zurück und greif e5 an. [%cal Rg2g4] } ) *

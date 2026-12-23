@@ -9,12 +9,15 @@
 3... e4 { Gambit: Der Bauer vertreibt den Springer. [%cal Ge4f3] [%hint Vertreib den Springer mit dem Bauern.] }
 4. Qe2 { Die Dame fesselt e4 an deinen König. [%cal Re2e4] }
 4... Nf6 { Du deckst e4 und entwickelst. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+( 4... Qxd5? { 5.Sc3 greift die Dame an, danach fällt e4. Decke e4 mit 4...Sf6 und nimm d5 später. [%cal Rb1c3] } )
 5. d3 { Weiß öffnet die Linie gegen e4. }
 5... Qxd5 { Du holst den Bauern zurück. [%cal Gd8d5] [%hint Hol den Bauern mit der Dame zurück.] }
 6. Nbd2 { Weiß entwickelt und greift e4 an. }
 6... Nc6 { Entwickelt dich und drückt auf d4. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
+( 6... Bf5? { 7.dxe4 Lxe4 8.Sg5 greift den gefesselten Läufer an. Entwickle mit 6...Sc6. [%cal Rd3e4] } )
 7. dxe4 { Weiß öffnet die d-Linie. }
 7... Qe6 { Die Dame weicht aus, ohne Material zu verlieren. [%cal Gd5e6] [%hint Die Dame weicht ohne Verlust aus.] }
+( 7... Nxe4?? { 8.Dxe4+ nimmt den Springer, denn die Dame deckt ihn nur scheinbar. Zieh sie mit 7...Dh5 weg. [%cal Re2e4] } )
 8. Qe3 { Weiß will die Damen tauschen. }
 8... Ng4 { Der Springer jagt die Dame. [%cal Gf6g4] [%hint Der Springer jagt die Dame.] }
 9. Qc3 { Die Dame weicht aus. }
@@ -25,4 +28,4 @@
 11... Bb4 { Du jagst die Dame mit Entwicklung. Droht: Lxc3. [%cal Gb4c3] [%hint Greife die Dame an.] }
 12. Qb3 { Die Dame weicht aus. Deinen Lb4 deckt schon der Sc6. Droht: h3. [%cal Rh2h3] }
 12... a5 { Du deckst den Läufer und drohst, die Dame einzusperren. [%cal Ga5b4,Ga5a4] [%hint Decke den Läufer mit einem Bauern.] }
-*
+( 12... O-O-O? { 13.Lxf7 nimmt den Bauern und greift deine Dame an. Greif mit 12...a5 am Damenflügel an. [%cal Rc4f7] } ) *

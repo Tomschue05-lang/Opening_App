@@ -10,14 +10,19 @@
 4. Bd3 { Weiß greift den Se4 an. Droht: Lxe4. [%cal Rd3e4] }
 4... Nc6 { Du gibst die Figur vorerst und drückst auf d4. [%cal Gc6d4] [%hint Entwickle mit Angriff auf den Zentrumsbauern.] }
 ( 4... d5 )
+( 4... Nf6? { 5.dxe5 vertreibt deinen Springer und gewinnt den Bauern. Stütze ihn mit 4...d5. [%cal Rd4e5] } )
 5. Bxe4 { Weiß gewinnt scheinbar eine Figur. Droht: dxe5. [%cal Rd4e5] }
 5... d5 { Der d-Bauer greift den Läufer mit Tempo an. [%cal Gd5e4] [%hint Jage den Läufer, der deinen Springer nahm.] }
+( 5... exd4?? { Weiß behält eine Figur mehr. Hol sie mit 5...d5 zurück: Der Bauer greift den Le4 an. } )
+( 5... Nxd4?? { 6.Sxd4 nimmt zurück, und Weiß hat eine Figur mehr. Spiel 5...d5: Der Bauer greift den Le4 an. [%cal Rf3d4] } )
 6. Bg5 { Zwischenzug: Weiß greift die Dame an. Droht: Lxd8. [%cal Rg5d8] }
 6... Qd7 { Die Dame weicht dem Angriff des Lg5 aus. [%cal Gd7d5] [%hint Bring die Dame weg und decke d5.] }
+( 6... dxe4?? { 7.Lxd8 gewinnt deine Dame für zwei Figuren. Zieh sie zuerst mit 6...Dd7 aus der Fesselung. [%cal Rg5d8] } )
 7. Bd3 { Der Läufer weicht aus. Droht: dxe5. [%cal Rd4e5] }
 7... e4 { Die Bauerngabel trifft Ld3 und Sf3. [%cal Ge4d3,Ge4f3] [%hint Greif zwei weiße Figuren auf einmal an.] }
+( 7... exd4?? { 8.0-0 bringt den Turm nach e1, und deine Figuren sind nicht im Spiel. Mit 7...e4 gabelst du Läufer und Springer. [%cal Re1g1] } )
 8. O-O { Weiß rochiert und gibt die Figur zurück. Droht: Te1. [%cal Rf1e1] }
 8... exd3 { Du holst die Figur zurück und hast Ausgleich. [%cal Gd3c2] [%hint Nimm die Figur, die der Bauer bedroht.] }
 9. Qxd3 { Weiß nimmt zurück. }
 9... Be7 { Der Läufer entwickelt und befragt den Lg5. [%cal Ge7g5] [%hint Entwickle und greif den weißen Läufer an.] }
-*
+( 9... Nb4?? { 10.Te1+ Le7 11.Txe7+ nutzt den König in der Mitte. Decke mit 9...Le7 die e-Linie. [%cal Rf1e1] } ) *

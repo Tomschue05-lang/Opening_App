@@ -16,10 +16,15 @@
 7. exd5 { Du nimmst und hältst den Bauern. [%cal Gd2d4] [%hint Nimm auf d5.] }
 7... Bd6 { Schwarz greift den Se5 an. Droht: Lxe5. [%cal Rd6e5] }
 8. d4 { Dein Bauer stützt den Se5. [%cal Gd4e5] [%hint Stütze den Springer.] }
+( 8. Nd3?? { 8...0-0 bringt den König in Sicherheit, und f4 bleibt gedeckt. Mit 8.d4 stützt du den Se5. [%cal Re8g8] } )
+( 8. Qe2? { 8...0-0 bringt den schwarzen König in Sicherheit, dann fällt h4. Mit 8.d4 öffnest du dem Lc1 den Weg nach f4. [%cal Re8g8] } )
 8... Nh5 { Schwarz deckt f4 und plant Sg3. Droht: 0-0. }
 9. O-O { Opfere den h-Bauern, die f-Linie öffnet sich. [%cal Gf1f4] [%hint Rochiere.] }
+( 9. Nxg4? { 9...Sg3! greift den Turm h1 an, und die Dame nimmt h4. Rochiere zuerst. [%cal Rh5g3] } )
+( 9. Qe2?? { 9...Sg3! greift Dame und Turm zugleich an. Rochiere zuerst. [%cal Rh5g3] } )
 9... Qxh4 { Schwarz nimmt den Bauern und droht am Königsflügel. Droht: Sg3. [%cal Rh5g3] }
 10. Qe1 { Biete den Damentausch an. [%cal Ge1h4] [%hint Stell die Dame gegen die schwarze Dame.] }
+( 10. Bxf4?? { 10...g3! droht Matt auf h2, und der Lf4 hängt. Tausch mit 10.De1 die Damen an. [%cal Rg4g3] } )
 10... Qxe1 { Schwarz tauscht die Damen. Droht: Dxf1+. [%cal Re1f1] }
 11. Rxe1 { Du nimmst zurück. Jetzt droht dein Se5 mit Abzug. Droht: Sg6+. [%cal Ge5g6] [%hint Nimm mit dem Turm zurück.] }
 11... O-O { Schwarz bringt den König aus dem Abzugsschach. }

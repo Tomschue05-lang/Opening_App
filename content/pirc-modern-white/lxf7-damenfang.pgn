@@ -10,10 +10,11 @@
 4. Bc4 { Dein Läufer zielt direkt auf den schwachen Punkt f7. [%cal Gc4f7] [%hint Der Läufer soll den schwächsten Punkt ansehen.] }
 ( 4. Nc3 )
 4... Nd7 { Grober Fehler: f7 schützt nur der König. [%csl Yf7] }
+( 4... Bg4? { 5.Lxf7+! Kxf7 6.Sg5+ und 7.Dxg4 gewinnt einen Bauern und öffnet deinen König. Spiel zuerst 4...Sf6. [%cal Rc4f7] } )
 5. Bxf7+ { Läuferopfer: Der König nimmt, dann folgt Sg5+. [%cal Gf3g5] [%hint Schau genau, was nur der König deckt.] }
 ( 5. O-O? { Damit verpasst du das Opfer, dein großer Vorteil ist weg. } )
 5... Kxf7 { Schwarz nimmt an, dein Springer jagt gleich König und Dame. }
 6. Ng5+ { Schach, und der Springer strebt weiter nach e6. [%cal Gg5e6] [%hint Setz mit dem Springer Schach.] }
 6... Ke8 { Der König geht zurück, aber e6 ist frei für dich. Droht: Sb6. [%cal Rd7b6] }
 7. Ne6 { Die Dame hat kein Feld mehr. [%cal Ge6d8] [%hint Fang die Dame mit dem Springer.] }
-*
+( 7. Qf3?? { 7...Sdf6 deckt alles, und der Angriff ist vorbei. Stark ist 7.Se6!, das fängt die Dame. [%cal Rd7f6] } ) *

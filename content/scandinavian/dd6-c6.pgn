@@ -9,14 +9,18 @@
 3... Qd6 { Die Dame weicht dem Springer aus und behält d4 im Blick. [%hint Aktiviere die Dame, ohne sie zu gefährden.] }
 4. d4 { Weiß nimmt die Mitte. }
 4... Nf6 { Du entwickelst und kontrollierst d5. [%cal Gf6d5] [%hint Bring den Königsspringer ins Spiel.] }
+( 4... Nc6? { 5.Sb5! greift die Dame an, danach kommt Lf4 gegen c7. Entwickle mit 4...Sf6. [%cal Rc3b5] } )
 5. Nf3 { Weiß entwickelt. }
 5... c6 { Dein Bauer stützt d5 und macht Platz für die Dame. [%cal Gc6d5] [%hint Stütze das Zentrum und gib der Dame Raum.] }
 6. Ne5 { Weiß besetzt e5. Mit Sbd7 fragst du den Springer. }
 6... Nbd7 { Tausch den Eindringling. [%cal Gd7e5] [%hint Greif den Springer e5 an.] }
 7. Nc4 { Der Springer jagt deine Dame. Droht: Sxd6+. [%cal Rc4d6] }
 7... Qc7 { Dame weicht aus. [%hint Bring die Dame auf ein sicheres Feld.] }
+( 7... Qb4?? { 8.a3! fängt deine Dame ein: Sie muss sich gegen den Sc3 tauschen. Geh mit 7...Dc7 zurück. [%cal Ra2a3] } )
 8. Qf3 { Weiß bereitet Lf4 vor. Droht: Lf4. [%cal Rc1f4] }
 8... Nb6 { Der Springer greift Sc4 an. [%hint Spring nach b6.] }
+( 8... e5? { 9.dxe5 nimmt den Bauern, und der Springer f6 hängt danach. Frag den Sc4 mit 8...Sb6. [%cal Rd4e5] } )
+( 8... b5?? { 9.Lf4! greift die Dame an, und der Sc4 springt nach a5. Frag ihn mit 8...Sb6. [%cal Rc1f4] } )
 9. Bf4 { Weiß greift die Dame an. Droht: Lxc7. [%cal Rf4c7] }
 9... Qd7 { Stell die Dame in Sicherheit. [%hint Aktiviere die Dame, ohne sie zu gefährden.] }
 10. Nxb6 { Weiß tauscht. Droht: Sxa8. [%cal Rb6a8] }

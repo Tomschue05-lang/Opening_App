@@ -15,10 +15,14 @@
 6. Bc4 { Der Läufer zieht sich zurück, du hast einen Bauern mehr. [%hint Zieh den Läufer nach c4 zurück.] }
 6... Qe8 { Schwarz will die Dame nach g6 oder h5 bringen. }
 7. c3 { Dein Bauer nimmt dem Springer d4, bereitet d4 vor. [%cal Gc3d4] [%hint Nimm dem Springer das Feld d4.] }
+( 7. Nf7? { 7...Tf8 zieht den Turm weg, und dein Springer ist in Gefahr. Spiel 7.c3 und dann d4. [%cal Rh8f8] } )
+( 7. Bf7? { Der Läufer sperrt sich selbst ein. Spiel 7.c3 und dann d4. } )
 7... d6 { Schwarz stützt e5 und öffnet dem Lc8 den Weg. }
 8. d3 { Solide, e4 gedeckt. [%hint Decke e4.] }
+( 8. Nf7? { 8...Tf8 zieht den Turm weg, und dein Springer ist in Gefahr. Rochiere, du hast schon einen Bauern mehr. [%cal Rh8f8] } )
 8... h6 { Schwarz fragt den Springer. Droht: hxg5. [%cal Rh6g5] }
 9. Nf3 { Der h-Bauer greift ihn an, also zurück. [%cal Rh6g5] [%hint Zieh den Springer zurück.] }
+( 9. Nf7?? { 9...Tf8 zieht den Turm weg, und dein Springer ist gefangen. Geh mit 9.Sf3 zurück. [%cal Rh8f8] } )
 9... Rf8 { Schwarz nutzt die offene f-Linie. }
 10. O-O { Ein Bauer mehr, der schwarze König steht in der Mitte. [%hint Rochiere.] }
 *

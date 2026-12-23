@@ -11,10 +11,12 @@
 ( 4. e4 )
 4... f4 { Ein Fehler, denn die Diagonale nach h5 bleibt offen. [%cal Rf4g3] }
 5. e3 { Droht Dh5 matt, sogar wenn Schwarz auf g3 schlägt. [%cal Gd1h5] [%hint Öffne den Weg für deine Dame.] }
+( 5. Bxf4?? { 5...gxf4 nimmt den Läufer. Stark ist 5.e3!, denn dann droht Dh5 matt. [%cal Rg5f4] } )
+( 5. Qd3?? { 5...Lg7 schafft dem König Luft, danach fällt dein Läufer. Stark ist 5.e3!, dann droht Dh5 matt. [%cal Rf8g7] } )
 5... h5 { Schwarz will den Läufer nehmen, deckt aber h5 nicht genug. Droht: fxg3. [%cal Rf4g3] }
 6. Bd3 { Jetzt droht Lg6 matt auf der anderen Diagonale. [%cal Gd3g6] [%hint Ziele mit dem Königsläufer auf g6.] }
 6... Rh6 { Schwarz deckt g6 gegen das Matt, doch der Turm lässt sich weglocken. [%cal Rh6g6] }
 7. Qxh5+ { Das Damenopfer lockt den Turm weg von g6. [%cal Gh5e8] [%hint Gib deine stärkste Figur mit Schach.] }
 7... Rxh5 { Schwarz nimmt die Dame, doch jetzt ist g6 frei für das Matt. [%cal Gd3g6] }
 8. Bg6# { Matt, der Läufer g6 ist nicht zu schlagen. [%cal Gg6e8] [%hint Setz jetzt mit dem Läufer matt.] }
-*
+( 8. exf4?? { Du verpasst das Matt: 8.Lg6! ist sofort zu Ende. } ) *

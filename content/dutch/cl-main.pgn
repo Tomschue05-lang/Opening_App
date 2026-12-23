@@ -19,8 +19,11 @@
 8... Qh5 { Deine Dame drückt auf f3 und e2. [%cal Gh5f3] [%hint Die Dame übt Druck am Königsflügel aus.] }
 9. e4 { Weiß öffnet die Mitte. Droht: exf5. [%cal Re4f5] }
 9... fxe4 { Du nimmst, sonst greift Weiß f5 und e6 an. [%cal Gf6e4] [%hint Nimm den Bauern in der Mitte.] }
+( 9... Ng4? { 10.h3 schickt den Springer an den Rand, danach fällt f5. Tausch zuerst auf e4. [%cal Rh2h3] } )
 10. Nxe4 { Weiß nimmt zurück und macht dem Turm die e-Linie frei. Droht: Sxf6+. [%cal Re4f6] }
 10... Nxe4 { Du tauschst, das nimmt dem Angriff die Kraft. [%hint Tausche die Figur im Zentrum.] }
+( 10... Ng4? { 11.h3 schickt den Springer an den Rand, und Weiß beherrscht e4. Entwickle mit 10...Sc6. [%cal Rh2h3] } )
 11. Rxe4 { Weiß drückt auf der e-Linie gegen e6. Mit Sc6 und e5 löst du das. [%cal Re4e6] }
 11... Nc6 { Dein Springer kommt mit Druck auf d4 ins Spiel. [%cal Gc6d4] [%hint Entwickle den Springer mit Druck auf d4.] }
-*
+( 11... e5? { 12.dxe5 nimmt den Bauern, denn du bist noch nicht entwickelt. Bring erst mit 11...Sc6 den Springer. [%cal Rd4e5] } )
+( 11... d5? { 12.cxd5 öffnet die Linien gegen deine schwachen Bauern. Entwickle mit 11...Sc6. [%cal Rc4d5] } ) *

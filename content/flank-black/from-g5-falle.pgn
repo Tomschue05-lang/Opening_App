@@ -8,8 +8,11 @@
 3. exd6 { Weiß nimmt weiter. Dein Läufer kommt mit Tempo nach d6. Droht: dxc7. [%cal Rd6c7] }
 3... Bxd6 { Der Läufer zielt auf h2, ...Dh4+ wird sehr gefährlich. [%cal Gd6h2,Gd8h4] [%hint Nimm zurück und richte den Blick auf h2.] }
 4. Nf3 { Weiß deckt h2 und h4 gegen deine Dame. [%cal Rf3h4,Rf3h2] }
+( 4. e4?? { 4...Dh4+ 5.Ke2 Dxe4+ bringt deinen König in große Not. Decke h4 zuerst mit 4.Sf3. [%cal Rd8h4] } )
 4... g5 { ...g4 soll den Sf3 verjagen. [%cal Gg5g4] [%hint Greif den Verteidiger mit einem Flankenbauern an.] }
 ( 4... Bg4 )
 5. h3 { Weiß stoppt ...g4, öffnet aber das Feld g3. [%csl Yg3] }
+( 5. e4? { 5...g4 6.d4 gxf3 gewinnt deinen Springer. Mit 5.d4 hat er das Feld e5 oder g5. [%cal Rg5g4] } )
+( 5. e3? { 5...g4 vertreibt den Springer, und ...Dh4+ kommt mit Angriff. Mit 5.d4 darf er nach e5. [%cal Rg5g4] } )
 5... Bg3# { Matt: Die Schräge nach e1 war offen. [%cal Gg3e1] [%hint Der weiße König steht ganz schutzlos.] }
 *

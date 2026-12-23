@@ -6,6 +6,7 @@
 2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
 2... Bc5 { Abgelehnt: Der Läufer verhindert die kurze Rochade. [%cal Rc5g1] }
 3. Nf3 { Nimm nie sofort auf e5, dann käme Dh4+. Droht: fxe5. [%cal Gf4e5] [%hint Entwickle den Königsspringer.] }
+( 3. fxe5?? { 3...Dh4+! 4.g3 Dxe4+ gewinnt den Turm h1. Spiel zuerst 3.Sf3. [%cal Rd8h4] } )
 3... d6 { Schwarz stützt e5 und den Lc5. }
 4. c3 { Dein Bauer bereitet d4 vor. [%cal Gc3d4] [%hint Bereite d4 mit einem Bauern vor.] }
 4... Nf6 { Schwarz greift e4 an. }
@@ -14,8 +15,10 @@
 6. cxd4 { Großes Zentrum. [%csl Gd4,Ge4] [%hint Nimm mit dem Bauern zurück.] }
 6... Bb4+ { Schwarz rettet den Läufer mit Schach. }
 7. Bd2 { Du blockst und greifst den Läufer an. Droht: Lxb4. [%cal Gd2b4] [%hint Blocke das Schach mit dem Läufer.] }
+( 7. Nc3? { 7...Sxe4! gewinnt den Bauern, denn der Sc3 ist gefesselt. Spiel 7.Ld2. [%cal Rf6e4] } )
 7... Bxd2+ { Schwarz tauscht die Läufer. }
 8. Nbxd2 { Du nimmst zurück und deckst e4. [%cal Gd2e4] [%hint Nimm mit dem Springer zurück.] }
+( 8. Qxd2? { 8...Sxe4 nimmt den Bauern und greift deine Dame an. Nimm mit dem Springer zurück, er deckt e4. [%cal Rf6e4] } )
 8... O-O { Schwarz ist sicher. }
 9. Bd3 { Starkes Zentrum, dann e5 oder 0-0. [%cal Ge4e5] [%hint Entwickle den Königsläufer.] }
-*
+( 9. Bc4? { 9...d5! greift Läufer und Mitte mit Tempo an. Von d3 aus deckt der Läufer e4 und bleibt sicher. [%cal Rd6d5] } ) *

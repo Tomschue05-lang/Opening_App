@@ -10,11 +10,13 @@
 4. f3 { Dein Bauer vertreibt den Springer. [%cal Gf3e4] [%hint Greife den Springer mit einem Bauern an.] }
 4... Qa5+ { Schwarz gibt Schach und rettet so den Se4. }
 5. c3 { Dein Bauer deckt den Schach und stärkt d4. [%cal Gc3d4] [%hint Blockiere mit dem c-Bauern.] }
+( 5. Bd2? { 5...Sxd2 6.Dxd2 Dxd2+ tauscht deinen Läufer, und dein Zentrum fällt. Mit 5.c3 muss der Springer weichen. [%cal Re4d2] } )
 5... Nf6 { Der Springer geht zurück. Droht: cxd4. [%cal Rc5d4] }
 6. d5 { Raumgewinn, Schwarz wird gedrückt. [%cal Gd4d5] [%hint Stoße im Zentrum vor.] }
 6... Qb6 { Schwarz greift b2 an. Droht: Dxb2. [%cal Rb6b2] }
 7. Bc1 { Der Läufer deckt b2. Du verlierst ein Tempo, aber die Mitte gehört dir. [%cal Gc1b2] [%hint Der Bauer b2 hängt.] }
-( 7. Nd2 { Entwickelt, lässt aber b2 hängen. [%cal Rb6b2] } )
+( 7. Nd2? { 7...Sxd5 nimmt den Bauern d5. Decke b2 mit 7.b3 oder 7.Lc1. [%cal Rf6d5] } )
+( 7. Qc2? { 7...Sxd5 nimmt den Bauern, denn deine Dame deckt ihn nicht mehr. Decke b2 mit 7.b3. [%cal Rf6d5] } )
 7... e6 { Schwarz greift d5 an. Droht: exd5. [%cal Re6d5] }
 8. e4 { Du stützt d5 und baust die große Mitte. [%cal Ge4d5] [%hint Stütze d5 mit dem Bauern.] }
 8... exd5 { Schwarz tauscht. }

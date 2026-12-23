@@ -5,6 +5,7 @@
 1... f5 { Du kontrollierst e4 und willst später am Königsflügel angreifen. [%cal Gf5e4] [%hint Kontrolliere e4 mit dem Flügelbauern.] }
 2. e4 { Das Staunton-Gambit: Weiß opfert einen Bauern für schnelle Entwicklung. Droht: exf5. [%cal Re4f5] }
 2... fxe4 { Nimm das Gambit an. [%hint Nimm den Bauern in der Mitte.] }
+( 2... e6? { 3.exf5 exf5 lässt dir einen schwachen Bauern und die offene e-Linie. Nimm mit 2...fxe4. [%cal Re4f5] } )
 3. Nc3 { Weiß greift e4 an, statt sofort zu nehmen. Droht: Sxe4. [%cal Rc3e4] }
 3... Nf6 { Du deckst e4 und entwickelst. [%cal Gf6e4] [%hint Entwickle den Springer, er deckt e4.] }
 4. Bg5 { Weiß will deinen Wächter von e4 beseitigen. }
@@ -17,4 +18,4 @@
 7... exf6 { Du nimmst zurück und öffnest dem Lf8 den Weg. [%hint Schlag mit dem Bauern zum Zentrum hin.] }
 8. Qxe4+ { Weiß holt den Bauern mit Schach zurück. Du blockst und bietest den Damentausch an. }
 8... Qe7 { Du blockst und bietest den Damentausch an. Das Material ist gleich, und du hast das Läuferpaar. [%hint Blockiere das Schach mit der Dame.] }
-*
+( 8... Ne5?? { 9.f4 vertreibt den gefesselten Springer oder gewinnt ihn. Tausch mit 8...De7 die Damen. [%cal Rf2f4] } ) *

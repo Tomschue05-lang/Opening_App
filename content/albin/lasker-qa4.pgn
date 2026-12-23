@@ -9,8 +9,12 @@
 3... d4 { Der Keil: d4 nimmt Weiß die Felder c3 und e3. [%cal Gd4c3,Gd4e3] [%hint Schlag nicht zurück, schieb deinen d-Bauern nach vorn.] }
 4. e3 { Der typische Fehler: Weiß will den Keil sofort loswerden. Droht: exd4. [%cal Re3d4] }
 4... Bb4+ { Schach! Der Läufer lockt eine Figur nach d2. [%cal Gb4e1] [%hint Gib Schach.] }
+( 4... dxe3? { 5.Dxd8+ nimmt dir die Rochade, und Weiß behält den Mehrbauern. Erst stört 4...Lb4+. [%cal Rd1d8] } )
+( 4... c5? { Weiß entwickelt mit 5.Sf3 und behält den Mehrbauern. Das Schach 4...Lb4+ stört ihn sofort. } )
 5. Bd2 { Weiß blockt und greift deinen Läufer an. Droht: Lxb4. [%cal Rd2b4] }
 5... dxe3 { Statt den Läufer zu retten, schlägst du auf e3. Dein Bauer greift Ld2 und f2 an. [%cal Ge3d2,Ge3f2] [%hint Lass b4 hängen und schlag zur Mitte.] }
+( 5... Bxd2+? { 6.Dxd2 entwickelt Weiß umsonst. Mit 5...dxe3 greifst du den Ld2 und f2 an. [%cal Rd1d2] } )
+( 5... Nc6? { Nach 6.Lxb4 Sxb4 7.exd4 hat Weiß d4 und zwei Mehrbauern. Schlag zuerst auf e3. } )
 6. Qa4+ { Weiß gibt Schach und greift zugleich den Lb4 an. Das wirkt stark, scheitert aber an Sc6. [%cal Ra4b4] }
 6... Nc6 { Du blockst mit Entwicklung. Der Sc6 deckt b4, und ...exd2+ droht weiter. [%cal Gc6b4,Ge3d2] [%hint Block so, dass b4 gedeckt ist.] }
 7. Bxb4 { Weiß gewinnt eine Figur, aber dein e-Bauer ist jetzt brandgefährlich. }
@@ -21,6 +25,7 @@
 9... Qd4+ { Schach, und von d4 schaust du auf b2 und a1. [%cal Gd4f2,Gd4b2] [%hint Schach vom Zentrum aus.] }
 10. Kg2 { Der König weicht aus, aber b2 bleibt ungedeckt. }
 10... Qxb2+ { Schach und Bauer: Danach hängt der Turm a1. [%cal Gb2a1] [%hint Sammle mit Schach ein.] }
+( 10... Qe4+?? { Dieses Schach hilft Weiß: 11.Sf3 deckt und entwickelt. Nimm 10...Dxb2+, das greift auch den Ta1 an. } )
 11. Be2 { Weiß blockt das Schach. Der Turm a1 ist trotzdem verloren. }
 11... Qxa1 { Turm gewonnen. Weiß hat noch Tricks mit Sc3 und Sd5: Hol die Dame mit ...Db2 zurück. [%cal Ga1b2] [%hint Nimm den Turm.] }
 *

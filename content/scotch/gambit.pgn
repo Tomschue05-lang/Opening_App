@@ -11,13 +11,16 @@
 4... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
 5. e5 { Der Bauer vertreibt den Sf6 und gewinnt Tempo. [%cal Ge4e5,Ge5f6] [%hint Vertreib den Springer mit einem Bauern.] }
 5... d5 { Der Gegenschlag: Schwarz greift den Läufer an. Droht: dxc4. [%cal Rd5c4] }
+( 5... Qe7? { 6.0-0 macht die Fesselung wertlos, und dein Läufer f8 ist eingesperrt. Kontere mit 5...d5. [%cal Re1g1] } )
 6. Bb5 { Der Läufer fesselt den Sc6 und bleibt aktiv. [%cal Gc4b5] [%hint Setz den Springer mit dem Läufer unter Druck.] }
+( 6. exf6? { 6...dxc4 nimmt den Läufer, und Schwarz steht besser. Zieh ihn mit 6.Lb5 weg und halte den Druck. [%cal Rd5c4] } )
 6... Ne4 { Der Springer weicht aus. Droht: Lc5. [%cal Rf8c5] }
 7. Nxd4 { Du holst den Bauern zurück und bekommst Zentrum. [%cal Gf3d4] [%hint Hol den Bauern zurück.] }
 7... Bd7 { Schwarz löst die Fesselung. Droht: Sxd4. [%cal Rc6d4] }
 8. Bxc6 { Der Läufer tauscht den Springer und stört die Bauern. [%cal Gb5c6] [%hint Tausche gegen den Springer.] }
 8... bxc6 { Schwarz nimmt zurück und stützt d5. }
 9. O-O { Rochiere, die e-Linie bleibt offen. [%hint Bring den König in Sicherheit.] }
+( 9. f3?? { 9...Dh4+ 10.g3 Sxg3! nutzt den offenen König. Rochiere zuerst. [%cal Rd8h4] } )
 9... Bc5 { Schwarz greift den Sd4 an. }
 10. f3 { Der Bauer vertreibt den Se4. [%cal Gf2f3,Gf3e4] [%hint Vertreib den Springer mit einem Bauern.] }
 10... Ng5 { Der Springer weicht deinem f-Bauern aus. }

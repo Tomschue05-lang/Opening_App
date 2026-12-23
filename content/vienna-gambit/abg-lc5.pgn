@@ -6,11 +6,13 @@
 2... Nf6 { Schwarz greift e4 an, dein Sc3 deckt. }
 3. f4 { Das Wiener Gambit: Du greifst e5 an. Droht: fxe5. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
 3... Bc5 { Sieht aktiv aus, verliert aber eine Figur. }
+( 3... Nc6? { 4.fxe5 Sxe5 5.d4 jagt deinen Springer, und Weiß bekommt die Mitte. Kontere mit 3...d5. [%cal Rf4e5] } )
 4. fxe5 { Der Sf6 ist angegriffen. [%cal Ge5f6] [%hint Schlag auf e5.] }
 4... Nxe4 { Schwarz nimmt den Bauern und hofft auf Dh4+. Droht: Dh4+. [%cal Rd8h4] }
 5. Nxe4 { Einfach nehmen: Nach ...Dh4+ deckt der Springer von g3. [%cal Ge4g3] [%hint Schlag den Springer.] }
 5... Qh4+ { Schwarz will den Springer zurückholen. }
 6. Ng3 { Blocken. Der Lc5 nimmt nur noch einen Springer. [%hint Blocke das Schach mit dem Springer.] }
+( 6. g3?? { 6...Dxe4+ nimmt den Springer mit Schach, danach fällt der Turm h1. Geh mit 6.Sg3 zurück. [%cal Rh4e4] } )
 6... Bxg1 { Schwarz tauscht, hat aber eine Figur weniger. }
 7. Rxg1 { Du hast eine Figur mehr. [%hint Nimm den Läufer mit dem Turm.] }
 *

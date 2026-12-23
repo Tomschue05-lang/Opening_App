@@ -9,6 +9,7 @@
 3... d6 { Dein Bauer vertreibt den Springer, wie immer. [%hint Vertreib den Springer, bevor du e4 holst.] }
 4. Nf3 { Der Springer geht zurück. Jetzt hängt e4. }
 4... Nxe4 { Erst jetzt holst du den Bauern zurück. [%hint Hol den Bauern zurück.] }
+( 4... Bg4? { 5.h3 fragt den Läufer, und du hast einen Bauern weniger. Hol ihn mit 4...Sxe4 zurück. [%cal Rh2h3] } )
 5. c4 { Weiß bremst d5. }
 5... Be7 { Der Läufer stützt den Springer und entwickelt. [%cal Gf8e7] [%hint Stütze den Springer und entwickle.] }
 6. d4 { Weiß nimmt die Mitte. }
@@ -19,6 +20,9 @@
 8... Bxg5 { Läufer schlägt zurück. [%hint Schlag mit dem Läufer zurück.] }
 9. Qh5 { Doppelangriff auf h7 und g5. Droht: Dxh7#. [%cal Rh5h7] }
 9... Re8+ { Schach auf der offenen e-Linie. [%cal Gf8e8] [%hint Gib Schach auf der e-Linie.] }
+( 9... g6?? { 10.Dxg5 gewinnt den Läufer. Gib zuerst mit 9...Te8+ Schach. [%cal Rh5g5] } )
+( 9... Bxc1?? { 10.Dxh7 ist matt! Gib zuerst mit 9...Te8+ Schach, dann hat dein König f8. [%cal Rh5h7] } )
 10. Kd1 { Der König weicht aus. Jetzt musst du h7 decken. Droht: Dxh7+. [%cal Rh5h7] }
 10... h6 { Du deckst Läufer und h7 mit einem Zug. Droht: Lxc1. [%cal Gh6g5] [%hint Ein ruhiger Zug mit dem h-Bauern hilft hier.] }
-*
+( 10... g6?? { 11.Dxg5 gewinnt den Läufer. Tausch ihn mit 10...Lxc1 gegen den Läufer c1. [%cal Rh5g5] } )
+( 10... Bh6? { 11.Lxh6 gxh6 12.Dxh6 reißt deine Königsstellung auf. Tausch selbst mit 10...Lxc1. [%cal Rc1h6] } ) *

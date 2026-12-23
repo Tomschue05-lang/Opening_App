@@ -12,6 +12,7 @@
 4. Bf4 { Der Läufer deckt e5 und kommt vor e3 heraus. [%cal Gf4e5] [%hint Deck den Mehrbauern mit einer Figur.] }
 ( 4. Nf3 )
 4... Bb4+ { Schwarz gibt zuerst Schach und will deine Bauern verdoppeln. [%cal Rb4e1] }
+( 4... Bc5? { Weiß deckt f2 mit 5.e3, und der Läufer steht im Leeren. Das Schach 4...Lb4+ gewinnt Zeit. } )
 5. Nc3 { Der Springer blockt das Schach und blickt nach d5. [%cal Gc3d5] [%hint Blocke das Schach mit einer Leichtfigur.] }
 5... Nc6 { Der Springer ist der zweite Angreifer auf e5. }
 6. Nf3 { Zwei Figuren halten jetzt e5. [%cal Gf3e5,Gf4e5] [%hint Deck den Bauern ein zweites Mal.] }
@@ -20,6 +21,7 @@
 7... Bxc3+ { Schwarz gibt dir Doppelbauern, damit c4 schwach wird. }
 8. bxc3 { Der Doppelbauer stört kaum, die b-Linie ist halboffen. [%cal Ga1b1] [%hint Schlag mit dem Bauern zurück.] }
 8... f6 { Schwarz öffnet die Mitte, statt den Bauern zurückzuholen. Droht: fxe5. [%cal Rf6e5] }
+( 8... O-O? { 9.h3 Sh6 10.g4 sperrt den Springer am Rand ein. Mit 8...f6 öffnest du dir die Linien. [%cal Rh2h3] } )
 9. exf6 { Du greifst die Dame an und öffnest die Diagonale nach c7. [%cal Gf4c7] [%hint Warte nicht, bis Schwarz auf e5 schlägt.] }
 9... Nxf6 { Schwarz greift deine Dame an und hat für den Bauern aktive Figuren. Droht: Sxd5. [%cal Rf6d5] }
 10. Qd3 { Deine Dame weicht aus und schaut auf h7. [%cal Gd3h7] [%hint Rette die angegriffene Dame ins eigene Lager.] }

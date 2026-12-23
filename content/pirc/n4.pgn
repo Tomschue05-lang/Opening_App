@@ -13,6 +13,7 @@
 ( 2... g6 )
 ( 2... Nd7 )
 3. Nc3 { Weiß deckt e4. }
+( 3. e5? { 3...dxe5 4.dxe5 Dxd1+ nimmt dir die Rochade, und ...Sg4 greift e5 an. Decke e4 mit 3.Sc3. [%cal Rd6e5] } )
 3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] }
 ( 3... e5 )
 ( 3... Nbd7 )
@@ -30,6 +31,7 @@
 ( 6... Ng4 )
 7. exf6 { Weiß nimmt die Figur, du nimmst die Dame. Droht: fxg7. [%cal Rf6g7] }
 7... Nxe2 { Dame geschlagen, aber fxg7 droht. [%cal Rf6g7] [%hint Nimm die Dame.] }
+( 7... Bxf6? { 8.Dd2 rettet die Dame. Nimm sie: 7...Sxe2 gewinnt Material. [%cal Re2d2] } )
 8. fxg7 { Weiß droht, eine Dame zu holen. Droht: gxh8=D+. [%cal Rg7h8] }
 8... Rg8 { Der Turm holt sich g7. [%cal Gg8g7] [%hint Der Turm greift g7 an.] }
 9. Ngxe2 { Weiß nimmt zurück. }

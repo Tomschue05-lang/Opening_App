@@ -8,6 +8,7 @@
 3... b5 { Das Benko-Gambit (deutsch Wolga-Gambit): ein Bauer für offene Linien. Droht: bxc4. [%cal Gb5c4] [%hint Greif c4 mit dem b-Bauern an.] }
 4. cxb5 { Weiß nimmt das Gambit an. Du bekommst dafür offene Linien am Damenflügel. }
 4... a6 { Du greifst b5 an und willst Linien öffnen. Droht: ...axb5. [%cal Ga6b5] [%hint Greif b5 mit dem a-Bauern an.] }
+( 4... Bb7? { Weiß behält den Mehrbauern mit 5.Sc3 und spielt e4. Nur 4...a6 öffnet dir die Linien. } )
 5. f3 { Weiß stützt e4. Droht: e4 mit breitem Zentrum. }
 5... axb5 { Du holst den Bauern zurück, bevor Weiß fertig ist. [%hint Schlag auf b5.] }
 6. e4 { Weiß baut mit f3 im Rücken ein festes Zentrum. Droht: e5 gegen den Sf6. [%cal Re4e5] }
@@ -16,6 +17,7 @@
 7... b4 { Dein Bauer deckt die Dame und nimmt dem weißen Springer das Feld c3. [%cal Gb4c3] [%hint Schieb den b-Bauern weiter.] }
 8. Na3 { Das Feld c3 ist versperrt, darum geht der Springer über a3 nach c4. Dort greift er deine Dame an. [%cal Ra3c4] }
 8... d6 { Dein Läufer c8 kommt raus. [%hint Öffne die Diagonale.] }
+( 8... bxa3?? { 9.Lxa5 gewinnt deine Dame! Der Bauer b4 hat sie vor dem Ld2 geschützt. [%cal Rd2a5] } )
 9. Nc4 { Der Springer greift deine Dame an. Droht: Sxa5. [%cal Rc4a5] }
 9... Qd8 { Die Dame zieht zurück und behält ...e6 und ...g6. [%hint Zieh die Dame zurück.] }
-*
+( 9... Qb5?? { 10.Sxd6+ gewinnt die Dame: Nach 10...exd6 schlägt 11.Lxb5+ mit Schach. [%cal Rc4d6] } ) *

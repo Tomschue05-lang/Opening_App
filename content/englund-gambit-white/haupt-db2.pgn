@@ -15,6 +15,8 @@
 4... Qb4+ { Schwarz greift mit Schach auch b2 und f4 an. }
 5. Bd2 { Der Läufer blockt und greift die Dame an. [%cal Gd2b4] [%hint Wehr das Schach mit dem Läufer ab.] }
 ( 5. Nc3? { Nach ...Dxf4 ist der Läufer weg, dein Vorteil schmilzt. } )
+( 5. Qd2?? { 5...Dxb2 greift den Turm a1 an, und c3 rettet ihn nicht. Spiel 5.Ld2 und danach Sc3. [%cal Rb4b2] } )
+( 5. c3?? { 5...Dxf4 nimmt einfach den Läufer. Spiel 5.Ld2, das wehrt das Schach ab und rettet ihn. [%cal Rb4f4] } )
 5... Qxb2 { Schwarz nimmt b2 und greift a1 an. Droht: Dxa1. Spiele Sc3, nie Lc3?? wegen Lb4! [%cal Rb2a1] }
 6. Nc3 { b2 ist weg, dafür entwickelst du schnell. [%cal Gc3d5,Ga1b1] [%hint Entwickle den Springer, statt zu verteidigen.] }
 ( 6. Bc3? { ...Lb4 fesselt deinen Läufer und du stehst auf Verlust. } )
@@ -26,5 +28,6 @@
 8... Bxd2+ { Schwarz tauscht. Dein Springer hat jetzt c7 im Visier. [%cal Gd5c7] }
 9. Qxd2 { Die Dame schlägt zurück und bleibt aktiv. [%cal Gd2b4] [%hint Nimm den Läufer, der Schach gibt.] }
 9... Qxa2 { Schwarz nimmt noch einen Bauern und greift den Turm an. Droht: Dxb1+. [%cal Ra2b1] }
+( 9... Qa5?? { 10.Dxa5 Sxa5 11.Sxc7+ gewinnt den Turm a8. Decke c7 mit 9...Kd8. [%cal Rd2a5] } )
 10. Rd1 { Der Turm entkommt der Dame, Sxc7+ droht weiter. [%cal Gd5c7] [%hint Rette den Turm auf eine aktive Linie.] }
 *

@@ -9,17 +9,22 @@
 3... Ng4 { Der Springer greift e5 an und zielt auf f2. [%cal Gg4e5,Gg4f2] [%hint Weich mit dem Springer aus.] }
 4. Bf4 { Weiß deckt e5 mit dem Läufer. Droht: h3. [%cal Rh2h3] }
 4... Nc6 { Dein Springer greift e5 zusätzlich an. [%cal Gc6e5] [%hint Entwickle den Damenspringer aktiv.] }
+( 4... Bc5? { Weiß deckt f2 mit 5.e3, und der Läufer steht im Leeren. Das Schach 4...Lb4+ gewinnt Zeit. } )
 5. Nf3 { Weiß deckt e5 zum zweiten Mal. Droht: h3 gegen den Springer. [%cal Rh2h3] }
 5... Bb4+ { Schach! Blockt Weiß mit dem Springer auf d2, ist er gefesselt. [%cal Gb4d2] [%hint Schach mit dem Läufer gewinnt Zeit.] }
+( 5... Qe7? { 6.Sc3 plant Sd5 gegen die Dame. Das Schach 5...Lb4+ kommt zuerst. [%cal Rb1c3] } )
 6. Nbd2 { Weiß blockt, ohne Doppelbauern zu bekommen. Droht: h3. [%cal Rh2h3] }
 6... Qe7 { Dritter Angreifer auf e5. [%cal Ge7e5] [%hint Setz mit der Dame einen Bauern unter Druck.] }
 7. a3 { Weiß fragt den Läufer. Nimm trotzdem auf e5, dann droht Matt auf d3! Droht: axb4. [%cal Ra3b4] }
 7... Ngxe5 { Du holst den Bauern zurück und lässt den Lb4 stehen. Droht: ...Sd3#, denn der Bauer e2 ist gefesselt. [%cal Ge5d3] [%hint Gewinn einen Bauern.] }
+( 7... Ba5?? { 8.b4 vertreibt den Läufer und gewinnt Material. Nimm mit 7...Sgxe5, denn axb4 scheitert an ...Sd3 matt. [%cal Rb2b4] } )
 8. Nxe5 { Weiß tauscht. Jetzt wäre axb4 wegen Sd3# ein Reinfall. [%cal Re5d3] }
 8... Nxe5 { Du nimmst den Springer zurück. Droht: ...Sd3#. [%cal Ge5d3] [%hint Hol die Figur zurück.] }
 9. e3 { Weiß öffnet dem König ein Feld und nimmt dem Springer das Matt. Droht: axb4. [%cal Ra3b4] }
 9... Bxd2+ { Du tauschst den Läufer gegen den Springer. [%hint Nimm den Springer des Gegners.] }
+( 9... Ba5?? { 10.b4 greift den Läufer an, danach hängt der Se5. Tausch mit 9...Lxd2+. [%cal Rb2b4] } )
 10. Qxd2 { Weiß nimmt zurück und hat das Läuferpaar, aber keinen Vorsprung. }
 10... d6 { Der d-Bauer deckt e5. [%hint Stütze das Zentrum solide.] }
+( 10... Nxc4?? { Der Bauer ist gedeckt: 11.Lxc4 gewinnt den Springer. } )
 11. Be2 { Weiß entwickelt und will rochieren. }
 *

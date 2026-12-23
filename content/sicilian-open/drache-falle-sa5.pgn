@@ -6,6 +6,7 @@
 2... Nc6 { Schwarz kontrolliert d4. }
 3. d4 { Sprenge das Zentrum, bevor Schwarz sich einrichtet. [%cal Gd4c5] [%hint Öffne jetzt das Zentrum.] }
 3... cxd4 { Schwarz tauscht. }
+( 3... e6? { 4.d5 vertreibt deinen Springer an den Rand. Tausch zuerst mit 3...cxd4. [%cal Rd4d5] } )
 4. Nxd4 { Der Springer steht zentral und drückt auf c6. [%cal Gd4c6] [%hint Schlag zurück mit dem Springer.] }
 4... g6 { Schwarz will den Läufer auf g7 aufstellen. [%cal Rf8g7] }
 5. Nc3 { Entwickle den Springer und halte e4 fest. [%cal Gc3e4] [%hint Bring den zweiten Springer ins Spiel.] }
@@ -23,4 +24,5 @@
 10. Bxf7+ { Opfer auf f7 holt den König heraus. [%cal Gf7e8] [%hint Der schwache Punkt neben dem König.] }
 10... Kxf7 { Schwarz muss nehmen, sonst fehlt der Turm. }
 11. Ne6 { Der Springer greift Dame, Lg7 und Tf8 an. [%cal Ge6d8] [%hint Setz den Springer mitten ins Lager.] }
-*
+( 11. Qf3+?? { 11...Kg8 bringt den König in Sicherheit. Stark ist 11.Se6!, das fängt die Dame. [%cal Rf7g8] } )
+( 11. e6+?? { 11...dxe6 öffnet der Dame die Linie zum Sd4. Stark ist 11.Se6!, das fängt die Dame. [%cal Rd7e6] } ) *

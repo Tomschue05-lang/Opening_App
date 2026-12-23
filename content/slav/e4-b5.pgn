@@ -11,6 +11,7 @@
 4... dxc4 { Nimm den Bauern, du kannst ihn mit ...b5 halten. [%hint Schlag den Bauern am Rand des Zentrums.] }
 5. e4 { Weiß opfert c4 für ein breites Zentrum. }
 5... b5 { Halte den Bauern, c6 stützt b5. [%cal Gb5c4] [%hint Stütze deinen Bauern c4.] }
+( 5... e6? { 6.Lxc4 holt den Bauern zurück, und Weiß hat die ganze Mitte. Halte ihn mit 5...b5 fest. [%cal Rf1c4] } )
 6. e5 { Weiß jagt den Springer. Droht: exf6. [%cal Re5f6] }
 6... Nd5 { Der Springer besetzt das starke Feld d5. [%hint Wohin kann der angegriffene Springer in die Mitte?] }
 7. a4 { Weiß greift deine Bauernkette an. Droht: axb5. [%cal Ra4b5] }
@@ -21,4 +22,5 @@
 9... cxb5 { Ein Bauer mehr: a7, b5 und c4 stehen dort nur gegen c3. [%csl Ga7,Gb5,Gc4,Rc3] [%hint Hol den Bauern b5 zurück.] }
 10. Ng5 { Weiß greift f7 an. Droht: Df3. [%cal Rd1f3] }
 10... Bb7 { Der Läufer zielt auf g2 und will nach d5. [%cal Gb7g2] [%hint Bring den Läufer auf die lange Diagonale.] }
-*
+( 10... Be7?? { 11.Sxf7! Kxf7 12.Df3+ gewinnt den Turm a8. Bring den Läufer mit 10...Lb7 auf die Diagonale. [%cal Rg5f7] } )
+( 10... h6?? { 11.Sxf7! Kxf7 12.Df3+ gewinnt den Turm a8. Bring den Läufer mit 10...Lb7 auf die Diagonale. [%cal Rg5f7] } ) *

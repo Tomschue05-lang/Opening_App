@@ -9,6 +9,7 @@
 3... d6 { Dein Bauer vertreibt den Springer, wie immer. [%hint Vertreib den Springer, bevor du e4 holst.] }
 4. Nf3 { Der Springer geht zurück. Jetzt hängt e4. }
 4... Nxe4 { Erst jetzt holst du den Bauern zurück. [%hint Hol den Bauern zurück.] }
+( 4... Bg4? { 5.h3 fragt den Läufer, und du hast einen Bauern weniger. Hol ihn mit 4...Sxe4 zurück. [%cal Rh2h3] } )
 5. d4 { Weiß nimmt die Mitte. }
 5... d5 { Du stützt den starken Se4. [%cal Gd5e4] [%hint Stütze den Springer mit einem Zentrumsbauern.] }
 6. Bd3 { Weiß greift den Se4 an. }
@@ -19,10 +20,12 @@
 8... Nc6 { Dein Springer drückt auf d4. [%cal Gc6d4] [%hint Setz d4 unter Druck.] }
 9. c3 { Weiß stützt d4. }
 9... f5 { Der Springer e4 bleibt gestützt. [%cal Gf5e4] [%hint Stütze den Springer mit einem Bauern.] }
+( 9... Bxf3? { 10.Dxf3 bringt die Dame ins Spiel und greift den Se4 an. Decke ihn mit 9...f5. [%cal Rd1f3] } )
 10. Qb3 { Weiß greift b7 und d5 an. Droht: Dxb7. [%cal Rb3b7] }
 10... O-O { Du lässt b7 stehen: Entwicklung zählt mehr. Droht: Lxf3. [%cal Gg4f3] [%hint Bring den König in Sicherheit.] }
+( 10... b6?? { 11.Lb5! greift den gefesselten Springer c6 an. Rochiere: Nach Dxb7 bekommst du mit ...Tf6 Angriff. [%cal Rd3b5] } )
 11. Nbd2 { Weiß entwickelt und greift den Se4 an. }
 11... Na5 { Du jagst die Dame und deckst b7. Droht: Sxb3. [%cal Ga5b3,Ga5b7] [%hint Greif die Dame mit dem Springer an.] }
 12. Qc2 { Die Dame weicht aus. Droht: Se5. [%cal Rf3e5] }
 12... Nc6 { Der Springer kehrt zurück und kontrolliert e5. [%cal Gc6e5] [%hint Stell den Springer auf ein besseres Feld.] }
-*
+( 12... Nc4?? { 13.Sxc4 dxc4 14.Lxc4+ gewinnt den Bauern mit Schach. Geh mit 12...Sc6 zurück. [%cal Rd2c4] } ) *

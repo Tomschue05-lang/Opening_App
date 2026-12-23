@@ -9,6 +9,7 @@
 3... d6 { Dein Bauer vertreibt den Springer, erst dann holst du e4. [%cal Gd6e5] [%hint Vertreib den Springer, bevor du e4 holst.] }
 4. Nf3 { Der Springer geht zurück. Jetzt hängt e4. }
 4... Nxe4 { Jetzt nimmst du den Bauern zurück. [%cal Gf6e4] [%hint Hol den Bauern zurück.] }
+( 4... Bg4? { 5.h3 fragt den Läufer, und du hast einen Bauern weniger. Hol ihn mit 4...Sxe4 zurück. [%cal Rh2h3] } )
 5. d4 { Weiß nimmt die Mitte. }
 5... d5 { Dein Bauer stützt den Springer und holt dir ein Zentrum. [%hint Stütze den Springer mit einem Zentrumsbauern.] }
 6. Bd3 { Weiß greift den Se4 an. }
@@ -23,8 +24,10 @@
 10... Bf5 { Der Läufer entwickelt sich und deckt den Se4. [%cal Gf5e4] [%hint Decke den Springer mit dem Läufer.] }
 11. a3 { Weiß jagt den Sb4. Droht: axb4. [%cal Ra3b4] }
 11... Nxc3 { Zwischenzug! Du tauschst zuerst. Droht: Sxd1. [%cal Gc3d1] [%hint Schlag den Springer mit dem Springer.] }
+( 11... Nc6? { 12.Sxd5 gewinnt den Bauern d5. Tausch zuerst mit 11...Sxc3. [%cal Rc3d5] } )
 12. bxc3 { Weiß nimmt zurück und greift den Sb4 an. Droht: cxb4. [%cal Rc3b4] }
 12... Nc6 { Der Springer kehrt zurück und schaut auf d4. [%cal Gc6d4] [%hint Dein Springer ist angegriffen und braucht ein neues Feld.] }
+( 12... Nc2?? { 13.Ta2! fängt deinen Springer ein: Er hat kein Feld mehr. Geh mit 12...Sc6 zurück. [%cal Ra1a2] } )
 13. Re1 { Weiß besetzt die e-Linie. }
 13... Re8 { Du stellst dich auf der e-Linie entgegen. [%cal Ge8e1] [%hint Bring einen Turm auf eine wichtige Linie.] }
 *

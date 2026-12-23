@@ -8,14 +8,17 @@
 3. f4 { Das Vienna Gambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
 ( 3. Bc4 { Auch spielbar, aber hier lernst du das Gambit mit f4. } )
 3... d5 { Die beste Antwort: Schwarz öffnet selbst das Zentrum. }
+( 3... Nc6? { 4.fxe5 Sxe5 5.d4 jagt deinen Springer, und Weiß bekommt die Mitte. Kontere mit 3...d5. [%cal Rf4e5] } )
 4. fxe5 { Schlag Richtung Zentrum, der Sf6 wird vertrieben. [%cal Ge5f6] [%hint Nimm auf e5.] }
 4... Nxe4 { Schwarz nimmt zurück. Droht: Dh4+. [%cal Rd8h4] }
 5. Nf3 { Entwickeln und e5 decken, die f-Linie ist halb offen. [%cal Gf3e5] [%hint Decke e5 mit einer Leichtfigur.] }
 ( 5. Qf3 { Auch spielbar, aber nach ...Sc6 und ...Dh4+ wird es unruhig. } )
 5... Be7 { Schwarz macht die Rochade frei. }
 6. d4 { Großes Zentrum: e5 ist jetzt fest gestützt. [%cal Gd4e5] [%hint Stütze e5 mit dem Damenbauern.] }
+( 6. Nxe4?? { 6...dxe4 vertreibt den Sf3 nach g1. Nimm die Mitte mit 6.d4. [%cal Rd5e4] } )
 6... O-O { Schwarz ist sicher. }
 7. Bd3 { Der Läufer greift den Se4 an und zielt auf h7. [%cal Gd3h7] [%hint Greif den Springer im Zentrum an.] }
+( 7. Nxe4? { 7...dxe4 vertreibt den Sf3 nach g1. Greif den Se4 mit 7.Ld3 an. [%cal Rd5e4] } )
 7... f5 { Schwarz stützt den Se4. }
 8. exf6 { En passant: so öffnet sich die f-Linie für deinen Turm. [%cal Gh1f1] [%hint Schlag den f-Bauern im Vorbeigehen.] }
 8... Bxf6 { Schwarz nimmt zurück. }
@@ -26,9 +29,11 @@
 11. Bxe4 { Bauer zurück, dein Läufer steht im Zentrum. [%hint Nimm den Bauern auf e4 zurück.] }
 11... Nxd4 { Schwarz nimmt den Bauern zurück. }
 12. c3 { Der Springer auf d4 wird vertrieben. [%cal Gc3d4] [%hint Greif den Springer mit einem Bauern an.] }
+( 12. Nxd4?? { 12...Dxd4+! 13.Dxd4 Lxd4+ gewinnt eine Figur. Greif den Springer mit 12.c3 an. [%cal Rd8d4] } )
 12... Nxf3+ { Schwarz tauscht mit Schach. }
 13. Bxf3 { Nimm mit dem Läufer: Nach Dxf3 kommt ...Ld4+, und der Tf8 holt deine Dame. [%cal Rd8d1] [%hint Nimm mit dem Läufer, nicht mit der Dame.] }
 ( 13. Qxf3?? { Die Dame auf d1 fehlt dann: ...Dxd1 gewinnt die Dame. } )
+( 13. Rxf3?? { 13...Dxd1+ gewinnt deine Dame! Nimm mit dem Läufer zurück: 13.Lxf3 deckt d1. [%cal Rd8d1] } )
 13... Qxd1 { Schwarz tauscht die Damen. }
 14. Rxd1 { Ausgeglichenes Endspiel mit aktiven Türmen. [%hint Nimm die Dame mit dem Turm zurück.] }
 *

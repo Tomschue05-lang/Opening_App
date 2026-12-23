@@ -13,6 +13,7 @@
 6. Qxd8 { Die Dame ist ungedeckt, nimm sie. [%hint Schlag die ungedeckte Figur.] }
 6... Bb4+ { Schwarz holt die Dame mit einem Abzugstrick zurück: Der Turm h8 schaut jetzt auf d8. [%cal Rh8d8] }
 7. Qd2 { Gib die Dame geordnet zurück, der Bauer bleibt. [%cal Gd2b4] [%hint Stell die Dame in das Schach.] }
+( 7. c3? { 7...Txd8 gewinnt deine Dame! Zieh sie mit 7.Dd2 dazwischen. [%cal Rh8d8] } )
 7... Bxd2+ { Schwarz holt die Dame zurück. Du hast danach einen Bauern mehr. }
 8. Nxd2 { Ein Bauer mehr, und der schwarze König kann nicht mehr rochieren. [%hint Nimm mit dem Springer zurück.] }
 8... Nc6 { Schwarz entwickelt und droht den Sprung nach d4. Droht: Sd4 gegen c2. [%cal Rc6d4] }

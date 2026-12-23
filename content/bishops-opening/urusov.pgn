@@ -12,9 +12,13 @@
 4... Nxe4 { Schwarz nimmt den Bauern. Du bekommst dafür schnelle Entwicklung. Droht: d5. [%cal Rd7d5] }
 5. Qxd4 { Die Dame nimmt zurück und greift e4 an. [%hint Schlag den ungedeckten Bauern.] }
 5... Nf6 { Der Springer geht zurück, nun kann ihn dein Läufer fesseln. Droht: d5. [%cal Rd7d5] }
+( 5... Nd6? { Der Springer blockiert deinen d-Bauern, und auf der e-Linie droht ein Schach. Geh nach f6 zurück. } )
 6. Bg5 { Dein Läufer fesselt den Sf6. [%hint Entwickle den Läufer mit Druck auf den Springer.] }
+( 6. Ng5? { 6...d5 vertreibt den Läufer, und dein Springer hängt in der Luft. Entwickle mit 6.Sc3. [%cal Rd7d5] } )
+( 6. Ne5? { 6...d5 stoppt den Läufer, und f7 ist gedeckt. Entwickle mit 6.Sc3. [%cal Rd7d5] } )
 6... Be7 { Schwarz löst die Fesselung und will rochieren. Droht: d5. [%cal Rd7d5] }
 7. Nc3 { Entwickle den Damenspringer. [%hint Entwickle den Damenspringer zum Zentrum.] }
+( 7. Ne5? { 7...d5 vertreibt deinen Läufer mit Tempo. Entwickle erst mit 7.Sc3. [%cal Rd7d5] } )
 7... Nc6 { Schwarz greift deine Dame an. Droht: Sxd4. [%cal Rc6d4] }
 8. Qh4 { Deine Dame drückt auf f6 zusammen mit Lg5. [%hint Die Dame greift einen Bauern an.] }
 8... O-O { Schwarz rochiert genau dorthin, wo deine Dame und deine Läufer hinzielen. }

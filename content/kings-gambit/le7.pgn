@@ -10,12 +10,15 @@
 4. Bc4 { Dein Läufer drückt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer gegen f7.] }
 4... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
 5. e5 { Vertreib den Springer. [%hint Greif den Springer an.] }
+( 5. Bxf7+?? { 5...Kxf7 nimmt den Läufer, der Angriff kommt zu langsam. Decke e4 mit 5.d3. [%cal Re8f7] } )
 5... Ng4 { Der Springer weicht aus und schaut nach e3 und f2. Droht: d6. [%cal Rd7d6] }
 6. O-O { Dein König ist sicher. Droht: h3 gegen den Springer. [%cal Gh2h3] [%hint Rochiere.] }
+( 6. h3? { 6...Lh4+! 7.Kf1 Sf2 gewinnt den Turm h1. Decke mit 6.d4 zuerst f2 über den Läufer c1. [%cal Re7h4] } )
 6... Nc6 { Schwarz greift e5 zweimal an. Droht: Sgxe5. [%cal Rg4e5] }
 7. d4 { Du stützt e5 und greifst f4 an. Droht: Lxf4. [%cal Gc1f4] [%hint Besetze das Zentrum.] }
+( 7. h3? { 7...Sgxe5 nimmt den Bauern, und dein Zug h3 schwächt nur. Stütze e5 mit 7.d4. [%cal Rg4e5] } )
 7... d5 { Schwarz greift deinen Läufer an. Droht: dxc4. [%cal Rd5c4] }
 8. exd6 { Du nimmst im Vorbeigehen und öffnest die Stellung. Droht: dxe7. [%cal Gd6e7] [%hint Schlag im Vorbeigehen.] }
 8... Bxd6 { Schwarz nimmt zurück und hält f4. }
 9. Nc3 { Dann Lxf4: Material ausgeglichen, gute Figuren. [%hint Entwickle den Damenspringer.] }
-*
+( 9. Bxf7+?? { 9...Kxf7 nimmt den Läufer, und für den Angriff fehlen dir Figuren. Gib zuerst mit 9.De2+ Schach. [%cal Re8f7] } ) *

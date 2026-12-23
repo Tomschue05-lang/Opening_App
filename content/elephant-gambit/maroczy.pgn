@@ -11,8 +11,10 @@
 4... e4 { Der Bauer vertreibt den Springer. [%cal Ge4f3] [%hint Vertreib den Springer mit dem Bauern.] }
 5. Ne5 { Weiß setzt den Springer in die Mitte. Er deckt f7 nicht, aber dein Ld6 schaut auf ihn. }
 5... Nf6 { Dein Springer deckt e4 und greift d5 an. [%cal Gf6e4,Gf6d5] [%hint Entwickle den Königsspringer.] }
+( 5... Bxe5? { 6.dxe5 gibt Weiß das Läuferpaar und einen Mehrbauern. Entwickle mit 5...Sf6. [%cal Rd4e5] } )
 6. Nc3 { Weiß greift e4 an. Dein Sf6 deckt den Bauern. [%cal Rc3e4] }
 6... O-O { Du rochierst kurz. [%cal Ge8g8] [%hint Bring den König in Sicherheit.] }
+( 6... Bxe5?? { 7.dxe5 vertreibt deinen Springer und öffnet Weiß die Linien. Greif den Se5 mit 6...Sbd7 an. [%cal Rd4e5] } )
 7. Bc4 { Weiß deckt d5. Fällt dieser Bauer, schaut der Läufer nach f7. [%cal Rc4d5] }
 7... Nbd7 { Der Springer greift den starken Se5 an. [%cal Gd7e5] [%hint Greif den Se5 mit dem Damenspringer an.] }
 8. Bf4 { Weiß stützt den Se5. }

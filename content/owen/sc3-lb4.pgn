@@ -12,8 +12,10 @@
 5. Bd3 { Weiß deckt e4. }
 5... Nf6 { Mit dem Springer wird e4 doppelt bedroht. [%cal Gf6e4] [%hint Schicke den zweiten Angreifer los.] }
 6. Qe2 { Weiß deckt e4 und stützt e5. Droht: e5. [%cal Re4e5] }
+( 6. Bd2? { 6...Lxc3 7.Lxc3 Lxe4 nimmt den Bauern. Mit 6.Sd2 deckst du e4 ein weiteres Mal. [%cal Rb4c3] } )
 6... d5 { Du stößt im Zentrum vor und bedrohst e4. [%cal Gd5e4] [%hint Nimm die Mitte mit dem Damenbauern.] }
 ( 6... O-O? { Weiß spielt e5, dein Sf6 muss weichen und der Angriff rollt. } )
 7. e5 { Weiß jagt den Springer. Droht: exf6. [%cal Re5f6] }
+( 7. Bd2?? { 7...Lxc3 8.e5 Lxd2+ gewinnt eine Figur. Löse die Spannung mit 7.exd5. [%cal Rb4c3] } )
 7... Nfd7 { Der Springer weicht aus auf d7. ...Se4 wäre aktiver. [%cal Gd7e5] [%hint Zieh den angegriffenen Springer Richtung e5.] }
 ( 7... Ne4 ) *

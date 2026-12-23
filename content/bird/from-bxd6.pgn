@@ -8,8 +8,12 @@
 3. exd6 { Du nimmst den zweiten Bauern. Droht: dxc7. [%cal Gd6c7] [%hint Schlag mit dem e-Bauern, öffne die Linie.] }
 3... Bxd6 { Achtung, Schwarz droht Matt: Dh4+ mit Lxg3+. Entwickle sofort den Springer nach f3! [%cal Rd8h4] }
 4. Nf3 { Entwickeln und e5 im Auge behalten. [%cal Gf3e5] [%hint Entwickle den Königsspringer zum Zentrum.] }
+( 4. e4?? { 4...Dh4+ 5.Ke2 Dxe4+ bringt deinen König in große Not. Decke h4 zuerst mit 4.Sf3. [%cal Rd8h4] } )
 4... g5 { Schwarz will den Verteidiger f3 vertreiben. Droht: g4. [%cal Rg5g4] }
 5. d4 { Das Zentrum besetzen, bevor der g-Bauer weiterläuft. [%cal Gd2d4] [%hint Greif das Zentrum mit dem d-Bauern an.] }
+( 5. h3?? { 5...Lg3 ist matt! Dein König braucht ein Fluchtfeld: 5.d4 öffnet ihm d2. [%cal Rd6g3] } )
+( 5. e4? { 5...g4 6.d4 gxf3 gewinnt deinen Springer. Mit 5.d4 hat er das Feld e5 oder g5. [%cal Rg5g4] } )
+( 5. e3? { 5...g4 vertreibt den Springer, und ...Dh4+ kommt mit Angriff. Mit 5.d4 darf er nach e5. [%cal Rg5g4] } )
 5... g4 { Schwarz jagt den Springer weg von f3. Droht: gxf3. [%cal Rg4f3] }
 6. Ne5 { Der Springer zieht auf das starke Feld. [%cal Gf3e5] [%hint Weich mit dem Springer aus.] }
 6... Bxe5 { Der Läufer nimmt deinen starken Springer. Danach steht der Läufer nicht mehr auf der Diagonale nach h2. Droht: Dxd4. [%cal Rd8d4] }

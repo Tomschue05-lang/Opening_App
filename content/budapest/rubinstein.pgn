@@ -9,8 +9,10 @@
 3... Ng4 { Der Springer greift e5 an und zielt auf f2. [%cal Gg4e5,Gg4f2] [%hint Weich mit dem Springer aus.] }
 4. Bf4 { Weiß deckt e5 mit dem Läufer. Droht: h3. [%cal Rh2h3] }
 4... Nc6 { Dein Springer greift e5 zusätzlich an. [%cal Gc6e5] [%hint Entwickle den Damenspringer aktiv.] }
+( 4... Bc5? { Weiß deckt f2 mit 5.e3, und der Läufer steht im Leeren. Das Schach 4...Lb4+ gewinnt Zeit. } )
 5. Nf3 { Weiß deckt e5 zum zweiten Mal. Droht: h3 gegen den Springer. [%cal Rh2h3] }
 5... Bb4+ { Schach! Blockt Weiß mit dem Springer auf d2, ist er gefesselt. [%cal Gb4d2] [%hint Schach mit dem Läufer gewinnt Zeit.] }
+( 5... Qe7? { 6.Sc3 plant Sd5 gegen die Dame. Das Schach 5...Lb4+ kommt zuerst. [%cal Rb1c3] } )
 6. Nbd2 { Weiß blockt, ohne Doppelbauern zu bekommen. Droht: h3. [%cal Rh2h3] }
 6... Qe7 { Dritter Angreifer auf e5. [%cal Ge7e5] [%hint Setz mit der Dame einen Bauern unter Druck.] }
 7. e3 { Weiß öffnet dem Lf1 den Weg und deckt d4. }
@@ -19,8 +21,9 @@
 8... Nxe5 { Du nimmst den Springer zurück. Dein Se5 steht stark und greift c4 an. [%cal Ge5c4] [%hint Hol die Figur zurück.] }
 9. Be2 { Weiß macht die Rochade frei. }
 9... O-O { Dein König ist sicher, der Turm kommt ins Spiel. [%hint Sichere den König und aktiviere den Turm.] }
+( 9... Nxc4?? { Der Bauer ist gedeckt: 10.Lxc4 gewinnt den Springer. } )
 10. O-O { Weiß ist sicher. Jetzt tauschst du den Läufer, bevor Sb3 ihn stehen lässt. }
 10... Bxd2 { Du tauschst den Läufer gegen den Springer. [%hint Nimm den Springer des Gegners.] }
 11. Qxd2 { Weiß nimmt zurück. Dein Springer auf e5 steht fest, der Bauer c4 ist dein Ziel. }
 11... d6 { Der d-Bauer deckt e5. [%hint Öffne den Läufer und stütze das Zentrum.] }
-*
+( 11... Ng6? { 12.Lxc7 nimmt den Bauern, den niemand deckt. Decke den Springer mit 11...d6. [%cal Rf4c7] } ) *

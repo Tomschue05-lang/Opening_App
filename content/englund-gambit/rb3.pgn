@@ -10,8 +10,11 @@
 4. Bf4 { Weiß deckt e5 und tappt in die bekannte Falle: Dein Damenschach greift Lf4 und b2 an. }
 4... Qb4+ { Schach und Angriff auf b2: Die Gabel. [%cal Gb4b2] [%hint Gib Schach und greif dabei b2 an.] }
 5. Bd2 { Weiß blockt und greift die Dame an. Droht: Lxb4. [%cal Rd2b4] }
+( 5. Qd2?? { 5...Dxb2 greift den Turm a1 an, und c3 rettet ihn nicht. Spiel 5.Ld2 und danach Sc3. [%cal Rb4b2] } )
+( 5. c3?? { 5...Dxf4 nimmt einfach den Läufer. Spiel 5.Ld2, das wehrt das Schach ab und rettet ihn. [%cal Rb4f4] } )
 5... Qxb2 { Der Bauer b2 fällt. [%hint Schlag auf b2.] }
 6. Nc3 { Die richtige Antwort: Weiß deckt den Ta1. Droht: Tb1. [%cal Ra1b1] }
+( 6. Bc3?? { 6...Lb4! fesselt deinen Läufer, danach fällt der Turm a1. Spiel 6.Sc3 und gib b2 in Ruhe her. [%cal Rf8b4] } )
 6... Bb4 { Du fesselst den Sc3 und schützt dich vor Sb5. Droht: Lxc3. [%cal Gb4c3] [%hint Fessle den Springer auf c3.] }
 7. Rb1 { Weiß jagt die Dame. Droht: Txb2. [%cal Rb1b2] }
 7... Qa3 { Das einzige sichere Feld mit Druck auf c3. [%cal Ga3c3] [%hint Zieh die Dame aus dem Angriff, decke b4.] }
@@ -19,8 +22,10 @@
 8... Qa5 { Die Dame bleibt auf der Fesselung. [%cal Ga5c3] [%hint Weiche aus, behalte c3 im Blick.] }
 9. e4 { Weiß öffnet dem Lf1 den Weg und hat klar mehr Entwicklung. }
 9... Nge7 { Du entwickelst schnell, der König muss weg. [%cal Ge8g8] [%hint Entwickle den Königsspringer.] }
+( 9... Nxe5?? { 10.Sxe5 Dxe5 11.Txb4 gewinnt den Läufer. Entwickle mit 9...Sge7. [%cal Rf3e5] } )
 10. a3 { Weiß fragt den Läufer. Droht: axb4. [%cal Ra3b4] }
 10... Bxc3 { Du tauschst, bevor der Läufer fällt. [%hint Tausch auf c3.] }
+( 10... Bxa3?? { 11.Sd5 deckt auf und greift deine Dame an. Tausch zuerst mit 10...Lxc3. [%cal Rc3d5] } )
 11. Bxc3 { Weiß nimmt zurück und greift die Dame an. Droht: Lxa5. [%cal Rc3a5] }
 11... Qa4 { Deine Dame weicht aus und greift e4 an. Droht: ...Dxe4+. [%cal Ga4e4] [%hint Weich aus und greif den Bauern e4 an.] }
 *

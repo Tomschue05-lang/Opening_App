@@ -13,11 +13,13 @@
 5... d5 { Dein Bauer greift e4 an. [%cal Gd5e4] [%hint Greif e4 mit einem Zentrumsbauern an.] }
 6. e5 { Weiß jagt den Springer. Droht: exf6. [%cal Re5f6] }
 6... Nfd7 { Der Springer geht zurück und hilft bei c5. Droht: c5 mit c4. [%cal Gc7c5] [%hint Dein Springer ist angegriffen und braucht ein neues Feld.] }
+( 6... Ne4? { 7.Sxe4 dxe4 8.Lxe4 gewinnt den Bauern. Geh mit 6...Sfd7 zurück und greife dann mit ...c5 an. [%cal Rc3e4] } )
 7. f4 { Weiß stützt e5, vergisst aber den Ld3. Droht: Sf3. [%cal Rg1f3] }
 7... c5 { Dein Bauer greift d4 an. [%cal Gc5d4] [%hint Hebele gegen d4.] }
 8. Nf3 { Weiß entwickelt und übersieht die Falle c4. }
 8... c4 { Du fängst den Läufer: Er hat nur noch h7. Droht: cxd3. [%cal Gc4d3] [%hint Der Ld3 hat kaum Felder.] }
 ( 8... Nc6 { Auch spielbar, lässt den Ld3 aber laufen. } )
+( 8... cxd4? { 9.Sb5 zielt auf d6 und c7. Mit 8...c4 fängst du den Läufer d3 fast ein. [%cal Rc3b5] } )
 9. Bxh7 { Weiß nimmt einen Bauern, doch der Läufer sitzt fest. }
 9... Be7 { Erst g5 decken! Danach droht ...g6 oder ...Txh7. [%cal Ge7g5,Gh8h7] [%hint Txh7 erlaubt Sg5. Decke zuerst g5.] }
 *

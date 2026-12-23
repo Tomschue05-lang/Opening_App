@@ -7,10 +7,12 @@
 2... c5 { Du greifst d4 an, ohne ...d5 gespielt zu haben. [%cal Gc5d4] [%hint Fordere den d-Bauern mit einem Flügelbauern.] }
 3. Nf3 { Weiß deckt d4 und entwickelt sich. [%cal Rf3d4] }
 3... cxd4 { Nimm den Bauern; auf Sxd4 wartet ...e5. [%cal Ge7e5] [%hint Tausch den Flügelbauern gegen die Mitte.] }
+( 3... Nc6? { 4.d5 vertreibt den Springer. Tausch zuerst mit 3...cxd4, dann muss Weiß sich festlegen. [%cal Rd4d5] } )
 4. Nxd4 { Grober Fehler: ...e5 greift jetzt Springer und Läufer an. [%csl Rd4] }
 4... e5 { Gabel: Springer d4 und Läufer f4 hängen. [%cal Ge5d4,Ge5f4] [%hint Ein Bauer greift zwei Figuren an.] }
 5. Bxe5 { Weiß nimmt und übersieht deine Damengabel. Droht: Sb5. [%cal Rd4b5] }
 5... Qa5+ { Das Schach gewinnt den Läufer auf e5. [%cal Ga5e5] [%hint Such ein Schach, das etwas mitnimmt.] }
+( 5... Bc5?? { Verpasst: 5...Da5+! gibt Schach und gewinnt danach den Läufer e5. } )
 6. Nc3 { Weiß blockt das Schach. Der Läufer e5 hängt. Droht: Lxf6. [%cal Re5f6] }
 6... Qxe5 { Du hast eine Figur mehr für einen Bauern. [%cal Ge5h2] [%hint Sammle den Läufer ein.] }
 7. e3 { Weiß stützt den Sd4. }

@@ -7,6 +7,7 @@
 2... e5 { Kennedy: Du greifst d4 sofort an. [%cal Ge5d4] [%hint Greif d4 mit einem Bauern an.] }
 3. d5 { Weiß jagt den Springer. Droht: dxc6. [%cal Rd5c6] }
 3... Nce7 { Der Springer weicht aus und stützt später ...f5. [%cal Gc6e7] [%hint Weiche mit dem Springer aus.] }
+( 3... Nd4?? { 4.c3 vertreibt den Springer, der kein gutes Feld hat. Geh mit 3...Sce7 zurück. [%cal Rc2c3] } )
 4. Nf3 { Weiß greift den Bauern e5 an. [%cal Rf3e5] }
 4... Ng6 { Der Springer deckt e5 und zielt auf f4. [%cal Gg6f4] [%hint Führe den Springer zum Königsflügel.] }
 ( 4... d6 )
@@ -17,4 +18,4 @@
 6... Bb4 { Die Fessel stört den Sc3, der e4 deckt. [%cal Gb4c3] [%hint Fessle den Verteidiger des e-Bauern.] }
 7. Qd3 { Weiß deckt c3 und e4. }
 7... h6 { Frag den Lg5, wohin er will. [%cal Gh6g5] [%hint Stör den Fesselläufer mit einem Randbauern.] }
-*
+( 7... d6?? { 8.Db5+! greift König und Läufer zugleich an und gewinnt den Lb4. Frag den Läufer g5 mit 7...h6. [%cal Rd3b5] } ) *

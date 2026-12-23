@@ -3,6 +3,7 @@
 
 1. g4 { Grob: Weiß schwächt den Königsflügel. Der Bauer hängt am Lc8. [%cal Gc8g4] }
 1... d5 { Du greifst g4 sofort an. [%cal Gc8g4] [%hint Der Flankenbauer steht allein, attackiere ihn.] }
+( 1... Nh6? { Der Springer steht am Rand schlecht. Mit 1...d5 nimmst du die Mitte und greifst g4 an. } )
 2. Bg2 { Weiß opfert den Bauern g4 für Druck auf d5. }
 2... Bxg4 { Du holst einen Bauern und drückst auf e2. [%cal Gg4e2] [%hint Nimm den angebotenen Bauern.] }
 3. c4 { Weiß greift d5 an. Droht: cxd5. [%cal Rc4d5] }
@@ -17,4 +18,4 @@
 6... Nbd7 { Jetzt deckt deine Dame den Ta8. [%cal Gd8a8] [%hint Entwickle so, dass die Reihe frei wird.] }
 7. Nc3 { Weiß greift d5 an. Dein Turm jagt jetzt die Dame. Droht: Sxd5. [%cal Rc3d5] }
 7... Rb8 { Der Turm jagt die Dame auf b7. [%cal Gb8b7] [%hint Greif die eingedrungene Dame an.] }
-*
+( 7... Nc5? { 8.Dc6+ nutzt die Fesselung und d5 fällt. Decke d5 mit 7...e6. [%cal Rb7c6] } ) *

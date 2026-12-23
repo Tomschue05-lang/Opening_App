@@ -8,9 +8,11 @@
 3. Bc4 { Dein Läufer zielt auf f7. [%cal Gc4f7] [%hint Läufer nach c4.] }
 3... Qh4+ { Schwarz gibt Schach. }
 4. Kf1 { Der König zieht, Rochade ist weg. [%hint Zieh den König nach f1.] }
+( 4. g3?? { 4...fxg3 nimmt den Bauern, danach droht gxh2+. Geh mit 4.Kf1 zur Seite. [%cal Rf4g3] } )
 4... Bc5 { Schwarz droht Matt auf f2! Droht: Df2#. [%cal Rh4f2] }
 5. d4 { Der beste Zug: Du sperrst die Diagonale nach f2 und greifst den Läufer an. Droht: dxc5. [%cal Gd4c5] [%hint Df2 ist Matt! Schließe mit Tempo die Diagonale.] }
 ( 5. Nf3?? { Greift die Dame an, aber Schwarz setzt mit Df2 matt. [%cal Rh4f2] } )
+( 5. Qf3?? { 5...Sc6 plant ...Sd4 gegen die Dame. Mit 5.d4 greifst du den Lc5 an. [%cal Rb8c6] } )
 5... Bb6 { Der Läufer weicht aus und schaut weiter auf d4. }
 6. Nf3 { Der Springer entwickelt sich und greift die Dame an. Droht: Sxh4. [%cal Gf3h4] [%hint Entwickle mit Angriff auf die Dame.] }
 6... Qh5 { Die Dame weicht aus und deckt e5 und g5. }

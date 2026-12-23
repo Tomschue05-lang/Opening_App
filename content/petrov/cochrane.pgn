@@ -11,9 +11,11 @@
 4... Kxf7 { Nimm das Opfer an: Der König bleibt in der Mitte, aber sicher. [%hint Nimm das Opfer an, der König bleibt sicher.] }
 5. d4 { Weiß baut eine große Bauernmitte. Droht: Sc3 mit Lc4+. [%cal Rb1c3] }
 5... c5 { Dein Bauer greift das Zentrum an. [%cal Gc5d4] [%hint Greif das Zentrum an.] }
+( 5... Nxe4? { 6.Dh5+ g6 7.Dd5+ gewinnt den Springer e4 zurück. Greif zuerst mit 5...c5 die Mitte an. [%cal Rd1h5] } )
 6. dxc5 { Weiß nimmt den dritten Bauern. Droht: Lc4+. [%cal Rf1c4] }
 6... d5 { Du bremst die weißen Bauern und öffnest dem Lf8 den Weg. Droht: dxe4. [%cal Gd5e4] [%hint Halte die Bauernmitte auf.] }
 ( 6... Nc6 { Entwickelt, gibt Weiß aber Lc4+ mit Angriff. [%cal Rf1c4] } )
+( 6... Nxe4?? { 7.Dd5+! greift König und Springer zugleich an. Nimm mit 6...d5 selbst die Mitte. [%cal Rd1d5] } )
 7. e5 { Weiß jagt den Springer. Droht: exf6. [%cal Re5f6] }
 7... Ne4 { Der Springer steht stark in der Mitte und schaut nach f2. [%cal Ge4f2,Ge4c5] [%hint Stelle den Springer ins Zentrum.] }
 8. b4 { Weiß hält c5. }

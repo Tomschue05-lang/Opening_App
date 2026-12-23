@@ -18,8 +18,10 @@
 7... exd5 { Der e-Bauer nimmt zurück, dein Ld7 bekommt Luft. [%hint Nimm mit dem Bauern zurück.] }
 8. Bg2 { Der Läufer greift d5 an. Entwickle trotzdem: Schlägt die weiße Dame auf d5, verliert g4 seine Deckung. }
 8... Nc6 { Dein Springer kommt ins Spiel und greift d4 an. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
+( 8... Bc6? { 9.Sge2 deckt d4 mit Entwicklung. Schlag mit 8...cxd4, solange es geht. [%cal Rg1e2] } )
 9. dxc5 { Weiß nimmt den Bauern und greift weiter d5 an. Hol dir c5 sofort zurück. [%cal Rg2d5] }
 9... Bxc5 { Läufer raus mit Blick auf f2. [%cal Gc5f2] [%hint Hol den Bauern mit dem Läufer zurück.] }
+( 9... Nxe5? { 10.De2 fesselt den Springer an den König. Hol den Bauern mit 9...Lxc5 zurück. [%cal Rd1e2] } )
 10. Qxd5 { Weiß nimmt d5 und greift deinen Läufer an. Droht: Dxc5. [%cal Rd5c5] }
 10... Qb6 { Dame hinter dem Läufer: Beide zielen auf f2. [%cal Gb6f2] [%hint Stell die Dame hinter deinen Läufer.] }
-*
+( 10... b6? { 11.De4+ gibt Schach und bringt die Dame in Sicherheit. Greif mit 10...Db6 f2 und b2 an. [%cal Rd5e4] } ) *

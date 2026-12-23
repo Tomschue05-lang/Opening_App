@@ -7,6 +7,7 @@
 2... Nf6 { Schwarz greift e4 an, dein Sc3 deckt. }
 3. f4 { Das Wiener Gambit: Du greifst e5 an. Droht: fxe5. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
 3... exf4 { Schwarz nimmt an und erlaubt e5. }
+( 3... Nc6? { 4.fxe5 Sxe5 5.d4 jagt deinen Springer, und Weiß bekommt die Mitte. Kontere mit 3...d5. [%cal Rf4e5] } )
 4. e5 { Du jagst den Springer. Droht: exf6. [%cal Ge5f6] [%hint Greif den Springer auf f6 an.] }
 4... Qe7 { Die Dame fesselt den e5-Bauern an die offene e-Linie. [%cal Re7e1] }
 5. Qe2 { Dame gegen Dame: Die Fesselung ist entschärft, der Sf6 muss weg. [%cal Ge2e7] [%hint Stell die Dame auf die e-Linie.] }
@@ -18,4 +19,4 @@
 8. Nxd5 { Der Bauer d5 ist nur scheinbar gedeckt: Der Springer greift die De7 an. [%cal Gd5e7] [%hint Schlag mit Angriff auf die Dame.] }
 8... Qd8 { Die Dame geht deinem Springer aus dem Weg. }
 9. Qe4 { Die Dame deckt den Sd5 und greift f4 an. Droht: Lxf4. [%cal Gc1f4] [%hint Decke den Springer und ziele auf f4.] }
-*
+( 9. Bxf4?? { 9...Dxd5 nimmt den Springer. Rette ihn mit 9.De4, das deckt ihn und hält e5. [%cal Rd8d5] } ) *

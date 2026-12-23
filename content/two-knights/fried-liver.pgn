@@ -15,14 +15,21 @@
 6... Kxf7 { Nimm das Opfer an. [%hint Schlag den Springer mit dem König.] }
 7. Qf3+ { Weiß greift König und Sd5 an. }
 7... Ke6 { Einzige Verteidigung: Der König geht nach vorne. [%hint Weich dem Schach mit dem König aus.] }
+( 7... Ke8? { 8.Lxd5 holt die Figur mit zwei Mehrbauern zurück. Nur 7...Ke6 deckt den Sd5. [%cal Rc4d5] } )
+( 7... Qf6? { 8.Lxd5+ holt die Figur mit Schach zurück. Nur 7...Ke6 deckt den Sd5. [%cal Rc4d5] } )
 8. Nc3 { Weiß greift den gefesselten Sd5 noch einmal an. Droht: Lxd5+. [%cal Rc4d5] }
 8... Nb4 { Der Springer deckt d5 und greift c2 an. Droht: Sxc2+. [%cal Gb4c2] [%hint Der Springer zieht um: mehr Wirkung.] }
+( 8... Ne7? { 9.d4! öffnet die Mitte gegen deinen König. Greif mit 8...Sb4 auch c2 an. [%cal Rd2d4] } )
 9. O-O { Weiß bringt den Turm. Droht: a3. [%cal Ra2a3] }
 9... c6 { Der Bauer deckt deinen gefesselten Sd5. [%cal Gc6d5] [%hint Stütze das Zentrum und gib der Dame Raum.] }
 10. d4 { Weiß öffnet Linien gegen deinen König. Droht: Te1. [%cal Rf1e1] }
 10... Qf6 { Du bietest den Damentausch an. Droht: Dxf3. [%cal Gf6f3] [%hint Gib der Dame ein besseres Feld.] }
+( 10... Nxc2? { 11.dxe5 öffnet die Linien gegen deinen König, der Turm a1 ist unwichtig. Tausch die Damen mit 10...Df6 an. [%cal Rd4e5] } )
+( 10... Bd6? { 11.a3 vertreibt den Sb4, der den Sd5 stützt. Tausch die Damen mit 10...Df6 an. [%cal Ra2a3] } )
 11. Qd1 { Weiß behält die Damen. Droht: Se4. [%cal Rc3e4] }
 11... Ke7 { Dein König verlässt die Fesselung. [%cal Ge7d8] [%hint Der König braucht ein sichereres Feld.] }
+( 11... Bd6? { 12.a3 vertreibt den Sb4, danach fällt der Sd5. Lauf mit 11...Ke7 aus der Fesselung. [%cal Ra2a3] } )
 12. Re1 { Weiß greift e5 an. Droht: Txe5+. [%cal Re1e5] }
 12... Qg6 { Deine Dame weicht aus und zielt auf c2 und g2. [%cal Gg6c2,Gg6g2] [%hint Gib der Dame ein besseres Feld.] }
-*
+( 12... Kd6?? { 13.dxe5+! Dxe5 14.Txe5 gewinnt deine Dame. Zieh sie mit 12...Dg6 aus der Gefahr. [%cal Rd4e5] } )
+( 12... Be6? { 13.Txe5 nimmt den Bauern, und dein König steht offen. Zieh die Dame mit 12...Dg6 aus der Gefahr. [%cal Re1e5] } ) *

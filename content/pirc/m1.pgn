@@ -14,6 +14,7 @@
 ( 2... g6 )
 ( 2... c6 )
 3. Nc3 { Weiß deckt e4. }
+( 3. e5? { 3...dxe5 4.dxe5 Dxd1+ nimmt dir die Rochade, und ...Sg4 greift e5 an. Decke e4 mit 3.Sc3. [%cal Rd6e5] } )
 3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] }
 ( 3... e5 )
 ( 3... e6 )
@@ -71,4 +72,5 @@
 16... Nb6 { Normale Stellung, gleich wird es scharf. [%hint Der Springer sucht ein neues Feld am Damenflügel.] }
 ( 16... Rhe8 )
 ( 16... Kb8 )
-( 16... d5 ) *
+( 16... d5 )
+( 16... b4? { 17.axb4 cxb4 18.Sa4 bringt den Springer in Stellung. Halte die Linien mit 16...Sb6 zu. [%cal Ra3b4] } ) *

@@ -9,8 +9,11 @@
 3... d6 { Dein Bauer vertreibt den Springer, wie immer. [%hint Vertreib den Springer, bevor du e4 holst.] }
 4. Nf3 { Der Springer geht zurück. Jetzt hängt e4. }
 4... Nxe4 { Erst jetzt holst du den Bauern zurück. [%hint Hol den Bauern zurück.] }
+( 4... Bg4? { 5.h3 fragt den Läufer, und du hast einen Bauern weniger. Hol ihn mit 4...Sxe4 zurück. [%cal Rh2h3] } )
 5. Qe2 { Weiß greift den Springer an und will Damen tauschen. Droht: Dxe4+. [%cal Re2e4] }
 5... Qe7 { Die Dame deckt den Springer e4. [%cal Ge7e4] [%hint Decke den Springer mit der Dame.] }
+( 5... d5? { 6.d3 greift den Springer an, der an den König gefesselt ist. Decke mit 5...De7 und fange die Fesselung ab. [%cal Rd2d3] } )
+( 5... Bf5?? { 6.d3 greift den gefesselten Springer an und gewinnt ihn. Decke mit 5...De7. [%cal Rd2d3] } )
 6. d3 { Weiß fragt den Springer. Droht: dxe4. [%cal Rd3e4] }
 6... Nf6 { Der Springer zieht zurück, Weiß hat den Tempo-Gewinn verloren. [%cal Gf6e4] [%hint Zieh den Springer zurück.] }
 7. Bg5 { Weiß bedroht die Bauern vor deinem König. Droht: Lxf6. [%cal Rg5f6] }

@@ -9,6 +9,7 @@
 3... e4 { Gambit: Der Bauer vertreibt den Springer. [%cal Ge4f3] [%hint Vertreib den Springer mit dem Bauern.] }
 4. Qe2 { Die Dame fesselt e4 an deinen König. [%cal Re2e4] }
 4... Nf6 { Du deckst e4 und entwickelst. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+( 4... Qxd5? { 5.Sc3 greift die Dame an, danach fällt e4. Decke e4 mit 4...Sf6 und nimm d5 später. [%cal Rb1c3] } )
 5. Nc3 { Weiß entwickelt und greift e4 an. [%cal Rc3e4] }
 5... Be7 { Du löst die Fesselung: Nun droht ...exf3. [%cal Ge4f3] [%hint Entwickle und befreie den gefesselten Königsbauern.] }
 ( 5... Bf5? { Nach Sd4 und Db5+ fällt dein Bauer b7. } )
@@ -16,6 +17,7 @@
 6. Nxe4 { Weiß gewinnt den Bauern zurück. Droht: Sxf6+. [%cal Re4f6] }
 6... Nxd5 { Der Springer holt d5 zurück und steht zentral. [%cal Gd5c3] [%hint Schlag den vorgerückten weißen Bauern mit dem Springer.] }
 ( 6... O-O )
+( 6... Qxd5? { 7.Sxf6+ gxf6 zerstört deine Bauern vor dem König. Nimm mit dem Springer auf d5. [%cal Re4f6] } )
 7. d4 { Weiß baut die Mitte auf. Droht: c4 gegen deinen Springer. [%cal Rc2c4] }
 7... O-O { Der König geht weg, der Turm kommt auf e8. [%cal Gf8e8] [%hint Rochiere, bevor die e-Linie gefährlich wird.] }
-*
+( 7... Bg4? { 8.h3 fragt den Läufer, danach vertreibt c4 deinen Springer. Rochiere zuerst. [%cal Rh2h3] } ) *

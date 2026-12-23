@@ -13,8 +13,10 @@
 5... e6 { Solide: Die Dame findet kein Ziel. [%hint Öffne den Läufer f8.] }
 6. d4 { Weiß nimmt die Mitte. Dein Springer greift gleich e4 an. }
 6... Nf6 { Dein Springer kommt ins Spiel und drückt auf e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+( 6... c5?? { 7.exd5 cxd4 8.dxe6 reißt deine Stellung auf, dazu hängt b7. Entwickle mit 6...Sf6. [%cal Re4d5] } )
 7. Bd3 { Weiß deckt e4 mit dem Läufer. }
 7... dxe4 { Jetzt tauschen, deine Figuren haben Felder. [%hint Schlag auf e4.] }
+( 7... c5? { 8.exd5 öffnet die Stellung für das weiße Läuferpaar. Tausch zuerst mit 7...dxe4. [%cal Re4d5] } )
 8. Nxe4 { Weiß nimmt mit dem Springer zurück. }
 8... Nxe4 { Der Tausch macht die Stellung einfach. [%hint Tausch die Springer.] }
 9. Qxe4 { Weiß nimmt mit der Dame zurück. Dein Springer vertreibt sie gleich über d7 und f6. }

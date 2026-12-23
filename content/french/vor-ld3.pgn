@@ -17,8 +17,10 @@
 7... Bd7 { Erst ...Ld7! Sonst kommt nach ...Sxd4 Sxd4 Dxd4 das Schach Lb5+ mit Damengewinn. [%cal Rd3b5] [%hint Entwickle zuerst den Damenläufer, er deckt b5.] }
 ( 7... Nxd4?? { Falle: 8.Sxd4 Dxd4 9.Lb5+ und die Dame auf d4 geht verloren. } )
 8. O-O { Weiß ist sicher und opfert d4 bewusst. }
+( 8. Be3? { 8...Dxb2 nimmt den Bauern und droht mehr. Rochiere: Nimmt Schwarz dann d4, bekommst du Angriff. [%cal Rb6b2] } )
 8... Nxd4 { Weiß opfert den Bauern d4 (Milner-Barry-Gambit). Nimm ihn. [%hint Nimm den Bauern auf d4.] }
 9. Nxd4 { Weiß tauscht die Springer. }
+( 9. Be3? { 9...Sxf3+ und ...Dxb2 nimmt dir einen zweiten Bauern. Entwickle mit 9.Sbd2. [%cal Rd4f3] } )
 9... Qxd4 { Du hast einen Bauern gewonnen, musst aber die Entwicklung nachholen. Droht: Dxe5. [%cal Gd4e5] [%hint Nimm mit der Dame zurück.] }
 10. Nc3 { Weiß entwickelt mit Tempo. Droht: Sb5. [%cal Rc3b5] }
 10... a6 { Dein Bauer verhindert Sb5, das die Dame und c7 angreift. [%cal Rc3b5] [%hint Halte das Feld b5 unter Kontrolle.] }

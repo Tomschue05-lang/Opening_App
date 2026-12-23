@@ -17,8 +17,9 @@
 7... dxc2 { Du schlägst und greifst die Dame an. [%cal Gd3c2] [%hint Schlag und greife die Dame an.] }
 8. Qxc2 { Weiß nimmt zurück und plant 0-0-0. Droht: Sd5. [%cal Rc3d5] }
 8... Nf6 { Entwickelt den Königsspringer. [%hint Entwickle den Königsspringer.] }
+( 8... Nd4? { Der Springer zieht zum zweiten Mal, und Weiß rochiert mit Angriff. Entwickle mit 8...Sf6. } )
 9. O-O-O { Weiß bringt den König weg und den Turm auf die d-Linie. Droht: Sb5. [%cal Rc3b5] }
 9... Be6 { Der Läufer entwickelt sich und greift c4 an. [%cal Gc8e6,Ge6c4] [%hint Entwickle den Läufer und greife c4 an.] }
 10. Be2 { Weiß entwickelt den letzten Läufer. Droht: Sb5. [%cal Rc3b5] }
 10... g6 { Du bereitest das Fianchetto vor. [%cal Gg7g6] [%hint Mach Platz für den Königsläufer.] }
-*
+( 10... Bxc4?? { 11.Lxc4 bringt dem Läufer die starke Diagonale nach f7. Bereite mit 10...g6 die Entwicklung des Läufers vor. [%cal Re2c4] } ) *

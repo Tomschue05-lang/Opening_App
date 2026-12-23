@@ -13,18 +13,24 @@
 5... Bc5 { Max Lange: Der Läufer zielt auf f2. [%cal Gc5f2] [%hint Bring den Königsläufer ins Spiel.] }
 6. e5 { Weiß jagt den Springer. Mit d5 schlägst du zurück. Droht: exf6. [%cal Re5f6] }
 6... d5 { Du schlägst im Zentrum zurück. [%cal Gd5c4] [%hint Vertreib den Läufer mit einem Bauern.] }
+( 6... Ne4?? { 7.Te1 greift den Springer an, und f2 ist gedeckt. Kontere mit 6...d5 gegen den Lc4. [%cal Rf1e1] } )
 7. exf6 { Weiß nimmt den Springer, du den Läufer. Droht: fxg7. [%cal Rf6g7] }
 7... dxc4 { Nimm die Figur. [%hint Gewinne den Läufer mit einem Bauernschlag.] }
 8. Re1+ { Weiß gibt Schach. Dein Le6 blockt. }
 8... Be6 { Blockt das Schach und entwickelt. [%hint Bring den Damenläufer ins Spiel.] }
 9. Ng5 { Weiß greift e6 an. Droht: Sxe6. [%cal Rg5e6] }
 9... Qd5 { Die Dame greift den Sg5 an und deckt e6 und den Lc5. [%cal Gd5g5] [%hint Aktiviere die Dame mit Druck auf den Springer.] }
+( 9... Qxf6?? { 10.Sxe6 fxe6 11.Dh5+ gewinnt den Lc5. Mit 9...Dd5 deckst du ihn und e6. [%cal Rg5e6] } )
+( 9... gxf6?? { 10.Sxe6 fxe6 11.Dh5+ gewinnt den Lc5. Mit 9...Dd5 deckst du ihn und e6. [%cal Rg5e6] } )
 10. Nc3 { Weiß nutzt die Fesselung und jagt deine Dame. Droht: Sxd5. [%cal Rc3d5] }
 10... Qf5 { Die Dame schaut auf e4 und f6. [%cal Gf5f6] [%hint Aktiviere die Dame mit Druck auf den Springer.] }
+( 10... Qd6?? { 11.fxg7 greift den Turm an und wandelt bald um. Halte f6 mit 10...Df5 unter Kontrolle. [%cal Rf6g7] } )
 11. Nce4 { Weiß greift c5 und e6 an. Droht: Sxe6. [%cal Rg5e6] }
 11... O-O-O { Der König verlässt die e-Linie, und der Turm stützt d4. [%hint Sichere den König und aktiviere den Turm.] }
 12. g4 { Weiß jagt deine Dame. Droht: gxf5. [%cal Rg4f5] }
 12... Qe5 { Deine Dame bleibt in der Mitte und schaut auf f6. [%cal Ge5f6] [%hint Deine Dame ist angegriffen und braucht ein neues Feld.] }
+( 12... Qd5?? { 13.fxg7 greift den Turm an, und Sf6 folgt. Halte mit 12...De5 das Feld f6 im Blick. [%cal Rf6g7] } )
+( 12... Qg6? { 13.Sxe6 fxe6 14.fxg7 gewinnt Material. Halte mit 12...De5 den Se4 und f6 im Blick. [%cal Rg5e6] } )
 13. Nxe6 { Weiß tauscht den Läufer. }
 13... fxe6 { Du nimmst zurück und deckst d5. [%cal Ge6d5] [%hint Nimm mit einem Bauern zurück.] }
-*
+( 13... Qxe6? { 14.Sxc5 gewinnt den Läufer c5. Nimm mit 13...fxe6, dann bleibt er gedeckt. [%cal Re4c5] } ) *

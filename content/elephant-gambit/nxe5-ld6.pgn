@@ -11,8 +11,10 @@
 4... dxe4 { Du schlägst e4. [%hint Nimm den Bauern und öffne die d-Linie.] }
 5. Bc4 { Weiß greift f7 an. Droht: Lxf7+. [%cal Rc4f7] }
 5... Bxe5 { Der Läufer schlägt den Springer. [%cal Gd6e5] [%hint Schlag den Springer mit dem Läufer.] }
+( 5... Be6? { 6.Lxe6 Lxe5 7.Dh5 gewinnt Material, denn f7 und e5 hängen. Nimm zuerst mit 5...Lxe5. [%cal Rc4e6] } )
 6. Qh5 { Weiß greift f7 und e5 gleichzeitig an. Droht: Dxf7#. [%cal Rh5f7] }
 6... Qe7 { Die Dame deckt den Le5 und f7. [%cal Ge7e5,Ge7f7] [%hint Die Dame deckt und übt Druck aus.] }
+( 6... g6?? { 7.Dxe5+ gewinnt den Läufer und danach den Turm h8. Decke ihn mit 6...De7. [%cal Rh5e5] } )
 7. Qxe5 { Weiß nimmt den Läufer zurück und bietet den Damentausch an. }
 7... Qxe5 { Du tauschst die Damen. [%cal Ge7e5] [%hint Tausche die Damen.] }
 8. dxe5 { Weiß hat das Läuferpaar, aber einen schwachen Bauern auf e5. }
@@ -23,4 +25,4 @@
 10... Rd8 { Der Turm auf die offene d-Linie. [%cal Ga8d8] [%hint Der Turm besetzt die offene d-Linie.] }
 11. Bd5 { Weiß greift e4 ein zweites Mal an. }
 11... Nge7 { Du entwickelst und tauschst bald. [%cal Gg8e7] [%hint Entwickle den Königsspringer.] }
-*
+( 11... Nd4? { 12.0-0-0 entwickelt mit Angriff auf d4. Greif mit 11...Sge7 den Läufer an. [%cal Re1c1] } ) *

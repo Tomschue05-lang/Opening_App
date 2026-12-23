@@ -14,6 +14,7 @@
 ( 2... Nd7 )
 ( 2... c6 )
 3. Nc3 { Weiß deckt e4. }
+( 3. e5? { 3...dxe5 4.dxe5 Dxd1+ nimmt dir die Rochade, und ...Sg4 greift e5 an. Decke e4 mit 3.Sc3. [%cal Rd6e5] } )
 3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] }
 ( 3... e5 )
 ( 3... Nbd7 )
@@ -44,6 +45,7 @@
 ( 8... Bxf3 )
 9. dxe5 { Weiß tauscht und vereinfacht. }
 9... dxe5 { Die d-Linie ist offen. [%cal Gd8d1] [%hint Schlag zurück und öffne die Linie.] }
+( 9... Bxf3?? { 10.exf6! nimmt den Springer, und dein Läufer hängt. Nimm zuerst mit 9...dxe5 zurück. [%cal Re5f6] } )
 10. Qxd8 { Weiß tauscht die Damen. }
 10... Raxd8 { Beide Türme kommen ins Spiel. [%cal Gd8d1] [%hint Welcher Turm schlägt, damit beide Türme ins Spiel kommen?] }
 ( 10... Rfxd8 )
@@ -52,6 +54,7 @@
 ( 11... a6 )
 ( 11... h6 )
 ( 11... b6 )
+( 11... Nb4? { 12.Lc5! greift Springer und Turm zugleich an. Tausch zuerst mit 11...Lxf3. [%cal Re3c5] } )
 12. Bxf3 { Weiß nimmt zurück. Dein Springer springt nach d4. }
 12... Nd4 { Der Springer steht stark auf d4. [%cal Gd4c2] [%csl Yd4] [%hint Ein Springer auf das starke Feld d4.] }
 *

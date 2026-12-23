@@ -11,6 +11,9 @@
 4... Qxd5 { Die Dame holt den Bauern und greift e5 an. [%cal Gd5e5] [%hint Hol den Bauern mit der Dame zurück.] }
 5. d4 { Weiß stützt den Springer. }
 5... exd3 { En passant: Du schlägst im Vorbeigehen. [%cal Ge4d3] [%hint Schlag im Vorbeigehen.] }
+( 5... f6?? { 6.Lc4! greift die Dame an, danach kommt Dh5+. Nimm im Vorbeigehen mit 5...exd3. [%cal Rf1c4] } )
+( 5... Bd6?? { 6.Lc4! greift die Dame an, danach droht Dh5 auf f7. Nimm im Vorbeigehen mit 5...exd3. [%cal Rf1c4] } )
+( 5... Nc6? { 6.Lc4! greift die Dame an, danach fällt f7. Nimm im Vorbeigehen mit 5...exd3. [%cal Rf1c4] } )
 6. Nxd3 { Weiß holt den Bauern zurück. }
 6... Nf6 { Dein Springer kommt ins Spiel und deckt d5. [%cal Gg8f6] [%hint Entwickle den Königsspringer.] }
 7. Nc3 { Weiß jagt deine Dame. Droht: Sxd5. [%cal Rc3d5] }

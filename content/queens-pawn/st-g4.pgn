@@ -16,8 +16,11 @@
 7... Bg6 { Der Läufer weicht aus und blickt weiter auf c2. [%cal Gg6c2] [%hint Rette den angegriffenen Läufer.] }
 8. h4 { Weiß stürmt am Königsflügel. }
 8... Nf6 { Entwickelt den Springer und bewacht das Feld h5. [%cal Gf6h5] [%hint Entwickle eine Figur, die h5 bewacht.] }
+( 8... h6? { 9.Txg6 fxg6 10.Ld3 reißt deine Königsstellung auf. Entwickle mit 8...Sf6. [%cal Rg5g6] } )
 9. Ne5 { Weiß greift den Lg6 an. }
 9... Nbd7 { Fordere den starken Springer e5 heraus. [%cal Gd7e5] [%hint Entwickle mit Angriff auf den Springer e5.] }
+( 9... h6?? { 10.Txg6 fxg6 11.Dd3 greift g6 an, und dein König steht offen. Frag den Se5 mit 9...Sbd7. [%cal Rg5g6] } )
 10. h5 { Weiß jagt den Läufer. Droht: hxg6. [%cal Rh5g6] }
 10... Bf5 { Der Läufer bleibt gesund, du hast den Bauern mehr. [%hint Weich dem h-Bauern aus.] }
-*
+( 10... Nxh5?? { 11.Txh5 Lxh5 12.Dxh5 gibt Weiß zwei Figuren für den Turm. Rette den Läufer mit 10...Lf5. [%cal Rg5h5] } )
+( 10... Bxh5?? { 11.Txh5 Sxh5 12.Dxh5 gibt Weiß zwei Figuren für den Turm. Rette den Läufer mit 10...Lf5. [%cal Rg5h5] } ) *

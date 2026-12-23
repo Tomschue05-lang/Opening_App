@@ -14,10 +14,12 @@
 5. Bg5 { Weiß fesselt den Sf6 an die Dame. }
 5... h6 { Du fragst den Läufer, ob er weiter fesseln will. [%cal Gh6g5] [%hint Befrage den fesselnden Läufer.] }
 ( 5... O-O )
+( 5... Nxe4?? { 6.dxe4 gewinnt den Springer: Nach 6...f6 zieht der Lg5 einfach weg. [%cal Rd3e4] } )
 6. Bh4 { Weiß hält die Fesselung. Mit g5 vertreibst du den Läufer. }
 6... g5 { Du brichst die Fesselung deines Sf6 endgültig. [%cal Gg5h4] [%hint Jage den Läufer noch einmal.] }
 7. Bg3 { Der Läufer weicht aus und schaut nach e5. Droht: Sxe5. [%cal Rf3e5] }
 7... d6 { Dein Bauer stützt e5 und öffnet deinem Lc8 den Weg. [%cal Gd6e5] [%hint Festige das Zentrum mit einem Bauern.] }
+( 7... Ng4? { 8.h3 vertreibt den Springer, danach fällt e5. Decke e5 mit 7...d6. [%cal Rh2h3] } )
 8. Na4 { Weiß will deinen Lc5 tauschen. Droht: Sxc5. [%cal Ra4c5] }
 8... Qe7 { Die Dame hält e5, falls Weiß auf c5 tauscht. [%cal Ge7e5] [%hint Deck deinen Königsbauern noch einmal.] }
 *
