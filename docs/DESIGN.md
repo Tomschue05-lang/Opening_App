@@ -1,6 +1,8 @@
 # Design: Verbindliche Spezifikation & Audit
 
 Stand: 20.12.2026. Grundlage: Live-Screenshots der laufenden App (`Openings`, `Wiederholen`, `Gegen Maia`), Chess.com-Referenzen für Brett/Pfeile/Highlights sowie das bisherige E1-Audit (inkl. `Opening`, `Übersicht`, `Gemischt-Auswahl`, `Analyse`, `Ansehen`, hell/dunkel).
+
+Für den Repertoire-Baum und die vier Designs (Hell, Dunkel, Modern, Neon) gilt zusätzlich [design.md, Abschnitt 10.16](anforderungen/design.md); bei Widersprüchen geht er vor.
 Verbindlich bleiben die fachlichen Vorgaben in [ANFORDERUNGEN.md](ANFORDERUNGEN.md), Abschnitt 10 (soweit hier nicht explizit aktualisiert, z. B. senkrechte Bewertungsleiste und Entfall überflüssiger Untertitel).
 
 Entwürfe zum Abgleich: [design/index.html](design/index.html).

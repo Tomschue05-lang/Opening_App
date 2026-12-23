@@ -1,0 +1,22 @@
+[Event "Slav Defense: 4.Lg5 Se4: 6.e3?? verliert den Läufer"]
+[Result "*"]
+
+1. d4
+d5 { Besetzt das Zentrum und stoppt e2-e4. [%hint Besetze das Zentrum mit einem Bauern.] }
+2. c4
+c6 { Stützt d5, der Läufer c8 bleibt frei. [%hint Stütze das Zentrum und gib der Dame Raum.] }
+3. Nc3
+Nf6 { Der Springer deckt d5 und bewacht e4. [%hint Entwickle den Königsspringer zum Zentrum.] }
+4. Bg5
+Ne4 { Der Springer greift Lg5 und Sc3 an. [%cal Ge4g5,Ge4c3] [%hint Spring mit Angriff auf zwei Figuren.] }
+5. Nxe4
+dxe4 { Schlag zurück, der Bauer e4 nimmt Weiß Felder. [%cal Ge4f3] [%hint Hol die Figur mit dem Bauern zurück.] }
+6. e3 { Ein Fehler: Jetzt ist der Lg5 ungedeckt. [%cal Gd8a5] }
+6... Qa5+ { Schach und Angriff auf den Läufer in einem Zug. [%cal Ga5e1,Ga5g5] [%hint Such ein Schach, das zugleich den Läufer angreift.] }
+7. Qd2
+Qxg5 { Eine ganze Figur: e3 versperrt der Dame den Weg. [%hint Was hängt nach dem Block noch?] }
+8. h4
+Qh6 { Die Dame geht zurück und bleibt sicher. [%hint Weich dem h-Bauern aus.] }
+9. Ne2
+e5 { Öffne die Mitte, solange Weiß eine Figur weniger hat. [%cal Ge5d4] [%hint Greif d4 mit einem Bauern an.] }
+*

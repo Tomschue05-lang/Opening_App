@@ -2,6 +2,7 @@
   // Linke Spalte der Trainingsseite: die Gruppe der Linie mit ihren Nachbar-Variationen zum Springen.
   import type { Opening } from '../lib/api';
   import { progress, variationPath } from '../lib/progress.svelte';
+  import { variationTitle } from '../lib/variation-title';
 
   let { opening, current }: { opening: Opening; current: string } = $props();
 
@@ -16,9 +17,12 @@
     <h3>{group?.name || 'Weitere Linien'}</h3>
     <ul>
       {#each list as v (v.id)}
+        {@const t = variationTitle(v, opening.name)}
         <li>
           <a href="#{variationPath(opening.id, v.id)}" class:on={v.id === current} aria-current={v.id === current ? 'page' : undefined}>
-            <span class="t">{v.title}</span>
+            <span class="t">
+              {t.name}{#if t.moves}<small>{t.moves}</small>{/if}
+            </span>
             <span class="s" aria-label="{stars(v.id)} von 3 Sternen">
               {#if stars(v.id)}{'★'.repeat(stars(v.id))}{/if}
             </span>
@@ -77,6 +81,12 @@
   a.on {
     font-weight: 600;
     background: var(--accbg);
+  }
+  small {
+    display: block;
+    font-size: var(--t-xs);
+    font-weight: 400;
+    color: var(--mute);
   }
   .s {
     flex: none;

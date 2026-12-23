@@ -1,0 +1,24 @@
+[Event "Queen's Pawn Game: 2.Sc3 und 3.Lg5: ...Db6 gegen b2"]
+[Result "*"]
+
+1. d4
+d5 { Nimm dir auch einen Platz in der Mitte und bewach e4. [%cal Gd5e4] [%hint Besetze die Mitte mit einem Bauern.] }
+2. Nc3
+c6 { Stützt d5 und öffnet der Dame den Weg nach b6. [%cal Gd8b6] [%hint Stütze das Zentrum mit einem kleinen Bauernzug.] }
+3. Bg5
+Bf5 { Auch gegen Lg5 gilt: erst den Läufer heraus. [%cal Gf5c2] [%hint Welche Figur muss vor ...e6 ins Freie?] }
+4. e3
+h6 { Frag den Läufer, ob er tauschen oder zurückgehen will. [%cal Gh6g5] [%hint Schick den Läufer g5 weg.] }
+5. Bh4
+Qb6 { Der Läufer fehlt am Damenflügel: Du greifst b2 an. [%cal Gb6b2] [%hint Welcher weiße Bauer hat seinen Verteidiger verloren?] }
+6. Rb1
+e6 { b2 ist gedeckt, also baust du weiter auf. [%hint Stütze d5 und öffne den Läufer f8.] }
+7. Bd3
+Bxd3 { Tausche seinen guten Läufer ab, bevor er angreift. [%hint Welche weiße Figur ist für dich am gefährlichsten?] }
+8. cxd3
+Nd7 { Der Springer macht sich bereit für ...c5. [%cal Gd7c5] [%hint Entwickle den Damenspringer.] }
+9. Nf3
+Be7 { Du bietest den Tausch des Lh4 an. [%cal Ge7h4] [%hint Stell den Königsläufer dem weißen Läufer entgegen.] }
+10. O-O
+Bxh4 { Nach dem Tausch hat Weiß keinen Läufer mehr. [%hint Tausche den letzten weißen Läufer.] }
+*

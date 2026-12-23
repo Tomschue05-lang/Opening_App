@@ -33,6 +33,7 @@
     type Variation,
   } from '../lib/api';
   import { de, dests } from '../lib/chess';
+  import { loadOpening, loadOverview } from '../lib/opening-cache';
   import { engine, type Score } from '../lib/engine';
   import { requestWrongMove } from '../lib/wrong-move';
   import { Trainer } from '../lib/trainer.svelte';
@@ -48,6 +49,7 @@
     orderedLines,
     pickNew,
     progressOf,
+    remainingToday,
     type LearnItem,
     type LearnSession,
   } from '../lib/learn-core';
@@ -73,6 +75,7 @@
     type PerfectSession,
   } from '../lib/perfect-core';
   import { streakLine, streakWrong } from '../lib/streak.svelte';
+  import { variationTitle } from '../lib/variation-title';
 
   let {
     openingId: openingIdProp,
@@ -112,10 +115,14 @@
     if (!learn) return;
     untrack(async () => {
       try {
-        const ids = openingIdProp ? [openingIdProp] : (await api.openings()).openings.map((o) => o.id);
-        const lines: LearnItem[] = [];
-        for (const id of ids) lines.push(...orderedLines(await api.opening(id)));
-        const picked = pickNew(progress, lines);
+        const ids = openingIdProp ? [openingIdProp] : (await loadOverview()).openings.map((o) => o.id);
+        // Nur so viele Openings laden, bis die neuen Linien für heute feststehen
+        const left = remainingToday(progress);
+        const picked: LearnItem[] = [];
+        for (const id of ids) {
+          if (picked.length >= left) break;
+          picked.push(...pickNew(progress, orderedLines(await loadOpening(id))).slice(0, left - picked.length));
+        }
         lCount = picked.length;
         lq = picked.length ? buildSession(picked) : null;
       } catch (e) {
@@ -182,11 +189,11 @@
       try {
         if (mx) {
           mixedData = await api.mixed(oid, oids);
-          opening = oid ? await api.opening(oid) : null;
+          opening = oid ? await loadOpening(oid) : null;
           if (oids) openingNames = Object.fromEntries(Object.values(mixedData.variations).map((v) => [v.opening, v.opening_name]));
           newMixedRound();
         } else if (oid && vid) {
-          opening = await api.opening(oid);
+          opening = await loadOpening(oid);
           const v = opening.variations.find((x) => x.id === vid);
           if (!v) throw new ApiError(404, '', 'Diese Linie gibt es nicht.');
           startVariation(v);
@@ -312,7 +319,7 @@
           stars: t.stars,
           errors: t.errors,
           hints: t.hints,
-          mode: lStep?.phase === 'recap' ? 'recap' : mixed ? 'mixed' : ab !== undefined ? 'weak' : 'train',
+          mode: mixed ? 'mixed' : ab !== undefined ? 'weak' : 'train',
           wrongPlies: [...t.wrongPlies],
           rightPlies: [...t.rightPlies],
         }),
@@ -630,12 +637,14 @@
   let conceptOpen = $state(untrack(() => !perfect && !review)); // wie Entwurf C: Kernidee und Pläne sichtbar, außer wenn die Linie geheim ist
   let ideaShapes = $state<Shape[] | null>(null);
   const conceptSummary = $derived(variation?.summary ?? finished?.summary); // hidePlans blendet Pläne bei offenem Quiz aus
-  const analysisSuffix = $derived(variation ? `: ${variation.title}` : finished ? `: ${finished.title}` : '');
+  /** Name groß, Züge klein darunter, wie in der Liste am Opening */
+  const named = $derived(variation && variationTitle(variation, opening?.name));
+  const analysisSuffix = $derived(named ? `: ${named.name}` : finished ? `: ${finished.title}` : '');
   const heading = $derived(
     mode === 'analysis'
       ? `Analyse${analysisSuffix}`
-      : variation
-        ? variation.title
+      : named
+        ? named.name
         : finished
           ? finished.title
           : perfect && pSession
@@ -662,19 +671,7 @@
       perfect ? (pIds.length === 1 ? `${pIds[0]}/` : '') : mixed ? (openingId ? `${openingId}/` : '') : `${openingId}/${variationId}`,
     ),
   );
-  const crumb = $derived(
-    perfect
-      ? opening
-        ? `${opening.name} · perfektionieren`
-        : 'Perfektionieren'
-      : mixed
-        ? opening
-          ? `${opening.name} · gemischt`
-          : openingIds
-            ? 'Gemischt'
-            : 'Alle Openings · gemischt'
-        : (opening?.name ?? ''),
-  );
+  const crumb = $derived(perfect ? 'Perfektionieren' : !mixed ? '' : opening || openingIds ? 'Gemischt' : 'Gemischt, alle Openings');
   // „Gemischt: Pirc, Danish Gambit und 3 weitere“ (nur bei einer Auswahl aus mehreren Openings)
   const pickSummary = $derived.by(() => {
     if (!openingIds || !mixedData) return '';
@@ -705,10 +702,10 @@
   }
 
   async function startPerfectSession(given: string[]) {
-    const ids = given.length ? given : (await api.openings()).openings.map((o) => o.id); // ohne IDs: alle Openings
+    const ids = given.length ? given : (await loadOverview()).openings.map((o) => o.id); // ohne IDs: alle Openings
     if (!ids.length) throw new Error('Keine Openings vorhanden.');
     pIds = ids;
-    const os = await Promise.all(ids.map((id) => api.opening(id)));
+    const os = await Promise.all(ids.map(loadOpening));
     opening = os.length === 1 ? os[0] : null;
     pNames = Object.fromEntries(os.map((o) => [o.id, o.name]));
     pItems = os.flatMap((o) => o.variations);
@@ -797,10 +794,10 @@
     <h2>{lCount ? 'Neu gelernt' : 'Nichts Neues'}</h2>
     <p>
       {lCount
-        ? `${lCount} ${lCount === 1 ? 'neue Linie' : 'neue Linien'} geschafft. Sie sind morgen zur Wiederholung dran.`
+        ? `${lCount} ${lCount === 1 ? 'neue Linie' : 'neue Linien'} geschafft.`
         : 'Heute gibt es keine neue Linie mehr. Das Tageslimit ist erreicht oder alles wurde schon geübt.'}
     </p>
-    <a class="btn pri" href="#/">Zur Startseite</a>
+    <a class="btn pri" href={openingIdProp ? `#/o/${openingIdProp}` : '#/'}>{openingIdProp ? 'Zurück zum Opening' : 'Zur Startseite'}</a>
   </section>
 {:else if trainer && board}
   <div class="fit">
@@ -811,10 +808,14 @@
           <p class="who">
             <span class="piece" aria-hidden="true">{trainer!.side === 'w' ? '♔' : '♚'}</span>
             <span class="wt">
-              <span class="on">{reviewHidden ? 'Abschluss' : crumb} · {trainer!.side === 'w' ? 'Weiß' : 'Schwarz'}</span>
-              <span class="seen" class:stale={seen.stale}>
-                {seen.never ? seen.text : `zuletzt ${seen.text}`}{seen.stale ? ' · auffrischen' : ''}
-              </span>
+              {#if reviewHidden}
+                <span class="on">Abschluss</span>
+              {:else if opening}
+                <a class="on" href="#/o/{opening.id}" title="Zurück zum Opening">{opening.name}</a>
+              {/if}
+              {#if crumb}<span class="on">{crumb}</span>{/if}
+              {#if named?.moves && !reviewHidden}<span>{named.moves}</span>{/if}
+              <span>{trainer!.side === 'w' ? 'Weiß' : 'Schwarz'}, {seen.never ? seen.text : `zuletzt ${seen.text}`}</span>
             </span>
           </p>
           {#if mode === 'train' && !watch && !perfect && !review && trainer!.myMovesTotal > 0}
@@ -1295,10 +1296,8 @@
   }
   .wt .on {
     color: var(--ink);
-  }
-  .seen.stale {
-    color: var(--warn);
-    font-weight: 600;
+    text-underline-offset: 0.2em;
+    text-decoration-color: var(--line);
   }
   /* König in der eigenen Farbe; füllt die Spalte des Aufklapp-Pfeils, der Text steht bündig mit dem Titel */
   .piece {

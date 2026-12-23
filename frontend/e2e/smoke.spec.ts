@@ -33,6 +33,8 @@ async function ersteVariation(page: Page) {
 test.describe('Routen ohne Konsolenfehler', () => {
   const routen = [
     '#/',
+    '#/z/e4',
+    '#/liste',
     '#/o/pirc',
     '#/o/pirc/uebersicht',
     '#/mixed',
@@ -68,6 +70,114 @@ test.describe('Routen ohne Konsolenfehler', () => {
     await page.waitForSelector('cg-board');
     await page.waitForTimeout(500);
     expect(fehler).toEqual([]);
+  });
+});
+
+test.describe('Repertoire-Baum', () => {
+  /** Klick auf ein Feld des Baum-Bretts; `schwarz`: Schwarz steht unten, `mal`: 2 für einen Doppelklick */
+  async function klick(page: Page, sq: string, { schwarz = false, mal = 1 } = {}) {
+    const box = (await page.locator('[data-board]').boundingBox())!;
+    const s = box.width / 8;
+    const [f, r] = [sq.charCodeAt(0) - 97, Number(sq[1]) - 1];
+    const [x, y] = schwarz ? [7 - f, r] : [f, 7 - r];
+    await page.mouse.click(box.x + (x + 0.5) * s, box.y + (y + 0.5) * s, { clickCount: mal, delay: 20 });
+  }
+
+  test('Klick auf das Zielfeld geht direkt in den Zug, zurück geht es mit der Zurück-Taste', async ({ page }) => {
+    const fehler = beobachte(page);
+    await page.goto('/#/');
+    await expect(page.getByRole('heading', { name: 'Erster Zug' })).toBeVisible();
+    await klick(page, 'e4');
+    await expect(page).toHaveURL(/#\/z\/e4$/);
+    await page.waitForTimeout(600);
+    await klick(page, 'c5');
+    await expect(page).toHaveURL(/#\/o\/sicilian$/);
+    await page.goBack();
+    await expect(page).toHaveURL(/#\/z\/e4$/);
+    await expect(page.locator('[data-card]').first()).toBeVisible();
+    expect(fehler).toEqual([]);
+  });
+
+  test('beim Ziehen steht das Brett still, nur der Baum daneben wechselt', async ({ page }) => {
+    await page.goto('/#/');
+    await expect(page.getByRole('heading', { name: 'Erster Zug' })).toBeVisible();
+    // Platz und Größe aller großen Bretter in jedem Bild mitschreiben
+    await page.evaluate(() => {
+      const plaetze = new Set<string>();
+      Object.assign(window, { plaetze });
+      const bild = () => {
+        for (const b of document.querySelectorAll('[data-board]')) {
+          const r = b.getBoundingClientRect();
+          plaetze.add([r.x, r.y, r.width].map(Math.round).join(' '));
+        }
+        requestAnimationFrame(bild);
+      };
+      bild();
+    });
+    await klick(page, 'e4');
+    await expect(page).toHaveURL(/#\/z\/e4$/);
+    await page.waitForTimeout(500);
+    await page.keyboard.press('ArrowLeft');
+    await expect(page.locator('[data-card].active')).toContainText('1.e4');
+    await page.waitForTimeout(500);
+    expect(await page.evaluate(() => [...(window as unknown as { plaetze: Set<string> }).plaetze])).toHaveLength(1);
+  });
+
+  test('Klick auf das markierte Feld nimmt den Zug zurück, ein Doppelklick zählt einmal', async ({ page }) => {
+    const fehler = beobachte(page);
+    await page.goto('/#/');
+    await expect(page.getByRole('heading', { name: 'Erster Zug' })).toBeVisible();
+    await page.waitForTimeout(600);
+    await klick(page, 'd4', { mal: 2 });
+    await page.waitForTimeout(700);
+    await expect(page).toHaveURL(/#\/z\/d4$/);
+    await klick(page, 'd4');
+    await expect(page).toHaveURL(/#\/$/);
+    // Die Karte, aus der man kommt, bleibt hervorgehoben
+    await expect(page.locator('[data-card].active')).toContainText('1.d4');
+    expect(fehler).toEqual([]);
+  });
+
+  test('am Opening: Zeigt ein Pfeil auf das markierte Feld, geht es weiter, das andere nimmt zurück', async ({ page }) => {
+    const schwarz = { schwarz: true };
+    const anzahl = page.locator('header .sub');
+    await page.goto('/#/o/caro-kann');
+    await expect(page.getByRole('region', { name: 'Variationen' }).getByRole('listitem').first()).toBeVisible();
+    await page.waitForTimeout(600);
+    await klick(page, 'd4', schwarz); // 2.d4 d5: markiert sind d7 und d5, auf d5 schlägt 3.exd5
+    await expect(anzahl).toContainText(' von ');
+    const nachD4 = (await anzahl.textContent())!;
+    await page.waitForTimeout(600);
+    await klick(page, 'd5', schwarz); // 3.exd5 cxd5: markiert sind c6 und d5
+    await expect(anzahl).not.toHaveText(nachD4);
+    await expect(anzahl).toContainText(' von ');
+    await page.waitForTimeout(600);
+    await klick(page, 'c6', schwarz);
+    await expect(anzahl).toHaveText(nachD4);
+    await page.waitForTimeout(500);
+    await klick(page, 'd7', schwarz);
+    await expect(anzahl).not.toContainText(' von ');
+  });
+
+  test('am Opening endet der Baum: Liste der Variationen, ein Klick startet das Training', async ({ page }) => {
+    const fehler = beobachte(page);
+    const o = await ersteVariation(page);
+    await page.goto('/#/o/pirc');
+    const zeilen = page.getByRole('region', { name: 'Variationen' }).getByRole('listitem');
+    await expect(zeilen).toHaveCount(o.variations.length);
+    await zeilen.first().getByRole('link').first().click();
+    await expect(page).toHaveURL(/#\/o\/pirc\/v\//);
+    await page.waitForSelector('cg-board piece');
+    await expect(page.getByRole('link', { name: 'Pirc Defense' })).toHaveAttribute('href', '#/o/pirc');
+    expect(fehler).toEqual([]);
+  });
+
+  test('Suche springt zum Opening', async ({ page }) => {
+    await page.goto('/#/');
+    await page.getByRole('searchbox').fill('caro');
+    await expect(page.getByRole('option').first()).toBeVisible();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/#\/o\/caro-kann/);
   });
 });
 
@@ -132,7 +242,7 @@ test.describe('Training', () => {
 
 test.describe('Handy 390x844', () => {
   test.use({ viewport: { width: 390, height: 844 } });
-  for (const route of ['#/', '#/o/pirc', '#/insights']) {
+  for (const route of ['#/', '#/z/e4', '#/liste', '#/o/pirc', '#/insights']) {
     test(`kein waagerechtes Scrollen auf ${route}`, async ({ page }) => {
       await page.goto('/' + route);
       await page.waitForLoadState('networkidle');
@@ -143,15 +253,17 @@ test.describe('Handy 390x844', () => {
   }
 });
 
-test('Hell/Dunkel-Schalter', async ({ page }) => {
+test('Design-Menü wechselt das Design und merkt es sich', async ({ page }) => {
   await page.goto('/#/');
-  const schalter = page.getByRole('switch', { name: 'Dunkler Modus' });
-  await expect(schalter).toBeVisible();
-  const vorher = await schalter.getAttribute('aria-checked');
-  const themeVorher = await page.evaluate(() => document.documentElement.dataset.theme);
-  await schalter.click();
-  await expect(schalter).not.toHaveAttribute('aria-checked', vorher!);
-  await expect.poll(() => page.evaluate(() => document.documentElement.dataset.theme)).not.toBe(themeVorher);
-  await schalter.click();
-  await expect(schalter).toHaveAttribute('aria-checked', vorher!);
+  const design = () => page.evaluate(() => document.documentElement.dataset.theme);
+  const waehle = async (name: string) => {
+    await page.getByRole('button', { name: 'Design' }).click();
+    await page.getByRole('menuitemradio', { name }).click();
+  };
+  await waehle('Neon');
+  await expect.poll(design).toBe('neon');
+  await page.reload();
+  expect(await design()).toBe('neon');
+  await waehle('Hell');
+  await expect.poll(design).toBe('light');
 });

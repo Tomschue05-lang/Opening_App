@@ -15,6 +15,16 @@ describe('router parse', () => {
   });
 });
 
+describe('router Repertoire-Baum', () => {
+  it('kennt Stellungen im Baum und die Liste', () => {
+    expect(parse('#/')).toEqual({ page: 'home' });
+    expect(parse('#/z/e4,e5,Nf3')).toEqual({ page: 'home', moves: ['e4', 'e5', 'Nf3'] });
+    expect(parse('#/z/e4,Qxf7%2B')).toEqual({ page: 'home', moves: ['e4', 'Qxf7+'] });
+    expect(parse('#/z')).toEqual({ page: 'home' });
+    expect(parse('#/liste')).toEqual({ page: 'list' });
+  });
+});
+
 describe('router Lizenzen', () => {
   it('kennt #/lizenzen', () => {
     expect(parse('#/lizenzen')).toEqual({ page: 'licenses' });

@@ -1,0 +1,24 @@
+[Event "Queen's Pawn Game: 6.Sf3? lässt b2 stehen"]
+[Result "*"]
+
+1. d4
+d5 { Nimm dir auch einen Platz in der Mitte und bewach e4. [%cal Gd5e4] [%hint Besetze die Mitte mit einem Bauern.] }
+2. Bf4
+c6 { Stützt d5 und öffnet der Dame den Weg nach b6. [%cal Gd8b6] [%hint Stütze das Zentrum mit einem kleinen Bauernzug.] }
+3. e3
+Bf5 { Der Läufer geht hinaus, bevor ...e6 ihn einsperrt. [%cal Gf5c2] [%hint Welche Figur käme nach ...e6 nicht mehr heraus?] }
+4. c4
+e6 { Der Läufer ist draußen, jetzt stützt du d5 sicher. [%hint Stütze d5 und öffne den Läufer f8.] }
+5. Nc3
+Qb6 { Der Lf4 hat den Damenflügel verlassen: b2 wackelt. [%cal Gb6b2] [%hint Welcher weiße Bauer steht am schwächsten?] }
+6. Nf3 { Ein Fehler: Nichts deckt b2. [%cal Gb6b2] }
+6... Qxb2 { Nimm den Bauern, die Dame greift auch c3 an. [%cal Gb2c3] [%hint Sieh nach, ob b2 noch gedeckt ist.] }
+7. Rc1
+Bb4 { Fesselt den Springer c3 an den König. [%cal Gb4e1] [%hint Bring eine zweite Figur gegen den Springer c3.] }
+8. Qd2 { Weiß will die Damen tauschen; 8.Db3?? verlöre sogar den Turm c1. }
+8... Qxd2+ { Tausch die Damen: Du hast einen Bauern mehr. [%hint Mit Mehrbauern ist ein Tausch willkommen.] }
+9. Nxd2
+Ba3 { Der Läufer greift den Turm an. [%cal Ga3c1] [%hint Welche Figur kann den Turm c1 angreifen?] }
+10. Rd1
+Bc2 { Jetzt greift der andere Läufer den Turm an: Du gewinnst Turm gegen Läufer. [%cal Gc2d1,Gf5c2] [%hint Dein anderer Läufer kann den Turm auch angreifen.] }
+*

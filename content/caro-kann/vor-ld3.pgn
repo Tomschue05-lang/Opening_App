@@ -1,0 +1,26 @@
+[Event "Caro-Kann: 4.Ld3: Läufer tauschen"]
+[Result "*"]
+
+1. e4
+1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
+2. d4
+2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
+3. e5
+3... Bf5 { Der Läufer kommt vor ...e6 heraus. [%cal Gf5c2] [%hint Bring den Damenläufer heraus, bevor du den e-Bauern ziehst.] }
+4. Bd3 { Weiß bietet seinen guten Läufer zum Tausch an. }
+4... Bxd3 { Tausch ihn: Danach sind die hellen Felder dein Gebiet. [%cal Gf5d3] [%hint Nimm den angebotenen Läufer.] }
+( 4... Bg6? { Nach 5.Lxg6 hxg6 6.e6! reißt Weiß deine Königsstellung auf. [%cal Re5e6] } )
+5. Qxd3
+5... e6 { Stützt d5 und öffnet den Lf8. [%hint Stütze d5 und öffne den Läufer f8.] }
+6. Nc3
+6... Qb6 { Die Dame drückt auf b2 und d4. [%cal Gb6b2,Gb6d4] [%hint Stell die Dame gegen b2 und d4.] }
+( 6... c5 { Auch gut: sofort gegen d4. } )
+7. Nge2
+7... c5 { Jetzt der Bruch gegen d4, die Stütze von e5. [%cal Gc5d4] [%hint Greif d4 mit einem Bauern an.] }
+8. dxc5
+8... Bxc5 { Der Läufer kommt aktiv heraus und zielt auf f2. [%cal Gc5f2] [%hint Hol den Bauern mit einer Figur zurück.] }
+9. O-O
+9... Ne7 { Von e7 will der Springer nach f5 oder c6. [%cal Ge7f5] [%hint Entwickle den Königsspringer hinter den e-Bauern.] }
+10. Na4
+10... Qc6 { Die Dame deckt den Lc5 und greift den Sa4 an. [%cal Gc6a4] [%hint Decke deinen Läufer und greif dabei den Springer an.] }
+*

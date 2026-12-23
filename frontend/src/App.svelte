@@ -1,8 +1,8 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import { router } from './lib/router.svelte';
-  import Home from './pages/Home.svelte';
-  import OpeningPage from './pages/OpeningPage.svelte';
+  import TreePage from './pages/TreePage.svelte';
+  import ListPage from './pages/ListPage.svelte';
   import TrainPage from './pages/TrainPage.svelte';
   import OverviewPage from './pages/OverviewPage.svelte';
   import AnalysePage from './pages/AnalysePage.svelte';
@@ -48,6 +48,7 @@
   <div class="main">
     <main
       class="band"
+      class:tree={r.page === 'home' || r.page === 'opening'}
       class:wide={r.page === 'train' ||
         r.page === 'mixed' ||
         r.page === 'learn' ||
@@ -56,10 +57,10 @@
         r.page === 'analyse' ||
         (r.page === 'puzzles' && r.go)}
     >
-      {#if r.page === 'home'}
-        <Home />
-      {:else if r.page === 'opening'}
-        {#key r.opening}<OpeningPage openingId={r.opening} />{/key}
+      {#if r.page === 'home' || r.page === 'opening'}
+        <TreePage route={r} />
+      {:else if r.page === 'list'}
+        <ListPage />
       {:else if r.page === 'overview'}
         {#key r.opening}<OverviewPage openingId={r.opening} />{/key}
       {:else if r.page === 'train'}

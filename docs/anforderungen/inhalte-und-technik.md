@@ -17,6 +17,9 @@ Teil der [Anforderungen](../ANFORDERUNGEN.md). Abschnittsnummern wie im Gesamtdo
 - **Unter-Openings:** `parent = "<id>"` und `parent_group = "<gruppe des eltern-openings>"` in der `opening.toml`. Nur eine Ebene; die Seite darf vom Eltern-Opening abweichen.
 - Die genaue Beschreibung steht in [content/README.md](../../content/README.md).
 
+### 8.1a Platz im Repertoire-Baum ✅ (Task X1)
+Ein Opening steht im Baum dort, wo die gemeinsamen Züge aller seiner Variationen enden. Bei Aufbau-Systemen ist das zu früh; dann legt `position = "1.d4 d5 2.Bf4"` in der `opening.toml` die Stellung fest (London, Colle, Königsindisch). `validate` meldet einen Fehler, wenn keine Variation so beginnt. `/api/openings` liefert dazu die Namen der Zwischenstellungen (`names`) und alle Variationstitel (`titles`) für die Suche, `/api/openings/<id>` je Variation den Buchnamen (`book_name`).
+
 ### 8.2 Prüfung ✅
 `uv run trainer validate` prüft auf legale Züge, fehlende Tipps, fehlende Zusammenfassungen, doppelte IDs und Stellungen mit zwei eigenen Repertoire-Zügen.
 
@@ -64,8 +67,8 @@ Zusätzlich (seit 19.12.2026) werden die **Pläne** geprüft:
 - **Lizenz:** Stockfish und chessground stehen unter GPLv3. Wer die App weitergibt, muss sie ebenfalls unter GPLv3 stellen.
 
 ### 9.4 Fortschritt: Datenmodell v2 ✅ (Task A2; Export/Import und Backend-Spiegel I10, O7)
-- Der Fortschritt im `localStorage` wird erweitert (neuer Schlüssel `opening-trainer-v2`, alte Sterne werden übernommen): je Variation beste Sterne, Anzahl Durchgänge, zuletzt geübt, perfekt seit, Stufe und Termin der Wiederholung, unsichere Züge; dazu Einstellungen, gemerkte Auswahl, Elo gesamt und je Opening sowie die letzten 200 Partien gegen Maia.
-- Die Rechenlogik (Datum nach Kalendertagen, Wiederholung, Elo) liegt in eigenen Modulen ohne Svelte und ist mit vitest getestet.
+- Der Fortschritt im `localStorage` wird erweitert (neuer Schlüssel `opening-trainer-v2`, alte Sterne werden übernommen): je Variation beste Sterne, Anzahl Durchgänge, zuletzt geübt, perfekt seit, unsichere Züge (Stufe und Termin der Wiederholung entfallen, 4.8); dazu Einstellungen, gemerkte Auswahl, Elo gesamt und je Opening sowie die letzten 200 Partien gegen Maia.
+- Die Rechenlogik (Datum nach Kalendertagen, Meisterung, Elo) liegt in eigenen Modulen ohne Svelte und ist mit vitest getestet.
 - Das Format bleibt als JSON exportierbar (Sicherung, Umzug auf einen anderen Rechner).
 
 ---

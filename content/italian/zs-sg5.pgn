@@ -1,17 +1,17 @@
 [Event "Italienisch: Zweispringer 4.Sg5 Sa5"]
 [Result "*"]
 
-1. e4 { [%hint Der Königsbauer zwei Felder.] }
+1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
 1... e5 2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
 2... Nc6 3. Bc4 { Die Italienische Partie: Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum schwächsten Punkt f7.] }
 3... Nf6 { Die Zweispringerverteidigung: Schwarz greift e4 an. [%cal Rf6e4] }
 4. Ng5 { Der Angriff auf f7. [%cal Gg5f7,Gc4f7] [%hint Greif f7 zweimal an.] }
-4... d5 5. exd5 { [%hint Nimm auf d5.] }
+4... d5 5. exd5 { Nimmt einen Bauern und greift den Sc6 an. [%cal Gd5c6] [%hint Nimm auf d5.] }
 5... Na5 { Die beste Antwort: Der Läufer wird angegriffen. [%cal Ra5c4] }
-6. Bb5+ { [%hint Gib Schach mit dem Läufer.] }
-6... c6 7. dxc6 { [%hint Nimm auf c6.] }
+6. Bb5+ { Der Läufer rettet sich mit Schach. [%cal Gb5e8] [%hint Gib Schach mit dem Läufer.] }
+6... c6 7. dxc6 { Nach ...bxc6 hast du immer noch einen Bauern mehr. [%hint Nimm auf c6.] }
 7... bxc6 8. Be2 { Zurück, du hast einen Bauern mehr. [%hint Zieh den Läufer nach e2 zurück.] }
-8... h6 9. Nf3 { [%hint Zieh den Springer zurück.] }
+8... h6 9. Nf3 { Der h-Bauer greift ihn an, also zurück. [%cal Rh6g5] [%hint Zieh den Springer zurück.] }
 9... e4 10. Ne5 { Ins Zentrum. [%hint Springer ins Zentrum.] }
 10... Bd6 11. d4 { Stützt den Se5. Ein Bauer mehr, Schwarz hat Aktivität. [%cal Gd4e5] [%hint Stütze den Springer auf e5.] }
 *

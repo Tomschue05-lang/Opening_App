@@ -1,0 +1,16 @@
+[Event "Läuferspiel: 3.d4 Sc6 4.d5 Sa5 5.Ld3 d6?? 6.b4 (Falle)"]
+[Result "*"]
+
+1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] } 1... e5 2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
+2... Nf6 3. d4 { Greift sofort e5 an. [%cal Gd4e5] [%hint Greif das Zentrum mit dem d-Bauern an.] }
+3... Nc6 { Ungenau: Der Springer steht deinem d-Bauern im Weg. [%cal Rd4d5] }
+4. d5 { Raum mit Tempo: Der Springer muss ziehen. [%cal Gd5c6] [%hint Greif den Springer mit einem Bauern an.] }
+4... Na5 { Greift den Lc4 an, steht aber am Rand. [%cal Ra5c4] }
+5. Bd3 { Weicht aus und deckt e4. Jetzt droht b4 mit Springerfang. [%cal Gd3e4,Gb2b4] [%hint Zieh den Läufer zurück und decke dabei e4.] }
+5... d6 { Ein grober Fehler: Der Sa5 hat kein sicheres Feld mehr. [%csl Ra5] }
+6. b4 { Der Springer ist gefangen. [%cal Gb4a5] [%hint Fang die Figur am Rand mit einem Bauern.] }
+6... c6 7. bxa5 { Eine ganze Figur mehr. [%hint Nimm den Springer.] }
+7... cxd5 8. exd5 { Nimm zurück und öffne deinem Läufer die Diagonale. [%cal Gd3h7] [%hint Nimm mit dem Bauern zurück.] }
+8... Qxa5+ 9. Bd2 { Blockt das Schach und greift die Dame an. [%cal Gd2a5] [%hint Block mit Angriff auf die Dame.] }
+9... Qxd5 10. Nf3 { Ganz normal weiterentwickeln, die Figur mehr entscheidet. [%hint Entwickle den Königsspringer.] }
+*

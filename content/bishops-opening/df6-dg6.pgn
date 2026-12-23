@@ -1,0 +1,15 @@
+[Event "Läuferspiel: 2...Df6 3.Sf3 Dg6 4.0-0 Dxe4?"]
+[Result "*"]
+
+1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] } 1... e5 2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
+2... Qf6 { Die Dame kommt früh heraus und zielt auf f2. [%cal Rf6f2] }
+3. Nf3 { Der Springer versperrt der Dame den Weg nach f2 und greift e5 an. [%cal Gf3e5] [%hint Stell eine Figur zwischen Dame und f2, die auch e5 angreift.] }
+( 3. d4?! { Öffnet zu früh, dein Vorteil ist fast weg. } )
+3... Qg6 { Schwarz greift zweimal an: e4 und g2. [%cal Rg6e4,Rg6g2] }
+4. O-O { Rochiere und lass e4 stehen. Er ist der Köder. [%cal Gc4f7] [%hint Lass den Bauern e4 ruhig hängen und sichere den König.] }
+4... Qxe4 { Ein grober Fehler: Schwarz vergisst f7. }
+5. Bxf7+ { Jetzt lohnt das Läuferopfer: Nimmt er, gabelt dein Springer König und Dame. [%cal Gf3g5] [%hint Opfer den Läufer mit Schach.] }
+5... Kxf7 { Besser wäre ...Kd8, dann steht der König aber offen in der Mitte. }
+6. Ng5+ { Schach und Angriff auf die Dame. [%cal Gg5e4,Gg5f7] [%hint Gib mit dem Springer Schach und greif die Dame an.] }
+6... Ke8 7. Nxe4 { Dame gegen Läufer gewonnen. [%hint Hol dir die Dame.] }
+*

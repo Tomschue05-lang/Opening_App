@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 vi.stubGlobal('window', globalThis);
-const { direction } = await import('./page-transition');
+const { direction, staysInTree } = await import('./page-transition');
 
 describe('direction', () => {
   it('Tab ↔ Tab überblendet', () => {
@@ -24,5 +24,17 @@ describe('direction', () => {
   });
   it('Tabwechsel bleibt auch bei Zurück-Taste tab', () => {
     expect(direction({ page: 'rating' }, { page: 'home' }, true)).toBe('tab');
+  });
+});
+
+describe('staysInTree', () => {
+  const opening = { page: 'opening', opening: 'a' } as const;
+  it('Start und Opening sind derselbe Baum: kein Seitenwechsel', () => {
+    expect(staysInTree({ page: 'home' }, opening)).toBe(true);
+    expect(staysInTree(opening, { page: 'home', moves: ['e4'] })).toBe(true);
+  });
+  it('Liste und Training sind eigene Seiten', () => {
+    expect(staysInTree({ page: 'home' }, { page: 'list' })).toBe(false);
+    expect(staysInTree(opening, { page: 'train', opening: 'a', variation: 'v' })).toBe(false);
   });
 });
