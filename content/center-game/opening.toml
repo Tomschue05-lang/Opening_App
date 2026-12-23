@@ -23,7 +23,7 @@ intro = "Du stellst die Dame auf e3, rochierst lang und greifst f7 an."
 [variations.summary]
 why = "Turm auf der d-Linie und schnelle Entwicklung gleichen die Damenzüge aus."
 my_ideas = ["f4 und e5 gegen den Sf6 [%cal Gf2f4,Ge4e5]", "h4-h5 am Königsflügel [%cal Gh2h4]", "a3 fragt den Läufer auf b4 [%cal Ga2a3]"]
-opponent_ideas = ["...Lxc3 und ...Sxe4 [%cal Rb4c3,Rf6e4]", "...h6 jagt den Sg5 [%cal Rh7h6]"]
+opponent_ideas = ["...Lxc3 tauscht den Sc3 [%cal Rb4c3]", "...h6 jagt den Sg5 [%cal Rh7h6]"]
 continuation = "12.f3 h6 13.Sh3: ausgeglichen, beide Seiten haben Pläne."
 
 [[variations]]
@@ -34,7 +34,7 @@ title = "8...Sxe4? Springer hängt (Falle)"
 intro = "Schwarz tauscht auf c3 und schnappt e4. Schau, ob der Springer gedeckt ist."
 [variations.summary]
 why = "Ohne Turm auf e8 fesselt nichts die Dame: Sxe4 kostet eine Figur."
-my_ideas = ["Lc3 drückt auf g7 [%cal Gc3g7]", "Sf3 und Ld3 [%cal Gg1f3,Gf1d3]"]
+my_ideas = ["Lc3 drückt auf g7 [%cal Gc3g7]", "Sf3 entwickelt den Springer [%cal Gg1f3]"]
 opponent_ideas = ["...Te8 kommt zu spät [%cal Rf8e8]"]
 continuation = "9...Te8 10.Dd3: Weiß hat eine Figur mehr."
 
@@ -46,8 +46,8 @@ title = "4...g6: h4-h5"
 intro = "Schwarz will den Läufer nach g7. Du greifst sofort mit dem h-Bauern an."
 [variations.summary]
 why = "Du gibst einen Bauern und bekommst die offene h-Linie gegen den schwarzen Königsflügel."
-my_ideas = ["Ld2 und 0-0-0 [%cal Gc1d2,Ge1c1]", "Th1 drückt auf h7 [%cal Gh1h7]", "e5 vertreibt den Sf6 [%cal Ge4e5]"]
-opponent_ideas = ["...Lg7 und ...0-0 [%cal Rf8g7]", "...d6 und ...Le6 [%cal Rd7d6]"]
+my_ideas = ["Ld2 entwickelt den Läufer [%cal Gc1d2]", "Th1 drückt auf h7 [%cal Gh1h7]", "e5 vertreibt den Sf6 [%cal Ge4e5]"]
+opponent_ideas = ["...Lg7 entwickelt den Läufer [%cal Rf8g7]", "...d6 bereitet ...Le6 vor [%cal Rd7d6]"]
 continuation = "8...Lg7 9.Ld2 d6 10.0-0-0: Kompensation für den Bauern."
 
 [[variations]]
@@ -107,8 +107,8 @@ title = "3...d5: Bauer mehr"
 intro = "Schwarz öffnet zu früh. Du nimmst und tauschst die Damen."
 [variations.summary]
 why = "Ein Bauer mehr, der schwarze König kann nicht rochieren."
-my_ideas = ["Lxc6 schwächt die Bauern [%cal Gb5c6]", "Sc3 und 0-0-0 [%cal Gb1c3]"]
-opponent_ideas = ["...Lb4+ und ...Te8 [%cal Rf8b4]", "...Lf5 gegen c2 [%cal Rc8f5]"]
+my_ideas = ["Lxc6 schwächt die Bauern [%cal Gb5c6]", "Sc3 entwickelt den Springer [%cal Gb1c3]"]
+opponent_ideas = ["...Lb4+ gibt Schach [%cal Rf8b4]", "...Lf5 gegen c2 [%cal Rc8f5]"]
 continuation = "8...Le7 9.Sc3: Weiß hat einen Bauern mehr."
 
 [[variations]]

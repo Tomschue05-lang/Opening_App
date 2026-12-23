@@ -38,7 +38,7 @@ intro = "Du baust kompakt auf und bremst Weiß mit ...Sa5 und ...c5."
 [variations.summary]
 why = "Nach ...Sa5 und ...c5 hat Weiß keinen Zugriff auf d5."
 my_ideas = ["...b5 oder ...Le6 gegen den La2 [%cal Gc8e6]", "...c5 und ...Sc6 halten das Zentrum [%cal Gc6d4]"]
-opponent_ideas = ["Sa3-c4 erobert d6 [%cal Ra3c4]", "Lc1-d2 und b4 [%cal Rc1d2]"]
+opponent_ideas = ["Sa3-c4 erobert d6 [%cal Ra3c4]", "Ld2 entwickelt den Läufer [%cal Rc1d2]"]
 continuation = "11.Ld2 a6 12.h3 Tb8: ausgeglichen."
 
 [[variations]]
@@ -50,7 +50,7 @@ intro = "Du opferst einen Bauern für Entwicklung und Angriff auf Weißens Köni
 [variations.summary]
 why = "Weiß hat einen Bauern mehr, du hast Figurenspiel und Druck auf h2."
 my_ideas = ["...f5 greift e4 an [%cal Gf5e4]", "...Dh4 gegen h2 [%cal Gd8h4]"]
-opponent_ideas = ["Sf3-e5 stört deine Figuren [%cal Rf3e5]", "Lxf5 [%cal Rd3f5]"]
+opponent_ideas = ["Sf3-e5 stört deine Figuren [%cal Rf3e5]", "Lxf5 nimmt den Bauern f5 [%cal Rd3f5]"]
 continuation = "12.Sxe5 Df6 13.Sf3 g5: scharf, ausgeglichen."
 
 [[variations]]
@@ -86,7 +86,7 @@ intro = "Du nimmst den Bauern e4 und hältst ihn mit ...d5."
 [variations.summary]
 why = "Die Dame bleibt flink, Läufer und Springer kommen zu starkem Spiel."
 my_ideas = ["...Lxh2+ droht [%cal Gd6h2]", "...Dxa2 holt einen Bauern [%cal Ga5a2]"]
-opponent_ideas = ["Lg5 greift Td8 an [%cal Rc1g5]", "Dxd4 [%cal Rd1d4]"]
+opponent_ideas = ["Lg5 greift Td8 an [%cal Rc1g5]", "Dxd4 nimmt den Bauern d4 [%cal Rd1d4]"]
 continuation = "13.Lg5 Tde8: scharf, ausgeglichen."
 
 [[variations]]
@@ -98,7 +98,7 @@ intro = "Weiß stürmt mit e5 und Sg5: du hältst mit der Dame den Angriff."
 [variations.summary]
 why = "Genaue Züge der Dame bringen dich ins Ziel: Du hast die Figur extra."
 my_ideas = ["...Dxe4 greift an [%cal Ge5e4]", "...Lb6 stützt dich [%cal Gc5b6]"]
-opponent_ideas = ["Sxc5 tauscht den Läufer [%cal Re4c5]", "Dxd4 [%cal Rd1d4]"]
+opponent_ideas = ["Sxc5 tauscht den Läufer [%cal Re4c5]", "Dxd4 nimmt den Bauern d4 [%cal Rd1d4]"]
 continuation = "13.Sxe6 fxe6: scharf, ausgeglichen."
 
 [[variations]]
@@ -110,6 +110,6 @@ intro = "Du nimmst den Bauern und gabelst die Figuren mit ...d5."
 [variations.summary]
 why = "Du gleichst aus: Weiß hat den Läuferpaar-Vorteil, du die bessere Struktur."
 my_ideas = ["...Sd4 greift an [%cal Gc6d4]", "...Dh4 gegen h2 [%cal Gd8h4]"]
-opponent_ideas = ["Lxh7+ opfert auf h7 [%cal Re4h7]", "d3 und Lg5 [%cal Rc1g5]"]
+opponent_ideas = ["Lxh7+ opfert auf h7 [%cal Re4h7]", "d3 öffnet den Lc1 [%cal Rd2d3]"]
 continuation = "10.c3: ausgeglichen."
 

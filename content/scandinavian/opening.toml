@@ -47,7 +47,7 @@ title = "3...Da5 5...Lg4"
 intro = "Du fesselst den Sf3 und tauschst ihn gegen deinen Läufer ab."
 [variations.summary]
 why = "Nach ...Lxf3 hat Weiß das Läuferpaar, du eine feste Struktur."
-my_ideas = ["...Dxd4 oder ...Sxe4 [%cal Gb6d4,Gf6e4]", "...c5 greift d4 an [%cal Gc6c5]"]
+my_ideas = ["...Dxd4 schlägt den Bauern d4 [%cal Gb6d4]", "...c5 greift d4 an [%cal Gc6c5]"]
 opponent_ideas = ["c3 stützt d4 [%cal Rc2c3]", "g4-g5 jagt den Sf6 [%cal Rg2g4]"]
 continuation = "13.c3 Sxe4 14.Lxe4 Sf6: Weiß steht mit dem Läuferpaar etwas besser."
 
@@ -83,7 +83,7 @@ title = "3...Dd8"
 intro = "Die Dame geht zurück, du entwickelst ruhig und tauschst Läufer gegen Springer."
 [variations.summary]
 why = "Die Dame steht sicher, Weiß verliert keine Tempi mehr."
-my_ideas = ["...Ld6 zielt auf h2 [%cal Gd6h2]", "...e5 als Hebel [%cal Ge6e5]", "...Dc7 [%cal Gd8c7]"]
+my_ideas = ["...Ld6 zielt auf h2 [%cal Gd6h2]", "...e5 als Hebel [%cal Ge6e5]", "...Dc7 deckt den Bauern c6 [%cal Gd8c7]"]
 opponent_ideas = ["Ld3 zielt auf h7 [%cal Rd3h7]"]
 continuation = "12.Se4: Weiß hat leichten Vorteil."
 
@@ -155,7 +155,7 @@ title = "2.Sc3 d4"
 intro = "Du vertreibst den Springer mit ...d4 und nimmst Raum."
 [variations.summary]
 why = "Weiß hat den Zentrumsbauern e4 verloren, du hast Raum."
-my_ideas = ["...f5 hebelt gegen e4 [%cal Gf7f5]", "...Sb4 [%cal Gc6b4]", "...Dd7 [%cal Gd8d7]"]
+my_ideas = ["...f5 hebelt gegen e4 [%cal Gf7f5]", "...Sb4 greift den Bauern a2 an [%cal Gc6b4]", "...Dd7 zielt auf h3 und verbindet die Türme [%cal Gd8d7]"]
 opponent_ideas = ["h3 hält ...Lg4 fern [%cal Rh2h3]"]
 continuation = "8...0-0: ausgeglichen, du hast Raum."
 
@@ -244,7 +244,7 @@ intro = "Du holst den Bauern zurück und entwickelst dich ruhig."
 [variations.summary]
 why = "Ohne Bauernschwächen bist du sofort gleichwertig aufgestellt."
 my_ideas = ["...c5 greift d4 an [%cal Gc7c5]", "...Sc6 entwickelt mit Druck auf d4 [%cal Gb8c6]", "...Sb6 vertreibt den Lc4 [%cal Gd5b6]"]
-opponent_ideas = ["h3 fragt, wohin dein Läufer geht [%cal Rh2h3]", "h3 befragt deinen Lg4 [%cal Rh2h3]"]
+opponent_ideas = ["h3 fragt, wohin dein Läufer geht [%cal Rh2h3]"]
 continuation = "8.h3 Lh5 9.Le2 c5: Die Stellung ist ausgeglichen."
 
 [[variations]]

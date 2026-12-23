@@ -60,7 +60,7 @@ title = "Stonewall 5.0-0 Ld6"
 intro = "Du baust die Kette f5-e6-d5 und bekommst e4."
 [variations.summary]
 why = "Die Mauer nimmt Weiß das Feld e4, du spielst auf Angriff."
-my_ideas = ["...Se4 besetzen [%cal Gf6e4]", "...De8 und ...Dh5 [%cal Ge8h5]"]
+my_ideas = ["...Se4 besetzen [%cal Gf6e4]", "...Dh5 bringt die Dame zum Königsflügel [%cal Ge8h5]"]
 opponent_ideas = ["Lg5 drückt auf f6 [%cal Rg5f6]"]
 continuation = "10.e3 Se4: Initiative am Königsflügel."
 
@@ -72,7 +72,7 @@ title = "Stonewall 6.b3"
 intro = "Weiß will mit Lb2 und Se5 das Feld e5 besetzen."
 [variations.summary]
 why = "Erst nach ...Se4 darfst du auf e5 tauschen, sonst gabelt dxe5 zwei Figuren."
-my_ideas = ["...Se4 kommt zuerst, danach ...Sxe5 [%cal Gf6e4,Gd7e5]", "...De8 und ...Dh5 [%cal Ge8h5]"]
+my_ideas = ["...Se4 kommt zuerst, danach ...Sxe5 [%cal Gf6e4,Gd7e5]", "...Dh5 greift den Bauern e2 an [%cal Ge8h5]"]
 opponent_ideas = ["Se5 als Vorposten [%cal Re5d7]"]
 continuation = "10.c4 a5 11.Sdf3: Kampf um e4."
 
@@ -156,7 +156,7 @@ title = "gegen London 2.Sf3 3.Lf4"
 intro = "Du hältst e4 mit ...Le7 und ...b6 gegen das London-System."
 [variations.summary]
 why = "Läufer b7, ...De8 und ...Se4 geben Gegenspiel am Königsflügel."
-my_ideas = ["...Se4 stellt den Springer ins Zentrum [%cal Gf6e4]", "...De8 und ...Dh5 [%cal Ge8h5]", "...d6 versperrt dem Lf4 den Weg nach c7 [%cal Gd7d6]"]
+my_ideas = ["...Se4 stellt den Springer ins Zentrum [%cal Gf6e4]", "...Dh5 greift den Bauern h3 an [%cal Ge8h5]", "...d6 versperrt dem Lf4 den Weg nach c7 [%cal Gd7d6]"]
 opponent_ideas = ["Lxc7 nimmt den ungedeckten Bauern [%cal Rf4c7]"]
 continuation = "9.Lxc7 d6 10.Lxb8 Txb8: Weiß hat einen Bauern mehr, du das Läuferpaar."
 

@@ -78,7 +78,7 @@ title = "4.Lf4 Lb4+ 5.Sd2 d6"
 intro = "Weiß lässt das Schach zu und hält e5, du opferst weiter."
 [variations.summary]
 why = "...d6 öffnet Linien, die Dame holt den Bauern auf b2."
-my_ideas = ["...Lf5 greift den Se4 an [%cal Gc8f5]", "...Sc6 und ...Sge5 [%cal Gb8c6,Gg4e5]"]
+my_ideas = ["...Lf5 greift den Se4 an [%cal Gc8f5]", "...Sc6 entwickelt den Springer [%cal Gb8c6]"]
 opponent_ideas = ["Sxd6 nimmt den Bauern [%cal Re4d6]", "Tb1 jagt die Dame [%cal Ra1b1]"]
 continuation = "11.Le2 Lf5 12.Sg3 Ld3: Du hast aktives Spiel, Weiß steht etwas besser."
 
@@ -103,7 +103,7 @@ intro = "Weiß gibt e5 sofort zurück und führt den Springer über h3 nach f4."
 [variations.summary]
 why = "Du holst e5 sofort zurück und tauschst auf d2."
 my_ideas = ["Se5 greift c4 an [%cal Ge5c4]", "...Lg4 entwickelt [%cal Gc8g4]"]
-opponent_ideas = ["Sd5 springt ins Zentrum [%cal Rf4d5]", "Le2 und dann 0-0 [%cal Rf1e2,Re1g1]"]
+opponent_ideas = ["Sd5 springt ins Zentrum [%cal Rf4d5]", "Le2 entwickelt den Läufer [%cal Rf1e2]"]
 continuation = "9.Le2 Sbd7 10.Sc3: Bauer zurück, gleiches Spiel."
 
 [[variations]]
@@ -126,7 +126,7 @@ title = "3...Se4 4.Sf3 Lb4+"
 intro = "Das Fajarowicz-Gambit: der Springer geht nach e4 statt g4."
 [variations.summary]
 why = "Dame und Springer drücken auf e5, Weiß muss den Mehrbauern ständig decken."
-my_ideas = ["Sc6 greift e5 an [%cal Gc6e5]", "Dame e7 auf e5 [%cal Ge7e5]", "...b6 und ...Lb7 [%cal Gb7b6,Gc8b7]"]
+my_ideas = ["Sc6 greift e5 an [%cal Gc6e5]", "Dame e7 auf e5 [%cal Ge7e5]", "...b6 bereitet ...Lb7 vor [%cal Gb7b6]"]
 opponent_ideas = ["Lange Rochade und Td5 [%cal Re1c1]", "e3 und Le2 entwickeln [%cal Re2e3,Rf1e2]"]
 continuation = "9...0-0 10.0-0-0 Te8: Weiß hält den Mehrbauern, du drückst weiter auf e5."
 

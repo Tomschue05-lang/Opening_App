@@ -44,7 +44,7 @@ intro = "Schwarz greift früh d4 an; c3 und Sbd2 halten die Mitte."
 [variations.summary]
 why = "Gegen ...c5 hältst du d4 mit c3 und tauschst nichts Unnötiges."
 my_ideas = ["e4 durchsetzen [%cal Ge3e4]", "Se5 auf das Zentrumsfeld [%cal Gf3e5]"]
-opponent_ideas = ["...Lxg3 tauscht den Läufer [%cal Rd6g3]", "...cxd4 und ...Sb4 [%cal Rc5d4]"]
+opponent_ideas = ["...Lxg3 tauscht den Läufer [%cal Rd6g3]", "...cxd4 öffnet das Zentrum [%cal Rc5d4]"]
 continuation = "8...De7 9.0-0: Weiß rochiert, e4 folgt."
 
 [[variations]]
@@ -56,7 +56,7 @@ intro = "Schwarz greift b2 an, du bietest mit Db3 den Damentausch an."
 [variations.summary]
 why = "Der Damentausch löst den Druck auf b2."
 my_ideas = ["Se5 setzt sich fest [%cal Gf3e5]", "e4 sprengt die Mitte [%cal Ge3e4]"]
-opponent_ideas = ["...Sc6 und ...b4 [%cal Rb8c6,Rb5b4]", "...Sh5 jagt den Lf4 [%cal Rf6h5]"]
+opponent_ideas = ["...Sc6 entwickelt den Springer [%cal Rb8c6]", "...Sh5 jagt den Lf4 [%cal Rf6h5]"]
 continuation = "9...Sc6 10.Le2 h6 11.0-0: ausgeglichenes Endspiel ohne Damen."
 
 [[variations]]
@@ -79,7 +79,7 @@ title = "Gegen 1...d5: ...g6"
 intro = "Schwarz fianchettiert; du baust ruhig auf und spielst h3 gegen ...Sg4."
 [variations.summary]
 why = "h3 verhindert ...Sg4 und gibt deinem Läufer das Rückzugsfeld h2."
-my_ideas = ["Sh4 oder Se5 [%cal Gf3e5]", "Dc2 und Tad1 bringen die Schwerfiguren ins Spiel [%cal Gd1c2,Ga1d1]"]
+my_ideas = ["Se5 besetzt das Zentrum [%cal Gf3e5]", "Dc2 und Tad1 bringen die Schwerfiguren ins Spiel [%cal Gd1c2,Ga1d1]"]
 opponent_ideas = ["...Se4 tauscht [%cal Rf6e4]", "...Sh5 greift Lf4 an [%cal Rf6h5]"]
 continuation = "10.Tc1 De8 11.Dc2: Weiß hat sicheres Spiel."
 
@@ -103,7 +103,7 @@ title = "Gegen 1...Sf6: ...g6"
 intro = "Ohne ...d5 spielst du Läufer f4, e3, Sf3 und h3."
 [variations.summary]
 why = "Der Aufbau bleibt gleich, h3 sichert den Läufer."
-my_ideas = ["0-0 und Dc2 [%cal Ge1g1,Gd1c2]", "e4 durchsetzen [%cal Ge3e4]"]
+my_ideas = ["0-0 bringt den König in Sicherheit [%cal Ge1g1]", "e4 durchsetzen [%cal Ge3e4]"]
 opponent_ideas = ["...Db6 greift b2 an [%cal Rd8b6]", "...cxd4 öffnet [%cal Rc5d4]"]
 continuation = "8...Db6 9.Db3: Damen tauschen, Stellung bleibt ausgeglichen."
 
@@ -115,7 +115,7 @@ title = "Gegen 1...Sf6: ...e6, ...b6"
 intro = "Schwarz geht ins Damenindische: Du hältst den Aufbau und kämpfst um e5."
 [variations.summary]
 why = "Deine Läufer zielen auf den Königsflügel, und du bereitest e4 vor."
-my_ideas = ["e4 durchsetzen [%cal Ge3e4]", "Dc2 und Tae1 [%cal Gd1c2]"]
+my_ideas = ["e4 durchsetzen [%cal Ge3e4]", "Dc2 verbindet die Türme [%cal Gd1c2]"]
 opponent_ideas = ["...cxd4 öffnet die c-Linie [%cal Rc5d4]", "...Se4 tauscht [%cal Rf6e4]"]
 continuation = "10.De2 Dc7 11.Tfe1: Weiß hält e4 bereit."
 
@@ -127,7 +127,7 @@ title = "Gegen 1...Sf6: ...d6 (Pirc-Aufbau)"
 intro = "Schwarz geht in einen Pirc-ähnlichen Aufbau; du bleibst beim System."
 [variations.summary]
 why = "Du lässt Schwarz kommen und baust deine Figuren fest auf."
-my_ideas = ["Dc2 und Tad1 [%cal Gd1c2]", "e4 durchsetzen [%cal Ge3e4]"]
+my_ideas = ["Dc2 verbindet die Türme [%cal Gd1c2]", "e4 durchsetzen [%cal Ge3e4]"]
 opponent_ideas = ["...e5 greift die Mitte an [%cal Re7e5]", "...Sh5 greift Lf4 an [%cal Rf6h5]"]
 continuation = "10.Db3 Dc7 11.Tfd1: Weiß hat Raum."
 
@@ -140,7 +140,7 @@ intro = "Gegen die Holländische Verteidigung hält der Läufer f4 e5 unter Kont
 [variations.summary]
 why = "Das London nimmt Schwarz die Lieblingsfelder: e5 bleibt dein."
 my_ideas = ["Se5 setzt sich fest [%cal Gf3e5]", "Te1 bereitet den Vorstoß e4 vor [%cal Gf1e1,Ge3e4]"]
-opponent_ideas = ["...Se4 tauscht [%cal Rf6e4]", "...d6 und ...Sbd7 [%cal Rd7d6]"]
+opponent_ideas = ["...Se4 tauscht [%cal Rf6e4]", "...d6 bereitet ...Sbd7 vor [%cal Rd7d6]"]
 continuation = "9...Kh8 10.Te1 d6: Weiß steht flexibel."
 
 [[variations]]

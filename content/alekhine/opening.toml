@@ -101,8 +101,8 @@ title = "4.Sf3 Sb6 5.a4 a5"
 intro = "Du hältst den Springer auf b6 und stoppst a5 mit ...a5."
 [variations.summary]
 why = "...a5 verhindert a4-a5 und sichert den Springer."
-my_ideas = ["...0-0 und dann ...Lg4 [%cal Ge8g8,Gc8g4]", "...Sc6 greift d4 an [%cal Gb8c6]"]
-opponent_ideas = ["Ld3 und dann 0-0 [%cal Rf1d3,Re1g1]"]
+my_ideas = ["...0-0 bringt den König in Sicherheit [%cal Ge8g8]", "...Sc6 greift d4 an [%cal Gb8c6]"]
+opponent_ideas = ["Ld3 greift den Bauern h7 an [%cal Rf1d3]"]
 continuation = "8.Ld3 0-0: ausgeglichen."
 
 [[variations]]
@@ -113,7 +113,7 @@ title = "3.c4 Sb6 4.c5 Sd5"
 intro = "Weiß jagt den Springer sofort, du gehst nach d5 und tauschst auf c3."
 [variations.summary]
 why = "Nach dem Tausch hat Weiß Doppelbauern auf der c-Linie, und ...d6 greift sein Zentrum an."
-my_ideas = ["...dxc5 [%cal Gd6c5]", "...Sc6 und ...Le7 [%cal Gb8c6]"]
+my_ideas = ["...dxc5 öffnet die d-Linie [%cal Gd6c5]", "...Sc6 greift den Bauern e5 an [%cal Gb8c6]"]
 opponent_ideas = ["Lc4 zielt auf e6 [%cal Rc4e6]"]
 continuation = "8.cxd6 cxd6: Du löst das weiße Zentrum auf, Weiß steht etwas aktiver."
 
@@ -137,7 +137,7 @@ title = "2.Sc3 d5"
 intro = "Weiß deckt e4, du schlägst sofort im Zentrum zu."
 [variations.summary]
 why = "...d5 tauscht Weiß das Zentrum ab."
-my_ideas = ["...e6 und ...Le7 [%cal Ge7e6]", "...Sa5 gegen den Lb3 [%cal Gc6a5]"]
+my_ideas = ["...e6 bereitet ...Le7 vor [%cal Ge7e6]", "...Sa5 gegen den Lb3 [%cal Gc6a5]"]
 opponent_ideas = ["Sb5 gegen c7 [%cal Rc3b5]"]
 continuation = "7.0-0 e6: ausgeglichen."
 
@@ -149,8 +149,8 @@ title = "2.d3 e5"
 intro = "Weiß spielt ruhig, du nimmst dir die Mitte."
 [variations.summary]
 why = "Mit ...e5 hast du gleichviel Zentrum."
-my_ideas = ["...0-0 [%cal Ge8g8]", "...a6 sichert den Läufer [%cal Ga7a6]"]
-opponent_ideas = ["c3 und d4 [%cal Rc2c3]"]
+my_ideas = ["...0-0 bringt den König in Sicherheit [%cal Ge8g8]", "...a6 sichert den Läufer [%cal Ga7a6]"]
+opponent_ideas = ["c3 bereitet d4 vor [%cal Rc2c3]"]
 continuation = "6.0-0 0-0: ausgeglichen."
 
 [[variations]]
@@ -161,7 +161,7 @@ title = "3.Sc3"
 intro = "Weiß tauscht sofort, du spielst gegen e5."
 [variations.summary]
 why = "Weiß bekommt einen Doppelbauern, du Druck auf e5."
-my_ideas = ["...dxe5 holt den Bauern [%cal Gd6e5]", "...g6 und ...Lg7 [%cal Gg7g6]"]
+my_ideas = ["...dxe5 holt den Bauern [%cal Gd6e5]", "...g6 bereitet ...Lg7 vor [%cal Gg7g6]"]
 opponent_ideas = ["Lf4 stützt e5 [%cal Rc1f4]"]
 continuation = "7.Lf4 dxe5: Du nimmst den Bauern und stehst etwas besser."
 
@@ -173,7 +173,7 @@ title = "3.Lc4"
 intro = "Weiß jagt mit dem Läufer, du gewinnst Raum."
 [variations.summary]
 why = "Mit ...c5 und ...d6 hast du das weiße Zentrum aufgelöst, jetzt kannst du selbst ...d5 spielen."
-my_ideas = ["...Le7 und ...0-0 [%cal Gf8e7]", "...d5 gewinnt Raum [%cal Gd6d5]"]
+my_ideas = ["...Le7 entwickelt den Läufer [%cal Gf8e7]", "...d5 gewinnt Raum [%cal Gd6d5]"]
 opponent_ideas = ["a4 jagt den Springer [%cal Ra2a4]"]
 continuation = "8.a4 Le7: ausgeglichen."
 

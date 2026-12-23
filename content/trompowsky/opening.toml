@@ -31,7 +31,7 @@ intro = "Du vertreibst den Springer mit f3 und stößt mit d5 vor."
 [variations.summary]
 why = "Mit f3 und c3 baust du ein breites Zentrum, Schwarz hat die Dame früh bewegt."
 my_ideas = ["c4 stützt d5 [%cal Gc3c4]", "Sa3-c4 jagt die Dame [%cal Gb1a3]"]
-opponent_ideas = ["...d6 und ...g6 [%cal Rd7d6,Rg7g6]", "...Ld6 oder ...De5+ [%cal Rf8d6]"]
+opponent_ideas = ["...d6 stützt das Zentrum [%cal Rd7d6]", "...Ld6 greift den Bauern h2 an [%cal Rf8d6]"]
 continuation = "9...d6 10.a4 g6 11.Sa3: Du hast mehr Raum."
 
 [[variations]]
@@ -55,7 +55,7 @@ intro = "Die häufigste Antwort: Du baust ruhig mit e3 auf mit gesunder Struktur
 [variations.summary]
 why = "Nach exd4 hast du mehr Raum und eine gesunde Struktur."
 my_ideas = ["Ld3 zielt auf h7 [%cal Gd3h7]", "Sf3-e5 besetzt das Zentrum [%cal Gf3e5]"]
-opponent_ideas = ["...Sb6 kommt zu c4 [%cal Rd7b6]", "...Te8 [%cal Rf8e8]"]
+opponent_ideas = ["...Sb6 kommt zu c4 [%cal Rd7b6]", "...Te8 stellt den Turm hinter den e-Bauern [%cal Rf8e8]"]
 continuation = "8...0-0: ausgeglichen."
 
 [[variations]]
@@ -67,7 +67,7 @@ intro = "Ein ruhiger Aufbau mit Sbd2, Ld3 und kurzer Rochade."
 [variations.summary]
 why = "Du hältst die Fesselung mit Lh4 und entwickelst dich harmonisch."
 my_ideas = ["Lh4 hält die Fesselung [%cal Gh4f6]", "c4 öffnet das Zentrum [%cal Gc2c4]"]
-opponent_ideas = ["...c5 gegen d4 [%cal Rc7c5]", "...Sbd7 [%cal Rb8d7]"]
+opponent_ideas = ["...c5 gegen d4 [%cal Rc7c5]", "...Sbd7 entwickelt den Springer [%cal Rb8d7]"]
 continuation = "8...Lb7: ausgeglichen."
 
 [[variations]]
@@ -79,7 +79,7 @@ intro = "Eine ruhige Alternative zu Sc3 mit c3 und e5."
 [variations.summary]
 why = "Nach e5 muss die Dame zurück und du hast das Zentrum."
 my_ideas = ["Sbd2 entwickelt [%cal Gb1d2]", "Ld3 zielt auf h7 [%cal Gd3h7]"]
-opponent_ideas = ["...Db6 greift b2 an [%cal Rd8b6]", "...Lg5 [%cal Re7g5]"]
+opponent_ideas = ["...Db6 greift b2 an [%cal Rd8b6]", "...Lg5 will den schlechten Läufer tauschen [%cal Re7g5]"]
 continuation = "9...Le7: ausgeglichen."
 
 [[variations]]
@@ -114,7 +114,7 @@ title = "2...d5 3.Lxf6 exf6"
 intro = "Du schlägst früh auf f6 und baust das Zentrum mit e3 und c3."
 [variations.summary]
 why = "Schwarz hat Doppelbauern, du spielst Zentrum und Sd2-f3."
-my_ideas = ["Ld3 zielt auf h7 [%cal Gd3h7]", "Dc2 und Tae1 [%cal Gd1c2]"]
+my_ideas = ["Ld3 zielt auf h7 [%cal Gd3h7]", "Dc2 zielt auf h7 [%cal Gd1c2]"]
 opponent_ideas = ["...Sb6 macht Platz [%cal Rd7b6]", "...Te8 auf der e-Linie [%cal Rf8e8]"]
 continuation = "8...0-0 9.0-0: ausgeglichen mit Strukturvorteil."
 
@@ -127,7 +127,7 @@ intro = "Du tauschst den Läufer gegen den Springer und stößt mit d5 vor."
 [variations.summary]
 why = "Doppelbauern und mehr Raum: Du spielst auf das Zentrum."
 my_ideas = ["Sxe5 tauscht den Springer [%cal Gf3e5]", "Dh6 greift an [%cal Gc1h6]"]
-opponent_ideas = ["...Sc4 [%cal Re5c4]", "...Dxb2 droht [%cal Rb6b2]"]
+opponent_ideas = ["...Sc4 greift den Bauern b2 an [%cal Re5c4]", "...Dxb2 droht [%cal Rb6b2]"]
 continuation = "8...Se5: Weiß hat mehr Raum."
 
 [[variations]]
@@ -138,8 +138,8 @@ title = "2...g6 3.Lxf6 exf6"
 intro = "Schwarz baut ein Fianchetto, du verdoppelst die Bauern."
 [variations.summary]
 why = "Mit e3 und c3 hältst du die Struktur und spielst auf das Zentrum."
-my_ideas = ["Sbd2 entwickelt [%cal Gb1d2]", "Dc2 [%cal Gd1c2]"]
-opponent_ideas = ["...Sd7 [%cal Rb8d7]", "...Lf5 gegen Ld3 [%cal Rc8f5]"]
+my_ideas = ["Sbd2 entwickelt [%cal Gb1d2]", "Dc2 stützt den Ld3 [%cal Gd1c2]"]
+opponent_ideas = ["...Sd7 entwickelt den Springer [%cal Rb8d7]", "...Lf5 gegen Ld3 [%cal Rc8f5]"]
 continuation = "8.0-0: ausgeglichen."
 
 [[variations]]

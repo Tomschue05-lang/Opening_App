@@ -20,7 +20,7 @@ title = "2...Sc6 3.g3 g6 mit f4"
 intro = "Schwarz fianchettiert den Läufer, du baust mit f4 auf."
 [variations.summary]
 why = "Mit f4 und Sf3 bereitest du einen Angriff auf den schwarzen König vor."
-my_ideas = ["g4 und f5 greifen den König an [%cal Gg3g4,Gf4f5]", "Dd2 und Tad1 [%cal Gd1d2]", "Lf2 weicht einem Angriff auf den Läufer aus [%cal Ge3f2]"]
+my_ideas = ["g4 und f5 greifen den König an [%cal Gg3g4,Gf4f5]", "Dd2 verbindet die Türme [%cal Gd1d2]", "Lf2 weicht einem Angriff auf den Läufer aus [%cal Ge3f2]"]
 opponent_ideas = ["...f5 stoppt deinen Vorstoß am Königsflügel [%cal Rf7f5]", "...Sd4 besetzt das Zentrum [%cal Rc6d4]"]
 continuation = "9...Sd4 10.Lf2: Du bereitest mit g4 und f5 den Angriff vor."
 
@@ -56,7 +56,7 @@ title = "2...Sc6 3.g3 e6"
 intro = "Schwarz spielt ...e6, ...Sge7 und ...Lg7. Dabei bleibt c5 ohne Deckung."
 [variations.summary]
 why = "Nach ...Lg7 deckt niemand mehr c5: Du nimmst den Bauern."
-my_ideas = ["Dd2 und Lh6 [%cal Gd1d2,Ge3h6]", "f4 als Hebel [%cal Gf2f4]"]
+my_ideas = ["Dd2 bereitet Lh6 vor [%cal Gd1d2]", "f4 als Hebel [%cal Gf2f4]"]
 opponent_ideas = ["...d5 sprengt das Zentrum [%cal Rd6d5]", "...0-0 bringt den König in Sicherheit [%cal Re8g8]"]
 continuation = "8...d5 9.exd5 Sxd5 10.Sxd5 exd5 11.d4: Du hast einen Bauern mehr."
 
@@ -69,7 +69,7 @@ intro = "Schwarz hält mit ...d6 und ...Sf6 den Bauern e4 im Blick."
 [variations.summary]
 why = "Mit d3 deckst du e4, danach Le3 und Dd2."
 my_ideas = ["Lh6 tauscht den Läufer [%cal Ge3h6]", "f4 als Hebel [%cal Gf2f4]", "Sd5 als Vorposten [%cal Gc3d5]"]
-opponent_ideas = ["...b5 und ...b4 [%cal Rb7b5]", "...Sg4 jagt den Le3 [%cal Rf6g4]"]
+opponent_ideas = ["...b5 nimmt Raum am Damenflügel [%cal Rb7b5]", "...Sg4 jagt den Le3 [%cal Rf6g4]"]
 continuation = "9...b5 10.h3 b4 11.Sd1: Du bereitest f4 am Königsflügel vor."
 
 [[variations]]

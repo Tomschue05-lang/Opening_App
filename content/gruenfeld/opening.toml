@@ -31,7 +31,7 @@ title = "7.Sf3 c5 8.Tb1 0-0 9.Le2"
 intro = "Weiß gibt den a-Bauern her und bekommt dafür Druck auf der b-Linie."
 [variations.summary]
 why = "Der Läufer g7 und die Dame auf a2 geben dir aktives Gegenspiel."
-my_ideas = ["...Lxf3 nimmt d4 einen Verteidiger [%cal Gg4f3]", "...Sc6 und ...Tac8 [%cal Gb8c6]"]
+my_ideas = ["...Lxf3 nimmt d4 einen Verteidiger [%cal Gg4f3]", "...Sc6 greift den Bauern d4 an [%cal Gb8c6]"]
 opponent_ideas = ["Txb7 holt den Bauern zurück [%cal Rb1b7]"]
 continuation = "14.Lh4 g5 15.Lg3 Sc6: scharf und ausgeglichen."
 
@@ -43,7 +43,7 @@ title = "7.Sf3 c5 8.Le3 Da5"
 intro = "Weiß baut mit Le3 und Dd2 auf, du tauschst auf f3 seinen Springer."
 [variations.summary]
 why = "Druck auf d4 und die kaputten weißen Bauern entschädigen dich für b7."
-my_ideas = ["...cxd4 öffnet die c-Linie [%cal Gc5d4]", "...0-0 und ...Tfd8 [%cal Ge8g8]"]
+my_ideas = ["...cxd4 öffnet die c-Linie [%cal Gc5d4]", "...0-0 bringt den König in Sicherheit [%cal Ge8g8]"]
 opponent_ideas = ["Lc4 zielt auf f7 [%cal Rf1c4]", "d5 vertreibt den Sc6 [%cal Rd4d5]"]
 continuation = "13.Lc4 0-0 14.0-0 cxd4: Ein Bauer weniger, dafür viel Druck."
 
@@ -67,7 +67,7 @@ title = "7.Lc4 c5 8.Se2 Sc6 9.Le3 0-0 10.0-0 Sa5"
 intro = "Der Springer vertreibt den Läufer c4 und Weiß hält das Zentrum."
 [variations.summary]
 why = "Mit ...b6 und ...Lb7 kommt dein Läufer auf die lange Diagonale."
-my_ideas = ["...cxd4 und ...Sc4 [%cal Gc5d4,Ga5c4]", "...Lb7 gegen e4 [%cal Gc8b7]"]
+my_ideas = ["...cxd4 öffnet das Zentrum [%cal Gc5d4]", "...Lb7 gegen e4 [%cal Gc8b7]"]
 opponent_ideas = ["e5 gewinnt Raum [%cal Re4e5]"]
 continuation = "12.Dd2 e5: Du schlägst im Zentrum zurück."
 
@@ -92,7 +92,7 @@ intro = "Die Smyslow-Variante: Du fesselst früh den Sf3."
 [variations.summary]
 why = "...Sfd7 und ...c5 greifen das weiße Zentrum direkt an."
 my_ideas = ["...cxd4 greift das Zentrum an [%cal Gc5d4]", "...Sc6 erhöht den Druck auf d4 [%cal Gb8c6]"]
-opponent_ideas = ["Le2 und Td1 [%cal Rf1e2]", "d5 weicht dem Druck aus [%cal Rd4d5]"]
+opponent_ideas = ["Le2 entwickelt den Läufer [%cal Rf1e2]", "d5 weicht dem Druck aus [%cal Rd4d5]"]
 continuation = "10.Td1 Sc6: Du greifst d4 mit Läufer, Springer und c-Bauer an."
 
 [[variations]]
@@ -103,6 +103,6 @@ title = "4.Lf4 Lg7 5.e3 0-0 6.Tc1"
 intro = "Weiß entwickelt ruhig, du greifst mit ...c5 sofort das Zentrum an."
 [variations.summary]
 why = "Für den Bauern c5 bist du schnell entwickelt und greifst c4 an."
-my_ideas = ["...Sc6 und ...Se4 [%cal Gb8c6]", "...dxc4 holt den Bauern zurück [%cal Gd5c4]"]
-opponent_ideas = ["Sf3 und Le2 [%cal Rg1f3]", "Sf3 und Sg5 jagen den Le6 [%cal Rg1f3]"]
+my_ideas = ["...Sc6 entwickelt den Springer [%cal Gb8c6]", "...dxc4 holt den Bauern zurück [%cal Gd5c4]"]
+opponent_ideas = ["Sf3 entwickelt den Springer [%cal Rg1f3]", "Sf3 und Sg5 jagen den Le6 [%cal Rg1f3]"]
 continuation = "8.Sf3 Sc6: Du hast für den Bauern aktives Spiel, ausgeglichen."

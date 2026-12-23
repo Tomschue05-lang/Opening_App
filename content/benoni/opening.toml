@@ -31,7 +31,7 @@ title = "Klassisch 7.Sf3 Lg7 8.Le2"
 intro = "Weiß rochiert und spielt Sd2-c4, du setzt auf ...Te8 und ...La6."
 [variations.summary]
 why = "Du drückst auf e4 und bereitest am Damenflügel ...b5 vor."
-my_ideas = ["...Sc7 und ...b5 [%cal Gc7b5]", "...La6 tauscht den Sc4 [%cal Ga6c4]", "...Te8 drückt auf e4 [%cal Ge8e4]"]
+my_ideas = ["...Sb5 deckt den Bauern d6 [%cal Gc7b5]", "...La6 tauscht den Sc4 [%cal Ga6c4]", "...Te8 drückt auf e4 [%cal Ge8e4]"]
 opponent_ideas = ["Sc4 zielt auf d6 [%cal Rc4d6]", "e5-Durchbruch [%cal Re4e5]"]
 continuation = "14.Lg5 h6: Weiß hat Raum, du hast Gegenspiel."
 
@@ -43,8 +43,8 @@ title = "Läuferschach 8.Lb5+"
 intro = "Weiß gewinnt mit Lb5+ ein Tempo, du antwortest ...Sfd7 und ...Sa6."
 [variations.summary]
 why = "Dein Springer geht nach b4 oder c7 und sorgt für Gegenspiel am Damenflügel."
-my_ideas = ["...Sb4 greift d5 und c2 an [%cal Ga6b4]", "...Sa6-c7 und ...b5 [%cal Ga6c7]", "...Se5 tauscht Springer und entlastet dich [%cal Gd7e5]"]
-opponent_ideas = ["a4-a5 gewinnt Raum [%cal Ra4a5]", "Sd2-c4 [%cal Rf3d2]"]
+my_ideas = ["...Sb4 greift d5 und c2 an [%cal Ga6b4]", "...Sc7 greift den Lb5 an [%cal Ga6c7]", "...Se5 tauscht Springer und entlastet dich [%cal Gd7e5]"]
+opponent_ideas = ["a4-a5 gewinnt Raum [%cal Ra4a5]", "Sd2 bereitet Sc4 vor [%cal Rf3d2]"]
 continuation = "11.Te1 Se5 12.Sxe5 Lxe5: Weiß steht etwas besser, du hast aktive Figuren."
 
 [[variations]]
@@ -56,7 +56,7 @@ intro = "Weiß verhindert ...Lg4 und baut mit Ld3 auf, du setzt auf ...b5."
 [variations.summary]
 why = "Mit ...b5 und ...Se5 schaffst du dir Gegenspiel gegen das weiße Zentrum."
 my_ideas = ["...Tb8 und ...b5 am Damenflügel [%cal Ga8b8,Gb7b5]", "...Se5 setzt sich fest [%cal Gd7e5]", "...Te8 drückt auf e4 [%cal Ge8e4]"]
-opponent_ideas = ["e5-Durchbruch [%cal Re4e5]", "Lf4 und Dc2 [%cal Rc1f4]"]
+opponent_ideas = ["e5-Durchbruch [%cal Re4e5]", "Lf4 greift den Bauern d6 an [%cal Rc1f4]"]
 continuation = "12.Lf4 c4 13.Lc2 Dc7: Weiß hat mehr Raum und steht besser, du bereitest ...b5 vor."
 
 [[variations]]
@@ -103,8 +103,8 @@ title = "Fianchetto 6.Sf3 g6 7.g3"
 intro = "Weiß fianchettiert, du spielst ...Sa6-c7 und ...b5."
 [variations.summary]
 why = "Ruhiges System, dein Gegenspiel bleibt am Damenflügel."
-my_ideas = ["...Sc7 und ...b5 [%cal Gc7b5]", "...La6 tauscht [%cal Gc8a6]", "...Te8 stellt den Turm auf die e-Linie [%cal Gf8e8]"]
-opponent_ideas = ["Lf4 greift d6 an [%cal Rf4d6]", "a4-a5 [%cal Ra4a5]"]
+my_ideas = ["...Sb5 deckt den Bauern d6 [%cal Gc7b5]", "...La6 tauscht [%cal Gc8a6]", "...Te8 stellt den Turm auf die e-Linie [%cal Gf8e8]"]
+opponent_ideas = ["Lf4 greift d6 an [%cal Rf4d6]", "a5 greift den Bauern b6 an [%cal Ra4a5]"]
 continuation = "12.e4 Sg4: Dein Springer will nach e5, Weiß hat etwas mehr Raum."
 
 [[variations]]
@@ -115,8 +115,8 @@ title = "Springerrundgang 6.Sf3 g6 7.Sd2"
 intro = "Weiß hält e4 stabil mit Sd2 und Le2, du spielst am Damenflügel."
 [variations.summary]
 why = "Weiß will mit Sd2-c4 und a4 Raum, du antwortest mit ...Sc7 und ...b5."
-my_ideas = ["...Sc7 und ...b5 [%cal Gc7b5]", "...La6 tauscht [%cal Gc8a6]", "...Te8 drückt auf e4 [%cal Gf8e8]"]
-opponent_ideas = ["Sc4 zielt auf d6 [%cal Rd2c4]", "a4-a5 [%cal Ra4a5]"]
+my_ideas = ["...Sb5 stützt den Vorstoß ...b5 [%cal Gc7b5]", "...La6 tauscht [%cal Gc8a6]", "...Te8 drückt auf e4 [%cal Gf8e8]"]
+opponent_ideas = ["Sc4 zielt auf d6 [%cal Rd2c4]", "a5 greift den Bauern b6 an [%cal Ra4a5]"]
 continuation = "12.Sc4 La6: Du greifst den Sc4 an, Weiß hat etwas mehr Raum."
 
 [[variations]]
@@ -139,7 +139,7 @@ title = "6.Lf4: früher Läuferangriff"
 intro = "Weiß zielt sofort auf d6, du baust normal auf."
 [variations.summary]
 why = "Mit ...a6 und ...Lg7 hältst du d6 und bereitest ...b5 vor."
-my_ideas = ["...Sbd7 und ...Tb8 bereiten ...b5 vor [%cal Gb8d7,Ga8b8]", "...0-0 und dann ...Te8 [%cal Ge8g8]"]
+my_ideas = ["...Sbd7 und ...Tb8 bereiten ...b5 vor [%cal Gb8d7,Ga8b8]", "...0-0 bringt den König in Sicherheit [%cal Ge8g8]"]
 opponent_ideas = ["e4 nimmt Raum im Zentrum [%cal Re2e4]"]
 continuation = "9.e4 0-0 10.Ld3 Te8: Weiß hat mehr Raum, du drückst auf e4."
 

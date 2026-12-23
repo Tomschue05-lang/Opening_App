@@ -32,7 +32,7 @@ title = "7.Sf3 d6 8.g3: Fianchetto"
 intro = "Weiß fianchettiert den Läufer, du setzt auf Druck an der b-Linie."
 [variations.summary]
 why = "Die offenen Linien a und b geben dir dauerhaften Druck auf a2 und b2."
-my_ideas = ["Dame a5 mit Druck auf c3 [%cal Ga5c3]", "...Sb6 und ...Sc4 [%cal Gd7b6]", "...Tfb8 drückt auf b2 [%cal Gf8b8]"]
+my_ideas = ["Dame a5 mit Druck auf c3 [%cal Ga5c3]", "...Sb6 greift den Bauern d5 an [%cal Gd7b6]", "...Tfb8 drückt auf b2 [%cal Gf8b8]"]
 opponent_ideas = ["Ld2 bereitet einen Abzug gegen deine Dame vor [%cal Rc1d2]"]
 continuation = "12.Ld2 Tfb8: Weiß hat einen Bauern mehr, du hast Druck auf b2."
 
@@ -45,7 +45,7 @@ intro = "Weiß gibt den Bauern zurück und hält so die a-Linie geschlossen."
 [variations.summary]
 why = "Du holst den Bauern b6 zurück und spielst dann auf der halboffenen b-Linie."
 my_ideas = ["...Sxb6 holt den Bauern zurück [%cal Gd7b6]", "...a5 nimmt Raum am Damenflügel [%cal Ga6a5]", "...Tb8 stellt den Turm auf die b-Linie [%cal Ga8b8]"]
-opponent_ideas = ["0-0 und a4 [%cal Re1g1,Ra2a4]"]
+opponent_ideas = ["0-0 bringt den König in Sicherheit [%cal Re1g1]"]
 continuation = "10.0-0 Sxb6: Du hast den Bauern zurück, Weiß hat etwas mehr Raum."
 
 [[variations]]
@@ -92,7 +92,7 @@ title = "4.Sf3 bxc4: Hauptlinie"
 intro = "Weiß lehnt das Gambit ab, du nimmst den Bauern c4 und gibst ihn zurück."
 [variations.summary]
 why = "Du bekommst Fianchetto und Tempo, Weiß bekommt Raum im Zentrum."
-my_ideas = ["...La6 tauscht den starken Lc4 [%cal Gc8a6]", "...Sbd7 und ...Sb6 [%cal Gb8d7]"]
+my_ideas = ["...La6 tauscht den starken Lc4 [%cal Gc8a6]", "...Sbd7 entwickelt den Springer [%cal Gb8d7]"]
 opponent_ideas = ["e5 gewinnt Raum [%cal Re4e5]"]
 continuation = "9.h3 La6 10.Lxa6 Sxa6: Weiß hat etwas mehr Raum, du hast die b-Linie."
 
@@ -104,8 +104,8 @@ title = "4.Sf3 Lb7: Hauptlinie"
 intro = "Weiß lehnt ab, du entwickelst den Läufer und gibst mit der Dame Schach."
 [variations.summary]
 why = "Der Läufer b7 drückt auf d5, mit ...b4 und ...Da5+ bleibst du aktiv."
-my_ideas = ["...g6 und ...Lg7 [%cal Gg7g6,Gf8g7]", "...e6 greift d5 an [%cal Ge7e6]"]
-opponent_ideas = ["Ld3 und 0-0 [%cal Rf1d3]"]
+my_ideas = ["...g6 bereitet ...Lg7 vor [%cal Gg7g6]", "...e6 greift d5 an [%cal Ge7e6]"]
+opponent_ideas = ["Ld3 deckt den Bauern e4 [%cal Rf1d3]"]
 continuation = "9.Ld3 g6 10.0-0 Lg7: Weiß hat mehr Raum, du stehst fest."
 
 [[variations]]
@@ -116,7 +116,7 @@ title = "4.Dc2 bxc4"
 intro = "Weiß will den Bauern mit der Dame zurückholen."
 [variations.summary]
 why = "Du nimmst den Bauern, Weiß holt ihn mit e4 und Lxc4 zurück, du hast dein Fianchetto."
-my_ideas = ["...La6 tauscht den Lc4 [%cal Gc8a6]", "...Sbd7 und ...Sb6 [%cal Gb8d7]"]
+my_ideas = ["...La6 tauscht den Lc4 [%cal Gc8a6]", "...Sbd7 entwickelt den Springer [%cal Gb8d7]"]
 opponent_ideas = ["Sc3 entwickelt und stützt d5 [%cal Rb1c3]", "e5 gewinnt Raum [%cal Re4e5]"]
 continuation = "9.h3 La6: Du bietest den Läufertausch an, Weiß hat etwas mehr Raum."
 
@@ -140,7 +140,7 @@ title = "4.a4 bxc4: Sosonko"
 intro = "Weiß verhindert ...b4 und baut auf."
 [variations.summary]
 why = "Du nimmst den Bauern und fianchettierst, Weiß holt c4 zurück."
-my_ideas = ["...La6 tauscht den Lc4 [%cal Gc8a6]", "...Sa6 und ...Sb4 [%cal Gb8a6]"]
+my_ideas = ["...La6 tauscht den Lc4 [%cal Gc8a6]", "...Sa6 entwickelt den Springer [%cal Gb8a6]"]
 opponent_ideas = ["0-0 bringt den König in Sicherheit [%cal Re1g1]", "e5 gewinnt Raum [%cal Re4e5]"]
 continuation = "9.0-0 Sbd7: ausgeglichen."
 
