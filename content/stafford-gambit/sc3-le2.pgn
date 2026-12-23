@@ -1,0 +1,27 @@
+[Event "Stafford Gambit: 6.Le2 Dd4: Bauer zurück"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nf6 { Statt e5 zu decken, greifst du e4 an. [%cal Gf6e4] [%hint Greif zurück an, statt zu decken.] }
+3. Nxe5 { Weiß nimmt den Bauern. [%cal Re5f7] }
+3... Nc6 { Das Stafford-Gambit: Du gibst einen Bauern für schnelle Entwicklung und viele Fallen. [%cal Gc6e5] [%hint Fordere den Springer mit deinem Damenspringer heraus.] }
+4. Nxc6 { Weiß tauscht und hat einen Bauern mehr. [%cal Re5c6] }
+4... dxc6 { Deine Dame und der Lc8 haben jetzt freie Bahn. [%cal Gc8g4] [%hint Nimm so zurück, dass deine Figuren frei werden.] }
+5. Nc3 { Weiß entwickelt und deckt e4. [%cal Rc3e4] }
+5... Bc5 { Der Läufer zielt auf f2. [%cal Gc5f2] [%hint Entwickle den Läufer gegen den schwächsten Punkt.] }
+6. Be2 { Weiß bewacht g4. [%cal Re2g4] }
+6... Qd4 { Du drohst Matt auf f2. [%cal Gd4f2] [%hint Greif f2 mit Dame und Läufer an.] }
+( 6... O-O? { Zu ruhig: Weiß rochiert und hat einfach einen Bauern mehr. [%cal Re1g1] } )
+7. O-O { Weiß deckt f2. [%cal Rf1f2] }
+7... Nxe4 { Du holst den Bauern zurück. [%cal Gf6e4] [%hint Hol den Bauern zurück.] }
+( 7... Ng4? { 8.Lxg4 gewinnt den Springer, denn 8...Lxg4 beantwortet 9.Dxg4. [%cal Re2g4] } )
+( 7... O-O? { 8.d3 deckt e4, Weiß behält den Mehrbauern. [%cal Rd2d3] } )
+8. Nxe4 { Weiß tauscht. [%cal Rc3e4] }
+8... Qxe4 { Das Material ist ausgeglichen. [%cal Gd4e4] [%hint Nimm mit der Dame zurück.] }
+9. d3 { Weiß greift die Dame an. [%cal Rd3e4] }
+9... Qh4 { Die Dame bleibt nah am König. [%cal Gh4f2] [%hint Bleib mit der Dame am Königsflügel.] }
+10. Bf3 { Der Läufer zielt auf c6. [%cal Rf3c6] }
+10... O-O { Du rochierst und holst den Turm. [%cal Gf8e8] [%hint Bring den König in Sicherheit.] }
+*

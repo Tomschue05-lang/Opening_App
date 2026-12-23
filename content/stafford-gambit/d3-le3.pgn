@@ -1,0 +1,24 @@
+[Event "Stafford Gambit: 5.d3 Lc5 6.Le3: ruhiger Tausch"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nf6 { Statt e5 zu decken, greifst du e4 an. [%cal Gf6e4] [%hint Greif zurück an, statt zu decken.] }
+3. Nxe5 { Weiß nimmt den Bauern. [%cal Re5f7] }
+3... Nc6 { Das Stafford-Gambit: Du gibst einen Bauern für schnelle Entwicklung und viele Fallen. [%cal Gc6e5] [%hint Fordere den Springer mit deinem Damenspringer heraus.] }
+4. Nxc6 { Weiß tauscht und hat einen Bauern mehr. [%cal Re5c6] }
+4... dxc6 { Deine Dame und der Lc8 haben jetzt freie Bahn. [%cal Gc8g4] [%hint Nimm so zurück, dass deine Figuren frei werden.] }
+5. d3 { Weiß deckt e4. [%cal Rd3e4] }
+5... Bc5 { Der Läufer zielt auf f2, gleich kommt ...Sg4. [%cal Gc5f2] [%hint Entwickle den Läufer gegen den schwächsten Punkt.] }
+6. Be3 { Weiß bietet den Läufertausch an. [%cal Re3c5] }
+6... Bxe3 { Du nimmst an und gibst Weiß Doppelbauern. [%cal Gc5e3] [%hint Tausche die Läufer.] }
+7. fxe3 { Weiß nimmt zurück, die Diagonale zum König ist offen. [%cal Rf2e3] }
+7... Ng4 { Du greifst e3 an und machst der Dame h4 frei. [%cal Gg4e3,Gd8h4] [%hint Greif den schwachen Bauern an.] }
+8. Qf3 { Die Dame deckt e3 und droht Matt auf f7. [%cal Rf3e3,Rf3f7] }
+8... Qh4+ { Das Schach lockt g3 hervor, erst danach kümmerst du dich um f7. [%cal Gh4e1] [%hint Gib erst Schach.] }
+( 8... Nxe3? { 9.Dxe3 nimmt einfach den Springer. [%cal Rf3e3] } )
+( 8... Ne5? { 9.Dg3 greift e5 und g7 an, du kommst nur noch zum Decken. [%cal Rf3g3] } )
+9. g3 { Weiß greift die Dame an. [%cal Rg3h4] }
+9... Qh6 { Die Dame greift e3 ein zweites Mal an. [%cal Gh6e3] [%hint Ziel noch einmal auf e3.] }
+*

@@ -1,0 +1,27 @@
+[Event "Stafford Gambit: 6.d3 Sg4: Der weiße König bleibt in der Mitte"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nf6 { Statt e5 zu decken, greifst du e4 an. [%cal Gf6e4] [%hint Greif zurück an, statt zu decken.] }
+3. Nxe5 { Weiß nimmt den Bauern. [%cal Re5f7] }
+3... Nc6 { Das Stafford-Gambit: Du gibst einen Bauern für schnelle Entwicklung und viele Fallen. [%cal Gc6e5] [%hint Fordere den Springer mit deinem Damenspringer heraus.] }
+4. Nxc6 { Weiß tauscht und hat einen Bauern mehr. [%cal Re5c6] }
+4... dxc6 { Deine Dame und der Lc8 haben jetzt freie Bahn. [%cal Gc8g4] [%hint Nimm so zurück, dass deine Figuren frei werden.] }
+5. Nc3 { Weiß entwickelt und deckt e4. [%cal Rc3e4] }
+5... Bc5 { Der Läufer zielt auf f2. [%cal Gc5f2] [%hint Entwickle den Läufer gegen den schwächsten Punkt.] }
+6. d3 { Weiß deckt e4, lässt aber ...Sg4 zu. [%cal Rd3e4] }
+6... Ng4 { Du greifst f2 zweimal an. [%cal Gg4f2,Gc5f2] [%hint Greif f2 ein zweites Mal an.] }
+( 6... Qd4? { 7.Le3 greift die Dame an und entwickelt eine Figur. [%cal Rc1e3] } )
+7. Be3 { Weiß deckt f2. [%cal Re3f2] }
+7... Nxe3 { Du nimmst den Läufer und öffnest den König. [%cal Gg4e3] [%hint Nimm mit dem Springer.] }
+( 7... Bxe3?! { Nach 8.fxe3 Sxe3 9.Dd2 verliert dein Springer Zeit. [%cal Rf2e3,Rd1d2] } )
+8. fxe3 { Weiß nimmt zurück. [%cal Rf2e3] }
+8... Bxe3 { Du hast den Bauern zurück, und Weiß kann nicht kurz rochieren. [%cal Ge3g1] [%hint Hol den Bauern zurück.] }
+9. Qf3 { Die Dame greift den Läufer an und droht Matt auf f7. [%cal Rf3e3,Rf3f7] }
+9... Bd4 { Der Läufer bleibt stark und greift c3 an. [%cal Gd4c3] [%hint Zieh den Läufer in die Mitte.] }
+10. Be2 { Weiß entwickelt, darf aber nicht kurz rochieren. }
+10... O-O { Erst der König, dann öffnet ...f5 die Linie. [%cal Gf7f5] [%hint Bring den König in Sicherheit.] }
+( 10... Bxc3+? { 11.bxc3, und dein stärkster Läufer ist weg. [%cal Rb2c3] } )
+*

@@ -1,0 +1,25 @@
+[Event "Stafford Gambit: 6.Lg5? Sxe4 7.dxe4: Dame gewonnen"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nf6 { Statt e5 zu decken, greifst du e4 an. [%cal Gf6e4] [%hint Greif zurück an, statt zu decken.] }
+3. Nxe5 { Weiß nimmt den Bauern. [%cal Re5f7] }
+3... Nc6 { Das Stafford-Gambit: Du gibst einen Bauern für schnelle Entwicklung und viele Fallen. [%cal Gc6e5] [%hint Fordere den Springer mit deinem Damenspringer heraus.] }
+4. Nxc6 { Weiß tauscht und hat einen Bauern mehr. [%cal Re5c6] }
+4... dxc6 { Deine Dame und der Lc8 haben jetzt freie Bahn. [%cal Gc8g4] [%hint Nimm so zurück, dass deine Figuren frei werden.] }
+5. d3 { Weiß deckt e4. [%cal Rd3e4] }
+5... Bc5 { Der Läufer zielt auf f2, gleich kommt ...Sg4. [%cal Gc5f2] [%hint Entwickle den Läufer gegen den schwächsten Punkt.] }
+6. Bg5 { Ein Fehler: Die Fesselung ist nur Schein. [%cal Rg5f6] }
+6... Nxe4 { Du lässt die Dame stehen. Nimmt Weiß sie, wird er matt. [%cal Ge4f2] [%hint Glaub der Fesselung nicht.] }
+( 6... O-O? { Zu ruhig: 7.Sd2 deckt e4, Weiß behält den Mehrbauern. 6...Sxe4 gewinnt. [%cal Rb1d2] } )
+7. dxe4 { Weiß nimmt den Springer, dafür ist die d-Linie offen. [%cal Rd3e4] }
+7... Bxf2+ { Du lenkst den König von seiner Dame ab. [%cal Gf2e1,Gd8d1] [%hint Lenke den König von der Dame ab.] }
+( 7... Qxd1+? { Nach 8.Kxd1 fehlt dir eine Figur. Lenke erst mit 7...Lxf2+ den König ab. [%cal Re1d1] } )
+8. Ke2 { Der König bleibt noch bei seiner Dame. [%cal Re2d1] }
+8... Bg4+ { Noch ein Schach, jetzt muss der König weg. [%cal Gg4e2] [%hint Gib noch ein Schach.] }
+( 8... Qxd1+? { Nach 9.Kxd1 fehlt dir eine Figur. Gib erst 8...Lg4+. [%cal Re2d1] } )
+9. Kxf2 { Weiß nimmt den Läufer und verliert die Dame. [%cal Re2f2] }
+9... Qxd1 { Du hast die Dame gewonnen. [%cal Gd8d1] [%hint Hol dir die Dame.] }
+*

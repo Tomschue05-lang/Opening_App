@@ -1,0 +1,26 @@
+[Event "Stafford Gambit: 6.h3 Lxf2+ 7.Kxf2 Sxe4+ 8.Kg1: Dauerschach"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nf6 { Statt e5 zu decken, greifst du e4 an. [%cal Gf6e4] [%hint Greif zurück an, statt zu decken.] }
+3. Nxe5 { Weiß nimmt den Bauern. [%cal Re5f7] }
+3... Nc6 { Das Stafford-Gambit: Du gibst einen Bauern für schnelle Entwicklung und viele Fallen. [%cal Gc6e5] [%hint Fordere den Springer mit deinem Damenspringer heraus.] }
+4. Nxc6 { Weiß tauscht und hat einen Bauern mehr. [%cal Re5c6] }
+4... dxc6 { Deine Dame und der Lc8 haben jetzt freie Bahn. [%cal Gc8g4] [%hint Nimm so zurück, dass deine Figuren frei werden.] }
+5. d3 { Weiß deckt e4. [%cal Rd3e4] }
+5... Bc5 { Der Läufer zielt auf f2, gleich kommt ...Sg4. [%cal Gc5f2] [%hint Entwickle den Läufer gegen den schwächsten Punkt.] }
+6. h3 { Weiß verhindert ...Sg4, aber f2 bleibt schwach. [%cal Rh3g4] }
+6... Bxf2+ { Das Opfer zieht den König ins Freie. [%cal Gf2e1] [%hint Opfere den Läufer.] }
+7. Kxf2 { Weiß nimmt an. [%cal Re1f2] }
+7... Nxe4+ { Schach: Nimmt der d-Bauer, verliert Weiß die Dame. [%cal Ge4f2,Gd8d1] [%hint Schlag mit Schach auf e4.] }
+( 7... Qd4+? { 8.Ke1, und dir fehlt eine Figur ohne Angriff. Nimm erst e4 mit Schach. [%cal Rf2e1] } )
+8. Kg1 { Der häufigste Rückzug. [%cal Rf2g1] }
+8... Qd4+ { Die Dame jagt den König. [%cal Gd4g1] [%hint Gib aus der Mitte Schach.] }
+9. Kh2 { Der König weicht aus. [%cal Rg1h2] }
+9... Qe5+ { Das nächste Schach, der König findet keine Ruhe. [%cal Ge5h2] [%hint Bleib mit der Dame am König.] }
+( 9... Nf2? { 10.Df3 greift den Springer an, dein Angriff ist vorbei. Gib weiter Schach. [%cal Rd1f3] } )
+10. Kg1 { Auf 10.g3 folgt 10...Dxg3 matt. [%cal Rh2g1] }
+10... Qd4+ { Wieder Schach: Remis durch Zugwiederholung. [%cal Gd4g1] [%hint Wiederhole das Schach.] }
+*

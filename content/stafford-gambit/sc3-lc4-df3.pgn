@@ -1,0 +1,30 @@
+[Event "Stafford Gambit: 6.Lc4? Sg4 7.Df3 Se5: Läufer gewonnen"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nf6 { Statt e5 zu decken, greifst du e4 an. [%cal Gf6e4] [%hint Greif zurück an, statt zu decken.] }
+3. Nxe5 { Weiß nimmt den Bauern. [%cal Re5f7] }
+3... Nc6 { Das Stafford-Gambit: Du gibst einen Bauern für schnelle Entwicklung und viele Fallen. [%cal Gc6e5] [%hint Fordere den Springer mit deinem Damenspringer heraus.] }
+4. Nxc6 { Weiß tauscht und hat einen Bauern mehr. [%cal Re5c6] }
+4... dxc6 { Deine Dame und der Lc8 haben jetzt freie Bahn. [%cal Gc8g4] [%hint Nimm so zurück, dass deine Figuren frei werden.] }
+5. Nc3 { Weiß entwickelt und deckt e4. [%cal Rc3e4] }
+5... Bc5 { Der Läufer zielt auf f2. [%cal Gc5f2] [%hint Entwickle den Läufer gegen den schwächsten Punkt.] }
+6. Bc4 { Sieht natürlich aus, aber g4 bleibt offen. [%cal Rc4f7] }
+6... Ng4 { Du greifst f2 zweimal an. [%cal Gg4f2,Gc5f2] [%hint Greif f2 ein zweites Mal an.] }
+( 6... Qd4? { 7.De2 deckt f2 und den Lc4 zugleich. [%cal Rd1e2] } )
+( 6... Bxf2+?! { 7.Kxf2 Dd4+ holt nur die Figur zurück. 6...Sg4 ist viel stärker. [%cal Re1f2] } )
+7. Qf3 { Weiß deckt f2 und droht Matt auf f7. [%cal Rf3f7] }
+7... Ne5 { Du deckst f7 und greifst Dame und Läufer an. [%cal Ge5f3,Ge5c4] [%hint Decke f7 mit einem Doppelangriff.] }
+( 7... Bxf2+? { Nach 8.Ke2 droht immer noch Matt auf f7. [%cal Rf3f7] } )
+( 7... Nxf2? { 8.Dxf7 ist matt. [%cal Rf3f7] } )
+8. Qg3 { Die Dame greift e5 und g7 an. [%cal Rg3e5,Rg3g7] }
+8... Nxc4 { Du gewinnst den Läufer. [%cal Ge5c4] [%hint Nimm den Läufer.] }
+( 8... O-O? { 9.Dxe5 nimmt den Springer. [%cal Rg3e5] } )
+( 8... Qf6? { 9.Le2 rettet den Läufer, Weiß behält den Mehrbauern. [%cal Rc4e2] } )
+9. Qxg7 { Weiß greift den Turm an. [%cal Rg7h8] }
+9... Bd4 { Der Läufer greift die Dame an und schützt den Turm. [%cal Gd4g7] [%hint Greif die Dame mit dem Läufer an.] }
+( 9... Rf8 { Auch gut, du behältst die Figur. 9...Ld4 gewinnt mehr Zeit. [%cal Gh8f8] } )
+( 9... Ke7? { 10.d3 greift den Springer an, und Lg5+ droht. [%cal Rd2d3] } )
+*

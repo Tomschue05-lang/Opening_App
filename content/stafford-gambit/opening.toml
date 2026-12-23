@@ -1,0 +1,308 @@
+name = "Stafford Gambit"
+side = "black"
+description = "1.e4 e5 2.Sf3 Sf6 3.Sxe5 Sc6: Du opferst einen Bauern und stellst Weiß eine Falle nach der anderen."
+parent = "petrov"
+parent_group = "andere"
+stats_from = "1.e4 e5 2.Nf3 Nf6 3.Nxe5 Nc6"
+position = "1.e4 e5 2.Nf3 Nf6 3.Nxe5 Nc6"
+
+[[groups]]
+id = "d3"
+name = "5.d3 Lc5"
+description = "Weiß deckt e4, du greifst f2 an"
+
+[[groups]]
+id = "le2"
+name = "5.d3 Lc5 6.Le2 h5"
+description = "Angriff auf der h-Linie gegen die Rochade"
+
+[[groups]]
+id = "sc3"
+name = "5.Sc3 Lc5"
+description = "Der häufigste Zug, ...Sg4 ist die Hauptdrohung"
+
+[[groups]]
+id = "e5"
+name = "5.e5 Se4"
+description = "Fallen um den Springer auf e4"
+
+[[groups]]
+id = "ab"
+name = "Weiß lehnt ab"
+description = "4.Sf3 und 4.d4"
+
+[[variations]]
+id = "d3-lg5"
+file = "d3-lg5.pgn"
+group = "d3"
+title = "5.d3 Lc5 6.Lg5? Sxe4: Matt trotz Damenopfer"
+intro = "Weiß fesselt deinen Springer und nimmt die Dame: Matt in zwei Zügen."
+[variations.summary]
+why = "Zwei Läufer und ein Springer schlagen eine Dame, wenn der König in der Mitte steht."
+my_ideas = ["Der Se4 deckt f2 und d2 [%cal Ge4f2,Ge4d2]", "Der Lf2 nimmt e1 [%cal Gf2e1]"]
+opponent_ideas = ["Besser war 7.Le3 statt Damenraub"]
+continuation = "Matt: Die Partie ist vorbei."
+
+[[variations]]
+id = "d3-lg5-dxe4"
+file = "d3-lg5-dxe4.pgn"
+group = "d3"
+title = "6.Lg5? Sxe4 7.dxe4: Dame gewonnen"
+intro = "Weiß nimmt den Springer statt der Dame und verliert seine eigene."
+[variations.summary]
+why = "Zwei Läuferschachs ziehen den König von der Dame weg."
+my_ideas = ["...f6 greift den Lg5 an [%cal Gf7f6]", "...Dxc2+ holt einen Bauern [%cal Gd1c2]"]
+opponent_ideas = ["Le3 bringt den Läufer weg [%cal Rg5e3]"]
+continuation = "10.c3 f6 11.Le3 0-0-0: Dame gegen Läufer und Springer, du stehst auf Gewinn."
+
+[[variations]]
+id = "d3-lg5-le3"
+file = "d3-lg5-le3.pgn"
+group = "d3"
+title = "6.Lg5? Sxe4 7.Le3: Turm gewonnen"
+intro = "Weiß findet die beste Antwort und verliert trotzdem Material."
+[variations.summary]
+why = "Das Schach auf h4 und das Opfer auf g3 gewinnen den Turm h1."
+my_ideas = ["...Ld7 macht 0-0-0 möglich [%cal Gc8d7]", "...h5 schiebt den Freibauern [%cal Gh7h5]"]
+opponent_ideas = ["De2 bereitet 0-0-0 vor [%cal Rd1e2]"]
+continuation = "11.Sc3 Ld7 12.Se4 0-0-0: Turm und Bauer gegen Springer, du stehst auf Gewinn."
+
+[[variations]]
+id = "d3-h3-ke1"
+file = "d3-h3-ke1.pgn"
+group = "d3"
+title = "6.h3 Lxf2+ 7.Kxf2 Sxe4+ 8.Ke1?: Matt"
+intro = "Nach dem Läuferopfer geht der König zurück und wird matt."
+[variations.summary]
+why = "Dame und Springer reichen, weil d3 den Springer nicht nehmen darf."
+my_ideas = ["Der Se4 deckt die Dame f2 [%cal Ge4f2]", "Die Df2 nimmt alle Felder [%cal Gf2e1,Gf2f3]"]
+opponent_ideas = ["Besser war 8.Kf3 oder 8.Kg1"]
+continuation = "Matt: Die Partie ist vorbei."
+
+[[variations]]
+id = "d3-h3-kg1"
+file = "d3-h3-kg1.pgn"
+group = "d3"
+title = "6.h3 Lxf2+ 7.Kxf2 Sxe4+ 8.Kg1: Dauerschach"
+intro = "Du opferst eine Figur und hältst sicher Remis."
+[variations.summary]
+why = "Der König hat nur g1 und h2, die Dame gibt immer weiter Schach."
+my_ideas = ["...De5+ gibt das nächste Schach [%cal Gd4e5]"]
+opponent_ideas = ["Kh2 weicht wieder aus [%cal Rg1h2]", "Le3 verliert den Läufer [%cal Rc1e3]"]
+continuation = "11.Kh2 De5+ 12.Kg1 Dd4+: Remis durch Zugwiederholung."
+
+[[variations]]
+id = "d3-h3-kf3"
+file = "d3-h3-kf3.pgn"
+group = "d3"
+title = "6.h3 Lxf2+ 7.Kxf2 Sxe4+ 8.Kf3: die Widerlegung"
+intro = "Mit 8.Kf3 und 9.De1 steht Weiß besser, in der Praxis nimmt er oft auf e4."
+[variations.summary]
+why = "Du jagst den König über das Brett und holst Material zurück."
+my_ideas = ["...f5 öffnet die f-Linie [%cal Gf7f5]", "...Tae8 holt den zweiten Turm [%cal Ga8e8]"]
+opponent_ideas = ["Kf2 schützt den König [%cal Rf3f2]", "Lg2 verliert die Dame [%cal Rf1g2]"]
+continuation = "13.Kf2 f5 14.g5 Tae8: scharf und etwa ausgeglichen."
+
+[[variations]]
+id = "d3-le3"
+file = "d3-le3.pgn"
+group = "d3"
+title = "5.d3 Lc5 6.Le3: ruhiger Tausch"
+intro = "Weiß tauscht deinen besten Läufer, du spielst gegen den Doppelbauern."
+[variations.summary]
+why = "Der Bauer e3 ist schwach, und der weiße König steht noch in der Mitte."
+my_ideas = ["...Sxe3 nimmt den Bauern, sobald er hängt [%cal Gg4e3]", "...0-0 bringt den Turm [%cal Ge8g8]"]
+opponent_ideas = ["Kd2 deckt e3 [%cal Re1d2]", "Df4 will die Damen tauschen [%cal Rf3f4]"]
+continuation = "10.Kd2 Sxh2: Du hast den Bauern zurück, Weiß steht etwas besser."
+
+[[variations]]
+id = "le2-hxg4"
+file = "le2-hxg4.pgn"
+group = "le2"
+title = "7.0-0 Sg4 8.h3 Dd6 9.hxg4?: Matt"
+intro = "Weiß nimmt den Springer und wird auf der h-Linie matt."
+[variations.summary]
+why = "Turm h8, Dame und Lc5 arbeiten zusammen."
+my_ideas = ["Der Lc5 fesselt f2 [%cal Gc5f2]", "Der Th8 nimmt h1 und h2 [%cal Gh8h1]"]
+opponent_ideas = ["Nur 9.e5 hätte gehalten"]
+continuation = "Matt: Die Partie ist vorbei."
+
+[[variations]]
+id = "le2-e5"
+file = "le2-e5.pgn"
+group = "le2"
+title = "7.0-0 Sg4 8.h3 Dd6 9.e5: die beste Abwehr"
+intro = "Weiß gibt den Bauern zurück, dein Angriff läuft weiter."
+[variations.summary]
+why = "Die Dame auf g6 macht den Bauern g2 bewegungslos."
+my_ideas = ["...Dxg2 wäre Matt [%cal Gg6g2]", "...0-0-0 bringt den Turm [%cal Ge8c8]"]
+opponent_ideas = ["Lf3 deckt g2 [%cal Re2f3]", "Sxc5 geht nicht wegen ...Dxg2 matt"]
+continuation = "12.Lf3 Lg4 13.Le2 Lb6: Mehrbauer und Angriff, du stehst klar besser."
+
+[[variations]]
+id = "le2-lxg4"
+file = "le2-lxg4.pgn"
+group = "le2"
+title = "7.0-0 Sg4 8.Lxg4 hxg4: offene h-Linie"
+intro = "Weiß tauscht den Springer, dafür greift dein Turm mit an."
+[variations.summary]
+why = "Ohne Läufer kann Weiß h2 nicht mehr decken."
+my_ideas = ["...Dxh2+ nimmt mit Schach [%cal Gh4h2]", "...g3 sperrt den König ein [%cal Gg4g3]"]
+opponent_ideas = ["De1 greift deine Dame an [%cal Rd1e1]"]
+continuation = "11.De1 Dxh2+ 12.Kf2 g3+: Du hast starken Angriff und stehst klar besser."
+
+[[variations]]
+id = "le2-c3"
+file = "le2-c3.pgn"
+group = "le2"
+title = "7.c3!: so spielt Weiß richtig"
+intro = "Weiß stoppt den Angriff mit c3 und d4: hier stehst du schlechter."
+[variations.summary]
+why = "Du behältst Läuferpaar und h-Bauern, Weiß hat Mehrbauer und Mitte."
+my_ideas = ["...Sf5 greift d4 an [%cal Gh6f5]", "...c5 greift die Mitte an [%cal Gc6c5]"]
+opponent_ideas = ["0-0 bringt den König weg [%cal Re1g1]", "Lxh5 nimmt den h-Bauern [%cal Re2h5]"]
+continuation = "11.0-0 Sf5 12.Sd2 Le6: Weiß steht klar besser, du kämpfst weiter."
+
+[[variations]]
+id = "le2-lg5"
+file = "le2-lg5.pgn"
+group = "le2"
+title = "7.Lg5 Dd4: Doppelangriff auf h2 und g5"
+intro = "Weiß fesselt den Springer, deine Dame geht einfach nach d4."
+[variations.summary]
+why = "Die Dame auf e5 droht Matt und gewinnt den Läufer."
+my_ideas = ["...Dh5 greift h2 an [%cal Gg5h5]", "...Ld6 zielt auf h2 [%cal Gc5d6]"]
+opponent_ideas = ["d4 greift den Lc5 an [%cal Rd3d4]"]
+continuation = "12.d4 Dh6 13.Sd2 Ld6: Mehrfigur und Angriff, du stehst auf Gewinn."
+
+[[variations]]
+id = "sc3-lc4"
+file = "sc3-lc4.pgn"
+group = "sc3"
+title = "6.Lc4? Sg4 7.0-0? Dh4: Matt"
+intro = "Weiß entwickelt sich natürlich und wird in vier Zügen matt."
+[variations.summary]
+why = "Springer, Dame und Läufer greifen f2 und h2 zugleich an."
+my_ideas = ["Der Lf2 nimmt g1 [%cal Gf2g1]", "Die Dh4 beherrscht die h-Linie [%cal Gh4h1]"]
+opponent_ideas = ["Besser war 7.Df3 oder 7.Tf1"]
+continuation = "Matt: Die Partie ist vorbei."
+
+[[variations]]
+id = "sc3-lc4-df3"
+file = "sc3-lc4-df3.pgn"
+group = "sc3"
+title = "6.Lc4? Sg4 7.Df3 Se5: Läufer gewonnen"
+intro = "Weiß droht Matt auf f7, du deckst mit einem Doppelangriff."
+[variations.summary]
+why = "Der Springer gewinnt den Lc4, danach rettest du den Turm mit Tempo."
+my_ideas = ["...h5 und ...h4 jagen die Dame [%cal Gh7h5]", "...Le6 entwickelt weiter [%cal Gc8e6]"]
+opponent_ideas = ["Dg3 rettet die Dame [%cal Rg7g3]", "Dh6 bleibt nah am König [%cal Rg7h6]"]
+continuation = "10.Dg3 h5 11.f4 h4: Läufer gegen zwei Bauern, du stehst klar besser."
+
+[[variations]]
+id = "sc3-d3"
+file = "sc3-d3.pgn"
+group = "sc3"
+title = "6.d3 Sg4: Der weiße König bleibt in der Mitte"
+intro = "Weiß übersieht den Springersprung und verliert die Rochade."
+[variations.summary]
+why = "Der Ld4 hält den König fest, deine Linien öffnen sich."
+my_ideas = ["...f5 öffnet die f-Linie [%cal Gf7f5]", "...Dh4+ gibt Schach [%cal Gd8h4]"]
+opponent_ideas = ["Sd1 und c3 vertreiben den Läufer [%cal Rc3d1]"]
+continuation = "11.Sd1 f5 12.c3 fxe4 13.Dxe4: Du stehst besser, der weiße König ist offen."
+
+[[variations]]
+id = "sc3-le2"
+file = "sc3-le2.pgn"
+group = "sc3"
+title = "6.Le2 Dd4: Bauer zurück"
+intro = "Weiß bewacht g4, du holst dafür den Bauern e4."
+[variations.summary]
+why = "Das Material ist gleich, und deine Figuren stehen aktiv."
+my_ideas = ["...Te8 besetzt die e-Linie [%cal Gf8e8]", "...Ld6 zielt auf h2 [%cal Gc5d6]"]
+opponent_ideas = ["g3 vertreibt die Dame [%cal Rg2g3]", "Ld2 will nach c3 [%cal Rc1d2]"]
+continuation = "11.Ld2 Te8 12.Lc3 Ld4: ausgeglichen."
+
+[[variations]]
+id = "sc3-h3"
+file = "sc3-h3.pgn"
+group = "sc3"
+title = "6.h3!: Weiß nimmt dir g4"
+intro = "Der beste Zug gegen das Gambit: hier brauchst du Geduld."
+[variations.summary]
+why = "Du rochierst lang und spielst mit dem h-Bauern auf Angriff."
+my_ideas = ["...h4 legt den Königsflügel fest [%cal Gh5h4]", "...Sd7 will nach e5 [%cal Gf6d7]"]
+opponent_ideas = ["Le3 greift deine Dame an [%cal Rc1e3]"]
+continuation = "10.Le3 Db4 11.0-0-0 h4: Weiß steht mit dem Mehrbauern besser."
+
+[[variations]]
+id = "e5-d3"
+file = "e5-d3.pgn"
+group = "e5"
+title = "5.e5 Se4 6.d3? Lc5: Dame gewonnen"
+intro = "Weiß greift den Springer an und verliert die Dame."
+[variations.summary]
+why = "Wieder ziehen zwei Läuferschachs den König von der Dame weg."
+my_ideas = ["...Dxc2+ holt einen Bauern [%cal Gd1c2]", "...0-0-0 holt den Turm [%cal Ge8c8]"]
+opponent_ideas = ["Sc3 greift deine Dame an [%cal Rb1c3]"]
+continuation = "10.Sa3 0-0-0: Dame gegen Läufer und Springer, du stehst auf Gewinn."
+
+[[variations]]
+id = "e5-g3"
+file = "e5-g3.pgn"
+group = "e5"
+title = "5.e5 Se4 6.d4 Dh4 7.g3? Sxg3: Turm gewonnen"
+intro = "Weiß greift die Dame an und verliert den Turm h1."
+[variations.summary]
+why = "Das Schach auf e4 trifft König und Turm zugleich."
+my_ideas = ["...Lh3 greift den Lf1 an [%cal Gc8h3]", "...Le7 entwickelt den Läufer [%cal Gf8e7]"]
+opponent_ideas = ["Sd2 und Sf3 sperren die Dame ein [%cal Rb1d2]"]
+continuation = "10.Sd2 Le7 11.Sf3 Lh3: Turm gegen Springer, du stehst klar besser."
+
+[[variations]]
+id = "e5-le3"
+file = "e5-le3.pgn"
+group = "e5"
+title = "5.e5 Se4 6.d4 Dh4 7.Le3: Weiß deckt richtig"
+intro = "Weiß deckt f2, du öffnest die Mitte mit ...f6."
+[variations.summary]
+why = "Du hast aktive Figuren, aber einen Bauern weniger."
+my_ideas = ["...fxe5 öffnet die f-Linie [%cal Gf6e5]", "...0-0-0 holt den Turm [%cal Ge8c8]"]
+opponent_ideas = ["Le2 bietet den Läufertausch an [%cal Rd3e2]", "g3 greift deine Dame an [%cal Rg2g3]"]
+continuation = "9.Le2 Lxe2 10.Dxe2 fxe5: Weiß steht besser."
+
+[[variations]]
+id = "e5-de2"
+file = "e5-de2.pgn"
+group = "e5"
+title = "5.e5 Se4 6.De2 Sc5 7.d4? Dxd4"
+intro = "Weiß greift mit einem ungedeckten Bauern an."
+[variations.summary]
+why = "Du holst den Bauern zurück und greifst e5 und c2 an."
+my_ideas = ["...Se6 sichert den Springer [%cal Gc5e6]", "...0-0-0 holt den Turm [%cal Ge8c8]"]
+opponent_ideas = ["Le3 greift deine Dame an [%cal Rc1e3]"]
+continuation = "9.Le3 Dxe5 10.g4 Ld7: Mehrbauer, du stehst etwas besser."
+
+[[variations]]
+id = "sf3"
+file = "sf3.pgn"
+group = "ab"
+title = "4.Sf3: Weiß lehnt ab"
+intro = "Du holst den Bauern sofort zurück und tauschst die Damen."
+[variations.summary]
+why = "Das Material ist gleich, die Stellung ist ruhig und sicher."
+my_ideas = ["...d6 und ...Le6 entwickeln [%cal Gd7d6]", "...0-0 bringt den König weg [%cal Ge8g8]"]
+opponent_ideas = ["Le3 weicht aus, dann 0-0-0 [%cal Rg5e3]"]
+continuation = "10.Le3 d6 11.a3 0-0: ausgeglichen."
+
+[[variations]]
+id = "d4"
+file = "d4.pgn"
+group = "ab"
+title = "4.d4 Sxe5 5.dxe5 Sxe4"
+intro = "Weiß deckt e5, du tauschst und nimmst e4."
+[variations.summary]
+why = "Das Material ist gleich, Weiß hat mehr Raum."
+my_ideas = ["...0-0-0 bringt den König weg [%cal Ge8c8]", "...Se6 stoppt den f-Bauern [%cal Gc5e6]"]
+opponent_ideas = ["Sd5 greift deine Dame an [%cal Rc3d5]", "f4 stützt e5 [%cal Rf2f4]"]
+continuation = "10.Sd5 Lxd5 11.Txd5 De6: Weiß steht etwas besser."

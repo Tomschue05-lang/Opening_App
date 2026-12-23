@@ -1,0 +1,22 @@
+[Event "Stafford Gambit: 5.e5 Se4 6.De2 Sc5 7.d4? Dxd4"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nf6 { Statt e5 zu decken, greifst du e4 an. [%cal Gf6e4] [%hint Greif zurück an, statt zu decken.] }
+3. Nxe5 { Weiß nimmt den Bauern. [%cal Re5f7] }
+3... Nc6 { Das Stafford-Gambit: Du gibst einen Bauern für schnelle Entwicklung und viele Fallen. [%cal Gc6e5] [%hint Fordere den Springer mit deinem Damenspringer heraus.] }
+4. Nxc6 { Weiß tauscht und hat einen Bauern mehr. [%cal Re5c6] }
+4... dxc6 { Deine Dame und der Lc8 haben jetzt freie Bahn. [%cal Gc8g4] [%hint Nimm so zurück, dass deine Figuren frei werden.] }
+5. e5 { Weiß greift den Springer an. [%cal Re5f6] }
+5... Ne4 { Der Springer springt vor und stellt eine Falle. [%cal Ge4f2] [%hint Spring nach vorn.] }
+( 5... Nd5 { Objektiv etwas besser, aber mit weniger Fallen. Weiß behält den Mehrbauern. [%cal Gf6d5] } )
+6. Qe2 { Weiß greift den Springer an. [%cal Re2e4] }
+6... Nc5 { Der Springer weicht aus und kann nach e6. [%cal Gc5e6] [%hint Zieh den Springer auf ein sicheres Feld.] }
+7. d4 { Weiß greift an, aber d4 ist ungedeckt. [%cal Rd4c5] }
+7... Qxd4 { Der Bauer hängt, das Material ist wieder gleich. [%cal Gd8d4] [%hint Prüfe, ob d4 gedeckt ist.] }
+( 7... Ne6?! { Zu vorsichtig: 8.c3 deckt d4, Weiß behält den Mehrbauern. [%cal Rc2c3] } )
+8. Nc3 { Weiß entwickelt sich. [%cal Rc3d5] }
+8... Bf5 { Du entwickelst und greifst c2 an. [%cal Gf5c2] [%hint Entwickle mit Blick auf c2.] }
+*

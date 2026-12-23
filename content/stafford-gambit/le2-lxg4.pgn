@@ -1,0 +1,30 @@
+[Event "Stafford Gambit: 7.0-0 Sg4 8.Lxg4 hxg4: offene h-Linie"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nf6 { Statt e5 zu decken, greifst du e4 an. [%cal Gf6e4] [%hint Greif zurück an, statt zu decken.] }
+3. Nxe5 { Weiß nimmt den Bauern. [%cal Re5f7] }
+3... Nc6 { Das Stafford-Gambit: Du gibst einen Bauern für schnelle Entwicklung und viele Fallen. [%cal Gc6e5] [%hint Fordere den Springer mit deinem Damenspringer heraus.] }
+4. Nxc6 { Weiß tauscht und hat einen Bauern mehr. [%cal Re5c6] }
+4... dxc6 { Deine Dame und der Lc8 haben jetzt freie Bahn. [%cal Gc8g4] [%hint Nimm so zurück, dass deine Figuren frei werden.] }
+5. d3 { Weiß deckt e4. [%cal Rd3e4] }
+5... Bc5 { Der Läufer zielt auf f2, gleich kommt ...Sg4. [%cal Gc5f2] [%hint Entwickle den Läufer gegen den schwächsten Punkt.] }
+6. Be2 { Weiß bewacht g4 und will rochieren. [%cal Re2g4] }
+6... h5 { Du stützt ...Sg4 und willst später die h-Linie öffnen. [%cal Gh5g4] [%hint Bereite den Sprung nach g4 vor.] }
+( 6... O-O?! { Zu ruhig: Weiß rochiert auch und hat einfach einen Bauern mehr. } )
+( 6... Qd4?! { 7.0-0 deckt f2, danach verliert deine Dame Zeit. [%cal Re1g1] } )
+7. O-O { Weiß rochiert mitten in den Angriff. }
+7... Ng4 { Der Springer greift f2 und h2 an. [%cal Gg4f2,Gg4h2] [%hint Spring zum König.] }
+( 7... Bg4? { 8.c3 bereitet d4 vor, dein Springer kommt nicht mehr nach g4. [%cal Rc2c3] } )
+( 7... Qd6? { 8.Sd2 bringt den Springer nach f3, dein Angriff stockt. [%cal Rb1d2] } )
+8. Bxg4 { Weiß tauscht den Angreifer. [%cal Re2g4] }
+8... hxg4 { Die h-Linie ist offen, dein Turm greift mit an. [%cal Gh8h2] [%hint Nimm mit dem h-Bauern.] }
+( 8... Bxg4? { So bleibt die h-Linie zu, Weiß hat in Ruhe einen Bauern mehr. [%cal Rd1e1] } )
+9. Be3 { Weiß will den Lc5 tauschen. Richtig war 9.Lf4. [%cal Re3c5] }
+9... Bxe3 { Du tauschst den Läufer, der h2 noch decken könnte. [%cal Gc5e3] [%hint Tausche den Verteidiger von h2.] }
+( 9... Qh4? { 10.Lf4 deckt h2 gerade noch. Tausche den Läufer zuerst. [%cal Re3f4] } )
+10. fxe3 { Weiß nimmt zurück. [%cal Rf2e3] }
+10... Qh4 { Du drohst ...Dxh2+, und niemand kann h2 decken. [%cal Gh4h2] [%hint Stell die Dame vor den Turm.] }
+*

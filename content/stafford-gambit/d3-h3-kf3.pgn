@@ -1,0 +1,33 @@
+[Event "Stafford Gambit: 6.h3 Lxf2+ 7.Kxf2 Sxe4+ 8.Kf3: die Widerlegung"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nf6 { Statt e5 zu decken, greifst du e4 an. [%cal Gf6e4] [%hint Greif zurück an, statt zu decken.] }
+3. Nxe5 { Weiß nimmt den Bauern. [%cal Re5f7] }
+3... Nc6 { Das Stafford-Gambit: Du gibst einen Bauern für schnelle Entwicklung und viele Fallen. [%cal Gc6e5] [%hint Fordere den Springer mit deinem Damenspringer heraus.] }
+4. Nxc6 { Weiß tauscht und hat einen Bauern mehr. [%cal Re5c6] }
+4... dxc6 { Deine Dame und der Lc8 haben jetzt freie Bahn. [%cal Gc8g4] [%hint Nimm so zurück, dass deine Figuren frei werden.] }
+5. d3 { Weiß deckt e4. [%cal Rd3e4] }
+5... Bc5 { Der Läufer zielt auf f2, gleich kommt ...Sg4. [%cal Gc5f2] [%hint Entwickle den Läufer gegen den schwächsten Punkt.] }
+6. h3 { Weiß verhindert ...Sg4, aber f2 bleibt schwach. [%cal Rh3g4] }
+6... Bxf2+ { Das Opfer zieht den König ins Freie. [%cal Gf2e1] [%hint Opfere den Läufer.] }
+7. Kxf2 { Weiß nimmt an. [%cal Re1f2] }
+7... Nxe4+ { Schach: Nimmt der d-Bauer, verliert Weiß die Dame. [%cal Ge4f2,Gd8d1] [%hint Schlag mit Schach auf e4.] }
+( 7... Qd4+? { 8.Ke1, und dir fehlt eine Figur ohne Angriff. Nimm erst e4 mit Schach. [%cal Rf2e1] } )
+8. Kf3 { Die Widerlegung: Der König greift selbst den Springer an. Kaum jemand findet sie. [%cal Rf3e4] }
+8... O-O { Du lässt den Springer stehen und holst den Turm. [%cal Gf8e8] [%hint Hol den Turm und lass den Springer stehen.] }
+( 8... Ng5+? { 9.Ke2, und Weiß behält die Mehrfigur. [%cal Rf3e2] } )
+( 8... Qd5? { 9.De2 greift den Springer an, er geht verloren. [%cal Rd1e2] } )
+9. Kxe4 { Weiß greift zu. Stark war 9.De1. [%cal Rf3e4] }
+9... Qh4+ { Die Jagd beginnt. [%cal Gh4e4] [%hint Gib von der Seite Schach.] }
+10. Kf3 { Der König will zurück. [%cal Re4f3] }
+10... Qh5+ { Schach, und hinter dem König steht die Dame d1. [%cal Gh5d1] [%hint Such den Spieß: vorn der König, dahinter die Dame.] }
+( 10... Qf6+? { 11.Kg3, und der König entkommt mit zwei Mehrfiguren. [%cal Rf3g3] } )
+11. g4 { Weiß stellt einen Bauern dazwischen. [%cal Rg4h5] }
+11... Bxg4+ { Du opferst den Läufer und öffnest den Weg nach h1. [%cal Gg4f3] [%hint Opfere auf g4.] }
+( 11... Qd5+? { Nach 12.Kg3 Dxh1 stockt dein Angriff, Weiß steht besser. [%cal Rf3g3] } )
+12. hxg4 { Weiß nimmt. [%cal Rh3g4] }
+12... Qxh1+ { Du gewinnst den Turm mit Schach. [%cal Gh1f3] [%hint Nimm den Turm.] }
+*

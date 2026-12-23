@@ -1,6 +1,6 @@
 # Research-Fortschritt Openings
 
-88 Openings im Repertoire. Iteration = Durchlauf aus Recherche, Engine-Prüfung, Didaktik-Review und Commit.
+89 Openings im Repertoire. Iteration = Durchlauf aus Recherche, Engine-Prüfung, Didaktik-Review und Commit.
 
 Ablauf je Opening: 1. jeder Halbzug mit Idee und Drohung, 2. häufige Amateurfehler mit Widerlegung, 3. Übersicht (Plan, Vor- und Nachteile, Hebel, Felder, Fallen, Praxis gegen Engine), 4. Prüfung mit Stockfish 19 aus der App, `uv run trainer validate` und Review.
 
@@ -13,7 +13,7 @@ Ablauf je Opening: 1. jeder Halbzug mit Idee und Drohung, 2. häufige Amateurfeh
 - **Iteration 5:** `ruy-lopez` um 6 praktische Linien erweitert (3...Sd4, 3...g6, 4...d6, 5...b5 mit ...Lb7 oder ...Lc5, 5...Lg4), Zusammenfassungen beider Ruy-Lopez-Seiten geprüft, die weißen neu geschrieben.
 - **Iteration 6:** Zusammenfassungen der restlichen 29 Openings geprüft. Zusätzlich hat Stockfish über alle Openings gerechnet: Fortsetzungen mit Verlustzügen (z. B. Damenverlust in `slav/dc2`), falsche Urteile, unmögliche Pläne und Pläne, die Material kosten, sind ersetzt. 444 Pläne ohne Begründung haben jetzt einen kurzen Grund.
 - **Iteration 7:** Alle Erklärungen von Fehlzügen gegengelesen. 94 empfahlen einen anderen Zug als die Linie, 82 erklärten Fehler des Gegners so, als hätte der Lernende sie gemacht; beides ist behoben. Alle 1.450 Zugfolgen in den Erklärungen sind nachgespielt, 586 Widerlegungen mit Stockfish bestätigt. Alle 239 Fallen der Übersichten zum zweiten Mal gelesen (eine Begründung korrigiert). Kasparows Partie in `pirc/m2` erklärt jetzt auch die späten Fehler.
-- **Phase 4:** neu sind `kings-indian-attack` (16 Linien), `jobava-london` (17), `vienna-game` mit 3.Lc4 (18) und `scotch-gambit` (21), jeweils mit eigener Fallenliste. Alle geprüft im Rollenwechsel, nicht von einem getrennten Prüfer.
+- **Phase 4:** neu sind `kings-indian-attack` (16 Linien), `jobava-london` (17), `vienna-game` mit 3.Lc4 (18), `scotch-gambit` (21) und `stafford-gambit` (23), jeweils mit eigener Fallenliste. Alle geprüft im Rollenwechsel, nicht von einem getrennten Prüfer.
 
 **Offen:**
 
@@ -106,12 +106,13 @@ Ablauf je Opening: 1. jeder Halbzug mit Idee und Drohung, 2. häufige Amateurfeh
 | 80 | Sicilian Defense (`sicilian`) | Schwarz | 21 | 4 | Approved (9 Funde eingearbeitet) |
 | 81 | Slav Defense (`slav`) | Schwarz | 20 | 4 | Approved (7 Funde eingearbeitet) |
 | 82 | Smith-Morra Gambit (`smith-morra`) | Weiß | 10 | 4 | Approved |
-| 83 | Tarrasch Defense (`tarrasch`) | Schwarz | 7 | 4 | Approved (15 Funde eingearbeitet) |
-| 84 | Trompowsky Attack (`trompowsky`) | Weiß | 11 | 4 | Approved (11 Funde eingearbeitet) |
-| 85 | Two Knights Defense (`two-knights`) | Schwarz | 8 | 4 | Approved (12 Funde eingearbeitet) |
-| 86 | Vienna Game (`vienna-black`) | Schwarz | 9 | 4 | Approved |
-| 87 | Vienna Gambit (`vienna-gambit`) | Weiß | 15 | 4 | Approved (5 Funde eingearbeitet) |
-| 88 | Vienna Game (`vienna-game`) | Weiß | 18 | 4 | Approved |
+| 83 | Stafford Gambit (`stafford-gambit`) | Schwarz | 23 | 4 | Approved |
+| 84 | Tarrasch Defense (`tarrasch`) | Schwarz | 7 | 4 | Approved (15 Funde eingearbeitet) |
+| 85 | Trompowsky Attack (`trompowsky`) | Weiß | 11 | 4 | Approved (11 Funde eingearbeitet) |
+| 86 | Two Knights Defense (`two-knights`) | Schwarz | 8 | 4 | Approved (12 Funde eingearbeitet) |
+| 87 | Vienna Game (`vienna-black`) | Schwarz | 9 | 4 | Approved |
+| 88 | Vienna Gambit (`vienna-gambit`) | Weiß | 15 | 4 | Approved (5 Funde eingearbeitet) |
+| 89 | Vienna Game (`vienna-game`) | Weiß | 18 | 4 | Approved |
 
 ## Bewusst so gelassen
 

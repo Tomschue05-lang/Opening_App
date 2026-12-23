@@ -1,0 +1,27 @@
+[Event "Stafford Gambit: 6.Lc4? Sg4 7.0-0? Dh4: Matt"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nf6 { Statt e5 zu decken, greifst du e4 an. [%cal Gf6e4] [%hint Greif zurück an, statt zu decken.] }
+3. Nxe5 { Weiß nimmt den Bauern. [%cal Re5f7] }
+3... Nc6 { Das Stafford-Gambit: Du gibst einen Bauern für schnelle Entwicklung und viele Fallen. [%cal Gc6e5] [%hint Fordere den Springer mit deinem Damenspringer heraus.] }
+4. Nxc6 { Weiß tauscht und hat einen Bauern mehr. [%cal Re5c6] }
+4... dxc6 { Deine Dame und der Lc8 haben jetzt freie Bahn. [%cal Gc8g4] [%hint Nimm so zurück, dass deine Figuren frei werden.] }
+5. Nc3 { Weiß entwickelt und deckt e4. [%cal Rc3e4] }
+5... Bc5 { Der Läufer zielt auf f2. [%cal Gc5f2] [%hint Entwickle den Läufer gegen den schwächsten Punkt.] }
+6. Bc4 { Sieht natürlich aus, aber g4 bleibt offen. [%cal Rc4f7] }
+6... Ng4 { Du greifst f2 zweimal an. [%cal Gg4f2,Gc5f2] [%hint Greif f2 ein zweites Mal an.] }
+( 6... Qd4? { 7.De2 deckt f2 und den Lc4 zugleich. [%cal Rd1e2] } )
+( 6... Bxf2+?! { 7.Kxf2 Dd4+ holt nur die Figur zurück. 6...Sg4 ist viel stärker. [%cal Re1f2] } )
+7. O-O { Weiß rochiert mitten in den Angriff. }
+7... Qh4 { Du drohst Matt auf h2. [%cal Gh4h2] [%hint Bring die Dame zum König.] }
+8. h3 { Weiß stoppt das Matt und greift den Springer an. [%cal Rh3g4] }
+8... Bxf2+ { Du nimmst mit Schach, der Springer bleibt gedeckt. [%cal Gf2g1] [%hint Nimm auf f2 mit Schach.] }
+( 8... Nf6? { Der Rückzug verschenkt alles: 9.d4 greift den Lc5 an. [%cal Rd2d4] } )
+9. Kh1 { Auf 9.Txf2 folgt 9...Dxf2+ mit Turmgewinn. [%cal Rg1h1] }
+9... Qg3 { Du drohst wieder Matt auf h2. [%cal Gg3h2] [%hint Geh mit der Dame näher heran.] }
+10. hxg4 { Weiß nimmt den Springer und öffnet die h-Linie. [%cal Rh3g4] }
+10... Qh4# { Matt auf der offenen h-Linie, der Lf2 deckt g1. [%cal Gh4h1,Gf2g1] [%hint Geh auf die offene Linie.] }
+*
