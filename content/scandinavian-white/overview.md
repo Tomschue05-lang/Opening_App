@@ -49,8 +49,9 @@ text: Gegen 2...Sf6: c4 vertreibt den Springer, du hast zwei Bauern im Zentrum.
 Stockfish gibt dir rund +0,7. Der Vorteil ist Entwicklung: Greif die Dame mit Figurenzügen an und rochiere schnell, statt Bauern zu jagen.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 d5 2.exd5 Dxd5 3.Sc3: **3...Sh6?** Antwort: **4.Sxd5 Kd8 5.d4 Lg4 6.f3** (+10,6 für dich).
-- Nach 1.e4 d5 2.exd5 Dxd5 3.Sc3 Da5 4.d4: **4...f5?** Antwort: **5.Sf3 e6 6.Lc4 Sf6 7.De2** (+4,0 für dich).
-- Nach 1.e4 d5 2.exd5 Dxd5 3.Sc3 Dd6 4.d4: **4...c5?** Antwort: **5.Sb5 Dd8 6.Lf4 Sa6 7.dxc5** (+3,9 für dich).
+- Nach 1.e4 d5 2.exd5 Dxd5 3.Sc3 Dd6 4.d4 Sf6 5.Sf3 c6 6.Se5 Sbd7 7.Sc4: **7...Db4?** Antwort: **8.a3** (+8,7 für dich, Häufigkeit etwa 19 %). Die Dame hat kein sicheres Feld.
+- Nach 1.e4 d5 2.exd5 Dxd5 3.Sc3 Dd6 4.d4 Sf6 5.Sf3 c6 6.Se5 Sbd7 7.Sc4 Dc7 8.Df3: **8...e5?** Antwort: **9.dxe5** (+4,8 für dich, Häufigkeit etwa 36 %). Der Bauer greift den Sf6 an und ist vom Sc4 gedeckt.
+- Nach 1.e4 d5 2.exd5 Dxd5 3.Sc3 Dd8 4.d4 Sf6 5.Sf3 Lg4 6.h3 Lxf3 7.Dxf3: **7...Dxd4?** Antwort: **8.Dxb7 Dd8 9.Dxa8** (+8,6 für dich, Häufigkeit etwa 18 %). b7 hängt mit Angriff auf den Turm.
+- Nach 1.e4 d5 2.exd5 Dxd5 3.Sc3 Da5 4.d4 Sf6 5.Sf3 Lg4 6.h3 Lh5 7.g4 Lg6 8.Se5 e6 9.Lg2 c6 10.h4: **10...h6?** Antwort: **11.Sxg6 fxg6** (+4,0 für dich, Häufigkeit etwa 41 %). Danach sind e6 und g6 schwach.

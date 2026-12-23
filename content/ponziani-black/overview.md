@@ -47,8 +47,9 @@ text: ...e4 greift den Springer an, du übernimmst das Zentrum.
 Stockfish sieht dich nach 3...Sf6 minimal vorn (−0,2 aus weißer Sicht). Gefährlich ist nur Unkenntnis: Mit ...Sf6 und ...d5 schlägst du sofort in der Mitte zurück.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 e5 2.Sf3 Sc6 3.c3 Sf6 4.d3 d5: **5.Sa3?** Antwort: **5...dxe4 6.Sg5 Lxa3 7.bxa3 exd3** (+3,8 für dich).
-- Nach 1.e4 e5 2.Sf3 Sc6 3.c3 Sf6 4.d4 Sxe4: **5.c4?** Antwort: **5...Lb4+ 6.Sbd2 Sxd4 7.Sxd4 exd4** (+4,0 für dich).
-- Nach 1.e4 e5 2.Sf3 Sc6 3.c3 Sf6 4.Lc4 Sxe4: **5.h4?** Antwort: **5...d5 6.Lb5 Ld6 7.d4 exd4** (+2,9 für dich).
+- Nach 1.e4 e5 2.Sf3 Sc6 3.c3 Sf6 4.d4 Sxe4 5.dxe5 Lc5 6.Le3 Lxe3 7.fxe3 Sg5: **8.Sxg5?** Antwort: **8...Dxg5** (+2,6 für dich, Häufigkeit etwa 40 %). Die Dame greift e3 und g2 an.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.c3 Sf6 4.Ld3 d5 5.exd5 Dxd5: **6.0-0?** Antwort: **6...Dxd3** (+7,9 für dich, Häufigkeit etwa 13 %). Der Läufer d3 hängt.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.c3 Sf6 4.d4 Sxe4 5.d5 Lc5 6.dxc6 Lxf2+ 7.Ke2 Lb6: **8.cxd7+?** Antwort: **8...Lxd7** (+3,4 für dich, Häufigkeit etwa 23 %). Weiß hilft nur deiner Entwicklung.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.c3 Sf6 4.Ld3 d5 5.exd5 Dxd5 6.Lc2 e4: **7.Sh4?** Antwort: **7...g5** (+6,5 für dich, Häufigkeit etwa 13 %). Der Springer hat kein gutes Feld.

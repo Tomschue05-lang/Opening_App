@@ -52,8 +52,9 @@ text: Sweschnikow: Ein Springer sitzt auf d5. Nach c3 kommt der andere von a3 ü
 Stockfish gibt dir rund +0,2, Weiß gewinnt in Meisterpartien 31 %, Schwarz 25 %. Offenes Sizilianisch ist scharf: Du brauchst mehr Wissen als im Alapin, bekommst aber echte Angriffe.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 c5 2.Sf3: **2...c4?** Antwort: **3.Lxc4 e6 4.De2 a6 5.d4** (+3,7 für dich).
-- Nach 1.e4 c5 2.Sf3 g6 3.d4: **3...f5?** Antwort: **4.exf5 gxf5 5.dxc5 Sf6 6.Sc3** (+2,9 für dich).
-- Nach 1.e4 c5 2.Sf3 Sc6 3.d4: **3...Sf6?** Antwort: **4.e5 Sd5 5.c4 Sc7 6.d5** (+2,8 für dich).
+- Nach 1.e4 c5 2.Sf3 Sc6 3.d4 cxd4 4.Sxd4 Sxd4 5.Dxd4 e6 6.Sc3 Sf6 7.e5: **7...Sh5?** Antwort: **8.g4** (+6,7 für dich, Häufigkeit etwa 26 %). Der Springer am Rand ist gefangen.
+- Nach 1.e4 c5 2.Sf3 g6 3.d4 cxd4 4.Sxd4 Lg7 5.Sc3 Sc6 6.Le3: **6...e6?** Antwort: **7.Sdb5** (+2,8 für dich, Häufigkeit etwa 20 %). Der Springer nutzt das Loch auf d6.
+- Nach 1.e4 c5 2.Sf3 e6 3.d4: **3...Sc6?** Antwort: **4.d5** (+2,4 für dich, Häufigkeit etwa 20 %). Der Springer muss an den Rand oder zurück.
+- Nach 1.e4 c5 2.Sf3 Sc6 3.d4 cxd4 4.Sxd4 g6 5.Sc3 Lg7 6.Le3 Sf6 7.Lc4 0-0 8.Lb3 Sa5 9.e5: **9...Sg4?** Antwort: **10.Dxg4** (+6,0 für dich, Häufigkeit etwa 19 %). Auf 10...Sxb3 schlägst du zurück und hast eine Figur mehr.

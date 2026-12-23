@@ -52,8 +52,9 @@ text: Die Gabel holt die Figur zurück: ein Bauer greift zwei an.
 Stockfish sieht fast Gleichstand (+0,1). Die Gefahr ist praktisch: Lc4 und Dame zielen auf f7. Wer Sf6 und c6 kennt, hat keine Probleme.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 e5 2.Lc4 Sf6 3.Df3 Sc6: **4.Sh3?** Antwort: **4...Sd4 5.Dd1 d5 6.exd5 Lg4** (+4,0 für dich).
-- Nach 1.e4 e5 2.Lc4 Sf6 3.Sc3 Sxe4: **4.f3?** Antwort: **4...Sxc3 5.Lxf7+ Kxf7 6.dxc3 Dh4+** (+7,7 für dich).
-- Nach 1.e4 e5 2.Lc4 Sf6 3.Sf3 Sxe4 4.Sxe5 d5: **5.Sxf7?** Antwort: **5...De7 6.Se5 dxc4 7.d4 cxd3** (+5,7 für dich).
+- Nach 1.e4 e5 2.Lc4 Sf6 3.Sc3 Sxe4 4.Lxf7+ Kxf7: **5.Df3+?** Antwort: **5...Sf6** (+6,2 für dich, Häufigkeit etwa 16 %). Weiß musste auf e4 zurückschlagen, so fehlt ihm eine Figur.
+- Nach 1.e4 e5 2.Lc4 Sf6 3.Sc3 Sxe4 4.Sxe4 d5 5.Lxd5 Dxd5: **6.Sc3?** Antwort: **6...Dxg2** (+4,8 für dich, Häufigkeit etwa 29 %). Die Dame nimmt g2 und greift den Turm an.
+- Nach 1.e4 e5 2.Lc4 Sf6 3.Sf3 Sxe4 4.Sxe5 d5 5.Lb3 Dg5: **6.Sf3?** Antwort: **6...Dxg2 7.Tf1 Lg4** (+8,0 für dich, Häufigkeit etwa 15 %). g2 fällt, und der Springer f3 gerät unter Druck.
+- Nach 1.e4 e5 2.Lc4 Sf6 3.d4 exd4 4.Sf3 Sxe4 5.Dxd4 Sf6: **6.Sg5?** Antwort: **6...d5** (+2,8 für dich, Häufigkeit etwa 21 %). ...d5 stoppt den Angriff auf f7, du behältst den Mehrbauern.

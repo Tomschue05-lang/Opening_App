@@ -51,8 +51,9 @@ text: Carlsbad-Struktur: Fesselung auf f6, Turm auf die c-Linie und später b4-b
 Stockfish gibt dir rund +0,2, Weiß gewinnt in Meisterpartien 31 %, Schwarz 18 %. Der Druck auf d5 wirkt langfristig. Schnelle Siege gibt es nur, wenn Schwarz den Bauern c4 festhält.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.d4 d5 2.c4 e5 3.dxe5: **3...Sh6?** Antwort: **4.cxd5 c6 5.Lxh6 gxh6 6.Sc3** (+3,6 für dich).
-- Nach 1.d4 d5 2.c4 Lf5 3.cxd5: **3...f6?** Antwort: **4.Sc3 e5 5.e4 exd4 6.Dxd4** (+4,1 für dich).
-- Nach 1.d4 d5 2.c4 Sc6 3.Sf3: **3...Ld7?** Antwort: **4.cxd5 Sb4 5.Sc3 c6 6.dxc6** (+5,2 für dich).
+- Nach 1.d4 d5 2.c4 dxc4 3.e4 Sf6 4.e5: **4...Se4?** Antwort: **5.f3 Sc5 6.dxc5** (+4,0 für dich, Häufigkeit etwa 18 %). Der Springer hat kein sicheres Feld.
+- Nach 1.d4 d5 2.c4 c6 3.Sf3 Sf6 4.Sc3 dxc4 5.a4 Lf5 6.e3 e6 7.Lxc4 Lb4 8.0-0 0-0 9.De2 Sbd7 10.e4: **10...Lxc3?** Antwort: **11.exf5 Lb4 12.fxe6** (+5,7 für dich, Häufigkeit etwa 25 %). Der Bauer greift d7 und f7 an.
+- Nach 1.d4 d5 2.c4 Lf5 3.cxd5 Lxb1 4.Da4+ c6 5.dxc6: **5...bxc6?** Antwort: **6.Txb1** (+4,6 für dich, Häufigkeit etwa 17 %). Du hast eine Figur mehr.
+- Nach 1.d4 d5 2.c4 dxc4 3.e4 e5 4.Sf3 exd4 5.Lxc4 Lb4+ 6.Sbd2: **6...Lg4?** Antwort: **7.Da4+ Sc6 8.Se5** (+2,8 für dich, Häufigkeit etwa 21 %). Der Springer greift c6 und g4 an.

@@ -41,8 +41,6 @@ text: Bird-Aufbau: f4 und Sf3 kontrollieren e5.
 Die Engine mag 1.f4 etwas weniger als 1.d4 (rund 0,0 bis -0,3). Für 500–1800 Elo ist der Plan wichtiger: Sf3, e3, Lb2 oder Le2, dann Se5 und Angriff.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.f4 Sf6 2.Sf3: **2...e5?** Antwort: **3.fxe5 Sg4 4.d4 d6 5.h3** (+1,8 für dich).
-- Nach 1.f4 e5 2.fxe5 d6 3.exd6: **3...f6?** Antwort: **4.dxc7 Dxc7 5.e3 Sc6 6.Sc3** (+3,0 für dich).
-- Nach 1.f4 d5 2.Sf3 Lf5 3.e3: **3...d4?** Antwort: **4.Sxd4 Ld7 5.Sf3 c5 6.Lc4** (+2,5 für dich).
+- Nach 1.f4 e5 2.fxe5 d6 3.exd6 Lxd6 4.Sf3 g5 5.d4 g4 6.Se5: **6...Dh4+?** Antwort: **7.g3** (+3,8 für dich, Häufigkeit etwa 32 %). Das Schach verliert nur Zeit, die Dame muss sofort wieder ziehen.

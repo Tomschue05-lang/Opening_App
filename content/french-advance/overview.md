@@ -52,8 +52,7 @@ text: 9.Lb5+ gibt Schach und öffnet deiner Dame den Weg nach d4.
 Stockfish gibt dir nur +0,2. Praktisch ist die Vorstoßvariante stark, weil Schwarz eng steht. Sie kippt, sobald d4 fällt.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 e6 2.d4 b6 3.Sc3: **3...e5?** Antwort: **4.dxe5 Lb7 5.Lf4 Sa6 6.Lxa6** (+3,6 für dich).
-- Nach 1.e4 e6 2.d4 c5 3.d5 exd5 4.exd5: **4...Se7?** Antwort: **5.d6 Sbc6 6.Sf3 Sg6 7.De2+** (+5,6 für dich).
-- Nach 1.e4 e6 2.d4 b6 3.Sc3 Lb7 4.Sf3 Lb4 5.Ld3: **5...f5?** Antwort: **6.exf5 exf5 7.0-0 Se7 8.Lg5** (+3,0 für dich).
+- Nach 1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Sc6 5.Sf3 Db6 6.Ld3 cxd4 7.cxd4 Sxd4 8.Sxd4: **8...Ld7?** Antwort: **9.Sf3** (+6,2 für dich, Häufigkeit etwa 10 %). Du bringst den Springer zurück und behältst die Mehrfigur.
+- Nach 1.e4 e6 2.d4 b6 3.Sc3 Lb7 4.Sf3 Lb4 5.Ld3 Sf6 6.De2 d5 7.e5 Se4 8.Ld2: **8...0-0?** Antwort: **9.Sxe4 dxe4 10.Lxe4** (+2,5 für dich, Häufigkeit etwa 10 %). Du gewinnst einen Bauern.

@@ -55,8 +55,6 @@ text: Mar-del-Plata-Variante: Du stürmst mit ...f4 und ...g5, Weiß mit c5 am D
 Stockfish gibt Weiß rund +0,5, weil Weiß mehr Raum hat. In der Praxis ist dein Plan mit ...f5 und ...g5 leicht zu verstehen, und Weiß muss sich am eigenen König genau verteidigen.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.d4 Sf6 2.Lf4 g6 3.e3 Lg7 4.Sf3 d6 5.Ld3 0-0: **6.d5?** Antwort: **6...Sxd5 7.c3 Sxf4 8.exf4 c5** (+3,6 für dich).
-- Nach 1.d4 Sf6 2.Sf3 g6 3.Lf4 Lg7 4.e3 d6 5.h3 0-0 6.Le2 c5: **7.e4?** Antwort: **7...cxd4 8.c3 e5 9.Lg5 Db6** (+2,4 für dich).
-- Nach 1.d4 Sf6 2.c4 g6 3.Sc3 Lg7 4.e4 d6 5.f3 0-0 6.Le3 c5: **7.f4?** Antwort: **7...Sg4 8.Ld2 cxd4 9.Sd5 e6** (+5,4 für dich).
+- Nach 1.d4 Sf6 2.c4 g6 3.Sc3 Lg7 4.e4 d6 5.f3 0-0 6.Le3 c5 7.dxc5 dxc5 8.Dxd8 Txd8 9.Lxc5 Sc6: **10.Lxe7?** Antwort: **10...Sxe7** (+5,5 für dich, Häufigkeit etwa 13 %). Der Läufer ist für zwei Bauern verloren.

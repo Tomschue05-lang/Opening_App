@@ -50,8 +50,9 @@ seite: schwarz
 Stockfish gibt Weiß rund +0,7, Meister spielen es deshalb selten. Unter 1800 Elo ist es praktisch: Du erzwingst deine Struktur ab Zug eins und musst wenig lernen.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 d5 2.exd5 Dxd5: **3.Ld3?** Antwort: **3...Dxg2 4.Df3 Dxf3 5.Sxf3 Sc6** (+2,3 für dich).
-- Nach 1.e4 d5 2.Sc3 d4: **3.Sh3?** Antwort: **3...dxc3 4.bxc3 Sf6 5.e5 Lxh3** (+4,7 für dich).
-- Nach 1.e4 d5 2.exd5 Dxd5 3.d4 Sc6: **4.La6?** Antwort: **4...Dxg2 5.Lf1 Dxh1 6.Se2 Sf6** (+7,9 für dich).
+- Nach 1.e4 d5 2.exd5 Sf6 3.d4 Sxd5 4.Sf3 g6 5.c4 Sb6 6.Sc3 Lg7 7.h3 0-0 8.Le3 Sc6 9.Dd2 e5: **10.Lh6?** Antwort: **10...exd4** (+5,1 für dich, Häufigkeit etwa 16 %). Der Springer c3 ist angegriffen, und c4 wird schwach.
+- Nach 1.e4 d5 2.exd5 Dxd5 3.Sc3 Da5 4.d4 Sf6 5.Sf3 Lg4 6.h3 Lxf3 7.Dxf3 c6 8.Ld2 e6 9.0-0-0 Sbd7 10.Kb1 Le7: **11.Sd5?** Antwort: **11...Dxd5** (+6,5 für dich, Häufigkeit etwa 17 %). Der Abzug auf a5 scheitert, weil die Dame selbst auf d5 schlägt.
+- Nach 1.e4 d5 2.exd5 Sf6 3.c4 c6 4.dxc6 Sxc6 5.Sf3 e5: **6.Sc3?** Antwort: **6...e4** (+2,0 für dich, Häufigkeit etwa 28 %). Der Springer muss zurück.
+- Nach 1.e4 d5 2.exd5 Sf6 3.c4 c6 4.dxc6 Sxc6 5.Sf3 e5 6.d3 e4 7.dxe4 Dxd1+ 8.Kxd1 Sxe4: **9.Ld3?** Antwort: **9...Sxf2+ 10.Ke2 Sxh1** (+5,2 für dich, Häufigkeit etwa 13 %). Der Springer gabelt König und Turm.

@@ -36,8 +36,6 @@ text: Der Lg2 deckt e4, der Sc3 schaut nach d5. Als Hebel folgt f4.
 Stockfish sieht nur Gleichstand (0,0 bis +0,1). Dafür brauchst du kaum Theorie und hast einen klaren Plan: g3, Lg2, d3, f4, Sf3, dann Königsangriff.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 c5 2.Sc3: **2...c4?** Antwort: **3.Sf3 e6 4.Lxc4 Sf6 5.De2** (+3,4 für dich).
-- Nach 1.e4 c5 2.Sc3 a6 3.g3 b5 4.Lg2: **4...Sf6?** Antwort: **5.e5 Sc6 6.exf6 gxf6 7.Sf3** (+7,2 für dich).
-- Nach 1.e4 c5 2.Sc3 e6 3.g3 d5 4.exd5: **4...Se7?** Antwort: **5.Lb5+ Sd7 6.dxe6 fxe6 7.Dh5+** (+2,6 für dich).
+- Nach 1.e4 c5 2.Sc3 d6 3.f4 Sc6 4.Sf3 g6 5.Lc4 Lg7 6.0-0: **6...Lg4?** Antwort: **7.Lxf7+ Kxf7 8.Sg5+ Ke8 9.Dxg4** (+2,6 für dich, Häufigkeit etwa 18 %). Das Abzugsmotiv gewinnt den Läufer g4 zurück.

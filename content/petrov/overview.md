@@ -46,8 +46,9 @@ text: Nach c4 greift der Springer b4 den Läufer d3 an.
 Stockfish gibt Weiß rund +0,4, und 62 % der Meisterpartien enden remis. Unter Amateuren entscheiden oft Fehler auf der offenen e-Linie. Lerne deshalb zuerst 3...d6 4.Sf3 Sxe4 5.d4 d5.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 e5 2.Sf3 Sf6 3.Sxe5 d6: **4.La6?** Antwort: **4...dxe5 5.Lb5+ Ld7 6.a4 a6** (+6,8 für dich).
-- Nach 1.e4 e5 2.Sf3 Sf6 3.d4 exd4: **4.Ld2?** Antwort: **4...Sxe4 5.Sxd4 Sxd2 6.Dxd2 d5** (+2,1 für dich).
-- Nach 1.e4 e5 2.Sf3 Sf6 3.Sxe5 d6 4.Sxf7 Kxf7: **5.e5?** Antwort: **5...dxe5 6.Lc4+ Le6 7.Lxe6+ Kxe6** (+5,1 für dich).
+- Nach 1.e4 e5 2.Sf3 Sf6 3.d4 exd4 4.e5 Se4 5.Dxd4 d5: **6.Ld3?** Antwort: **6...Lc5** (+2,1 für dich, Häufigkeit etwa 26 %). Die Dame muss weichen, danach fällt f2.
+- Nach 1.e4 e5 2.Sf3 Sf6 3.d4 Sxe4 4.Ld3 Sc6 5.Lxe4 d5 6.Lg5 Dd7: **7.dxe5?** Antwort: **7...dxe4 8.Sfd2 Df5** (+2,8 für dich, Häufigkeit etwa 20 %). Der Läufer g5 verliert seine Deckung.
+- Nach 1.e4 e5 2.Sf3 Sf6 3.Sxe5 d6 4.Sf3 Sxe4 5.c4 Le7 6.d4 0-0 7.Ld3 Sg5 8.Sxg5 Lxg5 9.Dh5 Te8+: **10.Le2?** Antwort: **10...Lxc1** (+8,9 für dich, Häufigkeit etwa 15 %). Die Dame steht auf h5 und deckt c1 nicht mehr.
+- Nach 1.e4 e5 2.Sf3 Sf6 3.Sxe5 d6 4.Sxf7 Kxf7 5.d4 c5: **6.e5?** Antwort: **6...dxe5** (+3,9 für dich, Häufigkeit etwa 17 %). Nach 7.dxe5 Dxd1+ sind die Damen weg und der Angriff vorbei.

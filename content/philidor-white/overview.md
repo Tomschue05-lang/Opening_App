@@ -46,8 +46,9 @@ text: Opernpartie: Dame und Läufer zielen auf f7, b7 hängt auch.
 Stockfish gibt dir rund +0,4, und Weiß gewinnt in Meisterpartien 40 %. Schwarz steht eng, aber fest. Entwickle schnell, statt sofort einen Angriff zu erzwingen.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 e5 2.Sf3 d6 3.d4: **3...d5?** Antwort: **4.dxe5 Le6 5.Sg5 Se7 6.Sxe6** (+2,8 für dich).
-- Nach 1.e4 e5 2.Sf3 d6 3.d4 exd4 4.Sxd4: **4...f6?** Antwort: **5.Sc3 Sc6 6.Lc4 Sxd4 7.Dxd4** (+2,8 für dich).
-- Nach 1.e4 e5 2.Sf3 d6 3.d4 Sd7 4.Lc4: **4...f5?** Antwort: **5.Sg5 Df6 6.Sf7 Sh6 7.Sxh8** (+5,1 für dich).
+- Nach 1.e4 e5 2.Sf3 d6 3.d4 Sd7 4.Lc4 c6 5.dxe5 dxe5 6.0-0: **6...h6?** Antwort: **7.Lxf7+ Kxf7 8.Sxe5+** (+5,0 für dich, Häufigkeit etwa 31 %). Auf 8...Sxe5 folgt 9.Dxd8.
+- Nach 1.e4 e5 2.Sf3 d6 3.d4 f6 4.Lc4: **4...Se7?** Antwort: **5.dxe5** (+4,2 für dich, Häufigkeit etwa 27 %). Auf 5...fxe5 folgt 6.Sxe5 dxe5 7.Lf7+ mit Damengewinn.
+- Nach 1.e4 e5 2.Sf3 d6 3.d4 Lg4 4.dxe5 Lxf3 5.Dxf3 dxe5 6.Lc4: **6...f6?** Antwort: **7.Db3** (+7,2 für dich, Häufigkeit etwa 12 %). Die Dame greift b7 an, und der Springer g8 hängt.
+- Nach 1.e4 e5 2.Sf3 d6 3.d4 Lg4 4.dxe5 Lxf3 5.Dxf3 dxe5 6.Lc4 Sf6 7.Db3 De7 8.Sc3: **8...Sc6?** Antwort: **9.Dxb7 Tb8 10.Dxc6+** (+7,8 für dich, Häufigkeit etwa 19 %). b7 fällt, danach hängt auch der Sc6.

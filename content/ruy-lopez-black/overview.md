@@ -51,8 +51,9 @@ text: Abtausch: 5...Dd4 greift e5 und e4 an, den Bauern bekommst du zurück.
 Stockfish gibt Weiß rund +0,3. Unter 1800 Elo spielen die meisten Gegner nur die ersten fünf Züge richtig. Lerne die Ideen ...a6, ...b5, ...d6 und ...Le7 statt langer Varianten.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 e5 2.Sf3 Sc6 3.Lb5 a6: **4.Sxe5?** Antwort: **4...axb5 5.Sf3 d5 6.exd5 Dxd5** (+6,5 für dich).
-- Nach 1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.Lxc6 dxc6 5.Sxe5 Dd4: **6.Sxf7?** Antwort: **6...Dxe4+ 7.De2 Dxe2+ 8.Kxe2 Kxf7** (+6,3 für dich).
-- Nach 1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.d3 b5: **6.Lh6?** Antwort: **6...bxa4 7.Lc1 d5 8.exd5 Dxd5** (+7,5 für dich).
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.Lxc6 dxc6 5.0-0 Lg4 6.h3 h5 7.hxg4 hxg4: **8.Sh2?** Antwort: **8...Dh4** (+7,5 für dich, Häufigkeit etwa 37 %). Es droht Matt auf h2.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.Lxc6 dxc6 5.0-0 Lg4 6.h3 h5 7.d3 Df6: **8.Lg5?** Antwort: **8...Lxf3** (+6,1 für dich, Häufigkeit etwa 31 %). Auf 9.Dxf3 folgt 9...Dxg5.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.Lxc6 dxc6 5.Sxe5 Dd4: **6.Sxf7?** Antwort: **6...Dxe4+ 7.De2 Dxe2+ 8.Kxe2 Kxf7** (+6,2 für dich, Häufigkeit etwa 12 %). Du tauschst die Damen und gewinnst den Springer.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.0-0 Le7 6.Te1 b5 7.Lb3 0-0 8.c3 d5 9.exd5 Sxd5 10.Sxe5 Sxe5 11.Txe5 c6 12.d4 Ld6 13.Te1 Dh4 14.g3 Dh3 15.Le3 Lg4: **16.Dd2?** Antwort: **16...Lf3** (Matt, Häufigkeit etwa 31 %). Es droht unaufhaltsam ...Dg2#.

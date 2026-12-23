@@ -53,8 +53,9 @@ text: Lc4 und Db3 verhindern die schwarze Rochade.
 Stockfish gibt dir nach 2.Lg5 rund +0,6. Der Zug ist selten vorbereitet und stört den üblichen Aufbau mit Sf6 sofort.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.d4 f5 2.Lg5: **2...e6?** Antwort: **3.Lxd8 Kxd8 4.g4 fxg4 5.e4** (+9,4 für dich).
-- Nach 1.d4 f5 2.Lg5 d5 3.e3: **3...h6?** Antwort: **4.Dh5+ Kd7 5.Sf3 De8 6.Se5+** (+5,8 für dich).
-- Nach 1.d4 f5 2.Lg5 d6 3.e3: **3...f4?** Antwort: **4.Lxf4 Sc6 5.Sf3 g6 6.Lc4** (+3,5 für dich).
+- Nach 1.d4 f5 2.Lg5 h6 3.Lh4 g5 4.Lg3 f4 5.e3: **5...fxg3?** Antwort: **6.Dh5#** (Matt, Häufigkeit etwa 83 %). Der Bauer hat die Diagonale nach e8 geöffnet.
+- Nach 1.d4 f5 2.Lg5 d5 3.e3 Sd7 4.Ld3: **4...h6?** Antwort: **5.Dh5+ g6 6.Dxg6#** (Matt, Häufigkeit etwa 20 %). Nach ...h6 ist g6 nicht mehr gedeckt.
+- Nach 1.d4 f5 2.Lg5 d6 3.e3 g6 4.Lc4 Lg7 5.Sh3 h6 6.Lh4: **6...g5?** Antwort: **7.Dh5+** (+2,8 für dich, Häufigkeit etwa 54 %). Auf 7...Kf8 folgt 8.Df7#.
+- Nach 1.d4 f5 2.Lg5 h6 3.Lh4 g5 4.Lg3 Sf6 5.e3: **5...Se4?** Antwort: **6.Dh5#** (Matt, Häufigkeit etwa 18 %). Die Diagonale nach e8 ist offen, kein Bauer kann dazwischen.

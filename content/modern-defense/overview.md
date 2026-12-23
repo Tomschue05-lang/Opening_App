@@ -50,8 +50,7 @@ text: Klassisch: Dein Läufer greift den Sf3 an, der d4 deckt. Danach folgt ...e
 Stockfish gibt Weiß rund +0,6, weil Weiß viel Raum bekommt. In der Praxis überziehen manche Gegner ihr großes Zentrum. Du profitierst davon nur, wenn du rechtzeitig ...e5 oder ...c5 spielst.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 g6 2.d4 Lg7 3.c4 d6: **4.Sd2?** Antwort: **4...Lxd4 5.Se2 Lg7 6.Sc3 b6** (+1,9 für dich).
-- Nach 1.e4 g6 2.d4 Lg7 3.e5 d6: **4.Sh3?** Antwort: **4...dxe5 5.dxe5 Dxd1+ 6.Kxd1 Lxe5** (+2,3 für dich).
-- Nach 1.e4 g6 2.Lc4 Lg7 3.Df3 e6: **4.e5?** Antwort: **4...Sc6 5.d4 Sxd4 6.De4 Sc6** (+3,0 für dich).
+- Nach 1.e4 g6 2.d4 Lg7 3.Sc3 d6 4.Le3 a6 5.Dd2 b5 6.f3 Sd7 7.Ld3 Lb7 8.Sge2 c5: **9.d5?** Antwort: **9...c4** (+2,7 für dich, Häufigkeit etwa 33 %). Der Läufer d3 hat kein Rückzugsfeld.
+- Nach 1.e4 g6 2.d4 Lg7 3.Sc3 d6 4.f4 Sf6 5.Sf3 0-0 6.Ld3 Sa6 7.0-0 c5: **8.Le3?** Antwort: **8...Sg4 9.Ld2 cxd4** (+1,9 für dich, Häufigkeit etwa 11 %). Du öffnest das Zentrum mit Angriff auf den Sc3.

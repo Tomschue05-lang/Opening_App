@@ -49,8 +49,8 @@ text: Die Falle: Nach 5.Sc3? gewinnt ...Dxe5 den ungedeckten Springer. Danach ka
 Die Engine sieht Weiß fast einen Bauern vorn. Auf 500 bis 1800 Elo macht Weiß trotzdem oft Fehler, weil er das Gambit nicht kennt. Spiel es nur, wenn du Verwicklungen magst.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 e5 2.Sf3 d5: **3.La6?** Antwort: **3...dxe4 4.Lb5+ c6 5.Sxe5 cxb5** (+7,3 für dich).
-- Nach 1.e4 e5 2.Sf3 d5 3.d4 dxe4: **4.Lb5+?** Antwort: **4...c6 5.Lc4 exf3 6.Dxf3 Sf6** (+6,0 für dich).
-- Nach 1.e4 e5 2.Sf3 d5 3.exd5 e4: **4.Lc4?** Antwort: **4...exf3 5.Dxf3 Ld6 6.d4 Se7** (+3,5 für dich).
+- Nach 1.e4 e5 2.Sf3 d5 3.Sxe5 dxe4 4.Lc4 Dg5: **5.Sxf7?** Antwort: **5...Dxg2 6.Tf1 Lg4** (+4,4 für dich, Häufigkeit etwa 53 %). Dein Angriff auf den König zählt mehr als der Turm h8.
+- Nach 1.e4 e5 2.Sf3 d5 3.Sc3 d4: **4.Sd5?** Antwort: **4...c6** (+4,0 für dich, Häufigkeit etwa 47 %). Alle Rückzugsfelder des Springers sind gedeckt.
+- Nach 1.e4 e5 2.Sf3 d5 3.Sxe5 dxe4 4.Lc4 Dg5 5.Lxf7+ Kd8: **6.0-0?** Antwort: **6...Lh3** (+4,8 für dich, Häufigkeit etwa 20 %). Es droht Matt auf g2, und der Springer e5 hängt.

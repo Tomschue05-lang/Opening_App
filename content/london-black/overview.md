@@ -54,8 +54,9 @@ text: Schach und Angriff auf e5: Der Läufer geht verloren.
 Stockfish sieht fast Gleichstand (+0,1). Das London-System ist für Weiß bequem, aber nicht besser. Mit ...c5 und ...Db6 stellst du sofort Fragen, statt nur mitzuspielen.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.d4 Sf6 2.Lf4 c5 3.c3 cxd4: **4.Sd2?** Antwort: **4...dxc3 5.bxc3 g6 6.Le5 Lg7** (+2,6 für dich).
-- Nach 1.d4 Sf6 2.Lf4 c5 3.e3 Db6: **4.d5?** Antwort: **4...Dxb2 5.Sd2 Sxd5 6.Tb1 Dc3** (+1,9 für dich).
-- Nach 1.d4 d5 2.Lf4 c5 3.dxc5 Sc6: **4.f3?** Antwort: **4...e5 5.Le3 d4 6.Lf2 Lxc5** (+2,4 für dich).
+- Nach 1.d4 Sf6 2.Lf4 c5 3.e3 Db6 4.Sc3 e6 5.Sf3 a6: **6.b3?** Antwort: **6...Da5** (+2,1 für dich, Häufigkeit etwa 34 %). Der Springer c3 hat seine Deckung durch b2 verloren.
+- Nach 1.d4 Sf6 2.Lf4 c5 3.c3 cxd4 4.cxd4 Db6 5.b3 Sc6 6.Sf3 Se4 7.Sbd2 e5: **8.dxe5?** Antwort: **8...Dxf2#** (Matt, Häufigkeit etwa 21 %). Der d-Bauer hat die Diagonale nach f2 geöffnet.
+- Nach 1.d4 Sf6 2.Lf4 c5 3.d5 d6 4.c4 g6 5.Sc3 e5 6.dxe6 Lxe6 7.e4 Db6: **8.e5?** Antwort: **8...dxe5** (+1,5 für dich, Häufigkeit etwa 13 %). Das Zentrum öffnet sich, bevor Weiß rochiert hat, und b2 hängt.
+- Nach 1.d4 Sf6 2.Lf4 c5 3.dxc5 Da5+ 4.Sc3 Dxc5 5.e3 Sc6 6.Sf3 Da5 7.Sd2 d5: **8.Sb5?** Antwort: **8...e5** (+1,8 für dich, Häufigkeit etwa 10 %). ...e5 kommt mit Tempo, danach vertreibt ...a6 den Springer.

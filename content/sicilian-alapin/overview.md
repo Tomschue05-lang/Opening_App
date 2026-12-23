@@ -51,8 +51,9 @@ text: Gegen 2...Sf6: Raum mit e5, dann nimmst du mit dem c-Bauern zurück und gr
 Stockfish gibt dir rund +0,3, doch in Meisterpartien gewinnen beide Seiten gleich oft. Der Vorteil ist praktisch: Du umgehst die sizilianische Theorie, und viele Gegner reagieren falsch auf d4.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 c5 2.c3 d5 3.exd5: **3...f6?** Antwort: **4.Db3 Sd7 5.a4 Sb6 6.c4** (+2,6 für dich).
-- Nach 1.e4 c5 2.c3 d6 3.d4: **3...c4?** Antwort: **4.Sd2 g6 5.Lxc4 Sf6 6.Sgf3** (+3,1 für dich).
-- Nach 1.e4 c5 2.c3 e5 3.Sf3: **3...Sa6?** Antwort: **4.Sxe5 Sc7 5.Lc4 d5 6.Da4+** (+2,6 für dich).
+- Nach 1.e4 c5 2.c3 Sf6 3.e5 Sd5 4.d4 cxd4 5.Sf3: **5...dxc3?** Antwort: **6.Dxd5** (+5,9 für dich, Häufigkeit etwa 38 %). Der Springer d5 hing.
+- Nach 1.e4 c5 2.c3 d6 3.d4 Sf6 4.Ld3 Sc6 5.Sf3 cxd4 6.cxd4 Lg4 7.d5: **7...Sd4?** Antwort: **8.Da4+ Sc6 9.dxc6** (+7,0 für dich, Häufigkeit etwa 38 %). Der Springer fällt nach dem Zwischenschach.
+- Nach 1.e4 c5 2.c3 Sf6 3.e5: **3...Se4?** Antwort: **4.d3 Sxf2 5.Kxf2** (+4,8 für dich, Häufigkeit etwa 17 %). Der Springer hat kein sicheres Feld.
+- Nach 1.e4 c5 2.c3 Sc6 3.d4 d5 4.exd5 Dxd5 5.Sf3 cxd4 6.cxd4 e5 7.Sc3: **7...Da5?** Antwort: **8.d5 Sb8 9.Sxe5** (+4,8 für dich, Häufigkeit etwa 23 %). Der Springer muss weichen, dann fällt e5.

@@ -39,8 +39,6 @@ Die lange Diagonale bleibt auch im Endspiel stark: ein kleiner, aber stabiler Vo
 Die Engine gibt dir rund +0,3, das allein gewinnt auf 500 bis 1800 Elo keine Partie. Praktisch hilft dir, dass viele Gegner den Druck auf b7 unterschätzen: Spiel g3, Lg2 und 0-0 und hol dann c4 zurück.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.d4 Sf6 2.c4 e6 3.g3 Lb4+ 4.Ld2: **4...h6?** Antwort: **5.Lxb4 d5 6.Lg2 dxc4 7.Sf3** (+7,9 für dich).
-- Nach 1.d4 Sf6 2.c4 e6 3.g3 d5 4.Lg2: **4...e5?** Antwort: **5.dxe5 Sfd7 6.Dxd5 c6 7.De4** (+2,6 für dich).
-- Nach 1.d4 Sf6 2.c4 e6 3.g3 d5 4.Lg2 dxc4 5.Sf3 Lb4+ 6.Ld2: **6...Ld7?** Antwort: **7.Lxb4 Lc6 8.Ld2 0-0 9.0-0** (+7,5 für dich).
+- Nach 1.d4 Sf6 2.c4 e6 3.g3 d5 4.Lg2 dxc4 5.Da4+ Sbd7 6.Dxc4 a6 7.Dc2 c5 8.Sf3 Tb8 9.0-0 b5 10.Lf4: **10...Lb7?** Antwort: **11.Lxb8** (+3,8 für dich, Häufigkeit etwa 17 %). Der Läufer schlägt den Turm.

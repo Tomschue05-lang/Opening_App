@@ -60,8 +60,9 @@ text: 150-Angriff: Weiß will Lh6 und h4-h5. Du konterst schnell mit ...b5-b4 ge
 Stockfish gibt Weiß rund +0,7, objektiv ist die Pirc also nicht die beste Wahl. Dafür spielst du gegen alles denselben Aufbau und kennst die Pläne besser als viele Gegner.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 d6 2.d4 Sf6 3.f3 e5 4.d5 c6: **5.Ld2?** Antwort: **5...cxd5 6.Lg5 dxe4 7.fxe4 Le6** (+2,1 für dich).
-- Nach 1.e4 d6 2.d4 Sf6 3.Ld3 e5 4.Sf3 exd4: **5.c4?** Antwort: **5...c5 6.b4 b6 7.Sbd2 Dc7** (+2,0 für dich).
-- Nach 1.e4 d6 2.d4 Sf6 3.f3 e5 4.d5 c6 5.c4 Le7: **6.Lg5?** Antwort: **6...Sxd5 7.Lxe7 Sxe7 8.Sc3 0-0** (+1,9 für dich).
+- Nach 1.e4 d6 2.d4 Sf6 3.Sc3 g6 4.Lc4 Lg7 5.De2 Sc6 6.e5 Sxd4: **7.Dd3?** Antwort: **7...dxe5** (+6,6 für dich, Häufigkeit etwa 58 %). Du hast jetzt zwei Bauern mehr.
+- Nach 1.e4 d6 2.d4 Sf6 3.Sc3 g6 4.Le3 c6 5.Dd2 b5 6.Lh6 b4: **7.Lxf8?** Antwort: **7...bxc3 8.bxc3 Kxf8** (+5,0 für dich, Häufigkeit etwa 38 %). Der Zwischenzug gewinnt eine Figur.
+- Nach 1.e4 d6 2.d4 Sf6 3.Sc3 g6 4.Le3 c6 5.Dd2 b5 6.Lh6 b4 7.Sd1 Sxe4: **8.Dxb4?** Antwort: **8...Lxh6** (+8,3 für dich, Häufigkeit etwa 33 %). Die Dame hat die Deckung von h6 aufgegeben.
+- Nach 1.e4 d6 2.d4 Sf6 3.Sc3 g6 4.Le3 c6 5.Dd2 b5 6.Lh6 Lxh6 7.Dxh6 b4: **8.Dg7?** Antwort: **8...Tg8 9.Dh6 bxc3** (+7,5 für dich, Häufigkeit etwa 17 %). Der Springer c3 fällt.

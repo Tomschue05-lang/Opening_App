@@ -37,8 +37,9 @@ text: Entwicklung mit Tempo: Lc4 zielt auf f7, De2 und Td1 folgen.
 Stockfish sieht dich rund 0,2 bis 0,3 Bauern hinten, in Meisterpartien gewinnt Schwarz öfter (36 % gegen 25 %). Unter 1800 Elo ist das Gambit viel stärker, weil Schwarz unter Zeitdruck genaue Züge finden muss.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 c5 2.d4: **2...f6?** Antwort: **3.dxc5 b6 4.cxb6 Dxb6 5.Sf3** (+2,7 für dich).
-- Nach 1.e4 c5 2.d4 cxd4 3.c3 dxc3 4.Sxc3: **4...f5?** Antwort: **5.exf5 Sf6 6.g4 h6 7.Lg2** (+2,5 für dich).
-- Nach 1.e4 c5 2.d4 cxd4 3.c3 Sf6 4.e5: **4...Sc6?** Antwort: **5.exf6 gxf6 6.cxd4 d5 7.Sf3** (+5,5 für dich).
+- Nach 1.e4 c5 2.d4 cxd4 3.c3 d5 4.exd5 Dxd5 5.cxd4 e6 6.Sf3 Sf6 7.Ld3 Sc6 8.0-0: **8...Sxd4?** Antwort: **9.Sxd4** (+6,5 für dich, Häufigkeit etwa 53 %). Auf 9...Dxd4 gewinnt 10.Lb5+ die Dame.
+- Nach 1.e4 c5 2.d4 cxd4 3.c3 dxc3 4.Sxc3 a6 5.Lc4 b5 6.Dd5: **6...Sc6?** Antwort: **7.Dxf7#** (Matt, Häufigkeit etwa 40 %). Der Läufer c4 deckt die Dame.
+- Nach 1.e4 c5 2.d4 cxd4 3.c3 Sf6 4.e5: **4...Se4?** Antwort: **5.Dxd4** (+4,3 für dich, Häufigkeit etwa 19 %). Auf 5...d5 fängt 6.f3 den Springer.
+- Nach 1.e4 c5 2.d4 cxd4 3.c3 dxc3 4.Sxc3 d6 5.Lc4 Sf6 6.Sf3: **6...g6?** Antwort: **7.e5** (+2,7 für dich, Häufigkeit etwa 31 %). Auf 7...dxe5 folgt 8.Lxf7+ Kxf7 9.Dxd8 mit Damengewinn.

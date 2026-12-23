@@ -21,9 +21,9 @@ intro = "Schwarz nimmt beide Bauern und gibt mit 5...d5 einen zurück."
 quiz = "Worauf zielt dein Läufer b2? [%cal Gb2f6]"
 [variations.summary]
 why = "Bauern zurückholen, Damen tauschen: Schwarz verliert die Rochade."
-my_ideas = ["König nach e2, Türme auf c und d [%cal Ge1e2]", "Lb2 drückt auf f6 und g7 [%cal Gb2f6]", "Springer nach f3 und c4 [%cal Gg1f3,Gd2c4]"]
+my_ideas = ["0-0-0 bringt König und Turm ins Spiel [%cal Ge1c1]", "Lb2 drückt auf f6 und g7 [%cal Gb2f6]", "Springer nach f3 und c4 [%cal Gg1f3,Gd2c4]"]
 opponent_ideas = ["...Sc6 und ...Le6 holen auf [%cal Rb8c6,Rc8e6]", "...The8 drückt auf e4 [%cal Rh8e8,Rf6e4]"]
-continuation = "10...c5 11.Sgf3 Sc6 12.Ke2: ausgeglichenes Endspiel."
+continuation = "10...c5 11.Sgf3 Sc6 12.0-0-0: ausgeglichenes Endspiel."
 
 [[variations]]
 id = "abgelehnt-d5"
@@ -33,8 +33,8 @@ title = "Abgelehnt mit 3...d5"
 intro = "Schwarz lehnt mit 3...d5 ab und schlägt im Zentrum zurück."
 [variations.summary]
 why = "Freies Spiel für dich: schnelle Entwicklung gegen einen isolierten d-Bauern."
-my_ideas = ["Lxc6+ und De2+: Damen tauschen [%cal Gf3c6,Gd1e2]", "d4 stützt Springer auf e5 und c5 [%csl Ge5,Gc5]"]
-opponent_ideas = ["Lb4 fesselt den Sc3 [%cal Rb4e1]", "Dc4 verhindert die kurze Rochade [%cal Rc4f1]", "...0-0-0, dann Druck auf d4 [%cal Re8c8] [%csl Rd4]"]
+my_ideas = ["Lxc6+ und De2+: Damen tauschen [%cal Gf3c6,Gd1e2]", "Db3 bietet den Damentausch an [%cal Gd1b3]"]
+opponent_ideas = ["Lb4 fesselt den Sc3 [%cal Rb4e1]", "Dc4 verhindert die kurze Rochade [%cal Rc4f1]", "...Sxd4 droht, einen Bauern zu gewinnen [%cal Rc6d4]"]
 continuation = "10.Lxc6+ bxc6 11.De2+ Dxe2+ 12.Kxe2: bessere Struktur für Weiß."
 
 [[variations]]
@@ -71,7 +71,7 @@ intro = "Schwarz gibt sofort Schach. Du blockst und zielst mit Dame und Läufer 
 [variations.summary]
 why = "Dame und Lb2 drücken auf g7. Mit f4 und e5 öffnest du die Diagonale."
 my_ideas = ["f4 und e5 öffnen die Diagonale [%cal Gf2f4,Ge4e5]", "Sg3-f5 greift g7 an [%cal Ge2g3]"]
-opponent_ideas = ["...Sxe4 schlägt zu, wenn e4 hängt [%cal Rf6e4]", "...Le6 tauscht den Lc4 [%cal Rc8e6]"]
+opponent_ideas = ["...Te8 drückt auf e4 [%cal Rf8e8]", "...Le6 tauscht den Lc4 [%cal Rc8e6]"]
 continuation = "10...Te8 11.Sg3: Zwei Bauern weniger, dafür Angriff auf g7."
 
 [[variations]]
@@ -94,8 +94,8 @@ title = "4...d6: nur ein Bauer"
 intro = "Schwarz nimmt nur einen Bauern. Du entwickelst und greifst f7 an."
 [variations.summary]
 why = "Ein Bauer weniger, aber f7 steht unter Druck."
-my_ideas = ["Lf4 gegen den Se5 [%cal Gc1f4]", "f4 jagt den Springer [%cal Gf2f4]"]
-opponent_ideas = ["...c6 vertreibt den Lb5 [%cal Rc7c6]", "...h6 jagt den Sg5 [%cal Rh7h6]"]
+my_ideas = ["Lf4 gegen den Se5 [%cal Gc1f4]", "f4 jagt den Springer [%cal Gf2f4]", "Lxd7+ droht, die Dame zu schlagen [%cal Gb5d7]"]
+opponent_ideas = ["...c6 vertreibt den Lb5 [%cal Rc7c6]", "Nach ...c6 jagt ...h6 den Sg5 [%cal Rc7c6,Rh7h6]"]
 continuation = "9...c6 10.Le2: Kompensation für den Bauern."
 
 [[variations]]

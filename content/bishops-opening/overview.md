@@ -69,8 +69,9 @@ text: Das Muster: Dd5+ trifft den König und den ungedeckten Springer.
 Die Engine sieht fast Gleichstand. Auf 500 bis 1800 Elo ist der Aufbau trotzdem gut: Lc4, d3, Sf3, 0-0, c3 und Te1 sind leicht zu spielen, und viele Gegner unterschätzen den Druck auf f7.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 e5 2.Lc4 c6 3.Sf3: **3...Sh6?** Antwort: **4.Sxe5 De7 5.d4 d6 6.Lxh6** (+2,5 für dich).
-- Nach 1.e4 e5 2.Lc4 Lc5 3.Sf3: **3...h6?** Antwort: **4.Sxe5 Dg5 5.Lxf7+ Kd8 6.d4** (+4,0 für dich).
-- Nach 1.e4 e5 2.Lc4 Lc5 3.De2: **3...f6?** Antwort: **4.Lxg8 Txg8 5.Dc4 d5 6.Dxc5** (+5,2 für dich).
+- Nach 1.e4 e5 2.Lc4 Sf6 3.d4 Sc6 4.d5: **4...Sd4?** Antwort: **5.c3 Sxe4 6.cxd4** (+5,2 für dich, Häufigkeit etwa 47 %). Der Springer hat kein sicheres Feld, auf b5 schlägt ihn der Lc4.
+- Nach 1.e4 e5 2.Lc4 Df6 3.Sf3 Dg6 4.0-0: **4...d5?** Antwort: **5.Sxe5** (+6,1 für dich, Häufigkeit etwa 11 %). Der Springer greift die Dame an, danach fällt auch d5.
+- Nach 1.e4 e5 2.Lc4 Sf6 3.d4 d6 4.dxe5 dxe5 5.Lxf7+ Kxf7 6.Dxd8: **6...Sxe4?** Antwort: **7.Dd5+ Le6 8.Dxe4** (+9,2 für dich, Häufigkeit etwa 13 %). Doppelangriff auf König und Se4.
+- Nach 1.e4 e5 2.Lc4 Sf6 3.d4 Sc6 4.d5 Sa5 5.Ld3: **5...Lc5?** Antwort: **6.c3** (+4,1 für dich, Häufigkeit etwa 22 %). Es droht b4 mit Gabel auf Läufer und Springer.

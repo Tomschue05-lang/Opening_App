@@ -70,7 +70,7 @@ intro = "Schwarz baut Königsindisch auf. Du schiebst d5 vor und verjagst den Sp
 [variations.summary]
 why = "Das gesperrte Zentrum gibt dir Zeit für den Angriff am Damenflügel."
 my_ideas = ["b4 gewinnt Raum am Damenflügel [%cal Gb2b4]", "Der Sf3 kommt über e1 nach d3 [%cal Gf3e1]", "Le3 entwickelt den Läufer [%cal Gc1e3]"]
-opponent_ideas = ["...Se7 bringt den Springer zum Königsflügel [%cal Rc6e7]", "Später folgt ...f5 gegen dein Zentrum [%cal Rf7f5]"]
+opponent_ideas = ["...Se7 bringt den Springer zum Königsflügel [%cal Rc6e7]", "...Sd7 und ...f5 greifen dein Zentrum an [%cal Rf6d7,Rf7f5]"]
 continuation = "8...Se7 9.Se1 Sd7 10.Le3: Du stehst etwas besser."
 
 [[variations]]
@@ -132,6 +132,6 @@ intro = "Schwarz schlägt c4. Du verjagst den Springer und holst den Bauern zur�
 quiz = "Welcher Bauer kann später den Sg6 vertreiben? [%cal Gf4f5]"
 [variations.summary]
 why = "Der Ld5 und dein Zentrum geben dir starken Druck."
-my_ideas = ["Sf3 und dann rochieren [%cal Gg1f3]", "Le3 entwickelt den zweiten Läufer [%cal Gc1e3]", "f5 vertreibt später den Sg6 [%cal Gf4f5]"]
+my_ideas = ["Sf3 und dann rochieren [%cal Gg1f3]", "Lxf7+ droht, die Dame zu gewinnen [%cal Gd5f7,Gd1d8]", "f5 vertreibt später den Sg6 [%cal Gf4f5]"]
 opponent_ideas = ["...Dd7 schaut auf deinen Ld5 [%cal Rd8d7]", "...Ld6 greift f4 an [%cal Rf8d6]"]
 continuation = "8...Ld6 9.e5 c6 10.Lxf7+: Du stehst klar besser."

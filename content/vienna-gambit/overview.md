@@ -51,8 +51,9 @@ text: Hauptlinie 3...d5: d3 vertreibt den Se4, Lc4 oder Le2 und 0-0 folgen. Rot:
 Stockfish sieht dich nach dem richtigen 3...d5 minimal hinten (−0,1). Unter 1800 Elo nehmen aber viele mit 3...exf4, und nach 4.e5 stehst du klar besser.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 e5 2.Sc3 Sf6 3.f4: **3...Le7?** Antwort: **4.fxe5 Sg8 5.Dg4 Kf8 6.d4** (+3,7 für dich).
-- Nach 1.e4 e5 2.Sc3 Lc5 3.Sf3: **3...Sh6?** Antwort: **4.Sxe5 Sc6 5.Sf3 Sd4 6.Se2** (+2,7 für dich).
-- Nach 1.e4 e5 2.Sc3 Sf6 3.f4 exf4 4.e5: **4...Lc5?** Antwort: **5.d4 Lb4 6.exf6 Dxf6 7.Ld3** (+5,2 für dich).
+- Nach 1.e4 e5 2.Sc3 Sf6 3.f4 exf4 4.e5 De7 5.De2 Sg8 6.d4 Sc6 7.Sf3: **7...d6?** Antwort: **8.Sd5** (+7,3 für dich, Häufigkeit etwa 53 %). Der Springer greift die Dame und c7 an.
+- Nach 1.e4 e5 2.Sc3 Lc5 3.Sf3: **3...Df6?** Antwort: **4.Sd5** (+3,0 für dich, Häufigkeit etwa 15 %). Der Springer greift die Dame und c7 an.
+- Nach 1.e4 e5 2.Sc3 Sf6 3.f4 Sc6 4.fxe5 Sxe5 5.d4: **5...Seg4?** Antwort: **6.e5** (+6,0 für dich, Häufigkeit etwa 11 %). Der Springer f6 ist angegriffen, der auf g4 steht unsicher.
+- Nach 1.e4 e5 2.Sc3 Sf6 3.f4 exf4 4.e5 Sg8 5.Sf3 d6 6.d4 dxe5 7.De2: **7...f6?** Antwort: **8.dxe5** (+5,0 für dich, Häufigkeit etwa 16 %). ...f6 öffnet die Linien zum eigenen König.

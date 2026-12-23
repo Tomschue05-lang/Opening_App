@@ -80,8 +80,9 @@ seite: schwarz
 Caro-Kann ist solide: Weiß hat selten mehr als +0,3. Auf 500–1800 Elo gewinnst du über die bessere Struktur, nicht über Angriff.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 c6 2.Sf3 d5: **3.Lb5?** Antwort: **3...dxe4 4.Le2 exf3 5.Lxf3 Sf6** (+7,8 für dich).
-- Nach 1.e4 c6 2.Lc4 d5: **3.Sf3?** Antwort: **3...dxc4 4.h3 c5 5.Sa3 Sc6** (+6,4 für dich).
-- Nach 1.e4 c6 2.f4 d5: **3.f5?** Antwort: **3...dxe4 4.Sc3 Lxf5 5.g4 Le6** (+3,0 für dich).
+- Nach 1.e4 c6 2.d4 d5 3.Sc3 dxe4 4.Sxe4 Lf5 5.Sg5 Lg6 6.S1f3 h6 7.Se6 fxe6 8.Se5 Lf5: **9.Dh5+?** Antwort: **9...g6** (+5,3 für dich, Häufigkeit etwa 76 %). Auf 10.Sxg6 greift 10...Sf6 die Dame an, und Weiß fehlt eine Figur.
+- Nach 1.e4 c6 2.d4 d5 3.e5 Lf5 4.g4 Ld7 5.c4 e6 6.Sc3 c5 7.cxd5 exd5: **8.Sxd5?** Antwort: **8...Lc6 9.Sf4 Lxh1** (+3,5 für dich, Häufigkeit etwa 59 %). Der Läufer greift Springer und Turm h1 an.
+- Nach 1.e4 c6 2.d4 d5 3.Sc3 dxe4 4.Sxe4 Lf5 5.Sc5 b6: **6.Sb7?** Antwort: **6...Dd7** (+5,6 für dich, Häufigkeit etwa 19 %). Der Springer kommt aus b7 nicht mehr heraus.
+- Nach 1.e4 c6 2.d4 d5 3.Sc3 dxe4 4.Sxe4 Lf5 5.Sg5 Lg6 6.S1f3 h6 7.Se6 fxe6 8.Se5 Lf5 9.g4 Lh7: **10.Df3?** Antwort: **10...Sf6** (+5,0 für dich, Häufigkeit etwa 55 %). Der Springer unterbricht die Diagonale nach f7.

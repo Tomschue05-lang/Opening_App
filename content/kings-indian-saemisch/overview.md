@@ -44,9 +44,3 @@ text: Nicht 11.Lxd4: Nach ...exd4 und Dxd4 gewinnt ...Sxe4 die Dame.
 ## Praxis statt Engine
 Stockfish gibt dir rund +0,2, in Meisterpartien gewinnt Weiß 36 %, Schwarz 25 %. Praktisch ist dein Plan einfacher: Dd2, lange Rochade, g4 und h4.
 
-## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
-
-- Nach 1.d4 Sf6 2.c4 g6 3.Sc3: **3...e5?** Antwort: **4.dxe5 Sg4 5.Dd4 f5 6.exf6** (+2,9 für dich).
-- Nach 1.d4 Sf6 2.c4 g6 3.Sc3 Lg7 4.e4 d6 5.f3 0-0 6.Le3 c5 7.Sge2: **7...Lg4?** Antwort: **8.e5 dxe5 9.dxe5 Sfd7 10.fxg4** (+4,0 für dich).
-- Nach 1.d4 Sf6 2.c4 g6 3.Sc3 Lg7 4.e4 d6 5.f3 0-0 6.Le3 Sc6 7.Sge2: **7...Le6?** Antwort: **8.d5 Lc8 9.dxc6 bxc6 10.Sd4** (+5,5 für dich).

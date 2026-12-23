@@ -61,8 +61,9 @@ Werden die Damen früh getauscht, ist der Keil oft stark: Entwickle schnell und 
 - Nach langer Rochade ist Weiß mit b4 oft schnell an deinem König.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.d4 d5 2.c4 e5: **3.c5?** Antwort: **3...exd4 4.e3 Lxc5 5.exd4 Lb6** (+2,1 für dich).
-- Nach 1.d4 d5 2.c4 e5 3.cxd5 Dxd5: **4.f4?** Antwort: **4...exd4 5.e3 Sc6 6.Sc3 De6** (+2,5 für dich).
-- Nach 1.d4 d5 2.c4 e5 3.e3 exd4: **4.Sd2?** Antwort: **4...dxe3 5.fxe3 Sf6 6.Sgf3 Sc6** (+2,9 für dich).
+- Nach 1.d4 d5 2.c4 e5 3.dxe5 d4 4.e4 Sc6 5.Sf3 Lg4 6.Ld3 Sxe5 7.Da4+ Ld7 8.Dd1 Lb4+: **9.Ld2?** Antwort: **9...Sxd3+** (+7,6 für dich, Häufigkeit etwa 83 %). Der Läufer verstellt der Dame den Schutz von Ld3.
+- Nach 1.d4 d5 2.c4 e5 3.dxe5 d4 4.Lf4 g5 5.Lg3 Sc6 6.Sf3 g4: **7.Sh4?** Antwort: **7...Le7 8.f4 Lxh4** (+4,8 für dich, Häufigkeit etwa 32 %). h4 ist zweimal angegriffen und nur einmal gedeckt.
+- Nach 1.d4 d5 2.c4 e5 3.dxe5 d4 4.e4 Sc6 5.Sf3 Lg4 6.Ld3 Sxe5: **7.Sbd2?** Antwort: **7...Sxd3+** (+8,0 für dich, Häufigkeit etwa 19 %). Der Springer verstellt der Dame den Schutz von Ld3.
+- Nach 1.d4 d5 2.c4 e5 3.dxe5 d4 4.Lf4 g5 5.Lg3 Sc6 6.Sf3 g4 7.Lh4 Lb4+: **8.Sfd2?** Antwort: **8...Dxh4** (+7,2 für dich, Häufigkeit etwa 25 %). Der Springer deckte den Läufer auf h4.

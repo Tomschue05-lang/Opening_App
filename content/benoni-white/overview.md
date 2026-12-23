@@ -46,8 +46,8 @@ text: Wolga: Der König steht sicher. a4 bringt den Freibauern voran.
 Stockfish gibt dir nach 2...c5 rund +0,5, und Weiß gewinnt in Meisterpartien 40 %, Schwarz 26 %. Der Haken: Wer nur auf den Vorteil wartet, läuft in ...b5. Spiel aktiv auf e4 und e5.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.d4 Sf6 2.c4 c5 3.d5 e6 4.Sc3 exd5 5.cxd5: **5...Le7?** Antwort: **6.d6 Lf8 7.e4 Sc6 8.Sf3** (+4,6 für dich).
-- Nach 1.d4 Sf6 2.c4 c5 3.d5 b5 4.cxb5 a6 5.bxa6 g6 6.Sc3: **6...Txa6?** Antwort: **7.e4 d6 8.Lxa6 Lxa6 9.Sge2** (+3,6 für dich).
-- Nach 1.d4 c5 2.d5 d6 3.e4 Sf6 4.Sc3 g6 5.f4 Lg7 6.Lb5+ Ld7 7.e5: **7...Sa6?** Antwort: **8.exf6 Lxf6 9.Lxa6 bxa6 10.Sf3** (+6,1 für dich).
+- Nach 1.d4 c5 2.d5 d6 3.e4 Sf6 4.Sc3 g6 5.f4 Lg7 6.Lb5+: **6...Sbd7?** Antwort: **7.e5** (+2,9 für dich, Häufigkeit etwa 27 %). Nach 7...dxe5 8.fxe5 Sh5 9.e6 bricht die schwarze Stellung auf.
+- Nach 1.d4 c5 2.d5 d6 3.e4 Sf6 4.Sc3 g6 5.f4 Lg7 6.Lb5+ Ld7 7.e5: **7...Lxb5?** Antwort: **8.exf6** (+2,6 für dich, Häufigkeit etwa 21 %). Jetzt hängen beide Läufer, b5 und g7.
+- Nach 1.d4 c5 2.d5 e5 3.e4 d6 4.Sc3 f5 5.Lb5+ Ld7 6.exf5: **6...a6?** Antwort: **7.Dh5+ Ke7 8.Lg5+** (+4,2 für dich, Häufigkeit etwa 20 %). Der König muss nach e7 und steht im Freien.

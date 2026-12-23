@@ -161,9 +161,9 @@ group = "fluegel"
 title = "Larsen 1.b3 e5: Läuferpaar mit ...a5 und ...Sd5"
 intro = "Weiß tauscht den Lb5 gegen deinen Springer. Du bekommst das Läuferpaar."
 [variations.summary]
-why = "Dein e5 sperrt den Lb2 aus, ...a5 greift b3 an."
+why = "Dein e5 sperrt den Lb2 aus, und ...a4 greift bald b3 an."
 my_ideas = ["...a4 greift den Bauern b3 an [%cal Ga5a4]", "...Le7 und dann kurz rochieren [%cal Gf8e7]", "...f5 nimmt am Königsflügel Raum [%cal Gf7f5]"]
-opponent_ideas = ["c4 vertreibt deinen Sd5 [%cal Rc2c4]", "Se2 weicht dem Abtausch aus [%cal Rc3e2]"]
+opponent_ideas = ["Se2 und c4 vertreiben deinen Sd5 [%cal Rc3e2,Rc2c4]", "Sxd5 tauscht deinen Springer [%cal Rc3d5]"]
 continuation = "8.0-0 Le7 9.Se2 f5: Die Chancen sind ausgeglichen."
 
 [[variations]]
@@ -171,7 +171,7 @@ id = "orang-utan"
 file = "orang-utan.pgn"
 group = "fluegel"
 title = "Orang-Utan 1.b4 e5: Bauer mit ...Lxb4"
-intro = "Weiß stürmt am Damenflügel vor. Du schlägst den Randbauern und entwickelst dich."
+intro = "Weiß stürmt am Damenflügel vor, du tauschst deinen e-Bauern gegen den Bauern b4."
 quiz = "Wohin springt dein Königsspringer besonders gern? [%cal Gf6e4]"
 [variations.summary]
 why = "Du kommst schneller heraus und besetzt mit ...d5 die Mitte."

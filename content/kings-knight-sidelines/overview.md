@@ -51,8 +51,9 @@ text: Lettisches Gambit: Der Läufer zielt auf f7, d4 stützt den Springer.
 Viele Nebenzüge kosten Schwarz laut Stockfish sofort einen Bauern oder mehr. Der Vorteil kommt aber nur, wenn du die Antwort kennst. Sonst reicht es, e5 und f7 anzugreifen.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 e5 2.Sf3 d5 3.exd5: **3...Ld7?** Antwort: **4.Sxe5 Sf6 5.Lc4 Ld6 6.d4** (+3,8 für dich).
-- Nach 1.e4 e5 2.Sf3 Ld6 3.Lc4: **3...f5?** Antwort: **4.d4 Sc6 5.Sg5 De7 6.Sf7** (+3,4 für dich).
-- Nach 1.e4 e5 2.Sf3 Df6 3.Lc4 Lc5 4.Sc3: **4...Sh6?** Antwort: **5.Sd5 Dg6 6.Sxc7+ Kd8 7.Sxa8** (+5,8 für dich).
+- Nach 1.e4 e5 2.Sf3 f5 3.Sxe5: **3...fxe4?** Antwort: **4.Dh5+ g6 5.Sxg6 hxg6 6.Dxh8** (+4,4 für dich, Häufigkeit etwa 44 %). Auf 5...hxg6 fällt mit 6.Dxh8 der Turm.
+- Nach 1.e4 e5 2.Sf3 f6 3.Sxe5 De7 4.Sf3 Dxe4+ 5.Le2 Sc6 6.0-0 d5 7.d4 Lf5 8.Ld3 Dg4 9.h3: **9...Dg6?** Antwort: **10.Sh4 Lxd3 11.Te1+** (+6,4 für dich, Häufigkeit etwa 64 %). Die Dame ist angegriffen und verliert die Deckung ihrer Figuren.
+- Nach 1.e4 e5 2.Sf3 f5 3.Sxe5 Sf6 4.Lc4 d5 5.exd5: **5...Sxd5?** Antwort: **6.Dh5+ g6 7.Sxg6** (+7,0 für dich, Häufigkeit etwa 65 %). Auf 7...hxg6 fällt mit 8.Dxh8 der Turm.
+- Nach 1.e4 e5 2.Sf3 f6 3.Sxe5 fxe5 4.Dh5+ Ke7 5.Dxe5+ Kf7 6.Lc4+: **6...Kg6?** Antwort: **7.Df5+ Kh6 8.h4** (Matt, Häufigkeit etwa 66 %). Der König läuft in ein Mattnetz.

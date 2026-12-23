@@ -46,8 +46,7 @@ text: Gegen Nimzowitsch mit ...e5 wächst dein Raum am Damenflügel.
 Gegen seltene Züge zeigt Stockfish meist +0,5 bis +1 für dich. Such keine Widerlegung: Mitte, Entwicklung und Rochade reichen.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 a6 2.d4: **2...f5?** Antwort: **3.exf5 Sf6 4.Sf3 e6 5.fxe6** (+3,1 für dich).
-- Nach 1.e4 Sc6 2.d4 e5 3.d5: **3...Sge7?** Antwort: **4.dxc6 Sxc6 5.Le2 Lc5 6.Sc3** (+6,3 für dich).
-- Nach 1.e4 b6 2.d4 Lb7 3.Ld3 e6 4.Sf3: **4...e5?** Antwort: **5.Sxe5 Sc6 6.Sxc6 dxc6 7.Le3** (+3,5 für dich).
+- Nach 1.e4 Sc6 2.d4 e5 3.d5: **3...Sd4?** Antwort: **4.c3 Sc6 5.dxc6** (+6,5 für dich, Häufigkeit etwa 48 %). Der Springer hat kein sicheres Feld.
+- Nach 1.e4 b6 2.d4 Lb7 3.Ld3 e6 4.Sf3 Sf6 5.e5 Sd5 6.c4: **6...Lb4+?** Antwort: **7.Kf1 Se7 8.a3 La5 9.b4** (+5,7 für dich, Häufigkeit etwa 12 %). Der Läufer findet nach a3 und b4 keinen Ausweg.

@@ -39,8 +39,7 @@ text: Der Lb2 greift e5 an. Verschwindet dieser Bauer, wirkt der Läufer bis g7.
 Stockfish sieht dich nach 1.b3 minimal hinten (rund −0,2), einen Vorteil gibt es objektiv nicht. Praktisch kennen viele Gegner die Stellungen kaum, und dein Aufbau mit Lb2, e3, Lb5 oder Le2 und c4 ist leicht zu merken.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.b3 e6 2.Lb2: **2...Le7?** Antwort: **3.Lxg7 Lf6 4.Lxh8 Lxh8 5.c3** (+4,2 für dich).
-- Nach 1.b3 f5 2.Lb2: **2...h6?** Antwort: **3.e4 e6 4.Dh5+ Ke7 5.exf5** (+2,7 für dich).
-- Nach 1.b3 g6 2.Lb2: **2...Sh6?** Antwort: **3.Lxh8 f6 4.Lxf6 exf6 5.c4** (+5,9 für dich).
+- Nach 1.b3 e6 2.Lb2 d5 3.e3 Sf6 4.Sf3 Le7 5.c4 c5 6.cxd5: **6...Sxd5?** Antwort: **7.Lxg7** (+1,6 für dich, Häufigkeit etwa 19 %). Der Springer hat die Diagonale nach g7 geöffnet.
+- Nach 1.b3 e5 2.Lb2 Sc6 3.e3 d5 4.Lb5 Ld6 5.f4 Dh4+ 6.g3: **6...Dg4?** Antwort: **7.fxe5** (+2,2 für dich, Häufigkeit etwa 12 %). Du gewinnst einen Bauern und greifst den Ld6 an.

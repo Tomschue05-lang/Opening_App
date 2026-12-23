@@ -40,8 +40,6 @@ text: 2.Lg5 greift den Sf6 an. Nach Lxf6 bekommt Schwarz Doppelbauern.
 Stockfish sieht Gleichstand (0,0). Dafür endet die Vorbereitung des Gegners nach zwei Zügen, und in Meisterpartien gewinnt Weiß 34 %, Schwarz 28 %.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.d4 Sf6 2.Lg5 c5 3.Lxf6: **3...Sc6?** Antwort: **4.Lg5 cxd4 5.c3 Db6 6.Db3** (+4,1 für dich).
-- Nach 1.d4 Sf6 2.Lg5 d5 3.Lxf6: **3...Ld7?** Antwort: **4.Lg5 f6 5.Le3 Sc6 6.c3** (+6,8 für dich).
-- Nach 1.d4 Sf6 2.Lg5 e6 3.e4: **3...Ld6?** Antwort: **4.e5 Le7 5.exf6 gxf6 6.Le3** (+6,8 für dich).
+- Nach 1.d4 Sf6 2.Lg5 Se4 3.Lf4 c5 4.f3 Da5+ 5.c3: **5...cxd4?** Antwort: **6.fxe4** (+5,1 für dich, Häufigkeit etwa 26 %). Der angegriffene Springer musste ziehen.

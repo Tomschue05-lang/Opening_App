@@ -47,8 +47,9 @@ text: Gegen 4.Sg5 spielst du erst ...d5, dann jagt dein Springer den Läufer c4.
 Stockfish sieht fast Gleichstand (+0,1). Nach 4.Sg5 ist 5...Sa5 der sichere Weg. 5...Sxd5 und der Traxler 4...Lc5 sind objektiv schlechter, aber voller Fallen.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 Sf6 4.d4 exd4: **5.Ld2?** Antwort: **5...Sxe4 6.0-0 d5 7.Lb5 Lc5** (+2,9 für dich).
-- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 Sf6 4.Sg5 d5: **5.Sc3?** Antwort: **5...dxc4 6.d3 h6 7.Sf3 Lb4** (+8,3 für dich).
-- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 Sf6 4.Sg5 Lc5: **5.f3?** Antwort: **5...0-0 6.c3 Lb6 7.Db3 d5** (+2,8 für dich).
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 Sf6 4.d4 exd4 5.0-0 Sxe4 6.Te1 d5 7.Lxd5 Dxd5 8.Sc3 Da5 9.Sxe4 Le6: **10.Sxd4?** Antwort: **10...Sxd4** (+4,3 für dich, Häufigkeit etwa 35 %). Auf 11.Dxd4 folgt 11...Dxe1#.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 Sf6 4.Sg5 d5 5.exd5 Sa5 6.Lb5+ c6 7.dxc6 bxc6 8.Ld3 Sd5: **9.Df3?** Antwort: **9...Dxg5** (+5,5 für dich, Häufigkeit etwa 16 %). Der Springer auf g5 hing.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 Sf6 4.d4 exd4 5.0-0 Lc5 6.e5 d5 7.exf6 dxc4 8.Te1+ Le6 9.Sg5 Dd5 10.Sc3 Df5: **11.Sb5?** Antwort: **11...0-0-0** (+5,7 für dich, Häufigkeit etwa 17 %). Dein König verlässt mit der Rochade die e-Linie.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 Sf6 4.Sg5 d5 5.exd5 Sxd5 6.Sxf7 Kxf7 7.Df3+ Ke6 8.Sc3 Sb4 9.0-0 c6 10.d4 Df6: **11.Dxf6+?** Antwort: **11...gxf6** (+4,5 für dich, Häufigkeit etwa 18 %). Ohne Damen ist der weiße Angriff vorbei.

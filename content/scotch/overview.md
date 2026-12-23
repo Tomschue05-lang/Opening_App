@@ -50,8 +50,9 @@ text: Mieses: e5 vertreibt den Springer und gewinnt Raum.
 Stockfish sieht fast Gleichstand (+0,1). Praktisch bekommst du offene Linien und klare Ziele, und Schwarz muss früh genaue Züge finden.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 e5 2.Sf3 Sc6 3.d4: **3...Sge7?** Antwort: **4.d5 Sb8 5.Sxe5 d6 6.Sf3** (+3,0 für dich).
-- Nach 1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Lc5 5.Le3: **5...Sh6?** Antwort: **6.Sxc6 Dh4 7.Lxc5 Dxe4+ 8.Le3** (+7,0 für dich).
-- Nach 1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Lc4 Sf6 5.e5: **5...Le7?** Antwort: **6.exf6 Lxf6 7.0-0 d5 8.Lb3** (+5,1 für dich).
+- Nach 1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Lc5 5.Le3: **5...Sf6?** Antwort: **6.Sxc6** (+6,8 für dich, Häufigkeit etwa 16 %). Nach 6...dxc6 7.Dxd8+ Kxd8 fällt der Läufer c5.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.c3 dxc3 5.Sxc3 d6 6.Lc4 Lg4 7.Db3: **7...Lxf3?** Antwort: **8.Lxf7+ Ke7 9.De6#** (Matt, Häufigkeit etwa 17 %). Der Läufer hat die Deckung von e6 aufgegeben.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Lc4 Sf6 5.e5: **5...De7?** Antwort: **6.0-0** (+2,3 für dich, Häufigkeit etwa 19 %). Auf 6...Sxe5 7.Sxe5 Dxe5 folgt 8.Te1 mit Damengewinn.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Sc3 Sf6 4.d4 exd4 5.Sxd4 Lb4 6.Sxc6 bxc6 7.Ld3 d5 8.exd5 cxd5 9.0-0 0-0 10.Lg5 c6 11.Df3: **11...Lg4?** Antwort: **12.Lxf6 Lxf3 13.Lxd8** (+5,8 für dich, Häufigkeit etwa 16 %). Beide Damen fallen, dir bleibt eine Figur mehr.

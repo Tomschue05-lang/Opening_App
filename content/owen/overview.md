@@ -40,8 +40,7 @@ text: Lb7 drückt auf e4, ...c5 greift d4 an.
 Stockfish gibt Weiß rund +0,9, objektiv ist das also deutlich schlechter als 1...e5. Praktisch ist die Stellung für viele Gegner ungewohnt. Du musst aber rechtzeitig ...c5 spielen, sonst fehlt dir der Platz.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 b6 2.Lc4 Lb7: **3.Sa3?** Antwort: **3...Lxe4 4.Sf3 e6 5.Sb1 c5** (+2,0 für dich).
-- Nach 1.e4 b6 2.d4 Lb7 3.d5 e6: **4.d6?** Antwort: **4...Lxd6 5.Ld3 Se7 6.Sf3 Sbc6** (+2,0 für dich).
-- Nach 1.e4 b6 2.d4 Lb7 3.Ld3 e6: **4.e5?** Antwort: **4...Lxg2 5.Dg4 Lxh1 6.Sc3 Lb7** (+6,6 für dich).
+- Nach 1.e4 b6 2.d4 Lb7 3.Sc3 e6 4.Ld3 Sf6 5.De2 d5 6.e5 Sfd7 7.f4 c5: **8.Le3?** Antwort: **8...c4** (+2,6 für dich, Häufigkeit etwa 31 %). Der Läufer d3 hat kein Rückzugsfeld.
+- Nach 1.e4 b6 2.d4 Lb7 3.Sc3 e6 4.Sf3 Lb4 5.Ld3 Sf6 6.De2 d5: **7.Ld2?** Antwort: **7...Lxc3** (+5,6 für dich, Häufigkeit etwa 14 %). Auf 8.Lxc3 gabelt 8...dxe4 Läufer und Springer.

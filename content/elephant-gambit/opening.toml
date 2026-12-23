@@ -30,7 +30,7 @@ title = "3.exd5 e4 4.De2: Fesselung auf e4"
 intro = "Weiß setzt mit De2 auf die Fesselung, du holst den Bauern zurück."
 [variations.summary]
 why = "Du gewinnst d5 zurück und entwickelst dich mit Tempo auf die Dame."
-my_ideas = ["...a4 jagt die Dame [%cal Ga5a4]", "...0-0-0 mit Druck auf der d-Linie [%cal Ge8c8]", "Dg6 und Sg4 zielen auf e4 und f2 [%cal Gg6e4,Gg4f2]"]
+my_ideas = ["...a4 jagt die Dame [%cal Ga5a4]", "...Ld6 zielt auf h2 [%cal Gb4d6]", "Dg6 und Sg4 zielen auf e4 und f2 [%cal Gg6e4,Gg4f2]"]
 opponent_ideas = ["Lc4 zielt auf f7 [%cal Rc4f7]"]
 continuation = "13.a3 Ld6 14.h3 a4: Du hast Spiel für den Bauern, Weiß steht etwas besser."
 
@@ -42,9 +42,9 @@ title = "4.De2: Damentausch auf e4"
 intro = "Weiß lässt die Damen tauschen, du hast den Bauern zurück."
 [variations.summary]
 why = "Nach dem Damentausch ist Material gleich und deine Figuren sind aktiv."
-my_ideas = ["Lc5 und Sc6 entwickeln [%cal Gd6c5]", "Te8 gegen die offene e-Linie [%cal Gf8e8]"]
-opponent_ideas = ["Td1 auf die offene d-Linie [%cal Rd1d8]"]
-continuation = "11.Sd4 Sd7: ausgeglichen."
+my_ideas = ["...Lc5 zielt auf f2 [%cal Gd6c5]", "...Te8 besetzt die offene e-Linie [%cal Gf8e8]"]
+opponent_ideas = ["Lc4 entwickelt den Läufer gegen f7 [%cal Rf1c4]", "Sd4 und Sb5 greifen den Ld6 an [%cal Rf3d4]"]
+continuation = "11.Sd4 Lc5 12.Lf4 c6: Weiß steht etwas aktiver, das Material ist gleich."
 
 [[variations]]
 id = "ne5"
@@ -54,8 +54,8 @@ title = "3.exd5 e4 4.Se5: Bauer en passant"
 intro = "Weiß stellt den Springer auf e5, du holst den Bauern und schlägst en passant."
 [variations.summary]
 why = "Du gleichst das Material aus und hast schnelle Entwicklung."
-my_ideas = ["Lg4-Idee und Te8 [%cal Gc8g4]", "Sd5 greift c3 an [%cal Gf6d5]"]
-opponent_ideas = ["Lf3 drückt auf b7 [%cal Rf3b7]"]
+my_ideas = ["...Te8 besetzt die offene e-Linie [%cal Gf8e8]", "...Sd4 greift den Lf3 an [%cal Gc6d4]", "...Df5 bringt die Dame zum Königsflügel [%cal Ga5f5]"]
+opponent_ideas = ["Lxc6 verdirbt deine Bauern [%cal Rf3c6]", "Ld2 zielt auf deine Dame [%cal Rc1d2]"]
 continuation = "11.Se4 Sxe4 12.Lxe4: ausgeglichen."
 
 [[variations]]
@@ -66,9 +66,9 @@ title = "4.Se5 5.Sc3? (Falle)"
 intro = "Weiß greift die Dame mit Sc3 an und vergisst e5."
 [variations.summary]
 why = "Die Dame schlägt den Springer e5 und gewinnt eine Figur."
-my_ideas = ["Lb4+ und 0-0 entwickeln [%cal Ge7f6]"]
-opponent_ideas = ["Sb5 droht Sc7+ [%cal Rb5c7]"]
-continuation = "Mit einer Figur mehr entwickeln und die Rochade."
+my_ideas = ["...Db8 bringt die Dame in Sicherheit [%cal Ge5b8]", "...Sf6 und ...0-0 schließen die Entwicklung ab [%cal Gg8f6,Ge8g8]"]
+opponent_ideas = ["Lf4 greift deine Dame an [%cal Rc1f4]"]
+continuation = "11.De2 Db8 12.Lg5 Le6: Du hast zwei Figuren für einen Bauern mehr."
 
 [[variations]]
 id = "maroczy"
@@ -78,8 +78,8 @@ title = "Maróczy 3...Ld6: 4.d4 e4"
 intro = "Mit ...Ld6 stützt du e5 und gehst im Zentrum voran."
 [variations.summary]
 why = "Du tauschst den starken Springer ab und holst den Bauern zurück."
-my_ideas = ["Df5 und Tfe8 [%cal Ge5f5]", "Lb4 gegen c3 [%cal Gd6b4]"]
-opponent_ideas = ["Lh6 gegen g7 [%cal Re3h6]"]
+my_ideas = ["...Df5 und ...Te8 decken e4 [%cal Ge5f5,Gf8e8]", "...Lb4 fesselt den Sc3 [%cal Gd6b4]"]
+opponent_ideas = ["Ld4 greift deine Dame an [%cal Re3d4]"]
 continuation = "12.0-0-0 a6 13.Ld4 Df5: ausgeglichen."
 
 [[variations]]
@@ -89,9 +89,9 @@ group = "b"
 title = "Maróczy 4.Sc3 Sf6 5.Lb5+"
 intro = "Weiß macht Schach auf b5, du öffnest die Linien und opferst einen Bauern."
 [variations.summary]
-why = "Du bekommst Figurenspiel und Druck auf b2, e5 und f4 für einen Bauern."
-my_ideas = ["Dxb2-Idee: Df6 zielt auf b2 [%cal Gf6b2]", "Tab8 auf die b-Linie [%cal Gf8b8]"]
-opponent_ideas = ["Sxc6 und Dd2 [%cal Re5c6]"]
+why = "Du bekommst für einen Bauern aktive Läufer, die b-Linie und Druck auf e5."
+my_ideas = ["...Lxe5 holt den Bauern zurück [%cal Gd6e5,Gf6e5]", "...Tab8 besetzt die b-Linie [%cal Ga8b8]"]
+opponent_ideas = ["Sxc6 nimmt einen zweiten Bauern [%cal Re5c6]"]
 continuation = "13.Sxc6 La3 14.0-0: Du hast Gegenspiel für den Bauern."
 
 [[variations]]
@@ -101,10 +101,10 @@ group = "c"
 title = "3.Sxe5 dxe4 4.Sc3"
 intro = "Du holst den Bauern e4, Weiß greift ihn mit Sc3 an."
 [variations.summary]
-why = "Du hast Material zurück und entwickelst dich mit Tempo."
-my_ideas = ["Lg7 fianchettiert [%cal Gf8g7]", "Sd5 und Dxe4 [%cal Gf6d5]"]
+why = "Du hast einen Bauern mehr, musst aber deine Entwicklung nachholen."
+my_ideas = ["...Lg7 und ...0-0 sichern den König [%cal Gf8g7,Ge8g8]", "...Db4 bietet den Damentausch an [%cal Ge7b4]"]
 opponent_ideas = ["Sb5 greift c7 an [%cal Rc3b5]"]
-continuation = "11.Da4 Db4 12.Dxb4: ausgeglichen."
+continuation = "11.Da4 Db4 12.Dxb4 Lxb4: Du hast im Endspiel einen Bauern mehr."
 
 [[variations]]
 id = "wasp"
@@ -114,7 +114,7 @@ title = "Wasp-Variation 4.Lc4 Dg5"
 intro = "Die scharfe Wasp-Variation: Du opferst für Initiative und holst g2."
 [variations.summary]
 why = "Du holst g2 und hast Gegenspiel, stehst aber objektiv schlechter."
-my_ideas = ["Dxg2 hält den Druck auf h1 [%cal Gg2h1]", "Sc6 und Lf5 entwickeln [%cal Gc6e5]"]
+my_ideas = ["...Lh3 greift den Tf1 an [%cal Gc8h3]", "...Sxe5 tauscht den starken Springer [%cal Gc6e5]"]
 opponent_ideas = ["Lf7+ ist stets möglich [%cal Rc4f7]"]
 continuation = "10.Lf7+ Ke7 11.Lb3: Weiß steht besser."
 
@@ -126,9 +126,9 @@ title = "3.Sxe5 Ld6 4.d4"
 intro = "Du greifst den Springer sofort mit dem Läufer an."
 [variations.summary]
 why = "Du bekommst starke Figuren, Weiß hat aber den Raumvorteil."
-my_ideas = ["Td8 auf die d-Linie [%cal Gd8d5]", "Se7 tauscht auf d5 [%cal Ge7d5]"]
-opponent_ideas = ["Bauer e5 ist angreifbar, aber sicher [%cal Rf4e5]"]
-continuation = "12.0-0-0 Sxd5: ausgeglichen."
+my_ideas = ["...Sxd5 droht, eine Figur zu gewinnen [%cal Ge7d5]", "...0-0 bringt den König in Sicherheit [%cal Ge8g8]"]
+opponent_ideas = ["0-0-0 deckt den Ld5 mit dem Turm [%cal Re1c1]", "Lxe4 nimmt deinen Bauern [%cal Rd5e4]"]
+continuation = "12.0-0-0 0-0 13.Lxe4: Weiß hat einen Bauern mehr und steht etwas besser."
 
 [[variations]]
 id = "d4"
@@ -138,9 +138,9 @@ title = "3.d4 dxe4 4.Sxe5"
 intro = "Weiß spielt d4, du schlägst e4 und holst dir Figurenspiel."
 [variations.summary]
 why = "Du kommst mit Fianchetto und schneller Rochade zu einer soliden Stellung."
-my_ideas = ["Lg7 und Lxd4 [%cal Gf6d4]", "Dd7 und c5 [%cal Gd7d4]"]
-opponent_ideas = ["Sxe4 und Lc4 [%cal Rc3e4]"]
-continuation = "13.Sxe4 Lg7: ausgeglichen, Weiß etwas besser."
+my_ideas = ["...Te8 deckt den Bauern e4 [%cal Gf8e8]", "...c5 greift den Bauern d4 an [%cal Gc7c5]"]
+opponent_ideas = ["Sxe4 nimmt den Bauern und droht Sxf6+ [%cal Rc3e4]"]
+continuation = "13.Sxe4 Lg7: Weiß hat einen Bauern mehr, du hast das Läuferpaar."
 
 [[variations]]
 id = "sc3"
@@ -150,9 +150,9 @@ title = "3.Sc3 d4: Rückzug 4.Sb1"
 intro = "Weiß spielt Sc3, du jagst den Springer mit d4 nach hinten."
 [variations.summary]
 why = "Du gewinnst Raum und Tempo, die weiße Entwicklung ist gehemmt."
-my_ideas = ["f5 hebelt e4 [%cal Gf7f5]", "Lb4/Dc7 verstärken [%cal Gc5c4]"]
+my_ideas = ["...Kh8 und ...f5 greifen e4 an [%cal Gg8h8,Gf7f5]", "...Sf6 bringt den Springer ins Spiel [%cal Gd7f6]"]
 opponent_ideas = ["b4 stört die Bauernkette [%cal Rb2b4]"]
-continuation = "12.cxd4 cxd4 13.Sb3: ausgeglichen, Schwarz hat gutes Spiel."
+continuation = "12.cxd4 cxd4 13.Sb3: Du hast mehr Raum und stehst etwas besser."
 
 [[variations]]
 id = "sc3-falle"
@@ -161,10 +161,10 @@ group = "d"
 title = "3.Sc3 d4 4.Sxe5? (Falle)"
 intro = "Weiß schlägt zu früh auf e5, du gewinnst eine Figur."
 [variations.summary]
-why = "Nach ...d4 und ...Qe7 gewinnst du Material und behältst den Angriff."
-my_ideas = ["Sxa6 und Lxb4 nehmen die Figuren [%cal Gb4a6]", "Txb7 holt die Figur [%cal Gb8b7]"]
-opponent_ideas = ["Sd6+ droht [%cal Rb7d6]"]
-continuation = "Mit einer Figur mehr stabilisieren."
+why = "Nach ...d4 und ...De7 gewinnst du Material und behältst den Angriff."
+my_ideas = ["...Sxa6 nimmt den Läufer [%cal Gb4a6]", "...Txb7 nimmt den Springer [%cal Gb8b7]"]
+opponent_ideas = ["Lxb4 tauscht deinen Springer [%cal Rd2b4]"]
+continuation = "12.0-0-0 Sxa6 13.e5 Sc5: Du hast deutlich mehr Material."
 
 [[variations]]
 id = "paulsen-sd4"
@@ -174,7 +174,7 @@ title = "4.Sd4 Dxd5: Paulsen mit ...Sf6 und ...Ld6"
 intro = "Weiß zieht den Springer nach d4. Du holst den Bauern und entwickelst schnell."
 [variations.summary]
 why = "Mit Tempo nimmst du zurück und gleichst die Stellung aus."
-my_ideas = ["0-0 bringt den König aus der e-Linie [%cal Ge8g8]", "Lc5 nimmt den Sd4 ins Visier [%cal Gd6c5]", "Sc6 bringt den zweiten Springer ins Spiel [%cal Gb8c6]"]
+my_ideas = ["...0-0 bringt den König aus der e-Linie [%cal Ge8g8]", "...Lc5 nimmt den Sd4 ins Visier [%cal Gd6c5]", "...Sc6 bringt den zweiten Springer ins Spiel [%cal Gb8c6]"]
 opponent_ideas = ["De2 bietet den Damentausch an [%cal Rd1e2]", "Le3 deckt den Sd4 [%cal Rc1e3]"]
 continuation = "8.De2 0-0 9.Dxe4 Sxe4: Die Stellung ist ausgeglichen."
 
@@ -186,7 +186,7 @@ title = "4.d3 Se7: Maróczy mit ...c6"
 intro = "Weiß behält den Bauern. Du entwickelst schnell und öffnest die Linien."
 [variations.summary]
 why = "Deine schnelle Entwicklung gibt dir Spiel für den Bauern."
-my_ideas = ["Sf5 drückt auf die weiße Stellung [%cal Ge7f5]", "b6 und Lb7 auf die lange Diagonale [%cal Gb7b6]", "f5 rollt im Zentrum vor [%cal Gf7f5]"]
+my_ideas = ["...Sf5 drückt auf die weiße Stellung [%cal Ge7f5]", "...b6 und ...Lb7 auf die lange Diagonale [%cal Gb7b6,Gc8b7]", "...f5 rollt im Zentrum vor [%cal Gf7f5]"]
 opponent_ideas = ["Le2 und 0-0 entwickeln ruhig [%cal Rf1e2]", "a3 nimmt dir das Feld b4 [%cal Ra2a3]"]
 continuation = "8.Le2 b6 9.0-0 Lb7: Weiß hat den Bauern mehr und steht etwas angenehmer."
 
@@ -199,7 +199,7 @@ intro = "Weiß entwickelt den Läufer. Du tauschst im Zentrum und rochierst."
 quiz = "Welcher Springerzug greift den Läufer c4 an? [%cal Gd7b6]"
 [variations.summary]
 why = "Die offene e-Linie und deine schnelle Entwicklung sollen den Bauern aufwiegen."
-my_ideas = ["Sf5 greift die weiße Dame an [%cal Ge7f5]", "Sb6 jagt den Läufer c4 [%cal Gd7b6]", "Te8 besetzt die offene e-Linie [%cal Gf8e8]"]
+my_ideas = ["...Sf5 greift die weiße Dame an [%cal Ge7f5]", "...Sb6 jagt den Läufer c4 [%cal Gd7b6]", "...Te8 besetzt die offene e-Linie [%cal Gf8e8]"]
 opponent_ideas = ["Sc3 entwickelt und stützt d5 [%cal Rb1c3]", "Lg5 fesselt deinen Se7 [%cal Rc1g5]"]
 continuation = "8.Sc3 Sf5 9.Dd1 Sh4: Weiß hat den Bauern mehr und steht etwas besser."
 
@@ -212,7 +212,7 @@ intro = "Weiß zieht den Springer heim. Du holst den Bauern und fesselst."
 quiz = "Welcher Tausch beschädigt die weißen Bauern? [%cal Gb4c3]"
 [variations.summary]
 why = "Weiß hat Zeit verloren, dein e4 schnürt die Figuren ein."
-my_ideas = ["Sc6 entwickelt und drückt [%cal Gb8c6]", "Lxc3+ schwächt die weißen Bauern [%cal Gb4c3]", "0-0 bringt den Turm ins Spiel [%cal Ge8g8]"]
+my_ideas = ["...Sc6 entwickelt und stützt die Dame [%cal Gb8c6]", "...Lxc3+ und ...Dxc3+ drohen, den Ta1 zu gewinnen [%cal Gb4c3,Ge5c3]", "...0-0 bringt den Turm ins Spiel [%cal Ge8g8]"]
 opponent_ideas = ["Ld2 löst die Fesselung [%cal Rc1d2]"]
 continuation = "8.Ld2 Sc6 9.dxe4 Sd4: Die Stellung ist ausgeglichen."
 
@@ -224,6 +224,6 @@ title = "4.De2 Sf6 5.Sc3 Le7: mit ...Sxd5"
 intro = "Weiß greift e4 mit Dame und Springer an. Du gibst ihn und holst d5."
 [variations.summary]
 why = "Du bekommst freie Figuren und Druck auf der e-Linie."
-my_ideas = ["Te8 stellt den Turm auf die e-Linie [%cal Gf8e8]", "Sc6 entwickelt den zweiten Springer [%cal Gb8c6]", "Lf5 greift den Se4 an [%cal Gc8f5]"]
+my_ideas = ["...Te8 stellt den Turm auf die e-Linie [%cal Gf8e8]", "...Sc6 entwickelt den zweiten Springer [%cal Gb8c6]", "...Lf5 greift den Se4 an [%cal Gc8f5]"]
 opponent_ideas = ["Sc3 zieht den Springer zurück [%cal Re4c3]", "c4 vertreibt deinen Sd5 [%cal Rc2c4]"]
 continuation = "8.Sc3 Lb4 9.Dd3 Te8+: Weiß hat den Bauern mehr, du hast Aktivität."

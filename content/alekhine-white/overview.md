@@ -46,8 +46,9 @@ text: 6.e6 stört den Aufbau: Schwarz muss mit dem f-Bauern schlagen.
 Stockfish gibt dir nach 1.e4 Sf6 2.e5 rund +0,7. Praktisch zählt: Dein Raumvorteil hilft nur, solange die Bauern gedeckt sind. Rücke lieber nur bis d4 und e5 vor und entwickle dann.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 Sf6 2.e5: **2...Sc6?** Antwort: **3.exf6 e5 4.fxg7 Lxg7 5.c4** (+5,3 für dich).
-- Nach 1.e4 Sf6 2.e5 Sd5 3.d4 e6 4.c4: **4...Le7?** Antwort: **5.cxd5 exd5 6.Sc3 c6 7.Ld3** (+7,1 für dich).
-- Nach 1.e4 Sf6 2.e5 Sd5 3.d4 Sb6 4.Sf3: **4...c5?** Antwort: **5.dxc5 Sa4 6.Dd4 b5 7.b3** (+6,8 für dich).
+- Nach 1.e4 Sf6 2.e5 Sd5 3.d4 d6 4.Sf3 Sc6 5.c4 Sb6 6.e6: **6...Lxe6?** Antwort: **7.d5 Lc8 8.dxc6** (+3,9 für dich, Häufigkeit etwa 61 %). Die Bauerngabel gewinnt eine Figur.
+- Nach 1.e4 Sf6 2.e5 Sd5 3.d4 e6 4.c4 Sb6 5.Sc3 d5 6.exd6: **6...Lxd6?** Antwort: **7.c5 Lxc5 8.dxc5** (+6,2 für dich, Häufigkeit etwa 36 %). Gabel auf Läufer und Springer.
+- Nach 1.e4 Sf6 2.e5 Se4 3.d4 e6 4.Ld3 d5 5.Se2 f6 6.f3: **6...fxe5?** Antwort: **7.fxe4** (+5,8 für dich, Häufigkeit etwa 21 %). Der angegriffene Springer musste ziehen.
+- Nach 1.e4 Sf6 2.e5 Se4 3.d4 e6 4.Ld3: **4...Sg5?** Antwort: **5.h4** (+8,1 für dich, Häufigkeit etwa 16 %). Der Springer hat kein sicheres Feld mehr.

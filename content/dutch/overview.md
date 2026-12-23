@@ -45,8 +45,6 @@ text: Stonewall: Die Mauer sichert den Springer auf e4.
 Die Engine gibt Weiß rund +0,5, denn ...f5 schwächt deinen König. Auf 500 bis 1800 Elo ist dein Plan aber leicht zu spielen: ...Sf6, ...e6, ...Le7, ...0-0, ...d6 und dann die Dame über e8 nach h5.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.d4 f5 2.e4 fxe4: **3.f4?** Antwort: **3...d5 4.c4 e6 5.cxd5 exd5** (+2,5 für dich).
-- Nach 1.d4 f5 2.Lg5 Sf6 3.Lxf6 exf6 4.e3 d5: **5.e4?** Antwort: **5...fxe4 6.c4 Lb4+ 7.Sc3 0-0** (+2,2 für dich).
-- Nach 1.d4 f5 2.Sc3 Sf6 3.Lg5 e6 4.e4 fxe4 5.Sxe4 Le7: **6.Sh3?** Antwort: **6...Sxe4 7.Lxe7 Dxe7 8.Ld3 Sf6** (+6,7 für dich).
+- Nach 1.d4 f5 2.e4 fxe4: **3.Dh5+?** Antwort: **3...g6 4.Dh4** (+0,7 für dich, Häufigkeit etwa 31 %). Die weiße Dame verliert Zeit, du behältst den Bauern.

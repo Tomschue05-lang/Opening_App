@@ -64,8 +64,9 @@ text: Evans-Gambit: b4 lenkt den Läufer ab, dann c3 und d4 mit Tempo.
 Stockfish sieht nur +0,1, also fast Gleichstand. Praktisch ist Italienisch trotzdem stark: Du entwickelst natürlich, und Fehler auf f7 kommen unter 1500 Elo ständig vor.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.b4: **4...Sge7?** Antwort: **5.bxc5 0-0 6.Sc3 d6 7.cxd6** (+7,0 für dich).
-- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 f5 4.d4: **4...Sh6?** Antwort: **5.Lg5 Se7 6.Lxh6 d6 7.Lg5** (+5,8 für dich).
-- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 h6 4.d4: **4...Le7?** Antwort: **5.Sxe5 Sxe5 6.dxe5 d6 7.Dd5** (+3,7 für dich).
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 f6 4.d4 d6 5.c3 Lg4 6.Db3: **6...Sh6?** Antwort: **7.Lxh6** (+3,8 für dich, Häufigkeit etwa 35 %). Der schwarze Königsflügel ist danach zerstört.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.b4 Lxb4 5.c3 La5 6.d4 d6 7.Db3: **7...Le6?** Antwort: **8.d5 Sd4 9.Sxd4** (+5,2 für dich, Häufigkeit etwa 19 %). Die Bauerngabel trifft Läufer und Springer.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 Sd4 4.Sxd4 exd4 5.0-0: **5...Lc5?** Antwort: **6.Lxf7+** (+4,5 für dich, Häufigkeit etwa 20 %). Auf 6...Kxf7 gewinnt 7.Dh5+ den Läufer c5 zurück.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 f5 4.d4 exd4 5.e5 De7 6.0-0: **6...d6?** Antwort: **7.Lg5 Sf6 8.exf6** (+7,1 für dich, Häufigkeit etwa 18 %). Der gefesselte Springer fällt.

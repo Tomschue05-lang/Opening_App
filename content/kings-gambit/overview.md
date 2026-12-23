@@ -51,8 +51,8 @@ text: Kieseritzky: h4 greift die Bauernkette an. Nach ...g4 springt der Springer
 Die Engine sieht dich rund einen halben Bauern hinten. Auf 500 bis 1800 Elo verteidigt Schwarz aber selten genau, und dein Druck auf f7 führt oft zu schnellen Fehlern.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 e5 2.f4 Dh4+ 3.g3: **3...Se7?** Antwort: **4.gxh4 Sec6 5.d4 h6 6.c3** (+9,2 für dich).
-- Nach 1.e4 e5 2.f4 Lc5 3.Sf3: **3...Sh6?** Antwort: **4.fxe5 Sc6 5.c3 d5 6.exd5** (+2,7 für dich).
-- Nach 1.e4 e5 2.f4 Dh4+ 3.g3 De7 4.Sc3: **4...Sa6?** Antwort: **5.fxe5 Dxe5 6.d4 De7 7.Sf3** (+3,1 für dich).
+- Nach 1.e4 e5 2.f4 exf4 3.Sf3 g5 4.h4 g4 5.Se5 Sf6 6.Lc4 d5 7.exd5 Ld6 8.d4 Sh5 9.0-0 Dxh4 10.De1: **10...g3?** Antwort: **11.Sg6+ Kd8 12.Sxh4** (+8,4 für dich, Häufigkeit etwa 69 %). Das Abzugsschach gewinnt die Dame.
+- Nach 1.e4 e5 2.f4 exf4 3.Lc4 Dh4+ 4.Kf1 Lc5 5.d4 Lb6 6.Sf3: **6...Dg4?** Antwort: **7.Lxf7+** (+6,7 für dich, Häufigkeit etwa 32 %). Auf 7...Kxf7 gabelt 8.Se5+ König und Dame.
+- Nach 1.e4 e5 2.f4 exf4 3.Sf3 d6 4.d4 g5 5.h4 g4 6.Sg1 Lh6 7.Sc3 c6 8.Sge2 Df6 9.e5 dxe5 10.Se4: **10...Df5?** Antwort: **11.Sd6+ Kf8 12.Sxf5** (+8,8 für dich, Häufigkeit etwa 42 %). Der Springer gabelt König und Dame.

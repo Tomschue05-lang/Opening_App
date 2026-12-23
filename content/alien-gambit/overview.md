@@ -60,8 +60,8 @@ text: Die Dame d5 ist an den König gefesselt. Schlägt sie auf c4, folgt die Ga
 Ehrlich: Das Opfer 6.Sxf7 ist objektiv schlecht, Stockfish sieht dich rund zwei Bauern hinten. In Blitz und Schnellschach unter etwa 1600 Elo ist der offene König trotzdem schwer zu verteidigen. In langen Partien nimm eine solide Variante.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 c6 2.d4 d5 3.Sc3: **3...f6?** Antwort: **4.exd5 cxd5 5.Dh5+ g6 6.Dxd5** (+2,9 für dich).
-- Nach 1.e4 c6 2.d4 d5 3.Sc3 dxe4 4.Sxe4 Lf5 5.Sg5: **5...c5?** Antwort: **6.Df3 Sh6 7.Sxf7 Sxf7 8.Dxf5** (+2,0 für dich).
-- Nach 1.e4 c6 2.d4 d5 3.Sc3 dxe4 4.Sxe4 Sf6 5.Sg5 h6 6.Sxf7: **6...Da5+?** Antwort: **7.Ld2 Dd5 8.Sxh8 Lf5 9.Le2** (+8,3 für dich).
+- Nach 1.e4 c6 2.d4 d5 3.Sc3 dxe4 4.Sxe4 Sf6 5.Sg5 h6 6.Sxf7 Kxf7 7.Sf3 c5 8.Lc4+: **8...Le6?** Antwort: **9.Se5+ Ke8 10.Lxe6** (+7,7 für dich, Häufigkeit etwa 40 %). Das Schach vertreibt den König von der Deckung des Läufers.
+- Nach 1.e4 c6 2.d4 d5 3.Sc3 dxe4 4.Sxe4 Sf6 5.Sg5 h6 6.Sxf7 Kxf7 7.Sf3 Lf5 8.Lc4+: **8...Le6?** Antwort: **9.Se5+ Ke8 10.Lxe6** (+8,9 für dich, Häufigkeit etwa 31 %). Das Schach vertreibt den König von der Deckung des Läufers.
+- Nach 1.e4 c6 2.d4 d5 3.Sc3 dxe4 4.Sxe4 Sf6 5.Sg5 h6 6.Sxf7 Kxf7 7.Sf3 e6 8.Se5+: **8...Ke7?** Antwort: **9.Sg6+ Ke8 10.Sxh8** (+6,0 für dich, Häufigkeit etwa 22 %). Gabel auf König und Turm.

@@ -52,8 +52,9 @@ text: Gegen ...Se4: b4 und Lb2 mit Blick auf g7.
 Stockfish gibt dir rund +0,7. Der Vorteil verschwindet, wenn du dich an den Bauern e5 klammerst: Gib ihn zurück und entwickle, dann bleibt dir mehr Raum.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.d4 Sf6 2.c4 e5 3.dxe5: **3...Le7?** Antwort: **4.exf6 Lxf6 5.Sf3 0-0 6.e3** (+7,8 für dich).
-- Nach 1.d4 Sf6 2.c4 e5 3.dxe5 Sg4 4.Lf4: **4...Sa6?** Antwort: **5.h3 g5 6.Lg3 Sh6 7.Sc3** (+3,4 für dich).
-- Nach 1.d4 Sf6 2.c4 e5 3.dxe5 Sg4 4.Lf4 g5 5.Lg3: **5...Lh6?** Antwort: **6.h3 Sxf2 7.Lxf2 Lg7 8.Sc3** (+7,4 für dich).
+- Nach 1.d4 Sf6 2.c4 e5 3.dxe5 Sg4 4.Lf4 g5 5.Lg3: **5...Lc5?** Antwort: **6.h3** (+4,1 für dich, Häufigkeit etwa 21 %). Der Springer muss an den Rand, denn 6...Sxf2 7.Lxf2 kostet ihn.
+- Nach 1.d4 Sf6 2.c4 e5 3.dxe5 Sg4 4.Lf4 Lb4+ 5.Sc3 Sc6 6.Sf3 De7 7.Dd5 Lxc3+ 8.bxc3: **8...0-0?** Antwort: **9.h3 Sh6 10.g4** (+2,9 für dich, Häufigkeit etwa 29 %). Der Springer steht auf h6 abseits.
+- Nach 1.d4 Sf6 2.c4 e5 3.dxe5 Sg4 4.Lf4 Lb4+ 5.Sc3 Sc6 6.Sf3 De7 7.Dd5 Lxc3+ 8.bxc3 f6 9.exf6: **9...gxf6?** Antwort: **10.Dh5+ Df7 11.Dxg4** (+6,3 für dich, Häufigkeit etwa 10 %). Doppelangriff auf König und Sg4.
+- Nach 1.d4 Sf6 2.c4 e5 3.dxe5 Sg4 4.Lf4 Lb4+ 5.Sc3 Sc6 6.Sf3 De7 7.Dd5: **7...Lc5?** Antwort: **8.e3** (+2,4 für dich, Häufigkeit etwa 10 %). e3 sperrt den Läufer aus, du behältst den Mehrbauern.

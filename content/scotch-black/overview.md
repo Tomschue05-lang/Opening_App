@@ -47,8 +47,9 @@ text: ...d5 befreit deine Stellung, der Springer hat g4 im Blick.
 Stockfish sieht fast Gleichstand (+0,1). In der Praxis entscheidet, wer in der offenen Stellung schneller entwickelt ist. Greif deshalb mit ...Lc5 oder ...Sf6 sofort an.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Lc4 Sf6: **5.Ld2?** Antwort: **5...Sxe4 6.0-0 d5 7.Lb5 Lc5** (+3,2 für dich).
-- Nach 1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Df6: **5.Lb5?** Antwort: **5...Sxd4 6.Ld3 b6 7.Sc3 Lb7** (+5,6 für dich).
-- Nach 1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Sf6: **5.Ld3?** Antwort: **5...Sxd4 6.e5 Sg8 7.0-0 d6** (+5,8 für dich).
+- Nach 1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.c3 d5: **5.cxd4?** Antwort: **5...dxe4** (+2,3 für dich, Häufigkeit etwa 53 %). Der Bauer greift den Springer f3 an.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Df6 5.Sf3 Lb4+ 6.c3 Lc5 7.Ld3 Se5: **8.Lg5?** Antwort: **8...Sxf3+ 9.Dxf3 Dxg5** (+6,9 für dich, Häufigkeit etwa 29 %). Der Läufer g5 verliert seine Deckung.
+- Nach 1.e4 e5 2.d4 exd4 3.Sf3 Sc6 4.Lc4 Sf6 5.e5 d5: **6.exf6?** Antwort: **6...dxc4** (+3,3 für dich, Häufigkeit etwa 20 %). Du hast die Figur zurück und einen Bauern mehr.
+- Nach 1.e4 e5 2.d4 exd4 3.Sf3 Sc6 4.Lc4 Sf6 5.e5 d5 6.Lb5 Se4 7.Sxd4 Ld7 8.Lxc6 bxc6: **9.f3?** Antwort: **9...Dh4+ 10.g3 Sxg3** (+7,2 für dich, Häufigkeit etwa 16 %). Auf 11.hxg3 folgt 11...Dxh1+.

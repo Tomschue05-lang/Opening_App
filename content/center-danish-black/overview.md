@@ -48,8 +48,9 @@ text: Weiß hat einen einzelnen Bauern auf d4. Alle deine Figuren zielen darauf.
 Stockfish sieht dich nach 2...exd4 schon minimal vorn. Gefährlich wird es nur, wenn du alle Bauern nimmst und nicht entwickelst. Mit d5 gibst du einen zurück und stehst gut.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 e5 2.d4 exd4 3.Dxd4 Sc6: **4.Sh3?** Antwort: **4...Sxd4 5.Ld3 d5 6.Lg5 f6** (+10,1 für dich).
-- Nach 1.e4 e5 2.d4 exd4 3.c3 d5: **4.c4?** Antwort: **4...dxe4 5.g3 Sc6 6.Lg2 Lb4+** (+7,0 für dich).
-- Nach 1.e4 e5 2.d4 exd4 3.c3 d5 4.exd5 Dxd5: **5.f3?** Antwort: **5...Sc6 6.Se2 d3 7.Le3 Lf5** (+2,6 für dich).
+- Nach 1.e4 e5 2.d4 exd4 3.c3 d5 4.Dxd4 Sf6 5.e5 Se4: **6.Ld3?** Antwort: **6...Lc5** (+6,7 für dich, Häufigkeit etwa 22 %). Die Dame muss weichen, danach fällt f2.
+- Nach 1.e4 e5 2.d4 exd4 3.c3 d5 4.Dxd4 Sf6 5.e5 Se4 6.Le3 Lc5: **7.Da4+?** Antwort: **7...Ld7** (+5,9 für dich, Häufigkeit etwa 34 %). Die Dame wird vertrieben, danach zerstört ...Lxe3 die weißen Bauern.
+- Nach 1.e4 e5 2.d4 exd4 3.Sf3 Sc6 4.Lc4 Sf6 5.e5 d5: **6.exf6?** Antwort: **6...dxc4** (+3,5 für dich, Häufigkeit etwa 20 %). Du hast die Figur zurück und einen Bauern mehr.
+- Nach 1.e4 e5 2.d4 exd4 3.Sf3 Sc6 4.Lc4 Sf6 5.e5 d5 6.Lb5 Se4 7.Sxd4 Ld7 8.Lxc6 bxc6: **9.f3?** Antwort: **9...Dh4+ 10.g3 Sxg3** (+7,5 für dich, Häufigkeit etwa 16 %). Auf 11.hxg3 folgt 11...Dxh1+.

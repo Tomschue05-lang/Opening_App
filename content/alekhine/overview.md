@@ -62,8 +62,8 @@ Die Engine sieht Weiß meist leicht vorn. Das ist der Preis für ein Spiel, in d
 - Der Springer auf b6 steht oft abseits.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 Sf6 2.e5 Sd5 3.Lc4 Sb6: **4.Sh3?** Antwort: **4...Sxc4 5.De2 d5 6.Sf4 Sc6** (+7,3 für dich).
-- Nach 1.e4 Sf6 2.Sf3 Sxe4 3.Lc4 d5: **4.Sa3?** Antwort: **4...dxc4 5.De2 Sd6 6.Sxc4 Le6** (+7,4 für dich).
-- Nach 1.e4 Sf6 2.e5 Sd5 3.Sc3 Sxc3: **4.Sf3?** Antwort: **4...Sxd1 5.Kxd1 d6 6.Ke1 Dd7** (+9,1 für dich).
+- Nach 1.e4 Sf6 2.e5 Sd5 3.Lc4 Sb6 4.Lb3 c5: **5.Df3?** Antwort: **5...c4 6.d4 cxb3** (+4,6 für dich, Häufigkeit etwa 32 %). ...c4 sperrt die Diagonale nach f7 und fängt den Läufer.
+- Nach 1.e4 Sf6 2.e5 Sd5 3.d4 d6 4.Sf3 g6 5.Lc4 Sb6: **6.Lxf7+?** Antwort: **6...Kxf7** (+2,8 für dich, Häufigkeit etwa 10 %). Nach 7.Sg5+ Kg8 steht der König sicher genug, Weiß fehlt eine Figur.
+- Nach 1.e4 Sf6 2.e5 Sd5 3.d4 d6 4.c4 Sb6 5.f4 dxe5 6.fxe5 Sc6: **7.d5?** Antwort: **7...Sxe5** (+2,1 für dich, Häufigkeit etwa 15 %). Der Bauer d4 hat e5 gedeckt, jetzt fällt er.

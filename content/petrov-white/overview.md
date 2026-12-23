@@ -51,8 +51,9 @@ text: 5.Sc6+ ist Abzugsschach und gewinnt die Dame.
 Stockfish gibt dir rund +0,4, doch zwei Drittel der Meisterpartien enden remis. Unter 1800 Elo gewinnst du oft früher, weil Schwarz mit 3...Sxe4 in die Falle auf der e-Linie läuft.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 e5 2.Sf3 Sf6 3.Sxe5: **3...Sa6?** Antwort: **4.Lc4 d5 5.exd5 Ld6 6.d4** (+3,5 für dich).
-- Nach 1.e4 e5 2.Sf3 Sf6 3.Sxe5 Sxe4 4.De2: **4...Le7?** Antwort: **5.Dxe4 d5 6.Df3 0-0 7.d4** (+5,7 für dich).
-- Nach 1.e4 e5 2.Sf3 Sf6 3.Sxe5 De7 4.d4: **4...Db4+?** Antwort: **5.c3 De7 6.Lc4 Sc6 7.Sxf7** (+4,8 für dich).
+- Nach 1.e4 e5 2.Sf3 Lc5 3.Sxe5 Sf6 4.d4 Lb6 5.Sc3 0-0 6.Le3: **6...Te8?** Antwort: **7.Lc4** (+5,4 für dich, Häufigkeit etwa 28 %). Der Turm fehlt jetzt bei der Deckung von f7.
+- Nach 1.e4 e5 2.Sf3 Sf6 3.Sxe5 Sxe4 4.De2 d5 5.d3: **5...f6?** Antwort: **6.dxe4 fxe5 7.Dh5+** (+5,8 für dich, Häufigkeit etwa 13 %). Das Schach gewinnt den Bauern e5.
+- Nach 1.e4 e5 2.Sf3 Sf6 3.Sxe5 d6 4.Sf3 Sxe4 5.Sc3: **5...De7?** Antwort: **6.Sd5** (+5,2 für dich, Häufigkeit etwa 10 %). Der Springer greift die Dame und c7 an.
+- Nach 1.e4 e5 2.Sf3 Sf6 3.Sxe5 De7 4.d4 d6 5.Sf3 Sxe4 6.Le2 Lg4 7.0-0: **7...Lxf3?** Antwort: **8.gxf3** (+6,2 für dich, Häufigkeit etwa 23 %). Der Springer muss weg, und Te1 trifft bald Dame und König.

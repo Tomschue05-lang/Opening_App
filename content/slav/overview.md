@@ -52,8 +52,9 @@ text: Moskau: ...g5 und ...b5 festigen den Mehrbauern.
 Stockfish gibt Weiß rund +0,3, mehr als die Hälfte der Meisterpartien endet remis. Praktisch angenehm: Dein Lc8 kommt meist heraus, und du hast kaum Schwächen.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.d4 d5 2.c4 c6 3.Sf3 Sf6 4.Dc2 dxc4: **5.d5?** Antwort: **5...cxd5 6.e4 Sxe4 7.Lxc4 dxc4** (+4,0 für dich).
-- Nach 1.d4 d5 2.c4 c6 3.Sc3 Sf6 4.Lg5 Se4: **5.c5?** Antwort: **5...Sxg5 6.f4 Se4 7.Sxe4 dxe4** (+7,4 für dich).
-- Nach 1.d4 d5 2.c4 c6 3.Sf3 Sf6 4.Sc3 e6 5.Lg5 h6: **6.cxd5?** Antwort: **6...hxg5 7.dxe6 Lxe6 8.Sxg5 Db6** (+3,9 für dich).
+- Nach 1.d4 d5 2.c4 c6 3.Sf3 Sf6 4.Sc3 dxc4 5.e4 b5 6.e5 Sd5: **7.Sxd5?** Antwort: **7...cxd5** (+1,6 für dich, Häufigkeit etwa 37 %). Deine Bauern stehen fest, du behältst den Mehrbauern.
+- Nach 1.d4 d5 2.c4 c6 3.cxd5 cxd5 4.Sc3 Sf6 5.Lf4 Sc6: **6.Sb5?** Antwort: **6...e5** (+2,5 für dich, Häufigkeit etwa 21 %). ...e5 sperrt den Läufer von c7 ab.
+- Nach 1.d4 d5 2.c4 c6 3.Sf3 Sf6 4.Sc3 dxc4 5.e3 b5 6.a4 b4 7.Sb1 La6 8.Le2 e6 9.0-0 Le7: **10.b3?** Antwort: **10...c3** (+6,1 für dich, Häufigkeit etwa 14 %). Der Freibauer sperrt den Springer b1 ein.
+- Nach 1.d4 d5 2.c4 c6 3.Sf3 Sf6 4.Sc3 e6 5.Lg5 dxc4 6.e4 b5 7.e5 h6: **8.exf6?** Antwort: **8...hxg5** (+2,3 für dich, Häufigkeit etwa 22 %). Du holst die Figur zurück und behältst den Mehrbauern.

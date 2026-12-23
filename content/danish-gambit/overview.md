@@ -51,8 +51,9 @@ text: Abgelehnt mit 3...d5: Schwarz kontert im Zentrum. Ruhig zurückschlagen, d
 Die Engine sieht Schwarz vorne. Auf 500–1800 Elo ist der Angriff sehr gefährlich, wenn man die Pläne kennt.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 e5 2.d4: **2...Sa6?** Antwort: **3.dxe5 d6 4.Lxa6 bxa6 5.Sf3** (+2,8 für dich).
-- Nach 1.e4 e5 2.d4 exd4 3.c3 d5 4.exd5: **4...Lb4?** Antwort: **5.Da4+ Sd7 6.Dxb4 Sgf6 7.cxd4** (+6,9 für dich).
-- Nach 1.e4 e5 2.d4 exd4 3.c3 dxc3 4.Lc4: **4...f5?** Antwort: **5.Sxc3 Lb4 6.Lxg8 Txg8 7.Sh3** (+2,4 für dich).
+- Nach 1.e4 e5 2.d4 exd4 3.c3 Sc6 4.cxd4 Lb4+ 5.Sc3 d6 6.d5: **6...Se5?** Antwort: **7.Da4+ Ld7 8.Dxb4** (+7,0 für dich, Häufigkeit etwa 76 %). Doppelangriff auf König und Läufer.
+- Nach 1.e4 e5 2.d4 exd4 3.c3 d5 4.exd5 Dxd5 5.cxd4 Sc6 6.Sf3 Lg4 7.Le2 Lb4+ 8.Sc3 Lxf3 9.Lxf3: **9...Dxd4?** Antwort: **10.Lxc6+ bxc6 11.Dxd4** (+9,2 für dich, Häufigkeit etwa 47 %). Das Schach öffnet die d-Linie zur schwarzen Dame.
+- Nach 1.e4 e5 2.d4 exd4 3.c3 dxc3 4.Lc4 cxb2 5.Lxb2 d5 6.Lxd5: **6...c6?** Antwort: **7.Lxf7+ Kxf7 8.Dxd8** (+8,0 für dich, Häufigkeit etwa 23 %). Das Opfer lenkt den König von der Dame ab.
+- Nach 1.e4 e5 2.d4 exd4 3.c3 dxc3 4.Lc4 cxb2 5.Lxb2 d5 6.Lxd5 Sf6 7.Lxf7+: **7...Ke7?** Antwort: **8.Db3** (+3,6 für dich, Häufigkeit etwa 49 %). Richtig war 7...Kxf7 8.Dxd8 Lb4+ mit Rückgewinn der Dame.

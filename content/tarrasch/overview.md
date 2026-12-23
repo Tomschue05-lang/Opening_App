@@ -39,8 +39,6 @@ text: Der c-Bauer und der Sc6 drücken auf d4. Verschwindet der c-Bauer, wird d5
 Stockfish gibt Weiß rund +0,3, denn der Isolani ist im Endspiel schwach. In der Praxis ist dein aktives Figurenspiel oft leichter als die geduldige Belagerung von d5. Tausche deshalb nicht ohne Grund Figuren.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.d4 d5 2.c4 e6 3.Sc3 c5: **4.Sh3?** Antwort: **4...cxd4 5.Dxd4 Sc6 6.Dd1 d4** (+2,0 für dich).
-- Nach 1.d4 d5 2.c4 e6 3.Sc3 c5 4.e3 Sf6: **5.e4?** Antwort: **5...cxd4 6.Dxd4 Sc6 7.Dd3 d4** (+4,4 für dich).
-- Nach 1.d4 d5 2.c4 e6 3.Sc3 c5 4.Sf3 Sf6 5.cxd5 Sxd5: **6.Lh6?** Antwort: **6...Sxc3 7.bxc3 gxh6 8.e4 Lg7** (+6,7 für dich).
+- Nach 1.d4 d5 2.c4 e6 3.Sc3 c5 4.cxd5 exd5 5.Sf3 Sc6 6.dxc5 d4: **7.Sb5?** Antwort: **7...Da5+ 8.Ld2 Dxb5** (+3,7 für dich, Häufigkeit etwa 30 %). Der Springer auf b5 ist ungedeckt.

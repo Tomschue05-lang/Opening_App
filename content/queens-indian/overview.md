@@ -48,8 +48,8 @@ text: Der Lb7 deckt den Se4, und der Springer greift den Sc3 an.
 Stockfish gibt Weiß nur +0,2, mehr als die Hälfte der Meisterpartien endet remis. Unter Amateuren reicht solides Stehen aber nicht: Kontrolliere e4 und spiel rechtzeitig ...c5 oder ...d5, sonst wird es eng.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.d4 Sf6 2.c4 e6 3.Sf3 b6 4.a3 La6: **5.c5?** Antwort: **5...bxc5 6.dxc5 Lxc5 7.Sc3 d5** (+2,0 für dich).
-- Nach 1.d4 Sf6 2.c4 e6 3.Sf3 b6 4.e3 Lb7 5.Ld3 d5: **6.e4?** Antwort: **6...dxe4 7.Le2 exf3 8.Lxf3 Lxf3** (+7,7 für dich).
-- Nach 1.d4 Sf6 2.c4 e6 3.Sf3 b6 4.g3 La6 5.Da4 Lb7: **6.Dxa7?** Antwort: **6...Lb4+ 7.Kd1 Txa7 8.d5 Se4** (+10,0 für dich).
+- Nach 1.d4 Sf6 2.c4 e6 3.Sf3 b6 4.g3 La6 5.Dc2 c5 6.d5 exd5 7.cxd5 Lb7 8.Lg2 Sxd5 9.0-0 Le7 10.Td1 Sc6: **11.Txd5?** Antwort: **11...Sb4 12.Dc3 Sxd5** (+2,0 für dich, Häufigkeit etwa 90 %). Der Springer gabelt Dame und Turm.
+- Nach 1.d4 Sf6 2.c4 e6 3.Sf3 b6 4.a3 La6 5.Dc2 Lb7 6.Sc3 c5 7.e4 cxd4 8.Sxd4 Lc5: **9.Le3?** Antwort: **9...Sg4 10.Dd2 Sxe3** (+1,4 für dich, Häufigkeit etwa 63 %). Du bekommst das Läuferpaar, Weiß einen schwachen e-Bauern.
+- Nach 1.d4 Sf6 2.c4 e6 3.Sf3 b6 4.g3 La6 5.Da4 Lb7 6.Lg2 c5: **7.Sc3?** Antwort: **7...cxd4** (+1,5 für dich, Häufigkeit etwa 11 %). Auf 8.Sxd4 fällt mit 8...Lxg2 der Läufer.

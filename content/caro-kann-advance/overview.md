@@ -51,8 +51,8 @@ text: Der Läufer auf g6 ist jetzt gefangen.
 Stockfish gibt dir rund +0,3, ein kleiner Raumvorteil. Praktisch ist er mehr wert, denn Schwarz steht eng und muss c5 rechtzeitig finden.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 c6 2.d4 d5 3.e5 c5 4.dxc5 e6 5.Le3: **5...d4?** Antwort: **6.Dxd4 Dxd4 7.Lxd4 Se7 8.c3** (+3,1 für dich).
-- Nach 1.e4 c6 2.d4 d5 3.e5 Lf5 4.h4 h6 5.g4: **5...Sf6?** Antwort: **6.gxf5 Se4 7.e6 Dd6 8.Sc3** (+9,0 für dich).
-- Nach 1.e4 c6 2.d4 d5 3.e5 c5 4.dxc5 e6 5.Le3 Sd7 6.Lb5: **6...Ld6?** Antwort: **7.Lxd7+ Lxd7 8.cxd6 Sh6 9.Lxh6** (+8,9 für dich).
+- Nach 1.e4 c6 2.d4 d5 3.e5 c5 4.dxc5 e6 5.Le3 Sd7 6.Lb5: **6...Lxc5?** Antwort: **7.Lxc5** (+7,3 für dich, Häufigkeit etwa 22 %). Der Sd7 ist gefesselt und kann nicht zurückschlagen.
+- Nach 1.e4 c6 2.d4 d5 3.e5 Lf5 4.Sf3 e6 5.Le2 Sd7 6.0-0 c5 7.c4: **7...cxd4?** Antwort: **8.Sxd4** (+3,1 für dich, Häufigkeit etwa 43 %). Der Springer greift den Lf5 an, Schwarz hinkt in der Entwicklung nach.
+- Nach 1.e4 c6 2.d4 d5 3.e5 Lf5 4.Sf3 e6 5.Le2 c5 6.Le3 Sc6 7.dxc5: **7...Da5+?** Antwort: **8.c3** (+2,5 für dich, Häufigkeit etwa 28 %). Auf 8...Lxc5 gabelt 9.b4 Dame und Läufer.

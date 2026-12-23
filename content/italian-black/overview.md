@@ -47,8 +47,8 @@ text: Greco-Gambit: Du hast einen Bauern mehr. Kämpfe um die weißen Felder.
 Stockfish sieht nur +0,2 für Weiß. Unter 1800 Elo entscheidet nicht der Vorteil, sondern ob du Sg5 und den Angriff auf f7 rechtzeitig siehst.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.c3 Sf6: **5.Sa3?** Antwort: **5...Sxe4 6.0-0 Lxa3 7.bxa3 d5** (+1,9 für dich).
-- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.c3 Sf6 5.d4 exd4: **6.Ld2?** Antwort: **6...Sxe4 7.cxd4 Sxd4 8.Le3 Se6** (+3,0 für dich).
-- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.b4 Lxb4 5.c3 La5: **6.h4?** Antwort: **6...Sf6 7.Dc2 0-0 8.0-0 h6** (+2,3 für dich).
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.0-0 Sf6 5.c3 Sxe4: **6.Te1?** Antwort: **6...Lxf2+ 7.Kh1 Lxe1** (+7,5 für dich, Häufigkeit etwa 13 %). Der Läufer gabelt König und Turm.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.Lxf7+ Kxf7: **5.Sg5+?** Antwort: **5...Dxg5** (+8,3 für dich, Häufigkeit etwa 11 %). Weiß hat zwei Figuren für einen Bauern gegeben.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.c3 Sf6 5.d4 exd4 6.e5 d5 7.Lb5 Se4 8.cxd4 Lb4+: **9.Sc3?** Antwort: **9...Sxc3** (+2,3 für dich, Häufigkeit etwa 13 %). Auf 10.bxc3 folgt 10...Lxc3+ mit Angriff auf den Turm.

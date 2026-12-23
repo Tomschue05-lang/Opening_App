@@ -50,8 +50,7 @@ text: Falle: Dein Springer greift die Dame an und droht auf c2 zu gabeln.
 Stockfish sieht +0,2 für Weiß. Der wichtigste Zug ist ...d5: Wer ihn gegen 3.f4 kennt, steht sofort gut. Wer dagegen ...exf4 spielt, gerät nach e5 in Not.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 e5 2.Sc3 Sf6 3.d3 d5: **4.Le3?** Antwort: **4...d4 5.Sf3 dxe3 6.fxe3 Sc6** (+6,7 für dich).
-- Nach 1.e4 e5 2.Sc3 Sf6 3.f4 d5: **4.Sh3?** Antwort: **4...Sxe4 5.Df3 Sc6 6.Lb5 Dh4+** (+2,4 für dich).
-- Nach 1.e4 e5 2.Sc3 Sf6 3.f4 d5 4.fxe5 Sxe4: **5.La6?** Antwort: **5...Sxc3 6.dxc3 Sxa6 7.Se2 Lg4** (+8,0 für dich).
+- Nach 1.e4 e5 2.Sc3 Sf6 3.f4 d5 4.fxe5 Sxe4 5.Sf3 Lc5: **6.Sxe4?** Antwort: **6...dxe4** (+2,9 für dich, Häufigkeit etwa 24 %). Der Bauer greift sofort den Springer f3 an.
+- Nach 1.e4 e5 2.Sc3 Sf6 3.f4 d5 4.fxe5 Sxe4 5.Df3 Sc6: **6.d3?** Antwort: **6...Sd4** (+5,4 für dich, Häufigkeit etwa 11 %). Der Springer greift die Dame und c2 an.

@@ -53,8 +53,9 @@ text: Der Springer d2 ist gefesselt, e5 fällt zurück.
 Stockfish gibt Weiß rund +0,7, und in Meisterpartien gewinnt Weiß 45 %. Unter 1800 Elo kennen wenige die Fallen, und du holst den Bauern meist zurück. Der Preis ist weniger Raum.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.d4 Sf6 2.c4 e5: **3.c5?** Antwort: **3...exd4 4.e3 Lxc5 5.exd4 Lb6** (+2,1 für dich).
-- Nach 1.d4 Sf6 2.c4 e5 3.dxe5 Se4: **4.Sa3?** Antwort: **4...Lb4+ 5.Ld2 Lxd2+ 6.Dxd2 Sxd2** (+9,3 für dich).
-- Nach 1.d4 Sf6 2.c4 e5 3.dxe5 Sg4 4.Sf3 Lc5: **5.Lh6?** Antwort: **5...Lxf2+ 6.Kd2 gxh6 7.e3 Lxe3+** (+8,6 für dich).
+- Nach 1.d4 Sf6 2.c4 e5 3.dxe5 Sg4 4.Lf4 Sc6 5.Sf3 Lb4+ 6.Sbd2 De7 7.a3 Sgxe5 8.Sxe5 Sxe5: **9.axb4?** Antwort: **9...Sd3#** (Matt, Häufigkeit etwa 68 %). Erstickt: Der e-Bauer ist von der Dame e7 gefesselt.
+- Nach 1.d4 Sf6 2.c4 e5 3.dxe5 Sg4 4.Lf4 Lb4+ 5.Sd2 d6 6.exd6 Df6 7.e3 Dxb2: **8.dxc7?** Antwort: **8...Lxd2+ 9.Dxd2 Dxa1+** (+6,0 für dich, Häufigkeit etwa 42 %). Der Turm auf a1 fällt mit Schach.
+- Nach 1.d4 Sf6 2.c4 e5 3.dxe5 Sg4 4.e3 Sxe5 5.Sh3 Lb4+ 6.Ld2 Lxd2+ 7.Dxd2 d6: **8.Sc3?** Antwort: **8...Lxh3** (+2,8 für dich, Häufigkeit etwa 25 %). Auf 9.gxh3 gabelt 9...Sf3+ König und Dame.
+- Nach 1.d4 Sf6 2.c4 e5 3.dxe5 Sg4 4.Lf4 Lb4+ 5.Sd2 d6 6.exd6 Df6: **7.Da4+?** Antwort: **7...Sc6** (+3,0 für dich, Häufigkeit etwa 16 %). Das Schach rettet nichts, der Lf4 bleibt angegriffen.

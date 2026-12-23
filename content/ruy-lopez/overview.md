@@ -49,8 +49,9 @@ text: Marshall-Angriff: Schwarz opfert einen Bauern für Angriff.
 Stockfish gibt dir rund +0,3, ein kleiner, aber dauerhafter Druck. Unter 1800 Elo brauchst du keine 20 Züge Theorie: c3, d4 und der Weg des Springers nach g3 genügen.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.Lxc6: **4...Se7?** Antwort: **5.La4 c6 6.0-0 d5 7.Te1** (+7,5 für dich).
-- Nach 1.e4 e5 2.Sf3 Sc6 3.Lb5 Lc5 4.0-0: **4...d5?** Antwort: **5.exd5 a6 6.dxc6 axb5 7.De2** (+3,2 für dich).
-- Nach 1.e4 e5 2.Sf3 Sc6 3.Lb5 f5 4.Sc3: **4...Sh6?** Antwort: **5.d4 exd4 6.Sxd4 Df6 7.Sxf5** (+2,7 für dich).
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.Lxc6 dxc6 5.0-0 f6 6.d4 exd4 7.Sxd4: **7...Lc5?** Antwort: **8.Dh5+ g6 9.Dxc5** (+8,2 für dich, Häufigkeit etwa 46 %). Doppelangriff auf König und Läufer.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.0-0 Sxe4 6.d4 b5 7.Lb3 d5 8.dxe5: **8...Lg4?** Antwort: **9.Dxd5 Dxd5 10.Lxd5** (+7,3 für dich, Häufigkeit etwa 21 %). Der Läufer greift c6 und e4 an.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lb5 Lc5 4.0-0 d6 5.c3: **5...Sf6?** Antwort: **6.d4 Lb6 7.d5** (+5,1 für dich, Häufigkeit etwa 19 %). Der Springer c6 ist gefesselt und fällt.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.0-0 Sxe4 6.d4 b5 7.Lb3: **7...d6?** Antwort: **8.Ld5** (+4,0 für dich, Häufigkeit etwa 17 %). Doppelangriff auf c6 und e4.

@@ -39,8 +39,6 @@ text: Ld3 zielt auf h7, e4 ist der Durchbruch.
 Die Engine sieht fast Gleichstand. Auf 500 bis 1800 Elo zählt mehr, dass du deinen Plan kennst: Sf3, e3, Ld3, c3, Sbd2, 0-0 und dann e4.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.d4 d5 2.Sf3 Sf6 3.e3 Lf5 4.Ld3: **4...Sbd7?** Antwort: **5.Lxf5 e6 6.Ld3 c5 7.Lb5** (+7,8 für dich).
-- Nach 1.d4 Sf6 2.Sf3 e6 3.e3 b6 4.Ld3: **4...e5?** Antwort: **5.dxe5 Sg8 6.Sc3 Sc6 7.0-0** (+4,0 für dich).
-- Nach 1.d4 d5 2.Sf3 Sf6 3.e3 Lg4 4.Ld3 Sbd7 5.h3: **5...h6?** Antwort: **6.hxg4 Sxg4 7.c4 e6 8.cxd5** (+7,4 für dich).
+- Nach 1.d4 d5 2.Sf3 Sf6 3.e3 e6 4.Ld3 c5 5.c3 Sc6 6.Sbd2 Ld6 7.0-0 0-0 8.dxc5 Lxc5 9.e4: **9...d4?** Antwort: **10.Sb3** (+2,1 für dich, Häufigkeit etwa 12 %). Der Springer greift c5 und d4 an.

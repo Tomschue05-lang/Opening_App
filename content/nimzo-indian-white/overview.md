@@ -46,8 +46,7 @@ text: Gegen 4...b6 hast du das Zentrum: rochieren, f4 und e5.
 Stockfish sieht nur +0,1, gut die Hälfte der Meisterpartien endet remis. Mit Dc2 vermeidest du Doppelbauern und spielst auf das Läuferpaar. Der Vorteil zeigt sich erst spät.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.d4 Sf6 2.c4 e6 3.Sc3 Lb4 4.Dc2: **4...e5?** Antwort: **5.dxe5 Sg4 6.Sf3 Sc6 7.Lg5** (+2,7 für dich).
-- Nach 1.d4 Sf6 2.c4 e6 3.Sc3 Lb4 4.Dc2 d5 5.cxd5: **5...h6?** Antwort: **6.Da4+ Ld7 7.Dxb4 exd5 8.e3** (+7,4 für dich).
-- Nach 1.d4 Sf6 2.c4 e6 3.Sc3 Lb4 4.Dc2 0-0 5.a3: **5...Sc6?** Antwort: **6.axb4 d5 7.Db1 Sxd4 8.e3** (+5,5 für dich).
+- Nach 1.d4 Sf6 2.c4 e6 3.Sc3 Lb4 4.Dc2 0-0 5.a3: **5...La5?** Antwort: **6.b4** (+3,9 für dich, Häufigkeit etwa 12 %). Nach 6...Lb6 fängt 7.c5 den Läufer.
+- Nach 1.d4 Sf6 2.c4 e6 3.Sc3 Lb4 4.Dc2 b6 5.e4 Lb7 6.Ld3 Lxc3+ 7.bxc3: **7...d5?** Antwort: **8.cxd5 exd5 9.e5** (+4,0 für dich, Häufigkeit etwa 21 %). Der Springer muss weichen, du beherrschst das Zentrum.

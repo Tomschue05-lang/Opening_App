@@ -49,8 +49,7 @@ text: Rubinstein: ...d5 und ...c5 gegen das weiße Zentrum.
 Stockfish gibt Weiß nur rund +0,2. Praktisch hast du klare Ziele: Verpasse Weiß Doppelbauern, blockiere sie und greif dann den Bauern c4 mit ...b6, ...La6 und ...Sa5 an.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.d4 Sf6 2.c4 e6 3.Sc3 Lb4 4.a3 Lxc3+: **5.Ld2?** Antwort: **5...Lxb2 6.Tb1 Lxd4 7.g3 Lc5** (+8,8 für dich).
-- Nach 1.d4 Sf6 2.c4 e6 3.Sc3 Lb4 4.Lg5 h6: **5.Sh3?** Antwort: **5...hxg5 6.Sxg5 c5 7.d5 exd5** (+6,9 für dich).
-- Nach 1.d4 Sf6 2.c4 e6 3.Sc3 Lb4 4.Dc2 c5: **5.Lg5?** Antwort: **5...cxd4 6.Lxf6 gxf6 7.a3 Da5** (+2,9 für dich).
+- Nach 1.d4 Sf6 2.c4 e6 3.Sc3 Lb4 4.f3 d5 5.a3 Lxc3+ 6.bxc3 c5 7.cxd5 Sxd5: **8.e4?** Antwort: **8...Sxc3** (+1,9 für dich, Häufigkeit etwa 32 %). Der Springer nimmt den Bauern und greift die Dame an.
+- Nach 1.d4 Sf6 2.c4 e6 3.Sc3 Lb4 4.Dc2 c5 5.dxc5 0-0 6.a3 Lxc5: **7.Lg5?** Antwort: **7...Lxf2+ 8.Kxf2 Sg4+ 9.Ke1 Dxg5** (+2,4 für dich, Häufigkeit etwa 16 %). Der Springer gabelt König und Läufer.

@@ -39,8 +39,6 @@ Mit Druck auf d5 und der langen Diagonale entstehen langfristig Chancen am Damen
 Stockfish sieht fast Gleichstand (+0,1). Der Gewinn ist praktisch: wenig Theorie und Stellungen, die viele Gegner nicht kennen. Du brauchst Geduld, der Druck wirkt spät.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.Sf3 d5 2.c4: **2...Sh6?** Antwort: **3.cxd5 Dxd5 4.d4 e6 5.Sc3** (+2,6 für dich).
-- Nach 1.Sf3 c5 2.c4 Sc6 3.Sc3: **3...d5?** Antwort: **4.cxd5 Sd4 5.Sxd4 cxd4 6.Da4+** (+4,3 für dich).
-- Nach 1.Sf3 d6 2.c4 e5 3.Sc3: **3...e4?** Antwort: **4.Sxe4 g6 5.d4 Sf6 6.Sc3** (+2,5 für dich).
+- Nach 1.Sf3 d5 2.c4 dxc4 3.e3 Sf6 4.Lxc4: **4...Lg4?** Antwort: **5.Lxf7+ Kxf7 6.Se5+ Ke8 7.Sxg4** (+2,3 für dich, Häufigkeit etwa 17 %). Der Springer gabelt König und Läufer.

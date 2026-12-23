@@ -35,8 +35,8 @@ text: Ponziani: c3 bereitet d4 vor.
 Stockfish sieht dich minimal hinten (−0,2), einen Vorteil gibt es objektiv nicht. Unter 1800 Elo kennen wenige die richtige Antwort 3...Sf6 oder 3...d5, und du bekommst oft die volle Mitte.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 e5 2.Sf3 Sc6 3.c3 d5 4.Da4: **4...Sh6?** Antwort: **5.Lb5 Sg4 6.Lxc6+ bxc6 7.Dxc6+** (+2,0 für dich).
-- Nach 1.e4 e5 2.Sf3 Sc6 3.c3 d6 4.d4: **4...Le6?** Antwort: **5.d5 Ld7 6.dxc6 Lxc6 7.Dc2** (+6,2 für dich).
-- Nach 1.e4 e5 2.Sf3 Sc6 3.c3 f5 4.d4: **4...h6?** Antwort: **5.Sxe5 Sxe5 6.dxe5 De7 7.Dh5+** (+2,9 für dich).
+- Nach 1.e4 e5 2.Sf3 Sc6 3.c3 Sf6 4.d4 Sxe4 5.d5 Se7 6.Sxe5: **6...d6?** Antwort: **7.Lb5+ c6 8.dxc6 bxc6 9.Sxc6** (+6,4 für dich, Häufigkeit etwa 57 %). ...d6 hat die Diagonale von b5 nach e8 geöffnet.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.c3 Sf6 4.d4 Sxe4 5.d5 Se7 6.Sxe5 Sg6 7.Dd4 Df6 8.Dxe4: **8...Sxe5?** Antwort: **9.f4** (+6,1 für dich, Häufigkeit etwa 81 %). Der Springer ist auf der e-Linie gefesselt.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.c3 Sf6 4.d4 Sxe4 5.d5: **5...Sa5?** Antwort: **6.b4** (+3,5 für dich, Häufigkeit etwa 23 %). Der Springer am Rand hat kein gutes Feld.

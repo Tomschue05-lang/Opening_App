@@ -46,8 +46,9 @@ text: Schottisch: Sxc6 gibt Schwarz nach ...bxc6 Doppelbauern.
 Die Engine sieht fast Gleichstand (+0,1). Auf 500 bis 1800 Elo entscheidet aber nicht dieser kleine Wert, sondern wer die Gabel auf d5 und die Fesselung mit Lg5 kennt. Deine einfachen Pläne sind Te1, h3 und Sd5.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 e5 2.Sf3 Sc6 3.Sc3 Sf6 4.d4: **4...La3?** Antwort: **5.dxe5 Sxe5 6.bxa3 De7 7.Le2** (+7,4 für dich).
-- Nach 1.e4 e5 2.Sf3 Sc6 3.Sc3 Sf6 4.Lb5 Lb4 5.0-0: **5...d5?** Antwort: **6.Sxe5 Ld7 7.Sxd7 Dxd7 8.exd5** (+4,0 für dich).
-- Nach 1.e4 e5 2.Sf3 Sc6 3.Sc3 Sf6 4.Lc4 Sxe4 5.Sxe4: **5...Le7?** Antwort: **6.Sc3 e4 7.Sg1 Se5 8.Ld5** (+4,7 für dich).
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Sc3 Sf6 4.Lb5 Sd4 5.La4 Lc5 6.Sxe5 0-0 7.Sd3 Lb6 8.e5: **8...Te8?** Antwort: **9.0-0** (+3,0 für dich, Häufigkeit etwa 48 %). Der König verlässt die e-Linie, jetzt ist der Sf6 wirklich angegriffen.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Sc3 Sf6 4.Lb5 Lb4 5.0-0 0-0 6.Lxc6 dxc6 7.Sxe5 Te8 8.Sd3: **8...Sxe4?** Antwort: **9.Sxb4** (+5,8 für dich, Häufigkeit etwa 16 %). Der Läufer b4 war angegriffen, auf 9...Sxc3 schlägst du zurück.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Sc3 Sf6 4.Lb5 Sd4 5.La4 c6 6.Sxe5 d6 7.Sf3: **7...b5?** Antwort: **8.Sxd4** (+2,6 für dich, Häufigkeit etwa 19 %). Du tauschst zuerst den Springer und behältst den Mehrbauern.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Sc3 Sf6 4.d4 exd4 5.Sxd4 Lb4 6.Sxc6 bxc6 7.Ld3 d5 8.exd5 cxd5 9.0-0 0-0 10.Lg5 c6 11.Df3: **11...Lg4?** Antwort: **12.Lxf6 Lxf3 13.Lxd8** (+6,0 für dich, Häufigkeit etwa 16 %). Beide Damen fallen, dir bleibt eine Figur mehr.

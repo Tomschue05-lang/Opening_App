@@ -50,8 +50,8 @@ text: Orthodox: ...Sd5 bietet den Läufertausch an. Nach den Abtauschen befreist
 Stockfish gibt Weiß rund +0,3, Schwarz verliert in Meisterpartien nur 33 %, die Hälfte endet remis. Solide heißt hier nicht passiv: Spiel rechtzeitig ...c5, sonst fehlt dir der Raum.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.d4 d5 2.c4 e6 3.Sc3 Sf6 4.Lg5 Le7 5.e3 0-0: **6.e4?** Antwort: **6...Sxe4 7.Lxe7 Dxe7 8.Sf3 c5** (+2,3 für dich).
-- Nach 1.d4 d5 2.c4 e6 3.Sc3 Sf6 4.Lg5 Le7 5.e3 0-0 6.Sf3 h6: **7.Ld3?** Antwort: **7...hxg5 8.g4 dxc4 9.Lxc4 Sh7** (+3,7 für dich).
-- Nach 1.d4 d5 2.c4 e6 3.Sc3 Sf6 4.Sf3 Le7 5.Lf4 0-0 6.e3 Sbd7 7.c5 Sh5: **8.Lc4?** Antwort: **8...Sxf4 9.exf4 dxc4 10.Dc2 Sf6** (+6,9 für dich).
+- Nach 1.d4 d5 2.c4 e6 3.Sc3 Sf6 4.Lg5 Sbd7 5.e3 c6 6.Sf3 Da5 7.Sd2 Lb4 8.Dc2 0-0: **9.Ld3?** Antwort: **9...dxc4 10.Sxc4 Dxg5** (+6,3 für dich, Häufigkeit etwa 44 %). Der Bauernzug öffnet deiner Dame den Weg nach g5.
+- Nach 1.d4 d5 2.c4 e6 3.Sc3 Sf6 4.Lg5 Sbd7 5.e3 c6 6.Sf3 Da5 7.Sd2 Lb4: **8.Db3?** Antwort: **8...dxc4** (+4,9 für dich, Häufigkeit etwa 13 %). Der Bauer greift die Dame an und öffnet den Weg nach g5.
+- Nach 1.d4 d5 2.c4 e6 3.Sc3 Sf6 4.Lg5 Le7 5.e3 0-0 6.Sf3 h6 7.Lh4 b6 8.cxd5 Sxd5 9.Lxe7 Dxe7 10.Sxd5 exd5 11.Tc1 Le6: **12.Lb5?** Antwort: **12...Db4+ 13.Dd2 Dxb5** (+6,3 für dich, Häufigkeit etwa 10 %). Doppelangriff auf König und Läufer.

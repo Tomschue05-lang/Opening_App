@@ -52,8 +52,9 @@ text: 4...Sd7 ist ein Fehler: Lxf7+, Sg5+ und Se6 fangen die Dame.
 Stockfish gibt dir rund +0,7. Praktisch zählt der Plan mit Le3, Dd2, Lh6 und h4. Ohne Angriff kontert Schwarz deine Mitte mit ...c5 oder ...e5.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 d6 2.d4 e5 3.dxe5: **3...Se7?** Antwort: **4.exd6 Sg6 5.dxc7 Dxc7 6.Sc3** (+2,9 für dich).
-- Nach 1.e4 d6 2.d4 Sd7 3.Sc3: **3...f5?** Antwort: **4.exf5 Sdf6 5.Ld3 e6 6.fxe6** (+3,9 für dich).
-- Nach 1.e4 d6 2.d4 e6 3.Sc3 c6 4.Sf3: **4...e5?** Antwort: **5.dxe5 Le6 6.Lf4 dxe5 7.Dxd8+** (+3,6 für dich).
+- Nach 1.e4 d6 2.d4 Sf6 3.Sc3 g6 4.f4 Lg7 5.Sf3 c5 6.Lb5+ Ld7 7.e5: **7...dxe5?** Antwort: **8.dxe5 Sg4 9.h3** (+2,6 für dich, Häufigkeit etwa 56 %). Der Springer muss an den Rand.
+- Nach 1.e4 d6 2.d4 Sd7 3.Sc3 e5 4.f4 Sgf6 5.Sf3 exd4 6.Dxd4 d5 7.Sxd5 Lc5 8.Sxf6+: **8...Sxf6?** Antwort: **9.Dxc5** (+7,3 für dich, Häufigkeit etwa 19 %). Der Läufer c5 hatte nur den Springer d7 als Deckung.
+- Nach 1.e4 g6 2.d4 Lg7 3.Sf3 d6 4.Lc4: **4...Lg4?** Antwort: **5.Lxf7+ Kxf7 6.Sg5+ Ke8 7.Dxg4** (+3,8 für dich, Häufigkeit etwa 15 %). Das Abzugsmotiv gewinnt den Läufer g4 zurück.
+- Nach 1.e4 d6 2.d4 Sf6 3.Sc3 g6 4.Le3 Lg7 5.Dd2 0-0 6.0-0-0: **6...e5?** Antwort: **7.dxe5** (+3,7 für dich, Häufigkeit etwa 13 %). Auf 7...dxe5 gewinnt 8.Dxd8 Txd8 9.Txd8+ den Turm.

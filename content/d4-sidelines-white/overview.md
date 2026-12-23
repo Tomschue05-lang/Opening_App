@@ -46,8 +46,7 @@ text: Du greifst am Damenflügel an. Schwarz zieht den Sf6 weg und spielt dann .
 Gegen seltene Züge zeigt Stockfish meist +0,5 bis +1 für dich. Du musst dafür nichts auswendig wissen: Mitte besetzen, entwickeln, rochieren.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.d4 Sc6 2.c4 e5 3.d5: **3...Sge7?** Antwort: **4.dxc6 bxc6 5.e4 f5 6.Sc3** (+5,6 für dich).
-- Nach 1.d4 c6 2.c4 d5 3.Sc3: **3...c5?** Antwort: **4.cxd5 cxd4 5.Dxd4 e6 6.e4** (+2,8 für dich).
-- Nach 1.d4 Sc6 2.c4 d5 3.Sc3: **3...Sh6?** Antwort: **4.cxd5 Sb8 5.e4 c6 6.dxc6** (+5,6 für dich).
+- Nach 1.d4 Sc6 2.c4 d5 3.Sc3 dxc4 4.d5 Se5 5.f4 Sg6 6.e4 e6 7.Lxc4: **7...Lb4?** Antwort: **8.Da4+ c6 9.Dxb4** (+6,4 für dich, Häufigkeit etwa 23 %). Doppelangriff auf König und Läufer.
+- Nach 1.d4 c6 2.c4 d5 3.Sc3 Sf6 4.Sf3 Lf5 5.cxd5 cxd5 6.Db3: **6...b6?** Antwort: **7.e4 dxe4 8.Se5** (+3,5 für dich, Häufigkeit etwa 36 %). Es drohen Lb5+ und Dxf7#.

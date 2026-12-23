@@ -55,8 +55,7 @@ text: Tennison-Gambit: ...f5 jagt den Springer, du hast die Mitte.
 Stockfish gibt Weiß nur +0,2. Weiß droht früh nichts, will dich aber in eine fremde Struktur lenken. Mit ...d5 und einem festen Aufbau bleibst du auf bekanntem Boden.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.Sf3 d5 2.b3 Sf6: **3.e4?** Antwort: **3...dxe4 4.Sg1 e5 5.h3 Lc5** (+3,7 für dich).
-- Nach 1.Sf3 d5 2.e4 dxe4: **3.La6?** Antwort: **3...exf3 4.Lf1 fxg2 5.Lxg2 Sf6** (+8,9 für dich).
-- Nach 1.Sf3 d5 2.e4 dxe4 3.Sg5 e5: **4.Lb5+?** Antwort: **4...c6 5.Sxf7 Kxf7 6.Lc4+ Le6** (+5,2 für dich).
+- Nach 1.Sf3 d5 2.d3 Sf6 3.g3 c5 4.c4 g6 5.Da4+ Ld7 6.Db3 dxc4: **7.Dxb7?** Antwort: **7...Lc6 8.Dxa8 Lxa8** (+7,9 für dich, Häufigkeit etwa 31 %). Die Dame findet keinen guten Ausweg.
+- Nach 1.Sf3 d5 2.e4 dxe4 3.Sg5 e5 4.Sxe4 f5 5.Sg3 Le6: **6.Dh5+?** Antwort: **6...g6** (+2,6 für dich, Häufigkeit etwa 10 %). Die Dame verliert Zeit und du entwickelst mit Tempo.

@@ -53,8 +53,9 @@ text: Englischer Angriff: Weiß rochiert lang und stürmt mit g4. Dein Ziel ist 
 Stockfish gibt Weiß rund +0,3. Du spielst dafür auf Gewinn, denn die Stellung ist nicht symmetrisch. Unter 1800 Elo triffst du öfter auf Nebenwege als auf Offenes Sizilianisch.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 c5 2.d4 cxd4: **3.Lb5?** Antwort: **3...Da5+ 4.c3 Dxb5 5.cxd4 d5** (+5,7 für dich).
-- Nach 1.e4 c5 2.Sf3 Sc6 3.c3 d5: **4.La6?** Antwort: **4...dxe4 5.Sg5 bxa6 6.Sxe4 e6** (+6,9 für dich).
-- Nach 1.e4 c5 2.Sf3 d6 3.d4 cxd4: **4.c4?** Antwort: **4...e5 5.c5 Sf6 6.Sbd2 Sbd7** (+2,6 für dich).
+- Nach 1.e4 c5 2.Sc3 Sc6 3.f4 g6 4.Sf3 Lg7 5.Lb5 Sd4 6.0-0 a6: **7.La4?** Antwort: **7...b5 8.Lb3 c4** (+5,7 für dich, Häufigkeit etwa 16 %). Die Bauern fangen den Läufer.
+- Nach 1.e4 c5 2.Sf3 d6 3.d4 cxd4 4.Sxd4 Sf6 5.Sc3 g6 6.Le3 Lg7 7.f3 0-0 8.Dd2 Sc6 9.Lc4 Ld7 10.0-0-0 Tc8: **11.g4?** Antwort: **11...Sxd4** (+5,7 für dich, Häufigkeit etwa 14 %). Nach 12.Lxd4 schlägt der Turm auf c4.
+- Nach 1.e4 c5 2.Sf3 d6 3.d4 cxd4 4.Sxd4 Sf6 5.Sc3 a6 6.Lg5 e6 7.f4 Le7 8.Df3 Dc7 9.0-0-0 Sbd7 10.g4 b5: **11.e5?** Antwort: **11...Lb7** (+4,6 für dich, Häufigkeit etwa 14 %). Der Läufer greift die Dame an, dahinter steht der Turm h1.
+- Nach 1.e4 c5 2.Sf3 d6 3.Lb5+ Ld7 4.Lxd7+ Dxd7 5.c4 Sc6 6.Sc3 Sf6 7.d4 cxd4 8.Sxd4 g6 9.f3 Lg7: **10.0-0?** Antwort: **10...Sxe4** (+2,4 für dich, Häufigkeit etwa 13 %). Nach dem Abzug ist der Sd4 zweimal angegriffen.

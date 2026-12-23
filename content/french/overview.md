@@ -53,8 +53,8 @@ text: Steinitz-Variante: ...c5 gegen die Basis, später ...f6 gegen die Spitze. 
 Stockfish gibt Weiß rund +0,4, mehr als nach 1...e5. Dafür kennst du die Pläne immer: c5, Druck auf d4, später f6. Der Lc8 bleibt dein Sorgenkind.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 e6 2.Sf3 d5: **3.Sa3?** Antwort: **3...dxe4 4.Sg1 Sc6 5.d3 Sf6** (+3,0 für dich).
-- Nach 1.e4 e6 2.d4 d5: **3.f4?** Antwort: **3...dxe4 4.Sd2 f5 5.Sc4 Sf6** (+2,4 für dich).
-- Nach 1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Sc6: **5.f3?** Antwort: **5...cxd4 6.f4 dxc3 7.Sxc3 Lc5** (+2,0 für dich).
+- Nach 1.e4 e6 2.d4 d5 3.Sc3 Lb4 4.e5 c5 5.a3 Lxc3+ 6.bxc3 Se7 7.Dg4 Dc7 8.Dxg7 Tg8 9.Dxh7 cxd4: **10.cxd4?** Antwort: **10...Dc3+** (+6,3 für dich, Häufigkeit etwa 52 %). Doppelangriff auf König und Turm a1.
+- Nach 1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Sc6 5.Sf3 Db6 6.Le2 cxd4 7.cxd4 Sh6 8.Sc3 Sf5 9.Sa4 Da5+ 10.Ld2 Lb4: **11.0-0?** Antwort: **11...Lxd2 12.Sxd2 Sfxd4** (+3,7 für dich, Häufigkeit etwa 37 %). Auf 12.Dxd2 folgt 12...Dxa4.
+- Nach 1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Sc6 5.Sf3 Db6 6.Ld3 cxd4 7.cxd4 Ld7: **8.Le3?** Antwort: **8...Dxb2** (+4,1 für dich, Häufigkeit etwa 15 %). Der Läufer deckt b2 nicht mehr.

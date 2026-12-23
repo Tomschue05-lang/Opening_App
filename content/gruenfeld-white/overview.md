@@ -45,9 +45,3 @@ text: Mit Sf3 musst du ...Lg4 beachten. d5 ist dein Hebel.
 ## Praxis statt Engine
 Stockfish gibt dir rund +0,4. Deine Mitte wirkt stark, muss aber ständig gedeckt werden. Unter 1800 Elo greifen viele Gegner sie zu spät an.
 
-## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
-
-- Nach 1.d4 Sf6 2.c4 g6 3.Sc3 d5 4.cxd5: **4...Ld7?** Antwort: **5.e4 Lc8 6.Sf3 Lg7 7.Le2** (+4,3 für dich).
-- Nach 1.d4 Sf6 2.c4 g6 3.Sc3 d5 4.cxd5 Sxd5 5.e4: **5...Lg7?** Antwort: **6.exd5 0-0 7.Sf3 c6 8.Lc4** (+7,0 für dich).
-- Nach 1.d4 Sf6 2.c4 g6 3.Sc3 d5 4.cxd5 Sxd5 5.e4 Sxc3 6.bxc3 c5 7.Sf3: **7...f6?** Antwort: **8.Tb1 Sc6 9.d5 Sa5 10.e5** (+2,4 für dich).

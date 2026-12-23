@@ -50,8 +50,8 @@ text: Die Hauptfalle: Nach 8.Dxc3 setzt ...Dc1 matt.
 Die Engine sieht Weiß um mehr als einen Bauern vorn. In schnellen Partien fallen auf 500 bis 1800 Elo trotzdem viele auf 4.Lf4 Db4+ herein. Für lange Partien nimm lieber 1...d5 oder 1...Sf6.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.d4 e5 2.Sf3 e4: **3.Lg5?** Antwort: **3...f6 4.Lf4 exf3 5.e4 Sc6** (+4,0 für dich).
-- Nach 1.d4 e5 2.e4 exd4 3.c3 d5: **4.c4?** Antwort: **4...dxe4 5.Sd2 Sf6 6.Se2 Sc6** (+6,5 für dich).
-- Nach 1.d4 e5 2.e4 exd4 3.Dxd4 Sc6: **4.Sh3?** Antwort: **4...Sxd4 5.Ld3 d5 6.Lg5 f6** (+10,3 für dich).
+- Nach 1.d4 e5 2.dxe5 Sc6 3.Sf3 De7 4.Dd5 f6 5.exf6 Sxf6 6.Db3 d5 7.Lg5 Ld7 8.Sc3 Sa5: **9.Sxd5?** Antwort: **9...Sxb3** (+7,1 für dich, Häufigkeit etwa 34 %). Die Dame auf b3 war angegriffen.
+- Nach 1.d4 e5 2.dxe5 Sc6 3.Sf3 De7 4.Lf4 Db4+: **5.Dd2?** Antwort: **5...Dxb2 6.c3 Dxa1** (+6,1 für dich, Häufigkeit etwa 18 %). Der Turm auf a1 fällt.
+- Nach 1.d4 e5 2.dxe5 Sc6 3.Sf3 De7 4.Dd5 f6: **5.Lf4?** Antwort: **5...Db4+** (+4,6 für dich, Häufigkeit etwa 10 %). Doppelangriff auf b2 und f4.

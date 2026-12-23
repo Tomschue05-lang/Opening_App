@@ -39,8 +39,9 @@ Mit dem Raum am Damenflügel und der Diagonale entstehen Chancen gegen Schwäche
 Stockfish gibt dir nur rund +0,2, weniger als 1.e4. Dafür kennen viele Gegner die Pläne nicht, und du bestimmst die Struktur. Schnelle Siege sind selten.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.c4 c6 2.e4 d5 3.exd5: **3...f6?** Antwort: **4.Sc3 e6 5.dxe6 Sa6 6.d4** (+2,8 für dich).
-- Nach 1.c4 d5 2.cxd5 Dxd5 3.Sc3: **3...Sh6?** Antwort: **4.Sxd5 Kd7 5.e4 Sg8 6.e5** (+10,2 für dich).
-- Nach 1.c4 e6 2.Sc3 d5 3.cxd5: **3...Lb4?** Antwort: **4.Da4+ c6 5.Dxb4 cxd5 6.d4** (+7,8 für dich).
+- Nach 1.c4 Sf6 2.Sc3 e6 3.Sf3 Lb4 4.Dc2 0-0 5.a3: **5...La5?** Antwort: **6.b4 Lb6 7.c5** (+5,3 für dich, Häufigkeit etwa 11 %). Der Läufer wird von den Bauern gefangen.
+- Nach 1.c4 c6 2.e4 d5 3.exd5 cxd5 4.cxd5 Dxd5 5.Sc3 Dd8 6.d4 Sf6 7.Sf3: **7...Sc6?** Antwort: **8.d5** (+1,9 für dich, Häufigkeit etwa 19 %). Der Springer muss zurück oder an den Rand.
+- Nach 1.c4 Sf6 2.Sc3 g6 3.g3 Lg7 4.Lg2 0-0 5.e4 d6 6.Sge2 c5 7.0-0 Sc6 8.d3 a6 9.h3: **9...b5?** Antwort: **10.e5 dxe5 11.Lxc6** (+2,7 für dich, Häufigkeit etwa 13 %). Der Bauer öffnet deinen Lg2 gegen den Sc6.
+- Nach 1.c4 e5 2.Sc3 Sf6 3.Sf3 Sc6 4.e3 Lb4 5.Dc2 Lxc3 6.Dxc3: **6...d5?** Antwort: **7.Sxe5** (+1,9 für dich, Häufigkeit etwa 10 %). Auf 7...Sxe5 folgt 8.Dxe5+, du hast einen Bauern mehr.

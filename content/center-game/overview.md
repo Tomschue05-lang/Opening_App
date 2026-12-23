@@ -44,8 +44,7 @@ text: Typische Stellung: lange Rochade, Turm auf der d-Linie, Bauernsturm am Kö
 Die Engine sieht Schwarz minimal vorn (rund -0,2), weil deine Dame Zeit verliert. Auf 500 bis 1800 Elo ist dein Angriff nach der langen Rochade trotzdem schwer zu verteidigen.
 
 ## Fallen zum Bestrafen
-Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 e5 2.d4: **2...Sh6?** Antwort: **3.dxe5 Sc6 4.Sc3 Sxe5 5.Lxh6** (+2,0 für dich).
-- Nach 1.e4 e5 2.d4 exd4 3.Dxd4: **3...Le7?** Antwort: **4.Dxg7 Lf6 5.Dg3 Sc6 6.Sc3** (+3,0 für dich).
-- Nach 1.e4 e5 2.d4 exd4 3.Dxd4 d5 4.exd5: **4...Ld7?** Antwort: **5.Sc3 Sf6 6.Lf4 Ld6 7.0-0-0** (+3,0 für dich).
+- Nach 1.e4 e5 2.d4 exd4 3.Dxd4 d5 4.exd5 Sf6 5.Lb5+ c6 6.dxc6: **6...Dxd4?** Antwort: **7.cxb7+ Kd8 8.bxa8=D** (+7,3 für dich, Häufigkeit etwa 50 %). Der Bauer wandelt mit Turmgewinn um.
+- Nach 1.e4 e5 2.d4 exd4 3.Dxd4 Sc6 4.De3 De7 5.Sc3 Sf6 6.Ld2: **6...Sb4?** Antwort: **7.0-0-0** (+2,1 für dich, Häufigkeit etwa 13 %). Die Rochade deckt c2, der Springer steht im Leeren.
