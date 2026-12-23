@@ -44,7 +44,7 @@ intro = "Weiß baut mit Le3 und Dd2 auf, du tauschst auf f3 seinen Springer."
 [variations.summary]
 why = "Druck auf d4 und die kaputten weißen Bauern entschädigen dich für b7."
 my_ideas = ["...cxd4 öffnet die c-Linie [%cal Gc5d4]", "...0-0 bringt den König in Sicherheit [%cal Ge8g8]"]
-opponent_ideas = ["Lc4 zielt auf f7 [%cal Rf1c4]", "d5 vertreibt den Sc6 [%cal Rd4d5]"]
+opponent_ideas = ["Lc4 zielt auf f7 [%cal Rf1c4]", "Lg2 entwickelt den Läufer [%cal Rf1g2]"]
 continuation = "13.Lc4 0-0 14.0-0 cxd4: Ein Bauer weniger, dafür viel Druck."
 
 [[variations]]
@@ -56,7 +56,7 @@ intro = "Der klassische Abtausch: Weiß entwickelt schnell, du greifst d4 an."
 [variations.summary]
 why = "Druck auf d4 aus drei Richtungen macht das große Zentrum zur Schwäche."
 my_ideas = ["...cxd4 öffnet die Linie [%cal Gc5d4]", "...Sc4 setzt den Läufer unter Druck [%cal Ga5c4]"]
-opponent_ideas = ["Lh6 tauscht deinen Läufer [%cal Re3h6]", "d5 greift den Le6 an [%cal Rd4d5]"]
+opponent_ideas = ["dxc5 öffnet die d-Linie [%cal Rd4c5]", "d5 greift den Le6 an [%cal Rd4d5]"]
 continuation = "13.d5 Ld7: Weiß steht besser, du greifst das Zentrum an."
 
 [[variations]]
@@ -92,7 +92,7 @@ intro = "Die Smyslow-Variante: Du fesselst früh den Sf3."
 [variations.summary]
 why = "...Sfd7 und ...c5 greifen das weiße Zentrum direkt an."
 my_ideas = ["...cxd4 greift das Zentrum an [%cal Gc5d4]", "...Sc6 erhöht den Druck auf d4 [%cal Gb8c6]"]
-opponent_ideas = ["Le2 entwickelt den Läufer [%cal Rf1e2]", "d5 weicht dem Druck aus [%cal Rd4d5]"]
+opponent_ideas = ["Dxb7 schlägt den Bauern b7 [%cal Rb3b7]", "d5 weicht dem Druck aus [%cal Rd4d5]"]
 continuation = "10.Td1 Sc6: Du greifst d4 mit Läufer, Springer und c-Bauer an."
 
 [[variations]]

@@ -74,7 +74,7 @@ intro = "Weiß greift mit 3.e5 an, bevor Sc3 kommt: Tausche und nutze den Dament
 [variations.summary]
 why = "3.e5 ist verfrüht: Nach dem Damentausch fällt e5."
 my_ideas = ["Bauer mehr: ...Sc6 und ...0-0-0 [%cal Gb8c6,Ge8c8]", "Ke1 darf nicht mehr rochieren [%csl Ge1]"]
-opponent_ideas = ["Schnell entwickeln: Sf3, Ld3, Le3 [%cal Rg1f3,Rf1d3,Rc1e3]", "f4-f5 vertreibt den Sg6 [%cal Rf4f5]"]
+opponent_ideas = ["Schnell entwickeln: Sf3, Ld3, Le3 [%cal Rg1f3,Rf1d3,Rc1e3]", "Sb5 greift den Bauern a7 an [%cal Rc3b5]"]
 continuation = "9.Sd5 Kd8: Du hast einen gesunden Bauern mehr."
 
 [[variations]]
@@ -110,7 +110,7 @@ intro = "Gegen 6.Ld3 bereitet der Springer ...c5 vor, dann spielst du am Damenfl
 [variations.summary]
 why = "...Sa6 stützt ...c5, danach kommt ...b5 am Damenflügel."
 my_ideas = ["...b5 sucht Spiel am Damenflügel [%cal Gb7b5]", "...e6 greift d5 an [%cal Ge7e6]", "Lg7 auf der langen Diagonale [%cal Gg7b2]"]
-opponent_ideas = ["e5 greift den Sf6 an [%cal Re4e5]", "a4-a5 blockiert den Damenflügel [%cal Ra4a5]"]
+opponent_ideas = ["f5 greift den Bauern g6 an [%cal Rf4f5]", "a4-a5 blockiert den Damenflügel [%cal Ra4a5]"]
 continuation = "11.a5 Sb5: Weiß hat mehr Raum und steht besser, du suchst Spiel am Damenflügel."
 
 [[variations]]
@@ -282,7 +282,7 @@ title = "6.f3 Sbd7 und der Bauernsturm"
 intro = "Weiß spielt den Sämisch-Aufbau mit f3: Bleib flexibel und kontere den Bauernsturm."
 [variations.summary]
 why = "Gegen f3 und g4 helfen Gegenstöße: ...b4 und ...h5 bremsen Weiß."
-my_ideas = ["...Sc4 greift Dame und Läufer an [%cal Gb6c4]", "...a5-a4 am Damenflügel [%cal Ga7a5]", "König bleibt in der Mitte [%csl Ge8]"]
+my_ideas = ["...hxg4 öffnet die h-Linie [%cal Gh5g4]", "...a5-a4 am Damenflügel [%cal Ga7a5]", "König bleibt in der Mitte [%csl Ge8]"]
 opponent_ideas = ["g5 vertreibt den Sf6 [%cal Rg4g5]", "Sf2 holt den Springer zurück [%cal Rd1f2]"]
 continuation = "10.g5 Sfd7: Weiß hat mehr Raum, du bekommst Gegenspiel mit ...Sc4 und ...a5."
 
@@ -294,7 +294,7 @@ title = "6.Lh6 b4! sofort"
 intro = "Weiß spielt 6.Lh6, bevor dein Läufer auf g7 steht: Finde den schnellen Gegenschlag."
 [variations.summary]
 why = "Lh6 kostet Zeit: ...b4 vertreibt den Sc3, und e4 fällt."
-my_ideas = ["Mehrbauer: ...Lg7 oder ...Lxh6 [%cal Gf8g7,Gf8h6]", "b4 hält den Sd1 passiv [%csl Gb4]"]
+my_ideas = ["...Sd5 greift die Df4 an [%cal Gf6d5]", "b4 hält den Sd1 passiv [%csl Gb4]"]
 opponent_ideas = ["Ld3 und 0-0: Entwicklungsvorsprung [%cal Rf1d3]", "Te1 gegen e7 [%csl Re7]"]
 continuation = "10.Le2 c5: Du hast einen gesunden Bauern mehr."
 
@@ -345,7 +345,7 @@ intro = "Weiß spielt f3 vor Dd2: Bleib flexibel und halte den Königsflügel di
 [variations.summary]
 why = "...h5 stoppt den weißen Königsangriff, ...b5 bringt Raum."
 my_ideas = ["...a5 nimmt Raum am Damenflügel [%cal Ga7a5]", "...e5 im richtigen Moment [%cal Ge7e5]"]
-opponent_ideas = ["g4 umgeht ...h5 [%cal Rg2g4]", "Lange Rochade und Sge2 [%cal Re1c1,Rg1e2]"]
+opponent_ideas = ["Ld3 deckt den Bauern e4 [%cal Rf1d3]", "Lange Rochade und Sge2 [%cal Re1c1,Rg1e2]"]
 continuation = "9.Sh3 a5: Der weiße Angriff stockt, ungefähr ausgeglichen."
 
 [[variations]]
@@ -526,7 +526,7 @@ title = "Topalow mit Schwarz: Eröffnung"
 intro = "Spiele Topalows Züge gegen Kasparow nach: genau dein Plan gegen den 150-Angriff."
 [variations.summary]
 why = "Gegen den 150-Angriff: ...c6, ...b5 und lange Rochade."
-my_ideas = ["...Kb8 und ...d5 gegen e4 [%cal Gc8b8,Gd6d5]", "Springer nach c4 [%cal Gb6c4]"]
+my_ideas = ["...Kb8 und ...d5 gegen e4 [%cal Gc8b8,Gd6d5]", "...d5 greift den Bauern e4 an [%cal Gd6d5]"]
 opponent_ideas = ["g3 bereitet Lh3 vor [%cal Rg2g3]", "Opfer auf d4 oder b5 [%csl Rd4,Rb5]"]
 continuation = "17.Dh4 Kb8 18.Df2 The8: Ungefähr ausgeglichen, danach wird es scharf."
 

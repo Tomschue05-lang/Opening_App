@@ -42,8 +42,8 @@ title = "3...d5 4.e3"
 intro = "Ruhig mit e3, Ld3 und Sbd2 gegen den vorgeschobenen Springer."
 [variations.summary]
 why = "Du tauschst den starken Se4 und stehst gesund."
-my_ideas = ["Sxe4 tauscht den starken Springer [%cal Gd2e4]", "c3 stützt den Bauern d4 [%cal Gc2c3]"]
-opponent_ideas = ["...Sxd2 tauscht die Springer [%cal Re4d2]", "...Sb4 greift deinen Ld3 an [%cal Rc6b4]"]
+my_ideas = ["Se5 greift den Bauern f7 an [%cal Gf3e5]", "c3 stützt den Bauern d4 [%cal Gc2c3]"]
+opponent_ideas = ["...Sxd2 tauscht die Springer [%cal Re4d2]", "...Tc8 stellt den Turm hinter den c-Bauern [%cal Ra8c8]"]
 continuation = "8...Tc8 9.Tc1 c4 10.Lxe4 dxe4 11.Se5: ausgeglichen."
 
 [[variations]]
@@ -127,7 +127,7 @@ intro = "Du tauschst den Läufer gegen den Springer und stößt mit d5 vor."
 [variations.summary]
 why = "Schwarz hat Doppelbauern, du hast mehr Raum."
 my_ideas = ["Sxe5 tauscht den Springer [%cal Gf3e5]", "Lb5+ entwickelt mit Schach [%cal Gf1b5]"]
-opponent_ideas = ["...Sc4 greift den Bauern b2 an [%cal Re5c4]", "...f5 greift den Bauern e4 an [%cal Rf6f5]"]
+opponent_ideas = ["...Sxf3+ tauscht den Sf3 [%cal Re5f3]", "...f5 greift den Bauern e4 an [%cal Rf6f5]"]
 continuation = "9.Sxe5 fxe5: Du stehst etwas besser."
 
 [[variations]]
@@ -139,7 +139,7 @@ intro = "Schwarz baut ein Fianchetto, du verdoppelst die Bauern."
 [variations.summary]
 why = "Deine Bauern stehen fest, Schwarz hat Doppelbauern."
 my_ideas = ["Sbd2 entwickelt den letzten Springer [%cal Gb1d2]", "Dc2 stützt den Ld3 [%cal Gd1c2]"]
-opponent_ideas = ["...Sd7 entwickelt den Springer [%cal Rb8d7]", "...Lf5 bietet den Läufertausch an [%cal Rc8f5]"]
+opponent_ideas = ["...Sd7 entwickelt den Springer [%cal Rb8d7]", "...De7 greift den Bauern e3 an [%cal Rd8e7]"]
 continuation = "8...Te8 9.Dc2: ausgeglichen."
 
 [[variations]]

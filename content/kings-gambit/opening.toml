@@ -42,7 +42,7 @@ title = "Kieseritzky 5...d6"
 intro = "Schwarz vertreibt den Springer mit ...d6. Du holst dir g4."
 [variations.summary]
 why = "Großes Zentrum, der Bauer f4 fällt bald."
-my_ideas = ["Lxf4 holt den Bauern [%cal Gc1f4]", "Sc3 entwickelt den Springer [%cal Gb1c3]"]
+my_ideas = ["Ld2 entwickelt den Läufer [%cal Gc1d2]", "Sc3 entwickelt den Springer [%cal Gb1c3]"]
 opponent_ideas = ["...Sc6 gegen d4 [%cal Rb8c6]", "...De7 gegen e4 [%cal Rd8e7]"]
 continuation = "9...Sc6 10.Sc3 Sf6: Du stehst besser."
 
@@ -67,7 +67,7 @@ intro = "Schwarz greift e4 an. Du vertreibst den Springer und rochierst lang."
 quiz = "Wie vertreibst du den Springer am Rand? [%cal Gg2g4]"
 [variations.summary]
 why = "Der Sh5 steht am Rand, du holst f4 zurück und greifst mit g4 an."
-my_ideas = ["g4 jagt den Sh5 [%cal Gg2g4]", "Sb5 greift den Bauern c7 an [%cal Gc3b5]"]
+my_ideas = ["Db5 greift den Bauern d5 an [%cal Ge2b5]", "Sb5 greift den Bauern c7 an [%cal Gc3b5]"]
 opponent_ideas = ["...Lg4 fesselt [%cal Rc8g4]", "...g5 hält f4 [%cal Rg7g5]"]
 continuation = "9...Le6 10.Df2 Dd7 11.g3: ausgeglichen."
 
@@ -91,7 +91,7 @@ title = "3...Le7: Lc4 und e5"
 intro = "Schwarz will ...Lh4+. Du entwickelst schnell mit Lc4 und e5."
 [variations.summary]
 why = "Nach e5 und d4 hast du ein freies Spiel und holst f4 zurück."
-my_ideas = ["Lxf4 holt den Bauern [%cal Gc1f4]", "Sb5 gegen den Ld6 [%cal Gc3b5]"]
+my_ideas = ["h3 greift den Sg4 an [%cal Gh2h3]", "Sb5 gegen den Ld6 [%cal Gc3b5]"]
 opponent_ideas = ["...0-0 bringt den König in Sicherheit [%cal Re8g8]", "...Se3 gabelt [%cal Rg4e3]"]
 continuation = "9...0-0 10.Sb5: Weiß steht aktiv."
 
@@ -127,7 +127,7 @@ title = "Falkbeer 2...d5 3...e4"
 intro = "Schwarz setzt einen Keil auf e4. Du greifst ihn mit d3 an."
 [variations.summary]
 why = "Der Keil ist weg, du hast einen Bauern mehr."
-my_ideas = ["0-0-0 auf der d-Linie [%cal Ge1c1]", "Sxe4 tauscht den Se4 [%cal Gc3e4]"]
+my_ideas = ["Lxc5 tauscht den Lc5 [%cal Ge3c5]", "Sxe4 tauscht den Se4 [%cal Gc3e4]"]
 opponent_ideas = ["...Sxc3 tauscht den Sc3 [%cal Re4c3]", "...Sd7 entwickelt den Springer [%cal Rb8d7]"]
 continuation = "9...Lxe3 10.Dxe3 Sxc3: Weiß hat einen Bauern mehr."
 
@@ -152,7 +152,7 @@ intro = "Schwarz entwickelt erst. Du jagst den Springer mit d4 und d5."
 [variations.summary]
 why = "Nach dem Abtausch hast du Entwicklung, Schwarz eine schwache Struktur."
 my_ideas = ["Lxf4 schlägt den Bauern f4 [%cal Gc1f4]", "cxd7+ holt noch einen Bauern [%cal Gc6d7]", "gxh4 gewinnt die Dame, wenn sie bleibt [%cal Gg3h4]"]
-opponent_ideas = ["...fxg3 öffnet [%cal Rf4g3]", "...Dg5 gegen c1 [%cal Rh4g5]"]
+opponent_ideas = ["...fxg3 öffnet [%cal Rf4g3]", "...Df6 greift den Bauern b2 an [%cal Rh4f6]"]
 continuation = "8...fxg3 9.hxg3: scharf, Weiß ist voraus in der Entwicklung."
 
 [[variations]]

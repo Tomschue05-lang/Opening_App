@@ -71,8 +71,8 @@ title = "3...Dd6 5...c6 gegen Se5"
 intro = "Mit ...c6 stützt du d5 und tauschst den weißen Springer ab."
 [variations.summary]
 why = "Weiß jagt die Dame, dafür steht deine Struktur fest."
-my_ideas = ["...Sd5 greift Lf4 an [%cal Gf6d5]", "...Ld6 tauscht den Lf4 [%cal Gf8d6]", "...c5 greift das Zentrum an [%cal Gc6c5]"]
-opponent_ideas = ["Lf4 zielt auf b8 [%cal Rf4b8]"]
+my_ideas = ["...Sd5 greift Lf4 an [%cal Gf6d5]", "...Ld6 tauscht den Lf4 [%cal Gf8d6]", "...Le7 entwickelt den Läufer [%cal Gf8e7]"]
+opponent_ideas = ["Le5 deckt den Bauern d4 [%cal Rf4e5]"]
 continuation = "12.Le5 Dd8: Weiß ist etwas besser entwickelt."
 
 [[variations]]
@@ -108,7 +108,7 @@ intro = "Du fesselst den Sf3 und rochierst schnell."
 [variations.summary]
 why = "Druck auf d4 verhindert, dass Weiß sein Zentrum frei aufbaut."
 my_ideas = ["...Lxf3 nimmt d4 den Verteidiger [%cal Gg4f3]", "...Lf6 drückt auf d4 [%cal Gf6d4]"]
-opponent_ideas = ["d5 öffnet das Zentrum [%cal Rd4d5]"]
+opponent_ideas = ["Se4 besetzt das Zentrum [%cal Rc3e4]"]
 continuation = "11.Se4 Le7: Weiß steht etwas besser."
 
 [[variations]]
@@ -132,7 +132,7 @@ intro = "Auf das Läuferschach blockst du mit dem Läufer und tauschst die Damen
 [variations.summary]
 why = "d3 ist dein Ziel: Weiß kann es nach c4 nicht mehr mit Bauern decken."
 my_ideas = ["...Lc5 greift f2 an [%cal Gf8c5]", "...Ld6 entwickelt den Läufer und macht dem Th8 Platz [%cal Gf8d6]"]
-opponent_ideas = ["Tb1 oder Td1 befragt den Sd3 [%cal Rf1d1]"]
+opponent_ideas = ["Tb1 bringt den Turm in Sicherheit [%cal Ra1b1]"]
 continuation = "12.Tb1 Lc5 13.Lb2 The8: Du stehst aktiver und besser."
 
 [[variations]]

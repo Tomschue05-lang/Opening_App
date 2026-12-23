@@ -59,8 +59,8 @@ title = "6.Le2: klassisch und ruhig"
 intro = "Weiß rochiert kurz. Du kontrollierst d5 und spielst auf der c-Linie."
 [variations.summary]
 why = "Du behältst das Feld d5 im Blick, und die c-Linie bringt dir Gegenspiel."
-my_ideas = ["...Dc7 deckt den Bauern d6 [%cal Gd8c7]", "...d5 befreit, wenn möglich [%cal Gd6d5]"]
-opponent_ideas = ["a5 nimmt Raum [%cal Ra4a5]", "Sd5 besetzt das Loch [%cal Rc3d5]"]
+my_ideas = ["...Dc7 deckt den Bauern d6 [%cal Gd8c7]", "...Te8 stellt den Turm hinter den e-Bauern [%cal Gf8e8]"]
+opponent_ideas = ["a5 nimmt Raum [%cal Ra4a5]", "Tfd1 drückt auf die d-Linie [%cal Rf1d1]"]
 continuation = "12.a5 Dc7 13.Tfd1: ausgeglichen."
 
 [[variations]]
@@ -119,7 +119,7 @@ title = "2.d4: Smith-Morra-Gambit"
 intro = "Weiß opfert einen Bauern. Du nimmst an und entwickelst solide."
 [variations.summary]
 why = "Ein Bauer mehr: Mit ...e6, ...e5 und Rochade hältst du ihn."
-my_ideas = ["...Le6 tauscht den Lc4 [%cal Gc8e6]", "...Sd4 springt ins Zentrum [%cal Gc6d4]"]
+my_ideas = ["...Le6 tauscht den Lc4 [%cal Gc8e6]", "...Ld7 entwickelt den Läufer [%cal Gc8d7]"]
 opponent_ideas = ["Le3 entwickelt den Läufer [%cal Rc1e3]", "Sd5 im Loch [%cal Rc3d5]"]
 continuation = "11.Le3 Le6 12.Lxe6 fxe6: Schwarz hat einen Bauern mehr."
 

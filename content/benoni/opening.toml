@@ -31,8 +31,8 @@ title = "Klassisch 7.Sf3 Lg7 8.Le2"
 intro = "Weiß rochiert und spielt Sd2-c4, du setzt auf ...Te8 und ...La6."
 [variations.summary]
 why = "Du drückst auf e4 und bereitest am Damenflügel ...b5 vor."
-my_ideas = ["...Sb5 deckt den Bauern d6 [%cal Gc7b5]", "...La6 tauscht den Sc4 [%cal Ga6c4]", "...Te8 drückt auf e4 [%cal Ge8e4]"]
-opponent_ideas = ["Sc4 zielt auf d6 [%cal Rc4d6]", "e5-Durchbruch [%cal Re4e5]"]
+my_ideas = ["...Lxc4 beseitigt den starken Springer [%cal Ga6c4]", "...b5 greift nach ...Lxc4 den Damenflügel an [%cal Ga6c4,Gb6b5]", "...Te8 drückt auf e4 [%cal Ge8e4]"]
+opponent_ideas = ["Sc4 zielt auf d6 [%cal Rc4d6]", "Lf4 greift den Bauern d6 an [%cal Rc1f4]"]
 continuation = "14.Lg5 h6: Weiß hat Raum, du hast Gegenspiel."
 
 [[variations]]
@@ -56,7 +56,7 @@ intro = "Weiß verhindert ...Lg4 und baut mit Ld3 auf, du setzt auf ...b5."
 [variations.summary]
 why = "Mit ...b5 und ...Se5 schaffst du dir Gegenspiel gegen das weiße Zentrum."
 my_ideas = ["...Tb8 und ...b5 am Damenflügel [%cal Ga8b8,Gb7b5]", "...Se5 setzt sich fest [%cal Gd7e5]", "...Te8 drückt auf e4 [%cal Ge8e4]"]
-opponent_ideas = ["e5-Durchbruch [%cal Re4e5]", "Lf4 greift den Bauern d6 an [%cal Rc1f4]"]
+opponent_ideas = ["Te1 stellt den Turm hinter den e-Bauern [%cal Rf1e1]", "Lf4 greift den Bauern d6 an [%cal Rc1f4]"]
 continuation = "12.Lf4 c4 13.Lc2 Dc7: Weiß hat mehr Raum und steht besser, du bereitest ...b5 vor."
 
 [[variations]]
@@ -67,7 +67,7 @@ title = "Taimanov-Angriff 7.f4 Lg7 8.Lb5+"
 intro = "Weiß greift mit f4 und Lb5+ an, du bleibst ruhig und zielst auf e4."
 [variations.summary]
 why = "Dein Springer auf b4 stört Weiß, und mit ...a6 und ...b5 bekommst du Gegenspiel."
-my_ideas = ["...Sb4 stört den Aufbau [%cal Gb4c2]", "Nach f5 steht ...Se5 stark [%cal Gd7e5]", "...a6 befragt den Lb5 [%cal Ga7a6]"]
+my_ideas = ["...Te8 greift den Bauern e4 an [%cal Gf8e8]", "Nach f5 steht ...Se5 stark [%cal Gd7e5]", "...a6 befragt den Lb5 [%cal Ga7a6]"]
 opponent_ideas = ["e5-Durchbruch [%cal Re4e5]", "f5 greift deinen König an [%cal Rf4f5]"]
 continuation = "12.h3 a6 13.Lc4: Weiß hat mehr Raum, du hast Gegenspiel am Damenflügel."
 
@@ -103,7 +103,7 @@ title = "Fianchetto 6.Sf3 g6 7.g3"
 intro = "Weiß fianchettiert, du spielst ...Sa6-c7 und ...b5."
 [variations.summary]
 why = "Ruhiges System, dein Gegenspiel bleibt am Damenflügel."
-my_ideas = ["...Sb5 deckt den Bauern d6 [%cal Gc7b5]", "...La6 tauscht [%cal Gc8a6]", "...Te8 stellt den Turm auf die e-Linie [%cal Gf8e8]"]
+my_ideas = ["...a6 bereitet ...b5 vor [%cal Ga7a6]", "...La6 greift den Bauern e2 an [%cal Gc8a6]", "...Te8 stellt den Turm auf die e-Linie [%cal Gf8e8]"]
 opponent_ideas = ["Lf4 greift d6 an [%cal Rf4d6]", "a5 greift den Bauern b6 an [%cal Ra4a5]"]
 continuation = "12.e4 Sg4: Dein Springer will nach e5, Weiß hat etwas mehr Raum."
 
@@ -115,7 +115,7 @@ title = "Springerrundgang 6.Sf3 g6 7.Sd2"
 intro = "Weiß hält e4 stabil mit Sd2 und Le2, du spielst am Damenflügel."
 [variations.summary]
 why = "Weiß will mit Sd2-c4 und a4 Raum, du antwortest mit ...Sc7 und ...b5."
-my_ideas = ["...Sb5 stützt den Vorstoß ...b5 [%cal Gc7b5]", "...La6 tauscht [%cal Gc8a6]", "...Te8 drückt auf e4 [%cal Gf8e8]"]
+my_ideas = ["...a6 bereitet ...b5 vor [%cal Ga7a6]", "...La6 bietet den Läufertausch an [%cal Gc8a6]", "...Te8 drückt auf e4 [%cal Gf8e8]"]
 opponent_ideas = ["Sc4 zielt auf d6 [%cal Rd2c4]", "a5 greift den Bauern b6 an [%cal Ra4a5]"]
 continuation = "12.Sc4 La6: Du greifst den Sc4 an, Weiß hat etwas mehr Raum."
 
