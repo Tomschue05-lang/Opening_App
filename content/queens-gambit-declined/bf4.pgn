@@ -1,24 +1,4 @@
 [Event "Queen's Gambit Declined: Lf4-Aufbau 5.Lf4 0-0 6.e3"]
 [Result "*"]
 
-1. d4
-1... d5 { [%hint Besetze das Zentrum mit einem Bauern.] }
-2. c4
-2... e6 { [%hint Stütze d5 und öffne den Läufer.] }
-3. Nc3
-3... Nf6 { [%hint Entwickle den Springer, er deckt d5.] }
-4. Nf3
-4... Be7 { Solide Entwicklung. [%hint Entwickle den Läufer solide.] }
-5. Bf4
-5... O-O { Rochade. [%hint Bring den König in Sicherheit.] }
-6. e3
-6... Nbd7 { Der Springer deckt e5. [%hint Entwickle den Springer, er deckt e5.] }
-7. c5
-7... Nh5 { Du tauschst den starken Läufer f4. [%hint Tausche den starken Läufer mit einem Springer.] }
-8. Bd3
-8... Nxf4 { Das Läuferpaar ist weg, Weiß' Struktur leidet. [%hint Tausche den Läufer, Weißens Struktur leidet.] }
-9. exf4
-9... b6 { Du greifst die Bauernkette an. [%hint Greif die Bauernkette an.] }
-10. b4
-10... a5 { Gegen b4 und den Bauernvorstoß. [%hint Bremse Weißens Vorstoß am Damenflügel.] }
-*
+1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und kontrolliert e4. [%hint Besetze das Zentrum mit einem Bauern.] } 2. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. } 2... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. [%hint Stütze d5 und öffne den Läufer.] } 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... Nf6 { Schwarz entwickelt den Springer nach f6. [%hint Entwickle den Springer, er deckt d5.] } 4. Nf3 { Weiß entwickelt den Springer nach f3. } 4... Be7 { Solide Entwicklung. [%hint Entwickle den Läufer solide.] } 5. Bf4 { Weiß entwickelt den Läufer nach f4. } 5... O-O { Rochade. [%hint Bring den König in Sicherheit.] } 6. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. } 6... Nbd7 { Der Springer deckt e5. [%hint Entwickle den Springer, er deckt e5.] } 7. c5 { Weiß zieht den Bauern nach c5. } 7... Nh5 { Du tauschst den starken Läufer f4. [%hint Tausche den starken Läufer mit einem Springer.] } 8. Bd3 { Weiß entwickelt den Läufer nach d3. } 8... Nxf4 { Das Läuferpaar ist weg, Weiß' Struktur leidet. [%hint Tausche den Läufer, Weißens Struktur leidet.] } 9. exf4 { Weiß schlägt den Springer auf f4 und gewinnt Material. } 9... b6 { Du greifst die Bauernkette an. [%hint Greif die Bauernkette an.] } 10. b4 { Weiß zieht den Bauern nach b4. } 10... a5 { Gegen b4 und den Bauernvorstoß. [%hint Bremse Weißens Vorstoß am Damenflügel.] } *

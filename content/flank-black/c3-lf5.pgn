@@ -1,13 +1,4 @@
 [Event "Flank Openings: 1.c3 d5: Läufer f5 und Abtausch"]
 [Result "*"]
 
-1. c3 d5 { Du nimmst den Platz, den Weiß dir schenkt. [%cal Gd5e4] [%hint Besetze die Mitte.] }
-2. d4 Nf6 { Der Springer kontrolliert e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
-3. Nf3 Bf5 { Der Läufer kommt heraus, bevor ...e6 ihn einsperrt. [%cal Gf5b1] [%hint Bring den Damenläufer vor die Bauernkette.] }
-( 3... e6 )
-4. Bg5 e6 { Du schließt die Bauernkette und öffnest den Lf8. [%cal Gf8d6] [%hint Festige d5 und befreie den Königsläufer.] }
-5. Nh4 Bxb1 { Du tauschst den Läufer, bevor Sxf5 ihn holt. [%cal Rh4f5] [%hint Der Springer droht deinem Läufer, tausch ihn.] }
-6. Rxb1 Nbd7 { Der Springer stützt den Sf6. [%cal Gd7f6] [%hint Entwickle so, dass du zurückschlagen kannst.] }
-7. e3 h6 { Du fragst den Lg5, wohin er will. [%cal Gh6g5] [%hint Zwing den Läufer zur Entscheidung.] }
-8. Bxf6 Nxf6 { Du schlägst zurück, dein Springer bleibt aktiv. [%cal Gf6e4] [%hint Nimm den Läufer mit dem Springer.] }
-*
+1. c3 { Weiß zieht den Bauern nach c3 und kontrolliert d4. } 1... d5 { Du nimmst den Platz, den Weiß dir schenkt. [%cal Gd5e4] [%hint Besetze die Mitte.] } 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 2... Nf6 { Der Springer kontrolliert e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] } 3. Nf3 { Weiß entwickelt den Springer nach f3. } 3... Bf5 { Der Läufer kommt heraus, bevor ...e6 ihn einsperrt. [%cal Gf5b1] [%hint Bring den Damenläufer vor die Bauernkette.] } ( 3... e6 ) 4. Bg5 { Weiß entwickelt den Läufer nach g5. } 4... e6 { Du schließt die Bauernkette und öffnest den Lf8. [%cal Gf8d6] [%hint Festige d5 und befreie den Königsläufer.] } 5. Nh4 { Weiß zieht den Springer nach h4. Droht: Sxf5. } 5... Bxb1 { Du tauschst den Läufer, bevor Sxf5 ihn holt. [%cal Rh4f5] [%hint Der Springer droht deinem Läufer, tausch ihn.] } 6. Rxb1 { Weiß schlägt den Läufer auf b1 und gewinnt Material. } 6... Nbd7 { Der Springer stützt den Sf6. [%cal Gd7f6] [%hint Entwickle so, dass du zurückschlagen kannst.] } 7. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. } 7... h6 { Du fragst den Lg5, wohin er will. [%cal Gh6g5] [%hint Zwing den Läufer zur Entscheidung.] } 8. Bxf6 { Weiß schlägt den Springer auf f6 und tauscht ab. Droht: Lxd8. } 8... Nxf6 { Du schlägst zurück, dein Springer bleibt aktiv. [%cal Gf6e4] [%hint Nimm den Läufer mit dem Springer.] } *

@@ -1,13 +1,4 @@
 [Event "Ponziani: Jaenisch 4.d4 exd4 5.e5"]
 [Result "*"]
 
-1. e4 { [%hint Besetze das Zentrum mit dem Königsbauern.] }
-1... e5 2. Nf3 { [%cal Gf3e5] [%hint Greif e5 an und entwickle.] }
-2... Nc6 3. c3 { Bereitet d4 vor. [%cal Gc3d4] [%hint Bereite d4 vor.] }
-3... Nf6 4. d4 { [%cal Gd4e5] [%hint Greif das Zentrum an.] }
-4... exd4 5. e5 { Vertreibt den Springer. [%cal Ge5f6] [%hint Vertreib den Springer.] }
-5... Nd5 6. cxd4 { Der Bauer baut das Zentrum auf. [%cal Gc3d4] [%hint Bau das Zentrum mit einem Bauern auf.] }
-6... Bb4+ 7. Bd2 { Läufer statt Springer: Der Sb1 bleibt flexibel. [%cal Gc1d2] [%hint Beantworte das Schach, der Springer bleibt flexibel.] }
-7... Bxd2+ 8. Nbxd2 { Der Springer geht nach b3 oder c4. [%cal Gb1d2] [%hint Schlag mit dem Springer zurück.] }
-8... O-O 9. Qb3 { Druck auf d5 und b7. [%cal Gb3d5,Gb3b7] [%hint Setz d5 und b7 unter Druck.] }
-9... Nb6 *
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. [%hint Besetze das Zentrum mit dem Königsbauern.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. [%cal Gf3e5] [%hint Greif e5 an und entwickle.] } 2... Nc6 { Schwarz entwickelt den Springer nach c6. } 3. c3 { Bereitet d4 vor. [%cal Gc3d4] [%hint Bereite d4 vor.] } 3... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: Sxe4. } 4. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. Droht: dxe5. [%cal Gd4e5] [%hint Greif das Zentrum an.] } 4... exd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. Droht: Sxe4. } 5. e5 { Vertreibt den Springer. [%cal Ge5f6] [%hint Vertreib den Springer.] } 5... Nd5 { Schwarz zieht den Springer nach d5. } 6. cxd4 { Der Bauer baut das Zentrum auf. [%cal Gc3d4] [%hint Bau das Zentrum mit einem Bauern auf.] } 6... Bb4+ { Schwarz entwickelt den Läufer nach b4 und gibt Schach. } 7. Bd2 { Läufer statt Springer: Der Sb1 bleibt flexibel. [%cal Gc1d2] [%hint Beantworte das Schach, der Springer bleibt flexibel.] } 7... Bxd2+ { Schwarz schlägt den Läufer auf d2 und gibt Schach. } 8. Nbxd2 { Der Springer geht nach b3 oder c4. [%cal Gb1d2] [%hint Schlag mit dem Springer zurück.] } 8... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 9. Qb3 { Druck auf d5 und b7. [%cal Gb3d5,Gb3b7] [%hint Setz d5 und b7 unter Druck.] } 9... Nb6 { Schwarz zieht den Springer nach b6. } *

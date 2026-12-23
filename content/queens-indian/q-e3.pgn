@@ -1,11 +1,4 @@
 [Event "Queen's Indian Defense: 4.e3: Läufer ins Zentrum"]
 [Result "*"]
 
-1. d4 Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Bauer im Zentrum.] }
-2. c4 e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] }
-3. Nf3 b6 { Flügel-Läufer: Lb7 kontrolliert e4 und die lange Diagonale. [%cal Gc8b7,Gb7e4] [%hint Bereite den Läufer auf der langen Diagonale vor.] }
-4. e3 Bb7 { Der Läufer drückt auf die lange Diagonale. [%cal Gb7e4] [%hint Bring den Läufer auf die lange Diagonale.] }
-5. Bd3 d5 { Zentrum besetzen. [%cal Gd7d5] [%hint Besetze das Zentrum.] }
-6. O-O Bd6 { Der Läufer zielt auf den König. [%cal Gf8d6] [%hint Richte den Läufer auf den gegnerischen König.] }
-7. Nc3 O-O { Rochiere. [%hint Bring den König in Sicherheit.] }
-*
+1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Bauer im Zentrum.] } 2. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. } 2... e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] } 3. Nf3 { Weiß entwickelt den Springer nach f3. } 3... b6 { Flügel-Läufer: Lb7 kontrolliert e4 und die lange Diagonale. [%cal Gc8b7,Gb7e4] [%hint Bereite den Läufer auf der langen Diagonale vor.] } 4. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. } 4... Bb7 { Der Läufer drückt auf die lange Diagonale. [%cal Gb7e4] [%hint Bring den Läufer auf die lange Diagonale.] } 5. Bd3 { Weiß entwickelt den Läufer nach d3. } 5... d5 { Zentrum besetzen. [%cal Gd7d5] [%hint Besetze das Zentrum.] } 6. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 6... Bd6 { Der Läufer zielt auf den König. [%cal Gf8d6] [%hint Richte den Läufer auf den gegnerischen König.] } 7. Nc3 { Weiß entwickelt den Springer nach c3. } 7... O-O { Rochiere. [%hint Bring den König in Sicherheit.] } *

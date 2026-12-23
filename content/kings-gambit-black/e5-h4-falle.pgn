@@ -1,16 +1,4 @@
 [Event "King's Gambit: 4.e5 g5 5.h4 g4 (Falle)"]
 [Result "*"]
 
-1. e4 e5 { Du hältst im Zentrum dagegen und öffnest den Lf8. [%cal Ge5d4,Ge5f4] [%hint Antworte mit dem Königsbauern spiegelbildlich.] }
-2. f4 exf4 { Du nimmst an, deine Dame hat bald h4 im Blick. [%csl Yh4] [%hint Greif beim angebotenen Bauern zu.] }
-3. Nf3 d5 { Der Gegenstoß greift e4 an und befreit den Lc8. [%cal Gd5e4] [%hint Kontere sofort in der Mitte.] }
-4. e5 { Weiß nimmt dir f6, lässt aber d5 und f4 leben. [%cal Re5f6] }
-4... g5 { Dein g-Bauer hält f4, weil Weiß d5 in Ruhe lässt. [%cal Gg5f4] [%hint Halte den eroberten Bauern mit dem Nachbarn fest.] }
-( 4... Bg4? { Nach d4 kommt Weiß ins Spiel, fast dein ganzer Vorteil verpufft. } )
-( 4... f6? { Das lockert deinen König, und dein großer Vorteil schmilzt zusammen. } )
-5. h4 { Weiß will deine Bauernkette aufbrechen, schwächt aber den König. [%cal Rh4g5] }
-5... g4 { Du weichst nach vorn aus und greifst den Sf3 an. [%cal Gg4f3] [%hint Lass den Bauern vorrücken, nicht tauschen.] }
-6. Nd4 Be7 { Der Läufer zielt auf den vorgerückten Bauern h4. [%cal Ge7h4] [%hint Greif den ungeschützten Randbauern an.] }
-7. Qe2 Bxh4+ { Zweiter Mehrbauer, und der König muss weg. [%cal Gh4e1] [%hint Kassier den Randbauern mit Schach.] }
-8. Kd1 h5 { Der h-Bauer stützt g4 und hält deine Beute fest. [%cal Gh5g4] [%hint Sichere den weit vorgerückten Bauern.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du hältst im Zentrum dagegen und öffnest den Lf8. [%cal Ge5d4,Ge5f4] [%hint Antworte mit dem Königsbauern spiegelbildlich.] } 2. f4 { Weiß zieht den Bauern nach f4 und greift den Bauern e5 an. Droht: Sc3. } 2... exf4 { Du nimmst an, deine Dame hat bald h4 im Blick. [%csl Yh4] [%hint Greif beim angebotenen Bauern zu.] } 3. Nf3 { Weiß entwickelt den Springer nach f3. Droht: Sc3. } 3... d5 { Der Gegenstoß greift e4 an und befreit den Lc8. [%cal Gd5e4] [%hint Kontere sofort in der Mitte.] } 4. e5 { Weiß nimmt dir f6, lässt aber d5 und f4 leben. [%cal Re5f6] } 4... g5 { Dein g-Bauer hält f4, weil Weiß d5 in Ruhe lässt. [%cal Gg5f4] [%hint Halte den eroberten Bauern mit dem Nachbarn fest.] } ( 4... Bg4 $2 { Nach d4 kommt Weiß ins Spiel, fast dein ganzer Vorteil verpufft. } ) ( 4... f6 $2 { Das lockert deinen König, und dein großer Vorteil schmilzt zusammen. } ) 5. h4 { Weiß will deine Bauernkette aufbrechen, schwächt aber den König. [%cal Rh4g5] } 5... g4 { Du weichst nach vorn aus und greifst den Sf3 an. [%cal Gg4f3] [%hint Lass den Bauern vorrücken, nicht tauschen.] } 6. Nd4 { Weiß zieht den Springer nach d4. Droht: d3. } 6... Be7 { Der Läufer zielt auf den vorgerückten Bauern h4. [%cal Ge7h4] [%hint Greif den ungeschützten Randbauern an.] } 7. Qe2 { Weiß stellt die Dame nach e2. Droht: Df2. } 7... Bxh4+ { Zweiter Mehrbauer, und der König muss weg. [%cal Gh4e1] [%hint Kassier den Randbauern mit Schach.] } 8. Kd1 { Weiß zieht den König nach d1. Droht: c4. } 8... h5 { Der h-Bauer stützt g4 und hält deine Beute fest. [%cal Gh5g4] [%hint Sichere den weit vorgerückten Bauern.] } *

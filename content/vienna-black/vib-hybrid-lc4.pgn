@@ -1,17 +1,4 @@
 [Event "Vienna Game: 3.Lc4 Sc6 mit ...Lg4 und ...Lxf3"]
 [Result "*"]
 
-1. e4 e5 { So sicherst du dir Raum und den Weg für den Lf8. [%cal Ge5d4] [%hint Stell einen Bauern ins Zentrum.] }
-2. Nc3 Nf6 { Der Springer greift e4 an und wartet auf f4. [%cal Gf6e4] [%hint Entwickle den Königsspringer mit Druck.] }
-3. Bc4 { Weiß zielt mit dem Läufer früh auf f7. [%cal Rc4f7] }
-3... Nc6 { Der Springer deckt e5 und kontrolliert d4. [%cal Gc6d4] [%hint Entwickle den Damenspringer zuerst.] }
-( 3... Bc5 )
-4. d3 Bc5 { Der Läufer schaut nach f2. [%cal Gc5f2] [%hint Stelle den Läufer aktiv auf.] }
-( 4... Bb4 )
-5. f4 d6 { Du stützt e5 und öffnest dem Lc8 den Weg. [%cal Gd6e5] [%hint Bleib solide und gib dem Zentrum Halt.] }
-( 5... exf4 )
-6. Nf3 Bg4 { Du fesselst den Sf3 an die Dame. [%cal Gg4f3] [%hint Fessle den Königsspringer.] }
-7. Na4 Bb6 { Der Läufer weicht zurück und bleibt nach f2 gerichtet. [%cal Gb6f2] [%hint Rette den Läufer vor dem Abtausch.] }
-8. h3 Bxf3 { Du tauschst den Springer, der auf d4 und e5 zielt. [%cal Gf3d1] [%hint Löse die Spannung auf der Fesselungsdiagonale.] }
-9. Qxf3 O-O { Dein König ist sicher, der Turm kommt ins Spiel. [%cal Gf8e8] [%hint Bring deinen König in Sicherheit.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { So sicherst du dir Raum und den Weg für den Lf8. [%cal Ge5d4] [%hint Stell einen Bauern ins Zentrum.] } 2. Nc3 { Weiß entwickelt den Springer nach c3. } 2... Nf6 { Der Springer greift e4 an und wartet auf f4. [%cal Gf6e4] [%hint Entwickle den Königsspringer mit Druck.] } 3. Bc4 { Weiß zielt mit dem Läufer früh auf f7. [%cal Rc4f7] } 3... Nc6 { Der Springer deckt e5 und kontrolliert d4. [%cal Gc6d4] [%hint Entwickle den Damenspringer zuerst.] } ( 3... Bc5 ) 4. d3 { Weiß zieht den Bauern nach d3 und kontrolliert e4. } 4... Bc5 { Der Läufer schaut nach f2. [%cal Gc5f2] [%hint Stelle den Läufer aktiv auf.] } ( 4... Bb4 ) 5. f4 { Weiß zieht den Bauern nach f4 und kontrolliert e5. Droht: fxe5. } 5... d6 { Du stützt e5 und öffnest dem Lc8 den Weg. [%cal Gd6e5] [%hint Bleib solide und gib dem Zentrum Halt.] } ( 5... exf4 ) 6. Nf3 { Weiß entwickelt den Springer nach f3. } 6... Bg4 { Du fesselst den Sf3 an die Dame. [%cal Gg4f3] [%hint Fessle den Königsspringer.] } 7. Na4 { Weiß zieht den Springer nach a4. } 7... Bb6 { Der Läufer weicht zurück und bleibt nach f2 gerichtet. [%cal Gb6f2] [%hint Rette den Läufer vor dem Abtausch.] } 8. h3 { Weiß zieht den Bauern nach h3 und greift den Läufer g4 an. Droht: hxg4. } 8... Bxf3 { Du tauschst den Springer, der auf d4 und e5 zielt. [%cal Gf3d1] [%hint Löse die Spannung auf der Fesselungsdiagonale.] } 9. Qxf3 { Weiß schlägt den Läufer auf f3 und gewinnt Material. } 9... O-O { Dein König ist sicher, der Turm kommt ins Spiel. [%cal Gf8e8] [%hint Bring deinen König in Sicherheit.] } *

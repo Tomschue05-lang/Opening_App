@@ -1,15 +1,3 @@
-[Event "London System: 4.Sxd4? e5 mit Figurengewinn (Falle)"]
 [Result "*"]
 
-1. d4 Nf6 { Erst entwickeln und e4 bewachen, das Zentrum folgt später. [%cal Gf6e4] [%hint Bring zuerst eine Figur heraus.] }
-( 1... d5 )
-2. Bf4 c5 { Du greifst d4 an, ohne ...d5 gespielt zu haben. [%cal Gc5d4] [%hint Fordere den d-Bauern mit einem Flügelbauern.] }
-3. Nf3 { Weiß deckt d4 und entwickelt sich. [%cal Rf3d4] }
-3... cxd4 { Nimm den Bauern; auf Sxd4 wartet ...e5. [%cal Ge7e5] [%hint Tausch den Flügelbauern gegen die Mitte.] }
-4. Nxd4 { Grober Fehler: ...e5 greift jetzt Springer und Läufer an. [%csl Rd4] }
-4... e5 { Gabel: Springer d4 und Läufer f4 hängen. [%cal Ge5d4,Ge5f4] [%hint Ein Bauer greift zwei Figuren an.] }
-5. Bxe5 Qa5+ { Das Schach gewinnt den Läufer auf e5. [%cal Ga5e5] [%hint Such ein Schach, das etwas mitnimmt.] }
-6. Nc3 Qxe5 { Du hast eine Figur mehr für einen Bauern. [%cal Ge5h2] [%hint Sammle den Läufer ein.] }
-7. e3 Nc6 { Ein zweiter Angreifer gegen den Sd4. [%cal Gc6d4] [%hint Entwickle mit Angriff auf den Springer.] }
-8. a3 Nxd4 { Du tauschst ab und bleibst eine Figur vorn. [%cal Gd4c2] [%hint Tausch den vorgerückten Springer ab.] }
-*
+1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... Nf6 { Erst entwickeln und e4 bewachen, das Zentrum folgt später. [%cal Gf6e4] [%hint Bring zuerst eine Figur heraus.] } ( 1... d5 ) 2. Bf4 { Weiß entwickelt den Läufer nach f4. } 2... c5 { Du greifst d4 an, ohne ...d5 gespielt zu haben. [%cal Gc5d4] [%hint Fordere den d-Bauern mit einem Flügelbauern.] } 3. Nf3 { Weiß deckt d4 und entwickelt sich. [%cal Rf3d4] } 3... cxd4 { Nimm den Bauern; auf Sxd4 wartet ...e5. [%cal Ge7e5] [%hint Tausch den Flügelbauern gegen die Mitte.] } 4. Nxd4 { Grober Fehler: ...e5 greift jetzt Springer und Läufer an. [%csl Rd4] } 4... e5 { Gabel: Springer d4 und Läufer f4 hängen. [%cal Ge5d4,Ge5f4] [%hint Ein Bauer greift zwei Figuren an.] } 5. Bxe5 { Weiß schlägt den Bauern auf e5 und gewinnt Material. Droht: Sb5. } 5... Qa5+ { Das Schach gewinnt den Läufer auf e5. [%cal Ga5e5] [%hint Such ein Schach, das etwas mitnimmt.] } 6. Nc3 { Weiß entwickelt den Springer nach c3. Droht: Lxf6. } 6... Qxe5 { Du hast eine Figur mehr für einen Bauern. [%cal Ge5h2] [%hint Sammle den Läufer ein.] } 7. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. Droht: Dd3. } 7... Nc6 { Ein zweiter Angreifer gegen den Sd4. [%cal Gc6d4] [%hint Entwickle mit Angriff auf den Springer.] } 8. a3 { Weiß zieht den Bauern nach a3. Droht: Dd3. } 8... Nxd4 { Du tauschst ab und bleibst eine Figur vorn. [%cal Gd4c2] [%hint Tausch den vorgerückten Springer ab.] } *

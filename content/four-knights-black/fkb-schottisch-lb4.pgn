@@ -1,17 +1,4 @@
 [Event "Four Knights Game: 4.d4 exd4 5.Sxd4 Lb4"]
 [Result "*"]
 
-1. e4 e5 { Du greifst ins Zentrum und befreist den Lf8. [%cal Ge5d4] [%hint Halte in der Mitte mit dem Königsbauern dagegen.] }
-2. Nf3 Nc6 { Der Springer deckt deinen angegriffenen Bauern. [%cal Gc6e5] [%hint Schütze den Bauern mit einer Figur.] }
-3. Nc3 Nf6 { Jetzt steht auch der weiße e-Bauer unter Druck. [%cal Gf6e4] [%hint Bring den zweiten Springer mit Angriff.] }
-( 3... Bc5 )
-4. d4 { Weiß will die Mitte öffnen und greift e5 an. [%cal Rd4e5] }
-4... exd4 { Du tauschst im Zentrum und greifst den Sc3 an. [%cal Gd4c3] [%hint Löse die Spannung im Zentrum selbst auf.] }
-5. Nxd4 Bb4 { Die Fesselung macht den Bauern e4 angreifbar. [%cal Gb4c3,Gf6e4] [%hint Fessle den Verteidiger deines nächsten Ziels.] }
-6. Nxc6 bxc6 { Mit dem b-Bauern stärkst du dein Zentrum. [%cal Gc6d5] [%hint Schlag zurück, zur Mitte hin.] }
-7. Bd3 d5 { Du stößt ins Zentrum vor und öffnest den Lc8. [%cal Gd5e4] [%hint Greif den e-Bauern mit einem Bauern an.] }
-( 7... O-O )
-8. exd5 cxd5 { Dein Bauer hält die Mitte und nimmt e4 weg. [%cal Gd5e4] [%hint Stell dein Bauernzentrum wieder her.] }
-9. O-O O-O { Der König ist sicher, bevor Linien aufgehen. [%cal Gf8e8] [%hint Bring jetzt deinen König aus der Mitte.] }
-10. Bg5 c6 { Du stützt d5, falls Weiß auf f6 tauscht. [%cal Gc6d5] [%hint Gib deinem vorderen Zentrumsbauern Halt.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du greifst ins Zentrum und befreist den Lf8. [%cal Ge5d4] [%hint Halte in der Mitte mit dem Königsbauern dagegen.] } 2. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. } 2... Nc6 { Der Springer deckt deinen angegriffenen Bauern. [%cal Gc6e5] [%hint Schütze den Bauern mit einer Figur.] } 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... Nf6 { Jetzt steht auch der weiße e-Bauer unter Druck. [%cal Gf6e4] [%hint Bring den zweiten Springer mit Angriff.] } ( 3... Bc5 ) 4. d4 { Weiß will die Mitte öffnen und greift e5 an. [%cal Rd4e5] } 4... exd4 { Du tauschst im Zentrum und greifst den Sc3 an. [%cal Gd4c3] [%hint Löse die Spannung im Zentrum selbst auf.] } 5. Nxd4 { Weiß schlägt den Bauern auf d4 und tauscht ab. } 5... Bb4 { Die Fesselung macht den Bauern e4 angreifbar. [%cal Gb4c3,Gf6e4] [%hint Fessle den Verteidiger deines nächsten Ziels.] } 6. Nxc6 { Weiß schlägt den Springer auf c6 und tauscht ab. Droht: Sxb4. } 6... bxc6 { Mit dem b-Bauern stärkst du dein Zentrum. [%cal Gc6d5] [%hint Schlag zurück, zur Mitte hin.] } 7. Bd3 { Weiß entwickelt den Läufer nach d3. Droht: e5. } 7... d5 { Du stößt ins Zentrum vor und öffnest den Lc8. [%cal Gd5e4] [%hint Greif den e-Bauern mit einem Bauern an.] } ( 7... O-O ) 8. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: De2+. } 8... cxd5 { Dein Bauer hält die Mitte und nimmt e4 weg. [%cal Gd5e4] [%hint Stell dein Bauernzentrum wieder her.] } 9. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: Te1+. } 9... O-O { Der König ist sicher, bevor Linien aufgehen. [%cal Gf8e8] [%hint Bring jetzt deinen König aus der Mitte.] } 10. Bg5 { Weiß entwickelt den Läufer nach g5. Droht: Lxf6. } 10... c6 { Du stützt d5, falls Weiß auf f6 tauscht. [%cal Gc6d5] [%hint Gib deinem vorderen Zentrumsbauern Halt.] } *

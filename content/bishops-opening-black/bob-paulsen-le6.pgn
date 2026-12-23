@@ -1,13 +1,4 @@
 [Event "Bishop's Opening: Paulsen 3.d3 c6 4.Sf3 d5"]
 [Result "*"]
 
-1. e4 e5 { Du kämpfst um das Zentrum und öffnest den Lf8. [%cal Gf8c5] [%hint Antworte symmetrisch mit dem Königsbauern.] }
-2. Bc4 Nf6 { Du greifst e4 an, statt nur zu entwickeln. [%cal Gf6e4] [%hint Setz den weißen Bauern unter Druck.] }
-3. d3 c6 { Bereitet ...d5 vor, der Lc4 wird Zielscheibe. [%cal Gc6d5] [%hint Stütze den nächsten Vorstoß mit einem Bauern.] }
-( 3... Bc5 )
-4. Nf3 d5 { Der Bauer trifft Läufer und e4 zugleich. [%cal Gd5c4,Gd5e4] [%hint Schlag im Zentrum zu und greif an.] }
-5. exd5 cxd5 { Zwei starke Bauern stehen nun in der Mitte. [%cal Gd5c4] [%hint Schlag so, dass du dein Zentrum behältst.] }
-6. Bb3 Nc6 { Der Springer deckt e5 gegen den weißen Angriff. [%cal Gc6e5] [%hint Stärke den e-Bauern mit einer Figur.] }
-7. O-O Be6 { Der Läufer stützt d5 und entwickelt sich. [%cal Ge6d5] [%hint Schütze den d-Bauern mit dem Läufer.] }
-8. Re1 Bd6 { Deckt e5 und macht die Rochade frei. [%cal Gd6e5] [%hint Verstärke e5, der Turm drückt dagegen.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du kämpfst um das Zentrum und öffnest den Lf8. [%cal Gf8c5] [%hint Antworte symmetrisch mit dem Königsbauern.] } 2. Bc4 { Weiß entwickelt den Läufer nach c4. } 2... Nf6 { Du greifst e4 an, statt nur zu entwickeln. [%cal Gf6e4] [%hint Setz den weißen Bauern unter Druck.] } 3. d3 { Weiß zieht den Bauern nach d3 und kontrolliert e4. } 3... c6 { Bereitet ...d5 vor, der Lc4 wird Zielscheibe. [%cal Gc6d5] [%hint Stütze den nächsten Vorstoß mit einem Bauern.] } ( 3... Bc5 ) 4. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. } 4... d5 { Der Bauer trifft Läufer und e4 zugleich. [%cal Gd5c4,Gd5e4] [%hint Schlag im Zentrum zu und greif an.] } 5. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: dxc6. } 5... cxd5 { Zwei starke Bauern stehen nun in der Mitte. [%cal Gd5c4] [%hint Schlag so, dass du dein Zentrum behältst.] } 6. Bb3 { Weiß zieht den Läufer nach b3. Droht: Sxe5. } 6... Nc6 { Der Springer deckt e5 gegen den weißen Angriff. [%cal Gc6e5] [%hint Stärke den e-Bauern mit einer Figur.] } 7. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: Sxe5. } 7... Be6 { Der Läufer stützt d5 und entwickelt sich. [%cal Ge6d5] [%hint Schütze den d-Bauern mit dem Läufer.] } 8. Re1 { Weiß stellt den Turm nach e1. Droht: Sxe5. } 8... Bd6 { Deckt e5 und macht die Rochade frei. [%cal Gd6e5] [%hint Verstärke e5, der Turm drückt dagegen.] } *

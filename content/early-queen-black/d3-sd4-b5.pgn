@@ -1,14 +1,4 @@
 [Event "Wayward Queen Attack: 5.d3 Sd4 6.Dd1 b5"]
 [Result "*"]
 
-1. e4 e5 { Du besetzt die Mitte und gibst deinen Figuren Luft. [%cal Ge5d4,Ge5f4] [%hint Antworte klassisch auf den Königsbauern.] }
-2. Qh5 Nc6 { Zuerst den Bauern e5 decken. [%cal Gc6e5] [%hint Schütze deinen Zentrumsbauern mit einer Figur.] }
-3. Bc4 g6 { Das stoppt das Matt auf f7 und jagt die Dame. [%cal Gg6h5] [%hint Sperr den Weg nach f7 mit Angriff.] }
-4. Qf3 Nf6 { Der Springer sperrt die f-Linie und greift e4 an. [%cal Gf6e4] [%hint Stell eine Figur vor die weiße Dame.] }
-5. d3 { Weiß deckt e4 und öffnet den Lc1. [%cal Rd3e4] }
-5... Nd4 { Der Springer greift Dame und c2 an. [%cal Gd4f3,Gd4c2] [%hint Spring ins Zentrum mit doppeltem Angriff.] }
-6. Qd1 b5 { Der Stoß vertreibt den Lc4 und gewinnt Raum. [%cal Gb5c4] [%hint Jag den Läufer mit einem Flügelbauern.] }
-( 6... Bc5? { Weiß spielt c3, dein Springer muss zurück, der Vorteil ist weg. } )
-7. c3 bxc4 { Du holst einen Läufer für den bedrohten Springer. [%cal Gc4d3] [%hint Schlag den Läufer, statt den Springer zu retten.] }
-8. cxd4 exd4 { Du schlägst zurück und behältst den Mehrbauern. [%cal Gd4d3] [%hint Schlag die Figur mit deinem Bauern zurück.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du besetzt die Mitte und gibst deinen Figuren Luft. [%cal Ge5d4,Ge5f4] [%hint Antworte klassisch auf den Königsbauern.] } 2. Qh5 { Weiß stellt die Dame nach h5 und greift den Bauern e5 an. Droht: Dxe5+. } 2... Nc6 { Zuerst den Bauern e5 decken. [%cal Gc6e5] [%hint Schütze deinen Zentrumsbauern mit einer Figur.] } 3. Bc4 { Weiß entwickelt den Läufer nach c4. Droht: Dxf7#. } 3... g6 { Das stoppt das Matt auf f7 und jagt die Dame. [%cal Gg6h5] [%hint Sperr den Weg nach f7 mit Angriff.] } 4. Qf3 { Weiß stellt die Dame nach f3. Droht: Dxf7#. } 4... Nf6 { Der Springer sperrt die f-Linie und greift e4 an. [%cal Gf6e4] [%hint Stell eine Figur vor die weiße Dame.] } 5. d3 { Weiß deckt e4 und öffnet den Lc1. [%cal Rd3e4] } 5... Nd4 { Der Springer greift Dame und c2 an. [%cal Gd4f3,Gd4c2] [%hint Spring ins Zentrum mit doppeltem Angriff.] } 6. Qd1 { Weiß stellt die Dame nach d1. Droht: c3. } 6... b5 { Der Stoß vertreibt den Lc4 und gewinnt Raum. [%cal Gb5c4] [%hint Jag den Läufer mit einem Flügelbauern.] } ( 6... Bc5 $2 { Weiß spielt c3, dein Springer muss zurück, der Vorteil ist weg. } ) 7. c3 { Weiß zieht den Bauern nach c3 und greift den Springer d4 an. Droht: cxd4. } 7... bxc4 { Du holst einen Läufer für den bedrohten Springer. [%cal Gc4d3] [%hint Schlag den Läufer, statt den Springer zu retten.] } 8. cxd4 { Weiß schlägt den Springer auf d4 und tauscht ab. Droht: dxe5. } 8... exd4 { Du schlägst zurück und behältst den Mehrbauern. [%cal Gd4d3] [%hint Schlag die Figur mit deinem Bauern zurück.] } *

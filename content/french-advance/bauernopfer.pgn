@@ -1,29 +1,4 @@
 [Event "French Defense: 6.Ld3 und 8.0-0: Bauer für Angriff"]
 [Result "*"]
 
-1. e4 { Du besetzt das Zentrum und befreist den Lf1. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] }
-1... e6
-2. d4 { Jetzt stehen zwei Bauern vorn, der Lc1 wird frei. [%cal Gd4e5] [%hint Hol dir das volle Zentrum.] }
-2... d5
-3. e5 { Du gewinnst Raum und nimmst dem Sg8 das Feld f6. [%csl Yf6] [%hint Schieb den angegriffenen Bauern vor.] }
-3... c5
-4. c3 { Stützt d4, bevor Schwarz dort Druck macht. [%cal Gc3d4] [%hint Gib dem Zentrum einen Anker.] }
-4... Nc6
-5. Nf3 { Der Springer deckt d4 und e5. [%cal Gf3d4,Gf3e5] [%hint Entwickle den Königsspringer als Wächter.] }
-5... Qb6 { Die Dame zielt auf b2 und unterstützt ...cxd4. [%cal Rb6b2] }
-6. Bd3 { Der Läufer zielt auf h7 und verspricht Angriff. [%cal Gd3h7] [%hint Richte den Läufer auf den Königsflügel.] }
-( 6. a3 )
-6... cxd4
-7. cxd4 { Nimm zurück und halte d4 und e5. [%cal Gd4e5] [%hint Bewahre deine Bauernkette.] }
-7... Bd7
-8. O-O { Riskant: Du gibst d4 für Entwicklung und Angriff. [%csl Yd4] [%hint Kümmere dich um den König, trotz Druck.] }
-( 8. Bc2 )
-8... Nxd4
-9. Nxd4 { Schwarz holt die Figur gleich mit ...Dxd4 zurück. [%cal Rb6d4] [%hint Nimm den Springer, der d4 schlug.] }
-9... Qxd4
-10. Nc3 { Entwickelt mit Blick auf d5 und b5. [%cal Gc3d5,Gc3b5] [%hint Für den Bauern bringst du Figuren.] }
-10... a6
-11. Qe2 { Die Dame deckt f2, d3 und e5 zugleich. [%cal Ge2e5] [%hint Stell die Dame als Wächterin auf.] }
-11... Ne7
-12. Kh1 { Erst den König aus der Diagonale, dann folgt f4. [%csl Yf4] [%hint Nimm den König aus der Diagonale.] }
-*
+1. e4 { Du besetzt das Zentrum und befreist den Lf1. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] } 1... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. } 2. d4 { Jetzt stehen zwei Bauern vorn, der Lc1 wird frei. [%cal Gd4e5] [%hint Hol dir das volle Zentrum.] } 2... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Bauern e4 an. Droht: dxe4. } 3. e5 { Du gewinnst Raum und nimmst dem Sg8 das Feld f6. [%csl Yf6] [%hint Schieb den angegriffenen Bauern vor.] } 3... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. Droht: cxd4. } 4. c3 { Stützt d4, bevor Schwarz dort Druck macht. [%cal Gc3d4] [%hint Gib dem Zentrum einen Anker.] } 4... Nc6 { Schwarz entwickelt den Springer nach c6. } 5. Nf3 { Der Springer deckt d4 und e5. [%cal Gf3d4,Gf3e5] [%hint Entwickle den Königsspringer als Wächter.] } 5... Qb6 { Die Dame zielt auf b2 und unterstützt ...cxd4. [%cal Rb6b2] } 6. Bd3 { Der Läufer zielt auf h7 und verspricht Angriff. [%cal Gd3h7] [%hint Richte den Läufer auf den Königsflügel.] } ( 6. a3 ) 6... cxd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. } 7. cxd4 { Nimm zurück und halte d4 und e5. [%cal Gd4e5] [%hint Bewahre deine Bauernkette.] } 7... Bd7 { Schwarz entwickelt den Läufer nach d7. Droht: Sxd4. } 8. O-O { Riskant: Du gibst d4 für Entwicklung und Angriff. [%csl Yd4] [%hint Kümmere dich um den König, trotz Druck.] } ( 8. Bc2 ) 8... Nxd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. Droht: Sxf3+. } 9. Nxd4 { Schwarz holt die Figur gleich mit ...Dxd4 zurück. [%cal Rb6d4] [%hint Nimm den Springer, der d4 schlug.] } 9... Qxd4 { Schwarz schlägt den Springer auf d4 und gewinnt Material. Droht: Dxe5. } 10. Nc3 { Entwickelt mit Blick auf d5 und b5. [%cal Gc3d5,Gc3b5] [%hint Für den Bauern bringst du Figuren.] } 10... a6 { Schwarz zieht den Bauern nach a6. Droht: Dxe5. } 11. Qe2 { Die Dame deckt f2, d3 und e5 zugleich. [%cal Ge2e5] [%hint Stell die Dame als Wächterin auf.] } 11... Ne7 { Schwarz entwickelt den Springer nach e7. Droht: Sc6. } 12. Kh1 { Erst den König aus der Diagonale, dann folgt f4. [%csl Yf4] [%hint Nimm den König aus der Diagonale.] } *

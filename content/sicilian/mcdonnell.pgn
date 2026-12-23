@@ -1,15 +1,4 @@
 [Event "Sicilian Defense: 2.f4 Sc6: Angriff auf d4 über f5"]
 [Result "*"]
 
-1. e4 c5 { Asymmetrisch: c5 kämpft um d4, ohne e5 festzulegen. [%cal Gc5d4] [%hint Der c-Bauer zwei Felder.] }
-2. f4 { Weiß nimmt Raum am Königsflügel. [%csl Re5] }
-2... Nc6 { Du entwickelst und nimmst Einfluss auf d4 und e5. [%cal Gc6d4,Gc6e5] [%hint Beginne mit dem Damenspringer.] }
-3. Nf3 e6 { Der e-Bauer bereitet ...d5 vor. [%cal Ge6d5] [%hint Mach dich für den Zentrumsstoß bereit.] }
-( 3... d6 )
-4. c3 d5 { Du schlägst gegen e4 zu, bevor Weiß d4 erreicht. [%cal Gd5e4] [%hint Antworte mit dem Damenbauern im Zentrum.] }
-5. e5 Nge7 { Der Springer will nach f5 gegen d4. [%cal Ge7f5] [%hint Entwickle den Königsspringer über die e-Linie.] }
-( 5... Qb6 )
-6. d4 Nf5 { Von f5 drückst du auf d4. [%cal Gf5d4] [%hint Stell den Springer auf den Angriffsposten.] }
-7. Bd3 Nh4 { Du greifst g2 und den Sf3 an. [%cal Gh4g2,Gh4f3] [%hint Dring mit dem Springer in den Königsflügel ein.] }
-8. Nxh4 Qxh4+ { Die Dame kommt mit Schach ins Spiel. [%cal Gh4e1] [%hint Nimm zurück und störe den König.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... c5 { Asymmetrisch: c5 kämpft um d4, ohne e5 festzulegen. [%cal Gc5d4] [%hint Der c-Bauer zwei Felder.] } 2. f4 { Weiß nimmt Raum am Königsflügel. [%csl Re5] } 2... Nc6 { Du entwickelst und nimmst Einfluss auf d4 und e5. [%cal Gc6d4,Gc6e5] [%hint Beginne mit dem Damenspringer.] } 3. Nf3 { Weiß entwickelt den Springer nach f3. } 3... e6 { Der e-Bauer bereitet ...d5 vor. [%cal Ge6d5] [%hint Mach dich für den Zentrumsstoß bereit.] } ( 3... d6 ) 4. c3 { Weiß zieht den Bauern nach c3 und kontrolliert d4. } 4... d5 { Du schlägst gegen e4 zu, bevor Weiß d4 erreicht. [%cal Gd5e4] [%hint Antworte mit dem Damenbauern im Zentrum.] } 5. e5 { Weiß stellt einen Bauern ins Zentrum nach e5. } 5... Nge7 { Der Springer will nach f5 gegen d4. [%cal Ge7f5] [%hint Entwickle den Königsspringer über die e-Linie.] } ( 5... Qb6 ) 6. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und greift den Bauern c5 an. Droht: dxc5. } 6... Nf5 { Von f5 drückst du auf d4. [%cal Gf5d4] [%hint Stell den Springer auf den Angriffsposten.] } 7. Bd3 { Weiß entwickelt den Läufer nach d3. } 7... Nh4 { Du greifst g2 und den Sf3 an. [%cal Gh4g2,Gh4f3] [%hint Dring mit dem Springer in den Königsflügel ein.] } 8. Nxh4 { Weiß schlägt den Springer auf h4 und tauscht ab. Droht: Sf3. } 8... Qxh4+ { Die Dame kommt mit Schach ins Spiel. [%cal Gh4e1] [%hint Nimm zurück und störe den König.] } *

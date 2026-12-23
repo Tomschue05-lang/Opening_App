@@ -1,24 +1,4 @@
 [Event "Queen's Pawn Game: London mit c4 und Db3: ...Db6"]
 [Result "*"]
 
-1. d4
-d5 { Nimm dir auch einen Platz in der Mitte und bewach e4. [%cal Gd5e4] [%hint Besetze die Mitte mit einem Bauern.] }
-2. Bf4
-c6 { Stützt d5 und öffnet der Dame den Weg nach b6. [%cal Gd8b6] [%hint Stütze das Zentrum mit einem kleinen Bauernzug.] }
-3. e3
-Bf5 { Der Läufer geht hinaus, bevor ...e6 ihn einsperrt. [%cal Gf5c2] [%hint Welche Figur käme nach ...e6 nicht mehr heraus?] }
-4. c4
-e6 { Der Läufer ist draußen, jetzt stützt du d5 sicher. [%hint Stütze d5 und öffne den Läufer f8.] }
-5. Qb3 { Die Dame zielt auf b7, denn dein Läufer ist fort. [%cal Rb3b7] }
-5... Qb6 { Du deckst b7 und bietest den Damentausch an. [%cal Gb6b7] [%hint Decke b7 mit der Figur, die zurückschlagen kann.] }
-6. c5
-Qxb3 { c5 greift deine Dame an: Tausche sie auf b3. [%hint Deine Dame ist angegriffen: Was kann sie schlagen?] }
-7. axb3
-Nd7 { Der Springer greift sofort den Bauern c5 an. [%cal Gd7c5] [%hint Entwickle den Damenspringer mit Angriff auf die Spitze.] }
-8. b4
-a6 { Bremst den weißen b-Bauern. [%cal Ga6b5] [%hint Nimm dem weißen b-Bauern das nächste Feld.] }
-9. Nc3
-Rc8 { Raus aus der a-Linie: Schlägt dein a-Bauer später auf b5, hinge sonst der Turm. [%cal Rb4b5,Ra1a8] [%hint Dein a-Bauer ist an den Turm gebunden. Löse das.] }
-10. Nf3
-Be7 { Ohne Damen droht deinem König wenig, entwickle ruhig. [%hint Bring den Königsläufer heraus.] }
-*
+1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... d5 { Nimm dir auch einen Platz in der Mitte und bewach e4. [%cal Gd5e4] [%hint Besetze die Mitte mit einem Bauern.] } 2. Bf4 { Weiß entwickelt den Läufer nach f4. } 2... c6 { Stützt d5 und öffnet der Dame den Weg nach b6. [%cal Gd8b6] [%hint Stütze das Zentrum mit einem kleinen Bauernzug.] } 3. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. } 3... Bf5 { Der Läufer geht hinaus, bevor ...e6 ihn einsperrt. [%cal Gf5c2] [%hint Welche Figur käme nach ...e6 nicht mehr heraus?] } 4. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. } 4... e6 { Der Läufer ist draußen, jetzt stützt du d5 sicher. [%hint Stütze d5 und öffne den Läufer f8.] } 5. Qb3 { Die Dame zielt auf b7, denn dein Läufer ist fort. [%cal Rb3b7] } 5... Qb6 { Du deckst b7 und bietest den Damentausch an. [%cal Gb6b7] [%hint Decke b7 mit der Figur, die zurückschlagen kann.] } 6. c5 { Weiß zieht den Bauern nach c5 und greift die Dame b6 an. Droht: cxb6. } 6... Qxb3 { c5 greift deine Dame an: Tausche sie auf b3. [%hint Deine Dame ist angegriffen: Was kann sie schlagen?] } 7. axb3 { Weiß schlägt die Dame auf b3 und gewinnt Material. Droht: Sc3. } 7... Nd7 { Der Springer greift sofort den Bauern c5 an. [%cal Gd7c5] [%hint Entwickle den Damenspringer mit Angriff auf die Spitze.] } 8. b4 { Weiß zieht den Bauern nach b4. Droht: Sc3. } 8... a6 { Bremst den weißen b-Bauern. [%cal Ga6b5] [%hint Nimm dem weißen b-Bauern das nächste Feld.] } 9. Nc3 { Weiß entwickelt den Springer nach c3. Droht: b5. } 9... Rc8 { Raus aus der a-Linie: Schlägt dein a-Bauer später auf b5, hinge sonst der Turm. [%cal Rb4b5,Ra1a8] [%hint Dein a-Bauer ist an den Turm gebunden. Löse das.] } 10. Nf3 { Weiß entwickelt den Springer nach f3. } 10... Be7 { Ohne Damen droht deinem König wenig, entwickle ruhig. [%hint Bring den Königsläufer heraus.] } *

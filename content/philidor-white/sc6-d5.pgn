@@ -1,22 +1,4 @@
 [Event "Philidor Defense: 3...Sc6 4.d5 Sce7 5.c4"]
 [Result "*"]
 
-1. e4 { Du nimmst Raum und machst Dame und Läufer frei. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
-1... e5
-2. Nf3 { Entwickelt und greift e5 an. [%cal Gf3e5] [%hint Entwickle mit einem Angriff.] }
-2... d6 { Schwarz deckt e5 und öffnet dem Lc8 den Weg. [%cal Rc8g4] }
-3. d4 { Fordert e5 heraus und öffnet den Lc1. [%cal Gd4e5] [%hint Greif den schwarzen Zentrumsbauern an.] }
-( 3. Bc4 )
-3... Nc6 { Schwarz greift d4 an und stützt e5. [%cal Rc6d4] }
-4. d5 { Jagt den Sc6 und nimmt Schwarz Raum. [%cal Gd5c6] [%hint Schieb den Bauern mit Tempo vor.] }
-( 4. dxe5 )
-4... Nce7
-5. c4 { Stützt d5 und gewinnt Raum am Damenflügel. [%cal Gc4d5] [%hint Gib deinem weit vorgerückten Bauern Halt.] }
-( 5. Nc3 )
-5... Nf6
-6. Nc3 { Deckt e4 und d5 zugleich. [%cal Gc3e4,Gc3d5] [%hint Ein Springer schützt beide Zentrumsbauern.] }
-6... Bg4
-7. h3 { Fragt den Lg4, bevor er dir Ärger macht. [%cal Gh3g4] [%hint Vertreibe den störenden Läufer.] }
-7... Bd7
-8. Qb3 { Die Dame nimmt den ungedeckten b7 ins Visier. [%cal Gb3b7] [%hint Schau, welcher Bauer ungedeckt ist.] }
-*
+1. e4 { Du nimmst Raum und machst Dame und Läufer frei. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nf3 { Entwickelt und greift e5 an. [%cal Gf3e5] [%hint Entwickle mit einem Angriff.] } 2... d6 { Schwarz deckt e5 und öffnet dem Lc8 den Weg. [%cal Rc8g4] } 3. d4 { Fordert e5 heraus und öffnet den Lc1. [%cal Gd4e5] [%hint Greif den schwarzen Zentrumsbauern an.] } ( 3. Bc4 ) 3... Nc6 { Schwarz greift d4 an und stützt e5. [%cal Rc6d4] } 4. d5 { Jagt den Sc6 und nimmt Schwarz Raum. [%cal Gd5c6] [%hint Schieb den Bauern mit Tempo vor.] } ( 4. dxe5 ) 4... Nce7 { Schwarz zieht den Springer nach e7. } 5. c4 { Stützt d5 und gewinnt Raum am Damenflügel. [%cal Gc4d5] [%hint Gib deinem weit vorgerückten Bauern Halt.] } ( 5. Nc3 ) 5... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: Sxe4. } 6. Nc3 { Deckt e4 und d5 zugleich. [%cal Gc3e4,Gc3d5] [%hint Ein Springer schützt beide Zentrumsbauern.] } 6... Bg4 { Schwarz entwickelt den Läufer nach g4. } 7. h3 { Fragt den Lg4, bevor er dir Ärger macht. [%cal Gh3g4] [%hint Vertreibe den störenden Läufer.] } 7... Bd7 { Schwarz zieht den Läufer nach d7. } 8. Qb3 { Die Dame nimmt den ungedeckten b7 ins Visier. [%cal Gb3b7] [%hint Schau, welcher Bauer ungedeckt ist.] } *

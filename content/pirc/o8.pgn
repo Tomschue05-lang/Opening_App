@@ -1,14 +1,4 @@
-[Event "Falle: zu frühes 5...e5?"]
 [Site "Opening-Trainer"]
-[Date "????.??.??"]
-[Round "?"]
-[White "?"]
-[Black "?"]
 [Result "*"]
 
-1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. f4 Bg7 5. Nf3 e5 { Gegen f4 zu früh. } 6. dxe5 dxe5 7. Qxd8+ Kxd8
-8. fxe5 Ng4 9. Bg5+ Ke8 10. Nd5
-{ Droht Sxc7+ mit Gabel auf König und Turm. [%cal Gd5c7] [%hint Welches Feld im schwarzen Lager ist ungedeckt? Denk an c7.] }
-( 10. h3 $6 { Stark, aber nicht am wuchtigsten. } ) 10... h6 11. Bh4
-{ Bleibt auf der Diagonale, Sxc7+ droht weiter. [%cal Gh4d8,Gd5c7] [%hint Der Läufer wird angegriffen. Bleib auf der Diagonale d8-h4.] }
-11... g5 *
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. } 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 2... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: Sxe4. } 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... g6 { Schwarz öffnet mit g6 das Feld für den Läufer (Fianchetto). } 4. f4 { Weiß zieht den Bauern nach f4 und kontrolliert e5. } 4... Bg7 { Schwarz entwickelt den Läufer nach g7. } 5. Nf3 { Weiß entwickelt den Springer nach f3. } 5... e5 { Gegen f4 zu früh. } 6. dxe5 { Weiß schlägt den Bauern auf e5 und tauscht ab. Droht: exf6. } 6... dxe5 { Schwarz schlägt den Bauern auf e5 und tauscht ab. Droht: Dxd1+. } 7. Qxd8+ { Weiß schlägt die Dame auf d8 und gibt Schach. } 7... Kxd8 { Schwarz schlägt die Dame auf d8 und gewinnt Material. Droht: exf4. } 8. fxe5 { Weiß schlägt den Bauern auf e5 und gewinnt Material. Droht: exf6. } 8... Ng4 { Schwarz zieht den Springer nach g4. Droht: Le6. } 9. Bg5+ { Weiß entwickelt den Läufer nach g5 und gibt Schach. } 9... Ke8 { Schwarz zieht den König nach e8. Droht: c6. } 10. Nd5 { Droht Sxc7+ mit Gabel auf König und Turm. [%cal Gd5c7] [%hint Welches Feld im schwarzen Lager ist ungedeckt? Denk an c7.] } ( 10. h3 $6 { Stark, aber nicht am wuchtigsten. } ) 10... h6 { Schwarz zieht den Bauern nach h6 und greift den Läufer g5 an. Droht: hxg5. } 11. Bh4 { Bleibt auf der Diagonale, Sxc7+ droht weiter. [%cal Gh4d8,Gd5c7] [%hint Der Läufer wird angegriffen. Bleib auf der Diagonale d8-h4.] } 11... g5 { Schwarz zieht den Bauern nach g5 und greift den Läufer h4 an. Droht: gxh4. } *

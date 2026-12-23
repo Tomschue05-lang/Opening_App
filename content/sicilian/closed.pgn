@@ -1,13 +1,4 @@
 [Event "Sizilianisch: Geschlossen 3.g3"]
 [Result "*"]
 
-1. e4 c5 { [%hint Der c-Bauer zwei Felder.] }
-2. Nc3 Nc6 { [%hint Entwickle den Damenspringer.] }
-3. g3 g6 { Spiegelbild: Fianchetto gegen Fianchetto. [%hint Bereite das Fianchetto vor.] }
-4. Bg2 Bg7 { [%hint Läufer auf die lange Diagonale.] }
-5. d3 d6 { [%hint Der d-Bauer ein Feld.] }
-6. Be3 e5 { Botwinnik-Aufbau: d4 fest im Griff. [%csl Gd4] [%hint Kontrolliere d4 mit dem e-Bauern.] }
-7. Qd2 Nge7 { Über e7, damit f-Bauer frei bleibt. [%cal Gf7f5] [%hint Entwickle den Königsspringer nach e7.] }
-8. Bh6 O-O { [%hint Rochiere.] }
-9. h4 f6 { Der Läufer bleibt auf g7, h-Linie bleibt zu. [%hint Sichere g7 und e5 mit dem f-Bauern.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. [%hint Der c-Bauer zwei Felder.] } 2. Nc3 { Weiß entwickelt den Springer nach c3. } 2... Nc6 { Schwarz entwickelt den Springer nach c6. [%hint Entwickle den Damenspringer.] } 3. g3 { Weiß öffnet mit g3 das Feld für den Läufer (Fianchetto). } 3... g6 { Spiegelbild: Fianchetto gegen Fianchetto. [%hint Bereite das Fianchetto vor.] } 4. Bg2 { Weiß entwickelt den Läufer nach g2. } 4... Bg7 { Schwarz entwickelt den Läufer nach g7. [%hint Läufer auf die lange Diagonale.] } 5. d3 { Weiß zieht den Bauern nach d3 und kontrolliert e4. } 5... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. [%hint Der d-Bauer ein Feld.] } 6. Be3 { Weiß entwickelt den Läufer nach e3. } 6... e5 { Botwinnik-Aufbau: d4 fest im Griff. [%csl Gd4] [%hint Kontrolliere d4 mit dem e-Bauern.] } 7. Qd2 { Weiß stellt die Dame nach d2. } 7... Nge7 { Über e7, damit f-Bauer frei bleibt. [%cal Gf7f5] [%hint Entwickle den Königsspringer nach e7.] } 8. Bh6 { Weiß zieht den Läufer nach h6 und greift den Läufer g7 an. Droht: Lxg7. } 8... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. [%hint Rochiere.] } 9. h4 { Weiß zieht den Bauern nach h4. Droht: h5. } 9... f6 { Der Läufer bleibt auf g7, h-Linie bleibt zu. [%hint Sichere g7 und e5 mit dem f-Bauern.] } *

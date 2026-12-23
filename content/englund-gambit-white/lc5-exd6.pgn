@@ -1,20 +1,4 @@
 [Event "Englund Gambit: 2...Lc5 3.Sf3 mit 5.exd6"]
 [Result "*"]
 
-1. d4 { Der Damenbauer besetzt das Zentrum und befreit den Lc1. [%cal Gd4e5] [%hint Eröffne mit dem Bauern vor der Dame.] }
-1... e5
-2. dxe5 { Du nimmst den Bauern und bekommst Material. [%cal Ge5d6] [%hint Nimm das angebotene Geschenk an.] }
-( 2. d5? { ...Sf6 entwickelt Schwarz bequem, dein Vorteil ist dahin. } )
-2... Bc5 { Schwarz stellt den Läufer gegen f2 auf. [%cal Rc5f2] }
-3. Nf3 { Entwickelt und hält den Weg zur Rochade offen. [%cal Gf3e5] [%hint Entwickle den Königsspringer ruhig.] }
-3... d6
-4. Bg5 { Der Läufer kommt mit Angriff auf die Dame. [%cal Gg5d8] [%hint Entwickle den Damenläufer aktiv.] }
-4... Ne7
-5. exd6 { Du schlägst d6 und greifst gleichzeitig e7 an. [%cal Gd6e7,Gd6c7] [%hint Nimm den Bauern im Zentrum.] }
-5... f6
-6. Bf4 { Der Läufer bleibt bei deinem starken Bauern. [%cal Gf4d6] [%hint Zieh den Läufer zurück und halte d6.] }
-6... Nbc6
-7. Nc3 { Der Springer nimmt d5 und e4 ins Visier. [%cal Gc3d5,Gc3e4] [%hint Entwickle deine nächste Figur.] }
-7... cxd6
-8. e3 { Du sperrst die Diagonale des Lc5 und öffnest den Lf1. [%cal Ge3d4] [%hint Verstelle die Diagonale zu deinem König.] }
-*
+1. d4 { Der Damenbauer besetzt das Zentrum und befreit den Lc1. [%cal Gd4e5] [%hint Eröffne mit dem Bauern vor der Dame.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. Droht: exd4. } 2. dxe5 { Du nimmst den Bauern und bekommst Material. [%cal Ge5d6] [%hint Nimm das angebotene Geschenk an.] } ( 2. d5 $2 { ...Sf6 entwickelt Schwarz bequem, dein Vorteil ist dahin. } ) 2... Bc5 { Schwarz stellt den Läufer gegen f2 auf. [%cal Rc5f2] } 3. Nf3 { Entwickelt und hält den Weg zur Rochade offen. [%cal Gf3e5] [%hint Entwickle den Königsspringer ruhig.] } 3... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. Droht: Sc6. } 4. Bg5 { Der Läufer kommt mit Angriff auf die Dame. [%cal Gg5d8] [%hint Entwickle den Damenläufer aktiv.] } 4... Ne7 { Schwarz entwickelt den Springer nach e7. } 5. exd6 { Du schlägst d6 und greifst gleichzeitig e7 an. [%cal Gd6e7,Gd6c7] [%hint Nimm den Bauern im Zentrum.] } 5... f6 { Schwarz zieht den Bauern nach f6 und greift den Läufer g5 an. Droht: fxg5. } 6. Bf4 { Der Läufer bleibt bei deinem starken Bauern. [%cal Gf4d6] [%hint Zieh den Läufer zurück und halte d6.] } 6... Nbc6 { Schwarz entwickelt den Springer nach c6. Droht: cxd6. } 7. Nc3 { Der Springer nimmt d5 und e4 ins Visier. [%cal Gc3d5,Gc3e4] [%hint Entwickle deine nächste Figur.] } 7... cxd6 { Schwarz schlägt den Bauern auf d6 und tauscht ab. Droht: Db6. } 8. e3 { Du sperrst die Diagonale des Lc5 und öffnest den Lf1. [%cal Ge3d4] [%hint Verstelle die Diagonale zu deinem König.] } *

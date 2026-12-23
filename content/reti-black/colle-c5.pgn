@@ -1,14 +1,4 @@
 [Event "Réti Opening and King's Indian Attack: Colle: 5...Sc6 und 6...Ld6"]
 [Result "*"]
 
-1. Nf3 d5 { Du besetzt das Zentrum und kontrollierst e4 und c4. [%cal Gd5e4,Gd5c4] [%hint Setz sofort einen Bauern ins Zentrum.] }
-2. d4 Nf6 { Der Springer stützt d5 und wacht über e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer zur Mitte.] }
-3. e3 e6 { Stützt d5 und macht den Lf8 frei. [%cal Ge6d5] [%hint Festige dein Zentrum und öffne den Königsläufer.] }
-4. Bd3 c5 { Jetzt greifst du d4 an und holst Raum. [%cal Gc5d4] [%hint Attackiere das weiße Zentrum von der Seite.] }
-( 4... Bd6 )
-5. c3 Nc6 { Der Springer erhöht den Druck auf d4. [%cal Gc6d4] [%hint Bring den Damenspringer gegen die Mitte.] }
-( 5... c4 )
-6. Nbd2 Bd6 { Der Läufer zielt auf h2 und deckt c5. [%cal Gd6h2] [%hint Stell den Königsläufer auf die Angriffsdiagonale.] }
-7. O-O O-O { Dein König steht sicher, der Turm kommt ins Spiel. [%hint Bring jetzt deinen König in Sicherheit.] }
-8. dxc5 Bxc5 { Der Läufer schlägt zurück und schaut auf e3. [%cal Gc5e3] [%hint Hol den Bauern mit dem Läufer zurück.] }
-*
+1. Nf3 { Weiß entwickelt den Springer nach f3. } 1... d5 { Du besetzt das Zentrum und kontrollierst e4 und c4. [%cal Gd5e4,Gd5c4] [%hint Setz sofort einen Bauern ins Zentrum.] } 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 2... Nf6 { Der Springer stützt d5 und wacht über e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer zur Mitte.] } 3. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. } 3... e6 { Stützt d5 und macht den Lf8 frei. [%cal Ge6d5] [%hint Festige dein Zentrum und öffne den Königsläufer.] } 4. Bd3 { Weiß entwickelt den Läufer nach d3. } 4... c5 { Jetzt greifst du d4 an und holst Raum. [%cal Gc5d4] [%hint Attackiere das weiße Zentrum von der Seite.] } ( 4... Bd6 ) 5. c3 { Weiß zieht den Bauern nach c3 und kontrolliert d4. } 5... Nc6 { Der Springer erhöht den Druck auf d4. [%cal Gc6d4] [%hint Bring den Damenspringer gegen die Mitte.] } ( 5... c4 ) 6. Nbd2 { Weiß entwickelt den Springer nach d2. } 6... Bd6 { Der Läufer zielt auf h2 und deckt c5. [%cal Gd6h2] [%hint Stell den Königsläufer auf die Angriffsdiagonale.] } 7. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 7... O-O { Dein König steht sicher, der Turm kommt ins Spiel. [%hint Bring jetzt deinen König in Sicherheit.] } 8. dxc5 { Weiß schlägt den Bauern auf c5 und tauscht ab. Droht: cxd6. } 8... Bxc5 { Der Läufer schlägt zurück und schaut auf e3. [%cal Gc5e3] [%hint Hol den Bauern mit dem Läufer zurück.] } *

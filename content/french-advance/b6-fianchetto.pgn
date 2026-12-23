@@ -1,24 +1,4 @@
 [Event "French Defense: 2...b6 3.Sc3 und Lb4"]
 [Result "*"]
 
-1. e4 { Du besetzt das Zentrum und befreist den Lf1. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] }
-1... e6
-2. d4 { Jetzt stehen zwei Bauern vorn, der Lc1 wird frei. [%cal Gd4e5] [%hint Hol dir das volle Zentrum.] }
-2... b6 { Der Lc8 soll nach b7 und auf e4 zielen. [%csl Yb7] }
-3. Nc3 { Ruhige Entwicklung, e4 ist gedeckt. [%cal Gc3e4] [%hint Schütze dein Zentrum mit einer Figur.] }
-3... Bb7
-4. Nf3 { Der zweite Springer stützt das Zentrum. [%cal Gf3d4] [%hint Entwickle am Königsflügel weiter.] }
-( 4. Bd3 )
-4... Bb4
-5. Bd3 { Schützt e4, das Schwarz mit Lb7 bedroht. [%cal Gd3e4] [%hint Deck den e-Bauern noch einmal.] }
-5... Nf6
-6. Qe2 { Zweiter Schutz für e4 gegen Sf6 und Lb7. [%cal Ge2e4] [%hint Sichere e4 mit der Dame.] }
-( 6. Bd2? { Nach ...Lxc3 und ...Lxe4 hast du einen Bauern weniger. } )
-( 6. e5 )
-6... d5
-7. e5 { Greift den Sf6 an und öffnet die Sicht auf h7. [%cal Ge5f6,Gd3h7] [%hint Schieb vor und gewinn ein Tempo.] }
-7... Ne4
-8. Bd2 { Deckt den Sc3 und will den Se4 tauschen. [%cal Gd2c3] [%hint Fordere den Springer mit dem Läufer.] }
-8... Nxd2
-9. Nxd2 { Figur zurück, die Dame kann später nach g4. [%csl Yg4] [%hint Lass die Dame beim Zurückschlagen stehen.] }
-*
+1. e4 { Du besetzt das Zentrum und befreist den Lf1. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] } 1... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. } 2. d4 { Jetzt stehen zwei Bauern vorn, der Lc1 wird frei. [%cal Gd4e5] [%hint Hol dir das volle Zentrum.] } 2... b6 { Der Lc8 soll nach b7 und auf e4 zielen. [%csl Yb7] } 3. Nc3 { Ruhige Entwicklung, e4 ist gedeckt. [%cal Gc3e4] [%hint Schütze dein Zentrum mit einer Figur.] } 3... Bb7 { Schwarz entwickelt den Läufer nach b7. } 4. Nf3 { Der zweite Springer stützt das Zentrum. [%cal Gf3d4] [%hint Entwickle am Königsflügel weiter.] } ( 4. Bd3 ) 4... Bb4 { Schwarz entwickelt den Läufer nach b4 und fesselt den Springer c3. Droht: Lxe4. } 5. Bd3 { Schützt e4, das Schwarz mit Lb7 bedroht. [%cal Gd3e4] [%hint Deck den e-Bauern noch einmal.] } 5... Nf6 { Schwarz entwickelt den Springer nach f6. Droht: Sxe4. } 6. Qe2 { Zweiter Schutz für e4 gegen Sf6 und Lb7. [%cal Ge2e4] [%hint Sichere e4 mit der Dame.] } ( 6. Bd2 $2 { Nach ...Lxc3 und ...Lxe4 hast du einen Bauern weniger. } ) ( 6. e5 ) 6... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und kontrolliert e4. Droht: dxe4. } 7. e5 { Greift den Sf6 an und öffnet die Sicht auf h7. [%cal Ge5f6,Gd3h7] [%hint Schieb vor und gewinn ein Tempo.] } 7... Ne4 { Schwarz zieht den Springer nach e4. Droht: Sxc3. } 8. Bd2 { Deckt den Sc3 und will den Se4 tauschen. [%cal Gd2c3] [%hint Fordere den Springer mit dem Läufer.] } 8... Nxd2 { Schwarz schlägt den Läufer auf d2 und tauscht ab. Droht: Sxf3+. } 9. Nxd2 { Figur zurück, die Dame kann später nach g4. [%csl Yg4] [%hint Lass die Dame beim Zurückschlagen stehen.] } *

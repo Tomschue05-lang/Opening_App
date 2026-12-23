@@ -1,14 +1,4 @@
 [Event "London System: 3.d5 d6 4.c4 g6 und 5...e5"]
 [Result "*"]
 
-1. d4 Nf6 { Erst entwickeln und e4 bewachen, das Zentrum folgt später. [%cal Gf6e4] [%hint Bring zuerst eine Figur heraus.] }
-( 1... d5 )
-2. Bf4 c5 { Du greifst d4 an, ohne ...d5 gespielt zu haben. [%cal Gc5d4] [%hint Fordere den d-Bauern mit einem Flügelbauern.] }
-3. d5 { Weiß schiebt vorbei und nimmt dir Raum. [%csl Rc6,Re6] }
-3... d6 { Du stoppst den Keil und öffnest den Lc8. [%csl Ye5] [%hint Brems den vorgerückten Bauern.] }
-4. c4 g6 { Der Königsläufer soll auf die lange Diagonale. [%cal Gf8g7] [%hint Bereite den Läufer an der Flanke vor.] }
-5. Nc3 e5 { Greift den Lf4 an und bricht den Keil. [%cal Ge5f4] [%hint Stoß gegen den Läufer vor.] }
-6. dxe6 Bxe6 { Der Läufer schlägt zurück und bedroht c4. [%cal Ge6c4] [%hint Entwickle beim Zurückschlagen.] }
-7. e4 Qb6 { Die Dame deckt d6 und drückt auf b2. [%cal Gb6b2,Gb6d6] [%hint Schütze deine Schwäche und greif an.] }
-8. Qd2 Bg7 { Der Läufer lauert hinter dem Sf6, bald rochierst du. [%hint Vollende deine Flankenentwicklung.] }
-*
+1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... Nf6 { Erst entwickeln und e4 bewachen, das Zentrum folgt später. [%cal Gf6e4] [%hint Bring zuerst eine Figur heraus.] } ( 1... d5 ) 2. Bf4 { Weiß entwickelt den Läufer nach f4. } 2... c5 { Du greifst d4 an, ohne ...d5 gespielt zu haben. [%cal Gc5d4] [%hint Fordere den d-Bauern mit einem Flügelbauern.] } 3. d5 { Weiß schiebt vorbei und nimmt dir Raum. [%csl Rc6,Re6] } 3... d6 { Du stoppst den Keil und öffnest den Lc8. [%csl Ye5] [%hint Brems den vorgerückten Bauern.] } 4. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. } 4... g6 { Der Königsläufer soll auf die lange Diagonale. [%cal Gf8g7] [%hint Bereite den Läufer an der Flanke vor.] } 5. Nc3 { Weiß entwickelt den Springer nach c3. } 5... e5 { Greift den Lf4 an und bricht den Keil. [%cal Ge5f4] [%hint Stoß gegen den Läufer vor.] } 6. dxe6 { Weiß schlägt den Bauern auf e6 und tauscht ab. Droht: exf7+. } 6... Bxe6 { Der Läufer schlägt zurück und bedroht c4. [%cal Ge6c4] [%hint Entwickle beim Zurückschlagen.] } 7. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 7... Qb6 { Die Dame deckt d6 und drückt auf b2. [%cal Gb6b2,Gb6d6] [%hint Schütze deine Schwäche und greif an.] } 8. Qd2 { Weiß stellt die Dame nach d2. } 8... Bg7 { Der Läufer lauert hinter dem Sf6, bald rochierst du. [%hint Vollende deine Flankenentwicklung.] } *

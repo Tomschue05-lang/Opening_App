@@ -1,26 +1,5 @@
 [Event "Byrne 4.Lg5: das Läuferpaar holen"]
 [Site "Opening-Trainer"]
-[Date "????.??.??"]
-[Round "?"]
-[White "?"]
-[Black "?"]
 [Result "*"]
 
-1. e4 d6
-{ Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
-( 1... c6 ) ( 1... e6 ) ( 1... e5 ) ( 1... c5 ) 2. d4 Nf6
-{ Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] } ( 2... e5 ) (
-2... g6 ) ( 2... c6 ) 3. Nc3 g6
-{ Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] } ( 3... e5 )
-( 3... e6 ) 4. Bg5 { Bereitet Dd2 und Lh6 vor. [%cal Rg5h6] } 4... Bg7
-{ Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] }
-( 4... h6 ) ( 4... c6 ) ( 4... Nc6 ) 5. Qd2 h6
-{ Stell dem Läufer die Frage. [%cal Gh6g5] [%hint Stell dem Läufer die Frage.] } ( 5... c6
-{ Möglich, dann mit ...b5. } ) ( 5... Nc6 ) ( 5... Nbd7 { Möglich. } ) ( 5... O-O $6
-{ Gefährlich: Lh6 und lange Rochade folgen. } ) 6. Bh4 g5
-{ Verjagt den Läufer weiter. [%cal Gg5h4] [%hint Verjag den Läufer weiter.] } ( 6... Nbd7 ) ( 6...
-O-O ) ( 6... Nc6 ) 7. Bg3 Nh5
-{ Holt sich den Lg3. [%cal Gh5g3] [%hint Ein Springerzug greift den Läufer an.] } 8. O-O-O Nd7
-{ Entwicklung, deckt e5. [%cal Gd7e5] [%hint Entwickle den zweiten Springer.] } ( 8... Nc6 ) ( 8...
-Nxg3 ) ( 8... e6 ) 9. e5 Nxg3 { Das Läuferpaar gehört dir. [%cal Gg7d4] [%hint Nimm den Läufer.] }
-( 9... Nb6 ) ( 9... c6 ) *
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] } ( 1... c6 ) ( 1... e6 ) ( 1... e5 ) ( 1... c5 ) 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] } ( 2... e5 ) ( 2... g6 ) ( 2... c6 ) 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] } ( 3... e5 ) ( 3... e6 ) 4. Bg5 { Bereitet Dd2 und Lh6 vor. [%cal Rg5h6] } 4... Bg7 { Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] } ( 4... h6 ) ( 4... c6 ) ( 4... Nc6 ) 5. Qd2 { Weiß stellt die Dame nach d2. } 5... h6 { Stell dem Läufer die Frage. [%cal Gh6g5] [%hint Stell dem Läufer die Frage.] } ( 5... c6 { Möglich, dann mit ...b5. } ) ( 5... Nc6 ) ( 5... Nbd7 { Möglich. } ) ( 5... O-O $6 { Gefährlich: Lh6 und lange Rochade folgen. } ) 6. Bh4 { Weiß zieht den Läufer nach h4. Droht: f4. } 6... g5 { Verjagt den Läufer weiter. [%cal Gg5h4] [%hint Verjag den Läufer weiter.] } ( 6... Nbd7 ) ( 6... O-O ) ( 6... Nc6 ) 7. Bg3 { Weiß zieht den Läufer nach g3. } 7... Nh5 { Holt sich den Lg3. [%cal Gh5g3] [%hint Ein Springerzug greift den Läufer an.] } 8. O-O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 8... Nd7 { Entwicklung, deckt e5. [%cal Gd7e5] [%hint Entwickle den zweiten Springer.] } ( 8... Nc6 ) ( 8... Nxg3 ) ( 8... e6 ) 9. e5 { Weiß stellt einen Bauern ins Zentrum nach e5. } 9... Nxg3 { Das Läuferpaar gehört dir. [%cal Gg7d4] [%hint Nimm den Läufer.] } ( 9... Nb6 ) ( 9... c6 ) *

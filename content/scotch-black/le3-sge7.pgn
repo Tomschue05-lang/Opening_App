@@ -1,17 +1,4 @@
 [Event "Scotch Game: 5.Le3 Lc5 6.c3 Sge7"]
 [Result "*"]
 
-1. e4 e5 { Du hältst das Zentrum und öffnest dem Königsläufer die Bahn. [%csl Yd4] [%hint Antworte mit dem eigenen Königsbauern.] }
-2. Nf3 Nc6 { Der Sf3 greift e5 an, dein Springer deckt. [%cal Gc6e5] [%hint Verteidige den Bauern und entwickle dich.] }
-3. d4 exd4 { Du räumst das Zentrum ab und zwingst Weiß zum Zurückschlagen. [%hint Warte nicht: Tausche im Zentrum.] }
-4. Nxd4 { Weiß holt den Bauern zurück und greift c6 an. [%cal Rd4c6] }
-4... Qf6 { Die Dame zielt auf d4 und f2 zugleich. [%cal Gf6d4,Gf6f2] [%hint Greif mit der Dame zwei Schwachstellen an.] }
-( 4... Nxd4 )
-( 4... Nf6 )
-5. Be3 { Weiß stützt den Sd4 und den Punkt f2. [%cal Re3d4,Re3f2] }
-5... Bc5 { Der zweite Angreifer auf d4 zwingt Weiß zur Deckung. [%cal Gc5d4] [%hint Erhöhe den Druck auf den Sd4.] }
-6. c3 Nge7 { Deckt den Sc6 und hält die Diagonale der Dame frei. [%cal Ge7c6] [%hint Stütze den Damenspringer mit dem anderen Springer.] }
-7. Bc4 O-O { König in Sicherheit, der Turm deckt f7. [%cal Gf8f7] [%hint Jetzt ist der König an der Reihe.] }
-( 7... Ne5 )
-8. O-O Ne5 { Der Springer greift den Lc4 an und deckt f7. [%cal Ge5c4] [%hint Jage den weißen Königsläufer.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du hältst das Zentrum und öffnest dem Königsläufer die Bahn. [%csl Yd4] [%hint Antworte mit dem eigenen Königsbauern.] } 2. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. } 2... Nc6 { Der Sf3 greift e5 an, dein Springer deckt. [%cal Gc6e5] [%hint Verteidige den Bauern und entwickle dich.] } 3. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. Droht: dxe5. } 3... exd4 { Du räumst das Zentrum ab und zwingst Weiß zum Zurückschlagen. [%hint Warte nicht: Tausche im Zentrum.] } 4. Nxd4 { Weiß holt den Bauern zurück und greift c6 an. [%cal Rd4c6] } 4... Qf6 { Die Dame zielt auf d4 und f2 zugleich. [%cal Gf6d4,Gf6f2] [%hint Greif mit der Dame zwei Schwachstellen an.] } ( 4... Nxd4 ) ( 4... Nf6 ) 5. Be3 { Weiß stützt den Sd4 und den Punkt f2. [%cal Re3d4,Re3f2] } 5... Bc5 { Der zweite Angreifer auf d4 zwingt Weiß zur Deckung. [%cal Gc5d4] [%hint Erhöhe den Druck auf den Sd4.] } 6. c3 { Weiß zieht den Bauern nach c3 und kontrolliert d4. } 6... Nge7 { Deckt den Sc6 und hält die Diagonale der Dame frei. [%cal Ge7c6] [%hint Stütze den Damenspringer mit dem anderen Springer.] } 7. Bc4 { Weiß entwickelt den Läufer nach c4. } 7... O-O { König in Sicherheit, der Turm deckt f7. [%cal Gf8f7] [%hint Jetzt ist der König an der Reihe.] } ( 7... Ne5 ) 8. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 8... Ne5 { Der Springer greift den Lc4 an und deckt f7. [%cal Ge5c4] [%hint Jage den weißen Königsläufer.] } *

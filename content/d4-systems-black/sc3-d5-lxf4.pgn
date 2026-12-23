@@ -1,13 +1,4 @@
 [Event "Colle, Torre, Trompowsky and Veresov: 2.Sc3 d5 3.Lf4 e6 mit Läufertausch"]
 [Result "*"]
 
-1. d4 Nf6 { Du verhinderst sofort e4 und hältst dir alles offen. [%cal Gf6e4] [%hint Entwickle zuerst eine Figur.] }
-( 1... d5 )
-2. Nc3 d5 { Ein Bauer in der Mitte, dein Lc8 bekommt Luft. [%csl Ye4] [%hint Halt das Zentrum gegen e4 fest.] }
-3. Bf4 e6 { Stützt d5 und öffnet dem Lf8 den Weg. [%cal Ge6d5] [%hint Sichere deinen Zentrumsbauern und mach Platz.] }
-4. e3 Bd6 { Du bietest den Tausch gegen den guten Lf4 an. [%cal Gd6f4] [%hint Stell deinen Läufer dem gegnerischen gegenüber.] }
-5. Nf3 Bxf4 { Der starke Läufer verschwindet, c7 ist entlastet. [%csl Yc7] [%hint Nimm den aktiven Läufer vom Brett.] }
-( 5... O-O )
-6. exf4 O-O { König sicher, der Turm kommt ins Spiel. [%hint Bring deinen König in Sicherheit.] }
-7. Bd3 Nbd7 { Bereitet ...c5 oder ...e5 vor. [%cal Gc7c5,Ge6e5] [%hint Entwickle den Damenspringer hinter die Bauern.] }
-*
+1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... Nf6 { Du verhinderst sofort e4 und hältst dir alles offen. [%cal Gf6e4] [%hint Entwickle zuerst eine Figur.] } ( 1... d5 ) 2. Nc3 { Weiß entwickelt den Springer nach c3. Droht: e4. } 2... d5 { Ein Bauer in der Mitte, dein Lc8 bekommt Luft. [%csl Ye4] [%hint Halt das Zentrum gegen e4 fest.] } 3. Bf4 { Weiß entwickelt den Läufer nach f4. } 3... e6 { Stützt d5 und öffnet dem Lf8 den Weg. [%cal Ge6d5] [%hint Sichere deinen Zentrumsbauern und mach Platz.] } 4. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. } 4... Bd6 { Du bietest den Tausch gegen den guten Lf4 an. [%cal Gd6f4] [%hint Stell deinen Läufer dem gegnerischen gegenüber.] } 5. Nf3 { Weiß entwickelt den Springer nach f3. } 5... Bxf4 { Der starke Läufer verschwindet, c7 ist entlastet. [%csl Yc7] [%hint Nimm den aktiven Läufer vom Brett.] } ( 5... O-O ) 6. exf4 { Weiß schlägt den Läufer auf f4 und gewinnt Material. } 6... O-O { König sicher, der Turm kommt ins Spiel. [%hint Bring deinen König in Sicherheit.] } 7. Bd3 { Weiß entwickelt den Läufer nach d3. } 7... Nbd7 { Bereitet ...c5 oder ...e5 vor. [%cal Gc7c5,Ge6e5] [%hint Entwickle den Damenspringer hinter die Bauern.] } *

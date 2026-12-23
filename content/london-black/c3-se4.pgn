@@ -1,16 +1,4 @@
 [Event "London System: 3.c3 cxd4 4.cxd4 Db6 mit 6...Se4"]
 [Result "*"]
 
-1. d4 Nf6 { Erst entwickeln und e4 bewachen, das Zentrum folgt später. [%cal Gf6e4] [%hint Bring zuerst eine Figur heraus.] }
-( 1... d5 )
-2. Bf4 c5 { Du greifst d4 an, ohne ...d5 gespielt zu haben. [%cal Gc5d4] [%hint Fordere den d-Bauern mit einem Flügelbauern.] }
-3. c3 { Weiß will d4 mit dem c-Bauern stützen. [%cal Rc3d4] }
-3... cxd4 { Du tauschst den Flügelbauern gegen den Zentrumsbauern. [%cal Gd4c3] [%hint Schlag in der Mitte.] }
-( 3... Qb6 )
-4. cxd4 Qb6 { Zwei Bauern wackeln: b2 und d4. [%cal Gb6b2,Gb6d4] [%hint Stell die Dame gegen zwei Schwächen.] }
-( 4... d5 )
-5. b3 Nc6 { Nach b3 greifst du eben d4 an. [%cal Gc6d4] [%hint Entwickle mit Blick auf den Zentrumsbauern.] }
-6. Nf3 Ne4 { Der Springer besetzt die Mitte und nimmt c3 ins Visier. [%cal Ge4c3,Ge4f2] [%hint Spring auf das starke Vorpostenfeld.] }
-7. Nbd2 e5 { Du sprengst das Zentrum, der Lf4 hängt mit. [%cal Ge5f4,Ge5d4] [%hint Ein Bauernopfer öffnet deinen Königsläufer.] }
-8. Nxe5 Bb4 { Fesselt den Sd2 und droht auf e5 zu schlagen. [%cal Gb4d2,Gc6e5] [%hint Fessle den Verteidiger mit dem Läufer.] }
-*
+1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... Nf6 { Erst entwickeln und e4 bewachen, das Zentrum folgt später. [%cal Gf6e4] [%hint Bring zuerst eine Figur heraus.] } ( 1... d5 ) 2. Bf4 { Weiß entwickelt den Läufer nach f4. } 2... c5 { Du greifst d4 an, ohne ...d5 gespielt zu haben. [%cal Gc5d4] [%hint Fordere den d-Bauern mit einem Flügelbauern.] } 3. c3 { Weiß will d4 mit dem c-Bauern stützen. [%cal Rc3d4] } 3... cxd4 { Du tauschst den Flügelbauern gegen den Zentrumsbauern. [%cal Gd4c3] [%hint Schlag in der Mitte.] } ( 3... Qb6 ) 4. cxd4 { Weiß schlägt den Bauern auf d4 und gewinnt Material. } 4... Qb6 { Zwei Bauern wackeln: b2 und d4. [%cal Gb6b2,Gb6d4] [%hint Stell die Dame gegen zwei Schwächen.] } ( 4... d5 ) 5. b3 { Weiß öffnet mit b3 das Feld für den Läufer (Fianchetto). } 5... Nc6 { Nach b3 greifst du eben d4 an. [%cal Gc6d4] [%hint Entwickle mit Blick auf den Zentrumsbauern.] } 6. Nf3 { Weiß entwickelt den Springer nach f3. Droht: Sc3. } 6... Ne4 { Der Springer besetzt die Mitte und nimmt c3 ins Visier. [%cal Ge4c3,Ge4f2] [%hint Spring auf das starke Vorpostenfeld.] } 7. Nbd2 { Weiß entwickelt den Springer nach d2 und greift den Springer e4 an. Droht: Sxe4. } 7... e5 { Du sprengst das Zentrum, der Lf4 hängt mit. [%cal Ge5f4,Ge5d4] [%hint Ein Bauernopfer öffnet deinen Königsläufer.] } 8. Nxe5 { Weiß schlägt den Bauern auf e5 und tauscht ab. Droht: Sxe4. } 8... Bb4 { Fesselt den Sd2 und droht auf e5 zu schlagen. [%cal Gb4d2,Gc6e5] [%hint Fessle den Verteidiger mit dem Läufer.] } *

@@ -1,15 +1,4 @@
 [Event "Bishop's Opening: Frankenstein-Dracula mit 4.Lxf7+ Kxf7"]
 [Result "*"]
 
-1. e4 e5 { Du kämpfst um das Zentrum und öffnest den Lf8. [%cal Gf8c5] [%hint Antworte symmetrisch mit dem Königsbauern.] }
-2. Bc4 Nf6 { Du greifst e4 an, statt nur zu entwickeln. [%cal Gf6e4] [%hint Setz den weißen Bauern unter Druck.] }
-3. Nc3 { Weiß deckt e4 mit dem Springer. [%cal Rc3e4] }
-3... Nxe4 { Du holst e4, denn Sxe4 wird mit ...d5 beantwortet. [%cal Gd7d5] [%hint Schlag, bevor Weiß alles deckt.] }
-( 3... Bc5 )
-4. Bxf7+ { Weiß opfert den Läufer, um deinen König zu entblößen. [%csl Rf7] }
-4... Kxf7 { Du nimmst den Läufer, dein König bleibt ohne Rochade. [%hint Wehr das Schach ab und räum ab.] }
-5. Nxe4 d5 { Der Bauer greift den Se4 an und befreit den Lc8. [%cal Gd5e4] [%hint Vertreib den Springer aus dem Zentrum.] }
-6. Qf3+ Kg8 { Der König geht nach g8, dort ist er sicherer. [%csl Yg8] [%hint Bring den König vom Schach weg, ganz nach hinten.] }
-7. Ng3 Nc6 { Du entwickelst den Springer mit Blick auf d4. [%cal Gc6d4] [%hint Bring den Damenspringer ins Spiel.] }
-8. Qh5 g6 { Der Bauer verjagt die Dame und deckt f5. [%cal Gg6h5] [%hint Greif die weiße Dame mit Tempo an.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du kämpfst um das Zentrum und öffnest den Lf8. [%cal Gf8c5] [%hint Antworte symmetrisch mit dem Königsbauern.] } 2. Bc4 { Weiß entwickelt den Läufer nach c4. } 2... Nf6 { Du greifst e4 an, statt nur zu entwickeln. [%cal Gf6e4] [%hint Setz den weißen Bauern unter Druck.] } 3. Nc3 { Weiß deckt e4 mit dem Springer. [%cal Rc3e4] } 3... Nxe4 { Du holst e4, denn Sxe4 wird mit ...d5 beantwortet. [%cal Gd7d5] [%hint Schlag, bevor Weiß alles deckt.] } ( 3... Bc5 ) 4. Bxf7+ { Weiß opfert den Läufer, um deinen König zu entblößen. [%csl Rf7] } 4... Kxf7 { Du nimmst den Läufer, dein König bleibt ohne Rochade. [%hint Wehr das Schach ab und räum ab.] } 5. Nxe4 { Weiß schlägt den Springer auf e4 und gewinnt Material. Droht: d4. } 5... d5 { Der Bauer greift den Se4 an und befreit den Lc8. [%cal Gd5e4] [%hint Vertreib den Springer aus dem Zentrum.] } 6. Qf3+ { Weiß stellt die Dame nach f3 und gibt Schach. } 6... Kg8 { Der König geht nach g8, dort ist er sicherer. [%csl Yg8] [%hint Bring den König vom Schach weg, ganz nach hinten.] } 7. Ng3 { Weiß zieht den Springer nach g3. Droht: d4. } 7... Nc6 { Du entwickelst den Springer mit Blick auf d4. [%cal Gc6d4] [%hint Bring den Damenspringer ins Spiel.] } 8. Qh5 { Weiß stellt die Dame nach h5. } 8... g6 { Der Bauer verjagt die Dame und deckt f5. [%cal Gg6h5] [%hint Greif die weiße Dame mit Tempo an.] } *

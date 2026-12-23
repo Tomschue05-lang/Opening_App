@@ -1,20 +1,3 @@
-[Event "Philidor Defense: 4...Le7? 5.dxe5 und 6.Dd5 (Falle)"]
 [Result "*"]
 
-1. e4 { Du nimmst Raum und machst Dame und Läufer frei. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
-1... e5
-2. Nf3 { Entwickelt und greift e5 an. [%cal Gf3e5] [%hint Entwickle mit einem Angriff.] }
-2... d6 { Schwarz deckt e5 und öffnet dem Lc8 den Weg. [%cal Rc8g4] }
-3. d4 { Fordert e5 heraus und öffnet den Lc1. [%cal Gd4e5] [%hint Greif den schwarzen Zentrumsbauern an.] }
-( 3. Bc4 )
-3... Nd7 { Schwarz deckt e5 und sperrt dabei den Lc8. [%cal Rd7e5] }
-4. Bc4 { Zielt sofort auf f7. [%cal Gc4f7] [%hint Stell den Läufer auf seine beste Diagonale.] }
-( 4. dxe5 )
-4... Be7 { Ein Fehler: Nach dxe5 wird f7 sehr schwach. [%csl Yf7] }
-5. dxe5 { Nimmt e5 und bestraft das passive ...Le7. [%cal Gd1d5] [%hint Hol dir den Zentrumsbauern.] }
-( 5. O-O? { Zu ruhig: Schwarz entwickelt sich, dein großer Vorteil ist weg. } )
-5... dxe5 { Der Rückschlag lässt deine Dame nach d5. [%csl Yd5] }
-6. Qd5 { Droht Matt auf f7 und greift b7 an. [%cal Gd5f7,Gd5b7] [%hint Die Dame kann vieles auf einmal drohen.] }
-6... Nh6
-7. Bxh6 { Räumt den Verteidiger, auf ...gxh6 folgt Matt auf f7. [%cal Gd5f7] [%hint Nimm den Springer, der f7 verteidigt.] }
-*
+1. e4 { Du nimmst Raum und machst Dame und Läufer frei. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nf3 { Entwickelt und greift e5 an. [%cal Gf3e5] [%hint Entwickle mit einem Angriff.] } 2... d6 { Schwarz deckt e5 und öffnet dem Lc8 den Weg. [%cal Rc8g4] } 3. d4 { Fordert e5 heraus und öffnet den Lc1. [%cal Gd4e5] [%hint Greif den schwarzen Zentrumsbauern an.] } ( 3. Bc4 ) 3... Nd7 { Schwarz deckt e5 und sperrt dabei den Lc8. [%cal Rd7e5] } 4. Bc4 { Zielt sofort auf f7. [%cal Gc4f7] [%hint Stell den Läufer auf seine beste Diagonale.] } ( 4. dxe5 ) 4... Be7 { Ein Fehler: Nach dxe5 wird f7 sehr schwach. [%csl Yf7] } 5. dxe5 { Nimmt e5 und bestraft das passive ...Le7. [%cal Gd1d5] [%hint Hol dir den Zentrumsbauern.] } ( 5. O-O $2 { Zu ruhig: Schwarz entwickelt sich, dein großer Vorteil ist weg. } ) 5... dxe5 { Der Rückschlag lässt deine Dame nach d5. [%csl Yd5] } 6. Qd5 { Droht Matt auf f7 und greift b7 an. [%cal Gd5f7,Gd5b7] [%hint Die Dame kann vieles auf einmal drohen.] } 6... Nh6 { Schwarz entwickelt den Springer nach h6. Droht: c6. } 7. Bxh6 { Räumt den Verteidiger, auf ...gxh6 folgt Matt auf f7. [%cal Gd5f7] [%hint Nimm den Springer, der f7 verteidigt.] } *

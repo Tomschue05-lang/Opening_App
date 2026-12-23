@@ -1,20 +1,4 @@
 [Event "Owen, Nimzowitsch and St. George: 1...a6 2.d4 b5 mit 6.e5"]
 [Result "*"]
 
-1. e4 { Der e-Bauer öffnet Lf1 und Dame. [%cal Ge4d5,Ge4f5] [%hint Starte mit dem Königsbauern.] }
-1... a6 { Schwarz bereitet ...b5 und den Läufer auf b7 vor. [%cal Rb7b5] }
-2. d4 { Schwarz zieht am Rand, du nimmst das volle Zentrum. [%cal Gd4c5] [%hint Nutze das Tempo im Zentrum.] }
-2... b5
-3. Nf3 { Ruhig entwickeln, der b-Bauer läuft nicht weg. [%hint Entwickle den Königsspringer.] }
-3... Bb7
-4. Bd3 { Deckt e4 und greift nebenbei b5 an. [%cal Gd3b5,Gd3e4] [%hint Ein Läuferzug, der zwei Aufgaben erfüllt.] }
-( 4. Nc3? { ...b4 vertreibt den Springer und der Bauer e4 fällt. } )
-4... e6
-5. O-O { Vor dem Vorstoß kommt der König aus der Mitte. [%hint Schließe die Königsentwicklung ab.] }
-5... Nf6
-6. e5 { Verjagt den Sf6 und öffnet die Diagonale nach h7. [%cal Ge5f6,Gd3h7] [%hint Schick den Springer weg und gewinn Raum.] }
-6... Nd5
-7. a4 { Der Randbauer greift die vorgerückte Kette an. [%cal Ga4b5] [%hint Rüttle am schwarzen b-Bauern.] }
-7... Be7
-8. Re1 { Der Turm stellt sich hinter deinen Keil. [%cal Ge1e5] [%hint Stärke den weit vorgerückten Bauern.] }
-*
+1. e4 { Der e-Bauer öffnet Lf1 und Dame. [%cal Ge4d5,Ge4f5] [%hint Starte mit dem Königsbauern.] } 1... a6 { Schwarz bereitet ...b5 und den Läufer auf b7 vor. [%cal Rb7b5] } 2. d4 { Schwarz zieht am Rand, du nimmst das volle Zentrum. [%cal Gd4c5] [%hint Nutze das Tempo im Zentrum.] } 2... b5 { Schwarz zieht den Bauern nach b5. } 3. Nf3 { Ruhig entwickeln, der b-Bauer läuft nicht weg. [%hint Entwickle den Königsspringer.] } 3... Bb7 { Schwarz entwickelt den Läufer nach b7 und greift den Bauern e4 an. Droht: Lxe4. } 4. Bd3 { Deckt e4 und greift nebenbei b5 an. [%cal Gd3b5,Gd3e4] [%hint Ein Läuferzug, der zwei Aufgaben erfüllt.] } ( 4. Nc3 $2 { ...b4 vertreibt den Springer und der Bauer e4 fällt. } ) 4... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. } 5. O-O { Vor dem Vorstoß kommt der König aus der Mitte. [%hint Schließe die Königsentwicklung ab.] } 5... Nf6 { Schwarz entwickelt den Springer nach f6. Droht: Sxe4. } 6. e5 { Verjagt den Sf6 und öffnet die Diagonale nach h7. [%cal Ge5f6,Gd3h7] [%hint Schick den Springer weg und gewinn Raum.] } 6... Nd5 { Schwarz zieht den Springer nach d5. } 7. a4 { Der Randbauer greift die vorgerückte Kette an. [%cal Ga4b5] [%hint Rüttle am schwarzen b-Bauern.] } 7... Be7 { Schwarz entwickelt den Läufer nach e7. } 8. Re1 { Der Turm stellt sich hinter deinen Keil. [%cal Ge1e5] [%hint Stärke den weit vorgerückten Bauern.] } *

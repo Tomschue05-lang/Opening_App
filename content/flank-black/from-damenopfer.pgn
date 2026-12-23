@@ -1,12 +1,4 @@
 [Event "Flank Openings: From-Gambit 4.Sc3 Dh4+: Damenopfer mit Matt (Falle)"]
 [Result "*"]
 
-1. f4 e5 { Du bietest einen Bauern für schnellen Angriff an. [%cal Ge5f4] [%hint Antworte sofort mitten im Zentrum.] }
-2. fxe5 d6 { Du lockst den Bauern weg und befreist den Lc8. [%cal Gd6e5] [%hint Greif den vorgerückten Bauern erneut an.] }
-( 2... Qh4+? { Nach g3 kommt Weiß bequem mit Sc3 heraus und du verlierst Zeit. } )
-3. exd6 Bxd6 { Der Läufer zielt auf h2, ...Dh4+ wird sehr gefährlich. [%cal Gd6h2,Gd8h4] [%hint Nimm zurück und richte den Blick auf h2.] }
-4. Nc3 { Weiß entwickelt sich, lässt aber h4 für deine Dame frei. [%csl Yh4] }
-4... Qh4+ { Das Schach zwingt g3 und nimmt h2 ins Visier. [%cal Gh4e1] [%hint Die Schräge zum König ist offen.] }
-5. g3 Qxg3+ { Das Damenopfer lockt den h-Bauern nach g3. [%cal Gg3e1] [%hint Opfere die stärkste Figur.] }
-6. hxg3 Bxg3# { Matt: Der Läufer reicht bis e1. [%cal Gg3e1] [%hint Vollende den Angriff mit der letzten Figur.] }
-*
+1. f4 { Weiß zieht den Bauern nach f4 und kontrolliert e5. } 1... e5 { Du bietest einen Bauern für schnellen Angriff an. [%cal Ge5f4] [%hint Antworte sofort mitten im Zentrum.] } 2. fxe5 { Weiß schlägt den Bauern auf e5 und gewinnt Material. } 2... d6 { Du lockst den Bauern weg und befreist den Lc8. [%cal Gd6e5] [%hint Greif den vorgerückten Bauern erneut an.] } ( 2... Qh4+ $2 { Nach g3 kommt Weiß bequem mit Sc3 heraus und du verlierst Zeit. } ) 3. exd6 { Weiß schlägt den Bauern auf d6 und tauscht ab. Droht: dxc7. } 3... Bxd6 { Der Läufer zielt auf h2, ...Dh4+ wird sehr gefährlich. [%cal Gd6h2,Gd8h4] [%hint Nimm zurück und richte den Blick auf h2.] } 4. Nc3 { Weiß entwickelt sich, lässt aber h4 für deine Dame frei. [%csl Yh4] } 4... Qh4+ { Das Schach zwingt g3 und nimmt h2 ins Visier. [%cal Gh4e1] [%hint Die Schräge zum König ist offen.] } 5. g3 { Weiß öffnet mit g3 das Feld für den Läufer (Fianchetto) und greift die Dame h4 an. Droht: gxh4. } 5... Qxg3+ { Das Damenopfer lockt den h-Bauern nach g3. [%cal Gg3e1] [%hint Opfere die stärkste Figur.] } 6. hxg3 { Weiß schlägt die Dame auf g3 und tauscht ab. Droht: Se4. } 6... Bxg3# { Matt: Der Läufer reicht bis e1. [%cal Gg3e1] [%hint Vollende den Angriff mit der letzten Figur.] } *

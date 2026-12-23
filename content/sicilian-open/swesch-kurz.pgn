@@ -1,27 +1,4 @@
 [Event "Open Sicilian: 4...Sf6 5.Sc3 e5: Sweschnikow mit 12.Sc2"]
 [Result "*"]
 
-1. e4 { Besetze das Zentrum und öffne Läufer und Dame. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] }
-1... c5
-2. Nf3 { Der Springer bereitet d4 vor. [%cal Gf3d4] [%hint Entwickle und bereite den Zentrumsvorstoß vor.] }
-2... Nc6
-3. d4 { Sprenge das Zentrum, bevor Schwarz sich einrichtet. [%cal Gd4c5] [%hint Öffne jetzt das Zentrum.] }
-3... cxd4
-4. Nxd4 { Der Springer steht zentral und drückt auf c6. [%cal Gd4c6] [%hint Schlag zurück mit dem Springer.] }
-4... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
-5. Nc3 { Dein Springer deckt den angegriffenen e-Bauern. [%cal Gc3e4] [%hint Antworte auf den Angriff gegen e4.] }
-5... e5
-6. Ndb5 { Der Springer weicht aus und zielt auf d6. [%cal Gb5d6] [%hint Such das schwache Feld im Zentrum.] }
-6... d6
-7. Bg5 { Fessle den Sf6, der d5 verteidigt. [%cal Gg5f6] [%hint Greif den Wächter des Zentrums an.] }
-7... a6
-8. Na3 { Kurzer Umweg, später geht es über c2 zurück. [%cal Ga3c2] [%hint Bring den Springer in Sicherheit.] }
-8... b5
-9. Nd5 { Der Vorposten auf d5 ist jetzt dein. [%cal Gd5f6] [%hint Setz dich ins Loch.] }
-9... Be7
-10. Bxf6 { So verliert Schwarz den Gegner deines Sd5. [%cal Gf6e7] [%hint Tausch den störenden Springer.] }
-10... Bxf6
-11. c3 { Der Bauer nimmt b4 und stützt d4. [%csl Yb4,Yd4] [%hint Mach dein Zentrum fest.] }
-11... O-O
-12. Nc2 { Der Randspringer findet zurück ins Spiel. [%cal Gc2e3] [%hint Hol den Randspringer wieder ins Spiel.] }
-*
+1. e4 { Besetze das Zentrum und öffne Läufer und Dame. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] } 1... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. } 2. Nf3 { Der Springer bereitet d4 vor. [%cal Gf3d4] [%hint Entwickle und bereite den Zentrumsvorstoß vor.] } 2... Nc6 { Schwarz entwickelt den Springer nach c6. } 3. d4 { Sprenge das Zentrum, bevor Schwarz sich einrichtet. [%cal Gd4c5] [%hint Öffne jetzt das Zentrum.] } 3... cxd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. Droht: Sf6. } 4. Nxd4 { Der Springer steht zentral und drückt auf c6. [%cal Gd4c6] [%hint Schlag zurück mit dem Springer.] } 4... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] } 5. Nc3 { Dein Springer deckt den angegriffenen e-Bauern. [%cal Gc3e4] [%hint Antworte auf den Angriff gegen e4.] } 5... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und greift den Springer d4 an. Droht: exd4. } 6. Ndb5 { Der Springer weicht aus und zielt auf d6. [%cal Gb5d6] [%hint Such das schwache Feld im Zentrum.] } 6... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. } 7. Bg5 { Fessle den Sf6, der d5 verteidigt. [%cal Gg5f6] [%hint Greif den Wächter des Zentrums an.] } 7... a6 { Schwarz zieht den Bauern nach a6 und greift den Springer b5 an. Droht: axb5. } 8. Na3 { Kurzer Umweg, später geht es über c2 zurück. [%cal Ga3c2] [%hint Bring den Springer in Sicherheit.] } 8... b5 { Schwarz zieht den Bauern nach b5. Droht: b4. } 9. Nd5 { Der Vorposten auf d5 ist jetzt dein. [%cal Gd5f6] [%hint Setz dich ins Loch.] } 9... Be7 { Schwarz entwickelt den Läufer nach e7. Droht: Sxe4. } 10. Bxf6 { So verliert Schwarz den Gegner deines Sd5. [%cal Gf6e7] [%hint Tausch den störenden Springer.] } 10... Bxf6 { Schwarz schlägt den Läufer auf f6 und tauscht ab. } 11. c3 { Der Bauer nimmt b4 und stützt d4. [%csl Yb4,Yd4] [%hint Mach dein Zentrum fest.] } 11... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 12. Nc2 { Der Randspringer findet zurück ins Spiel. [%cal Gc2e3] [%hint Hol den Randspringer wieder ins Spiel.] } *

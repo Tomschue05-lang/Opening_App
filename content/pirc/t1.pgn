@@ -1,11 +1,4 @@
-[Event "Falle: 6...Sd5?? verliert eine Figur"]
 [Site "Opening-Trainer"]
-[Date "????.??.??"]
-[Round "?"]
-[White "?"]
-[Black "?"]
 [Result "*"]
 
-1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Bc4 Bg7 5. Qe2 O-O 6. e5 { Der Sf6 hat kein gutes Feld. } 6... Nd5
-{ Der Sd5 ist nicht genug gedeckt. } 7. Bxd5 { Der Springer fällt. [%hint Wer schützt den Sd5?] }
-7... c6 8. Bb3 { Eine Figur mehr. [%hint Der Läufer wird angegriffen.] } ( 8. Be4 ) 8... b5 *
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. } 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 2... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: Sxe4. } 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... g6 { Schwarz öffnet mit g6 das Feld für den Läufer (Fianchetto). } 4. Bc4 { Weiß entwickelt den Läufer nach c4. } 4... Bg7 { Schwarz entwickelt den Läufer nach g7. } 5. Qe2 { Weiß stellt die Dame nach e2. } 5... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: Sc6. } 6. e5 { Der Sf6 hat kein gutes Feld. } 6... Nd5 { Der Sd5 ist nicht genug gedeckt. } 7. Bxd5 { Der Springer fällt. [%hint Wer schützt den Sd5?] } 7... c6 { Schwarz zieht den Bauern nach c6 und greift den Läufer d5 an. Droht: cxd5. } 8. Bb3 { Eine Figur mehr. [%hint Der Läufer wird angegriffen.] } ( 8. Be4 ) 8... b5 { Schwarz zieht den Bauern nach b5. Droht: a5. } *

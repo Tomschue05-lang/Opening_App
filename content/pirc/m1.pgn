@@ -1,39 +1,5 @@
 [Event "Topalow mit Schwarz: Eröffnung"]
 [Site "Opening-Trainer"]
-[Date "????.??.??"]
-[Round "?"]
-[White "?"]
-[Black "?"]
 [Result "*"]
 
-1. e4 d6
-{ Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
-( 1... e6 ) ( 1... c5 ) ( 1... e5 ) ( 1... c6 ) 2. d4 Nf6
-{ Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] } ( 2... e5 ) (
-2... g6 ) ( 2... c6 ) 3. Nc3 g6
-{ Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] } ( 3... e5 )
-( 3... e6 ) ( 3... Nbd7 ) 4. Be3 Bg7
-{ Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] }
-( 4... c6 ) ( 4... a6 ) ( 4... Nc6 ) 5. Qd2 c6
-{ Keine Rochade, der König bleibt flexibel. [%cal Gb7b5] [%hint Halte den König in der Mitte und bereite ...b5 vor.] }
-( 5... O-O ) ( 5... a6 ) ( 5... Ng4 ) 6. f3 b5
-{ Raum, ...b4 liegt in der Luft. [%cal Gb5b4] [%hint Raum am Damenflügel.] } ( 6... Nbd7 ) 7. Nge2
-Nbd7
-{ Flexibel: ...e5 und ...Sb6 sind vorbereitet. [%cal Ge7e5] [%hint Ein flexibler Springerzug.] } (
-7... h5 ) ( 7... a5 ) ( 7... h6 ) 8. Bh6 Bxh6
-{ Selbst tauschen statt zurückziehen. [%hint Tausch die Läufer.] } 9. Qxh6 Bb7
-{ Eine neue lange Diagonale. [%cal Gb7e4] [%hint Der Läufer sucht eine neue lange Diagonale.] } (
-9... Qb6 ) ( 9... Qa5 ) ( 9... b4 ) 10. a3 e5
-{ Der Zentrumshebel. [%cal Ge5d4] [%hint Der Hebel im Zentrum.] } ( 10... Qb6 ) ( 10... a6 ) (
-10... Qc7 ) 11. O-O-O Qe7
-{ Deckt e5, Platz für die lange Rochade. [%cal Ge8c8] [%hint Die Dame deckt e5 und macht die Grundreihe frei.] }
-( 11... a5 ) ( 11... Qc7 ) 12. Kb1 a6
-{ Sichert b5 vor der langen Rochade. [%csl Yb5] [%hint Sichere den Bauern b5.] } ( 12... a5 ) (
-12... O-O-O ) ( 12... Nb6 ) 13. Nc1 O-O-O
-{ Lang rochiert: Der weiße Sturm läuft ins Leere. [%hint Wohin mit dem König, wenn Weiß lang rochiert hat und am Königsflügel stürmt?] }
-( 13... exd4 ) 14. Nb3 exd4
-{ Tausch, die e-Linie öffnet sich. [%cal Gh8e8] [%hint Tausch im Zentrum.] } 15. Rxd4 c5
-{ Vertreibt den Turm d4 mit Tempo. [%cal Gc5d4] [%hint Ein Bauernzug vertreibt den Turm.] } ( 15...
-Nb6 ) ( 15... Rhe8 ) ( 15... d5 ) 16. Rd1 Nb6
-{ Normale Stellung, gleich wird es scharf. [%hint Der Springer sucht ein neues Feld am Damenflügel.] }
-( 16... Rhe8 ) ( 16... Kb8 ) ( 16... d5 ) *
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] } ( 1... e6 ) ( 1... c5 ) ( 1... e5 ) ( 1... c6 ) 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] } ( 2... e5 ) ( 2... g6 ) ( 2... c6 ) 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] } ( 3... e5 ) ( 3... e6 ) ( 3... Nbd7 ) 4. Be3 { Weiß entwickelt den Läufer nach e3. } 4... Bg7 { Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] } ( 4... c6 ) ( 4... a6 ) ( 4... Nc6 ) 5. Qd2 { Weiß stellt die Dame nach d2. } 5... c6 { Keine Rochade, der König bleibt flexibel. [%cal Gb7b5] [%hint Halte den König in der Mitte und bereite ...b5 vor.] } ( 5... O-O ) ( 5... a6 ) ( 5... Ng4 ) 6. f3 { Weiß zieht den Bauern nach f3 und kontrolliert e4. } 6... b5 { Raum, ...b4 liegt in der Luft. [%cal Gb5b4] [%hint Raum am Damenflügel.] } ( 6... Nbd7 ) 7. Nge2 { Weiß entwickelt den Springer nach e2. } 7... Nbd7 { Flexibel: ...e5 und ...Sb6 sind vorbereitet. [%cal Ge7e5] [%hint Ein flexibler Springerzug.] } ( 7... h5 ) ( 7... a5 ) ( 7... h6 ) 8. Bh6 { Weiß zieht den Läufer nach h6 und greift den Läufer g7 an. Droht: Lxg7. } 8... Bxh6 { Selbst tauschen statt zurückziehen. [%hint Tausch die Läufer.] } 9. Qxh6 { Weiß schlägt den Läufer auf h6 und gewinnt Material. } 9... Bb7 { Eine neue lange Diagonale. [%cal Gb7e4] [%hint Der Läufer sucht eine neue lange Diagonale.] } ( 9... Qb6 ) ( 9... Qa5 ) ( 9... b4 ) 10. a3 { Weiß zieht den Bauern nach a3. } 10... e5 { Der Zentrumshebel. [%cal Ge5d4] [%hint Der Hebel im Zentrum.] } ( 10... Qb6 ) ( 10... a6 ) ( 10... Qc7 ) 11. O-O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 11... Qe7 { Deckt e5, Platz für die lange Rochade. [%cal Ge8c8] [%hint Die Dame deckt e5 und macht die Grundreihe frei.] } ( 11... a5 ) ( 11... Qc7 ) 12. Kb1 { Weiß zieht den König nach b1. } 12... a6 { Sichert b5 vor der langen Rochade. [%csl Yb5] [%hint Sichere den Bauern b5.] } ( 12... a5 ) ( 12... O-O-O ) ( 12... Nb6 ) 13. Nc1 { Weiß zieht den Springer nach c1. } 13... O-O-O { Lang rochiert: Der weiße Sturm läuft ins Leere. [%hint Wohin mit dem König, wenn Weiß lang rochiert hat und am Königsflügel stürmt?] } ( 13... exd4 ) 14. Nb3 { Weiß entwickelt den Springer nach b3. } 14... exd4 { Tausch, die e-Linie öffnet sich. [%cal Gh8e8] [%hint Tausch im Zentrum.] } 15. Rxd4 { Weiß schlägt den Bauern auf d4 und gewinnt Material. } 15... c5 { Vertreibt den Turm d4 mit Tempo. [%cal Gc5d4] [%hint Ein Bauernzug vertreibt den Turm.] } ( 15... Nb6 ) ( 15... Rhe8 ) ( 15... d5 ) 16. Rd1 { Weiß stellt den Turm nach d1. } 16... Nb6 { Normale Stellung, gleich wird es scharf. [%hint Der Springer sucht ein neues Feld am Damenflügel.] } ( 16... Rhe8 ) ( 16... Kb8 ) ( 16... d5 ) *

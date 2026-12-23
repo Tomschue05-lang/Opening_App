@@ -1,13 +1,4 @@
 [Event "Sicilian Defense: 2.Lc4 e6: gegen den Bowdler-Angriff"]
 [Result "*"]
 
-1. e4 c5 { Asymmetrisch: c5 kämpft um d4, ohne e5 festzulegen. [%cal Gc5d4] [%hint Der c-Bauer zwei Felder.] }
-2. Bc4 { Der Läufer zielt früh auf f7. [%cal Rc4f7] }
-2... e6 { Stützt d5 und nimmt dem Lc4 die Diagonale. [%cal Ge6d5] [%hint Bereite ...d5 mit dem e-Bauern vor.] }
-3. Nf3 a6 { Verhindert Figuren auf b5. [%csl Yb5] [%hint Sichere das Feld am Damenflügel.] }
-( 3... Nc6 )
-4. a4 Nc6 { Entwickelt den Springer und kontrolliert d4. [%cal Gc6d4] [%hint Bring den Damenspringer ins Spiel.] }
-5. c3 d5 { Du schlägst im Zentrum zu und greifst den Lc4 an. [%cal Gd5c4,Gd5e4] [%hint Stoß jetzt mit dem Damenbauern vor.] }
-6. exd5 exd5 { Der e-Bauer schlägt zurück und attackiert den Läufer. [%cal Gd5c4] [%hint Nimm so, dass dein Damenläufer frei wird.] }
-7. Ba2 Qe7+ { Schach: Weiß muss reagieren, bevor er sich entwickelt. [%cal Ge7e1] [%hint Störe den weißen König sofort.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... c5 { Asymmetrisch: c5 kämpft um d4, ohne e5 festzulegen. [%cal Gc5d4] [%hint Der c-Bauer zwei Felder.] } 2. Bc4 { Der Läufer zielt früh auf f7. [%cal Rc4f7] } 2... e6 { Stützt d5 und nimmt dem Lc4 die Diagonale. [%cal Ge6d5] [%hint Bereite ...d5 mit dem e-Bauern vor.] } 3. Nf3 { Weiß entwickelt den Springer nach f3. } 3... a6 { Verhindert Figuren auf b5. [%csl Yb5] [%hint Sichere das Feld am Damenflügel.] } ( 3... Nc6 ) 4. a4 { Weiß zieht den Bauern nach a4. } 4... Nc6 { Entwickelt den Springer und kontrolliert d4. [%cal Gc6d4] [%hint Bring den Damenspringer ins Spiel.] } 5. c3 { Weiß zieht den Bauern nach c3 und kontrolliert d4. } 5... d5 { Du schlägst im Zentrum zu und greifst den Lc4 an. [%cal Gd5c4,Gd5e4] [%hint Stoß jetzt mit dem Damenbauern vor.] } 6. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: dxc6. } 6... exd5 { Der e-Bauer schlägt zurück und attackiert den Läufer. [%cal Gd5c4] [%hint Nimm so, dass dein Damenläufer frei wird.] } 7. Ba2 { Weiß zieht den Läufer nach a2. } 7... Qe7+ { Schach: Weiß muss reagieren, bevor er sich entwickelt. [%cal Ge7e1] [%hint Störe den weißen König sofort.] } *

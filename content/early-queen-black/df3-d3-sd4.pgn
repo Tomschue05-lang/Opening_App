@@ -1,19 +1,4 @@
 [Event "Wayward Queen Attack: 4.d3 Sd4 5.Dd1 d5"]
 [Result "*"]
 
-1. e4 e5 { Du besetzt die Mitte und gibst deinen Figuren Luft. [%cal Ge5d4,Ge5f4] [%hint Antworte klassisch auf den Königsbauern.] }
-2. Qf3 { Die Dame zielt auf f7 und wartet auf Lc4. [%cal Rf3f7] }
-2... Nc6 { Du deckst e5 und schielst mit ...Sd4 zur Dame. [%cal Gc6d4] [%hint Entwickle den Damenspringer zuerst.] }
-3. Bc4 Nf6 { Der Springer sperrt f7 ab und greift e4 an. [%cal Gf6e4] [%hint Wehr das Matt mit Entwicklung ab.] }
-4. d3 { Weiß stützt e4, die Dame bleibt exponiert. [%cal Rd3e4] }
-4... Nd4 { Der Springer trifft Dame und c2 zugleich. [%cal Gd4f3,Gd4c2] [%hint Stoß den Springer mitten ins Lager.] }
-( 4... Bc5? { Weiß bekommt Zeit für Se2, und dein Vorteil ist weg. } )
-( 4... h6? { Zu langsam: Weiß entwickelt sich und atmet auf. } )
-5. Qd1 d5 { Du reißt die Mitte auf, während Weiß noch hinterherhinkt. [%cal Gd5c4,Gd5e4] [%hint Nutze den Vorsprung für einen Zentrumsstoß.] }
-( 5... Bc5? { Nach c3 weicht dein Springer zurück, die Chance ist vorbei. } )
-( 5... d6? { Weiß spielt c3 und hält die Stellung in der Waage. } )
-6. exd5 b5 { Du gibst den Bauern vorerst und treibst den Läufer. [%cal Gb5c4] [%hint Greif den Läufer am Damenflügel an.] }
-7. Bb3 a5 { Du drohst, den Lb3 mit ...a4 zu fangen. [%cal Ga5a4] [%hint Nimm dem Läufer seine Fluchtfelder.] }
-8. c3 Nxb3 { Du tauschst den starken Läufer gegen deinen Springer. [%cal Gb3a1] [%hint Nimm die Figur, die so lange störte.] }
-9. axb3 Nxd5 { Du holst d5 zurück und stellst den Springer zentral. [%cal Gd5c3] [%hint Sammle den Bauern im Zentrum ein.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du besetzt die Mitte und gibst deinen Figuren Luft. [%cal Ge5d4,Ge5f4] [%hint Antworte klassisch auf den Königsbauern.] } 2. Qf3 { Die Dame zielt auf f7 und wartet auf Lc4. [%cal Rf3f7] } 2... Nc6 { Du deckst e5 und schielst mit ...Sd4 zur Dame. [%cal Gc6d4] [%hint Entwickle den Damenspringer zuerst.] } 3. Bc4 { Weiß entwickelt den Läufer nach c4. Droht: Dxf7#. } 3... Nf6 { Der Springer sperrt f7 ab und greift e4 an. [%cal Gf6e4] [%hint Wehr das Matt mit Entwicklung ab.] } 4. d3 { Weiß stützt e4, die Dame bleibt exponiert. [%cal Rd3e4] } 4... Nd4 { Der Springer trifft Dame und c2 zugleich. [%cal Gd4f3,Gd4c2] [%hint Stoß den Springer mitten ins Lager.] } ( 4... Bc5 $2 { Weiß bekommt Zeit für Se2, und dein Vorteil ist weg. } ) ( 4... h6 $2 { Zu langsam: Weiß entwickelt sich und atmet auf. } ) 5. Qd1 { Weiß stellt die Dame nach d1. Droht: c3. } 5... d5 { Du reißt die Mitte auf, während Weiß noch hinterherhinkt. [%cal Gd5c4,Gd5e4] [%hint Nutze den Vorsprung für einen Zentrumsstoß.] } ( 5... Bc5 $2 { Nach c3 weicht dein Springer zurück, die Chance ist vorbei. } ) ( 5... d6 $2 { Weiß spielt c3 und hält die Stellung in der Waage. } ) 6. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: c3. } 6... b5 { Du gibst den Bauern vorerst und treibst den Läufer. [%cal Gb5c4] [%hint Greif den Läufer am Damenflügel an.] } 7. Bb3 { Weiß zieht den Läufer nach b3. } 7... a5 { Du drohst, den Lb3 mit ...a4 zu fangen. [%cal Ga5a4] [%hint Nimm dem Läufer seine Fluchtfelder.] } 8. c3 { Weiß zieht den Bauern nach c3 und greift den Springer d4 an. Droht: cxd4. } 8... Nxb3 { Du tauschst den starken Läufer gegen deinen Springer. [%cal Gb3a1] [%hint Nimm die Figur, die so lange störte.] } 9. axb3 { Weiß schlägt den Springer auf b3 und gewinnt Material. Droht: c4. } 9... Nxd5 { Du holst d5 zurück und stellst den Springer zentral. [%cal Gd5c3] [%hint Sammle den Bauern im Zentrum ein.] } *

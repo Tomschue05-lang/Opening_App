@@ -1,16 +1,4 @@
 [Event "Réti Opening: 1...e5 2.Sxe5 Sc6 3.Sxc6 dxc6"]
 [Result "*"]
 
-1. Nf3 { Das Réti-System: Der Springer kontrolliert e5 und d4. [%hint Entwickle den Königsspringer zum Zentrum.] }
-1... e5 { Schwarz opfert einen Bauern für schnelle Entwicklung. [%csl Ye5] }
-2. Nxe5 { Du nimmst den ungedeckten Bauern. [%cal Ge5f7] [%hint Schlag zu, der Bauer ist frei.] }
-( 2. e4? { Du lässt den Bauern e5 liegen und verschenkst viel. } )
-2... Nc6
-3. Nxc6 { Du nimmst den Springer und greifst die Dame an. [%cal Gc6d8] [%hint Tausch die Figur, die dich angreift.] }
-3... dxc6
-4. d4 { Du hast einen Bauern mehr und nimmst das Zentrum. [%cal Gd4e5] [%hint Besetz das Zentrum sofort.] }
-4... Nf6
-5. c4 { Der c-Bauer nimmt Schwarz d5. [%cal Gc4d5] [%hint Erweitere dein Zentrum am Damenflügel.] }
-5... Ne4
-6. e3 { Du stützt d4 und öffnest der Dame die Diagonale. [%cal Ge3d4] [%hint Sichere den angegriffenen Zentrumsbauern.] }
-*
+1. Nf3 { Das Réti-System: Der Springer kontrolliert e5 und d4. [%hint Entwickle den Königsspringer zum Zentrum.] } 1... e5 { Schwarz opfert einen Bauern für schnelle Entwicklung. [%csl Ye5] } 2. Nxe5 { Du nimmst den ungedeckten Bauern. [%cal Ge5f7] [%hint Schlag zu, der Bauer ist frei.] } ( 2. e4 $2 { Du lässt den Bauern e5 liegen und verschenkst viel. } ) 2... Nc6 { Schwarz entwickelt den Springer nach c6 und greift den Springer e5 an. Droht: Sxe5. } 3. Nxc6 { Du nimmst den Springer und greifst die Dame an. [%cal Gc6d8] [%hint Tausch die Figur, die dich angreift.] } 3... dxc6 { Schwarz schlägt den Springer auf c6 und gewinnt Material. } 4. d4 { Du hast einen Bauern mehr und nimmst das Zentrum. [%cal Gd4e5] [%hint Besetz das Zentrum sofort.] } 4... Nf6 { Schwarz entwickelt den Springer nach f6. } 5. c4 { Der c-Bauer nimmt Schwarz d5. [%cal Gc4d5] [%hint Erweitere dein Zentrum am Damenflügel.] } 5... Ne4 { Schwarz zieht den Springer nach e4. Droht: Df6. } 6. e3 { Du stützt d4 und öffnest der Dame die Diagonale. [%cal Ge3d4] [%hint Sichere den angegriffenen Zentrumsbauern.] } *

@@ -1,14 +1,4 @@
 [Event "Scandinavian Defense: 3.Sf3 Lg4 mit langer Rochade"]
 [Result "*"]
 
-1. e4 { Weiß öffnet mit dem Königsbauern. }
-1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
-2. exd5 Qxd5 { Dame holt den Bauern zurück. [%hint Nimm mit der Dame zurück.] }
-3. Nf3 { Weiß entwickelt und lässt deine Dame vorerst stehen. }
-3... Bg4 { Noch vor ...Sf6 fesselst du den Sf3. [%cal Gg4f3] [%hint Bring den Läufer sofort hinaus.] }
-4. Be2 Nc6 { Der Springer ebnet den Weg zur langen Rochade. [%cal Gc6d4] [%hint Räume die erste Reihe weiter frei.] }
-( 4... Nf6 )
-5. O-O O-O-O { Der König verlässt die Mitte, der Turm kommt nach d8. [%cal Gd8d5] [%hint Rochiere auf die Seite deiner Dame.] }
-6. Nc3 Qd7 { Die Dame weicht dem Sc3 aus und bleibt auf der d-Linie. [%csl Yd7] [%hint Zieh die Dame aus der Schusslinie.] }
-7. d3 e5 { Nimmt Raum und öffnet den Lf8. [%cal Ge5d4] [%hint Nimm dir das Zentrum.] }
-*
+1. e4 { Weiß öffnet mit dem Königsbauern. } 1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] } 2. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: Lb5+. } 2... Qxd5 { Dame holt den Bauern zurück. [%hint Nimm mit der Dame zurück.] } 3. Nf3 { Weiß entwickelt und lässt deine Dame vorerst stehen. } 3... Bg4 { Noch vor ...Sf6 fesselst du den Sf3. [%cal Gg4f3] [%hint Bring den Läufer sofort hinaus.] } 4. Be2 { Weiß entwickelt den Läufer nach e2. Droht: d4. } 4... Nc6 { Der Springer ebnet den Weg zur langen Rochade. [%cal Gc6d4] [%hint Räume die erste Reihe weiter frei.] } ( 4... Nf6 ) 5. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: h3. } 5... O-O-O { Der König verlässt die Mitte, der Turm kommt nach d8. [%cal Gd8d5] [%hint Rochiere auf die Seite deiner Dame.] } 6. Nc3 { Weiß entwickelt den Springer nach c3 und greift die Dame d5 an. Droht: Sxd5. } 6... Qd7 { Die Dame weicht dem Sc3 aus und bleibt auf der d-Linie. [%csl Yd7] [%hint Zieh die Dame aus der Schusslinie.] } 7. d3 { Weiß zieht den Bauern nach d3 und kontrolliert e4. } 7... e5 { Nimmt Raum und öffnet den Lf8. [%cal Ge5d4] [%hint Nimm dir das Zentrum.] } *

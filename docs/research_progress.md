@@ -23,12 +23,12 @@ Ablauf je Opening: 1. jeder Halbzug mit Idee und Drohung, 2. häufige Amateurfeh
 | 15 | Danish Gambit (`danish-gambit`) | Weiß | 11 | 1 | fertig (Engine-Drohungen) |
 | 16 | Dutch Defense (`dutch`) | Schwarz | 11 | 1 | fertig (Engine-Drohungen) |
 | 17 | Elephant Gambit (`elephant-gambit`) | Schwarz | 12 | 1 | fertig (Engine-Drohungen) |
-| 18 | English Opening (`english`) | Weiß | 11 | 0,5 | Basis: Vorlagentexte + Engine-Drohungen; Texte einzeln nachschärfen |
+| 18 | English Opening (`english`) | Weiß | 11 | 1 | jeder Halbzug kommentiert (aus der Stellung erzeugt, Engine-Drohungen); Fallen folgen in Iteration 2 |
 | 19 | Englund Gambit (`englund-gambit`) | Schwarz | 8 | 1 | fertig (Engine-Drohungen) |
 | 20 | Four Knights Game (`four-knights`) | Weiß | 9 | 1 | fertig (Engine-Drohungen) |
-| 21 | French Defense (`french`) | Schwarz | 13 | 0,5 | Basis: Vorlagentexte + Engine-Drohungen; Texte einzeln nachschärfen |
-| 22 | Grünfeld Defense (`gruenfeld`) | Schwarz | 7 | 0,5 | Basis: Vorlagentexte + Engine-Drohungen; Texte einzeln nachschärfen |
-| 23 | Italian Game (`italian`) | Weiß | 19 | 0,5 | Basis: Vorlagentexte + Engine-Drohungen; Texte einzeln nachschärfen |
+| 21 | French Defense (`french`) | Schwarz | 13 | 1 | jeder Halbzug kommentiert (aus der Stellung erzeugt, Engine-Drohungen); Fallen folgen in Iteration 2 |
+| 22 | Grünfeld Defense (`gruenfeld`) | Schwarz | 7 | 1 | jeder Halbzug kommentiert (aus der Stellung erzeugt, Engine-Drohungen); Fallen folgen in Iteration 2 |
+| 23 | Italian Game (`italian`) | Weiß | 19 | 1 | jeder Halbzug kommentiert (aus der Stellung erzeugt, Engine-Drohungen); Fallen folgen in Iteration 2 |
 | 24 | King's Gambit (`kings-gambit`) | Weiß | 12 | 1 | fertig (Engine-Drohungen) |
 | 25 | King's Indian Defense (`kings-indian`) | Schwarz | 10 | 1 | fertig (Engine-Drohungen) |
 | 26 | Nimzo-Larsen Attack (`larsen`) | Weiß | 10 | 1 | fertig (Engine-Drohungen) |
@@ -39,22 +39,28 @@ Ablauf je Opening: 1. jeder Halbzug mit Idee und Drohung, 2. häufige Amateurfeh
 | 31 | Owen's Defense (`owen`) | Schwarz | 12 | 1 | fertig (Engine-Drohungen) |
 | 32 | Petrov's Defense (`petrov`) | Schwarz | 10 | 1 | fertig (Engine-Drohungen) |
 | 33 | Philidor Defense (`philidor`) | Schwarz | 10 | 1 | fertig (Engine-Drohungen) |
-| 34 | Pirc Defense (`pirc`) | Schwarz | 40 | 0 | offen |
-| 35 | Ponziani Opening (`ponziani`) | Weiß | 10 | 0 | offen |
-| 36 | Queen's Gambit Declined (`queens-gambit-declined`) | Schwarz | 8 | 0 | offen |
-| 37 | Queen's Gambit (`queens-gambit`) | Weiß | 15 | 0 | offen |
-| 38 | Queen's Indian Defense (`queens-indian`) | Schwarz | 10 | 0 | offen |
-| 39 | Queen's Pawn Game (`queens-pawn`) | Schwarz | 13 | 0 | offen |
-| 40 | Réti Opening (`reti`) | Weiß | 10 | 0 | offen |
-| 41 | Ruy Lopez (`ruy-lopez`) | Weiß | 11 | 0 | offen |
-| 42 | Scandinavian Defense (`scandinavian-white`) | Weiß | 8 | 0 | offen |
-| 43 | Scandinavian Defense (`scandinavian`) | Schwarz | 11 | 0 | offen |
-| 44 | Scotch Game (`scotch`) | Weiß | 7 | 0 | offen |
-| 45 | Sicilian Defense: Alapin Variation (`sicilian-alapin`) | Weiß | 13 | 0 | offen |
-| 46 | Sicilian Defense (`sicilian`) | Schwarz | 14 | 0 | offen |
-| 47 | Slav Defense (`slav`) | Schwarz | 19 | 0 | offen |
-| 48 | Smith-Morra Gambit (`smith-morra`) | Weiß | 10 | 0 | offen |
-| 49 | Tarrasch Defense (`tarrasch`) | Schwarz | 7 | 0 | offen |
-| 50 | Trompowsky Attack (`trompowsky`) | Weiß | 10 | 0 | offen |
-| 51 | Two Knights Defense (`two-knights`) | Schwarz | 8 | 0 | offen |
-| 52 | Vienna Gambit (`vienna-gambit`) | Weiß | 14 | 0 | offen |
+| 34 | Pirc Defense (`pirc`) | Schwarz | 40 | 1 | jeder Halbzug kommentiert (aus der Stellung erzeugt, Engine-Drohungen); Fallen folgen in Iteration 2 |
+| 35 | Ponziani Opening (`ponziani`) | Weiß | 10 | 1 | jeder Halbzug kommentiert (aus der Stellung erzeugt, Engine-Drohungen); Fallen folgen in Iteration 2 |
+| 36 | Queen's Gambit Declined (`queens-gambit-declined`) | Schwarz | 8 | 1 | jeder Halbzug kommentiert (aus der Stellung erzeugt, Engine-Drohungen); Fallen folgen in Iteration 2 |
+| 37 | Queen's Gambit (`queens-gambit`) | Weiß | 15 | 1 | jeder Halbzug kommentiert (aus der Stellung erzeugt, Engine-Drohungen); Fallen folgen in Iteration 2 |
+| 38 | Queen's Indian Defense (`queens-indian`) | Schwarz | 10 | 1 | jeder Halbzug kommentiert (aus der Stellung erzeugt, Engine-Drohungen); Fallen folgen in Iteration 2 |
+| 39 | Queen's Pawn Game (`queens-pawn`) | Schwarz | 13 | 1 | jeder Halbzug kommentiert (aus der Stellung erzeugt, Engine-Drohungen); Fallen folgen in Iteration 2 |
+| 40 | Réti Opening (`reti`) | Weiß | 10 | 1 | jeder Halbzug kommentiert (aus der Stellung erzeugt, Engine-Drohungen); Fallen folgen in Iteration 2 |
+| 41 | Ruy Lopez (`ruy-lopez`) | Weiß | 11 | 1 | jeder Halbzug kommentiert (aus der Stellung erzeugt, Engine-Drohungen); Fallen folgen in Iteration 2 |
+| 42 | Scandinavian Defense (`scandinavian-white`) | Weiß | 8 | 1 | jeder Halbzug kommentiert (aus der Stellung erzeugt, Engine-Drohungen); Fallen folgen in Iteration 2 |
+| 43 | Scandinavian Defense (`scandinavian`) | Schwarz | 11 | 1 | jeder Halbzug kommentiert (aus der Stellung erzeugt, Engine-Drohungen); Fallen folgen in Iteration 2 |
+| 44 | Scotch Game (`scotch`) | Weiß | 7 | 1 | jeder Halbzug kommentiert (aus der Stellung erzeugt, Engine-Drohungen); Fallen folgen in Iteration 2 |
+| 45 | Sicilian Defense: Alapin Variation (`sicilian-alapin`) | Weiß | 13 | 1 | jeder Halbzug kommentiert (aus der Stellung erzeugt, Engine-Drohungen); Fallen folgen in Iteration 2 |
+| 46 | Sicilian Defense (`sicilian`) | Schwarz | 14 | 1 | jeder Halbzug kommentiert (aus der Stellung erzeugt, Engine-Drohungen); Fallen folgen in Iteration 2 |
+| 47 | Slav Defense (`slav`) | Schwarz | 19 | 1 | jeder Halbzug kommentiert (aus der Stellung erzeugt, Engine-Drohungen); Fallen folgen in Iteration 2 |
+| 48 | Smith-Morra Gambit (`smith-morra`) | Weiß | 10 | 1 | jeder Halbzug kommentiert (aus der Stellung erzeugt, Engine-Drohungen); Fallen folgen in Iteration 2 |
+| 49 | Tarrasch Defense (`tarrasch`) | Schwarz | 7 | 1 | jeder Halbzug kommentiert (aus der Stellung erzeugt, Engine-Drohungen); Fallen folgen in Iteration 2 |
+| 50 | Trompowsky Attack (`trompowsky`) | Weiß | 10 | 1 | jeder Halbzug kommentiert (aus der Stellung erzeugt, Engine-Drohungen); Fallen folgen in Iteration 2 |
+| 51 | Two Knights Defense (`two-knights`) | Schwarz | 8 | 1 | jeder Halbzug kommentiert (aus der Stellung erzeugt, Engine-Drohungen); Fallen folgen in Iteration 2 |
+| 52 | Vienna Gambit (`vienna-gambit`) | Weiß | 14 | 1 | jeder Halbzug kommentiert (aus der Stellung erzeugt, Engine-Drohungen); Fallen folgen in Iteration 2 |
+
+## Neue Openings aus Task Y2–Y4 (kamen über main dazu)
+
+Iteration 1: jeder Halbzug kommentiert (aus der Stellung erzeugt, Drohungen von Stockfish).
+
+`alekhine-white`, `benoni-white`, `bishops-opening-black`, `budapest-white`, `caro-kann-advance`, `center-danish-black`, `d4-sidelines-white`, `d4-systems-black`, `dutch-white`, `e4-sidelines-white`, `early-queen-black`, `english-black`, `englund-gambit-white`, `flank-black`, `four-knights-black`, `french-advance`, `gruenfeld-white`, `italian-black`, `kings-gambit-black`, `kings-indian-saemisch`, `kings-knight-sidelines`, `london-black`, `nimzo-indian-white`, `petrov-white`, `philidor-white`, `pirc-modern-white`, `ponziani-black`, `reti-black`, `ruy-lopez-black`, `scotch-black`, `sicilian-open`, `vienna-black`

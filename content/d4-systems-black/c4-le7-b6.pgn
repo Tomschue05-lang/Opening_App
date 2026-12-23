@@ -1,14 +1,4 @@
 [Event "Colle, Torre, Trompowsky and Veresov: 3.c4 e6 4.Sf3 Le7 mit ...c5"]
 [Result "*"]
 
-1. d4 d5 { Du besetzt die Mitte, bevor Weiß es kann. [%csl Ye4] [%hint Stell einen Bauern ins Zentrum.] }
-( 1... Nf6 )
-2. e3 { Weiß baut vorsichtig auf, der Lf1 wird frei. [%cal Rf1d3] }
-2... Nf6 { Entwickelt und kämpft um das Feld e4. [%cal Gf6e4] [%hint Entwickle eine Figur Richtung Zentrum.] }
-3. c4 { Weiß greift das Zentrum vom Flügel an. [%cal Rc4d5] }
-3... e6 { Fester Aufbau: d5 ist gut gedeckt. [%cal Ge6d5] [%hint Antworte auf c4 mit einem Stützbauern.] }
-4. Nf3 Be7 { Der Läufer kommt raus und macht die Rochade frei. [%hint Bring den Königsläufer bescheiden heraus.] }
-5. Nc3 O-O { Erst sichern, dann spielst du ...c5 oder ...dxc4. [%cal Gc7c5] [%hint Der König braucht einen sicheren Platz.] }
-6. Bd3 b6 { Der Lc8 soll auf die lange Diagonale. [%cal Gc8b7] [%hint Schaff deinem Damenläufer einen Ausgang.] }
-7. O-O c5 { Jetzt greifst du d4 an. [%cal Gc5d4] [%hint Setz die Mitte unter Spannung.] }
-*
+1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... d5 { Du besetzt die Mitte, bevor Weiß es kann. [%csl Ye4] [%hint Stell einen Bauern ins Zentrum.] } ( 1... Nf6 ) 2. e3 { Weiß baut vorsichtig auf, der Lf1 wird frei. [%cal Rf1d3] } 2... Nf6 { Entwickelt und kämpft um das Feld e4. [%cal Gf6e4] [%hint Entwickle eine Figur Richtung Zentrum.] } 3. c4 { Weiß greift das Zentrum vom Flügel an. [%cal Rc4d5] } 3... e6 { Fester Aufbau: d5 ist gut gedeckt. [%cal Ge6d5] [%hint Antworte auf c4 mit einem Stützbauern.] } 4. Nf3 { Weiß entwickelt den Springer nach f3. } 4... Be7 { Der Läufer kommt raus und macht die Rochade frei. [%hint Bring den Königsläufer bescheiden heraus.] } 5. Nc3 { Weiß entwickelt den Springer nach c3. } 5... O-O { Erst sichern, dann spielst du ...c5 oder ...dxc4. [%cal Gc7c5] [%hint Der König braucht einen sicheren Platz.] } 6. Bd3 { Weiß entwickelt den Läufer nach d3. } 6... b6 { Der Lc8 soll auf die lange Diagonale. [%cal Gc8b7] [%hint Schaff deinem Damenläufer einen Ausgang.] } 7. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 7... c5 { Jetzt greifst du d4 an. [%cal Gc5d4] [%hint Setz die Mitte unter Spannung.] } *

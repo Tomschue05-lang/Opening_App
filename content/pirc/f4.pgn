@@ -1,17 +1,5 @@
 [Event "3.Sd2 e5"]
 [Site "Opening-Trainer"]
-[Date "????.??.??"]
-[Round "?"]
-[White "?"]
-[Black "?"]
 [Result "*"]
 
-1. e4 d6
-{ Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
-( 1... c6 ) ( 1... c5 ) ( 1... e5 ) ( 1... e6 ) 2. d4 Nf6
-{ Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] } ( 2... e5 ) (
-2... Nd7 ) ( 2... g6 ) 3. Nd2 e5
-{ Der Sd2 deckt d4 nicht. [%cal Ge5d4] [%hint Ein Hebel im Zentrum.] } ( 3... g6 ) ( 3... Nbd7 ) (
-3... Nc6 ) 4. c3 g6 { Der Läufer kommt nach g7. [%cal Gf8g7] [%hint Bereite den Läufer vor.] } (
-4... Nc6 ) ( 4... Be7 ) ( 4... exd4 ) 5. dxe5 dxe5 { Zurückschlagen. [%hint Schlag zurück.] } 6.
-Ngf3 *
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] } ( 1... c6 ) ( 1... c5 ) ( 1... e5 ) ( 1... e6 ) 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] } ( 2... e5 ) ( 2... Nd7 ) ( 2... g6 ) 3. Nd2 { Weiß entwickelt den Springer nach d2. } 3... e5 { Der Sd2 deckt d4 nicht. [%cal Ge5d4] [%hint Ein Hebel im Zentrum.] } ( 3... g6 ) ( 3... Nbd7 ) ( 3... Nc6 ) 4. c3 { Weiß zieht den Bauern nach c3 und kontrolliert d4. } 4... g6 { Der Läufer kommt nach g7. [%cal Gf8g7] [%hint Bereite den Läufer vor.] } ( 4... Nc6 ) ( 4... Be7 ) ( 4... exd4 ) 5. dxe5 { Weiß schlägt den Bauern auf e5 und tauscht ab. Droht: exf6. } 5... dxe5 { Zurückschlagen. [%hint Schlag zurück.] } 6. Ngf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. } *

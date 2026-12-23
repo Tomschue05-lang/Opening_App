@@ -1,14 +1,4 @@
 [Event "Ponziani: Jaenisch 4.d4 Sxe4 5.d5"]
 [Result "*"]
 
-1. e4 { [%hint Besetze das Zentrum mit dem Königsbauern.] }
-1... e5 2. Nf3 { [%cal Gf3e5] [%hint Greif e5 an und entwickle.] }
-2... Nc6 3. c3 { Bereitet d4 vor. [%cal Gc3d4] [%hint Bereite d4 vor.] }
-3... Nf6 4. d4 { Das Zentrum: Du zielst auf e5. [%cal Gd4e5] [%hint Greif das Zentrum an.] }
-( 4. d3 { Auch spielbar, siehe andere Linie. } )
-4... Nxe4 5. d5 { Gewinnt ein Tempo auf den Sc6. [%cal Gd5c6] [%hint Gewinne ein Tempo auf den Springer.] }
-5... Ne7 6. Nxe5 { Du gewinnst den Bauern e5 zurück. [%cal Gf3e5] [%hint Hol den Bauern zurück.] }
-6... Ng6 7. Nxg6 { Tauscht den starken Springer ab. [%cal Ge5g6] [%hint Tausche den starken Springer.] }
-7... hxg6 8. Bd3 { Greift den Se4 an und entwickelt. [%cal Gd3e4] [%hint Greif den Springer an und entwickle.] }
-8... Nf6 9. O-O { [%hint Bring den König in Sicherheit.] }
-9... Bc5 *
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. [%hint Besetze das Zentrum mit dem Königsbauern.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. [%cal Gf3e5] [%hint Greif e5 an und entwickle.] } 2... Nc6 { Schwarz entwickelt den Springer nach c6. } 3. c3 { Bereitet d4 vor. [%cal Gc3d4] [%hint Bereite d4 vor.] } 3... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: Sxe4. } 4. d4 { Das Zentrum: Du zielst auf e5. [%cal Gd4e5] [%hint Greif das Zentrum an.] } ( 4. d3 { Auch spielbar, siehe andere Linie. } ) 4... Nxe4 { Schwarz schlägt den Bauern auf e4 und gewinnt Material. Droht: exd4. } 5. d5 { Gewinnt ein Tempo auf den Sc6. [%cal Gd5c6] [%hint Gewinne ein Tempo auf den Springer.] } 5... Ne7 { Schwarz zieht den Springer nach e7. Droht: Sg6. } 6. Nxe5 { Du gewinnst den Bauern e5 zurück. [%cal Gf3e5] [%hint Hol den Bauern zurück.] } 6... Ng6 { Schwarz zieht den Springer nach g6 und greift den Springer e5 an. Droht: Sxe5. } 7. Nxg6 { Tauscht den starken Springer ab. [%cal Ge5g6] [%hint Tausche den starken Springer.] } 7... hxg6 { Schwarz schlägt den Springer auf g6 und gewinnt Material. Droht: Lc5. } 8. Bd3 { Greift den Se4 an und entwickelt. [%cal Gd3e4] [%hint Greif den Springer an und entwickle.] } 8... Nf6 { Schwarz zieht den Springer nach f6 und greift den Bauern d5 an. Droht: De7+. } 9. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. [%hint Bring den König in Sicherheit.] } 9... Bc5 { Schwarz entwickelt den Läufer nach c5. Droht: Sxd5. } *

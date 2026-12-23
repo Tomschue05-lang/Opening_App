@@ -1,14 +1,4 @@
 [Event "Ponziani Opening: 4.Lc4 Sxe4 mit zwei Mehrbauern"]
 [Result "*"]
 
-1. e4 e5 { Mit diesem Bauern beanspruchst du d4 und f4. [%cal Ge5d4] [%hint Halte in der Mitte symmetrisch dagegen.] }
-2. Nf3 Nc6 { Du deckst e5 und bringst die erste Figur heraus. [%cal Gc6e5] [%hint Verteidige den Bauern mit einer Figur.] }
-3. c3 Nf6 { Du greifst e4 an, bevor d4 kommt. [%cal Gf6e4] [%hint Nutze, dass c3 den Damenspringer blockiert.] }
-( 3... Bc5? { Mit d4 jagt Weiß den Läufer und gewinnt das Zentrum. } )
-4. Bc4 { Weiß zielt auf f7 und lässt e4 ungedeckt. [%cal Rc4f7] }
-4... Nxe4 { Weiß kann e4 nicht mit Sc3 decken, du greifst zu. [%cal Ge4f2] [%hint Greif den ungedeckten Zentrumsbauern ab.] }
-5. d4 d5 { Du greifst den Lc4 an und stützt deinen Springer. [%cal Gd5c4,Gd5e4] [%hint Befestige den Springer mit Tempo.] }
-6. Bb3 exd4 { Jetzt hast du zwei Bauern mehr. [%cal Gd4c3] [%hint Kassier noch einen Zentrumsbauern.] }
-7. O-O Bg4 { Der Läufer fesselt den Sf3 an die Dame. [%cal Gg4d1] [%hint Nagle den Springer am Königsflügel fest.] }
-8. h3 Bh5 { Du hältst die Fesselung aufrecht. [%cal Gh5d1] [%hint Weich aus, ohne den Druck aufzugeben.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Mit diesem Bauern beanspruchst du d4 und f4. [%cal Ge5d4] [%hint Halte in der Mitte symmetrisch dagegen.] } 2. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. } 2... Nc6 { Du deckst e5 und bringst die erste Figur heraus. [%cal Gc6e5] [%hint Verteidige den Bauern mit einer Figur.] } 3. c3 { Weiß zieht den Bauern nach c3 und kontrolliert d4. Droht: Lb5. } 3... Nf6 { Du greifst e4 an, bevor d4 kommt. [%cal Gf6e4] [%hint Nutze, dass c3 den Damenspringer blockiert.] } ( 3... Bc5 $2 { Mit d4 jagt Weiß den Läufer und gewinnt das Zentrum. } ) 4. Bc4 { Weiß zielt auf f7 und lässt e4 ungedeckt. [%cal Rc4f7] } 4... Nxe4 { Weiß kann e4 nicht mit Sc3 decken, du greifst zu. [%cal Ge4f2] [%hint Greif den ungedeckten Zentrumsbauern ab.] } 5. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. Droht: dxe5. } 5... d5 { Du greifst den Lc4 an und stützt deinen Springer. [%cal Gd5c4,Gd5e4] [%hint Befestige den Springer mit Tempo.] } 6. Bb3 { Weiß zieht den Läufer nach b3. Droht: dxe5. } 6... exd4 { Jetzt hast du zwei Bauern mehr. [%cal Gd4c3] [%hint Kassier noch einen Zentrumsbauern.] } 7. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 7... Bg4 { Der Läufer fesselt den Sf3 an die Dame. [%cal Gg4d1] [%hint Nagle den Springer am Königsflügel fest.] } 8. h3 { Weiß zieht den Bauern nach h3 und greift den Läufer g4 an. Droht: hxg4. } 8... Bh5 { Du hältst die Fesselung aufrecht. [%cal Gh5d1] [%hint Weich aus, ohne den Druck aufzugeben.] } *

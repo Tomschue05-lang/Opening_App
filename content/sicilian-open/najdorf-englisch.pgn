@@ -1,27 +1,4 @@
 [Event "Open Sicilian: Najdorf 6.Le3 e5: Englischer Angriff"]
 [Result "*"]
 
-1. e4 { Besetze das Zentrum und öffne Läufer und Dame. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] }
-1... c5
-2. Nf3 { Der Springer bereitet d4 vor. [%cal Gf3d4] [%hint Entwickle und bereite den Zentrumsvorstoß vor.] }
-2... d6 { Schwarz stützt c5 und nimmt dir e5. [%csl Re5] }
-3. d4 { Du öffnest das Zentrum und den Weg für den Lc1. [%cal Gd4c5] [%hint Schlag im Zentrum zu.] }
-3... cxd4
-4. Nxd4 { Dein Springer übernimmt die Mitte. [%csl Yf5,Yc6] [%hint Schlag zurück und bleib zentral.] }
-4... Nf6
-5. Nc3 { Der Springer deckt e4 und kontrolliert d5. [%cal Gc3e4,Gc3d5] [%hint Deck deinen Zentrumsbauern.] }
-5... a6
-6. Be3 { Der Läufer stützt d4 und bereitet lange Rochade vor. [%cal Ge3d4] [%hint Entwickle den Damenläufer ruhig.] }
-( 6. Bg5 )
-6... e5
-7. Nb3 { Du weichst aus und nimmst d6 ins Visier. [%cal Gd1d6] [%hint Zieh den angegriffenen Springer zurück.] }
-( 7. Nf3 )
-7... Be6
-8. f3 { Deckt e4 und bereitet g4 vor. [%cal Gf3e4,Gg2g4] [%hint Sichere e4 für den Angriff.] }
-8... Be7
-9. Qd2 { Die Dame drückt auf d6, Platz für lange Rochade. [%cal Gd2d6] [%hint Verbinde Dame und Läufer.] }
-9... O-O
-10. O-O-O { Der König geht weg, der Turm kommt ins Zentrum. [%cal Gd1d6] [%hint Bring den König auf die andere Seite.] }
-10... Nbd7
-11. g4 { Der Bauernsturm gegen den schwarzen König beginnt. [%cal Gg4g5] [%hint Starte den Angriff am Königsflügel.] }
-*
+1. e4 { Besetze das Zentrum und öffne Läufer und Dame. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] } 1... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. } 2. Nf3 { Der Springer bereitet d4 vor. [%cal Gf3d4] [%hint Entwickle und bereite den Zentrumsvorstoß vor.] } 2... d6 { Schwarz stützt c5 und nimmt dir e5. [%csl Re5] } 3. d4 { Du öffnest das Zentrum und den Weg für den Lc1. [%cal Gd4c5] [%hint Schlag im Zentrum zu.] } 3... cxd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. } 4. Nxd4 { Dein Springer übernimmt die Mitte. [%csl Yf5,Yc6] [%hint Schlag zurück und bleib zentral.] } 4... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: Sxe4. } 5. Nc3 { Der Springer deckt e4 und kontrolliert d5. [%cal Gc3e4,Gc3d5] [%hint Deck deinen Zentrumsbauern.] } 5... a6 { Schwarz zieht den Bauern nach a6. } 6. Be3 { Der Läufer stützt d4 und bereitet lange Rochade vor. [%cal Ge3d4] [%hint Entwickle den Damenläufer ruhig.] } ( 6. Bg5 ) 6... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und greift den Springer d4 an. Droht: exd4. } 7. Nb3 { Du weichst aus und nimmst d6 ins Visier. [%cal Gd1d6] [%hint Zieh den angegriffenen Springer zurück.] } ( 7. Nf3 ) 7... Be6 { Schwarz entwickelt den Läufer nach e6. } 8. f3 { Deckt e4 und bereitet g4 vor. [%cal Gf3e4,Gg2g4] [%hint Sichere e4 für den Angriff.] } 8... Be7 { Schwarz entwickelt den Läufer nach e7. } 9. Qd2 { Die Dame drückt auf d6, Platz für lange Rochade. [%cal Gd2d6] [%hint Verbinde Dame und Läufer.] } 9... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 10. O-O-O { Der König geht weg, der Turm kommt ins Zentrum. [%cal Gd1d6] [%hint Bring den König auf die andere Seite.] } 10... Nbd7 { Schwarz entwickelt den Springer nach d7. } 11. g4 { Der Bauernsturm gegen den schwarzen König beginnt. [%cal Gg4g5] [%hint Starte den Angriff am Königsflügel.] } *

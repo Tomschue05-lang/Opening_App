@@ -1,15 +1,4 @@
 [Event "Réti Opening and King's Indian Attack: Tennison-Gambit: 3...e5 und 4...f5"]
 [Result "*"]
 
-1. Nf3 d5 { Du besetzt das Zentrum und kontrollierst e4 und c4. [%cal Gd5e4,Gd5c4] [%hint Setz sofort einen Bauern ins Zentrum.] }
-2. e4 { Weiß opfert einen Bauern und will Sg5 spielen. [%cal Rf3g5] }
-2... dxe4 { Du nimmst das Gambit an und greifst Sf3 an. [%cal Ge4f3] [%hint Nimm den angebotenen Bauern.] }
-3. Ng5 e5 { Deine Dame bedroht plötzlich den Sg5. [%cal Gd8g5] [%hint Öffne deiner Dame den Weg zum Springer.] }
-( 3... Qd5? { Nach d3 und Damentausch ist dein Vorteil weg. } )
-( 3... f5? { Das schwächt f7 und e6, Lc4 zielt sofort dorthin. } )
-4. Nxe4 f5 { Der f-Bauer jagt den Springer aus dem Zentrum. [%cal Gf5e4] [%hint Vertreibe den Springer mit einem Bauern.] }
-5. Ng3 Be6 { Der Läufer deckt f5 und schaut auf a2. [%cal Ge6a2] [%hint Entwickle den Damenläufer und schütze deine Kette.] }
-6. Bb5+ c6 { Blockt das Schach und greift den Läufer an. [%cal Gc6b5] [%hint Wehr das Schach mit Tempo ab.] }
-7. Ba4 Na6 { Der Springer kommt nach c5 oder c7. [%cal Ga6c5,Ga6c7] [%hint Bring den Damenspringer über den Rand ins Spiel.] }
-8. O-O Qf6 { Deckt f5 und macht die lange Rochade frei. [%cal Gf6f5] [%csl Yc8] [%hint Schütze den Bauern und räum die Grundreihe.] }
-*
+1. Nf3 { Weiß entwickelt den Springer nach f3. } 1... d5 { Du besetzt das Zentrum und kontrollierst e4 und c4. [%cal Gd5e4,Gd5c4] [%hint Setz sofort einen Bauern ins Zentrum.] } 2. e4 { Weiß opfert einen Bauern und will Sg5 spielen. [%cal Rf3g5] } 2... dxe4 { Du nimmst das Gambit an und greifst Sf3 an. [%cal Ge4f3] [%hint Nimm den angebotenen Bauern.] } 3. Ng5 { Weiß zieht den Springer nach g5 und greift den Bauern e4 an. } 3... e5 { Deine Dame bedroht plötzlich den Sg5. [%cal Gd8g5] [%hint Öffne deiner Dame den Weg zum Springer.] } ( 3... Qd5 $2 { Nach d3 und Damentausch ist dein Vorteil weg. } ) ( 3... f5 $2 { Das schwächt f7 und e6, Lc4 zielt sofort dorthin. } ) 4. Nxe4 { Weiß schlägt den Bauern auf e4 und gewinnt Material. Droht: Lc4. } 4... f5 { Der f-Bauer jagt den Springer aus dem Zentrum. [%cal Gf5e4] [%hint Vertreibe den Springer mit einem Bauern.] } 5. Ng3 { Weiß zieht den Springer nach g3. } 5... Be6 { Der Läufer deckt f5 und schaut auf a2. [%cal Ge6a2] [%hint Entwickle den Damenläufer und schütze deine Kette.] } 6. Bb5+ { Weiß entwickelt den Läufer nach b5 und gibt Schach. } 6... c6 { Blockt das Schach und greift den Läufer an. [%cal Gc6b5] [%hint Wehr das Schach mit Tempo ab.] } 7. Ba4 { Weiß zieht den Läufer nach a4. Droht: 0-0. } 7... Na6 { Der Springer kommt nach c5 oder c7. [%cal Ga6c5,Ga6c7] [%hint Bring den Damenspringer über den Rand ins Spiel.] } 8. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 8... Qf6 { Deckt f5 und macht die lange Rochade frei. [%cal Gf6f5] [%csl Yc8] [%hint Schütze den Bauern und räum die Grundreihe.] } *

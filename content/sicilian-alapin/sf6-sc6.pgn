@@ -1,16 +1,4 @@
 [Event "Alapin: 2...Sf6 5...Sc6"]
 [Result "*"]
 
-1. e4 { [%hint Der Königsbauer zwei Felder.] }
-1... c5 2. c3 { Die Alapin: Weiß bereitet d4 vor, um mit einem Bauern zurückzunehmen. [%cal Gc3d4,Gd2d4] [%hint Bereite d4 mit einem Flügelbauern vor.] }
-2... Nf6 3. e5 { Vertreib den Springer. [%cal Ge5f6] [%hint Greif den Springer mit dem e-Bauern an.] }
-3... Nd5 4. d4 { Zentrum, der Springer auf d5 wird später gejagt. [%hint Besetze das Zentrum.] }
-4... cxd4 5. Nf3 { Entwickeln, der Bauer d4 kommt zurück. [%hint Entwickle den Königsspringer.] }
-5... Nc6 6. Bc4 { Greift den Sd5 an. [%cal Gc4d5] [%hint Greif den Springer auf d5 an.] }
-6... Nb6 7. Bb3 { Der Läufer bleibt auf der Diagonale a2-g8. [%cal Gb3f7] [%hint Weiche mit dem Läufer aus, bleib auf der Diagonale.] }
-7... d5 8. exd6 { En passant: Die Stellung öffnet sich. [%hint Schlag im Vorbeigehen.] }
-8... Qxd6 9. O-O { [%hint Rochiere.] }
-9... Be6 10. Bxe6 { [%hint Tausch die Läufer.] }
-10... Qxe6 11. Nxd4 { Bauer zurück, mit Tempo. [%hint Nimm auf d4 mit dem Springer.] }
-11... Nxd4 12. Qxd4 { Freies Spiel, die Dame steht zentral. [%hint Nimm mit der Dame zurück.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. [%hint Der Königsbauer zwei Felder.] } 1... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. } 2. c3 { Die Alapin: Weiß bereitet d4 vor, um mit einem Bauern zurückzunehmen. [%cal Gc3d4,Gd2d4] [%hint Bereite d4 mit einem Flügelbauern vor.] } 2... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: Sxe4. } 3. e5 { Vertreib den Springer. [%cal Ge5f6] [%hint Greif den Springer mit dem e-Bauern an.] } 3... Nd5 { Schwarz zieht den Springer nach d5. } 4. d4 { Zentrum, der Springer auf d5 wird später gejagt. [%hint Besetze das Zentrum.] } 4... cxd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. } 5. Nf3 { Entwickeln, der Bauer d4 kommt zurück. [%hint Entwickle den Königsspringer.] } 5... Nc6 { Schwarz entwickelt den Springer nach c6. } 6. Bc4 { Greift den Sd5 an. [%cal Gc4d5] [%hint Greif den Springer auf d5 an.] } 6... Nb6 { Schwarz zieht den Springer nach b6 und greift den Läufer c4 an. Droht: Sxc4. } 7. Bb3 { Der Läufer bleibt auf der Diagonale a2-g8. [%cal Gb3f7] [%hint Weiche mit dem Läufer aus, bleib auf der Diagonale.] } 7... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und kontrolliert e4. Droht: Lg4. } 8. exd6 { En passant: Die Stellung öffnet sich. [%hint Schlag im Vorbeigehen.] } 8... Qxd6 { Schwarz schlägt den Bauern auf d6 und gewinnt Material. } 9. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. [%hint Rochiere.] } 9... Be6 { Schwarz entwickelt den Läufer nach e6. } 10. Bxe6 { Weiß schlägt den Läufer auf e6 und tauscht ab. Droht: Lb3. [%hint Tausch die Läufer.] } 10... Qxe6 { Schwarz schlägt den Läufer auf e6 und gewinnt Material. Droht: dxc3. } 11. Nxd4 { Bauer zurück, mit Tempo. [%hint Nimm auf d4 mit dem Springer.] } 11... Nxd4 { Schwarz schlägt den Springer auf d4 und tauscht ab. Droht: Sf5. } 12. Qxd4 { Freies Spiel, die Dame steht zentral. [%hint Nimm mit der Dame zurück.] } *

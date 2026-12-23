@@ -1,13 +1,4 @@
 [Event "Wayward Queen Attack: 5.Se2 Lg7 mit ...Sa5"]
 [Result "*"]
 
-1. e4 e5 { Du besetzt die Mitte und gibst deinen Figuren Luft. [%cal Ge5d4,Ge5f4] [%hint Antworte klassisch auf den Königsbauern.] }
-2. Qh5 Nc6 { Zuerst den Bauern e5 decken. [%cal Gc6e5] [%hint Schütze deinen Zentrumsbauern mit einer Figur.] }
-3. Bc4 g6 { Das stoppt das Matt auf f7 und jagt die Dame. [%cal Gg6h5] [%hint Sperr den Weg nach f7 mit Angriff.] }
-4. Qf3 Nf6 { Der Springer sperrt die f-Linie und greift e4 an. [%cal Gf6e4] [%hint Stell eine Figur vor die weiße Dame.] }
-5. Ne2 { Weiß entwickelt den Springer hinter der Dame. [%cal Re2d4] }
-5... Bg7 { Der Läufer stützt den Sf6 und macht die Rochade frei. [%cal Gg7f6] [%hint Fianchettiere den Königsläufer.] }
-6. d3 O-O { Nach der Rochade deckt auch der Turm f7. [%cal Gf8f7] [%hint Kümmere dich um deinen König.] }
-7. Nbc3 d6 { Du festigst e5 und machst den Lc8 frei. [%cal Gd6e5,Gc8g4] [%hint Stütze den Mittelbauern.] }
-8. h3 Na5 { Der Springer jagt den Läufer, der auf f7 zielt. [%cal Ga5c4] [%hint Tausch den Angreifer am Rand ab.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du besetzt die Mitte und gibst deinen Figuren Luft. [%cal Ge5d4,Ge5f4] [%hint Antworte klassisch auf den Königsbauern.] } 2. Qh5 { Weiß stellt die Dame nach h5 und greift den Bauern e5 an. Droht: Dxe5+. } 2... Nc6 { Zuerst den Bauern e5 decken. [%cal Gc6e5] [%hint Schütze deinen Zentrumsbauern mit einer Figur.] } 3. Bc4 { Weiß entwickelt den Läufer nach c4. Droht: Dxf7#. } 3... g6 { Das stoppt das Matt auf f7 und jagt die Dame. [%cal Gg6h5] [%hint Sperr den Weg nach f7 mit Angriff.] } 4. Qf3 { Weiß stellt die Dame nach f3. Droht: Dxf7#. } 4... Nf6 { Der Springer sperrt die f-Linie und greift e4 an. [%cal Gf6e4] [%hint Stell eine Figur vor die weiße Dame.] } 5. Ne2 { Weiß entwickelt den Springer hinter der Dame. [%cal Re2d4] } 5... Bg7 { Der Läufer stützt den Sf6 und macht die Rochade frei. [%cal Gg7f6] [%hint Fianchettiere den Königsläufer.] } 6. d3 { Weiß zieht den Bauern nach d3 und kontrolliert e4. } 6... O-O { Nach der Rochade deckt auch der Turm f7. [%cal Gf8f7] [%hint Kümmere dich um deinen König.] } 7. Nbc3 { Weiß entwickelt den Springer nach c3. } 7... d6 { Du festigst e5 und machst den Lc8 frei. [%cal Gd6e5,Gc8g4] [%hint Stütze den Mittelbauern.] } 8. h3 { Weiß zieht den Bauern nach h3. } 8... Na5 { Der Springer jagt den Läufer, der auf f7 zielt. [%cal Ga5c4] [%hint Tausch den Angreifer am Rand ab.] } *

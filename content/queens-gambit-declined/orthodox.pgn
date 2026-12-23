@@ -1,30 +1,4 @@
 [Event "Queen's Gambit Declined: Orthodox 6...Sbd7 7.Tc1 c6"]
 [Result "*"]
 
-1. d4
-1... d5 { [%hint Besetze das Zentrum mit einem Bauern.] }
-2. c4
-2... e6 { [%hint Stütze d5 und öffne den Läufer.] }
-3. Nc3
-3... Nf6 { [%hint Entwickle den Springer, er deckt d5.] }
-4. Bg5
-4... Be7 { [%hint Entwickle den Läufer.] }
-5. e3
-5... O-O { [%hint Bring den König in Sicherheit.] }
-6. Nf3
-6... Nbd7 { Der Springer deckt e5 und f6. [%hint Entwickle den Springer, er deckt e5 und f6.] }
-7. Rc1
-7... c6 { Du bereitest ...dxc4 und ...Sd5 vor. [%hint Bereite einen Bauerntausch vor.] }
-8. Bd3
-8... dxc4 { Erst jetzt gibst du das Zentrum auf. [%hint Gib jetzt das Zentrum auf.] }
-9. Bxc4
-9... Nd5 { Der Springer greift den Läufer an. [%hint Greif den Läufer mit dem Springer an.] }
-10. Bxe7
-10... Qxe7 { Die Dame übernimmt die Deckung. [%hint Schlag mit der Dame zurück.] }
-11. O-O
-11... Nxc3 { Tausch, dann ...e5. [%hint Tausche, dann folgt dein Zentrumsvorstoß.] }
-12. Rxc3
-12... e5 { Das klassische Befreiungsmanöver (Capablanca). [%hint Befreie dich mit dem Zentrumsvorstoß.] }
-13. dxe5
-13... Nxe5 { Dein Springer zentralisiert sich. [%hint Zentralisiere den Springer.] }
-*
+1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und kontrolliert e4. [%hint Besetze das Zentrum mit einem Bauern.] } 2. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. } 2... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. [%hint Stütze d5 und öffne den Läufer.] } 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... Nf6 { Schwarz entwickelt den Springer nach f6. [%hint Entwickle den Springer, er deckt d5.] } 4. Bg5 { Weiß entwickelt den Läufer nach g5. } 4... Be7 { Schwarz entwickelt den Läufer nach e7. [%hint Entwickle den Läufer.] } 5. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. } 5... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. [%hint Bring den König in Sicherheit.] } 6. Nf3 { Weiß entwickelt den Springer nach f3. } 6... Nbd7 { Der Springer deckt e5 und f6. [%hint Entwickle den Springer, er deckt e5 und f6.] } 7. Rc1 { Weiß stellt den Turm nach c1. } 7... c6 { Du bereitest ...dxc4 und ...Sd5 vor. [%hint Bereite einen Bauerntausch vor.] } 8. Bd3 { Weiß entwickelt den Läufer nach d3. } 8... dxc4 { Erst jetzt gibst du das Zentrum auf. [%hint Gib jetzt das Zentrum auf.] } 9. Bxc4 { Weiß schlägt den Bauern auf c4 und gewinnt Material. } 9... Nd5 { Der Springer greift den Läufer an. [%hint Greif den Läufer mit dem Springer an.] } 10. Bxe7 { Weiß schlägt den Läufer auf e7 und tauscht ab. Droht: Lxd8. } 10... Qxe7 { Die Dame übernimmt die Deckung. [%hint Schlag mit der Dame zurück.] } 11. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 11... Nxc3 { Tausch, dann ...e5. [%hint Tausche, dann folgt dein Zentrumsvorstoß.] } 12. Rxc3 { Weiß schlägt den Springer auf c3 und gewinnt Material. } 12... e5 { Das klassische Befreiungsmanöver (Capablanca). [%hint Befreie dich mit dem Zentrumsvorstoß.] } 13. dxe5 { Weiß schlägt den Bauern auf e5 und tauscht ab. Droht: Dd6. } 13... Nxe5 { Dein Springer zentralisiert sich. [%hint Zentralisiere den Springer.] } *

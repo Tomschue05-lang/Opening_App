@@ -1,15 +1,4 @@
 [Event "Bishop's Opening: 3.Df3 Sc6 mit ...d5"]
 [Result "*"]
 
-1. e4 e5 { Du kämpfst um das Zentrum und öffnest den Lf8. [%cal Gf8c5] [%hint Antworte symmetrisch mit dem Königsbauern.] }
-2. Bc4 Nf6 { Du greifst e4 an, statt nur zu entwickeln. [%cal Gf6e4] [%hint Setz den weißen Bauern unter Druck.] }
-3. Qf3 { Weiß greift deinen Sf6 an und deckt e4. [%cal Rf3f6] }
-3... Nc6 { Du entwickelst und drohst ...Sd4 gegen die Dame. [%cal Gc6d4] [%hint Entwickle mit Blick auf die weiße Dame.] }
-( 3... Bc5 )
-4. c3 Be7 { Deckt den Sf6 und bereitet die Rochade vor. [%cal Ge7f6] [%hint Schütze deinen Königsspringer.] }
-( 4... d6 )
-5. d3 O-O { Der König ist sicher, der Turm kommt ins Spiel. [%hint Bring den König aus der Mitte.] }
-6. Bg5 d5 { Jetzt öffnest du das Zentrum mit Tempo. [%cal Gd5c4] [%hint Schlag in der Mitte los.] }
-7. Bxf6 dxc4 { Zuerst nimmst du den Läufer auf c4. [%cal Gc4d3] [%hint Schlag zuerst den anderen Läufer.] }
-8. Bxe7 Nxe7 { Jetzt holst du den Läufer auf e7 zurück. [%cal Ge7g6] [%hint Nimm die Figur mit dem Springer.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du kämpfst um das Zentrum und öffnest den Lf8. [%cal Gf8c5] [%hint Antworte symmetrisch mit dem Königsbauern.] } 2. Bc4 { Weiß entwickelt den Läufer nach c4. } 2... Nf6 { Du greifst e4 an, statt nur zu entwickeln. [%cal Gf6e4] [%hint Setz den weißen Bauern unter Druck.] } 3. Qf3 { Weiß greift deinen Sf6 an und deckt e4. [%cal Rf3f6] } 3... Nc6 { Du entwickelst und drohst ...Sd4 gegen die Dame. [%cal Gc6d4] [%hint Entwickle mit Blick auf die weiße Dame.] } ( 3... Bc5 ) 4. c3 { Weiß zieht den Bauern nach c3 und kontrolliert d4. } 4... Be7 { Deckt den Sf6 und bereitet die Rochade vor. [%cal Ge7f6] [%hint Schütze deinen Königsspringer.] } ( 4... d6 ) 5. d3 { Weiß zieht den Bauern nach d3 und kontrolliert e4. } 5... O-O { Der König ist sicher, der Turm kommt ins Spiel. [%hint Bring den König aus der Mitte.] } 6. Bg5 { Weiß entwickelt den Läufer nach g5. } 6... d5 { Jetzt öffnest du das Zentrum mit Tempo. [%cal Gd5c4] [%hint Schlag in der Mitte los.] } 7. Bxf6 { Weiß schlägt den Springer auf f6 und tauscht ab. Droht: Lxe7. } 7... dxc4 { Zuerst nimmst du den Läufer auf c4. [%cal Gc4d3] [%hint Schlag zuerst den anderen Läufer.] } 8. Bxe7 { Weiß schlägt den Läufer auf e7 und tauscht ab. Droht: Lxd8. } 8... Nxe7 { Jetzt holst du den Läufer auf e7 zurück. [%cal Ge7g6] [%hint Nimm die Figur mit dem Springer.] } *

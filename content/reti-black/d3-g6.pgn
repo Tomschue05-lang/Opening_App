@@ -1,14 +1,4 @@
 [Event "Réti Opening and King's Indian Attack: 2.d3 mit 4...g6 und 5...Ld7"]
 [Result "*"]
 
-1. Nf3 d5 { Du besetzt das Zentrum und kontrollierst e4 und c4. [%cal Gd5e4,Gd5c4] [%hint Setz sofort einen Bauern ins Zentrum.] }
-2. d3 { Weiß hält e4 und c4 im Griff. [%cal Rd3e4] }
-2... Nf6 { Du bewachst e4, das Weiß gern besetzen will. [%cal Gf6e4] [%hint Verhindere, dass der e-Bauer vorrückt.] }
-3. g3 c5 { Du nimmst Raum, solange Weiß ruhig aufbaut. [%cal Gc5d4] [%hint Greif mit dem c-Bauern nach Raum.] }
-( 3... Nc6 )
-4. c4 g6 { Bereitet ...Lg7 auf der langen Diagonale vor. [%cal Gf8g7] [%hint Gib dem Königsläufer ein Zuhause.] }
-5. Qa4+ Bd7 { Blockt das Schach und greift die Dame an. [%cal Gd7a4] [%hint Antworte auf das Schach mit einem Gegenangriff.] }
-6. Qb3 dxc4 { Der Bauer greift die Dame auf b3 an. [%cal Gc4b3] [%hint Schlag mit Tempo auf die Dame.] }
-7. Qxc4 Nc6 { Der Springer entwickelt sich und bewacht d4 und e5. [%cal Gc6d4,Gc6e5] [%hint Bring den Damenspringer in die Mitte.] }
-8. Bg2 Rc8 { Der Turm kommt auf die Linie der weißen Dame. [%csl Yc4] [%hint Stell den Turm der Dame gegenüber.] }
-*
+1. Nf3 { Weiß entwickelt den Springer nach f3. } 1... d5 { Du besetzt das Zentrum und kontrollierst e4 und c4. [%cal Gd5e4,Gd5c4] [%hint Setz sofort einen Bauern ins Zentrum.] } 2. d3 { Weiß hält e4 und c4 im Griff. [%cal Rd3e4] } 2... Nf6 { Du bewachst e4, das Weiß gern besetzen will. [%cal Gf6e4] [%hint Verhindere, dass der e-Bauer vorrückt.] } 3. g3 { Weiß öffnet mit g3 das Feld für den Läufer (Fianchetto). } 3... c5 { Du nimmst Raum, solange Weiß ruhig aufbaut. [%cal Gc5d4] [%hint Greif mit dem c-Bauern nach Raum.] } ( 3... Nc6 ) 4. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. } 4... g6 { Bereitet ...Lg7 auf der langen Diagonale vor. [%cal Gf8g7] [%hint Gib dem Königsläufer ein Zuhause.] } 5. Qa4+ { Weiß stellt die Dame nach a4 und gibt Schach. } 5... Bd7 { Blockt das Schach und greift die Dame an. [%cal Gd7a4] [%hint Antworte auf das Schach mit einem Gegenangriff.] } 6. Qb3 { Weiß stellt die Dame nach b3 und greift den Bauern b7 an. Droht: cxd5. } 6... dxc4 { Der Bauer greift die Dame auf b3 an. [%cal Gc4b3] [%hint Schlag mit Tempo auf die Dame.] } 7. Qxc4 { Weiß schlägt den Bauern auf c4 und gewinnt Material. Droht: Lg2. } 7... Nc6 { Der Springer entwickelt sich und bewacht d4 und e5. [%cal Gc6d4,Gc6e5] [%hint Bring den Damenspringer in die Mitte.] } 8. Bg2 { Weiß entwickelt den Läufer nach g2. Droht: Dxc5. } 8... Rc8 { Der Turm kommt auf die Linie der weißen Dame. [%csl Yc4] [%hint Stell den Turm der Dame gegenüber.] } *

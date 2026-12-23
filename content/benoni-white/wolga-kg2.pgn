@@ -1,28 +1,4 @@
 [Event "Benoni Defense and Benko Gambit: Wolga mit 5...g6 und 11.Kg2"]
 [Result "*"]
 
-1. d4 { Du besetzt das Zentrum und öffnest den Lc1. [%cal Gd4c5] [%hint Eröffne mit dem Damenbauern.] }
-1... Nf6 { Der Springer bewacht e4 und verzögert dein Zentrum. [%cal Rf6e4] }
-2. c4 { Der c-Bauer deckt d5 und holt Raum. [%cal Gc4d5,Gc4b5] [%hint Nimm auch am Damenflügel Platz.] }
-2... c5
-3. d5 { Statt zu tauschen, schiebst du und gewinnst Raum. [%cal Gd5e6] [%hint Weich dem Bauerntausch aus.] }
-3... b5
-4. cxb5 { Du nimmst das Opfer und hast einen Bauern mehr. [%hint Nimm den angebotenen Bauern an.] }
-( 4. Nc3? { Schwarz spielt ...b4, und dein Vorteil ist weg. } )
-4... a6
-5. bxa6 { Jetzt liegen zwei Bauern mehr auf deinem Konto. [%hint Schlag noch einmal den herausfordernden Bauern.] }
-( 5. Nc3 )
-5... g6 { Schwarz bereitet ...Lg7 auf der langen Diagonale vor. [%cal Rf8g7] }
-6. Nc3 { Der Springer stützt d5 und bereitet e4 vor. [%cal Gc3d5,Gc3e4] [%hint Entwickle den Damenspringer.] }
-6... Bxa6
-7. e4 { Du öffnest dem Lf1 den Weg nach a6. [%cal Gf1a6] [%hint Nimm Raum und greife den Läufer indirekt an.] }
-7... Bxf1
-8. Kxf1 { Der König schlägt zurück, ein Bauer mehr bleibt. [%hint Nimm mit dem König zurück.] }
-8... d6
-9. Nf3 { Der Springer kommt ins Spiel und hütet e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
-( 9. g3 )
-9... Bg7
-10. g3 { So bekommt dein König das Feld g2. [%cal Gf1g2] [%hint Öffne ein Versteck für den König.] }
-10... O-O
-11. Kg2 { Der König steht sicher, Te1 wird möglich. [%cal Gh1e1] [%hint Zieh den König endgültig aus der Mitte.] }
-*
+1. d4 { Du besetzt das Zentrum und öffnest den Lc1. [%cal Gd4c5] [%hint Eröffne mit dem Damenbauern.] } 1... Nf6 { Der Springer bewacht e4 und verzögert dein Zentrum. [%cal Rf6e4] } 2. c4 { Der c-Bauer deckt d5 und holt Raum. [%cal Gc4d5,Gc4b5] [%hint Nimm auch am Damenflügel Platz.] } 2... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. Droht: cxd4. } 3. d5 { Statt zu tauschen, schiebst du und gewinnst Raum. [%cal Gd5e6] [%hint Weich dem Bauerntausch aus.] } 3... b5 { Schwarz zieht den Bauern nach b5 und greift den Bauern c4 an. } 4. cxb5 { Du nimmst das Opfer und hast einen Bauern mehr. [%hint Nimm den angebotenen Bauern an.] } ( 4. Nc3 $2 { Schwarz spielt ...b4, und dein Vorteil ist weg. } ) 4... a6 { Schwarz zieht den Bauern nach a6 und greift den Bauern b5 an. Droht: axb5. } 5. bxa6 { Jetzt liegen zwei Bauern mehr auf deinem Konto. [%hint Schlag noch einmal den herausfordernden Bauern.] } ( 5. Nc3 ) 5... g6 { Schwarz bereitet ...Lg7 auf der langen Diagonale vor. [%cal Rf8g7] } 6. Nc3 { Der Springer stützt d5 und bereitet e4 vor. [%cal Gc3d5,Gc3e4] [%hint Entwickle den Damenspringer.] } 6... Bxa6 { Schwarz schlägt den Bauern auf a6 und gewinnt Material. } 7. e4 { Du öffnest dem Lf1 den Weg nach a6. [%cal Gf1a6] [%hint Nimm Raum und greife den Läufer indirekt an.] } 7... Bxf1 { Schwarz schlägt den Läufer auf f1 und tauscht ab. Droht: Lxg2. } 8. Kxf1 { Der König schlägt zurück, ein Bauer mehr bleibt. [%hint Nimm mit dem König zurück.] } 8... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. } 9. Nf3 { Der Springer kommt ins Spiel und hütet e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] } ( 9. g3 ) 9... Bg7 { Schwarz entwickelt den Läufer nach g7. } 10. g3 { So bekommt dein König das Feld g2. [%cal Gf1g2] [%hint Öffne ein Versteck für den König.] } 10... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 11. Kg2 { Der König steht sicher, Te1 wird möglich. [%cal Gh1e1] [%hint Zieh den König endgültig aus der Mitte.] } *

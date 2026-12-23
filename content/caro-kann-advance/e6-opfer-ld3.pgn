@@ -1,20 +1,4 @@
 [Event "Caro-Kann Defense: 6.e6 und 8.Dxd3 (Falle)"]
 [Result "*"]
 
-1. e4 { Du belegst die Mitte, der Lf1 kann ziehen. [%csl Yd5] [%hint Starte mit dem Königsbauern.] }
-1... c6
-2. d4 { Das breite Zentrum ist da, der Lc1 wird frei. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
-2... d5
-3. e5 { Der Vorstoß nimmt Schwarz d6 und f6. [%csl Yd6,Yf6] [%hint Schieb den bedrohten Bauern weiter.] }
-3... Bf5 { Der Läufer kommt raus, bevor ...e6 ihn einsperrt. [%cal Rf5c2] }
-4. h4 { Der h-Bauer will den Lf5 bedrängen. [%cal Gh4h5] [%hint Starte einen Vormarsch am Rand.] }
-( 4. Nf3 )
-4... h6 { Auch hier schafft h6 dem Läufer Platz. [%cal Rf5h7] }
-5. g4 { Wieder trifft g4 den Lf5. [%cal Gg4f5] [%hint Jag den Läufer mit dem Nachbarbauern.] }
-5... Bh7
-6. e6 { Das Opfer reißt die weißen Felder vor dem König auf. [%cal Ge6f7] [%hint Opfere einen Bauern für Löcher.] }
-6... fxe6
-7. Bd3 { Du tauschst den Verteidiger der weißen Felder. [%cal Gd3h7] [%hint Fordere den verirrten Läufer heraus.] }
-7... Bxd3
-8. Qxd3 { Jetzt droht Schach auf g6. [%cal Gd3g6] [%hint Schlag zurück mit der stärksten Figur.] }
-*
+1. e4 { Du belegst die Mitte, der Lf1 kann ziehen. [%csl Yd5] [%hint Starte mit dem Königsbauern.] } 1... c6 { Schwarz zieht den Bauern nach c6 und kontrolliert d5. } 2. d4 { Das breite Zentrum ist da, der Lc1 wird frei. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] } 2... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Bauern e4 an. Droht: dxe4. } 3. e5 { Der Vorstoß nimmt Schwarz d6 und f6. [%csl Yd6,Yf6] [%hint Schieb den bedrohten Bauern weiter.] } 3... Bf5 { Der Läufer kommt raus, bevor ...e6 ihn einsperrt. [%cal Rf5c2] } 4. h4 { Der h-Bauer will den Lf5 bedrängen. [%cal Gh4h5] [%hint Starte einen Vormarsch am Rand.] } ( 4. Nf3 ) 4... h6 { Auch hier schafft h6 dem Läufer Platz. [%cal Rf5h7] } 5. g4 { Wieder trifft g4 den Lf5. [%cal Gg4f5] [%hint Jag den Läufer mit dem Nachbarbauern.] } 5... Bh7 { Schwarz zieht den Läufer nach h7. Droht: e6. } 6. e6 { Das Opfer reißt die weißen Felder vor dem König auf. [%cal Ge6f7] [%hint Opfere einen Bauern für Löcher.] } 6... fxe6 { Schwarz schlägt den Bauern auf e6 und gewinnt Material. Droht: Sd7. } 7. Bd3 { Du tauschst den Verteidiger der weißen Felder. [%cal Gd3h7] [%hint Fordere den verirrten Läufer heraus.] } 7... Bxd3 { Schwarz schlägt den Läufer auf d3 und tauscht ab. Droht: Lh7. } 8. Qxd3 { Jetzt droht Schach auf g6. [%cal Gd3g6] [%hint Schlag zurück mit der stärksten Figur.] } *

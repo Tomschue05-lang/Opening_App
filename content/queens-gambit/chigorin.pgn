@@ -1,13 +1,4 @@
 [Event "Damengambit: Tschigorin 2...Sc6"]
 [Result "*"]
 
-1. d4 { [%hint Der Damenbauer zwei Felder.] }
-1... d5 2. c4 { Das Damengambit: c4 greift d5 an, kein echtes Opfer. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] }
-2... Nc6 3. Nf3 { [%hint Entwickle den Königsspringer.] }
-3... Bg4 4. cxd5 { [%hint Tausch auf d5.] }
-4... Bxf3 5. gxf3 { Mit dem g-Bauern: Das Läuferpaar bleibt. [%hint Nimm mit dem g-Bauern zurück.] }
-5... Qxd5 6. e3 { [%hint Öffne den Königsläufer.] }
-6... e5 7. Nc3 { Mit Tempo auf die Dame. [%cal Gc3d5] [%hint Entwickle mit Angriff auf die Dame.] }
-7... Bb4 8. Bd2 { [%hint Decke den Springer c3.] }
-8... Bxc3 9. bxc3 { Läuferpaar und starkes Zentrum für Weiß. [%hint Nimm mit dem Bauern zurück.] }
-*
+1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. [%hint Der Damenbauer zwei Felder.] } 1... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und kontrolliert e4. } 2. c4 { Das Damengambit: c4 greift d5 an, kein echtes Opfer. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] } 2... Nc6 { Schwarz entwickelt den Springer nach c6. } 3. Nf3 { Weiß entwickelt den Springer nach f3. Droht: cxd5. [%hint Entwickle den Königsspringer.] } 3... Bg4 { Schwarz entwickelt den Läufer nach g4. } 4. cxd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: dxc6. [%hint Tausch auf d5.] } 4... Bxf3 { Schwarz schlägt den Springer auf f3 und tauscht ab. Droht: Lxd5. } 5. gxf3 { Mit dem g-Bauern: Das Läuferpaar bleibt. [%hint Nimm mit dem g-Bauern zurück.] } 5... Qxd5 { Schwarz schlägt den Bauern auf d5 und gewinnt Material. Droht: Dxd4. } 6. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. Droht: Sc3. [%hint Öffne den Königsläufer.] } 6... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. Droht: exd4. } 7. Nc3 { Mit Tempo auf die Dame. [%cal Gc3d5] [%hint Entwickle mit Angriff auf die Dame.] } 7... Bb4 { Schwarz entwickelt den Läufer nach b4 und fesselt den Springer c3. Droht: exd4. } 8. Bd2 { Weiß entwickelt den Läufer nach d2. Droht: Sxd5. [%hint Decke den Springer c3.] } 8... Bxc3 { Schwarz schlägt den Springer auf c3 und tauscht ab. Droht: Lxd2+. } 9. bxc3 { Läuferpaar und starkes Zentrum für Weiß. [%hint Nimm mit dem Bauern zurück.] } *

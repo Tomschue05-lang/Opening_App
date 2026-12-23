@@ -1,17 +1,4 @@
 [Event "Sizilianisch Najdorf: 6.Le3 (Englischer Angriff)"]
 [Result "*"]
 
-1. e4 c5 { Asymmetrisch: c5 kämpft um d4, ohne e5 festzulegen. [%cal Gc5d4] [%hint Der c-Bauer zwei Felder.] }
-2. Nf3 d6 { Hält e5 unter Kontrolle und öffnet den Läufer c8. [%hint Der d-Bauer ein Feld.] }
-3. d4 cxd4 { Tausch einen Flügelbauern gegen einen Zentrumsbauern. [%hint Nimm auf d4.] }
-4. Nxd4 Nf6 { Greif e4 an, bevor Weiß c4 spielt. [%cal Gf6e4] [%hint Greif e4 mit dem Springer an.] }
-5. Nc3 a6 { Najdorf: verhindert Sb5 und Lb5 und bereitet ...e5 oder ...b5 vor. [%csl Gb5] [%hint Der a-Bauer ein Feld: nimm Weiß das Feld b5.] }
-6. Be3 e5 { Vertreib den Springer aus dem Zentrum. [%cal Ge5d4] [%hint Greif den Springer auf d4 mit einem Bauern an.] }
-7. Nb3 Be6 { Kontrolliert d5, das wichtigste Feld. [%cal Ge6d5] [%hint Entwickle den Läufer, der d5 deckt.] }
-8. f3 Be7 { [%hint Entwickle den Königsläufer.] }
-9. Qd2 O-O { [%hint Rochiere.] }
-10. O-O-O Nbd7 { Der Springer deckt f6 und kann nach b6. [%hint Entwickle den Damenspringer nach d7.] }
-11. g4 b5 { Gegenangriff! Wer zuerst kommt, gewinnt. [%cal Gb5b4] [%hint Starte deinen Bauernsturm.] }
-12. g5 b4 { Vertreib den Sc3, bevor du den Sf6 bewegst. [%cal Gb4c3] [%hint Greif den Springer auf c3 an.] }
-13. Ne2 Ne8 { Der Springer weicht aus und hält f6 zu. [%hint Weiche mit dem Springer nach hinten aus.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... c5 { Asymmetrisch: c5 kämpft um d4, ohne e5 festzulegen. [%cal Gc5d4] [%hint Der c-Bauer zwei Felder.] } 2. Nf3 { Weiß entwickelt den Springer nach f3. } 2... d6 { Hält e5 unter Kontrolle und öffnet den Läufer c8. [%hint Der d-Bauer ein Feld.] } 3. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. Droht: dxc5. } 3... cxd4 { Tausch einen Flügelbauern gegen einen Zentrumsbauern. [%hint Nimm auf d4.] } 4. Nxd4 { Weiß schlägt den Bauern auf d4 und gewinnt Material. } 4... Nf6 { Greif e4 an, bevor Weiß c4 spielt. [%cal Gf6e4] [%hint Greif e4 mit dem Springer an.] } 5. Nc3 { Weiß entwickelt den Springer nach c3. } 5... a6 { Najdorf: verhindert Sb5 und Lb5 und bereitet ...e5 oder ...b5 vor. [%csl Gb5] [%hint Der a-Bauer ein Feld: nimm Weiß das Feld b5.] } 6. Be3 { Weiß entwickelt den Läufer nach e3. } 6... e5 { Vertreib den Springer aus dem Zentrum. [%cal Ge5d4] [%hint Greif den Springer auf d4 mit einem Bauern an.] } 7. Nb3 { Weiß zieht den Springer nach b3. } 7... Be6 { Kontrolliert d5, das wichtigste Feld. [%cal Ge6d5] [%hint Entwickle den Läufer, der d5 deckt.] } 8. f3 { Weiß zieht den Bauern nach f3 und kontrolliert e4. } 8... Be7 { Schwarz entwickelt den Läufer nach e7. [%hint Entwickle den Königsläufer.] } 9. Qd2 { Weiß stellt die Dame nach d2. } 9... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. [%hint Rochiere.] } 10. O-O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 10... Nbd7 { Der Springer deckt f6 und kann nach b6. [%hint Entwickle den Damenspringer nach d7.] } 11. g4 { Weiß zieht den Bauern nach g4. } 11... b5 { Gegenangriff! Wer zuerst kommt, gewinnt. [%cal Gb5b4] [%hint Starte deinen Bauernsturm.] } 12. g5 { Weiß zieht den Bauern nach g5 und greift den Springer f6 an. Droht: gxf6. } 12... b4 { Vertreib den Sc3, bevor du den Sf6 bewegst. [%cal Gb4c3] [%hint Greif den Springer auf c3 an.] } 13. Ne2 { Weiß zieht den Springer nach e2. Droht: gxf6. } 13... Ne8 { Der Springer weicht aus und hält f6 zu. [%hint Weiche mit dem Springer nach hinten aus.] } *

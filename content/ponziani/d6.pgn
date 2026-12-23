@@ -1,11 +1,4 @@
 [Event "Ponziani: 3...d6 4.d4"]
 [Result "*"]
 
-1. e4 { [%hint Besetze das Zentrum mit dem Königsbauern.] }
-1... e5 2. Nf3 { [%cal Gf3e5] [%hint Greif e5 an und entwickle.] }
-2... Nc6 3. c3 { Bereitet d4 vor. [%cal Gc3d4] [%hint Bereite d4 vor.] }
-3... d6 4. d4 { Das Zentrum steht, Druck auf e5. [%cal Gd4e5] [%hint Greif das Zentrum an.] }
-4... Be7 5. Bb5 { Fesselt den Sc6, der e5 deckt. [%cal Gb5c6] [%hint Fessle den Springer, der e5 deckt.] }
-5... Bd7 6. O-O { [%hint Bring den König in Sicherheit.] }
-6... Nf6 7. Re1 { Der Turm stützt e4 und e5. [%cal Ge1e5] [%hint Stütze e4 und e5 mit dem Turm.] }
-7... O-O *
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. [%hint Besetze das Zentrum mit dem Königsbauern.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. [%cal Gf3e5] [%hint Greif e5 an und entwickle.] } 2... Nc6 { Schwarz entwickelt den Springer nach c6. } 3. c3 { Bereitet d4 vor. [%cal Gc3d4] [%hint Bereite d4 vor.] } 3... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. } 4. d4 { Das Zentrum steht, Druck auf e5. [%cal Gd4e5] [%hint Greif das Zentrum an.] } 4... Be7 { Schwarz entwickelt den Läufer nach e7. } 5. Bb5 { Fesselt den Sc6, der e5 deckt. [%cal Gb5c6] [%hint Fessle den Springer, der e5 deckt.] } 5... Bd7 { Schwarz entwickelt den Läufer nach d7. } 6. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. [%hint Bring den König in Sicherheit.] } 6... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. } 7. Re1 { Der Turm stützt e4 und e5. [%cal Ge1e5] [%hint Stütze e4 und e5 mit dem Turm.] } 7... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. } *

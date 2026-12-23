@@ -1,16 +1,4 @@
 [Event "Vienna Game: 3.f4 d5 5.Df3 mit Damentausch"]
 [Result "*"]
 
-1. e4 e5 { So sicherst du dir Raum und den Weg für den Lf8. [%cal Ge5d4] [%hint Stell einen Bauern ins Zentrum.] }
-2. Nc3 Nf6 { Der Springer greift e4 an und wartet auf f4. [%cal Gf6e4] [%hint Entwickle den Königsspringer mit Druck.] }
-3. f4 { Wiener Gambit: Weiß will e5 sofort angreifen. [%cal Rf4e5] }
-3... d5 { Du konterst im Zentrum, statt f4 zu nehmen. [%cal Gd5e4] [%hint Antworte auf den Flügelzug in der Mitte.] }
-( 3... Nc6? { Nach fxe5, d4 und e5 vertreibt Weiß deine Springer. } )
-4. fxe5 Nxe4 { Der Springer nistet sich stark im Zentrum ein. [%cal Ge4c3] [%hint Schlag den Bauern, der jetzt ungedeckt ist.] }
-5. Qf3 Nc6 { Du greifst e5 an, statt den Se4 zurückzuziehen. [%cal Gc6e5] [%hint Entwickle mit Angriff auf den Bauern.] }
-( 5... Nxc3 )
-6. Bb5 Nxc3 { Du schlägst den Sc3 und greifst den Lb5 an. [%cal Gc3b5] [%hint Kassiere, bevor Weiß auf e4 schlägt.] }
-7. dxc3 Qh4+ { Mit Schach kommt deine Dame tempogewinnend ins Spiel. [%hint Nutze den offenen Weg zum weißen König.] }
-8. g3 Qe4+ { Das zweite Schach erzwingt den Damentausch. [%cal Ge4f3] [%hint Bleib am Zug und biete den Tausch an.] }
-9. Qxe4 dxe4 { Dein Bauer auf e4 ist ein starker Freibauer. [%cal Ge4e3] [%hint Nimm die Dame mit dem Bauern.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { So sicherst du dir Raum und den Weg für den Lf8. [%cal Ge5d4] [%hint Stell einen Bauern ins Zentrum.] } 2. Nc3 { Weiß entwickelt den Springer nach c3. } 2... Nf6 { Der Springer greift e4 an und wartet auf f4. [%cal Gf6e4] [%hint Entwickle den Königsspringer mit Druck.] } 3. f4 { Wiener Gambit: Weiß will e5 sofort angreifen. [%cal Rf4e5] } 3... d5 { Du konterst im Zentrum, statt f4 zu nehmen. [%cal Gd5e4] [%hint Antworte auf den Flügelzug in der Mitte.] } ( 3... Nc6 $2 { Nach fxe5, d4 und e5 vertreibt Weiß deine Springer. } ) 4. fxe5 { Weiß schlägt den Bauern auf e5 und gewinnt Material. Droht: exf6. } 4... Nxe4 { Der Springer nistet sich stark im Zentrum ein. [%cal Ge4c3] [%hint Schlag den Bauern, der jetzt ungedeckt ist.] } 5. Qf3 { Weiß stellt die Dame nach f3. Droht: Sxe4. } 5... Nc6 { Du greifst e5 an, statt den Se4 zurückzuziehen. [%cal Gc6e5] [%hint Entwickle mit Angriff auf den Bauern.] } ( 5... Nxc3 ) 6. Bb5 { Weiß entwickelt den Läufer nach b5 und fesselt den Springer c6. Droht: Sxe4. } 6... Nxc3 { Du schlägst den Sc3 und greifst den Lb5 an. [%cal Gc3b5] [%hint Kassiere, bevor Weiß auf e4 schlägt.] } 7. dxc3 { Weiß schlägt den Springer auf c3 und gewinnt Material. } 7... Qh4+ { Mit Schach kommt deine Dame tempogewinnend ins Spiel. [%hint Nutze den offenen Weg zum weißen König.] } 8. g3 { Weiß öffnet mit g3 das Feld für den Läufer (Fianchetto) und greift die Dame h4 an. Droht: gxh4. } 8... Qe4+ { Das zweite Schach erzwingt den Damentausch. [%cal Ge4f3] [%hint Bleib am Zug und biete den Tausch an.] } 9. Qxe4 { Weiß schlägt die Dame auf e4 und tauscht ab. Droht: Dg2. } 9... dxe4 { Dein Bauer auf e4 ist ein starker Freibauer. [%cal Ge4e3] [%hint Nimm die Dame mit dem Bauern.] } *

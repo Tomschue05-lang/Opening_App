@@ -1,30 +1,4 @@
 [Event "Queen's Gambit Declined: Lasker 7.Lh4 Se4"]
 [Result "*"]
 
-1. d4
-1... d5 { [%hint Besetze das Zentrum mit einem Bauern.] }
-2. c4
-2... e6 { [%hint Stütze d5 und öffne den Läufer.] }
-3. Nc3
-3... Nf6 { [%hint Entwickle den Springer, er deckt d5.] }
-4. Bg5
-4... Be7 { [%hint Entwickle den Läufer.] }
-5. e3
-5... O-O { [%hint Bring den König in Sicherheit.] }
-6. Nf3
-6... h6 { [%hint Frag den Läufer.] }
-7. Bh4
-7... Ne4 { Lasker: Du tauschst Figuren, damit deine Stellung Luft bekommt. [%hint Tausche Figuren, damit du Luft bekommst.] }
-8. Bxe7
-8... Qxe7 { Die Dame übernimmt die Deckung. [%hint Schlag mit der Dame zurück.] }
-9. Rc1
-9... c6 { Stützt d5 und hält die Stellung zusammen. [%hint Stütze d5 und halte alles zusammen.] }
-10. Bd3
-10... Nxc3 { Ein weiterer Tausch befreit dich. [%hint Tausche weiter und befreie dich.] }
-11. Rxc3
-11... dxc4 { Du gibst d5 auf, um e5 zu spielen. [%hint Gib d5 auf, um ein Zentrumsspiel vorzubereiten.] }
-12. Bxc4
-12... Nd7 { Bereit für ...e5. [%hint Bereite einen Zentrumsvorstoß vor.] }
-13. O-O
-13... b6 { Ein Plan: ...Lb7 und ...c5. [%hint Bereite die lange Diagonale für den Läufer vor.] }
-*
+1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und kontrolliert e4. [%hint Besetze das Zentrum mit einem Bauern.] } 2. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. } 2... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. [%hint Stütze d5 und öffne den Läufer.] } 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... Nf6 { Schwarz entwickelt den Springer nach f6. [%hint Entwickle den Springer, er deckt d5.] } 4. Bg5 { Weiß entwickelt den Läufer nach g5. } 4... Be7 { Schwarz entwickelt den Läufer nach e7. [%hint Entwickle den Läufer.] } 5. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. } 5... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. [%hint Bring den König in Sicherheit.] } 6. Nf3 { Weiß entwickelt den Springer nach f3. } 6... h6 { Schwarz zieht den Bauern nach h6 und greift den Läufer g5 an. Droht: hxg5. [%hint Frag den Läufer.] } 7. Bh4 { Weiß zieht den Läufer nach h4. } 7... Ne4 { Lasker: Du tauschst Figuren, damit deine Stellung Luft bekommt. [%hint Tausche Figuren, damit du Luft bekommst.] } 8. Bxe7 { Weiß schlägt den Läufer auf e7 und tauscht ab. Droht: Lxd8. } 8... Qxe7 { Die Dame übernimmt die Deckung. [%hint Schlag mit der Dame zurück.] } 9. Rc1 { Weiß stellt den Turm nach c1. } 9... c6 { Stützt d5 und hält die Stellung zusammen. [%hint Stütze d5 und halte alles zusammen.] } 10. Bd3 { Weiß entwickelt den Läufer nach d3. Droht: Sxe4. } 10... Nxc3 { Ein weiterer Tausch befreit dich. [%hint Tausche weiter und befreie dich.] } 11. Rxc3 { Weiß schlägt den Springer auf c3 und gewinnt Material. } 11... dxc4 { Du gibst d5 auf, um e5 zu spielen. [%hint Gib d5 auf, um ein Zentrumsspiel vorzubereiten.] } 12. Bxc4 { Weiß schlägt den Bauern auf c4 und gewinnt Material. } 12... Nd7 { Bereit für ...e5. [%hint Bereite einen Zentrumsvorstoß vor.] } 13. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 13... b6 { Ein Plan: ...Lb7 und ...c5. [%hint Bereite die lange Diagonale für den Läufer vor.] } *

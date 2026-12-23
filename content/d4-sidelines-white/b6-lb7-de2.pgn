@@ -1,18 +1,4 @@
 [Event "Rare Defenses to 1.d4: 1...b6 mit 4...Lb4 und 6.De2"]
 [Result "*"]
 
-1. d4 { Der Damenbauer öffnet den Lc1 und nimmt e5. [%cal Gd4e5] [%hint Eröffne mit dem Bauern vor deiner Dame.] }
-1... b6 { Schwarz will den Läufer nach b7 stellen. [%cal Rc8b7] }
-2. c4 { Du nimmst Raum, bevor Schwarz sich aufstellt. [%cal Gc4d5] [%hint Nimm dir Raum gegen den Flankenläufer.] }
-2... Bb7
-3. Nc3 { Der Springer bereitet e4 vor und kontrolliert d5. [%cal Gc3e4,Gc3d5] [%hint Entwickle den Springer, der e4 hilft.] }
-3... e6
-4. e4 { Jetzt stellst du dich dem Lb7 entgegen. [%cal Ge4d5] [%hint Schließe die lange Diagonale mit einem Bauern.] }
-4... Bb4
-5. Bd3 { Deckt e4 und entwickelt. [%cal Gd3e4] [%hint Schütze den angegriffenen e-Bauern mit Entwicklung.] }
-5... Nf6
-6. Qe2 { Die Dame deckt e4 ein weiteres Mal. [%cal Ge2e4] [%hint Verstärke e4 mit deiner Dame.] }
-( 6. Bg5? { ...h6 zwingt den Läufer zum Tausch, dein Vorteil ist weg. } )
-6... Bxc3+
-7. bxc3 { Der Bauer schlägt zum Zentrum, die b-Linie öffnet sich. [%cal Gc3d4] [%hint Nimm den Läufer mit dem Bauern.] }
-*
+1. d4 { Der Damenbauer öffnet den Lc1 und nimmt e5. [%cal Gd4e5] [%hint Eröffne mit dem Bauern vor deiner Dame.] } 1... b6 { Schwarz will den Läufer nach b7 stellen. [%cal Rc8b7] } 2. c4 { Du nimmst Raum, bevor Schwarz sich aufstellt. [%cal Gc4d5] [%hint Nimm dir Raum gegen den Flankenläufer.] } 2... Bb7 { Schwarz entwickelt den Läufer nach b7. } 3. Nc3 { Der Springer bereitet e4 vor und kontrolliert d5. [%cal Gc3e4,Gc3d5] [%hint Entwickle den Springer, der e4 hilft.] } 3... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. } 4. e4 { Jetzt stellst du dich dem Lb7 entgegen. [%cal Ge4d5] [%hint Schließe die lange Diagonale mit einem Bauern.] } 4... Bb4 { Schwarz entwickelt den Läufer nach b4 und fesselt den Springer c3. Droht: Lxe4. } 5. Bd3 { Deckt e4 und entwickelt. [%cal Gd3e4] [%hint Schütze den angegriffenen e-Bauern mit Entwicklung.] } 5... Nf6 { Schwarz entwickelt den Springer nach f6. Droht: Lxe4. } 6. Qe2 { Die Dame deckt e4 ein weiteres Mal. [%cal Ge2e4] [%hint Verstärke e4 mit deiner Dame.] } ( 6. Bg5 $2 { ...h6 zwingt den Läufer zum Tausch, dein Vorteil ist weg. } ) 6... Bxc3+ { Schwarz schlägt den Springer auf c3 und gibt Schach. } 7. bxc3 { Der Bauer schlägt zum Zentrum, die b-Linie öffnet sich. [%cal Gc3d4] [%hint Nimm den Läufer mit dem Bauern.] } *

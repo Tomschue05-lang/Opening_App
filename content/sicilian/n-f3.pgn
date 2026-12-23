@@ -1,12 +1,4 @@
 [Event "Sizilianisch: 5.f3"]
 [Result "*"]
 
-1. e4 c5 { [%hint Der c-Bauer zwei Felder.] }
-2. Nf3 d6 { [%hint Der d-Bauer ein Feld.] }
-3. d4 cxd4 { [%hint Nimm auf d4.] }
-4. Nxd4 Nf6 { [%hint Greif e4 mit dem Springer an.] }
-5. f3 { Weiß will c4 spielen und Maroczy aufbauen. }
-5... e5 { Sofort den Springer vertreiben. [%cal Ge5d4] [%hint Greif den Springer auf d4 an.] }
-6. Bb5+ Nbd7 { [%hint Blocke das Schach mit dem Springer.] }
-7. Nf5 d5 { Zentrumsbruch: Der Bf3 hat Weiß Entwicklung gekostet. [%cal Gd5e4] [%hint Öffne das Zentrum mit dem d-Bauern.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. [%hint Der c-Bauer zwei Felder.] } 2. Nf3 { Weiß entwickelt den Springer nach f3. } 2... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. [%hint Der d-Bauer ein Feld.] } 3. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. Droht: dxc5. } 3... cxd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. [%hint Nimm auf d4.] } 4. Nxd4 { Weiß schlägt den Bauern auf d4 und gewinnt Material. } 4... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: Sxe4. [%hint Greif e4 mit dem Springer an.] } 5. f3 { Weiß will c4 spielen und Maroczy aufbauen. } 5... e5 { Sofort den Springer vertreiben. [%cal Ge5d4] [%hint Greif den Springer auf d4 an.] } 6. Bb5+ { Weiß entwickelt den Läufer nach b5 und gibt Schach. } 6... Nbd7 { Schwarz entwickelt den Springer nach d7. Droht: exd4. [%hint Blocke das Schach mit dem Springer.] } 7. Nf5 { Weiß zieht den Springer nach f5. Droht: Sxd6+. } 7... d5 { Zentrumsbruch: Der Bf3 hat Weiß Entwicklung gekostet. [%cal Gd5e4] [%hint Öffne das Zentrum mit dem d-Bauern.] } *

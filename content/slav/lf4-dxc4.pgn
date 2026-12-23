@@ -1,22 +1,4 @@
 [Event "Slav Defense: 3.Sc3 Sf6 4.Lf4 dxc4"]
 [Result "*"]
 
-1. d4
-d5 { Besetzt das Zentrum und stoppt e2-e4. [%hint Besetze das Zentrum mit einem Bauern.] }
-2. c4
-c6 { Stützt d5, der Läufer c8 bleibt frei. [%hint Stütze das Zentrum und gib der Dame Raum.] }
-3. Nc3
-Nf6 { Der Springer deckt d5 und bewacht e4. [%hint Entwickle den Königsspringer zum Zentrum.] }
-4. Bf4
-dxc4 { Der Lf4 hilft c4 nicht: Nimm den Bauern. [%hint Welchen Bauern lässt der weiße Läufer im Stich?] }
-5. e3
-b5 { Halte den Mehrbauern, c6 stützt b5. [%cal Gb5c4] [%hint Stütze den Bauern c4.] }
-6. a4
-e6 { b5 darf getauscht werden, du öffnest den Läufer f8. [%cal Gf8b4] [%hint Lass den Damenflügel kommen und entwickle den Königsläufer.] }
-7. axb5
-cxb5 { Zurückschlagen hält c4 gedeckt. [%cal Gb5c4] [%hint Hol den Bauern zurück.] }
-8. Nxb5
-Bb4+ { Schach: Weiß muss sofort reagieren, du gewinnst Zeit. [%cal Gb4e1] [%hint Entwickle mit Schach.] }
-9. Nc3
-Nd5 { Doppelter Angriff: auf Lf4 und den gefesselten Sc3. [%cal Gd5f4,Gd5c3] [%hint Bring den Springer in die Mitte mit zwei Angriffen.] }
-*
+1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... d5 { Besetzt das Zentrum und stoppt e2-e4. [%hint Besetze das Zentrum mit einem Bauern.] } 2. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. } 2... c6 { Stützt d5, der Läufer c8 bleibt frei. [%hint Stütze das Zentrum und gib der Dame Raum.] } 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... Nf6 { Der Springer deckt d5 und bewacht e4. [%hint Entwickle den Königsspringer zum Zentrum.] } 4. Bf4 { Weiß entwickelt den Läufer nach f4. } 4... dxc4 { Der Lf4 hilft c4 nicht: Nimm den Bauern. [%hint Welchen Bauern lässt der weiße Läufer im Stich?] } 5. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. Droht: Lxc4. } 5... b5 { Halte den Mehrbauern, c6 stützt b5. [%cal Gb5c4] [%hint Stütze den Bauern c4.] } 6. a4 { Weiß zieht den Bauern nach a4. Droht: axb5. } 6... e6 { b5 darf getauscht werden, du öffnest den Läufer f8. [%cal Gf8b4] [%hint Lass den Damenflügel kommen und entwickle den Königsläufer.] } 7. axb5 { Weiß schlägt den Bauern auf b5 und tauscht ab. Droht: Lxc4. } 7... cxb5 { Zurückschlagen hält c4 gedeckt. [%cal Gb5c4] [%hint Hol den Bauern zurück.] } 8. Nxb5 { Weiß schlägt den Bauern auf b5 und gewinnt Material. Droht: Sc7+. } 8... Bb4+ { Schach: Weiß muss sofort reagieren, du gewinnst Zeit. [%cal Gb4e1] [%hint Entwickle mit Schach.] } 9. Nc3 { Weiß zieht den Springer nach c3. Droht: Da4+. } 9... Nd5 { Doppelter Angriff: auf Lf4 und den gefesselten Sc3. [%cal Gd5f4,Gd5c3] [%hint Bring den Springer in die Mitte mit zwei Angriffen.] } *

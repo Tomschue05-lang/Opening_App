@@ -1,14 +1,4 @@
 [Event "Vienna Game: 4.Lc4 Lc5: ruhiger Aufbau mit ...g5"]
 [Result "*"]
 
-1. e4 e5 { So sicherst du dir Raum und den Weg für den Lf8. [%cal Ge5d4] [%hint Stell einen Bauern ins Zentrum.] }
-2. Nc3 Nf6 { Der Springer greift e4 an und wartet auf f4. [%cal Gf6e4] [%hint Entwickle den Königsspringer mit Druck.] }
-3. Nf3 Nc6 { Du deckst e5 und entwickelst zugleich. [%cal Gc6e5] [%hint Gib deinem Königsbauern Halt.] }
-4. Bc4 Bc5 { Der Läufer zielt auf den schwachen Punkt f2. [%cal Gc5f2] [%hint Bring den Läufer auf eine lange Diagonale.] }
-5. d3 d6 { Stützt e5 und befreit den Lc8. [%cal Gd6e5] [%hint Festige dein Zentrum ruhig.] }
-( 5... O-O )
-6. Bg5 h6 { Du fragst sofort, ob der Läufer bleiben will. [%cal Gh6g5] [%hint Stell dem Fesselläufer eine Frage.] }
-( 6... O-O? { Sd5 und Sxf6+ reißen dann deinen Königsflügel auf. } )
-7. Bh4 g5 { Die Fesselung ist gebrochen, der Läufer weicht. [%cal Gg5h4] [%hint Jag den Läufer weiter.] }
-8. Bg3 Bg4 { Jetzt fesselst du selbst den Sf3. [%cal Gg4d1] [%hint Drehe den Spieß um und fessle.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { So sicherst du dir Raum und den Weg für den Lf8. [%cal Ge5d4] [%hint Stell einen Bauern ins Zentrum.] } 2. Nc3 { Weiß entwickelt den Springer nach c3. } 2... Nf6 { Der Springer greift e4 an und wartet auf f4. [%cal Gf6e4] [%hint Entwickle den Königsspringer mit Druck.] } 3. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. } 3... Nc6 { Du deckst e5 und entwickelst zugleich. [%cal Gc6e5] [%hint Gib deinem Königsbauern Halt.] } 4. Bc4 { Weiß entwickelt den Läufer nach c4. Droht: Sg5. } 4... Bc5 { Der Läufer zielt auf den schwachen Punkt f2. [%cal Gc5f2] [%hint Bring den Läufer auf eine lange Diagonale.] } 5. d3 { Weiß zieht den Bauern nach d3 und kontrolliert e4. } 5... d6 { Stützt e5 und befreit den Lc8. [%cal Gd6e5] [%hint Festige dein Zentrum ruhig.] } ( 5... O-O ) 6. Bg5 { Weiß entwickelt den Läufer nach g5. Droht: Sd5. } 6... h6 { Du fragst sofort, ob der Läufer bleiben will. [%cal Gh6g5] [%hint Stell dem Fesselläufer eine Frage.] } ( 6... O-O $2 { Sd5 und Sxf6+ reißen dann deinen Königsflügel auf. } ) 7. Bh4 { Weiß zieht den Läufer nach h4. Droht: Sd5. } 7... g5 { Die Fesselung ist gebrochen, der Läufer weicht. [%cal Gg5h4] [%hint Jag den Läufer weiter.] } 8. Bg3 { Weiß zieht den Läufer nach g3. } 8... Bg4 { Jetzt fesselst du selbst den Sf3. [%cal Gg4d1] [%hint Drehe den Spieß um und fessle.] } *

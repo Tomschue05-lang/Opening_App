@@ -1,22 +1,4 @@
 [Event "Petrov's Defense: 4.De2 De7 5.Dxe4 mit Bauerngewinn"]
 [Result "*"]
 
-1. e4 { Du besetzt das Zentrum und befreist den Lf1. [%hint Beginne mit dem Königsbauern.] }
-1... e5
-2. Nf3 { Entwickelt mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle mit Druck auf das Zentrum.] }
-2... Nf6
-3. Nxe5 { Du holst den Bauern und schaust auf d7 und f7. [%cal Ge5f7] [%hint Nimm den freien Bauern.] }
-3... Nxe4 { Schwarz schlägt sofort, doch die e-Linie ist offen. [%csl Ye4] }
-4. Qe2 { Die Dame greift den Se4 auf der offenen Linie an. [%cal Ge2e4] [%hint Greif den Springer mit der Dame an.] }
-4... Qe7
-5. Qxe4 { Du holst den Springer und deckst deinen auf e5. [%cal Ge4e5] [%hint Schlag die Figur in der Mitte.] }
-5... d6
-6. d4 { Stützt den Se5 und öffnet dem Lc1 den Weg. [%cal Gd4e5] [%hint Deck deinen Springer mit einem Bauern.] }
-( 6. Qa4+? { Nach ...Ld7 schlägt ...Dxe5+ mit Schach, dein Vorteil ist weg. } )
-6... dxe5
-7. dxe5 { Du behältst einen gesunden Bauern mehr. [%hint Schlag mit dem Bauern zurück.] }
-7... Nc6
-8. Bb5 { Nagelt den Sc6 fest, der deinen e5 angreift. [%cal Gb5c6] [%hint Fessle den Angreifer deines Bauern.] }
-8... Bd7
-9. Nc3 { Entwickelt mit Blick auf das Feld d5. [%cal Gc3d5] [%hint Bring den Damenspringer ins Spiel.] }
-*
+1. e4 { Du besetzt das Zentrum und befreist den Lf1. [%hint Beginne mit dem Königsbauern.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nf3 { Entwickelt mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle mit Druck auf das Zentrum.] } 2... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. } 3. Nxe5 { Du holst den Bauern und schaust auf d7 und f7. [%cal Ge5f7] [%hint Nimm den freien Bauern.] } 3... Nxe4 { Schwarz schlägt sofort, doch die e-Linie ist offen. [%csl Ye4] } 4. Qe2 { Die Dame greift den Se4 auf der offenen Linie an. [%cal Ge2e4] [%hint Greif den Springer mit der Dame an.] } 4... Qe7 { Schwarz stellt die Dame nach e7 und greift den Springer e5 an. Droht: Dxe5. } 5. Qxe4 { Du holst den Springer und deckst deinen auf e5. [%cal Ge4e5] [%hint Schlag die Figur in der Mitte.] } 5... d6 { Schwarz zieht den Bauern nach d6 und greift den Springer e5 an. Droht: Dxe5. } 6. d4 { Stützt den Se5 und öffnet dem Lc1 den Weg. [%cal Gd4e5] [%hint Deck deinen Springer mit einem Bauern.] } ( 6. Qa4+ $2 { Nach ...Ld7 schlägt ...Dxe5+ mit Schach, dein Vorteil ist weg. } ) 6... dxe5 { Schwarz schlägt den Springer auf e5 und tauscht ab. Droht: exd4. } 7. dxe5 { Du behältst einen gesunden Bauern mehr. [%hint Schlag mit dem Bauern zurück.] } 7... Nc6 { Schwarz entwickelt den Springer nach c6. } 8. Bb5 { Nagelt den Sc6 fest, der deinen e5 angreift. [%cal Gb5c6] [%hint Fessle den Angreifer deines Bauern.] } 8... Bd7 { Schwarz entwickelt den Läufer nach d7. } 9. Nc3 { Entwickelt mit Blick auf das Feld d5. [%cal Gc3d5] [%hint Bring den Damenspringer ins Spiel.] } *

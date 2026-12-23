@@ -1,19 +1,4 @@
 [Event "Caro-Kann Defense: 4.h4 h5 5.c4: Tal-Variante"]
 [Result "*"]
 
-1. e4 { Du belegst die Mitte, der Lf1 kann ziehen. [%csl Yd5] [%hint Starte mit dem Königsbauern.] }
-1... c6
-2. d4 { Das breite Zentrum ist da, der Lc1 wird frei. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
-2... d5
-3. e5 { Der Vorstoß nimmt Schwarz d6 und f6. [%csl Yd6,Yf6] [%hint Schieb den bedrohten Bauern weiter.] }
-3... Bf5 { Der Läufer kommt raus, bevor ...e6 ihn einsperrt. [%cal Rf5c2] }
-4. h4 { Der h-Bauer will den Lf5 bedrängen. [%cal Gh4h5] [%hint Starte einen Vormarsch am Rand.] }
-( 4. Nf3 )
-4... h5
-5. c4 { Du greifst sofort die Basis auf d5 an. [%cal Gc4d5] [%hint Schlage seitlich gegen den d5-Bauern.] }
-( 5. Bd3 )
-5... e6
-6. Nc3 { Noch ein Angreifer gegen d5. [%cal Gc3d5] [%hint Entwickle mit Druck aufs Zentrum.] }
-6... Be7
-7. Nf3 { Der Springer deckt h4 und entwickelt sich. [%cal Gf3h4] [%hint Sichere den Randbauern mit einer Figur.] }
-*
+1. e4 { Du belegst die Mitte, der Lf1 kann ziehen. [%csl Yd5] [%hint Starte mit dem Königsbauern.] } 1... c6 { Schwarz zieht den Bauern nach c6 und kontrolliert d5. } 2. d4 { Das breite Zentrum ist da, der Lc1 wird frei. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] } 2... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Bauern e4 an. Droht: dxe4. } 3. e5 { Der Vorstoß nimmt Schwarz d6 und f6. [%csl Yd6,Yf6] [%hint Schieb den bedrohten Bauern weiter.] } 3... Bf5 { Der Läufer kommt raus, bevor ...e6 ihn einsperrt. [%cal Rf5c2] } 4. h4 { Der h-Bauer will den Lf5 bedrängen. [%cal Gh4h5] [%hint Starte einen Vormarsch am Rand.] } ( 4. Nf3 ) 4... h5 { Schwarz zieht den Bauern nach h5. } 5. c4 { Du greifst sofort die Basis auf d5 an. [%cal Gc4d5] [%hint Schlage seitlich gegen den d5-Bauern.] } ( 5. Bd3 ) 5... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. } 6. Nc3 { Noch ein Angreifer gegen d5. [%cal Gc3d5] [%hint Entwickle mit Druck aufs Zentrum.] } 6... Be7 { Schwarz entwickelt den Läufer nach e7. } 7. Nf3 { Der Springer deckt h4 und entwickelt sich. [%cal Gf3h4] [%hint Sichere den Randbauern mit einer Figur.] } *

@@ -1,22 +1,4 @@
 [Event "Damiano, Elephant and Latvian: Damiano 4...Ke7 Königsjagd (Falle)"]
 [Result "*"]
 
-1. e4 { Du belegst die Mitte und öffnest dem Lf1 die Tür. [%hint Beginne mit dem Königsbauern.] }
-1... e5
-2. Nf3 { Greift sofort e5 an. [%cal Gf3e5] [%hint Entwickle und setz das Zentrum unter Druck.] }
-2... f6 { Grober Fehler: Der f-Bauer öffnet die Diagonale zum König. [%csl Yh5] }
-3. Nxe5 { Du opferst scheinbar: Die Diagonale zum König ist offen. [%csl Yh5] [%hint Schlag den Bauern, den f6 decken sollte.] }
-( 3. Nc3? { Zu zahm: Der schwache f-Bauer bleibt ohne Strafe. } )
-3... fxe5 { Grober Fehler: Nach dem Schlagen kommt Dh5+. [%cal Gd1h5] }
-4. Qh5+ { Schach, und e5 hängt gleich mit. [%cal Gh5e8,Gh5e5] [%hint Nutze die offene Diagonale mit der Dame.] }
-4... Ke7 { Der König flieht in die Mitte und verbaut den Lf8. }
-5. Qxe5+ { Schach mit Angriff auf g7 und c7. [%cal Ge5g7,Ge5c7] [%hint Hol den Bauern und halte den König fest.] }
-5... Kf7
-6. Bc4+ { Der Läufer kommt mit Schach und Tempo. [%cal Gc4f7] [%hint Entwickle mit Schachgebot.] }
-6... d5
-7. Bxd5+ { Mit Schach holst du d5 und zielst auf b7. [%cal Gd5b7] [%hint Schlag zurück und gib dabei Schach.] }
-7... Kg6
-8. h4 { Droht h5+ mit Mattangriff. [%cal Gh4h5] [%hint Stürme mit dem Randbauern.] }
-8... h5
-9. Bxb7 { Schlägt b7 und greift den Turm an. [%cal Gb7a8] [%hint Nutze die lange Diagonale.] }
-*
+1. e4 { Du belegst die Mitte und öffnest dem Lf1 die Tür. [%hint Beginne mit dem Königsbauern.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nf3 { Greift sofort e5 an. [%cal Gf3e5] [%hint Entwickle und setz das Zentrum unter Druck.] } 2... f6 { Grober Fehler: Der f-Bauer öffnet die Diagonale zum König. [%csl Yh5] } 3. Nxe5 { Du opferst scheinbar: Die Diagonale zum König ist offen. [%csl Yh5] [%hint Schlag den Bauern, den f6 decken sollte.] } ( 3. Nc3 $2 { Zu zahm: Der schwache f-Bauer bleibt ohne Strafe. } ) 3... fxe5 { Grober Fehler: Nach dem Schlagen kommt Dh5+. [%cal Gd1h5] } 4. Qh5+ { Schach, und e5 hängt gleich mit. [%cal Gh5e8,Gh5e5] [%hint Nutze die offene Diagonale mit der Dame.] } 4... Ke7 { Der König flieht in die Mitte und verbaut den Lf8. } 5. Qxe5+ { Schach mit Angriff auf g7 und c7. [%cal Ge5g7,Ge5c7] [%hint Hol den Bauern und halte den König fest.] } 5... Kf7 { Schwarz zieht den König nach f7. Droht: d5. } 6. Bc4+ { Der Läufer kommt mit Schach und Tempo. [%cal Gc4f7] [%hint Entwickle mit Schachgebot.] } 6... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Läufer c4 an. Droht: dxc4. } 7. Bxd5+ { Mit Schach holst du d5 und zielst auf b7. [%cal Gd5b7] [%hint Schlag zurück und gib dabei Schach.] } 7... Kg6 { Schwarz zieht den König nach g6. Droht: Ld6. } 8. h4 { Droht h5+ mit Mattangriff. [%cal Gh4h5] [%hint Stürme mit dem Randbauern.] } 8... h5 { Schwarz zieht den Bauern nach h5. Droht: Sc6. } 9. Bxb7 { Schlägt b7 und greift den Turm an. [%cal Gb7a8] [%hint Nutze die lange Diagonale.] } *

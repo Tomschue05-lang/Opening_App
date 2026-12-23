@@ -1,14 +1,4 @@
 [Event "Wayward Queen Attack: 2.Df3 Sc6 3.Lc4 Sf6 mit ...d5"]
 [Result "*"]
 
-1. e4 e5 { Du besetzt die Mitte und gibst deinen Figuren Luft. [%cal Ge5d4,Ge5f4] [%hint Antworte klassisch auf den Königsbauern.] }
-2. Qf3 { Die Dame zielt auf f7 und wartet auf Lc4. [%cal Rf3f7] }
-2... Nc6 { Du deckst e5 und schielst mit ...Sd4 zur Dame. [%cal Gc6d4] [%hint Entwickle den Damenspringer zuerst.] }
-3. Bc4 Nf6 { Der Springer sperrt f7 ab und greift e4 an. [%cal Gf6e4] [%hint Wehr das Matt mit Entwicklung ab.] }
-4. c3 Be7 { Der Läufer stützt den Springer und bereitet die Rochade vor. [%cal Ge7f6] [%hint Stell den Königsläufer bescheiden auf.] }
-( 4... d6 { Auch gut: Du sicherst e5 noch einmal. } )
-5. d3 O-O { Rochade: Jetzt deckt auch der Turm f7. [%cal Gf8f7] [%hint Sichere den König.] }
-6. Bg5 d5 { Der Zentrumsstoß greift den Lc4 und e4 an. [%cal Gd5c4,Gd5e4] [%hint Öffne die Mitte mit dem Damenbauern.] }
-7. Bxf6 dxc4 { Zwischenschlag: Du holst den Läufer, bevor du zurückschlägst. [%cal Gc4d3] [%hint Schlag erst eine Figur, die hängt.] }
-8. Bxe7 Nxe7 { Zurückschlagen mit dem Springer, der nun nach g6 kann. [%cal Ge7g6] [%hint Nimm den Läufer mit dem Springer.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du besetzt die Mitte und gibst deinen Figuren Luft. [%cal Ge5d4,Ge5f4] [%hint Antworte klassisch auf den Königsbauern.] } 2. Qf3 { Die Dame zielt auf f7 und wartet auf Lc4. [%cal Rf3f7] } 2... Nc6 { Du deckst e5 und schielst mit ...Sd4 zur Dame. [%cal Gc6d4] [%hint Entwickle den Damenspringer zuerst.] } 3. Bc4 { Weiß entwickelt den Läufer nach c4. Droht: Dxf7#. } 3... Nf6 { Der Springer sperrt f7 ab und greift e4 an. [%cal Gf6e4] [%hint Wehr das Matt mit Entwicklung ab.] } 4. c3 { Weiß zieht den Bauern nach c3 und kontrolliert d4. } 4... Be7 { Der Läufer stützt den Springer und bereitet die Rochade vor. [%cal Ge7f6] [%hint Stell den Königsläufer bescheiden auf.] } ( 4... d6 { Auch gut: Du sicherst e5 noch einmal. } ) 5. d3 { Weiß zieht den Bauern nach d3 und kontrolliert e4. } 5... O-O { Rochade: Jetzt deckt auch der Turm f7. [%cal Gf8f7] [%hint Sichere den König.] } 6. Bg5 { Weiß entwickelt den Läufer nach g5. } 6... d5 { Der Zentrumsstoß greift den Lc4 und e4 an. [%cal Gd5c4,Gd5e4] [%hint Öffne die Mitte mit dem Damenbauern.] } 7. Bxf6 { Weiß schlägt den Springer auf f6 und tauscht ab. Droht: Lxe7. } 7... dxc4 { Zwischenschlag: Du holst den Läufer, bevor du zurückschlägst. [%cal Gc4d3] [%hint Schlag erst eine Figur, die hängt.] } 8. Bxe7 { Weiß schlägt den Läufer auf e7 und tauscht ab. Droht: Lxd8. } 8... Nxe7 { Zurückschlagen mit dem Springer, der nun nach g6 kann. [%cal Ge7g6] [%hint Nimm den Läufer mit dem Springer.] } *

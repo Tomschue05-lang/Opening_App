@@ -1,24 +1,4 @@
 [Event "Philidor Defense: Hanham: 3...Sd7 4.Lc4 c6 mit 8.Sg5"]
 [Result "*"]
 
-1. e4 { Du nimmst Raum und machst Dame und Läufer frei. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
-1... e5
-2. Nf3 { Entwickelt und greift e5 an. [%cal Gf3e5] [%hint Entwickle mit einem Angriff.] }
-2... d6 { Schwarz deckt e5 und öffnet dem Lc8 den Weg. [%cal Rc8g4] }
-3. d4 { Fordert e5 heraus und öffnet den Lc1. [%cal Gd4e5] [%hint Greif den schwarzen Zentrumsbauern an.] }
-( 3. Bc4 )
-3... Nd7 { Schwarz deckt e5 und sperrt dabei den Lc8. [%cal Rd7e5] }
-4. Bc4 { Zielt sofort auf f7. [%cal Gc4f7] [%hint Stell den Läufer auf seine beste Diagonale.] }
-( 4. dxe5 )
-4... c6
-5. dxe5 { Nimmt e5, Schwarz sollte mit dem Bauern zurückschlagen. [%cal Gd1d6] [%hint Löse die Spannung in der Mitte.] }
-( 5. O-O )
-5... dxe5
-6. O-O { Erst den König sichern, f7 bleibt im Visier. [%cal Gc4f7] [%hint Bring den König weg.] }
-6... Be7
-7. Nc3 { Entwickelt und stützt e4. [%cal Gc3e4] [%hint Entwickle den zweiten Springer.] }
-7... a5
-8. Ng5 { Springer und Läufer nehmen f7 aufs Korn. [%cal Gg5f7,Gc4f7] [%hint Bring eine zweite Figur gegen den schwachen Punkt.] }
-8... Bxg5
-9. Qh5 { Droht Matt auf f7 und greift g5 an. [%cal Gh5f7,Gh5g5] [%hint Die Dame soll zweimal drohen.] }
-*
+1. e4 { Du nimmst Raum und machst Dame und Läufer frei. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nf3 { Entwickelt und greift e5 an. [%cal Gf3e5] [%hint Entwickle mit einem Angriff.] } 2... d6 { Schwarz deckt e5 und öffnet dem Lc8 den Weg. [%cal Rc8g4] } 3. d4 { Fordert e5 heraus und öffnet den Lc1. [%cal Gd4e5] [%hint Greif den schwarzen Zentrumsbauern an.] } ( 3. Bc4 ) 3... Nd7 { Schwarz deckt e5 und sperrt dabei den Lc8. [%cal Rd7e5] } 4. Bc4 { Zielt sofort auf f7. [%cal Gc4f7] [%hint Stell den Läufer auf seine beste Diagonale.] } ( 4. dxe5 ) 4... c6 { Schwarz zieht den Bauern nach c6 und kontrolliert d5. } 5. dxe5 { Nimmt e5, Schwarz sollte mit dem Bauern zurückschlagen. [%cal Gd1d6] [%hint Löse die Spannung in der Mitte.] } ( 5. O-O ) 5... dxe5 { Schwarz schlägt den Bauern auf e5 und tauscht ab. } 6. O-O { Erst den König sichern, f7 bleibt im Visier. [%cal Gc4f7] [%hint Bring den König weg.] } 6... Be7 { Schwarz entwickelt den Läufer nach e7. } 7. Nc3 { Entwickelt und stützt e4. [%cal Gc3e4] [%hint Entwickle den zweiten Springer.] } 7... a5 { Schwarz zieht den Bauern nach a5. Droht: b5. } 8. Ng5 { Springer und Läufer nehmen f7 aufs Korn. [%cal Gg5f7,Gc4f7] [%hint Bring eine zweite Figur gegen den schwachen Punkt.] } 8... Bxg5 { Schwarz schlägt den Springer auf g5 und tauscht ab. Droht: Lxc1. } 9. Qh5 { Droht Matt auf f7 und greift g5 an. [%cal Gh5f7,Gh5g5] [%hint Die Dame soll zweimal drohen.] } *

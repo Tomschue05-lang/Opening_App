@@ -1,13 +1,5 @@
 [Event "Falle: Sg5 mit Abzug"]
 [Site "Opening-Trainer"]
-[Date "????.??.??"]
-[Round "?"]
-[White "?"]
-[Black "?"]
 [Result "*"]
 
-1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Nf3 Bg7 5. Be2 O-O 6. O-O Bg4 7. Be3 Nc6 8. Qd2 e5 9. d5 Ne7 10.
-Rad1 Nd7 11. a4 f5 { Der Lg4 steht noch auf der Linie des Le2. } 12. Ng5
-{ Öffnet e2-g4 und droht Se6 mit Gabel. [%cal Ge2g4,Gg5e6] [%hint Ein Springerzug, der die Linie e2-g4 öffnet.] }
-( 12. exf5 $6 { Normal, verpasst aber die Taktik. } ) 12... Bxe2 13. Qxe2
-{ Se6 droht weiter. [%cal Gg5e6] [%hint Schlag zurück, die Drohung Se6 bleibt.] } 13... f4 *
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. } 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 2... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: Sxe4. } 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... g6 { Schwarz öffnet mit g6 das Feld für den Läufer (Fianchetto). } 4. Nf3 { Weiß entwickelt den Springer nach f3. } 4... Bg7 { Schwarz entwickelt den Läufer nach g7. } 5. Be2 { Weiß entwickelt den Läufer nach e2. } 5... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 6. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 6... Bg4 { Schwarz entwickelt den Läufer nach g4. } 7. Be3 { Weiß entwickelt den Läufer nach e3. } 7... Nc6 { Schwarz entwickelt den Springer nach c6. } 8. Qd2 { Weiß stellt die Dame nach d2. } 8... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. Droht: Lxf3. } 9. d5 { Weiß stellt einen Bauern ins Zentrum nach d5 und greift den Springer c6 an. Droht: dxc6. } 9... Ne7 { Schwarz zieht den Springer nach e7. } 10. Rad1 { Weiß stellt den Turm nach d1. } 10... Nd7 { Schwarz zieht den Springer nach d7. } 11. a4 { Weiß zieht den Bauern nach a4. } 11... f5 { Der Lg4 steht noch auf der Linie des Le2. } 12. Ng5 { Öffnet e2-g4 und droht Se6 mit Gabel. [%cal Ge2g4,Gg5e6] [%hint Ein Springerzug, der die Linie e2-g4 öffnet.] } ( 12. exf5 $6 { Normal, verpasst aber die Taktik. } ) 12... Bxe2 { Schwarz schlägt den Läufer auf e2 und tauscht ab. Droht: Lxf1. } 13. Qxe2 { Se6 droht weiter. [%cal Gg5e6] [%hint Schlag zurück, die Drohung Se6 bleibt.] } 13... f4 { Schwarz zieht den Bauern nach f4 und greift den Läufer e3 an. Droht: fxe3. } *

@@ -1,24 +1,4 @@
 [Event "Queen's Pawn Game: 2.Sf3 und 3.e3: Läufer tauschen"]
 [Result "*"]
 
-1. d4
-d5 { Nimm dir auch einen Platz in der Mitte und bewach e4. [%cal Gd5e4] [%hint Besetze die Mitte mit einem Bauern.] }
-2. Nf3
-c6 { Stützt d5 und öffnet der Dame den Weg nach b6. [%cal Gd8b6] [%hint Stütze das Zentrum mit einem kleinen Bauernzug.] }
-3. e3
-Bf5 { Der Läufer geht hinaus, bevor ...e6 ihn einsperrt. [%cal Gf5c2] [%hint Welche Figur käme nach ...e6 nicht mehr heraus?] }
-4. Bd3
-Bxd3 { Tausche seinen guten Läufer ab, bevor er angreift. [%hint Welche weiße Figur ist für dich am gefährlichsten?] }
-5. Qxd3
-e6 { Der Läufer ist draußen, jetzt stützt du d5 sicher. [%hint Stütze d5 und öffne den Läufer f8.] }
-6. O-O
-Nf6 { Der Springer bewacht e4 und macht die Rochade bereit. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
-7. Nbd2
-Nbd7 { Der Springer hält e5 und kann auf f6 zurückschlagen. [%cal Gd7f6] [%hint Entwickle den zweiten Springer als Reserve für f6.] }
-8. e4
-dxe4 { Nimm, sonst schiebt Weiß e5 und nimmt dir Raum. [%hint Löse die Spannung, bevor der e-Bauer weiterläuft.] }
-9. Nxe4
-Nxe4 { Jeder Tausch macht deine enge Stellung freier. [%hint Tausche den Springer in der Mitte.] }
-10. Qxe4
-Nf6 { Mit Tempo: Der Springer greift die Dame an. [%cal Gf6e4] [%hint Entwickle mit Angriff auf die weiße Dame.] }
-*
+1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... d5 { Nimm dir auch einen Platz in der Mitte und bewach e4. [%cal Gd5e4] [%hint Besetze die Mitte mit einem Bauern.] } 2. Nf3 { Weiß entwickelt den Springer nach f3. } 2... c6 { Stützt d5 und öffnet der Dame den Weg nach b6. [%cal Gd8b6] [%hint Stütze das Zentrum mit einem kleinen Bauernzug.] } 3. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. } 3... Bf5 { Der Läufer geht hinaus, bevor ...e6 ihn einsperrt. [%cal Gf5c2] [%hint Welche Figur käme nach ...e6 nicht mehr heraus?] } 4. Bd3 { Weiß entwickelt den Läufer nach d3 und greift den Läufer f5 an. Droht: Lxf5. } 4... Bxd3 { Tausche seinen guten Läufer ab, bevor er angreift. [%hint Welche weiße Figur ist für dich am gefährlichsten?] } 5. Qxd3 { Weiß schlägt den Läufer auf d3 und gewinnt Material. } 5... e6 { Der Läufer ist draußen, jetzt stützt du d5 sicher. [%hint Stütze d5 und öffne den Läufer f8.] } 6. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 6... Nf6 { Der Springer bewacht e4 und macht die Rochade bereit. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] } 7. Nbd2 { Weiß entwickelt den Springer nach d2. } 7... Nbd7 { Der Springer hält e5 und kann auf f6 zurückschlagen. [%cal Gd7f6] [%hint Entwickle den zweiten Springer als Reserve für f6.] } 8. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 8... dxe4 { Nimm, sonst schiebt Weiß e5 und nimmt dir Raum. [%hint Löse die Spannung, bevor der e-Bauer weiterläuft.] } 9. Nxe4 { Weiß schlägt den Bauern auf e4 und tauscht ab. } 9... Nxe4 { Jeder Tausch macht deine enge Stellung freier. [%hint Tausche den Springer in der Mitte.] } 10. Qxe4 { Weiß schlägt den Springer auf e4 und gewinnt Material. } 10... Nf6 { Mit Tempo: Der Springer greift die Dame an. [%cal Gf6e4] [%hint Entwickle mit Angriff auf die weiße Dame.] } *

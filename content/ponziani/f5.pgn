@@ -1,11 +1,4 @@
 [Event "Ponziani: Gegengambit 3...f5"]
 [Result "*"]
 
-1. e4 { [%hint Besetze das Zentrum mit dem Königsbauern.] }
-1... e5 2. Nf3 { [%cal Gf3e5] [%hint Greif e5 an und entwickle.] }
-2... Nc6 3. c3 { Bereitet d4 vor. [%cal Gc3d4] [%hint Bereite d4 vor.] }
-3... f5 4. d4 { Das Zentrum öffnen. [%cal Gd4e5] [%hint Öffne das Zentrum.] }
-4... fxe4 5. Nxe5 { Gewinnt den Bauern zurück, Sc6 wird angegriffen. [%cal Ge5c6] [%hint Hol den Bauern zurück.] }
-5... Nf6 6. Bg5 { Fesselt den Sf6 und deckt den Springer. [%cal Gg5f6] [%hint Fessle den Springer.] }
-6... d6 7. Nxc6 { Entfernt den Verteidiger. [%cal Ge5c6] [%hint Entferne den Verteidiger.] }
-7... bxc6 *
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. [%hint Besetze das Zentrum mit dem Königsbauern.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. [%cal Gf3e5] [%hint Greif e5 an und entwickle.] } 2... Nc6 { Schwarz entwickelt den Springer nach c6. } 3. c3 { Bereitet d4 vor. [%cal Gc3d4] [%hint Bereite d4 vor.] } 3... f5 { Schwarz zieht den Bauern nach f5 und greift den Bauern e4 an. Droht: fxe4. } 4. d4 { Das Zentrum öffnen. [%cal Gd4e5] [%hint Öffne das Zentrum.] } 4... fxe4 { Schwarz schlägt den Bauern auf e4 und gewinnt Material. Droht: exf3. } 5. Nxe5 { Gewinnt den Bauern zurück, Sc6 wird angegriffen. [%cal Ge5c6] [%hint Hol den Bauern zurück.] } 5... Nf6 { Schwarz entwickelt den Springer nach f6. } 6. Bg5 { Fesselt den Sf6 und deckt den Springer. [%cal Gg5f6] [%hint Fessle den Springer.] } 6... d6 { Schwarz zieht den Bauern nach d6 und greift den Springer e5 an. Droht: dxe5. } 7. Nxc6 { Entfernt den Verteidiger. [%cal Ge5c6] [%hint Entferne den Verteidiger.] } 7... bxc6 { Schwarz schlägt den Springer auf c6 und gewinnt Material. Droht: Le7. } *

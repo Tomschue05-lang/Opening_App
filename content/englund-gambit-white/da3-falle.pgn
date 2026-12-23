@@ -1,31 +1,3 @@
-[Event "Englund Gambit: 8...Da3? 9.Sdb5 (Falle)"]
 [Result "*"]
 
-1. d4 { Der Damenbauer besetzt das Zentrum und befreit den Lc1. [%cal Gd4e5] [%hint Eröffne mit dem Bauern vor der Dame.] }
-1... e5
-2. dxe5 { Du nimmst den Bauern und bekommst Material. [%cal Ge5d6] [%hint Nimm das angebotene Geschenk an.] }
-( 2. d5? { ...Sf6 entwickelt Schwarz bequem, dein Vorteil ist dahin. } )
-2... Nc6
-3. Nf3 { Der Springer deckt deinen Bauern auf e5. [%cal Gf3e5] [%hint Schütze den gewonnenen Bauern durch Entwicklung.] }
-( 3. f4? { ...d6 öffnet Linien, dein Vorsprung schmilzt. } )
-3... Qe7
-4. Bf4 { Der Läufer deckt e5 ein zweites Mal. [%cal Gf4e5] [%hint Verstärke den Bauern mit einer Leichtfigur.] }
-( 4. Nc3? { ...Sxe5 holt den Bauern, dein Vorteil wird kleiner. } )
-( 4. Qd5? { ...f6 rüttelt an e5 und dein Vorteil schrumpft. } )
-4... Qb4+
-5. Bd2 { Der Läufer blockt und greift die Dame an. [%cal Gd2b4] [%hint Wehr das Schach mit dem Läufer ab.] }
-( 5. Nc3? { Nach ...Dxf4 ist der Läufer weg, dein Vorteil schmilzt. } )
-5... Qxb2
-6. Nc3 { b2 ist weg, dafür entwickelst du schnell. [%cal Gc3d5,Ga1b1] [%hint Entwickle den Springer, statt zu verteidigen.] }
-( 6. Bc3? { ...Lb4 fesselt deinen Läufer und du stehst auf Verlust. } )
-6... Nb4 { Schwarz droht die Gabel auf c2. [%cal Rb4c2] }
-7. Nd4 { Der Springer deckt c2 gegen die Gabel. [%cal Gd4c2] [%hint Verhindere zuerst den Einschlag auf c2.] }
-( 7. Rb1? { ...Sxc2+ lockt deine Dame weg, du stehst auf Verlust. } )
-( 7. Rc1? { ...Sxa2 frisst noch einen Bauern, dein Vorteil schrumpft. } )
-7... c5
-8. Rb1 { Der Turm greift die Dame an. [%cal Gb1b2] [%hint Jage die Dame mit dem Turm.] }
-8... Qa3
-9. Ndb5 { Der bedrohte Springer weicht aus und greift die Dame an. [%cal Gb5a3,Gb5a7] [%hint Rette den bedrohten Springer mit einem Gegenangriff.] }
-9... Qa5
-10. Nd5 { Du drohst Sbc7+ und Sxb4 auf einmal. [%cal Gd5c7,Gd5b4] [%hint Bring den zweiten Springer ins Zentrum.] }
-*
+1. d4 { Der Damenbauer besetzt das Zentrum und befreit den Lc1. [%cal Gd4e5] [%hint Eröffne mit dem Bauern vor der Dame.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. Droht: exd4. } 2. dxe5 { Du nimmst den Bauern und bekommst Material. [%cal Ge5d6] [%hint Nimm das angebotene Geschenk an.] } ( 2. d5 $2 { ...Sf6 entwickelt Schwarz bequem, dein Vorteil ist dahin. } ) 2... Nc6 { Schwarz entwickelt den Springer nach c6 und greift den Bauern e5 an. Droht: Sxe5. } 3. Nf3 { Der Springer deckt deinen Bauern auf e5. [%cal Gf3e5] [%hint Schütze den gewonnenen Bauern durch Entwicklung.] } ( 3. f4 $2 { ...d6 öffnet Linien, dein Vorsprung schmilzt. } ) 3... Qe7 { Schwarz stellt die Dame nach e7. Droht: Sxe5. } 4. Bf4 { Der Läufer deckt e5 ein zweites Mal. [%cal Gf4e5] [%hint Verstärke den Bauern mit einer Leichtfigur.] } ( 4. Nc3 $2 { ...Sxe5 holt den Bauern, dein Vorteil wird kleiner. } ) ( 4. Qd5 $2 { ...f6 rüttelt an e5 und dein Vorteil schrumpft. } ) 4... Qb4+ { Schwarz stellt die Dame nach b4 und gibt Schach. } 5. Bd2 { Der Läufer blockt und greift die Dame an. [%cal Gd2b4] [%hint Wehr das Schach mit dem Läufer ab.] } ( 5. Nc3 $2 { Nach ...Dxf4 ist der Läufer weg, dein Vorteil schmilzt. } ) 5... Qxb2 { Schwarz schlägt den Bauern auf b2 und gewinnt Material. Droht: Dxa1. } 6. Nc3 { b2 ist weg, dafür entwickelst du schnell. [%cal Gc3d5,Ga1b1] [%hint Entwickle den Springer, statt zu verteidigen.] } ( 6. Bc3 $2 { ...Lb4 fesselt deinen Läufer und du stehst auf Verlust. } ) 6... Nb4 { Schwarz droht die Gabel auf c2. [%cal Rb4c2] } 7. Nd4 { Der Springer deckt c2 gegen die Gabel. [%cal Gd4c2] [%hint Verhindere zuerst den Einschlag auf c2.] } ( 7. Rb1 $2 { ...Sxc2+ lockt deine Dame weg, du stehst auf Verlust. } ) ( 7. Rc1 $2 { ...Sxa2 frisst noch einen Bauern, dein Vorteil schrumpft. } ) 7... c5 { Schwarz zieht den Bauern nach c5 und greift den Springer d4 an. Droht: cxd4. } 8. Rb1 { Der Turm greift die Dame an. [%cal Gb1b2] [%hint Jage die Dame mit dem Turm.] } 8... Qa3 { Schwarz stellt die Dame nach a3. Droht: cxd4. } 9. Ndb5 { Der bedrohte Springer weicht aus und greift die Dame an. [%cal Gb5a3,Gb5a7] [%hint Rette den bedrohten Springer mit einem Gegenangriff.] } 9... Qa5 { Schwarz stellt die Dame nach a5. Droht: a6. } 10. Nd5 { Du drohst Sbc7+ und Sxb4 auf einmal. [%cal Gd5c7,Gd5b4] [%hint Bring den zweiten Springer ins Zentrum.] } *

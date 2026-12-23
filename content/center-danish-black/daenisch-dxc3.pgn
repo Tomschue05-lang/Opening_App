@@ -1,15 +1,4 @@
 [Event "Center Game and Danish Gambit: 4.e5 dxc3 5.Sxc3 c6"]
 [Result "*"]
 
-1. e4 e5 { Du stellst einen Bauern ins Zentrum und öffnest den Lf8. [%cal Ge5d4,Ge5f4] [%hint Beantworte den Königsbauern symmetrisch.] }
-2. d4 exd4 { Du schlägst den Zentrumsbauern und fragst, wie Weiß zurückholt. [%csl Yd4] [%hint Nimm den angebotenen Bauern mit.] }
-3. c3 { Weiß bietet ein Gambit an, um Linien zu öffnen. [%cal Rc3d4] }
-3... d5 { Sofortiger Gegenstoß, statt das Gambit zu behalten. [%cal Gd5e4] [%hint Kontere in der Mitte, bevor er entwickelt.] }
-4. e5 { Weiß rückt vor und will deine Figuren bremsen. [%cal Re5f6] }
-4... dxc3 { Zweiter Bauer: Du nimmst, was Weiß dir gibt. [%cal Gc3b2] [%hint Schlag den angebotenen Bauern.] }
-( 4... Nc6? { Weiß holt sich d4, und dein Vorteil ist dahin. } )
-5. Nxc3 c6 { Du festigst d5 und sperrst b5. [%cal Gc6d5,Gc6b5] [%hint Stütze deinen Zentrumsbauern mit dem Nachbarn.] }
-6. Nf3 Ne7 { Der Springer deckt d5 und will nach g6. [%cal Ge7g6] [%hint Führ den Königsspringer auf Umwegen ins Spiel.] }
-7. Bd3 Ng6 { Von g6 aus greifst du den Bauern e5 an. [%cal Gg6e5] [%hint Lass den Springer gegen die Spitze arbeiten.] }
-8. O-O Be7 { Ruhig entwickeln, die Rochade steht bereit. [%cal Ge8g8] [%hint Mach den König reisefertig.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du stellst einen Bauern ins Zentrum und öffnest den Lf8. [%cal Ge5d4,Ge5f4] [%hint Beantworte den Königsbauern symmetrisch.] } 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und greift den Bauern e5 an. Droht: dxe5. } 2... exd4 { Du schlägst den Zentrumsbauern und fragst, wie Weiß zurückholt. [%csl Yd4] [%hint Nimm den angebotenen Bauern mit.] } 3. c3 { Weiß bietet ein Gambit an, um Linien zu öffnen. [%cal Rc3d4] } 3... d5 { Sofortiger Gegenstoß, statt das Gambit zu behalten. [%cal Gd5e4] [%hint Kontere in der Mitte, bevor er entwickelt.] } 4. e5 { Weiß rückt vor und will deine Figuren bremsen. [%cal Re5f6] } 4... dxc3 { Zweiter Bauer: Du nimmst, was Weiß dir gibt. [%cal Gc3b2] [%hint Schlag den angebotenen Bauern.] } ( 4... Nc6 $2 { Weiß holt sich d4, und dein Vorteil ist dahin. } ) 5. Nxc3 { Weiß schlägt den Bauern auf c3 und gewinnt Material. Droht: Dxd5. } 5... c6 { Du festigst d5 und sperrst b5. [%cal Gc6d5,Gc6b5] [%hint Stütze deinen Zentrumsbauern mit dem Nachbarn.] } 6. Nf3 { Weiß entwickelt den Springer nach f3. } 6... Ne7 { Der Springer deckt d5 und will nach g6. [%cal Ge7g6] [%hint Führ den Königsspringer auf Umwegen ins Spiel.] } 7. Bd3 { Weiß entwickelt den Läufer nach d3. } 7... Ng6 { Von g6 aus greifst du den Bauern e5 an. [%cal Gg6e5] [%hint Lass den Springer gegen die Spitze arbeiten.] } 8. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: Sd4. } 8... Be7 { Ruhig entwickeln, die Rochade steht bereit. [%cal Ge8g8] [%hint Mach den König reisefertig.] } *

@@ -1,21 +1,4 @@
 [Event "Ruy Lopez: 6.d3 b5 mit Läufertausch auf e6"]
 [Result "*"]
 
-1. e4 e5 { Du hältst im Zentrum dagegen und öffnest den Lf8. [%cal Gf8c5] [%hint Antworte symmetrisch mit dem Königsbauern.] }
-2. Nf3 Nc6 { Der Springer verteidigt e5 gegen den weißen Angriff. [%cal Gc6e5] [%hint Deck deinen Bauern mit einer Figur.] }
-3. Bb5 a6 { Du fragst den Läufer, ob er tauschen oder weichen will. [%cal Ga6b5] [%hint Befrage den Läufer mit einem Randbauern.] }
-( 3... d6 )
-4. Ba4 { Der Läufer weicht aus und behält c6 im Blick. [%cal Ra4c6] }
-4... Nf6 { Gegenangriff auf e4, statt nur zu verteidigen. [%cal Gf6e4] [%hint Greif mit dem Königsspringer ins Zentrum.] }
-( 4... b5 )
-( 4... d6 )
-5. O-O Be7 { Du entwickelst den Läufer und machst die Rochade frei. [%cal Ge8g8] [%hint Bereite die kurze Rochade ruhig vor.] }
-( 5... b5 )
-6. d3 { Weiß spielt langsam und deckt e4. [%cal Rd3e4] }
-6... b5 { Du verjagst den Läufer, weil Sxe5 sonst droht. [%cal Gb5a4] [%hint Verjage zuerst den Läufer.] }
-7. Bb3 O-O { Rochieren, bevor Weiß das Zentrum öffnet. [%hint Denk an die Sicherheit deines Königs.] }
-( 7... d6 )
-8. c3 d6 { Festigt e5 und gibt dem Lc8 Luft. [%cal Gd6e5] [%hint Baue dein Zentrum ruhig aus.] }
-9. h3 Be6 { Du bietest dem Lb3 den Tausch an. [%cal Ge6b3] [%hint Stell dem guten Läufer deinen entgegen.] }
-10. Bxe6 fxe6 { Der Bauer öffnet die f-Linie und stärkt die Mitte. [%csl Yd5,Yf5] [%hint Nimm mit dem Bauern, der zur Mitte führt.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du hältst im Zentrum dagegen und öffnest den Lf8. [%cal Gf8c5] [%hint Antworte symmetrisch mit dem Königsbauern.] } 2. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. } 2... Nc6 { Der Springer verteidigt e5 gegen den weißen Angriff. [%cal Gc6e5] [%hint Deck deinen Bauern mit einer Figur.] } 3. Bb5 { Weiß entwickelt den Läufer nach b5. } 3... a6 { Du fragst den Läufer, ob er tauschen oder weichen will. [%cal Ga6b5] [%hint Befrage den Läufer mit einem Randbauern.] } ( 3... d6 ) 4. Ba4 { Der Läufer weicht aus und behält c6 im Blick. [%cal Ra4c6] } 4... Nf6 { Gegenangriff auf e4, statt nur zu verteidigen. [%cal Gf6e4] [%hint Greif mit dem Königsspringer ins Zentrum.] } ( 4... b5 ) ( 4... d6 ) 5. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: Lxc6. } 5... Be7 { Du entwickelst den Läufer und machst die Rochade frei. [%cal Ge8g8] [%hint Bereite die kurze Rochade ruhig vor.] } ( 5... b5 ) 6. d3 { Weiß spielt langsam und deckt e4. [%cal Rd3e4] } 6... b5 { Du verjagst den Läufer, weil Sxe5 sonst droht. [%cal Gb5a4] [%hint Verjage zuerst den Läufer.] } 7. Bb3 { Weiß zieht den Läufer nach b3. } 7... O-O { Rochieren, bevor Weiß das Zentrum öffnet. [%hint Denk an die Sicherheit deines Königs.] } ( 7... d6 ) 8. c3 { Weiß zieht den Bauern nach c3 und kontrolliert d4. } 8... d6 { Festigt e5 und gibt dem Lc8 Luft. [%cal Gd6e5] [%hint Baue dein Zentrum ruhig aus.] } 9. h3 { Weiß zieht den Bauern nach h3. } 9... Be6 { Du bietest dem Lb3 den Tausch an. [%cal Ge6b3] [%hint Stell dem guten Läufer deinen entgegen.] } 10. Bxe6 { Weiß schlägt den Läufer auf e6 und tauscht ab. Droht: Lb3. } 10... fxe6 { Der Bauer öffnet die f-Linie und stärkt die Mitte. [%csl Yd5,Yf5] [%hint Nimm mit dem Bauern, der zur Mitte führt.] } *

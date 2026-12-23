@@ -1,14 +1,4 @@
 [Event "Damengambit: Albin-Gegengambit"]
 [Result "*"]
 
-1. d4 { [%hint Der Damenbauer zwei Felder.] }
-1... d5 2. c4 { Das Damengambit: c4 greift d5 an, kein echtes Opfer. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] }
-2... e5 { Das Albin-Gegengambit. }
-3. dxe5 { [%hint Nimm auf e5.] }
-3... d4 4. Nf3 { Nicht e3?: Nach ...Lb4+ Ld2 dxe3 Lxb4?? folgt exf2+ und Springerumwandlung (Lasker-Falle). [%hint Entwickle den Königsspringer.] }
-( 4. e3?! { Riskant: 4...Lb4+ 5.Ld2 dxe3 6.Lxb4?? exf2+ 7.Ke2 fxg1=S+ ist die Lasker-Falle. } )
-4... Nc6 5. g3 { Fianchetto: Der Läufer drückt auf b7. [%cal Gg2b7] [%hint Bereite das Fianchetto vor.] }
-5... Be6 6. Nbd2 { Greift später d4 mit Sb3 an. [%cal Gd2b3] [%hint Entwickle den Damenspringer nach d2.] }
-6... Qd7 7. Bg2 { [%hint Läufer auf die lange Diagonale.] }
-7... O-O-O 8. O-O { Ein Bauer mehr, dann b4 und Db4-Sturm. [%cal Gb2b4] [%hint Rochiere.] }
-*
+1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. [%hint Der Damenbauer zwei Felder.] } 1... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und kontrolliert e4. } 2. c4 { Das Damengambit: c4 greift d5 an, kein echtes Opfer. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] } 2... e5 { Das Albin-Gegengambit. } 3. dxe5 { Weiß schlägt den Bauern auf e5 und gewinnt Material. Droht: cxd5. [%hint Nimm auf e5.] } 3... d4 { Schwarz stellt einen Bauern ins Zentrum nach d4. Droht: Sc6. } 4. Nf3 { Nicht e3?: Nach ...Lb4+ Ld2 dxe3 Lxb4?? folgt exf2+ und Springerumwandlung (Lasker-Falle). [%hint Entwickle den Königsspringer.] } ( 4. e3 $6 { Riskant: 4...Lb4+ 5.Ld2 dxe3 6.Lxb4?? exf2+ 7.Ke2 fxg1=S+ ist die Lasker-Falle. } ) 4... Nc6 { Schwarz entwickelt den Springer nach c6. } 5. g3 { Fianchetto: Der Läufer drückt auf b7. [%cal Gg2b7] [%hint Bereite das Fianchetto vor.] } 5... Be6 { Schwarz entwickelt den Läufer nach e6 und greift den Bauern c4 an. } 6. Nbd2 { Greift später d4 mit Sb3 an. [%cal Gd2b3] [%hint Entwickle den Damenspringer nach d2.] } 6... Qd7 { Schwarz stellt die Dame nach d7. } 7. Bg2 { Weiß entwickelt den Läufer nach g2. Droht: a3. [%hint Läufer auf die lange Diagonale.] } 7... O-O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: Lh3. } 8. O-O { Ein Bauer mehr, dann b4 und Db4-Sturm. [%cal Gb2b4] [%hint Rochiere.] } *

@@ -1,15 +1,4 @@
 [Event "Scandinavian Defense: 3...Dd6 5.Lc4 mit ...a6 und ...b5"]
 [Result "*"]
 
-1. e4 { Weiß öffnet mit dem Königsbauern. }
-1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
-2. exd5 Qxd5 { Dame holt den Bauern zurück. [%hint Nimm mit der Dame zurück.] }
-3. Nc3 { Tempo auf die Dame. [%cal Rc3d5] }
-3... Qd6 { Die Dame steht zentral und deckt d6. [%hint Aktiviere die Dame, ohne sie zu gefährden.] }
-4. Nf3 { Weiß entwickelt und bereitet d4 vor. [%cal Rf3d4] }
-4... Nf6 { Der Springer kommt heraus und kontrolliert e4. [%cal Gf6e4] [%hint Entwickle deinen Königsspringer.] }
-5. Bc4 { Der Läufer stellt sich auf die Diagonale nach f7. [%cal Rc4f7] }
-5... a6 { Verhindert Sb5 und bereitet ...b5 vor. [%cal Ga6b5] [%hint Halte den Sc3 von deiner Dame fern.] }
-( 5... Bg4 )
-6. O-O b5 { Jagt den Lc4 und macht Platz für ...Lb7. [%cal Gb5c4] [%hint Erweitere am Damenflügel mit Tempo.] }
-*
+1. e4 { Weiß öffnet mit dem Königsbauern. } 1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] } 2. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: Lb5+. } 2... Qxd5 { Dame holt den Bauern zurück. [%hint Nimm mit der Dame zurück.] } 3. Nc3 { Tempo auf die Dame. [%cal Rc3d5] } 3... Qd6 { Die Dame steht zentral und deckt d6. [%hint Aktiviere die Dame, ohne sie zu gefährden.] } 4. Nf3 { Weiß entwickelt und bereitet d4 vor. [%cal Rf3d4] } 4... Nf6 { Der Springer kommt heraus und kontrolliert e4. [%cal Gf6e4] [%hint Entwickle deinen Königsspringer.] } 5. Bc4 { Der Läufer stellt sich auf die Diagonale nach f7. [%cal Rc4f7] } 5... a6 { Verhindert Sb5 und bereitet ...b5 vor. [%cal Ga6b5] [%hint Halte den Sc3 von deiner Dame fern.] } ( 5... Bg4 ) 6. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 6... b5 { Jagt den Lc4 und macht Platz für ...Lb7. [%cal Gb5c4] [%hint Erweitere am Damenflügel mit Tempo.] } *

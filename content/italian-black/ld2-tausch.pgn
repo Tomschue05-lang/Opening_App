@@ -1,17 +1,4 @@
 [Event "Italian Game: 7.Ld2 Lxd2+ und 8...d5"]
 [Result "*"]
 
-1. e4 e5 { Du nimmst Weiß das Feld d4 und öffnest deinen Lf8. [%csl Yd4] [%hint Halte im Zentrum sofort dagegen.] }
-2. Nf3 Nc6 { Der Sf3 greift e5 an, dein Springer deckt. [%cal Gc6e5] [%hint Schütze deinen Bauern mit einer Figur.] }
-3. Bc4 Bc5 { Dein Läufer zielt auf den schwachen Punkt f2. [%cal Gc5f2] [%hint Stell den Läufer auf die Diagonale gegen f2.] }
-( 3... Nf6 )
-4. c3 Nf6 { Gegenangriff auf e4, bevor Weiß das Zentrum baut. [%cal Gf6e4] [%hint Entwickle mit Angriff auf den e-Bauern.] }
-5. d4 exd4 { Du schlägst im Zentrum und greifst c3 an. [%cal Gd4c3] [%hint Nimm den vorgerückten Bauern.] }
-6. cxd4 Bb4+ { Mit Schach rettest du den angegriffenen Läufer und gewinnst Zeit. [%cal Gb4e1] [%hint Bring den bedrohten Läufer mit Tempo weg.] }
-7. Bd2 { Weiß blockt das Schach und greift deinen Lb4 an. [%cal Rd2b4] }
-7... Bxd2+ { Mit Schach tauschst du den Läufer, der sonst stört. [%cal Gd2e1] [%hint Tausche die angegriffene Figur mit Schach.] }
-( 7... Nxe4 )
-8. Nbxd2 d5 { Ein Bauer greift Läufer und e4 zugleich an. [%cal Gd5c4,Gd5e4] [%hint Welcher Bauer droht gleich doppelt?] }
-9. exd5 Nxd5 { Der Springer blockiert den vereinzelten d4. [%csl Yd4] [%hint Schlag so zurück, dass d4 festsitzt.] }
-10. O-O O-O { König weg aus der Mitte, dann wird d4 belagert. [%cal Gc6d4] [%hint Sichere erst den König.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du nimmst Weiß das Feld d4 und öffnest deinen Lf8. [%csl Yd4] [%hint Halte im Zentrum sofort dagegen.] } 2. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. } 2... Nc6 { Der Sf3 greift e5 an, dein Springer deckt. [%cal Gc6e5] [%hint Schütze deinen Bauern mit einer Figur.] } 3. Bc4 { Weiß entwickelt den Läufer nach c4. } 3... Bc5 { Dein Läufer zielt auf den schwachen Punkt f2. [%cal Gc5f2] [%hint Stell den Läufer auf die Diagonale gegen f2.] } ( 3... Nf6 ) 4. c3 { Weiß zieht den Bauern nach c3 und kontrolliert d4. Droht: d4. } 4... Nf6 { Gegenangriff auf e4, bevor Weiß das Zentrum baut. [%cal Gf6e4] [%hint Entwickle mit Angriff auf den e-Bauern.] } 5. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und greift den Läufer c5 an. Droht: dxc5. } 5... exd4 { Du schlägst im Zentrum und greifst c3 an. [%cal Gd4c3] [%hint Nimm den vorgerückten Bauern.] } 6. cxd4 { Weiß schlägt den Bauern auf d4 und tauscht ab. Droht: dxc5. } 6... Bb4+ { Mit Schach rettest du den angegriffenen Läufer und gewinnst Zeit. [%cal Gb4e1] [%hint Bring den bedrohten Läufer mit Tempo weg.] } 7. Bd2 { Weiß blockt das Schach und greift deinen Lb4 an. [%cal Rd2b4] } 7... Bxd2+ { Mit Schach tauschst du den Läufer, der sonst stört. [%cal Gd2e1] [%hint Tausche die angegriffene Figur mit Schach.] } ( 7... Nxe4 ) 8. Nbxd2 { Weiß schlägt den Läufer auf d2 und gewinnt Material. Droht: e5. } 8... d5 { Ein Bauer greift Läufer und e4 zugleich an. [%cal Gd5c4,Gd5e4] [%hint Welcher Bauer droht gleich doppelt?] } 9. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: dxc6. } 9... Nxd5 { Der Springer blockiert den vereinzelten d4. [%csl Yd4] [%hint Schlag so zurück, dass d4 festsitzt.] } 10. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 10... O-O { König weg aus der Mitte, dann wird d4 belagert. [%cal Gc6d4] [%hint Sichere erst den König.] } *

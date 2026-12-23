@@ -1,22 +1,4 @@
 [Event "Englund Gambit: 2...d6 3.exd6 mit 4.Sf3 Sc6"]
 [Result "*"]
 
-1. d4 { Der Damenbauer besetzt das Zentrum und befreit den Lc1. [%cal Gd4e5] [%hint Eröffne mit dem Bauern vor der Dame.] }
-1... e5
-2. dxe5 { Du nimmst den Bauern und bekommst Material. [%cal Ge5d6] [%hint Nimm das angebotene Geschenk an.] }
-( 2. d5? { ...Sf6 entwickelt Schwarz bequem, dein Vorteil ist dahin. } )
-2... d6 { Schwarz bietet d6 an und will schnell entwickeln. [%cal Rd6e5] }
-3. exd6 { Du nimmst d6, Schwarz muss erst zurückschlagen. [%cal Gd6c7] [%hint Schlag den Bauern, der dich stört.] }
-3... Bxd6
-4. Nf3 { Der Springer deckt h2 und bereitet die Rochade vor. [%cal Gf3h2] [%hint Entwickle den Königsspringer.] }
-( 4. Nc3 { Auch gut: Du entwickelst den anderen Springer zuerst. } )
-4... Nc6
-5. Nc3 { Entwickeln zählt mehr als weiter Bauern jagen. [%cal Gc3d5] [%hint Bring den Damenspringer ins Spiel.] }
-5... Bg4
-6. Bg5 { Der Läufer kommt mit Tempo gegen die Dame. [%cal Gg5d8] [%hint Entwickle den Läufer mit Angriff.] }
-( 6. h3 { Auch gut: Du fragst zuerst den Lg4. } )
-6... f6
-7. Bh4 { Der Läufer weicht aus und fesselt f6. [%cal Gh4d8] [%hint Zieh zurück, aber bleib auf derselben Diagonale.] }
-7... Qe7
-8. Nd4 { Der Springer greift c6 an und deckt e2. [%cal Gd4c6] [%hint Stell den Springer zentral und greif an.] }
-*
+1. d4 { Der Damenbauer besetzt das Zentrum und befreit den Lc1. [%cal Gd4e5] [%hint Eröffne mit dem Bauern vor der Dame.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. Droht: exd4. } 2. dxe5 { Du nimmst den Bauern und bekommst Material. [%cal Ge5d6] [%hint Nimm das angebotene Geschenk an.] } ( 2. d5 $2 { ...Sf6 entwickelt Schwarz bequem, dein Vorteil ist dahin. } ) 2... d6 { Schwarz bietet d6 an und will schnell entwickeln. [%cal Rd6e5] } 3. exd6 { Du nimmst d6, Schwarz muss erst zurückschlagen. [%cal Gd6c7] [%hint Schlag den Bauern, der dich stört.] } 3... Bxd6 { Schwarz schlägt den Bauern auf d6 und tauscht ab. } 4. Nf3 { Der Springer deckt h2 und bereitet die Rochade vor. [%cal Gf3h2] [%hint Entwickle den Königsspringer.] } ( 4. Nc3 { Auch gut: Du entwickelst den anderen Springer zuerst. } ) 4... Nc6 { Schwarz entwickelt den Springer nach c6. } 5. Nc3 { Entwickeln zählt mehr als weiter Bauern jagen. [%cal Gc3d5] [%hint Bring den Damenspringer ins Spiel.] } 5... Bg4 { Schwarz entwickelt den Läufer nach g4. Droht: De7. } 6. Bg5 { Der Läufer kommt mit Tempo gegen die Dame. [%cal Gg5d8] [%hint Entwickle den Läufer mit Angriff.] } ( 6. h3 { Auch gut: Du fragst zuerst den Lg4. } ) 6... f6 { Schwarz zieht den Bauern nach f6 und greift den Läufer g5 an. Droht: fxg5. } 7. Bh4 { Der Läufer weicht aus und fesselt f6. [%cal Gh4d8] [%hint Zieh zurück, aber bleib auf derselben Diagonale.] } 7... Qe7 { Schwarz stellt die Dame nach e7. Droht: 0-0-0. } 8. Nd4 { Der Springer greift c6 an und deckt e2. [%cal Gd4c6] [%hint Stell den Springer zentral und greif an.] } *

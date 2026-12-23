@@ -1,14 +1,4 @@
 [Event "Sizilianisch: 3.Lb5+ (Moskauer Variante)"]
 [Result "*"]
 
-1. e4 c5 { [%hint Der c-Bauer zwei Felder.] }
-2. Nf3 d6 { [%hint Der d-Bauer ein Feld.] }
-3. Bb5+ Bd7 { Blocke und tausche Läufer. [%hint Blocke mit dem Läufer.] }
-4. Bxd7+ Qxd7 { [%hint Nimm mit der Dame zurück.] }
-5. c4 Nc6 { [%hint Entwickle den Damenspringer.] }
-6. Nc3 Nf6 { [%hint Entwickle den Königsspringer.] }
-7. d4 cxd4 { [%hint Nimm auf d4.] }
-8. Nxd4 g6 { Fianchetto: Der Läufer drückt auf die lange Diagonale. [%cal Gf8g7] [%hint Bereite das Fianchetto vor.] }
-9. f3 Bg7 { [%hint Läufer auf die lange Diagonale.] }
-10. Be3 O-O { Dann ...a6 und ...b5 gegen c4. [%cal Ga7a6,Gb7b5] [%hint Rochiere.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. [%hint Der c-Bauer zwei Felder.] } 2. Nf3 { Weiß entwickelt den Springer nach f3. } 2... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. [%hint Der d-Bauer ein Feld.] } 3. Bb5+ { Weiß entwickelt den Läufer nach b5 und gibt Schach. } 3... Bd7 { Blocke und tausche Läufer. [%hint Blocke mit dem Läufer.] } 4. Bxd7+ { Weiß schlägt den Läufer auf d7 und gibt Schach. } 4... Qxd7 { Schwarz schlägt den Läufer auf d7 und gewinnt Material. [%hint Nimm mit der Dame zurück.] } 5. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. } 5... Nc6 { Schwarz entwickelt den Springer nach c6. [%hint Entwickle den Damenspringer.] } 6. Nc3 { Weiß entwickelt den Springer nach c3. } 6... Nf6 { Schwarz entwickelt den Springer nach f6. [%hint Entwickle den Königsspringer.] } 7. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. Droht: d5. } 7... cxd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. Droht: dxc3. [%hint Nimm auf d4.] } 8. Nxd4 { Weiß schlägt den Bauern auf d4 und tauscht ab. } 8... g6 { Fianchetto: Der Läufer drückt auf die lange Diagonale. [%cal Gf8g7] [%hint Bereite das Fianchetto vor.] } 9. f3 { Weiß zieht den Bauern nach f3 und kontrolliert e4. } 9... Bg7 { Schwarz entwickelt den Läufer nach g7. Droht: Sxe4. [%hint Läufer auf die lange Diagonale.] } 10. Be3 { Weiß entwickelt den Läufer nach e3. } 10... O-O { Dann ...a6 und ...b5 gegen c4. [%cal Ga7a6,Gb7b5] [%hint Rochiere.] } *

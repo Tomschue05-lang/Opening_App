@@ -1,16 +1,4 @@
 [Event "Bishop's Opening: Frankenstein-Dracula mit 4.Sxe4 d5"]
 [Result "*"]
 
-1. e4 e5 { Du kämpfst um das Zentrum und öffnest den Lf8. [%cal Gf8c5] [%hint Antworte symmetrisch mit dem Königsbauern.] }
-2. Bc4 Nf6 { Du greifst e4 an, statt nur zu entwickeln. [%cal Gf6e4] [%hint Setz den weißen Bauern unter Druck.] }
-3. Nc3 { Weiß deckt e4 mit dem Springer. [%cal Rc3e4] }
-3... Nxe4 { Du holst e4, denn Sxe4 wird mit ...d5 beantwortet. [%cal Gd7d5] [%hint Schlag, bevor Weiß alles deckt.] }
-( 3... Bc5 )
-4. Nxe4 d5 { Die Gabel: Lc4 und Se4 hängen zugleich. [%cal Gd5c4,Gd5e4] [%hint Greif zwei weiße Figuren mit einem Bauern an.] }
-5. Bxd5 Qxd5 { Die Dame nimmt zurück und zielt auf e4. [%cal Gd5e4,Gd5a2] [%hint Hol dir die Figur mit der Dame zurück.] }
-6. d3 Nc6 { Du entwickelst und bereitest die lange Rochade vor. [%cal Ge8c8] [%hint Bring den Damenspringer ins Spiel.] }
-7. Nf3 Bf5 { Ein weiterer Angreifer auf den Se4. [%cal Gf5e4] [%hint Setz den zentralen Springer unter Druck.] }
-( 7... f5? { Weiß zieht den Springer mit Angriff auf deine Dame zurück. } )
-( 7... Bg4 )
-8. Qe2 O-O-O { König in Sicherheit, der Turm wirkt auf der d-Linie. [%cal Gd8d3] [%hint Rochiere auf die Seite, die frei ist.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du kämpfst um das Zentrum und öffnest den Lf8. [%cal Gf8c5] [%hint Antworte symmetrisch mit dem Königsbauern.] } 2. Bc4 { Weiß entwickelt den Läufer nach c4. } 2... Nf6 { Du greifst e4 an, statt nur zu entwickeln. [%cal Gf6e4] [%hint Setz den weißen Bauern unter Druck.] } 3. Nc3 { Weiß deckt e4 mit dem Springer. [%cal Rc3e4] } 3... Nxe4 { Du holst e4, denn Sxe4 wird mit ...d5 beantwortet. [%cal Gd7d5] [%hint Schlag, bevor Weiß alles deckt.] } ( 3... Bc5 ) 4. Nxe4 { Weiß schlägt den Springer auf e4 und gewinnt Material. Droht: Sg3. } 4... d5 { Die Gabel: Lc4 und Se4 hängen zugleich. [%cal Gd5c4,Gd5e4] [%hint Greif zwei weiße Figuren mit einem Bauern an.] } 5. Bxd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: Lb3. } 5... Qxd5 { Die Dame nimmt zurück und zielt auf e4. [%cal Gd5e4,Gd5a2] [%hint Hol dir die Figur mit der Dame zurück.] } 6. d3 { Weiß zieht den Bauern nach d3 und kontrolliert e4. } 6... Nc6 { Du entwickelst und bereitest die lange Rochade vor. [%cal Ge8c8] [%hint Bring den Damenspringer ins Spiel.] } 7. Nf3 { Weiß entwickelt den Springer nach f3. } 7... Bf5 { Ein weiterer Angreifer auf den Se4. [%cal Gf5e4] [%hint Setz den zentralen Springer unter Druck.] } ( 7... f5 $2 { Weiß zieht den Springer mit Angriff auf deine Dame zurück. } ) ( 7... Bg4 ) 8. Qe2 { Weiß stellt die Dame nach e2. } 8... O-O-O { König in Sicherheit, der Turm wirkt auf der d-Linie. [%cal Gd8d3] [%hint Rochiere auf die Seite, die frei ist.] } *

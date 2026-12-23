@@ -1,24 +1,4 @@
 [Event "Damiano, Elephant and Latvian: Lettisch 3...Df6 4.d4"]
 [Result "*"]
 
-1. e4 { Du belegst die Mitte und öffnest dem Lf1 die Tür. [%hint Beginne mit dem Königsbauern.] }
-1... e5
-2. Nf3 { Greift sofort e5 an. [%cal Gf3e5] [%hint Entwickle und setz das Zentrum unter Druck.] }
-2... f5 { Schwarz will e4 tauschen und die f-Linie öffnen. [%cal Rf5e4] }
-3. Nxe5 { Du holst den Bauern und schaust auf d7. [%cal Ge5d7] [%hint Nimm den Bauern, den f5 nicht deckt.] }
-( 3. d3? { Zu zahm: ...Sc6 und ...d5 geben Schwarz bequemes Spiel. } )
-3... Qf6 { Die Dame greift den Se5 an und deckt f5. [%cal Rf6e5] }
-4. d4 { Stützt den Se5 und öffnet dem Lc1 den Weg. [%cal Gd4e5] [%hint Verteidige den Springer mit einem Bauern.] }
-4... d6
-5. Nc4 { Der Springer weicht aus und greift d6 an. [%cal Gc4d6] [%hint Weiche aus und behalte den Druck.] }
-( 5. Nf3? { ...fxe4 vertreibt den Springer, und dein Vorteil ist weg. } )
-5... fxe4
-6. Nc3 { Greift den vorgerückten Bauern e4 an. [%cal Gc3e4] [%hint Belagere den Bauern mit einer Figur.] }
-( 6. Be2 )
-6... Qg6
-7. f3 { Du sprengst den Bauern e4 weg. [%cal Gf3e4] [%hint Greif die Bauernspitze von der Seite an.] }
-7... exf3
-8. Qxf3 { Die Dame schlägt zurück und zielt auf b7. [%cal Gf3b7] [%hint Nimm mit der Figur, die schnell mitspielt.] }
-8... Nf6
-9. Bd3 { Der Läufer greift die Dame an. [%cal Gd3g6] [%hint Entwickle mit Angriff auf die Dame.] }
-*
+1. e4 { Du belegst die Mitte und öffnest dem Lf1 die Tür. [%hint Beginne mit dem Königsbauern.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nf3 { Greift sofort e5 an. [%cal Gf3e5] [%hint Entwickle und setz das Zentrum unter Druck.] } 2... f5 { Schwarz will e4 tauschen und die f-Linie öffnen. [%cal Rf5e4] } 3. Nxe5 { Du holst den Bauern und schaust auf d7. [%cal Ge5d7] [%hint Nimm den Bauern, den f5 nicht deckt.] } ( 3. d3 $2 { Zu zahm: ...Sc6 und ...d5 geben Schwarz bequemes Spiel. } ) 3... Qf6 { Die Dame greift den Se5 an und deckt f5. [%cal Rf6e5] } 4. d4 { Stützt den Se5 und öffnet dem Lc1 den Weg. [%cal Gd4e5] [%hint Verteidige den Springer mit einem Bauern.] } 4... d6 { Schwarz zieht den Bauern nach d6 und greift den Springer e5 an. Droht: dxe5. } 5. Nc4 { Der Springer weicht aus und greift d6 an. [%cal Gc4d6] [%hint Weiche aus und behalte den Druck.] } ( 5. Nf3 $2 { ...fxe4 vertreibt den Springer, und dein Vorteil ist weg. } ) 5... fxe4 { Schwarz schlägt den Bauern auf e4 und gewinnt Material. } 6. Nc3 { Greift den vorgerückten Bauern e4 an. [%cal Gc3e4] [%hint Belagere den Bauern mit einer Figur.] } ( 6. Be2 ) 6... Qg6 { Schwarz stellt die Dame nach g6. } 7. f3 { Du sprengst den Bauern e4 weg. [%cal Gf3e4] [%hint Greif die Bauernspitze von der Seite an.] } 7... exf3 { Schwarz schlägt den Bauern auf f3 und tauscht ab. Droht: fxg2. } 8. Qxf3 { Die Dame schlägt zurück und zielt auf b7. [%cal Gf3b7] [%hint Nimm mit der Figur, die schnell mitspielt.] } 8... Nf6 { Schwarz entwickelt den Springer nach f6. Droht: Sc6. } 9. Bd3 { Der Läufer greift die Dame an. [%cal Gd3g6] [%hint Entwickle mit Angriff auf die Dame.] } *

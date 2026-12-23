@@ -1,27 +1,3 @@
-[Event "Open Sicilian: 8...Sa5 9.e5 Se8? und 11.Se6 (Falle)"]
 [Result "*"]
 
-1. e4 { Besetze das Zentrum und öffne Läufer und Dame. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] }
-1... c5
-2. Nf3 { Der Springer bereitet d4 vor. [%cal Gf3d4] [%hint Entwickle und bereite den Zentrumsvorstoß vor.] }
-2... Nc6
-3. d4 { Sprenge das Zentrum, bevor Schwarz sich einrichtet. [%cal Gd4c5] [%hint Öffne jetzt das Zentrum.] }
-3... cxd4
-4. Nxd4 { Der Springer steht zentral und drückt auf c6. [%cal Gd4c6] [%hint Schlag zurück mit dem Springer.] }
-4... g6 { Schwarz will den Läufer auf g7 aufstellen. [%cal Rf8g7] }
-5. Nc3 { Entwickle den Springer und halte e4 fest. [%cal Gc3e4] [%hint Bring den zweiten Springer ins Spiel.] }
-( 5. c4 )
-5... Bg7
-6. Be3 { Der Läufer deckt den Sd4 gegen ...Lxd4. [%cal Ge3d4] [%hint Verstärke dein Zentrum.] }
-6... Nf6
-7. Bc4 { Der Läufer schielt auf f7. [%cal Gc4f7] [%hint Richte den Läufer gegen f7.] }
-7... O-O
-8. Bb3 { Sicher auf b3, weiter mit Blick auf f7. [%cal Gb3f7] [%hint Zieh den Läufer zurück, bevor ...Sxe4 kommt.] }
-( 8. O-O )
-8... Na5
-9. e5 { Der Sa5 steht abseits: Jetzt jagt e5 den Sf6. [%cal Ge5f6] [%hint Greif jetzt den Verteidiger im Zentrum an.] }
-9... Ne8 { Schwarz weicht zurück, doch f7 und der König sind schwach. [%csl Rf7] }
-10. Bxf7+ { Opfer auf f7 holt den König heraus. [%cal Gf7e8] [%hint Der schwache Punkt neben dem König.] }
-10... Kxf7
-11. Ne6 { Der Springer greift Dame, Lg7 und Tf8 an. [%cal Ge6d8] [%hint Setz den Springer mitten ins Lager.] }
-*
+1. e4 { Besetze das Zentrum und öffne Läufer und Dame. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] } 1... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. } 2. Nf3 { Der Springer bereitet d4 vor. [%cal Gf3d4] [%hint Entwickle und bereite den Zentrumsvorstoß vor.] } 2... Nc6 { Schwarz entwickelt den Springer nach c6. } 3. d4 { Sprenge das Zentrum, bevor Schwarz sich einrichtet. [%cal Gd4c5] [%hint Öffne jetzt das Zentrum.] } 3... cxd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. Droht: Sf6. } 4. Nxd4 { Der Springer steht zentral und drückt auf c6. [%cal Gd4c6] [%hint Schlag zurück mit dem Springer.] } 4... g6 { Schwarz will den Läufer auf g7 aufstellen. [%cal Rf8g7] } 5. Nc3 { Entwickle den Springer und halte e4 fest. [%cal Gc3e4] [%hint Bring den zweiten Springer ins Spiel.] } ( 5. c4 ) 5... Bg7 { Schwarz entwickelt den Läufer nach g7. Droht: Lxd4. } 6. Be3 { Der Läufer deckt den Sd4 gegen ...Lxd4. [%cal Ge3d4] [%hint Verstärke dein Zentrum.] } 6... Nf6 { Schwarz entwickelt den Springer nach f6. } 7. Bc4 { Der Läufer schielt auf f7. [%cal Gc4f7] [%hint Richte den Läufer gegen f7.] } 7... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: Sxe4. } 8. Bb3 { Sicher auf b3, weiter mit Blick auf f7. [%cal Gb3f7] [%hint Zieh den Läufer zurück, bevor ...Sxe4 kommt.] } ( 8. O-O ) 8... Na5 { Schwarz zieht den Springer nach a5. } 9. e5 { Der Sa5 steht abseits: Jetzt jagt e5 den Sf6. [%cal Ge5f6] [%hint Greif jetzt den Verteidiger im Zentrum an.] } 9... Ne8 { Schwarz weicht zurück, doch f7 und der König sind schwach. [%csl Rf7] } 10. Bxf7+ { Opfer auf f7 holt den König heraus. [%cal Gf7e8] [%hint Der schwache Punkt neben dem König.] } 10... Kxf7 { Schwarz schlägt den Läufer auf f7 und gewinnt Material. Droht: Sc6. } 11. Ne6 { Der Springer greift Dame, Lg7 und Tf8 an. [%cal Ge6d8] [%hint Setz den Springer mitten ins Lager.] } *

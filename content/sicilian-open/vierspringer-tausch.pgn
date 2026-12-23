@@ -1,28 +1,4 @@
 [Event "Open Sicilian: 6.Sxc6 bxc6 7.e5: Vierspringer mit Abtausch"]
 [Result "*"]
 
-1. e4 { Besetze das Zentrum und öffne Läufer und Dame. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] }
-1... c5
-2. Nf3 { Der Springer bereitet d4 vor. [%cal Gf3d4] [%hint Entwickle und bereite den Zentrumsvorstoß vor.] }
-2... e6 { Schwarz öffnet den Weg für Lf8 und kontrolliert d5. [%csl Rd5] }
-3. d4 { Du nutzt den Moment und öffnest das Zentrum. [%cal Gd4c5] [%hint Schieb den Damenbauern vor.] }
-3... cxd4
-4. Nxd4 { Der Springer beherrscht das Zentrum. [%csl Yb5,Yc6] [%hint Nimm mit dem Springer zurück.] }
-4... Nc6
-5. Nc3 { Entwickelt und droht bald Sdb5 mit Sd6+. [%cal Gc3b5] [%hint Bring den zweiten Springer.] }
-( 5. Nxc6 )
-5... Nf6
-6. Nxc6 { Tausch zuerst, dann jagt e5 den Sf6. [%cal Ge4e5] [%hint Tausch den Springer auf c6.] }
-( 6. Be3 )
-6... bxc6
-7. e5 { Der Bauer vertreibt den Sf6 und nimmt Raum. [%cal Ge5f6] [%hint Greif den Springer mit einem Bauern an.] }
-( 7. Bd3 )
-7... Nd5
-8. Ne4 { Kein Tausch: Der Springer schaut auf d6. [%cal Ge4d6] [%hint Weich dem Abtausch aus.] }
-8... Qc7
-9. f4 { Stützt e5, auf das die Dame drückt. [%cal Gf4e5] [%hint Deck den vorgerückten Bauern.] }
-9... Qb6
-10. c4 { Jetzt muss der Sd5 weichen. [%cal Gc4d5] [%hint Vertreib den Springer aus der Mitte.] }
-10... Ne3
-11. Qd3 { Die Dame greift den Se3 an und deckt Lf1. [%cal Gd3e3] [%hint Attackiere den Eindringling.] }
-*
+1. e4 { Besetze das Zentrum und öffne Läufer und Dame. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] } 1... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. } 2. Nf3 { Der Springer bereitet d4 vor. [%cal Gf3d4] [%hint Entwickle und bereite den Zentrumsvorstoß vor.] } 2... e6 { Schwarz öffnet den Weg für Lf8 und kontrolliert d5. [%csl Rd5] } 3. d4 { Du nutzt den Moment und öffnest das Zentrum. [%cal Gd4c5] [%hint Schieb den Damenbauern vor.] } 3... cxd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. } 4. Nxd4 { Der Springer beherrscht das Zentrum. [%csl Yb5,Yc6] [%hint Nimm mit dem Springer zurück.] } 4... Nc6 { Schwarz entwickelt den Springer nach c6. } 5. Nc3 { Entwickelt und droht bald Sdb5 mit Sd6+. [%cal Gc3b5] [%hint Bring den zweiten Springer.] } ( 5. Nxc6 ) 5... Nf6 { Schwarz entwickelt den Springer nach f6. } 6. Nxc6 { Tausch zuerst, dann jagt e5 den Sf6. [%cal Ge4e5] [%hint Tausch den Springer auf c6.] } ( 6. Be3 ) 6... bxc6 { Schwarz schlägt den Springer auf c6 und gewinnt Material. } 7. e5 { Der Bauer vertreibt den Sf6 und nimmt Raum. [%cal Ge5f6] [%hint Greif den Springer mit einem Bauern an.] } ( 7. Bd3 ) 7... Nd5 { Schwarz zieht den Springer nach d5. Droht: Sxc3. } 8. Ne4 { Kein Tausch: Der Springer schaut auf d6. [%cal Ge4d6] [%hint Weich dem Abtausch aus.] } 8... Qc7 { Schwarz stellt die Dame nach c7 und greift den Bauern e5 an. Droht: Dxe5. } 9. f4 { Stützt e5, auf das die Dame drückt. [%cal Gf4e5] [%hint Deck den vorgerückten Bauern.] } 9... Qb6 { Schwarz stellt die Dame nach b6. Droht: Db4+. } 10. c4 { Jetzt muss der Sd5 weichen. [%cal Gc4d5] [%hint Vertreib den Springer aus der Mitte.] } 10... Ne3 { Schwarz zieht den Springer nach e3 und greift die Dame d1 an. Droht: Sxd1. } 11. Qd3 { Die Dame greift den Se3 an und deckt Lf1. [%cal Gd3e3] [%hint Attackiere den Eindringling.] } *

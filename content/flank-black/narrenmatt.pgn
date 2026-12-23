@@ -1,8 +1,3 @@
-[Event "Flank Openings: 1.f3 e5 2.g4?? Dh4 matt (Falle)"]
 [Result "*"]
 
-1. f3 e5 { Du nimmst die Mitte und befreist die Dame. [%cal Gd8h4] [%hint Antworte mit dem Königsbauern.] }
-( 1... d5 )
-2. g4 { Weiß öffnet selbst den Weg zum eigenen König. [%csl Yh4] }
-2... Qh4# { Matt: Die Schräge nach e1 ist völlig offen. [%cal Gh4e1] [%hint Such den direkten Weg zum König.] }
-*
+1. f3 { Weiß zieht den Bauern nach f3 und kontrolliert e4. } 1... e5 { Du nimmst die Mitte und befreist die Dame. [%cal Gd8h4] [%hint Antworte mit dem Königsbauern.] } ( 1... d5 ) 2. g4 { Weiß öffnet selbst den Weg zum eigenen König. [%csl Yh4] } 2... Qh4# { Matt: Die Schräge nach e1 ist völlig offen. [%cal Gh4e1] [%hint Such den direkten Weg zum König.] } *

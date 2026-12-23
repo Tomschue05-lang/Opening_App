@@ -1,21 +1,4 @@
 [Event "Owen, Nimzowitsch and St. George: Owen mit 3...e6 und 5.e5"]
 [Result "*"]
 
-1. e4 { Der e-Bauer öffnet Lf1 und Dame. [%cal Ge4d5,Ge4f5] [%hint Starte mit dem Königsbauern.] }
-1... b6
-2. d4 { Schwarz lässt dir das Zentrum, also besetz es ganz. [%cal Gd4e5] [%hint Stell einen zweiten Bauern ins Zentrum.] }
-2... Bb7
-3. Bd3 { Der Läufer schützt e4 vor dem schwarzen Läufer. [%cal Gd3e4] [%hint Schütze den angegriffenen Bauern mit Entwicklung.] }
-3... e6
-4. Nf3 { Entwickelt und macht den Weg zur Rochade frei. [%cal Gf3e5] [%hint Bring den Königsspringer ins Spiel.] }
-4... Nf6
-5. e5 { Der Bauer jagt den Sf6 und öffnet deinem Läufer h7. [%cal Ge5f6,Gd3h7] [%hint Vertreib den Springer mit deinem Zentrumsbauern.] }
-( 5. Bg5? { Schwarz fragt mit ...h6 den Läufer, dein Vorteil schmilzt fast weg. } )
-( 5. Qe2 { Auch gut: Die Dame deckt e4 ein zweites Mal. } )
-5... Nd5
-6. c4 { Der Springer muss schon wieder ziehen. [%cal Gc4d5] [%hint Greif den Springer mit einem Bauern an.] }
-6... Nb4
-7. Be2 { Du behältst den starken Läufer und drohst a3. [%cal Ga2a3] [%hint Weich dem Abtausch auf d3 aus.] }
-7... N4c6
-8. O-O { Der König steht sicher, der Turm kommt ins Spiel. [%hint Bring jetzt deinen König in Sicherheit.] }
-*
+1. e4 { Der e-Bauer öffnet Lf1 und Dame. [%cal Ge4d5,Ge4f5] [%hint Starte mit dem Königsbauern.] } 1... b6 { Schwarz öffnet mit b6 das Feld für den Läufer (Fianchetto). } 2. d4 { Schwarz lässt dir das Zentrum, also besetz es ganz. [%cal Gd4e5] [%hint Stell einen zweiten Bauern ins Zentrum.] } 2... Bb7 { Schwarz entwickelt den Läufer nach b7 und greift den Bauern e4 an. Droht: Lxe4. } 3. Bd3 { Der Läufer schützt e4 vor dem schwarzen Läufer. [%cal Gd3e4] [%hint Schütze den angegriffenen Bauern mit Entwicklung.] } 3... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. } 4. Nf3 { Entwickelt und macht den Weg zur Rochade frei. [%cal Gf3e5] [%hint Bring den Königsspringer ins Spiel.] } 4... Nf6 { Schwarz entwickelt den Springer nach f6. Droht: Lxe4. } 5. e5 { Der Bauer jagt den Sf6 und öffnet deinem Läufer h7. [%cal Ge5f6,Gd3h7] [%hint Vertreib den Springer mit deinem Zentrumsbauern.] } ( 5. Bg5 $2 { Schwarz fragt mit ...h6 den Läufer, dein Vorteil schmilzt fast weg. } ) ( 5. Qe2 { Auch gut: Die Dame deckt e4 ein zweites Mal. } ) 5... Nd5 { Schwarz zieht den Springer nach d5. } 6. c4 { Der Springer muss schon wieder ziehen. [%cal Gc4d5] [%hint Greif den Springer mit einem Bauern an.] } 6... Nb4 { Schwarz zieht den Springer nach b4. Droht: Sxd3+. } 7. Be2 { Du behältst den starken Läufer und drohst a3. [%cal Ga2a3] [%hint Weich dem Abtausch auf d3 aus.] } 7... N4c6 { Schwarz zieht den Springer nach c6. Droht: d6. } 8. O-O { Der König steht sicher, der Turm kommt ins Spiel. [%hint Bring jetzt deinen König in Sicherheit.] } *

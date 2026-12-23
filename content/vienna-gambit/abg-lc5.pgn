@@ -1,12 +1,3 @@
-[Event "Vienna Gambit: 3...Lc5? (Falle)"]
 [Result "*"]
 
-1. e4 { [%hint Der Königsbauer zwei Felder.] }
-1... e5 2. Nc3 { [%hint Entwickle den Damenspringer.] }
-2... Nf6 3. f4 { [%hint Greif e5 mit dem f-Bauern an.] }
-3... Bc5 { Sieht aktiv aus, verliert aber eine Figur. }
-4. fxe5 { Der Sf6 ist angegriffen. [%cal Ge5f6] [%hint Schlag auf e5.] }
-4... Nxe4 5. Nxe4 { Einfach nehmen: Nach ...Dh4+ deckt der Springer von g3. [%cal Ge4g3] [%hint Schlag den Springer.] }
-5... Qh4+ 6. Ng3 { Blocken. Der Lc5 nimmt nur noch einen Springer. [%hint Blocke das Schach mit dem Springer.] }
-6... Bxg1 7. Rxg1 { Du hast eine Figur mehr. [%hint Nimm den Läufer mit dem Turm.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nc3 { Weiß entwickelt den Springer nach c3. [%hint Entwickle den Damenspringer.] } 2... Nf6 { Schwarz entwickelt den Springer nach f6. } 3. f4 { Weiß zieht den Bauern nach f4 und greift den Bauern e5 an. Droht: fxe5. [%hint Greif e5 mit dem f-Bauern an.] } 3... Bc5 { Sieht aktiv aus, verliert aber eine Figur. } 4. fxe5 { Der Sf6 ist angegriffen. [%cal Ge5f6] [%hint Schlag auf e5.] } 4... Nxe4 { Schwarz schlägt den Bauern auf e4 und tauscht ab. Droht: Dh4+. } 5. Nxe4 { Einfach nehmen: Nach ...Dh4+ deckt der Springer von g3. [%cal Ge4g3] [%hint Schlag den Springer.] } 5... Qh4+ { Schwarz stellt die Dame nach h4 und gibt Schach. } 6. Ng3 { Blocken. Der Lc5 nimmt nur noch einen Springer. [%hint Blocke das Schach mit dem Springer.] } 6... Bxg1 { Schwarz schlägt den Springer auf g1 und tauscht ab. Droht: Lxh2. } 7. Rxg1 { Du hast eine Figur mehr. [%hint Nimm den Läufer mit dem Turm.] } *

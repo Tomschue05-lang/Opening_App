@@ -1,20 +1,4 @@
 [Event "Nimzo-Indian Defense: 4...d5 5.cxd5 exd5: Noa-Variante"]
 [Result "*"]
 
-1. d4 { Zentrum besetzen, die Diagonale des Lc1 geht auf. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
-1... Nf6
-2. c4 { Dein c-Bauer bestreitet das Feld d5. [%cal Gc4d5] [%hint Gewinne Raum am Damenflügel.] }
-2... e6
-3. Nc3 { Der Springer stützt e4, lässt sich aber fesseln. [%cal Gc3e4] [%hint Entwickle den Damenspringer.] }
-3... Bb4
-4. Qc2 { Die Dame deckt c3, deine Bauern bleiben heil. [%cal Gc2c3] [%hint Sichere deinen gefesselten Springer.] }
-4... d5 { Schwarz stellt einen Bauern ins Zentrum und greift c4 an. [%cal Rd5c4] }
-5. cxd5 { Schwarz muss zurückschlagen, Da4+ liegt in der Luft. [%cal Gc2a4] [%hint Schlag im Zentrum zu.] }
-( 5. Bg5 )
-5... exd5
-6. Bg5 { Du greifst den Verteidiger von d5 an. [%cal Gg5f6] [%hint Fessle den Springer vor der Dame.] }
-6... h6
-7. Bh4 { Die Fesselung bleibt bestehen. [%cal Gh4d8] [%hint Halt den Druck aufrecht.] }
-7... c5
-8. dxc5 { Du hast einen Bauern mehr, d5 steht allein. [%csl Rd5] [%hint Nimm den Angreifer aus dem Zentrum.] }
-*
+1. d4 { Zentrum besetzen, die Diagonale des Lc1 geht auf. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] } 1... Nf6 { Schwarz entwickelt den Springer nach f6. } 2. c4 { Dein c-Bauer bestreitet das Feld d5. [%cal Gc4d5] [%hint Gewinne Raum am Damenflügel.] } 2... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. } 3. Nc3 { Der Springer stützt e4, lässt sich aber fesseln. [%cal Gc3e4] [%hint Entwickle den Damenspringer.] } 3... Bb4 { Schwarz entwickelt den Läufer nach b4 und fesselt den Springer c3. } 4. Qc2 { Die Dame deckt c3, deine Bauern bleiben heil. [%cal Gc2c3] [%hint Sichere deinen gefesselten Springer.] } 4... d5 { Schwarz stellt einen Bauern ins Zentrum und greift c4 an. [%cal Rd5c4] } 5. cxd5 { Schwarz muss zurückschlagen, Da4+ liegt in der Luft. [%cal Gc2a4] [%hint Schlag im Zentrum zu.] } ( 5. Bg5 ) 5... exd5 { Schwarz schlägt den Bauern auf d5 und tauscht ab. } 6. Bg5 { Du greifst den Verteidiger von d5 an. [%cal Gg5f6] [%hint Fessle den Springer vor der Dame.] } 6... h6 { Schwarz zieht den Bauern nach h6 und greift den Läufer g5 an. Droht: Lxc3+. } 7. Bh4 { Die Fesselung bleibt bestehen. [%cal Gh4d8] [%hint Halt den Druck aufrecht.] } 7... c5 { Schwarz zieht den Bauern nach c5 und greift den Bauern d4 an. Droht: cxd4. } 8. dxc5 { Du hast einen Bauern mehr, d5 steht allein. [%csl Rd5] [%hint Nimm den Angreifer aus dem Zentrum.] } *

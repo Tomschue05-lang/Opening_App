@@ -1,13 +1,4 @@
 [Event "English Opening: 2.d3: Öffnen mit ...d5"]
 [Result "*"]
 
-1. c4 e5 { Du greifst sofort nach dem Feld d4. [%cal Ge5d4] [%hint Antworte mit dem Königsbauern im Zentrum.] }
-2. d3 { Weiß hält sich zurück und befreit den Lc1. [%cal Rc1g5] }
-2... Nf6 { Entwickle zuerst, Weiß hat noch nichts gefordert. [%csl Yd5] [%hint Bring den Königsspringer heraus.] }
-3. Nf3 Nc6 { Der Springer schützt e5 vor dem weißen Springer. [%cal Gc6e5] [%hint Schütze deinen Zentrumsbauern.] }
-4. g3 Bc5 { Der Läufer zielt auf f2 und steht aktiv. [%cal Gc5f2] [%hint Entwickle den Läufer vor der Bauernkette.] }
-5. Bg2 d5 { Jetzt schlägst du zu und öffnest das Zentrum. [%cal Gd5c4] [%hint Greif den c-Bauern in der Mitte an.] }
-6. cxd5 Nxd5 { Du holst den Bauern mit dem Springer zurück. [%cal Gd5f4] [%hint Schlag mit der Figur zurück.] }
-7. O-O O-O { Der König ist sicher, der Turm kommt ins Spiel. [%cal Gf8e8] [%hint Erst rochieren, dann rechnen.] }
-8. Nxe5 Nxe5 { Nimm ruhig: Auf 9.d4 rettet dich ...Sb4. [%cal Rd3d4] [%hint Schlag den Springer, der zugriff.] }
-*
+1. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. } 1... e5 { Du greifst sofort nach dem Feld d4. [%cal Ge5d4] [%hint Antworte mit dem Königsbauern im Zentrum.] } 2. d3 { Weiß hält sich zurück und befreit den Lc1. [%cal Rc1g5] } 2... Nf6 { Entwickle zuerst, Weiß hat noch nichts gefordert. [%csl Yd5] [%hint Bring den Königsspringer heraus.] } 3. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. } 3... Nc6 { Der Springer schützt e5 vor dem weißen Springer. [%cal Gc6e5] [%hint Schütze deinen Zentrumsbauern.] } 4. g3 { Weiß öffnet mit g3 das Feld für den Läufer (Fianchetto). } 4... Bc5 { Der Läufer zielt auf f2 und steht aktiv. [%cal Gc5f2] [%hint Entwickle den Läufer vor der Bauernkette.] } 5. Bg2 { Weiß entwickelt den Läufer nach g2. } 5... d5 { Jetzt schlägst du zu und öffnest das Zentrum. [%cal Gd5c4] [%hint Greif den c-Bauern in der Mitte an.] } 6. cxd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: dxc6. } 6... Nxd5 { Du holst den Bauern mit dem Springer zurück. [%cal Gd5f4] [%hint Schlag mit der Figur zurück.] } 7. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 7... O-O { Der König ist sicher, der Turm kommt ins Spiel. [%cal Gf8e8] [%hint Erst rochieren, dann rechnen.] } 8. Nxe5 { Weiß schlägt den Bauern auf e5 und tauscht ab. Droht: Sxc6. } 8... Nxe5 { Nimm ruhig: Auf 9.d4 rettet dich ...Sb4. [%cal Rd3d4] [%hint Schlag den Springer, der zugriff.] } *

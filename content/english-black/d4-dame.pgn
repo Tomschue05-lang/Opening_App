@@ -1,14 +1,4 @@
 [Event "English Opening: 2.d4 exd4: Die Dame mit ...Sc6 jagen"]
 [Result "*"]
 
-1. c4 e5 { Du greifst sofort nach dem Feld d4. [%cal Ge5d4] [%hint Antworte mit dem Königsbauern im Zentrum.] }
-2. d4 { Weiß greift e5 sofort an. [%cal Rd4e5] }
-2... exd4 { Du schlägst den Bauern und lockst die Dame heraus. [%cal Gd4c3] [%hint Nimm den angebotenen Bauern.] }
-3. Qxd4 Nc6 { Der Springer greift die Dame an und gewinnt Zeit. [%cal Gc6d4] [%hint Verjage die Dame mit einer Entwicklung.] }
-4. Qd1 Nf6 { Der Springer kommt heraus, ...d5 droht. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
-5. Nc3 Bb4 { Der Läufer fesselt den Sc3 an den König. [%cal Gb4e1] [%hint Nutze die Schräge zum weißen König.] }
-( 5... Bc5 )
-6. Bd2 O-O { Der König ist sicher, jetzt wirkt der Turm. [%cal Gf8e8] [%hint Sichere den König.] }
-7. Nf3 Re8 { Der Turm nagelt e2 an den König. [%cal Ge8e1] [%hint Richte den Turm auf den König.] }
-8. e3 a5 { ...a5 sichert deinen Läufer und bremst b4. [%cal Ga5b4] [%hint Stütze den Läufer auf b4.] }
-*
+1. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. } 1... e5 { Du greifst sofort nach dem Feld d4. [%cal Ge5d4] [%hint Antworte mit dem Königsbauern im Zentrum.] } 2. d4 { Weiß greift e5 sofort an. [%cal Rd4e5] } 2... exd4 { Du schlägst den Bauern und lockst die Dame heraus. [%cal Gd4c3] [%hint Nimm den angebotenen Bauern.] } 3. Qxd4 { Weiß schlägt den Bauern auf d4 und gewinnt Material. } 3... Nc6 { Der Springer greift die Dame an und gewinnt Zeit. [%cal Gc6d4] [%hint Verjage die Dame mit einer Entwicklung.] } 4. Qd1 { Weiß stellt die Dame nach d1. } 4... Nf6 { Der Springer kommt heraus, ...d5 droht. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] } 5. Nc3 { Weiß entwickelt den Springer nach c3. } 5... Bb4 { Der Läufer fesselt den Sc3 an den König. [%cal Gb4e1] [%hint Nutze die Schräge zum weißen König.] } ( 5... Bc5 ) 6. Bd2 { Weiß entwickelt den Läufer nach d2. } 6... O-O { Der König ist sicher, jetzt wirkt der Turm. [%cal Gf8e8] [%hint Sichere den König.] } 7. Nf3 { Weiß entwickelt den Springer nach f3. } 7... Re8 { Der Turm nagelt e2 an den König. [%cal Ge8e1] [%hint Richte den Turm auf den König.] } 8. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. } 8... a5 { ...a5 sichert deinen Läufer und bremst b4. [%cal Ga5b4] [%hint Stütze den Läufer auf b4.] } *

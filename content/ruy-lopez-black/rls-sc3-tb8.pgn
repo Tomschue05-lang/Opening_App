@@ -1,19 +1,4 @@
 [Event "Ruy Lopez: 5.Sc3 b5 mit 8...Tb8"]
 [Result "*"]
 
-1. e4 e5 { Du hältst im Zentrum dagegen und öffnest den Lf8. [%cal Gf8c5] [%hint Antworte symmetrisch mit dem Königsbauern.] }
-2. Nf3 Nc6 { Der Springer verteidigt e5 gegen den weißen Angriff. [%cal Gc6e5] [%hint Deck deinen Bauern mit einer Figur.] }
-3. Bb5 a6 { Du fragst den Läufer, ob er tauschen oder weichen will. [%cal Ga6b5] [%hint Befrage den Läufer mit einem Randbauern.] }
-( 3... d6 )
-4. Ba4 { Der Läufer weicht aus und behält c6 im Blick. [%cal Ra4c6] }
-4... Nf6 { Gegenangriff auf e4, statt nur zu verteidigen. [%cal Gf6e4] [%hint Greif mit dem Königsspringer ins Zentrum.] }
-( 4... b5 )
-( 4... d6 )
-5. Nc3 { Weiß deckt e4 und schaut auf d5. [%cal Rc3d5] }
-5... b5 { Du verjagst den Läufer, bevor er auf c6 tauscht. [%cal Gb5a4] [%hint Treib den Läufer zurück.] }
-6. Bb3 Be7 { Ruhige Entwicklung, die Rochade ist nun möglich. [%cal Ge8g8] [%hint Entwickle den Läufer bescheiden.] }
-( 6... Bc5 )
-7. d3 O-O { Dein König geht in Sicherheit, der Turm wird aktiv. [%hint Schütze deinen König.] }
-8. Bd2 Rb8 { Der Turm deckt b5 und steht auf der b-Linie. [%cal Gb8b5] [%hint Sichere den b-Bauern mit dem Turm.] }
-9. O-O Bc5 { Der Läufer wandert aktiv gegen f2. [%cal Gc5f2] [%hint Verbessere deinen Läufer auf der Diagonale.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du hältst im Zentrum dagegen und öffnest den Lf8. [%cal Gf8c5] [%hint Antworte symmetrisch mit dem Königsbauern.] } 2. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. } 2... Nc6 { Der Springer verteidigt e5 gegen den weißen Angriff. [%cal Gc6e5] [%hint Deck deinen Bauern mit einer Figur.] } 3. Bb5 { Weiß entwickelt den Läufer nach b5. } 3... a6 { Du fragst den Läufer, ob er tauschen oder weichen will. [%cal Ga6b5] [%hint Befrage den Läufer mit einem Randbauern.] } ( 3... d6 ) 4. Ba4 { Der Läufer weicht aus und behält c6 im Blick. [%cal Ra4c6] } 4... Nf6 { Gegenangriff auf e4, statt nur zu verteidigen. [%cal Gf6e4] [%hint Greif mit dem Königsspringer ins Zentrum.] } ( 4... b5 ) ( 4... d6 ) 5. Nc3 { Weiß deckt e4 und schaut auf d5. [%cal Rc3d5] } 5... b5 { Du verjagst den Läufer, bevor er auf c6 tauscht. [%cal Gb5a4] [%hint Treib den Läufer zurück.] } 6. Bb3 { Weiß zieht den Läufer nach b3. Droht: Sg5. } 6... Be7 { Ruhige Entwicklung, die Rochade ist nun möglich. [%cal Ge8g8] [%hint Entwickle den Läufer bescheiden.] } ( 6... Bc5 ) 7. d3 { Weiß zieht den Bauern nach d3 und kontrolliert e4. } 7... O-O { Dein König geht in Sicherheit, der Turm wird aktiv. [%hint Schütze deinen König.] } 8. Bd2 { Weiß entwickelt den Läufer nach d2. } 8... Rb8 { Der Turm deckt b5 und steht auf der b-Linie. [%cal Gb8b5] [%hint Sichere den b-Bauern mit dem Turm.] } 9. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 9... Bc5 { Der Läufer wandert aktiv gegen f2. [%cal Gc5f2] [%hint Verbessere deinen Läufer auf der Diagonale.] } *

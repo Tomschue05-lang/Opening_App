@@ -1,20 +1,4 @@
 [Event "Pirc and Modern Defense: 3...c6 4.Sf3 Da5 5.Ld3"]
 [Result "*"]
 
-1. e4 { Du besetzt die Mitte und öffnest Dame und Lf1. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
-1... d6
-2. d4 { Zwei Bauern im Zentrum, auch der Lc1 wird frei. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
-2... Nf6
-3. Nc3 { Deckt e4, auf das der Sf6 zielt. [%cal Gc3e4] [%hint Schütze deinen angegriffenen Bauern mit Entwicklung.] }
-3... c6 { Schwarz plant ...Da5 und ...e5 gegen dein Zentrum. [%cal Rd8a5] }
-4. Nf3 { Ruhige Entwicklung, d4 bekommt eine weitere Stütze. [%cal Gf3d4] [%hint Entwickle den zweiten Springer.] }
-4... Qa5
-5. Bd3 { Deckt e4, jetzt droht e5 gegen den Sf6. [%cal Ge4e5] [%hint Die Dame fesselt, also stütz deinen Bauern.] }
-( 5. Bd2 )
-5... e5
-6. O-O { Der Sc3 ist jetzt nicht mehr gefesselt. [%cal Gc3d5] [%hint Befreie deinen Springer aus der Fesselung.] }
-6... Be7
-7. Ne2 { Der Springer weicht aus und deckt d4 zusätzlich. [%cal Ge2d4] [%hint Bring den Damenspringer näher an d4.] }
-7... exd4
-8. Nexd4 { Schlägt zurück und greift sofort den c6-Bauern an. [%cal Gd4c6] [%hint Schlag mit dem hinteren Springer zurück.] }
-*
+1. e4 { Du besetzt die Mitte und öffnest Dame und Lf1. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] } 1... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. } 2. d4 { Zwei Bauern im Zentrum, auch der Lc1 wird frei. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] } 2... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: Sxe4. } 3. Nc3 { Deckt e4, auf das der Sf6 zielt. [%cal Gc3e4] [%hint Schütze deinen angegriffenen Bauern mit Entwicklung.] } 3... c6 { Schwarz plant ...Da5 und ...e5 gegen dein Zentrum. [%cal Rd8a5] } 4. Nf3 { Ruhige Entwicklung, d4 bekommt eine weitere Stütze. [%cal Gf3d4] [%hint Entwickle den zweiten Springer.] } 4... Qa5 { Schwarz stellt die Dame nach a5 und fesselt den Springer c3. Droht: Sxe4. } 5. Bd3 { Deckt e4, jetzt droht e5 gegen den Sf6. [%cal Ge4e5] [%hint Die Dame fesselt, also stütz deinen Bauern.] } ( 5. Bd2 ) 5... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 6. O-O { Der Sc3 ist jetzt nicht mehr gefesselt. [%cal Gc3d5] [%hint Befreie deinen Springer aus der Fesselung.] } 6... Be7 { Schwarz entwickelt den Läufer nach e7. } 7. Ne2 { Der Springer weicht aus und deckt d4 zusätzlich. [%cal Ge2d4] [%hint Bring den Damenspringer näher an d4.] } 7... exd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. } 8. Nexd4 { Schlägt zurück und greift sofort den c6-Bauern an. [%cal Gd4c6] [%hint Schlag mit dem hinteren Springer zurück.] } *

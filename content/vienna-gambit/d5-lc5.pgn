@@ -1,13 +1,4 @@
 [Event "Vienna Gambit: 3...d5 5...Lc5"]
 [Result "*"]
 
-1. e4 { [%hint Der Königsbauer zwei Felder.] }
-1... e5 2. Nc3 { [%hint Entwickle den Damenspringer.] }
-2... Nf6 3. f4 { [%hint Greif e5 mit dem f-Bauern an.] }
-3... d5 4. fxe5 { [%hint Nimm auf e5.] }
-4... Nxe4 5. Nf3 { [%hint Decke e5 mit einer Leichtfigur.] }
-5... Bc5 6. d4 { Läufer vertreiben, mit Tempo ins Zentrum. [%cal Gd4c5] [%hint Greif den Läufer mit einem Bauern an.] }
-6... Bb4 7. Bd2 { Die Fesselung wird aufgehoben. [%cal Gd2c3] [%hint Decke den Springer auf c3 mit einer Leichtfigur.] }
-7... c5 8. Bd3 { Entwickeln mit Angriff auf den Se4. [%cal Gd3e4] [%hint Greif den Springer im Zentrum an.] }
-8... Nxd2 9. Qxd2 { Die Dame steht aktiv, gleich folgt die Rochade. [%hint Nimm mit der Dame zurück.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nc3 { Weiß entwickelt den Springer nach c3. [%hint Entwickle den Damenspringer.] } 2... Nf6 { Schwarz entwickelt den Springer nach f6. } 3. f4 { Weiß zieht den Bauern nach f4 und greift den Bauern e5 an. Droht: fxe5. [%hint Greif e5 mit dem f-Bauern an.] } 3... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und kontrolliert e4. Droht: Sxe4. } 4. fxe5 { Weiß schlägt den Bauern auf e5 und gewinnt Material. Droht: exf6. [%hint Nimm auf e5.] } 4... Nxe4 { Schwarz schlägt den Bauern auf e4 und tauscht ab. Droht: Sxc3. } 5. Nf3 { Weiß entwickelt den Springer nach f3. [%hint Decke e5 mit einer Leichtfigur.] } 5... Bc5 { Schwarz entwickelt den Läufer nach c5. Droht: Sf2. } 6. d4 { Läufer vertreiben, mit Tempo ins Zentrum. [%cal Gd4c5] [%hint Greif den Läufer mit einem Bauern an.] } 6... Bb4 { Schwarz zieht den Läufer nach b4 und fesselt den Springer c3. Droht: Sxc3. } 7. Bd2 { Die Fesselung wird aufgehoben. [%cal Gd2c3] [%hint Decke den Springer auf c3 mit einer Leichtfigur.] } 7... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. Droht: Sc6. } 8. Bd3 { Entwickeln mit Angriff auf den Se4. [%cal Gd3e4] [%hint Greif den Springer im Zentrum an.] } 8... Nxd2 { Schwarz schlägt den Läufer auf d2 und tauscht ab. Droht: Sxf3+. } 9. Qxd2 { Die Dame steht aktiv, gleich folgt die Rochade. [%hint Nimm mit der Dame zurück.] } *

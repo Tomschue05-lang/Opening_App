@@ -1,14 +1,4 @@
 [Event "English Opening: 3.e4 Lc5: Ruhiger Aufbau mit ...a5"]
 [Result "*"]
 
-1. c4 e5 { Du greifst sofort nach dem Feld d4. [%cal Ge5d4] [%hint Antworte mit dem Königsbauern im Zentrum.] }
-2. Nc3 Nf6 { Der Springer kommt heraus und bereitet ...d5 vor. [%csl Yd5] [%hint Entwickle den Königsspringer.] }
-3. e4 { Weiß nimmt Raum, lässt aber d4 schwach. [%csl Yd4] }
-3... Bc5 { Der Läufer zielt auf den schwachen Punkt f2. [%cal Gc5f2] [%hint Stell den Läufer aktiv gegen den König.] }
-4. d3 d6 { Du sicherst e5 und öffnest den Lc8. [%cal Gd6e5,Gc8e6] [%hint Festige den Königsbauern.] }
-( 4... Nc6 )
-5. Be2 Nc6 { Der Springer überwacht das Loch auf d4. [%cal Gc6d4] [%hint Entwickle den zweiten Springer Richtung Mitte.] }
-6. Nf3 a5 { ...a5 bremst b4, so bleibt dein Lc5 ungestört. [%cal Ga5b4] [%hint Verhindere den Vorstoß am Damenflügel.] }
-7. O-O O-O { Der König ist sicher, der Turm greift mit. [%cal Gf8e8] [%hint Rochiere, bevor es losgeht.] }
-8. h3 h6 { Nimmt dem Lc1 das Feld g5. [%cal Gh6g5] [%hint Verhindere die lästige Fesselung.] }
-*
+1. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. } 1... e5 { Du greifst sofort nach dem Feld d4. [%cal Ge5d4] [%hint Antworte mit dem Königsbauern im Zentrum.] } 2. Nc3 { Weiß entwickelt den Springer nach c3. } 2... Nf6 { Der Springer kommt heraus und bereitet ...d5 vor. [%csl Yd5] [%hint Entwickle den Königsspringer.] } 3. e4 { Weiß nimmt Raum, lässt aber d4 schwach. [%csl Yd4] } 3... Bc5 { Der Läufer zielt auf den schwachen Punkt f2. [%cal Gc5f2] [%hint Stell den Läufer aktiv gegen den König.] } 4. d3 { Weiß zieht den Bauern nach d3 und kontrolliert e4. } 4... d6 { Du sicherst e5 und öffnest den Lc8. [%cal Gd6e5,Gc8e6] [%hint Festige den Königsbauern.] } ( 4... Nc6 ) 5. Be2 { Weiß entwickelt den Läufer nach e2. } 5... Nc6 { Der Springer überwacht das Loch auf d4. [%cal Gc6d4] [%hint Entwickle den zweiten Springer Richtung Mitte.] } 6. Nf3 { Weiß entwickelt den Springer nach f3. } 6... a5 { ...a5 bremst b4, so bleibt dein Lc5 ungestört. [%cal Ga5b4] [%hint Verhindere den Vorstoß am Damenflügel.] } 7. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 7... O-O { Der König ist sicher, der Turm greift mit. [%cal Gf8e8] [%hint Rochiere, bevor es losgeht.] } 8. h3 { Weiß zieht den Bauern nach h3. } 8... h6 { Nimmt dem Lc1 das Feld g5. [%cal Gh6g5] [%hint Verhindere die lästige Fesselung.] } *

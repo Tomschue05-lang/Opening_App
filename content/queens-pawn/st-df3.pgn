@@ -1,22 +1,3 @@
-[Event "Queen's Pawn Game: 6.Df3? verliert einen Turm"]
 [Result "*"]
 
-1. d4
-d5 { Nimm dir auch einen Platz in der Mitte und bewach e4. [%cal Gd5e4] [%hint Besetze die Mitte mit einem Bauern.] }
-2. Nc3
-c6 { Stützt d5 und öffnet der Dame den Weg nach b6. [%cal Gd8b6] [%hint Stütze das Zentrum mit einem kleinen Bauernzug.] }
-3. Bg5
-Bf5 { Erst den Läufer heraus, dann ...e6. [%cal Gf5c2] [%hint Welche Figur muss vor ...e6 ins Freie?] }
-4. e3
-h6 { Frag den Läufer, ob er tauschen oder zurückgehen will. [%cal Gh6g5] [%hint Schick den Läufer g5 weg.] }
-5. Bh4
-Qb6 { Der Läufer fehlt am Damenflügel: Du greifst b2 an. [%cal Gb6b2] [%hint Welcher weiße Bauer hat seinen Verteidiger verloren?] }
-6. Qf3 { Ein Fehler: Die Dame jagt f5 und vergisst b2. [%cal Rf3f5] }
-6... Qxb2 { Nimm b2: Du greifst den Turm a1 an. [%cal Gb2a1] [%hint Sieh nach, was am Damenflügel ungedeckt ist.] }
-7. Nd1
-Qxa1 { Der Turm ist mehr wert als dein Läufer f5. [%hint Lass den Läufer stehen und nimm das Größere.] }
-8. Qxf5
-e6 { Turm gegen Läufer ist ein gutes Geschäft, und die Dame muss weg. [%cal Ge6f5] [%hint Vertreib die Dame mit einem Bauern.] }
-9. Qd3
-Qxa2 { Noch ein Bauer: Du liegst klar vorn. [%hint Deine Dame steht tief im Lager: Was fällt noch?] }
-*
+1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... d5 { Nimm dir auch einen Platz in der Mitte und bewach e4. [%cal Gd5e4] [%hint Besetze die Mitte mit einem Bauern.] } 2. Nc3 { Weiß entwickelt den Springer nach c3. } 2... c6 { Stützt d5 und öffnet der Dame den Weg nach b6. [%cal Gd8b6] [%hint Stütze das Zentrum mit einem kleinen Bauernzug.] } 3. Bg5 { Weiß entwickelt den Läufer nach g5. } 3... Bf5 { Erst den Läufer heraus, dann ...e6. [%cal Gf5c2] [%hint Welche Figur muss vor ...e6 ins Freie?] } 4. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. } 4... h6 { Frag den Läufer, ob er tauschen oder zurückgehen will. [%cal Gh6g5] [%hint Schick den Läufer g5 weg.] } 5. Bh4 { Weiß zieht den Läufer nach h4. } 5... Qb6 { Der Läufer fehlt am Damenflügel: Du greifst b2 an. [%cal Gb6b2] [%hint Welcher weiße Bauer hat seinen Verteidiger verloren?] } 6. Qf3 { Ein Fehler: Die Dame jagt f5 und vergisst b2. [%cal Rf3f5] } 6... Qxb2 { Nimm b2: Du greifst den Turm a1 an. [%cal Gb2a1] [%hint Sieh nach, was am Damenflügel ungedeckt ist.] } 7. Nd1 { Weiß zieht den Springer nach d1 und greift die Dame b2 an. Droht: Sxb2. } 7... Qxa1 { Der Turm ist mehr wert als dein Läufer f5. [%hint Lass den Läufer stehen und nimm das Größere.] } 8. Qxf5 { Weiß schlägt den Läufer auf f5 und gewinnt Material. Droht: Dc8#. } 8... e6 { Turm gegen Läufer ist ein gutes Geschäft, und die Dame muss weg. [%cal Ge6f5] [%hint Vertreib die Dame mit einem Bauern.] } 9. Qd3 { Weiß stellt die Dame nach d3. Droht: Db3. } 9... Qxa2 { Noch ein Bauer: Du liegst klar vorn. [%hint Deine Dame steht tief im Lager: Was fällt noch?] } *

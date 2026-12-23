@@ -1,25 +1,5 @@
 [Event "6.Lh6 Lxh6 7.Dxh6 b4"]
 [Site "Opening-Trainer"]
-[Date "????.??.??"]
-[Round "?"]
-[White "?"]
-[Black "?"]
 [Result "*"]
 
-1. e4 d6
-{ Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
-( 1... c6 ) ( 1... e6 ) ( 1... c5 ) ( 1... e5 ) 2. d4 Nf6
-{ Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] } ( 2... e5 ) (
-2... g6 ) ( 2... c6 ) 3. Nc3 g6
-{ Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] } ( 3... e5 )
-( 3... e6 ) ( 3... Nc6 ) 4. Be3 c6
-{ Der König bleibt in der Mitte, ...b5 folgt. [%cal Gb7b5] [%hint Halte den König in der Mitte und bereite ...b5 vor.] }
-( 4... Bg7 ) ( 4... a6 ) ( 4... Nc6 ) 5. Qd2 b5
-{ Droht ...b4 gegen den Sc3. [%cal Gb5b4] [%hint Raum am Damenflügel, mit der Drohung ...b4.] } (
-5... Nbd7 ) ( 5... Bg7 ) ( 5... Qc7 ) 6. Bh6 Bxh6
-{ Tauschen, dann kommt ...b4. [%cal Gb5b4] [%hint Tausch den Läufer.] } 7. Qxh6 b4
-{ Der Sc3 muss weg, dann hängt e4. [%cal Gb4c3] [%hint Wer deckt e4? Vertreibe ihn.] } 8. Nd1 Nxe4
-{ Bauer gewonnen. [%hint Nimm den Bauern.] } 9. Nf3 Bg4
-{ Greift den Sf3 an. [%cal Gg4f3] [%hint Greif den Springer f3 an.] } ( 9... Nf6 ) ( 9... Qa5 ) 10.
-Be2 e6 { Ruhig: Du behältst den Mehrbauern. [%hint Ein ruhiger Bauernzug im Zentrum.] } ( 10... Qb6
-) ( 10... d5 ) ( 10... Bxf3 ) *
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] } ( 1... c6 ) ( 1... e6 ) ( 1... c5 ) ( 1... e5 ) 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] } ( 2... e5 ) ( 2... g6 ) ( 2... c6 ) 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] } ( 3... e5 ) ( 3... e6 ) ( 3... Nc6 ) 4. Be3 { Weiß entwickelt den Läufer nach e3. } 4... c6 { Der König bleibt in der Mitte, ...b5 folgt. [%cal Gb7b5] [%hint Halte den König in der Mitte und bereite ...b5 vor.] } ( 4... Bg7 ) ( 4... a6 ) ( 4... Nc6 ) 5. Qd2 { Weiß stellt die Dame nach d2. } 5... b5 { Droht ...b4 gegen den Sc3. [%cal Gb5b4] [%hint Raum am Damenflügel, mit der Drohung ...b4.] } ( 5... Nbd7 ) ( 5... Bg7 ) ( 5... Qc7 ) 6. Bh6 { Weiß zieht den Läufer nach h6. Droht: Lxf8. } 6... Bxh6 { Tauschen, dann kommt ...b4. [%cal Gb5b4] [%hint Tausch den Läufer.] } 7. Qxh6 { Weiß schlägt den Läufer auf h6 und gewinnt Material. Droht: e5. } 7... b4 { Der Sc3 muss weg, dann hängt e4. [%cal Gb4c3] [%hint Wer deckt e4? Vertreibe ihn.] } 8. Nd1 { Weiß zieht den Springer nach d1. Droht: e5. } 8... Nxe4 { Bauer gewonnen. [%hint Nimm den Bauern.] } 9. Nf3 { Weiß entwickelt den Springer nach f3. } 9... Bg4 { Greift den Sf3 an. [%cal Gg4f3] [%hint Greif den Springer f3 an.] } ( 9... Nf6 ) ( 9... Qa5 ) 10. Be2 { Weiß entwickelt den Läufer nach e2. } 10... e6 { Ruhig: Du behältst den Mehrbauern. [%hint Ein ruhiger Bauernzug im Zentrum.] } ( 10... Qb6 ) ( 10... d5 ) ( 10... Bxf3 ) *

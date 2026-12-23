@@ -1,15 +1,4 @@
 [Event "Colle, Torre, Trompowsky and Veresov: Colle-System: ...c5, ...Sc6 und ...Ld6"]
 [Result "*"]
 
-1. d4 d5 { Du besetzt die Mitte, bevor Weiß es kann. [%csl Ye4] [%hint Stell einen Bauern ins Zentrum.] }
-( 1... Nf6 )
-2. Nf3 { Weiß entwickelt und hält e4 noch zurück. [%cal Rf3e5] }
-2... Nf6 { Entwickelt und kontrolliert e4. [%cal Gf6e4] [%hint Beantworte den Springer mit einem Springer.] }
-3. e3 e6 { Solider Aufbau: d5 steht, der Lf8 kann raus. [%cal Gf8d6] [%hint Öffne ruhig die Diagonale deines Läufers.] }
-4. Bd3 c5 { Du greifst d4 an, bevor Weiß e4 spielt. [%cal Gc5d4] [%hint Fordere das weiße Zentrum vom Flügel aus.] }
-( 4... Bd6 )
-5. c3 Nc6 { Mehr Druck auf d4, e5 wird möglich. [%cal Gc6d4,Gc6e5] [%hint Verstärke den Angriff auf den d-Bauern.] }
-( 5... c4 )
-6. Nbd2 Bd6 { Zielt auf h2 und deckt c5. [%cal Gd6h2,Gd6c5] [%hint Entwickle den Läufer aktiv zum Königsflügel.] }
-7. O-O O-O { Deckt h7 und macht ...e5 bald möglich. [%cal Ge6e5] [%hint Sichere den König vor dem Zentrumsstoß.] }
-*
+1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... d5 { Du besetzt die Mitte, bevor Weiß es kann. [%csl Ye4] [%hint Stell einen Bauern ins Zentrum.] } ( 1... Nf6 ) 2. Nf3 { Weiß entwickelt und hält e4 noch zurück. [%cal Rf3e5] } 2... Nf6 { Entwickelt und kontrolliert e4. [%cal Gf6e4] [%hint Beantworte den Springer mit einem Springer.] } 3. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. } 3... e6 { Solider Aufbau: d5 steht, der Lf8 kann raus. [%cal Gf8d6] [%hint Öffne ruhig die Diagonale deines Läufers.] } 4. Bd3 { Weiß entwickelt den Läufer nach d3. } 4... c5 { Du greifst d4 an, bevor Weiß e4 spielt. [%cal Gc5d4] [%hint Fordere das weiße Zentrum vom Flügel aus.] } ( 4... Bd6 ) 5. c3 { Weiß zieht den Bauern nach c3 und kontrolliert d4. } 5... Nc6 { Mehr Druck auf d4, e5 wird möglich. [%cal Gc6d4,Gc6e5] [%hint Verstärke den Angriff auf den d-Bauern.] } ( 5... c4 ) 6. Nbd2 { Weiß entwickelt den Springer nach d2. } 6... Bd6 { Zielt auf h2 und deckt c5. [%cal Gd6h2,Gd6c5] [%hint Entwickle den Läufer aktiv zum Königsflügel.] } 7. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 7... O-O { Deckt h7 und macht ...e5 bald möglich. [%cal Ge6e5] [%hint Sichere den König vor dem Zentrumsstoß.] } *

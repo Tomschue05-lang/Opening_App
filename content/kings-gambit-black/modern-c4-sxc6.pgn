@@ -1,12 +1,4 @@
 [Event "King's Gambit: 5.c4 c6 6.dxc6 Sxc6"]
 [Result "*"]
 
-1. e4 e5 { Du hältst im Zentrum dagegen und öffnest den Lf8. [%cal Ge5d4,Ge5f4] [%hint Antworte mit dem Königsbauern spiegelbildlich.] }
-2. f4 exf4 { Du nimmst an, deine Dame hat bald h4 im Blick. [%csl Yh4] [%hint Greif beim angebotenen Bauern zu.] }
-3. Nf3 d5 { Der Gegenstoß greift e4 an und befreit den Lc8. [%cal Gd5e4] [%hint Kontere sofort in der Mitte.] }
-4. exd5 Nf6 { Du entwickelst und nimmst den Bauern d5 ins Visier. [%cal Gf6d5] [%hint Bring eine Figur gegen den Vorposten-Bauern.] }
-5. c4 c6 { Der c-Bauer greift den vorgerückten d5 an. [%cal Gc6d5] [%hint Greif d5 noch einmal mit einem Bauern an.] }
-6. dxc6 Nxc6 { Mit dem Springer zurück: Er drückt jetzt gegen die Mitte. [%cal Gc6d4] [%hint Schlag zurück und entwickle dabei.] }
-7. d4 Bb4+ { Schach mit Tempo, deine Entwicklung läuft weiter. [%cal Gb4e1] [%hint Stör den weißen König mit dem Läufer.] }
-8. Nc3 O-O { Dein König ist sicher, der Turm kann nach e8. [%cal Gf8e8] [%hint Bring den König in Sicherheit.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du hältst im Zentrum dagegen und öffnest den Lf8. [%cal Ge5d4,Ge5f4] [%hint Antworte mit dem Königsbauern spiegelbildlich.] } 2. f4 { Weiß zieht den Bauern nach f4 und greift den Bauern e5 an. Droht: Sc3. } 2... exf4 { Du nimmst an, deine Dame hat bald h4 im Blick. [%csl Yh4] [%hint Greif beim angebotenen Bauern zu.] } 3. Nf3 { Weiß entwickelt den Springer nach f3. Droht: Sc3. } 3... d5 { Der Gegenstoß greift e4 an und befreit den Lc8. [%cal Gd5e4] [%hint Kontere sofort in der Mitte.] } 4. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: d4. } 4... Nf6 { Du entwickelst und nimmst den Bauern d5 ins Visier. [%cal Gf6d5] [%hint Bring eine Figur gegen den Vorposten-Bauern.] } 5. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. } 5... c6 { Der c-Bauer greift den vorgerückten d5 an. [%cal Gc6d5] [%hint Greif d5 noch einmal mit einem Bauern an.] } 6. dxc6 { Weiß schlägt den Bauern auf c6 und tauscht ab. Droht: cxb7. } 6... Nxc6 { Mit dem Springer zurück: Er drückt jetzt gegen die Mitte. [%cal Gc6d4] [%hint Schlag zurück und entwickle dabei.] } 7. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. Droht: d5. } 7... Bb4+ { Schach mit Tempo, deine Entwicklung läuft weiter. [%cal Gb4e1] [%hint Stör den weißen König mit dem Läufer.] } 8. Nc3 { Weiß entwickelt den Springer nach c3. Droht: d5. } 8... O-O { Dein König ist sicher, der Turm kann nach e8. [%cal Gf8e8] [%hint Bring den König in Sicherheit.] } *

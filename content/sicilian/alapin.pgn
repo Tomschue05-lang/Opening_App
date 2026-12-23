@@ -1,13 +1,4 @@
 [Event "Sizilianisch: gegen Alapin 2.c3 d5"]
 [Result "*"]
 
-1. e4 c5 { [%hint Der c-Bauer zwei Felder.] }
-2. c3 d5 { Gegen 2.c3: sofort das Zentrum öffnen. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
-3. exd5 Qxd5 { Die Dame steht zentral, Sc3 ist nicht möglich. [%hint Nimm mit der Dame zurück.] }
-4. d4 Nf6 { [%hint Entwickle den Königsspringer.] }
-5. Nf3 e6 { [%hint Öffne den Läufer f8.] }
-6. Be2 Nc6 { [%hint Entwickle den Damenspringer.] }
-7. O-O cxd4 { Weiß bekommt einen isolierten d-Bauern. [%csl Gd4] [%hint Tausch auf d4.] }
-8. cxd4 Be7 { [%hint Entwickle den Königsläufer.] }
-9. Nc3 Qd6 { Die Dame blockiert vor dem Isolani. [%cal Gd6d4] [%hint Weiche mit der Dame aus, bleib nah an d4.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. [%hint Der c-Bauer zwei Felder.] } 2. c3 { Weiß zieht den Bauern nach c3 und kontrolliert d4. } 2... d5 { Gegen 2.c3: sofort das Zentrum öffnen. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] } 3. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: Da4+. } 3... Qxd5 { Die Dame steht zentral, Sc3 ist nicht möglich. [%hint Nimm mit der Dame zurück.] } 4. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 4... Nf6 { Schwarz entwickelt den Springer nach f6. [%hint Entwickle den Königsspringer.] } 5. Nf3 { Weiß entwickelt den Springer nach f3. } 5... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. [%hint Öffne den Läufer f8.] } 6. Be2 { Weiß entwickelt den Läufer nach e2. } 6... Nc6 { Schwarz entwickelt den Springer nach c6. [%hint Entwickle den Damenspringer.] } 7. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 7... cxd4 { Weiß bekommt einen isolierten d-Bauern. [%csl Gd4] [%hint Tausch auf d4.] } 8. cxd4 { Weiß schlägt den Bauern auf d4 und tauscht ab. } 8... Be7 { Schwarz entwickelt den Läufer nach e7. [%hint Entwickle den Königsläufer.] } 9. Nc3 { Weiß entwickelt den Springer nach c3 und greift die Dame d5 an. Droht: Sxd5. } 9... Qd6 { Die Dame blockiert vor dem Isolani. [%cal Gd6d4] [%hint Weiche mit der Dame aus, bleib nah an d4.] } *

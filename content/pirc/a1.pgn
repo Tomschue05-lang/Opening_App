@@ -1,26 +1,5 @@
 [Event "6.f3 Sbd7 und der Bauernsturm"]
 [Site "Opening-Trainer"]
-[Date "????.??.??"]
-[Round "?"]
-[White "?"]
-[Black "?"]
 [Result "*"]
 
-1. e4 d6
-{ Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
-( 1... e6 ) ( 1... e5 ) ( 1... c5 ) ( 1... c6 ) 2. d4 Nf6
-{ Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] } ( 2... e5 ) (
-2... Nd7 ) ( 2... c6 ) 3. Nc3 g6
-{ Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] } ( 3... e5 )
-( 3... Nbd7 ) ( 3... e6 ) 4. Be3 c6
-{ Der König bleibt in der Mitte, ...b5 folgt. [%cal Gb7b5] [%hint Halte den König in der Mitte und bereite ...b5 vor.] }
-( 4... a6 ) ( 4... Bg7 ) ( 4... Nc6 ) 5. Qd2 b5
-{ Droht ...b4 gegen den Sc3. [%cal Gb5b4] [%hint Raum am Damenflügel, mit der Drohung ...b4.] } (
-5... Nbd7 ) ( 5... Bg7 ) ( 5... Qa5 ) 6. f3 Nbd7
-{ Flexibel: nach b6 oder für ...e5. [%cal Gd7b6] [%hint Ein flexibler Springerzug, der e5 und b6 vorbereitet.] }
-( 6... Bg7 ) ( 6... Qc7 ) ( 6... a5 ) 7. g4 { Weiß stürmt gegen den Sf6. [%cal Rg4g5] } 7... Nb6
-{ Blickt auf c4 und a4. [%cal Gb6c4] [%hint Der Springer will nach c4.] } ( 7... a5 ) ( 7... Bg7 )
-( 7... h6 ) 8. h4 b4
-{ Der Sc3 muss weg, e4 verliert den Schutz. [%cal Gb4c3] [%hint Vertreib den Verteidiger von e4.] }
-( 8... h6 ) ( 8... h5 ) 9. Nd1 h5
-{ Gegenstoß: Der weiße Sturm stockt. [%cal Gh5g4] [%hint Bremse den weißen Königsflügelsturm.] } *
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] } ( 1... e6 ) ( 1... e5 ) ( 1... c5 ) ( 1... c6 ) 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] } ( 2... e5 ) ( 2... Nd7 ) ( 2... c6 ) 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] } ( 3... e5 ) ( 3... Nbd7 ) ( 3... e6 ) 4. Be3 { Weiß entwickelt den Läufer nach e3. } 4... c6 { Der König bleibt in der Mitte, ...b5 folgt. [%cal Gb7b5] [%hint Halte den König in der Mitte und bereite ...b5 vor.] } ( 4... a6 ) ( 4... Bg7 ) ( 4... Nc6 ) 5. Qd2 { Weiß stellt die Dame nach d2. } 5... b5 { Droht ...b4 gegen den Sc3. [%cal Gb5b4] [%hint Raum am Damenflügel, mit der Drohung ...b4.] } ( 5... Nbd7 ) ( 5... Bg7 ) ( 5... Qa5 ) 6. f3 { Weiß zieht den Bauern nach f3 und kontrolliert e4. } 6... Nbd7 { Flexibel: nach b6 oder für ...e5. [%cal Gd7b6] [%hint Ein flexibler Springerzug, der e5 und b6 vorbereitet.] } ( 6... Bg7 ) ( 6... Qc7 ) ( 6... a5 ) 7. g4 { Weiß stürmt gegen den Sf6. [%cal Rg4g5] } 7... Nb6 { Blickt auf c4 und a4. [%cal Gb6c4] [%hint Der Springer will nach c4.] } ( 7... a5 ) ( 7... Bg7 ) ( 7... h6 ) 8. h4 { Weiß zieht den Bauern nach h4. Droht: h5. } 8... b4 { Der Sc3 muss weg, e4 verliert den Schutz. [%cal Gb4c3] [%hint Vertreib den Verteidiger von e4.] } ( 8... h6 ) ( 8... h5 ) 9. Nd1 { Weiß zieht den Springer nach d1. Droht: h5. } 9... h5 { Gegenstoß: Der weiße Sturm stockt. [%cal Gh5g4] [%hint Bremse den weißen Königsflügelsturm.] } *

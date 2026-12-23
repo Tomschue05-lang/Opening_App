@@ -1,16 +1,4 @@
 [Event "Four Knights Game: 4.d3 Lc5 und ...g5"]
 [Result "*"]
 
-1. e4 e5 { Du greifst ins Zentrum und befreist den Lf8. [%cal Ge5d4] [%hint Halte in der Mitte mit dem Königsbauern dagegen.] }
-2. Nf3 Nc6 { Der Springer deckt deinen angegriffenen Bauern. [%cal Gc6e5] [%hint Schütze den Bauern mit einer Figur.] }
-3. Nc3 Nf6 { Jetzt steht auch der weiße e-Bauer unter Druck. [%cal Gf6e4] [%hint Bring den zweiten Springer mit Angriff.] }
-( 3... Bc5 )
-4. d3 { Weiß deckt e4 ruhig und öffnet den Lc1. [%cal Rd3e4] }
-4... Bc5 { Aktiver Läufer, der gleich auf f2 schaut. [%cal Gc5f2] [%hint Entwickle den Läufer auf seine aktivste Diagonale.] }
-( 4... Bb4 )
-5. Bg5 h6 { Du fragst den Läufer, ob er weiter fesseln will. [%cal Gh6g5] [%hint Befrage den fesselnden Läufer.] }
-( 5... O-O )
-6. Bh4 g5 { Du brichst die Fesselung deines Sf6 endgültig. [%cal Gg5h4] [%hint Jage den Läufer noch einmal.] }
-7. Bg3 d6 { Stützt e5 und öffnet deinem Lc8 den Weg. [%cal Gd6e5] [%hint Festige das Zentrum mit einem Bauern.] }
-8. Na4 Qe7 { Die Dame hält e5, falls Weiß auf c5 tauscht. [%cal Ge7e5] [%hint Deck deinen Königsbauern noch einmal.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du greifst ins Zentrum und befreist den Lf8. [%cal Ge5d4] [%hint Halte in der Mitte mit dem Königsbauern dagegen.] } 2. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. } 2... Nc6 { Der Springer deckt deinen angegriffenen Bauern. [%cal Gc6e5] [%hint Schütze den Bauern mit einer Figur.] } 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... Nf6 { Jetzt steht auch der weiße e-Bauer unter Druck. [%cal Gf6e4] [%hint Bring den zweiten Springer mit Angriff.] } ( 3... Bc5 ) 4. d3 { Weiß deckt e4 ruhig und öffnet den Lc1. [%cal Rd3e4] } 4... Bc5 { Aktiver Läufer, der gleich auf f2 schaut. [%cal Gc5f2] [%hint Entwickle den Läufer auf seine aktivste Diagonale.] } ( 4... Bb4 ) 5. Bg5 { Weiß entwickelt den Läufer nach g5. } 5... h6 { Du fragst den Läufer, ob er weiter fesseln will. [%cal Gh6g5] [%hint Befrage den fesselnden Läufer.] } ( 5... O-O ) 6. Bh4 { Weiß zieht den Läufer nach h4. } 6... g5 { Du brichst die Fesselung deines Sf6 endgültig. [%cal Gg5h4] [%hint Jage den Läufer noch einmal.] } 7. Bg3 { Weiß zieht den Läufer nach g3. Droht: Sxe5. } 7... d6 { Stützt e5 und öffnet deinem Lc8 den Weg. [%cal Gd6e5] [%hint Festige das Zentrum mit einem Bauern.] } 8. Na4 { Weiß zieht den Springer nach a4. Droht: Sxc5. } 8... Qe7 { Die Dame hält e5, falls Weiß auf c5 tauscht. [%cal Ge7e5] [%hint Deck deinen Königsbauern noch einmal.] } *

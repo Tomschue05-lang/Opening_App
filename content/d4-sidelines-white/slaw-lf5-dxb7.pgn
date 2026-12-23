@@ -1,19 +1,4 @@
 [Event "Rare Defenses to 1.d4: 3...Lf5 mit 6.Dxb7"]
 [Result "*"]
 
-1. d4 { Der Damenbauer öffnet den Lc1 und nimmt e5. [%cal Gd4e5] [%hint Eröffne mit dem Bauern vor deiner Dame.] }
-1... c6
-2. c4 { Der zweite Bauer nimmt d5 ins Visier. [%cal Gc4d5] [%hint Erweitere dein Zentrum am Damenflügel.] }
-2... d5
-3. Nc3 { Der Springer erhöht den Druck auf d5. [%cal Gc3d5] [%hint Entwickle eine Figur gegen Schwarzens Zentrum.] }
-3... Bf5 { Der Läufer kommt früh heraus und verlässt b7. [%cal Rf5b1] }
-4. cxd5 { Du schlägst und greifst sofort c6 an. [%cal Gd5c6] [%hint Tausch zuerst im Zentrum.] }
-( 4. e3? { Du verpasst Db3, und ...e6 gleicht fast aus. } )
-4... cxd5
-5. Qb3 { Die Dame nutzt, dass der Lf5 b7 verlassen hat. [%cal Gb3b7,Gb3d5] [%hint Suche die Schwäche, die der Läufer hinterlässt.] }
-( 5. Nf3 { Auch gut: Du entwickelst erst und kommst später dorthin. } )
-5... e6
-6. Qxb7 { Der Bauer b7 war ungedeckt: du hast einen mehr. [%cal Gb7a8] [%hint Nimm dir den ungeschützten Bauern.] }
-6... Nd7
-7. Bf4 { Der Läufer kommt heraus und kontrolliert c7. [%cal Gf4c7] [%hint Entwickle deinen Läufer mit Blick nach c7.] }
-*
+1. d4 { Der Damenbauer öffnet den Lc1 und nimmt e5. [%cal Gd4e5] [%hint Eröffne mit dem Bauern vor deiner Dame.] } 1... c6 { Schwarz zieht den Bauern nach c6 und kontrolliert d5. } 2. c4 { Der zweite Bauer nimmt d5 ins Visier. [%cal Gc4d5] [%hint Erweitere dein Zentrum am Damenflügel.] } 2... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Bauern c4 an. } 3. Nc3 { Der Springer erhöht den Druck auf d5. [%cal Gc3d5] [%hint Entwickle eine Figur gegen Schwarzens Zentrum.] } 3... Bf5 { Der Läufer kommt früh heraus und verlässt b7. [%cal Rf5b1] } 4. cxd5 { Du schlägst und greifst sofort c6 an. [%cal Gd5c6] [%hint Tausch zuerst im Zentrum.] } ( 4. e3 $2 { Du verpasst Db3, und ...e6 gleicht fast aus. } ) 4... cxd5 { Schwarz schlägt den Bauern auf d5 und tauscht ab. Droht: e6. } 5. Qb3 { Die Dame nutzt, dass der Lf5 b7 verlassen hat. [%cal Gb3b7,Gb3d5] [%hint Suche die Schwäche, die der Läufer hinterlässt.] } ( 5. Nf3 { Auch gut: Du entwickelst erst und kommst später dorthin. } ) 5... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. Droht: Sc6. } 6. Qxb7 { Der Bauer b7 war ungedeckt: du hast einen mehr. [%cal Gb7a8] [%hint Nimm dir den ungeschützten Bauern.] } 6... Nd7 { Schwarz entwickelt den Springer nach d7. Droht: Sgf6. } 7. Bf4 { Der Läufer kommt heraus und kontrolliert c7. [%cal Gf4c7] [%hint Entwickle deinen Läufer mit Blick nach c7.] } *

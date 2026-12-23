@@ -1,19 +1,4 @@
 [Event "Four Knights Game: 5.Lxf7+ Kxf7: Noa-Gambit"]
 [Result "*"]
 
-1. e4 e5 { Du greifst ins Zentrum und befreist den Lf8. [%cal Ge5d4] [%hint Halte in der Mitte mit dem Königsbauern dagegen.] }
-2. Nf3 Nc6 { Der Springer deckt deinen angegriffenen Bauern. [%cal Gc6e5] [%hint Schütze den Bauern mit einer Figur.] }
-3. Nc3 Nf6 { Jetzt steht auch der weiße e-Bauer unter Druck. [%cal Gf6e4] [%hint Bring den zweiten Springer mit Angriff.] }
-( 3... Bc5 )
-4. Bc4 Nxe4 { Nach Sxe4 holst du dir mit ...d5 alles zurück. [%cal Gd7d5] [%hint Schlag zu, eine Bauerngabel folgt.] }
-( 4... Bc5 )
-5. Bxf7+ { Noa-Gambit: Weiß lockt deinen König heraus. [%cal Rc3e4] }
-5... Kxf7 { Der König schlägt, Weiß holt gleich den Se4 zurück. [%hint Nimm den Läufer, der Schach gibt.] }
-6. Nxe4 d5 { Die Bauern besetzen die Mitte und jagen den Se4. [%cal Gd5e4] [%hint Vertreibe den Springer mit deinem Damenbauern.] }
-( 6... Be7? { Ohne ...d5 überlässt du Weiß mit d4 die Mitte. } )
-7. Neg5+ Kg8 { Der König steht sicher, bald droht ...e4. [%cal Ge5e4] [%hint Zieh den König in die sichere Ecke.] }
-( 7... Ke8? { Auf e8 bleibt dein König in der Mitte, d4 öffnet sie. } )
-8. d3 h6 { Du vertreibst den vorwitzigen Springer. [%cal Gh6g5] [%hint Verjage den Springer mit einem Randbauern.] }
-9. Nh3 Bg4 { Der Läufer entwickelt sich und fesselt den Sf3. [%cal Gg4f3] [%hint Entwickle mit Druck auf die weißen Springer.] }
-10. Nhg1 e4 { Dein e-Bauer greift d3 und den Sf3 an. [%cal Ge4f3,Ge4d3] [%hint Lass dein Zentrum nach vorne rollen.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du greifst ins Zentrum und befreist den Lf8. [%cal Ge5d4] [%hint Halte in der Mitte mit dem Königsbauern dagegen.] } 2. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. } 2... Nc6 { Der Springer deckt deinen angegriffenen Bauern. [%cal Gc6e5] [%hint Schütze den Bauern mit einer Figur.] } 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... Nf6 { Jetzt steht auch der weiße e-Bauer unter Druck. [%cal Gf6e4] [%hint Bring den zweiten Springer mit Angriff.] } ( 3... Bc5 ) 4. Bc4 { Weiß entwickelt den Läufer nach c4. Droht: Sg5. } 4... Nxe4 { Nach Sxe4 holst du dir mit ...d5 alles zurück. [%cal Gd7d5] [%hint Schlag zu, eine Bauerngabel folgt.] } ( 4... Bc5 ) 5. Bxf7+ { Noa-Gambit: Weiß lockt deinen König heraus. [%cal Rc3e4] } 5... Kxf7 { Der König schlägt, Weiß holt gleich den Se4 zurück. [%hint Nimm den Läufer, der Schach gibt.] } 6. Nxe4 { Weiß schlägt den Springer auf e4 und gewinnt Material. Droht: d4. } 6... d5 { Die Bauern besetzen die Mitte und jagen den Se4. [%cal Gd5e4] [%hint Vertreibe den Springer mit deinem Damenbauern.] } ( 6... Be7 $2 { Ohne ...d5 überlässt du Weiß mit d4 die Mitte. } ) 7. Neg5+ { Weiß zieht den Springer nach g5 und gibt Schach. } 7... Kg8 { Der König steht sicher, bald droht ...e4. [%cal Ge5e4] [%hint Zieh den König in die sichere Ecke.] } ( 7... Ke8 $2 { Auf e8 bleibt dein König in der Mitte, d4 öffnet sie. } ) 8. d3 { Weiß zieht den Bauern nach d3 und kontrolliert e4. Droht: c4. } 8... h6 { Du vertreibst den vorwitzigen Springer. [%cal Gh6g5] [%hint Verjage den Springer mit einem Randbauern.] } 9. Nh3 { Weiß zieht den Springer nach h3. Droht: d4. } 9... Bg4 { Der Läufer entwickelt sich und fesselt den Sf3. [%cal Gg4f3] [%hint Entwickle mit Druck auf die weißen Springer.] } 10. Nhg1 { Weiß zieht den Springer nach g1. Droht: h3. } 10... e4 { Dein e-Bauer greift d3 und den Sf3 an. [%cal Ge4f3,Ge4d3] [%hint Lass dein Zentrum nach vorne rollen.] } *

@@ -1,26 +1,4 @@
 [Event "Budapest Gambit: 4...Sc6 5.Sf3 Lb4+ 6.Sbd2"]
 [Result "*"]
 
-1. d4 { Du nimmst dir das Zentrum und machst den Lc1 frei. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
-1... Nf6
-2. c4 { Der zweite Bauer nimmt Schwarz das Feld d5. [%cal Gc4d5] [%hint Nimm mit dem c-Bauern Raum.] }
-2... e5
-3. dxe5 { Du nimmst den Bauern und greifst den Sf6 an. [%cal Ge5f6] [%hint Nimm das Geschenk an.] }
-( 3. d5? { Du lässt den Bauern liegen, und Schwarz steht nach ...Lb4+ bequem. } )
-( 3. Nc3? { Schwarz tauscht auf d4 und gewinnt mit ...Sc6 Zeit gegen deine Dame. } )
-3... Ng4
-4. Bf4 { Der Läufer deckt e5 und kommt vor e3 heraus. [%cal Gf4e5] [%hint Deck den Mehrbauern mit einer Figur.] }
-( 4. Nf3 )
-4... Nc6
-5. Nf3 { Noch eine Figur schützt e5. [%cal Gf3e5] [%hint Entwickle den Springer, der e5 schützt.] }
-5... Bb4+
-6. Nbd2 { So bekommst du keine Doppelbauern auf der c-Linie. [%cal Gd2f3] [%hint Blocke das Schach mit dem Damenspringer.] }
-( 6. Nc3 )
-6... Qe7
-7. e3 { Macht den Lf1 frei und stützt den Lf4. [%cal Ge3f4] [%hint Öffne ruhig den Weg für den Lf1.] }
-( 7. a3 { Auch gut, aber nach ...Sgxe5 nie axb4: ...Sd3 wäre matt. } )
-7... Ngxe5
-8. Nxe5 { Tausch die Springer, bevor Schwarz Druck macht. [%hint Nimm den Springer, der den Bauern holte.] }
-8... Nxe5
-9. Be2 { Der Läufer macht den Weg zur Rochade frei. [%cal Ge1g1] [%hint Bereite die Rochade vor.] }
-*
+1. d4 { Du nimmst dir das Zentrum und machst den Lc1 frei. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] } 1... Nf6 { Schwarz entwickelt den Springer nach f6. } 2. c4 { Der zweite Bauer nimmt Schwarz das Feld d5. [%cal Gc4d5] [%hint Nimm mit dem c-Bauern Raum.] } 2... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. Droht: exd4. } 3. dxe5 { Du nimmst den Bauern und greifst den Sf6 an. [%cal Ge5f6] [%hint Nimm das Geschenk an.] } ( 3. d5 $2 { Du lässt den Bauern liegen, und Schwarz steht nach ...Lb4+ bequem. } ) ( 3. Nc3 $2 { Schwarz tauscht auf d4 und gewinnt mit ...Sc6 Zeit gegen deine Dame. } ) 3... Ng4 { Schwarz zieht den Springer nach g4 und greift den Bauern e5 an. } 4. Bf4 { Der Läufer deckt e5 und kommt vor e3 heraus. [%cal Gf4e5] [%hint Deck den Mehrbauern mit einer Figur.] } ( 4. Nf3 ) 4... Nc6 { Schwarz entwickelt den Springer nach c6. Droht: Sgxe5. } 5. Nf3 { Noch eine Figur schützt e5. [%cal Gf3e5] [%hint Entwickle den Springer, der e5 schützt.] } 5... Bb4+ { Schwarz entwickelt den Läufer nach b4 und gibt Schach. } 6. Nbd2 { So bekommst du keine Doppelbauern auf der c-Linie. [%cal Gd2f3] [%hint Blocke das Schach mit dem Damenspringer.] } ( 6. Nc3 ) 6... Qe7 { Schwarz stellt die Dame nach e7. } 7. e3 { Macht den Lf1 frei und stützt den Lf4. [%cal Ge3f4] [%hint Öffne ruhig den Weg für den Lf1.] } ( 7. a3 { Auch gut, aber nach ...Sgxe5 nie axb4: ...Sd3 wäre matt. } ) 7... Ngxe5 { Schwarz schlägt den Bauern auf e5 und tauscht ab. } 8. Nxe5 { Tausch die Springer, bevor Schwarz Druck macht. [%hint Nimm den Springer, der den Bauern holte.] } 8... Nxe5 { Schwarz schlägt den Springer auf e5 und tauscht ab. } 9. Be2 { Der Läufer macht den Weg zur Rochade frei. [%cal Ge1g1] [%hint Bereite die Rochade vor.] } *

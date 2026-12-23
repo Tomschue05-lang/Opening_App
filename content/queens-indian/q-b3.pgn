@@ -1,15 +1,4 @@
 [Event "Queen's Indian Defense: 4.g3 Ba6 5.b3: Hauptlinie"]
 [Result "*"]
 
-1. d4 Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Bauer im Zentrum.] }
-2. c4 e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] }
-3. Nf3 b6 { Flügel-Läufer: Lb7 kontrolliert e4 und die lange Diagonale. [%cal Gc8b7,Gb7e4] [%hint Bereite den Läufer auf der langen Diagonale vor.] }
-4. g3 Ba6 { Der Läufer greift c4 an und lenkt vom Damenflügel ab. [%cal Gc8a6,Ga6c4] [%hint Greif c4 an und lenk den Läufer ab.] }
-5. b3 Bb4+ { Schach: Du zwingst Weiß zur Antwort. [%cal Gb4e1] [%hint Gib Schach, Weiß muss antworten.] }
-6. Bd2 Be7 { Der Läufer zieht zurück, bevor es Probleme gibt. [%hint Zieh den Läufer zurück, bevor Probleme kommen.] }
-7. Bg2 c6 { Der c-Bauer stützt d5. [%cal Gc7c6] [%hint Stütze d5 mit einem Bauern.] }
-8. Bc3 d5 { Zentrum besetzen. [%cal Gd7d5] [%hint Besetze das Zentrum.] }
-9. Ne5 Nfd7 { Der Springer geht zum Tausch. [%cal Gf6d7] [%hint Tausche den gegnerischen Springer.] }
-10. Nxd7 Nxd7 { Du hast die Figur schön getauscht. [%hint Schlag zurück und tausche weiter.] }
-11. Nd2 O-O { Rochiere. [%hint Bring den König in Sicherheit.] }
-*
+1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Bauer im Zentrum.] } 2. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. } 2... e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] } 3. Nf3 { Weiß entwickelt den Springer nach f3. } 3... b6 { Flügel-Läufer: Lb7 kontrolliert e4 und die lange Diagonale. [%cal Gc8b7,Gb7e4] [%hint Bereite den Läufer auf der langen Diagonale vor.] } 4. g3 { Weiß öffnet mit g3 das Feld für den Läufer (Fianchetto). } 4... Ba6 { Der Läufer greift c4 an und lenkt vom Damenflügel ab. [%cal Gc8a6,Ga6c4] [%hint Greif c4 an und lenk den Läufer ab.] } 5. b3 { Weiß öffnet mit b3 das Feld für den Läufer (Fianchetto). } 5... Bb4+ { Schach: Du zwingst Weiß zur Antwort. [%cal Gb4e1] [%hint Gib Schach, Weiß muss antworten.] } 6. Bd2 { Weiß entwickelt den Läufer nach d2 und greift den Läufer b4 an. Droht: Lxb4. } 6... Be7 { Der Läufer zieht zurück, bevor es Probleme gibt. [%hint Zieh den Läufer zurück, bevor Probleme kommen.] } 7. Bg2 { Weiß entwickelt den Läufer nach g2. } 7... c6 { Der c-Bauer stützt d5. [%cal Gc7c6] [%hint Stütze d5 mit einem Bauern.] } 8. Bc3 { Weiß zieht den Läufer nach c3. } 8... d5 { Zentrum besetzen. [%cal Gd7d5] [%hint Besetze das Zentrum.] } 9. Ne5 { Weiß zieht den Springer nach e5. } 9... Nfd7 { Der Springer geht zum Tausch. [%cal Gf6d7] [%hint Tausche den gegnerischen Springer.] } 10. Nxd7 { Weiß schlägt den Springer auf d7 und tauscht ab. Droht: Se5. } 10... Nxd7 { Du hast die Figur schön getauscht. [%hint Schlag zurück und tausche weiter.] } 11. Nd2 { Weiß entwickelt den Springer nach d2. } 11... O-O { Rochiere. [%hint Bring den König in Sicherheit.] } *

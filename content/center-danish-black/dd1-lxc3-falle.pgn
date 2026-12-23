@@ -1,17 +1,3 @@
-[Event "Center Game and Danish Gambit: 7.Sf3? Lxc3 (Falle)"]
 [Result "*"]
 
-1. e4 e5 { Du stellst einen Bauern ins Zentrum und öffnest den Lf8. [%cal Ge5d4,Ge5f4] [%hint Beantworte den Königsbauern symmetrisch.] }
-2. d4 exd4 { Du schlägst den Zentrumsbauern und fragst, wie Weiß zurückholt. [%csl Yd4] [%hint Nimm den angebotenen Bauern mit.] }
-3. Qxd4 Nc6 { Mit Tempo entwickeln: Die Dame muss weichen. [%cal Gc6d4] [%hint Greif die Dame mit einer Figur an.] }
-4. Qd1 { Die Dame geht heim und kostet Weiß Zeit. [%cal Rd1d7] }
-4... Nf6 { Die Dame ist zurück, du entwickelst mit Angriff. [%cal Gf6e4] [%hint Nutz die verlorene Zeit mit einem Springer.] }
-( 4... d6? { Zu zahm: Weiß entwickelt sich in Ruhe und holt auf. } )
-5. Nc3 Bb4 { Die Fesselung bedroht die Deckung von e4. [%cal Gb4c3] [%hint Binde den einzigen Verteidiger.] }
-( 5... d6? { Damit lässt du den Sc3 frei, und Weiß ordnet sich. } )
-6. Bd2 O-O { Erst den König sichern, dann den Sc3 schlagen. [%cal Gf8e8] [%hint Bring den König aus der Mitte.] }
-( 6... Bxc3 { Auch gut: Du tauschst sofort und rochierst danach. } )
-7. Nf3 { Grober Fehler: Nach dem Tausch auf c3 fällt e4. [%cal Gf6e4] }
-7... Bxc3 { Du schlägst den Verteidiger von e4. [%cal Gf6e4] [%hint Entferne die Stütze des Königsbauern.] }
-8. Bxc3 Nxe4 { Der Bauer fällt, und dein Springer bedroht den Lc3. [%cal Ge4c3] [%hint Hol dir den ungedeckten Bauern.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du stellst einen Bauern ins Zentrum und öffnest den Lf8. [%cal Ge5d4,Ge5f4] [%hint Beantworte den Königsbauern symmetrisch.] } 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und greift den Bauern e5 an. Droht: dxe5. } 2... exd4 { Du schlägst den Zentrumsbauern und fragst, wie Weiß zurückholt. [%csl Yd4] [%hint Nimm den angebotenen Bauern mit.] } 3. Qxd4 { Weiß schlägt den Bauern auf d4 und gewinnt Material. } 3... Nc6 { Mit Tempo entwickeln: Die Dame muss weichen. [%cal Gc6d4] [%hint Greif die Dame mit einer Figur an.] } 4. Qd1 { Die Dame geht heim und kostet Weiß Zeit. [%cal Rd1d7] } 4... Nf6 { Die Dame ist zurück, du entwickelst mit Angriff. [%cal Gf6e4] [%hint Nutz die verlorene Zeit mit einem Springer.] } ( 4... d6 $2 { Zu zahm: Weiß entwickelt sich in Ruhe und holt auf. } ) 5. Nc3 { Weiß entwickelt den Springer nach c3. } 5... Bb4 { Die Fesselung bedroht die Deckung von e4. [%cal Gb4c3] [%hint Binde den einzigen Verteidiger.] } ( 5... d6 $2 { Damit lässt du den Sc3 frei, und Weiß ordnet sich. } ) 6. Bd2 { Weiß entwickelt den Läufer nach d2. Droht: Sd5. } 6... O-O { Erst den König sichern, dann den Sc3 schlagen. [%cal Gf8e8] [%hint Bring den König aus der Mitte.] } ( 6... Bxc3 { Auch gut: Du tauschst sofort und rochierst danach. } ) 7. Nf3 { Grober Fehler: Nach dem Tausch auf c3 fällt e4. [%cal Gf6e4] } 7... Bxc3 { Du schlägst den Verteidiger von e4. [%cal Gf6e4] [%hint Entferne die Stütze des Königsbauern.] } 8. Bxc3 { Weiß schlägt den Läufer auf c3 und gewinnt Material. Droht: Ld3. } 8... Nxe4 { Der Bauer fällt, und dein Springer bedroht den Lc3. [%cal Ge4c3] [%hint Hol dir den ungedeckten Bauern.] } *

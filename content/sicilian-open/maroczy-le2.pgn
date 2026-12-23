@@ -1,24 +1,4 @@
 [Event "Open Sicilian: 5.c4: Maróczy-Bindung gegen den Fianchetto"]
 [Result "*"]
 
-1. e4 { Besetze das Zentrum und öffne Läufer und Dame. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] }
-1... c5
-2. Nf3 { Der Springer bereitet d4 vor. [%cal Gf3d4] [%hint Entwickle und bereite den Zentrumsvorstoß vor.] }
-2... Nc6
-3. d4 { Sprenge das Zentrum, bevor Schwarz sich einrichtet. [%cal Gd4c5] [%hint Öffne jetzt das Zentrum.] }
-3... cxd4
-4. Nxd4 { Der Springer steht zentral und drückt auf c6. [%cal Gd4c6] [%hint Schlag zurück mit dem Springer.] }
-4... g6 { Schwarz will den Läufer auf g7 aufstellen. [%cal Rf8g7] }
-5. c4 { Die Bauern auf c4 und e4 bremsen ...d5. [%cal Gc4d5,Ge4d5] [%hint Sperr Schwarz den Befreiungszug.] }
-( 5. Nc3 )
-5... Bg7
-6. Be3 { Dein Läufer schützt den Sd4 vor ...Lxd4. [%cal Ge3d4] [%hint Stütze den Springer im Zentrum.] }
-6... Nf6
-7. Nc3 { Deckt e4 und hält d5 unter Kontrolle. [%cal Gc3e4,Gc3d5] [%hint Entwickle mit Blick auf e4.] }
-7... O-O
-8. Be2 { Ruhige Entwicklung, der König kann gleich weg. [%cal Ge1g1] [%hint Bring den Läufer heraus.] }
-8... d6
-9. O-O { König sicher, der Turm kommt ins Spiel. [%hint Zeit für den König.] }
-9... Bd7
-10. Qd2 { Verbindet bald die Türme und stützt den Sd4. [%cal Gd2d4] [%hint Bring die Dame auf eine gute Reihe.] }
-*
+1. e4 { Besetze das Zentrum und öffne Läufer und Dame. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] } 1... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. } 2. Nf3 { Der Springer bereitet d4 vor. [%cal Gf3d4] [%hint Entwickle und bereite den Zentrumsvorstoß vor.] } 2... Nc6 { Schwarz entwickelt den Springer nach c6. } 3. d4 { Sprenge das Zentrum, bevor Schwarz sich einrichtet. [%cal Gd4c5] [%hint Öffne jetzt das Zentrum.] } 3... cxd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. Droht: Sf6. } 4. Nxd4 { Der Springer steht zentral und drückt auf c6. [%cal Gd4c6] [%hint Schlag zurück mit dem Springer.] } 4... g6 { Schwarz will den Läufer auf g7 aufstellen. [%cal Rf8g7] } 5. c4 { Die Bauern auf c4 und e4 bremsen ...d5. [%cal Gc4d5,Ge4d5] [%hint Sperr Schwarz den Befreiungszug.] } ( 5. Nc3 ) 5... Bg7 { Schwarz entwickelt den Läufer nach g7. Droht: Sxd4. } 6. Be3 { Dein Läufer schützt den Sd4 vor ...Lxd4. [%cal Ge3d4] [%hint Stütze den Springer im Zentrum.] } 6... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: Sxe4. } 7. Nc3 { Deckt e4 und hält d5 unter Kontrolle. [%cal Gc3e4,Gc3d5] [%hint Entwickle mit Blick auf e4.] } 7... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 8. Be2 { Ruhige Entwicklung, der König kann gleich weg. [%cal Ge1g1] [%hint Bring den Läufer heraus.] } 8... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. } 9. O-O { König sicher, der Turm kommt ins Spiel. [%hint Zeit für den König.] } 9... Bd7 { Schwarz entwickelt den Läufer nach d7. } 10. Qd2 { Verbindet bald die Türme und stützt den Sd4. [%cal Gd2d4] [%hint Bring die Dame auf eine gute Reihe.] } *

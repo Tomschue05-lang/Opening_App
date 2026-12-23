@@ -1,15 +1,4 @@
 [Event "Bishop's Opening: Keidansky-Gambit 3.d4 exd4 4.Sf3 Sxe4"]
 [Result "*"]
 
-1. e4 e5 { Du kämpfst um das Zentrum und öffnest den Lf8. [%cal Gf8c5] [%hint Antworte symmetrisch mit dem Königsbauern.] }
-2. Bc4 Nf6 { Du greifst e4 an, statt nur zu entwickeln. [%cal Gf6e4] [%hint Setz den weißen Bauern unter Druck.] }
-3. d4 { Weiß öffnet das Zentrum für schnelle Entwicklung. [%cal Rd4e5] }
-3... exd4 { Du nimmst den Bauern, Weiß muss ihn erst holen. [%cal Gd4c3] [%hint Schlag das Angebot in der Mitte.] }
-( 3... Nxe4? { Weiß nimmt e5 und vertreibt deinen Springer. } )
-( 3... d6? { Nach dem Damentausch auf d8 darfst du nicht mehr rochieren. } )
-4. Nf3 Nxe4 { Du holst e4 und schaust auf f2. [%cal Ge4f2] [%hint Greif den ungedeckten Bauern an.] }
-5. Qxd4 Nf6 { Der Springer weicht zurück und deckt d7. [%cal Gf6d7] [%hint Zieh den angegriffenen Springer zurück.] }
-6. Nc3 Be7 { Unauffällig, aber der Läufer macht die Rochade möglich. [%cal Ge8g8] [%hint Entwickle und bereite die Rochade vor.] }
-7. Bg5 c6 { Du nimmst Weiß die Felder b5 und d5. [%csl Yd5] [%hint Mach den Springer auf c3 nutzlos.] }
-8. O-O-O d5 { Mit Tempo auf den Lc4 öffnest du alles. [%cal Gd5c4] [%hint Stoß mit dem d-Bauern nach vorn.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du kämpfst um das Zentrum und öffnest den Lf8. [%cal Gf8c5] [%hint Antworte symmetrisch mit dem Königsbauern.] } 2. Bc4 { Weiß entwickelt den Läufer nach c4. } 2... Nf6 { Du greifst e4 an, statt nur zu entwickeln. [%cal Gf6e4] [%hint Setz den weißen Bauern unter Druck.] } 3. d4 { Weiß öffnet das Zentrum für schnelle Entwicklung. [%cal Rd4e5] } 3... exd4 { Du nimmst den Bauern, Weiß muss ihn erst holen. [%cal Gd4c3] [%hint Schlag das Angebot in der Mitte.] } ( 3... Nxe4 $2 { Weiß nimmt e5 und vertreibt deinen Springer. } ) ( 3... d6 $2 { Nach dem Damentausch auf d8 darfst du nicht mehr rochieren. } ) 4. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern d4 an. Droht: 0-0. } 4... Nxe4 { Du holst e4 und schaust auf f2. [%cal Ge4f2] [%hint Greif den ungedeckten Bauern an.] } 5. Qxd4 { Weiß schlägt den Bauern auf d4 und gewinnt Material. Droht: Dxe4+. } 5... Nf6 { Der Springer weicht zurück und deckt d7. [%cal Gf6d7] [%hint Zieh den angegriffenen Springer zurück.] } 6. Nc3 { Weiß entwickelt den Springer nach c3. Droht: Sg5. } 6... Be7 { Unauffällig, aber der Läufer macht die Rochade möglich. [%cal Ge8g8] [%hint Entwickle und bereite die Rochade vor.] } 7. Bg5 { Weiß entwickelt den Läufer nach g5. Droht: 0-0-0. } 7... c6 { Du nimmst Weiß die Felder b5 und d5. [%csl Yd5] [%hint Mach den Springer auf c3 nutzlos.] } 8. O-O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: Lxf6. } 8... d5 { Mit Tempo auf den Lc4 öffnest du alles. [%cal Gd5c4] [%hint Stoß mit dem d-Bauern nach vorn.] } *

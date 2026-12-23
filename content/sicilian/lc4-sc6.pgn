@@ -1,14 +1,4 @@
 [Event "Sicilian Defense: 2...Sc6 3.Lc4: ruhig mit ...e6 und ...d5"]
 [Result "*"]
 
-1. e4 c5 { Asymmetrisch: c5 kämpft um d4, ohne e5 festzulegen. [%cal Gc5d4] [%hint Der c-Bauer zwei Felder.] }
-2. Nf3 Nc6 { [%hint Entwickle den Damenspringer.] }
-3. Bc4 { Weiß setzt auf Druck gegen f7. [%cal Rc4f7] }
-3... e6 { Deine Bauern kontrollieren d5, der Lc4 stößt auf Granit. [%cal Ge6d5] [%hint Errichte eine Sperre gegen den Läufer.] }
-4. O-O Nf6 { Du entwickelst und greifst e4 an. [%cal Gf6e4] [%hint Aktiviere den Königsspringer mit Druck aufs Zentrum.] }
-( 4... d5 )
-5. d3 Be7 { Der Läufer bereitet die Rochade ruhig vor. [%cal Ge7g5] [%hint Entwickle den Königsläufer bescheiden.] }
-( 5... d5 )
-6. c3 d5 { Jetzt ist der richtige Moment für den Zentrumsstoß. [%cal Gd5c4,Gd5e4] [%hint Öffne die Mitte gegen den Läufer.] }
-7. Bb5 Bd7 { Der Läufer entfesselt den Sc6. [%cal Gd7c6] [%hint Befreie den gefesselten Springer.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... c5 { Asymmetrisch: c5 kämpft um d4, ohne e5 festzulegen. [%cal Gc5d4] [%hint Der c-Bauer zwei Felder.] } 2. Nf3 { Weiß entwickelt den Springer nach f3. } 2... Nc6 { Schwarz entwickelt den Springer nach c6. [%hint Entwickle den Damenspringer.] } 3. Bc4 { Weiß setzt auf Druck gegen f7. [%cal Rc4f7] } 3... e6 { Deine Bauern kontrollieren d5, der Lc4 stößt auf Granit. [%cal Ge6d5] [%hint Errichte eine Sperre gegen den Läufer.] } 4. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 4... Nf6 { Du entwickelst und greifst e4 an. [%cal Gf6e4] [%hint Aktiviere den Königsspringer mit Druck aufs Zentrum.] } ( 4... d5 ) 5. d3 { Weiß zieht den Bauern nach d3 und kontrolliert e4. } 5... Be7 { Der Läufer bereitet die Rochade ruhig vor. [%cal Ge7g5] [%hint Entwickle den Königsläufer bescheiden.] } ( 5... d5 ) 6. c3 { Weiß zieht den Bauern nach c3 und kontrolliert d4. } 6... d5 { Jetzt ist der richtige Moment für den Zentrumsstoß. [%cal Gd5c4,Gd5e4] [%hint Öffne die Mitte gegen den Läufer.] } 7. Bb5 { Weiß zieht den Läufer nach b5 und fesselt den Springer c6. } 7... Bd7 { Der Läufer entfesselt den Sc6. [%cal Gd7c6] [%hint Befreie den gefesselten Springer.] } *

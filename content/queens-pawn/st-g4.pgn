@@ -1,24 +1,3 @@
-[Event "Queen's Pawn Game: 5.g4? kostet einen Bauern"]
 [Result "*"]
 
-1. d4
-d5 { Nimm dir auch einen Platz in der Mitte und bewach e4. [%cal Gd5e4] [%hint Besetze die Mitte mit einem Bauern.] }
-2. Nf3
-c6 { Stützt d5 und öffnet der Dame den Weg nach b6. [%cal Gd8b6] [%hint Stütze das Zentrum mit einem kleinen Bauernzug.] }
-3. Bf4
-Bf5 { Der Läufer geht hinaus, bevor ...e6 ihn einsperrt. [%cal Gf5c2] [%hint Welche Figur käme nach ...e6 nicht mehr heraus?] }
-4. e3
-e6 { Der Läufer ist draußen, jetzt stützt du d5 sicher. [%hint Stütze d5 und öffne den Läufer f8.] }
-5. g4 { Ein Fehler: g4 ist nicht gedeckt. [%cal Gf5g4] }
-5... Bxg4 { Nimm: Der eigene Sf3 versperrt der Dame den Weg. [%cal Gg4f3] [%hint Prüfe, ob der Bauer wirklich gedeckt ist.] }
-6. Rg1
-Bh5 { Halte den Sf3 gefesselt: Dahinter steht die Dame. [%cal Gh5f3] [%hint Zieh den Läufer zurück, ohne die Diagonale aufzugeben.] }
-7. Rg5
-Bg6 { Der Läufer weicht aus und blickt weiter auf c2. [%cal Gg6c2] [%hint Rette den angegriffenen Läufer.] }
-8. h4
-Nf6 { Entwickelt den Springer und bewacht das Feld h5. [%cal Gf6h5] [%hint Entwickle eine Figur, die h5 bewacht.] }
-9. Ne5
-Nbd7 { Fordere den starken Springer e5 heraus. [%cal Gd7e5] [%hint Entwickle mit Angriff auf den Springer e5.] }
-10. h5
-Bf5 { Der Läufer bleibt gesund, du hast den Bauern mehr. [%hint Weich dem h-Bauern aus.] }
-*
+1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... d5 { Nimm dir auch einen Platz in der Mitte und bewach e4. [%cal Gd5e4] [%hint Besetze die Mitte mit einem Bauern.] } 2. Nf3 { Weiß entwickelt den Springer nach f3. } 2... c6 { Stützt d5 und öffnet der Dame den Weg nach b6. [%cal Gd8b6] [%hint Stütze das Zentrum mit einem kleinen Bauernzug.] } 3. Bf4 { Weiß entwickelt den Läufer nach f4. } 3... Bf5 { Der Läufer geht hinaus, bevor ...e6 ihn einsperrt. [%cal Gf5c2] [%hint Welche Figur käme nach ...e6 nicht mehr heraus?] } 4. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. } 4... e6 { Der Läufer ist draußen, jetzt stützt du d5 sicher. [%hint Stütze d5 und öffne den Läufer f8.] } 5. g4 { Ein Fehler: g4 ist nicht gedeckt. [%cal Gf5g4] } 5... Bxg4 { Nimm: Der eigene Sf3 versperrt der Dame den Weg. [%cal Gg4f3] [%hint Prüfe, ob der Bauer wirklich gedeckt ist.] } 6. Rg1 { Weiß stellt den Turm nach g1 und greift den Läufer g4 an. Droht: Txg4. } 6... Bh5 { Halte den Sf3 gefesselt: Dahinter steht die Dame. [%cal Gh5f3] [%hint Zieh den Läufer zurück, ohne die Diagonale aufzugeben.] } 7. Rg5 { Weiß stellt den Turm nach g5 und greift den Läufer h5 an. Droht: Txh5. } 7... Bg6 { Der Läufer weicht aus und blickt weiter auf c2. [%cal Gg6c2] [%hint Rette den angegriffenen Läufer.] } 8. h4 { Weiß zieht den Bauern nach h4. Droht: h5. } 8... Nf6 { Entwickelt den Springer und bewacht das Feld h5. [%cal Gf6h5] [%hint Entwickle eine Figur, die h5 bewacht.] } 9. Ne5 { Weiß zieht den Springer nach e5. } 9... Nbd7 { Fordere den starken Springer e5 heraus. [%cal Gd7e5] [%hint Entwickle mit Angriff auf den Springer e5.] } 10. h5 { Weiß zieht den Bauern nach h5 und greift den Läufer g6 an. Droht: hxg6. } 10... Bf5 { Der Läufer bleibt gesund, du hast den Bauern mehr. [%hint Weich dem h-Bauern aus.] } *

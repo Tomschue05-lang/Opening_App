@@ -1,19 +1,4 @@
 [Event "Scotch Game: Göring-Gambit angenommen: 5.Sxc3 Lb4 6.Ld3"]
 [Result "*"]
 
-1. e4 { [%hint Besetze das Zentrum mit einem Bauern.] }
-1... e5
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer zum Zentrum.] }
-2... Nc6
-3. d4 { Die Schottische Partie: Du öffnest sofort das Zentrum. [%cal Gd4e5] [%hint Stoß mit dem d-Bauern ins Zentrum.] }
-3... exd4
-4. c3 { Das Göring-Gambit: Du opferst den Bauern für Entwicklungsvorsprung. [%cal Gc3d4] [%hint Gib einen Bauern für schnelle Entwicklung.] }
-4... dxc3 { Schwarz nimmt den Bauern und greift b2 an. [%cal Rc3b2] }
-5. Nxc3 { Du entwickelst und holst den Bauern auf c3 zurück. [%cal Gc3d5] [%hint Nimm mit einer Figur zurück.] }
-( 5. Bc4 )
-5... Bb4
-6. Bd3 { Deckt e4 und macht die Rochade frei. [%cal Gd3e4] [%hint Schütze das Zentrum und entwickle dich.] }
-( 6. Bc4 )
-6... Nge7
-7. O-O { Dein König ist sicher, der Turm kommt ins Spiel. [%cal Gf1e1] [%hint Bring den König in Sicherheit.] }
-*
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. [%hint Besetze das Zentrum mit einem Bauern.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer zum Zentrum.] } 2... Nc6 { Schwarz entwickelt den Springer nach c6. } 3. d4 { Die Schottische Partie: Du öffnest sofort das Zentrum. [%cal Gd4e5] [%hint Stoß mit dem d-Bauern ins Zentrum.] } 3... exd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. Droht: Sf6. } 4. c3 { Das Göring-Gambit: Du opferst den Bauern für Entwicklungsvorsprung. [%cal Gc3d4] [%hint Gib einen Bauern für schnelle Entwicklung.] } 4... dxc3 { Schwarz nimmt den Bauern und greift b2 an. [%cal Rc3b2] } 5. Nxc3 { Du entwickelst und holst den Bauern auf c3 zurück. [%cal Gc3d5] [%hint Nimm mit einer Figur zurück.] } ( 5. Bc4 ) 5... Bb4 { Schwarz entwickelt den Läufer nach b4 und fesselt den Springer c3. } 6. Bd3 { Deckt e4 und macht die Rochade frei. [%cal Gd3e4] [%hint Schütze das Zentrum und entwickle dich.] } ( 6. Bc4 ) 6... Nge7 { Schwarz entwickelt den Springer nach e7. } 7. O-O { Dein König ist sicher, der Turm kommt ins Spiel. [%cal Gf1e1] [%hint Bring den König in Sicherheit.] } *

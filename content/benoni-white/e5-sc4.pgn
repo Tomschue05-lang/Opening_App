@@ -1,20 +1,4 @@
 [Event "Benoni Defense and Benko Gambit: 4...Sf6 mit 6.Sd2 und 8.Sc4"]
 [Result "*"]
 
-1. d4 { Du besetzt das Zentrum und öffnest den Lc1. [%cal Gd4c5] [%hint Eröffne mit dem Damenbauern.] }
-1... c5
-2. d5 { Der Bauer rückt vor und nimmt c6 und e6. [%cal Gd5c6,Gd5e6] [%hint Weich dem Tausch aus und gewinne Raum.] }
-2... e5 { Schwarz riegelt die Mitte ab. [%cal Re5d4] }
-3. e4 { Du lässt den Keil stehen und stärkst ihn. [%cal Ge4d5] [%hint Halte die Mitte geschlossen und baue nach.] }
-( 3. dxe6? { Du gibst den Keil auf, Schwarz entwickelt sich frei. } )
-3... d6
-4. Nc3 { Der Springer stützt e4 und d5. [%cal Gc3e4,Gc3d5] [%hint Entwickle den Damenspringer hinter dein Zentrum.] }
-4... Nf6 { Der Springer greift e4 und d5 an. [%cal Rf6e4,Rf6d5] }
-5. Nf3 { Der Springer greift e5 an. [%cal Gf3e5] [%hint Setz den Bauern in der Mitte unter Druck.] }
-5... Be7
-6. Nd2 { Der Springer deckt e4 und will nach c4. [%cal Gd2c4] [%hint Leite den Königsspringer zu einem besseren Feld.] }
-6... O-O
-7. a4 { Verhindert ...b5 und sichert dir das Feld c4. [%cal Ga4b5] [%hint Halte den schwarzen b-Bauern fest.] }
-7... Na6
-8. Nc4 { Der Springer drückt auf e5 und d6. [%cal Gc4e5,Gc4d6] [%hint Stell den Springer auf sein Traumfeld.] }
-*
+1. d4 { Du besetzt das Zentrum und öffnest den Lc1. [%cal Gd4c5] [%hint Eröffne mit dem Damenbauern.] } 1... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. Droht: cxd4. } 2. d5 { Der Bauer rückt vor und nimmt c6 und e6. [%cal Gd5c6,Gd5e6] [%hint Weich dem Tausch aus und gewinne Raum.] } 2... e5 { Schwarz riegelt die Mitte ab. [%cal Re5d4] } 3. e4 { Du lässt den Keil stehen und stärkst ihn. [%cal Ge4d5] [%hint Halte die Mitte geschlossen und baue nach.] } ( 3. dxe6 $2 { Du gibst den Keil auf, Schwarz entwickelt sich frei. } ) 3... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. } 4. Nc3 { Der Springer stützt e4 und d5. [%cal Gc3e4,Gc3d5] [%hint Entwickle den Damenspringer hinter dein Zentrum.] } 4... Nf6 { Der Springer greift e4 und d5 an. [%cal Rf6e4,Rf6d5] } 5. Nf3 { Der Springer greift e5 an. [%cal Gf3e5] [%hint Setz den Bauern in der Mitte unter Druck.] } 5... Be7 { Schwarz entwickelt den Läufer nach e7. } 6. Nd2 { Der Springer deckt e4 und will nach c4. [%cal Gd2c4] [%hint Leite den Königsspringer zu einem besseren Feld.] } 6... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 7. a4 { Verhindert ...b5 und sichert dir das Feld c4. [%cal Ga4b5] [%hint Halte den schwarzen b-Bauern fest.] } 7... Na6 { Schwarz entwickelt den Springer nach a6. } 8. Nc4 { Der Springer drückt auf e5 und d6. [%cal Gc4e5,Gc4d6] [%hint Stell den Springer auf sein Traumfeld.] } *

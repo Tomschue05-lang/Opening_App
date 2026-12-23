@@ -1,24 +1,4 @@
 [Event "Queen's Pawn Game: London mit c3: der Hebel ...e5"]
 [Result "*"]
 
-1. d4
-d5 { Nimm dir auch einen Platz in der Mitte und bewach e4. [%cal Gd5e4] [%hint Besetze die Mitte mit einem Bauern.] }
-2. Bf4
-c6 { Stützt d5 und öffnet der Dame den Weg nach b6. [%cal Gd8b6] [%hint Stütze das Zentrum mit einem kleinen Bauernzug.] }
-3. e3
-Bf5 { Der Läufer geht hinaus, bevor ...e6 ihn einsperrt. [%cal Gf5c2] [%hint Welche Figur käme nach ...e6 nicht mehr heraus?] }
-4. Nf3
-e6 { Der Läufer ist draußen, jetzt stützt du d5 sicher. [%hint Stütze d5 und öffne den Läufer f8.] }
-5. c3
-Nf6 { Der Springer bewacht e4 und macht die Rochade bereit. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
-6. Nbd2
-Bd6 { Bewacht e5. Tauscht Weiß auf d6, steht deine Dame dort gut. [%cal Gd6f4] [%hint Bring den Königsläufer dorthin, wo er e5 kontrolliert.] }
-7. Bg3
-O-O { Der König ist sicher, der Turm kommt ins Spiel. [%hint Bring den König in Sicherheit.] }
-8. Be2
-Qe7 { Die Dame deckt den Ld6, sonst hängt er nach ...Sbd7. [%cal Ge7d6] [%hint Sichere zuerst deinen Läufer d6, bevor du ihm den Weg verstellst.] }
-9. O-O
-Nbd7 { Jetzt kommt der Springer und unterstützt den Vorstoß nach e5. [%cal Gd7e5] [%hint Entwickle den letzten Springer hinter die Bauern.] }
-10. Re1
-e5 { Der Hebel: Dein Zentrum geht vor, die Stellung öffnet sich. [%cal Ge5d4] [%hint Jetzt ist der befreiende Bauernzug reif.] }
-*
+1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... d5 { Nimm dir auch einen Platz in der Mitte und bewach e4. [%cal Gd5e4] [%hint Besetze die Mitte mit einem Bauern.] } 2. Bf4 { Weiß entwickelt den Läufer nach f4. } 2... c6 { Stützt d5 und öffnet der Dame den Weg nach b6. [%cal Gd8b6] [%hint Stütze das Zentrum mit einem kleinen Bauernzug.] } 3. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. } 3... Bf5 { Der Läufer geht hinaus, bevor ...e6 ihn einsperrt. [%cal Gf5c2] [%hint Welche Figur käme nach ...e6 nicht mehr heraus?] } 4. Nf3 { Weiß entwickelt den Springer nach f3. } 4... e6 { Der Läufer ist draußen, jetzt stützt du d5 sicher. [%hint Stütze d5 und öffne den Läufer f8.] } 5. c3 { Weiß zieht den Bauern nach c3 und kontrolliert d4. } 5... Nf6 { Der Springer bewacht e4 und macht die Rochade bereit. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] } 6. Nbd2 { Weiß entwickelt den Springer nach d2. } 6... Bd6 { Bewacht e5. Tauscht Weiß auf d6, steht deine Dame dort gut. [%cal Gd6f4] [%hint Bring den Königsläufer dorthin, wo er e5 kontrolliert.] } 7. Bg3 { Weiß zieht den Läufer nach g3. } 7... O-O { Der König ist sicher, der Turm kommt ins Spiel. [%hint Bring den König in Sicherheit.] } 8. Be2 { Weiß entwickelt den Läufer nach e2. } 8... Qe7 { Die Dame deckt den Ld6, sonst hängt er nach ...Sbd7. [%cal Ge7d6] [%hint Sichere zuerst deinen Läufer d6, bevor du ihm den Weg verstellst.] } 9. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 9... Nbd7 { Jetzt kommt der Springer und unterstützt den Vorstoß nach e5. [%cal Gd7e5] [%hint Entwickle den letzten Springer hinter die Bauern.] } 10. Re1 { Weiß stellt den Turm nach e1. } 10... e5 { Der Hebel: Dein Zentrum geht vor, die Stellung öffnet sich. [%cal Ge5d4] [%hint Jetzt ist der befreiende Bauernzug reif.] } *
