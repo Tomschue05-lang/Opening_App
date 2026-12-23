@@ -36,3 +36,16 @@ text: Läufer a6 gegen f1, später Druck auf b2 und a2.
 ## Risiken
 - Spiele nicht überstürzt ...c4 oder ...e5.
 - Wenn Weiß den Läufer a6 tauscht und rochiert, wird Druck schwächer.
+
+## Fallen und Strafen
+- **7...Sxe4?? (Zaitsev)**: Nach 8.De2 Sf6?? ist 9.Sd6 matt. Spiel zuerst **...d6**.
+- **4.Lg5**: 4...Se4! 5.Lf4 Da5+ 6.Sd2 g5 jagt den Läufer mit Tempo.
+- **4.Sc3**: 4...b4! schickt den Springer zurück nach b1.
+- **4.a3**: 4...e6! hebelt sofort gegen d5.
+
+## Vorteile und Nachteile
+- **Pro**: gleicher Aufbau gegen fast alles (...g6, ...Lg7, ...d6, ...Tb8), Druck auch im Endspiel.
+- **Contra**: ein Bauer weniger; wer passiv spielt, verliert langsam.
+
+## Praxis statt Engine
+Die Engine gibt Weiß oft +0,5. Auf 500–1800 Elo zählt der einfache Plan: Türme auf a- und b-Linie, Läufer g7, Dame nach a5 oder b6.

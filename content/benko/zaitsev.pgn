@@ -1,12 +1,18 @@
-[Event "Benko Gambit: 5.Sc3: Zaitsev-System"]
-[Result "*"]
-
-1. d4 Nf6 { Du antwortest auf 1.d4 mit dem Springer. [%hint Der Königsspringer kommt ins Spiel.] }
-2. c4 c5 { Der c-Bauer greift d4 an. [%hint Greif den d-Bauern im Zentrum an.] }
-3. d5 b5 { Das Benko-Gambit (deutsch Wolga-Gambit): ein Bauer für Druck auf den Damenflügel. [%cal Gb5c4] [%hint Greif mit dem b-Bauern das Zentrum an.] }
-4. cxb5 a6 { Du öffnest die a-Linie. [%hint Greif am Flügel mit einem Bauern an.] }
-5. Nc3 axb5 { Du holst den Bauern zurück. [%hint Tausche Bauern und öffne die a-Linie.] }
-6. e4 b4 { Der Bauer jagt den Springer c3. [%cal Gb5b4] [%hint Der Bauer greift den Springer an.] }
-7. Nb5 d6 { Der d-Bauer deckt c7 und öffnet den Läufer. [%hint Stütze das Zentrum solide.] }
-8. Bf4 g5 { Ein Gegenangriff: ...g5 greift den Läufer an. [%cal Gg7g5] [%hint Der Bauer greift den Läufer an.] }
-9. Bxg5 Nxe4 { Du holst den Bauern e4. [%cal Gf6e4] [%hint Schlag den ungedeckten Bauern.] } *
+1. d4 { Weiß besetzt das Zentrum. Droht: e4 mit zwei Bauern in der Mitte. }
+1... Nf6 { Du verhinderst e4. Der Springer kontrolliert die Mitte. [%hint Entwickle den Königsspringer.] }
+2. c4 { Weiß will mehr Raum. Droht: Sc3 und dann e4. }
+2... c5 { Du greifst d4 sofort an. Droht: cxd4. [%hint Greif d4 mit dem c-Bauern an.] }
+3. d5 { Weiß schiebt vorbei und nimmt Raum. Droht: Sc3 und e4. }
+3... b5 { Das Benko-Gambit (deutsch Wolga-Gambit): ein Bauer für offene Linien. Droht: bxc4. [%cal Gb5c4] [%hint Greif c4 mit dem b-Bauern an.] }
+4. cxb5 { Weiß nimmt das Angebot an. Droht: den Mehrbauern mit a4 festzuhalten. }
+4... a6 { Der zweite Angriff auf b5. Droht: axb5 und offene a-Linie. [%hint Greif b5 mit dem a-Bauern an.] }
+5. Nc3 { Weiß lehnt den Bauern ab und will im Zentrum angreifen. Droht: e4. }
+5... axb5 { Du holst den Bauern und öffnest die a-Linie. [%hint Schlag auf b5.] }
+6. e4 { Weiß schiebt sofort vor. Droht: Lxb5. }
+6... b4 { Der Bauer jagt den Sc3. Droht: bxc3. [%cal Gb5b4] [%hint Jage den Springer.] }
+7. Nb5 { Der Springer droht Sc7+ und zielt auf d6. Droht: e5. }
+7... d6 { Deckt c7 und stoppt e5. Achtung: 7...Sxe4 verliert sofort, weil nach De2 das Matt Sd6 droht. [%hint Deck c7 und das Feld d6.] } ( 7... Nxe4?? { Verliert: Nach 8.De2 Sf6?? ist 9.Sd6 matt. Spiel zuerst ...d6. [%cal Rd1e2,Rb5d6] } )
+8. Bf4 { Weiß greift c7 und d6 an. Droht: Sxd6+. }
+8... g5 { Gegenschlag: Der Läufer muss weg, du befreist e4. [%cal Gg7g5] [%hint Greif den Läufer an.] }
+9. Bxg5 { Weiß nimmt. Droht: Lxf6 mit Doppelbauer. }
+9... Nxe4 { Du holst den Bauern und greifst g5 an. [%cal Gf6e4] [%hint Schlag den Bauern e4.] } *

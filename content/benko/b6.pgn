@@ -1,12 +1,18 @@
-[Event "Benko Gambit: 5.b6: Bauer zurück"]
-[Result "*"]
-
-1. d4 Nf6 { Du antwortest auf 1.d4 mit dem Springer. [%hint Der Königsspringer kommt ins Spiel.] }
-2. c4 c5 { Der c-Bauer greift d4 an. [%hint Greif den d-Bauern im Zentrum an.] }
-3. d5 b5 { Das Benko-Gambit (deutsch Wolga-Gambit): ein Bauer für Druck auf den Damenflügel. [%cal Gb5c4] [%hint Greif mit dem b-Bauern das Zentrum an.] }
-4. cxb5 a6 { Du öffnest die a-Linie. [%hint Greif am Flügel mit einem Bauern an.] }
-5. b6 d6 { Der d-Bauer öffnet den Läufer c8 und deckt c5. [%hint Öffne den Läufer und stütze das Zentrum.] }
-6. Nc3 Nbd7 { Der Springer greift b6 an. [%cal Gd7b6] [%hint Entwickle den Damenspringer aktiv.] }
-7. e4 g6 { Fianchetto. [%hint Mach den Läufer für die lange Diagonale frei.] }
-8. Nf3 Bg7 { Der Läufer drückt auf die lange Diagonale. [%hint Der Läufer nimmt die lange Diagonale.] }
-9. Be2 O-O { Rochade. [%hint Sichere den König und aktiviere den Turm.] } *
+1. d4 { Weiß besetzt das Zentrum. Droht: e4 mit zwei Bauern in der Mitte. }
+1... Nf6 { Du verhinderst e4. Der Springer kontrolliert die Mitte. [%hint Entwickle den Königsspringer.] }
+2. c4 { Weiß will mehr Raum. Droht: Sc3 und dann e4. }
+2... c5 { Du greifst d4 sofort an. Droht: cxd4. [%hint Greif d4 mit dem c-Bauern an.] }
+3. d5 { Weiß schiebt vorbei und nimmt Raum. Droht: Sc3 und e4. }
+3... b5 { Das Benko-Gambit (deutsch Wolga-Gambit): ein Bauer für offene Linien. Droht: bxc4. [%cal Gb5c4] [%hint Greif c4 mit dem b-Bauern an.] }
+4. cxb5 { Weiß nimmt das Angebot an. Droht: den Mehrbauern mit a4 festzuhalten. }
+4... a6 { Der zweite Angriff auf b5. Droht: axb5 und offene a-Linie. [%hint Greif b5 mit dem a-Bauern an.] }
+5. b6 { Weiß gibt den Mehrbauern sofort zurück, um dein Spiel zu bremsen. }
+5... d6 { Zuerst deckst du c5, dann holst du b6 mit dem Springer. [%hint Öffne den Läufer c8.] }
+6. Nc3 { Droht: e4. }
+6... Nbd7 { Droht: Sxb6 holt den Bauern zurück. [%cal Gd7b6] [%hint Greif b6 an.] }
+7. e4 { Weiß nimmt das Zentrum, b6 lässt er. }
+7... g6 { Du planst ...Lg7. [%hint Fianchetto.] }
+8. Nf3 { Droht: e5. }
+8... Bg7 { Der Läufer drückt auf d4 und c3. [%hint Entwickle den Läufer.] }
+9. Be2 { Weiß will rochieren. }
+9... O-O { Als Nächstes ...Sxb6 oder ...Qxb6 und Druck auf b2. [%hint Rochiere.] } *

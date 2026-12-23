@@ -9,7 +9,7 @@ Ablauf je Opening: 1. jeder Halbzug mit Idee und Drohung, 2. häufige Amateurfeh
 | 1 | Albin Countergambit (`albin`) | Schwarz | 10 → 15 | 1 | fertig (Engine-geprüft; Review ohne zweiten Agenten, weil der Speicher knapp war) |
 | 2 | Alekhine's Defense (`alekhine`) | Schwarz | 7 → 12 | 1 | fertig (Engine-geprüft; Review ohne zweiten Agenten) |
 | 3 | Caro-Kann Defense: Alien Gambit (`alien-gambit`) | Weiß | 10 → 14 | 1 | fertig (Engine-geprüft; Review ohne zweiten Agenten) |
-| 4 | Benko Gambit (`benko`) | Schwarz | 11 | 0 | offen |
+| 4 | Benko Gambit (`benko`) | Schwarz | 11 → 14 | 1 | fertig (Engine-geprüft) |
 | 5 | Modern Benoni (`benoni`) | Schwarz | 8 | 0 | offen |
 | 6 | Bird's Opening (`bird`) | Weiß | 8 | 0 | offen |
 | 7 | Bishop's Opening (`bishops-opening`) | Weiß | 22 | 0 | offen |

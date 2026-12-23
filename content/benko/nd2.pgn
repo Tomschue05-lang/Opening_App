@@ -1,11 +1,16 @@
-[Event "Benko Gambit: 4.Sd2 bxc4"]
-[Result "*"]
-
-1. d4 Nf6 { Du antwortest auf 1.d4 mit dem Springer. [%hint Der Königsspringer kommt ins Spiel.] }
-2. c4 c5 { Der c-Bauer greift d4 an. [%hint Greif den d-Bauern im Zentrum an.] }
-3. d5 b5 { Das Benko-Gambit (deutsch Wolga-Gambit): ein Bauer für Druck auf den Damenflügel. [%cal Gb5c4] [%hint Greif mit dem b-Bauern das Zentrum an.] }
-4. Nd2 bxc4 { Du nimmst den Bauern c4. [%hint Schlag mit dem b-Bauern, öffne die Linie.] }
-5. e4 c3 { Der Bauer c3 öffnet Linien. [%cal Gc4c3] [%hint Der Bauer greift den Springer an.] }
-6. bxc3 g6 { Fianchetto. [%hint Schaff dem Läufer die lange Diagonale.] }
-7. c4 d6 { Der d-Bauer öffnet den Läufer. [%hint Stütze das Zentrum solide.] }
-8. Bb2 Bg7 { Der Läufer drückt auf die lange Diagonale. [%hint Der Läufer nimmt die lange Diagonale.] } *
+1. d4 { Weiß besetzt das Zentrum. Droht: e4 mit zwei Bauern in der Mitte. }
+1... Nf6 { Du verhinderst e4. Der Springer kontrolliert die Mitte. [%hint Entwickle den Königsspringer.] }
+2. c4 { Weiß will mehr Raum. Droht: Sc3 und dann e4. }
+2... c5 { Du greifst d4 sofort an. Droht: cxd4. [%hint Greif d4 mit dem c-Bauern an.] }
+3. d5 { Weiß schiebt vorbei und nimmt Raum. Droht: Sc3 und e4. }
+3... b5 { Das Benko-Gambit (deutsch Wolga-Gambit): ein Bauer für offene Linien. Droht: bxc4. [%cal Gb5c4] [%hint Greif c4 mit dem b-Bauern an.] }
+4. Nd2 { Weiß deckt c4 und will e4. Droht: cxb5 oder e4. }
+4... bxc4 { Du nimmst, bevor Weiß bereit ist. [%hint Schlag auf c4.] }
+5. e4 { Weiß will mit Lxc4 weiterspielen. }
+5... c3 { Der Bauer stört den Aufbau. Droht: cxd2+. [%cal Gc4c3] [%hint Schieb den c-Bauern.] }
+6. bxc3 { Weiß nimmt. Nun ist die b-Linie offen. }
+6... g6 { Fianchetto. [%hint Bereite ...Lg7 vor.] }
+7. c4 { Weiß stützt d5. }
+7... d6 { Deckt c5 und e5. [%hint Stütze das Zentrum.] }
+8. Bb2 { Weiß fianchettiert, Gegengewicht zu deinem Läufer. }
+8... Bg7 { Kampf der Läufer auf der langen Diagonale. [%hint Entwickle.] } *

@@ -1,12 +1,18 @@
-[Event "Benko Gambit: 5.e3: Modernes System"]
-[Result "*"]
-
-1. d4 Nf6 { Du antwortest auf 1.d4 mit dem Springer. [%hint Der Königsspringer kommt ins Spiel.] }
-2. c4 c5 { Der c-Bauer greift d4 an. [%hint Greif den d-Bauern im Zentrum an.] }
-3. d5 b5 { Das Benko-Gambit (deutsch Wolga-Gambit): ein Bauer für Druck auf den Damenflügel. [%cal Gb5c4] [%hint Greif mit dem b-Bauern das Zentrum an.] }
-4. cxb5 a6 { Du öffnest die a-Linie. [%hint Greif am Flügel mit einem Bauern an.] }
-5. e3 g6 { Fianchetto. [%hint Bereite das Fianchetto vor.] }
-6. Nc3 Bg7 { Der Läufer drückt auf d4 und b2. [%hint Das Fianchetto vollendet den Aufbau.] }
-7. a4 O-O { Rochade. [%hint Sichere den König und aktiviere den Turm.] }
-8. Nf3 Bb7 { Der Läufer zielt auf d5. [%cal Gc8b7] [%hint Der Läufer nimmt die lange Diagonale.] }
-9. Ra3 e6 { Der Bauernhebel öffnet das Spiel. [%cal Ge7e6] [%hint Greif mit dem e-Bauern das Zentrum an.] } *
+1. d4 { Weiß besetzt das Zentrum. Droht: e4 mit zwei Bauern in der Mitte. }
+1... Nf6 { Du verhinderst e4. Der Springer kontrolliert die Mitte. [%hint Entwickle den Königsspringer.] }
+2. c4 { Weiß will mehr Raum. Droht: Sc3 und dann e4. }
+2... c5 { Du greifst d4 sofort an. Droht: cxd4. [%hint Greif d4 mit dem c-Bauern an.] }
+3. d5 { Weiß schiebt vorbei und nimmt Raum. Droht: Sc3 und e4. }
+3... b5 { Das Benko-Gambit (deutsch Wolga-Gambit): ein Bauer für offene Linien. Droht: bxc4. [%cal Gb5c4] [%hint Greif c4 mit dem b-Bauern an.] }
+4. cxb5 { Weiß nimmt das Angebot an. Droht: den Mehrbauern mit a4 festzuhalten. }
+4... a6 { Der zweite Angriff auf b5. Droht: axb5 und offene a-Linie. [%hint Greif b5 mit dem a-Bauern an.] }
+5. e3 { Weiß baut solide auf. Droht: Lxb5 nach ...axb5 bzw. a4 zum Festhalten. }
+5... g6 { Du gibst dem Läufer die lange Diagonale. [%hint Bereite das Fianchetto vor.] }
+6. Nc3 { Droht: e4. }
+6... Bg7 { Der Läufer drückt auf c3. [%hint Entwickle.] }
+7. a4 { Weiß hält b5 fest. }
+7... O-O { Erst rochieren, dann angreifen. [%hint Rochiere.] }
+8. Nf3 { Weiß entwickelt. }
+8... Bb7 { Der Läufer drückt auf d5. Droht: ...e6. [%cal Gc8b7] [%hint Ziele auf d5.] }
+9. Ra3 { Weiß bringt den Turm, um b3 und a-Linie zu nutzen. }
+9... e6 { Du hebelst das Zentrum auf. Droht: ...exd5 mit offener e-Linie. [%cal Ge7e6] [%hint Greif d5 an.] } *

@@ -1,12 +1,18 @@
-[Event "Benko Gambit: 5.f3: Dlugy-Variante"]
-[Result "*"]
-
-1. d4 Nf6 { Du antwortest auf 1.d4 mit dem Springer. [%hint Der Königsspringer kommt ins Spiel.] }
-2. c4 c5 { Der c-Bauer greift d4 an. [%hint Greif den d-Bauern im Zentrum an.] }
-3. d5 b5 { Das Benko-Gambit (deutsch Wolga-Gambit): ein Bauer für Druck auf den Damenflügel. [%cal Gb5c4] [%hint Greif mit dem b-Bauern das Zentrum an.] }
-4. cxb5 a6 { Du öffnest die a-Linie. [%hint Greif am Flügel mit einem Bauern an.] }
-5. f3 axb5 { Du holst den Bauern zurück. [%hint Tausche Bauern und öffne die a-Linie.] }
-6. e4 Qa5+ { Schach: der Läufer muss sich einstellen. [%cal Gd8a5] [%hint Schach mit der Dame gewinnt Zeit.] }
-7. Bd2 b4 { Der Bauer gewinnt Raum und stört die Entwicklung. [%cal Gb5b4] [%hint Mach den Läufer für die lange Diagonale frei.] }
-8. Na3 d6 { Der d-Bauer öffnet den Läufer. [%hint Öffne den Läufer und stütze das Zentrum.] }
-9. Nc4 Qd8 { Die Dame geht zurück. [%hint Weich mit der Dame aus.] } *
+1. d4 { Weiß besetzt das Zentrum. Droht: e4 mit zwei Bauern in der Mitte. }
+1... Nf6 { Du verhinderst e4. Der Springer kontrolliert die Mitte. [%hint Entwickle den Königsspringer.] }
+2. c4 { Weiß will mehr Raum. Droht: Sc3 und dann e4. }
+2... c5 { Du greifst d4 sofort an. Droht: cxd4. [%hint Greif d4 mit dem c-Bauern an.] }
+3. d5 { Weiß schiebt vorbei und nimmt Raum. Droht: Sc3 und e4. }
+3... b5 { Das Benko-Gambit (deutsch Wolga-Gambit): ein Bauer für offene Linien. Droht: bxc4. [%cal Gb5c4] [%hint Greif c4 mit dem b-Bauern an.] }
+4. cxb5 { Weiß nimmt das Angebot an. Droht: den Mehrbauern mit a4 festzuhalten. }
+4... a6 { Der zweite Angriff auf b5. Droht: axb5 und offene a-Linie. [%hint Greif b5 mit dem a-Bauern an.] }
+5. f3 { Weiß stützt e4. Droht: e4 mit breitem Zentrum. }
+5... axb5 { Du holst den Bauern zurück, bevor Weiß fertig ist. [%hint Schlag auf b5.] }
+6. e4 { Droht: Lxb5 mit Vorteil. }
+6... Qa5+ { Schach: Weiß muss blocken, du gewinnst Zeit und deckst b5. [%cal Gd8a5] [%hint Gib Schach mit der Dame.] }
+7. Bd2 { Einzig sinnvoller Block. Droht: Lxa5. }
+7... b4 { Der Bauer stützt die Dame und nimmt c3. Droht: ...Da4 und Druck. [%cal Gb5b4] [%hint Schieb den b-Bauern weiter.] }
+8. Na3 { Der Springer sucht den Weg nach c4. }
+8... d6 { Dein Läufer c8 kommt raus. [%hint Öffne die Diagonale.] }
+9. Nc4 { Droht: den Springer mit Tempo gegen die Dame. }
+9... Qd8 { Die Dame zieht zurück und behält ...e6 und ...g6. [%hint Zieh die Dame zurück.] } *
