@@ -1,0 +1,49 @@
+> Tausch mit d4, stell die Figuren ins Zentrum und greif an, bevor Schwarz auf der c-Linie ankommt.
+
+## Die Idee
+Nach 1.e4 c5 spielst du 2.Sf3 und 3.d4. Schwarz tauscht seinen c-Bauern gegen deinen d-Bauern. Du hast mehr Raum und schnelle Figuren, Schwarz hat die halboffene c-Linie und zwei Bauern im Zentrum. Je nach Aufbau greifst du am Königsflügel an oder hältst Schwarz mit c4 klein.
+
+```brett
+züge: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Be3 e5 7.Nb3 Be6 8.f3 Be7 9.Qd2 O-O 10.O-O-O Nbd7 11.g4
+pfeile: [%cal Gg4g5,Rb7b5]
+text: Gegen Najdorf läuft dein g-Bauer, Schwarz kommt mit ...b5 und ...b4.
+```
+
+## Bauernhebel
+- **g4-g5**: nach langer Rochade vertreibt er den Springer von f6.
+- **h4-h5**: gegen den Drachen öffnet er die h-Linie.
+- **c2-c4**: gegen ...g6 bremst er ...d5.
+- **a2-a4**: im Sweschnikow greift er ...b5 an.
+
+```brett
+züge: 1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 g6 5.c4 Bg7 6.Be3 Nf6 7.Nc3 O-O 8.Be2 d6 9.O-O Bd7 10.Qd2
+pfeile: [%cal Gc4d5,Ge4d5,Rc6d4] [%csl Yd5]
+text: Die Maróczy-Bindung: c4 und e4 halten d5 fest.
+```
+
+## Wichtige Felder
+- **d5**: dein Sprungfeld, vor allem gegen ...e5.
+- **b5**: von hier zielt dein Springer auf d6.
+- **f7**: Opferfeld in den Fallen mit Lc4.
+
+```brett
+züge: 1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 e5 5.Nb5 d6 6.N1c3 a6 7.Na3 b5 8.Nd5
+pfeile: [%cal Ga3c2,Ga2a4] [%csl Yd5]
+text: Sweschnikow: Dein Springer sitzt auf d5, der andere geht über c2.
+```
+
+## Stärken
+- Du bist schnell entwickelt.
+- Im Zentrum und am Königsflügel hast du mehr Platz.
+
+## Schwächen
+- Schwarz hat die c-Linie gegen deinen König nach 0-0-0.
+- Mit einem Zentralbauern weniger wird ein planloses Endspiel unangenehm.
+
+## Langfristige Chancen
+- Ein fester Springer auf d5.
+- Druck auf den rückständigen Bauern d6.
+
+## Risiken
+- Bei entgegengesetzter Rochade zählt jedes Tempo.
+- Gegen 2...g6 mit frühem ...d5 ist die Stellung nur ausgeglichen.

@@ -1,0 +1,152 @@
+name = "Petrov's Defense"
+side = "white"
+description = "1.e4 e5 2.Sf3 Sf6 3.Sxe5: Du holst den e-Bauern und lernst, die Gambits und Tricks von Schwarz ruhig zu widerlegen."
+parent = "petrov"
+parent_group = "andere-seite"
+
+[[groups]]
+id = "stafford"
+name = "Stafford-Gambit mit 3...Sc6"
+description = "Schwarz gibt einen Bauern für schnellen Angriff"
+
+[[groups]]
+id = "d6"
+name = "Hauptzug 3...d6"
+description = "Schwarz vertreibt erst den Springer"
+
+[[groups]]
+id = "sxe4"
+name = "Sofort 3...Sxe4"
+description = "Deine Dame nimmt den Springer ins Visier"
+
+[[groups]]
+id = "selten"
+name = "3...Lc5 und 3...De7"
+description = "Seltene Züge, die oft schiefgehen"
+
+[[variations]]
+id = "stafford-c3"
+file = "stafford-c3.pgn"
+group = "stafford"
+title = "Stafford: 6.Le2 h5 7.c3 Sg4 8.d4"
+intro = "Schwarz opfert den e-Bauern für schnellen Angriff. Du wehrst ihn in Ruhe ab."
+quiz = "Welcher Bauer jagt den gefesselten Springer? [%cal Ge4e5]"
+[variations.summary]
+why = "Mit c3, d4 und h3 vertreibst du die Angreifer und bleibst vorn."
+my_ideas = ["e5 jagt den gefesselten Sf6 [%cal Ge4e5]", "Sd2 stützt e4 und entwickelt den Springer [%cal Gb1d2]"]
+opponent_ideas = ["...c5 nagt an deinem Zentrum [%cal Rc6c5]", "...Dd6 löst die Fesselung [%cal Rd8d6]"]
+continuation = "10...c5 11.e5 Dd5 12.Lf3: Du gewinnst, wenn du sauber bleibst."
+
+[[variations]]
+id = "stafford-lb6"
+file = "stafford-lb6.pgn"
+group = "stafford"
+title = "Stafford: 7...Lb6 8.Sd2"
+intro = "Der Läufer zieht vorbeugend zurück. Du entwickelst dich geduldig."
+quiz = "Welcher Bauernzug sperrt das Feld g4? [%cal Gh2h3]"
+[variations.summary]
+why = "Sd2 stützt e4, bevor du mit d4 und Sf3 nachlegst."
+my_ideas = ["d4 nimmt dem Lb6 die Diagonale [%cal Gd3d4]", "Sf3 schützt König und Zentrum [%cal Gd2f3]", "h3 hält den Springer von g4 fern [%cal Gh2h3]"]
+opponent_ideas = ["...Sg4 zielt auf f2 [%cal Rf6g4]", "...Le6 und lange Rochade [%cal Rc8e6]"]
+continuation = "8...Sg4 9.d4 c5 10.Sc4: Du stehst klar besser, der Mehrbauer bleibt."
+
+[[variations]]
+id = "nimzo-sxc3"
+file = "nimzo-sxc3.pgn"
+group = "d6"
+title = "Nimzowitsch: 5.Sc3 Sxc3 und lange Rochade"
+intro = "Nach dem Tausch auf c3 rochierst du lang und greifst an."
+quiz = "Wohin gehört dein Königsläufer? [%cal Gf1d3]"
+[variations.summary]
+why = "Der Doppelbauer gibt dir offene Linien und schnelle Entwicklung."
+my_ideas = ["Ld3 zielt auf den schwarzen König [%cal Gf1d3]", "h4 startet später den Angriff am Königsflügel [%cal Gh2h4]"]
+opponent_ideas = ["...Se5 sucht den Abtausch [%cal Rc6e5]", "...Te8 besetzt die offene e-Linie [%cal Rf8e8]"]
+continuation = "9...Lf5 10.h3 Te8 11.Ld3: Die Chancen sind ausgeglichen."
+
+[[variations]]
+id = "nimzo-sf6"
+file = "nimzo-sf6.pgn"
+group = "d6"
+title = "5.Sc3 Sf6 6.d4 d5 ruhig entwickeln"
+intro = "Schwarz zieht den Springer zurück und baut sich solide auf."
+[variations.summary]
+why = "d4, Ld3 und Rochade geben dir eine gesunde, leichte Entwicklung."
+my_ideas = ["h3 nimmt dem Lc8 das Feld g4 [%cal Gh2h3]", "Te1 besetzt die offene e-Linie [%cal Gf1e1]", "Lf4 bringt den letzten Läufer raus [%cal Gc1f4]"]
+opponent_ideas = ["...Lg4 fesselt deinen Sf3 [%cal Rc8g4]", "...Sb4 jagt den Ld3 [%cal Rc6b4]"]
+continuation = "8...Le7 9.h3 Sb4 10.Le2: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "lf5-fesselung"
+file = "lf5-fesselung.pgn"
+group = "d6"
+title = "5.Sc3 Lf5 6.De2 gewinnt Material (Falle)"
+intro = "Schwarz deckt den Se4 mit dem Läufer, statt ihn wegzuziehen."
+quiz = "Wie greifst du den gefesselten Springer erneut an? [%cal Gd3e4]"
+[variations.summary]
+why = "De2 fesselt den Springer, und d3 greift ihn noch einmal an."
+my_ideas = ["dxe4 holt den gefesselten Springer [%cal Gd3e4]", "Le3, dann lange Rochade [%cal Gc1e3]"]
+opponent_ideas = ["...Sc6 bringt Figuren zur Verteidigung [%cal Rb8c6]", "...Lg6 zieht den Läufer zurück [%cal Rf5g6]"]
+continuation = "8...Le6 9.dxe4 Sc6 10.Le3: Du hast eine Figur mehr."
+
+[[variations]]
+id = "cholmow"
+file = "cholmow.pgn"
+group = "sxe4"
+title = "4.De2 De7 5.Dxe4 mit Bauerngewinn"
+intro = "Schwarz nimmt auf e4. Du holst den Springer zurück und gewinnst einen Bauern."
+quiz = "Welcher Läufer stützt den Bauern e5? [%cal Gc1f4]"
+[variations.summary]
+why = "Du behältst den Bauern auf e5 und entwickelst dich mit Tempo."
+my_ideas = ["Lf4 deckt e5 ein zweites Mal [%cal Gc1f4]", "Lang rochieren, der Turm kommt nach d1 [%cal Ge1c1]"]
+opponent_ideas = ["...0-0-0 bringt den Turm auf die d-Linie [%cal Re8c8]", "...De6 belagert deinen Bauern e5 [%cal Re7e6]"]
+continuation = "9...0-0-0 10.Lf4 g5 11.Lg3: Du stehst etwas besser."
+
+[[variations]]
+id = "damiano-d3"
+file = "damiano-d3.pgn"
+group = "sxe4"
+title = "4...d5 5.d3 De7 ins Endspiel"
+intro = "Nach einigen Tauschen entsteht ein Endspiel mit deinem Mehrbauern."
+quiz = "Welchen Bauern greift dein Lf4 an? [%cal Gf4c7]"
+[variations.summary]
+why = "Ohne Damen zählt der Bauer auf d5 besonders."
+my_ideas = ["Sc3 stützt deinen Bauern d5 [%cal Gb1c3]", "Lxc7 sammelt noch einen Bauern ein [%cal Gf4c7]", "Rochiere und bring die Türme ins Spiel [%cal Ge1g1]"]
+opponent_ideas = ["...Lxc2 holt den Bauern zurück [%cal Rf5c2]", "...Sa6 bringt den Springer ins Spiel [%cal Rb8a6]"]
+continuation = "9...Lxc2 10.Lxc7 Sa6 11.Lb5+: Du stehst klar besser."
+
+[[variations]]
+id = "sc6-schach"
+file = "sc6-schach.pgn"
+group = "sxe4"
+title = "4...Sf6 5.Sc6+ gewinnt die Dame (Falle)"
+intro = "Schwarz zieht den Springer zurück und öffnet deiner Dame die e-Linie."
+[variations.summary]
+why = "Dein Springer gibt die Linie frei und greift dabei die Dame an."
+my_ideas = ["Sxd8 kassiert die Dame [%cal Gc6d8]", "d3 und Le3 entwickeln in Ruhe [%cal Gd2d3]"]
+opponent_ideas = ["...Le7 stellt sich vor den König [%cal Rf8e7]"]
+continuation = "5...De7 6.Sxe7 Lxe7 7.d3: Du gewinnst mit Dame gegen Springer."
+
+[[variations]]
+id = "lc5-d4"
+file = "lc5-d4.pgn"
+group = "selten"
+title = "3...Lc5 4.d4 Lb6 (Falle)"
+intro = "Schwarz holt den Bauern nicht zurück und hofft auf Angriff gegen f2."
+[variations.summary]
+why = "d4 jagt den Läufer und du sammelst einen zweiten Bauern ein."
+my_ideas = ["Rochiere und bring den König in Sicherheit [%cal Ge1g1]", "Lg5 fesselt den Sf6 [%cal Ge3g5]", "Df3 bringt die Dame ins Spiel [%cal Gd1f3]"]
+opponent_ideas = ["...Sxd5 holt einen Bauern zurück [%cal Rf6d5]", "...Lxc3+ verdoppelt deine Bauern [%cal Ra5c3]"]
+continuation = "8...Sbd7 9.0-0 Sxe5 10.dxe5: Du stehst klar besser."
+
+[[variations]]
+id = "de7-d5"
+file = "de7-d5.pgn"
+group = "selten"
+title = "3...De7 4.d4 und 8.d5 (Falle)"
+intro = "Schwarz entwickelt den Springer nach c6, obwohl d5 kommt."
+quiz = "Welchen Springer greift dein Bauer an? [%cal Gd5c6]"
+[variations.summary]
+why = "d5 jagt den Springer, und der Se4 gerät in große Not."
+my_ideas = ["dxc6 holt die Figur [%cal Gd5c6]", "Te1 trifft den Se4 auf der e-Linie [%cal Gf1e1]", "c4 stützt deinen Bauern d5 [%cal Gc2c4]"]
+opponent_ideas = ["...Se5 sucht schnell den Abtausch [%cal Rc6e5]", "...Sb4 rettet den Springer nach vorn [%cal Rc6b4]"]
+continuation = "8...Se5 9.Sxe5 Lxe2 10.Dxe2 Dxe5: Du gewinnst, Te1 fesselt den Se4."

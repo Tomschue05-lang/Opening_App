@@ -1,0 +1,20 @@
+[Event "Damiano, Elephant and Latvian: 2...Ld6 3.Lc4 Sf6 4.d3"]
+[Result "*"]
+
+1. e4 { Du belegst die Mitte und öffnest dem Lf1 die Tür. [%hint Beginne mit dem Königsbauern.] }
+1... e5
+2. Nf3 { Greift sofort e5 an. [%cal Gf3e5] [%hint Entwickle und setz das Zentrum unter Druck.] }
+2... Bd6 { Deckt e5, verstellt aber den eigenen d-Bauern. [%cal Rd6e5] }
+3. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Richte den Läufer auf den schwachen Punkt.] }
+3... Nf6
+4. d3 { Deckt e4 und befreit den Lc1. [%cal Gd3e4] [%hint Sichere ruhig den Zentrumsbauern.] }
+( 4. Ng5? { Der frühe Angriff auf f7 verpufft nach ...0-0. } )
+4... O-O
+5. Nc3 { Der Springer deckt e4 und kommt ins Spiel. [%cal Gc3e4] [%hint Bring den Damenspringer heraus.] }
+5... c6
+6. d4 { Jetzt nimmst du die Mitte mit Angriff auf e5. [%cal Gd4e5] [%hint Stoß den Damenbauern weiter vor.] }
+6... exd4
+7. Qxd4 { Die Dame steht zentral und greift den Ld6 an. [%cal Gd4d6] [%hint Schlag mit der stärksten Figur zurück.] }
+7... Be7
+8. a4 { Verhindert ...b5 gegen deinen Läufer. [%csl Yb5] [%hint Bremse den Vorstoß am Damenflügel.] }
+*

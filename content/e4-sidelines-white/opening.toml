@@ -1,0 +1,107 @@
+name = "Owen, Nimzowitsch and St. George"
+side = "white"
+description = "1.e4 b6, 1...Sc6 oder 1...a6: Schwarz weicht früh aus. Du nimmst das Zentrum und entwickelst deine Figuren natürlich."
+position = "1.e4 b6 2.d4 Bb7"   # Platz im Repertoire-Baum
+
+[[groups]]
+id = "owen"
+name = "Owen: 1...b6"
+description = "Schwarz greift e4 mit dem Läufer von b7 an"
+
+[[groups]]
+id = "nimzo"
+name = "Nimzowitsch: 1...Sc6"
+description = "Der Springer lockt deine Zentrumsbauern nach vorn"
+
+[[groups]]
+id = "polnisch"
+name = "1...a6 und 2...b5"
+description = "Schwarz spielt früh am Damenflügel"
+
+[[variations]]
+id = "owen-e6-sb4"
+file = "owen-e6-sb4.pgn"
+group = "owen"
+title = "Owen mit 3...e6 und 5.e5"
+intro = "Schwarz greift mit ...Lb7 und ...Sf6 an. Du schiebst e5 vor und jagst den Springer."
+quiz = "Welcher Bauer vertreibt den Springer auf c6? [%cal Gd4d5]"
+[variations.summary]
+why = "Jeder Springerzug kostet Schwarz Zeit, während dein Zentrum wächst."
+my_ideas = ["d5 vertreibt den Sc6 [%cal Gd4d5]", "Sc3 entwickelt und kontrolliert d5 [%cal Gb1c3]", "Der Lc1 kommt nach e3 oder g5 [%cal Gc1e3,Gc1g5]"]
+opponent_ideas = ["...d6 greift deinen e5-Bauern an [%cal Rd7d6]", "...d5 sucht Luft im Zentrum [%cal Rd7d5]"]
+continuation = "8...d6 9.Sc3 Le7 10.exd6: Du stehst klar besser."
+
+[[variations]]
+id = "owen-g6"
+file = "owen-g6.pgn"
+group = "owen"
+title = "Owen mit 3...g6 und 7.a4"
+intro = "Schwarz stellt beide Läufer auf die langen Diagonalen. Du hältst das Zentrum fest."
+[variations.summary]
+why = "Mit c3, a4 und Te1 stoppst du Gegenspiel, bevor es entsteht."
+my_ideas = ["Sbd2 schließt die Entwicklung ab [%cal Gb1d2]", "d5 sperrt den Lb7 aus [%cal Gd4d5]", "a5 rüttelt am Damenflügel [%cal Ga4a5]"]
+opponent_ideas = ["...Se7 und dann rochieren [%cal Rg8e7]", "...c5 greift d4 an [%cal Rc7c5]"]
+continuation = "8...Sd7 9.h3 Se7 10.Sbd2: Du stehst etwas angenehmer."
+
+[[variations]]
+id = "owen-sf6-de2"
+file = "owen-sf6-de2.pgn"
+group = "owen"
+title = "Owen mit 3...Sf6 4.De2"
+intro = "Schwarz drückt doppelt auf e4. Deine Dame hält, dann stößt du vor."
+[variations.summary]
+why = "e5 nimmt Raum, c4 sprengt den Stützpunkt des Se4."
+my_ideas = ["cxd5 öffnet das Zentrum [%cal Gc4d5]", "Sc3 tauscht den starken Se4 ab [%cal Gb1c3]", "Ein Turm kommt nach d1 [%cal Gf1d1]"]
+opponent_ideas = ["...cxd4 entlastet das Zentrum [%cal Rc5d4]", "...Sc6 erhöht den Druck auf d4 [%cal Rb8c6]"]
+continuation = "8...cxd4 9.cxd5 Dxd5 10.Td1: Du stehst etwas besser."
+
+[[variations]]
+id = "nimzo-e5-tb1"
+file = "nimzo-e5-tb1.pgn"
+group = "nimzo"
+title = "2...e5 3.d5 mit 8.Tb1"
+intro = "Du schließt das Zentrum. Danach spielst du am Damenflügel."
+[variations.summary]
+why = "Dein d5 nimmt Raum, und b4 verjagt den schwarzen Läufer."
+my_ideas = ["b4 greift den Lc5 an [%cal Gb2b4]", "Rochiere kurz [%cal Ge1g1]", "Der Sc3 wandert über e2 nach g3 [%cal Gc3e2]"]
+opponent_ideas = ["...d6 und ruhige Entwicklung [%cal Rd7d6]", "...La7 bringt den Läufer in Sicherheit [%cal Rc5a7]"]
+continuation = "8...La7 9.0-0 d6 10.b4: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "nimzo-vorstoss"
+file = "nimzo-vorstoss.pgn"
+group = "nimzo"
+title = "2...d5 3.e5 Lf5 mit Läufertausch"
+intro = "Schwarz bringt den Läufer früh nach f5. Du tauschst ihn ab."
+quiz = "Wie verstärkst du jetzt dein Zentrum mit einem Springer? [%cal Gd2f3]"
+[variations.summary]
+why = "Ohne den aktiven Läufer hat Schwarz weniger Gegenspiel gegen dein Zentrum."
+my_ideas = ["Sf3 verstärkt d4 und e5 [%cal Gd2f3]", "Rochiere kurz [%cal Ge1g1]", "Der Se2 schaut nach f4 [%cal Ge2f4]"]
+opponent_ideas = ["...f6 greift deine Kette an [%cal Rf7f6]", "...a4 gewinnt Raum am Damenflügel [%cal Ra5a4]"]
+continuation = "8...f6 9.Sf3 fxe5 10.dxe5: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "nimzo-e6"
+file = "nimzo-e6.pgn"
+group = "nimzo"
+title = "2...e6 3.Sf3 mit 5.Ld3"
+intro = "Schwarz greift dein Zentrum mit ...f6 an. Du tauschst und rochierst."
+quiz = "Welcher Bauer greift den Bauern auf d5 an? [%cal Gc2c4]"
+[variations.summary]
+why = "Dein König steht sicher, die schwarze Dame kann vertrieben werden."
+my_ideas = ["Sd2 und Sf3 jagen die Dame [%cal Gb1d2]", "c4 greift d5 an [%cal Gc2c4]", "f4 stützt den e5-Bauern [%cal Gf2f4]"]
+opponent_ideas = ["...Lc5 zielt auf f2 [%cal Rf8c5]", "...Sh6 bringt den Springer ins Spiel [%cal Rg8h6]"]
+continuation = "8...Lc5 9.Sd2 Se7 10.Sf3: Du stehst etwas angenehmer."
+
+[[variations]]
+id = "a6-b5"
+file = "a6-b5.pgn"
+group = "polnisch"
+title = "1...a6 2.d4 b5 mit 6.e5"
+intro = "Schwarz baut am Damenflügel. Du nimmst das Zentrum und jagst den Springer."
+quiz = "Welcher Bauer rüttelt am Damenflügel? [%cal Ga4b5]"
+[variations.summary]
+why = "Der e5-Bauer nimmt Raum, a4 knackt die Bauern am Rand."
+my_ideas = ["axb5 öffnet die a-Linie [%cal Ga4b5]", "Sbd2 entwickelt Richtung e4 [%cal Gb1d2]", "c3 festigt d4 [%cal Gc2c3]"]
+opponent_ideas = ["...c5 greift dein Zentrum an [%cal Rc7c5]", "...0-0 bringt den König weg [%cal Re8g8]"]
+continuation = "8...Sc6 9.c3 Sb6 10.axb5: Du stehst klar besser."

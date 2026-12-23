@@ -1,0 +1,151 @@
+name = "Philidor Defense"
+side = "white"
+description = "1.e4 e5 2.Sf3 d6: Schwarz stützt e5 bescheiden. Du spielst d4, öffnest das Zentrum und nutzt Raum und Entwicklung."
+parent = "philidor"
+parent_group = "andere-seite"
+position = "1.e4 e5 2.Nf3 d6 3.d4"   # Platz im Repertoire-Baum
+
+[[groups]]
+id = "abtausch"
+name = "Abtausch auf d4"
+description = "Du nimmst zurück und hast mehr Raum"
+
+[[groups]]
+id = "lg4"
+name = "3.d4 Lg4"
+description = "Die Fesselung und Morphys berühmte Opernpartie"
+
+[[groups]]
+id = "andere"
+name = "3...Sc6, 3...f6 und Hanham"
+description = "Schwarz hält den Bauern e5 auf anderen Wegen"
+
+[[groups]]
+id = "fallen"
+name = "Fallen"
+description = "Schnelle Siege, wenn Schwarz danebengreift"
+
+[[variations]]
+id = "abtausch-lc4"
+file = "abtausch-lc4.pgn"
+group = "abtausch"
+title = "4.Sxd4 Sf6 5.Sc3 Le7 6.Lc4"
+intro = "Schwarz gibt das Zentrum auf und drückt später mit ...c5. Du behältst Raum."
+quiz = "Welches Feld in Schwarz' Lager ist für deinen Springer frei? [%cal Gc3d5]"
+[variations.summary]
+why = "Dein Bauer e4 gibt Platz, d6 wird zur Schwäche."
+my_ideas = ["Sd5 besetzt das Loch in der Mitte [%cal Gc3d5]", "Lf4 drückt gegen den d6-Bauern [%cal Gc1f4]", "Te1 bereitet den Vorstoß e5 vor [%cal Gf1e1]"]
+opponent_ideas = ["...Sc6 entwickelt den letzten Springer [%cal Rb8c6]", "...Le6 will deinen Lc4 tauschen [%cal Rc8e6]"]
+continuation = "9...Sc6 10.Te1 Te8 11.h3: Du stehst etwas besser."
+
+[[variations]]
+id = "c5-abtausch"
+file = "c5-abtausch.pgn"
+group = "abtausch"
+title = "4...c5 5.Sf3 mit kurzer Rochade"
+intro = "Schwarz vertreibt deinen Springer mit ...c5. Dafür wird d5 schwach."
+quiz = "Welches Feld kann Schwarz mit keinem Bauern mehr decken? [%cal Gc3d5]"
+[variations.summary]
+why = "Das Loch auf d5 und der schwache d6 sind deine Ziele."
+my_ideas = ["Lf4 zielt auf d6 [%cal Gc1f4]", "Sd5 nistet sich im Zentrum ein [%cal Gc3d5]", "Te1 stützt den e4-Bauern [%cal Gf1e1]"]
+opponent_ideas = ["...0-0 bringt den König weg [%cal Re8g8]", "...Le6 will deinen Läufer tauschen [%cal Rc8e6]"]
+continuation = "8...0-0 9.Te1 Te8 10.h3: Du stehst etwas besser."
+
+[[variations]]
+id = "sc6-lange-rochade"
+file = "sc6-lange-rochade.pgn"
+group = "abtausch"
+title = "4...Sc6 5.Sc3 mit langer Rochade"
+intro = "Schwarz tauscht auf d4. Deine Dame steht zentral und du stürmst."
+[variations.summary]
+why = "Lange Rochade und e5 öffnen die d-Linie gegen Schwarz."
+my_ideas = ["Lc4 bringt den Läufer gegen f7 [%cal Gf1c4]", "Se4 verstärkt den Druck auf f6 [%cal Gc3e4]"]
+opponent_ideas = ["...Ld6 greift deine Dame an [%cal Re7d6]"]
+continuation = "10...Ld6 11.Dd4 h6 12.Lf4: Du stehst etwas besser."
+
+[[variations]]
+id = "opernpartie-matt"
+file = "opernpartie-matt.pgn"
+group = "lg4"
+title = "Morphys Opernpartie bis zum Matt"
+intro = "Eine berühmte Partie: Schwarz verliert Zeit, du opferst und setzt matt."
+[variations.summary]
+why = "Jede Figur greift an, Schwarz bleibt unentwickelt."
+my_ideas = ["Turm und Lg5 setzen gemeinsam matt [%cal Gg5d8]", "Opfer räumen die Verteidiger weg, Figuren folgen [%csl Gd8]"]
+opponent_ideas = ["Der König hat kein Fluchtfeld mehr [%csl Re8]"]
+continuation = "Die Partie endet mit Matt auf d8."
+
+[[variations]]
+id = "opern-b7"
+file = "opern-b7.pgn"
+group = "lg4"
+title = "7.Db3 De7 8.Dxb7: Bauer mehr"
+intro = "Du nimmst einfach den Bauern, statt wie Morphy anzugreifen."
+quiz = "Welche schwarze Figur kann deine Dame jetzt holen? [%cal Gb7a8]"
+[variations.summary]
+why = "Das bringt einen Bauern mehr und starken Druck."
+my_ideas = ["Dxa8 holt notfalls den Turm [%cal Gb7a8]", "Lb5+ setzt den König unter Druck [%cal Gc4b5]", "Sc3 bringt die nächste Figur [%cal Gb1c3]"]
+opponent_ideas = ["...Db4+ erzwingt den Damentausch [%cal Re7b4]"]
+continuation = "8...Db4+ 9.Dxb4 Lxb4+ 10.Ld2: Du hast einen Bauern mehr und stehst klar besser."
+
+[[variations]]
+id = "sc6-d5"
+file = "sc6-d5.pgn"
+group = "andere"
+title = "3...Sc6 4.d5 Sce7 5.c4"
+intro = "Du schiebst den Sc6 weg und baust ein großes Zentrum auf."
+[variations.summary]
+why = "Raum am Damenflügel und ein festes d5 schnüren Schwarz ein."
+my_ideas = ["Le3 und lange Rochade entwickeln alles [%cal Gc1e3,Ge1c1]", "c5 bricht am Damenflügel durch [%cal Gc4c5]"]
+opponent_ideas = ["...Sg6 bringt den Springer heraus [%cal Re7g6]", "...Tb8 deckt den b7-Bauern [%cal Ra8b8]"]
+continuation = "8...b6 9.Le3 Sg6 10.0-0-0: Du stehst etwas besser."
+
+[[variations]]
+id = "f6-g4"
+file = "f6-g4.pgn"
+group = "andere"
+title = "3...f6 4.Lc4 Lg4 mit 6.g4"
+intro = "Schwarz stützt e5 mit ...f6. Das schwächt den König."
+quiz = "Welcher Zug tauscht den eingesperrten Läufer ab? [%cal Gf3h4]"
+[variations.summary]
+why = "h3 und g4 sperren den Läufer ein und gewinnen Raum."
+my_ideas = ["Sh4 tauscht den Lg6 ab [%cal Gf3h4]", "De2 und lange Rochade [%cal Gd1e2,Ge1c1]", "d5 nimmt Schwarz noch mehr Platz [%cal Gd4d5]"]
+opponent_ideas = ["...c6 bremst deinen d-Bauern [%cal Rc7c6]", "...Se7 bringt den Königsspringer heraus [%cal Rg8e7]"]
+continuation = "8...c6 9.Sh4 Se7 10.De2: Du stehst klar besser."
+
+[[variations]]
+id = "hanham-sg5"
+file = "hanham-sg5.pgn"
+group = "andere"
+title = "Hanham: 3...Sd7 4.Lc4 c6 mit 8.Sg5"
+intro = "Schwarz spielt zäh. Du greifst f7 an und gewinnst das Läuferpaar."
+[variations.summary]
+why = "Dh5 holt die Figur zurück und greift zugleich f7 an."
+my_ideas = ["Dxg5 holt die Figur zurück [%cal Gh5g5]", "Td1 drückt auf der offenen d-Linie [%cal Gf1d1]"]
+opponent_ideas = ["...De7 bietet den Damentausch an [%cal Rd8e7]", "...g6 vertreibt deine Dame [%cal Rg7g6]"]
+continuation = "9...De7 10.Dxg5 Dxg5 11.Lxg5: Du stehst etwas besser."
+
+[[variations]]
+id = "le7-dd5-falle"
+file = "le7-dd5-falle.pgn"
+group = "fallen"
+title = "4...Le7? 5.dxe5 und 6.Dd5 (Falle)"
+intro = "Schwarz spielt ...Le7 zu früh. Deine Dame droht sofort auf f7."
+quiz = "Welches Matt droht, wenn Schwarz nichts tut? [%cal Gd5f7]"
+[variations.summary]
+why = "Dd5 droht Matt, Schwarz muss Material geben."
+my_ideas = ["Nach ...0-0 rettet Le3 den Läufer [%cal Gh6e3]", "Kurze Rochade bringt den König in Sicherheit [%cal Ge1g1]", "Sc3 entwickelt die nächste Figur [%cal Gb1c3]"]
+opponent_ideas = ["...0-0 rettet den König [%cal Re8g8]", "...Lb4+ sucht ein Gegenschach [%cal Re7b4]"]
+continuation = "7...0-0 8.Le3 De8: Du hast eine Figur mehr und gewinnst."
+
+[[variations]]
+id = "seekadettenmatt"
+file = "seekadettenmatt.pgn"
+group = "fallen"
+title = "3.Lc4 Lg4 4.Sc3 g6 5.Sxe5: Seekadettenmatt (Falle)"
+intro = "Schwarz nimmt gierig die Dame. Drei Figuren setzen matt."
+[variations.summary]
+why = "Der gefesselte Springer darf ziehen, weil Matt wartet."
+my_ideas = ["Lf7 und zwei Springer setzen matt [%cal Gd5e7]", "Se5 und Lf7 sperren die Fluchtfelder [%csl Ge5,Gf7]"]
+opponent_ideas = ["Die eroberte Dame nützt Schwarz nichts mehr [%csl Rd1]"]
+continuation = "Matt nach Sd5: Die Partie ist vorbei."

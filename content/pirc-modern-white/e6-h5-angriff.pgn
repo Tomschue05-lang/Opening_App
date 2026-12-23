@@ -1,0 +1,21 @@
+[Event "Pirc and Modern Defense: 3...e6 4.Le3 und 8.h5"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest Dame und Lf1. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... g6 { Schwarz will den Läufer nach g7 stellen. [%cal Rf8g7] }
+2. d4 { Volles Zentrum, während Schwarz erst abwartet. [%cal Gd4e5] [%hint Nimm auch das zweite Zentrumsfeld.] }
+2... Bg7 { Der Läufer zielt entlang der Diagonale auf d4. [%cal Rg7d4] }
+3. Nc3 { Stützt e4 und schaut schon auf d5. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
+( 3. Nf3 )
+3... e6 { Schwarz plant ...Se7 und dann ...d5. [%cal Rd7d5] }
+4. Be3 { Deckt d4 und bereitet Dd2 vor. [%cal Ge3d4] [%hint Entwickle einen Läufer zum Zentrum.] }
+( 4. Nf3 )
+4... Ne7
+5. Qd2 { Droht Lh6 und will den Verteidiger tauschen. [%cal Ge3h6] [%hint Nimm den Fianchetto-Läufer ins Visier.] }
+5... O-O
+6. O-O-O { Der König ist weg, jetzt darf der h-Bauer los. [%cal Gh2h4] [%hint Rochiere zur sicheren Seite.] }
+6... d5
+7. h4 { Angreifen statt in der Mitte tauschen: h5 folgt. [%cal Gh4h5] [%hint Ignoriere die Mitte und greif am Rand an.] }
+7... dxe4
+8. h5 { Den Bauern e4 holst du später: erst die h-Linie. [%cal Gh5g6] [%hint Schieb den Randbauern weiter vor.] }
+*

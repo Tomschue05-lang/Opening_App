@@ -1,0 +1,23 @@
+[Event "Caro-Kann Defense: 7...Sxe5 8.Da4+ (Falle)"]
+[Result "*"]
+
+1. e4 { Du belegst die Mitte, der Lf1 kann ziehen. [%csl Yd5] [%hint Starte mit dem Königsbauern.] }
+1... c6
+2. d4 { Das breite Zentrum ist da, der Lc1 wird frei. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
+2... d5
+3. e5 { Der Vorstoß nimmt Schwarz d6 und f6. [%csl Yd6,Yf6] [%hint Schieb den bedrohten Bauern weiter.] }
+3... c5 { Schwarz greift d4 sofort an. [%cal Rc5d4] }
+4. dxc5 { Du nimmst den Bauern und öffnest deiner Dame d5. [%cal Gd1d5] [%hint Nimm, was Schwarz dir anbietet.] }
+( 4. c3 )
+4... Nc6
+5. Nf3 { Deckt e5 und bereitet Lb5 vor. [%cal Gf3e5] [%hint Schütze die Spitze deiner Kette.] }
+( 5. Bb5 )
+5... Bg4
+6. c3 { Macht b4 und d4 für Schwarz unbequem. [%csl Yd4,Yb4] [%hint Halt das Zentrum mit einem Bauern.] }
+( 6. Bf4? { Nach ...e6 schnappt sich Schwarz den Bauern c5 leicht. } )
+( 6. Bb5 )
+6... e6
+7. Be3 { Der Läufer hält den Mehrbauern c5 fest. [%cal Ge3c5] [%hint Verteidige deine Beute.] }
+7... Nxe5 { Grober Fehler: Auf a4 trifft deine Dame König und Läufer. [%csl Ya4,Rg4] }
+8. Qa4+ { Schach und zugleich Angriff auf den Lg4. [%cal Ga4g4,Ga4e8] [%hint Ein Schach trifft zwei Ziele.] }
+*

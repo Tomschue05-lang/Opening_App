@@ -1,0 +1,192 @@
+name = "Damiano, Elephant and Latvian"
+side = "white"
+description = "1.e4 e5 2.Sf3 mit seltenen Antworten wie Elefant, Damiano oder Lettisch: Du widerlegst sie und holst Vorteil."
+position = "1.e4 e5 2.Nf3 f6"   # Platz im Repertoire-Baum
+
+[[groups]]
+id = "elefant"
+name = "Elefant mit 2...d5"
+description = "Schwarz schlägt sofort im Zentrum zurück"
+
+[[groups]]
+id = "dame"
+name = "2...Df6"
+description = "Die Dame deckt e5 sehr früh"
+
+[[groups]]
+id = "damiano"
+name = "Damiano mit 2...f6"
+description = "Ein schwacher Zug, den du bestrafst"
+
+[[groups]]
+id = "laeufer"
+name = "2...Lc5 und 2...Ld6"
+description = "Der Läufer kommt früh heraus"
+
+[[groups]]
+id = "lettisch"
+name = "Lettisches Gambit 2...f5"
+description = "Schwarz greift sofort dein Zentrum an"
+
+[[variations]]
+id = "elefant-e4"
+file = "elefant-e4.pgn"
+group = "elefant"
+title = "Elefant: 3.exd5 e4 4.De2"
+intro = "Schwarz stößt mit ...e4 vor. Du fesselst den Bauern sofort."
+quiz = "Was macht dein d-Bauer als Nächstes? [%cal Gd3e4]"
+[variations.summary]
+why = "De2 und d3 bauen den Vorposten e4 ab."
+my_ideas = ["dxe4 greift die Dame an [%cal Gd3e4]", "Lb2 und c4 öffnen die lange Diagonale [%cal Gc1b2]", "c4 verjagt später die Dame [%cal Gc3c4]"]
+opponent_ideas = ["...Sc6 entwickelt mit Blick auf d4 [%cal Rb8c6]", "...0-0 und ...Te8 stützen e4 [%cal Re8g8]"]
+continuation = "8...Sc6 9.dxe4 Dc5 10.Lb2: Du stehst etwas besser."
+
+[[variations]]
+id = "elefant-dxd5"
+file = "elefant-dxd5.pgn"
+group = "elefant"
+title = "Elefant: 3...Dxd5 4.Sc3 De6"
+intro = "Schwarz holt den Bauern mit der Dame. Du hetzt sie über das Brett."
+[variations.summary]
+why = "Jedes Tempo gegen die Dame bringt deine Figuren nach vorn."
+my_ideas = ["d4 jagt die Dame [%cal Gd2d4]", "Te1 besetzt die offene e-Linie [%cal Gf1e1]", "Lb5 fesselt den Sc6 [%cal Ge2b5]"]
+opponent_ideas = ["...Ld7 und lange Rochade [%cal Rc8d7]", "...Sd4 nutzt das Zentrumsfeld [%cal Rc6d4]"]
+continuation = "8...Ld7 9.Te1 0-0-0 10.d3: Du stehst klar besser."
+
+[[variations]]
+id = "df6-lc4"
+file = "df6-lc4.pgn"
+group = "dame"
+title = "2...Df6 3.Lc4 Lc5 4.Sc3"
+intro = "Schwarz deckt mit der Dame und entwickelt sich zäh."
+[variations.summary]
+why = "Du entwickelst schnell und bedrohst die Dame mit Springern."
+my_ideas = ["Sg5 jagt die Dame auf e6 [%cal Gf3g5]", "a4 und a5 bedrängen den Läufer [%cal Ga2a4]", "Sg3 schaut nach f5 [%cal Ge2g3]"]
+opponent_ideas = ["...Lb6 zieht den Läufer zurück [%cal Rc5b6]", "...exd4 öffnet die Mitte [%cal Re5d4]"]
+continuation = "9...Lb6 10.a4 h6 11.a5: Du stehst etwas besser."
+
+[[variations]]
+id = "greco-gabel"
+file = "greco-gabel.pgn"
+group = "dame"
+title = "2...Df6 3.Lc4 Dg6 4.0-0 Dxe4 (Falle)"
+intro = "Schwarz nimmt gierig auf e4 und läuft in eine Gabel."
+[variations.summary]
+why = "Das Läuferopfer lockt den König dorthin, wo der Springer gabelt."
+my_ideas = ["Sxe4 kassiert die Dame [%cal Gg5e4]", "d4 öffnet Linien gegen den König [%cal Gd2d4]", "Sc3 bringt Nachschub [%cal Gb1c3]"]
+opponent_ideas = ["...Kg6 versucht den König zu retten [%cal Rf7g6]", "...d5 sucht Raum in der Mitte [%cal Rd7d5]"]
+continuation = "6...Kg6 7.Sxe4 d5 8.Sg3: Du gewinnst mit der Dame mehr."
+
+[[variations]]
+id = "damiano-turm"
+file = "damiano-turm.pgn"
+group = "damiano"
+title = "Damiano 3...fxe5 4.Dh5+ g6 (Falle)"
+intro = "Schwarz nimmt den Springer, und deine Dame bricht mit Schach ein."
+quiz = "Welchen Bauern kann deine Dame noch holen? [%cal Gh8h7]"
+[variations.summary]
+why = "Für die Figur bekommst du Turm, Bauern und Angriff."
+my_ideas = ["Dxh7 holt noch einen Bauern [%cal Gh8h7]", "Sc3 bringt deine Figuren raus [%cal Gb1c3]"]
+opponent_ideas = ["...De6 bringt die Dame in Sicherheit [%cal Re4e6]"]
+continuation = "8...De6 9.Dxh7 Se7 10.Dh4: Du gewinnst, deine Dame entkommt."
+
+[[variations]]
+id = "damiano-ke7"
+file = "damiano-ke7.pgn"
+group = "damiano"
+title = "Damiano 4...Ke7 Königsjagd (Falle)"
+intro = "Der schwarze König flieht in die Mitte. Du jagst ihn mit Schachgeboten."
+[variations.summary]
+why = "Der König ist schutzlos, und du sammelst dabei Bauern ein."
+my_ideas = ["Lxa8 holt den Turm [%cal Gb7a8]", "Dg3+ scheucht den König weiter [%cal Ge5g3]", "d4 bringt neue Angreifer ins Spiel [%cal Gd2d4]"]
+opponent_ideas = ["...Ld6 greift deine Dame an [%cal Rf8d6]", "...Sf6 bringt Verteidiger heran [%cal Rg8f6]"]
+continuation = "9...Ld6 10.Da5 Sf6 11.Lxa8: Du gewinnst, der Angriff rollt."
+
+[[variations]]
+id = "damiano-de7"
+file = "damiano-de7.pgn"
+group = "damiano"
+title = "Damiano 3...De7 4.Sf3 Dxe4+"
+intro = "Schwarz holt den Bauern zurück, doch die Dame steht offen."
+[variations.summary]
+why = "Jeder deiner Züge trifft die Dame oder den König."
+my_ideas = ["g4 jagt Dame und Läufer [%cal Gg2g4]", "c4 reißt das Zentrum auf [%cal Gc2c4]", "Sc3 entwickelt gegen d5 [%cal Gb1c3]"]
+opponent_ideas = ["...Le7 blockt das Schach [%cal Rf8e7]", "...0-0-0 bringt den König weg [%cal Re8c8]"]
+continuation = "10...Le7 11.g4 Lxg4 12.hxg4: Du stehst klar besser."
+
+[[variations]]
+id = "dh4-abwehr"
+file = "dh4-abwehr.pgn"
+group = "laeufer"
+title = "2...Lc5 3.Sxe5 Dh4 (Falle)"
+intro = "Schwarz bringt die Dame früh, um e4 und f2 anzugreifen."
+quiz = "Welcher Springer jagt die Dame? [%cal Gf3h4]"
+[variations.summary]
+why = "d4 und Figuren mit Tempo treiben die Dame zurück."
+my_ideas = ["Rochiere und stell einen Turm nach e1 [%cal Ge1g1]", "Lg5 verfolgt die Dame [%cal Ge3g5]", "Se5 und Lc4 drücken auf f7 [%cal Ge5f7]"]
+opponent_ideas = ["...Df6 bringt die Dame in Sicherheit [%cal Rh4f6]"]
+continuation = "8...De7 9.0-0 0-0 10.Lg5: Du gewinnst durch Entwicklung und Druck."
+
+[[variations]]
+id = "lc5-d6"
+file = "lc5-d6.pgn"
+group = "laeufer"
+title = "2...Lc5 3.Sxe5 d6 4.Sf3 Lg4"
+intro = "Schwarz gibt den Bauern und fesselt deinen Springer."
+quiz = "Welches Feld nimmt h3 dem Läufer? [%cal Gh3g4]"
+[variations.summary]
+why = "Mit d4, Le2 und h3 löst du den Druck und behältst den Bauern."
+my_ideas = ["Rochiere kurz [%cal Ge1g1]", "Sbd2 sichert deine Figuren [%cal Gb1d2]", "a4 jagt den Lb6 [%cal Ga2a4]"]
+opponent_ideas = ["...h6 befragt deinen Lg5 [%cal Rh7h6]", "...c5 greift d4 an [%cal Rc7c5]"]
+continuation = "8...0-0 9.a4 c5 10.d5: Du stehst klar besser."
+
+[[variations]]
+id = "lc5-opfer"
+file = "lc5-opfer.pgn"
+group = "laeufer"
+title = "2...Lc5 3.Sxe5 Sf6 4.d4"
+intro = "Schwarz greift e4 an und lässt den e5-Bauern vorerst liegen."
+quiz = "Welche Figur gewinnt deine Dame zurück? [%cal Gd3c3]"
+[variations.summary]
+why = "Nach dem Läuferopfer auf h7 bleibt dir ein Bauer mehr."
+my_ideas = ["Dxc3 holt die Figur zurück [%cal Gd3c3]", "Ta1 kommt nach d1 [%cal Ga1d1]", "Lf4 stützt den Se5 [%cal Ge3f4]"]
+opponent_ideas = ["...Sd7 tauscht deinen Se5 [%cal Rb8d7]", "...Kg8 zieht den König zurück [%cal Rh7g8]"]
+continuation = "12...Kg8 13.Dxc3 Sd7 14.Tad1: Du stehst klar besser."
+
+[[variations]]
+id = "ld6-lc4"
+file = "ld6-lc4.pgn"
+group = "laeufer"
+title = "2...Ld6 3.Lc4 Sf6 4.d3"
+intro = "Schwarz deckt e5 mit dem Läufer und blockiert sich selbst."
+[variations.summary]
+why = "Mit d4 öffnest du das Zentrum, solange Schwarz eng steht."
+my_ideas = ["Lf4 entwickelt den letzten Läufer [%cal Gc1f4]", "Kurz rochieren [%cal Ge1g1]", "Ein Turm besetzt d1 [%cal Ga1d1]"]
+opponent_ideas = ["...d6 befreit den Damenläufer [%cal Rd7d6]", "...Db6 bietet Damentausch an [%cal Rd8b6]"]
+continuation = "8...Db6 9.0-0 Dxd4 10.Sxd4: Du stehst etwas angenehmer."
+
+[[variations]]
+id = "lettisch-d5"
+file = "lettisch-d5.pgn"
+group = "lettisch"
+title = "Lettisch 4.Lc4 d5 5.exd5 (Falle)"
+intro = "Schwarz wirft den d-Bauern nach vorn und verliert dabei Material."
+quiz = "Welcher Zug stützt deinen Bauern d5? [%cal Gb1c3]"
+[variations.summary]
+why = "Du behältst zwei Bauern mehr und stehst sehr fest."
+my_ideas = ["Sc3 stützt den Bauern d5 [%cal Gb1c3]", "Lb3 zieht den Läufer in Sicherheit [%cal Gc4b3]", "a4 bremst Schwarz am Damenflügel [%cal Ga2a4]"]
+opponent_ideas = ["...Sb6 greift d5 und Lc4 an [%cal Rd7b6]", "...Kh8 weicht der Diagonale aus [%cal Rg8h8]"]
+continuation = "8...Kh8 9.Sc3: Du gewinnst mit zwei Mehrbauern."
+
+[[variations]]
+id = "lettisch-df6"
+file = "lettisch-df6.pgn"
+group = "lettisch"
+title = "Lettisch 3...Df6 4.d4"
+intro = "Schwarz greift deinen Springer an, statt den Bauern zurückzuholen."
+quiz = "Welche Figur greift deine Dame an? [%cal Gd3g6]"
+[variations.summary]
+why = "Mit d4 und f3 zerlegst du sein Bauernzentrum."
+my_ideas = ["Se3 schaut nach f5 und d5 [%cal Gc4e3]", "Le3, dann lange Rochade [%cal Gc1e3]", "Kurz rochieren für Druck auf der f-Linie [%cal Ge1g1]"]
+opponent_ideas = ["...Dg4 bietet den Damentausch an [%cal Rg6g4]", "...Df7 zieht die Dame zurück [%cal Rg6f7]"]
+continuation = "9...Dg4 10.De3+ De6 11.0-0: Du stehst klar besser."

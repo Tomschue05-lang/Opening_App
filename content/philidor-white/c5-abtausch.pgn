@@ -1,0 +1,21 @@
+[Event "Philidor Defense: 4...c5 5.Sf3 mit kurzer Rochade"]
+[Result "*"]
+
+1. e4 { Du nimmst Raum und machst Dame und Läufer frei. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5
+2. Nf3 { Entwickelt und greift e5 an. [%cal Gf3e5] [%hint Entwickle mit einem Angriff.] }
+2... d6 { Schwarz deckt e5 und öffnet dem Lc8 den Weg. [%cal Rc8g4] }
+3. d4 { Fordert e5 heraus und öffnet den Lc1. [%cal Gd4e5] [%hint Greif den schwarzen Zentrumsbauern an.] }
+( 3. Bc4 )
+3... exd4
+4. Nxd4 { Schlägt zurück und steht stark in der Mitte. [%csl Yf5] [%hint Hol den Bauern mit einer Figur zurück.] }
+4... c5 { Schwarz vertreibt den Springer, gibt aber d5 auf. [%csl Yd5] }
+5. Nf3 { Zurück mit dem Springer, d6 bleibt schwach. [%cal Gd1d6] [%hint Rette den Springer und behalte Druck.] }
+5... Nc6
+6. Nc3 { Entwickelt und greift nach dem Feld d5. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
+( 6. Bc4 )
+6... Nf6
+7. Bc4 { Zielt auf f7, Sg5 liegt in der Luft. [%cal Gc4f7,Gf3g5] [%hint Bring den Läufer gegen den König.] }
+7... Be7
+8. O-O { Sicher den König, dann folgen Te1 und Lf4. [%cal Gc1f4] [%hint Erst rochieren, dann weiter planen.] }
+*
