@@ -18,7 +18,7 @@
 7... Nc6 { Dein Springer drückt auf d4. [%cal Gc6d4] [%hint Greif d4 mit dem Springer an.] }
 8. O-O { Weiß ist sicher. }
 8... O-O-O { Lange Rochade, Turm auf die d-Linie. [%hint Sichere den König und aktiviere den Turm.] }
-( 8... Nxd4?? { 9.Dxd4! Dxd4 10.Sxd4 gewinnt eine Figur: Der Springer f3 war nicht gefesselt genug. Entwickle mit 8...e6. [%cal Rd1d4] } )
+( 8... Nxd4?? { 9.Dxd4! Dxd4 10.Sxd4 gewinnt eine Figur: Der Springer f3 war nicht gefesselt genug. Rochiere mit 8...0-0-0, dann drückt dein Turm auf d4. [%cal Rd1d4] } )
 9. d5 { Weiß jagt den Springer. Droht: dxc6. [%cal Rd5c6] }
 9... Ne5 { Der Springer geht ins Zentrum. [%hint Spring nach e5.] }
 10. Bf4 { Weiß fesselt den Se5 an deine Dame. Droht: Lxe5. [%cal Rf4e5] }
@@ -26,7 +26,7 @@
 ( 10... Nxd5?? { 11.Lxe5 nimmt den Springer und greift die Dame an. Tausch zuerst mit 10...Sxf3+. [%cal Rf4e5] } )
 11. Bxf3 { Weiß nimmt zurück und greift Lg4 und Dame an. Droht: Lxd6. [%cal Rf4d6] }
 11... Bxf3 { Du tauschst. Droht: Lxd1. [%cal Gf3d1] [%hint Nimm mit dem Läufer zurück.] }
-( 11... e5?? { 12.Lxg4+ nimmt den Läufer mit Schach. Decke ihn mit 11...Dd7. [%cal Rf3g4] } )
+( 11... e5?? { 12.Lxg4+ nimmt den Läufer mit Schach. Tausch zuerst mit 11...Lxf3. [%cal Rf3g4] } )
 12. Qxf3 { Weiß nimmt zurück. Droht: Lxd6. [%cal Rf4d6] }
 12... e5 { Du schützt deine Dame vor dem Lf4 und greifst ihn an. Droht: exf4. [%cal Ge5f4] [%hint Vertreib den Läufer mit einem Bauern.] }
 13. dxe6 { Weiß nimmt im Vorbeigehen. Droht: Lxd6. [%cal Rf4d6] }
