@@ -1,14 +1,4 @@
 [Event "Grünfeld: Abtausch 7.Lc4 c5 8.Se2 Sc6 9.Le3 0-0 10.0-0 Lg4"]
 [Result "*"]
 
-1. d4 Nf6 { [%hint Entwickle den Springer mit Druck auf e4.] } 2. c4 g6 { [%hint Bereite das Fianchetto vor.] } 3. Nc3 d5 { [%cal Gd5c4] [%hint Greif das Zentrum sofort an.] }
-4. cxd5 Nxd5 { [%hint Schlag zurück und behalte den Druck.] }
-5. e4 Nxc3 { [%hint Tausche den starken Springer ab.] }
-6. bxc3 Bg7 { [%cal Gg7c3] [%hint Der Läufer zielt auf das Zentrum.] }
-7. Bc4 c5 { Gegenschlag im Zentrum. [%cal Gc5d4] [%hint Greif d4 mit einem Flügelbauern an.] }
-8. Ne2 Nc6 { Zweiter Angreifer auf d4. [%cal Gc6d4] [%hint Entwickle den Springer mit Druck auf d4.] }
-9. Be3 O-O { [%hint Bring den König in Sicherheit.] }
-10. O-O Bg4 { Druck auf Se2 und d4. [%cal Gg4e2] [%hint Fessle den Springer.] }
-11. f3 Na5 { Du vertreibst den Läufer c4. [%cal Ga5c4] [%hint Vertreib den Läufer.] }
-12. Bd3 Be6 { [%hint Entwickle den Läufer mit Druck auf c4.] }
-*
+1. d4 { Weiß nimmt das Zentrum. } 1... Nf6 { Schwarz entwickelt den Königsspringer und greift e4/d5 an. [%hint Entwickle den Springer mit Druck auf e4.] } 2. c4 { Weiß nimmt Raum am Damenflügel und drückt auf d5. } 2... g6 { Schwarz bereitet das Fianchetto vor. [%hint Bereite das Fianchetto vor.] } 3. Nc3 { Weiß entwickelt den Damenspringer und deckt e4/d5. } 3... d5 { Schwarz besetzt die Mitte. [%cal Gd5c4] [%hint Greif das Zentrum sofort an.] } 4. cxd5 { Weiß tauscht Bauern und verändert die Struktur. Droht: e4. } 4... Nxd5 { Schwarz schlägt und tauscht Material. [%hint Schlag zurück und behalte den Druck.] } 5. e4 { Weiß besetzt das Zentrum und öffnet Läufer und Dame. Droht: exd5. } 5... Nxc3 { Schwarz schlägt und tauscht Material. Droht: Sxd1. [%hint Tausche den starken Springer ab.] } 6. bxc3 { Weiß tauscht Bauern und verändert die Struktur. } 6... Bg7 { Schwarz stellt den Läufer auf die lange Diagonale. [%cal Gg7c3] [%hint Der Läufer zielt auf das Zentrum.] } 7. Bc4 { Weiß zielt auf f7. } 7... c5 { Gegenschlag im Zentrum. [%cal Gc5d4] [%hint Greif d4 mit einem Flügelbauern an.] } 8. Ne2 { Weiß stellt den Springer um. } 8... Nc6 { Zweiter Angreifer auf d4. [%cal Gc6d4] [%hint Entwickle den Springer mit Druck auf d4.] } 9. Be3 { Weiß entwickelt den Damenläufer und deckt das Zentrum. } 9... O-O { Schwarz bringt den König in Sicherheit. [%hint Bring den König in Sicherheit.] } 10. O-O { Weiß bringt den König in Sicherheit. } 10... Bg4 { Druck auf Se2 und d4. [%cal Gg4e2] [%hint Fessle den Springer.] } 11. f3 { Weiß stützt e4. Droht: fxg4. } 11... Na5 { Du vertreibst den Läufer c4. [%cal Ga5c4] [%hint Vertreib den Läufer.] } 12. Bd3 { Weiß stellt den Läufer auf die Diagonale zum Königsflügel. Droht: fxg4. } 12... Be6 { Schwarz entwickelt den Damenläufer. Droht: Lc4. [%hint Entwickle den Läufer mit Druck auf c4.] } *

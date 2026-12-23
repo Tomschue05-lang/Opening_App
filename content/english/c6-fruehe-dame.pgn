@@ -1,20 +1,4 @@
 [Event "English Opening: 1...c6: 5.Sc3 gegen die frühe Dame"]
 [Result "*"]
 
-1. c4 { Die Englische Eröffnung: c4 kontrolliert d5. [%hint Kontrolliere d5 mit dem Flügelbauern.] }
-1... c6
-2. e4 { Du besetzt das Zentrum. [%hint Besetze das Zentrum mit dem Königsbauern.] }
-2... d5
-3. exd5 { Du tauschst und öffnest. [%hint Tausche und öffne die Mitte.] }
-3... cxd5
-4. cxd5 { [%hint Tausche und gewinne Raum.] }
-4... Qxd5 { Schwarz nimmt zurück, die Dame steht früh im Freien. [%cal Rd5a2] }
-5. Nc3 { Die schwarze Dame steht im Weg, du gewinnst Zeit. [%cal Gc3d5] [%hint Entwickle mit Angriff auf die Dame.] }
-5... Qd8
-6. d4 { Du holst dir das Zentrum und öffnest den Lc1. [%cal Gd4e5] [%hint Setz einen Bauern ins Zentrum.] }
-( 6. Nf3 )
-6... Nf6
-7. Nf3 { Der Springer deckt d4 und hilft bei der Rochade. [%cal Gf3d4] [%hint Schütz deinen Zentrumsbauern.] }
-7... Bg4
-8. Be2 { Du entfesselst den Springer und machst die Rochade frei. [%cal Ge2f3,Ge1g1] [%hint Brich die Fesselung auf.] }
-*
+1. c4 { Die Englische Eröffnung: c4 kontrolliert d5. [%hint Kontrolliere d5 mit dem Flügelbauern.] } 1... c6 { Schwarz stützt d5 mit dem c-Bauern. } 2. e4 { Du besetzt das Zentrum. [%hint Besetze das Zentrum mit dem Königsbauern.] } 2... d5 { Schwarz besetzt die Mitte. Droht: dxe4. } 3. exd5 { Du tauschst und öffnest. [%hint Tausche und öffne die Mitte.] } 3... cxd5 { Schwarz tauscht Bauern und verändert die Struktur. Droht: d4. } 4. cxd5 { Weiß tauscht Bauern und verändert die Struktur. [%hint Tausche und gewinne Raum.] } 4... Qxd5 { Schwarz nimmt zurück, die Dame steht früh im Freien. [%cal Rd5a2] } 5. Nc3 { Die schwarze Dame steht im Weg, du gewinnst Zeit. [%cal Gc3d5] [%hint Entwickle mit Angriff auf die Dame.] } 5... Qd8 { Schwarz zieht die Dame zurück. } 6. d4 { Du holst dir das Zentrum und öffnest den Lc1. [%cal Gd4e5] [%hint Setz einen Bauern ins Zentrum.] } ( 6. Nf3 ) 6... Nf6 { Schwarz entwickelt den Königsspringer und greift e4/d5 an. } 7. Nf3 { Der Springer deckt d4 und hilft bei der Rochade. [%cal Gf3d4] [%hint Schütz deinen Zentrumsbauern.] } 7... Bg4 { Schwarz fesselt den Springer. Droht: e6. } 8. Be2 { Du entfesselst den Springer und machst die Rochade frei. [%cal Ge2f3,Ge1g1] [%hint Brich die Fesselung auf.] } *

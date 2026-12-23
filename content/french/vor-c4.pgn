@@ -1,16 +1,4 @@
 [Event "Französisch: Vorstoß 6.a3 c4"]
 [Result "*"]
 
-1. e4 e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] }
-2. d4 d5 { Der Angriff auf e4: Weiß muss sich entscheiden. [%cal Gd5e4] [%hint Greif e4 mit dem Damenbauern an.] }
-3. e5 { Der Vorstoß: Weiß sperrt das Zentrum und gewinnt Raum. }
-3... c5 { Greif die Bauernkette sofort an ihrer Basis an. [%cal Gc5d4] [%hint Greif d4 mit einem Bauern an.] }
-4. c3 Nc6 { Mehr Druck auf d4. [%cal Gc6d4] [%hint Noch eine Figur gegen d4.] }
-5. Nf3 Qb6 { Die Dame greift d4 und b2 an. [%cal Gb6d4,Gb6b2] [%hint Die Dame gegen d4 und b2.] }
-6. a3 { Weiß will b4 spielen und Raum am Damenflügel gewinnen. [%cal Rb2b4] }
-6... c4 { Schließ den Damenflügel: b4 wird schwerer, b3 ist ein Ziel. [%cal Gc4b3] [%hint Blockiere den Damenflügel mit dem c-Bauern.] }
-( 6... a5 { Auch spielbar, aber hier lernst du ...c4. } )
-7. Nbd2 Na5 { Der Springer zielt auf b3. [%cal Ga5b3] [%hint Der Springer will nach b3.] }
-8. Be2 Bd7 { Entwickeln, ...Lb5 ist möglich. [%cal Gd7b5] [%hint Entwickle den Damenläufer.] }
-9. O-O Ne7 { Der Springer geht nach c6 oder f5. [%cal Ge7f5] [%hint Entwickle den Königsspringer über e7.] }
-*
+1. e4 { Weiß besetzt das Zentrum und öffnet Läufer und Dame. } 1... e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] } 2. d4 { Weiß nimmt das Zentrum. } 2... d5 { Der Angriff auf e4: Weiß muss sich entscheiden. [%cal Gd5e4] [%hint Greif e4 mit dem Damenbauern an.] } 3. e5 { Der Vorstoß: Weiß sperrt das Zentrum und gewinnt Raum. } 3... c5 { Greif die Bauernkette sofort an ihrer Basis an. [%cal Gc5d4] [%hint Greif d4 mit einem Bauern an.] } 4. c3 { Weiß stützt das Zentrum d4. } 4... Nc6 { Mehr Druck auf d4. [%cal Gc6d4] [%hint Noch eine Figur gegen d4.] } 5. Nf3 { Weiß entwickelt den Königsspringer und kontrolliert e5/d4. } 5... Qb6 { Die Dame greift d4 und b2 an. [%cal Gb6d4,Gb6b2] [%hint Die Dame gegen d4 und b2.] } 6. a3 { Weiß will b4 spielen und Raum am Damenflügel gewinnen. [%cal Rb2b4] } 6... c4 { Schließ den Damenflügel: b4 wird schwerer, b3 ist ein Ziel. [%cal Gc4b3] [%hint Blockiere den Damenflügel mit dem c-Bauern.] } ( 6... a5 { Auch spielbar, aber hier lernst du ...c4. } ) 7. Nbd2 { Weiß entwickelt den Damenspringer flexibel. } 7... Na5 { Der Springer zielt auf b3. [%cal Ga5b3] [%hint Der Springer will nach b3.] } 8. Be2 { Weiß entwickelt den Königsläufer und bereitet die Rochade vor. } 8... Bd7 { Entwickeln, ...Lb5 ist möglich. [%cal Gd7b5] [%hint Entwickle den Damenläufer.] } 9. O-O { Weiß bringt den König in Sicherheit. } 9... Ne7 { Der Springer geht nach c6 oder f5. [%cal Ge7f5] [%hint Entwickle den Königsspringer über e7.] } *

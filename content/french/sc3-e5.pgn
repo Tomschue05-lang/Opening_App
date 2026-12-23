@@ -1,14 +1,4 @@
 [Event "Französisch: Klassisch 4.e5 (Steinitz)"]
 [Result "*"]
 
-1. e4 e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] }
-2. d4 d5 { Der Angriff auf e4: Weiß muss sich entscheiden. [%cal Gd5e4] [%hint Greif e4 mit dem Damenbauern an.] }
-3. Nc3 Nf6 { Klassisch: Druck auf e4. [%cal Gf6e4] [%hint Greif e4 mit dem Springer an.] }
-4. e5 Nfd7 { Der Springer weicht aus und stützt ...c5. [%cal Gd7c5] [%hint Weiche mit dem Springer Richtung Damenflügel aus.] }
-5. f4 c5 { Die Basis d4 angreifen, wie immer im Franzosen. [%cal Gc5d4] [%hint Greif d4 an.] }
-6. Nf3 Nc6 { Mehr Druck auf d4. [%hint Noch eine Figur gegen d4.] }
-7. Be3 cxd4 { [%hint Tausch auf d4.] }
-8. Nxd4 Bc5 { Fesselt den Sd4 an den Le3. [%cal Gc5e3] [%hint Greif den Springer auf d4 mit dem Läufer an.] }
-9. Qd2 O-O { König in Sicherheit. [%hint Rochiere.] }
-10. O-O-O a6 { Bereitet ...b5 und den Angriff am Damenflügel vor. [%cal Gb7b5] [%hint Bereite den Bauernsturm am Damenflügel vor.] }
-*
+1. e4 { Weiß besetzt das Zentrum und öffnet Läufer und Dame. } 1... e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] } 2. d4 { Weiß nimmt das Zentrum. } 2... d5 { Der Angriff auf e4: Weiß muss sich entscheiden. [%cal Gd5e4] [%hint Greif e4 mit dem Damenbauern an.] } 3. Nc3 { Weiß entwickelt den Damenspringer und deckt e4/d5. } 3... Nf6 { Klassisch: Druck auf e4. [%cal Gf6e4] [%hint Greif e4 mit dem Springer an.] } 4. e5 { Weiß stellt einen Bauern ins Zentrum. Droht: exf6. } 4... Nfd7 { Der Springer weicht aus und stützt ...c5. [%cal Gd7c5] [%hint Weiche mit dem Springer Richtung Damenflügel aus.] } 5. f4 { Weiß nimmt Raum und zielt auf e5. } 5... c5 { Die Basis d4 angreifen, wie immer im Franzosen. [%cal Gc5d4] [%hint Greif d4 an.] } 6. Nf3 { Weiß entwickelt den Königsspringer und kontrolliert e5/d4. } 6... Nc6 { Mehr Druck auf d4. [%hint Noch eine Figur gegen d4.] } 7. Be3 { Weiß entwickelt den Damenläufer und deckt das Zentrum. } 7... cxd4 { Schwarz tauscht Bauern und verändert die Struktur. Droht: dxe3. [%hint Tausch auf d4.] } 8. Nxd4 { Weiß schlägt und tauscht Material. } 8... Bc5 { Fesselt den Sd4 an den Le3. [%cal Gc5e3] [%hint Greif den Springer auf d4 mit dem Läufer an.] } 9. Qd2 { Weiß entwickelt die Dame. } 9... O-O { König in Sicherheit. [%hint Rochiere.] } 10. O-O-O { Weiß rochiert lang. } 10... a6 { Bereitet ...b5 und den Angriff am Damenflügel vor. [%cal Gb7b5] [%hint Bereite den Bauernsturm am Damenflügel vor.] } *

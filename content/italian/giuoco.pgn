@@ -1,18 +1,4 @@
 [Event "Italienisch: Giuoco Pianissimo"]
 [Result "*"]
 
-1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
-1... e5 2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
-2... Nc6 3. Bc4 { Die Italienische Partie: Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum schwächsten Punkt f7.] }
-3... Bc5 4. c3 { Bereitet d4 vor und nimmt dem Lc5 das Feld d4. [%cal Gc3d4] [%hint Bereite d4 mit einem Bauern vor.] }
-4... Nf6 5. d3 { Ruhig: e4 gedeckt, kein offenes Zentrum. [%cal Gd3e4] [%hint Decke e4 mit dem d-Bauern.] }
-( 5. d4 { Auch spielbar (Möller-Angriff), hier lernst du den ruhigen Aufbau. } )
-5... d6 6. O-O { König sicher, und der Turm kommt nach e1. [%cal Gf1e1] [%hint Rochiere.] }
-6... O-O 7. Re1 { Turm auf die e-Linie, später d4. [%cal Ge1e5] [%hint Turm auf die e-Linie.] }
-7... a6 8. a4 { Raum am Damenflügel, verhindert ...b5. [%cal Ga4b5] [%hint Verhindere ...b5.] }
-8... Ba7 9. h3 { Nimmt dem Lc8 das Feld g4. [%cal Gh3g4] [%hint Nimm dem Läufer das Feld g4.] }
-9... h6 10. Nbd2 { Der Springer geht über f1 nach g3. [%cal Gd2f1] [%hint Entwickle den Damenspringer nach d2.] }
-10... Re8 11. Nf1 { Unterwegs nach g3, nah am schwarzen König. [%cal Gf1g3] [%hint Der Springer geht weiter Richtung Königsflügel.] }
-11... Be6 12. Bxe6 { Sonst nimmt Schwarz auf c4 und du bekommst Doppelbauern. [%cal Re6c4] [%hint Tausch die Läufer.] }
-12... Rxe6 13. Ng3 { Dann d4 oder Sh4-f5. [%cal Gg3f5] [%hint Bring den Springer nach g3.] }
-*
+1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum. } 2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] } 2... Nc6 { Schwarz entwickelt den Damenspringer und deckt das Zentrum. } 3. Bc4 { Die Italienische Partie: Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum schwächsten Punkt f7.] } 3... Bc5 { Schwarz zielt auf f2. } 4. c3 { Bereitet d4 vor und nimmt dem Lc5 das Feld d4. [%cal Gc3d4] [%hint Bereite d4 mit einem Bauern vor.] } 4... Nf6 { Schwarz entwickelt den Königsspringer und greift e4/d5 an. Droht: Sxe4. } 5. d3 { Ruhig: e4 gedeckt, kein offenes Zentrum. [%cal Gd3e4] [%hint Decke e4 mit dem d-Bauern.] } ( 5. d4 { Auch spielbar (Möller-Angriff), hier lernst du den ruhigen Aufbau. } ) 5... d6 { Schwarz deckt das Zentrum und öffnet den Damenläufer. } 6. O-O { König sicher, und der Turm kommt nach e1. [%cal Gf1e1] [%hint Rochiere.] } 6... O-O { Schwarz bringt den König in Sicherheit. } 7. Re1 { Turm auf die e-Linie, später d4. [%cal Ge1e5] [%hint Turm auf die e-Linie.] } 7... a6 { Schwarz nimmt dem Gegner das Feld b5. } 8. a4 { Raum am Damenflügel, verhindert ...b5. [%cal Ga4b5] [%hint Verhindere ...b5.] } 8... Ba7 { Schwarz verbessert eine Figur. } 9. h3 { Nimmt dem Lc8 das Feld g4. [%cal Gh3g4] [%hint Nimm dem Läufer das Feld g4.] } 9... h6 { Schwarz fragt die Figur auf g5. } 10. Nbd2 { Der Springer geht über f1 nach g3. [%cal Gd2f1] [%hint Entwickle den Damenspringer nach d2.] } 10... Re8 { Schwarz stellt den Turm auf die e-Linie. } 11. Nf1 { Unterwegs nach g3, nah am schwarzen König. [%cal Gf1g3] [%hint Der Springer geht weiter Richtung Königsflügel.] } 11... Be6 { Schwarz entwickelt den Damenläufer. Droht: Sxe4. } 12. Bxe6 { Sonst nimmt Schwarz auf c4 und du bekommst Doppelbauern. [%cal Re6c4] [%hint Tausch die Läufer.] } 12... Rxe6 { Schwarz schlägt und tauscht Material. } 13. Ng3 { Dann d4 oder Sh4-f5. [%cal Gg3f5] [%hint Bring den Springer nach g3.] } *

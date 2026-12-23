@@ -1,11 +1,4 @@
 [Event "Grünfeld: Russisch 5.Db3 dxc4 6.Dxc4 0-0 7.e4 Lg4"]
 [Result "*"]
 
-1. d4 Nf6 { [%hint Entwickle den Springer mit Druck auf e4.] } 2. c4 g6 { [%hint Bereite das Fianchetto vor.] } 3. Nc3 d5 { [%cal Gd5c4] [%hint Greif das Zentrum sofort an.] }
-4. Nf3 Bg7 { [%hint Der Läufer zielt auf das Zentrum.] }
-5. Qb3 dxc4 { [%hint Nimm den Bauern und entlaste d5.] }
-6. Qxc4 O-O { [%hint Bring den König in Sicherheit.] }
-7. e4 Bg4 { Smyslow-Variante: Fessle den Springer f3. [%cal Gg4f3] [%hint Fessle den Springer.] }
-8. Be3 Nfd7 { Der Springer macht Platz und stützt c5. [%cal Gf6d7] [%hint Der Springer macht Platz und stützt c5.] }
-9. Qb3 c5 { [%cal Gc5d4] [%hint Greif d4 mit einem Flügelbauern an.] }
-*
+1. d4 { Weiß nimmt das Zentrum. } 1... Nf6 { Schwarz entwickelt den Königsspringer und greift e4/d5 an. [%hint Entwickle den Springer mit Druck auf e4.] } 2. c4 { Weiß nimmt Raum am Damenflügel und drückt auf d5. } 2... g6 { Schwarz bereitet das Fianchetto vor. [%hint Bereite das Fianchetto vor.] } 3. Nc3 { Weiß entwickelt den Damenspringer und deckt e4/d5. } 3... d5 { Schwarz besetzt die Mitte. [%cal Gd5c4] [%hint Greif das Zentrum sofort an.] } 4. Nf3 { Weiß entwickelt den Königsspringer und kontrolliert e5/d4. Droht: cxd5. } 4... Bg7 { Schwarz stellt den Läufer auf die lange Diagonale. [%hint Der Läufer zielt auf das Zentrum.] } 5. Qb3 { Weiß greift mit der Dame b7/f7 an. Droht: cxd5. } 5... dxc4 { Schwarz tauscht Bauern und verändert die Struktur. Droht: cxb3. [%hint Nimm den Bauern und entlaste d5.] } 6. Qxc4 { Weiß schlägt und tauscht Material. } 6... O-O { Schwarz bringt den König in Sicherheit. [%hint Bring den König in Sicherheit.] } 7. e4 { Weiß besetzt das Zentrum und öffnet Läufer und Dame. } 7... Bg4 { Smyslow-Variante: Fessle den Springer f3. [%cal Gg4f3] [%hint Fessle den Springer.] } 8. Be3 { Weiß entwickelt den Damenläufer und deckt das Zentrum. } 8... Nfd7 { Der Springer macht Platz und stützt c5. [%cal Gf6d7] [%hint Der Springer macht Platz und stützt c5.] } 9. Qb3 { Weiß greift mit der Dame b7/f7 an. } 9... c5 { Schwarz greift das Zentrum von der Seite an. Droht: Lxf3. [%cal Gc5d4] [%hint Greif d4 mit einem Flügelbauern an.] } *

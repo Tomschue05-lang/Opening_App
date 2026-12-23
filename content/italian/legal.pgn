@@ -1,13 +1,4 @@
 [Event "Italienisch: Seekadettenmatt (Falle)"]
 [Result "*"]
 
-1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
-1... e5 2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
-2... Nc6 3. Bc4 { Die Italienische Partie: Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum schwächsten Punkt f7.] }
-3... d6 4. Nc3 { Entwickelt und kontrolliert d5, das wird gleich wichtig. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
-4... Bg4 5. h3 { Frag den Läufer. [%hint Stell dem Läufer auf g4 eine Frage.] }
-5... Bh5 { Ein Fehler: Jetzt klappt das Damenopfer. }
-6. Nxe5 { Opfere die Dame! Nach ...Lxd1 folgt Matt. [%cal Ge5f7] [%hint Schlag auf e5, obwohl die Dame hängt.] }
-6... Bxd1 7. Bxf7+ { Der König hat nur noch das Feld e7. [%csl Re7] [%hint Schach mit dem Läufer auf f7.] }
-7... Ke7 8. Nd5# { Matt mit drei Leichtfiguren. [%hint Der letzte Springer setzt matt.] }
-*
+1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum. } 2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] } 2... Nc6 { Schwarz entwickelt den Damenspringer und deckt das Zentrum. } 3. Bc4 { Die Italienische Partie: Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum schwächsten Punkt f7.] } 3... d6 { Schwarz deckt das Zentrum und öffnet den Damenläufer. } 4. Nc3 { Entwickelt und kontrolliert d5, das wird gleich wichtig. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] } 4... Bg4 { Schwarz fesselt den Springer. } 5. h3 { Frag den Läufer. [%hint Stell dem Läufer auf g4 eine Frage.] } 5... Bh5 { Ein Fehler: Jetzt klappt das Damenopfer. } 6. Nxe5 { Opfere die Dame! Nach ...Lxd1 folgt Matt. [%cal Ge5f7] [%hint Schlag auf e5, obwohl die Dame hängt.] } 6... Bxd1 { Schwarz schlägt und tauscht Material. Droht: Sxe5. } 7. Bxf7+ { Der König hat nur noch das Feld e7. [%csl Re7] [%hint Schach mit dem Läufer auf f7.] } 7... Ke7 { Schwarz verbessert eine Figur. Droht: dxe5. } 8. Nd5# { Matt mit drei Leichtfiguren. [%hint Der letzte Springer setzt matt.] } *

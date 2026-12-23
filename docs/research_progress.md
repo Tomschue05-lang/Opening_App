@@ -23,12 +23,12 @@ Ablauf je Opening: 1. jeder Halbzug mit Idee und Drohung, 2. häufige Amateurfeh
 | 15 | Danish Gambit (`danish-gambit`) | Weiß | 11 | 1 | fertig (Engine-Drohungen) |
 | 16 | Dutch Defense (`dutch`) | Schwarz | 11 | 1 | fertig (Engine-Drohungen) |
 | 17 | Elephant Gambit (`elephant-gambit`) | Schwarz | 12 | 1 | fertig (Engine-Drohungen) |
-| 18 | English Opening (`english`) | Weiß | 11 | 0 | offen |
+| 18 | English Opening (`english`) | Weiß | 11 | 0,5 | Basis: Vorlagentexte + Engine-Drohungen; Texte einzeln nachschärfen |
 | 19 | Englund Gambit (`englund-gambit`) | Schwarz | 8 | 1 | fertig (Engine-Drohungen) |
 | 20 | Four Knights Game (`four-knights`) | Weiß | 9 | 1 | fertig (Engine-Drohungen) |
-| 21 | French Defense (`french`) | Schwarz | 13 | 0 | offen |
-| 22 | Grünfeld Defense (`gruenfeld`) | Schwarz | 7 | 0 | offen |
-| 23 | Italian Game (`italian`) | Weiß | 19 | 0 | offen |
+| 21 | French Defense (`french`) | Schwarz | 13 | 0,5 | Basis: Vorlagentexte + Engine-Drohungen; Texte einzeln nachschärfen |
+| 22 | Grünfeld Defense (`gruenfeld`) | Schwarz | 7 | 0,5 | Basis: Vorlagentexte + Engine-Drohungen; Texte einzeln nachschärfen |
+| 23 | Italian Game (`italian`) | Weiß | 19 | 0,5 | Basis: Vorlagentexte + Engine-Drohungen; Texte einzeln nachschärfen |
 | 24 | King's Gambit (`kings-gambit`) | Weiß | 12 | 0 | offen |
 | 25 | King's Indian Defense (`kings-indian`) | Schwarz | 10 | 0 | offen |
 | 26 | Nimzo-Larsen Attack (`larsen`) | Weiß | 10 | 0 | offen |

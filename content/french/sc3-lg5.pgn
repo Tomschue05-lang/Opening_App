@@ -1,15 +1,4 @@
 [Event "Französisch: Klassisch 4.Lg5"]
 [Result "*"]
 
-1. e4 e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] }
-2. d4 d5 { Der Angriff auf e4: Weiß muss sich entscheiden. [%cal Gd5e4] [%hint Greif e4 mit dem Damenbauern an.] }
-3. Nc3 Nf6 { [%hint Greif e4 mit dem Springer an.] }
-4. Bg5 Be7 { Löst die Fesselung. [%cal Ge7f6] [%hint Heb die Fesselung mit dem Läufer auf.] }
-( 4... dxe4 { Auch spielbar (Burn-Variante), aber hier lernst du ...Le7. } )
-5. e5 Nfd7 { [%hint Weiche mit dem Springer aus.] }
-6. Bxe7 Qxe7 { [%hint Nimm mit der Dame zurück.] }
-7. f4 O-O { König sicher, dann ...c5 und ...f6. [%hint Rochiere.] }
-8. Nf3 c5 { [%hint Greif d4 an.] }
-9. dxc5 Nc6 { Entwickeln, der Bauer c5 kommt zurück. [%cal Gd7c5] [%hint Entwickle den Damenspringer.] }
-10. Bd3 f6 { Die Bauernkette brechen, die f-Linie öffnet sich. [%cal Gf6e5] [%hint Greif e5 mit dem f-Bauern an.] }
-*
+1. e4 { Weiß besetzt das Zentrum und öffnet Läufer und Dame. } 1... e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] } 2. d4 { Weiß nimmt das Zentrum. } 2... d5 { Der Angriff auf e4: Weiß muss sich entscheiden. [%cal Gd5e4] [%hint Greif e4 mit dem Damenbauern an.] } 3. Nc3 { Weiß entwickelt den Damenspringer und deckt e4/d5. } 3... Nf6 { Schwarz entwickelt den Königsspringer und greift e4/d5 an. Droht: Sxe4. [%hint Greif e4 mit dem Springer an.] } 4. Bg5 { Weiß fesselt den Springer. Droht: e5. } 4... Be7 { Löst die Fesselung. [%cal Ge7f6] [%hint Heb die Fesselung mit dem Läufer auf.] } ( 4... dxe4 { Auch spielbar (Burn-Variante), aber hier lernst du ...Le7. } ) 5. e5 { Weiß stellt einen Bauern ins Zentrum. Droht: exf6. } 5... Nfd7 { Schwarz zieht den Springer zurück, um das Zentrum anzugreifen. Droht: Lxg5. [%hint Weiche mit dem Springer aus.] } 6. Bxe7 { Weiß schlägt und tauscht Material. Droht: Lxd8. } 6... Qxe7 { Schwarz schlägt und tauscht Material. [%hint Nimm mit der Dame zurück.] } 7. f4 { Weiß nimmt Raum und zielt auf e5. } 7... O-O { König sicher, dann ...c5 und ...f6. [%hint Rochiere.] } 8. Nf3 { Weiß entwickelt den Königsspringer und kontrolliert e5/d4. Droht: Ld3. } 8... c5 { Schwarz greift das Zentrum von der Seite an. [%hint Greif d4 an.] } 9. dxc5 { Weiß tauscht Bauern und verändert die Struktur. } 9... Nc6 { Entwickeln, der Bauer c5 kommt zurück. [%cal Gd7c5] [%hint Entwickle den Damenspringer.] } 10. Bd3 { Weiß stellt den Läufer auf die Diagonale zum Königsflügel. Droht: Lxh7+. } 10... f6 { Die Bauernkette brechen, die f-Linie öffnet sich. [%cal Gf6e5] [%hint Greif e5 mit dem f-Bauern an.] } *

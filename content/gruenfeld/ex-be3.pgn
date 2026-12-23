@@ -1,14 +1,4 @@
 [Event "Grünfeld: Abtausch 7.Sf3 c5 8.Le3"]
 [Result "*"]
 
-1. d4 Nf6 { [%hint Entwickle den Springer mit Druck auf e4.] } 2. c4 g6 { [%hint Bereite das Fianchetto vor.] } 3. Nc3 d5 { [%cal Gd5c4] [%hint Greif das Zentrum sofort an.] }
-4. cxd5 Nxd5 { [%hint Schlag zurück und behalte den Druck.] }
-5. e4 Nxc3 { [%hint Tausche den starken Springer ab.] }
-6. bxc3 Bg7 { [%cal Gg7c3] [%hint Der Läufer zielt auf das Zentrum.] }
-7. Nf3 c5 { Druck auf d4. [%cal Gc5d4] [%hint Greif d4 mit einem Flügelbauern an.] }
-8. Be3 Qa5 { Doppelter Druck auf c3 und e4. [%cal Gd8a5] [%hint Die Dame übt Druck auf c3 und e4 aus.] }
-9. Qd2 Bg4 { Fessle den Springer, damit d4 unter Druck bleibt. [%cal Gg4f3] [%hint Fessle den Springer.] }
-10. Rb1 O-O { [%hint Bring den König in Sicherheit.] }
-11. Rxb7 Bxf3 { [%hint Zerstör die Königsstellung durch Tausch.] }
-12. gxf3 Nc6 { Jetzt fällt d4 bald. [%cal Gc6d4] [%hint Entwickle den Springer mit Druck auf d4.] }
-*
+1. d4 { Weiß nimmt das Zentrum. } 1... Nf6 { Schwarz entwickelt den Königsspringer und greift e4/d5 an. [%hint Entwickle den Springer mit Druck auf e4.] } 2. c4 { Weiß nimmt Raum am Damenflügel und drückt auf d5. } 2... g6 { Schwarz bereitet das Fianchetto vor. [%hint Bereite das Fianchetto vor.] } 3. Nc3 { Weiß entwickelt den Damenspringer und deckt e4/d5. } 3... d5 { Schwarz besetzt die Mitte. [%cal Gd5c4] [%hint Greif das Zentrum sofort an.] } 4. cxd5 { Weiß tauscht Bauern und verändert die Struktur. Droht: e4. } 4... Nxd5 { Schwarz schlägt und tauscht Material. [%hint Schlag zurück und behalte den Druck.] } 5. e4 { Weiß besetzt das Zentrum und öffnet Läufer und Dame. Droht: exd5. } 5... Nxc3 { Schwarz schlägt und tauscht Material. Droht: Sxd1. [%hint Tausche den starken Springer ab.] } 6. bxc3 { Weiß tauscht Bauern und verändert die Struktur. } 6... Bg7 { Schwarz stellt den Läufer auf die lange Diagonale. [%cal Gg7c3] [%hint Der Läufer zielt auf das Zentrum.] } 7. Nf3 { Weiß entwickelt den Königsspringer und kontrolliert e5/d4. } 7... c5 { Druck auf d4. [%cal Gc5d4] [%hint Greif d4 mit einem Flügelbauern an.] } 8. Be3 { Weiß entwickelt den Damenläufer und deckt das Zentrum. } 8... Qa5 { Doppelter Druck auf c3 und e4. [%cal Gd8a5] [%hint Die Dame übt Druck auf c3 und e4 aus.] } 9. Qd2 { Weiß entwickelt die Dame. } 9... Bg4 { Fessle den Springer, damit d4 unter Druck bleibt. [%cal Gg4f3] [%hint Fessle den Springer.] } 10. Rb1 { Weiß stellt den Turm auf die b-Linie. Droht: Txb7. } 10... O-O { Schwarz bringt den König in Sicherheit. Droht: b6. [%hint Bring den König in Sicherheit.] } 11. Rxb7 { Weiß schlägt und tauscht Material. Droht: Tb5. } 11... Bxf3 { Schwarz schlägt und tauscht Material. Droht: Lxe4. [%hint Zerstör die Königsstellung durch Tausch.] } 12. gxf3 { Weiß tauscht Bauern und verändert die Struktur. Droht: Tb5. } 12... Nc6 { Jetzt fällt d4 bald. [%cal Gc6d4] [%hint Entwickle den Springer mit Druck auf d4.] } *

@@ -1,14 +1,4 @@
 [Event "French Defense: 2.Sf3 d5: Abtausch mit 7...Lg4"]
 [Result "*"]
 
-1. e4 e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] }
-2. Nf3 { Weiß entwickelt erst und lässt das Zentrum offen. }
-2... d5 { Du greifst e4 an und besetzt das Zentrum. [%cal Gd5e4] [%hint Greif die weiße Mitte mit dem Damenbauern an.] }
-3. exd5 exd5 { Jetzt ist die Diagonale deines Lc8 offen. [%cal Gc8g4] [%hint Nimm so, dass dein Damenläufer frei wird.] }
-4. d4 Nf6 { Entwickelt den Springer und hält d5 fest. [%cal Gf6d5,Gf6e4] [%hint Bring deinen Königsspringer ins Spiel.] }
-5. Bd3 Bd6 { Der Läufer zielt Richtung h2. [%cal Gd6h2] [%hint Entwickle den Königsläufer aktiv.] }
-6. O-O O-O { Der König ist sicher, der Turm kommt ins Spiel. [%cal Gf8e8] [%hint Bring jetzt deinen König in Sicherheit.] }
-7. Bg5 Bg4 { Der Läufer fesselt den Sf3 vor der Dame. [%cal Gg4f3] [%hint Kopiere die Fessel auf der anderen Seite.] }
-8. Nbd2 Nbd7 { Der zweite Springer stützt den Sf6. [%cal Gd7f6] [%hint Decke deinen Königsspringer mit seinem Kollegen.] }
-9. c3 c6 { Ein ruhiger Stützbauer für d5. [%cal Gc6d5] [%hint Befestige dein Zentrum mit einem Flügelbauern.] }
-*
+1. e4 { Weiß besetzt das Zentrum und öffnet Läufer und Dame. } 1... e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] } 2. Nf3 { Weiß entwickelt erst und lässt das Zentrum offen. } 2... d5 { Du greifst e4 an und besetzt das Zentrum. [%cal Gd5e4] [%hint Greif die weiße Mitte mit dem Damenbauern an.] } 3. exd5 { Weiß tauscht Bauern und verändert die Struktur. Droht: dxe6. } 3... exd5 { Jetzt ist die Diagonale deines Lc8 offen. [%cal Gc8g4] [%hint Nimm so, dass dein Damenläufer frei wird.] } 4. d4 { Weiß nimmt das Zentrum. } 4... Nf6 { Entwickelt den Springer und hält d5 fest. [%cal Gf6d5,Gf6e4] [%hint Bring deinen Königsspringer ins Spiel.] } 5. Bd3 { Weiß stellt den Läufer auf die Diagonale zum Königsflügel. } 5... Bd6 { Der Läufer zielt Richtung h2. [%cal Gd6h2] [%hint Entwickle den Königsläufer aktiv.] } 6. O-O { Weiß bringt den König in Sicherheit. } 6... O-O { Der König ist sicher, der Turm kommt ins Spiel. [%cal Gf8e8] [%hint Bring jetzt deinen König in Sicherheit.] } 7. Bg5 { Weiß fesselt den Springer. } 7... Bg4 { Der Läufer fesselt den Sf3 vor der Dame. [%cal Gg4f3] [%hint Kopiere die Fessel auf der anderen Seite.] } 8. Nbd2 { Weiß entwickelt den Damenspringer flexibel. } 8... Nbd7 { Der zweite Springer stützt den Sf6. [%cal Gd7f6] [%hint Decke deinen Königsspringer mit seinem Kollegen.] } 9. c3 { Weiß stützt das Zentrum d4. } 9... c6 { Ein ruhiger Stützbauer für d5. [%cal Gc6d5] [%hint Befestige dein Zentrum mit einem Flügelbauern.] } *
