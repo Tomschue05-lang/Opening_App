@@ -1,21 +1,4 @@
 [Event "London System: 2...Lf5: Läuferangebot mit 6.Ld3 und 7.c4"]
 [Result "*"]
 
-1. d4 { [%hint Besetze das Zentrum mit dem Damenbauern.] }
-1... d5
-2. Bf4 { Der Läufer kommt vor die Bauernkette. [%cal Gc1f4] [%hint Entwickle den Läufer vor der Bauernkette.] }
-2... Bf5 { Schwarz stellt seinen Läufer aktiv heraus. [%cal Rf5c2] }
-3. e3 { Du baust ruhig, der Lf1 darf nach d3. [%cal Gf1d3] [%hint Öffne den Weg für den zweiten Läufer.] }
-3... e6
-4. Nf3 { Entwicklung zuerst, dann geht es gegen d5. [%cal Gc2c4] [%hint Bring eine Leichtfigur heraus.] }
-( 4. Bd3 )
-4... Bd6
-5. Bg3 { Du weichst dem Tausch aus und lässt Schwarz wählen. [%cal Gg3d6] [%hint Zieh den Läufer auf der Diagonale zurück.] }
-5... Nf6
-6. Bd3 { Du bietest den Tausch gegen den guten Lf5 an. [%cal Gd3f5] [%hint Stell dem schwarzen Läufer deinen entgegen.] }
-( 6. c3 )
-6... Bg6
-7. c4 { Jetzt drückst du gegen d5. [%cal Gc4d5] [%hint Greif das Zentrum mit einem Flügelbauern an.] }
-7... dxc4
-8. Bxc4 { Der Läufer kommt aktiv zurück und blickt auf e6. [%cal Gc4e6] [%hint Hol den Bauern mit dem Läufer zurück.] }
-*
+1. d4 { Weiß besetzt das Zentrum. [%hint Besetze das Zentrum mit dem Damenbauern.] } 1... d5 { Schwarz besetzt die Mitte. } 2. Bf4 { Der Läufer kommt vor die Bauernkette. [%cal Gc1f4] [%hint Entwickle den Läufer vor der Bauernkette.] } 2... Bf5 { Schwarz stellt seinen Läufer aktiv heraus. [%cal Rf5c2] } 3. e3 { Du baust ruhig, der Lf1 darf nach d3. [%cal Gf1d3] [%hint Öffne den Weg für den zweiten Läufer.] } 3... e6 { Schwarz stellt den Läufer vor die Kette. } 4. Nf3 { Entwicklung zuerst, dann geht es gegen d5. [%cal Gc2c4] [%hint Bring eine Leichtfigur heraus.] } ( 4. Bd3 ) 4... Bd6 { Weiß entwickelt, Schwarz bietet Tausch an. } 5. Bg3 { Du weichst dem Tausch aus und lässt Schwarz wählen. [%cal Gg3d6] [%hint Zieh den Läufer auf der Diagonale zurück.] } 5... Nf6 { Weiß weicht aus. } 6. Bd3 { Du bietest den Tausch gegen den guten Lf5 an. [%cal Gd3f5] [%hint Stell dem schwarzen Läufer deinen entgegen.] } ( 6. c3 ) 6... Bg6 { Weiß bietet den Läufertausch an. } 7. c4 { Jetzt drückst du gegen d5. [%cal Gc4d5] [%hint Greif das Zentrum mit einem Flügelbauern an.] } 7... dxc4 { Weiß nimmt Raum. Droht: cxd3. } 8. Bxc4 { Der Läufer kommt aktiv zurück und blickt auf e6. [%cal Gc4e6] [%hint Hol den Bauern mit dem Läufer zurück.] } *

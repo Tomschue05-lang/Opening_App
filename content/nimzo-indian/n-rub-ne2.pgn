@@ -1,14 +1,4 @@
 [Event "Nimzo-Indian Defense: Rubinstein 4.e3: 5.Se2"]
 [Result "*"]
 
-1. d4 Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Zentrumsbauer.] }
-2. c4 e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] }
-3. Nc3 Bb4 { Der Läufer fesselt Sc3 und kontrolliert e4. [%cal Gb4c3,Gb4e1] [%hint Fessle den Springer und kontrolliere e4.] }
-4. e3 O-O { Rochiere. [%hint Bring den König in Sicherheit.] }
-5. Ne2 d5 { Zentrum besetzen. [%cal Gd7d5] [%hint Besetze das Zentrum.] }
-6. a3 Be7 { Der Läufer zieht zurück, bevor Weiß mit a3 Doppelbauern vermeidet. [%cal Gb4e7] [%hint Weiche mit dem Läufer aus, bevor er getauscht wird.] }
-7. cxd5 exd5 { Du hast die Bauernstruktur ohne Schwäche. [%hint Schlag zurück, deine Bauernstruktur ist gesund.] }
-8. Nf4 c6 { Du stützt d5. [%cal Gc7c6] [%hint Stütze den Zentrumsbauern.] }
-9. Bd3 Re8 { Turm auf die e-Linie. [%cal Gf8e8] [%hint Stell den Turm auf die e-Linie.] }
-10. O-O Nbd7 { [%hint Entwickle den zweiten Springer.] }
-*
+1. d4 { Weiß besetzt das Zentrum. } 1... Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Zentrumsbauer.] } 2. c4 { Schwarz hält e4 auf, Weiß nimmt Raum. } 2... e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] } 3. Nc3 { Schwarz öffnet den Königsläufer. Droht: e4. } 3... Bb4 { Der Läufer fesselt Sc3 und kontrolliert e4. [%cal Gb4c3,Gb4e1] [%hint Fessle den Springer und kontrolliere e4.] } 4. e3 { Weiß entwickelt. } 4... O-O { Rochiere. [%hint Bring den König in Sicherheit.] } 5. Ne2 { Weiß entwickelt. } 5... d5 { Zentrum besetzen. [%cal Gd7d5] [%hint Besetze das Zentrum.] } 6. a3 { Schwarz hält die Mitte. Droht: axb4. } 6... Be7 { Der Läufer zieht zurück, bevor Weiß mit a3 Doppelbauern vermeidet. [%cal Gb4e7] [%hint Weiche mit dem Läufer aus, bevor er getauscht wird.] } 7. cxd5 { Schwarz stellt den Läufer zurück. Droht: dxe6. } 7... exd5 { Du hast die Bauernstruktur ohne Schwäche. [%hint Schlag zurück, deine Bauernstruktur ist gesund.] } 8. Nf4 { Weiß stellt den Springer. } 8... c6 { Du stützt d5. [%cal Gc7c6] [%hint Stütze den Zentrumsbauern.] } 9. Bd3 { Schwarz stützt d5. } 9... Re8 { Turm auf die e-Linie. [%cal Gf8e8] [%hint Stell den Turm auf die e-Linie.] } 10. O-O { Schwarz rochiert. } 10... Nbd7 { Schwarz entwickelt. [%hint Entwickle den zweiten Springer.] } *

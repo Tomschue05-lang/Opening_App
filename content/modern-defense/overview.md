@@ -38,3 +38,10 @@ text: Klassisch: Läufer fesselt den Sf3, dann ...e5 gegen d4.
 - Weiß bekommt viel Raum, du musst das Zentrum angreifen.
 - Gegen den 150-Angriff droht Lh6 und ein schneller Angriff.
 - Passives Spiel ohne Hebel wird gefährlich.
+
+## Fallen und Strafen
+- **e5 zu früh**: ...dxe5 und ...Sd5/...Se4 nutzen die Lücken.
+- **Offener König**: Lh6 tauscht den Lg7, danach h4-h5.
+
+## Praxis statt Engine
+Flexibel: ...g6, ...Lg7, ...d6, dann ...e5 oder ...c5.

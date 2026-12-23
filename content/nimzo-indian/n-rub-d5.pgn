@@ -1,15 +1,4 @@
 [Event "Nimzo-Indian Defense: Rubinstein 4.e3: 5.Ld3 d5"]
 [Result "*"]
 
-1. d4 Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Zentrumsbauer.] }
-2. c4 e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] }
-3. Nc3 Bb4 { Der Läufer fesselt Sc3 und kontrolliert e4. [%cal Gb4c3,Gb4e1] [%hint Fessle den Springer und kontrolliere e4.] }
-4. e3 O-O { Rochiere. [%hint Bring den König in Sicherheit.] }
-5. Bd3 d5 { Du besetzt das Zentrum. [%cal Gd7d5] [%hint Besetze das Zentrum.] }
-6. Nf3 c5 { Druck auf d4. [%cal Gc5d4] [%hint Setz d4 unter Druck.] }
-7. O-O Nc6 { Mehr Druck auf d4. [%cal Gc6d4] [%hint Erhöhe den Druck auf d4.] }
-8. a3 Bxc3 { Tausch: Weiß bekommt Doppelbauern. [%cal Gb4c3] [%hint Tausche den Läufer und schaffe Doppelbauern.] }
-9. bxc3 Qc7 { Die Dame schaut auf c3 und e5. [%cal Gd8c7] [%hint Stell die Dame auf c3 und e5 ein.] }
-10. cxd5 exd5 { Das Zentrum bleibt in deiner Hand. [%hint Schlag zurück, das Zentrum bleibt deins.] }
-11. a4 Re8 { Druck auf e-Linie und Zentrum. [%cal Gf8e8] [%hint Besetze die halboffene e-Linie.] }
-*
+1. d4 { Weiß besetzt das Zentrum. } 1... Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Zentrumsbauer.] } 2. c4 { Schwarz hält e4 auf, Weiß nimmt Raum. } 2... e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] } 3. Nc3 { Schwarz öffnet den Königsläufer. Droht: e4. } 3... Bb4 { Der Läufer fesselt Sc3 und kontrolliert e4. [%cal Gb4c3,Gb4e1] [%hint Fessle den Springer und kontrolliere e4.] } 4. e3 { Weiß entwickelt. } 4... O-O { Rochiere. [%hint Bring den König in Sicherheit.] } 5. Bd3 { Weiß entwickelt Ld3-Aufbau. } 5... d5 { Du besetzt das Zentrum. [%cal Gd7d5] [%hint Besetze das Zentrum.] } 6. Nf3 { Schwarz besetzt das Zentrum. } 6... c5 { Druck auf d4. [%cal Gc5d4] [%hint Setz d4 unter Druck.] } 7. O-O { Schwarz greift an. } 7... Nc6 { Mehr Druck auf d4. [%cal Gc6d4] [%hint Erhöhe den Druck auf d4.] } 8. a3 { Schwarz entwickelt. Droht: axb4. } 8... Bxc3 { Tausch: Weiß bekommt Doppelbauern. [%cal Gb4c3] [%hint Tausche den Läufer und schaffe Doppelbauern.] } 9. bxc3 { Schwarz tauscht. } 9... Qc7 { Die Dame schaut auf c3 und e5. [%cal Gd8c7] [%hint Stell die Dame auf c3 und e5 ein.] } 10. cxd5 { Schwarz tauscht in der Mitte. Droht: dxc6. } 10... exd5 { Das Zentrum bleibt in deiner Hand. [%hint Schlag zurück, das Zentrum bleibt deins.] } 11. a4 { Schwarz holt d5 und gewinnt b-Raum. Droht: La3. } 11... Re8 { Druck auf e-Linie und Zentrum. [%cal Gf8e8] [%hint Besetze die halboffene e-Linie.] } *

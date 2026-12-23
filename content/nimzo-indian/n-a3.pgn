@@ -1,13 +1,4 @@
 [Event "Nimzo-Indian Defense: Sämisch 4.a3"]
 [Result "*"]
 
-1. d4 Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Zentrumsbauer.] }
-2. c4 e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] }
-3. Nc3 Bb4 { Der Läufer fesselt Sc3 und kontrolliert e4. [%cal Gb4c3,Gb4e1] [%hint Fessle den Springer und kontrolliere e4.] }
-4. a3 Bxc3+ { Du tauschst den Läufer sofort und bekommst Doppelbauern für Weiß. [%hint Tausche und zerstör Weißens Bauernstruktur.] }
-5. bxc3 c5 { Der c-Bauer greift d4 an. [%cal Gc7c5] [%hint Greif d4 mit dem Flügelbauern an.] }
-6. e3 Nc6 { Der Springer greift d4 an. [%cal Gb8c6] [%hint Entwickle mit Druck auf d4.] }
-7. Bd3 O-O { Rochiere. [%hint Bring den König in Sicherheit.] }
-8. Ne2 b6 { Fianchetto: ...Lb7 und ...Se4 folgen. [%cal Gc8b7] [%hint Bereite den Läufer auf der langen Diagonale vor.] }
-9. e4 Ne8 { Der Springer geht nach e8 und wartet auf ...f5. [%cal Gf6e8] [%hint Weiche mit dem Springer aus und bereite einen Vorstoß vor.] }
-*
+1. d4 { Weiß besetzt das Zentrum. } 1... Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Zentrumsbauer.] } 2. c4 { Schwarz hält e4 auf, Weiß nimmt Raum. } 2... e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] } 3. Nc3 { Schwarz öffnet den Königsläufer. Droht: e4. } 3... Bb4 { Der Läufer fesselt Sc3 und kontrolliert e4. [%cal Gb4c3,Gb4e1] [%hint Fessle den Springer und kontrolliere e4.] } 4. a3 { Nimzo-Indisch: Schwarz fesselt den Sc3, Weiß fragt den Läufer. Droht: axb4. } 4... Bxc3+ { Du tauschst den Läufer sofort und bekommst Doppelbauern für Weiß. [%hint Tausche und zerstör Weißens Bauernstruktur.] } 5. bxc3 { Schwarz tauscht und gibt Weiß Doppelbauern. } 5... c5 { Der c-Bauer greift d4 an. [%cal Gc7c5] [%hint Greif d4 mit dem Flügelbauern an.] } 6. e3 { Schwarz greift d4 an. } 6... Nc6 { Der Springer greift d4 an. [%cal Gb8c6] [%hint Entwickle mit Druck auf d4.] } 7. Bd3 { Schwarz entwickelt gegen d4. } 7... O-O { Rochiere. [%hint Bring den König in Sicherheit.] } 8. Ne2 { Schwarz rochiert, Weiß entwickelt flexibel. } 8... b6 { Fianchetto: ...Lb7 und ...Se4 folgen. [%cal Gc8b7] [%hint Bereite den Läufer auf der langen Diagonale vor.] } 9. e4 { Schwarz plant ...La6, Weiß schiebt e4. Droht: Lg5. } 9... Ne8 { Der Springer geht nach e8 und wartet auf ...f5. [%cal Gf6e8] [%hint Weiche mit dem Springer aus und bereite einen Vorstoß vor.] } *

@@ -33,3 +33,10 @@ text: Läufer f4 zielt auf c7, e3 öffnet den zweiten Läufer.
 
 ## Risiken
 - Zu passives Spiel lässt ...c5 und ...Db6 stark wirken. Achte auf b2.
+
+## Fallen und Strafen
+- **...Qb6 gegen b2**: Qb3 oder b3 decken, nicht mit Sbd2 übersehen.
+- **Gegenläufer auf d6**: Lg3 weicht aus, hxg3 öffnet die h-Linie.
+
+## Praxis statt Engine
+Ein Aufbau gegen alles: d4, Lf4, e3, Sf3, c3, Sbd2, Ld3, 0-0, dann Se5 und e4.

@@ -1,12 +1,4 @@
 [Event "Modern Defense: 1.d4 g6 2.Sf3 mit ruhigem Aufbau"]
 [Result "*"]
 
-1. d4 g6 { Bereitet den Platz für den Läufer auf g7 vor. [%csl Yg7] [%hint Plane ein Fianchetto.] }
-2. Nf3 { Weiß entwickelt ruhig und schützt d4. [%cal Rf3d4] }
-2... Bg7 { Von g7 schaust du auf d4. [%cal Gg7d4] [%hint Entwickle den Läufer im Fianchetto.] }
-3. e3 d6 { Bereitet ...e5 vor und öffnet den Damenläufer. [%cal Gd6e5] [%hint Baue den Hebel im Zentrum auf.] }
-( 3... Nf6 )
-4. Bd3 Nf6 { Der Springer kontrolliert das Feld e4. [%cal Gf6e4] [%hint Entwickle mit Kontrolle im Zentrum.] }
-5. O-O O-O { König weg, das Zentrum kommt danach. [%hint Sichere zuerst den König.] }
-6. Nbd2 Nbd7 { Stützt ...e5 und ...c5 zugleich. [%cal Gd7e5,Gd7c5] [%hint Entwickle den Damenspringer ohne den c-Bauern zu blocken.] }
-*
+1. d4 { Weiß baut das Zentrum. } 1... g6 { Bereitet den Platz für den Läufer auf g7 vor. [%csl Yg7] [%hint Plane ein Fianchetto.] } 2. Nf3 { Weiß entwickelt ruhig und schützt d4. [%cal Rf3d4] } 2... Bg7 { Von g7 schaust du auf d4. [%cal Gg7d4] [%hint Entwickle den Läufer im Fianchetto.] } 3. e3 { Schwarz fianchettiert, Weiß stützt ruhig. } 3... d6 { Bereitet ...e5 vor und öffnet den Damenläufer. [%cal Gd6e5] [%hint Baue den Hebel im Zentrum auf.] } ( 3... Nf6 ) 4. Bd3 { Schwarz bremst e5. } 4... Nf6 { Der Springer kontrolliert das Feld e4. [%cal Gf6e4] [%hint Entwickle mit Kontrolle im Zentrum.] } 5. O-O { Schwarz entwickelt. } 5... O-O { König weg, das Zentrum kommt danach. [%hint Sichere zuerst den König.] } 6. Nbd2 { Beide rochieren, Weiß entwickelt. } 6... Nbd7 { Stützt ...e5 und ...c5 zugleich. [%cal Gd7e5,Gd7c5] [%hint Entwickle den Damenspringer ohne den c-Bauern zu blocken.] } *

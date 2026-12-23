@@ -1,17 +1,4 @@
 [Event "Modern Defense: 3.Lc4 d6: Gabeltrick gegen den Läufer"]
 [Result "*"]
 
-1. e4 g6 { Schwarz verzichtet auf ...e5 und baut zuerst den Läufer. [%cal Gg8g6] [%hint Bereite den Läufer auf der langen Diagonale vor.] }
-2. Nf3 { Weiß entwickelt sich und wartet mit d4. [%cal Rf3d4] }
-2... Bg7 { Der Läufer zielt sofort über die lange Diagonale. [%cal Gg7b2] [%hint Stell den Königsläufer auf seine Diagonale.] }
-3. Bc4 { Weiß stellt den Läufer auf die Diagonale nach f7. [%cal Rc4f7] }
-3... d6 { Sperrt e5 ab und gibt dem Lc8 Luft. [%cal Gd6e5] [%hint Nimm dem e-Bauern den Vormarsch.] }
-( 3... e6 )
-4. d4 Nf6 { Greift e4 an, Weiß muss ihn decken. [%cal Gf6e4] [%hint Bring den Springer mit Angriff ins Spiel.] }
-( 4... Bg4? { Lxf7+ und Sg5+ kosten dich einen Bauern und die Rochade. } )
-5. Nc3 O-O { König in Sicherheit, der Turm deckt f7 mit. [%cal Gf8f7] [%hint Bring den König weg.] }
-6. O-O Nxe4 { Nimm e4, den Rest erledigt ...d5. [%cal Gd6d5] [%hint Schlag zu, ein Bauer holt die Figur zurück.] }
-( 6... Nbd7? { e5 vertreibt den Springer, e6 zerreißt dann dein Zentrum. } )
-( 6... Bg4 )
-7. Nxe4 d5 { Die Gabel bringt dir eine Figur zurück. [%cal Gd5c4,Gd5e4] [%hint Greif Läufer und Springer gleichzeitig an.] }
-*
+1. e4 { Weiß besetzt das Zentrum. } 1... g6 { Schwarz verzichtet auf ...e5 und baut zuerst den Läufer. [%cal Gg8g6] [%hint Bereite den Läufer auf der langen Diagonale vor.] } 2. Nf3 { Weiß entwickelt sich und wartet mit d4. [%cal Rf3d4] } 2... Bg7 { Der Läufer zielt sofort über die lange Diagonale. [%cal Gg7b2] [%hint Stell den Königsläufer auf seine Diagonale.] } 3. Bc4 { Weiß stellt den Läufer auf die Diagonale nach f7. [%cal Rc4f7] } 3... d6 { Sperrt e5 ab und gibt dem Lc8 Luft. [%cal Gd6e5] [%hint Nimm dem e-Bauern den Vormarsch.] } ( 3... e6 ) 4. d4 { Weiß Aufbau mit Lc4 gegen f7. } 4... Nf6 { Greift e4 an, Weiß muss ihn decken. [%cal Gf6e4] [%hint Bring den Springer mit Angriff ins Spiel.] } ( 4... Bg4 $2 { Lxf7+ und Sg5+ kosten dich einen Bauern und die Rochade. } ) 5. Nc3 { Schwarz entwickelt. } 5... O-O { König in Sicherheit, der Turm deckt f7 mit. [%cal Gf8f7] [%hint Bring den König weg.] } 6. O-O { Beide rochieren. } 6... Nxe4 { Nimm e4, den Rest erledigt ...d5. [%cal Gd6d5] [%hint Schlag zu, ein Bauer holt die Figur zurück.] } ( 6... Nbd7 $2 { e5 vertreibt den Springer, e6 zerreißt dann dein Zentrum. } ) ( 6... Bg4 ) 7. Nxe4 { Schwarz holt mit ...Sxe4 in der Mitte zurück. Droht: Sg3. } 7... d5 { Die Gabel bringt dir eine Figur zurück. [%cal Gd5c4,Gd5e4] [%hint Greif Läufer und Springer gleichzeitig an.] } *

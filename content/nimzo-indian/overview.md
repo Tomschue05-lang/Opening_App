@@ -44,3 +44,10 @@ text: Rubinstein: ...d5 und ...c5 gegen das weiße Zentrum.
 ## Risiken
 - Zähle die Tempi: Weiß will mit e4 ein Zentrum bekommen.
 - Spiel nicht unüberlegt ...Lxc3+, wenn Weiß damit Zeit gewinnt.
+
+## Fallen und Strafen
+- **Doppelbauern c3/c4**: Ziele sie mit ...b6, ...La6, ...Sc6-a5 an.
+- **e4-Zentrum**: ...d6 und ...e5 blockieren es.
+
+## Praxis statt Engine
+Sehr solide und strategisch lehrreich: erst Struktur, dann Figuren auf c4.
