@@ -1,0 +1,25 @@
+[Event "Jobava London: 3...Lf5: Bauernsturm und ...h6"]
+[Result "*"]
+
+1. d4 { Du besetzt die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... d5 { Schwarz hält in der Mitte dagegen. [%cal Rd5e4] }
+2. Nc3 { Der Springer will nach b5, nicht nur nach e4. [%cal Gc3b5] [%hint Entwickle den Damenspringer vor den c-Bauern.] }
+2... Nf6 { Schwarz entwickelt und bewacht e4. [%cal Rf6e4] }
+3. Bf4 { Läufer und Springer zielen bald gemeinsam auf c7. [%cal Gf4c7] [%hint Stell den Läufer auf die Diagonale nach c7.] }
+3... Bf5 { Schwarz bringt den Läufer vor ...e6 heraus. [%cal Rf5c2] }
+4. f3 { Du bereitest g4 vor und jagst den Läufer. [%cal Gg2g4] [%hint Bereite einen Bauernsturm gegen den Läufer vor.] }
+4... e6 { Schwarz entwickelt weiter. [%cal Rf8d6] }
+5. g4 { Du gewinnst Raum mit Angriff auf den Läufer. [%cal Gg4f5] [%hint Greif den Läufer mit dem Bauern an.] }
+( 5. e4? { 5...dxe4 6.fxe4 Sxe4 kostet einen Bauern. Greif lieber den Läufer mit 5.g4 an. [%cal Rd5e4] } )
+5... Bg6 { Der Läufer weicht aus. [%cal Rg6c2] }
+6. h4 { Du drohst h5 und fängst fast den Läufer. [%cal Gh4h5] [%hint Schieb den nächsten Bauern gegen den Läufer.] }
+6... h6 { Schwarz macht dem Läufer das Feld h7 frei. [%cal Rg6h7] }
+7. e3 { Du deckst d4 und den Lf4. [%cal Ge3d4,Ge3f4] [%hint Stütze die Mitte.] }
+7... Bd6 { Schwarz bietet den Läufertausch an. [%cal Rd6f4] }
+8. Nh3 { Schlägt Schwarz auf f4, nimmt der Springer mit Angriff auf g6 zurück. [%cal Gh3f4] [%hint Entwickle den Springer so, dass er f4 deckt.] }
+8... Bxf4 { Ein häufiger Fehler: Dein Springer kommt mit Tempo. [%cal Rd6f4] }
+9. Nxf4 { Der Springer greift den Lg6 an. [%cal Gf4g6] [%hint Nimm mit dem Springer zurück.] }
+9... Bh7 { Der Läufer weicht aus. [%cal Rg6h7] }
+10. g5 { Du greifst den Sf6 an und öffnest Linien. [%cal Gg5f6,Gg5h6] [%hint Stoß mit dem g-Bauern vor.] }
+( 10. Bb5+?! { 10...Sbd7 entwickelt Schwarz nur. Greif mit 10.g5 sofort an. [%cal Rb8d7] } )
+*

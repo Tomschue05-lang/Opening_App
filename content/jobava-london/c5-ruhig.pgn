@@ -1,0 +1,31 @@
+[Event "Jobava London: 3...c5 4...cxd4: Druck auf c6"]
+[Result "*"]
+
+1. d4 { Du besetzt die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... d5 { Schwarz hält in der Mitte dagegen. [%cal Rd5e4] }
+2. Nc3 { Der Springer will nach b5, nicht nur nach e4. [%cal Gc3b5] [%hint Entwickle den Damenspringer vor den c-Bauern.] }
+2... Nf6 { Schwarz entwickelt und bewacht e4. [%cal Rf6e4] }
+3. Bf4 { Läufer und Springer zielen bald gemeinsam auf c7. [%cal Gf4c7] [%hint Stell den Läufer auf die Diagonale nach c7.] }
+3... c5 { Schwarz greift d4 an. [%cal Rc5d4] }
+4. e3 { Du deckst d4 und öffnest dem Lf1 den Weg nach b5. [%cal Ge3d4,Gf1b5] [%hint Stütze zuerst die Mitte.] }
+( 4. Nb5? { Zu früh: 4...Da5+ 5.Sc3 cxd4 6.Dxd4 Sc6 greift deine Dame an, danach kommt ...e5. Spiel erst 4.e3. [%cal Rd8a5] } )
+4... cxd4 { Schwarz löst die Spannung auf. [%cal Rc5d4] }
+5. exd4 { Der e-Bauer schlägt, und die e-Linie ist halb offen für deine Türme. [%cal Ge3d4] [%hint Nimm mit dem Bauern zurück.] }
+( 5. Qxd4?! { 5...Sc6 greift deine Dame an und Schwarz gewinnt ein Tempo. Nimm mit 5.exd4. [%cal Rb8c6] } )
+5... a6 { Schwarz nimmt dir das Feld b5. [%cal Ra6b5] }
+6. Nf3 { Der Springer kommt mit Blick auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+6... Nc6 { Schwarz greift d4 an und bewacht e5. [%cal Rc6d4,Rc6e5] }
+7. Ne5 { Vom Vorposten aus verhinderst du ...Lg4. [%cal Ge5g4] [%hint Besetze das starke Feld in der Mitte.] }
+7... e6 { Schwarz macht dem Lf8 den Weg frei. [%cal Rf8d6] }
+8. Nxc6 { Nach dem Tausch bleibt auf c6 ein schwacher Bauer zurück. [%cal Ge5c6] [%hint Tausche die Springer.] }
+( 8. Bd3? { 8...Sxd4 gewinnt einen Bauern, denn die Dame deckt d4 nicht mehr. Tausche zuerst mit 8.Sxc6. [%cal Rc6d4] } )
+8... bxc6 { Schwarz will später ...c5 spielen. [%cal Rc6c5] }
+9. Na4 { Der Springer bewacht c5 und hält den Bauern c6 fest. [%cal Ga4c5] [%hint Stopp den Vorstoß des c-Bauern.] }
+( 9. Bd3?! { 9...c5 löst den schwachen Bauern sofort auf. Halte ihn mit 9.Sa4 fest. [%cal Rc6c5] } )
+9... Bd6 { Schwarz bietet den Läufertausch an. [%cal Rd6f4] }
+10. Bxd6 { Ohne diesen Läufer wird c5 für Schwarz noch schwächer. [%cal Gf4d6] [%hint Nimm den Läufertausch an.] }
+10... Qxd6 { Die Dame nimmt zurück. [%cal Rd8d6] }
+11. Bd3 { Der Läufer zielt auf h7. [%cal Gd3h7] [%hint Entwickle den letzten Läufer.] }
+11... O-O { Schwarz bringt den König in Sicherheit. }
+12. O-O { Dein König ist sicher, der Turm geht gleich nach e1. [%cal Gf1e1] [%hint Bring den König in Sicherheit.] }
+*

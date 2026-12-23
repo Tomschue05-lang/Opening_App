@@ -1,0 +1,29 @@
+[Event "Jobava London: 3...e6 4.Sb5 Lb4+: Kampf um c5"]
+[Result "*"]
+
+1. d4 { Du besetzt die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... d5 { Schwarz hält in der Mitte dagegen. [%cal Rd5e4] }
+2. Nc3 { Der Springer will nach b5, nicht nur nach e4. [%cal Gc3b5] [%hint Entwickle den Damenspringer vor den c-Bauern.] }
+2... Nf6 { Schwarz entwickelt und bewacht e4. [%cal Rf6e4] }
+3. Bf4 { Läufer und Springer zielen bald gemeinsam auf c7. [%cal Gf4c7] [%hint Stell den Läufer auf die Diagonale nach c7.] }
+3... e6 { Schwarz baut solide auf, sperrt aber den Lc8 ein. [%cal Rf8d6] }
+4. Nb5 { Du greifst c7 mit zwei Figuren an. [%cal Gb5c7,Gf4c7] [%hint Spring auf das Feld, von dem du c7 angreifst.] }
+4... Bb4+ { Schwarz will den Läufer nach a5 bringen und c7 decken. [%cal Rb4e1] }
+5. c3 { Du blockst das Schach und greifst den Läufer an. [%cal Gc3b4] [%hint Block das Schach mit einem Bauern.] }
+5... Ba5 { Von a5 deckt der Läufer c7. [%cal Ra5c7] }
+6. Nf3 { Du entwickelst und hältst den Druck auf c7. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+( 6. b4?! { 6...Lb6 bringt den Läufer in Sicherheit, und dein Damenflügel hat Löcher. Entwickle mit 6.Sf3. [%cal Ra5b6] } )
+6... O-O { Schwarz bringt den König in Sicherheit. }
+7. e3 { Der Lf1 deckt jetzt den Sb5. [%cal Gf1b5] [%hint Öffne dem Königsläufer den Weg.] }
+7... a6 { Schwarz vertreibt den Springer. [%cal Ra6b5] }
+8. Na3 { Der Springer geht zurück und kann über c2 weiterziehen. [%cal Ga3c2] [%hint Zieh den angegriffenen Springer zurück.] }
+( 8. b4?! { 8...axb5 9.bxa5 Txa5: Schwarz holt die Figur zurück und hat die bessere Bauernstellung. Zieh mit 8.Sa3 zurück. [%cal Ra6b5] } )
+( 8. Qa4? { 8...axb5 greift deine Dame an, der La5 ist gedeckt: Du verlierst eine Figur. [%cal Ra6b5,Ra8a5] } )
+8... c5 { Schwarz greift deine Mitte an. [%cal Rc5d4] }
+9. dxc5 { Du nimmst den Bauern, Schwarz muss ihn erst zurückholen. [%cal Gd4c5] [%hint Nimm den Bauern.] }
+9... Bc7 { Schwarz bietet den Läufertausch an. [%cal Rc7f4] }
+10. Bxc7 { Du tauschst und hältst den Mehrbauern fest. [%cal Gf4c7] [%hint Nimm den Läufertausch an.] }
+( 10. c4? { 10...La5+ 11.Ke2 kostet dich die Rochade. Tausche mit 10.Lxc7. [%cal Rc7a5] } )
+10... Qxc7 { Die Dame greift c5 an. [%cal Rc7c5] }
+11. b4 { Der Bauer deckt c5. [%cal Gb4c5] [%hint Decke den Mehrbauern.] }
+*

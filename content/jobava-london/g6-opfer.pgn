@@ -1,0 +1,27 @@
+[Event "Jobava London: 3...g6 5.h4 0-0? 6.h5: Turmopfer"]
+[Result "*"]
+
+1. d4 { Du besetzt die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... d5 { Schwarz hält in der Mitte dagegen. [%cal Rd5e4] }
+2. Nc3 { Der Springer will nach b5, nicht nur nach e4. [%cal Gc3b5] [%hint Entwickle den Damenspringer vor den c-Bauern.] }
+2... Nf6 { Schwarz entwickelt und bewacht e4. [%cal Rf6e4] }
+3. Bf4 { Läufer und Springer zielen bald gemeinsam auf c7. [%cal Gf4c7] [%hint Stell den Läufer auf die Diagonale nach c7.] }
+3... g6 { Schwarz will den Läufer auf g7 aufstellen. [%cal Rf8g7] }
+4. e3 { Du deckst d4 und den Lf4. [%cal Ge3d4,Ge3f4] [%hint Stütze die Mitte.] }
+4... Bg7 { Der Läufer steht auf der langen Diagonale. }
+5. h4 { Du willst mit h5 die h-Linie öffnen. [%cal Gh4h5] [%hint Starte mit dem Randbauern.] }
+5... O-O { Schwarz rochiert in deinen Angriff hinein. }
+6. h5 { Du opferst den Bauern für die h-Linie. [%cal Gh5g6] [%hint Schieb den Randbauern weiter.] }
+6... Nxh5 { Ein häufiger Fehler: Der Verteidiger des Königs geht weg. [%cal Rf6h5] }
+7. Rxh5 { Du gibst den Turm für den besten Verteidiger. [%cal Gh1h5] [%hint Opfere den Turm.] }
+7... gxh5 { Schwarz nimmt, der König steht offen. [%cal Rg6h5] }
+8. Qxh5 { Die Dame zielt auf h7, der Lf1 kommt gleich dazu. [%cal Gh5h7,Gf1d3] [%hint Bring die Dame in den Angriff.] }
+8... c6 { Schwarz stützt d5. [%cal Rc6d5] }
+9. Bd3 { Du drohst Dxh7 matt. [%cal Gd3h7,Gh5h7] [%hint Drohe Matt mit Läufer und Dame.] }
+9... f5 { Schwarz sperrt die Diagonale. [%cal Rf5e4] }
+10. Nf3 { Der Springer kommt dazu und will nach g5 oder e5. [%cal Gf3g5,Gf3e5] [%hint Bring den nächsten Angreifer.] }
+( 10. Bh6? { 10...Lxh6 11.Dxh6 tauscht deinen Angriffsläufer, und Schwarz kann sich verteidigen. Bring mit 10.Sf3 den Springer. [%cal Rg7h6] } )
+10... Nd7 { Der Springer will zur Verteidigung nach f6. [%cal Rd7f6] }
+11. O-O-O { Der zweite Turm kommt nach h1. [%cal Gd1h1] [%hint Hol den letzten Turm in den Angriff.] }
+( 11. Bxf5? { 11...Sf6 vertreibt die Dame, danach tauscht ...Lxf5 deinen Angriffsläufer. Rochiere erst lang. [%cal Rd7f6] } )
+*

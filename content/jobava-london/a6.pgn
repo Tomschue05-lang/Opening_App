@@ -1,0 +1,22 @@
+[Event "Jobava London: 3...a6: ruhig mit e4"]
+[Result "*"]
+
+1. d4 { Du besetzt die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... d5 { Schwarz hält in der Mitte dagegen. [%cal Rd5e4] }
+2. Nc3 { Der Springer will nach b5, nicht nur nach e4. [%cal Gc3b5] [%hint Entwickle den Damenspringer vor den c-Bauern.] }
+2... Nf6 { Schwarz entwickelt und bewacht e4. [%cal Rf6e4] }
+3. Bf4 { Läufer und Springer zielen bald gemeinsam auf c7. [%cal Gf4c7] [%hint Stell den Läufer auf die Diagonale nach c7.] }
+3... a6 { Schwarz nimmt dir das Feld b5. [%cal Ra6b5] }
+4. e3 { Du deckst d4 und den Lf4. [%cal Ge3d4,Ge3f4] [%hint Stütze die Mitte.] }
+4... e6 { Schwarz baut solide auf. [%cal Rf8d6] }
+5. Nf3 { Der Springer kommt mit Blick auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+5... c5 { Schwarz greift deine Mitte an. [%cal Rc5d4] }
+6. dxc5 { Du öffnest die Mitte und verhinderst ...c4. [%cal Gd4c5] [%hint Nimm den Bauern, bevor er weiterläuft.] }
+( 6. Bd3?! { 6...c4 7.Le2 b5 gibt Schwarz viel Raum am Damenflügel. Nimm vorher auf c5. [%cal Rc5c4] } )
+6... Bxc5 { Der Läufer nimmt zurück. [%cal Rf8c5] }
+7. Bd3 { Der Läufer zielt auf h7. [%cal Gd3h7] [%hint Richte den Läufer auf den Königsflügel.] }
+7... O-O { Schwarz bringt den König in Sicherheit. }
+8. O-O { Dein König ist sicher, jetzt folgt e4. [%hint Bring den König in Sicherheit.] }
+8... Nc6 { Schwarz entwickelt und bewacht e5. [%cal Rc6e5] }
+9. e4 { Du greifst d5 an und drohst e5. [%cal Ge4d5,Ge4e5] [%hint Der Königsbauer stößt vor.] }
+*

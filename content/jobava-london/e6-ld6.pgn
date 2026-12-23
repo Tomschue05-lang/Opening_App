@@ -1,0 +1,29 @@
+[Event "Jobava London: 3...e6 4.Sb5 Ld6: das Läuferpaar"]
+[Result "*"]
+
+1. d4 { Du besetzt die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... d5 { Schwarz hält in der Mitte dagegen. [%cal Rd5e4] }
+2. Nc3 { Der Springer will nach b5, nicht nur nach e4. [%cal Gc3b5] [%hint Entwickle den Damenspringer vor den c-Bauern.] }
+2... Nf6 { Schwarz entwickelt und bewacht e4. [%cal Rf6e4] }
+3. Bf4 { Läufer und Springer zielen bald gemeinsam auf c7. [%cal Gf4c7] [%hint Stell den Läufer auf die Diagonale nach c7.] }
+3... e6 { Schwarz baut solide auf, sperrt aber den Lc8 ein. [%cal Rf8d6] }
+4. Nb5 { Du greifst c7 mit zwei Figuren an. [%cal Gb5c7,Gf4c7] [%hint Spring auf das Feld, von dem du c7 angreifst.] }
+4... Bd6 { Der Läufer stellt sich dazwischen. [%cal Rd6f4] }
+5. Nxd6+ { Du bekommst das Läuferpaar. [%cal Gb5d6] [%hint Tausche den Springer gegen den Läufer.] }
+5... cxd6 { Schwarz nimmt zurück und will später ...e5. [%cal Re6e5] }
+6. e3 { Du deckst d4 und öffnest dem Lf1 den Weg. [%cal Ge3d4] [%hint Stütze die Mitte.] }
+6... O-O { Schwarz bringt den König in Sicherheit. }
+7. Nf3 { Der Springer bewacht e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+7... Nc6 { Schwarz bereitet ...e5 vor. [%cal Rc6e5] }
+8. c3 { Du nimmst Schwarz das Schach auf a5. [%cal Gc3d4] [%hint Ein kleiner Bauernzug verhindert ein Damenschach.] }
+( 8. Bb5? { 8...Da5+ greift König und Läufer an: Du verlierst eine Figur. Spiel erst 8.c3. [%cal Rd8a5] } )
+8... Re8 { Der Turm stützt ...e5. [%cal Re8e5] }
+9. Be2 { Hier steht der Läufer sicher vor der Gabel ...e4. [%cal Gf1e2] [%hint Entwickle den Läufer dorthin, wo ihn kein Bauer angreift.] }
+( 9. Bd3? { 9...e5 10.Lg5 e4 gabelt Läufer und Springer. Stell den Läufer nach e2. [%cal Re6e5] } )
+9... e5 { Der Bauer greift deinen Läufer an. [%cal Re5f4] }
+10. Bg5 { Der Läufer weicht aus und fesselt den Sf6. [%cal Gg5f6] [%hint Rette den Läufer mit einer Fesselung.] }
+10... h6 { Schwarz fragt den Läufer. [%cal Rh6g5] }
+11. Bxf6 { Du nimmst den Verteidiger von d5 weg. [%cal Gg5f6] [%hint Tausche den Springer, der d5 deckt.] }
+11... Qxf6 { Die Dame nimmt zurück. [%cal Rd8f6] }
+12. O-O { Dein König ist sicher, jetzt wird d5 zum Ziel. [%hint Bring den König in Sicherheit.] }
+*
