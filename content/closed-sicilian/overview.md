@@ -1,12 +1,12 @@
 > Ruhig aufbauen, dann am Königsflügel angreifen: Sc3, g3, Lg2, d3 und f4.
 
 ## Die Idee
-Mit 2.Sc3 vermeidest du die Theorie der offenen Sizilianer. Du baust dein Zentrum mit g3, Lg2 und d3 auf und spielst später f4 und Sf3. Der Lg2 zielt auf Schwarz' Damenflügel.
+Mit 2.Sc3 vermeidest du die Theorie der offenen Sizilianer. Du baust dich mit g3, Lg2 und d3 auf und spielst später f4 und Sf3. Der Lg2 deckt e4. Erst wenn der e-Bauer zieht, wirkt er bis zum schwarzen Damenflügel.
 
 ```brett
 züge: 1.e4 c5 2.Nc3 Nc6 3.g3 g6 4.Bg2 Bg7 5.d3 d6
-pfeile: [%cal Gg2b7,Gf2f4] [%csl Yd5]
-text: Der Läufer auf g2 zielt auf b7, f4 folgt als Hebel.
+pfeile: [%cal Gc3d5,Gf2f4] [%csl Yd5]
+text: Der Lg2 deckt e4, der Sc3 schaut nach d5. Als Hebel folgt f4.
 ```
 
 ## Bauernhebel
@@ -15,7 +15,7 @@ text: Der Läufer auf g2 zielt auf b7, f4 folgt als Hebel.
 
 ## Wichtige Felder
 - **d5**: Vorposten für den Sc3.
-- **h6**: Ziel des Läufers e3 gegen den Fianchettoläufer.
+- **h6**: Mit Le3, Dd2 und Lh6 tauschst du den Läufer g7, den besten Verteidiger des Königs.
 
 ## Stärken
 - Solide, flexibel, wenig Theorie.
@@ -26,7 +26,7 @@ text: Der Läufer auf g2 zielt auf b7, f4 folgt als Hebel.
 - Ohne klaren Plan wirkt die Stellung passiv.
 
 ## Langfristige Chancen
-- Der Bauernsturm f4-f5 mit g4 gibt dir einen Angriff, den du kaum überstürzen kannst.
+- Der Bauernsturm mit f4, g4 und f5 gibt dir einen Angriff, den du in Ruhe vorbereiten kannst.
 
 ## Risiken
 - Schwarz ist am Damenflügel oft schneller: Nach ...b5-b4 muss dein Sc3 weichen.

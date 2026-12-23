@@ -1,44 +1,44 @@
 > 1.d4 Sf6 2.c4 c5 3.d5 b5: Du opferst einen Bauern für Druck auf der a- und b-Linie, eine Dauerkompensation ohne viel Theorie. Auf Deutsch heißt es Wolga-Gambit.
 
 ## Die Idee
-Nach 4.cxb5 a6 5.bxa6 Lxa6 hast du keinen Bauern mehr am Damenflügel, aber offene Linien für Turm und Dame. Der Läufer a6 hindert Weiß an der Rochade, der Königsläufer kommt per Fianchetto auf die lange Diagonale.
+Nach 4.cxb5 a6 5.bxa6 Lxa6 fehlen dir a- und b-Bauer, dafür haben Turm und Dame dort offene Linien. Zieht Weiß e4, tauschst du auf f1: Der König muss zurückschlagen und darf nicht mehr rochieren. Dein Königsläufer kommt nach g7 auf die lange Diagonale.
 
 ```brett
 züge: 1.d4 Nf6 2.c4 c5 3.d5 b5 4.cxb5 a6 5.bxa6 Bxa6 6.Nc3 g6
-pfeile: [%cal Ga6f1,Gf8g7] [%csl Yb2]
+pfeile: [%cal Ga6e2,Gf8g7] [%csl Yb2]
 seite: schwarz
-text: Läufer a6 gegen f1, später Druck auf b2 und a2.
+text: Der Läufer a6 zielt auf e2. Zieht dieser Bauer, tauschst du auf f1. Später drückst du auf a2 und b2.
 ```
 
 ## Bauernhebel
 - **...b5**: das Gambit, öffnet Linien am Damenflügel.
 - **...a6**: macht a- und b-Linie auf.
-- **...d6 und ...e6**: kommen später, um das Zentrum zu hebeln.
+- **...d6 und ...e6**: ...d6 stützt c5, und ...e6 greift später den Bauern d5 an.
 
 ## Wichtige Felder
-- **a6 und f1**: Der Läufer verhindert die Rochade.
+- **a6 und f1**: Nach e4 tauschst du hier die Läufer, und der weiße König verliert die Rochade.
 - **b2**: Ziel von Turm b8, Dame und Läufer g7.
 - **c4**: Vorposten für den Springer b6.
 
 ## Stärken
 - Dauerhafter Druck ohne viel Theorie.
 - Passt zum Königsindischen Fianchetto.
-- Weiß hat oft Mühe, den Bauern sinnvoll zurückzugeben.
+- Weiß hat oft Mühe, seinen Mehrbauern zu verwerten.
 
 ## Schwächen
-- Du bist einen Bauern hinten, im Endspiel schwer.
+- Du hast einen Bauern weniger. Ohne Druck auf der a- und b-Linie fehlt er dir.
 - Weiß kann ruhig zurückgeben und dich überspielen.
 
 ## Langfristige Chancen
 - Mit ...Da5 und ...Sb6 baust du Druck auf, Weiß braucht Genauigkeit.
-- Die Fianchetto-Struktur hält viele Möglichkeiten offen.
+- Auch nach dem Damentausch drücken deine Türme und der Lg7 weiter auf a2 und b2.
 
 ## Risiken
 - Spiele nicht überstürzt ...c4 oder ...e5.
-- Wenn Weiß den Läufer a6 tauscht und rochiert, wird Druck schwächer.
+- Baut sich Weiß mit g3 und Lg2 auf, kann er rochieren, und dein Läufer a6 stört ihn weniger.
 
 ## Fallen und Strafen
-- **7...Sxe4?? (Zaitsev)**: Nach 8.De2 Sf6?? ist 9.Sd6 matt. Spiel zuerst **...d6**.
+- **5.Sc3 axb5 6.e4 b4 7.Sb5 (Zaitsev)**: Nach 7...Sxe4? 8.De2 Sf6?? ist 9.Sd6 matt. Spiel zuerst **7...d6**.
 - **4.Lg5**: 4...Se4! 5.Lf4 Da5+ 6.Sd2 g5 jagt den Läufer mit Tempo.
 - **4.Sc3**: 4...b4! schickt den Springer zurück nach b1.
 - **4.a3**: 4...e6! hebelt sofort gegen d5.

@@ -47,13 +47,13 @@ text: Evans-Gambit: b4 lenkt den Läufer ab, dann c3 und d4 mit Tempo.
 
 ## Schwächen
 - Der Lc4 kann mit ...Sa5 oder ...d5 vertrieben werden.
-- Ein zu frühes d4 ohne Vorbereitung lässt Schwarz mit ...d5 befreien.
+- Ziehst du d4 zu früh, kann sich Schwarz mit ...d5 befreien.
 - Mit d3 ist der Vorteil klein.
 
 ## Langfristige Chancen
 - Ruhiger Plan: d3, dann später d4 oder ein Angriff am Königsflügel.
 - Im Evans-Gambit: offene Linien und Angriff gegen den König in der Mitte.
-- Der Lc4 wird nach a4 und Lc2/La2 zu einer starken Figur auf der Diagonale gegen f7.
+- Nach a4 kann dein Läufer bis a2 zurückgehen und zielt von dort weiter auf f7.
 
 ## Risiken
 - Nach 4.Sg5 solltest du 4...d5 kennen. 4...Lc5 (Traxler) greift f2 an.

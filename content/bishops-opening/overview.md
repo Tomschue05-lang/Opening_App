@@ -56,7 +56,7 @@ text: Das Muster: Dd5+ trifft den König und den ungedeckten Springer.
 ## Schwächen
 - Schwarz gleicht oft leicht aus, wenn du zu passiv spielst.
 
-> Kein Zugzwang: Erst entwickeln, dann d4 oder f4.
+> Keine Eile: Erst entwickeln, dann d4 oder f4.
 
 ## Langfristige Chancen
 - Mit f4 oder d4 öffnest du Linien, auf die dein Lc4 schon zeigt.
@@ -66,7 +66,7 @@ text: Das Muster: Dd5+ trifft den König und den ungedeckten Springer.
 - Ein früher Angriff auf f7 ohne Entwicklung geht nach hinten los.
 
 ## Praxis statt Engine
-Die Engine sieht nur kleinen Vorteil. Für 500–1800 Elo ist der Aufbau ideal: Lc4, d3, Sf3, 0-0, c3, Te1.
+Die Engine sieht fast Gleichstand. Auf 500 bis 1800 Elo ist der Aufbau trotzdem gut: Lc4, d3, Sf3, 0-0, c3 und Te1 sind leicht zu spielen, und viele Gegner unterschätzen den Druck auf f7.
 
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):

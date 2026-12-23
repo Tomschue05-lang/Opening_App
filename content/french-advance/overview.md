@@ -10,7 +10,7 @@ text: Schwarz zielt auf d4. Du rochierst und spielst b4.
 ```
 
 ## Bauernhebel
-- **b2-b4**: Raum am Damenflügel, dein b2-Läufer deckt d4.
+- **b2-b4**: gewinnt Raum am Damenflügel. Danach kann dein Läufer von b2 aus d4 decken.
 - **g2-g4**: vertreibt den Springer von f5, wenn dein König sicher ist.
 - **h4-h5**: jagt den Springer auf g6.
 - Schwarz spielt **...c5** und **...f6** gegen deine Kette.
@@ -28,7 +28,7 @@ text: Sa3-c2 stützt d4. Der h-Bauer bedrängt den Königsflügel.
 
 ```brett
 züge: 1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Nc6 5.Nf3 Qb6 6.Bd3 cxd4 7.cxd4 Nxd4 8.Nxd4 Qxd4
-pfeile: [%cal Gd3b5,Yd1d4]
+pfeile: [%cal Gd3b5] [%csl Yd4]
 text: 9.Lb5+ gibt Schach und öffnet deiner Dame den Weg nach d4.
 ```
 
@@ -38,7 +38,7 @@ text: 9.Lb5+ gibt Schach und öffnet deiner Dame den Weg nach d4.
 
 ## Schwächen
 - d4 wird ständig angegriffen.
-- Gegen 2...b6 bleibt die Stellung ausgeglichen.
+- Gegen 2...b6 bekommst du deine Bauernkette nicht sofort. Dafür besetzt du mit Ld3 und Sf3 bequem die Mitte und stehst besser.
 
 ## Langfristige Chancen
 - Der eingesperrte Läufer von Schwarz hilft dir im Endspiel.

@@ -22,23 +22,23 @@ text: 3...e4: Der Bauer vertreibt den Springer.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 d5 3.exd5 e4 4.Ne5 Qxd5 5.Nc3 Qxe5
-pfeile: [%cal Ge5b2] [%csl Rc3]
+pfeile: [%cal Gf8b4] [%csl Ye5]
 seite: schwarz
-text: Die Falle: Nach 5.Sc3? schlägt ...Dxe5 eine Figur.
+text: Die Falle: Nach 5.Sc3? gewinnt ...Dxe5 den ungedeckten Springer. Danach kann ...Lb4 den Sc3 fesseln.
 ```
 
 ## Stärken
 - Überraschungseffekt, wenig Theorie.
-- Einige Fallen, z. B. 4.Se5 5.Sc3?.
+- Einige Fallen, zum Beispiel 3.exd5 e4 4.Se5 Dxd5 5.Sc3? Dxe5.
 - Schnelle Entwicklung.
 
 ## Schwächen
-- Objektiv steht Schwarz oft etwas schlechter (3.Sxe5, 3.d4).
+- Objektiv stehst du nach 3.exd5, 3.Sxe5 und 3.d4 schlechter.
 - Die Dame kommt früh heraus.
 - Weiß kann mit 3.d4 oder 3.Sc3 ruhig Vorteil halten.
 
 ## Langfristige Chancen
-- Nach 3.exd5 e4 ist Material meist ausgeglichen.
+- Nach 3.exd5 e4 hast du erst einen Bauern weniger. Holst du d5 zurück, ist das Material wieder gleich.
 - Gute Entwicklung und aktives Figurenspiel.
 
 ## Risiken
@@ -46,7 +46,7 @@ text: Die Falle: Nach 5.Sc3? schlägt ...Dxe5 eine Figur.
 - Spiel nicht blind ...e4 gegen jede Antwort.
 
 ## Praxis statt Engine
-Objektiv fragwürdig (Engine mag Weiß). Auf 500–1800 Elo erzeugt das Gambit trotzdem Fehler. Nur spielen, wenn du Verwicklungen magst.
+Die Engine sieht Weiß fast einen Bauern vorn. Auf 500 bis 1800 Elo macht Weiß trotzdem oft Fehler, weil er das Gambit nicht kennt. Spiel es nur, wenn du Verwicklungen magst.
 
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):

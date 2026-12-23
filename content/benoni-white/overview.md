@@ -5,7 +5,7 @@ Auf ...c5 gehst du mit d5 vor und hast mehr Raum. Gegen das Benoni folgen e4, Sc
 
 ```brett
 züge: 1.d4 c5 2.d5 e6 3.c4 exd5 4.cxd5 d6 5.Nc3 Nf6 6.e4 g6 7.f4 Bg7 8.Bb5+ Nfd7 9.a4
-pfeile: [%cal Ge4e5,Gg1f3,Rb7b5] [%csl Yb5]
+pfeile: [%cal Ge4e5,Gg1f3,Ra7a6] [%csl Yb5]
 text: a4 bremst ...b5. Dann kommen Sf3, die Rochade und e5.
 ```
 

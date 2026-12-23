@@ -1,4 +1,4 @@
-> Stell ein festes Zentrum mit ...d5 und ...e6 auf und brich es mit ...c5 auf.
+> Stell mit ...d5 und ...e6 ein festes Zentrum auf und greif dann mit ...c5 den Bauern d4 an.
 
 ## Die Idee
 Gegen Colle, Torre, Veresov und Stonewall will Weiß einen festen Aufbau ohne lange Theorie. Du entwickelst dich ruhig, tauschst seine aktiven Läufer und spielst dann ...c5 oder ...e5.

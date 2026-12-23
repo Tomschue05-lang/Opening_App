@@ -1,24 +1,25 @@
 > Du gibst Weiß das Zentrum und bekommst dafür offene Linien und Druck auf e4.
 
 ## Die Idee
-Nach ...e6 und ...exd5 entsteht eine asymmetrische Struktur: Weiß hat den Bauern d5 und viel Raum, du hast die offene e-Linie und die Mehrheit am Damenflügel. Dein Läufer auf g7 und ...Te8 greifen e4 an, ...b5 sprengt das Zentrum.
+Nach ...e6 und ...exd5 entsteht eine asymmetrische Struktur: Weiß hat den Bauern d5 und viel Raum, du hast die halboffene e-Linie und die Mehrheit am Damenflügel. Sf6 und ...Te8 greifen e4 an, der Lg7 wirkt auf der langen Diagonale. Mit ...b5 rückt deine Mehrheit vor.
 
 ```brett
 züge: 1.d4 Nf6 2.c4 c5 3.d5 e6 4.Nc3 exd5 5.cxd5 d6 6.e4 g6 7.Nf3 Bg7 8.Be2 O-O
-pfeile: [%cal Gg7c3,Gf6e4] [%csl Ye4]
+pfeile: [%cal Gf6e4,Gf8e8] [%csl Ye4]
 seite: schwarz
-text: Typische Struktur: Der Lg7 und der Sf6 setzen e4 unter Druck.
+text: Typische Struktur: Der Sf6 greift e4 an, bald hilft ...Te8. Zieht der Springer weg, drückt der Lg7 auf c3.
 ```
 
 ## Bauernhebel
-- **...b5**: sprengt das Zentrum und öffnet den Damenflügel.
-- **...c4 oder ...Sc5**: Gegenspiel gegen den Bauern d5.
+- **...b5**: bringt deine Bauernmehrheit am Damenflügel in Bewegung. Meist bereitest du es mit ...a6 vor.
+- **...c4**: macht c5 für deinen Springer frei. Von dort greift er e4 und d3 an.
+- **...f5**: greift e4 an, sobald der Sf6 weggezogen ist und deine Figuren den Vorstoß stützen.
 - Weiß spielt **e4-e5**, wenn du zu spät reagierst.
 
 ## Wichtige Felder
 - **e4**: Hauptziel deines Drucks.
 - **c5**: Vorposten für deinen Springer.
-- **a6**: Feld für den Läufer, tauscht den guten Läufer.
+- **a6**: Nach ...b6 tauschst du hier mit ...La6 deinen Läufer gegen den weißfeldrigen Läufer von Weiß.
 
 ## Stärken
 - Klare Pläne mit ...b5 und Druck auf e4.

@@ -5,7 +5,7 @@ Weiß zieht früh die Dame und hofft auf Matt auf f7. Gegen 2.Dh5 deckst du e5 m
 
 ```brett
 züge: 1.e4 e5 2.Qh5 Nc6 3.Bc4 g6 4.Qf3 Nf6
-pfeile: [%cal Rf3f7,Gf8g7,Gc6d4] [%csl Yf7]
+pfeile: [%cal Rc4f7,Gf8g7,Gc6d4] [%csl Yf7]
 seite: schwarz
 text: f7 ist sicher. Jetzt kommen ...Lg7 oder ...Sd4 gegen die Dame.
 ```

@@ -6,7 +6,7 @@
 ```brett
 züge: 1.e4 e5 2.f4 exf4 3.Nf3
 pfeile: [%cal Gd2d4,Gf1c4,Rd8h4] [%csl Yf4]
-text: Nach 3.Sf3 kann die Dame nicht mehr auf h4 Schach geben. Nächste Ziele: d4 und Lc4.
+text: Dein Sf3 deckt h4, also würde ...Dh4+ die Dame kosten. Nächste Ziele: d4 und Lc4.
 ```
 
 ## Bauernhebel
@@ -34,21 +34,21 @@ text: Kieseritzky: h4 greift die Bauernkette an. Nach ...g4 springt der Springer
 
 ## Schwächen
 - Dein König bleibt eine Weile ungeschützt auf e1.
-- Hält Schwarz den Mehrbauern mit ...g5, ist er oft materiell im Vorteil.
+- Hält Schwarz den Mehrbauern mit ...g5 fest, brauchst du dafür Angriff.
 - Gegen genaue Verteidigung mit ...d5 oder ...Sf6 ist der Vorteil weg.
 
 ## Langfristige Chancen
-- Nach dem Rückgewinn auf f4: Läuferpaar, offene f-Linie und ein starkes Zentrum.
+- Holst du f4 zurück, hast du Druck auf der f-Linie und ein starkes Zentrum.
 - Im abgelehnten Gambit hast du am Königsflügel mehr Raum.
 - Im Endspiel ist die Mehrheit im Zentrum nützlich.
 
 ## Risiken
 - Spiel nie zu viele Bauernzüge vor der Rochade: ...Lc5 auf der Diagonale a7-g1 ist gefährlich.
-- Gegen ...Dh4+ immer Kf1 oder g3 parat haben, wenn Sf3 noch fehlt.
+- Fehlt Sf3 noch, rechne mit ...Dh4+: Direkt nach 2.f4 antwortest du mit g3, nach 2...exf4 3.Lc4 mit Kf1.
 - Ohne Angriff bleibt ein schwacher König und ein Bauer weniger.
 
 ## Praxis statt Engine
-Objektiv riskant, praktisch gefährlich: schnelle Entwicklung, offene f-Linie, Druck auf f7.
+Die Engine sieht dich rund einen halben Bauern hinten. Auf 500 bis 1800 Elo verteidigt Schwarz aber selten genau, und dein Druck auf f7 führt oft zu schnellen Fehlern.
 
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):

@@ -1,7 +1,7 @@
 > Nimm mit d4 das Zentrum, decke e4 gut und rück erst vor, wenn die Figuren stehen.
 
 ## Die Idee
-Gegen 1...b6, 1...Sc6 und 1...a6 überlässt Schwarz dir die Mitte. Du spielst d4, entwickelst Sf3 und Ld3 und rochierst kurz. Schwarz will dein Zentrum später angreifen. Hält es, hast du mehr Platz.
+Mit 1...b6, 1...Sc6 oder 1...a6 überlässt Schwarz dir die Mitte. Du spielst d4, entwickelst Sf3 und Ld3 und rochierst kurz. Schwarz will dein Zentrum später angreifen. Hält es, hast du mehr Platz.
 
 ```brett
 züge: 1.e4 b6 2.d4 Bb7 3.Bd3
@@ -39,7 +39,7 @@ text: Gegen Nimzowitsch mit ...e5 wächst dein Raum am Damenflügel.
 - Damenflügel öffnen mit a4 oder b4.
 
 ## Risiken
-- Nach 2...e6 und ...Dh4 musst du genau rochieren.
+- Kommt nach 1...Sc6 2.d4 e6 später die Dame nach h4, rochiere kurz: Turm und König decken dann f2 und h2.
 - Bauern nicht vorschieben, solange Figuren fehlen.
 
 ## Praxis statt Engine

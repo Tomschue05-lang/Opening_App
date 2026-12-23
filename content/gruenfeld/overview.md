@@ -5,9 +5,9 @@ Die Grünfeld-Verteidigung lässt Weiß Bauern auf d4 und e4 aufbauen. Du greifs
 
 ```brett
 züge: 1.d4 Nf6 2.c4 g6 3.Nc3 d5 4.cxd5 Nxd5 5.e4 Nxc3 6.bxc3 Bg7
-pfeile: [%cal Gg7c3] [%csl Yd4]
+pfeile: [%cal Gg7d4] [%csl Yd4]
 seite: schwarz
-text: Abtauschvariante: Weiß hat ein großes Zentrum, dein Läufer zielt auf c3.
+text: Abtauschvariante: Weiß hat ein großes Zentrum, dein Läufer zielt auf d4. Als Nächstes kommt ...c5.
 ```
 
 ## Bauernhebel
@@ -17,19 +17,19 @@ text: Abtauschvariante: Weiß hat ein großes Zentrum, dein Läufer zielt auf c3
 
 ## Wichtige Felder
 - **d4**: das Ziel deiner Figuren.
-- **c3**: der Punkt, auf den der Läufer g7 zielt.
+- **c3**: Verschwindet der Bauer d4, zielt dein Läufer g7 auf c3 und den Turm a1 dahinter.
 - **g4**: Platz für den Läufer, der den Sf3 fesselt.
 
 ## Stärken
 - Aktives Spiel gegen das weiße Zentrum.
-- Viele Möglichkeiten, Materialvorteil zu gewinnen.
+- Weiß muss d4 ständig decken. Übersieht er einen Angreifer, gewinnst du den Bauern.
 
 ## Schwächen
 - Viel Theorie in der Abtauschvariante.
 - Weiß hat lange Zeit mehr Raum.
 
 ## Langfristige Chancen
-- Im Endspiel ist deine Bauernmehrheit am Damenflügel oft ein Freibauer.
+- Im Endspiel bildest du aus deiner Bauernmehrheit am Damenflügel oft einen Freibauern.
 - Fällt d4, beherrscht dein Lg7 das ganze Brett.
 
 ## Risiken

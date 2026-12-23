@@ -1,4 +1,4 @@
-> Entwickeln, e4 decken und je nach Gegner den Bauernhebel d4 oder den Läufer b5 einsetzen: Sc3 führt zu ruhigem, soliden Spiel.
+> Entwickeln, e4 decken und je nach Gegner den Bauernhebel d4 oder den Läufer b5 einsetzen: Sc3 führt zu ruhigem, solidem Spiel.
 
 ## Die Idee
 Nach 3.Sc3 Sf6 sind beide Seiten symmetrisch entwickelt. Weiß wählt dann: Spanisch (4.Lb5) mit Druck auf den Sc6, Schottisch (4.d4) mit offenem Zentrum oder das seltene Italienisch (4.Lc4).
@@ -6,7 +6,7 @@ Nach 3.Sc3 Sf6 sind beide Seiten symmetrisch entwickelt. Weiß wählt dann: Span
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Bb4
 pfeile: [%cal Gb5c6,Gc3e4] [%csl Yc6]
-text: Spanisch: Der Läufer fesselt den Sc6, der e5 deckt.
+text: Spanisch: Der Läufer greift den Sc6 an, der e5 deckt. Gefesselt ist der Springer erst, wenn der d-Bauer zieht.
 ```
 
 ## Bauernhebel
@@ -17,18 +17,18 @@ text: Spanisch: Der Läufer fesselt den Sc6, der e5 deckt.
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.d4 exd4 5.Nxd4
 pfeile: [%cal Gd4c6,Ge4e5] [%csl Yc6]
-text: Schottisch: Nxc6 gibt Schwarz Doppelbauern.
+text: Schottisch: Sxc6 gibt Schwarz nach ...bxc6 Doppelbauern.
 ```
 
 ## Wichtige Felder
 - **c6**: Hier entstehen Doppelbauern nach Lxc6 oder Sxc6.
 - **g5**: Der Lg5 fesselt den Sf6.
-- **e5**: Der Bauer e5 ist das Ziel beider Seiten.
+- **e5**: Der schwarze Bauer hier ist dein Ziel. Sein wichtigster Verteidiger ist der Sc6.
 
 ## Stärken
 - Natürliche Entwicklung, wenig Theorie nötig.
 - Doppelbauern für Schwarz in Schottisch und Nimzowitsch.
-- Das Läuferpaar ist oft der kleine Vorteil.
+- Tauscht Schwarz mit ...Lxc3, bekommst du das Läuferpaar.
 
 ## Schwächen
 - Die Stellung ist symmetrisch, der Vorteil ist klein.
@@ -36,14 +36,14 @@ text: Schottisch: Nxc6 gibt Schwarz Doppelbauern.
 - Rubinstein (4...Sd4) verlangt genaues Wissen.
 
 ## Langfristige Chancen
-- Das Läuferpaar und die Bauernstruktur geben dir im Endspiel einen kleinen Vorteil.
+- Hat Schwarz Doppelbauern auf der c-Linie, ist deine Bauernstruktur im Endspiel oft etwas besser.
 
 ## Risiken
 - Die Stellung ist symmetrisch: Ohne Plan wird es schnell remis.
-- Achte auf die Gabel ...Sxe4 mit ...d5.
+- Nach 4.Lc4 kann Schwarz 4...Sxe4 spielen: Auf 5.Sxe4 greift die Gabel ...d5 Läufer und Springer an.
 
 ## Praxis statt Engine
-Solide, wenig Theorie, Pläne: Te1, h3, Sc3-d5.
+Die Engine sieht fast Gleichstand (+0,1). Auf 500 bis 1800 Elo entscheidet aber nicht dieser kleine Wert, sondern wer die Gabel auf d5 und die Fesselung mit Lg5 kennt. Deine einfachen Pläne sind Te1, h3 und Sd5.
 
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):

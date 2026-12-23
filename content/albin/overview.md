@@ -57,7 +57,7 @@ text: Schach! 7.Kxf2 verliert die Dame auf d1.
 Werden die Damen früh getauscht, ist der Keil oft stark: Entwickle schnell und hol den Bauern zurück, dann steht es ausgeglichen.
 
 ## Risiken
-- Fällt der Bauer d4, hast du nur einen Bauern weniger und keinen Ausgleich.
+- Fällt der Bauer d4, bevor du e5 zurückgeholt hast, fehlen dir zwei Bauern und dein Gegenspiel ist weg.
 - Nach langer Rochade ist Weiß mit b4 oft schnell an deinem König.
 
 ## Fallen zum Bestrafen

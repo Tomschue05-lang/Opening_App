@@ -20,14 +20,14 @@ text: Vierbauernangriff: Du greifst d4 und c4 an.
 züge: 1.e4 Nf6 2.e5 Nd5 3.d4 d6 4.Nf3 Bg4 5.Be2 e6
 pfeile: [%cal Gg4f3,Gd6e5] [%csl Ye5]
 seite: schwarz
-text: Moderne Variante: Läufer fesselt den Sf3, ...e6 und ...Le7.
+text: Moderne Variante: Dein Läufer drückt auf den Sf3, der d4 und e5 deckt. Danach kommen ...Le7 und die Rochade.
 ```
 
 ## Wichtige Felder
 - **d5**: der Springer steht hier zentral, wird aber mit c4 vertrieben.
 - **b6**: sicherer Rückzug für den Springer.
 - **e5**: der vorgeschobene Bauer ist Ziel deiner Angriffe.
-- **d4**: die Basis von Weißs Zentrum.
+- **d4**: die Basis des weißen Zentrums.
 
 ## So bestrafst du Fehler
 - **5.Lxf7+??** (nach 4.Lc4 Sb6): 5...Kxf7 6.e6+ **Lxe6** und du hast eine Figur mehr.
@@ -45,14 +45,14 @@ text: Nimm den Bauern mit dem Läufer, nicht mit dem König.
 Die Engine sieht Weiß meist leicht vorn. Das ist der Preis für ein Spiel, in dem Weiß viele Fehler machen kann.
 
 ## Stärken
-- Weiß hat viel Raum, aber auch Schwächen.
+- Die weit vorgerückten weißen Bauern sind gute Angriffsziele.
 - Gegenspiel über ...Lf5, ...Sc6 und ...e6.
 - Viele Fallen für unvorsichtige Weißspieler.
 
 ## Schwächen
 - Weiß hat einen Raumvorteil, du musst genau spielen.
 - Du verlierst Tempi mit dem Springer.
-- Vierbauernangriff ist scharf und gut vorbereitet.
+- Der Vierbauernangriff mit c4 und f4 ist scharf. Dort musst du die ersten Züge genau kennen.
 
 ## Langfristige Chancen
 - Überdehnt Weiß die Mitte, werden d4 und e5 im Endspiel zu Zielen.

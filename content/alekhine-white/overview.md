@@ -13,7 +13,7 @@ text: Le3 und h3, dann im passenden Moment auf d6 tauschen.
 - **c2-c4**: vertreibt den Springer von d5.
 - **e5xd6**: nimmt die Spannung, danach ist oft d4-d5 stark.
 - **e5-e6**: Bauernopfer gegen 4...Sc6, Schwarz bekommt einen Doppelbauern.
-- **f2-f4**: gegen 2...Se4 nimmst du Raum am Königsflügel.
+- **f2-f3 und f3-f4**: Gegen 2...Se4 vertreibt f3 den Springer, danach festigt f4 deinen Bauern e5.
 
 ```brett
 züge: 1.e4 Nf6 2.e5 Nd5 3.d4 d6 4.Nf3 Nc6 5.c4 Nb6
@@ -24,7 +24,7 @@ text: 6.e6 stört den Aufbau: Schwarz muss mit dem f-Bauern schlagen.
 ## Wichtige Felder
 - **e5**: dein vorgeschobener Bauer oder ein Springer.
 - **d5**: nach dem Tausch auf d6 Ziel deines d-Bauern.
-- **c4**: Feld für Läufer oder Springer mit Tempo auf die Dame.
+- **c4**: Von hier vertreibt dein Bauer den Springer d5, oder dein Läufer zielt auf f7.
 
 ## Stärken
 - Du hast von Anfang an mehr Raum.

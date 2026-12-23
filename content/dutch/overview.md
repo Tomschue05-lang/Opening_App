@@ -5,9 +5,9 @@ Die Holländische Verteidigung kontrolliert e4 mit dem f-Bauern. Du wählst dann
 
 ```brett
 züge: 1.d4 f5 2.g3 Nf6 3.Bg2 g6 4.Nf3 Bg7 5.O-O O-O
-pfeile: [%cal Gg7a1,Gf5e4]
+pfeile: [%cal Gd7d6,Gf6e4]
 seite: schwarz
-text: Leningrad: Der Läufer g7 drückt auf die lange Diagonale.
+text: Leningrad: ...d6 bereitet ...e5 vor. Zieht der Sf6 weg, wirkt der Läufer g7 auf der langen Diagonale.
 ```
 
 ## Bauernhebel
@@ -42,7 +42,7 @@ text: Stonewall: Die Mauer sichert den Springer auf e4.
 - Kommt Weiß zu e4, steht dein König unsicher.
 
 ## Praxis statt Engine
-Ehrgeizig und asymmetrisch: ...Sf6, ...e6, ...Le7, 0-0, ...d6, ...De8, ...Dh5.
+Die Engine gibt Weiß rund +0,5, denn ...f5 schwächt deinen König. Auf 500 bis 1800 Elo ist dein Plan aber leicht zu spielen: ...Sf6, ...e6, ...Le7, ...0-0, ...d6 und dann die Dame über e8 nach h5.
 
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):

@@ -45,10 +45,10 @@ text: Der Bauer greift den Springer an und nimmt Weiß Raum.
 
 ## Langfristige Chancen
 - Angriff am Königsflügel mit ...f5 und ...Le6.
-- Nach 6.e3 stört ...Dd3 die weiße Entwicklung stark.
+- Nach 5...Sb6 6.e3 Sc6 7.Sf3 stört ...Dd3 die weiße Entwicklung, denn der d-Bauer kann nicht ziehen.
 
 ## Risiken
-- Nach 2.d3 und 9.d4 musst du ...Sb4 finden, sonst steht Weiß besser.
+- Im Aufbau mit 2.d3 kann Weiß mit 8.Sxe5 Sxe5 9.d4 Läufer und Springer gabeln. Antworte mit 9...Sb4, sonst steht Weiß besser.
 
 ## Praxis statt Engine
 Stockfish sieht fast Gleichstand (+0,1). Weiß droht lange nichts, du kannst in Ruhe deinen Aufbau wählen.

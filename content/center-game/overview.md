@@ -1,11 +1,11 @@
 > Die Dame nimmt sofort auf d4 und geht nach e3. Lange Rochade, dann rücken die Bauern am Königsflügel vor.
 
 ## Die Idee
-Im Center Game nimmt Weiß nach 2...exd4 mit der Dame zurück. Nach 3...Sc6 verliert die Dame zwar ein Tempo, steht aber auf e3 gut: Sie deckt e4 und blockiert keine Figur. Danach kommen Sc3, Ld2 und die lange Rochade. Mit dem Turm auf d1 und Bauern auf f4, g4 und h4 greifst du an.
+Im Center Game nimmst du nach 2...exd4 mit der Dame zurück. Nach 3...Sc6 verliert sie zwar ein Tempo, steht aber auf e3 brauchbar: Sie deckt e4 und kann später nach g3. Danach kommen Sc3, Ld2 und die lange Rochade. Mit dem Turm auf d1 und Bauern auf f4, g4 und h4 greifst du an.
 
 ```brett
 züge: 1.e4 e5 2.d4 exd4 3.Qxd4 Nc6 4.Qe3 Nf6 5.Nc3 Bb4 6.Bd2 O-O 7.O-O-O
-pfeile: [%cal Gd1d7,Gg2g4,Gh2h4,Rf8e8] [%csl Ye4]
+pfeile: [%cal Ge3g3,Gg2g4,Gh2h4,Rf8e8] [%csl Ye4]
 text: Typische Stellung: lange Rochade, Turm auf der d-Linie, Bauernsturm am Königsflügel. Schwarz zielt mit ...Te8 auf e4.
 ```
 
@@ -41,7 +41,7 @@ text: Typische Stellung: lange Rochade, Turm auf der d-Linie, Bauernsturm am Kö
 - Nicht zu viele Damenzüge: Entwicklung geht vor.
 
 ## Praxis statt Engine
-Engine leicht für Schwarz. Praktisch gefährlich durch schnelle Entwicklung: 0-0-0 und Angriff am Königsflügel.
+Die Engine sieht Schwarz minimal vorn (rund -0,2), weil deine Dame Zeit verliert. Auf 500 bis 1800 Elo ist dein Angriff nach der langen Rochade trotzdem schwer zu verteidigen.
 
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):

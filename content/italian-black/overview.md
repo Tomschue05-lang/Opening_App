@@ -41,7 +41,7 @@ text: Greco-Gambit: Du hast einen Bauern mehr. Kämpfe um die weißen Felder.
 
 ## Risiken
 - Im Møller-Angriff muss jeder Zug sitzen: 9...Lf6, dann ...Se7 und ...d6.
-- Im 4.Sc3-Abspiel nach 8.Lg5 spiel ...h6 statt ...Lxf3.
+- Fesselt Weiß nach 4.Sc3 mit 8.Lg5 deinen Sf6, frag den Läufer erst mit ...h6, statt sofort auf f3 zu tauschen.
 
 ## Praxis statt Engine
 Stockfish sieht nur +0,2 für Weiß. Unter 1800 Elo entscheidet nicht der Vorteil, sondern ob du Sg5 und den Angriff auf f7 rechtzeitig siehst.

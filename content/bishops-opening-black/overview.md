@@ -1,7 +1,7 @@
 > Greif e4 an und nutze den Läufer auf c4 als Ziel für ...d5.
 
 ## Die Idee
-Gegen 2.Lc4 antwortest du mit ...Sf6. Nach 3.d3 bereitest du mit ...c6 den Vorstoß ...d5 vor und gewinnst Tempo gegen den Läufer. Nimmt Weiß ein Risiko mit 3.Sc3, holst du mit ...Sxe4 und ...d5 Material zurück.
+Gegen 2.Lc4 antwortest du mit ...Sf6. Nach 3.d3 bereitest du mit ...c6 den Vorstoß ...d5 vor und gewinnst Tempo gegen den Läufer. Gegen 3.Sc3 schlägst du mit ...Sxe4. Nimmt Weiß zurück, holt die Gabel ...d5 die Figur wieder.
 
 ```brett
 züge: 1.e4 e5 2.Bc4 Nf6 3.d3 c6 4.Nf3
@@ -26,12 +26,12 @@ text: Die Gabel holt die Figur zurück: ein Bauer greift zwei an.
 ## Wichtige Felder
 - **d5**: hier sollen dein Bauer oder deine Dame stehen.
 - **c4**: der weiße Läufer ist dort dein Angriffsziel.
-- **g2**: in 3.Sf3 Sxe4 schlägt deine Dame dorthin.
+- **g2**: Nach 3.Sf3 Sxe4 4.Sxe5 d5 5.Lb3 greift ...Dg5 den Springer e5 und diesen Bauern zugleich an.
 - **d6**: ruhiges Feld für deinen Läufer.
 
 ## Stärken
 - Du bekommst schnell ein breites Zentrum.
-- In 3.Sf3 Sxe4 und 3.Sc3 Sxe4 stehst du besser.
+- Nach 3.Sf3 Sxe4 stehst du leicht besser, nach 3.Sc3 Sxe4 ist das Spiel ausgeglichen.
 - Läuferpaar, wenn Weiß auf f6 tauscht.
 
 ## Schwächen

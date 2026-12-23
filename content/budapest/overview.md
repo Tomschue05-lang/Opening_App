@@ -12,6 +12,7 @@ text: Der Springer greift e5 und f2 an.
 
 ## Bauernhebel
 - **...e5**: das Gambit, öffnet die Linie.
+- **...a5**: macht dem Turm den Weg frei. Über ...Ta6 kommt er nach h6 oder g6 zum Angriff auf den König.
 - **...d6**: stützt e5 und öffnet den Läufer.
 - **...f6**: selten, um e5 zu halten.
 
@@ -41,7 +42,7 @@ text: Der Springer d2 ist gefesselt, e5 fällt zurück.
 - Der Gegner kennt die Fallen oft nicht.
 
 ## Risiken
-- Zieh den Springer nicht ohne Plan nach f2.
+- Opfere den Springer nicht auf f2, ohne die Folgen genau zu rechnen.
 - Spiele die Läuferfesselung nur, wenn du den Bauern wirklich zurückholst.
 
 ## Vorteile und Nachteile

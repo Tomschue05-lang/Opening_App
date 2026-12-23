@@ -33,7 +33,7 @@ text: Falle: 7.Dxh5+ Txh5 8.Lg6 ist matt.
 
 ## Schwächen
 - Nach 3.Lxf6 hat Schwarz das Läuferpaar.
-- Gegen 2...d6 bleibt kaum Vorteil.
+- Gegen ruhige Züge wie 2...d6 bekommt Schwarz keinen Doppelbauern, und dein Vorteil bleibt klein.
 
 ## Langfristige Chancen
 - Lange Rochade und Angriff am Königsflügel.
@@ -41,12 +41,12 @@ text: Falle: 7.Dxh5+ Txh5 8.Lg6 ist matt.
 
 ```brett
 züge: 1.d4 f5 2.Bg5 Nf6 3.Bxf6 exf6 4.e3 Be7 5.c4 d5 6.Nc3 dxc4 7.Bxc4 Nd7 8.Qb3
-pfeile: [%cal Gc4g8,Gb3f7]
+pfeile: [%cal Gc4g8]
 text: Lc4 und Db3 verhindern die schwarze Rochade.
 ```
 
 ## Risiken
-- 4.e4 ist nur eine Falle. Nach 4...Lg7 ist es ausgeglichen, besser ist 4.Lg3.
+- Nach 2...h6 3.Lh4 g5 ist 4.e4 nur eine Falle: 4...Lg7 gleicht aus. Besser ist 4.Lg3.
 - Gegen ...f4 genau rechnen, bevor du den Läufer stehen lässt.
 
 ## Praxis statt Engine

@@ -17,8 +17,8 @@ text: c4 und das Fianchetto kontrollieren d5 und die Diagonale.
 
 ## Wichtige Felder
 - **d5**: das Schlüsselfeld, Ziel deines Springers.
-- **d4**: Schwarz möchte es nicht schwächen.
-- **Lange Diagonale**: g2-b7.
+- **d4**: Hierhin will oft ein schwarzer Springer. Mit e3 nimmst du ihm das Feld.
+- **Lange Diagonale h1-a8**: Dein Läufer auf g2 drückt hier auf d5 und b7.
 
 ## Stärken
 - Flexibel und solide, viele Strukturen sind möglich.

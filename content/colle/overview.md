@@ -11,6 +11,7 @@ text: Ld3 zielt auf h7, e4 ist der Durchbruch.
 
 ## Bauernhebel
 - **e3-e4**: der Zentrumsstoß, wenn Sbd2 und c3 stehen.
+- **e4-e5**: vertreibt danach den Sf6, der h7 deckt.
 - **c3**: stützt d4 und hält e4 bereit.
 - **b3**: im Zukertort-Aufbau für den Läufer b2.
 - Schwarz sprengt mit **...c5** oder **...e5**.
@@ -29,13 +30,13 @@ text: Ld3 zielt auf h7, e4 ist der Durchbruch.
 - ...c5 und ...Sc6 setzen Druck auf d4.
 
 ## Langfristige Chancen
-- Opfer auf h7 bei unaufmerksamem Gegner.
+- Passt Schwarz nicht auf, kannst du auf h7 opfern: Nach Lxh7+ folgen Sg5+ und Dh5.
 
 ## Risiken
 - Zu früh e4 verliert Material, wenn die Figuren nicht stehen.
 
 ## Praxis statt Engine
-Gleicher Aufbau gegen fast alles: d4, Sf3, e3, Ld3, 0-0, Sbd2, e4.
+Die Engine sieht fast Gleichstand. Auf 500 bis 1800 Elo zählt mehr, dass du deinen Plan kennst: Sf3, e3, Ld3, c3, Sbd2, 0-0 und dann e4.
 
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):

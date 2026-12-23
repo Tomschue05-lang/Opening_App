@@ -33,7 +33,7 @@ text: Nach 5.Sxf3: schnelle Entwicklung gegen den König.
 - Bleibt der Angriff stecken, gibt es oft noch Kompensation durch Raum.
 
 ## Risiken
-- Ohne Initiative stehst du ein Bauer schlechter.
+- Ohne Initiative hast du einfach einen Bauern weniger.
 - Gegen 4...e6 und 4...Lf5 gibt es ruhigere Antworten, die du kennen musst.
 
 ## Vorteile und Nachteile

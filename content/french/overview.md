@@ -5,9 +5,9 @@ Französisch ist eine Gegenangriffs-Eröffnung. Nach 1.e4 e6 2.d4 d5 entsteht of
 
 ```brett
 züge: 1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Nc6 5.Nf3 Qb6
-pfeile: [%cal Gc5d4,Gc6d4,Gb6d4,Gb6b2] [%csl Yd4]
+pfeile: [%cal Gc5d4,Gc6d4,Gb6b2] [%csl Yd4]
 seite: schwarz
-text: Vorstoßvariante: Bauer, Springer und Dame greifen d4 an, die Basis der weißen Kette.
+text: Vorstoßvariante: Bauer und Springer greifen d4 an, die Basis der weißen Kette. Die Dame hilft mit, sobald der c-Bauer schlägt.
 ```
 
 ## Bauernhebel
@@ -27,7 +27,7 @@ text: Steinitz-Variante: ...c5 gegen die Basis, später ...f6 gegen die Spitze. 
 - **d4**: Basis der weißen Kette und dein wichtigstes Ziel.
 - **e5**: Spitze der Kette, mit ...f6 angreifen.
 - **f5 und f4**: Felder für deine Springer (z. B. ...Sf5 gegen d4).
-- **c4**: Nach ...b6 oder ...Ld7-b5 tauschst du über dieses Feld den schlechten Läufer.
+- **a6 und b5**: Mit ...b6 und ...La6 oder mit ...Ld7-b5 tauschst du deinen schlechten Läufer.
 
 ## Stärken
 - Solides Zentrum, klare Hebel und wenig Risiko eines schnellen Mattangriffs.
@@ -46,8 +46,8 @@ text: Steinitz-Variante: ...c5 gegen die Basis, später ...f6 gegen die Spitze. 
 
 ## Risiken
 - Spiel nicht zu passiv: Ohne ...c5 und ...f6 erdrückt dich Weiß.
-- Achte auf das Läuferopfer Lxh7+ (der griechische Geschenkangriff), wenn dein König auf g8 steht.
-- Nicht auf ...Sxd4 nehmen, wenn Lb5+ die Dame gewinnt.
+- Achte auf das klassische Läuferopfer Lxh7+ mit Sg5+ und Dh5, wenn dein König auf g8 steht.
+- Steht der weiße Läufer auf d3, nimm d4 nicht blind: Nach ...Sxd4, Sxd4 Dxd4 gewinnt Lb5+ deine Dame.
 
 ## Praxis statt Engine
 Stockfish gibt Weiß rund +0,4, mehr als nach 1...e5. Dafür kennst du die Pläne immer: c5, Druck auf d4, später f6. Der Lc8 bleibt dein Sorgenkind.

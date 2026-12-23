@@ -17,8 +17,8 @@ text: Der Läufer fehlt am Damenflügel: Db3 greift b7 und d5 an.
 
 ```brett
 züge: 1.d4 d6 2.c4 Nf6 3.Nc3 g6 4.e4 Bg7 5.Nf3 O-O 6.Be2 e5 7.O-O Nc6 8.d5
-pfeile: [%cal Gb2b4,Gc4c5,Rf6e8,Rf7f5]
-text: Du greifst am Damenflügel an, Schwarz mit ...f5 am Königsflügel.
+pfeile: [%cal Gb2b4,Gc4c5,Rc6e7,Rf6e8]
+text: Du greifst am Damenflügel an. Schwarz zieht den Sf6 weg und spielt dann ...f5 am Königsflügel.
 ```
 
 ## Wichtige Felder
@@ -40,7 +40,7 @@ text: Du greifst am Damenflügel an, Schwarz mit ...f5 am Königsflügel.
 
 ## Risiken
 - Nach 2...e5 3.dxe5 steht Schwarz trotz Königszug gut.
-- Bei Tschigorin drücken die schwarzen Figuren schnell auf e4.
+- In der Tschigorin-Verteidigung (...d5 und ...Sc6) drücken die schwarzen Figuren schnell auf d4.
 
 ## Praxis statt Engine
 Gegen seltene Züge zeigt Stockfish meist +0,5 bis +1 für dich. Du musst dafür nichts auswendig wissen: Mitte besetzen, entwickeln, rochieren.

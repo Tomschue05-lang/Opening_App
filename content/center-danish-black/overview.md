@@ -29,7 +29,7 @@ text: Weiß hat einen einzelnen Bauern auf d4. Alle deine Figuren zielen darauf.
 
 ## Stärken
 - Du gewinnst Zeit gegen die frühe Dame.
-- Nach 4.e5 dxc3 behältst du einen Bauern.
+- Nach 3.c3 d5 4.e5 dxc3 hast du einen Mehrbauern.
 
 ## Schwächen
 - In der Damenlinie ist ...d5 schwer durchzusetzen.

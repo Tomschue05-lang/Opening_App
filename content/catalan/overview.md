@@ -1,18 +1,18 @@
-> Fianchetto auf g2, dann Druck auf der langen Diagonale: Du zielst auf b7 und d5 und gewinnst einen geschenkten Bauern meist zurück.
+> Fianchetto auf g2, dann Druck auf der langen Diagonale: Du zielst auf b7 und d5 und holst einen geopferten Bauern auf c4 meist zurück.
 
 ## Die Idee
 Mit 3.g3 und Lg2 baust du den Läufer an der langen Diagonale auf. Er drückt auf d5 und den Damenflügel und macht Schwarz das Zentrum schwer. Nimmt Schwarz auf c4, holst du den Bauern zurück; bleibt er solide, spielst du ruhig Dc2, Sbd2 und e4.
 
 ```brett
 züge: 1.d4 Nf6 2.c4 e6 3.g3 d5 4.Bg2 Be7 5.Nf3 O-O 6.O-O
-pfeile: [%cal Gg2b7,Gg2d5] [%csl Yb7,Yd5]
-text: Katalanischer Aufbau: Der Lg2 zielt auf b7 und d5.
+pfeile: [%cal Gf3e5,Gc4d5] [%csl Yb7,Yd5]
+text: Katalanischer Aufbau: Zieht der Sf3 nach e5, wirkt der Lg2 auf d5 und dahinter auf b7.
 ```
 
 ## Bauernhebel
 - **e2-e4**: Der Zentrumshebel nach Dc2 und Sbd2.
 - **c4xd5**: Öffnet die c-Linie und die Diagonale.
-- **a2-a4** im offenen Katalanen: Hält den Mehrbauern von Schwarz fest.
+- **a2-a4** im offenen Katalanen: Erschwert ...b5, damit Schwarz den Bauern c4 nicht decken kann.
 - Schwarz kontert mit **...c5** oder **...b5**.
 
 ## Wichtige Felder
@@ -21,7 +21,7 @@ text: Katalanischer Aufbau: Der Lg2 zielt auf b7 und d5.
 - **e4**: Dein Zentrumsfeld.
 
 ## Stärken
-- Dauerhafter Zug mit kleinem, sicherem Vorteil.
+- Dauerhafter Druck mit kleinem, sicherem Vorteil.
 - Wenig Theorie im Vergleich zu scharfen Gambits.
 
 ## Schwächen
@@ -36,7 +36,7 @@ Die lange Diagonale bleibt auch im Endspiel stark: ein kleiner, aber stabiler Vo
 - Ohne Druck auf der Diagonale bleibt nur ein ausgeglichenes Endspiel.
 
 ## Praxis statt Engine
-Ruhiger Aufbau, kleiner Vorteil. Auf 500–1800 Elo reicht: g3, Lg2, 0-0, dann c4 zurückholen.
+Die Engine gibt dir rund +0,3, das allein gewinnt auf 500 bis 1800 Elo keine Partie. Praktisch hilft dir, dass viele Gegner den Druck auf b7 unterschätzen: Spiel g3, Lg2 und 0-0 und hol dann c4 zurück.
 
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
