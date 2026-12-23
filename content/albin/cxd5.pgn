@@ -1,0 +1,20 @@
+[Event "Albin: cxd5"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. Droht: e4 mit zwei Bauern im Zentrum. [%cal Re2e4] }
+1... d5 { Du hältst dagegen und verhinderst e4. [%cal Gd5e4] [%hint Nimm Raum im Zentrum.] }
+2. c4 { Damengambit: Weiß greift d5 an. Droht: cxd5. [%cal Rc4d5] }
+2... e5 { Gegenschlag statt Verteidigung: Du opferst einen Bauern. Droht: exd4. [%cal Ge5d4] [%hint Greif das Zentrum mit dem e-Bauern an.] }
+3. cxd5 { Weiß nimmt d5. Sehr häufig unter Amateuren. Droht: dxe5. [%cal Rd4e5] }
+3... Qxd5 { Die Dame holt den Bauern. Droht: ...exd4. [%cal Ge5d4] [%hint Nimm mit der Dame zurück.] }
+4. Nf3 { Weiß greift e5 an und will Sc3 mit Tempo. [%cal Rf3e5] }
+4... exd4 { Du tauschst den bedrohten Bauern. [%cal Ge5d4] [%hint Tausche im Zentrum.] }
+5. Nc3 { Der Springer greift die Dame an. Droht: Sxd5. [%cal Rc3d5] }
+5... Bb4 { Fesselung: Der Sc3 ist an den König gebunden, die Dame darf bleiben. [%cal Gb4c3] [%hint Fessle den Angreifer.] }
+6. Bd2 { Fehler! Weiß will mit dem Springer die Dame nehmen. Richtig war Dxd4. [%cal Rc3d5] }
+6... dxc3 { Der Bauer schlägt den Springer, bevor er zieht. [%cal Gc3d2] [%hint Der Angreifer deiner Dame hängt.] }
+( 6... Bxc3?! { Sicher, aber du verschenkst eine ganze Figur: ...dxc3 gewinnt. } )
+7. Bxc3 { Weiß holt den Bauern zurück. }
+7... Bxc3+ { Erst tauschen, mit Schach. [%cal Gc3e1] [%hint Tausche mit Schach.] }
+8. bxc3 { Weiß hat eine Figur weniger. }
+8... Qa5 { Die Dame steht sicher und drückt auf c3. Du hast eine Figur mehr. [%cal Ga5c3] [%hint Bring die Dame in Sicherheit, mit Angriff.] } *

@@ -1,0 +1,15 @@
+[Event "Albin: bg5"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. Droht: e4 mit zwei Bauern im Zentrum. [%cal Re2e4] }
+1... d5 { Du hältst dagegen und verhinderst e4. [%cal Gd5e4] [%hint Nimm Raum im Zentrum.] }
+2. c4 { Damengambit: Weiß greift d5 an. Droht: cxd5. [%cal Rc4d5] }
+2... e5 { Gegenschlag statt Verteidigung: Du opferst einen Bauern. Droht: exd4. [%cal Ge5d4] [%hint Greif das Zentrum mit dem e-Bauern an.] }
+3. dxe5 { Weiß nimmt den Bauern. Droht: cxd5 mit einem zweiten Bauern. [%cal Rc4d5] }
+3... d4 { Der Keil: d4 nimmt Weiß die Felder c3 und e3. [%cal Gd4c3,Gd4e3] [%hint Schlag nicht zurück, schieb deinen d-Bauern nach vorn.] }
+4. Nf3 { Der Springer deckt e5. Droht: Sxd4 oder Dxd4. [%cal Rf3d4] }
+4... Nc6 { Du deckst d4 und greifst e5 an. [%cal Gc6e5,Gc6d4] [%hint Entwickle den Damenspringer: Er deckt d4.] }
+5. Bg5 { Weiß entwickelt mit Angriff auf die Dame. [%cal Rg5d8] }
+5... f6 { Du blockst und greifst Läufer und e5 zugleich an. [%cal Gf6g5,Gf6e5] [%hint Block mit einem Bauern, der etwas angreift.] }
+6. exf6 { Weiß gibt den Bauern zurück. }
+6... Nxf6 { Material gleich, alle Figuren kommen leicht heraus. [%cal Gf6e4] [%hint Nimm mit dem Springer.] } *

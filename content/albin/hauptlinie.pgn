@@ -1,11 +1,20 @@
-[Event "Albin: Albin Countergambit: 5.g3 Be6"]
+[Event "Albin: hauptlinie"]
 [Result "*"]
 
-1. d4 { } 1... d5 { Zentrum besetzen. [%hint Nimm Raum im Zentrum.] }
-2. c4 { } 2... e5 { Albin: Gegenschlag gegen d4. [%cal Ge7e5] [%hint Greif das Zentrum mit dem e-Bauern an.] }
-3. dxe5 { } 3... d4 { Der Bauer d4 nimmt Raum und engt Weiß ein. [%cal Gd5d4] [%hint Dränge mit dem d-Bauern nach vorn.] }
-4. Nf3 { } 4... Nc6 { Greift e5 an. [%cal Gc6e5] [%hint Entwickle den Damenspringer aktiv.] }
-5. g3 { } 5... Be6 { Der Läufer stützt d5 und zielt auf c4. [%cal Ge6c4] [%hint Setz einen Bauern unter Druck.] }
-6. Nbd2 { } 6... Qd7 { Verbindet und bereitet ...0-0-0 vor. [%cal Gd7d8] [%hint Aktiviere die Dame vorsichtig.] }
-7. Bg2 { } 7... O-O-O { Der Turm steht auf der offenen d-Linie. [%cal Gd8d4] [%hint Der König geht auf die Damenseite in Sicherheit.] }
-8. O-O { } 8... Nge7 { Der Springer greift e5 an. [%cal Ge7g6] [%hint Entwickle den Königsspringer zum Zentrum.] } *
+1. d4 { Weiß besetzt die Mitte. Droht: e4 mit zwei Bauern im Zentrum. [%cal Re2e4] }
+1... d5 { Du hältst dagegen und verhinderst e4. [%cal Gd5e4] [%hint Nimm Raum im Zentrum.] }
+2. c4 { Damengambit: Weiß greift d5 an. Droht: cxd5. [%cal Rc4d5] }
+2... e5 { Gegenschlag statt Verteidigung: Du opferst einen Bauern. Droht: exd4. [%cal Ge5d4] [%hint Greif das Zentrum mit dem e-Bauern an.] }
+3. dxe5 { Weiß nimmt den Bauern. Droht: cxd5 mit einem zweiten Bauern. [%cal Rc4d5] }
+3... d4 { Der Keil: d4 nimmt Weiß die Felder c3 und e3. [%cal Gd4c3,Gd4e3] [%hint Schlag nicht zurück, schieb deinen d-Bauern nach vorn.] }
+4. Nf3 { Der Springer deckt e5. Droht: Sxd4 oder Dxd4. [%cal Rf3d4] }
+4... Nc6 { Du deckst d4 und greifst e5 an. [%cal Gc6e5,Gc6d4] [%hint Entwickle den Damenspringer: Er deckt d4.] }
+5. g3 { Der Läufer soll nach g2. Von dort drückt er auf b7. [%cal Rf1g2] }
+5... Be6 { Der Läufer greift c4 an. Ehrlich: Die Engine mag ...Sge7 lieber, aber hier wird es scharf. [%cal Ge6c4] [%hint Entwickle den Läufer mit Angriff auf c4.] }
+( 5... Nge7 { Auch gut und laut Engine sogar sicherer: siehe die Linie 5.g3 Sge7. } )
+6. Nbd2 { Weiß deckt c4. Droht: später Sb3 gegen d4. [%cal Rd2b3] }
+6... Qd7 { Die Dame macht Platz für die lange Rochade und zielt auf h3. [%cal Gd7h3] [%hint Verbinde Dame und Läufer.] }
+7. Bg2 { Der Läufer zielt auf b7. Droht: a3 und b4 gegen deinen König. [%cal Rg2b7] }
+7... O-O-O { König weg, Turm hinter den Keil. Droht: ...Lh3. [%cal Gd8d4,Ge6h3] [%hint Rochiere lang.] }
+8. O-O { Weiß rochiert. Jetzt folgt der Sturm mit a3 und b4. [%cal Rb2b4] }
+8... Nge7 { Der Springer geht nach g6. Droht: ...Sg6 holt e5. [%cal Ge7g6] [%hint Entwickle den Königsspringer Richtung g6.] } *

@@ -1,11 +1,20 @@
-[Event "Albin: 4.a3 Sc6"]
+[Event "Albin: a3-sc6"]
 [Result "*"]
 
-1. d4 { } 1... d5 { [%hint Nimm Raum im Zentrum.] }
-2. c4 { } 2... e5 { [%hint Greif das Zentrum mit dem e-Bauern an.] }
-3. dxe5 { } 3... d4 { [%hint Dränge mit dem d-Bauern nach vorn.] }
-4. a3 { } 4... Nc6 { Greift e5 an. [%cal Gc6e5] [%hint Entwickle den Damenspringer aktiv.] }
-5. Nf3 { } 5... Be6 { Stützt d5-d4 und zielt auf c4. [%cal Ge6c4] [%hint Setz einen Bauern unter Druck.] }
-6. g3 { } 6... Qd7 { Verbindet und deckt d4. [%cal Gd7d4] [%hint Aktiviere die Dame vorsichtig.] }
-7. Bg2 { } 7... O-O-O { Turm auf die offene d-Linie. [%cal Gd8d4] [%hint Der König geht auf die Damenseite in Sicherheit.] }
-8. O-O { } 8... f6 { Hebel gegen e5. [%cal Gf7f6] [%hint Greif den e-Bauern im Zentrum an.] } *
+1. d4 { Weiß besetzt die Mitte. Droht: e4 mit zwei Bauern im Zentrum. [%cal Re2e4] }
+1... d5 { Du hältst dagegen und verhinderst e4. [%cal Gd5e4] [%hint Nimm Raum im Zentrum.] }
+2. c4 { Damengambit: Weiß greift d5 an. Droht: cxd5. [%cal Rc4d5] }
+2... e5 { Gegenschlag statt Verteidigung: Du opferst einen Bauern. Droht: exd4. [%cal Ge5d4] [%hint Greif das Zentrum mit dem e-Bauern an.] }
+3. dxe5 { Weiß nimmt den Bauern. Droht: cxd5 mit einem zweiten Bauern. [%cal Rc4d5] }
+3... d4 { Der Keil: d4 nimmt Weiß die Felder c3 und e3. [%cal Gd4c3,Gd4e3] [%hint Schlag nicht zurück, schieb deinen d-Bauern nach vorn.] }
+4. a3 { Weiß nimmt dir das Schach auf b4. Droht: b4 und Lb2. [%cal Rb2b4] }
+4... Nc6 { Du entwickelst und greifst e5 an. [%cal Gc6e5] [%hint Entwickle den Damenspringer.] }
+5. Nf3 { Weiß deckt e5. Droht: b4. [%cal Rb2b4] }
+5... Nge7 { Die Route über g6. Sicherer als ...Le6 mit ...f6. [%cal Ge7g6] [%hint Entwickle den Königsspringer Richtung g6.] }
+( 5... Be6?! { Spielbar, aber gegen b4 bekommst du zu wenig für den Bauern. } )
+6. b4 { Raum am Damenflügel. Droht: b5. [%cal Rb4b5] }
+6... Ng6 { Beide Springer greifen e5 an. [%cal Gg6e5] [%hint Greif e5 ein zweites Mal an.] }
+7. e3 { Weiß greift den Keil an. Droht: exd4. [%cal Re3d4] }
+7... Bg4 { Du fesselst den Sf3. Jetzt hängt e5. [%cal Gg4f3] [%hint Fessle den Verteidiger.] }
+8. Be2 { Weiß löst die Fesselung. }
+8... dxe3 { Du öffnest die d-Linie. Droht: Dxd1+ und ...exf2+. [%cal Ge3f2,Gd8d1] [%hint Löse den Keil auf, deine Dame steht gegenüber der weißen.] } *

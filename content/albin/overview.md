@@ -1,28 +1,57 @@
-> Opfere einen Bauern für Raum: Der Keil auf d4 und schnelle Entwicklung sind deine Kompensation.
+> Opfere einen Bauern für Raum: Der Keil auf d4 und schnelle Figuren sind dein Gegenwert.
 
 ## Die Idee
-Das Albin-Gegengambit beginnt mit 1.d4 d5 2.c4 e5. Nach 3.dxe5 d4 steht dein Bauer auf d4 und nimmt Weiß Felder. Du entwickelst mit ...Sc6, ...Le6 und rochierst oft lang.
+Nach 1.d4 d5 2.c4 e5 3.dxe5 d4 steht dein Bauer auf d4. Er ist wie ein Fuß in der Tür: Weiß kann c3 und e3 kaum nutzen. Du willst schneller entwickeln und e5 zurückholen oder den König angreifen.
 
 ```brett
 züge: 1.d4 d5 2.c4 e5 3.dxe5 d4 4.Nf3 Nc6
-pfeile: [%cal Gc6e5] [%csl Yd4]
+pfeile: [%cal Gc6e5,Gd4c3,Gd4e3]
 seite: schwarz
-text: Der Bauer d4 engt Weiß ein, der Sc6 greift e5 an.
+text: Der Keil nimmt Weiß zwei Felder, der Sc6 greift e5 an.
 ```
 
-## Bauernhebel
-- **...f6**: öffnet Linien gegen e5.
+## Dein Plan
+- **Sge7-g6**: Der zweite Springer holt e5. Das ist der sicherste Plan.
+- **Lange Rochade**: Turm hinter den Keil, dann ...h5-h4 und ...Lh3.
+- **...a5** gegen b4: Du störst den Angriff am Damenflügel.
+
+## Ehrlich: Praxis und Engine
+Objektiv steht Weiß etwas besser, mit ...Sge7 aber nur wenig. **5.g3 Le6** macht es wild: Die Engine sieht Weiß klar vorn, am Brett muss Weiß das erst beweisen. Spiel Le6 nur, wenn du gern angreifst.
+
+## Vorteile und Nachteile
+- **Gut:** klare Pläne, viele Fallen, Weiß kennt die Theorie oft nicht.
+- **Schlecht:** du bist oft einen Bauern hinten, und der Keil kann schwach werden.
+
+## Bauernhebel und Felder
 - **...e5** (Zug 2): der Gambitzug.
+- **...a5** und **...h5**: Hebel an den Flügeln.
+- **...f6**: nur gut vorbereitet, sonst bekommt Weiß die offenen Linien.
+- **d4**: dein Keil. **e5**: dein Ziel. **g6**: Station deines Springers.
 
-## Wichtige Felder
-- **d4**: dein Keil, den Weiß mit Sb3 angreift.
-- **e5**: das Ziel deiner Springer.
-- **g6**: Zwischenstation des Springers.
+## So bestrafst du Fehler
 
-## Stärken
-- Schnelle Entwicklung, viele Fallen.
-- Weiß kennt die Theorie oft nicht.
+### 4.e3: die Lasker-Falle
+4...Lb4+ 5.Ld2 dxe3. Jetzt:
+- **6.Lxb4?? exf2+ 7.Ke2 fxg1=S+** 8.Txg1 Lg4+ gewinnt die Dame (auf 8.Ke1 folgt 8...Dh4+).
+- **6.Da4+?** Sc6 7.Lxb4 exf2+ 8.Kxf2 Dh4+ 9.g3 Dd4+ 10.Kg2 Dxb2+ gewinnt den Turm.
+- **6.fxe3** ist richtig. Nach 6...Dh4+ 7.g3 De4 verliert 8.Lxb4?? den Turm h1.
 
-## Schwächen
-- Du bist einen Bauern hinten.
-- Gegen genaues Spiel reicht die Kompensation nicht ganz.
+```brett
+züge: 1.d4 d5 2.c4 e5 3.dxe5 d4 4.e3 Bb4+ 5.Bd2 dxe3 6.Bxb4 exf2+
+pfeile: [%cal Gf2e1,Gf2g1]
+seite: schwarz
+text: Schach! 7.Kxf2 verliert die Dame auf d1.
+```
+
+### 3.cxd5 Dxd5 4.Sf3 exd4 5.Sc3 Lb4 6.Ld2??
+6...dxc3 gewinnt eine Figur: Der Bauer schlägt den Springer, der deine Dame angreift. Richtig wäre 6.Dxd4.
+
+### 4.Lf4 g5 5.Lg3 Sc6 6.Sf3 g4 7.Lh4??
+7...Lb4+ 8.Sbd2 Le7 9.Lxe7 Dxe7 10.Sg1 Sxe5, und du stehst klar besser. Richtig wäre 7.Sfd2.
+
+## Wenn Weiß es richtig macht
+- **5.a3** nimmt dir ...Lb4+. Spiel ...Sge7-g6 und ...a5.
+- **3.e3** oder **3.Sf3** führt zu ruhigen, ausgeglichenen Stellungen.
+
+## Endspiel
+Werden die Damen früh getauscht, ist der Keil oft stark: Entwickle schnell und hol den Bauern zurück, dann steht es ausgeglichen.

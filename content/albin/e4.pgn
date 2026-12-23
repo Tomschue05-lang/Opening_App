@@ -1,10 +1,19 @@
-[Event "Albin: 4.e4 Sc6"]
+[Event "Albin: e4"]
 [Result "*"]
 
-1. d4 { } 1... d5 { [%hint Nimm Raum im Zentrum.] }
-2. c4 { } 2... e5 { [%hint Greif das Zentrum mit dem e-Bauern an.] }
-3. dxe5 { } 3... d4 { [%hint Dränge mit dem d-Bauern nach vorn.] }
-4. e4 { } 4... Nc6 { Greift e5 an. [%cal Gc6e5] [%hint Entwickle den Damenspringer aktiv.] }
-5. Nf3 { } 5... Bg4 { Fesselt den Sf3. [%cal Gg4f3] [%hint Entwickle den Läufer mit Angriff.] }
-6. Bd3 { } 6... Qd7 { Dame deckt und bereitet ...0-0-0 vor. [%cal Gd7d8] [%hint Aktiviere die Dame vorsichtig.] }
-7. O-O { } 7... O-O-O { Der Turm geht gegen d3 und d4. [%cal Gd8d4] [%hint Der König geht auf die Damenseite in Sicherheit.] } *
+1. d4 { Weiß besetzt die Mitte. Droht: e4 mit zwei Bauern im Zentrum. [%cal Re2e4] }
+1... d5 { Du hältst dagegen und verhinderst e4. [%cal Gd5e4] [%hint Nimm Raum im Zentrum.] }
+2. c4 { Damengambit: Weiß greift d5 an. Droht: cxd5. [%cal Rc4d5] }
+2... e5 { Gegenschlag statt Verteidigung: Du opferst einen Bauern. Droht: exd4. [%cal Ge5d4] [%hint Greif das Zentrum mit dem e-Bauern an.] }
+3. dxe5 { Weiß nimmt den Bauern. Droht: cxd5 mit einem zweiten Bauern. [%cal Rc4d5] }
+3... d4 { Der Keil: d4 nimmt Weiß die Felder c3 und e3. [%cal Gd4c3,Gd4e3] [%hint Schlag nicht zurück, schieb deinen d-Bauern nach vorn.] }
+4. e4 { Weiß baut ein breites Zentrum. Droht: f4 stützt e5. [%cal Rf2f4] }
+4... Nc6 { Du greifst e5 an. [%cal Gc6e5] [%hint Entwickle den Damenspringer.] }
+5. Nf3 { Weiß deckt e5. [%cal Rf3e5] }
+5... Bg4 { Fesselung: Der Sf3 darf nicht ziehen, sonst fällt die Dame. Droht: ...Lxf3. [%cal Gg4f3] [%hint Fessle den Verteidiger von e5.] }
+6. Bd3 { Weiß deckt e4. }
+6... Qd7 { Platz für die lange Rochade. [%cal Gd7g4] [%hint Mach die lange Rochade möglich.] }
+7. O-O { Weiß rochiert. Droht: h3 gegen den Läufer. [%cal Rh2h3] }
+7... O-O-O { Der Turm unterstützt d4 und schielt auf d3. [%cal Gd8d3] [%hint Rochiere lang.] }
+8. Nbd2 { Weiß deckt f3 und e4. Droht: h3. [%cal Rh2h3] }
+8... Nge7 { Der Springer geht nach g6 gegen e5. Ausgeglichen. [%cal Ge7g6] [%hint Entwickle den Königsspringer Richtung g6.] } *

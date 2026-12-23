@@ -1,9 +1,15 @@
-[Event "Albin: 3.e3"]
+[Event "Albin: e3"]
 [Result "*"]
 
-1. d4 { } 1... d5 { [%hint Nimm Raum im Zentrum.] }
-2. c4 { } 2... e5 { [%hint Greif das Zentrum mit dem e-Bauern an.] }
-3. e3 { } 3... exd4 { Du nimmst den Bauern. [%cal Ge5d4] [%hint Ein Bauerntausch öffnet das Spiel.] }
-4. exd4 { } 4... dxc4 { Bauer geschlagen. [%cal Gd5c4] [%hint Schlag mit dem d-Bauern, öffne die Linie.] }
-5. Bxc4 { } 5... Nf6 { Entwickeln. [%cal Gf6e4] [%hint Entwickle den Königsspringer zum Zentrum.] }
-6. Nf3 { } 6... Bd6 { Läufer aktiv auf der Diagonale. [%cal Gd6h2] [%hint Setz einen Bauern unter Druck.] } *
+1. d4 { Weiß besetzt die Mitte. Droht: e4 mit zwei Bauern im Zentrum. [%cal Re2e4] }
+1... d5 { Du hältst dagegen und verhinderst e4. [%cal Gd5e4] [%hint Nimm Raum im Zentrum.] }
+2. c4 { Damengambit: Weiß greift d5 an. Droht: cxd5. [%cal Rc4d5] }
+2... e5 { Gegenschlag statt Verteidigung: Du opferst einen Bauern. Droht: exd4. [%cal Ge5d4] [%hint Greif das Zentrum mit dem e-Bauern an.] }
+3. e3 { Weiß nimmt nicht. Droht: dxe5. [%cal Rd4e5] }
+3... exd4 { Du tauschst und befreist dein Spiel. [%cal Ge5d4] [%hint Tausche im Zentrum.] }
+4. exd4 { Weiß nimmt zurück. Droht: cxd5. [%cal Rc4d5] }
+4... dxc4 { Du öffnest die d-Linie. Der d4-Bauer steht jetzt allein. [%cal Gd8d4] [%hint Schlag auch den c-Bauern.] }
+5. Bxc4 { Weiß holt den Bauern. Droht: Db3 gegen f7. [%cal Rd1b3] }
+5... Nf6 { Entwickeln. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
+6. Nf3 { Entwickeln. Db3 bleibt die Idee. [%cal Rd1b3] }
+6... Bd6 { Aktiv auf die Diagonale gegen h2, dann rochieren. [%cal Gd6h2] [%hint Stell den Läufer aktiv.] } *

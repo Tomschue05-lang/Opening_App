@@ -1,0 +1,19 @@
+[Event "Albin: lasker-fxe3"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. Droht: e4 mit zwei Bauern im Zentrum. [%cal Re2e4] }
+1... d5 { Du hältst dagegen und verhinderst e4. [%cal Gd5e4] [%hint Nimm Raum im Zentrum.] }
+2. c4 { Damengambit: Weiß greift d5 an. Droht: cxd5. [%cal Rc4d5] }
+2... e5 { Gegenschlag statt Verteidigung: Du opferst einen Bauern. Droht: exd4. [%cal Ge5d4] [%hint Greif das Zentrum mit dem e-Bauern an.] }
+3. dxe5 { Weiß nimmt den Bauern. Droht: cxd5 mit einem zweiten Bauern. [%cal Rc4d5] }
+3... d4 { Der Keil: d4 nimmt Weiß die Felder c3 und e3. [%cal Gd4c3,Gd4e3] [%hint Schlag nicht zurück, schieb deinen d-Bauern nach vorn.] }
+4. e3 { Der typische Fehler: Weiß will den Keil sofort loswerden. Droht: exd4. [%cal Re3d4] }
+4... Bb4+ { Schach! Der Läufer lockt eine Figur nach d2. [%cal Gb4e1] [%hint Gib Schach.] }
+5. Bd2 { Weiß stellt den Läufer dazwischen. Droht: Lxb4. [%cal Rd2b4] }
+5... dxe3 { Lass den Läufer hängen! Droht: ...exd2+. [%cal Ge3d2,Ge3f2] [%hint Lass b4 hängen und schlag zur Mitte.] }
+6. fxe3 { Weiß fällt nicht sofort herein. Aber sein König steht jetzt offen. }
+6... Qh4+ { Schach auf der offenen Diagonale. [%cal Gh4e1] [%hint Nutz die offene Diagonale zum König.] }
+7. g3 { Weiß muss blocken. Droht: gxh4. [%cal Rg3h4] }
+7... Qe4 { Zentralisieren: Droht ...Dxh1. [%cal Ge4h1] [%hint Stell die Dame in die Mitte mit Blick auf den Turm.] }
+8. Bxb4 { Fehler! Richtig wäre Sf3. Weiß vergisst den Turm h1. }
+8... Qxh1 { Der Turm ist weg, du stehst klar besser. [%cal Gh1g1] [%hint Nimm den Turm.] } *

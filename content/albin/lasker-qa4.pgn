@@ -1,0 +1,25 @@
+[Event "Albin: lasker-qa4"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. Droht: e4 mit zwei Bauern im Zentrum. [%cal Re2e4] }
+1... d5 { Du hältst dagegen und verhinderst e4. [%cal Gd5e4] [%hint Nimm Raum im Zentrum.] }
+2. c4 { Damengambit: Weiß greift d5 an. Droht: cxd5. [%cal Rc4d5] }
+2... e5 { Gegenschlag statt Verteidigung: Du opferst einen Bauern. Droht: exd4. [%cal Ge5d4] [%hint Greif das Zentrum mit dem e-Bauern an.] }
+3. dxe5 { Weiß nimmt den Bauern. Droht: cxd5 mit einem zweiten Bauern. [%cal Rc4d5] }
+3... d4 { Der Keil: d4 nimmt Weiß die Felder c3 und e3. [%cal Gd4c3,Gd4e3] [%hint Schlag nicht zurück, schieb deinen d-Bauern nach vorn.] }
+4. e3 { Der typische Fehler: Weiß will den Keil sofort loswerden. Droht: exd4. [%cal Re3d4] }
+4... Bb4+ { Schach! Der Läufer lockt eine Figur nach d2. [%cal Gb4e1] [%hint Gib Schach.] }
+5. Bd2 { Weiß stellt den Läufer dazwischen. Droht: Lxb4. [%cal Rd2b4] }
+5... dxe3 { Lass den Läufer hängen! Droht: ...exd2+. [%cal Ge3d2,Ge3f2] [%hint Lass b4 hängen und schlag zur Mitte.] }
+6. Qa4+ { Weiß gibt selbst Schach und will b4 mit der Dame nehmen. [%cal Ra4b4] }
+6... Nc6 { Du blockst mit Entwicklung. Der Sc6 deckt b4, und ...exd2+ droht weiter. [%cal Gc6b4,Ge3d2] [%hint Block so, dass b4 gedeckt ist.] }
+7. Bxb4 { Weiß nimmt trotzdem. Droht: Lc3. }
+7... exf2+ { Schach! Erst der Zwischenzug, dann der Rest. [%cal Gf2e1] [%hint Erst ein Zwischenschach.] }
+8. Kxf2 { Der König muss nehmen und steht offen. }
+8... Qh4+ { Die Dame kommt mit Schach. [%cal Gh4f2] [%hint Nächstes Schach mit der Dame.] }
+9. g3 { Weiß blockt. Droht: gxh4. [%cal Rg3h4] }
+9... Qd4+ { Schach, und von d4 schaust du auf b2 und a1. [%cal Gd4f2,Gd4b2] [%hint Schach vom Zentrum aus.] }
+10. Kg2 { Der König flieht. }
+10... Qxb2+ { Schach und Bauer: Danach hängt der Turm a1. [%cal Gb2a1] [%hint Sammle mit Schach ein.] }
+11. Be2 { Weiß muss blocken. }
+11... Qxa1 { Turm gewonnen. Weiß hat noch Tricks mit Sc3 und Sd5: Hol die Dame mit ...Db2 zurück. [%cal Ga1b2] [%hint Nimm den Turm.] } *

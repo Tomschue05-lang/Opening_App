@@ -1,12 +1,21 @@
-[Event "Albin: 5.g3 Sge7"]
+[Event "Albin: nge7"]
 [Result "*"]
 
-1. d4 { } 1... d5 { [%hint Nimm Raum im Zentrum.] }
-2. c4 { } 2... e5 { [%hint Greif das Zentrum mit dem e-Bauern an.] }
-3. dxe5 { } 3... d4 { [%hint Dränge mit dem d-Bauern nach vorn.] }
-4. Nf3 { } 4... Nc6 { [%hint Entwickle den Damenspringer aktiv.] }
-5. g3 { } 5... Nge7 { Morozevich-Zug: Springer geht über g6 gegen e5. [%cal Ge7g6] [%hint Entwickle den Königsspringer zum Zentrum.] }
-6. Bg2 { } 6... Ng6 { Greift e5 an. [%cal Gg6e5] [%hint Greif mit dem Springer einen Bauern an.] }
-7. O-O { } 7... Ngxe5 { Bauer zurückgewonnen. [%cal Ge5f3] [%hint Gewinn einen Bauern.] }
-8. Nxe5 { } 8... Nxe5 { Gleiches Material. [%cal Ge5c4] [%hint Hol die Figur zurück.] }
-9. Nd2 { } 9... Be7 { Entwickelt den Läufer. [%cal Ge7f6] [%hint Der Läufer sucht seine Diagonale.] } *
+1. d4 { Weiß besetzt die Mitte. Droht: e4 mit zwei Bauern im Zentrum. [%cal Re2e4] }
+1... d5 { Du hältst dagegen und verhinderst e4. [%cal Gd5e4] [%hint Nimm Raum im Zentrum.] }
+2. c4 { Damengambit: Weiß greift d5 an. Droht: cxd5. [%cal Rc4d5] }
+2... e5 { Gegenschlag statt Verteidigung: Du opferst einen Bauern. Droht: exd4. [%cal Ge5d4] [%hint Greif das Zentrum mit dem e-Bauern an.] }
+3. dxe5 { Weiß nimmt den Bauern. Droht: cxd5 mit einem zweiten Bauern. [%cal Rc4d5] }
+3... d4 { Der Keil: d4 nimmt Weiß die Felder c3 und e3. [%cal Gd4c3,Gd4e3] [%hint Schlag nicht zurück, schieb deinen d-Bauern nach vorn.] }
+4. Nf3 { Der Springer deckt e5. Droht: Sxd4 oder Dxd4. [%cal Rf3d4] }
+4... Nc6 { Du deckst d4 und greifst e5 an. [%cal Gc6e5,Gc6d4] [%hint Entwickle den Damenspringer: Er deckt d4.] }
+5. g3 { Der Läufer soll nach g2. Von dort drückt er auf b7. [%cal Rf1g2] }
+5... Nge7 { Die sichere Wahl: Der Springer läuft über g6 zum Bauern e5. [%cal Ge7g6] [%hint Entwickle den Königsspringer Richtung g6.] }
+6. Bg2 { Der Läufer drückt auf c6 und b7. [%cal Rg2c6] }
+6... Ng6 { Beide Springer greifen e5 an. Droht: ...Sgxe5. [%cal Gg6e5] [%hint Greif e5 ein zweites Mal an.] }
+7. O-O { Weiß gibt den Bauern zurück und bringt den König in Sicherheit. [%cal Re2e3] }
+7... Ngxe5 { Du holst den Bauern zurück. Der andere Springer bleibt auf c6. [%cal Ge5f3] [%hint Hol dir den Bauern auf e5.] }
+8. Nxe5 { Weiß tauscht. Droht: Sxc6. [%cal Re5c6] }
+8... Nxe5 { Gleiches Material, und der Keil d4 lebt. [%cal Ge5c4] [%hint Nimm zurück.] }
+9. Nd2 { Droht: Da4+ und Db3 gegen deinen Damenflügel. [%cal Rd1a4] }
+9... Be7 { Entwickeln, rochieren, fertig. Die Stellung ist ausgeglichen. [%cal Ge7f6] [%hint Mach dich rochadebereit.] } *

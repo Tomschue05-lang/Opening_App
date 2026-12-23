@@ -1,0 +1,21 @@
+[Event "Albin: bf4"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. Droht: e4 mit zwei Bauern im Zentrum. [%cal Re2e4] }
+1... d5 { Du hältst dagegen und verhinderst e4. [%cal Gd5e4] [%hint Nimm Raum im Zentrum.] }
+2. c4 { Damengambit: Weiß greift d5 an. Droht: cxd5. [%cal Rc4d5] }
+2... e5 { Gegenschlag statt Verteidigung: Du opferst einen Bauern. Droht: exd4. [%cal Ge5d4] [%hint Greif das Zentrum mit dem e-Bauern an.] }
+3. dxe5 { Weiß nimmt den Bauern. Droht: cxd5 mit einem zweiten Bauern. [%cal Rc4d5] }
+3... d4 { Der Keil: d4 nimmt Weiß die Felder c3 und e3. [%cal Gd4c3,Gd4e3] [%hint Schlag nicht zurück, schieb deinen d-Bauern nach vorn.] }
+4. Bf4 { Weiß deckt e5 mit dem Läufer. Häufig und natürlich. [%cal Rf4e5] }
+4... g5 { Du jagst den Verteidiger sofort. [%cal Gg5f4] [%hint Greif den Läufer mit einem Bauern an.] }
+5. Bg3 { Der Läufer bleibt an e5. [%cal Rg3e5] }
+5... Nc6 { Zweiter Angriff auf e5. [%cal Gc6e5] [%hint Entwickle den Damenspringer.] }
+6. Nf3 { Zweiter Verteidiger. Droht: Sxg5. [%cal Rf3g5] }
+6... g4 { Du vertreibst auch den Springer. [%cal Gg4f3] [%hint Verjage den Verteidiger.] }
+7. Bh4 { Fehler! Weiß greift die Dame an und vergisst den Sf3. Richtig war Sfd2. [%cal Rh4d8] }
+7... Bb4+ { Schach zuerst: So rettest du Dame und Tempo. [%cal Gb4e1] [%hint Gib zuerst ein Schach.] }
+8. Nbd2 { Weiß blockt. }
+8... Be7 { Läufer zurück: Die Dame ist gedeckt, und f3 hängt weiter. Droht: ...gxf3. [%cal Gg4f3] [%hint Deck die Dame und behalte den Angriff.] }
+9. Bxe7 { Weiß tauscht. }
+9... Qxe7 { Du greifst e5 an. Nach Sg1 nimmst du e5 und stehst klar besser. [%cal Ge7e5,Gg4f3] [%hint Nimm mit der Figur zurück, die auf e5 schaut.] } *
