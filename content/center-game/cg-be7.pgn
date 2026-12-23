@@ -1,4 +1,19 @@
 [Event "Center Game: 4...Le7"]
 [Result "*"]
 
-1. e4 { Weiß besetzt die Mitte. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz hält symmetrisch dagegen. } 2. d4 { Das Zentrumsspiel: Weiß öffnet sofort. Droht: dxe5. [%hint Greif e5 mit dem Damenbauern an.] } 2... exd4 { Schwarz nimmt den Bauern. } 3. Qxd4 { Das Center Game: Die Dame nimmt sofort zurück. [%hint Nimm mit der Dame zurück.] } 3... Nc6 { Schwarz entwickelt mit Tempo gegen die Dame. Droht: Sxd4. } 4. Qe3 { Die Dame deckt e4 und blockiert keine Linie, der Läufer geht nach d2. [%hint Weich mit der Dame nach e3 aus.] } 4... Be7 { Schwarz bietet den Läufertausch an. Droht: Sf6. } 5. Bc4 { Weiß zielt auf f7. [%hint Entwickle den Läufer gegen f7.] } 5... Nf6 { Schwarz entwickelt. Droht: d5. } 6. Nc3 { Weiß entwickelt. [%hint Entwickle den Damenspringer.] } 6... O-O { Schwarz sichert den König. Droht: Lb4. } 7. Nf3 { Weiß entwickelt. [%hint Entwickle den Königsspringer.] } 7... d6 { Schwarz stützt e5-Umfeld. } 8. O-O { Ruhig: freie Figuren, ausgeglichen. [%hint Rochiere.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. d4 { Du öffnest sofort die Mitte. Droht: dxe5. [%cal Gd4e5] [%hint Greif e5 mit dem Damenbauern an.] }
+2... exd4 { Schwarz nimmt den Bauern und lockt deine Dame früh heraus. }
+3. Qxd4 { Das Center Game: Die Dame nimmt sofort zurück. [%hint Nimm mit der Dame zurück.] }
+3... Nc6 { Schwarz greift deine Dame mit Tempo an. Droht: Sxd4. [%cal Rc6d4] }
+4. Qe3 { Die Dame deckt e4 und blockiert keine Linie, der Läufer geht nach d2. [%hint Weich mit der Dame nach e3 aus.] }
+4... Be7 { Schwarz verstellt die e-Linie und bereitet Sf6 mit d5 vor. }
+5. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer gegen f7.] }
+5... Nf6 { Schwarz greift e4 an. Droht: d5 mit Öffnung der Mitte. [%cal Rd7d5] }
+6. Nc3 { Du deckst e4 und kontrollierst d5. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
+6... O-O { Schwarz ist sicher. }
+7. Nf3 { Du entwickelst und machst die Rochade frei. [%cal Gf3g5] [%hint Entwickle den Königsspringer.] }
+7... d6 { Schwarz öffnet dem Lc8 den Weg und stoppt e5. }
+8. O-O { Ruhig: freie Figuren, ausgeglichen. [%hint Rochiere.] }
+*

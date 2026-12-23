@@ -1,4 +1,24 @@
 [Event "Center Game and Danish Gambit: 3.Sf3 Sc6 4.Sxd4 Lc5"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du stellst einen Bauern ins Zentrum und öffnest den Lf8. [%cal Ge5d4,Ge5f4] [%hint Beantworte den Königsbauern symmetrisch.] } 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und greift den Bauern e5 an. Droht: dxe5. } 2... exd4 { Du schlägst den Zentrumsbauern und fragst, wie Weiß zurückholt. [%csl Yd4] [%hint Nimm den angebotenen Bauern mit.] } 3. Nf3 { Weiß entwickelt erst und will d4 später nehmen. [%cal Rf3d4] } 3... Nc6 { Du deckst d4 und entwickelst den Damenspringer. [%cal Gc6d4] [%hint Halte den Bauern mit einer Figur.] } 4. Nxd4 { Weiß schlägt den Bauern auf d4 und tauscht ab. } 4... Bc5 { Der Läufer greift den Sd4 an. [%cal Gc5d4] [%hint Entwickle mit Angriff auf den Zentrumsspringer.] } ( 4... Nxd4 { Auch gut: Du tauschst sofort und holst die Dame ins Spiel. } ) 5. Nxc6 { Weiß schlägt den Springer auf c6 und tauscht ab. Droht: Sxd8. } 5... bxc6 { Nimm mit dem b-Bauern: Die b-Linie geht auf. [%cal Ga8b8] [%hint Schlag den Springer und öffne eine Linie.] } ( 5... Qf6 { Auch gut: Zwischenzug mit Mattdrohung auf f2. } ) 6. Nc3 { Weiß entwickelt den Springer nach c3. } 6... Nf6 { Der Springer entwickelt sich und greift e4 an. [%cal Gf6e4] [%hint Bring den Königsspringer mit Druck heraus.] } ( 6... d6 { Auch gut: Du stützt das Zentrum und entwickelst ruhig. } ) 7. Bd3 { Weiß entwickelt den Läufer nach d3. Droht: e5. } 7... O-O { Du rochierst und machst den Turm bereit. [%cal Gf8e8] [%hint Sichere den König.] } ( 7... d6 { Auch gut, um e5 sofort zu verhindern. } ) 8. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: e5. } 8... Re8 { Der Turm belauert den Bauern e4. [%cal Ge8e4] [%hint Besetz die Linie vor dem weißen Königsbauern.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { Du stellst einen Bauern ins Zentrum und öffnest den Lf8. [%cal Ge5d4,Ge5f4] [%hint Beantworte den Königsbauern symmetrisch.] }
+2. d4 { Weiß öffnet sofort die Mitte. Droht: dxe5. [%cal Rd4e5] }
+2... exd4 { Du schlägst den Zentrumsbauern und fragst, wie Weiß zurückholt. [%csl Yd4] [%hint Nimm den angebotenen Bauern mit.] }
+3. Nf3 { Weiß entwickelt erst und will d4 später nehmen. [%cal Rf3d4] }
+3... Nc6 { Du deckst d4 und entwickelst den Damenspringer. [%cal Gc6d4] [%hint Halte den Bauern mit einer Figur.] }
+4. Nxd4 { Weiß nimmt zurück. Der Springer in der Mitte wird gleich dein Ziel. }
+4... Bc5 { Der Läufer greift den Sd4 an. [%cal Gc5d4] [%hint Entwickle mit Angriff auf den Zentrumsspringer.] }
+( 4... Nxd4 { Auch gut: Du tauschst sofort und holst die Dame ins Spiel. } )
+5. Nxc6 { Weiß tauscht, bevor du d4 noch einmal angreifst. Droht: Sxd8. [%cal Rc6d8] }
+5... bxc6 { Nimm mit dem b-Bauern: Die b-Linie geht auf. [%cal Ga8b8] [%hint Schlag den Springer und öffne eine Linie.] }
+( 5... Qf6 { Auch gut: Zwischenzug mit Mattdrohung auf f2. } )
+6. Nc3 { Weiß entwickelt und deckt e4. }
+6... Nf6 { Der Springer entwickelt sich und greift e4 an. [%cal Gf6e4] [%hint Bring den Königsspringer mit Druck heraus.] }
+( 6... d6 { Auch gut: Du stützt das Zentrum und entwickelst ruhig. } )
+7. Bd3 { Weiß deckt e4. Droht: e5. [%cal Re4e5] }
+7... O-O { Du rochierst und machst den Turm bereit. [%cal Gf8e8] [%hint Sichere den König.] }
+( 7... d6 { Auch gut, um e5 sofort zu verhindern. } )
+8. O-O { Weiß ist sicher. Droht: e5, darum stellst du den Turm nach e8. [%cal Re4e5] }
+8... Re8 { Der Turm belauert den Bauern e4. [%cal Ge8e4] [%hint Besetz die Linie vor dem weißen Königsbauern.] }
+*

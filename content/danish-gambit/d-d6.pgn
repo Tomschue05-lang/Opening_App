@@ -1,4 +1,21 @@
 [Event "Danish Gambit: 4...d6"]
 [Result "*"]
 
-1. e4 { Schwarz greift d4 an. Droht: d4. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Weiß besetzt die Mitte, Schwarz spiegelt. } 2. d4 { Sofort das Zentrum öffnen. [%cal Gd4e5] [%hint Greif e5 mit dem Damenbauern an.] } 2... exd4 { Schwarz nimmt den d-Bauern. Droht: Sf6. } 3. c3 { Das Danish Gambit: Du bietest den c-Bauern an. [%hint Biete einen Bauern an, statt auf d4 zurückzuschlagen.] } 3... dxc3 { Weiß opfert für Entwicklung. Droht: cxb2. } 4. Bc4 { Schwarz nimmt c3, Weiß zielt auf f7. Droht: Sxc3. [%hint Entwickle den Läufer zum Punkt f7.] } 4... d6 { Schwarz nimmt nur einen Bauern. } 5. Nxc3 { Entwicklung mit Tempo, ein Bauer weniger. [%hint Nimm mit dem Springer zurück.] } 5... Nc6 { Schwarz stützt und entwickelt. } 6. Nf3 { Weiß entwickelt. [%hint Entwickle den Königsspringer.] } 6... Nf6 { Schwarz entwickelt. } 7. Qb3 { Druck auf f7 und b7. [%cal Gb3f7,Gb3b7] [%hint Die Dame zielt auf f7 und b7.] } 7... Qd7 { Schwarz deckt und blockt. Droht: Sa5. } 8. Ng5 { Noch eine Figur gegen f7. [%cal Gg5f7] [%hint Greif f7 mit dem Springer an.] } 8... Ne5 { Weiß greift f7 an. Droht: Sxc4. } 9. Bb5 { Mit Tempo auf die Dame. [%cal Gb5d7] [%hint Greif die Dame mit dem Läufer an.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. d4 { Sofort das Zentrum öffnen. [%cal Gd4e5] [%hint Greif e5 mit dem Damenbauern an.] }
+2... exd4 { Schwarz nimmt den Bauern und lockt deine Dame früh heraus. }
+3. c3 { Das Danish Gambit: Du bietest den c-Bauern an. [%hint Biete einen Bauern an, statt auf d4 zurückzuschlagen.] }
+3... dxc3 { Schwarz nimmt den zweiten Bauern. Droht: cxb2. [%cal Rc3b2] }
+4. Bc4 { Schwarz nimmt c3, Weiß zielt auf f7. Droht: Sxc3. [%hint Entwickle den Läufer zum Punkt f7.] }
+4... d6 { Schwarz nimmt nur einen Bauern. }
+5. Nxc3 { Entwicklung mit Tempo, ein Bauer weniger. [%hint Nimm mit dem Springer zurück.] }
+5... Nc6 { Schwarz entwickelt und kontrolliert e5. }
+6. Nf3 { Du entwickelst und schaust nach g5 gegen f7. [%cal Gf3g5] [%hint Entwickle den Königsspringer.] }
+6... Nf6 { Schwarz greift e4 an, schwächt aber den Schutz von f7 nicht. }
+7. Qb3 { Druck auf f7 und b7. [%cal Gb3f7,Gb3b7] [%hint Die Dame zielt auf f7 und b7.] }
+7... Qd7 { Schwarz deckt f7 mit der Dame. Der Lc8 ist damit eingesperrt. }
+8. Ng5 { Noch eine Figur gegen f7. [%cal Gg5f7] [%hint Greif f7 mit dem Springer an.] }
+8... Ne5 { Schwarz deckt f7 und greift deinen Läufer an. Droht: Sxc4. [%cal Re5c4] }
+9. Bb5 { Mit Tempo auf die Dame. [%cal Gb5d7] [%hint Greif die Dame mit dem Läufer an.] }
+*

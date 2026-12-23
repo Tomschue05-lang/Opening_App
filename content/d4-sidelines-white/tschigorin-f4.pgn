@@ -1,4 +1,21 @@
 [Event "Rare Defenses to 1.d4: Tschigorin mit 4.d5 und 5.f4"]
 [Result "*"]
 
-1. d4 { Der Damenbauer öffnet den Lc1 und nimmt e5. [%cal Gd4e5] [%hint Eröffne mit dem Bauern vor deiner Dame.] } 1... Nc6 { Schwarz greift sofort deinen d-Bauern an. [%cal Rc6d4] } 2. c4 { Du erschwerst Schwarz den Vorstoß ...d5. [%cal Gc4d5] [%hint Erweitere dein Zentrum um einen Bauern.] } 2... d5 { Schwarz drängt mit ...d5 ins Zentrum. [%cal Rd5c4] } 3. Nc3 { Der Springer greift d5 an und bleibt aktiv. [%cal Gc3d5] [%hint Entwickle gegen den schwarzen d-Bauern.] } 3... dxc4 { Schwarz schlägt den Bauern auf c4 und gewinnt Material. Droht: Dxd4. } 4. d5 { Der Bauer jagt den Sc6 und gewinnt Raum. [%cal Gd5c6] [%hint Vertreib den Springer, statt c4 zurückzuholen.] } ( 4. e4 $2 { Nach ...Dxd4 fehlen dir vorerst zwei Bauern. } ) ( 4. Nf3 { Auch gut: Du entwickelst und stützt d4. } ) 4... Ne5 { Schwarz zieht den Springer nach e5. Droht: e6. } 5. f4 { Der Bauer verjagt den Se5 aus dem Zentrum. [%cal Gf4e5] [%hint Vertreib den starken Springer mit Tempo.] } 5... Ng6 { Schwarz zieht den Springer nach g6. Droht: e5. } 6. e4 { Dein Zentrum wächst, der Lf1 greift c4 an. [%cal Gf1c4] [%hint Öffne den Läufer gegen den Bauern c4.] } 6... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. Droht: exd5. } 7. Bxc4 { Du holst den Bauern zurück und deckst d5. [%cal Gc4d5] [%hint Hol dir den Bauern zurück.] } 7... exd5 { Schwarz schlägt den Bauern auf d5 und tauscht ab. Droht: dxc4. } 8. Bxd5 { Der Läufer steht mächtig und zielt auf f7. [%cal Gd5f7,Gd5b7] [%hint Schlag zurück mit der Figur, die angreift.] } *
+1. d4 { Der Damenbauer öffnet den Lc1 und nimmt e5. [%cal Gd4e5] [%hint Eröffne mit dem Bauern vor deiner Dame.] }
+1... Nc6 { Schwarz greift sofort deinen d-Bauern an. [%cal Rc6d4] }
+2. c4 { Du erschwerst Schwarz den Vorstoß ...d5. [%cal Gc4d5] [%hint Erweitere dein Zentrum um einen Bauern.] }
+2... d5 { Schwarz drängt mit ...d5 ins Zentrum. [%cal Rd5c4] }
+3. Nc3 { Der Springer greift d5 an und bleibt aktiv. [%cal Gc3d5] [%hint Entwickle gegen den schwarzen d-Bauern.] }
+3... dxc4 { Schwarz nimmt den Bauern und öffnet der Dame die d-Linie. Droht: Dxd4. [%cal Rd8d4] }
+4. d5 { Der Bauer jagt den Sc6 und gewinnt Raum. [%cal Gd5c6] [%hint Vertreib den Springer, statt c4 zurückzuholen.] }
+( 4. e4? { Nach ...Dxd4 fehlen dir vorerst zwei Bauern. } )
+( 4. Nf3 { Auch gut: Du entwickelst und stützt d4. } )
+4... Ne5 { Der Springer deckt c4, wird aber gleich weitergejagt. Droht: e6. [%cal Re7e6] }
+5. f4 { Der Bauer verjagt den Se5 aus dem Zentrum. [%cal Gf4e5] [%hint Vertreib den starken Springer mit Tempo.] }
+5... Ng6 { Der Springer weicht aus und greift f4 an. }
+6. e4 { Dein Zentrum wächst, der Lf1 greift c4 an. [%cal Gf1c4] [%hint Öffne den Läufer gegen den Bauern c4.] }
+6... e6 { Schwarz greift deinen Bauern d5 an, die Spitze deiner Kette. Droht: exd5. [%cal Re6d5] }
+7. Bxc4 { Du holst den Bauern zurück und deckst d5. [%cal Gc4d5] [%hint Hol dir den Bauern zurück.] }
+7... exd5 { Schwarz tauscht. Du nimmst mit dem Läufer zurück und hast mehr Raum. Droht: dxc4. [%cal Rd5c4] }
+8. Bxd5 { Der Läufer steht mächtig und zielt auf f7. [%cal Gd5f7,Gd5b7] [%hint Schlag zurück mit der Figur, die angreift.] }
+*

@@ -1,4 +1,17 @@
 [Event "Center Game: 4...De7"]
 [Result "*"]
 
-1. e4 { Weiß besetzt die Mitte. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz hält symmetrisch dagegen. } 2. d4 { Das Zentrumsspiel: Weiß öffnet sofort. Droht: dxe5. [%hint Greif e5 mit dem Damenbauern an.] } 2... exd4 { Schwarz nimmt den Bauern. } 3. Qxd4 { Das Center Game: Die Dame nimmt sofort zurück. [%hint Nimm mit der Dame zurück.] } 3... Nc6 { Schwarz entwickelt mit Tempo gegen die Dame. Droht: Sxd4. } 4. Qe3 { Die Dame deckt e4 und blockiert keine Linie, der Läufer geht nach d2. [%hint Weich mit der Dame nach e3 aus.] } 4... Qe7 { Schwarz deckt und plant ...d5. Droht: d5. } 5. Nc3 { Weiß entwickelt. Droht: Ld2. [%hint Entwickle den Damenspringer.] } 5... Nf6 { Schwarz entwickelt. } 6. Bd2 { Weiß entwickelt. [%hint Entwickle den Damenläufer.] } 6... Ne5 { Ungenau: Der Springer steht auf e5 im Weg. } 7. O-O-O { Turm auf der d-Linie, Sd5 droht. [%cal Gc3d5] [%hint Rochiere lang.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. d4 { Du öffnest sofort die Mitte. Droht: dxe5. [%cal Gd4e5] [%hint Greif e5 mit dem Damenbauern an.] }
+2... exd4 { Schwarz nimmt den Bauern und lockt deine Dame früh heraus. }
+3. Qxd4 { Das Center Game: Die Dame nimmt sofort zurück. [%hint Nimm mit der Dame zurück.] }
+3... Nc6 { Schwarz greift deine Dame mit Tempo an. Droht: Sxd4. [%cal Rc6d4] }
+4. Qe3 { Die Dame deckt e4 und blockiert keine Linie, der Läufer geht nach d2. [%hint Weich mit der Dame nach e3 aus.] }
+4... Qe7 { Schwarz greift e4 an, versperrt aber dem eigenen Lf8 den Weg. }
+5. Nc3 { Du deckst e4 und willst nach d5, wo die Dame auf e7 angegriffen wäre. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
+5... Nf6 { Schwarz greift e4 zum zweiten Mal an. }
+6. Bd2 { Du machst die lange Rochade frei. Droht: Sd5 mit Angriff auf die Dame. [%cal Gc3d5] [%hint Entwickle den Damenläufer.] }
+6... Ne5 { Ungenau: Der Springer steht auf e5 im Weg. }
+7. O-O-O { Turm auf der d-Linie, Sd5 droht. [%cal Gc3d5] [%hint Rochiere lang.] }
+*

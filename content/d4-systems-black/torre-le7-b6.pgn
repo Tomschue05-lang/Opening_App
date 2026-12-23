@@ -1,4 +1,23 @@
 [Event "Colle, Torre, Trompowsky and Veresov: Torre-Angriff: ...Le7, ...b6 und ...dxc4"]
 [Result "*"]
 
-1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... Nf6 { Du verhinderst sofort e4 und hältst dir alles offen. [%cal Gf6e4] [%hint Entwickle zuerst eine Figur.] } ( 1... d5 ) 2. Nf3 { Ruhige Entwicklung, Weiß hält sich e3 oder Lg5 offen. [%cal Rc1g5] } 2... e6 { Öffnet den Lf8 und hält ...d5 bereit. [%cal Ge6d5] [%hint Mach dem Königsläufer den Weg frei.] } 3. Bg5 { Weiß entwickelt den Läufer nach g5. } 3... d5 { Du baust ein festes Zentrum gegen e4. [%csl Ye4] [%hint Nimm dem Gegner das Feld e4.] } ( 3... Be7 ) 4. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. } 4... Be7 { Befreit den Sf6 aus der Fesselung. [%cal Ge7f6] [%hint Deck den angegriffenen Springer mit dem Läufer.] } 5. Bd3 { Weiß entwickelt den Läufer nach d3. } 5... O-O { König weg aus der Mitte, h7 ist gedeckt. [%hint Vollende die sichere Stellung für deinen König.] } ( 5... h6 ) 6. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 6... b6 { Der Lc8 bekommt b7 als gutes Zuhause. [%cal Gc8b7] [%hint Bereite deinen Damenläufer vor.] } 7. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. } 7... dxc4 { Du nimmst den c-Bauern und greifst Ld3 an. [%cal Gc4d3] [%hint Schlag zu und triff dabei den Läufer.] } 8. Bxc4 { Weiß schlägt den Bauern auf c4 und gewinnt Material. } 8... h6 { Frag den Läufer, ob er tauschen oder weichen will. [%cal Gh6g5] [%hint Jag den Läufer mit einem Randbauern.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... Nf6 { Du verhinderst sofort e4 und hältst dir alles offen. [%cal Gf6e4] [%hint Entwickle zuerst eine Figur.] }
+( 1... d5 )
+2. Nf3 { Ruhige Entwicklung, Weiß hält sich e3 oder Lg5 offen. [%cal Rc1g5] }
+2... e6 { Öffnet den Lf8 und hält ...d5 bereit. [%cal Ge6d5] [%hint Mach dem Königsläufer den Weg frei.] }
+3. Bg5 { Weiß fesselt den Sf6 an die Dame. }
+3... d5 { Du baust ein festes Zentrum gegen e4. [%csl Ye4] [%hint Nimm dem Gegner das Feld e4.] }
+( 3... Be7 )
+4. e3 { Weiß öffnet dem Lf1 den Weg und stützt d4. }
+4... Be7 { Befreit den Sf6 aus der Fesselung. [%cal Ge7f6] [%hint Deck den angegriffenen Springer mit dem Läufer.] }
+5. Bd3 { Weiß zielt auf h7. }
+5... O-O { König weg aus der Mitte, h7 ist gedeckt. [%hint Vollende die sichere Stellung für deinen König.] }
+( 5... h6 )
+6. O-O { Weiß ist sicher. Du bringst den Lc8 über b7 ins Spiel. }
+6... b6 { Der Lc8 bekommt b7 als gutes Zuhause. [%cal Gc8b7] [%hint Bereite deinen Damenläufer vor.] }
+7. c4 { Weiß greift d5 an, um dir Schwächen zu machen. Droht: cxd5. [%cal Rc4d5] }
+7... dxc4 { Du nimmst den c-Bauern und greifst Ld3 an. [%cal Gc4d3] [%hint Schlag zu und triff dabei den Läufer.] }
+8. Bxc4 { Weiß nimmt zurück. Du fragst den Lg5 sofort. }
+8... h6 { Frag den Läufer, ob er tauschen oder weichen will. [%cal Gh6g5] [%hint Jag den Läufer mit einem Randbauern.] }
+*

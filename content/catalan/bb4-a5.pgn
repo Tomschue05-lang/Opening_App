@@ -1,4 +1,23 @@
 [Event "Catalan: Schach 3...Lb4+ 4.Ld2 a5"]
 [Result "*"]
 
-1. d4 { Das Damenbauern-Spiel. [%hint Besetze das Zentrum mit dem d-Bauern.] } 1... Nf6 { Schwarz hält e4 auf. } 2. c4 { Weiß nimmt Raum am Damenflügel. [%hint Der c-Bauer arbeitet gegen das Zentrum.] } 2... e6 { Schwarz öffnet den Lf8. } 3. g3 { Katalanisch: Der Läufer geht nach g2 und drückt auf b7 und d5. [%cal Gg2b7] [%hint Mach den Läufer für die lange Diagonale frei.] } 3... Bb4+ { Schwarz gibt Schach und zwingt Weiß zu einer Antwort. } 4. Bd2 { Weiß blockt mit dem Läufer. Droht: Lxb4. [%hint Entwickle den Läufer mit Druck auf den Läufer.] } 4... a5 { Schwarz stützt den Läufer. } 5. Bg2 { Der Läufer beherrscht die lange Diagonale. [%cal Gg2b7] [%hint Das Fianchetto vollendet den Aufbau.] } 5... d5 { Weiß fianchettiert und drückt auf d5. } 6. Qc2 { Die Dame deckt c4 und plant e4. [%hint Die Dame greift einen Bauern an.] } 6... Nc6 { Schwarz entwickelt und greift d4 an. Droht: Sxd4. } 7. a3 { Weiß fragt den Läufer. Droht: axb4. [%hint Vertreib den Läufer mit dem Bauern.] } 7... Bxd2+ { Schwarz tauscht auf d2. } 8. Nxd2 { Weiß nimmt zurück und behält die Spannung. Droht: Sgf3. [%hint Schlag zurück.] } 8... O-O { Weiß rochiert. Droht: Sxd4. } 9. Ngf3 { Weiß entwickelt und stützt d4. [%hint Der Königsspringer kommt ins Spiel.] } 9... Qe7 { Schwarz bereitet ...e5 vor. } 10. O-O { Weiß rochiert. [%hint Bring den König in Sicherheit.] } *
+1. d4 { Das Damenbauern-Spiel. [%hint Besetze das Zentrum mit dem d-Bauern.] }
+1... Nf6 { Schwarz kontrolliert e4 und wartet ab. }
+2. c4 { Du nimmst Raum und kontrollierst d5. [%cal Gc4d5] [%hint Der c-Bauer arbeitet gegen das Zentrum.] }
+2... e6 { Schwarz bereitet d5 vor und öffnet dem Lf8 den Weg. }
+3. g3 { Katalanisch: Der Läufer geht nach g2 und drückt auf b7 und d5. [%cal Gg2b7] [%hint Mach den Läufer für die lange Diagonale frei.] }
+3... Bb4+ { Schwarz gibt Schach, um deine Entwicklung zu stören. }
+4. Bd2 { Du blockst und greifst den Läufer an. Droht: Lxb4. [%cal Gd2b4] [%hint Entwickle den Läufer mit Druck auf den Läufer.] }
+4... a5 { Schwarz stützt den Läufer. Tauschst du auf b4, öffnet sich die a-Linie für den Turm. }
+5. Bg2 { Der Läufer beherrscht die lange Diagonale. [%cal Gg2b7] [%hint Das Fianchetto vollendet den Aufbau.] }
+5... d5 { Schwarz besetzt die Mitte und stellt sich deinem Lg2 entgegen. }
+6. Qc2 { Die Dame deckt c4, lässt aber d4 ohne Schutz. [%cal Gc2c4] [%hint Die Dame greift einen Bauern an.] }
+6... Nc6 { Schwarz greift d4 an, das nur schwach gedeckt ist. Droht: Sxd4. [%cal Rc6d4] }
+7. a3 { Du fragst den Läufer. Droht: axb4. [%cal Ga3b4] [%hint Vertreib den Läufer mit dem Bauern.] }
+7... Bxd2+ { Schwarz tauscht und hätte sogar d4 nehmen können. }
+8. Nxd2 { Du nimmst mit dem Springer zurück und deckst c4. [%cal Gd2c4] [%hint Schlag zurück.] }
+8... O-O { Schwarz rochiert und lässt dir Zeit, d4 zu decken. }
+9. Ngf3 { Du deckst d4 und bist zur Rochade bereit. [%cal Gf3d4] [%hint Der Königsspringer kommt ins Spiel.] }
+9... Qe7 { Schwarz bereitet e5 vor, um sich zu befreien. }
+10. O-O { Dein König ist sicher. Der nächste Hebel ist e4. [%cal Ge2e4] [%hint Bring den König in Sicherheit.] }
+*

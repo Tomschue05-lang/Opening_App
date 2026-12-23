@@ -1,4 +1,21 @@
 [Event "Colle System: Gegen ...g6: Zentrum mit e4 und c3"]
 [Result "*"]
 
-1. d4 { Weiß besetzt die Mitte. [%hint Besetze das Zentrum mit dem Damenbauern.] } 1... g6 { Schwarz will den Läufer auf g7 ins Zentrum richten. [%cal Rf8g7] } 2. Nf3 { Der Springer hält d4 und e5 im Blick. [%cal Gf3d4,Gf3e5] [%hint Entwickle deinen Königsspringer.] } 2... Bg7 { Schwarz fianchettiert. } 3. e3 { Du stärkst d4 gegen den Läufer auf g7. [%cal Ge3d4] [%hint Stütze das Zentrum gegen das Fianchetto.] } 3... d6 { Weiß stützt d4. } 4. Bd3 { Der Läufer blickt auf g6 und h7. [%cal Gd3h7] [%hint Stell den Königsläufer in Position.] } ( 4. Be2 ) 4... Nf6 { Weiß stellt den Läufer. } 5. O-O { König sichern, damit e4 später möglich wird. [%cal Ge3e4] [%hint Zuerst den König in Sicherheit.] } ( 5. Nbd2 ) 5... O-O { Beide rochieren. } 6. Nbd2 { Der Springer stützt den späteren Vorstoß e4. [%cal Gd2e4] [%hint Entwickle den Springer hinter die Bauern.] } 6... Nbd7 { Weiß entwickelt. } 7. e4 { Du schiebst ins Zentrum und gewinnst Raum. [%cal Ge4d5,Ge4f5] [%hint Stoße mit dem Königsbauern vor.] } 7... e5 { Schwarz schlägt mit ...e5. } 8. c3 { c3 sichert d4 gegen den Bauern e5. [%cal Gc3d4] [%hint Stütze dein Zentrum noch einmal.] } *
+1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem Damenbauern.] }
+1... g6 { Schwarz will den Läufer auf g7 ins Zentrum richten. [%cal Rf8g7] }
+2. Nf3 { Der Springer hält d4 und e5 im Blick. [%cal Gf3d4,Gf3e5] [%hint Entwickle deinen Königsspringer.] }
+2... Bg7 { Schwarz drückt auf d4 und stützt später e5. }
+3. e3 { Du stärkst d4 gegen den Läufer auf g7. [%cal Ge3d4] [%hint Stütze das Zentrum gegen das Fianchetto.] }
+3... d6 { Schwarz bereitet e5 vor. }
+4. Bd3 { Der Läufer blickt auf g6 und h7. [%cal Gd3h7] [%hint Stell den Königsläufer in Position.] }
+( 4. Be2 )
+4... Nf6 { Schwarz kontrolliert e4. }
+5. O-O { König sichern, damit e4 später möglich wird. [%cal Ge3e4] [%hint Zuerst den König in Sicherheit.] }
+( 5. Nbd2 )
+5... O-O { Schwarz ist sicher. }
+6. Nbd2 { Der Springer stützt den späteren Vorstoß e4. [%cal Gd2e4] [%hint Entwickle den Springer hinter die Bauern.] }
+6... Nbd7 { Schwarz stützt den Hebel e5. }
+7. e4 { Du schiebst ins Zentrum und gewinnst Raum. [%cal Ge4d5,Ge4f5] [%hint Stoße mit dem Königsbauern vor.] }
+7... e5 { Schwarz schlägt in der Mitte zurück. Droht: exd4. [%cal Re5d4] }
+8. c3 { c3 sichert d4 gegen den Bauern e5. [%cal Gc3d4] [%hint Stütze dein Zentrum noch einmal.] }
+*

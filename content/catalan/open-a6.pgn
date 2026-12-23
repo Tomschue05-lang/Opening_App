@@ -1,4 +1,22 @@
 [Event "Catalan: Open Catalan: ...a6 und ...Sc6"]
 [Result "*"]
 
-1. d4 { Das Damenbauern-Spiel. [%hint Besetze das Zentrum mit dem d-Bauern.] } 1... Nf6 { Schwarz hält e4 auf. } 2. c4 { Weiß nimmt Raum am Damenflügel. [%hint Der c-Bauer arbeitet gegen das Zentrum.] } 2... e6 { Schwarz öffnet den Lf8. } 3. g3 { Katalanisch: Der Läufer geht nach g2 und drückt auf b7 und d5. [%cal Gg2b7] [%hint Mach den Läufer für die lange Diagonale frei.] } 3... d5 { Schwarz besetzt das Zentrum. } 4. Bg2 { Der Läufer beherrscht die lange Diagonale. [%cal Gg2b7] [%hint Der Läufer nimmt die lange Diagonale.] } 4... dxc4 { Schwarz tauscht auf c4. } 5. Nf3 { Weiß entwickelt. [%hint Entwickle den Königsspringer aktiv.] } 5... a6 { Schwarz plant ...b5. } 6. O-O { Weiß rochiert. [%hint Bring den König in Sicherheit.] } 6... Nc6 { Schwarz entwickelt und greift d4 an. } 7. e3 { Weiß stützt d4 und will c4 holen. [%hint Öffne den Läufer und stütze das Zentrum.] } 7... Rb8 { Schwarz macht ...b5 möglich. } 8. Qe2 { Weiß will den c4-Bauern holen. Droht: Dxc4. [%hint Die Dame greift einen Bauern an.] } 8... b5 { Schwarz hält den Bauern. } 9. Nc3 { Weiß greift den b5-Bauern an. [%hint Entwickle den Damenspringer mit Druck.] } 9... Bb7 { Schwarz entwickelt den Läufer. } *
+1. d4 { Das Damenbauern-Spiel. [%hint Besetze das Zentrum mit dem d-Bauern.] }
+1... Nf6 { Schwarz kontrolliert e4 und wartet ab. }
+2. c4 { Du nimmst Raum und kontrollierst d5. [%cal Gc4d5] [%hint Der c-Bauer arbeitet gegen das Zentrum.] }
+2... e6 { Schwarz bereitet d5 vor und öffnet dem Lf8 den Weg. }
+3. g3 { Katalanisch: Der Läufer geht nach g2 und drückt auf b7 und d5. [%cal Gg2b7] [%hint Mach den Läufer für die lange Diagonale frei.] }
+3... d5 { Schwarz besetzt die Mitte. Die geschlossene Katalanische entsteht. }
+4. Bg2 { Der Läufer beherrscht die lange Diagonale. [%cal Gg2b7] [%hint Der Läufer nimmt die lange Diagonale.] }
+4... dxc4 { Schwarz nimmt den Bauern. Dafür öffnet sich dein Läufer bis b7. }
+5. Nf3 { Du entwickelst erst. Den Bauern holst du später mit Dc2, Da4 oder Se5. [%cal Gf3e5] [%hint Entwickle den Königsspringer aktiv.] }
+5... a6 { Schwarz bereitet b5 vor, um den Bauern zu behalten. }
+6. O-O { Dein König ist sicher, jetzt darf die Mitte aufgehen. [%cal Gg2b7] [%hint Bring den König in Sicherheit.] }
+6... Nc6 { Schwarz greift d4 an und versperrt deinem Lg2 den Weg nach b7. Droht: Sxd4. [%cal Rc6d4] }
+7. e3 { Du deckst d4 und machst e2 für die Dame frei. [%cal Gd1e2] [%hint Öffne den Läufer und stütze das Zentrum.] }
+7... Rb8 { Der Turm verlässt die lange Diagonale und stützt b5. }
+8. Qe2 { Die Dame greift c4 an. [%cal Ge2c4] [%hint Die Dame greift einen Bauern an.] }
+8... b5 { Schwarz hält den Mehrbauern. Jetzt suchst du mit Sc3 und e4 den Angriff in der Mitte. }
+9. Nc3 { Du entwickelst und bereitest e4 vor. [%cal Ge3e4] [%hint Entwickle den Damenspringer mit Druck.] }
+9... Bb7 { Schwarz stellt den Läufer hinter den Sc6, um c6 und e4 zu bewachen. }
+*

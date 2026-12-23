@@ -1,4 +1,22 @@
 [Event "Closed Sicilian: 2...e6"]
 [Result "*"]
 
-1. e4 { Weiß besetzt die Mitte. [%hint Besetze das Zentrum mit dem Königsbauern.] } 1... c5 { Schwarz spielt Sizilianisch und kämpft um d4. } 2. Nc3 { Der Springer hält d4 für Schwarz unter Kontrolle und bereitet g3, Lg2 und f4 vor. [%cal Gb1c3,Gg2g3] [%hint Der Damenspringer hält d4 im Blick.] } 2... e6 { Schwarz öffnet den Lf8. } 3. g3 { Weiß fianchettiert. [%hint Bereite das Fianchetto des Königsläufers vor.] } 3... d5 { Schwarz schlägt im Zentrum zu. } 4. exd5 { Weiß tauscht. Droht: Lb5+. [%hint Öffne die Mitte mit einem Tausch.] } 4... exd5 { Schwarz nimmt zurück. } 5. Bg2 { Weiß zielt auf d5. Droht: Sxd5. [%hint Bring den Läufer auf die lange Diagonale.] } 5... d4 { Weiß nimmt das Zentrum. Droht: dxc3. } 6. Nce2 { Weiß weicht mit dem Springer aus. [%hint Weiche aus und decke d4.] } 6... Nc6 { Schwarz entwickelt. } 7. d3 { Weiß stützt das Zentrum. [%hint Stütze e4 mit einem Bauern.] } 7... Nf6 { Schwarz entwickelt. } 8. Nf3 { Weiß entwickelt. [%hint Entwickle den Königsspringer.] } 8... Be7 { Schwarz bereitet die Rochade vor. } 9. O-O { Weiß rochiert. [%hint Bring den König in Sicherheit.] } 9... O-O { Schwarz rochiert. } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit dem Königsbauern.] }
+1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
+2. Nc3 { Der Springer hält d4 für Schwarz unter Kontrolle und bereitet g3, Lg2 und f4 vor. [%cal Gb1c3,Gg2g3] [%hint Der Damenspringer hält d4 im Blick.] }
+2... e6 { Schwarz bereitet d5 vor. }
+3. g3 { Du bereitest Lg2 vor, von dort drückst du auf d5. [%cal Gf1g2] [%hint Bereite das Fianchetto des Königsläufers vor.] }
+3... d5 { Schwarz schlägt sofort in der Mitte zu. Droht: d4 oder dxe4. [%cal Rd5d4] }
+4. exd5 { Du tauschst. Danach ist d5 allein und wird dein Ziel. Droht: Lb5+. [%cal Gf1b5] [%hint Öffne die Mitte mit einem Tausch.] }
+4... exd5 { Schwarz nimmt zurück. Deine Figuren schauen nun auf d5. }
+5. Bg2 { Zweiter Angreifer auf d5. Droht: Sxd5. [%cal Gc3d5] [%hint Bring den Läufer auf die lange Diagonale.] }
+5... d4 { Schwarz weicht aus und greift deinen Springer an. Droht: dxc3. [%cal Rd4c3] }
+6. Nce2 { Der Springer geht nach e2 und kann nach f4. [%cal Ge2f4] [%hint Weiche aus und decke d4.] }
+6... Nc6 { Schwarz stützt d4. }
+7. d3 { Du blockierst den Bauern d4 und öffnest dem Lc1 den Weg. [%cal Gc1f4] [%hint Stütze e4 mit einem Bauern.] }
+7... Nf6 { Schwarz entwickelt und nimmt dir e4. }
+8. Nf3 { Du entwickelst und greifst d4 an. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
+8... Be7 { Schwarz macht die Rochade frei. }
+9. O-O { Dein König ist sicher. Der Lg2 schaut frei bis b7. [%cal Gg2b7] [%hint Bring den König in Sicherheit.] }
+9... O-O { Beide Seiten sind fertig. Dein Plan: Sf4 und Druck auf der e-Linie. }
+*

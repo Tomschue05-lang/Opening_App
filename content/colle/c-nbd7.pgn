@@ -1,4 +1,25 @@
 [Event "Gegen ...e6: ...Sbd7, ...Le7"]
 [Result "*"]
 
-1. d4 { Weiß besetzt die Mitte. [%hint Besetze das Zentrum mit dem Damenbauern.] } 1... d5 { Schwarz hält symmetrisch dagegen. } 2. Nf3 { Weiß entwickelt und kontrolliert e5. [%hint Entwickle den Königsspringer, er deckt d4 und e5.] } 2... Nf6 { Schwarz entwickelt. } 3. e3 { Weiß stützt d4 und öffnet den Lf1. [%hint Öffne den Läufer f1 und stütze d4.] } 3... e6 { Schwarz baut solide auf. } 4. Bd3 { Weiß entwickelt. [%hint Der Läufer zielt auf den Königsflügel.] } 4... Nbd7 { Schwarz entwickelt. } 5. Nbd2 { Weiß entwickelt. [%hint Entwickle den Damenspringer, er stützt e4.] } 5... Be7 { Schwarz bereitet die Rochade vor. } 6. O-O { Weiß rochiert. [%hint Bring den König in Sicherheit.] } 6... O-O { Schwarz rochiert. } 7. c3 { Weiß stützt d4. [%hint Stütze d4 mit einem Bauern.] } 7... b6 { Schwarz plant ...Lb7. } 8. e4 { e4 sprengt die Mitte. [%cal Ge3e4] [%hint Der Zentrumsstoß, auf den alles hinarbeitet.] } 8... dxe4 { Weiß öffnet mit e4. Droht: exd3. } 9. Nxe4 { Weiß nimmt zurück. [%hint Hol den Bauern mit dem Springer zurück.] } 9... Bb7 { Schwarz entwickelt den Läufer. Droht: Sxe4. } 10. Nxf6+ { Der Springer tauscht auf f6. [%cal Ge4f6] [%hint Tausche den gegnerischen Springer ab.] } 10... Nxf6 { Schwarz nimmt zurück. } 11. Ne5 { Der Springer geht auf das Zentrumsfeld. [%cal Gf3e5] [%hint Besetze das Zentrumsfeld mit dem Springer.] } *
+1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem Damenbauern.] }
+1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
+2. Nf3 { Du entwickelst und kontrollierst e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer, er deckt d4 und e5.] }
+2... Nf6 { Schwarz kontrolliert e4 und wartet ab. }
+3. e3 { Der stille Aufbau: Du stützt d4 und öffnest dem Lf1 den Weg. [%cal Gf1d3] [%hint Öffne den Läufer f1 und stütze d4.] }
+3... e6 { Schwarz sperrt den Lc8 selbst ein. Das ist die häufigste Antwort. }
+4. Bd3 { Der Läufer zielt auf h7 und stützt e4. [%cal Gd3h7] [%hint Der Läufer zielt auf den Königsflügel.] }
+4... Nbd7 { Schwarz deckt e5 und hält den Aufbau ruhig. }
+5. Nbd2 { Der Springer stützt e4. [%cal Ge3e4] [%hint Entwickle den Damenspringer, er stützt e4.] }
+5... Be7 { Schwarz macht die Rochade frei, lässt dir aber e4-e5. }
+6. O-O { Dein König ist sicher. Jetzt kommt c3 und e4. [%cal Ge3e4] [%hint Bring den König in Sicherheit.] }
+6... O-O { Schwarz ist sicher. }
+7. c3 { Du festigst d4, damit e4 gefahrlos geht. [%cal Ge3e4] [%hint Stütze d4 mit einem Bauern.] }
+7... b6 { Schwarz will den Läufer nach b7 bringen, wo er nach e4 schaut. }
+8. e4 { e4 sprengt die Mitte. [%cal Ge3e4] [%hint Der Zentrumsstoß, auf den alles hinarbeitet.] }
+8... dxe4 { Schwarz nimmt, bevor e5 den Springer vertreibt. Droht: exd3. [%cal Re4d3] }
+9. Nxe4 { Der Springer steht in der Mitte. Dein Ld3 schaut dahinter auf h7. [%cal Gd3h7] [%hint Hol den Bauern mit dem Springer zurück.] }
+9... Bb7 { Schwarz greift den Se4 zweimal an. Droht: Sxe4. [%cal Rf6e4] }
+10. Nxf6+ { Der Springer tauscht auf f6. [%cal Ge4f6] [%hint Tausche den gegnerischen Springer ab.] }
+10... Nxf6 { Schwarz nimmt zurück und deckt h7. Nun ist e5 frei für deinen Springer. }
+11. Ne5 { Der Springer geht auf das Zentrumsfeld. [%cal Gf3e5] [%hint Besetze das Zentrumsfeld mit dem Springer.] }
+*

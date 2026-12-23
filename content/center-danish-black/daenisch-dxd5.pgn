@@ -1,4 +1,21 @@
 [Event "Center Game and Danish Gambit: 3.c3 d5 4.exd5 Dxd5 und lange Rochade"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du stellst einen Bauern ins Zentrum und öffnest den Lf8. [%cal Ge5d4,Ge5f4] [%hint Beantworte den Königsbauern symmetrisch.] } 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und greift den Bauern e5 an. Droht: dxe5. } 2... exd4 { Du schlägst den Zentrumsbauern und fragst, wie Weiß zurückholt. [%csl Yd4] [%hint Nimm den angebotenen Bauern mit.] } 3. c3 { Weiß bietet ein Gambit an, um Linien zu öffnen. [%cal Rc3d4] } 3... d5 { Sofortiger Gegenstoß, statt das Gambit zu behalten. [%cal Gd5e4] [%hint Kontere in der Mitte, bevor er entwickelt.] } 4. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. } 4... Qxd5 { Die Dame holt d5 zurück und schaut auf g2. [%cal Gd5g2] [%hint Nimm den Bauern mit der stärksten Figur.] } 5. cxd4 { Weiß schlägt den Bauern auf d4 und tauscht ab. } 5... Nc6 { Du greifst d4 an und entwickelst zugleich. [%cal Gc6d4] [%hint Setz den isolierten Bauern unter Druck.] } ( 5... Nf6 { Auch gut: ruhig entwickeln und später ...Lb4 spielen. } ) 6. Nf3 { Weiß entwickelt den Springer nach f3. Droht: Sc3. } 6... Bg4 { Die Fesselung nimmt d4 seinen Verteidiger. [%cal Gg4f3] [%hint Binde den Springer, der d4 schützt.] } 7. Be2 { Weiß entwickelt den Läufer nach e2. Droht: Sc3. } 7... O-O-O { Lange Rochade: Der Turm steht sofort gegen d4. [%cal Gd8d4] [%hint Verbinde Königssicherheit mit Druck auf der d-Linie.] } 8. Nc3 { Weiß entwickelt den Springer nach c3 und greift die Dame d5 an. Droht: Sxd5. } 8... Qd7 { Die Dame weicht dem Sc3 aus und drückt auf d4. [%cal Gd7d4] [%hint Zieh dich auf der d-Linie zurück.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { Du stellst einen Bauern ins Zentrum und öffnest den Lf8. [%cal Ge5d4,Ge5f4] [%hint Beantworte den Königsbauern symmetrisch.] }
+2. d4 { Weiß öffnet sofort die Mitte. Droht: dxe5. [%cal Rd4e5] }
+2... exd4 { Du schlägst den Zentrumsbauern und fragst, wie Weiß zurückholt. [%csl Yd4] [%hint Nimm den angebotenen Bauern mit.] }
+3. c3 { Weiß bietet ein Gambit an, um Linien zu öffnen. [%cal Rc3d4] }
+3... d5 { Sofortiger Gegenstoß, statt das Gambit zu behalten. [%cal Gd5e4] [%hint Kontere in der Mitte, bevor er entwickelt.] }
+4. exd5 { Weiß löst die Spannung. Deine Dame nimmt bequem zurück. }
+4... Qxd5 { Die Dame holt d5 zurück und schaut auf g2. [%cal Gd5g2] [%hint Nimm den Bauern mit der stärksten Figur.] }
+5. cxd4 { Weiß nimmt zurück und bleibt mit einem einzelnen Bauern auf d4. [%csl Yd4] }
+5... Nc6 { Du greifst d4 an und entwickelst zugleich. [%cal Gc6d4] [%hint Setz den isolierten Bauern unter Druck.] }
+( 5... Nf6 { Auch gut: ruhig entwickeln und später ...Lb4 spielen. } )
+6. Nf3 { Weiß deckt d4, das du mit zwei Figuren angreifst. }
+6... Bg4 { Die Fesselung nimmt d4 seinen Verteidiger. [%cal Gg4f3] [%hint Binde den Springer, der d4 schützt.] }
+7. Be2 { Weiß löst die Fesselung und will rochieren. }
+7... O-O-O { Lange Rochade: Der Turm steht sofort gegen d4. [%cal Gd8d4] [%hint Verbinde Königssicherheit mit Druck auf der d-Linie.] }
+8. Nc3 { Weiß greift deine Dame mit Tempo an. Droht: Sxd5. [%cal Rc3d5] }
+8... Qd7 { Die Dame weicht dem Sc3 aus und drückt auf d4. [%cal Gd7d4] [%hint Zieh dich auf der d-Linie zurück.] }
+*

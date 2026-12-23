@@ -2,24 +2,24 @@
 [Result "*"]
 
 1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem d-Bauern.] }
-1... d5 { Schwarz besetzt ebenfalls die Mitte. Droht: ...c5. }
+1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
 2. e4 { Das Gambit. [%cal Ge2e4] [%hint Greif das Zentrum mit dem e-Bauern an.] }
-2... dxe4 { Das Gambit: Du opferst den e-Bauern für schnelle Entwicklung. Schwarz nimmt. }
+2... dxe4 { Schwarz nimmt den Bauern an. }
 3. Nc3 { Du entwickelst und greifst e4 an. [%cal Gc3e4] [%hint Entwickle den Damenspringer mit Druck.] }
 3... Nf6 { Schwarz deckt den Bauern e4. }
 4. f3 { Das Gambit: Du willst e4 zurückgewinnen. [%cal Gf2f3] [%hint Greif den e-Bauern im Zentrum an.] }
 4... exf3 { Schwarz nimmt den Bauern. Du bekommst dafür die offene f-Linie. Droht: fxg2. [%cal Rf3g2] }
-5. Nxf3 { Du entwickelst mit dem Springer und holst f3 zurück. [%hint Hol den Bauern zurück.] }
+5. Nxf3 { Du nimmst zurück und hast für den Bauern Entwicklung und die offene f-Linie. [%cal Gf3e5] [%hint Hol den Bauern zurück.] }
 5... Bf5 { Schwarz entwickelt den Läufer vor die Bauernkette. Dort kannst du ihn jagen. }
 6. Ne5 { Der Springer springt ins Zentrum und deckt g4. [%cal Gf3e5] [%hint Der Springer setzt einen Bauern unter Druck.] }
-6... e6 { Schwarz schließt mit ...e6. Droht: ...Sbd7. }
+6... e6 { Schwarz stützt den Lf5 und öffnet dem Lf8 den Weg. }
 7. g4 { Jagt den Läufer. [%cal Gg4f5] [%hint Vertreib den Läufer mit dem Bauern.] }
-7... Bg6 { Schwarz weicht mit dem Läufer zurück. Droht: ...Sc6. }
+7... Bg6 { Der Läufer weicht aus. Mit h4 jagst du ihn weiter. Droht: Sc6 gegen deinen Se5. [%cal Rb8c6] }
 8. h4 { Droht h5 und gewinnt den Läufer. [%cal Gh4h5] [%hint Der Randbauer stützt den Plan am Flügel.] }
 8... h6 { Schwarz schafft dem Läufer ein Fluchtfeld, lässt aber g6 ohne Gegenspiel. }
 9. h5 { Du jagst den Läufer weiter. Droht: hxg6. [%cal Gh5g6] [%hint Vertreib den Läufer mit dem Bauern.] }
 9... Bh7 { Der Läufer ist auf h7 gerade noch sicher, spielt aber nicht mehr mit. }
 10. Bd3 { Tauscht den Läufer. [%cal Gd3h7] [%hint Entwickle den Läufer mit Druck auf den Läufer.] }
 10... Bxd3 { Schwarz tauscht den schlechten Läufer. }
-11. Qxd3 { Du nimmst mit der Dame zurück. Droht: Db5+. [%hint Schlag zurück.] }
+11. Qxd3 { Deine Dame steht aktiv und kann lang rochieren. [%cal Gc1d2] [%hint Schlag zurück.] }
 *

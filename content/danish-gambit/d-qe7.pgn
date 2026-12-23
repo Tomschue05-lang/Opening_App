@@ -1,4 +1,19 @@
 [Event "Danish Gambit: 3...De7"]
 [Result "*"]
 
-1. e4 { Schwarz greift d4 an. Droht: d4. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Weiß besetzt die Mitte, Schwarz spiegelt. } 2. d4 { Sofort das Zentrum öffnen. [%cal Gd4e5] [%hint Greif e5 mit dem Damenbauern an.] } 2... exd4 { Schwarz nimmt den d-Bauern. Droht: Sf6. } 3. c3 { Das Danish Gambit: Du bietest den c-Bauern an. [%hint Biete einen Bauern an, statt auf d4 zurückzuschlagen.] } 3... Qe7 { Schwarz greift e4 an. [%cal Re7e4] } 4. Bd3 { Deckt e4. [%cal Gd3e4] [%hint Decke e4 mit dem Läufer.] } 4... d5 { Schwarz greift e4 an. Droht: dxe4. } 5. cxd4 { Weiß nimmt zurück. Droht: e5. [%hint Nimm den Bauern auf d4.] } 5... dxe4 { Schwarz nimmt den Bauern e4. Droht: exd3+. } 6. Bc4 { Ein Bauer weniger, aber schnelle Entwicklung. [%hint Zieh den Läufer nach c4.] } 6... Nf6 { Weiß zielt auf f7, Schwarz entwickelt. Droht: Db4+. } 7. Nc3 { Weiß entwickelt. [%hint Entwickle den Damenspringer.] } 7... c6 { Schwarz stützt d5. } 8. Nge2 { Dann 0-0 und Sg3 gegen e4. [%cal Ge2g3] [%hint Entwickle den Königsspringer nach e2.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. d4 { Sofort das Zentrum öffnen. [%cal Gd4e5] [%hint Greif e5 mit dem Damenbauern an.] }
+2... exd4 { Schwarz nimmt den Bauern und lockt deine Dame früh heraus. }
+3. c3 { Das Danish Gambit: Du bietest den c-Bauern an. [%hint Biete einen Bauern an, statt auf d4 zurückzuschlagen.] }
+3... Qe7 { Schwarz greift e4 an. [%cal Re7e4] }
+4. Bd3 { Deckt e4. [%cal Gd3e4] [%hint Decke e4 mit dem Läufer.] }
+4... d5 { Schwarz greift e4 an und will die e-Linie nutzen. Droht: dxe4. [%cal Rd5e4] }
+5. cxd4 { Du holst den Bauern zurück und bekommst eine breite Mitte. Droht: e5. [%cal Ge4e5] [%hint Nimm den Bauern auf d4.] }
+5... dxe4 { Schwarz nimmt und greift den Läufer an. Droht: exd3+. [%cal Re4d3] }
+6. Bc4 { Ein Bauer weniger, aber schnelle Entwicklung. [%hint Zieh den Läufer nach c4.] }
+6... Nf6 { Schwarz deckt e4 und entwickelt. }
+7. Nc3 { Du greifst e4 an und entwickelst. [%cal Gc3e4] [%hint Entwickle den Damenspringer.] }
+7... c6 { Schwarz nimmt deinem Springer die Felder b5 und d5. }
+8. Nge2 { Dann 0-0 und Sg3 gegen e4. [%cal Ge2g3] [%hint Entwickle den Königsspringer nach e2.] }
+*

@@ -1,4 +1,22 @@
 [Event "Rare Defenses to 1.d4: Königsindisch mit 7...Sc6 8.d5"]
 [Result "*"]
 
-1. d4 { Der Damenbauer öffnet den Lc1 und nimmt e5. [%cal Gd4e5] [%hint Eröffne mit dem Bauern vor deiner Dame.] } 1... d6 { Schwarz hält sich die Züge ...e5 und ...Sf6 offen. [%cal Re7e5] } 2. c4 { Du nimmst Raum, die Springer warten noch. [%cal Gc4d5] [%hint Gewinn mehr Raum mit einem Bauern.] } 2... Nf6 { Schwarz entwickelt den Springer nach f6. } 3. Nc3 { Der Springer unterstützt den Vorstoß nach e4. [%cal Gc3e4] [%hint Bereite den nächsten Zentrumsbauern vor.] } 3... g6 { Schwarz öffnet mit g6 das Feld für den Läufer (Fianchetto). } 4. e4 { Drei Bauern geben dir viel Raum. [%csl Yd5,Yf5] [%hint Besetze das Zentrum vollständig.] } ( 4. Nf3 { Auch gut: Du entwickelst und lässt e4 noch offen. } ) 4... Bg7 { Schwarz entwickelt den Läufer nach g7. } 5. Nf3 { Der Springer deckt d4 und bereitet die Rochade vor. [%cal Gf3d4] [%hint Entwickle eine Figur auf dem Königsflügel.] } 5... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 6. Be2 { Ein ruhiger Läuferzug, gleich kannst du rochieren. [%hint Entwickle den Läufer bescheiden.] } ( 6. Bd3 { Auch gut: Der Läufer unterstützt e4 direkt. } ) 6... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 7. O-O { Der König geht weg, bevor es im Zentrum knallt. [%hint Sichere zuerst den König.] } ( 7. d5 { Auch gut: Du schließt das Zentrum sofort. } ) 7... Nc6 { Schwarz entwickelt den Springer nach c6. Droht: exd4. } 8. d5 { Verjagt den Sc6 und macht das Zentrum fest. [%cal Gd5c6] [%hint Schieb am Springer vorbei und gewinn Raum.] } *
+1. d4 { Der Damenbauer öffnet den Lc1 und nimmt e5. [%cal Gd4e5] [%hint Eröffne mit dem Bauern vor deiner Dame.] }
+1... d6 { Schwarz hält sich die Züge ...e5 und ...Sf6 offen. [%cal Re7e5] }
+2. c4 { Du nimmst Raum, die Springer warten noch. [%cal Gc4d5] [%hint Gewinn mehr Raum mit einem Bauern.] }
+2... Nf6 { Schwarz kontrolliert e4. }
+3. Nc3 { Der Springer unterstützt den Vorstoß nach e4. [%cal Gc3e4] [%hint Bereite den nächsten Zentrumsbauern vor.] }
+3... g6 { Schwarz macht dem Lf8 den Weg nach g7 frei. }
+4. e4 { Drei Bauern geben dir viel Raum. [%csl Yd5,Yf5] [%hint Besetze das Zentrum vollständig.] }
+( 4. Nf3 { Auch gut: Du entwickelst und lässt e4 noch offen. } )
+4... Bg7 { Schwarz drückt auf d4. Mit d6 und e5 folgt gleich der Gegenschlag. }
+5. Nf3 { Der Springer deckt d4 und bereitet die Rochade vor. [%cal Gf3d4] [%hint Entwickle eine Figur auf dem Königsflügel.] }
+5... O-O { Schwarz ist sicher. }
+6. Be2 { Ein ruhiger Läuferzug, gleich kannst du rochieren. [%hint Entwickle den Läufer bescheiden.] }
+( 6. Bd3 { Auch gut: Der Läufer unterstützt e4 direkt. } )
+6... e5 { Schwarz greift d4 an. Droht: exd4. [%cal Re5d4] }
+7. O-O { Der König geht weg, bevor es im Zentrum knallt. [%hint Sichere zuerst den König.] }
+( 7. d5 { Auch gut: Du schließt das Zentrum sofort. } )
+7... Nc6 { Schwarz greift d4 zum dritten Mal an. Mit d5 gewinnst du ein Tempo. }
+8. d5 { Verjagt den Sc6 und macht das Zentrum fest. [%cal Gd5c6] [%hint Schieb am Springer vorbei und gewinn Raum.] }
+*

@@ -2,14 +2,14 @@
 [Result "*"]
 
 1. d4 { Weiß besetzt die Mitte. Droht: e4 mit zwei Bauern im Zentrum. [%cal Re2e4] }
-1... d5 { Du hältst Weiß davon ab, mit e4 das ganze Zentrum zu nehmen, und öffnest dem Lc8 den Weg. [%cal Gd5e4] [%hint Nimm Raum im Zentrum.] }
+1... d5 { Du hältst Weiß davon ab, mit e4 das ganze Zentrum zu nehmen, und öffnest dem Lc8 den Weg. [%hint Nimm Raum im Zentrum.] }
 2. c4 { Damengambit: Weiß greift d5 an. Droht: cxd5. [%cal Rc4d5] }
 2... e5 { Gegenschlag statt Verteidigung: Du opferst einen Bauern. Droht: exd4. [%cal Ge5d4] [%hint Greif das Zentrum mit dem e-Bauern an.] }
-3. dxe5 { Weiß nimmt den angebotenen Bauern. Jetzt droht cxd5, dann hätte Weiß einfach einen Bauern mehr. [%cal Rc4d5] }
+3. dxe5 { Weiß nimmt den angebotenen Bauern. Jetzt droht cxd5, dann hätte Weiß einfach einen Bauern mehr. }
 3... d4 { Der Keil: d4 nimmt Weiß die Felder c3 und e3. [%cal Gd4c3,Gd4e3] [%hint Schlag nicht zurück, schieb deinen d-Bauern nach vorn.] }
 4. e4 { Weiß baut ein breites Zentrum. Droht: f4 stützt e5. [%cal Rf2f4] }
 4... Nc6 { Du greifst e5 an. [%cal Gc6e5] [%hint Entwickle den Damenspringer.] }
-5. Nf3 { Weiß greift d4 an und deckt e5. Nach e4 kann aber kein Bauer mehr den Springer stützen: Lg4 fesselt ihn. [%cal Rf3e5] }
+5. Nf3 { Weiß greift d4 an und deckt e5. Nach e4 kann aber kein Bauer mehr den Springer stützen: Lg4 fesselt ihn. }
 5... Bg4 { Fesselung: Der Sf3 darf nicht ziehen, sonst fällt die Dame. Droht: ...Lxf3. [%cal Gg4f3] [%hint Fessle den Verteidiger von e5.] }
 6. Bd3 { Weiß blockiert deinen Freibauern, lässt aber e5 im Stich: Der Sf3 ist gefesselt und deckt nicht mehr. }
 6... Nxe5 { Bauer zurück! Der Sf3 ist an die Dame gefesselt und schützt e5 nicht mehr. [%cal Ge5f3,Gg4d1] [%hint Der Verteidiger von e5 ist gefesselt.] }

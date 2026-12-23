@@ -1,4 +1,20 @@
 [Event "Colle, Torre, Trompowsky and Veresov: 1...d5 2.Lg5 Sf6 3.Lxf6 exf6"]
 [Result "*"]
 
-1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... d5 { Du besetzt die Mitte, bevor Weiß es kann. [%csl Ye4] [%hint Stell einen Bauern ins Zentrum.] } ( 1... Nf6 ) 2. Bg5 { Weiß greift e7 an und will deine Entwicklung bremsen. [%cal Rg5e7] } 2... Nf6 { Weiß soll ruhig auf f6 tauschen, du entwickelst. [%cal Gf6e4] [%hint Entwickle ohne Angst vor dem Läufer.] } 3. Bxf6 { Weiß schlägt den Springer auf f6 und tauscht ab. Droht: Lh4. } 3... exf6 { Der Doppelbauer öffnet Lf8 und e-Linie. [%cal Gf8b4] [%hint Nimm zur Mitte hin zurück.] } ( 3... gxf6 ) 4. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. } 4... Bd6 { Aktiv auf der Diagonale nach h2. [%cal Gd6h2] [%hint Stell den Läufer auf die angriffslustige Schräge.] } 5. c4 { Weiß zieht den Bauern nach c4 und greift den Bauern d5 an. } 5... dxc4 { Du lockst den Lf1 nach c4, ...Le6 befragt ihn. [%cal Gc8e6] [%hint Löse die Spannung zum Flügel hin.] } 6. Bxc4 { Weiß schlägt den Bauern auf c4 und gewinnt Material. } 6... O-O { König sicher, der Turm wird frei. [%hint Rochiere, ehe du weiter ausgreifst.] } 7. Nc3 { Weiß entwickelt den Springer nach c3. } 7... Qe7 { Die Dame fesselt e3 und deckt f7. [%cal Ge7e3] [%hint Stell die Dame auf die offene Linie.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... d5 { Du besetzt die Mitte, bevor Weiß es kann. [%csl Ye4] [%hint Stell einen Bauern ins Zentrum.] }
+( 1... Nf6 )
+2. Bg5 { Weiß greift e7 an und will deine Entwicklung bremsen. [%cal Rg5e7] }
+2... Nf6 { Weiß soll ruhig auf f6 tauschen, du entwickelst. [%cal Gf6e4] [%hint Entwickle ohne Angst vor dem Läufer.] }
+3. Bxf6 { Weiß gibt den Läufer, um dir Doppelbauern zu machen. }
+3... exf6 { Der Doppelbauer öffnet Lf8 und e-Linie. [%cal Gf8b4] [%hint Nimm zur Mitte hin zurück.] }
+( 3... gxf6 )
+4. e3 { Weiß öffnet dem Lf1 den Weg und festigt d4. }
+4... Bd6 { Aktiv auf der Diagonale nach h2. [%cal Gd6h2] [%hint Stell den Läufer auf die angriffslustige Schräge.] }
+5. c4 { Weiß greift d5 an. Nimm und spiele gegen den einzelnen Bauern. Droht: cxd5. [%cal Rc4d5] }
+5... dxc4 { Du lockst den Lf1 nach c4, ...Le6 befragt ihn. [%cal Gc8e6] [%hint Löse die Spannung zum Flügel hin.] }
+6. Bxc4 { Weiß nimmt zurück und schaut nach f7. }
+6... O-O { König sicher, der Turm wird frei. [%hint Rochiere, ehe du weiter ausgreifst.] }
+7. Nc3 { Weiß entwickelt und schaut nach d5. Du hast das Läuferpaar. }
+7... Qe7 { Die Dame fesselt e3 und deckt f7. [%cal Ge7e3] [%hint Stell die Dame auf die offene Linie.] }
+*

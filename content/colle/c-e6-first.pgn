@@ -1,4 +1,21 @@
 [Event "1...Sf6 2.Sf3 e6 3.e3 d5"]
 [Result "*"]
 
-1. d4 { Weiß besetzt die Mitte. [%hint Besetze das Zentrum mit dem Damenbauern.] } 1... Nf6 { Schwarz entwickelt. } 2. Nf3 { Weiß entwickelt. [%hint Entwickle den Königsspringer, er deckt d4 und e5.] } 2... e6 { Schwarz baut solide auf. } 3. e3 { Weiß stützt d4. [%hint Öffne den Läufer f1 und stütze d4.] } 3... d5 { Schwarz besetzt die Mitte. } 4. Bd3 { Weiß stellt den Läufer. [%hint Der Läufer zielt auf den Königsflügel.] } 4... c5 { Schwarz greift d4 an. } 5. b3 { b3 bereitet den Läufer b2 vor. [%cal Gb3b2] [%hint Bereite den Läufer auf der langen Diagonale vor.] } 5... Nc6 { Schwarz entwickelt. } 6. O-O { Weiß rochiert. [%hint Bring den König in Sicherheit.] } 6... Bd6 { Schwarz stellt den Läufer. } 7. Bb2 { Der Läufer b2 zielt auf g7 und e5. [%cal Gb2g7] [%hint Bring den Läufer auf die lange Diagonale.] } 7... O-O { Beide setzen die Entwicklung fort. } 8. Nbd2 { Weiß entwickelt. [%hint Entwickle den Damenspringer, er stützt e4.] } 8... Qe7 { Schwarz bringt die Dame ins Spiel. } 9. c4 { c4 greift d5 an. [%cal Gc4d5] [%hint Greif das Zentrum von der Flanke an.] } *
+1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem Damenbauern.] }
+1... Nf6 { Schwarz kontrolliert e4 und wartet ab. }
+2. Nf3 { Du entwickelst und kontrollierst e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer, er deckt d4 und e5.] }
+2... e6 { Schwarz hält sich d5 und b6 offen. }
+3. e3 { Der stille Aufbau: Du öffnest dem Lf1 den Weg nach d3. [%cal Gf1d3] [%hint Öffne den Läufer f1 und stütze d4.] }
+3... d5 { Schwarz nimmt die Mitte und bremst dein e4. }
+4. Bd3 { Der Läufer zielt auf h7 und stützt e4. [%cal Gd3h7] [%hint Der Läufer zielt auf den Königsflügel.] }
+4... c5 { Schwarz greift d4 an. Droht: c4 mit Angriff auf deinen Läufer. [%cal Rc5c4] }
+5. b3 { b3 bereitet den Läufer b2 vor. [%cal Gb3b2] [%hint Bereite den Läufer auf der langen Diagonale vor.] }
+5... Nc6 { Zweiter Angreifer auf d4. }
+6. O-O { Dein König ist sicher. Danach kommt Lb2 mit Druck auf e5. [%cal Gc1b2] [%hint Bring den König in Sicherheit.] }
+6... Bd6 { Schwarz schaut nach h2 und macht die Rochade frei. }
+7. Bb2 { Der Läufer b2 zielt auf g7 und e5. [%cal Gb2g7] [%hint Bring den Läufer auf die lange Diagonale.] }
+7... O-O { Schwarz ist sicher. }
+8. Nbd2 { Du bist fertig entwickelt. Nun kommt Se5 mit f4. [%cal Gf3e5] [%hint Entwickle den Damenspringer, er stützt e4.] }
+8... Qe7 { Schwarz bereitet e5 vor und schaut nach a3. }
+9. c4 { c4 greift d5 an. [%cal Gc4d5] [%hint Greif das Zentrum von der Flanke an.] }
+*

@@ -1,4 +1,19 @@
 [Event "Center Game: 3...d5"]
 [Result "*"]
 
-1. e4 { Weiß besetzt die Mitte. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz hält symmetrisch dagegen. } 2. d4 { Das Zentrumsspiel: Weiß öffnet sofort. Droht: dxe5. [%hint Greif e5 mit dem Damenbauern an.] } 2... exd4 { Schwarz nimmt den Bauern. } 3. Qxd4 { Das Center Game: Die Dame nimmt sofort zurück. [%hint Nimm mit der Dame zurück.] } 3... d5 { Schwarz öffnet sofort, das ist ungenau. } 4. exd5 { Schwarz kontert im Zentrum. Droht: Sc3. [%hint Nimm auf d5.] } 4... Nf6 { Schwarz greift d5 an. Droht: Dxd5. } 5. Bb5+ { Weiß gibt Schach und gewinnt Zeit. [%hint Gib Schach mit dem Läufer.] } 5... c6 { Schwarz blockt mit dem c-Bauern. Droht: cxb5. } 6. dxc6 { Weiß nimmt auf c6. Droht: cxb7+. [%hint Nimm auf c6.] } 6... Nxc6 { Schwarz holt den Bauern zurück. Droht: Dxd4. } 7. Qxd8+ { Damentausch mit Schach, der König verliert die Rochade. [%hint Tausch die Damen mit Schach.] } 7... Kxd8 { Schwarz tauscht die Damen; Weiß verliert nichts. } 8. Bg5 { Fesselt den Sf6, du hast einen Bauern mehr. [%cal Gg5f6] [%hint Fessle den Springer.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. d4 { Du öffnest sofort die Mitte. Droht: dxe5. [%cal Gd4e5] [%hint Greif e5 mit dem Damenbauern an.] }
+2... exd4 { Schwarz nimmt den Bauern und lockt deine Dame früh heraus. }
+3. Qxd4 { Das Center Game: Die Dame nimmt sofort zurück. [%hint Nimm mit der Dame zurück.] }
+3... d5 { Schwarz öffnet sofort, das ist ungenau. }
+4. exd5 { Du nimmst einfach den Bauern. [%csl Gd5] [%hint Nimm auf d5.] }
+4... Nf6 { Schwarz greift d5 an. Droht: Dxd5. [%cal Rd8d5] }
+5. Bb5+ { Schach, damit Schwarz den Läufer nicht in Ruhe entwickeln kann. [%hint Gib Schach mit dem Läufer.] }
+5... c6 { Schwarz greift deinen Läufer an. Droht: cxb5. [%cal Rc6b5] }
+6. dxc6 { Du nimmst einen zweiten Bauern. Droht: cxb7+. [%cal Gc6b7] [%hint Nimm auf c6.] }
+6... Nxc6 { Schwarz nimmt den Bauern. Der Springer ist durch deinen Lb5 gefesselt, aber die Dame greift an. Droht: Dxd4. [%cal Rd8d4] }
+7. Qxd8+ { Damentausch mit Schach, der König verliert die Rochade. [%hint Tausch die Damen mit Schach.] }
+7... Kxd8 { Schwarz nimmt zurück und darf nicht mehr rochieren. Dein Mehrbauer bleibt. }
+8. Bg5 { Fesselt den Sf6, du hast einen Bauern mehr. [%cal Gg5f6] [%hint Fessle den Springer.] }
+*

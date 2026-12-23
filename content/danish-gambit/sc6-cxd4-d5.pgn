@@ -1,4 +1,18 @@
 [Event "Danish Gambit: 3...Sc6 4.cxd4 mit d5"]
 [Result "*"]
 
-1. e4 { Zentrum besetzen, Diagonalen für Dame und Läufer öffnen. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Weiß besetzt die Mitte, Schwarz spiegelt. } 2. d4 { Sofort das Zentrum öffnen. [%cal Gd4e5] [%hint Greif e5 mit dem Damenbauern an.] } 2... exd4 { Schwarz nimmt den d-Bauern. Droht: Sf6. } 3. c3 { Das Danish Gambit: Du bietest den c-Bauern an, um schneller zu entwickeln. [%hint Biete einen Bauern an, statt auf d4 zurückzuschlagen.] } ( 3. Qxd4 { Möglich, aber die Dame wird mit ...Sc6 gejagt. Nicht unser Repertoire. } ) 3... Nc6 { Schwarz greift deinen Gambitbauern d4 an. [%cal Rc6d4] } 4. cxd4 { Du holst den Bauern zurück und hast das Zentrum. [%cal Gd4e5] [%hint Schlag mit dem c-Bauern zurück.] } 4... Bb4+ { Schwarz tauscht auf d4. } 5. Nc3 { Sperrt das Schach mit Entwicklung. [%cal Gc3d5] [%hint Blocke mit dem Damenspringer.] } 5... d6 { Weiß blockt. Droht: De7. } 6. d5 { Der Bauer greift den Sc6 an und gewinnt Raum. [%cal Gd5c6] [%hint Jage den Springer mit einem Bauern.] } 6... Bxc3+ { Schwarz tauscht auf c3. } 7. bxc3 { Du nimmst zurück und behältst den Angriff auf c6. [%cal Gd5c6] [%hint Schlag den Läufer mit dem Bauern.] } *
+1. e4 { Zentrum besetzen, Diagonalen für Dame und Läufer öffnen. [%hint Der Königsbauer zwei Felder.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. d4 { Sofort das Zentrum öffnen. [%cal Gd4e5] [%hint Greif e5 mit dem Damenbauern an.] }
+2... exd4 { Schwarz nimmt den Bauern und lockt deine Dame früh heraus. }
+3. c3 { Das Danish Gambit: Du bietest den c-Bauern an, um schneller zu entwickeln. [%hint Biete einen Bauern an, statt auf d4 zurückzuschlagen.] }
+( 3. Qxd4 { Möglich, aber die Dame wird mit ...Sc6 gejagt. Nicht unser Repertoire. } )
+3... Nc6 { Schwarz greift deinen Gambitbauern d4 an. [%cal Rc6d4] }
+4. cxd4 { Du holst den Bauern zurück und hast das Zentrum. [%cal Gd4e5] [%hint Schlag mit dem c-Bauern zurück.] }
+4... Bb4+ { Schwarz stört mit Schach. }
+5. Nc3 { Sperrt das Schach mit Entwicklung. [%cal Gc3d5] [%hint Blocke mit dem Damenspringer.] }
+5... d6 { Schwarz stützt e5, erlaubt dir aber d5 mit Tempo. }
+6. d5 { Der Bauer greift den Sc6 an und gewinnt Raum. [%cal Gd5c6] [%hint Jage den Springer mit einem Bauern.] }
+6... Bxc3+ { Schwarz tauscht, bevor der Sc6 verloren geht. }
+7. bxc3 { Du nimmst zurück und behältst den Angriff auf c6. [%cal Gd5c6] [%hint Schlag den Läufer mit dem Bauern.] }
+*

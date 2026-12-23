@@ -2,17 +2,17 @@
 [Result "*"]
 
 1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem d-Bauern.] }
-1... d5 { Schwarz besetzt ebenfalls die Mitte. Droht: ...c5. }
+1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
 2. e4 { Das Gambit: Du opferst einen Bauern für Entwicklung. [%cal Ge2e4] [%hint Greif das Zentrum mit dem e-Bauern an.] }
-2... dxe4 { Das Gambit: Du opferst den e-Bauern für schnelle Entwicklung. Schwarz nimmt. }
+2... dxe4 { Schwarz nimmt den Bauern an. }
 3. Nc3 { Der Springer greift e4 an. [%cal Gc3e4] [%hint Entwickle den Damenspringer mit Druck.] }
 3... f5 { Schwarz deckt e4 stur mit dem f-Bauern. [%cal Rf5e4] }
 4. f3 { Du greifst den Bauern e4 an und öffnest Linien. [%cal Gf3e4] [%hint Greif den weit vorgerückten Bauern an.] }
-4... exf3 { Schwarz hält den Bauern mit ...f5. Droht: ...f2+. }
+4... exf3 { Schwarz nimmt den Bauern und öffnet dir die f-Linie. Droht: fxg2. [%cal Rf3g2] }
 5. Nxf3 { Schnelle Entwicklung ist dir den Bauern wert. [%cal Gf3e5] [%hint Schlag mit dem Springer zurück.] }
 ( 5. Qxf3 )
 5... Nf6 { Schwarz deckt h5 und entwickelt, aber e6 bleibt schwach. }
 6. Bc4 { Der Läufer zielt auf den schwachen Punkt f7. [%cal Gc4f7] [%hint Entwickle den Läufer auf die Diagonale nach f7.] }
-6... e6 { Schwarz sperrt den Läufer aus, deckt f5. Droht: ...Sc6. }
+6... e6 { Schwarz schließt die Diagonale nach f7, schwächt aber die dunklen Felder. }
 7. Bg5 { Du fesselst den Springer an die Dame. [%cal Gg5f6] [%hint Fessle den Verteidiger.] }
 *

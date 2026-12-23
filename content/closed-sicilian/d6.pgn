@@ -1,4 +1,19 @@
 [Event "Closed Sicilian: 2...d6"]
 [Result "*"]
 
-1. e4 { Weiß besetzt die Mitte. [%hint Besetze das Zentrum mit dem Königsbauern.] } 1... c5 { Schwarz spielt Sizilianisch und kämpft um d4. } 2. Nc3 { Der Springer hält d4 für Schwarz unter Kontrolle und bereitet g3, Lg2 und f4 vor. [%cal Gb1c3,Gg2g3] [%hint Der Damenspringer hält d4 im Blick.] } 2... d6 { Schwarz hält d6. } 3. f4 { Weiß startet den Königsangriff. [%hint Nimm Raum am Königsflügel.] } 3... Nc6 { Schwarz entwickelt. } 4. Nf3 { Weiß entwickelt. [%hint Entwickle den Königsspringer.] } 4... g6 { Schwarz fianchettiert. } 5. Bc4 { Weiß zielt auf f7. [%hint Der Läufer zielt auf f7.] } 5... Bg7 { Schwarz stellt den Läufer auf die Diagonale. } 6. O-O { Weiß rochiert. [%hint Bring den König in Sicherheit.] } 6... e6 { Schwarz sperrt den Lc4 aus. } 7. d3 { Weiß hält die Spannung. Droht: f5. [%hint Stütze e4 mit einem Bauern.] } 7... Nge7 { Schwarz bringt den Springer nach e7. } 8. Qe1 { Weiß schwenkt die Dame zum Königsflügel. [%hint Die Dame zieht zum Königsflügel.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit dem Königsbauern.] }
+1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
+2. Nc3 { Der Springer hält d4 für Schwarz unter Kontrolle und bereitet g3, Lg2 und f4 vor. [%cal Gb1c3,Gg2g3] [%hint Der Damenspringer hält d4 im Blick.] }
+2... d6 { Schwarz deckt c5 und kontrolliert e5. }
+3. f4 { Du greifst sofort am Königsflügel zu. [%cal Gf4f5] [%hint Nimm Raum am Königsflügel.] }
+3... Nc6 { Schwarz kontrolliert d4 und e5. }
+4. Nf3 { Du entwickelst und kontrollierst d4 und e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+4... g6 { Der Läufer soll auf die lange Diagonale bis b2. }
+5. Bc4 { Der Läufer zielt auf f7. Mit f5 öffnest du ihm später den Weg. [%cal Gc4f7] [%hint Der Läufer zielt auf f7.] }
+5... Bg7 { Schwarz drückt auf d4 und b2. }
+6. O-O { Dein König ist sicher, der Turm steht hinter f4. [%cal Gf1f5] [%hint Bring den König in Sicherheit.] }
+6... e6 { Schwarz schließt deinem Läufer die Diagonale nach f7. }
+7. d3 { Du festigst e4 und öffnest dem Lc1 den Weg. [%cal Gd3e4] [%hint Stütze e4 mit einem Bauern.] }
+7... Nge7 { Der Springer geht nach e7, damit der f-Bauer beweglich bleibt. }
+8. Qe1 { Die Dame geht nach h4 oder g3 zum Angriff. [%cal Ge1h4] [%hint Die Dame zieht zum Königsflügel.] }
+*

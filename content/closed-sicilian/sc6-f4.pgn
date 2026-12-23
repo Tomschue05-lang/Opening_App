@@ -1,4 +1,20 @@
 [Event "Closed Sicilian: 2...Sc6 3.f4"]
 [Result "*"]
 
-1. e4 { Weiß besetzt die Mitte. [%hint Besetze das Zentrum mit dem Königsbauern.] } 1... c5 { Schwarz spielt Sizilianisch und kämpft um d4. } 2. Nc3 { Der Springer hält d4 für Schwarz unter Kontrolle und bereitet g3, Lg2 und f4 vor. [%cal Gb1c3,Gg2g3] [%hint Der Damenspringer hält d4 im Blick.] } 2... Nc6 { Schwarz entwickelt. } 3. f4 { Weiß beginnt den Königsangriff. [%hint Nimm Raum am Königsflügel.] } 3... g6 { Schwarz fianchettiert. } 4. Nf3 { Weiß entwickelt. [%hint Entwickle den Königsspringer.] } 4... Bg7 { Schwarz stellt den Läufer. } 5. Bc4 { Weiß zielt auf f7. [%hint Der Läufer zielt auf f7.] } 5... e6 { Schwarz sperrt den Lc4. } 6. f5 { Weiß opfert einen Bauern für Linien. [%hint Stoß am Königsflügel vor.] } 6... Nge7 { Schwarz entwickelt. Droht: d5. } 7. d3 { Weiß deckt und hält den Angriff. Droht: fxe6. [%hint Stütze e4 mit einem Bauern.] } 7... d6 { Schwarz stützt das Zentrum. Droht: exf5. } 8. O-O { Schwarz rochiert. Droht: Sg5. [%hint Bring den König in Sicherheit.] } 8... O-O { Schwarz rochiert. Droht: d5. } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit dem Königsbauern.] }
+1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
+2. Nc3 { Der Springer hält d4 für Schwarz unter Kontrolle und bereitet g3, Lg2 und f4 vor. [%cal Gb1c3,Gg2g3] [%hint Der Damenspringer hält d4 im Blick.] }
+2... Nc6 { Schwarz nimmt dir das Feld d4. }
+3. f4 { Der Grand-Prix-Angriff: Du willst f5 spielen. [%cal Gf4f5] [%hint Nimm Raum am Königsflügel.] }
+3... g6 { Schwarz stoppt f5 und bereitet Lg7 vor. }
+4. Nf3 { Du entwickelst und schaust nach g5 und e5. [%cal Gf3g5] [%hint Entwickle den Königsspringer.] }
+4... Bg7 { Der Läufer drückt auf d4 und c3. }
+5. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf f7.] }
+5... e6 { Schwarz schließt die Diagonale nach f7. }
+6. f5 { Das typische Bauernopfer: Du reißt die Linien vor dem König auf. [%cal Gf5e6] [%hint Stoß am Königsflügel vor.] }
+6... Nge7 { Schwarz lehnt ab und deckt f5 noch einmal. Droht: d5 gegen deinen Läufer. [%cal Rd7d5] }
+7. d3 { Du festigst e4 und öffnest dem Lc1 den Weg nach g5. [%cal Gc1g5] [%hint Stütze e4 mit einem Bauern.] }
+7... d6 { Schwarz deckt c5, d5 wäre stärker gewesen. }
+8. O-O { Dein König ist sicher, der Turm steht hinter f5. Droht: Sg5. [%cal Gf3g5] [%hint Bring den König in Sicherheit.] }
+8... O-O { Schwarz ist sicher. Jetzt kommen De1 und Dh4. [%cal Gd1e1] }
+*

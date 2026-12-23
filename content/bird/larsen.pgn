@@ -2,7 +2,7 @@
 [Result "*"]
 
 1. f4 { Schwarz greift d4 an. Droht: ...Sc6 und ...d5. [%hint Der f-Bauer greift ins Zentrum ein.] }
-1... d5 { Schwarz besetzt die Mitte und bremst e4. Droht: ...c5 und ...Sf6. }
+1... d5 { Schwarz besetzt die Mitte und bremst dein e4. }
 2. Nf3 { Du entwickelst und kontrollierst e5 ein zweites Mal. [%cal Gf3e5] [%hint Entwickle den Königsspringer aktiv.] }
 2... Nf6 { Schwarz kontrolliert e4 und lässt dir e5. }
 3. e3 { Du öffnest dem Lf1 den Weg und stützt f4. [%cal Gf1e2] [%hint Stütze das Zentrum solide.] }
@@ -10,10 +10,10 @@
 4. b3 { Der Läufer geht nach b2 und zielt auf die lange Diagonale. [%cal Gc1b2] [%hint Bereite das Fianchetto vor.] }
 4... Bg7 { Der Läufer schaut auf die lange Diagonale bis b2. }
 5. Bb2 { Der Läufer drückt auf e5 und g7. [%cal Gb2g7] [%hint Das Fianchetto vollendet den Aufbau.] }
-5... O-O { Dein Läufer hält dagegen und stützt das Feld e5. [%cal Gb2e5] }
-6. Be2 { Schwarz ist sicher. [%hint Befreie den Läufer auf eine aktive Diagonale.] }
-6... c5 { Der Läufer macht die Rochade frei und bleibt flexibel. [%cal Ge2f3] }
-7. O-O { Schwarz nimmt Raum am Damenflügel und kontrolliert d4. [%hint Bring den König in Sicherheit.] }
-7... Nc6 { Dein König steht sicher. Jetzt kannst du Se5 spielen. [%cal Gf3e5] }
+5... O-O { Schwarz ist sicher. Dein Lb2 hält auf der langen Diagonale dagegen. }
+6. Be2 { Der Läufer macht die Rochade frei und bleibt flexibel. [%cal Ge2f3] [%hint Befreie den Läufer auf eine aktive Diagonale.] }
+6... c5 { Schwarz nimmt Raum am Damenflügel und kontrolliert d4. }
+7. O-O { Dein König steht sicher. Jetzt kannst du Se5 spielen. [%cal Gf3e5] [%hint Bring den König in Sicherheit.] }
+7... Nc6 { Schwarz deckt e5, damit dein Springer dort nicht ungestört steht. }
 8. Ne5 { Der Springer besetzt e5, gestützt vom Bauern f4 und dem Lb2. [%cal Gf3e5] [%hint Der Springer setzt einen Bauern unter Druck.] }
 *

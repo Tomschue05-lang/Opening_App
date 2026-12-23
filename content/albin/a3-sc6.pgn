@@ -2,20 +2,20 @@
 [Result "*"]
 
 1. d4 { Weiß besetzt die Mitte. Droht: e4 mit zwei Bauern im Zentrum. [%cal Re2e4] }
-1... d5 { Du hältst Weiß davon ab, mit e4 das ganze Zentrum zu nehmen, und öffnest dem Lc8 den Weg. [%cal Gd5e4] [%hint Nimm Raum im Zentrum.] }
+1... d5 { Du hältst Weiß davon ab, mit e4 das ganze Zentrum zu nehmen, und öffnest dem Lc8 den Weg. [%hint Nimm Raum im Zentrum.] }
 2. c4 { Damengambit: Weiß greift d5 an. Droht: cxd5. [%cal Rc4d5] }
 2... e5 { Gegenschlag statt Verteidigung: Du opferst einen Bauern. Droht: exd4. [%cal Ge5d4] [%hint Greif das Zentrum mit dem e-Bauern an.] }
-3. dxe5 { Weiß nimmt den angebotenen Bauern. Jetzt droht cxd5, dann hätte Weiß einfach einen Bauern mehr. [%cal Rc4d5] }
+3. dxe5 { Weiß nimmt den angebotenen Bauern. Jetzt droht cxd5, dann hätte Weiß einfach einen Bauern mehr. }
 3... d4 { Der Keil: d4 nimmt Weiß die Felder c3 und e3. [%cal Gd4c3,Gd4e3] [%hint Schlag nicht zurück, schieb deinen d-Bauern nach vorn.] }
-4. a3 { Weiß verhindert dein Läuferschach auf b4 und bereitet b4 vor, um am Damenflügel Raum zu gewinnen. [%cal Rb2b4] }
+4. a3 { Weiß verhindert dein Läuferschach auf b4 und bereitet b4 vor, um am Damenflügel Raum zu gewinnen. }
 4... Nc6 { Du entwickelst und greifst e5 an. [%cal Gc6e5] [%hint Entwickle den Damenspringer.] }
-5. Nf3 { Weiß greift deinen Vorposten d4 an und deckt zugleich e5. [%cal Rb2b4] }
+5. Nf3 { Weiß greift deinen Vorposten d4 an und deckt zugleich e5. }
 5... Nge7 { Die Route über g6. Sicherer als ...Le6 mit ...f6. [%cal Ge7g6] [%hint Entwickle den Königsspringer Richtung g6.] }
 ( 5... Be6?! { Spielbar, aber gegen b4 bekommst du zu wenig für den Bauern. } )
-6. b4 { Weiß rollt am Damenflügel vor. Bald droht b5, das vertreibt deinen Sc6, den Wächter von d4. [%cal Rb4b5] }
-6... Ng6 { Der Springer zielt auf e5: Dort stehen dann zwei Angreifer gegen einen Verteidiger. [%cal Gg6e5] [%hint Greif e5 ein zweites Mal an.] }
+6. b4 { Weiß rollt am Damenflügel vor. Bald droht b5, das vertreibt deinen Sc6, den Wächter von d4. }
+6... Ng6 { Der Springer zielt auf e5: Dort stehen dann zwei Angreifer gegen einen Verteidiger. [%cal Gg6e5] }
 7. e3 { Weiß will den lästigen Bauern d4 abtauschen. Lb2 wäre genauer, denn jetzt wird der Sf3 fesselbar. Droht: exd4. [%cal Re3d4] }
-7... Bg4 { Fesselung: Zieht der Sf3 weg, hängt die Dame auf d1. So verliert e5 seinen Verteidiger. [%cal Gg4f3] [%hint Fessle den Verteidiger.] }
+7... Bg4 { Fesselung: Zieht der Sf3 weg, hängt die Dame auf d1. So verliert e5 seinen Verteidiger. [%cal Gg4d1] }
 8. Be2 { Weiß löst die Fesselung, der Sf3 darf wieder ziehen. Droht: exd4. [%cal Re3d4] }
 8... dxe3 { Du öffnest die d-Linie. Droht: Dxd1+ und ...exf2+. [%cal Ge3f2,Gd8d1] [%hint Löse den Keil auf, deine Dame steht gegenüber der weißen.] }
 *

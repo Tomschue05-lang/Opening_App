@@ -1,4 +1,21 @@
 [Event "Gegen ...g6: Königsindischer Aufbau"]
 [Result "*"]
 
-1. d4 { Weiß besetzt die Mitte. [%hint Besetze das Zentrum mit dem Damenbauern.] } 1... d5 { Schwarz hält symmetrisch dagegen. } 2. Nf3 { Weiß entwickelt und kontrolliert e5. [%hint Entwickle den Königsspringer, er deckt d4 und e5.] } 2... Nf6 { Schwarz entwickelt. } 3. e3 { Weiß stützt d4 und öffnet den Lf1. [%hint Öffne den Läufer f1 und stütze d4.] } 3... g6 { Schwarz fianchettiert. } 4. Bd3 { Weiß stellt den Läufer. [%hint Der Läufer zielt auf den Königsflügel.] } 4... Bg7 { Schwarz stellt den Läufer auf die Diagonale. } 5. c3 { c3 stützt d4. [%cal Gc3d4] [%hint Stütze d4 mit einem Bauern.] } 5... O-O { Weiß stützt d4. } 6. Nbd2 { Weiß entwickelt. [%hint Entwickle den Damenspringer, er stützt e4.] } 6... c5 { Schwarz greift d4 an. } 7. O-O { Weiß rochiert. [%hint Bring den König in Sicherheit.] } 7... Nc6 { Schwarz entwickelt. } 8. Qe2 { Die Dame bereitet e4 vor. [%cal Gd1e2] [%hint Die Dame bereitet den Zentrumsstoß vor.] } 8... b6 { Weiß deckt und plant e4. } 9. e4 { e4 setzt das Zentrum durch. [%cal Ge3e4] [%hint Der Zentrumsstoß, auf den alles hinarbeitet.] } *
+1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem Damenbauern.] }
+1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
+2. Nf3 { Du entwickelst und kontrollierst e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer, er deckt d4 und e5.] }
+2... Nf6 { Schwarz kontrolliert e4 und wartet ab. }
+3. e3 { Der stille Aufbau: Du stützt d4 und öffnest dem Lf1 den Weg. [%cal Gf1d3] [%hint Öffne den Läufer f1 und stütze d4.] }
+3... g6 { Schwarz baut eine Mauer gegen deinen Läufer auf d3. }
+4. Bd3 { Der Läufer zielt auf g6 und stützt e4. [%cal Ge3e4] [%hint Der Läufer zielt auf den Königsflügel.] }
+4... Bg7 { Der Läufer stützt den Hebel e5. }
+5. c3 { c3 stützt d4. [%cal Gc3d4] [%hint Stütze d4 mit einem Bauern.] }
+5... O-O { Schwarz ist sicher. }
+6. Nbd2 { Der Springer stützt e4. [%cal Ge3e4] [%hint Entwickle den Damenspringer, er stützt e4.] }
+6... c5 { Schwarz greift d4 an. }
+7. O-O { Dein König ist sicher. Du kannst jetzt auch dxc5 mit b4 spielen. [%cal Gd4c5] [%hint Bring den König in Sicherheit.] }
+7... Nc6 { Zweiter Angreifer auf d4. }
+8. Qe2 { Die Dame bereitet e4 vor. [%cal Gd1e2] [%hint Die Dame bereitet den Zentrumsstoß vor.] }
+8... b6 { Schwarz deckt c5 und bereitet Lb7 vor. }
+9. e4 { e4 setzt das Zentrum durch. [%cal Ge3e4] [%hint Der Zentrumsstoß, auf den alles hinarbeitet.] }
+*

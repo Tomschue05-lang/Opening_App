@@ -1,4 +1,24 @@
 [Event "Catalan: Schach 3...Lb4+ 4.Ld2 Le7"]
 [Result "*"]
 
-1. d4 { Das Damenbauern-Spiel. [%hint Besetze das Zentrum mit dem d-Bauern.] } 1... Nf6 { Schwarz hält e4 auf. } 2. c4 { Weiß nimmt Raum am Damenflügel. [%hint Der c-Bauer arbeitet gegen das Zentrum.] } 2... e6 { Schwarz öffnet den Lf8. } 3. g3 { Katalanisch: Der Läufer geht nach g2 und drückt auf b7 und d5. [%cal Gg2b7] [%hint Mach den Läufer für die lange Diagonale frei.] } 3... Bb4+ { Schwarz gibt Schach und zwingt Weiß zu einer Antwort. } 4. Bd2 { Weiß blockt mit dem Läufer. Droht: Lxb4. [%hint Entwickle den Läufer mit Druck auf den Läufer.] } 4... Be7 { Schwarz zieht den Läufer zurück und bleibt solide. } 5. Bg2 { Der Läufer beherrscht die lange Diagonale. [%cal Gg2b7] [%hint Das Fianchetto vollendet den Aufbau.] } 5... O-O { Schwarz rochiert. } 6. Nf3 { Weiß entwickelt und deckt d4. [%hint Der Königsspringer kommt ins Spiel.] } 6... d5 { Schwarz stützt das Zentrum. } 7. O-O { Weiß ist sicher. [%hint Bring den König in Sicherheit.] } 7... Nbd7 { Schwarz hält d5 und plant ...c6. } 8. Qc2 { Weiß deckt c4. [%hint Die Dame greift einen Bauern an.] } 8... c6 { Schwarz baut die solide c6-d5-Kette. } 9. Nc3 { Weiß entwickelt und wartet auf e4. [%hint Entwickle den Damenspringer mit Druck.] } 9... b6 { Schwarz macht Platz für ...La6 oder ...Lb7. } 10. Rad1 { Weiß bringt den Turm ins Zentrum. Droht: e4. [%hint Verbinde die Türme.] } 10... Bb7 { Schwarz entwickelt den Läufer auf die Diagonale. } *
+1. d4 { Das Damenbauern-Spiel. [%hint Besetze das Zentrum mit dem d-Bauern.] }
+1... Nf6 { Schwarz kontrolliert e4 und wartet ab. }
+2. c4 { Du nimmst Raum und kontrollierst d5. [%cal Gc4d5] [%hint Der c-Bauer arbeitet gegen das Zentrum.] }
+2... e6 { Schwarz bereitet d5 vor und öffnet dem Lf8 den Weg. }
+3. g3 { Katalanisch: Der Läufer geht nach g2 und drückt auf b7 und d5. [%cal Gg2b7] [%hint Mach den Läufer für die lange Diagonale frei.] }
+3... Bb4+ { Schwarz gibt Schach, um deine Entwicklung zu stören. }
+4. Bd2 { Du blockst und greifst den Läufer an. Droht: Lxb4. [%cal Gd2b4] [%hint Entwickle den Läufer mit Druck auf den Läufer.] }
+4... Be7 { Schwarz weicht aus. Dein Ld2 steht dafür etwas im Weg. }
+5. Bg2 { Der Läufer beherrscht die lange Diagonale. [%cal Gg2b7] [%hint Das Fianchetto vollendet den Aufbau.] }
+5... O-O { Schwarz bringt den König in Sicherheit. }
+6. Nf3 { Du entwickelst und nimmst e5 unter Kontrolle. [%cal Gf3e5] [%hint Der Königsspringer kommt ins Spiel.] }
+6... d5 { Schwarz stellt sich deinem Läufer in den Weg. }
+7. O-O { Dein König ist sicher, der Turm kann nach d1. [%cal Gf1d1] [%hint Bring den König in Sicherheit.] }
+7... Nbd7 { Schwarz entwickelt und bereitet c5 oder dxc4 mit Sb6 vor. }
+8. Qc2 { Die Dame deckt c4 und stützt e4. [%cal Gc2c4,Gc2e4] [%hint Die Dame greift einen Bauern an.] }
+8... c6 { Schwarz baut eine feste Mauer. Der Lc8 bleibt dahinter eingesperrt. }
+9. Nc3 { Du entwickelst und bereitest e4 vor. [%cal Ge2e4] [%hint Entwickle den Damenspringer mit Druck.] }
+9... b6 { Schwarz will den Läufer nach b7 oder a6 bringen. }
+10. Rad1 { Der Turm stützt d4 und steht bereit, wenn sich die Mitte öffnet. [%cal Gd1d5] [%hint Verbinde die Türme.] }
+10... Bb7 { Schwarz stellt den Läufer auf die Diagonale, die d5 noch versperrt. }
+*

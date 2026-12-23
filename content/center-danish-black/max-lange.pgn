@@ -1,4 +1,27 @@
 [Event "Center Game and Danish Gambit: 4.Lc4 Sf6 5.e5 d5 6.Lb5"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du stellst einen Bauern ins Zentrum und öffnest den Lf8. [%cal Ge5d4,Ge5f4] [%hint Beantworte den Königsbauern symmetrisch.] } 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und greift den Bauern e5 an. Droht: dxe5. } 2... exd4 { Du schlägst den Zentrumsbauern und fragst, wie Weiß zurückholt. [%csl Yd4] [%hint Nimm den angebotenen Bauern mit.] } 3. Nf3 { Weiß entwickelt erst und will d4 später nehmen. [%cal Rf3d4] } 3... Nc6 { Du deckst d4 und entwickelst den Damenspringer. [%cal Gc6d4] [%hint Halte den Bauern mit einer Figur.] } 4. Bc4 { Der Läufer zielt auf f7 statt d4 zurückzuholen. [%cal Rc4f7] } 4... Nf6 { Du entwickelst mit Angriff auf e4. [%cal Gf6e4] [%hint Greif den Bauern mit dem Königsspringer an.] } ( 4... Bc5 { Auch gut: Du stützt d4 und spielst klassisch. } ) 5. e5 { Weiß stellt einen Bauern ins Zentrum nach e5 und greift den Springer f6 an. Droht: exf6. } 5... d5 { Der Gegenstoß trifft den Lc4 und befreit den Lc8. [%cal Gd5c4] [%hint Antworte in der Mitte, statt den Springer zu ziehen.] } ( 5... Qe7 $2 { Weiß rochiert und gewinnt auf der e-Linie Tempo. } ) 6. Bb5 { Weiß zieht den Läufer nach b5 und fesselt den Springer c6. Droht: exf6. } 6... Ne4 { Du rettest den angegriffenen Springer aktiv und schaust auf f2. [%cal Ge4f2] [%hint Flieh nach vorn mit dem angegriffenen Springer.] } 7. Nxd4 { Weiß schlägt den Bauern auf d4 und tauscht ab. Droht: Sxc6. } 7... Bd7 { Du deckst den gefesselten Sc6 noch einmal. [%cal Gd7c6] [%hint Verteidige den gefesselten Springer mit einer Figur.] } ( 7... Bc5 { Auch gut: Der Läufer entwickelt sich mit Druck auf d4. } ) 8. Bxc6 { Weiß schlägt den Springer auf c6 und tauscht ab. Droht: Lxd7+. } 8... bxc6 { Zurückschlagen und die b-Linie öffnen. [%cal Ga8b8] [%hint Nimm den Läufer mit dem Bauern.] } 9. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 9... Bc5 { Der Läufer kommt heraus und greift den Sd4 an. [%cal Gc5d4] [%hint Entwickle gegen den weißen Springer.] } 10. Be3 { Weiß entwickelt den Läufer nach e3. } 10... Bb6 { Rückzug mit Sinn: d4 bleibt unter Beobachtung. [%cal Gb6d4] [%hint Zieh den Läufer zurück, ohne die Diagonale aufzugeben.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { Du stellst einen Bauern ins Zentrum und öffnest den Lf8. [%cal Ge5d4,Ge5f4] [%hint Beantworte den Königsbauern symmetrisch.] }
+2. d4 { Weiß öffnet sofort die Mitte. Droht: dxe5. [%cal Rd4e5] }
+2... exd4 { Du schlägst den Zentrumsbauern und fragst, wie Weiß zurückholt. [%csl Yd4] [%hint Nimm den angebotenen Bauern mit.] }
+3. Nf3 { Weiß entwickelt erst und will d4 später nehmen. [%cal Rf3d4] }
+3... Nc6 { Du deckst d4 und entwickelst den Damenspringer. [%cal Gc6d4] [%hint Halte den Bauern mit einer Figur.] }
+4. Bc4 { Der Läufer zielt auf f7 statt d4 zurückzuholen. [%cal Rc4f7] }
+4... Nf6 { Du entwickelst mit Angriff auf e4. [%cal Gf6e4] [%hint Greif den Bauern mit dem Königsspringer an.] }
+( 4... Bc5 { Auch gut: Du stützt d4 und spielst klassisch. } )
+5. e5 { Weiß greift den Springer an. Antworte mit dem Gegenschlag d5! Droht: exf6. [%cal Re5f6] }
+5... d5 { Der Gegenstoß trifft den Lc4 und befreit den Lc8. [%cal Gd5c4] [%hint Antworte in der Mitte, statt den Springer zu ziehen.] }
+( 5... Qe7? { Weiß rochiert und gewinnt auf der e-Linie Tempo. } )
+6. Bb5 { Weiß fesselt den Sc6 und rettet den Läufer. }
+6... Ne4 { Du rettest den angegriffenen Springer aktiv und schaust auf f2. [%cal Ge4f2] [%hint Flieh nach vorn mit dem angegriffenen Springer.] }
+7. Nxd4 { Weiß greift den gefesselten Sc6 an. Droht: Sxc6. [%cal Rd4c6] }
+7... Bd7 { Du deckst den gefesselten Sc6 noch einmal. [%cal Gd7c6] [%hint Verteidige den gefesselten Springer mit einer Figur.] }
+( 7... Bc5 { Auch gut: Der Läufer entwickelt sich mit Druck auf d4. } )
+8. Bxc6 { Weiß tauscht den Läufer gegen den Springer. Droht: Lxd7+. [%cal Rc6d7] }
+8... bxc6 { Zurückschlagen und die b-Linie öffnen. [%cal Ga8b8] [%hint Nimm den Läufer mit dem Bauern.] }
+9. O-O { Weiß ist sicher und plant f3 gegen deinen Springer. }
+9... Bc5 { Der Läufer kommt heraus und greift den Sd4 an. [%cal Gc5d4] [%hint Entwickle gegen den weißen Springer.] }
+10. Be3 { Weiß deckt den Sd4 gegen deinen Lc5. }
+10... Bb6 { Rückzug mit Sinn: d4 bleibt unter Beobachtung. [%cal Gb6d4] [%hint Zieh den Läufer zurück, ohne die Diagonale aufzugeben.] }
+*

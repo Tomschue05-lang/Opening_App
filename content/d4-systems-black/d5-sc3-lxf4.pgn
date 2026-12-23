@@ -1,4 +1,20 @@
 [Event "Colle, Torre, Trompowsky and Veresov: 1...d5 2.Sc3 Sf6 3.Lf4: Läufer tauschen"]
 [Result "*"]
 
-1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... d5 { Du besetzt die Mitte, bevor Weiß es kann. [%csl Ye4] [%hint Stell einen Bauern ins Zentrum.] } ( 1... Nf6 ) 2. Nc3 { Weiß entwickelt den Springer nach c3. } 2... Nf6 { Deckt d5 und bewacht e4. [%cal Gf6e4] [%hint Verteidige deinen Bauern mit einer Figur.] } 3. Bf4 { Weiß entwickelt den Läufer nach f4. } 3... e6 { d5 bekommt Bauerndeckung, der Lf8 wird frei. [%cal Ge6d5] [%hint Ein zweiter Bauer soll mithelfen.] } 4. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. } 4... Bd6 { Der Läufer fordert den Lf4 heraus. [%cal Gd6f4] [%hint Such den Abtausch mit dem Königsläufer.] } 5. Nf3 { Weiß entwickelt den Springer nach f3. } 5... Bxf4 { Ohne diesen Läufer fehlt Weiß der Druck auf c7. [%csl Yc7] [%hint Tausch die störende Figur ab.] } ( 5... O-O ) 6. exf4 { Weiß schlägt den Läufer auf f4 und gewinnt Material. } 6... O-O { Rochieren vor dem Gegenstoß im Zentrum. [%hint Erst der König, dann der Angriff.] } 7. Bd3 { Weiß entwickelt den Läufer nach d3. } 7... Nbd7 { Der Springer stützt die Vorstöße ...c5 und ...e5. [%cal Gd7c5,Gd7e5] [%hint Bring den letzten Springer unauffällig heraus.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... d5 { Du besetzt die Mitte, bevor Weiß es kann. [%csl Ye4] [%hint Stell einen Bauern ins Zentrum.] }
+( 1... Nf6 )
+2. Nc3 { Weiß will e4, versperrt aber dem eigenen c-Bauern den Weg. }
+2... Nf6 { Deckt d5 und bewacht e4. [%cal Gf6e4] [%hint Verteidige deinen Bauern mit einer Figur.] }
+3. Bf4 { Der Läufer schaut auf c7. Achte auf Sb5. [%cal Rc3b5] }
+3... e6 { d5 bekommt Bauerndeckung, der Lf8 wird frei. [%cal Ge6d5] [%hint Ein zweiter Bauer soll mithelfen.] }
+4. e3 { Weiß öffnet dem Lf1 den Weg und stützt f4. }
+4... Bd6 { Der Läufer fordert den Lf4 heraus. [%cal Gd6f4] [%hint Such den Abtausch mit dem Königsläufer.] }
+5. Nf3 { Weiß entwickelt und kontrolliert e5. }
+5... Bxf4 { Ohne diesen Läufer fehlt Weiß der Druck auf c7. [%csl Yc7] [%hint Tausch die störende Figur ab.] }
+( 5... O-O )
+6. exf4 { Weiß nimmt zurück und bekommt Doppelbauern, dafür das Feld e5. }
+6... O-O { Rochieren vor dem Gegenstoß im Zentrum. [%hint Erst der König, dann der Angriff.] }
+7. Bd3 { Weiß zielt auf h7. Dein Hebel ist c5 gegen d4. }
+7... Nbd7 { Der Springer stützt die Vorstöße ...c5 und ...e5. [%cal Gd7c5,Gd7e5] [%hint Bring den letzten Springer unauffällig heraus.] }
+*

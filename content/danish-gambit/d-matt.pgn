@@ -1,3 +1,22 @@
 [Result "*"]
 
-1. e4 { Schwarz greift d4 an. Droht: d4. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Weiß besetzt die Mitte, Schwarz spiegelt. } 2. d4 { Sofort das Zentrum öffnen. [%cal Gd4e5] [%hint Greif e5 mit dem Damenbauern an.] } 2... exd4 { Schwarz nimmt den d-Bauern. Droht: Sf6. } 3. c3 { Das Danish Gambit: Du bietest den c-Bauern an. [%hint Biete einen Bauern an, statt auf d4 zurückzuschlagen.] } 3... dxc3 { Weiß opfert für Entwicklung. Droht: cxb2. } 4. Bc4 { Noch ein Bauer! Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum Punkt f7.] } 4... cxb2 { Der Danish-Kern: Weiß zielt auf f7. Droht: bxc1=D. } 5. Bxb2 { Zwei Läufer gegen den Königsflügel. [%cal Gb2g7,Gc4f7] [%hint Nimm mit dem Läufer, der die lange Diagonale beherrscht.] } 5... Nf6 { Weiß hat zwei Läufer auf der langen Diagonale. Droht: Lb4+. } 6. Nc3 { Weiß blockt. Droht: Sf3. [%hint Entwickle den Damenspringer.] } 6... Bb4 { Schwarz gibt den Bauern zurück und gewinnt Zeit. Droht: Lxc3+. } 7. Qb3 { Die Dame greift b4 an. Droht: Dxb4. [%hint Die Dame greift f7 und den Läufer an.] } 7... Bxc3+ { Weiß nimmt zurück. } 8. Qxc3 { Weiß nimmt mit der Dame. Droht: 0-0-0. [%hint Nimm mit der Dame zurück.] } 8... O-O { Weiß rochiert. Droht: d6. } 9. Ne2 { Weiß entwickelt den Springer und deckt d4. Droht: e5. [%hint Entwickle den Königsspringer nach e2.] } 9... Nxe4 { Gierig: Der Springer verlässt f6. } 10. Qxg7# { Dame und Läufer b2: Matt auf g7. [%hint Schau auf die lange Diagonale.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. d4 { Sofort das Zentrum öffnen. [%cal Gd4e5] [%hint Greif e5 mit dem Damenbauern an.] }
+2... exd4 { Schwarz nimmt den Bauern und lockt deine Dame früh heraus. }
+3. c3 { Das Danish Gambit: Du bietest den c-Bauern an. [%hint Biete einen Bauern an, statt auf d4 zurückzuschlagen.] }
+3... dxc3 { Schwarz nimmt den zweiten Bauern. Droht: cxb2. [%cal Rc3b2] }
+4. Bc4 { Noch ein Bauer! Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum Punkt f7.] }
+4... cxb2 { Schwarz nimmt auch den dritten Bauern. Deine Läufer bekommen dafür freie Bahn. Droht: bxa1=D. [%cal Rb2a1] }
+5. Bxb2 { Zwei Läufer gegen den Königsflügel. [%cal Gb2g7,Gc4f7] [%hint Nimm mit dem Läufer, der die lange Diagonale beherrscht.] }
+5... Nf6 { Schwarz deckt nichts, sondern greift e4 an. Droht: Lb4+ mit Angriff auf e4. [%cal Rf8b4] }
+6. Nc3 { Du deckst e4 und entwickelst. Sofort e5 geht auch. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
+6... Bb4 { Schwarz fesselt den Sc3 und greift e4 damit an. Droht: Sxe4. [%cal Rf6e4] }
+7. Qb3 { Die Dame greift den Lb4 und zusammen mit dem Lc4 den Punkt f7 an. Droht: Dxb4. [%cal Gb3b4] [%hint Die Dame greift f7 und den Läufer an.] }
+7... Bxc3+ { Schwarz tauscht den angegriffenen Läufer. }
+8. Qxc3 { Dame und Läufer stehen auf der Diagonale nach g7. Zieht der Sf6, ist es Matt. [%cal Gc3g7] [%hint Nimm mit der Dame zurück.] }
+8... O-O { Schwarz ist sicher, solange der Sf6 stehen bleibt. }
+9. Ne2 { Der Springer kommt über g3 nach f5, direkt vor g7. [%cal Ge2g3] [%hint Entwickle den Königsspringer nach e2.] }
+9... Nxe4 { Gierig: Der Springer verlässt f6. }
+10. Qxg7# { Dame und Läufer b2: Matt auf g7. [%hint Schau auf die lange Diagonale.] }
+*

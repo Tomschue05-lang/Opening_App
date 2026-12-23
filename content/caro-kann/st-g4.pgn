@@ -8,7 +8,7 @@
 3... Bf5 { Läufer raus, bevor ...e6 ihn einsperrt. [%cal Gf5c2] [%hint Bring den Damenläufer heraus, bevor du den e-Bauern ziehst.] }
 4. g4 { Ein Fehler: Der Bauer lässt sich schlagen. [%cal Gf5g4] }
 4... Bxg4 { Nimm ihn: Der eigene Sf3 versperrt der weißen Dame den Weg nach g4. [%hint Prüfe, ob der Bauer gedeckt ist.] }
-5. Rg1 { Weiß opfert einen Bauern mit g4. Droht: Txg4 nach ...Lxg4. }
+5. Rg1 { Weiß greift den Läufer an. Droht: Txg4. [%cal Rg1g4] }
 5... Bh5 { Halte die Fesselung: Hinter dem Sf3 steht die Dame. [%cal Gh5f3] [%hint Zieh den Läufer auf der Diagonale zurück.] }
 6. Rg5 { Weiß greift den Läufer an. Droht: Txh5. Tausche ihn gegen den Springer. [%cal Rg5h5] }
 6... Bxf3 { Tausch, bevor der Läufer gejagt wird. [%hint Tausche den angegriffenen Läufer.] }
@@ -17,7 +17,7 @@
 8. d4 { Jetzt deckt der Lc1 den Turm auf g5. [%cal Rc1g5] }
 8... h6 { Jag den Turm mit dem Bauern, er muss weg. [%cal Gh6g5] [%hint Greif den Turm mit einem Bauern an.] }
 ( 8... Qxg5?? { 9.Lxg5: Der Turm war gedeckt, du verlierst die Dame. [%cal Rc1g5] } )
-9. Rg3 { Weiß dringt auf der g-Linie vor. Droht: Txg7. }
+9. Rg3 { Der Turm rettet sich vor deinem h-Bauern. }
 9... Nd7 { Der Springer greift e5 an. [%cal Gd7e5] [%hint Entwickle den Damenspringer.] }
 10. Nc3 { Weiß entwickelt. Dein nächster Hebel ist c5. }
 10... Ne7 { Ein Bauer mehr, und alle Figuren finden Felder. [%cal Ge7f5] [%hint Entwickle den Königsspringer hinter den e-Bauern.] }

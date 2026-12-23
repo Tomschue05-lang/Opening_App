@@ -1,4 +1,21 @@
 [Event "Closed Sicilian: 2...Sc6 3.g3 e5"]
 [Result "*"]
 
-1. e4 { Weiß besetzt die Mitte. [%hint Besetze das Zentrum mit dem Königsbauern.] } 1... c5 { Schwarz spielt Sizilianisch und kämpft um d4. } 2. Nc3 { Der Springer hält d4 für Schwarz unter Kontrolle und bereitet g3, Lg2 und f4 vor. [%cal Gb1c3,Gg2g3] [%hint Der Damenspringer hält d4 im Blick.] } 2... Nc6 { Schwarz entwickelt. } 3. g3 { Weiß fianchettiert. [%hint Bereite das Fianchetto des Königsläufers vor.] } 3... e5 { Schwarz besetzt das Zentrum. } 4. Bg2 { Weiß fianchettiert. [%hint Bring den Läufer auf die lange Diagonale.] } 4... d6 { Schwarz stützt e5. } 5. d3 { Weiß deckt e4. [%hint Stütze e4 mit einem Bauern.] } 5... Nge7 { Schwarz entwickelt. } 6. Be3 { Weiß entwickelt. [%hint Entwickle den Läufer, er deckt d4.] } 6... g6 { Schwarz fianchettiert. } 7. Qd2 { Weiß bereitet Lh6 vor. [%hint Die Dame deckt den Läufer und verbindet die Türme.] } 7... Bg7 { Schwarz stellt den Läufer. } 8. Nge2 { Weiß bringt den Springer um. [%hint Der Springer deckt d4 und lässt f4 frei.] } 8... O-O { Schwarz rochiert. } 9. O-O { Weiß rochiert. [%hint Bring den König in Sicherheit.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit dem Königsbauern.] }
+1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
+2. Nc3 { Der Springer hält d4 für Schwarz unter Kontrolle und bereitet g3, Lg2 und f4 vor. [%cal Gb1c3,Gg2g3] [%hint Der Damenspringer hält d4 im Blick.] }
+2... Nc6 { Schwarz nimmt dir das Feld d4. }
+3. g3 { Du bereitest Lg2 vor und stützt e4 von hinten. [%cal Gf1g2] [%hint Bereite das Fianchetto des Königsläufers vor.] }
+3... e5 { Schwarz nimmt d4 fest in Besitz, gibt aber d5 her. [%csl Gd5] }
+4. Bg2 { Der Läufer drückt auf d5, dein neues Schlüsselfeld. [%cal Gg2d5] [%hint Bring den Läufer auf die lange Diagonale.] }
+4... d6 { Schwarz stützt e5 und deckt c5. }
+5. d3 { Du festigst e4 und öffnest dem Lc1 den Weg. [%cal Gd3e4] [%hint Stütze e4 mit einem Bauern.] }
+5... Nge7 { Der Springer deckt d5 und lässt den f-Bauern frei. }
+6. Be3 { Der Läufer schaut auf c5. Mit Dd2 stützt du ihn gleich. [%cal Ge3c5] [%hint Entwickle den Läufer, er deckt d4.] }
+6... g6 { Schwarz will den Läufer nach g7 stellen. }
+7. Qd2 { Du planst Lh6, um den Verteidiger zu tauschen. [%cal Ge3h6] [%hint Die Dame deckt den Läufer und verbindet die Türme.] }
+7... Bg7 { Der Läufer deckt h6 und stützt e5. }
+8. Nge2 { Der Springer lässt f4 frei. [%cal Gf2f4] [%hint Der Springer deckt d4 und lässt f4 frei.] }
+8... O-O { Schwarz ist sicher. }
+9. O-O { Dein König ist sicher. Jetzt kommt f4 oder Sd5. [%cal Gc3d5] [%hint Bring den König in Sicherheit.] }
+*

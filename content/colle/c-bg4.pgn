@@ -1,4 +1,21 @@
 [Event "Gegen ...Lg4"]
 [Result "*"]
 
-1. d4 { Weiß besetzt die Mitte. [%hint Besetze das Zentrum mit dem Damenbauern.] } 1... d5 { Schwarz hält symmetrisch dagegen. } 2. Nf3 { Weiß entwickelt und kontrolliert e5. [%hint Entwickle den Königsspringer, er deckt d4 und e5.] } 2... Nf6 { Schwarz entwickelt. } 3. e3 { Weiß stützt d4 und öffnet den Lf1. [%hint Öffne den Läufer f1 und stütze d4.] } 3... Bg4 { Schwarz fesselt den Sf3. } 4. Bd3 { Weiß stellt den Läufer. [%hint Der Läufer zielt auf den Königsflügel.] } 4... Nbd7 { Schwarz entwickelt. } 5. h3 { h3 fragt den Läufer g4. [%cal Gh3g4] [%hint Frag den Läufer auf g4.] } 5... Bh5 { Weiß fragt den Läufer. } 6. Nbd2 { Weiß plant e4. [%hint Entwickle den Damenspringer, er stützt e4.] } 6... e6 { Schwarz stützt d5. } 7. c3 { c3 stützt d4 und e4. [%cal Gc3d4] [%hint Stütze d4 mit einem Bauern.] } 7... Bd6 { Schwarz stellt den Läufer. } 8. O-O { Weiß rochiert. [%hint Bring den König in Sicherheit.] } 8... O-O { Schwarz rochiert. } 9. Qe2 { Die Dame bereitet e4 vor. [%cal Gd1e2] [%hint Die Dame bereitet den Zentrumsstoß vor.] } *
+1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem Damenbauern.] }
+1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
+2. Nf3 { Du entwickelst und kontrollierst e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer, er deckt d4 und e5.] }
+2... Nf6 { Schwarz kontrolliert e4 und wartet ab. }
+3. e3 { Der stille Aufbau: Du stützt d4 und öffnest dem Lf1 den Weg. [%cal Gf1d3] [%hint Öffne den Läufer f1 und stütze d4.] }
+3... Bg4 { Schwarz fesselt deinen Sf3, den Wächter von e5. }
+4. Bd3 { Der Läufer zielt auf h7 und stützt e4. [%cal Ge3e4] [%hint Der Läufer zielt auf den Königsflügel.] }
+4... Nbd7 { Schwarz deckt e5 und bereitet selbst e5 vor. }
+5. h3 { h3 fragt den Läufer g4. [%cal Gh3g4] [%hint Frag den Läufer auf g4.] }
+5... Bh5 { Schwarz hält die Fesselung. }
+6. Nbd2 { Du deckst den Sf3 noch einmal und stützt e4. [%cal Ge3e4] [%hint Entwickle den Damenspringer, er stützt e4.] }
+6... e6 { Schwarz stützt d5 und öffnet dem Lf8 den Weg. }
+7. c3 { c3 stützt d4 und e4. [%cal Gc3d4] [%hint Stütze d4 mit einem Bauern.] }
+7... Bd6 { Schwarz macht die Rochade frei und will selbst e5 spielen. }
+8. O-O { Dein König ist sicher. Die Fesselung löst du mit De2 oder g4. [%cal Ge3e4] [%hint Bring den König in Sicherheit.] }
+8... O-O { Schwarz ist sicher. }
+9. Qe2 { Die Dame bereitet e4 vor. [%cal Gd1e2] [%hint Die Dame bereitet den Zentrumsstoß vor.] }
+*

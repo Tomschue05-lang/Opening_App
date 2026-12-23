@@ -1,4 +1,22 @@
 [Event "Colle, Torre, Trompowsky and Veresov: 5.b3: ...Sc6, ...Le7 und Rückschlag auf c5"]
 [Result "*"]
 
-1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... d5 { Du besetzt die Mitte, bevor Weiß es kann. [%csl Ye4] [%hint Stell einen Bauern ins Zentrum.] } ( 1... Nf6 ) 2. Nf3 { Weiß entwickelt und hält e4 noch zurück. [%cal Rf3e5] } 2... Nf6 { Entwickelt und kontrolliert e4. [%cal Gf6e4] [%hint Beantworte den Springer mit einem Springer.] } 3. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. } 3... e6 { Solider Aufbau: d5 steht, der Lf8 kann raus. [%cal Gf8d6] [%hint Öffne ruhig die Diagonale deines Läufers.] } 4. Bd3 { Weiß entwickelt den Läufer nach d3. } 4... c5 { Du greifst d4 an, bevor Weiß e4 spielt. [%cal Gc5d4] [%hint Fordere das weiße Zentrum vom Flügel aus.] } ( 4... Bd6 ) 5. b3 { Der Damenläufer soll über b2 auf den König zielen. [%cal Rc1b2] } 5... Nc6 { Weiß verzögert c3, also drück auf d4. [%cal Gc6d4] [%hint Entwickle mit Blick auf den d-Bauern.] } ( 5... cxd4 ) 6. Bb2 { Weiß entwickelt den Läufer nach b2. } 6... Be7 { Deckt c5 und entwickelt still. [%cal Ge7c5] [%hint Schütze deinen vorgerückten Bauern.] } ( 6... cxd4 ) 7. dxc5 { Weiß schlägt den Bauern auf c5 und tauscht ab. } 7... Bxc5 { Der Läufer schlägt zurück und drückt gegen e3. [%cal Gc5e3] [%hint Nimm den Bauern mit dem Läufer zurück.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... d5 { Du besetzt die Mitte, bevor Weiß es kann. [%csl Ye4] [%hint Stell einen Bauern ins Zentrum.] }
+( 1... Nf6 )
+2. Nf3 { Weiß entwickelt und hält e4 noch zurück. [%cal Rf3e5] }
+2... Nf6 { Entwickelt und kontrolliert e4. [%cal Gf6e4] [%hint Beantworte den Springer mit einem Springer.] }
+3. e3 { Weiß baut ruhig auf und will Ld3 spielen. }
+3... e6 { Solider Aufbau: d5 steht, der Lf8 kann raus. [%cal Gf8d6] [%hint Öffne ruhig die Diagonale deines Läufers.] }
+4. Bd3 { Weiß zielt auf h7 und bereitet e4 vor. }
+4... c5 { Du greifst d4 an, bevor Weiß e4 spielt. [%cal Gc5d4] [%hint Fordere das weiße Zentrum vom Flügel aus.] }
+( 4... Bd6 )
+5. b3 { Der Damenläufer soll über b2 auf den König zielen. [%cal Rc1b2] }
+5... Nc6 { Weiß verzögert c3, also drück auf d4. [%cal Gc6d4] [%hint Entwickle mit Blick auf den d-Bauern.] }
+( 5... cxd4 )
+6. Bb2 { Weiß stützt das Feld e5. Der Plan ist Se5 mit f4. }
+6... Be7 { Deckt c5 und entwickelt still. [%cal Ge7c5] [%hint Schütze deinen vorgerückten Bauern.] }
+( 6... cxd4 )
+7. dxc5 { Weiß öffnet dem Lb2 die Diagonale bis g7. }
+7... Bxc5 { Der Läufer schlägt zurück und drückt gegen e3. [%cal Gc5e3] [%hint Nimm den Bauern mit dem Läufer zurück.] }
+*

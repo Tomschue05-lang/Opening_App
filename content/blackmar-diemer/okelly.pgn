@@ -2,9 +2,9 @@
 [Result "*"]
 
 1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem d-Bauern.] }
-1... d5 { Schwarz besetzt ebenfalls die Mitte. Droht: ...c5. }
+1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
 2. e4 { Das Gambit. [%cal Ge2e4] [%hint Greif das Zentrum mit dem e-Bauern an.] }
-2... dxe4 { Das Gambit: Du opferst den e-Bauern für schnelle Entwicklung. Schwarz nimmt. }
+2... dxe4 { Schwarz nimmt den Bauern an. }
 3. Nc3 { Du entwickelst und greifst e4 an. [%cal Gc3e4] [%hint Entwickle den Damenspringer mit Druck.] }
 3... Nf6 { Schwarz deckt den Bauern e4. }
 4. f3 { Das Gambit: Du willst e4 zurückgewinnen. [%cal Gf2f3] [%hint Greif den e-Bauern im Zentrum an.] }
@@ -12,10 +12,10 @@
 5. Bc4 { Entwickelt mit Blick auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf einen Bauern.] }
 5... Bf5 { Schwarz entwickelt und deckt e4 noch einmal. }
 6. fxe4 { Du hast den Bauern zurück. [%hint Schlag mit dem f-Bauern, öffne die Linie.] }
-6... Bxe4 { Du holst mit dem Läufer f3 zurück. Droht: Lxg7 nach Tausch. }
+6... Bxe4 { Schwarz nimmt den Bauern und greift g2 an. Droht: Lxg2. [%cal Re4g2] }
 7. Nxe4 { Du nimmst den Läufer und bekommst eine starke Mitte. Droht: Sxf6+. [%cal Ge4f6] [%hint Hol die Figur zurück.] }
-7... Nxe4 { Schwarz fianchettiert. Droht: ...g6 und ...Lg7. }
+7... Nxe4 { Schwarz nimmt zurück. Material: Du hast Läufer gegen Springer und die f-Linie. }
 8. Nf3 { Entwickelt und deckt d4. [%hint Entwickle den Königsspringer aktiv.] }
-8... e6 { Du entwickelst und machst die Rochade frei. Der Turm kommt dann auf die f-Linie. [%cal Gc4f7] }
-9. O-O { Du rochierst, der Turm kommt auf die f-Linie. [%hint Bring den König in Sicherheit.] }
+8... e6 { Schwarz schließt die Diagonale nach f7 und deckt d5. }
+9. O-O { Dein König ist sicher, der Turm greift f7 an. Droht: De2 mit Angriff auf e4. [%cal Gd1e2] [%hint Bring den König in Sicherheit.] }
 *

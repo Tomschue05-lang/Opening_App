@@ -1,4 +1,28 @@
 [Event "Catalan: Geschlossen: 6...dxc4"]
 [Result "*"]
 
-1. d4 { Das Damenbauern-Spiel. [%hint Besetze das Zentrum mit dem d-Bauern.] } 1... Nf6 { Schwarz hält e4 auf. } 2. c4 { Weiß nimmt Raum am Damenflügel. [%hint Der c-Bauer arbeitet gegen das Zentrum.] } 2... e6 { Schwarz öffnet den Lf8. } 3. g3 { Katalanisch: Der Läufer geht nach g2 und drückt auf b7 und d5. [%cal Gg2b7] [%hint Mach den Läufer für die lange Diagonale frei.] } 3... d5 { Schwarz besetzt das Zentrum. } 4. Bg2 { Der Läufer beherrscht die lange Diagonale. [%cal Gg2b7] [%hint Der Läufer nimmt die lange Diagonale.] } 4... Be7 { Schwarz entwickelt und hält die Rochade bereit. } 5. Nf3 { Weiß entwickelt. [%hint Entwickle den Königsspringer aktiv.] } 5... O-O { Weiß rochiert. } 6. O-O { Schwarz rochiert. [%hint Bring den König in Sicherheit.] } 6... dxc4 { Schwarz tauscht und holt sich c4. } 7. Qc2 { Weiß will den Bauern mit der Dame holen. [%hint Die Dame greift einen Bauern an.] } 7... a6 { Schwarz plant ...b5. } 8. a4 { Weiß bremst ...b5. [%hint Der Randbauer stützt den Plan am Flügel.] } 8... Bd7 { Schwarz entwickelt den Damenläufer. } 9. Qxc4 { Weiß holt den Bauern zurück. [%hint Gewinn einen Bauern.] } 9... Bc6 { Schwarz stellt den Läufer auf die Diagonale. } 10. Bg5 { Weiß fesselt den Sf6. [%hint Entwickle den Läufer mit Druck auf den Springer.] } 10... Bd5 { Schwarz besetzt d5. Droht: Lxc4. } 11. Qd3 { Weiß deckt und zentralisiert die Dame. Droht: Lxf6. [%hint Die Dame greift einen Bauern an.] } 11... Nbd7 { Schwarz entwickelt solide. } 12. Nc3 { Weiß greift d5 an. Droht: e4. [%hint Greif mit dem Springer den Läufer an.] } 12... Bxf3 { Schwarz tauscht auf f3. Droht: Lxg2. } *
+1. d4 { Das Damenbauern-Spiel. [%hint Besetze das Zentrum mit dem d-Bauern.] }
+1... Nf6 { Schwarz kontrolliert e4 und wartet ab. }
+2. c4 { Du nimmst Raum und kontrollierst d5. [%cal Gc4d5] [%hint Der c-Bauer arbeitet gegen das Zentrum.] }
+2... e6 { Schwarz bereitet d5 vor und öffnet dem Lf8 den Weg. }
+3. g3 { Katalanisch: Der Läufer geht nach g2 und drückt auf b7 und d5. [%cal Gg2b7] [%hint Mach den Läufer für die lange Diagonale frei.] }
+3... d5 { Schwarz besetzt die Mitte. Die geschlossene Katalanische entsteht. }
+4. Bg2 { Der Läufer beherrscht die lange Diagonale. [%cal Gg2b7] [%hint Der Läufer nimmt die lange Diagonale.] }
+4... Be7 { Schwarz macht die Rochade frei und lässt c4 in Ruhe. }
+5. Nf3 { Du entwickelst und kontrollierst e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer aktiv.] }
+5... O-O { Schwarz ist sicher. }
+6. O-O { Dein König ist sicher. Jetzt planst du Dc2 und e4. [%cal Gd1c2] [%hint Bring den König in Sicherheit.] }
+6... dxc4 { Schwarz nimmt den Bauern. Er bleibt aber selten auf c4 stehen. }
+7. Qc2 { Du greifst c4 an und holst ihn bald zurück. [%cal Gc2c4] [%hint Die Dame greift einen Bauern an.] }
+7... a6 { Schwarz will den Bauern mit b5 festhalten. }
+8. a4 { Du verhinderst b5. Danach fällt c4. [%cal Ga4b5] [%hint Der Randbauer stützt den Plan am Flügel.] }
+8... Bd7 { Schwarz bringt den Läufer nach c6, um deinen Lg2 zu bremsen. }
+9. Qxc4 { Du hast den Bauern zurück. [%csl Gc4] [%hint Gewinn einen Bauern.] }
+9... Bc6 { Schwarz stellt sich deinem Lg2 auf der langen Diagonale entgegen. }
+10. Bg5 { Du fesselst den Sf6 gegen den Le7 und schwächst d5. [%cal Gg5f6] [%hint Entwickle den Läufer mit Druck auf den Springer.] }
+10... Bd5 { Schwarz greift deine Dame an. Droht: Lxc4. [%cal Rd5c4] }
+11. Qd3 { Die Dame weicht aus und bereitet e4 vor. Droht: e4, dann muss der Läufer ziehen. [%cal Ge2e4] [%hint Die Dame greift einen Bauern an.] }
+11... Nbd7 { Schwarz entwickelt und bereitet c5 vor. }
+12. Nc3 { Du greifst den Ld5 an. Droht: Sxd5. [%cal Gc3d5] [%hint Greif mit dem Springer den Läufer an.] }
+12... Bxf3 { Schwarz tauscht den Läufer lieber gegen den Springer f3. Droht: Lxg2. [%cal Rf3g2] }
+*

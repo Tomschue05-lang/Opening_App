@@ -1,4 +1,26 @@
 [Event "Catalan: Open Catalan: 5.Da4+"]
 [Result "*"]
 
-1. d4 { Das Damenbauern-Spiel. [%hint Besetze das Zentrum mit dem d-Bauern.] } 1... Nf6 { Schwarz hält e4 auf. } 2. c4 { Weiß nimmt Raum am Damenflügel. [%hint Der c-Bauer arbeitet gegen das Zentrum.] } 2... e6 { Schwarz öffnet den Lf8. } 3. g3 { Katalanisch: Der Läufer geht nach g2 und drückt auf b7 und d5. [%cal Gg2b7] [%hint Mach den Läufer für die lange Diagonale frei.] } 3... d5 { Schwarz besetzt das Zentrum. } 4. Bg2 { Der Läufer beherrscht die lange Diagonale. [%cal Gg2b7] [%hint Der Läufer nimmt die lange Diagonale.] } 4... dxc4 { Schwarz tauscht auf c4. } 5. Qa4+ { Weiß gibt Schach und gewinnt Zeit. [%hint Gib mit der Dame Schach.] } 5... Nbd7 { Schwarz blockt. } 6. Qxc4 { Weiß holt den Bauern. [%hint Gewinn einen Bauern.] } 6... a6 { Schwarz plant ...b5. } 7. Qc2 { Weiß weicht aus. [%hint Die Dame greift einen Bauern an.] } 7... c5 { Schwarz greift d4 an. } 8. Nf3 { Weiß entwickelt. [%hint Entwickle den Königsspringer aktiv.] } 8... Rb8 { Schwarz bereitet ...b5 vor. } 9. O-O { Weiß rochiert. Droht: Td1. [%hint Bring den König in Sicherheit.] } 9... b5 { Schwarz stützt den Damenflügel. Droht: Lb7. } 10. Nc3 { Weiß greift den c-Flügel an. Droht: Lf4. [%hint Der Damenspringer kommt ins Spiel.] } 10... Bb7 { Schwarz entwickelt den Läufer. } 11. dxc5 { Weiß schlägt auf c5. Droht: b4. [%hint Ein Bauerntausch öffnet das Spiel.] } 11... Bxc5 { Weiß holt mit dem Läufer zurück. } *
+1. d4 { Das Damenbauern-Spiel. [%hint Besetze das Zentrum mit dem d-Bauern.] }
+1... Nf6 { Schwarz kontrolliert e4 und wartet ab. }
+2. c4 { Du nimmst Raum und kontrollierst d5. [%cal Gc4d5] [%hint Der c-Bauer arbeitet gegen das Zentrum.] }
+2... e6 { Schwarz bereitet d5 vor und öffnet dem Lf8 den Weg. }
+3. g3 { Katalanisch: Der Läufer geht nach g2 und drückt auf b7 und d5. [%cal Gg2b7] [%hint Mach den Läufer für die lange Diagonale frei.] }
+3... d5 { Schwarz besetzt die Mitte. Die geschlossene Katalanische entsteht. }
+4. Bg2 { Der Läufer beherrscht die lange Diagonale. [%cal Gg2b7] [%hint Der Läufer nimmt die lange Diagonale.] }
+4... dxc4 { Schwarz nimmt den Bauern. Dafür öffnet sich dein Läufer bis b7. }
+5. Qa4+ { Schach, danach holst du c4 mit der Dame. [%cal Ga4c4] [%hint Gib mit der Dame Schach.] }
+5... Nbd7 { Schwarz blockt und behält den Lc8 hinter dem Springer. }
+6. Qxc4 { Bauer zurück. [%csl Gc4] [%hint Gewinn einen Bauern.] }
+6... a6 { Schwarz bereitet b5 mit Angriff auf deine Dame vor. Droht: b5. [%cal Rb7b5] }
+7. Qc2 { Die Dame geht vorsorglich weg und unterstützt e4. [%cal Gc2e4] [%hint Die Dame greift einen Bauern an.] }
+7... c5 { Schwarz greift d4 an. }
+8. Nf3 { Du entwickelst und deckst d4. [%cal Gf3d4] [%hint Entwickle den Königsspringer aktiv.] }
+8... Rb8 { Schwarz bereitet b5 vor, verliert dabei aber Zeit. }
+9. O-O { Du bringst den König in Sicherheit und machst den Turm für d1 frei. [%cal Gf1d1] [%hint Bring den König in Sicherheit.] }
+9... b5 { Schwarz gewinnt Raum. Droht: Lb7 mit Gegendruck auf deine Diagonale. [%cal Rc8b7] }
+10. Nc3 { Du entwickelst. Der Springer schaut auf b5 und e4. [%cal Gc3b5] [%hint Der Damenspringer kommt ins Spiel.] }
+10... Bb7 { Schwarz stellt sich deinem Läufer entgegen. }
+11. dxc5 { Du öffnest die d-Linie für deinen Turm. Droht: b4 mit einem festen Mehrbauern. [%cal Gb2b4] [%hint Ein Bauerntausch öffnet das Spiel.] }
+11... Bxc5 { Schwarz nimmt zurück. Beide Läufer schauen auf deinen Königsflügel, darum halte e4 im Blick. }
+*

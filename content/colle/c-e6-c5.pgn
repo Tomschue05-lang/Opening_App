@@ -1,4 +1,25 @@
 [Event "Gegen ...e6: ...c5, ...Sc6, ...Ld6"]
 [Result "*"]
 
-1. d4 { Weiß besetzt die Mitte. [%hint Besetze das Zentrum mit dem Damenbauern.] } 1... d5 { Schwarz hält symmetrisch dagegen. } 2. Nf3 { Der Springer deckt d4 und e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer, er deckt d4 und e5.] } 2... Nf6 { Schwarz entwickelt. } 3. e3 { e3 öffnet den Läufer und stützt d4. [%cal Ge3d4] [%hint Öffne den Läufer f1 und stütze d4.] } 3... e6 { Schwarz baut solide auf. } 4. Bd3 { Der Läufer zielt auf h7. [%cal Gd3h7] [%hint Der Läufer zielt auf den Königsflügel.] } 4... c5 { Schwarz greift d4 an. } 5. c3 { c3 stützt d4 und e4. [%cal Gc3d4] [%hint Stütze d4 mit einem Bauern.] } 5... Nc6 { Schwarz entwickelt. } 6. Nbd2 { Weiß entwickelt. [%hint Entwickle den Damenspringer, er stützt e4.] } 6... Bd6 { Schwarz stellt den Läufer. } 7. O-O { Weiß rochiert. [%hint Bring den König in Sicherheit.] } 7... O-O { Schwarz rochiert. } 8. dxc5 { Weiß tauscht auf c5. Droht: cxd6. [%hint Löse die Spannung im Zentrum.] } 8... Bxc5 { Schwarz nimmt zurück. } 9. e4 { Der Zentrumsstoß e4 ist das Ziel des Systems. [%cal Ge3e4] [%hint Der Zentrumsstoß, auf den alles hinarbeitet.] } 9... dxe4 { Weiß öffnet mit e4. Droht: exf3. } 10. Nxe4 { Weiß nimmt zurück. Droht: Sxc5. [%hint Hol den Bauern mit dem Springer zurück.] } 10... Nxe4 { Weiß schlägt den Springer. Droht: Sf6. } 11. Bxe4 { Der Läufer steht stark auf der Diagonale b1-h7. [%cal Ge4h7] [%hint Hol den Bauern mit dem Läufer zurück.] } *
+1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem Damenbauern.] }
+1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
+2. Nf3 { Der Springer deckt d4 und e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer, er deckt d4 und e5.] }
+2... Nf6 { Schwarz kontrolliert e4 und wartet ab. }
+3. e3 { e3 öffnet den Läufer und stützt d4. [%cal Ge3d4] [%hint Öffne den Läufer f1 und stütze d4.] }
+3... e6 { Schwarz sperrt den Lc8 selbst ein. Das ist die häufigste Antwort. }
+4. Bd3 { Der Läufer zielt auf h7. [%cal Gd3h7] [%hint Der Läufer zielt auf den Königsflügel.] }
+4... c5 { Schwarz greift d4 an. Droht: c4 mit Angriff auf deinen Läufer. [%cal Rc5c4] }
+5. c3 { c3 stützt d4 und e4. [%cal Gc3d4] [%hint Stütze d4 mit einem Bauern.] }
+5... Nc6 { Zweiter Angreifer auf d4. }
+6. Nbd2 { Der Springer stützt e4, deinen wichtigsten Hebel. [%cal Ge3e4] [%hint Entwickle den Damenspringer, er stützt e4.] }
+6... Bd6 { Schwarz bremst e4-e5 und macht die Rochade frei. }
+7. O-O { Dein König ist sicher. Der Hebel e4 ist bereit. [%cal Ge3e4] [%hint Bring den König in Sicherheit.] }
+7... O-O { Schwarz ist sicher. }
+8. dxc5 { Du lockst den Läufer nach c5 und kannst danach mit Tempo spielen. Droht: cxd6. [%cal Gc5d6] [%hint Löse die Spannung im Zentrum.] }
+8... Bxc5 { Schwarz nimmt zurück. Der Läufer bewacht e5 jetzt nicht mehr. }
+9. e4 { Der Zentrumsstoß e4 ist das Ziel des Systems. [%cal Ge3e4] [%hint Der Zentrumsstoß, auf den alles hinarbeitet.] }
+9... dxe4 { Schwarz verhindert e5. Droht: exd3. [%cal Re4d3] }
+10. Nxe4 { Der Springer greift den Lc5 an. Droht: Sxc5. [%cal Ge4c5] [%hint Hol den Bauern mit dem Springer zurück.] }
+10... Nxe4 { Schwarz tauscht, um den Läufer zu retten. }
+11. Bxe4 { Der Läufer steht stark auf der Diagonale b1-h7. [%cal Ge4h7] [%hint Hol den Bauern mit dem Läufer zurück.] }
+*

@@ -1,4 +1,21 @@
 [Event "Colle, Torre, Trompowsky and Veresov: Stonewall mit f4: ...c5, ...Sc6 und ...Dc7"]
 [Result "*"]
 
-1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... d5 { Du besetzt die Mitte, bevor Weiß es kann. [%csl Ye4] [%hint Stell einen Bauern ins Zentrum.] } ( 1... Nf6 ) 2. e3 { Weiß baut vorsichtig auf, der Lf1 wird frei. [%cal Rf1d3] } 2... Nf6 { Entwickelt und kämpft um das Feld e4. [%cal Gf6e4] [%hint Entwickle eine Figur Richtung Zentrum.] } 3. Bd3 { Weiß entwickelt den Läufer nach d3. } 3... e6 { Stützt d5 und bereitet ...c5 vor. [%cal Gc7c5] [%hint Festige die Mitte vor dem Flügelangriff.] } ( 3... Nc6 ) 4. Nd2 { Weiß entwickelt den Springer nach d2. } 4... c5 { Der Gegenstoß kommt, sobald Weiß zögert. [%cal Gc5d4] [%hint Greif den d-Bauern von der Seite an.] } 5. c3 { Weiß zieht den Bauern nach c3 und kontrolliert d4. } 5... Nc6 { Der Springer erhöht den Druck auf d4. [%cal Gc6d4] [%hint Bring den Damenspringer ins Zentrumsduell.] } ( 5... c4 ) 6. f4 { Weiß zieht den Bauern nach f4 und kontrolliert e5. } 6... Be7 { Deckt c5 und bereitet die Rochade vor. [%cal Ge7c5] [%hint Stütz deinen Flügelbauern mit dem Läufer.] } 7. Ngf3 { Weiß entwickelt den Springer nach f3. } 7... Qc7 { Die Dame nimmt den Bauern f4 ins Visier. [%cal Gc7f4] [%hint Such die Schwäche des Stonewall.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... d5 { Du besetzt die Mitte, bevor Weiß es kann. [%csl Ye4] [%hint Stell einen Bauern ins Zentrum.] }
+( 1... Nf6 )
+2. e3 { Weiß baut vorsichtig auf, der Lf1 wird frei. [%cal Rf1d3] }
+2... Nf6 { Entwickelt und kämpft um das Feld e4. [%cal Gf6e4] [%hint Entwickle eine Figur Richtung Zentrum.] }
+3. Bd3 { Weiß nimmt e4 unter Kontrolle und zielt auf h7. }
+3... e6 { Stützt d5 und bereitet ...c5 vor. [%cal Gc7c5] [%hint Festige die Mitte vor dem Flügelangriff.] }
+( 3... Nc6 )
+4. Nd2 { Weiß hält die Mitte fest und lässt den f-Bauern frei. }
+4... c5 { Der Gegenstoß kommt, sobald Weiß zögert. [%cal Gc5d4] [%hint Greif den d-Bauern von der Seite an.] }
+5. c3 { Weiß baut die Steinmauer: Bauern auf c3, d4, e3 und gleich f4. }
+5... Nc6 { Der Springer erhöht den Druck auf d4. [%cal Gc6d4] [%hint Bring den Damenspringer ins Zentrumsduell.] }
+( 5... c4 )
+6. f4 { Die Mauer steht. Weiß will Sf3-e5, schwächt aber e4. [%csl Ge4] }
+6... Be7 { Deckt c5 und bereitet die Rochade vor. [%cal Ge7c5] [%hint Stütz deinen Flügelbauern mit dem Läufer.] }
+7. Ngf3 { Weiß will den Springer nach e5 stellen. [%cal Rf3e5] }
+7... Qc7 { Die Dame nimmt den Bauern f4 ins Visier. [%cal Gc7f4] [%hint Such die Schwäche des Stonewall.] }
+*
