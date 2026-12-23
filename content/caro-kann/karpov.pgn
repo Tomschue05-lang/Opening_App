@@ -2,7 +2,7 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Caro-Kann: der c-Bauer ein Feld. [%hint Spiele den c-Bauern ein Feld.] }
+1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Spiele den c-Bauern ein Feld.] }
 2. d4 { Weiß besetzt das ganze Zentrum und lässt dir den Hebel d5. }
 2... d5 { Greif e4 an, c6 stützt den Bauern. [%cal Gd5e4] [%hint Greife das Zentrum an.] }
 3. Nc3 { Weiß deckt e4 mit dem Springer. }

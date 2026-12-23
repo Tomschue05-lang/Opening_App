@@ -73,7 +73,7 @@ Ablauf je Opening: 1. jeder Halbzug mit Idee und Drohung, 2. häufige Amateurfeh
 | 57 | Philidor Defense (`philidor-white`) | Weiß | 10 | 3 | Approved (3 Funde eingearbeitet) |
 | 58 | Philidor Defense (`philidor`) | Schwarz | 14 | 3 | Approved (20 Funde eingearbeitet) |
 | 59 | Pirc and Modern Defense (`pirc-modern-white`) | Weiß | 10 | 3 | Approved |
-| 60 | Pirc Defense (`pirc`) | Schwarz | 43 | 3 | Approved (55 Funde eingearbeitet) |
+| 60 | Pirc Defense (`pirc`) | Schwarz | 43 | 3 | Approved (56 Funde eingearbeitet) |
 | 61 | Ponziani Opening (`ponziani-black`) | Schwarz | 5 | 3 | Approved (4 Funde eingearbeitet) |
 | 62 | Ponziani Opening (`ponziani`) | Weiß | 10 | 3 | Approved (10 Funde eingearbeitet) |
 | 63 | Queen's Gambit Declined (`queens-gambit-declined`) | Schwarz | 8 | 3 | Approved (8 Funde eingearbeitet) |
