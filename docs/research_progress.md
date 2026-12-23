@@ -13,7 +13,7 @@ Ablauf je Opening: 1. jeder Halbzug mit Idee und Drohung, 2. häufige Amateurfeh
 
 **Offen:**
 
-- Zusammenfassungen der Linien (`intro`, `why`, Pläne, `continuation` in `opening.toml`) von `owen` bis `vienna-gambit` (31 Openings) haben den zweiten Prüfer noch nicht gesehen.
+- Zusammenfassungen der Linien (`intro`, `why`, Pläne, `continuation` in `opening.toml`) von `owen` bis `reti-black` und `scandinavian` bis `vienna-gambit` (29 Openings) haben den zweiten Prüfer noch nicht gesehen.
 - Die 514 eigenen Fehlzüge und 236 Fallen sind per Skript und Stockfish geprüft (legal, Wirkung), aber nicht von einem zweiten Prüfer gelesen.
 - Ohne Fallen-Abschnitt, weil kein häufiger Gegnerfehler gefunden wurde: `d4-systems-black`, `gruenfeld`, `gruenfeld-white`, `kings-indian-saemisch`, `philidor`.
 - Erweiterung um neue Openings (Phase 4) ist nicht begonnen.
