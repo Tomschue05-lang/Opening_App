@@ -1,0 +1,16 @@
+[Event "Queen's Gambit Accepted: 3.Sf3 Sf6 4.g3 g6"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. Nf3 { Weiß verhindert ...e5. [%cal Rf3e5] }
+3... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+4. g3 { Weiß spielt katalanisch: Der Läufer geht nach g2. [%cal Rf1g2] }
+4... g6 { Auch dein Läufer kommt auf die lange Diagonale. [%cal Gf8g7] [%hint Bereite den Läufer auf g7 vor.] }
+5. Bg2 { Der Läufer zielt auf b7. [%cal Rg2b7] }
+5... Bg7 { Dein Läufer drückt auf d4. [%cal Gg7d4] [%hint Stell den Läufer auf die lange Diagonale.] }
+6. O-O { Weiß rochiert. [%cal Rd1a4] }
+6... O-O { Dein König steht sicher. [%cal Gc7c5] [%hint Rochiere.] }
+*

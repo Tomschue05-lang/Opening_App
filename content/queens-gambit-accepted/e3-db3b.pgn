@@ -1,0 +1,19 @@
+[Event "Queen's Gambit Accepted: 4.Lxc4 exd4 5.Db3 De7 6.Sf3 Db4+"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. e3 { Weiß will einfach auf c4 nehmen. [%cal Rf1c4] }
+3... e5 { Du nutzt aus, dass Weiß e5 nicht bewacht. [%cal Ge5d4] [%hint Greif d4 mit dem e-Bauern an.] }
+( 3... b5? { 4.a4 greift b5 an, und nach 4...c6 5.axb5 cxb5 6.Df3 fällt a8. Halte c4 nicht fest. [%cal Ra2a4] } )
+4. Bxc4 { Weiß holt den Bauern. [%cal Rc4f7] }
+4... exd4 { Du öffnest die Mitte. [%cal Gd4e3] [%hint Nimm auf d4.] }
+5. Qb3 { Weiß greift f7 an, bevor er d4 nimmt. [%cal Rb3f7] }
+5... Qe7 { Die Dame deckt f7. [%cal Ge7f7] [%hint Decke f7 mit der Dame.] }
+( 5... dxe3? { 6.Lxf7+ Ke7 7.Lxe3 gibt Weiß gewaltigen Angriff. Decke f7. [%cal Rc4f7] } )
+6. Nf3 { Weiß entwickelt. [%cal Rf3d4] }
+6... Qb4+ { Du erzwingst den Damentausch. [%cal Gb4e1,Gb4b3] [%hint Biete den Damentausch mit Schach an.] }
+( 6... dxe3? { 7.0-0 öffnet die e-Linie gegen König und Dame. Tausche die Damen. [%cal Re1g1] } )
+*

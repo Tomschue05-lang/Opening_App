@@ -1,0 +1,23 @@
+[Event "Queen's Gambit Accepted: 4.Lxc4 exd4 5.Dh5? Lb4+ 6.Ld2 Lxd2+"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. e3 { Weiß will einfach auf c4 nehmen. [%cal Rf1c4] }
+3... e5 { Du nutzt aus, dass Weiß e5 nicht bewacht. [%cal Ge5d4] [%hint Greif d4 mit dem e-Bauern an.] }
+( 3... b5? { 4.a4 greift b5 an, und nach 4...c6 5.axb5 cxb5 6.Df3 fällt a8. Halte c4 nicht fest. [%cal Ra2a4] } )
+4. Bxc4 { Weiß holt den Bauern. [%cal Rc4f7] }
+4... exd4 { Du öffnest die Mitte. [%cal Gd4e3] [%hint Nimm auf d4.] }
+5. Qh5 { Weiß droht matt auf f7. [%cal Rh5f7] }
+5... Bb4+ { Erst Schach, dann f7 decken. [%cal Gb4e1] [%hint Gib zuerst Schach.] }
+( 5... g6? { 6.De5+ greift König und Turm h8 zugleich an. Gib zuerst Schach. [%cal Rh5e5] } )
+6. Bd2 { Weiß blockt. [%cal Rh5f7] }
+6... Bxd2+ { Das zweite Schach gewinnt die Zeit für f7. [%cal Gd2e1] [%hint Tausche mit Schach.] }
+( 6... Qe7?! { 7.Dxf7+ Dxf7 8.Lxf7+ Kxf7 9.Lxb4 holt alles zurück. Tausche zuerst auf d2. [%cal Rh5f7] } )
+7. Nxd2 { Weiß nimmt zurück. [%cal Rh5f7] }
+7... Qe7 { Jetzt ist f7 gedeckt. [%cal Ge7f7] [%hint Decke f7 mit der Dame.] }
+8. Ngf3 { Weiß entwickelt. [%cal Rf3d4] }
+8... Nf6 { Du vertreibst die Dame und bleibst mit Mehrbauer. [%cal Gf6h5] [%hint Greif die Dame an.] }
+*

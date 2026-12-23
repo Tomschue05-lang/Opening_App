@@ -1,0 +1,23 @@
+[Event "Queen's Gambit Accepted: 5.Lxc4 Lb4+ 6.Sc3? dxc3 7.Lxf7+ Kxf7"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. e3 { Weiß will einfach auf c4 nehmen. [%cal Rf1c4] }
+3... e5 { Du nutzt aus, dass Weiß e5 nicht bewacht. [%cal Ge5d4] [%hint Greif d4 mit dem e-Bauern an.] }
+( 3... b5? { 4.a4 greift b5 an, und nach 4...c6 5.axb5 cxb5 6.Df3 fällt a8. Halte c4 nicht fest. [%cal Ra2a4] } )
+4. Nf3 { Weiß entwickelt und gibt d4 frei. [%cal Rf3e5] }
+4... exd4 { Du nimmst den Bauern. [%cal Gd4e3] [%hint Nimm auf d4.] }
+5. Bxc4 { Weiß zielt auf f7. [%cal Rc4f7] }
+5... Bb4+ { Du entwickelst mit Schach. [%cal Gb4e1] [%hint Gib Schach mit dem Läufer.] }
+( 5... dxe3? { 6.Lxf7+ Ke7 7.Db3 bringt deinen König in Not. Gib zuerst Schach. [%cal Rc4f7] } )
+6. Nc3 { Der falsche Block. [%cal Rc3d5] }
+6... dxc3 { Du nimmst den Springer. [%cal Gc3b2,Gd8d1] [%hint Nimm auf c3.] }
+7. Bxf7+ { Weiß lenkt den König von d8 ab. [%cal Rd1d8] }
+7... Kxf7 { Nimm ruhig, dein c-Bauer ist schneller. [%cal Gc3b2] [%hint Nimm den Läufer.] }
+( 7... Ke7 { Auch gut, doch Nehmen gewinnt sofort mehr. [%cal Rd1d8] } )
+8. Qxd8 { Weiß nimmt die Dame. [%cal Rd8h8] }
+8... cxb2+ { Der Abzug gibt Schach, und du wandelst auf a1 um. [%cal Gb2a1,Gb4e1] [%hint Nimm mit Abzugsschach.] }
+*

@@ -1,0 +1,21 @@
+[Event "Queen's Gambit Accepted: 4.d5 Sf6 5.e3 c6 6.Lxc4 Lb4 7.Sf3 cxd5"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. Nc3 { Weiß bereitet e4 vor. [%cal Re2e4] }
+3... e5 { Du kommst dem Zentrum zuvor. [%cal Ge5d4] [%hint Greif d4 mit dem e-Bauern an.] }
+4. d5 { Weiß zieht vorbei. [%cal Rd5d6] }
+4... Nf6 { Du greifst d5 an und verhinderst e4. [%cal Gf6d5] [%hint Entwickle mit Angriff auf d5.] }
+( 4... Bb4? { 5.Da4+ gewinnt den Läufer. Entwickle zuerst den Springer. [%cal Rd1a4] } )
+5. e3 { Weiß will auf c4 nehmen. [%cal Rf1c4] }
+5... c6 { Du greifst d5 an. [%cal Gc6d5] [%hint Greif d5 mit dem Bauern an.] }
+( 5... Bb4? { 6.Da4+ gewinnt den Läufer. Greif zuerst d5 an. [%cal Rd1a4] } )
+6. Bxc4 { Der Bauer ist zurück. [%cal Rc4d5] }
+6... Bb4 { Du fesselst den Verteidiger. [%cal Gb4c3] [%hint Fessle den Springer c3.] }
+7. Nf3 { Weiß greift e5 an und lässt d5 hängen. [%cal Rf3e5] }
+7... cxd5 { Du gewinnst einen Bauern: c3 ist gefesselt. [%cal Gd5c4] [%hint Nimm auf d5.] }
+( 7... Bxc3+?! { 8.bxc3 cxd5 9.Lb5+ gibt Weiß Gegenspiel. Lass die Fesselung stehen. [%cal Rb2c3] } )
+*

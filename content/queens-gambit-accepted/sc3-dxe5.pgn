@@ -1,0 +1,19 @@
+[Event "Queen's Gambit Accepted: 3.Sc3 e5 4.dxe5 Dxd1+ 5.Sxd1 Sc6"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. Nc3 { Weiß bereitet e4 vor. [%cal Re2e4] }
+3... e5 { Du kommst dem Zentrum zuvor. [%cal Ge5d4] [%hint Greif d4 mit dem e-Bauern an.] }
+4. dxe5 { Weiß nimmt. [%cal Rd1d8] }
+4... Qxd1+ { Du tauschst die Damen. [%cal Gd1e1] [%hint Tausche die Damen.] }
+( 4... Bb4? { 5.Dxd8+ Kxd8 kostet dich die Rochade. Tausche selbst. [%cal Rd1d8] } )
+5. Nxd1 { Der Springer steht auf d1 passiv. [%cal Rd1e3] }
+5... Nc6 { Du greifst e5 an. [%cal Gc6e5] [%hint Entwickle mit Angriff auf e5.] }
+6. Nf3 { Weiß deckt e5. [%cal Rf3e5] }
+6... Be6 { Du deckst c4. [%cal Ge6c4] [%hint Decke den Bauern c4.] }
+7. Bd2 { Weiß entwickelt. [%cal Rd2c3] }
+7... O-O-O { Dein Turm steht sofort auf der offenen Linie. [%cal Gd8d2] [%hint Rochiere lang.] }
+*

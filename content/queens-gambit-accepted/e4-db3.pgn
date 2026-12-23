@@ -1,0 +1,24 @@
+[Event "Queen's Gambit Accepted: 5.Lxc4 Sc6 6.Db3 Lb4+ 7.Ld2 De7"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. e4 { Weiß nimmt die ganze Mitte. [%cal Rf1c4] }
+3... e5 { Du brichst das Zentrum sofort auf. [%cal Ge5d4] [%hint Greif d4 mit dem e-Bauern an.] }
+4. Nf3 { Die beste Antwort: Der Springer greift e5 an. [%cal Rf3e5] }
+4... exd4 { Du nimmst einen zweiten Bauern. [%cal Gd8d4] [%hint Nimm auf d4.] }
+( 4... Bg4? { 5.Lxc4 greift f7 an, und Lxf7+ droht. Nimm auf d4. [%cal Rf1c4] } )
+5. Bxc4 { Weiß zielt auf f7. [%cal Rc4f7] }
+5... Nc6 { Du deckst d4 und bewachst e5. [%cal Gc6d4,Gc6e5] [%hint Entwickle und decke d4.] }
+( 5... Bg4? { 6.Db3 greift f7 und b7 zugleich an. Decke erst d4. [%cal Rd1b3] } )
+( 5... Bc5? { 6.Se5 greift f7 zweimal an. Decke erst d4. [%cal Rf3e5] } )
+6. Qb3 { Weiß greift f7 zweimal an. [%cal Rb3f7,Rc4f7] }
+6... Bb4+ { Du gewinnst Zeit mit einem Schach. [%cal Gb4e1] [%hint Gib zuerst Schach.] }
+( 6... Nh6? { 7.Lxh6 gxh6 8.Lxf7+ gewinnt einen Bauern mit Angriff. Gib zuerst Schach. [%cal Rc1h6] } )
+7. Bd2 { Weiß stellt den Läufer dazwischen. [%cal Rd2b4] }
+7... Qe7 { Die Dame deckt f7 und b4. [%cal Ge7f7,Ge7b4] [%hint Decke f7 und b4 zugleich.] }
+8. O-O { Weiß rochiert. [%cal Rf1e1] }
+8... Bxd2 { Der Tausch entlastet dich. [%cal Gd2c1] [%hint Tausche die Läufer.] }
+*

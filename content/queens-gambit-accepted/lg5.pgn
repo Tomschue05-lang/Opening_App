@@ -1,0 +1,15 @@
+[Event "Queen's Gambit Accepted: 3.Lg5 h6 4.Lh4 g5 5.Lg3 Lg7"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. Bg5 { Der Läufer greift nichts an. [%cal Rg5e7] }
+3... h6 { Du fragst den Läufer. [%cal Gh6g5] [%hint Frag den Läufer.] }
+4. Bh4 { Weiß hält die Diagonale. [%cal Rh4e7] }
+4... g5 { Du gewinnst Raum mit Tempo. [%cal Gg5h4] [%hint Jage den Läufer weiter.] }
+5. Bg3 { Der Läufer weicht aus. [%cal Rg3c7] }
+5... Bg7 { Dein Läufer drückt auf d4. [%cal Gg7d4] [%hint Stell den Läufer auf die lange Diagonale.] }
+( 5... f5? { 6.e3 holt c4 zurück, und dein König steht offen. Entwickle den Läufer. [%cal Re2e3] } )
+*

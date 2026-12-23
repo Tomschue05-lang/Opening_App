@@ -1,0 +1,18 @@
+[Event "Queen's Gambit Accepted: 3.Da4+ Sc6 4.Sf3 Sf6 5.Sc3 Sd5 6.Dxc4 Sdb4"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. Qa4+ { Weiß holt den Bauern mit der Dame. [%cal Ra4c4] }
+3... Nc6 { Du entwickelst mit Blick auf d4. [%cal Gc6d4] [%hint Block das Schach mit einem Springer.] }
+4. Nf3 { Weiß deckt zuerst d4. [%cal Rf3d4] }
+4... Nf6 { Du entwickelst weiter. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
+( 4... Be6? { 5.e4 droht d5 mit Gabel. Entwickle den Königsspringer. [%cal Re2e4] } )
+( 4... Qd5? { 5.Sc3 greift deine Dame mit Tempo an. Entwickle den Springer. [%cal Rb1c3] } )
+5. Nc3 { Weiß entwickelt zuerst. [%cal Rc3e4] }
+5... Nd5 { Der Springer will nach b6 oder b4. [%cal Gd5b6,Gd5b4] [%hint Stell den Springer in die Mitte.] }
+6. Qxc4 { Weiß holt den Bauern. [%cal Rc4d5] }
+6... Ndb4 { Du drohst eine Gabel auf c2. [%cal Gb4c2] [%hint Bring den Springer ins gegnerische Lager.] }
+*

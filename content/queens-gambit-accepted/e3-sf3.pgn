@@ -1,0 +1,21 @@
+[Event "Queen's Gambit Accepted: 3.e3 e5 4.Sf3 exd4 5.exd4 Le6"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. e3 { Weiß will einfach auf c4 nehmen. [%cal Rf1c4] }
+3... e5 { Du nutzt aus, dass Weiß e5 nicht bewacht. [%cal Ge5d4] [%hint Greif d4 mit dem e-Bauern an.] }
+( 3... b5? { 4.a4 greift b5 an, und nach 4...c6 5.axb5 cxb5 6.Df3 fällt a8. Halte c4 nicht fest. [%cal Ra2a4] } )
+4. Nf3 { Weiß entwickelt und gibt d4 frei. [%cal Rf3e5] }
+4... exd4 { Du nimmst den Bauern. [%cal Gd4e3] [%hint Nimm auf d4.] }
+5. exd4 { Weiß nimmt zurück und lässt dir c4. [%cal Rf1c4] }
+5... Be6 { Du deckst den Mehrbauern c4. [%cal Ge6c4] [%hint Decke den Bauern c4.] }
+( 5... Bg4? { 6.Lxc4 holt den Bauern und zielt auf f7. Decke c4. [%cal Rf1c4] } )
+6. Nc3 { Weiß plant d5. [%cal Rd4d5] }
+6... Bb4 { Du fesselst den Springer, d5 ist entschärft. [%cal Gb4c3] [%hint Fessle den Springer c3.] }
+( 6... Nc6? { 7.d5 gabelt Läufer und Springer. Fessle zuerst den Springer. [%cal Rd4d5] } )
+7. Be2 { Weiß will rochieren. [%cal Re1g1] }
+7... Nf6 { Du deckst d5 und rochierst bald. [%cal Gf6d5,Ge8g8] [%hint Entwickle den Königsspringer.] }
+*

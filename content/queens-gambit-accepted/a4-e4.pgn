@@ -1,0 +1,17 @@
+[Event "Queen's Gambit Accepted: 3.a4 e5 4.e4? Dxd4 5.Dxd4 exd4"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. a4 { Weiß verhindert ...b5, aber nicht ...e5. [%cal Ra4b5] }
+3... e5 { Du brichst in der Mitte. [%cal Ge5d4] [%hint Greif d4 mit dem e-Bauern an.] }
+4. e4 { Weiß übersieht d4. [%cal Rf1c4] }
+4... Qxd4 { Du gewinnst einen Bauern. [%cal Gd4d1,Gd4e4] [%hint Nimm mit der Dame auf d4.] }
+( 4... exd4?! { 5.Lxc4 holt einen Bauern und entwickelt. Nimm mit der Dame. [%cal Rf1c4] } )
+5. Qxd4 { Weiß tauscht. [%cal Rd4e5] }
+5... exd4 { Du hast zwei Bauern mehr. [%cal Gd4d3] [%hint Nimm mit dem Bauern zurück.] }
+6. Bxc4 { Weiß holt einen zurück. [%cal Rc4f7] }
+6... Be6 { Mit Mehrbauer tauschst du gern. [%cal Ge6c4] [%hint Biete den Läufertausch an.] }
+*

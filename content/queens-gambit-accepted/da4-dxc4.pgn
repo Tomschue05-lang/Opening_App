@@ -1,0 +1,17 @@
+[Event "Queen's Gambit Accepted: 3.Da4+ Sc6 4.Dxc4? Dxd4 5.Dxd4 Sxd4"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. Qa4+ { Weiß holt den Bauern mit der Dame. [%cal Ra4c4] }
+3... Nc6 { Du entwickelst mit Blick auf d4. [%cal Gc6d4] [%hint Block das Schach mit einem Springer.] }
+4. Qxc4 { Vier von fünf Gegnern nehmen sofort und verlieren d4. [%cal Rc4f7] }
+4... Qxd4 { Du bietest den Damentausch mit einem Mehrbauern an. [%cal Gd4c4] [%hint Nimm mit der Dame auf d4.] }
+5. Qxd4 { Weiß tauscht und hilft dir. [%cal Rd4c6] }
+5... Nxd4 { Dein Springer droht eine Gabel auf c2. [%cal Gd4c2] [%hint Nimm mit dem Springer zurück.] }
+6. Na3 { Weiß deckt c2. [%cal Ra3c2] }
+6... e5 { Du stützt den Springer und öffnest den Läufer. [%cal Gf8a3,Ge5d4] [%hint Stütz den Springer mit dem e-Bauern.] }
+( 6... Bf5?! { 7.e3 vertreibt deinen Springer. Stütz ihn zuerst. [%cal Re2e3] } )
+*

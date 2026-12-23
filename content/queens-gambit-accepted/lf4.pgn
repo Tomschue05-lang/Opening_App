@@ -1,0 +1,15 @@
+[Event "Queen's Gambit Accepted: 3.Lf4 b5 4.e3 Lb7 5.Sf3 Sf6"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. Bf4 { Weiß verhindert ...e5, vergisst aber c4. [%cal Rf4e5] }
+3... b5 { Du hältst den Mehrbauern. [%cal Gb5c4] [%hint Decke den Bauern c4.] }
+4. e3 { Weiß greift c4 an. [%cal Rf1c4] }
+4... Bb7 { Du entwickelst auf die lange Diagonale. [%cal Gb7g2] [%hint Stell den Läufer auf die lange Diagonale.] }
+5. Nf3 { Weiß entwickelt. [%cal Rf3e5] }
+5... Nf6 { Du beherrschst e4 und behältst den Bauern. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+( 5... f6? { Der Bauer nimmt deinem Springer das Feld. Entwickle ihn. [%cal Rb1c3] } )
+*

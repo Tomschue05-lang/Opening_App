@@ -1,0 +1,14 @@
+[Event "Queen's Gambit Accepted: 3.a4 e5 4.dxe5 Dxd1+ 5.Kxd1 Sc6"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. a4 { Weiß verhindert ...b5, aber nicht ...e5. [%cal Ra4b5] }
+3... e5 { Du brichst in der Mitte. [%cal Ge5d4] [%hint Greif d4 mit dem e-Bauern an.] }
+4. dxe5 { Weiß nimmt und verliert die Rochade. [%cal Rd1d8] }
+4... Qxd1+ { Der König muss nach d1. [%cal Gd1e1] [%hint Tausche die Damen.] }
+5. Kxd1 { Der König steht in der Mitte. [%cal Rd1c2] }
+5... Nc6 { Du greifst e5 an. [%cal Gc6e5] [%hint Entwickle mit Angriff auf e5.] }
+*

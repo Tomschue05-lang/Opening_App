@@ -1,0 +1,30 @@
+[Event "Queen's Gambit Accepted: 3.Sf3 Sf6 4.Sc3 a6 5.e4 b5 6.e5 Sd5 7.a4"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. Nf3 { Weiß verhindert ...e5. [%cal Rf3e5] }
+3... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+4. Nc3 { Weiß bereitet e4 vor. [%cal Re2e4] }
+4... a6 { Du bereitest ...b5 vor, um c4 zu halten. [%cal Gb7b5] [%hint Bereite den Vorstoß am Damenflügel vor.] }
+5. e4 { Weiß baut das volle Zentrum. [%cal Re4e5,Rf1c4] }
+5... b5 { Der Bauer c4 ist gedeckt. [%cal Gb5c4] [%hint Decke den Bauern c4.] }
+6. e5 { Weiß vertreibt den Springer. [%cal Re5f6] }
+6... Nd5 { Der Springer steht stark in der Mitte. [%cal Gd5c3] [%hint Stell den Springer in die Mitte.] }
+( 6... Ng4? { 7.a4 greift b5 an, und dein Springer steht im Abseits. Zieh ihn nach d5. [%cal Ra2a4] } )
+7. a4 { Weiß greift b5 an. [%cal Ra4b5] }
+7... Nxc3 { Du nimmst den Angreifer von b5 weg. [%cal Gc3d1] [%hint Tausche auf c3.] }
+( 7... b4? { 8.Sxd5 Dxd5 9.Dc2 greift c4 an, und dein Damenflügel zerfällt. Tausche auf c3. [%cal Rc3d5] } )
+8. bxc3 { Weiß nimmt zurück. [%cal Ra4b5] }
+8... Qd5 { Die Dame deckt a8 und b5. [%cal Gd5a8,Gd5b5] [%hint Decke a8 und b5 zugleich.] }
+( 8... bxa4? { 9.Sg5 droht Df3 mit Angriff auf f7 und a8. Stell die Dame nach d5. [%cal Rf3g5] } )
+( 8... Bd7? { 9.axb5 Lxb5 10.Sg5 greift f7 an. Stell die Dame nach d5. [%cal Ra4b5] } )
+9. g3 { Der Läufer soll deine Dame angreifen. [%cal Rf1g2] }
+9... Bb7 { Deine Dame und dein Läufer stehen auf einer Linie. [%cal Gd5f3] [%hint Stell den Läufer hinter die Dame.] }
+( 9... Bg4? { 10.Lg2 droht Abzug gegen deine Dame. Stell den Läufer nach b7. [%cal Rf1g2] } )
+10. Bg2 { Weiß droht einen Abzug mit dem Springer. [%cal Rg2d5] }
+10... Qd7 { Die Dame verlässt die Diagonale rechtzeitig. [%cal Gb7f3] [%hint Bring die Dame aus der Diagonale.] }
+( 10... e6? { 11.Sh4 greift die Dame per Abzug an. Zieh sie zuerst weg. [%cal Rf3h4] } )
+*

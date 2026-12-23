@@ -1,0 +1,22 @@
+[Event "Queen's Gambit Accepted: 3.e3 e5 4.d5 c6 5.e4? Sf6 6.Sc3 Lb4"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. e3 { Weiß will einfach auf c4 nehmen. [%cal Rf1c4] }
+3... e5 { Du nutzt aus, dass Weiß e5 nicht bewacht. [%cal Ge5d4] [%hint Greif d4 mit dem e-Bauern an.] }
+( 3... b5? { 4.a4 greift b5 an, und nach 4...c6 5.axb5 cxb5 6.Df3 fällt a8. Halte c4 nicht fest. [%cal Ra2a4] } )
+4. d5 { Weiß zieht vorbei. [%cal Rf1c4] }
+4... c6 { Du brichst die Kette auf. [%cal Gc6d5] [%hint Greif d5 mit dem Bauern an.] }
+5. e4 { Weiß stützt d5 mit einem zweiten Tempo. [%cal Re4d5] }
+5... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Greif den Bauern e4 an.] }
+( 5... cxd5?! { 6.exd5 gibt Weiß einen freien Bauern ohne Schwäche. Greif zuerst e4 an. [%cal Re4d5] } )
+6. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+6... Bb4 { Du fesselst den Verteidiger. [%cal Gb4c3,Gf6e4] [%hint Fessle den Springer c3.] }
+( 6... cxd5?! { 7.exd5 stützt das weiße Zentrum. Fessle zuerst den Verteidiger. [%cal Re4d5] } )
+7. f3 { Weiß stützt e4 und schwächt seinen König. [%cal Rf3e4] }
+7... cxd5 { Jetzt bricht das Zentrum. [%cal Gd5e4] [%hint Nimm auf d5.] }
+( 7... Bxc3+ { 8.bxc3 cxd5 ist gut, doch die Fesselung ist stärker. Nimm auf d5. [%cal Rb2c3] } )
+*

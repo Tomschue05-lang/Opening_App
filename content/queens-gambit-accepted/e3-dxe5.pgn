@@ -1,0 +1,18 @@
+[Event "Queen's Gambit Accepted: 3.e3 e5 4.dxe5 Dxd1+ 5.Kxd1 Sc6 6.f4 f6"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. e3 { Weiß will einfach auf c4 nehmen. [%cal Rf1c4] }
+3... e5 { Du nutzt aus, dass Weiß e5 nicht bewacht. [%cal Ge5d4] [%hint Greif d4 mit dem e-Bauern an.] }
+( 3... b5? { 4.a4 greift b5 an, und nach 4...c6 5.axb5 cxb5 6.Df3 fällt a8. Halte c4 nicht fest. [%cal Ra2a4] } )
+4. dxe5 { Weiß nimmt und verliert die Rochade. [%cal Rd1d8] }
+4... Qxd1+ { Der König muss nach d1. [%cal Gd1e1] [%hint Tausche die Damen.] }
+5. Kxd1 { Der König steht in der Mitte. [%cal Rf1c4] }
+5... Nc6 { Du greifst e5 an. [%cal Gc6e5] [%hint Entwickle mit Angriff auf e5.] }
+( 5... b5? { 6.a4 greift deine Kette an, bevor du entwickelt bist. Greif e5 an. [%cal Ra2a4] } )
+6. f4 { Weiß deckt e5. [%cal Rf4e5] }
+6... f6 { Du öffnest Linien gegen den König. [%cal Gf6e5] [%hint Greif e5 noch einmal an.] }
+*

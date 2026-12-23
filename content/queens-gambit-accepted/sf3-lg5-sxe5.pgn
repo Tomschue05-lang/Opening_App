@@ -1,0 +1,23 @@
+[Event "Queen's Gambit Accepted: 4.Lg5 Se4 5.Lf4? e5 6.Sxe5 Lb4+"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. Nf3 { Weiß verhindert ...e5. [%cal Rf3e5] }
+3... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+4. Bg5 { Weiß will deinen Springer fesseln. [%cal Rg5f6] }
+4... Ne4 { Du greifst den Läufer an. [%cal Ge4g5] [%hint Frag den Läufer mit dem Springer.] }
+5. Bf4 { Jeder Fünfte zieht so, doch der Läufer steht im Weg. [%cal Rf4c7] }
+5... e5 { Du greifst zwei Figuren in der Mitte an. [%cal Ge5f4,Ge5d4] [%hint Stoß in der Mitte vor, der Springer schaut auf f2.] }
+( 5... e6?! { Spielbar, doch dein Vorteil ist weg. Stoß sofort mit ...e5 vor. [%cal Rf4c7] } )
+6. Nxe5 { Weiß nimmt mit dem Springer. [%cal Re5f7] }
+6... Bb4+ { Das Schach bringt Weiß in Not. [%cal Gb4e1,Gd8d4] [%hint Gib Schach mit dem Läufer.] }
+7. Nc3 { Weiß stellt den Springer dazwischen. [%cal Rc3e4] }
+7... Nxc3 { Du nimmst den gefesselten Springer. [%cal Gc3d1] [%hint Nimm auf c3.] }
+8. bxc3 { Weiß nimmt zurück. [%cal Rc3b4] }
+8... Bxc3+ { Der Läufer greift König und Turm an. [%cal Gc3e1,Gc3a1] [%hint Nimm mit Schach auf c3.] }
+9. Bd2 { Weiß blockt das Schach. [%cal Rd2c3] }
+9... Bxd4 { Turm a1 und Springer e5 hängen zugleich. [%cal Gd4a1,Gd4e5] [%hint Nimm in der Mitte und greif zwei Figuren an.] }
+*

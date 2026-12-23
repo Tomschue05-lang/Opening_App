@@ -1,0 +1,20 @@
+[Event "Queen's Gambit Accepted: 3.Sc3 e5 4.d5 Sf6 5.Lg5 a6 6.a4 h6"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. Nc3 { Weiß bereitet e4 vor. [%cal Re2e4] }
+3... e5 { Du kommst dem Zentrum zuvor. [%cal Ge5d4] [%hint Greif d4 mit dem e-Bauern an.] }
+4. d5 { Weiß zieht vorbei. [%cal Rd5d6] }
+4... Nf6 { Du greifst d5 an und verhinderst e4. [%cal Gf6d5] [%hint Entwickle mit Angriff auf d5.] }
+( 4... Bb4? { 5.Da4+ gewinnt den Läufer. Entwickle zuerst den Springer. [%cal Rd1a4] } )
+5. Bg5 { Weiß will den Springer tauschen. [%cal Rg5f6] }
+5... a6 { Du bereitest ...b5 vor. [%cal Gb7b5] [%hint Bereite den Vorstoß am Damenflügel vor.] }
+( 5... Bb4? { 6.Da4+ gewinnt den Läufer. Bereite ...b5 vor. [%cal Rd1a4] } )
+6. a4 { Weiß verhindert ...b5. [%cal Ra4b5] }
+6... h6 { Du fragst den Läufer. [%cal Gh6g5] [%hint Frag den Läufer.] }
+7. Bxf6 { Weiß tauscht. [%cal Rf6d8] }
+7... Qxf6 { Du hast das Läuferpaar und deckst e5. [%cal Gf6e5] [%hint Nimm mit der Dame zurück.] }
+*
