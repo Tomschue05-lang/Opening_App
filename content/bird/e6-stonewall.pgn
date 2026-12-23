@@ -1,11 +1,4 @@
 [Event "Bird: 1...e6 2.Sf3 d5"]
 [Result "*"]
 
-1. f4 { [%hint Der f-Bauer greift ins Zentrum ein.] } 1... e6
-2. Nf3 { [%cal Gf3e5] [%hint Entwickle den Königsspringer aktiv.] } 2... d5
-3. e3 { [%hint Stütze das Zentrum solide.] } 3... Nf6
-4. Be2 { [%hint Entwickle den Läufer aktiv.] } 4... Be7
-5. O-O { [%hint Bring den König in Sicherheit.] } 5... O-O
-6. b3 { [%cal Gc1b2] [%hint Mach den Läufer für die lange Diagonale frei.] } 6... b6
-7. Bb2 { Der Läufer wirkt auf e5 und die lange Diagonale. [%cal Gb2f6] [%hint Der Läufer nimmt die lange Diagonale.] } 7... Bb7
-8. Ne5 { Der Springer sitzt fest auf e5, gestützt von f4. [%cal Gf3e5] [%hint Der Springer setzt einen Bauern unter Druck.] } *
+1. f4 { Schwarz greift d4 an. Droht: ...Sc6 und ...d5. [%hint Der f-Bauer greift ins Zentrum ein.] } 1... e6 { Schwarz hält d5 bereit. Droht: ...c5 oder ...d5. } 2. Nf3 { Du entwickelst und nimmst e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer aktiv.] } 2... d5 { Schwarz besetzt das Zentrum. Droht: ...Sh6-f5. } 3. e3 { Du stützt d4. [%hint Stütze das Zentrum solide.] } 3... Nf6 { Schwarz entwickelt. Droht: ...Ld6 oder ...Se4. } 4. Be2 { Du machst den Weg zur Rochade frei. [%hint Entwickle den Läufer aktiv.] } 4... Be7 { Schwarz will rochieren. } 5. O-O { Du bist in Sicherheit. [%hint Bring den König in Sicherheit.] } 5... O-O { Schwarz ist in Sicherheit. Plan: ...c5 und ...Se4. } 6. b3 { Du fianchettierst den Damenläufer. [%cal Gc1b2] [%hint Mach den Läufer für die lange Diagonale frei.] } 6... b6 { Schwarz fianchettiert ebenfalls. } 7. Bb2 { Der Läufer wirkt auf e5 und die lange Diagonale. [%cal Gb2f6] [%hint Der Läufer nimmt die lange Diagonale.] } 7... Bb7 { Der Läufer schaut auf e4. Droht: ...Se4. } 8. Ne5 { Der Springer sitzt fest auf e5, gestützt von f4. [%cal Gf3e5] [%hint Der Springer setzt einen Bauern unter Druck.] } *

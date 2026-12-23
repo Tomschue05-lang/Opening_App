@@ -1,18 +1,4 @@
 [Event "Bird's Opening: 1...c6 2.Sf3 d5 3.e3 Lg4"]
 [Result "*"]
 
-1. f4 { Der Bauer kontrolliert e5 und baut die Stonewall-Struktur auf. [%cal Gf4e5] [%hint Der f-Bauer greift ins Zentrum ein.] }
-1... c6 { Schwarz baut sich für ...d5 auf. [%cal Rc6d5] }
-2. Nf3 { Ruhig entwickeln und e5 im Auge behalten. [%cal Gf3e5] [%hint Zieh eine Figur ins Spiel.] }
-2... d5
-3. e3 { Der Bauer deckt d4 und befreit den Läufer. [%cal Ge3d4] [%hint Öffne den Weg für den Lf1.] }
-3... Bg4
-4. Be2 { Du deckst den Sf3 und lösest die Fesselung. [%cal Ge2f3] [%hint Entschärfe den Druck des Lg4.] }
-( 4. b3 )
-4... e6
-5. O-O { Kurz rochieren, bevor du im Zentrum vorgehst. [%hint Bring den König weg.] }
-5... Nf6
-6. Nc3 { Der Springer drückt gegen d5 und hilft bei e4. [%cal Gc3d5,Gc3e4] [%hint Entwickle den Damenspringer aktiv.] }
-6... Nbd7
-7. d3 { Du bereitest e4 vor und stützt das Zentrum. [%cal Ge3e4] [%hint Unterstütz den nächsten Zentrumsvorstoß.] }
-*
+1. f4 { Der Bauer kontrolliert e5 und baut die Stonewall-Struktur auf. [%cal Gf4e5] [%hint Der f-Bauer greift ins Zentrum ein.] } 1... c6 { Schwarz baut sich für ...d5 auf. [%cal Rc6d5] } 2. Nf3 { Ruhig entwickeln und e5 im Auge behalten. [%cal Gf3e5] [%hint Zieh eine Figur ins Spiel.] } 2... d5 { Schwarz spielt eine Stonewall-nahe Struktur. Droht: ...d5 und ...Lg4. } 3. e3 { Der Bauer deckt d4 und befreit den Läufer. [%cal Ge3d4] [%hint Öffne den Weg für den Lf1.] } 3... Bg4 { Der Läufer fesselt den Sf3, deinen e5-Wächter. Droht: ...Lxf3. } 4. Be2 { Du deckst den Sf3 und lösest die Fesselung. [%cal Ge2f3] [%hint Entschärfe den Druck des Lg4.] } ( 4. b3 ) 4... e6 { Du löst die Fesselung. } 5. O-O { Kurz rochieren, bevor du im Zentrum vorgehst. [%hint Bring den König weg.] } 5... Nf6 { Du entwickelst den Königsläufer schnell zur Rochade. } 6. Nc3 { Der Springer drückt gegen d5 und hilft bei e4. [%cal Gc3d5,Gc3e4] [%hint Entwickle den Damenspringer aktiv.] } 6... Nbd7 { Schwarz ist fertig. Droht: ...Se4. } 7. d3 { Du bereitest e4 vor und stützt das Zentrum. [%cal Ge3e4] [%hint Unterstütz den nächsten Zentrumsvorstoß.] } *

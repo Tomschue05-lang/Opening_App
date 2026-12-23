@@ -35,3 +35,11 @@ text: Bird-Aufbau: f4 und Sf3 kontrollieren e5.
 ## Risiken
 - Im From-Gambit wird Schwarz mit ...g5 und ...g4 gefährlich, wenn du die Linie nicht kennst.
 - Ohne Kontrolle über e4 gerät dein Zentrum in Not.
+
+## Fallen und Strafen
+- **4.Sc3?? im From-Gambit**: 4...Dh4+ 5.g3 Dxg3+ 6.hxg3 Lxg3 ist matt. Spiel **4.Sf3**.
+- **Damentausch mit 7...Dxd1+**: Du verlierst nur die Rochade, das Läuferpaar gleicht das aus.
+- **Vor 1...e5 nicht erschrecken**: Wer 2.fxe5 d6 3.exd6 Lxd6 4.Sf3 kennt, steht gut.
+
+## Praxis statt Engine
+Die Engine mag 1.f4 etwas weniger als 1.d4 (rund 0,0 bis -0,3). Für 500–1800 Elo ist der Plan wichtiger: Sf3, e3, Lb2 oder Le2, dann Se5 und Angriff.
