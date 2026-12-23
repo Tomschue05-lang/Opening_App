@@ -45,6 +45,9 @@ text: Marshall-Angriff: Schwarz opfert einen Bauern für Angriff.
 - Dein Lb3 kann nach ...Sa5 oder ...c4 gefangen werden, halte ihm c2 frei.
 - Der Marshall-Angriff (...d5) kostet dich ohne Wissen schnell den König.
 
+## Praxis statt Engine
+Stockfish gibt dir rund +0,3, ein kleiner, aber dauerhafter Druck. Unter 1800 Elo brauchst du keine 20 Züge Theorie: c3, d4 und der Weg des Springers nach g3 genügen.
+
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
 
