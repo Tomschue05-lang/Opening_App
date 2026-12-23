@@ -6,7 +6,7 @@
 2. exd5 { Weiß nimmt den Bauern. }
 2... Qxd5 { Schwarz schlägt den Bauern auf d5 und gewinnt Material. [%hint Nimm mit der Dame zurück.] }
 3. Nc3 { Weiß entwickelt den Springer nach c3 und greift die Dame d5 an. Droht: Sxd5. }
-3... Qd6 { Die Dame steht zentral und deckt d6. [%hint Aktiviere die Dame, ohne sie zu gefährden.] }
+3... Qd6 { Die Dame weicht dem Springer aus und behält d4 im Blick. [%hint Aktiviere die Dame, ohne sie zu gefährden.] }
 4. d4 { Weiß nimmt die Mitte. }
 4... Nf6 { Du entwickelst und kontrollierst d5. [%cal Gf6d5] [%hint Bring den Königsspringer ins Spiel.] }
 5. Nf3 { Weiß entwickelt. }
@@ -24,7 +24,7 @@
 11. Bxf3 { Weiß nimmt zurück und greift Lg4 und Dame an. Droht: Lxd6. [%cal Rf4d6] }
 11... Bxf3 { Du tauschst. Droht: Lxd1. [%cal Gf3d1] [%hint Nimm mit dem Läufer zurück.] }
 12. Qxf3 { Weiß nimmt zurück. Droht: Lxd6. [%cal Rf4d6] }
-12... e5 { Dein Bauer greift d5 an. [%hint Vertreib den Läufer mit einem Bauern.] }
+12... e5 { Du schützt deine Dame vor dem Lf4 und greifst ihn an. Droht: exf4. [%cal Ge5f4] [%hint Vertreib den Läufer mit einem Bauern.] }
 13. dxe6 { Weiß nimmt im Vorbeigehen. Droht: Lxd6. [%cal Rf4d6] }
 13... Qxe6 { Dame zurück ins Zentrum. [%hint Nimm mit der Dame zurück.] }
 *

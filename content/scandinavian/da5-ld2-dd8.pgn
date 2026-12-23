@@ -9,7 +9,7 @@
 3... Qa5 { Die Dame steht aktiv. [%hint Aktiviere die Dame mit Druck auf den Springer.] }
 4. d4 { Weiß nimmt die Mitte. }
 4... Nf6 { Entwickle mit Druck aufs Zentrum. [%cal Gf6d5] [%hint Bring den Königsspringer ins Spiel.] }
-5. Bd2 { Weiß droht Sd5 oder Se4 gegen deine Dame. [%cal Rc3d5,Rc3e4] }
+5. Bd2 { Weiß stellt den Läufer gegen deine Dame. Zieht der Sc3 weg, ist sie angegriffen. Droht: Se4. [%cal Rc3e4] }
 5... c6 { Die Dame kann nun nach c7 ausweichen. [%cal Ga5c7] [%hint Gib der Dame ein Rückzugsfeld.] }
 ( 5... Nc6? { Lb5 fesselt den Sc6, und d5 setzt ihn unter Druck. } )
 ( 5... Bg4 )
@@ -18,6 +18,6 @@
 7. Be2 { Weiß löst die Fesselung. }
 7... e6 { Mit dem Läufer draußen ist der Aufbau jetzt sicher. [%csl Ye6] [%hint Sichere das Feld d5.] }
 ( 7... Nbd7 )
-8. O-O { Weiß ist sicher. Droht: Sd5 mit Abzug gegen deine Dame. [%cal Rc3d5] }
+8. O-O { Weiß ist sicher und will den Sc3 mit Abzug gegen deine Dame ziehen. Droht: Se4. [%cal Rc3e4] }
 8... Qd8 { Die Dame zieht zurück und drückt auf d4. [%cal Gd8d4] [%hint Nutze die freie Linie vor deiner Dame.] }
 *
