@@ -1,0 +1,26 @@
+[Event "King's Indian Attack: Gegen Caro-Kann: ...d5 und ...e5"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. Der Aufbau klappt auch nach 1.e4. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... c6 { Schwarz spielt Caro-Kann und plant ...d5. [%cal Rd7d5] }
+2. d3 { Du deckst e4 im Voraus und ersparst dir die Caro-Kann-Theorie. [%cal Gd3e4] [%hint Decke e4, bevor ...d5 kommt.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. Nd2 { Der Springer deckt e4 und verhindert den Damentausch auf d1. [%cal Gd2e4] [%hint Decke e4 mit dem Damenspringer.] }
+3... e5 { Schwarz nimmt die ganze Mitte. [%cal Re5d4] }
+4. Ngf3 { Du greifst e5 an. [%cal Gf3e5] [%hint Entwickle mit Angriff auf einen Bauern.] }
+4... Bd6 { Der Läufer deckt e5. [%cal Rd6e5] }
+( 4... d4? { 5.Sxe5 nimmt den Bauern, den niemand deckt. [%cal Gf3e5] } )
+5. g3 { Du machst dem Läufer das Feld g2 frei. [%cal Gf1g2] [%hint Bereite das Fianchetto vor.] }
+5... Nf6 { Schwarz greift e4 noch einmal an. [%cal Rf6e4] }
+6. Bg2 { Der Läufer deckt e4. [%cal Gg2e4] [%hint Der Läufer kommt auf die lange Diagonale.] }
+6... O-O { Schwarz bringt den König in Sicherheit. }
+7. O-O { Dein König ist sicher. [%hint Bring den König in Sicherheit.] }
+7... Re8 { Schwarz stützt e5. [%cal Re8e5] }
+8. Re1 { Dein Turm steht dem Te8 gegenüber und deckt e4. [%cal Ge1e4] [%hint Decke e4 mit dem Turm.] }
+8... Nbd7 { Schwarz deckt e5 noch einmal. [%cal Rd7e5] }
+9. b3 { Auch der zweite Läufer bekommt eine Diagonale: Er zielt auf e5. [%cal Gc1b2] [%hint Entwickle den Damenläufer über die Seite.] }
+9... d4 { Schwarz schließt die Diagonale. [%cal Rd4c3] }
+10. Nc4 { Das Feld c4 ist frei: Dein Springer greift den Ld6 an. [%cal Gc4d6] [%hint Der Springer d2 sucht ein aktives Feld.] }
+10... Bc7 { Der Läufer weicht aus und deckt e5. [%cal Rc7e5] }
+11. a4 { Du sicherst dem Sc4 seinen Platz gegen ...b5. [%cal Ga4b5] [%hint Halte den b-Bauern auf.] }
+*

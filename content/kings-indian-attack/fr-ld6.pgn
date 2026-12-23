@@ -1,0 +1,30 @@
+[Event "King's Indian Attack: Falle: die Gabel nach ...Ld6"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. Der Aufbau klappt auch nach 1.e4. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e6 { Schwarz spielt Französisch und plant ...d5. [%cal Rd7d5] }
+2. d3 { Du deckst e4 im Voraus und ersparst dir die Französisch-Theorie. [%cal Gd3e4] [%hint Decke e4, bevor ...d5 kommt.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. Nd2 { Der Springer deckt e4 und verhindert den Damentausch auf d1. [%cal Gd2e4] [%hint Decke e4 mit dem Damenspringer.] }
+( 3. exd5?! { 3...exd5 befreit den Lc8, und dein Aufbau verliert seinen Hebel. Halte die Spannung mit 3.Sd2. [%cal Re6d5] } )
+3... Nf6 { Schwarz greift e4 noch einmal an. [%cal Rf6e4] }
+4. Ngf3 { Du entwickelst und bereitest e5 vor. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+4... c5 { Schwarz nimmt Raum am Damenflügel. [%cal Rc5d4] }
+5. g3 { Du machst dem Läufer das Feld g2 frei. [%cal Gf1g2] [%hint Bereite das Fianchetto vor.] }
+5... Nc6 { Schwarz bewacht e5 und d4. [%cal Rc6e5] }
+( 5... Bd6? { 6.e5! gabelt Läufer und Springer und gewinnt eine Figur. [%cal Ge4e5] } )
+6. Bg2 { Der Läufer deckt e4 und schützt später deinen König. [%cal Gg2e4] [%hint Der Läufer kommt auf die lange Diagonale.] }
+6... Bd6 { Der Läufer steht hier aktiv, aber in Reichweite von e5. [%cal Rd6g3] }
+7. O-O { Dein König ist sicher, der Turm kommt gleich nach e1. [%cal Gf1e1] [%hint Bring den König in Sicherheit.] }
+7... O-O { Schwarz rochiert, noch deckt der Sc6 das Feld e5. [%cal Rc6e5] }
+8. Re1 { Jetzt droht e5 mit Gabel, denn der Turm schlägt auf e5 zurück. [%cal Ge4e5] [%hint Stell den Turm hinter den e-Bauern.] }
+8... Re8 { Schwarz übersieht die Drohung. Richtig war ...Lc7 oder ...dxe4. [%cal Rf8e8] }
+( 8... d4? { 9.e5 Sxe5 10.Sxe5 Lxe5 11.Txe5 gewinnt eine Figur für einen Bauern. [%cal Ge4e5] } )
+9. e5 { Die Gabel: Ein Bauer greift Läufer und Springer zugleich an. [%cal Ge5d6,Ge5f6] [%hint Ein Bauer kann zwei Figuren zugleich angreifen.] }
+( 9. exd5? { 9...exd5, und die Gabel ist verschenkt. Mit 9.e5 gewinnst du eine Figur. [%cal Re6d5] } )
+9... Bc7 { Schwarz rettet den Läufer und verliert den Springer. [%cal Rc7e5] }
+10. exf6 { Du gewinnst den Springer. [%cal Ge5f6] [%hint Hol die Figur ab.] }
+10... Qxf6 { Die Dame nimmt zurück und schaut nach b2. [%cal Rf6b2] }
+11. c4 { Du greifst d5 an. Der Bauer b2 bleibt stehen und schützt den Ta1. [%cal Gc4d5] [%hint Greif die Mitte an, ohne den b-Bauern zu ziehen.] }
+( 11. b3? { 11...Dxa1 nimmt den Turm: Der Zug b3 hat die lange Diagonale geöffnet. [%cal Rf6a1] } )
+*

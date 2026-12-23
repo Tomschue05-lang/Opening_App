@@ -1,0 +1,26 @@
+[Event "King's Indian Attack: Falle: ...Ld6 schon im 5. Zug"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. Der Aufbau klappt auch nach 1.e4. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e6 { Schwarz spielt Französisch und plant ...d5. [%cal Rd7d5] }
+2. d3 { Du deckst e4 im Voraus und ersparst dir die Französisch-Theorie. [%cal Gd3e4] [%hint Decke e4, bevor ...d5 kommt.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. Nd2 { Der Springer deckt e4 und verhindert den Damentausch auf d1. [%cal Gd2e4] [%hint Decke e4 mit dem Damenspringer.] }
+( 3. exd5?! { 3...exd5 befreit den Lc8, und dein Aufbau verliert seinen Hebel. Halte die Spannung mit 3.Sd2. [%cal Re6d5] } )
+3... Nf6 { Schwarz greift e4 noch einmal an. [%cal Rf6e4] }
+4. Ngf3 { Du entwickelst und bereitest e5 vor. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+4... c5 { Schwarz nimmt Raum am Damenflügel. [%cal Rc5d4] }
+5. g3 { Du machst dem Läufer das Feld g2 frei. [%cal Gf1g2] [%hint Bereite das Fianchetto vor.] }
+5... Bd6 { Ein natürlicher Zug und ein Fehler: Läufer und Springer stehen nebeneinander. [%cal Rd6g3] }
+6. e5 { Die Gabel: Ein Bauer greift Läufer und Springer zugleich an. [%cal Ge5d6,Ge5f6] [%hint Ein Bauer kann zwei Figuren zugleich angreifen.] }
+( 6. Bg2? { Du verpasst 6.e5: Der Bauer greift Läufer und Springer zugleich an. [%cal Ge4e5] } )
+6... Be7 { Schwarz rettet den Läufer. Auch 6...Lxe5 7.Sxe5 kostet eine Figur. }
+7. exf6 { Du gewinnst den Springer. [%cal Ge5f6] [%hint Hol die Figur ab.] }
+( 7. Bg2? { 7...Sfd7 rettet den Springer. Nimm ihn mit 7.exf6. [%cal Rf6d7] } )
+7... Bxf6 { Schwarz nimmt mit dem Läufer zurück und schaut nach b2. [%cal Rf6b2] }
+8. Bg2 { Du entwickelst weiter. Mit einer Figur mehr brauchst du keine Eile. [%cal Gg2d5] [%hint Setz dein Fianchetto fort.] }
+8... Nc6 { Schwarz entwickelt. [%cal Rc6d4] }
+9. O-O { Dein König ist sicher. [%hint Bring den König in Sicherheit.] }
+9... O-O { Schwarz bringt den König in Sicherheit. }
+10. Re1 { Der Turm bremst ...e5, den einzigen Plan von Schwarz. [%cal Ge1e5] [%hint Stell den Turm auf die halboffene Linie.] }
+*

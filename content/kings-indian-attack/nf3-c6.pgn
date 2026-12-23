@@ -1,0 +1,26 @@
+[Event "King's Indian Attack: Gegen ...c6 und ...Lf5: Läufer jagen"]
+[Result "*"]
+
+1. Nf3 { Du entwickelst und verrätst deinen Aufbau noch nicht. [%cal Gf3e5] [%hint Beginne mit dem Königsspringer.] }
+1... d5 { Schwarz besetzt die Mitte. [%cal Rd5e4] }
+2. g3 { Du machst dem Läufer das Feld g2 frei. [%cal Gf1g2] [%hint Bereite das Fianchetto vor.] }
+2... c6 { Schwarz stellt dem Lg2 eine Mauer entgegen. [%cal Rc6d5] }
+3. Bg2 { Der Läufer steht bereit, sobald sich die Diagonale öffnet. [%cal Gg2d5] [%hint Der Läufer kommt auf die lange Diagonale.] }
+3... Nf6 { Schwarz entwickelt und kontrolliert e4. [%cal Rf6e4] }
+4. O-O { Dein König ist sicher. [%hint Bring den König in Sicherheit.] }
+4... Bf5 { Der Läufer kommt heraus, bevor ...e6 ihn einsperrt. [%cal Rf5d3] }
+5. d3 { Der Bauer begrenzt den Lf5 und bereitet e4 vor. [%cal Gd3e4] [%hint Ein kleiner Bauernzug bereitet e4 vor.] }
+5... e6 { Schwarz festigt die Mitte. [%cal Rf8e7] }
+6. Nbd2 { Der Springer unterstützt e4. [%cal Gd2e4] [%hint Entwickle den Damenspringer hinter den d-Bauern.] }
+6... Be7 { Schwarz bereitet die Rochade vor. }
+7. Qe1 { Ein typischer Trick: Die Dame stützt e4, und der Turm bleibt für f4 auf f1. [%cal Ge1e4] [%hint Stütze e4 mit der Dame von hinten.] }
+7... O-O { Schwarz bringt den König in Sicherheit. }
+8. e4 { Der Hebel kommt mit Angriff auf den Läufer. [%cal Ge4f5] [%hint Der Königsbauer stößt vor.] }
+8... Bg6 { Der Läufer weicht aus und drückt auf e4. [%cal Rg6e4] }
+9. Nh4 { Du willst den Lg6 tauschen, dann gehört dir das Läuferpaar. [%cal Gh4g6] [%hint Jage den Läufer mit dem Springer.] }
+( 9. e5? { 9...Sfd7 rettet den Springer, und der Lg6 drückt auf d3. Tausch ihn zuerst mit 9.Sh4. [%cal Rg6d3] } )
+9... Nbd7 { Schwarz entwickelt weiter. }
+10. Nxg6 { Du tauschst den besten Läufer von Schwarz. [%cal Gh4g6] [%hint Nimm den Läufer.] }
+10... hxg6 { Schwarz nimmt zurück. [%cal Rh7g6] }
+11. e5 { Jetzt stört kein Läufer mehr: Du vertreibst den Sf6. [%cal Ge5f6] [%hint Greif den Springer mit dem Bauern an.] }
+*

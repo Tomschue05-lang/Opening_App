@@ -1,0 +1,28 @@
+[Event "King's Indian Attack: Gegen ...Sc6 und ...e5: Königsindisch mit Mehrtempo"]
+[Result "*"]
+
+1. Nf3 { Du entwickelst und verrätst deinen Aufbau noch nicht. [%cal Gf3e5] [%hint Beginne mit dem Königsspringer.] }
+1... d5 { Schwarz besetzt die Mitte. [%cal Rd5e4] }
+2. g3 { Du machst dem Läufer das Feld g2 frei. [%cal Gf1g2] [%hint Bereite das Fianchetto vor.] }
+2... Nf6 { Schwarz entwickelt und kontrolliert e4. [%cal Rf6e4] }
+3. Bg2 { Der Läufer zielt über die lange Diagonale auf d5. [%cal Gg2d5] [%hint Der Läufer kommt auf die lange Diagonale.] }
+3... Nc6 { Schwarz bereitet ...e5 vor. [%cal Rc6e5] }
+4. O-O { Lass Schwarz die Mitte bauen, dein König ist zuerst sicher. [%hint Bring den König in Sicherheit.] }
+4... e5 { Schwarz nimmt die ganze Mitte. [%cal Re5e4] }
+5. d3 { Du stoppst ...e4. Jetzt spielst du Königsindisch mit einem Tempo mehr. [%cal Gd3e4] [%hint Halte den e-Bauern auf.] }
+5... Be7 { Schwarz entwickelt ruhig. }
+6. Nbd2 { Der Springer unterstützt e4. [%cal Gd2e4] [%hint Entwickle den Damenspringer hinter den d-Bauern.] }
+6... O-O { Schwarz bringt den König in Sicherheit. }
+7. e4 { Du greifst d5 an, dahinter wartet der Lg2. [%cal Ge4d5] [%hint Greif die Mitte mit dem e-Bauern an.] }
+( 7. Re1? { 7...e4! vertreibt deinen Sf3 und nimmt dir den Hebel. Spiel sofort 7.e4. [%cal Re5e4] } )
+7... dxe4 { Schwarz löst die Spannung. [%cal Rd5e4] }
+8. dxe4 { Du nimmst zurück und hältst d5 und f5 unter Kontrolle. [%cal Gd2c4] [%hint Nimm mit dem Bauern zurück.] }
+8... Be6 { Schwarz entwickelt und schaut nach a2. [%cal Re6a2] }
+( 8... Nd4? { 9.Sxe5 nimmt den Bauern, den jetzt niemand mehr deckt. [%cal Gf3e5] } )
+9. c3 { Der Bauer nimmt dem Sc6 das Feld d4. [%cal Gc3d4] [%hint Nimm dem Springer c6 ein Feld.] }
+9... a5 { Schwarz nimmt Raum am Damenflügel. [%cal Ra5a4] }
+10. Qe2 { Die Dame verlässt die d-Linie und macht d1 für den Turm frei. [%cal Gf1d1] [%hint Räume die d-Linie für den Turm.] }
+( 10. b3? { 10...Dd3 dringt ein und greift c3 an. Bewache d3 mit 10.De2. [%cal Rd8d3] } )
+10... a4 { Schwarz verhindert b3. [%cal Ra4a3] }
+11. Nc4 { Der Springer greift e5 an und macht dem Lc1 Platz. [%cal Gc4e5] [%hint Der Springer d2 sucht ein aktives Feld.] }
+*

@@ -1,0 +1,27 @@
+[Event "King's Indian Attack: Gegen ...Lg4 und ...c6"]
+[Result "*"]
+
+1. Nf3 { Du entwickelst und verrätst deinen Aufbau noch nicht. [%cal Gf3e5] [%hint Beginne mit dem Königsspringer.] }
+1... d5 { Schwarz besetzt die Mitte. [%cal Rd5e4] }
+2. g3 { Du machst dem Läufer das Feld g2 frei. [%cal Gf1g2] [%hint Bereite das Fianchetto vor.] }
+2... Bg4 { Schwarz fragt sofort nach dem Sf3. [%cal Rg4f3] }
+3. Bg2 { Der Läufer deckt den Sf3 und zielt auf d5. [%cal Gg2d5] [%hint Der Läufer kommt auf die lange Diagonale.] }
+3... Nd7 { Schwarz plant ...e5. [%cal Re7e5] }
+4. O-O { Dein König ist sicher. [%hint Bring den König in Sicherheit.] }
+4... c6 { Schwarz stützt d5 gegen den Lg2. [%cal Rc6d5] }
+5. d3 { Der Bauer bereitet e4 vor. [%cal Gd3e4] [%hint Ein kleiner Bauernzug bereitet e4 vor.] }
+5... Ngf6 { Schwarz entwickelt. [%cal Rf6e4] }
+6. Nbd2 { Der Springer unterstützt e4 und deckt den Sf3. [%cal Gd2e4] [%hint Entwickle den Damenspringer hinter den d-Bauern.] }
+6... e5 { Schwarz nimmt die Mitte. [%cal Re5e4] }
+7. e4 { Du greifst d5 an, bevor Schwarz rochiert. [%cal Ge4d5] [%hint Der Königsbauer stößt vor.] }
+7... dxe4 { Schwarz tauscht. [%cal Rd5e4] }
+8. dxe4 { Du nimmst zurück und bekommst die Felder c4 und f5. [%cal Gd2c4] [%hint Nimm mit dem Bauern zurück.] }
+8... Bc5 { Der Läufer zielt auf f2. [%cal Rc5f2] }
+9. h3 { Du fragst den Läufer: tauschen oder weichen. [%cal Gh3g4] [%hint Frag den Läufer g4.] }
+9... Bh5 { Schwarz hält die Fesselung. [%cal Rh5f3] }
+10. Qe1 { Die Dame verlässt die Fesselung, dein Sf3 ist frei. [%cal Gf3h4] [%hint Geh mit der Dame aus der Fesselung.] }
+10... O-O { Schwarz bringt den König in Sicherheit. }
+11. a4 { Du nimmst Raum und verhinderst ...b5. [%cal Ga4b5] [%hint Halte den b-Bauern auf.] }
+11... a5 { Schwarz stoppt deinen a-Bauern. }
+12. Nc4 { Der Springer greift e5 und a5 zugleich an. [%cal Gc4e5,Gc4a5] [%hint Der Springer d2 sucht ein aktives Feld.] }
+*

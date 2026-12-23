@@ -1,0 +1,217 @@
+name = "King's Indian Attack"
+side = "white"
+description = "Ein Aufbau gegen fast alles: Sf3, g3, Lg2, 0-0, d3, Sbd2, dann e4 und e5."
+position = "1.Nf3 d5 2.g3"   # Platz im Repertoire-Baum: gemeinsam ist allen Linien kein Zug, weil auch 1.e4 dazugehört
+stats_from = "1.Nf3 d5 2.g3"
+
+[[groups]]
+id = "sf3"
+name = "Mit 1.Sf3"
+description = "Der volle Aufbau gegen 1...d5"
+
+[[groups]]
+id = "franz"
+name = "Gegen Französisch"
+description = "1.e4 e6 2.d3: Königsangriff und drei Fallen"
+
+[[groups]]
+id = "siz"
+name = "Gegen Sizilianisch mit ...e6"
+description = "1.e4 c5 2.Sf3 e6 3.d3"
+
+[[groups]]
+id = "caro"
+name = "Gegen Caro-Kann"
+description = "1.e4 c6 2.d3"
+
+[[variations]]
+id = "nf3-e6"
+file = "nf3-e6.pgn"
+group = "sf3"
+title = "Gegen ...e6: Angriff am Königsflügel"
+intro = "Das Muster des Aufbaus: e5, dann wandert alles zum Königsflügel."
+[variations.summary]
+why = "Der Bauer e5 nimmt Schwarz den Sf6, den besten Verteidiger."
+my_ideas = ["S1h2 und Sg4 zielen auf den König [%cal Gf1h2]", "h5 und h6 schwächen das Feld g7 [%cal Gh4h5]"]
+opponent_ideas = ["...b4 und ...a4 rollen am Damenflügel [%cal Rb5b4,Ra5a4]"]
+continuation = "13...b4 14.Se3 a4 15.Sg4: Wettrennen auf zwei Flügeln, etwa ausgeglichen."
+
+[[variations]]
+id = "nf3-e5"
+file = "nf3-e5.pgn"
+group = "sf3"
+title = "Gegen ...Sc6 und ...e5: Königsindisch mit Mehrtempo"
+intro = "Schwarz nimmt die ganze Mitte, du greifst sie mit e4 an."
+[variations.summary]
+why = "Nach e4 und dxe4 bekommt dein Springer das starke Feld c4."
+my_ideas = ["Td1 besetzt die offene d-Linie [%cal Gf1d1]", "Sg5 greift den Le6 an [%cal Gf3g5]"]
+opponent_ideas = ["...Lxc4 tauscht deinen aktiven Springer [%cal Re6c4]"]
+continuation = "11...Sd7 12.Td1 Dc8 13.Sg5: etwa ausgeglichen, leicht zu spielen."
+
+[[variations]]
+id = "nf3-c5"
+file = "nf3-c5.pgn"
+group = "sf3"
+title = "Gegen ...c5 und ...e5: Kampf um d5"
+intro = "Früher Damentausch: Du spielst gegen das Loch auf d5."
+[variations.summary]
+why = "Die Bauern c5 und e5 können das Feld d5 nicht mehr decken."
+my_ideas = ["Se3 bringt den Springer Richtung d5 [%cal Gc4e3]", "Te1 deckt vorher den Bauern e4 [%cal Gd1e1]"]
+opponent_ideas = ["...Td8 besetzt die d-Linie [%cal Rf8d8]"]
+continuation = "11...Tfd8 12.Te1 Sd7 13.Se3: Du spielst auf d5 und stehst etwas besser."
+
+[[variations]]
+id = "nf3-c6"
+file = "nf3-c6.pgn"
+group = "sf3"
+title = "Gegen ...c6 und ...Lf5: Läufer jagen"
+intro = "De1 stützt e4, danach jagst du den Läufer."
+[variations.summary]
+why = "Ohne den Lg6 fehlt Schwarz der Schutz auf den hellen Feldern."
+my_ideas = ["f4 stützt e5 und nimmt Raum [%cal Gf2f4]", "Sf3 bringt den Springer zum Königsflügel [%cal Gd2f3]"]
+opponent_ideas = ["...c5 sucht Gegenspiel am Damenflügel [%cal Rc6c5]"]
+continuation = "11...Sh7 12.f4 a5 13.h4: Du hast Läuferpaar und Raum."
+
+[[variations]]
+id = "nf3-lg4"
+file = "nf3-lg4.pgn"
+group = "sf3"
+title = "Gegen ...Lg4 und ...c6"
+intro = "Schwarz fesselt den Sf3, du löst dich mit h3 und De1."
+[variations.summary]
+why = "Die Dame verlässt die Fesselung, dein Springer c4 greift zwei Bauern an."
+my_ideas = ["Sh4 will nach f5 [%cal Gf3h4]", "Ld2 greift a5 noch einmal an [%cal Gc1d2]"]
+opponent_ideas = ["...b5 will deinen Sc4 vertreiben [%cal Rb7b5]"]
+continuation = "12...Te8 13.Sh4 b6: Du stehst etwas aktiver."
+
+[[variations]]
+id = "nf3-lxf3"
+file = "nf3-lxf3.pgn"
+group = "sf3"
+title = "Gegen ...Lxf3: das Läuferpaar"
+intro = "Schwarz gibt den Läufer für deinen Springer: Du öffnest das Spiel."
+[variations.summary]
+why = "Zwei Läufer mögen offene Linien, deshalb e4 und f4."
+my_ideas = ["e5 nimmt Raum und vertreibt den Sf6 [%cal Ge4e5]", "g4 und g5 starten den Angriff [%cal Gg3g4]"]
+opponent_ideas = ["...b5 und ...b4 greifen am Damenflügel an [%cal Rb7b5]"]
+continuation = "10...Dc7 11.c3 b5 12.De2: Du hast das Läuferpaar und mehr Raum."
+
+[[variations]]
+id = "nf3-lf5"
+file = "nf3-lf5.pgn"
+group = "sf3"
+title = "Gegen ...Lf5 und ...e6: Sh4!"
+intro = "Der Läufer hat kein Rückzugsfeld, du tauschst ihn."
+[variations.summary]
+why = "Mit dem Läuferpaar greifst du d5 von zwei Seiten an."
+my_ideas = ["Sc3 greift d5 noch einmal an [%cal Gb1c3]", "e5 vertreibt den Sf6 [%cal Ge4e5]"]
+opponent_ideas = ["...dxe4 öffnet die d-Linie [%cal Rd5e4]"]
+continuation = "10...Le7 11.Sc3 dxe4 12.dxe4: Dir gehört das Läuferpaar, du stehst besser."
+
+[[variations]]
+id = "fr-fischer"
+file = "fr-fischer.pgn"
+group = "franz"
+title = "Gegen Französisch: Fischers Angriff"
+intro = "So gewann Bobby Fischer 1967 gegen Mjagmarsuren."
+[variations.summary]
+why = "Du bremst den Damenflügel einmal, danach entscheidet dein Königsangriff."
+my_ideas = ["S1h2 und Sg4 zielen auf den König [%cal Gf1h2]", "h5 und h6 schwächen das Feld g7 [%cal Gh4h5]"]
+opponent_ideas = ["...La6 zielt auf d3 [%cal Rc8a6]", "...bxa3 öffnet die b-Linie [%cal Rb4a3]"]
+continuation = "13...La6 14.S1h2 Lb5 15.Sg4: Angriff gegen Angriff, etwa ausgeglichen."
+
+[[variations]]
+id = "fr-lang"
+file = "fr-lang.pgn"
+group = "franz"
+title = "Gegen Französisch: lange Rochade"
+intro = "Schwarz rochiert lang, also greifst du am Damenflügel an."
+[variations.summary]
+why = "Dein Plan richtet sich nach dem König: Steht er auf c8, kommt b4."
+my_ideas = ["b4 öffnet Linien gegen den König [%cal Gb2b4]", "Se4 schaut nach d6 [%cal Gd2e4]"]
+opponent_ideas = ["...f6 greift deinen Bauern e5 an [%cal Rf7f6]"]
+continuation = "13...Kb8 14.Se4 f6 15.Tb1: Du bereitest b4 vor und stehst besser."
+
+[[variations]]
+id = "fr-ld6"
+file = "fr-ld6.pgn"
+group = "franz"
+title = "Falle: die Gabel nach ...Ld6"
+intro = "Steht dein Turm auf e1, gewinnt e5 eine Figur."
+[variations.summary]
+why = "Läufer d6 und Springer f6 stehen genau vor deinem e-Bauern."
+my_ideas = ["Sb3 greift c5 an [%cal Gd2b3]", "cxd5 öffnet die Mitte für deine Mehrfigur [%cal Gc4d5]"]
+opponent_ideas = ["...e5 baut noch ein Zentrum auf [%cal Re6e5]"]
+continuation = "11...Td8 12.Sb3 h6 13.cxd5: Du hast eine Figur mehr."
+
+[[variations]]
+id = "fr-gabel"
+file = "fr-gabel.pgn"
+group = "franz"
+title = "Falle: ...Ld6 schon im 5. Zug"
+intro = "Ein natürlicher Zug von Schwarz verliert sofort eine Figur."
+[variations.summary]
+why = "Solange kein Springer auf c6 steht, klappt e5 auch ohne Turm auf e1."
+my_ideas = ["c4 greift d5 an [%cal Gc2c4]", "Sb3 greift c5 an [%cal Gd2b3]"]
+opponent_ideas = ["...e5 baut noch ein Zentrum auf [%cal Re6e5]"]
+continuation = "10...e5 11.c4 dxc4 12.Sxc4: Du hast eine Figur mehr."
+
+[[variations]]
+id = "fr-dxe4"
+file = "fr-dxe4.pgn"
+group = "franz"
+title = "Falle: ...dxe4 und der Doppelangriff De4"
+intro = "Tauscht Schwarz auf e4, wechselst du zu Ld3 und De2."
+[variations.summary]
+why = "Der Ld3 und die Dame auf e4 zielen gemeinsam auf h7."
+my_ideas = ["Dxh7 droht Matt [%cal Ge4h7]", "Dxc6 gewinnt den Springer [%cal Ge4c6]"]
+opponent_ideas = ["...g6 deckt h7, aber nicht c6 [%cal Rg7g6]"]
+continuation = "11...g6 12.Dxc6 Tb8 13.Dc3: Du hast eine Figur mehr."
+
+[[variations]]
+id = "si-g6"
+file = "si-g6.pgn"
+group = "siz"
+title = "Gegen Sizilianisch mit ...e6 und ...g6"
+intro = "Beide fianchettieren, du greifst mit h4 und e5 an."
+[variations.summary]
+why = "Der Bauer e5 sperrt den Lg7 aus."
+my_ideas = ["S1h2 und Sg4 zielen auf h6 [%cal Gf1h2]", "Dd2 greift h6 zusammen mit dem Lf4 an [%cal Gd1d2]"]
+opponent_ideas = ["...a4 und ...b4 rollen am Damenflügel [%cal Ra5a4,Rb5b4]"]
+continuation = "12...a4 13.Dc1 Kh7 14.Se3: Du hast Raum am Königsflügel und stehst etwas besser."
+
+[[variations]]
+id = "si-a6"
+file = "si-a6.pgn"
+group = "siz"
+title = "Gegen Sizilianisch mit ...a6 und ...b5"
+intro = "Schwarz trödelt mit der Rochade, also öffnest du mit d4."
+[variations.summary]
+why = "Aus dem ruhigen Aufbau wird ein offenes Spiel, sobald es dir nützt."
+my_ideas = ["axb5 öffnet deinem Turm die a-Linie [%cal Ga4b5]", "Sc3 entwickelt und greift b5 an [%cal Gb1c3]"]
+opponent_ideas = ["...b4 hält den Damenflügel geschlossen [%cal Rb5b4]"]
+continuation = "10...bxa4 11.Txa4 Sd7: Dein Turm steht aktiv, du stehst etwas besser."
+
+[[variations]]
+id = "ck-e5"
+file = "ck-e5.pgn"
+group = "caro"
+title = "Gegen Caro-Kann: ...d5 und ...e5"
+intro = "Schwarz nimmt die Mitte, du holst dir das Feld c4."
+[variations.summary]
+why = "Schließt Schwarz mit ...d4, steht dein Springer auf c4 sicher."
+my_ideas = ["La3 besetzt die offene Diagonale [%cal Gc1a3]", "Sh4 will nach f5 [%cal Gf3h4]"]
+opponent_ideas = ["...b5 will deinen Sc4 vertreiben [%cal Rb7b5]"]
+continuation = "11...a5 12.Ld2 b5 13.Sb2: Schwarz hat mehr Raum, du greifst d4 bald mit c3 an."
+
+[[variations]]
+id = "ck-dxe4"
+file = "ck-dxe4.pgn"
+group = "caro"
+title = "Gegen Caro-Kann: früher Tausch auf e4"
+intro = "Schwarz tauscht auf e4 und f3, du behältst das Läuferpaar."
+[variations.summary]
+why = "Eine feste Mitte und zwei Läufer geben dir ein ruhiges Plus."
+my_ideas = ["Sc4 greift nach d6 und e5 [%cal Gd2c4]", "a4 bremst ...b5 [%cal Ga2a4]"]
+opponent_ideas = ["...Ld6 kämpft um das Feld e5 [%cal Rf8d6]"]
+continuation = "10...Le7 11.Sc4 0-0 12.Lf4: Dir gehört das Läuferpaar, du stehst etwas besser."

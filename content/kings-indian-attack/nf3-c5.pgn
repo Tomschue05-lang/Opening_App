@@ -1,0 +1,27 @@
+[Event "King's Indian Attack: Gegen ...c5 und ...e5: Kampf um d5"]
+[Result "*"]
+
+1. Nf3 { Du entwickelst und verrätst deinen Aufbau noch nicht. [%cal Gf3e5] [%hint Beginne mit dem Königsspringer.] }
+1... d5 { Schwarz besetzt die Mitte. [%cal Rd5e4] }
+2. g3 { Du machst dem Läufer das Feld g2 frei. [%cal Gf1g2] [%hint Bereite das Fianchetto vor.] }
+2... c5 { Schwarz nimmt mit zwei Bauern Raum. [%cal Rc5d4] }
+3. Bg2 { Der Läufer zielt über die lange Diagonale auf d5. [%cal Gg2d5] [%hint Der Läufer kommt auf die lange Diagonale.] }
+3... Nc6 { Schwarz bereitet ...e5 vor. [%cal Rc6e5] }
+4. O-O { Lass Schwarz die Mitte bauen, dein König ist zuerst sicher. [%hint Bring den König in Sicherheit.] }
+4... e5 { Schwarz baut das große Zentrum. [%cal Re5e4] }
+5. d3 { Du stoppst ...e4. Jetzt spielst du Königsindisch mit einem Tempo mehr. [%cal Gd3e4] [%hint Halte den e-Bauern auf.] }
+5... Nf6 { Schwarz entwickelt und kontrolliert e4. [%cal Rf6e4] }
+6. e4 { Du stellst die Mitte sofort zur Rede. [%cal Ge4d5] [%hint Greif d5 mit dem e-Bauern an.] }
+6... dxe4 { Schwarz tauscht. [%cal Rd5e4] }
+7. dxe4 { Du nimmst zurück, das Feld d5 wird dein Ziel. [%cal Gb1c3] [%hint Nimm mit dem Bauern zurück.] }
+7... Qxd1 { Schwarz tauscht die Damen. [%cal Rd8d1] }
+( 7... Nxe4? { 8.Dxd8+ Kxd8 9.Sxe5 holt den Bauern zurück, und der König steht in der Mitte. [%cal Gd1d8] } )
+8. Rxd1 { Dein Turm steht gleich auf der offenen Linie. [%cal Gd1d8] [%hint Nimm mit dem Turm zurück.] }
+8... Bg4 { Schwarz fesselt den Sf3 an den Turm d1. [%cal Rg4d1] }
+9. c3 { Der Bauer nimmt dem Sc6 das Feld d4. [%cal Gc3d4] [%hint Nimm dem Springer c6 ein Feld.] }
+( 9. h3? { 9...Lxf3 10.Lxf3 Sd4 greift f3 und c2 zugleich an. Nimm zuerst mit 9.c3 das Feld d4. [%cal Rc6d4] } )
+9... Be7 { Schwarz bereitet die Rochade vor. }
+10. Nbd2 { Der Springer hebt die Fesselung auf und deckt e4. [%cal Gd2e4] [%hint Entwickle und decke e4.] }
+10... O-O { Schwarz bringt den König in Sicherheit. }
+11. Nc4 { Der Springer greift e5 an und will über e3 nach d5. [%cal Gc4e5,Gc4e3] [%hint Der Springer d2 sucht ein aktives Feld.] }
+*

@@ -1,0 +1,32 @@
+[Event "King's Indian Attack: Gegen ...e6: Angriff am Königsflügel"]
+[Result "*"]
+
+1. Nf3 { Du entwickelst und verrätst deinen Aufbau noch nicht. [%cal Gf3e5] [%hint Beginne mit dem Königsspringer.] }
+1... d5 { Schwarz besetzt die Mitte. [%cal Rd5e4] }
+2. g3 { Du machst dem Läufer das Feld g2 frei. [%cal Gf1g2] [%hint Bereite das Fianchetto vor.] }
+2... Nf6 { Schwarz entwickelt und kontrolliert e4. [%cal Rf6e4] }
+3. Bg2 { Der Läufer zielt über die lange Diagonale auf d5. [%cal Gg2d5] [%hint Der Läufer kommt auf die lange Diagonale.] }
+3... e6 { Schwarz stützt d5 und öffnet dem Lf8 den Weg. [%cal Rf8e7] }
+4. O-O { Dein König ist sicher, bevor die Mitte aufgeht. [%hint Bring den König in Sicherheit.] }
+4... Be7 { Schwarz bereitet die Rochade vor. }
+5. d3 { Der Bauer bereitet e4 vor und lässt den Lc1 heraus. [%cal Gd3e4] [%hint Ein kleiner Bauernzug bereitet e4 vor.] }
+5... O-O { Schwarz bringt den König in Sicherheit. }
+6. Nbd2 { Der Springer unterstützt e4. [%cal Gd2e4] [%hint Entwickle den Damenspringer hinter den d-Bauern.] }
+6... c5 { Schwarz nimmt Raum am Damenflügel. [%cal Rc5d4] }
+7. e4 { Jetzt kommt der Hebel, auf den dein Aufbau wartet. [%cal Ge4d5,Ge4e5] [%hint Der Königsbauer stößt vor.] }
+7... Nc6 { Schwarz bewacht e5 und d4. [%cal Rc6e5] }
+8. Re1 { Der Turm stützt den Vorstoß e5. [%cal Ge1e5] [%hint Stell den Turm hinter den e-Bauern.] }
+8... Qc7 { Schwarz greift e5 schon vorher an. [%cal Rc7e5] }
+9. e5 { Du vertreibst den Sf6, den besten Verteidiger des Königs. [%cal Ge5f6] [%hint Greif den Springer mit dem Bauern an.] }
+9... Nd7 { Der Springer weicht aus und greift e5 an. [%cal Rd7e5] }
+10. Qe2 { Du deckst e5 zum dritten Mal, denn Schwarz greift dreimal an. [%cal Ge2e5] [%hint Decke den Bauern e5 noch einmal.] }
+( 10. c3? { 10...Scxe5 11.Sxe5 Sxe5 gewinnt den Bauern: drei Angreifer, nur zwei Verteidiger. Decke mit 10.De2. [%cal Rc6e5] } )
+( 10. Nf1? { 10...Sdxe5 11.Sxe5 Sxe5 gewinnt den Bauern: drei Angreifer, nur zwei Verteidiger. Decke mit 10.De2. [%cal Rd7e5] } )
+10... b5 { Schwarz startet seinen Angriff am Damenflügel. [%cal Rb5b4] }
+11. h4 { Der Bauer nimmt Raum und hält später den Lg5 oder Sg5. [%cal Gh4h5] [%hint Starte am Königsflügel mit dem Randbauern.] }
+11... a5 { Schwarz schiebt weiter. [%cal Ra5a4] }
+12. Nf1 { Der Springer will über h2 nach g4, außerdem wird der Lc1 frei. [%cal Gf1h2] [%hint Der Damenspringer wandert zum Königsflügel.] }
+12... Ba6 { Der Läufer zielt auf d3 und e2. [%cal Ra6d3] }
+13. Bf4 { Der Läufer stützt e5, damit deine Dame wieder frei ist. [%cal Gf4e5] [%hint Entwickle den letzten Läufer und stütze e5.] }
+( 13. N1h2 { Auch gut: Der Springer geht sofort Richtung g4. [%cal Gh2g4] } )
+*

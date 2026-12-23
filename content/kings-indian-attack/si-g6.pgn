@@ -1,0 +1,28 @@
+[Event "King's Indian Attack: Gegen Sizilianisch mit ...e6 und ...g6"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. Der Aufbau klappt auch nach 1.e4. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... c5 { Schwarz spielt Sizilianisch. [%cal Rc5d4] }
+2. Nf3 { Du entwickelst und hältst dir alles offen. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
+2... e6 { Nach ...e6 ist dein Königsindischer Angriff besonders gut: Der Lc8 ist eingesperrt. [%cal Rd7d5] }
+3. d3 { Du wählst den ruhigen Aufbau statt der offenen Theorie. [%cal Gd3e4] [%hint Ein kleiner Bauernzug deckt e4.] }
+3... Nc6 { Schwarz bewacht e5 und d4. [%cal Rc6e5] }
+4. g3 { Du machst dem Läufer das Feld g2 frei. [%cal Gf1g2] [%hint Bereite das Fianchetto vor.] }
+4... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+5. Nbd2 { Der Springer deckt e4 und verhindert den Damentausch auf d1. [%cal Gd2e4] [%hint Decke e4 mit dem Damenspringer.] }
+5... g6 { Schwarz fianchettiert ebenfalls und zielt auf e5. [%cal Rf8g7] }
+6. Bg2 { Der Läufer deckt e4 und schützt später deinen König. [%cal Gg2e4] [%hint Der Läufer kommt auf die lange Diagonale.] }
+6... Bg7 { Der Läufer kontrolliert e5 und d4. [%cal Rg7e5] }
+7. O-O { Dein König ist sicher. [%hint Bring den König in Sicherheit.] }
+7... Nge7 { Der Springer lässt dem Lg7 die Diagonale frei. [%cal Re7f5] }
+8. Re1 { Der Turm stützt den Vorstoß e5. [%cal Ge1e5] [%hint Stell den Turm hinter den e-Bauern.] }
+8... O-O { Schwarz bringt den König in Sicherheit. }
+9. h4 { Der Bauer greift die Königsstellung an, h5 folgt. [%cal Gh4h5] [%hint Starte am Königsflügel mit dem Randbauern.] }
+9... h6 { Schwarz will h5 mit ...g5 beantworten. [%cal Rg6g5] }
+10. e5 { Du sperrst den Lg7 aus und hältst ...g5 im Blick. [%cal Gh4g5] [%hint Schließe dem Läufer g7 die Diagonale.] }
+10... b5 { Schwarz startet am Damenflügel. [%cal Rb5b4] }
+11. Nf1 { Der Springer will über h2 nach g4, außerdem wird der Lc1 frei. [%cal Gf1h2] [%hint Der Damenspringer wandert zum Königsflügel.] }
+11... a5 { Schwarz schiebt weiter. [%cal Ra5a4] }
+12. Bf4 { Der Läufer stützt e5 und schaut nach h6. [%cal Gf4e5] [%hint Entwickle den letzten Läufer und stütze e5.] }
+( 12. N1h2 { Auch gut: Der Springer geht sofort Richtung g4. [%cal Gh2g4] } )
+*

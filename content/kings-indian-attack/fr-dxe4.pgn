@@ -1,0 +1,33 @@
+[Event "King's Indian Attack: Falle: ...dxe4 und der Doppelangriff De4"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. Der Aufbau klappt auch nach 1.e4. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e6 { Schwarz spielt Französisch und plant ...d5. [%cal Rd7d5] }
+2. d3 { Du deckst e4 im Voraus und ersparst dir die Französisch-Theorie. [%cal Gd3e4] [%hint Decke e4, bevor ...d5 kommt.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. Nd2 { Der Springer deckt e4 und verhindert den Damentausch auf d1. [%cal Gd2e4] [%hint Decke e4 mit dem Damenspringer.] }
+( 3. exd5?! { 3...exd5 befreit den Lc8, und dein Aufbau verliert seinen Hebel. Halte die Spannung mit 3.Sd2. [%cal Re6d5] } )
+3... dxe4 { Schwarz tauscht früh und hofft auf ein ruhiges Spiel. [%cal Rd5e4] }
+4. dxe4 { Du nimmst mit dem Bauern zurück und behältst die Mitte. [%cal Ge4e5] [%hint Nimm mit dem Bauern zurück.] }
+4... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+5. Ngf3 { Du entwickelst und bereitest e5 vor. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+5... Bb4 { Schwarz fesselt den Sd2 und greift damit e4 an. [%cal Rb4d2] }
+6. e5 { Du vertreibst den Sf6, bevor er e4 nimmt. [%cal Ge5f6] [%hint Greif den Springer mit dem Bauern an.] }
+( 6. c3 { Auch gut: Du fragst zuerst den Läufer. [%cal Gc3b4] } )
+6... Nfd7 { Der Springer weicht aus und greift e5 an. [%cal Rd7e5] }
+7. Bd3 { Ohne g3 gehört der Läufer nach d3: Er zielt auf h7. [%cal Gd3h7] [%hint Richte den Läufer auf den Königsflügel.] }
+( 7. c3 { Auch gut: Der Läufer muss sich entscheiden. [%cal Gc3b4] } )
+7... Be7 { Der Läufer geht zurück, um den König zu schützen. }
+8. Qe2 { Die Dame deckt e5 und kann schnell nach e4. [%cal Ge2e5,Ge2e4] [%hint Decke e5 mit der Dame.] }
+( 8. O-O { Auch gut: Zuerst kommt der König in Sicherheit. } )
+8... Nc6 { Schwarz greift e5 an. [%cal Rc6e5] }
+9. O-O { Dein König ist sicher, e5 ist zweimal gedeckt. [%hint Bring den König in Sicherheit.] }
+( 9. c3? { 9...Sdxe5! 10.Sxe5 Sxe5, und 11.Dxe5 scheitert an 11...Dxd3. Rochiere zuerst mit 9.0-0. [%cal Rd7e5] } )
+( 9. Nc4? { 9...Sc5 tauscht deinen starken Ld3. Rochiere zuerst mit 9.0-0. [%cal Rd7c5] } )
+9... O-O { Schwarz rochiert genau in deinen Angriff. }
+10. Rd1 { Der Turm stellt sich der Dame gegenüber, De4 wird zur Drohung. [%cal Gd1d8] [%hint Stell den Turm gegenüber der schwarzen Dame auf.] }
+( 10. Qe4? { 10...f5! deckt h7 mit Angriff auf die Dame. Warte mit 10.Td1, bis Schwarz sich schwächt. [%cal Rf7f5] } )
+10... b6 { Schwarz will den Läufer entwickeln und nimmt dem Sc6 die Deckung. [%cal Rc8b7] }
+11. Qe4 { Doppelangriff: Matt auf h7 und der Sc6 hängt. [%cal Ge4h7,Ge4c6] [%hint Eine Dame kann zwei Ziele zugleich angreifen.] }
+( 11. Ne4? { Du verpasst 11.De4: Die Dame droht Matt auf h7 und greift den Sc6 an. [%cal Ge2e4] } )
+*
