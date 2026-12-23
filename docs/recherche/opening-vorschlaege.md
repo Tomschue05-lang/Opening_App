@@ -1,6 +1,6 @@
 # Opening-Recherche: neue Openings und Variationen
 
-Stand 22.12.2026. Das ist ein Vorschlag, umgesetzt ist davon noch nichts.
+Stand 22.12.2026. **Umgesetzt am 23.12.2026:** Schritte 1 bis 4, dazu 7 Openings aus der Sicht der anderen Farbe (Tasks Y1–Y4). Die Zahlen unten beschreiben den Stand vor dem Ausbau; die Schritte 5 bis 7 sind noch offen (Y5).
 
 - Alle 1.062 Linien mit Zügen: [opening-vorschlaege-linien.md](opening-vorschlaege-linien.md)
 - Dieselben Daten zum Einlesen, Züge in SAN: [opening-vorschlaege.json](opening-vorschlaege.json)

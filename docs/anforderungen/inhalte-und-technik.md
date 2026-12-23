@@ -35,6 +35,11 @@ Zusätzlich (seit 19.12.2026) werden die **Pläne** geprüft:
   - Weiß: **Vienna Gambit** (14), **Italienische Partie** (10, mit Evans-Gambit, Zweispringerspiel, Fallen), **Königsgambit** (11), **Damengambit** (13, mit Slawisch, Albin, Tschigorin), **Center Game** (8, Unter-Opening des Danish Gambit, Gruppe „Statt 3.c3“), **Alien Gambit** (10, Witty Alien 5.Sg5/6.Sxf7 und Martian Gambit; Unter-Opening von Caro-Kann, objektiv riskant), **Alapin-Variante** (13, Unter-Opening von Sizilianisch).
   - Schwarz: **Französisch** (11), **Sizilianisch** (12, Najdorf und Anti-Sizilianer), **Caro-Kann** (11, inkl. Widerlegung des Martian Gambit), **Englund-Gambit** (8, objektiv schlecht, mit der Falle ...Dc1#), **Königsindisch** (10).
   - Seiten nach Entscheidung des Nutzers. Wo zwei eigene Züge in derselben Stellung kollidierten, wurde eine Linie umgebaut oder gestrichen; einzige bekannte Warnung: Italienisch (c3 gegen b4 beim Evans).
+- **Opening-Ausbau vom 23.12.2026** (Tasks Y1–Y4, Auswahl des Nutzers aus der [Recherche](../recherche/opening-vorschlaege.md)): 434 neue Linien, davon 135 in 34 vorhandenen Openings und 299 in 32 neuen Openings. Danach 84 Openings mit 1.057 Variationen.
+  - **Beide Farben:** Viele Openings gibt es jetzt aus Sicht von Weiß und von Schwarz. Die zweite Sicht ist ein eigenes Opening mit demselben Namen, der Farbpunkt zeigt die Seite (Vorbild Scandinavian Defense). Sie hängt als Unter-Opening in der Gruppe „Mit Weiß spielen“ bzw. „Mit Schwarz spielen“ (`parent_group = "andere-seite"`). Je Seite bleibt ein Name eindeutig, weil Insights Partien über Name und Seite zuordnet.
+  - **Auswahl der Züge:** nach Häufigkeit in echten Partien, eigene Züge mit Stockfish geprüft. Bewusst schwächere Gambit-Züge sagt der Text offen. Grobe Gegnerfehler stehen in Linien mit „(Falle)“ im Titel oder werden im Kommentar als Fehler benannt.
+  - **Zugumstellungen** zwischen Openings sind gewollt: Dieselbe Stellung kann über verschiedene Zugfolgen vorkommen.
+  - Gestrichen: zwei Linien für Caro-Kann (2.Lc4 mit 4...Sf6, 2.Sf3 mit 3.e5 Lg4), weil dort inzwischen ein anderer eigener Zug gepflegt wird.
 
 ### 8.4 Offen ⬜
 - Noch ungeklärt ist, ob chess.com beim Export `[%hint …]` und Pfeile behält. Dafür braucht es eine **echte Export-Datei von chess.com**. Danach wird der Import angepasst.
