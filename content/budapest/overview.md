@@ -43,3 +43,12 @@ text: Der Springer d2 ist gefesselt, e5 fällt zurück.
 ## Risiken
 - Zieh den Springer nicht ohne Plan nach f2.
 - Spiele die Läuferfesselung nur, wenn du den Bauern wirklich zurückholst.
+
+## Fallen und Strafen
+- **Der Klassiker**: nach ...Lb4+ und ...Sxe5 achte auf Se4-d3-Matt-Motive (z. B. ...Sd3# wenn Weiß e3 und Se2 falsch spielt).
+- **a3 gegen ...Lb4+**: tausche auf d2, dann ...d6 und schnell entwickeln.
+- **Weiß hält e5 mit Gewalt**: ...Sc6, ...De7 und ...f6 greifen an.
+
+## Vorteile und Nachteile
+- **Pro**: aktive Figuren, klare Angriffsziele auf e5 und h2.
+- **Contra**: ein Bauer weniger, wenn Weiß alles deckt; dann ruhig zurückholen statt angreifen.
