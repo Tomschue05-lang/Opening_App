@@ -1,13 +1,4 @@
 [Event "Caro-Kann: 2.Sf3 d5 3.d4: Bauer weg"]
 [Result "*"]
 
-1. e4 c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. Nf3 d5 { Greif das Zentrum an, c6 stützt den Bauern. [%hint Greif e4 mit dem d-Bauern an.] }
-3. d4 { Ungenau: e4 bleibt ungedeckt. [%csl Re4] } dxe4 { Der Bauer war ungedeckt, und jetzt ist auch der Sf3 angegriffen. [%cal Ge4f3] [%hint Sieh nach, ob e4 gedeckt ist.] }
-4. Ne5 Nd7 { Fordert den starken Springer heraus. [%cal Gd7e5] [%hint Biete den Tausch des Se5 an.] }
-5. Nc3 Nxe5 { Damit verschwindet der starke Springer. [%hint Tausche den Springer in der Mitte.] }
-6. dxe5 Qxd1+ { Ohne Damen zählt dein Mehrbauer. [%hint Tausche die wichtigste Figur.] }
-7. Nxd1 Bf5 { Deckt e4. [%cal Gf5e4] [%hint Decke den Mehrbauern mit dem Damenläufer.] }
-8. Ne3 Bg6 { Der Läufer weicht dem Springer aus und deckt e4 weiter. [%cal Gg6e4] [%hint Zieh den Läufer zurück und decke e4 weiter.] }
-9. Bc4 e6 { Ein Bauer mehr und keine Schwächen. [%cal Ge6d5] [%hint Nimm dem Läufer c4 die Sicht auf f7.] }
-*
+1. e4 { Weiß besetzt das Zentrum. Droht: d4. } 1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] } 2. Nf3 { Weiß entwickelt und wartet auf ...d5. Droht: d4. } 2... d5 { Greif das Zentrum an, c6 stützt den Bauern. [%hint Greif e4 mit dem d-Bauern an.] } 3. d4 { Ungenau: e4 bleibt ungedeckt. [%csl Re4] } 3... dxe4 { Der Bauer war ungedeckt, und jetzt ist auch der Sf3 angegriffen. [%cal Ge4f3] [%hint Sieh nach, ob e4 gedeckt ist.] } 4. Ne5 { Weiß zentralisiert. Droht: Lc4 gegen f7. } 4... Nd7 { Fordert den starken Springer heraus. [%cal Gd7e5] [%hint Biete den Tausch des Se5 an.] } 5. Nc3 { Weiß deckt e4. Droht: Lc4. } 5... Nxe5 { Damit verschwindet der starke Springer. [%hint Tausche den Springer in der Mitte.] } 6. dxe5 { Weiß nimmt zurück. Droht: Sxe4. } 6... Qxd1+ { Ohne Damen zählt dein Mehrbauer. [%hint Tausche die wichtigste Figur.] } 7. Nxd1 { Weiß tauscht die Damen. Droht: Sxf7-Ideen sind weg. } 7... Bf5 { Deckt e4. [%cal Gf5e4] [%hint Decke den Mehrbauern mit dem Damenläufer.] } 8. Ne3 { Weiß zentralisiert. Droht: Sxf5. } 8... Bg6 { Der Läufer weicht dem Springer aus und deckt e4 weiter. [%cal Gg6e4] [%hint Zieh den Läufer zurück und decke e4 weiter.] } 9. Bc4 { Weiß entwickelt den Läufer. Droht: Lxg6. } 9... e6 { Ein Bauer mehr und keine Schwächen. [%cal Ge6d5] [%hint Nimm dem Läufer c4 die Sicht auf f7.] } *

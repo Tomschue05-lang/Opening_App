@@ -1,14 +1,4 @@
 [Event "Caro-Kann: 2.d3: ruhiger Aufbau"]
 [Result "*"]
 
-1. e4 c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. d3 d5 { Greif das Zentrum an, c6 stützt den Bauern. [%hint Greif e4 mit dem d-Bauern an.] }
-3. Nd2 e5 { Weiß greift die Mitte nicht an, also nimm sie ganz. [%cal Ge5d4] [%hint Besetze die Mitte mit einem zweiten Bauern.] }
-4. Ngf3 Bd6 { Deckt e5. [%cal Gd6e5] [%hint Decke e5 mit dem Läufer.] }
-5. g3 Nf6 { Drückt auf e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer gegen e4.] }
-6. Bg2 O-O { Der König ist sicher, bevor die Mitte aufgeht. [%hint Bring den König in Sicherheit.] }
-7. O-O Re8 { Der Turm stützt deinen e-Bauern. [%cal Ge8e5] [%hint Stell den Turm hinter deinen e-Bauern.] }
-8. Re1 Nbd7 { Stützt e5 noch einmal und will nach c5. [%cal Gd7c5] [%hint Entwickle den Damenspringer und stütze die Mitte.] }
-9. c3 a5 { Du sicherst dir Platz am Damenflügel. [%cal Ga5a4] [%hint Gewinne Raum am Damenflügel.] }
-10. a4 Nc5 { Dank a5 kann b4 ihn nicht verjagen. Er drückt auf e4 und d3. [%cal Gc5e4,Gc5d3] [%hint Bring den Springer von d7 auf ein aktives Feld.] }
-*
+1. e4 { Weiß besetzt das Zentrum. Droht: d4. } 1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] } 2. d3 { Weiß baut ruhig auf (Königsindischer Aufbau). Droht: Sd2. } 2... d5 { Greif das Zentrum an, c6 stützt den Bauern. [%hint Greif e4 mit dem d-Bauern an.] } 3. Nd2 { Weiß entwickelt. Droht: Sgf3. } 3... e5 { Weiß greift die Mitte nicht an, also nimm sie ganz. [%cal Ge5d4] [%hint Besetze die Mitte mit einem zweiten Bauern.] } 4. Ngf3 { Weiß entwickelt. Droht: g3. } 4... Bd6 { Deckt e5. [%cal Gd6e5] [%hint Decke e5 mit dem Läufer.] } 5. g3 { Weiß fianchettiert. Droht: Lg2. } 5... Nf6 { Drückt auf e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer gegen e4.] } 6. Bg2 { Weiß stellt den Läufer. Droht: 0-0. } 6... O-O { Der König ist sicher, bevor die Mitte aufgeht. [%hint Bring den König in Sicherheit.] } 7. O-O { Weiß rochiert. Droht: Te1. } 7... Re8 { Der Turm stützt deinen e-Bauern. [%cal Ge8e5] [%hint Stell den Turm hinter deinen e-Bauern.] } 8. Re1 { Weiß aktiviert den Turm. Droht: e5. } 8... Nbd7 { Stützt e5 noch einmal und will nach c5. [%cal Gd7c5] [%hint Entwickle den Damenspringer und stütze die Mitte.] } 9. c3 { Weiß deckt d4 vorbeugend. Droht: e5. } 9... a5 { Du sicherst dir Platz am Damenflügel. [%cal Ga5a4] [%hint Gewinne Raum am Damenflügel.] } 10. a4 { Weiß bremst deinen Damenflügel. Droht: e5. } 10... Nc5 { Dank a5 kann b4 ihn nicht verjagen. Er drückt auf e4 und d3. [%cal Gc5e4,Gc5d3] [%hint Bring den Springer von d7 auf ein aktives Feld.] } *

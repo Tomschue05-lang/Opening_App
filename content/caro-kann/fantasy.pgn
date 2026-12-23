@@ -1,12 +1,4 @@
 [Event "Caro-Kann: Fantasie-Variante 3.f3"]
 [Result "*"]
 
-1. e4 c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. d4 d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
-3. f3 e6 { Solide: d5 bleibt gestützt. [%hint Stütze d5 mit dem e-Bauern.] }
-4. Nc3 Bb4 { Druck auf e4 über den gefesselten Sc3. [%cal Gb4c3] [%hint Fessle den Springer auf c3.] }
-5. Bd2 Ne7 { Über e7, damit ...f6 möglich bleibt. [%hint Entwickle den Königsspringer nach e7.] }
-6. a3 Ba5 { Der Läufer bleibt auf der Diagonale. [%hint Weich mit dem Läufer zurück.] }
-7. Bd3 Bb6 { Druck auf d4. [%cal Gb6d4] [%hint Stell den Läufer gegen d4.] }
-8. Nge2 O-O { Dann ...c5 oder ...e5 gegen das Zentrum. [%cal Gc6c5] [%hint Rochiere.] }
-*
+1. e4 { Weiß besetzt das Zentrum. Droht: d4. } 1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] } 2. d4 { Weiß nimmt das Zentrum. Droht: e5. } 2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] } 3. f3 { Die Fantasy-Variante: Weiß stützt e4 mit f3. Droht: exd5. } 3... e6 { Solide: d5 bleibt gestützt. [%hint Stütze d5 mit dem e-Bauern.] } 4. Nc3 { Weiß deckt e4. Droht: exd5. } 4... Bb4 { Druck auf e4 über den gefesselten Sc3. [%cal Gb4c3] [%hint Fessle den Springer auf c3.] } 5. Bd2 { Weiß entfesselt sich und blockt. Droht: a3. } 5... Ne7 { Über e7, damit ...f6 möglich bleibt. [%hint Entwickle den Königsspringer nach e7.] } 6. a3 { Weiß fragt den Läufer. Droht: axb4. } 6... Ba5 { Der Läufer bleibt auf der Diagonale. [%hint Weich mit dem Läufer zurück.] } 7. Bd3 { Weiß entwickelt und zielt auf h7. Droht: Sf3 und 0-0. } 7... Bb6 { Druck auf d4. [%cal Gb6d4] [%hint Stell den Läufer gegen d4.] } 8. Nge2 { Weiß entwickelt. Droht: 0-0. } 8... O-O { Dann ...c5 oder ...e5 gegen das Zentrum. [%cal Gc6c5] [%hint Rochiere.] } *

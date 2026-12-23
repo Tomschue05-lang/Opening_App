@@ -1,18 +1,3 @@
-[Event "Caro-Kann: 4.Sc3 5.Lg5?? Die Dame holt den Läufer"]
 [Result "*"]
 
-1. e4
-1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. d4
-2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
-3. e5
-3... Bf5 { Der Läufer kommt vor ...e6 heraus. [%cal Gf5c2] [%hint Bring den Damenläufer heraus, bevor du den e-Bauern ziehst.] }
-4. Nc3
-4... e6 { Stützt d5. Der Damenläufer ist schon draußen. [%hint Stütze d5 und öffne den Läufer f8.] }
-5. Bg5 { Ein Patzer: Der Läufer auf g5 ist ungedeckt. [%cal Rd8g5] }
-5... Qxg5 { Nimm ihn einfach, nichts deckt g5. [%hint Schau, ob der Läufer gedeckt ist.] }
-6. h4 { Weiß jagt deine Dame. }
-6... Qg6 { Die Dame weicht aus und bleibt beim Lf5. [%cal Gg6f5] [%hint Weiche mit der Dame neben deinen Läufer aus.] }
-7. Nce2
-7... h5 { Hält den h-Bauern auf, sonst jagt er deine Dame weiter. [%csl Gh5] [%hint Halte den h-Bauern auf.] }
-*
+1. e4 { Weiß besetzt das Zentrum. Droht: d4. } 1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] } 2. d4 { Weiß nimmt das Zentrum. Droht: e5. } 2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] } 3. e5 { Weiß schiebt nach e5, der Vorstoßangriff. Droht: Ld3 und Sf3. } 3... Bf5 { Der Läufer kommt vor ...e6 heraus. [%cal Gf5c2] [%hint Bring den Damenläufer heraus, bevor du den e-Bauern ziehst.] } 4. Nc3 { Weiß entwickelt. Droht: Lg5. } 4... e6 { Stützt d5. Der Damenläufer ist schon draußen. [%hint Stütze d5 und öffne den Läufer f8.] } 5. Bg5 { Ein Patzer: Der Läufer auf g5 ist ungedeckt. [%cal Rd8g5] } 5... Qxg5 { Nimm ihn einfach, nichts deckt g5. [%hint Schau, ob der Läufer gedeckt ist.] } 6. h4 { Weiß jagt deine Dame. } 6... Qg6 { Die Dame weicht aus und bleibt beim Lf5. [%cal Gg6f5] [%hint Weiche mit der Dame neben deinen Läufer aus.] } 7. Nce2 { Weiß fesselt nicht, deckt. Droht: h4-h5 gegen den Läufer. } 7... h5 { Hält den h-Bauern auf, sonst jagt er deine Dame weiter. [%csl Gh5] [%hint Halte den h-Bauern auf.] } *

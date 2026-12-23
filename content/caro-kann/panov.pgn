@@ -1,15 +1,4 @@
 [Event "Caro-Kann: Panow-Angriff 4.c4"]
 [Result "*"]
 
-1. e4 c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. d4 d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
-3. exd5 cxd5 { Mit dem c-Bauern zurück, du behältst die Mitte. [%hint Nimm zurück.] }
-4. c4 Nf6 { Entwickelt und deckt d5. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
-5. Nc3 e6 { Stützt d5 und öffnet den Lf8. [%hint Öffne den Läufer f8.] }
-6. Nf3 Bb4 { Druck auf c3 und d4. [%cal Gb4c3] [%hint Fessle den Springer auf c3.] }
-7. cxd5 Nxd5 { Der Springer steht auf d5 fest in der Mitte. [%hint Nimm mit dem Springer zurück.] }
-8. Qc2 Nc6 { Mehr Druck auf d4. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
-9. Bd3 Ba5 { Der Läufer bleibt auf der Diagonale gegen c3. [%hint Weich mit dem Läufer zurück, behalte c3 im Blick.] }
-10. a3 Nxc3 { Tausch den Sc3, danach wird c3 zur Schwäche. [%hint Tausch die Springer.] }
-11. bxc3 Nxd4 { Der Bauer d4 fällt, c3 ist gefesselt. [%cal Ga5c3] [%hint Nimm den Bauern auf d4.] }
-*
+1. e4 { Weiß besetzt das Zentrum. Droht: d4. } 1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] } 2. d4 { Weiß nimmt das Zentrum. Droht: e5. } 2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] } 3. exd5 { Weiß tauscht auf d5. Droht: c4. } 3... cxd5 { Mit dem c-Bauern zurück, du behältst die Mitte. [%hint Nimm zurück.] } 4. c4 { Weiß greift d5 an. Droht: cxd5. } 4... Nf6 { Entwickelt und deckt d5. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] } 5. Nc3 { Weiß entwickelt. Droht: Lg5. } 5... e6 { Stützt d5 und öffnet den Lf8. [%hint Öffne den Läufer f8.] } 6. Nf3 { Weiß entwickelt. Droht: cxd5. } 6... Bb4 { Druck auf c3 und d4. [%cal Gb4c3] [%hint Fessle den Springer auf c3.] } 7. cxd5 { Weiß tauscht. Droht: dxe6 oder d6. } 7... Nxd5 { Der Springer steht auf d5 fest in der Mitte. [%hint Nimm mit dem Springer zurück.] } 8. Qc2 { Weiß greift den Sd5 und den Lb4 an. Droht: Sxd5 oder Dxb4. } 8... Nc6 { Mehr Druck auf d4. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] } 9. Bd3 { Weiß zielt auf h7. Droht: Lxh7+. } 9... Ba5 { Der Läufer bleibt auf der Diagonale gegen c3. [%hint Weich mit dem Läufer zurück, behalte c3 im Blick.] } 10. a3 { Weiß fragt den Läufer. Droht: axb4 oder Sxd5. } 10... Nxc3 { Tausch den Sc3, danach wird c3 zur Schwäche. [%hint Tausch die Springer.] } 11. bxc3 { Weiß nimmt zurück. Droht: Lxh7+. } 11... Nxd4 { Der Bauer d4 fällt, c3 ist gefesselt. [%cal Ga5c3] [%hint Nimm den Bauern auf d4.] } *

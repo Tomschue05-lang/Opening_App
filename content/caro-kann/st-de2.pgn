@@ -1,20 +1,3 @@
-[Event "Caro-Kann: 4.Lc4 5.De2? verliert d4"]
 [Result "*"]
 
-1. e4
-1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. d4
-2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
-3. Nc3
-3... dxe4 { Tausch im Zentrum, dann kommt der Läufer heraus. [%hint Schlag auf e4.] }
-4. Bc4
-4... Nf6 { Deckt e4 und entwickelt. [%cal Gf6e4] [%hint Verteidige e4 mit dem Königsspringer.] }
-5. Qe2 { Ungenau: Die Dame verlässt die Deckung von d4. [%cal Rd8d4] }
-5... Qxd4 { d4 ist ungedeckt, nimm ihn. [%hint Schnapp dir den ungedeckten Bauern.] }
-6. Nxe4 { Ein grober Fehler: e4 wird doppelt angegriffen und nur einmal gedeckt. [%cal Rd4e4,Rf6e4] }
-6... Qxe4 { Nimm mit der Dame, der Sf6 deckt sie. [%cal Gf6e4] [%hint Schlag den Springer mit der stärksten Figur.] }
-7. Be3 { Weiß meidet den Damentausch, denn ihm fehlt eine Figur. }
-7... Be6 { Der Läufer tauscht den Lc4, dann ist nichts mehr los. [%cal Ge6c4] [%hint Biete dem weißen Läufer den Tausch an.] }
-8. Bxe6
-8... Qxe6 { Figur mehr, jetzt nur noch ruhig entwickeln. [%hint Nimm den Läufer zurück.] }
-*
+1. e4 { Weiß besetzt das Zentrum. Droht: d4. } 1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] } 2. d4 { Weiß nimmt das Zentrum. Droht: e5. } 2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] } 3. Nc3 { Weiß deckt e4. Droht: exd5. } 3... dxe4 { Tausch im Zentrum, dann kommt der Läufer heraus. [%hint Schlag auf e4.] } 4. Bc4 { Weiß zielt auf f7. Droht: Sxe4. } 4... Nf6 { Deckt e4 und entwickelt. [%cal Gf6e4] [%hint Verteidige e4 mit dem Königsspringer.] } 5. Qe2 { Ungenau: Die Dame verlässt die Deckung von d4. [%cal Rd8d4] } 5... Qxd4 { d4 ist ungedeckt, nimm ihn. [%hint Schnapp dir den ungedeckten Bauern.] } 6. Nxe4 { Ein grober Fehler: e4 wird doppelt angegriffen und nur einmal gedeckt. [%cal Rd4e4,Rf6e4] } 6... Qxe4 { Nimm mit der Dame, der Sf6 deckt sie. [%cal Gf6e4] [%hint Schlag den Springer mit der stärksten Figur.] } 7. Be3 { Weiß meidet den Damentausch, denn ihm fehlt eine Figur. } 7... Be6 { Der Läufer tauscht den Lc4, dann ist nichts mehr los. [%cal Ge6c4] [%hint Biete dem weißen Läufer den Tausch an.] } 8. Bxe6 { Weiß stellt das Endspiel. Du holst Material zurück, spiele genau. } 8... Qxe6 { Figur mehr, jetzt nur noch ruhig entwickeln. [%hint Nimm den Läufer zurück.] } *

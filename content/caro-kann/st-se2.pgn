@@ -1,28 +1,3 @@
-[Event "Caro-Kann: 4.Sc3: 10.Se2?? erlaubt ...Sb4"]
 [Result "*"]
 
-1. e4
-1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. d4
-2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
-3. e5
-3... Bf5 { Der Läufer kommt vor ...e6 heraus. [%cal Gf5c2] [%hint Bring den Damenläufer heraus, bevor du den e-Bauern ziehst.] }
-4. Nc3
-4... e6 { Öffnet den Lf8, d5 bleibt gestützt. [%hint Öffne den Läufer f8.] }
-5. g4 { Weiß startet den Angriff am Königsflügel. }
-5... Bg6 { Der Läufer bleibt auf der Diagonale. [%hint Weiche mit dem Läufer aus.] }
-6. Nge2
-6... c5 { Gegen den Flügelangriff hilft der Schlag ins Zentrum. [%cal Gc5d4] [%hint Greif d4 an.] }
-7. h4
-7... h5 { Stoppt h5, der Läufer bekommt h7. [%hint Halte den h-Bauern auf.] }
-8. Nf4
-8... Bh7 { Zurück, der Läufer bleibt auf b1-h7. [%hint Zieh den Läufer nach h7.] }
-9. Nxh5
-9... Nc6 { Entwickeln statt h5 zurückholen: d4 fällt. [%cal Gc6d4] [%hint Mehr Druck auf d4.] }
-10. Ne2 { Ein Fehler: Der Springer verstellt dem Lf1 den Weg nach d3, c2 ist kaum zu decken. [%csl Re2,Rc2] }
-10... Nb4 { Droht Sxc2+, der Lh7 zielt mit auf c2. [%cal Gb4c2,Gh7c2] [%hint Greif c2 ein zweites Mal an.] }
-11. Bg2
-11... Nxc2+ { Schach und Gabel: König und Turm a1 sind bedroht. [%cal Gc2a1] [%hint Schlag mit Schach, der Turm hängt.] }
-12. Kf1
-12... Nxa1 { Der Turm ist weg, du stehst klar besser. [%hint Nimm den Turm.] }
-*
+1. e4 { Weiß besetzt das Zentrum. Droht: d4. } 1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] } 2. d4 { Weiß nimmt das Zentrum. Droht: e5. } 2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] } 3. e5 { Weiß schiebt nach e5, der Vorstoßangriff. Droht: Ld3 und Sf3. } 3... Bf5 { Der Läufer kommt vor ...e6 heraus. [%cal Gf5c2] [%hint Bring den Damenläufer heraus, bevor du den e-Bauern ziehst.] } 4. Nc3 { Weiß entwickelt. Droht: Lg5. } 4... e6 { Öffnet den Lf8, d5 bleibt gestützt. [%hint Öffne den Läufer f8.] } 5. g4 { Weiß startet den Angriff am Königsflügel. } 5... Bg6 { Der Läufer bleibt auf der Diagonale. [%hint Weiche mit dem Läufer aus.] } 6. Nge2 { Weiß jagt den Läufer mit dem g-Bauern. Droht: gxf5. } 6... c5 { Gegen den Flügelangriff hilft der Schlag ins Zentrum. [%cal Gc5d4] [%hint Greif d4 an.] } 7. h4 { Weiß schiebt h4. Droht: h5. } 7... h5 { Stoppt h5, der Läufer bekommt h7. [%hint Halte den h-Bauern auf.] } 8. Nf4 { Weiß zieht den Springer nach f4. Droht: Sxh5. } 8... Bh7 { Zurück, der Läufer bleibt auf b1-h7. [%hint Zieh den Läufer nach h7.] } 9. Nxh5 { Weiß schlägt h5 und gewinnt Raum. Droht: Sxg7+. } 9... Nc6 { Entwickeln statt h5 zurückholen: d4 fällt. [%cal Gc6d4] [%hint Mehr Druck auf d4.] } 10. Ne2 { Ein Fehler: Der Springer verstellt dem Lf1 den Weg nach d3, c2 ist kaum zu decken. [%csl Re2,Rc2] } 10... Nb4 { Droht Sxc2+, der Lh7 zielt mit auf c2. [%cal Gb4c2,Gh7c2] [%hint Greif c2 ein zweites Mal an.] } 11. Bg2 { Weiß entwickelt. Droht: Lg2 und Sxd5. } 11... Nxc2+ { Schach und Gabel: König und Turm a1 sind bedroht. [%cal Gc2a1] [%hint Schlag mit Schach, der Turm hängt.] } 12. Kf1 { Weiß weicht dem Gabelschach aus. Droht: a3 gegen den Springer. } 12... Nxa1 { Der Turm ist weg, du stehst klar besser. [%hint Nimm den Turm.] } *

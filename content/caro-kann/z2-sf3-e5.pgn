@@ -1,15 +1,4 @@
 [Event "Caro-Kann: 2.Sf3 d5 3.e5: Läufer raus"]
 [Result "*"]
 
-1. e4 c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. Nf3 d5 { Greif das Zentrum an, c6 stützt den Bauern. [%hint Greif e4 mit dem d-Bauern an.] }
-3. e5 Bf5 { Erst der Läufer, dann ...e6: So bleibt er nicht eingesperrt. [%cal Gf5c2] [%hint Bring den Damenläufer heraus, bevor du den e-Bauern ziehst.] }
-4. d4 e6 { Stützt d5. Der Damenläufer ist schon draußen, er wird nicht eingesperrt. [%hint Stütze d5 und öffne den Läufer f8.] }
-5. Bd3 Bxd3 { Der Tausch hilft dir, du hast weniger Platz. [%hint Tausche die Läufer.] }
-6. Qxd3 c5 { Greif d4 an: Auf ihn stützt sich der Bauer e5. [%cal Gc5d4] [%hint Greif d4 mit einem Bauern an.] }
-( 6... Qa5+ { Auch gut: Nach 7.Ld2 Da6 tauschst du die Damen, oder Weiß weicht aus. [%cal Ga6d3] } )
-7. c3 Nc6 { Zweiter Angreifer auf d4. [%cal Gc6d4] [%hint Erhöhe den Druck auf d4 mit dem Damenspringer.] }
-8. O-O Rc8 { Der Turm wartet darauf, dass die c-Linie aufgeht. [%hint Stell einen Turm hinter deinen c-Bauern.] }
-9. Be3 cxd4 { Jetzt geht die c-Linie auf. [%hint Löse die Spannung in der Mitte.] }
-10. cxd4 Nge7 { Von hier geht es nach f5, gegen d4. [%cal Ge7f5] [%hint Entwickle den zweiten Springer.] }
-*
+1. e4 { Weiß besetzt das Zentrum. Droht: d4. } 1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] } 2. Nf3 { Weiß entwickelt und wartet auf ...d5. Droht: d4. } 2... d5 { Greif das Zentrum an, c6 stützt den Bauern. [%hint Greif e4 mit dem d-Bauern an.] } 3. e5 { Weiß nimmt Raum mit e5. } 3... Bf5 { Erst der Läufer, dann ...e6: So bleibt er nicht eingesperrt. [%cal Gf5c2] [%hint Bring den Damenläufer heraus, bevor du den e-Bauern ziehst.] } 4. d4 { Weiß schiebt nach e5 und gewinnt Raum. Droht: Ld3. } 4... e6 { Stützt d5. Der Damenläufer ist schon draußen, er wird nicht eingesperrt. [%hint Stütze d5 und öffne den Läufer f8.] } 5. Bd3 { Weiß entwickelt. Droht: Lxf5. } 5... Bxd3 { Der Tausch hilft dir, du hast weniger Platz. [%hint Tausche die Läufer.] } 6. Qxd3 { Weiß nimmt mit der Dame zurück. Droht: Sc3. } 6... c5 { Greif d4 an: Auf ihn stützt sich der Bauer e5. [%cal Gc5d4] [%hint Greif d4 mit einem Bauern an.] } ( 6... Qa5+ { Auch gut: Nach 7.Ld2 Da6 tauschst du die Damen, oder Weiß weicht aus. [%cal Ga6d3] } ) 7. c3 { Weiß stützt d4. Droht: Sbd2. } 7... Nc6 { Zweiter Angreifer auf d4. [%cal Gc6d4] [%hint Erhöhe den Druck auf d4 mit dem Damenspringer.] } 8. O-O { Weiß rochiert. Droht: Sbd2. } 8... Rc8 { Der Turm wartet darauf, dass die c-Linie aufgeht. [%hint Stell einen Turm hinter deinen c-Bauern.] } 9. Be3 { Weiß entwickelt und wartet. Droht: c4. } 9... cxd4 { Jetzt geht die c-Linie auf. [%hint Löse die Spannung in der Mitte.] } 10. cxd4 { Weiß nimmt zurück. Droht: Sc3. } 10... Nge7 { Von hier geht es nach f5, gegen d4. [%cal Ge7f5] [%hint Entwickle den zweiten Springer.] } *

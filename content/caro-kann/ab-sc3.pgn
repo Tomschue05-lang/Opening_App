@@ -1,15 +1,4 @@
 [Event "Caro-Kann: 2.Sf3 Abtausch: 4.Sc3"]
 [Result "*"]
 
-1. e4 c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. Nf3 d5 { Greif das Zentrum an, c6 stützt den Bauern. [%hint Greif e4 mit dem d-Bauern an.] }
-3. exd5 cxd5 { Zurück mit dem c-Bauern, die c-Linie wird halboffen. [%hint Nimm mit dem Bauern zurück.] }
-4. Nc3 Nc6 { Kontrolliert d4 und e5. [%cal Gc6d4] [%hint Entwickle den Damenspringer zur Mitte.] }
-5. d4 Bg4 { Fesselt den Sf3, der d4 deckt. [%cal Gg4f3] [%hint Fessle den Königsspringer.] }
-( 5... e5? { Zu früh: 6.Sxe5 gewinnt einfach einen Bauern. [%cal Rf3e5] } )
-6. Bb5 e6 { Stützt d5. Der Damenläufer ist schon draußen, er wird nicht eingesperrt. [%hint Stütze d5 und öffne den Läufer f8.] }
-7. h3 Bh5 { Weich aus und behalte den Sf3 im Blick. [%cal Gh5f3] [%hint Weich aus, ohne die Fesselung aufzugeben.] }
-8. g4 Bg6 { Mit h3 und g4 hat Weiß seinen Königsflügel gelockert. [%hint Zieh den Läufer auf der Diagonale zurück.] }
-9. Ne5 Rc8 { Der Sc6 ist gefesselt, hinter ihm steht dein König. Der Turm deckt ihn. [%cal Gc8c6] [%hint Decke den gefesselten Springer mit einem Turm.] }
-10. h4 f6 { Der Springer muss weg oder auf g6 tauschen. [%cal Gf6e5] [%hint Jage den Springer aus der Mitte.] }
-*
+1. e4 { Weiß besetzt das Zentrum. Droht: d4. } 1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] } 2. Nf3 { Weiß entwickelt und wartet auf ...d5. Droht: d4. } 2... d5 { Greif das Zentrum an, c6 stützt den Bauern. [%hint Greif e4 mit dem d-Bauern an.] } 3. exd5 { Weiß tauscht auf d5. Droht: d4 mit Isolani-Spiel. } 3... cxd5 { Zurück mit dem c-Bauern, die c-Linie wird halboffen. [%hint Nimm mit dem Bauern zurück.] } 4. Nc3 { Weiß entwickelt normal. } 4... Nc6 { Kontrolliert d4 und e5. [%cal Gc6d4] [%hint Entwickle den Damenspringer zur Mitte.] } 5. d4 { Weiß nimmt das Zentrum. } 5... Bg4 { Fesselt den Sf3, der d4 deckt. [%cal Gg4f3] [%hint Fessle den Königsspringer.] } ( 5... e5 $2 { Zu früh: 6.Sxe5 gewinnt einfach einen Bauern. [%cal Rf3e5] } ) 6. Bb5 { Weiß fesselt den Sc6. Droht: h3 und Lxc6+. } 6... e6 { Stützt d5. Der Damenläufer ist schon draußen, er wird nicht eingesperrt. [%hint Stütze d5 und öffne den Läufer f8.] } 7. h3 { Weiß fragt den Läufer. Droht: hxg4. } 7... Bh5 { Weich aus und behalte den Sf3 im Blick. [%cal Gh5f3] [%hint Weich aus, ohne die Fesselung aufzugeben.] } 8. g4 { Weiß jagt den Läufer weiter. Droht: gxh5. } 8... Bg6 { Mit h3 und g4 hat Weiß seinen Königsflügel gelockert. [%hint Zieh den Läufer auf der Diagonale zurück.] } 9. Ne5 { Weiß zentralisiert. Droht: Sxg6 oder Sxc6. } 9... Rc8 { Der Sc6 ist gefesselt, hinter ihm steht dein König. Der Turm deckt ihn. [%cal Gc8c6] [%hint Decke den gefesselten Springer mit einem Turm.] } 10. h4 { Weiß schiebt den h-Bauern. Droht: h5 gegen den Läufer. } 10... f6 { Der Springer muss weg oder auf g6 tauschen. [%cal Gf6e5] [%hint Jage den Springer aus der Mitte.] } *

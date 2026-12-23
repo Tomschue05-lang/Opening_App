@@ -1,12 +1,3 @@
-[Event "Caro-Kann: 2.Df3: 5.Sxd5? verliert den Springer"]
 [Result "*"]
 
-1. e4 c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. Qf3 d5 { Einfach die Mitte besetzen. [%hint Greif e4 mit dem d-Bauern an.] }
-3. exd5 cxd5 { Zurück mit dem c-Bauern, die c-Linie wird halboffen. [%hint Nimm mit dem Bauern zurück.] }
-4. Nc3 Nf6 { Deckt d5 ein zweites Mal: mit Dame und Springer. [%cal Gf6d5] [%hint Decke d5 mit dem Königsspringer.] }
-5. Nxd5 { Ein Fehler: d5 ist zweimal gedeckt, der Springer geht für einen Bauern verloren. [%cal Gd8d5,Gf6d5] } Qxd5 { Mit der Dame zuerst, dann tauschst du die Damen. [%hint Nimm den Springer mit der Figur, die den Damentausch anbietet.] }
-6. Qxd5 Nxd5 { Eine Figur mehr ohne Damen: Jetzt nur noch tauschen. [%hint Nimm die Dame zurück.] }
-7. d4 Nc6 { Greift d4 an. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
-8. Nf3 e6 { Stützt den Sd5 und öffnet den Lf8. [%hint Öffne den Läufer f8.] }
-*
+1. e4 { Weiß besetzt das Zentrum. Droht: d4. } 1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] } 2. Qf3 { Weiß greift f7 an. Droht: Dxf7+. } 2... d5 { Einfach die Mitte besetzen. [%hint Greif e4 mit dem d-Bauern an.] } 3. exd5 { Weiß tauscht auf d5. Droht: Sc3 mit Tempo. } 3... cxd5 { Zurück mit dem c-Bauern, die c-Linie wird halboffen. [%hint Nimm mit dem Bauern zurück.] } 4. Nc3 { Weiß entwickelt und greift d5 an. } 4... Nf6 { Deckt d5 ein zweites Mal: mit Dame und Springer. [%cal Gf6d5] [%hint Decke d5 mit dem Königsspringer.] } 5. Nxd5 { Ein Fehler: d5 ist zweimal gedeckt, der Springer geht für einen Bauern verloren. [%cal Gd8d5,Gf6d5] } 5... Qxd5 { Mit der Dame zuerst, dann tauschst du die Damen. [%hint Nimm den Springer mit der Figur, die den Damentausch anbietet.] } 6. Qxd5 { Weiß tauscht auf d5 und dann die Damen. Droht: Sxd5-Abwicklung. } 6... Nxd5 { Eine Figur mehr ohne Damen: Jetzt nur noch tauschen. [%hint Nimm die Dame zurück.] } 7. d4 { Weiß nimmt d5. Droht: Sc7+. } 7... Nc6 { Greift d4 an. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] } 8. Nf3 { Weiß entwickelt. Droht: 0-0. } 8... e6 { Stützt den Sd5 und öffnet den Lf8. [%hint Öffne den Läufer f8.] } *

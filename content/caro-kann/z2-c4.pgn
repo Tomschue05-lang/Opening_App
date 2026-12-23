@@ -1,23 +1,4 @@
 [Event "Caro-Kann: 2.c4 d5: ruhig gegen Isolani"]
 [Result "*"]
 
-1. e4
-1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. c4 { Weiß will d5 verhindern, hat aber noch kein d4. }
-2... d5 { Greif sofort an, c6 stützt den Bauern. [%cal Gd5c4,Gd5e4] [%hint Greif mit dem d-Bauern an.] }
-3. exd5
-3... cxd5 { Zurück mit dem c-Bauern, die Mitte bleibt dein. [%hint Nimm mit dem Bauern zurück.] }
-4. cxd5
-4... Nf6 { Erst entwickeln, d5 holst du gleich mit dem Springer. [%cal Gf6d5] [%hint Entwickle den Königsspringer gegen d5.] }
-( 4... Qxd5 { Auch spielbar, aber 5.Sc3 jagt deine Dame. } )
-5. Nc3
-5... Nxd5 { Jetzt holst du den Bauern zurück. [%hint Hol den Bauern zurück.] }
-6. Nf3
-6... Nc6 { Entwickelt, und d4 wird schwerer. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
-7. Bb5
-7... e6 { Deckt d5 und öffnet den Lf8. [%hint Stütze den Sd5 und öffne den Läufer f8.] }
-8. O-O
-8... Be7 { Bereitet die Rochade vor. [%hint Entwickle den Königsläufer.] }
-9. d4
-9... O-O { Weiß bekommt einen einzelnen d-Bauern, den du belagerst. [%cal Gc6d4] [%hint Bring den König in Sicherheit.] }
-*
+1. e4 { Weiß besetzt das Zentrum. Droht: d4. } 1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] } 2. c4 { Weiß will d5 verhindern, hat aber noch kein d4. } 2... d5 { Greif sofort an, c6 stützt den Bauern. [%cal Gd5c4,Gd5e4] [%hint Greif mit dem d-Bauern an.] } 3. exd5 { Weiß nimmt auf d5. Droht: c4. } 3... cxd5 { Zurück mit dem c-Bauern, die Mitte bleibt dein. [%hint Nimm mit dem Bauern zurück.] } 4. cxd5 { Weiß tauscht. Droht: Sc3. } 4... Nf6 { Erst entwickeln, d5 holst du gleich mit dem Springer. [%cal Gf6d5] [%hint Entwickle den Königsspringer gegen d5.] } ( 4... Qxd5 { Auch spielbar, aber 5.Sc3 jagt deine Dame. } ) 5. Nc3 { Weiß entwickelt. Droht: cxd5. } 5... Nxd5 { Jetzt holst du den Bauern zurück. [%hint Hol den Bauern zurück.] } 6. Nf3 { Weiß entwickelt. Droht: Lb5. } 6... Nc6 { Entwickelt, und d4 wird schwerer. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] } 7. Bb5 { Weiß fesselt den Sc6. Droht: Lxc6+. } 7... e6 { Deckt d5 und öffnet den Lf8. [%hint Stütze den Sd5 und öffne den Läufer f8.] } 8. O-O { Weiß rochiert. Droht: d4. } 8... Be7 { Bereitet die Rochade vor. [%hint Entwickle den Königsläufer.] } 9. d4 { Weiß baut das Zentrum. Droht: c4. } 9... O-O { Weiß bekommt einen einzelnen d-Bauern, den du belagerst. [%cal Gc6d4] [%hint Bring den König in Sicherheit.] } *

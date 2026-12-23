@@ -1,25 +1,4 @@
 [Event "Caro-Kann: 5.Sc5: Springer vertreiben"]
 [Result "*"]
 
-1. e4
-1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. d4
-2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
-3. Nc3
-3... dxe4 { Tausch im Zentrum, dann kommt der Läufer heraus. [%hint Schlag auf e4.] }
-4. Nxe4
-4... Bf5 { Der Läufer kommt mit Tempo vor ...e6 heraus. [%cal Gf5e4] [%hint Entwickle den Damenläufer mit Angriff auf den Springer.] }
-5. Nc5 { Der Springer zielt auf b7. }
-5... b6 { Vertreib den Springer mit Tempo. [%cal Gb6c5] [%hint Greif den Springer mit einem Bauern an.] }
-( 5... e5 { Auch gut: Nimmt Weiß b7, holst du nach ...Db6 den d4-Bauern. } )
-6. Nb3
-6... e6 { Der Läufer ist draußen, jetzt stützt ...e6 alles. [%hint Öffne den Läufer f8.] }
-7. Nf3
-7... Nf6 { Entwickelt und kontrolliert e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
-8. g3
-8... Nbd7 { Der Springer stützt den Bruch ...c5. [%cal Gd7c5] [%hint Entwickle den Damenspringer.] }
-9. Bg2
-9... Bd6 { Aktives Feld mit Blick auf den Königsflügel. [%cal Gd6h2] [%hint Entwickle den Königsläufer aktiv.] }
-10. O-O
-10... O-O { Sicher, danach folgt ...c5 oder ...Dc7. [%cal Gc6c5] [%hint Rochiere.] }
-*
+1. e4 { Weiß besetzt das Zentrum. Droht: d4. } 1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] } 2. d4 { Weiß nimmt das Zentrum. Droht: e5. } 2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] } 3. Nc3 { Weiß deckt e4. Droht: exd5. } 3... dxe4 { Tausch im Zentrum, dann kommt der Läufer heraus. [%hint Schlag auf e4.] } 4. Nxe4 { Weiß schlägt zurück: Jetzt hat er ein freies Figurenspiel. } 4... Bf5 { Der Läufer kommt mit Tempo vor ...e6 heraus. [%cal Gf5e4] [%hint Entwickle den Damenläufer mit Angriff auf den Springer.] } 5. Nc5 { Der Springer zielt auf b7. } 5... b6 { Vertreib den Springer mit Tempo. [%cal Gb6c5] [%hint Greif den Springer mit einem Bauern an.] } ( 5... e5 { Auch gut: Nimmt Weiß b7, holst du nach ...Db6 den d4-Bauern. } ) 6. Nb3 { Weiß zieht den Springer zurück und gibt d5 frei. } 6... e6 { Der Läufer ist draußen, jetzt stützt ...e6 alles. [%hint Öffne den Läufer f8.] } 7. Nf3 { Weiß entwickelt. } 7... Nf6 { Entwickelt und kontrolliert e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] } 8. g3 { Weiß fianchettiert. Droht: Lg2. } 8... Nbd7 { Der Springer stützt den Bruch ...c5. [%cal Gd7c5] [%hint Entwickle den Damenspringer.] } 9. Bg2 { Weiß entwickelt den Läufer auf die Diagonale. } 9... Bd6 { Aktives Feld mit Blick auf den Königsflügel. [%cal Gd6h2] [%hint Entwickle den Königsläufer aktiv.] } 10. O-O { Weiß rochiert. } 10... O-O { Sicher, danach folgt ...c5 oder ...Dc7. [%cal Gc6c5] [%hint Rochiere.] } *

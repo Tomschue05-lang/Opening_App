@@ -1,15 +1,4 @@
 [Event "Caro-Kann Defense: 2.Sf3 d5 3.exd5: früher Abtausch"]
 [Result "*"]
 
-1. e4 c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. Nf3 { Weiß entwickelt und will mit d4 die Mitte besetzen. }
-2... d5 { Du greifst e4 an, c6 stützt den Vorstoß. [%cal Gd5e4] [%hint Fordere jetzt das weiße Zentrum heraus.] }
-3. exd5 cxd5 { Mit dem c-Bauern bleibt dein Zentrum stark. [%cal Gd5c4,Gd5e4] [%hint Schlag mit dem Flügelbauern zurück.] }
-4. d4 Nc6 { Der Springer macht Druck auf d4. [%cal Gc6d4] [%hint Entwickle deine Damenseite mit Blick aufs Zentrum.] }
-( 4... Bg4 )
-5. Bb5 Bg4 { Dein Läufer fesselt den Sf3 vor der Dame. [%cal Gg4f3] [%hint Nagle den Königsspringer fest.] }
-6. O-O e6 { Gibt dem Lf8 den Weg frei und stützt d5. [%cal Ge6d5] [%hint Öffne deinem Königsläufer die Tür.] }
-7. h3 Bxf3 { Du schlägst den Springer, der d4 mit deckt. [%cal Gf3d1] [%hint Beantworte die Frage an deinen Läufer konsequent.] }
-8. Qxf3 Nf6 { Der Springer deckt d5 und bereitet die Rochade vor. [%cal Gf6d5] [%hint Entwickle den Königsspringer zum Zentrum.] }
-9. Bg5 h6 { Frag den Läufer, ob er tauschen oder weichen will. [%cal Gh6g5] [%hint Stör den Fesselläufer mit einem Randbauern.] }
-*
+1. e4 { Weiß besetzt das Zentrum. Droht: d4. } 1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] } 2. Nf3 { Weiß entwickelt und will mit d4 die Mitte besetzen. } 2... d5 { Du greifst e4 an, c6 stützt den Vorstoß. [%cal Gd5e4] [%hint Fordere jetzt das weiße Zentrum heraus.] } 3. exd5 { Weiß tauscht auf d5. Droht: d4 mit Isolani-Spiel. } 3... cxd5 { Mit dem c-Bauern bleibt dein Zentrum stark. [%cal Gd5c4,Gd5e4] [%hint Schlag mit dem Flügelbauern zurück.] } 4. d4 { Weiß baut das Zentrum. Droht: Ld3 und Sc3. } 4... Nc6 { Der Springer macht Druck auf d4. [%cal Gc6d4] [%hint Entwickle deine Damenseite mit Blick aufs Zentrum.] } ( 4... Bg4 ) 5. Bb5 { Weiß fesselt den Sc6. Droht: h3 und Lxc6+. } 5... Bg4 { Dein Läufer fesselt den Sf3 vor der Dame. [%cal Gg4f3] [%hint Nagle den Königsspringer fest.] } 6. O-O { Weiß rochiert. Droht: h3. } 6... e6 { Gibt dem Lf8 den Weg frei und stützt d5. [%cal Ge6d5] [%hint Öffne deinem Königsläufer die Tür.] } 7. h3 { Weiß fragt den Läufer. Droht: hxg4. } 7... Bxf3 { Du schlägst den Springer, der d4 mit deckt. [%cal Gf3d1] [%hint Beantworte die Frage an deinen Läufer konsequent.] } 8. Qxf3 { Weiß nimmt mit der Dame zurück. Droht: Dxd5. } 8... Nf6 { Der Springer deckt d5 und bereitet die Rochade vor. [%cal Gf6d5] [%hint Entwickle den Königsspringer zum Zentrum.] } 9. Bg5 { Weiß fesselt den Sf6. Droht: Lxf6. } 9... h6 { Frag den Läufer, ob er tauschen oder weichen will. [%cal Gh6g5] [%hint Stör den Fesselläufer mit einem Randbauern.] } *

@@ -1,14 +1,4 @@
 [Event "Caro-Kann: Klassisch 6.Lc4"]
 [Result "*"]
 
-1. e4 c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. d4 d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
-3. Nc3 dxe4 { Tausch im Zentrum, dann kommt der Läufer heraus. [%hint Schlag auf e4.] }
-4. Nxe4 Bf5 { Klassisch: Der Läufer kommt vor ...e6 heraus. [%cal Gf5e4] [%hint Entwickle den Damenläufer mit Angriff auf den Springer.] }
-5. Ng3 Bg6 { Der Läufer weicht aus und zielt weiter auf c2. [%cal Gg6c2] [%hint Weiche mit dem Läufer aus, bleib auf der Diagonale.] }
-6. Bc4 e6 { Schließt die Diagonale gegen f7. [%cal Rc4f7] [%hint Schütze e6 und f7.] }
-7. N1e2 Nf6 { Entwickelt und kontrolliert e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
-8. Nf4 Bd6 { Der Läufer stellt sich gegen den Sf4. [%cal Gd6f4] [%hint Entwickle den Läufer gegen den Springer f4.] }
-9. O-O O-O { Der König ist sicher, jetzt zählen die Figuren. [%hint Rochiere.] }
-10. Nxg6 hxg6 { Zur Mitte: Die h-Linie ist für deinen Turm. [%hint Nimm mit dem h-Bauern zurück.] }
-*
+1. e4 { Weiß besetzt das Zentrum. Droht: d4. } 1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] } 2. d4 { Weiß nimmt das Zentrum. Droht: e5. } 2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] } 3. Nc3 { Weiß deckt e4. Droht: exd5. } 3... dxe4 { Tausch im Zentrum, dann kommt der Läufer heraus. [%hint Schlag auf e4.] } 4. Nxe4 { Weiß schlägt zurück: Jetzt hat er ein freies Figurenspiel. } 4... Bf5 { Klassisch: Der Läufer kommt vor ...e6 heraus. [%cal Gf5e4] [%hint Entwickle den Damenläufer mit Angriff auf den Springer.] } 5. Ng3 { Weiß weicht mit dem Springer aus. Droht: h4 gegen den Läufer. } 5... Bg6 { Der Läufer weicht aus und zielt weiter auf c2. [%cal Gg6c2] [%hint Weiche mit dem Läufer aus, bleib auf der Diagonale.] } 6. Bc4 { Weiß zielt auf f7. Droht: N1e2 und Sf4. } 6... e6 { Schließt die Diagonale gegen f7. [%cal Rc4f7] [%hint Schütze e6 und f7.] } 7. N1e2 { Weiß will Sf4 gegen deinen Läufer. Droht: Sf4. } 7... Nf6 { Entwickelt und kontrolliert e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] } 8. Nf4 { Weiß bringt den Springer nach f4. Droht: Sxg6. } 8... Bd6 { Der Läufer stellt sich gegen den Sf4. [%cal Gd6f4] [%hint Entwickle den Läufer gegen den Springer f4.] } 9. O-O { Weiß rochiert. Droht: Sxg6. } 9... O-O { Der König ist sicher, jetzt zählen die Figuren. [%hint Rochiere.] } 10. Nxg6 { Weiß tauscht den guten Läufer. Droht: Sxf8. } 10... hxg6 { Zur Mitte: Die h-Linie ist für deinen Turm. [%hint Nimm mit dem h-Bauern zurück.] } *
