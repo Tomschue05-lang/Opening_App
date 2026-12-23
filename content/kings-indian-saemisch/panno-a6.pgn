@@ -1,4 +1,20 @@
 [Event "King's Indian Defense: Panno-Aufbau 7.Sge2 a6 8.Dd2"]
 [Result "*"]
 
-1. d4 { Du besetzt das Zentrum und öffnest den Lc1. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] } 1... Nf6 { Schwarz entwickelt den Springer nach f6. } 2. c4 { Der c-Bauer kontrolliert jetzt d5. [%cal Gc4d5] [%hint Nimm mehr Raum am Damenflügel.] } 2... g6 { Schwarz öffnet mit g6 das Feld für den Läufer (Fianchetto). } 3. Nc3 { Der Springer unterstützt d5 und bereitet e4 vor. [%cal Gc3e4] [%hint Entwickle den Damenspringer.] } 3... Bg7 { Schwarz entwickelt den Läufer nach g7. } 4. e4 { Dein großes Zentrum steht. [%cal Ge4d5,Ge4f5] [%hint Stell einen dritten Bauern ins Zentrum.] } 4... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. } 5. f3 { e4 ist gedeckt, und g4 gehört dir. [%cal Gf3e4] [%csl Yg4] [%hint Sichere den Königsbauern mit einem Bauern.] } ( 5. Nf3 ) 5... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 6. Be3 { Der Läufer stützt d4 und wartet auf Schwarz. [%cal Ge3d4] [%hint Entwickle den Läufer hinter dein Zentrum.] } 6... Nc6 { Schwarz drückt mit dem Springer auf d4. [%cal Rc6d4] } 7. Nge2 { Der Springer deckt d4, denn f3 ist besetzt. [%cal Ge2d4] [%hint Entwickle den Königsspringer als Deckung.] } 7... a6 { Schwarz zieht den Bauern nach a6. } 8. Qd2 { Die Dame stützt d4 und macht die lange Rochade möglich. [%cal Gd2d4] [%hint Deck das Zentrum mit der Dame.] } *
+1. d4 { Du besetzt das Zentrum und öffnest den Lc1. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... Nf6 { Schwarz kontrolliert e4 und wartet ab. }
+2. c4 { Der c-Bauer kontrolliert jetzt d5. [%cal Gc4d5] [%hint Nimm mehr Raum am Damenflügel.] }
+2... g6 { Schwarz stellt den Läufer nach g7. }
+3. Nc3 { Der Springer unterstützt d5 und bereitet e4 vor. [%cal Gc3e4] [%hint Entwickle den Damenspringer.] }
+3... Bg7 { Schwarz drückt auf d4. }
+4. e4 { Dein großes Zentrum steht. [%cal Ge4d5,Ge4f5] [%hint Stell einen dritten Bauern ins Zentrum.] }
+4... d6 { Schwarz verhindert e5 und bereitet selbst e5 vor. }
+5. f3 { e4 ist gedeckt, und g4 gehört dir. [%cal Gf3e4] [%csl Yg4] [%hint Sichere den Königsbauern mit einem Bauern.] }
+( 5. Nf3 )
+5... O-O { Schwarz ist sicher. Dein Plan: Le3, Dd2 und lang rochieren. }
+6. Be3 { Der Läufer stützt d4 und wartet auf Schwarz. [%cal Ge3d4] [%hint Entwickle den Läufer hinter dein Zentrum.] }
+6... Nc6 { Schwarz drückt mit dem Springer auf d4. [%cal Rc6d4] }
+7. Nge2 { Der Springer deckt d4, denn f3 ist besetzt. [%cal Ge2d4] [%hint Entwickle den Königsspringer als Deckung.] }
+7... a6 { Schwarz plant b5 gegen c4. }
+8. Qd2 { Die Dame stützt d4 und macht die lange Rochade möglich. [%cal Gd2d4] [%hint Deck das Zentrum mit der Dame.] }
+*

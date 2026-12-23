@@ -1,4 +1,23 @@
 [Event "London System: 2...c5 mit 5...Db6 und Damentausch auf b6"]
 [Result "*"]
 
-1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... d5 { Du besetzt das Zentrum und befreist den Lc8. [%csl Ye4] [%hint Stell dich mit einem Bauern in die Mitte.] } ( 1... Nf6 ) 2. Bf4 { Weiß entwickelt den Läufer nach f4. } 2... c5 { Sofortiger Angriff auf d4, bevor Weiß sich einrichtet. [%cal Gc5d4] [%hint Rüttle am weißen Zentrumsbauern.] } 3. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. } 3... Nc6 { Noch eine Figur drückt gegen d4. [%cal Gc6d4] [%hint Bring den Damenspringer gegen die Mitte.] } ( 3... cxd4 ) 4. c3 { Weiß zieht den Bauern nach c3 und kontrolliert d4. } 4... Nf6 { Entwickelt und bewacht das Feld e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] } ( 4... Bf5 ) 5. Nf3 { Weiß entwickelt den Springer nach f3. } 5... Qb6 { Ohne den Läufer auf c1 ist b2 angreifbar. [%cal Gb6b2] [%hint Welcher Bauer ist jetzt schwach?] } 6. Qb3 { Weiß stellt die Dame nach b3. } 6... c4 { Mit Tempo: Die Dame muss sich entscheiden. [%cal Gc4b3] [%hint Jag die Dame und gewinne Raum.] } 7. Qxb6 { Weiß schlägt die Dame auf b6 und tauscht ab. Droht: Dc7. } 7... axb6 { Die a-Linie geht auf, dein Turm drückt auf a2. [%cal Ga8a2] [%hint Schlag zurück und öffne eine Linie.] } 8. Nbd2 { Weiß entwickelt den Springer nach d2. } 8... b5 { Der Bauer stützt c4 und will weiter nach b4. [%cal Gb5b4] [%hint Schieb den Doppelbauern vor.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... d5 { Du besetzt das Zentrum und befreist den Lc8. [%csl Ye4] [%hint Stell dich mit einem Bauern in die Mitte.] }
+( 1... Nf6 )
+2. Bf4 { Der London-Aufbau. Greife sofort mit c5 an. }
+2... c5 { Sofortiger Angriff auf d4, bevor Weiß sich einrichtet. [%cal Gc5d4] [%hint Rüttle am weißen Zentrumsbauern.] }
+3. e3 { Weiß stützt d4. }
+3... Nc6 { Noch eine Figur drückt gegen d4. [%cal Gc6d4] [%hint Bring den Damenspringer gegen die Mitte.] }
+( 3... cxd4 )
+4. c3 { Weiß stützt d4 noch einmal. }
+4... Nf6 { Entwickelt und bewacht das Feld e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+( 4... Bf5 )
+5. Nf3 { Weiß entwickelt und kontrolliert e5. }
+5... Qb6 { Ohne den Läufer auf c1 ist b2 angreifbar. [%cal Gb6b2] [%hint Welcher Bauer ist jetzt schwach?] }
+6. Qb3 { Weiß deckt b2 und bietet den Damentausch an. }
+6... c4 { Mit Tempo: Die Dame muss sich entscheiden. [%cal Gc4b3] [%hint Jag die Dame und gewinne Raum.] }
+7. Qxb6 { Weiß tauscht. Du bekommst die offene a-Linie. Droht: Dxc6+. [%cal Rb6c6] }
+7... axb6 { Die a-Linie geht auf, dein Turm drückt auf a2. [%cal Ga8a2] [%hint Schlag zurück und öffne eine Linie.] }
+8. Nbd2 { Weiß entwickelt und bereitet e4 vor. }
+8... b5 { Der Bauer stützt c4 und will weiter nach b4. [%cal Gb5b4] [%hint Schieb den Doppelbauern vor.] }
+*

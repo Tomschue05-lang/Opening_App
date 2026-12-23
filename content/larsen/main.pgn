@@ -2,19 +2,19 @@
 [Result "*"]
 
 1. b3 { Der Läufer will auf die lange Diagonale. [%cal Gc1b2] [%hint Öffne die lange Diagonale für den Läufer.] }
-1... e5 { Schwarz besetzt das Zentrum. }
+1... e5 { Schwarz besetzt die Mitte. Dein Lb2 greift e5 an. }
 2. Bb2 { Der Läufer zielt auf g7 und e5. [%cal Gb2g7] [%hint Bring den Läufer auf die lange Diagonale.] }
-2... Nc6 { Schwarz stellt ...e5 gegen den Lb2. }
+2... Nc6 { Schwarz deckt e5 gegen deinen Lb2. }
 3. e3 { Öffnet den Läufer f1 und stützt d4. [%cal Gf1b5] [%hint Öffne den Läufer f1 und stütze d4.] }
-3... d5 { Schwarz nimmt die Mitte. }
+3... d5 { Schwarz nimmt die volle Mitte. }
 4. Bb5 { Fesselt den Springer c6 gegen e5. [%cal Gb5c6] [%hint Fessle den Springer, der e5 deckt.] }
-4... Bd6 { Weiß fesselt, Schwarz deckt. }
+4... Bd6 { Schwarz deckt e5 noch einmal. }
 5. f4 { Nimmt Raum und greift e5 an. [%cal Gf4e5] [%hint Nimm Raum und greif e5 an.] }
-5... Qh4+ { Weiß schlägt gegen e5 los. }
+5... Qh4+ { Schwarz gibt Schach und lockt g3 heraus. }
 6. g3 { Deckt das Schach und öffnet f4. [%cal Gg3h4] [%hint Decke das Schach und öffne f4.] }
-6... Qe7 { Schwarz gibt Schach und weicht. Droht: Sf6. }
+6... Qe7 { Die Dame deckt e5. Droht: Sf6. [%cal Rg8f6] }
 7. Nf3 { Entwickelt und deckt d4 und e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer, er deckt d4 und e5.] }
-7... Nf6 { Weiß entwickelt und deckt. Droht: exf4. }
+7... Nf6 { Schwarz entwickelt ganz natürlich und übersieht die Gabel auf e5. Droht: 0-0. }
 8. fxe5 { Dieser Bauer gabelt Läufer und Springer. Droht: exd6. [%cal Ge5d6,Ge5f6] [%hint Ein Bauer greift zwei Figuren an.] }
 8... Bxe5 { Schwarz nimmt einen Bauern für die Figur. }
 9. Nxe5 { Du gewinnst eine Figur. [%cal Ge5c6] [%hint Nimm den Läufer.] }

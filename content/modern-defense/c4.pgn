@@ -1,4 +1,20 @@
 [Event "Modern Defense: 3.c4 d6 4.Sc3 Sf6"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. } 1... g6 { Schwarz verzichtet auf ...e5 und baut zuerst den Läufer. [%cal Gg8g6] [%hint Bereite den Läufer auf der langen Diagonale vor.] } 2. d4 { Schwarz fianchettiert, Weiß nimmt die Mitte. } 2... Bg7 { Der Läufer drückt auf das Zentrum und b2. [%cal Gg7b2] [%hint Bring den Läufer auf die lange Diagonale.] } 3. c4 { Weiß nimmt am Damenflügel Raum. } 3... d6 { ...d6 stützt e5. [%cal Gd6e5] [%hint Stütze e5 mit einem Bauern.] } 4. Nc3 { Schwarz bremst e5, Weiß entwickelt. } 4... Nf6 { Der Springer greift e4 an. [%cal Gf6e4] [%hint Entwickle mit Druck auf e4.] } 5. Nf3 { Schwarz greift an. } 5... O-O { Rochiere kurz. [%hint Bring den König in Sicherheit.] } 6. Be2 { Weiß entwickelt. } 6... e5 { ...e5 hebelt d4. [%cal Ge7e5] [%hint Hebele das Zentrum mit einem Bauern auf.] } 7. O-O { Der ...e5-Hebel. } 7... Nc6 { Der Springer drückt auf d4. [%cal Gb8c6] [%hint Entwickle mit Druck auf d4.] } 8. d5 { Schwarz entwickelt, Weiß schiebt d5. Droht: dxc6. } 8... Ne7 { Der Springer zieht nach e7, dann ...f5. [%cal Gc6e7] [%hint Mach Platz für den Vorstoß am Königsflügel.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... g6 { Schwarz verzichtet auf ...e5 und baut zuerst den Läufer. [%cal Gg8g6] [%hint Bereite den Läufer auf der langen Diagonale vor.] }
+2. d4 { Weiß nimmt die volle Mitte. Du greifst sie später an. }
+2... Bg7 { Der Läufer drückt auf das Zentrum und b2. [%cal Gg7b2] [%hint Bring den Läufer auf die lange Diagonale.] }
+3. c4 { Weiß nimmt viel Raum. Droht: Sc3 mit fester Mitte. [%cal Rb1c3] }
+3... d6 { ...d6 stützt e5. [%cal Gd6e5] [%hint Stütze e5 mit einem Bauern.] }
+4. Nc3 { Weiß stützt e4 und d5. }
+4... Nf6 { Der Springer greift e4 an. [%cal Gf6e4] [%hint Entwickle mit Druck auf e4.] }
+5. Nf3 { Weiß entwickelt und kontrolliert e5. }
+5... O-O { Rochiere kurz. [%hint Bring den König in Sicherheit.] }
+6. Be2 { Weiß macht die Rochade frei. }
+6... e5 { ...e5 hebelt d4. [%cal Ge7e5] [%hint Hebele das Zentrum mit einem Bauern auf.] }
+7. O-O { Weiß ist sicher. }
+7... Nc6 { Der Springer drückt auf d4. [%cal Gb8c6] [%hint Entwickle mit Druck auf d4.] }
+8. d5 { Weiß jagt den Springer und schließt die Mitte. Droht: dxc6. [%cal Rd5c6] }
+8... Ne7 { Der Springer zieht nach e7, dann ...f5. [%cal Gc6e7] [%hint Mach Platz für den Vorstoß am Königsflügel.] }
+*

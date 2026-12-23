@@ -1,4 +1,21 @@
 [Event "Modern Defense: 2.Sf3 Lg7: Gabeltrick auf e4"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. } 1... g6 { Schwarz verzichtet auf ...e5 und baut zuerst den Läufer. [%cal Gg8g6] [%hint Bereite den Läufer auf der langen Diagonale vor.] } 2. Nf3 { Weiß entwickelt sich und wartet mit d4. [%cal Rf3d4] } 2... Bg7 { Der Läufer zielt sofort über die lange Diagonale. [%cal Gg7b2] [%hint Stell den Königsläufer auf seine Diagonale.] } 3. d4 { Weiß entwickelt. } 3... d6 { Bremst den e-Bauern und öffnet den Lc8. [%cal Gd6e5] [%hint Verhindere den Vorstoß im Zentrum.] } ( 3... e6 ) 4. Nc3 { Schwarz stützt e5. } 4... Nf6 { Setzt den Bauern e4 unter Druck. [%cal Gf6e4] [%hint Entwickle den Königsspringer mit Angriff.] } 5. Bc4 { Schwarz entwickelt, Weiß zielt auf f7. } 5... O-O { König weg, der Turm hilft f7 zu decken. [%cal Gf8f7] [%hint Bring den König in Sicherheit.] } 6. O-O { Beide rochieren. } 6... Nxe4 { Der Trick: Nach Sxe4 folgt ...d5. [%cal Gd6d5] [%hint Gib kurz eine Figur für das Zentrum.] } ( 6... Nbd7 $2 { Weiß spielt e5, dein Sf6 muss weg und e6 folgt. } ) ( 6... Bg4 ) 7. Nxe4 { Schwarz tauscht auf e4. Droht: Sg3. } 7... d5 { Ein Bauer greift Lc4 und Se4 zugleich an. [%cal Gd5c4,Gd5e4] [%hint Gabel zwei Figuren mit einem Bauern.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... g6 { Schwarz verzichtet auf ...e5 und baut zuerst den Läufer. [%cal Gg8g6] [%hint Bereite den Läufer auf der langen Diagonale vor.] }
+2. Nf3 { Weiß entwickelt sich und wartet mit d4. [%cal Rf3d4] }
+2... Bg7 { Der Läufer zielt sofort über die lange Diagonale. [%cal Gg7b2] [%hint Stell den Königsläufer auf seine Diagonale.] }
+3. d4 { Weiß nimmt die volle Mitte. }
+3... d6 { Bremst den e-Bauern und öffnet den Lc8. [%cal Gd6e5] [%hint Verhindere den Vorstoß im Zentrum.] }
+( 3... e6 )
+4. Nc3 { Weiß deckt e4. }
+4... Nf6 { Setzt den Bauern e4 unter Druck. [%cal Gf6e4] [%hint Entwickle den Königsspringer mit Angriff.] }
+5. Bc4 { Weiß schaut nach f7. Droht: e5. [%cal Re4e5] }
+5... O-O { König weg, der Turm hilft f7 zu decken. [%cal Gf8f7] [%hint Bring den König in Sicherheit.] }
+6. O-O { Weiß ist sicher, aber e4 hängt taktisch. Droht: e5. [%cal Re4e5] }
+6... Nxe4 { Der Trick: Nach Sxe4 folgt ...d5. [%cal Gd6d5] [%hint Gib kurz eine Figur für das Zentrum.] }
+( 6... Nbd7? { Weiß spielt e5, dein Sf6 muss weg und e6 folgt. } )
+( 6... Bg4 )
+7. Nxe4 { Weiß nimmt. Mit d5 gabelst du Läufer und Springer. }
+7... d5 { Ein Bauer greift Lc4 und Se4 zugleich an. [%cal Gd5c4,Gd5e4] [%hint Gabel zwei Figuren mit einem Bauern.] }
+*

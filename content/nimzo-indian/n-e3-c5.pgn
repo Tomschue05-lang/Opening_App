@@ -1,4 +1,22 @@
 [Event "Nimzo-Indian Defense: 4.e3 c5"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum. } 1... Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Zentrumsbauer.] } 2. c4 { Schwarz hält e4 auf, Weiß nimmt Raum. } 2... e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] } 3. Nc3 { Schwarz öffnet den Königsläufer. Droht: e4. } 3... Bb4 { Der Läufer fesselt Sc3 und kontrolliert e4. [%cal Gb4c3,Gb4e1] [%hint Fessle den Springer und kontrolliere e4.] } 4. e3 { Weiß entwickelt. } 4... c5 { Der c-Bauer greift d4 an. [%cal Gc7c5] [%hint Greif d4 mit dem Flügelbauern an.] } 5. Bd3 { Schwarz schlägt ins Zentrum. } 5... Nc6 { Springer greift d4 an. [%cal Gb8c6] [%hint Entwickle mit Druck auf d4.] } 6. Nf3 { Schwarz entwickelt. } 6... Bxc3+ { Tausch gibt Weiß Doppelbauern. [%cal Gb4c3] [%hint Tausche den Läufer und schaffe Doppelbauern.] } 7. bxc3 { Schwarz tauscht. } 7... d6 { Das Zentrum hält mit ...e5. [%cal Ge6e5] [%hint Stütze e5 mit einem Bauern.] } 8. O-O { Schwarz stützt e5. } 8... e5 { Du übernimmst das Zentrum. [%cal Gd6e5] [%hint Übernimm das Zentrum mit einem Bauern.] } 9. Nd2 { Der ...e5-Hebel. } 9... O-O { Rochiere. [%hint Bring den König in Sicherheit.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Zentrumsbauer.] }
+2. c4 { Weiß nimmt Raum und kontrolliert d5. }
+2... e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] }
+3. Nc3 { Weiß plant e4. }
+3... Bb4 { Der Läufer fesselt Sc3 und kontrolliert e4. [%cal Gb4c3,Gb4e1] [%hint Fessle den Springer und kontrolliere e4.] }
+4. e3 { Rubinstein: Weiß entwickelt ruhig und stützt d4. }
+4... c5 { Der c-Bauer greift d4 an. [%cal Gc7c5] [%hint Greif d4 mit dem Flügelbauern an.] }
+5. Bd3 { Weiß schaut nach h7 und stützt e4. }
+5... Nc6 { Springer greift d4 an. [%cal Gb8c6] [%hint Entwickle mit Druck auf d4.] }
+6. Nf3 { Weiß entwickelt und kontrolliert e5. }
+6... Bxc3+ { Tausch gibt Weiß Doppelbauern. [%cal Gb4c3] [%hint Tausche den Läufer und schaffe Doppelbauern.] }
+7. bxc3 { Weiß nimmt zurück und hat Doppelbauern. [%csl Gc3,Gc4] }
+7... d6 { Das Zentrum hält mit ...e5. [%cal Ge6e5] [%hint Stütze e5 mit einem Bauern.] }
+8. O-O { Weiß ist sicher. }
+8... e5 { Du übernimmst das Zentrum. [%cal Gd6e5] [%hint Übernimm das Zentrum mit einem Bauern.] }
+9. Nd2 { Weiß bereitet f4 oder Se4 vor. }
+9... O-O { Rochiere. [%hint Bring den König in Sicherheit.] }
+*

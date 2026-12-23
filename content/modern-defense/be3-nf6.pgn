@@ -1,4 +1,16 @@
 [Event "Modern Defense: 4.Le3 Sf6: Dd2 und f3"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. } 1... g6 { Schwarz verzichtet auf ...e5 und baut zuerst den Läufer. [%cal Gg8g6] [%hint Bereite den Läufer auf der langen Diagonale vor.] } 2. d4 { Schwarz fianchettiert, Weiß nimmt die Mitte. } 2... Bg7 { Der Läufer drückt auf das Zentrum und b2. [%cal Gg7b2] [%hint Bring den Läufer auf die lange Diagonale.] } 3. Nc3 { Weiß entwickelt. } 3... d6 { ...d6 hält e5 im Blick, das Zentrum bleibt flexibel. [%cal Gd6e5] [%hint Stütze e5 mit einem Bauern.] } 4. Be3 { Schwarz stützt e5, Weiß deckt. } 4... Nf6 { Der Springer greift e4 an. [%cal Gf6e4] [%hint Entwickle mit Druck auf e4.] } 5. Qd2 { Schwarz entwickelt. } 5... O-O { Erst rochieren, dann Hebel. [%hint Bring zuerst den König in Sicherheit.] } 6. f3 { Schwarz rochiert, Weiß stützt e4. } 6... c6 { ...c6 bereitet ...d5 oder ...b5 vor. [%cal Gc6d5] [%hint Bereite einen Zentrumsvorstoß vor.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... g6 { Schwarz verzichtet auf ...e5 und baut zuerst den Läufer. [%cal Gg8g6] [%hint Bereite den Läufer auf der langen Diagonale vor.] }
+2. d4 { Weiß nimmt die volle Mitte. Du greifst sie später an. }
+2... Bg7 { Der Läufer drückt auf das Zentrum und b2. [%cal Gg7b2] [%hint Bring den Läufer auf die lange Diagonale.] }
+3. Nc3 { Weiß deckt e4 und entwickelt. }
+3... d6 { ...d6 hält e5 im Blick, das Zentrum bleibt flexibel. [%cal Gd6e5] [%hint Stütze e5 mit einem Bauern.] }
+4. Be3 { Weiß plant Dd2 und Lh6, um deinen Lg7 zu tauschen. }
+4... Nf6 { Der Springer greift e4 an. [%cal Gf6e4] [%hint Entwickle mit Druck auf e4.] }
+5. Qd2 { Weiß plant Lh6 und die lange Rochade. }
+5... O-O { Erst rochieren, dann Hebel. [%hint Bring zuerst den König in Sicherheit.] }
+6. f3 { Weiß stützt e4 und plant g4. Droht: 0-0-0 mit h4. }
+6... c6 { ...c6 bereitet ...d5 oder ...b5 vor. [%cal Gc6d5] [%hint Bereite einen Zentrumsvorstoß vor.] }
+*

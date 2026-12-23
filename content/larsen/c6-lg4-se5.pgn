@@ -1,4 +1,17 @@
 [Event "Nimzo-Larsen Attack: 1...c6 2.Lb2 d5 3.e3 Sf6 4.Sf3"]
 [Result "*"]
 
-1. b3 { Der Läufer will auf die lange Diagonale. [%cal Gc1b2] [%hint Öffne die lange Diagonale für den Läufer.] } 1... c6 { Der Bauer stützt ...d5. [%cal Rc6d5] } 2. Bb2 { Der Läufer steht auf der Diagonale nach g7. [%cal Gb2g7] [%hint Nutze zuerst dein Fianchetto.] } 2... d5 { Schwarz nimmt Raum in der Mitte. } 3. e3 { Du befreist den Lf1 und bleibst elastisch. [%csl Yd4] [%hint Halte das Zentrum klein.] } 3... Nf6 { Weiß stützt und öffnet den Lf1. } 4. Nf3 { Ein natürlicher Zug, der e5 überwacht. [%cal Gf3e5] [%hint Entwickle den Springer zum Zentrum.] } 4... Bg4 { Schwarz fesselt den Sf3. } 5. Be2 { Du nimmst dem Lg4 die Fesselung. [%cal Ge2f3] [%hint Schütz den Springer vor dem Läufer.] } 5... e6 { Weiß entfesselt. } 6. Ne5 { Der Springer springt vor und greift den Lg4 an. [%cal Ge5g4,Ge2g4] [%hint Zieh die Figur mit Angriff nach vorn.] } 6... Bxe2 { Weiß springt nach e5. Droht: Lxd1. } 7. Qxe2 { Die Dame schlägt zurück, e5 bleibt besetzt. [%csl Ye5] [%hint Nimm mit der Dame zurück.] } *
+1. b3 { Der Läufer will auf die lange Diagonale. [%cal Gc1b2] [%hint Öffne die lange Diagonale für den Läufer.] }
+1... c6 { Der Bauer stützt ...d5. [%cal Rc6d5] }
+2. Bb2 { Der Läufer steht auf der Diagonale nach g7. [%cal Gb2g7] [%hint Nutze zuerst dein Fianchetto.] }
+2... d5 { Schwarz besetzt die Mitte. }
+3. e3 { Du befreist den Lf1 und bleibst elastisch. [%csl Yd4] [%hint Halte das Zentrum klein.] }
+3... Nf6 { Schwarz entwickelt und kontrolliert e4. }
+4. Nf3 { Ein natürlicher Zug, der e5 überwacht. [%cal Gf3e5] [%hint Entwickle den Springer zum Zentrum.] }
+4... Bg4 { Schwarz fesselt den Sf3. }
+5. Be2 { Du nimmst dem Lg4 die Fesselung. [%cal Ge2f3] [%hint Schütz den Springer vor dem Läufer.] }
+5... e6 { Schwarz stützt d5 und öffnet dem Lf8 den Weg. }
+6. Ne5 { Der Springer springt vor und greift den Lg4 an. [%cal Ge5g4,Ge2g4] [%hint Zieh die Figur mit Angriff nach vorn.] }
+6... Bxe2 { Schwarz tauscht die Läufer. Droht: Lxd1. [%cal Re2d1] }
+7. Qxe2 { Die Dame schlägt zurück, e5 bleibt besetzt. [%csl Ye5] [%hint Nimm mit der Dame zurück.] }
+*

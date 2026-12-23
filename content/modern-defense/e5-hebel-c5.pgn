@@ -1,4 +1,21 @@
 [Event "Modern Defense: 3.e5 d6 mit den Hebeln ...dxe5 und ...c5"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. } 1... g6 { Schwarz verzichtet auf ...e5 und baut zuerst den Läufer. [%cal Gg8g6] [%hint Bereite den Läufer auf der langen Diagonale vor.] } 2. d4 { Schwarz fianchettiert, Weiß nimmt die Mitte. } 2... Bg7 { Der Läufer drückt auf das Zentrum und b2. [%cal Gg7b2] [%hint Bring den Läufer auf die lange Diagonale.] } 3. e5 { Weiß nimmt sich Raum und sperrt dein Feld f6. [%cal Re5f6] } 3... d6 { Greift den vorgerückten Bauern sofort an. [%cal Gd6e5] [%hint Hebel sofort gegen die weiße Spitze.] } ( 3... e6 $2 { Weiß behält den Raum, und dein Lc8 bleibt eingesperrt. } ) 4. f4 { Weiß baut ein großes Zentrum mit f4. Droht: Sf3. } 4... dxe5 { Du schlägst den Bauern e5, deine Dame blickt auf d4. [%cal Gd8d4] [%hint Löse die Spannung zu deinen Gunsten.] } 5. fxe5 { Schwarz tauscht auf e5. Droht: Sf3. } 5... c5 { Der zweite Hebel zielt auf den Bauern d4. [%cal Gc5d4] [%hint Greif die neue Spitze von der Seite an.] } ( 5... Nc6 $2 { Weiß antwortet mit Sf3 und Lb5 und hält das Zentrum. } ) ( 5... e6 $2 { Weiß bekommt Zeit für Sf3, Sc3 und Se4. } ) 6. c3 { Schwarz kontert mit ...c5. } 6... cxd4 { Nach cxd4 steht der d-Bauer ohne Bauernstütze da. [%cal Gd4c3] [%hint Tausch in der Mitte und schaff dir ein Ziel.] } 7. cxd4 { Schwarz tauscht auf d4. } 7... Nc6 { Der Springer greift e5 und d4 an. [%cal Gc6e5,Gc6d4] [%hint Verstärke den Druck mit dem Damenspringer.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... g6 { Schwarz verzichtet auf ...e5 und baut zuerst den Läufer. [%cal Gg8g6] [%hint Bereite den Läufer auf der langen Diagonale vor.] }
+2. d4 { Weiß nimmt die volle Mitte. Du greifst sie später an. }
+2... Bg7 { Der Läufer drückt auf das Zentrum und b2. [%cal Gg7b2] [%hint Bring den Läufer auf die lange Diagonale.] }
+3. e5 { Weiß nimmt sich Raum und sperrt dein Feld f6. [%cal Re5f6] }
+3... d6 { Greift den vorgerückten Bauern sofort an. [%cal Gd6e5] [%hint Hebel sofort gegen die weiße Spitze.] }
+( 3... e6? { Weiß behält den Raum, und dein Lc8 bleibt eingesperrt. } )
+4. f4 { Weiß stützt e5 und nimmt viel Raum. }
+4... dxe5 { Du schlägst den Bauern e5, deine Dame blickt auf d4. [%cal Gd8d4] [%hint Löse die Spannung zu deinen Gunsten.] }
+5. fxe5 { Weiß nimmt zurück. Die Mitte ist groß, aber hohl. Droht: Sf3. [%cal Rg1f3] }
+5... c5 { Der zweite Hebel zielt auf den Bauern d4. [%cal Gc5d4] [%hint Greif die neue Spitze von der Seite an.] }
+( 5... Nc6? { Weiß antwortet mit Sf3 und Lb5 und hält das Zentrum. } )
+( 5... e6? { Weiß bekommt Zeit für Sf3, Sc3 und Se4. } )
+6. c3 { Weiß stützt d4. }
+6... cxd4 { Nach cxd4 steht der d-Bauer ohne Bauernstütze da. [%cal Gd4c3] [%hint Tausch in der Mitte und schaff dir ein Ziel.] }
+7. cxd4 { Weiß nimmt zurück. Sc6 greift d4 und e5 an. }
+7... Nc6 { Der Springer greift e5 und d4 an. [%cal Gc6e5,Gc6d4] [%hint Verstärke den Druck mit dem Damenspringer.] }
+*

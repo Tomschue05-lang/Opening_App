@@ -1,4 +1,30 @@
 [Event "Königsindisch: Klassisch 9.Se1 (Mar del Plata)"]
 [Result "*"]
 
-1. d4 { Weiß besetzt die Mitte. } 1... Nf6 { Flexibel: kein Bauer im Zentrum, erst entwickeln. [%hint Entwickle den Königsspringer.] } 2. c4 { Weiß nimmt Raum, Schwarz hält e4 auf. } 2... g6 { Fianchetto: Der Läufer kommt nach g7. [%cal Gf8g7] [%hint Bereite das Fianchetto vor.] } 3. Nc3 { Schwarz fianchettiert, Weiß entwickelt. } 3... Bg7 { Der Läufer drückt auf die lange Diagonale. [%cal Gg7d4] [%hint Läufer auf die lange Diagonale.] } 4. e4 { Schwarz lässt Weiß e4 spielen und zielt später darauf. } 4... d6 { Weiß bekommt das Zentrum, du greifst es später an. [%hint Der d-Bauer ein Feld.] } 5. Nf3 { Aufbau mit e4, d4, Sf3: Weiß hat die Mitte. } 5... O-O { Schwarz rochiert. [%hint Rochiere.] } 6. Be2 { Weiß entwickelt. } 6... e5 { Der typische Hebel: Kampf um d4. [%cal Ge5d4] [%hint Greif das Zentrum mit dem e-Bauern an.] } 7. O-O { Schwarz schlägt mit ...e5, Weiß rochiert. } 7... Nc6 { Druck auf d4, Weiß muss sich entscheiden. [%cal Gc6d4] [%hint Mehr Druck auf d4.] } 8. d5 { Weiß schiebt d5 und sperrt das Zentrum. Droht: dxc6. } 8... Ne7 { Das Zentrum ist zu: Du greifst am Königsflügel an. [%cal Ge7g6] [%hint Zieh den Springer Richtung Königsflügel.] } 9. Ne1 { Schwarz rochiert und bringt den Springer nach e7, Weiß weicht. } 9... Nd7 { Macht Platz für ...f5. [%cal Gf7f5] [%hint Mach den Weg frei für den f-Bauern.] } 10. Be3 { Weiß entwickelt, Schwarz bereitet ...f5 vor. } 10... f5 { Der Hebel gegen e4. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] } 11. f3 { Schwarz greift e4 an. } 11... f4 { Schließt den Königsflügel, dann ...g5-g4. [%cal Gg7g5] [%hint Schieb den f-Bauern weiter.] } 12. Bf2 { Schwarz schiebt f4 und baut den Angriff auf. } 12... g5 { Der Bauernsturm beginnt. [%cal Gg5g4] [%hint Stürm mit dem g-Bauern.] } 13. Rc1 { Schwarz jagt den Läufer weiter. } 13... Ng6 { Dann ...Tf7, ...h5 und ...g4. [%cal Gh7h5] [%hint Bring den Springer nach g6.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... Nf6 { Flexibel: kein Bauer im Zentrum, erst entwickeln. [%hint Entwickle den Königsspringer.] }
+2. c4 { Weiß nimmt Raum und kontrolliert d5. }
+2... g6 { Fianchetto: Der Läufer kommt nach g7. [%cal Gf8g7] [%hint Bereite das Fianchetto vor.] }
+3. Nc3 { Weiß bereitet e4 vor. Droht: e4. [%cal Re2e4] }
+3... Bg7 { Der Läufer drückt auf die lange Diagonale. [%cal Gg7d4] [%hint Läufer auf die lange Diagonale.] }
+4. e4 { Weiß baut die große Mitte auf. Du lässt es zu und greifst sie später an. }
+4... d6 { Weiß bekommt das Zentrum, du greifst es später an. [%hint Der d-Bauer ein Feld.] }
+5. Nf3 { Weiß entwickelt und kontrolliert e5. }
+5... O-O { Dein König ist sicher. Jetzt kommt e5. [%cal Ge7e5] }
+6. Be2 { Weiß macht die Rochade frei. }
+6... e5 { Der typische Hebel: Kampf um d4. [%cal Ge5d4] [%hint Greif das Zentrum mit dem e-Bauern an.] }
+7. O-O { Weiß ist sicher. }
+7... Nc6 { Druck auf d4, Weiß muss sich entscheiden. [%cal Gc6d4] [%hint Mehr Druck auf d4.] }
+8. d5 { Weiß jagt den Springer und schließt die Mitte. Droht: dxc6. [%cal Rd5c6] }
+8... Ne7 { Das Zentrum ist zu: Du greifst am Königsflügel an. [%cal Ge7g6] [%hint Zieh den Springer Richtung Königsflügel.] }
+9. Ne1 { Weiß will den Springer nach d3 bringen und c5 spielen. }
+9... Nd7 { Macht Platz für ...f5. [%cal Gf7f5] [%hint Mach den Weg frei für den f-Bauern.] }
+10. Be3 { Weiß stützt c5. }
+10... f5 { Der Hebel gegen e4. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+11. f3 { Weiß stützt e4. }
+11... f4 { Schließt den Königsflügel, dann ...g5-g4. [%cal Gg7g5] [%hint Schieb den f-Bauern weiter.] }
+12. Bf2 { Der Läufer weicht aus und stützt c5. }
+12... g5 { Der Bauernsturm beginnt. [%cal Gg5g4] [%hint Stürm mit dem g-Bauern.] }
+13. Rc1 { Weiß bereitet den Durchbruch c5 vor. }
+13... Ng6 { Dann ...Tf7, ...h5 und ...g4. [%cal Gh7h5] [%hint Bring den Springer nach g6.] }
+*

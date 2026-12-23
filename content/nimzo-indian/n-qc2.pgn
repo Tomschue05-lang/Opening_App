@@ -1,4 +1,26 @@
 [Event "Nimzo-Indian Defense: 4.Dc2: Klassische Variante"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum. } 1... Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Zentrumsbauer.] } 2. c4 { Schwarz hält e4 auf, Weiß nimmt Raum. } 2... e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] } 3. Nc3 { Schwarz öffnet den Königsläufer. Droht: e4. } 3... Bb4 { Der Läufer fesselt Sc3 und kontrolliert e4. [%cal Gb4c3,Gb4e1] [%hint Fessle den Springer und kontrolliere e4.] } 4. Qc2 { Weiß deckt mit der Dame. } 4... O-O { Rochiere, erst dann entscheidet der Läufer. [%hint Bring zuerst den König in Sicherheit.] } 5. a3 { Schwarz rochiert. Droht: axb4. } 5... Bxc3+ { Du tauschst den Läufer gegen den Sc3 und gibst Weiß Doppelbauern. [%cal Gb4c3] [%hint Tausche den Läufer gegen den Springer.] } 6. Qxc3 { Schwarz tauscht mit Damenzug. } 6... b6 { Vorbereitung für Lb7. [%cal Gc8b7] [%hint Bereite den Damenläufer vor.] } 7. Bg5 { Schwarz fesselt, Weiß zieht Läufer. } 7... Bb7 { Der Läufer drückt auf die lange Diagonale. [%cal Gb7e4] [%hint Bring den Läufer auf die lange Diagonale.] } 8. f3 { Schwarz stellt den Läufer, Weiß stützt. } 8... h6 { Frag den Läufer, dann kommt ...d5. [%hint Frag den Läufer, dann folgt dein Zentrumszug.] } 9. Bh4 { Schwarz fragt den Läufer. } 9... d5 { Besetzt das Zentrum. [%cal Gd7d5] [%hint Besetze das Zentrum.] } 10. e3 { Schwarz besetzt das Zentrum. } 10... Nbd7 { Schwarz entwickelt. [%hint Entwickle den zweiten Springer.] } 11. cxd5 { Schwarz nimmt zurück. Droht: dxe6. } 11... Nxd5 { Tausch und Druck auf die Dc3. [%cal Gd5c3] [%hint Tausche und setz die Dame unter Druck.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Zentrumsbauer.] }
+2. c4 { Weiß nimmt Raum und kontrolliert d5. }
+2... e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] }
+3. Nc3 { Weiß plant e4. }
+3... Bb4 { Der Läufer fesselt Sc3 und kontrolliert e4. [%cal Gb4c3,Gb4e1] [%hint Fessle den Springer und kontrolliere e4.] }
+4. Qc2 { Weiß vermeidet Doppelbauern und stützt e4. Droht: e4. [%cal Re2e4] }
+4... O-O { Rochiere, erst dann entscheidet der Läufer. [%hint Bring zuerst den König in Sicherheit.] }
+5. a3 { Weiß fragt den Läufer. Droht: axb4. [%cal Ra3b4] }
+5... Bxc3+ { Du tauschst den Läufer gegen den Sc3 und gibst Weiß Doppelbauern. [%cal Gb4c3] [%hint Tausche den Läufer gegen den Springer.] }
+6. Qxc3 { Weiß hat das Läuferpaar ohne Doppelbauern, aber Zeit verloren. }
+6... b6 { Vorbereitung für Lb7. [%cal Gc8b7] [%hint Bereite den Damenläufer vor.] }
+7. Bg5 { Weiß fesselt den Sf6. }
+7... Bb7 { Der Läufer drückt auf die lange Diagonale. [%cal Gb7e4] [%hint Bring den Läufer auf die lange Diagonale.] }
+8. f3 { Weiß nimmt dir e4 und plant e4. }
+8... h6 { Frag den Läufer, dann kommt ...d5. [%hint Frag den Läufer, dann folgt dein Zentrumszug.] }
+9. Bh4 { Weiß hält die Fesselung. }
+9... d5 { Besetzt das Zentrum. [%cal Gd7d5] [%hint Besetze das Zentrum.] }
+10. e3 { Weiß stützt d4 und deckt c4. }
+10... Nbd7 { Du entwickelst und deckst den Sf6. [%cal Gd7f6] }
+11. cxd5 { Weiß tauscht. Mit Sxd5 greifst du die Dame an und bietest Tausch. Droht: dxe6. [%cal Rd5e6] }
+11... Nxd5 { Tausch und Druck auf die Dc3. [%cal Gd5c3] [%hint Tausche und setz die Dame unter Druck.] }
+*

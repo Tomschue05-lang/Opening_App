@@ -1,4 +1,16 @@
 [Event "Nimzo-Larsen Attack: 2...e5 3.e3 Sf6 4.Lb5+ Sbd7"]
 [Result "*"]
 
-1. b3 { Der Läufer will auf die lange Diagonale. [%cal Gc1b2] [%hint Öffne die lange Diagonale für den Läufer.] } 1... d6 { Schwarz stützt ...e5 und öffnet den Lc8. [%cal Rc8g4] } 2. Bb2 { Dein Läufer beherrscht sofort die lange Diagonale. [%cal Gb2g7] [%hint Entwickle den Damenläufer.] } 2... e5 { Schwarz spielt ...e5 und nimmt Raum. } 3. e3 { Der e-Bauer hält d4 und öffnet den Lf1. [%csl Yd4] [%hint Mach dem anderen Läufer den Weg frei.] } 3... Nf6 { Weiß hält dagegen. } 4. Bb5+ { Du gibst Schach und störst die Entwicklung. [%cal Gb5e8] [%hint Nutze die offene Diagonale zum König.] } ( 4. Nf3 ) 4... Nbd7 { Weiß fesselt, Schwarz blockt. } 5. Be2 { Der Läufer geht zurück, der Sd7 verstellt den Lc8. [%cal Ge2f3] [%hint Zieh den Läufer in Ruhe zurück.] } 5... d5 { Schwarz nimmt die Mitte. } 6. c4 { Du greifst d5 an, bevor Schwarz sich festsetzt. [%cal Gc4d5] [%hint Rüttle am neuen schwarzen Zentrum.] } *
+1. b3 { Der Läufer will auf die lange Diagonale. [%cal Gc1b2] [%hint Öffne die lange Diagonale für den Läufer.] }
+1... d6 { Schwarz stützt ...e5 und öffnet den Lc8. [%cal Rc8g4] }
+2. Bb2 { Dein Läufer beherrscht sofort die lange Diagonale. [%cal Gb2g7] [%hint Entwickle den Damenläufer.] }
+2... e5 { Schwarz schließt deinem Lb2 die Diagonale. }
+3. e3 { Der e-Bauer hält d4 und öffnet den Lf1. [%csl Yd4] [%hint Mach dem anderen Läufer den Weg frei.] }
+3... Nf6 { Schwarz kontrolliert d5 und e4. }
+4. Bb5+ { Du gibst Schach und störst die Entwicklung. [%cal Gb5e8] [%hint Nutze die offene Diagonale zum König.] }
+( 4. Nf3 )
+4... Nbd7 { Schwarz blockt das Schach und deckt e5. }
+5. Be2 { Der Läufer geht zurück, der Sd7 verstellt den Lc8. [%cal Ge2f3] [%hint Zieh den Läufer in Ruhe zurück.] }
+5... d5 { Schwarz nimmt nun doch die volle Mitte. }
+6. c4 { Du greifst d5 an, bevor Schwarz sich festsetzt. [%cal Gc4d5] [%hint Rüttle am neuen schwarzen Zentrum.] }
+*

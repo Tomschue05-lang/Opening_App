@@ -1,4 +1,21 @@
 [Event "London System: 3.dxc5 Sc6: Gegengambit mit ...e5"]
 [Result "*"]
 
-1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... d5 { Du besetzt das Zentrum und befreist den Lc8. [%csl Ye4] [%hint Stell dich mit einem Bauern in die Mitte.] } ( 1... Nf6 ) 2. Bf4 { Weiß entwickelt den Läufer nach f4. } 2... c5 { Sofortiger Angriff auf d4, bevor Weiß sich einrichtet. [%cal Gc5d4] [%hint Rüttle am weißen Zentrumsbauern.] } 3. dxc5 { Weiß greift zu und will den Bauern behalten. [%csl Rc5] } 3... Nc6 { Erst entwickeln, den Bauern c5 holst du später. [%cal Ge7e5] [%hint Entwickle erst, statt gleich zurückzuschlagen.] } 4. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. Droht: Lb5. } 4... e5 { Du nimmst das Zentrum und befragst den Läufer. [%cal Ge5f4,Gf8c5] [%hint Ein zweiter Bauer soll mit Tempo vorrücken.] } 5. Bg3 { Weiß zieht den Läufer nach g3. Droht: Sf3. } 5... Bxc5 { Der Bauer ist zurück, dein Läufer zielt auf e3. [%cal Gc5e3] [%hint Jetzt ist die Zeit zum Einsammeln.] } 6. Bb5 { Weiß entwickelt den Läufer nach b5 und fesselt den Springer c6. Droht: Lxe5. } 6... Ne7 { Der zweite Springer stützt c6 und d5. [%cal Ge7c6,Ge7d5] [%hint Deck den gefesselten Springer mit dem zweiten.] } 7. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. Droht: Lxc6+. } 7... Bb4+ { Schach mit Tempo, bevor du d4 spielst. [%cal Gb4e1] [%hint Ein Schach bringt dich nach vorn.] } 8. Nc3 { Weiß entwickelt den Springer nach c3. Droht: Lxc6+. } 8... d4 { Der Bauer greift den gefesselten Sc3 an. [%cal Gd4c3] [%hint Nutze die Fesselung mit einem Bauernstoß.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... d5 { Du besetzt das Zentrum und befreist den Lc8. [%csl Ye4] [%hint Stell dich mit einem Bauern in die Mitte.] }
+( 1... Nf6 )
+2. Bf4 { Der London-Aufbau. Greife sofort mit c5 an. }
+2... c5 { Sofortiger Angriff auf d4, bevor Weiß sich einrichtet. [%cal Gc5d4] [%hint Rüttle am weißen Zentrumsbauern.] }
+3. dxc5 { Weiß greift zu und will den Bauern behalten. [%csl Rc5] }
+3... Nc6 { Erst entwickeln, den Bauern c5 holst du später. [%cal Ge7e5] [%hint Entwickle erst, statt gleich zurückzuschlagen.] }
+4. e3 { Weiß will den Bauern c5 behalten. Droht: Sf3 mit Kontrolle über e5. [%cal Rg1f3] }
+4... e5 { Du nimmst das Zentrum und befragst den Läufer. [%cal Ge5f4,Gf8c5] [%hint Ein zweiter Bauer soll mit Tempo vorrücken.] }
+5. Bg3 { Der Läufer weicht aus und greift e5 an. }
+5... Bxc5 { Der Bauer ist zurück, dein Läufer zielt auf e3. [%cal Gc5e3] [%hint Jetzt ist die Zeit zum Einsammeln.] }
+6. Bb5 { Weiß fesselt den Sc6. Droht: Lxe5. [%cal Rg3e5] }
+6... Ne7 { Der zweite Springer stützt c6 und d5. [%cal Ge7c6,Ge7d5] [%hint Deck den gefesselten Springer mit dem zweiten.] }
+7. c4 { Weiß greift d5 an, öffnet aber seinen König. Droht: Lxc6+. [%cal Rb5c6] }
+7... Bb4+ { Schach mit Tempo, bevor du d4 spielst. [%cal Gb4e1] [%hint Ein Schach bringt dich nach vorn.] }
+8. Nc3 { Weiß blockt. Mit d4 greifst du den gefesselten Springer an. Droht: Lxc6+. [%cal Rb5c6] }
+8... d4 { Der Bauer greift den gefesselten Sc3 an. [%cal Gd4c3] [%hint Nutze die Fesselung mit einem Bauernstoß.] }
+*

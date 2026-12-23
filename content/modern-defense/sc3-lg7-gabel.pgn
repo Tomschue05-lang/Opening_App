@@ -1,4 +1,20 @@
 [Event "Modern Defense: 2.Sc3 Lg7 3.Sf3: derselbe Gabeltrick"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. } 1... g6 { Schwarz verzichtet auf ...e5 und baut zuerst den Läufer. [%cal Gg8g6] [%hint Bereite den Läufer auf der langen Diagonale vor.] } 2. Nc3 { Weiß deckt e4 und hält d4 offen. [%cal Rc3e4] } 2... Bg7 { Der Läufer nimmt den Sc3 ins Visier. [%cal Gg7c3] [%hint Entwickle den Läufer auf die lange Diagonale.] } 3. Nf3 { Weiß entwickelt breit. } 3... d6 { Hält e5 auf und befreit den Lc8. [%cal Gd6e5] [%hint Verhindere den weißen Vorstoß.] } 4. d4 { Weiß nimmt das Zentrum. } 4... Nf6 { Der Springer stellt e4 auf die Probe. [%cal Gf6e4] [%hint Greif den e-Bauern mit dem Springer an.] } 5. Bc4 { Schwarz entwickelt, Weiß zielt auf f7. } 5... O-O { Erst rochieren, dann wird e4 zum Ziel. [%cal Gf6e4] [%hint Bereite den Schlag auf das Zentrum vor.] } 6. O-O { Beide rochieren. } 6... Nxe4 { Gib den Springer kurz her, ...d5 holt Material zurück. [%cal Gd6d5] [%hint Rechne mit dem Bauern, der danach folgt.] } ( 6... Nbd7 $2 { Nach e5 ist dein Sf6 angegriffen, und e6 folgt. } ) ( 6... Bg4 ) 7. Nxe4 { Schwarz tauscht auf e4. Droht: Sg3. } 7... d5 { Jetzt greift ein Bauer zwei Figuren an. [%cal Gd5c4,Gd5e4] [%hint Greif mit einem Bauern zwei Figuren an.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... g6 { Schwarz verzichtet auf ...e5 und baut zuerst den Läufer. [%cal Gg8g6] [%hint Bereite den Läufer auf der langen Diagonale vor.] }
+2. Nc3 { Weiß deckt e4 und hält d4 offen. [%cal Rc3e4] }
+2... Bg7 { Der Läufer nimmt den Sc3 ins Visier. [%cal Gg7c3] [%hint Entwickle den Läufer auf die lange Diagonale.] }
+3. Nf3 { Weiß entwickelt ruhig. }
+3... d6 { Hält e5 auf und befreit den Lc8. [%cal Gd6e5] [%hint Verhindere den weißen Vorstoß.] }
+4. d4 { Weiß nimmt die volle Mitte. }
+4... Nf6 { Der Springer stellt e4 auf die Probe. [%cal Gf6e4] [%hint Greif den e-Bauern mit dem Springer an.] }
+5. Bc4 { Weiß schaut nach f7. Droht: e5. [%cal Re4e5] }
+5... O-O { Erst rochieren, dann wird e4 zum Ziel. [%cal Gf6e4] [%hint Bereite den Schlag auf das Zentrum vor.] }
+6. O-O { Weiß ist sicher, aber e4 hängt taktisch. Droht: e5. [%cal Re4e5] }
+6... Nxe4 { Gib den Springer kurz her, ...d5 holt Material zurück. [%cal Gd6d5] [%hint Rechne mit dem Bauern, der danach folgt.] }
+( 6... Nbd7? { Nach e5 ist dein Sf6 angegriffen, und e6 folgt. } )
+( 6... Bg4 )
+7. Nxe4 { Weiß nimmt. Mit d5 gabelst du Läufer und Springer. }
+7... d5 { Jetzt greift ein Bauer zwei Figuren an. [%cal Gd5c4,Gd5e4] [%hint Greif mit einem Bauern zwei Figuren an.] }
+*

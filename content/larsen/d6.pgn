@@ -2,19 +2,19 @@
 [Result "*"]
 
 1. b3 { Der Läufer will auf die lange Diagonale. [%cal Gc1b2] [%hint Öffne die lange Diagonale für den Läufer.] }
-1... e5 { Schwarz besetzt das Zentrum. }
+1... e5 { Schwarz besetzt die Mitte. Dein Lb2 greift e5 an. }
 2. Bb2 { Der Läufer zielt auf g7 und e5. [%cal Gb2g7] [%hint Bring den Läufer auf die lange Diagonale.] }
 2... d6 { Schwarz stützt e5. }
 3. e3 { Öffnet den Läufer f1 und stützt d4. [%cal Gf1b5] [%hint Öffne den Läufer f1 und stütze d4.] }
-3... Nf6 { Weiß stützt d4. }
+3... Nf6 { Schwarz kontrolliert d5 und e4. }
 4. Bb5+ { Schach mit dem Läufer. [%cal Gb5e8] [%hint Fessle den Springer, der e5 deckt.] }
-4... c6 { Weiß gibt Schach, Schwarz blockt. Droht: cxb5. }
+4... c6 { Schwarz blockt und greift den Läufer an. Droht: cxb5. [%cal Rc6b5] }
 5. Bd3 { Der Läufer steht aktiv auf d3. [%cal Gd3h7] [%hint Der Läufer zielt auf den Königsflügel.] }
-5... Nbd7 { Schwarz entwickelt. }
+5... Nbd7 { Schwarz deckt e5. Droht: e4 gegen deinen Läufer. [%cal Re5e4] }
 6. c4 { Du machst dem Läufer das Feld c2 frei, sonst gabelt ...e4 ihn. [%cal Gd3c2,Gc4d5] [%hint Der Ld3 braucht ein Rückzugsfeld.] }
 ( 6. Nf3?? { Nach ...e4 sind Läufer und Springer zugleich angegriffen. [%cal Re5e4,Re4d3,Re4f3] } )
-6... d5 { Schwarz nimmt die Mitte. Droht: e4. }
-7. cxd5 { Du tauschst und öffnest die c-Linie. [%cal Gc4d5] [%hint Löse die Spannung.] }
-7... cxd5 { Schwarz nimmt zurück. Droht: e4. }
+6... d5 { Schwarz nimmt die Mitte. Droht: e4. [%cal Re5e4] }
+7. cxd5 { Du tauschst und öffnest die c-Linie. [%hint Löse die Spannung.] }
+7... cxd5 { Schwarz nimmt zurück. Droht: e4. [%cal Re5e4] }
 8. Ne2 { Der Springer geht nach e2, denn auf f3 stünde er in der Gabel. [%cal Gb1c3] [%hint Entwickle den Springer, ohne in die Gabel zu laufen.] }
 *

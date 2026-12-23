@@ -1,4 +1,18 @@
 [Event "Modern Defense: 4.Sf3 c6 5.Le2"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. } 1... g6 { Schwarz verzichtet auf ...e5 und baut zuerst den Läufer. [%cal Gg8g6] [%hint Bereite den Läufer auf der langen Diagonale vor.] } 2. d4 { Schwarz fianchettiert, Weiß nimmt die Mitte. } 2... Bg7 { Der Läufer drückt auf das Zentrum und b2. [%cal Gg7b2] [%hint Bring den Läufer auf die lange Diagonale.] } 3. Nc3 { Weiß entwickelt. } 3... d6 { ...d6 hält e5 im Blick, das Zentrum bleibt flexibel. [%cal Gd6e5] [%hint Stütze e5 mit einem Bauern.] } 4. Nf3 { Weiß baut das Zentrum mit Sc3. } 4... c6 { ...c6 stützt d5 und b5. [%cal Gc6d5] [%hint Stütze b5 und d5 mit einem Bauern.] } 5. Be2 { Schwarz plant ...d5. } 5... Nd7 { Der Springer hält e5 und c5 im Blick. [%cal Gb8d7] [%hint Entwickle den Springer mit Blick auf e5.] } 6. O-O { Schwarz bereitet ...e5 vor. } 6... e5 { ...e5 hebelt d4. [%cal Ge7e5] [%hint Hebele das Zentrum mit einem Bauern auf.] } 7. Re1 { Schwarz spielt ...e5, Weiß nimmt den Turm. } 7... Ngf6 { Der Springer deckt e4 und d5. [%cal Gg8f6] [%hint Entwickle den zweiten Springer.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... g6 { Schwarz verzichtet auf ...e5 und baut zuerst den Läufer. [%cal Gg8g6] [%hint Bereite den Läufer auf der langen Diagonale vor.] }
+2. d4 { Weiß nimmt die volle Mitte. Du greifst sie später an. }
+2... Bg7 { Der Läufer drückt auf das Zentrum und b2. [%cal Gg7b2] [%hint Bring den Läufer auf die lange Diagonale.] }
+3. Nc3 { Weiß deckt e4 und entwickelt. }
+3... d6 { ...d6 hält e5 im Blick, das Zentrum bleibt flexibel. [%cal Gd6e5] [%hint Stütze e5 mit einem Bauern.] }
+4. Nf3 { Weiß entwickelt und kontrolliert e5. }
+4... c6 { ...c6 stützt d5 und b5. [%cal Gc6d5] [%hint Stütze b5 und d5 mit einem Bauern.] }
+5. Be2 { Weiß macht die Rochade frei. }
+5... Nd7 { Der Springer hält e5 und c5 im Blick. [%cal Gb8d7] [%hint Entwickle den Springer mit Blick auf e5.] }
+6. O-O { Weiß ist sicher. }
+6... e5 { ...e5 hebelt d4. [%cal Ge7e5] [%hint Hebele das Zentrum mit einem Bauern auf.] }
+7. Re1 { Weiß deckt e4 und stützt e5. }
+7... Ngf6 { Der Springer deckt e4 und d5. [%cal Gg8f6] [%hint Entwickle den zweiten Springer.] }
+*

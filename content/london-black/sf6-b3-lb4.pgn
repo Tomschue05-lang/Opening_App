@@ -1,21 +1,21 @@
 [Event "London System: 4.b3 cxd4 5.exd4 und 10...Lb4+"]
 [Result "*"]
 
-1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. }
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
 1... Nf6 { Erst entwickeln und e4 bewachen, das Zentrum folgt später. [%cal Gf6e4] [%hint Bring zuerst eine Figur heraus.] }
 ( 1... d5 )
-2. Bf4 { Weiß entwickelt den Läufer nach f4. }
+2. Bf4 { Das London-System: Weiß baut fast gegen alles gleich auf. }
 2... c5 { Du greifst d4 an, ohne ...d5 gespielt zu haben. [%cal Gc5d4] [%hint Fordere den d-Bauern mit einem Flügelbauern.] }
-3. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. }
+3. e3 { Weiß stützt d4 und lässt b2 ungedeckt. }
 3... Qb6 { Die Dame zielt auf den ungedeckten b2. [%cal Gb6b2] [%hint Nutze die Lücke, die der Lf4 hinterlässt.] }
 ( 3... cxd4 )
-4. b3 { Weiß öffnet mit b3 das Feld für den Läufer (Fianchetto). }
+4. b3 { Weiß deckt b2. }
 4... cxd4 { Du tauschst, bevor Weiß sich neu aufstellen kann. [%cal Gd4e3] [%hint Löse die Spannung im Zentrum.] }
-5. exd4 { Weiß schlägt den Bauern auf d4 und tauscht ab. }
+5. exd4 { Weiß nimmt zurück. Der Bauer d4 wird dein Ziel. [%csl Gd4] }
 5... Nc6 { Der Springer greift den Bauern auf d4 an. [%cal Gc6d4] [%hint Entwickle mit Druck auf die Mitte.] }
-6. Nf3 { Weiß entwickelt den Springer nach f3. }
+6. Nf3 { Weiß entwickelt und deckt d4. }
 6... d6 { Bereitet ...e5 vor und öffnet deinen Läufer. [%cal Ge7e5] [%hint Stütze einen Vorstoß in der Mitte.] }
-7. Bc4 { Weiß entwickelt den Läufer nach c4. Droht: d5. }
+7. Bc4 { Weiß schaut nach f7. Droht: d5. [%cal Rd4d5] }
 7... d5 { Du gewinnst ein Tempo gegen den Läufer und nimmst die Mitte. Droht: dxc4. [%cal Gd5c4] [%hint Greife den Läufer mit dem Bauern an.] }
 ( 7... e5 { Sieht aktiv aus, kostet aber einen Bauern. } )
 8. Bd3 { Der Läufer weicht aus und schaut nach h7. }

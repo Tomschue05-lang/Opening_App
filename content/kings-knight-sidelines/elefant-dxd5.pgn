@@ -2,17 +2,17 @@
 [Result "*"]
 
 1. e4 { Du belegst die Mitte und öffnest dem Lf1 die Tür. [%hint Beginne mit dem Königsbauern.] }
-1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
 2. Nf3 { Greift sofort e5 an. [%cal Gf3e5] [%hint Entwickle und setz das Zentrum unter Druck.] }
-2... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Bauern e4 an. Droht: dxe4. }
+2... d5 { Das Elefantengambit: Schwarz greift sofort in der Mitte an. Droht: dxe4. [%cal Rd5e4] }
 3. exd5 { Du nimmst den Bauern, Schwarz muss ihn erst zurückholen. [%hint Schlag den Bauern, der dich herausfordert.] }
 3... Qxd5 { Die Dame holt den Bauern, steht aber im Freien. [%csl Yd5] }
 4. Nc3 { Entwickelt und greift die Dame an. [%cal Gc3d5] [%hint Nutze die offene Dame für Tempo.] }
-4... Qe6 { Schwarz stellt die Dame nach e6. Droht: Sc6. }
+4... Qe6 { Die Dame deckt e5, steht aber auf der offenen e-Linie. }
 5. Bb5+ { Du gibst Schach und nimmst dem Springer das Feld c6. [%cal Gb5e8] [%hint Entwickle mit Schach.] }
 ( 5. Be2 { Solide, gibt Schwarz aber Zeit. } )
 5... c6 { Schwarz blockt. }
-6. Ba4 { Der Läufer bleibt aktiv und geht später nach b3 gegen die Dame. [%cal Ga4b3,Gb3e6] [%hint Bring den Läufer in Sicherheit.] }
-6... e4 { Schwarz jagt den Springer. Droht: exf3. }
-7. O-O { Du rochierst mit Gegendrohung: Te1 fesselt e4. [%cal Gf1e1,Ge1e4] [%hint Lass den Springer stehen und rochiere.] }
+6. Ba4 { Der Läufer bleibt aktiv und geht später nach b3 gegen die Dame. [%cal Ga4b3] [%hint Bring den Läufer in Sicherheit.] }
+6... e4 { Schwarz jagt den Springer. Droht: exf3. [%cal Re4f3] }
+7. O-O { Du rochierst mit Gegendrohung: Te1 fesselt e4. [%cal Gf1e1] [%hint Lass den Springer stehen und rochiere.] }
 *

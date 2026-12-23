@@ -1,4 +1,20 @@
 [Event "Modern Defense: 4.Sf3 Sf6 5.Le2 O-O"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. } 1... g6 { Schwarz verzichtet auf ...e5 und baut zuerst den Läufer. [%cal Gg8g6] [%hint Bereite den Läufer auf der langen Diagonale vor.] } 2. d4 { Schwarz fianchettiert, Weiß nimmt die Mitte. } 2... Bg7 { Der Läufer drückt auf das Zentrum und b2. [%cal Gg7b2] [%hint Bring den Läufer auf die lange Diagonale.] } 3. Nc3 { Weiß entwickelt. } 3... d6 { ...d6 hält e5 im Blick, das Zentrum bleibt flexibel. [%cal Gd6e5] [%hint Stütze e5 mit einem Bauern.] } 4. Nf3 { Weiß baut das Zentrum mit Sc3. } 4... Nf6 { Der Springer greift e4 an. [%cal Gf6e4] [%hint Entwickle mit Druck auf e4.] } 5. Be2 { Weiß entwickelt klassisch. } 5... O-O { Erst rochieren. [%hint Bring zuerst den König in Sicherheit.] } 6. O-O { Beide rochieren. } 6... Bg4 { Der Läufer fesselt den Sf3. [%cal Gc8g4] [%hint Fessle den Springer vor dem Königsflügel.] } 7. Be3 { Schwarz fesselt, Weiß entwickelt. } 7... Nc6 { Der Springer drückt auf d4. [%cal Gb8c6] [%hint Entwickle mit Druck auf d4.] } 8. Qd2 { Schwarz entwickelt, Weiß stellt die Dame. } 8... e5 { ...e5 hebelt das Zentrum. [%cal Ge7e5] [%hint Hebele das Zentrum mit einem Bauern auf.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... g6 { Schwarz verzichtet auf ...e5 und baut zuerst den Läufer. [%cal Gg8g6] [%hint Bereite den Läufer auf der langen Diagonale vor.] }
+2. d4 { Weiß nimmt die volle Mitte. Du greifst sie später an. }
+2... Bg7 { Der Läufer drückt auf das Zentrum und b2. [%cal Gg7b2] [%hint Bring den Läufer auf die lange Diagonale.] }
+3. Nc3 { Weiß deckt e4 und entwickelt. }
+3... d6 { ...d6 hält e5 im Blick, das Zentrum bleibt flexibel. [%cal Gd6e5] [%hint Stütze e5 mit einem Bauern.] }
+4. Nf3 { Weiß entwickelt und kontrolliert e5. }
+4... Nf6 { Der Springer greift e4 an. [%cal Gf6e4] [%hint Entwickle mit Druck auf e4.] }
+5. Be2 { Weiß macht die Rochade frei. }
+5... O-O { Erst rochieren. [%hint Bring zuerst den König in Sicherheit.] }
+6. O-O { Weiß ist sicher. Droht: e5. [%cal Re4e5] }
+6... Bg4 { Der Läufer fesselt den Sf3. [%cal Gc8g4] [%hint Fessle den Springer vor dem Königsflügel.] }
+7. Be3 { Weiß stützt d4 gegen deinen Druck. }
+7... Nc6 { Der Springer drückt auf d4. [%cal Gb8c6] [%hint Entwickle mit Druck auf d4.] }
+8. Qd2 { Weiß stützt d4 und plant Lh6. }
+8... e5 { ...e5 hebelt das Zentrum. [%cal Ge7e5] [%hint Hebele das Zentrum mit einem Bauern auf.] }
+*

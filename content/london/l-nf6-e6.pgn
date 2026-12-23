@@ -1,4 +1,22 @@
 [Event "Gegen 1...Sf6: ...e6, ...b6"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum. [%hint Besetze das Zentrum mit dem Damenbauern.] } 1... Nf6 { Schwarz entwickelt. } 2. Bf4 { Läufer vor e3. [%cal Gc1f4] [%hint Entwickle den Läufer vor der Bauernkette.] } 2... e6 { Weiß entwickelt, Schwarz spielt ...e6. } 3. e3 { Weiß stützt d4. [%hint Öffne den Läufer f1 und stütze d4.] } 3... b6 { Schwarz plant ...Lb7. } 4. Nf3 { Weiß entwickelt. [%hint Entwickle den Königsspringer.] } 4... Bb7 { Schwarz stellt den Läufer. } 5. Nbd2 { Weiß entwickelt. [%hint Entwickle den Damenspringer, er bereitet e4 vor.] } 5... Be7 { Schwarz bereitet die Rochade vor. } 6. h3 { Weiß nimmt ...Lg4 weg. [%hint Gib dem Läufer ein Rückzugsfeld.] } 6... O-O { Schwarz rochiert. } 7. Bd3 { Weiß zielt auf h7. [%hint Der Läufer zielt auf den Königsflügel.] } 7... c5 { Schwarz greift d4 an. } 8. c3 { Weiß stützt d4. [%hint Stütze d4 mit einem Bauern.] } 8... Nc6 { Schwarz entwickelt. } 9. O-O { Weiß rochiert. [%hint Bring den König in Sicherheit.] } 9... d6 { Schwarz stützt das Zentrum. } *
+1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem Damenbauern.] }
+1... Nf6 { Schwarz kontrolliert e4 und wartet ab. }
+2. Bf4 { Läufer vor e3. [%cal Gc1f4] [%hint Entwickle den Läufer vor der Bauernkette.] }
+2... e6 { Schwarz baut flexibel auf. }
+3. e3 { Du stützt d4 und den Lf4. [%cal Ge3d4] }
+3... b6 { Schwarz stellt den Läufer nach b7 gegen e4. }
+4. Nf3 { Du entwickelst und kontrollierst e5. [%cal Gf3e5] }
+4... Bb7 { Schwarz kontrolliert e4. }
+5. Nbd2 { Du stützt e4. [%cal Gd2e4] }
+5... Be7 { Schwarz macht die Rochade frei. Droht: Sh5 gegen deinen Läufer. [%cal Rf6h5] }
+6. h3 { Du schaffst dem Lf4 ein Rückzugsfeld auf h2. [%cal Gf4h2] }
+6... O-O { Schwarz ist sicher. }
+7. Bd3 { Dein Läufer schaut nach h7 und stützt e4. [%cal Gd3h7,Ge3e4] }
+7... c5 { Schwarz greift d4 an. }
+8. c3 { Du stützt d4. [%cal Gc3d4] }
+8... Nc6 { Schwarz greift d4 noch einmal an. }
+9. O-O { Dein König ist sicher. Jetzt kommt e4 oder Se5. [%cal Ge3e4,Gf3e5] }
+9... d6 { Schwarz nimmt dir e5. }
+*

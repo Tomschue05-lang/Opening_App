@@ -1,4 +1,16 @@
 [Event "London System: 3...Lf5 4.c4: Turm nach c1"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum. [%hint Besetze das Zentrum mit dem Damenbauern.] } 1... d5 { Schwarz besetzt die Mitte. } 2. Bf4 { Der Läufer kommt vor die Bauernkette. [%cal Gc1f4] [%hint Entwickle den Läufer vor der Bauernkette.] } 2... Nc6 { Schwarz entwickelt früh und greift d4 an. [%cal Rc6d4] } 3. e3 { Der Bauer deckt d4 und befreit den Lf1. [%cal Ge3d4] [%hint Stütze dein Zentrum und öffne den Königsläufer.] } 3... Bf5 { Schwarz entwickelt den Läufer und zielt auf c2. [%cal Rf5c2] } 4. c4 { Du greifst d5 an, bevor Schwarz sich einrichtet. [%cal Gc4d5] [%hint Greif d5 vom Flügel aus an.] } ( 4. Nf3 ) 4... e6 { Schwarz baut mit Sc6, Lf5 gegen c4. Droht: g5. } 5. Nc3 { Der Springer vermehrt den Druck gegen d5. [%cal Gc3d5] [%hint Bring eine Figur, die d5 angreift.] } 5... Bb4 { Weiß entwickelt, Schwarz fesselt. } 6. Rc1 { Der Turm deckt c3, so bleibt deine Bauernstruktur gesund. [%cal Gc1c3] [%hint Bereite dich auf den Tausch am Damenflügel vor.] } *
+1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem Damenbauern.] }
+1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
+2. Bf4 { Der Läufer kommt vor die Bauernkette. [%cal Gc1f4] [%hint Entwickle den Läufer vor der Bauernkette.] }
+2... Nc6 { Schwarz entwickelt früh und greift d4 an. [%cal Rc6d4] }
+3. e3 { Der Bauer deckt d4 und befreit den Lf1. [%cal Ge3d4] [%hint Stütze dein Zentrum und öffne den Königsläufer.] }
+3... Bf5 { Schwarz entwickelt den Läufer und zielt auf c2. [%cal Rf5c2] }
+4. c4 { Du greifst d5 an, bevor Schwarz sich einrichtet. [%cal Gc4d5] [%hint Greif d5 vom Flügel aus an.] }
+( 4. Nf3 )
+4... e6 { Schwarz stützt d5. Droht: g5 gegen deinen Läufer. [%cal Rg7g5] }
+5. Nc3 { Der Springer vermehrt den Druck gegen d5. [%cal Gc3d5] [%hint Bring eine Figur, die d5 angreift.] }
+5... Bb4 { Schwarz fesselt den Sc3. }
+6. Rc1 { Der Turm deckt c3, so bleibt deine Bauernstruktur gesund. [%cal Gc1c3] [%hint Bereite dich auf den Tausch am Damenflügel vor.] }
+*

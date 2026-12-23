@@ -1,4 +1,17 @@
 [Event "Nimzo-Larsen Attack: 1...d5 2.Lb2 Sc6 3.Sf3 Sf6"]
 [Result "*"]
 
-1. b3 { Der Läufer will auf die lange Diagonale. [%cal Gc1b2] [%hint Öffne die lange Diagonale für den Läufer.] } 1... d5 { Schwarz nimmt das Zentrum. } 2. Bb2 { Der Läufer zielt auf g7 und e5. [%cal Gb2g7] [%hint Bring den Läufer auf die lange Diagonale.] } 2... Nc6 { Schwarz entwickelt und will ...e5 durchsetzen. [%cal Rc6e5] } 3. Nf3 { Du erschwerst ...e5 und entwickelst den Königsspringer. [%cal Gf3e5] [%hint Halte Schwarz von der Mitte ab.] } 3... Nf6 { Schwarz besetzt die Mitte. } 4. e3 { So bekommt der Lf1 seinen Weg, d4 bleibt bewacht. [%cal Ge3d4] [%hint Befreie deinen Königsläufer.] } 4... Bg4 { Schwarz fesselt den Sf3. } 5. Be2 { Du deckst den Sf3 und lösest die Fesselung. [%cal Ge2f3] [%hint Antworte auf den Läufer gegen deinen Springer.] } 5... Bxf3 { Schwarz tauscht den Verteidiger. Droht: Le4. } 6. Bxf3 { Der Läufer schlägt zurück und drückt auf d5. [%cal Gf3d5] [%hint Nimm mit dem Läufer zurück.] } 6... e5 { Weiß nimmt zurück, Schwarz bekommt ...e5. } 7. d3 { Du kontrollierst e4 und hältst das Zentrum kompakt. [%cal Gd3e4] [%hint Stelle dich Schwarz' Zentrum entgegen.] } *
+1. b3 { Der Läufer will auf die lange Diagonale. [%cal Gc1b2] [%hint Öffne die lange Diagonale für den Läufer.] }
+1... d5 { Schwarz besetzt die Mitte. }
+2. Bb2 { Der Läufer zielt auf g7 und e5. [%cal Gb2g7] [%hint Bring den Läufer auf die lange Diagonale.] }
+2... Nc6 { Schwarz entwickelt und will ...e5 durchsetzen. [%cal Rc6e5] }
+3. Nf3 { Du erschwerst ...e5 und entwickelst den Königsspringer. [%cal Gf3e5] [%hint Halte Schwarz von der Mitte ab.] }
+3... Nf6 { Schwarz kontrolliert e4 und d5. }
+4. e3 { So bekommt der Lf1 seinen Weg, d4 bleibt bewacht. [%cal Ge3d4] [%hint Befreie deinen Königsläufer.] }
+4... Bg4 { Schwarz fesselt den Sf3. }
+5. Be2 { Du deckst den Sf3 und lösest die Fesselung. [%cal Ge2f3] [%hint Antworte auf den Läufer gegen deinen Springer.] }
+5... Bxf3 { Schwarz tauscht. Du bekommst das Läuferpaar. Droht: Lxe2. [%cal Rf3e2] }
+6. Bxf3 { Der Läufer schlägt zurück und drückt auf d5. [%cal Gf3d5] [%hint Nimm mit dem Läufer zurück.] }
+6... e5 { Schwarz besetzt die Mitte. }
+7. d3 { Du kontrollierst e4 und hältst das Zentrum kompakt. [%cal Gd3e4] [%hint Stelle dich Schwarz' Zentrum entgegen.] }
+*

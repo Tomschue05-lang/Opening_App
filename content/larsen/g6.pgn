@@ -2,12 +2,12 @@
 [Result "*"]
 
 1. b3 { Der Läufer will auf die lange Diagonale. [%cal Gc1b2] [%hint Öffne die lange Diagonale für den Läufer.] }
-1... g6 { Schwarz plant ...Lg7. }
+1... g6 { Schwarz will ein Fianchetto, muss aber auf die Diagonale achten. }
 2. Bb2 { Der Läufer zielt auf g7 und e5. [%cal Gb2g7] [%hint Bring den Läufer auf die lange Diagonale.] }
-2... Bg7?? { Schwarz stellt den Läufer ungedeckt auf deine Diagonale. Droht: Lxb2. }
-3. Bxg7 { Du nimmst den Läufer, und der Turm h8 hängt gleich mit. [%cal Gb2g7,Gg7h8] [%hint Deine Diagonale ist offen: Was hängt?] }
+2... Bg7?? { Schwarz stellt den Läufer ungedeckt auf deine Diagonale. Droht: Lxb2. [%cal Rg7b2] }
+3. Bxg7 { Du nimmst den Läufer, und der Turm h8 hängt gleich mit. [%cal Gg7h8] [%hint Deine Diagonale ist offen: Was hängt?] }
 3... Nf6 { Schwarz sperrt den Läufer ein, rettet aber den Turm nicht. }
-4. Bxh8 { Du nimmst auch den Turm. [%cal Gg7h8] [%hint Nimm den Turm.] }
+4. Bxh8 { Du nimmst auch den Turm. [%hint Nimm den Turm.] }
 4... Kf8 { Schwarz will den Läufer mit Kg8 fangen. }
-5. Bxf6 { Du tauschst den Läufer rechtzeitig und hast einen ganzen Turm und eine Figur mehr. [%cal Gh8f6] [%hint Rette den Läufer mit einem Tausch.] }
+5. Bxf6 { Du tauschst den Läufer rechtzeitig und hast einen ganzen Turm und eine Figur mehr. [%hint Rette den Läufer mit einem Tausch.] }
 *

@@ -1,4 +1,26 @@
 [Event "Nimzo-Indian Defense: 4.f3: Kmoch-Variante"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum. } 1... Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Zentrumsbauer.] } 2. c4 { Schwarz hält e4 auf, Weiß nimmt Raum. } 2... e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] } 3. Nc3 { Schwarz öffnet den Königsläufer. Droht: e4. } 3... Bb4 { Der Läufer fesselt Sc3 und kontrolliert e4. [%cal Gb4c3,Gb4e1] [%hint Fessle den Springer und kontrolliere e4.] } 4. f3 { Weiß stützt e4. } 4... d5 { Zentrum besetzen. [%cal Gd7d5] [%hint Besetze das Zentrum.] } 5. a3 { Schwarz nimmt die Mitte. Droht: axb4. } 5... Bxc3+ { Weiß hat das Läuferpaar, du den Druck. [%hint Tausche den Läufer und halte den Druck.] } 6. bxc3 { Schwarz tauscht. } 6... c5 { Greif d4 an. [%cal Gc7c5] [%hint Greif d4 mit dem Flügelbauern an.] } 7. cxd5 { Schwarz greift das Zentrum an. Droht: dxe6. } 7... Nxd5 { Rückeroberung im Zentrum. [%cal Gf6d5] [%hint Schlag im Zentrum zurück.] } 8. dxc5 { Schwarz holt d5. Droht: e4. } 8... Qa5 { Die Dame greift c3 an. [%cal Gd8a5] [%hint Greif die Schwäche auf c3 an.] } 9. e4 { Schwarz stellt die Dame. Droht: exd5. } 9... Ne7 { Springer entwickelt sich. [%hint Entwickle den Springer, die Rochade ist nah.] } 10. Be3 { Schwarz stellt den Springer um. } 10... O-O { Rochiere. [%hint Bring den König in Sicherheit.] } 11. Qb3 { Schwarz rochiert, Weiß greift b4 an. } 11... Qc7 { Die Dame deckt c7 und das Zentrum. [%hint Bring die Dame auf ein sicheres Feld.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Zentrumsbauer.] }
+2. c4 { Weiß nimmt Raum und kontrolliert d5. }
+2... e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] }
+3. Nc3 { Weiß plant e4. }
+3... Bb4 { Der Läufer fesselt Sc3 und kontrolliert e4. [%cal Gb4c3,Gb4e1] [%hint Fessle den Springer und kontrolliere e4.] }
+4. f3 { Weiß will sofort e4 erzwingen. Droht: e4. [%cal Re2e4] }
+4... d5 { Zentrum besetzen. [%cal Gd7d5] [%hint Besetze das Zentrum.] }
+5. a3 { Weiß fragt den Läufer. Droht: axb4. [%cal Ra3b4] }
+5... Bxc3+ { Weiß hat das Läuferpaar, du den Druck. [%hint Tausche den Läufer und halte den Druck.] }
+6. bxc3 { Weiß nimmt zurück. Die Mitte wird jetzt dein Ziel. }
+6... c5 { Greif d4 an. [%cal Gc7c5] [%hint Greif d4 mit dem Flügelbauern an.] }
+7. cxd5 { Weiß tauscht. Droht: dxe6. [%cal Rd5e6] }
+7... Nxd5 { Rückeroberung im Zentrum. [%cal Gf6d5] [%hint Schlag im Zentrum zurück.] }
+8. dxc5 { Weiß nimmt den Bauern. Droht: e4 gegen deinen Springer. [%cal Re2e4] }
+8... Qa5 { Die Dame greift c3 an. [%cal Gd8a5] [%hint Greif die Schwäche auf c3 an.] }
+9. e4 { Weiß jagt den Springer. Droht: exd5. [%cal Re4d5] }
+9... Ne7 { Springer entwickelt sich. [%hint Entwickle den Springer, die Rochade ist nah.] }
+10. Be3 { Weiß deckt c5. }
+10... O-O { Rochiere. [%hint Bring den König in Sicherheit.] }
+11. Qb3 { Weiß deckt c3 und schaut nach e6. }
+11... Qc7 { Die Dame deckt c7 und das Zentrum. [%hint Bring die Dame auf ein sicheres Feld.] }
+*

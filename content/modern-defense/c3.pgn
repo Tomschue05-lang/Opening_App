@@ -1,4 +1,18 @@
 [Event "Modern Defense: 3.Sf3 d6 4.c3"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. } 1... g6 { Schwarz verzichtet auf ...e5 und baut zuerst den Läufer. [%cal Gg8g6] [%hint Bereite den Läufer auf der langen Diagonale vor.] } 2. d4 { Schwarz fianchettiert, Weiß nimmt die Mitte. } 2... Bg7 { Der Läufer drückt auf das Zentrum und b2. [%cal Gg7b2] [%hint Bring den Läufer auf die lange Diagonale.] } 3. Nf3 { Schwarz stellt den Läufer, Weiß entwickelt. } 3... d6 { ...d6 hält e5 im Blick, das Zentrum bleibt flexibel. [%cal Gd6e5] [%hint Stütze e5 mit einem Bauern.] } 4. c3 { Schwarz bremst e5. } 4... Nf6 { Der Springer greift e4 an. [%cal Gf6e4] [%hint Entwickle mit Druck auf e4.] } 5. Bd3 { Schwarz entwickelt, Weiß zielt auf h7. } 5... O-O { Rochiere kurz. [%hint Bring den König in Sicherheit.] } 6. O-O { Beide rochieren. } 6... Nc6 { Der Springer drückt auf d4. [%cal Gb8c6] [%hint Entwickle mit Druck auf d4.] } 7. Re1 { Schwarz entwickelt, Weiß nimmt die e-Linie. } 7... e5 { ...e5 hebelt d4. [%cal Ge7e5] [%hint Hebele das Zentrum mit einem Bauern auf.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... g6 { Schwarz verzichtet auf ...e5 und baut zuerst den Läufer. [%cal Gg8g6] [%hint Bereite den Läufer auf der langen Diagonale vor.] }
+2. d4 { Weiß nimmt die volle Mitte. Du greifst sie später an. }
+2... Bg7 { Der Läufer drückt auf das Zentrum und b2. [%cal Gg7b2] [%hint Bring den Läufer auf die lange Diagonale.] }
+3. Nf3 { Weiß entwickelt ruhig. }
+3... d6 { ...d6 hält e5 im Blick, das Zentrum bleibt flexibel. [%cal Gd6e5] [%hint Stütze e5 mit einem Bauern.] }
+4. c3 { Weiß stützt d4 und nimmt deinem Lg7 die Wirkung. }
+4... Nf6 { Der Springer greift e4 an. [%cal Gf6e4] [%hint Entwickle mit Druck auf e4.] }
+5. Bd3 { Weiß deckt e4. }
+5... O-O { Rochiere kurz. [%hint Bring den König in Sicherheit.] }
+6. O-O { Weiß ist sicher. }
+6... Nc6 { Der Springer drückt auf d4. [%cal Gb8c6] [%hint Entwickle mit Druck auf d4.] }
+7. Re1 { Weiß deckt e4 noch einmal. }
+7... e5 { ...e5 hebelt d4. [%cal Ge7e5] [%hint Hebele das Zentrum mit einem Bauern auf.] }
+*

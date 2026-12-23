@@ -1,4 +1,26 @@
 [Event "Nimzo-Indian Defense: 4.Sf3 b6"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum. } 1... Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Zentrumsbauer.] } 2. c4 { Schwarz hält e4 auf, Weiß nimmt Raum. } 2... e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] } 3. Nc3 { Schwarz öffnet den Königsläufer. Droht: e4. } 3... Bb4 { Der Läufer fesselt Sc3 und kontrolliert e4. [%cal Gb4c3,Gb4e1] [%hint Fessle den Springer und kontrolliere e4.] } 4. Nf3 { Weiß entwickelt. } 4... b6 { Fianchetto für den Läufer. [%cal Gc8b7] [%hint Bereite den Läufer auf der langen Diagonale vor.] } 5. Bg5 { Schwarz plant ...Lb7. } 5... Bb7 { Druck auf e4. [%hint Richte den Läufer auf e4.] } 6. e3 { Schwarz stellt den Läufer. } 6... h6 { Frag den Läufer. [%hint Frag den Läufer, was er vorhat.] } 7. Bh4 { Schwarz jagt den Läufer. } 7... g5 { Der Bauernhebel gewinnt Raum. [%hint Gewinne Raum mit einem Flügelbauern.] } 8. Bg3 { Schwarz jagt weiter. } 8... Ne4 { Der Springer tauscht den starken Läufer. [%cal Ge4g3] [%hint Tausche den starken Läufer mit einem Springer.] } 9. Qc2 { Schwarz nutzt e4. } 9... Bxc3+ { Du tauschst den Läufer gegen den Springer. [%hint Tausche den Läufer gegen den Springer.] } 10. bxc3 { Schwarz tauscht. } 10... d6 { Ein Bauer deckt e5. [%hint Stütze e5 mit einem Bauern.] } 11. Bd3 { Schwarz stützt e4. Droht: Lxe4. } 11... f5 { Du bekommst Raum am Königsflügel. [%cal Gf7f5] [%hint Gewinne Raum am Königsflügel.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Zentrumsbauer.] }
+2. c4 { Weiß nimmt Raum und kontrolliert d5. }
+2... e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] }
+3. Nc3 { Weiß plant e4. }
+3... Bb4 { Der Läufer fesselt Sc3 und kontrolliert e4. [%cal Gb4c3,Gb4e1] [%hint Fessle den Springer und kontrolliere e4.] }
+4. Nf3 { Weiß entwickelt und kontrolliert e5. }
+4... b6 { Fianchetto für den Läufer. [%cal Gc8b7] [%hint Bereite den Läufer auf der langen Diagonale vor.] }
+5. Bg5 { Weiß fesselt den Sf6. }
+5... Bb7 { Druck auf e4. [%hint Richte den Läufer auf e4.] }
+6. e3 { Weiß öffnet dem Lf1 den Weg. }
+6... h6 { Frag den Läufer. [%hint Frag den Läufer, was er vorhat.] }
+7. Bh4 { Weiß hält die Fesselung. }
+7... g5 { Der Bauernhebel gewinnt Raum. [%hint Gewinne Raum mit einem Flügelbauern.] }
+8. Bg3 { Der Läufer weicht aus. Se4 greift jetzt Lg3 und Sc3 an. }
+8... Ne4 { Der Springer tauscht den starken Läufer. [%cal Ge4g3] [%hint Tausche den starken Läufer mit einem Springer.] }
+9. Qc2 { Weiß greift den Se4 an und deckt c3. }
+9... Bxc3+ { Du tauschst den Läufer gegen den Springer. [%hint Tausche den Läufer gegen den Springer.] }
+10. bxc3 { Weiß nimmt zurück und hat Doppelbauern. [%csl Gc3,Gc4] }
+10... d6 { Ein Bauer deckt e5. [%hint Stütze e5 mit einem Bauern.] }
+11. Bd3 { Weiß greift den Se4 an. Droht: Lxe4. [%cal Rd3e4] }
+11... f5 { Du bekommst Raum am Königsflügel. [%cal Gf7f5] [%hint Gewinne Raum am Königsflügel.] }
+*

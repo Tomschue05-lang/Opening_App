@@ -1,4 +1,22 @@
 [Event "Nimzo-Indian Defense: 4.Dc2 c5"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum. } 1... Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Zentrumsbauer.] } 2. c4 { Schwarz hält e4 auf, Weiß nimmt Raum. } 2... e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] } 3. Nc3 { Schwarz öffnet den Königsläufer. Droht: e4. } 3... Bb4 { Der Läufer fesselt Sc3 und kontrolliert e4. [%cal Gb4c3,Gb4e1] [%hint Fessle den Springer und kontrolliere e4.] } 4. Qc2 { Weiß deckt mit der Dame. } 4... c5 { Der c-Bauer greift d4 an. [%cal Gc7c5] [%hint Greif d4 mit dem Flügelbauern an.] } 5. dxc5 { Schwarz öffnet. } 5... O-O { Rochiere. [%hint Bring den König in Sicherheit.] } 6. a3 { Schwarz rochiert. Droht: axb4. } 6... Bxc5 { Du holst den Bauern zurück. [%cal Gb4c5] [%hint Hol den Bauern mit dem Läufer zurück.] } 7. Nf3 { Weiß entwickelt. } 7... b6 { Fianchetto für den Damenläufer. [%cal Gc8b7] [%hint Bereite den Damenläufer vor.] } 8. Bf4 { Weiß stellt den Läufer, Schwarz spielt ...b6. } 8... Bb7 { Schwarz stellt den Läufer. [%hint Bring den Damenläufer auf die lange Diagonale.] } 9. Rd1 { Weiß nimmt die d-Linie. } 9... Nc6 { Springer zum Zentrum. [%cal Gb8c6] [%hint Entwickle den Springer ins Zentrum.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Zentrumsbauer.] }
+2. c4 { Weiß nimmt Raum und kontrolliert d5. }
+2... e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] }
+3. Nc3 { Weiß plant e4. }
+3... Bb4 { Der Läufer fesselt Sc3 und kontrolliert e4. [%cal Gb4c3,Gb4e1] [%hint Fessle den Springer und kontrolliere e4.] }
+4. Qc2 { Weiß vermeidet Doppelbauern und stützt e4. Droht: e4. [%cal Re2e4] }
+4... c5 { Der c-Bauer greift d4 an. [%cal Gc7c5] [%hint Greif d4 mit dem Flügelbauern an.] }
+5. dxc5 { Weiß nimmt den Bauern. Du holst ihn mit dem Läufer. }
+5... O-O { Rochiere. [%hint Bring den König in Sicherheit.] }
+6. a3 { Weiß fragt den Läufer. Droht: axb4. [%cal Ra3b4] }
+6... Bxc5 { Du holst den Bauern zurück. [%cal Gb4c5] [%hint Hol den Bauern mit dem Läufer zurück.] }
+7. Nf3 { Weiß entwickelt und kontrolliert e5. }
+7... b6 { Fianchetto für den Damenläufer. [%cal Gc8b7] [%hint Bereite den Damenläufer vor.] }
+8. Bf4 { Weiß greift d6 an und besetzt die Diagonale nach b8. }
+8... Bb7 { Der Läufer kontrolliert e4. [%cal Gb7e4] }
+9. Rd1 { Weiß drückt auf die d-Linie und d7. }
+9... Nc6 { Springer zum Zentrum. [%cal Gb8c6] [%hint Entwickle den Springer ins Zentrum.] }
+*

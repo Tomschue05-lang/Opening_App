@@ -1,4 +1,25 @@
 [Event "Damiano, Elephant and Latvian: Damiano 3...De7 4.Sf3 Dxe4+"]
 [Result "*"]
 
-1. e4 { Du belegst die Mitte und öffnest dem Lf1 die Tür. [%hint Beginne mit dem Königsbauern.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nf3 { Greift sofort e5 an. [%cal Gf3e5] [%hint Entwickle und setz das Zentrum unter Druck.] } 2... f6 { Grober Fehler: Der f-Bauer öffnet die Diagonale zum König. [%csl Yh5] } 3. Nxe5 { Du opferst scheinbar: Die Diagonale zum König ist offen. [%csl Yh5] [%hint Schlag den Bauern, den f6 decken sollte.] } ( 3. Nc3 $2 { Zu zahm: Der schwache f-Bauer bleibt ohne Strafe. } ) 3... Qe7 { Besser als Schlagen: Die Dame greift deinen Springer an. [%cal Re7e5] } 4. Nf3 { Zurück mit dem Springer, denn die Dame greift an. [%hint Zieh den Springer in Ruhe zurück.] } ( 4. Qh5+ $2 { Dieses Schach kostet dich am Ende eine Figur. [%cal Re7e4] } ) 4... Qxe4+ { Schwarz schlägt den Bauern auf e4 und gibt Schach. } 5. Be2 { Blockt das Schach und entwickelt. [%cal Ge2f3] [%hint Stell eine Figur vor den König.] } 5... Nc6 { Schwarz entwickelt den Springer nach c6. Droht: d5. } 6. O-O { König in Sicherheit, die Türme bekommen Linien. [%cal Gf1e1] [%hint Bring den König aus der Mitte.] } 6... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und kontrolliert e4. } 7. d4 { Du nimmst Raum und befreist den Lc1. [%hint Besetze die Mitte mit dem Damenbauern.] } 7... Bf5 { Schwarz entwickelt den Läufer nach f5. Droht: Dxc2. } 8. Bd3 { Der Läufer trifft die Dame auf e4. [%cal Gd3e4] [%hint Greif die Dame mit einer Figur an.] } 8... Qg4 { Schwarz stellt die Dame nach g4. Droht: Lxd3. } 9. h3 { Die Dame muss erneut weichen. [%cal Gh3g4] [%hint Jag die Dame mit dem Randbauern.] } 9... Qh5 { Schwarz stellt die Dame nach h5. Droht: Lxd3. } 10. Re1+ { Schach auf der offenen e-Linie. [%cal Ge1e8] [%hint Nutze die offene Linie mit Schach.] } *
+1. e4 { Du belegst die Mitte und öffnest dem Lf1 die Tür. [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nf3 { Greift sofort e5 an. [%cal Gf3e5] [%hint Entwickle und setz das Zentrum unter Druck.] }
+2... f6 { Grober Fehler: Der f-Bauer öffnet die Diagonale zum König. [%csl Yh5] }
+3. Nxe5 { Du opferst scheinbar: Die Diagonale zum König ist offen. [%csl Yh5] [%hint Schlag den Bauern, den f6 decken sollte.] }
+( 3. Nc3? { Zu zahm: Der schwache f-Bauer bleibt ohne Strafe. } )
+3... Qe7 { Besser als Schlagen: Die Dame greift deinen Springer an. [%cal Re7e5] }
+4. Nf3 { Zurück mit dem Springer, denn die Dame greift an. [%hint Zieh den Springer in Ruhe zurück.] }
+( 4. Qh5+? { Dieses Schach kostet dich am Ende eine Figur. [%cal Re7e4] } )
+4... Qxe4+ { Schwarz holt den Bauern zurück, die Dame steht aber im Freien. }
+5. Be2 { Blockt das Schach und entwickelt. [%cal Ge2f3] [%hint Stell eine Figur vor den König.] }
+5... Nc6 { Schwarz entwickelt. Droht: d5. [%cal Rd7d5] }
+6. O-O { König in Sicherheit, die Türme bekommen Linien. [%cal Gf1e1] [%hint Bring den König aus der Mitte.] }
+6... d5 { Schwarz nimmt Raum. Droht: Lf5. [%cal Rc8f5] }
+7. d4 { Du nimmst Raum und befreist den Lc1. [%hint Besetze die Mitte mit dem Damenbauern.] }
+7... Bf5 { Schwarz deckt c2 nicht nur, er greift es an. Droht: Dxc2. [%cal Re4c2] }
+8. Bd3 { Der Läufer trifft die Dame auf e4. [%cal Gd3e4] [%hint Greif die Dame mit einer Figur an.] }
+8... Qg4 { Die Dame weicht deinem Läufer aus. Droht: Lxd3. [%cal Rf5d3] }
+9. h3 { Die Dame muss erneut weichen. [%cal Gh3g4] [%hint Jag die Dame mit dem Randbauern.] }
+9... Qh5 { Die Dame flieht weiter. Droht: Lxd3. [%cal Rf5d3] }
+10. Re1+ { Schach auf der offenen e-Linie. [%cal Ge1e8] [%hint Nutze die offene Linie mit Schach.] }
+*

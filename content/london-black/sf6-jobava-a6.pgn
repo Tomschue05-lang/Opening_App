@@ -1,4 +1,19 @@
 [Event "London System: 4.Sc3 e6 5.Sf3 a6 gegen Sb5"]
 [Result "*"]
 
-1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... Nf6 { Erst entwickeln und e4 bewachen, das Zentrum folgt später. [%cal Gf6e4] [%hint Bring zuerst eine Figur heraus.] } ( 1... d5 ) 2. Bf4 { Weiß entwickelt den Läufer nach f4. } 2... c5 { Du greifst d4 an, ohne ...d5 gespielt zu haben. [%cal Gc5d4] [%hint Fordere den d-Bauern mit einem Flügelbauern.] } 3. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. } 3... Qb6 { Die Dame zielt auf den ungedeckten b2. [%cal Gb6b2] [%hint Nutze die Lücke, die der Lf4 hinterlässt.] } ( 3... cxd4 ) 4. Nc3 { Weiß lässt b2 stehen und hofft auf Sb5. [%cal Rc3b5] } 4... e6 { Sichert d5 und lässt dem Lf8 die Diagonale. [%cal Gf8b4] [%hint Festige dein Zentrum mit einem Bauern.] } ( 4... Qxb2 ) 5. Nf3 { Weiß entwickelt den Springer nach f3. } 5... a6 { Kein Springer darf jetzt nach b5. [%csl Yb5] [%hint Nimm dem Sc3 sein bestes Sprungfeld.] } 6. dxc5 { Weiß schlägt den Bauern auf c5 und tauscht ab. Droht: cxb6. } 6... Bxc5 { Der Läufer nimmt zurück und zielt auf e3. [%cal Gc5e3] [%hint Hol den Bauern mit Entwicklung zurück.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... Nf6 { Erst entwickeln und e4 bewachen, das Zentrum folgt später. [%cal Gf6e4] [%hint Bring zuerst eine Figur heraus.] }
+( 1... d5 )
+2. Bf4 { Das London-System: Weiß baut fast gegen alles gleich auf. }
+2... c5 { Du greifst d4 an, ohne ...d5 gespielt zu haben. [%cal Gc5d4] [%hint Fordere den d-Bauern mit einem Flügelbauern.] }
+3. e3 { Weiß stützt d4 und lässt b2 ungedeckt. }
+3... Qb6 { Die Dame zielt auf den ungedeckten b2. [%cal Gb6b2] [%hint Nutze die Lücke, die der Lf4 hinterlässt.] }
+( 3... cxd4 )
+4. Nc3 { Weiß lässt b2 stehen und hofft auf Sb5. [%cal Rc3b5] }
+4... e6 { Sichert d5 und lässt dem Lf8 die Diagonale. [%cal Gf8b4] [%hint Festige dein Zentrum mit einem Bauern.] }
+( 4... Qxb2 )
+5. Nf3 { Weiß entwickelt und kontrolliert e5. }
+5... a6 { Kein Springer darf jetzt nach b5. [%csl Yb5] [%hint Nimm dem Sc3 sein bestes Sprungfeld.] }
+6. dxc5 { Weiß greift deine Dame an. Droht: cxb6. [%cal Rc5b6] }
+6... Bxc5 { Der Läufer nimmt zurück und zielt auf e3. [%cal Gc5e3] [%hint Hol den Bauern mit Entwicklung zurück.] }
+*

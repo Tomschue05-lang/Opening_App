@@ -1,4 +1,22 @@
 [Event "London System: 3.dxc5 Da5+ und Rückgewinn auf c5"]
 [Result "*"]
 
-1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... Nf6 { Erst entwickeln und e4 bewachen, das Zentrum folgt später. [%cal Gf6e4] [%hint Bring zuerst eine Figur heraus.] } ( 1... d5 ) 2. Bf4 { Weiß entwickelt den Läufer nach f4. } 2... c5 { Du greifst d4 an, ohne ...d5 gespielt zu haben. [%cal Gc5d4] [%hint Fordere den d-Bauern mit einem Flügelbauern.] } 3. dxc5 { Weiß nimmt den Bauern, du holst ihn dir zurück. [%csl Rc5] } 3... Qa5+ { Schach, und danach fällt der c5. [%cal Ga5c5] [%hint Hol den Bauern mit einem Schach.] } ( 3... e6 ) 4. Nc3 { Weiß entwickelt den Springer nach c3. } 4... Qxc5 { Der Bauer ist zurück, und deine Dame steht aktiv. [%hint Beende die Rückholaktion.] } 5. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. } 5... Nc6 { Schnelle Entwicklung, bevor die Dame belästigt wird. [%cal Gc6e5] [%hint Bring eine weitere Figur heraus.] } 6. Nf3 { Weiß entwickelt den Springer nach f3. Droht: Sb5. } 6... Qa5 { Die Dame geht zurück und fesselt den Sc3. [%cal Ga5c3] [%hint Zieh die Dame weg, aber mit Druck.] } 7. Nd2 { Weiß zieht den Springer nach d2. Droht: Sc4. } 7... d5 { Du nimmst das Zentrum und befreist den Lc8. [%csl Ye4] [%hint Jetzt darf ein Bauer in die Mitte.] } 8. Bb5 { Weiß entwickelt den Läufer nach b5 und fesselt den Springer c6. } 8... e6 { Stützt d5 und macht den Lf8 frei. [%cal Gf8b4] [%hint Sichere die Mitte und öffne den Königsläufer.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... Nf6 { Erst entwickeln und e4 bewachen, das Zentrum folgt später. [%cal Gf6e4] [%hint Bring zuerst eine Figur heraus.] }
+( 1... d5 )
+2. Bf4 { Das London-System: Weiß baut fast gegen alles gleich auf. }
+2... c5 { Du greifst d4 an, ohne ...d5 gespielt zu haben. [%cal Gc5d4] [%hint Fordere den d-Bauern mit einem Flügelbauern.] }
+3. dxc5 { Weiß nimmt den Bauern, du holst ihn dir zurück. [%csl Rc5] }
+3... Qa5+ { Schach, und danach fällt der c5. [%cal Ga5c5] [%hint Hol den Bauern mit einem Schach.] }
+( 3... e6 )
+4. Nc3 { Weiß blockt das Schach. Du holst den Bauern zurück. }
+4... Qxc5 { Der Bauer ist zurück, und deine Dame steht aktiv. [%hint Beende die Rückholaktion.] }
+5. e3 { Weiß öffnet dem Lf1 den Weg. }
+5... Nc6 { Schnelle Entwicklung, bevor die Dame belästigt wird. [%cal Gc6e5] [%hint Bring eine weitere Figur heraus.] }
+6. Nf3 { Weiß entwickelt. Droht: Sb5 mit Blick auf c7. [%cal Rc3b5] }
+6... Qa5 { Die Dame geht zurück und fesselt den Sc3. [%cal Ga5c3] [%hint Zieh die Dame weg, aber mit Druck.] }
+7. Nd2 { Weiß will mit Sb3 deine Dame jagen. }
+7... d5 { Du nimmst das Zentrum und befreist den Lc8. [%csl Ye4] [%hint Jetzt darf ein Bauer in die Mitte.] }
+8. Bb5 { Weiß fesselt den Sc6. }
+8... e6 { Stützt d5 und macht den Lf8 frei. [%cal Gf8b4] [%hint Sichere die Mitte und öffne den Königsläufer.] }
+*

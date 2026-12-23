@@ -1,4 +1,17 @@
 [Event "Modern Defense: 2.Lc4 Lg7 3.Df3 mit ...e6 und ...d5"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. } 1... g6 { Schwarz verzichtet auf ...e5 und baut zuerst den Läufer. [%cal Gg8g6] [%hint Bereite den Läufer auf der langen Diagonale vor.] } 2. Bc4 { Der Läufer zielt auf f7. [%cal Rc4f7] } 2... Bg7 { Der Läufer schaut quer über das Brett auf b2. [%cal Gg7b2] [%hint Aktiviere zuerst den Läufer im Fianchetto.] } 3. Qf3 { Weiß stellt die Dame gegen f7. Droht: Dxf7#. } 3... e6 { Der Bauer sperrt dem Lc4 den Weg nach f7. [%csl Ye6] [%hint Wehr das Matt auf f7 ab.] } ( 3... Nf6 $2 { e5 jagt deinen blockenden Sf6, du verlierst eine Figur. } ) 4. c3 { Schwarz deckt f7. } 4... Ne7 { Entwickelt, ohne dem Lg7 die Sicht zu nehmen. [%cal Gg7d4] [%hint Bring den Springer hinaus, ohne den Läufer zu blocken.] } 5. d4 { Schwarz bringt den Springer um, Weiß nimmt die Mitte. } 5... O-O { König in Sicherheit, ...d5 ist jetzt vorbereitet. [%cal Gd7d5] [%hint Rochiere, bevor du in der Mitte schlägst.] } 6. Bg5 { Schwarz rochiert, Weiß fesselt. } 6... d5 { Schlägt in der Mitte zu und greift den Lc4 an. [%cal Gd5c4] [%hint Greif Läufer und Zentrum mit einem Bauern an.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... g6 { Schwarz verzichtet auf ...e5 und baut zuerst den Läufer. [%cal Gg8g6] [%hint Bereite den Läufer auf der langen Diagonale vor.] }
+2. Bc4 { Der Läufer zielt auf f7. [%cal Rc4f7] }
+2... Bg7 { Der Läufer schaut quer über das Brett auf b2. [%cal Gg7b2] [%hint Aktiviere zuerst den Läufer im Fianchetto.] }
+3. Qf3 { Weiß droht Matt auf f7. Droht: Dxf7#. [%cal Rf3f7] }
+3... e6 { Der Bauer sperrt dem Lc4 den Weg nach f7. [%csl Ye6] [%hint Wehr das Matt auf f7 ab.] }
+( 3... Nf6? { e5 jagt deinen blockenden Sf6, du verlierst eine Figur. } )
+4. c3 { Weiß bereitet d4 vor. }
+4... Ne7 { Entwickelt, ohne dem Lg7 die Sicht zu nehmen. [%cal Gg7d4] [%hint Bring den Springer hinaus, ohne den Läufer zu blocken.] }
+5. d4 { Weiß nimmt die Mitte. }
+5... O-O { König in Sicherheit, ...d5 ist jetzt vorbereitet. [%cal Gd7d5] [%hint Rochiere, bevor du in der Mitte schlägst.] }
+6. Bg5 { Weiß fesselt den Se7. Mit d5 gewinnst du Zeit. }
+6... d5 { Schlägt in der Mitte zu und greift den Lc4 an. [%cal Gd5c4] [%hint Greif Läufer und Zentrum mit einem Bauern an.] }
+*

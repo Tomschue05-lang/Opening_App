@@ -1,4 +1,21 @@
 [Event "Nimzo-Larsen: 1...Sf6 2.Lb2 e6"]
 [Result "*"]
 
-1. b3 { Der Läufer will auf die lange Diagonale. [%cal Gc1b2] [%hint Öffne die lange Diagonale für den Läufer.] } 1... Nf6 { Schwarz entwickelt. } 2. Bb2 { Der Läufer zielt auf g7 und e5. [%cal Gb2g7] [%hint Bring den Läufer auf die lange Diagonale.] } 2... e6 { Weiß stellt den Läufer. } 3. e3 { Öffnet den Läufer f1 und stützt d4. [%cal Gf1b5] [%hint Öffne den Läufer f1 und stütze d4.] } 3... d5 { Schwarz besetzt das Zentrum. } 4. Nf3 { Entwickelt und deckt d4 und e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer, er deckt d4 und e5.] } 4... Be7 { Schwarz stellt den Läufer. } 5. Be2 { Entwickelt den Läufer kompakt. [%cal Ge2f3] [%hint Entwickle den Läufer kompakt.] } 5... O-O { Weiß rochiert bald. } 6. O-O { Der König kommt in Sicherheit. [%cal Gg1f1] [%hint Bring den König in Sicherheit.] } 6... c5 { Schwarz greift d4 an. } 7. c4 { Greift im Zentrum an. [%cal Gc4d5] [%hint Greif das Zentrum von der Flanke an.] } 7... Nc6 { Weiß greift d5 an. Droht: d4. } 8. cxd5 { Schlägt im Zentrum. [%cal Gc4d5] [%hint Schlag im Zentrum.] } 8... exd5 { Weiß tauscht. } 9. d4 { Der Mittelbauer rückt vor. [%cal Gd4d5] [%hint Der Mittelbauer rückt vor.] } *
+1. b3 { Der Läufer will auf die lange Diagonale. [%cal Gc1b2] [%hint Öffne die lange Diagonale für den Läufer.] }
+1... Nf6 { Schwarz wartet ab und kontrolliert d5. }
+2. Bb2 { Der Läufer zielt auf g7 und e5. [%cal Gb2g7] [%hint Bring den Läufer auf die lange Diagonale.] }
+2... e6 { Schwarz baut solide auf. }
+3. e3 { Öffnet den Läufer f1 und stützt d4. [%cal Gf1b5] [%hint Öffne den Läufer f1 und stütze d4.] }
+3... d5 { Schwarz besetzt die Mitte. }
+4. Nf3 { Entwickelt und deckt d4 und e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer, er deckt d4 und e5.] }
+4... Be7 { Schwarz macht die Rochade frei. }
+5. Be2 { Entwickelt den Läufer kompakt. [%cal Ge2f3] [%hint Entwickle den Läufer kompakt.] }
+5... O-O { Schwarz ist sicher. }
+6. O-O { Der König kommt in Sicherheit. [%cal Gg1f1] [%hint Bring den König in Sicherheit.] }
+6... c5 { Schwarz nimmt Raum. Droht: d4. [%cal Rd5d4] }
+7. c4 { Greift im Zentrum an. [%cal Gc4d5] [%hint Greif das Zentrum von der Flanke an.] }
+7... Nc6 { Schwarz greift das Feld d4 an. }
+8. cxd5 { Schlägt im Zentrum. [%cal Gc4d5] [%hint Schlag im Zentrum.] }
+8... exd5 { Schwarz nimmt zurück und öffnet den Lc8. }
+9. d4 { Der Mittelbauer rückt vor. [%cal Gd4d5] [%hint Der Mittelbauer rückt vor.] }
+*

@@ -1,4 +1,22 @@
 [Event "Gegen 1...Sf6: ...d6 (Pirc-Aufbau)"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum. [%hint Besetze das Zentrum mit dem Damenbauern.] } 1... Nf6 { Schwarz entwickelt. } 2. Bf4 { Läufer vor e3. [%cal Gc1f4] [%hint Entwickle den Läufer vor der Bauernkette.] } 2... d6 { Schwarz stützt das Zentrum. } 3. e3 { Weiß stützt d4. [%hint Öffne den Läufer f1 und stütze d4.] } 3... Nbd7 { Schwarz bereitet ...e5 vor. } 4. Nf3 { Weiß entwickelt. [%hint Entwickle den Königsspringer.] } 4... g6 { Schwarz fianchettiert. } 5. Be2 { Weiß entwickelt. [%hint Entwickle den Läufer kompakt.] } 5... Bg7 { Schwarz stellt den Läufer. } 6. h3 { Weiß nimmt ...Lg4 weg. [%hint Gib dem Läufer ein Rückzugsfeld.] } 6... O-O { Schwarz rochiert. } 7. O-O { Weiß rochiert. [%hint Bring den König in Sicherheit.] } 7... c5 { Schwarz kontert mit ...c5. } 8. c3 { Weiß stützt d4. [%hint Stütze d4 mit einem Bauern.] } 8... b6 { Schwarz plant ...Lb7. } 9. Nbd2 { Weiß entwickelt. [%hint Entwickle den Damenspringer, er bereitet e4 vor.] } 9... Bb7 { Schwarz stellt den Läufer. } *
+1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem Damenbauern.] }
+1... Nf6 { Schwarz kontrolliert e4 und wartet ab. }
+2. Bf4 { Läufer vor e3. [%cal Gc1f4] [%hint Entwickle den Läufer vor der Bauernkette.] }
+2... d6 { Schwarz nimmt deinem Läufer e5. }
+3. e3 { Du stützt d4 und den Lf4. [%cal Ge3d4] }
+3... Nbd7 { Schwarz bereitet e5 vor. }
+4. Nf3 { Du bremst e5. [%cal Gf3e5] }
+4... g6 { Schwarz stellt den Läufer nach g7. }
+5. Be2 { Du machst die Rochade frei. [%cal Ge1g1] }
+5... Bg7 { Schwarz schaut auf d4 und e5. }
+6. h3 { Du schaffst dem Lf4 ein Rückzugsfeld auf h2. [%cal Gf4h2] }
+6... O-O { Schwarz ist sicher. }
+7. O-O { Dein König ist sicher. [%cal Gc2c4] }
+7... c5 { Schwarz greift d4 an. }
+8. c3 { Du stützt d4. [%cal Gc3d4] }
+8... b6 { Schwarz deckt c5 und plant Lb7. }
+9. Nbd2 { Du entwickelst und stützt e4. [%cal Gd2e4] }
+9... Bb7 { Schwarz kontrolliert e4. }
+*

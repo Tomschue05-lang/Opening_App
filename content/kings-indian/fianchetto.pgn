@@ -1,4 +1,26 @@
 [Event "Königsindisch: Fianchetto 3.Sf3 4.g3"]
 [Result "*"]
 
-1. d4 { Weiß besetzt die Mitte. } 1... Nf6 { Flexibel: kein Bauer im Zentrum, erst entwickeln. [%hint Entwickle den Königsspringer.] } 2. c4 { Weiß nimmt Raum, Schwarz hält e4 auf. } 2... g6 { Fianchetto: Der Läufer kommt nach g7. [%cal Gf8g7] [%hint Bereite das Fianchetto vor.] } 3. Nf3 { Weiß entwickelt. } 3... Bg7 { Schwarz stellt den Läufer auf die lange Diagonale. [%hint Läufer auf die lange Diagonale.] } 4. g3 { Weiß fianchettiert auch. } 4... O-O { Schwarz rochiert. [%hint Rochiere.] } 5. Bg2 { Weiß stellt den Läufer auf die Diagonale. } 5... d6 { Schwarz stützt das Zentrum. [%hint Der d-Bauer ein Feld.] } 6. O-O { Weiß rochiert. } 6... Nbd7 { Unterstützt ...e5. [%cal Gd7e5] [%hint Entwickle den Damenspringer nach d7.] } 7. Nc3 { Schwarz plant ...e5, Weiß entwickelt. } 7... e5 { Der Kern-Hebel: ...e5 gegen d4. [%hint Greif das Zentrum mit dem e-Bauern an.] } 8. e4 { Weiß besetzt e4. } 8... c6 { Kontrolliert d5. [%cal Gc6d5] [%hint Kontrolliere d5 mit dem c-Bauern.] } 9. h3 { Schwarz stützt ...d5 und bremst d4-d5. } 9... exd4 { Öffne die e-Linie und den Lg7. [%cal Gg7d4] [%hint Tausch auf d4.] } 10. Nxd4 { Schwarz öffnet das Zentrum gegen e4. } 10... Re8 { Druck auf e4. [%cal Ge8e4] [%hint Turm auf die e-Linie.] } 11. Re1 { Schwarz drückt auf e4. } 11... a5 { Dann ...Sc5 und ...a4. [%cal Gd7c5] [%hint Bereite das Feld c5 für den Springer vor.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... Nf6 { Flexibel: kein Bauer im Zentrum, erst entwickeln. [%hint Entwickle den Königsspringer.] }
+2. c4 { Weiß nimmt Raum und kontrolliert d5. }
+2... g6 { Fianchetto: Der Läufer kommt nach g7. [%cal Gf8g7] [%hint Bereite das Fianchetto vor.] }
+3. Nf3 { Weiß entwickelt ruhig, bevor er sich festlegt. }
+3... Bg7 { Der Läufer drückt auf die lange Diagonale. [%cal Gg7d4] }
+4. g3 { Weiß stellt den Läufer nach g2 und bremst deinen Angriff. }
+4... O-O { Dein König ist sicher. [%hint Rochiere.] }
+5. Bg2 { Weiß drückt auf e4 und d5. }
+5... d6 { Du bereitest e5 vor. [%cal Ge7e5] }
+6. O-O { Weiß ist sicher. }
+6... Nbd7 { Unterstützt ...e5. [%cal Gd7e5] [%hint Entwickle den Damenspringer nach d7.] }
+7. Nc3 { Weiß bereitet e4 vor. }
+7... e5 { Dein Hebel gegen d4. Droht: exd4. [%cal Ge5d4] }
+8. e4 { Weiß hält die Mitte und die Spannung. }
+8... c6 { Kontrolliert d5. [%cal Gc6d5] [%hint Kontrolliere d5 mit dem c-Bauern.] }
+9. h3 { Weiß nimmt dir Lg4 und Sg4. }
+9... exd4 { Öffne die e-Linie und den Lg7. [%cal Gg7d4] [%hint Tausch auf d4.] }
+10. Nxd4 { Weiß nimmt zurück. Dein Lg7 ist jetzt frei. }
+10... Re8 { Druck auf e4. [%cal Ge8e4] [%hint Turm auf die e-Linie.] }
+11. Re1 { Weiß deckt e4 vorsorglich. }
+11... a5 { Dann ...Sc5 und ...a4. [%cal Gd7c5] [%hint Bereite das Feld c5 für den Springer vor.] }
+*

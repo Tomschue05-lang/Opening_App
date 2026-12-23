@@ -2,19 +2,19 @@
 [Result "*"]
 
 1. b3 { Der Läufer will auf die lange Diagonale. [%cal Gc1b2] [%hint Öffne die lange Diagonale für den Läufer.] }
-1... d5 { Schwarz nimmt das Zentrum. }
+1... d5 { Schwarz besetzt die Mitte. }
 2. Bb2 { Der Läufer zielt auf g7 und e5. [%cal Gb2g7] [%hint Bring den Läufer auf die lange Diagonale.] }
-2... Nf6 { Schwarz entwickelt. }
+2... Nf6 { Schwarz entwickelt und kontrolliert e4. }
 3. e3 { Öffnet den Läufer f1 und stützt d4. [%cal Gf1b5] [%hint Öffne den Läufer f1 und stütze d4.] }
 3... e6 { Schwarz stützt d5. }
 4. Nf3 { Entwickelt und deckt d4 und e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer, er deckt d4 und e5.] }
-4... Be7 { Schwarz entwickelt. }
+4... Be7 { Schwarz macht die Rochade frei. }
 5. c4 { Greift im Zentrum an. [%cal Gc4d5] [%hint Greif das Zentrum von der Flanke an.] }
-5... O-O { Weiß greift d5 an. }
+5... O-O { Schwarz ist sicher. }
 6. Be2 { Entwickelt den Läufer kompakt. [%cal Ge2f3] [%hint Entwickle den Läufer kompakt.] }
-6... c5 { Schwarz baut mit ...c5 Gegendruck. }
+6... c5 { Schwarz nimmt Raum. Droht: d4. [%cal Rd5d4] }
 7. O-O { Der König kommt in Sicherheit. [%cal Gg1f1] [%hint Bring den König in Sicherheit.] }
-7... Nc6 { Beide setzen die Entwicklung fort. Droht: d4. }
+7... Nc6 { Schwarz greift das Feld d4 an. }
 8. d4 { Du stoppst ...d4, das deinen Springer später jagen würde. Droht: dxc5. [%cal Gd4c5] [%hint Verhindere den Vorstoß ...d4.] }
 ( 8. Nc3? { Nach ...d4 wird der Springer mit Tempo vertrieben. [%cal Rd5d4] } )
 8... cxd4 { Schwarz tauscht. }

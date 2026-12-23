@@ -1,4 +1,24 @@
 [Event "Königsindisch: Awerbach 6.Lg5"]
 [Result "*"]
 
-1. d4 { Weiß besetzt die Mitte. } 1... Nf6 { Flexibel: kein Bauer im Zentrum, erst entwickeln. [%hint Entwickle den Königsspringer.] } 2. c4 { Weiß nimmt Raum, Schwarz hält e4 auf. } 2... g6 { Fianchetto: Der Läufer kommt nach g7. [%cal Gf8g7] [%hint Bereite das Fianchetto vor.] } 3. Nc3 { Schwarz fianchettiert, Weiß entwickelt. } 3... Bg7 { Der Läufer drückt auf die lange Diagonale. [%cal Gg7d4] [%hint Läufer auf die lange Diagonale.] } 4. e4 { Schwarz lässt Weiß e4 spielen und zielt später darauf. } 4... d6 { Weiß bekommt das Zentrum, du greifst es später an. [%hint Der d-Bauer ein Feld.] } 5. Be2 { Schwarz öffnet den Lc8, Weiß entwickelt ruhig. } 5... O-O { Schwarz bringt den König in Sicherheit. [%hint Rochiere.] } 6. Bg5 { Weiß fesselt den Sf6. } 6... c5 { Gegen die Fesselung: sofort ins Zentrum. [%cal Gc5d4] [%hint Greif d4 mit dem c-Bauern an.] } 7. d5 { Schwarz kontert mit ...c5, Weiß schiebt d5. } 7... e6 { Schwarz greift die Spitze d5 an. [%hint Greif d5 mit dem e-Bauern an.] } 8. Qd2 { Weiß verbindet Dame und Läufer für Lh6. } 8... exd5 { Schwarz öffnet die e-Linie. Droht: d4. [%hint Tausch auf d5.] } 9. exd5 { Weiß nimmt zurück, Raum in der Mitte. } 9... Re8 { Turm auf die offene Linie. [%cal Ge8e2] [%hint Turm auf die e-Linie.] } 10. Nf3 { Schwarz stellt den Turm auf die e-Linie. } 10... Bf5 { Aktiver Läufer, ...Se4 droht. [%cal Gf6e4] [%hint Entwickle den Damenläufer aktiv.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... Nf6 { Flexibel: kein Bauer im Zentrum, erst entwickeln. [%hint Entwickle den Königsspringer.] }
+2. c4 { Weiß nimmt Raum und kontrolliert d5. }
+2... g6 { Fianchetto: Der Läufer kommt nach g7. [%cal Gf8g7] [%hint Bereite das Fianchetto vor.] }
+3. Nc3 { Weiß bereitet e4 vor. Droht: e4. [%cal Re2e4] }
+3... Bg7 { Der Läufer drückt auf die lange Diagonale. [%cal Gg7d4] [%hint Läufer auf die lange Diagonale.] }
+4. e4 { Weiß baut die große Mitte auf. Du lässt es zu und greifst sie später an. }
+4... d6 { Weiß bekommt das Zentrum, du greifst es später an. [%hint Der d-Bauer ein Feld.] }
+5. Be2 { Weiß macht die Rochade frei. }
+5... O-O { Dein König ist sicher. Jetzt planst du c5 oder e5. [%cal Gc7c5,Ge7e5] }
+6. Bg5 { Weiß bremst e5, denn dann wäre dein Sf6 gefesselt. }
+6... c5 { Gegen die Fesselung: sofort ins Zentrum. [%cal Gc5d4] [%hint Greif d4 mit dem c-Bauern an.] }
+7. d5 { Weiß nimmt Raum und schließt die Mitte. }
+7... e6 { Du greifst die Spitze d5 an. [%cal Ge6d5] }
+8. Qd2 { Weiß plant Lh6 und verhindert dein h6. }
+8... exd5 { Du öffnest die e-Linie für deinen Turm. Droht: dxe4. [%cal Gf8e8] }
+9. exd5 { Weiß nimmt zurück. Die e-Linie gehört dir. }
+9... Re8 { Turm auf die offene Linie. [%cal Ge8e2] [%hint Turm auf die e-Linie.] }
+10. Nf3 { Weiß entwickelt und kontrolliert e5. }
+10... Bf5 { Aktiver Läufer, ...Se4 droht. [%cal Gf6e4] [%hint Entwickle den Damenläufer aktiv.] }
+*

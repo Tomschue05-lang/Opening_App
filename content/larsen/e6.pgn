@@ -1,4 +1,19 @@
 [Event "Nimzo-Larsen: Gegen Französisch 1...e6"]
 [Result "*"]
 
-1. b3 { Der Läufer will auf die lange Diagonale. [%cal Gc1b2] [%hint Öffne die lange Diagonale für den Läufer.] } 1... e6 { Schwarz stützt d5. } 2. Bb2 { Der Läufer zielt auf g7 und e5. [%cal Gb2g7] [%hint Bring den Läufer auf die lange Diagonale.] } 2... Nf6 { Schwarz entwickelt. } 3. e3 { Öffnet den Läufer f1 und stützt d4. [%cal Gf1b5] [%hint Öffne den Läufer f1 und stütze d4.] } 3... d5 { Schwarz hält d5. } 4. Nf3 { Entwickelt und deckt d4 und e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer, er deckt d4 und e5.] } 4... Bd6 { Schwarz stellt den Läufer. } 5. Be2 { Entwickelt den Läufer kompakt. [%cal Ge2f3] [%hint Entwickle den Läufer kompakt.] } 5... O-O { Schwarz rochiert. } 6. O-O { Der König kommt in Sicherheit. [%cal Gg1f1] [%hint Bring den König in Sicherheit.] } 6... Nbd7 { Weiß rochiert, Schwarz bringt den Springer. } 7. c4 { Greift im Zentrum an. [%cal Gc4d5] [%hint Greif das Zentrum von der Flanke an.] } 7... c6 { Schwarz stützt d5. } 8. Nc3 { Entwickelt den Springer. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] } *
+1. b3 { Der Läufer will auf die lange Diagonale. [%cal Gc1b2] [%hint Öffne die lange Diagonale für den Läufer.] }
+1... e6 { Schwarz baut solide auf. }
+2. Bb2 { Der Läufer zielt auf g7 und e5. [%cal Gb2g7] [%hint Bring den Läufer auf die lange Diagonale.] }
+2... Nf6 { Schwarz kontrolliert e4 und d5. }
+3. e3 { Öffnet den Läufer f1 und stützt d4. [%cal Gf1b5] [%hint Öffne den Läufer f1 und stütze d4.] }
+3... d5 { Schwarz besetzt die Mitte. }
+4. Nf3 { Entwickelt und deckt d4 und e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer, er deckt d4 und e5.] }
+4... Bd6 { Schwarz bereitet e5 vor. }
+5. Be2 { Entwickelt den Läufer kompakt. [%cal Ge2f3] [%hint Entwickle den Läufer kompakt.] }
+5... O-O { Schwarz ist sicher. }
+6. O-O { Der König kommt in Sicherheit. [%cal Gg1f1] [%hint Bring den König in Sicherheit.] }
+6... Nbd7 { Schwarz bereitet e5 vor. }
+7. c4 { Greift im Zentrum an. [%cal Gc4d5] [%hint Greif das Zentrum von der Flanke an.] }
+7... c6 { Schwarz stützt d5. }
+8. Nc3 { Entwickelt den Springer. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
+*

@@ -1,4 +1,22 @@
 [Event "Damiano, Elephant and Latvian: Elefant: 3.exd5 e4 4.De2"]
 [Result "*"]
 
-1. e4 { Du belegst die Mitte und öffnest dem Lf1 die Tür. [%hint Beginne mit dem Königsbauern.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nf3 { Greift sofort e5 an. [%cal Gf3e5] [%hint Entwickle und setz das Zentrum unter Druck.] } 2... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Bauern e4 an. Droht: dxe4. } 3. exd5 { Du nimmst den Bauern, Schwarz muss ihn erst zurückholen. [%hint Schlag den Bauern, der dich herausfordert.] } 3... e4 { Schwarz stellt einen Bauern ins Zentrum nach e4 und greift den Springer f3 an. Droht: exf3. } 4. Qe2 { Die Dame fesselt e4 an den schwarzen König. [%cal Ge2e4] [%hint Nagle den vorgerückten Bauern fest.] } ( 4. Nd4 $2 { ...Dxd5 holt den Bauern zurück, und dein Vorteil verfliegt. } ) 4... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern d5 an. Droht: Le7. } 5. d3 { Ein zweiter Angreifer trifft den Bauern e4. [%cal Gd3e4] [%hint Greif den Bauern in der Mitte erneut an.] } ( 5. Nc3 ) 5... Qxd5 { Schwarz schlägt den Bauern auf d5 und gewinnt Material. Droht: Le6. } 6. Nc3 { Entwickelt mit Angriff auf Dame und e4. [%cal Gc3d5,Gc3e4] [%hint Bring eine Figur mit Tempo heraus.] } 6... Bb4 { Schwarz entwickelt den Läufer nach b4 und fesselt den Springer c3. Droht: 0-0. } 7. Nd2 { Löst die Fesselung: Dein Sc3 droht die Dame zu schlagen. [%cal Gc3d5] [%hint Befreie deinen gefesselten Springer.] } ( 7. Bd2 $2 { Schwarz tauscht auf c3 und bekommt ...Sxe4 ins Zentrum. } ) 7... Bxc3 { Schwarz schlägt den Springer auf c3 und tauscht ab. Droht: Lb4. } 8. bxc3 { Du behältst das Läuferpaar und gewinnst Einfluss auf d4. [%cal Gc3d4] [%hint Schlag den Läufer mit dem Bauern.] } *
+1. e4 { Du belegst die Mitte und öffnest dem Lf1 die Tür. [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nf3 { Greift sofort e5 an. [%cal Gf3e5] [%hint Entwickle und setz das Zentrum unter Druck.] }
+2... d5 { Das Elefantengambit: Schwarz greift sofort in der Mitte an. Droht: dxe4. [%cal Rd5e4] }
+3. exd5 { Du nimmst den Bauern, Schwarz muss ihn erst zurückholen. [%hint Schlag den Bauern, der dich herausfordert.] }
+3... e4 { Schwarz jagt den Springer. Droht: exf3. [%cal Re4f3] }
+4. Qe2 { Die Dame fesselt e4 an den schwarzen König. [%cal Ge2e4] [%hint Nagle den vorgerückten Bauern fest.] }
+( 4. Nd4? { ...Dxd5 holt den Bauern zurück, und dein Vorteil verfliegt. } )
+4... Nf6 { Schwarz deckt e4. Droht: Le7 mit Rochade. [%cal Rf8e7] }
+5. d3 { Ein zweiter Angreifer trifft den Bauern e4. [%cal Gd3e4] [%hint Greif den Bauern in der Mitte erneut an.] }
+( 5. Nc3 )
+5... Qxd5 { Schwarz holt den Bauern zurück. }
+6. Nc3 { Entwickelt mit Angriff auf Dame und e4. [%cal Gc3d5,Gc3e4] [%hint Bring eine Figur mit Tempo heraus.] }
+6... Bb4 { Schwarz fesselt den Sc3 und stützt so e4. Droht: 0-0. }
+7. Nd2 { Löst die Fesselung: Dein Sc3 droht die Dame zu schlagen. [%cal Gc3d5] [%hint Befreie deinen gefesselten Springer.] }
+( 7. Bd2? { Schwarz tauscht auf c3 und bekommt ...Sxe4 ins Zentrum. } )
+7... Bxc3 { Schwarz tauscht. Droht: Lxd2+. [%cal Rc3d2] }
+8. bxc3 { Du behältst das Läuferpaar und gewinnst Einfluss auf d4. [%cal Gc3d4] [%hint Schlag den Läufer mit dem Bauern.] }
+*

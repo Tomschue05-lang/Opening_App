@@ -1,4 +1,19 @@
 [Event "London System: 2...Sc6: Fesselung mit ...Lg4 und 6.h3"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum. [%hint Besetze das Zentrum mit dem Damenbauern.] } 1... d5 { Schwarz besetzt die Mitte. } 2. Bf4 { Der Läufer kommt vor die Bauernkette. [%cal Gc1f4] [%hint Entwickle den Läufer vor der Bauernkette.] } 2... Nc6 { Schwarz entwickelt früh und greift d4 an. [%cal Rc6d4] } 3. e3 { Der Bauer deckt d4 und befreit den Lf1. [%cal Ge3d4] [%hint Stütze dein Zentrum und öffne den Königsläufer.] } 3... Nf6 { Schwarz entwickelt. } 4. Nf3 { Entwicklung mit Deckung von d4. [%cal Gf3d4] [%hint Bring den Königsspringer heraus.] } 4... Bg4 { Schwarz fesselt den Sf3. } 5. Be2 { So löst sich die Fesselung auf deinen Springer. [%cal Ge2f3] [%hint Hebe die Fesselung mit dem Läufer auf.] } ( 5. Nbd2 ) 5... e6 { Weiß entfesselt. } 6. h3 { Frag den Läufer, ob er auf g4 bleiben will. [%cal Gh3g4] [%hint Stell dem fesselnden Läufer eine Frage.] } ( 6. O-O ) 6... Bh5 { Weiß fragt den Läufer. } 7. Nbd2 { Der zweite Springer deckt f3 und stützt das Zentrum. [%cal Gd2f3] [%hint Verstärke den Springer, ohne den c-Bauern zu versperren.] } *
+1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem Damenbauern.] }
+1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
+2. Bf4 { Der Läufer kommt vor die Bauernkette. [%cal Gc1f4] [%hint Entwickle den Läufer vor der Bauernkette.] }
+2... Nc6 { Schwarz entwickelt früh und greift d4 an. [%cal Rc6d4] }
+3. e3 { Der Bauer deckt d4 und befreit den Lf1. [%cal Ge3d4] [%hint Stütze dein Zentrum und öffne den Königsläufer.] }
+3... Nf6 { Schwarz entwickelt und kontrolliert e4. }
+4. Nf3 { Entwicklung mit Deckung von d4. [%cal Gf3d4] [%hint Bring den Königsspringer heraus.] }
+4... Bg4 { Schwarz fesselt deinen Sf3. }
+5. Be2 { So löst sich die Fesselung auf deinen Springer. [%cal Ge2f3] [%hint Hebe die Fesselung mit dem Läufer auf.] }
+( 5. Nbd2 )
+5... e6 { Schwarz stützt d5 und öffnet dem Lf8 den Weg. }
+6. h3 { Frag den Läufer, ob er auf g4 bleiben will. [%cal Gh3g4] [%hint Stell dem fesselnden Läufer eine Frage.] }
+( 6. O-O )
+6... Bh5 { Schwarz hält die Fesselung. }
+7. Nbd2 { Der zweite Springer deckt f3 und stützt das Zentrum. [%cal Gd2f3] [%hint Verstärke den Springer, ohne den c-Bauern zu versperren.] }
+*

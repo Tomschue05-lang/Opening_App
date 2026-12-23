@@ -1,4 +1,23 @@
 [Event "Damiano, Elephant and Latvian: 2...Lc5 3.Sxe5 Dh4 (Falle)"]
 [Result "*"]
 
-1. e4 { Du belegst die Mitte und öffnest dem Lf1 die Tür. [%hint Beginne mit dem Königsbauern.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nf3 { Greift sofort e5 an. [%cal Gf3e5] [%hint Entwickle und setz das Zentrum unter Druck.] } 2... Bc5 { Der Läufer zielt auf f2 und lässt e5 ungedeckt. [%cal Rc5f2] } 3. Nxe5 { Du holst den ungedeckten Bauern. [%hint Schlag den Bauern, den niemand deckt.] } ( 3. Bc4 $2 { ...d6 deckt e5, der freie Bauer ist verschenkt. } ) ( 3. d4 $2 { ...exd4 tauscht deinen Vorteil fast weg. } ) 3... Qh4 { Grober Fehler: Schwarz droht Matt auf f2, d4 pariert es. [%cal Rh4f2] } 4. d4 { Sperrt den Weg nach f2 und jagt den Läufer. [%cal Gd4c5] [%hint Stopp den Angriff auf f2 mit einem Bauern.] } ( 4. Qf3 $2 { Deckt zwar f2, doch du gibst viel Vorteil ab. } ) ( 4. g3 $2 { ...Dxe4+ gewinnt danach den Turm auf h1. [%cal Rh4e4] } ) 4... Qxe4+ { Schwarz schlägt den Bauern auf e4 und gibt Schach. } 5. Be3 { Blockt das Schach und stützt d4. [%cal Ge3d4] [%hint Stell einen Läufer vor deinen König.] } 5... Bb6 { Schwarz zieht den Läufer nach b6. Droht: d6. } 6. Nd2 { Entwickelt und greift die Dame an. [%cal Gd2e4] [%hint Jag die Dame beim Entwickeln.] } 6... Qh4 { Schwarz stellt die Dame nach h4. Droht: d6. } 7. Bc4 { Jetzt nimmt dein Läufer f7 ins Visier. [%cal Gc4f7] [%hint Richte eine neue Figur auf den König.] } 7... Nh6 { Schwarz entwickelt den Springer nach h6. Droht: d6. } 8. Ndf3 { Der Springer greift die Dame an und deckt h2. [%cal Gf3h4] [%hint Vertreib die Dame mit einem Springer.] } *
+1. e4 { Du belegst die Mitte und öffnest dem Lf1 die Tür. [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nf3 { Greift sofort e5 an. [%cal Gf3e5] [%hint Entwickle und setz das Zentrum unter Druck.] }
+2... Bc5 { Der Läufer zielt auf f2 und lässt e5 ungedeckt. [%cal Rc5f2] }
+3. Nxe5 { Du holst den ungedeckten Bauern. [%hint Schlag den Bauern, den niemand deckt.] }
+( 3. Bc4? { ...d6 deckt e5, der freie Bauer ist verschenkt. } )
+( 3. d4? { ...exd4 tauscht deinen Vorteil fast weg. } )
+3... Qh4 { Grober Fehler: Schwarz droht Matt auf f2, d4 pariert es. [%cal Rh4f2] }
+4. d4 { Sperrt den Weg nach f2 und jagt den Läufer. [%cal Gd4c5] [%hint Stopp den Angriff auf f2 mit einem Bauern.] }
+( 4. Qf3? { Deckt zwar f2, doch du gibst viel Vorteil ab. } )
+( 4. g3? { ...Dxe4+ gewinnt danach den Turm auf h1. [%cal Rh4e4] } )
+4... Qxe4+ { Schwarz gibt Schach und nimmt einen Bauern. Droht: Dxe5. }
+5. Be3 { Blockt das Schach und stützt d4. [%cal Ge3d4] [%hint Stell einen Läufer vor deinen König.] }
+5... Bb6 { Der Läufer weicht aus. Droht: d6 gegen den Springer. [%cal Rd7d6] }
+6. Nd2 { Entwickelt und greift die Dame an. [%cal Gd2e4] [%hint Jag die Dame beim Entwickeln.] }
+6... Qh4 { Die Dame flieht. Droht: d6. [%cal Rd7d6] }
+7. Bc4 { Jetzt nimmt dein Läufer f7 ins Visier. [%cal Gc4f7] [%hint Richte eine neue Figur auf den König.] }
+7... Nh6 { Schwarz deckt f7. Droht: d6. [%cal Rd7d6] }
+8. Ndf3 { Der Springer greift die Dame an und deckt h2. [%cal Gf3h4] [%hint Vertreib die Dame mit einem Springer.] }
+*

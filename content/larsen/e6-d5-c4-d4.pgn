@@ -1,4 +1,18 @@
 [Event "Nimzo-Larsen Attack: 1...e6 2.Lb2 d5 3.e3 Sf6 4.Sf3 Le7"]
 [Result "*"]
 
-1. b3 { Der Läufer will auf die lange Diagonale. [%cal Gc1b2] [%hint Öffne die lange Diagonale für den Läufer.] } 1... e6 { Schwarz stützt d5. } 2. Bb2 { Der Läufer zielt auf g7 und e5. [%cal Gb2g7] [%hint Bring den Läufer auf die lange Diagonale.] } 2... d5 { Schwarz besetzt sofort das Zentrum. [%cal Rd5e4] } 3. e3 { Der Königsläufer bekommt jetzt freie Bahn. [%csl Yd4] [%hint Entwickle deine Bauern passend zum Fianchetto.] } 3... Nf6 { Weiß entwickelt gegen d5. } 4. Nf3 { Der Springer hilft gegen ...e5. [%cal Gf3e5] [%hint Bring eine Figur an die Mitte.] } 4... Be7 { Schwarz entwickelt. } 5. c4 { Du schlägst vom Flügel aus gegen d5 zu. [%cal Gc4d5] [%hint Fordere das schwarze Zentrum heraus.] } ( 5. d4 ) 5... c5 { Weiß greift d5 an. } 6. cxd5 { Du nimmst d5, Schwarz muss zurückschlagen. [%cal Gd5e6] [%hint Tausch den Bauern im Zentrum.] } 6... exd5 { Weiß tauscht. } 7. d4 { Der zweite Bauer greift c5 an. [%cal Gd4c5] [%hint Setz sofort den nächsten Zentrumsstoß.] } *
+1. b3 { Der Läufer will auf die lange Diagonale. [%cal Gc1b2] [%hint Öffne die lange Diagonale für den Läufer.] }
+1... e6 { Schwarz baut solide auf. }
+2. Bb2 { Der Läufer zielt auf g7 und e5. [%cal Gb2g7] [%hint Bring den Läufer auf die lange Diagonale.] }
+2... d5 { Schwarz besetzt sofort das Zentrum. [%cal Rd5e4] }
+3. e3 { Der Königsläufer bekommt jetzt freie Bahn. [%csl Yd4] [%hint Entwickle deine Bauern passend zum Fianchetto.] }
+3... Nf6 { Schwarz kontrolliert e4. }
+4. Nf3 { Der Springer hilft gegen ...e5. [%cal Gf3e5] [%hint Bring eine Figur an die Mitte.] }
+4... Be7 { Schwarz macht die Rochade frei. }
+5. c4 { Du schlägst vom Flügel aus gegen d5 zu. [%cal Gc4d5] [%hint Fordere das schwarze Zentrum heraus.] }
+( 5. d4 )
+5... c5 { Schwarz nimmt Raum in der Mitte. }
+6. cxd5 { Du nimmst d5, Schwarz muss zurückschlagen. [%cal Gd5e6] [%hint Tausch den Bauern im Zentrum.] }
+6... exd5 { Schwarz nimmt zurück, der Lc8 ist jetzt frei. }
+7. d4 { Der zweite Bauer greift c5 an. [%cal Gd4c5] [%hint Setz sofort den nächsten Zentrumsstoß.] }
+*

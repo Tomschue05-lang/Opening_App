@@ -1,4 +1,22 @@
 [Event "Damiano, Elephant and Latvian: 2...Lc5 3.Sxe5 d6 4.Sf3 Lg4"]
 [Result "*"]
 
-1. e4 { Du belegst die Mitte und öffnest dem Lf1 die Tür. [%hint Beginne mit dem Königsbauern.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nf3 { Greift sofort e5 an. [%cal Gf3e5] [%hint Entwickle und setz das Zentrum unter Druck.] } 2... Bc5 { Der Läufer zielt auf f2 und lässt e5 ungedeckt. [%cal Rc5f2] } 3. Nxe5 { Du holst den ungedeckten Bauern. [%hint Schlag den Bauern, den niemand deckt.] } ( 3. Bc4 $2 { ...d6 deckt e5, der freie Bauer ist verschenkt. } ) ( 3. d4 $2 { ...exd4 tauscht deinen Vorteil fast weg. } ) 3... d6 { Verjagt den Springer und befreit den Lc8. [%cal Rd6e5] } 4. Nf3 { Zurück mit dem Springer, der Bauer mehr bleibt. [%hint Zieh den angegriffenen Springer zurück.] } ( 4. Nxf7 $2 { ...Df6 kontert: Für den Springer bekommst du zu wenig. } ) 4... Bg4 { Schwarz entwickelt den Läufer nach g4. Droht: Sf6. } 5. d4 { Greift den Lc5 an und nimmt die Mitte. [%cal Gd4c5] [%hint Jage den Läufer mit dem Damenbauern.] } 5... Bb6 { Schwarz zieht den Läufer nach b6. Droht: Sf6. } 6. Be2 { Deckt den Sf3 und nimmt der Fesselung die Kraft. [%cal Ge2f3] [%hint Löse den Druck auf deinen Springer.] } 6... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: Sxe4. } 7. h3 { Frag den Lg4, ob er tauscht oder weicht. [%cal Gh3g4] [%hint Stell den Läufer am Königsflügel zur Rede.] } 7... Bh5 { Schwarz zieht den Läufer nach h5. Droht: Sxe4. } 8. Bg5 { Fesselt den Sf6 an die Dame. [%cal Gg5d8] [%hint Fessle den Springer vor der Dame.] } *
+1. e4 { Du belegst die Mitte und öffnest dem Lf1 die Tür. [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nf3 { Greift sofort e5 an. [%cal Gf3e5] [%hint Entwickle und setz das Zentrum unter Druck.] }
+2... Bc5 { Der Läufer zielt auf f2 und lässt e5 ungedeckt. [%cal Rc5f2] }
+3. Nxe5 { Du holst den ungedeckten Bauern. [%hint Schlag den Bauern, den niemand deckt.] }
+( 3. Bc4? { ...d6 deckt e5, der freie Bauer ist verschenkt. } )
+( 3. d4? { ...exd4 tauscht deinen Vorteil fast weg. } )
+3... d6 { Verjagt den Springer und befreit den Lc8. [%cal Rd6e5] }
+4. Nf3 { Zurück mit dem Springer, der Bauer mehr bleibt. [%hint Zieh den angegriffenen Springer zurück.] }
+( 4. Nxf7? { ...Df6 kontert: Für den Springer bekommst du zu wenig. } )
+4... Bg4 { Schwarz fesselt den Sf3. Droht: d5. [%cal Rd6d5] }
+5. d4 { Greift den Lc5 an und nimmt die Mitte. [%cal Gd4c5] [%hint Jage den Läufer mit dem Damenbauern.] }
+5... Bb6 { Der Läufer weicht aus. Droht: Sf6. [%cal Rg8f6] }
+6. Be2 { Deckt den Sf3 und nimmt der Fesselung die Kraft. [%cal Ge2f3] [%hint Löse den Druck auf deinen Springer.] }
+6... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
+7. h3 { Frag den Lg4, ob er tauscht oder weicht. [%cal Gh3g4] [%hint Stell den Läufer am Königsflügel zur Rede.] }
+7... Bh5 { Schwarz hält die Fesselung. Droht: Sxe4. [%cal Rf6e4] }
+8. Bg5 { Fesselt den Sf6 an die Dame. [%cal Gg5d8] [%hint Fessle den Springer vor der Dame.] }
+*

@@ -1,4 +1,19 @@
 [Event "Gegen 1...d5: ...e6, ...Ld6"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum. [%hint Besetze das Zentrum mit dem Damenbauern.] } 1... d5 { Schwarz besetzt die Mitte. } 2. Bf4 { Der Läufer kommt vor die Bauernkette. [%cal Gc1f4] [%hint Entwickle den Läufer vor der Bauernkette.] } 2... Nf6 { Schwarz entwickelt. } 3. e3 { Weiß stützt d4. [%hint Öffne den Läufer f1 und stütze d4.] } 3... e6 { Schwarz besetzt die Mitte. } 4. Nf3 { Weiß entwickelt. [%hint Entwickle den Königsspringer.] } 4... Bd6 { Schwarz bietet den Läufertausch an. } 5. Bg3 { Der Läufer weicht dem Tausch auf d6 aus. [%cal Gf4g3] [%hint Der Läufer weicht dem Tausch aus.] } 5... O-O { Schwarz rochiert. } 6. Nbd2 { Weiß entwickelt. [%hint Entwickle den Damenspringer, er bereitet e4 vor.] } 6... c5 { Schwarz greift d4 an. } 7. c3 { Stützt d4. [%cal Gc3d4] [%hint Stütze d4 mit einem Bauern.] } 7... Nc6 { Weiß stützt d4. } 8. Bd3 { Weiß zielt auf h7. [%hint Der Läufer zielt auf den Königsflügel.] } *
+1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem Damenbauern.] }
+1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
+2. Bf4 { Der Läufer kommt vor die Bauernkette. [%cal Gc1f4] [%hint Entwickle den Läufer vor der Bauernkette.] }
+2... Nf6 { Schwarz entwickelt und kontrolliert e4. }
+3. e3 { Du stützt d4 und öffnest dem Lf1 den Weg. [%cal Gf1d3] }
+3... e6 { Schwarz stützt d5, der Lc8 bleibt eingesperrt. }
+4. Nf3 { Du entwickelst und kontrollierst e5. [%cal Gf3e5] }
+4... Bd6 { Schwarz will deinen Lf4 tauschen. Droht: Lxf4. [%cal Rd6f4] }
+5. Bg3 { Der Läufer weicht dem Tausch auf d6 aus. [%cal Gf4g3] [%hint Der Läufer weicht dem Tausch aus.] }
+5... O-O { Schwarz ist sicher. }
+6. Nbd2 { Du entwickelst und stützt e4. [%cal Gd2e4] }
+6... c5 { Schwarz greift d4 an. Droht: cxd4. [%cal Rc5d4] }
+7. c3 { Stützt d4. [%cal Gc3d4] [%hint Stütze d4 mit einem Bauern.] }
+7... Nc6 { Schwarz greift d4 noch einmal an. }
+8. Bd3 { Dein Läufer schaut nach h7. Der Plan ist Se5 und f4. [%cal Gd3h7,Gf3e5] }
+*
