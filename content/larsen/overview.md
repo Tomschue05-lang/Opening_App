@@ -34,3 +34,10 @@ text: Der Lb2 drückt auf e5 und g7.
 ## Risiken
 - Zu passives Spiel überlässt Schwarz das Zentrum.
 - Der Lb2 kann durch ...f6 oder ...Sc6-d4 behindert werden.
+
+## Fallen und Strafen
+- **Lb2 schläft nicht**: ungedeckte Figuren auf der langen Diagonale rächen sich.
+- **Lb5 und Lxc6**: Doppelbauern als dauerhaftes Ziel.
+
+## Praxis statt Engine
+Kaum Theorie: b3, Lb2, e3, Lb5/Le2, c4.

@@ -1,14 +1,4 @@
 [Event "Königsindisch: Vierbauernangriff"]
 [Result "*"]
 
-1. d4 Nf6 { Flexibel: kein Bauer im Zentrum, erst entwickeln. [%hint Entwickle den Königsspringer.] }
-2. c4 g6 { Fianchetto: Der Läufer kommt nach g7. [%cal Gf8g7] [%hint Bereite das Fianchetto vor.] }
-3. Nc3 Bg7 { Der Läufer drückt auf die lange Diagonale. [%cal Gg7d4] [%hint Läufer auf die lange Diagonale.] }
-4. e4 d6 { Weiß bekommt das Zentrum, du greifst es später an. [%hint Der d-Bauer ein Feld.] }
-5. f4 O-O { [%hint Rochiere.] }
-6. Nf3 c5 { Greif das große Zentrum an der Basis an. [%cal Gc5d4] [%hint Greif d4 mit dem c-Bauern an.] }
-7. d5 e6 { Öffne das Zentrum, bevor Weiß e5 spielt. [%cal Ge6d5] [%hint Greif d5 mit dem e-Bauern an.] }
-8. Be2 exd5 { [%hint Tausch auf d5.] }
-9. cxd5 Bg4 { Tausch den Verteidiger von e5. [%cal Gg4f3] [%hint Fessle den Springer f3.] }
-10. O-O Nbd7 { Der Springer kontrolliert e5. [%cal Gd7e5] [%hint Entwickle den Damenspringer nach d7.] }
-*
+1. d4 { Weiß besetzt die Mitte. } 1... Nf6 { Flexibel: kein Bauer im Zentrum, erst entwickeln. [%hint Entwickle den Königsspringer.] } 2. c4 { Weiß nimmt Raum, Schwarz hält e4 auf. } 2... g6 { Fianchetto: Der Läufer kommt nach g7. [%cal Gf8g7] [%hint Bereite das Fianchetto vor.] } 3. Nc3 { Schwarz fianchettiert, Weiß entwickelt. } 3... Bg7 { Der Läufer drückt auf die lange Diagonale. [%cal Gg7d4] [%hint Läufer auf die lange Diagonale.] } 4. e4 { Schwarz lässt Weiß e4 spielen und zielt später darauf. } 4... d6 { Weiß bekommt das Zentrum, du greifst es später an. [%hint Der d-Bauer ein Feld.] } 5. f4 { Weiß nimmt mit f4 noch mehr Raum. } 5... O-O { Schwarz rochiert. [%hint Rochiere.] } 6. Nf3 { Weiß entwickelt. Droht: Le2. } 6... c5 { Greif das große Zentrum an der Basis an. [%cal Gc5d4] [%hint Greif d4 mit dem c-Bauern an.] } 7. d5 { Schwarz greift d5 an. Droht: Le2. } 7... e6 { Öffne das Zentrum, bevor Weiß e5 spielt. [%cal Ge6d5] [%hint Greif d5 mit dem e-Bauern an.] } 8. Be2 { Schwarz bereitet ...exd5 vor. Droht: 0-0. } 8... exd5 { Weiß tauscht. Droht: dxe4. [%hint Tausch auf d5.] } 9. cxd5 { Weiß nimmt zurück. } 9... Bg4 { Tausch den Verteidiger von e5. [%cal Gg4f3] [%hint Fessle den Springer f3.] } 10. O-O { Schwarz fesselt, Weiß rochiert. } 10... Nbd7 { Der Springer kontrolliert e5. [%cal Gd7e5] [%hint Entwickle den Damenspringer nach d7.] } *

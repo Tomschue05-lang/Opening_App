@@ -1,12 +1,4 @@
 [Event "Königsgambit: 2...Sc6"]
 [Result "*"]
 
-1. e4 { [%hint Der Königsbauer zwei Felder.] }
-1... e5 2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
-2... Nc6 3. Nf3 { [%hint Entwickle den Königsspringer.] }
-3... exf4 4. d4 { [%hint Besetze das Zentrum.] }
-4... g5 5. d5 { Mit Tempo auf den Sc6. [%cal Gd5c6] [%hint Greif den Springer mit dem d-Bauern an.] }
-5... g4 6. dxc6 { [%hint Schlag den Springer.] }
-6... gxf3 7. Qxf3 { [%hint Nimm mit der Dame zurück.] }
-7... Qh4+ 8. g3 { Dann Lxf4 oder Dxf4: Weiß entwickelt schnell. [%hint Blocke das Schach mit einem Bauern.] }
-*
+1. e4 { Weiß besetzt die Mitte. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz hält mit ...e5 dagegen. } 2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] } 2... Nc6 { Schwarz entwickelt und drückt auf d4. Droht: exf4. } 3. Nf3 { Weiß entwickelt. [%hint Entwickle den Königsspringer.] } 3... exf4 { Schwarz entwickelt. Droht: g5. } 4. d4 { Weiß nimmt die Mitte. Droht: Lxf4. [%hint Besetze das Zentrum.] } 4... g5 { Schwarz hält f4. Droht: g4. } 5. d5 { Mit Tempo auf den Sc6. [%cal Gd5c6] [%hint Greif den Springer mit dem d-Bauern an.] } 5... g4 { Weiß jagt und Schwarz nimmt den Springer. Droht: gxf3. } 6. dxc6 { Weiß tauscht auf c6. Droht: Se5. [%hint Schlag den Springer.] } 6... gxf3 { Schwarz nimmt den Springer. Droht: Dh4+. } 7. Qxf3 { Weiß holt mit der Dame. Droht: cxb7. [%hint Nimm mit der Dame zurück.] } 7... Qh4+ { Schwarz gibt Schach und tauscht. } 8. g3 { Dann Lxf4 oder Dxf4: Weiß entwickelt schnell. [%hint Blocke das Schach mit einem Bauern.] } *

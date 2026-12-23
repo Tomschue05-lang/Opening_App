@@ -29,9 +29,9 @@ Ablauf je Opening: 1. jeder Halbzug mit Idee und Drohung, 2. häufige Amateurfeh
 | 21 | French Defense (`french`) | Schwarz | 13 | 0,5 | Basis: Vorlagentexte + Engine-Drohungen; Texte einzeln nachschärfen |
 | 22 | Grünfeld Defense (`gruenfeld`) | Schwarz | 7 | 0,5 | Basis: Vorlagentexte + Engine-Drohungen; Texte einzeln nachschärfen |
 | 23 | Italian Game (`italian`) | Weiß | 19 | 0,5 | Basis: Vorlagentexte + Engine-Drohungen; Texte einzeln nachschärfen |
-| 24 | King's Gambit (`kings-gambit`) | Weiß | 12 | 0 | offen |
-| 25 | King's Indian Defense (`kings-indian`) | Schwarz | 10 | 0 | offen |
-| 26 | Nimzo-Larsen Attack (`larsen`) | Weiß | 10 | 0 | offen |
+| 24 | King's Gambit (`kings-gambit`) | Weiß | 12 | 1 | fertig (Engine-Drohungen) |
+| 25 | King's Indian Defense (`kings-indian`) | Schwarz | 10 | 1 | fertig (Engine-Drohungen) |
+| 26 | Nimzo-Larsen Attack (`larsen`) | Weiß | 10 | 1 | fertig (Engine-Drohungen) |
 | 27 | London System (`london`) | Weiß | 10 | 0 | offen |
 | 28 | Modern Defense (`modern-defense`) | Schwarz | 12 | 0 | offen |
 | 29 | Nimzo-Indian Defense (`nimzo-indian`) | Schwarz | 12 | 0 | offen |

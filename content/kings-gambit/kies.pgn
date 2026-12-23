@@ -1,16 +1,4 @@
 [Event "Königsgambit: Kieseritzky 5...Sf6"]
 [Result "*"]
 
-1. e4 { [%hint Der Königsbauer zwei Felder.] }
-1... e5 2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
-2... exf4 3. Nf3 { Verhindert ...Dh4+ und entwickelt. [%cal Gf3h4] [%hint Entwickle den Springer, der h4 deckt.] }
-3... g5 { Schwarz hält den Bauern f4 mit ...g5. }
-4. h4 { Greif die Bauernkette an, bevor ...Lg7 kommt. [%cal Gh4g5] [%hint Greif den g-Bauern mit dem h-Bauern an.] }
-4... g4 5. Ne5 { Kieseritzky: Der Springer springt ins Zentrum. [%cal Ge5f7] [%hint Springer ins Zentrum.] }
-5... Nf6 6. Bc4 { Druck auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer gegen f7.] }
-6... d5 7. exd5 { [%hint Nimm auf d5.] }
-7... Bd6 8. d4 { Stützt den Se5. [%cal Gd4e5] [%hint Stütze den Springer.] }
-8... Nh5 9. O-O { Opfere den h-Bauern, die f-Linie öffnet sich. [%cal Gf1f4] [%hint Rochiere.] }
-9... Qxh4 10. Qe1 { Biete den Damentausch an. [%cal Ge1h4] [%hint Stell die Dame gegen die schwarze Dame.] }
-10... Qxe1 11. Rxe1 { [%hint Nimm mit dem Turm zurück.] }
-11... O-O *
+1. e4 { Weiß besetzt die Mitte. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz hält mit ...e5 dagegen. } 2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] } 2... exf4 { Das Königsgambit: Weiß bietet f4 an, um die Mitte zu bekommen. Droht: Dh4+. } 3. Nf3 { Verhindert ...Dh4+ und entwickelt. [%cal Gf3h4] [%hint Entwickle den Springer, der h4 deckt.] } 3... g5 { Schwarz hält den Bauern f4 mit ...g5. } 4. h4 { Greif die Bauernkette an, bevor ...Lg7 kommt. [%cal Gh4g5] [%hint Greif den g-Bauern mit dem h-Bauern an.] } 4... g4 { Schwarz jagt den Sf3. Droht: gxf3. } 5. Ne5 { Kieseritzky: Der Springer springt ins Zentrum. [%cal Ge5f7] [%hint Springer ins Zentrum.] } 5... Nf6 { Schwarz entwickelt. Droht: d6. } 6. Bc4 { Druck auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer gegen f7.] } 6... d5 { Schwarz antwortet sofort im Zentrum. Droht: dxc4. } 7. exd5 { Weiß tauscht. Droht: De2. [%hint Nimm auf d5.] } 7... Bd6 { Schwarz entwickelt aktiv mit Blick auf f4 und h2. Droht: Lxe5. } 8. d4 { Stützt den Se5. [%cal Gd4e5] [%hint Stütze den Springer.] } 8... Nh5 { Schwarz bringt den Springer nach h5, um f4 zu halten. Droht: 0-0. } 9. O-O { Opfere den h-Bauern, die f-Linie öffnet sich. [%cal Gf1f4] [%hint Rochiere.] } 9... Qxh4 { Weiß rochiert, Schwarz holt h4. Droht: f6. } 10. Qe1 { Biete den Damentausch an. [%cal Ge1h4] [%hint Stell die Dame gegen die schwarze Dame.] } 10... Qxe1 { Weiß bietet den Damentausch an. Droht: Dxf1+. } 11. Rxe1 { Weiß nimmt zurück. Droht: Sg6+. [%hint Nimm mit dem Turm zurück.] } 11... O-O { Schwarz rochiert. Droht: Lf5. } *

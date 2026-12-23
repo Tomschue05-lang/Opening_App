@@ -46,3 +46,10 @@ text: Kieseritzky: h4 greift die Bauernkette an. Nach ...g4 springt der Springer
 - Spiel nie zu viele Bauernzüge vor der Rochade: ...Lc5 auf der Diagonale a7-g1 ist gefährlich.
 - Gegen ...Dh4+ immer Kf1 oder g3 parat haben, wenn Sf3 noch fehlt.
 - Ohne Angriff bleibt ein schwacher König und ein Bauer weniger.
+
+## Fallen und Strafen
+- **...Dh4+ gegen den König**: nach Kf1 den Damenschwenk ausnutzen, Sf3 jagt die Dame mit Tempo.
+- **Schwarz hält f4 mit ...g5**: h4 sprengt die Kette.
+
+## Praxis statt Engine
+Objektiv riskant, praktisch gefährlich: schnelle Entwicklung, offene f-Linie, Druck auf f7.

@@ -50,3 +50,10 @@ text: Mar-del-Plata-Variante: Du stürmst mit ...f4 und ...g5, Weiß mit c5 am D
 - Zähle die Tempi: Kommt Weiß am Damenflügel zuerst durch, bricht deine Stellung ein.
 - Spiel nicht zu früh ...exd4, sonst gibst du das Zentrum ohne Gegenspiel ab.
 - Gegen die Sämisch-Variante mit f3 und langer Rochade ist ...c5 oder ...c6 und ...b5 nötig.
+
+## Fallen und Strafen
+- **Zu spätes ...f5**: erst Zentrum klären, dann am Königsflügel angreifen.
+- **Weiß schiebt d5**: ...Se7 und ...f5 sind der Plan.
+
+## Praxis statt Engine
+Engine gibt Weiß Plus, die Angriffspläne sind aber sehr lehrreich.

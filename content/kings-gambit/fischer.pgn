@@ -1,15 +1,4 @@
 [Event "Königsgambit: Fischer-Verteidigung 3...d6"]
 [Result "*"]
 
-1. e4 { [%hint Der Königsbauer zwei Felder.] }
-1... e5 2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
-2... exf4 3. Nf3 { Verhindert ...Dh4+ und entwickelt. [%cal Gf3h4] [%hint Entwickle den Springer, der h4 deckt.] }
-3... d6 4. d4 { [%hint Besetze das Zentrum.] }
-4... g5 5. h4 { [%hint Greif den g-Bauern mit dem h-Bauern an.] }
-5... g4 6. Ng1 { Zurück: Der Springer kommt über e2. [%hint Zieh den Springer zurück.] }
-6... Bh6 7. Nc3 { [%hint Entwickle den Damenspringer.] }
-7... c6 8. Nge2 { Greift f4 an. [%cal Ge2f4] [%hint Bring den Springer über e2 gegen f4.] }
-8... Qf6 9. e5 { Öffnet die Linien gegen die Dame. [%cal Ge5f6] [%hint Greif die Dame mit dem e-Bauern an.] }
-9... dxe5 10. Ne4 { Mit Tempo auf die Dame. [%cal Ge4f6] [%hint Greif die Dame mit dem Springer an.] }
-10... Qg6 11. N2c3 { Großer Entwicklungsvorsprung für den Bauern. [%hint Entwickle den zweiten Springer.] }
-*
+1. e4 { Weiß besetzt die Mitte. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz hält mit ...e5 dagegen. } 2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] } 2... exf4 { Das Königsgambit: Weiß bietet f4 an, um die Mitte zu bekommen. Droht: Dh4+. } 3. Nf3 { Verhindert ...Dh4+ und entwickelt. [%cal Gf3h4] [%hint Entwickle den Springer, der h4 deckt.] } 3... d6 { Schwarz hält den Bauern und stützt ihn mit ...d6. Droht: g5. } 4. d4 { Weiß nimmt die Mitte. Droht: Lxf4. [%hint Besetze das Zentrum.] } 4... g5 { Schwarz stützt f4 mit g5. Droht: g4. } 5. h4 { Weiß greift die Kette an. Droht: hxg5. [%hint Greif den g-Bauern mit dem h-Bauern an.] } 5... g4 { Schwarz schiebt und jagt den Sf3. Droht: gxf3. } 6. Ng1 { Zurück: Der Springer kommt über e2. [%hint Zieh den Springer zurück.] } 6... Bh6 { Weiß weicht zurück, Schwarz gibt Gegendruck auf f4. Droht: Sf6. } 7. Nc3 { Weiß entwickelt. Droht: Sge2. [%hint Entwickle den Damenspringer.] } 7... c6 { Schwarz stützt und nimmt d5. } 8. Nge2 { Greift f4 an. [%cal Ge2f4] [%hint Bring den Springer über e2 gegen f4.] } 8... Qf6 { Weiß bringt den Springer um und jagt die Dame. Droht: Sa6. } 9. e5 { Öffnet die Linien gegen die Dame. [%cal Ge5f6] [%hint Greif die Dame mit dem e-Bauern an.] } 9... dxe5 { Weiß öffnet in der Mitte. Droht: Sd7. } 10. Ne4 { Mit Tempo auf die Dame. [%cal Ge4f6] [%hint Greif die Dame mit dem Springer an.] } 10... Qg6 { Weiß zentralisiert den Springer gegen die Dame. Droht: Dxe4. } 11. N2c3 { Großer Entwicklungsvorsprung für den Bauern. [%hint Entwickle den zweiten Springer.] } *

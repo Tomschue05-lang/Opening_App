@@ -1,13 +1,4 @@
 [Event "King's Indian Defense: 2.Lf4: Fianchetto, ...Sbd7 und ...e5"]
 [Result "*"]
 
-1. d4 Nf6 { Flexibel: kein Bauer im Zentrum, erst entwickeln. [%hint Entwickle den Königsspringer.] }
-2. Bf4 { Weiß spielt den Läufer früh hinaus und schaut auf c7. [%cal Rf4c7] }
-2... g6 { Du bereitest das Fianchetto für den Königsläufer vor. [%cal Gf8g7] [%hint Schaff Platz für den Läufer.] }
-3. e3 Bg7 { Hinter dem Sf6 zielt der Läufer schon auf d4. [%cal Gg7d4] [%hint Stell den Läufer auf die Diagonale.] }
-4. Nf3 d6 { Du bereitest den Vorstoß ...e5 vor. [%cal Gd6e5] [%hint Stütze den Zentrumsvorstoß zuerst.] }
-( 4... O-O )
-5. Bd3 O-O { König sicher, der Turm kommt ins Spiel. [%cal Gf8e8] [%hint Bring den König in Sicherheit.] }
-6. c3 Nbd7 { Der Springer stützt ...e5 und lässt ...c5 offen. [%cal Gd7e5] [%hint Entwickle so, dass e5 gedeckt wird.] }
-7. Nbd2 e5 { Der Vorstoß greift d4 und den Lf4 an. [%cal Ge5d4,Ge5f4] [%hint Jetzt brich im Zentrum los.] }
-*
+1. d4 { Weiß besetzt die Mitte. } 1... Nf6 { Flexibel: kein Bauer im Zentrum, erst entwickeln. [%hint Entwickle den Königsspringer.] } 2. Bf4 { Weiß spielt den Läufer früh hinaus und schaut auf c7. [%cal Rf4c7] } 2... g6 { Du bereitest das Fianchetto für den Königsläufer vor. [%cal Gf8g7] [%hint Schaff Platz für den Läufer.] } 3. e3 { Weiß entwickelt früh den Läufer (London-Aufbau). } 3... Bg7 { Hinter dem Sf6 zielt der Läufer schon auf d4. [%cal Gg7d4] [%hint Stell den Läufer auf die Diagonale.] } 4. Nf3 { Schwarz fianchettiert. } 4... d6 { Du bereitest den Vorstoß ...e5 vor. [%cal Gd6e5] [%hint Stütze den Zentrumsvorstoß zuerst.] } ( 4... O-O ) 5. Bd3 { Schwarz stützt und Weiß entwickelt. } 5... O-O { König sicher, der Turm kommt ins Spiel. [%cal Gf8e8] [%hint Bring den König in Sicherheit.] } 6. c3 { Schwarz rochiert. } 6... Nbd7 { Der Springer stützt ...e5 und lässt ...c5 offen. [%cal Gd7e5] [%hint Entwickle so, dass e5 gedeckt wird.] } 7. Nbd2 { Schwarz plant ...e5. } 7... e5 { Der Vorstoß greift d4 und den Lf4 an. [%cal Ge5d4,Ge5f4] [%hint Jetzt brich im Zentrum los.] } *

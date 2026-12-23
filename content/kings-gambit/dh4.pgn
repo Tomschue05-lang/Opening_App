@@ -1,13 +1,4 @@
 [Event "Königsgambit: 2...Dh4+"]
 [Result "*"]
 
-1. e4 { [%hint Der Königsbauer zwei Felder.] }
-1... e5 2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
-2... Qh4+ { Ein Schach, das nur Zeit kostet. }
-3. g3 { [%hint Blocke das Schach mit einem Bauern.] }
-3... Qe7 4. Nc3 { Entwickeln, die Dame steht schlecht. [%hint Entwickle den Damenspringer.] }
-4... exf4 5. d4 { [%hint Besetze das Zentrum.] }
-5... fxg3 6. Bf4 { Entwickeln mit Tempo auf c7. [%cal Gf4c7] [%hint Entwickle den Läufer mit Angriff auf c7.] }
-6... Nf6 7. Bxg3 { Material ausgeglichen, du hast mehr Raum. [%hint Nimm den Bauern auf g3.] }
-7... d6 8. Nf3 { [%hint Entwickle den Königsspringer.] }
-*
+1. e4 { Weiß besetzt die Mitte. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz hält mit ...e5 dagegen. } 2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] } 2... Qh4+ { Ein Schach, das nur Zeit kostet. } 3. g3 { Schwarz gibt Schach; Weiß blockt mit dem g-Bauern. Droht: gxh4. [%hint Blocke das Schach mit einem Bauern.] } 3... Qe7 { Die Dame zieht sich zurück und hält f4. Droht: d5. } 4. Nc3 { Entwickeln, die Dame steht schlecht. [%hint Entwickle den Damenspringer.] } 4... exf4 { Schwarz nimmt g3. Droht: fxg3. } 5. d4 { Weiß öffnet den Damenläufer. Droht: Lxf4. [%hint Besetze das Zentrum.] } 5... fxg3 { Weiß nimmt auf g3 zurück. Droht: Dh4. } 6. Bf4 { Entwickeln mit Tempo auf c7. [%cal Gf4c7] [%hint Entwickle den Läufer mit Angriff auf c7.] } 6... Nf6 { Weiß stellt den Läufer auf f4 und jagt die Dame. Droht: Sxe4. } 7. Bxg3 { Material ausgeglichen, du hast mehr Raum. [%hint Nimm den Bauern auf g3.] } 7... d6 { Weiß nimmt zurück, Schwarz stützt. Droht: Sxe4. } 8. Nf3 { Weiß entwickelt. Droht: Dd3. [%hint Entwickle den Königsspringer.] } *

@@ -1,13 +1,4 @@
 [Event "Königsgambit: Kieseritzky 5...d6"]
 [Result "*"]
 
-1. e4 { [%hint Der Königsbauer zwei Felder.] }
-1... e5 2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
-2... exf4 3. Nf3 { Verhindert ...Dh4+ und entwickelt. [%cal Gf3h4] [%hint Entwickle den Springer, der h4 deckt.] }
-3... g5 4. h4 { [%hint Greif den g-Bauern mit dem h-Bauern an.] }
-4... g4 5. Ne5 { [%hint Springer ins Zentrum.] }
-5... d6 6. Nxg4 { Nimm den Bauern, der Springer ist sicher. [%hint Schlag auf g4.] }
-6... Be7 7. Nf2 { Der Springer deckt g4 und e4. [%cal Gf2g4] [%hint Zieh den Springer nach f2 zurück.] }
-7... Bxh4 8. d4 { Großes Zentrum, dann Lxf4. [%cal Gc1f4] [%hint Besetze das Zentrum.] }
-8... Bg5 9. Qd3 { Dann Lxf4 oder Sc3 und Lxf4. [%cal Gd3f5] [%hint Bring die Dame ins Spiel.] }
-*
+1. e4 { Weiß besetzt die Mitte. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz hält mit ...e5 dagegen. } 2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] } 2... exf4 { Das Königsgambit: Weiß bietet f4 an, um die Mitte zu bekommen. Droht: Dh4+. } 3. Nf3 { Verhindert ...Dh4+ und entwickelt. [%cal Gf3h4] [%hint Entwickle den Springer, der h4 deckt.] } 3... g5 { Schwarz hält den f4 mit g5. Droht: g4. } 4. h4 { Weiß greift die Kette an. Droht: hxg5. [%hint Greif den g-Bauern mit dem h-Bauern an.] } 4... g4 { Schwarz jagt den Sf3. Droht: gxf3. } 5. Ne5 { Weiß springt nach e5 statt zu weichen. Droht: Lc4. [%hint Springer ins Zentrum.] } 5... d6 { Schwarz schlägt das Zentrum an. Droht: dxe5. } 6. Nxg4 { Nimm den Bauern, der Springer ist sicher. [%hint Schlag auf g4.] } 6... Be7 { Weiß holt g4, Schwarz entwickelt. Droht: Lxh4+. } 7. Nf2 { Der Springer deckt g4 und e4. [%cal Gf2g4] [%hint Zieh den Springer nach f2 zurück.] } 7... Bxh4 { Weiß bringt den Springer in Sicherheit und nimmt h4. Droht: Dg5. } 8. d4 { Großes Zentrum, dann Lxf4. [%cal Gc1f4] [%hint Besetze das Zentrum.] } 8... Bg5 { Weiß nimmt die Mitte. Droht: Df6. } 9. Qd3 { Dann Lxf4 oder Sc3 und Lxf4. [%cal Gd3f5] [%hint Bring die Dame ins Spiel.] } *

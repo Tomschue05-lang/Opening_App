@@ -1,15 +1,4 @@
 [Event "Königsindisch: Sämisch 7.dxc5"]
 [Result "*"]
 
-1. d4 Nf6 { Flexibel: kein Bauer im Zentrum, erst entwickeln. [%hint Entwickle den Königsspringer.] }
-2. c4 g6 { Fianchetto: Der Läufer kommt nach g7. [%cal Gf8g7] [%hint Bereite das Fianchetto vor.] }
-3. Nc3 Bg7 { Der Läufer drückt auf die lange Diagonale. [%cal Gg7d4] [%hint Läufer auf die lange Diagonale.] }
-4. e4 d6 { Weiß bekommt das Zentrum, du greifst es später an. [%hint Der d-Bauer ein Feld.] }
-5. f3 O-O { [%hint Rochiere.] }
-6. Be3 c5 { [%hint Greif d4 mit dem c-Bauern an.] }
-7. dxc5 dxc5 { [%hint Nimm zurück.] }
-8. Qxd8 Rxd8 { [%hint Nimm die Dame mit dem Turm.] }
-9. Bxc5 Nc6 { Für den Bauern hast du schnelle Entwicklung, d3 ist ein Loch. [%cal Gc6d4] [%hint Entwickle den Springer, er will nach d4.] }
-10. Nge2 Nd7 { Mit Tempo auf den Lc5. [%cal Gd7c5] [%hint Greif den Läufer c5 an.] }
-11. Ba3 { Weiß behält den Bauern, aber dein Lg7 und der Sd4 sind stark. }
-*
+1. d4 { Weiß besetzt die Mitte. } 1... Nf6 { Flexibel: kein Bauer im Zentrum, erst entwickeln. [%hint Entwickle den Königsspringer.] } 2. c4 { Weiß nimmt Raum, Schwarz hält e4 auf. } 2... g6 { Fianchetto: Der Läufer kommt nach g7. [%cal Gf8g7] [%hint Bereite das Fianchetto vor.] } 3. Nc3 { Schwarz fianchettiert, Weiß entwickelt. } 3... Bg7 { Der Läufer drückt auf die lange Diagonale. [%cal Gg7d4] [%hint Läufer auf die lange Diagonale.] } 4. e4 { Schwarz lässt Weiß e4 spielen und zielt später darauf. } 4... d6 { Weiß bekommt das Zentrum, du greifst es später an. [%hint Der d-Bauer ein Feld.] } 5. f3 { Sämisch-Aufbau: f3 stützt e4. } 5... O-O { Schwarz rochiert. [%hint Rochiere.] } 6. Be3 { Weiß entwickelt. } 6... c5 { Die Stellung wiederholt sich aus anderer Zugfolge. Droht: cxd4. [%hint Greif d4 mit dem c-Bauern an.] } 7. dxc5 { Weiß tauscht auf c5. Droht: cxd6. } 7... dxc5 { Schwarz nimmt zurück. [%hint Nimm zurück.] } 8. Qxd8 { Weiß tauscht die Damen. Droht: Dxf8+. } 8... Rxd8 { Schwarz holt mit dem Turm. Droht: b6. [%hint Nimm die Dame mit dem Turm.] } 9. Bxc5 { Weiß nimmt c5. Droht: Lxe7. } 9... Nc6 { Für den Bauern hast du schnelle Entwicklung, d3 ist ein Loch. [%cal Gc6d4] [%hint Entwickle den Springer, er will nach d4.] } 10. Nge2 { Schwarz entwickelt, Weiß stellt den Springer. } 10... Nd7 { Mit Tempo auf den Lc5. [%cal Gd7c5] [%hint Greif den Läufer c5 an.] } 11. Ba3 { Weiß behält den Bauern, aber dein Lg7 und der Sd4 sind stark. } *
