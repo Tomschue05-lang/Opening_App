@@ -39,3 +39,10 @@ text: Typische Stellung: lange Rochade, Turm auf der d-Linie, Bauernsturm am Kö
 - Achte immer auf ...Lxc3 und ...Sxe4: Deck e4 rechtzeitig (Lc4, f3, Te1).
 - Bei der langen Rochade steht dein König auf c1: ...Lf5 und ...Sb4 können gefährlich werden.
 - Nicht zu viele Damenzüge: Entwicklung geht vor.
+
+## Fallen und Strafen
+- **Dame früh auf e3**: achte auf ...Lb4+ und Entwicklungsvorsprung von Schwarz; ziele auf lange Rochade.
+- **Lc4 gegen f7**: nach ...d6 nicht zu früh opfern, erst entwickeln.
+
+## Praxis statt Engine
+Engine leicht für Schwarz. Praktisch gefährlich durch schnelle Entwicklung: 0-0-0 und Angriff am Königsflügel.

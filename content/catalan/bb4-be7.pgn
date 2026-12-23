@@ -1,13 +1,4 @@
 [Event "Catalan: Schach 3...Lb4+ 4.Ld2 Le7"]
 [Result "*"]
 
-1. d4 { Das Damenbauern-Spiel. [%hint Besetze das Zentrum mit dem d-Bauern.] } Nf6
-2. c4 { [%hint Der c-Bauer arbeitet gegen das Zentrum.] } e6
-3. g3 { Katalanisch: Der Läufer geht nach g2 und drückt auf b7 und d5. [%cal Gg2b7] [%hint Mach den Läufer für die lange Diagonale frei.] } Bb4+
-4. Bd2 { [%hint Entwickle den Läufer mit Druck auf den Läufer.] } Be7
-5. Bg2 { Der Läufer beherrscht die lange Diagonale. [%cal Gg2b7] [%hint Das Fianchetto vollendet den Aufbau.] } O-O
-6. Nf3 { [%hint Der Königsspringer kommt ins Spiel.] } d5
-7. O-O { [%hint Bring den König in Sicherheit.] } Nbd7
-8. Qc2 { [%hint Die Dame greift einen Bauern an.] } c6
-9. Nc3 { [%hint Entwickle den Damenspringer mit Druck.] } b6
-10. Rad1 { [%hint Verbinde die Türme.] } Bb7 *
+1. d4 { Das Damenbauern-Spiel. [%hint Besetze das Zentrum mit dem d-Bauern.] } 1... Nf6 { Schwarz hält e4 auf. } 2. c4 { Weiß nimmt Raum am Damenflügel. [%hint Der c-Bauer arbeitet gegen das Zentrum.] } 2... e6 { Schwarz öffnet den Lf8. } 3. g3 { Katalanisch: Der Läufer geht nach g2 und drückt auf b7 und d5. [%cal Gg2b7] [%hint Mach den Läufer für die lange Diagonale frei.] } 3... Bb4+ { Schwarz gibt Schach und zwingt Weiß zu einer Antwort. } 4. Bd2 { Weiß blockt mit dem Läufer. Droht: Lxb4. [%hint Entwickle den Läufer mit Druck auf den Läufer.] } 4... Be7 { Schwarz zieht den Läufer zurück und bleibt solide. } 5. Bg2 { Der Läufer beherrscht die lange Diagonale. [%cal Gg2b7] [%hint Das Fianchetto vollendet den Aufbau.] } 5... O-O { Schwarz rochiert. } 6. Nf3 { Weiß entwickelt und deckt d4. [%hint Der Königsspringer kommt ins Spiel.] } 6... d5 { Schwarz stützt das Zentrum. } 7. O-O { Weiß ist sicher. [%hint Bring den König in Sicherheit.] } 7... Nbd7 { Schwarz hält d5 und plant ...c6. } 8. Qc2 { Weiß deckt c4. [%hint Die Dame greift einen Bauern an.] } 8... c6 { Schwarz baut die solide c6-d5-Kette. } 9. Nc3 { Weiß entwickelt und wartet auf e4. [%hint Entwickle den Damenspringer mit Druck.] } 9... b6 { Schwarz macht Platz für ...La6 oder ...Lb7. } 10. Rad1 { Weiß bringt den Turm ins Zentrum. Droht: e4. [%hint Verbinde die Türme.] } 10... Bb7 { Schwarz entwickelt den Läufer auf die Diagonale. } *

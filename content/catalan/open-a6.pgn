@@ -1,12 +1,4 @@
 [Event "Catalan: Open Catalan: ...a6 und ...Sc6"]
 [Result "*"]
 
-1. d4 { Das Damenbauern-Spiel. [%hint Besetze das Zentrum mit dem d-Bauern.] } Nf6
-2. c4 { [%hint Der c-Bauer arbeitet gegen das Zentrum.] } e6
-3. g3 { Katalanisch: Der Läufer geht nach g2 und drückt auf b7 und d5. [%cal Gg2b7] [%hint Mach den Läufer für die lange Diagonale frei.] } d5
-4. Bg2 { Der Läufer beherrscht die lange Diagonale. [%cal Gg2b7] [%hint Der Läufer nimmt die lange Diagonale.] } dxc4
-5. Nf3 { [%hint Entwickle den Königsspringer aktiv.] } a6
-6. O-O { [%hint Bring den König in Sicherheit.] } Nc6
-7. e3 { [%hint Öffne den Läufer und stütze das Zentrum.] } Rb8
-8. Qe2 { [%hint Die Dame greift einen Bauern an.] } b5
-9. Nc3 { [%hint Entwickle den Damenspringer mit Druck.] } Bb7 *
+1. d4 { Das Damenbauern-Spiel. [%hint Besetze das Zentrum mit dem d-Bauern.] } 1... Nf6 { Schwarz hält e4 auf. } 2. c4 { Weiß nimmt Raum am Damenflügel. [%hint Der c-Bauer arbeitet gegen das Zentrum.] } 2... e6 { Schwarz öffnet den Lf8. } 3. g3 { Katalanisch: Der Läufer geht nach g2 und drückt auf b7 und d5. [%cal Gg2b7] [%hint Mach den Läufer für die lange Diagonale frei.] } 3... d5 { Schwarz besetzt das Zentrum. } 4. Bg2 { Der Läufer beherrscht die lange Diagonale. [%cal Gg2b7] [%hint Der Läufer nimmt die lange Diagonale.] } 4... dxc4 { Schwarz tauscht auf c4. } 5. Nf3 { Weiß entwickelt. [%hint Entwickle den Königsspringer aktiv.] } 5... a6 { Schwarz plant ...b5. } 6. O-O { Weiß rochiert. [%hint Bring den König in Sicherheit.] } 6... Nc6 { Schwarz entwickelt und greift d4 an. } 7. e3 { Weiß stützt d4 und will c4 holen. [%hint Öffne den Läufer und stütze das Zentrum.] } 7... Rb8 { Schwarz macht ...b5 möglich. } 8. Qe2 { Weiß will den c4-Bauern holen. Droht: Dxc4. [%hint Die Dame greift einen Bauern an.] } 8... b5 { Schwarz hält den Bauern. } 9. Nc3 { Weiß greift den b5-Bauern an. [%hint Entwickle den Damenspringer mit Druck.] } 9... Bb7 { Schwarz entwickelt den Läufer. } *

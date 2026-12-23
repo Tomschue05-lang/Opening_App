@@ -1,19 +1,4 @@
 [Event "Center Game: 4...d6 5.Sc3 mit langer Rochade und f4"]
 [Result "*"]
 
-1. e4 { [%hint Der Königsbauer zwei Felder.] }
-1... e5
-2. d4 { [%hint Greif e5 mit dem Damenbauern an.] }
-2... exd4
-3. Qxd4 { Das Center Game: Die Dame nimmt sofort zurück. [%hint Nimm mit der Dame zurück.] }
-3... Nc6
-4. Qe3 { Die Dame deckt e4 und blockiert keine Linie, der Läufer geht nach d2. [%hint Weich mit der Dame nach e3 aus.] }
-4... d6 { Schwarz öffnet den Lc8 und kontrolliert e5. [%cal Rc8g4] }
-5. Nc3 { Entwickelt und kontrolliert d5. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
-5... Nf6
-6. Bd2 { Macht den Weg für die lange Rochade frei. [%cal Gd2c3] [%hint Räum die Grundreihe für den König.] }
-6... Be7
-7. O-O-O { König weg, Turm auf die d-Linie. [%cal Gd1d6] [%hint Rochiere zur Damenseite.] }
-7... O-O
-8. f4 { Du nimmst Raum am Königsflügel und kontrollierst e5. [%cal Gf4e5] [%hint Stoße mit dem f-Bauern vor.] }
-*
+1. e4 { Weiß besetzt die Mitte. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz hält symmetrisch dagegen. } 2. d4 { Das Zentrumsspiel: Weiß öffnet sofort. Droht: dxe5. [%hint Greif e5 mit dem Damenbauern an.] } 2... exd4 { Schwarz nimmt den Bauern. } 3. Qxd4 { Das Center Game: Die Dame nimmt sofort zurück. [%hint Nimm mit der Dame zurück.] } 3... Nc6 { Schwarz entwickelt mit Tempo gegen die Dame. Droht: Sxd4. } 4. Qe3 { Die Dame deckt e4 und blockiert keine Linie, der Läufer geht nach d2. [%hint Weich mit der Dame nach e3 aus.] } 4... d6 { Schwarz öffnet den Lc8 und kontrolliert e5. [%cal Rc8g4] } 5. Nc3 { Entwickelt und kontrolliert d5. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] } 5... Nf6 { Schwarz entwickelt ruhig. } 6. Bd2 { Macht den Weg für die lange Rochade frei. [%cal Gd2c3] [%hint Räum die Grundreihe für den König.] } 6... Be7 { Schwarz entwickelt. } 7. O-O-O { König weg, Turm auf die d-Linie. [%cal Gd1d6] [%hint Rochiere zur Damenseite.] } 7... O-O { Beide rochieren; Weiß hat das lange Schloss. } 8. f4 { Du nimmst Raum am Königsflügel und kontrollierst e5. [%cal Gf4e5] [%hint Stoße mit dem f-Bauern vor.] } *

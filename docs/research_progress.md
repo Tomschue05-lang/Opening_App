@@ -16,8 +16,8 @@ Ablauf je Opening: 1. jeder Halbzug mit Idee und Drohung, 2. häufige Amateurfeh
 | 8 | Blackmar-Diemer Gambit (`blackmar-diemer`) | Weiß | 15 | 1 | fertig (Engine-Drohungen) |
 | 9 | Budapest Gambit (`budapest`) | Schwarz | 10 | 1 | fertig (Engine-Drohungen) |
 | 10 | Caro-Kann Defense (`caro-kann`) | Schwarz | 41 | 1 | fertig (Engine-Drohungen) |
-| 11 | Catalan Opening (`catalan`) | Weiß | 10 | 0 | offen |
-| 12 | Center Game (`center-game`) | Weiß | 8 | 0 | offen |
+| 11 | Catalan Opening (`catalan`) | Weiß | 10 | 1 | fertig (Engine-Drohungen) |
+| 12 | Center Game (`center-game`) | Weiß | 9 | 1 | fertig (Engine-Drohungen) |
 | 13 | Closed Sicilian (`closed-sicilian`) | Weiß | 10 | 0 | offen |
 | 14 | Colle System (`colle`) | Weiß | 10 | 0 | offen |
 | 15 | Danish Gambit (`danish-gambit`) | Weiß | 11 | 0 | offen |
