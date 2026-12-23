@@ -1,0 +1,17 @@
+[Event "Bird's Opening: 1...d6 2.Sf3 Sf6 3.e3 g6 4.d4"]
+[Result "*"]
+
+1. f4 { Der Bauer kontrolliert e5 und baut die Stonewall-Struktur auf. [%cal Gf4e5] [%hint Der f-Bauer greift ins Zentrum ein.] }
+1... d6 { Schwarz will ...e5 spielen. [%cal Rd6e5] }
+2. Nf3 { Der Springer kontrolliert e5 und d4. [%cal Gf3e5,Gf3d4] [%hint Entwickle den Königsspringer zuerst.] }
+2... Nf6
+3. e3 { Erst solide aufbauen, dann das Zentrum erweitern. [%cal Ge3d4] [%hint Zieh den Bauern vor dem Lf1.] }
+3... g6
+4. d4 { Du kontrollierst e5 und baust ein breites Zentrum. [%cal Gd4e5] [%hint Geh mit dem Damenbauern vor.] }
+4... Bg7
+5. Bd3 { Der Läufer steht bereit gegen das Fianchetto. [%cal Gd3g6] [%hint Entwickle den Königsläufer mittig.] }
+5... O-O
+6. O-O { Der König geht weg, der Turm bleibt hinter f4. [%hint Sichere dich mit der Rochade.] }
+6... Bg4
+7. h3 { Jetzt muss der Lg4 Farbe bekennen. [%cal Gh3g4] [%hint Frag den fesselnden Läufer.] }
+*

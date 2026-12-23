@@ -81,7 +81,7 @@ def test_api():
     assert client.get("/api/openings/danish-gambit").json()["side"] == "w"
     assert client.get("/api/openings/nope").status_code == 404
     m = client.get("/api/mixed", params={"opening": "danish-gambit"}).json()
-    assert m["counts"] == {"w": 11, "b": 0}
+    assert m["counts"] == {"w": 12, "b": 0}
 
 
 def test_plan_shapes_are_checked_against_final_position():
@@ -247,3 +247,14 @@ def test_tree_position_must_match_a_variation(tmp_path):
 def test_opening_without_variations_has_no_place_in_the_tree(tmp_path):
     o, _ = _opening(tmp_path, "")
     assert _line(o) == [] and o.overview()["fen"] == ""
+
+
+def test_every_opening_has_its_own_place_in_the_tree():
+    # Der Baum zeigt je Stellung ein Opening: Ein zweites an derselben Stelle wäre dort nicht zu finden.
+    # Nach 1.e4 oder 1.d4 allein darf keins stehen, sonst verdeckt es den Weg zu allen anderen.
+    places: dict[tuple[str, ...], str] = {}
+    for o in load_all(CONTENT).values():
+        place = tuple(m.san for m in o.root_moves())
+        assert place and place not in (("e4",), ("d4",)), f"{o.id}: position fehlt"
+        assert place not in places, f"{o.id} und {places[place]} stehen beide nach {' '.join(place)}"
+        places[place] = o.id

@@ -166,3 +166,51 @@ my_ideas = ["...d5 oder ...d6 [%cal Gd7d5]", "...Sc6 und ...cxd4 [%cal Gb8c6]"]
 opponent_ideas = ["e5 vertreibt den Sf6 [%cal Re4e5]", "Te1 und Dc2 [%cal Rf1e1]"]
 continuation = "8.De2 Sc6 9.Te1: ausgeglichen."
 
+[[variations]]
+id = "sf3-franz"
+file = "sf3-franz.pgn"
+group = "sc3"
+title = "2.Sf3 Lb7: Druck auf e4 und ...d5"
+intro = "Weiß deckt e4 mit Figuren. Du fesselst, greifst an und setzt ...d5 durch."
+[variations.summary]
+why = "Gegen den weißen e-Bauern vereinst du Läufer, Springer und d-Bauern."
+my_ideas = ["...c5 greift die weiße Bauernkette an [%cal Gc7c5]", "...Le7 zieht den Läufer zurück [%cal Gb4e7]", "...Sc6 entwickelt und drückt auf d4 [%cal Gb8c6]"]
+opponent_ideas = ["0-0 bringt den König aus der Mitte [%cal Re1g1]", "a3 jagt deinen Läufer [%cal Ra2a3]"]
+continuation = "8.0-0 Le7 9.Sd1 c5: Weiß hat mehr Raum und steht etwas besser."
+
+[[variations]]
+id = "lc4-d5"
+file = "lc4-d5.pgn"
+group = "and"
+title = "2.Lc4 Lb7: Vorstoß ...d5 gegen den Läufer"
+intro = "Weiß zielt mit dem Läufer auf f7. Du baust dich auf und schlägst mit ...d5."
+quiz = "Womit blockst du das Schach auf der e-Linie? [%cal Gf8e7]"
+[variations.summary]
+why = "Der Vorstoß befreit deine Figuren und vertreibt den Lc4."
+my_ideas = ["...Le7 entwickelt und bereitet die Rochade vor [%cal Gf8e7]", "...Sbd7 schließt die Entwicklung ab [%cal Gb8d7]", "...c5 erkämpft Raum am Damenflügel [%cal Gc7c5]"]
+opponent_ideas = ["Te1+ nutzt die offene e-Linie [%cal Rf1e1]", "Lb5+ stört deine Entwicklung [%cal Rc4b5]"]
+continuation = "7.Te1+ Le7 8.Lb3 0-0: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "d5-lb4"
+file = "d5-lb4.pgn"
+group = "and"
+title = "3.d5 e6 4.c4 Lb4+: Angriff auf die Spitze"
+intro = "Weiß stößt mit d5 vor. Du nagst an der Kette und gibst Schach."
+[variations.summary]
+why = "Nach dem Abtausch auf d5 ist die e-Linie offen für deine Dame."
+my_ideas = ["...Lxd2+ tauscht den weißen Läufer [%cal Gb4d2]", "...0-0 stellt den Turm Richtung e-Linie [%cal Ge8g8]", "...Se4 springt ins weiße Lager [%cal Gf6e4]"]
+opponent_ideas = ["a3 befragt deinen Läufer [%cal Ra2a3]", "Sc3 stützt d5 [%cal Rb1c3]"]
+continuation = "8.a3 Lxd2+ 9.Dxd2 Sa6: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "sc3-lb4"
+file = "sc3-lb4.pgn"
+group = "sc3"
+title = "2.Sc3 Lb7: Fessel mit ...Lb4 und ...d5"
+intro = "Weiß entwickelt zuerst den Damenspringer. Du drückst wieder gegen e4."
+[variations.summary]
+why = "Die Fesselung des Sc3 macht den Vorstoß ...d5 möglich."
+my_ideas = ["...c5 und Sc6 greifen d4 an [%cal Gc7c5,Gb8c6]", "...a6 nimmt dem Sc3 das Feld b5 [%cal Ga7a6]", "...De7 bringt die Dame ins Spiel [%cal Gd8e7]"]
+opponent_ideas = ["Ld2 bietet den Tausch auf c3 an [%cal Rc1d2]", "h4 startet den Angriff am Königsflügel [%cal Rh2h4]"]
+continuation = "8.Ld2 Lxc3 9.Lxc3 c5: Weiß steht durch den Raum etwas besser."

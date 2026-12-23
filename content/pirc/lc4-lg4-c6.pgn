@@ -1,0 +1,18 @@
+[Event "Pirc Defense: 4.Lc4 Lg7 mit ...Lg4 und Tausch"]
+[Result "*"]
+
+1. e4 d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 und c5 kontrolliert.] }
+( 1... e5 )
+( 1... e6 )
+( 1... c5 )
+( 1... c6 )
+2. Nf3 { Weiß entwickelt und hält d4 noch offen. [%cal Rf3d4] }
+2... Nf6 { Greift sofort e4 an, Weiß muss reagieren. [%cal Gf6e4] [%hint Entwickle mit Druck auf den e-Bauern.] }
+3. Nc3 g6 { Bereitet den Läufer für das Fianchetto vor. [%csl Yg7] [%hint Mach Platz für deinen Königsläufer.] }
+4. Bc4 { Weiß nimmt f7 ins Visier. [%cal Rc4f7] }
+4... Bg7 { Der Läufer steht auf g7, jetzt kannst du rochieren. [%hint Entwickle den Läufer ins Fianchetto.] }
+5. d3 O-O { König weg, der Turm bewacht f7. [%cal Gf8f7] [%hint Sichere den König.] }
+6. Bg5 Bg4 { Fesselt den Sf3 an die weiße Dame. [%cal Gg4f3] [%hint Nutze die Diagonale zur weißen Dame aus.] }
+7. h3 Bxf3 { Du tauschst den Springer, der d4 und e5 stützt. [%hint Gib den Läufer für den Springer.] }
+8. Qxf3 c6 { Nimmt dem Sc3 und dem Lc4 das Feld d5. [%cal Gc6d5] [%hint Sichere d5 mit einem kleinen Bauernzug.] }
+*

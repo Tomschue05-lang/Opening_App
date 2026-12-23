@@ -22,6 +22,11 @@ id = "italienisch"
 name = "Italienisch 4.Lc4"
 description = "Selten, aber mit Fallen"
 
+[[groups]]
+id = "andere-seite"
+name = "Mit Schwarz spielen"
+description = "Dieselbe Eröffnung aus der Sicht von Schwarz"
+
 [[variations]]
 id = "double-spanish"
 file = "double-spanish.pgn"
@@ -131,3 +136,53 @@ why = "Nach Ld3 gewinnst du den Springer zurück und hast Mehrmaterial."
 my_ideas = ["d4 öffnet [%cal Gd2d4]", "Lxc6+ [%cal Ge4c6]"]
 opponent_ideas = ["...Dh4 greift an [%cal Rd8h4]"]
 continuation = "8...O-O 9.d4: Weiß steht leicht besser."
+
+[[variations]]
+id = "italien-d3-lg5"
+file = "italien-d3-lg5.pgn"
+group = "italienisch"
+title = "Italienisch: 5.d3 und 6.Lg5 mit Fesselung"
+intro = "Schwarz wirft die Bauern vor. Dein Läufer zieht sich zurück."
+[variations.summary]
+why = "Du fesselst den Sf6 und forderst danach den Lg4 heraus."
+my_ideas = ["Sa4 jagt den Lc5 [%cal Gc3a4]", "c3 nimmt dem Sc6 das Feld d4 [%cal Gc2c3]", "Sd5 besetzt den Vorposten [%cal Gc3d5]"]
+opponent_ideas = ["...Lh5 behält die Fesselung [%cal Rg4h5]"]
+continuation = "9...Lh5 10.Sa4 Sd7 11.c3: Ausgeglichen, Schwarz hat am Königsflügel mehr Raum."
+
+[[variations]]
+id = "schottisch-lf4"
+file = "schottisch-lf4.pgn"
+group = "schottisch"
+title = "Schottisch: 7.Lf4 und lange Rochade"
+intro = "Schwarz tauscht früh. Deine Dame bleibt mitten auf dem Brett."
+quiz = "Welcher Bauer startet den Angriff auf der g-Linie? [%cal Gg2g4]"
+[variations.summary]
+why = "Lange Rochade, dann rollen die Bauern am Königsflügel."
+my_ideas = ["g4 und h4 greifen am Königsflügel an [%cal Gg2g4,Gh2h4]", "Kb1 sichert deinen König [%cal Gc1b1]", "Lc4 bringt den Läufer ins Spiel [%cal Gf1c4]"]
+opponent_ideas = ["...Le6 entwickelt den Läufer [%cal Rc8e6]", "...a6 bereitet ...b5 vor [%cal Ra7a6]"]
+continuation = "9...Le6 10.g4 Sd7 11.h4: Du stehst etwas besser."
+
+[[variations]]
+id = "spanisch-d6-df3"
+file = "spanisch-d6-df3.pgn"
+group = "spanisch"
+title = "Spanisch 4...d6 5.d4 und 8.Df3"
+intro = "Schwarz spielt eng mit ...d6. Du tauschst und bekommst die bessere Struktur."
+quiz = "Welches Feld ist gut für deinen Springer von d4 aus? [%cal Gd4f5]"
+[variations.summary]
+why = "Schwarz behält isolierte und doppelte Bauern, die du angreifen kannst."
+my_ideas = ["Rochiere und bring die Türme ins Spiel [%cal Ge1g1]", "Sf5 springt nach vorn [%cal Gd4f5]", "Lf4 drückt auf d6 [%cal Gc1f4]"]
+opponent_ideas = ["...c5 verjagt deinen Sd4 [%cal Rc6c5]", "...Tb8 nutzt die offene b-Linie [%cal Ra8b8]"]
+continuation = "8...h6 9.Lf4 c5 10.Sf5: Du stehst etwas besser."
+
+[[variations]]
+id = "spanisch-lc5-d3"
+file = "spanisch-lc5-d3.pgn"
+group = "spanisch"
+title = "Spanisch 4...Lc5 5.0-0 und 6.Lxc6"
+intro = "Schwarz entwickelt den Läufer aktiv. Du tauschst auf c6."
+[variations.summary]
+why = "Du hast die gesündere Bauernstruktur, Schwarz das Läuferpaar."
+my_ideas = ["a4 nimmt Raum am Damenflügel [%cal Ga2a4]", "h3 verhindert ...Lg4 [%cal Gh2h3]", "Le3 bietet den Tausch des Lc5 an [%cal Gc1e3]"]
+opponent_ideas = ["...Te8 deckt e5 [%cal Rf8e8]", "...Sd7 stützt e5 und den Lc5 [%cal Rf6d7]"]
+continuation = "7...Te8 8.Le3 Sd7 9.h3: Die Stellung ist ausgeglichen."

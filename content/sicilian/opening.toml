@@ -22,6 +22,11 @@ id = "sveshn"
 name = "Sveshnikov 2...Sc6"
 description = "Der Gegenschlag ...e5 mit Loch auf d5"
 
+[[groups]]
+id = "andere-seite"
+name = "Mit Weiß spielen"
+description = "Dieselbe Eröffnung aus der Sicht von Weiß"
+
 [[variations]]
 id = "n-le3"
 file = "n-le3.pgn"
@@ -190,3 +195,89 @@ why = "Das Loch auf d5 ist der Preis für die kompakte Bauernkette und ...f5."
 my_ideas = ["...f5 sprengt das Zentrum [%cal Gf7f5]", "...Lg5 und ...Le6 [%cal Gf6g5]"]
 opponent_ideas = ["Sc2-e3 besetzt d5 dauerhaft [%cal Rc2e3]", "a4 schwächt b5 [%cal Ra2a4]"]
 continuation = "13.Ne3 Bg5 14.Nd5: Weiß hat das Loch, du das Läuferpaar."
+
+[[variations]]
+id = "bowdler"
+file = "bowdler.pgn"
+group = "anti"
+title = "2.Lc4 e6: gegen den Bowdler-Angriff"
+intro = "Weiß stellt den Läufer früh auf c4. Du nimmst ihm die Wirkung mit ...e6."
+[variations.summary]
+why = "Mit ...d5 vertreibst du den Läufer und bekommst das Zentrum."
+my_ideas = ["Sf6 entwickelt und schützt den König [%cal Gg8f6]", "Lf5 oder Lg4 bringt den Lc8 heraus [%cal Gc8f5,Gc8g4]", "Nach De2 tauschst du die Damen [%cal Ge7e2]"]
+opponent_ideas = ["De2 bietet den Damentausch an [%cal Rd1e2]", "d4 öffnet die Mitte [%cal Rd2d4]"]
+continuation = "8.De2 Sf6 9.d4 Dxe2+: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "lc4-sc6"
+file = "lc4-sc6.pgn"
+group = "anti"
+title = "2...Sc6 3.Lc4: ruhig mit ...e6 und ...d5"
+intro = "Weiß setzt den Läufer auf c4. Du baust dich solide auf und brichst mit ...d5."
+quiz = "Welcher Bauer befragt den Läufer auf b5? [%cal Ga7a6]"
+[variations.summary]
+why = "Der Lc4 läuft gegen deine Bauernkette ins Leere."
+my_ideas = ["0-0 bringt deinen König weg [%cal Ge8g8]", "a6 schickt den Lb5 zurück [%cal Ga7a6]", "dxe4 löst die Spannung im Zentrum [%cal Gd5e4]"]
+opponent_ideas = ["Lxc6 tauscht deinen Springer ab [%cal Rb5c6]", "Te1 deckt den Bauern e4 [%cal Rf1e1]"]
+continuation = "8.Te1 a6 9.Lxc6 Lxc6: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "d6-lc4"
+file = "d6-lc4.pgn"
+group = "anti"
+title = "2...d6 3.Lc4: der Trick mit ...Sxe4"
+intro = "Weiß rochiert und spielt Te1. Du nimmst auf e4 und gabelst danach."
+[variations.summary]
+why = "Die Gabel ...d5 bringt dir die Figur zurück und das Läuferpaar."
+my_ideas = ["Sc6 entwickelt und deckt [%cal Gb8c6]", "Lf5 nimmt den Turm e4 aufs Korn [%cal Gc8f5]", "cxd4 tauscht Weißens Zentrumsbauern [%cal Gc5d4]"]
+opponent_ideas = ["Te1 bringt den Turm in Sicherheit [%cal Re4e1]"]
+continuation = "10.Te1 b6 11.Sbd2 Le6: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "rossolimo-g6"
+file = "rossolimo-g6.pgn"
+group = "anti"
+title = "3.Lb5 g6: Rossolimo mit Fianchetto"
+intro = "Weiß tauscht auf c6. Du bekommst das Läuferpaar und eine starke Mitte."
+[variations.summary]
+why = "Dein Lg7 bleibt aktiv, die Doppelbauern stützen das Zentrum."
+my_ideas = ["d6 und e5 sichern das Zentrum [%cal Gd7d6,Ge7e5]", "Tb8 setzt den Turm auf die b-Linie [%cal Ga8b8]", "d5 greift den Bauern e4 an [%cal Gd7d5]"]
+opponent_ideas = ["d4 öffnet die Mitte [%cal Rd2d4]", "h3 nimmt dir das Feld g4 [%cal Rh2h3]"]
+continuation = "8.d4 cxd4 9.cxd4 d6: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "barmen"
+file = "barmen.pgn"
+group = "anti"
+title = "3.c3 d5: Barmen mit Dxd5 und Lg4"
+intro = "Weiß bereitet d4 vor. Du nimmst mit der Dame zurück und fesselst."
+quiz = "Welcher Bauer löst die Spannung im Zentrum? [%cal Gc5d4]"
+[variations.summary]
+why = "Gegen c3 kann kein Springer nach c3, die Dame steht sicher."
+my_ideas = ["cxd4 nimmt das weiße Zentrum auseinander [%cal Gc5d4]", "0-0-0 bringt den Turm auf d8 [%cal Ga8d8]", "Le7 schließt die Entwicklung am Königsflügel ab [%cal Gf8e7]"]
+opponent_ideas = ["h3 befragt deinen Lg4 [%cal Rh2h3]", "Le3 stützt das Zentrum d4 [%cal Rc1e3]"]
+continuation = "8.h3 Lh5 9.Le3 cxd4: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "c3-d6"
+file = "c3-d6.pgn"
+group = "anti"
+title = "3.c3 Sf6 mit ...d6 und ...Sbd7"
+intro = "Weiß spielt c3 und e5. Du tauschst den Bauern und befragst den Springer."
+[variations.summary]
+why = "Nach dem Tausch auf d7 hast du das Läuferpaar."
+my_ideas = ["e6 und Le7, dann rochieren [%cal Ge7e6,Gf8e7]", "Sxe5 tauscht den starken Springer [%cal Gd7e5]"]
+opponent_ideas = ["d4 nimmt das Zentrum [%cal Rd2d4]", "Sf3 bringt den Springer zurück [%cal Re5f3]"]
+continuation = "8.Sf3 e6 9.0-0 Le7: Du stehst etwas angenehmer."
+
+[[variations]]
+id = "mcdonnell"
+file = "mcdonnell.pgn"
+group = "anti"
+title = "2.f4 Sc6: Angriff auf d4 über f5"
+intro = "Weiß greift mit f4 am Königsflügel an. Du drückst gegen d4."
+[variations.summary]
+why = "Dein Springertausch auf h4 bringt die Dame mit Schach nach vorn."
+my_ideas = ["cxd4 öffnet die c-Linie [%cal Gc5d4]", "Ld7 entwickelt und bereitet Rochade vor [%cal Gc8d7]", "Le7 bringt den Königsläufer ins Spiel [%cal Gf8e7]"]
+opponent_ideas = ["g3 vertreibt deine Dame [%cal Rg2g3]", "Le3 deckt d4 ein zweites Mal [%cal Rc1e3]"]
+continuation = "9.g3 Dh3 10.Le2 Ld7: Die Stellung ist ausgeglichen."

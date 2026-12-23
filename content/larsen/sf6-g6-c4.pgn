@@ -1,0 +1,18 @@
+[Event "Nimzo-Larsen Attack: 1...Sf6 2.Lb2 g6 3.e3 Lg7"]
+[Result "*"]
+
+1. b3 { Der Läufer will auf die lange Diagonale. [%cal Gc1b2] [%hint Öffne die lange Diagonale für den Läufer.] }
+1... Nf6
+2. Bb2 { Der Läufer zielt auf g7 und e5. [%cal Gb2g7] [%hint Bring den Läufer auf die lange Diagonale.] }
+2... g6 { Schwarz baut sich königsindisch auf. [%cal Rg6f5] }
+3. e3 { Dein Lf1 kommt nun heraus. [%csl Yd4] [%hint Mach dem Königsläufer Platz.] }
+3... Bg7
+4. Nf3 { Der Springer kämpft um d4 und e5. [%cal Gf3e5,Gf3d4] [%hint Entwickle den Königsspringer.] }
+4... O-O
+5. d4 { Jetzt besetzt du d4 und erweiterst das Zentrum. [%cal Gd4e5] [%hint Besetz die Mitte mit dem d-Bauern.] }
+( 5. Be2 )
+5... d6
+6. Be2 { Ruhig entwickeln, dann steht die Rochade an. [%cal Ge2f3] [%hint Bring den Königsläufer heraus.] }
+6... c5
+7. c4 { Du nimmst d5 ins Visier und gewinnst Raum. [%cal Gc4d5] [%hint Drück am Damenflügel nach vorn.] }
+*

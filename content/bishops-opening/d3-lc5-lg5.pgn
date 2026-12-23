@@ -1,0 +1,16 @@
+[Event "Bishop's Opening: 3.d3 Lc5 4.Sf3 mit h3 und 6.Lg5"]
+[Result "*"]
+
+1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
+1... e5
+2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
+2... Nf6
+3. d3 { Solide: e4 gedeckt, Weg für Lc1 frei. [%hint Stütze das Zentrum solide.] }
+3... Bc5 { Der Läufer zielt auf deinen Bauern f2. [%cal Rc5f2] }
+4. Nf3 { Entwickelt und greift e5 an. [%cal Gf3e5] [%hint Aktiviere den Königsspringer.] }
+4... d6
+5. h3 { Nimmt Schwarz das Feld g4. [%csl Yg4] [%hint Verhindere die lästige Fesselung.] }
+( 5. O-O )
+5... O-O
+6. Bg5 { Fesselt den Sf6 an die Dame. [%cal Gg5f6] [%hint Binde den Springer an die Dame.] }
+*

@@ -1,0 +1,23 @@
+[Event "Italian Game: Gegen 3...h6: d4 und e5"]
+[Result "*"]
+
+1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
+1... e5
+2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6
+3. Bc4 { Die Italienische Partie: Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum schwächsten Punkt f7.] }
+3... h6 { Schwarz verhindert Sg5, verliert dabei aber Zeit. [%csl Yg5] }
+4. d4 { Du nutzt die Zeit und brichst sofort im Zentrum durch. [%cal Gd4e5] [%hint Antworte im Zentrum auf den Randzug.] }
+( 4. O-O )
+4... exd4
+5. Nxd4 { Der Springer greift den Sc6 an. [%cal Gd4c6] [%hint Hol dir den Bauern mit dem Springer.] }
+( 5. O-O )
+5... Nxd4
+6. Qxd4 { Die Dame thront im Zentrum und zielt auf g7. [%cal Gd4g7] [%hint Nimm mit der Dame zurück.] }
+6... d6
+7. Nc3 { Entwickelt, stützt e4 und schaut auf d5. [%cal Gc3d5] [%hint Bring den Damenspringer ins Spiel.] }
+( 7. e5? { Zu früh: Mit ...c6 und ...d5 befreit sich Schwarz. } )
+( 7. O-O )
+7... Nf6
+8. e5 { Der Vorstoß trifft den Sf6. [%cal Ge5f6] [%hint Sprenge Schwarz im Zentrum auseinander.] }
+*

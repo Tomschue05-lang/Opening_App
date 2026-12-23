@@ -166,3 +166,40 @@ why = "h4-h5 gewinnt Raum und Tempi gegen den Läufer."
 my_ideas = ["Dd3 zielt auf h7 [%cal Gd3h7]", "Le3 [%cal Gc1e3]"]
 opponent_ideas = ["...Sgf6 [%cal Rg8f6]"]
 continuation = "10...Sgf6: klassisches Caro-Kann mit Raumvorteil."
+
+[[variations]]
+id = "f5-f3-lg5"
+file = "f5-f3-lg5.pgn"
+group = "gegenspiel"
+title = "3...f5: 4.f3 und Fesselung mit Lg5"
+intro = "Schwarz hält den Bauern mit ...f5 fest. Du tauschst ihn trotzdem ab."
+[variations.summary]
+why = "Offene Linien und eine starke Entwicklung geben dir Druck für den Bauern."
+my_ideas = ["De2 bereitet die lange Rochade vor [%cal Gd1e2]", "Rochiere lang oder kurz [%cal Ge1c1,Ge1g1]", "Se5 besetzt das Zentrum [%cal Gf3e5]"]
+opponent_ideas = ["...Lb4 fesselt deinen Springer c3 [%cal Rf8b4]", "...h6 fragt deinen Läufer [%cal Rh7h6]"]
+continuation = "7...Lb4 8.Dd3 h6 9.Lh4: Du stehst trotz eines Bauern weniger etwas besser."
+
+[[variations]]
+id = "lf5-g4-tausch"
+file = "lf5-g4-tausch.pgn"
+group = "gegenspiel"
+title = "3...Lf5: 4.g4 und Damentausch"
+intro = "Schwarz deckt e4 mit dem Läufer. Du jagst ihn mit den Bauern."
+[variations.summary]
+why = "Nach dem Damentausch hast du Raum und aktive Springer."
+my_ideas = ["Sd5 zielt auf den Bauern c7 [%cal Gf4d5]", "Sc3 greift den Bauern e4 an [%cal Gd1c3]", "h4 jagt den Läufer weiter [%cal Gh2h4]"]
+opponent_ideas = ["...Sc6 greift deinen Bauern e5 an [%cal Rb8c6]", "...Sd7 entwickelt und beobachtet e5 [%cal Rb8d7]"]
+continuation = "8...Sc6 9.Lb5 Se7 10.h4: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "lh5-g4-se5"
+file = "lh5-g4-se5.pgn"
+group = "klassisch"
+title = "6...Lh5: 7.g4 und Springer nach e5"
+intro = "Schwarz fesselt deinen Springer. Du verjagst den Läufer mit den Bauern."
+quiz = "Welchen Bauern bedroht dein Läufer auf g2? [%cal Gg2b7]"
+[variations.summary]
+why = "Se5 und der Lg2 geben dir Spiel für den geopferten Bauern."
+my_ideas = ["h4 jagt den Läufer weiter [%cal Gh3h4]", "Df3 bringt die Dame ins Spiel [%cal Gd1f3]", "Lxb7 holt den Bauern, wenn Schwarz b7 nicht deckt [%cal Gg2b7]"]
+opponent_ideas = ["...c6 schützt b7 [%cal Rc7c6]", "...Sbd7 fragt deinen Springer auf e5 [%cal Rb8d7]"]
+continuation = "9...c6 10.h4 Lb4 11.0-0: Die Stellung ist trotz eines Bauern weniger ausgeglichen."

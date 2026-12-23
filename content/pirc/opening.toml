@@ -48,6 +48,11 @@ id = "l9"
 name = "Musterpartie"
 description = "Kasparow – Topalow, Wijk aan Zee 1999"
 
+[[groups]]
+id = "andere-seite"
+name = "Mit Weiß spielen"
+description = "Dieselbe Eröffnung aus der Sicht von Weiß"
+
 [[variations]]
 id = "g1"
 file = "g1.pgn"
@@ -538,3 +543,41 @@ why = "Kasparows Turmopfer 24.Txd4!! jagt den König durchs ganze Brett."
 my_ideas = ["Der König steht auf d1 im weißen Lager [%csl Yd1]", "Nach ...Td2 gewinnt Td7! [%cal Gb7d7]"]
 opponent_ideas = ["...Td2 und Damenschachs [%cal Rd8d2]"]
 continuation = "Kasparow gewann wenige Züge später."
+
+[[variations]]
+id = "sf3-gabeltrick"
+file = "sf3-gabeltrick.pgn"
+group = "l5"
+title = "2.Sf3: Gabeltrick nach kurzer Rochade"
+intro = "Weiß stellt den Läufer auf c4, du schlägst mit dem Springer auf e4."
+quiz = "Welcher Bauer holt die Figur zurück? [%cal Gd5e4]"
+[variations.summary]
+why = "Die Gabel ...d5 holt die Figur zurück und bricht das Zentrum auf."
+my_ideas = ["...dxe4 holt die Figur zurück [%cal Gd5e4]", "...c5 greift d4 an [%cal Gc7c5]", "...Sc6 entwickelt mit Druck auf d4 [%cal Gb8c6]"]
+opponent_ideas = ["Ld3 rettet den Läufer aus der Gabel [%cal Rc4d3]", "Lxd5 gibt den Läufer für deinen Bauern d5 [%cal Rc4d5]"]
+continuation = "8.Ld3 dxe4 9.Lxe4 Sd7: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "lc4-c5-h6"
+file = "lc4-c5-h6.pgn"
+group = "l6"
+title = "2.Lc4 Sf6 mit Fianchetto und ...c5"
+intro = "Weiß entwickelt früh den Läufer, du stellst dich mit ...g6 auf."
+[variations.summary]
+why = "...c5 hält das weiße Zentrum klein."
+my_ideas = ["...Sc6 entwickelt mit Blick auf d4 [%cal Gb8c6]", "...a6 bereitet ...b5 vor [%cal Ga7a6]", "...e6 bereitet ...d5 vor [%cal Ge7e6]"]
+opponent_ideas = ["Le3 zieht den Läufer zurück [%cal Rg5e3]", "Lf4 hält den Läufer aktiv [%cal Rg5f4]"]
+continuation = "8.Le3 a6 9.Lb3 b5: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "lc4-lg4-c6"
+file = "lc4-lg4-c6.pgn"
+group = "l5"
+title = "4.Lc4 Lg7 mit ...Lg4 und Tausch"
+intro = "Du fesselst den Sf3, tauschst ihn und baust dich solide auf."
+quiz = "Welcher Bauer jagt den Läufer auf c4? [%cal Gb7b5]"
+[variations.summary]
+why = "Ohne den Sf3 hat Weiß weniger Druck auf d4 und e5."
+my_ideas = ["...Sbd7 entwickelt und stützt e5 [%cal Gb8d7]", "...b5 jagt den Lc4 [%cal Gb7b5]", "...e5 nimmt Raum im Zentrum [%cal Ge7e5]"]
+opponent_ideas = ["0-0 bringt den König weg [%cal Re1g1]", "a4 bremst dein ...b5 [%cal Ra2a4]"]
+continuation = "9.a4 h6 10.Ld2 e6: Die Stellung ist ausgeglichen."

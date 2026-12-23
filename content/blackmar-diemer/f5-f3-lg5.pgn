@@ -1,0 +1,18 @@
+[Event "Blackmar-Diemer Gambit: 3...f5: 4.f3 und Fesselung mit Lg5"]
+[Result "*"]
+
+1. d4 { [%hint Besetze das Zentrum mit dem d-Bauern.] }
+1... d5
+2. e4 { Das Gambit: Du opferst einen Bauern für Entwicklung. [%cal Ge2e4] [%hint Greif das Zentrum mit dem e-Bauern an.] }
+2... dxe4
+3. Nc3 { Der Springer greift e4 an. [%cal Gc3e4] [%hint Entwickle den Damenspringer mit Druck.] }
+3... f5 { Schwarz deckt e4 stur mit dem f-Bauern. [%cal Rf5e4] }
+4. f3 { Du greifst den Bauern e4 an und öffnest Linien. [%cal Gf3e4] [%hint Greif den weit vorgerückten Bauern an.] }
+4... exf3
+5. Nxf3 { Schnelle Entwicklung ist dir den Bauern wert. [%cal Gf3e5] [%hint Schlag mit dem Springer zurück.] }
+( 5. Qxf3 )
+5... Nf6
+6. Bc4 { Der Läufer zielt auf den schwachen Punkt f7. [%cal Gc4f7] [%hint Entwickle den Läufer auf die Diagonale nach f7.] }
+6... e6
+7. Bg5 { Du fesselst den Springer an die Dame. [%cal Gg5f6] [%hint Fessle den Verteidiger.] }
+*

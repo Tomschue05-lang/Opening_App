@@ -1,0 +1,16 @@
+[Event "French Defense: 2.Sc3 d5: Abtausch mit 5...Ld6"]
+[Result "*"]
+
+1. e4 e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] }
+2. Nc3 { Weiß verstärkt e4 und zielt auf d5. [%cal Rc3d5] }
+2... d5 { Du greifst den Bauern e4 sofort an. [%cal Gd5e4] [%hint Stell dich im Zentrum dagegen.] }
+3. exd5 exd5 { Zurück mit dem e-Bauern, dein Lc8 wird frei. [%cal Gc8g4] [%hint Wähle den Rückschlag, der deine Figuren befreit.] }
+4. d4 Nf6 { Der Springer sichert d5 und schaut auf e4. [%cal Gf6e4] [%hint Entwickle und stütze deinen Mittelbauern.] }
+5. Nf3 Bd6 { Aktiver Platz für den Läufer mit Blick auf h2. [%cal Gd6h2] [%hint Stelle den Läufer auf die Angriffsdiagonale.] }
+( 5... Bb4 )
+6. Bg5 c6 { Sichert d5, bevor du rochierst. [%cal Gc6d5] [%hint Erst den Mittelbauern stützen, dann weiter.] }
+( 6... O-O? { Weiß gewinnt mit Sxd5 einen Bauern, dein Sf6 ist gefesselt. } )
+7. Bd3 O-O { Jetzt kannst du sicher rochieren. [%cal Gf8e8] [%hint Bring den König aus der Mitte.] }
+8. O-O Bg4 { Du fesselst den Sf3 und übst Druck aus. [%cal Gg4f3] [%hint Nimm den Königsspringer mit dem Läufer ins Visier.] }
+9. h3 Bh5 { Du bleibst auf der Diagonale und hältst die Fessel. [%cal Gh5f3] [%hint Weiche zurück, ohne die Fessel aufzugeben.] }
+*

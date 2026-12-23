@@ -23,6 +23,11 @@ id = "anti"
 name = "Gegen 2.e4, 2.Lg5, 2.Sc3, 2.Sf3"
 description = "Staunton-Gambit und andere Aufbauten"
 
+[[groups]]
+id = "andere-seite"
+name = "Mit Weiß spielen"
+description = "Dieselbe Eröffnung aus der Sicht von Weiß"
+
 [[variations]]
 id = "len-main"
 file = "len-main.pgn"
@@ -154,3 +159,16 @@ why = "Läufer b7, ...De8 und ...Se4 geben Gegenspiel am Königsflügel."
 my_ideas = ["...Lb7 und ...Se4 [%cal Gb7e4,Gf6e4]", "...De8 und ...Dh5 [%cal Ge8h5]"]
 opponent_ideas = ["Sd2 und c3 [%cal Rd2c4]"]
 continuation = "9.Ne5 Nxe5: ausgeglichen."
+
+[[variations]]
+id = "lf4-le7-b6"
+file = "lf4-le7-b6.pgn"
+group = "anti"
+title = "2.Lf4: ...Sf6, ...e6, ...Le7 und ...b6"
+intro = "Weiß spielt wie im Londoner System. Du baust ruhig mit dem Damenläufer auf."
+quiz = "Welcher Springerzug jagt den Lf4? [%cal Gf6h5]"
+[variations.summary]
+why = "Dein Sf6 und bald der Läufer auf b7 bewachen e4."
+my_ideas = ["Lb7 bewacht das Feld e4 [%cal Gc8b7]", "Rochiere, dann steht der König sicher [%cal Ge8g8]", "Sh5 jagt den Lf4 [%cal Gf6h5]"]
+opponent_ideas = ["c4 greift nach Raum am Damenflügel [%cal Rc2c4]", "0-0 vollendet die Entwicklung [%cal Re1g1]"]
+continuation = "6.0-0 0-0 7.c4 Sh5: Weiß steht etwas angenehmer, du bist solide."

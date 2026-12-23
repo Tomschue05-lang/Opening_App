@@ -1,0 +1,23 @@
+[Event "Ruy Lopez: Klassisch 3...Lc5: c3 und d4"]
+[Result "*"]
+
+1. e4 { [%hint Besetze das Zentrum mit einem Bauern.] }
+1... e5
+2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer zum Zentrum.] }
+2... Nc6
+3. Bb5 { Die Spanische Partie: Druck auf den Sc6, der e5 deckt. [%cal Gb5c6,Gc6e5] [%hint Entwickle den Läufer mit Druck auf den Deckungsspringer.] }
+3... Bc5 { Der Läufer schaut auf f2. [%cal Rc5f2] }
+4. O-O { Der König ist sicher, c3 und d4 können folgen. [%cal Gf1e1] [%hint Rochiere, bevor du das Zentrum öffnest.] }
+( 4. c3 )
+4... d6
+5. c3 { Du bereitest d4 mit einem zweiten Bauern vor. [%cal Gc3d4] [%hint Stütze den nächsten Zentrumsbauern.] }
+( 5. h3 )
+5... Bd7
+6. d4 { Das Zentrum geht auf, der Lc5 ist angegriffen. [%cal Gd4c5] [%hint Schlag jetzt im Zentrum zu.] }
+6... exd4
+7. cxd4 { Zwei Bauern im Zentrum und der Läufer muss weichen. [%cal Gd4c5,Gd4e5] [%hint Nimm mit dem c-Bauern zurück.] }
+7... Bb6
+8. Nc3 { Du entwickelst und hast d5 im Blick. [%cal Gc3d5] [%hint Bringe die nächste Leichtfigur ins Spiel.] }
+8... Nge7
+9. Bg5 { Fesselt den Se7 an die Dame. [%cal Gg5e7] [%hint Binde den neuen Springer.] }
+*

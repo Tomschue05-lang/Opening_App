@@ -20,7 +20,7 @@ description = "Schwarz baut eine Stonewall-Struktur, du antwortest mit Fianchett
 [[groups]]
 id = "andere"
 name = "Andere Aufbauten"
-description = "Königsindische Struktur"
+description = "1...c5, 1...Sc6 und königsindische Strukturen"
 
 [[variations]]
 id = "from-bxd6"
@@ -120,3 +120,140 @@ why = "Mit c3 bereitest du e4 vor und hältst den Bauernhebel parat."
 my_ideas = ["Db3 gegen b7 [%cal Gd1b3]", "Se5 besetzt das Feld [%cal Gf3e5]"]
 opponent_ideas = ["...Se4 stört dein Zentrum [%cal Rf6e4]"]
 continuation = "7...e5 8.fxe5: Weiß hat den Bauernhebel und ein gutes Zentrum."
+
+[[variations]]
+id = "sc6-lg4-h3"
+file = "sc6-lg4-h3.pgn"
+group = "d5"
+title = "2...Sc6 3.e3 Lg4 4.Lb5"
+intro = "Schwarz fesselt deinen Springer. Du antwortest mit Lb5 und tauschst auf c6."
+quiz = "Welcher Bauer bereitet den Vorstoß nach e4 vor? [%cal Gd2d3]"
+[variations.summary]
+why = "Die verdoppelten c-Bauern bleiben ein Ziel, du stehst solide."
+my_ideas = ["d3 und später e4 im Zentrum [%cal Gd2d3,Ge3e4]", "b3 und Lb2 auf die Diagonale [%cal Gb2b3,Gc1b2]"]
+opponent_ideas = ["...Lxf3 gibt das Läuferpaar ab [%cal Rg4f3]", "...Lh5 hält die Fesselung aufrecht [%cal Rg4h5]"]
+continuation = "7...Lh5 8.Sc3 Se7 9.d3: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "c5-lb5-b3"
+file = "c5-lb5-b3.pgn"
+group = "andere"
+title = "1...c5 2.Sf3 Sc6 3.e3 e6 4.Lb5"
+intro = "Schwarz spielt sizilianisch gegen dich. Du greifst mit Lb5 den Sc6 an und baust ruhig auf."
+[variations.summary]
+why = "Der Läufer auf b2 und der Springer kämpfen gemeinsam um e5."
+my_ideas = ["Kurz rochieren und den König sichern [%cal Ge1g1]", "Se5 besetzt das Feld im Zentrum [%cal Gf3e5]", "Sc3 bringt die letzte Leichtfigur [%cal Gb1c3]"]
+opponent_ideas = ["...b5 gewinnt Raum am Damenflügel [%cal Rb7b5]", "...Sb4 stört deinen Läufer [%cal Rc6b4]"]
+continuation = "7...b5 8.0-0 Lb7: Ausgeglichen, Schwarz hat etwas mehr Raum."
+
+[[variations]]
+id = "sc6-d5-lg4"
+file = "sc6-d5-lg4.pgn"
+group = "andere"
+title = "1...Sc6 2.Sf3 d5 3.e3 Lg4"
+intro = "Schwarz kommt über den Damenspringer. Es entsteht derselbe Aufbau wie nach 1...d5."
+[variations.summary]
+why = "Lb5 und Lxc6+ verderben Schwarz die Bauern am Damenflügel."
+my_ideas = ["h3 befragt den Lg4 [%cal Gh2h3]", "d3 stützt das Zentrum [%cal Gd2d3]", "b3 und Lb2 entwickeln den Damenflügel [%cal Gb2b3,Gc1b2]"]
+opponent_ideas = ["...Ld6 entwickelt und schaut auf f4 [%cal Rf8d6]", "...Sf6 bereitet die kurze Rochade vor [%cal Rg8f6]"]
+continuation = "6...Ld6 7.Sc3 a5 8.d3: Ausgeglichen, deine Bauern sind gesünder."
+
+[[variations]]
+id = "d5-c5-lb5"
+file = "d5-c5-lb5.pgn"
+group = "d5"
+title = "2...c5 3.e3 Sc6 4.Lb5 Ld7"
+intro = "Schwarz nimmt Raum mit ...c5. Du fesselst den Springer und spielst auf e5."
+quiz = "Wie bringst du den Damenläufer zur Unterstützung von e5? [%cal Gc1b2]"
+[variations.summary]
+why = "Sobald der Sc6 weg ist, sitzt dein Springer stark auf e5."
+my_ideas = ["Rochiere und hol den Turm heran [%cal Ge1g1]", "Lb2 stützt den Springer auf e5 [%cal Gc1b2]", "d3 hält die Felder c4 und e4 [%cal Gd2d3]"]
+opponent_ideas = ["...Dc7 befragt den Se5 [%cal Rd8c7]", "...e6 entwickelt den Lf8 [%cal Re7e6]"]
+continuation = "7...Dc7 8.Sxc6 Dxc6 9.Df3: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "c6-le2"
+file = "c6-le2.pgn"
+group = "andere"
+title = "1...c6 2.Sf3 d5 3.e3 Lg4"
+intro = "Schwarz baut slawisch auf und fesselt den Sf3. Du spielst ruhig Le2."
+quiz = "Mit welchem Vorstoß greifst du das Zentrum an? [%cal Ge3e4]"
+[variations.summary]
+why = "Ohne Schwächen kannst du später mit e4 im Zentrum zuschlagen."
+my_ideas = ["e4 sprengt das schwarze Zentrum [%cal Ge3e4]", "Kh1 bringt den König in die sichere Ecke [%cal Gg1h1]", "De1 will zum Königsflügel [%cal Gd1e1]"]
+opponent_ideas = ["...Ld6 nimmt f4 ins Visier [%cal Rf8d6]", "...Dc7 verstärkt den Druck auf f4 [%cal Rd8c7]"]
+continuation = "7...Dc7 8.Kh1 Ld6 9.Ld2: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "d6-d4-ld3"
+file = "d6-d4-ld3.pgn"
+group = "andere"
+title = "1...d6 2.Sf3 Sf6 3.e3 g6 4.d4"
+intro = "Schwarz fianchettiert und will ...e5. Du besetzt selbst das Zentrum."
+[variations.summary]
+why = "Das Zentrum d4 und f4 hält die schwarzen Vorstöße zurück."
+my_ideas = ["e4 schiebt das Zentrum weiter vor [%cal Ge3e4]", "c3 festigt den Bauern d4 [%cal Gc2c3]", "Sc3 oder Sbd2 entwickelt den Damenflügel [%cal Gb1c3,Gb1d2]"]
+opponent_ideas = ["...Lxf3 nimmt dir den Springer [%cal Rg4f3]", "...Lf5 weicht aus und will tauschen [%cal Rg4f5]"]
+continuation = "7...Lxf3 8.Dxf3 d5: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "lf5-b3-sc3"
+file = "lf5-b3-sc3.pgn"
+group = "d5"
+title = "2...Lf5 3.e3 e6 4.b3 Ld6"
+intro = "Schwarz bringt den Läufer früh heraus. Du fianchettierst und drückst gegen d5."
+quiz = "Welcher Springerzug greift den Läufer auf f5 an? [%cal Gf3h4]"
+[variations.summary]
+why = "Deine Läufer und Springer belagern gemeinsam das Zentrum."
+my_ideas = ["Sh4 jagt den Lf5 [%cal Gf3h4]", "Le2 und dann kurz rochieren [%cal Gf1e2]", "Sb5 greift den Ld6 an [%cal Gc3b5]"]
+opponent_ideas = ["...c5 nimmt Raum im Zentrum [%cal Rc7c5]", "...0-0 bringt den König in Sicherheit [%cal Re8g8]"]
+continuation = "6...0-0 7.Se2 c5: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "g6-d4-ld3"
+file = "g6-d4-ld3.pgn"
+group = "andere"
+title = "1...g6 2.Sf3 Lg7 3.e3 d6 4.d4"
+intro = "Schwarz zieht zuerst den g-Bauern. Du stellst breit auf und wartest."
+[variations.summary]
+why = "Gegen den Lg7 hält dein Bauer d4 die Diagonale geschlossen."
+my_ideas = ["c3 verstärkt die Kette um d4 [%cal Gc2c3]", "e4 erweitert dein Zentrum [%cal Ge3e4]", "Sbd2 entwickelt, ohne den c-Bauern zu blockieren [%cal Gb1d2]"]
+opponent_ideas = ["...Lf5 will Läufer tauschen [%cal Rg4f5]", "...Lxf3 gibt das Läuferpaar ab [%cal Rg4f3]"]
+continuation = "7...Lf5 8.Sc3 Lxd3 9.cxd3: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "lg4-sc6-lb5"
+file = "lg4-sc6-lb5.pgn"
+group = "d5"
+title = "2...Lg4 3.e3 Sc6 4.Lb5 e6"
+intro = "Schwarz zieht erst den Läufer und dann den Springer. Du fesselst zurück."
+[variations.summary]
+why = "Nach Lxc6+ hat Schwarz Doppelbauern, dafür das Läuferpaar."
+my_ideas = ["h3 zwingt den Läufer zur Entscheidung [%cal Gh2h3]", "b3 bereitet Lb2 vor [%cal Gb2b3]", "Sc3 drückt auf d5 [%cal Gb1c3]"]
+opponent_ideas = ["...a5 nimmt Raum am Damenflügel [%cal Ra7a5]", "...Lxf3 tauscht deinen Springer [%cal Rg4f3]"]
+continuation = "6...a5 7.c4 Lxf3 8.Dxf3: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "f5-g3-e4"
+file = "f5-g3-e4.pgn"
+group = "andere"
+title = "1...f5 2.Sf3 Sf6 3.g3 g6"
+intro = "Schwarz spiegelt deinen Aufbau. Du fianchettierst und sprengst mit e4 das Zentrum."
+quiz = "Welcher Bauer nimmt Schwarz das Feld g4? [%cal Gh2h3]"
+[variations.summary]
+why = "Du bist im Vorstoß e4 einen Zug früher dran als Schwarz."
+my_ideas = ["h3 nimmt dem Gegner das Feld g4 [%cal Gh2h3]", "exf5 öffnet die Stellung [%cal Ge4f5]", "Le3 vollendet die Entwicklung [%cal Gc1e3]"]
+opponent_ideas = ["...fxe4 löst die Spannung im Zentrum [%cal Rf5e4]", "...e5 hält mit eigenen Bauern dagegen [%cal Re7e5]"]
+continuation = "8...fxe4 9.dxe4 e5 10.fxe5: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "b6-b3-le2"
+file = "b6-b3-le2.pgn"
+group = "andere"
+title = "1...b6 2.Sf3 Lb7 3.e3 e6 4.b3"
+intro = "Schwarz baut mit ...b6 ein Fianchetto. Du antwortest spiegelbildlich und ruhig."
+[variations.summary]
+why = "Dein Lb2 überwacht e5, die Schlüsselstelle im Zentrum."
+my_ideas = ["Kurz rochieren [%cal Ge1g1]", "Se5 besetzt den Vorposten [%cal Gf3e5]", "c4 nimmt Raum am Damenflügel [%cal Gc2c4]"]
+opponent_ideas = ["...d5 greift ins Zentrum [%cal Rd7d5]", "...Le7 bereitet die Rochade vor [%cal Rf8e7]"]
+continuation = "6...Le7 7.Se5 0-0 8.0-0 d5: Die Stellung ist ausgeglichen."

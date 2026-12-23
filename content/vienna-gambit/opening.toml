@@ -23,6 +23,11 @@ id = "z"
 name = "Ohne 2...Sf6"
 description = "Wenn Schwarz das Gambit früh vermeidet"
 
+[[groups]]
+id = "andere-seite"
+name = "Mit Schwarz spielen"
+description = "Dieselbe Eröffnung aus der Sicht von Schwarz"
+
 [[variations]]
 id = "d5-le7"
 file = "d5-le7.pgn"
@@ -191,3 +196,16 @@ why = "Mit d4 nutzt du, dass der Läufer auf c5 angreifbar ist."
 my_ideas = ["Kh1 und f4 [%cal Gf2f4]", "Sb3 vertreibt den Lc5 [%cal Gd4b3]"]
 opponent_ideas = ["...Te8 gegen e4 [%cal Rf8e8]", "...a5 und ...Sc6 [%cal Ra7a5,Rb8c6]"]
 continuation = "7...Te8 8.Kh1: ruhig, Weiß hat mehr Raum."
+
+[[variations]]
+id = "d6-lc4-f4"
+file = "d6-lc4-f4.pgn"
+group = "z"
+title = "2...d6: 3.Lc4 und später f4"
+intro = "Schwarz spielt 2...d6. Du zielst auf f7 und bringst f4 nach."
+quiz = "Welcher Zug befragt den fesselnden Läufer? [%cal Gh2h3]"
+[variations.summary]
+why = "So bekommst du die offene f-Linie, ohne einen Bauern zu verlieren."
+my_ideas = ["Rochiere, der Turm nutzt die f-Linie [%cal Ge1g1]", "Dd2 verbindet die Kräfte [%cal Gd1d2]", "h3 fragt den Lg4 [%cal Gh2h3]"]
+opponent_ideas = ["...Sc6 entwickelt den Springer [%cal Rb8c6]", "...c6 bereitet ...d5 vor [%cal Rc7c6]"]
+continuation = "8...Sc6 9.Dd2 Le6 10.Sd5: Die Stellung ist ausgeglichen."

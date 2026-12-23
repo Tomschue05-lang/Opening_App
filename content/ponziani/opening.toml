@@ -17,6 +17,11 @@ id = "andere"
 name = "Andere dritte Züge"
 description = "3...d6 und 3...f5"
 
+[[groups]]
+id = "andere-seite"
+name = "Mit Schwarz spielen"
+description = "Dieselbe Eröffnung aus der Sicht von Schwarz"
+
 [[variations]]
 id = "steinitz-d3"
 file = "steinitz-d3.pgn"

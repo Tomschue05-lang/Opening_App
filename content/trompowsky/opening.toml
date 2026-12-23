@@ -141,3 +141,16 @@ why = "Mit e3 und c3 hältst du die Struktur und spielst auf das Zentrum."
 my_ideas = ["Sbd2 entwickelt [%cal Gb1d2]", "Dc2 [%cal Gd1c2]"]
 opponent_ideas = ["...Sd7 [%cal Rb8d7]", "...Lf5 gegen Ld3 [%cal Rc8f5]"]
 continuation = "8.0-0: ausgeglichen."
+
+[[variations]]
+id = "le7-e5-zentrum"
+file = "le7-e5-zentrum.pgn"
+group = "e6"
+title = "3...Le7 4.e5: großes Zentrum nach Lxe7"
+intro = "Schwarz bricht mit ...Le7 die Fesselung. Du gewinnst Raum im Zentrum."
+quiz = "Welcher Bauer soll e5 stützen? [%cal Gf2f4]"
+[variations.summary]
+why = "Deine Bauern auf c4, d4 und e5 engen Schwarz ein."
+my_ideas = ["f4 stützt deinen Bauern e5 [%cal Gf2f4]", "Sf3 und Ld3 vollenden die Entwicklung [%cal Gg1f3,Gf1d3]", "Rochiere in Ruhe [%cal Ge1g1]"]
+opponent_ideas = ["...d6 greift e5 an [%cal Rd7d6]", "...Sc6 drückt auf d4 [%cal Rb8c6]"]
+continuation = "7...Sc6 8.Sf3 d6 9.exd6: Du stehst etwas angenehmer."

@@ -175,3 +175,16 @@ why = "d5 sperrt das Zentrum, mit c4 bekommst du den Damenflügel."
 my_ideas = ["c4 und Sc3 [%cal Gc3c4]", "Sbd2-c4 [%cal Gb1d2]"]
 opponent_ideas = ["...Sf6 und ...0-0 [%cal Rg8f6]", "...f5 gegen e4 [%cal Rf7f5]"]
 continuation = "7...Sf6 8.c4 0-0 9.Sc3: Weiß hat mehr Raum."
+
+[[variations]]
+id = "sc6-cxd4-e5"
+file = "sc6-cxd4-e5.pgn"
+group = "and"
+title = "2...Sc6 3.d4: Vorstoß e5 und Läufertausch"
+intro = "Schwarz greift dein Zentrum an. Du schiebst e5 und tauschst Läufer."
+quiz = "Welches Feld ist für deinen Damenspringer am natürlichsten? [%cal Gb1c3]"
+[variations.summary]
+why = "Nach dem Tausch bleibt dein Raumvorteil im Zentrum."
+my_ideas = ["Rochiere und halte d4 fest [%cal Ge1g1]", "Sc3 drückt auf d5 [%cal Gb1c3]", "h4 nimmt Raum am Königsflügel [%cal Gh2h4]"]
+opponent_ideas = ["...Sge7 will nach f5 [%cal Rg8e7]", "...Lb4+ gibt Schach [%cal Rf8b4]"]
+continuation = "8...Sge7 9.0-0 Sf5 10.Sc3: Die Stellung ist ausgeglichen."

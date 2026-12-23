@@ -110,3 +110,16 @@ why = "Ein Bauer mehr, der schwarze König kann nicht rochieren."
 my_ideas = ["Lxc6 schwächt die Bauern [%cal Gb5c6]", "Sc3 und 0-0-0 [%cal Gb1c3]"]
 opponent_ideas = ["...Lb4+ und ...Te8 [%cal Rf8b4]", "...Lf5 gegen c2 [%cal Rc8f5]"]
 continuation = "8...Le7 9.Sc3: Weiß hat einen Bauern mehr."
+
+[[variations]]
+id = "d6-sc3-f4"
+file = "d6-sc3-f4.pgn"
+group = "sc6"
+title = "4...d6 5.Sc3 mit langer Rochade und f4"
+intro = "Schwarz baut mit ...d6 auf. Du rochierst lang und greifst an."
+quiz = "Welcher Königsspringerzug fehlt noch? [%cal Gg1f3]"
+[variations.summary]
+why = "Mit f4 bereitest du den Vorstoß e5 vor."
+my_ideas = ["Sf3 entwickelt den Königsspringer [%cal Gg1f3]", "e5 kann den Sf6 vertreiben [%cal Ge4e5]", "Lc4 zielt auf f7 [%cal Gf1c4]"]
+opponent_ideas = ["...d5 öffnet das Zentrum [%cal Rd6d5]", "...Te8 setzt e4 unter Druck [%cal Rf8e8]"]
+continuation = "8...d5 9.exd5 Sb4 10.a3: Die Stellung ist ausgeglichen."

@@ -17,6 +17,11 @@ id = "and"
 name = "Seltene Antworten"
 description = "2...Dh4+ und 2...Sc6"
 
+[[groups]]
+id = "andere-seite"
+name = "Mit Schwarz spielen"
+description = "Dieselbe Eröffnung aus der Sicht von Schwarz"
+
 [[variations]]
 id = "kies"
 file = "kies.pgn"
@@ -161,3 +166,41 @@ why = "Der Läufer c4 zielt auf f7 und hält den schwarzen König fest."
 my_ideas = ["Se5 gegen f7 [%cal Gf3e5]", "Sd5 nutzt das Feld [%cal Gc3d5]"]
 opponent_ideas = ["...Sg4 greift h2 an [%cal Rf6g4]", "...d6 und ...O-O [%cal Rd7d6]"]
 continuation = "8.Qd3 d6 9.Nd5: Weiß hat Initiative für den Bauern."
+
+[[variations]]
+id = "d6-lg4-tausch"
+file = "d6-lg4-tausch.pgn"
+group = "abg"
+title = "Abgelehnt 2...d6 3.d3 mit Läufertausch"
+intro = "Schwarz nimmt den Bauern nicht. Du baust ruhig auf."
+[variations.summary]
+why = "Nach dem Tausch auf f3 hast du das Läuferpaar."
+my_ideas = ["Sc3 entwickelt den letzten Springer [%cal Gb1c3]", "fxe5 kann die f-Linie öffnen [%cal Gf4e5]", "c3 bereitet d4 vor [%cal Gc2c3]"]
+opponent_ideas = ["...Lh6 greift f4 an [%cal Rf8h6]", "...Sf6 entwickelt und drückt auf e4 [%cal Rg8f6]"]
+continuation = "7...Sf6 8.c3 Lh6 9.fxe5: Du stehst etwas besser."
+
+[[variations]]
+id = "d6-lc4-h3"
+file = "d6-lc4-h3.pgn"
+group = "abg"
+title = "Abgelehnt 2...Sc6 3.Sf3 d6 mit 4.Lc4"
+intro = "Schwarz fesselt deinen Springer. Du entwickelst den Läufer aktiv."
+quiz = "Welcher Bauer kann die f-Linie öffnen? [%cal Gf4e5]"
+[variations.summary]
+why = "Erst rochieren, dann den Lg4 mit h3 befragen."
+my_ideas = ["fxe5 öffnet die f-Linie [%cal Gf4e5]", "Lb3 bringt den Läufer in Sicherheit [%cal Gc4b3]", "Sbd2 entwickelt den Damenspringer [%cal Gb1d2]"]
+opponent_ideas = ["...Le6 bietet den Läufertausch an [%cal Rg4e6]", "...Lxf3 tauscht deinen Springer [%cal Rg4f3]"]
+continuation = "8...Le6 9.fxe5 Sxe5 10.Sxe5: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "muzio-sc3"
+file = "muzio-sc3.pgn"
+group = "ang"
+title = "Muzio-Gambit: 4.Lc4 g4 5.0-0 und 9.Sc3"
+intro = "Du opferst eine Figur für schnelle Entwicklung. Objektiv steht Schwarz besser."
+quiz = "Welcher Läufer holt den verlorenen Bauern zurück? [%cal Gc1f4]"
+[variations.summary]
+why = "Turm, Dame und Läufer zielen auf den schwarzen König."
+my_ideas = ["Lxf4 holt den Bauern zurück [%cal Gc1f4]", "Ld2 macht Platz für Tae1 [%cal Gc1d2]", "Lxf7+ lockt den König heraus [%cal Gc4f7]"]
+opponent_ideas = ["...Se7 entwickelt und deckt [%cal Rg8e7]", "...Sc6 schaut auf d4 [%cal Rb8c6]"]
+continuation = "9...Se7 10.Lxf4 Dd4+ 11.Tf2: Schwarz steht besser, du hast Angriff."
