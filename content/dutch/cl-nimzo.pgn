@@ -1,4 +1,22 @@
 [Event "Dutch: Nimzo-Holländisch 3.Sc3 Lb4"]
 [Result "*"]
 
-1. d4 { Weiß besetzt die Mitte. } 1... f5 { Schwarz nimmt e4 ins Visier. [%hint Kontrolliere e4 mit dem Flügelbauern.] } 2. c4 { Weiß nimmt Raum. } 2... Nf6 { Schwarz entwickelt. [%hint Entwickle den Springer, er deckt e4.] } 3. Nc3 { Weiß entwickelt. } 3... e6 { Schwarz stützt f5. [%hint Öffne den Läufer f8 und stütze d5.] } 4. Nf3 { Weiß entwickelt. } 4... Bb4 { Fesselt den Sc3 und kontrolliert e4. [%cal Gb4c3] [%hint Fessle den gegnerischen Springer.] } 5. Qc2 { Schwarz fesselt. } 5... O-O { Weiß rochiert. [%hint Bring den König in Sicherheit.] } 6. a3 { Weiß fragt den Läufer. Droht: axb4. } 6... Bxc3+ { Schwarz tauscht auf c3. [%hint Tausche Läufer gegen Springer.] } 7. Qxc3 { Weiß nimmt mit der Dame. } 7... b6 { Läufer nach b7, Druck auf e4. [%cal Gc8b7] [%hint Bereite die lange Diagonale für den Läufer vor.] } 8. Bg5 { Schwarz bereitet ...Lb7. } 8... Bb7 { Schwarz stellt den Läufer. [%hint Bring den Läufer auf die lange Diagonale.] } 9. e3 { Weiß stützt d4. } 9... h6 { Fragt den Läufer. [%csl Yg5] [%hint Frag den Läufer.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... f5 { Du kontrollierst e4 und willst später am Königsflügel angreifen. [%cal Gf5e4] [%hint Kontrolliere e4 mit dem Flügelbauern.] }
+2. c4 { Weiß nimmt Raum und kontrolliert d5. }
+2... Nf6 { Zweiter Wächter für e4. [%cal Gf6e4] [%hint Entwickle den Springer, er deckt e4.] }
+3. Nc3 { Weiß greift e4 an und lässt sich gleich fesseln. }
+3... e6 { Du öffnest dem Lf8 den Weg nach b4. [%cal Gf8b4] [%hint Öffne den Läufer f8 und stütze d5.] }
+4. Nf3 { Weiß entwickelt und lässt sich fesseln. }
+4... Bb4 { Fesselt den Sc3 und kontrolliert e4. [%cal Gb4c3] [%hint Fessle den gegnerischen Springer.] }
+5. Qc2 { Weiß deckt den Sc3, damit kein Doppelbauer entsteht, und schaut nach f5. }
+5... O-O { Dein König ist sicher. Der Druck auf e4 bleibt. [%cal Gf6e4] [%hint Bring den König in Sicherheit.] }
+6. a3 { Weiß fragt den Läufer. Droht: axb4. [%cal Ra3b4] }
+6... Bxc3+ { Du tauschst und behältst die Kontrolle über e4. [%cal Gf6e4] [%hint Tausche Läufer gegen Springer.] }
+7. Qxc3 { Weiß nimmt zurück und behält das Läuferpaar. }
+7... b6 { Läufer nach b7, Druck auf e4. [%cal Gc8b7] [%hint Bereite die lange Diagonale für den Läufer vor.] }
+8. Bg5 { Weiß fesselt den Sf6, deinen Wächter von e4. }
+8... Bb7 { Dritter Wächter für e4. [%cal Gb7e4] [%hint Bring den Läufer auf die lange Diagonale.] }
+9. e3 { Weiß stützt d4. Jetzt fragst du den Läufer. }
+9... h6 { Fragt den Läufer. [%csl Yg5] [%hint Frag den Läufer.] }
+*

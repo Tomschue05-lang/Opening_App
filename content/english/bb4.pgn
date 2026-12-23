@@ -1,4 +1,23 @@
 [Event "English Opening: Umgekehrtes Sizilianisch: 4...Lb4"]
 [Result "*"]
 
-1. c4 { Die Englische Eröffnung: c4 kontrolliert d5. [%hint Kontrolliere d5 mit dem Flügelbauern.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nc3 { Weiß entwickelt den Springer nach c3. [%hint Entwickle den Damenspringer, er kontrolliert d5 und e4.] } 2... Nf6 { Schwarz entwickelt den Springer nach f6. } 3. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. [%hint Entwickle den Königsspringer.] } 3... Nc6 { Schwarz entwickelt den Springer nach c6. } 4. g3 { Weiß öffnet mit g3 das Feld für den Läufer (Fianchetto). [%hint Bereite das Fianchetto vor.] } 4... Bb4 { Schwarz entwickelt den Läufer nach b4. } 5. Nd5 { Der Springer tauscht die Figur auf f6. [%cal Gc3d5] [%hint Der Springer springt ins Zentrum.] } 5... Nxd5 { Schwarz schlägt den Springer auf d5 und tauscht ab. Droht: Sf6. } 6. cxd5 { Weiß schlägt den Springer auf d5 und gewinnt Material. Droht: dxc6. [%hint Tausche und gewinne Raum.] } 6... Nd4 { Schwarz zieht den Springer nach d4. Droht: Sxf3+. } 7. Nxd4 { Weiß schlägt den Springer auf d4 und tauscht ab. Droht: Sc2. [%hint Tausche den eingedrungenen Springer ab.] } 7... exd4 { Schwarz schlägt den Springer auf d4 und gewinnt Material. } 8. Qb3 { Die Dame greift b4 und b7 an. [%cal Gd1b3] [%hint Die Dame greift b4 und b7 an.] } 8... Bc5 { Schwarz zieht den Läufer nach c5. } 9. Bg2 { Der Läufer wirkt auf die Diagonale. [%cal Gg2a8] [%hint Bring den Läufer auf die lange Diagonale.] } 9... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 10. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. [%hint Bring den König in Sicherheit.] } *
+1. c4 { Die Englische Eröffnung: c4 kontrolliert d5. [%hint Kontrolliere d5 mit dem Flügelbauern.] }
+1... e5 { Schwarz nimmt die Mitte. Es ist ein Sizilianer mit vertauschten Farben und einem Zug mehr für dich. }
+2. Nc3 { Du kontrollierst d5 und e4. [%cal Gc3d5] [%hint Entwickle den Damenspringer, er kontrolliert d5 und e4.] }
+2... Nf6 { Schwarz kontrolliert d5 und e4. }
+3. Nf3 { Du greifst e5 an. Droht: Sxe5. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+3... Nc6 { Schwarz deckt e5. }
+4. g3 { Du bereitest Lg2 mit Blick auf d5 vor. [%cal Gf1g2] [%hint Bereite das Fianchetto vor.] }
+4... Bb4 { Schwarz will auf c3 tauschen, um d5 zu schwächen. }
+5. Nd5 { Der Springer tauscht die Figur auf f6. [%cal Gc3d5] [%hint Der Springer springt ins Zentrum.] }
+5... Nxd5 { Schwarz tauscht den Springer. Du greifst danach den Sc6 mit Tempo an. }
+6. cxd5 { Du nimmst zurück und greifst den Sc6 an. Droht: dxc6. [%cal Gd5c6] [%hint Tausche und gewinne Raum.] }
+6... Nd4 { Der Springer geht nach vorn und bietet den Tausch an. }
+7. Nxd4 { Du tauschst. Schwarz bekommt einen Doppelbauern auf d4. [%cal Gd1b3] [%hint Tausche den eingedrungenen Springer ab.] }
+7... exd4 { Schwarz nimmt zurück. Der Bauer d4 ist vorgerückt und angreifbar. }
+8. Qb3 { Die Dame greift b4 und b7 an. [%cal Gd1b3] [%hint Die Dame greift b4 und b7 an.] }
+8... Bc5 { Schwarz deckt d4. }
+9. Bg2 { Der Läufer wirkt auf die Diagonale. [%cal Gg2a8] [%hint Bring den Läufer auf die lange Diagonale.] }
+9... O-O { Schwarz ist sicher. }
+10. O-O { Dein König ist sicher. Dein Ziel sind d4 und die halboffene c-Linie. [%cal Gb3b7] [%hint Bring den König in Sicherheit.] }
+*

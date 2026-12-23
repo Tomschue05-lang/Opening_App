@@ -1,4 +1,19 @@
 [Event "Owen, Nimzowitsch and St. George: Owen mit 3...Sf6 4.De2"]
 [Result "*"]
 
-1. e4 { Der e-Bauer öffnet Lf1 und Dame. [%cal Ge4d5,Ge4f5] [%hint Starte mit dem Königsbauern.] } 1... b6 { Schwarz öffnet mit b6 das Feld für den Läufer (Fianchetto). } 2. d4 { Schwarz lässt dir das Zentrum, also besetz es ganz. [%cal Gd4e5] [%hint Stell einen zweiten Bauern ins Zentrum.] } 2... Bb7 { Schwarz entwickelt den Läufer nach b7 und greift den Bauern e4 an. Droht: Lxe4. } 3. Bd3 { Der Läufer schützt e4 vor dem schwarzen Läufer. [%cal Gd3e4] [%hint Schütze den angegriffenen Bauern mit Entwicklung.] } 3... Nf6 { Schwarz greift e4 ein zweites Mal an. [%cal Rf6e4] } 4. Qe2 { Die Dame deckt e4 und macht Platz für die Entwicklung. [%cal Ge2e4] [%hint Verteidige e4 mit deiner Dame.] } 4... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. } 5. Nf3 { Der Springer sichert d4 und bereitet die Rochade vor. [%cal Gf3d4] [%hint Entwickle die nächste Leichtfigur.] } 5... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und kontrolliert e4. Droht: dxe4. } 6. e5 { Der Sf6 muss weichen, dein Läufer schaut nach h7. [%cal Ge5f6,Gd3h7] [%hint Nutze den Moment für einen Vorstoß.] } 6... Ne4 { Schwarz zieht den Springer nach e4. } 7. O-O { Du rochierst und drohst c4 gegen d5. [%cal Gc2c4] [%hint Erst den König, dann am Zentrum rütteln.] } 7... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. } 8. c4 { Sprengt d5, den Stützpunkt des Se4. [%cal Gc4d5] [%hint Greif die Stütze des Springers an.] } *
+1. e4 { Der e-Bauer öffnet Lf1 und Dame. [%cal Ge4d5,Ge4f5] [%hint Starte mit dem Königsbauern.] }
+1... b6 { Schwarz bereitet Lb7 vor und lässt dir die ganze Mitte. }
+2. d4 { Schwarz lässt dir das Zentrum, also besetz es ganz. [%cal Gd4e5] [%hint Stell einen zweiten Bauern ins Zentrum.] }
+2... Bb7 { Schwarz greift e4 an. Droht: Lxe4. [%cal Rb7e4] }
+3. Bd3 { Der Läufer schützt e4 vor dem schwarzen Läufer. [%cal Gd3e4] [%hint Schütze den angegriffenen Bauern mit Entwicklung.] }
+3... Nf6 { Schwarz greift e4 ein zweites Mal an. [%cal Rf6e4] }
+4. Qe2 { Die Dame deckt e4 und macht Platz für die Entwicklung. [%cal Ge2e4] [%hint Verteidige e4 mit deiner Dame.] }
+4... e6 { Schwarz deckt d5 und öffnet dem Lf8 den Weg. }
+5. Nf3 { Der Springer sichert d4 und bereitet die Rochade vor. [%cal Gf3d4] [%hint Entwickle die nächste Leichtfigur.] }
+5... d5 { Schwarz greift e4 an, damit du dich festlegst. Droht: dxe4. [%cal Rd5e4] }
+6. e5 { Der Sf6 muss weichen, dein Läufer schaut nach h7. [%cal Ge5f6,Gd3h7] [%hint Nutze den Moment für einen Vorstoß.] }
+6... Ne4 { Der Springer steht stark, kann aber angegriffen werden. }
+7. O-O { Du rochierst und drohst c4 gegen d5. [%cal Gc2c4] [%hint Erst den König, dann am Zentrum rütteln.] }
+7... c5 { Schwarz greift d4 an. Droht: c4 gegen deinen Läufer. [%cal Rc5c4] }
+8. c4 { Sprengt d5, den Stützpunkt des Se4. [%cal Gc4d5] [%hint Greif die Stütze des Springers an.] }
+*

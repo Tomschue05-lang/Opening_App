@@ -1,4 +1,20 @@
 [Event "Dutch: gegen London 2.Sf3 3.Lf4"]
 [Result "*"]
 
-1. d4 { Weiß besetzt die Mitte. } 1... f5 { Schwarz nimmt e4 ins Visier. [%hint Kontrolliere e4 mit dem Flügelbauern.] } 2. Nf3 { Weiß entwickelt. } 2... Nf6 { Schwarz entwickelt. [%hint Entwickle den Springer, er deckt e4.] } 3. Bf4 { Weiß entwickelt. } 3... e6 { Schwarz stützt f5. [%hint Öffne den Läufer f8 und stütze d5.] } 4. e3 { Weiß stützt d4. } 4... Be7 { Schwarz stellt den Läufer. [%hint Entwickle den Läufer und bereite die Rochade vor.] } 5. Bd3 { Weiß entwickelt. } 5... b6 { Läufer auf die lange Diagonale, Druck auf e4. [%cal Gc8b7] [%hint Bereite die lange Diagonale für den Läufer vor.] } 6. Nbd2 { Schwarz plant ...Lb7. } 6... Bb7 { Schwarz stellt den Läufer. [%hint Bring den Läufer auf die lange Diagonale.] } 7. h3 { Weiß bremst ...g5. Droht: g4. } 7... O-O { Schnell rochiert, Zentrum kommt später. [%hint Bring den König in Sicherheit.] } 8. O-O { Beide rochieren. } 8... Qe8 { Dame nach h5, Druck auf f3. [%cal Gd8e8] [%hint Die Dame wandert zum Königsflügel.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... f5 { Du kontrollierst e4 und willst später am Königsflügel angreifen. [%cal Gf5e4] [%hint Kontrolliere e4 mit dem Flügelbauern.] }
+2. Nf3 { Weiß entwickelt und kontrolliert e5. }
+2... Nf6 { Zweiter Wächter für e4, dein wichtigstes Feld. [%cal Gf6e4] [%hint Entwickle den Springer, er deckt e4.] }
+3. Bf4 { Der London-Läufer schaut auf e5 und c7. }
+3... e6 { Du stützt f5 und öffnest dem Lf8 den Weg. [%cal Gf8e7] [%hint Öffne den Läufer f8 und stütze d5.] }
+4. e3 { Weiß stützt d4 und öffnet dem Lf1 den Weg. }
+4... Be7 { Du machst die Rochade frei. [%hint Entwickle den Läufer und bereite die Rochade vor.] }
+5. Bd3 { Weiß greift f5 an. Mit Lb7 kämpfst du um e4. }
+5... b6 { Läufer auf die lange Diagonale, Druck auf e4. [%cal Gc8b7] [%hint Bereite die lange Diagonale für den Läufer vor.] }
+6. Nbd2 { Weiß kämpft um e4. }
+6... Bb7 { Der Läufer bewacht e4. [%cal Gb7e4] [%hint Bring den Läufer auf die lange Diagonale.] }
+7. h3 { Weiß gibt dem Lf4 ein Feld auf h2 und bereitet g4 vor. }
+7... O-O { Schnell rochiert, Zentrum kommt später. [%hint Bring den König in Sicherheit.] }
+8. O-O { Weiß ist sicher. Dein Angriff läuft über De8 und Dh5. }
+8... Qe8 { Dame nach h5, Druck auf f3. [%cal Gd8e8] [%hint Die Dame wandert zum Königsflügel.] }
+*

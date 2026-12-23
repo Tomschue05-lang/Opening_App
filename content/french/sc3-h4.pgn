@@ -1,4 +1,25 @@
 [Event "Französisch: Klassisch 4.Lg5 6.h4 (Aljechin-Chatard)"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. [%hint Der Königsbauer nur ein Feld.] } 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 2... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Bauern e4 an. Droht: dxe4. [%hint Greif e4 mit dem Damenbauern an.] } 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... Nf6 { Schwarz entwickelt den Springer nach f6. Droht: Sxe4. [%hint Greif e4 mit dem Springer an.] } 4. Bg5 { Weiß entwickelt den Läufer nach g5. } 4... Be7 { Schwarz entwickelt den Läufer nach e7. Droht: Sxe4. [%hint Heb die Fesselung mit dem Läufer auf.] } 5. e5 { Weiß stellt einen Bauern ins Zentrum nach e5 und greift den Springer f6 an. Droht: exf6. } 5... Nfd7 { Schwarz zieht den Springer nach d7. Droht: Lxg5. [%hint Weiche mit dem Springer aus.] } 6. h4 { Der Aljechin-Chatard-Angriff: Weiß bietet g5 an, um die h-Linie zu öffnen. [%cal Rh1h8] } 6... h6 { Nimm das Gambit nicht an: ...h6 fragt den Läufer. [%cal Gh6g5] [%hint Stell dem Läufer auf g5 eine Frage.] } ( 6... Bxg5 { Möglich, aber nach hxg5 Dxg5 Sh3 öffnet Weiß die h-Linie. } ) 7. Bxe7 { Weiß schlägt den Läufer auf e7 und tauscht ab. Droht: Lxd8. } 7... Qxe7 { Schwarz schlägt den Läufer auf e7 und gewinnt Material. [%hint Nimm mit der Dame zurück.] } 8. f4 { Weiß zieht den Bauern nach f4 und kontrolliert e5. } 8... a6 { Verhindert Sb5, dann folgt ...c5. [%cal Rc3b5] [%hint Nimm dem Springer das Feld b5.] } 9. Nf3 { Weiß entwickelt den Springer nach f3. } 9... c5 { Der übliche Hebel gegen d4. [%cal Gc5d4] [%hint Greif d4 an.] } 10. Qd2 { Weiß stellt die Dame nach d2. } 10... Nc6 { Mehr Druck auf d4. [%hint Entwickle den Damenspringer.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. [%hint Der Königsbauer nur ein Feld.] }
+2. d4 { Weiß nimmt die Mitte. }
+2... d5 { Du greifst e4 an. Droht: dxe4. [%cal Gd5e4] [%hint Greif e4 mit dem Damenbauern an.] }
+3. Nc3 { Weiß deckt e4. }
+3... Nf6 { Schwarz entwickelt den Springer nach f6. Droht: Sxe4. [%hint Greif e4 mit dem Springer an.] }
+4. Bg5 { Weiß fesselt den Sf6 und droht e5. Droht: e5. [%cal Re4e5] }
+4... Be7 { Du löst die Fesselung. Droht: dxe4. [%cal Gd5e4] [%hint Heb die Fesselung mit dem Läufer auf.] }
+5. e5 { Weiß jagt den Springer. Droht: exf6. [%cal Re5f6] }
+5... Nfd7 { Der Springer weicht aus und bereitet c5 vor. Droht: Lxg5. [%cal Ge7g5] [%hint Weiche mit dem Springer aus.] }
+6. h4 { Der Aljechin-Chatard-Angriff: Weiß bietet g5 an, um die h-Linie zu öffnen. [%cal Rh1h8] }
+6... h6 { Nimm das Gambit nicht an: ...h6 fragt den Läufer. [%cal Gh6g5] [%hint Stell dem Läufer auf g5 eine Frage.] }
+( 6... Bxg5 { Möglich, aber nach hxg5 Dxg5 Sh3 öffnet Weiß die h-Linie. } )
+7. Bxe7 { Weiß tauscht die dunkelfeldrigen Läufer. Droht: Lxd8. [%cal Re7d8] }
+7... Qxe7 { Du nimmst zurück und stützt c5. [%cal Gc7c5] [%hint Nimm mit der Dame zurück.] }
+8. f4 { Weiß stützt e5. }
+8... a6 { Verhindert Sb5, dann folgt ...c5. [%cal Rc3b5] [%hint Nimm dem Springer das Feld b5.] }
+9. Nf3 { Weiß entwickelt und deckt d4. }
+9... c5 { Der übliche Hebel gegen d4. [%cal Gc5d4] [%hint Greif d4 an.] }
+10. Qd2 { Weiß plant 0-0-0 und deckt den Sc3. }
+10... Nc6 { Mehr Druck auf d4. [%hint Entwickle den Damenspringer.] }
+*

@@ -1,4 +1,30 @@
 [Event "Englund Gambit: 4...Db4+ 5.Ld2 Dxb2 6.Sc3 mit 8.Sd5"]
 [Result "*"]
 
-1. d4 { Der Damenbauer besetzt das Zentrum und befreit den Lc1. [%cal Gd4e5] [%hint Eröffne mit dem Bauern vor der Dame.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. Droht: exd4. } 2. dxe5 { Du nimmst den Bauern und bekommst Material. [%cal Ge5d6] [%hint Nimm das angebotene Geschenk an.] } ( 2. d5 $2 { ...Sf6 entwickelt Schwarz bequem, dein Vorteil ist dahin. } ) 2... Nc6 { Schwarz entwickelt den Springer nach c6 und greift den Bauern e5 an. Droht: Sxe5. } 3. Nf3 { Der Springer deckt deinen Bauern auf e5. [%cal Gf3e5] [%hint Schütze den gewonnenen Bauern durch Entwicklung.] } ( 3. f4 $2 { ...d6 öffnet Linien, dein Vorsprung schmilzt. } ) 3... Qe7 { Schwarz stellt die Dame nach e7. Droht: Sxe5. } 4. Bf4 { Der Läufer deckt e5 ein zweites Mal. [%cal Gf4e5] [%hint Verstärke den Bauern mit einer Leichtfigur.] } ( 4. Nc3 $2 { ...Sxe5 holt den Bauern, dein Vorteil wird kleiner. } ) ( 4. Qd5 $2 { ...f6 rüttelt an e5 und dein Vorteil schrumpft. } ) 4... Qb4+ { Schwarz stellt die Dame nach b4 und gibt Schach. } 5. Bd2 { Der Läufer blockt und greift die Dame an. [%cal Gd2b4] [%hint Wehr das Schach mit dem Läufer ab.] } ( 5. Nc3 $2 { Nach ...Dxf4 ist der Läufer weg, dein Vorteil schmilzt. } ) 5... Qxb2 { Schwarz schlägt den Bauern auf b2 und gewinnt Material. Droht: Dxa1. } 6. Nc3 { b2 ist weg, dafür entwickelst du schnell. [%cal Gc3d5,Ga1b1] [%hint Entwickle den Springer, statt zu verteidigen.] } ( 6. Bc3 $2 { ...Lb4 fesselt deinen Läufer und du stehst auf Verlust. } ) 6... Bb4 { Schwarz entwickelt den Läufer nach b4. Droht: Lxc3. } 7. Rb1 { Der Turm jagt die Dame von b2. [%cal Gb1b2] [%hint Greif die eingedrungene Dame an.] } 7... Qa3 { Schwarz stellt die Dame nach a3. Droht: Lxc3. } 8. Nd5 { Der Springer greift b4 und c7 an. [%cal Gd5c7,Gd5b4] [%hint Spring ins Zentrum und drohe doppelt.] } ( 8. Nb5 $2 { ...Lxd2+ und ...Dxa2 geben Schwarz wieder Gegenspiel. } ) 8... Bxd2+ { Schwarz schlägt den Läufer auf d2 und gibt Schach. } 9. Qxd2 { Die Dame schlägt zurück und bleibt aktiv. [%cal Gd2b4] [%hint Nimm den Läufer, der Schach gibt.] } 9... Qxa2 { Schwarz schlägt den Bauern auf a2 und gewinnt Material. Droht: Dxb1+. } 10. Rd1 { Der Turm entkommt der Dame, Sxc7+ droht weiter. [%cal Gd5c7] [%hint Rette den Turm auf eine aktive Linie.] } *
+1. d4 { Der Damenbauer besetzt das Zentrum und befreit den Lc1. [%cal Gd4e5] [%hint Eröffne mit dem Bauern vor der Dame.] }
+1... e5 { Schwarz opfert einen Bauern und hofft auf deine Fehler. Droht: exd4. [%cal Re5d4] }
+2. dxe5 { Du nimmst den Bauern und bekommst Material. [%cal Ge5d6] [%hint Nimm das angebotene Geschenk an.] }
+( 2. d5? { ...Sf6 entwickelt Schwarz bequem, dein Vorteil ist dahin. } )
+2... Nc6 { Schwarz greift e5 an. Droht: Sxe5. [%cal Rc6e5] }
+3. Nf3 { Der Springer deckt deinen Bauern auf e5. [%cal Gf3e5] [%hint Schütze den gewonnenen Bauern durch Entwicklung.] }
+( 3. f4? { ...d6 öffnet Linien, dein Vorsprung schmilzt. } )
+3... Qe7 { Zweiter Angreifer auf e5 und die Vorbereitung für das Schach auf b4. Droht: Sxe5. [%cal Rc6e5] }
+4. Bf4 { Der Läufer deckt e5 ein zweites Mal. [%cal Gf4e5] [%hint Verstärke den Bauern mit einer Leichtfigur.] }
+( 4. Nc3? { ...Sxe5 holt den Bauern, dein Vorteil wird kleiner. } )
+( 4. Qd5? { ...f6 rüttelt an e5 und dein Vorteil schrumpft. } )
+4... Qb4+ { Schwarz greift mit Schach auch b2 und f4 an. }
+5. Bd2 { Der Läufer blockt und greift die Dame an. [%cal Gd2b4] [%hint Wehr das Schach mit dem Läufer ab.] }
+( 5. Nc3? { Nach ...Dxf4 ist der Läufer weg, dein Vorteil schmilzt. } )
+5... Qxb2 { Schwarz nimmt b2 und greift a1 an. Droht: Dxa1. Spiele Sc3, nie Lc3?? wegen Lb4! [%cal Rb2a1] }
+6. Nc3 { b2 ist weg, dafür entwickelst du schnell. [%cal Gc3d5,Ga1b1] [%hint Entwickle den Springer, statt zu verteidigen.] }
+( 6. Bc3? { ...Lb4 fesselt deinen Läufer und du stehst auf Verlust. } )
+6... Bb4 { Schwarz fesselt den Sc3, deinen Schutz für a1. Droht: Lxc3. [%cal Rb4c3] }
+7. Rb1 { Der Turm jagt die Dame von b2. [%cal Gb1b2] [%hint Greif die eingedrungene Dame an.] }
+7... Qa3 { Das einzige sichere Feld für die Dame. Droht: Lxc3. [%cal Rb4c3] }
+8. Nd5 { Der Springer greift b4 und c7 an. [%cal Gd5c7,Gd5b4] [%hint Spring ins Zentrum und drohe doppelt.] }
+( 8. Nb5? { ...Lxd2+ und ...Dxa2 geben Schwarz wieder Gegenspiel. } )
+8... Bxd2+ { Schwarz tauscht. Dein Springer hat jetzt c7 im Visier. [%cal Gd5c7] }
+9. Qxd2 { Die Dame schlägt zurück und bleibt aktiv. [%cal Gd2b4] [%hint Nimm den Läufer, der Schach gibt.] }
+9... Qxa2 { Schwarz nimmt noch einen Bauern und greift den Turm an. Droht: Dxb1+. [%cal Ra2b1] }
+10. Rd1 { Der Turm entkommt der Dame, Sxc7+ droht weiter. [%cal Gd5c7] [%hint Rette den Turm auf eine aktive Linie.] }
+*

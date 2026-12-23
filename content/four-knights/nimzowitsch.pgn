@@ -1,4 +1,24 @@
 [Event "Vierspringer: Nimzowitsch-Variante"]
 [Result "*"]
 
-1. e4 { Weiß besetzt die Mitte. [%hint Besetze das Zentrum mit dem Königsbauern.] } 1... e5 { Schwarz spiegelt. } 2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Springer mit Angriff auf e5.] } 2... Nc6 { Weiß entwickelt, Schwarz deckt e5. } 3. Nc3 { Das Vierspringerspiel: ruhig entwickeln, e4 gedeckt. [%hint Entwickle den Damenspringer, er deckt e4.] } 3... Nf6 { Vier Springer: ausgeglichen und solide. } 4. Bb5 { Weiß fesselt. [%cal Gb5c6] [%hint Der Läufer übt Druck auf den Verteidiger von e5 aus.] } 4... Bb4 { Weiß fesselt, Schwarz spiegelt. } 5. O-O { Weiß rochiert. Droht: Lxc6. [%hint Bring den König in Sicherheit.] } 5... O-O { Schwarz rochiert. } 6. Bxc6 { Doppelbauer auf c6 als Dauerschwäche. [%cal Gc6d7] [%hint Tausche Läufer gegen Springer und schwäche die Struktur.] } 6... dxc6 { Weiß tauscht. } 7. Nxe5 { Der Bauer e5 hängt, Schwarz bekommt Aktivität. [%hint Der Bauer e5 ist nur scheinbar gedeckt.] } 7... Re8 { Schwarz holt e5 mit Fesselung. Droht: Txe5. } 8. Nd3 { Der Springer weicht aus und deckt f2. [%cal Gd3f2] [%hint Der Springer weicht aus und deckt f2.] } 8... Bxc3 { Weiß zieht den Springer, Schwarz tauscht. Droht: La5. } 9. dxc3 { Lieber der d-Bauer: Das Zentrum bleibt offen für die Dame. [%hint Nimm zurück und halte das Zentrum offen.] } 9... Nxe4 { Weiß nimmt zurück, Schwarz holt e4. } 10. Qf3 { Dame greift Sc6-Bauer und Springer an. [%cal Gf3c6] [%hint Die Dame übt Druck auf Springer und c6 aus.] } 10... Nd6 { Schwarz weicht mit dem Springer. } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit dem Königsbauern.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Springer mit Angriff auf e5.] }
+2... Nc6 { Schwarz deckt e5. }
+3. Nc3 { Das Vierspringerspiel: ruhig entwickeln, e4 gedeckt. [%hint Entwickle den Damenspringer, er deckt e4.] }
+3... Nf6 { Schwarz greift e4 an. Alle vier Springer sind im Spiel. }
+4. Bb5 { Weiß fesselt. [%cal Gb5c6] [%hint Der Läufer übt Druck auf den Verteidiger von e5 aus.] }
+4... Bb4 { Schwarz macht dir alles nach und greift den Sc3 an. }
+5. O-O { Dein König ist sicher. Der Sc3 ist dadurch nicht mehr gefesselt. [%cal Gf1e1] [%hint Bring den König in Sicherheit.] }
+5... O-O { Schwarz ist sicher. }
+6. Bxc6 { Doppelbauer auf c6 als Dauerschwäche. [%cal Gc6d7] [%hint Tausche Läufer gegen Springer und schwäche die Struktur.] }
+6... dxc6 { Schwarz nimmt mit dem d-Bauern und öffnet dem Lc8 den Weg. }
+7. Nxe5 { Der Bauer e5 hängt, Schwarz bekommt Aktivität. [%hint Der Bauer e5 ist nur scheinbar gedeckt.] }
+7... Re8 { Schwarz greift deinen Springer an. Droht: Txe5. [%cal Re8e5] }
+8. Nd3 { Der Springer weicht aus und deckt f2. [%cal Gd3f2] [%hint Der Springer weicht aus und deckt f2.] }
+8... Bxc3 { Schwarz nimmt den Verteidiger von e4. }
+9. dxc3 { Lieber der d-Bauer: Das Zentrum bleibt offen für die Dame. [%hint Nimm zurück und halte das Zentrum offen.] }
+9... Nxe4 { Schwarz holt den Bauern zurück. }
+10. Qf3 { Dame greift Sc6-Bauer und Springer an. [%cal Gf3c6] [%hint Die Dame übt Druck auf Springer und c6 aus.] }
+10... Nd6 { Der Springer blockiert deinen d-Bauern nicht, steht aber sicher. }
+*

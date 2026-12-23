@@ -1,3 +1,15 @@
 [Result "*"]
 
-1. f4 { Weiß zieht den Bauern nach f4 und kontrolliert e5. } 1... e5 { Du bietest einen Bauern für schnellen Angriff an. [%cal Ge5f4] [%hint Antworte sofort mitten im Zentrum.] } 2. fxe5 { Weiß schlägt den Bauern auf e5 und gewinnt Material. } 2... d6 { Du lockst den Bauern weg und befreist den Lc8. [%cal Gd6e5] [%hint Greif den vorgerückten Bauern erneut an.] } ( 2... Qh4+ $2 { Nach g3 kommt Weiß bequem mit Sc3 heraus und du verlierst Zeit. } ) 3. exd6 { Weiß schlägt den Bauern auf d6 und tauscht ab. Droht: dxc7. } 3... Bxd6 { Der Läufer zielt auf h2, ...Dh4+ wird sehr gefährlich. [%cal Gd6h2,Gd8h4] [%hint Nimm zurück und richte den Blick auf h2.] } 4. Nf3 { Weiß deckt h2 und h4 gegen deine Dame. [%cal Rf3h4,Rf3h2] } 4... g5 { ...g4 soll den Sf3 verjagen. [%cal Gg5g4] [%hint Greif den Verteidiger mit einem Flankenbauern an.] } ( 4... Bg4 ) 5. h3 { Weiß stoppt ...g4, öffnet aber das Feld g3. [%csl Yg3] } 5... Bg3# { Matt: Die Schräge nach e1 war offen. [%cal Gg3e1] [%hint Der weiße König steht ganz schutzlos.] } *
+1. f4 { Weiß kontrolliert e5, schwächt aber die Diagonale zum König. }
+1... e5 { Du bietest einen Bauern für schnellen Angriff an. [%cal Ge5f4] [%hint Antworte sofort mitten im Zentrum.] }
+2. fxe5 { Weiß nimmt den Gambitbauern. Mit d6 öffnest du deine Figuren. }
+2... d6 { Du lockst den Bauern weg und befreist den Lc8. [%cal Gd6e5] [%hint Greif den vorgerückten Bauern erneut an.] }
+( 2... Qh4+? { Nach g3 kommt Weiß bequem mit Sc3 heraus und du verlierst Zeit. } )
+3. exd6 { Weiß nimmt weiter. Dein Läufer kommt mit Tempo nach d6. Droht: dxc7. [%cal Rd6c7] }
+3... Bxd6 { Der Läufer zielt auf h2, ...Dh4+ wird sehr gefährlich. [%cal Gd6h2,Gd8h4] [%hint Nimm zurück und richte den Blick auf h2.] }
+4. Nf3 { Weiß deckt h2 und h4 gegen deine Dame. [%cal Rf3h4,Rf3h2] }
+4... g5 { ...g4 soll den Sf3 verjagen. [%cal Gg5g4] [%hint Greif den Verteidiger mit einem Flankenbauern an.] }
+( 4... Bg4 )
+5. h3 { Weiß stoppt ...g4, öffnet aber das Feld g3. [%csl Yg3] }
+5... Bg3# { Matt: Die Schräge nach e1 war offen. [%cal Gg3e1] [%hint Der weiße König steht ganz schutzlos.] }
+*

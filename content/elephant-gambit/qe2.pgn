@@ -1,4 +1,26 @@
 [Event "Elephant Gambit: 3.exd5 e4 4.De2: Fesselung auf e4"]
 [Result "*"]
 
-1. e4 { Der Königsbauer zwei Felder. } 1... e5 { Spiegelt Weiß: Du kämpfst um die Mitte. [%hint Spiegle den Zug des Gegners.] } 2. Nf3 { Greift e5 an. } 2... d5 { Der Elefant: Du greifst sofort e4 an. [%cal Gd5e4] [%hint Greif das Zentrum sofort mit dem Damenbauern an.] } 3. exd5 { Weiß nimmt den Bauern. } 3... e4 { Gambit: Der Bauer vertreibt den Springer. [%cal Ge4f3] [%hint Vertreib den Springer mit dem Bauern.] } 4. Qe2 { Die Dame fesselt e4 an deinen König. [%cal Re2e4] } 4... Nf6 { Du deckst e4 und entwickelst. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] } 5. d3 { Weiß öffnet die Linie gegen e4. } 5... Qxd5 { Du holst den Bauern zurück. [%cal Gd8d5] [%hint Hol den Bauern mit der Dame zurück.] } 6. Nbd2 { Weiß entwickelt und greift e4 an. } 6... Nc6 { Entwickelt dich und drückt auf d4. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] } 7. dxe4 { Weiß öffnet die d-Linie. } 7... Qe6 { Die Dame weicht aus, ohne Material zu verlieren. [%cal Gd5e6] [%hint Die Dame weicht ohne Verlust aus.] } 8. Qe3 { Weiß will die Damen tauschen. } 8... Ng4 { Der Springer jagt die Dame. [%cal Gf6g4] [%hint Der Springer jagt die Dame.] } 9. Qc3 { Die Dame weicht aus. } 9... Bd7 { Entwickelt den Läufer. [%cal Gc8d7] [%hint Entwickle den Läufer.] } 10. Bc4 { Weiß greift e6 an. } 10... Qg6 { Die Dame bleibt aktiv und zielt auf e4. [%cal Ge6g6,Gg6e4] [%hint Die Dame bleibt aktiv.] } 11. O-O { Schwarz entwickelt, Weiß schützt den König. Droht: h3. } 11... O-O-O { Du rochierst lang. [%cal Ge8c8] [%hint Rochiere auf die lange Seite.] } *
+1. e4 { Der Königsbauer zwei Felder. }
+1... e5 { Spiegelt Weiß: Du kämpfst um die Mitte. [%hint Spiegle den Zug des Gegners.] }
+2. Nf3 { Greift e5 an. }
+2... d5 { Der Elefant: Du greifst sofort e4 an. [%cal Gd5e4] [%hint Greif das Zentrum sofort mit dem Damenbauern an.] }
+3. exd5 { Weiß nimmt den Bauern. }
+3... e4 { Gambit: Der Bauer vertreibt den Springer. [%cal Ge4f3] [%hint Vertreib den Springer mit dem Bauern.] }
+4. Qe2 { Die Dame fesselt e4 an deinen König. [%cal Re2e4] }
+4... Nf6 { Du deckst e4 und entwickelst. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+5. d3 { Weiß öffnet die Linie gegen e4. }
+5... Qxd5 { Du holst den Bauern zurück. [%cal Gd8d5] [%hint Hol den Bauern mit der Dame zurück.] }
+6. Nbd2 { Weiß entwickelt und greift e4 an. }
+6... Nc6 { Entwickelt dich und drückt auf d4. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
+7. dxe4 { Weiß öffnet die d-Linie. }
+7... Qe6 { Die Dame weicht aus, ohne Material zu verlieren. [%cal Gd5e6] [%hint Die Dame weicht ohne Verlust aus.] }
+8. Qe3 { Weiß will die Damen tauschen. }
+8... Ng4 { Der Springer jagt die Dame. [%cal Gf6g4] [%hint Der Springer jagt die Dame.] }
+9. Qc3 { Die Dame weicht aus. }
+9... Bd7 { Entwickelt den Läufer. [%cal Gc8d7] [%hint Entwickle den Läufer.] }
+10. Bc4 { Weiß greift e6 an. }
+10... Qg6 { Die Dame bleibt aktiv und zielt auf e4. [%cal Ge6g6,Gg6e4] [%hint Die Dame bleibt aktiv.] }
+11. O-O { Weiß ist sicher. Achte auf h3, das deinen Springer vertreibt. }
+11... O-O-O { Du rochierst lang. [%cal Ge8c8] [%hint Rochiere auf die lange Seite.] }
+*

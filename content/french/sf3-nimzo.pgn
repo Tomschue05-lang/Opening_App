@@ -1,4 +1,18 @@
 [Event "French Defense: 2.Sf3 d5 3.e5 c5: Angriff auf die Kette"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] } 2. Nf3 { Weiß entwickelt erst und lässt das Zentrum offen. } 2... d5 { Du greifst e4 an und besetzt das Zentrum. [%cal Gd5e4] [%hint Greif die weiße Mitte mit dem Damenbauern an.] } 3. e5 { Weiß gewinnt Raum und nimmt dir f6. [%csl Rf6] } 3... c5 { Du greifst die weiße Mitte von der Seite an. [%cal Gc5d4] [%hint Attackiere die Kette vom Flügel her.] } 4. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 4... cxd4 { Du tauschst, um Weiß den Stützbauern zu nehmen. [%csl Ye5] [%hint Löse die Spannung, damit e5 einsam wird.] } 5. Nxd4 { Weiß schlägt den Bauern auf d4 und gewinnt Material. } 5... Nc6 { Du greifst d4 und e5 an. [%cal Gc6d4,Gc6e5] [%hint Entwickle mit Druck auf zwei Punkte.] } 6. Nxc6 { Weiß schlägt den Springer auf c6 und tauscht ab. Droht: Sxd8. } 6... bxc6 { Der b-Bauer stärkt dein Zentrum und deckt d5. [%cal Gc6d5] [%hint Schlag Richtung Mitte zurück.] } 7. Bd3 { Weiß entwickelt den Läufer nach d3. } 7... Ne7 { Der Springer will nach g6 und e5 angreifen. [%cal Ge7g6] [%hint Stell den Königsspringer für den Königsflügel bereit.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] }
+2. Nf3 { Weiß entwickelt erst und lässt das Zentrum offen. }
+2... d5 { Du greifst e4 an und besetzt das Zentrum. [%cal Gd5e4] [%hint Greif die weiße Mitte mit dem Damenbauern an.] }
+3. e5 { Weiß gewinnt Raum und nimmt dir f6. [%csl Rf6] }
+3... c5 { Du greifst die weiße Mitte von der Seite an. [%cal Gc5d4] [%hint Attackiere die Kette vom Flügel her.] }
+4. d4 { Weiß stützt e5. }
+4... cxd4 { Du tauschst, um Weiß den Stützbauern zu nehmen. [%csl Ye5] [%hint Löse die Spannung, damit e5 einsam wird.] }
+5. Nxd4 { Weiß nimmt zurück. }
+5... Nc6 { Du greifst d4 und e5 an. [%cal Gc6d4,Gc6e5] [%hint Entwickle mit Druck auf zwei Punkte.] }
+6. Nxc6 { Weiß tauscht und stärkt damit deine Mitte. Droht: Sxd8. [%cal Rc6d8] }
+6... bxc6 { Der b-Bauer stärkt dein Zentrum und deckt d5. [%cal Gc6d5] [%hint Schlag Richtung Mitte zurück.] }
+7. Bd3 { Weiß zielt auf h7. }
+7... Ne7 { Der Springer will nach g6 und e5 angreifen. [%cal Ge7g6] [%hint Stell den Königsspringer für den Königsflügel bereit.] }
+*

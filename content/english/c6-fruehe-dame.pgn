@@ -1,4 +1,20 @@
 [Event "English Opening: 1...c6: 5.Sc3 gegen die frühe Dame"]
 [Result "*"]
 
-1. c4 { Die Englische Eröffnung: c4 kontrolliert d5. [%hint Kontrolliere d5 mit dem Flügelbauern.] } 1... c6 { Schwarz zieht den Bauern nach c6 und kontrolliert d5. } 2. e4 { Du besetzt das Zentrum. [%hint Besetze das Zentrum mit dem Königsbauern.] } 2... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Bauern e4 an. Droht: dxe4. } 3. exd5 { Du tauschst und öffnest. [%hint Tausche und öffne die Mitte.] } 3... cxd5 { Schwarz schlägt den Bauern auf d5 und tauscht ab. Droht: d4. } 4. cxd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. [%hint Tausche und gewinne Raum.] } 4... Qxd5 { Schwarz nimmt zurück, die Dame steht früh im Freien. [%cal Rd5a2] } 5. Nc3 { Die schwarze Dame steht im Weg, du gewinnst Zeit. [%cal Gc3d5] [%hint Entwickle mit Angriff auf die Dame.] } 5... Qd8 { Schwarz stellt die Dame nach d8. } 6. d4 { Du holst dir das Zentrum und öffnest den Lc1. [%cal Gd4e5] [%hint Setz einen Bauern ins Zentrum.] } ( 6. Nf3 ) 6... Nf6 { Schwarz entwickelt den Springer nach f6. } 7. Nf3 { Der Springer deckt d4 und hilft bei der Rochade. [%cal Gf3d4] [%hint Schütz deinen Zentrumsbauern.] } 7... Bg4 { Schwarz entwickelt den Läufer nach g4. Droht: e6. } 8. Be2 { Du entfesselst den Springer und machst die Rochade frei. [%cal Ge2f3,Ge1g1] [%hint Brich die Fesselung auf.] } *
+1. c4 { Die Englische Eröffnung: c4 kontrolliert d5. [%hint Kontrolliere d5 mit dem Flügelbauern.] }
+1... c6 { Schwarz bereitet d5 vor. }
+2. e4 { Du besetzt das Zentrum. [%hint Besetze das Zentrum mit dem Königsbauern.] }
+2... d5 { Schwarz greift e4 und c4 an. Droht: dxe4. [%cal Rd5e4] }
+3. exd5 { Du tauschst und öffnest. [%hint Tausche und öffne die Mitte.] }
+3... cxd5 { Schwarz nimmt zurück. }
+4. cxd5 { Du lockst die Dame heraus. Dein Springer gewinnt gleich Zeit gegen sie. [%cal Gb1c3] [%hint Tausche und gewinne Raum.] }
+4... Qxd5 { Schwarz nimmt zurück, die Dame steht früh im Freien. [%cal Rd5a2] }
+5. Nc3 { Die schwarze Dame steht im Weg, du gewinnst Zeit. [%cal Gc3d5] [%hint Entwickle mit Angriff auf die Dame.] }
+5... Qd8 { Die Dame geht zurück. Du hast zwei Züge gewonnen. }
+6. d4 { Du holst dir das Zentrum und öffnest den Lc1. [%cal Gd4e5] [%hint Setz einen Bauern ins Zentrum.] }
+( 6. Nf3 )
+6... Nf6 { Schwarz entwickelt und blockiert später d5. }
+7. Nf3 { Der Springer deckt d4 und hilft bei der Rochade. [%cal Gf3d4] [%hint Schütz deinen Zentrumsbauern.] }
+7... Bg4 { Schwarz fesselt den Sf3. e6 wäre solider. }
+8. Be2 { Du entfesselst den Springer und machst die Rochade frei. [%cal Ge2f3,Ge1g1] [%hint Brich die Fesselung auf.] }
+*

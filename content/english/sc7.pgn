@@ -1,4 +1,21 @@
 [Event "English Opening: 2.Sc3 Sf6 3.g3 d5: Springer nach c7"]
 [Result "*"]
 
-1. c4 { Die Englische Eröffnung: c4 kontrolliert d5. [%hint Kontrolliere d5 mit dem Flügelbauern.] } 1... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. } 2. Nc3 { Weiß entwickelt den Springer nach c3. [%hint Entwickle den Damenspringer, er kontrolliert d5 und e4.] } 2... Nf6 { Schwarz entwickelt den Springer nach f6. } 3. g3 { Weiß öffnet mit g3 das Feld für den Läufer (Fianchetto). [%hint Bereite das Fianchetto vor.] } 3... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Bauern c4 an. Droht: d4. } 4. cxd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: Lg2. [%hint Tausche und gewinne Raum.] } 4... Nxd5 { Schwarz schlägt den Bauern auf d5 und tauscht ab. } 5. Bg2 { Der Läufer drückt auf die Diagonale. [%cal Gg2b7] [%hint Bring den Läufer auf die lange Diagonale.] } 5... Nc7 { Schwarz zieht den Springer nach c7. } 6. Nf3 { Weiß entwickelt den Springer nach f3. Droht: d4. [%hint Entwickle den Königsspringer.] } 6... Nc6 { Schwarz entwickelt den Springer nach c6. } 7. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: Da4. [%hint Bring den König in Sicherheit.] } 7... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 8. d3 { Weiß zieht den Bauern nach d3 und kontrolliert e4. [%hint Stütze e4 und öffne den Läufer c1.] } 8... Be7 { Schwarz entwickelt den Läufer nach e7. } 9. Be3 { Der Läufer deckt d4. [%cal Gc1e3] [%hint Entwickle den Läufer, er deckt d4.] } *
+1. c4 { Die Englische Eröffnung: c4 kontrolliert d5. [%hint Kontrolliere d5 mit dem Flügelbauern.] }
+1... c5 { Schwarz kontrolliert d4, eine symmetrische Stellung. }
+2. Nc3 { Du kontrollierst d5 und e4. [%cal Gc3d5] [%hint Entwickle den Damenspringer, er kontrolliert d5 und e4.] }
+2... Nf6 { Schwarz kontrolliert d5 und e4. }
+3. g3 { Du bereitest Lg2 vor. [%cal Gf1g2] [%hint Bereite das Fianchetto vor.] }
+3... d5 { Schwarz öffnet die Mitte. Droht: d4. [%cal Rd5d4] }
+4. cxd5 { Du tauschst und öffnest deinem Läufer die Diagonale. [%cal Gc3d5] [%hint Tausche und gewinne Raum.] }
+4... Nxd5 { Schwarz nimmt zurück. }
+5. Bg2 { Der Läufer drückt auf die Diagonale. [%cal Gg2b7] [%hint Bring den Läufer auf die lange Diagonale.] }
+5... Nc7 { Der Springer schützt sich vor deinem Lg2 und schaut nach d5 und e6. }
+6. Nf3 { Du entwickelst und kontrollierst d4 und e5. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
+6... Nc6 { Schwarz verhindert d4. }
+7. O-O { Dein König ist sicher. [%cal Ga2a3] [%hint Bring den König in Sicherheit.] }
+7... e5 { Schwarz baut eine feste Mitte, lässt aber d5 frei. [%csl Gd5] }
+8. d3 { Du öffnest dem Lc1 den Weg. Später greifst du c5 an. [%cal Gc1e3] [%hint Stütze e4 und öffne den Läufer c1.] }
+8... Be7 { Schwarz macht die Rochade frei. }
+9. Be3 { Der Läufer deckt d4. [%cal Gc1e3] [%hint Entwickle den Läufer, er deckt d4.] }
+*

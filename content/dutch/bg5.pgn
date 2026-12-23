@@ -1,4 +1,18 @@
 [Event "Dutch: 2.Lg5"]
 [Result "*"]
 
-1. d4 { Weiß besetzt die Mitte. } 1... f5 { Schwarz nimmt e4 ins Visier. [%hint Kontrolliere e4 mit dem Flügelbauern.] } 2. Bg5 { Weiß fesselt früh und tauscht gern. } 2... Nf6 { Schwarz entwickelt. [%hint Entwickle den Springer, er deckt e4.] } 3. Bxf6 { Weiß tauscht den Springer. Droht: Lh4. } 3... exf6 { Das Läuferpaar ist egal, du bekommst d5 und e5. [%cal Gf6e5] [%hint Schlag mit dem Bauern zum Zentrum hin.] } 4. e3 { Schwarz nimmt mit dem Bauern, Weiß baut e3. } 4... d5 { Zentrum besetzt. [%hint Besetze das Zentrum mit dem Damenbauern.] } 5. Nf3 { Weiß schiebt und entwickelt. } 5... Bd6 { Schwarz stellt den Läufer. [%hint Entwickle den Läufer aktiv.] } 6. Bd3 { Weiß entwickelt. } 6... O-O { Weiß rochiert. [%hint Bring den König in Sicherheit.] } 7. O-O { Schwarz rochiert. } 7... c6 { Stützt d5 solide. [%cal Gc6d5] [%hint Stütze d5 mit einem Bauern.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... f5 { Du kontrollierst e4 und willst später am Königsflügel angreifen. [%cal Gf5e4] [%hint Kontrolliere e4 mit dem Flügelbauern.] }
+2. Bg5 { Weiß verhindert dein bequemes e6, denn dann hinge die Dame auf d8. }
+2... Nf6 { Du entwickelst. Nimmt Weiß auf f6, bekommst du das Läuferpaar. [%cal Gf6e4] [%hint Entwickle den Springer, er deckt e4.] }
+3. Bxf6 { Weiß gibt den Läufer, um dir Doppelbauern zu machen. }
+3... exf6 { Das Läuferpaar ist egal, du bekommst d5 und e5. [%cal Gf6e5] [%hint Schlag mit dem Bauern zum Zentrum hin.] }
+4. e3 { Weiß öffnet dem Lf1 den Weg nach d3, dort greift er f5 an. }
+4... d5 { Zentrum besetzt. [%hint Besetze das Zentrum mit dem Damenbauern.] }
+5. Nf3 { Weiß entwickelt und kontrolliert e5. }
+5... Bd6 { Der Läufer schaut nach h2 und bewacht e5. [%cal Gd6h2] [%hint Entwickle den Läufer aktiv.] }
+6. Bd3 { Weiß greift f5 an, der Bauer ist durch den Lc8 gedeckt. }
+6... O-O { Dein König ist sicher. Der Turm kommt später nach e8. [%cal Gf8e8] [%hint Bring den König in Sicherheit.] }
+7. O-O { Weiß ist sicher. Jetzt festigst du d5 mit c6. }
+7... c6 { Stützt d5 solide. [%cal Gc6d5] [%hint Stütze d5 mit einem Bauern.] }
+*

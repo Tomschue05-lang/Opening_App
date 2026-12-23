@@ -1,4 +1,15 @@
 [Event "Dutch Defense: 2.Lf4: ...Sf6, ...e6, ...Le7 und ...b6"]
 [Result "*"]
 
-1. d4 { Weiß besetzt die Mitte. } 1... f5 { Holländisch: Du kontrollierst e4 sofort. [%hint Kontrolliere e4 mit dem Flügelbauern.] } 2. Bf4 { Weiß entwickelt den Läufer früh und schaut auf c7. [%cal Rf4c7] } 2... Nf6 { Du entwickelst den Springer und hütest e4. [%cal Gf6e4] [%hint Bring den Königsspringer heraus.] } 3. e3 { Weiß stellt den Läufer und stützt. } 3... e6 { Der Bauer öffnet deinem Läufer den Weg. [%cal Gf8d6] [%hint Mach Platz für den Königsläufer.] } 4. Nf3 { Schwarz stützt f5. } 4... Be7 { Ruhige Entwicklung, danach darfst du rochieren. [%cal Ge8g8] [%hint Stell den Läufer vor den König.] } ( 4... b6 ) 5. Bd3 { Schwarz stellt den Läufer. } 5... b6 { Dein Damenläufer soll auf die lange Diagonale. [%cal Gc8b7] [%hint Bereite das Damenfianchetto vor.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... f5 { Holländisch: Du kontrollierst e4 sofort. [%hint Kontrolliere e4 mit dem Flügelbauern.] }
+2. Bf4 { Weiß entwickelt den Läufer früh und schaut auf c7. [%cal Rf4c7] }
+2... Nf6 { Du entwickelst den Springer und hütest e4. [%cal Gf6e4] [%hint Bring den Königsspringer heraus.] }
+3. e3 { Weiß öffnet dem Lf1 den Weg nach d3. }
+3... e6 { Der Bauer öffnet deinem Läufer den Weg. [%cal Gf8d6] [%hint Mach Platz für den Königsläufer.] }
+4. Nf3 { Weiß entwickelt und kontrolliert e5. }
+4... Be7 { Ruhige Entwicklung, danach darfst du rochieren. [%cal Ge8g8] [%hint Stell den Läufer vor den König.] }
+( 4... b6 )
+5. Bd3 { Weiß greift f5 an. Mit Lb7 kämpfst du um e4. }
+5... b6 { Dein Damenläufer soll auf die lange Diagonale. [%cal Gc8b7] [%hint Bereite das Damenfianchetto vor.] }
+*

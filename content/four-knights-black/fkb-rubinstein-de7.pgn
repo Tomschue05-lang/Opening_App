@@ -1,4 +1,24 @@
 [Event "Four Knights Game: 5.Sxe5 De7 und Damentausch"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du greifst ins Zentrum und befreist den Lf8. [%cal Ge5d4] [%hint Halte in der Mitte mit dem Königsbauern dagegen.] } 2. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. } 2... Nc6 { Der Springer deckt deinen angegriffenen Bauern. [%cal Gc6e5] [%hint Schütze den Bauern mit einer Figur.] } 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... Nf6 { Jetzt steht auch der weiße e-Bauer unter Druck. [%cal Gf6e4] [%hint Bring den zweiten Springer mit Angriff.] } ( 3... Bc5 ) 4. Bb5 { Der Läufer greift den Sc6 an, den Verteidiger von e5. [%cal Rb5c6] } 4... Nd4 { Dein Springer greift Läufer und Sf3 zugleich an. [%cal Gd4b5,Gd4f3] [%hint Spring angriffslustig mitten ins Zentrum.] } ( 4... Bc5 ) 5. Nxe5 { Weiß schnappt den Bauern und zielt auf d7 und f7. [%cal Re5f7,Re5d7] } 5... Qe7 { Die Dame greift den Se5 an, der Bauer kommt zurück. [%cal Ge7e5] [%hint Setz den vorgerückten Springer unter Druck.] } 6. Nf3 { Weiß zieht den Springer nach f3 und greift den Springer d4 an. Droht: Sxd4. } 6... Nxb5 { Du nimmst den Läufer und greifst den Sc3 an. [%cal Gb5c3] [%hint Kassiere jetzt den weißen Läufer.] } 7. Nxb5 { Weiß schlägt den Springer auf b5 und gewinnt Material. Droht: Sxc7+. } 7... Qxe4+ { Mit Schach holst du den Bauern zurück. [%cal Ge4c2] [%hint Hol dir den Bauern mit Schach.] } 8. Qe2 { Weiß stellt die Dame nach e2 und fesselt die Dame e4. Droht: Dxe4+. } 8... Qxe2+ { Ohne Damen hat Weiß kaum noch Angriff. [%hint Tausch die stärkste Figur ab.] } 9. Kxe2 { Weiß schlägt die Dame auf e2 und gewinnt Material. Droht: Sxc7+. } 9... Nd5 { Dein Springer bewacht c7, das Weiß bedroht. [%cal Gd5c7] [%hint Schütze die schwache Stelle am Damenflügel.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { Du greifst ins Zentrum und befreist den Lf8. [%cal Ge5d4] [%hint Halte in der Mitte mit dem Königsbauern dagegen.] }
+2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
+2... Nc6 { Der Springer deckt deinen angegriffenen Bauern. [%cal Gc6e5] [%hint Schütze den Bauern mit einer Figur.] }
+3. Nc3 { Weiß entwickelt und deckt e4. }
+3... Nf6 { Jetzt steht auch der weiße e-Bauer unter Druck. [%cal Gf6e4] [%hint Bring den zweiten Springer mit Angriff.] }
+( 3... Bc5 )
+4. Bb5 { Der Läufer greift den Sc6 an, den Verteidiger von e5. [%cal Rb5c6] }
+4... Nd4 { Dein Springer greift Läufer und Sf3 zugleich an. [%cal Gd4b5,Gd4f3] [%hint Spring angriffslustig mitten ins Zentrum.] }
+( 4... Bc5 )
+5. Nxe5 { Weiß schnappt den Bauern und zielt auf d7 und f7. [%cal Re5f7,Re5d7] }
+5... Qe7 { Die Dame greift den Se5 an, der Bauer kommt zurück. [%cal Ge7e5] [%hint Setz den vorgerückten Springer unter Druck.] }
+6. Nf3 { Weiß bietet den Tausch an. Droht: Sxd4. [%cal Rf3d4] }
+6... Nxb5 { Du nimmst den Läufer und greifst den Sc3 an. [%cal Gb5c3] [%hint Kassiere jetzt den weißen Läufer.] }
+7. Nxb5 { Weiß nimmt und greift c7 an. Droht: Sxc7+. [%cal Rb5c7] }
+7... Qxe4+ { Mit Schach holst du den Bauern zurück. [%cal Ge4c2] [%hint Hol dir den Bauern mit Schach.] }
+8. Qe2 { Weiß deckt sich und bietet den Damentausch an. Droht: Sxc7+. [%cal Rb5c7] }
+8... Qxe2+ { Ohne Damen hat Weiß kaum noch Angriff. [%hint Tausch die stärkste Figur ab.] }
+9. Kxe2 { Weiß nimmt mit dem König zurück. Droht: Sxc7+. [%cal Rb5c7] }
+9... Nd5 { Dein Springer bewacht c7, das Weiß bedroht. [%cal Gd5c7] [%hint Schütze die schwache Stelle am Damenflügel.] }
+*

@@ -1,4 +1,24 @@
 [Event "Four Knights Game: Italienisch: 5.d3 und 6.Lg5 mit Fesselung"]
 [Result "*"]
 
-1. e4 { Weiß besetzt die Mitte. [%hint Besetze das Zentrum mit dem Königsbauern.] } 1... e5 { Schwarz spiegelt. } 2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Springer mit Angriff auf e5.] } 2... Nc6 { Weiß entwickelt, Schwarz deckt e5. } 3. Nc3 { Das Vierspringerspiel: ruhig entwickeln, e4 gedeckt. [%hint Entwickle den Damenspringer, er deckt e4.] } 3... Nf6 { Vier Springer: ausgeglichen und solide. } 4. Bc4 { Läufer gegen f7, aber Schwarz hat Nxe4. [%cal Gc4f7] [%hint Der Läufer zielt auf f7.] } 4... Bc5 { Schwarz entwickelt aktiv und schaut auf f2. [%cal Rc5f2] } 5. d3 { Stützt e4 und macht den Lc1 frei. [%cal Gd3e4] [%hint Festige erst das Zentrum.] } ( 5. O-O ) 5... d6 { Schwarz zieht den Läufer nach c5. } 6. Bg5 { Fesselt den Sf6, Sd5 wird gefährlich. [%cal Gg5f6,Gc3d5] [%hint Binde den Springer an die Dame.] } ( 6. h3 ) 6... h6 { Weiß fesselt, Schwarz fragt. Droht: hxg5. } 7. Bh4 { Du hältst die Fesselung aufrecht. [%cal Gh4f6] [%hint Weiche aus, ohne loszulassen.] } ( 7. Bxf6 ) 7... g5 { Weiß weicht, Schwarz jagt. Droht: gxh4. } 8. Bg3 { Du rettest den Läufer, er zielt auf e5. [%cal Gg3e5] [%hint Zieh den Läufer auf die andere Diagonale.] } 8... Bg4 { Weiß hält, Schwarz fesselt. Droht: Sd4. } 9. h3 { Du fragst den Lg4, ob er tauscht. [%cal Gh3g4] [%hint Vertreibe den fesselnden Läufer.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit dem Königsbauern.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Springer mit Angriff auf e5.] }
+2... Nc6 { Schwarz deckt e5. }
+3. Nc3 { Das Vierspringerspiel: ruhig entwickeln, e4 gedeckt. [%hint Entwickle den Damenspringer, er deckt e4.] }
+3... Nf6 { Schwarz greift e4 an. Alle vier Springer sind im Spiel. }
+4. Bc4 { Läufer gegen f7, aber Schwarz hat Nxe4. [%cal Gc4f7] [%hint Der Läufer zielt auf f7.] }
+4... Bc5 { Schwarz entwickelt aktiv und schaut auf f2. [%cal Rc5f2] }
+5. d3 { Stützt e4 und macht den Lc1 frei. [%cal Gd3e4] [%hint Festige erst das Zentrum.] }
+( 5. O-O )
+5... d6 { Schwarz deckt e5 und öffnet dem Lc8 den Weg. }
+6. Bg5 { Fesselt den Sf6, Sd5 wird gefährlich. [%cal Gg5f6,Gc3d5] [%hint Binde den Springer an die Dame.] }
+( 6. h3 )
+6... h6 { Schwarz fragt den Läufer. Droht: hxg5. [%cal Rh6g5] }
+7. Bh4 { Du hältst die Fesselung aufrecht. [%cal Gh4f6] [%hint Weiche aus, ohne loszulassen.] }
+( 7. Bxf6 )
+7... g5 { Schwarz jagt den Läufer, reißt aber den Königsflügel auf. Droht: gxh4. [%cal Rg5h4] }
+8. Bg3 { Du rettest den Läufer, er zielt auf e5. [%cal Gg3e5] [%hint Zieh den Läufer auf die andere Diagonale.] }
+8... Bg4 { Schwarz fesselt den Sf3. }
+9. h3 { Du fragst den Lg4, ob er tauscht. [%cal Gh3g4] [%hint Vertreibe den fesselnden Läufer.] }
+*

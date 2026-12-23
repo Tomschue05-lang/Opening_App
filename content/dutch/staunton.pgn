@@ -1,4 +1,20 @@
 [Event "Dutch: Staunton-Gambit 2.e4"]
 [Result "*"]
 
-1. d4 { Weiß besetzt die Mitte. } 1... f5 { Schwarz nimmt e4 ins Visier. [%hint Kontrolliere e4 mit dem Flügelbauern.] } 2. e4 { Weiß öffnet mit e4. Droht: exf5. } 2... fxe4 { Nimm das Gambit an. [%hint Nimm den Bauern in der Mitte.] } 3. Nc3 { Weiß opfert Tempo für Angriff. Droht: Sxe4. } 3... Nf6 { Schwarz entwickelt. Droht: d5. [%hint Entwickle den Springer, er deckt e4.] } 4. Bg5 { Weiß fesselt. } 4... Nc6 { Greift d4 an und lenkt ab. [%cal Gc6d4] [%hint Entwickle den Springer mit Druck auf d4.] } 5. d5 { Weiß schiebt d5. Droht: dxc6. } 5... Ne5 { Der Springer steht stark auf e5. [%csl Ge5] [%hint Der Springer springt ins Zentrum.] } 6. Qd4 { Weiß zentralisiert die Dame. Droht: Dxe5. } 6... Nf7 { Zieh den Springer ab, Läufer g5 hängt gleich. [%cal Gf7g5] [%hint Zieh den Springer zurück in Sicherheit.] } 7. Bxf6 { Schwarz tauscht. Droht: Lh4. } 7... exf6 { Die Dame auf d4 wird gleich getroffen. [%hint Schlag mit dem Bauern zum Zentrum hin.] } 8. Qxe4+ { Schwarz nimmt den e-Bauern. } 8... Qe7 { Tausch die Damen, dann bist du Bauer vorn. [%cal Ge7e4] [%hint Blockiere das Schach mit der Dame.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... f5 { Du kontrollierst e4 und willst später am Königsflügel angreifen. [%cal Gf5e4] [%hint Kontrolliere e4 mit dem Flügelbauern.] }
+2. e4 { Das Staunton-Gambit: Weiß opfert einen Bauern für schnelle Entwicklung. Droht: exf5. [%cal Re4f5] }
+2... fxe4 { Nimm das Gambit an. [%hint Nimm den Bauern in der Mitte.] }
+3. Nc3 { Weiß greift e4 an, statt sofort zu nehmen. Droht: Sxe4. [%cal Rc3e4] }
+3... Nf6 { Du deckst e4 und entwickelst. [%cal Gf6e4] [%hint Entwickle den Springer, er deckt e4.] }
+4. Bg5 { Weiß will deinen Wächter von e4 beseitigen. }
+4... Nc6 { Greift d4 an und lenkt ab. [%cal Gc6d4] [%hint Entwickle den Springer mit Druck auf d4.] }
+5. d5 { Weiß jagt den Springer. Droht: dxc6. [%cal Rd5c6] }
+5... Ne5 { Der Springer steht stark auf e5. [%csl Ge5] [%hint Der Springer springt ins Zentrum.] }
+6. Qd4 { Weiß greift den Se5 und den e4 an. Droht: Dxe5. [%cal Rd4e5] }
+6... Nf7 { Zieh den Springer ab, Läufer g5 hängt gleich. [%cal Gf7g5] [%hint Zieh den Springer zurück in Sicherheit.] }
+7. Bxf6 { Weiß tauscht den Verteidiger. Droht: Lxg7. [%cal Rf6g7] }
+7... exf6 { Die Dame auf d4 wird gleich getroffen. [%hint Schlag mit dem Bauern zum Zentrum hin.] }
+8. Qxe4+ { Weiß holt den Bauern mit Schach zurück. Du blockst und tauschst die Damen an. }
+8... Qe7 { Tausch die Damen, dann bist du Bauer vorn. [%cal Ge7e4] [%hint Blockiere das Schach mit der Dame.] }
+*

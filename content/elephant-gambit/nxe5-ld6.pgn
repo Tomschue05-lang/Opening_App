@@ -1,4 +1,26 @@
 [Event "Elephant Gambit: 3.Sxe5 Ld6 4.d4"]
 [Result "*"]
 
-1. e4 { Der Königsbauer zwei Felder. } 1... e5 { Spiegelt Weiß: Du kämpfst um die Mitte. [%hint Spiegle den Zug des Gegners.] } 2. Nf3 { Greift e5 an. } 2... d5 { Der Elefant: Du greifst sofort e4 an. [%cal Gd5e4] [%hint Greif das Zentrum sofort mit dem Damenbauern an.] } 3. Nxe5 { Weiß nimmt die Mitte. Droht: d4. } 3... Bd6 { Du greifst den Springer an. [%cal Gf8d6,Gd6e5] [%hint Entwickle den Läufer aktiv.] } 4. d4 { Schwarz stellt den Läufer. Droht: exd5. } 4... dxe4 { Du schlägst e4. [%hint Nimm den Bauern und öffne die d-Linie.] } 5. Bc4 { Schwarz greift e4 an. Droht: Sxf7. } 5... Bxe5 { Der Läufer schlägt den Springer. [%cal Gd6e5] [%hint Schlag den Springer mit dem Läufer.] } 6. Qh5 { Schwarz tauscht auf e5. Droht: Dxf7#. } 6... Qe7 { Die Dame deckt Be5 und f7. [%cal Gd8e7] [%hint Die Dame deckt und übt Druck aus.] } 7. Qxe5 { Schwarz deckt mit der Dame. Droht: Dxg7. } 7... Qxe5 { Du tauschst die Damen. [%cal Ge7e5] [%hint Hol den Bauern mit der Dame zurück.] } 8. dxe5 { Die Damen werden getauscht. Droht: Sc3. } 8... Nc6 { Entwickelt und greift e5 an. [%cal Gb8c6] [%hint Entwickle den Damenspringer.] } 9. Nc3 { Schwarz entwickelt. Droht: Sb5. } 9... Bf5 { Der Läufer greift e5 und c2 an. [%cal Gc8f5] [%hint Entwickle den Läufer aktiv.] } 10. Bf4 { Schwarz stellt den Läufer. Droht: 0-0-0. } 10... Rd8 { Der Turm auf die offene d-Linie. [%cal Ga8d8] [%hint Der Turm besetzt die offene d-Linie.] } 11. Bd5 { Schwarz bringt den Turm. } 11... Nge7 { Du entwickelst und tauschst bald. [%cal Gg8e7] [%hint Entwickle den Königsspringer.] } *
+1. e4 { Der Königsbauer zwei Felder. }
+1... e5 { Spiegelt Weiß: Du kämpfst um die Mitte. [%hint Spiegle den Zug des Gegners.] }
+2. Nf3 { Greift e5 an. }
+2... d5 { Der Elefant: Du greifst sofort e4 an. [%cal Gd5e4] [%hint Greif das Zentrum sofort mit dem Damenbauern an.] }
+3. Nxe5 { Weiß nimmt die Mitte. Droht: d4. }
+3... Bd6 { Du greifst den Springer an. [%cal Gf8d6,Gd6e5] [%hint Entwickle den Läufer aktiv.] }
+4. d4 { Weiß stützt den Se5. Droht: exd5 mit gesundem Mehrbauern. [%cal Re4d5] }
+4... dxe4 { Du schlägst e4. [%hint Nimm den Bauern und öffne die d-Linie.] }
+5. Bc4 { Weiß greift f7 an. Droht: Lxf7+. [%cal Rc4f7] }
+5... Bxe5 { Der Läufer schlägt den Springer. [%cal Gd6e5] [%hint Schlag den Springer mit dem Läufer.] }
+6. Qh5 { Weiß greift f7 und e5 gleichzeitig an. Droht: Dxf7#. [%cal Rh5f7] }
+6... Qe7 { Die Dame deckt Be5 und f7. [%cal Gd8e7] [%hint Die Dame deckt und übt Druck aus.] }
+7. Qxe5 { Weiß nimmt den Läufer zurück und bietet den Damentausch an. }
+7... Qxe5 { Du tauschst die Damen. [%cal Ge7e5] [%hint Hol den Bauern mit der Dame zurück.] }
+8. dxe5 { Weiß hat das Läuferpaar, aber einen schwachen Bauern auf e5. }
+8... Nc6 { Entwickelt und greift e5 an. [%cal Gb8c6] [%hint Entwickle den Damenspringer.] }
+9. Nc3 { Weiß greift e4 an. Droht: Sb5. [%cal Rc3b5] }
+9... Bf5 { Der Läufer greift e5 und c2 an. [%cal Gc8f5] [%hint Entwickle den Läufer aktiv.] }
+10. Bf4 { Weiß deckt e5 und nimmt dir das Schach auf b4 nicht. }
+10... Rd8 { Der Turm auf die offene d-Linie. [%cal Ga8d8] [%hint Der Turm besetzt die offene d-Linie.] }
+11. Bd5 { Weiß greift e4 ein zweites Mal an. }
+11... Nge7 { Du entwickelst und tauschst bald. [%cal Gg8e7] [%hint Entwickle den Königsspringer.] }
+*

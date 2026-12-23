@@ -1,4 +1,22 @@
 [Event "Wayward Queen Attack: 2.Dh5 Sc6 3.Lc4 g6 mit ...Sa5"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du besetzt die Mitte und gibst deinen Figuren Luft. [%cal Ge5d4,Ge5f4] [%hint Antworte klassisch auf den Königsbauern.] } 2. Qh5 { Weiß stellt die Dame nach h5 und greift den Bauern e5 an. Droht: Dxe5+. } 2... Nc6 { Zuerst den Bauern e5 decken. [%cal Gc6e5] [%hint Schütze deinen Zentrumsbauern mit einer Figur.] } 3. Bc4 { Weiß entwickelt den Läufer nach c4. Droht: Dxf7#. } 3... g6 { Das stoppt das Matt auf f7 und jagt die Dame. [%cal Gg6h5] [%hint Sperr den Weg nach f7 mit Angriff.] } 4. Qf3 { Weiß stellt die Dame nach f3. Droht: Dxf7#. } 4... Nf6 { Der Springer sperrt die f-Linie und greift e4 an. [%cal Gf6e4] [%hint Stell eine Figur vor die weiße Dame.] } 5. c3 { Weiß zieht den Bauern nach c3 und kontrolliert d4. } 5... Bg7 { Der Läufer deckt den Springer und räumt für die Rochade. [%cal Gg7f6] [%hint Fianchettiere nach dem Bauernzug.] } ( 5... Bc5 $2 { Dort wird der Läufer zum Ziel, und du verlierst den Vorteil. } ) 6. d3 { Weiß zieht den Bauern nach d3 und kontrolliert e4. } 6... O-O { Jetzt ist f7 sicher und dein König auch. [%cal Gf8f7] [%hint Bring den König aus der Mitte.] } 7. Bg5 { Weiß entwickelt den Läufer nach g5. } 7... d6 { Du stützt e5 und öffnest den Lc8. [%cal Gd6e5] [%hint Gib dem vorderen Bauern Halt.] } ( 7... h6 { Auch gut: Du fragst den Läufer sofort. } ) 8. h3 { Weiß zieht den Bauern nach h3. } 8... Na5 { Der Springer will den gefährlichen Lc4 abtauschen. [%cal Ga5c4] [%hint Greif den besten weißen Läufer an.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { Du besetzt die Mitte und gibst deinen Figuren Luft. [%cal Ge5d4,Ge5f4] [%hint Antworte klassisch auf den Königsbauern.] }
+2. Qh5 { Die Dame greift e5 an und schaut auf f7. Droht: Dxe5+. [%cal Rh5e5] }
+2... Nc6 { Zuerst den Bauern e5 decken. [%cal Gc6e5] [%hint Schütze deinen Zentrumsbauern mit einer Figur.] }
+3. Bc4 { Jetzt droht Matt: Dame und Läufer zielen auf f7. Droht: Dxf7#. [%cal Rh5f7] }
+3... g6 { Das stoppt das Matt auf f7 und jagt die Dame. [%cal Gg6h5] [%hint Sperr den Weg nach f7 mit Angriff.] }
+4. Qf3 { Weiß droht noch einmal Matt auf f7. Droht: Dxf7#. [%cal Rf3f7] }
+4... Nf6 { Der Springer sperrt die f-Linie und greift e4 an. [%cal Gf6e4] [%hint Stell eine Figur vor die weiße Dame.] }
+5. c3 { Weiß nimmt deinem Springer d4. }
+5... Bg7 { Der Läufer deckt den Springer und räumt für die Rochade. [%cal Gg7f6] [%hint Fianchettiere nach dem Bauernzug.] }
+( 5... Bc5? { Dort wird der Läufer zum Ziel, und du verlierst den Vorteil. } )
+6. d3 { Weiß stützt e4 und öffnet dem Lc1 den Weg. }
+6... O-O { Jetzt ist f7 sicher und dein König auch. [%cal Gf8f7] [%hint Bring den König aus der Mitte.] }
+7. Bg5 { Weiß fesselt den Sf6. Mit d6 und h6 löst du das ruhig. }
+7... d6 { Du stützt e5 und öffnest den Lc8. [%cal Gd6e5] [%hint Gib dem vorderen Bauern Halt.] }
+( 7... h6 { Auch gut: Du fragst den Läufer sofort. } )
+8. h3 { Weiß verhindert Lg4 gegen die Dame. Dein Springer jagt jetzt den Lc4. }
+8... Na5 { Der Springer will den gefährlichen Lc4 abtauschen. [%cal Ga5c4] [%hint Greif den besten weißen Läufer an.] }
+*

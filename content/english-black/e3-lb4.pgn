@@ -1,4 +1,21 @@
 [Event "English Opening: 2.e3: Läufer nach b4 und ...Sa6"]
 [Result "*"]
 
-1. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. } 1... e5 { Du greifst sofort nach dem Feld d4. [%cal Ge5d4] [%hint Antworte mit dem Königsbauern im Zentrum.] } 2. e3 { Weiß will mit d4 die Mitte nehmen. [%cal Rd2d4] } 2... Nf6 { Der Springer kommt heraus, ...d5 liegt in der Luft. [%csl Yd5] [%hint Entwickle den Königsspringer früh.] } 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... Bb4 { Du setzt den Sc3 unter Druck. [%cal Gb4c3] [%hint Greif den Damenspringer mit dem Läufer an.] } ( 3... d5 ) 4. Nge2 { Weiß entwickelt den Springer nach e2. } 4... O-O { Erst den König sichern, dann die Mitte öffnen. [%cal Gf8e8] [%hint Bring den König vor dem Kampf weg.] } 5. a3 { Weiß zieht den Bauern nach a3 und greift den Läufer b4 an. Droht: axb4. } 5... Be7 { Der Läufer zieht sich zurück und bleibt sicher. [%cal Ge7a3] [%hint Der Läufer wird angegriffen, zieh zurück.] } 6. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und greift den Bauern e5 an. Droht: dxe5. } 6... exd4 { Du öffnest die Stellung und greifst c3 an. [%cal Gd4c3] [%hint Tausch im Zentrum, bevor Weiß schiebt.] } 7. Qxd4 { Weiß schlägt den Bauern auf d4 und gewinnt Material. } 7... Na6 { Der Springer will über c5 nach b3. [%cal Ga6c5] [%hint Bring den Damenspringer an den Rand.] } 8. Ng3 { Weiß zieht den Springer nach g3. } 8... Nc5 { ...Sb3 droht Dame und Turm gleichzeitig. [%cal Gc5b3] [%hint Jage die Dame und dahinter den Turm.] } *
+1. c4 { Weiß kontrolliert d5 von der Seite, statt selbst die Mitte zu besetzen. }
+1... e5 { Du greifst sofort nach dem Feld d4. [%cal Ge5d4] [%hint Antworte mit dem Königsbauern im Zentrum.] }
+2. e3 { Weiß will mit d4 die Mitte nehmen. [%cal Rd2d4] }
+2... Nf6 { Der Springer kommt heraus, ...d5 liegt in der Luft. [%csl Yd5] [%hint Entwickle den Königsspringer früh.] }
+3. Nc3 { Weiß kontrolliert d5 und e4. }
+3... Bb4 { Du setzt den Sc3 unter Druck. [%cal Gb4c3] [%hint Greif den Damenspringer mit dem Läufer an.] }
+( 3... d5 )
+4. Nge2 { Weiß deckt den Sc3, damit kein Doppelbauer entsteht. }
+4... O-O { Erst den König sichern, dann die Mitte öffnen. [%cal Gf8e8] [%hint Bring den König vor dem Kampf weg.] }
+5. a3 { Weiß fragt den Läufer. Droht: axb4. [%cal Ra3b4] }
+5... Be7 { Der Läufer zieht sich zurück und bleibt sicher. [%cal Ge7a3] [%hint Der Läufer wird angegriffen, zieh zurück.] }
+6. d4 { Weiß greift e5 an. Droht: dxe5. [%cal Rd4e5] }
+6... exd4 { Du öffnest die Stellung und greifst c3 an. [%cal Gd4c3] [%hint Tausch im Zentrum, bevor Weiß schiebt.] }
+7. Qxd4 { Weiß nimmt mit der Dame zurück. Dein Springer kommt mit Tempo nach c5. }
+7... Na6 { Der Springer will über c5 nach b3. [%cal Ga6c5] [%hint Bring den Damenspringer an den Rand.] }
+8. Ng3 { Weiß macht dem Lf1 den Weg frei und schaut nach f5. }
+8... Nc5 { ...Sb3 droht Dame und Turm gleichzeitig. [%cal Gc5b3] [%hint Jage die Dame und dahinter den Turm.] }
+*

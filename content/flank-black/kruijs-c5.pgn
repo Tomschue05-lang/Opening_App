@@ -1,4 +1,20 @@
 [Event "Flank Openings: 1.e3 d5: Aufbau mit ...c5 und ...Ld6"]
 [Result "*"]
 
-1. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. } 1... d5 { Du besetzt das Zentrum und befreist den Lc8. [%cal Gc8g4] [%hint Nimm dir sofort deinen Platz im Zentrum.] } 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 2... Nf6 { Der Springer kommt früh heraus und überwacht e4. [%csl Ye4] [%hint Entwickle den Königsspringer.] } 3. Nf3 { Weiß entwickelt den Springer nach f3. } 3... e6 { Du sicherst d5 und öffnest den Lf8. [%cal Ge6d5] [%hint Stütze die Mitte und befreie den Läufer.] } 4. Bd3 { Weiß entwickelt den Läufer nach d3. } 4... c5 { Der c-Bauer rüttelt am weißen Zentrum. [%cal Gc5d4] [%hint Greif den Bauern auf d4 von der Seite an.] } ( 4... Bd6 ) 5. c3 { Weiß zieht den Bauern nach c3 und kontrolliert d4. } 5... Nc6 { Noch mehr Druck gegen d4. [%cal Gc6d4] [%hint Bring eine Figur gegen d4.] } ( 5... c4 ) 6. Nbd2 { Weiß entwickelt den Springer nach d2. } 6... Bd6 { Der Läufer schaut auf h2 und deckt c5. [%cal Gd6h2,Gd6c5] [%hint Stell den Läufer auf die lange Schräge.] } 7. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 7... O-O { Dein König ist sicher, später kommt ...e5. [%cal Ge6e5] [%hint Bring zuerst den König in Sicherheit.] } *
+1. e3 { Weiß lässt dir die ganze Mitte. Nimm sie dir! }
+1... d5 { Du besetzt das Zentrum und befreist den Lc8. [%cal Gc8g4] [%hint Nimm dir sofort deinen Platz im Zentrum.] }
+2. d4 { Weiß stützt sich auf d4, wie im Colle-Aufbau. }
+2... Nf6 { Der Springer kommt früh heraus und überwacht e4. [%csl Ye4] [%hint Entwickle den Königsspringer.] }
+3. Nf3 { Weiß entwickelt und kontrolliert e5. }
+3... e6 { Du sicherst d5 und öffnest den Lf8. [%cal Ge6d5] [%hint Stütze die Mitte und befreie den Läufer.] }
+4. Bd3 { Weiß zielt auf h7 und bereitet e4 vor. }
+4... c5 { Der c-Bauer rüttelt am weißen Zentrum. [%cal Gc5d4] [%hint Greif den Bauern auf d4 von der Seite an.] }
+( 4... Bd6 )
+5. c3 { Weiß festigt d4 und plant e4. }
+5... Nc6 { Noch mehr Druck gegen d4. [%cal Gc6d4] [%hint Bring eine Figur gegen d4.] }
+( 5... c4 )
+6. Nbd2 { Weiß stützt e4. Dieser Vorstoß ist der ganze Plan. [%cal Re3e4] }
+6... Bd6 { Der Läufer schaut auf h2 und deckt c5. [%cal Gd6h2,Gd6c5] [%hint Stell den Läufer auf die lange Schräge.] }
+7. O-O { Weiß ist sicher. Dein Gegenmittel gegen e4 ist sofortiges e5. }
+7... O-O { Dein König ist sicher, später kommt ...e5. [%cal Ge6e5] [%hint Bring zuerst den König in Sicherheit.] }
+*

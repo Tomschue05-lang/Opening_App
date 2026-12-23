@@ -1,4 +1,19 @@
 [Event "Dutch Defense: Hauptlinie 3.Lxf6 exf6 4.e3 d5"]
 [Result "*"]
 
-1. d4 { Du nimmst das Zentrum und befreist den Lc1. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] } 1... f5 { Schwarz zieht den Bauern nach f5 und kontrolliert e4. } 2. Bg5 { Der Läufer drückt sofort auf den Bauern e7. [%cal Gg5e7] [%hint Schick den Damenläufer weit nach vorn.] } 2... Nf6 { Schwarz entwickelt den Springer nach f6. } 3. Bxf6 { Du tauschst den Springer und lockerst die schwarzen Bauern. [%csl Yf6] [%hint Tausch die Figur vor deinem Läufer.] } 3... exf6 { Schwarz schlägt den Läufer auf f6 und gewinnt Material. } 4. e3 { Sicherer Halt für d4, der Lf1 bekommt Luft. [%cal Ge3d4] [%hint Stütze ruhig deinen Zentrumsbauern.] } 4... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und kontrolliert e4. } 5. Bd3 { Der Läufer nimmt den Bauern f5 ins Visier. [%cal Gd3f5] [%hint Richte deinen Läufer auf den Doppelbauern.] } 5... Nc6 { Schwarz entwickelt den Springer nach c6. } 6. Qf3 { Die Dame drückt zugleich auf d5 und f5. [%cal Gf3d5,Gf3f5] [%hint Greif zwei schwache Bauern auf einmal an.] } 6... g6 { Schwarz öffnet mit g6 das Feld für den Läufer (Fianchetto). } 7. a3 { Kein schwarzer Springer oder Läufer darf nach b4. [%csl Yb4] [%hint Sperr das Feld vor Springer und Läufer.] } 7... Be6 { Schwarz entwickelt den Läufer nach e6. } 8. Ne2 { Der Springer stützt d4 und will nach f4. [%cal Ge2f4] [%hint Entwickle den Königsspringer hinter die Dame.] } *
+1. d4 { Du nimmst das Zentrum und befreist den Lc1. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... f5 { Schwarz kontrolliert e4, schwächt aber die Diagonale e8-h5. }
+2. Bg5 { Der Läufer drückt sofort auf den Bauern e7. [%cal Gg5e7] [%hint Schick den Damenläufer weit nach vorn.] }
+2... Nf6 { Schwarz deckt h5 und erlaubt den Doppelbauern. }
+3. Bxf6 { Du tauschst den Springer und lockerst die schwarzen Bauern. [%csl Yf6] [%hint Tausch die Figur vor deinem Läufer.] }
+3... exf6 { Schwarz nimmt zurück. Dem Bauern d5 fehlt später der e-Bauer als Stütze. }
+4. e3 { Sicherer Halt für d4, der Lf1 bekommt Luft. [%cal Ge3d4] [%hint Stütze ruhig deinen Zentrumsbauern.] }
+4... d5 { Schwarz verhindert e4 und c4 mit Tempo. }
+5. Bd3 { Der Läufer nimmt den Bauern f5 ins Visier. [%cal Gd3f5] [%hint Richte deinen Läufer auf den Doppelbauern.] }
+5... Nc6 { Schwarz greift d4 an. Droht: Sb4 gegen deinen Ld3. [%cal Rc6b4] }
+6. Qf3 { Die Dame drückt zugleich auf d5 und f5. [%cal Gf3d5,Gf3f5] [%hint Greif zwei schwache Bauern auf einmal an.] }
+6... g6 { Schwarz deckt f5 noch einmal. }
+7. a3 { Kein schwarzer Springer oder Läufer darf nach b4. [%csl Yb4] [%hint Sperr das Feld vor Springer und Läufer.] }
+7... Be6 { Schwarz deckt d5. Der Läufer steht passiv. }
+8. Ne2 { Der Springer stützt d4 und will nach f4. [%cal Ge2f4] [%hint Entwickle den Königsspringer hinter die Dame.] }
+*

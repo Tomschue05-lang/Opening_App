@@ -1,4 +1,25 @@
 [Event "Four Knights Game: 6.Ld3 dxe4 und kurze Rochade"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du greifst ins Zentrum und befreist den Lf8. [%cal Ge5d4] [%hint Halte in der Mitte mit dem Königsbauern dagegen.] } 2. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. } 2... Nc6 { Der Springer deckt deinen angegriffenen Bauern. [%cal Gc6e5] [%hint Schütze den Bauern mit einer Figur.] } 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... Nf6 { Jetzt steht auch der weiße e-Bauer unter Druck. [%cal Gf6e4] [%hint Bring den zweiten Springer mit Angriff.] } ( 3... Bc5 ) 4. Bc4 { Weiß entwickelt den Läufer nach c4. Droht: Sg5. } 4... Nxe4 { Nach Sxe4 holst du dir mit ...d5 alles zurück. [%cal Gd7d5] [%hint Schlag zu, eine Bauerngabel folgt.] } ( 4... Bc5 ) 5. Nxe4 { Weiß schlägt den Springer auf e4 und gewinnt Material. Droht: Sg3. } 5... d5 { Die Bauerngabel trifft Läufer und Springer. [%cal Gd5c4,Gd5e4] [%hint Hol dir die Figur mit einer Gabel.] } 6. Bd3 { Weiß deckt den Se4, statt auf d5 zu schlagen. [%cal Rd3e4] } 6... dxe4 { Du gewinnst eine Figur zurück und gabelst Läufer und Springer. [%cal Ge4d3,Ge4f3] [%hint Nimm den Springer, der noch hängt.] } 7. Bxe4 { Weiß schlägt den Bauern auf e4 und gewinnt Material. Droht: 0-0. } 7... Bd6 { Der Läufer deckt e5 und macht die Rochade frei. [%cal Gd6e5] [%hint Entwickle und schütze den Königsbauern.] } ( 7... f5 $2 { Erst Lxc6+, dann fällt dein Bauer auf e5. } ) 8. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 8... O-O { Bring den König in Sicherheit, dein Turm kommt ins Spiel. [%cal Gf8e8] [%hint Sichere zuerst deinen König.] } 9. d3 { Weiß zieht den Bauern nach d3 und kontrolliert e4. } 9... Bg4 { Der Läufer kommt mit Fesselung des Sf3 heraus. [%cal Gg4f3] [%hint Bring den letzten Läufer mit Druck.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { Du greifst ins Zentrum und befreist den Lf8. [%cal Ge5d4] [%hint Halte in der Mitte mit dem Königsbauern dagegen.] }
+2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
+2... Nc6 { Der Springer deckt deinen angegriffenen Bauern. [%cal Gc6e5] [%hint Schütze den Bauern mit einer Figur.] }
+3. Nc3 { Weiß entwickelt und deckt e4. }
+3... Nf6 { Jetzt steht auch der weiße e-Bauer unter Druck. [%cal Gf6e4] [%hint Bring den zweiten Springer mit Angriff.] }
+( 3... Bc5 )
+4. Bc4 { Weiß schaut nach f7. Droht: Sg5. Du hast den Gabeltrick parat. [%cal Rf3g5] }
+4... Nxe4 { Nach Sxe4 holst du dir mit ...d5 alles zurück. [%cal Gd7d5] [%hint Schlag zu, eine Bauerngabel folgt.] }
+( 4... Bc5 )
+5. Nxe4 { Weiß nimmt, und du holst die Figur mit d5 zurück. }
+5... d5 { Die Bauerngabel trifft Läufer und Springer. [%cal Gd5c4,Gd5e4] [%hint Hol dir die Figur mit einer Gabel.] }
+6. Bd3 { Weiß deckt den Se4, statt auf d5 zu schlagen. [%cal Rd3e4] }
+6... dxe4 { Du gewinnst eine Figur zurück und gabelst Läufer und Springer. [%cal Ge4d3,Ge4f3] [%hint Nimm den Springer, der noch hängt.] }
+7. Bxe4 { Weiß nimmt zurück und schaut auf den Sc6. Droht: Lxc6+. [%cal Re4c6] }
+7... Bd6 { Der Läufer deckt e5 und macht die Rochade frei. [%cal Gd6e5] [%hint Entwickle und schütze den Königsbauern.] }
+( 7... f5? { Erst Lxc6+, dann fällt dein Bauer auf e5. } )
+8. O-O { Weiß ist sicher. }
+8... O-O { Bring den König in Sicherheit, dein Turm kommt ins Spiel. [%cal Gf8e8] [%hint Sichere zuerst deinen König.] }
+9. d3 { Weiß stützt den Läufer und öffnet dem Lc1 den Weg. }
+9... Bg4 { Der Läufer kommt mit Fesselung des Sf3 heraus. [%cal Gg4f3] [%hint Bring den letzten Läufer mit Druck.] }
+*

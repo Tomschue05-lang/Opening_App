@@ -1,4 +1,18 @@
 [Event "English Opening: 2...Lc5: 4.d4 und Damenschach 6.Da4+"]
 [Result "*"]
 
-1. c4 { Die Englische Eröffnung: c4 kontrolliert d5. [%hint Kontrolliere d5 mit dem Flügelbauern.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nc3 { Weiß entwickelt den Springer nach c3. [%hint Entwickle den Damenspringer, er kontrolliert d5 und e4.] } 2... Bc5 { Der Läufer zielt auf dein empfindliches f2. [%cal Rc5f2] } 3. e3 { Der Bauer sperrt die Diagonale zu f2 und bereitet d4 vor. [%cal Ge3d4] [%hint Wehr den Läufer mit einem Bauern ab.] } ( 3. e4 $2 { So wird d4 schwach, und der Lc5 schaut auf f2. } ) 3... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. } 4. d4 { Du greifst Läufer und e5 zugleich an. [%cal Gd4c5,Gd4e5] [%hint Schlag im Zentrum zu, mit Tempo.] } 4... exd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. Droht: dxc3. } 5. exd4 { Der Lc5 hängt, und dein Lc1 kommt frei. [%cal Gd4c5] [%hint Nimm so, dass der Läufer angegriffen bleibt.] } 5... Bb4 { Schwarz zieht den Läufer nach b4 und fesselt den Springer c3. Droht: De7+. } 6. Qa4+ { Schach, und gleichzeitig greifst du den Lb4 an. [%cal Ga4b4] [%hint Such ein Schach mit Doppelwirkung.] } 6... Nc6 { Schwarz entwickelt den Springer nach c6 und greift den Bauern d4 an. Droht: Ld7. } 7. d5 { Der gefesselte Sc6 wird angegriffen und kann nicht fliehen. [%cal Gd5c6,Ga4c6] [%hint Greif die gefesselte Figur an.] } *
+1. c4 { Die Englische Eröffnung: c4 kontrolliert d5. [%hint Kontrolliere d5 mit dem Flügelbauern.] }
+1... e5 { Schwarz nimmt die Mitte. Es ist ein Sizilianer mit vertauschten Farben und einem Zug mehr für dich. }
+2. Nc3 { Du kontrollierst d5 und e4. [%cal Gc3d5] [%hint Entwickle den Damenspringer, er kontrolliert d5 und e4.] }
+2... Bc5 { Der Läufer zielt auf dein empfindliches f2. [%cal Rc5f2] }
+3. e3 { Der Bauer sperrt die Diagonale zu f2 und bereitet d4 vor. [%cal Ge3d4] [%hint Wehr den Läufer mit einem Bauern ab.] }
+( 3. e4? { So wird d4 schwach, und der Lc5 schaut auf f2. } )
+3... d6 { Schwarz stützt den Lc5. }
+4. d4 { Du greifst Läufer und e5 zugleich an. [%cal Gd4c5,Gd4e5] [%hint Schlag im Zentrum zu, mit Tempo.] }
+4... exd4 { Schwarz tauscht, statt den Läufer zu retten. Droht: dxc3. [%cal Rd4c3] }
+5. exd4 { Der Lc5 hängt, und dein Lc1 kommt frei. [%cal Gd4c5] [%hint Nimm so, dass der Läufer angegriffen bleibt.] }
+5... Bb4 { Schwarz fesselt den Sc3, übersieht aber dein Schach auf a4. }
+6. Qa4+ { Schach, und gleichzeitig greifst du den Lb4 an. [%cal Ga4b4] [%hint Such ein Schach mit Doppelwirkung.] }
+6... Nc6 { Schwarz deckt den Lb4 und blockt. Mit d5 fesselst und gewinnst du eine Figur. }
+7. d5 { Der gefesselte Sc6 wird angegriffen und kann nicht fliehen. [%cal Gd5c6,Ga4c6] [%hint Greif die gefesselte Figur an.] }
+*

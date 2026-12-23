@@ -1,4 +1,22 @@
 [Event "Französisch: Klassisch 4.e5 5.Sce2"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] } 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 2... d5 { Der Angriff auf e4: Weiß muss sich entscheiden. [%cal Gd5e4] [%hint Greif e4 mit dem Damenbauern an.] } 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... Nf6 { Schwarz entwickelt den Springer nach f6. Droht: Sxe4. [%hint Greif e4 mit dem Springer an.] } 4. e5 { Weiß stellt einen Bauern ins Zentrum nach e5 und greift den Springer f6 an. Droht: exf6. } 4... Nfd7 { Schwarz zieht den Springer nach d7. Droht: c5. [%hint Weiche mit dem Springer Richtung Damenflügel aus.] } 5. Nce2 { Weiß zieht den Springer nach e2. } 5... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. Droht: cxd4. [%hint Greif d4 an.] } 6. c3 { Weiß zieht den Bauern nach c3 und kontrolliert d4. } 6... Nc6 { Schwarz entwickelt den Springer nach c6. [%hint Noch eine Figur gegen d4.] } 7. f4 { Weiß zieht den Bauern nach f4 und kontrolliert e5. } 7... Qb6 { Die Dame drückt auf d4 und b2. [%cal Gb6d4] [%hint Die Dame gegen d4.] } 8. Nf3 { Weiß entwickelt den Springer nach f3. } 8... f6 { Jetzt auch die Spitze e5 angreifen. [%cal Gf6e5] [%hint Greif auch e5 mit einem Bauern an.] } 9. a3 { Weiß zieht den Bauern nach a3. } 9... Be7 { Entwickeln, dann ...0-0 und die f-Linie öffnen. [%cal Ge8g8] [%hint Entwickle den Königsläufer.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] }
+2. d4 { Weiß nimmt die Mitte. }
+2... d5 { Der Angriff auf e4: Weiß muss sich entscheiden. [%cal Gd5e4] [%hint Greif e4 mit dem Damenbauern an.] }
+3. Nc3 { Weiß deckt e4. }
+3... Nf6 { Schwarz entwickelt den Springer nach f6. Droht: Sxe4. [%hint Greif e4 mit dem Springer an.] }
+4. e5 { Weiß jagt den Springer und schließt die Mitte. Droht: exf6. [%cal Re5f6] }
+4... Nfd7 { Schwarz zieht den Springer nach d7. Droht: c5. [%hint Weiche mit dem Springer Richtung Damenflügel aus.] }
+5. Nce2 { Der Springer macht Platz für c3 und stützt d4. }
+5... c5 { Du greifst die Basis d4 an. [%cal Gc5d4] [%hint Greif d4 an.] }
+6. c3 { Weiß festigt d4. }
+6... Nc6 { Zweiter Angreifer auf d4. [%cal Gc6d4] [%hint Noch eine Figur gegen d4.] }
+7. f4 { Weiß stützt e5 und plant f5. }
+7... Qb6 { Die Dame drückt auf d4 und b2. [%cal Gb6d4] [%hint Die Dame gegen d4.] }
+8. Nf3 { Weiß deckt d4 und e5. }
+8... f6 { Jetzt auch die Spitze e5 angreifen. [%cal Gf6e5] [%hint Greif auch e5 mit einem Bauern an.] }
+9. a3 { Weiß bereitet b4 vor, um deinen Druck auf d4 zu lösen. }
+9... Be7 { Entwickeln, dann ...0-0 und die f-Linie öffnen. [%cal Ge8g8] [%hint Entwickle den Königsläufer.] }
+*

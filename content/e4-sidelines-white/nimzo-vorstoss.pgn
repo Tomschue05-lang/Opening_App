@@ -1,4 +1,21 @@
 [Event "Owen, Nimzowitsch and St. George: 2...d5 3.e5 Lf5 mit Läufertausch"]
 [Result "*"]
 
-1. e4 { Der e-Bauer öffnet Lf1 und Dame. [%cal Ge4d5,Ge4f5] [%hint Starte mit dem Königsbauern.] } 1... Nc6 { Schwarz will deine Bauern vorlocken und dann angreifen. [%cal Rc6d4] } 2. d4 { Schwarz wartet ab, also besetzt du die Mitte breit. [%cal Gd4e5] [%hint Nimm das Angebot an und besetze mehr.] } 2... d5 { Schwarz greift e4 an und macht den Lc8 frei. [%cal Rd5e4] } 3. e5 { Du nimmst Raum und dem Schwarzen das Feld f6. [%csl Yf6,Yd6] [%hint Schieb den Bauern vor, statt zu tauschen.] } 3... Bf5 { Schwarz entwickelt den Läufer nach f5. } 4. c3 { So bekommt d4 festen Halt durch einen Bauern. [%cal Gc3d4] [%hint Stütze die Basis deiner Bauernkette.] } ( 4. Nf3 { Auch gut: Du entwickelst und hältst c3 noch zurück. } ) 4... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. } 5. Bd3 { Du tauschst den aktiven schwarzen Läufer ab. [%cal Gd3f5] [%hint Fordere den starken Läufer zum Tausch.] } ( 5. Nf3 { Auch gut: Du entwickelst und lässt den Läufer stehen. } ) 5... Bxd3 { Schwarz schlägt den Läufer auf d3 und tauscht ab. Droht: Lf5. } 6. Qxd3 { Die Dame steht aktiv und deckt d4. [%cal Gd3d4,Gd3h7] [%hint Schlag mit der Figur, die aktiver wird.] } 6... Nge7 { Schwarz entwickelt den Springer nach e7. } 7. Ne2 { Der Springer deckt d4 und kann nach f4. [%cal Ge2f4,Ge2d4] [%hint Entwickle so, dass deine Bauern frei bleiben.] } 7... a5 { Schwarz zieht den Bauern nach a5. } 8. Nd2 { Der zweite Springer strebt nach f3. [%cal Gd2f3] [%hint Bring auch den Damenspringer heraus.] } *
+1. e4 { Der e-Bauer öffnet Lf1 und Dame. [%cal Ge4d5,Ge4f5] [%hint Starte mit dem Königsbauern.] }
+1... Nc6 { Schwarz will deine Bauern vorlocken und dann angreifen. [%cal Rc6d4] }
+2. d4 { Schwarz wartet ab, also besetzt du die Mitte breit. [%cal Gd4e5] [%hint Nimm das Angebot an und besetze mehr.] }
+2... d5 { Schwarz greift e4 an und macht den Lc8 frei. [%cal Rd5e4] }
+3. e5 { Du nimmst Raum und dem Schwarzen das Feld f6. [%csl Yf6,Yd6] [%hint Schieb den Bauern vor, statt zu tauschen.] }
+3... Bf5 { Schwarz bringt den Läufer vor e6 heraus. }
+4. c3 { So bekommt d4 festen Halt durch einen Bauern. [%cal Gc3d4] [%hint Stütze die Basis deiner Bauernkette.] }
+( 4. Nf3 { Auch gut: Du entwickelst und hältst c3 noch zurück. } )
+4... e6 { Schwarz stützt d5. Der Sc6 steht aber dem c-Bauern im Weg. }
+5. Bd3 { Du tauschst den aktiven schwarzen Läufer ab. [%cal Gd3f5] [%hint Fordere den starken Läufer zum Tausch.] }
+( 5. Nf3 { Auch gut: Du entwickelst und lässt den Läufer stehen. } )
+5... Bxd3 { Schwarz tauscht den Läufer, damit du nicht am Königsflügel angreifst. }
+6. Qxd3 { Die Dame steht aktiv und deckt d4. [%cal Gd3d4,Gd3h7] [%hint Schlag mit der Figur, die aktiver wird.] }
+6... Nge7 { Schwarz entwickelt und schaut nach f5. }
+7. Ne2 { Der Springer deckt d4 und kann nach f4. [%cal Ge2f4,Ge2d4] [%hint Entwickle so, dass deine Bauern frei bleiben.] }
+7... a5 { Schwarz nimmt Raum. Ohne c5 bleibt die schwarze Stellung aber eng. }
+8. Nd2 { Der zweite Springer strebt nach f3. [%cal Gd2f3] [%hint Bring auch den Damenspringer heraus.] }
+*

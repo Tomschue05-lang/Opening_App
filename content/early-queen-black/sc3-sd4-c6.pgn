@@ -1,4 +1,22 @@
 [Event "Wayward Queen Attack: 5.Sc3 Sd4 6.Dd1 Lg7 mit ...d5"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du besetzt die Mitte und gibst deinen Figuren Luft. [%cal Ge5d4,Ge5f4] [%hint Antworte klassisch auf den Königsbauern.] } 2. Qh5 { Weiß stellt die Dame nach h5 und greift den Bauern e5 an. Droht: Dxe5+. } 2... Nc6 { Zuerst den Bauern e5 decken. [%cal Gc6e5] [%hint Schütze deinen Zentrumsbauern mit einer Figur.] } 3. Bc4 { Weiß entwickelt den Läufer nach c4. Droht: Dxf7#. } 3... g6 { Das stoppt das Matt auf f7 und jagt die Dame. [%cal Gg6h5] [%hint Sperr den Weg nach f7 mit Angriff.] } 4. Qf3 { Weiß stellt die Dame nach f3. Droht: Dxf7#. } 4... Nf6 { Der Springer sperrt die f-Linie und greift e4 an. [%cal Gf6e4] [%hint Stell eine Figur vor die weiße Dame.] } 5. Nc3 { Weiß deckt e4 mit dem Damenspringer. [%cal Rc3e4] } 5... Nd4 { Sprung nach d4: Die Dame muss weichen. [%cal Gd4f3,Gd4c2] [%hint Nutze das Zentralfeld für deinen Springer.] } 6. Qd1 { Weiß stellt die Dame nach d1. Droht: Sf3. } 6... Bg7 { Der Läufer kommt heraus und macht die Rochade frei. [%cal Ge8g8] [%hint Entwickle, während die Dame daheim ist.] } 7. d3 { Weiß zieht den Bauern nach d3 und kontrolliert e4. } 7... c6 { Du bereitest ...d5 oder ...b5 vor. [%cal Gc6d5,Gc6b5] [%hint Bereite den Vorstoß mit einem Bauern vor.] } 8. a4 { Weiß zieht den Bauern nach a4. } 8... d5 { Der Bruch öffnet die Mitte gegen den Lc4. [%cal Gd5c4,Gd5e4] [%hint Jetzt stößt du im Zentrum durch.] } 9. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: dxc6. } 9... Bg4 { Du greifst die Dame an, statt d5 zu nehmen. [%cal Gg4d1] [%hint Stör die Dame mit dem Damenläufer.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { Du besetzt die Mitte und gibst deinen Figuren Luft. [%cal Ge5d4,Ge5f4] [%hint Antworte klassisch auf den Königsbauern.] }
+2. Qh5 { Die Dame greift e5 an und schaut auf f7. Droht: Dxe5+. [%cal Rh5e5] }
+2... Nc6 { Zuerst den Bauern e5 decken. [%cal Gc6e5] [%hint Schütze deinen Zentrumsbauern mit einer Figur.] }
+3. Bc4 { Jetzt droht Matt: Dame und Läufer zielen auf f7. Droht: Dxf7#. [%cal Rh5f7] }
+3... g6 { Das stoppt das Matt auf f7 und jagt die Dame. [%cal Gg6h5] [%hint Sperr den Weg nach f7 mit Angriff.] }
+4. Qf3 { Weiß droht noch einmal Matt auf f7. Droht: Dxf7#. [%cal Rf3f7] }
+4... Nf6 { Der Springer sperrt die f-Linie und greift e4 an. [%cal Gf6e4] [%hint Stell eine Figur vor die weiße Dame.] }
+5. Nc3 { Weiß deckt e4 mit dem Damenspringer. [%cal Rc3e4] }
+5... Nd4 { Sprung nach d4: Die Dame muss weichen. [%cal Gd4f3,Gd4c2] [%hint Nutze das Zentralfeld für deinen Springer.] }
+6. Qd1 { Die Dame geht nach Hause, denn c2 und die Dame waren angegriffen. }
+6... Bg7 { Der Läufer kommt heraus und macht die Rochade frei. [%cal Ge8g8] [%hint Entwickle, während die Dame daheim ist.] }
+7. d3 { Weiß stützt e4. }
+7... c6 { Du bereitest ...d5 oder ...b5 vor. [%cal Gc6d5,Gc6b5] [%hint Bereite den Vorstoß mit einem Bauern vor.] }
+8. a4 { Weiß verhindert dein b5. }
+8... d5 { Der Bruch öffnet die Mitte gegen den Lc4. [%cal Gd5c4,Gd5e4] [%hint Jetzt stößt du im Zentrum durch.] }
+9. exd5 { Weiß tauscht. Nimm nicht sofort zurück: Lg4 greift zuerst die Dame an. }
+9... Bg4 { Du greifst die Dame an, statt d5 zu nehmen. [%cal Gg4d1] [%hint Stör die Dame mit dem Damenläufer.] }
+*

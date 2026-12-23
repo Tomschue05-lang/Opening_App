@@ -1,4 +1,24 @@
 [Event "Englund-Gambit: 6.Sc3"]
 [Result "*"]
 
-1. d4 { Weiß besetzt die Mitte. } 1... e5 { Das Englund-Gambit: Schwarz opfert den e-Bauern für schnelles Figurenspiel. [%hint Der Königsbauer zwei Felder, auch wenn er hängt.] } 2. dxe5 { Das Englund-Gambit: Schwarz greift sofort d4 an. } 2... Nc6 { Greift e5 an und entwickelt. [%cal Gc6e5] [%hint Greif den Bauern e5 mit einer Figur an.] } 3. Nf3 { Schwarz greift e5 an. Droht: e4. } 3... Qe7 { Die Dame greift e5 an und bereitet ...Db4+ vor. [%cal Ge7e5,Ge7b4] [%hint Die Dame greift e5 an.] } 4. Bf4 { Schwarz greift e5 an. Droht: Sc3. } 4... Qb4+ { Schwarz greift an. [%hint Gib Schach und greif dabei b2 an.] } 5. Bd2 { Schwarz gibt Schach und zielt auf b2. Droht: Lxb4. } 5... Qxb2 { Weiß blockt, Schwarz holt b2. Droht: Dxa1. [%hint Schlag auf b2.] } 6. Nc3 { Die richtige Antwort: Weiß opfert den Turm für Entwicklung. } 6... Bb4 { Fesselt den Sc3, sonst kommt Tb1 mit Tempo. [%cal Gb4c3] [%hint Fessle den Springer auf c3.] } 7. Rb1 { Weiß greift die Dame an. Droht: Txb2. } 7... Qa3 { Die Dame flieht nach a3. [%hint Zieh die Dame aus dem Angriff, decke b4.] } 8. Nd5 { Weiß blockt, Schwarz holt Material. Droht: Sxb4. } 8... Bxd2+ { Tausch den Läufer, bevor Sxc7+ kommt. [%hint Schlag auf d2 mit Schach.] } 9. Qxd2 { Schwarz tauscht die Damen. Droht: Sxc7+. } 9... Kd8 { Deckt c7. [%cal Gd8c7] [%hint Decke c7 mit dem König.] } 10. e4 { Schwarz zieht den König. Droht: Dg5+. } 10... Nge7 { Tausch den starken Sd5. [%cal Ge7d5] [%hint Bring den Springer gegen d5.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... e5 { Das Englund-Gambit: Schwarz opfert den e-Bauern für schnelles Figurenspiel. [%hint Der Königsbauer zwei Felder, auch wenn er hängt.] }
+2. dxe5 { Weiß nimmt den Bauern. Du bekommst dafür Fallen und schnelle Figuren. }
+2... Nc6 { Greift e5 an und entwickelt. [%cal Gc6e5] [%hint Greif den Bauern e5 mit einer Figur an.] }
+3. Nf3 { Weiß deckt e5. }
+3... Qe7 { Die Dame greift e5 an und bereitet ...Db4+ vor. [%cal Ge7e5,Ge7b4] [%hint Die Dame greift e5 an.] }
+4. Bf4 { Weiß deckt e5 und tappt in die bekannte Falle: Dein Damenschach greift Lf4 und b2 an. }
+4... Qb4+ { Schwarz greift an. [%hint Gib Schach und greif dabei b2 an.] }
+5. Bd2 { Weiß blockt und greift die Dame an. Droht: Lxb4. [%cal Rd2b4] }
+5... Qxb2 { Weiß blockt, Schwarz holt b2. Droht: Dxa1. [%hint Schlag auf b2.] }
+6. Nc3 { Die richtige Antwort: Weiß opfert den Turm für Entwicklung. }
+6... Bb4 { Fesselt den Sc3, sonst kommt Tb1 mit Tempo. [%cal Gb4c3] [%hint Fessle den Springer auf c3.] }
+7. Rb1 { Weiß jagt die Dame. Droht: Txb2. [%cal Rb1b2] }
+7... Qa3 { Die Dame flieht nach a3. [%hint Zieh die Dame aus dem Angriff, decke b4.] }
+8. Nd5 { Weiß greift c7 und den Lb4 an. Droht: Sxc7+. [%cal Rd5c7] }
+8... Bxd2+ { Tausch den Läufer, bevor Sxc7+ kommt. [%hint Schlag auf d2 mit Schach.] }
+9. Qxd2 { Weiß nimmt zurück. Droht: Sxc7+ mit Angriff auf den Turm. [%cal Rd5c7] }
+9... Kd8 { Deckt c7. [%cal Gd8c7] [%hint Decke c7 mit dem König.] }
+10. e4 { Weiß baut die Mitte auf. Du hast den Bauern zurück, aber den unsicheren König. }
+10... Nge7 { Tausch den starken Sd5. [%cal Ge7d5] [%hint Bring den Springer gegen d5.] }
+*

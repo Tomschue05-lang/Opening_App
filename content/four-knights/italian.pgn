@@ -1,4 +1,19 @@
 [Event "Vierspringer: Italienisch 4.Lc4"]
 [Result "*"]
 
-1. e4 { Weiß besetzt die Mitte. [%hint Besetze das Zentrum mit dem Königsbauern.] } 1... e5 { Schwarz spiegelt. } 2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Springer mit Angriff auf e5.] } 2... Nc6 { Weiß entwickelt, Schwarz deckt e5. } 3. Nc3 { Das Vierspringerspiel: ruhig entwickeln, e4 gedeckt. [%hint Entwickle den Damenspringer, er deckt e4.] } 3... Nf6 { Vier Springer: ausgeglichen und solide. } 4. Bc4 { Läufer gegen f7, aber Schwarz hat Nxe4. [%cal Gc4f7] [%hint Der Läufer zielt auf f7.] } 4... Nxe4 { Schwarz holt e4. Droht: Sxc3. } 5. Nxe4 { Schwarz holt zurück. Droht: Sc3. [%hint Hol die Figur zurück.] } 5... d5 { Schwarz greift e4 an. Droht: dxe4. } 6. Bd3 { Läufer zieht sich zurück und gewinnt Material. [%cal Gc4d3] [%hint Der Läufer zieht sich aktiv zurück.] } 6... dxe4 { Schwarz öffnet. Droht: exd3. } 7. Bxe4 { Weiß nimmt zurück. [%hint Hol den Bauern mit dem Läufer zurück.] } 7... Bd6 { Schwarz entwickelt. } 8. O-O { Rochade, später d4. [%cal Gd2d4] [%hint Bring den König in Sicherheit.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit dem Königsbauern.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Springer mit Angriff auf e5.] }
+2... Nc6 { Schwarz deckt e5. }
+3. Nc3 { Das Vierspringerspiel: ruhig entwickeln, e4 gedeckt. [%hint Entwickle den Damenspringer, er deckt e4.] }
+3... Nf6 { Schwarz greift e4 an. Alle vier Springer sind im Spiel. }
+4. Bc4 { Läufer gegen f7, aber Schwarz hat Nxe4. [%cal Gc4f7] [%hint Der Läufer zielt auf f7.] }
+4... Nxe4 { Der bekannte Gabeltrick: Schwarz gewinnt den Springer mit d5 zurück. Droht: Sxc3. [%cal Re4c3] }
+5. Nxe4 { Du nimmst. Die Gabel d5 ist nicht schlimm. [%cal Gc4d3] [%hint Hol die Figur zurück.] }
+5... d5 { Die Gabel: Läufer und Springer hängen. Droht: dxe4. [%cal Rd5e4] }
+6. Bd3 { Läufer zieht sich zurück und gewinnt Material. [%cal Gc4d3] [%hint Der Läufer zieht sich aktiv zurück.] }
+6... dxe4 { Schwarz holt die Figur zurück. Droht: exd3. [%cal Re4d3] }
+7. Bxe4 { Du nimmst zurück. Dein Läufer steht stark und zielt auf c6 und h7. [%cal Ge4c6] [%hint Hol den Bauern mit dem Läufer zurück.] }
+7... Bd6 { Schwarz deckt e5. }
+8. O-O { Rochade, später d4. [%cal Gd2d4] [%hint Bring den König in Sicherheit.] }
+*

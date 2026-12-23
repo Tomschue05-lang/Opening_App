@@ -1,4 +1,19 @@
 [Event "Dutch Defense: 4...Le7 5.c4 und 8.Db3"]
 [Result "*"]
 
-1. d4 { Du nimmst das Zentrum und befreist den Lc1. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] } 1... f5 { Schwarz zieht den Bauern nach f5 und kontrolliert e4. } 2. Bg5 { Der Läufer drückt sofort auf den Bauern e7. [%cal Gg5e7] [%hint Schick den Damenläufer weit nach vorn.] } 2... Nf6 { Schwarz entwickelt den Springer nach f6. } 3. Bxf6 { Du tauschst den Springer und lockerst die schwarzen Bauern. [%csl Yf6] [%hint Tausch die Figur vor deinem Läufer.] } 3... exf6 { Schwarz schlägt den Läufer auf f6 und gewinnt Material. } 4. e3 { Sicherer Halt für d4, der Lf1 bekommt Luft. [%cal Ge3d4] [%hint Stütze ruhig deinen Zentrumsbauern.] } 4... Be7 { Schwarz entwickelt den Läufer, das Zentrum bleibt angreifbar. [%cal Re7f6] } 5. c4 { Du greifst d5 an, solange Schwarz noch nicht rochiert hat. [%cal Gc4d5] [%hint Attackiere das Zentrum mit dem c-Bauern.] } 5... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und kontrolliert e4. } 6. Nc3 { Noch mehr Druck auf den Bauern d5. [%cal Gc3d5] [%hint Entwickle eine Figur gegen d5.] } 6... dxc4 { Schwarz schlägt den Bauern auf c4 und tauscht ab. } 7. Bxc4 { Der Läufer schlägt zurück und hält g8 im Blick. [%cal Gc4g8] [%hint Schlag mit dem Läufer zurück.] } 7... Nd7 { Schwarz entwickelt den Springer nach d7. } 8. Qb3 { Die Dame verstärkt die Diagonale und greift b7 an. [%cal Gb3b7,Gc4g8] [%hint Stell die Dame hinter deinen Läufer.] } *
+1. d4 { Du nimmst das Zentrum und befreist den Lc1. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... f5 { Schwarz kontrolliert e4, schwächt aber die Diagonale e8-h5. }
+2. Bg5 { Der Läufer drückt sofort auf den Bauern e7. [%cal Gg5e7] [%hint Schick den Damenläufer weit nach vorn.] }
+2... Nf6 { Schwarz deckt h5 und erlaubt den Doppelbauern. }
+3. Bxf6 { Du tauschst den Springer und lockerst die schwarzen Bauern. [%csl Yf6] [%hint Tausch die Figur vor deinem Läufer.] }
+3... exf6 { Schwarz nimmt zurück. Dem Bauern d5 fehlt später der e-Bauer als Stütze. }
+4. e3 { Sicherer Halt für d4, der Lf1 bekommt Luft. [%cal Ge3d4] [%hint Stütze ruhig deinen Zentrumsbauern.] }
+4... Be7 { Schwarz entwickelt den Läufer, das Zentrum bleibt angreifbar. [%cal Re7f6] }
+5. c4 { Du greifst d5 an, solange Schwarz noch nicht rochiert hat. [%cal Gc4d5] [%hint Attackiere das Zentrum mit dem c-Bauern.] }
+5... d5 { Schwarz stoppt c5 und d5, doch der Bauer wird schwach. Droht: dxc4. [%cal Rd5c4] }
+6. Nc3 { Noch mehr Druck auf den Bauern d5. [%cal Gc3d5] [%hint Entwickle eine Figur gegen d5.] }
+6... dxc4 { Schwarz gibt die Mitte auf. Dein Läufer kommt mit Tempo nach c4. }
+7. Bxc4 { Der Läufer schlägt zurück und hält g8 im Blick. [%cal Gc4g8] [%hint Schlag mit dem Läufer zurück.] }
+7... Nd7 { Schwarz will mit Sb6 deinen Läufer angreifen. }
+8. Qb3 { Die Dame verstärkt die Diagonale und greift b7 an. [%cal Gb3b7,Gc4g8] [%hint Stell die Dame hinter deinen Läufer.] }
+*

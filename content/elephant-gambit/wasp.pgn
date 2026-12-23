@@ -1,4 +1,22 @@
 [Event "Elephant Gambit: Wasp-Variation 4.Lc4 Dg5"]
 [Result "*"]
 
-1. e4 { Der Königsbauer zwei Felder. } 1... e5 { Spiegelt Weiß: Du kämpfst um die Mitte. [%hint Spiegle den Zug des Gegners.] } 2. Nf3 { Greift e5 an. } 2... d5 { Der Elefant: Du greifst sofort e4 an. [%cal Gd5e4] [%hint Greif das Zentrum sofort mit dem Damenbauern an.] } 3. Nxe5 { Weiß nimmt die Mitte. Droht: d4. } 3... dxe4 { Du schlägst e4 und öffnest die d-Linie. [%hint Nimm den Bauern und öffne die d-Linie.] } 4. Bc4 { Weiß greift f7 an. } 4... Qg5 { Die Dame greift e5 und g2 an. [%cal Gd8g5,Gg5g2] [%hint Die Dame greift e5 und g2 an.] } 5. Bxf7+ { Weiß opfert auf f7. } 5... Kd8 { Der König geht auf d8 und bleibt gedeckt. [%cal Ge8d8] [%hint Der König bleibt gedeckt.] } 6. d4 { Schwarz zieht den König. Droht: Lxg5+. } 6... Qxg2 { Die Dame schlägt den Bauern und greift den Turm an. [%cal Gg5g2] [%hint Die Dame holt den Bauern und greift den Turm an.] } 7. Rf1 { Schwarz holt g2. Droht: Lc4. } 7... Nf6 { Entwickelt und deckt die Dame. [%cal Gg8f6] [%hint Entwickle den Königsspringer.] } 8. Bc4 { Schwarz entwickelt. Droht: Sf7+. } 8... Nc6 { Greift e5 an. [%cal Gb8c6] [%hint Entwickle den Damenspringer.] } 9. Be3 { Schwarz entwickelt. Droht: Sf7+. } 9... Ke8 { Der König kehrt zurück. [%cal Gd8e8] [%hint Der König kehrt zurück.] } *
+1. e4 { Der Königsbauer zwei Felder. }
+1... e5 { Spiegelt Weiß: Du kämpfst um die Mitte. [%hint Spiegle den Zug des Gegners.] }
+2. Nf3 { Greift e5 an. }
+2... d5 { Der Elefant: Du greifst sofort e4 an. [%cal Gd5e4] [%hint Greif das Zentrum sofort mit dem Damenbauern an.] }
+3. Nxe5 { Weiß nimmt die Mitte. Droht: d4. }
+3... dxe4 { Du schlägst e4 und öffnest die d-Linie. [%hint Nimm den Bauern und öffne die d-Linie.] }
+4. Bc4 { Weiß greift f7 an. }
+4... Qg5 { Die Dame greift e5 und g2 an. [%cal Gd8g5,Gg5g2] [%hint Die Dame greift e5 und g2 an.] }
+5. Bxf7+ { Weiß nimmt mit Schach, du verlierst die Rochade. Bald öffnet d4 dem Lc1 den Weg zu deiner Dame. }
+5... Kd8 { Der König geht auf d8 und bleibt gedeckt. [%cal Ge8d8] [%hint Der König bleibt gedeckt.] }
+6. d4 { Weiß öffnet dem Lc1 den Weg. Droht: Lxg5+. [%cal Rc1g5] }
+6... Qxg2 { Die Dame schlägt den Bauern und greift den Turm an. [%cal Gg5g2] [%hint Die Dame holt den Bauern und greift den Turm an.] }
+7. Rf1 { Weiß rettet den Turm vor deiner Dame. }
+7... Nf6 { Entwickelt und deckt die Dame. [%cal Gg8f6] [%hint Entwickle den Königsspringer.] }
+8. Bc4 { Weiß macht f7 frei für den Springer. Droht: Sf7+. [%cal Re5f7] }
+8... Nc6 { Greift e5 an. [%cal Gb8c6] [%hint Entwickle den Damenspringer.] }
+9. Be3 { Weiß deckt d4. Droht: Sf7+ mit Angriff auf den Turm. [%cal Re5f7] }
+9... Ke8 { Der König kehrt zurück. [%cal Gd8e8] [%hint Der König kehrt zurück.] }
+*

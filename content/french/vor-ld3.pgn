@@ -1,4 +1,30 @@
 [Event "Französisch: Vorstoß 6.Ld3 (Milner-Barry)"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] } 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 2... d5 { Der Angriff auf e4: Weiß muss sich entscheiden. [%cal Gd5e4] [%hint Greif e4 mit dem Damenbauern an.] } 3. e5 { Weiß stellt einen Bauern ins Zentrum nach e5. } 3... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. Droht: cxd4. [%hint Greif d4 mit einem Bauern an.] } 4. c3 { Weiß zieht den Bauern nach c3 und kontrolliert d4. } 4... Nc6 { Schwarz entwickelt den Springer nach c6. [%hint Noch eine Figur gegen d4.] } 5. Nf3 { Weiß entwickelt den Springer nach f3. } 5... Qb6 { Schwarz stellt die Dame nach b6. [%hint Die Dame gegen d4 und b2.] } 6. Bd3 { Weiß entwickelt den Läufer nach d3. } 6... cxd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. [%hint Tausch auf d4.] } 7. cxd4 { Weiß schlägt den Bauern auf d4 und tauscht ab. Droht: Sc3. } 7... Bd7 { Erst ...Ld7! Sonst kommt nach ...Sxd4 Sxd4 Dxd4 das Schach Lb5+ mit Damengewinn. [%cal Rd3b5] [%hint Entwickle zuerst den Damenläufer, er deckt b5.] } ( 7... Nxd4 $4 { Falle: 8.Sxd4 Dxd4 9.Lb5+ und die Dame auf d4 geht verloren. } ) 8. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: Sc3. } 8... Nxd4 { Weiß opfert den Bauern d4 (Milner-Barry-Gambit). Nimm ihn. [%hint Nimm den Bauern auf d4.] } 9. Nxd4 { Weiß schlägt den Springer auf d4 und tauscht ab. Droht: Sf3. } 9... Qxd4 { Schwarz schlägt den Springer auf d4 und gewinnt Material. Droht: Dxe5. [%hint Nimm mit der Dame zurück.] } 10. Nc3 { Weiß entwickelt den Springer nach c3. Droht: Sb5. } 10... a6 { Verhindert Sb5, das die Dame und c7 angreift. [%cal Rc3b5] [%hint Halte das Feld b5 unter Kontrolle.] } 11. Qe2 { Weiß stellt die Dame nach e2. } 11... Ne7 { Der Springer kommt nach c6, die Dame bleibt zentral. [%cal Ge7c6] [%hint Entwickle den Königsspringer über e7.] } 12. Kh1 { Weiß zieht den König nach h1. Droht: f4. } 12... Nc6 { Deckt e5 und d4. [%hint Stell den Springer nach c6.] } 13. f4 { Weiß hat Entwicklung für den Bauern. Schwarz entwickelt mit ...Lc5 und ...Sb4. } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] }
+2. d4 { Weiß nimmt die Mitte. }
+2... d5 { Der Angriff auf e4: Weiß muss sich entscheiden. [%cal Gd5e4] [%hint Greif e4 mit dem Damenbauern an.] }
+3. e5 { Weiß stellt einen Bauern ins Zentrum nach e5. }
+3... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. Droht: cxd4. [%hint Greif d4 mit einem Bauern an.] }
+4. c3 { Weiß festigt d4, die Basis der Kette. }
+4... Nc6 { Schwarz entwickelt den Springer nach c6. [%hint Noch eine Figur gegen d4.] }
+5. Nf3 { Weiß deckt d4 noch einmal. }
+5... Qb6 { Schwarz stellt die Dame nach b6. [%hint Die Dame gegen d4 und b2.] }
+6. Bd3 { Weiß zielt auf h7 und lässt d4 scheinbar hängen. }
+6... cxd4 { Du öffnest die c-Linie und nimmst c3 den Bauern. [%cal Gc6d4] [%hint Tausch auf d4.] }
+7. cxd4 { Weiß nimmt zurück. Achtung: Nimmst du sofort auf d4, kommt Lb5+ mit Damengewinn. }
+7... Bd7 { Erst ...Ld7! Sonst kommt nach ...Sxd4 Sxd4 Dxd4 das Schach Lb5+ mit Damengewinn. [%cal Rd3b5] [%hint Entwickle zuerst den Damenläufer, er deckt b5.] }
+( 7... Nxd4?? { Falle: 8.Sxd4 Dxd4 9.Lb5+ und die Dame auf d4 geht verloren. } )
+8. O-O { Weiß ist sicher und opfert d4 bewusst. }
+8... Nxd4 { Weiß opfert den Bauern d4 (Milner-Barry-Gambit). Nimm ihn. [%hint Nimm den Bauern auf d4.] }
+9. Nxd4 { Weiß tauscht die Springer. }
+9... Qxd4 { Du hast einen Bauern gewonnen, musst aber die Entwicklung nachholen. Droht: Dxe5. [%cal Gd4e5] [%hint Nimm mit der Dame zurück.] }
+10. Nc3 { Weiß entwickelt mit Tempo. Droht: Sb5. [%cal Rc3b5] }
+10... a6 { Verhindert Sb5, das die Dame und c7 angreift. [%cal Rc3b5] [%hint Halte das Feld b5 unter Kontrolle.] }
+11. Qe2 { Weiß deckt e5 und bringt die Türme ins Spiel. }
+11... Ne7 { Der Springer kommt nach c6, die Dame bleibt zentral. [%cal Ge7c6] [%hint Entwickle den Königsspringer über e7.] }
+12. Kh1 { Weiß geht aus der Diagonale und plant f4. }
+12... Nc6 { Deckt e5 und d4. [%hint Stell den Springer nach c6.] }
+13. f4 { Weiß hat Entwicklung für den Bauern. Schwarz entwickelt mit ...Lc5 und ...Sb4. }
+*

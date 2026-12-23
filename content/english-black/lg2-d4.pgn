@@ -1,4 +1,20 @@
 [Event "English Opening: 4.Lg2 d4: Raum mit dem d-Bauern"]
 [Result "*"]
 
-1. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. } 1... e5 { Du greifst sofort nach dem Feld d4. [%cal Ge5d4] [%hint Antworte mit dem Königsbauern im Zentrum.] } 2. Nc3 { Weiß entwickelt den Springer nach c3. } 2... Nf6 { Der Springer kommt heraus und bereitet ...d5 vor. [%csl Yd5] [%hint Entwickle den Königsspringer.] } 3. g3 { Weiß öffnet mit g3 das Feld für den Läufer (Fianchetto). } 3... d5 { Du sprengst die Mitte, bevor Lg2 kommt. [%cal Gd5c4] [%hint Greif den c-Bauern sofort an.] } 4. Bg2 { Weiß verstärkt den Druck auf d5. [%cal Rg2d5] } 4... d4 { Der Bauer jagt den Sc3 und nimmt viel Raum. [%cal Gd4c3] [%hint Schiebe den Bauern an den weißen Springer heran.] } 5. Ne4 { Weiß zieht den Springer nach e4. } 5... Nxe4 { Du tauschst, damit der d-Bauer stark bleibt. [%csl Yd4] [%hint Nimm den Springer in der Mitte.] } 6. Bxe4 { Weiß schlägt den Springer auf e4 und gewinnt Material. } 6... a5 { ...a5 stoppt b4, bevor es richtig anläuft. [%cal Ga5b4] [%hint Bremse den Vorstoß am Damenflügel.] } 7. d3 { Weiß zieht den Bauern nach d3 und kontrolliert e4. } 7... Be7 { Der Läufer macht die Rochade möglich. [%cal Ge8g8] [%hint Entwickle ruhig den Königsläufer.] } 8. Bg2 { Weiß zieht den Läufer nach g2. } 8... Nc6 { Der Springer stützt d4 und e5. [%cal Gc6d4,Gc6e5] [%hint Deck deine beiden Zentrumsbauern.] } *
+1. c4 { Weiß kontrolliert d5 von der Seite, statt selbst die Mitte zu besetzen. }
+1... e5 { Du greifst sofort nach dem Feld d4. [%cal Ge5d4] [%hint Antworte mit dem Königsbauern im Zentrum.] }
+2. Nc3 { Weiß kontrolliert d5 und e4. }
+2... Nf6 { Der Springer kommt heraus und bereitet ...d5 vor. [%csl Yd5] [%hint Entwickle den Königsspringer.] }
+3. g3 { Weiß will Lg2 mit Druck auf d5. }
+3... d5 { Du sprengst die Mitte, bevor Lg2 kommt. [%cal Gd5c4] [%hint Greif den c-Bauern sofort an.] }
+4. Bg2 { Weiß verstärkt den Druck auf d5. [%cal Rg2d5] }
+4... d4 { Der Bauer jagt den Sc3 und nimmt viel Raum. [%cal Gd4c3] [%hint Schiebe den Bauern an den weißen Springer heran.] }
+5. Ne4 { Der Springer weicht aus und bietet den Tausch an. }
+5... Nxe4 { Du tauschst, damit der d-Bauer stark bleibt. [%csl Yd4] [%hint Nimm den Springer in der Mitte.] }
+6. Bxe4 { Weiß nimmt zurück. Der Läufer steht frei, wird aber bald angegriffen. }
+6... a5 { ...a5 stoppt b4, bevor es richtig anläuft. [%cal Ga5b4] [%hint Bremse den Vorstoß am Damenflügel.] }
+7. d3 { Weiß öffnet dem Lc1 den Weg. }
+7... Be7 { Der Läufer macht die Rochade möglich. [%cal Ge8g8] [%hint Entwickle ruhig den Königsläufer.] }
+8. Bg2 { Der Läufer weicht vorsorglich vor f5 zurück. }
+8... Nc6 { Der Springer stützt d4 und e5. [%cal Gc6d4,Gc6e5] [%hint Deck deine beiden Zentrumsbauern.] }
+*

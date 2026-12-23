@@ -1,4 +1,19 @@
 [Event "Flank Openings: 1.d3 d5: Damentausch mit 7...0-0-0+"]
 [Result "*"]
 
-1. d3 { Weiß zieht den Bauern nach d3 und kontrolliert e4. } 1... d5 { Du nimmst das Zentrum, das Weiß dir lässt. [%cal Gd5e4] [%hint Stell den Damenbauern in die Mitte.] } 2. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 2... dxe4 { Nimmt Weiß mit dem d-Bauern zurück, tauschst du Damen. [%cal Gd8d3] [%hint Schlag den Bauern im Zentrum.] } 3. dxe4 { Weiß schlägt den Bauern auf e4 und gewinnt Material. } 3... Qxd1+ { Nach dem Tausch darf Weiß nicht mehr rochieren. [%csl Yd1] [%hint Tausch die stärkste Figur ab.] } 4. Kxd1 { Weiß schlägt die Dame auf d1 und gewinnt Material. } 4... Nc6 { Der Springer zielt auf d4, wo er stark steht. [%cal Gc6d4] [%hint Entwickle und behalte das Zentrum im Blick.] } ( 4... Nf6 ) 5. Nc3 { Weiß entwickelt den Springer nach c3. } 5... Nf6 { Du greifst e4 an und entwickelst dich. [%cal Gf6e4] [%hint Bring den Königsspringer gegen den weißen Bauern.] } 6. Nf3 { Weiß entwickelt den Springer nach f3. Droht: Sb5. } 6... Bg4 { Du fesselst den Sf3 an den König. [%cal Gg4d1] [%hint Nagel den Springer auf der Schräge fest.] } 7. Be3 { Weiß entwickelt den Läufer nach e3. } 7... O-O-O+ { Rochade mit Schach: König sicher, Turm sofort aktiv. [%cal Gd8d1] [%hint Ein Zug bringt Turm und König zugleich.] } *
+1. d3 { Weiß spielt zurückhaltend und will e4. }
+1... d5 { Du nimmst das Zentrum, das Weiß dir lässt. [%cal Gd5e4] [%hint Stell den Damenbauern in die Mitte.] }
+2. e4 { Weiß greift d5 an, erlaubt aber den Damentausch. }
+2... dxe4 { Nimmt Weiß mit dem d-Bauern zurück, tauschst du Damen. [%cal Gd8d3] [%hint Schlag den Bauern im Zentrum.] }
+3. dxe4 { Weiß nimmt zurück. Tausche die Damen, dann verliert Weiß die Rochade. }
+3... Qxd1+ { Nach dem Tausch darf Weiß nicht mehr rochieren. [%csl Yd1] [%hint Tausch die stärkste Figur ab.] }
+4. Kxd1 { Der König steht in der Mitte. Entwickle schnell, dann kommt 0-0-0 mit Schach. }
+4... Nc6 { Der Springer zielt auf d4, wo er stark steht. [%cal Gc6d4] [%hint Entwickle und behalte das Zentrum im Blick.] }
+( 4... Nf6 )
+5. Nc3 { Weiß deckt e4 und schaut nach d5. }
+5... Nf6 { Du greifst e4 an und entwickelst dich. [%cal Gf6e4] [%hint Bring den Königsspringer gegen den weißen Bauern.] }
+6. Nf3 { Weiß entwickelt, lässt sich aber fesseln. }
+6... Bg4 { Du fesselst den Sf3 an den König. [%cal Gg4d1] [%hint Nagel den Springer auf der Schräge fest.] }
+7. Be3 { Weiß entwickelt. Deine lange Rochade kommt jetzt mit Schach. }
+7... O-O-O+ { Rochade mit Schach: König sicher, Turm sofort aktiv. [%cal Gd8d1] [%hint Ein Zug bringt Turm und König zugleich.] }
+*

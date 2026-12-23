@@ -1,4 +1,25 @@
 [Event "Französisch: Abtausch 3.exd5"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] } 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 2... d5 { Der Angriff auf e4: Weiß muss sich entscheiden. [%cal Gd5e4] [%hint Greif e4 mit dem Damenbauern an.] } 3. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: dxe6. } 3... exd5 { Symmetrisch: Dein Läufer c8 ist jetzt frei. [%cal Gc8f5] [%hint Nimm zurück.] } 4. Bd3 { Weiß entwickelt den Läufer nach d3. } 4... Bd6 { Schwarz entwickelt den Läufer nach d6. [%hint Entwickle den Königsläufer.] } 5. Nf3 { Weiß entwickelt den Springer nach f3. } 5... Ne7 { Über e7, damit ...Lf5 oder ...Lg4 möglich bleibt. [%cal Gc8f5] [%hint Entwickle den Königsspringer nach e7.] } 6. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 6... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. [%hint Rochiere.] } 7. Re1 { Weiß stellt den Turm nach e1. } 7... Bf5 { Tausch den aktiven Ld3. ...Lg4? erlaubt Lxh7+. [%cal Gf5d3] [%hint Stell deinen Läufer gegen den Ld3.] } ( 7... Bg4 $6 { Ungenau: Nach Lxh7+ fehlt der Bauer h7. } ) 8. Nc3 { Weiß entwickelt den Springer nach c3. Droht: Sxd5. } 8... c6 { Stützt d5. [%hint Stütze den Bauern d5.] } 9. Bg5 { Weiß entwickelt den Läufer nach g5. Droht: Lxf5. } 9... Bxd3 { Schwarz schlägt den Läufer auf d3 und tauscht ab. Droht: Lf5. [%hint Tausch die Läufer.] } 10. Qxd3 { Weiß schlägt den Läufer auf d3 und gewinnt Material. } 10... Re8 { Turm auf die offene Linie. [%cal Gf8e8] [%hint Turm auf die e-Linie.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] }
+2. d4 { Weiß nimmt die Mitte. }
+2... d5 { Der Angriff auf e4: Weiß muss sich entscheiden. [%cal Gd5e4] [%hint Greif e4 mit dem Damenbauern an.] }
+3. exd5 { Weiß tauscht. Dein Lc8 wird dadurch frei. Droht: dxe6. [%cal Rd5e6] }
+3... exd5 { Symmetrisch: Dein Läufer c8 ist jetzt frei. [%cal Gc8f5] [%hint Nimm zurück.] }
+4. Bd3 { Weiß zielt auf h7 und nimmt dir f5. }
+4... Bd6 { Du machst dasselbe und schaust nach h2. [%cal Gd6h2] [%hint Entwickle den Königsläufer.] }
+5. Nf3 { Weiß entwickelt. }
+5... Ne7 { Über e7, damit ...Lf5 oder ...Lg4 möglich bleibt. [%cal Gc8f5] [%hint Entwickle den Königsspringer nach e7.] }
+6. O-O { Weiß ist sicher. }
+6... O-O { Dein König ist sicher. [%hint Rochiere.] }
+7. Re1 { Weiß besetzt die offene e-Linie. }
+7... Bf5 { Tausch den aktiven Ld3. ...Lg4? erlaubt Lxh7+. [%cal Gf5d3] [%hint Stell deinen Läufer gegen den Ld3.] }
+( 7... Bg4?! { Ungenau: Nach Lxh7+ fehlt der Bauer h7. } )
+8. Nc3 { Weiß greift d5 an. Droht: Sxd5. [%cal Rc3d5] }
+8... c6 { Stützt d5. [%hint Stütze den Bauern d5.] }
+9. Bg5 { Weiß fesselt den Se7. Droht: Lxf5. [%cal Rd3f5] }
+9... Bxd3 { Du tauschst und nimmst Druck aus der Stellung. [%hint Tausch die Läufer.] }
+10. Qxd3 { Weiß nimmt zurück und schaut nach h7. }
+10... Re8 { Turm auf die offene Linie. [%cal Gf8e8] [%hint Turm auf die e-Linie.] }
+*

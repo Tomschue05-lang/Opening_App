@@ -1,4 +1,24 @@
 [Event "English Opening: Abtausch nach 1...e6 mit 5.Lg5"]
 [Result "*"]
 
-1. c4 { Die Englische Eröffnung: c4 kontrolliert d5. [%hint Kontrolliere d5 mit dem Flügelbauern.] } 1... e6 { Schwarz bereitet ...d5 vor und öffnet dem Läufer den Weg. [%cal Rd7d5] } 2. Nc3 { Der Springer nimmt d5 und e4 ins Visier. [%cal Gc3d5,Gc3e4] [%hint Entwickle die Figur, die d5 beobachtet.] } 2... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Bauern c4 an. Droht: d4. } 3. cxd5 { Du tauschst den Flügelbauern gegen einen Zentrumsbauern. [%csl Yd5] [%hint Löse die Spannung im Zentrum auf.] } 3... exd5 { Schwarz schlägt den Bauern auf d5 und tauscht ab. Droht: d4. } 4. d4 { Dein Bauer besetzt das Zentrum und befreit den Lc1. [%cal Gd4e5] [%hint Stell den zweiten Bauern ins Zentrum.] } ( 4. g3 $2 { Schwarz zieht ...d4, und dein Springer muss weichen. } ) 4... Nf6 { Schwarz entwickelt den Springer nach f6. } 5. Bg5 { Der Läufer fesselt den Sf6 an die Dame. [%cal Gg5f6] [%hint Fessle den Verteidiger von d5.] } ( 5. Nf3 ) 5... Be7 { Schwarz entwickelt den Läufer nach e7. } 6. e3 { So stützt du d4 und öffnest den Lf1. [%cal Ge3d4] [%hint Mach Platz für deinen Königsläufer.] } 6... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 7. Bd3 { Von hier schaut der Läufer auf h7. [%cal Gd3h7] [%hint Such die Diagonale zum schwarzen Königsflügel.] } 7... c6 { Schwarz zieht den Bauern nach c6 und kontrolliert d5. } 8. Qc2 { Dame und Läufer bilden eine Batterie gegen h7. [%cal Gd3h7] [%hint Stell die Dame hinter deinen Läufer.] } ( 8. Nge2 ) 8... h6 { Schwarz zieht den Bauern nach h6 und greift den Läufer g5 an. Droht: hxg5. } 9. Bh4 { Der Läufer bleibt am Sf6 dran. [%cal Gh4f6] [%hint Weich aus, aber behalte den Druck.] } *
+1. c4 { Die Englische Eröffnung: c4 kontrolliert d5. [%hint Kontrolliere d5 mit dem Flügelbauern.] }
+1... e6 { Schwarz bereitet ...d5 vor und öffnet dem Läufer den Weg. [%cal Rd7d5] }
+2. Nc3 { Der Springer nimmt d5 und e4 ins Visier. [%cal Gc3d5,Gc3e4] [%hint Entwickle die Figur, die d5 beobachtet.] }
+2... d5 { Schwarz nimmt die Mitte. }
+3. cxd5 { Du tauschst den Flügelbauern gegen einen Zentrumsbauern. [%csl Yd5] [%hint Löse die Spannung im Zentrum auf.] }
+3... exd5 { Schwarz nimmt zurück und öffnet dem Lc8 den Weg. }
+4. d4 { Dein Bauer besetzt das Zentrum und befreit den Lc1. [%cal Gd4e5] [%hint Stell den zweiten Bauern ins Zentrum.] }
+( 4. g3? { Schwarz zieht ...d4, und dein Springer muss weichen. } )
+4... Nf6 { Schwarz deckt d5. }
+5. Bg5 { Der Läufer fesselt den Sf6 an die Dame. [%cal Gg5f6] [%hint Fessle den Verteidiger von d5.] }
+( 5. Nf3 )
+5... Be7 { Schwarz löst die Fesselung. }
+6. e3 { So stützt du d4 und öffnest den Lf1. [%cal Ge3d4] [%hint Mach Platz für deinen Königsläufer.] }
+6... O-O { Schwarz ist sicher. }
+7. Bd3 { Von hier schaut der Läufer auf h7. [%cal Gd3h7] [%hint Such die Diagonale zum schwarzen Königsflügel.] }
+7... c6 { Schwarz stützt d5. Du planst den Minderheitsangriff mit b4-b5. [%cal Gb2b4] }
+8. Qc2 { Dame und Läufer bilden eine Batterie gegen h7. [%cal Gd3h7] [%hint Stell die Dame hinter deinen Läufer.] }
+( 8. Nge2 )
+8... h6 { Schwarz fragt den Läufer. Droht: hxg5. [%cal Rh6g5] }
+9. Bh4 { Der Läufer bleibt am Sf6 dran. [%cal Gh4f6] [%hint Weich aus, aber behalte den Druck.] }
+*

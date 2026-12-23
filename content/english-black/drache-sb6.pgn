@@ -1,4 +1,21 @@
 [Event "English Opening: Hauptlinie 3.g3 d5 mit 5...Sb6"]
 [Result "*"]
 
-1. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. } 1... e5 { Du greifst sofort nach dem Feld d4. [%cal Ge5d4] [%hint Antworte mit dem Königsbauern im Zentrum.] } 2. Nc3 { Weiß entwickelt den Springer nach c3. } 2... Nf6 { Der Springer kommt heraus und bereitet ...d5 vor. [%csl Yd5] [%hint Entwickle den Königsspringer.] } 3. g3 { Weiß öffnet mit g3 das Feld für den Läufer (Fianchetto). } 3... d5 { Du sprengst die Mitte, bevor Lg2 kommt. [%cal Gd5c4] [%hint Greif den c-Bauern sofort an.] } 4. cxd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: Sf3. } 4... Nxd5 { Der Springer steht mitten im Brett und greift c3 an. [%cal Gd5c3] [%hint Hol den Bauern mit der Figur zurück.] } 5. Bg2 { Weiß entwickelt den Läufer nach g2. Droht: Lxd5. } 5... Nb6 { Du vermeidest den Tausch und behältst das Feld c4 im Blick. [%cal Gb6c4] [%hint Zieh den Springer zur Seite zurück.] } ( 5... Nxc3 ) 6. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. } 6... Nc6 { Der Springer schützt e5, bevor Weiß zuschlägt. [%cal Gc6e5] [%hint Schütze den Königsbauern.] } 7. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 7... Be7 { Ruhig entwickelt, die kurze Rochade ist bereit. [%cal Ge8g8] [%hint Stell den Läufer bescheiden auf.] } 8. d3 { Weiß zieht den Bauern nach d3 und kontrolliert e4. } 8... O-O { Dein König ist sicher, jetzt folgt ...Le6. [%cal Gc8e6] [%hint Bring den König in Sicherheit.] } *
+1. c4 { Weiß kontrolliert d5 von der Seite, statt selbst die Mitte zu besetzen. }
+1... e5 { Du greifst sofort nach dem Feld d4. [%cal Ge5d4] [%hint Antworte mit dem Königsbauern im Zentrum.] }
+2. Nc3 { Weiß kontrolliert d5 und e4. }
+2... Nf6 { Der Springer kommt heraus und bereitet ...d5 vor. [%csl Yd5] [%hint Entwickle den Königsspringer.] }
+3. g3 { Weiß will Lg2 mit Druck auf d5. }
+3... d5 { Du sprengst die Mitte, bevor Lg2 kommt. [%cal Gd5c4] [%hint Greif den c-Bauern sofort an.] }
+4. cxd5 { Weiß tauscht einen Seitenbauern gegen deinen Mittelbauern. }
+4... Nxd5 { Der Springer steht mitten im Brett und greift c3 an. [%cal Gd5c3] [%hint Hol den Bauern mit der Figur zurück.] }
+5. Bg2 { Weiß greift den Sd5 an. Droht: Sxd5. [%cal Rc3d5] }
+5... Nb6 { Du vermeidest den Tausch und behältst das Feld c4 im Blick. [%cal Gb6c4] [%hint Zieh den Springer zur Seite zurück.] }
+( 5... Nxc3 )
+6. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
+6... Nc6 { Der Springer schützt e5, bevor Weiß zuschlägt. [%cal Gc6e5] [%hint Schütze den Königsbauern.] }
+7. O-O { Weiß ist sicher. }
+7... Be7 { Ruhig entwickelt, die kurze Rochade ist bereit. [%cal Ge8g8] [%hint Stell den Läufer bescheiden auf.] }
+8. d3 { Weiß öffnet dem Lc1 den Weg und nimmt dir e4. }
+8... O-O { Dein König ist sicher, jetzt folgt ...Le6. [%cal Gc8e6] [%hint Bring den König in Sicherheit.] }
+*

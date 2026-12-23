@@ -1,4 +1,24 @@
 [Event "Rubinstein 3.Sc3 dxe4"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. [%hint Der e-Bauer ein Feld.] } 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 2... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Bauern e4 an. Droht: dxe4. [%hint Greife das Zentrum an.] } 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... dxe4 { Tausche den Bauern e4. [%hint Schlage auf e4.] } 4. Nxe4 { Weiß schlägt den Bauern auf e4 und gewinnt Material. } 4... Nd7 { Bereitet ...Sgf6 vor. [%hint Springer nach d7.] } 5. Nf3 { Weiß entwickelt den Springer nach f3. } 5... Ngf6 { Schwarz entwickelt den Springer nach f6 und greift den Springer e4 an. Droht: Sxe4. [%hint Entwickle den Königsspringer.] } 6. Nxf6+ { Weiß schlägt den Springer auf f6 und gibt Schach. } 6... Nxf6 { Schwarz schlägt den Springer auf f6 und gewinnt Material. [%hint Nimm mit dem Springer zurück.] } 7. Bd3 { Weiß entwickelt den Läufer nach d3. } 7... c5 { Der Hebel gegen d4. [%hint Greife d4 mit dem c-Bauern an.] } 8. dxc5 { Weiß schlägt den Bauern auf c5 und tauscht ab. } 8... Bxc5 { Schwarz schlägt den Bauern auf c5 und gewinnt Material. [%hint Nimm den Bauern zurück.] } 9. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 9... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. [%hint Rochiere.] } 10. Qe2 { Weiß stellt die Dame nach e2. } 10... Qc7 { Schwarz stellt die Dame nach c7. [%hint Dame nach c7.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. [%hint Der e-Bauer ein Feld.] }
+2. d4 { Weiß nimmt die Mitte. }
+2... d5 { Du greifst e4 an. Droht: dxe4. [%cal Gd5e4] [%hint Greife das Zentrum an.] }
+3. Nc3 { Weiß deckt e4. }
+3... dxe4 { Tausche den Bauern e4. [%hint Schlage auf e4.] }
+4. Nxe4 { Weiß nimmt zurück. Dein Sgf6 will ihn gleich tauschen. }
+4... Nd7 { Bereitet ...Sgf6 vor. [%hint Springer nach d7.] }
+5. Nf3 { Weiß entwickelt und kontrolliert e5. }
+5... Ngf6 { Du bietest den Tausch an. Droht: Sxe4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+6. Nxf6+ { Weiß tauscht einen Springer. }
+6... Nxf6 { Du nimmst zurück und deckst h7. [%cal Gf6d5] [%hint Nimm mit dem Springer zurück.] }
+7. Bd3 { Weiß zielt auf h7. }
+7... c5 { Der Hebel gegen d4. [%hint Greife d4 mit dem c-Bauern an.] }
+8. dxc5 { Weiß löst die Mitte auf. Dein Läufer kommt mit Blick auf f2. }
+8... Bxc5 { Du holst den Bauern zurück. [%cal Gc5f2] [%hint Nimm den Bauern zurück.] }
+9. O-O { Weiß ist sicher. }
+9... O-O { Dein König ist sicher. [%hint Rochiere.] }
+10. Qe2 { Die Dame schaut nach e5 und macht d1 frei. }
+10... Qc7 { Die Dame stützt e5 und drückt mit dem Läufer auf die c-Linie. [%cal Gc7h2] [%hint Dame nach c7.] }
+*

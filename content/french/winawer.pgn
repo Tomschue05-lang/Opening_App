@@ -1,4 +1,26 @@
 [Event "Winawer 3.Sc3 Lb4 4.e5"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. [%hint Französisch: der e-Bauer ein Feld.] } 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 2... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Bauern e4 an. Droht: dxe4. [%hint Greife das Zentrum an.] } 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... Bb4 { Die Fesselung des Sc3. [%cal Gb4c3] [%hint Fessle den Springer c3.] } 4. e5 { Weiß stellt einen Bauern ins Zentrum nach e5. Droht: Dg4. } 4... c5 { Der Hebel gegen d4. [%cal Gc5d4] [%hint Greife d4 mit dem c-Bauern an.] } 5. a3 { Weiß zieht den Bauern nach a3 und greift den Läufer b4 an. Droht: axb4. } 5... Bxc3+ { Schwarz schlägt den Springer auf c3 und gibt Schach. [%hint Tausche den Läufer ab.] } 6. bxc3 { Weiß schlägt den Läufer auf c3 und gewinnt Material. } 6... Ne7 { Schwarz entwickelt den Springer nach e7. [%hint Springer nach e7, so bleibt f6 frei.] } 7. Qg4 { Weiß stellt die Dame nach g4 und greift den Bauern g7 an. Droht: Dxg7. } 7... Qc7 { Deckt g7 und greift e5 an. [%hint Dame nach c7.] } 8. Qxg7 { Weiß schlägt den Bauern auf g7 und gewinnt Material. Droht: Dxh8+. } 8... Rg8 { Schwarz stellt den Turm nach g8 und greift die Dame g7 an. Droht: Txg7. [%hint Turm greift die Dame an.] } 9. Qxh7 { Weiß schlägt den Bauern auf h7 und gewinnt Material. Droht: Se2. } 9... cxd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. Droht: Dxc3+. [%hint Schlage auf d4.] } 10. Ne2 { Weiß entwickelt den Springer nach e2 und greift den Bauern d4 an. Droht: cxd4. } 10... Nbc6 { Schwarz entwickelt den Springer nach c6 und greift den Bauern e5 an. [%hint Entwickle den Damenspringer.] } 11. f4 { Weiß zieht den Bauern nach f4 und kontrolliert e5. } 11... Bd7 { Schwarz entwickelt den Läufer nach d7. [%hint Läufer nach d7.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. [%hint Französisch: der e-Bauer ein Feld.] }
+2. d4 { Weiß nimmt die Mitte. }
+2... d5 { Du greifst e4 an. Droht: dxe4. [%cal Gd5e4] [%hint Greife das Zentrum an.] }
+3. Nc3 { Weiß deckt e4. }
+3... Bb4 { Die Fesselung des Sc3. [%cal Gb4c3] [%hint Fessle den Springer c3.] }
+4. e5 { Weiß schließt die Mitte und nimmt Raum. }
+4... c5 { Der Hebel gegen d4. [%cal Gc5d4] [%hint Greife d4 mit dem c-Bauern an.] }
+5. a3 { Weiß fragt den Läufer. Droht: axb4. [%cal Ra3b4] }
+5... Bxc3+ { Du tauschst und machst Weiß Doppelbauern auf der c-Linie. [%hint Tausche den Läufer ab.] }
+6. bxc3 { Weiß nimmt zurück. Das Läuferpaar ist der Gegenwert für die Schwächen. }
+6... Ne7 { Du entwickelst und hältst g7 und f5 im Blick. [%cal Ge7f5] [%hint Springer nach e7, so bleibt f6 frei.] }
+7. Qg4 { Weiß greift g7 an. Droht: Dxg7. [%cal Rg4g7] }
+7... Qc7 { Deckt g7 und greift e5 an. [%hint Dame nach c7.] }
+8. Qxg7 { Weiß nimmt den Bauern. Droht: Dxh8+. [%cal Rg7h8] }
+8... Rg8 { Du rettest den Turm mit Tempo. Droht: Txg7. [%cal Gg8g7] [%hint Turm greift die Dame an.] }
+9. Qxh7 { Weiß nimmt noch einen Bauern, du bekommst die Mitte. }
+9... cxd4 { Du öffnest die c-Linie. Droht: Dxc3+. [%cal Gc7c3] [%hint Schlage auf d4.] }
+10. Ne2 { Weiß deckt c3 und d4. }
+10... Nbc6 { Du greifst e5 an. [%cal Gc6e5] [%hint Entwickle den Damenspringer.] }
+11. f4 { Weiß stützt e5. }
+11... Bd7 { Du bereitest die lange Rochade vor. [%cal Ge8c8] [%hint Läufer nach d7.] }
+*

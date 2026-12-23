@@ -1,4 +1,23 @@
 [Event "Englund Gambit: 2...f6 3.exf6 Soller mit 5.Lf4"]
 [Result "*"]
 
-1. d4 { Der Damenbauer besetzt das Zentrum und befreit den Lc1. [%cal Gd4e5] [%hint Eröffne mit dem Bauern vor der Dame.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. Droht: exd4. } 2. dxe5 { Du nimmst den Bauern und bekommst Material. [%cal Ge5d6] [%hint Nimm das angebotene Geschenk an.] } ( 2. d5 $2 { ...Sf6 entwickelt Schwarz bequem, dein Vorteil ist dahin. } ) 2... f6 { Schwarz gibt einen Bauern für schnelle Entwicklung. [%cal Rf6e5] } 3. exf6 { Du nimmst den Bauern und schaust auf g7. [%cal Gf6g7] [%hint Schlag den angebotenen Bauern.] } 3... Nxf6 { Schwarz schlägt den Bauern auf f6 und gewinnt Material. } 4. Nf3 { Entwickelt und bereitet die Rochade vor. [%cal Gf3d4] [%hint Bring die Figuren heraus, statt zu rechnen.] } ( 4. Nc3 { Auch gut: Du stellst den Damenspringer zuerst auf. } ) 4... Bc5 { Schwarz entwickelt den Läufer nach c5. Droht: d5. } 5. Bf4 { Der Läufer greift c7 an und entwickelt sich. [%cal Gf4c7] [%hint Stell den Damenläufer aktiv hin.] } ( 5. Bg5 $2 { ...Se4 greift deinen Läufer an und du stehst schlechter. } ) ( 5. e3 { Auch gut: Du sperrst zuerst die schwarze Diagonale. } ) 5... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und kontrolliert e4. } 6. e3 { Der Bauer hält d4 und öffnet den Lf1. [%cal Ge3d4] [%hint Sichere dein Zentrum vor dem Lc5.] } 6... Nc6 { Schwarz entwickelt den Springer nach c6. } 7. Be2 { Der Läufer entwickelt ruhig, dann rochierst du. [%hint Entwickle den Königsläufer bescheiden.] } 7... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: d4. } 8. O-O { König in Sicherheit, der Mehrbauer bleibt. [%hint Bring deinen König in Sicherheit.] } *
+1. d4 { Der Damenbauer besetzt das Zentrum und befreit den Lc1. [%cal Gd4e5] [%hint Eröffne mit dem Bauern vor der Dame.] }
+1... e5 { Schwarz opfert einen Bauern und hofft auf deine Fehler. Droht: exd4. [%cal Re5d4] }
+2. dxe5 { Du nimmst den Bauern und bekommst Material. [%cal Ge5d6] [%hint Nimm das angebotene Geschenk an.] }
+( 2. d5? { ...Sf6 entwickelt Schwarz bequem, dein Vorteil ist dahin. } )
+2... f6 { Schwarz gibt einen Bauern für schnelle Entwicklung. [%cal Rf6e5] }
+3. exf6 { Du nimmst den Bauern und schaust auf g7. [%cal Gf6g7] [%hint Schlag den angebotenen Bauern.] }
+3... Nxf6 { Schwarz hat für den Bauern die f-Linie und schnelle Figuren. }
+4. Nf3 { Entwickelt und bereitet die Rochade vor. [%cal Gf3d4] [%hint Bring die Figuren heraus, statt zu rechnen.] }
+( 4. Nc3 { Auch gut: Du stellst den Damenspringer zuerst auf. } )
+4... Bc5 { Schwarz schaut nach f2. }
+5. Bf4 { Der Läufer greift c7 an und entwickelt sich. [%cal Gf4c7] [%hint Stell den Damenläufer aktiv hin.] }
+( 5. Bg5? { ...Se4 greift deinen Läufer an und du stehst schlechter. } )
+( 5. e3 { Auch gut: Du sperrst zuerst die schwarze Diagonale. } )
+5... d5 { Schwarz öffnet dem Lc8 den Weg und nimmt e4. }
+6. e3 { Der Bauer hält d4 und öffnet den Lf1. [%cal Ge3d4] [%hint Sichere dein Zentrum vor dem Lc5.] }
+6... Nc6 { Schwarz entwickelt und schaut nach e5 und d4. }
+7. Be2 { Der Läufer entwickelt ruhig, dann rochierst du. [%hint Entwickle den Königsläufer bescheiden.] }
+7... O-O { Schwarz ist sicher. Der Druck läuft über die f-Linie auf f2. }
+8. O-O { König in Sicherheit, der Mehrbauer bleibt. [%hint Bring deinen König in Sicherheit.] }
+*

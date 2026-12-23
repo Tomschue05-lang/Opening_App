@@ -1,4 +1,24 @@
 [Event "Elephant Gambit: 3.exd5 e4 4.Se5: Bauer en passant"]
 [Result "*"]
 
-1. e4 { Der Königsbauer zwei Felder. } 1... e5 { Spiegelt Weiß: Du kämpfst um die Mitte. [%hint Spiegle den Zug des Gegners.] } 2. Nf3 { Greift e5 an. } 2... d5 { Der Elefant: Du greifst sofort e4 an. [%cal Gd5e4] [%hint Greif das Zentrum sofort mit dem Damenbauern an.] } 3. exd5 { Weiß entwickelt. Droht: Sc3. } 3... e4 { Gambit. [%hint Vertreib den Springer mit dem Bauern.] } 4. Ne5 { Der Springer zieht nach vorn. } 4... Qxd5 { Die Dame holt den Bauern und greift e5 an. [%cal Gd5e5] [%hint Hol den Bauern mit der Dame zurück.] } 5. d4 { Weiß stützt den Springer. } 5... exd3 { En passant: Du schlägst im Vorbeigehen. [%cal Ge4d3] [%hint Schlag im Vorbeigehen.] } 6. Nxd3 { Weiß holt den Bauern zurück. } 6... Nf6 { Entwickelt und deckt d5. [%cal Gg8f6] [%hint Entwickle den Königsspringer.] } 7. Nc3 { Weiß holt d4 zurück. Droht: Sxd5. } 7... Qa5 { Die Dame weicht mit Druck auf c3 aus. [%cal Gd5a5] [%hint Die Dame weicht mit Druck aus.] } 8. Be2 { Schwarz stellt die Dame. } 8... Bd6 { Der Läufer zielt auf h2. [%cal Gf8d6,Gd6h2] [%hint Entwickle den Läufer aktiv.] } 9. O-O { Schwarz stellt den Läufer. } 9... O-O { Du rochierst kurz. [%cal Ge8g8] [%hint Bring den König in Sicherheit.] } 10. Bf3 { Schwarz rochiert. } 10... Nc6 { Der letzte Springer kommt. [%cal Gb8c6] [%hint Entwickle den Damenspringer.] } *
+1. e4 { Der Königsbauer zwei Felder. }
+1... e5 { Spiegelt Weiß: Du kämpfst um die Mitte. [%hint Spiegle den Zug des Gegners.] }
+2. Nf3 { Greift e5 an. }
+2... d5 { Der Elefant: Du greifst sofort e4 an. [%cal Gd5e4] [%hint Greif das Zentrum sofort mit dem Damenbauern an.] }
+3. exd5 { Weiß entwickelt. Droht: Sc3. }
+3... e4 { Gambit. [%hint Vertreib den Springer mit dem Bauern.] }
+4. Ne5 { Der Springer zieht nach vorn. }
+4... Qxd5 { Die Dame holt den Bauern und greift e5 an. [%cal Gd5e5] [%hint Hol den Bauern mit der Dame zurück.] }
+5. d4 { Weiß stützt den Springer. }
+5... exd3 { En passant: Du schlägst im Vorbeigehen. [%cal Ge4d3] [%hint Schlag im Vorbeigehen.] }
+6. Nxd3 { Weiß holt den Bauern zurück. }
+6... Nf6 { Entwickelt und deckt d5. [%cal Gg8f6] [%hint Entwickle den Königsspringer.] }
+7. Nc3 { Weiß jagt deine Dame. Droht: Sxd5. [%cal Rc3d5] }
+7... Qa5 { Die Dame weicht mit Druck auf c3 aus. [%cal Gd5a5] [%hint Die Dame weicht mit Druck aus.] }
+8. Be2 { Weiß macht die Rochade frei. }
+8... Bd6 { Der Läufer zielt auf h2. [%cal Gf8d6,Gd6h2] [%hint Entwickle den Läufer aktiv.] }
+9. O-O { Weiß ist sicher. }
+9... O-O { Du rochierst kurz. [%cal Ge8g8] [%hint Bring den König in Sicherheit.] }
+10. Bf3 { Der Läufer schaut nach b7 und c6. }
+10... Nc6 { Der letzte Springer kommt. [%cal Gb8c6] [%hint Entwickle den Damenspringer.] }
+*

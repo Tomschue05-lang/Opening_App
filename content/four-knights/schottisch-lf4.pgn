@@ -1,4 +1,21 @@
 [Event "Four Knights Game: Schottisch: 7.Lf4 und lange Rochade"]
 [Result "*"]
 
-1. e4 { Weiß besetzt die Mitte. [%hint Besetze das Zentrum mit dem Königsbauern.] } 1... e5 { Schwarz spiegelt. } 2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Springer mit Angriff auf e5.] } 2... Nc6 { Weiß entwickelt, Schwarz deckt e5. } 3. Nc3 { Das Vierspringerspiel: ruhig entwickeln, e4 gedeckt. [%hint Entwickle den Damenspringer, er deckt e4.] } 3... Nf6 { Vier Springer: ausgeglichen und solide. } 4. d4 { Schottisch: Du öffnest das Zentrum. [%cal Gd4e5] [%hint Stoß im Zentrum vor.] } 4... exd4 { Weiß öffnet das Zentrum. Droht: dxc3. } 5. Nxd4 { Weiß holt zurück. [%hint Tausche im Zentrum.] } 5... Nxd4 { Schwarz tauscht die Springer, bevor es eng wird. [%csl Yd4] } 6. Qxd4 { Die Dame greift den Sf6 an und steht zentral. [%cal Gd4f6] [%hint Nimm mit der Dame zurück.] } 6... d6 { Weiß holt d4, Schwarz deckt. } 7. Bf4 { Der Läufer drückt auf d6 und macht die Rochade frei. [%cal Gf4d6] [%hint Entwickle mit Blick auf d6.] } 7... Be7 { Weiß stellt den Läufer. } 8. O-O-O { Lange Rochade: Der Turm kommt auf die d-Linie. [%cal Gd1d8] [%hint Verbinde Königssicherheit und Turmzug.] } 8... O-O { Beide rochieren. } 9. f3 { Deckt e4 und bereitet g4 vor. [%cal Gf3e4,Gg2g4] [%hint Stütze e4 mit einem Bauern.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit dem Königsbauern.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Springer mit Angriff auf e5.] }
+2... Nc6 { Schwarz deckt e5. }
+3. Nc3 { Das Vierspringerspiel: ruhig entwickeln, e4 gedeckt. [%hint Entwickle den Damenspringer, er deckt e4.] }
+3... Nf6 { Schwarz greift e4 an. Alle vier Springer sind im Spiel. }
+4. d4 { Schottisch: Du öffnest das Zentrum. [%cal Gd4e5] [%hint Stoß im Zentrum vor.] }
+4... exd4 { Schwarz nimmt. Droht: dxc3. [%cal Rd4c3] }
+5. Nxd4 { Du nimmst zurück und stehst zentral. [%cal Gd4c6] [%hint Tausche im Zentrum.] }
+5... Nxd4 { Schwarz tauscht die Springer, bevor es eng wird. [%csl Yd4] }
+6. Qxd4 { Die Dame greift den Sf6 an und steht zentral. [%cal Gd4f6] [%hint Nimm mit der Dame zurück.] }
+6... d6 { Schwarz bremst dein e5. }
+7. Bf4 { Der Läufer drückt auf d6 und macht die Rochade frei. [%cal Gf4d6] [%hint Entwickle mit Blick auf d6.] }
+7... Be7 { Schwarz macht die Rochade frei. }
+8. O-O-O { Lange Rochade: Der Turm kommt auf die d-Linie. [%cal Gd1d8] [%hint Verbinde Königssicherheit und Turmzug.] }
+8... O-O { Schwarz ist sicher. Du greifst mit g4 und h4 an. [%cal Gg2g4] }
+9. f3 { Deckt e4 und bereitet g4 vor. [%cal Gf3e4,Gg2g4] [%hint Stütze e4 mit einem Bauern.] }
+*

@@ -1,4 +1,20 @@
 [Event "Dutch Defense: 4.Lg3 f4 Damenopfer mit Läufermatt (Falle)"]
 [Result "*"]
 
-1. d4 { Du nimmst das Zentrum und befreist den Lc1. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] } 1... f5 { Schwarz zieht den Bauern nach f5 und kontrolliert e4. } 2. Bg5 { Der Läufer drückt sofort auf den Bauern e7. [%cal Gg5e7] [%hint Schick den Damenläufer weit nach vorn.] } 2... h6 { Schwarz vertreibt deinen Läufer und nimmt dir g5. [%cal Rh6g5] } 3. Bh4 { Du weichst aus und behältst den Druck auf e7. [%cal Gh4e7] [%hint Zieh zurück, ohne die Diagonale aufzugeben.] } 3... g5 { Schwarz jagt den Läufer weiter und lockert den König. [%cal Rg5h4] } 4. Bg3 { Der angegriffene Läufer weicht aus und schaut auf c7. [%cal Gg3c7] [%hint Rette den Läufer auf eine lange Diagonale.] } ( 4. e4 ) 4... f4 { Ein Fehler, denn die Diagonale nach h5 bleibt offen. [%cal Rf4g3] } 5. e3 { Droht Dh5 matt, sogar wenn Schwarz auf g3 schlägt. [%cal Gd1h5] [%hint Öffne den Weg für deine Dame.] } 5... h5 { Schwarz zieht den Bauern nach h5. Droht: fxg3. } 6. Bd3 { Jetzt droht Lg6 matt auf der anderen Diagonale. [%cal Gd3g6] [%hint Ziele mit dem Königsläufer auf g6.] } 6... Rh6 { Schwarz deckt h5, doch der Turm lässt sich weglocken. [%cal Rh6h5] } 7. Qxh5+ { Das Damenopfer lockt den Turm weg von g6. [%cal Gh5e8] [%hint Gib deine stärkste Figur mit Schach.] } 7... Rxh5 { Schwarz schlägt die Dame auf h5 und gewinnt Material. Droht: Th6. } 8. Bg6# { Matt, der Läufer g6 ist nicht zu schlagen. [%cal Gg6e8] [%hint Setz jetzt mit dem Läufer matt.] } *
+1. d4 { Du nimmst das Zentrum und befreist den Lc1. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... f5 { Schwarz kontrolliert e4, schwächt aber die Diagonale e8-h5. }
+2. Bg5 { Der Läufer drückt sofort auf den Bauern e7. [%cal Gg5e7] [%hint Schick den Damenläufer weit nach vorn.] }
+2... h6 { Schwarz vertreibt deinen Läufer und nimmt dir g5. [%cal Rh6g5] }
+3. Bh4 { Du weichst aus und behältst den Druck auf e7. [%cal Gh4e7] [%hint Zieh zurück, ohne die Diagonale aufzugeben.] }
+3... g5 { Schwarz jagt den Läufer weiter und lockert den König. [%cal Rg5h4] }
+4. Bg3 { Der angegriffene Läufer weicht aus und schaut auf c7. [%cal Gg3c7] [%hint Rette den Läufer auf eine lange Diagonale.] }
+( 4. e4 )
+4... f4 { Ein Fehler, denn die Diagonale nach h5 bleibt offen. [%cal Rf4g3] }
+5. e3 { Droht Dh5 matt, sogar wenn Schwarz auf g3 schlägt. [%cal Gd1h5] [%hint Öffne den Weg für deine Dame.] }
+5... h5 { Schwarz will den Läufer nehmen, deckt aber h5 nicht genug. Droht: fxg3. [%cal Rf4g3] }
+6. Bd3 { Jetzt droht Lg6 matt auf der anderen Diagonale. [%cal Gd3g6] [%hint Ziele mit dem Königsläufer auf g6.] }
+6... Rh6 { Schwarz deckt h5, doch der Turm lässt sich weglocken. [%cal Rh6h5] }
+7. Qxh5+ { Das Damenopfer lockt den Turm weg von g6. [%cal Gh5e8] [%hint Gib deine stärkste Figur mit Schach.] }
+7... Rxh5 { Schwarz nimmt die Dame, doch jetzt ist g6 frei für das Matt. [%cal Gd3g6] }
+8. Bg6# { Matt, der Läufer g6 ist nicht zu schlagen. [%cal Gg6e8] [%hint Setz jetzt mit dem Läufer matt.] }
+*

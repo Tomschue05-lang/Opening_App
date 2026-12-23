@@ -1,3 +1,23 @@
 [Result "*"]
 
-1. e4 { Der Königsbauer zwei Felder. } 1... e5 { Spiegelt Weiß: Du kämpfst um die Mitte. [%hint Spiegle den Zug des Gegners.] } 2. Nf3 { Greift e5 an. } 2... d5 { Der Elefant: Du greifst sofort e4 an. [%cal Gd5e4] [%hint Greif das Zentrum sofort mit dem Damenbauern an.] } 3. exd5 { Weiß entwickelt. Droht: Sc3. } 3... e4 { Gambit. [%hint Vertreib den Springer mit dem Bauern.] } 4. Ne5 { Weiß zentralisiert. Droht: Lb5+. } 4... Qxd5 { Die Dame greift e5 an. [%hint Hol den Bauern mit der Dame zurück.] } 5. Nc3 $2 { Weiß greift die Dame an, übersieht aber e5. } 5... Qxe5 { Die Dame schlägt den Springer: Du gewinnst eine Figur. [%cal Gd5e5] [%hint Hol den Bauern mit der Dame zurück.] } 6. Bb5+ { Schwarz entwickelt mit Schach-Motiv. } 6... c6 { Du blockst das Schach und schlägst die Figur gleich. [%cal Gc7c6] [%hint Blockiere das Schach mit einem Bauern.] } 7. d4 { Schwarz blockt. Droht: dxe5. } 7... exd3+ { En passant mit Schach, durch die Dame auf e5. [%cal Ge4d3] [%hint Schlag im Vorbeigehen.] } 8. Kf1 { Schwarz nimmt mit Schach. Droht: Dxd3. } 8... cxb5 { Du nimmst den Läufer. [%cal Gc6b5] [%hint Nimm die Figur mit dem Bauern.] } 9. Qxd3 { Schwarz nimmt b5. Droht: Lg5. } 9... Be7 { Der Läufer entwickelt sich, du hast eine Figur mehr. [%hint Entwickle den Läufer.] } 10. Nxb5 { Schwarz deckt, Weiß holt b5. Droht: Ld2. } 10... Nc6 { Entwickle den letzten Springer. [%hint Entwickle den Damenspringer.] } *
+1. e4 { Der Königsbauer zwei Felder. }
+1... e5 { Spiegelt Weiß: Du kämpfst um die Mitte. [%hint Spiegle den Zug des Gegners.] }
+2. Nf3 { Greift e5 an. }
+2... d5 { Der Elefant: Du greifst sofort e4 an. [%cal Gd5e4] [%hint Greif das Zentrum sofort mit dem Damenbauern an.] }
+3. exd5 { Weiß entwickelt. Droht: Sc3. }
+3... e4 { Gambit. [%hint Vertreib den Springer mit dem Bauern.] }
+4. Ne5 { Weiß bringt den Springer weg, er steht aber genau vor deiner Dame. }
+4... Qxd5 { Die Dame greift e5 an. [%hint Hol den Bauern mit der Dame zurück.] }
+5. Nc3? { Weiß greift die Dame an, übersieht aber e5. }
+5... Qxe5 { Die Dame schlägt den Springer: Du gewinnst eine Figur. [%cal Gd5e5] [%hint Hol den Bauern mit der Dame zurück.] }
+6. Bb5+ { Weiß gibt Schach, um den Springer zu retten. }
+6... c6 { Du blockst das Schach und schlägst die Figur gleich. [%cal Gc7c6] [%hint Blockiere das Schach mit einem Bauern.] }
+7. d4 { Weiß greift deine Dame an. Droht: dxe5. Du nimmst im Vorbeigehen. [%cal Rd4e5] }
+7... exd3+ { En passant mit Schach, durch die Dame auf e5. [%cal Ge4d3] [%hint Schlag im Vorbeigehen.] }
+8. Kf1 { Weiß geht aus dem Schach. Droht: Dxd3. [%cal Rd1d3] }
+8... cxb5 { Du nimmst den Läufer. [%cal Gc6b5] [%hint Nimm die Figur mit dem Bauern.] }
+9. Qxd3 { Weiß nimmt den Bauern. Droht: Lf4 mit Tempo. [%cal Rc1f4] }
+9... Be7 { Der Läufer entwickelt sich, du hast eine Figur mehr. [%hint Entwickle den Läufer.] }
+10. Nxb5 { Weiß nimmt den Bauern und droht einen Springersprung. Droht: Sc7+. [%cal Rb5c7] }
+10... Nc6 { Entwickle den letzten Springer. [%hint Entwickle den Damenspringer.] }
+*

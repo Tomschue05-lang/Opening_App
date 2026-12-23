@@ -1,4 +1,21 @@
 [Event "Flank Openings: From-Gambit 3.Sf3 dxe5 mit 6...f5"]
 [Result "*"]
 
-1. f4 { Weiß zieht den Bauern nach f4 und kontrolliert e5. } 1... e5 { Du bietest einen Bauern für schnellen Angriff an. [%cal Ge5f4] [%hint Antworte sofort mitten im Zentrum.] } 2. fxe5 { Weiß schlägt den Bauern auf e5 und gewinnt Material. } 2... d6 { Du lockst den Bauern weg und befreist den Lc8. [%cal Gd6e5] [%hint Greif den vorgerückten Bauern erneut an.] } ( 2... Qh4+ $2 { Nach g3 kommt Weiß bequem mit Sc3 heraus und du verlierst Zeit. } ) 3. Nf3 { Weiß deckt e5 und stoppt sofort ...Dh4+. [%cal Rf3h4] } 3... dxe5 { Du holst den Bauern zurück und drohst ...e4. [%cal Ge5e4] [%hint Schlag den Bauern, den Weiß zurückgelassen hat.] } ( 3... Nc6 ) 4. Nxe5 { Weiß schlägt den Bauern auf e5 und gewinnt Material. } 4... Bd6 { Du greifst den Se5 an und entwickelst dich. [%cal Gd6e5] [%hint Vertreibe den Springer mit Tempo.] } 5. Nf3 { Weiß zieht den Springer nach f3. Droht: e4. } 5... Bg4 { Der Läufer setzt dem Sf3 zu, ...Dh4+ lauert. [%cal Gg4f3] [%hint Nimm den Verteidiger von h4 aufs Korn.] } ( 5... g5 ) 6. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. Droht: d4. } 6... f5 { Du rüttelst sofort an e4. [%cal Gf5e4] [%hint Brich das weiße Zentrum auf.] } 7. e5 { Weiß stellt einen Bauern ins Zentrum nach e5 und greift den Läufer d6 an. Droht: exd6. } 7... Bxe5 { Du holst den Bauern zurück, b2 gerät ins Visier. [%cal Ge5b2] [%hint Schlag den Bauern, der zu weit lief.] } *
+1. f4 { Weiß kontrolliert e5, schwächt aber die Diagonale zum König. }
+1... e5 { Du bietest einen Bauern für schnellen Angriff an. [%cal Ge5f4] [%hint Antworte sofort mitten im Zentrum.] }
+2. fxe5 { Weiß nimmt den Gambitbauern. Mit d6 öffnest du deine Figuren. }
+2... d6 { Du lockst den Bauern weg und befreist den Lc8. [%cal Gd6e5] [%hint Greif den vorgerückten Bauern erneut an.] }
+( 2... Qh4+? { Nach g3 kommt Weiß bequem mit Sc3 heraus und du verlierst Zeit. } )
+3. Nf3 { Weiß deckt e5 und stoppt sofort ...Dh4+. [%cal Rf3h4] }
+3... dxe5 { Du holst den Bauern zurück und drohst ...e4. [%cal Ge5e4] [%hint Schlag den Bauern, den Weiß zurückgelassen hat.] }
+( 3... Nc6 )
+4. Nxe5 { Weiß nimmt zurück. Dein Läufer greift den Springer mit Tempo an. }
+4... Bd6 { Du greifst den Se5 an und entwickelst dich. [%cal Gd6e5] [%hint Vertreibe den Springer mit Tempo.] }
+5. Nf3 { Der Springer geht zurück. }
+5... Bg4 { Der Läufer setzt dem Sf3 zu, ...Dh4+ lauert. [%cal Gg4f3] [%hint Nimm den Verteidiger von h4 aufs Korn.] }
+( 5... g5 )
+6. e4 { Weiß nimmt die Mitte. Droht: d4 mit Raum. [%cal Rd2d4] }
+6... f5 { Du rüttelst sofort an e4. [%cal Gf5e4] [%hint Brich das weiße Zentrum auf.] }
+7. e5 { Weiß greift den Läufer an, übersieht aber die Fesselung des Sf3. Droht: exd6. [%cal Re5d6] }
+7... Bxe5 { Du holst den Bauern zurück, b2 gerät ins Visier. [%cal Ge5b2] [%hint Schlag den Bauern, der zu weit lief.] }
+*

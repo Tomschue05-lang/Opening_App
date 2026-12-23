@@ -1,4 +1,23 @@
 [Event "Four Knights Game: 4.Lc4 Sxe4 und 7...Dd6"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du greifst ins Zentrum und befreist den Lf8. [%cal Ge5d4] [%hint Halte in der Mitte mit dem Königsbauern dagegen.] } 2. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. } 2... Nc6 { Der Springer deckt deinen angegriffenen Bauern. [%cal Gc6e5] [%hint Schütze den Bauern mit einer Figur.] } 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... Nf6 { Jetzt steht auch der weiße e-Bauer unter Druck. [%cal Gf6e4] [%hint Bring den zweiten Springer mit Angriff.] } ( 3... Bc5 ) 4. Bc4 { Weiß entwickelt den Läufer nach c4. Droht: Sg5. } 4... Nxe4 { Nach Sxe4 holst du dir mit ...d5 alles zurück. [%cal Gd7d5] [%hint Schlag zu, eine Bauerngabel folgt.] } ( 4... Bc5 ) 5. Nxe4 { Weiß schlägt den Springer auf e4 und gewinnt Material. Droht: Sg3. } 5... d5 { Die Bauerngabel trifft Läufer und Springer. [%cal Gd5c4,Gd5e4] [%hint Hol dir die Figur mit einer Gabel.] } 6. Bxd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: Lxc6+. } 6... Qxd5 { Die Dame schlägt zurück und bedroht den Se4. [%cal Gd5e4] [%hint Nimm den Läufer mit der stärksten Figur.] } 7. Nc3 { Weiß zieht den Springer nach c3 und greift die Dame d5 an. Droht: Sxd5. } 7... Qd6 { Die Dame hält e5 und bleibt auf der d-Linie. [%cal Gd6e5,Gd6d2] [%hint Zieh die Dame zurück und deck deinen Bauern.] } ( 7... Qe6 $2 { Auf e6 versperrst du den Lc8 und stehst in der e-Linie. } ) 8. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: d4. } 8... Bg4 { Der Läufer fesselt den Sf3 an die Dame. [%cal Gg4d1] [%hint Nagle den Springer am Königsflügel fest.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { Du greifst ins Zentrum und befreist den Lf8. [%cal Ge5d4] [%hint Halte in der Mitte mit dem Königsbauern dagegen.] }
+2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
+2... Nc6 { Der Springer deckt deinen angegriffenen Bauern. [%cal Gc6e5] [%hint Schütze den Bauern mit einer Figur.] }
+3. Nc3 { Weiß entwickelt und deckt e4. }
+3... Nf6 { Jetzt steht auch der weiße e-Bauer unter Druck. [%cal Gf6e4] [%hint Bring den zweiten Springer mit Angriff.] }
+( 3... Bc5 )
+4. Bc4 { Weiß schaut nach f7. Droht: Sg5. Du hast den Gabeltrick parat. [%cal Rf3g5] }
+4... Nxe4 { Nach Sxe4 holst du dir mit ...d5 alles zurück. [%cal Gd7d5] [%hint Schlag zu, eine Bauerngabel folgt.] }
+( 4... Bc5 )
+5. Nxe4 { Weiß nimmt, und du holst die Figur mit d5 zurück. }
+5... d5 { Die Bauerngabel trifft Läufer und Springer. [%cal Gd5c4,Gd5e4] [%hint Hol dir die Figur mit einer Gabel.] }
+6. Bxd5 { Weiß gibt den Läufer. Droht: Lxc6+. [%cal Rd5c6] }
+6... Qxd5 { Die Dame schlägt zurück und bedroht den Se4. [%cal Gd5e4] [%hint Nimm den Läufer mit der stärksten Figur.] }
+7. Nc3 { Weiß jagt die Dame. Droht: Sxd5. [%cal Rc3d5] }
+7... Qd6 { Die Dame hält e5 und bleibt auf der d-Linie. [%cal Gd6e5,Gd6d2] [%hint Zieh die Dame zurück und deck deinen Bauern.] }
+( 7... Qe6? { Auf e6 versperrst du den Lc8 und stehst in der e-Linie. } )
+8. O-O { Weiß ist sicher. Droht: d4 mit Öffnung der Mitte. [%cal Rd2d4] }
+8... Bg4 { Der Läufer fesselt den Sf3 an die Dame. [%cal Gg4d1] [%hint Nagle den Springer am Königsflügel fest.] }
+*

@@ -1,4 +1,22 @@
 [Event "English Opening: Gegen 1...d5: großes Zentrum mit 6.e4"]
 [Result "*"]
 
-1. c4 { Die Englische Eröffnung: c4 kontrolliert d5. [%hint Kontrolliere d5 mit dem Flügelbauern.] } 1... d5 { Schwarz greift sofort deinen c4 an. [%cal Rd5c4] } 2. cxd5 { Ein Flügelbauer gegen Zentrum, das lohnt sich für dich. [%csl Yd5] [%hint Nimm, was Schwarz dir anbietet.] } ( 2. Nc3 $2 { Schwarz spielt ...d4, dein Springer muss weichen. } ) 2... Qxd5 { Schwarz schlägt den Bauern auf d5 und gewinnt Material. } 3. Nc3 { Entwicklung mit Angriff auf die frühe Dame. [%cal Gc3d5] [%hint Nutze die Dame als Zielscheibe.] } 3... Qd8 { Schwarz stellt die Dame nach d8. Droht: e5. } 4. Nf3 { In Ruhe entwickeln, Schwarz hat Zeit verloren. [%cal Gf3d4,Gf3e5] [%hint Bring den zweiten Springer heraus.] } ( 4. d4 ) 4... Nf6 { Schwarz entwickelt den Springer nach f6. } 5. d4 { Das Zentrum wächst, dein Lc1 kommt frei. [%cal Gd4e5] [%hint Besetze das Zentrum mit einem Bauern.] } ( 5. g3 ) 5... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. } 6. e4 { Zwei Bauern im Zentrum: Du hast viel Raum. [%csl Yd5,Yf5] [%hint Stell einen zweiten Bauern daneben.] } 6... Bb4 { Schwarz entwickelt den Läufer nach b4 und fesselt den Springer c3. Droht: Sxe4. } 7. Bd3 { Dein Läufer hält e4 gegen den Springer. [%cal Gd3e4] [%hint Deck deinen Königsbauern mit einer Figur.] } 7... Nc6 { Schwarz entwickelt den Springer nach c6. } 8. O-O { König sicher, dein Turm kommt ins Spiel. [%cal Gf1e1] [%hint Bring jetzt den König in Sicherheit.] } *
+1. c4 { Die Englische Eröffnung: c4 kontrolliert d5. [%hint Kontrolliere d5 mit dem Flügelbauern.] }
+1... d5 { Schwarz greift sofort deinen c4 an. [%cal Rd5c4] }
+2. cxd5 { Ein Flügelbauer gegen Zentrum, das lohnt sich für dich. [%csl Yd5] [%hint Nimm, was Schwarz dir anbietet.] }
+( 2. Nc3? { Schwarz spielt ...d4, dein Springer muss weichen. } )
+2... Qxd5 { Die Dame nimmt und wird sofort von deinem Springer angegriffen. }
+3. Nc3 { Entwicklung mit Angriff auf die frühe Dame. [%cal Gc3d5] [%hint Nutze die Dame als Zielscheibe.] }
+3... Qd8 { Die Dame geht zurück. Du hast einen Entwicklungszug mehr. }
+4. Nf3 { In Ruhe entwickeln, Schwarz hat Zeit verloren. [%cal Gf3d4,Gf3e5] [%hint Bring den zweiten Springer heraus.] }
+( 4. d4 )
+4... Nf6 { Schwarz verhindert e4 vorerst. }
+5. d4 { Das Zentrum wächst, dein Lc1 kommt frei. [%cal Gd4e5] [%hint Besetze das Zentrum mit einem Bauern.] }
+( 5. g3 )
+5... e6 { Schwarz öffnet dem Lf8 den Weg, der Lc8 bleibt eingesperrt. }
+6. e4 { Zwei Bauern im Zentrum: Du hast viel Raum. [%csl Yd5,Yf5] [%hint Stell einen zweiten Bauern daneben.] }
+6... Bb4 { Schwarz fesselt den Sc3 und greift so e4 an. Droht: Sxe4. [%cal Rf6e4] }
+7. Bd3 { Dein Läufer hält e4 gegen den Springer. [%cal Gd3e4] [%hint Deck deinen Königsbauern mit einer Figur.] }
+7... Nc6 { Schwarz greift d4 an. }
+8. O-O { König sicher, dein Turm kommt ins Spiel. [%cal Gf1e1] [%hint Bring jetzt den König in Sicherheit.] }
+*

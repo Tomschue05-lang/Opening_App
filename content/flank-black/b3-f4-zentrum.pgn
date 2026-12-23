@@ -1,4 +1,20 @@
 [Event "Flank Openings: 2.b3 e5: Zentrum gegen Lb5 und f4"]
 [Result "*"]
 
-1. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. } 1... d5 { Du besetzt das Zentrum und befreist den Lc8. [%cal Gc8g4] [%hint Nimm dir sofort deinen Platz im Zentrum.] } 2. b3 { Weiß plant den Läufer nach b2, gegen e5. [%cal Rc1b2] } 2... e5 { Der Lb2 kommt noch nicht, du nimmst Raum. [%cal Ge5d4] [%hint Stell einen zweiten Bauern ins Zentrum.] } 3. Bb2 { Weiß entwickelt den Läufer nach b2 und greift den Bauern e5 an. Droht: Lxe5. } 3... Nc6 { Der Springer hält e5 fest. [%cal Gc6e5] [%hint Der Läufer auf b2 zielt auf deinen Bauern.] } ( 3... Bd6 ) 4. Bb5 { Weiß entwickelt den Läufer nach b5 und fesselt den Springer c6. Droht: Lxe5. } 4... Bd6 { Du deckst e5 mit dem Läufer. [%cal Gd6e5] [%hint Schütze den Königsbauern mit deinem Läufer.] } 5. f4 { Weiß zieht den Bauern nach f4 und kontrolliert e5. Droht: fxe5. } 5... f6 { ...f6 hält dein Zentrum zusammen. [%cal Gf6e5] [%hint Deck e5 mit dem f-Bauern.] } ( 5... exf4 $2 { Lxg7 gewinnt den Turm auf h8. } ) 6. fxe5 { Weiß schlägt den Bauern auf e5 und tauscht ab. Droht: exd6. } 6... fxe5 { Du behältst zwei starke Bauern in der Mitte. [%csl Yd5,Ye5] [%hint Schlag mit dem Bauern zurück.] } 7. Bxc6+ { Weiß schlägt den Springer auf c6 und gibt Schach. } 7... bxc6 { Läuferpaar, breites Zentrum und ...Dh4+ liegt bereit. [%cal Gd8h4] [%hint Schlag zum Zentrum hin zurück.] } *
+1. e3 { Weiß lässt dir die ganze Mitte. Nimm sie dir! }
+1... d5 { Du besetzt das Zentrum und befreist den Lc8. [%cal Gc8g4] [%hint Nimm dir sofort deinen Platz im Zentrum.] }
+2. b3 { Weiß plant den Läufer nach b2, gegen e5. [%cal Rc1b2] }
+2... e5 { Der Lb2 kommt noch nicht, du nimmst Raum. [%cal Ge5d4] [%hint Stell einen zweiten Bauern ins Zentrum.] }
+3. Bb2 { Weiß greift e5 an. Droht: Lxe5. [%cal Rb2e5] }
+3... Nc6 { Der Springer hält e5 fest. [%cal Gc6e5] [%hint Der Läufer auf b2 zielt auf deinen Bauern.] }
+( 3... Bd6 )
+4. Bb5 { Weiß fesselt den Verteidiger von e5. Droht: Lxe5. [%cal Rb2e5] }
+4... Bd6 { Du deckst e5 mit dem Läufer. [%cal Gd6e5] [%hint Schütze den Königsbauern mit deinem Läufer.] }
+5. f4 { Weiß greift e5 noch einmal an. Droht: fxe5. [%cal Rf4e5] }
+5... f6 { ...f6 hält dein Zentrum zusammen. [%cal Gf6e5] [%hint Deck e5 mit dem f-Bauern.] }
+( 5... exf4? { Lxg7 gewinnt den Turm auf h8. } )
+6. fxe5 { Weiß nimmt und öffnet die Diagonale zum eigenen König. Droht: exd6. [%cal Re5d6] }
+6... fxe5 { Du behältst zwei starke Bauern in der Mitte. [%csl Yd5,Ye5] [%hint Schlag mit dem Bauern zurück.] }
+7. Bxc6+ { Weiß tauscht den Verteidiger. e5 steht trotzdem fest. }
+7... bxc6 { Läuferpaar, breites Zentrum und ...Dh4+ liegt bereit. [%cal Gd8h4] [%hint Schlag zum Zentrum hin zurück.] }
+*

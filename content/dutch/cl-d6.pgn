@@ -1,4 +1,22 @@
 [Event "Dutch: Klassisch 2.Sf3 7.Sc3"]
 [Result "*"]
 
-1. d4 { Weiß besetzt die Mitte. } 1... f5 { Schwarz nimmt e4 ins Visier. [%hint Kontrolliere e4 mit dem Flügelbauern.] } 2. Nf3 { Weiß entwickelt. } 2... Nf6 { Schwarz entwickelt. [%hint Entwickle den Springer, er deckt e4.] } 3. g3 { Weiß fianchettiert. } 3... e6 { Schwarz stützt f5. [%hint Öffne den Läufer f8 und stütze d5.] } 4. Bg2 { Weiß stellt den Läufer. } 4... Be7 { Schwarz stellt den Läufer. [%hint Entwickle den Läufer und bereite die Rochade vor.] } 5. O-O { Weiß rochiert. } 5... O-O { Schwarz rochiert. [%hint Bring den König in Sicherheit.] } 6. c4 { Weiß nimmt Raum am Damenflügel. } 6... d6 { Flexibel: ...Se4 und ...Dh5 bleiben möglich. [%hint Stütze e5 und halte den Aufbau flexibel.] } 7. Nc3 { Schwarz plant ...Qe8 und Königsflügel. } 7... Qe8 { Dame zum Königsflügel. [%cal Gd8e8] [%hint Die Dame wandert zum Königsflügel.] } 8. Qc2 { Die Dame geht nach h5. } 8... Qh5 { Druck auf h-Linie und e2. [%cal Gh5h2] [%hint Die Dame übt Druck am Königsflügel aus.] } 9. b3 { Weiß bremst den Angriff. } 9... Nc6 { Greift d4 an. [%cal Gc6d4] [%hint Entwickle den Springer mit Druck auf d4.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... f5 { Du kontrollierst e4 und willst später am Königsflügel angreifen. [%cal Gf5e4] [%hint Kontrolliere e4 mit dem Flügelbauern.] }
+2. Nf3 { Weiß entwickelt und kontrolliert e5. }
+2... Nf6 { Zweiter Wächter für e4, dein wichtigstes Feld. [%cal Gf6e4] [%hint Entwickle den Springer, er deckt e4.] }
+3. g3 { Weiß will den Läufer nach g2 stellen und um e4 kämpfen. }
+3... e6 { Du öffnest dem Lf8 den Weg. [%cal Gf8e7] [%hint Öffne den Läufer f8 und stütze d5.] }
+4. Bg2 { Der Läufer kämpft um e4 und schützt den König. }
+4... Be7 { Du machst die Rochade frei. [%hint Entwickle den Läufer und bereite die Rochade vor.] }
+5. O-O { Weiß ist sicher. }
+5... O-O { Dein König ist sicher, der Turm steht hinter dem f-Bauern. [%cal Gf8f5] [%hint Bring den König in Sicherheit.] }
+6. c4 { Weiß nimmt Raum und kontrolliert d5. }
+6... d6 { Flexibel: ...Se4 und ...Dh5 bleiben möglich. [%hint Stütze e5 und halte den Aufbau flexibel.] }
+7. Nc3 { Weiß bereitet e4 vor. Mit De8 und Dh5 hältst du dagegen. }
+7... Qe8 { Dame zum Königsflügel. [%cal Gd8e8] [%hint Die Dame wandert zum Königsflügel.] }
+8. Qc2 { Weiß droht, mit e4 die Mitte zu öffnen. Droht: e4. [%cal Re2e4] }
+8... Qh5 { Druck auf h-Linie und e2. [%cal Gh5h2] [%hint Die Dame übt Druck am Königsflügel aus.] }
+9. b3 { Weiß bereitet Lb2 vor. Dein Plan: e5 oder Sg4 mit Blick auf h2. [%cal Gf6g4] }
+9... Nc6 { Greift d4 an. [%cal Gc6d4] [%hint Entwickle den Springer mit Druck auf d4.] }
+*

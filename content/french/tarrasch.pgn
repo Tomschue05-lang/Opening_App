@@ -1,4 +1,26 @@
 [Event "Französisch: Tarrasch 3.Sd2 c5"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] } 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 2... d5 { Der Angriff auf e4: Weiß muss sich entscheiden. [%cal Gd5e4] [%hint Greif e4 mit dem Damenbauern an.] } 3. Nd2 { Weiß entwickelt den Springer nach d2. } 3... c5 { Gegen Tarrasch sofort das Zentrum angreifen. [%cal Gc5d4] [%hint Greif d4 an.] } 4. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: Lb5+. } 4... Qxd5 { Mit der Dame: keine isolierte Struktur. [%hint Nimm mit der Dame zurück.] } 5. Ngf3 { Weiß entwickelt den Springer nach f3. } 5... cxd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. [%hint Tausch auf d4.] } 6. Bc4 { Weiß entwickelt den Läufer nach c4 und greift die Dame d5 an. Droht: Lxd5. } 6... Qd6 { Die Dame steht sicher und deckt d4. [%cal Gd6d4] [%hint Weiche mit der Dame aus und decke d4.] } 7. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: Se4. } 7... Nf6 { Schwarz entwickelt den Springer nach f6. [%hint Entwickle den Königsspringer.] } 8. Nb3 { Weiß zieht den Springer nach b3. } 8... Nc6 { Deckt d4 noch einmal. [%hint Decke d4 mit dem Damenspringer.] } 9. Nbxd4 { Weiß schlägt den Bauern auf d4 und tauscht ab. Droht: Sb5. } 9... Nxd4 { Schwarz schlägt den Springer auf d4 und tauscht ab. Droht: Sc6. [%hint Tausch die Springer.] } 10. Nxd4 { Weiß schlägt den Springer auf d4 und tauscht ab. Droht: Sb5. } 10... a6 { Verhindert Sb5 und Lb5+, dann ...Dc7 und ...Ld6. [%cal Rd4b5] [%hint Nimm dem Springer das Feld b5.] } 11. Re1 { Weiß stellt den Turm nach e1. } 11... Qc7 { Die Dame verlässt die d-Linie, ...Ld6 folgt. [%cal Gf8d6] [%hint Bring die Dame weg von der d-Linie.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] }
+2. d4 { Weiß nimmt die Mitte. }
+2... d5 { Der Angriff auf e4: Weiß muss sich entscheiden. [%cal Gd5e4] [%hint Greif e4 mit dem Damenbauern an.] }
+3. Nd2 { Weiß deckt e4 und vermeidet die Fesselung Lb4. }
+3... c5 { Gegen Tarrasch sofort das Zentrum angreifen. [%cal Gc5d4] [%hint Greif d4 an.] }
+4. exd5 { Weiß tauscht in der Mitte. Droht: dxe6. [%cal Rd5e6] }
+4... Qxd5 { Mit der Dame: keine isolierte Struktur. [%hint Nimm mit der Dame zurück.] }
+5. Ngf3 { Weiß entwickelt und greift d4 noch einmal an. }
+5... cxd4 { Du nimmst und lockst die weißen Figuren zur Rückeroberung. [%hint Tausch auf d4.] }
+6. Bc4 { Weiß jagt die Dame. Droht: Lxd5. [%cal Rc4d5] }
+6... Qd6 { Die Dame steht sicher und deckt d4. [%cal Gd6d4] [%hint Weiche mit der Dame aus und decke d4.] }
+7. O-O { Weiß ist sicher. Droht: Se4. [%cal Rd2e4] }
+7... Nf6 { Du entwickelst und bewachst e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+8. Nb3 { Weiß greift d4 an und holt den Bauern zurück. }
+8... Nc6 { Deckt d4 noch einmal. [%hint Decke d4 mit dem Damenspringer.] }
+9. Nbxd4 { Weiß hat den Bauern zurück und steht aktiv. }
+9... Nxd4 { Du tauschst, um die Stellung zu entspannen. [%hint Tausch die Springer.] }
+10. Nxd4 { Weiß nimmt zurück. Droht: Sb5. [%cal Rd4b5] }
+10... a6 { Verhindert Sb5 und Lb5+, dann ...Dc7 und ...Ld6. [%cal Rd4b5] [%hint Nimm dem Springer das Feld b5.] }
+11. Re1 { Weiß besetzt die halboffene e-Linie und schaut nach e6. }
+11... Qc7 { Die Dame verlässt die d-Linie, ...Ld6 folgt. [%cal Gf8d6] [%hint Bring die Dame weg von der d-Linie.] }
+*

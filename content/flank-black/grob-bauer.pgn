@@ -1,4 +1,20 @@
 [Event "Flank Openings: Grob 1.g4 d5: Bauer und 7...Tb8"]
 [Result "*"]
 
-1. g4 { Weiß zieht den Bauern nach g4. } 1... d5 { Du greifst g4 sofort an. [%cal Gc8g4] [%hint Der Flankenbauer steht allein, attackiere ihn.] } 2. Bg2 { Weiß entwickelt den Läufer nach g2. } 2... Bxg4 { Du holst einen Bauern und drückst auf e2. [%cal Gg4e2] [%hint Nimm den angebotenen Bauern.] } 3. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. Droht: cxd5. } 3... c6 { ...c6 stützt d5 gegen den Angriff. [%cal Gc6d5] [%hint Deck deinen Zentrumsbauern mit einem Nachbarn.] } ( 3... Be6 $2 { Nach Db3 fällt dein Extrabauer auf b7. } ) 4. cxd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: Db3. } 4... cxd5 { Du schlägst zurück und behältst dein Zentrum. [%csl Yd5] [%hint Halte das Zentrum mit einem Bauern.] } 5. Qb3 { Weiß stellt die Dame nach b3 und greift den Bauern b7 an. Droht: Lxd5. } 5... Nf6 { Du deckst d5 und gibst dafür b7 her. [%cal Gf6d5,Rb3b7] [%hint Verteidige das Zentrum, b7 darfst du opfern.] } ( 5... e6 $2 { Da4+ gibt Schach und danach fällt der Lg4. } ) 6. Qxb7 { Weiß schlägt den Bauern auf b7 und gewinnt Material. Droht: Dxa8. } 6... Nbd7 { Jetzt deckt deine Dame den Ta8. [%cal Gd8a8] [%hint Entwickle so, dass die Reihe frei wird.] } 7. Nc3 { Weiß entwickelt den Springer nach c3. Droht: Sxd5. } 7... Rb8 { Der Turm jagt die Dame auf b7. [%cal Gb8b7] [%hint Greif die eingedrungene Dame an.] } *
+1. g4 { Grob: Weiß schwächt den Königsflügel. Der Bauer hängt am Lc8. [%cal Gc8g4] }
+1... d5 { Du greifst g4 sofort an. [%cal Gc8g4] [%hint Der Flankenbauer steht allein, attackiere ihn.] }
+2. Bg2 { Weiß opfert den Bauern g4 für Druck auf d5. }
+2... Bxg4 { Du holst einen Bauern und drückst auf e2. [%cal Gg4e2] [%hint Nimm den angebotenen Bauern.] }
+3. c4 { Weiß greift d5 an. Droht: cxd5. [%cal Rc4d5] }
+3... c6 { ...c6 stützt d5 gegen den Angriff. [%cal Gc6d5] [%hint Deck deinen Zentrumsbauern mit einem Nachbarn.] }
+( 3... Be6? { Nach Db3 fällt dein Extrabauer auf b7. } )
+4. cxd5 { Weiß tauscht. Droht: Sc3 mit weiterem Druck auf d5. [%cal Rb1c3] }
+4... cxd5 { Du schlägst zurück und behältst dein Zentrum. [%csl Yd5] [%hint Halte das Zentrum mit einem Bauern.] }
+5. Qb3 { Weiß greift d5 und b7 an. Droht: Lxd5. [%cal Rg2d5] }
+5... Nf6 { Du deckst d5 und gibst dafür b7 her. [%cal Gf6d5,Rb3b7] [%hint Verteidige das Zentrum, b7 darfst du opfern.] }
+( 5... e6? { Da4+ gibt Schach und danach fällt der Lg4. } )
+6. Qxb7 { Weiß nimmt den Bauern, die Dame gerät aber in Gefahr. Droht: Dxa8. [%cal Rb7a8] }
+6... Nbd7 { Jetzt deckt deine Dame den Ta8. [%cal Gd8a8] [%hint Entwickle so, dass die Reihe frei wird.] }
+7. Nc3 { Weiß greift d5 an. Dein Turm jagt jetzt die Dame. Droht: Sxd5. [%cal Rc3d5] }
+7... Rb8 { Der Turm jagt die Dame auf b7. [%cal Gb8b7] [%hint Greif die eingedrungene Dame an.] }
+*

@@ -1,4 +1,22 @@
 [Event "Französisch: Abtausch 4.c4"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] } 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 2... d5 { Der Angriff auf e4: Weiß muss sich entscheiden. [%cal Gd5e4] [%hint Greif e4 mit dem Damenbauern an.] } 3. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: dxe6. } 3... exd5 { Schwarz schlägt den Bauern auf d5 und gewinnt Material. [%hint Nimm zurück.] } 4. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. } 4... Nf6 { Schwarz entwickelt den Springer nach f6. [%hint Entwickle den Königsspringer.] } 5. Nc3 { Weiß entwickelt den Springer nach c3. } 5... Bb4 { Fesselt den Sc3 und drückt auf d4. [%cal Gb4c3] [%hint Fessle den Springer auf c3.] } 6. Nf3 { Weiß entwickelt den Springer nach f3. } 6... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. [%hint Rochiere.] } 7. Be2 { Weiß entwickelt den Läufer nach e2. } 7... dxc4 { Weiß bekommt einen isolierten d-Bauern. [%csl Gd4] [%hint Schlag auf c4.] } 8. Bxc4 { Weiß schlägt den Bauern auf c4 und gewinnt Material. } 8... Nbd7 { Schwarz entwickelt den Springer nach d7. Droht: Te8+. [%hint Entwickle den Damenspringer.] } 9. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 9... Nb6 { Der Springer vertreibt den Lc4 und blockiert später d5. [%cal Gb6c4,Gb6d5] [%hint Greif den Läufer auf c4 an.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] }
+2. d4 { Weiß nimmt die Mitte. }
+2... d5 { Der Angriff auf e4: Weiß muss sich entscheiden. [%cal Gd5e4] [%hint Greif e4 mit dem Damenbauern an.] }
+3. exd5 { Weiß tauscht. Dein Lc8 wird dadurch frei. Droht: dxe6. [%cal Rd5e6] }
+3... exd5 { Du nimmst zurück, der Lc8 ist frei. [%cal Gc8g4] [%hint Nimm zurück.] }
+4. c4 { Weiß greift d5 an und will ein offenes Spiel. }
+4... Nf6 { Du deckst d5 und entwickelst. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
+5. Nc3 { Zweiter Angreifer auf d5. }
+5... Bb4 { Fesselt den Sc3 und drückt auf d4. [%cal Gb4c3] [%hint Fessle den Springer auf c3.] }
+6. Nf3 { Weiß entwickelt. }
+6... O-O { Dein König ist sicher. [%cal Gf8e8] [%hint Rochiere.] }
+7. Be2 { Weiß macht die Rochade frei. }
+7... dxc4 { Weiß bekommt einen isolierten d-Bauern. [%csl Gd4] [%hint Schlag auf c4.] }
+8. Bxc4 { Weiß nimmt zurück. Der Bauer d4 steht jetzt allein. [%csl Gd4] }
+8... Nbd7 { Der Springer geht nach b6 und jagt den Lc4. [%cal Gd7b6] [%hint Entwickle den Damenspringer.] }
+9. O-O { Weiß ist sicher. }
+9... Nb6 { Der Springer vertreibt den Lc4 und blockiert später d5. [%cal Gb6c4,Gb6d5] [%hint Greif den Läufer auf c4 an.] }
+*

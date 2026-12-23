@@ -1,4 +1,20 @@
 [Event "Dutch: 2.Sc3 und 3.Lg5"]
 [Result "*"]
 
-1. d4 { Weiß besetzt die Mitte. } 1... f5 { Schwarz nimmt e4 ins Visier. [%hint Kontrolliere e4 mit dem Flügelbauern.] } 2. Nc3 { Weiß entwickelt. Droht: e4. } 2... Nf6 { Schwarz entwickelt. [%hint Entwickle den Springer, er deckt e4.] } 3. Bg5 { Weiß fesselt. } 3... e6 { Gibt dem Läufer f8 Platz. [%hint Öffne den Läufer f8 und stütze d5.] } 4. e4 { Weiß öffnet mit e4. Droht: e5. } 4... fxe4 { Weiß nimmt zurück. Droht: Lb4. [%hint Nimm den Bauern in der Mitte.] } 5. Nxe4 { Weiß holt zurück. Droht: Ld3. } 5... Be7 { Du entfesselst mit Tausch auf f6. [%cal Ge7f6] [%hint Entwickle den Läufer und bereite die Rochade vor.] } 6. Bxf6 { Schwarz tauscht auf f6. Droht: Lxg7. } 6... Bxf6 { Läuferpaar und Druck auf d4. [%cal Gf6d4] [%hint Schlag zurück und behalte das Läuferpaar.] } 7. c3 { Schwarz nimmt mit dem Läufer. } 7... O-O { Weiß rochiert. [%hint Bring den König in Sicherheit.] } 8. Nf3 { Weiß entwickelt. } 8... b6 { Läufer kommt nach b7. [%cal Gc8b7] [%hint Bereite die lange Diagonale für den Läufer vor.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... f5 { Du kontrollierst e4 und willst später am Königsflügel angreifen. [%cal Gf5e4] [%hint Kontrolliere e4 mit dem Flügelbauern.] }
+2. Nc3 { Weiß will sofort e4 spielen. Droht: e4. [%cal Re2e4] }
+2... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Entwickle den Springer, er deckt e4.] }
+3. Bg5 { Weiß greift deinen Wächter von e4 an. }
+3... e6 { Gibt dem Läufer f8 Platz. [%hint Öffne den Läufer f8 und stütze d5.] }
+4. e4 { Weiß öffnet die Mitte. Droht: e5 gegen den gefesselten Springer. [%cal Re4e5] }
+4... fxe4 { Du nimmst und lenkst den Springer nach e4. [%hint Nimm den Bauern in der Mitte.] }
+5. Nxe4 { Weiß nimmt zurück und greift den gefesselten Sf6 an. Droht: Sxf6+. [%cal Re4f6] }
+5... Be7 { Du entfesselst mit Tausch auf f6. [%cal Ge7f6] [%hint Entwickle den Läufer und bereite die Rochade vor.] }
+6. Bxf6 { Weiß tauscht. Du nimmst mit dem Läufer und bekommst das Läuferpaar. Droht: Lxg7. [%cal Rf6g7] }
+6... Bxf6 { Läuferpaar und Druck auf d4. [%cal Gf6d4] [%hint Schlag zurück und behalte das Läuferpaar.] }
+7. c3 { Weiß deckt d4, das dein Lf6 angreift. }
+7... O-O { Dein König ist sicher, der Turm steht auf der offenen f-Linie. [%cal Gf8f2] [%hint Bring den König in Sicherheit.] }
+8. Nf3 { Weiß entwickelt und deckt d4. }
+8... b6 { Läufer kommt nach b7. [%cal Gc8b7] [%hint Bereite die lange Diagonale für den Läufer vor.] }
+*
