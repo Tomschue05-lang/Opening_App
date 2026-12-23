@@ -1,29 +1,30 @@
 [Event "Alien Gambit: a-c5"]
 [Result "*"]
 
-1. e4 { Du besetzt die Mitte. Droht: d4. [%cal Gd2d4] [%hint Beginne mit dem Königsbauern.] }
-1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
-2. d4 { Zwei Bauern in der Mitte. [%cal Gd4e5] [%hint Stell den zweiten Bauern ins Zentrum.] }
-2... d5 { Schwarz greift e4 an. Droht: ...dxe4. [%cal Rd5e4] }
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%cal Gd2d4] [%hint Beginne mit dem Königsbauern.] }
+1... c6 { Caro-Kann: Schwarz bereitet d5 vor und will dein Zentrum angreifen. [%cal Rd7d5] }
+2. d4 { Du nimmst mit zwei Bauern die ganze Mitte. [%cal Gd4e5] [%hint Stell den zweiten Bauern ins Zentrum.] }
+2... d5 { Schwarz greift e4 an. Droht: dxe4. [%cal Rd5e4] }
 3. Nc3 { Du deckst e4. [%cal Gc3e4] [%hint Decke e4 mit dem Springer.] }
-3... dxe4 { Schwarz tauscht in der Mitte. [%cal Rd5e4] }
-4. Nxe4 { Der Springer steht stark. [%cal Ge4g5] [%hint Schlag zurück.] }
-4... Nf6 { Schwarz greift deinen Springer an. Droht: ...Sxe4. [%cal Rf6e4] }
+3... dxe4 { Schwarz tauscht im Zentrum, damit der Lc8 später frei herauskommt. [%cal Rd5e4] }
+4. Nxe4 { Der Springer steht stark und schaut nach g5, dem Startpunkt des Gambits. [%cal Ge4g5] [%hint Schlag zurück.] }
+4... Nf6 { Schwarz greift deinen Springer an und erlaubt den Doppelbauern auf f6. Droht: Sxe4. [%cal Rf6e4] }
 5. Ng5 { Statt zu tauschen: Der Springer zielt auf f7 und e6. [%cal Gg5f7] [%hint Zieh den Springer Richtung f7, statt zu tauschen.] }
 5... h6 { Schwarz verjagt den Springer. Droht: ...hxg5. [%cal Rh6g5] }
 6. Nxf7 { Das Opfer: Du holst den König heraus. Droht: Sxh8. [%cal Gf7h8] [%hint Nicht zurückziehen. Schlag auf f7.] }
-6... Kxf7 { Schwarz nimmt. Er hat eine Figur mehr, aber keine Rochade. }
+6... Kxf7 { Schwarz nimmt die Figur. Der König steht jetzt offen und darf nicht mehr rochieren. }
 7. Nf3 { Entwickeln. Droht: Se5+ mit Schach. [%cal Gf3e5] [%hint Entwickle den zweiten Springer Richtung e5.] }
-7... c5 { Schwarz greift d4 an. Droht: ...cxd4. [%cal Rc5d4] }
-8. Bc4+ { Schach auf der Diagonale zum König. [%cal Gc4f7] [%hint Bring den Läufer mit Schach auf die Diagonale zu f7.] }
-8... e6 { Schwarz blockt die Diagonale. }
+7... c5 { Die stärkste Antwort: Schwarz greift d4 an und will die Mitte öffnen. Droht: cxd4. [%cal Rc5d4] }
+8. Bc4+ { Schach auf der offenen Diagonale. Schwarz muss einen Bauern nach e6 stellen und sperrt den Lc8 ein. [%cal Gc4f7] [%hint Bring den Läufer mit Schach auf die Diagonale zu f7.] }
+8... e6 { Schwarz blockt. Jetzt ist e6 dein Angriffsziel. }
 9. Qe2 { Druck auf e6. [%cal Ge2e6] [%hint Stell die Dame hinter den Läufer gegen e6.] }
-9... Nc6 { Mehr Druck auf d4. [%cal Rc6d4] }
+9... Nc6 { Schwarz greift d4 zum zweiten Mal an und kontrolliert e5. [%cal Rc6d4] }
 10. Be3 { Du deckst d4. [%cal Ge3d4] [%hint Deck den Bauern d4.] }
-10... Qa5+ { Schwarz gibt Schach. }
+10... Qa5+ { Schwarz stört deine lange Rochade mit Schach. }
 11. c3 { Du blockst und stützt d4. [%cal Gc3d4] [%hint Blocke das Schach mit dem c-Bauern.] }
-11... cxd4 { Schwarz nimmt. }
-12. Bxd4 { Der Läufer zielt jetzt auf f6 und g7. [%cal Gd4f6] [%hint Nimm mit dem Läufer.] }
-12... Be7 { Schwarz deckt f6. }
+11... cxd4 { Schwarz öffnet die Mitte. Droht: dxe3. [%cal Rd4e3] }
+12. Bxd4 { Der Läufer nimmt zurück und beherrscht e5. Mit Se5+ drohst du weiter. [%cal Gd4f6] [%hint Nimm mit dem Läufer.] }
+12... Be7 { Schwarz entwickelt und macht dem Turm h8 den Weg frei. }
 13. O-O-O { Lange Rochade: Turm sofort ins Spiel. Droht: Se5+ und g4. [%cal Gg2g4] [%hint Rochiere so, dass ein Turm sofort mitspielt.] }
-13... Rd8 { Schwarz deckt und will ...Kg8. [%cal Rd8d4] } *
+13... Rd8 { Schwarz stellt sich deinem Turm entgegen. Der König will nach g8 verschwinden. [%cal Rd8d4] }
+*

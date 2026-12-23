@@ -1,24 +1,25 @@
 [Event "Alien Gambit: a-sbd7"]
 [Result "*"]
 
-1. e4 { Du besetzt die Mitte. Droht: d4. [%cal Gd2d4] [%hint Beginne mit dem Königsbauern.] }
-1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
-2. d4 { Zwei Bauern in der Mitte. [%cal Gd4e5] [%hint Stell den zweiten Bauern ins Zentrum.] }
-2... d5 { Schwarz greift e4 an. Droht: ...dxe4. [%cal Rd5e4] }
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%cal Gd2d4] [%hint Beginne mit dem Königsbauern.] }
+1... c6 { Caro-Kann: Schwarz bereitet d5 vor und will dein Zentrum angreifen. [%cal Rd7d5] }
+2. d4 { Du nimmst mit zwei Bauern die ganze Mitte. [%cal Gd4e5] [%hint Stell den zweiten Bauern ins Zentrum.] }
+2... d5 { Schwarz greift e4 an. Droht: dxe4. [%cal Rd5e4] }
 3. Nc3 { Du deckst e4. [%cal Gc3e4] [%hint Decke e4 mit dem Springer.] }
-3... dxe4 { Schwarz tauscht in der Mitte. [%cal Rd5e4] }
-4. Nxe4 { Der Springer steht stark. [%cal Ge4g5] [%hint Schlag zurück.] }
-4... Nf6 { Schwarz greift deinen Springer an. Droht: ...Sxe4. [%cal Rf6e4] }
+3... dxe4 { Schwarz tauscht im Zentrum, damit der Lc8 später frei herauskommt. [%cal Rd5e4] }
+4. Nxe4 { Der Springer steht stark und schaut nach g5, dem Startpunkt des Gambits. [%cal Ge4g5] [%hint Schlag zurück.] }
+4... Nf6 { Schwarz greift deinen Springer an und erlaubt den Doppelbauern auf f6. Droht: Sxe4. [%cal Rf6e4] }
 5. Ng5 { Statt zu tauschen: Der Springer zielt auf f7 und e6. [%cal Gg5f7] [%hint Zieh den Springer Richtung f7, statt zu tauschen.] }
 5... h6 { Schwarz verjagt den Springer. Droht: ...hxg5. [%cal Rh6g5] }
 6. Nxf7 { Das Opfer: Du holst den König heraus. Droht: Sxh8. [%cal Gf7h8] [%hint Nicht zurückziehen. Schlag auf f7.] }
-6... Kxf7 { Schwarz nimmt. Er hat eine Figur mehr, aber keine Rochade. }
+6... Kxf7 { Schwarz nimmt die Figur. Der König steht jetzt offen und darf nicht mehr rochieren. }
 7. Nf3 { Entwickeln. Droht: Se5+ mit Schach. [%cal Gf3e5] [%hint Entwickle den zweiten Springer Richtung e5.] }
-7... Nbd7 { Schwarz entwickelt und deckt e5. }
+7... Nbd7 { Schwarz deckt e5, damit dein Springer dort nicht mit Schach auftaucht. }
 8. Bd3 { Der Läufer zielt auf g6. [%cal Gd3g6] [%hint Entwickle den Läufer Richtung König.] }
-8... e6 { Solide. }
+8... e6 { Schwarz öffnet dem Läufer den Weg. Droht: Ld6 mit bequemer Entwicklung. [%cal Rf8d6] }
 9. Bf4 { Der zweite Läufer nimmt e5 unter Kontrolle. [%cal Gf4e5] [%hint Entwickle den schwarzfeldrigen Läufer.] }
-9... Bb4+ { Schwarz entwickelt mit Schach. }
-10. c3 { Du blockst mit Tempo auf den Läufer. [%cal Gc3b4] [%hint Blocke mit dem Bauern und greif den Läufer an.] }
-10... Ba5 { Der Läufer weicht. }
-11. O-O { König sicher, Te1 kommt. [%cal Gf1e1] [%hint Bring den König in Sicherheit.] } *
+9... Bb4+ { Schwarz gibt Schach, um deine Entwicklung zu stören. }
+10. c3 { Du blockst mit Tempo. Droht: cxb4. [%cal Gc3b4] [%hint Blocke mit dem Bauern und greif den Läufer an.] }
+10... Ba5 { Der Läufer weicht aus und steht am Rand weit weg vom König. }
+11. O-O { König sicher, Te1 kommt. [%cal Gf1e1] [%hint Bring den König in Sicherheit.] }
+*

@@ -1,18 +1,19 @@
 [Event "Alien Gambit: z-g6"]
 [Result "*"]
 
-1. e4 { Du besetzt die Mitte. Droht: d4. [%cal Gd2d4] [%hint Beginne mit dem Königsbauern.] }
-1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
-2. d4 { Zwei Bauern in der Mitte. [%cal Gd4e5] [%hint Stell den zweiten Bauern ins Zentrum.] }
-2... d5 { Schwarz greift e4 an. Droht: ...dxe4. [%cal Rd5e4] }
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%cal Gd2d4] [%hint Beginne mit dem Königsbauern.] }
+1... c6 { Caro-Kann: Schwarz bereitet d5 vor und will dein Zentrum angreifen. [%cal Rd7d5] }
+2. d4 { Du nimmst mit zwei Bauern die ganze Mitte. [%cal Gd4e5] [%hint Stell den zweiten Bauern ins Zentrum.] }
+2... d5 { Schwarz greift e4 an. Droht: dxe4. [%cal Rd5e4] }
 3. Nc3 { Du deckst e4. [%cal Gc3e4] [%hint Decke e4 mit dem Springer.] }
-3... dxe4 { Schwarz tauscht in der Mitte. [%cal Rd5e4] }
-4. Nxe4 { Der Springer steht stark. [%cal Ge4g5] [%hint Schlag zurück.] }
-4... Nf6 { Schwarz greift deinen Springer an. Droht: ...Sxe4. [%cal Rf6e4] }
+3... dxe4 { Schwarz tauscht im Zentrum, damit der Lc8 später frei herauskommt. [%cal Rd5e4] }
+4. Nxe4 { Der Springer steht stark und schaut nach g5, dem Startpunkt des Gambits. [%cal Ge4g5] [%hint Schlag zurück.] }
+4... Nf6 { Schwarz greift deinen Springer an und erlaubt den Doppelbauern auf f6. Droht: Sxe4. [%cal Rf6e4] }
 5. Ng5 { Statt zu tauschen: Der Springer zielt auf f7 und e6. [%cal Gg5f7] [%hint Zieh den Springer Richtung f7, statt zu tauschen.] }
-5... g6 { Schwarz will ...Lg7 und vergisst f7. }
-6. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Ziel mit dem Läufer auf f7.] }
+5... g6 { Schwarz verstellt deinem Ld3 die Diagonale nach h7, schwächt aber f7 und die dunklen Felder. }
+6. Bc4 { Zwei Angreifer auf f7: Läufer und Springer. Droht: Lxf7+. [%cal Gc4f7] [%hint Ziel mit dem Läufer auf f7.] }
 6... Bh6 { Fehler! Der Läufer deckt f7 nicht. Richtig war ...e6. }
-7. Bxf7+ { Schlag zu: Der König darf nicht nehmen. [%cal Gf7e8] [%hint Opfere den Läufer mit Schach.] }
+7. Bxf7+ { Bauer weg und Schach. Der König verliert die Rochade. [%cal Gf7e8] [%hint Opfere den Läufer mit Schach.] }
 7... Kf8 { Nimmt der König, folgt Se6 mit Damengewinn. }
-8. Bb3 { Der Läufer zieht zurück, du hast einen Bauern und den Angriff. [%cal Gg5e6] [%hint Zieh den Läufer in Sicherheit.] } *
+8. Bb3 { Der Läufer zieht zurück, du hast einen Bauern und den Angriff. [%cal Gg5e6] [%hint Zieh den Läufer in Sicherheit.] }
+*

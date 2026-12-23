@@ -3,15 +3,16 @@
 
 1. e4 { Weiß besetzt die Mitte. Droht: d4 mit zwei Bauern im Zentrum. [%cal Re4d5] }
 1... Nf6 { Du greifst e4 an und lockst den Bauern nach vorn. [%cal Gf6e4] [%hint Greif e4 mit dem Springer an.] }
-2. e5 { Weiß verjagt den Springer. Droht: exf6. [%cal Re5f6] }
+2. e5 { Weiß nimmt die Einladung an und greift den Springer an. Droht: exf6. [%cal Re5f6] }
 2... Nd5 { Der Springer steht zentral. Später greifst du e5 an. [%cal Gd5f4] [%hint Zieh den Springer in die Mitte.] }
-3. Bc4 { Der Läufer greift deinen Springer an. [%cal Rc4d5] }
-3... Nb6 { Zurück mit Angriff auf den Läufer. [%cal Gb6c4] [%hint Zieh zurück und greif den Läufer an.] }
-4. Bb3 { Der Läufer zielt weiter auf f7. [%cal Rb3f7] }
+3. Bc4 { Weiß greift den Springer ein zweites Mal an, statt das Zentrum zu besetzen. Droht: Lxd5. [%cal Rc4d5] }
+3... Nb6 { Der Springer weicht aus und greift dabei den Läufer an. [%cal Gb6c4] [%hint Zieh zurück und greif den Läufer an.] }
+4. Bb3 { Der Läufer bringt sich in Sicherheit und schaut weiter auf f7. [%cal Rb3f7] }
 4... c5 { Raum am Damenflügel. Droht: ...c4 fängt den Läufer. [%cal Gc5c4] [%hint Bedroh den Läufer mit dem c-Bauern.] }
-5. d3 { Weiß rettet den Läufer: c4 ist gedeckt. [%cal Rd3c4] }
-5... Nc6 { Du greifst e5 an. [%cal Gc6e5] [%hint Entwickle gegen e5.] }
-6. Nf3 { Deckt e5. }
-6... d6 { Jetzt fällt die Stütze von e5. [%cal Gd6e5] [%hint Greif e5 an.] }
-7. exd6 { Weiß tauscht. }
-7... exd6 { Alles frei, du stehst gut. [%cal Gf8e7] [%hint Schlag so, dass der Läufer frei wird.] } *
+5. d3 { Weiß stützt das Zentrum nur zaghaft. d4 geht nicht mehr so leicht, weil dein c5 dorthin zielt. [%cal Rd3c4] }
+5... Nc6 { Der Springer greift e5 an. [%cal Gc6e5] [%hint Entwickle gegen e5.] }
+6. Nf3 { Weiß deckt e5 und bereitet die Rochade vor. }
+6... d6 { Dritter Schritt gegen e5: Jetzt muss Weiß den Bauern tauschen oder aufgeben. [%cal Gd6e5] [%hint Greif e5 an.] }
+7. exd6 { Weiß tauscht, bevor e5 verloren geht. Droht: dxe7. [%cal Rd6e7] }
+7... exd6 { Nimm mit dem e-Bauern: Der Lf8 und die Rochade werden frei. [%cal Gf8e7] [%hint Schlag so, dass der Läufer frei wird.] }
+*

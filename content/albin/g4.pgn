@@ -2,18 +2,19 @@
 [Result "*"]
 
 1. d4 { Weiß besetzt die Mitte. Droht: e4 mit zwei Bauern im Zentrum. [%cal Re2e4] }
-1... d5 { Du hältst dagegen und verhinderst e4. [%cal Gd5e4] [%hint Nimm Raum im Zentrum.] }
+1... d5 { Du hältst Weiß davon ab, mit e4 das ganze Zentrum zu nehmen, und öffnest dem Lc8 den Weg. [%cal Gd5e4] [%hint Nimm Raum im Zentrum.] }
 2. c4 { Damengambit: Weiß greift d5 an. Droht: cxd5. [%cal Rc4d5] }
 2... e5 { Gegenschlag statt Verteidigung: Du opferst einen Bauern. Droht: exd4. [%cal Ge5d4] [%hint Greif das Zentrum mit dem e-Bauern an.] }
-3. dxe5 { Weiß nimmt den Bauern. Droht: cxd5 mit einem zweiten Bauern. [%cal Rc4d5] }
+3. dxe5 { Weiß nimmt den angebotenen Bauern. Jetzt droht cxd5, dann hätte Weiß einfach einen Bauern mehr. [%cal Rc4d5] }
 3... d4 { Der Keil: d4 nimmt Weiß die Felder c3 und e3. [%cal Gd4c3,Gd4e3] [%hint Schlag nicht zurück, schieb deinen d-Bauern nach vorn.] }
 4. Nf3 { Der Springer deckt e5. Droht: Sxd4 oder Dxd4. [%cal Rf3d4] }
 4... Nc6 { Du deckst d4 und greifst e5 an. [%cal Gc6e5,Gc6d4] [%hint Entwickle den Damenspringer: Er deckt d4.] }
 5. g3 { Der Läufer soll nach g2. Von dort drückt er auf b7. [%cal Rf1g2] }
 5... Bg4 { Du fesselst den Sf3 an e2: Er deckt e5 und zielt auf d4. [%cal Gg4f3] [%hint Fessle den Verteidiger von e5.] }
-6. Bg2 { Weiß deckt f3 ein zweites Mal. Droht: h3. [%cal Rh2h3] }
+6. Bg2 { Der Läufer zielt auf die lange Diagonale bis b7, dorthin, wo dein König nach 0-0-0 steht. [%cal Rh2h3] }
 6... Qd7 { Die Dame deckt d4 und den Lg4. Danach lange Rochade. [%cal Gd7d4,Gd7g4] [%hint Verbinde Dame und Läufer.] }
 7. Nbd2 { Der Springer deckt f3. Er will nach b3 gegen d4. [%cal Rd2b3] }
 7... O-O-O { König weg, Turm hinter den Keil. [%cal Gd8d4] [%hint Rochiere lang.] }
-8. O-O { Weiß rochiert und plant b4 gegen deinen König. [%cal Rb2b4] }
-8... Nge7 { Der Springer geht nach g6 gegen e5. Weiß steht besser, spiel aktiv mit ...h5. [%cal Ge7g6] [%hint Entwickle den Königsspringer Richtung g6.] } *
+8. O-O { Weiß ist sicher und beginnt gleich das Rennen: Db3 oder b4 gegen deinen König. [%cal Rb2b4] }
+8... Nge7 { Der Springer geht nach g6 gegen e5. Weiß steht besser, spiel aktiv mit ...h5. [%cal Ge7g6] [%hint Entwickle den Königsspringer Richtung g6.] }
+*

@@ -3,13 +3,14 @@
 
 1. e4 { Weiß besetzt die Mitte. Droht: d4 mit zwei Bauern im Zentrum. [%cal Re4d5] }
 1... Nf6 { Du greifst e4 an und lockst den Bauern nach vorn. [%cal Gf6e4] [%hint Greif e4 mit dem Springer an.] }
-2. e5 { Weiß verjagt den Springer. Droht: exf6. [%cal Re5f6] }
+2. e5 { Weiß nimmt die Einladung an und greift den Springer an. Droht: exf6. [%cal Re5f6] }
 2... Nd5 { Der Springer steht zentral. Später greifst du e5 an. [%cal Gd5f4] [%hint Zieh den Springer in die Mitte.] }
 3. Nc3 { Sehr häufig. Weiß will den Springer tauschen. Droht: Sxd5. [%cal Rc3d5] }
 3... Nxc3 { Einfach tauschen, Weiß bekommt einen Doppelbauern. [%cal Gd5c3] [%hint Tausch den Springer.] }
-4. dxc3 { Weiß öffnet die d-Linie. }
-4... d6 { Gegen e5. [%cal Gd6e5] [%hint Greif e5 an.] }
-5. Nf3 { Deckt e5. }
-5... Nc6 { Zweiter Angriff auf e5. [%cal Gc6e5] [%hint Entwickle gegen e5.] }
-6. Bb5 { Weiß fesselt den Sc6, der e5 angreift. [%cal Rb5c6] }
-6... Bd7 { Du löst die Fesselung. [%cal Gd7b5] [%hint Entfessle den Springer.] } *
+4. dxc3 { Weiß nimmt mit dem d-Bauern: Die Dame und der Lc1 kommen schnell heraus. }
+4... d6 { Du greifst e5 sofort an. Bleibt der Bauer dort allein, wird er schwach. [%cal Gd6e5] [%hint Greif e5 an.] }
+5. Nf3 { Weiß deckt e5 und entwickelt. }
+5... Nc6 { Zweiter Angreifer auf e5. [%cal Gc6e5] [%hint Entwickle gegen e5.] }
+6. Bb5 { Weiß fesselt den Sc6 an den König, so verliert e5 einen Angreifer. [%cal Rb5c6] }
+6... Bd7 { Du löst die Fesselung und stellst den Läufer dem Lb5 entgegen. [%cal Gd7b5] [%hint Entfessle den Springer.] }
+*

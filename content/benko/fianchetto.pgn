@@ -1,22 +1,25 @@
+
+
 1. d4 { Weiß besetzt das Zentrum. Droht: e4 mit zwei Bauern in der Mitte. }
 1... Nf6 { Du verhinderst e4. Der Springer kontrolliert die Mitte. [%hint Entwickle den Königsspringer.] }
 2. c4 { Weiß will mehr Raum. Droht: Sc3 und dann e4. }
 2... c5 { Du greifst d4 sofort an. Droht: cxd4. [%hint Greif d4 mit dem c-Bauern an.] }
 3. d5 { Weiß schiebt vorbei und nimmt Raum. Droht: Sc3 und e4. }
 3... b5 { Das Benko-Gambit (deutsch Wolga-Gambit): ein Bauer für offene Linien. Droht: bxc4. [%cal Gb5c4] [%hint Greif c4 mit dem b-Bauern an.] }
-4. cxb5 { Weiß nimmt das Angebot an. Droht: den Mehrbauern mit a4 festzuhalten. }
+4. cxb5 { Weiß nimmt das Gambit an. Du bekommst dafür offene Linien am Damenflügel. }
 4... a6 { Der zweite Angriff auf b5. Droht: axb5 und offene a-Linie. [%hint Greif b5 mit dem a-Bauern an.] }
-5. bxa6 { Weiß tauscht. Du bekommst a- und b-Linie. }
+5. bxa6 { Weiß nimmt den zweiten Bauern. Droht: a7 mit Tempo, darum nimmst du gleich zurück. [%cal Ra6a7] }
 5... Bxa6 { Der Läufer zielt auf f1 und hindert Weiß an der Rochade. [%cal Ga6f1] [%hint Nimm mit dem Läufer zurück.] }
-6. Nc3 { Weiß entwickelt. Droht: e4 mit starkem Zentrum. }
+6. Nc3 { Weiß entwickelt und will e4. Dein La6 verhindert dann die normale Rochade. }
 6... g6 { Der zweite Läufer geht nach g7, auf die lange Diagonale. [%hint Bereite das Fianchetto vor.] }
-7. Nf3 { Weiß entwickelt ruhig und will g3. }
+7. Nf3 { Weiß entwickelt und kontrolliert e5. }
 7... d6 { Deckt c5, öffnet den Weg für ...Sbd7. [%hint Stütze c5.] }
 8. g3 { Weiß fianchettiert, um nicht den Läufer tauschen zu müssen. Droht: Lg2 und 0-0. }
 8... Bg7 { Dein Läufer drückt auf c3 und b2. [%hint Vollende das Fianchetto.] }
-9. Bg2 { Der Läufer stützt d5. }
+9. Bg2 { Der Läufer schützt den König und deckt d5. }
 9... Nbd7 { Der Springer kann nach b6 oder e5. Droht: ...Sb6. [%hint Bring den Damenspringer.] }
-10. Rb1 { Weiß deckt b2 vorbeugend. }
+10. Rb1 { Der Turm verlässt die Diagonale deines Lg7 und deckt b2, dein Hauptziel. [%cal Gg7b2] }
 10... O-O { Sicher und flexibel. [%hint Rochiere.] }
-11. O-O { Weiß ist fertig. Droht: Te1 und e4. }
-11... Qa5 { Du fesselst den Sc3 und zielst auf a2. Droht: ...Tfb8. [%cal Gd8a5] [%hint Aktiviere die Dame.] } *
+11. O-O { Weiß ist sicher. Dein Druck auf a- und b-Linie bleibt dafür dauerhaft. }
+11... Qa5 { Du fesselst den Sc3 und zielst auf a2. Droht: ...Tfb8. [%cal Gd8a5] [%hint Aktiviere die Dame.] }
+*

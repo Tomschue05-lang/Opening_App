@@ -1,22 +1,25 @@
-1. d4 { Weiß besetzt das Zentrum. Droht: e4. }
+
+
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
 1... Nf6 { Du verhinderst e4. [%hint Entwickle den Königsspringer.] }
-2. c4 { Weiß will Raum. Droht: Sc3 und e4. }
+2. c4 { Weiß nimmt Raum und kontrolliert d5. }
 2... c5 { Du greifst d4 sofort an. Droht: cxd4. [%hint Greif d4 an.] }
-3. d5 { Weiß schiebt vorbei. Droht: Sc3 und e4. }
+3. d5 { Weiß rückt vor und gewinnt Raum. Dafür verliert Weiß den Druck auf c5. }
 3... e6 { Du greifst die Spitze an. Droht: exd5. [%hint Greif d5 an.] }
-4. Nc3 { Weiß deckt d5. Droht: e4. }
+4. Nc3 { Weiß deckt d5 und bereitet e4 vor. }
 4... exd5 { Du tauschst und bekommst die halboffene e-Linie. [%hint Schlag auf d5.] }
 5. cxd5 { Weiß bekommt die Bauernmehrheit im Zentrum, du am Damenflügel. }
 5... d6 { Deine Festung: deckt c5, stoppt e4-e5. [%hint Stütze c5 und bremse e5.] }
-6. Nf3 { Weiß entwickelt erst den Springer. }
+6. Nf3 { Weiß entwickelt ruhig und hält sich e4 offen. }
 6... g6 { Du planst ...Lg7. [%hint Bereite das Fianchetto vor.] }
-7. g3 { Weiß fianchettiert. Droht: Lg2 und 0-0. }
+7. g3 { Weiß stellt den Läufer nach g2, um d5 zu stützen. }
 7... Bg7 { Dein Läufer drückt auf c3 und b2. [%hint Entwickle den Läufer.] }
-8. Bg2 { Der Läufer stützt d5. }
-8... O-O { Sicherer König. [%hint Rochiere.] }
-9. O-O { Weiß ist fertig. }
+8. Bg2 { Der Läufer deckt d5 und schützt den König. }
+8... O-O { König in Sicherheit, danach gehört der Turm nach e8. [%cal Gf8e8] [%hint Rochiere.] }
+9. O-O { Weiß ist sicher und plant Sd2-c4 gegen d6. }
 9... Na6 { Der Springer geht nach c7 und hilft bei ...b5. [%hint Bring den Springer an den Rand.] }
-10. Bf4 { Droht: Lxd6. }
+10. Bf4 { Der Läufer greift d6 an. Dein Springer auf c7 stützt später b5. }
 10... Nc7 { Deckt d6 nicht, aber stützt ...b5. [%hint Zieh den Springer nach c7.] }
-11. a4 { Weiß bremst ...b5. }
-11... b6 { Du planst ...La6 und ...Te8. [%hint Bereite ...La6 vor.] } *
+11. a4 { Weiß verhindert b5. Mit b6 und Tb8 bereitest du den Hebel neu vor. }
+11... b6 { Du planst ...La6 und ...Te8. [%hint Bereite ...La6 vor.] }
+*

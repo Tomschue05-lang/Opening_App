@@ -3,15 +3,16 @@
 
 1. e4 { Weiß besetzt die Mitte. Droht: d4 mit zwei Bauern im Zentrum. [%cal Re4d5] }
 1... Nf6 { Du greifst e4 an und lockst den Bauern nach vorn. [%cal Gf6e4] [%hint Greif e4 mit dem Springer an.] }
-2. e5 { Weiß verjagt den Springer. Droht: exf6. [%cal Re5f6] }
+2. e5 { Weiß nimmt die Einladung an und greift den Springer an. Droht: exf6. [%cal Re5f6] }
 2... Nd5 { Der Springer steht zentral. Später greifst du e5 an. [%cal Gd5f4] [%hint Zieh den Springer in die Mitte.] }
-3. d4 { Weiß stützt e5 und baut ein Zentrum. [%cal Rd4e5] }
+3. d4 { Weiß baut das Zentrum auf und stützt e5. [%cal Rd4e5] }
 3... d6 { Der wichtigste Hebel: Du greifst e5 an. [%cal Gd6e5] [%hint Greif den Bauern e5 sofort an.] }
 4. c4 { Weiß vertreibt deinen Springer. Droht: cxd5. [%cal Rc4d5] }
 4... Nb6 { Der Springer weicht aus und greift c4 an. [%cal Gb6c4] [%hint Zieh den Springer zurück, mit Blick auf c4.] }
-5. exd6 { Weiß tauscht. Weniger Raum, dafür keine Schwäche auf e5. }
+5. exd6 { Weiß löst die Spannung selbst auf. Droht: dxc7 mit Angriff auf deine Dame. [%cal Rd6c7] }
 5... exd6 { Sicher: Beide Läufer kommen leicht heraus. [%cal Gf8e7] [%hint Schlag so, dass dein Läufer f8 frei wird.] }
-6. Nc3 { Weiß entwickelt. Droht: c5 vertreibt den Sb6. [%cal Rc4c5] }
+6. Nc3 { Weiß entwickelt und schaut auf d5 und b5. [%cal Rc4c5] }
 6... Be7 { Entwickeln und rochadebereit. [%cal Ge7g5] [%hint Entwickle den Königsläufer.] }
-7. Bd3 { Der Läufer zielt auf h7. [%cal Rd3h7] }
-7... O-O { König weg. Später ...Sc6 und ...Lg4. [%cal Gb8c6] [%hint Bring den König in Sicherheit.] } *
+7. Bd3 { Der Läufer zielt auf h7. Rochiere trotzdem ruhig, denn der Angriff braucht noch viele Züge. [%cal Rd3h7] }
+7... O-O { König weg. Später ...Sc6 und ...Lg4. [%cal Gb8c6] [%hint Bring den König in Sicherheit.] }
+*

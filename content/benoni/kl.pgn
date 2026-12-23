@@ -1,26 +1,29 @@
-1. d4 { Weiß besetzt das Zentrum. Droht: e4. }
+
+
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
 1... Nf6 { Du verhinderst e4. [%hint Entwickle den Königsspringer.] }
-2. c4 { Weiß will Raum. Droht: Sc3 und e4. }
+2. c4 { Weiß nimmt Raum und kontrolliert d5. }
 2... c5 { Du greifst d4 sofort an. Droht: cxd4. [%hint Greif d4 an.] }
-3. d5 { Weiß schiebt vorbei. Droht: Sc3 und e4. }
+3. d5 { Weiß rückt vor und gewinnt Raum. Dafür verliert Weiß den Druck auf c5. }
 3... e6 { Du greifst die Spitze an. Droht: exd5. [%hint Greif d5 an.] }
-4. Nc3 { Weiß deckt d5. Droht: e4. }
+4. Nc3 { Weiß deckt d5 und bereitet e4 vor. }
 4... exd5 { Du tauschst und bekommst die halboffene e-Linie. [%hint Schlag auf d5.] }
 5. cxd5 { Weiß bekommt die Bauernmehrheit im Zentrum, du am Damenflügel. }
 5... d6 { Deine Festung: deckt c5, stoppt e4-e5. [%hint Stütze c5 und bremse e5.] }
-6. e4 { Weiß baut das Zentrum. Droht: f4 und e5. }
+6. e4 { Weiß baut die Mitte auf. Der Plan heißt fast immer: Durchbruch e5. }
 6... g6 { Der Läufer geht nach g7, deine stärkste Figur. [%hint Bereite das Fianchetto vor.] }
-7. Nf3 { Weiß entwickelt. Droht: Le2 und 0-0. }
+7. Nf3 { Weiß entwickelt und hält e5 im Blick. }
 7... Bg7 { Der Läufer zielt auf c3 und b2. [%hint Entwickle den Läufer.] }
 8. Be2 { Ruhiger Aufbau. Droht: 0-0 und f3, dann Sc4 gegen d6. }
-8... O-O { Sicherer König. [%hint Rochiere.] }
-9. O-O { Weiß ist fertig. }
+8... O-O { König in Sicherheit, der Turm geht gleich nach e8. [%cal Gf8e8] [%hint Rochiere.] }
+9. O-O { Weiß rochiert. Danach geht der Springer über d2 nach c4. }
 9... Re8 { Der Turm drückt auf e4. Droht: ...Sxe4 in manchen Stellungen. [%hint Turm auf die e-Linie.] }
-10. Nd2 { Weiß deckt e4 und zielt nach c4. Droht: Sc4xd6. }
+10. Nd2 { Der Springer will nach c4 und dort d6 angreifen. [%cal Rd2c4] }
 10... Na6 { Der Springer will nach c7 und ...b5 stützen. [%hint Bring den Springer an den Damenflügel.] }
-11. f3 { Weiß stützt e4. }
+11. f3 { Weiß stützt e4 felsenfest, damit der Springer frei wird. }
 11... Nc7 { Droht: ...b5 mit Angriff am Damenflügel. [%hint Stütze ...b5.] }
-12. a4 { Weiß verhindert ...b5. }
+12. a4 { Weiß stoppt b5 und sichert dem Springer das Feld c4. }
 12... b6 { Du machst ...a6 und ...b5 doch möglich. [%hint Bereite ...La6 vor.] }
-13. Nc4 { Droht: Lf4 gegen d6. }
-13... Ba6 { Du tauschst den Sc4-Verteidiger. Droht: ...Lxc4. [%hint Greif c4 an.] } *
+13. Nc4 { Weiß greift d6 an. Dein La6 will diesen Springer sofort abtauschen. }
+13... Ba6 { Du tauschst den Sc4-Verteidiger. Droht: ...Lxc4. [%hint Greif c4 an.] }
+*

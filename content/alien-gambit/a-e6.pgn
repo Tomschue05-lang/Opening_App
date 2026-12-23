@@ -1,25 +1,26 @@
 [Event "Alien Gambit: a-e6"]
 [Result "*"]
 
-1. e4 { Du besetzt die Mitte. Droht: d4. [%cal Gd2d4] [%hint Beginne mit dem Königsbauern.] }
-1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
-2. d4 { Zwei Bauern in der Mitte. [%cal Gd4e5] [%hint Stell den zweiten Bauern ins Zentrum.] }
-2... d5 { Schwarz greift e4 an. Droht: ...dxe4. [%cal Rd5e4] }
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%cal Gd2d4] [%hint Beginne mit dem Königsbauern.] }
+1... c6 { Caro-Kann: Schwarz bereitet d5 vor und will dein Zentrum angreifen. [%cal Rd7d5] }
+2. d4 { Du nimmst mit zwei Bauern die ganze Mitte. [%cal Gd4e5] [%hint Stell den zweiten Bauern ins Zentrum.] }
+2... d5 { Schwarz greift e4 an. Droht: dxe4. [%cal Rd5e4] }
 3. Nc3 { Du deckst e4. [%cal Gc3e4] [%hint Decke e4 mit dem Springer.] }
-3... dxe4 { Schwarz tauscht in der Mitte. [%cal Rd5e4] }
-4. Nxe4 { Der Springer steht stark. [%cal Ge4g5] [%hint Schlag zurück.] }
-4... Nf6 { Schwarz greift deinen Springer an. Droht: ...Sxe4. [%cal Rf6e4] }
+3... dxe4 { Schwarz tauscht im Zentrum, damit der Lc8 später frei herauskommt. [%cal Rd5e4] }
+4. Nxe4 { Der Springer steht stark und schaut nach g5, dem Startpunkt des Gambits. [%cal Ge4g5] [%hint Schlag zurück.] }
+4... Nf6 { Schwarz greift deinen Springer an und erlaubt den Doppelbauern auf f6. Droht: Sxe4. [%cal Rf6e4] }
 5. Ng5 { Statt zu tauschen: Der Springer zielt auf f7 und e6. [%cal Gg5f7] [%hint Zieh den Springer Richtung f7, statt zu tauschen.] }
 5... h6 { Schwarz verjagt den Springer. Droht: ...hxg5. [%cal Rh6g5] }
 6. Nxf7 { Das Opfer: Du holst den König heraus. Droht: Sxh8. [%cal Gf7h8] [%hint Nicht zurückziehen. Schlag auf f7.] }
-6... Kxf7 { Schwarz nimmt. Er hat eine Figur mehr, aber keine Rochade. }
+6... Kxf7 { Schwarz nimmt die Figur. Der König steht jetzt offen und darf nicht mehr rochieren. }
 7. Nf3 { Entwickeln. Droht: Se5+ mit Schach. [%cal Gf3e5] [%hint Entwickle den zweiten Springer Richtung e5.] }
 7... e6 { Die solide Antwort: Schwarz deckt d5 und öffnet den Läufer. }
-8. Ne5+ { Schach und der Springer steht stark. [%cal Ge5f7] [%hint Spring mit Schach ins Zentrum.] }
-8... Kg8 { Der König geht in die Ecke. }
+8. Ne5+ { Schach vom besten Feld. Kein schwarzer Bauer kann den Springer dort noch vertreiben. [%cal Ge5f7] [%hint Spring mit Schach ins Zentrum.] }
+8... Kg8 { Der König flüchtet, sperrt aber den Turm h8 ein. Droht: c5 gegen d4. [%cal Rc6c5] }
 9. Bd3 { Der Läufer zielt auf g6 und h7. [%cal Gd3g6] [%hint Stell den Läufer auf die Diagonale zum König.] }
-9... Bd7 { Schwarz will ...Le8, um g6 zu decken. [%cal Rd7e8] }
+9... Bd7 { Schwarz will den Läufer nach e8 bringen, um g6 zu bewachen. [%cal Rd7e8] }
 10. Qe2 { Entwickeln, der Turm kommt später nach e1. [%cal Ge2e6] [%hint Bring die Dame ins Spiel.] }
-10... Be8 { Der Läufer deckt g6. }
+10... Be8 { Schwarz deckt g6 und f7. Jetzt droht aber auch Dxd4, weil die d-Linie frei ist. Droht: Dxd4. [%cal Rd8d4] }
 11. O-O { Der König ist sicher, f4 kommt. [%cal Gf2f4] [%hint Bring deinen König in Sicherheit.] }
-11... Nbd7 { Schwarz will den Se5 tauschen. [%cal Rd7e5] } *
+11... Nbd7 { Schwarz greift deinen starken Springer an. Droht: Sxe5. [%cal Rd7e5] }
+*

@@ -1,18 +1,21 @@
-1. d4 { Weiß besetzt das Zentrum. Droht: e4. }
+
+
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
 1... Nf6 { Du verhinderst e4. [%hint Entwickle den Königsspringer.] }
-2. c4 { Weiß will Raum. Droht: Sc3 und e4. }
-2... c5 { Du greifst d4 sofort an. Droht: cxd4. [%hint Greif d4 an.] }
-3. d5 { Weiß schiebt vorbei. Droht: Sc3 und e4. }
+2. c4 { Weiß nimmt Raum und kontrolliert d5. }
+2... c5 { Du greifst d4 von der Seite an und willst später die b-Linie. Droht: cxd4. [%cal Gc5d4] [%hint Greif d4 an.] }
+3. d5 { Weiß rückt vor und gewinnt Raum. Dafür verliert Weiß den Druck auf c5. }
 3... e6 { Du greifst die Spitze an. Droht: exd5. [%hint Greif d5 an.] }
-4. Nc3 { Weiß deckt d5. Droht: e4. }
+4. Nc3 { Weiß deckt d5 und bereitet e4 vor. }
 4... exd5 { Du tauschst und bekommst die halboffene e-Linie. [%hint Schlag auf d5.] }
 5. cxd5 { Weiß bekommt die Bauernmehrheit im Zentrum, du am Damenflügel. }
 5... d6 { Deine Festung: deckt c5, stoppt e4-e5. [%hint Stütze c5 und bremse e5.] }
-6. e4 { Weiß baut das Zentrum. Droht: f4 und e5. }
+6. e4 { Weiß baut die Mitte auf. Der Plan heißt fast immer: Durchbruch e5. }
 6... g6 { Der Läufer geht nach g7, deine stärkste Figur. [%hint Bereite das Fianchetto vor.] }
-7. Bg5 { Weiß fesselt den Sf6. Droht: e5. }
-7... h6 { Du fragst den Läufer. [%hint Frag den Läufer mit dem h-Bauern.] }
-8. Bh4 { Weiß hält die Fesselung. }
+7. Bg5 { Fesselung: Der Sf6 darf nicht ziehen, sonst fällt die Dame. Droht: f4 und dann e5. [%cal Rf2f4] }
+7... h6 { Du fragst den Läufer sofort. Droht: hxg5. [%cal Gh6g5] [%hint Frag den Läufer mit dem h-Bauern.] }
+8. Bh4 { Der Läufer hält die Fesselung. Droht: f4 mit dem Plan e5. [%cal Rf2f4] }
 8... g5 { Du sprengst die Fesselung mit Raum. Droht: gxh4. [%hint Jage den Läufer mit dem g-Bauern.] }
 9. Bg3 { Der Läufer weicht aus und drückt auf d6. }
-9... a6 { Droht: ...b5 mit Gegenspiel. [%hint Bereite ...b5 vor.] } *
+9... a6 { Du stoppst Lb5+ und bereitest b5 vor. [%cal Ga6b5] [%hint Bereite ...b5 vor.] }
+*

@@ -1,24 +1,27 @@
+
+
 1. d4 { Weiß besetzt das Zentrum. Droht: e4 mit zwei Bauern in der Mitte. }
 1... Nf6 { Du verhinderst e4. Der Springer kontrolliert die Mitte. [%hint Entwickle den Königsspringer.] }
 2. c4 { Weiß will mehr Raum. Droht: Sc3 und dann e4. }
 2... c5 { Du greifst d4 sofort an. Droht: cxd4. [%hint Greif d4 mit dem c-Bauern an.] }
 3. d5 { Weiß schiebt vorbei und nimmt Raum. Droht: Sc3 und e4. }
 3... b5 { Das Benko-Gambit (deutsch Wolga-Gambit): ein Bauer für offene Linien. Droht: bxc4. [%cal Gb5c4] [%hint Greif c4 mit dem b-Bauern an.] }
-4. cxb5 { Weiß nimmt das Angebot an. Droht: den Mehrbauern mit a4 festzuhalten. }
+4. cxb5 { Weiß nimmt das Gambit an. Du bekommst dafür offene Linien am Damenflügel. }
 4... a6 { Der zweite Angriff auf b5. Droht: axb5 und offene a-Linie. [%hint Greif b5 mit dem a-Bauern an.] }
-5. bxa6 { Weiß tauscht. Du bekommst a- und b-Linie. }
+5. bxa6 { Weiß nimmt den zweiten Bauern. Droht: a7 mit Tempo, darum nimmst du gleich zurück. [%cal Ra6a7] }
 5... Bxa6 { Der Läufer zielt auf f1 und hindert Weiß an der Rochade. [%cal Ga6f1] [%hint Nimm mit dem Läufer zurück.] }
-6. Nc3 { Weiß entwickelt. Droht: e4 mit starkem Zentrum. }
+6. Nc3 { Weiß entwickelt und will e4. Dein La6 verhindert dann die normale Rochade. }
 6... g6 { Der zweite Läufer geht nach g7, auf die lange Diagonale. [%hint Bereite das Fianchetto vor.] }
 7. e4 { Weiß baut das Zentrum. Droht: nach ...Lxf1 Kxf1 g3 und Kg2 den König in Ruhe zu verstecken. }
 7... Bxf1 { Du nimmst Weiß die Rochade: Sein König muss zu Fuß weg. [%hint Tausch den guten Läufer jetzt.] }
-8. Kxf1 { Weiß nimmt mit dem König zurück. }
+8. Kxf1 { Weiß verliert die Rochade und muss den König später mit g3 und Kg2 verstecken. }
 8... d6 { Deckt c5 und stoppt e5. Droht: ...Lg7 und ...0-0 ohne Störung. [%hint Stütze c5 und bremse e4-e5.] }
-9. Nf3 { Entwicklung. Droht: e5 mit Raumgewinn. }
+9. Nf3 { Weiß entwickelt und macht Platz: Der König will über g1 oder g2 in Sicherheit. }
 9... Bg7 { Der Läufer drückt auf d4 und c3. Droht: ...Sfd7 und Druck auf den Damenflügel. [%hint Vollende das Fianchetto.] }
-10. g3 { Weiß macht dem König Platz auf g2. }
+10. g3 { Weiß baut dem König von Hand ein Haus auf g2. }
 10... O-O { Dein König ist sicher, der Turm f8 kann nach b8 oder a8. [%hint Rochiere.] }
 11. Kg2 { Weiß hat die Entwicklung fast geschafft. Droht: Te1 und e5. }
 11... Nbd7 { Der Springer macht b6 und e5 frei. Droht: ...Sb6-c4. [%hint Bring den Damenspringer zum Flügel.] }
-12. Re1 { Der Turm stützt e4. Droht: e5. }
-12... Qb6 { Die Dame zielt auf b2. Droht: ...Tfb8 und ...Se8-c7. [%cal Gb6b2] [%hint Stell die Dame auf die b-Linie.] } *
+12. Re1 { Der Turm stützt e4 und den Vorstoß e5. }
+12... Qb6 { Die Dame zielt auf b2. Droht: ...Tfb8 und ...Se8-c7. [%cal Gb6b2] [%hint Stell die Dame auf die b-Linie.] }
+*

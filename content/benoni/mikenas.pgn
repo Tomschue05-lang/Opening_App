@@ -1,22 +1,25 @@
-1. d4 { Weiß besetzt das Zentrum. Droht: e4. }
+
+
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
 1... Nf6 { Du verhinderst e4. [%hint Entwickle den Königsspringer.] }
-2. c4 { Weiß will Raum. Droht: Sc3 und e4. }
+2. c4 { Weiß nimmt Raum und kontrolliert d5. }
 2... c5 { Du greifst d4 sofort an. Droht: cxd4. [%hint Greif d4 an.] }
-3. d5 { Weiß schiebt vorbei. Droht: Sc3 und e4. }
+3. d5 { Weiß rückt vor und gewinnt Raum. Dafür verliert Weiß den Druck auf c5. }
 3... e6 { Du greifst die Spitze an. Droht: exd5. [%hint Greif d5 an.] }
-4. Nc3 { Weiß deckt d5. Droht: e4. }
+4. Nc3 { Weiß deckt d5 und bereitet e4 vor. }
 4... exd5 { Du tauschst und bekommst die halboffene e-Linie. [%hint Schlag auf d5.] }
 5. cxd5 { Weiß bekommt die Bauernmehrheit im Zentrum, du am Damenflügel. }
 5... d6 { Deine Festung: deckt c5, stoppt e4-e5. [%hint Stütze c5 und bremse e5.] }
-6. e4 { Weiß baut das Zentrum. Droht: f4 und e5. }
+6. e4 { Weiß baut die Mitte auf. Der Plan heißt fast immer: Durchbruch e5. }
 6... g6 { Der Läufer geht nach g7, deine stärkste Figur. [%hint Bereite das Fianchetto vor.] }
-7. f4 { Weiß will e5 mit Gewalt. Droht: e5. }
+7. f4 { Der aggressive Vier-Bauern-Angriff. Weiß will sofort e5 spielen. Droht: e5. [%cal Re4e5] }
 7... Bg7 { Du entwickelst, bevor Weiß schiebt. [%hint Entwickle den Läufer.] }
-8. e5 { Weiß schiebt sofort. Droht: exf6. }
+8. e5 { Weiß stürmt sofort los. Die Linien vor deinem König öffnen sich. Droht: exf6. [%cal Re5f6] }
 8... dxe5 { Du nimmst, bevor Weiß Ordnung macht. [%hint Schlag auf e5.] }
-9. fxe5 { Weiß nimmt zurück. Droht: exf6. }
+9. fxe5 { Weiß nimmt zurück und jagt den Springer. Droht: exf6. [%cal Re5f6] }
 9... Nfd7 { Der Springer weicht aus und greift e5 an. [%hint Zieh den Springer zurück.] }
-10. e6 { Ein Bauernopfer. Droht: exd7+ oder exf7+. }
+10. e6 { Weiß opfert den Bauern, um deinen König freizulegen. Droht: exd7+. [%cal Re6d7] }
 10... fxe6 { Du schlägst den Eindringling. [%hint Nimm mit dem f-Bauern.] }
-11. dxe6 { Droht: exd7+. }
-11... Ne5 { Der Springer blockt e6 und steht stark. Droht: ...Sbc6. [%hint Spring nach e5.] } *
+11. dxe6 { Weiß nimmt und greift den Sd7 an. Droht: exd7+. [%cal Re6d7] }
+11... Ne5 { Der Springer blockt e6 und steht stark. Droht: ...Sbc6. [%hint Spring nach e5.] }
+*

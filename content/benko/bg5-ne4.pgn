@@ -1,14 +1,17 @@
+
+
 1. d4 { Weiß besetzt das Zentrum. Droht: e4 mit zwei Bauern in der Mitte. }
 1... Nf6 { Du verhinderst e4. Der Springer kontrolliert die Mitte. [%hint Entwickle den Königsspringer.] }
 2. c4 { Weiß will mehr Raum. Droht: Sc3 und dann e4. }
-2... c5 { Du greifst d4 sofort an. Droht: cxd4. [%hint Greif d4 mit dem c-Bauern an.] }
+2... c5 { Du greifst d4 von der Seite an und willst später die b-Linie. Droht: cxd4. [%cal Gc5d4] [%hint Greif d4 mit dem c-Bauern an.] }
 3. d5 { Weiß schiebt vorbei und nimmt Raum. Droht: Sc3 und e4. }
 3... b5 { Das Benko-Gambit (deutsch Wolga-Gambit): ein Bauer für offene Linien. Droht: bxc4. [%cal Gb5c4] [%hint Greif c4 mit dem b-Bauern an.] }
 4. Bg5 { Weiß will deinen Springer tauschen und deine Bauern verdoppeln. }
-4... Ne4 { Du weichst nach vorn aus. Droht: Sxg5. [%cal Gf6e4] [%hint Spring ins Zentrum und greif den Läufer an.] }
+4... Ne4 { Der Springer greift den Läufer an und verlässt die Fesselung, bevor sie entsteht. Droht: Sxg5. [%cal Gf6e4] [%hint Spring ins Zentrum und greif den Läufer an.] }
 5. Bf4 { Der Läufer weicht zurück. Droht: f3 jagt deinen Springer. }
-5... Qa5+ { Schach: Weiß muss blocken. [%cal Gd8a5] [%hint Gib Schach mit der Dame.] }
-6. Nd2 { Weiß blockt. Droht: Sxe4. }
-6... g5 { Der Bauer jagt den Läufer. Droht: gxf4. [%hint Greif den Läufer an.] }
+5... Qa5+ { Schach! Weiß muss einen Springer oder Bauern dazwischenstellen. [%cal Gd8a5] [%hint Gib Schach mit der Dame.] }
+6. Nd2 { Weiß blockt und greift den Se4 an. Droht: b4 gegen deine Dame. [%cal Rb2b4] }
+6... g5 { Der Se4 hängt nicht: Du greifst selbst den Lf4 an. Droht: gxf4. [%cal Gg5f4] [%hint Greif den Läufer an.] }
 7. Be5 { Weiß rettet den Läufer und greift deinen Turm an. Droht: Lxh8. }
-7... f6 { Du gewinnst Tempo und vertreibst den Läufer. [%hint Greif den Läufer mit dem f-Bauern an.] } *
+7... f6 { Du gewinnst Tempo und vertreibst den Läufer. [%hint Greif den Läufer mit dem f-Bauern an.] }
+*
