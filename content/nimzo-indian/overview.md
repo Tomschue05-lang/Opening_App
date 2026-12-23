@@ -52,4 +52,4 @@ Stockfish gibt Weiß nur rund +0,2. Praktisch hast du klare Ziele: Verpasse Wei�
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
 - Nach 1.d4 Sf6 2.c4 e6 3.Sc3 Lb4 4.f3 d5 5.a3 Lxc3+ 6.bxc3 c5 7.cxd5 Sxd5: **8.e4?** Antwort: **8...Sxc3** (+1,9 für dich, Häufigkeit etwa 32 %). Der Springer nimmt den Bauern und greift die Dame an.
-- Nach 1.d4 Sf6 2.c4 e6 3.Sc3 Lb4 4.Dc2 c5 5.dxc5 0-0 6.a3 Lxc5: **7.Lg5?** Antwort: **7...Lxf2+ 8.Kxf2 Sg4+ 9.Ke1 Dxg5** (+2,4 für dich, Häufigkeit etwa 16 %). Der Springer gabelt König und Läufer.
+- Nach 1.d4 Sf6 2.c4 e6 3.Sc3 Lb4 4.Dc2 c5 5.dxc5 0-0 6.a3 Lxc5: **7.Lg5?** Antwort: **7...Lxf2+ 8.Kxf2 Sg4+ 9.Ke1 Dxg5** (+2,4 für dich, Häufigkeit etwa 16 %). Das Springerschach öffnet deiner Dame den Weg nach g5.
