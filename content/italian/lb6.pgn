@@ -1,23 +1,23 @@
 [Result "*"]
 
-1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
+1. e4 { Dein Bauer nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
 1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
 2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
 2... Nc6 { Schwarz deckt e5. }
 3. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum schwächsten Punkt f7.] }
 3... Bc5 { Schwarz schaut nach f2 und d4. }
-4. c3 { Bereitet d4 vor. [%cal Gd2d4] [%hint Bereite d4 mit einem Bauern vor.] }
+4. c3 { Dein Bauer bereitet d4 vor. [%cal Gd2d4] [%hint Bereite d4 mit einem Bauern vor.] }
 4... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
 5. d4 { Das Zentrum, wenn Schwarz nicht vorbereitet ist. [%cal Gd4c5] [%hint Ins Zentrum mit dem d-Bauern.] }
 5... exd4 { Schwarz nimmt, damit d5 möglich wird. Droht: Sxe4. [%cal Rf6e4] }
 6. cxd4 { Ideales Zentrum: e4 und d4. [%hint Nimm mit dem c-Bauern zurück.] }
 6... Bb6 { Ein Fehler: Nur ...Lb4+ hätte dich gestört. So rückt deine Mitte ungehindert vor. }
-7. e5 { Jagt den Sf6 und nimmt Platz. [%cal Ge5f6] [%hint Greif den Springer mit einem Bauern an.] }
+7. e5 { Dein Bauer jagt den Sf6 und nimmt Platz. [%cal Ge5f6] [%hint Greif den Springer mit einem Bauern an.] }
 ( 7. Nc3?! { Zu brav: Die Chance, den Springer zu verjagen, ist vorbei. } )
 7... Ne4 { Der Springer weicht in die Mitte aus. Droht: d5. [%cal Rd7d5] }
-8. Bd5 { Greift den Se4 an, der wenig Felder hat. [%cal Gd5e4] [%hint Greif den vorgerückten Springer mit dem Läufer an.] }
+8. Bd5 { Dein Läufer greift den Se4 an, der wenig Felder hat. [%cal Gd5e4] [%hint Greif den vorgerückten Springer mit dem Läufer an.] }
 8... Nxf2 { Ein Fehler: Die Gabel sieht gut aus, kostet aber eine Figur für einen Bauern. }
 9. Kxf2 { Nimm den Springer. Vorsicht: d4 ist jetzt gefesselt. [%cal Rb6f2] [%hint Der König darf selbst schlagen.] }
 9... O-O { Schwarz ist sicher, hat aber für die Figur zu wenig. Droht: Sxd4. [%cal Rc6d4] }
-10. Be3 { Deckt d4 und stellt sich vor deinen König: Die Fesselung ist vorbei. [%cal Ge3d4] [%hint Stell eine Figur zwischen d4 und deinen König.] }
+10. Be3 { Dein Läufer deckt d4 und stellt sich vor deinen König: Die Fesselung ist vorbei. [%cal Ge3d4] [%hint Stell eine Figur zwischen d4 und deinen König.] }
 *

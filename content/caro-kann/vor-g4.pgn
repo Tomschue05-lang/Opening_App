@@ -2,7 +2,7 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
+1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
 2. d4 { Weiß besetzt das ganze Zentrum und lässt dir den Hebel d5. }
 2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
 3. e5 { Weiß schließt die Mitte. Dein Läufer kommt vor e6 heraus. }
@@ -11,13 +11,13 @@
 4... Bd7 { Hier jagt ihn kein Bauer, und g4 hat den weißen Königsflügel gelockert. [%csl Gd7,Rg4] [%hint Zieh den Läufer dorthin, wo ihn kein Bauer jagt.] }
 ( 4... e6?? { 5.gxf5 nimmt einfach deinen Läufer. [%cal Rg4f5] } )
 5. c4 { Weiß greift d5 an, um deine Bauernkette zu brechen. }
-5... e6 { Stützt d5 und öffnet den Lf8. [%hint Stütze d5 und öffne den Läufer f8.] }
+5... e6 { Dein Bauer stützt d5 und öffnet den Lf8. [%hint Stütze d5 und öffne den Läufer f8.] }
 6. Nc3 { Weiß greift d5 zum zweiten Mal an. }
 6... c5 { Schlag sofort gegen die Mitte, Weiß ist noch nicht entwickelt. [%cal Gc5d4] [%hint Greif d4 mit einem Bauern an.] }
 7. cxd5 { Weiß tauscht. Droht: d6 mit einem lästigen Bauern vor deinem König. [%cal Rd5d6] }
 7... exd5 { Der e-Bauer nimmt zurück, dein Ld7 bekommt Luft. [%hint Nimm mit dem Bauern zurück.] }
 8. Bg2 { Der Läufer greift d5 an. Dein Zentrum hält, weil Lc6 möglich ist. }
-8... Nc6 { Entwickelt und greift d4 an. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
+8... Nc6 { Dein Springer kommt ins Spiel und greift d4 an. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
 9. dxc5 { Weiß nimmt den Bauern und lässt d5 hängen. Droht: Le3 mit Deckung von c5. [%cal Rc1e3] }
 9... Bxc5 { Läufer raus mit Blick auf f2. [%cal Gc5f2] [%hint Hol den Bauern mit dem Läufer zurück.] }
 10. Qxd5 { Weiß nimmt d5, verliert dabei aber Zeit. }

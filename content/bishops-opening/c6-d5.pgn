@@ -1,14 +1,14 @@
 [Result "*"]
 
-1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
+1. e4 { Dein Bauer nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
 1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
 2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
 2... c6 { Schwarz bereitet ...d5 vor und will deinen Läufer angreifen. [%cal Rd7d5] }
-3. Nf3 { Entwickeln mit Druck auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+3. Nf3 { Dein Springer kommt ins Spiel und drückt auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
 3... d5 { Schwarz schlägt sofort in der Mitte zu. Droht: dxc4. [%cal Rd5c4] }
 4. Bb3 { Der Läufer weicht aus und zielt weiter auf f7. [%cal Gb3f7] [%hint Zieh den Läufer zurück auf derselben Diagonale.] }
 4... dxe4 { Ein Fehler: Jetzt springt dein Springer nach e5 und zielt auf f7. }
-5. Nxe5 { Holt den Bauern zurück und greift f7 doppelt an. [%cal Ge5f7,Gb3f7] [%hint Hol dir einen Bauern und greif f7 zweimal an.] }
+5. Nxe5 { Dein Springer holt den Bauern zurück und greift f7 doppelt an. [%cal Ge5f7,Gb3f7] [%hint Hol dir einen Bauern und greif f7 zweimal an.] }
 ( 5. Ng5?? { Die Dame schlägt den Springer: Nichts deckt ihn. [%cal Rd8g5] } )
 5... Be6 { Ein großer Fehler: Nach dem Tausch auf e6 steht der schwarze König offen. }
 6. Bxe6 { Tausch den Verteidiger weg. [%csl Ye6] [%hint Schlag den Verteidiger von f7.] }

@@ -1,7 +1,7 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
+1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
 2. Nf3 { Weiß entwickelt und lässt dich in Ruhe d5 spielen. }
 2... d5 { Greif das Zentrum an, c6 stützt den Bauern. [%hint Greif e4 mit dem d-Bauern an.] }
 3. e5 { Weiß schließt das Zentrum und nimmt Raum, ohne d4 zu spielen. }
@@ -13,7 +13,7 @@
 6. Rg5 { Weiß greift den Läufer an. Droht: Txh5. Tausche ihn gegen den Springer. [%cal Rg5h5] }
 6... Bxf3 { Tausch, bevor der Läufer gejagt wird. [%hint Tausche den angegriffenen Läufer.] }
 7. Qxf3 { Weiß nimmt zurück. Du hast einen Bauern mehr und ein festes Zentrum. }
-7... e6 { Öffnet den Lf8, und deine Dame greift den Turm an. [%cal Gd8g5] [%hint Stütze d5 und öffne der Dame die Diagonale zum Turm.] }
+7... e6 { Dein Bauer öffnet den Lf8, und deine Dame greift den Turm an. [%cal Gd8g5] [%hint Stütze d5 und öffne der Dame die Diagonale zum Turm.] }
 8. d4 { Jetzt deckt der Lc1 den Turm auf g5. [%cal Rc1g5] }
 8... h6 { Jag den Turm mit dem Bauern, er muss weg. [%cal Gh6g5] [%hint Greif den Turm mit einem Bauern an.] }
 ( 8... Qxg5?? { 9.Lxg5: Der Turm war gedeckt, du verlierst die Dame. [%cal Rc1g5] } )

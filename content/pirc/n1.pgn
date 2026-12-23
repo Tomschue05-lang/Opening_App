@@ -3,13 +3,13 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+1... d6 { Dein Bauer kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
 ( 1... c6 )
 ( 1... e6 )
 ( 1... e5 )
 ( 1... c5 )
 2. d4 { Weiß nimmt die volle Mitte. }
-2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
+2... Nf6 { Dein Springer greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
 ( 2... e5 )
 ( 2... g6 )
 ( 2... c6 )
@@ -17,7 +17,7 @@
 3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] }
 ( 3... e5 )
 ( 3... e6 )
-4. Bg5 { Bereitet Dd2 und Lh6 vor. [%cal Rg5h6] }
+4. Bg5 { Der Läufer bereitet Dd2 und Lh6 vor. [%cal Rg5h6] }
 4... Bg7 { Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] }
 ( 4... h6 )
 ( 4... c6 )
@@ -29,12 +29,12 @@
 ( 5... Nbd7 { Möglich. } )
 ( 5... O-O?! { Gefährlich: Lh6 und lange Rochade folgen. } )
 6. Bh4 { Der Läufer weicht aus. Mit g5 jagst du ihn weiter. }
-6... g5 { Verjagt den Läufer weiter. [%cal Gg5h4] [%hint Verjag den Läufer weiter.] }
+6... g5 { Dein Bauer verjagt den Läufer weiter. [%cal Gg5h4] [%hint Verjag den Läufer weiter.] }
 ( 6... Nbd7 )
 ( 6... O-O )
 ( 6... Nc6 )
 7. Bg3 { Der Läufer steht dort fest, dein Sh5 holt ihn. }
-7... Nh5 { Holt sich den Lg3. [%cal Gh5g3] [%hint Ein Springerzug greift den Läufer an.] }
+7... Nh5 { Dein Springer holt sich den Lg3. [%cal Gh5g3] [%hint Ein Springerzug greift den Läufer an.] }
 8. O-O-O { Weiß rochiert lang. }
 8... Nd7 { Entwicklung, deckt e5. [%cal Gd7e5] [%hint Entwickle den zweiten Springer.] }
 ( 8... Nc6 )

@@ -3,13 +3,13 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+1... d6 { Dein Bauer kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
 ( 1... e5 )
 ( 1... c6 )
 ( 1... c5 )
 ( 1... e6 )
 2. d4 { Weiß nimmt die volle Mitte. }
-2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
+2... Nf6 { Dein Springer greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
 ( 2... e5 )
 ( 2... Nd7 )
 ( 2... g6 )
@@ -22,10 +22,10 @@
 4... Bg7 { Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] }
 ( 4... a6 )
 5. Nf3 { Weiß entwickelt. Droht: e5. [%cal Re4e5] }
-5... O-O { König in Sicherheit. [%hint Bring den König in Sicherheit.] }
+5... O-O { Dein König ist sicher, der Turm kommt ins Spiel. [%hint Bring den König in Sicherheit.] }
 ( 5... c5 )
 6. e5 { Weiß stellt einen Bauern ins Zentrum nach e5 und greift den Springer f6 an. Droht: exf6. }
-6... Nfd7 { Weicht aus. Jetzt sofort Druck auf d4. [%cal Gg7d4] [%hint Der Springer wird angegriffen. Halte die Diagonale des Lg7 frei.] }
+6... Nfd7 { Dein Springer weicht aus. Jetzt sofort Druck auf d4. [%cal Gg7d4] [%hint Der Springer wird angegriffen. Halte die Diagonale des Lg7 frei.] }
 ( 6... dxe5 )
 7. h4 { Weiß will h5 und hxg6. [%cal Rh4h5] }
 7... c5 { Gegenschlag statt Verteidigung. [%cal Gc5d4] [%hint Welcher Bauer greift d4 an?] }

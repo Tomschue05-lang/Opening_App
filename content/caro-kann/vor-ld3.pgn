@@ -2,7 +2,7 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
+1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
 2. d4 { Weiß besetzt das ganze Zentrum und lässt dir den Hebel d5. }
 2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
 3. e5 { Weiß schließt die Mitte. Dein Läufer kommt vor e6 heraus. }
@@ -11,7 +11,7 @@
 4... Bxd3 { Tausch ihn: Danach sind die hellen Felder dein Gebiet. [%cal Gf5d3] [%hint Nimm den angebotenen Läufer.] }
 ( 4... Bg6? { Nach 5.Lxg6 hxg6 6.e6! reißt Weiß deine Königsstellung auf. [%cal Re5e6] } )
 5. Qxd3 { Weiß nimmt zurück. Dein schlechter Läufer ist weg, das ist dein Erfolg. }
-5... e6 { Stützt d5 und öffnet den Lf8. [%hint Stütze d5 und öffne den Läufer f8.] }
+5... e6 { Dein Bauer stützt d5 und öffnet den Lf8. [%hint Stütze d5 und öffne den Läufer f8.] }
 6. Nc3 { Weiß entwickelt und deckt d5 von vorn. Dein Hebel c5 kommt trotzdem. }
 6... Qb6 { Die Dame drückt auf b2 und d4. [%cal Gb6b2,Gb6d4] [%hint Stell die Dame gegen b2 und d4.] }
 ( 6... c5 { Auch gut: sofort gegen d4. } )

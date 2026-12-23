@@ -3,13 +3,13 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+1... d6 { Dein Bauer kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
 ( 1... c6 )
 ( 1... e6 )
 ( 1... c5 )
 ( 1... e5 )
 2. d4 { Weiß nimmt die volle Mitte. }
-2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
+2... Nf6 { Dein Springer greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
 ( 2... e5 )
 ( 2... g6 )
 ( 2... c6 )
@@ -35,7 +35,7 @@
 8. Nd1 { Der Springer muss weichen, e4 fällt. }
 8... Nxe4 { Bauer gewonnen. [%hint Nimm den Bauern.] }
 9. Nf3 { Weiß entwickelt. }
-9... Bg4 { Greift den Sf3 an. [%cal Gg4f3] [%hint Greif den Springer f3 an.] }
+9... Bg4 { Dein Läufer greift den Sf3 an. [%cal Gg4f3] [%hint Greif den Springer f3 an.] }
 ( 9... Nf6 )
 ( 9... Qa5 )
 10. Be2 { Weiß löst die Fesselung. }

@@ -2,7 +2,7 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
+1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
 2. d4 { Weiß besetzt das ganze Zentrum und lässt dir den Hebel d5. }
 2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
 3. Nc3 { Weiß deckt e4 mit dem Springer. }
@@ -12,13 +12,13 @@
 5. Ng3 { Weiß rettet den Springer und greift deinen Läufer an. Droht: Sxf5. [%cal Rg3f5] }
 5... Bg6 { Der Läufer weicht aus und zielt weiter auf c2. [%cal Gg6c2] [%hint Weiche mit dem Läufer aus, bleib auf der Diagonale.] }
 6. N1e2 { Weiß will mit Sf4 oder h4 deinen Lg6 angreifen. }
-6... Nf6 { Entwickelt und kontrolliert e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+6... Nf6 { Dein Springer kommt ins Spiel und kontrolliert e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
 7. h4 { Weiß will den Lg6 jagen. Droht: h5. [%cal Rh4h5] }
 7... h6 { Der Läufer bekommt h7 gegen den h-Bauern. [%csl Gh7] [%hint Schaff dem Läufer ein Rückzugsfeld.] }
 8. Nf4 { Weiß greift den Läufer an. Droht: Sxg6 mit Doppelbauern. [%cal Rf4g6] }
 8... Bh7 { Auf h7 ist der Läufer vor dem Tausch sicher. [%hint Zieh den Läufer nach h7.] }
 9. Bc4 { Der Läufer zielt auf f7 und e6. Schließe die Diagonale mit e6. }
-9... e6 { Stützt e6 gegen den Lc4 und öffnet den Lf8. [%hint Schütze e6 und f7.] }
+9... e6 { Dein Bauer stützt e6 gegen den Lc4 und öffnet den Lf8. [%hint Schütze e6 und f7.] }
 10. O-O { Weiß ist sicher und plant Te1 mit Opfern auf e6. Droht: Te1. [%cal Rf1e1] }
-10... Bd6 { Tauscht die aktiven weißen Springer. [%cal Gd6f4] [%hint Entwickle den Läufer gegen den Springer f4.] }
+10... Bd6 { Dein Läufer tauscht die aktiven weißen Springer. [%cal Gd6f4] [%hint Entwickle den Läufer gegen den Springer f4.] }
 *

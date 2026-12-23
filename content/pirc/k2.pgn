@@ -3,13 +3,13 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+1... d6 { Dein Bauer kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
 ( 1... e5 )
 ( 1... e6 )
 ( 1... c5 )
 ( 1... c6 )
 2. d4 { Weiß nimmt die volle Mitte. }
-2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
+2... Nf6 { Dein Springer greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
 ( 2... e5 )
 ( 2... Nd7 )
 ( 2... g6 )
@@ -24,12 +24,12 @@
 ( 4... Nc6 )
 ( 4... a6 )
 5. Be2 { Weiß macht die Rochade frei. }
-5... O-O { König in Sicherheit. [%hint Bring den König in Sicherheit.] }
+5... O-O { Dein König ist sicher, der Turm kommt ins Spiel. [%hint Bring den König in Sicherheit.] }
 ( 5... a6 )
 ( 5... c5 )
 ( 5... c6 )
 6. O-O { Weiß ist sicher. Droht: e5. [%cal Re4e5] }
-6... Bg4 { Greift den Sf3 an, der d4 deckt. [%cal Gg4f3] [%hint Greif den Springer an, der d4 deckt.] }
+6... Bg4 { Dein Läufer greift den Sf3 an, der d4 deckt. [%cal Gg4f3] [%hint Greif den Springer an, der d4 deckt.] }
 ( 6... e5 )
 ( 6... a6 )
 ( 6... Nc6 )
@@ -39,23 +39,23 @@
 ( 7... e5 )
 ( 7... Nbd7 )
 ( 7... e6 )
-8. d5 { Greift den Sc6 an. [%cal Rd5c6] }
+8. d5 { Der Bauer greift den Sc6 an. [%cal Rd5c6] }
 8... Bxf3 { Erst tauschen, dann gehört e5 dem Springer. [%cal Gc6e5] [%hint Tausche zuerst den Verteidiger, dann hat dein Springer ein gutes Feld.] }
 ( 8... Ne5?! { Nach Sxe5 dxe5 ist die Struktur schlechter. } )
 9. Bxf3 { Weiß nimmt zurück. Droht: dxc6. [%cal Rd5c6] }
 9... Ne5 { Ein Prachtfeld, mit Tempo auf den Lf3. [%cal Ge5f3] [%hint Ein zentrales Springerfeld mit Tempo.] }
 ( 9... Nb8 )
 10. Be2 { Weiß behält das Läuferpaar. Droht: f4. [%cal Rf2f4] }
-10... c6 { Greift die Spitze d5 an. [%cal Gc6d5] [%hint Greif die Bauernspitze an.] }
+10... c6 { Dein Bauer greift die Spitze d5 an. [%cal Gc6d5] [%hint Greif die Bauernspitze an.] }
 ( 10... Rc8 )
 ( 10... Ned7 )
 11. a4 { Weiß bremst dein Spiel am Damenflügel. }
-11... cxd5 { Öffnet die c-Linie. [%cal Ga8c8] [%hint Öffne die c-Linie.] }
+11... cxd5 { Dein Bauer öffnet die c-Linie. [%cal Ga8c8] [%hint Öffne die c-Linie.] }
 ( 11... Qa5 )
 ( 11... Ned7 )
 ( 11... Rc8 )
 12. exd5 { Weiß nimmt zurück. Die c-Linie gehört dir. }
-12... Qa5 { Greift d5 an und blickt auf c3. [%cal Ga5d5,Ga5c3] [%hint Ein Damenzug greift d5 an.] }
+12... Qa5 { Deine Dame greift d5 an und blickt auf c3. [%cal Ga5d5,Ga5c3] [%hint Ein Damenzug greift d5 an.] }
 ( 12... Qc8 )
 ( 12... a6 )
 ( 12... Rc8 ) *

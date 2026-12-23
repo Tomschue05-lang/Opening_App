@@ -3,13 +3,13 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+1... d6 { Dein Bauer kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
 ( 1... e5 )
 ( 1... c5 )
 ( 1... e6 )
 ( 1... c6 )
 2. d4 { Weiß nimmt die volle Mitte. }
-2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
+2... Nf6 { Dein Springer greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
 ( 2... e5 )
 ( 2... g6 )
 ( 2... Nd7 )
@@ -29,7 +29,7 @@
 ( 5... Bg7 )
 ( 5... Qa5 )
 6. Bd3 { Weiß deckt e4. }
-6... Nbd7 { Bereitet ...e5 vor. [%cal Ge7e5] [%hint Ein Springerzug, der ...e5 vorbereitet.] }
+6... Nbd7 { Dein Springer bereitet ...e5 vor. [%cal Ge7e5] [%hint Ein Springerzug, der ...e5 vorbereitet.] }
 ( 6... Qc7 )
 ( 6... e5 )
 7. Nf3 { Weiß entwickelt und kontrolliert e5. }

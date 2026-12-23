@@ -5,7 +5,7 @@
 1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
 2. exd5 { Weiß nimmt den Bauern. }
 2... Qxd5 { Dame holt den Bauern zurück. [%hint Nimm mit der Dame zurück.] }
-3. Nc3 { Tempo auf die Dame. [%cal Rc3d5] }
+3. Nc3 { Der Springer greift die Dame an und gewinnt Zeit. [%cal Rc3d5] }
 3... Qa5 { Die Dame steht aktiv. [%hint Aktiviere die Dame mit Druck auf den Springer.] }
 4. Nf3 { Der Springer kommt heraus und schaut auf e5. [%cal Rf3e5] }
 4... Nf6 { Der Springer schaut auf e4 und d5. [%cal Gf6e4] [%hint Entwickle mit Blick auf das Zentrum.] }
@@ -15,5 +15,5 @@
 6. Bd2 { Weiß droht einen Abzug mit dem Sc3. }
 6... Bg4 { Der Sf3 hängt an seiner Dame fest. [%cal Gg4f3] [%hint Nutze die Diagonale zur weißen Dame.] }
 7. Be2 { Weiß löst die Fesselung. }
-7... e6 { Sichert das Feld d5 und öffnet dem Lf8 den Weg. [%csl Ye6] [%hint Schließe die Kette mit einem kleinen Schritt.] }
+7... e6 { Dein Bauer sichert das Feld d5 und öffnet dem Lf8 den Weg. [%csl Ye6] [%hint Schließe die Kette mit einem kleinen Schritt.] }
 ( 7... Nbd7 ) *

@@ -2,21 +2,21 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
+1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
 2. d4 { Weiß besetzt das ganze Zentrum und lässt dir den Hebel d5. }
 2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
 3. exd5 { Weiß tauscht im Zentrum. Droht: dxc6. [%cal Rd5c6] }
 3... cxd5 { Mit dem c-Bauern zurück, die c-Linie wird halboffen. [%hint Nimm zurück.] }
 4. Bd3 { Der Läufer verhindert dein Lf5, das sonst bequem wäre. }
-4... Nc6 { Kontrolliert e5 und d4. [%hint Entwickle den Damenspringer.] }
+4... Nc6 { Dein Springer kontrolliert e5 und d4. [%hint Entwickle den Damenspringer.] }
 5. c3 { Weiß stützt d4 und nimmt deinem Springer b4. }
-5... Nf6 { Entwickelt und kämpft um e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+5... Nf6 { Dein Springer kommt ins Spiel und kämpft um e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
 6. Bf4 { Weiß entwickelt den Läufer vor die Bauernkette. Du antwortest genauso mit Lg4. }
 6... Bg4 { Der Läufer kommt vor ...e6 heraus. [%cal Gg4d1] [%hint Fessle mit dem Damenläufer.] }
 7. Qb3 { Weiß greift b7 und d5 an. Droht: Dxb7. [%cal Rb3b7] }
-7... Qd7 { Deckt b7. [%cal Gd7b7] [%hint Decke b7 mit der Dame.] }
+7... Qd7 { Deine Dame deckt b7. [%cal Gd7b7] [%hint Decke b7 mit der Dame.] }
 8. Nd2 { Weiß bereitet Sgf3 vor, ohne Doppelbauern zu riskieren. }
-8... e6 { Stützt d5, der Läufer ist schon draußen. [%hint Öffne den Läufer f8.] }
+8... e6 { Dein Bauer stützt d5, der Läufer ist schon draußen. [%hint Öffne den Läufer f8.] }
 9. Ngf3 { Weiß entwickelt. Du tauschst den Läufer, um e5 zu entlasten. }
 9... Bxf3 { Der Tausch entlastet dich, danach folgt ...Ld6. [%hint Tausch den Läufer gegen den Springer.] }
 10. Nxf3 { Weiß nimmt zurück und schaut nach e5. }

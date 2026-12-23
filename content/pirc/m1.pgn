@@ -3,13 +3,13 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+1... d6 { Dein Bauer kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
 ( 1... e6 )
 ( 1... c5 )
 ( 1... e5 )
 ( 1... c6 )
 2. d4 { Weiß nimmt die volle Mitte. }
-2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
+2... Nf6 { Dein Springer greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
 ( 2... e5 )
 ( 2... g6 )
 ( 2... c6 )
@@ -49,11 +49,11 @@
 ( 10... a6 )
 ( 10... Qc7 )
 11. O-O-O { Weiß rochiert lang. }
-11... Qe7 { Deckt e5, Platz für die lange Rochade. [%cal Ge8c8] [%hint Die Dame deckt e5 und macht die Grundreihe frei.] }
+11... Qe7 { Deine Dame deckt e5, Platz für die lange Rochade. [%cal Ge8c8] [%hint Die Dame deckt e5 und macht die Grundreihe frei.] }
 ( 11... a5 )
 ( 11... Qc7 )
 12. Kb1 { Weiß sichert den König. }
-12... a6 { Sichert b5 vor der langen Rochade. [%csl Yb5] [%hint Sichere den Bauern b5.] }
+12... a6 { Dein Bauer sichert b5 vor der langen Rochade. [%csl Yb5] [%hint Sichere den Bauern b5.] }
 ( 12... a5 )
 ( 12... O-O-O )
 ( 12... Nb6 )
@@ -63,7 +63,7 @@
 14. Nb3 { Weiß schaut nach a5 und c5. }
 14... exd4 { Tausch, die e-Linie öffnet sich. [%cal Gh8e8] [%hint Tausch im Zentrum.] }
 15. Rxd4 { Weiß nimmt mit dem Turm zurück. }
-15... c5 { Vertreibt den Turm d4 mit Tempo. [%cal Gc5d4] [%hint Ein Bauernzug vertreibt den Turm.] }
+15... c5 { Dein Bauer vertreibt den Turm d4 mit Tempo. [%cal Gc5d4] [%hint Ein Bauernzug vertreibt den Turm.] }
 ( 15... Nb6 )
 ( 15... Rhe8 )
 ( 15... d5 )

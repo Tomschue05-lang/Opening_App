@@ -3,7 +3,7 @@
 
 1. e4 { Du nimmst Raum und machst Dame und Läufer frei. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
 1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickelt und greift e5 an. [%cal Gf3e5] [%hint Entwickle mit einem Angriff.] }
+2. Nf3 { Dein Springer kommt ins Spiel und greift e5 an. [%cal Gf3e5] [%hint Entwickle mit einem Angriff.] }
 2... d6 { Schwarz deckt e5 und öffnet dem Lc8 den Weg. [%cal Rc8g4] }
 3. d4 { Fordert e5 heraus und öffnet den Lc1. [%cal Gd4e5] [%hint Greif den schwarzen Zentrumsbauern an.] }
 ( 3. Bc4 )
@@ -14,14 +14,14 @@
 5... dxe5 { Schwarz holt den Bauern zurück. }
 6. Bc4 { Droht Matt auf f7 mit Dame und Läufer. [%cal Gc4f7,Gf3f7] [%hint Zwei Figuren gegen den schwächsten Punkt.] }
 6... Nf6 { Schwarz blockt das Matt auf f7. Droht: Lc5. [%cal Rf8c5] }
-7. Qb3 { Greift b7 an und verstärkt den Läufer gegen f7. [%cal Gb3b7,Gc4f7] [%hint Die Dame kann zwei Punkte zugleich angreifen.] }
+7. Qb3 { Deine Dame greift b7 an und verstärkt den Läufer gegen f7. [%cal Gb3b7,Gc4f7] [%hint Die Dame kann zwei Punkte zugleich angreifen.] }
 ( 7. Bg5? { Lässt b7 in Ruhe, der Damenzug macht viel mehr Druck. } )
 ( 7. O-O? { Zu ruhig: Schwarz entwickelt sich und dein Druck schwindet. } )
 7... Qe7 { Die Dame deckt f7 und hofft auf Damentausch. [%cal Re7f7] }
 8. Nc3 { Morphy entwickelt lieber, statt auf b7 zu naschen. [%cal Gc3d5] [%hint Bring noch eine Figur ins Spiel.] }
 ( 8. Qxb7 )
 8... c6 { Schwarz deckt b7 und verhindert Sd5. Droht: b5. [%cal Rb7b5] }
-9. Bg5 { Fesselt den Sf6 an die Dame. [%cal Gg5f6] [%hint Binde den Springer mit dem Läufer.] }
+9. Bg5 { Dein Läufer fesselt den Sf6 an die Dame. [%cal Gg5f6] [%hint Binde den Springer mit dem Läufer.] }
 9... b5 { Schwarz jagt den Läufer und öffnet den eigenen König. [%cal Rb5c4] }
 10. Nxb5 { Springeropfer, um Linien zum König zu öffnen. [%cal Gc4b5] [%hint Opfere eine Figur für offene Linien.] }
 10... cxb5 { Schwarz nimmt den Springer. Du bekommst einen Mattangriff. Droht: bxc4. [%cal Rb5c4] }
@@ -33,7 +33,7 @@
 13... Rxd7 { Schwarz nimmt den Turm, der Td7 ist nun selbst gefesselt. Droht: Dd6. [%cal Re7d6] }
 14. Rd1 { Der zweite Turm setzt den Druck auf d7 fort. [%cal Gd1d7] [%hint Lade sofort den Turm aus der Ecke nach.] }
 14... Qe6 { Schwarz will die Damen tauschen, dein Angriff ist schneller. [%cal Re6b3] }
-15. Bxd7+ { Tauscht mit Schach den Turm auf d7 ab. [%cal Gb3b8] [%hint Schlag den gefesselten Turm mit Schach.] }
+15. Bxd7+ { Dein Läufer tauscht mit Schach den Turm auf d7 ab. [%cal Gb3b8] [%hint Schlag den gefesselten Turm mit Schach.] }
 15... Nxd7 { Schwarz schlägt zurück und lässt das Damenopfer zu. [%csl Yd8] }
 16. Qb8+ { Damenopfer: Der Springer muss weg und d8 freigeben. [%cal Gd1d8] [%hint Die Dame kann den Verteidiger ablenken.] }
 16... Nxb8 { Schwarz muss die Dame nehmen. Jetzt setzt dein Turm matt. [%cal Gd1d8] }

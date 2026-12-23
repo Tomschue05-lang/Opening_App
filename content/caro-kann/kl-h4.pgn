@@ -2,7 +2,7 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
+1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
 2. d4 { Weiß besetzt das ganze Zentrum und lässt dir den Hebel d5. }
 2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
 3. Nc3 { Weiß deckt e4 mit dem Springer. }
@@ -15,7 +15,7 @@
 6... h6 { Der Läufer bekommt ein Rückzugsfeld auf h7. [%csl Gh7] [%hint Schaff dem Läufer ein Rückzugsfeld.] }
 ( 6... e6? { 7.h5 jagt den Läufer: Nach ...Lf5 8.Sxf5 exf5 sind deine Bauern zerrissen. [%cal Rh4h5] } )
 7. Nf3 { Weiß bereitet Se5 gegen den Lg6 vor. Droht: Se5. [%cal Rf3e5] }
-7... Nd7 { Verhindert Se5. [%cal Gd7e5] [%hint Kontrolliere e5 mit dem Damenspringer.] }
+7... Nd7 { Dein Springer verhindert Se5. [%cal Gd7e5] [%hint Kontrolliere e5 mit dem Damenspringer.] }
 8. h5 { Weiß gewinnt Raum. Droht: hxg6. [%cal Rh5g6] }
 8... Bh7 { Auf h7 bleibt der Läufer auf seiner Diagonale. [%hint Zieh den Läufer zurück.] }
 9. Bd3 { Weiß tauscht deinen Läufer, bevor er weiter stört. Droht: Lxh7. [%cal Rd3h7] }

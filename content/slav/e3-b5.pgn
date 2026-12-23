@@ -2,9 +2,9 @@
 [Result "*"]
 
 1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... d5 { Besetzt das Zentrum und stoppt e2-e4. [%hint Besetze das Zentrum mit einem Bauern.] }
+1... d5 { Dein Bauer besetzt das Zentrum und stoppt e2-e4. [%hint Besetze das Zentrum mit einem Bauern.] }
 2. c4 { Damengambit: Weiß greift d5 an. }
-2... c6 { Stützt d5, der Läufer c8 bleibt frei. [%hint Stütze das Zentrum und gib der Dame Raum.] }
+2... c6 { Dein Bauer stützt d5, der Läufer c8 bleibt frei. [%hint Stütze das Zentrum und gib der Dame Raum.] }
 3. Nf3 { Weiß entwickelt und kontrolliert e5. }
 3... Nf6 { Der Springer deckt d5 und bewacht e4. [%hint Entwickle den Königsspringer zum Zentrum.] }
 4. Nc3 { Weiß greift d5 an. }
@@ -12,11 +12,11 @@
 5. e3 { Weiß greift c4 an. Droht: Lxc4. [%cal Rf1c4] }
 5... b5 { Der Bauer c4 bleibt gedeckt. [%cal Gb5c4] [%hint Stütze deinen Bauern c4.] }
 6. a4 { Weiß greift deine Bauernkette an. Droht: axb5. [%cal Ra4b5] }
-6... b4 { Vertreibt den Springer, c4 deckt gleich dein Läufer. [%cal Gb4c3] [%hint Geh mit dem Bauern vorbei und greif an.] }
+6... b4 { Dein Bauer vertreibt den Springer, c4 deckt gleich dein Läufer. [%cal Gb4c3] [%hint Geh mit dem Bauern vorbei und greif an.] }
 7. Nb1 { Der Springer muss zurück. }
 7... Ba6 { Jetzt deckt der Läufer den Bauern c4. [%cal Ga6c4] [%hint Deck den Bauern c4 mit dem Läufer.] }
 8. Be2 { Weiß greift c4 an. }
-8... e6 { Öffnet den Läufer f8, danach kannst du rochieren. [%hint Mach den Königsläufer frei.] }
+8... e6 { Dein Bauer öffnet den Läufer f8, danach kannst du rochieren. [%hint Mach den Königsläufer frei.] }
 9. O-O { Weiß ist sicher. }
 9... Be7 { Bereit zur Rochade. [%hint Bring den Königsläufer heraus.] }
 10. Nbd2 { Weiß greift c4 noch einmal an. }

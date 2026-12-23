@@ -2,15 +2,15 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e5 { Besetzt e5. [%cal Ge7e5] [%hint Besetze das Zentrum mit einem Bauern.] }
+1... e5 { Dein Bauer besetzt e5. [%cal Ge7e5] [%hint Besetze das Zentrum mit einem Bauern.] }
 2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
-2... d6 { Stützt e5. [%cal Gd7d6] [%hint Stütze e5 und öffne den Läufer.] }
+2... d6 { Dein Bauer stützt e5. [%cal Gd7d6] [%hint Stütze e5 und öffne den Läufer.] }
 3. d4 { Weiß greift e5 an. Droht: dxe5. [%cal Rd4e5] }
 3... Nf6 { Dieselbe Struktur aus anderer Reihenfolge. Droht: exd4. [%cal Gg8f6] [%hint Greif e4 an.] }
 4. Nc3 { Weiß deckt e4. Droht: dxe5 mit Damentausch. [%cal Rd4e5] }
 4... Nbd7 { Schwarz bringt den Springer. [%cal Gb8d7] [%hint Stütze e5 mit dem Springer.] }
 5. g3 { Weiß stellt den Läufer nach g2. }
-5... c6 { Stützt d5 und e5. [%cal Gc7c6] [%hint Stütze d5 mit einem Bauern.] }
+5... c6 { Dein Bauer stützt d5 und e5. [%cal Gc7c6] [%hint Stütze d5 mit einem Bauern.] }
 6. Bg2 { Weiß stützt e4. }
 6... Be7 { Du machst die Rochade frei. [%hint Entwickle den Läufer und bereite die Rochade vor.] }
 7. O-O { Weiß ist sicher. }

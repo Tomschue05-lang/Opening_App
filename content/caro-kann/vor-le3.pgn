@@ -2,13 +2,13 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
+1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
 2. d4 { Weiß besetzt das ganze Zentrum und lässt dir den Hebel d5. }
 2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
 3. e5 { Weiß schließt die Mitte. Dein Läufer kommt vor e6 heraus. }
 3... Bf5 { Der Läufer kommt vor ...e6 heraus. [%cal Gf5c2] [%hint Bring den Damenläufer heraus, bevor du den e-Bauern ziehst.] }
 4. Be3 { Der Läufer stützt d4, deshalb bringt ...c5 weniger. }
-4... e6 { Stützt d5 und öffnet den Lf8. [%hint Stütze d5 und öffne den Läufer f8.] }
+4... e6 { Dein Bauer stützt d5 und öffnet den Lf8. [%hint Stütze d5 und öffne den Läufer f8.] }
 ( 4... Qb6 { Auch gut: Die Dame greift b2 an. } )
 5. Nd2 { Weiß entwickelt langsam und stützt später e5 mit f4. }
 5... Nd7 { Der Springer bereitet den Angriff auf e5 vor. [%cal Gd7e5] [%hint Entwickle den Damenspringer.] }
@@ -17,7 +17,7 @@
 7. Ngf3 { Weiß stützt e5 mit einer zweiten Figur. }
 7... fxe5 { Tausch, damit deine Figuren Felder bekommen. [%hint Löse die Spannung auf e5.] }
 8. Nxe5 { Weiß nimmt mit dem Springer zurück. Droht: Sxd7 oder g4. [%cal Re5d7] }
-8... Ngf6 { Entwickelt und deckt den Sd7. [%hint Entwickle den Königsspringer.] }
+8... Ngf6 { Dein Springer kommt ins Spiel und deckt den Sd7. [%hint Entwickle den Königsspringer.] }
 9. Bd3 { Weiß bietet den Läufertausch an. }
 9... Bd6 { Der Läufer drückt auf e5. [%cal Gd6e5] [%hint Entwickle den Königsläufer gegen den Springer e5.] }
 10. Qe2 { Weiß bereitet die Rochade vor und deckt e5 noch einmal. }

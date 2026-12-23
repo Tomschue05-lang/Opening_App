@@ -1,6 +1,6 @@
 [Result "*"]
 
-1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
+1. e4 { Dein Bauer nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
 1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
 2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
 2... Nc6 { Schwarz deckt e5. }
@@ -8,7 +8,7 @@
 3... f6 { Ein Fehler: f6 nimmt dem Springer das beste Feld und öffnet die Diagonale zum König. }
 4. d4 { Sofort ins Zentrum, während Schwarz unentwickelt ist. [%cal Gd4e5] [%hint Öffne die Mitte.] }
 4... d6 { Schwarz stützt e5. Die Diagonale nach g8 bleibt offen. }
-5. c3 { Stützt d4 und öffnet der Dame den Weg nach b3. [%cal Gd1b3] [%hint Stütze d4 und mach der Dame Platz.] }
+5. c3 { Dein Bauer stützt d4 und öffnet der Dame den Weg nach b3. [%cal Gd1b3] [%hint Stütze d4 und mach der Dame Platz.] }
 5... Bg4 { Schwarz fesselt den Sf3 und lässt g8 und b7 allein. }
 6. Qb3 { Dame und Läufer zielen auf g8, die Dame auch auf b7. [%cal Gb3g8,Gb3b7] [%hint Die Dame geht auf die Diagonale zu Schwarz.] }
 6... Qd7 { Ein großer Fehler: Der Springer g8 bleibt zu schwach gedeckt. }

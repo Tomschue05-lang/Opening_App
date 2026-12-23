@@ -3,13 +3,13 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+1... d6 { Dein Bauer kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
 ( 1... e5 )
 ( 1... c5 )
 ( 1... e6 )
 ( 1... c6 )
 2. d4 { Weiß nimmt die volle Mitte. }
-2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
+2... Nf6 { Dein Springer greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
 ( 2... e5 )
 ( 2... Nd7 )
 ( 2... g6 )
@@ -25,7 +25,7 @@
 5... c5 { Sofort, ohne Rochade: d4 hängt. [%cal Gc5d4] [%hint Der Hebel kommt auch vor der Rochade.] }
 ( 5... O-O )
 6. dxc5 { Weiß nimmt den Bauern. Mit Da5 holst du ihn. Droht: cxd6. [%cal Rc5d6] }
-6... Qa5 { Fesselt den Sc3 und greift c5 an. [%cal Ga5e1,Ga5c5] [%hint Ein Damenzug fesselt den Sc3 und greift c5 an.] }
+6... Qa5 { Deine Dame fesselt den Sc3 und greift c5 an. [%cal Ga5e1,Ga5c5] [%hint Ein Damenzug fesselt den Sc3 und greift c5 an.] }
 7. Bd3 { Weiß deckt e4. Droht: cxd6. [%cal Rc5d6] }
 7... Qxc5 { Bauer zurück, die Dame steht aktiv. [%cal Gc5g1] [%hint Hol den Bauern zurück.] }
 8. Qe2 { Weiß stützt e5. }
@@ -34,7 +34,7 @@
 ( 8... Bg4 )
 ( 8... a6 )
 9. Be3 { Weiß greift deine Dame an. Droht: Lxc5. [%cal Re3c5] }
-9... Qa5 { Weicht aus und hält den Sc3 gefesselt. [%cal Ga5e1] [%hint Die Dame wird angegriffen. Wohin, wo sie aktiv bleibt?] }
+9... Qa5 { Deine Dame weicht aus und hält den Sc3 gefesselt. [%cal Ga5e1] [%hint Die Dame wird angegriffen. Wohin, wo sie aktiv bleibt?] }
 10. O-O { Weiß ist sicher. }
 10... Bg4 { Druck auf den Sf3, den Wächter von e5. [%cal Gg4f3] [%hint Greif den Springer f3 an.] }
 ( 10... Nc6 )

@@ -1,14 +1,14 @@
 [Result "*"]
 
-1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
+1. e4 { Dein Bauer nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
 1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
 2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
 2... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
-3. d4 { Greift sofort e5 an. [%cal Gd4e5] [%hint Greif das Zentrum mit dem d-Bauern an.] }
+3. d4 { Dein Bauer greift sofort e5 an. [%cal Gd4e5] [%hint Greif das Zentrum mit dem d-Bauern an.] }
 3... Nc6 { Ungenau: Der Springer steht deinem d-Bauern im Weg. [%cal Rd4d5] }
 4. d5 { Raum mit Tempo: Der Springer muss ziehen. [%cal Gd5c6] [%hint Greif den Springer mit einem Bauern an.] }
-4... Na5 { Greift den Lc4 an, steht aber am Rand. [%cal Ra5c4] }
-5. Bd3 { Weicht aus und deckt e4. Jetzt droht b4 mit Springerfang. [%cal Gd3e4,Gb2b4] [%hint Zieh den Läufer zurück und decke dabei e4.] }
+4... Na5 { Der Springer greift den Lc4 an, steht aber am Rand. [%cal Ra5c4] }
+5. Bd3 { Dein Läufer weicht aus und deckt e4. Jetzt droht b4 mit Springerfang. [%cal Gd3e4,Gb2b4] [%hint Zieh den Läufer zurück und decke dabei e4.] }
 5... d6 { Ein grober Fehler: Der Sa5 hat kein sicheres Feld mehr. [%csl Ra5] }
 6. b4 { Der Springer ist gefangen. [%cal Gb4a5] [%hint Fang die Figur am Rand mit einem Bauern.] }
 6... c6 { Schwarz gibt den Springer auf und hofft auf dein Zentrum. Droht: cxd5. [%cal Rc6d5] }

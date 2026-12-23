@@ -1,6 +1,6 @@
 [Result "*"]
 
-1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
+1. e4 { Dein Bauer nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
 1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
 2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
 2... Nc6 { Schwarz deckt e5. }
@@ -8,7 +8,7 @@
 3... h6 { Schwarz zieht den Bauern nach h6. }
 4. d4 { Die Zeit nutzen: Sofort ins Zentrum. [%cal Gd4e5] [%hint Öffne das Zentrum, solange Schwarz trödelt.] }
 4... Nf6 { Ein großer Fehler: e5 ist zu schwach gedeckt. }
-5. Nxe5 { Gewinnt den Bauern, f7 ist doppelt angegriffen. [%cal Ge5f7,Gc4f7] [%hint Schlag auf e5 mit dem Springer.] }
+5. Nxe5 { Dein Springer gewinnt den Bauern, f7 ist doppelt angegriffen. [%cal Ge5f7,Gc4f7] [%hint Schlag auf e5 mit dem Springer.] }
 ( 5. dxe5?! { Auch gut für dich, aber Sxe5 ist deutlich stärker. } )
 5... Nxe5 { Schwarz nimmt zurück, verliert aber die Rochade. Droht: Sxc4. [%cal Re5c4] }
 6. dxe5 { Der Bauer greift den Sf6 an. [%cal Ge5f6] [%hint Nimm zurück und greif dabei an.] }

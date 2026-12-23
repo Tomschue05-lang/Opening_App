@@ -2,13 +2,13 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
+1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
 2. d4 { Weiß besetzt das ganze Zentrum und lässt dir den Hebel d5. }
 2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
 3. Nc3 { Weiß deckt e4 mit dem Springer. }
 3... dxe4 { Tausch im Zentrum, dann kommt der Läufer heraus. [%hint Schlag auf e4.] }
 4. Bc4 { Weiß holt e4 nicht zurück, sondern will angreifen. }
-4... Nf6 { Deckt e4 und entwickelt. [%cal Gf6e4] [%hint Verteidige e4 mit dem Königsspringer.] }
+4... Nf6 { Dein Springer deckt e4 und entwickelt. [%cal Gf6e4] [%hint Verteidige e4 mit dem Königsspringer.] }
 5. f3 { Gambit: Weiß opfert einen Bauern für offene Linien. }
 5... Bf5 { Stütz e4 und bleib ruhig, statt den Bauern zu nehmen. [%cal Gf5e4] [%hint Verteidige e4 noch einmal mit dem Läufer.] }
 ( 5... exf3 { Auch spielbar, aber Weiß bekommt schnelles Spiel. } )
@@ -17,7 +17,7 @@
 7. g5 { Weiß jagt den Springer. Droht: gxf6. [%cal Rg5f6] }
 7... Nd5 { Ab in die Mitte, c6 deckt das Feld. [%cal Gc6d5] [%hint Stell den Springer auf das gedeckte Zentralfeld.] }
 8. Nxe4 { Weiß holt den Bauern zurück. Dein Springer auf d5 steht unangreifbar gut. }
-8... e6 { Stützt den Sd5 und öffnet den Lf8. [%hint Stütze deinen Springer.] }
+8... e6 { Dein Bauer stützt den Sd5 und öffnet den Lf8. [%hint Stütze deinen Springer.] }
 9. Ne2 { Weiß entwickelt und stützt f4. Der weiße Königsflügel ist aber löchrig. }
 9... h6 { Greif den vorgerückten Bauern g5 an. [%cal Gh6g5] [%hint Greif den vordersten weißen Bauern an.] }
 10. gxh6 { Weiß öffnet die g-Linie. Dein h-Turm bekommt dafür auch Arbeit. }

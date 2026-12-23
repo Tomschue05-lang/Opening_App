@@ -2,7 +2,7 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
+1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
 2. Nf3 { Weiß entwickelt und lässt dich in Ruhe d5 spielen. }
 2... d5 { Greif das Zentrum an, c6 stützt den Bauern. [%hint Greif e4 mit dem d-Bauern an.] }
 3. d4 { Ungenau: e4 bleibt ungedeckt. [%csl Re4] }
@@ -14,7 +14,7 @@
 6. dxe5 { Weiß nimmt zurück. Droht: Dxd8+ mit Verlust deiner Rochade, darum tauschst du selbst. [%cal Rd1d8] }
 6... Qxd1+ { Ohne Damen zählt dein Mehrbauer. [%hint Tausche die wichtigste Figur.] }
 7. Nxd1 { Weiß nimmt zurück. Dein Mehrbauer e4 bleibt durch Lf5 gedeckt. }
-7... Bf5 { Deckt e4. [%cal Gf5e4] [%hint Decke den Mehrbauern mit dem Damenläufer.] }
+7... Bf5 { Dein Läufer deckt e4. [%cal Gf5e4] [%hint Decke den Mehrbauern mit dem Damenläufer.] }
 8. Ne3 { Weiß greift den Läufer an. Droht: Sxf5. [%cal Re3f5] }
 8... Bg6 { Der Läufer weicht dem Springer aus und deckt e4 weiter. [%cal Gg6e4] [%hint Zieh den Läufer zurück und decke e4 weiter.] }
 9. Bc4 { Weiß entwickelt gegen f7. Mit e6 schließt du die Diagonale. }

@@ -1,7 +1,7 @@
 [Event "Italienisch: Zweispringer 4.Sg5 Sa5"]
 [Result "*"]
 
-1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
+1. e4 { Dein Bauer nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
 1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
 2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
 2... Nc6 { Schwarz deckt e5. }
@@ -9,7 +9,7 @@
 3... Nf6 { Die Zweispringerverteidigung: Schwarz greift e4 an. [%cal Rf6e4] }
 4. Ng5 { Der Angriff auf f7. [%cal Gg5f7,Gc4f7] [%hint Greif f7 zweimal an.] }
 4... d5 { Der einzige gute Weg, f7 zu schützen: Schwarz sperrt deinen Läufer aus. Droht: dxc4. [%cal Rd5c4] }
-5. exd5 { Nimmt einen Bauern und greift den Sc6 an. [%cal Gd5c6] [%hint Nimm auf d5.] }
+5. exd5 { Dein Bauer nimmt einen Bauern und greift den Sc6 an. [%cal Gd5c6] [%hint Nimm auf d5.] }
 5... Na5 { Die beste Antwort: Der Läufer wird angegriffen. [%cal Ra5c4] }
 6. Bb5+ { Der Läufer rettet sich mit Schach. [%cal Gb5e8] [%hint Gib Schach mit dem Läufer.] }
 6... c6 { Schwarz opfert einen Bauern für schnelle Entwicklung. Droht: cxb5. [%cal Rc6b5] }
@@ -21,5 +21,5 @@
 9... e4 { Schwarz jagt den Springer weiter. Droht: exf3. [%cal Re4f3] }
 10. Ne5 { Ins Zentrum. [%hint Springer ins Zentrum.] }
 10... Bd6 { Schwarz greift deinen Se5 an. Droht: Lxe5. [%cal Rd6e5] }
-11. d4 { Stützt den Se5. Ein Bauer mehr, Schwarz hat Aktivität. [%cal Gd4e5] [%hint Stütze den Springer auf e5.] }
+11. d4 { Dein Bauer stützt den Se5. Ein Bauer mehr, Schwarz hat Aktivität. [%cal Gd4e5] [%hint Stütze den Springer auf e5.] }
 *

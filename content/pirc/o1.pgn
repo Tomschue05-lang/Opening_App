@@ -3,13 +3,13 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+1... d6 { Dein Bauer kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
 ( 1... e5 )
 ( 1... c5 )
 ( 1... e6 )
 ( 1... c6 )
 2. d4 { Weiß nimmt die volle Mitte. }
-2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
+2... Nf6 { Dein Springer greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
 ( 2... e5 )
 ( 2... g6 )
 ( 2... Nd7 )
@@ -22,10 +22,10 @@
 4. f4 { Weiß droht e4-e5 gegen den Sf6. [%cal Re4e5] }
 4... Bg7 { Der Läufer zielt über d4 bis b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] }
 5. Nf3 { Weiß entwickelt. Droht: e5. [%cal Re4e5] }
-5... O-O { König in Sicherheit. [%hint Bring den König in Sicherheit.] }
+5... O-O { Dein König ist sicher, der Turm kommt ins Spiel. [%hint Bring den König in Sicherheit.] }
 ( 5... c5 )
-6. Bd3 { Deckt e4 und zielt auf h7. [%cal Rd3h7] }
-6... Na6 { Stützt ...c5 und zieht über c7 weiter. [%cal Ga6c5] [%hint Ein Springer stützt ...c5, ohne den c-Bauern zu blockieren.] }
+6. Bd3 { Der Läufer deckt e4 und zielt auf h7. [%cal Rd3h7] }
+6... Na6 { Dein Springer stützt ...c5 und zieht über c7 weiter. [%cal Ga6c5] [%hint Ein Springer stützt ...c5, ohne den c-Bauern zu blockieren.] }
 ( 6... Nc6 )
 ( 6... c5 { Spielbar, aber nach dxc5 und e5 unangenehm. } )
 ( 6... a6 )
@@ -40,7 +40,7 @@
 ( 8... c4 )
 ( 8... b6 )
 9. Kh1 { Weiß geht aus der Diagonale des späteren Db6. }
-9... Nc7 { Stützt ...b5 und blickt auf d5. [%cal Gc7b5] [%hint Der Springer auf a6 sucht ein besseres Feld, das b5 stützt.] }
+9... Nc7 { Dein Springer stützt ...b5 und blickt auf d5. [%cal Gc7b5] [%hint Der Springer auf a6 sucht ein besseres Feld, das b5 stützt.] }
 ( 9... Bd7 )
 ( 9... Nb4 )
 ( 9... Bg4 )

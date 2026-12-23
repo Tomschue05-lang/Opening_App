@@ -3,13 +3,13 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+1... d6 { Dein Bauer kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
 ( 1... c5 )
 ( 1... c6 )
 ( 1... e6 )
 ( 1... e5 )
 2. d4 { Weiß nimmt die volle Mitte. }
-2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
+2... Nf6 { Dein Springer greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
 ( 2... e5 )
 ( 2... Nd7 )
 ( 2... g6 )
@@ -19,7 +19,7 @@
 ( 3... a6 )
 ( 3... c6 )
 4. d5 { Weiß schließt die Mitte und nimmt Raum. }
-4... c6 { Greift die Spitze d5 an. [%cal Gc6d5] [%hint Greif die Spitze d5 an.] }
+4... c6 { Dein Bauer greift die Spitze d5 an. [%cal Gc6d5] [%hint Greif die Spitze d5 an.] }
 ( 4... Be7 )
 ( 4... Nbd7 )
 ( 4... Bd7 )
@@ -29,7 +29,7 @@
 ( 5... cxd5 )
 ( 5... Bd7 )
 6. Ne2 { Der Springer lässt dem Lf1 keinen Weg. Weiß steht etwas langsam. }
-6... O-O { König in Sicherheit. [%hint Der König zuerst.] }
+6... O-O { Dein König ist sicher, der Turm kommt ins Spiel. [%hint Der König zuerst.] }
 ( 6... Na6 )
 ( 6... h5 )
 ( 6... cxd5 ) *

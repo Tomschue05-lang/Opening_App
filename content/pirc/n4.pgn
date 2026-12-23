@@ -3,12 +3,12 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+1... d6 { Dein Bauer kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
 ( 1... e6 )
 ( 1... e5 )
 ( 1... c5 )
 2. d4 { Weiß nimmt die volle Mitte. }
-2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
+2... Nf6 { Dein Springer greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
 ( 2... e5 )
 ( 2... g6 )
 ( 2... Nd7 )
@@ -23,7 +23,7 @@
 ( 4... Nc6 )
 ( 4... Nxe4 )
 5. Qe2 { Weiß plant e4-e5. [%cal Re4e5] }
-5... Nc6 { Greift d4 an, e4-e5 klappt nicht mehr. [%cal Gc6d4] [%hint Greif d4 an, damit e4-e5 nicht mehr funktioniert.] }
+5... Nc6 { Dein Springer greift d4 an, e4-e5 klappt nicht mehr. [%cal Gc6d4] [%hint Greif d4 an, damit e4-e5 nicht mehr funktioniert.] }
 ( 5... O-O?! { Falle: Nach 6.e5 fehlt dem Sf6 ein Feld. } )
 6. e5 { Weiß jagt den Springer. Droht: exf6. [%cal Re5f6] }
 6... Nxd4 { Mit Tempo auf die De2. [%cal Gd4e2] [%hint Nimm den Bauern d4, mit Tempo auf die Dame.] }

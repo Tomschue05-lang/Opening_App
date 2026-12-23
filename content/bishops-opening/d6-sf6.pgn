@@ -1,13 +1,13 @@
 [Event "Läuferspiel: 2...d6 3.Sf3 Sf6 ruhig entwickeln"]
 [Result "*"]
 
-1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
+1. e4 { Dein Bauer nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
 1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
 2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
 2... d6 { Vorsichtig: Schwarz stützt e5, sperrt aber seinen Läufer f8 etwas ein. }
-3. Nf3 { Entwickeln mit Druck auf e5. [%cal Gf3e5] [%hint Bring den Königsspringer mit Druck auf e5 heraus.] }
+3. Nf3 { Dein Springer kommt ins Spiel und drückt auf e5. [%cal Gf3e5] [%hint Bring den Königsspringer mit Druck auf e5 heraus.] }
 3... Nf6 { Schwarz greift e4 an und lässt e5 vom Bauern decken. Droht: Sxe4. [%cal Rf6e4] }
-4. Nc3 { Deckt e4 und hält d5 im Blick. [%cal Gc3e4,Gc3d5] [%hint Decke e4 mit einer Figur.] }
+4. Nc3 { Dein Springer deckt e4 und hält d5 im Blick. [%cal Gc3e4,Gc3d5] [%hint Decke e4 mit einer Figur.] }
 4... Be7 { Schwarz macht die Rochade frei. Der Läufer steht passiv, aber fest. }
 5. d4 { Jetzt ins Zentrum: Du bekommst mehr Platz. [%cal Gd4e5] [%hint Greif e5 mit dem d-Bauern an.] }
 5... exd4 { Schwarz tauscht im Zentrum. Droht: dxc3. [%cal Rd4c3] }
@@ -17,5 +17,5 @@
 7... Nc6 { Schwarz greift deinen zentralen Springer an. }
 8. Nxc6 { Der Tausch schwächt die schwarzen Bauern. [%cal Gd4c6] [%hint Tausch so, dass Schwarz doppelte Bauern bekommt.] }
 8... bxc6 { Der c-Bauer deckt nun d5, dafür sind a7 und c6 schwächer. }
-9. Bf4 { Entwickelt mit Blick auf d6. [%cal Gf4d6] [%hint Entwickle den letzten Läufer.] }
+9. Bf4 { Dein Läufer kommt mit Blick auf d6 ins Spiel. [%cal Gf4d6] [%hint Entwickle den letzten Läufer.] }
 *

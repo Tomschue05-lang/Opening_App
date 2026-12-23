@@ -3,12 +3,12 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... d6 { Kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+1... d6 { Dein Bauer kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
 ( 1... e6 )
 ( 1... c5 )
 ( 1... c6 )
 2. d4 { Weiß nimmt die volle Mitte. }
-2... Nf6 { Greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
+2... Nf6 { Dein Springer greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
 ( 2... e5 )
 ( 2... c6 )
 ( 2... g6 )
@@ -22,12 +22,12 @@
 ( 4... a6 )
 ( 4... c6 )
 5. Be2 { Weiß macht die Rochade frei. }
-5... O-O { König in Sicherheit. [%hint Bring den König in Sicherheit.] }
+5... O-O { Dein König ist sicher, der Turm kommt ins Spiel. [%hint Bring den König in Sicherheit.] }
 ( 5... c5 )
 ( 5... a6 )
 ( 5... d5 )
 6. O-O { Ruhige Entwicklung, Weiß nutzt den Raum. }
-6... Bg4 { Greift den Sf3 an, der d4 deckt. [%cal Gg4f3] [%hint Greif den Springer an, der d4 deckt.] }
+6... Bg4 { Dein Läufer greift den Sf3 an, der d4 deckt. [%cal Gg4f3] [%hint Greif den Springer an, der d4 deckt.] }
 ( 6... c5 )
 ( 6... a6 )
 ( 6... e5 )
@@ -52,7 +52,7 @@
 ( 10... Ne8 )
 ( 10... Qe8 )
 11. Ne1 { Weiß will Läufer tauschen und f4 spielen. }
-11... Rc8 { Bereitet ...c6 oder ...c5 vor. [%cal Gc7c5] [%hint Ein Turmzug bereitet den c-Bauern vor.] }
+11... Rc8 { Dein Turm bereitet ...c6 oder ...c5 vor. [%cal Gc7c5] [%hint Ein Turmzug bereitet den c-Bauern vor.] }
 ( 11... b5 )
 ( 11... Ng4 )
 ( 11... a5 )

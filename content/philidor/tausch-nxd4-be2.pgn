@@ -2,19 +2,19 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e5 { Besetzt e5. [%cal Ge7e5] [%hint Besetze das Zentrum mit einem Bauern.] }
+1... e5 { Dein Bauer besetzt e5. [%cal Ge7e5] [%hint Besetze das Zentrum mit einem Bauern.] }
 2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
-2... d6 { Stützt e5. [%cal Gd7d6] [%hint Stütze e5 und öffne den Läufer.] }
+2... d6 { Dein Bauer stützt e5. [%cal Gd7d6] [%hint Stütze e5 und öffne den Läufer.] }
 3. d4 { Weiß greift e5 an. Droht: dxe5. [%cal Rd4e5] }
-3... exd4 { Löst das Zentrum auf. [%cal Ge5d4] [%hint Schlag im Zentrum zurück.] }
+3... exd4 { Dein Bauer löst das Zentrum auf. [%cal Ge5d4] [%hint Schlag im Zentrum zurück.] }
 4. Nxd4 { Weiß nimmt zurück. }
-4... Nf6 { Greift e4 an. [%cal Gg8f6] [%hint Greif e4 an.] }
+4... Nf6 { Dein Springer greift e4 an. [%cal Gg8f6] [%hint Greif e4 an.] }
 5. Nc3 { Weiß deckt e4. }
-5... Be7 { Entwickelt den Läufer. [%cal Gf8e7] [%hint Entwickle den Läufer.] }
+5... Be7 { Dein Läufer kommt ins Spiel. [%cal Gf8e7] [%hint Entwickle den Läufer.] }
 6. Be2 { Weiß entwickelt ruhig. }
-6... O-O { Rochade. [%cal Ge8g8] [%hint Bring den König in Sicherheit.] }
+6... O-O { Dein König ist sicher, der Turm kommt ins Spiel. [%cal Ge8g8] [%hint Bring den König in Sicherheit.] }
 7. O-O { Weiß ist sicher. }
 7... c5 { Gegenstoß: Du vertreibst den Springer. [%cal Gc7c5] [%hint Vertreib den Springer mit einem Bauern.] }
 8. Nb3 { Der Springer weicht aus. Weiß schaut auf d6. }
-8... Nc6 { Entwickelt mit Druck auf d4. [%cal Gb8c6] [%hint Entwickle mit Druck auf d4.] }
+8... Nc6 { Dein Springer kommt mit Druck auf d4 ins Spiel. [%cal Gb8c6] [%hint Entwickle mit Druck auf d4.] }
 *

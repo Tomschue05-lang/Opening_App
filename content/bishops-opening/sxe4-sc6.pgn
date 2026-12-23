@@ -1,10 +1,10 @@
 [Result "*"]
 
-1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
+1. e4 { Dein Bauer nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
 1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
 2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
 2... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
-3. d4 { Greift sofort e5 an. [%cal Gd4e5] [%hint Greif das Zentrum mit dem d-Bauern an.] }
+3. d4 { Dein Bauer greift sofort e5 an. [%cal Gd4e5] [%hint Greif das Zentrum mit dem d-Bauern an.] }
 3... Nxe4 { Schwarz nimmt den e-Bauern. Er sollte lieber auf d4 schlagen. }
 4. dxe5 { Jetzt droht Dd5 mit Angriff auf e4 und f7. [%cal Gd1d5] [%hint Schlag den Bauern e5.] }
 4... Nc6 { Ein Fehler: Der Se4 bleibt ungedeckt, und f7 deckt nur der König. [%csl Re4,Rf7] }
@@ -15,7 +15,7 @@
 6... Ke8 { Der König geht zurück. Deine Dame greift gleich e4. }
 7. Qxe4 { Ein Bauer mehr, und Schwarz darf nicht mehr rochieren. [%hint Hol die Figur zurück.] }
 7... Qe7 { Schwarz bietet den Damentausch an, weil der König unsicher steht. Droht: d5. [%cal Rd7d5] }
-8. Nf3 { Deckt e5. [%cal Gf3e5] [%hint Decke deinen e-Bauern mit einer Entwicklung.] }
+8. Nf3 { Dein Springer deckt e5. [%cal Gf3e5] [%hint Decke deinen e-Bauern mit einer Entwicklung.] }
 8... Qb4+ { Die Dame gibt Schach und bietet den Tausch an. }
 9. Nc3 { Blockt das Schach und entwickelt. [%hint Block mit einer neuen Figur.] }
 9... Qxe4+ { Schwarz tauscht die Damen. Dein Vorteil: Der schwarze König kann nicht mehr rochieren. }

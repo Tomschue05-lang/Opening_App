@@ -5,18 +5,18 @@
 1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
 2. exd5 { Weiß nimmt den Bauern. }
 2... Qxd5 { Dame holt den Bauern zurück. [%hint Nimm mit der Dame zurück.] }
-3. Nc3 { Tempo auf die Dame. [%cal Rc3d5] }
+3. Nc3 { Der Springer greift die Dame an und gewinnt Zeit. [%cal Rc3d5] }
 3... Qa5 { Die Dame steht aktiv. [%hint Aktiviere die Dame mit Druck auf den Springer.] }
 4. d4 { Weiß nimmt die Mitte. }
 4... Nf6 { Entwickle mit Druck aufs Zentrum. [%cal Gf6d5] [%hint Bring den Königsspringer ins Spiel.] }
 5. Nf3 { Weiß entwickelt und kontrolliert e5. }
-5... c6 { Gibt der Dame das Feld c7. [%cal Gc6d5] [%hint Stütze das Zentrum und gib der Dame Raum.] }
+5... c6 { Dein Bauer gibt der Dame das Feld c7. [%cal Gc6d5] [%hint Stütze das Zentrum und gib der Dame Raum.] }
 6. Bc4 { Weiß schaut nach f7. }
 6... Bf5 { Der Läufer kommt vor ...e6 heraus. [%hint Entwickle den Damenläufer nach außen.] }
 7. Bd2 { Weiß stellt den Läufer hinter den Springer. Droht: Sd5 mit Abzug. [%cal Rc3d5] }
 7... e6 { Jetzt ist die Stellung solide. [%csl Ye6] [%hint Öffne die Diagonale für den Läufer f8.] }
 8. Qe2 { Weiß bereitet die lange Rochade vor. Droht: d5. [%cal Rd4d5] }
-8... Bb4 { Fesselt den Sc3 gegen den Läufer d2. [%cal Gb4c3] [%hint Entwickle den Läufer mit Druck auf den Springer.] }
+8... Bb4 { Dein Läufer fesselt den Sc3 gegen den Läufer d2. [%cal Gb4c3] [%hint Entwickle den Läufer mit Druck auf den Springer.] }
 9. O-O-O { Weiß rochiert lang. }
 9... Nbd7 { Entwickle den letzten Springer. [%hint Entwickle den Damenspringer zum Zentrum.] }
 10. a3 { Weiß fragt den Läufer. Droht: axb4. [%cal Ra3b4] }

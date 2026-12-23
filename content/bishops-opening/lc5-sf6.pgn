@@ -1,13 +1,13 @@
 [Result "*"]
 
-1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
+1. e4 { Dein Bauer nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
 1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
 2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
 2... Bc5 { Schwarz spiegelt deinen Zug und zielt auf f2. }
-3. Nf3 { Entwickeln mit Druck auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+3. Nf3 { Dein Springer kommt ins Spiel und drückt auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
 3... Nf6 { Ein Fehler: e5 bleibt ohne Deckung. }
 4. Nxe5 { Ein Bauer gratis, und f7 ist doppelt angegriffen. [%cal Ge5f7,Gc4f7] [%hint Schau, ob e5 gedeckt ist.] }
-4... Nc6 { Greift deinen Springer an. }
+4... Nc6 { Der Springer greift deinen Springer an. }
 5. Bxf7+ { Erst das Schach: Der König muss ziehen und darf nicht mehr rochieren. [%cal Gc4f7] [%hint Nutz f7 mit Schach, bevor du den Springer rettest.] }
 5... Kf8 { Nach Kxf7 folgt Sxc6 mit zwei Mehrbauern. Der König verliert so oder so die Rochade. }
 6. Nxc6 { Tausch den Springer weg, er hing ohnehin. [%hint Nimm den angreifenden Springer.] }

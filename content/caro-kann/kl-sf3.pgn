@@ -2,7 +2,7 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
+1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
 2. d4 { Weiß besetzt das ganze Zentrum und lässt dir den Hebel d5. }
 2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
 3. Nd2 { Gleiche Idee wie 3.Sc3: Du tauschst auf e4. }
@@ -12,11 +12,11 @@
 5. Ng3 { Weiß rettet den Springer und greift deinen Läufer an. Droht: Sxf5. [%cal Rg3f5] }
 5... Bg6 { Der Läufer bleibt auf der starken Diagonale. [%cal Gg6c2] [%hint Weiche mit dem Läufer aus, bleib auf der Diagonale.] }
 6. Nf3 { Weiß entwickelt und plant h4-h5 gegen den Lg6. }
-6... Nd7 { Verhindert Se5. [%cal Gd7e5] [%hint Kontrolliere e5 mit dem Damenspringer.] }
+6... Nd7 { Dein Springer verhindert Se5. [%cal Gd7e5] [%hint Kontrolliere e5 mit dem Damenspringer.] }
 7. Bd3 { Weiß bietet den Läufertausch an, um e4 zu beherrschen. }
 7... e6 { Lass Weiß ruhig auf g6 tauschen, das stärkt deine Bauern. [%hint Öffne den Läufer f8.] }
 8. O-O { Weiß ist sicher. Du entwickelst den Springer und dann den Läufer. }
-8... Ngf6 { Entwickelt mit Deckung: Der Sd7 schützt ihn. [%hint Entwickle den Königsspringer.] }
+8... Ngf6 { Dein Springer kommt mit Deckung: Der Sd7 schützt ihn ins Spiel. [%hint Entwickle den Königsspringer.] }
 9. Bxg6 { Weiß tauscht. Du nimmst mit dem h-Bauern, dein Turm h8 bekommt eine offene Linie. }
 9... hxg6 { Zur Mitte schlagen: Der g-Bauer bewacht jetzt f5 und h5. [%csl Gf5,Gh5] [%hint Nimm mit dem h-Bauern zurück.] }
 10. c4 { Weiß nimmt Raum. Dein Hebel gegen d4 bleibt c5. }

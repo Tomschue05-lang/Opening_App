@@ -1,12 +1,12 @@
 [Result "*"]
 
-1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
+1. e4 { Dein Bauer nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
 1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
 2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
 2... Nc6 { Schwarz deckt e5. }
 3. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum schwächsten Punkt f7.] }
 3... Nf6 { Schwarz greift e4 an und verlässt sich darauf, dass f7 hält. Droht: Sxe4. [%cal Rf6e4] }
-4. Ng5 { Greift f7 zweimal an. [%cal Gg5f7,Gc4f7] [%hint Greif f7 zweimal an.] }
+4. Ng5 { Dein Springer greift f7 zweimal an. [%cal Gg5f7,Gc4f7] [%hint Greif f7 zweimal an.] }
 4... h6 { Ein grober Fehler: Schwarz verjagt den Springer und vergisst f7. }
 5. Nxf7 { Gabel auf Dame und Turm. Der Lc4 deckt den Springer. [%cal Gf7d8,Gf7h8] [%hint Der Springer schlägt auf f7.] }
 ( 5. Nf3?? { Zurückziehen verschenkt die Chance: Schwarz nimmt auf e4. } )
@@ -16,5 +16,5 @@
 6... d5 { Schwarz greift den Läufer an und will den Sh8 fangen. Droht: dxc4. [%cal Rd5c4] }
 7. exd5 { Ein Bauer mehr, und der Lc4 bleibt vorerst stehen. [%hint Nimm auf d5.] }
 7... Nd4 { Schwarz sucht Gegenspiel gegen c2. Droht: Lg4. [%cal Rc8g4] }
-8. d3 { Deckt den Lc4 und öffnet den Lc1. Du hast viel Material mehr. [%cal Gd3c4] [%hint Stütze den Läufer mit einem Bauern.] }
+8. d3 { Dein Bauer deckt den Lc4 und öffnet den Lc1. Du hast viel Material mehr. [%cal Gd3c4] [%hint Stütze den Läufer mit einem Bauern.] }
 *

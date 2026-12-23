@@ -2,21 +2,21 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
+1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
 2. d4 { Weiß besetzt das ganze Zentrum und lässt dir den Hebel d5. }
 2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
 3. exd5 { Weiß tauscht im Zentrum. Droht: dxc6. [%cal Rd5c6] }
 3... cxd5 { Mit dem c-Bauern zurück, du behältst die Mitte. [%hint Nimm zurück.] }
 4. c4 { Weiß greift d5 an und will ein offenes Spiel. Droht: c5 oder cxd5. [%cal Rc4c5] }
-4... Nf6 { Entwickelt und deckt d5. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
-5. Nc3 { Zweiter Angreifer auf d5. }
-5... e6 { Stützt d5 und öffnet den Lf8. [%hint Öffne den Läufer f8.] }
+4... Nf6 { Dein Springer kommt ins Spiel und deckt d5. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
+5. Nc3 { Der Springer ist der zweite Angreifer auf d5. }
+5... e6 { Dein Bauer stützt d5 und öffnet den Lf8. [%hint Öffne den Läufer f8.] }
 6. Nf3 { Weiß entwickelt. Droht: c5 mit Raum am Damenflügel. [%cal Rc4c5] }
-6... Bb4 { Druck auf c3 und d4. [%cal Gb4c3] [%hint Fessle den Springer auf c3.] }
+6... Bb4 { Dein Läufer drückt auf c3 und d4. [%cal Gb4c3] [%hint Fessle den Springer auf c3.] }
 7. cxd5 { Weiß löst die Spannung. Danach hat Weiß einen einzelnen Bauern auf d4: dein Ziel. }
 7... Nxd5 { Der Springer steht auf d5 fest in der Mitte. [%hint Nimm mit dem Springer zurück.] }
 8. Qc2 { Die Dame deckt den Sc3 und schaut nach h7. }
-8... Nc6 { Mehr Druck auf d4. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
+8... Nc6 { Dein Springer drückt auf d4. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
 9. Bd3 { Weiß greift h7 an und will rochieren. Droht: Lxh7. [%cal Rd3h7] }
 9... Ba5 { Der Läufer bleibt auf der Diagonale gegen c3. [%hint Weich mit dem Läufer zurück, behalte c3 im Blick.] }
 10. a3 { Weiß nimmt dir das Feld b4 und will rochieren. }
