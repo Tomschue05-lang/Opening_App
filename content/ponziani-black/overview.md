@@ -29,7 +29,7 @@ text: ...e4 greift den Springer an, du übernimmst das Zentrum.
 
 ## Stärken
 - Weiß entwickelt langsam, du kommst zuerst.
-- In fast allen Linien stehst du besser, sonst mindestens gleich gut.
+- Bei genauem Spiel stehst du in allen Linien mindestens gleich gut.
 
 ## Schwächen
 - Die Vuković-Linie ist sehr scharf.
@@ -37,14 +37,14 @@ text: ...e4 greift den Springer an, du übernimmst das Zentrum.
 
 ## Langfristige Chancen
 - Nach 4.d3 d5 rochierst du lang und stürmst mit den g- und h-Bauern.
-- Im 5.d5 Abspiel bleibt der weiße König in der Mitte.
+- Nach 4.d4 Sxe4 5.d5 Lc5 6.dxc6 Lxf2+ verliert Weiß das Rochaderecht, und sein König bleibt in der Mitte.
 
 ## Risiken
 - Lerne die Zugfolge 6...Lxf2+ und 7...Lb6 genau.
 - Wenn dir das zu wild ist, kannst du 5...Se7 spielen.
 
 ## Praxis statt Engine
-Stockfish sieht nach 3...Sf6 Gleichstand. Gefährlich ist nur Unkenntnis: Mit Sf6 oder d5 schlägst du sofort in der Mitte zurück.
+Stockfish sieht dich nach 3...Sf6 minimal vorn (−0,2 aus weißer Sicht). Gefährlich ist nur Unkenntnis: Mit ...Sf6 und ...d5 schlägst du sofort in der Mitte zurück.
 
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):

@@ -1,7 +1,7 @@
 > Nimm auf d4 und greif sofort mit ...Sf6 oder ...Df6 an, damit Weiß sein Zentrum nicht in Ruhe genießt.
 
 ## Die Idee
-Weiß öffnet mit 3.d4 früh das Zentrum. Du schlägst auf d4 und entwickelst mit Druck. Meist spielst du 4...Sf6 oder 4...Df6. Tauscht Weiß auf c6, nimmst du zum Zentrum hin mit dem b-Bauern oder, bei 4...Df6, mit dem d-Bauern.
+Weiß öffnet mit 3.d4 früh das Zentrum. Du schlägst auf d4 und entwickelst mit Druck. Meist spielst du 4...Sf6 oder 4...Df6. Tauscht Weiß auf c6, nimmst du nach 4...Sf6 mit dem b-Bauern zum Zentrum hin zurück. Nach 4...Df6 nimmst du mit dem d-Bauern und öffnest deinem Läufer c8 den Weg.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nf6 5.Nxc6 bxc6 6.e5 Qe7 7.Qe2 Nd5 8.c4 Ba6 9.b3 g6 10.Bb2 Bg7
@@ -23,7 +23,7 @@ text: ...d5 befreit deine Stellung, der Springer hat g4 im Blick.
 ```
 
 ## Wichtige Felder
-- **e5**: Nimm den Bauern unter Druck oder halte dort einen Springer.
+- **e5**: Greif hier den weißen Bauern an oder stell selbst einen Springer hin.
 - **d5**: Sprungfeld für deinen Springer in der Mieses-Variante.
 - **f2**: Ziel von Lc5 und deiner Dame.
 
@@ -40,11 +40,11 @@ text: ...d5 befreit deine Stellung, der Springer hat g4 im Blick.
 - Ein gesundes Zentrum mit ...d5 gleicht das Spiel aus.
 
 ## Risiken
-- Nach 4.Sg5 h6 5.Sxf7 nimmst du und läufst mit dem König weg. Du stehst klar besser.
-- Gegen e5 muss die Fesselung oder der Gegenschlag stimmen.
+- Nach 4.Sg5 h6 5.Sxf7 Kxf7 6.Lc4+ musst du 6...d5! spielen, dann stehst du klar besser. Nach 6...Ke8? kommt Dh5+ mit Mattangriff.
+- Auf 6.e5 in der Mieses-Variante antworte mit ...De7. Der Bauer ist dann gefesselt und kann deinen Sf6 nicht schlagen.
 
 ## Praxis statt Engine
-Stockfish sieht Gleichstand (+0,1). Die Stellung ist offen, darum zählt jeder Zug: Mit Lc5 oder Sf6 greifst du sofort an.
+Stockfish sieht fast Gleichstand (+0,1). In der Praxis entscheidet, wer in der offenen Stellung schneller entwickelt ist. Greif deshalb mit ...Lc5 oder ...Sf6 sofort an.
 
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):

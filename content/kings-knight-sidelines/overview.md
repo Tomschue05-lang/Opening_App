@@ -12,7 +12,7 @@ text: Nimmt Schwarz mit 3...fxe5, folgt 4.Dh5+. Besser ist 3...De7.
 ## Bauernhebel
 - **d2-d4**: baut das Zentrum, auch gegen den Läufer c5.
 - **d2-d3**: greift den vorgerückten Bauern e4 an.
-- **h2-h4**: treibt den König nach 4...Ke7 weiter.
+- **h2-h4**: Nach 2...f6 3.Sxe5 fxe5 4.Dh5+ Ke7 landet der König oft auf g6. Dort jagst du ihn mit h4 weiter.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 d5 3.exd5 e4 4.Qe2

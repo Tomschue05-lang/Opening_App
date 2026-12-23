@@ -1,4 +1,4 @@
-> Du öffnest sofort das Zentrum: d4 gegen den Mittelpunkt, dann holst du den Bauern mit dem Springer zurück.
+> Du öffnest mit d4 sofort das Zentrum und holst den Bauern mit dem Springer zurück.
 
 ## Die Idee
 Nach 3.d4 exd4 4.Sxd4 steht dein Springer zentral, und du hast schnell Entwicklungsvorsprung. Schwarz muss sich zwischen aktivem Spiel (4...Lc5) und Druck auf e4 (4...Sf6) entscheiden. Du spielst offen, mit klarem Plan: Figuren entwickeln, rochieren, Zentrum halten.
@@ -22,7 +22,7 @@ text: Mieses: e5 vertreibt den Springer und gewinnt Raum.
 ```
 
 ## Wichtige Felder
-- **d4**: Dein Springer steht zentral, aber Lc5 greift ihn an.
+- **d4**: Dein Springer steht zentral, aber ...Lc5 greift ihn an.
 - **e5**: Der Bauer gewinnt Raum und Tempo gegen Sf6.
 - **c6**: Doppelbauern machen Schwarz Probleme.
 - **f7**: Ziel im Schottischen Gambit mit Lc4.
@@ -35,12 +35,12 @@ text: Mieses: e5 vertreibt den Springer und gewinnt Raum.
 ## Schwächen
 - Schwarz kann mit 4...Lc5 aktiv antworten.
 - Nach vielen Tauschen bleibt der Vorteil klein.
-- Das Zentrum kann zu früh geöffnet sein.
+- Dein Bauer e4 wird nach ...Sf6 und ...Lb4 schnell angegriffen.
 
 ## Langfristige Chancen
-- Raumvorteil führt oft zu Initiative.
-- Offene Stellung passt zu aktiven Figuren.
-- Risiko: Schwarz hat gesunde Struktur, wenn er ruhig bleibt.
+- Dein Raumvorteil nach e5 engt die schwarzen Figuren ein.
+- In der offenen Stellung kommen deine Läufer und Türme schnell ins Spiel.
+- Hat Schwarz mit dem b-Bauern auf c6 zurückgenommen, sind seine c-Bauern im Endspiel ein gutes Ziel.
 
 ## Risiken
 - Dein Sd4 wird sofort angegriffen, du brauchst einen Zug zu seinem Schutz.

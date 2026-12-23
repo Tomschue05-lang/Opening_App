@@ -17,9 +17,9 @@ text: Der klassische Aufbau: e6 und Sf6 decken d5, der Läufer geht nach e7.
 
 ```brett
 züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 Nbd7 7.Rc1 c6 8.Bd3 dxc4 9.Bxc4 Nd5
-pfeile: [%cal Gd5e7,Ge6e5]
+pfeile: [%cal Ge7g5,Ge6e5]
 seite: schwarz
-text: Orthodox: Nach ...Sd5 und den Tauschen kommt ...e5.
+text: Orthodox: ...Sd5 bietet den Läufertausch an. Nach den Abtauschen befreist du dich mit ...e5.
 ```
 
 ## Wichtige Felder
@@ -40,14 +40,14 @@ text: Orthodox: Nach ...Sd5 und den Tauschen kommt ...e5.
 
 ## Langfristige Chancen
 - Mit ...c5 oder ...e5 holst du dir aktives Spiel.
-- Im Endspiel hast du eine gesunde Mehrheit im Zentrum.
+- Jeder Figurentausch macht deinen Raumnachteil kleiner, und deine Bauern sind im Endspiel gesund.
 
 ## Risiken
-- Zu passives Spiel, bis Weiß am Damenflügel angreift.
-- Achte auf Lxf6 und e4 zur rechten Zeit.
+- Wartest du nur ab, greift Weiß am Damenflügel mit b4-b5 an.
+- Achte darauf, dass Weiß nicht mit Lxf6 und e4 das Zentrum öffnet, bevor du entwickelt bist.
 
 ## Praxis statt Engine
-Stockfish gibt Weiß rund +0,3, Schwarz verliert in Meisterpartien nur 33 %, die Hälfte endet remis. Solide heißt hier nicht passiv: Such c5, sonst fehlt dir der Raum.
+Stockfish gibt Weiß rund +0,3, Schwarz verliert in Meisterpartien nur 33 %, die Hälfte endet remis. Solide heißt hier nicht passiv: Spiel rechtzeitig ...c5, sonst fehlt dir der Raum.
 
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):

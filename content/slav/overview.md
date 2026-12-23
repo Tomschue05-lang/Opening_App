@@ -1,4 +1,4 @@
-> Erst ...c6, dann ...d5: ein solides Zentrum, und dein Läufer c8 kommt vor ...e6 heraus.
+> Erst ...d5, dann ...c6: Du baust ein solides Zentrum, und dein Läufer c8 kommt vor ...e6 heraus.
 
 ## Die Idee
 Die Slawische Verteidigung stützt d5 mit dem c-Bauern. Nach 3.Sf3 Sf6 4.Sc3 hast du zwei Wege: ...dxc4 mit ...Lf5 (Slawisch) oder ...e6 (Halbslawisch). Der weißfeldrige Läufer bleibt so nicht eingesperrt wie im Damengambit.

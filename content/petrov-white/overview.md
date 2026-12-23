@@ -22,12 +22,12 @@ text: d4 greift den Läufer an. Auf ...Dh4 antwortest du mit g3.
 
 ## Wichtige Felder
 - **f2**: Ziel im Stafford. Zieh nichts ab, was es deckt.
-- **e4**: der Se4 wird nach 4.De2 gefesselt.
+- **e4**: Nach 3...Sxe4 greifst du den Springer mit 4.De2 an. Zieht er weg, kann dein Se5 ein Abzugsschach geben.
 - **c6**: gegen 4...Sf6 gewinnt Sc6+ die Dame.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nf6 3.Nxe5 Nxe4 4.Qe2 Nf6
-pfeile: [%cal Ge5c6,Ye2e8]
+pfeile: [%cal Ge5c6] [%csl Yd8,Ye8]
 text: 5.Sc6+ ist Abzugsschach und gewinnt die Dame.
 ```
 
@@ -44,7 +44,7 @@ text: 5.Sc6+ ist Abzugsschach und gewinnt die Dame.
 - Ein Mehrbauer im Stafford oder nach 4.De2.
 
 ## Risiken
-- Im Stafford nie 6.Lg5: Schwarz schlägt e4 und du verlierst Material.
+- Spiel im Stafford nie 6.Lg5?. Nach 6...Sxe4! verlierst du Material, und nach 7.Lxd8? Lxf2+ 8.Ke2 Lg4 bist du sogar matt.
 - Nach der langen Rochade kann Schwarz am Damenflügel angreifen.
 
 ## Praxis statt Engine

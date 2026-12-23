@@ -26,16 +26,16 @@ text: Läufer f4 zielt auf c7, e3 öffnet den zweiten Läufer.
 
 ## Schwächen
 - Wenig Druck, Schwarz gleicht leicht aus.
-- Das Läuferpaar kann getauscht werden.
+- Schwarz kann deinen Läufer f4 mit ...Ld6 oder ...Sh5 abtauschen.
 
 ## Langfristige Chancen
-- Zentrumsstoß e4 oder ein Königsangriff mit Dh5 und Sg5.
+- Du spielst den Zentrumsstoß e4 oder greifst mit Se5, Df3 und dem Ld3 den König an.
 
 ## Risiken
 - Zu passives Spiel lässt ...c5 und ...Db6 stark wirken. Achte auf b2.
 
 ## Praxis statt Engine
-Ein Aufbau gegen alles: d4, Lf4, e3, Sf3, c3, Sbd2, Ld3, 0-0, dann Se5 und e4.
+Stockfish sieht nach 2.Lf4 fast Gleichstand (+0,1). Praktisch kennst du deinen Plan aber besser als viele Gegner: erst d4, Lf4, e3, Sf3, c3, Sbd2, Ld3 und 0-0, dann Se5 oder e4.
 
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):

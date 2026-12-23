@@ -28,8 +28,8 @@ text: Die Maróczy-Bindung: c4 und e4 halten d5 fest.
 
 ```brett
 züge: 1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 e5 5.Nb5 d6 6.N1c3 a6 7.Na3 b5 8.Nd5
-pfeile: [%cal Ga3c2,Ga2a4] [%csl Yd5]
-text: Sweschnikow: Dein Springer sitzt auf d5, der andere geht über c2.
+pfeile: [%cal Gc2c3] [%csl Yd5,Yc2]
+text: Sweschnikow: Ein Springer sitzt auf d5. Nach c3 kommt der andere von a3 über c2 zurück ins Spiel.
 ```
 
 ## Stärken

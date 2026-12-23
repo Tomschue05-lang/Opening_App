@@ -1,7 +1,7 @@
 > Fessle den Sc3, tausche ihn gegen den Läufer, wenn es sich lohnt, und kämpfe mit ...d5 oder ...c5 um das Zentrum.
 
 ## Die Idee
-Nach 3...Lb4 fesselst du den Sc3 und kontrollierst e4. Weiß gibt das Zentrum nicht auf, du bekommst Figurenspiel. Oft tauschst du auf c3 und lässt Weiß Doppelbauern.
+Nach 3...Lb4 fesselst du den Sc3 und kontrollierst e4. Sofortiges 4.e4 kostet Weiß deshalb nach ...Sxe4 einen Bauern. Oft tauschst du auf c3 und lässt Weiß Doppelbauern.
 
 ```brett
 züge: 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4
@@ -43,10 +43,10 @@ text: Rubinstein: ...d5 und ...c5 gegen das weiße Zentrum.
 
 ## Risiken
 - Zähle die Tempi: Weiß will mit e4 ein Zentrum bekommen.
-- Spiel nicht unüberlegt ...Lxc3+, wenn Weiß damit Zeit gewinnt.
+- Tausche nicht ohne Grund auf c3. Am besten wartest du, bis Weiß mit a3 einen Zug dafür ausgibt.
 
 ## Praxis statt Engine
-Sehr solide und strategisch lehrreich: erst Struktur, dann Figuren auf c4.
+Stockfish gibt Weiß nur rund +0,2. Praktisch hast du klare Ziele: Verpasse Weiß Doppelbauern, blockiere sie und greif dann den Bauern c4 mit ...b6, ...La6 und ...Sa5 an.
 
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):

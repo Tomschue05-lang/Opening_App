@@ -43,7 +43,7 @@ text: Vorstoßvariante: Läufer draußen, dann ...f6 gegen e5.
 - Der Springer versperrt den c-Bauern, darum fehlt dir der Hebel ...c5.
 
 ## Praxis statt Engine
-Selten gespielt: du kennst die Stellung besser als der Gegner. Aufbau: ...d5, ...Lf5, ...e6, ...Sge7-g6.
+Stockfish gibt Weiß rund +0,3, weil Weiß leichter Raum gewinnt. Praktisch wird 1...Sc6 selten gespielt, darum kennst du die Stellungen oft besser als dein Gegner. Gegen den Vorstoß e5 merkst du dir ...Lf5, ...e6, ...Sge7 und ...f6.
 
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):

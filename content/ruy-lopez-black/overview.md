@@ -32,7 +32,7 @@ text: Abtausch: 5...Dd4 greift e5 und e4 an, den Bauern bekommst du zurück.
 ## Stärken
 - Läuferpaar in vielen Abtauschlinien.
 - Viel Raum am Damenflügel durch ...a6 und ...b5.
-- Im Marshall führst du das Tempo, Weiß muss genau verteidigen.
+- Im Marshall-Angriff bestimmst du das Geschehen, und Weiß muss genau verteidigen.
 
 ## Schwächen
 - Im Abtausch hat Weiß am Königsflügel vier Bauern gegen drei.
@@ -45,10 +45,10 @@ text: Abtausch: 5...Dd4 greift e5 und e4 an, den Bauern bekommst du zurück.
 
 ## Risiken
 - Im Marshall gibst du einen Bauern. Ohne Angriff stehst du schlechter.
-- Im Abtausch solltest du nicht passiv ins Bauernendspiel tauschen.
+- Tausche nach 4.Lxc6 dxc6 nicht alle Figuren: Im reinen Bauernendspiel ist die weiße Mehrheit am Königsflügel mehr wert als deine Doppelbauern.
 
 ## Praxis statt Engine
-Stockfish gibt Weiß rund +0,3. Unter 1800 Elo spielen die meisten Gegner nur die ersten fünf Züge richtig. Lerne die Ideen a6, b5, d6 und Le7 statt langer Varianten.
+Stockfish gibt Weiß rund +0,3. Unter 1800 Elo spielen die meisten Gegner nur die ersten fünf Züge richtig. Lerne die Ideen ...a6, ...b5, ...d6 und ...Le7 statt langer Varianten.
 
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):

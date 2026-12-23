@@ -11,7 +11,7 @@ text: Ponziani: c3 bereitet d4 vor.
 
 ## Bauernhebel
 - **d2-d4**: der zentrale Hebel, meist sofort nach 3...Sf6.
-- **e4xd5** gegen 3...d5: Du holst Raum und öffnest die Stellung.
+- **e4xd5** gegen 3...d5: Spiel zuerst 4.Da4. Das fesselt den Sc6, der e5 deckt, und danach nimmst du auf d5.
 - Schwarz kontert mit **...d5** oder **...exd4**.
 
 ## Stärken und Schwächen

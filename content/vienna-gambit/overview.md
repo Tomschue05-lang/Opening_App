@@ -1,7 +1,7 @@
 > Erst Sc3, dann f4: Du öffnest die f-Linie, eroberst mit e5 Raum und greifst den Königsflügel an.
 
 ## Die Idee
-Das Vienna Gambit ist ein Königsgambit mit Vorbereitung. Weil 2.Sc3 schon das Feld d5 kontrolliert, ist der Gegenschlag ...d5 weniger wirksam als im Königsgambit. Nach 3.f4 bietet Weiß den f-Bauern an: Nimmt Schwarz, kommt e4-e5 mit Tempo. Spielt Schwarz 3...d5, schlägt Weiß auf e5 und hat einen Raumvorteil am Königsflügel.
+Das Wiener Gambit ist ein Königsgambit mit Vorbereitung. Weil 2.Sc3 schon das Feld d5 kontrolliert, ist der Gegenschlag ...d5 weniger wirksam als im Königsgambit. Mit 3.f4 bietest du den f-Bauern an: Nimmt Schwarz, vertreibst du mit e4-e5 den Sf6. Spielt Schwarz 3...d5, schlägst du auf e5 und hast mehr Raum am Königsflügel.
 
 ```brett
 züge: 1.e4 e5 2.Nc3 Nf6 3.f4
@@ -40,7 +40,7 @@ text: Hauptlinie 3...d5: d3 vertreibt den Se4, Lc4 oder Le2 und 0-0 folgen. Rot:
 ## Langfristige Chancen
 - Kurze Rochade, dann **Turm und Dame auf der f-Linie** (De1-g3 oder Df3).
 - Mit **d4** baust du ein breites Zentrum e5/d4 und kannst später f5 vorbereiten.
-- Ins Endspiel bringt e5 einen Raumvorteil, Schwarz fehlt oft Platz für die Läufer.
+- Auch im Endspiel hast du durch e5 mehr Raum, und die schwarzen Läufer finden oft schwer gute Felder.
 
 ## Risiken
 - Rochiere früh: Ein Schach auf h4 oder ein Läufer auf c5 kann schnell gefährlich werden.

@@ -17,13 +17,13 @@ text: 3.Sc3 greift die Dame an. Sie geht meist nach a5, d6 oder d8.
 
 ```brett
 züge: 1.e4 d5 2.exd5 Nf6 3.d4 Nxd5 4.Nf3 g6 5.c4
-pfeile: [%cal Gc4d5,Gd4d5] [%csl Yd5]
+pfeile: [%cal Gc4d5] [%csl Yd5]
 text: Gegen 2...Sf6: c4 vertreibt den Springer, du hast zwei Bauern im Zentrum.
 ```
 
 ## Wichtige Felder
 - **e5**: Vorposten für deinen Springer.
-- **d5**: Sprungfeld für Sd5 mit Abzug auf die Dame a5.
+- **d5**: Steht dein Läufer auf d2, greift er nach Sd5 im Abzug die Dame auf a5 an.
 - **b5**: gegen 3...Dd6 droht Sb5, darum spielt Schwarz oft ...a6.
 - **f7**: Ziel deines Läufers auf c4.
 

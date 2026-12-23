@@ -24,7 +24,7 @@ text: 4.e5 ist ein Fehler: Schach auf h4, Läufer deckt von h6.
 ```
 
 ## Wichtige Felder
-- **d5**: Feld für deinen Springer, er deckt f4.
+- **d5**: Hier steht dein Springer gut und deckt den Bauern f4.
 - **b4**: Schach mit dem Läufer stört die weiße Entwicklung.
 - **h4**: dort gibt deine Dame Schach.
 - **f4**: dein Bauer, um den sich die Partie dreht.
@@ -41,7 +41,7 @@ text: 4.e5 ist ein Fehler: Schach auf h4, Läufer deckt von h6.
 
 ## Langfristige Chancen
 - Die offene e-Linie gehört deinen Türmen.
-- Gibt Weiß den Bauern f4 nicht zurück, bleibt dein Mehrbauer.
+- Holt Weiß den Bauern f4 nicht zurück, behältst du einen Mehrbauern.
 
 ## Risiken
 - In der ...g5-Variante drohen Springergabeln auf c7.

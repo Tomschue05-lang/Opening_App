@@ -1,4 +1,4 @@
-> c4 greift d5 an: Du willst Schwarz zwingen, das Zentrum aufzugeben, oder ihn auf einer engen Stellung festhalten.
+> c4 greift d5 an: Du willst Schwarz zwingen, das Zentrum aufzugeben oder eine enge Stellung zu verteidigen.
 
 ## Die Idee
 Das Damengambit ist kein echtes Gambit: Schlägt Schwarz auf c4, holt Weiß den Bauern fast immer zurück. Mit 2.c4 drückst du auf d5. Hält Schwarz das Zentrum mit ...e6 oder ...c6, spielst du gegen seine Bauernstruktur. Nimmt Schwarz auf c4, besetzt du mit e4 das Zentrum.
@@ -33,19 +33,19 @@ text: Carlsbad-Struktur: Fesselung auf f6, Turm auf die c-Linie und später b4-b
 - Mehrere klare Pläne je nach Struktur (Minoritätsangriff, e4, Angriff am Königsflügel).
 
 ## Schwächen
-- Wenig Fallen, man gewinnt durch Verständnis, nicht durch Tricks.
+- Es gibt nur wenige Fallen. Du gewinnst durch Verständnis, nicht durch Tricks.
 - Gegen Slawisch und die Tarrasch-Verteidigung bekommt Schwarz aktives Spiel.
 - Albin- und Tschigorin-Gegengambit erfordern konkrete Kenntnisse.
 
 ## Langfristige Chancen
 - Minoritätsangriff: Schwacher Bauer auf c6 oder ein Loch auf c5 für deinen Springer.
-- Isolani-Stellungen (Tarrasch): Blockiere d5 und tausche Figuren, dann ist der Bauer d5 schwach.
+- Isolani-Stellungen (Tarrasch): Blockiere den Bauern d5 mit einer Figur auf d4 und tausche Figuren, dann wird er schwach.
 - Gegen das angenommene Gambit: Mehr Raum im Zentrum und ein Läufer auf c4.
 
 ## Risiken
 - Nach 2...dxc4 nicht stur den Bauern zurückholen: Entwicklung und e4 sind wichtiger.
 - Im Albin-Gegengambit droht die Lasker-Falle (Unterverwandlung in einen Springer).
-- Zu passives Spiel lässt Schwarz befreien und ausgleichen.
+- Spielst du zu passiv, befreit sich Schwarz mit ...c5 oder ...e5 und gleicht aus.
 
 ## Praxis statt Engine
 Stockfish gibt dir rund +0,2, Weiß gewinnt in Meisterpartien 31 %, Schwarz 18 %. Der Druck auf d5 wirkt langfristig. Schnelle Siege gibt es nur, wenn Schwarz den Bauern c4 festhält.

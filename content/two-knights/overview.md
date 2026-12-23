@@ -19,7 +19,7 @@ text: Zweispringerspiel: Druck auf e4, e5 gedeckt.
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Na5
 pfeile: [%cal Ga5c4,Rg5f7] [%csl Yf7]
 seite: schwarz
-text: Gegen Sg5: erst ...d5, dann der Springer jagt den Läufer.
+text: Gegen 4.Sg5 spielst du erst ...d5, dann jagt dein Springer den Läufer c4.
 ```
 
 ## Wichtige Felder
@@ -37,6 +37,7 @@ text: Gegen Sg5: erst ...d5, dann der Springer jagt den Läufer.
 
 ## Langfristige Chancen
 - Mit ...d5 öffnest du das Spiel und holst Bauern, wenn Weiß zu hastig spielt.
+- Nach 4.Sg5 d5 5.exd5 Sa5 gibst du einen Bauern, bekommst aber schnelle Entwicklung und jagst die weißen Figuren.
 
 ## Risiken
 - Fried-Liver-Opfer auf f7 nach ...Sxd5.

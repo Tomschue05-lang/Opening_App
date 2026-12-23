@@ -1,12 +1,12 @@
 > Greif e4 sofort an und hol die Dame ins Spiel: Du stehst solide und flexibel.
 
 ## Die Idee
-Nach 1.e4 d5 zwingst du Weiß zur Entscheidung. Nach 2.exd5 holst du den Bauern mit der Dame (2...Dxd5) oder dem Springer (2...Sf6) zurück. Nach 3.Sc3 Da5 gewinnst du Tempo gegen die Dame, entwickelst dann Läufer und Springer und rochierst.
+Nach 1.e4 d5 zwingst du Weiß zur Entscheidung. Nach 2.exd5 holst du den Bauern mit der Dame (2...Dxd5) oder dem Springer (2...Sf6) zurück. Mit 3.Sc3 gewinnt Weiß ein Tempo gegen deine Dame, aber auf a5 steht sie sicher. Danach entwickelst du Läufer und Springer und rochierst.
 
 ```brett
 züge: 1.e4 d5 2.exd5 Qxd5 3.Nc3 Qa5
-pfeile: [%cal Ga5a2] [%csl Ya5]
-text: Die Dame geht nach a5, du entwickelst dann ruhig.
+pfeile: [%cal Gg8f6,Gc7c6,Gc8f5] [%csl Ya5]
+text: Die Dame steht auf a5 sicher. Jetzt folgen ...Sf6, ...c6 und ...Lf5.
 seite: schwarz
 ```
 
@@ -43,8 +43,8 @@ seite: schwarz
 - Gegenspiel auf der c-Linie nach ...c5.
 
 ## Risiken
-- Gegen 3...Lg4 (Portugiesisch) nicht gierig sein: der Bauer geht erst verloren.
-- Lc4 und Sf3 zielen schnell auf f7.
+- Im Portugiesischen (2...Sf6 3.d4 Lg4) bekommst du den Bauern d5 oft nicht sofort zurück. Entwickle dann schnell, sonst fehlt er dir.
+- Weiß zielt mit Lc4 und Se5 schnell auf f7.
 
 ## Praxis statt Engine
 Stockfish gibt Weiß rund +0,7, Meister spielen es deshalb selten. Unter 1800 Elo ist es praktisch: Du erzwingst deine Struktur ab Zug eins und musst wenig lernen.

@@ -56,7 +56,7 @@ Zwei Übergänge kennst du schon:
 - ...Db6 erst, wenn dein Läufer draußen ist und b7 nicht hängt.
 
 ## Praxis statt Engine
-Stockfish gibt Weiß nach 1.d4 d5 rund +0,2. Die Nebensysteme versprechen weniger als 2.c4. Kennst du c5 und den frühen Läuferausflug, stehst du sofort gleich.
+Stockfish gibt Weiß nach 1.d4 d5 rund +0,2. Die Nebensysteme versprechen weniger als 2.c4. Kennst du ...c5 und den frühen Läuferausflug, stehst du sofort gleich.
 
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):

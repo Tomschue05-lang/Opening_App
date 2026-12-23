@@ -43,7 +43,7 @@ text: Gegen 2...Sf6: Raum mit e5, dann nimmst du mit dem c-Bauern zurück und gr
 - Ein starker Springer auf e5 ist oft entscheidend.
 
 ## Risiken
-- Lass dir den Isolani nicht blockieren und abtauschen.
+- Tausche mit einem Isolani nicht unnötig Figuren, sonst wird der Bauer d4 im Endspiel schwach.
 - Gegen 2...d5 mit ...Dxd5 die Dame nicht zu früh angreifen, sonst steht sie auf a5 oder d8 gut.
 - Gegen 2...Sf6 nicht zu viele Bauernzüge: Entwicklung zuerst.
 

@@ -24,10 +24,10 @@ text: Englischer Angriff: Weiß rochiert lang und stürmt mit g4. Dein Ziel ist 
 ```
 
 ## Wichtige Felder
-- **d5**: das wichtigste Feld. Kontrolliere es mit ...Le6, ...Sf6 und ...e6 oder spiele ...d5.
+- **d5**: das wichtigste Feld. Kontrolliere es mit ...Sf6 und dazu ...Le6 oder ...e6, oder spiele selbst ...d5.
 - **c-Linie**: dein Turm auf c8, Opfer auf c3 (...Txc3) sind typisch.
 - **c4 und e5**: Felder für deine Springer.
-- **e4**: Ziel für ...Sf6, ...Lb7 und ...Dc7.
+- **e4**: Diesen Bauern greifst du mit ...Sf6 und ...Lb7 an.
 
 ## Stärken
 - Statistisch die erfolgreichste Antwort auf 1.e4 für Schwarz.

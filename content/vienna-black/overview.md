@@ -27,7 +27,7 @@ text: Falle: Dein Springer greift die Dame an und droht auf c2 zu gabeln.
 - **e4**: Vorposten für deinen Springer.
 - **h4**: Schach der Dame im Paulsen-Angriff mit 5.Df3 Sc6.
 - **d4**: Sprungfeld gegen die weiße Dame.
-- **f2**: in 4.Lb5 Lc5 schlägst du dort und holst den Bauern zurück.
+- **f2**: Nach 3.Sf3 Sc6 4.Lb5 Lc5 5.Lxc6 dxc6 6.Sxe5 schlägst du mit ...Lxf2+ und holst dir nach 7.Kxf2 mit ...Dd4+ den Springer e5 zurück.
 
 ## Stärken
 - Gegen 3.f4 hast du schnelles Figurenspiel.
@@ -47,7 +47,7 @@ text: Falle: Dein Springer greift die Dame an und droht auf c2 zu gabeln.
 - Nach 4.fxe5 Sxe4 kenne 5.Df3 genau.
 
 ## Praxis statt Engine
-Stockfish sieht +0,2 für Weiß. Der wichtigste Zug ist d5: Wer ihn gegen f4 kennt, steht sofort gut, wer e5xf4 spielt, gerät in Not.
+Stockfish sieht +0,2 für Weiß. Der wichtigste Zug ist ...d5: Wer ihn gegen 3.f4 kennt, steht sofort gut. Wer dagegen ...exf4 spielt, gerät nach e5 in Not.
 
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):

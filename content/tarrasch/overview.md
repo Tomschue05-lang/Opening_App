@@ -1,19 +1,19 @@
 > Du nimmst einen Isolani auf d5 in Kauf und bekommst dafür aktive Figuren und freies Spiel.
 
 ## Die Idee
-Die Tarrasch-Verteidigung (1.d4 d5 2.c4 e6 3.Sc3 c5) greift d4 sofort an. Nach 4.cxd5 exd5 hast du einen isolierten d-Bauern, aber die Figuren stehen aktiv. Dein weißfeldriger Läufer ist nicht eingesperrt wie im abgelehnten Damengambit.
+Die Tarrasch-Verteidigung (1.d4 d5 2.c4 e6 3.Sc3 c5) greift d4 sofort an. Nach 4.cxd5 exd5 und dem späteren Tausch deines c-Bauern bleibt dir ein isolierter Bauer auf d5, aber deine Figuren stehen aktiv. Dein weißfeldriger Läufer ist nicht eingesperrt wie im abgelehnten Damengambit.
 
 ```brett
 züge: 1.d4 d5 2.c4 e6 3.Nc3 c5 4.cxd5 exd5 5.Nf3 Nc6
 pfeile: [%cal Gc5d4,Gc6d4] [%csl Yd5]
 seite: schwarz
-text: Der Isolani d5 wird von Figuren unterstützt, c5 und c6 drücken auf d4.
+text: Der c-Bauer und der Sc6 drücken auf d4. Verschwindet der c-Bauer, wird d5 zum Isolani.
 ```
 
 ## Bauernhebel
 - **...c5xd4**: öffnet die Stellung für deine Figuren.
-- **...c4**: gewinnt Raum und fixiert b3.
-- **...d4**: nur wenn der Sc3 ohne Tempo ausweichen muss.
+- **...c4**: gewinnt Raum am Damenflügel, nimmt aber den Druck von d4.
+- **...d4**: vertreibt den Sc3, sobald der Bauer auf d4 genug gedeckt ist.
 
 ## Wichtige Felder
 - **d5**: dein Isolani, gestützt von Springern und Dame.
@@ -22,7 +22,7 @@ text: Der Isolani d5 wird von Figuren unterstützt, c5 und c6 drücken auf d4.
 
 ## Stärken
 - Alle Figuren finden schnell gute Felder, auch der Lc8.
-- Offene c- und e-Linie für deine Türme.
+- Die offene c-Linie und die halboffene e-Linie gehören deinen Türmen.
 
 ## Schwächen
 - Der Bauer d5 braucht dauerhaft Schutz.
@@ -33,10 +33,10 @@ text: Der Isolani d5 wird von Figuren unterstützt, c5 und c6 drücken auf d4.
 
 ## Risiken
 - Jeder Figurentausch macht den Isolani schwächer.
-- Unter Lg2, Lg5 und Sc3 kann d5 schnell verloren gehen.
+- Greifen Lg2, Lg5 und Sc3 gemeinsam an, kann d5 schnell verloren gehen.
 
 ## Praxis statt Engine
-Stockfish gibt Weiß rund +0,3. Der Isolani ist im Endspiel schwach, im Mittelspiel stark. Spiel aktiv und tausche nicht ohne Grund Figuren.
+Stockfish gibt Weiß rund +0,3, denn der Isolani ist im Endspiel schwach. In der Praxis ist dein aktives Figurenspiel oft leichter als die geduldige Belagerung von d5. Tausche deshalb nicht ohne Grund Figuren.
 
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):

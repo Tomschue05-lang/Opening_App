@@ -13,7 +13,7 @@ text: Die Dame zielt auf b2, Springer und c-Bauer auf d4.
 ## Bauernhebel
 - **...c5**: dein erster Hebel, meist schon im zweiten Zug.
 - **...c4 und ...b5-b4**: nach dem Damentausch auf b6 gegen c3.
-- **...e5**: nach ...d6 oder mit ...Se4, wenn der Läufer auf f4 im Weg steht.
+- **...e5**: greift den Läufer f4 und den Bauern d4 zugleich an. Bereite den Zug vor, bis e5 genug gedeckt ist.
 
 ```brett
 züge: 1.d4 d5 2.Bf4 c5 3.e3 Nc6 4.c3 Nf6 5.Nf3 Qb6 6.Qb3 c4 7.Qxb6 axb6 8.Nbd2 b5
@@ -32,12 +32,12 @@ text: Halboffene a-Linie und ...b4: So spielst du nach dem Damentausch.
 - Schlägt Weiß auf c5, bekommst du den Bauern zurück oder starkes Spiel.
 
 ## Schwächen
-- Die frühe Dame kann mit Sc3-b5 oder a3 und b4 angegriffen werden.
-- Nach 3.d5 steht Weiß leicht besser.
+- Auf b6 kann Weiß deine Dame mit Sc3-a4 angreifen, und nach Sb5 droht Sc7+.
+- Nach 1...Sf6 2.Lf4 c5 3.d5 hat Weiß mehr Raum und steht leicht besser.
 
 ## Langfristige Chancen
 - Im Endspiel drückt dein Damenflügel mit b-Bauern und a-Linie.
-- Auf 4.Sxd4? folgt ...e5 und ...Da5+ mit Figurengewinn.
+- Nach 1...Sf6 2.Lf4 c5 3.Sf3 cxd4 ist 4.Sxd4? ein Fehler. Mit ...e5 gewinnst du eine Figur, denn auf Lxe5 folgt ...Da5+.
 
 ```brett
 züge: 1.d4 Nf6 2.Bf4 c5 3.Nf3 cxd4 4.Nxd4 e5 5.Bxe5 Qa5+
@@ -51,7 +51,7 @@ text: Schach und Angriff auf e5: Der Läufer geht verloren.
 - Nach 3.dxc5 mit ...e5 musst du genau weiterspielen, sonst bleibt nur der Minusbauer.
 
 ## Praxis statt Engine
-Stockfish sieht fast Gleichstand (+0,1). London ist bequem, nicht besser. Mit c5 und Db6 stellst du sofort Fragen, statt nur mitzuspielen.
+Stockfish sieht fast Gleichstand (+0,1). Das London-System ist für Weiß bequem, aber nicht besser. Mit ...c5 und ...Db6 stellst du sofort Fragen, statt nur mitzuspielen.
 
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):

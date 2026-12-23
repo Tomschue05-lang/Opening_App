@@ -5,9 +5,9 @@ Die Pirc-Verteidigung ist hypermodern. Nach 1.e4 d6 2.d4 Sf6 3.Sc3 g6 und ...Lg7
 
 ```brett
 züge: 1.e4 d6 2.d4 Nf6 3.Nc3 g6 4.Nf3 Bg7 5.Be2 O-O 6.O-O
-pfeile: [%cal Ge7e5,Gc7c5,Gg7d4] [%csl Yd4]
+pfeile: [%cal Ge7e5,Gc7c5] [%csl Yd4]
 seite: schwarz
-text: Klassisch: Der Läufer g7 zielt auf d4. Mit ...e5 oder ...c5 schlägst du zu.
+text: Klassisch: Mit ...e5 oder ...c5 greifst du d4 an. Zieht der Sf6 weg, wirkt auch der Läufer g7 gegen d4.
 ```
 
 ## Bauernhebel
@@ -18,7 +18,7 @@ text: Klassisch: Der Läufer g7 zielt auf d4. Mit ...e5 oder ...c5 schlägst du 
 
 ```brett
 züge: 1.e4 d6 2.d4 Nf6 3.Nc3 g6 4.f4 Bg7 5.Nf3 c5
-pfeile: [%cal Gc5d4,Gg7d4,Re4e5] [%csl Yd4,Ye5]
+pfeile: [%cal Gc5d4,Re4e5] [%csl Yd4,Ye5]
 seite: schwarz
 text: Österreichischer Angriff: 5...c5 trifft die Basis d4, bevor Weiß mit e5 angreift.
 ```

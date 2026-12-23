@@ -1,7 +1,7 @@
-> Erst ...b6 und ...Lb7: Dein Läufer zielt von der langen Diagonale auf e4, das Zentrum überlässt du Weiß zum Angriff.
+> Erst ...b6 und ...Lb7: Dein Läufer zielt auf e4. Das Zentrum überlässt du zunächst Weiß und greifst es später an.
 
 ## Die Idee
-Die Owen-Verteidigung entwickelt den Damenläufer nach b7 und stützt ihn mit ...e6. Weiß baut ein großes Zentrum auf, du greifst es später mit ...c5 oder ...d5 an. Flexibel, mit wenig Theorie.
+Die Owen-Verteidigung entwickelt den Damenläufer nach b7, danach öffnest du mit ...e6 den Königsläufer. Weiß baut ein großes Zentrum auf, das du später mit ...c5 oder ...d5 angreifst. Du brauchst dafür wenig Theorie.
 
 ```brett
 züge: 1.e4 b6 2.d4 Bb7 3.Bd3 e6 4.Nf3 c5
@@ -33,11 +33,11 @@ text: Lb7 drückt auf e4, ...c5 greift d4 an.
 - Der Läufer b7 wird stark, wenn sich die Diagonale öffnet.
 
 ## Risiken
-- Achte auf Lxh7+ nach ...Sf6, wenn ...g6 oder ...h6 fehlen.
+- Vertreibt e4-e5 deinen Sf6, verliert h7 seinen Schutz. Rochiere dann nicht sofort kurz, sonst droht das Opfer Lxh7+.
 - Zu passives Spiel lässt Weiß ein starkes Zentrum aufbauen.
 
 ## Praxis statt Engine
-Objektiv leicht für Weiß, praktisch ungewohnt. Aufbau: ...b6, ...Lb7, ...e6, ...c5.
+Stockfish gibt Weiß rund +0,9, objektiv ist das also deutlich schlechter als 1...e5. Praktisch ist die Stellung für viele Gegner ungewohnt. Du musst aber rechtzeitig ...c5 spielen, sonst fehlt dir der Platz.
 
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):

@@ -5,9 +5,9 @@ Die Königsindische Verteidigung ist hypermodern: Erst Sf6, g6, Lg7, d6 und 0-0,
 
 ```brett
 züge: 1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O 6.Be2 e5
-pfeile: [%cal Ge5d4,Gg7d4,Rd4e5] [%csl Yd4]
+pfeile: [%cal Ge5d4,Rd4e5] [%csl Yd4]
 seite: schwarz
-text: 6...e5: Gegenschlag gegen d4. Der Läufer g7 drückt auf die lange Diagonale.
+text: 6...e5 greift d4 an. Der Läufer g7 wirkt erst, wenn sich das Zentrum öffnet.
 ```
 
 ## Bauernhebel
@@ -28,7 +28,7 @@ text: Mar-del-Plata-Variante: Du stürmst mit ...f4 und ...g5, Weiß mit c5 am D
 - **e5**: dein Stützpunkt im Zentrum.
 - **d4**: Ziel des Gegenschlags.
 - **f4**: nach ...f5-f4 Keil vor dem weißen König.
-- **Lange Diagonale h8-a1**: Dein Läufer g7 ist oft die stärkste Figur, auch wenn er hinter e5 steht.
+- **Lange Diagonale h8-a1**: Dein Läufer g7 wird hier zur stärksten Figur, sobald der Bauer e5 verschwindet.
 - **c5 und c7**: Ziele des weißen Angriffs am Damenflügel.
 
 ## Stärken
@@ -52,7 +52,7 @@ text: Mar-del-Plata-Variante: Du stürmst mit ...f4 und ...g5, Weiß mit c5 am D
 - Gegen die Sämisch-Variante mit f3 und langer Rochade ist ...c5 oder ...c6 und ...b5 nötig.
 
 ## Praxis statt Engine
-Engine gibt Weiß Plus, die Angriffspläne sind aber sehr lehrreich.
+Stockfish gibt Weiß rund +0,5, weil Weiß mehr Raum hat. In der Praxis ist dein Plan mit ...f5 und ...g5 leicht zu verstehen, und Weiß muss sich am eigenen König genau verteidigen.
 
 ## Fallen zum Bestrafen
 Züge, die naheliegen und verlieren (mit Stockfish geprüft):
