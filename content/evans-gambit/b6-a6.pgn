@@ -1,0 +1,26 @@
+[Event "Evans Gambit: 4...Lb6 5.a4 a6: richtig abgelehnt"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Bc5 { Der Läufer zielt auf f2 und steht im Weg von b4. [%cal Rc5f2] }
+4. b4 { Das Evans-Gambit: Der Bauer lenkt den Läufer ab. [%cal Gb4c5] [%hint Biete am Damenflügel einen Bauern an.] }
+4... Bb6 { Schwarz lehnt das Gambit ab. [%cal Rb6f2] }
+5. a4 { Du drohst, den Läufer mit a5 zu fangen. [%cal Ga4a5] [%hint Nimm am Damenflügel mehr Raum.] }
+5... a6 { Schwarz macht dem Läufer ein Feld frei. [%cal Rb6a7] }
+6. Nc3 { Der Springer will nach d5. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
+6... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+7. Nd5 { Der Springer greift den Lb6 an. [%cal Gd5b6,Gd5f6] [%hint Spring ins Zentrum.] }
+( 7. b5? { 7...axb5 8.Lxb5 löst deinen Druck am Damenflügel auf. Spiel 7.Sd5. [%cal Ra6b5] } )
+7... Nxe4 { Schwarz nimmt den Bauern. [%cal Re4f2] }
+8. O-O { Du opferst e4 für schnelle Entwicklung. [%cal Gf1e1] [%hint Bring den König in Sicherheit.] }
+( 8. Nxb6?! { 8...cxb6 tauscht deinen starken Springer. Rochiere zuerst. [%cal Rc7b6] } )
+8... O-O { Schwarz rochiert auch. [%cal Rf8e8] }
+9. d3 { Du vertreibst den Springer und öffnest den Lc1. [%cal Gd3e4,Gc1g5] [%hint Vertreib den Springer mit einem Bauern.] }
+9... Nf6 { Der Springer geht zurück. [%cal Rf6d5] }
+10. Bg5 { Zwei Figuren greifen den gefesselten Sf6 an. [%cal Gg5f6,Gd5f6] [%hint Fessle den Springer.] }
+( 10. a5?! { 10...Sxd5 tauscht deinen besten Springer. Fessle zuerst. [%cal Rf6d5] } )
+*

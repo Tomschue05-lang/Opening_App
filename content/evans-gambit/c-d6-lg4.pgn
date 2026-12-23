@@ -1,0 +1,30 @@
+[Event "Evans Gambit: 5...Lc5 mit 7...d6 und 9...Lg4"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Bc5 { Der Läufer zielt auf f2 und steht im Weg von b4. [%cal Rc5f2] }
+4. b4 { Das Evans-Gambit: Der Bauer lenkt den Läufer ab. [%cal Gb4c5] [%hint Biete am Damenflügel einen Bauern an.] }
+4... Bxb4 { Schwarz nimmt an. [%cal Rc5b4] }
+5. c3 { Du greifst den Läufer an und bereitest d4 vor. [%cal Gc3b4,Gd2d4] [%hint Greif den Läufer mit einem Bauern an.] }
+5... Bc5 { Der Läufer kehrt auf seine Diagonale zurück. [%cal Rc5f2] }
+6. d4 { Du greifst Läufer und e5 zugleich an. [%cal Gd4c5,Gd4e5] [%hint Stoß in der Mitte vor.] }
+6... exd4 { Schwarz nimmt den zweiten Bauern. [%cal Rd4c3] }
+7. O-O { Entwicklung vor Material. [%cal Gf1e1] [%hint Rochiere, statt zurückzunehmen.] }
+7... d6 { Schwarz öffnet den Lc8. [%cal Rc8g4] }
+8. cxd4 { Du nimmst mit Angriff auf den Läufer. [%cal Gd4c5] [%hint Nimm mit Tempo zurück.] }
+8... Bb6 { Der Läufer drückt auf d4. [%cal Rb6d4] }
+9. Nc3 { Der Morphy-Angriff: Der Springer will nach d5. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
+( 9. Qb3?! { 9...Sa5 gabelt Dame und Läufer. Entwickle zuerst. [%cal Rc6a5] } )
+( 9. Ng5?! { 9...Sh6 deckt f7. Entwickle zuerst. [%cal Rg8h6] } )
+9... Bg4 { Schwarz fesselt den Sf3 und greift damit d4 an. [%cal Rg4d1] }
+10. Bb5 { Du fesselst den Sc6, der d4 angreift. [%cal Gb5c6] [%hint Antworte auf die Fesselung mit einer Fesselung.] }
+( 10. Qb3? { 10...Lxf3 11.Lxf7+ Kf8 kostet dich den Springer. Spiel 10.Lb5. [%cal Rg4f3] } )
+10... Bd7 { Der Läufer geht zurück und deckt c6. [%cal Rd7c6] }
+11. d5 { Du nimmst Raum mit Angriff auf den Springer. [%cal Gd5c6] [%hint Stoß gegen den Springer vor.] }
+11... Nce7 { Der Springer weicht zurück. [%cal Re7g6] }
+12. Bxd7+ { Du tauschst den letzten gut stehenden Verteidiger. [%cal Gd7e8] [%hint Tausche mit Schach.] }
+*

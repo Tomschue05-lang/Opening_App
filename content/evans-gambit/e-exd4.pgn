@@ -1,0 +1,27 @@
+[Event "Evans Gambit: 5...Le7 6.d4 exd4 7.Db3 Sa5"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Bc5 { Der Läufer zielt auf f2 und steht im Weg von b4. [%cal Rc5f2] }
+4. b4 { Das Evans-Gambit: Der Bauer lenkt den Läufer ab. [%cal Gb4c5] [%hint Biete am Damenflügel einen Bauern an.] }
+4... Bxb4 { Schwarz nimmt an. [%cal Rc5b4] }
+5. c3 { Du greifst den Läufer an und bereitest d4 vor. [%cal Gc3b4,Gd2d4] [%hint Greif den Läufer mit einem Bauern an.] }
+5... Be7 { Der vorsichtige Rückzug. [%cal Re7g5] }
+6. d4 { Du besetzt die Mitte mit Angriff auf e5. [%cal Gd4e5] [%hint Stoß in der Mitte vor.] }
+6... exd4 { Schwarz nimmt den zweiten Bauern. [%cal Rd4c3] }
+7. Qb3 { Dame und Läufer greifen f7 an. [%cal Gb3f7,Gc4f7] [%hint Bau die Batterie gegen f7.] }
+7... Na5 { Die beste Antwort: eine Gabel. [%cal Ra5b3,Ra5c4] }
+8. Bxf7+ { Du nimmst mit Schach und rettest den Läufer vor dem Tausch. [%cal Gf7e8] [%hint Schlag mit Schach.] }
+8... Kf8 { Dame und Läufer hängen jetzt beide. [%cal Rf8f7,Ra5b3] }
+9. Qa4 { Der Gegenangriff: Der Sa5 hängt auch. [%cal Ga4a5] [%hint Weiche aus und greif den Springer an.] }
+( 9. Qd5? { 9...c6 vertreibt die Dame und deckt den Springer. Spiel 9.Da4. [%cal Rc7c6] } )
+9... Kxf7 { Schwarz nimmt den Läufer. [%cal Rf8f7] }
+10. Qxa5 { Die Figur ist zurück, der König steht offen. [%cal Ga5c7] [%hint Nimm den Springer.] }
+10... d5 { Schwarz kämpft um die Mitte. [%cal Rd5e4] }
+11. cxd4 { Deine Mitte steht. [%cal Gf3e5] [%hint Nimm in der Mitte zurück.] }
+( 11. Qxd5+?! { 11...Dxd5 tauscht die Damen, der offene König ist dann egal. [%cal Rd8d5] } )
+*

@@ -1,0 +1,27 @@
+[Event "Evans Gambit: 7...Lb6 8.cxd4 Sf6? 9.e5 d5"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Bc5 { Der Läufer zielt auf f2 und steht im Weg von b4. [%cal Rc5f2] }
+4. b4 { Das Evans-Gambit: Der Bauer lenkt den Läufer ab. [%cal Gb4c5] [%hint Biete am Damenflügel einen Bauern an.] }
+4... Bxb4 { Schwarz nimmt an. [%cal Rc5b4] }
+5. c3 { Du greifst den Läufer an und bereitest d4 vor. [%cal Gc3b4,Gd2d4] [%hint Greif den Läufer mit einem Bauern an.] }
+5... Ba5 { Der Läufer weicht aus und fesselt den c-Bauern. [%cal Ra5c3] }
+6. d4 { Du besetzt die Mitte mit Angriff auf e5. [%cal Gd4e5] [%hint Stoß in der Mitte vor.] }
+6... exd4 { Schwarz nimmt den zweiten Bauern. [%cal Rd4c3] }
+7. O-O { Entwicklung vor Material: Dein König ist sicher, der Turm bereit. [%cal Gf1e1] [%hint Rochiere, statt zurückzunehmen.] }
+7... Bb6 { Der Läufer stellt sich gegen d4. [%cal Rb6d4] }
+8. cxd4 { Zwei Bauern beherrschen die Mitte. [%cal Gd4c5,Gd4e5] [%hint Nimm in der Mitte zurück.] }
+8... Nf6 { Ein Fehler: Der Springer lädt e5 ein. [%cal Rf6e4] }
+9. e5 { Du greifst den Springer an. [%cal Ge5f6] [%hint Stoß den Bauern gegen den Springer vor.] }
+9... d5 { Der Gegenangriff auf deinen Läufer kommt zu spät. [%cal Rd5c4] }
+10. exf6 { Du nimmst den Springer, der Läufer darf fallen. [%cal Gf6g7] [%hint Nimm einfach.] }
+( 10. Bb5?! { 10...Se4 rettet den Springer ins Zentrum. Nimm ihn. [%cal Rf6e4] } )
+( 10. Bb3? { 10...Se4 rettet den Springer ins Zentrum. Nimm ihn. [%cal Rf6e4] } )
+10... dxc4 { Schwarz holt die Figur zurück, die e-Linie ist aber offen. [%cal Rd5c4] }
+11. Re1+ { Schach, der König kommt nicht mehr zur Rochade. [%cal Ge1e8] [%hint Nutze die offene Linie.] }
+*

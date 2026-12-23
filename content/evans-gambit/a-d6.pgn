@@ -1,0 +1,30 @@
+[Event "Evans Gambit: 5...La5 6.d4 d6 7.Db3 Dd7"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Bc5 { Der Läufer zielt auf f2 und steht im Weg von b4. [%cal Rc5f2] }
+4. b4 { Das Evans-Gambit: Der Bauer lenkt den Läufer ab. [%cal Gb4c5] [%hint Biete am Damenflügel einen Bauern an.] }
+4... Bxb4 { Schwarz nimmt an. [%cal Rc5b4] }
+5. c3 { Du greifst den Läufer an und bereitest d4 vor. [%cal Gc3b4,Gd2d4] [%hint Greif den Läufer mit einem Bauern an.] }
+5... Ba5 { Der Läufer weicht aus und fesselt den c-Bauern. [%cal Ra5c3] }
+6. d4 { Du besetzt die Mitte mit Angriff auf e5. [%cal Gd4e5] [%hint Stoß in der Mitte vor.] }
+6... d6 { Schwarz stützt e5, statt zu nehmen. [%cal Rd6e5] }
+7. Qb3 { Dame und Läufer greifen f7 an. [%cal Gb3f7,Gc4f7] [%hint Bau die Batterie gegen f7.] }
+7... Qd7 { Die beste Deckung, auch wenn sie den Lc8 einsperrt. [%cal Rd7f7] }
+8. dxe5 { Du öffnest die Mitte. [%cal Ge5d6] [%hint Öffne Linien in der Mitte.] }
+( 8. Ng5? { 8...Sxd4 greift deine Dame an. Tausche zuerst auf e5. [%cal Rc6d4] } )
+( 8. d5? { 8...Sce7 schließt die Mitte, dein Angriff endet. Öffne sie lieber. [%cal Rc6e7] } )
+8... Bb6 { Der Läufer macht dem Springer a5 frei. [%cal Rc6a5] }
+9. Nbd2 { Du entwickelst und deckst den Lc4. [%cal Gd2c4] [%hint Entwickle den Damenspringer.] }
+( 9. Ng5? { 9...Sxe5 deckt f7 und greift den Lc4 an. Entwickle zuerst. [%cal Rc6e5] } )
+9... Na5 { Die Gabel trifft Dame und Läufer. [%cal Ra5b3,Ra5c4] }
+10. Qc2 { Die Dame weicht aus und deckt den Lc4. [%cal Gc2c4] [%hint Weiche aus und decke den Läufer.] }
+( 10. Bb5? { 10...c6 greift den Läufer an, während deine Dame hängt. Spiel 10.Dc2. [%cal Rc7c6] } )
+( 10. Bxf7+? { 10...Dxf7 11.Dxf7+ Kxf7 kostet dich eine Figur. Spiel 10.Dc2. [%cal Rd7f7] } )
+10... Nxc4 { Schwarz holt sich das Läuferpaar. [%cal Ra5c4] }
+11. Nxc4 { Dein Springer greift den Lb6 an. [%cal Gc4b6] [%hint Nimm mit dem Springer.] }
+*

@@ -1,0 +1,30 @@
+[Event "Evans Gambit: 5...La5 6.d4 exd4 7.0-0 Sf6 8.La3"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Bc5 { Der Läufer zielt auf f2 und steht im Weg von b4. [%cal Rc5f2] }
+4. b4 { Das Evans-Gambit: Der Bauer lenkt den Läufer ab. [%cal Gb4c5] [%hint Biete am Damenflügel einen Bauern an.] }
+4... Bxb4 { Schwarz nimmt an. [%cal Rc5b4] }
+5. c3 { Du greifst den Läufer an und bereitest d4 vor. [%cal Gc3b4,Gd2d4] [%hint Greif den Läufer mit einem Bauern an.] }
+5... Ba5 { Der Läufer weicht aus und fesselt den c-Bauern. [%cal Ra5c3] }
+6. d4 { Du besetzt die Mitte mit Angriff auf e5. [%cal Gd4e5] [%hint Stoß in der Mitte vor.] }
+6... exd4 { Schwarz nimmt den zweiten Bauern. [%cal Rd4c3] }
+7. O-O { Entwicklung vor Material: Dein König ist sicher, der Turm bereit. [%cal Gf1e1] [%hint Rochiere, statt zurückzunehmen.] }
+7... Nf6 { Schwarz entwickelt und greift e4 an. [%cal Rf6e4] }
+8. Ba3 { Der Läufer verhindert die Rochade. [%cal Ga3f8] [%hint Halte den König in der Mitte fest.] }
+8... d6 { Schwarz sperrt die Diagonale. [%cal Rd6e5] }
+9. e5 { Du reißt die Mitte auf, bevor Schwarz rochiert. [%cal Ge5d6,Ge5f6] [%hint Brich in der Mitte durch.] }
+9... dxe5 { Schwarz öffnet deinem Läufer die Diagonale wieder. [%cal Re5e4] }
+10. Qb3 { f7 ist zweimal angegriffen, die Rochade bleibt verboten. [%cal Gb3f7,Gc4f7] [%hint Bau die Batterie gegen f7.] }
+( 10. Nxe5? { 10...Sxe5 gewinnt eine Figur für zu wenig Angriff. Greif f7 an. [%cal Rc6e5] } )
+( 10. cxd4?! { 10...Le6 löst die schwarzen Probleme. Greif f7 an. [%cal Rc8e6] } )
+10... Qd7 { Die Dame deckt f7. [%cal Rd7f7] }
+11. Re1 { Der Turm kommt auf die Linie des Königs. [%cal Ge1e5] [%hint Stell den Turm gegen den König.] }
+( 11. Nxe5? { 11...Sxe5 nimmt deinen Springer, dein Turm steht noch nicht bereit. Spiel 11.Te1. [%cal Rc6e5] } )
+11... e4 { Schwarz will die Linie geschlossen halten. [%cal Re4f3] }
+12. Nbd2 { Der Springer greift e4 an, der Sf3 darf hängen. [%cal Gd2e4,Ge1e4] [%hint Bring die nächste Figur gegen e4.] }
+*

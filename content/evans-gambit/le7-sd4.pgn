@@ -1,0 +1,20 @@
+[Event "Evans Gambit: 4...Le7 5.b5 Sd4?: Mehrbauer"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Bc5 { Der Läufer zielt auf f2 und steht im Weg von b4. [%cal Rc5f2] }
+4. b4 { Das Evans-Gambit: Der Bauer lenkt den Läufer ab. [%cal Gb4c5] [%hint Biete am Damenflügel einen Bauern an.] }
+4... Be7 { Schwarz zieht vorsichtig zurück. [%cal Re7b4] }
+5. b5 { Du vertreibst den Springer von e5. [%cal Gb5c6] [%hint Stoß gegen den Springer vor.] }
+5... Nd4 { Der Springer springt vor, e5 bleibt ungedeckt. [%cal Rd4f3] }
+6. Nxe5 { Du nimmst den Bauern mit Blick auf f7. [%cal Ge5f7,Gc4f7] [%hint Nimm den ungedeckten Bauern.] }
+( 6. c3?! { 6...Sxf3+ tauscht, und e5 lebt noch. Nimm auf e5. [%cal Rd4f3] } )
+6... Ne6 { Der Springer verstellt deinem Läufer die Diagonale. [%cal Re6c5] }
+7. O-O { Du sicherst den König, der Mehrbauer bleibt. [%cal Gf1e1] [%hint Bring den König in Sicherheit.] }
+7... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+8. Re1 { Der Turm deckt e4. [%cal Ge1e4] [%hint Decke e4 mit dem Turm.] }
+*

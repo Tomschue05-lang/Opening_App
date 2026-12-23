@@ -1,0 +1,29 @@
+[Event "Evans Gambit: 5...Ld6 6.d4 Sf6 7.0-0 0-0 8.Te1 exd4?"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Bc5 { Der Läufer zielt auf f2 und steht im Weg von b4. [%cal Rc5f2] }
+4. b4 { Das Evans-Gambit: Der Bauer lenkt den Läufer ab. [%cal Gb4c5] [%hint Biete am Damenflügel einen Bauern an.] }
+4... Bxb4 { Schwarz nimmt an. [%cal Rc5b4] }
+5. c3 { Du greifst den Läufer an und bereitest d4 vor. [%cal Gc3b4,Gd2d4] [%hint Greif den Läufer mit einem Bauern an.] }
+5... Bd6 { Der Läufer deckt e5, sperrt aber den d-Bauern. [%cal Rd6e5] }
+6. d4 { Du besetzt die Mitte. [%cal Gd4e5] [%hint Stoß in der Mitte vor.] }
+6... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+7. O-O { Du rochierst, e4 darf Schwarz nehmen. [%cal Gf1e1] [%hint Bring den König in Sicherheit.] }
+7... O-O { Schwarz rochiert auch. [%cal Rf8e8] }
+8. Re1 { Du deckst e4 und bereitest e5 vor. [%cal Ge1e4] [%hint Decke e4 mit dem Turm.] }
+( 8. d5? { 8...Se7 schließt die Mitte. Halte sie offen. [%cal Rc6e7] } )
+( 8. dxe5?! { 8...Lxe5 löst die schwarzen Probleme. Decke lieber e4. [%cal Rd6e5] } )
+8... exd4 { Ein Fehler: Jetzt kommt die Gabel. [%cal Rd4c3] }
+9. e5 { Die Gabel trifft Läufer und Springer. [%cal Ge5d6,Ge5f6] [%hint Gabel mit dem Bauern.] }
+( 9. cxd4?! { 9...Lb4 greift den Te1 an und rettet den Läufer. Gable zuerst. [%cal Rd6b4] } )
+9... Nxe5 { Schwarz gibt die Figur für Bauern. [%cal Re5f3,Re5c4] }
+10. Nxe5 { Du nimmst den Springer. [%cal Ge5f7] [%hint Nimm mit dem Springer.] }
+( 10. cxd4? { 10...Sxc4 rettet den Springer und nimmt deinen Läufer. [%cal Re5c4] } )
+10... Bxe5 { Schwarz nimmt zurück. [%cal Rd6e5] }
+11. Rxe5 { Du hast eine Figur mehr. [%cal Gc1g5] [%hint Nimm mit dem Turm.] }
+*

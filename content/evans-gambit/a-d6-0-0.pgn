@@ -1,0 +1,28 @@
+[Event "Evans Gambit: 5...La5 6.d4 exd4 7.0-0 d6 mit 9...Sxd4?"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Bc5 { Der Läufer zielt auf f2 und steht im Weg von b4. [%cal Rc5f2] }
+4. b4 { Das Evans-Gambit: Der Bauer lenkt den Läufer ab. [%cal Gb4c5] [%hint Biete am Damenflügel einen Bauern an.] }
+4... Bxb4 { Schwarz nimmt an. [%cal Rc5b4] }
+5. c3 { Du greifst den Läufer an und bereitest d4 vor. [%cal Gc3b4,Gd2d4] [%hint Greif den Läufer mit einem Bauern an.] }
+5... Ba5 { Der Läufer weicht aus und fesselt den c-Bauern. [%cal Ra5c3] }
+6. d4 { Du besetzt die Mitte mit Angriff auf e5. [%cal Gd4e5] [%hint Stoß in der Mitte vor.] }
+6... exd4 { Schwarz nimmt den zweiten Bauern. [%cal Rd4c3] }
+7. O-O { Entwicklung vor Material: Dein König ist sicher, der Turm bereit. [%cal Gf1e1] [%hint Rochiere, statt zurückzunehmen.] }
+7... d6 { Schwarz öffnet den Lc8. [%cal Rc8g4] }
+8. Qb3 { Dame und Läufer greifen f7 an. [%cal Gb3f7,Gc4f7] [%hint Bau die Batterie gegen f7.] }
+8... Qf6 { Die Dame deckt f7 und d4. [%cal Rf6f7,Rf6d4] }
+9. cxd4 { Du stellst die Mitte auf und lässt d4 als Köder stehen. [%cal Gd4e5] [%hint Nimm in der Mitte zurück.] }
+( 9. e5?! { 9...dxe5 hält alles zusammen. Nimm zuerst auf d4. [%cal Rd6e5] } )
+9... Nxd4 { Zu gierig: Die Dame landet auf der langen Diagonale. [%cal Rd4b3] }
+10. Nxd4 { Du nimmst den Springer. [%cal Gc1b2] [%hint Nimm den Springer.] }
+10... Qxd4 { Die Dame greift Ta1 und Lc4 an. [%cal Rd4a1,Rd4c4] }
+11. Bb2 { Du deckst den Turm und greifst die Dame an. [%cal Gb2d4] [%hint Ein Läuferzug löst beide Probleme.] }
+11... Qxe4 { Schwarz nimmt noch einen Bauern. [%cal Re4c4] }
+12. Bxg7 { Der Turm in der Ecke geht verloren. [%cal Gg7h8] [%hint Schlag am Ende der langen Diagonale.] }
+*

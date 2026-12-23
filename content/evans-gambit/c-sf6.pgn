@@ -1,0 +1,30 @@
+[Event "Evans Gambit: 7...Sf6? 8.cxd4 Lb6 9.e5 Sg4"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Bc5 { Der Läufer zielt auf f2 und steht im Weg von b4. [%cal Rc5f2] }
+4. b4 { Das Evans-Gambit: Der Bauer lenkt den Läufer ab. [%cal Gb4c5] [%hint Biete am Damenflügel einen Bauern an.] }
+4... Bxb4 { Schwarz nimmt an. [%cal Rc5b4] }
+5. c3 { Du greifst den Läufer an und bereitest d4 vor. [%cal Gc3b4,Gd2d4] [%hint Greif den Läufer mit einem Bauern an.] }
+5... Bc5 { Der Läufer kehrt auf seine Diagonale zurück. [%cal Rc5f2] }
+6. d4 { Du greifst Läufer und e5 zugleich an. [%cal Gd4c5,Gd4e5] [%hint Stoß in der Mitte vor.] }
+6... exd4 { Schwarz nimmt den zweiten Bauern. [%cal Rd4c3] }
+7. O-O { Entwicklung vor Material. [%cal Gf1e1] [%hint Rochiere, statt zurückzunehmen.] }
+7... Nf6 { Ein Fehler: e5 kommt mit Tempo. [%cal Rf6e4] }
+8. cxd4 { Du nimmst mit Angriff auf den Läufer. [%cal Gd4c5] [%hint Nimm mit Tempo zurück.] }
+( 8. e5?! { 8...d5 gleicht aus. Nimm zuerst mit Tempo auf d4. [%cal Rd7d5] } )
+8... Bb6 { Der Läufer drückt auf d4. [%cal Rb6d4] }
+9. e5 { Du greifst den Springer an. [%cal Ge5f6] [%hint Stoß den Bauern gegen den Springer vor.] }
+9... Ng4 { Der Springer greift e5 noch einmal an. [%cal Rg4e5] }
+10. Nc3 { Du entwickelst, Schwarz kann e5 nicht nehmen. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
+( 10. Ng5?! { 10...d5 greift deinen Läufer an und hält stand. Entwickle zuerst. [%cal Rd7d5] } )
+10... d6 { Schwarz greift e5 an. [%cal Rd6e5] }
+11. Bg5 { Der Läufer greift die Dame an. [%cal Gg5d8] [%hint Entwickle mit Angriff auf die Dame.] }
+( 11. exd6?! { 11...0-0 bringt den König in Sicherheit. Entwickle mit Tempo. [%cal Re8g8] } )
+11... f6 { Schwarz blockt und öffnet den eigenen König. [%cal Rf6g5] }
+12. exf6 { Du öffnest die e-Linie für deinen Turm. [%cal Gf1e1,Gf6g7] [%hint Öffne die Linie zum König.] }
+*

@@ -1,0 +1,29 @@
+[Event "Evans Gambit: 5...La5 6.d4 Sxd4 7.Sxe5!"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Bc5 { Der Läufer zielt auf f2 und steht im Weg von b4. [%cal Rc5f2] }
+4. b4 { Das Evans-Gambit: Der Bauer lenkt den Läufer ab. [%cal Gb4c5] [%hint Biete am Damenflügel einen Bauern an.] }
+4... Bxb4 { Schwarz nimmt an. [%cal Rc5b4] }
+5. c3 { Du greifst den Läufer an und bereitest d4 vor. [%cal Gc3b4,Gd2d4] [%hint Greif den Läufer mit einem Bauern an.] }
+5... Ba5 { Der Läufer weicht aus und fesselt den c-Bauern. [%cal Ra5c3] }
+6. d4 { Du besetzt die Mitte mit Angriff auf e5. [%cal Gd4e5] [%hint Stoß in der Mitte vor.] }
+6... Nxd4 { Schwarz tauscht zu früh in der Mitte. [%cal Rd4f3] }
+7. Nxe5 { Du greifst f7 zweimal an. [%cal Ge5f7,Gc4f7] [%hint Weiche dem Tausch aus und ziele auf f7.] }
+( 7. O-O? { 7...Sxf3+ 8.Dxf3 Sf6 lässt Schwarz mit zwei Mehrbauern zurück. Nimm auf e5. [%cal Rd4f3] } )
+( 7. Nxd4 { Auch spielbar, aber 7.Sxe5 ist deutlich stärker. [%cal Gf3d4] } )
+7... Ne6 { Der Springer deckt f7 indirekt und verstellt die Diagonale. [%cal Rd4e6] }
+8. Nxf7 { Du ziehst den König heraus. [%cal Gf7d8,Gf7h8] [%hint Opfere auf f7.] }
+( 8. Qf3? { 8...Df6 deckt f7 und will tauschen. Schlag sofort zu. [%cal Rd8f6] } )
+8... Kxf7 { Schwarz muss nehmen. [%cal Re8f7] }
+9. Bxe6+ { Du lenkst den König noch weiter. [%cal Ge6f7] [%hint Schlag mit Schach.] }
+( 9. Qf3+? { 9...Df6 blockt und behält die Figur. Nimm zuerst auf e6. [%cal Rd8f6] } )
+9... Kxe6 { Der König steht mitten auf dem Brett. [%cal Rf7e6] }
+10. Qd5+ { Schach und Angriff auf den La5. [%cal Gd5e6,Gd5a5] [%hint Suche ein Schach mit Doppelangriff.] }
+10... Kf6 { Der König läuft. [%cal Re6f6] }
+11. Qxa5 { Die Figur ist zurück, der König bleibt offen. [%cal Ga5c7] [%hint Nimm die lose Figur.] }
+*

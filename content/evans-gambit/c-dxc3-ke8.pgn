@@ -1,0 +1,25 @@
+[Event "Evans Gambit: 5...Lc5 mit 7...dxc3 8.Lxf7+ und 9...Ke8"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Bc5 { Der Läufer zielt auf f2 und steht im Weg von b4. [%cal Rc5f2] }
+4. b4 { Das Evans-Gambit: Der Bauer lenkt den Läufer ab. [%cal Gb4c5] [%hint Biete am Damenflügel einen Bauern an.] }
+4... Bxb4 { Schwarz nimmt an. [%cal Rc5b4] }
+5. c3 { Du greifst den Läufer an und bereitest d4 vor. [%cal Gc3b4,Gd2d4] [%hint Greif den Läufer mit einem Bauern an.] }
+5... Bc5 { Der Läufer kehrt auf seine Diagonale zurück. [%cal Rc5f2] }
+6. d4 { Du greifst Läufer und e5 zugleich an. [%cal Gd4c5,Gd4e5] [%hint Stoß in der Mitte vor.] }
+6... exd4 { Schwarz nimmt den zweiten Bauern. [%cal Rd4c3] }
+7. O-O { Entwicklung vor Material. [%cal Gf1e1] [%hint Rochiere, statt zurückzunehmen.] }
+7... dxc3 { Schwarz nimmt weiter und lässt den Lc5 ungedeckt. [%cal Rc3b2] }
+8. Bxf7+ { Das Opfer lockt den König heraus. [%cal Gd1d5] [%hint Opfere auf f7.] }
+8... Kxf7 { Schwarz nimmt an. [%cal Re8f7] }
+9. Qd5+ { Schach und Angriff auf den Lc5. [%cal Gd5f7,Gd5c5] [%hint Suche ein Schach mit Doppelangriff.] }
+9... Ke8 { Der König läuft zurück. [%cal Rf7e8] }
+10. Qh5+ { Schach, und der Lc5 bleibt angegriffen. [%cal Gh5e8,Gh5c5] [%hint Gib ein besseres Schach, bevor du nimmst.] }
+10... g6 { Der Bauer blockt und schwächt die lange Diagonale. [%cal Rg6h5] }
+11. Qxc5 { Die Figur ist zurück, der Th8 steht offen. [%cal Gc5c3] [%hint Nimm die lose Figur.] }
+*

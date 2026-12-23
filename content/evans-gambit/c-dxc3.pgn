@@ -1,0 +1,28 @@
+[Event "Evans Gambit: 5...Lc5 6.d4 exd4 7.0-0 dxc3 8.Lxf7+ Kf8"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Bc5 { Der Läufer zielt auf f2 und steht im Weg von b4. [%cal Rc5f2] }
+4. b4 { Das Evans-Gambit: Der Bauer lenkt den Läufer ab. [%cal Gb4c5] [%hint Biete am Damenflügel einen Bauern an.] }
+4... Bxb4 { Schwarz nimmt an. [%cal Rc5b4] }
+5. c3 { Du greifst den Läufer an und bereitest d4 vor. [%cal Gc3b4,Gd2d4] [%hint Greif den Läufer mit einem Bauern an.] }
+5... Bc5 { Der Läufer kehrt auf seine Diagonale zurück. [%cal Rc5f2] }
+6. d4 { Du greifst Läufer und e5 zugleich an. [%cal Gd4c5,Gd4e5] [%hint Stoß in der Mitte vor.] }
+6... exd4 { Schwarz nimmt den zweiten Bauern. [%cal Rd4c3] }
+7. O-O { Entwicklung vor Material. [%cal Gf1e1] [%hint Rochiere, statt zurückzunehmen.] }
+7... dxc3 { Schwarz nimmt weiter und lässt den Lc5 ungedeckt. [%cal Rc3b2] }
+8. Bxf7+ { Das Opfer lockt den König heraus. [%cal Gd1d5] [%hint Opfere auf f7.] }
+8... Kxf7 { Schwarz nimmt an. [%cal Re8f7] }
+9. Qd5+ { Schach und Angriff auf den Lc5. [%cal Gd5f7,Gd5c5] [%hint Suche ein Schach mit Doppelangriff.] }
+9... Kf8 { Der König weicht aus, der Lc5 hängt weiter. [%cal Rf7f8] }
+10. Qxc5+ { Die Figur ist zurück, wieder mit Schach. [%cal Gc5f8] [%hint Nimm die lose Figur.] }
+10... d6 { Schwarz blockt mit Angriff auf die Dame. [%cal Rd6c5] }
+11. Qxc3 { Du holst den nächsten Bauern und zielst auf g7. [%cal Gc3g7] [%hint Hol den Bauern und bleib aktiv.] }
+11... Nf6 { Schwarz greift e4 an und deckt die Diagonale. [%cal Rf6e4] }
+12. Nbd2 { Du deckst e4 und entwickelst. [%cal Gd2e4] [%hint Decke e4 mit Entwicklung.] }
+( 12. Bg5?! { 12...Sxe4 greift Dame und Läufer an. Decke zuerst e4. [%cal Rf6e4] } )
+*

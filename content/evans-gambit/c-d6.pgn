@@ -1,0 +1,29 @@
+[Event "Evans Gambit: 5...Lc5 6.d4 exd4 7.0-0 d6: Morphy-Angriff"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Bc5 { Der Läufer zielt auf f2 und steht im Weg von b4. [%cal Rc5f2] }
+4. b4 { Das Evans-Gambit: Der Bauer lenkt den Läufer ab. [%cal Gb4c5] [%hint Biete am Damenflügel einen Bauern an.] }
+4... Bxb4 { Schwarz nimmt an. [%cal Rc5b4] }
+5. c3 { Du greifst den Läufer an und bereitest d4 vor. [%cal Gc3b4,Gd2d4] [%hint Greif den Läufer mit einem Bauern an.] }
+5... Bc5 { Der Läufer kehrt auf seine Diagonale zurück. [%cal Rc5f2] }
+6. d4 { Du greifst Läufer und e5 zugleich an. [%cal Gd4c5,Gd4e5] [%hint Stoß in der Mitte vor.] }
+6... exd4 { Schwarz nimmt den zweiten Bauern. [%cal Rd4c3] }
+7. O-O { Entwicklung vor Material. [%cal Gf1e1] [%hint Rochiere, statt zurückzunehmen.] }
+7... d6 { Schwarz öffnet den Lc8. [%cal Rc8g4] }
+8. cxd4 { Du nimmst mit Angriff auf den Läufer. [%cal Gd4c5] [%hint Nimm mit Tempo zurück.] }
+8... Bb6 { Der Läufer drückt auf d4. [%cal Rb6d4] }
+9. Nc3 { Der Morphy-Angriff: Der Springer will nach d5. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
+( 9. Qb3?! { 9...Sa5 gabelt Dame und Läufer. Entwickle zuerst. [%cal Rc6a5] } )
+( 9. Ng5?! { 9...Sh6 deckt f7. Entwickle zuerst. [%cal Rg8h6] } )
+9... Na5 { Der Springer greift deinen Läufer an. [%cal Ra5c4] }
+10. Bd3 { Der Läufer stützt e4 und zielt zum Königsflügel. [%cal Gd3e4] [%hint Rette den Läufer hinter den e-Bauern.] }
+10... Ne7 { Schwarz will rochieren. [%cal Re8g8] }
+11. h3 { Du nimmst dem Lc8 das Feld g4. [%cal Gh3g4] [%hint Verhindere die Fesselung deines Springers.] }
+11... O-O { Schwarz rochiert. [%cal Rf8e8] }
+12. Re1 { Der Turm stützt deine Mitte. [%cal Ge1e4] [%hint Stütze die Mitte mit dem Turm.] }
+*

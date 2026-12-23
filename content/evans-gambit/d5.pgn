@@ -1,0 +1,20 @@
+[Event "Evans Gambit: 4...d5 5.exd5: das Gegengambit"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Bc5 { Der Läufer zielt auf f2 und steht im Weg von b4. [%cal Rc5f2] }
+4. b4 { Das Evans-Gambit: Der Bauer lenkt den Läufer ab. [%cal Gb4c5] [%hint Biete am Damenflügel einen Bauern an.] }
+4... d5 { Schwarz antwortet mit einem Gegengambit. [%cal Rd5c4] }
+5. exd5 { Du nimmst und greifst den Sc6 an. [%cal Gd5c6] [%hint Nimm mit dem Bauern.] }
+5... Nxb4 { Der Springer flieht und nimmt b4. [%cal Rb4d5] }
+6. O-O { Erst der König, d5 ist weiter gedeckt. [%cal Gc4d5] [%hint Bring den König in Sicherheit.] }
+6... Nf6 { Schwarz greift d5 noch einmal an. [%cal Rf6d5,Rb4d5] }
+7. Nxe5 { Du nimmst den freien Bauern. [%cal Ge5f7] [%hint Nimm den ungedeckten Bauern.] }
+( 7. d4?! { 7...exd4 gibt Schwarz Tempo. Nimm auf e5. [%cal Re5d4] } )
+7... Nbxd5 { Schwarz holt einen Bauern zurück. [%cal Rb4d5] }
+8. d4 { Du greifst den Läufer an und stützt den Se5. [%cal Gd4c5,Gd4e5] [%hint Stoß mit Tempo vor.] }
+*

@@ -1,0 +1,24 @@
+[Event "Evans Gambit: 5...Lc5 6.d4 Ld6 7.0-0 Sf6"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Bc5 { Der Läufer zielt auf f2 und steht im Weg von b4. [%cal Rc5f2] }
+4. b4 { Das Evans-Gambit: Der Bauer lenkt den Läufer ab. [%cal Gb4c5] [%hint Biete am Damenflügel einen Bauern an.] }
+4... Bxb4 { Schwarz nimmt an. [%cal Rc5b4] }
+5. c3 { Du greifst den Läufer an und bereitest d4 vor. [%cal Gc3b4,Gd2d4] [%hint Greif den Läufer mit einem Bauern an.] }
+5... Bc5 { Der Läufer kehrt auf seine Diagonale zurück. [%cal Rc5f2] }
+6. d4 { Du greifst Läufer und e5 zugleich an. [%cal Gd4c5,Gd4e5] [%hint Stoß in der Mitte vor.] }
+6... Bd6 { Der Läufer deckt e5, sperrt aber den d-Bauern. [%cal Rd6e5] }
+7. O-O { Du rochierst und behältst die Spannung. [%cal Gf1e1] [%hint Bring den König in Sicherheit.] }
+( 7. d5?! { 7...Sce7 schließt die Mitte. Halte sie offen. [%cal Rc6e7] } )
+7... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+8. dxe5 { Du öffnest die Mitte. [%cal Ge5d6,Ge5f6] [%hint Schlag in der Mitte.] }
+8... Nxe5 { Schwarz nimmt mit Angriff auf den Lc4. [%cal Re5c4,Re5f3] }
+9. Nxe5 { Du tauschst und lockst den Läufer nach e5. [%cal Gf2f4] [%hint Tausche die Springer.] }
+9... Bxe5 { Der Läufer steht im Weg deines f-Bauern. [%cal Re5c3] }
+10. f4 { Du jagst den Läufer, danach folgt e5. [%cal Gf4e5] [%hint Jag den Läufer mit dem f-Bauern.] }
+*
