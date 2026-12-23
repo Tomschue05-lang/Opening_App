@@ -32,7 +32,7 @@ intro = "Du tauschst den Sd4, dann vertreibt e5 den Sf6."
 why = "Mit e5 gewinnst du Raum, Schwarz hat Doppelbauern."
 my_ideas = ["Sc3 greift den Sd5 an [%cal Gb1c3]", "Lb2 drückt auf g7 [%cal Gc1b2]"]
 opponent_ideas = ["...Lg7 greift den Bauern e5 an [%cal Rf8g7]", "...Sb4 zielt auf das Feld c2 [%cal Rd5b4]"]
-continuation = "10.f4: Weiß hat mehr Raum."
+continuation = "10...d6 11.Dd2: ausgeglichen, du hast mehr Raum."
 
 [[variations]]
 id = "nc3"
@@ -53,7 +53,7 @@ group = "bc5"
 title = "Klassisch 5.Le3 Df6"
 intro = "Du deckst d4 und baust mit c3 ein solides Zentrum."
 [variations.summary]
-why = "Du hast ein festes Zentrum und die bessere Entwicklung."
+why = "Du hast ein festes Zentrum und entwickelst dich leicht."
 my_ideas = ["Sb3 greift den Lc5 an [%cal Gd4b3]", "f4 vertreibt den Se5 [%cal Gf3f4]"]
 opponent_ideas = ["...dxe4 öffnet das Zentrum [%cal Rd5e4]", "...S7c6 tauscht Springer im Zentrum [%cal Re7c6]"]
 continuation = "12.Kh1 Lb6 13.a4: ausgeglichen."
@@ -63,12 +63,12 @@ id = "nxc6"
 file = "nxc6.pgn"
 group = "bc5"
 title = "4...Lc5 5.Sxc6"
-intro = "Du tauschst den Springer und holst das Läuferpaar."
+intro = "Du tauschst den Springer und gehst der Dame auf f6 nicht aus dem Weg."
 [variations.summary]
-why = "Du holst das Läuferpaar, Schwarz hat Doppelbauern."
-my_ideas = ["Sc3 greift den Ld4 an [%cal Ga4c3]", "0-0 bringt den König in Sicherheit [%cal Ge1g1]"]
+why = "Schwarz bekommt Doppelbauern auf der c-Linie."
+my_ideas = ["c3 vertreibt den Ld4 [%cal Gc2c3]", "0-0 bringt den König in Sicherheit [%cal Ge1g1]"]
 opponent_ideas = ["...Se7 entwickelt den Springer [%cal Rg8e7]"]
-continuation = "9...Ld4: Weiß hat Initiative."
+continuation = "10.c3: Du stehst etwas aktiver."
 
 [[variations]]
 id = "nb3"
@@ -77,10 +77,10 @@ group = "bc5"
 title = "4...Lc5 5.Sb3"
 intro = "Der Springer weicht aus und greift den Läufer an."
 [variations.summary]
-why = "Du entwickelst ruhig, Schwarz hat keine direkte Gefahr."
+why = "Du entwickelst ruhig und fesselst den Sf6."
 my_ideas = ["Lxf6 tauscht den Sf6 [%cal Gh4f6]", "Sd5 besetzt das Zentrum [%cal Gc3d5]"]
 opponent_ideas = ["...Sxe4 nimmt e4, sobald die Fesselung fällt [%cal Rf6e4]", "...Te8 greift den Bauern e4 an [%cal Rf8e8]"]
-continuation = "9.Lh4: Weiß hat leicht mehr Raum."
+continuation = "9...a5 10.a4: ausgeglichen, du hast etwas mehr Raum."
 
 [[variations]]
 id = "gambit"
@@ -92,19 +92,19 @@ intro = "Du opferst den d4-Bauern kurz für Entwicklungsvorsprung."
 why = "Du holst den Bauern zurück und hast Raumvorteil."
 my_ideas = ["Sxc6 nimmt den Bauern c6 [%cal Gd4c6]", "Sd2 greift den Se4 an [%cal Gb1d2]"]
 opponent_ideas = ["...Lxd4+ tauscht den Sd4 [%cal Rc5d4]", "...Dh4 greift den Bauern h2 an [%cal Rd8h4]"]
-continuation = "11...Se4: ausgeglichen."
+continuation = "12.Le3 Lb6: ausgeglichen."
 
 [[variations]]
 id = "goering"
 file = "goering.pgn"
 group = "gambit"
 title = "Göring-Gambit 4.c3"
-intro = "Du opferst einen Bauern, um Zentrum und Tempo zu bekommen."
+intro = "Du bietest einen Bauern an, Schwarz lehnt mit ...d5 ab."
 [variations.summary]
 why = "Du bekommst Entwicklungsvorsprung und eine offene Stellung."
-my_ideas = ["Lxd5 gewinnt die Dame [%cal Gf3d5]", "Ld2 entwickelt den Läufer [%cal Gc1d2]"]
-opponent_ideas = ["...Dxd4 nimmt den Bauern d4 [%cal Rd5d4]", "...Sf6 entwickelt den Springer [%cal Rg8f6]"]
-continuation = "9.Lxf3: dynamisches Gleichgewicht."
+my_ideas = ["Lxd5 gewinnt die Dame [%cal Gf3d5]", "Db3 bietet den Damentausch an [%cal Gd1b3]"]
+opponent_ideas = ["...Dc4 verhindert deine Rochade [%cal Rd5c4]", "...Sf6 entwickelt den Springer [%cal Rg8f6]"]
+continuation = "9...Dc4 10.Db3: ausgeglichen."
 
 [[variations]]
 id = "goering-sc3-lb4"

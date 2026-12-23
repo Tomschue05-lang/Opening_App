@@ -34,10 +34,10 @@ group = "da5"
 title = "3...Da5 mit ...Lf5 und ...Lb4"
 intro = "Die Dame geht nach a5, du entwickelst mit ...c6, ...Lf5 und ...e6."
 [variations.summary]
-why = "Die Fesselung ...Lb4 tauscht Weißes Läufer und nimmt Druck vom Zentrum."
-my_ideas = ["...Sd5 tauscht den Lc3 [%cal Gd5c3]", "...Dc7 greift e5 an [%cal Gc7e5]", "...Lf5 zielt auf c2 [%cal Gf5c2]"]
-opponent_ideas = ["Lc4 greift d5 an [%cal Rc4d5]"]
-continuation = "14.Ld2: ausgeglichen, du hast ein solides Zentrum."
+why = "Der Tausch auf c3 nimmt Druck vom Zentrum."
+my_ideas = ["...Sxc3 tauscht den Läufer [%cal Gd5c3]", "...Dc7 greift e5 an [%cal Gc7e5]", "...0-0-0 bringt den König in Sicherheit [%cal Ge8c8]"]
+opponent_ideas = ["Lxd5 tauscht deinen starken Springer [%cal Rc4d5]"]
+continuation = "14.Ld4 b6: Weiß steht etwas besser, dein Zentrum ist fest."
 
 [[variations]]
 id = "da5-lg4"
@@ -47,9 +47,9 @@ title = "3...Da5 5...Lg4"
 intro = "Du fesselst den Sf3 und tauschst ihn gegen deinen Läufer ab."
 [variations.summary]
 why = "Nach ...Lxf3 hat Weiß das Läuferpaar, du eine feste Struktur."
-my_ideas = ["...Dxd4 schlägt den Bauern d4 [%cal Gb6d4]", "...c5 greift d4 an [%cal Gc6c5]"]
+my_ideas = ["...Sxe4 tauscht den Springer [%cal Gf6e4]", "...c5 greift d4 an [%cal Gc6c5]"]
 opponent_ideas = ["c3 stützt d4 [%cal Rc2c3]", "g4-g5 jagt den Sf6 [%cal Rg2g4]"]
-continuation = "13.c3 Sxe4 14.Lxe4 Sf6: Weiß steht mit dem Läuferpaar etwas besser."
+continuation = "13.c3 h6: Weiß steht mit dem Läuferpaar besser."
 
 [[variations]]
 id = "dd6-g3"
@@ -68,12 +68,12 @@ id = "dd6-c6"
 file = "dd6-c6.pgn"
 group = "dd6"
 title = "3...Dd6 5...c6 gegen Se5"
-intro = "Mit ...c6 stützt du d5 und tauschst Weißes Zentrumsspringer ab."
+intro = "Mit ...c6 stützt du d5 und tauschst den weißen Springer ab."
 [variations.summary]
-why = "Weiß jagt die Dame, du gewinnst die Tempi mit Sb6 zurück."
-my_ideas = ["...Sd5 greift Lf4 an [%cal Gf6d5]", "...Ld6 tauscht den Lf4 [%cal Gf8d6]", "...c5 als Hebel [%cal Gc6c5]"]
+why = "Weiß jagt die Dame, dafür steht deine Struktur fest."
+my_ideas = ["...Sd5 greift Lf4 an [%cal Gf6d5]", "...Ld6 tauscht den Lf4 [%cal Gf8d6]", "...c5 greift das Zentrum an [%cal Gc6c5]"]
 opponent_ideas = ["Lf4 zielt auf b8 [%cal Rf4b8]"]
-continuation = "12.Lc4: Weiß hat leichten Entwicklungsvorsprung."
+continuation = "12.Le5 Dd8: Weiß ist etwas besser entwickelt."
 
 [[variations]]
 id = "dd8"
@@ -82,8 +82,8 @@ group = "dd6"
 title = "3...Dd8"
 intro = "Die Dame geht zurück, du entwickelst ruhig und tauschst Läufer gegen Springer."
 [variations.summary]
-why = "Die Dame steht sicher, Weiß verliert keine Tempi mehr."
-my_ideas = ["...Ld6 zielt auf h2 [%cal Gd6h2]", "...e5 als Hebel [%cal Ge6e5]", "...Dc7 deckt den Bauern c6 [%cal Gd8c7]"]
+why = "Die Dame steht sicher, deine Struktur hat keine Schwächen."
+my_ideas = ["...Ld6 zielt auf h2 [%cal Gd6h2]", "...e5 greift das Zentrum an [%cal Ge6e5]", "...Dc7 deckt den Bauern c6 [%cal Gd8c7]"]
 opponent_ideas = ["Ld3 zielt auf h7 [%cal Rd3h7]"]
 continuation = "12.Se4: Weiß hat leichten Vorteil."
 
@@ -94,8 +94,8 @@ group = "sf6"
 title = "2...Sf6 4...g6"
 intro = "Du holst den Bauern mit dem Springer und fianchettierst den Läufer."
 [variations.summary]
-why = "Ohne Dame im Spiel kommst du zu schneller Entwicklung."
-my_ideas = ["...fxg4 öffnet die f-Linie [%cal Gf5g4]", "...Sxc4 gewinnt den Bauern [%cal Gb6c4]", "...e4 vertreibt Sf3 [%cal Ge5e4]"]
+why = "Deine Figuren greifen das weiße Bauernzentrum an."
+my_ideas = ["...fxg4 öffnet die f-Linie [%cal Gf5g4]", "...e4 öffnet dem Lg7 die Diagonale [%cal Ge5e4]"]
 opponent_ideas = ["g4 greift f5 an [%cal Rg4f5]"]
 continuation = "12.0-0-0: scharfe Stellung, Weiß steht besser."
 
@@ -107,9 +107,9 @@ title = "2...Sf6 4...Lg4"
 intro = "Du fesselst den Sf3 und rochierst schnell."
 [variations.summary]
 why = "Druck auf d4 verhindert, dass Weiß sein Zentrum frei aufbaut."
-my_ideas = ["...Lxf3 nimmt den Springer [%cal Gg4f3]", "...Sxd4 greift d4 an [%cal Gc6d4]", "...Lf6 drückt auf d4 [%cal Gf6d4]"]
-opponent_ideas = ["d5 als Durchbruch [%cal Rd4d5]"]
-continuation = "10...Lf6: Weiß steht etwas besser."
+my_ideas = ["...Lxf3 nimmt d4 den Verteidiger [%cal Gg4f3]", "...Lf6 drückt auf d4 [%cal Gf6d4]"]
+opponent_ideas = ["d5 öffnet das Zentrum [%cal Rd4d5]"]
+continuation = "11.Se4 Le7: Weiß steht etwas besser."
 
 [[variations]]
 id = "portugiesisch"
@@ -118,10 +118,10 @@ group = "sf6"
 title = "Portugiesisch 3...Lg4"
 intro = "Du opferst kurz den Bauern und holst ihn mit ...Lxe6 zurück."
 [variations.summary]
-why = "Der Läufer g4 bleibt aktiv und der Bauer d5 geht verloren."
-my_ideas = ["...Lxc3+ nimmt den Springer [%cal Gb4c3]", "...a6 gegen Lb5 [%cal Ga7a6]", "...Sb6 gegen c4 [%cal Gd7b6]"]
+why = "Deine Figuren stehen aktiv, der Bauer d5 ist ein Ziel."
+my_ideas = ["...Lxc3+ nimmt d5 einen Verteidiger [%cal Gb4c3]", "...a6 befragt den Lb5 [%cal Ga7a6]", "...Sb6 greift c4 und d5 an [%cal Gd7b6]"]
 opponent_ideas = ["Lb5 fesselt den Sd7 [%cal Rb5d7]"]
-continuation = "10...0-0: ausgeglichen."
+continuation = "11.Lxd7 Sxd7 12.0-0: ausgeglichen."
 
 [[variations]]
 id = "lb5"
@@ -154,10 +154,10 @@ group = "ab"
 title = "2.Sc3 d4"
 intro = "Du vertreibst den Springer mit ...d4 und nimmst Raum."
 [variations.summary]
-why = "Weiß hat den Zentrumsbauern e4 verloren, du hast Raum."
+why = "Deine Bauern auf d4 und e5 geben dir Raum."
 my_ideas = ["...f5 hebelt gegen e4 [%cal Gf7f5]", "...Sb4 greift den Bauern a2 an [%cal Gc6b4]", "...Dd7 zielt auf h3 und verbindet die Türme [%cal Gd8d7]"]
 opponent_ideas = ["h3 hält ...Lg4 fern [%cal Rh2h3]"]
-continuation = "8...0-0: ausgeglichen, du hast Raum."
+continuation = "9.c3 a5: ausgeglichen, du hast mehr Raum."
 
 [[variations]]
 id = "sc3-lang-rochade"
@@ -345,4 +345,4 @@ intro = "Die Dame weicht nach c7 aus, der Damenläufer kommt heraus."
 why = "Erst kommt der Damenläufer raus, dann folgt ...e6 sicher."
 my_ideas = ["...Sbd7 entwickelt den letzten Springer [%cal Gb8d7]", "...Ld6 zielt mit der Dame auf h2 [%cal Gf8d6]", "...b5 jagt den Lc4 [%cal Gb7b5]"]
 opponent_ideas = ["Sh4 jagt den Lf5 [%cal Rf3h4]", "h3 nimmt dir das Feld g4 [%cal Rh2h3]"]
-continuation = "9.h3 Lg6 10.Sh4 b5: Die Stellung ist ausgeglichen."
+continuation = "9.Sh4 Lg6: Weiß steht etwas angenehmer."
