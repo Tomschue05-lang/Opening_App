@@ -1,4 +1,29 @@
 [Event "Italian Game: Møller-Angriff 9.d5 Lf6"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du nimmst Weiß das Feld d4 und öffnest deinen Lf8. [%csl Yd4] [%hint Halte im Zentrum sofort dagegen.] } 2. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. } 2... Nc6 { Der Sf3 greift e5 an, dein Springer deckt. [%cal Gc6e5] [%hint Schütze deinen Bauern mit einer Figur.] } 3. Bc4 { Weiß entwickelt den Läufer nach c4. } 3... Bc5 { Dein Läufer zielt auf den schwachen Punkt f2. [%cal Gc5f2] [%hint Stell den Läufer auf die Diagonale gegen f2.] } ( 3... Nf6 ) 4. c3 { Weiß zieht den Bauern nach c3 und kontrolliert d4. Droht: d4. } 4... Nf6 { Gegenangriff auf e4, bevor Weiß das Zentrum baut. [%cal Gf6e4] [%hint Entwickle mit Angriff auf den e-Bauern.] } 5. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und greift den Läufer c5 an. Droht: dxc5. } 5... exd4 { Du schlägst im Zentrum und greifst c3 an. [%cal Gd4c3] [%hint Nimm den vorgerückten Bauern.] } 6. cxd4 { Weiß schlägt den Bauern auf d4 und tauscht ab. Droht: dxc5. } 6... Bb4+ { Mit Schach rettest du den angegriffenen Läufer und gewinnst Zeit. [%cal Gb4e1] [%hint Bring den bedrohten Läufer mit Tempo weg.] } 7. Nc3 { Weiß entwickelt den Springer nach c3. Droht: 0-0. } 7... Nxe4 { Du holst dir den e-Bauern und greifst c3 doppelt an. [%cal Ge4c3,Gb4c3] [%hint Der e-Bauer ist nicht genug gedeckt.] } ( 7... Bxc3+ $2 { Nach bxc3 bekommt Weiß mit d5 ein starkes Zentrum. } ) ( 7... O-O $2 { Weiß antwortet Lg5, und dein Sf6 kann e4 nicht mehr nehmen. } ) 8. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: Te1. } 8... Bxc3 { Du schlägst den Sc3, der deinen Se4 angreift. [%cal Gc3b2] [%hint Tausch den Springer, der dich angreift.] } 9. d5 { Weiß greift den Sc6 an, statt auf c3 zurückzuschlagen. [%cal Rd5c6] } 9... Bf6 { Der Läufer entkommt und zielt durch b2 auf a1. [%cal Gf6b2] [%hint Zieh den Läufer auf die lange Diagonale.] } 10. Re1 { Weiß stellt den Turm nach e1 und greift den Springer e4 an. Droht: dxc6. } 10... Ne7 { Der Springer verlässt das angegriffene Feld und attackiert d5. [%cal Ge7d5] [%hint Rette den Springer und greif zurück.] } 11. Rxe4 { Weiß schlägt den Springer auf e4 und gewinnt Material. Droht: d6. } 11... d6 { Öffnet den Lc8, der auf f5 den Turm angreifen kann. [%cal Gc8f5] [%hint Befreie deinen Damenläufer.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { Du nimmst Weiß das Feld d4 und öffnest deinen Lf8. [%csl Yd4] [%hint Halte im Zentrum sofort dagegen.] }
+2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
+2... Nc6 { Der Sf3 greift e5 an, dein Springer deckt. [%cal Gc6e5] [%hint Schütze deinen Bauern mit einer Figur.] }
+3. Bc4 { Weiß schaut nach f7. }
+3... Bc5 { Dein Läufer zielt auf den schwachen Punkt f2. [%cal Gc5f2] [%hint Stell den Läufer auf die Diagonale gegen f2.] }
+( 3... Nf6 )
+4. c3 { Weiß bereitet d4 vor, um die Mitte zu besetzen. Droht: d4. [%cal Rd2d4] }
+4... Nf6 { Gegenangriff auf e4, bevor Weiß das Zentrum baut. [%cal Gf6e4] [%hint Entwickle mit Angriff auf den e-Bauern.] }
+5. d4 { Weiß greift e5 und den Lc5 an. Droht: dxc5. [%cal Rd4c5] }
+5... exd4 { Du schlägst im Zentrum und greifst c3 an. [%cal Gd4c3] [%hint Nimm den vorgerückten Bauern.] }
+6. cxd4 { Weiß nimmt zurück und greift den Lc5 an. Droht: dxc5. [%cal Rd4c5] }
+6... Bb4+ { Mit Schach rettest du den angegriffenen Läufer und gewinnst Zeit. [%cal Gb4e1] [%hint Bring den bedrohten Läufer mit Tempo weg.] }
+7. Nc3 { Weiß blockt und opfert e4. Droht: d5. [%cal Rd4d5] }
+7... Nxe4 { Du holst dir den e-Bauern und greifst c3 doppelt an. [%cal Ge4c3,Gb4c3] [%hint Der e-Bauer ist nicht genug gedeckt.] }
+( 7... Bxc3+? { Nach bxc3 bekommt Weiß mit d5 ein starkes Zentrum. } )
+( 7... O-O? { Weiß antwortet Lg5, und dein Sf6 kann e4 nicht mehr nehmen. } )
+8. O-O { Weiß opfert weiter und will die offene e-Linie. Droht: d5. [%cal Rd4d5] }
+8... Bxc3 { Du schlägst den Sc3, der deinen Se4 angreift. [%cal Gc3b2] [%hint Tausch den Springer, der dich angreift.] }
+9. d5 { Weiß greift den Sc6 an, statt auf c3 zurückzuschlagen. [%cal Rd5c6] }
+9... Bf6 { Der Läufer entkommt und zielt durch b2 auf a1. [%cal Gf6b2] [%hint Zieh den Läufer auf die lange Diagonale.] }
+10. Re1 { Weiß greift den Se4 an. Droht: dxc6. [%cal Rd5c6] }
+10... Ne7 { Der Springer verlässt das angegriffene Feld und attackiert d5. [%cal Ge7d5] [%hint Rette den Springer und greif zurück.] }
+11. Rxe4 { Weiß holt die Figur zurück. Droht: d6. [%cal Rd5d6] }
+11... d6 { Öffnet den Lc8, der auf f5 den Turm angreifen kann. [%cal Gc8f5] [%hint Befreie deinen Damenläufer.] }
+*

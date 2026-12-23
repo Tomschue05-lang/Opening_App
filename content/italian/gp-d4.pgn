@@ -1,4 +1,28 @@
 [Event "Giuoco Piano: 5.d4 exd4 6.cxd4"]
 [Result "*"]
 
-1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Greife e5 an.] } 2... Nc6 { Schwarz entwickelt den Springer nach c6. } 3. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Läufer auf die Diagonale a2-g8.] } 3... Bc5 { Schwarz entwickelt den Läufer nach c5. } 4. c3 { Bereitet d4 vor. [%cal Gd2d4] [%hint Bereite d4 vor.] } 4... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: Sxe4. } 5. d4 { Das Bauernzentrum. [%hint Greife mit d4 das Zentrum an.] } 5... exd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. Droht: Sxe4. } 6. cxd4 { Zwei Bauern nebeneinander in der Mitte. [%csl Gd4,Ge4] [%hint Nimm mit dem c-Bauern zurück.] } 6... Bb4+ { Schwarz zieht den Läufer nach b4 und gibt Schach. } 7. Bd2 { Blockt das Schach und bietet den Tausch an. [%cal Gd2b4] [%hint Blocke das Schach.] } 7... Bxd2+ { Schwarz schlägt den Läufer auf d2 und gibt Schach. } 8. Nbxd2 { Der Springer deckt e4. [%hint Nimm mit dem Springer b1 zurück.] } 8... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Läufer c4 an. Droht: dxc4. } 9. exd5 { Der Bauer greift Lc4 und e4 an, also nimm ihn. [%cal Rd5c4,Rd5e4] [%hint Tausche auf d5.] } 9... Nxd5 { Schwarz schlägt den Bauern auf d5 und tauscht ab. Droht: De7+. } 10. Qb3 { Greift b7 und d5 an. [%cal Gb3b7] [%hint Dame nach b3.] } 10... Nce7 { Schwarz zieht den Springer nach e7. } 11. O-O { Die e-Linie ist offen, also bring den König weg. [%hint Rochiere.] } 11... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 12. Rfe1 { Der Turm gehört auf die offene Linie. [%cal Ge1e7] [%hint Turm auf die e-Linie.] } 12... c6 { Schwarz zieht den Bauern nach c6 und kontrolliert d5. } *
+1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Greife e5 an.] }
+2... Nc6 { Schwarz deckt e5. }
+3. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Läufer auf die Diagonale a2-g8.] }
+3... Bc5 { Schwarz schaut nach f2 und d4. }
+4. c3 { Bereitet d4 vor. [%cal Gd2d4] [%hint Bereite d4 vor.] }
+4... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
+5. d4 { Das Bauernzentrum. [%hint Greife mit d4 das Zentrum an.] }
+5... exd4 { Schwarz nimmt, damit d5 möglich wird. Droht: Sxe4. [%cal Rf6e4] }
+6. cxd4 { Zwei Bauern nebeneinander in der Mitte. [%csl Gd4,Ge4] [%hint Nimm mit dem c-Bauern zurück.] }
+6... Bb4+ { Schwarz gibt Schach, um deine Mitte zu stören. }
+7. Bd2 { Blockt das Schach und bietet den Tausch an. [%cal Gd2b4] [%hint Blocke das Schach.] }
+7... Bxd2+ { Schwarz tauscht die Läufer. }
+8. Nbxd2 { Der Springer deckt e4. [%hint Nimm mit dem Springer b1 zurück.] }
+8... d5 { Der wichtige Gegenschlag: Schwarz bricht deine Mitte. Droht: dxc4. [%cal Rd5c4] }
+9. exd5 { Der Bauer greift Lc4 und e4 an, also nimm ihn. [%cal Rd5c4,Rd5e4] [%hint Tausche auf d5.] }
+9... Nxd5 { Schwarz blockiert deinen d-Bauern. }
+10. Qb3 { Greift b7 und d5 an. [%cal Gb3b7] [%hint Dame nach b3.] }
+10... Nce7 { Schwarz deckt den Sd5 noch einmal. }
+11. O-O { Die e-Linie ist offen, also bring den König weg. [%hint Rochiere.] }
+11... O-O { Schwarz ist sicher. }
+12. Rfe1 { Der Turm gehört auf die offene Linie. [%cal Ge1e7] [%hint Turm auf die e-Linie.] }
+12... c6 { Schwarz festigt den Sd5. }
+*

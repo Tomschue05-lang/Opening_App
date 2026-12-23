@@ -1,4 +1,24 @@
 [Event "Italian Game: 5.c3 Sxe4: e4 fällt"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du nimmst Weiß das Feld d4 und öffnest deinen Lf8. [%csl Yd4] [%hint Halte im Zentrum sofort dagegen.] } 2. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. } 2... Nc6 { Der Sf3 greift e5 an, dein Springer deckt. [%cal Gc6e5] [%hint Schütze deinen Bauern mit einer Figur.] } 3. Bc4 { Weiß entwickelt den Läufer nach c4. } 3... Bc5 { Dein Läufer zielt auf den schwachen Punkt f2. [%cal Gc5f2] [%hint Stell den Läufer auf die Diagonale gegen f2.] } ( 3... Nf6 ) 4. O-O { Weiß rochiert erst und hält c3 und d4 in Reserve. [%cal Rf1e1] } 4... Nf6 { Der Springer greift e4 an und bereitet die Rochade vor. [%cal Gf6e4] [%hint Entwickle den Königsspringer mit Druck.] } ( 4... d6 ) 5. c3 { Weiß will d4 spielen und lässt dafür e4 ungedeckt. [%cal Rc3d4] } 5... Nxe4 { Weiß hat e4 nicht gedeckt, du nimmst ihn. [%cal Ge4c3] [%hint Prüfe, ob der e-Bauer geschützt ist.] } ( 5... O-O $2 { Dann kommt d4, und Weiß hat das Zentrum ohne Bauernopfer. } ) 6. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und greift den Läufer c5 an. Droht: dxc5. } 6... d5 { Du stützt den Se4 und jagst den Lc4. [%cal Gd5c4,Gd5e4] [%hint Sichere den Springer und greif an.] } ( 6... exd4 ) 7. Bd3 { Weiß zieht den Läufer nach d3. Droht: dxc5. } 7... exd4 { Zweiter Mehrbauer: Jetzt schlägst du auf d4. [%cal Gd4c3] [%hint Räume den weißen Zentrumsbauern ab.] } 8. cxd4 { Weiß schlägt den Bauern auf d4 und tauscht ab. Droht: dxc5. } 8... Bb6 { Der Läufer weicht und drückt gleich auf d4. [%cal Gb6d4] [%hint Zieh zurück, ohne d4 aus dem Auge zu lassen.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { Du nimmst Weiß das Feld d4 und öffnest deinen Lf8. [%csl Yd4] [%hint Halte im Zentrum sofort dagegen.] }
+2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
+2... Nc6 { Der Sf3 greift e5 an, dein Springer deckt. [%cal Gc6e5] [%hint Schütze deinen Bauern mit einer Figur.] }
+3. Bc4 { Weiß schaut nach f7. }
+3... Bc5 { Dein Läufer zielt auf den schwachen Punkt f2. [%cal Gc5f2] [%hint Stell den Läufer auf die Diagonale gegen f2.] }
+( 3... Nf6 )
+4. O-O { Weiß rochiert erst und hält c3 und d4 in Reserve. [%cal Rf1e1] }
+4... Nf6 { Der Springer greift e4 an und bereitet die Rochade vor. [%cal Gf6e4] [%hint Entwickle den Königsspringer mit Druck.] }
+( 4... d6 )
+5. c3 { Weiß will d4 spielen und lässt dafür e4 ungedeckt. [%cal Rc3d4] }
+5... Nxe4 { Weiß hat e4 nicht gedeckt, du nimmst ihn. [%cal Ge4c3] [%hint Prüfe, ob der e-Bauer geschützt ist.] }
+( 5... O-O? { Dann kommt d4, und Weiß hat das Zentrum ohne Bauernopfer. } )
+6. d4 { Weiß greift den Lc5 an. Droht: dxc5. [%cal Rd4c5] }
+6... d5 { Du stützt den Se4 und jagst den Lc4. [%cal Gd5c4,Gd5e4] [%hint Sichere den Springer und greif an.] }
+( 6... exd4 )
+7. Bd3 { Der Läufer weicht aus und greift den Se4 an. Droht: dxc5. [%cal Rd4c5] }
+7... exd4 { Zweiter Mehrbauer: Jetzt schlägst du auf d4. [%cal Gd4c3] [%hint Räume den weißen Zentrumsbauern ab.] }
+8. cxd4 { Weiß nimmt zurück. Droht: dxc5. [%cal Rd4c5] }
+8... Bb6 { Der Läufer weicht und drückt gleich auf d4. [%cal Gb6d4] [%hint Zieh zurück, ohne d4 aus dem Auge zu lassen.] }
+*

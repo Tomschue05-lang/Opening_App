@@ -1,4 +1,21 @@
 [Event "Königsgambit abgelehnt: 2...Lc5"]
 [Result "*"]
 
-1. e4 { Weiß besetzt die Mitte. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz hält mit ...e5 dagegen. } 2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] } 2... Bc5 { Abgelehnt: Der Läufer verhindert die kurze Rochade. [%cal Rc5g1] } 3. Nf3 { Schwarz stellt den Läufer auf c5. Droht: fxe5. [%hint Entwickle den Königsspringer.] } 3... d6 { Schwarz stützt. } 4. c3 { Bereitet d4 vor. [%cal Gc3d4] [%hint Bereite d4 mit einem Bauern vor.] } 4... Nf6 { Weiß stützt d4. Droht: Sc6. } 5. d4 { Weiß nimmt die Mitte. Droht: dxc5. [%hint Ins Zentrum mit Tempo.] } 5... exd4 { Schwarz tauscht. Droht: Sxe4. } 6. cxd4 { Großes Zentrum. [%csl Gd4,Ge4] [%hint Nimm mit dem Bauern zurück.] } 6... Bb4+ { Weiß holt zurück, Schwarz gibt Schach. } 7. Bd2 { Weiß blockt. Droht: Lxb4. [%hint Blocke das Schach mit dem Läufer.] } 7... Bxd2+ { Schwarz tauscht. } 8. Nbxd2 { Weiß nimmt mit dem Springer. [%hint Nimm mit dem Springer zurück.] } 8... O-O { Schwarz rochiert. Droht: Te8. } 9. Bd3 { Starkes Zentrum, dann e5 oder 0-0. [%cal Ge4e5] [%hint Entwickle den Königsläufer.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
+2... Bc5 { Abgelehnt: Der Läufer verhindert die kurze Rochade. [%cal Rc5g1] }
+3. Nf3 { Nimm nie sofort auf e5, dann käme Dh4+. Droht: fxe5. [%cal Gf4e5] [%hint Entwickle den Königsspringer.] }
+3... d6 { Schwarz stützt e5 und den Lc5. }
+4. c3 { Bereitet d4 vor. [%cal Gc3d4] [%hint Bereite d4 mit einem Bauern vor.] }
+4... Nf6 { Schwarz greift e4 an. }
+5. d4 { Du nimmst die Mitte mit Tempo. Droht: dxc5. [%cal Gd4c5] [%hint Ins Zentrum mit Tempo.] }
+5... exd4 { Schwarz nimmt. Droht: Sxe4. [%cal Rf6e4] }
+6. cxd4 { Großes Zentrum. [%csl Gd4,Ge4] [%hint Nimm mit dem Bauern zurück.] }
+6... Bb4+ { Schwarz rettet den Läufer mit Schach. }
+7. Bd2 { Du blockst und greifst den Läufer an. Droht: Lxb4. [%cal Gd2b4] [%hint Blocke das Schach mit dem Läufer.] }
+7... Bxd2+ { Schwarz tauscht die Läufer. }
+8. Nbxd2 { Du nimmst zurück und deckst e4. [%cal Gd2e4] [%hint Nimm mit dem Springer zurück.] }
+8... O-O { Schwarz ist sicher. }
+9. Bd3 { Starkes Zentrum, dann e5 oder 0-0. [%cal Ge4e5] [%hint Entwickle den Königsläufer.] }
+*

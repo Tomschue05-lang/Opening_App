@@ -1,4 +1,21 @@
 [Event "Königsgambit abgelehnt: Falkbeer 3...e4"]
 [Result "*"]
 
-1. e4 { Weiß besetzt die Mitte. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz hält mit ...e5 dagegen. } 2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] } 2... d5 { Schwarz greift das Zentrum an. Droht: exf4. } 3. exd5 { Weiß tauscht. Droht: Sf3. [%hint Nimm auf d5.] } 3... e4 { Schwarz schiebt und jagt den Sf3. Droht: Sf6. } 4. d3 { Greif den Keil e4 sofort an. [%cal Gd3e4] [%hint Greif e4 mit dem d-Bauern an.] } 4... Nf6 { Weiß greift den Bauern e4 an. Droht: Lc5. } 5. dxe4 { Schwarz tauscht. Droht: Sc3. [%hint Schlag auf e4.] } 5... Nxe4 { Weiß holt den Bauern zurück. Droht: Lc5. } 6. Nf3 { Weiß entwickelt. Droht: De2. [%hint Entwickle den Königsspringer.] } 6... Bc5 { Schwarz zielt auf f2 und hindert die Rochade. Droht: 0-0. } 7. Qe2 { Fesselt den Se4. [%cal Ge2e4] [%hint Stell die Dame gegen den Springer.] } 7... Bf5 { Weiß fesselt nichts, Schwarz entwickelt den Läufer. Droht: 0-0. } 8. Nc3 { Weiß entwickelt. Droht: Sxe4. [%hint Greif den Springer noch einmal an.] } 8... Qe7 { Schwarz stellt die Dame auf e7 gegen e4. Droht: 0-0. } 9. Be3 { Ein Bauer mehr für Weiß. [%cal Ge3c5] [%hint Stell den Läufer gegen den Lc5.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
+2... d5 { Das Falkbeer-Gegengambit: Schwarz greift in der Mitte an. Droht: exf4. [%cal Re5f4] }
+3. exd5 { Du nimmst, sonst öffnet sich die Diagonale zu deinem König. [%cal Gd2d3] [%hint Nimm auf d5.] }
+3... e4 { Schwarz nimmt dir das Feld f3. }
+4. d3 { Greif den Keil e4 sofort an. [%cal Gd3e4] [%hint Greif e4 mit dem d-Bauern an.] }
+4... Nf6 { Schwarz deckt e4. Droht: Lc5. [%cal Rf8c5] }
+5. dxe4 { Du nimmst den Bauern. Droht: e5. [%cal Ge4e5] [%hint Schlag auf e4.] }
+5... Nxe4 { Schwarz nimmt zurück und schaut auf f2. Droht: Lc5. [%cal Rf8c5] }
+6. Nf3 { Du verhinderst Dh4+. Droht: Dd4 oder Ld3. [%cal Gd1d4] [%hint Entwickle den Königsspringer.] }
+6... Bc5 { Schwarz droht auf f2. Droht: Lf2+. [%cal Rc5f2] }
+7. Qe2 { Fesselt den Se4. [%cal Ge2e4] [%hint Stell die Dame gegen den Springer.] }
+7... Bf5 { Schwarz deckt den Springer. Droht: 0-0. }
+8. Nc3 { Du greifst den gefesselten Springer noch einmal an. Droht: Sxe4. [%cal Gc3e4] [%hint Greif den Springer noch einmal an.] }
+8... Qe7 { Schwarz deckt den Springer mit der Dame. Droht: 0-0-0. }
+9. Be3 { Ein Bauer mehr für Weiß. [%cal Ge3c5] [%hint Stell den Läufer gegen den Lc5.] }
+*

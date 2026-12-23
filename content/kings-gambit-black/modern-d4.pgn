@@ -1,4 +1,20 @@
 [Event "King's Gambit: 5.d4 Sxd5 6.Lc4 Le6"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du hältst im Zentrum dagegen und öffnest den Lf8. [%cal Ge5d4,Ge5f4] [%hint Antworte mit dem Königsbauern spiegelbildlich.] } 2. f4 { Weiß zieht den Bauern nach f4 und greift den Bauern e5 an. Droht: Sc3. } 2... exf4 { Du nimmst an, deine Dame hat bald h4 im Blick. [%csl Yh4] [%hint Greif beim angebotenen Bauern zu.] } 3. Nf3 { Weiß entwickelt den Springer nach f3. Droht: Sc3. } 3... d5 { Der Gegenstoß greift e4 an und befreit den Lc8. [%cal Gd5e4] [%hint Kontere sofort in der Mitte.] } 4. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: d4. } 4... Nf6 { Du entwickelst und nimmst den Bauern d5 ins Visier. [%cal Gf6d5] [%hint Bring eine Figur gegen den Vorposten-Bauern.] } 5. d4 { Weiß öffnet dem Lc1 den Weg zu f4. [%cal Rc1f4] } 5... Nxd5 { Du holst d5 zurück und deckst dabei f4. [%cal Gd5f4] [%hint Nimm den Bauern mit dem Springer.] } 6. Bc4 { Weiß entwickelt den Läufer nach c4. Droht: Lxd5. } 6... Be6 { Dein Läufer entwickelt sich und stützt den Sd5. [%cal Ge6d5] [%hint Gib dem Springer in der Mitte Rückhalt.] } 7. Qe2 { Weiß stellt die Dame nach e2 und fesselt den Läufer e6. } 7... Be7 { Du löst die Fesselung auf der e-Linie und kannst rochieren. [%cal Ge8g8] [%hint Mach den Weg zur Rochade frei.] } 8. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 8... O-O { König sicher, und der Bauer mehr bleibt dir. [%hint Jetzt ist der König an der Reihe.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { Du hältst im Zentrum dagegen und öffnest den Lf8. [%cal Ge5d4,Ge5f4] [%hint Antworte mit dem Königsbauern spiegelbildlich.] }
+2. f4 { Königsgambit: Weiß opfert einen Bauern für die f-Linie. Droht: Sf3 mit schneller Entwicklung. [%cal Rg1f3] }
+2... exf4 { Du nimmst an, deine Dame hat bald h4 im Blick. [%csl Yh4] [%hint Greif beim angebotenen Bauern zu.] }
+3. Nf3 { Weiß verhindert dein Schach auf h4. Droht: d4 mit Angriff auf f4. [%cal Rd2d4] }
+3... d5 { Der Gegenstoß greift e4 an und befreit den Lc8. [%cal Gd5e4] [%hint Kontere sofort in der Mitte.] }
+4. exd5 { Weiß tauscht. Du greifst d5 mit dem Springer an. }
+4... Nf6 { Du entwickelst und nimmst den Bauern d5 ins Visier. [%cal Gf6d5] [%hint Bring eine Figur gegen den Vorposten-Bauern.] }
+5. d4 { Weiß öffnet dem Lc1 den Weg zu f4. [%cal Rc1f4] }
+5... Nxd5 { Du holst d5 zurück und deckst dabei f4. [%cal Gd5f4] [%hint Nimm den Bauern mit dem Springer.] }
+6. Bc4 { Weiß greift den Sd5 an. }
+6... Be6 { Dein Läufer entwickelt sich und stützt den Sd5. [%cal Ge6d5] [%hint Gib dem Springer in der Mitte Rückhalt.] }
+7. Qe2 { Weiß greift e6 an der offenen e-Linie an. }
+7... Be7 { Du löst die Fesselung auf der e-Linie und kannst rochieren. [%cal Ge8g8] [%hint Mach den Weg zur Rochade frei.] }
+8. O-O { Weiß ist sicher. Den Bauern f4 musst du jetzt gut decken. }
+8... O-O { König sicher, und der Bauer mehr bleibt dir. [%hint Jetzt ist der König an der Reihe.] }
+*

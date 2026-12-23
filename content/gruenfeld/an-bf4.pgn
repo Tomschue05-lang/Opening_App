@@ -1,4 +1,18 @@
 [Event "Grünfeld: 4.Lf4 Lg7 5.e3 0-0 6.Tc1"]
 [Result "*"]
 
-1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... Nf6 { Schwarz entwickelt den Springer nach f6. [%hint Entwickle den Springer mit Druck auf e4.] } 2. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. } 2... g6 { Schwarz öffnet mit g6 das Feld für den Läufer (Fianchetto). [%hint Bereite das Fianchetto vor.] } 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Bauern c4 an. [%cal Gd5c4] [%hint Greif das Zentrum sofort an.] } 4. Bf4 { Weiß entwickelt den Läufer nach f4. } 4... Bg7 { Schwarz entwickelt den Läufer nach g7. [%hint Der Läufer zielt auf das Zentrum.] } 5. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. } 5... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. [%hint Bring den König in Sicherheit.] } 6. Rc1 { Weiß stellt den Turm nach c1. } 6... c5 { Gegenschlag gegen d4. [%cal Gc5d4] [%hint Greif d4 mit einem Flügelbauern an.] } 7. dxc5 { Weiß schlägt den Bauern auf c5 und gewinnt Material. Droht: cxd5. } 7... Be6 { Schwarz entwickelt den Läufer nach e6. Droht: dxc4. [%cal Ge6c4] [%hint Entwickle den Läufer mit Druck auf c4.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... Nf6 { Du verhinderst e4 und entwickelst. [%cal Gf6e4] [%hint Entwickle den Springer mit Druck auf e4.] }
+2. c4 { Weiß nimmt Raum und kontrolliert d5. }
+2... g6 { Du stellst den Läufer nach g7, von dort drückt er auf d4. [%cal Gf8g7] [%hint Bereite das Fianchetto vor.] }
+3. Nc3 { Weiß bereitet e4 vor. Droht: e4. [%cal Re2e4] }
+3... d5 { Du verhinderst e4 und lockst Weiß zum Tausch. [%cal Gd5c4] [%hint Greif das Zentrum sofort an.] }
+4. Bf4 { Weiß entwickelt den Läufer, bevor e3 ihn einsperrt. }
+4... Bg7 { Der Läufer drückt auf d4. [%cal Gg7d4] [%hint Der Läufer zielt auf das Zentrum.] }
+5. e3 { Weiß deckt d4 und c4. }
+5... O-O { Dein König ist sicher. Jetzt greifst du mit c5 die Mitte an. [%cal Gc7c5] [%hint Bring den König in Sicherheit.] }
+6. Rc1 { Weiß stellt den Turm auf die Linie, die du mit c5 öffnen willst. }
+6... c5 { Gegenschlag gegen d4. [%cal Gc5d4] [%hint Greif d4 mit einem Flügelbauern an.] }
+7. dxc5 { Weiß nimmt den Bauern. Droht: cxd5. [%cal Rc4d5] }
+7... Be6 { Du entwickelst und deckst d5. Den Bauern c5 holst du später. [%cal Ge6c4] [%hint Entwickle den Läufer mit Druck auf c4.] }
+*

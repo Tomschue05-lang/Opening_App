@@ -1,4 +1,21 @@
 [Event "Königsgambit: 3...d5"]
 [Result "*"]
 
-1. e4 { Weiß besetzt die Mitte. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz hält mit ...e5 dagegen. } 2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] } 2... exf4 { Das Königsgambit: Weiß bietet f4 an, um die Mitte zu bekommen. Droht: Dh4+. } 3. Nf3 { Verhindert ...Dh4+ und entwickelt. [%cal Gf3h4] [%hint Entwickle den Springer, der h4 deckt.] } 3... d5 { Schwarz schlägt sofort in der Mitte zurück. Droht: dxe4. } 4. exd5 { Weiß nimmt d5. [%hint Nimm auf d5.] } 4... Nf6 { Schwarz holt sich d5 zurück. Droht: Sxd5. } 5. Bb5+ { Stört die schwarze Entwicklung. [%hint Gib Schach mit dem Läufer.] } 5... c6 { Schwarz blockt das Läuferschach mit dem c-Bauern. Droht: cxb5. } 6. dxc6 { Weiß nimmt auf c6. Droht: cxb7+. [%hint Nimm auf c6.] } 6... Nxc6 { Schwarz holt zurück und hat freie Figuren. Droht: Db6. } 7. d4 { Weiß besetzt die Mitte. Droht: Lxf4. [%hint Besetze das Zentrum.] } 7... Bd6 { Schwarz deckt f4 und zielt auf h2. } 8. O-O { Weiß bringt den König weg und öffnet die f-Linie. Droht: De2+. [%hint Rochiere.] } 8... O-O { Schwarz rochiert. } 9. Nbd2 { Dann Sc4 und Sxd6, Lxf4 folgt. [%cal Gd2c4] [%hint Entwickle den Damenspringer.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
+2... exf4 { Schwarz nimmt an und verhindert fxe5. Droht: Dh4+. [%cal Rd8h4] }
+3. Nf3 { Verhindert ...Dh4+ und entwickelt. [%cal Gf3h4] [%hint Entwickle den Springer, der h4 deckt.] }
+3... d5 { Schwarz öffnet sofort die Mitte. Droht: dxe4. [%cal Rd5e4] }
+4. exd5 { Du nimmst und lockst die schwarzen Figuren heraus. [%hint Nimm auf d5.] }
+4... Nf6 { Schwarz greift d5 an, statt sofort zu nehmen. }
+5. Bb5+ { Stört die schwarze Entwicklung. [%hint Gib Schach mit dem Läufer.] }
+5... c6 { Schwarz opfert einen Bauern für Entwicklung. Droht: cxb5. [%cal Rc6b5] }
+6. dxc6 { Du nimmst. Droht: cxb7+. [%cal Gc6b7] [%hint Nimm auf c6.] }
+6... Nxc6 { Schwarz entwickelt mit Blick auf d4 und b4. }
+7. d4 { Du nimmst die Mitte und greifst f4 an. Droht: Lxf4. [%cal Gc1f4] [%hint Besetze das Zentrum.] }
+7... Bd6 { Schwarz hält f4 fest. }
+8. O-O { Dein König ist sicher, der Turm schaut auf f4. [%cal Gf1f4] [%hint Rochiere.] }
+8... O-O { Schwarz ist sicher. }
+9. Nbd2 { Dann Sc4 und Sxd6, Lxf4 folgt. [%cal Gd2c4] [%hint Entwickle den Damenspringer.] }
+*

@@ -1,4 +1,26 @@
 [Event "Grünfeld: Russisch 5.Db3 dxc4 6.Dxc4 0-0 7.e4 Sa6"]
 [Result "*"]
 
-1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... Nf6 { Schwarz entwickelt den Springer nach f6. [%hint Entwickle den Springer mit Druck auf e4.] } 2. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. } 2... g6 { Schwarz öffnet mit g6 das Feld für den Läufer (Fianchetto). [%hint Bereite das Fianchetto vor.] } 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Bauern c4 an. [%cal Gd5c4] [%hint Greif das Zentrum sofort an.] } 4. Nf3 { Weiß entwickelt den Springer nach f3. } 4... Bg7 { Schwarz entwickelt den Läufer nach g7. [%cal Gg7d4] [%hint Der Läufer zielt auf das Zentrum.] } 5. Qb3 { Weiß stellt die Dame nach b3. Droht: cxd5. } 5... dxc4 { Du schlägst und nimmst Druck von d5. [%hint Nimm den Bauern und entlaste d5.] } 6. Qxc4 { Weiß schlägt den Bauern auf c4 und gewinnt Material. } 6... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. [%hint Bring den König in Sicherheit.] } 7. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 7... Na6 { Der Springer geht nach c7 oder b4. [%cal Ga6c7] [%hint Der Springer zielt über den Rand auf c7 und b4.] } 8. Be2 { Weiß entwickelt den Läufer nach e2. } 8... c5 { Gegenschlag gegen d4. [%cal Gc5d4] [%hint Greif d4 mit einem Flügelbauern an.] } 9. d5 { Weiß stellt einen Bauern ins Zentrum nach d5. Droht: 0-0. } 9... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. Droht: exd5. [%hint Öffne die Stellung für den Läufer.] } 10. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: d6. } 10... exd5 { Schwarz schlägt den Bauern auf d5 und tauscht ab. Droht: dxc4. [%hint Nimm auf d5 mit dem Bauern.] } 11. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. } 11... Bf5 { Der Läufer kommt mit Tempo heraus. [%cal Gf5c2] [%hint Der Läufer kommt mit Tempo heraus.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... Nf6 { Du verhinderst e4 und entwickelst. [%cal Gf6e4] [%hint Entwickle den Springer mit Druck auf e4.] }
+2. c4 { Weiß nimmt Raum und kontrolliert d5. }
+2... g6 { Du stellst den Läufer nach g7, von dort drückt er auf d4. [%cal Gf8g7] [%hint Bereite das Fianchetto vor.] }
+3. Nc3 { Weiß bereitet e4 vor. Droht: e4. [%cal Re2e4] }
+3... d5 { Du verhinderst e4 und lockst Weiß zum Tausch. [%cal Gd5c4] [%hint Greif das Zentrum sofort an.] }
+4. Nf3 { Weiß entwickelt und deckt d4. }
+4... Bg7 { Der Läufer drückt auf d4. [%cal Gg7d4] [%hint Der Läufer zielt auf das Zentrum.] }
+5. Qb3 { Weiß greift d5 mit der Dame an. Droht: cxd5. [%cal Rc4d5] }
+5... dxc4 { Du schlägst und nimmst Druck von d5. [%hint Nimm den Bauern und entlaste d5.] }
+6. Qxc4 { Weiß nimmt zurück. Die Dame steht dort im Freien. }
+6... O-O { Dein König ist sicher. Jetzt jagst du die Dame. [%hint Bring den König in Sicherheit.] }
+7. e4 { Weiß hat die volle Mitte. Dein Ziel ist es, sie anzugreifen. }
+7... Na6 { Der Springer geht nach c7 oder b4. [%cal Ga6c7] [%hint Der Springer zielt über den Rand auf c7 und b4.] }
+8. Be2 { Weiß macht die Rochade frei. }
+8... c5 { Gegenschlag gegen d4. [%cal Gc5d4] [%hint Greif d4 mit einem Flügelbauern an.] }
+9. d5 { Weiß geht an deinem Bauern vorbei und nimmt Raum. }
+9... e6 { Du greifst den Vorposten d5 an. Droht: exd5. [%cal Ge6d5] [%hint Öffne die Stellung für den Läufer.] }
+10. O-O { Weiß ist sicher. }
+10... exd5 { Du tauschst und öffnest die e-Linie. Droht: dxc4. [%cal Gd5c4] [%hint Nimm auf d5 mit dem Bauern.] }
+11. exd5 { Weiß nimmt zurück und hat einen Freibauern auf d5. Blockiere ihn später auf d6. }
+11... Bf5 { Der Läufer kommt mit Tempo heraus. [%cal Gf5c2] [%hint Der Läufer kommt mit Tempo heraus.] }
+*

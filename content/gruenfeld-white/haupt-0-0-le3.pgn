@@ -1,4 +1,26 @@
 [Event "Grünfeld Defense: Hauptlinie 4.cxd5 und 10.Le3"]
 [Result "*"]
 
-1. d4 { Du beginnst im Zentrum und öffnest den Lc1. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] } 1... Nf6 { Schwarz entwickelt den Springer nach f6. } 2. c4 { Der c-Bauer macht d5 für Schwarz schwerer. [%cal Gc4d5] [%hint Nimm mit dem zweiten Bauern Raum.] } 2... g6 { Schwarz öffnet mit g6 das Feld für den Läufer (Fianchetto). } 3. Nc3 { Der Damenspringer bereitet e4 vor. [%cal Gc3e4] [%hint Entwickle eine Figur Richtung Zentrum.] } 3... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Bauern c4 an. } 4. cxd5 { Du tauschst, damit dein e-Bauer später freie Bahn hat. [%cal Ge2e4] [%hint Löse die Spannung im Zentrum auf.] } ( 4. Nf3 ) 4... Nxd5 { Schwarz schlägt den Bauern auf d5 und tauscht ab. } 5. e4 { Der Bauer jagt den Sd5 und macht Raum. [%cal Ge4d5] [%hint Greif den Springer mit Raumgewinn an.] } 5... Nxc3 { Schwarz schlägt den Springer auf c3 und tauscht ab. Droht: Sxd1. } 6. bxc3 { Der neue c3-Bauer stützt dein Zentrum. [%cal Gc3d4] [%hint Nimm den Springer mit einem Bauern.] } 6... Bg7 { Schwarz entwickelt den Läufer nach g7. } 7. Bc4 { Der Läufer zielt auf den Punkt f7. [%cal Gc4f7] [%hint Stell den Königsläufer auf die aktivste Diagonale.] } ( 7. Nf3 ) 7... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. Droht: cxd4. } 8. Ne2 { d4 gedeckt, der f-Bauer bleibt frei. [%cal Ge2d4] [%hint Entwickle den Springer so, dass keine Fesselung droht.] } 8... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 9. O-O { Der König ist in Sicherheit, die Arbeit beginnt. [%hint Bring den König aus der Mitte.] } ( 9. Be3 ) 9... Nc6 { Schwarz entwickelt den Springer nach c6. Droht: cxd4. } 10. Be3 { Der Läufer verstärkt d4. [%cal Ge3d4] [%hint Stütze das angegriffene Zentrum mit einer Figur.] } *
+1. d4 { Du beginnst im Zentrum und öffnest den Lc1. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... Nf6 { Schwarz kontrolliert e4 und wartet ab. }
+2. c4 { Der c-Bauer macht d5 für Schwarz schwerer. [%cal Gc4d5] [%hint Nimm mit dem zweiten Bauern Raum.] }
+2... g6 { Schwarz stellt den Läufer nach g7. }
+3. Nc3 { Der Damenspringer bereitet e4 vor. [%cal Gc3e4] [%hint Entwickle eine Figur Richtung Zentrum.] }
+3... d5 { Grünfeld: Schwarz stoppt e4 und lockt dich zum Tausch. Droht: dxc4. [%cal Rd5c4] }
+4. cxd5 { Du tauschst, damit dein e-Bauer später freie Bahn hat. [%cal Ge2e4] [%hint Löse die Spannung im Zentrum auf.] }
+( 4. Nf3 )
+4... Nxd5 { Schwarz nimmt zurück, dein e-Bauer kommt mit Tempo. }
+5. e4 { Der Bauer jagt den Sd5 und macht Raum. [%cal Ge4d5] [%hint Greif den Springer mit Raumgewinn an.] }
+5... Nxc3 { Schwarz tauscht, um deine Mitte später anzugreifen. Droht: Sxd1. [%cal Rc3d1] }
+6. bxc3 { Der neue c3-Bauer stützt dein Zentrum. [%cal Gc3d4] [%hint Nimm den Springer mit einem Bauern.] }
+6... Bg7 { Schwarz drückt auf d4. }
+7. Bc4 { Der Läufer zielt auf den Punkt f7. [%cal Gc4f7] [%hint Stell den Königsläufer auf die aktivste Diagonale.] }
+( 7. Nf3 )
+7... c5 { Schwarz greift d4 an. Droht: cxd4. [%cal Rc5d4] }
+8. Ne2 { d4 gedeckt, der f-Bauer bleibt frei. [%cal Ge2d4] [%hint Entwickle den Springer so, dass keine Fesselung droht.] }
+8... O-O { Schwarz ist sicher. }
+9. O-O { Der König ist in Sicherheit, die Arbeit beginnt. [%hint Bring den König aus der Mitte.] }
+( 9. Be3 )
+9... Nc6 { Dritter Angreifer auf d4. }
+10. Be3 { Der Läufer verstärkt d4. [%cal Ge3d4] [%hint Stütze das angegriffene Zentrum mit einer Figur.] }
+*

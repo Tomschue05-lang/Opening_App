@@ -1,4 +1,22 @@
 [Event "Italian Game: 5.d3 d6 6.0-0 Lg4"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du nimmst Weiß das Feld d4 und öffnest deinen Lf8. [%csl Yd4] [%hint Halte im Zentrum sofort dagegen.] } 2. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. } 2... Nc6 { Der Sf3 greift e5 an, dein Springer deckt. [%cal Gc6e5] [%hint Schütze deinen Bauern mit einer Figur.] } 3. Bc4 { Weiß entwickelt den Läufer nach c4. } 3... Bc5 { Dein Läufer zielt auf den schwachen Punkt f2. [%cal Gc5f2] [%hint Stell den Läufer auf die Diagonale gegen f2.] } ( 3... Nf6 ) 4. c3 { Weiß zieht den Bauern nach c3 und kontrolliert d4. Droht: d4. } 4... Nf6 { Gegenangriff auf e4, bevor Weiß das Zentrum baut. [%cal Gf6e4] [%hint Entwickle mit Angriff auf den e-Bauern.] } 5. d3 { Weiß hält e4 fest und will langsam manövrieren. [%cal Rd3e4] } 5... d6 { Ruhig e5 decken, der Damenläufer wartet schon. [%cal Gc8g4] [%hint Verstärke zuerst deinen Zentrumsbauern.] } ( 5... O-O ) 6. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 6... Bg4 { Der Läufer nagelt den Sf3 an die Dame. [%cal Gg4f3] [%hint Setz den Königsspringer von Weiß fest.] } 7. h3 { Weiß zieht den Bauern nach h3 und greift den Läufer g4 an. Droht: hxg4. } 7... Bh5 { Du weichst aus, ohne die Fesselung aufzugeben. [%cal Gh5f3] [%hint Bleib auf der Diagonale zur Dame.] } 8. Bg5 { Weiß entwickelt den Läufer nach g5. } 8... h6 { Der Lg5 muss sich entscheiden: schlagen oder weichen. [%cal Gh6g5] [%hint Stell dem fesselnden Läufer eine Frage.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { Du nimmst Weiß das Feld d4 und öffnest deinen Lf8. [%csl Yd4] [%hint Halte im Zentrum sofort dagegen.] }
+2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
+2... Nc6 { Der Sf3 greift e5 an, dein Springer deckt. [%cal Gc6e5] [%hint Schütze deinen Bauern mit einer Figur.] }
+3. Bc4 { Weiß schaut nach f7. }
+3... Bc5 { Dein Läufer zielt auf den schwachen Punkt f2. [%cal Gc5f2] [%hint Stell den Läufer auf die Diagonale gegen f2.] }
+( 3... Nf6 )
+4. c3 { Weiß bereitet d4 vor, um die Mitte zu besetzen. Droht: d4. [%cal Rd2d4] }
+4... Nf6 { Gegenangriff auf e4, bevor Weiß das Zentrum baut. [%cal Gf6e4] [%hint Entwickle mit Angriff auf den e-Bauern.] }
+5. d3 { Weiß hält e4 fest und will langsam manövrieren. [%cal Rd3e4] }
+5... d6 { Ruhig e5 decken, der Damenläufer wartet schon. [%cal Gc8g4] [%hint Verstärke zuerst deinen Zentrumsbauern.] }
+( 5... O-O )
+6. O-O { Weiß ist sicher. }
+6... Bg4 { Der Läufer nagelt den Sf3 an die Dame. [%cal Gg4f3] [%hint Setz den Königsspringer von Weiß fest.] }
+7. h3 { Weiß fragt den Läufer. Droht: hxg4. [%cal Rh3g4] }
+7... Bh5 { Du weichst aus, ohne die Fesselung aufzugeben. [%cal Gh5f3] [%hint Bleib auf der Diagonale zur Dame.] }
+8. Bg5 { Weiß fesselt den Sf6. }
+8... h6 { Der Lg5 muss sich entscheiden: schlagen oder weichen. [%cal Gh6g5] [%hint Stell dem fesselnden Läufer eine Frage.] }
+*

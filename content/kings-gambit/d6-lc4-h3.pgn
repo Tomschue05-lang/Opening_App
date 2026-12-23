@@ -1,4 +1,20 @@
 [Event "King's Gambit: Abgelehnt 2...Sc6 3.Sf3 d6 mit 4.Lc4"]
 [Result "*"]
 
-1. e4 { Weiß besetzt die Mitte. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz hält mit ...e5 dagegen. } 2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] } 2... Nc6 { Schwarz entwickelt und drückt auf d4. Droht: exf4. } 3. Nf3 { Weiß entwickelt. [%hint Entwickle den Königsspringer.] } 3... d6 { Schwarz verteidigt e5 und öffnet den Lc8. [%cal Rd6e5] } 4. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Richte eine Figur auf den Schwachpunkt.] } 4... Bg4 { Schwarz fesselt den Sf3, der d4 stützt. Droht: Sd4. } 5. c3 { Nimmt dem Sc6 die Felder b4 und d4. [%csl Yb4,Yd4] [%hint Nimm dem Springer die Felder.] } ( 5. Bxf7+ $2 { Das Opfer bringt nichts, Schwarz behält die Figur. } ) 5... Nf6 { Weiß stützt d4. Droht: Sxe4. } 6. d3 { Stützt e4 und Lc4, der Lc1 deckt f4. [%cal Gd3e4,Gd3c4] [%hint Schütze den Bauern auf e4.] } 6... Be7 { Schwarz bleibt solide und plant ...0-0. Droht: exf4. } 7. O-O { Dein König steht sicher, der Turm schaut auf f4. [%cal Gf1f4] [%hint Bring den König aus der Mitte.] } 7... O-O { Beide rochieren. } 8. h3 { Du fragst den Lg4 nach seinem Plan. [%cal Gh3g4] [%hint Vertreibe den Läufer am Rand.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
+2... Nc6 { Schwarz entwickelt und deckt e5. Droht: exf4. [%cal Re5f4] }
+3. Nf3 { Du verhinderst Dh4+ und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+3... d6 { Schwarz verteidigt e5 und öffnet den Lc8. [%cal Rd6e5] }
+4. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Richte eine Figur auf den Schwachpunkt.] }
+4... Bg4 { Schwarz fesselt den Sf3. Droht: Sd4. [%cal Rc6d4] }
+5. c3 { Nimmt dem Sc6 die Felder b4 und d4. [%csl Yb4,Yd4] [%hint Nimm dem Springer die Felder.] }
+( 5. Bxf7+? { Das Opfer bringt nichts, Schwarz behält die Figur. } )
+5... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
+6. d3 { Stützt e4 und Lc4, der Lc1 deckt f4. [%cal Gd3e4,Gd3c4] [%hint Schütze den Bauern auf e4.] }
+6... Be7 { Schwarz macht die Rochade frei. }
+7. O-O { Dein König steht sicher, der Turm schaut auf f4. [%cal Gf1f4] [%hint Bring den König aus der Mitte.] }
+7... O-O { Schwarz ist sicher. }
+8. h3 { Du fragst den Lg4 nach seinem Plan. [%cal Gh3g4] [%hint Vertreibe den Läufer am Rand.] }
+*

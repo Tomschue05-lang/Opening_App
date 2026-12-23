@@ -1,4 +1,28 @@
 [Event "Grünfeld: Abtausch 7.Lc4 c5 8.Se2 Sc6 9.Le3 0-0 10.0-0 Lg4"]
 [Result "*"]
 
-1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... Nf6 { Schwarz entwickelt den Springer nach f6. [%hint Entwickle den Springer mit Druck auf e4.] } 2. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. } 2... g6 { Schwarz öffnet mit g6 das Feld für den Läufer (Fianchetto). [%hint Bereite das Fianchetto vor.] } 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Bauern c4 an. [%cal Gd5c4] [%hint Greif das Zentrum sofort an.] } 4. cxd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: e4. } 4... Nxd5 { Schwarz schlägt den Bauern auf d5 und tauscht ab. [%hint Schlag zurück und behalte den Druck.] } 5. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und greift den Springer d5 an. Droht: Sxd5. } 5... Nxc3 { Schwarz schlägt den Springer auf c3 und tauscht ab. Droht: Sxd1. [%hint Tausche den starken Springer ab.] } 6. bxc3 { Weiß schlägt den Springer auf c3 und gewinnt Material. Droht: h4. } 6... Bg7 { Schwarz entwickelt den Läufer nach g7. [%cal Gg7c3] [%hint Der Läufer zielt auf das Zentrum.] } 7. Bc4 { Weiß entwickelt den Läufer nach c4. } 7... c5 { Gegenschlag im Zentrum. [%cal Gc5d4] [%hint Greif d4 mit einem Flügelbauern an.] } 8. Ne2 { Weiß entwickelt den Springer nach e2. } 8... Nc6 { Zweiter Angreifer auf d4. [%cal Gc6d4] [%hint Entwickle den Springer mit Druck auf d4.] } 9. Be3 { Weiß entwickelt den Läufer nach e3. } 9... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. [%hint Bring den König in Sicherheit.] } 10. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 10... Bg4 { Druck auf Se2 und d4. [%cal Gg4e2] [%hint Fessle den Springer.] } 11. f3 { Weiß zieht den Bauern nach f3 und greift den Läufer g4 an. Droht: fxg4. } 11... Na5 { Du vertreibst den Läufer c4. [%cal Ga5c4] [%hint Vertreib den Läufer.] } 12. Bd3 { Weiß zieht den Läufer nach d3. Droht: fxg4. } 12... Be6 { Schwarz zieht den Läufer nach e6. Droht: Sc4. [%hint Entwickle den Läufer mit Druck auf c4.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... Nf6 { Du verhinderst e4 und entwickelst. [%cal Gf6e4] [%hint Entwickle den Springer mit Druck auf e4.] }
+2. c4 { Weiß nimmt Raum und kontrolliert d5. }
+2... g6 { Du stellst den Läufer nach g7, von dort drückt er auf d4. [%cal Gf8g7] [%hint Bereite das Fianchetto vor.] }
+3. Nc3 { Weiß bereitet e4 vor. Droht: e4. [%cal Re2e4] }
+3... d5 { Du verhinderst e4 und lockst Weiß zum Tausch. [%cal Gd5c4] [%hint Greif das Zentrum sofort an.] }
+4. cxd5 { Weiß tauscht und will gleich e4 mit Tempo spielen. Droht: e4. [%cal Re2e4] }
+4... Nxd5 { Du nimmst zurück. Der Springer wird gleich getauscht. [%hint Schlag zurück und behalte den Druck.] }
+5. e4 { Weiß jagt den Springer und baut die große Mitte. Droht: exd5. [%cal Re4d5] }
+5... Nxc3 { Du tauschst. Die weiße Mitte wird jetzt dein Angriffsziel. Droht: Sxd1. [%cal Gc3d1] [%hint Tausche den starken Springer ab.] }
+6. bxc3 { Weiß nimmt zurück und stützt d4. }
+6... Bg7 { Der Läufer drückt auf d4. Bald kommt c5. [%cal Gg7c3] [%hint Der Läufer zielt auf das Zentrum.] }
+7. Bc4 { Weiß schaut nach f7. }
+7... c5 { Gegenschlag im Zentrum. [%cal Gc5d4] [%hint Greif d4 mit einem Flügelbauern an.] }
+8. Ne2 { Weiß deckt d4 und vermeidet die Fesselung Lg4. }
+8... Nc6 { Zweiter Angreifer auf d4. [%cal Gc6d4] [%hint Entwickle den Springer mit Druck auf d4.] }
+9. Be3 { Weiß deckt d4 noch einmal. }
+9... O-O { Dein König ist sicher. Der Druck auf d4 bleibt. [%cal Gg7d4] [%hint Bring den König in Sicherheit.] }
+10. O-O { Weiß ist sicher. }
+10... Bg4 { Druck auf Se2 und d4. [%cal Gg4e2] [%hint Fessle den Springer.] }
+11. f3 { Weiß jagt den Läufer. Droht: fxg4. [%cal Rf3g4] }
+11... Na5 { Du vertreibst den Läufer c4. [%cal Ga5c4] [%hint Vertreib den Läufer.] }
+12. Bd3 { Der Läufer weicht deinem Springer aus. Droht: fxg4. [%cal Rf3g4] }
+12... Be6 { Der Läufer weicht aus und schaut nach c4. [%cal Ge6c4] [%hint Entwickle den Läufer mit Druck auf c4.] }
+*

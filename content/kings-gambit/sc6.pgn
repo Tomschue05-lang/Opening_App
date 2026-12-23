@@ -1,4 +1,19 @@
 [Event "Königsgambit: 2...Sc6"]
 [Result "*"]
 
-1. e4 { Weiß besetzt die Mitte. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz hält mit ...e5 dagegen. } 2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] } 2... Nc6 { Schwarz entwickelt und drückt auf d4. Droht: exf4. } 3. Nf3 { Weiß entwickelt. [%hint Entwickle den Königsspringer.] } 3... exf4 { Schwarz entwickelt. Droht: g5. } 4. d4 { Weiß nimmt die Mitte. Droht: Lxf4. [%hint Besetze das Zentrum.] } 4... g5 { Schwarz hält f4. Droht: g4. } 5. d5 { Mit Tempo auf den Sc6. [%cal Gd5c6] [%hint Greif den Springer mit dem d-Bauern an.] } 5... g4 { Weiß jagt und Schwarz nimmt den Springer. Droht: gxf3. } 6. dxc6 { Weiß tauscht auf c6. Droht: Se5. [%hint Schlag den Springer.] } 6... gxf3 { Schwarz nimmt den Springer. Droht: Dh4+. } 7. Qxf3 { Weiß holt mit der Dame. Droht: cxb7. [%hint Nimm mit der Dame zurück.] } 7... Qh4+ { Schwarz gibt Schach und tauscht. } 8. g3 { Dann Lxf4 oder Dxf4: Weiß entwickelt schnell. [%hint Blocke das Schach mit einem Bauern.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
+2... Nc6 { Schwarz entwickelt und deckt e5. Droht: exf4. [%cal Re5f4] }
+3. Nf3 { Du verhinderst Dh4+ und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+3... exf4 { Schwarz nimmt an. Droht: g5. [%cal Rg7g5] }
+4. d4 { Du nimmst die Mitte und greifst f4 an. Droht: Lxf4. [%cal Gc1f4] [%hint Besetze das Zentrum.] }
+4... g5 { Schwarz hält f4 fest. Droht: g4. [%cal Rg5g4] }
+5. d5 { Mit Tempo auf den Sc6. [%cal Gd5c6] [%hint Greif den Springer mit dem d-Bauern an.] }
+5... g4 { Schwarz jagt den Springer. Droht: gxf3. [%cal Rg4f3] }
+6. dxc6 { Du nimmst auch eine Figur. Droht: cxb7. [%cal Gc6b7] [%hint Schlag den Springer.] }
+6... gxf3 { Schwarz nimmt die Figur. Droht: Dh4+. [%cal Rd8h4] }
+7. Qxf3 { Du nimmst zurück und entwickelst. Droht: cxb7. [%cal Gc6b7] [%hint Nimm mit der Dame zurück.] }
+7... Qh4+ { Schwarz gibt Schach, du blockst mit g3. }
+8. g3 { Dann Lxf4 oder Dxf4: Weiß entwickelt schnell. [%hint Blocke das Schach mit einem Bauern.] }
+*

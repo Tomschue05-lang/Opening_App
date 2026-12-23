@@ -1,4 +1,20 @@
 [Event "King's Gambit: 5.Sc3 Sxd5 6.Lc4 Sxc3"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du hältst im Zentrum dagegen und öffnest den Lf8. [%cal Ge5d4,Ge5f4] [%hint Antworte mit dem Königsbauern spiegelbildlich.] } 2. f4 { Weiß zieht den Bauern nach f4 und greift den Bauern e5 an. Droht: Sc3. } 2... exf4 { Du nimmst an, deine Dame hat bald h4 im Blick. [%csl Yh4] [%hint Greif beim angebotenen Bauern zu.] } 3. Nf3 { Weiß entwickelt den Springer nach f3. Droht: Sc3. } 3... d5 { Der Gegenstoß greift e4 an und befreit den Lc8. [%cal Gd5e4] [%hint Kontere sofort in der Mitte.] } 4. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: d4. } 4... Nf6 { Du entwickelst und nimmst den Bauern d5 ins Visier. [%cal Gf6d5] [%hint Bring eine Figur gegen den Vorposten-Bauern.] } 5. Nc3 { Weiß deckt d5 mit dem Springer. [%cal Rc3d5] } 5... Nxd5 { Du schlägst d5 und greifst gleich den Sc3 an. [%cal Gd5c3] [%hint Hol den Bauern zurück und greif an.] } 6. Bc4 { Weiß entwickelt den Läufer nach c4. Droht: Lxd5. } 6... Nxc3 { Du verdoppelst seine c-Bauern und vereinfachst. [%cal Gc3d1] [%hint Tausch die Springer zu seinen Ungunsten.] } 7. bxc3 { Weiß schlägt den Springer auf c3 und gewinnt Material. Droht: 0-0. } 7... Qe7+ { Das Schach stört seine Rochade, die Dame deckt f7. [%cal Ge7e1] [%hint Nutze die offene e-Linie mit Schach.] } 8. Be2 { Weiß zieht den Läufer nach e2. } 8... Nc6 { Du entwickelst den Damenspringer und schaust auf d4. [%cal Gc6d4] [%hint Bring den zweiten Springer heraus.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { Du hältst im Zentrum dagegen und öffnest den Lf8. [%cal Ge5d4,Ge5f4] [%hint Antworte mit dem Königsbauern spiegelbildlich.] }
+2. f4 { Königsgambit: Weiß opfert einen Bauern für die f-Linie. Droht: Sf3 mit schneller Entwicklung. [%cal Rg1f3] }
+2... exf4 { Du nimmst an, deine Dame hat bald h4 im Blick. [%csl Yh4] [%hint Greif beim angebotenen Bauern zu.] }
+3. Nf3 { Weiß verhindert dein Schach auf h4. Droht: d4 mit Angriff auf f4. [%cal Rd2d4] }
+3... d5 { Der Gegenstoß greift e4 an und befreit den Lc8. [%cal Gd5e4] [%hint Kontere sofort in der Mitte.] }
+4. exd5 { Weiß tauscht. Du greifst d5 mit dem Springer an. }
+4... Nf6 { Du entwickelst und nimmst den Bauern d5 ins Visier. [%cal Gf6d5] [%hint Bring eine Figur gegen den Vorposten-Bauern.] }
+5. Nc3 { Weiß deckt d5 mit dem Springer. [%cal Rc3d5] }
+5... Nxd5 { Du schlägst d5 und greifst gleich den Sc3 an. [%cal Gd5c3] [%hint Hol den Bauern zurück und greif an.] }
+6. Bc4 { Weiß greift den Sd5 an. Droht: Lxd5. [%cal Rc4d5] }
+6... Nxc3 { Du verdoppelst seine c-Bauern und vereinfachst. [%cal Gc3d1] [%hint Tausch die Springer zu seinen Ungunsten.] }
+7. bxc3 { Weiß nimmt zurück. Droht: 0-0 mit offener e- und f-Linie. }
+7... Qe7+ { Das Schach stört seine Rochade, die Dame deckt f7. [%cal Ge7e1] [%hint Nutze die offene e-Linie mit Schach.] }
+8. Be2 { Weiß blockt. Der Läufer steht nun passiv. }
+8... Nc6 { Du entwickelst den Damenspringer und schaust auf d4. [%cal Gc6d4] [%hint Bring den zweiten Springer heraus.] }
+*

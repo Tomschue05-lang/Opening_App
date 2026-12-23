@@ -1,4 +1,23 @@
 [Event "French Defense: 5...Ld7 6.Le2: Euwe-Variante"]
 [Result "*"]
 
-1. e4 { Du besetzt das Zentrum und befreist den Lf1. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] } 1... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. } 2. d4 { Jetzt stehen zwei Bauern vorn, der Lc1 wird frei. [%cal Gd4e5] [%hint Hol dir das volle Zentrum.] } 2... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Bauern e4 an. Droht: dxe4. } 3. e5 { Du gewinnst Raum und nimmst dem Sg8 das Feld f6. [%csl Yf6] [%hint Schieb den angegriffenen Bauern vor.] } 3... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. Droht: cxd4. } 4. c3 { Stützt d4, bevor Schwarz dort Druck macht. [%cal Gc3d4] [%hint Gib dem Zentrum einen Anker.] } 4... Nc6 { Schwarz entwickelt den Springer nach c6. } 5. Nf3 { Der Springer deckt d4 und e5. [%cal Gf3d4,Gf3e5] [%hint Entwickle den Königsspringer als Wächter.] } 5... Bd7 { Der Läufer stützt den Sc6 und plant ...Db6. [%cal Rd7c6] } 6. Be2 { Bescheiden und sicher: Auf b5 ginge e5 verloren. [%csl Ye5] [%hint Entwickle den Läufer, ohne etwas herzugeben.] } ( 6. Bb5 $2 { ...Sxe5 nimmt den Bauern, danach schlägt der Ld7 deinen Läufer. } ) ( 6. Bd3 ) 6... Qb6 { Schwarz stellt die Dame nach b6. } 7. O-O { Dein König ist sicher, der Turm kommt ins Spiel. [%hint Bring zuerst den König in Sicherheit.] } 7... cxd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. Droht: Sge7. } 8. cxd4 { Du hältst die Kette auf d4 und e5 zusammen. [%cal Gd4e5] [%hint Schlag mit dem Bauern zurück.] } 8... Nge7 { Schwarz entwickelt den Springer nach e7. Droht: Sf5. } 9. Na3 { Über c2 wird der Springer d4 stützen. [%cal Ga3c2] [%hint Such dem Damenspringer einen Umweg.] } *
+1. e4 { Du besetzt das Zentrum und befreist den Lf1. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] }
+1... e6 { Französisch: Schwarz bereitet d5 vor, sperrt aber den Lc8 ein. }
+2. d4 { Jetzt stehen zwei Bauern vorn, der Lc1 wird frei. [%cal Gd4e5] [%hint Hol dir das volle Zentrum.] }
+2... d5 { Schwarz greift e4 an. Droht: dxe4. [%cal Rd5e4] }
+3. e5 { Du gewinnst Raum und nimmst dem Sg8 das Feld f6. [%csl Yf6] [%hint Schieb den angegriffenen Bauern vor.] }
+3... c5 { Schwarz greift sofort die Basis d4 an. [%cal Rc5d4] }
+4. c3 { Stützt d4, bevor Schwarz dort Druck macht. [%cal Gc3d4] [%hint Gib dem Zentrum einen Anker.] }
+4... Nc6 { Zweiter Angreifer auf d4. }
+5. Nf3 { Der Springer deckt d4 und e5. [%cal Gf3d4,Gf3e5] [%hint Entwickle den Königsspringer als Wächter.] }
+5... Bd7 { Der Läufer stützt den Sc6 und plant ...Db6. [%cal Rd7c6] }
+6. Be2 { Bescheiden und sicher: Auf b5 ginge e5 verloren. [%csl Ye5] [%hint Entwickle den Läufer, ohne etwas herzugeben.] }
+( 6. Bb5? { ...Sxe5 nimmt den Bauern, danach schlägt der Ld7 deinen Läufer. } )
+( 6. Bd3 )
+6... Qb6 { Dritter Angreifer auf d4, dazu hat die Dame b2 im Blick. }
+7. O-O { Dein König ist sicher, der Turm kommt ins Spiel. [%hint Bring zuerst den König in Sicherheit.] }
+7... cxd4 { Schwarz öffnet die c-Linie. }
+8. cxd4 { Du hältst die Kette auf d4 und e5 zusammen. [%cal Gd4e5] [%hint Schlag mit dem Bauern zurück.] }
+8... Nge7 { Der Springer will nach f5. Droht: Sf5 gegen d4. [%cal Re7f5] }
+9. Na3 { Über c2 wird der Springer d4 stützen. [%cal Ga3c2] [%hint Such dem Damenspringer einen Umweg.] }
+*

@@ -1,4 +1,19 @@
 [Event "Italienisch: 3...Le7 (Ungarisch)"]
 [Result "*"]
 
-1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] } 2... Nc6 { Schwarz entwickelt den Springer nach c6. } 3. Bc4 { Die Italienische Partie: Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum schwächsten Punkt f7.] } 3... Be7 { Schwarz entwickelt den Läufer nach e7. } 4. d4 { Gegen passive Züge: sofort ins Zentrum. [%cal Gd4e5] [%hint Ins Zentrum.] } 4... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. } 5. d5 { Raum mit Tempo. [%cal Gd5c6] [%hint Greif den Springer an.] } 5... Nb8 { Schwarz zieht den Springer nach b8. } 6. Bd3 { Macht Platz für c4. [%hint Zieh den Läufer zurück, mach Platz für c4.] } 6... Nf6 { Schwarz entwickelt den Springer nach f6. } 7. c4 { Großer Raumvorteil. [%hint Gewinne Raum mit dem c-Bauern.] } 7... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 8. Nc3 { Der Springer stützt e4 und d5. [%cal Gc3e4,Gc3d5] [%hint Entwickle den Damenspringer.] } *
+1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. }
+3. Bc4 { Die Italienische Partie: Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum schwächsten Punkt f7.] }
+3... Be7 { Die Ungarische Verteidigung: Schwarz verhindert Sg5, steht aber passiv. }
+4. d4 { Gegen passive Züge: sofort ins Zentrum. [%cal Gd4e5] [%hint Ins Zentrum.] }
+4... d6 { Schwarz stützt e5. }
+5. d5 { Raum mit Tempo. [%cal Gd5c6] [%hint Greif den Springer an.] }
+5... Nb8 { Der Springer geht zurück, du hast Zeit und Raum gewonnen. }
+6. Bd3 { Macht Platz für c4. [%hint Zieh den Läufer zurück, mach Platz für c4.] }
+6... Nf6 { Schwarz greift e4 an. }
+7. c4 { Großer Raumvorteil. [%hint Gewinne Raum mit dem c-Bauern.] }
+7... O-O { Schwarz ist sicher. Dein Raumvorteil bleibt. }
+8. Nc3 { Der Springer stützt e4 und d5. [%cal Gc3e4,Gc3d5] [%hint Entwickle den Damenspringer.] }
+*

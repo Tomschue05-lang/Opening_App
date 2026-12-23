@@ -1,4 +1,21 @@
 [Event "Königsgambit: 3...Le7"]
 [Result "*"]
 
-1. e4 { Weiß besetzt die Mitte. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz hält mit ...e5 dagegen. } 2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] } 2... exf4 { Das Königsgambit: Weiß bietet f4 an, um die Mitte zu bekommen. Droht: Dh4+. } 3. Nf3 { Verhindert ...Dh4+ und entwickelt. [%cal Gf3h4] [%hint Entwickle den Springer, der h4 deckt.] } 3... Be7 { Schwarz will ...Lh4+ spielen. [%cal Re7h4] } 4. Bc4 { Druck auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer gegen f7.] } 4... Nf6 { Schwarz hält f4 und entwickelt. Droht: Sxe4. } 5. e5 { Vertreib den Springer. [%hint Greif den Springer an.] } 5... Ng4 { Weiß schiebt, Schwarz jagt nach g4. Droht: Lh4+. } 6. O-O { Weiß rochiert. Droht: h3. [%hint Rochiere.] } 6... Nc6 { Schwarz entwickelt. Droht: Sgxe5. } 7. d4 { Weiß nimmt die Mitte. Droht: h3. [%hint Besetze das Zentrum.] } 7... d5 { Schwarz kontert. Droht: dxc4. } 8. exd6 { Weiß nimmt en passant. Droht: dxe7. [%hint Schlag im Vorbeigehen.] } 8... Bxd6 { Schwarz nimmt zurück. Droht: 0-0. } 9. Nc3 { Dann Lxf4: Material ausgeglichen, gute Figuren. [%hint Entwickle den Damenspringer.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
+2... exf4 { Schwarz nimmt an und verhindert fxe5. Droht: Dh4+. [%cal Rd8h4] }
+3. Nf3 { Verhindert ...Dh4+ und entwickelt. [%cal Gf3h4] [%hint Entwickle den Springer, der h4 deckt.] }
+3... Be7 { Schwarz will ...Lh4+ spielen. [%cal Re7h4] }
+4. Bc4 { Druck auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer gegen f7.] }
+4... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
+5. e5 { Vertreib den Springer. [%hint Greif den Springer an.] }
+5... Ng4 { Der Springer weicht aus und schaut nach e3 und f2. Droht: d6. [%cal Rd7d6] }
+6. O-O { Dein König ist sicher. Droht: h3 gegen den Springer. [%cal Gh2h3] [%hint Rochiere.] }
+6... Nc6 { Schwarz greift e5 zweimal an. Droht: Sgxe5. [%cal Rg4e5] }
+7. d4 { Du stützt e5 und greifst f4 an. Droht: Lxf4. [%cal Gc1f4] [%hint Besetze das Zentrum.] }
+7... d5 { Schwarz greift deinen Läufer an. Droht: dxc4. [%cal Rd5c4] }
+8. exd6 { Du nimmst im Vorbeigehen und öffnest die Stellung. Droht: dxe7. [%cal Gd6e7] [%hint Schlag im Vorbeigehen.] }
+8... Bxd6 { Schwarz nimmt zurück und hält f4. }
+9. Nc3 { Dann Lxf4: Material ausgeglichen, gute Figuren. [%hint Entwickle den Damenspringer.] }
+*

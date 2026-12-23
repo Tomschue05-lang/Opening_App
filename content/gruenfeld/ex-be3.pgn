@@ -1,4 +1,28 @@
 [Event "Grünfeld: Abtausch 7.Sf3 c5 8.Le3"]
 [Result "*"]
 
-1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... Nf6 { Schwarz entwickelt den Springer nach f6. [%hint Entwickle den Springer mit Druck auf e4.] } 2. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. } 2... g6 { Schwarz öffnet mit g6 das Feld für den Läufer (Fianchetto). [%hint Bereite das Fianchetto vor.] } 3. Nc3 { Weiß entwickelt den Springer nach c3. } 3... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Bauern c4 an. [%cal Gd5c4] [%hint Greif das Zentrum sofort an.] } 4. cxd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: e4. } 4... Nxd5 { Schwarz schlägt den Bauern auf d5 und tauscht ab. [%hint Schlag zurück und behalte den Druck.] } 5. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und greift den Springer d5 an. Droht: Sxd5. } 5... Nxc3 { Schwarz schlägt den Springer auf c3 und tauscht ab. Droht: Sxd1. [%hint Tausche den starken Springer ab.] } 6. bxc3 { Weiß schlägt den Springer auf c3 und gewinnt Material. Droht: h4. } 6... Bg7 { Schwarz entwickelt den Läufer nach g7. [%cal Gg7c3] [%hint Der Läufer zielt auf das Zentrum.] } 7. Nf3 { Weiß entwickelt den Springer nach f3. } 7... c5 { Druck auf d4. [%cal Gc5d4] [%hint Greif d4 mit einem Flügelbauern an.] } 8. Be3 { Weiß entwickelt den Läufer nach e3. } 8... Qa5 { Doppelter Druck auf c3 und e4. [%cal Gd8a5] [%hint Die Dame übt Druck auf c3 und e4 aus.] } 9. Qd2 { Weiß stellt die Dame nach d2. } 9... Bg4 { Fessle den Springer, damit d4 unter Druck bleibt. [%cal Gg4f3] [%hint Fessle den Springer.] } 10. Rb1 { Weiß stellt den Turm nach b1 und greift den Bauern b7 an. Droht: Txb7. } 10... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: a6. [%hint Bring den König in Sicherheit.] } 11. Rxb7 { Weiß schlägt den Bauern auf b7 und gewinnt Material. Droht: Le2. } 11... Bxf3 { Schwarz schlägt den Springer auf f3 und tauscht ab. Droht: cxd4. [%hint Zerstör die Königsstellung durch Tausch.] } 12. gxf3 { Weiß schlägt den Läufer auf f3 und gewinnt Material. } 12... Nc6 { Jetzt fällt d4 bald. [%cal Gc6d4] [%hint Entwickle den Springer mit Druck auf d4.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... Nf6 { Du verhinderst e4 und entwickelst. [%cal Gf6e4] [%hint Entwickle den Springer mit Druck auf e4.] }
+2. c4 { Weiß nimmt Raum und kontrolliert d5. }
+2... g6 { Du stellst den Läufer nach g7, von dort drückt er auf d4. [%cal Gf8g7] [%hint Bereite das Fianchetto vor.] }
+3. Nc3 { Weiß bereitet e4 vor. Droht: e4. [%cal Re2e4] }
+3... d5 { Du verhinderst e4 und lockst Weiß zum Tausch. [%cal Gd5c4] [%hint Greif das Zentrum sofort an.] }
+4. cxd5 { Weiß tauscht und will gleich e4 mit Tempo spielen. Droht: e4. [%cal Re2e4] }
+4... Nxd5 { Du nimmst zurück. Der Springer wird gleich getauscht. [%hint Schlag zurück und behalte den Druck.] }
+5. e4 { Weiß jagt den Springer und baut die große Mitte. Droht: exd5. [%cal Re4d5] }
+5... Nxc3 { Du tauschst. Die weiße Mitte wird jetzt dein Angriffsziel. Droht: Sxd1. [%cal Gc3d1] [%hint Tausche den starken Springer ab.] }
+6. bxc3 { Weiß nimmt zurück und stützt d4. }
+6... Bg7 { Der Läufer drückt auf d4. Bald kommt c5. [%cal Gg7c3] [%hint Der Läufer zielt auf das Zentrum.] }
+7. Nf3 { Weiß entwickelt und deckt d4. }
+7... c5 { Druck auf d4. [%cal Gc5d4] [%hint Greif d4 mit einem Flügelbauern an.] }
+8. Be3 { Weiß deckt d4 noch einmal. }
+8... Qa5 { Doppelter Druck auf c3 und e4. [%cal Gd8a5] [%hint Die Dame übt Druck auf c3 und e4 aus.] }
+9. Qd2 { Weiß deckt c3 gegen deine Dame. }
+9... Bg4 { Fessle den Springer, damit d4 unter Druck bleibt. [%cal Gg4f3] [%hint Fessle den Springer.] }
+10. Rb1 { Weiß greift b7 an. Droht: Txb7. [%cal Rb1b7] }
+10... O-O { Dein König ist sicher. Der Bauer b7 darf fallen, wenn du dafür Aktivität bekommst. [%hint Bring den König in Sicherheit.] }
+11. Rxb7 { Weiß nimmt den Bauern. Droht: Tb5 gegen deine Dame. [%cal Rb7b5] }
+11... Bxf3 { Du zerstörst den Königsflügel von Weiß. Droht: Lxe4. [%cal Gf3e4] [%hint Zerstör die Königsstellung durch Tausch.] }
+12. gxf3 { Weiß nimmt zurück und hat zerrissene Bauern. Droht: Tb5. [%cal Rb7b5] }
+12... Nc6 { Jetzt fällt d4 bald. [%cal Gc6d4] [%hint Entwickle den Springer mit Druck auf d4.] }
+*

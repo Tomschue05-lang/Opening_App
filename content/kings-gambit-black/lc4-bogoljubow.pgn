@@ -1,4 +1,20 @@
 [Event "King's Gambit: 3.Lc4 Sf6 4.Sc3 c6"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du hältst im Zentrum dagegen und öffnest den Lf8. [%cal Ge5d4,Ge5f4] [%hint Antworte mit dem Königsbauern spiegelbildlich.] } 2. f4 { Weiß zieht den Bauern nach f4 und greift den Bauern e5 an. Droht: Sc3. } 2... exf4 { Du nimmst an, deine Dame hat bald h4 im Blick. [%csl Yh4] [%hint Greif beim angebotenen Bauern zu.] } 3. Bc4 { Der Läufer zielt auf f7, deine empfindlichste Stelle. [%cal Rc4f7] } 3... Nf6 { Statt am Bauern zu kleben, greifst du e4 an. [%cal Gf6e4] [%hint Entwickle mit Druck auf den Königsbauern.] } 4. Nc3 { Weiß entwickelt den Springer nach c3. Droht: Lb3. } 4... c6 { Du bereitest ...d5 vor und nimmst b5 weg. [%cal Gc6d5,Gc6b5] [%hint Bereite den Vorstoß in der Mitte vor.] } 5. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. Droht: e5. } 5... d5 { Der Stoß trifft Läufer und e-Bauern zugleich. [%cal Gd5c4,Gd5e4] [%hint Jetzt ist der große Zentrumszug dran.] } 6. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: dxc6. } 6... cxd5 { Du schlägst zurück und vertreibst dabei den Lc4. [%cal Gd5c4] [%hint Nimm zurück mit dem richtigen Bauern.] } 7. Bb5+ { Weiß zieht den Läufer nach b5 und gibt Schach. } 7... Nc6 { Du wehrst das Schach ab und greifst d4 an. [%cal Gc6d4] [%hint Blocke mit einer Figur, die angreift.] } 8. Bxf4 { Weiß schlägt den Bauern auf f4 und gewinnt Material. } 8... Bd6 { Du forderst seinen aktiven Läufer zum Tausch. [%cal Gd6f4] [%hint Stell ihm einen gleichwertigen Läufer entgegen.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { Du hältst im Zentrum dagegen und öffnest den Lf8. [%cal Ge5d4,Ge5f4] [%hint Antworte mit dem Königsbauern spiegelbildlich.] }
+2. f4 { Königsgambit: Weiß opfert einen Bauern für die f-Linie. Droht: Sf3 mit schneller Entwicklung. [%cal Rg1f3] }
+2... exf4 { Du nimmst an, deine Dame hat bald h4 im Blick. [%csl Yh4] [%hint Greif beim angebotenen Bauern zu.] }
+3. Bc4 { Der Läufer zielt auf f7, deine empfindlichste Stelle. [%cal Rc4f7] }
+3... Nf6 { Statt am Bauern zu kleben, greifst du e4 an. [%cal Gf6e4] [%hint Entwickle mit Druck auf den Königsbauern.] }
+4. Nc3 { Weiß deckt e4 und kontrolliert d5. }
+4... c6 { Du bereitest ...d5 vor und nimmst b5 weg. [%cal Gc6d5,Gc6b5] [%hint Bereite den Vorstoß in der Mitte vor.] }
+5. d4 { Weiß nimmt die Mitte und greift f4 an. }
+5... d5 { Der Stoß trifft Läufer und e-Bauern zugleich. [%cal Gd5c4,Gd5e4] [%hint Jetzt ist der große Zentrumszug dran.] }
+6. exd5 { Weiß tauscht. Du nimmst mit dem c-Bauern und hältst die Mitte. }
+6... cxd5 { Du schlägst zurück und vertreibst dabei den Lc4. [%cal Gd5c4] [%hint Nimm zurück mit dem richtigen Bauern.] }
+7. Bb5+ { Weiß gibt Schach und stört deine Rochade. }
+7... Nc6 { Du wehrst das Schach ab und greifst d4 an. [%cal Gc6d4] [%hint Blocke mit einer Figur, die angreift.] }
+8. Bxf4 { Weiß holt den Bauern zurück. Mit Ld6 bietest du den Tausch an. }
+8... Bd6 { Du forderst seinen aktiven Läufer zum Tausch. [%cal Gd6f4] [%hint Stell ihm einen gleichwertigen Läufer entgegen.] }
+*

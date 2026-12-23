@@ -1,4 +1,19 @@
 [Event "Königsgambit abgelehnt: Falkbeer 3...exf4"]
 [Result "*"]
 
-1. e4 { Weiß besetzt die Mitte. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz hält mit ...e5 dagegen. } 2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] } 2... d5 { Das Falkbeer-Gegengambit. } 3. exd5 { Weiß tauscht. Droht: Sf3. [%hint Nimm auf d5.] } 3... exf4 { Schwarz hält den Bauern auf f4. Droht: Dh4+. } 4. Nf3 { Weiß entwickelt. Droht: d4. [%hint Entwickle den Königsspringer.] } 4... Nf6 { Schwarz entwickelt. Droht: Sxd5. } 5. c4 { Hält den Bauern d5. [%cal Gc4d5] [%hint Stütze d5 mit dem c-Bauern.] } 5... c6 { Weiß greift die d5-Stütze an. Droht: Ld6. } 6. d4 { Weiß nimmt die Mitte. [%hint Besetze das Zentrum.] } 6... Bb4+ { Schwarz gibt Schach und stört die Entwicklung. } 7. Nc3 { Weiß blockt. Droht: De2+. [%hint Blocke das Schach mit dem Springer.] } 7... cxd5 { Weiß tauscht auf d5. Droht: 0-0. } 8. Bxf4 { Bauer zurück, freies Spiel. [%hint Hol dir den Bauern f4 zurück.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
+2... d5 { Das Falkbeer-Gegengambit. }
+3. exd5 { Du nimmst, sonst öffnet sich die Diagonale zu deinem König. [%cal Gd2d3] [%hint Nimm auf d5.] }
+3... exf4 { Schwarz nimmt. Droht: Dh4+. [%cal Rd8h4] }
+4. Nf3 { Du verhinderst das Schach auf h4. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+4... Nf6 { Schwarz greift d5 an, statt sofort zu nehmen. }
+5. c4 { Hält den Bauern d5. [%cal Gc4d5] [%hint Stütze d5 mit dem c-Bauern.] }
+5... c6 { Schwarz opfert einen Bauern für Entwicklung. }
+6. d4 { Du nimmst die Mitte und greifst f4 an. Droht: Lxf4. [%cal Gc1f4] [%hint Besetze das Zentrum.] }
+6... Bb4+ { Schwarz gibt Schach und stört deine Entwicklung. }
+7. Nc3 { Du blockst und entwickelst. [%cal Gc1f4] [%hint Blocke das Schach mit dem Springer.] }
+7... cxd5 { Schwarz nimmt den Bauern zurück. Dafür bekommst du f4. }
+8. Bxf4 { Bauer zurück, freies Spiel. [%hint Hol dir den Bauern f4 zurück.] }
+*

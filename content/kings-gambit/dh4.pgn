@@ -1,4 +1,19 @@
 [Event "Königsgambit: 2...Dh4+"]
 [Result "*"]
 
-1. e4 { Weiß besetzt die Mitte. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz hält mit ...e5 dagegen. } 2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] } 2... Qh4+ { Ein Schach, das nur Zeit kostet. } 3. g3 { Schwarz gibt Schach; Weiß blockt mit dem g-Bauern. Droht: gxh4. [%hint Blocke das Schach mit einem Bauern.] } 3... Qe7 { Die Dame zieht sich zurück und hält f4. Droht: d5. } 4. Nc3 { Entwickeln, die Dame steht schlecht. [%hint Entwickle den Damenspringer.] } 4... exf4 { Schwarz nimmt g3. Droht: fxg3. } 5. d4 { Weiß öffnet den Damenläufer. Droht: Lxf4. [%hint Besetze das Zentrum.] } 5... fxg3 { Weiß nimmt auf g3 zurück. Droht: Dh4. } 6. Bf4 { Entwickeln mit Tempo auf c7. [%cal Gf4c7] [%hint Entwickle den Läufer mit Angriff auf c7.] } 6... Nf6 { Weiß stellt den Läufer auf f4 und jagt die Dame. Droht: Sxe4. } 7. Bxg3 { Material ausgeglichen, du hast mehr Raum. [%hint Nimm den Bauern auf g3.] } 7... d6 { Weiß nimmt zurück, Schwarz stützt. Droht: Sxe4. } 8. Nf3 { Weiß entwickelt. Droht: Dd3. [%hint Entwickle den Königsspringer.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
+2... Qh4+ { Ein Schach, das nur Zeit kostet. }
+3. g3 { Du blockst und jagst die Dame. Droht: gxh4. [%cal Gg3h4] [%hint Blocke das Schach mit einem Bauern.] }
+3... Qe7 { Die Dame geht zurück und schaut auf e4. }
+4. Nc3 { Entwickeln, die Dame steht schlecht. [%hint Entwickle den Damenspringer.] }
+4... exf4 { Schwarz nimmt den Bauern. Droht: Dh4. [%cal Re7h4] }
+5. d4 { Du nimmst die Mitte und greifst f4 an. Droht: Lxf4. [%cal Gc1f4] [%hint Besetze das Zentrum.] }
+5... fxg3 { Schwarz nimmt weiter. Du hast dafür viel Entwicklung. Droht: Dh4. [%cal Re7h4] }
+6. Bf4 { Entwickeln mit Tempo auf c7. [%cal Gf4c7] [%hint Entwickle den Läufer mit Angriff auf c7.] }
+6... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
+7. Bxg3 { Material ausgeglichen, du hast mehr Raum. [%hint Nimm den Bauern auf g3.] }
+7... d6 { Schwarz stoppt e5. }
+8. Nf3 { Du entwickelst. Für den Bauern hast du Mitte und offene Linien. [%cal Ge4e5] [%hint Entwickle den Königsspringer.] }
+*
