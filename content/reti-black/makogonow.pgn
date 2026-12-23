@@ -1,4 +1,22 @@
 [Event "Réti Opening and King's Indian Attack: Abtausch mit 6...h6 und 8...Sxd5"]
 [Result "*"]
 
-1. Nf3 { Weiß entwickelt den Springer nach f3. } 1... d5 { Du besetzt das Zentrum und kontrollierst e4 und c4. [%cal Gd5e4,Gd5c4] [%hint Setz sofort einen Bauern ins Zentrum.] } 2. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 2... Nf6 { Der Springer stützt d5 und wacht über e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer zur Mitte.] } 3. c4 { Weiß rüttelt an deinem d5 und will Raum. [%cal Rc4d5] } 3... e6 { Du stützt d5, falls Weiß auf d5 tauscht. [%cal Ge6d5] [%hint Verstärke dein Zentrum gegen den c-Bauern.] } ( 3... c6 ) 4. Nc3 { Weiß entwickelt den Springer nach c3. } 4... Be7 { Der Läufer steht bereit, falls Lg5 deinen Sf6 fesselt. [%cal Ge7f6] [%hint Entwickle den Königsläufer bescheiden.] } ( 4... Bb4 ) 5. Bg5 { Weiß entwickelt den Läufer nach g5. } 5... O-O { Dein König ist in Sicherheit, ohne Zeit zu verschwenden. [%hint Bring den König aus der Mitte.] } 6. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. } 6... h6 { Du zwingst den Lg5, Farbe zu bekennen. [%cal Gh6g5] [%hint Kläre die Lage des störenden Läufers.] } 7. Bh4 { Weiß zieht den Läufer nach h4. } 7... b6 { Platz für den Lc8 auf der langen Diagonale. [%cal Gc8b7] [%hint Bereite das Fianchetto deines Damenläufers vor.] } 8. cxd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: dxe6. } 8... Nxd5 { Du holst den Bauern zurück und greifst den Lh4 an. [%cal Ge7h4] [%hint Schlag zurück und öffne deinen Läufer.] } *
+1. Nf3 { Weiß entwickelt und lässt seinen Plan offen. }
+1... d5 { Du besetzt das Zentrum und kontrollierst e4 und c4. [%cal Gd5e4,Gd5c4] [%hint Setz sofort einen Bauern ins Zentrum.] }
+2. d4 { Weiß lenkt ins Damenbauernspiel. }
+2... Nf6 { Der Springer stützt d5 und wacht über e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer zur Mitte.] }
+3. c4 { Weiß rüttelt an deinem d5 und will Raum. [%cal Rc4d5] }
+3... e6 { Du stützt d5, falls Weiß auf d5 tauscht. [%cal Ge6d5] [%hint Verstärke dein Zentrum gegen den c-Bauern.] }
+( 3... c6 )
+4. Nc3 { Weiß greift d5 an. }
+4... Be7 { Der Läufer steht bereit, falls Lg5 deinen Sf6 fesselt. [%cal Ge7f6] [%hint Entwickle den Königsläufer bescheiden.] }
+( 4... Bb4 )
+5. Bg5 { Weiß fesselt den Sf6. }
+5... O-O { Dein König ist in Sicherheit, ohne Zeit zu verschwenden. [%hint Bring den König aus der Mitte.] }
+6. e3 { Weiß öffnet dem Lf1 den Weg. }
+6... h6 { Du zwingst den Lg5, Farbe zu bekennen. [%cal Gh6g5] [%hint Kläre die Lage des störenden Läufers.] }
+7. Bh4 { Weiß hält die Fesselung. }
+7... b6 { Platz für den Lc8 auf der langen Diagonale. [%cal Gc8b7] [%hint Bereite das Fianchetto deines Damenläufers vor.] }
+8. cxd5 { Weiß tauscht, um deine Bauern festzulegen. Droht: dxe6. [%cal Rd5e6] }
+8... Nxd5 { Du holst den Bauern zurück und greifst den Lh4 an. [%cal Ge7h4] [%hint Schlag zurück und öffne deinen Läufer.] }
+*

@@ -1,4 +1,27 @@
 [Event "Scotch Game: 5.Sc3 Lb4 und ...d5"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du hältst das Zentrum und öffnest dem Königsläufer die Bahn. [%csl Yd4] [%hint Antworte mit dem eigenen Königsbauern.] } 2. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. } 2... Nc6 { Der Sf3 greift e5 an, dein Springer deckt. [%cal Gc6e5] [%hint Verteidige den Bauern und entwickle dich.] } 3. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. Droht: dxe5. } 3... exd4 { Du räumst das Zentrum ab und zwingst Weiß zum Zurückschlagen. [%hint Warte nicht: Tausche im Zentrum.] } 4. Nxd4 { Weiß holt den Bauern zurück und greift c6 an. [%cal Rd4c6] } 4... Nf6 { Der Sf6 greift e4 an, Weiß muss reagieren. [%cal Gf6e4] [%hint Entwickle mit Druck auf den e-Bauern.] } ( 4... Nxd4 ) ( 4... Qf6 ) 5. Nc3 { Weiß deckt e4 und entwickelt den zweiten Springer. [%cal Rc3e4] } 5... Bb4 { Du fesselst den Sc3 und drohst auf e4. [%cal Gb4c3] [%hint Nagle den Verteidiger von e4 fest.] } 6. Nxc6 { Weiß schlägt den Springer auf c6 und tauscht ab. Droht: Sxb4. } 6... bxc6 { Du nimmst zum Zentrum hin und bekommst die b-Linie. [%cal Ga8b8] [%hint Schlag mit dem Randbauern zur Mitte.] } 7. Bd3 { Weiß entwickelt den Läufer nach d3. Droht: e5. } 7... d5 { Du greifst e4 an und befreist den Lc8. [%cal Gd5e4] [%hint Stoß im Zentrum vor.] } ( 7... O-O ) 8. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: De2+. } 8... cxd5 { So behältst du einen Bauern mitten im Zentrum. [%cal Gc8g4] [%hint Schlag mit dem Bauern zurück, nicht mit dem Springer.] } 9. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: Te1+. } 9... O-O { Dein König geht aus der Mitte, der Turm spielt mit. [%cal Gf8e8] [%hint Sichere den König, bevor es offen wird.] } 10. Bg5 { Weiß entwickelt den Läufer nach g5. Droht: Lxf6. } 10... c6 { Weil Lg5 den Sf6 fesselt, stützt jetzt der c-Bauer d5. [%cal Gc6d5] [%hint Stütze deinen Zentrumsbauern.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { Du hältst das Zentrum und öffnest dem Königsläufer die Bahn. [%csl Yd4] [%hint Antworte mit dem eigenen Königsbauern.] }
+2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
+2... Nc6 { Der Sf3 greift e5 an, dein Springer deckt. [%cal Gc6e5] [%hint Verteidige den Bauern und entwickle dich.] }
+3. d4 { Schottisch: Weiß öffnet sofort die Mitte. Droht: d5. [%cal Rd4d5] }
+3... exd4 { Du räumst das Zentrum ab und zwingst Weiß zum Zurückschlagen. [%hint Warte nicht: Tausche im Zentrum.] }
+4. Nxd4 { Weiß holt den Bauern zurück und greift c6 an. [%cal Rd4c6] }
+4... Nf6 { Der Sf6 greift e4 an, Weiß muss reagieren. [%cal Gf6e4] [%hint Entwickle mit Druck auf den e-Bauern.] }
+( 4... Nxd4 )
+( 4... Qf6 )
+5. Nc3 { Weiß deckt e4 und entwickelt den zweiten Springer. [%cal Rc3e4] }
+5... Bb4 { Du fesselst den Sc3 und drohst auf e4. [%cal Gb4c3] [%hint Nagle den Verteidiger von e4 fest.] }
+6. Nxc6 { Weiß tauscht, damit e4 Zeit gewinnt. Droht: Sxd8. [%cal Rc6d8] }
+6... bxc6 { Du nimmst zum Zentrum hin und bekommst die b-Linie. [%cal Ga8b8] [%hint Schlag mit dem Randbauern zur Mitte.] }
+7. Bd3 { Weiß deckt e4. }
+7... d5 { Du greifst e4 an und befreist den Lc8. [%cal Gd5e4] [%hint Stoß im Zentrum vor.] }
+( 7... O-O )
+8. exd5 { Weiß tauscht. Droht: De2+. [%cal Rd1e2] }
+8... cxd5 { So behältst du einen Bauern mitten im Zentrum. [%cal Gc8g4] [%hint Schlag mit dem Bauern zurück, nicht mit dem Springer.] }
+9. O-O { Weiß ist sicher. Droht: Te1+. Darum rochierst du sofort. [%cal Rf1e1] }
+9... O-O { Dein König geht aus der Mitte, der Turm spielt mit. [%cal Gf8e8] [%hint Sichere den König, bevor es offen wird.] }
+10. Bg5 { Weiß fesselt den Sf6 und greift damit d5 an. Droht: Sxd5. [%cal Rc3d5] }
+10... c6 { Weil Lg5 den Sf6 fesselt, stützt jetzt der c-Bauer d5. [%cal Gc6d5] [%hint Stütze deinen Zentrumsbauern.] }
+*

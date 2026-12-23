@@ -1,4 +1,25 @@
 [Event "Skandinavisch mit Weiß: 3...Dd6 5...c6"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. [%hint Der Königsbauer zwei Felder.] } 1... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Bauern e4 an. Droht: dxe4. } 2. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: Sc3. [%hint Schlag auf d5.] } 2... Qxd5 { Schwarz schlägt den Bauern auf d5 und gewinnt Material. } 3. Nc3 { Tempo auf die Dame. [%cal Gc3d5] [%hint Entwickle mit Angriff auf die Dame.] } 3... Qd6 { Schwarz stellt die Dame nach d6. } 4. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. [%hint Besetze das Zentrum.] } 4... Nf6 { Schwarz entwickelt den Springer nach f6. } 5. Nf3 { Weiß entwickelt den Springer nach f3. [%hint Entwickle den Königsspringer.] } 5... c6 { Schwarz zieht den Bauern nach c6 und kontrolliert d5. } 6. Ne5 { Springer ins Zentrum. [%csl Ge5] [%hint Springer nach vorn ins Zentrum.] } 6... Nbd7 { Schwarz entwickelt den Springer nach d7. Droht: Sxe5. } 7. Nc4 { Mit Tempo auf die Dame. [%cal Gc4d6] [%hint Greif die Dame mit dem Springer an.] } 7... Qc7 { Schwarz stellt die Dame nach c7. Droht: b5. } 8. Qf3 { Für die lange Rochade. [%cal Ge1c1] [%hint Bring die Dame nach f3.] } 8... Nb6 { Schwarz zieht den Springer nach b6. } 9. Bf4 { Mit Tempo auf die Dame. [%cal Gf4c7] [%hint Entwickle mit Angriff auf die Dame.] } 9... Qd7 { Schwarz stellt die Dame nach d7 und greift den Bauern d4 an. } 10. Nxb6 { Weiß schlägt den Springer auf b6 und tauscht ab. Droht: Sxa8. [%hint Tausch die Springer auf b6.] } 10... axb6 { Schwarz schlägt den Springer auf b6 und gewinnt Material. Droht: Dxd4. } 11. O-O-O { Turm auf d1, König sicher. [%cal Gd1d4] [%hint Rochiere lang.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
+1... d5 { Schwarz greift e4 sofort an. Droht: dxe4. [%cal Rd5e4] }
+2. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: Sc3. [%hint Schlag auf d5.] }
+2... Qxd5 { Schwarz nimmt zurück, die Dame steht früh im Freien. }
+3. Nc3 { Tempo auf die Dame. [%cal Gc3d5] [%hint Entwickle mit Angriff auf die Dame.] }
+3... Qd6 { Die Dame bleibt nahe der Mitte. Später greifst du sie mit Lf4 an. }
+4. d4 { Du nimmst die Mitte. [%cal Gc1f4] }
+4... Nf6 { Schwarz entwickelt und kontrolliert e4. }
+5. Nf3 { Du entwickelst und kontrollierst e5. [%cal Gf3e5] }
+5... c6 { Schwarz verhindert Sb5. }
+6. Ne5 { Springer ins Zentrum. [%csl Ge5] [%hint Springer nach vorn ins Zentrum.] }
+6... Nbd7 { Schwarz fragt den Springer. Droht: Sxe5. [%cal Rd7e5] }
+7. Nc4 { Mit Tempo auf die Dame. [%cal Gc4d6] [%hint Greif die Dame mit dem Springer an.] }
+7... Qc7 { Die Dame weicht deinem Springer aus. }
+8. Qf3 { Für die lange Rochade. [%cal Ge1c1] [%hint Bring die Dame nach f3.] }
+8... Nb6 { Schwarz tauscht deinen aktiven Springer. }
+9. Bf4 { Mit Tempo auf die Dame. [%cal Gf4c7] [%hint Entwickle mit Angriff auf die Dame.] }
+9... Qd7 { Die Dame weicht deinem Läufer aus. }
+10. Nxb6 { Du tauschst und gibst Schwarz Doppelbauern. Droht: Sxa8. [%cal Gb6a8] }
+10... axb6 { Schwarz nimmt zurück und öffnet die a-Linie. Droht: Dxd4. [%cal Rd7d4] }
+11. O-O-O { Turm auf d1, König sicher. [%cal Gd1d4] [%hint Rochiere lang.] }
+*

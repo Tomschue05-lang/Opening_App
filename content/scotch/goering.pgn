@@ -1,4 +1,21 @@
 [Event "Schottisch: Göring-Gambit 4.c3"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. [%hint Besetze das Zentrum mit einem Bauern.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Bring den Königsspringer ins Spiel.] } 2... Nc6 { Schwarz entwickelt den Springer nach c6. } 3. d4 { Die Schottische Partie: Du öffnest sofort das Zentrum. [%cal Gd4e5] [%hint Stoß mit dem d-Bauern ins Zentrum.] } 3... exd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. Droht: Sf6. } 4. c3 { Das Göring-Gambit: Du opferst den Bauern für Entwicklungsvorsprung. [%cal Gc3d4] [%hint Gib einen Bauern für schnelle Entwicklung.] } 4... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Bauern e4 an. Droht: dxe4. } 5. exd5 { Du schlägst den d5-Bauern und öffnest die e-Linie. [%cal Ge4d5] [%hint Hol das Material zurück.] } 5... Qxd5 { Schwarz schlägt den Bauern auf d5 und gewinnt Material. Droht: Lg4. } 6. cxd4 { Du holst den Bauern zurück und hast ein starkes Zentrum. [%cal Gc3d4] [%hint Hol den Bauern mit einem Bauern zurück.] } 6... Bg4 { Schwarz entwickelt den Läufer nach g4. Droht: Lxf3. } 7. Be2 { Der Läufer entwickelt sich und deckt f3. [%hint Entwickle den Läufer und decke f3.] } 7... Bb4+ { Schwarz entwickelt den Läufer nach b4 und gibt Schach. } 8. Nc3 { Der Springer greift die Dame an und blockt das Schach. [%cal Gb1c3,Gc3d5] [%hint Entwickle den Damenspringer mit Druck auf die Dame.] } 8... Bxf3 { Schwarz schlägt den Springer auf f3 und tauscht ab. Droht: Lxe2. } 9. Bxf3 { Du schlägst zurück und greifst die Dame an. [%cal Ge2f3,Gf3d5] [%hint Gleiche das Material aus.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit einem Bauern.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Bring den Königsspringer ins Spiel.] }
+2... Nc6 { Schwarz deckt e5. }
+3. d4 { Die Schottische Partie: Du öffnest sofort das Zentrum. [%cal Gd4e5] [%hint Stoß mit dem d-Bauern ins Zentrum.] }
+3... exd4 { Schwarz nimmt. }
+4. c3 { Das Göring-Gambit: Du opferst den Bauern für Entwicklungsvorsprung. [%cal Gc3d4] [%hint Gib einen Bauern für schnelle Entwicklung.] }
+4... d5 { Schwarz lehnt ab und schlägt in der Mitte zurück. Droht: dxe4. [%cal Rd5e4] }
+5. exd5 { Du schlägst den d5-Bauern und öffnest die e-Linie. [%cal Ge4d5] [%hint Hol das Material zurück.] }
+5... Qxd5 { Schwarz nimmt zurück. Droht: Lg4. [%cal Rc8g4] }
+6. cxd4 { Du holst den Bauern zurück und hast ein starkes Zentrum. [%cal Gc3d4] [%hint Hol den Bauern mit einem Bauern zurück.] }
+6... Bg4 { Schwarz fesselt den Verteidiger von d4. Droht: Lxf3. [%cal Rg4f3] }
+7. Be2 { Der Läufer entwickelt sich und deckt f3. [%hint Entwickle den Läufer und decke f3.] }
+7... Bb4+ { Schwarz gibt Schach und nimmt deinem Springer den Angriff auf die Dame. }
+8. Nc3 { Der Springer greift die Dame an und blockt das Schach. [%cal Gb1c3,Gc3d5] [%hint Entwickle den Damenspringer mit Druck auf die Dame.] }
+8... Bxf3 { Schwarz tauscht den Verteidiger von d4. Droht: Lxe2. [%cal Rf3e2] }
+9. Bxf3 { Du schlägst zurück und greifst die Dame an. [%cal Ge2f3,Gf3d5] [%hint Gleiche das Material aus.] }
+*

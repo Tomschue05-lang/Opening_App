@@ -1,4 +1,29 @@
 [Event "Spanisch: Offene Verteidigung"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. [%hint Besetze das Zentrum mit einem Bauern.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Bring den Königsspringer ins Spiel.] } 2... Nc6 { Schwarz entwickelt den Springer nach c6. } 3. Bb5 { Die Spanische Partie: Druck auf den Sc6, der e5 deckt. [%cal Gb5c6,Gc6e5] [%hint Entwickle den Läufer mit Druck auf den Deckungsspringer.] } 3... a6 { Schwarz zieht den Bauern nach a6 und greift den Läufer b5 an. Droht: axb5. } 4. Ba4 { Weiß zieht den Läufer nach a4. [%hint Setz den Springer mit dem Läufer unter Druck.] } 4... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: b5. } 5. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: Lxc6. [%hint Bring den König in Sicherheit.] } 5... Nxe4 { Schwarz nimmt den e-Bauern und spielt offen. } 6. d4 { Das Zentrum öffnen, bevor Schwarz sich sortiert. [%cal Gd4e5] [%hint Stoß mit dem d-Bauern ins Zentrum.] } 6... b5 { Schwarz zieht den Bauern nach b5 und greift den Läufer a4 an. Droht: bxa4. } 7. Bb3 { Weiß zieht den Läufer nach b3. Droht: Sxe5. [%hint Rette den angegriffenen Läufer.] } 7... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und kontrolliert e4. Droht: Sxd4. } 8. dxe5 { Der Bauer nimmt Raum und gewinnt Zeit. [%cal Gd4e5] [%hint Hol das Material zurück.] } 8... Be6 { Schwarz entwickelt den Läufer nach e6. } 9. Nbd2 { Der Springer greift den Se4 an. [%cal Gb1d2,Gd2e4] [%hint Entwickle den Damenspringer mit Druck auf den Springer.] } 9... Nc5 { Schwarz zieht den Springer nach c5. } 10. c3 { Stützt d4 und gibt dem Läufer c2. [%cal Gc3d4] [%hint Stütze das Zentrum und gib der Dame Raum.] } 10... Be7 { Schwarz entwickelt den Läufer nach e7. } 11. Bc2 { Weiß zieht den Läufer nach c2. [%hint Rette den angegriffenen Läufer.] } 11... d4 { Schwarz stellt einen Bauern ins Zentrum nach d4. Droht: d3. } 12. Nb3 { Der Springer verdrängt Sc5 und bremst ...d3. [%cal Gd2b3] [%hint Setz den Springer mit dem Springer unter Druck.] } 12... d3 { Schwarz zieht den Bauern nach d3 und greift den Läufer c2 an. Droht: dxc2. } 13. Bb1 { Der Läufer weicht aus, der d3-Bauer wird zur Schwäche. [%cal Gc2b1] [%hint Rette den angegriffenen Läufer.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit einem Bauern.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Bring den Königsspringer ins Spiel.] }
+2... Nc6 { Schwarz deckt e5. }
+3. Bb5 { Die Spanische Partie: Druck auf den Sc6, der e5 deckt. [%cal Gb5c6,Gc6e5] [%hint Entwickle den Läufer mit Druck auf den Deckungsspringer.] }
+3... a6 { Schwarz fragt den Läufer sofort. Droht: axb5. [%cal Ra6b5] }
+4. Ba4 { Weiß zieht den Läufer nach a4. [%hint Setz den Springer mit dem Läufer unter Druck.] }
+4... Nf6 { Schwarz greift e4 an. }
+5. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: Lxc6. [%hint Bring den König in Sicherheit.] }
+5... Nxe4 { Schwarz nimmt den e-Bauern und spielt offen. }
+6. d4 { Das Zentrum öffnen, bevor Schwarz sich sortiert. [%cal Gd4e5] [%hint Stoß mit dem d-Bauern ins Zentrum.] }
+6... b5 { Schwarz jagt den Läufer. Droht: bxa4. [%cal Rb5a4] }
+7. Bb3 { Der Läufer schaut nach f7 und d5. [%cal Gb3d5] }
+7... d5 { Schwarz stützt den Se4. Droht: exd4. [%cal Re5d4] }
+8. dxe5 { Der Bauer nimmt Raum und gewinnt Zeit. [%cal Gd4e5] [%hint Hol das Material zurück.] }
+8... Be6 { Schwarz deckt d5. }
+9. Nbd2 { Der Springer greift den Se4 an. [%cal Gb1d2,Gd2e4] [%hint Entwickle den Damenspringer mit Druck auf den Springer.] }
+9... Nc5 { Der Springer greift den Lb3 an. }
+10. c3 { Stützt d4 und gibt dem Läufer c2. [%cal Gc3d4] [%hint Stütze das Zentrum und gib der Dame Raum.] }
+10... Be7 { Schwarz macht die Rochade frei. }
+11. Bc2 { Dein Läufer schaut nach h7. [%cal Gc2h7] }
+11... d4 { Schwarz öffnet die Mitte. }
+12. Nb3 { Der Springer verdrängt Sc5 und bremst ...d3. [%cal Gd2b3] [%hint Setz den Springer mit dem Springer unter Druck.] }
+12... d3 { Schwarz jagt den Läufer. Droht: dxc2. [%cal Rd3c2] }
+13. Bb1 { Der Läufer weicht aus, der d3-Bauer wird zur Schwäche. [%cal Gc2b1] [%hint Rette den angegriffenen Läufer.] }
+*

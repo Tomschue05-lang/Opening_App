@@ -1,4 +1,27 @@
 [Event "Spanisch: Anti-Marshall 8.a4"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. [%hint Erobere Raum im Zentrum.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Bring den Königsspringer ins Spiel.] } 2... Nc6 { Schwarz entwickelt den Springer nach c6. } 3. Bb5 { Die Spanische Partie: Druck auf den Sc6, der e5 deckt. [%cal Gb5c6,Gc6e5] [%hint Entwickle den Läufer mit Druck auf den Deckungsspringer.] } 3... a6 { Schwarz zieht den Bauern nach a6 und greift den Läufer b5 an. Droht: axb5. } 4. Ba4 { Der Läufer behält den Druck. [%hint Setz den Springer mit dem Läufer unter Druck.] } 4... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: b5. } 5. O-O { Rochiere, den e4 deckt später Te1. [%hint Bring den König in Sicherheit.] } 5... Be7 { Schwarz entwickelt den Läufer nach e7. } 6. Re1 { Weiß stellt den Turm nach e1. Droht: Lxc6. [%hint Stütze das Zentrum mit dem Turm.] } 6... b5 { Schwarz zieht den Bauern nach b5 und greift den Läufer a4 an. Droht: bxa4. } 7. Bb3 { Weiß zieht den Läufer nach b3. [%hint Rette den angegriffenen Läufer.] } 7... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 8. a4 { Statt c3: Du gehst gegen die b5-Kette vor und vermeidest Marshall. [%cal Ga4b5] [%hint Greif den feindlichen Bauern an.] } 8... b4 { Schwarz zieht den Bauern nach b4. } 9. d3 { Der Bauer deckt e4 und hält die Stellung geschlossen. [%hint Decke e4 mit dem d-Bauern.] } 9... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. } 10. Nbd2 { Weiß entwickelt den Springer nach d2. [%hint Entwickle den Damenspringer zum Zentrum.] } 10... Na5 { Schwarz zieht den Springer nach a5. } 11. Ba2 { Weiß zieht den Läufer nach a2. [%hint Rette den angegriffenen Läufer.] } 11... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. } 12. c3 { Der c-Bauer bricht gegen b4 auf. [%cal Gc3b4] [%hint Greif den feindlichen Bauern an.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Erobere Raum im Zentrum.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Bring den Königsspringer ins Spiel.] }
+2... Nc6 { Schwarz deckt e5. }
+3. Bb5 { Die Spanische Partie: Druck auf den Sc6, der e5 deckt. [%cal Gb5c6,Gc6e5] [%hint Entwickle den Läufer mit Druck auf den Deckungsspringer.] }
+3... a6 { Schwarz fragt den Läufer sofort. Droht: axb5. [%cal Ra6b5] }
+4. Ba4 { Der Läufer behält den Druck. [%hint Setz den Springer mit dem Läufer unter Druck.] }
+4... Nf6 { Schwarz greift e4 an. }
+5. O-O { Rochiere, den e4 deckt später Te1. [%hint Bring den König in Sicherheit.] }
+5... Be7 { Schwarz macht die Rochade frei. }
+6. Re1 { Du deckst e4. Droht: Lxc6 mit Sxe5. [%cal Ge1e4] }
+6... b5 { Schwarz jagt den Läufer. Droht: bxa4. [%cal Rb5a4] }
+7. Bb3 { Der Läufer schaut jetzt nach f7. [%cal Gb3f7] }
+7... O-O { Schwarz ist sicher und plant den Marshall-Angriff mit c3 d5. }
+8. a4 { Statt c3: Du gehst gegen die b5-Kette vor und vermeidest Marshall. [%cal Ga4b5] [%hint Greif den feindlichen Bauern an.] }
+8... b4 { Schwarz geht vorbei und nimmt Raum. }
+9. d3 { Der Bauer deckt e4 und hält die Stellung geschlossen. [%hint Decke e4 mit dem d-Bauern.] }
+9... d6 { Schwarz stützt e5. }
+10. Nbd2 { Dein Springer geht über c4 oder f1 ins Spiel. [%cal Gd2c4] }
+10... Na5 { Schwarz fragt den Läufer. }
+11. Ba2 { Du behältst den starken Läufer. [%cal Ga2f7] }
+11... c5 { Schwarz nimmt Raum am Damenflügel. }
+12. c3 { Der c-Bauer bricht gegen b4 auf. [%cal Gc3b4] [%hint Greif den feindlichen Bauern an.] }
+*

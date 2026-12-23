@@ -1,4 +1,21 @@
 [Event "Réti Opening and King's Indian Attack: 2.c4 e6 mit 8...h6"]
 [Result "*"]
 
-1. Nf3 { Weiß entwickelt den Springer nach f3. } 1... d5 { Du besetzt das Zentrum und kontrollierst e4 und c4. [%cal Gd5e4,Gd5c4] [%hint Setz sofort einen Bauern ins Zentrum.] } 2. c4 { Weiß greift d5 sofort von der Seite an. [%cal Rc4d5] } 2... e6 { So kannst du auf d5 mit einem Bauern zurückschlagen. [%cal Ge6d5] [%hint Stütze deinen angegriffenen Bauern ruhig.] } 3. cxd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: dxe6. } 3... exd5 { Du behältst den Bauern im Zentrum, der Lc8 wird frei. [%cal Gd5c4] [%hint Schlag so, dass dein Läufer frei wird.] } 4. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 4... Nf6 { Der Springer deckt d5 und kontrolliert e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer mit Blick aufs Zentrum.] } 5. Nc3 { Weiß entwickelt den Springer nach c3. } 5... c6 { Ein zweiter Bauer hält d5 gegen den Sc3. [%cal Gc6d5] [%hint Sichere d5 gegen den neuen Springer.] } ( 5... Bb4 ) 6. Bg5 { Weiß entwickelt den Läufer nach g5. } 6... Be7 { Löst die Fesselung deines Sf6. [%cal Ge7f6] [%hint Löse die Fesselung deines Springers.] } 7. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. } 7... O-O { Sicherer König, der Turm kann bald nach e8. [%cal Gf8e8] [%hint Rochiere, bevor du etwas anderes tust.] } 8. Bd3 { Weiß entwickelt den Läufer nach d3. } 8... h6 { Frag den Lg5, ob er tauschen oder weichen will. [%cal Gh6g5] [%hint Stell dem Läufer eine Frage.] } *
+1. Nf3 { Weiß entwickelt und lässt seinen Plan offen. }
+1... d5 { Du besetzt das Zentrum und kontrollierst e4 und c4. [%cal Gd5e4,Gd5c4] [%hint Setz sofort einen Bauern ins Zentrum.] }
+2. c4 { Weiß greift d5 sofort von der Seite an. [%cal Rc4d5] }
+2... e6 { So kannst du auf d5 mit einem Bauern zurückschlagen. [%cal Ge6d5] [%hint Stütze deinen angegriffenen Bauern ruhig.] }
+3. cxd5 { Weiß tauscht. Dein Lc8 wird frei. Droht: dxe6. [%cal Rd5e6] }
+3... exd5 { Du behältst den Bauern im Zentrum, der Lc8 wird frei. [%cal Gd5c4] [%hint Schlag so, dass dein Läufer frei wird.] }
+4. d4 { Weiß nimmt Raum. Die Stellung gleicht dem Abtausch im Damengambit. }
+4... Nf6 { Der Springer deckt d5 und kontrolliert e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer mit Blick aufs Zentrum.] }
+5. Nc3 { Weiß greift d5 an. }
+5... c6 { Ein zweiter Bauer hält d5 gegen den Sc3. [%cal Gc6d5] [%hint Sichere d5 gegen den neuen Springer.] }
+( 5... Bb4 )
+6. Bg5 { Weiß fesselt den Sf6. }
+6... Be7 { Löst die Fesselung deines Sf6. [%cal Ge7f6] [%hint Löse die Fesselung deines Springers.] }
+7. e3 { Weiß öffnet dem Lf1 den Weg. }
+7... O-O { Sicherer König, der Turm kann bald nach e8. [%cal Gf8e8] [%hint Rochiere, bevor du etwas anderes tust.] }
+8. Bd3 { Weiß schaut nach h7. }
+8... h6 { Frag den Lg5, ob er tauschen oder weichen will. [%cal Gh6g5] [%hint Stell dem Läufer eine Frage.] }
+*

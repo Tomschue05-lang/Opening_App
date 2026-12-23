@@ -1,4 +1,18 @@
 [Event "Scandinavian Defense: 3.d4 Sc6 mit Druck auf d4"]
 [Result "*"]
 
-1. e4 { Weiß öffnet mit dem Königsbauern. } 1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] } 2. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: Lb5+. } 2... Qxd5 { Dame holt den Bauern zurück. [%hint Nimm mit der Dame zurück.] } 3. d4 { Weiß besetzt die Mitte, statt deine Dame zu jagen. [%cal Rd4e5] } 3... Nc6 { Greift d4 an, bevor Weiß sich aufbaut. [%cal Gc6d4] [%hint Greif den weißen d-Bauern mit dem Springer an.] } 4. Nf3 { Weiß entwickelt den Springer nach f3. Droht: Sc3. } 4... Bg4 { Der Sf3 ist gefesselt, und d4 wackelt. [%cal Gg4f3] [%hint Nimm dem Verteidiger von d4 die Freiheit.] } 5. Be2 { Weiß entwickelt den Läufer nach e2. Droht: c4. } 5... O-O-O { Mehr Druck auf d4, denn der Turm steht dahinter. [%csl Yd4] [%hint Rochiere so, dass der Turm mitdrückt.] } 6. c3 { Weiß zieht den Bauern nach c3 und kontrolliert d4. Droht: h3. } 6... e5 { Bricht das Zentrum auf, d4 gerät unter Beschuss. [%cal Ge5d4] [%hint Schlag mit dem e-Bauern gegen die Mitte.] } 7. Be3 { Weiß entwickelt den Läufer nach e3. } 7... Nge7 { Der letzte Springer kommt und will nach f5. [%cal Ge7f5] [%hint Entwickle den Königsspringer, ohne den f-Bauern zu blocken.] } *
+1. e4 { Weiß öffnet mit dem Königsbauern. }
+1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
+2. exd5 { Weiß nimmt den Bauern. }
+2... Qxd5 { Dame holt den Bauern zurück. [%hint Nimm mit der Dame zurück.] }
+3. d4 { Weiß besetzt die Mitte, statt deine Dame zu jagen. [%cal Rd4e5] }
+3... Nc6 { Greift d4 an, bevor Weiß sich aufbaut. [%cal Gc6d4] [%hint Greif den weißen d-Bauern mit dem Springer an.] }
+4. Nf3 { Weiß deckt d4. Droht: Sc3 mit Angriff auf die Dame. [%cal Rb1c3] }
+4... Bg4 { Der Sf3 ist gefesselt, und d4 wackelt. [%cal Gg4f3] [%hint Nimm dem Verteidiger von d4 die Freiheit.] }
+5. Be2 { Weiß löst die Fesselung. Droht: c4 gegen deine Dame. [%cal Rc2c4] }
+5... O-O-O { Mehr Druck auf d4, denn der Turm steht dahinter. [%csl Yd4] [%hint Rochiere so, dass der Turm mitdrückt.] }
+6. c3 { Weiß stützt d4. }
+6... e5 { Bricht das Zentrum auf, d4 gerät unter Beschuss. [%cal Ge5d4] [%hint Schlag mit dem e-Bauern gegen die Mitte.] }
+7. Be3 { Weiß stützt d4 noch einmal. }
+7... Nge7 { Der letzte Springer kommt und will nach f5. [%cal Ge7f5] [%hint Entwickle den Königsspringer, ohne den f-Bauern zu blocken.] }
+*

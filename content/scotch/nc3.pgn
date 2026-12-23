@@ -1,4 +1,27 @@
 [Event "Schottisch: 4...Sf6 5.Sc3"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. [%hint Besetze das Zentrum mit einem Bauern.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer zum Zentrum.] } 2... Nc6 { Schwarz entwickelt den Springer nach c6. } 3. d4 { Die Schottische Partie: Du öffnest sofort das Zentrum. [%cal Gd4e5] [%hint Stoß mit dem d-Bauern ins Zentrum.] } 3... exd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. Droht: Sf6. } 4. Nxd4 { Weiß schlägt den Bauern auf d4 und tauscht ab. [%hint Gleiche das Material aus.] } 4... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: Sxe4. } 5. Nc3 { Entwickeln und e4 decken. [%hint Bring den Damenspringer ins Spiel.] } 5... Bb4 { Schwarz entwickelt den Läufer nach b4 und fesselt den Springer c3. Droht: Sxe4. } 6. Nxc6 { Du tauschst den Sc6 ab, bevor Schwarz Druck aufbaut. [%cal Gd4c6] [%hint Tausche die gleichen Figuren ab.] } 6... bxc6 { Schwarz schlägt den Springer auf c6 und gewinnt Material. Droht: Sxe4. } 7. Bd3 { Der Läufer zielt auf den Königsflügel. [%cal Gf1d3] [%hint Bring den Königsläufer ins Spiel.] } 7... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und kontrolliert e4. Droht: dxe4. } 8. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: De2+. [%hint Öffne das Zentrum mit einem Schlag.] } 8... cxd5 { Schwarz schlägt den Bauern auf d5 und tauscht ab. } 9. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: Te1+. [%hint Sichere den König und aktiviere den Turm.] } 9... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 10. Bg5 { Fesselt den Sf6 und erhöht den Druck. [%cal Gc1g5,Gg5f6] [%hint Entwickle den Läufer mit Druck auf den Springer.] } 10... c6 { Schwarz zieht den Bauern nach c6 und kontrolliert d5. } 11. Qf3 { Die Dame deckt f6 und e3. [%cal Gd1f3] [%hint Aktiviere die Dame mit Druck auf den Springer.] } 11... Bd6 { Schwarz zieht den Läufer nach d6. } 12. Rae1 { Der Turm besetzt die offene e-Linie. [%cal Ga1e1] [%hint Besetze eine offene Linie mit dem Turm.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit einem Bauern.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer zum Zentrum.] }
+2... Nc6 { Schwarz deckt e5. }
+3. d4 { Die Schottische Partie: Du öffnest sofort das Zentrum. [%cal Gd4e5] [%hint Stoß mit dem d-Bauern ins Zentrum.] }
+3... exd4 { Schwarz nimmt. }
+4. Nxd4 { Du nimmst zurück und stehst zentral. [%cal Gd4c6] }
+4... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
+5. Nc3 { Entwickeln und e4 decken. [%hint Bring den Damenspringer ins Spiel.] }
+5... Bb4 { Schwarz fesselt den Sc3 und greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
+6. Nxc6 { Du tauschst den Sc6 ab, bevor Schwarz Druck aufbaut. [%cal Gd4c6] [%hint Tausche die gleichen Figuren ab.] }
+6... bxc6 { Schwarz nimmt zurück. Droht: Sxe4. [%cal Rf6e4] }
+7. Bd3 { Der Läufer zielt auf den Königsflügel. [%cal Gf1d3] [%hint Bring den Königsläufer ins Spiel.] }
+7... d5 { Schwarz greift e4 an. Droht: dxe4. [%cal Rd5e4] }
+8. exd5 { Du tauschst und öffnest die e-Linie. Droht: De2+. [%cal Gd1e2] [%hint Öffne das Zentrum mit einem Schlag.] }
+8... cxd5 { Schwarz nimmt zurück. }
+9. O-O { Dein König ist sicher. Droht: Te1+. [%cal Gf1e1] [%hint Sichere den König und aktiviere den Turm.] }
+9... O-O { Schwarz ist sicher. }
+10. Bg5 { Fesselt den Sf6 und erhöht den Druck. [%cal Gc1g5,Gg5f6] [%hint Entwickle den Läufer mit Druck auf den Springer.] }
+10... c6 { Schwarz stützt d5. }
+11. Qf3 { Die Dame deckt f6 und e3. [%cal Gd1f3] [%hint Aktiviere die Dame mit Druck auf den Springer.] }
+11... Bd6 { Schwarz schaut nach h2. }
+12. Rae1 { Der Turm besetzt die offene e-Linie. [%cal Ga1e1] [%hint Besetze eine offene Linie mit dem Turm.] }
+*

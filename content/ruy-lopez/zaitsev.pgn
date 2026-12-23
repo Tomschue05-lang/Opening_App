@@ -1,4 +1,37 @@
 [Event "Spanisch: Zaitsev"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. [%hint Erobere Raum im Zentrum.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Bring den Königsspringer ins Spiel.] } 2... Nc6 { Schwarz entwickelt den Springer nach c6. } 3. Bb5 { Die Spanische Partie: Druck auf den Sc6, der e5 deckt. [%cal Gb5c6,Gc6e5] [%hint Entwickle den Läufer mit Druck auf den Deckungsspringer.] } 3... a6 { Schwarz zieht den Bauern nach a6 und greift den Läufer b5 an. Droht: axb5. } 4. Ba4 { Der Läufer behält den Druck. [%hint Setz den Springer mit dem Läufer unter Druck.] } 4... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: b5. } 5. O-O { Rochiere, den e4 deckt später Te1. [%hint Bring den König in Sicherheit.] } 5... Be7 { Schwarz entwickelt den Läufer nach e7. } 6. Re1 { Der Turm deckt e4 und macht Sxe5 möglich. [%cal Gf1e1] [%hint Deck e4 mit dem Turm.] } 6... b5 { Schwarz zieht den Bauern nach b5 und greift den Läufer a4 an. Droht: bxa4. } 7. Bb3 { Der Läufer zielt auf f7 und bleibt auf der Diagonale. [%cal Gb3f7] [%hint Rette den angegriffenen Läufer.] } 7... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. } 8. c3 { Bereitet d4 vor und gibt dem Läufer das Feld c2. [%cal Gc3d4] [%hint Stütze das Zentrum und gib der Dame Raum.] } 8... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 9. h3 { Verhindert ...Lg4. [%hint Schaff Luft am Königsflügel.] } 9... Bb7 { Schwarz entwickelt den Läufer nach b7. } 10. d4 { Das Zentrum öffnen. [%cal Gd4e5] [%hint Besetze das Zentrum mit einem Bauern.] } 10... Re8 { Schwarz stellt den Turm nach e8. } 11. Nbd2 { Weiß entwickelt den Springer nach d2. [%hint Entwickle den Damenspringer zum Zentrum.] } 11... Bf8 { Schwarz zieht den Läufer nach f8. } 12. a4 { Greift die b5-Kette an. [%cal Ga4b5] [%hint Greif den feindlichen Bauern an.] } 12... h6 { Schwarz zieht den Bauern nach h6. } 13. Bc2 { Weiß zieht den Läufer nach c2. [%hint Der Läufer sucht eine bessere Diagonale.] } 13... exd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. Droht: dxc3. } 14. cxd4 { Weiß schlägt den Bauern auf d4 und tauscht ab. [%hint Hol den Bauern mit einem Bauern zurück.] } 14... Nb4 { Schwarz zieht den Springer nach b4. Droht: Sxc2. } 15. Bb1 { Der Läufer weicht aus und bleibt auf der Diagonale. [%hint Rette den angegriffenen Läufer.] } 15... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. Droht: cxd4. } 16. d5 { Weiß stellt einen Bauern ins Zentrum nach d5. [%hint Der Bauer greift nach dem Zentrum.] } 16... Nd7 { Schwarz zieht den Springer nach d7. } 17. Ra3 { Der Turm schwingt über die dritte Reihe. [%cal Ga1a3] [%hint Bring den Turm auf ein aktives Feld.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Erobere Raum im Zentrum.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Bring den Königsspringer ins Spiel.] }
+2... Nc6 { Schwarz deckt e5. }
+3. Bb5 { Die Spanische Partie: Druck auf den Sc6, der e5 deckt. [%cal Gb5c6,Gc6e5] [%hint Entwickle den Läufer mit Druck auf den Deckungsspringer.] }
+3... a6 { Schwarz fragt den Läufer sofort. Droht: axb5. [%cal Ra6b5] }
+4. Ba4 { Der Läufer behält den Druck. [%hint Setz den Springer mit dem Läufer unter Druck.] }
+4... Nf6 { Schwarz greift e4 an. }
+5. O-O { Rochiere, den e4 deckt später Te1. [%hint Bring den König in Sicherheit.] }
+5... Be7 { Schwarz macht die Rochade frei. }
+6. Re1 { Der Turm deckt e4 und macht Sxe5 möglich. [%cal Gf1e1] [%hint Deck e4 mit dem Turm.] }
+6... b5 { Schwarz jagt den Läufer. Droht: bxa4. [%cal Rb5a4] }
+7. Bb3 { Der Läufer zielt auf f7 und bleibt auf der Diagonale. [%cal Gb3f7] [%hint Rette den angegriffenen Läufer.] }
+7... d6 { Schwarz stützt e5. }
+8. c3 { Bereitet d4 vor und gibt dem Läufer das Feld c2. [%cal Gc3d4] [%hint Stütze das Zentrum und gib der Dame Raum.] }
+8... O-O { Schwarz ist sicher. }
+9. h3 { Verhindert ...Lg4. [%hint Schaff Luft am Königsflügel.] }
+9... Bb7 { Saizew: Schwarz greift e4 an. }
+10. d4 { Das Zentrum öffnen. [%cal Gd4e5] [%hint Besetze das Zentrum mit einem Bauern.] }
+10... Re8 { Schwarz drückt auf e4. }
+11. Nbd2 { Du deckst e4. [%cal Gd2e4] }
+11... Bf8 { Schwarz öffnet dem Turm die e-Linie. }
+12. a4 { Greift die b5-Kette an. [%cal Ga4b5] [%hint Greif den feindlichen Bauern an.] }
+12... h6 { Schwarz verhindert Sg5. }
+13. Bc2 { Du deckst e4 noch einmal. [%cal Gc2e4] }
+13... exd4 { Schwarz tauscht. Droht: dxc3. [%cal Rd4c3] }
+14. cxd4 { Du nimmst zurück und hast die volle Mitte. [%cal Gd4d5] }
+14... Nb4 { Der Springer jagt den Läufer. }
+15. Bb1 { Der Läufer weicht aus und bleibt auf der Diagonale. [%hint Rette den angegriffenen Läufer.] }
+15... c5 { Schwarz greift d4 an. }
+16. d5 { Du nimmst Raum und sperrst den Lb7 aus. [%csl Gd5,Rb7] [%hint Der Bauer greift nach dem Zentrum.] }
+16... Nd7 { Schwarz plant f5 oder Se5. }
+17. Ra3 { Der Turm schwingt über die dritte Reihe. [%cal Ga1a3] [%hint Bring den Turm auf ein aktives Feld.] }
+*

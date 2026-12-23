@@ -1,4 +1,23 @@
 [Event "Scandinavian Defense: 3.Sc3 Sxd5 mit langer Rochade"]
 [Result "*"]
 
-1. e4 { Weiß öffnet mit dem Königsbauern. } 1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] } 2. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: Lb5+. } 2... Nf6 { Der Springer holt den Bauern, die Dame bleibt zu Hause. [%cal Gf6d5] [%hint Entwickle den Königsspringer zum Zentrum.] } 3. Nc3 { Weiß deckt seinen Bauern und will ihn behalten. [%cal Rc3d5] } 3... Nxd5 { Der Springer holt den Bauern und greift Sc3 an. [%cal Gd5c3] [%hint Hol den Bauern mit dem Springer zurück.] } 4. Nxd5 { Weiß schlägt den Springer auf d5 und tauscht ab. Droht: Se3. } 4... Qxd5 { Die Dame holt den Springer zurück und drückt auf g2. [%cal Gd5g2] [%hint Nimm mit der Dame zurück.] } 5. Nf3 { Weiß entwickelt den Springer nach f3. } 5... Bg4 { Fesselt den Sf3 an die Dame. [%cal Gg4f3] [%hint Stell den Läufer vor den Springer.] } ( 5... Nc6 ) 6. Be2 { Weiß entwickelt den Läufer nach e2. Droht: 0-0. } 6... Nc6 { Entwickelt mit Druck auf d4 und macht die Rochade frei. [%cal Gc6d4] [%hint Bring den Damenspringer ins Spiel.] } 7. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: d4. } 7... O-O-O { Der König ist weg, der Turm verstärkt die Dame. [%cal Gd8d5] [%hint Rochiere dorthin, wo ein Turm aktiv wird.] } 8. d3 { Weiß zieht den Bauern nach d3 und kontrolliert e4. } 8... e5 { Du nimmst Raum und kontrollierst das Feld d4. [%cal Ge5d4] [%hint Stoße im Zentrum vor.] } 9. Be3 { Weiß entwickelt den Läufer nach e3. } 9... f5 { Der Bauer will weiter und den Le3 jagen. [%cal Gf5f4] [%hint Rücke am Königsflügel mit einem Bauern vor.] } *
+1. e4 { Weiß öffnet mit dem Königsbauern. }
+1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
+2. exd5 { Weiß nimmt den Bauern. }
+2... Nf6 { Der Springer holt den Bauern, die Dame bleibt zu Hause. [%cal Gf6d5] [%hint Entwickle den Königsspringer zum Zentrum.] }
+3. Nc3 { Weiß deckt seinen Bauern und will ihn behalten. [%cal Rc3d5] }
+3... Nxd5 { Der Springer holt den Bauern und greift Sc3 an. [%cal Gd5c3] [%hint Hol den Bauern mit dem Springer zurück.] }
+4. Nxd5 { Weiß tauscht den Springer und lockt deine Dame ins Zentrum. }
+4... Qxd5 { Die Dame holt den Springer zurück und drückt auf g2. [%cal Gd5g2] [%hint Nimm mit der Dame zurück.] }
+5. Nf3 { Weiß entwickelt. Mit c4 könnte deine Dame bald Tempo verlieren. [%cal Rc2c4] }
+5... Bg4 { Fesselt den Sf3 an die Dame. [%cal Gg4f3] [%hint Stell den Läufer vor den Springer.] }
+( 5... Nc6 )
+6. Be2 { Weiß löst die Fesselung und will rochieren. }
+6... Nc6 { Entwickelt mit Druck auf d4 und macht die Rochade frei. [%cal Gc6d4] [%hint Bring den Damenspringer ins Spiel.] }
+7. O-O { Weiß ist sicher. Jetzt droht der Fragezug h3 gegen deinen Läufer. Droht: h3. [%cal Rh2h3] }
+7... O-O-O { Der König ist weg, der Turm verstärkt die Dame. [%cal Gd8d5] [%hint Rochiere dorthin, wo ein Turm aktiv wird.] }
+8. d3 { Weiß bleibt passiv. }
+8... e5 { Du nimmst Raum und kontrollierst das Feld d4. [%cal Ge5d4] [%hint Stoße im Zentrum vor.] }
+9. Be3 { Weiß greift a7 an. }
+9... f5 { Der Bauer will weiter und den Le3 jagen. [%cal Gf5f4] [%hint Rücke am Königsflügel mit einem Bauern vor.] }
+*

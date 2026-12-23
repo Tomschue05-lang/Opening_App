@@ -1,4 +1,26 @@
 [Event "Queen's Indian Defense: 4.g3 Ba6 5.Dc2"]
 [Result "*"]
 
-1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Bauer im Zentrum.] } 2. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. } 2... e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] } 3. Nf3 { Weiß entwickelt den Springer nach f3. } 3... b6 { Flügel-Läufer: Lb7 kontrolliert e4 und die lange Diagonale. [%cal Gc8b7,Gb7e4] [%hint Bereite den Läufer auf der langen Diagonale vor.] } 4. g3 { Weiß öffnet mit g3 das Feld für den Läufer (Fianchetto). } 4... Ba6 { Der Läufer greift c4 an. [%cal Gc8a6] [%hint Greif c4 an und lenk den Läufer ab.] } 5. Qc2 { Weiß stellt die Dame nach c2. } 5... c5 { Gegenschlag im Zentrum. [%cal Gc7c5] [%hint Gegenschlag im Zentrum.] } 6. d5 { Weiß stellt einen Bauern ins Zentrum nach d5. } 6... exd5 { Du nimmst auf d5. [%cal Ge6d5] [%hint Nimm den Bauern im Zentrum.] } 7. cxd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. } 7... Bb7 { Zurück auf die lange Diagonale. [%cal Ga6b7] [%hint Zurück auf die lange Diagonale.] } 8. Bg2 { Weiß entwickelt den Läufer nach g2. Droht: e4. } 8... Nxd5 { Du holst den Bauern zurück. [%cal Gf6d5] [%hint Hol den Bauern zurück.] } 9. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: Sg5. } 9... Be7 { Der Läufer bereitet die Rochade vor. [%hint Entwickle den Läufer, die Rochade naht.] } 10. Rd1 { Weiß stellt den Turm nach d1. Droht: Se5. } 10... Nc6 { Springer entwickelt sich. [%cal Gb8c6] [%hint Entwickle den Springer ins Zentrum.] } 11. Qa4 { Weiß stellt die Dame nach a4. Droht: Txd5. } 11... Nf6 { Der Springer zieht nach f6. [%hint Zieh den Springer zurück.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Bauer im Zentrum.] }
+2. c4 { Weiß nimmt Raum und kontrolliert d5. }
+2... e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] }
+3. Nf3 { Weiß entwickelt und verhindert Nimzo-Indisch. }
+3... b6 { Flügel-Läufer: Lb7 kontrolliert e4 und die lange Diagonale. [%cal Gc8b7,Gb7e4] [%hint Bereite den Läufer auf der langen Diagonale vor.] }
+4. g3 { Weiß stellt den Läufer nach g2 gegen deinen Lb7. }
+4... Ba6 { Der Läufer greift c4 an. [%cal Gc8a6] [%hint Greif c4 an und lenk den Läufer ab.] }
+5. Qc2 { Weiß deckt c4 und plant e4. }
+5... c5 { Gegenschlag im Zentrum. [%cal Gc7c5] [%hint Gegenschlag im Zentrum.] }
+6. d5 { Weiß opfert einen Bauern für Raum. }
+6... exd5 { Du nimmst auf d5. [%cal Ge6d5] [%hint Nimm den Bauern im Zentrum.] }
+7. cxd5 { Weiß nimmt zurück und sperrt deinen Lb7 aus. }
+7... Bb7 { Zurück auf die lange Diagonale. [%cal Ga6b7] [%hint Zurück auf die lange Diagonale.] }
+8. Bg2 { Weiß deckt d5. Droht: e4. [%cal Re2e4] }
+8... Nxd5 { Du holst den Bauern zurück. [%cal Gf6d5] [%hint Hol den Bauern zurück.] }
+9. O-O { Weiß ist sicher. Droht: Sg5 mit Angriff auf den Sd5. [%cal Rf3g5] }
+9... Be7 { Der Läufer bereitet die Rochade vor. [%hint Entwickle den Läufer, die Rochade naht.] }
+10. Rd1 { Weiß greift den Sd5 an. Droht: De4. [%cal Rc2e4] }
+10... Nc6 { Springer entwickelt sich. [%cal Gb8c6] [%hint Entwickle den Springer ins Zentrum.] }
+11. Qa4 { Weiß greift den Sd5 mit Turm und Läufer an. Droht: Txd5. [%cal Rd1d5] }
+11... Nf6 { Der Springer zieht nach f6. [%hint Zieh den Springer zurück.] }
+*

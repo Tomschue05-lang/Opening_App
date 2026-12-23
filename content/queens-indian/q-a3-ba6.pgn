@@ -1,4 +1,22 @@
 [Event "Queen's Indian Defense: 4.a3 Ba6"]
 [Result "*"]
 
-1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Bauer im Zentrum.] } 2. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. } 2... e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] } 3. Nf3 { Weiß entwickelt den Springer nach f3. } 3... b6 { Flügel-Läufer: Lb7 kontrolliert e4 und die lange Diagonale. [%cal Gc8b7,Gb7e4] [%hint Bereite den Läufer auf der langen Diagonale vor.] } 4. a3 { Weiß zieht den Bauern nach a3. } 4... Ba6 { Der Läufer greift c4 an. [%cal Gc8a6] [%hint Greif c4 mit dem Läufer an.] } 5. Qc2 { Weiß stellt die Dame nach c2. Droht: e4. } 5... Bb7 { Zurück auf die lange Diagonale. [%cal Ga6b7] [%hint Zurück auf die lange Diagonale.] } 6. Nc3 { Weiß entwickelt den Springer nach c3. Droht: e4. } 6... c5 { Greif d4 an. [%cal Gc7c5] [%hint Greif d4 mit dem Flügelbauern an.] } 7. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. Droht: d5. } 7... cxd4 { Du öffnest die c-Linie. [%cal Gc5d4] [%hint Öffne die c-Linie.] } 8. Nxd4 { Weiß schlägt den Bauern auf d4 und gewinnt Material. } 8... Bc5 { Der Läufer holt den Bauern zurück. [%cal Gf8c5] [%hint Hol den Bauern mit dem Läufer zurück.] } 9. Nb3 { Weiß zieht den Springer nach b3. Droht: Sxc5. } 9... Nc6 { Springer entwickelt sich. [%cal Gb8c6] [%hint Entwickle den Springer ins Zentrum.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Bauer im Zentrum.] }
+2. c4 { Weiß nimmt Raum und kontrolliert d5. }
+2... e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] }
+3. Nf3 { Weiß entwickelt und verhindert Nimzo-Indisch. }
+3... b6 { Flügel-Läufer: Lb7 kontrolliert e4 und die lange Diagonale. [%cal Gc8b7,Gb7e4] [%hint Bereite den Läufer auf der langen Diagonale vor.] }
+4. a3 { Weiß verhindert Lb4 und plant Sc3 mit d5. }
+4... Ba6 { Der Läufer greift c4 an. [%cal Gc8a6] [%hint Greif c4 mit dem Läufer an.] }
+5. Qc2 { Weiß deckt c4. Droht: e4. [%cal Re2e4] }
+5... Bb7 { Zurück auf die lange Diagonale. [%cal Ga6b7] [%hint Zurück auf die lange Diagonale.] }
+6. Nc3 { Weiß bereitet e4 vor. Droht: e4. [%cal Re2e4] }
+6... c5 { Greif d4 an. [%cal Gc7c5] [%hint Greif d4 mit dem Flügelbauern an.] }
+7. e4 { Weiß nimmt die Mitte. Du öffnest sie sofort. Droht: d5. [%cal Rd4d5] }
+7... cxd4 { Du öffnest die c-Linie. [%cal Gc5d4] [%hint Öffne die c-Linie.] }
+8. Nxd4 { Weiß nimmt zurück. }
+8... Bc5 { Der Läufer holt den Bauern zurück. [%cal Gf8c5] [%hint Hol den Bauern mit dem Läufer zurück.] }
+9. Nb3 { Der Springer weicht aus und fragt deinen Lc5. Droht: Sxc5. [%cal Rb3c5] }
+9... Nc6 { Springer entwickelt sich. [%cal Gb8c6] [%hint Entwickle den Springer ins Zentrum.] }
+*

@@ -1,4 +1,24 @@
 [Event "Skandinavisch mit Weiß: 2...Sf6 4...Lg4"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. [%hint Der Königsbauer zwei Felder.] } 1... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Bauern e4 an. Droht: dxe4. } 2. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: Sc3. [%hint Schlag auf d5.] } 2... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern d5 an. } 3. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. [%hint Besetze das Zentrum.] } 3... Nxd5 { Schwarz schlägt den Bauern auf d5 und gewinnt Material. } 4. Nf3 { Weiß entwickelt den Springer nach f3. [%hint Entwickle den Königsspringer.] } 4... Bg4 { Schwarz entwickelt den Läufer nach g4. } 5. Be2 { Hebt die Fesselung auf. [%cal Ge2f3] [%hint Stell eine Figur zwischen Läufer und Dame.] } ( 5. h3 { Auch gut: frag den Läufer. } ) 5... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. } 6. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. [%hint Rochiere.] } 6... Be7 { Schwarz entwickelt den Läufer nach e7. } 7. c4 { Vertreibt den Springer. [%cal Gc4d5] [%hint Greif den Springer d5 mit einem Bauern an.] } 7... Nb6 { Schwarz zieht den Springer nach b6. } 8. Nc3 { Weiß entwickelt den Springer nach c3. Droht: c5. [%hint Entwickle den Damenspringer.] } 8... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 9. Be3 { Deckt d4. [%cal Ge3d4] [%hint Decke d4 mit dem Läufer.] } 9... Nc6 { Schwarz entwickelt den Springer nach c6. Droht: Lxf3. } 10. b3 { Deckt c4. [%cal Gb3c4] [%hint Decke den Bauern c4.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
+1... d5 { Schwarz greift e4 sofort an. Droht: dxe4. [%cal Rd5e4] }
+2. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: Sc3. [%hint Schlag auf d5.] }
+2... Nf6 { Schwarz greift d5 an, statt die Dame herauszuholen. }
+3. d4 { Du nimmst die Mitte und lässt d5 los. [%cal Gc2c4] }
+3... Nxd5 { Schwarz holt den Bauern zurück. }
+4. Nf3 { Du entwickelst. Jetzt droht c4 mit Tempo. [%cal Gc2c4] }
+4... Bg4 { Schwarz fesselt den Sf3. }
+5. Be2 { Hebt die Fesselung auf. [%cal Ge2f3] [%hint Stell eine Figur zwischen Läufer und Dame.] }
+( 5. h3 { Auch gut: frag den Läufer. } )
+5... e6 { Schwarz öffnet dem Lf8 den Weg. }
+6. O-O { Dein König ist sicher. [%cal Gc2c4] }
+6... Be7 { Schwarz macht die Rochade frei. }
+7. c4 { Vertreibt den Springer. [%cal Gc4d5] [%hint Greif den Springer d5 mit einem Bauern an.] }
+7... Nb6 { Der Springer weicht aus und greift c4 an. }
+8. Nc3 { Du stützt d5. Droht: c5. [%cal Gc4c5] }
+8... O-O { Schwarz ist sicher. }
+9. Be3 { Deckt d4. [%cal Ge3d4] [%hint Decke d4 mit dem Läufer.] }
+9... Nc6 { Schwarz greift d4 an. }
+10. b3 { Deckt c4. [%cal Gb3c4] [%hint Decke den Bauern c4.] }
+*

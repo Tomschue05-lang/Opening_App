@@ -1,4 +1,22 @@
 [Event "Scotch Game: 5.Sxc6 dxc6 mit Druck auf f2"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du hältst das Zentrum und öffnest dem Königsläufer die Bahn. [%csl Yd4] [%hint Antworte mit dem eigenen Königsbauern.] } 2. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. } 2... Nc6 { Der Sf3 greift e5 an, dein Springer deckt. [%cal Gc6e5] [%hint Verteidige den Bauern und entwickle dich.] } 3. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. Droht: dxe5. } 3... exd4 { Du räumst das Zentrum ab und zwingst Weiß zum Zurückschlagen. [%hint Warte nicht: Tausche im Zentrum.] } 4. Nxd4 { Weiß holt den Bauern zurück und greift c6 an. [%cal Rd4c6] } 4... Qf6 { Die Dame zielt auf d4 und f2 zugleich. [%cal Gf6d4,Gf6f2] [%hint Greif mit der Dame zwei Schwachstellen an.] } ( 4... Nxd4 ) ( 4... Nf6 ) 5. Nxc6 { Weiß schlägt den Springer auf c6 und tauscht ab. Droht: Sd4. } 5... dxc6 { Du öffnest die d-Linie und den Weg für den Lc8. [%cal Gc8e6] [%hint Schlag so, dass dein Läufer frei wird.] } 6. Nc3 { Weiß entwickelt den Springer nach c3. } 6... Bc5 { Jetzt droht Matt auf f2. [%cal Gc5f2,Gf6f2] [%hint Bring den zweiten Angreifer gegen f2.] } 7. Qe2 { Weiß stellt die Dame nach e2. } 7... Ne7 { Entwickelt den Königsspringer und bereitet die Rochade vor. [%cal Ge8g8] [%hint Mach Platz für die kurze Rochade.] } 8. Be3 { Weiß entwickelt den Läufer nach e3 und greift den Läufer c5 an. Droht: Lxc5. } 8... Ba3 { Du weichst dem Tausch aus und greifst b2 an. [%cal Ga3b2] [%hint Suche ein Ziel am Damenflügel.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { Du hältst das Zentrum und öffnest dem Königsläufer die Bahn. [%csl Yd4] [%hint Antworte mit dem eigenen Königsbauern.] }
+2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
+2... Nc6 { Der Sf3 greift e5 an, dein Springer deckt. [%cal Gc6e5] [%hint Verteidige den Bauern und entwickle dich.] }
+3. d4 { Schottisch: Weiß öffnet sofort die Mitte. Droht: d5. [%cal Rd4d5] }
+3... exd4 { Du räumst das Zentrum ab und zwingst Weiß zum Zurückschlagen. [%hint Warte nicht: Tausche im Zentrum.] }
+4. Nxd4 { Weiß holt den Bauern zurück und greift c6 an. [%cal Rd4c6] }
+4... Qf6 { Die Dame zielt auf d4 und f2 zugleich. [%cal Gf6d4,Gf6f2] [%hint Greif mit der Dame zwei Schwachstellen an.] }
+( 4... Nxd4 )
+( 4... Nf6 )
+5. Nxc6 { Weiß tauscht. Droht: Sd4 mit Rückzug. [%cal Rc6d4] }
+5... dxc6 { Du öffnest die d-Linie und den Weg für den Lc8. [%cal Gc8e6] [%hint Schlag so, dass dein Läufer frei wird.] }
+6. Nc3 { Weiß deckt e4. }
+6... Bc5 { Jetzt droht Matt auf f2. [%cal Gc5f2,Gf6f2] [%hint Bring den zweiten Angreifer gegen f2.] }
+7. Qe2 { Weiß bereitet Le3 und die lange Rochade vor. }
+7... Ne7 { Entwickelt den Königsspringer und bereitet die Rochade vor. [%cal Ge8g8] [%hint Mach Platz für die kurze Rochade.] }
+8. Be3 { Weiß will deinen Lc5 tauschen. Droht: Lxc5. [%cal Re3c5] }
+8... Ba3 { Du weichst dem Tausch aus und greifst b2 an. [%cal Ga3b2] [%hint Suche ein Ziel am Damenflügel.] }
+*

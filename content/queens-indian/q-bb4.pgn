@@ -1,4 +1,20 @@
 [Event "Queen's Indian Defense: 4.g3 Bb7 5.Lg2 Lb4+"]
 [Result "*"]
 
-1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Bauer im Zentrum.] } 2. c4 { Weiß zieht den Bauern nach c4 und kontrolliert d5. } 2... e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] } 3. Nf3 { Weiß entwickelt den Springer nach f3. } 3... b6 { Flügel-Läufer: Lb7 kontrolliert e4 und die lange Diagonale. [%cal Gc8b7,Gb7e4] [%hint Bereite den Läufer auf der langen Diagonale vor.] } 4. g3 { Weiß öffnet mit g3 das Feld für den Läufer (Fianchetto). } 4... Bb7 { Der Läufer drückt auf die lange Diagonale. [%cal Gb7e4] [%hint Bring den Läufer auf die lange Diagonale.] } 5. Bg2 { Weiß entwickelt den Läufer nach g2. } 5... Bb4+ { Schach: Weiß muss den Läufer abdecken. [%cal Gb4e1] [%hint Gib Schach, Weiß muss den Läufer decken.] } 6. Bd2 { Weiß entwickelt den Läufer nach d2 und greift den Läufer b4 an. Droht: Lxb4. } 6... Be7 { Der Läufer zieht zurück. [%hint Zieh den Läufer zurück.] } 7. Nc3 { Weiß entwickelt den Springer nach c3. } 7... O-O { Rochiere. [%hint Bring den König in Sicherheit.] } 8. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 8... d5 { Zentrum besetzen. [%cal Gd7d5] [%hint Besetze das Zentrum.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Bauer im Zentrum.] }
+2. c4 { Weiß nimmt Raum und kontrolliert d5. }
+2... e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] }
+3. Nf3 { Weiß entwickelt und verhindert Nimzo-Indisch. }
+3... b6 { Flügel-Läufer: Lb7 kontrolliert e4 und die lange Diagonale. [%cal Gc8b7,Gb7e4] [%hint Bereite den Läufer auf der langen Diagonale vor.] }
+4. g3 { Weiß stellt den Läufer nach g2 gegen deinen Lb7. }
+4... Bb7 { Der Läufer drückt auf die lange Diagonale. [%cal Gb7e4] [%hint Bring den Läufer auf die lange Diagonale.] }
+5. Bg2 { Weiß stellt sich deinem Lb7 entgegen. }
+5... Bb4+ { Schach: Weiß muss den Läufer abdecken. [%cal Gb4e1] [%hint Gib Schach, Weiß muss den Läufer decken.] }
+6. Bd2 { Weiß blockt und greift den Läufer an. Droht: Lxb4. [%cal Rd2b4] }
+6... Be7 { Der Läufer zieht zurück. [%hint Zieh den Läufer zurück.] }
+7. Nc3 { Weiß plant d5 oder e4. }
+7... O-O { Rochiere. [%hint Bring den König in Sicherheit.] }
+8. O-O { Weiß ist sicher. }
+8... d5 { Zentrum besetzen. [%cal Gd7d5] [%hint Besetze das Zentrum.] }
+*

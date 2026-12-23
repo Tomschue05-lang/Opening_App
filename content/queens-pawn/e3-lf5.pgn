@@ -1,4 +1,24 @@
 [Event "Queen's Pawn Game: 2.e3: Lf5 sofort, gegen f4 und Se5"]
 [Result "*"]
 
-1. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 1... d5 { Nimm dir auch einen Platz in der Mitte und bewach e4. [%cal Gd5e4] [%hint Besetze die Mitte mit einem Bauern.] } 2. e3 { Weiß zieht den Bauern nach e3 und kontrolliert d4. } 2... Bf5 { Spiel den Läufer sofort heraus, bevor Ld3 ihm das Feld f5 nimmt. [%cal Gf5c2] [%hint Welcher Läufer will ins Freie, solange es geht?] } 3. Bd3 { Weiß entwickelt den Läufer nach d3 und greift den Läufer f5 an. Droht: Lxf5. } 3... Bxd3 { Tausche seinen guten Läufer ab, bevor er angreift. [%hint Welche weiße Figur ist für dich am gefährlichsten?] } 4. Qxd3 { Weiß schlägt den Läufer auf d3 und gewinnt Material. Droht: Db5+. } 4... c6 { Stützt d5 und gibt der Dame Felder. [%hint Stütze das Zentrum mit einem kleinen Bauernzug.] } 5. f4 { Weiß zieht den Bauern nach f4 und kontrolliert e5. } 5... e6 { Der Läufer ist draußen, jetzt stützt du d5 sicher. [%hint Stütze d5 und öffne den Läufer f8.] } 6. Nf3 { Weiß entwickelt den Springer nach f3. } 6... Nf6 { Der Springer bewacht e4 und macht die Rochade bereit. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] } 7. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 7... Be7 { Nach diesem Zug ist die Rochade frei. [%hint Bring den Königsläufer heraus.] } 8. Nbd2 { Weiß entwickelt den Springer nach d2. } 8... O-O { Der König ist sicher, der Turm kommt ins Spiel. [%hint Bring den König in Sicherheit.] } 9. Ne5 { Weiß zieht den Springer nach e5. } 9... c5 { Trotz Se5 greifst du d4 mit dem c-Bauern an. [%cal Gc5d4] [%hint Greif die weiße Mitte von der Seite an.] } 10. c3 { Weiß zieht den Bauern nach c3 und kontrolliert d4. } 10... Nc6 { Du forderst den starken Se5 zum Tausch. [%cal Gc6e5] [%hint Welche Figur kann den Springer e5 herausfordern?] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... d5 { Nimm dir auch einen Platz in der Mitte und bewach e4. [%cal Gd5e4] [%hint Besetze die Mitte mit einem Bauern.] }
+2. e3 { Weiß baut ruhig auf und sperrt den Lc1 ein. }
+2... Bf5 { Spiel den Läufer sofort heraus, bevor Ld3 ihm das Feld f5 nimmt. [%cal Gf5c2] [%hint Welcher Läufer will ins Freie, solange es geht?] }
+3. Bd3 { Weiß bietet den Läufertausch an. Droht: Lxf5. [%cal Rd3f5] }
+3... Bxd3 { Tausche seinen guten Läufer ab, bevor er angreift. [%hint Welche weiße Figur ist für dich am gefährlichsten?] }
+4. Qxd3 { Weiß nimmt zurück. Droht: Db5+ mit Angriff auf b7 und d5. [%cal Rd3b5] }
+4... c6 { Stützt d5 und gibt der Dame Felder. [%hint Stütze das Zentrum mit einem kleinen Bauernzug.] }
+5. f4 { Der Stonewall-Aufbau: Weiß kontrolliert e5. }
+5... e6 { Der Läufer ist draußen, jetzt stützt du d5 sicher. [%hint Stütze d5 und öffne den Läufer f8.] }
+6. Nf3 { Weiß entwickelt und schaut nach e5. }
+6... Nf6 { Der Springer bewacht e4 und macht die Rochade bereit. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+7. O-O { Weiß ist sicher. }
+7... Be7 { Nach diesem Zug ist die Rochade frei. [%hint Bring den Königsläufer heraus.] }
+8. Nbd2 { Weiß entwickelt und stützt e4. }
+8... O-O { Der König ist sicher, der Turm kommt ins Spiel. [%hint Bring den König in Sicherheit.] }
+9. Ne5 { Weiß besetzt e5. Mit c5 greifst du die Stütze d4 an. }
+9... c5 { Trotz Se5 greifst du d4 mit dem c-Bauern an. [%cal Gc5d4] [%hint Greif die weiße Mitte von der Seite an.] }
+10. c3 { Weiß stützt d4. }
+10... Nc6 { Du forderst den starken Se5 zum Tausch. [%cal Gc6e5] [%hint Welche Figur kann den Springer e5 herausfordern?] }
+*

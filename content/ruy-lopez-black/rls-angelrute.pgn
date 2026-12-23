@@ -1,4 +1,25 @@
 [Event "Ruy Lopez: Angelrute mit 6.h3 h5 (Falle)"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du hältst im Zentrum dagegen und öffnest den Lf8. [%cal Gf8c5] [%hint Antworte symmetrisch mit dem Königsbauern.] } 2. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. } 2... Nc6 { Der Springer verteidigt e5 gegen den weißen Angriff. [%cal Gc6e5] [%hint Deck deinen Bauern mit einer Figur.] } 3. Bb5 { Weiß entwickelt den Läufer nach b5. } 3... a6 { Du fragst den Läufer, ob er tauschen oder weichen will. [%cal Ga6b5] [%hint Befrage den Läufer mit einem Randbauern.] } ( 3... d6 ) 4. Bxc6 { Weiß gibt den Läufer für deinen Springer und deine Bauernstruktur. [%csl Rc6] } 4... dxc6 { Du öffnest der Dame die d-Linie und dem Lc8 Wege. [%cal Gd8d2] [%hint Schlag so, dass deine Dame Luft bekommt.] } 5. O-O { Weiß rochiert und droht jetzt Sxe5. [%cal Rf3e5] } 5... Bg4 { Du fesselst den Sf3, Sxe5 ist damit teuer. [%cal Gg4d1] [%hint Leg den weißen Springer mit dem Läufer fest.] } ( 5... Nf6 $2 { Weiß schlägt einfach auf e5 und du hast einen Bauern weniger. } ) 6. h3 { Weiß zieht den Bauern nach h3 und greift den Läufer g4 an. Droht: hxg4. } 6... h5 { Du deckst den Läufer und lockst Weiß auf g4. [%cal Gh5g4,Gh8h2] [%hint Halte den Läufer mit dem Randbauern fest.] } ( 6... Bxf3 ) 7. hxg4 { Weiß nimmt den Läufer an und lässt die h-Linie öffnen. [%cal Rg4h5] } 7... hxg4 { Du opferst den Läufer für die offene h-Linie. [%cal Gh8h1,Gg4f3] [%hint Nimm zurück und öffne die Linie.] } 8. Nxe5 { Grober Fehler: Weiß jagt e5 und vergisst die h-Linie. [%cal Re5g4] } 8... Qh4 { Die Dame droht Matt auf h1. [%cal Gh4h1,Gh4f2] [%hint Bring die Dame in die offene Linie.] } 9. f4 { Weiß zieht den Bauern nach f4 und kontrolliert e5. Droht: Sxg4. } 9... g3 { Der Bauer nimmt f2 und h2, das Matt folgt. [%cal Gg3f2,Gh4h1] [%hint Riegle dem König das Fluchtfeld ab.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { Du hältst im Zentrum dagegen und öffnest den Lf8. [%cal Gf8c5] [%hint Antworte symmetrisch mit dem Königsbauern.] }
+2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
+2... Nc6 { Der Springer verteidigt e5 gegen den weißen Angriff. [%cal Gc6e5] [%hint Deck deinen Bauern mit einer Figur.] }
+3. Bb5 { Spanisch: Weiß greift den Verteidiger von e5 an. }
+3... a6 { Du fragst den Läufer, ob er tauschen oder weichen will. [%cal Ga6b5] [%hint Befrage den Läufer mit einem Randbauern.] }
+( 3... d6 )
+4. Bxc6 { Weiß gibt den Läufer für deinen Springer und deine Bauernstruktur. [%csl Rc6] }
+4... dxc6 { Du öffnest der Dame die d-Linie und dem Lc8 Wege. [%cal Gd8d2] [%hint Schlag so, dass deine Dame Luft bekommt.] }
+5. O-O { Weiß rochiert und droht jetzt Sxe5. [%cal Rf3e5] }
+5... Bg4 { Du fesselst den Sf3, Sxe5 ist damit teuer. [%cal Gg4d1] [%hint Leg den weißen Springer mit dem Läufer fest.] }
+( 5... Nf6? { Weiß schlägt einfach auf e5 und du hast einen Bauern weniger. } )
+6. h3 { Weiß fragt den Läufer. Mit h5 stellst du eine Falle. Droht: hxg4. [%cal Rh3g4] }
+6... h5 { Du deckst den Läufer und lockst Weiß auf g4. [%cal Gh5g4,Gh8h2] [%hint Halte den Läufer mit dem Randbauern fest.] }
+( 6... Bxf3 )
+7. hxg4 { Weiß nimmt den Läufer an und lässt die h-Linie öffnen. [%cal Rg4h5] }
+7... hxg4 { Du opferst den Läufer für die offene h-Linie. [%cal Gh8h1,Gg4f3] [%hint Nimm zurück und öffne die Linie.] }
+8. Nxe5 { Grober Fehler: Weiß jagt e5 und vergisst die h-Linie. [%cal Re5g4] }
+8... Qh4 { Die Dame droht Matt auf h1. [%cal Gh4h1,Gh4f2] [%hint Bring die Dame in die offene Linie.] }
+9. f4 { Weiß gibt dem König Luft. g3 schließt sie sofort. Droht: Sxg4. [%cal Re5g4] }
+9... g3 { Der Bauer nimmt f2 und h2, das Matt folgt. [%cal Gg3f2,Gh4h1] [%hint Riegle dem König das Fluchtfeld ab.] }
+*

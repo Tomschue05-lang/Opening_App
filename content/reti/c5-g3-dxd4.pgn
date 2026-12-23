@@ -1,4 +1,23 @@
 [Event "Réti Opening: 1...c5 2.c4 Sc6 3.Sc3 g6"]
 [Result "*"]
 
-1. Nf3 { Das Réti-System: Der Springer kontrolliert e5 und d4. [%hint Entwickle den Königsspringer zum Zentrum.] } 1... c5 { Schwarz beansprucht das Feld d4. [%cal Rc5d4] } 2. c4 { Du spiegelst den Flügelbauern und peilst d5 an. [%cal Gc4d5] [%hint Geh mit dem c-Bauern vor.] } 2... Nc6 { Schwarz entwickelt den Springer nach c6. } 3. Nc3 { Der Springer stärkt d5 und e4. [%cal Gc3d5] [%hint Entwickle zum Zentrum hin.] } 3... g6 { Schwarz öffnet mit g6 das Feld für den Läufer (Fianchetto). } 4. g3 { Der Lf1 bekommt seinen Platz auf g2. [%cal Gf1g2] [%hint Plane ein Fianchetto am Königsflügel.] } ( 4. e3 ) 4... Bg7 { Schwarz entwickelt den Läufer nach g7. } 5. Bg2 { Der Läufer wartet hinter dem Springer auf freie Bahn. [%csl Yg2] [%hint Setz den Läufer auf die Diagonale.] } 5... Nf6 { Schwarz entwickelt den Springer nach f6. } 6. O-O { König weg, bevor du das Zentrum öffnest. [%hint Rochiere vor dem Angriff.] } 6... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 7. d4 { Jetzt sprengst du das Zentrum und befreist den Lc1. [%cal Gd4c5] [%hint Stoß mit dem Damenbauern vor.] } ( 7. d3 ) 7... cxd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. Droht: dxc3. } 8. Nxd4 { Der Springer greift den Sc6 an, der Lg2 hilft. [%cal Gd4c6,Gg2c6] [%hint Schlag den Bauern mit dem Springer zurück.] } 8... Nxd4 { Schwarz schlägt den Springer auf d4 und tauscht ab. Droht: Sc6. } 9. Qxd4 { Die Dame steht zentral und schaut auf a7. [%cal Gd4a7] [%hint Nimm den Springer mit der Dame.] } *
+1. Nf3 { Das Réti-System: Der Springer kontrolliert e5 und d4. [%hint Entwickle den Königsspringer zum Zentrum.] }
+1... c5 { Schwarz beansprucht das Feld d4. [%cal Rc5d4] }
+2. c4 { Du spiegelst den Flügelbauern und peilst d5 an. [%cal Gc4d5] [%hint Geh mit dem c-Bauern vor.] }
+2... Nc6 { Schwarz kontrolliert d4. }
+3. Nc3 { Der Springer stärkt d5 und e4. [%cal Gc3d5] [%hint Entwickle zum Zentrum hin.] }
+3... g6 { Schwarz stellt den Läufer nach g7. }
+4. g3 { Der Lf1 bekommt seinen Platz auf g2. [%cal Gf1g2] [%hint Plane ein Fianchetto am Königsflügel.] }
+( 4. e3 )
+4... Bg7 { Schwarz schaut nach d4. }
+5. Bg2 { Der Läufer wartet hinter dem Springer auf freie Bahn. [%csl Yg2] [%hint Setz den Läufer auf die Diagonale.] }
+5... Nf6 { Schwarz kontrolliert d5 und e4. }
+6. O-O { König weg, bevor du das Zentrum öffnest. [%hint Rochiere vor dem Angriff.] }
+6... O-O { Schwarz ist sicher. }
+7. d4 { Jetzt sprengst du das Zentrum und befreist den Lc1. [%cal Gd4c5] [%hint Stoß mit dem Damenbauern vor.] }
+( 7. d3 )
+7... cxd4 { Schwarz tauscht. Droht: dxc3. [%cal Rd4c3] }
+8. Nxd4 { Der Springer greift den Sc6 an, der Lg2 hilft. [%cal Gd4c6,Gg2c6] [%hint Schlag den Bauern mit dem Springer zurück.] }
+8... Nxd4 { Schwarz tauscht noch einmal, deine Dame steht danach stark. }
+9. Qxd4 { Die Dame steht zentral und schaut auf a7. [%cal Gd4a7] [%hint Nimm den Springer mit der Dame.] }
+*

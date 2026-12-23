@@ -1,4 +1,28 @@
 [Event "Scotch Game: 4.Sg5 h6 5.Sxf7 Kxf7 (Falle)"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du hältst das Zentrum und öffnest dem Königsläufer die Bahn. [%csl Yd4] [%hint Antworte mit dem eigenen Königsbauern.] } 2. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. } 2... Nc6 { Der Sf3 greift e5 an, dein Springer deckt. [%cal Gc6e5] [%hint Verteidige den Bauern und entwickle dich.] } 3. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. Droht: dxe5. } 3... exd4 { Du räumst das Zentrum ab und zwingst Weiß zum Zurückschlagen. [%hint Warte nicht: Tausche im Zentrum.] } 4. Ng5 { Weiß greift verfrüht f7 an und verlässt die Entwicklung. [%cal Rg5f7] } 4... h6 { Du fragst den frühen Springer, wo er hin will. [%cal Gh6g5] [%hint Vertreib den Angreifer von f7.] } ( 4... Nf6 $2 { Nach Lc4 und Abtausch im Zentrum fällt dein Bauer d4. } ) ( 4... f6 $2 { Der f-Bauer lockert deinen König, Weiß zieht einfach zurück. } ) 5. Nxf7 { Weiß opfert auf f7 und bedroht Dame und Turm. [%cal Rf7d8,Rf7h8] } 5... Kxf7 { Du nimmst den Springer, denn Weiß hat nur Schachs. [%csl Yf7] [%hint Das Opfer ist falsch, greif zu.] } 6. Bc4+ { Weiß entwickelt den Läufer nach c4 und gibt Schach. } 6... d5 { Blockt das Schach und greift Lc4 und e4 an. [%cal Gd5c4,Gd5e4] [%hint Stell einen Bauern dazwischen.] } ( 6... Ke8 $2 { Nach Dh5+ und Dxg6+ wird dein König überrannt. } ) ( 6... Ke7 $2 { Mit c3 öffnet Weiß die Stellung gegen deinen König. } ) 7. Bxd5+ { Weiß schlägt den Bauern auf d5 und gibt Schach. } 7... Be6 { Der Läufer blockt und greift den Ld5 an. [%cal Ge6d5] [%hint Decke das Schach mit dem Damenläufer.] } 8. Qh5+ { Weiß stellt die Dame nach h5 und gibt Schach. } 8... g6 { Blockt das Schach und greift die Dame an. [%cal Gg6h5] [%hint Jage die Dame mit einem Bauern.] } 9. Bxe6+ { Weiß schlägt den Läufer auf e6 und gibt Schach. } 9... Kxe6 { Der König schlägt zurück, du behältst die Figur. [%csl Ye6] [%hint Räume den Läufer ab.] } 10. Qxg6+ { Weiß schlägt den Bauern auf g6 und gibt Schach. } 10... Qf6 { Die Dame tritt dazwischen und greift die weiße Dame an. [%cal Gf6g6,Gf6f2] [%hint Tritt mit der Dame dazwischen und greif an.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { Du hältst das Zentrum und öffnest dem Königsläufer die Bahn. [%csl Yd4] [%hint Antworte mit dem eigenen Königsbauern.] }
+2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
+2... Nc6 { Der Sf3 greift e5 an, dein Springer deckt. [%cal Gc6e5] [%hint Verteidige den Bauern und entwickle dich.] }
+3. d4 { Schottisch: Weiß öffnet sofort die Mitte. Droht: d5. [%cal Rd4d5] }
+3... exd4 { Du räumst das Zentrum ab und zwingst Weiß zum Zurückschlagen. [%hint Warte nicht: Tausche im Zentrum.] }
+4. Ng5 { Weiß greift verfrüht f7 an und verlässt die Entwicklung. [%cal Rg5f7] }
+4... h6 { Du fragst den frühen Springer, wo er hin will. [%cal Gh6g5] [%hint Vertreib den Angreifer von f7.] }
+( 4... Nf6? { Nach Lc4 und Abtausch im Zentrum fällt dein Bauer d4. } )
+( 4... f6? { Der f-Bauer lockert deinen König, Weiß zieht einfach zurück. } )
+5. Nxf7 { Weiß opfert auf f7 und bedroht Dame und Turm. [%cal Rf7d8,Rf7h8] }
+5... Kxf7 { Du nimmst den Springer, denn Weiß hat nur Schachs. [%csl Yf7] [%hint Das Opfer ist falsch, greif zu.] }
+6. Bc4+ { Weiß gibt Schach. Mit d5 gibst du einen Bauern für Entwicklung. }
+6... d5 { Blockt das Schach und greift Lc4 und e4 an. [%cal Gd5c4,Gd5e4] [%hint Stell einen Bauern dazwischen.] }
+( 6... Ke8? { Nach Dh5+ und Dxg6+ wird dein König überrannt. } )
+( 6... Ke7? { Mit c3 öffnet Weiß die Stellung gegen deinen König. } )
+7. Bxd5+ { Weiß gibt noch ein Schach. }
+7... Be6 { Der Läufer blockt und greift den Ld5 an. [%cal Ge6d5] [%hint Decke das Schach mit dem Damenläufer.] }
+8. Qh5+ { Weiß lockt g6 heraus. }
+8... g6 { Blockt das Schach und greift die Dame an. [%cal Gg6h5] [%hint Jage die Dame mit einem Bauern.] }
+9. Bxe6+ { Weiß tauscht den Läufer. }
+9... Kxe6 { Der König schlägt zurück, du behältst die Figur. [%csl Ye6] [%hint Räume den Läufer ab.] }
+10. Qxg6+ { Weiß hat Bauern für die Figur. Df6 bietet den Damentausch an. }
+10... Qf6 { Die Dame tritt dazwischen und greift die weiße Dame an. [%cal Gf6g6,Gf6f2] [%hint Tritt mit der Dame dazwischen und greif an.] }
+*

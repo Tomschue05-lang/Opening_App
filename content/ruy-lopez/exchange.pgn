@@ -1,4 +1,23 @@
 [Event "Spanisch: Abtauschvariante"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. [%hint Erobere Raum im Zentrum.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Bring den Königsspringer ins Spiel.] } 2... Nc6 { Schwarz entwickelt den Springer nach c6. } 3. Bb5 { Die Spanische Partie: Druck auf den Sc6, der e5 deckt. [%cal Gb5c6,Gc6e5] [%hint Entwickle den Läufer mit Druck auf den Deckungsspringer.] } 3... a6 { Schwarz zieht den Bauern nach a6 und greift den Läufer b5 an. Droht: axb5. } 4. Bxc6 { Du zerstörst die schwarze Bauernstruktur. [%cal Gb5c6] [%hint Tausche gegen den Springer.] } 4... dxc6 { Schwarz schlägt den Läufer auf c6 und gewinnt Material. } 5. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: Sxe5. [%hint Bring den König in Sicherheit.] } 5... f6 { Schwarz deckt e5 und bleibt solide. } 6. d4 { Du öffnest das Zentrum: Dein e4 gegen schwache Doppelbauern. [%cal Gd4e5] [%hint Besetze das Zentrum mit einem Bauern.] } 6... exd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. } 7. Nxd4 { Weiß schlägt den Bauern auf d4 und tauscht ab. [%hint Nimm die Figur zurück.] } 7... c5 { Schwarz zieht den Bauern nach c5 und greift den Springer d4 an. Droht: cxd4. } 8. Nb3 { Weiß zieht den Springer nach b3. Droht: Dh5+. [%hint Bring den Springer auf ein aktives Feld.] } 8... Qxd1 { Schwarz schlägt die Dame auf d1 und tauscht ab. Droht: Dd8. } 9. Rxd1 { Weiß schlägt die Dame auf d1 und gewinnt Material. Droht: Lf4. [%hint Nimm die Figur zurück.] } 9... Bg4 { Schwarz entwickelt den Läufer nach g4 und greift den Turm d1 an. Droht: Lxd1. } 10. f3 { Der Bauer fragt den Läufer und stützt e4. [%cal Gf2f3] [%hint Vertreib den Läufer mit einem Bauern.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Erobere Raum im Zentrum.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Bring den Königsspringer ins Spiel.] }
+2... Nc6 { Schwarz deckt e5. }
+3. Bb5 { Die Spanische Partie: Druck auf den Sc6, der e5 deckt. [%cal Gb5c6,Gc6e5] [%hint Entwickle den Läufer mit Druck auf den Deckungsspringer.] }
+3... a6 { Schwarz fragt den Läufer sofort. Droht: axb5. [%cal Ra6b5] }
+4. Bxc6 { Du zerstörst die schwarze Bauernstruktur. [%cal Gb5c6] [%hint Tausche gegen den Springer.] }
+4... dxc6 { Schwarz nimmt zurück, du hast die bessere Bauernstruktur. [%csl Rc6,Rc7] }
+5. O-O { Du rochierst, denn jetzt hängt e5 wirklich. Droht: Sxe5. [%cal Gf3e5] }
+5... f6 { Schwarz deckt e5 und bleibt solide. }
+6. d4 { Du öffnest das Zentrum: Dein e4 gegen schwache Doppelbauern. [%cal Gd4e5] [%hint Besetze das Zentrum mit einem Bauern.] }
+6... exd4 { Schwarz tauscht. }
+7. Nxd4 { Du nimmst zurück. Am Königsflügel hast du einen Bauern mehr. [%cal Gd4e6] }
+7... c5 { Schwarz jagt den Springer. Droht: cxd4. [%cal Rc5d4] }
+8. Nb3 { Der Springer weicht aus. Droht: Dh5+. [%cal Gd1h5] }
+8... Qxd1 { Schwarz tauscht die Damen. }
+9. Rxd1 { Du nimmst zurück und hast das bessere Endspiel. [%cal Gd1d8] }
+9... Bg4 { Schwarz greift den Turm an. Droht: Lxd1. [%cal Rg4d1] }
+10. f3 { Der Bauer fragt den Läufer und stützt e4. [%cal Gf2f3] [%hint Vertreib den Läufer mit einem Bauern.] }
+*

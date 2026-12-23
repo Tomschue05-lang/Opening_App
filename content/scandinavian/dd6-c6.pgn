@@ -1,4 +1,26 @@
 [Event "Skandinavisch mit Schwarz: 3...Dd6 5...c6"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Bauern e4 an. Droht: dxe4. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] } 2. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: Lb5+. } 2... Qxd5 { Schwarz schlägt den Bauern auf d5 und gewinnt Material. [%hint Nimm mit der Dame zurück.] } 3. Nc3 { Weiß entwickelt den Springer nach c3 und greift die Dame d5 an. Droht: Sxd5. } 3... Qd6 { Schwarz stellt die Dame nach d6. [%hint Aktiviere die Dame, ohne sie zu gefährden.] } 4. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. } 4... Nf6 { Schwarz entwickelt den Springer nach f6. [%cal Gf6d5] [%hint Bring den Königsspringer ins Spiel.] } 5. Nf3 { Weiß entwickelt den Springer nach f3. } 5... c6 { Stützt d5 und macht Platz für die Dame. [%cal Gc6d5] [%hint Stütze das Zentrum und gib der Dame Raum.] } 6. Ne5 { Weiß zieht den Springer nach e5. } 6... Nbd7 { Tausch den Eindringling. [%cal Gd7e5] [%hint Greif den Springer e5 an.] } 7. Nc4 { Weiß zieht den Springer nach c4 und greift die Dame d6 an. Droht: Sxd6+. } 7... Qc7 { Dame weicht aus. [%hint Bring die Dame auf ein sicheres Feld.] } 8. Qf3 { Weiß stellt die Dame nach f3. Droht: Lf4. } 8... Nb6 { Der Springer greift Sc4 an. [%hint Spring nach b6.] } 9. Bf4 { Weiß entwickelt den Läufer nach f4 und greift die Dame c7 an. Droht: Lxc7. } 9... Qd7 { Stell die Dame in Sicherheit. [%hint Aktiviere die Dame, ohne sie zu gefährden.] } 10. Nxb6 { Weiß schlägt den Springer auf b6 und tauscht ab. Droht: Sxa8. } 10... axb6 { Offene a-Linie für den Turm. [%hint Gewinne den Springer mit einem Bauernschlag.] } 11. O-O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. Droht: d5. } 11... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. [%csl Ye6] [%hint Stütze d5 mit dem e-Bauern.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Bauern e4 an. Droht: dxe4. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
+2. exd5 { Weiß nimmt den Bauern. }
+2... Qxd5 { Schwarz schlägt den Bauern auf d5 und gewinnt Material. [%hint Nimm mit der Dame zurück.] }
+3. Nc3 { Weiß entwickelt den Springer nach c3 und greift die Dame d5 an. Droht: Sxd5. }
+3... Qd6 { Schwarz stellt die Dame nach d6. [%hint Aktiviere die Dame, ohne sie zu gefährden.] }
+4. d4 { Weiß nimmt die Mitte. }
+4... Nf6 { Du entwickelst und kontrollierst d5. [%cal Gf6d5] [%hint Bring den Königsspringer ins Spiel.] }
+5. Nf3 { Weiß entwickelt. }
+5... c6 { Stützt d5 und macht Platz für die Dame. [%cal Gc6d5] [%hint Stütze das Zentrum und gib der Dame Raum.] }
+6. Ne5 { Weiß besetzt e5. Mit Sbd7 fragst du den Springer. }
+6... Nbd7 { Tausch den Eindringling. [%cal Gd7e5] [%hint Greif den Springer e5 an.] }
+7. Nc4 { Der Springer jagt deine Dame. Droht: Sxd6+. [%cal Rc4d6] }
+7... Qc7 { Dame weicht aus. [%hint Bring die Dame auf ein sicheres Feld.] }
+8. Qf3 { Weiß bereitet Lf4 vor. Droht: Lf4. [%cal Rc1f4] }
+8... Nb6 { Der Springer greift Sc4 an. [%hint Spring nach b6.] }
+9. Bf4 { Weiß greift die Dame an. Droht: Lxc7. [%cal Rf4c7] }
+9... Qd7 { Stell die Dame in Sicherheit. [%hint Aktiviere die Dame, ohne sie zu gefährden.] }
+10. Nxb6 { Weiß tauscht. Droht: Sxa8. [%cal Rb6a8] }
+10... axb6 { Offene a-Linie für den Turm. [%hint Gewinne den Springer mit einem Bauernschlag.] }
+11. O-O-O { Weiß rochiert lang. Droht: d5. [%cal Rd4d5] }
+11... e6 { Du bremst d5. [%cal Ge6d5] }
+*

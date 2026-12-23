@@ -1,4 +1,23 @@
 [Event "Réti Opening: 2...c6: Fianchetto mit g3"]
 [Result "*"]
 
-1. Nf3 { Das Réti-System: Der Springer kontrolliert e5 und d4. [%hint Bring den Königsspringer ins Spiel.] } 1... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und kontrolliert e4. } 2. c4 { c4 greift d5 an. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] } 2... c6 { Schwarz zieht den Bauern nach c6 und kontrolliert d5. } 3. b3 { b3 bereitet Lb2 vor. [%cal Gb2b3] [%hint Bereite den Läufer auf der langen Diagonale vor.] } 3... Nf6 { Schwarz entwickelt den Springer nach f6. } 4. g3 { Das Fianchetto stützt das Zentrum. [%hint Bereite das Fianchetto vor.] } 4... Bf5 { Schwarz entwickelt den Läufer nach f5. } 5. Bg2 { Der Läufer zielt nach d5. [%cal Gg2d5] [%hint Bring den Läufer auf die lange Diagonale.] } 5... e6 { Schwarz zieht den Bauern nach e6 und kontrolliert d5. } 6. O-O { Weiß rochiert: Der König steht sicher, der Turm kommt ins Spiel. [%hint Bring den König in Sicherheit.] } 6... Nbd7 { Schwarz entwickelt den Springer nach d7. } 7. Bb2 { Der Läufer wirkt auf der Diagonale. [%cal Gb2g7] [%hint Bring den Läufer auf die lange Diagonale.] } 7... Be7 { Schwarz entwickelt den Läufer nach e7. } 8. d3 { Weiß zieht den Bauern nach d3 und kontrolliert e4. [%hint Stütze das Zentrum und öffne den Läufer.] } 8... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 9. Nbd2 { Weiß entwickelt den Springer nach d2. [%hint Bring den Damenspringer ins Spiel.] } 9... h6 { Schwarz zieht den Bauern nach h6. } 10. Qc2 { Die Dame hält f5 im Auge. [%cal Gd1c2] [%hint Bring die Dame auf ein sicheres Feld.] } *
+1. Nf3 { Das Réti-System: Der Springer kontrolliert e5 und d4. [%hint Bring den Königsspringer ins Spiel.] }
+1... d5 { Schwarz besetzt die Mitte. }
+2. c4 { c4 greift d5 an. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] }
+2... c6 { Schwarz stützt d5. }
+3. b3 { b3 bereitet Lb2 vor. [%cal Gb2b3] [%hint Bereite den Läufer auf der langen Diagonale vor.] }
+3... Nf6 { Schwarz deckt d5. }
+4. g3 { Das Fianchetto stützt das Zentrum. [%hint Bereite das Fianchetto vor.] }
+4... Bf5 { Schwarz entwickelt den Läufer vor e6. }
+5. Bg2 { Der Läufer zielt nach d5. [%cal Gg2d5] [%hint Bring den Läufer auf die lange Diagonale.] }
+5... e6 { Schwarz stützt d5. }
+6. O-O { Dein König ist sicher. [%cal Gd2d3] }
+6... Nbd7 { Schwarz bereitet e5 vor. }
+7. Bb2 { Der Läufer wirkt auf der Diagonale. [%cal Gb2g7] [%hint Bring den Läufer auf die lange Diagonale.] }
+7... Be7 { Schwarz macht die Rochade frei. }
+8. d3 { Du kontrollierst e4. [%cal Gd3e4] }
+8... O-O { Schwarz ist sicher. }
+9. Nbd2 { Du bereitest e4 vor. [%cal Ge2e4] }
+9... h6 { Schwarz gibt dem Lf5 ein Feld auf h7. }
+10. Qc2 { Die Dame hält f5 im Auge. [%cal Gd1c2] [%hint Bring die Dame auf ein sicheres Feld.] }
+*

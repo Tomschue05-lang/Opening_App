@@ -1,4 +1,25 @@
 [Event "Scotch Game: Lolli: 4...Sxd4 5.Dxd4 mit langer Rochade"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. [%hint Besetze das Zentrum mit einem Bauern.] } 1... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. } 2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer zum Zentrum.] } 2... Nc6 { Schwarz entwickelt den Springer nach c6. } 3. d4 { Die Schottische Partie: Du öffnest sofort das Zentrum. [%cal Gd4e5] [%hint Stoß mit dem d-Bauern ins Zentrum.] } 3... exd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. Droht: Sf6. } 4. Nxd4 { Du holst den Bauern zurück, der Springer steht zentral. [%cal Gf3d4] [%hint Gleiche das Material aus.] } 4... Nxd4 { Schwarz tauscht Springer und lädt deine Dame ins Zentrum ein. [%csl Yd4] } 5. Qxd4 { Die Dame steht mächtig im Zentrum und drückt auf g7. [%cal Gd4g7] [%hint Hol die getauschte Figur zurück.] } 5... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. } 6. Nc3 { Entwickelt und deckt e4, die Dame bleibt stehen. [%cal Gc3e4] [%hint Entwickle und stütz deinen e-Bauern.] } ( 6. e5 $2 { Nach ...De7 gerät dein Vorstoß unter Druck, Schwarz steht besser. } ) 6... Nf6 { Schwarz entwickelt den Springer nach f6. } 7. Bg5 { Fesselt den Sf6 an die Dame. [%cal Gg5f6] [%hint Binde den Springer an die Dame.] } ( 7. e5 $2 { Zu früh: Schwarz tauscht auf e5 und steht gut. } ) 7... Be7 { Schwarz entwickelt den Läufer nach e7. } 8. O-O-O { Der Turm kommt auf die d-Linie, e5 liegt in der Luft. [%cal Gd1d6] [%hint Bring König und Turm in einem Zug.] } 8... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. } 9. e5 { Der Vorstoß greift den Sf6 an und nimmt Raum. [%cal Ge5f6] [%hint Sprenge das Zentrum gegen den Springer.] } 9... dxe5 { Schwarz schlägt den Bauern auf e5 und tauscht ab. Droht: exd4. } 10. Qxe5 { Die Dame nimmt zurück, dein Turm zielt auf d8. [%cal Gd1d8] [%hint Schlag zurück und öffne die d-Linie.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit einem Bauern.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer zum Zentrum.] }
+2... Nc6 { Schwarz deckt e5. }
+3. d4 { Die Schottische Partie: Du öffnest sofort das Zentrum. [%cal Gd4e5] [%hint Stoß mit dem d-Bauern ins Zentrum.] }
+3... exd4 { Schwarz nimmt. }
+4. Nxd4 { Du holst den Bauern zurück, der Springer steht zentral. [%cal Gf3d4] [%hint Gleiche das Material aus.] }
+4... Nxd4 { Schwarz tauscht Springer und lädt deine Dame ins Zentrum ein. [%csl Yd4] }
+5. Qxd4 { Die Dame steht mächtig im Zentrum und drückt auf g7. [%cal Gd4g7] [%hint Hol die getauschte Figur zurück.] }
+5... d6 { Schwarz stoppt e5. }
+6. Nc3 { Entwickelt und deckt e4, die Dame bleibt stehen. [%cal Gc3e4] [%hint Entwickle und stütz deinen e-Bauern.] }
+( 6. e5? { Nach ...De7 gerät dein Vorstoß unter Druck, Schwarz steht besser. } )
+6... Nf6 { Schwarz entwickelt und kontrolliert d5. }
+7. Bg5 { Fesselt den Sf6 an die Dame. [%cal Gg5f6] [%hint Binde den Springer an die Dame.] }
+( 7. e5? { Zu früh: Schwarz tauscht auf e5 und steht gut. } )
+7... Be7 { Schwarz löst die Fesselung. }
+8. O-O-O { Der Turm kommt auf die d-Linie, e5 liegt in der Luft. [%cal Gd1d6] [%hint Bring König und Turm in einem Zug.] }
+8... O-O { Schwarz ist sicher. }
+9. e5 { Der Vorstoß greift den Sf6 an und nimmt Raum. [%cal Ge5f6] [%hint Sprenge das Zentrum gegen den Springer.] }
+9... dxe5 { Schwarz nimmt. Deine Dame holt den Bauern zurück. Droht: exd4. [%cal Re5d4] }
+10. Qxe5 { Die Dame nimmt zurück, dein Turm zielt auf d8. [%cal Gd1d8] [%hint Schlag zurück und öffne die d-Linie.] }
+*
