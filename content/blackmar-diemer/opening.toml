@@ -31,9 +31,9 @@ title = "Teichmann-Verteidigung 5...Lg4"
 intro = "Nach dem Läufertausch auf f3 rochierst du lang und stürmst mit g4-g5."
 [variations.summary]
 why = "Lange Rochade und g4-g5 treiben Schwarz zurück, bevor sein Bauernvorteil zählt."
-my_ideas = ["Sd5 greift e7 an [%cal Gd5e7]", "Lf1-d3 zielt auf h7 [%cal Gf1d3]", "Df3 drückt auf f7 [%cal Gf3f7]"]
+my_ideas = ["Sd5 greift e7 an [%cal Gd5e7]", "Lf1-d3 zielt auf h7 [%cal Gf1d3]", "h4 deckt g5 und stützt den Angriff [%cal Gh3h4]"]
 opponent_ideas = ["...Lxg5 nimmt den Bauern [%cal Re7g5]"]
-continuation = "12...cxd5 13.Ld3: aktive Figuren für den Bauern."
+continuation = "12...cxd5 13.h4: Du hältst g5 und hast Angriff für den Bauern."
 
 [[variations]]
 id = "euwe"
@@ -43,9 +43,9 @@ title = "Euwe-Verteidigung 5...e6"
 intro = "Lg5 fesselt den Springer f6, Ld3 und Dh4 zielen auf den König."
 [variations.summary]
 why = "Schnelle Entwicklung und Lg5 geben dir Druck auf f6 und h7."
-my_ideas = ["Dh4 gegen den Springer f6 [%cal Ge1h4]", "Ld3 zielt auf h7 [%cal Gd3h7]", "Lxf6 zerstört die Deckung [%cal Gg5f6]"]
+my_ideas = ["Dh4 gegen den Springer f6 [%cal Ge1h4]", "Ld3 zielt auf h7 [%cal Gd3h7]", "Se5 bringt den Springer in den Angriff [%cal Gf3e5]"]
 opponent_ideas = ["...c5 greift d4 an [%cal Rc7c5]", "...Sd5 tauscht Figuren [%cal Rf6d5]"]
-continuation = "9...c5 10.Lxf6: Druck gegen den schwarzen König."
+continuation = "9...c5 10.Dh4 Te8 11.Se5: Du hast Angriff für den Bauern."
 
 [[variations]]
 id = "studier"
@@ -55,9 +55,9 @@ title = "Bogoljubow-Verteidigung 5...g6, Studier-Angriff"
 intro = "Lc4, kurze Rochade und De1-h4 gegen den fianchettierten König."
 [variations.summary]
 why = "Schwarz rochiert in dein Feuer: De1-h4 und Lc4 zielen auf den Königsflügel."
-my_ideas = ["Dh4 zielt auf h7 [%cal Gh4h7]", "Lc4 drückt auf f7 [%cal Gc4f7]", "Sf3 und d4 halten das Zentrum [%cal Gf3e5]"]
-opponent_ideas = ["...Sxd4 gewinnt den Bauern [%cal Rc6d4]", "...Lg4 fesselt den Sf3 [%cal Rc8g4]"]
-continuation = "9...Lg4 10.Lg5: Entwicklungsvorsprung gegen den König."
+my_ideas = ["Dh4 zielt auf h7 [%cal Gh4h7]", "Lc4 drückt auf f7 [%cal Gc4f7]", "Lh6 tauscht den Verteidiger Lg7 [%cal Gc1h6]"]
+opponent_ideas = ["...Lf5 greift c2 an [%cal Rc8f5]", "...Lg4 fesselt den Sf3 [%cal Rc8g4]"]
+continuation = "9...Lg4 10.Se2: Du behältst Angriffschancen, Schwarz steht mit dem Mehrbauern besser."
 
 [[variations]]
 id = "bogoljubow-lf4"
@@ -69,7 +69,7 @@ intro = "Lf4, Dd2 und lange Rochade: ein ruhigerer Aufbau gegen g6."
 why = "Lf4 und Dd2 bereiten die lange Rochade und einen Bauernsturm vor."
 my_ideas = ["h4-h5 öffnet die h-Linie [%cal Gh2h4]", "Lh6 tauscht den Fianchetto-Läufer [%cal Gf4h6]", "Le5 gegen Lg7 [%cal Gf4e5]"]
 opponent_ideas = ["...c5 greift d4 an [%cal Rc7c5]", "...Sc6 drückt auf d4 [%cal Rb8c6]"]
-continuation = "8...c5 9.dxc5: Zentrum öffnen, Entwicklung nutzen."
+continuation = "8...c5 9.d5: Du nimmst Raum im Zentrum, Schwarz hat einen Bauern mehr."
 
 [[variations]]
 id = "gunderam"
@@ -103,9 +103,9 @@ title = "Vienna-Verteidigung 4...Lf5"
 intro = "g4 jagt den Läufer, g5 vertreibt den Springer, dann fällt e4."
 [variations.summary]
 why = "Mit g4-g5 gewinnst du Tempi und holst den Bauern zurück."
-my_ideas = ["Le3-g5 nutzt die offene Diagonale [%cal Ge3g5]", "Ld3 gegen den Läufer g6 [%cal Gf1d3]"]
+my_ideas = ["Dd2 und lange Rochade [%cal Gd1d2,Ge1c1]", "Ld3 gegen den Läufer g6 [%cal Gf1d3]"]
 opponent_ideas = ["...Lb4 fesselt den Sc3 [%cal Rf8b4]"]
-continuation = "9...Lb4 10.Ld3: Raumvorteil, Schwarz hat keine Rochade."
+continuation = "9...Lb4 10.Ld3: Die Stellung ist ausgeglichen, du hast mehr Raum."
 
 [[variations]]
 id = "okelly"
@@ -115,9 +115,9 @@ title = "O'Kelly-Verteidigung 4...c6"
 intro = "Lc4 entwickelt, fxe4 holt den Bauern zurück."
 [variations.summary]
 why = "Du holst den Bauern zurück und hast die bessere Entwicklung."
-my_ideas = ["Lc4 zielt auf f7 [%cal Gc4f7]", "Dd3 gegen den Springer e4 [%cal Gd1d3]", "Le3 stützt d4 [%cal Gc1e3]"]
-opponent_ideas = ["...Ld6 [%cal Rf8d6]"]
-continuation = "9...Ld6 10.Le3: Entwicklungsvorsprung."
+my_ideas = ["De2 greift den Se4 an [%cal Gd1e2]", "Dd3 gegen den Springer e4 [%cal Gd1d3]", "Le3 stützt d4 [%cal Gc1e3]"]
+opponent_ideas = ["...Ld6 entwickelt und zielt auf h2 [%cal Rf8d6]"]
+continuation = "9...Ld6 10.De2 Sf6 11.Se5: Dein Springer steht stark und du hast die f-Linie."
 
 [[variations]]
 id = "lemberger"
@@ -128,7 +128,7 @@ intro = "dxe5 tauscht die Damen. Nimmt Schwarz zu früh auf e5, gewinnst du eine
 [variations.summary]
 why = "Schwarz musste zuerst 8...0-0-0+ spielen, erst dann auf e5 nehmen."
 my_ideas = ["Td1 fordert die d-Linie [%cal Ga1d1]", "Lg4+ gibt Schach [%cal Ge2g4]"]
-opponent_ideas = ["...Se7 greift nichts an, entwickelt nur [%cal Rg8e7]", "...f6 jagt den Läufer [%cal Rf7f6]"]
+opponent_ideas = ["...Se7 entwickelt den Springer [%cal Rg8e7]", "...f6 jagt den Läufer [%cal Rf7f6]"]
 continuation = "10...f6 11.Lg4+ Kb8 12.Lg3: Du hast eine Figur mehr."
 
 [[variations]]
@@ -138,10 +138,10 @@ group = "fianchetto"
 title = "Bogoljubow-Verteidigung, Nimzowitsch-Angriff 7.Se5"
 intro = "Se5 blockiert den Lg7, Lf4 und Sxc6 zerstören die Bauern."
 [variations.summary]
-why = "Se5 sperrt die Diagonale des Fianchetto-Läufers."
-my_ideas = ["Lf4 aktiviert den Läufer [%cal Gf4e5]", "Dd2 und Tae1 [%cal Gd1d2]"]
-opponent_ideas = ["...Sd5 [%cal Rf6d5]"]
-continuation = "10...Sd5 11.Lg3: ein Bauer für Entwicklung."
+why = "Der Tausch auf c6 hat die schwarzen Bauern zerrissen, dafür hast du einen Bauern weniger."
+my_ideas = ["Le5 stellt sich dem Lg7 entgegen [%cal Gf4e5]", "Dd2 und Tae1 [%cal Gd1d2]"]
+opponent_ideas = ["...Sd5 greift Lf4 und Sc3 an [%cal Rf6d5]"]
+continuation = "10...Sd5 11.Lxd5 cxd5: Schwarz hat einen Bauern mehr und steht besser."
 
 [[variations]]
 id = "franzoesisch"
@@ -151,9 +151,9 @@ title = "2...e6 3.Sc3: Französisch-Struktur"
 intro = "Nach 3...Sf6 4.e5 spielst du eine Vorstoßvariante mit f4."
 [variations.summary]
 why = "Du gehst in eine Französisch-Vorstoßstruktur mit Raumvorteil."
-my_ideas = ["f4 stützt e5 [%cal Gf4e5]", "Ld3 [%cal Gf1d3]"]
+my_ideas = ["f4 stützt e5 [%cal Gf4e5]", "Dd2 und lange Rochade [%cal Gd1d2,Ge1c1]"]
 opponent_ideas = ["...cxd4 gegen d4 [%cal Rc5d4]"]
-continuation = "7...cxd4 8.Sxd4: Raumvorteil."
+continuation = "7...cxd4 8.Sxd4: Du hast mehr Raum am Königsflügel."
 
 [[variations]]
 id = "caro"
@@ -163,8 +163,8 @@ title = "2...c6 3.Sc3: Caro-Kann-Struktur"
 intro = "Nach 3...dxe4 4.Sxe4 Lf5 vertreibst du den Läufer mit Sg3 und h4."
 [variations.summary]
 why = "h4-h5 gewinnt Raum und Tempi gegen den Läufer."
-my_ideas = ["Dd3 zielt auf h7 [%cal Gd3h7]", "Le3 [%cal Gc1e3]"]
-opponent_ideas = ["...Sgf6 [%cal Rg8f6]"]
+my_ideas = ["Lf4 entwickelt den letzten Läufer [%cal Gc1f4]", "Danach folgt die lange Rochade [%cal Gc1f4,Ge1c1]"]
+opponent_ideas = ["...e6 und ...Sgf6 entwickeln [%cal Re7e6,Rg8f6]"]
 continuation = "10...Sgf6: klassisches Caro-Kann mit Raumvorteil."
 
 [[variations]]
