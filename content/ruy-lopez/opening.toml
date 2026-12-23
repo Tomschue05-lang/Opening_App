@@ -22,6 +22,11 @@ id = "other"
 name = "Abtausch und andere Antworten"
 description = "Der Tausch auf c6 und die selteneren dritten Züge"
 
+[[groups]]
+id = "andere-seite"
+name = "Mit Schwarz spielen"
+description = "Dieselbe Eröffnung aus der Sicht von Schwarz"
+
 [[variations]]
 id = "chigorin"
 file = "chigorin.pgn"
@@ -153,3 +158,28 @@ why = "Mit d4 und c3 hast du ein großes Zentrum."
 my_ideas = ["Sc3 greift d5 an [%cal Gb1c3]", "Lxc6+ [%cal Gb5c6]"]
 opponent_ideas = ["...Dd7 [%cal Rd8d7]", "...f6 vertreibt Lg5 [%cal Rf7f6]"]
 continuation = "10.Lg5: Weiß hat leicht mehr Raum."
+
+[[variations]]
+id = "steinitz-d4-lg5"
+file = "steinitz-d4-lg5.pgn"
+group = "other"
+title = "Steinitz 3...d6 4.d4 und 9.Lg5"
+intro = "Schwarz stützt e5 passiv. Du öffnest das Zentrum und tauschst."
+quiz = "Welches Feld ist ein starker Vorposten für deinen Springer? [%cal Gc3d5]"
+[variations.summary]
+why = "Du hast mehr Raum und die aktiveren Figuren."
+my_ideas = ["Lange rochieren bringt den Turm auf die d-Linie [%cal Ge1c1]", "Sd5 besetzt den Vorposten [%cal Gc3d5]", "Lxf6 kann Schwarz die Bauern zerreißen [%cal Gg5f6]"]
+opponent_ideas = ["...Le7 entwickelt und bereitet die Rochade vor [%cal Rf8e7]", "...c6 nimmt dir d5 [%cal Rc7c6]"]
+continuation = "9...Le7 10.0-0-0 0-0 11.e5: Du stehst etwas besser."
+
+[[variations]]
+id = "klassisch-lc5-lg5"
+file = "klassisch-lc5-lg5.pgn"
+group = "other"
+title = "Klassisch 3...Lc5: c3 und d4"
+intro = "Schwarz entwickelt den Läufer. Du baust mit c3 und d4 ein Zentrum."
+[variations.summary]
+why = "Das Bauernpaar in der Mitte gibt dir Raum und Zeit."
+my_ideas = ["Sd5 nutzt den Raumvorteil [%cal Gc3d5]", "Lxc6 nimmt einen Verteidiger [%cal Gb5c6]", "Te1 stützt den Bauern e4 [%cal Gf1e1]"]
+opponent_ideas = ["...0-0 bringt den König in Sicherheit [%cal Re8g8]", "...f6 fragt deinen Lg5 [%cal Rf7f6]"]
+continuation = "9...0-0 10.h3 Le8 11.Lc4: Du stehst etwas besser."

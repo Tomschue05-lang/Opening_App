@@ -1,0 +1,14 @@
+[Event "Center Game and Danish Gambit: 3.Dxd4 Sc6 4.De3 mit ...Lb4"]
+[Result "*"]
+
+1. e4 e5 { Du stellst einen Bauern ins Zentrum und öffnest den Lf8. [%cal Ge5d4,Ge5f4] [%hint Beantworte den Königsbauern symmetrisch.] }
+2. d4 exd4 { Du schlägst den Zentrumsbauern und fragst, wie Weiß zurückholt. [%csl Yd4] [%hint Nimm den angebotenen Bauern mit.] }
+3. Qxd4 Nc6 { Mit Tempo entwickeln: Die Dame muss weichen. [%cal Gc6d4] [%hint Greif die Dame mit einer Figur an.] }
+4. Qe3 Nf6 { Der Springer kommt mit Angriff auf e4. [%cal Gf6e4] [%hint Entwickle gegen den weißen Königsbauern.] }
+( 4... b6? { Zu langsam: Weiß entwickelt sich mit Sc3 und steht angenehmer. } )
+5. Nc3 Bb4 { Du fesselst den Sc3, der e4 decken soll. [%cal Gb4c3] [%hint Binde den Verteidiger des e-Bauern.] }
+( 5... b6? { Zu langsam: Mit e5 greift Weiß deinen Sf6 an. } )
+6. Bd2 O-O { Du bringst den König weg und den Turm ins Spiel. [%cal Gf8e8] [%hint Sichere zuerst deinen König.] }
+7. O-O-O Re8 { Der Turm nimmt e4 ins Visier und zielt auf die Dame. [%cal Ge8e4] [%hint Stell eine Schwerfigur auf die e-Linie.] }
+8. Bc4 d6 { Du öffnest den Lc8, damit er tauschen kann. [%cal Gc8e6] [%hint Mach dem letzten Läufer Platz.] }
+*

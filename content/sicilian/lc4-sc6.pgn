@@ -1,0 +1,14 @@
+[Event "Sicilian Defense: 2...Sc6 3.Lc4: ruhig mit ...e6 und ...d5"]
+[Result "*"]
+
+1. e4 c5 { Asymmetrisch: c5 kämpft um d4, ohne e5 festzulegen. [%cal Gc5d4] [%hint Der c-Bauer zwei Felder.] }
+2. Nf3 Nc6 { [%hint Entwickle den Damenspringer.] }
+3. Bc4 { Weiß setzt auf Druck gegen f7. [%cal Rc4f7] }
+3... e6 { Deine Bauern kontrollieren d5, der Lc4 stößt auf Granit. [%cal Ge6d5] [%hint Errichte eine Sperre gegen den Läufer.] }
+4. O-O Nf6 { Du entwickelst und greifst e4 an. [%cal Gf6e4] [%hint Aktiviere den Königsspringer mit Druck aufs Zentrum.] }
+( 4... d5 )
+5. d3 Be7 { Der Läufer bereitet die Rochade ruhig vor. [%cal Ge7g5] [%hint Entwickle den Königsläufer bescheiden.] }
+( 5... d5 )
+6. c3 d5 { Jetzt ist der richtige Moment für den Zentrumsstoß. [%cal Gd5c4,Gd5e4] [%hint Öffne die Mitte gegen den Läufer.] }
+7. Bb5 Bd7 { Der Läufer entfesselt den Sc6. [%cal Gd7c6] [%hint Befreie den gefesselten Springer.] }
+*

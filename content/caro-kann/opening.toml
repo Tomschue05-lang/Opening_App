@@ -32,6 +32,11 @@ id = "strafe"
 name = "Fehler bestrafen"
 description = "Typische Patzer und wie du sie nutzt"
 
+[[groups]]
+id = "andere-seite"
+name = "Mit Weiß spielen"
+description = "Dieselbe Eröffnung aus der Sicht von Weiß"
+
 [[variations]]
 id = "kl-h4"
 file = "kl-h4.pgn"
@@ -518,3 +523,15 @@ why = "Die Dame auf e2 deckt d4 nicht, und Weiß schlägt noch falsch zurück."
 my_ideas = ["Sbd7 entwickelt [%cal Gb8d7]", "Lange Rochade [%cal Ge8c8]", "Deine Dame zielt auf a2 [%cal Ge6a2]"]
 opponent_ideas = ["Lange Rochade und Angriff [%cal Re1c1]"]
 continuation = "9.Sf3 Sbd7: mit einer Figur mehr tauschst du ab."
+
+[[variations]]
+id = "sf3-tausch"
+file = "sf3-tausch.pgn"
+group = "ab"
+title = "2.Sf3 d5 3.exd5: früher Abtausch"
+intro = "Weiß tauscht früh auf d5. Du entwickelst dich und behältst eine gesunde Stellung."
+[variations.summary]
+why = "Ohne weißen Zentrumsbauern auf e4 bekommt dein Damenläufer freie Bahn."
+my_ideas = ["Le7 und 0-0 bringen den König weg [%cal Gf8e7]", "Der Turm besetzt die halboffene c-Linie [%cal Ga8c8]", "a6 befragt den Lb5 [%cal Ga7a6]"]
+opponent_ideas = ["Le3 rettet den Läufer und deckt d4 [%cal Rg5e3]", "Lxc6+ zieht deinen b-Bauern nach c6 [%cal Rb5c6]"]
+continuation = "10.Lh4 Le7 11.c3 0-0: Die Stellung ist ausgeglichen."

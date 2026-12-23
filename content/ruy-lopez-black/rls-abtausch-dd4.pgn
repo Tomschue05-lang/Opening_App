@@ -1,0 +1,18 @@
+[Event "Ruy Lopez: Abtausch 5.Sxe5 Dd4"]
+[Result "*"]
+
+1. e4 e5 { Du hältst im Zentrum dagegen und öffnest den Lf8. [%cal Gf8c5] [%hint Antworte symmetrisch mit dem Königsbauern.] }
+2. Nf3 Nc6 { Der Springer verteidigt e5 gegen den weißen Angriff. [%cal Gc6e5] [%hint Deck deinen Bauern mit einer Figur.] }
+3. Bb5 a6 { Du fragst den Läufer, ob er tauschen oder weichen will. [%cal Ga6b5] [%hint Befrage den Läufer mit einem Randbauern.] }
+( 3... d6 )
+4. Bxc6 { Weiß gibt den Läufer für deinen Springer und deine Bauernstruktur. [%csl Rc6] }
+4... dxc6 { Du öffnest der Dame die d-Linie und dem Lc8 Wege. [%cal Gd8d2] [%hint Schlag so, dass deine Dame Luft bekommt.] }
+5. Nxe5 Qd4 { Die Dame greift Se5 und e4 zugleich an. [%cal Gd4e5,Gd4e4] [%hint Finde einen Doppelangriff mit der Dame.] }
+( 5... Nf6? { Weiß behält den Mehrbauern, dein Gegenspiel reicht nicht. } )
+6. Nf3 Qxe4+ { Du holst den Bauern mit Schach zurück. [%cal Ge4f3] [%hint Sammle den Bauern mit Schach ein.] }
+7. Qe2 Qxe2+ { Der Damentausch führt in ein bequemes Endspiel für dich. [%hint Tausch die Damen mit Schach.] }
+8. Kxe2 Bg4 { Fesselt den Sf3 an den weißen König. [%cal Gg4e2] [%hint Leg den Springer mit dem Läufer fest.] }
+9. Re1 O-O-O { König weg aus der Mitte, Turm auf die d-Linie. [%cal Gd8d2] [%hint Rochiere dorthin, wo der Turm sofort wirkt.] }
+10. Kf1 Bxf3 { Du zerstörst die weiße Bauernstellung am Königsflügel. [%cal Gf3g2] [%hint Tausch auf dem Feld, wo Weiß zurücknehmen muss.] }
+11. gxf3 Bd6 { Der Läufer greift sofort h2 an. [%cal Gd6h2] [%hint Nimm den ungeschützten Randbauern ins Visier.] }
+*

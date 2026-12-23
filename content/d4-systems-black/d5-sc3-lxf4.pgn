@@ -1,0 +1,13 @@
+[Event "Colle, Torre, Trompowsky and Veresov: 1...d5 2.Sc3 Sf6 3.Lf4: Läufer tauschen"]
+[Result "*"]
+
+1. d4 d5 { Du besetzt die Mitte, bevor Weiß es kann. [%csl Ye4] [%hint Stell einen Bauern ins Zentrum.] }
+( 1... Nf6 )
+2. Nc3 Nf6 { Deckt d5 und bewacht e4. [%cal Gf6e4] [%hint Verteidige deinen Bauern mit einer Figur.] }
+3. Bf4 e6 { d5 bekommt Bauerndeckung, der Lf8 wird frei. [%cal Ge6d5] [%hint Ein zweiter Bauer soll mithelfen.] }
+4. e3 Bd6 { Der Läufer fordert den Lf4 heraus. [%cal Gd6f4] [%hint Such den Abtausch mit dem Königsläufer.] }
+5. Nf3 Bxf4 { Ohne diesen Läufer fehlt Weiß der Druck auf c7. [%csl Yc7] [%hint Tausch die störende Figur ab.] }
+( 5... O-O )
+6. exf4 O-O { Rochieren vor dem Gegenstoß im Zentrum. [%hint Erst der König, dann der Angriff.] }
+7. Bd3 Nbd7 { Der Springer stützt die Vorstöße ...c5 und ...e5. [%cal Gd7c5,Gd7e5] [%hint Bring den letzten Springer unauffällig heraus.] }
+*

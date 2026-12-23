@@ -1,0 +1,16 @@
+[Event "Scandinavian Defense: 3.c4 c6 mit frühem Damentausch"]
+[Result "*"]
+
+1. e4 { Weiß öffnet mit dem Königsbauern. }
+1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
+2. exd5 Nf6 { Der Springer holt den Bauern, die Dame bleibt zu Hause. [%cal Gf6d5] [%hint Entwickle den Königsspringer zum Zentrum.] }
+3. c4 { Weiß klammert sich mit dem c-Bauern an d5. [%cal Rc4d5] }
+3... c6 { Du bietest einen Bauern für schnelle Entwicklung an. [%cal Gc6d5] [%hint Greif den Bauern d5 von der Seite an.] }
+( 3... e6 )
+4. dxc6 Nxc6 { Einen Bauern weniger, dafür ziehen deine Figuren los. [%cal Gc6d4] [%hint Nimm mit einer Figur zurück, nicht mit dem Bauern.] }
+5. Nf3 e5 { Nimmt d4 weg und droht ...e4. [%cal Ge5e4] [%hint Besetze die Mitte mit dem e-Bauern.] }
+6. d3 e4 { Greift Sf3 und d3 auf einmal an. [%cal Ge4f3,Ge4d3] [%hint Stoße mitten in die weißen Figuren vor.] }
+7. dxe4 Qxd1+ { Damentausch mit Schach, Weiß verliert die Rochade. [%hint Zuerst die Damen tauschen, mit Schach.] }
+8. Kxd1 Nxe4 { Jetzt droht ...Sxf2+ mit Gewinn des Turms. [%cal Ge4f2] [%hint Schlag den Bauern, der im Zentrum steht.] }
+9. Be3 Bf5 { Entwickelt und macht den Weg zur langen Rochade frei. [%cal Ge8c8] [%hint Bring den letzten Läufer mit Aktivität heraus.] }
+*

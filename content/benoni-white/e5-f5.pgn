@@ -1,0 +1,20 @@
+[Event "Benoni Defense and Benko Gambit: 4...f5 und das Läuferschach"]
+[Result "*"]
+
+1. d4 { Du besetzt das Zentrum und öffnest den Lc1. [%cal Gd4c5] [%hint Eröffne mit dem Damenbauern.] }
+1... c5
+2. d5 { Der Bauer rückt vor und nimmt c6 und e6. [%cal Gd5c6,Gd5e6] [%hint Weich dem Tausch aus und gewinne Raum.] }
+2... e5 { Schwarz riegelt die Mitte ab. [%cal Re5d4] }
+3. e4 { Du lässt den Keil stehen und stärkst ihn. [%cal Ge4d5] [%hint Halte die Mitte geschlossen und baue nach.] }
+( 3. dxe6? { Du gibst den Keil auf, Schwarz entwickelt sich frei. } )
+3... d6
+4. Nc3 { Der Springer stützt e4 und d5. [%cal Gc3e4,Gc3d5] [%hint Entwickle den Damenspringer hinter dein Zentrum.] }
+4... f5
+5. Bb5+ { Das Schach nutzt die gelockerte Königsstellung aus. [%cal Gb5e8] [%hint Nutze die offene Diagonale zum König.] }
+5... Bd7
+6. exf5 { Du gewinnst einen Bauern und drohst Dh5+. [%cal Gd1h5] [%hint Nimm den Bauern, der zu weit vorging.] }
+6... Bxb5
+7. Nxb5 { Der Springer greift d6 und a7 an. [%cal Gb5d6,Gb5a7] [%hint Schlag zurück und bring den Springer vor.] }
+7... Qd7
+8. c4 { Deckt den Sb5 und befestigt d5. [%cal Gc4b5,Gc4d5] [%hint Sichere deinen Springer mit einem Bauern.] }
+*

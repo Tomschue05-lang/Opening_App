@@ -261,11 +261,11 @@ def test_games_without_sync_lists_missing(client):
 # ───────── Einheitliche englische Opening-Namen (I19)
 
 
-def _classify_str(moves: str, side: str):
+def _classify_str(moves: str, side: str, without: tuple[str, ...] = ()):
     from opening_trainer.book import Book
 
     ms = [m for m in moves.split()]
-    rep = chesscom.load_repertoire(CONTENT_DIR)
+    rep = [r for r in chesscom.load_repertoire(CONTENT_DIR) if r.id not in without]
     return chesscom.classify({"moves": ms, "side": side, "eco_name": "", "eco": ""}, Book(CONTENT_DIR), rep)
 
 
@@ -292,12 +292,21 @@ def test_family_other_side_not_assigned():
     assert c["opening"]["id"] != "caro-kann"
 
 
+def test_white_opening_of_the_family_gets_the_game():
+    # Seit dem Ausbau (Y3) hat Weiß eigene Openings gegen Sizilianisch und Caro-Kann
+    c = _classify_str("e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6", "w")
+    assert c["opening"]["id"] == "sicilian-open" and c["opening"]["in_repertoire"]
+    c = _classify_str("e4 c6 Bc4 d5 exd5 cxd5", "w")
+    assert c["opening"]["id"] == "caro-kann-advance"
+
+
 def test_sub_opening_takes_family_without_own_parent():
     # Weiß gegen Sizilianisch/Caro-Kann ohne eigenes Weiß-Eltern-Opening: das Unter-Opening (Alapin, Alien Gambit)
     # bekommt die Familie, die Abweichung zeigt den eigenen Zug
-    c = _classify_str("e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6", "w")
+    without = ("sicilian-open", "caro-kann-advance")
+    c = _classify_str("e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6", "w", without)
     assert c["opening"]["id"] == "sicilian-alapin" and c["opening"]["in_repertoire"]
-    c = _classify_str("e4 c6 Bc4 d5 exd5 cxd5", "w")
+    c = _classify_str("e4 c6 Bc4 d5 exd5 cxd5", "w", without)
     assert c["opening"]["id"] == "alien-gambit"
     assert c["left_repertoire_at"]["who"] == "me"
 

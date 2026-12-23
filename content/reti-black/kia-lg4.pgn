@@ -1,0 +1,15 @@
+[Event "Réti Opening and King's Indian Attack: Königsindischer Angriff: 3...c6 und 4...Lg4"]
+[Result "*"]
+
+1. Nf3 d5 { Du besetzt das Zentrum und kontrollierst e4 und c4. [%cal Gd5e4,Gd5c4] [%hint Setz sofort einen Bauern ins Zentrum.] }
+2. g3 { Weiß will den Läufer nach g2 fianchettieren. [%cal Rf1g2] }
+2... Nf6 { Der Springer kontrolliert e4, egal wie Weiß aufbaut. [%cal Gf6e4] [%hint Entwickle natürlich und behalte e4 im Blick.] }
+3. Bg2 c6 { Der Bauer hält d5 und stumpft den Lg2 ab. [%cal Gc6d5] [%hint Bau dem weißen Fianchetto eine Mauer.] }
+( 3... Nc6 )
+4. O-O Bg4 { Der Läufer kommt raus, bevor ...e6 ihn einsperrt. [%cal Gg4f3] [%hint Entwickle den Damenläufer vor dem e-Bauern.] }
+( 4... Bf5 )
+5. d3 e6 { Stützt d5 und befreit den Königsläufer. [%cal Ge6d5] [%hint Vervollständige dein festes Bauerndreieck.] }
+6. c4 dxc4 { Du schlägst c4 und öffnest die d-Linie. [%cal Gd8d3] [%hint Nimm den Bauern, der dein Zentrum angreift.] }
+7. dxc4 Qxd1 { Der Damentausch nimmt Weiß viel Angriffskraft. [%csl Yd1] [%hint Tausch die stärksten Figuren ab.] }
+8. Rxd1 Nbd7 { Der Springer strebt nach e5 oder c5. [%cal Gd7e5,Gd7c5] [%hint Entwickle den letzten Springer Richtung Zentrum.] }
+*

@@ -1,0 +1,18 @@
+[Event "Italian Game: 6.e5 d5 7.Lb5 Se4"]
+[Result "*"]
+
+1. e4 e5 { Du nimmst Weiß das Feld d4 und öffnest deinen Lf8. [%csl Yd4] [%hint Halte im Zentrum sofort dagegen.] }
+2. Nf3 Nc6 { Der Sf3 greift e5 an, dein Springer deckt. [%cal Gc6e5] [%hint Schütze deinen Bauern mit einer Figur.] }
+3. Bc4 Bc5 { Dein Läufer zielt auf den schwachen Punkt f2. [%cal Gc5f2] [%hint Stell den Läufer auf die Diagonale gegen f2.] }
+( 3... Nf6 )
+4. c3 Nf6 { Gegenangriff auf e4, bevor Weiß das Zentrum baut. [%cal Gf6e4] [%hint Entwickle mit Angriff auf den e-Bauern.] }
+5. d4 exd4 { Du schlägst im Zentrum und greifst c3 an. [%cal Gd4c3] [%hint Nimm den vorgerückten Bauern.] }
+6. e5 { Weiß jagt den Sf6 und will Raum im Zentrum. [%cal Re5f6] }
+6... d5 { Du lässt den Springer stehen und greifst den Lc4 an. [%cal Gd5c4] [%hint Such einen Zwischenzug im Zentrum.] }
+( 6... Qe7? { Weiß schlägt auf d4, behält e5 und steht klar besser. } )
+7. Bb5 Ne4 { Dein Springer entkommt dem e5 und steht stark. [%cal Ge4c3,Ge4f2] [%hint Bring den angegriffenen Springer nach vorne.] }
+8. cxd4 Bb4+ { Schach statt Rückzug: Der Läufer entkommt dem d4. [%cal Gb4e1] [%hint Rette den Läufer mit Tempo.] }
+( 8... Bb6 )
+9. Bd2 Nxd2 { Du tauschst deinen Springer gegen den Läufer auf d2. [%hint Nimm Weiß eine Verteidigungsfigur.] }
+10. Nbxd2 O-O { Erst der König, dann geht es gegen das Zentrum mit ...f6. [%cal Gf7f6] [%hint Sichere den König vor dem Gegenschlag.] }
+*

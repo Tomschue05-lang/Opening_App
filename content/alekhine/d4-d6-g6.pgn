@@ -1,0 +1,13 @@
+[Event "Alekhine's Defense: 4.d4 d6: Abtausch mit ...g6"]
+[Result "*"]
+
+1. e4 Nf6 { Der Springer provoziert e5. [%cal Gf6e4] [%hint Entwickle den Königsspringer zum Zentrum.] }
+2. e5 Nd5 { Der Springer zieht sich nach d5 zurück, Weiß hat ein überdehntes Zentrum. [%cal Gd5e5] [%hint Weich mit dem Springer aus.] }
+3. c4 Nb6 { Der Springer geht zurück. [%cal Gd5b6] [%hint Weich mit dem Springer aus.] }
+4. d4 { Weiß baut ein breites Zentrum und stützt e5. [%cal Rd4e5] }
+4... d6 { Greift e5 an, bevor Weiß alles festhält. [%cal Gd6e5] [%hint Hebel gegen den vorgerückten Bauern.] }
+5. exd6 cxd6 { Zur Mitte schlagen öffnet dir die c-Linie. [%csl Yc7] [%hint Schlag zur Mitte hin zurück.] }
+( 5... exd6 )
+6. Nc3 g6 { Der Läufer will nach g7 auf die lange Diagonale. [%csl Yg7] [%hint Bereite den Fianchetto-Aufbau vor.] }
+7. Be3 Bg7 { Der Läufer drückt von weitem auf d4. [%cal Gg7d4] [%hint Stell den Läufer auf sein neues Feld.] }
+*

@@ -1,0 +1,83 @@
+name = "Grünfeld Defense"
+side = "white"
+description = "1.d4 Sf6 2.c4 g6 3.Sc3 d5 4.cxd5: Du bekommst ein breites Bauernzentrum, Schwarz versucht es anzunagen. Du hältst es zusammen."
+parent = "gruenfeld"
+parent_group = "andere-seite"
+
+[[groups]]
+id = "lc4"
+name = "7.Lc4 c5 8.Se2"
+description = "Der Läufer zielt auf f7, der Springer schützt d4."
+
+[[groups]]
+id = "c5"
+name = "6...c5 7.Sf3"
+description = "Schwarz greift früh an, du deckst mit Figuren."
+
+[[groups]]
+id = "da5"
+name = "Varianten mit ...Da5"
+description = "Die Dame fesselt, du nutzt die b-Linie."
+
+[[variations]]
+id = "haupt-0-0-le3"
+file = "haupt-0-0-le3.pgn"
+group = "lc4"
+title = "Hauptlinie 4.cxd5 und 10.Le3"
+intro = "Schwarz belagert dein Zentrum, du sicherst es mit Figuren."
+quiz = "Welcher Bauernzug stützt e4, wenn ...Lg4 kommt? [%cal Gf2f3]"
+[variations.summary]
+why = "Steht d4 fest, kann dein Zentrum später vorwärts rollen."
+my_ideas = ["Tc1 geht aus der langen Diagonale [%cal Ga1c1]", "f3 hält e4, wenn ...Lg4 kommt [%cal Gf2f3]", "d5 bringt das Zentrum ins Rollen [%cal Gd4d5]"]
+opponent_ideas = ["...Sa5 greift deinen Lc4 an [%cal Rc6a5]", "...Lg4 setzt den Se2 unter Druck [%cal Rc8g4]"]
+continuation = "10...b6 11.Tb1 Lb7 12.dxc5: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "cxd4-zentrum"
+file = "cxd4-zentrum.pgn"
+group = "lc4"
+title = "9...cxd4 10.cxd4 mit Doppelzentrum"
+intro = "Nach dem Tausch hast du zwei Zentrumsbauern und freie Linien."
+[variations.summary]
+why = "Die Bauern d4 und e4 drängen Schwarz zurück."
+my_ideas = ["Kurz rochieren und Türme verbinden [%cal Ge1g1]", "Tc1 besetzt die offene c-Linie [%cal Ga1c1]", "d5 verjagt den Sc6 [%cal Gd4d5]"]
+opponent_ideas = ["...Da5+ stört mit Schach [%cal Rd8a5]", "...Sa5 jagt deinen Lc4 [%cal Rc6a5]"]
+continuation = "10...0-0 11.0-0 Lg4 12.f3: Du stehst etwas angenehmer."
+
+[[variations]]
+id = "c5-tc1"
+file = "c5-tc1.pgn"
+group = "c5"
+title = "6...c5 7.Sf3 und 9.Tc1"
+intro = "Schwarz greift früh an, dein Turm stellt sich hinter c3."
+quiz = "Welcher Zentrumsbauer jagt den Sc6? [%cal Gd4d5]"
+[variations.summary]
+why = "Du hältst das Zentrum und kannst d5 spielen."
+my_ideas = ["d5 vertreibt den Sc6 [%cal Gd4d5]", "Le2 oder Lc4 bereitet die Rochade vor [%cal Gf1c4]", "Kurze Rochade bringt den König weg [%cal Ge1g1]"]
+opponent_ideas = ["...cxd4 tauscht im Zentrum ab [%cal Rc5d4]", "...Lg4 greift deinen Sf3 an [%cal Rc8g4]"]
+continuation = "9...cxd4 10.cxd4 0-0 11.d5: Du stehst etwas besser."
+
+[[variations]]
+id = "da5-rochade"
+file = "da5-rochade.pgn"
+group = "da5"
+title = "8...Da5 9.0-0"
+intro = "Schwarz fesselt mit der Dame, du rochierst ungerührt."
+[variations.summary]
+why = "Dein König ist sicher, und Tb1 macht b7 zum Ziel."
+my_ideas = ["Tb1 nimmt den Bauern b7 ins Visier [%cal Ga1b1]", "d5 gewinnt Raum im Zentrum [%cal Gd4d5]", "h4 startet Druck am Königsflügel [%cal Gh2h4]"]
+opponent_ideas = ["...0-0 bringt den König in Sicherheit [%cal Re8g8]", "...Sd7 kommt Richtung b6 [%cal Rb8d7]"]
+continuation = "9...Sd7 10.Tb1 0-0 11.h4: Du stehst etwas besser."
+
+[[variations]]
+id = "da5-tb1"
+file = "da5-tb1.pgn"
+group = "da5"
+title = "9...Da5 10.Tb1: Spasski-Variante"
+intro = "Die Dame greift an, dein Turm geht auf die b-Linie."
+quiz = "Wohin geht der Läufer, wenn ...Sb6 ihn angreift? [%cal Gc4b3]"
+[variations.summary]
+why = "Der Turm verlässt die Ecke und bedroht b7."
+my_ideas = ["h4 und h5 greifen den Königsflügel an [%cal Gh2h4]", "Lb3 zieht den Läufer in Sicherheit [%cal Gc4b3]", "d5 baut das Zentrum aus [%cal Gd4d5]"]
+opponent_ideas = ["...Sd7 will nach b6 [%cal Rb8d7]", "...a6 macht Platz am Damenflügel [%cal Ra7a6]"]
+continuation = "10...Sd7 11.h4 Sb6 12.Lb3: Du stehst etwas besser."

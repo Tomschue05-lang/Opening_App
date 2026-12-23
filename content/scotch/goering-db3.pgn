@@ -1,0 +1,28 @@
+[Event "Scotch Game: Göring-Gambit: 5...d6 6.Lc4 Lg4 7.Db3"]
+[Result "*"]
+
+1. e4 { [%hint Besetze das Zentrum mit einem Bauern.] }
+1... e5
+2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer zum Zentrum.] }
+2... Nc6
+3. d4 { Die Schottische Partie: Du öffnest sofort das Zentrum. [%cal Gd4e5] [%hint Stoß mit dem d-Bauern ins Zentrum.] }
+3... exd4
+4. c3 { Das Göring-Gambit: Du opferst den Bauern für Entwicklungsvorsprung. [%cal Gc3d4] [%hint Gib einen Bauern für schnelle Entwicklung.] }
+4... dxc3 { Schwarz nimmt den Bauern und greift b2 an. [%cal Rc3b2] }
+5. Nxc3 { Du entwickelst und holst den Bauern auf c3 zurück. [%cal Gc3d5] [%hint Nimm mit einer Figur zurück.] }
+( 5. Bc4 )
+5... d6 { Schwarz hält den Mehrbauern und öffnet seinen Läufer. [%cal Rc8g4] }
+6. Bc4 { Der Läufer zielt auf den schwachen Punkt f7. [%cal Gc4f7] [%hint Ziele auf den Schwachpunkt beim König.] }
+6... Bg4
+7. Qb3 { Dame und Läufer drohen auf f7, b7 hängt auch. [%cal Gc4f7,Gb3b7] [%hint Verdopple den Druck auf f7.] }
+7... Qd7
+8. Bxf7+ { Du tauschst den Läufer, um die Dame von b7 abzulenken. [%cal Gb3b7] [%hint Lock die Dame vom Damenflügel weg.] }
+8... Qxf7
+9. Qxb7 { Die Dame fällt ein und greift Ta8 und Sc6 an. [%cal Gb7a8,Gb7c6] [%hint Nutze den offenen Weg am Damenflügel.] }
+9... Kd7
+10. Qxa8 { Du nimmst den Turm und liegst beim Material vorn. [%cal Ga8c6] [%hint Greif beim ungeschützten Turm zu.] }
+10... Bxf3
+11. gxf3 { Du schlägst zurück und öffnest die g-Linie. [%cal Gh1g1] [%hint Nimm den Läufer mit dem Bauern.] }
+11... Qxf3
+12. Rg1 { Der Turm entkommt der Dame und greift g7 an. [%cal Gg1g7] [%hint Nutze die neue offene Linie.] }
+*

@@ -1,0 +1,16 @@
+[Event "Wayward Queen Attack: 4.Df3 Sd4 5.Dd3 c6 (Falle)"]
+[Result "*"]
+
+1. e4 e5 { Du besetzt die Mitte und gibst deinen Figuren Luft. [%cal Ge5d4,Ge5f4] [%hint Antworte klassisch auf den Königsbauern.] }
+2. Qh5 Nc6 { Zuerst den Bauern e5 decken. [%cal Gc6e5] [%hint Schütze deinen Zentrumsbauern mit einer Figur.] }
+3. Bb5 { Der Läufer greift Sc6 an, wird aber selbst zum Ziel. [%cal Rb5c6] }
+3... Nf6 { Du greifst Dame und e4 auf einmal an. [%cal Gf6h5,Gf6e4] [%hint Entwickle mit Angriff auf die Dame.] }
+( 3... g6? { Nach Dd1 ist dein Vorteil viel kleiner als nach ...Sf6. } )
+4. Qf3 { Die Dame lässt d4 frei: Dein Springer springt hinein. [%cal Gc6d4] }
+4... Nd4 { Der Springer greift Dame, Läufer und c2 an. [%cal Gd4f3,Gd4b5] [%hint Setz den Springer mitten auf die Gabelfelder.] }
+5. Qd3 c6 { Du greifst den Lb5 an und nimmst d5. [%cal Gc6b5] [%hint Befrage den Läufer mit einem Bauern.] }
+6. Bc4 { Weiß zielt auf f7, doch ...d5 sperrt die Diagonale. [%cal Gd7d5] }
+6... d5 { Mit Tempo ins Zentrum: Läufer und e4 wackeln. [%cal Gd5c4,Gd5e4] [%hint Stoß den Damenbauern zwei Felder vor.] }
+7. Bb3 Nxe4 { Der Springer erobert e4 und droht auf f2. [%cal Ge4f2] [%hint Schlag den nun schwachen Zentrumsbauern.] }
+8. Ne2 Qf6 { Die Dame droht auf f2 zu schlagen. [%cal Gf6f2] [%hint Bring die Dame auf die f-Linie.] }
+*

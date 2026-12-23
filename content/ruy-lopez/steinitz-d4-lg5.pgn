@@ -1,0 +1,24 @@
+[Event "Ruy Lopez: Steinitz 3...d6 4.d4 und 9.Lg5"]
+[Result "*"]
+
+1. e4 { [%hint Besetze das Zentrum mit einem Bauern.] }
+1... e5
+2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer zum Zentrum.] }
+2... Nc6
+3. Bb5 { Die Spanische Partie: Druck auf den Sc6, der e5 deckt. [%cal Gb5c6,Gc6e5] [%hint Entwickle den Läufer mit Druck auf den Deckungsspringer.] }
+3... d6 { Schwarz stützt e5 und öffnet den Lc8. [%cal Rd6e5] }
+4. d4 { Du öffnest das Zentrum, bevor Schwarz fertig ist. [%cal Gd4e5] [%hint Brich sofort im Zentrum durch.] }
+( 4. O-O )
+4... exd4
+5. Nxd4 { Der Springer greift den gefesselten Sc6 an. [%cal Gd4c6] [%hint Schlag zurück und erhöhe den Druck.] }
+5... Bd7
+6. Nc3 { Entwickelt und stützt e4. [%cal Gc3e4] [%hint Bring den Damenspringer heraus.] }
+( 6. Nxc6 )
+6... Nxd4
+7. Bxd7+ { Mit Schach tauschst du deinen angegriffenen Läufer ab. [%cal Gd7e8] [%hint Nutze das Zwischenschach.] }
+( 7. Qxd4 )
+7... Qxd7
+8. Qxd4 { Die Dame holt den Springer zurück und steht zentral. [%cal Gd4f6] [%hint Schlag jetzt den Springer zurück.] }
+8... Nf6
+9. Bg5 { Du greifst den Sf6 an, ein Tausch zerreißt die Bauern. [%cal Gg5f6] [%hint Greif den Springer mit dem Läufer an.] }
+*

@@ -1,0 +1,22 @@
+[Event "French Defense: 2...c5 3.d5: Franko-Benoni"]
+[Result "*"]
+
+1. e4 { Du besetzt das Zentrum und befreist den Lf1. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] }
+1... e6
+2. d4 { Jetzt stehen zwei Bauern vorn, der Lc1 wird frei. [%cal Gd4e5] [%hint Hol dir das volle Zentrum.] }
+2... c5 { Schwarz greift d4 an, du kannst vorbeiziehen. [%cal Rc5d4] }
+3. d5 { Der Bauer rückt vor und greift e6 an. [%cal Gd5e6] [%hint Zieh am angreifenden Bauern vorbei.] }
+3... exd5
+4. exd5 { Der Bauer auf d5 nimmt Schwarz viel Raum. [%csl Yc6,Ye6] [%hint Behalte einen Bauern weit vorn.] }
+( 4. Qxd5? { Schwarz jagt deine Dame mit ...Sf6 und ...Sc6 und gewinnt Zeit. } )
+4... d6
+5. c4 { Der Nachbar stützt deinen Vorposten auf d5. [%cal Gc4d5] [%hint Gib dem vorgerückten Bauern Rückhalt.] }
+( 5. Nf3 )
+5... Nf6
+6. Nc3 { Noch eine Stütze für d5. [%cal Gc3d5] [%hint Entwickle und deck den Zentrumsbauern.] }
+( 6. Nf3 )
+6... Be7
+7. Nf3 { Der Springer kommt raus und kann später nach h4. [%cal Gf3h4] [%hint Bring den Königsspringer ins Spiel.] }
+7... Bf5
+8. Nh4 { Du greifst den Lf5 an, Schwarz muss reagieren. [%cal Gh4f5] [%hint Jage den schwarzen Läufer.] }
+*

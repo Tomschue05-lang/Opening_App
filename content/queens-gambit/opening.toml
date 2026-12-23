@@ -202,3 +202,16 @@ why = "Nach dem Abtausch auf e7 bleibt dir der Raumvorteil im Zentrum."
 my_ideas = ["Dc2 und Tfd1 [%cal Gd1c2]", "dxe5 oder e4 öffnet das Zentrum [%cal Gd4e5]"]
 opponent_ideas = ["...exd4 und ...Sf6 [%cal Re5d4]", "...Sb6 vertreibt den Lc4 [%cal Rd7b6]"]
 continuation = "13.Qc2 exd4 14.exd4: Weiß hat Raum, Schwarz solide Stellung."
+
+[[variations]]
+id = "sf6-sc3-abtausch"
+file = "sf6-sc3-abtausch.pgn"
+group = "qgd"
+title = "2...Sf6 3.Sc3: Abtausch mit Lg5 und Dc2"
+intro = "Schwarz spielt ...Sf6 vor ...e6. Nach ...e6 tauschst du auf d5 und fesselst den Springer."
+quiz = "Wie bringt dein Königsspringer die Entwicklung zu Ende? [%cal Gg1e2]"
+[variations.summary]
+why = "Du bekommst eine feste Struktur mit Plänen auf beiden Flügeln."
+my_ideas = ["Sge2 und 0-0 vollenden den Aufbau [%cal Gg1e2,Ge1g1]", "f3 bereitet e4 vor [%cal Gf2f3]", "Tb1 und später b4 am Damenflügel [%cal Ga1b1,Gb2b4]"]
+opponent_ideas = ["...h6 fragt deinen Läufer [%cal Rh7h6]", "...Te8 stellt den Turm auf die e-Linie [%cal Rf8e8]"]
+continuation = "8...h6 9.Lf4 c5 10.dxc5: Die Stellung ist ausgeglichen."

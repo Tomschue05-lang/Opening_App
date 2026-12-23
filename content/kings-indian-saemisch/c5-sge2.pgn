@@ -1,0 +1,20 @@
+[Event "King's Indian Defense: 6...c5 7.Sge2 Sc6 8.Dd2"]
+[Result "*"]
+
+1. d4 { Du besetzt das Zentrum und öffnest den Lc1. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... Nf6
+2. c4 { Der c-Bauer kontrolliert jetzt d5. [%cal Gc4d5] [%hint Nimm mehr Raum am Damenflügel.] }
+2... g6
+3. Nc3 { Der Springer unterstützt d5 und bereitet e4 vor. [%cal Gc3e4] [%hint Entwickle den Damenspringer.] }
+3... Bg7
+4. e4 { Dein großes Zentrum steht. [%cal Ge4d5,Ge4f5] [%hint Stell einen dritten Bauern ins Zentrum.] }
+4... d6
+5. f3 { e4 ist gedeckt, und g4 gehört dir. [%cal Gf3e4] [%csl Yg4] [%hint Sichere den Königsbauern mit einem Bauern.] }
+( 5. Nf3 )
+5... O-O
+6. Be3 { Der Läufer stützt d4 und wartet auf Schwarz. [%cal Ge3d4] [%hint Entwickle den Läufer hinter dein Zentrum.] }
+6... c5 { Schwarz bietet den c-Bauern an, um d4 zu lockern. [%cal Rc5d4] }
+7. Nge2 { d4 bleibt gedeckt, der Springer strebt nach g3 oder c1. [%cal Ge2g3] [%hint Stütze d4 mit dem Königsspringer.] }
+7... Nc6
+8. Qd2 { Ruhig decken, danach ist die lange Rochade frei. [%cal Gd2d4] [%hint Bring die Dame auf die d-Linie.] }
+*

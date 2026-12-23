@@ -1,0 +1,142 @@
+name = "Benoni Defense and Benko Gambit"
+side = "white"
+description = "1.d4 c5 oder Benko: Du schiebst den d-Bauern vor, nimmst Raum und hältst im Wolga-Gambit den Mehrbauern."
+parent = "benoni"
+parent_group = "andere-seite"
+stats_from = "1.d4 Nf6 2.c4 c5"
+position = "1.d4 Nf6 2.c4 c5"   # Platz im Repertoire-Baum
+
+[[groups]]
+id = "d6"
+name = "Aufbau mit ...d6"
+description = "Schwarz spielt ruhig ...d6, du nimmst mit e4 Raum"
+
+[[groups]]
+id = "e6"
+name = "Schwarz tauscht auf d5"
+description = "Der Taimanow-Angriff mit f4 und Läuferschach"
+
+[[groups]]
+id = "e5"
+name = "Schwarz blockt mit ...e5"
+description = "Du hältst den Keil und bestrafst ...f5"
+
+[[groups]]
+id = "wolga"
+name = "Wolga-Gambit"
+description = "Du nimmst den Bauern und bringst den König nach g2"
+
+[[variations]]
+id = "d6-f4-lb5"
+file = "d6-f4-lb5.pgn"
+group = "d6"
+title = "5.f4 und 6.Lb5+ mit 7.e5"
+intro = "Schwarz fianchettiert. Du nimmst mit f4 und e5 das ganze Zentrum."
+quiz = "Welcher Läuferzug tauscht den schwarzen Verteidiger ab? [%cal Gb5d7]"
+[variations.summary]
+why = "Dein Bauernzentrum schnürt Schwarz die Figuren ein."
+my_ideas = ["0-0 bringt den König in Sicherheit [%cal Ge1g1]", "Lxd7+ tauscht den verteidigenden Läufer [%cal Gb5d7]", "a4 gibt dem Lb5 Rückhalt [%cal Ga2a4]"]
+opponent_ideas = ["...Sh6 sucht den Weg nach f5 [%cal Rg8h6]", "...a6 fragt den Läufer b5 [%cal Ra7a6]"]
+continuation = "8...Sh6 9.Lxd7+ Sxd7 10.0-0: Du stehst etwas besser."
+
+[[variations]]
+id = "d6-e6-sh4"
+file = "d6-e6-sh4.pgn"
+group = "d6"
+title = "3...e6 mit 7...Lf5 und 8.Sh4"
+intro = "Schwarz tauscht auf d5 und entwickelt den Läufer. Du jagst ihn mit Sh4."
+quiz = "Welche Figur greift dein Sh4 an? [%cal Gh4f5]"
+[variations.summary]
+why = "Der Tausch gegen den Läufer bringt dir das Läuferpaar."
+my_ideas = ["Sxf5 nimmt den aktiven Läufer [%cal Gh4f5]", "Ld3 entwickelt mit Blick auf f5 [%cal Gf1d3]"]
+opponent_ideas = ["...Lg4 weicht aus und stört [%cal Rf5g4]", "...Ld7 rettet den angegriffenen Läufer [%cal Rf5d7]"]
+continuation = "8...Lg4 9.Le2 Ld7 10.Ld3: Du stehst etwas besser."
+
+[[variations]]
+id = "d6-hromadka"
+file = "d6-hromadka.pgn"
+group = "d6"
+title = "3...d6 mit 6.Ld3 und 7.h3"
+intro = "Schwarz fianchettiert den Königsläufer. Du nimmst ihm das Feld g4."
+[variations.summary]
+why = "Ohne ...Lg4 bleibt Schwarz beengt und du hast mehr Raum."
+my_ideas = ["0-0 bringt den König weg [%cal Ge1g1]", "Lf4 oder Lg5 aktiviert den Damenläufer [%cal Gc1f4,Gc1g5]"]
+opponent_ideas = ["...exd5 öffnet die e-Linie [%cal Re6d5]", "...Sbd7 entwickelt den zweiten Springer [%cal Rb8d7]"]
+continuation = "8...exd5 9.exd5 De7+ 10.Le3: Du stehst etwas besser."
+
+[[variations]]
+id = "e6-taimanow"
+file = "e6-taimanow.pgn"
+group = "e6"
+title = "2...e6 mit 8.Lb5+ und 9.a4"
+intro = "Schwarz tauscht auf d5. Du stellst den starken Bauernsturm mit f4 auf."
+quiz = "Welcher Bauer deckt deinen vorgerückten Läufer? [%cal Ga4b5]"
+[variations.summary]
+why = "Mehr Raum und das Läuferschach bremsen die schwarze Entwicklung."
+my_ideas = ["Sf3 entwickelt, danach rochieren [%cal Gg1f3]", "f5 eröffnet den Angriff am Königsflügel [%cal Gf4f5]"]
+opponent_ideas = ["Die Rochade bringt den König weg [%cal Re8g8]", "...Sa6 will nach b4 [%cal Rb8a6]"]
+continuation = "9...0-0 10.Sf3 Sa6 11.0-0: Du stehst etwas besser."
+
+[[variations]]
+id = "e6-taimanow-le2"
+file = "e6-taimanow-le2.pgn"
+group = "e6"
+title = "Taimanow: 9...0-0 und 11.Le2"
+intro = "Schwarz rochiert und fragt deinen Läufer mit ...a6. Du weichst nach e2 aus."
+quiz = "Welcher Bauer kann b6 wegnehmen? [%cal Ga4a5]"
+[variations.summary]
+why = "Dein breites Zentrum bleibt, der a-Bauer hält den Damenflügel."
+my_ideas = ["0-0 bringt den König in Sicherheit [%cal Ge1g1]", "a5 nimmt Schwarz das Feld b6 [%cal Ga4a5]"]
+opponent_ideas = ["...b5 sucht Gegenspiel am Damenflügel [%cal Rb7b5]", "...Te8 drückt gegen e4 [%cal Rf8e8]"]
+continuation = "11...Sf6 12.0-0 Sbd7 13.Te1: Du stehst klar besser."
+
+[[variations]]
+id = "e5-f5"
+file = "e5-f5.pgn"
+group = "e5"
+title = "4...f5 und das Läuferschach"
+intro = "Schwarz spielt zu früh ...f5. Du gibst Schach und kassierst einen Bauern."
+quiz = "Von welchem Feld aus kommt deine Dame an den König? [%cal Gd1h5]"
+[variations.summary]
+why = "Die Lockerung am Königsflügel gibt deiner Dame das Feld h5."
+my_ideas = ["Dh5+ jagt den schwarzen König [%cal Gd1h5]", "g4 stützt deinen Bauern f5 [%cal Gg2g4]"]
+opponent_ideas = ["...Sf6 bremst deine Dame [%cal Rg8f6]", "...Le7 entwickelt den Königsläufer [%cal Rf8e7]"]
+continuation = "8...Sf6 9.g4 Sa6 10.De2: Du hast eine Gewinnstellung."
+
+[[variations]]
+id = "e5-sc4"
+file = "e5-sc4.pgn"
+group = "e5"
+title = "4...Sf6 mit 6.Sd2 und 8.Sc4"
+intro = "Schwarz baut sich mit ...Le7 auf. Du führst den Springer nach c4."
+quiz = "Welcher Bauer fordert e5 heraus? [%cal Gf2f4]"
+[variations.summary]
+why = "Von c4 aus setzt du e5 und d6 unter Druck."
+my_ideas = ["Le2 und kurze Rochade folgen [%cal Gf1e2]", "f4 greift den Bauern e5 an [%cal Gf2f4]"]
+opponent_ideas = ["...Sb4 bringt den Randspringer nach vorn [%cal Ra6b4]", "...Se8 bereitet ...f5 vor [%cal Rf6e8]"]
+continuation = "8...Sb4 9.Le2 Se8 10.g4: Du stehst klar besser."
+
+[[variations]]
+id = "wolga-g3"
+file = "wolga-g3.pgn"
+group = "wolga"
+title = "Wolga: 6.Sc3 d6 und 9.g3"
+intro = "Schwarz opfert den Bauern für Linien. Du sicherst den König und hältst ihn."
+quiz = "Welcher Springer fehlt noch im Spiel? [%cal Gg1f3]"
+[variations.summary]
+why = "Nach Kg2 steht dein König gut und du behältst den Bauern."
+my_ideas = ["Sf3 entwickelt und stützt das Zentrum [%cal Gg1f3]", "a4 schiebt den Freibauern vor [%cal Ga2a4]"]
+opponent_ideas = ["...0-0 bringt den König in Sicherheit [%cal Re8g8]", "...Sbd7 bringt den letzten Springer [%cal Rb8d7]"]
+continuation = "10...0-0 11.Sf3 Dc8 12.Te1: Du stehst etwas besser."
+
+[[variations]]
+id = "wolga-kg2"
+file = "wolga-kg2.pgn"
+group = "wolga"
+title = "Wolga mit 5...g6 und 11.Kg2"
+intro = "Schwarz opfert den Bauern für die offenen Linien. Du sicherst den König."
+[variations.summary]
+why = "Mit Kg2 stehst du sicher und spielst den Mehrbauern aus."
+my_ideas = ["a4 bringt den Freibauern voran [%cal Ga2a4]", "Te1 stützt dein Zentrum e4 [%cal Gh1e1]"]
+opponent_ideas = ["...Sbd7 bringt den letzten Springer [%cal Rb8d7]", "Der Ta8 drückt auf a2 [%cal Ra8a2]"]
+continuation = "11...Db6 12.a4 Sa6 13.a5: Du stehst etwas besser."

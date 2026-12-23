@@ -1,0 +1,23 @@
+[Event "Scotch Game: Haxo-Gambit: 5.c3 und Opfer 6.Lxf7+"]
+[Result "*"]
+
+1. e4 { [%hint Besetze das Zentrum mit einem Bauern.] }
+1... e5
+2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer zum Zentrum.] }
+2... Nc6
+3. d4 { Die Schottische Partie: Du öffnest sofort das Zentrum. [%cal Gd4e5] [%hint Stoß mit dem d-Bauern ins Zentrum.] }
+3... exd4
+4. Bc4 { Das Schottische Gambit: Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum schwächsten Punkt f7.] }
+4... Bc5 { Schwarz deckt den Bauern d4 mit dem Läufer. [%cal Rc5d4] }
+5. c3 { Du bietest einen Bauern an, um das Zentrum zu öffnen. [%cal Gc3d4] [%hint Fordere den Bauern auf d4 heraus.] }
+( 5. Ng5 )
+5... dxc3
+6. Bxf7+ { Das Läuferopfer holt den König aus seinem Versteck. [%cal Gf7e8] [%hint Reiß den König mit einem Opfer heraus.] }
+( 6. Nxc3? { Ruhig, aber nach ...d6 ist dein Angriff verpufft. } )
+6... Kxf7
+7. Qd5+ { Schach und gleichzeitig Angriff auf den Lc5. [%cal Gd5c5] [%hint Such ein Schach mit Doppelangriff.] }
+7... Ke8
+8. Qh5+ { Noch ein Schach, danach fällt der Läufer. [%cal Gh5c5] [%hint Gib noch ein Schach von der Seite.] }
+8... g6
+9. Qxc5 { Du holst die geopferte Figur zurück. [%cal Gc5c3] [%hint Kassiere jetzt den losen Läufer.] }
+*

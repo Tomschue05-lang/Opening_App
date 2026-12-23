@@ -1,0 +1,19 @@
+[Event "London System: 1...e6: Läufertausch auf g3 und 8.c4"]
+[Result "*"]
+
+1. d4 { [%hint Besetze das Zentrum mit dem Damenbauern.] }
+1... e6 { Schwarz wartet ab und hält sich ...d5 oder ...c5 offen. [%cal Rf8d6] }
+2. Bf4 { Der Läufer kommt heraus, bevor e3 ihn einsperrt. [%cal Gf4c7] [%hint Entwickle den Damenläufer zuerst.] }
+2... d5
+3. e3 { Die Kette d4 und e3 steht fest. [%cal Ge3d4] [%hint Stütze den Damenbauern.] }
+3... Bd6
+4. Bg3 { Du weichst aus und bleibst auf der Diagonale. [%cal Gg3d6] [%hint Behalte den Läufer und lass Schwarz tauschen.] }
+4... Bxg3
+5. hxg3 { Der Doppelbauer öffnet dir die h-Linie. [%cal Gh1h7] [%hint Schlag zum Zentrum hin zurück.] }
+5... Nf6
+6. Nd2 { Der Springer lässt dem c-Bauern den Weg frei. [%cal Gc2c4] [%hint Entwickle so, dass c4 noch möglich bleibt.] }
+6... Nc6
+7. Ngf3 { Der Springer deckt d4 und will nach e5. [%cal Gf3e5] [%hint Bring den zweiten Springer dazu.] }
+7... Qe7
+8. c4 { Jetzt greifst du d5 an und gewinnst Raum. [%cal Gc4d5] [%hint Fordere das schwarze Zentrum heraus.] }
+*

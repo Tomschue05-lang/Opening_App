@@ -1,0 +1,24 @@
+[Event "King's Gambit: Muzio-Gambit: 4.Lc4 g4 5.0-0 und 9.Sc3"]
+[Result "*"]
+
+1. e4 { [%hint Der Königsbauer zwei Felder.] }
+1... e5
+2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
+2... exf4
+3. Nf3 { Verhindert ...Dh4+ und entwickelt. [%cal Gf3h4] [%hint Entwickle den Springer, der h4 deckt.] }
+3... g5 { Schwarz deckt f4 und will dich zurückdrängen. [%cal Rg5f4] }
+4. Bc4 { Du zielst auf f7, statt den Bauern zurückzuholen. [%cal Gc4f7] [%hint Entwickle mit Blick auf f7.] }
+( 4. h4 )
+4... g4
+5. O-O { Du opferst den Springer für rasende Entwicklung. [%cal Gf1f4] [%hint Lass den Springer stehen und entwickle.] }
+( 5. Bxf7+? { Zu früh: Schwarz behält die Figur und wehrt ab. } )
+5... gxf3
+6. Qxf3 { Die Dame greift f4 an, mit dem Turm dahinter. [%cal Gf3f4] [%hint Schlag zurück mit der stärksten Figur.] }
+6... Qf6
+7. e5 { Der Bauer jagt die Dame und öffnet Linien. [%cal Ge5f6] [%hint Vertreibe die Dame mit einem Bauern.] }
+( 7. c3? { Zu langsam: Schwarz festigt mit ...d6 und ...Lh6. } )
+7... Qxe5
+8. d3 { Öffnet den Lc1, der auf f4 zielt. [%cal Gc1f4] [%hint Mach den Weg für den Läufer frei.] }
+8... Bh6
+9. Nc3 { Der Springer hat d5 im Blick. [%cal Gc3d5] [%hint Bring die nächste Figur ins Spiel.] }
+*

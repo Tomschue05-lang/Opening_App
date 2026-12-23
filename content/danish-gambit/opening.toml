@@ -150,3 +150,21 @@ continuation = "7...Le7 8.Te1 0-0: Weiß steht besser."
 id = "zentrum"
 name = "Statt 3.c3"
 description = "Ohne Gambit: die Dame nimmt sofort auf d4"
+
+[[groups]]
+id = "andere-seite"
+name = "Mit Schwarz spielen"
+description = "Dieselbe Eröffnung aus der Sicht von Schwarz"
+
+[[variations]]
+id = "sc6-cxd4-d5"
+file = "sc6-cxd4-d5.pgn"
+group = "abgelehnt"
+title = "3...Sc6 4.cxd4 mit d5"
+intro = "Schwarz verzichtet auf den zweiten Bauern. Du baust ein breites Zentrum."
+quiz = "Welcher Bauer verjagt den schwarzen Damenspringer? [%cal Gd5c6]"
+[variations.summary]
+why = "Der Vorstoß d5 verjagt den Springer und gibt dir Raum."
+my_ideas = ["Sf3 und Ld3 entwickeln [%cal Gg1f3,Gf1d3]", "dxc6 gewinnt Material, wenn der Springer bleibt [%cal Gd5c6]", "f4 kann Raum am Königsflügel nehmen [%cal Gf2f4]"]
+opponent_ideas = ["...Sce7 rettet den Springer [%cal Rc6e7]", "...Se5 zieht ihn ins Zentrum [%cal Rc6e5]"]
+continuation = "7...Sce7 8.Sf3 Sf6 9.Ld3: Du stehst etwas angenehmer."

@@ -22,6 +22,16 @@ id = "slav"
 name = "Slawisch und Skandinavisch"
 description = "1...c6 und 1...Sf6 2.Sc3 d5"
 
+[[groups]]
+id = "e6"
+name = "Gegen 1...e6 und ...d5"
+description = "Du tauschst auf d5 und spielst mit d4 weiter"
+
+[[groups]]
+id = "andere-seite"
+name = "Mit Schwarz spielen"
+description = "Dieselbe Eröffnung aus der Sicht von Schwarz"
+
 [[variations]]
 id = "rev-sicilian"
 file = "rev-sicilian.pgn"
@@ -153,3 +163,103 @@ why = "Du wirkst auf der langen Diagonale und holst b4."
 my_ideas = ["b4 gewinnt Raum [%cal Gb2b4]", "Lg2 auf der Diagonale [%cal Gg2b7]", "Tb1 und Lg5 [%cal Ga1b1]"]
 opponent_ideas = ["...Ld7 und ...Te8 [%cal Rc8d7]", "...Sd4 greift an [%cal Rc6d4]"]
 continuation = "9...Ld7 10.b4: Weiß hat etwas mehr Raum."
+
+[[variations]]
+id = "e6-abtausch"
+file = "e6-abtausch.pgn"
+group = "e6"
+title = "Abtausch nach 1...e6 mit 5.Lg5"
+intro = "Schwarz baut mit ...e6 und ...d5 auf. Du tauschst und fesselst den Springer."
+[variations.summary]
+why = "Die Struktur ist klar, und du kannst gemütlich am Königsflügel oder im Zentrum spielen."
+my_ideas = ["Sge2 und 0-0 bringen die Figuren heraus [%cal Gg1e2,Ge1g1]", "f3 bereitet e4 im Zentrum vor [%cal Gf2f3]", "Lf5 tauscht den Läufer von c8 [%cal Gd3f5]"]
+opponent_ideas = ["...Sbd7 entwickelt den letzten Springer [%cal Rb8d7]", "...c5 greift dein d4 an [%cal Rc6c5]"]
+continuation = "9...c5 10.Sge2 Sc6 11.0-0: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "d5-zentrum"
+file = "d5-zentrum.pgn"
+group = "slav"
+title = "Gegen 1...d5: großes Zentrum mit 6.e4"
+intro = "Schwarz nimmt früh mit der Dame zurück. Du entwickelst dich mit Tempo."
+quiz = "Welcher Bauer vertreibt den Springer auf f6? [%cal Ge4e5]"
+[variations.summary]
+why = "Die Dame muss zweimal ziehen, deshalb kommst du zuerst zum Zentrum."
+my_ideas = ["e5 vertreibt den Springer von f6 [%cal Ge4e5]", "a3 fragt den Läufer auf b4 [%cal Ga2a3]", "Le3 stützt d4 [%cal Gc1e3]"]
+opponent_ideas = ["...h6 nimmt dir das Feld g5 [%cal Rh7h6]", "...0-0 bringt den König weg [%cal Re8g8]"]
+continuation = "8...La5 9.Le3 0-0 10.Tc1: Du stehst klar besser."
+
+[[variations]]
+id = "g6-klassisch"
+file = "g6-klassisch.pgn"
+group = "indisch"
+title = "Gegen ...g6: Zentrum mit 4.e4 und 9.Se1"
+intro = "Schwarz lässt dir das Zentrum und greift es später an."
+quiz = "Welches Feld ist gut für deinen Springer von e1? [%cal Ge1d3]"
+[variations.summary]
+why = "Du hast viel Raum, und der Springer findet auf d3 ein gutes Feld."
+my_ideas = ["Sd3 stützt den Vorstoß am Damenflügel [%cal Ge1d3]", "f3 festigt den Bauern auf e4 [%cal Gf2f3]", "b4 gewinnt Raum links [%cal Gb2b4]"]
+opponent_ideas = ["...f5 greift dein Zentrum an [%cal Rf7f5]", "...Sd7 macht dem f-Bauern Platz [%cal Rf6d7]"]
+continuation = "9...Sd7 10.Le3 a5 11.a3: Du stehst etwas angenehmer."
+
+[[variations]]
+id = "sc6-tausch-d4"
+file = "sc6-tausch-d4.pgn"
+group = "c5"
+title = "Symmetrisch: Tausch auf d4 nach 7.d4"
+intro = "Beide Seiten spiegeln sich. Du öffnest zuerst das Zentrum."
+[variations.summary]
+why = "Deine Dame steht mitten im Brett, dein Lg2 ist aktiv."
+my_ideas = ["b3 und Lb2 auf die lange Diagonale [%cal Gb2b3,Gc1b2]", "Der Lg2 drückt gegen b7 [%cal Gg2b7]", "Dd3 weicht den Angriffen aus [%cal Gd4d3]"]
+opponent_ideas = ["...d6 öffnet dem Lc8 den Weg [%cal Rd7d6]", "...a5 gewinnt Raum am Damenflügel [%cal Ra7a5]"]
+continuation = "9...d6 10.Dd3 Tb8 11.Tb1: Du stehst etwas angenehmer."
+
+[[variations]]
+id = "lc5-da4"
+file = "lc5-da4.pgn"
+group = "e5"
+title = "2...Lc5: 4.d4 und Damenschach 6.Da4+"
+intro = "Schwarz zielt auf f2. Du nimmst im Zentrum den Raum und greifst an."
+quiz = "Welcher Bauer holt den gefesselten Springer? [%cal Gd5c6]"
+[variations.summary]
+why = "Deine Dame fesselt den Sc6, und das kostet Schwarz eine Figur."
+my_ideas = ["dxc6 holt den gefesselten Springer [%cal Gd5c6]", "Nach dem Tausch auf c3 schlägt b2 zurück [%cal Gb2c3]"]
+opponent_ideas = ["...Lxc3+ schwächt deine Bauern [%cal Rb4c3]", "...b5 lenkt die Dame ab [%cal Rb7b5]"]
+continuation = "7...Lxc3+ 8.bxc3 Df6 9.Ld2: Du gewinnst eine Figur."
+
+[[variations]]
+id = "d6-fianchetto"
+file = "d6-fianchetto.pgn"
+group = "indisch"
+title = "Gegen 1...d6: Fianchetto und 6.Sge2"
+intro = "Schwarz spielt wie im Königsindischen. Du antwortest ruhig mit dem Läufer auf g2."
+[variations.summary]
+why = "Ohne frühes d4 gibt es wenig Angriffsfläche, und dein Lg2 bleibt stark."
+my_ideas = ["d4 besetzt das Zentrum [%cal Gd2d4]", "b4 gewinnt Raum am Damenflügel [%cal Gb2b4]", "h3 verhindert ...Lg4 [%cal Gh2h3]"]
+opponent_ideas = ["...c6 bereitet ...d5 vor [%cal Rc7c6]", "...Te8 stützt den Bauern e5 [%cal Rf8e8]"]
+continuation = "7...Te8 8.e4 c6 9.d4: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "c6-fruehe-dame"
+file = "c6-fruehe-dame.pgn"
+group = "slav"
+title = "1...c6: 5.Sc3 gegen die frühe Dame"
+intro = "Nach dem Tausch steht Schwarz mit der Dame früh im Zentrum."
+quiz = "Wie greift deine Dame den Bauern b7 an? [%cal Gd1b3]"
+[variations.summary]
+why = "Du gewinnst Zeit und bekommst mit d4 einen starken Raumvorteil."
+my_ideas = ["Rochiere und stell den Turm ins Zentrum [%cal Ge1g1]", "Db3 greift b7 an [%cal Gd1b3]", "d5 gewinnt Raum im Zentrum [%cal Gd4d5]"]
+opponent_ideas = ["...e6 baut eine Blockade auf d5 [%cal Re7e6]", "...Sbd7 entwickelt den letzten Springer [%cal Rb8d7]"]
+continuation = "8...e6 9.Db3 Dc8 10.h3: Du stehst klar besser."
+
+[[variations]]
+id = "d6-vorstoss-d4"
+file = "d6-vorstoss-d4.pgn"
+group = "e5"
+title = "2...d6: Fianchetto mit Vorstoß 7.d4"
+intro = "Schwarz stützt e5 und entwickelt sich brav. Du baust dein Fianchetto."
+[variations.summary]
+why = "Mit d4 fragst du den Bauern e5, während dein Läufer frei wirkt."
+my_ideas = ["Rochiere und entwickle den Damenläufer [%cal Ge1g1]", "b3 und Lb2 verstärken das Zentrum [%cal Gb2b3,Gc1b2]", "h3 nimmt dem Gegner das Feld g4 [%cal Gh2h3]"]
+opponent_ideas = ["...Sa6 will nach c7 [%cal Rb8a6]", "...exd4 gibt das Zentrum auf [%cal Re5d4]"]
+continuation = "7...Sa6 8.0-0 Te8 9.e4: Die Stellung ist ausgeglichen."

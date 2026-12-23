@@ -32,6 +32,11 @@ id = "win"
 name = "Winawer und Rubinstein"
 description = "Die Hauptlinien nach 3.Sc3"
 
+[[groups]]
+id = "andere-seite"
+name = "Mit Weiß spielen"
+description = "Dieselbe Eröffnung aus der Sicht von Weiß"
+
 [[variations]]
 id = "vor-c4"
 file = "vor-c4.pgn"
@@ -187,3 +192,40 @@ why = "Nach dem Abtausch der Springer läuft ...c5 ohne Probleme."
 my_ideas = ["...b6 und ...Lb7 [%cal Gb7b6]", "...Sg4 greift h2 an [%cal Gf6g4]"]
 opponent_ideas = ["Lg5 und Tfd1 [%cal Rc1g5]", "Ld3 zielt auf h7 [%cal Rd3h7]"]
 continuation = "11.Bg5 b6 12.Rad1 Bb7: solide Stellung."
+
+[[variations]]
+id = "ab-sf3-lg4"
+file = "ab-sf3-lg4.pgn"
+group = "ab"
+title = "2.Sf3 d5: Abtausch mit 7...Lg4"
+intro = "Weiß tauscht auf d5. Beide Seiten entwickeln sich spiegelbildlich."
+[variations.summary]
+why = "Ohne gesperrten Damenläufer hast du keine Sorgen mit deiner Aufstellung."
+my_ideas = ["Dc7 bildet eine Batterie gegen h2 [%cal Gd8c7]", "Te8 besetzt die offene e-Linie [%cal Gf8e8]", "h6 fragt den Lg5 nach seiner Absicht [%cal Gh7h6]"]
+opponent_ideas = ["h3 vertreibt deinen Lg4 [%cal Rh2h3]", "Dc2 zielt auf h7 [%cal Rd1c2]"]
+continuation = "10.h3 Lh5 11.Dc2 Lg6: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "sf3-nimzo"
+file = "sf3-nimzo.pgn"
+group = "vor"
+title = "2.Sf3 d5 3.e5 c5: Angriff auf die Kette"
+intro = "Weiß schiebt vor. Du schlägst sofort gegen die Basis d4."
+quiz = "Von wo greift dein Springer den Bauern e5 an? [%cal Ge7g6]"
+[variations.summary]
+why = "Nach dem Springertausch hast du ein starkes Zentrum aus drei Bauern."
+my_ideas = ["Sg6 greift den Bauern e5 an [%cal Ge7g6]", "c5 bringt deine Mittelbauern in Bewegung [%cal Gc6c5]", "La6 tauscht den starken Ld3 [%cal Gc8a6]"]
+opponent_ideas = ["0-0 und Te1 decken e5 [%cal Re1g1]", "Sd2 mit Sf3 stützt den Bauern [%cal Rb1d2]"]
+continuation = "8.0-0 Sg6 9.Te1 Dc7: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "ab-sc3-ld6"
+file = "ab-sc3-ld6.pgn"
+group = "ab"
+title = "2.Sc3 d5: Abtausch mit 5...Ld6"
+intro = "Weiß entwickelt den Damenspringer und tauscht. Du spielst aktiv mit Ld6 und Lg4."
+[variations.summary]
+why = "Die offene Struktur gibt deinen Figuren gute Felder ohne Risiko."
+my_ideas = ["Sbd7 schließt die Entwicklung ab [%cal Gb8d7]", "Dc7 stärkt den Druck auf h2 [%cal Gd8c7]", "Lg6 tauscht den gefährlichen Ld3 [%cal Gh5g6]"]
+opponent_ideas = ["g4 jagt deinen Läufer [%cal Rg2g4]", "Lf5 beherrscht d7 und zielt auf h7 [%cal Rd3f5]"]
+continuation = "10.Lf5 Sbd7 11.Dd3 Dc7: Die Stellung ist ausgeglichen."

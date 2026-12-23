@@ -1,0 +1,16 @@
+[Event "Scandinavian Defense: 3...Dd8 4.Sf3 mit ...e6 und ...c5"]
+[Result "*"]
+
+1. e4 { Weiß öffnet mit dem Königsbauern. }
+1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
+2. exd5 Qxd5 { Dame holt den Bauern zurück. [%hint Nimm mit der Dame zurück.] }
+3. Nc3 { Tempo auf die Dame. [%cal Rc3d5] }
+3... Qd8 { Die Dame geht ganz zurück und bleibt unangreifbar. [%hint Aktiviere die Dame, ohne sie zu gefährden.] }
+4. Nf3 { Weiß entwickelt zuerst und will bald rochieren. }
+4... Nf6 { Von hier hält der Springer d5 und e4 unter Kontrolle. [%cal Gf6d5] [%hint Bring eine Leichtfigur Richtung Zentrum.] }
+5. Bc4 e6 { Sperrt dem Gegner die Diagonale und öffnet den Lf8. [%csl Ye6] [%hint Bau eine Mauer vor f7.] }
+( 5... Bg4? { Se5 greift Läufer und f7 an, deine Bauern werden zerrissen. } )
+6. O-O Be7 { Der Läufer steht bescheiden, aber die Rochade ist bereit. [%hint Entwickle den Königsläufer ruhig.] }
+7. d4 O-O { Der König ist geschützt, der Turm darf mitspielen. [%hint Bring den König in Sicherheit.] }
+8. Re1 c5 { Greift d4 an, bevor Weiß sich festsetzt. [%cal Gc5d4] [%hint Schlag am Flügel gegen das Zentrum.] }
+*

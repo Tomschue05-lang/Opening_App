@@ -1,0 +1,175 @@
+name = "Caro-Kann Defense"
+side = "white"
+description = "1.e4 c6 2.d4 d5 3.e5: Du nimmst Raum, Schwarz bringt den Läufer nach f5 oder schlägt mit ...c5 zu."
+parent = "caro-kann"
+parent_group = "andere-seite"
+
+[[groups]]
+id = "short"
+name = "4.Sf3: ruhiges Entwickeln"
+description = "Figuren raus, rochieren, dann gegen d5 spielen"
+
+[[groups]]
+id = "h4"
+name = "4.h4: Angriff auf den Läufer"
+description = "Der h-Bauer und g4 jagen den Lf5"
+
+[[groups]]
+id = "c5"
+name = "3...c5 4.dxc5"
+description = "Du nimmst den Bauern und wehrst den Gegenschlag ab"
+
+[[groups]]
+id = "e6"
+name = "3...e6 4.Sf3"
+description = "Französisch-artiger Aufbau mit c3 und Ld3"
+
+[[variations]]
+id = "short-dxc5"
+file = "short-dxc5.pgn"
+group = "short"
+title = "4.Sf3 mit 7.dxc5"
+intro = "Schwarz greift d4 mit ...c5 an. Du nimmst den Bauern und entwickelst."
+quiz = "Welcher Springerzug zielt auf das Feld d6? [%cal Gc3b5]"
+[variations.summary]
+why = "Der Bauer mehr und der Weg nach d6 setzen Schwarz unter Druck."
+my_ideas = ["Sb5 bringt den Springer Richtung d6 [%cal Gc3b5]", "0-0 bringt den König in Sicherheit [%cal Ge1g1]"]
+opponent_ideas = ["...Lg4 bedrängt deinen Sf3 [%cal Rf5g4]", "...a6 hält deinen Springer von b5 fern [%cal Ra7a6]"]
+continuation = "8...Lg4 9.Sb5 Sf5 10.Lg5: Du stehst etwas besser."
+
+[[variations]]
+id = "sd7-c4"
+file = "sd7-c4.pgn"
+group = "short"
+title = "5...Sd7 6.0-0 und 7.c4"
+intro = "Schwarz spielt ...c5 erst nach ...Sd7. Du schlägst im Zentrum zu."
+quiz = "Welcher Bauerntausch öffnet die Mitte? [%cal Gc4d5]"
+[variations.summary]
+why = "c4 nutzt den Rückstand von Schwarz und öffnet Linien."
+my_ideas = ["cxd5 öffnet die Mitte [%cal Gc4d5]", "Lg5 drückt gegen den Se7 [%cal Gc1g5]", "Db3 greift b7 an [%cal Gd1b3]"]
+opponent_ideas = ["...dxc4 holt den c-Bauern [%cal Rd5c4]", "...h6 nimmt dir das Feld g5 [%cal Rh7h6]"]
+continuation = "8...dxc4 9.Lg5: Du stehst klar besser."
+
+[[variations]]
+id = "db6-c4-opfer"
+file = "db6-c4-opfer.pgn"
+group = "short"
+title = "6...Db6 7.c4: Bauern anbieten"
+intro = "Schwarz greift b2 an. Du lässt den Bauern und entwickelst dich."
+quiz = "Welcher Springer kann c5 angreifen? [%cal Gd2b3]"
+[variations.summary]
+why = "Die schwarze Dame wird zur Zielscheibe, du gewinnst Zeit."
+my_ideas = ["cxd5 sprengt die Mitte [%cal Gc4d5]", "Sb3 greift c5 an [%cal Gd2b3]", "0-0 bringt den König in Sicherheit [%cal Ge1g1]"]
+opponent_ideas = ["...Se7 holt die Figuren nach [%cal Rg8e7]", "...Lc2 jagt deine Dame [%cal Rf5c2]"]
+continuation = "8...Se7 9.0-0 Sbc6: Ausgeglichen, trotz deines fehlenden Bauern."
+
+[[variations]]
+id = "cxd4-sxd4"
+file = "cxd4-sxd4.pgn"
+group = "short"
+title = "6...cxd4 7.Sxd4 und 8.0-0"
+intro = "Schwarz tauscht früh auf d4. Dein Springer steht mitten im Brett."
+[variations.summary]
+why = "Du führst in der Entwicklung, Schwarz hat erst den Läufer draußen."
+my_ideas = ["c4 öffnet Linien gegen d5 [%cal Gc2c4]", "Sc3 drückt auf d5 [%cal Gb1c3]"]
+opponent_ideas = ["...Sc6 fordert deinen Springer heraus [%cal Rb8c6]", "...Se7 entwickelt langsam [%cal Rg8e7]"]
+continuation = "8...Se7 9.c4 dxc4 10.Sd2: Du stehst etwas besser."
+
+[[variations]]
+id = "h6-sbd2"
+file = "h6-sbd2.pgn"
+group = "short"
+title = "5...h6 6.0-0 mit 7.Sbd2"
+intro = "Schwarz schafft dem Lf5 ein Versteck. Du entwickelst in Ruhe."
+[variations.summary]
+why = "Der Sbd2 und c3 halten dein Zentrum stabil."
+my_ideas = ["Sb3 verhindert ein bequemes ...c5 [%cal Gd2b3]", "a4 gewinnt Raum am Damenflügel [%cal Ga2a4]"]
+opponent_ideas = ["...a5 bremst deinen Damenflügel [%cal Ra7a5]", "...c5 greift endlich dein Zentrum an [%cal Rc6c5]"]
+continuation = "8...a5 9.a4 Lg6 10.Sb3: Du stehst etwas besser."
+
+[[variations]]
+id = "tal-h4-c4"
+file = "tal-h4-c4.pgn"
+group = "h4"
+title = "4.h4 h5 5.c4: Tal-Variante"
+intro = "Mit h4 und c4 setzt du beide Flügel unter Druck."
+[variations.summary]
+why = "Der Angriff auf d5 nimmt Schwarz die ruhige Entwicklung."
+my_ideas = ["Lg5 will den Le7 tauschen [%cal Gc1g5]", "cxd5 klärt die Mitte [%cal Gc4d5]", "Ld3 fordert den Lf5 heraus [%cal Gf1d3]"]
+opponent_ideas = ["...Lg4 fesselt den Sf3 [%cal Rf5g4]", "...dxc4 öffnet die d-Linie [%cal Rd5c4]"]
+continuation = "7...Sh6 8.Lg5: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "e6-laeuferfang"
+file = "e6-laeuferfang.pgn"
+group = "h4"
+title = "4...e6 5.g4: Läufer gefangen (Falle)"
+intro = "Schwarz spielt ...e6 zu früh. Der Lf5 kommt nicht mehr heraus."
+[variations.summary]
+why = "Die Randbauern nehmen dem Läufer jedes sichere Feld."
+my_ideas = ["hxg6 schlägt den gefangenen Läufer [%cal Gh5g6]", "Sc3 entwickelt ruhig [%cal Gb1c3]"]
+opponent_ideas = ["...Lxc2 gibt den Läufer für einen Bauern [%cal Rg6c2]", "...Se7 greift danach nach g6 [%cal Rg8e7]"]
+continuation = "7...Se7 8.hxg6 Sxg6: Du hast eine Figur mehr und gewinnst."
+
+[[variations]]
+id = "e6-opfer-ld3"
+file = "e6-opfer-ld3.pgn"
+group = "h4"
+title = "6.e6 und 8.Dxd3 (Falle)"
+intro = "Mit e6 öffnest du die weißen Felder, dann tauschst du den Läufer."
+quiz = "Welche Figur gibt das Schach auf den weißen Feldern? [%cal Gd3g6]"
+[variations.summary]
+why = "Du gibst einen Bauern für Angriff auf den entblößten König."
+my_ideas = ["Dg6+ treibt den König aus der Mitte [%cal Gd3g6]", "Sf3 will nach e5 [%cal Gg1f3]"]
+opponent_ideas = ["...Kf7 deckt das Feld g6 [%cal Re8f7]", "...Sf6 entwickelt und deckt [%cal Rg8f6]"]
+continuation = "8...Dc7 9.Dg6+ Kd8 10.f4: Du stehst klar besser."
+
+[[variations]]
+id = "da4-laeuferfang"
+file = "da4-laeuferfang.pgn"
+group = "c5"
+title = "7...Sxe5 8.Da4+ (Falle)"
+intro = "Schwarz schnappt e5 zu früh. Ein Schach gewinnt den Läufer."
+quiz = "Welche Figur holt nach dem Block den Läufer? [%cal Ga4g4]"
+[variations.summary]
+why = "Deine Dame trifft König und Lg4 mit einem Zug."
+my_ideas = ["Dxg4 holt nach dem Block den Läufer [%cal Ga4g4]", "Lb5 verstärkt den Druck [%cal Gf1b5]"]
+opponent_ideas = ["...Sd7 blockt das Schach [%cal Re5d7]", "...Sc6 schirmt den König ab [%cal Re5c6]"]
+continuation = "8...Sd7 9.Dxg4: Du hast eine Figur mehr und gewinnst."
+
+[[variations]]
+id = "botwinnik-lb5"
+file = "botwinnik-lb5.pgn"
+group = "c5"
+title = "4...e6 5.Le3 mit 7.b4"
+intro = "Schwarz will den Bauern c5 zurück. Du verteidigst ihn mit b4."
+[variations.summary]
+why = "Die Dame muss viel wandern, während du Figuren entwickelst."
+my_ideas = ["Sgf3 kommt mit Tempo gegen die Dame [%cal Gg1f3]", "c4 greift das Zentrum an [%cal Gc2c4]"]
+opponent_ideas = ["...Sf6 entwickelt und deckt d5 [%cal Rg8f6]", "...Le7 bereitet die Rochade vor [%cal Rf8e7]"]
+continuation = "8...Sf6 9.c4 Le7 10.Sgf3: Du stehst etwas besser."
+
+[[variations]]
+id = "sxd7-figur"
+file = "sxd7-figur.pgn"
+group = "c5"
+title = "6...Sxe5 7.Sxe5 (Falle)"
+intro = "Schwarz nimmt e5 und übersieht, dass der Lg4 hängt."
+[variations.summary]
+why = "Sxe5 greift den Läufer an, die Dame hat dahinter freie Bahn."
+my_ideas = ["Sxf8 holt noch einen Läufer [%cal Gd7f8]", "Lb5 gibt dem Sd7 Rückendeckung [%cal Gf1b5]"]
+opponent_ideas = ["...Dxd7 nimmt deinen Springer [%cal Rd8d7]", "...Kxd7 schlägt mit dem König [%cal Re8d7]"]
+continuation = "8...Dxd7 9.Le2: Du hast eine Figur mehr und gewinnst."
+
+[[variations]]
+id = "e6-franzoesisch"
+file = "e6-franzoesisch.pgn"
+group = "e6"
+title = "3...e6 4.Sf3 mit 6.Ld3"
+intro = "Schwarz baut wie im Französisch auf und lässt den Lc8 drinnen."
+quiz = "Welche Figur vom Damenflügel kann d4 stützen? [%cal Gc1e3]"
+[variations.summary]
+why = "Du hältst d4 und e5, dein Läufer schaut auf h7."
+my_ideas = ["Le3 stärkt d4 [%cal Gc1e3]", "Sc3 kommt ins Spiel [%cal Gb1c3]"]
+opponent_ideas = ["...Sf5 drückt auf d4 [%cal Re7f5]", "...Sb4 will den Ld3 tauschen [%cal Rc6b4]"]
+continuation = "8...Sf5 9.Le3 Le7 10.Sc3: Du stehst etwas angenehmer."

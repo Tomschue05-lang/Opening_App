@@ -161,6 +161,11 @@ id = "strafe"
 name = "Fehler bestrafen"
 description = "Was tun, wenn Schwarz trödelt oder patzt"
 
+[[groups]]
+id = "andere-seite"
+name = "Mit Schwarz spielen"
+description = "Dieselbe Eröffnung aus der Sicht von Schwarz"
+
 [[variations]]
 id = "h6-lc5"
 file = "h6-lc5.pgn"
@@ -259,3 +264,16 @@ why = "e5 und Ld5 jagen den Springer, bis er patzt."
 my_ideas = ["Te1, dann Kg1 [%cal Gh1e1]", "Sc3 entwickeln [%cal Gb1c3]"]
 opponent_ideas = ["...d6 greift e5 an [%cal Rd7d6]"]
 continuation = "10...d6 11.Sc3: Du hast eine Figur für einen Bauern mehr."
+
+[[variations]]
+id = "h6-d4-e5"
+file = "h6-d4-e5.pgn"
+group = "and"
+title = "Gegen 3...h6: d4 und e5"
+intro = "Schwarz bremst deinen Sg5 mit ...h6. Du nimmst das Zentrum."
+quiz = "Welcher Läuferzug deckt deinen e5-Bauern? [%cal Gc1f4]"
+[variations.summary]
+why = "Ein Zug am Rand erlaubt dir einen schnellen Angriff in der Mitte."
+my_ideas = ["Lf4 deckt den Bauern e5 [%cal Gc1f4]", "Rochiere und verbinde die Türme [%cal Ge1g1]", "Der Lc4 zielt weiter auf f7 [%cal Gc4f7]"]
+opponent_ideas = ["...De7 drückt auf e5 [%cal Rd8e7]", "...Sd7 greift e5 an [%cal Rf6d7]"]
+continuation = "8...Sd7 9.exd6 Lxd6 10.Dxg7: Du stehst klar besser."

@@ -1,0 +1,22 @@
+[Event "French Defense: 7...Sxd4 und 9.Lb5+ (Falle)"]
+[Result "*"]
+
+1. e4 { Du besetzt das Zentrum und befreist den Lf1. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] }
+1... e6
+2. d4 { Jetzt stehen zwei Bauern vorn, der Lc1 wird frei. [%cal Gd4e5] [%hint Hol dir das volle Zentrum.] }
+2... d5
+3. e5 { Du gewinnst Raum und nimmst dem Sg8 das Feld f6. [%csl Yf6] [%hint Schieb den angegriffenen Bauern vor.] }
+3... c5
+4. c3 { Stützt d4, bevor Schwarz dort Druck macht. [%cal Gc3d4] [%hint Gib dem Zentrum einen Anker.] }
+4... Nc6
+5. Nf3 { Der Springer deckt d4 und e5. [%cal Gf3d4,Gf3e5] [%hint Entwickle den Königsspringer als Wächter.] }
+5... Qb6 { Die Dame zielt auf b2 und unterstützt ...cxd4. [%cal Rb6b2] }
+6. Bd3 { Der Läufer zielt auf h7 und verspricht Angriff. [%cal Gd3h7] [%hint Richte den Läufer auf den Königsflügel.] }
+( 6. a3 )
+6... cxd4
+7. cxd4 { Nimm zurück und halte d4 und e5. [%cal Gd4e5] [%hint Bewahre deine Bauernkette.] }
+7... Nxd4 { Fehler: Die Dame kann danach nicht auf d4 zurückschlagen. [%csl Yb5] }
+8. Nxd4 { Die Dame soll jetzt zuschlagen, du wartest darauf. [%cal Rb6d4] [%hint Nimm den eingedrungenen Springer weg.] }
+8... Qxd4 { Die Dame übersieht das Abzugsschach auf b5. [%csl Rd4,Yb5] }
+9. Bb5+ { Das Schach räumt die d-Linie, die Dame fällt. [%cal Gb5e8,Gd1d4] [%hint Ein Abzug gewinnt: Finde das Schach.] }
+*

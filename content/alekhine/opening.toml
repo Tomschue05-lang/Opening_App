@@ -18,6 +18,16 @@ id = "chase"
 name = "Chase-Variante 3.c4"
 description = "Weiß vertreibt den Springer sofort"
 
+[[groups]]
+id = "neben"
+name = "2.Sc3, 2.d3 und 2.Sf3"
+description = "Weiß verzichtet auf den frühen Vorstoß oder verschiebt ihn"
+
+[[groups]]
+id = "andere-seite"
+name = "Mit Weiß spielen"
+description = "Dieselbe Eröffnung aus der Sicht von Weiß"
+
 [[variations]]
 id = "vier"
 file = "vier.pgn"
@@ -102,3 +112,64 @@ my_ideas = ["...dxc5 [%cal Gd6c5]", "...Sc6 und ...Le7 [%cal Gb8c6]"]
 opponent_ideas = ["Lc4 zielt auf e6 [%cal Rc4e6]"]
 continuation = "7...d6 8.cxd6 Lxd6: Schwarz entwickelt sich."
 
+[[variations]]
+id = "sc3-d5-lang"
+file = "sc3-d5-lang.pgn"
+group = "neben"
+title = "2.Sc3 d5 mit langer Rochade"
+intro = "Du tauschst früh in der Mitte und bekommst eine Stellung wie im Skandinavischen."
+[variations.summary]
+why = "Die Dame steht zentral, deine Figuren kommen schnell ins Spiel."
+my_ideas = ["...e5 nimmt Raum im Zentrum [%cal Ge7e5]", "...e6 öffnet den Königsläufer [%cal Ge7e6]"]
+opponent_ideas = ["h3 befragt den Lg4 [%cal Rh2h3]", "c4 vertreibt deine Dame [%cal Rc2c4]"]
+continuation = "8.h3 Lf5 9.c4 Dd7: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "e5-sfd7-lc5"
+file = "e5-sfd7-lc5.pgn"
+group = "neben"
+title = "3.e5 Sfd7 mit ...c5 und ...Lc5"
+intro = "Du weichst mit dem Springer zurück und greifst dann die Bauernkette an."
+quiz = "Welcher Zug drückt mit der Dame auf b2? [%cal Gd8b6]"
+[variations.summary]
+why = "...c5 und ...Sc6 nagen am weißen Zentrum."
+my_ideas = ["...0-0 bringt den König in Sicherheit [%cal Ge8g8]", "...a6 nimmt Weiß das Feld b5 [%cal Ga7a6]", "...Db6 drückt auf b2 und d4 [%cal Gd8b6]"]
+opponent_ideas = ["Dd2 bereitet die lange Rochade vor [%cal Rd1d2]", "Sb5 zielt auf d6 [%cal Rc3b5]"]
+continuation = "9.Dd2 Sxd4 10.Lxd4 Lxd4: Weiß steht etwas angenehmer."
+
+[[variations]]
+id = "d4-d6-g6"
+file = "d4-d6-g6.pgn"
+group = "vier"
+title = "4.d4 d6: Abtausch mit ...g6"
+intro = "Weiß tauscht auf d6, du stellst den Läufer auf g7."
+[variations.summary]
+why = "Von g7 drückt dein Läufer gegen das weiße Zentrum."
+my_ideas = ["...0-0 bringt den König weg [%cal Ge8g8]", "...Sc6 greift d4 an [%cal Gb8c6]", "...d5 nimmt c4 ins Visier [%cal Gd6d5]"]
+opponent_ideas = ["Tc1 stützt die c-Linie [%cal Ra1c1]", "d5 nimmt dir die Felder c6 und e6 [%cal Rd4d5]"]
+continuation = "8.b3 Sc6 9.Tc1 d5: Weiß steht etwas angenehmer."
+
+[[variations]]
+id = "d3-lc5-a6"
+file = "d3-lc5-a6.pgn"
+group = "neben"
+title = "2.d3 e5 mit ...Lc5 und ...a6"
+intro = "Weiß bleibt zurückhaltend, du besetzt die Mitte mit e5."
+[variations.summary]
+why = "Weiß verzichtet auf e5, so stehst du bequem."
+my_ideas = ["...0-0 sichert den König [%cal Ge8g8]", "...Le6 entwickelt deinen zweiten Läufer [%cal Gc8e6]", "...Sd4 besetzt ein starkes Feld [%cal Gc6d4]"]
+opponent_ideas = ["Lg5 fesselt deinen Sf6 [%cal Rc1g5]", "a4 bremst dein ...b5 [%cal Ra2a4]"]
+continuation = "7.Le3 Sd4 8.Lxd4 exd4: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "sf3-sxe4"
+file = "sf3-sxe4.pgn"
+group = "neben"
+title = "2.Sf3 Sxe4 mit ...d5 und ...Lg4"
+intro = "Du schnappst den Bauern und hältst ihn mit sicheren Zügen."
+quiz = "Welcher Zug beseitigt den gefährlichen weißen Läufer? [%cal Gc5b3]"
+[variations.summary]
+why = "Mit ...d5 und ...Sc5 behältst du Material und jagst den Läufer."
+my_ideas = ["...Sxb3 nimmt Weiß den starken Läufer [%cal Gc5b3]", "...e6 stützt d5 und öffnet den Lf8 [%cal Ge7e6]", "...Sc6 entwickelt den Damenspringer [%cal Gb8c6]"]
+opponent_ideas = ["g4 jagt deinen Lh5 [%cal Rg2g4]", "Sc3 drückt auf d5 [%cal Rb1c3]"]
+continuation = "7.Sc3 Sxb3 8.axb3 Sc6: Du hast einen Bauern mehr und stehst klar besser."

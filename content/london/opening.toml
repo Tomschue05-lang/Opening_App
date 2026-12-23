@@ -18,6 +18,11 @@ id = "andere"
 name = "Andere Antworten"
 description = "Holländisch und Co."
 
+[[groups]]
+id = "andere-seite"
+name = "Mit Schwarz spielen"
+description = "Dieselbe Eröffnung aus der Sicht von Schwarz"
+
 [[variations]]
 id = "l-e6"
 file = "l-e6.pgn"
@@ -137,3 +142,77 @@ why = "Das London nimmt Schwarz die Lieblingsfelder: e5 bleibt dein."
 my_ideas = ["Se5 setzt sich fest [%cal Gf3e5]", "Dh5-Ideen am Königsflügel [%cal Gd1h5]"]
 opponent_ideas = ["...Se4 tauscht [%cal Rf6e4]", "...d6 und ...Sbd7 [%cal Rd7d6]"]
 continuation = "10...d6 11.Qe2: Weiß steht flexibel."
+
+[[variations]]
+id = "sc6-lg4-h3"
+file = "sc6-lg4-h3.pgn"
+group = "d5"
+title = "2...Sc6: Fesselung mit ...Lg4 und 6.h3"
+intro = "Schwarz fesselt deinen Springer mit dem Läufer. Du löst das in Ruhe auf."
+quiz = "Welches Feld ist stark für deinen Springer? [%cal Gf3e5]"
+[variations.summary]
+why = "Mit Le2 und Sbd2 bleibt deine Stellung ohne Schwäche."
+my_ideas = ["Rochiere und halte d4 fest [%cal Ge1g1]", "Se5 besetzt das starke Zentrumsfeld [%cal Gf3e5]", "c4 greift das Zentrum an [%cal Gc2c4]"]
+opponent_ideas = ["...Ld6 bietet den Läufertausch an [%cal Rf8d6]", "...Lxf3 nimmt deinen Springer vom Brett [%cal Rh5f3]"]
+continuation = "7...Ld6 8.0-0 Lxf4 9.exf4: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "e6-ld6-c4"
+file = "e6-ld6-c4.pgn"
+group = "d5"
+title = "1...e6: Läufertausch auf g3 und 8.c4"
+intro = "Schwarz tauscht deinen Läufer. Du bekommst die offene h-Linie und Raum."
+[variations.summary]
+why = "Die offene h-Linie und c4 geben dir Spiel auf beiden Flügeln."
+my_ideas = ["Tc1 verstärkt den Druck auf der c-Linie [%cal Ga1c1]", "Ld3 zielt auf h7 [%cal Gf1d3]", "Se5 besetzt das Zentrum [%cal Gf3e5]"]
+opponent_ideas = ["...e5 greift dein Zentrum an [%cal Re6e5]", "...0-0 bringt den König weg [%cal Re8g8]"]
+continuation = "8...0-0 9.Ld3 Sb4 10.Lb1: Du stehst etwas angenehmer."
+
+[[variations]]
+id = "e6-ld6-sgf3"
+file = "e6-ld6-sgf3.pgn"
+group = "d5"
+title = "2...e6: Läufertausch und beide Springer raus"
+intro = "Schwarz tauscht auf g3. Du nimmst mit dem h-Bauern zurück."
+quiz = "Welcher Bauer soll d5 angreifen? [%cal Gc2c4]"
+[variations.summary]
+why = "Dein Aufbau hält d4 fest, und c4 bleibt als Vorstoß möglich."
+my_ideas = ["c4 greift den Bauern d5 an [%cal Gc2c4]", "Se5 besetzt das Zentrumsfeld [%cal Gf3e5]", "Ld3 und Tc1 stellen die Figuren auf [%cal Gf1d3,Ga1c1]"]
+opponent_ideas = ["...Dd6 oder ...De7 bereitet ...e5 vor [%cal Rd8d6,Re6e5]", "...0-0 sichert den König [%cal Re8g8]"]
+continuation = "7...Dd6 8.Lb5 Ld7 9.c4: Du stehst etwas angenehmer."
+
+[[variations]]
+id = "lf5-ld3-c4"
+file = "lf5-ld3-c4.pgn"
+group = "d5"
+title = "2...Lf5: Läuferangebot mit 6.Ld3 und 7.c4"
+intro = "Schwarz spiegelt deinen Aufbau. Du bietest den Tausch an und drückst auf d5."
+[variations.summary]
+why = "Nach dem Tausch auf c4 bekommt dein Läufer ein aktives Feld."
+my_ideas = ["Rochiere und schließ die Entwicklung ab [%cal Ge1g1]", "Sc3 bringt den Damenspringer ins Spiel [%cal Gb1c3]", "Db3 greift b7 an [%cal Gd1b3]"]
+opponent_ideas = ["...Lxg3 gibt dir einen Doppelbauern [%cal Rd6g3]", "...c5 greift dein Zentrum an [%cal Rc7c5]"]
+continuation = "8...0-0 9.0-0 c5 10.dxc5: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "g6-h3-a4"
+file = "g6-h3-a4.pgn"
+group = "indisch"
+title = "Gegen ...g6: h3, Le2 und 7.a4"
+intro = "Schwarz baut mit Fianchetto und wartet. Du sicherst den Läufer und bremst."
+[variations.summary]
+why = "Mit h3 und a4 nimmst du Schwarz wichtige Felder weg."
+my_ideas = ["Sbd2 entwickelt den Damenspringer [%cal Gb1d2]", "c3 festigt d4 [%cal Gc2c3]", "Lh2 bringt den Läufer in Sicherheit [%cal Gf4h2]"]
+opponent_ideas = ["...a5 blockiert deinen a-Bauern [%cal Ra7a5]", "...Lb7 stellt den Läufer auf die Diagonale [%cal Rc8b7]"]
+continuation = "8...a5 9.Lh2 Lb7: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "lf5-c4-lb4"
+file = "lf5-c4-lb4.pgn"
+group = "d5"
+title = "3...Lf5 4.c4: Turm nach c1"
+intro = "Schwarz fesselt deinen Springer. Dein Turm deckt ihn schon vorab."
+[variations.summary]
+why = "So kannst du auf c3 ohne Doppelbauern zurücknehmen."
+my_ideas = ["a3 befragt den Läufer auf b4 [%cal Ga2a3]", "cxd5 öffnet die c-Linie [%cal Gc4d5]", "Sf3 entwickelt und hält die Mitte [%cal Gg1f3]"]
+opponent_ideas = ["...Lxc3+ tauscht deinen Springer [%cal Rb4c3]", "...Sf6 und ...0-0 schließen die Entwicklung ab [%cal Rg8f6]"]
+continuation = "6...Sf6 7.Sf3 Se4 8.cxd5: Du stehst etwas angenehmer."

@@ -1,0 +1,21 @@
+[Event "Petrov's Defense: 5.Sc3 Lf5 6.De2 gewinnt Material (Falle)"]
+[Result "*"]
+
+1. e4 { Du besetzt das Zentrum und befreist den Lf1. [%hint Beginne mit dem Königsbauern.] }
+1... e5
+2. Nf3 { Entwickelt mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle mit Druck auf das Zentrum.] }
+2... Nf6
+3. Nxe5 { Du holst den Bauern und schaust auf d7 und f7. [%cal Ge5f7] [%hint Nimm den freien Bauern.] }
+3... d6 { Schwarz verjagt erst den Springer und holt dann e4. [%cal Rf6e4] }
+4. Nf3 { Der Springer weicht aus, bevor er geschlagen wird. [%hint Bring den Springer in Sicherheit.] }
+( 4. Nxf7? { Eine Figur für nur zwei Bauern: Der Angriff reicht nicht. } )
+4... Nxe4
+5. Nc3 { Stellt den Se4 sofort zur Rede. [%cal Gc3e4] [%hint Frag den Springer in der Mitte.] }
+( 5. Qe2 )
+5... Bf5 { Grober Fehler: Nach De2 kann der Se4 nicht mehr weg. [%cal Rf5e4] }
+6. Qe2 { Fesselt den Se4 an den König. [%cal Ge2e8] [%hint Nutze die offene Linie gegen den König.] }
+6... Qe7
+7. Nd5 { Der Springer trifft die Dame und schaut auf c7. [%cal Gd5e7] [%hint Spring mit Tempo ins Zentrum.] }
+7... Qd7
+8. d3 { Der gefesselte Springer kann nicht weg. [%cal Gd3e4] [%hint Greif die gefesselte Figur mit einem Bauern an.] }
+*

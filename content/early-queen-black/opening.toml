@@ -1,0 +1,137 @@
+name = "Wayward Queen Attack"
+side = "black"
+description = "1.e4 e5 2.Dh5 oder 2.Df3: Die Dame kommt früh. Du deckst f7 und gewinnst Zeit gegen sie."
+stats_from = "1.e4 e5 2.Qh5"
+position = "1.e4 e5 2.Qh5"   # Platz im Repertoire-Baum
+
+[[groups]]
+id = "dh5"
+name = "2.Dh5 mit ruhigem Aufbau"
+description = "Erst e5 decken, dann die Dame vertreiben"
+
+[[groups]]
+id = "df3"
+name = "2.Df3 früh auf f3"
+description = "Die Dame nimmt dem Sg1 sein Feld"
+
+[[groups]]
+id = "sd4"
+name = "Sd4 gegen die Dame"
+description = "Dein Springer greift Dame und c2 an"
+
+[[groups]]
+id = "fallen"
+name = "Fallen für Weiß"
+description = "Die Dame wird gejagt, Weiß verliert Material"
+
+[[variations]]
+id = "dh5-hauptlinie"
+file = "dh5-hauptlinie.pgn"
+group = "dh5"
+title = "2.Dh5 Sc6 3.Lc4 g6 mit ...Sa5"
+intro = "Du wehrst das Matt ab, entwickelst dich und tauschst den Lc4."
+quiz = "Welcher Zug schlägt den weißen Läufer? [%cal Ga5c4]"
+[variations.summary]
+why = "Ohne den Läufer c4 ist der Angriff auf f7 vorbei."
+my_ideas = ["...Sxc4 nimmt den Läufer [%cal Ga5c4]", "...h6 fragt den Lg5 [%cal Gh7h6]", "...Le6 entwickelt den Damenläufer [%cal Gc8e6]"]
+opponent_ideas = ["Lb3 rettet den starken Läufer [%cal Rc4b3]", "Sd2 entwickelt den Damenspringer [%cal Rb1d2]"]
+continuation = "9.Sd2 h6 10.Lxf6 Lxf6: Du stehst etwas angenehmer."
+
+[[variations]]
+id = "se2-sa5"
+file = "se2-sa5.pgn"
+group = "dh5"
+title = "5.Se2 Lg7 mit ...Sa5"
+intro = "Weiß entwickelt den Springer über e2. Du baust solide auf und tauschst."
+[variations.summary]
+why = "Der Tausch auf c4 nimmt Weiß den gefährlichsten Angreifer."
+my_ideas = ["...Sxc4 tauscht den Läufer [%cal Ga5c4]", "...c6 nimmt den Springern d5 [%cal Gc7c6]", "...Le6 entwickelt und stützt d5 [%cal Gc8e6]"]
+opponent_ideas = ["Ld5 rettet den Läufer [%cal Rc4d5]", "a4 gewinnt Raum am Damenflügel [%cal Ra2a4]"]
+continuation = "9.a4 Sxc4 10.dxc4 c6: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "df3-d5"
+file = "df3-d5.pgn"
+group = "df3"
+title = "2.Df3 Sc6 3.Lc4 Sf6 mit ...d5"
+intro = "Die Dame steht auf f3 im Weg. Du öffnest die Mitte mit ...d5."
+quiz = "Mit welchem Bauern greifst du e4 an? [%cal Gf7f5]"
+[variations.summary]
+why = "Der Vorstoß gewinnt Tempo gegen den Läufer und befreit deine Figuren."
+my_ideas = ["...f5 greift die weiße Mitte an [%cal Gf7f5]", "...Sg6 bringt den Springer ins Spiel [%cal Ge7g6]", "...cxd3 nimmt den Bauern d3 [%cal Gc4d3]"]
+opponent_ideas = ["dxc4 holt den Bauern zurück [%cal Rd3c4]"]
+continuation = "9.dxc4 f5 10.Sd2 Sg6: Du stehst etwas besser."
+
+[[variations]]
+id = "df3-c3-g5"
+file = "df3-c3-g5.pgn"
+group = "df3"
+title = "3.c3 Sf6 mit ...d5 und ...g5"
+intro = "Weiß baut mit c3 auf. Du nimmst Raum mit ...d5 und ...g5."
+[variations.summary]
+why = "Deine Bauern engen die Dame ein und du entwickelst dich schneller."
+my_ideas = ["Lange Rochade bringt den Turm nach d8 [%cal Ge8c8]", "...g4 gewinnt Raum und vertreibt Figuren [%cal Gg5g4]", "...dxe4 öffnet die Mitte [%cal Gd5e4]"]
+opponent_ideas = ["Sf3 greift deinen Bauern g5 an [%cal Rg1f3]", "Lxc6+ schwächt deine Bauern [%cal Ra4c6]"]
+continuation = "9.Sf3 g4 10.Lxc6+ bxc6: Du stehst klar besser."
+
+[[variations]]
+id = "d3-sd4-b5"
+file = "d3-sd4-b5.pgn"
+group = "sd4"
+title = "5.d3 Sd4 6.Dd1 b5"
+intro = "Dein Springer greift Dame und c2 an, dann jagt ...b5 den Lc4."
+quiz = "Welcher Läuferzug kommt mit Schach? [%cal Gf8b4]"
+[variations.summary]
+why = "Weiß muss reagieren und du gewinnst einen Bauern."
+my_ideas = ["...Lg7 entwickelt den Königsläufer [%cal Gf8g7]", "...cxd3 nimmt den Bauern mit [%cal Gc4d3]", "...Lb4+ stört die Entwicklung [%cal Gf8b4]"]
+opponent_ideas = ["e5 jagt deinen Sf6 [%cal Re4e5]", "dxc4 holt sich Material zurück [%cal Rd3c4]"]
+continuation = "9.dxc4 Lg7 10.e5 Se4: Du stehst etwas besser."
+
+[[variations]]
+id = "sc3-sd4-c6"
+file = "sc3-sd4-c6.pgn"
+group = "sd4"
+title = "5.Sc3 Sd4 6.Dd1 Lg7 mit ...d5"
+intro = "Die Dame geht zurück. Du bereitest den Zentrumsbruch ...d5 vor."
+[variations.summary]
+why = "Mit dem Bauernopfer bekommst du Figurenspiel gegen die Dame."
+my_ideas = ["...cxd5 holt den Bauern zurück [%cal Gc6d5]", "Rochiere schnell und bring den Turm [%cal Ge8g8]"]
+opponent_ideas = ["Sge2 greift deinen Sd4 an [%cal Rg1e2]", "f3 vertreibt deinen Lg4 [%cal Rf2f3]"]
+continuation = "10.Sge2 cxd5 11.La2 0-0: Du stehst etwas angenehmer."
+
+[[variations]]
+id = "df3-d3-sd4"
+file = "df3-d3-sd4.pgn"
+group = "sd4"
+title = "4.d3 Sd4 5.Dd1 d5"
+intro = "Dein Springer vertreibt die Dame, dann öffnest du die Mitte."
+[variations.summary]
+why = "Du bekommst das Läuferpaar und freies Figurenspiel."
+my_ideas = ["...Ld6 entwickelt den Königsläufer [%cal Gf8d6]", "...Lb7 stützt den Springer auf d5 [%cal Gc8b7]", "Rochiere und bring den Turm ins Spiel [%cal Ge8g8]"]
+opponent_ideas = ["d4 öffnet die Mitte [%cal Rd3d4]", "Sf3 entwickelt und greift e5 an [%cal Rg1f3]"]
+continuation = "10.d4 exd4 11.Dxd4 Le7: Du stehst etwas besser."
+
+[[variations]]
+id = "lb5-dame-falle"
+file = "lb5-dame-falle.pgn"
+group = "fallen"
+title = "4.Df3 Sd4 5.Dd3 c6 (Falle)"
+intro = "Weiß stellt die Dame nach f3. Du jagst sie mit Springer und Bauern."
+quiz = "Wo kann deine Dame zuschlagen? [%cal Gf6f2]"
+[variations.summary]
+why = "Jeder deiner Züge greift an, Weiß entwickelt sich nicht mehr."
+my_ideas = ["...Dxf2+ reißt den König heraus [%cal Gf6f2]", "...Sc5 greift die Dame an [%cal Ge4c5]", "...Sxb3 nimmt den Läufer [%cal Gd4b3]"]
+opponent_ideas = ["De3 bringt die Dame aus der Schusslinie [%cal Rd3e3]", "0-0 flieht aus der Mitte [%cal Re1g1]"]
+continuation = "9.De3 Lc5 10.d3 Sxc2+: Du gewinnst, deine Figuren sind überall."
+
+[[variations]]
+id = "db3-lxf7-falle"
+file = "db3-lxf7-falle.pgn"
+group = "fallen"
+title = "5.Db3 Sd4 6.Lxf7+ Ke7 (Falle)"
+intro = "Weiß opfert auf f7. Du weichst aus und jagst die Dame."
+[variations.summary]
+why = "Die Dame muss den Läufer decken und kann das nicht lange."
+my_ideas = ["...bxc4 schlägt die Dame [%cal Gb5c4]", "...d5 stößt in der Mitte vor [%cal Gd7d5]", "...Kxf7 kassiert den Läufer [%cal Ge7f7]"]
+opponent_ideas = ["Dd3 rettet die Dame [%cal Rc4d3]", "Sf3 greift deinen Sd4 an [%cal Rg1f3]"]
+continuation = "8.Dd3 Kxf7 9.Sf3 De7: Du hast eine Figur mehr und gewinnst."

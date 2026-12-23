@@ -12,6 +12,11 @@ id = "andere"
 name = "3.d4 und Cochrane-Gambit"
 description = "Weiß vermeidet die Hauptlinie: du hältst das Gleichgewicht."
 
+[[groups]]
+id = "andere-seite"
+name = "Mit Weiß spielen"
+description = "Dieselbe Eröffnung aus der Sicht von Weiß"
+
 [[variations]]
 id = "kl-nc6"
 file = "kl-nc6.pgn"
@@ -132,3 +137,15 @@ my_ideas = ["...Kxe6 und ...Sd5 [%cal Gf6d5]", "...Dd7 stützt den König [%cal 
 opponent_ideas = ["Dd5+ [%cal Rd1d5]", "Lg5 [%cal Rc1g5]"]
 continuation = "9.0-0: Schwarz hat eine Figur für zwei Bauern."
 
+[[variations]]
+id = "murey"
+file = "murey.pgn"
+group = "andere"
+title = "3.d4 Sxe4 4.Ld3 Sc6: Murey-Variante"
+intro = "Du lässt den Springer auf e4 stehen und baust auf Gegenschläge."
+quiz = "Welcher Bauer vertreibt den Lg5? [%cal Gf7f6]"
+[variations.summary]
+why = "Mit ...d5 und ...e4 holst du die Figur gleich wieder zurück."
+my_ideas = ["0-0 bringt den König weg [%cal Ge8g8]", "f6 vertreibt den Lg5 [%cal Gf7f6]", "Das Läuferpaar wirkt auf der offenen Stellung [%cal Ge7b4]"]
+opponent_ideas = ["Lxe7 tauscht deinen Läufer ab [%cal Rg5e7]", "Te1 nutzt die offene e-Linie [%cal Rf1e1]"]
+continuation = "10.Lxe7 Sxe7 11.Te1 0-0: Die Stellung ist ausgeglichen."

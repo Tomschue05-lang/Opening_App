@@ -1,0 +1,16 @@
+[Event "Sicilian Defense: 2...d6 3.Lc4: der Trick mit ...Sxe4"]
+[Result "*"]
+
+1. e4 c5 { Asymmetrisch: c5 kämpft um d4, ohne e5 festzulegen. [%cal Gc5d4] [%hint Der c-Bauer zwei Felder.] }
+2. Nf3 d6 { Hält e5 unter Kontrolle und öffnet den Läufer c8. [%hint Der d-Bauer ein Feld.] }
+3. Bc4 { Der Läufer schielt auf f7. [%cal Rc4f7] }
+3... e6 { Gegen den Lc4 baust du eine solide Kette. [%cal Ge6d5] [%hint Sperr die Diagonale mit dem Königsbauern.] }
+( 3... Nf6 )
+4. O-O Nf6 { Der Springer greift e4 an. [%cal Gf6e4] [%hint Mach Druck auf den ungedeckten Zentrumsbauern.] }
+( 4... a6 )
+5. Re1 Be7 { Ruhig entwickeln, der König geht gleich weg. [%hint Mach den Weg zur Rochade frei.] }
+6. c3 O-O { Der König ist in Sicherheit, der Turm wird aktiv. [%cal Gf8e8] [%hint Bring erst deinen König in Sicherheit.] }
+7. d4 Nxe4 { Trick: nach Txe4 holst du mit ...d5 Material zurück. [%cal Ge4c3,Ge4f2] [%hint Schlag den Zentrumsbauern, trotz des Turms.] }
+8. Rxe4 d5 { Die Bauerngabel trifft Turm und Läufer. [%cal Gd5c4,Gd5e4] [%hint Greif zwei weiße Figuren gleichzeitig an.] }
+9. Bxd5 exd5 { Der Rückschlag greift den Turm an und befreit den Lc8. [%cal Gd5e4] [%hint Nimm den Läufer mit dem e-Bauern.] }
+*

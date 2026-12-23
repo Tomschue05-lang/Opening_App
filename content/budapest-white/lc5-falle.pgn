@@ -1,0 +1,22 @@
+[Event "Budapest Gambit: 4...Lc5 5.e3 Sc6? 6.Dxg4 (Falle)"]
+[Result "*"]
+
+1. d4 { Du nimmst dir das Zentrum und machst den Lc1 frei. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... Nf6
+2. c4 { Der zweite Bauer nimmt Schwarz das Feld d5. [%cal Gc4d5] [%hint Nimm mit dem c-Bauern Raum.] }
+2... e5
+3. dxe5 { Du nimmst den Bauern und greifst den Sf6 an. [%cal Ge5f6] [%hint Nimm das Geschenk an.] }
+( 3. d5? { Du lässt den Bauern liegen, und Schwarz steht nach ...Lb4+ bequem. } )
+( 3. Nc3? { Schwarz tauscht auf d4 und gewinnt mit ...Sc6 Zeit gegen deine Dame. } )
+3... Ng4
+4. Bf4 { Der Läufer deckt e5 und kommt vor e3 heraus. [%cal Gf4e5] [%hint Deck den Mehrbauern mit einer Figur.] }
+( 4. Nf3 )
+4... Bc5 { Schwarz droht ...Lxf2+, übersieht aber die ungedeckte Figur auf g4. [%cal Rc5f2] }
+5. e3 { Sperrt die Diagonale nach f2 und öffnet der Dame g4. [%cal Gd1g4] [%hint Wehr den Angriff auf f2 ab.] }
+5... Nc6 { Schwarz greift e5 an, der Sg4 bleibt ungedeckt. [%csl Yg4] }
+6. Qxg4 { Der Springer stand ungedeckt: eine Figur mehr. [%cal Gg4g7] [%hint Schau, was auf g4 steht.] }
+6... O-O
+7. Bh6 { Droht Matt auf g7. [%cal Gg4g7,Gh6g7] [%hint Dame und Läufer gegen g7.] }
+7... g6
+8. Qd1 { Weg mit der Dame, bevor ...d5 den Lc8 öffnet. [%cal Rc8g4] [%hint Bring die Dame in Sicherheit.] }
+*

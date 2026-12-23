@@ -1,0 +1,15 @@
+[Event "Réti Opening: 1...d6 2.c4 e5 3.Sc3 Sf6 4.d4"]
+[Result "*"]
+
+1. Nf3 { Das Réti-System: Der Springer kontrolliert e5 und d4. [%hint Entwickle den Königsspringer zum Zentrum.] }
+1... d6 { Schwarz will ...e5 spielen. [%cal Rd6e5] }
+2. c4 { Dein c-Bauer greift nach d5, bevor Schwarz expandiert. [%cal Gc4d5] [%hint Nimm Raum am Damenflügel.] }
+2... e5
+3. Nc3 { Du drückst auf d5 und entwickelst eine Figur. [%cal Gc3d5] [%hint Bring den Damenspringer heraus.] }
+3... Nf6
+4. d4 { Du greifst e5 an und öffnest den Lc1. [%cal Gd4e5] [%hint Fordere das schwarze Zentrum heraus.] }
+4... exd4
+5. Nxd4 { Der Springer steht stark in der Mitte. [%cal Gd4c6,Gd4f5] [%hint Schlag mit der Figur zurück.] }
+5... Be7
+6. g3 { Der Läufer soll auf g2 ins Spiel. [%cal Gf1g2] [%hint Bereite den Königsläufer vor.] }
+*

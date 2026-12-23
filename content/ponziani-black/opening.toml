@@ -1,0 +1,79 @@
+name = "Ponziani Opening"
+side = "black"
+description = "1.e4 e5 2.Sf3 Sc6 3.c3: Weiß will mit d4 die Mitte bauen. Du konterst sofort gegen den ungedeckten e-Bauern."
+parent = "ponziani"
+parent_group = "andere-seite"
+
+[[groups]]
+id = "d4"
+name = "4.d4 mit ...Sxe4"
+description = "Weiß öffnet die Mitte, du schlägst den Bauern"
+
+[[groups]]
+id = "gegenschlag"
+name = "4.d3, 4.Ld3 und 4.Lc4"
+description = "Du schlägst im Zentrum zurück oder nimmst e4"
+
+[[variations]]
+id = "pzb-vukovic"
+file = "pzb-vukovic.pgn"
+group = "d4"
+title = "4.d4 Sxe4 5.d5 Lc5: scharfes Gambit"
+intro = "Du ignorierst den Angriff auf Sc6 und schlägst auf f2 zu."
+quiz = "Wie vertreibst du die Dame mit dem Turm? [%cal Ga8b8]"
+[variations.summary]
+why = "Du holst einen Turm und Bauern für zwei Leichtfiguren."
+my_ideas = ["...0-0 bringt deinen König in Sicherheit [%cal Ge8g8]", "...c6 nimmt der Dame das Feld d5 [%cal Gc7c6]", "...Tb8 verjagt die Dame von b7 [%cal Ga8b8]"]
+opponent_ideas = ["Lg5 greift deine Dame an [%cal Rc1g5]", "a4 bedroht deinen Lb6 [%cal Ra2a4]"]
+continuation = "11.a4 c6 12.a5 Tb8: Scharfes Spiel, etwa ausgeglichen."
+
+[[variations]]
+id = "pzb-dxe5-lc5"
+file = "pzb-dxe5-lc5.pgn"
+group = "d4"
+title = "4.d4 Sxe4 5.dxe5 Lc5"
+intro = "Weiß nimmt den e-Bauern. Du zielst mit dem Läufer auf f2."
+[variations.summary]
+why = "Der Tausch auf e3 hinterlässt Weiß schwache Bauern."
+my_ideas = ["...0-0 und ...d6 nagen am Bauern e5 [%cal Ge8g8,Gd7d6]", "...Sxe5 holt den vorderen e-Bauern [%cal Gc6e5]"]
+opponent_ideas = ["Sxg5 tauscht deinen aktiven Springer [%cal Rf3g5]", "Da4 zielt auf deinen Sc6 [%cal Rd1a4]"]
+continuation = "9.Sxg5 Dxg5 10.Sf3 Dxe3+: Du stehst etwas besser."
+
+[[variations]]
+id = "pzb-d3-d5"
+file = "pzb-d3-d5.pgn"
+group = "gegenschlag"
+title = "4.d3 d5 und lange Rochade"
+intro = "Weiß spielt zurückhaltend. Du öffnest sofort mit ...d5 und rochierst lang."
+quiz = "Welcher Bauer sprengt die weiße Mitte? [%cal Ge5e4]"
+[variations.summary]
+why = "Mehr Raum und schnelle Entwicklung geben dir die Initiative."
+my_ideas = ["...e4 sprengt die weiße Mitte auf [%cal Ge5e4]", "...Lf5 nimmt d3 erneut unter Druck [%cal Ge6f5]"]
+opponent_ideas = ["Da4 greift deinen Sc6 an [%cal Rd1a4]", "c4 jagt deine Dame [%cal Rc3c4]"]
+continuation = "9.Sf3 Lf5 10.Se1 h5: Du stehst etwas besser."
+
+[[variations]]
+id = "pzb-ld3-d5"
+file = "pzb-ld3-d5.pgn"
+group = "gegenschlag"
+title = "4.Ld3 d5 und Figurengewinn"
+intro = "Der Ld3 steht ungünstig. Du öffnest die Mitte und jagst die Figuren."
+quiz = "Welchen Bauern kann deine Dame kassieren? [%cal Gd5d4]"
+[variations.summary]
+why = "Weiß stellt seinen eigenen Aufbau zu, das nutzt du mit Tempo."
+my_ideas = ["...Dxd4 holt noch einen Bauern [%cal Gd5d4]", "...Kb8 nimmt den König aus der c-Linie [%cal Gc8b8]"]
+opponent_ideas = ["Sc3 greift deine Dame an [%cal Rb1c3]", "De3 deckt den angegriffenen Bauern d4 [%cal Re2e3]"]
+continuation = "10.De3 Dxd4 11.Dxd4 Txd4: Du hast eine Figur mehr und gewinnst."
+
+[[variations]]
+id = "pzb-lc4-sxe4"
+file = "pzb-lc4-sxe4.pgn"
+group = "gegenschlag"
+title = "4.Lc4 Sxe4 mit zwei Mehrbauern"
+intro = "Weiß lässt e4 hängen. Du nimmst und schlägst danach auch d4."
+quiz = "Welchen Springer kann dein Läufer schlagen? [%cal Gh5f3]"
+[variations.summary]
+why = "Zwei Mehrbauern sind ein klarer Vorteil, solange du gut entwickelst."
+my_ideas = ["...Le7 und ...0-0 sichern deinen König [%cal Gf8e7,Ge8g8]", "...Lxf3 zerstört Weiß die Bauern [%cal Gh5f3]", "...Sf6 stützt den Bauern d5 [%cal Ge4f6]"]
+opponent_ideas = ["Te1 drückt auf deinen Se4 [%cal Rf1e1]", "cxd4 holt einen Bauern zurück [%cal Rc3d4]"]
+continuation = "9.cxd4 Lxf3 10.gxf3 Sf6: Du stehst klar besser."

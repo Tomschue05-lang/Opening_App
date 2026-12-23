@@ -1,0 +1,20 @@
+[Event "Vienna Gambit: 2...d6: 3.Lc4 und später f4"]
+[Result "*"]
+
+1. e4 { Zentrum und freie Bahn für Dame und Läufer. [%hint Der Königsbauer zwei Felder.] }
+1... e5
+2. Nc3 { Der Springer deckt e4 und d5 und bereitet f4 vor. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
+2... d6 { Schwarz stützt e5 und öffnet den Lc8. [%cal Rd6e5] }
+3. Bc4 { Der Läufer zielt auf f7, f4 folgt später. [%cal Gc4f7] [%hint Stell zuerst den Läufer aktiv auf.] }
+3... Nf6
+4. d3 { Stützt e4 und befreit den Lc1. [%cal Gd3e4] [%hint Sichere dein Zentrum ruhig.] }
+( 4. Nf3 )
+4... Be7
+5. f4 { Jetzt greifst du e5 an und willst die f-Linie. [%cal Gf4e5] [%hint Stoße mit dem Gambitbauern vor.] }
+5... exf4
+6. Bxf4 { Der Läufer nimmt zurück und drückt auf d6. [%cal Gf4d6] [%hint Hol den Bauern mit einer Entwicklung zurück.] }
+6... O-O
+7. Nf3 { Die Rochade ist jetzt möglich. [%cal Gf3e5] [%hint Entwickle den letzten Springer.] }
+7... Bg4
+8. a4 { Bremst ...b5 gegen deinen Lc4. [%csl Yb5] [%hint Bremse den Damenflügel.] }
+*

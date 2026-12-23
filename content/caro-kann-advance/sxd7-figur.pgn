@@ -1,0 +1,23 @@
+[Event "Caro-Kann Defense: 6...Sxe5 7.Sxe5 (Falle)"]
+[Result "*"]
+
+1. e4 { Du belegst die Mitte, der Lf1 kann ziehen. [%csl Yd5] [%hint Starte mit dem Königsbauern.] }
+1... c6
+2. d4 { Das breite Zentrum ist da, der Lc1 wird frei. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
+2... d5
+3. e5 { Der Vorstoß nimmt Schwarz d6 und f6. [%csl Yd6,Yf6] [%hint Schieb den bedrohten Bauern weiter.] }
+3... c5 { Schwarz greift d4 sofort an. [%cal Rc5d4] }
+4. dxc5 { Du nimmst den Bauern und öffnest deiner Dame d5. [%cal Gd1d5] [%hint Nimm, was Schwarz dir anbietet.] }
+( 4. c3 )
+4... Nc6
+5. Nf3 { Deckt e5 und bereitet Lb5 vor. [%cal Gf3e5] [%hint Schütze die Spitze deiner Kette.] }
+( 5. Bb5 )
+5... Bg4
+6. c3 { Macht b4 und d4 für Schwarz unbequem. [%csl Yd4,Yb4] [%hint Halt das Zentrum mit einem Bauern.] }
+( 6. Bf4? { Nach ...e6 schnappt sich Schwarz den Bauern c5 leicht. } )
+( 6. Bb5 )
+6... Nxe5 { Grober Fehler: Nach dem Zurückschlagen wackelt der Lg4. [%csl Rg4] }
+7. Nxe5 { Der Springer greift Lg4 und f7 an. [%cal Ge5g4,Ge5f7] [%hint Nimm den Springer und schau weiter.] }
+7... Bd7
+8. Nxd7 { Du schlägst den Läufer und greifst f8 an. [%cal Gd7f8] [%hint Nimm den Läufer, der sich versteckt.] }
+*

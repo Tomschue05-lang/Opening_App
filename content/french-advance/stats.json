@@ -1,0 +1,148 @@
+{
+ "source": "masters",
+ "date": "2026-12-22",
+ "root": [
+  "e4",
+  "e6",
+  "d4",
+  "d5",
+  "e5"
+ ],
+ "root_fen": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+ "games": 16497,
+ "white": 5986,
+ "draws": 5790,
+ "black": 4721,
+ "moves": [
+  {
+   "san": "c5",
+   "uci": "c7c5",
+   "games": 15807,
+   "white": 5691,
+   "draws": 5585,
+   "black": 4531
+  },
+  {
+   "san": "b6",
+   "uci": "b7b6",
+   "games": 369,
+   "white": 164,
+   "draws": 106,
+   "black": 99
+  }
+ ],
+ "lines": [
+  {
+   "moves": [
+    "c5",
+    "c3",
+    "Nc6",
+    "Nf3",
+    "Qb6",
+    "a3"
+   ],
+   "games": 4469,
+   "white": 1619,
+   "draws": 1665,
+   "black": 1185
+  },
+  {
+   "moves": [
+    "c5",
+    "c3",
+    "Nc6",
+    "Nf3",
+    "Bd7",
+    "Be2"
+   ],
+   "games": 3733,
+   "white": 1356,
+   "draws": 1422,
+   "black": 955
+  },
+  {
+   "moves": [
+    "c5",
+    "c3",
+    "Nc6",
+    "Nf3",
+    "Bd7",
+    "a3"
+   ],
+   "games": 1168,
+   "white": 363,
+   "draws": 387,
+   "black": 418
+  },
+  {
+   "moves": [
+    "c5",
+    "c3",
+    "Nc6",
+    "Nf3",
+    "Qb6",
+    "Be2"
+   ],
+   "games": 1076,
+   "white": 413,
+   "draws": 364,
+   "black": 299
+  },
+  {
+   "moves": [
+    "c5",
+    "c3",
+    "Nc6",
+    "Nf3",
+    "Qb6",
+    "Bd3"
+   ],
+   "games": 855,
+   "white": 345,
+   "draws": 245,
+   "black": 265
+  },
+  {
+   "moves": [
+    "c5",
+    "c3",
+    "Qb6",
+    "Nf3",
+    "Bd7",
+    "Be2"
+   ],
+   "games": 696,
+   "white": 243,
+   "draws": 262,
+   "black": 191
+  },
+  {
+   "moves": [
+    "c5",
+    "c3",
+    "Qb6",
+    "Nf3",
+    "Bd7",
+    "a3"
+   ],
+   "games": 681,
+   "white": 245,
+   "draws": 243,
+   "black": 193
+  },
+  {
+   "moves": [
+    "c5",
+    "c3",
+    "Nc6",
+    "Nf3",
+    "Nge7",
+    "Na3"
+   ],
+   "games": 443,
+   "white": 171,
+   "draws": 173,
+   "black": 99
+  }
+ ]
+}

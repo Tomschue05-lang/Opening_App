@@ -165,3 +165,65 @@ why = "Nach ...d4 und ...Qe7 gewinnst du Material und behältst den Angriff."
 my_ideas = ["Sxa6 und Lxb4 nehmen die Figuren [%cal Gb4a6]", "Txb7 holt die Figur [%cal Gb8b7]"]
 opponent_ideas = ["Sd6+ droht [%cal Rb7d6]"]
 continuation = "Mit einer Figur mehr stabilisieren."
+
+[[variations]]
+id = "paulsen-sd4"
+file = "paulsen-sd4.pgn"
+group = "a"
+title = "4.Sd4 Dxd5: Paulsen mit ...Sf6 und ...Ld6"
+intro = "Weiß zieht den Springer nach d4. Du holst den Bauern und entwickelst schnell."
+[variations.summary]
+why = "Mit Tempo nimmst du zurück und gleichst die Stellung aus."
+my_ideas = ["0-0 bringt den König aus der e-Linie [%cal Ge8g8]", "Lc5 nimmt den Sd4 ins Visier [%cal Gd6c5]", "Sc6 bringt den zweiten Springer ins Spiel [%cal Gb8c6]"]
+opponent_ideas = ["De2 bietet den Damentausch an [%cal Rd1e2]", "Le3 deckt den Sd4 [%cal Rc1e3]"]
+continuation = "8.De2 0-0 9.Dxe4 Sxe4: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "maroczy-d3"
+file = "maroczy-d3.pgn"
+group = "b"
+title = "4.d3 Se7: Maróczy mit ...c6"
+intro = "Weiß behält den Bauern. Du entwickelst schnell und öffnest die Linien."
+[variations.summary]
+why = "Deine schnelle Entwicklung gibt dir Spiel für den Bauern."
+my_ideas = ["Sf5 drückt auf die weiße Stellung [%cal Ge7f5]", "b6 und Lb7 auf die lange Diagonale [%cal Gb7b6]", "f5 rollt im Zentrum vor [%cal Gf7f5]"]
+opponent_ideas = ["Le2 und 0-0 entwickeln ruhig [%cal Rf1e2]", "a3 nimmt dir das Feld b4 [%cal Ra2a3]"]
+continuation = "8.Le2 b6 9.0-0 Lb7: Weiß hat den Bauern mehr und steht etwas angenehmer."
+
+[[variations]]
+id = "maroczy-lc4"
+file = "maroczy-lc4.pgn"
+group = "b"
+title = "4.Lc4 Se7: Maróczy mit ...exd4"
+intro = "Weiß entwickelt den Läufer. Du tauschst im Zentrum und rochierst."
+quiz = "Welcher Springerzug greift den Läufer c4 an? [%cal Gd7b6]"
+[variations.summary]
+why = "Die offene e-Linie und deine schnelle Entwicklung sollen den Bauern aufwiegen."
+my_ideas = ["Sf5 greift die weiße Dame an [%cal Ge7f5]", "Sb6 jagt den Läufer c4 [%cal Gd7b6]", "Te8 besetzt die offene e-Linie [%cal Gf8e8]"]
+opponent_ideas = ["Sc3 entwickelt und stützt d5 [%cal Rb1c3]", "Lg5 fesselt deinen Se7 [%cal Rc1g5]"]
+continuation = "8.Sc3 Sf5 9.Dd1 Sh4: Weiß hat den Bauern mehr und steht etwas besser."
+
+[[variations]]
+id = "paulsen-sg1"
+file = "paulsen-sg1.pgn"
+group = "a"
+title = "4.Sg1 Dxd5: Paulsen mit ...De5 und ...Lb4"
+intro = "Weiß zieht den Springer heim. Du holst den Bauern und fesselst."
+quiz = "Welcher Tausch beschädigt die weißen Bauern? [%cal Gb4c3]"
+[variations.summary]
+why = "Weiß hat Zeit verloren, dein e4 schnürt die Figuren ein."
+my_ideas = ["Sc6 entwickelt und drückt [%cal Gb8c6]", "Lxc3+ schwächt die weißen Bauern [%cal Gb4c3]", "0-0 bringt den Turm ins Spiel [%cal Ge8g8]"]
+opponent_ideas = ["Ld2 löst die Fesselung [%cal Rc1d2]"]
+continuation = "8.Ld2 Sc6 9.dxe4 Sd4: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "paulsen-le7"
+file = "paulsen-le7.pgn"
+group = "a"
+title = "4.De2 Sf6 5.Sc3 Le7: mit ...Sxd5"
+intro = "Weiß greift e4 mit Dame und Springer an. Du gibst ihn und holst d5."
+[variations.summary]
+why = "Du bekommst freie Figuren und Druck auf der e-Linie."
+my_ideas = ["Te8 stellt den Turm auf die e-Linie [%cal Gf8e8]", "Sc6 entwickelt den zweiten Springer [%cal Gb8c6]", "Lf5 greift den Se4 an [%cal Gc8f5]"]
+opponent_ideas = ["Sc3 zieht den Springer zurück [%cal Re4c3]", "c4 vertreibt deinen Sd5 [%cal Rc2c4]"]
+continuation = "8.Sc3 Lb4 9.Dd3 Te8+: Weiß hat den Bauern mehr, du hast Aktivität."

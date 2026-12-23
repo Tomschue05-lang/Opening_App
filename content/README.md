@@ -89,7 +89,8 @@ Bauernhebel, Springer auf ein Vorpostenfeld). `validate` prüft Frage, Pfeil und
 Im Baum auf der Startseite steht ein Opening dort, wo die gemeinsamen Züge aller seiner Variationen enden (Caro-Kann
 nach 1.e4 c6). Bei Aufbau-Systemen ist das zu früh: Alle Londoner Linien haben nur 1.d4 gemeinsam. Dann legt
 `position = "1.d4 d5 2.Bf4"` die Stellung fest, unter der man das Opening im Baum findet. Mindestens eine Variation muss
-mit diesen Zügen beginnen, sonst meldet `validate` einen Fehler. Auf Training und Statistik hat die Angabe keinen Einfluss.
+mit diesen Zügen beginnen, sonst meldet `validate` einen Fehler. Jeder Platz gehört genau einem Opening:
+Gibt es eine Eröffnung für Weiß und für Schwarz, steht die zweite Sicht einen Zug tiefer. Auf Training und Statistik hat die Angabe keinen Einfluss.
 
 ## overview.md: die Übersichtsseite
 

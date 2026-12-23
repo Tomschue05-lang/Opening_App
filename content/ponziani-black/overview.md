@@ -1,0 +1,44 @@
+> Weiß baut mit c3 das Zentrum vor. Greif sofort mit ...Sf6 an und schlag mit ...d5 zurück.
+
+## Die Idee
+3.c3 nimmt dem weißen Springer sein Feld c3 und kostet ein Tempo. Du entwickelst 3...Sf6 und greifst e4 an. Spielt Weiß 4.d4, nimmst du auf e4. Spielt Weiß 4.d3 oder 4.Ld3, antwortest du mit 4...d5 im Zentrum.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.c3 Nf6 4.d4 Nxe4 5.d5 Bc5
+pfeile: [%cal Gc5f2,Ge4f2,Rd5c6]
+seite: schwarz
+text: Vuković-Gambit: Du gibst den Springer c6 und greifst f2 an.
+```
+
+## Bauernhebel
+- **...d5**: trifft das Zentrum, bevor Weiß fertig ist.
+- **...e4**: verjagt den Springer f3 mit Tempo.
+- Weiß will **d4** und **d5**.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.c3 Nf6 4.Bd3 d5 5.exd5 Qxd5 6.Bc2 e4
+pfeile: [%cal Ge4f3,Gc8e6]
+seite: schwarz
+text: ...e4 greift den Springer an, du übernimmst das Zentrum.
+```
+
+## Wichtige Felder
+- **f2**: Schwachpunkt nach 5.d5 Lc5.
+- **d5**: Deine Dame oder dein Springer beherrschen die Mitte.
+- **e4**: Vorposten für Springer und Bauern.
+
+## Stärken
+- Weiß entwickelt langsam, du kommst zuerst.
+- In fast allen Linien stehst du besser, sonst mindestens gleich gut.
+
+## Schwächen
+- Die Vuković-Linie ist sehr scharf.
+- Deine Dame kommt nach ...Dxd5 früh heraus.
+
+## Langfristige Chancen
+- Nach 4.d3 d5 rochierst du lang und stürmst mit den g- und h-Bauern.
+- Im 5.d5 Abspiel bleibt der weiße König in der Mitte.
+
+## Risiken
+- Lerne die Zugfolge 6...Lxf2+ und 7...Lb6 genau.
+- Wenn dir das zu wild ist, kannst du 5...Se7 spielen.

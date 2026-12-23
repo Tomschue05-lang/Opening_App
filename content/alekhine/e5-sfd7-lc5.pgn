@@ -1,0 +1,18 @@
+[Event "Alekhine's Defense: 3.e5 Sfd7 mit ...c5 und ...Lc5"]
+[Result "*"]
+
+1. e4 Nf6 { Der Springer provoziert e5. [%cal Gf6e4] [%hint Entwickle den Königsspringer zum Zentrum.] }
+2. Nc3 { Weiß deckt e4 und geht dem Vorstoß aus dem Weg. [%cal Rc3e4] }
+2... d5 { Du schlägst sofort gegen e4 zu. [%cal Gd5e4] [%hint Greif den Bauern im Zentrum an.] }
+3. e5 { Weiß jagt deinen Springer und nimmt sich Raum. [%cal Re5f6] }
+3... Nfd7 { Der Springer weicht aus und zielt auf e5. [%cal Gd7e5] [%hint Zieh den angegriffenen Springer zurück, ohne aufzugeben.] }
+( 3... d4 )
+4. d4 e6 { Festigt d5 und öffnet deinem Lf8 den Weg. [%csl Yd5] [%hint Stütze den d-Bauern.] }
+( 4... c5 )
+5. f4 c5 { Greift die weiße Kette an ihrem Fuß an. [%cal Gc5d4] [%hint Schlag von der Seite gegen die Mitte.] }
+6. Nf3 Nc6 { Jetzt drücken Bauer und Springer auf d4. [%cal Gc6d4,Gc6e5] [%hint Verstärke den Druck mit einer Figur.] }
+7. Be3 cxd4 { Der Bauer gabelt Sc3 und Le3. [%cal Gd4c3,Gd4e3] [%hint Schlag die Stütze im Zentrum.] }
+( 7... Qb6 )
+8. Nxd4 Bc5 { Der Läufer setzt den Sd4 unter Druck. [%cal Gc5d4] [%hint Entwickle mit Angriff auf den Springer.] }
+( 8... Nxd4 )
+*

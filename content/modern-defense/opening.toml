@@ -2,6 +2,7 @@ name = "Modern Defense"
 side = "black"
 description = "1.e4 g6: Schwarz lässt Weiß das Zentrum aufbauen und greift es mit Läufer und Hebeln an."
 stats_from = "1.e4 g6"
+position = "1.e4 g6"   # Platz im Repertoire-Baum
 
 [[groups]]
 id = "be3"
@@ -167,3 +168,90 @@ my_ideas = ["...exd4 [%cal Ge5d4]", "...Sbd7 [%cal Gb8d7]"]
 opponent_ideas = ["f4 greift an [%cal Rf2f4]"]
 continuation = "8.h3 Se8: Spiel um das Zentrum."
 
+[[variations]]
+id = "sf3-lg7-gabel"
+file = "sf3-lg7-gabel.pgn"
+group = "sf3"
+title = "2.Sf3 Lg7: Gabeltrick auf e4"
+intro = "Du schlägst auf e4 und holst die Figur mit ...d5 zurück."
+quiz = "Welcher Bauer holt die Figur zurück? [%cal Gd5e4]"
+[variations.summary]
+why = "So beseitigst du den starken Bauern e4 und bekommst Raum."
+my_ideas = ["...dxe4 holt die Figur zurück [%cal Gd5e4]", "...c5 greift das weiße Zentrum an [%cal Gc7c5]", "...Lg4 fesselt den Sf3 [%cal Gc8g4]"]
+opponent_ideas = ["Ld3 bringt den Läufer in Sicherheit [%cal Rc4d3]", "Lxd5 gibt den Läufer für d5 [%cal Rc4d5]"]
+continuation = "8.Ld3 dxe4 9.Lxe4 Sd7: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "lc4-df3-d5"
+file = "lc4-df3-d5.pgn"
+group = "and"
+title = "2.Lc4 Lg7 3.Df3 mit ...e6 und ...d5"
+intro = "Weiß droht früh Matt auf f7, du wehrst ab und schlägst in der Mitte zu."
+[variations.summary]
+why = "Die frühe Dame gibt dir Zeit für ...d5."
+my_ideas = ["...h6 befragt den Lg5 [%cal Gh7h6]", "...c5 greift d4 an [%cal Gc7c5]", "...Sbc6 erhöht den Druck auf d4 [%cal Gb8c6]"]
+opponent_ideas = ["Lb3 rettet den angegriffenen Läufer [%cal Rc4b3]", "exd5 löst die Spannung [%cal Re4d5]"]
+continuation = "7.Lb3 h6 8.Le3 c5: Du stehst etwas angenehmer."
+
+[[variations]]
+id = "lf4-sbd7-e5"
+file = "lf4-sbd7-e5.pgn"
+group = "and"
+title = "2.Lf4 mit Fianchetto, ...Sbd7 und ...e5"
+intro = "Gegen den Londoner Läufer baust du dich auf und stößt mit ...e5 vor."
+quiz = "Welcher Bauernschlag löst die Spannung im Zentrum? [%cal Ge5d4]"
+[variations.summary]
+why = "...e5 greift Bauer d4 und Lf4 gleichzeitig an."
+my_ideas = ["...exd4 öffnet die lange Diagonale [%cal Ge5d4]", "...Te8 stellt den Turm hinter e5 [%cal Gf8e8]", "...De8 bereitet ...e4 vor [%cal Gd8e8]"]
+opponent_ideas = ["Lg5 weicht dem Bauern aus [%cal Rf4g5]", "dxe5 tauscht im Zentrum [%cal Rd4e5]"]
+continuation = "8.Lg5 h6 9.Lh4 Te8: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "e5-hebel-c5"
+file = "e5-hebel-c5.pgn"
+group = "and"
+title = "3.e5 d6 mit den Hebeln ...dxe5 und ...c5"
+intro = "Weiß rückt früh vor, du hebelst zweimal gegen die Bauern."
+quiz = "Welcher Springerzug zielt später nach f5? [%cal Gg8h6]"
+[variations.summary]
+why = "Die Hebel tauschen Bauern ab, und dein Druck auf d4 wächst."
+my_ideas = ["...e6 verhindert den Vorstoß d5 [%cal Ge7e6]", "...Sh6 bringt den Springer nach f5 [%cal Gg8h6]", "...Db6 drückt auf b2 und d4 [%cal Gd8b6]"]
+opponent_ideas = ["Sf3 stützt den d-Bauern [%cal Rg1f3]", "Lb5 nimmt den Sc6 ins Visier [%cal Rf1b5]"]
+continuation = "8.Sf3 Lg4 9.Lb5 Sh6: Du stehst etwas besser."
+
+[[variations]]
+id = "sc3-lg7-gabel"
+file = "sc3-lg7-gabel.pgn"
+group = "sf3"
+title = "2.Sc3 Lg7 3.Sf3: derselbe Gabeltrick"
+intro = "Weiß beginnt mit dem Damenspringer, der Trick auf e4 bleibt."
+[variations.summary]
+why = "Die Gabel ...d5 gibt dir ein starkes Zentrum."
+my_ideas = ["...dxe4 gewinnt die Figur zurück [%cal Gd5e4]", "...Sc6 erhöht den Druck auf d4 [%cal Gb8c6]", "...c5 greift den d-Bauern an [%cal Gc7c5]"]
+opponent_ideas = ["Ld3 entzieht den Läufer der Gabel [%cal Rc4d3]", "De2 deckt den Se4 [%cal Rd1e2]"]
+continuation = "8.Ld3 dxe4 9.Lxe4 Sd7: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "d4-sf3-sbd7"
+file = "d4-sf3-sbd7.pgn"
+group = "and"
+title = "1.d4 g6 2.Sf3 mit ruhigem Aufbau"
+intro = "Weiß spielt zurückhaltend, du baust den Königsindisch-Aufbau."
+quiz = "Welcher Bauer drückt vom Flügel gegen d4? [%cal Gc7c5]"
+[variations.summary]
+why = "Der sichere Aufbau erlaubt später ...e5 oder ...c5."
+my_ideas = ["...e5 nimmt Raum im Zentrum [%cal Ge7e5]", "...c5 greift d4 an [%cal Gc7c5]", "...Te8 stützt den Vorstoß ...e5 [%cal Gf8e8]"]
+opponent_ideas = ["e4 baut das Zentrum auf [%cal Re3e4]", "c3 festigt den d-Bauern [%cal Rc2c3]"]
+continuation = "7.e4 e5 8.c3 Te8: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "lc4-d6-gabel"
+file = "lc4-d6-gabel.pgn"
+group = "and"
+title = "3.Lc4 d6: Gabeltrick gegen den Läufer"
+intro = "Der Läufer zielt auf f7, du rochierst und schlägst dann auf e4."
+[variations.summary]
+why = "Nach ...d5 steht dein Bauer im Zentrum und sperrt den Lc4."
+my_ideas = ["...dxe4 nimmt den Se4 zurück [%cal Gd5e4]", "...c5 setzt d4 unter Druck [%cal Gc7c5]"]
+opponent_ideas = ["Lxd5 gibt den Läufer gegen den Bauern [%cal Rc4d5]", "De2 deckt den angegriffenen Springer [%cal Rd1e2]"]
+continuation = "8.Ld3 dxe4 9.Lxe4 Sd7: Die Stellung ist ausgeglichen."

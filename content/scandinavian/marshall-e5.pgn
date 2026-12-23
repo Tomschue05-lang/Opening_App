@@ -1,0 +1,14 @@
+[Event "Scandinavian Defense: 3.d4 Sxd5 4.c4: Konter mit ...e5"]
+[Result "*"]
+
+1. e4 { Weiß öffnet mit dem Königsbauern. }
+1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
+2. exd5 Nf6 { Der Springer holt den Bauern, die Dame bleibt zu Hause. [%cal Gf6d5] [%hint Entwickle den Königsspringer zum Zentrum.] }
+3. d4 Nxd5 { [%hint Hol den Bauern zurück.] }
+4. c4 { Weiß jagt den Springer und nimmt sich Raum. [%cal Rc4d5] }
+4... Nf6 { Der Springer weicht, und ...e5 liegt in der Luft. [%cal Ge7e5] [%hint Zieh den angegriffenen Springer zurück.] }
+( 4... Nb6 )
+5. Nc3 e5 { Opfert kurz den Bauern und sprengt die Mitte. [%cal Ge5d4] [%hint Schlag sofort gegen d4 zu.] }
+6. dxe5 Qxd1+ { Erst die Dame nehmen, denn dein Sf6 hängt. [%csl Yf6] [%hint Tausche zuerst die Damen mit Schach.] }
+7. Nxd1 Ne4 { Rettet den Sf6, droht ...Lb4+ und schaut auf f2. [%cal Ge4f2] [%hint Bring den Springer mit Aktivität nach vorn.] }
+*

@@ -18,6 +18,11 @@ id = "ruhig"
 name = "Ruhige Aufbauten"
 description = "Ohne früh e4: Fianchetto oder Sd2."
 
+[[groups]]
+id = "andere-seite"
+name = "Mit Weiß spielen"
+description = "Dieselbe Eröffnung aus der Sicht von Weiß"
+
 [[variations]]
 id = "kl"
 file = "kl.pgn"

@@ -1,0 +1,20 @@
+[Event "Ruy Lopez: 5.d3 b5 6.Lb3 mit ...Sa5"]
+[Result "*"]
+
+1. e4 e5 { Du hältst im Zentrum dagegen und öffnest den Lf8. [%cal Gf8c5] [%hint Antworte symmetrisch mit dem Königsbauern.] }
+2. Nf3 Nc6 { Der Springer verteidigt e5 gegen den weißen Angriff. [%cal Gc6e5] [%hint Deck deinen Bauern mit einer Figur.] }
+3. Bb5 a6 { Du fragst den Läufer, ob er tauschen oder weichen will. [%cal Ga6b5] [%hint Befrage den Läufer mit einem Randbauern.] }
+( 3... d6 )
+4. Ba4 { Der Läufer weicht aus und behält c6 im Blick. [%cal Ra4c6] }
+4... Nf6 { Gegenangriff auf e4, statt nur zu verteidigen. [%cal Gf6e4] [%hint Greif mit dem Königsspringer ins Zentrum.] }
+( 4... b5 )
+( 4... d6 )
+5. d3 { Weiß deckt e4 und baut ruhig auf. [%cal Rd3e4] }
+5... b5 { Weiß deckt e4, nun droht Lxc6 mit Sxe5. Vertreib ihn. [%cal Gb5a4] [%hint Verjage zuerst den Läufer.] }
+6. Bb3 Bc5 { Der Läufer zielt auf den schwachen Punkt f2. [%cal Gc5f2] [%hint Stell den Läufer aktiv gegen f2.] }
+( 6... Be7 )
+7. O-O d6 { Stützt e5 und öffnet deinem Lc8 den Weg. [%cal Gd6e5] [%hint Festige dein Zentrum mit einem Bauern.] }
+( 7... O-O )
+8. h3 h6 { Verhindert die lästige Fesselung mit Lg5. [%csl Yg5] [%hint Nimm dem weißen Läufer sein Fesselfeld.] }
+9. a4 Na5 { Der Springer will den Lb3 abtauschen. [%cal Ga5b3] [%hint Greif den guten Läufer mit dem Springer an.] }
+*

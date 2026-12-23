@@ -1,0 +1,120 @@
+name = "Alekhine's Defense"
+side = "white"
+description = "1.e4 Sf6: Schwarz lockt deine Bauern vor. Du nimmst Raum und baust ein starkes Zentrum."
+parent = "alekhine"
+parent_group = "andere-seite"
+
+[[groups]]
+id = "haupt"
+name = "4.Sf3 Lg4 5.Le2"
+description = "Ruhige Entwicklung, Schwarz drückt auf dein Zentrum"
+
+[[groups]]
+id = "vierte"
+name = "4.Sf3: ...dxe5, ...g6 und ...Sc6"
+description = "Andere vierte Züge, oft mit scharfen Antworten"
+
+[[groups]]
+id = "andere"
+name = "2...Se4, 3...e6 und 3...Sb6"
+description = "Seltene Wege, die du gezielt bestrafst"
+
+[[variations]]
+id = "haupt-lg4-e6"
+file = "haupt-lg4-e6.pgn"
+group = "haupt"
+title = "4.Sf3 Lg4 5.Le2 e6: Hauptlinie"
+intro = "Schwarz drückt mit ...Lg4 auf deinen Sf3. Du behältst mehr Raum."
+quiz = "Welcher Bauer fragt den Läufer auf g4? [%cal Gh2h3]"
+[variations.summary]
+why = "Mit Le2 und c4 hältst du das Zentrum fest."
+my_ideas = ["exd6 und d5 gewinnen Raum [%cal Ge5d6]", "Le3 entwickelt und deckt d4 [%cal Gc1e3]", "h3 fragt den Lg4 [%cal Gh2h3]"]
+opponent_ideas = ["...Sc6 greift d4 an [%cal Rb8c6]", "...0-0 und ...Sd7 gegen e5 [%cal Rb8d7]"]
+continuation = "8...0-0 9.h3 Lxf3 10.Lxf3: Du stehst etwas angenehmer."
+
+[[variations]]
+id = "sc6-exd6"
+file = "sc6-exd6.pgn"
+group = "haupt"
+title = "4.Sf3 Lg4 5.Le2 Sc6 6.exd6"
+intro = "Schwarz greift dein Zentrum doppelt an. Du löst es auf."
+quiz = "Wen greift dein Springer auf c4 an? [%cal Gc4d6]"
+[variations.summary]
+why = "Nach Sa3 und Sc4 gewinnst du Zeit gegen die Dame."
+my_ideas = ["Rochiere und halte d4 [%cal Ge1g1]", "c3 stützt den d-Bauern [%cal Gc2c3]", "h3 befragt den Lg4 [%cal Gh2h3]"]
+opponent_ideas = ["Die Dame zieht nach d7 zurück [%cal Rd6d7]"]
+continuation = "8...Dd7 9.c3 Ld6 10.h3: Du stehst etwas angenehmer."
+
+[[variations]]
+id = "larsen-c6"
+file = "larsen-c6.pgn"
+group = "vierte"
+title = "4...dxe5 5.Sxe5 c6: Larsen-Variante"
+intro = "Schwarz tauscht früh und baut sich mit ...c6 fest auf."
+[variations.summary]
+why = "Deine aktiven Figuren drücken gemeinsam auf den Sd5."
+my_ideas = ["Se4 verlegt den Springer ins Zentrum [%cal Gc3e4]", "f4 stützt e5 [%cal Gf2f4]", "De2 und Rochade verbinden alles [%cal Gd1e2]"]
+opponent_ideas = ["...Le6 bietet Läufertausch an [%cal Rc8e6]", "...e6 und ...Dc7 gegen e5 [%cal Re7e6]"]
+continuation = "8...Le6 9.Lxd5 Lxd5 10.0-0: Das Spiel ist ausgeglichen."
+
+[[variations]]
+id = "alburt-lc4"
+file = "alburt-lc4.pgn"
+group = "vierte"
+title = "4...g6 5.Lc4: Alburt-Variante"
+intro = "Schwarz fianchettiert und will dein Zentrum von der Seite treffen."
+quiz = "Welches schwache Feld beäugt dein Lb3? [%cal Gb3f7]"
+[variations.summary]
+why = "Dein Läufer drückt auf f7, der Springer steht auf e5."
+my_ideas = ["Sc3 bringt den Damenspringer [%cal Gb1c3]", "a4 jagt den Sb6 [%cal Ga2a4]", "Te1 stützt den Se5 [%cal Gf1e1]"]
+opponent_ideas = ["...Le6 tauscht deinen Läufer [%cal Rc8e6]", "...Lxe5 nimmt den starken Springer [%cal Rg7e5]"]
+continuation = "8...0-0 9.Sc3 Sc6 10.Sxc6: Du stehst etwas angenehmer."
+
+[[variations]]
+id = "sc6-bauernopfer"
+file = "sc6-bauernopfer.pgn"
+group = "vierte"
+title = "4...Sc6 5.c4 Sb6 6.e6: Bauernopfer"
+intro = "Du gibst einen Bauern, um Schwarz' Stellung zu lähmen."
+[variations.summary]
+why = "Der Doppelbauer auf der e-Linie sperrt die schwarzen Läufer ein."
+my_ideas = ["h4 und h5 greifen g6 an [%cal Gh2h4]", "Nach ...e5 jagt d5 den Sc6 [%cal Gd4d5]", "Le2 und Rochade sichern den König [%cal Gf1e2]"]
+opponent_ideas = ["...Lg7 und Druck auf d4 [%cal Rf8g7]", "...e5 befreit die Stellung [%cal Re6e5]"]
+continuation = "8...Lg7 9.h4 e5 10.d5 Sd4: Bauer weniger, doch du stehst angenehmer."
+
+[[variations]]
+id = "e6-c4"
+file = "e6-c4.pgn"
+group = "andere"
+title = "3...e6 4.c4: Mehr Raum im Zentrum"
+intro = "Schwarz hält sich mit ...e6 zurück. Du greifst den Sd5 an."
+[variations.summary]
+why = "Du bekommst viel Raum, und d5 wird zum Zielfeld."
+my_ideas = ["0-0 und Te1 [%cal Ge1g1]", "Lf4 bringt den letzten Läufer [%cal Gc1f4]", "Nach ...e5 jagt d5 den Sc6 [%cal Gd4d5]"]
+opponent_ideas = ["...e5 greift dein Zentrum an [%cal Re6e5]", "...Le7 und kurze Rochade [%cal Rf8e7]"]
+continuation = "8...Le7 9.0-0 e5 10.Le4: Du stehst etwas angenehmer."
+
+[[variations]]
+id = "sb6-a4"
+file = "sb6-a4.pgn"
+group = "andere"
+title = "3...Sb6 4.Sf3 d6 5.a4: Damenflügel"
+intro = "Schwarz zieht den Springer zurück. Du greifst an beiden Flügeln an."
+[variations.summary]
+why = "a4 bindet den Damenflügel, h4 öffnet den Königsflügel."
+my_ideas = ["h5 öffnet die h-Linie [%cal Gh4h5]", "Le3 und lange Rochade [%cal Gc1e3]", "Df3 bringt Druck auf f7 [%cal Gd1f3]"]
+opponent_ideas = ["...Lg7 und Druck auf e5 [%cal Rf8g7]", "...Le6 entwickelt den Läufer [%cal Rc8e6]"]
+continuation = "8...Lg7 9.h5 Lxe5 10.dxe5: Du stehst etwas angenehmer."
+
+[[variations]]
+id = "vavra-se4"
+file = "vavra-se4.pgn"
+group = "andere"
+title = "2...Se4: Vavra-Verteidigung, Springer jagen"
+intro = "Schwarz springt zu früh ins Zentrum. Du treibst den Springer zurück."
+quiz = "Welcher Bauer greift das schwarze Zentrum an? [%cal Gc2c4]"
+[variations.summary]
+why = "Jeder Tempozug gegen den Springer bringt dir Raum."
+my_ideas = ["fxg5 holt den Springer, wenn er bleibt [%cal Gf4g5]", "c4 greift den Bauern d5 an [%cal Gc2c4]", "Sbc3 bringt den letzten Springer [%cal Gb1c3]"]
+opponent_ideas = ["...Se4 sucht Zuflucht im Zentrum [%cal Rg5e4]", "...Sf7 zieht den Springer zurück [%cal Rg5f7]"]
+continuation = "8...Sf7 9.c4 c6 10.Sbc3: Du stehst klar besser."

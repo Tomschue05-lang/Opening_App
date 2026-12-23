@@ -1,0 +1,20 @@
+[Event "Ruy Lopez: Arche Noah mit 4...d6 und ...c4 (Falle)"]
+[Result "*"]
+
+1. e4 e5 { Du hältst im Zentrum dagegen und öffnest den Lf8. [%cal Gf8c5] [%hint Antworte symmetrisch mit dem Königsbauern.] }
+2. Nf3 Nc6 { Der Springer verteidigt e5 gegen den weißen Angriff. [%cal Gc6e5] [%hint Deck deinen Bauern mit einer Figur.] }
+3. Bb5 a6 { Du fragst den Läufer, ob er tauschen oder weichen will. [%cal Ga6b5] [%hint Befrage den Läufer mit einem Randbauern.] }
+( 3... d6 )
+4. Ba4 { Der Läufer weicht aus und behält c6 im Blick. [%cal Ra4c6] }
+4... d6 { Du deckst e5 fest und öffnest den Lc8. [%cal Gd6e5] [%hint Stütze den Zentrumsbauern.] }
+( 4... b5 )
+( 4... Nf6 )
+5. d4 b5 { Vertreibt den Läufer und entfesselt deinen Springer. [%cal Gb5a4] [%hint Löse zuerst die Fesselung am Damenflügel.] }
+6. Bb3 Nxd4 { Du gewinnst d4 und greifst den Lb3 an. [%cal Gd4b3] [%hint Schlag den Bauern im Zentrum.] }
+7. Nxd4 exd4 { Der Bauer nimmt zurück, die Dame muss aufpassen. [%cal Gc7c5] [%hint Nimm mit dem Bauern zurück.] }
+8. Qxd4 { Grober Fehler: ...c5 und ...c4 fangen jetzt den Lb3. [%csl Rd4,Yb3] }
+8... c5 { Arche Noah: Mit Tempo beginnt die Jagd auf den Läufer. [%cal Gc5d4,Gc5c4] [%hint Greif die Dame mit einem Bauern an.] }
+9. Qd5 Be6 { Sperrt das Matt auf f7 und jagt die Dame. [%cal Ge6d5] [%csl Yf7] [%hint Schütze f7 und greif dabei die Dame an.] }
+10. Qc6+ Bd7 { Du wehrst das Schach ab und greifst die Dame an. [%cal Gd7c6] [%hint Blocke das Schach und greif dabei an.] }
+11. Qd5 c4 { Der Lb3 hat kein Feld mehr und ist gefangen. [%cal Gc4b3] [%hint Schließ den Käfig um den Läufer.] }
+*

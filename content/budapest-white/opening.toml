@@ -1,0 +1,80 @@
+name = "Budapest Gambit"
+side = "white"
+description = "1.d4 Sf6 2.c4 e5: Schwarz opfert einen Bauern und jagt ihn sofort zurück. Du gibst ihn ruhig ab und behältst Raum und Läuferpaar."
+parent = "budapest"
+parent_group = "andere-seite"
+position = "1.d4 Nf6 2.c4 e5 3.dxe5 Ng4"   # Platz im Repertoire-Baum
+
+[[groups]]
+id = "sg4"
+name = "Hauptlinie 3...Sg4 4.Lf4"
+description = "Dein Läufer deckt e5, Schwarz greift den Bauern an"
+
+[[groups]]
+id = "andere"
+name = "3...Se4 und Fallen"
+description = "Seltene Züge, die Schwarz oft falsch spielt"
+
+[[variations]]
+id = "haupt-sbd2"
+file = "haupt-sbd2.pgn"
+group = "sg4"
+title = "4...Sc6 5.Sf3 Lb4+ 6.Sbd2"
+intro = "Schwarz greift e5 dreimal an. Du gibst den Bauern zurück und entwickelst dich."
+quiz = "Welcher Zug befragt den Läufer auf b4? [%cal Ga2a3]"
+[variations.summary]
+why = "Schwarz verbraucht viele Züge für den Bauern, du bekommst Raum und nach a3 das Läuferpaar."
+my_ideas = ["Rochiere und frag mit a3 den Lb4 [%cal Ge1g1,Ga2a3]", "Nach a3 folgt b4 mit Raum am Damenflügel [%cal Gb2b4]", "Lg3 macht f4 gegen den Se5 frei [%cal Gf4g3,Gf2f4]"]
+opponent_ideas = ["...d6 stützt den Se5 [%cal Rd7d6]", "...Ta6 schwenkt zum Königsflügel [%cal Ra7a5,Ra8a6]"]
+continuation = "9...0-0 10.0-0 a5 11.a3: Du stehst etwas angenehmer."
+
+[[variations]]
+id = "g5-lg3"
+file = "g5-lg3.pgn"
+group = "sg4"
+title = "4...g5 5.Lg3 und h4"
+intro = "Schwarz jagt den Läufer mit ...g5. Du weichst aus und greifst mit h4 an."
+quiz = "Welches Feld ist der beste Vorposten für deinen Springer? [%cal Gc3d5]"
+[variations.summary]
+why = "Der Vorstoß ...g5 schwächt den schwarzen Königsflügel, h4 nutzt das sofort."
+my_ideas = ["hxg5 öffnet die h-Linie [%cal Gh4g5,Gh1h7]", "Sd5 besetzt den Vorposten [%cal Gc3d5]", "e3 und Le2 schließen die Entwicklung ab [%cal Ge2e3]"]
+opponent_ideas = ["...g4 hält die h-Linie zu [%cal Rg5g4]", "...d6 und ...Le6 gegen c4 [%cal Rd7d6]"]
+continuation = "9...d6 10.hxg5 Dxg5 11.Sd5: Du stehst klar besser."
+
+[[variations]]
+id = "lb4-sc3"
+file = "lb4-sc3.pgn"
+group = "sg4"
+title = "4...Lb4+ 5.Sc3 und 7.Dd5"
+intro = "Schwarz gibt sofort Schach. Du nimmst den Doppelbauern in Kauf und hältst e5."
+quiz = "Welchen Bauern greift dein Lf4 an? [%cal Gf4c7]"
+[variations.summary]
+why = "Du hast das Läuferpaar und einen Bauern mehr, dafür schwache c-Bauern."
+my_ideas = ["Lxc7, falls Schwarz den Bauern nicht deckt [%cal Gf4c7]", "g3 und Lg2 auf die lange Diagonale [%cal Gg2g3]", "Der Turm nutzt die b-Linie [%cal Ga1b1]"]
+opponent_ideas = ["...d6 deckt c7 [%cal Rd7d6]", "...0-0 und Druck gegen deine c-Bauern [%cal Re8g8] [%csl Rc4]"]
+continuation = "10...d6 11.g3 Lg4 12.Lg2: Du stehst etwas besser."
+
+[[variations]]
+id = "se4-a3"
+file = "se4-a3.pgn"
+group = "andere"
+title = "Fajarowicz 3...Se4 4.a3"
+intro = "Schwarz springt ins Zentrum und hofft auf Tricks mit ...Lb4+. Dein a3 beendet sie."
+quiz = "Welcher Bauer greift den Läufer auf d6 an? [%cal Gc4c5]"
+[variations.summary]
+why = "Ohne das Schach auf b4 fehlt Schwarz das Gegenspiel für den Bauern."
+my_ideas = ["Sf3 und e3, dann rochieren [%cal Gg1f3,Ge2e3]", "c5 vertreibt den Ld6 [%cal Gc4c5]", "Der Lb2 drückt auf g7 [%cal Gb2g7]"]
+opponent_ideas = ["...a5 greift deine Bauern an [%cal Ra7a5]", "...0-0 und ...Te8 [%cal Re8g8]"]
+continuation = "8...0-0 9.Sf3 a5 10.b5: Du hast einen gesunden Bauern mehr."
+
+[[variations]]
+id = "lc5-falle"
+file = "lc5-falle.pgn"
+group = "andere"
+title = "4...Lc5 5.e3 Sc6? 6.Dxg4 (Falle)"
+intro = "Schwarz droht auf f2 und vergisst dabei seinen Springer auf g4."
+[variations.summary]
+why = "Dein e3 schützt f2 und öffnet zugleich der Dame den Weg nach g4."
+my_ideas = ["Dein Lh6 greift noch den Tf8 an [%cal Gh6f8]", "Sc3, Sf3 und Le2 entwickeln [%cal Gb1c3,Gg1f3]"]
+opponent_ideas = ["...Sxe5 holt einen Bauern [%cal Rc6e5]", "...Te8 rettet den Turm [%cal Rf8e8]"]
+continuation = "8...Te8 9.Sc3 d6 10.Le2: Du hast eine Figur mehr und gewinnst."

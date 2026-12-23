@@ -1,0 +1,122 @@
+name = "Four Knights Game"
+side = "black"
+description = "1.e4 e5 2.Sf3 Sc6 3.Sc3 Sf6: Vier Springer, scheinbar ruhig. Du schlägst beherzt auf e4 oder greifst mit ...Sd4 an."
+parent = "four-knights"
+parent_group = "andere-seite"
+position = "1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bc4"   # Platz im Repertoire-Baum
+
+[[groups]]
+id = "lc4"
+name = "4.Lc4 mit Gabeltrick"
+description = "Du schlägst auf e4 und holst die Figur zurück"
+
+[[groups]]
+id = "lb5"
+name = "4.Lb5 Sd4"
+description = "Rubinstein: dein Springer stört Weiß im Zentrum"
+
+[[groups]]
+id = "ruhig"
+name = "4.d4 und 4.d3"
+description = "Weiß öffnet die Mitte oder baut ruhig auf"
+
+[[variations]]
+id = "fkb-gabel-dd6"
+file = "fkb-gabel-dd6.pgn"
+group = "lc4"
+title = "4.Lc4 Sxe4 und 7...Dd6"
+intro = "Du schlägst auf e4 und holst die Figur mit ...d5 zurück."
+quiz = "Wie bringst du den König weg und den Turm ins Spiel? [%cal Ge8c8]"
+[variations.summary]
+why = "Du bekommst das Läuferpaar und freies Spiel für deine Figuren."
+my_ideas = ["...0-0-0 bringt den Turm auf die d-Linie [%cal Ge8c8]", "...Sd4 greift den gefesselten Sf3 an [%cal Gc6d4]", "...f5 nimmt Weiß das Feld e4 [%cal Gf7f5]"]
+opponent_ideas = ["Sb5 greift deine Dame an [%cal Rc3b5]", "h3 befragt deinen Läufer [%cal Rh2h3]"]
+continuation = "9.h3 Lh5 10.Se4 Dd5: Du stehst klar besser."
+
+[[variations]]
+id = "fkb-noa-gambit"
+file = "fkb-noa-gambit.pgn"
+group = "lc4"
+title = "5.Lxf7+ Kxf7: Noa-Gambit"
+intro = "Weiß opfert den Läufer für einen Springer. Du übernimmst das Zentrum."
+quiz = "Welcher Bauer kann den angegriffenen Springer schlagen? [%cal Ge4f3]"
+[variations.summary]
+why = "Deine Zentrumsbauern vertreiben die Springer, dazu hast du das Läuferpaar."
+my_ideas = ["...exf3 holt den angegriffenen Springer [%cal Ge4f3]", "...De8+ nutzt danach die offene e-Linie [%cal Gd8e8]"]
+opponent_ideas = ["dxe4 will den Vorstoß abtauschen [%cal Rd3e4]", "h3 fragt den Lg4 [%cal Rh2h3]"]
+continuation = "11.h3 Lh5 12.g4 Lg6: Du stehst auf Gewinn."
+
+[[variations]]
+id = "fkb-ld3-dxe4"
+file = "fkb-ld3-dxe4.pgn"
+group = "lc4"
+title = "6.Ld3 dxe4 und kurze Rochade"
+intro = "Weiß zieht den Läufer zurück. Du schlägst auf e4 und entwickelst bequem."
+[variations.summary]
+why = "Dein Bauer auf e5 und beide Läufer geben dir freies Spiel."
+my_ideas = ["...f5 jagt den Läufer auf e4 [%cal Gf7f5]", "...Se7 führt den Springer zum Königsflügel [%cal Gc6e7]"]
+opponent_ideas = ["Lxc6 verdirbt dir die Bauern [%cal Re4c6]", "h3 fragt deinen Lg4 [%cal Rh2h3]"]
+continuation = "10.De1 Se7 11.d4 exd4: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "fkb-d3-lf5"
+file = "fkb-d3-lf5.pgn"
+group = "lc4"
+title = "7.d3 Lf5 und lange Rochade"
+intro = "Deine Dame bleibt im Zentrum. Du entwickelst schnell und rochierst lang."
+quiz = "Welcher Läuferzug fesselt den Sf3 an die Dame? [%cal Gf5g4]"
+[variations.summary]
+why = "Schnelle Entwicklung nutzt den weißen König, der noch in der Mitte steht."
+my_ideas = ["...Lg4 fesselt den Sf3 an die Dame [%cal Gf5g4]", "...Lb4+ entwickelt mit Schach [%cal Gf8b4]", "Dame und Turm drücken gegen d3 [%cal Gd5d3]"]
+opponent_ideas = ["Sc3 greift deine Dame an [%cal Re4c3]", "Le3 bereitet die lange Rochade vor [%cal Rc1e3]"]
+continuation = "9.Ld2 Lg4 10.De3 f5: Du stehst klar besser."
+
+[[variations]]
+id = "fkb-rubinstein-df6"
+file = "fkb-rubinstein-df6.pgn"
+group = "lb5"
+title = "4.Lb5 Sd4 5.Sxd4 exd4"
+intro = "Weiß tauscht deinen Springer. Du jagst Figuren und drohst am Ende Matt."
+quiz = "Welcher Bauer stützt deinen Springer auf e4? [%cal Gd7d5]"
+[variations.summary]
+why = "Mit Tempo gegen Sc3 und Läufer kommst du zu aktivem Spiel."
+my_ideas = ["...d5 stützt den starken Se4 [%cal Gd7d5]", "Nach ...d5 fesselt ...Lg4 den Sf3 [%cal Gc8g4]", "...Lc5 zielt auf f2 [%cal Gf8c5]"]
+opponent_ideas = ["Sf3 rettet den angegriffenen Springer [%cal Rd4f3]"]
+continuation = "9.Sf3 d5 10.0-0 Lg4: Du stehst etwas besser."
+
+[[variations]]
+id = "fkb-rubinstein-de7"
+file = "fkb-rubinstein-de7.pgn"
+group = "lb5"
+title = "5.Sxe5 De7 und Damentausch"
+intro = "Weiß nimmt den Bauern e5. Du holst ihn zurück und tauschst Damen."
+quiz = "Wie verjagst du den Springer auf b5? [%cal Ga7a6]"
+[variations.summary]
+why = "Du bekommst ein ruhiges Endspiel mit dem Läuferpaar."
+my_ideas = ["...a6 jagt den Springer auf b5 [%cal Ga7a6]", "...d6 und ...Le7 entwickeln die Läufer [%cal Gd7d6,Gf8e7]", "...f6 und ...Kf7 stellen den König sicher [%cal Gf7f6,Ge8f7]"]
+opponent_ideas = ["Te1 besetzt die offene e-Linie [%cal Rh1e1]", "c4 vertreibt deinen Sd5 [%cal Rc2c4]"]
+continuation = "10.d3 a6 11.Sc3 Sxc3+ 12.bxc3: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "fkb-schottisch-lb4"
+file = "fkb-schottisch-lb4.pgn"
+group = "ruhig"
+title = "4.d4 exd4 5.Sxd4 Lb4"
+intro = "Weiß öffnet die Mitte. Du fesselst den Sc3 und schlägst mit ...d5 zurück."
+[variations.summary]
+why = "Mit ...d5 bekommst du deinen Anteil an der Mitte und freie Figuren."
+my_ideas = ["...h6 befragt den Läufer auf g5 [%cal Gh7h6]", "...Ld6 zielt auf h2 [%cal Gb4d6]", "...Tb8 drückt über die b-Linie auf b2 [%cal Ga8b8]"]
+opponent_ideas = ["Df3 nimmt den Sf6 ins Visier [%cal Rd1f3]", "Sa4 schielt nach c5 [%cal Rc3a4]"]
+continuation = "11.Df3 Ld6 12.h3 h6: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "fkb-d3-lc5"
+file = "fkb-d3-lc5.pgn"
+group = "ruhig"
+title = "4.d3 Lc5 und ...g5"
+intro = "Weiß baut ruhig auf und fesselt. Du vertreibst den Läufer mit Bauern."
+[variations.summary]
+why = "So wird dein Sf6 frei, und der weiße Läufer steht auf g3 abseits."
+my_ideas = ["...Ld7 bereitet die lange Rochade vor [%cal Gc8d7]", "Lange Rochade bringt den König weg [%cal Ge8c8]", "Auf c5 schlägst du mit dem d-Bauern zurück [%cal Gd6c5]"]
+opponent_ideas = ["Sxc5 tauscht deinen aktiven Läufer [%cal Ra4c5]", "h4 greift deinen g-Bauern an [%cal Rh2h4]"]
+continuation = "9.c3 Ld7 10.Sd2 a6: Die Stellung ist ausgeglichen."

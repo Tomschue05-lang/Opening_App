@@ -1,0 +1,15 @@
+[Event "King's Gambit: 4.e5 g5 5.d4 g4 (Falle)"]
+[Result "*"]
+
+1. e4 e5 { Du hältst im Zentrum dagegen und öffnest den Lf8. [%cal Ge5d4,Ge5f4] [%hint Antworte mit dem Königsbauern spiegelbildlich.] }
+2. f4 exf4 { Du nimmst an, deine Dame hat bald h4 im Blick. [%csl Yh4] [%hint Greif beim angebotenen Bauern zu.] }
+3. Nf3 d5 { Der Gegenstoß greift e4 an und befreit den Lc8. [%cal Gd5e4] [%hint Kontere sofort in der Mitte.] }
+4. e5 { Weiß nimmt dir f6, lässt aber d5 und f4 leben. [%cal Re5f6] }
+4... g5 { Dein g-Bauer hält f4, weil Weiß d5 in Ruhe lässt. [%cal Gg5f4] [%hint Halte den eroberten Bauern mit dem Nachbarn fest.] }
+( 4... Bg4? { Nach d4 kommt Weiß ins Spiel, fast dein ganzer Vorteil verpufft. } )
+( 4... f6? { Das lockert deinen König, und dein großer Vorteil schmilzt zusammen. } )
+5. d4 g4 { Du vertreibst den Sf3, der den Königsflügel bewachte. [%cal Gg4f3] [%hint Jage den Springer mit einem Bauern.] }
+6. Ng1 Qh4+ { Das Schach zwingt den König ins Freie. [%cal Gh4e1] [%hint Die Dame nutzt die offene Diagonale.] }
+7. Ke2 Bh6 { Dein Läufer stützt f4 und kommt ins Spiel. [%cal Gh6f4] [%hint Gib dem vordersten Bauern Rückhalt.] }
+8. Nc3 Nc6 { Du greifst d4 und e5 zugleich an. [%cal Gc6d4,Gc6e5] [%hint Entwickle gegen die beiden Zentrumsbauern.] }
+*

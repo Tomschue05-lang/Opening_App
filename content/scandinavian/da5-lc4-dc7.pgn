@@ -1,0 +1,17 @@
+[Event "Scandinavian Defense: 3...Da5 4.Lc4 mit ...Dc7 und ...Lf5"]
+[Result "*"]
+
+1. e4 { Weiß öffnet mit dem Königsbauern. }
+1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
+2. exd5 Qxd5 { Dame holt den Bauern zurück. [%hint Nimm mit der Dame zurück.] }
+3. Nc3 { Tempo auf die Dame. [%cal Rc3d5] }
+3... Qa5 { Die Dame steht aktiv. [%hint Aktiviere die Dame mit Druck auf den Springer.] }
+4. Bc4 { Weiß zielt auf f7 und hält a2 gedeckt. [%cal Rc4f7] }
+4... Nf6 { Der Springer geht ins Spiel und beobachtet d5. [%cal Gf6d5] [%hint Entwickle zuerst eine Leichtfigur.] }
+( 4... c6 )
+5. d3 c6 { Stoppt Sd5 und öffnet der Dame den Rückweg. [%cal Gc6d5] [%hint Schaffe der Dame Platz mit einem Bauern.] }
+( 5... Bg4 )
+6. Bd2 Qc7 { Die Dame entgeht dem Ld2 und schaut auf h2. [%cal Gc7h2] [%hint Geh mit der Dame aus der Linie des Läufers.] }
+7. Nf3 Bf5 { Der Läufer kommt heraus und nimmt d3 ins Visier. [%cal Gf5d3] [%hint Bring den Damenläufer vor ...e6 raus.] }
+8. O-O e6 { Festigt die Mitte und macht den Lf8 frei. [%csl Ye6] [%hint Schließe den Aufbau mit einem Bauern ab.] }
+*

@@ -1,0 +1,21 @@
+[Event "Damiano, Elephant and Latvian: Lettisch 4.Lc4 d5 5.exd5 (Falle)"]
+[Result "*"]
+
+1. e4 { Du belegst die Mitte und öffnest dem Lf1 die Tür. [%hint Beginne mit dem Königsbauern.] }
+1... e5
+2. Nf3 { Greift sofort e5 an. [%cal Gf3e5] [%hint Entwickle und setz das Zentrum unter Druck.] }
+2... f5 { Schwarz will e4 tauschen und die f-Linie öffnen. [%cal Rf5e4] }
+3. Nxe5 { Du holst den Bauern und schaust auf d7. [%cal Ge5d7] [%hint Nimm den Bauern, den f5 nicht deckt.] }
+( 3. d3? { Zu zahm: ...Sc6 und ...d5 geben Schwarz bequemes Spiel. } )
+3... Nf6
+4. Bc4 { Aktiv entwickelt, mit Blick auf den König. [%cal Gc4f7] [%hint Entwickle mit Druck auf den König.] }
+( 4. d4? { ...d6 und ...fxe4 holen Schwarz den Bauern zurück. } )
+4... d5 { Grober Fehler: exd5 bringt einen zweiten Mehrbauern. [%cal Ge4d5] }
+5. exd5 { Zweiter Mehrbauer, dein Läufer stützt ihn. [%cal Gc4d5] [%hint Schlag den Bauern, den Schwarz anbietet.] }
+5... Bd6
+6. d4 { Stützt den Se5 und befreit den Lc1. [%cal Gd4e5] [%hint Deck deinen Springer mit einem Bauern.] }
+6... O-O
+7. O-O { Dein König ist sicher, f4 wird möglich. [%hint Bring den König weg.] }
+7... Nbd7
+8. f4 { Der f-Bauer verankert den Se5. [%cal Gf4e5] [%hint Stärk den Springer mit dem f-Bauern.] }
+*

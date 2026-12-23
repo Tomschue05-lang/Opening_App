@@ -1,0 +1,112 @@
+name = "King's Indian Defense"
+side = "white"
+description = "1.d4 Sf6 2.c4 g6 3.Sc3 Lg7 4.e4 d6 5.f3: Du baust ein großes, festes Zentrum und greifst später am Königsflügel an."
+parent = "kings-indian"
+parent_group = "andere-seite"
+
+[[groups]]
+id = "zentrum"
+name = "6...e5 und 6...c6"
+description = "Du schiebst d5 vor und gewinnst Raum im Zentrum."
+
+[[groups]]
+id = "sbd7"
+name = "6...Sbd7 7.Dd2"
+description = "Schwarz bereitet ...e5 oder ...c5 ruhig vor."
+
+[[groups]]
+id = "sc6"
+name = "6...Sc6 7.Sge2"
+description = "Der Springer belagert d4, du sicherst ihn zuerst."
+
+[[groups]]
+id = "c5"
+name = "6...c5 7.Sge2"
+description = "Schwarz greift d4 sofort mit dem Bauern an."
+
+[[variations]]
+id = "e5-geschlossen"
+file = "e5-geschlossen.pgn"
+group = "zentrum"
+title = "Hauptlinie 6...e5 7.d5 c6 8.Dd2"
+intro = "Du schließt das Zentrum und bekommst Raum am Königsflügel."
+quiz = "Welcher Bauer stürmt zuerst gegen den König? [%cal Gg2g4]"
+[variations.summary]
+why = "Nach d5 kannst du in Ruhe mit g4 und h4 stürmen."
+my_ideas = ["g4 und h4 rücken gegen den König vor [%cal Gg2g4]", "Sge2 und Sg3 bringen den Springer ins Spiel [%cal Gg1e2]", "Lange Rochade, dann verbinden sich die Türme [%cal Ge1c1]"]
+opponent_ideas = ["...cxd5 öffnet die c-Linie [%cal Rc6d5]", "...Sa6 strebt nach c5 [%cal Rb8a6]"]
+continuation = "8...cxd5 9.cxd5 Sa6 10.g4: Du stehst etwas besser."
+
+[[variations]]
+id = "c6-c5"
+file = "c6-c5.pgn"
+group = "zentrum"
+title = "6...c6 7.Dd2 c5 8.d5"
+intro = "Schwarz wartet mit ...c6 und wirft dann ...c5 ins Zentrum."
+quiz = "Wohin zieht dein Läufer, um den Lg7 zu tauschen? [%cal Ge3h6]"
+[variations.summary]
+why = "Dein d5 nimmt Raum, und Lh6 kann den Verteidiger tauschen."
+my_ideas = ["Lh6 tauscht den schwarzen Königsläufer [%cal Ge3h6]", "h4 und h5 öffnen die h-Linie [%cal Gh2h4]", "a4 stoppt ...b5 am Damenflügel [%cal Ga2a4]"]
+opponent_ideas = ["...e6 greift deinen d5-Bauern an [%cal Re7e6]", "...a6 und ...b5 machen links Druck [%cal Rb7b5]"]
+continuation = "8...e6 9.g4 exd5 10.cxd5: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "sbd7-e5"
+file = "sbd7-e5.pgn"
+group = "sbd7"
+title = "6...Sbd7 7.Dd2 e5 8.d5"
+intro = "Schwarz spielt ...e5, du schließt mit d5 und greifst rechts an."
+[variations.summary]
+why = "Das geschlossene Zentrum lässt dir Zeit für den Bauernsturm."
+my_ideas = ["g4 und h4 öffnen Linien am König [%cal Gg2g4]", "Lange Rochade bringt den Turm ins Spiel [%cal Ge1c1]", "Sge2 entwickelt den letzten Springer [%cal Gg1e2]"]
+opponent_ideas = ["...Sc5 besetzt ein starkes Feld [%cal Rd7c5]", "...Sh5 und ...f5 folgen als Gegenstoß [%cal Rf6h5]"]
+continuation = "8...Sc5 9.g4 c6 10.h4: Du stehst etwas angenehmer."
+
+[[variations]]
+id = "sbd7-c5"
+file = "sbd7-c5.pgn"
+group = "sbd7"
+title = "7...c5 8.d5 mit ...Sbd7"
+intro = "Schwarz greift d4 an, du schiebst vorbei und gewinnst Raum."
+[variations.summary]
+why = "Du hältst ...b5 auf und entwickelst den Springer über h3."
+my_ideas = ["a4 bremst den Vorstoß ...b5 [%cal Ga2a4]", "Sh3 und Sf2 stützen e4 [%cal Gg1h3]", "Lg5 setzt den Sf6 unter Druck [%cal Ge3g5]"]
+opponent_ideas = ["...a6 und ...b5 spielen am Damenflügel [%cal Rb7b5]", "...Se5 besetzt das Zentrum [%cal Rd7e5]"]
+continuation = "8...Se5 9.Lg5 a6 10.f4: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "panno-a6"
+file = "panno-a6.pgn"
+group = "sc6"
+title = "Panno-Aufbau 7.Sge2 a6 8.Dd2"
+intro = "Schwarz plant ...Tb8 und ...b5 gegen deinen c-Bauern."
+quiz = "Welcher Randbauer geht gegen g6 vor? [%cal Gh2h4]"
+[variations.summary]
+why = "Du sicherst d4 und antwortest mit dem Sturm am anderen Flügel."
+my_ideas = ["h4 und h5 greifen g6 an [%cal Gh2h4]", "Sc1 und Sb3 überdecken d4 [%cal Ge2c1]", "Lange Rochade bringt den König weg [%cal Ge1c1]"]
+opponent_ideas = ["...Tb8 bereitet ...b5 vor [%cal Ra8b8]", "...Sa5 belagert deinen c4-Bauern [%cal Rc6a5]"]
+continuation = "8...Tb8 9.h4 b5 10.h5: Du stehst etwas besser."
+
+[[variations]]
+id = "yates-e5"
+file = "yates-e5.pgn"
+group = "sc6"
+title = "Yates-Verteidigung 7...e5 8.d5"
+intro = "Schwarz wirft ...e5 gegen d4, du gehst einfach vorbei."
+[variations.summary]
+why = "d5 verjagt den Springer und gibt dir viel Platz."
+my_ideas = ["g4 startet den Sturm auf den König [%cal Gg2g4]", "Dd2 und lange Rochade folgen [%cal Gd1d2]", "Sg3 bringt den Springer an den Königsflügel [%cal Ge2g3]"]
+opponent_ideas = ["...Se7 zieht zurück und bereitet ...c6 vor [%cal Rc6e7]", "...Sb4 springt nach vorn [%cal Rc6b4]"]
+continuation = "8...Se7 9.Dd2 c6 10.g4: Du stehst etwas besser."
+
+[[variations]]
+id = "c5-sge2"
+file = "c5-sge2.pgn"
+group = "c5"
+title = "6...c5 7.Sge2 Sc6 8.Dd2"
+intro = "Schwarz spielt sofort gegen d4, du deckst und entwickelst."
+[variations.summary]
+why = "Dein Zentrum steht fest, und d5 bringt bald Raum."
+my_ideas = ["d5 verjagt den Sc6 [%cal Gd4d5]", "Lange Rochade verbindet die Türme [%cal Ge1c1]", "h4 und h5 nagen an g6 [%cal Gh2h4]"]
+opponent_ideas = ["...Da5 fesselt den Sc3 an die Dame [%cal Rd8a5]", "...cxd4 tauscht im Zentrum [%cal Rc5d4]"]
+continuation = "8...Da5 9.d5 Se5 10.Sc1: Die Stellung ist ausgeglichen."

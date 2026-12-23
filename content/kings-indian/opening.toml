@@ -19,6 +19,11 @@ id = "and"
 name = "Ruhige Aufbauten"
 description = "Fianchetto mit g3 und das Londoner System"
 
+[[groups]]
+id = "andere-seite"
+name = "Mit Weiß spielen"
+description = "Dieselbe Eröffnung aus der Sicht von Weiß"
+
 [[variations]]
 id = "kl-mdp"
 file = "kl-mdp.pgn"
@@ -139,3 +144,16 @@ why = "...c5 und ...Db6 machen d4 und b2 zu Zielen."
 my_ideas = ["...Db6 gegen b2 [%cal Gd8b6]", "...e5 öffnet [%cal Ge7e5]"]
 opponent_ideas = ["Sbd2 und Lh2 [%cal Rb1d2]", "dxc5 und Db3 [%cal Rd4c5]"]
 continuation = "8...Db6 9.Db3 Le6: ausgeglichen."
+
+[[variations]]
+id = "lf4-sbd7-e5"
+file = "lf4-sbd7-e5.pgn"
+group = "and"
+title = "2.Lf4: Fianchetto, ...Sbd7 und ...e5"
+intro = "Weiß baut wie im Londoner System auf. Du brichst mit ...e5 durch."
+quiz = "Welcher Zug stützt deinen Bauern auf e5 mit der Dame? [%cal Gd8e8]"
+[variations.summary]
+why = "Der Vorstoß greift Zentrum und Läufer an und bringt dein Spiel in Gang."
+my_ideas = ["De8 stützt den weiteren Vormarsch [%cal Gd8e8]", "h6 nimmt dem Läufer das Feld g5 [%cal Gh7h6]", "Te8 verstärkt den Druck auf der e-Linie [%cal Gf8e8]"]
+opponent_ideas = ["Lg3 bringt den angegriffenen Läufer weg [%cal Rf4g3]", "dxe5 löst die Spannung [%cal Rd4e5]"]
+continuation = "8.Lg5 h6 9.Lh4 Te8: Die Stellung ist ausgeglichen."

@@ -24,6 +24,11 @@ id = "sc3"
 name = "2.Sc3"
 description = "Wiener Struktur, du antwortest mit ...e5"
 
+[[groups]]
+id = "lc4"
+name = "2.Lc4 e6"
+description = "Weiß zielt früh auf f7, du antwortest mit ...d5"
+
 [[variations]]
 id = "wil-le3"
 file = "wil-le3.pgn"
@@ -143,3 +148,65 @@ why = "Transposition ins Vierspringerspiel, solide Spiegelaufstellung."
 my_ideas = ["...Se6 greift den Lg5 an [%cal Ge6g5]", "...Se4 oder ...Sd5 [%cal Gf6e4]", "...c5 gegen d4 [%cal Gc7c5]"]
 opponent_ideas = ["d5 und Läuferpaar-Tausch [%cal Rd4d5]", "Sh4 und Lxf6 [%cal Rf3h4]"]
 continuation = "11.Sh4 g6: ausgeglichen."
+
+[[variations]]
+id = "lc4-g6"
+file = "lc4-g6.pgn"
+group = "sf3"
+title = "3.Lc4 Sf6: Fianchetto und ...d5"
+intro = "Weiß entwickelt den Läufer. Du stellst deinen Läufer nach g7 und schlägst."
+[variations.summary]
+why = "Mit ...d5 vertreibst du den Lc4 und öffnest deinem Lg7 die Diagonale."
+my_ideas = ["0-0 bringt den König weg [%cal Ge8g8]", "Sa5 greift den Lc4 an [%cal Gc6a5]", "Lg4 fesselt den Sf3 [%cal Gc8g4]"]
+opponent_ideas = ["0-0 bringt den weißen König weg [%cal Re1g1]", "Sb3 gibt dem Lc1 die Sicht frei [%cal Rd2b3]"]
+continuation = "8.0-0 Sa5 9.Sb3 Sxc4: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "lc4-e6"
+file = "lc4-e6.pgn"
+group = "lc4"
+title = "2.Lc4 e6: Zentrum mit ...d5"
+intro = "Weiß setzt den Läufer auf c4. Du stellst ...e6 auf und brichst mit ...d5."
+quiz = "Welcher Bauer hat den Läufer nach b3 geschickt? [%cal Gd5c4]"
+[variations.summary]
+why = "Der Vorstoß vertreibt den Läufer und gibt dir Raum."
+my_ideas = ["0-0 und Te8 nutzen die e-Linie [%cal Ge8g8]", "Se7 und Sg6 zum Königsflügel [%cal Gc6e7]", "Dd7 und lang rochieren [%cal Gd8d7]"]
+opponent_ideas = ["d4 nimmt Raum im Zentrum [%cal Rd2d4]", "c3 stützt d4 [%cal Rc2c3]"]
+continuation = "8.d4 0-0 9.c3 Se7: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "sg6-lb4"
+file = "sg6-lb4.pgn"
+group = "kennedy"
+title = "2.d4 e5 3.d5: ...Sg6 und ...Lb4"
+intro = "Weiß schiebt d5 vor. Du stellst den Springer nach g6 und fesselst."
+[variations.summary]
+why = "Die Fesselung nimmt e4 eine Stütze und dein Springer zielt nach f4."
+my_ideas = ["Lxc3+ gibt Weiß einen Doppelbauern [%cal Gb4c3]", "d6 stützt e5 [%cal Gd7d6]", "0-0 bringt den König in Sicherheit [%cal Ge8g8]"]
+opponent_ideas = ["Lxf6 tauscht deinen Springer [%cal Rg5f6]", "Ld2 löst die Fesselung [%cal Rg5d2]"]
+continuation = "8.Lxf6 Dxf6 9.a3 Sf4: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "sc3-sa5"
+file = "sc3-sa5.pgn"
+group = "sf3"
+title = "3.Sc3 e5: mit ...Le7 und ...Sa5"
+intro = "Weiß entwickelt ruhig. Du stellst dich solide auf und jagst den Läufer."
+quiz = "Welche Figur jagt den weißen Läufer? [%cal Ga5c4]"
+[variations.summary]
+why = "Mit ...Sa5 tauschst du den aktiven weißen Läufer ab."
+my_ideas = ["Sxc4 holt den Läufer vom Brett [%cal Ga5c4]", "c6 sichert die Felder b5 und d5 [%cal Gc7c6]", "Le6 entwickelt den Damenläufer [%cal Gc8e6]"]
+opponent_ideas = ["Lb3 rettet den Läufer [%cal Rc4b3]", "a4 verhindert den Vorstoß ...b5 [%cal Ra2a4]"]
+continuation = "8.Lb3 a6 9.Te1 b5: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "lb5-ld7"
+file = "lb5-ld7.pgn"
+group = "sf3"
+title = "3.Lb5 Ld7: mit ...a6, ...e5 und ...Sb4"
+intro = "Weiß fesselt deinen Springer. Du befragst den Läufer und kontert im Zentrum."
+[variations.summary]
+why = "Der Springer auf b4 lenkt Weiß ab und hält c2 im Auge."
+my_ideas = ["Sa6 zieht den Springer zurück [%cal Gb4a6]", "Le7 bereitet die Rochade vor [%cal Gf8e7]", "Sf6 greift e4 an [%cal Gg8f6]"]
+opponent_ideas = ["a3 vertreibt den Sb4 [%cal Ra2a3]", "Sc3 stützt das Zentrum [%cal Rb1c3]"]
+continuation = "8.Le3 Sa6 9.Sc3 Le7: Weiß steht etwas besser, du bleibst solide."

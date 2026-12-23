@@ -267,3 +267,16 @@ why = "Du gewinnst den Bauern d4 und entwickelst dich weiter."
 my_ideas = ["...Le7 und 0-0 [%cal Gf8e7]", "...a6 nimmt b5 [%cal Ga7a6]", "...Tc8 auf die c-Linie [%cal Ga8c8]"]
 opponent_ideas = ["Sb5 zielt auf c7 [%cal Rc3b5]", "0-0-0 mit Druck auf d5 [%cal Re1c1]"]
 continuation = "10.Le2 Le7 11.0-0 0-0: du hast den Bauern mehr."
+
+[[variations]]
+id = "sc3-dxc4-lb4"
+file = "sc3-dxc4-lb4.pgn"
+group = "slav"
+title = "3.Sc3 Sf6: ...dxc4, ...Lf5 und ...Lb4"
+intro = "Du nimmst c4 und entwickelst deine Läufer vor der Bauernkette."
+quiz = "Welcher Springer sollte noch heraus? [%cal Gb8d7]"
+[variations.summary]
+why = "Mit ...Lf5 und ...Lb4 hältst du Weiß vom Vorstoß e4 ab."
+my_ideas = ["Rochiere und bring den König weg [%cal Ge8g8]", "Sbd7 entwickelt den letzten Springer [%cal Gb8d7]", "Se4 besetzt das Zentrumsfeld [%cal Gf6e4]"]
+opponent_ideas = ["0-0 bringt den König in Sicherheit [%cal Re1g1]", "De2 bereitet e4 vor [%cal Rd1e2]"]
+continuation = "8.0-0 0-0 9.De2 Se4: Die Stellung ist ausgeglichen."

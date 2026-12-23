@@ -1,0 +1,155 @@
+{
+ "source": "masters",
+ "date": "2026-12-22",
+ "root": [
+  "d4",
+  "Nf6",
+  "c4",
+  "c5"
+ ],
+ "root_fen": "rnbqkb1r/pp1ppppp/5n2/2p5/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+ "games": 38723,
+ "white": 15551,
+ "draws": 13134,
+ "black": 10038,
+ "moves": [
+  {
+   "san": "d5",
+   "uci": "d4d5",
+   "games": 34398,
+   "white": 14115,
+   "draws": 11532,
+   "black": 8751
+  },
+  {
+   "san": "Nf3",
+   "uci": "g1f3",
+   "games": 3081,
+   "white": 1083,
+   "draws": 1114,
+   "black": 884
+  },
+  {
+   "san": "e3",
+   "uci": "e2e3",
+   "games": 1063,
+   "white": 309,
+   "draws": 417,
+   "black": 337
+  }
+ ],
+ "lines": [
+  {
+   "moves": [
+    "d5",
+    "e6",
+    "Nc3",
+    "exd5",
+    "cxd5",
+    "d6"
+   ],
+   "games": 10511,
+   "white": 4678,
+   "draws": 3218,
+   "black": 2615
+  },
+  {
+   "moves": [
+    "d5",
+    "b5",
+    "cxb5",
+    "a6",
+    "bxa6",
+    "g6"
+   ],
+   "games": 4719,
+   "white": 1728,
+   "draws": 1863,
+   "black": 1128
+  },
+  {
+   "moves": [
+    "Nf3",
+    "cxd4",
+    "Nxd4",
+    "Nc6",
+    "Nc3",
+    "e6"
+   ],
+   "games": 3832,
+   "white": 1101,
+   "draws": 1974,
+   "black": 757
+  },
+  {
+   "moves": [
+    "d5",
+    "b5",
+    "cxb5",
+    "a6",
+    "bxa6",
+    "Bxa6"
+   ],
+   "games": 2008,
+   "white": 828,
+   "draws": 766,
+   "black": 414
+  },
+  {
+   "moves": [
+    "d5",
+    "e5",
+    "Nc3",
+    "d6",
+    "e4",
+    "Be7"
+   ],
+   "games": 1983,
+   "white": 903,
+   "draws": 612,
+   "black": 468
+  },
+  {
+   "moves": [
+    "d5",
+    "g6",
+    "Nc3",
+    "Bg7",
+    "e4",
+    "d6"
+   ],
+   "games": 1729,
+   "white": 668,
+   "draws": 582,
+   "black": 479
+  },
+  {
+   "moves": [
+    "Nf3",
+    "cxd4",
+    "Nxd4",
+    "e5",
+    "Nb5",
+    "d5"
+   ],
+   "games": 1075,
+   "white": 412,
+   "draws": 320,
+   "black": 343
+  },
+  {
+   "moves": [
+    "d5",
+    "b5",
+    "Nf3",
+    "g6",
+    "cxb5",
+    "a6"
+   ],
+   "games": 932,
+   "white": 408,
+   "draws": 296,
+   "black": 228
+  }
+ ]
+}

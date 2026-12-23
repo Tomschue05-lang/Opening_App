@@ -1,0 +1,140 @@
+name = "Réti Opening and King's Indian Attack"
+side = "black"
+description = "1.Sf3 d5: Du besetzt das Zentrum und bist gegen d4, c4, g3 oder b3 mit klarem Aufbau gerüstet."
+parent = "reti"
+parent_group = "andere-seite"
+
+[[groups]]
+id = "d4"
+name = "Weiß spielt d4"
+description = "Du konterst mit ...c5 oder entwickelst ruhig mit ...e6"
+
+[[groups]]
+id = "c4"
+name = "Weiß spielt c4"
+description = "Dein Bauer d5 bekommt Stützen von e6 oder c6"
+
+[[groups]]
+id = "g3"
+name = "Weiß fianchettiert mit g3"
+description = "Du stellst dich solide gegen den Läufer auf g2"
+
+[[groups]]
+id = "selten"
+name = "Gambit und b3"
+description = "Das Bauernopfer mit e4 und der Damenläufer auf b2"
+
+[[variations]]
+id = "colle-c5"
+file = "colle-c5.pgn"
+group = "d4"
+title = "Colle: 5...Sc6 und 6...Ld6"
+intro = "Weiß baut ruhig auf. Du greifst d4 mit ...c5 und ...Sc6 an."
+quiz = "Welcher Bauer rückt als Nächstes ins Zentrum? [%cal Ge6e5]"
+[variations.summary]
+why = "So bekommst du Raum in der Mitte und kommst gut aus der Eröffnung."
+my_ideas = ["...e5 holt noch mehr Raum in der Mitte [%cal Ge6e5]", "...Dc7 stützt den Vorstoß nach e5 [%cal Gd8c7]"]
+opponent_ideas = ["e4 will die Mitte öffnen [%cal Re3e4]", "b4 verjagt deinen Lc5 [%cal Rb2b4]"]
+continuation = "9.e4 Dc7 10.De2 e5: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "lf4-ld6"
+file = "lf4-ld6.pgn"
+group = "d4"
+title = "3.Lf4 e6 und 4...Ld6"
+intro = "Weiß zieht den Läufer früh heraus. Du bietest ihm den Tausch an."
+quiz = "Auf welches Feld springt dein Sf6 gern? [%cal Gf6e4]"
+[variations.summary]
+why = "Mit ...c5, ...b6 und ...Lb7 stehst du gesund und aktiv."
+my_ideas = ["...Se4 setzt den Springer ins Zentrum [%cal Gf6e4]", "...Sc6 erhöht den Druck auf d4 [%cal Gb8c6]", "...Lxg3 tauscht den weißen Läufer [%cal Gd6g3]"]
+opponent_ideas = ["Se5 besetzt ein starkes Feld [%cal Rf3e5]", "Die kurze Rochade sichert den König [%cal Re1g1]"]
+continuation = "9.0-0 Lxg3 10.hxg3 Dc7: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "c4-abtausch"
+file = "c4-abtausch.pgn"
+group = "c4"
+title = "2.c4 e6 mit 8...h6"
+intro = "Weiß tauscht auf d5. Du hältst das Zentrum mit ...c6 fest."
+[variations.summary]
+why = "Die Bauern auf c6 und d5 bilden einen festen Block."
+my_ideas = ["...Se4 sucht Tausch im Zentrum [%cal Gf6e4]", "...Sbd7 entwickelt den letzten Springer [%cal Gb8d7]"]
+opponent_ideas = ["Lh4 hält die Fesselung aufrecht [%cal Rg5h4]", "Lxf6 tauscht den angegriffenen Läufer [%cal Rg5f6]"]
+continuation = "9.Lh4 Se4 10.Lxe7 Dxe7: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "e3-lg4"
+file = "e3-lg4.pgn"
+group = "c4"
+title = "2.e3 mit c4: 4...Lg4"
+intro = "Weiß spielt ruhig mit e3 und c4. Du fesselst den Sf3."
+[variations.summary]
+why = "Nach dem Tausch auf f3 steht dein Zentrum sicher."
+my_ideas = ["...0-0 bringt König und Turm in Stellung [%cal Ge8g8]", "...Sbd7 entwickelt den zweiten Springer [%cal Gb8d7]"]
+opponent_ideas = ["g3 und Lg2 stellen den Läufer neu auf [%cal Rg2g3]", "Die Rochade bringt den König weg [%cal Re1g1]"]
+continuation = "9.g3 0-0 10.Se2 Sbd7: Die Chancen sind ausgeglichen."
+
+[[variations]]
+id = "makogonow"
+file = "makogonow.pgn"
+group = "c4"
+title = "Abtausch mit 6...h6 und 8...Sxd5"
+intro = "Weiß fesselt deinen Springer. Du fragst mit ...h6 nach und tauschst."
+quiz = "Mit welchem Bauern greifst du später d4 an? [%cal Gc7c5]"
+[variations.summary]
+why = "Der Tausch auf d5 entlastet dich, und ...b6 macht den Lc8 frei."
+my_ideas = ["...Lb7 kommt auf die lange Diagonale [%cal Gc8b7]", "...c5 greift den Bauern d4 an [%cal Gc7c5]", "...Sd7 entwickelt den Damenspringer [%cal Gb8d7]"]
+opponent_ideas = ["Lxe7 tauscht die Läufer ab [%cal Rh4e7]", "Sxd5 nimmt deinen Vorposten weg [%cal Rc3d5]"]
+continuation = "9.Lxe7 Dxe7 10.Sxd5 exd5: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "kia-lg4"
+file = "kia-lg4.pgn"
+group = "g3"
+title = "Königsindischer Angriff: 3...c6 und 4...Lg4"
+intro = "Weiß stellt sich mit g3 und c4 auf. Du tauschst früh die Damen."
+quiz = "Welchen Springer kann dein Lg4 wegnehmen? [%cal Gg4f3]"
+[variations.summary]
+why = "Ohne Damen kann Weiß deinen König kaum angreifen."
+my_ideas = ["...Lb4 entwickelt den Läufer aktiv [%cal Gf8b4]", "...0-0-0 bringt den Turm auf die d-Linie [%cal Ge8c8]", "...Lxf3 nimmt Weiß den Springer weg [%cal Gg4f3]"]
+opponent_ideas = ["Sc3 bringt den letzten Springer ins Spiel [%cal Rb1c3]", "Lf4 zielt auf c7 und e5 [%cal Rc1f4]"]
+continuation = "9.Sc3 Lxf3 10.Lxf3 Se5: Die Chancen sind ausgeglichen."
+
+[[variations]]
+id = "d3-g6"
+file = "d3-g6.pgn"
+group = "g3"
+title = "2.d3 mit 4...g6 und 5...Ld7"
+intro = "Weiß gibt früh ein Damenschach. Du antwortest mit Tempo."
+quiz = "Welcher Läuferzug stört die Dame auf c4? [%cal Gd7e6]"
+[variations.summary]
+why = "Du entwickelst dich mit Angriff auf die wandernde Dame."
+my_ideas = ["...Le6 greift die Dame an [%cal Gd7e6]", "...Lg7, dann kurz rochieren [%cal Gf8g7]"]
+opponent_ideas = ["Sc3 entwickelt und blickt auf d5 [%cal Rb1c3]", "Die kurze Rochade bringt den König weg [%cal Re1g1]"]
+continuation = "9.Sc3 b6: Die Chancen sind ausgeglichen."
+
+[[variations]]
+id = "tennison"
+file = "tennison.pgn"
+group = "selten"
+title = "Tennison-Gambit: 3...e5 und 4...f5"
+intro = "Weiß opfert einen Bauern für Tempo. Du jagst den Springer mit Bauern zurück."
+quiz = "Welcher Zug bringt deinen König zum Damenflügel? [%cal Ge8c8]"
+[variations.summary]
+why = "Nach ...e5 und ...f5 gehört dir das Zentrum."
+my_ideas = ["...0-0-0 bringt den König in Sicherheit [%cal Ge8c8]", "...Sc5 greift den La4 an [%cal Ga6c5]", "...f4 vertreibt den Sg3 [%cal Gf5f4]"]
+opponent_ideas = ["d4 will dein Zentrum aufbrechen [%cal Rd2d4]", "Te1 nimmt deinen e-Bauern ins Visier [%cal Rf1e1]"]
+continuation = "9.Lb3 0-0-0 10.d3: Du stehst etwas besser."
+
+[[variations]]
+id = "b3-lg4"
+file = "b3-lg4.pgn"
+group = "selten"
+title = "2.b3: 3...c5 und 5...Lg4"
+intro = "Weiß stellt den Läufer nach b2. Du baust ein breites Zentrum dagegen."
+quiz = "Welcher Bauer sperrt den Lb2 ein? [%cal Gf7f6]"
+[variations.summary]
+why = "Nach ...bxc6 und ...f6 beißt der Lb2 auf Granit."
+my_ideas = ["...f6 sperrt den Läufer b2 aus [%cal Gf7f6]", "...e6 und ...Le7, dann rochieren [%cal Ge7e6,Gf8e7]"]
+opponent_ideas = ["g4 jagt deinen Läufer h5 [%cal Rg2g4]", "e4 will das Zentrum angreifen [%cal Re3e4]"]
+continuation = "9.Sc3 f6 10.e4 e6: Die Stellung ist ausgeglichen."

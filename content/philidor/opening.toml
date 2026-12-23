@@ -17,6 +17,16 @@ id = "andere"
 name = "Andere Aufbauten"
 description = "Ruhige Systeme mit Lc4"
 
+[[groups]]
+id = "dxe5"
+name = "3.d4 Sf6 4.dxe5"
+description = "Weiß tauscht auf e5, du holst dir e4"
+
+[[groups]]
+id = "andere-seite"
+name = "Mit Weiß spielen"
+description = "Dieselbe Eröffnung aus der Sicht von Weiß"
+
 [[variations]]
 id = "hanham-a4"
 file = "hanham-a4.pgn"
@@ -136,3 +146,53 @@ why = "Du lässt dich nicht stören und baust ein sicheres Zentrum."
 my_ideas = ["...b5 und ...Lb7 [%cal Gb7b5]", "...Sb6 gegen den Läufer [%cal Gd7b6]"]
 opponent_ideas = ["Lb3 und Sbd2 [%cal Rc4b3]", "d4 öffnet das Zentrum [%cal Rd3d4]"]
 continuation = "9.Nbd2 b5 10.Bb3: ausgeglichen."
+
+[[variations]]
+id = "nimzo-dxe5"
+file = "nimzo-dxe5.pgn"
+group = "dxe5"
+title = "4.dxe5 Sxe4: Nimzowitsch-Variante"
+intro = "Weiß tauscht auf e5. Du holst den Bauern mit dem Springer zurück."
+quiz = "Welche Figur tauscht den weißen Königsläufer ab? [%cal Gc5d3]"
+[variations.summary]
+why = "Die Figuren kommen frei heraus, der Sc5 jagt den guten Läufer."
+my_ideas = ["Sxd3 nimmt Weiß den Läufer [%cal Gc5d3]", "Sc6 entwickelt den letzten Springer [%cal Gb8c6]", "Lg4 bringt den Damenläufer heraus [%cal Gc8g4]"]
+opponent_ideas = ["Sc3 entwickelt den Damenspringer [%cal Rb1c3]", "Lg5 greift deine Dame an [%cal Rc1g5]"]
+continuation = "8.Sc3 Sxd3 9.Dxd3 h6: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "sc3-lc4-h6"
+file = "sc3-lc4-h6.pgn"
+group = "andere"
+title = "3.Sc3 Sf6: Aufbau mit ...Le7 und ...c6"
+intro = "Weiß spielt ruhig. Du rochierst früh und befragst den Läufer."
+[variations.summary]
+why = "Der Aufbau bleibt fest, weil deine Bauern d5 kontrollieren."
+my_ideas = ["Te8 und Lf8 stärken den Bauern e5 [%cal Gf8e8]", "Sbd7 schließt die Entwicklung ab [%cal Gb8d7]", "Sh5 lenkt den Springer Richtung f4 [%cal Gf6h5]"]
+opponent_ideas = ["Lh4 hält die Fesselung [%cal Rg5h4]", "Lxf6 gibt das Läuferpaar ab [%cal Rg5f6]"]
+continuation = "8.Lh4 Sh5 9.Lxe7 Dxe7: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "lc4-d4-exd4"
+file = "lc4-d4-exd4.pgn"
+group = "andere"
+title = "3.Lc4 Le7 4.d4 exd4: mit ...c5"
+intro = "Weiß öffnet mit d4. Du tauschst und jagst den Springer mit ...c5."
+[variations.summary]
+why = "Der Vorstoß ...c5 verschafft dir Raum, kostet aber das Feld d5."
+my_ideas = ["Le6 tauscht den aktiven Lc4 [%cal Gc8e6]", "Sb4 nimmt die Felder im Zentrum ins Visier [%cal Gc6b4]", "Te8 stellt den Turm auf die e-Linie [%cal Gf8e8]"]
+opponent_ideas = ["Te1 stützt den e4-Bauern [%cal Rf1e1]", "Sd5 nutzt das Loch auf d5 [%cal Rc3d5]"]
+continuation = "10.Te1 h6 11.h3 Te8: Weiß steht etwas angenehmer, du bleibst solide."
+
+[[variations]]
+id = "lc4-00-c6"
+file = "lc4-00-c6.pgn"
+group = "andere"
+title = "3.Lc4 Le7 4.0-0: ...c6 und ...Te8"
+intro = "Weiß rochiert früh. Du stellst dich mit ...c6 und ...Te8 auf."
+quiz = "Welcher Zug nimmt dem Springer das Feld g5? [%cal Gh7h6]"
+[variations.summary]
+why = "Gegen ruhiges Spiel reicht dein fester Aufbau um e5."
+my_ideas = ["h6 nimmt Weiß das Feld g5 [%cal Gh7h6]", "Sbd7 entwickelt und deckt e5 [%cal Gb8d7]", "d5 kommt, wenn alles vorbereitet ist [%cal Gd6d5]"]
+opponent_ideas = ["Te1 verstärkt e4 [%cal Rf1e1]", "Sc3 entwickelt den Damenspringer [%cal Rb1c3]"]
+continuation = "8.Sc3 h6 9.d4 Sbd7: Die Stellung ist ausgeglichen."

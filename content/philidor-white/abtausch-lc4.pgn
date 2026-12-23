@@ -1,0 +1,23 @@
+[Event "Philidor Defense: 4.Sxd4 Sf6 5.Sc3 Le7 6.Lc4"]
+[Result "*"]
+
+1. e4 { Du nimmst Raum und machst Dame und Läufer frei. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5
+2. Nf3 { Entwickelt und greift e5 an. [%cal Gf3e5] [%hint Entwickle mit einem Angriff.] }
+2... d6 { Schwarz deckt e5 und öffnet dem Lc8 den Weg. [%cal Rc8g4] }
+3. d4 { Fordert e5 heraus und öffnet den Lc1. [%cal Gd4e5] [%hint Greif den schwarzen Zentrumsbauern an.] }
+( 3. Bc4 )
+3... exd4
+4. Nxd4 { Schlägt zurück und steht stark in der Mitte. [%csl Yf5] [%hint Hol den Bauern mit einer Figur zurück.] }
+4... Nf6
+5. Nc3 { Deckt e4, das der Sf6 angreift. [%cal Gc3e4] [%hint Schütze deinen Bauern mit Entwicklung.] }
+5... Be7
+6. Bc4 { Der Läufer zielt auf den Schwachpunkt f7. [%cal Gc4f7] [%hint Entwickle den Königsläufer aktiv.] }
+( 6. Bg5? { Schwarz schlägt auf e4 und steht danach mindestens gleich. } )
+6... O-O
+7. O-O { König weg, der Turm kommt nach e1. [%cal Gf1e1] [%hint Zeit, den König zu sichern.] }
+7... a6
+8. a4 { Bremst ...b5, womit Schwarz den Lc4 jagen will. [%cal Ga4b5] [%hint Stoppe das Gegenspiel am Damenflügel.] }
+8... c5
+9. Nf3 { Weicht aus, und deine Dame schaut auf d6. [%cal Gd1d6] [%hint Bring den angegriffenen Springer sicher zurück.] }
+*

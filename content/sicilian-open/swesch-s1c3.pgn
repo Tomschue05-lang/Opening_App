@@ -1,0 +1,27 @@
+[Event "Open Sicilian: 4...e5 5.Sb5 d6 6.S1c3: Sweschnikow"]
+[Result "*"]
+
+1. e4 { Besetze das Zentrum und öffne Läufer und Dame. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] }
+1... c5
+2. Nf3 { Der Springer bereitet d4 vor. [%cal Gf3d4] [%hint Entwickle und bereite den Zentrumsvorstoß vor.] }
+2... Nc6
+3. d4 { Sprenge das Zentrum, bevor Schwarz sich einrichtet. [%cal Gd4c5] [%hint Öffne jetzt das Zentrum.] }
+3... cxd4
+4. Nxd4 { Der Springer steht zentral und drückt auf c6. [%cal Gd4c6] [%hint Schlag zurück mit dem Springer.] }
+4... e5
+5. Nb5 { Der Springer weicht aus und droht Sd6+. [%cal Gb5d6] [%hint Such mit dem Springer ein Loch.] }
+( 5. Nxc6 )
+5... d6
+6. N1c3 { Der zweite Springer kämpft um das Feld d5. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
+( 6. c4 )
+6... a6
+7. Na3 { Am Rand, aber später geht es über c2 zurück. [%cal Ga3c2] [%hint Rette den angegriffenen Springer.] }
+7... b5
+8. Nd5 { Der Springer zieht ins Zentrum und blockiert Schwarz. [%csl Yd5] [%hint Besetze das Loch im schwarzen Lager.] }
+8... Nf6
+9. Bg5 { Der Sf6 ist gefesselt, dein Sd5 wird stärker. [%cal Gg5f6] [%hint Fessle den Verteidiger deines Vorpostens.] }
+9... Be7
+10. Bxf6 { Du tauschst den Sf6, der d5 angreift. [%cal Gf6e7] [%hint Beseitige den Angreifer deines Springers.] }
+10... Bxf6
+11. c3 { Nimmt Schwarz das Feld b4 und stärkt dein Zentrum. [%csl Yb4,Yd4] [%hint Stütze dein Zentrum mit einem Bauern.] }
+*
