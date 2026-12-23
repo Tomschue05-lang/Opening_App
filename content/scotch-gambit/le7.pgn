@@ -1,0 +1,28 @@
+[Event "Scotch Gambit: 4...Le7 5.c3 dxc3 6.Dd5: Matt droht"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. d4 { Du öffnest sofort die Mitte. [%cal Gd4e5] [%hint Stoß mit dem Damenbauern vor.] }
+3... exd4 { Schwarz nimmt den Bauern. [%cal Re5d4] }
+4. Bc4 { Das Gambit: Du entwickelst mit Blick auf f7, statt gleich d4 zurückzuholen. [%cal Gc4f7] [%hint Entwickle weiter, statt zurückzunehmen.] }
+4... Be7 { Schwarz schließt die e-Linie, lässt aber f7 schwach. [%cal Re8g8] }
+5. c3 { Du lockst den Bauern von d4 weg. [%cal Gc3d4] [%hint Biete den zweiten Bauern an.] }
+5... dxc3 { Schwarz nimmt und öffnet dir die d-Linie. [%cal Rd4c3] }
+6. Qd5 { Du drohst Dxf7 matt. [%cal Gd5f7,Gc4f7] [%hint Drohe Matt auf f7.] }
+( 6. Bxf7+? { 6...Kxf7 7.Db3+ Kf8 gewinnt nichts zurück. Drohe mit 6.Dd5 Matt. [%cal Re8f7] } )
+6... Nh6 { Nur so deckt Schwarz f7. [%cal Rh6f7] }
+( 6... d6? { 7.Dxf7+ Kd7 8.Le6 matt. [%cal Gd5f7] } )
+( 6... Ne5? { 7.Sxe5 gewinnt eine Figur, und f7 hängt weiter. [%cal Gf3e5] } )
+7. Bxh6 { Du nimmst den einzigen Verteidiger von f7. [%cal Gh6g7] [%hint Nimm den Verteidiger weg.] }
+7... O-O { Schwarz rochiert, denn 7...gxh6 verliert sofort durch 8.Dxf7 matt. [%cal Rf8f7] }
+8. Bxg7 { Du nimmst noch einen Bauern vor dem König mit. [%cal Gh6g7] [%hint Hol den Bauern vor dem König.] }
+( 8. Bg5? { 8...cxb2 greift den Turm an, und der Bauer wird zur Dame. Nimm mit 8.Lxg7. [%cal Rc3b2] } )
+( 8. Bc1?! { 8...Sb4 vertreibt die Dame und gewinnt Zeit. Nimm mit 8.Lxg7. [%cal Rc6b4] } )
+8... Kxg7 { Der König steht jetzt offen. [%cal Rg8g7] }
+9. Nxc3 { Das Material ist gleich, aber der schwarze König ist schwach. [%cal Gc3d5] [%hint Hol den Bauern zurück.] }
+9... d6 { Schwarz öffnet dem Lc8 den Weg. [%cal Rc8e6] }
+10. O-O { Dein König ist sicher, der schwarze nicht. [%cal Ga1d1] [%hint Bring den König in Sicherheit.] }
+*

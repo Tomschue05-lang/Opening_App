@@ -1,0 +1,33 @@
+[Event "Scotch Gambit: 4...Lb4+ 5.c3: drei Bauern für Angriff"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. d4 { Du öffnest sofort die Mitte. [%cal Gd4e5] [%hint Stoß mit dem Damenbauern vor.] }
+3... exd4 { Schwarz nimmt den Bauern. [%cal Re5d4] }
+4. Bc4 { Das Gambit: Du entwickelst mit Blick auf f7, statt gleich d4 zurückzuholen. [%cal Gc4f7] [%hint Entwickle weiter, statt zurückzunehmen.] }
+4... Bb4+ { Ein Schach, das dir hilft: Der Läufer wird gleich angegriffen. [%cal Rb4e1] }
+5. c3 { Du blockst das Schach und greifst den Läufer an. [%cal Gc3b4] [%hint Block das Schach mit einem Bauern.] }
+5... dxc3 { Schwarz nimmt weiter Bauern. [%cal Rd4c3] }
+6. O-O { Du rochierst, denn Tempo zählt mehr als der Bauer. [%hint Bring den König in Sicherheit.] }
+6... cxb2 { Schwarz nimmt den dritten Bauern. [%cal Rc3b2] }
+7. Bxb2 { Zwei Läufer zielen auf den schwarzen König. [%cal Gb2g7,Gc4f7] [%hint Nimm mit dem Läufer zurück.] }
+7... Nf6 { Schwarz schließt die lange Diagonale. [%cal Rf6e4] }
+8. Ng5 { Du greifst f7 zweimal an. [%cal Gg5f7,Gc4f7] [%hint Greif f7 ein zweites Mal an.] }
+8... O-O { Schwarz deckt f7 mit dem Turm. [%cal Rf8f7] }
+( 8... d5? { 9.exd5 öffnet die e-Linie, und der schwarze König steht noch in der Mitte. [%cal Ge4d5] } )
+9. e5 { Du greifst den Verteidiger auf f6 an. [%cal Ge5f6] [%hint Vertreib den Springer.] }
+( 9. Nxf7? { 9...Txf7 10.Lxf7+ Kxf7 tauscht deine Angreifer ab. Spiel 9.e5. [%cal Rf8f7] } )
+( 9. Qb3? { 9...De7 deckt f7, und dein Angriff stockt. Spiel 9.e5. [%cal Rd8e7] } )
+9... d5 { Der Gegenschlag greift den Lc4 an. [%cal Rd5c4] }
+10. exf6 { Du nimmst den Springer und reißt den Königsflügel auf. [%cal Gf6g7] [%hint Nimm den Springer.] }
+( 10. Bb3? { 10...Se4 rettet den Springer mit Tempo. Nimm mit 10.exf6. [%cal Rf6e4] } )
+10... dxc4 { Schwarz nimmt den Läufer. [%cal Rd5c4] }
+11. Qh5 { Du drohst Dxh7 matt. [%cal Gh5h7,Gg5h7] [%hint Drohe Matt auf h7.] }
+( 11. fxg7? { 11...Dxg5 nimmt den ungedeckten Springer. Drohe zuerst mit 11.Dh5 Matt. [%cal Rd8g5] } )
+11... h6 { Schwarz verhindert das Matt. [%cal Rh6g5] }
+12. h4 { Du deckst den Sg5 und hältst alle Drohungen. [%cal Gh4g5] [%hint Decke den Springer mit dem Randbauern.] }
+( 12. fxg7? { 12...Dxg5 tauscht die Damen, und dein Angriff ist vorbei. Decke den Springer mit 12.h4. [%cal Rd8g5] } )
+*

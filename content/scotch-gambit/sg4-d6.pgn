@@ -1,0 +1,33 @@
+[Event "Scotch Gambit: 4...Sf6 5.e5 Sg4 6.0-0 d6"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. d4 { Du öffnest sofort die Mitte. [%cal Gd4e5] [%hint Stoß mit dem Damenbauern vor.] }
+3... exd4 { Schwarz nimmt den Bauern. [%cal Re5d4] }
+4. Bc4 { Das Gambit: Du entwickelst mit Blick auf f7, statt gleich d4 zurückzuholen. [%cal Gc4f7] [%hint Entwickle weiter, statt zurückzunehmen.] }
+4... Nf6 { Die beste Antwort: Schwarz greift e4 an. [%cal Rf6e4] }
+5. e5 { Du greifst den Springer an und gewinnst Raum. [%cal Ge5f6] [%hint Greif den Springer mit dem Bauern an.] }
+5... Ng4 { Schwarz greift e5 zweimal an. [%cal Rg4e5,Rc6e5] }
+6. O-O { Du rochierst und lässt den Bauern e5 als Köder stehen. [%cal Gf1e1] [%hint Bring den König in Sicherheit und den Turm Richtung e-Linie.] }
+( 6. Bxf7+? { 6...Kxf7 7.Sg5+ Kg8 8.Dxg4 h6 vertreibt deinen Springer, und Schwarz behält die Mitte. Rochiere. [%cal Re8f7] } )
+( 6. Nxd4? { 6...Scxe5 greift den Lc4 an und deckt den Sg4. Rochiere zuerst. [%cal Rc6e5] } )
+6... d6 { Die bessere Antwort: Schwarz löst den Bauern e5 auf. [%cal Rd6e5] }
+7. exd6 { Du öffnest die e-Linie für deinen Turm. [%cal Gf1e1] [%hint Schlag und öffne die Linie zum König.] }
+( 7. h3? { 7...Sgxe5 nimmt den Bauern. Öffne mit 7.exd6 die e-Linie. [%cal Rg4e5] } )
+7... Bxd6 { Der Läufer zielt auf h2. [%cal Rd6h2] }
+8. Re1+ { Schach mit dem Turm, bevor Schwarz rochiert. [%cal Ge1e8] [%hint Nutze die offene Linie mit Schach.] }
+( 8. Nxd4? { 8...Lxh2+ nimmt den Bauern mit Schach, danach fällt der Sd4. Gib zuerst Schach auf e1. [%cal Rd6h2] } )
+8... Be7 { Schwarz blockt das Schach. [%cal Rd6e7] }
+( 8... Nge5? { 9.Sxe5 Lxe5 10.f4 gewinnt den gefesselten Läufer. [%cal Gf3e5] } )
+9. h3 { Du vertreibst den Sg4. [%cal Gh3g4] [%hint Greif den Springer mit dem Randbauern an.] }
+( 9. Ng5? { 9...Sge5 deckt f7 und greift den Lc4 an. Vertreib den Springer mit 9.h3. [%cal Rg4e5] } )
+9... Nf6 { Der Springer geht zurück. [%cal Rg4f6] }
+10. Bb5 { Du greifst den Sc6 an, der d4 deckt. [%cal Gb5c6] [%hint Greif den Verteidiger von d4 an.] }
+10... O-O { Schwarz bringt den König in Sicherheit. }
+11. Bxc6 { Du nimmst den Verteidiger weg. [%cal Gb5c6] [%hint Tausche den Verteidiger ab.] }
+11... bxc6 { Schwarz nimmt zurück und hat Doppelbauern. [%cal Rb7c6] }
+12. Nxd4 { Du holst den Bauern zurück und greifst c6 an. [%cal Gd4c6] [%hint Hol den Bauern zurück.] }
+*

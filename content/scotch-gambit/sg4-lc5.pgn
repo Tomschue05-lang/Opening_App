@@ -1,0 +1,28 @@
+[Event "Scotch Gambit: 4...Sf6 5.e5 Sg4 6.0-0 Lc5"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. d4 { Du öffnest sofort die Mitte. [%cal Gd4e5] [%hint Stoß mit dem Damenbauern vor.] }
+3... exd4 { Schwarz nimmt den Bauern. [%cal Re5d4] }
+4. Bc4 { Das Gambit: Du entwickelst mit Blick auf f7, statt gleich d4 zurückzuholen. [%cal Gc4f7] [%hint Entwickle weiter, statt zurückzunehmen.] }
+4... Nf6 { Die beste Antwort: Schwarz greift e4 an. [%cal Rf6e4] }
+5. e5 { Du greifst den Springer an und gewinnst Raum. [%cal Ge5f6] [%hint Greif den Springer mit dem Bauern an.] }
+5... Ng4 { Schwarz greift e5 zweimal an. [%cal Rg4e5,Rc6e5] }
+6. O-O { Du rochierst und lässt den Bauern e5 als Köder stehen. [%cal Gf1e1] [%hint Bring den König in Sicherheit und den Turm Richtung e-Linie.] }
+( 6. Bxf7+? { 6...Kxf7 7.Sg5+ Kg8 8.Dxg4 h6 vertreibt deinen Springer, und Schwarz behält die Mitte. Rochiere. [%cal Re8f7] } )
+( 6. Nxd4? { 6...Scxe5 greift den Lc4 an und deckt den Sg4. Rochiere zuerst. [%cal Rc6e5] } )
+6... Bc5 { Schwarz deckt d4 und zielt auf f2. [%cal Rc5f2] }
+7. Bf4 { Du deckst e5 und entwickelst. [%cal Gf4e5] [%hint Decke den Bauern mit dem Läufer.] }
+( 7. h3?! { 7...Sgxe5 nimmt den Bauern. Decke ihn mit 7.Lf4. [%cal Rg4e5] } )
+7... O-O { Schwarz bringt den König in Sicherheit. }
+8. h3 { Der Sg4 hat nur noch das Randfeld. [%cal Gh3g4] [%hint Greif den Springer mit dem Randbauern an.] }
+( 8. Ng5? { 8...d5 greift deinen Läufer an und öffnet den Lc8. Vertreib den Springer mit 8.h3. [%cal Rd7d5] } )
+8... Nh6 { Der Springer weicht an den Rand aus. [%cal Rg4h6] }
+( 8... Ngxe5? { 9.Sxe5 Sxe5 10.Lxe5 gewinnt eine Figur. [%cal Gf3e5] } )
+9. Bxh6 { Du zerstörst die Bauern vor dem König. [%cal Gf4h6] [%hint Tausche auf h6.] }
+9... gxh6 { Der schwarze König steht offen. [%cal Rg7h6] }
+10. c3 { Du greifst d4 an, um die ganze Mitte zu bekommen. [%cal Gc3d4] [%hint Greif den Bauern in der Mitte an.] }
+*

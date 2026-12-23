@@ -1,0 +1,37 @@
+[Event "Scotch Gambit: 4...Lb4+ 5.c3 mit 9...Se8?: Mattangriff"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. d4 { Du öffnest sofort die Mitte. [%cal Gd4e5] [%hint Stoß mit dem Damenbauern vor.] }
+3... exd4 { Schwarz nimmt den Bauern. [%cal Re5d4] }
+4. Bc4 { Das Gambit: Du entwickelst mit Blick auf f7, statt gleich d4 zurückzuholen. [%cal Gc4f7] [%hint Entwickle weiter, statt zurückzunehmen.] }
+4... Bb4+ { Ein Schach, das dir hilft: Der Läufer wird gleich angegriffen. [%cal Rb4e1] }
+5. c3 { Du blockst das Schach und greifst den Läufer an. [%cal Gc3b4] [%hint Block das Schach mit einem Bauern.] }
+5... dxc3 { Schwarz nimmt weiter Bauern. [%cal Rd4c3] }
+6. O-O { Du rochierst, denn Tempo zählt mehr als der Bauer. [%hint Bring den König in Sicherheit.] }
+6... cxb2 { Schwarz nimmt den dritten Bauern. [%cal Rc3b2] }
+7. Bxb2 { Zwei Läufer zielen auf den schwarzen König. [%cal Gb2g7,Gc4f7] [%hint Nimm mit dem Läufer zurück.] }
+7... Nf6 { Schwarz schließt die lange Diagonale. [%cal Rf6e4] }
+8. Ng5 { Du greifst f7 zweimal an. [%cal Gg5f7,Gc4f7] [%hint Greif f7 ein zweites Mal an.] }
+8... O-O { Schwarz deckt f7 mit dem Turm. [%cal Rf8f7] }
+( 8... d5? { 9.exd5 öffnet die e-Linie, und der schwarze König steht noch in der Mitte. [%cal Ge4d5] } )
+9. e5 { Du greifst den Verteidiger auf f6 an. [%cal Ge5f6] [%hint Vertreib den Springer.] }
+( 9. Nxf7? { 9...Txf7 10.Lxf7+ Kxf7 tauscht deine Angreifer ab. Spiel 9.e5. [%cal Rf8f7] } )
+( 9. Qb3? { 9...De7 deckt f7, und dein Angriff stockt. Spiel 9.e5. [%cal Rd8e7] } )
+9... Ne8 { Der natürliche Rückzug verliert: Die Diagonale zum Königsflügel ist frei. [%cal Rf6e8] }
+10. Qh5 { Du drohst Dxh7 matt und greifst f7 zum dritten Mal an. [%cal Gh5h7,Gh5f7] [%hint Bring die Dame in den Angriff.] }
+( 10. Nxf7? { 10...Txf7 11.Lxf7+ Kxf7 tauscht deine Angreifer ab. Bring zuerst mit 10.Dh5 die Dame. [%cal Rf8f7] } )
+10... h6 { Schwarz greift den Springer an. [%cal Rh6g5] }
+11. Nxf7 { Der Springer greift die Dame an und droht Sxh6 mit Doppelschach. [%cal Gf7d8,Gf7h6] [%hint Schlag auf f7 mit dem Springer.] }
+( 11. Bxf7+?! { 11...Kh8 gibt Schwarz mehr Zeit. Schlag mit dem Springer: 11.Sxf7. [%cal Rg8h8] } )
+11... Rxf7 { Schwarz opfert den Turm. [%cal Rf8f7] }
+( 11... Qe7? { 12.Sxh6+ Kh7 13.Sg4 matt: Die Dame gibt Schach, und der König hat kein Feld. [%cal Gf7h6] } )
+12. Qxf7+ { Die Dame dringt mit Schach ein. [%cal Gf7g8] [%hint Nimm den Turm mit der Dame.] }
+12... Kh7 { Der König hat fast keine Felder. [%cal Rg8h7] }
+13. Qg8+ { Du treibst den König nach vorn. [%cal Gg8h7] [%hint Gib Schach von hinten.] }
+13... Kg6 { Der einzige Zug: Der König muss heraus. [%cal Rh7g6] }
+14. Bd3+ { Der König verlässt seine letzte Deckung, Matt folgt in wenigen Zügen. [%cal Gd3g6] [%hint Gib mit dem Läufer Schach.] }
+*

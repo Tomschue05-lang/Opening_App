@@ -1,0 +1,25 @@
+[Event "Scotch Gambit: 4...Lb4+ 5.c3 mit 7...d6?: Turm gewonnen"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. d4 { Du öffnest sofort die Mitte. [%cal Gd4e5] [%hint Stoß mit dem Damenbauern vor.] }
+3... exd4 { Schwarz nimmt den Bauern. [%cal Re5d4] }
+4. Bc4 { Das Gambit: Du entwickelst mit Blick auf f7, statt gleich d4 zurückzuholen. [%cal Gc4f7] [%hint Entwickle weiter, statt zurückzunehmen.] }
+4... Bb4+ { Ein Schach, das dir hilft: Der Läufer wird gleich angegriffen. [%cal Rb4e1] }
+5. c3 { Du blockst das Schach und greifst den Läufer an. [%cal Gc3b4] [%hint Block das Schach mit einem Bauern.] }
+5... dxc3 { Schwarz nimmt weiter Bauern. [%cal Rd4c3] }
+6. O-O { Du rochierst, denn Tempo zählt mehr als der Bauer. [%hint Bring den König in Sicherheit.] }
+6... cxb2 { Schwarz nimmt den dritten Bauern. [%cal Rc3b2] }
+7. Bxb2 { Zwei Läufer zielen auf den schwarzen König. [%cal Gb2g7,Gc4f7] [%hint Nimm mit dem Läufer zurück.] }
+7... d6 { Schwarz vergisst die lange Diagonale. [%cal Rc8g4] }
+8. Bxg7 { Der Turm auf h8 kann nicht weg. [%cal Gg7h8] [%hint Nutze die lange Diagonale.] }
+( 8. Qb3?! { Gut, aber 8.Lxg7 gewinnt sofort einen Turm. [%cal Gb2g7] } )
+8... Bg4 { Schwarz sucht Gegenspiel. [%cal Rg4f3] }
+9. Qb3 { Du greifst f7 und den Lb4 an, der Turm läuft nicht weg. [%cal Gb3f7,Gb3b4] [%hint Greif zwei Punkte zugleich an.] }
+9... Qe7 { Schwarz deckt f7 und b4. [%cal Re7f7,Re7b4] }
+( 9... Bxf3? { 10.Lxf7+ Ke7 11.De6 matt. [%cal Gc4f7] } )
+10. Bxh8 { Du hast einen Turm gewonnen. [%cal Gg7h8] [%hint Hol dir den Turm.] }
+*

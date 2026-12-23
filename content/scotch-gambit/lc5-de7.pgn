@@ -1,0 +1,29 @@
+[Event "Scotch Gambit: 4...Lc5 5.c3 Sf6 6.e5 De7?"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. d4 { Du öffnest sofort die Mitte. [%cal Gd4e5] [%hint Stoß mit dem Damenbauern vor.] }
+3... exd4 { Schwarz nimmt den Bauern. [%cal Re5d4] }
+4. Bc4 { Das Gambit: Du entwickelst mit Blick auf f7, statt gleich d4 zurückzuholen. [%cal Gc4f7] [%hint Entwickle weiter, statt zurückzunehmen.] }
+4... Bc5 { Schwarz verteidigt den Bauern d4. [%cal Rc5d4] }
+5. c3 { Du greifst d4 an und willst die ganze Mitte. [%cal Gc3d4] [%hint Greif den Bauern d4 noch einmal an.] }
+( 5. Bxf7+? { 5...Kxf7 kostet eine Figur, denn der Lc5 ist nicht mit Schach zu holen. Spiel erst 5.c3. [%cal Re8f7] } )
+5... Nf6 { Die stärkste Antwort: Schwarz greift e4 an. [%cal Rf6e4] }
+6. e5 { Du greifst den Springer an. [%cal Ge5f6] [%hint Greif den Springer mit dem Bauern an.] }
+( 6. O-O?! { 6...Sxe4 nimmt den zweiten Bauern. Greif mit 6.e5 den Springer an. [%cal Rf6e4] } )
+6... Qe7 { Schwarz fesselt den e-Bauern, verliert aber Zeit. [%cal Re7e5] }
+7. cxd4 { Du nimmst die Mitte und greifst den Lc5 an. [%cal Gd4c5] [%hint Hol den Bauern in der Mitte zurück.] }
+7... Bb4+ { Schwarz rettet den Läufer mit Schach. [%cal Rb4e1] }
+8. Nc3 { Du blockst mit Entwicklung. [%cal Gc3e4] [%hint Block das Schach mit einer Figur.] }
+( 8. Bd2?! { 8...Se4 tauscht Figuren und erleichtert Schwarz das Spiel. Block mit 8.Sc3. [%cal Rf6e4] } )
+8... Ne4 { Der Springer greift c3 an. [%cal Re4c3] }
+( 8... O-O? { 9.0-0 beendet die Fesselung, danach gewinnt exf6 eine Figur. [%cal Ge1g1] } )
+9. Qc2 { Du greifst den Se4 an und deckst c3. [%cal Gc2e4,Gc2c3] [%hint Greif den Springer mit der Dame an.] }
+9... Nxc3 { Schwarz tauscht. [%cal Re4c3] }
+10. bxc3 { Du nimmst zurück und greifst den Lb4 an. [%cal Gc3b4] [%hint Nimm mit dem Bauern zurück.] }
+10... Ba3 { Der Läufer sucht den Tausch. [%cal Ra3c1] }
+11. O-O { Du hast die ganze Mitte und mehr Figuren im Spiel. [%cal Gf1e1] [%hint Bring den König in Sicherheit.] }
+*

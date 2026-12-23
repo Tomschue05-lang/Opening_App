@@ -1,0 +1,27 @@
+[Event "Scotch Gambit: 4...Lc5 5.c3 Sf6 6.e5 Sg4?"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. d4 { Du öffnest sofort die Mitte. [%cal Gd4e5] [%hint Stoß mit dem Damenbauern vor.] }
+3... exd4 { Schwarz nimmt den Bauern. [%cal Re5d4] }
+4. Bc4 { Das Gambit: Du entwickelst mit Blick auf f7, statt gleich d4 zurückzuholen. [%cal Gc4f7] [%hint Entwickle weiter, statt zurückzunehmen.] }
+4... Bc5 { Schwarz verteidigt den Bauern d4. [%cal Rc5d4] }
+5. c3 { Du greifst d4 an und willst die ganze Mitte. [%cal Gc3d4] [%hint Greif den Bauern d4 noch einmal an.] }
+( 5. Bxf7+? { 5...Kxf7 kostet eine Figur, denn der Lc5 ist nicht mit Schach zu holen. Spiel erst 5.c3. [%cal Re8f7] } )
+5... Nf6 { Die stärkste Antwort: Schwarz greift e4 an. [%cal Rf6e4] }
+6. e5 { Du greifst den Springer an. [%cal Ge5f6] [%hint Greif den Springer mit dem Bauern an.] }
+( 6. O-O?! { 6...Sxe4 nimmt den zweiten Bauern. Greif mit 6.e5 den Springer an. [%cal Rf6e4] } )
+6... Ng4 { Der Springer weicht aus, und du bekommst die ganze Mitte. [%cal Rg4f2] }
+7. cxd4 { Du holst den Bauern zurück und greifst den Lc5 an. [%cal Gd4c5] [%hint Hol den Bauern in der Mitte zurück.] }
+( 7. Bxf7+? { 7...Kxf7 8.Sg5+ Ke8 9.Dxg4 d6 gibt Schwarz gutes Spiel. Nimm die Mitte mit 7.cxd4. [%cal Re8f7] } )
+7... Bb4+ { Ein natürliches Schach, aber der Sg4 steht danach schlecht. [%cal Rb4e1] }
+8. Nc3 { Du blockst mit Entwicklung. [%cal Gc3d5] [%hint Block das Schach mit einer Figur.] }
+8... d5 { Schwarz greift den Läufer an. [%cal Rd5c4] }
+9. Bb3 { Der Läufer hält d5 unter Druck. [%cal Gb3d5] [%hint Zieh den Läufer zurück, aber bleib auf der Diagonale.] }
+( 9. exd6? { 9...Lxd6 löst die Probleme von Schwarz. Halte mit 9.Lb3 den Bauern e5. [%cal Rb4d6] } )
+9... O-O { Schwarz bringt den König in Sicherheit. }
+10. O-O { Jetzt droht h3, und der Springer muss an den Rand. [%cal Gh2h3] [%hint Bring den König in Sicherheit.] }
+*

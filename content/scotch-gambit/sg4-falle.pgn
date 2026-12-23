@@ -1,0 +1,31 @@
+[Event "Scotch Gambit: 4...Sf6 5.e5 Sg4 6.0-0 Sgxe5?: Figur gewonnen"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. d4 { Du öffnest sofort die Mitte. [%cal Gd4e5] [%hint Stoß mit dem Damenbauern vor.] }
+3... exd4 { Schwarz nimmt den Bauern. [%cal Re5d4] }
+4. Bc4 { Das Gambit: Du entwickelst mit Blick auf f7, statt gleich d4 zurückzuholen. [%cal Gc4f7] [%hint Entwickle weiter, statt zurückzunehmen.] }
+4... Nf6 { Die beste Antwort: Schwarz greift e4 an. [%cal Rf6e4] }
+5. e5 { Du greifst den Springer an und gewinnst Raum. [%cal Ge5f6] [%hint Greif den Springer mit dem Bauern an.] }
+5... Ng4 { Schwarz greift e5 zweimal an. [%cal Rg4e5,Rc6e5] }
+6. O-O { Du rochierst und lässt den Bauern e5 als Köder stehen. [%cal Gf1e1] [%hint Bring den König in Sicherheit und den Turm Richtung e-Linie.] }
+( 6. Bxf7+? { 6...Kxf7 7.Sg5+ Kg8 8.Dxg4 h6 vertreibt deinen Springer, und Schwarz behält die Mitte. Rochiere. [%cal Re8f7] } )
+( 6. Nxd4? { 6...Scxe5 greift den Lc4 an und deckt den Sg4. Rochiere zuerst. [%cal Rc6e5] } )
+6... Ngxe5 { Jeder zweite Gegner nimmt hier und verliert eine Figur. [%cal Rg4e5] }
+7. Nxe5 { Du öffnest die e-Linie gegen den König. [%cal Gf3e5] [%hint Tausche die Springer.] }
+7... Nxe5 { Schwarz nimmt zurück. [%cal Rc6e5] }
+8. Re1 { Der Turm fesselt den Se5 an den König. [%cal Ge1e5,Ge1e8] [%hint Fessle den Springer.] }
+( 8. Qxd4? { 8...d6 deckt den Springer bequem. Fessle ihn mit 8.Te1. [%cal Rd7d6] } )
+8... d6 { Schwarz deckt den Springer mit dem Bauern. [%cal Rd6e5] }
+9. f4 { Ein Bauer greift den gefesselten Springer an, er geht verloren. [%cal Gf4e5] [%hint Greif die gefesselte Figur mit einem Bauern an.] }
+( 9. Qxd4? { 9...Le7 hebt die Fesselung auf. Greif zuerst mit 9.f4 an. [%cal Rf8e7] } )
+9... d5 { Schwarz greift zum Gegenangriff auf den Läufer. [%cal Rd5c4] }
+( 9... Bg4? { 10.Dxg4 gewinnt eine zweite Figur: Der Se5 ist gefesselt und kann nicht zurückschlagen. [%cal Gd1g4] } )
+10. Rxe5+ { Du nimmst den Springer mit Schach. [%cal Ge5e8] [%hint Nimm die Figur mit Schach.] }
+( 10. Bb3?! { 10...Le6 gibt Schwarz einen Zug zum Aufatmen. Nimm mit 10.Txe5+. [%cal Rc8e6] } )
+10... Be7 { Schwarz blockt das Schach. [%cal Re7e5] }
+11. Rxd5 { Der Bauer fällt auch, und der Lc4 deckt den Turm. [%cal Gd5d8,Gc4d5] [%hint Nimm den Bauern, der Läufer deckt dich.] }
+*

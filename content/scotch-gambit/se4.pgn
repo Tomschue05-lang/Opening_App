@@ -1,0 +1,28 @@
+[Event "Scotch Gambit: 4...Sf6 5.e5 Se4 6.De2"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. d4 { Du öffnest sofort die Mitte. [%cal Gd4e5] [%hint Stoß mit dem Damenbauern vor.] }
+3... exd4 { Schwarz nimmt den Bauern. [%cal Re5d4] }
+4. Bc4 { Das Gambit: Du entwickelst mit Blick auf f7, statt gleich d4 zurückzuholen. [%cal Gc4f7] [%hint Entwickle weiter, statt zurückzunehmen.] }
+4... Nf6 { Die beste Antwort: Schwarz greift e4 an. [%cal Rf6e4] }
+5. e5 { Du greifst den Springer an und gewinnst Raum. [%cal Ge5f6] [%hint Greif den Springer mit dem Bauern an.] }
+5... Ne4 { Der Springer bleibt in der Mitte, steht dort aber wacklig. [%cal Rf6e4] }
+6. Qe2 { Du greifst den ungedeckten Springer an. [%cal Ge2e4] [%hint Greif den Springer mit der Dame an.] }
+( 6. Nxd4? { 6...Sxe5 nimmt den Bauern und greift den Lc4 an. Spiel 6.De2. [%cal Rc6e5] } )
+6... Nc5 { Der Springer weicht aus. [%cal Re4c5] }
+( 6... d5? { 7.exd6 schlägt im Vorbeigehen: Der Se4 bleibt angegriffen und d5 ist weg. [%cal Ge5d6,Ge2e4] } )
+7. O-O { Dein König ist sicher, der Turm kommt nach d1. [%cal Gf1d1] [%hint Bring den König in Sicherheit.] }
+7... Be7 { Schwarz schützt die e-Linie. [%cal Re8g8] }
+( 7... Qe7? { 8.Lg5 greift die Dame an, danach steht Schwarz völlig eingeengt. [%cal Gc1g5] } )
+8. Rd1 { Der Turm greift d4 an. [%cal Gd1d4] [%hint Stell den Turm auf die d-Linie.] }
+8... d5 { Schwarz will Platz schaffen. [%cal Rd5c4] }
+9. exd6 { Du schlägst im Vorbeigehen und öffnest Linien. [%cal Ge5d6] [%hint Schlag den Bauern im Vorbeigehen.] }
+( 9. Bb3? { 9...Lg4 fesselt den Sf3, und Schwarz steht bequem. Schlag mit 9.exd6. [%cal Rc8g4] } )
+( 9. Bb5?! { 9...Lg4 fesselt den Sf3, und d4 hält. Schlag mit 9.exd6. [%cal Rc8g4] } )
+9... Qxd6 { Die Dame steht jetzt deinem Turm gegenüber. [%cal Rd8d6] }
+10. Nc3 { Der Bauer d4 ist gefesselt und darf nicht schlagen. [%cal Gc3b5,Gd1d6] [%hint Entwickle den Springer auf ein scheinbar bedrohtes Feld.] }
+*

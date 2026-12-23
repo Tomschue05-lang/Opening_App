@@ -1,0 +1,26 @@
+[Event "Scotch Gambit: 4...d6: ruhiger Raumvorteil"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. d4 { Du öffnest sofort die Mitte. [%cal Gd4e5] [%hint Stoß mit dem Damenbauern vor.] }
+3... exd4 { Schwarz nimmt den Bauern. [%cal Re5d4] }
+4. Bc4 { Das Gambit: Du entwickelst mit Blick auf f7, statt gleich d4 zurückzuholen. [%cal Gc4f7] [%hint Entwickle weiter, statt zurückzunehmen.] }
+4... d6 { Schwarz spielt fest und passiv. [%cal Rc8g4] }
+5. Nxd4 { Du holst den Bauern zurück und hast mehr Raum. [%cal Gd4c6] [%hint Hol den Bauern zurück.] }
+5... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+6. Nc3 { Du deckst e4. [%cal Gc3e4] [%hint Decke den Königsbauern.] }
+6... Be7 { Schwarz bereitet die Rochade vor. [%cal Re8g8] }
+7. O-O { Dein König ist sicher. [%hint Bring den König in Sicherheit.] }
+7... O-O { Schwarz bringt den König in Sicherheit. }
+8. Bf4 { Der Läufer hält Druck auf d6. [%cal Gf4d6] [%hint Entwickle den Damenläufer.] }
+8... Nxd4 { Schwarz tauscht, um Platz zu bekommen. [%cal Rc6d4] }
+9. Qxd4 { Die Dame steht stark in der Mitte. [%cal Gd4d6] [%hint Nimm mit der Dame zurück.] }
+9... Be6 { Schwarz bietet den Läufertausch an. [%cal Re6c4] }
+10. Bxe6 { Der Tausch schwächt e6. [%cal Gc4e6] [%hint Nimm den Läufertausch an.] }
+( 10. Nd5?! { 10...Sxd5 11.exd5 schließt die Mitte und nimmt dir den Vorteil. Tausche auf e6. [%cal Rf6d5] } )
+10... fxe6 { Schwarz hat einen schwachen Bauern auf e6. [%cal Rf7e6] }
+11. Rad1 { Der Turm stützt den Vorstoß e5. [%cal Gd1d6] [%hint Stell den Turm hinter die Dame.] }
+*
