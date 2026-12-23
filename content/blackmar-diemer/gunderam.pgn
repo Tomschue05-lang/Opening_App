@@ -1,14 +1,4 @@
 [Event "Blackmar-Diemer: Gunderam-Verteidigung 5...Lf5"]
 [Result "*"]
 
-1. d4 { [%hint Besetze das Zentrum mit dem d-Bauern.] } 1... d5
-2. e4 { Das Gambit. [%cal Ge2e4] [%hint Greif das Zentrum mit dem e-Bauern an.] } 2... dxe4
-3. Nc3 { [%cal Gc3e4] [%hint Entwickle den Damenspringer mit Druck.] } 3... Nf6
-4. f3 { Das Gambit: Du willst e4 zurückgewinnen. [%cal Gf2f3] [%hint Greif den e-Bauern im Zentrum an.] } 4... exf3
-5. Nxf3 { [%hint Hol den Bauern zurück.] } 5... Bf5
-6. Ne5 { Der Springer springt ins Zentrum und deckt g4. [%cal Gf3e5] [%hint Der Springer setzt einen Bauern unter Druck.] } 6... e6
-7. g4 { Jagt den Läufer. [%cal Gg4f5] [%hint Vertreib den Läufer mit dem Bauern.] } 7... Bg6
-8. h4 { Droht h5 und gewinnt den Läufer. [%cal Gh4h5] [%hint Der Randbauer stützt den Plan am Flügel.] } 8... h6
-9. h5 { [%hint Vertreib den Läufer mit dem Bauern.] } 9... Bh7
-10. Bd3 { Tauscht den Läufer. [%cal Gd3h7] [%hint Entwickle den Läufer mit Druck auf den Läufer.] } 10... Bxd3
-11. Qxd3 { [%hint Schlag zurück.] } *
+1. d4 { Du besetzt das Zentrum. [%hint Besetze das Zentrum mit dem d-Bauern.] } 1... d5 { Schwarz besetzt ebenfalls die Mitte. Droht: ...c5. } 2. e4 { Das Gambit. [%cal Ge2e4] [%hint Greif das Zentrum mit dem e-Bauern an.] } 2... dxe4 { Das Gambit: Du opferst den e-Bauern für schnelle Entwicklung. Schwarz nimmt. } 3. Nc3 { Du entwickelst und greifst e4 an. [%cal Gc3e4] [%hint Entwickle den Damenspringer mit Druck.] } 3... Nf6 { Schwarz deckt e4. Droht: ...c6 und ...Lf5. } 4. f3 { Das Gambit: Du willst e4 zurückgewinnen. [%cal Gf2f3] [%hint Greif den e-Bauern im Zentrum an.] } 4... exf3 { Schwarz nimmt den zweiten Bauern. Droht: ...fxg2. } 5. Nxf3 { Du entwickelst mit dem Springer und holst f3 zurück. [%hint Hol den Bauern zurück.] } 5... Bf5 { Schwarz entwickelt den Läufer vor ...e6. Droht: ...c6. } 6. Ne5 { Der Springer springt ins Zentrum und deckt g4. [%cal Gf3e5] [%hint Der Springer setzt einen Bauern unter Druck.] } 6... e6 { Schwarz schließt mit ...e6. Droht: ...Sbd7. } 7. g4 { Jagt den Läufer. [%cal Gg4f5] [%hint Vertreib den Läufer mit dem Bauern.] } 7... Bg6 { Schwarz weicht mit dem Läufer zurück. Droht: ...Sc6. } 8. h4 { Droht h5 und gewinnt den Läufer. [%cal Gh4h5] [%hint Der Randbauer stützt den Plan am Flügel.] } 8... h6 { Schwarz bremst g5. Droht: ...Sc6. } 9. h5 { Du jagst den Läufer g6. [%hint Vertreib den Läufer mit dem Bauern.] } 9... Bh7 { Schwarz weicht aus. Droht: ...Sbd7. } 10. Bd3 { Tauscht den Läufer. [%cal Gd3h7] [%hint Entwickle den Läufer mit Druck auf den Läufer.] } 10... Bxd3 { Du tauschst den Verteidiger-Läufer. } 11. Qxd3 { Du nimmst mit der Dame zurück. Droht: Db5+. [%hint Schlag zurück.] } *

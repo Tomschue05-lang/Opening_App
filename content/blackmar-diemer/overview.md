@@ -35,3 +35,12 @@ text: Nach 5.Sxf3: schnelle Entwicklung gegen den König.
 ## Risiken
 - Ohne Initiative stehst du ein Bauer schlechter.
 - Gegen 4...e6 und 4...Lf5 gibt es ruhigere Antworten, die du kennen musst.
+
+## Fallen und Strafen
+- **Frühes ...Lg4**: nach h3 Lh5 g4 Lg6 jagst du den Läufer und gewinnst Raum.
+- **Sorgloses ...g6**: Bg5/Bf4 mit Dd2 und 0-0-0 oder 0-0, dann f-Linie gegen f7.
+- **Schwarz gibt den Bauern zurück**: nimm die Entwicklung, nicht den Bauern hinterher.
+
+## Vorteile und Nachteile
+- **Pro**: offene Linien, klarer Angriffsplan, wenig Theorie für den Gegner.
+- **Contra**: ein Bauer weniger; gute Verteidiger kommen auf gleich oder besser. Auf 500–1800 Elo selten.

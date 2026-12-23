@@ -1,19 +1,4 @@
 [Event "Blackmar-Diemer Gambit: 3...Lf5: 4.g4 und Damentausch"]
 [Result "*"]
 
-1. d4 { [%hint Besetze das Zentrum mit dem d-Bauern.] }
-1... d5
-2. e4 { Das Gambit: Du opferst einen Bauern für Entwicklung. [%cal Ge2e4] [%hint Greif das Zentrum mit dem e-Bauern an.] }
-2... dxe4
-3. Nc3 { Der Springer greift e4 an. [%cal Gc3e4] [%hint Entwickle den Damenspringer mit Druck.] }
-3... Bf5 { Schwarz deckt e4 mit dem Läufer statt mit dem Springer. [%cal Rf5e4] }
-4. g4 { Du jagst den Läufer sofort und gewinnst Raum. [%cal Gg4f5] [%hint Greif den Läufer mit einem Bauern an.] }
-4... Bg6
-5. Nge2 { Der Springer deckt d4 und will nach f4. [%cal Ge2f4] [%hint Bring den Königsspringer in Stellung.] }
-5... Qd7
-6. Nf4 { Du greifst den Lg6 erneut an. [%cal Gf4g6] [%hint Stell den Springer gegen den Läufer.] }
-6... e5
-7. dxe5 { Du öffnest die d-Linie gegen die schwarze Dame. [%cal Gd1d7] [%hint Löse die Spannung im Zentrum.] }
-7... Qxd1+
-8. Nxd1 { Nimm zurück, die Damen sind vom Brett. [%hint Hol dir die Dame mit dem Springer.] }
-*
+1. d4 { Du besetzt das Zentrum. [%hint Besetze das Zentrum mit dem d-Bauern.] } 1... d5 { Schwarz besetzt ebenfalls die Mitte. Droht: ...c5. } 2. e4 { Das Gambit: Du opferst einen Bauern für Entwicklung. [%cal Ge2e4] [%hint Greif das Zentrum mit dem e-Bauern an.] } 2... dxe4 { Das Gambit: Du opferst den e-Bauern für schnelle Entwicklung. Schwarz nimmt. } 3. Nc3 { Der Springer greift e4 an. [%cal Gc3e4] [%hint Entwickle den Damenspringer mit Druck.] } 3... Bf5 { Schwarz deckt e4 mit dem Läufer statt mit dem Springer. [%cal Rf5e4] } 4. g4 { Du jagst den Läufer sofort und gewinnst Raum. [%cal Gg4f5] [%hint Greif den Läufer mit einem Bauern an.] } 4... Bg6 { Schwarz zieht den Läufer zurück. Droht: ...e6. } 5. Nge2 { Der Springer deckt d4 und will nach f4. [%cal Ge2f4] [%hint Bring den Königsspringer in Stellung.] } 5... Qd7 { Schwarz' Dame will g4 schlagen. Droht: ...Dxg4. } 6. Nf4 { Du greifst den Lg6 erneut an. [%cal Gf4g6] [%hint Stell den Springer gegen den Läufer.] } 6... e5 { Schwarz greift deinen Sf4 an. Droht: ...exf4. } 7. dxe5 { Du öffnest die d-Linie gegen die schwarze Dame. [%cal Gd1d7] [%hint Löse die Spannung im Zentrum.] } 7... Qxd1+ { Schwarz gibt Schach und tauscht die Damen. } 8. Nxd1 { Nimm zurück, die Damen sind vom Brett. [%hint Hol dir die Dame mit dem Springer.] } *
