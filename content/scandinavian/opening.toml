@@ -37,7 +37,7 @@ intro = "Die Dame geht nach a5, du entwickelst mit ...c6, ...Lf5 und ...e6."
 why = "Die Fesselung ...Lb4 tauscht Weißes Läufer und nimmt Druck vom Zentrum."
 my_ideas = ["...Sd5 tauscht den Lc3 [%cal Gd5c3]", "...Dc7 greift e5 an [%cal Gc7e5]", "...Lf5 zielt auf c2 [%cal Gf5c2]"]
 opponent_ideas = ["Lc4 greift d5 an [%cal Rc4d5]"]
-continuation = "13...Sd5 14.Ld2: ausgeglichen, du hast ein solides Zentrum."
+continuation = "14.Ld2: ausgeglichen, du hast ein solides Zentrum."
 
 [[variations]]
 id = "da5-lg4"
@@ -73,7 +73,7 @@ intro = "Mit ...c6 stützt du d5 und tauschst Weißes Zentrumsspringer ab."
 why = "Weiß jagt die Dame, du gewinnst die Tempi mit Sb6 zurück."
 my_ideas = ["...Sd5 greift Lf4 an [%cal Gf6d5]", "...Ld6 tauscht den Lf4 [%cal Gf8d6]", "...c5 als Hebel [%cal Gc6c5]"]
 opponent_ideas = ["Lf4 zielt auf b8 [%cal Rf4b8]"]
-continuation = "11...e6 12.Lc4: Weiß hat leichten Entwicklungsvorsprung."
+continuation = "12.Lc4: Weiß hat leichten Entwicklungsvorsprung."
 
 [[variations]]
 id = "dd8"
@@ -85,7 +85,7 @@ intro = "Die Dame geht zurück, du entwickelst ruhig und tauschst Läufer gegen 
 why = "Die Dame steht sicher, Weiß verliert keine Tempi mehr."
 my_ideas = ["...Ld6 zielt auf h2 [%cal Gd6h2]", "...e5 als Hebel [%cal Ge6e5]", "...Dc7 [%cal Gd8c7]"]
 opponent_ideas = ["Ld3 zielt auf h7 [%cal Rd3h7]"]
-continuation = "11...0-0 12.Se4: Weiß hat leichten Vorteil."
+continuation = "12.Se4: Weiß hat leichten Vorteil."
 
 [[variations]]
 id = "sf6-g6"
@@ -97,7 +97,7 @@ intro = "Du holst den Bauern mit dem Springer und fianchettierst den Läufer."
 why = "Ohne Dame im Spiel kommst du zu schneller Entwicklung."
 my_ideas = ["...fxg4 öffnet die f-Linie [%cal Gf5g4]", "...Sxc4 gewinnt den Bauern [%cal Gb6c4]", "...e4 vertreibt Sf3 [%cal Ge5e4]"]
 opponent_ideas = ["g4 greift f5 an [%cal Rg4f5]"]
-continuation = "11...f5 12.0-0-0: scharfe Stellung, Weiß hat Raum."
+continuation = "12.0-0-0: scharfe Stellung, Weiß steht besser."
 
 [[variations]]
 id = "sf6-lg4"
