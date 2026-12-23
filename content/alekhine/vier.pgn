@@ -1,13 +1,23 @@
-[Event "Alekhine's Defense: 5.f4: Vierbauernangriff"]
+[Event "Alekhine: vier"]
 [Result "*"]
 
-1. e4 1... Nf6 { Der Springer provoziert e5. [%cal Gf6e4] [%hint Entwickle den Königsspringer zum Zentrum.] }
-2. e5 2... Nd5 { Der Springer zieht sich nach d5 zurück, Weiß hat ein überdehntes Zentrum. [%cal Gd5e5] [%hint Weich mit dem Springer aus.] }
-3. d4 3... d6 { ...d6 greift e5 an. [%cal Gd6e5] [%hint Greif mit dem d-Bauern das Zentrum an.] }
-4. c4 4... Nb6 { Der Springer greift c4 an. [%cal Gb6c4] [%hint Weich mit dem Springer aus.] }
-5. f4 5... dxe5 { ...dxe5 öffnet das Zentrum. [%cal Gd6e5] [%hint Tausche Bauern und öffne die d-Linie.] }
-6. fxe5 6... Nc6 { Der Springer drückt auf d4 und e5. [%cal Gb8c6] [%hint Entwickle den Damenspringer aktiv.] }
-7. Be3 7... Bf5 { Der Läufer entwickelt sich mit Tempo. [%cal Gc8f5] [%hint Entwickle den Läufer mit Angriff.] }
-8. Nc3 8... e6 { ...e6 stützt d5 und ...Lb4. [%cal Ge7e6] [%hint Öffne den Läufer und stütze das Zentrum.] }
-9. Nf3 9... Be7 { Der Läufer macht die Rochade frei. [%cal Gf8e7] [%hint Der Läufer sucht seine Diagonale.] }
-10. Be2 10... O-O { Rochiere kurz, dann ...f6. [%hint Sichere den König und aktiviere den Turm.] } *
+1. e4 { Weiß besetzt die Mitte. Droht: d4 mit zwei Bauern im Zentrum. [%cal Re4d5] }
+1... Nf6 { Du greifst e4 an und lockst den Bauern nach vorn. [%cal Gf6e4] [%hint Greif e4 mit dem Springer an.] }
+2. e5 { Weiß verjagt den Springer. Droht: exf6. [%cal Re5f6] }
+2... Nd5 { Der Springer steht zentral. Später greifst du e5 an. [%cal Gd5f4] [%hint Zieh den Springer in die Mitte.] }
+3. d4 { Weiß stützt e5 und baut ein Zentrum. [%cal Rd4e5] }
+3... d6 { Der wichtigste Hebel: Du greifst e5 an. [%cal Gd6e5] [%hint Greif den Bauern e5 sofort an.] }
+4. c4 { Weiß vertreibt deinen Springer. Droht: cxd5. [%cal Rc4d5] }
+4... Nb6 { Der Springer weicht aus und greift c4 an. [%cal Gb6c4] [%hint Zieh den Springer zurück, mit Blick auf c4.] }
+5. f4 { Vier Bauern in der Mitte. Droht: exd6 oder d5 mit viel Raum. [%cal Rd4d5] }
+5... dxe5 { Du machst das Zentrum auf, bevor es rollt. [%cal Gd6e5] [%hint Tausch im Zentrum.] }
+6. fxe5 { Weiß nimmt zurück. Der Bauer d4 ist jetzt dein Angriffsziel. }
+6... Nc6 { Du greifst d4 an. [%cal Gc6d4] [%hint Entwickle den Damenspringer gegen d4.] }
+7. Be3 { Weiß deckt d4. [%cal Re3d4] }
+7... Bf5 { Der Läufer geht hinaus, bevor du ...e6 spielst. [%cal Gf5c2] [%hint Erst den Läufer raus, dann ...e6.] }
+8. Nc3 { Weiß entwickelt. Droht: d5. [%cal Rd4d5] }
+8... e6 { Du kontrollierst d5. [%cal Ge6d5] [%hint Sichere das Feld d5.] }
+9. Nf3 { Weiß entwickelt und deckt d4. }
+9... Be7 { Platz für die Rochade. [%cal Ge7g5] [%hint Mach dich rochadebereit.] }
+10. Be2 { Weiß rochiert als Nächstes. }
+10... O-O { Als Nächstes kommt ...f6 gegen e5. [%cal Gf7f6] [%hint Bring den König in Sicherheit.] } *

@@ -1,13 +1,23 @@
-[Event "Alekhine's Defense: 4.Sf3 Lg4"]
+[Event "Alekhine: mod-bg4"]
 [Result "*"]
 
-1. e4 1... Nf6 { Der Springer provoziert e5. [%cal Gf6e4] [%hint Entwickle den Königsspringer zum Zentrum.] }
-2. e5 2... Nd5 { Der Springer zieht sich nach d5 zurück, Weiß hat ein überdehntes Zentrum. [%cal Gd5e5] [%hint Weich mit dem Springer aus.] }
-3. d4 3... d6 { ...d6 greift e5 an. [%cal Gd6e5] [%hint Greif mit dem d-Bauern das Zentrum an.] }
-4. Nf3 4... Bg4 { Der Läufer fesselt den Sf3. [%cal Gc8g4] [%hint Entwickle den Läufer mit Angriff.] }
-5. Be2 5... e6 { ...e6 stützt d5 und d6. [%cal Ge7e6] [%hint Öffne den Läufer und stütze das Zentrum.] }
-6. O-O 6... Be7 { Der Läufer macht die Rochade frei. [%cal Gf8e7] [%hint Der Läufer sucht seine Diagonale.] }
-7. h3 7... Bh5 { Der Läufer bleibt in der Fesselung. [%cal Gg4h5] [%hint Entwickle den Läufer mit Angriff.] }
-8. c4 8... Nb6 { Der Springer weicht c4 aus. [%cal Gd5b6] [%hint Weich mit dem Springer aus.] }
-9. Nc3 9... O-O { Rochiere kurz. [%hint Sichere den König und aktiviere den Turm.] }
-10. Be3 10... d5 { ...d5 befreit die Stellung. [%cal Gd6d5] [%hint Greif das Zentrum mit einem Bauern an.] } *
+1. e4 { Weiß besetzt die Mitte. Droht: d4 mit zwei Bauern im Zentrum. [%cal Re4d5] }
+1... Nf6 { Du greifst e4 an und lockst den Bauern nach vorn. [%cal Gf6e4] [%hint Greif e4 mit dem Springer an.] }
+2. e5 { Weiß verjagt den Springer. Droht: exf6. [%cal Re5f6] }
+2... Nd5 { Der Springer steht zentral. Später greifst du e5 an. [%cal Gd5f4] [%hint Zieh den Springer in die Mitte.] }
+3. d4 { Weiß stützt e5 und baut ein Zentrum. [%cal Rd4e5] }
+3... d6 { Der wichtigste Hebel: Du greifst e5 an. [%cal Gd6e5] [%hint Greif den Bauern e5 sofort an.] }
+4. Nf3 { Die ruhige Hauptvariante. Weiß deckt e5 und entwickelt. [%cal Rf3e5] }
+4... Bg4 { Du fesselst den Sf3, der e5 deckt. [%cal Gg4f3] [%hint Fessle den Verteidiger von e5.] }
+5. Be2 { Weiß löst die Fesselung. }
+5... e6 { Stützt d5 und macht den Läufer f8 frei. [%cal Gf8e7] [%hint Öffne den Weg für den Königsläufer.] }
+6. O-O { Weiß rochiert. }
+6... Be7 { Gleich rochieren. [%cal Ge8g8] [%hint Entwickle den Königsläufer.] }
+7. h3 { Weiß befragt den Läufer. [%cal Rh3g4] }
+7... Bh5 { Die Fesselung bleibt. [%cal Gh5f3] [%hint Zieh den Läufer zurück, ohne die Fesselung aufzugeben.] }
+8. c4 { Droht: cxd5. [%cal Rc4d5] }
+8... Nb6 { Der Springer weicht aus und greift c4 an. [%cal Gb6c4] [%hint Zieh den Springer zurück, mit Blick auf c4.] }
+9. Nc3 { Weiß entwickelt. }
+9... O-O { König weg. [%cal Gb8c6] [%hint Rochiere.] }
+10. Be3 { Weiß deckt d4 und c5. }
+10... d5 { Du blockierst das Zentrum. Danach ...Sc6 oder ...Sc4. [%cal Gb6c4] [%hint Stopp die weißen Bauern.] } *

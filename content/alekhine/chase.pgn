@@ -1,10 +1,17 @@
-[Event "Alekhine's Defense: 3.c4 Sb6 4.c5 Sd5"]
+[Event "Alekhine: chase"]
 [Result "*"]
 
-1. e4 1... Nf6 { Der Springer provoziert e5. [%cal Gf6e4] [%hint Entwickle den Königsspringer zum Zentrum.] }
-2. e5 2... Nd5 { Der Springer zieht sich nach d5 zurück, Weiß hat ein überdehntes Zentrum. [%cal Gd5e5] [%hint Weich mit dem Springer aus.] }
-3. c4 3... Nb6 { Der Springer geht zurück. [%cal Gd5b6] [%hint Weich mit dem Springer aus.] }
-4. c5 4... Nd5 { Der Springer geht auf das gedeckte Feld. [%cal Gb6d5] [%hint Weich mit dem Springer aus.] }
-5. Bc4 5... e6 { ...e6 deckt den Springer und d5. [%cal Ge7e6] [%hint Öffne den Läufer und stütze das Zentrum.] }
-6. Nc3 6... Nxc3 { Tausch beseitigt Weißs Raumvorteil. [%cal Gd5c3] [%hint Schlag zurück.] }
-7. dxc3 7... d6 { ...d6 hebelt am Zentrum. [%cal Gd7d6] [%hint Greif das Zentrum mit einem Bauern an.] } *
+1. e4 { Weiß besetzt die Mitte. Droht: d4 mit zwei Bauern im Zentrum. [%cal Re4d5] }
+1... Nf6 { Du greifst e4 an und lockst den Bauern nach vorn. [%cal Gf6e4] [%hint Greif e4 mit dem Springer an.] }
+2. e5 { Weiß verjagt den Springer. Droht: exf6. [%cal Re5f6] }
+2... Nd5 { Der Springer steht zentral. Später greifst du e5 an. [%cal Gd5f4] [%hint Zieh den Springer in die Mitte.] }
+3. c4 { Weiß jagt sofort. Droht: cxd5. [%cal Rc4d5] }
+3... Nb6 { Zurück und c4 angreifen. [%cal Gb6c4] [%hint Zieh den Springer zurück.] }
+4. c5 { Weiß jagt weiter. Droht: cxb6. [%cal Rc5b6] }
+4... Nd5 { Zurück in die Mitte. [%cal Gd5f4] [%hint Zurück auf das freie Zentrumsfeld.] }
+5. Bc4 { Droht: Lxd5. [%cal Rc4d5] }
+5... e6 { Du deckst den Springer. [%cal Ge6d5] [%hint Deck den Springer mit einem Bauern.] }
+6. Nc3 { Weiß greift d5 doppelt an. Droht: Sxd5. [%cal Rc3d5] }
+6... Nxc3 { Tauschen nimmt Weiß Druck und Raum. [%cal Gd5c3] [%hint Tausch den angegriffenen Springer.] }
+7. dxc3 { Weiß nimmt zurück und öffnet Linien. Er will mit dem Bauern c5 gefährlich bleiben. }
+7... d6 { Du brichst die Bauernkette auf. [%cal Gd6c5] [%hint Greif die weißen Bauern an.] } *

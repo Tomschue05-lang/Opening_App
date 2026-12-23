@@ -1,0 +1,15 @@
+[Event "Alekhine: nc3-d5"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. Droht: d4 mit zwei Bauern im Zentrum. [%cal Re4d5] }
+1... Nf6 { Du greifst e4 an und lockst den Bauern nach vorn. [%cal Gf6e4] [%hint Greif e4 mit dem Springer an.] }
+2. Nc3 { Weiß deckt e4 statt vorzurücken. Sehr häufig. [%cal Rc3e4] }
+2... d5 { Du greifst das Zentrum sofort an. [%cal Gd5e4] [%hint Schlag im Zentrum zu.] }
+3. exd5 { Weiß nimmt. }
+3... Nxd5 { Du nimmst zurück, der Springer steht gut. [%cal Gd5c3] [%hint Nimm mit dem Springer.] }
+4. Bc4 { Droht: Lxd5. [%cal Rc4d5] }
+4... Nb6 { Zurück mit Angriff auf den Läufer. [%cal Gb6c4] [%hint Zieh zurück und greif den Läufer an.] }
+5. Bb3 { Der Läufer zielt auf f7. [%cal Rb3f7] }
+5... Nc6 { Entwickeln. Später ...Lf5 und ...e6. [%cal Gc8f5] [%hint Entwickle den Damenspringer.] }
+6. Nf3 { Weiß entwickelt. }
+6... Bf5 { Der Läufer ist draußen, bevor ...e6 ihn einsperrt. [%cal Gf5c2] [%hint Erst den Läufer raus.] } *

@@ -14,6 +14,11 @@ name = "Moderne Variante 4.Sf3"
 description = "Ruhige Entwicklung, ...Lg4 oder ...g6"
 
 [[groups]]
+id = "andere"
+name = "2.Sc3, 2.d3, 3.Sc3, 3.Lc4"
+description = "Weiß weicht früh ab"
+
+[[groups]]
 id = "chase"
 name = "Chase-Variante 3.c4"
 description = "Weiß vertreibt den Springer sofort"
@@ -47,10 +52,10 @@ group = "vier"
 title = "5.exd6 cxd6"
 intro = "Weiß tauscht auf d6, du schlägst mit dem c-Bauern und baust ...g6 auf."
 [variations.summary]
-why = "...d5 und ...Lg7 machen Weiß das Zentrum schwer."
-my_ideas = ["...Lg7 drückt auf d4 [%cal Gg7d4]", "...Sc6 und ...Lf5 [%cal Gb8c6]"]
-opponent_ideas = ["Lh6 tauscht den Läufer [%cal Re3h6]"]
-continuation = "10.cxd5 Sxd5: ausgeglichen."
+why = "...Lg7 und ...e5 machen Weiß das Zentrum schwer."
+my_ideas = ["...Lg7 drückt auf d4 [%cal Gg7d4]", "...Lf5 oder ...Lg4 entwickeln [%cal Gc8g4]"]
+opponent_ideas = ["d5 gewinnt Raum [%cal Rd4d5]"]
+continuation = "11.dxe5 dxe5: offenes Spiel, fast ausgeglichen."
 
 [[variations]]
 id = "tausch-exd6"
@@ -74,7 +79,7 @@ intro = "Du fesselst den Sf3 und baust dann mit ...e6 und ...Le7 ein solides Zen
 why = "...Lg4 und ...e6 geben dir eine solide, flexible Struktur."
 my_ideas = ["...Sb6 greift c4 an [%cal Gb6c4]", "...Lh5 fesselt den Sf3 [%cal Gh5f3]"]
 opponent_ideas = ["c5 vertreibt den Sb6 [%cal Rc4c5]"]
-continuation = "11.Dc2 Sd7: Schwarz steht solide."
+continuation = "11.c5 Lxf3 12.gxf3 Sc8: Weiß hat Raum, du stehst fest."
 
 [[variations]]
 id = "mod-g6"
@@ -86,7 +91,7 @@ intro = "Du fianchettierst den Läufer, Weiß greift den Springer an, du ziehst 
 why = "Der Springer auf b6 ist sicher, der Läufer g7 drückt auf d4."
 my_ideas = ["...Lg7 gegen d4 [%cal Gg7d4]", "...O-O und ...a5 [%cal Gg8g7]"]
 opponent_ideas = ["Lb3 und a4-a5 [%cal Rb3f7]"]
-continuation = "8.Sbd2 O-O: Weiß hat Raum, du hast Gegenspiel."
+continuation = "9.O-O Sc6: du greifst d4 an."
 
 [[variations]]
 id = "mod-nb6"
@@ -98,7 +103,7 @@ intro = "Du hältst den Springer auf b6 und stoppst a5 mit ...a5."
 why = "...a5 verhindert a4-a5 und sichert den Springer."
 my_ideas = ["...Lg4 und ...e6 [%cal Gc8g4]", "...dxe5 [%cal Gd6e5]"]
 opponent_ideas = ["a4 und a5 jagen den Springer [%cal Ra4a5]"]
-continuation = "8.Bd3 Be7: ausgeglichen."
+continuation = "8.Ld3 0-0: ausgeglichen."
 
 [[variations]]
 id = "chase"
@@ -111,6 +116,66 @@ why = "Der Tausch auf c3 beseitigt Weißs Raumvorteil."
 my_ideas = ["...dxc5 [%cal Gd6c5]", "...Sc6 und ...Le7 [%cal Gb8c6]"]
 opponent_ideas = ["Lc4 zielt auf e6 [%cal Rc4e6]"]
 continuation = "7...d6 8.cxd6 Lxd6: Schwarz entwickelt sich."
+
+[[variations]]
+id = "bxf7"
+file = "bxf7.pgn"
+group = "mod"
+title = "4.Lc4 und 5.Lxf7+?"
+intro = "Weiß opfert auf f7, du nimmst alles an."
+[variations.summary]
+why = "Der Läufer e6 gewinnt das Tempo und die Figur bleibt deine."
+my_ideas = ["...Kg8 bringt den König weg [%cal Gf7g8]", "...Sc6 entwickelt [%cal Gb8c6]"]
+opponent_ideas = ["f4 versucht zu drücken [%cal Rf2f4]"]
+continuation = "7.f4 Kg8: eine Figur mehr."
+
+[[variations]]
+id = "nc3-d5"
+file = "nc3-d5.pgn"
+group = "andere"
+title = "2.Sc3 d5"
+intro = "Weiß deckt e4, du schlägst sofort im Zentrum zu."
+[variations.summary]
+why = "...d5 tauscht Weiß das Zentrum ab."
+my_ideas = ["...e6 und ...Le7 [%cal Ge7e6]", "...Sa5 gegen den Lb3 [%cal Gc6a5]"]
+opponent_ideas = ["Sb5 gegen c7 [%cal Rc3b5]"]
+continuation = "7.0-0 e6: ausgeglichen."
+
+[[variations]]
+id = "d3"
+file = "d3.pgn"
+group = "andere"
+title = "2.d3 e5"
+intro = "Weiß spielt ruhig, du nimmst dir die Mitte."
+[variations.summary]
+why = "Mit ...e5 hast du gleichviel Zentrum."
+my_ideas = ["...0-0 [%cal Ge8g8]", "...a6 sichert den Läufer [%cal Ga7a6]"]
+opponent_ideas = ["c3 und d4 [%cal Rc2c3]"]
+continuation = "6.0-0 0-0: ausgeglichen."
+
+[[variations]]
+id = "nc3-3"
+file = "nc3-3.pgn"
+group = "andere"
+title = "3.Sc3"
+intro = "Weiß tauscht sofort, du spielst gegen e5."
+[variations.summary]
+why = "Weiß bekommt einen Doppelbauern, du Druck auf e5."
+my_ideas = ["...dxe5 holt den Bauern [%cal Gd6e5]", "...g6 und ...Lg7 [%cal Gg7g6]"]
+opponent_ideas = ["Lf4 stützt e5 [%cal Rc1f4]"]
+continuation = "7.Lf4 g6: ausgeglichen."
+
+[[variations]]
+id = "bc4"
+file = "bc4.pgn"
+group = "andere"
+title = "3.Lc4"
+intro = "Weiß jagt mit dem Läufer, du gewinnst Raum."
+[variations.summary]
+why = "...c5 und ...d6 bauen Druck auf e5 und den Läufer."
+my_ideas = ["...Le7 und ...0-0 [%cal Gf8e7]", "...d5 gewinnt Raum [%cal Gd6d5]"]
+opponent_ideas = ["a4 jagt den Springer [%cal Ra2a4]"]
+continuation = "8.a4 Le7: ausgeglichen."
 
 [[variations]]
 id = "sc3-d5-lang"

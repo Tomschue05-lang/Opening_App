@@ -29,6 +29,21 @@ text: Moderne Variante: Läufer fesselt den Sf3, ...e6 und ...Le7.
 - **e5**: der vorgeschobene Bauer ist Ziel deiner Angriffe.
 - **d4**: die Basis von Weißs Zentrum.
 
+## So bestrafst du Fehler
+- **5.Lxf7+??** (nach 4.Lc4 Sb6): 5...Kxf7 6.e6+ **Lxe6** und du hast eine Figur mehr.
+- **3.Sc3** ist harmlos: tauschen und mit ...d6 und ...Sc6 gegen e5 spielen.
+- Spielt Weiß **f4 und c4** ohne Entwicklung, greif mit ...dxe5, ...Sc6 und ...Lf5 an.
+
+```brett
+züge: 1.e4 Nf6 2.e5 Nd5 3.d4 d6 4.Bc4 Nb6 5.Bxf7+ Kxf7 6.e6+
+pfeile: [%cal Gc8e6]
+seite: schwarz
+text: Nimm den Bauern mit dem Läufer, nicht mit dem König.
+```
+
+## Praxis und Engine
+Die Engine sieht Weiß meist leicht vorn. Das ist der Preis für ein Spiel, in dem Weiß viele Fehler machen kann.
+
 ## Stärken
 - Weiß hat viel Raum, aber auch Schwächen.
 - Gegenspiel über ...Lf5, ...Sc6 und ...e6.

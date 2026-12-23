@@ -1,0 +1,15 @@
+[Event "Alekhine: bxf7"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. Droht: d4 mit zwei Bauern im Zentrum. [%cal Re4d5] }
+1... Nf6 { Du greifst e4 an und lockst den Bauern nach vorn. [%cal Gf6e4] [%hint Greif e4 mit dem Springer an.] }
+2. e5 { Weiß verjagt den Springer. Droht: exf6. [%cal Re5f6] }
+2... Nd5 { Der Springer steht zentral. Später greifst du e5 an. [%cal Gd5f4] [%hint Zieh den Springer in die Mitte.] }
+3. d4 { Weiß stützt e5 und baut ein Zentrum. [%cal Rd4e5] }
+3... d6 { Der wichtigste Hebel: Du greifst e5 an. [%cal Gd6e5] [%hint Greif den Bauern e5 sofort an.] }
+4. Bc4 { Der Läufer greift den Springer an. [%cal Rc4d5] }
+4... Nb6 { Zurück mit Angriff auf den Läufer. [%cal Gb6c4] [%hint Zieh zurück und greif den Läufer an.] }
+5. Bxf7+ { Fehler! Ein Opfer ohne Gewinn: Weiß hofft auf e6+. [%cal Rf7e8] }
+5... Kxf7 { Nimm die Figur. Dein König ist danach sicher genug. [%cal Gf7g8] [%hint Nimm den Läufer.] }
+6. e6+ { Das ist der Trick: Schach und der Bauer will Unheil. [%cal Re6f7] }
+6... Bxe6 { Mit dem Läufer, nicht mit dem König! Du bleibst eine Figur vorn. [%cal Gc8e6] [%hint Schlag den Bauern mit dem Läufer.] } ( 6... Kxe6?! { Der König muss nicht laufen: Mit dem Läufer ist es viel sicherer. } ) *

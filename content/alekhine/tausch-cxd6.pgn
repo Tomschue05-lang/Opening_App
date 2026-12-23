@@ -1,12 +1,23 @@
-[Event "Alekhine's Defense: 5.exd6 cxd6"]
+[Event "Alekhine: tausch-cxd6"]
 [Result "*"]
 
-1. e4 1... Nf6 { Der Springer provoziert e5. [%cal Gf6e4] [%hint Entwickle den Königsspringer zum Zentrum.] }
-2. e5 2... Nd5 { Der Springer zieht sich nach d5 zurück, Weiß hat ein überdehntes Zentrum. [%cal Gd5e5] [%hint Weich mit dem Springer aus.] }
-3. d4 3... d6 { ...d6 greift e5 an. [%cal Gd6e5] [%hint Greif mit dem d-Bauern das Zentrum an.] }
-4. c4 4... Nb6 { Der Springer greift c4 an. [%cal Gb6c4] [%hint Weich mit dem Springer aus.] }
-5. exd6 5... cxd6 { Der c-Bauer schlägt, c-Linie öffnet sich. [%cal Gc7d6] [%hint Tausche Bauern und öffne die c-Linie.] }
-6. Nc3 6... g6 { Der Läufer kommt über g7 aufs Zentrum. [%cal Gf8g7] [%hint Schaff dem Läufer die lange Diagonale.] }
-7. Be3 7... Bg7 { Der Läufer zielt auf d4. [%cal Gg7d4] [%hint Läufer auf die lange Diagonale.] }
-8. Rc1 8... O-O { Rochiere kurz. [%hint Sichere den König und aktiviere den Turm.] }
-9. b3 9... d5 { ...d5 befreit die Stellung. [%cal Gd6d5] [%hint Greif mit dem d-Bauern das Zentrum an.] } *
+1. e4 { Weiß besetzt die Mitte. Droht: d4 mit zwei Bauern im Zentrum. [%cal Re4d5] }
+1... Nf6 { Du greifst e4 an und lockst den Bauern nach vorn. [%cal Gf6e4] [%hint Greif e4 mit dem Springer an.] }
+2. e5 { Weiß verjagt den Springer. Droht: exf6. [%cal Re5f6] }
+2... Nd5 { Der Springer steht zentral. Später greifst du e5 an. [%cal Gd5f4] [%hint Zieh den Springer in die Mitte.] }
+3. d4 { Weiß stützt e5 und baut ein Zentrum. [%cal Rd4e5] }
+3... d6 { Der wichtigste Hebel: Du greifst e5 an. [%cal Gd6e5] [%hint Greif den Bauern e5 sofort an.] }
+4. c4 { Weiß vertreibt deinen Springer. Droht: cxd5. [%cal Rc4d5] }
+4... Nb6 { Der Springer weicht aus und greift c4 an. [%cal Gb6c4] [%hint Zieh den Springer zurück, mit Blick auf c4.] }
+5. exd6 { Weiß tauscht auf d6. }
+5... cxd6 { Mehr Kampf: Du bekommst die c-Linie und einen Bauern mehr in der Mitte. [%cal Gd8c7] [%hint Schlag zur Mitte hin.] }
+6. Nc3 { Weiß entwickelt. }
+6... g6 { Der Läufer geht nach g7 und drückt auf d4. [%cal Gf8g7] [%hint Bereite das Fianchetto vor.] }
+7. Be3 { Weiß deckt d4. [%cal Re3d4] }
+7... Bg7 { Der Läufer schaut auf d4. [%cal Gg7d4] [%hint Stell den Läufer auf die lange Diagonale.] }
+8. Rc1 { Der Turm deckt c3 und c4. }
+8... O-O { König in Sicherheit, dann greifst du d4 an. [%cal Gb8c6] [%hint Rochiere.] }
+9. b3 { Weiß deckt c4. }
+9... e5 { Du schlägst gegen d4 zu, bevor Weiß fertig ist. [%cal Ge5d4] [%hint Greif d4 mit dem e-Bauern an.] } ( 9... d5?! { Zu früh festgelegt: Weiß schlägt auf d5 und steht klar besser. } )
+10. Nf3 { Weiß hält die Spannung. Droht: dxe5. [%cal Rd4e5] }
+10... Nc6 { Mehr Druck auf d4. [%cal Gc6d4] [%hint Entwickle gegen d4.] } *

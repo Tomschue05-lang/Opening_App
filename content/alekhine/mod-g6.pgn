@@ -1,11 +1,19 @@
-[Event "Alekhine's Defense: 4.Sf3 g6 5.Lc4"]
+[Event "Alekhine: mod-g6"]
 [Result "*"]
 
-1. e4 1... Nf6 { Der Springer provoziert e5. [%cal Gf6e4] [%hint Entwickle den Königsspringer zum Zentrum.] }
-2. e5 2... Nd5 { Der Springer zieht sich nach d5 zurück, Weiß hat ein überdehntes Zentrum. [%cal Gd5e5] [%hint Weich mit dem Springer aus.] }
-3. d4 3... d6 { ...d6 greift e5 an. [%cal Gd6e5] [%hint Greif mit dem d-Bauern das Zentrum an.] }
-4. Nf3 4... g6 { ...g6 bereitet den Läufer vor. [%cal Gg7g6] [%hint Mach den Läufer für die lange Diagonale frei.] }
-5. Bc4 5... Nb6 { Der Springer weicht dem Läufer aus. [%cal Gd5b6] [%hint Der Springer attackiert den Läufer.] }
-6. Bb3 6... Bg7 { Der Läufer drückt auf d4. [%cal Gf8g7] [%hint Das Fianchetto vollendet den Aufbau.] }
-7. a4 7... a5 { ...a5 stoppt a4-a5. [%cal Ga7a5] [%hint Ein Randbauer nimmt Raum.] }
-8. Nbd2 8... O-O { Rochiere kurz. [%hint Sichere den König und aktiviere den Turm.] } *
+1. e4 { Weiß besetzt die Mitte. Droht: d4 mit zwei Bauern im Zentrum. [%cal Re4d5] }
+1... Nf6 { Du greifst e4 an und lockst den Bauern nach vorn. [%cal Gf6e4] [%hint Greif e4 mit dem Springer an.] }
+2. e5 { Weiß verjagt den Springer. Droht: exf6. [%cal Re5f6] }
+2... Nd5 { Der Springer steht zentral. Später greifst du e5 an. [%cal Gd5f4] [%hint Zieh den Springer in die Mitte.] }
+3. d4 { Weiß stützt e5 und baut ein Zentrum. [%cal Rd4e5] }
+3... d6 { Der wichtigste Hebel: Du greifst e5 an. [%cal Gd6e5] [%hint Greif den Bauern e5 sofort an.] }
+4. Nf3 { Die ruhige Hauptvariante. Weiß deckt e5 und entwickelt. [%cal Rf3e5] }
+4... g6 { Der Läufer soll nach g7 und auf d4 drücken. [%cal Gf8g7] [%hint Bereite das Fianchetto vor.] }
+5. Bc4 { Weiß greift deinen Springer an. [%cal Rc4d5] }
+5... Nb6 { Zurück mit Tempo: Der Läufer hängt. [%cal Gb6c4] [%hint Zieh den Springer zurück und greif den Läufer an.] }
+6. Bb3 { Der Läufer zielt auf f7. [%cal Rb3f7] }
+6... Bg7 { Druck auf d4 und e5. [%cal Gg7d4] [%hint Vollende das Fianchetto.] }
+7. a4 { Droht: a5 jagt den Sb6. [%cal Ra4a5] }
+7... a5 { Du stoppst den Bauern. [%cal Ga5b4] [%hint Halte den a-Bauern auf.] }
+8. Nbd2 { Weiß deckt e5. }
+8... O-O { Rochiert. Später ...Sc6 und ...dxe5. [%cal Gb8c6] [%hint Rochiere.] } *

@@ -1,0 +1,13 @@
+[Event "Alekhine: d3"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. Droht: d4 mit zwei Bauern im Zentrum. [%cal Re4d5] }
+1... Nf6 { Du greifst e4 an und lockst den Bauern nach vorn. [%cal Gf6e4] [%hint Greif e4 mit dem Springer an.] }
+2. d3 { Weiß deckt e4 ruhig. [%cal Rd3e4] }
+2... e5 { Du nimmst deinen Anteil am Zentrum. [%cal Ge5d4] [%hint Besetz auch das Zentrum.] }
+3. Nf3 { Droht: Sxe5. [%cal Rf3e5] }
+3... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Deck deinen Bauern mit dem Springer.] }
+4. g3 { Weiß will den Läufer nach g2. }
+4... Bc5 { Aktiv gegen f2. [%cal Gc5f2] [%hint Entwickle den Läufer aktiv.] }
+5. Bg2 { Weiß rochiert bald. }
+5... d6 { Solide: e5 ist gedeckt, der Läufer c8 frei. [%cal Gc8e6] [%hint Öffne den anderen Läufer.] } *

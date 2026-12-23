@@ -1,10 +1,17 @@
-[Event "Alekhine's Defense: 4.Sf3 Sb6 5.a4 a5"]
+[Event "Alekhine: mod-nb6"]
 [Result "*"]
 
-1. e4 1... Nf6 { Der Springer provoziert e5. [%cal Gf6e4] [%hint Entwickle den Königsspringer zum Zentrum.] }
-2. e5 2... Nd5 { Der Springer zieht sich nach d5 zurück, Weiß hat ein überdehntes Zentrum. [%cal Gd5e5] [%hint Weich mit dem Springer aus.] }
-3. d4 3... d6 { ...d6 greift e5 an. [%cal Gd6e5] [%hint Greif mit dem d-Bauern das Zentrum an.] }
-4. Nf3 4... Nb6 { Der Springer bleibt im Spiel. [%cal Gd5b6] [%hint Der Springer wechselt auf ein aktives Feld.] }
-5. a4 5... a5 { ...a5 stoppt den Bauernvorstoß. [%cal Ga7a5] [%hint Gewinn Raum am Flügel.] }
-6. exd6 6... exd6 { Der e-Bauer schlägt, f8 wird frei. [%cal Ge7d6] [%hint Ein Bauerntausch öffnet das Spiel.] }
-7. Nc3 7... Be7 { Der Läufer kommt nach e7. [%cal Gf8e7] [%hint Befreie den Läufer auf eine aktive Diagonale.] } *
+1. e4 { Weiß besetzt die Mitte. Droht: d4 mit zwei Bauern im Zentrum. [%cal Re4d5] }
+1... Nf6 { Du greifst e4 an und lockst den Bauern nach vorn. [%cal Gf6e4] [%hint Greif e4 mit dem Springer an.] }
+2. e5 { Weiß verjagt den Springer. Droht: exf6. [%cal Re5f6] }
+2... Nd5 { Der Springer steht zentral. Später greifst du e5 an. [%cal Gd5f4] [%hint Zieh den Springer in die Mitte.] }
+3. d4 { Weiß stützt e5 und baut ein Zentrum. [%cal Rd4e5] }
+3... d6 { Der wichtigste Hebel: Du greifst e5 an. [%cal Gd6e5] [%hint Greif den Bauern e5 sofort an.] }
+4. Nf3 { Die ruhige Hauptvariante. Weiß deckt e5 und entwickelt. [%cal Rf3e5] }
+4... Nb6 { Ein Wartezug mit Sinn: Du weichst c4 im Voraus aus. [%cal Gb6c4] [%hint Zieh den Springer nach b6.] }
+5. a4 { Droht: a5 verjagt den Springer. [%cal Ra4a5] }
+5... a5 { Du stoppst den Bauern. Feld b4 gehört dir. [%cal Ga5b4] [%hint Halte den a-Bauern auf.] }
+6. exd6 { Weiß tauscht. }
+6... exd6 { Dein Läufer f8 wird frei. [%cal Gf8e7] [%hint Schlag mit dem e-Bauern.] }
+7. Nc3 { Weiß entwickelt. }
+7... Be7 { Rochieren kommt als Nächstes. [%cal Ge8g8] [%hint Entwickle den Läufer.] } *
