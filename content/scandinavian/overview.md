@@ -45,3 +45,10 @@ seite: schwarz
 ## Risiken
 - Gegen 3...Lg4 (Portugiesisch) nicht gierig sein: der Bauer geht erst verloren.
 - Lc4 und Sf3 zielen schnell auf f7.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 d5 2.exd5 Dxd5: **3.Ld3?** Antwort: **3...Dxg2 4.Df3 Dxf3 5.Sxf3 Sc6** (+2,3 für dich).
+- Nach 1.e4 d5 2.Sc3 d4: **3.Sh3?** Antwort: **3...dxc3 4.bxc3 Sf6 5.e5 Lxh3** (+4,7 für dich).
+- Nach 1.e4 d5 2.exd5 Dxd5 3.d4 Sc6: **4.La6?** Antwort: **4...Dxg2 5.Lf1 Dxh1 6.Se2 Sf6** (+7,9 für dich).

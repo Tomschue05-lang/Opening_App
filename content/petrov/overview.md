@@ -42,9 +42,12 @@ text: Nach c4 greift der Springer b4 den Läufer d3 an.
 - Fallen wie 5.Sc3 Sxc3 6.dxc3 Le7 bei falscher Fortsetzung.
 - Nach 3.Sxe5 nicht sofort ...Sxe4? spielen, sonst Dh5.
 
-## Fallen und Strafen
-- **3...Sxe4?? nach 3.Sxe5**: erst ...d6, sonst De2 gewinnt Material.
-- **Sxf7-Opfer**: Cochrane ist gefährlich, aber bei ruhiger Verteidigung nicht ausreichend.
-
 ## Praxis statt Engine
 Sehr solide: 3...d6 4.Sf3 Sxe4 5.d4 d5.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 e5 2.Sf3 Sf6 3.Sxe5 d6: **4.La6?** Antwort: **4...dxe5 5.Lb5+ Ld7 6.a4 a6** (+6,8 für dich).
+- Nach 1.e4 e5 2.Sf3 Sf6 3.d4 exd4: **4.Ld2?** Antwort: **4...Sxe4 5.Sxd4 Sxd2 6.Dxd2 d5** (+2,1 für dich).
+- Nach 1.e4 e5 2.Sf3 Sf6 3.Sxe5 d6 4.Sxf7 Kxf7: **5.e5?** Antwort: **5...dxe5 6.Lc4+ Le6 7.Lxe6+ Kxe6** (+5,1 für dich).

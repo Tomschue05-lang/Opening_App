@@ -47,9 +47,12 @@ text: Kieseritzky: h4 greift die Bauernkette an. Nach ...g4 springt der Springer
 - Gegen ...Dh4+ immer Kf1 oder g3 parat haben, wenn Sf3 noch fehlt.
 - Ohne Angriff bleibt ein schwacher König und ein Bauer weniger.
 
-## Fallen und Strafen
-- **...Dh4+ gegen den König**: nach Kf1 den Damenschwenk ausnutzen, Sf3 jagt die Dame mit Tempo.
-- **Schwarz hält f4 mit ...g5**: h4 sprengt die Kette.
-
 ## Praxis statt Engine
 Objektiv riskant, praktisch gefährlich: schnelle Entwicklung, offene f-Linie, Druck auf f7.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 e5 2.f4 Dh4+ 3.g3: **3...Se7?** Antwort: **4.gxh4 Sec6 5.d4 h6 6.c3** (+9,2 für dich).
+- Nach 1.e4 e5 2.f4 Lc5 3.Sf3: **3...Sh6?** Antwort: **4.fxe5 Sc6 5.c3 d5 6.exd5** (+2,7 für dich).
+- Nach 1.e4 e5 2.f4 Dh4+ 3.g3 De7 4.Sc3: **4...Sa6?** Antwort: **5.fxe5 Dxe5 6.d4 De7 7.Sf3** (+3,1 für dich).

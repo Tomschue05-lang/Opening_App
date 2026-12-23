@@ -46,3 +46,10 @@ text: 4.e5 ist ein Fehler: Schach auf h4, Läufer deckt von h6.
 ## Risiken
 - In der ...g5-Variante drohen Springergabeln auf c7.
 - Rochiere früh, die offenen Linien treffen auch dich.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 e5 2.f4 exf4: **3.La6?** Antwort: **3...Dh4+ 4.Kf1 Sxa6 5.Sc3 d6** (+7,9 für dich).
+- Nach 1.e4 e5 2.f4 exf4 3.Sf3 d5: **4.Le2?** Antwort: **4...dxe4 5.0-0 exf3 6.Lxf3 Se7** (+7,8 für dich).
+- Nach 1.e4 e5 2.f4 exf4 3.Lc4 Sf6: **4.Sh3?** Antwort: **4...d5 5.exd5 Lg4 6.Lb5+ c6** (+2,6 für dich).

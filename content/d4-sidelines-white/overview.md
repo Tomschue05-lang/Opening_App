@@ -41,3 +41,10 @@ text: Du greifst am Damenflügel an, Schwarz mit ...f5 am Königsflügel.
 ## Risiken
 - Nach 2...e5 3.dxe5 steht Schwarz trotz Königszug gut.
 - Bei Tschigorin drücken die schwarzen Figuren schnell auf e4.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.d4 Sc6 2.c4 e5 3.d5: **3...Sge7?** Antwort: **4.dxc6 bxc6 5.e4 f5 6.Sc3** (+5,6 für dich).
+- Nach 1.d4 c6 2.c4 d5 3.Sc3: **3...c5?** Antwort: **4.cxd5 cxd4 5.Dxd4 e6 6.e4** (+2,8 für dich).
+- Nach 1.d4 Sc6 2.c4 d5 3.Sc3: **3...Sh6?** Antwort: **4.cxd5 Sb8 5.e4 c6 6.dxc6** (+5,6 für dich).

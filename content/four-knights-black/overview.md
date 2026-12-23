@@ -49,3 +49,10 @@ text: Rubinstein: Der Springer greift den Läufer an und lässt e5 ungedeckt.
 ## Risiken
 - Achte nach der langen Rochade auf Sb5.
 - In den ruhigen 4.d3 und 4.d4 Linien ist das Spiel ausgeglichen.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Sc3 Sf6 4.d4 exd4: **5.La6?** Antwort: **5...dxc3 6.Lb5 cxb2 7.Lxb2 Lb4+** (+7,5 für dich).
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Sc3 Sf6 4.d3 Lc5 5.Lg5 h6: **6.Sxe5?** Antwort: **6...hxg5 7.Sxc6 dxc6 8.Dd2 g4** (+7,0 für dich).
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Sc3 Sf6 4.Lc4 Sxe4 5.Sxe4 d5: **6.h3?** Antwort: **6...dxe4 7.Sh2 Dg5 8.Sg4 Dg6** (+3,9 für dich).

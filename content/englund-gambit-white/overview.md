@@ -40,3 +40,10 @@ text: Die Falle: Nach 8...Da3 greifen beide Springer c7 an.
 ## Risiken
 - Nach 6.Lc3 gewinnt Schwarz mit ...Lb4. Dieser Zug ist der Kern der Falle.
 - Halte e5 nicht um jeden Preis, Entwicklung zählt mehr.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.d4 e5 2.dxe5 d6 3.exd6: **3...f6?** Antwort: **4.dxc7 Dxc7 5.Sc3 Le6 6.e4** (+3,6 für dich).
+- Nach 1.d4 e5 2.dxe5 f6 3.exf6: **3...Le7?** Antwort: **4.fxg7 Lf6 5.gxh8=D Lxh8 6.a4** (+10,5 für dich).
+- Nach 1.d4 e5 2.dxe5 d6 3.exd6 Lxd6 4.Sf3: **4...Lxh2?** Antwort: **5.Dxd8+ Kxd8 6.Sxh2 Sf6 7.f3** (+8,2 für dich).

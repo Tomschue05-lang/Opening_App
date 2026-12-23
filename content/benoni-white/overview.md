@@ -41,3 +41,10 @@ text: Wolga: Der König steht sicher. a4 bringt den Freibauern voran.
 ## Risiken
 - Im Wolga kann Schwarz auch im Endspiel drücken. Tausche nicht blind.
 - Sichere d5, bevor du am Königsflügel angreifst.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.d4 Sf6 2.c4 c5 3.d5 e6 4.Sc3 exd5 5.cxd5: **5...Le7?** Antwort: **6.d6 Lf8 7.e4 Sc6 8.Sf3** (+4,6 für dich).
+- Nach 1.d4 Sf6 2.c4 c5 3.d5 b5 4.cxb5 a6 5.bxa6 g6 6.Sc3: **6...Txa6?** Antwort: **7.e4 d6 8.Lxa6 Lxa6 9.Sge2** (+3,6 für dich).
+- Nach 1.d4 c5 2.d5 d6 3.e4 Sf6 4.Sc3 g6 5.f4 Lg7 6.Lb5+ Ld7 7.e5: **7...Sa6?** Antwort: **8.exf6 Lxf6 9.Lxa6 bxa6 10.Sf3** (+6,1 für dich).

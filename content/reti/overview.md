@@ -30,3 +30,10 @@ text: c4 greift d5 an, der Springer sichert e5.
 
 ## Langfristige Chancen
 Mit Druck auf d5 und der langen Diagonale entstehen langfristig Chancen am Damenflügel.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.Sf3 d5 2.c4: **2...Sh6?** Antwort: **3.cxd5 Dxd5 4.d4 e6 5.Sc3** (+2,6 für dich).
+- Nach 1.Sf3 c5 2.c4 Sc6 3.Sc3: **3...d5?** Antwort: **4.cxd5 Sd4 5.Sxd4 cxd4 6.Da4+** (+4,3 für dich).
+- Nach 1.Sf3 d6 2.c4 e5 3.Sc3: **3...e4?** Antwort: **4.Sxe4 g6 5.d4 Sf6 6.Sc3** (+2,5 für dich).

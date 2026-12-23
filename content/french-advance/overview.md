@@ -47,3 +47,10 @@ text: 9.Lb5+ gibt Schach und öffnet deiner Dame den Weg nach d4.
 ## Risiken
 - Das Bauernopfer mit 6.Ld3 und 8.0-0 ist zweifelhaft.
 - f4 zu früh gezogen öffnet die Diagonale zu deinem König.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 e6 2.d4 b6 3.Sc3: **3...e5?** Antwort: **4.dxe5 Lb7 5.Lf4 Sa6 6.Lxa6** (+3,6 für dich).
+- Nach 1.e4 e6 2.d4 c5 3.d5 exd5 4.exd5: **4...Se7?** Antwort: **5.d6 Sbc6 6.Sf3 Sg6 7.De2+** (+5,6 für dich).
+- Nach 1.e4 e6 2.d4 b6 3.Sc3 Lb7 4.Sf3 Lb4 5.Ld3: **5...f5?** Antwort: **6.exf5 exf5 7.0-0 Se7 8.Lg5** (+3,0 für dich).

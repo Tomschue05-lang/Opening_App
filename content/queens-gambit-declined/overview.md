@@ -45,3 +45,10 @@ text: Orthodox: Nach ...Sd5 und den Tauschen kommt ...e5.
 ## Risiken
 - Zu passives Spiel, bis Weiß am Damenflügel angreift.
 - Achte auf Lxf6 und e4 zur rechten Zeit.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.d4 d5 2.c4 e6 3.Sc3 Sf6 4.Lg5 Le7 5.e3 0-0: **6.e4?** Antwort: **6...Sxe4 7.Lxe7 Dxe7 8.Sf3 c5** (+2,3 für dich).
+- Nach 1.d4 d5 2.c4 e6 3.Sc3 Sf6 4.Lg5 Le7 5.e3 0-0 6.Sf3 h6: **7.Ld3?** Antwort: **7...hxg5 8.g4 dxc4 9.Lxc4 Sh7** (+3,7 für dich).
+- Nach 1.d4 d5 2.c4 e6 3.Sc3 Sf6 4.Sf3 Le7 5.Lf4 0-0 6.e3 Sbd7 7.c5 Sh5: **8.Lc4?** Antwort: **8...Sxf4 9.exf4 dxc4 10.Dc2 Sf6** (+6,9 für dich).

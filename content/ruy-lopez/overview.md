@@ -40,3 +40,10 @@ text: Marshall-Angriff: Schwarz opfert einen Bauern für Angriff.
 - Raumvorteil und Druck am Damenflügel führen oft zu Endspielvorteilen.
 - Der Springer wandert über f1 und g3 zum Angriff am Königsflügel.
 - Risiko: Der Läufer b3 wird eingesperrt, wenn Schwarz ...a5-a4 spielt.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.Lxc6: **4...Se7?** Antwort: **5.La4 c6 6.0-0 d5 7.Te1** (+7,5 für dich).
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lb5 Lc5 4.0-0: **4...d5?** Antwort: **5.exd5 a6 6.dxc6 axb5 7.De2** (+3,2 für dich).
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lb5 f5 4.Sc3: **4...Sh6?** Antwort: **5.d4 exd4 6.Sxd4 Df6 7.Sxf5** (+2,7 für dich).

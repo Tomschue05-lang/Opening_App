@@ -42,3 +42,10 @@ text: ...d5 befreit deine Stellung, der Springer hat g4 im Blick.
 ## Risiken
 - Nach 4.Sg5 h6 5.Sxf7 nimmst du und läufst mit dem König weg. Du stehst klar besser.
 - Gegen e5 muss die Fesselung oder der Gegenschlag stimmen.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Lc4 Sf6: **5.Ld2?** Antwort: **5...Sxe4 6.0-0 d5 7.Lb5 Lc5** (+3,2 für dich).
+- Nach 1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Df6: **5.Lb5?** Antwort: **5...Sxd4 6.Ld3 b6 7.Sc3 Lb7** (+5,6 für dich).
+- Nach 1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Sf6: **5.Ld3?** Antwort: **5...Sxd4 6.e5 Sg8 7.0-0 d6** (+5,8 für dich).

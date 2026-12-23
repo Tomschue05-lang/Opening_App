@@ -40,9 +40,12 @@ text: Typische Stellung: lange Rochade, Turm auf der d-Linie, Bauernsturm am Kö
 - Bei der langen Rochade steht dein König auf c1: ...Lf5 und ...Sb4 können gefährlich werden.
 - Nicht zu viele Damenzüge: Entwicklung geht vor.
 
-## Fallen und Strafen
-- **Dame früh auf e3**: achte auf ...Lb4+ und Entwicklungsvorsprung von Schwarz; ziele auf lange Rochade.
-- **Lc4 gegen f7**: nach ...d6 nicht zu früh opfern, erst entwickeln.
-
 ## Praxis statt Engine
 Engine leicht für Schwarz. Praktisch gefährlich durch schnelle Entwicklung: 0-0-0 und Angriff am Königsflügel.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 e5 2.d4: **2...Sh6?** Antwort: **3.dxe5 Sc6 4.Sc3 Sxe5 5.Lxh6** (+2,0 für dich).
+- Nach 1.e4 e5 2.d4 exd4 3.Dxd4: **3...Le7?** Antwort: **4.Dxg7 Lf6 5.Dg3 Sc6 6.Sc3** (+3,0 für dich).
+- Nach 1.e4 e5 2.d4 exd4 3.Dxd4 d5 4.exd5: **4...Ld7?** Antwort: **5.Sc3 Sf6 6.Lf4 Ld6 7.0-0-0** (+3,0 für dich).

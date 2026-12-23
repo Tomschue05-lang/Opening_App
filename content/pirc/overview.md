@@ -55,3 +55,10 @@ text: 150-Angriff: Weiß will Lh6 und h4-h5. Du konterst schnell mit ...b5-b4 ge
 - Achte auf e4-e5 mit Angriff auf den Springer f6.
 - Gegen h4-h5 und Lh6 nicht zu passiv bleiben, sonst wird die h-Linie tödlich.
 - Fallen wie Lxf7+ oder e5-e6 erkennen (siehe die Fallen-Variationen).
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 d6 2.d4 Sf6 3.f3 e5 4.d5 c6: **5.Ld2?** Antwort: **5...cxd5 6.Lg5 dxe4 7.fxe4 Le6** (+2,1 für dich).
+- Nach 1.e4 d6 2.d4 Sf6 3.Ld3 e5 4.Sf3 exd4: **5.c4?** Antwort: **5...c5 6.b4 b6 7.Sbd2 Dc7** (+2,0 für dich).
+- Nach 1.e4 d6 2.d4 Sf6 3.f3 e5 4.d5 c6 5.c4 Le7: **6.Lg5?** Antwort: **6...Sxd5 7.Lxe7 Sxe7 8.Sc3 0-0** (+1,9 für dich).

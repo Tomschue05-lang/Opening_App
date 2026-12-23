@@ -35,9 +35,12 @@ text: Vorstoßvariante: Läufer draußen, dann ...f6 gegen e5.
 - Weiß kann mit 2.d4 d5 3.e5 Raum gewinnen.
 - Der Sc6 blockiert den c-Bauern, ...c6 ist nicht mehr möglich.
 
-## Fallen und Strafen
-- **d5 zu früh**: ...Se5 oder ...Sb8 verliert Zeit, plane den Rückzug.
-- **Ungedeckter e5**: ...f6 oder ...Sg6 greifen ihn an.
-
 ## Praxis statt Engine
 Selten gespielt: du kennst die Stellung besser als der Gegner. Aufbau: ...d5, ...Lf5, ...e6, ...Sge7-g6.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 Sc6 2.d4 d5 3.e5 Lf5: **4.Ld2?** Antwort: **4...Sxd4 5.Ld3 Lxd3 6.cxd3 Dd7** (+1,8 für dich).
+- Nach 1.e4 Sc6 2.d4 d5 3.exd5 Dxd5: **4.La6?** Antwort: **4...Dxg2 5.Lf1 Dxh1 6.Sc3 Sf6** (+7,8 für dich).
+- Nach 1.e4 Sc6 2.Lc4 e6 3.Sf3 d5: **4.Sc3?** Antwort: **4...dxc4 5.b3 Lb4 6.Lb2 cxb3** (+7,0 für dich).

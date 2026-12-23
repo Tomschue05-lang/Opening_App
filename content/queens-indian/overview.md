@@ -43,3 +43,10 @@ text: Der Se4 und der Lb7 beherrschen das Zentrum.
 ## Risiken
 - Lass Weiß nicht mit d5 das Zentrum zumachen, ohne Gegenspiel.
 - Achte auf Se5 und Ld2, die schnell Druck aufbauen.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.d4 Sf6 2.c4 e6 3.Sf3 b6 4.a3 La6: **5.c5?** Antwort: **5...bxc5 6.dxc5 Lxc5 7.Sc3 d5** (+2,0 für dich).
+- Nach 1.d4 Sf6 2.c4 e6 3.Sf3 b6 4.e3 Lb7 5.Ld3 d5: **6.e4?** Antwort: **6...dxe4 7.Le2 exf3 8.Lxf3 Lxf3** (+7,7 für dich).
+- Nach 1.d4 Sf6 2.c4 e6 3.Sf3 b6 4.g3 La6 5.Da4 Lb7: **6.Dxa7?** Antwort: **6...Lb4+ 7.Kd1 Txa7 8.d5 Se4** (+10,0 für dich).

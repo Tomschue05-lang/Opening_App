@@ -47,3 +47,10 @@ text: Moskau: ...g5 und ...b5 festigen den Mehrbauern.
 - Weiß hat oft etwas mehr Raum. Ohne ...c5 oder ...e5 stehst du passiv.
 - Halten mit ...b5 geht gut nach 5.e3 oder 5.e4, aber nicht nach 5.a4.
 - Moskau und Botwinnik sind scharf: Spiel sie erst, wenn du die Linien kennst.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.d4 d5 2.c4 c6 3.Sf3 Sf6 4.Dc2 dxc4: **5.d5?** Antwort: **5...cxd5 6.e4 Sxe4 7.Lxc4 dxc4** (+4,0 für dich).
+- Nach 1.d4 d5 2.c4 c6 3.Sc3 Sf6 4.Lg5 Se4: **5.c5?** Antwort: **5...Sxg5 6.f4 Se4 7.Sxe4 dxe4** (+7,4 für dich).
+- Nach 1.d4 d5 2.c4 c6 3.Sf3 Sf6 4.Sc3 e6 5.Lg5 h6: **6.cxd5?** Antwort: **6...hxg5 7.dxe6 Lxe6 8.Sxg5 Db6** (+3,9 für dich).

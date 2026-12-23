@@ -46,3 +46,10 @@ text: 5.Sc6+ ist Abzugsschach und gewinnt die Dame.
 ## Risiken
 - Im Stafford nie 6.Lg5: Schwarz schlägt e4 und du verlierst Material.
 - Nach der langen Rochade kann Schwarz am Damenflügel angreifen.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 e5 2.Sf3 Sf6 3.Sxe5: **3...Sa6?** Antwort: **4.Lc4 d5 5.exd5 Ld6 6.d4** (+3,5 für dich).
+- Nach 1.e4 e5 2.Sf3 Sf6 3.Sxe5 Sxe4 4.De2: **4...Le7?** Antwort: **5.Dxe4 d5 6.Df3 0-0 7.d4** (+5,7 für dich).
+- Nach 1.e4 e5 2.Sf3 Sf6 3.Sxe5 De7 4.d4: **4...Db4+?** Antwort: **5.c3 De7 6.Lc4 Sc6 7.Sxf7** (+4,8 für dich).

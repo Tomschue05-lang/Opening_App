@@ -41,3 +41,10 @@ text: 6.e6 stört den Aufbau: Schwarz muss mit dem f-Bauern schlagen.
 ## Risiken
 - Zu viele Bauern vorziehen lässt Löcher hinter ihnen.
 - Der Bauer c4 kann schwach werden, deck ihn mit b3.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 Sf6 2.e5: **2...Sc6?** Antwort: **3.exf6 e5 4.fxg7 Lxg7 5.c4** (+5,3 für dich).
+- Nach 1.e4 Sf6 2.e5 Sd5 3.d4 e6 4.c4: **4...Le7?** Antwort: **5.cxd5 exd5 6.Sc3 c6 7.Ld3** (+7,1 für dich).
+- Nach 1.e4 Sf6 2.e5 Sd5 3.d4 Sb6 4.Sf3: **4...c5?** Antwort: **5.dxc5 Sa4 6.Dd4 b5 7.b3** (+6,8 für dich).

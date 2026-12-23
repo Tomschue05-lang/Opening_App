@@ -55,3 +55,10 @@ text: Fesselung: Die Dame d5 kann nicht weg.
 - Ohne Angriff ist das Endspiel verloren.
 - Kein Damentausch, keine Pausen: Jeder ruhige Zug gibt Schwarz Zeit zum Konsolidieren.
 - Spiele das Gambit nicht in langen Partien gegen starke Gegner.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 c6 2.d4 d5 3.Sc3: **3...f6?** Antwort: **4.exd5 cxd5 5.Dh5+ g6 6.Dxd5** (+2,9 für dich).
+- Nach 1.e4 c6 2.d4 d5 3.Sc3 dxe4 4.Sxe4 Lf5 5.Sg5: **5...c5?** Antwort: **6.Df3 Sh6 7.Sxf7 Sxf7 8.Dxf5** (+2,0 für dich).
+- Nach 1.e4 c6 2.d4 d5 3.Sc3 dxe4 4.Sxe4 Sf6 5.Sg5 h6 6.Sxf7: **6...Da5+?** Antwort: **7.Ld2 Dd5 8.Sxh8 Lf5 9.Le2** (+8,3 für dich).

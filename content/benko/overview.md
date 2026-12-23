@@ -49,3 +49,10 @@ text: Läufer a6 gegen f1, später Druck auf b2 und a2.
 
 ## Praxis statt Engine
 Die Engine gibt Weiß oft +0,5. Auf 500–1800 Elo zählt der einfache Plan: Türme auf a- und b-Linie, Läufer g7, Dame nach a5 oder b6.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.d4 Sf6 2.c4 c5: **3.Sd2?** Antwort: **3...cxd4 4.g3 e5 5.Lg2 Le7** (+2,3 für dich).
+- Nach 1.d4 Sf6 2.c4 c5 3.d5 b5 4.a4 bxc4: **5.d6?** Antwort: **5...exd6 6.e4 Lb7 7.Sf3 Lxe4** (+2,3 für dich).
+- Nach 1.d4 Sf6 2.c4 c5 3.d5 b5 4.Lg5 Se4: **5.Sc3?** Antwort: **5...Sxg5 6.cxb5 f5 7.e3 Sf7** (+4,3 für dich).

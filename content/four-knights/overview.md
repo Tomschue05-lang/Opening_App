@@ -38,9 +38,12 @@ text: Schottisch: Nxc6 gibt Schwarz Doppelbauern.
 ## Langfristige Chancen
 - Das Läuferpaar und die Bauernstruktur geben dir im Endspiel einen kleinen Vorteil.
 
-## Fallen und Strafen
-- **Sxe4-Trick**: In der Ruhevariante holt Schwarz mit Bauern-Gabel Material zurück; rechne nach.
-- **Symmetrie nicht blind**: Wer alles kopiert, verliert durch Tempo (Lg5/Lxf6).
-
 ## Praxis statt Engine
 Solide, wenig Theorie, Pläne: Te1, h3, Sc3-d5.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Sc3 Sf6 4.d4: **4...La3?** Antwort: **5.dxe5 Sxe5 6.bxa3 De7 7.Le2** (+7,4 für dich).
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Sc3 Sf6 4.Lb5 Lb4 5.0-0: **5...d5?** Antwort: **6.Sxe5 Ld7 7.Sxd7 Dxd7 8.exd5** (+4,0 für dich).
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Sc3 Sf6 4.Lc4 Sxe4 5.Sxe4: **5...Le7?** Antwort: **6.Sc3 e4 7.Sg1 Se5 8.Ld5** (+4,7 für dich).

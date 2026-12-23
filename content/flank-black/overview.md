@@ -49,3 +49,10 @@ text: Die Diagonale zum König ist offen: ...Dh4 ist matt.
 ## Risiken
 - Im From-Gambit musst du angreifen, sonst fehlt der Bauer.
 - Zieh ruhig, wenn Weiß keine Fehler macht: Viele Linien sind nur ausgeglichen.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.f3 d5 2.e4 dxe4: **3.Se2?** Antwort: **3...exf3 4.gxf3 e5 5.d4 Dh4+** (+3,4 für dich).
+- Nach 1.f4 e5 2.fxe5 d6: **3.h3?** Antwort: **3...Dh4+ 4.g3 Dxg3#** (Matt für dich).
+- Nach 1.g4 d5 2.Lg2 Lxg4: **3.f3?** Antwort: **3...Lh5 4.Sh3 e5 5.0-0 Sc6** (+3,0 für dich).

@@ -47,3 +47,10 @@ text: Sweschnikow: Dein Springer sitzt auf d5, der andere geht über c2.
 ## Risiken
 - Bei entgegengesetzter Rochade zählt jedes Tempo.
 - Gegen 2...g6 mit frühem ...d5 ist die Stellung nur ausgeglichen.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 c5 2.Sf3: **2...c4?** Antwort: **3.Lxc4 e6 4.De2 a6 5.d4** (+3,7 für dich).
+- Nach 1.e4 c5 2.Sf3 g6 3.d4: **3...f5?** Antwort: **4.exf5 gxf5 5.dxc5 Sf6 6.Sc3** (+2,9 für dich).
+- Nach 1.e4 c5 2.Sf3 Sc6 3.d4: **3...Sf6?** Antwort: **4.e5 Sd5 5.c4 Sc7 6.d5** (+2,8 für dich).

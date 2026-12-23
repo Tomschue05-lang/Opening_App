@@ -58,10 +58,12 @@ text: Das Muster: Dd5+ trifft den König und den ungedeckten Springer.
 
 > Kein Zugzwang: Erst entwickeln, dann d4 oder f4.
 
-## Fallen und Strafen
-- **Lxf7+ Kxf7 Dd5+**: Holt oft Material zurück, wenn Schwarz früh auf e4 schlägt.
-- **...Dxf2 matt droht** nach Lh5-Manövern: f2 nie vergessen.
-- **Damen-Scherz 2...Df6 3.Sf3 Dg6**: 4.0-0 Dxe4?? 5.Lxf7+ und 6.Sg5+ gewinnt die Dame.
-
 ## Praxis statt Engine
 Die Engine sieht nur kleinen Vorteil. Für 500–1800 Elo ist der Aufbau ideal: Lc4, d3, Sf3, 0-0, c3, Te1.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 e5 2.Lc4 c6 3.Sf3: **3...Sh6?** Antwort: **4.Sxe5 De7 5.d4 d6 6.Lxh6** (+2,5 für dich).
+- Nach 1.e4 e5 2.Lc4 Lc5 3.Sf3: **3...h6?** Antwort: **4.Sxe5 Dg5 5.Lxf7+ Kd8 6.d4** (+4,0 für dich).
+- Nach 1.e4 e5 2.Lc4 Lc5 3.De2: **3...f6?** Antwort: **4.Lxg8 Txg8 5.Dc4 d5 6.Dxc5** (+5,2 für dich).

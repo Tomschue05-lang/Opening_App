@@ -47,3 +47,10 @@ text: Gegen ...Se4: b4 und Lb2 mit Blick auf g7.
 ## Risiken
 - Spiele nicht automatisch a3 und dann axb4.
 - Unterschätze den schwarzen Turm auf der h-Linie nicht.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.d4 Sf6 2.c4 e5 3.dxe5: **3...Le7?** Antwort: **4.exf6 Lxf6 5.Sf3 0-0 6.e3** (+7,8 für dich).
+- Nach 1.d4 Sf6 2.c4 e5 3.dxe5 Sg4 4.Lf4: **4...Sa6?** Antwort: **5.h3 g5 6.Lg3 Sh6 7.Sc3** (+3,4 für dich).
+- Nach 1.d4 Sf6 2.c4 e5 3.dxe5 Sg4 4.Lf4 g5 5.Lg3: **5...Lh6?** Antwort: **6.h3 Sxf2 7.Lxf2 Lg7 8.Sc3** (+7,4 für dich).

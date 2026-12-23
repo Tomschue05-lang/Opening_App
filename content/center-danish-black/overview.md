@@ -43,3 +43,10 @@ text: Weiß hat einen einzelnen Bauern auf d4. Alle deine Figuren zielen darauf.
 - Lange Rochade von Weiß bedeutet Angriff mit g4: Spiel aktiv dagegen.
 - Nach 4.e5 dxc3 musst du zuerst den König sichern.
 - In der Linie 4.Dxd4 Sf6 musst du mit ...Se4 aktiv bleiben.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 e5 2.d4 exd4 3.Dxd4 Sc6: **4.Sh3?** Antwort: **4...Sxd4 5.Ld3 d5 6.Lg5 f6** (+10,1 für dich).
+- Nach 1.e4 e5 2.d4 exd4 3.c3 d5: **4.c4?** Antwort: **4...dxe4 5.g3 Sc6 6.Lg2 Lb4+** (+7,0 für dich).
+- Nach 1.e4 e5 2.d4 exd4 3.c3 d5 4.exd5 Dxd5: **5.f3?** Antwort: **5...Sc6 6.Se2 d3 7.Le3 Lf5** (+2,6 für dich).

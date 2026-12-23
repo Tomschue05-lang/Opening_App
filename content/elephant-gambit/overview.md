@@ -45,9 +45,12 @@ text: Die Falle: Nach 5.Sc3? schlägt ...Dxe5 eine Figur.
 - Gegen 3.Sxe5 stehst du schlechter, aber mit Gegenspiel.
 - Spiel nicht blind ...e4 gegen jede Antwort.
 
-## Fallen und Strafen
-- **Frühes Dh5 gegen f7**: ...De7 oder ...g6 deckt und gewinnt Tempo.
-- **Ungedeckte Figuren auf e5**: ...De7 holt sie oft zurück.
-
 ## Praxis statt Engine
 Objektiv fragwürdig (Engine mag Weiß). Auf 500–1800 Elo erzeugt das Gambit trotzdem Fehler. Nur spielen, wenn du Verwicklungen magst.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 e5 2.Sf3 d5: **3.La6?** Antwort: **3...dxe4 4.Lb5+ c6 5.Sxe5 cxb5** (+7,3 für dich).
+- Nach 1.e4 e5 2.Sf3 d5 3.d4 dxe4: **4.Lb5+?** Antwort: **4...c6 5.Lc4 exf3 6.Dxf3 Sf6** (+6,0 für dich).
+- Nach 1.e4 e5 2.Sf3 d5 3.exd5 e4: **4.Lc4?** Antwort: **4...exf3 5.Dxf3 Ld6 6.d4 Se7** (+3,5 für dich).

@@ -41,3 +41,10 @@ text: Gegen 4...b6 hast du das Zentrum: rochieren, f4 und e5.
 ## Risiken
 - Gegen 4...d5 5.cxd5 exd5 ist die Stellung ausgeglichen.
 - Jage keine Bauern, solange dein König in der Mitte steht. Bring erst den Königsflügel heraus.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.d4 Sf6 2.c4 e6 3.Sc3 Lb4 4.Dc2: **4...e5?** Antwort: **5.dxe5 Sg4 6.Sf3 Sc6 7.Lg5** (+2,7 für dich).
+- Nach 1.d4 Sf6 2.c4 e6 3.Sc3 Lb4 4.Dc2 d5 5.cxd5: **5...h6?** Antwort: **6.Da4+ Ld7 7.Dxb4 exd5 8.e3** (+7,4 für dich).
+- Nach 1.d4 Sf6 2.c4 e6 3.Sc3 Lb4 4.Dc2 0-0 5.a3: **5...Sc6?** Antwort: **6.axb4 d5 7.Db1 Sxd4 8.e3** (+5,5 für dich).

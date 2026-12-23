@@ -59,3 +59,10 @@ text: Evans-Gambit: b4 lenkt den Läufer ab, dann c3 und d4 mit Tempo.
 - Nach 4.Sg5 solltest du 4...d5 kennen. 4...Lc5 (Traxler) greift f2 an.
 - Im Evans-Gambit fehlt dir ein Bauer: Ohne Initiative stehst du schlechter.
 - Fesselungen mit ...Lg4 gegen den Sf3 können lästig werden.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.b4: **4...Sge7?** Antwort: **5.bxc5 0-0 6.Sc3 d6 7.cxd6** (+7,0 für dich).
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 f5 4.d4: **4...Sh6?** Antwort: **5.Lg5 Se7 6.Lxh6 d6 7.Lg5** (+5,8 für dich).
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 h6 4.d4: **4...Le7?** Antwort: **5.Sxe5 Sxe5 6.dxe5 d6 7.Dd5** (+3,7 für dich).

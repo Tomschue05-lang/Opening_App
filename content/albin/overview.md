@@ -55,3 +55,10 @@ text: Schach! 7.Kxf2 verliert die Dame auf d1.
 
 ## Endspiel
 Werden die Damen früh getauscht, ist der Keil oft stark: Entwickle schnell und hol den Bauern zurück, dann steht es ausgeglichen.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.d4 d5 2.c4 e5: **3.c5?** Antwort: **3...exd4 4.e3 Lxc5 5.exd4 Lb6** (+2,1 für dich).
+- Nach 1.d4 d5 2.c4 e5 3.cxd5 Dxd5: **4.f4?** Antwort: **4...exd4 5.e3 Sc6 6.Sc3 De6** (+2,5 für dich).
+- Nach 1.d4 d5 2.c4 e5 3.e3 exd4: **4.Sd2?** Antwort: **4...dxe3 5.fxe3 Sf6 6.Sgf3 Sc6** (+2,9 für dich).

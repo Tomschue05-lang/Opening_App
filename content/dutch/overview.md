@@ -33,9 +33,12 @@ text: Stonewall: Die Mauer sichert den Springer auf e4.
 
 > Merke: Erst e4 sichern, dann den Königsflügel angreifen.
 
-## Fallen und Strafen
-- **Lg5 gegen den Sf6**: nach ...Se4 oder ...d6 nicht in eine Fesselung laufen; e3-Aufbau ist harmlos.
-- **...e5-Hebel**: erst mit Turm und Dame vorbereiten.
-
 ## Praxis statt Engine
 Ehrgeizig und asymmetrisch: ...Sf6, ...e6, ...Le7, 0-0, ...d6, ...De8, ...Dh5.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.d4 f5 2.e4 fxe4: **3.f4?** Antwort: **3...d5 4.c4 e6 5.cxd5 exd5** (+2,5 für dich).
+- Nach 1.d4 f5 2.Lg5 Sf6 3.Lxf6 exf6 4.e3 d5: **5.e4?** Antwort: **5...fxe4 6.c4 Lb4+ 7.Sc3 0-0** (+2,2 für dich).
+- Nach 1.d4 f5 2.Sc3 Sf6 3.Lg5 e6 4.e4 fxe4 5.Sxe4 Le7: **6.Sh3?** Antwort: **6...Sxe4 7.Lxe7 Dxe7 8.Ld3 Sf6** (+6,7 für dich).

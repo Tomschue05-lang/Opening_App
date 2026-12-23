@@ -53,3 +53,10 @@ Die Engine sieht Weiß meist leicht vorn. Das ist der Preis für ein Spiel, in d
 - Weiß hat einen Raumvorteil, du musst genau spielen.
 - Du verlierst Tempi mit dem Springer.
 - Vierbauernangriff ist scharf und gut vorbereitet.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 Sf6 2.e5 Sd5 3.Lc4 Sb6: **4.Sh3?** Antwort: **4...Sxc4 5.De2 d5 6.Sf4 Sc6** (+7,3 für dich).
+- Nach 1.e4 Sf6 2.Sf3 Sxe4 3.Lc4 d5: **4.Sa3?** Antwort: **4...dxc4 5.De2 Sd6 6.Sxc4 Le6** (+7,4 für dich).
+- Nach 1.e4 Sf6 2.e5 Sd5 3.Sc3 Sxc3: **4.Sf3?** Antwort: **4...Sxd1 5.Kxd1 d6 6.Ke1 Dd7** (+9,1 für dich).

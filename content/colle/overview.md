@@ -34,9 +34,12 @@ text: Ld3 zielt auf h7, e4 ist der Durchbruch.
 ## Risiken
 - Zu früh e4 verliert Material, wenn die Figuren nicht stehen.
 
-## Fallen und Strafen
-- **e4 ohne Vorbereitung**: erst Sbd2, dann e4.
-- **Ld3 gegen h7**: nach ...0-0 und e4-e5 droht oft Lxh7+.
-
 ## Praxis statt Engine
 Gleicher Aufbau gegen fast alles: d4, Sf3, e3, Ld3, 0-0, Sbd2, e4.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.d4 d5 2.Sf3 Sf6 3.e3 Lf5 4.Ld3: **4...Sbd7?** Antwort: **5.Lxf5 e6 6.Ld3 c5 7.Lb5** (+7,8 für dich).
+- Nach 1.d4 Sf6 2.Sf3 e6 3.e3 b6 4.Ld3: **4...e5?** Antwort: **5.dxe5 Sg8 6.Sc3 Sc6 7.0-0** (+4,0 für dich).
+- Nach 1.d4 d5 2.Sf3 Sf6 3.e3 Lg4 4.Ld3 Sbd7 5.h3: **5...h6?** Antwort: **6.hxg4 Sxg4 7.c4 e6 8.cxd5** (+7,4 für dich).

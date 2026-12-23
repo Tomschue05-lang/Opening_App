@@ -64,3 +64,7 @@ Ablauf je Opening: 1. jeder Halbzug mit Idee und Drohung, 2. häufige Amateurfeh
 Iteration 1: jeder Halbzug kommentiert (aus der Stellung erzeugt, Drohungen von Stockfish).
 
 `alekhine-white`, `benoni-white`, `bishops-opening-black`, `budapest-white`, `caro-kann-advance`, `center-danish-black`, `d4-sidelines-white`, `d4-systems-black`, `dutch-white`, `e4-sidelines-white`, `early-queen-black`, `english-black`, `englund-gambit-white`, `flank-black`, `four-knights-black`, `french-advance`, `gruenfeld-white`, `italian-black`, `kings-gambit-black`, `kings-indian-saemisch`, `kings-knight-sidelines`, `london-black`, `nimzo-indian-white`, `petrov-white`, `philidor-white`, `pirc-modern-white`, `ponziani-black`, `reti-black`, `ruy-lopez-black`, `scotch-black`, `sicilian-open`, `vienna-black`
+
+## Iteration 2: Fallen (alle Openings)
+
+Je Opening bis zu 3 naheliegende Gegnerzüge, die laut Stockfish mindestens zwei Bauern kosten, mit Widerlegung in `overview.md` („Fallen zum Bestrafen“). Ungeprüfte Fallen-Abschnitte aus Iteration 1 wurden ersetzt (behalten bei Albin, Alekhine, Alien, Benko, Benoni).

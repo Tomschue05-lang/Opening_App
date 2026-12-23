@@ -24,3 +24,10 @@ text: Entwicklung mit Tempo: Lc4 zielt auf f7, De2 und Td1 folgen.
 ## Schwächen
 - Bei genauer Verteidigung bleibt ein Bauer weniger.
 - Du musst die Initiative halten, sonst gerät der Angriff ins Stocken.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 c5 2.d4: **2...f6?** Antwort: **3.dxc5 b6 4.cxb6 Dxb6 5.Sf3** (+2,7 für dich).
+- Nach 1.e4 c5 2.d4 cxd4 3.c3 dxc3 4.Sxc3: **4...f5?** Antwort: **5.exf5 Sf6 6.g4 h6 7.Lg2** (+2,5 für dich).
+- Nach 1.e4 c5 2.d4 cxd4 3.c3 Sf6 4.e5: **4...Sc6?** Antwort: **5.exf6 gxf6 6.cxd4 d5 7.Sf3** (+5,5 für dich).

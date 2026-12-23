@@ -44,3 +44,10 @@ text: Gegen 2...Sf6: c4 vertreibt den Springer, du hast zwei Bauern im Zentrum.
 ## Risiken
 - Die Dame nicht planlos jagen: Entwicklung geht vor.
 - Gegen Portugiesisch 3...Lg4 nicht gierig werden, erst sicher rochieren.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 d5 2.exd5 Dxd5 3.Sc3: **3...Sh6?** Antwort: **4.Sxd5 Kd8 5.d4 Lg4 6.f3** (+10,6 für dich).
+- Nach 1.e4 d5 2.exd5 Dxd5 3.Sc3 Da5 4.d4: **4...f5?** Antwort: **5.Sf3 e6 6.Lc4 Sf6 7.De2** (+4,0 für dich).
+- Nach 1.e4 d5 2.exd5 Dxd5 3.Sc3 Dd6 4.d4: **4...c5?** Antwort: **5.Sb5 Dd8 6.Lf4 Sa6 7.dxc5** (+3,9 für dich).

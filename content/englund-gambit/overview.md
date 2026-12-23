@@ -46,9 +46,12 @@ text: Die Hauptfalle: Nach 8.Dxc3 setzt ...Dc1 matt.
 - Lauf nicht mit der Dame Bauern hinterher, wenn Weiß entwickelt ist.
 - Wenn Weiß 4.Dd5 oder 4.Sc3 spielt, musst du genau weiterspielen.
 
-## Fallen und Strafen
-- **...De7, ...Db4+, Dxb2**: Weiß muss genau reagieren (Lc3 und Sc3), sonst gewinnt Schwarz den Turm.
-- **Verteidigt Weiß richtig**, bist du schlechter. Kenne die Rückzüge.
-
 ## Praxis statt Engine
 Für schnelle Partien eine Falle, keine Grundlage. Im Turnier besser 1...d5 oder 1...Sf6.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.d4 e5 2.Sf3 e4: **3.Lg5?** Antwort: **3...f6 4.Lf4 exf3 5.e4 Sc6** (+4,0 für dich).
+- Nach 1.d4 e5 2.e4 exd4 3.c3 d5: **4.c4?** Antwort: **4...dxe4 5.Sd2 Sf6 6.Se2 Sc6** (+6,5 für dich).
+- Nach 1.d4 e5 2.e4 exd4 3.Dxd4 Sc6: **4.Sh3?** Antwort: **4...Sxd4 5.Ld3 d5 6.Lg5 f6** (+10,3 für dich).

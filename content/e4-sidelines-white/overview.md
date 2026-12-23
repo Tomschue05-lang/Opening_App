@@ -41,3 +41,10 @@ text: Gegen Nimzowitsch mit ...e5 wächst dein Raum am Damenflügel.
 ## Risiken
 - Nach 2...e6 und ...Dh4 musst du genau rochieren.
 - Bauern nicht vorschieben, solange Figuren fehlen.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 a6 2.d4: **2...f5?** Antwort: **3.exf5 Sf6 4.Sf3 e6 5.fxe6** (+3,1 für dich).
+- Nach 1.e4 Sc6 2.d4 e5 3.d5: **3...Sge7?** Antwort: **4.dxc6 Sxc6 5.Le2 Lc5 6.Sc3** (+6,3 für dich).
+- Nach 1.e4 b6 2.d4 Lb7 3.Ld3 e6 4.Sf3: **4...e5?** Antwort: **5.Sxe5 Sc6 6.Sxc6 dxc6 7.Le3** (+3,5 für dich).

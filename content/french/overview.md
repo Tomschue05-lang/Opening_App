@@ -48,3 +48,10 @@ text: Steinitz-Variante: ...c5 gegen die Basis, später ...f6 gegen die Spitze. 
 - Spiel nicht zu passiv: Ohne ...c5 und ...f6 erdrückt dich Weiß.
 - Achte auf das Läuferopfer Lxh7+ (der griechische Geschenkangriff), wenn dein König auf g8 steht.
 - Nicht auf ...Sxd4 nehmen, wenn Lb5+ die Dame gewinnt.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 e6 2.Sf3 d5: **3.Sa3?** Antwort: **3...dxe4 4.Sg1 Sc6 5.d3 Sf6** (+3,0 für dich).
+- Nach 1.e4 e6 2.d4 d5: **3.f4?** Antwort: **3...dxe4 4.Sd2 f5 5.Sc4 Sf6** (+2,4 für dich).
+- Nach 1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Sc6: **5.f3?** Antwort: **5...cxd4 6.f4 dxc3 7.Sxc3 Lc5** (+2,0 für dich).

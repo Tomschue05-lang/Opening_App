@@ -36,11 +36,13 @@ text: Nach 5.Sxf3: schnelle Entwicklung gegen den König.
 - Ohne Initiative stehst du ein Bauer schlechter.
 - Gegen 4...e6 und 4...Lf5 gibt es ruhigere Antworten, die du kennen musst.
 
-## Fallen und Strafen
-- **Frühes ...Lg4**: nach h3 Lh5 g4 Lg6 jagst du den Läufer und gewinnst Raum.
-- **Sorgloses ...g6**: Bg5/Bf4 mit Dd2 und 0-0-0 oder 0-0, dann f-Linie gegen f7.
-- **Schwarz gibt den Bauern zurück**: nimm die Entwicklung, nicht den Bauern hinterher.
-
 ## Vorteile und Nachteile
 - **Pro**: offene Linien, klarer Angriffsplan, wenig Theorie für den Gegner.
 - **Contra**: ein Bauer weniger; gute Verteidiger kommen auf gleich oder besser. Auf 500–1800 Elo selten.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.d4 d5 2.e4: **2...f5?** Antwort: **3.exd5 Sf6 4.Lb5+ c6 5.dxc6** (+2,8 für dich).
+- Nach 1.d4 d5 2.e4 c6 3.Sc3: **3...f6?** Antwort: **4.exd5 cxd5 5.Dh5+ g6 6.Dxd5** (+3,1 für dich).
+- Nach 1.d4 d5 2.e4 e6 3.Sc3: **3...e5?** Antwort: **4.exd5 exd4 5.Dxd4 Sf6 6.Lf4** (+3,0 für dich).

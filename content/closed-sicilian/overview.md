@@ -25,9 +25,12 @@ text: Der Läufer auf g2 zielt auf b7, f4 folgt als Hebel.
 - Schwarz kann mit ...b5 und ...Sd4 am Damenflügel kontern.
 - Ohne klaren Plan wirkt die Stellung passiv.
 
-## Fallen und Strafen
-- **Zu frühes f5**: nur mit fertiger Entwicklung, sonst läuft ...exf5 gegen dich.
-- **...d5 von Schwarz**: nimm, und nutze den Lg2 auf der Diagonale.
-
 ## Praxis statt Engine
 Kaum Theorie, klarer Plan: g3, Lg2, d3, f4, Sf3, Dann Königsangriff.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 c5 2.Sc3: **2...c4?** Antwort: **3.Sf3 e6 4.Lxc4 Sf6 5.De2** (+3,4 für dich).
+- Nach 1.e4 c5 2.Sc3 a6 3.g3 b5 4.Lg2: **4...Sf6?** Antwort: **5.e5 Sc6 6.exf6 gxf6 7.Sf3** (+7,2 für dich).
+- Nach 1.e4 c5 2.Sc3 e6 3.g3 d5 4.exd5: **4...Se7?** Antwort: **5.Lb5+ Sd7 6.dxe6 fxe6 7.Dh5+** (+2,6 für dich).

@@ -49,3 +49,10 @@ text: Der Bauer greift den Springer an und nimmt Weiß Raum.
 
 ## Risiken
 - Nach 2.d3 und 9.d4 musst du ...Sb4 finden, sonst steht Weiß besser.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.c4 e5 2.d3 Sf6: **3.c5?** Antwort: **3...Lxc5 4.e3 Sc6 5.Le2 0-0** (+2,9 für dich).
+- Nach 1.c4 e5 2.d4 exd4 3.Dxd4 Sc6: **4.Sh3?** Antwort: **4...Sxd4 5.Kd1 d5 6.Lg5 f6** (+10,9 für dich).
+- Nach 1.c4 e5 2.Sc3 Sf6 3.g3 d5: **4.e3?** Antwort: **4...d4 5.Sa4 Sc6 6.a3 dxe3** (+2,1 für dich).

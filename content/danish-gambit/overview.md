@@ -47,10 +47,12 @@ text: Abgelehnt mit 3...d5: Schwarz kontert im Zentrum. Ruhig zurückschlagen, d
 - Rochiere rechtzeitig, sonst kontert Schwarz mit Schachs auf der e-Linie.
 - Gegen 3...d5 ist ein ruhiges Spiel besser als ein erzwungener Angriff.
 
-## Fallen und Strafen
-- **Lxf7+ Kxf7 Dd8 ... Lb4+**: Schwarz muss genau sein; der Damentausch holt Material zurück.
-- **Schwarz nimmt beide Bauern**: Die zwei Läufer auf b2 und c4 gehen gegen f7 und g7.
-- **...d5-Rückgabe**: Die beste Verteidigung; rechne dann mit ruhigem Endspiel.
-
 ## Praxis statt Engine
 Die Engine sieht Schwarz vorne. Auf 500–1800 Elo ist der Angriff sehr gefährlich, wenn man die Pläne kennt.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 e5 2.d4: **2...Sa6?** Antwort: **3.dxe5 d6 4.Lxa6 bxa6 5.Sf3** (+2,8 für dich).
+- Nach 1.e4 e5 2.d4 exd4 3.c3 d5 4.exd5: **4...Lb4?** Antwort: **5.Da4+ Sd7 6.Dxb4 Sgf6 7.cxd4** (+6,9 für dich).
+- Nach 1.e4 e5 2.d4 exd4 3.c3 dxc3 4.Lc4: **4...f5?** Antwort: **5.Sxc3 Lb4 6.Lxg8 Txg8 7.Sh3** (+2,4 für dich).

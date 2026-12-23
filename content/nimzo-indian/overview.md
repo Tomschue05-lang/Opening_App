@@ -45,9 +45,12 @@ text: Rubinstein: ...d5 und ...c5 gegen das weiße Zentrum.
 - Zähle die Tempi: Weiß will mit e4 ein Zentrum bekommen.
 - Spiel nicht unüberlegt ...Lxc3+, wenn Weiß damit Zeit gewinnt.
 
-## Fallen und Strafen
-- **Doppelbauern c3/c4**: Ziele sie mit ...b6, ...La6, ...Sc6-a5 an.
-- **e4-Zentrum**: ...d6 und ...e5 blockieren es.
-
 ## Praxis statt Engine
 Sehr solide und strategisch lehrreich: erst Struktur, dann Figuren auf c4.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.d4 Sf6 2.c4 e6 3.Sc3 Lb4 4.a3 Lxc3+: **5.Ld2?** Antwort: **5...Lxb2 6.Tb1 Lxd4 7.g3 Lc5** (+8,8 für dich).
+- Nach 1.d4 Sf6 2.c4 e6 3.Sc3 Lb4 4.Lg5 h6: **5.Sh3?** Antwort: **5...hxg5 6.Sxg5 c5 7.d5 exd5** (+6,9 für dich).
+- Nach 1.d4 Sf6 2.c4 e6 3.Sc3 Lb4 4.Dc2 c5: **5.Lg5?** Antwort: **5...cxd4 6.Lxf6 gxf6 7.a3 Da5** (+2,9 für dich).

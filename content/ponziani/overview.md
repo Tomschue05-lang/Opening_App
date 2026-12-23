@@ -18,3 +18,10 @@ text: Ponziani: c3 bereitet d4 vor.
 - Stärke: Du kennst die Pläne, wenig Theorie nötig.
 - Schwäche: Der Sb1 hat nicht das Feld c3.
 - Chance: Gegen 3...Sf6 4.d4 Sxe4 5.d5 gewinnst du Raum.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 e5 2.Sf3 Sc6 3.c3 d5 4.Da4: **4...Sh6?** Antwort: **5.Lb5 Sg4 6.Lxc6+ bxc6 7.Dxc6+** (+2,0 für dich).
+- Nach 1.e4 e5 2.Sf3 Sc6 3.c3 d6 4.d4: **4...Le6?** Antwort: **5.d5 Ld7 6.dxc6 Lxc6 7.Dc2** (+6,2 für dich).
+- Nach 1.e4 e5 2.Sf3 Sc6 3.c3 f5 4.d4: **4...h6?** Antwort: **5.Sxe5 Sxe5 6.dxe5 De7 7.Dh5+** (+2,9 für dich).

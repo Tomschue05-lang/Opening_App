@@ -48,3 +48,10 @@ text: Englischer Angriff: Weiß rochiert lang und stürmt mit g4. Dein Ziel ist 
 - Bei entgegengesetzten Rochaden zählt jedes Tempo: wer zuerst angreift, gewinnt.
 - Achte auf Opfer auf e6, d5 und b5 (Sd5, Sf5, Lxb5).
 - Gegen Anti-Sizilianer (Alapin, Morra, Grand Prix, Geschlossen) brauchst du eigene Pläne.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 c5 2.d4 cxd4: **3.Lb5?** Antwort: **3...Da5+ 4.c3 Dxb5 5.cxd4 d5** (+5,7 für dich).
+- Nach 1.e4 c5 2.Sf3 Sc6 3.c3 d5: **4.La6?** Antwort: **4...dxe4 5.Sg5 bxa6 6.Sxe4 e6** (+6,9 für dich).
+- Nach 1.e4 c5 2.Sf3 d6 3.d4 cxd4: **4.c4?** Antwort: **4...e5 5.c5 Sf6 6.Sbd2 Sbd7** (+2,6 für dich).

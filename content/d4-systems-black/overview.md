@@ -49,3 +49,10 @@ text: Trompowsky: Du hast das Läuferpaar, Weiß das Zentrum.
 ## Risiken
 - Pass auf Opfer auf h7 auf, sobald e4 oder Se5 kommt.
 - Im Gambit will Weiß über die f-Linie angreifen, also entwickle erst.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.d4 d5 2.Lg5 Sf6 3.Lxf6 exf6: **4.e4?** Antwort: **4...dxe4 5.Sc3 Lb4 6.Dd2 f5** (+2,5 für dich).
+- Nach 1.d4 Sf6 2.Lg5 e6 3.e4 h6: **4.Sh3?** Antwort: **4...hxg5 5.Sxg5 d5 6.Sc3 dxe4** (+6,7 für dich).
+- Nach 1.d4 d5 2.e4 dxe4 3.Sc3 Sf6 4.f3 exf3: **5.La6?** Antwort: **5...fxg2 6.Df3 gxh1=D 7.Lb5+ c6** (+10,3 für dich).

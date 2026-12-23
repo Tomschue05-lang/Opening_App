@@ -45,3 +45,10 @@ text: Falle: Dein Springer greift die Dame an und droht auf c2 zu gabeln.
 ## Risiken
 - Schlag nie mit ...exf4 nach 2...Sf6: e5 vertreibt deinen Springer.
 - Nach 4.fxe5 Sxe4 kenne 5.Df3 genau.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 e5 2.Sc3 Sf6 3.d3 d5: **4.Le3?** Antwort: **4...d4 5.Sf3 dxe3 6.fxe3 Sc6** (+6,7 für dich).
+- Nach 1.e4 e5 2.Sc3 Sf6 3.f4 d5: **4.Sh3?** Antwort: **4...Sxe4 5.Df3 Sc6 6.Lb5 Dh4+** (+2,4 für dich).
+- Nach 1.e4 e5 2.Sc3 Sf6 3.f4 d5 4.fxe5 Sxe4: **5.La6?** Antwort: **5...Sxc3 6.dxc3 Sxa6 7.Se2 Lg4** (+8,0 für dich).

@@ -54,3 +54,10 @@ Zwei Übergänge kennst du schon:
 ## Risiken
 - Wer nur aufbaut und keinen Hebel zieht, steht passiv.
 - ...Db6 erst, wenn dein Läufer draußen ist und b7 nicht hängt.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.d4 d5 2.e3 Lf5 3.Ld3 Lxd3: **4.Sh3?** Antwort: **4...La6 5.e4 e6 6.e5 Sd7** (+7,8 für dich).
+- Nach 1.d4 d5 2.e4 dxe4 3.Sc3 Sf6 4.f3 exf3: **5.La6?** Antwort: **5...fxg2 6.Df3 gxh1=D 7.Dxh1 Sxa6** (+10,5 für dich).
+- Nach 1.d4 d5 2.Lf4 c6 3.e3 Lf5 4.c4 e6: **5.Sa3?** Antwort: **5...Da5+ 6.Ke2 Lxa3 7.bxa3 dxc4** (+1,9 für dich).

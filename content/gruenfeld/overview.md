@@ -27,3 +27,10 @@ text: Abtauschvariante: Weiß hat ein großes Zentrum, dein Läufer zielt auf c3
 ## Schwächen
 - Viel Theorie in der Abtauschvariante.
 - Weiß hat lange Zeit mehr Raum.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.d4 Sf6 2.c4 g6 3.Sc3 d5 4.Sf3 Lg7: **5.e4?** Antwort: **5...dxe4 6.Se5 c5 7.d5 0-0** (+2,0 für dich).
+- Nach 1.d4 Sf6 2.c4 g6 3.Sc3 d5 4.cxd5 Sxd5 5.e4 Sxc3: **6.Sh3?** Antwort: **6...Sxd1 7.Sf4 Dxd4 8.Se2 Dxf2+** (+10,0 für dich).
+- Nach 1.d4 Sf6 2.c4 g6 3.Sc3 d5 4.Sf3 Lg7 5.Db3 dxc4: **6.Lh6?** Antwort: **6...cxb3 7.Lxg7 Tg8 8.Lh6 bxa2** (+8,6 für dich).

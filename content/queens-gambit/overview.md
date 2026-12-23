@@ -46,3 +46,10 @@ text: Carlsbad-Struktur: Fesselung auf f6, Turm auf die c-Linie und später b4-b
 - Nach 2...dxc4 nicht stur den Bauern zurückholen: Entwicklung und e4 sind wichtiger.
 - Im Albin-Gegengambit droht die Lasker-Falle (Unterverwandlung in einen Springer).
 - Zu passives Spiel lässt Schwarz befreien und ausgleichen.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.d4 d5 2.c4 e5 3.dxe5: **3...Sh6?** Antwort: **4.cxd5 c6 5.Lxh6 gxh6 6.Sc3** (+3,6 für dich).
+- Nach 1.d4 d5 2.c4 Lf5 3.cxd5: **3...f6?** Antwort: **4.Sc3 e5 5.e4 exd4 6.Dxd4** (+4,1 für dich).
+- Nach 1.d4 d5 2.c4 Sc6 3.Sf3: **3...Ld7?** Antwort: **4.cxd5 Sb4 5.Sc3 c6 6.dxc6** (+5,2 für dich).

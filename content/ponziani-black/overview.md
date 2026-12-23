@@ -42,3 +42,10 @@ text: ...e4 greift den Springer an, du übernimmst das Zentrum.
 ## Risiken
 - Lerne die Zugfolge 6...Lxf2+ und 7...Lb6 genau.
 - Wenn dir das zu wild ist, kannst du 5...Se7 spielen.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 e5 2.Sf3 Sc6 3.c3 Sf6 4.d3 d5: **5.Sa3?** Antwort: **5...dxe4 6.Sg5 Lxa3 7.bxa3 exd3** (+3,8 für dich).
+- Nach 1.e4 e5 2.Sf3 Sc6 3.c3 Sf6 4.d4 Sxe4: **5.c4?** Antwort: **5...Lb4+ 6.Sbd2 Sxd4 7.Sxd4 exd4** (+4,0 für dich).
+- Nach 1.e4 e5 2.Sf3 Sc6 3.c3 Sf6 4.Lc4 Sxe4: **5.h4?** Antwort: **5...d5 6.Lb5 Ld6 7.d4 exd4** (+2,9 für dich).

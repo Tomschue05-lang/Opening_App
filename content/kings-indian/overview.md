@@ -51,9 +51,12 @@ text: Mar-del-Plata-Variante: Du stürmst mit ...f4 und ...g5, Weiß mit c5 am D
 - Spiel nicht zu früh ...exd4, sonst gibst du das Zentrum ohne Gegenspiel ab.
 - Gegen die Sämisch-Variante mit f3 und langer Rochade ist ...c5 oder ...c6 und ...b5 nötig.
 
-## Fallen und Strafen
-- **Zu spätes ...f5**: erst Zentrum klären, dann am Königsflügel angreifen.
-- **Weiß schiebt d5**: ...Se7 und ...f5 sind der Plan.
-
 ## Praxis statt Engine
 Engine gibt Weiß Plus, die Angriffspläne sind aber sehr lehrreich.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.d4 Sf6 2.Lf4 g6 3.e3 Lg7 4.Sf3 d6 5.Ld3 0-0: **6.d5?** Antwort: **6...Sxd5 7.c3 Sxf4 8.exf4 c5** (+3,6 für dich).
+- Nach 1.d4 Sf6 2.Sf3 g6 3.Lf4 Lg7 4.e3 d6 5.h3 0-0 6.Le2 c5: **7.e4?** Antwort: **7...cxd4 8.c3 e5 9.Lg5 Db6** (+2,4 für dich).
+- Nach 1.d4 Sf6 2.c4 g6 3.Sc3 Lg7 4.e4 d6 5.f3 0-0 6.Le3 c5: **7.f4?** Antwort: **7...Sg4 8.Ld2 cxd4 9.Sd5 e6** (+5,4 für dich).

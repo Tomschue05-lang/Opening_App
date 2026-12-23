@@ -46,3 +46,10 @@ text: Gegen 2...Sf6: Raum mit e5, dann nimmst du mit dem c-Bauern zurück und gr
 - Lass dir den Isolani nicht blockieren und abtauschen.
 - Gegen 2...d5 mit ...Dxd5 die Dame nicht zu früh angreifen, sonst steht sie auf a5 oder d8 gut.
 - Gegen 2...Sf6 nicht zu viele Bauernzüge: Entwicklung zuerst.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 c5 2.c3 d5 3.exd5: **3...f6?** Antwort: **4.Db3 Sd7 5.a4 Sb6 6.c4** (+2,6 für dich).
+- Nach 1.e4 c5 2.c3 d6 3.d4: **3...c4?** Antwort: **4.Sd2 g6 5.Lxc4 Sf6 6.Sgf3** (+3,1 für dich).
+- Nach 1.e4 c5 2.c3 e5 3.Sf3: **3...Sa6?** Antwort: **4.Sxe5 Sc7 5.Lc4 d5 6.Da4+** (+2,6 für dich).

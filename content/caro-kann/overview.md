@@ -76,10 +76,12 @@ seite: schwarz
 - Nach 4...Sd7 5.De2 ist 5...Sgf6?? 6.Sd6 matt, denn dein e-Bauer darf nicht schlagen: Hinter ihm steht der König, vor ihm auf der e-Linie die De2. Spiel zuerst ...Sdf6 oder ...e6.
 - Achte auf Opfer auf e6 und f7.
 
-## Fallen und Strafen
-- **4...Sd7 und zu frühes ...h6**: 5.Sg5 droht 6.Lc4 und Sxf7, erst ...Sgf6 und ...e6.
-- **2.Sc3/2.Sf3 mit frühem Qf3**: Der Plan ...Lf5/...Lg4, ...e6 reicht, kein Angriff nötig.
-- **Vorstoß 3.e5**: ...Lf5, ...e6, ...c5 und der Springer nach c6; nimm b2 nur, wenn du die Damen tauschen kannst.
-
 ## Praxis statt Engine
 Caro-Kann ist solide: Weiß hat selten mehr als +0,3. Auf 500–1800 Elo gewinnst du über die bessere Struktur, nicht über Angriff.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 c6 2.Sf3 d5: **3.Lb5?** Antwort: **3...dxe4 4.Le2 exf3 5.Lxf3 Sf6** (+7,8 für dich).
+- Nach 1.e4 c6 2.Lc4 d5: **3.Sf3?** Antwort: **3...dxc4 4.h3 c5 5.Sa3 Sc6** (+6,4 für dich).
+- Nach 1.e4 c6 2.f4 d5: **3.f5?** Antwort: **3...dxe4 4.Sc3 Lxf5 5.g4 Le6** (+3,0 für dich).

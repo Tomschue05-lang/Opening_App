@@ -47,3 +47,10 @@ text: Die Gabel holt die Figur zurück: ein Bauer greift zwei an.
 - Nach 4.Lxf7+ geht der König nach g8, nicht nach e8.
 - Gegen 3.d4 rochiert Weiß lang: kontere mit ...c6 und ...d5.
 - Weiß droht später f4, behalte e5 im Blick.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 e5 2.Lc4 Sf6 3.Df3 Sc6: **4.Sh3?** Antwort: **4...Sd4 5.Dd1 d5 6.exd5 Lg4** (+4,0 für dich).
+- Nach 1.e4 e5 2.Lc4 Sf6 3.Sc3 Sxe4: **4.f3?** Antwort: **4...Sxc3 5.Lxf7+ Kxf7 6.dxc3 Dh4+** (+7,7 für dich).
+- Nach 1.e4 e5 2.Lc4 Sf6 3.Sf3 Sxe4 4.Sxe5 d5: **5.Sxf7?** Antwort: **5...De7 6.Se5 dxc4 7.d4 cxd3** (+5,7 für dich).

@@ -24,9 +24,12 @@ text: Hanham-Aufbau: Alles deckt e5.
 - Stärke: kaum Schwächen, klare Pläne.
 - Risiko: weniger Raum, passives Spiel bei Fehlern.
 
-## Fallen und Strafen
-- **Lc4 gegen f7**: ...Le7 und ...0-0 vor allem anderen.
-- **Zu frühes ...exd4**: gibt Weiß Raum.
-
 ## Praxis statt Engine
 Solide und eng: ...d6, ...Sf6, ...Sbd7, ...Le7, ...0-0, ...c6.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 e5 2.Sf3 d6 3.d4 exd4: **4.c4?** Antwort: **4...c5 5.g3 Sc6 6.Lg2 g6** (+2,2 für dich).
+- Nach 1.e4 e5 2.Sf3 d6 3.d4 exd4 4.Dxd4 Sc6: **5.La6?** Antwort: **5...Sxd4 6.Sxd4 bxa6 7.Ld2 c5** (+10,4 für dich).
+- Nach 1.e4 e5 2.Sf3 d6 3.d4 exd4 4.Sxd4 Sf6: **5.e5?** Antwort: **5...dxe5 6.Sb3 Dxd1+ 7.Kxd1 Sc6** (+3,0 für dich).

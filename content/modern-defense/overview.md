@@ -39,9 +39,12 @@ text: Klassisch: Läufer fesselt den Sf3, dann ...e5 gegen d4.
 - Gegen den 150-Angriff droht Lh6 und ein schneller Angriff.
 - Passives Spiel ohne Hebel wird gefährlich.
 
-## Fallen und Strafen
-- **e5 zu früh**: ...dxe5 und ...Sd5/...Se4 nutzen die Lücken.
-- **Offener König**: Lh6 tauscht den Lg7, danach h4-h5.
-
 ## Praxis statt Engine
 Flexibel: ...g6, ...Lg7, ...d6, dann ...e5 oder ...c5.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 g6 2.d4 Lg7 3.c4 d6: **4.Sd2?** Antwort: **4...Lxd4 5.Se2 Lg7 6.Sc3 b6** (+1,9 für dich).
+- Nach 1.e4 g6 2.d4 Lg7 3.e5 d6: **4.Sh3?** Antwort: **4...dxe5 5.dxe5 Dxd1+ 6.Kxd1 Lxe5** (+2,3 für dich).
+- Nach 1.e4 g6 2.Lc4 Lg7 3.Df3 e6: **4.e5?** Antwort: **4...Sc6 5.d4 Sxd4 6.De4 Sc6** (+3,0 für dich).

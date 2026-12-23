@@ -46,3 +46,10 @@ text: Hauptlinie 3...d5: d3 vertreibt den Se4, Lc4 oder Le2 und 0-0 folgen. Rot:
 - Rochiere früh: Ein Schach auf h4 oder ein Läufer auf c5 kann schnell gefährlich werden.
 - Nach 3...exf4 musst du den Bauern zurückholen, sonst fehlt dir am Ende Material.
 - Nicht auf den Angriff verlassen, wenn das Zentrum offen ist: erst Entwicklung, dann f-Linie.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 e5 2.Sc3 Sf6 3.f4: **3...Le7?** Antwort: **4.fxe5 Sg8 5.Dg4 Kf8 6.d4** (+3,7 für dich).
+- Nach 1.e4 e5 2.Sc3 Lc5 3.Sf3: **3...Sh6?** Antwort: **4.Sxe5 Sc6 5.Sf3 Sd4 6.Se2** (+2,7 für dich).
+- Nach 1.e4 e5 2.Sc3 Sf6 3.f4 exf4 4.e5: **4...Lc5?** Antwort: **5.d4 Lb4 6.exf6 Dxf6 7.Ld3** (+5,2 für dich).

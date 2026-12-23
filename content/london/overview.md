@@ -34,9 +34,12 @@ text: Läufer f4 zielt auf c7, e3 öffnet den zweiten Läufer.
 ## Risiken
 - Zu passives Spiel lässt ...c5 und ...Db6 stark wirken. Achte auf b2.
 
-## Fallen und Strafen
-- **...Qb6 gegen b2**: Qb3 oder b3 decken, nicht mit Sbd2 übersehen.
-- **Gegenläufer auf d6**: Lg3 weicht aus, hxg3 öffnet die h-Linie.
-
 ## Praxis statt Engine
 Ein Aufbau gegen alles: d4, Lf4, e3, Sf3, c3, Sbd2, Ld3, 0-0, dann Se5 und e4.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.d4 f5 2.Lf4: **2...h6?** Antwort: **3.e4 d6 4.Dh5+ Kd7 5.Dxf5+** (+3,8 für dich).
+- Nach 1.d4 f5 2.Lf4 Sf6 3.e3: **3...e5?** Antwort: **4.dxe5 Se4 5.Sd2 d5 6.exd6** (+2,9 für dich).
+- Nach 1.d4 d5 2.Lf4 Sf6 3.e3 Lf5 4.Sf3 e6 5.Sh4: **5...Lc5?** Antwort: **6.Sxf5 Lf8 7.Sg3 Sbd7 8.a4** (+7,4 für dich).

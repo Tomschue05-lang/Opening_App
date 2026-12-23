@@ -49,3 +49,10 @@ text: Schach und Angriff auf e5: Der Läufer geht verloren.
 ## Risiken
 - Nimm b2 nur, wenn du Sb5 oder Tb1 berechnet hast.
 - Nach 3.dxc5 mit ...e5 musst du genau weiterspielen, sonst bleibt nur der Minusbauer.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.d4 Sf6 2.Lf4 c5 3.c3 cxd4: **4.Sd2?** Antwort: **4...dxc3 5.bxc3 g6 6.Le5 Lg7** (+2,6 für dich).
+- Nach 1.d4 Sf6 2.Lf4 c5 3.e3 Db6: **4.d5?** Antwort: **4...Dxb2 5.Sd2 Sxd5 6.Tb1 Dc3** (+1,9 für dich).
+- Nach 1.d4 d5 2.Lf4 c5 3.dxc5 Sc6: **4.f3?** Antwort: **4...e5 5.Le3 d4 6.Lf2 Lxc5** (+2,4 für dich).

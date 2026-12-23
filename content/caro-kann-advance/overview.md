@@ -46,3 +46,10 @@ text: Der Läufer auf g6 ist jetzt gefangen.
 ## Risiken
 - Nach 4.h4 und g4 wird dein eigener König luftig.
 - Nimmt die Dame b2, brauchst du schnelle Entwicklung für den Bauern.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 c6 2.d4 d5 3.e5 c5 4.dxc5 e6 5.Le3: **5...d4?** Antwort: **6.Dxd4 Dxd4 7.Lxd4 Se7 8.c3** (+3,1 für dich).
+- Nach 1.e4 c6 2.d4 d5 3.e5 Lf5 4.h4 h6 5.g4: **5...Sf6?** Antwort: **6.gxf5 Se4 7.e6 Dd6 8.Sc3** (+9,0 für dich).
+- Nach 1.e4 c6 2.d4 d5 3.e5 c5 4.dxc5 e6 5.Le3 Sd7 6.Lb5: **6...Ld6?** Antwort: **7.Lxd7+ Lxd7 8.cxd6 Sh6 9.Lxh6** (+8,9 für dich).

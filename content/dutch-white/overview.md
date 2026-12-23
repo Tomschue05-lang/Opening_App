@@ -48,3 +48,10 @@ text: Lc4 und Db3 verhindern die schwarze Rochade.
 ## Risiken
 - 4.e4 ist nur eine Falle. Nach 4...Lg7 ist es ausgeglichen, besser ist 4.Lg3.
 - Gegen ...f4 genau rechnen, bevor du den Läufer stehen lässt.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.d4 f5 2.Lg5: **2...e6?** Antwort: **3.Lxd8 Kxd8 4.g4 fxg4 5.e4** (+9,4 für dich).
+- Nach 1.d4 f5 2.Lg5 d5 3.e3: **3...h6?** Antwort: **4.Dh5+ Kd7 5.Sf3 De8 6.Se5+** (+5,8 für dich).
+- Nach 1.d4 f5 2.Lg5 d6 3.e3: **3...f4?** Antwort: **4.Lxf4 Sc6 5.Sf3 g6 6.Lc4** (+3,5 für dich).

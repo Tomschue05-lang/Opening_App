@@ -46,3 +46,10 @@ text: Lettisches Gambit: Der Läufer zielt auf f7, d4 stützt den Springer.
 ## Risiken
 - Nach Turmgewinn die Dame zurückholen, bevor du weiter schlägst.
 - Gegen 3...De7 nicht Dh5+ geben, sondern 4.Sf3.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 e5 2.Sf3 d5 3.exd5: **3...Ld7?** Antwort: **4.Sxe5 Sf6 5.Lc4 Ld6 6.d4** (+3,8 für dich).
+- Nach 1.e4 e5 2.Sf3 Ld6 3.Lc4: **3...f5?** Antwort: **4.d4 Sc6 5.Sg5 De7 6.Sf7** (+3,4 für dich).
+- Nach 1.e4 e5 2.Sf3 Df6 3.Lc4 Lc5 4.Sc3: **4...Sh6?** Antwort: **5.Sd5 Dg6 6.Sxc7+ Kd8 7.Sxa8** (+5,8 für dich).

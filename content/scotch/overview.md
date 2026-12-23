@@ -41,3 +41,10 @@ text: Mieses: e5 vertreibt den Springer und gewinnt Raum.
 - Raumvorteil führt oft zu Initiative.
 - Offene Stellung passt zu aktiven Figuren.
 - Risiko: Schwarz hat gesunde Struktur, wenn er ruhig bleibt.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 e5 2.Sf3 Sc6 3.d4: **3...Sge7?** Antwort: **4.d5 Sb8 5.Sxe5 d6 6.Sf3** (+3,0 für dich).
+- Nach 1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Lc5 5.Le3: **5...Sh6?** Antwort: **6.Sxc6 Dh4 7.Lxc5 Dxe4+ 8.Le3** (+7,0 für dich).
+- Nach 1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Lc4 Sf6 5.e5: **5...Le7?** Antwort: **6.exf6 Lxf6 7.0-0 d5 8.Lb3** (+5,1 für dich).

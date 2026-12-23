@@ -35,9 +35,12 @@ text: Der Lb2 drückt auf e5 und g7.
 - Zu passives Spiel überlässt Schwarz das Zentrum.
 - Der Lb2 kann durch ...f6 oder ...Sc6-d4 behindert werden.
 
-## Fallen und Strafen
-- **Lb2 schläft nicht**: ungedeckte Figuren auf der langen Diagonale rächen sich.
-- **Lb5 und Lxc6**: Doppelbauern als dauerhaftes Ziel.
-
 ## Praxis statt Engine
 Kaum Theorie: b3, Lb2, e3, Lb5/Le2, c4.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.b3 e6 2.Lb2: **2...Le7?** Antwort: **3.Lxg7 Lf6 4.Lxh8 Lxh8 5.c3** (+4,2 für dich).
+- Nach 1.b3 f5 2.Lb2: **2...h6?** Antwort: **3.e4 e6 4.Dh5+ Ke7 5.exf5** (+2,7 für dich).
+- Nach 1.b3 g6 2.Lb2: **2...Sh6?** Antwort: **3.Lxh8 f6 4.Lxf6 exf6 5.c4** (+5,9 für dich).

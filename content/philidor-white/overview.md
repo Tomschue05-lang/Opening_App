@@ -41,3 +41,10 @@ text: Opernpartie: Dame und Läufer zielen auf f7, b7 hängt auch.
 ## Risiken
 - Lass ...d5 nicht zu, sonst befreit sich Schwarz.
 - Opfer nur, wenn die schwarzen Figuren wirklich gefesselt sind.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 e5 2.Sf3 d6 3.d4: **3...d5?** Antwort: **4.dxe5 Le6 5.Sg5 Se7 6.Sxe6** (+2,8 für dich).
+- Nach 1.e4 e5 2.Sf3 d6 3.d4 exd4 4.Sxd4: **4...f6?** Antwort: **5.Sc3 Sc6 6.Lc4 Sxd4 7.Dxd4** (+2,8 für dich).
+- Nach 1.e4 e5 2.Sf3 d6 3.d4 Sd7 4.Lc4: **4...f5?** Antwort: **5.Sg5 Df6 6.Sf7 Sh6 7.Sxh8** (+5,1 für dich).

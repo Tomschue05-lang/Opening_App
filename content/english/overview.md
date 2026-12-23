@@ -30,3 +30,10 @@ text: c4 und das Fianchetto kontrollieren d5 und die Diagonale.
 
 ## Langfristige Chancen
 Mit dem Raum am Damenflügel und der Diagonale entstehen Chancen gegen Schwächen auf d6 und b7.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.c4 c6 2.e4 d5 3.exd5: **3...f6?** Antwort: **4.Sc3 e6 5.dxe6 Sa6 6.d4** (+2,8 für dich).
+- Nach 1.c4 d5 2.cxd5 Dxd5 3.Sc3: **3...Sh6?** Antwort: **4.Sxd5 Kd7 5.e4 Sg8 6.e5** (+10,2 für dich).
+- Nach 1.c4 e6 2.Sc3 d5 3.cxd5: **3...Lb4?** Antwort: **4.Da4+ c6 5.Dxb4 cxd5 6.d4** (+7,8 für dich).

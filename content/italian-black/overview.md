@@ -42,3 +42,10 @@ text: Greco-Gambit: Du hast einen Bauern mehr. Kämpfe um die weißen Felder.
 ## Risiken
 - Im Møller-Angriff muss jeder Zug sitzen: 9...Lf6, dann ...Se7 und ...d6.
 - Im 4.Sc3-Abspiel nach 8.Lg5 spiel ...h6 statt ...Lxf3.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.c3 Sf6: **5.Sa3?** Antwort: **5...Sxe4 6.0-0 Lxa3 7.bxa3 d5** (+1,9 für dich).
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.c3 Sf6 5.d4 exd4: **6.Ld2?** Antwort: **6...Sxe4 7.cxd4 Sxd4 8.Le3 Se6** (+3,0 für dich).
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.b4 Lxb4 5.c3 La5: **6.h4?** Antwort: **6...Sf6 7.Dc2 0-0 8.0-0 h6** (+2,3 für dich).

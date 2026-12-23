@@ -37,3 +37,10 @@ text: Typische Struktur: Der Lg7 und der Sf6 setzen e4 unter Druck.
 
 ## Praxis statt Engine
 Die Engine gibt Weiß +0,5 bis +1. Auf 500–1800 Elo gewinnt Benoni trotzdem oft: Dein Plan (...a6, ...b5, Läufer g7, Turm e8) ist klar, Weiß muss genau rechnen.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.d4 Sf6 2.c4 c5: **3.Sd2?** Antwort: **3...cxd4 4.g3 Sc6 5.Lg2 e5** (+2,2 für dich).
+- Nach 1.d4 Sf6 2.c4 c5 3.d5 e6 4.Sc3 exd5: **5.Sh3?** Antwort: **5...d4 6.Sd5 Sxd5 7.cxd5 d6** (+2,1 für dich).
+- Nach 1.d4 Sf6 2.c4 c5 3.d5 e6 4.Sc3 exd5 5.cxd5 d6 6.e4 g6 7.Lg5 h6: **8.Sf3?** Antwort: **8...hxg5 9.Sxg5 Lh6 10.Dd2 Sfd7** (+5,7 für dich).

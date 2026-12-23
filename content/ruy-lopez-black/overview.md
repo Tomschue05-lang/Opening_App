@@ -46,3 +46,10 @@ text: Abtausch: 5...Dd4 greift e5 und e4 an, den Bauern bekommst du zurück.
 ## Risiken
 - Im Marshall gibst du einen Bauern. Ohne Angriff stehst du schlechter.
 - Im Abtausch solltest du nicht passiv ins Bauernendspiel tauschen.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lb5 a6: **4.Sxe5?** Antwort: **4...axb5 5.Sf3 d5 6.exd5 Dxd5** (+6,5 für dich).
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.Lxc6 dxc6 5.Sxe5 Dd4: **6.Sxf7?** Antwort: **6...Dxe4+ 7.De2 Dxe2+ 8.Kxe2 Kxf7** (+6,3 für dich).
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.d3 b5: **6.Lh6?** Antwort: **6...bxa4 7.Lc1 d5 8.exd5 Dxd5** (+7,5 für dich).

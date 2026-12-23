@@ -36,9 +36,12 @@ text: Lb7 drückt auf e4, ...c5 greift d4 an.
 - Achte auf Lxh7+ nach ...Sf6, wenn ...g6 oder ...h6 fehlen.
 - Zu passives Spiel lässt Weiß ein starkes Zentrum aufbauen.
 
-## Fallen und Strafen
-- **Lb7 gegen e4**: ungedecktes e4 wird zum Ziel, ...Lb4 verstärkt.
-- **Zu passiv**: ...c5 rechtzeitig spielen.
-
 ## Praxis statt Engine
 Objektiv leicht für Weiß, praktisch ungewohnt. Aufbau: ...b6, ...Lb7, ...e6, ...c5.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 b6 2.Lc4 Lb7: **3.Sa3?** Antwort: **3...Lxe4 4.Sf3 e6 5.Sb1 c5** (+2,0 für dich).
+- Nach 1.e4 b6 2.d4 Lb7 3.d5 e6: **4.d6?** Antwort: **4...Lxd6 5.Ld3 Se7 6.Sf3 Sbc6** (+2,0 für dich).
+- Nach 1.e4 b6 2.d4 Lb7 3.Ld3 e6: **4.e5?** Antwort: **4...Lxg2 5.Dg4 Lxh1 6.Sc3 Lb7** (+6,6 für dich).

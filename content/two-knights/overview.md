@@ -41,3 +41,10 @@ text: Gegen Sg5: erst ...d5, dann der Springer jagt den Läufer.
 ## Risiken
 - Fried-Liver-Opfer auf f7 nach ...Sxd5.
 - Zu früher Bauerngewinn kostet Entwicklung.
+
+## Fallen zum Bestrafen
+Züge, die naheliegen und verlieren (mit Stockfish geprüft):
+
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 Sf6 4.d4 exd4: **5.Ld2?** Antwort: **5...Sxe4 6.0-0 d5 7.Lb5 Lc5** (+2,9 für dich).
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 Sf6 4.Sg5 d5: **5.Sc3?** Antwort: **5...dxc4 6.d3 h6 7.Sf3 Lb4** (+8,3 für dich).
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 Sf6 4.Sg5 Lc5: **5.f3?** Antwort: **5...0-0 6.c3 Lb6 7.Db3 d5** (+2,8 für dich).
