@@ -1,0 +1,20 @@
+[Event "Nimzo-Indian Defense: Hauptlinie 4...0-0 5.a3 Lxc3+ 6.Dxc3"]
+[Result "*"]
+
+1. d4 { Zentrum besetzen, die Diagonale des Lc1 geht auf. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... Nf6
+2. c4 { Dein c-Bauer bestreitet das Feld d5. [%cal Gc4d5] [%hint Gewinne Raum am Damenflügel.] }
+2... e6
+3. Nc3 { Der Springer stützt e4, lässt sich aber fesseln. [%cal Gc3e4] [%hint Entwickle den Damenspringer.] }
+3... Bb4
+4. Qc2 { Die Dame deckt c3, deine Bauern bleiben heil. [%cal Gc2c3] [%hint Sichere deinen gefesselten Springer.] }
+4... O-O
+5. a3 { Du fragst den Läufer: tauschen oder zurück? [%cal Ga3b4] [%hint Stoß den Läufer mit einem Randbauern.] }
+( 5. e4 )
+5... Bxc3+
+6. Qxc3 { Der Bauernaufbau bleibt heil, du hast beide Läufer. [%cal Gc3g7] [%hint Nimm mit der stärksten Figur zurück.] }
+6... d5
+7. Nf3 { Entwickle in Ruhe, der Springer deckt d4. [%cal Gf3d4] [%hint Bring den Königsspringer heraus.] }
+7... b6
+8. Bg5 { Der Läufer fesselt den Sf6 an die Dame. [%cal Gg5d8] [%hint Bind den Springer an die Dame.] }
+*

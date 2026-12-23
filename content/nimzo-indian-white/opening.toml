@@ -1,0 +1,112 @@
+name = "Nimzo-Indian Defense"
+side = "white"
+description = "1.d4 Sf6 2.c4 e6 3.Sc3 Lb4 4.Dc2: Du vermeidest den Doppelbauern, behältst oft das Läuferpaar und spielst sehr solide."
+parent = "nimzo-indian"
+parent_group = "andere-seite"
+
+[[groups]]
+id = "rochade"
+name = "4...0-0 5.a3"
+description = "Du befragst den Läufer und bekommst das Läuferpaar."
+
+[[groups]]
+id = "c5"
+name = "4...c5 5.dxc5"
+description = "Schwarz greift mit ...c5 an, du nimmst und entwickelst."
+
+[[groups]]
+id = "d5"
+name = "4...d5 5.cxd5"
+description = "Das Zentrum öffnet sich, Figuren kommen schnell ins Spiel."
+
+[[groups]]
+id = "andere"
+name = "4...b6, 4...Lxc3+ und 4...Sc6"
+description = "Seltenere Antworten mit festen Plänen."
+
+[[variations]]
+id = "haupt-a3"
+file = "haupt-a3.pgn"
+group = "rochade"
+title = "Hauptlinie 4...0-0 5.a3 Lxc3+ 6.Dxc3"
+intro = "Du holst dir das Läuferpaar und entwickelst ohne Eile."
+quiz = "Welcher Bauerntausch öffnet deinen Läufern die Stellung? [%cal Gc4d5]"
+[variations.summary]
+why = "Mit zwei Läufern steht dein Spiel auf Dauer etwas angenehmer."
+my_ideas = ["e3 öffnet den Weg für den Lf1 [%cal Ge2e3]", "Td1 besetzt die d-Linie [%cal Ga1d1]", "cxd5 öffnet Linien für die Läufer [%cal Gc4d5]"]
+opponent_ideas = ["...dxc4 und ...La6 zielen auf c4 [%cal Rd5c4]", "...Sbd7 und ...c5 öffnen schnell [%cal Rc7c5]"]
+continuation = "8...dxc4 9.Dxc4 La6 10.Da4: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "c5-dxc5"
+file = "c5-dxc5.pgn"
+group = "c5"
+title = "4...c5 5.dxc5: Berliner Variante"
+intro = "Schwarz greift d4 an, du schlägst auf c5 und entwickelst."
+[variations.summary]
+why = "Der Sf6 ist gefesselt, und du bekommst leichtes Spiel."
+my_ideas = ["e3 und Le2, dann kurz rochieren [%cal Ge2e3]", "Td1 drückt auf der d-Linie [%cal Ga1d1]", "e4 baut später das Zentrum auf [%cal Ge2e4]"]
+opponent_ideas = ["...d5 schlägt im Zentrum zurück [%cal Rd7d5]", "...Sc6 entwickelt den zweiten Springer [%cal Rb8c6]"]
+continuation = "8...d5 9.e3 Le7 10.Td1: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "d5-exd5"
+file = "d5-exd5.pgn"
+group = "d5"
+title = "4...d5 5.cxd5 exd5: Noa-Variante"
+intro = "Schwarz öffnet das Zentrum, du fesselst und gewinnst einen Bauern."
+quiz = "Wie beginnt dein Königsspringer den Weg nach d4? [%cal Gg1f3]"
+[variations.summary]
+why = "Schwarz muss um den Bauern kämpfen, hat aber Gegenspiel."
+my_ideas = ["e3 öffnet den Weg für den Lf1 [%cal Ge2e3]", "Lange Rochade bringt den Turm auf d1 [%cal Ge1c1]", "Sf3 und Sd4 blockieren d5 [%cal Gg1f3]"]
+opponent_ideas = ["...g5 verjagt deinen Läufer [%cal Rg7g5]", "...0-0 und ...Le6 decken d5 [%cal Re8g8]"]
+continuation = "8...Le6 9.e3 0-0 10.Sf3: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "sxd5-e4"
+file = "sxd5-e4.pgn"
+group = "d5"
+title = "5...Sxd5 6.e4: Noa mit Bauernzentrum"
+intro = "Schwarz nimmt mit dem Springer, du bildest ein starkes Zentrum."
+[variations.summary]
+why = "Die Bauern auf d4 und e4 geben dir Raum."
+my_ideas = ["Lc4 oder Ld3 entwickelt den Königsläufer [%cal Gf1c4]", "Kurze Rochade, dann Türme zur Mitte [%cal Ge1g1]", "d5 rückt im richtigen Moment vor [%cal Gd4d5]"]
+opponent_ideas = ["...c5 greift dein Zentrum an [%cal Rc7c5]", "...b6 und ...Lb7 zielen auf e4 [%cal Rb7b6]"]
+continuation = "8...c5 9.Le2 cxd4 10.cxd4: Du stehst etwas besser."
+
+[[variations]]
+id = "b6-e4"
+file = "b6-e4.pgn"
+group = "andere"
+title = "4...b6 5.e4 mit Läuferpaar"
+intro = "Schwarz will ...Lb7, du besetzt sofort das Zentrum."
+[variations.summary]
+why = "Du hast Läuferpaar und Raum, Schwarz spielt gegen die c-Bauern."
+my_ideas = ["Kurze Rochade, dann f4 [%cal Ge1g1]", "f4 und e5 greifen den Königsflügel an [%cal Gf2f4]", "e5 verjagt den Sf6 [%cal Ge4e5]"]
+opponent_ideas = ["...d6 und ...Sbd7 bremsen e5 [%cal Rd7d6]", "Der Lb7 drückt gegen e4 [%cal Rb7e4]"]
+continuation = "8...Sh5 9.0-0 d6 10.f4: Du stehst etwas besser."
+
+[[variations]]
+id = "lxc3-se4"
+file = "lxc3-se4.pgn"
+group = "andere"
+title = "4...Lxc3+ 5.Dxc3 Se4 6.Dc2"
+intro = "Schwarz stellt einen Springer nach e4, du vertreibst ihn später."
+quiz = "Welcher Zug tauscht den Se4 ab? [%cal Gf3d2]"
+[variations.summary]
+why = "Du behältst zwei Läufer und baust ruhig auf."
+my_ideas = ["Lg2 und kurze Rochade [%cal Gf1g2]", "Sd2 tauscht den starken Se4 [%cal Gf3d2]", "Le3 entwickelt den Damenläufer [%cal Gc1e3]"]
+opponent_ideas = ["...d6 und ...e5 schaffen Raum [%cal Rd7d6]", "...Df6 verstärkt den Königsflügel [%cal Rd8f6]"]
+continuation = "8...Sc6 9.Lg2 Df6 10.Le3: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "sc6-sf3"
+file = "sc6-sf3.pgn"
+group = "andere"
+title = "4...Sc6 5.Sf3 d6 6.Lg5"
+intro = "Schwarz plant ...e5, du fesselst den Sf6 und entwickelst."
+[variations.summary]
+why = "Dein Läuferpaar wiegt den Doppelbauern auf der c-Linie auf."
+my_ideas = ["e3 und Le2, dann kurz rochieren [%cal Ge2e3]", "Tb1 nutzt die halboffene b-Linie [%cal Ga1b1]", "c5 oder d5 antwortet auf ...e5 [%cal Gc4c5]"]
+opponent_ideas = ["...g5 verjagt den Läufer h4 [%cal Rg7g5]", "...De7 bereitet ...e5 vor [%cal Rd8e7]"]
+continuation = "8...De7 9.e3 b6 10.c5: Die Stellung ist ausgeglichen."

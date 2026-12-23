@@ -1,0 +1,206 @@
+name = "Flank Openings"
+side = "black"
+description = "1.f4, 1.b3, 1.g4 und andere Nebenzüge: Du besetzt ruhig das Zentrum und bestrafst voreilige Flankenzüge sofort."
+stats_from = "1.f4"
+position = "1.f4 e5"   # Platz im Repertoire-Baum
+
+[[groups]]
+id = "zentrum"
+name = "Ruhige Züge und das Zentrum"
+description = "Gegen 1.e3, 1.g3, 1.d3, 1.c3, 1.Sc3 und 1.f3"
+
+[[groups]]
+id = "from"
+name = "From-Gambit gegen 1.f4"
+description = "Du gibst einen Bauern für schnellen Angriff auf den König"
+
+[[groups]]
+id = "fluegel"
+name = "Larsen, Orang-Utan und Grob"
+description = "Gegen die Flankenzüge 1.b3, 1.b4 und 1.g4"
+
+[[variations]]
+id = "kruijs-c5"
+file = "kruijs-c5.pgn"
+group = "zentrum"
+title = "1.e3 d5: Aufbau mit ...c5 und ...Ld6"
+intro = "Weiß spielt zurückhaltend. Du baust dich breit auf und rüttelst an d4."
+quiz = "Mit welchem Bauernzug sprengst du das Zentrum auf? [%cal Ge6e5]"
+[variations.summary]
+why = "Ohne Druck in der Mitte bekommst du leicht Raum und gute Felder."
+my_ideas = ["...e5 öffnet die Stellung für deine Läufer [%cal Ge6e5]", "...Dc7 stützt den Vorstoß [%cal Gd8c7]"]
+opponent_ideas = ["e4 nimmt sich Raum im Zentrum [%cal Re3e4]"]
+continuation = "8.dxc5 Lxc5 9.e4 h6 10.De2: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "g3-zentrum"
+file = "g3-zentrum.pgn"
+group = "zentrum"
+title = "1.g3 d5: Volles Zentrum und Abtausch"
+intro = "Weiß fianchettiert. Du besetzt die Mitte und tauschst im richtigen Moment."
+[variations.summary]
+why = "Nach dem Abtausch stehen deine Figuren frei, und f2 wird gefesselt."
+my_ideas = ["...Le6 entwickelt den letzten Läufer [%cal Gc8e6]", "...a5 bremst b4 am Damenflügel [%cal Ga7a5]", "...Df6 greift den Sf3 an [%cal Gd8f6]"]
+opponent_ideas = ["Sh4 will nach f5 [%cal Rf3h4]", "c3 und De2 decken alles [%cal Rc2c3]"]
+continuation = "10.De2 Df6 11.c3 a5: Die Chancen sind ausgeglichen."
+
+[[variations]]
+id = "d3-damentausch"
+file = "d3-damentausch.pgn"
+group = "zentrum"
+title = "1.d3 d5: Damentausch mit 7...0-0-0+"
+intro = "Nach dem frühen Damentausch steht der weiße König in der Mitte."
+quiz = "Welcher Zug verschlechtert sofort die weißen Bauern? [%cal Gg4f3]"
+[variations.summary]
+why = "Du entwickelst schneller und dein Turm kommt mit Schach auf die d-Linie."
+my_ideas = ["...Lxf3 verschlechtert die weißen Bauern [%cal Gg4f3]", "...e5 sichert d4 für deinen Springer [%cal Ge7e5] [%csl Yd4]"]
+opponent_ideas = ["Kc1 bringt den König aus dem Schach [%cal Rd1c1]", "Ld3 deckt den König gegen den Turm [%cal Rf1d3]"]
+continuation = "8.Kc1 Lxf3 9.gxf3 e6: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "van-geet"
+file = "van-geet.pgn"
+group = "zentrum"
+title = "1.Sc3 d5: Tausch auf f4 mit ...Sbd7"
+intro = "Weiß entwickelt den Läufer nach f4. Du tauschst ihn ab."
+[variations.summary]
+why = "Die weißen Doppelbauern auf der f-Linie sind langfristig schwach."
+my_ideas = ["...c5 greift das weiße Zentrum an [%cal Gc7c5]", "...b6 bereitet den Lb7 vor [%cal Gb7b6]", "...Te8 nutzt die e-Linie [%cal Gf8e8]"]
+opponent_ideas = ["Se5 setzt einen Springer ins Zentrum [%cal Rf3e5]", "Der Ld3 schaut auf h7 [%cal Rd3h7]"]
+continuation = "8.0-0 c5 9.Te1 c4: Die Lage ist ausgeglichen."
+
+[[variations]]
+id = "c3-lf5"
+file = "c3-lf5.pgn"
+group = "zentrum"
+title = "1.c3 d5: Läufer f5 und Abtausch"
+intro = "Weiß baut sich ruhig auf. Du entwickelst den Damenläufer vor ...e6."
+[variations.summary]
+why = "Du tauschst gute weiße Figuren und bekommst eine leichte Stellung."
+my_ideas = ["...Ld6 und dann kurz rochieren [%cal Gf8d6]", "...c5 greift das weiße Zentrum an [%cal Gc7c5]"]
+opponent_ideas = ["Ld3 entwickelt den letzten Läufer [%cal Rf1d3]", "Sf3 holt den Randspringer zurück [%cal Rh4f3]"]
+continuation = "9.Ld3 Ld6 10.0-0 c5: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "f3-italienisch"
+file = "f3-italienisch.pgn"
+group = "zentrum"
+title = "1.f3 d5: Bauer nehmen und ...Lc5"
+intro = "Weiß schwächt den Königsflügel. Du öffnest die Stellung sofort."
+[variations.summary]
+why = "Dein Lc5 hält den weißen König lange in der Mitte fest."
+my_ideas = ["...b5 vertreibt den Lc4 [%cal Gb7b5]", "Rochiere kurz und bring den König weg [%cal Ge8g8]", "...Lg4 drückt auf den Sf3 [%cal Gc8g4]"]
+opponent_ideas = ["a4 bremst deinen Vorstoß ...b5 [%cal Ra2a4]", "b4 verjagt deinen Lc5 [%cal Rb2b4]"]
+continuation = "8.De2 b5 9.Lb3 0-0: Die Chancen sind ausgeglichen."
+
+[[variations]]
+id = "narrenmatt"
+file = "narrenmatt.pgn"
+group = "zentrum"
+title = "1.f3 e5 2.g4?? Dh4 matt (Falle)"
+intro = "Weiß öffnet mit zwei Bauernzügen die Schräge zum eigenen König."
+[variations.summary]
+why = "Dein ...e5 macht den Weg der Dame nach h4 frei."
+my_ideas = ["Die Dame gibt auf h4 matt [%csl Ge1]"]
+opponent_ideas = ["Kein Block und kein Fluchtfeld [%csl Re1]"]
+continuation = "Matt: Nach nur zwei Zügen ist alles vorbei."
+
+[[variations]]
+id = "from-lg4"
+file = "from-lg4.pgn"
+group = "from"
+title = "From-Gambit 4.Sf3 Lg4 5.e4 f5"
+intro = "Du gibst einen Bauern und greifst mit allen Figuren an."
+quiz = "Mit welchem Zug gibst du gleich Schach? [%cal Gd8e7]"
+[variations.summary]
+why = "Deine Läufer und ...f5 reißen das Zentrum auf und holen den Bauern zurück."
+my_ideas = ["...De7+ stört den weißen König [%cal Gd8e7]", "...Sf6 bringt den Springer nach e4 [%cal Gg8f6] [%csl Ye4]", "...Sc6 entwickelt und hält die lange Rochade offen [%cal Gb8c6]"]
+opponent_ideas = ["Ld3 oder Lc4 bringt den Läufer heraus [%cal Rf1d3,Rf1c4]"]
+continuation = "8.Ld3 De7+ 9.Kf2 Sf6: Ausgeglichen, aber der weiße König wackelt."
+
+[[variations]]
+id = "from-dxe5"
+file = "from-dxe5.pgn"
+group = "from"
+title = "From-Gambit 3.Sf3 dxe5 mit 6...f5"
+intro = "Weiß deckt mit 3.Sf3. Du greifst an und holst den Bauern später."
+[variations.summary]
+why = "Ohne f-Bauern steht der weiße König offen, das nutzt du."
+my_ideas = ["...De7 besetzt die offene e-Linie [%cal Gd8e7]", "...Sc6 bereitet die lange Rochade vor [%cal Gb8c6]"]
+opponent_ideas = ["d4 vertreibt den Le5 [%cal Rd2d4]", "c3 stützt d4 [%cal Rc2c3]"]
+continuation = "8.Le2 Sc6 9.c3 Lf6: Die Chancen sind ausgeglichen."
+
+[[variations]]
+id = "from-g5-falle"
+file = "from-g5-falle.pgn"
+group = "from"
+title = "From-Gambit 4...g5 5.h3?? Lg3 matt (Falle)"
+intro = "Weiß will ...g4 stoppen und vergisst die Schräge nach e1."
+[variations.summary]
+why = "...g5 droht den Sf3 zu vertreiben, die falsche Antwort verliert sofort."
+my_ideas = ["Der Läufer setzt auf g3 matt [%csl Ge1]"]
+opponent_ideas = ["Kein Zug mehr: Der weiße König ist matt [%csl Re1]"]
+continuation = "Matt: Die Partie ist sofort entschieden."
+
+[[variations]]
+id = "from-damenopfer"
+file = "from-damenopfer.pgn"
+group = "from"
+title = "From-Gambit 4.Sc3 Dh4+: Damenopfer mit Matt (Falle)"
+intro = "Weiß entwickelt den Springer und lässt das Schach auf h4 zu."
+[variations.summary]
+why = "Dein Damenopfer zieht den h-Bauern weg, der Läufer setzt matt."
+my_ideas = ["Zwei Schläge auf g3 entscheiden die Partie [%csl Ge1]"]
+opponent_ideas = ["Kein Zug mehr: Der weiße König ist matt [%csl Re1]"]
+continuation = "Matt: Du hast die Partie gewonnen."
+
+[[variations]]
+id = "larsen-sd5"
+file = "larsen-sd5.pgn"
+group = "fluegel"
+title = "Larsen 1.b3 e5: Läuferpaar mit ...a5 und ...Sd5"
+intro = "Weiß tauscht den Lb5 gegen deinen Springer. Du bekommst das Läuferpaar."
+[variations.summary]
+why = "Dein e5 sperrt den Lb2 aus, ...a5 greift b3 an."
+my_ideas = ["...a4 greift den Bauern b3 an [%cal Ga5a4]", "...Le7 und dann kurz rochieren [%cal Gf8e7]", "...f5 nimmt am Königsflügel Raum [%cal Gf7f5]"]
+opponent_ideas = ["c4 vertreibt deinen Sd5 [%cal Rc2c4]", "Se2 weicht dem Abtausch aus [%cal Rc3e2]"]
+continuation = "8.0-0 Le7 9.Se2 f5: Die Chancen sind ausgeglichen."
+
+[[variations]]
+id = "orang-utan"
+file = "orang-utan.pgn"
+group = "fluegel"
+title = "Orang-Utan 1.b4 e5: Bauer mit ...Lxb4"
+intro = "Weiß stürmt am Damenflügel vor. Du schlägst den Randbauern und entwickelst dich."
+quiz = "Wohin springt dein Königsspringer besonders gern? [%cal Gf6e4]"
+[variations.summary]
+why = "Du kommst schneller heraus und besetzt mit ...d5 die Mitte."
+my_ideas = ["Rochiere kurz und bring den König weg [%cal Ge8g8]", "...Se4 stellt den Springer stark ins Zentrum [%cal Gf6e4]"]
+opponent_ideas = ["c3 jagt deinen Lb4 [%cal Rc2c3]", "c4 greift dein Zentrum an [%cal Rc2c4]"]
+continuation = "8.Sc3 Se4 9.Se2 f6: Die Chancen sind ausgeglichen."
+
+[[variations]]
+id = "grob-bauer"
+file = "grob-bauer.pgn"
+group = "fluegel"
+title = "Grob 1.g4 d5: Bauer und 7...Tb8"
+intro = "Weiß opfert g4 für Druck auf d5. Du behältst den Überblick."
+quiz = "Welcher Bauernzug nimmt jetzt das Zentrum? [%cal Ge7e5]"
+[variations.summary]
+why = "Dein König ist sicherer, und die Dame auf b7 wird gejagt."
+my_ideas = ["...e5 nimmt Raum im Zentrum [%cal Ge7e5]", "Dein Turm auf b8 jagt die Dame [%cal Gb8b7]"]
+opponent_ideas = ["Dxa7 holt noch einen Bauern [%cal Rb7a7]", "Da6 bringt die Dame aus dem Angriff [%cal Rb7a6]"]
+continuation = "8.Dxa7 e5 9.Sxd5 Sxd5 10.Lxd5: Du stehst klar besser."
+
+[[variations]]
+id = "b3-f4-zentrum"
+file = "b3-f4-zentrum.pgn"
+group = "fluegel"
+title = "2.b3 e5: Zentrum gegen Lb5 und f4"
+intro = "Weiß greift mit f4 an. Du hältst mit ...f6 dagegen."
+quiz = "Wie wehrst du ein Schach auf h5 ab? [%cal Gg7g6]"
+[variations.summary]
+why = "Dein Zentrum bleibt stark, und der weiße König steht unsicher."
+my_ideas = ["...Sf6 und dann rochieren [%cal Gg8f6]", "...g6 wehrt das Schach auf h5 ab [%cal Gg7g6]", "...Dh4+ stört den weißen König [%cal Gd8h4]"]
+opponent_ideas = ["Dh5+ greift dich sofort an [%cal Rd1h5]", "Sf3 drückt auf dein Zentrum [%cal Rg1f3]"]
+continuation = "8.Dh5+ g6 9.De2 Dh4+ 10.Kd1: Du stehst klar besser."

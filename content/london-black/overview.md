@@ -1,0 +1,51 @@
+> Schlag mit ...c5 ins Zentrum und bring die Dame nach b6: Dort fehlt Weiß der Läufer.
+
+## Die Idee
+Weiß stellt d4, Lf4 und e3 auf, fast egal, was du ziehst. Du greifst diesen Aufbau sofort an: ...c5 gegen d4, ...Db6 gegen b2 und ...Sc6 als Verstärkung.
+
+```brett
+züge: 1.d4 d5 2.Bf4 c5 3.e3 Nc6 4.c3 Nf6 5.Nf3 Qb6
+pfeile: [%cal Gb6b2,Gc6d4,Gc5d4] [%csl Yb2]
+seite: schwarz
+text: Die Dame zielt auf b2, Springer und c-Bauer auf d4.
+```
+
+## Bauernhebel
+- **...c5**: dein erster Hebel, meist schon im zweiten Zug.
+- **...c4 und ...b5-b4**: nach dem Damentausch auf b6 gegen c3.
+- **...e5**: nach ...d6 oder mit ...Se4, wenn der Läufer auf f4 im Weg steht.
+
+```brett
+züge: 1.d4 d5 2.Bf4 c5 3.e3 Nc6 4.c3 Nf6 5.Nf3 Qb6 6.Qb3 c4 7.Qxb6 axb6 8.Nbd2 b5
+pfeile: [%cal Gb5b4,Ga8a2] [%csl Yc3]
+seite: schwarz
+text: Halboffene a-Linie und ...b4: So spielst du nach dem Damentausch.
+```
+
+## Wichtige Felder
+- **b2**: ungedeckt, sobald Lc1 weg ist.
+- **e4**: guter Posten für deinen Springer.
+- **f5**: dorthin will dein weißfeldriger Läufer, bevor du ...e6 ziehst.
+
+## Stärken
+- Du bestimmst das Geschehen, statt Weiß in Ruhe aufbauen zu lassen.
+- Schlägt Weiß auf c5, bekommst du den Bauern zurück oder starkes Spiel.
+
+## Schwächen
+- Die frühe Dame kann mit Sc3-b5 oder a3 und b4 angegriffen werden.
+- Nach 3.d5 steht Weiß leicht besser.
+
+## Langfristige Chancen
+- Im Endspiel drückt dein Damenflügel mit b-Bauern und a-Linie.
+- Auf 4.Sxd4? folgt ...e5 und ...Da5+ mit Figurengewinn.
+
+```brett
+züge: 1.d4 Nf6 2.Bf4 c5 3.Nf3 cxd4 4.Nxd4 e5 5.Bxe5 Qa5+
+pfeile: [%cal Ga5e5,Ga5e1]
+seite: schwarz
+text: Schach und Angriff auf e5: Der Läufer geht verloren.
+```
+
+## Risiken
+- Nimm b2 nur, wenn du Sb5 oder Tb1 berechnet hast.
+- Nach 3.dxc5 mit ...e5 musst du genau weiterspielen, sonst bleibt nur der Minusbauer.

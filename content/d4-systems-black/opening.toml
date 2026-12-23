@@ -1,0 +1,163 @@
+name = "Colle, Torre, Trompowsky and Veresov"
+side = "black"
+description = "1.d4 Sf6 oder 1...d5: Solide Antworten gegen Colle, Torre, Trompowsky, Veresov und andere ruhige Damenbauernspiele."
+stats_from = "1.d4 d5 2.Nf3 Nf6"
+position = "1.d4 d5 2.Nf3 Nf6"   # Platz im Repertoire-Baum
+
+[[groups]]
+id = "sc3"
+name = "Veresov und Jobava mit Sc3"
+description = "Du tauschst früh den aktiven Läufer auf f4 ab"
+
+[[groups]]
+id = "e3"
+name = "Colle, Stonewall und ruhige e3-Systeme"
+description = "Gegen e3 nimmst du mit ...c5 deinen Anteil am Zentrum"
+
+[[groups]]
+id = "lg5"
+name = "Torre und Trompowsky mit Lg5"
+description = "Du fragst den Läufer und bleibst solide"
+
+[[groups]]
+id = "bdg"
+name = "Blackmar-Diemer-Gambit mit 2.e4"
+description = "Du nimmst den Bauern und behältst ihn"
+
+[[variations]]
+id = "sc3-d5-lxf4"
+file = "sc3-d5-lxf4.pgn"
+group = "sc3"
+title = "2.Sc3 d5 3.Lf4 e6 mit Läufertausch"
+intro = "Weiß entwickelt Sc3 und Lf4. Du tauschst den Läufer und rochierst."
+quiz = "Welcher Bauer greift das weiße Zentrum an? [%cal Gc7c5]"
+[variations.summary]
+why = "Ohne den guten Läufer hat Weiß weniger Angriff und einen Doppelbauern."
+my_ideas = ["...c5 greift die Basis d4 an [%cal Gc7c5]", "...Se4 stellt den Springer ins Zentrum [%cal Gf6e4]", "...b6 und ...Lb7 aktivieren den Läufer [%cal Gb7b6,Gc8b7]"]
+opponent_ideas = ["Se5 stellt den Springer in die Mitte [%cal Rf3e5]", "Ld3 zielt auf h7 [%cal Rd3h7]"]
+continuation = "8.0-0 c5 9.Te1: Ausgeglichen, du hast gutes Gegenspiel im Zentrum."
+
+[[variations]]
+id = "d5-sc3-lxf4"
+file = "d5-sc3-lxf4.pgn"
+group = "sc3"
+title = "1...d5 2.Sc3 Sf6 3.Lf4: Läufer tauschen"
+intro = "Die Stellung kennst du: Du tauschst den Lf4 und baust sicher auf."
+[variations.summary]
+why = "Der Abtausch nimmt Weiß den Druck gegen c7."
+my_ideas = ["Mit ...c5 nagst du am d-Bauern [%cal Gc7c5]", "Der Sf6 kann nach e4 springen [%cal Gf6e4]", "...c6 festigt dein Zentrum [%cal Gc7c6]"]
+opponent_ideas = ["Se5 und Angriff auf dem Königsflügel [%cal Rf3e5]", "Rochade, dann der Turm nach e1 [%cal Re1g1]"]
+continuation = "8.Se2 c5 9.c3 a5: Ausgeglichen, deine Figuren stehen bereit."
+
+[[variations]]
+id = "colle-e5"
+file = "colle-e5.pgn"
+group = "e3"
+title = "Colle-System: ...c5, ...Sc6 und ...Ld6"
+intro = "Weiß baut mit e3, Ld3 und c3 auf. Du stellst deine Figuren aktiv."
+quiz = "Welcher Bauer soll das Zentrum aufbrechen? [%cal Ge6e5]"
+[variations.summary]
+why = "Du zielst auf ...e5 und befreist so deine Stellung."
+my_ideas = ["...e5 sprengt das weiße Zentrum [%cal Ge6e5]", "...Dc7 unterstützt den Vorstoß [%cal Gd8c7]", "...b6 und ...Lb7 entwickeln den Damenläufer [%cal Gb7b6]"]
+opponent_ideas = ["e4 will selbst die Mitte öffnen [%cal Re3e4]", "dxc5 löst die Spannung zuerst [%cal Rd4c5]"]
+continuation = "8.dxc5 Lxc5 9.e4 h6: Ausgeglichen, du hast freie Figuren."
+
+[[variations]]
+id = "stonewall-dc7"
+file = "stonewall-dc7.pgn"
+group = "e3"
+title = "Stonewall mit f4: ...c5, ...Sc6 und ...Dc7"
+intro = "Weiß baut mit f4 eine Mauer. Du greifst den Bauern f4 an."
+quiz = "Welcher Bauer macht dem Damenläufer Platz? [%cal Gb7b6]"
+[variations.summary]
+why = "Die Mauer lässt e4 schwach, und deine Dame zielt auf f4."
+my_ideas = ["Rochiere in Ruhe [%cal Ge8g8]", "...b6 und ...Lb7 für den Damenläufer [%cal Gb7b6]", "...a6 bereitet ...b5 vor [%cal Ga7a6]"]
+opponent_ideas = ["Se5 setzt sich vorn fest [%cal Rf3e5]", "Kurze Rochade vor dem Angriff [%cal Re1g1]"]
+continuation = "8.0-0 a6 9.Se5 b5: Ausgeglichen, du hast Raum am Damenflügel."
+
+[[variations]]
+id = "c4-le7-b6"
+file = "c4-le7-b6.pgn"
+group = "e3"
+title = "3.c4 e6 4.Sf3 Le7 mit ...c5"
+intro = "Weiß spielt c4 und bleibt bei e3. Du baust fest auf."
+quiz = "Welcher Läufer gehört auf die lange Diagonale? [%cal Gc8b7]"
+[variations.summary]
+why = "Mit ...b6 und ...c5 bekommst du Gegenspiel im Zentrum."
+my_ideas = ["...Lb7 nimmt die lange Diagonale [%cal Gc8b7]", "...Sc6 erhöht den Druck auf d4 [%cal Gb8c6]", "...dxc4 öffnet Linien für deine Figuren [%cal Gd5c4]"]
+opponent_ideas = ["cxd5 klärt die Mitte [%cal Rc4d5]", "dxc5 tauscht den d-Bauern [%cal Rd4c5]"]
+continuation = "8.cxd5 exd5 9.b3 Sc6: Ausgeglichen, beide haben aktive Figuren."
+
+[[variations]]
+id = "colle-b3"
+file = "colle-b3.pgn"
+group = "e3"
+title = "5.b3: ...Sc6, ...Le7 und Rückschlag auf c5"
+intro = "Weiß will mit Lb2 auf deinen König zielen. Du entwickelst entspannt."
+[variations.summary]
+why = "Nach dxc5 Lxc5 steht dein Läufer aktiv und zielt auf e3."
+my_ideas = ["...b6 und ...Lb7 entwickeln den Damenläufer [%cal Gb7b6]", "Rochiere kurz [%cal Ge8g8]", "...De7 bereitet ...La3 und ...e5 vor [%cal Gd8e7]"]
+opponent_ideas = ["Sbd2 entwickelt den Damenspringer [%cal Rb1d2]", "a3 nimmt dir das Feld b4 [%cal Ra2a3]"]
+continuation = "8.Sbd2 De7 9.c4 La3: Ausgeglichen, der Läufertausch hilft dir."
+
+[[variations]]
+id = "tromp-e6-h6"
+file = "tromp-e6-h6.pgn"
+group = "lg5"
+title = "Trompowsky 2.Lg5 e6 3.e4 h6"
+intro = "Weiß tauscht auf f6 und bekommt ein breites Zentrum. Du hast das Läuferpaar."
+[variations.summary]
+why = "Weiß hat Raum, du zwei Läufer und klare Angriffsziele im Zentrum."
+my_ideas = ["...c5 greift den Bauern d4 an [%cal Gc7c5]", "...Sc6 drückt auf d4 und e5 [%cal Gb8c6]", "Danach kurz rochieren [%cal Ge8g8]"]
+opponent_ideas = ["c3 stützt den Bauern d4 [%cal Rc2c3]", "Kurze Rochade und ruhige Entwicklung [%cal Re1g1]"]
+continuation = "8.0-0 c5 9.dxc5 Lxc5: Ausgeglichen, dein Läuferpaar zählt."
+
+[[variations]]
+id = "torre-le7-b6"
+file = "torre-le7-b6.pgn"
+group = "lg5"
+title = "Torre-Angriff: ...Le7, ...b6 und ...dxc4"
+intro = "Weiß fesselt mit Lg5. Du entfesselst, rochierst und nimmst auf c4."
+[variations.summary]
+why = "Du entwickelst ruhig und befragst den Läufer mit ...h6."
+my_ideas = ["...Lb7 stellt den Läufer auf die Diagonale [%cal Gc8b7]", "...c5 greift den Bauern d4 an [%cal Gc7c5]", "...Sbd7 stützt ...c5 [%cal Gb8d7]"]
+opponent_ideas = ["Lh4 behält die Fesselung [%cal Rg5h4]", "Lxf6 tauscht deinen Springer [%cal Rg5f6]"]
+continuation = "9.Lh4 Lb7 10.Sc3: Ausgeglichen, du hast keine Schwächen."
+
+[[variations]]
+id = "pseudo-tromp"
+file = "pseudo-tromp.pgn"
+group = "lg5"
+title = "1...d5 2.Lg5 Sf6 3.Lxf6 exf6"
+intro = "Weiß gibt sofort das Läuferpaar her. Du nimmst auf c4 und entwickelst."
+[variations.summary]
+why = "Zwei Läufer und freie Linien wiegen den Doppelbauern auf."
+my_ideas = ["...c6 bremst den Vorstoß d5 [%cal Gc7c6]", "...Sd7 entwickelt den Springer [%cal Gb8d7]", "...f5 nimmt Weiß das Feld e4 [%cal Gf6f5]"]
+opponent_ideas = ["d5 rückt im Zentrum vor [%cal Rd4d5]", "Sf3 entwickelt den Königsspringer [%cal Rg1f3]"]
+continuation = "8.Sf3 c6 9.0-0 Td8: Ausgeglichen, dein Läuferpaar ist stark."
+
+[[variations]]
+id = "lg5-e3-c5"
+file = "lg5-e3-c5.pgn"
+group = "lg5"
+title = "2.Lg5 Sf6 3.e3 e6 mit ...c5"
+intro = "Weiß fesselt und baut ruhig auf. Du entfesselst und stößt ...c5."
+quiz = "Welcher Bauer befragt den Läufer auf g5? [%cal Gh7h6]"
+[variations.summary]
+why = "Mit ...c5 und ...Sc6 bekommst du deinen Anteil am Zentrum."
+my_ideas = ["...h6 befragt den Lg5 [%cal Gh7h6]", "...b6 bereitet ...Lb7 vor [%cal Gb7b6]", "...Sd7 bietet den Läufertausch an [%cal Gf6d7]"]
+opponent_ideas = ["Kurze Rochade [%cal Re1g1]", "Se5 nistet sich in der Mitte ein [%cal Rf3e5]"]
+continuation = "8.0-0 Sd7 9.Lxe7 Sxe7: Ausgeglichen, der Läufertausch entlastet dich."
+
+[[variations]]
+id = "bdg-g6-a6"
+file = "bdg-g6-a6.pgn"
+group = "bdg"
+title = "Blackmar-Diemer: ...g6, ...Lg7 und ...a6"
+intro = "Weiß opfert einen Bauern. Du nimmst ihn und bringst den König in Sicherheit."
+quiz = "Welcher Bauer vertreibt den Läufer auf c4? [%cal Gb7b5]"
+[variations.summary]
+why = "Mit Fianchetto steht dein König sicher, der Mehrbauer bleibt."
+my_ideas = ["...Sc6 entwickelt mit Druck auf d4 [%cal Gb8c6]", "...b5 vertreibt den Lc4 [%cal Gb7b5]", "...Lg4 fesselt den Sf3 [%cal Gc8g4]"]
+opponent_ideas = ["De1 will über h4 angreifen [%cal Rd1e1]", "Se5 bringt den Springer nach vorn [%cal Rf3e5]"]
+continuation = "9.a4 Sc6 10.Lf4: Du hast einen Bauern mehr und stehst etwas besser."

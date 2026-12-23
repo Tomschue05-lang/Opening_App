@@ -1,0 +1,95 @@
+name = "Englund Gambit"
+side = "white"
+description = "1.d4 e5: Schwarz opfert früh einen Bauern für Tricks. Du nimmst ihn, entwickelst ruhig und nutzt die Schwächen."
+parent = "englund-gambit"
+parent_group = "andere-seite"
+
+[[groups]]
+id = "haupt"
+name = "3...De7 mit Schach auf b4"
+description = "Schwarz jagt deine Bauern mit der Dame"
+
+[[groups]]
+id = "d6"
+name = "2...d6 Hartlaub-Charlick"
+description = "Du hast den Mehrbauern und entwickelst sauber"
+
+[[groups]]
+id = "andere"
+name = "2...Lc5 und 2...f6"
+description = "Zwei seltene Wege, den Bauern anzubieten"
+
+[[variations]]
+id = "haupt-db2"
+file = "haupt-db2.pgn"
+group = "haupt"
+title = "4...Db4+ 5.Ld2 Dxb2 6.Sc3 mit 8.Sd5"
+intro = "Die schwarze Dame holt Bauern. Du entwickelst und greifst c7 an."
+quiz = "Welcher Springerzug bringt Material ein? [%cal Gd5c7]"
+[variations.summary]
+why = "Die Dame steht allein, deine Figuren kommen mit Tempo ins Spiel."
+my_ideas = ["Sxc7+ holt den Turm auf a8 [%cal Gd5c7]", "e4 und dann rochieren [%cal Ge2e4]", "Dg5 greift g7 an [%cal Gd2g5]"]
+opponent_ideas = ["...Kd8 deckt den Bauern c7 [%cal Re8d8]", "...Tb8 bringt den Turm in Sicherheit [%cal Ra8b8]"]
+continuation = "10...Kf8 11.Sxc7 Tb8 12.h4: Du stehst klar besser und greifst an."
+
+[[variations]]
+id = "da3-falle"
+file = "da3-falle.pgn"
+group = "haupt"
+title = "8...Da3? 9.Sdb5 (Falle)"
+intro = "Die Dame gerät nach ...Da3 ins Netz. Deine Springer greifen an."
+[variations.summary]
+why = "Zwei Springer drohen auf c7 und b4, Schwarz kann nicht alles decken."
+my_ideas = ["Sbc7+ holt den Turm auf a8 [%cal Gb5c7]", "Sxb4 tauscht den aktiven Springer ab [%cal Gd5b4]"]
+opponent_ideas = ["...Dxa2 nimmt noch einen Bauern [%cal Ra5a2]", "...Kd8 versucht c7 zu decken [%cal Re8d8]"]
+continuation = "10...Da4 11.Lxb4 cxb4 12.e3: Du gewinnst."
+
+[[variations]]
+id = "hartlaub-sc6"
+file = "hartlaub-sc6.pgn"
+group = "d6"
+title = "2...d6 3.exd6 mit 4.Sf3 Sc6"
+intro = "Schwarz entwickelt schnell. Du behältst den Mehrbauern und spielst gezielt."
+[variations.summary]
+why = "Mit Sd4 und Sxc6 verschlechterst du die schwarzen Bauern."
+my_ideas = ["Sxc6 spaltet die schwarzen Bauern [%cal Gd4c6]", "h3 fragt den Lg4 [%cal Gh2h3]", "Dd2 bereitet die lange Rochade vor [%cal Gd1d2]"]
+opponent_ideas = ["...Td8 bringt einen Turm auf die d-Linie [%cal Ra8d8]", "...Se5 sucht ein zentrales Feld [%cal Rc6e5]"]
+continuation = "8...Se5 9.h3 Ld7 10.e4: Du stehst etwas besser."
+
+[[variations]]
+id = "hartlaub-sf6"
+file = "hartlaub-sf6.pgn"
+group = "d6"
+title = "4...Sf6 5.Lg5 gegen Hartlaub-Charlick"
+intro = "Schwarz entwickelt ruhig und rochiert. Du fesselst den Springer."
+quiz = "Welcher Springerzug greift die schwarze Dame an? [%cal Gc3d5]"
+[variations.summary]
+why = "Mit dem Lg5 hast du Druck und verlierst deinen Mehrbauern nicht."
+my_ideas = ["Sd5 greift die Dame an [%cal Gc3d5]", "Ld3 entwickelt den Königsläufer [%cal Gf1d3]", "Rochiere kurz [%cal Ge1g1]"]
+opponent_ideas = ["...Lb4 fesselt deinen Springer [%cal Rd6b4]", "...g5 löst die Fesselung [%cal Rg7g5]"]
+continuation = "8...Lb4 9.Ld3 Sbd7 10.0-0: Du stehst etwas besser."
+
+[[variations]]
+id = "lc5-exd6"
+file = "lc5-exd6.pgn"
+group = "andere"
+title = "2...Lc5 3.Sf3 mit 5.exd6"
+intro = "Schwarz zielt auf f2. Du schlägst auf d6 und sperrst den Läufer aus."
+quiz = "Welcher Springerzug greift den isolierten Bauern an? [%cal Gc3e4]"
+[variations.summary]
+why = "Der isolierte d6-Bauer wird zum Ziel deiner Figuren."
+my_ideas = ["Se4 greift Lc5 und d6 an [%cal Gc3e4]", "Le2 und dann rochieren [%cal Gf1e2]", "Die Dame geht nach d2 [%cal Gd1d2]"]
+opponent_ideas = ["...g5 jagt deinen Läufer [%cal Rg7g5]", "...Lb4 fesselt den Sc3 [%cal Rc5b4]"]
+continuation = "8...g5 9.Lg3 h5 10.Se4: Du stehst klar besser."
+
+[[variations]]
+id = "soller-lf4"
+file = "soller-lf4.pgn"
+group = "andere"
+title = "2...f6 3.exf6 Soller mit 5.Lf4"
+intro = "Schwarz opfert den f-Bauern für Entwicklung. Du entwickelst ruhig."
+[variations.summary]
+why = "Du behältst den Mehrbauern, wenn dein König sicher steht."
+my_ideas = ["Sbd2 entwickelt den letzten Springer [%cal Gb1d2]", "c4 greift d5 an [%cal Gc2c4]", "c3 stützt das Zentrum [%cal Gc2c3]"]
+opponent_ideas = ["...Le6 stützt den d5-Bauern [%cal Rc8e6]", "...Lg4 fesselt den Sf3 [%cal Rc8g4]"]
+continuation = "8...Kh8 9.Sbd2 Ld6 10.Sb3: Du stehst klar besser."

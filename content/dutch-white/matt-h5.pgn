@@ -1,0 +1,14 @@
+[Event "Dutch Defense: 4.e4 gxh4 5.Dh5 matt (Falle)"]
+[Result "*"]
+
+1. d4 { Du nimmst das Zentrum und befreist den Lc1. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... f5
+2. Bg5 { Der Läufer drückt sofort auf den Bauern e7. [%cal Gg5e7] [%hint Schick den Damenläufer weit nach vorn.] }
+2... h6 { Schwarz vertreibt deinen Läufer und nimmt dir g5. [%cal Rh6g5] }
+3. Bh4 { Du weichst aus und behältst den Druck auf e7. [%cal Gh4e7] [%hint Zieh zurück, ohne die Diagonale aufzugeben.] }
+3... g5 { Schwarz jagt den Läufer weiter und lockert den König. [%cal Rg5h4] }
+4. e4 { Droht Dh5 matt, ist aber riskant: ...Lg7 gleicht aus. [%cal Gd1h5] [%hint Stell mit dem Königsbauern eine Falle.] }
+( 4. Bg3 )
+4... gxh4 { Grober Fehler: Schwarz übersieht das Matt auf h5. [%csl Rh5] }
+5. Qh5# { Matt, niemand kann auf g6 oder f7 dazwischen. [%cal Gh5e8] [%hint Die Diagonale zum König ist offen.] }
+*

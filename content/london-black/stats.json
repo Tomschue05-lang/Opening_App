@@ -1,0 +1,170 @@
+{
+ "source": "masters",
+ "date": "2026-12-22",
+ "root": [
+  "d4",
+  "d5",
+  "Bf4"
+ ],
+ "root_fen": "rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+ "games": 7583,
+ "white": 2361,
+ "draws": 3408,
+ "black": 1814,
+ "moves": [
+  {
+   "san": "Nf6",
+   "uci": "g8f6",
+   "games": 4353,
+   "white": 1458,
+   "draws": 1903,
+   "black": 992
+  },
+  {
+   "san": "c5",
+   "uci": "c7c5",
+   "games": 2251,
+   "white": 524,
+   "draws": 1128,
+   "black": 599
+  },
+  {
+   "san": "e6",
+   "uci": "e7e6",
+   "games": 417,
+   "white": 166,
+   "draws": 152,
+   "black": 99
+  },
+  {
+   "san": "c6",
+   "uci": "c7c6",
+   "games": 299,
+   "white": 114,
+   "draws": 127,
+   "black": 58
+  },
+  {
+   "san": "Bf5",
+   "uci": "c8f5",
+   "games": 139,
+   "white": 64,
+   "draws": 45,
+   "black": 30
+  }
+ ],
+ "lines": [
+  {
+   "moves": [
+    "Nf6",
+    "e3",
+    "c5",
+    "Nf3",
+    "Nc6",
+    "Nbd2"
+   ],
+   "games": 3116,
+   "white": 849,
+   "draws": 1620,
+   "black": 647
+  },
+  {
+   "moves": [
+    "Nf6",
+    "e3",
+    "c5",
+    "c3",
+    "Nc6",
+    "Nd2"
+   ],
+   "games": 2270,
+   "white": 541,
+   "draws": 1193,
+   "black": 536
+  },
+  {
+   "moves": [
+    "Nf6",
+    "e3",
+    "e6",
+    "Nf3",
+    "c5",
+    "c3"
+   ],
+   "games": 1367,
+   "white": 435,
+   "draws": 610,
+   "black": 322
+  },
+  {
+   "moves": [
+    "Nf6",
+    "e3",
+    "c5",
+    "Nf3",
+    "Nc6",
+    "c3"
+   ],
+   "games": 1353,
+   "white": 261,
+   "draws": 658,
+   "black": 434
+  },
+  {
+   "moves": [
+    "Nf6",
+    "e3",
+    "e6",
+    "Nf3",
+    "c5",
+    "Nbd2"
+   ],
+   "games": 1106,
+   "white": 339,
+   "draws": 563,
+   "black": 204
+  },
+  {
+   "moves": [
+    "Nf6",
+    "e3",
+    "e6",
+    "Nf3",
+    "Bd6",
+    "Bg3"
+   ],
+   "games": 797,
+   "white": 244,
+   "draws": 372,
+   "black": 181
+  },
+  {
+   "moves": [
+    "c5",
+    "e3",
+    "cxd4",
+    "exd4",
+    "Nc6",
+    "c3"
+   ],
+   "games": 516,
+   "white": 118,
+   "draws": 230,
+   "black": 168
+  },
+  {
+   "moves": [
+    "Nf6",
+    "e3",
+    "e6",
+    "Nf3",
+    "Bd6",
+    "Nbd2"
+   ],
+   "games": 515,
+   "white": 189,
+   "draws": 240,
+   "black": 86
+  }
+ ]
+}

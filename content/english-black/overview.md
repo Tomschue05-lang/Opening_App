@@ -1,0 +1,51 @@
+> Antworte auf 1.c4 mit ...e5 und stoße mit ...d5 nach: Du spielst Sizilianisch mit vertauschten Farben.
+
+## Die Idee
+Nach 1...e5 und 2...Sf6 nimmst du mit ...d5 das Zentrum. In der Hauptlinie zieht der Springer nach b6 zurück. Dann folgen ...Sc6, ...Le7 und die Rochade. Weiß hat gegenüber dem Sizilianer einen Zug mehr, also sicher aufbauen.
+
+```brett
+züge: 1.c4 e5 2.Nc3 Nf6 3.g3 d5 4.cxd5 Nxd5 5.Bg2 Nb6
+pfeile: [%cal Gb8c6,Gf8e7,Rg2b7] [%csl Ye5]
+seite: schwarz
+text: Der Springer weicht nach b6. Behalte den Läufer auf g2 im Blick.
+```
+
+## Bauernhebel
+- **...d5**: dein wichtigster Zug im Zentrum.
+- **...f6 oder ...f5**: stützt e5 und nimmt Raum am Königsflügel.
+- **...a5**: bremst oder kontert b4.
+- Weiß spielt **a3 und b4** am Damenflügel oder später **d4**.
+
+```brett
+züge: 1.c4 e5 2.Nc3 Nf6 3.g3 d5 4.cxd5 Nxd5 5.Bg2 Nb6 6.Nf3 Nc6 7.O-O Be7 8.d3 O-O
+pfeile: [%cal Gc8e6,Gf7f5,Rb2b4]
+seite: schwarz
+text: ...Le6 entwickelt, ...f5 nimmt Raum. Weiß will b4.
+```
+
+## Wichtige Felder
+- **d4**: Dein Springer geht oft dorthin und tauscht ab.
+- **e5**: dein Bauer, gedeckt von Sc6, ...f6 oder ...Ld6.
+- **b7**: Hier drückt der weiße Läufer von g2.
+
+## Stärken
+- Klarer Aufbau mit Raum im Zentrum.
+- Spielt Weiß 4.Lg2, schiebst du mit ...d4 vor und stehst besser.
+
+```brett
+züge: 1.c4 e5 2.Nc3 Nf6 3.g3 d5 4.Bg2 d4
+pfeile: [%cal Gd4c3,Gf6e4,Rc3e4]
+seite: schwarz
+text: Der Bauer greift den Springer an und nimmt Weiß Raum.
+```
+
+## Schwächen
+- Der Bauer e5 kann zum Ziel werden.
+- Gegen 3.Sf3 und 3.e4 bekommst du nur ein ausgeglichenes Spiel.
+
+## Langfristige Chancen
+- Angriff am Königsflügel mit ...f5 und ...Le6.
+- Nach 6.e3 stört ...Dd3 die weiße Entwicklung stark.
+
+## Risiken
+- Nach 2.d3 und 9.d4 musst du ...Sb4 finden, sonst steht Weiß besser.

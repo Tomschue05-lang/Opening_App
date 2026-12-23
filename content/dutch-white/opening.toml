@@ -1,0 +1,132 @@
+name = "Dutch Defense"
+side = "white"
+description = "1.d4 f5 2.Lg5: Dein Läufer stört sofort den holländischen Aufbau. Je nach Antwort bekommt Schwarz Doppelbauern oder läuft ins Matt."
+parent = "dutch"
+parent_group = "andere-seite"
+
+[[groups]]
+id = "sf6"
+name = "2...Sf6 3.Lxf6"
+description = "Du tauschst den Springer und Schwarz bekommt Doppelbauern."
+
+[[groups]]
+id = "h6"
+name = "2...h6 und Fallen"
+description = "Schwarz jagt den Läufer und lockert den Königsflügel."
+
+[[groups]]
+id = "andere"
+name = "2...g6, 2...d5 und 2...d6"
+description = "Ruhiger Aufbau mit e3 und Druck aufs Zentrum."
+
+[[variations]]
+id = "sf6-d5-df3"
+file = "sf6-d5-df3.pgn"
+group = "sf6"
+title = "Hauptlinie 3.Lxf6 exf6 4.e3 d5"
+intro = "Du tauschst auf f6 und greifst danach den Doppelbauern an."
+quiz = "Wohin will dein Se2, um d5 anzugreifen? [%cal Ge2f4]"
+[variations.summary]
+why = "Die Bauern auf d5 und f5 sind Ziele für Läufer, Dame und Springer."
+my_ideas = ["Sf4 drückt auf d5 und e6 [%cal Ge2f4]", "h4 und h5 greifen den Bauern g6 an [%cal Gh2h4]", "Sd2 und lange Rochade bringen den König weg [%cal Gb1d2]"]
+opponent_ideas = ["...Dd7 bereitet die lange Rochade vor [%cal Rd8d7]", "...Ld6 entwickelt den zweiten Läufer [%cal Rf8d6]"]
+continuation = "8...h5 9.Sbc3 Se7 10.h4: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "sf6-g6-h4"
+file = "sf6-g6-h4.pgn"
+group = "sf6"
+title = "4...g6 5.h4 mit c4 und c5"
+intro = "Schwarz spielt ...g6, du stürmst mit h4 und c4 vor."
+[variations.summary]
+why = "Du gewinnst einen Bauern auf f4 und machst mit c5 Raum."
+my_ideas = ["Sc3 greift den Bauern d5 an [%cal Gb1c3]", "g3 und Lg2 decken f4 und zielen auf d5 [%cal Gg2g3]", "Sf3 bringt den Königsspringer ins Spiel [%cal Gg1f3]"]
+opponent_ideas = ["...Lh6 greift den Bauern f4 an [%cal Rf8h6]", "...0-0 bringt den Turm auf die e-Linie [%cal Re8g8]"]
+continuation = "8...h5 9.Le2 Lh6 10.g3: Du hast einen Bauern mehr und stehst besser."
+
+[[variations]]
+id = "le7-db3"
+file = "le7-db3.pgn"
+group = "sf6"
+title = "4...Le7 5.c4 und 8.Db3"
+intro = "Mit c4 öffnest du die Diagonale zum schwarzen König."
+quiz = "Welchen Bauern greift deine Dame an? [%cal Gb3b7]"
+[variations.summary]
+why = "Dame und Läufer hindern Schwarz an der kurzen Rochade."
+my_ideas = ["Sge2 entwickelt, dann rochierst du [%cal Gg1e2]", "d5 engt Schwarz im Zentrum ein [%cal Gd4d5]", "Der Lc4 hält den König in der Mitte [%csl Yg8]"]
+opponent_ideas = ["...Sb6 greift deinen Läufer an [%cal Rd7b6]", "...Ld6 stellt den Läufer aktiver [%cal Re7d6]"]
+continuation = "8...Ld6 9.Sb5 De7: Du stehst klar besser."
+
+[[variations]]
+id = "h6-g5-h4"
+file = "h6-g5-h4.pgn"
+group = "h6"
+title = "2...h6 3.Lh4 g5 4.Lg3 Sf6"
+intro = "Schwarz treibt deinen Läufer mit Bauern weg und wird dabei luftig."
+[variations.summary]
+why = "Mit h4 greifst du die Kette an, und der schwarze König bleibt in der Mitte."
+my_ideas = ["Sge2 und Sf4 besetzen ein starkes Feld [%cal Gg1e2]", "Dd2 und lange Rochade folgen [%cal Gd1d2]", "Der Lc4 verhindert die kurze Rochade [%csl Yg8]"]
+opponent_ideas = ["...Sh5 greift deinen Lg3 an [%cal Rf6h5]", "...e6 sperrt die Diagonale zum König [%cal Re7e6]"]
+continuation = "8...e6 9.Sge2 0-0 10.Sf4: Du stehst etwas besser."
+
+[[variations]]
+id = "matt-h5"
+file = "matt-h5.pgn"
+group = "h6"
+title = "4.e4 gxh4 5.Dh5 matt (Falle)"
+intro = "Riskante Falle: Richtig gespielt ist dein Vorteil weg, sonst gewinnst du sofort."
+quiz = "Von welchem Feld aus gibt deine Dame Schach? [%cal Gh5e8]"
+[variations.summary]
+why = "Nimmt Schwarz den Läufer, öffnet sich die Diagonale zum König."
+my_ideas = ["Die Dame setzt auf h5 matt [%cal Gh5e8]"]
+opponent_ideas = ["...gxh4 nahm den Läufer und übersah Dh5 [%csl Rh4]"]
+continuation = "Matt. Spielt Schwarz aber 4...Lg7, steht es nur ausgeglichen."
+
+[[variations]]
+id = "f4-damenopfer"
+file = "f4-damenopfer.pgn"
+group = "h6"
+title = "4.Lg3 f4 Damenopfer mit Läufermatt (Falle)"
+intro = "Schwarz greift mit ...f4 deinen Läufer an und lässt den König allein."
+quiz = "Welche Diagonale entscheidet die Partie? [%cal Gg6e8]"
+[variations.summary]
+why = "e3 und Ld3 drohen matt, das Damenopfer räumt die letzte Abwehr weg."
+my_ideas = ["Der Lg6 setzt den König matt [%cal Gg6e8]"]
+opponent_ideas = ["...Txh5 nahm die Dame und verließ g6 [%csl Rh5]"]
+continuation = "Matt. Die Dame war das Opfer wert."
+
+[[variations]]
+id = "g6-sc3"
+file = "g6-sc3.pgn"
+group = "andere"
+title = "2...g6 3.Sc3 d5 4.e3"
+intro = "Schwarz baut mit ...g6 und ...d5 eine feste Stellung."
+[variations.summary]
+why = "h4 und der Läufer d3 setzen g6 und f5 unter Druck."
+my_ideas = ["c4 greift den Bauern d5 an [%cal Gc2c4]", "Sf4 verstärkt den Druck auf g6 [%cal Ge2f4]", "Später bricht h5 gegen g6 auf [%csl Yh5]"]
+opponent_ideas = ["...Sxg5 nimmt deinen Läufer [%cal Rf7g5]", "...Da5+ gibt Schach und stört [%cal Rd8a5]"]
+continuation = "8...h6 9.Lf4 Sd7 10.h5 g5: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "d5-se5"
+file = "d5-se5.pgn"
+group = "andere"
+title = "2...d5 3.e3 Sd7 4.Ld3 und Se5"
+intro = "Schwarz stellt eine Mauer mit ...d5, du zielst auf f5 und e5."
+[variations.summary]
+why = "Der Springer auf e5 sitzt tief in der schwarzen Stellung."
+my_ideas = ["c4 greift d5 an [%cal Gc2c4]", "Sdf3 stützt den Springer e5 [%cal Gd2f3]", "f4 befestigt deinen Vorposten [%cal Gf2f4]"]
+opponent_ideas = ["...c5 schlägt gegen dein Zentrum zurück [%cal Rc7c5]", "...0-0 bringt den König in Sicherheit [%cal Re8g8]"]
+continuation = "8...0-0 9.c4 c5 10.Tc1: Du stehst etwas angenehmer."
+
+[[variations]]
+id = "d6-lc4"
+file = "d6-lc4.pgn"
+group = "andere"
+title = "2...d6 3.e3 g6 4.Lc4"
+intro = "Schwarz spielt zurückhaltend, du entwickelst mit Lc4 und Sh3."
+[variations.summary]
+why = "Du drückst auf den Königsflügel, die Stellung bleibt fast im Gleichgewicht."
+my_ideas = ["c4 greift den Bauern d5 an [%cal Gc2c4]", "h4 nagt am Bauern g5 [%cal Gh2h4]", "Sc3 bringt den Damenspringer ins Spiel [%cal Gb1c3]"]
+opponent_ideas = ["...c5 attackiert d4 [%cal Rc7c5]", "...Sf6 entwickelt den Springer [%cal Rg8f6]"]
+continuation = "8...c5 9.c4 dxc4 10.Dh5+: Die Stellung ist ausgeglichen."
