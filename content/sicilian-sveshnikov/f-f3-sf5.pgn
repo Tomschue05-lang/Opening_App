@@ -1,0 +1,21 @@
+[Event "Sicilian Defense, Sveshnikov Variation: 5.f3 e5 6.Sf5? d5"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... Nc6 { Du kontrollierst d4 und e5. [%cal Gc6d4,Gc6e5] [%hint Entwickle den Damenspringer.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc6d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff.] }
+5. f3 { Weiß deckt e4 mit dem Bauern. [%cal Rf3e4] }
+5... e5 { Du vertreibst den Springer. [%cal Ge5d4] [%hint Greif den Sd4 mit einem Bauern an.] }
+6. Nf5 { Der Springer steht dort ungedeckt gegen den Lc8. [%cal Rf5d6] }
+6... d5 { Du greifst e4 und f5 an. [%cal Gc8f5,Gd5e4] [%hint Schlag in der Mitte zu.] }
+( 6... d6?! { 7.Se3 rettet den Springer und kontrolliert d5. Schlag sofort zu. [%cal Rf5e3] } )
+( 6... Bc5? { 7.Sxg7+ gewinnt einen Bauern mit Schach. Spiel 6...d5. [%cal Rf5g7] } )
+7. exd5 { Weiß greift den Sc6 an. [%cal Rd5c6] }
+7... Nxd5 { Du nimmst, und der Sf5 hängt noch. [%cal Gc8f5,Gd5e3] [%hint Nimm mit dem Springer.] }
+( 7... Bxf5?! { 8.dxc6 tauscht viel, dein Vorteil schrumpft. Nimm mit dem Springer. [%cal Rd5c6] } )
+*

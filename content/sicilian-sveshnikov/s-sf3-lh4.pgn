@@ -1,0 +1,24 @@
+[Event "Sicilian Defense, Sveshnikov Variation: 6.Sf3 Lb4 7.Lg5 h6 8.Lh4? g5: Bauer gewonnen"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... Nc6 { Du kontrollierst d4 und e5. [%cal Gc6d4,Gc6e5] [%hint Entwickle den Damenspringer.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc6d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+5... e5 { Der Sweschnikow: Du vertreibst den Springer und überlässt Weiß das Feld d5. [%cal Ge5d4] [%hint Greif den Sd4 mit einem Bauern an.] }
+6. Nf3 { Der Springer weicht passiv aus. [%cal Rf3e5] }
+6... Bb4 { Du fesselst den Sc3 und greifst e4 an. [%cal Gb4c3,Gf6e4] [%hint Fessle den Verteidiger von e4.] }
+7. Bg5 { Weiß fesselt den Sf6. [%cal Rg5f6] }
+7... h6 { Du fragst den Läufer. [%cal Gh6g5] [%hint Greif den Läufer an.] }
+8. Bh4 { Weiß hält die Fesselung und verliert e4. [%cal Rh4f6] }
+8... g5 { Du brichst die Fesselung. [%cal Gg5h4] [%hint Löse die Fesselung mit dem g-Bauern.] }
+( 8... O-O?! { 9.Ld3 deckt e4 rechtzeitig. Brich die Fesselung sofort. [%cal Rf1d3] } )
+9. Bg3 { Der Läufer greift e5 an. [%cal Rg3e5] }
+9... Nxe4 { Du gewinnst den Bauern und greifst c3 doppelt an. [%cal Ge4c3,Gb4c3] [%hint Nimm auf e4.] }
+( 9... d6?! { 10.Sd2 deckt e4. Nimm den Bauern sofort. [%cal Rf3d2] } )
+*

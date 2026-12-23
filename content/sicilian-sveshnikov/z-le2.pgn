@@ -1,0 +1,26 @@
+[Event "Sicilian Defense, Sveshnikov Variation: 7.Le2 a6 8.Sa3 b5 9.Sd5 Sxd5"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... Nc6 { Du kontrollierst d4 und e5. [%cal Gc6d4,Gc6e5] [%hint Entwickle den Damenspringer.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc6d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+5... e5 { Der Sweschnikow: Du vertreibst den Springer und überlässt Weiß das Feld d5. [%cal Ge5d4] [%hint Greif den Sd4 mit einem Bauern an.] }
+6. Ndb5 { Die beste Antwort: Weiß droht Sd6+. [%cal Rb5d6] }
+6... d6 { Du sperrst d6 und deckst e5. [%cal Gd6e5] [%hint Verhindere das Schach auf d6.] }
+( 6... a6?! { 7.Sd6+ Lxd6 8.Dxd6 nimmt dir den wichtigen Läufer. Sperre d6 zuerst. [%cal Rb5d6] } )
+7. Be2 { Weiß entwickelt ruhig. [%cal Re1g1] }
+7... a6 { Du vertreibst den Springer. [%cal Ga6b5] [%hint Vertreib den Sb5.] }
+8. Na3 { Der Springer steht am Rand. [%cal Ra3c4] }
+8... b5 { Du sperrst c4 und drohst ...b4. [%cal Gb5b4] [%hint Nimm dem Sa3 das Feld c4.] }
+9. Nd5 { Weiß weicht der Gabel aus. [%cal Rd5f6] }
+9... Nxd5 { Du tauschst den starken Springer. [%cal Gc6d4] [%hint Tausche den Sd5.] }
+10. exd5 { Weiß greift den Sc6 an. [%cal Rd5c6] }
+10... Nd4 { Dein Springer besetzt das Loch d4. [%cal Gd4e2] [%hint Weiche nach vorn aus.] }
+( 10... Ne7?! { 11.c4 öffnet den Damenflügel für Weiß. Geh nach d4. [%cal Rc2c4] } )
+*

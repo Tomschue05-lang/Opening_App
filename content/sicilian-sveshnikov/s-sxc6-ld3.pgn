@@ -1,0 +1,20 @@
+[Event "Sicilian Defense, Sveshnikov Variation: 6.Sxc6 bxc6 7.Ld3 Lb4 8.0-0 0-0"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... Nc6 { Du kontrollierst d4 und e5. [%cal Gc6d4,Gc6e5] [%hint Entwickle den Damenspringer.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc6d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+5... e5 { Der Sweschnikow: Du vertreibst den Springer und überlässt Weiß das Feld d5. [%cal Ge5d4] [%hint Greif den Sd4 mit einem Bauern an.] }
+6. Nxc6 { Weiß tauscht. [%cal Rc6d8] }
+6... bxc6 { Du deckst d5 und stärkst die Mitte. [%cal Gc6d5] [%hint Nimm mit dem b-Bauern.] }
+7. Bd3 { Weiß deckt e4. [%cal Rd3e4] }
+7... Bb4 { Du fesselst den Sc3 und bereitest ...d5 vor. [%cal Gb4c3,Gd7d5] [%hint Fessle den Sc3.] }
+8. O-O { Weiß rochiert. [%cal Rf2f4] }
+8... O-O { Du rochierst, ...d5 folgt. [%cal Gd7d5] [%hint Bring den König in Sicherheit.] }
+*

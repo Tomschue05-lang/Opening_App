@@ -1,0 +1,23 @@
+[Event "Sicilian Defense, Sveshnikov Variation: 6.Sde2 Lc5 7.Lg5? Lxf2+"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... Nc6 { Du kontrollierst d4 und e5. [%cal Gc6d4,Gc6e5] [%hint Entwickle den Damenspringer.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc6d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+5... e5 { Der Sweschnikow: Du vertreibst den Springer und überlässt Weiß das Feld d5. [%cal Ge5d4] [%hint Greif den Sd4 mit einem Bauern an.] }
+6. Nde2 { Der Springer verstellt den Lf1. [%cal Re2g3] }
+6... Bc5 { Du zielst auf f2. [%cal Gc5f2] [%hint Stell den Läufer auf die aktivste Diagonale.] }
+7. Bg5 { Jeder vierte Gegner fesselt und übersieht f2. [%cal Rg5f6] }
+7... Bxf2+ { Das Läuferopfer gewinnt die Figur zurück und den Bauern dazu. [%cal Gf2e1,Gf6g4] [%hint Opfere auf f2.] }
+( 7... Nxe4? { 8.Sxe4 nimmt einfach, der Lg5 ist gedeckt. Opfere auf f2. [%cal Rc3e4] } )
+8. Kxf2 { Weiß muss nehmen. [%cal Rg5f6] }
+8... Ng4+ { Das Schach öffnet deiner Dame den Weg nach g5. [%cal Gg4f2,Gd8g5] [%hint Gib Schach mit Abzug.] }
+9. Ke1 { Der König geht zurück. [%cal Rg5d8] }
+9... Qxg5 { Figur zurück, Bauer mehr, Weiß darf nicht mehr rochieren. [%cal Gg4e3] [%hint Nimm den Läufer.] }
+*

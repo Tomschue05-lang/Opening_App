@@ -1,0 +1,28 @@
+[Event "Sicilian Defense, Sveshnikov Variation: 7.Lg5 a6 8.Lxf6 gxf6 9.Sa3 b5"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... Nc6 { Du kontrollierst d4 und e5. [%cal Gc6d4,Gc6e5] [%hint Entwickle den Damenspringer.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc6d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+5... e5 { Der Sweschnikow: Du vertreibst den Springer und überlässt Weiß das Feld d5. [%cal Ge5d4] [%hint Greif den Sd4 mit einem Bauern an.] }
+6. Ndb5 { Die beste Antwort: Weiß droht Sd6+. [%cal Rb5d6] }
+6... d6 { Du sperrst d6 und deckst e5. [%cal Gd6e5] [%hint Verhindere das Schach auf d6.] }
+( 6... a6?! { 7.Sd6+ Lxd6 8.Dxd6 nimmt dir den wichtigen Läufer. Sperre d6 zuerst. [%cal Rb5d6] } )
+7. Bg5 { Weiß fesselt den Verteidiger von d5. [%cal Rg5f6] }
+7... a6 { Der Springer muss an den Rand. [%cal Ga6b5] [%hint Vertreib den Sb5.] }
+( 7... Be7? { 8.Lxf6 gxf6 9.Sd5 lässt dir viele Schwächen, der Sb5 bleibt stark. Vertreib ihn zuerst. [%cal Rg5f6] } )
+8. Bxf6 { Weiß tauscht, bevor der Sb5 weicht. [%cal Rb5c7] }
+8... gxf6 { Nur so: c7 bleibt von der Dame gedeckt. [%cal Gd8c7] [%hint Nimm mit dem Bauern, nicht mit der Dame.] }
+( 8... Qxf6? { 9.Sc7+ gewinnt den Turm. Die Dame muss c7 decken. [%cal Rb5c7] } )
+9. Na3 { Der Springer geht an den Rand. [%cal Ra3c4] }
+9... b5 { Du sperrst c4 und drohst ...b4. [%cal Gb5b4] [%hint Nimm dem Sa3 das Feld c4.] }
+10. Nd5 { Das Traumfeld ist besetzt. [%cal Rd5f6] }
+10... f5 { Du greifst e4 an, den Halt des Sd5. [%cal Gf5e4] [%hint Schlag gegen e4.] }
+( 10... b4? { 11.Sc4 gibt dem Springer das gesperrte Feld zurück. Spiel 10...f5. [%cal Ra3c4] } )
+*

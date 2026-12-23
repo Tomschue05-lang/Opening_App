@@ -1,0 +1,40 @@
+[Event "Sicilian Defense, Sveshnikov Variation: 9.Lxf6 gxf6 10.Sd5 f5 11.Ld3 Le6 12.0-0 Lxd5"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... Nc6 { Du kontrollierst d4 und e5. [%cal Gc6d4,Gc6e5] [%hint Entwickle den Damenspringer.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc6d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+5... e5 { Der Sweschnikow: Du vertreibst den Springer und überlässt Weiß das Feld d5. [%cal Ge5d4] [%hint Greif den Sd4 mit einem Bauern an.] }
+6. Ndb5 { Die beste Antwort: Weiß droht Sd6+. [%cal Rb5d6] }
+6... d6 { Du sperrst d6 und deckst e5. [%cal Gd6e5] [%hint Verhindere das Schach auf d6.] }
+( 6... a6?! { 7.Sd6+ Lxd6 8.Dxd6 nimmt dir den wichtigen Läufer. Sperre d6 zuerst. [%cal Rb5d6] } )
+7. Bg5 { Weiß fesselt den Verteidiger von d5. [%cal Rg5f6] }
+7... a6 { Der Springer muss an den Rand. [%cal Ga6b5] [%hint Vertreib den Sb5.] }
+( 7... Be7? { 8.Lxf6 gxf6 9.Sd5 lässt dir viele Schwächen, der Sb5 bleibt stark. Vertreib ihn zuerst. [%cal Rg5f6] } )
+8. Na3 { Der Springer steht am Rand schlecht. [%cal Ra3c4] }
+8... b5 { Du sperrst c4 und drohst die Gabel ...b4. [%cal Gb5b4] [%hint Nimm dem Sa3 das Feld c4.] }
+9. Bxf6 { Weiß schlägt den Verteidiger von d5. [%cal Rc3d5] }
+9... gxf6 { Mit dem Bauern: Du bekommst ...f5 und das Läuferpaar. [%cal Gf6f5] [%hint Nimm mit dem Bauern, nicht mit der Dame.] }
+( 9... Qxf6? { 10.Sd5 greift deine Dame an, danach droht Lxb5. Nimm mit dem Bauern. [%cal Rc3d5] } )
+10. Nd5 { Das Traumfeld ist besetzt. [%cal Rd5f6] }
+10... f5 { Du greifst e4 an, den Halt des Sd5. [%cal Gf5e4] [%hint Schlag gegen e4.] }
+( 10... b4? { 11.Sc4 gibt dem Springer das gesperrte Feld zurück. Spiel 10...f5. [%cal Ra3c4] } )
+11. Bd3 { Weiß stützt e4. [%cal Rd3e4] }
+11... Be6 { Du greifst den Sd5 an. [%cal Ge6d5] [%hint Entwickle gegen den Sd5.] }
+( 11... b4?! { 12.Sc4 bringt den Randspringer ins Spiel. Spiel 11...Le6. [%cal Ra3c4] } )
+12. O-O { Weiß rochiert. [%cal Rf1e1] }
+12... Bxd5 { Du beseitigst den starken Springer. [%cal Gf5f4] [%hint Tausche den Sd5.] }
+13. exd5 { Der Bauer verstellt nun das Feld d5. [%cal Rd5c6] }
+13... Ne7 { Der Springer weicht aus, deckt f5 und greift d5 an. [%cal Ge7f5,Ge7d5] [%hint Weiche so aus, dass f5 gedeckt bleibt.] }
+( 13... Nd4? { 14.c3 fängt den Springer, denn d5 nimmt ihm c6 und e6. Spiel 13...Se7. [%cal Rc2c3] } )
+( 13... Nb4? { 14.Lxf5 nimmt den Bauern, dein König steht offen. Spiel 13...Se7. [%cal Rd3f5] } )
+14. c3 { Weiß holt den Sa3 über c2 zurück. [%cal Ra3c2] }
+14... Bg7 { Du entwickelst und willst rochieren. [%cal Ge5e4] [%hint Entwickle den letzten Läufer.] }
+( 14... Nxd5? { 15.Lxb5+ axb5 16.Dxd5 gewinnt für Weiß. Entwickle zuerst. [%cal Rd3b5] } )
+*

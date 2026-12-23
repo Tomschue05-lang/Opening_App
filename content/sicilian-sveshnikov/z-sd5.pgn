@@ -1,0 +1,32 @@
+[Event "Sicilian Defense, Sveshnikov Variation: 7.Sd5 Sxd5 8.exd5 Sb8 9.c4 Le7"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... Nc6 { Du kontrollierst d4 und e5. [%cal Gc6d4,Gc6e5] [%hint Entwickle den Damenspringer.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc6d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+5... e5 { Der Sweschnikow: Du vertreibst den Springer und überlässt Weiß das Feld d5. [%cal Ge5d4] [%hint Greif den Sd4 mit einem Bauern an.] }
+6. Ndb5 { Die beste Antwort: Weiß droht Sd6+. [%cal Rb5d6] }
+6... d6 { Du sperrst d6 und deckst e5. [%cal Gd6e5] [%hint Verhindere das Schach auf d6.] }
+( 6... a6?! { 7.Sd6+ Lxd6 8.Dxd6 nimmt dir den wichtigen Läufer. Sperre d6 zuerst. [%cal Rb5d6] } )
+7. Nd5 { Weiß tauscht sofort und bekommt einen Bauern auf d5. [%cal Rb5c7] }
+7... Nxd5 { Du musst tauschen, c7 war bedroht. [%cal Gd8c7] [%hint Tausche den Springer.] }
+( 7... Qa5+? { 8.Ld2 gewinnt Zeit, und c7 fällt. Tausche den Springer. [%cal Rc1d2] } )
+8. exd5 { Weiß greift den Sc6 an. [%cal Rd5c6] }
+8... Nb8 { Zurück ist gut: Der Springer kommt über d7 wieder. [%cal Gb8d7] [%hint Zieh den Springer zurück.] }
+( 8... Nd4? { 9.Sxd4 exd4 10.Dxd4 gewinnt einen Bauern. Geh nach b8. [%cal Rb5d4] } )
+9. c4 { Weiß nimmt Raum am Damenflügel. [%cal Rc4c5] }
+9... Be7 { Du entwickelst für die Rochade. [%cal Ge8g8] [%hint Entwickle den Läufer.] }
+10. Bd3 { Weiß bremst ...f5. [%cal Rd3h7] }
+10... O-O { Du rochierst, dein Spiel kommt mit ...f5. [%cal Gf7f5] [%hint Bring den König in Sicherheit.] }
+11. O-O { Weiß rochiert. [%cal Rf2f4] }
+11... a6 { Du vertreibst den Springer. [%cal Ga6b5] [%hint Vertreib den Sb5.] }
+12. Nc3 { Der Springer geht zurück. [%cal Rc3e4] }
+12... f5 { Deine Bauernwalze am Königsflügel beginnt. [%cal Gf5f4,Ge5e4] [%hint Starte am Königsflügel.] }
+( 12... b5?! { 13.cxb5 gewinnt einen Bauern. Spiele am Königsflügel. [%cal Rc4b5] } )
+*
