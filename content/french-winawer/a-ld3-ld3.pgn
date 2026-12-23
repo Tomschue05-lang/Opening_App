@@ -1,0 +1,22 @@
+[Event "French Defense, Winawer Variation: 4.Ld3 dxe4 5.Lxe4 Sf6 6.Ld3 c5"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e6 { Du bereitest ...d5 vor. [%cal Ge6d5] [%hint Zieh den e-Bauern ein Feld.] }
+2. d4 { Weiß baut das volle Zentrum. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif das Zentrum an.] }
+3. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+3... Bb4 { Die Winawer-Variante: Du fesselst den Verteidiger von e4. [%cal Gb4c3,Gd5e4] [%hint Fessle den Sc3.] }
+4. Bd3 { Weiß deckt e4. [%cal Rd3e4] }
+4... dxe4 { Du nimmst und gewinnst Zeit gegen den Läufer. [%cal Ge4d3] [%hint Nimm auf e4.] }
+( 4... Nf6? { 5.e5 Sfd7 6.Dg4 greift g7 an. Nimm zuerst auf e4. [%cal Re4e5] } )
+5. Bxe4 { Weiß nimmt zurück. [%cal Re4b7] }
+5... Nf6 { Du greifst den Läufer an. [%cal Gf6e4] [%hint Entwickle mit Angriff auf den Läufer.] }
+6. Bd3 { Der Läufer geht zurück. [%cal Rd3h7] }
+6... c5 { Du greifst d4 an. [%cal Gc5d4] [%hint Greif d4 mit dem Bauern an.] }
+( 6... Qxd4? { 7.Lb5+ deckt den Angriff auf deine Dame auf. Spiel 6...c5. [%cal Rd3b5,Rd1d4] } )
+7. a3 { Weiß fragt den Läufer. [%cal Ra3b4] }
+7... Bxc3+ { Du verdoppelst die Bauern. [%cal Gc3e1] [%hint Tausche auf c3.] }
+8. bxc3 { Weiß nimmt zurück. [%cal Rc3d4] }
+8... Qc7 { Du drückst auf c3 und die c-Linie. [%cal Gc7c3] [%hint Stell die Dame auf die c-Linie.] }
+*

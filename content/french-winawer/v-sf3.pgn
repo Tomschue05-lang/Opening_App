@@ -1,0 +1,24 @@
+[Event "French Defense, Winawer Variation: 5.Sf3 Se7 6.Ld3 Sbc6 7.0-0 c4 8.Le2 Ld7"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e6 { Du bereitest ...d5 vor. [%cal Ge6d5] [%hint Zieh den e-Bauern ein Feld.] }
+2. d4 { Weiß baut das volle Zentrum. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif das Zentrum an.] }
+3. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+3... Bb4 { Die Winawer-Variante: Du fesselst den Verteidiger von e4. [%cal Gb4c3,Gd5e4] [%hint Fessle den Sc3.] }
+4. e5 { Weiß schließt die Mitte. [%cal Re5f6] }
+4... c5 { Du greifst d4 an. [%cal Gc5d4] [%hint Greif die Bauernkette an.] }
+5. Nf3 { Weiß deckt d4. [%cal Rf3d4] }
+5... Ne7 { Du entwickelst flexibel. [%cal Ge7f5] [%hint Entwickle den Königsspringer nach e7.] }
+6. Bd3 { Der Läufer zielt auf h7. [%cal Rd3h7] }
+6... Nbc6 { Du drückst auf d4. [%cal Gc6d4,Gc5d4] [%hint Entwickle mit Druck auf d4.] }
+( 6... O-O? { 7.Lxh7+ Kxh7 8.Sg5+ gewinnt. Entwickle zuerst. [%cal Rd3h7] } )
+7. O-O { Weiß rochiert. [%cal Rc3b5] }
+7... c4 { Du vertreibst den Läufer von h7. [%cal Gc4d3] [%hint Greif den Läufer an.] }
+( 7... O-O? { 8.Lxh7+ Kxh7 9.Sg5+ gewinnt. Vertreib zuerst den Läufer. [%cal Rd3h7] } )
+8. Be2 { Der Läufer weicht aus. [%cal Rc1g5] }
+8... Bd7 { Du entwickelst und hältst b5 unter Kontrolle. [%cal Gd7b5] [%hint Entwickle den Damenläufer.] }
+9. Re1 { Weiß stützt e5. [%cal Re1e5] }
+9... h6 { Du nimmst Weiß das Feld g5. [%cal Gh6g5] [%hint Nimm Springer und Läufer das Feld g5.] }
+*

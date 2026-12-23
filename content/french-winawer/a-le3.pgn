@@ -1,0 +1,17 @@
+[Event "French Defense, Winawer Variation: 4.Le3 dxe4 5.a3 Lxc3+ 6.bxc3 Sf6"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e6 { Du bereitest ...d5 vor. [%cal Ge6d5] [%hint Zieh den e-Bauern ein Feld.] }
+2. d4 { Weiß baut das volle Zentrum. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif das Zentrum an.] }
+3. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+3... Bb4 { Die Winawer-Variante: Du fesselst den Verteidiger von e4. [%cal Gb4c3,Gd5e4] [%hint Fessle den Sc3.] }
+4. Be3 { Weiß stützt d4 und gibt e4. [%cal Re3d4] }
+4... dxe4 { Du nimmst den Bauern. [%cal Gg8f6] [%hint Nimm auf e4.] }
+5. a3 { Weiß fragt den Läufer. [%cal Ra3b4] }
+5... Bxc3+ { Du tauschst den Angreifer von e4. [%cal Gg8f6] [%hint Tausche auf c3.] }
+( 5... Ba5?! { 6.b4 Lb6 7.Sxe4 holt den Bauern zurück. Tausche. [%cal Rb2b4] } )
+6. bxc3 { Weiß nimmt zurück. [%cal Rf2f3] }
+6... Nf6 { Du hältst den Mehrbauern. [%cal Gf6e4] [%hint Decke e4.] }
+*

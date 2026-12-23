@@ -1,0 +1,27 @@
+[Event "French Defense, Winawer Variation: 7.Sf3 Sbc6 8.Ld3 Da5 9.0-0 c4"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e6 { Du bereitest ...d5 vor. [%cal Ge6d5] [%hint Zieh den e-Bauern ein Feld.] }
+2. d4 { Weiß baut das volle Zentrum. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif das Zentrum an.] }
+3. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+3... Bb4 { Die Winawer-Variante: Du fesselst den Verteidiger von e4. [%cal Gb4c3,Gd5e4] [%hint Fessle den Sc3.] }
+4. e5 { Weiß schließt die Mitte. [%cal Re5f6] }
+4... c5 { Du greifst d4 an. [%cal Gc5d4] [%hint Greif die Bauernkette an.] }
+5. a3 { Weiß fragt den Läufer. [%cal Ra3b4] }
+5... Bxc3+ { Du verdoppelst die weißen Bauern. [%cal Gc3e1] [%hint Tausche auf c3.] }
+6. bxc3 { Weiß hat das Läuferpaar und schwache Bauern. [%cal Rc3d4] }
+6... Ne7 { Der Springer will nach f5 und c6. [%cal Ge7f5] [%hint Entwickle den Königsspringer nach e7.] }
+7. Nf3 { Weiß spielt ruhig und deckt d4. [%cal Rf3d4] }
+7... Nbc6 { Du drückst auf d4. [%cal Gc6d4,Gc5d4] [%hint Entwickle mit Druck auf d4.] }
+8. Bd3 { Der Läufer zielt auf h7. [%cal Rd3h7] }
+8... Qa5 { Du greifst c3 an, statt in den Angriff zu rochieren. [%cal Ga5c3] [%hint Greif die schwachen Bauern an.] }
+( 8... O-O? { 9.Lxh7+ Kxh7 10.Sg5+ gewinnt. Greif c3 an. [%cal Rd3h7] } )
+( 8... cxd4?! { 9.cxd4 löst die Schwäche auf c3 auf. Halte die Spannung. [%cal Rc3d4] } )
+9. O-O { Weiß bietet c3 als Köder an. [%cal Rc1d2] }
+9... c4 { Zuerst vertreibst du den Läufer. [%cal Gc4d3] [%hint Greif den Läufer an, statt c3 zu nehmen.] }
+( 9... Qxc3? { 10.Ld2 jagt die Dame, Tb1 und Tb3 folgen. Schließe zuerst die Stellung. [%cal Rc1d2] } )
+10. Be2 { Der Läufer weicht aus. [%cal Rc1d2] }
+10... Bd7 { Du bereitest die lange Rochade vor. [%cal Ge8c8] [%hint Entwickle den Damenläufer.] }
+*

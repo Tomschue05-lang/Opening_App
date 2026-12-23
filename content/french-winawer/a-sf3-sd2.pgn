@@ -1,0 +1,19 @@
+[Event "French Defense, Winawer Variation: 4.Sf3? dxe4 5.Sd2 f5 6.a3 Lxc3 7.bxc3 Sf6"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e6 { Du bereitest ...d5 vor. [%cal Ge6d5] [%hint Zieh den e-Bauern ein Feld.] }
+2. d4 { Weiß baut das volle Zentrum. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif das Zentrum an.] }
+3. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+3... Bb4 { Die Winawer-Variante: Du fesselst den Verteidiger von e4. [%cal Gb4c3,Gd5e4] [%hint Fessle den Sc3.] }
+4. Nf3 { Weiß vergisst: Der Sc3 ist gefesselt. [%cal Rf3e5] }
+4... dxe4 { Der Bauer fällt mit Angriff auf den Sf3. [%cal Ge4f3] [%hint Nimm auf e4.] }
+5. Nd2 { Weiß greift e4 an. [%cal Rd2e4] }
+5... f5 { Du hältst den Mehrbauern fest. [%cal Gf5e4] [%hint Decke e4 mit einem Bauern.] }
+( 5... Bxc3? { 6.bxc3 Sf6 7.De2 holt den Bauern zurück. Decke e4 fest. [%cal Rb2c3] } )
+6. a3 { Weiß fragt den Läufer. [%cal Ra3b4] }
+6... Bxc3 { Du tauschst einen Angreifer von e4. [%cal Gf5e4] [%hint Tausche auf c3.] }
+7. bxc3 { Weiß nimmt zurück. [%cal Rf2f3] }
+7... Nf6 { Du deckst e4 noch einmal. [%cal Gf6e4] [%hint Decke e4 noch einmal.] }
+*

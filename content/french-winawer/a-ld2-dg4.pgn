@@ -1,0 +1,24 @@
+[Event "French Defense, Winawer Variation: 4.Ld2 dxe4 5.Dg4 Sf6 6.Dxg7 Tg8 7.Dh6 Sc6"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e6 { Du bereitest ...d5 vor. [%cal Ge6d5] [%hint Zieh den e-Bauern ein Feld.] }
+2. d4 { Weiß baut das volle Zentrum. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif das Zentrum an.] }
+3. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+3... Bb4 { Die Winawer-Variante: Du fesselst den Verteidiger von e4. [%cal Gb4c3,Gd5e4] [%hint Fessle den Sc3.] }
+4. Bd2 { Weiß gibt den Bauern e4. [%cal Rd2b4] }
+4... dxe4 { Du nimmst ihn. [%cal Gd8d4] [%hint Nimm auf e4.] }
+5. Qg4 { Weiß greift g7 und e4 an. [%cal Rg4g7,Rg4e4] }
+5... Nf6 { Du entwickelst mit Tempo und gibst g7. [%cal Gf6g4] [%hint Greif die Dame an, statt g7 zu decken.] }
+6. Qxg7 { Weiß nimmt. [%cal Rg7h8] }
+6... Rg8 { Du greifst die Dame an. [%cal Gg8g7] [%hint Greif die Dame mit dem Turm an.] }
+( 6... Rf8?! { 7.Sge2 lässt deinen Turm passiv stehen. Greif die Dame an. [%cal Rg1e2] } )
+( 6... Ke7? { 7.Sge2 lässt deinen König in der Mitte stehen. Greif die Dame an. [%cal Rg1e2] } )
+7. Qh6 { Die Dame weicht aus. [%cal Rh6f6] }
+7... Nc6 { Du greifst d4 an. [%cal Gc6d4,Gd8d4] [%hint Entwickle mit Angriff auf d4.] }
+8. O-O-O { Weiß stellt den Turm gegen deine Dame. [%cal Rd1d8] }
+8... Rg6 { Du jagst die Dame. [%cal Gg6h6] [%hint Greif die Dame noch einmal an.] }
+( 8... Qxd4? { 9.Sb5 deckt den Angriff auf deine Dame auf. Jage die weiße Dame. [%cal Rc3b5] } )
+( 8... Ng4?! { 9.Dxh7 greift den Turm an. Jage die Dame. [%cal Rh6h7] } )
+*

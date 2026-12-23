@@ -1,0 +1,18 @@
+[Event "French Defense, Winawer Variation: 4.exd5 exd5 5.De2+ Se7 6.Ld2 0-0 7.0-0-0 Sbc6"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e6 { Du bereitest ...d5 vor. [%cal Ge6d5] [%hint Zieh den e-Bauern ein Feld.] }
+2. d4 { Weiß baut das volle Zentrum. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif das Zentrum an.] }
+3. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+3... Bb4 { Die Winawer-Variante: Du fesselst den Verteidiger von e4. [%cal Gb4c3,Gd5e4] [%hint Fessle den Sc3.] }
+4. exd5 { Weiß tauscht in der Mitte. [%cal Rd1e2] }
+4... exd5 { Dein Lc8 ist frei. [%cal Gc8g4] [%hint Nimm mit dem Bauern.] }
+5. Qe2+ { Weiß gibt ein nutzloses Schach. [%cal Re2e8] }
+5... Ne7 { Du blockst mit Entwicklung. [%cal Ge8g8] [%hint Stell den Springer dazwischen.] }
+6. Bd2 { Weiß löst die Fesselung. [%cal Re1c1] }
+6... O-O { Die weiße Dame verstellt den eigenen Lf1. [%cal Gf8e8] [%hint Bring den König in Sicherheit.] }
+7. O-O-O { Weiß rochiert lang. [%cal Rg1f3] }
+7... Nbc6 { Du greifst d4 an. [%cal Gc6d4] [%hint Greif d4 an.] }
+*
