@@ -2,79 +2,79 @@
 [Site "Opening-Trainer"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
-2. d4 { Weiß nimmt die volle Mitte. }
-2... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: Sxe4. [%hint Greif den Bauern e4 mit einer Figur an.] }
-3. Nc3 { Weiß deckt e4. }
-3... g6 { Schwarz öffnet mit g6 das Feld für den Läufer (Fianchetto). [%hint Mach Platz für den Läufer auf g7.] }
-4. Be3 { Weiß plant Dd2 und Lh6. }
-4... Bg7 { Schwarz entwickelt den Läufer nach g7. [%hint Der Läufer geht auf die lange Diagonale.] }
-5. Qd2 { Weiß plant Lh6 und die lange Rochade. }
-5... c6 { Schwarz zieht den Bauern nach c6 und kontrolliert d5. [%hint Halte den König in der Mitte. Ein Bauernzug bereitet ...b5 vor.] }
-6. f3 { Weiß stützt e4 und plant g4. }
-6... b5 { Schwarz zieht den Bauern nach b5. [%hint Raum am Damenflügel.] }
-7. Nge2 { Weiß entwickelt und stützt d4. }
-7... Nbd7 { Schwarz entwickelt den Springer nach d7. [%hint Ein flexibler Springerzug.] }
-8. Bh6 { Weiß will deinen Lg7 tauschen. Droht: Lxg7. [%cal Rh6g7] }
-8... Bxh6 { Du tauschst den Angreifer und lockst die Dame vom Zentrum weg. [%hint Tausche den Läufer sofort.] }
-9. Qxh6 { Weiß nimmt zurück und verhindert deine kurze Rochade. }
-9... Bb7 { Schwarz entwickelt den Läufer nach b7. [%hint Der Läufer sucht eine neue lange Diagonale.] }
-10. a3 { Weiß bremst b4. }
-10... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. [%hint Der Hebel im Zentrum.] }
-11. O-O-O { Weiß rochiert lang. }
-11... Qe7 { Schwarz stellt die Dame nach e7. [%hint Die Dame deckt e5 und macht die Grundreihe frei.] }
-12. Kb1 { Weiß sichert den König. }
-12... a6 { Schwarz zieht den Bauern nach a6. [%hint Sichere den Bauern b5.] }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. }
+1... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. }
+2. d4 { Du hast die volle Mitte. }
+2... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: Sxe4. }
+3. Nc3 { Du deckst e4. }
+3... g6 { Schwarz öffnet mit g6 das Feld für den Läufer (Fianchetto). }
+4. Be3 { Du planst Dd2 und Lh6. }
+4... Bg7 { Schwarz entwickelt den Läufer nach g7. }
+5. Qd2 { Du planst Lh6 und die lange Rochade. }
+5... c6 { Schwarz zieht den Bauern nach c6 und kontrolliert d5. }
+6. f3 { Du stützt e4 und planst g4. }
+6... b5 { Schwarz zieht den Bauern nach b5. }
+7. Nge2 { Du entwickelst und stützt d4. }
+7... Nbd7 { Schwarz entwickelt den Springer nach d7. }
+8. Bh6 { Du willst den Lg7 tauschen. Droht: Lxg7. [%cal Gh6g7] }
+8... Bxh6 { Schwarz tauscht die Läufer und lockt deine Dame nach h6. }
+9. Qxh6 { Du nimmst zurück und verhinderst die kurze Rochade. }
+9... Bb7 { Schwarz entwickelt den Läufer nach b7. }
+10. a3 { Du bremst b4. }
+10... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. }
+11. O-O-O { Du rochierst lang. }
+11... Qe7 { Schwarz stellt die Dame nach e7. }
+12. Kb1 { Du sicherst den König. }
+12... a6 { Schwarz zieht den Bauern nach a6. }
 13. Nc1 { Der Springer will nach b3. }
-13... O-O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. [%hint Wohin mit dem König, wenn Weiß lang rochiert hat und am Königsflügel stürmt?] }
-14. Nb3 { Weiß schaut nach a5 und c5. }
-14... exd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. Droht: dxc3. [%hint Tausch im Zentrum.] }
-15. Rxd4 { Weiß nimmt mit dem Turm zurück. }
-15... c5 { Schwarz zieht den Bauern nach c5 und greift den Turm d4 an. Droht: cxd4. [%hint Ein Bauernzug vertreibt den Turm.] }
-16. Rd1 { Der Turm weicht deinem c-Bauern aus. }
-16... Nb6 { Schwarz zieht den Springer nach b6. [%hint Der Springer sucht ein neues Feld am Damenflügel.] }
-17. g3 { Weiß stellt den Läufer nach h3. }
-17... Kb8 { Schwarz bringt den König in Sicherheit. [%cal Gb7a8] [%hint Der König braucht ein sichereres Feld.] }
-18. Na5 { Weiß greift den Lb7 an. }
-18... Ba8 { Schwarz behält den Läufer auf der langen Diagonale. [%cal Ga8e4] [%hint Gib dem Läufer ein besseres Feld.] }
-19. Bh3 { Weiß nimmt die Diagonale nach c8 und deckt d7 zu. }
-19... d5 { Schwarz bricht in der Mitte durch. Droht: dxe4. [%cal Gd5e4] [%hint Greif die gegnerischen Bauern mit dem d-Bauern an.] }
-20. Qf4+ { Weiß gibt Schach auf der Diagonale nach b8. }
-20... Ka7 { Der König weicht auf ein ruhiges Feld aus. [%hint Der König muss aus dem Schach.] }
-21. Rhe1 { Weiß stellt den Turm auf die e-Linie. Droht: exd5. [%cal Re4d5] }
-21... d4 { Schwarz greift den Sc3 an. Droht: dxc3. [%cal Gd4c3] [%hint Nimm mit dem d-Bauern Einfluss auf die Mitte.] }
-22. Nd5 { Weiß opfert den Springer und öffnet die Mitte. Droht: Sxe7. [%cal Rd5e7] }
-22... Nbxd5 { Schwarz nimmt an. Droht: Sxf4. [%cal Gd5f4] [%hint Schlag den Springer mit dem Springer.] }
-23. exd5 { Weiß greift die Dame De7 mit dem Te1 an. Droht: Txe7+. [%cal Re1e7] }
-23... Qd6 { Schwarz deckt d4 und d5. Jetzt der Blitz. [%hint Deine Dame ist angegriffen und braucht ein neues Feld.] }
+13... O-O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. }
+14. Nb3 { Du schaust nach a5 und c5. }
+14... exd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. Droht: dxc3. }
+15. Rxd4 { Du nimmst mit dem Turm zurück. }
+15... c5 { Schwarz zieht den Bauern nach c5 und greift den Turm d4 an. Droht: cxd4. }
+16. Rd1 { Dein Turm weicht dem c-Bauern aus. }
+16... Nb6 { Schwarz zieht den Springer nach b6. }
+17. g3 { Du stellst den Läufer nach h3. }
+17... Kb8 { Schwarz bringt den König in Sicherheit. [%cal Rb7a8] }
+18. Na5 { Du greifst den Lb7 an. }
+18... Ba8 { Schwarz behält den Läufer auf der langen Diagonale. [%cal Ra8e4] }
+19. Bh3 { Der Läufer kontrolliert die Diagonale bis c8, auch das Feld d7. }
+19... d5 { Schwarz bricht in der Mitte durch. Droht: d4. [%cal Gd5d4] }
+20. Qf4+ { Du gibst Schach auf der Diagonale nach b8. }
+20... Ka7 { Der König weicht auf ein ruhiges Feld aus. }
+21. Rhe1 { Du stellst den Turm auf die e-Linie. Droht: exd5. [%cal Ge4d5] }
+21... d4 { Schwarz greift den Sc3 an. Droht: dxc3. [%cal Rd4c3] }
+22. Nd5 { Du opferst den Springer und öffnest die Mitte. Droht: Sxe7. [%cal Gd5e7] }
+22... Nbxd5 { Schwarz nimmt an. Droht: Sxf4. [%cal Rd5f4] }
+23. exd5 { Du greifst die De7 mit dem Te1 an. Droht: Txe7+. [%cal Ge1e7] }
+23... Qd6 { Schwarz rettet die Dame und greift deine an. Droht: Dxf4. Jetzt der Blitz. [%cal Gd6f4] }
 24. Rxd4 { Das berühmte Turmopfer öffnet die Linien. [%cal Ge1e7] [%hint Ein Opfer auf d4 öffnet Linien.] }
-24... cxd4 { Schwarz nimmt den Turm. Besser war Kb6. Droht: Dxf4. [%cal Gd6f4] [%hint Nimm mit einem Bauern zurück.] }
+24... cxd4 { Schwarz nimmt den Turm. Besser war Kb6. Droht: Dxf4. [%cal Rd6f4] }
 25. Re7+ { Turm mit Schach, ...Dxe7 scheitert an Dxd4+. [%cal Gf4d4] [%hint Der zweite Turm kommt mit Schach.] }
-25... Kb6 { Schwarz lehnt ab, denn Dxe7 verliert nach Dxd4+. Droht: Dxf4. [%cal Gd6f4] [%hint Der König muss aus dem Schach.] }
+25... Kb6 { Schwarz lehnt ab, denn Dxe7 verliert nach Dxd4+. Droht: Dxf4. [%cal Rd6f4] }
 26. Qxd4+ { Schach, der König muss aufs offene Brett. [%hint Die Dame schlägt mit Schach.] }
-26... Kxa5 { Schwarz nimmt den Springer, der König geht ins Freie. [%hint Schlag mit dem König und beende das Schach.] }
+26... Kxa5 { Schwarz nimmt den Springer, der König geht ins Freie. }
 27. b4+ { Der König wird weiter nach vorn getrieben. [%hint Ein Bauer gibt Schach.] }
-27... Ka4 { Das einzige Feld. [%hint Der König muss aus dem Schach.] }
+27... Ka4 { Das einzige Feld. }
 28. Qc3 { Still, aber Db3 droht matt. [%cal Gc3b3] [%hint Ein stiller Damenzug mit Mattdrohung auf b3.] }
-28... Qxd5 { Schwarz deckt b3. Droht: Dxf3. [%cal Gd5f3] [%hint Schlag den Bauern mit der Dame.] }
-29. Ra7 { Der Turm greift den La8 an, schneidet den König ab. [%cal Ga7a8] [%hint Der Turm greift den Läufer in der Ecke an.] }
+28... Qxd5 { Schwarz deckt b3. Droht: Dxf3. [%cal Rd5f3] }
+29. Ra7 { Der Turm greift a6 und den La8 an. Droht: Txa6#. [%cal Ra7a6] [%hint Der Turm greift den Läufer in der Ecke an.] }
 ( 29. Be6 )
 ( 29. Qc7 )
-29... Bb7 { Schwarz blockt die Verteidigung nicht, sondern sperrt den Ta7. [%hint Bring den Läufer auf die lange Diagonale.] }
+29... Bb7 { Schwarz deckt a6 und verhindert das Matt, gibt aber den Läufer. }
 30. Rxb7 { Der Läufer fällt. [%hint Schlag den Läufer.] }
 ( 30. Rxa6+ )
 ( 30. Qc7 )
-30... Qc4 { Schwarz bietet den Damentausch an. Droht: Dxc3. [%cal Gc4c3] [%hint Gib der Dame ein besseres Feld.] }
+30... Qc4 { Schwarz bietet den Damentausch an. Droht: Dxc3. [%cal Rc4c3] }
 31. Qxf6 { Material zurück, der König bleibt gefangen. [%hint Hol Material zurück.] }
-31... Kxa3 { Schwarz greift selbst an. Droht: Td1#. [%cal Gd8d1] [%hint Schlag den Bauern mit dem König.] }
+31... Kxa3 { Schwarz greift selbst an. Droht: Td1#. [%cal Rd8d1] }
 32. Qxa6+ { Wieder Schach. [%hint Schach auf der a-Linie.] }
-32... Kxb4 { Der König flieht weiter. Droht: Td1+. [%cal Gd8d1] [%hint Schlag mit dem König und beende das Schach.] }
+32... Kxb4 { Der König flieht weiter. Droht: Td1+. [%cal Rd8d1] }
 33. c3+ { Noch ein Bauernopfer, der König wandert. [%hint Ein Bauernopfer mit Schach.] }
-33... Kxc3 { Der König muss nehmen. Droht: Td1#. [%cal Gd8d1] [%hint Schlag die schachgebende Figur.] }
+33... Kxc3 { Der König muss nehmen. Droht: Td1#. [%cal Rd8d1] }
 34. Qa1+ { Schach, der König muss weiter. [%hint Die Dame gibt Schach aus der Ecke.] }
-34... Kd2 { Der König läuft weiter. Droht: Dc2#. [%cal Gc4c2] [%hint Der König muss aus dem Schach.] }
+34... Kd2 { Der König läuft weiter. Droht: Dc2#. [%cal Rc4c2] }
 35. Qb2+ { Weiter Schach. [%hint Wieder Schach mit der Dame.] }
-35... Kd1 { Der König steht auf der weißen Grundreihe. Droht: Dd3+. [%cal Gc4d3] [%hint Der König muss aus dem Schach.] }
+35... Kd1 { Der König steht auf der weißen Grundreihe. Droht: Dd3+. [%cal Rc4d3] }
 36. Bf1 { Still: Der Läufer lenkt die Dc4 ab. [%cal Gf1c4] [%hint Ein stiller Läuferzug, der die schwarze Dame ablenkt.] }
 *

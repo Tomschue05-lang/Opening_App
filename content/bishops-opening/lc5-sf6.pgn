@@ -9,12 +9,12 @@
 4. Nxe5 { Ein Bauer gratis, und f7 ist doppelt angegriffen. [%cal Ge5f7,Gc4f7] [%hint Schau, ob e5 gedeckt ist.] }
 4... Nc6 { Der Springer greift deinen Springer an. }
 5. Bxf7+ { Erst das Schach: Der König muss ziehen und darf nicht mehr rochieren. [%cal Gc4f7] [%hint Nutz f7 mit Schach, bevor du den Springer rettest.] }
-5... Kf8 { Nach Kxf7 folgt Sxc6 mit zwei Mehrbauern. Der König verliert so oder so die Rochade. }
+5... Kf8 { Schlagen darf der König nicht, dein Se5 deckt den Läufer. Die Rochade ist jetzt weg. }
 6. Nxc6 { Tausch den Springer weg, er hing ohnehin. [%hint Nimm den angreifenden Springer.] }
 6... dxc6 { Schwarz nimmt den Springer. Dein Läufer auf f7 hängt noch. Droht: Kxf7. [%cal Rf8f7] }
 7. Bh5 { Hier deckt ihn deine Dame, und dein Mehrbauer bleibt. [%cal Gd1h5] [%hint Zieh den Läufer dorthin, wo deine Dame ihn deckt.] }
-7... Qd4 { Die Dame droht Matt auf f2! Du rochierst und deckst alles. Droht: Dxf2+. [%cal Rd4f2] }
+7... Qd4 { Die Dame zielt auf f2. Droht: Dxf2#. Mit der Rochade deckst du alles. [%cal Rd4f2] }
 8. O-O { Deckt f2, denn dort drohte Matt. Den Bauern e4 darf er nehmen. [%cal Gf1f2] [%hint Decke f2 und sichere dabei den König.] }
-8... Qxe4 { Schwarz nimmt den Bauern zurück. Dein Turm bekommt dafür die f-Linie, der König auf f8 steht schlecht. }
+8... Qxe4 { Schwarz holt den Bauern zurück, doch der König auf f8 steht schlecht. Deine Leichtfigur jagt gleich die Dame. }
 9. Bf3 { Der Läufer greift die Dame an. Schwarz hat keine Rochade mehr. [%cal Gf3e4] [%hint Greif die Dame mit dem Läufer an.] }
 *

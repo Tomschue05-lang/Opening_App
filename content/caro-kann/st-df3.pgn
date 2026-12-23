@@ -10,7 +10,7 @@
 4... Nf6 { Dein Springer deckt d5 ein zweites Mal: mit Dame und Springer. [%cal Gf6d5] [%hint Decke d5 mit dem Königsspringer.] }
 5. Nxd5 { Ein Fehler: d5 ist zweimal gedeckt, der Springer geht für einen Bauern verloren. [%cal Gd8d5,Gf6d5] }
 5... Qxd5 { Mit der Dame zuerst, dann tauschst du die Damen. [%hint Nimm den Springer mit der Figur, die den Damentausch anbietet.] }
-6. Qxd5 { Weiß nimmt die Dame. Droht: Lb5+, das ist hier aber zu spät: Du nimmst zurück. [%cal Rf1b5] }
+6. Qxd5 { Weiß nimmt die Dame. Nimm sofort mit dem Springer zurück. [%csl Rd5] }
 6... Nxd5 { Eine Figur mehr ohne Damen: Jetzt nur noch tauschen. [%hint Nimm die Dame zurück.] }
 7. d4 { Weiß hat eine Figur weniger und versucht nur noch, die Mitte zu halten. }
 7... Nc6 { Dein Springer greift d4 an. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }

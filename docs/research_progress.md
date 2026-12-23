@@ -23,12 +23,12 @@ Ablauf je Opening: 1. jeder Halbzug mit Idee und Drohung, 2. häufige Amateurfeh
 | 7 | Modern Benoni (`benoni`) | Schwarz | 11 | 3 | Texte fertig, GM-Review offen |
 | 8 | Bird's Opening (`bird`) | Weiß | 19 | 3 | Texte fertig, GM-Review offen |
 | 9 | Bishop's Opening (`bishops-opening-black`) | Schwarz | 8 | 3 | Approved (7 Funde eingearbeitet) |
-| 10 | Bishop's Opening (`bishops-opening`) | Weiß | 27 | 3 | Texte fertig, GM-Review offen |
+| 10 | Bishop's Opening (`bishops-opening`) | Weiß | 27 | 3 | Approved (12 Funde eingearbeitet) |
 | 11 | Blackmar-Diemer Gambit (`blackmar-diemer`) | Weiß | 15 | 3 | Texte fertig, GM-Review offen |
 | 12 | Budapest Gambit (`budapest-white`) | Weiß | 5 | 3 | Texte fertig, GM-Review offen |
 | 13 | Budapest Gambit (`budapest`) | Schwarz | 10 | 3 | Texte fertig, GM-Review offen |
 | 14 | Caro-Kann Defense (`caro-kann-advance`) | Weiß | 12 | 3 | Approved (6 Funde eingearbeitet) |
-| 15 | Caro-Kann Defense (`caro-kann`) | Schwarz | 41 | 3 | Texte fertig, GM-Review offen |
+| 15 | Caro-Kann Defense (`caro-kann`) | Schwarz | 41 | 3 | Approved (33 Funde eingearbeitet) |
 | 16 | Catalan Opening (`catalan`) | Weiß | 10 | 3 | Texte fertig, GM-Review offen |
 | 17 | Center Game and Danish Gambit (`center-danish-black`) | Schwarz | 7 | 3 | Texte fertig, GM-Review offen |
 | 18 | Center Game (`center-game`) | Weiß | 9 | 3 | Approved (3 Funde eingearbeitet) |
@@ -63,17 +63,17 @@ Ablauf je Opening: 1. jeder Halbzug mit Idee und Drohung, 2. häufige Amateurfeh
 | 47 | Nimzo-Larsen Attack (`larsen`) | Weiß | 15 | 3 | Texte fertig, GM-Review offen |
 | 48 | London System (`london-black`) | Schwarz | 11 | 3 | Texte fertig, GM-Review offen |
 | 49 | London System (`london`) | Weiß | 16 | 3 | Texte fertig, GM-Review offen |
-| 50 | Modern Defense (`modern-defense`) | Schwarz | 19 | 3 | Texte fertig, GM-Review offen |
+| 50 | Modern Defense (`modern-defense`) | Schwarz | 19 | 3 | Approved (6 Funde eingearbeitet) |
 | 51 | Nimzo-Indian Defense (`nimzo-indian-white`) | Weiß | 7 | 3 | Texte fertig, GM-Review offen |
 | 52 | Nimzo-Indian Defense (`nimzo-indian`) | Schwarz | 12 | 3 | Texte fertig, GM-Review offen |
-| 53 | Nimzowitsch Defense (`nimzowitsch-defense`) | Schwarz | 15 | 3 | Texte fertig, GM-Review offen |
-| 54 | Owen's Defense (`owen`) | Schwarz | 16 | 3 | Texte fertig, GM-Review offen |
+| 53 | Nimzowitsch Defense (`nimzowitsch-defense`) | Schwarz | 15 | 3 | Approved (7 Funde eingearbeitet) |
+| 54 | Owen's Defense (`owen`) | Schwarz | 16 | 3 | Approved (10 Funde eingearbeitet) |
 | 55 | Petrov's Defense (`petrov-white`) | Weiß | 10 | 3 | Approved (3 Funde eingearbeitet) |
 | 56 | Petrov's Defense (`petrov`) | Schwarz | 11 | 3 | Approved (3 Funde eingearbeitet) |
 | 57 | Philidor Defense (`philidor-white`) | Weiß | 10 | 3 | Texte fertig, GM-Review offen |
 | 58 | Philidor Defense (`philidor`) | Schwarz | 14 | 3 | Approved (20 Funde eingearbeitet) |
 | 59 | Pirc and Modern Defense (`pirc-modern-white`) | Weiß | 10 | 3 | Approved |
-| 60 | Pirc Defense (`pirc`) | Schwarz | 43 | 3 | Texte fertig, GM-Review offen |
+| 60 | Pirc Defense (`pirc`) | Schwarz | 43 | 3 | Approved (19 Funde eingearbeitet) |
 | 61 | Ponziani Opening (`ponziani-black`) | Schwarz | 5 | 3 | Texte fertig, GM-Review offen |
 | 62 | Ponziani Opening (`ponziani`) | Weiß | 10 | 3 | Texte fertig, GM-Review offen |
 | 63 | Queen's Gambit Declined (`queens-gambit-declined`) | Schwarz | 8 | 3 | Texte fertig, GM-Review offen |
@@ -102,4 +102,4 @@ Ablauf je Opening: 1. jeder Halbzug mit Idee und Drohung, 2. häufige Amateurfeh
 ## Bewusst so gelassen
 
 - Gambits und Fallen, die objektiv schlecht sind, aber zum Opening gehören: Alien Gambit, Blackmar-Diemer, Englund, Traxler und Fried Liver. Die Übersichten sagen das offen.
-- In `pirc` werden einige Linien aus Sicht von Weiß gespielt (k6, m2, o8, t1).
+- In `pirc` werden einige Linien aus Sicht von Weiß gespielt (a5, k6, m2, o8, t1).

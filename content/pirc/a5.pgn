@@ -2,26 +2,26 @@
 [Site "Opening-Trainer"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
-2. d4 { Weiß nimmt die volle Mitte. }
-2... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: Sxe4. [%hint Greif den Bauern e4 mit einer Figur an.] }
-3. Nc3 { Weiß deckt e4. }
-3... g6 { Schwarz öffnet mit g6 das Feld für den Läufer (Fianchetto). [%hint Mach Platz für den Läufer auf g7.] }
-4. Be3 { Weiß plant Dd2 und Lh6. }
-4... Bg7 { Schwarz entwickelt den Läufer nach g7. [%hint Der Läufer geht auf die lange Diagonale.] }
-5. Qd2 { Weiß plant Lh6 und die lange Rochade. }
-5... O-O { Zu früh: Der König auf g8 ist ein Ziel. [%hint Bring zuerst den König in Sicherheit.] }
-6. O-O-O { Weiß rochiert lang und greift am Königsflügel an. }
-6... c6 { Du bereitest b5 gegen den weißen König vor. [%cal Gb7b5] [%hint Ein ruhiger Zug mit dem c-Bauern hilft hier.] }
-7. f3 { Weiß stützt e4 und plant g4. }
-7... b5 { Dein Gegenangriff beginnt. Droht: b4. [%cal Gb5b4] [%hint Ein ruhiger Zug mit dem b-Bauern hilft hier.] }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. }
+1... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. }
+2. d4 { Du hast die volle Mitte. }
+2... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: Sxe4. }
+3. Nc3 { Du deckst e4. }
+3... g6 { Schwarz öffnet mit g6 das Feld für den Läufer (Fianchetto). }
+4. Be3 { Du planst Dd2 und Lh6. }
+4... Bg7 { Schwarz entwickelt den Läufer nach g7. }
+5. Qd2 { Du planst Lh6 und die lange Rochade. }
+5... O-O { Zu früh: Der König auf g8 ist ein Ziel. }
+6. O-O-O { Du rochierst lang und greifst am Königsflügel an. }
+6... c6 { Schwarz bereitet b5 gegen deinen König vor. [%cal Rb7b5] }
+7. f3 { Du stützt e4 und planst g4. }
+7... b5 { Schwarz startet den Gegenangriff. Droht: b4. [%cal Gb5b4] }
 8. h4 { Der h-Bauer läuft. [%cal Gh4h5] [%hint Der h-Bauer will laufen.] }
 ( 8. Bh6 { Ebenso stark. } )
 ( 8. Kb1 { Vorbeugend, aber zu langsam. } )
-8... b4 { Du jagst den Springer. Droht: bxc3. [%cal Gb4c3] [%hint Greif den Springer mit einem Bauern an.] }
-9. Nce2 { Der Springer weicht aus und bleibt am Königsflügel. [%cal Ge2f4] [%hint Der Springer wird angegriffen. Wohin, damit er beim Angriff hilft?] }
-9... h5 { Du stoppst h5 von Weiß. Droht: Da5 gegen a2. [%cal Gd8a5] [%hint Ein ruhiger Zug mit dem h-Bauern hilft hier.] }
+8... b4 { Schwarz jagt deinen Springer. Droht: bxc3. [%cal Gb4c3] }
+9. Nce2 { Dein Springer weicht aus und bleibt am Königsflügel. [%cal Ge2f4] [%hint Der Springer wird angegriffen. Wohin, damit er beim Angriff hilft?] }
+9... h5 { Schwarz stoppt deinen h-Bauern. Droht: Da5 gegen a2. [%cal Gd8a5] }
 10. Kb1 { Sicherheit zuerst, dann Lh6 und g4. [%cal Ge3h6,Gg2g4] [%hint Ein ruhiger Königszug vor dem Sturm.] }
 ( 10. Bh6 )
 ( 10. g4 )
