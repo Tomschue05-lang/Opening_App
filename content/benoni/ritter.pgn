@@ -1,14 +1,22 @@
-[Event "Modern Benoni: Springerrundgang 7.Sd2"]
-[Result "*"]
-
-1. d4 1... Nf6 { Flexibel: kein Bauer im Zentrum, erst entwickeln. [%hint Der Königsspringer kommt ins Spiel.] }
-2. c4 2... c5 { Du greifst d4 an und drohst d5 zu erzwingen. [%cal Gc5d4] [%hint Greif den d-Bauern im Zentrum an.] }
-3. d5 3... e6 { Du öffnest die e-Linie gegen den Bauern d5. [%cal Ge6d5] [%hint Greif mit dem e-Bauern das Zentrum an.] }
-4. Nc3 4... exd5 { Du öffnest die e-Linie. [%cal Ge6d5] [%hint Schlag mit dem e-Bauern, öffne die Linie.] }
-5. cxd5 5... d6 { Du stützt dich auf die Struktur: Weiß hat Raum, du hast offene Linien. [%cal Gd7d6] [%hint Öffne den Läufer und stütze das Zentrum.] }
-6. Nf3 6... g6 { Fianchetto: Der Läufer wird dein bester Spieler. [%cal Gf8g7] [%hint Schaff dem Läufer die lange Diagonale.] }
-7. Nd2 7... Bg7 { Der Läufer drückt auf die lange Diagonale. [%cal Gg7c3] [%hint Läufer auf die lange Diagonale.] }
-8. e4 8... O-O { [%hint Sichere den König und aktiviere den Turm.] }
-9. Be2 9... Na6 { Der Springer wandert nach c7 und stützt ...b5. [%cal Ga6c7] [%hint Entwickle den Damenspringer aktiv.] }
-10. O-O 10... Nc7 { Du deckst d5-Gegenspiel und bereitest ...b5 vor. [%cal Gc7b5] [%hint Weich mit dem Springer aus.] }
-11. a4 11... b6 { Der Läufer kommt nach a6. [%cal Gc8a6] [%hint Bereite das Fianchetto vor.] } *
+1. d4 { Weiß besetzt das Zentrum. Droht: e4. }
+1... Nf6 { Du verhinderst e4. [%hint Entwickle den Königsspringer.] }
+2. c4 { Weiß will Raum. Droht: Sc3 und e4. }
+2... c5 { Du greifst d4 sofort an. Droht: cxd4. [%hint Greif d4 an.] }
+3. d5 { Weiß schiebt vorbei. Droht: Sc3 und e4. }
+3... e6 { Du greifst die Spitze an. Droht: exd5. [%hint Greif d5 an.] }
+4. Nc3 { Weiß deckt d5. Droht: e4. }
+4... exd5 { Du tauschst und bekommst die halboffene e-Linie. [%hint Schlag auf d5.] }
+5. cxd5 { Weiß bekommt die Bauernmehrheit im Zentrum, du am Damenflügel. }
+5... d6 { Deine Festung: deckt c5, stoppt e4-e5. [%hint Stütze c5 und bremse e5.] }
+6. Nf3 { Weiß entwickelt. }
+6... g6 { Du planst ...Lg7. [%hint Bereite das Fianchetto vor.] }
+7. Nd2 { Weiß lenkt den Springer nach c4. Droht: Sc4xd6. }
+7... Bg7 { Du entwickelst und zielst auf b2. [%hint Entwickle den Läufer.] }
+8. e4 { Droht: Sc4 gegen d6. }
+8... O-O { Erst rochieren. [%hint Rochiere.] }
+9. Be2 { Weiß will rochieren. }
+9... Na6 { Der Springer will nach c7. [%hint Bring den Damenspringer.] }
+10. O-O { Weiß ist fertig. }
+10... Nc7 { Stützt ...b5. [%hint Zieh den Springer nach c7.] }
+11. a4 { Weiß bremst ...b5. }
+11... b6 { Du planst ...La6 gegen Sc4. [%hint Bereite ...La6 vor.] } *

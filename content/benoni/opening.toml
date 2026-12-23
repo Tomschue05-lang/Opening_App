@@ -87,13 +87,13 @@ continuation = "12.Lf4 Dh4+: Schwarz steht gut."
 id = "4p"
 file = "4p.pgn"
 group = "f4"
-title = "Vier Bauern 7.f4 Lg7 8.Sf3"
-intro = "Weiß baut das maximale Zentrum auf, du greifst es mit ...Te8 an."
+title = "Vier Bauern: 10.0-0? Sxe4"
+intro = "Weiß rochiert zu früh, dein Turm nimmt den Bauern e4."
 [variations.summary]
-why = "Greife das Zentrum an, bevor es durchbricht."
-my_ideas = ["...Te8 drückt auf e4 [%cal Ge8e4]", "...Se5 setzt sich fest [%cal Gd7e5]", "...Lg4 fesselt [%cal Gc8g4]"]
-opponent_ideas = ["e5-Durchbruch [%cal Re4e5]", "f4-f5 [%cal Rf4f5]"]
-continuation = "Weiß hat Zentrum, du hast Gegenspiel."
+why = "Sxe4 Txe4 gewinnt einen Bauern, weil e4 nicht mehr gedeckt ist."
+my_ideas = ["Lg7 auf die lange Diagonale [%cal Gg7b2]", "Te4 beherrscht die e-Linie [%cal Ge4e2]"]
+opponent_ideas = ["Ld3 jagt den Turm [%cal Re2d3]"]
+continuation = "12.Ld3 Te8: Du hast einen Bauern mehr."
 
 [[variations]]
 id = "fianchetto"
@@ -119,3 +119,38 @@ my_ideas = ["...Sc7 und ...b5 [%cal Gc7b5]", "...La6 tauscht [%cal Gc8a6]", "...
 opponent_ideas = ["Sc4 zielt auf d6 [%cal Rd2c4]", "a4-a5 [%cal Ra4a5]"]
 continuation = "Ausgeglichen, du hast Gegenspiel am Damenflügel."
 
+[[variations]]
+id = "bg5"
+file = "bg5.pgn"
+group = "e4"
+title = "7.Lg5 h6 8.Lh4: Fesselung brechen"
+intro = "Weiß fesselt deinen Springer, du fragst sofort nach."
+[variations.summary]
+why = "...h6 und ...g5 befreien dich und vertreiben den Läufer."
+my_ideas = ["...b5 am Damenflügel [%cal Gb7b5]", "...Sbd7 nach e5 [%cal Gb8d7]"]
+opponent_ideas = ["f4 gegen deinen g5 [%cal Rf2f4]"]
+continuation = "9.Lg3 a6 10.a4 Lg7: Kampf mit Chancen für beide."
+
+[[variations]]
+id = "bf4"
+file = "bf4.pgn"
+group = "ruhig"
+title = "6.Lf4: früher Läuferangriff"
+intro = "Weiß zielt sofort auf d6, du baust normal auf."
+[variations.summary]
+why = "Mit ...a6 und ...Lg7 hältst du d6 und bereitest ...b5 vor."
+my_ideas = ["...b5 [%cal Gb7b5]", "Lg7 drückt auf b2 [%cal Gg7b2]"]
+opponent_ideas = ["h3 und e4 [%cal Re2e4]"]
+continuation = "8.h3 Lg7: gleich genug, normales Benoni."
+
+[[variations]]
+id = "e5-fehler"
+file = "e5-fehler.pgn"
+group = "e4"
+title = "8.e5? zu früh: Bauer gewinnen"
+intro = "Weiß schiebt ohne Vorbereitung."
+[variations.summary]
+why = "Du nimmst zweimal und holst zurück, dann fällt d5."
+my_ideas = ["Sd5 ist stark postiert [%cal Gd5c3]", "Lg7 auf der Diagonale [%cal Gg7b2]"]
+opponent_ideas = ["Sc4 [%cal Re2c4]"]
+continuation = "10...Sxd5: du hast einen Bauern mehr."

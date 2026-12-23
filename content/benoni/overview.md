@@ -28,3 +28,12 @@ text: Typische Struktur: Der Lg7 und der Sf6 setzen e4 unter Druck.
 - Weiß hat mehr Raum, besonders nach e4-e5.
 - Der Bauer d6 ist rückständig.
 - Fehler im Zentrum werden schnell bestraft.
+
+## Fallen und Strafen
+- **8...Sbd7?? (7.f4 Lg7 8.Lb5+)**: verliert nach 9.e5. Richtig ist **8...Sfd7**.
+- **8.e5? (7.Sf3 Lg7)**: 8...dxe5 9.Sxe5 0-0 10.Le2 Sxd5 gewinnt den Bauern.
+- **10.0-0? (Vier Bauern mit ...Te8)**: 10...Sxe4! 11.Sxe4 Txe4 mit Mehrbauer.
+- **7.Lg5**: ...h6 und ...g5 vertreiben den Läufer.
+
+## Praxis statt Engine
+Die Engine gibt Weiß +0,5 bis +1. Auf 500–1800 Elo gewinnt Benoni trotzdem oft: Dein Plan (...a6, ...b5, Läufer g7, Turm e8) ist klar, Weiß muss genau rechnen.
