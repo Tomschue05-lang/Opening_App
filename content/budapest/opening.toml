@@ -66,7 +66,7 @@ title = "4.Lf4 g5: Läufer wird gejagt"
 intro = "Weiß verteidigt mit dem Läufer, du gehst mit ...g5 gegen ihn vor."
 [variations.summary]
 why = "Der Läufer muss weichen, danach gewinnst du den Bauern e5 zurück."
-my_ideas = ["Se5 greift c4 an [%cal Ge5c4]", "...Le6 greift c4 zusätzlich an [%cal Gc8e6]", "h5 verstärkt den Angriff [%cal Gh7h5]"]
+my_ideas = ["Se5 greift c4 an [%cal Ge5c4]", "...Le6 greift c4 zusätzlich an [%cal Gc8e6]", "...h5 verstärkt den Angriff [%cal Gh7h5]"]
 opponent_ideas = ["Lg3 gegen e5 [%cal Rg3e5]", "h4 greift deinen Königsflügel an [%cal Rh2h4]"]
 continuation = "10.Dd2 Le6: Du hast den Bauern zurück und greifst c4 an."
 
@@ -90,7 +90,7 @@ title = "4.Sf3 Lc5: Adler-Variante"
 intro = "Weiß entwickelt den Springer, du stellst den Läufer auf c5."
 [variations.summary]
 why = "Du hast e5 zurückgewonnen, und dein Lc5 zielt auf e3 und f2."
-my_ideas = ["Se5 greift c4 an [%cal Ge5c4]", "...Ta6 schwenkt den Turm zum Königsflügel [%cal Ga8a6]", "d6 festigt den Springer [%cal Gd7d6]"]
+my_ideas = ["Se5 greift c4 an [%cal Ge5c4]", "...Ta6 schwenkt den Turm zum Königsflügel [%cal Ga8a6]", "...d6 festigt den Springer [%cal Gd7d6]"]
 opponent_ideas = ["Lb2 gegen e5 [%cal Rb2e5]", "Se4 greift deinen Lc5 an [%cal Rc3e4]"]
 continuation = "11...Ta6 12.Dd5 Lf8: Du hast den Bauern zurück, Weiß steht etwas angenehmer."
 
@@ -102,7 +102,7 @@ title = "4.e3 Sxe5 5.Sh3"
 intro = "Weiß gibt e5 sofort zurück und führt den Springer über h3 nach f4."
 [variations.summary]
 why = "Du holst e5 sofort zurück und tauschst auf d2."
-my_ideas = ["Se5 greift c4 an [%cal Ge5c4]", "Lg4 entwickelt [%cal Gc8g4]"]
+my_ideas = ["Se5 greift c4 an [%cal Ge5c4]", "...Lg4 entwickelt [%cal Gc8g4]"]
 opponent_ideas = ["Sd5 springt ins Zentrum [%cal Rf4d5]", "Le2 und dann 0-0 [%cal Rf1e2,Re1g1]"]
 continuation = "9.Le2 Sbd7 10.Sc3: Bauer zurück, gleiches Spiel."
 
@@ -114,7 +114,7 @@ title = "4.e4 Sxe5 5.f4: Alekhine-Variante"
 intro = "Weiß baut sofort ein Zentrum und jagt den Springer."
 [variations.summary]
 why = "Deine Schachs haben Weiß die c-Bauern verdoppelt, die du jetzt angreifst."
-my_ideas = ["...0-0 und dann ...Te8 gegen e4 [%cal Ge8g8]", "Lg4 entwickelt [%cal Gc8g4]", "...Sa5 greift c4 an [%cal Gc6a5]"]
+my_ideas = ["...0-0 und dann ...Te8 gegen e4 [%cal Ge8g8]", "...Lg4 entwickelt [%cal Gc8g4]", "...Sa5 greift c4 an [%cal Gc6a5]"]
 opponent_ideas = ["f5 gewinnt Raum [%cal Rf4f5]", "Sd4 springt ins Zentrum [%cal Re2d4]"]
 continuation = "11...0-0 12.0-0 Sa5: Du greifst c4 an, die Stellung ist ausgeglichen."
 
@@ -138,6 +138,6 @@ title = "3...Se4 4.a3: Bonsdorf-Variante"
 intro = "Weiß verhindert ...Lb4+ und will den Bauern halten."
 [variations.summary]
 why = "Für den Bauern bekommst du offene Linien und einen starken Springer auf e4."
-my_ideas = ["Sxf2 und Lg3+ als Motiv [%cal Ge4f2,Gd6g3]", "...De7 und lange Rochade [%cal Gd8e7]"]
+my_ideas = ["...Sxf2 und Lg3+ als Motiv [%cal Ge4f2,Gd6g3]", "...De7 und lange Rochade [%cal Gd8e7]"]
 opponent_ideas = ["Dd5 greift den Se4 an [%cal Rd1d5]", "Sfd2 fragt den Se4 [%cal Rf3d2]"]
 continuation = "7.e3 De7 8.Le2 Sc6: Du hast schnelles Spiel für den Bauern."

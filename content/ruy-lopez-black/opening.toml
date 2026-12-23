@@ -41,7 +41,7 @@ intro = "Weiß lässt e4 ungedeckt, du nimmst und hältst den Bauern mit Tempo."
 quiz = "Welcher Zug stützt den Bauern e4? [%cal Gd7d5]"
 [variations.summary]
 why = "Der Bauer e4 greift den Sf3 an und stört den weißen Aufbau."
-my_ideas = ["...d5 stützt den Bauern e4 [%cal Gd7d5]", "Rochiere kurz und bleib sicher [%cal Ge8g8]", "exf3 gewinnt, falls Weiß nichts tut [%cal Ge4f3]"]
+my_ideas = ["...d5 stützt den Bauern e4 [%cal Gd7d5]", "Rochiere kurz und bleib sicher [%cal Ge8g8]", "...exf3 gewinnt, falls Weiß nichts tut [%cal Ge4f3]"]
 opponent_ideas = ["Lxe4 holt den Bauern zurück [%cal Rc2e4]", "Txe4 will ihn mit dem Turm [%cal Re1e4]"]
 continuation = "10.Lxe4 d5 11.Lf5 d4: Du stehst etwas angenehmer."
 
@@ -166,7 +166,7 @@ intro = "Der Läufer auf g4 ist ein Köder. Nimmt Weiß, wird die h-Linie tödli
 quiz = "Wo setzt deine Dame matt? [%cal Gh4h1]"
 [variations.summary]
 why = "Dame und Turm kommen über die h-Linie direkt an den weißen König."
-my_ideas = ["Dh1 setzt matt [%cal Gh4h1]", "Auch Dh2 setzt matt [%cal Gh4h2]"]
+my_ideas = ["...Dh1 setzt matt [%cal Gh4h1]", "Auch Dh2 setzt matt [%cal Gh4h2]"]
 opponent_ideas = ["d3 kann das Matt nicht aufhalten [%cal Rd2d3]"]
 continuation = "10.d3 Dh1#: Du setzt matt."
 
@@ -191,7 +191,7 @@ intro = "Nimmt Weiß mit der Dame auf d4, fangen deine Bauern den Läufer."
 quiz = "Wie holst du dir den gefangenen Läufer? [%cal Gc4b3]"
 [variations.summary]
 why = "Die Bauern a6, b5 und c4 sperren den Lb3 ein."
-my_ideas = ["cxb3 holt den gefangenen Läufer [%cal Gc4b3]", "...Sf6 und ...Le7, dann rochieren [%cal Gg8f6,Gf8e7]"]
+my_ideas = ["...cxb3 holt den gefangenen Läufer [%cal Gc4b3]", "...Sf6 und ...Le7, dann rochieren [%cal Gg8f6,Gf8e7]"]
 opponent_ideas = ["Lxc4 rettet wenigstens zwei Bauern [%cal Rb3c4]"]
 continuation = "12.Lxc4 bxc4 13.Dxc4 Le7: Figur für zwei Bauern, du gewinnst."
 
