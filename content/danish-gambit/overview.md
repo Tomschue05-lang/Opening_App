@@ -46,3 +46,11 @@ text: Abgelehnt mit 3...d5: Schwarz kontert im Zentrum. Ruhig zurückschlagen, d
 - Spiel nie auf Material: Der Angriff ist die Kompensation, nicht der Rückgewinn.
 - Rochiere rechtzeitig, sonst kontert Schwarz mit Schachs auf der e-Linie.
 - Gegen 3...d5 ist ein ruhiges Spiel besser als ein erzwungener Angriff.
+
+## Fallen und Strafen
+- **Lxf7+ Kxf7 Dd8 ... Lb4+**: Schwarz muss genau sein; der Damentausch holt Material zurück.
+- **Schwarz nimmt beide Bauern**: Die zwei Läufer auf b2 und c4 gehen gegen f7 und g7.
+- **...d5-Rückgabe**: Die beste Verteidigung; rechne dann mit ruhigem Endspiel.
+
+## Praxis statt Engine
+Die Engine sieht Schwarz vorne. Auf 500–1800 Elo ist der Angriff sehr gefährlich, wenn man die Pläne kennt.

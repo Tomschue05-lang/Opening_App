@@ -1,13 +1,4 @@
 [Event "Danish Gambit: 5...Sc6"]
 [Result "*"]
 
-1. e4 { [%hint Der Königsbauer zwei Felder.] }
-1... e5 2. d4 { Sofort das Zentrum öffnen. [%cal Gd4e5] [%hint Greif e5 mit dem Damenbauern an.] }
-2... exd4 3. c3 { Das Danish Gambit: Du bietest den c-Bauern an. [%hint Biete einen Bauern an, statt auf d4 zurückzuschlagen.] }
-3... dxc3 4. Bc4 { Noch ein Bauer! Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum Punkt f7.] }
-4... cxb2 5. Bxb2 { Zwei Läufer gegen den Königsflügel. [%cal Gb2g7,Gc4f7] [%hint Nimm mit dem Läufer, der die lange Diagonale beherrscht.] }
-5... Nc6 6. Nf3 { [%hint Entwickle den Königsspringer.] }
-6... Bb4+ 7. Nc3 { [%hint Blocke das Schach mit dem Springer.] }
-7... Nf6 8. Qc2 { Deckt c3 und e4. [%cal Gc2c3,Gc2e4] [%hint Decke c3 und e4 mit der Dame.] }
-8... d6 9. O-O-O { Lange Rochade, der Turm drückt auf d6. [%cal Gd1d6] [%hint Rochiere lang.] }
-*
+1. e4 { Schwarz greift d4 an. Droht: d4. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Weiß besetzt die Mitte, Schwarz spiegelt. } 2. d4 { Sofort das Zentrum öffnen. [%cal Gd4e5] [%hint Greif e5 mit dem Damenbauern an.] } 2... exd4 { Schwarz nimmt den d-Bauern. Droht: Sf6. } 3. c3 { Das Danish Gambit: Du bietest den c-Bauern an. [%hint Biete einen Bauern an, statt auf d4 zurückzuschlagen.] } 3... dxc3 { Weiß opfert für Entwicklung. Droht: cxb2. } 4. Bc4 { Noch ein Bauer! Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum Punkt f7.] } 4... cxb2 { Der Danish-Kern: Weiß zielt auf f7. Droht: bxc1=D. } 5. Bxb2 { Zwei Läufer gegen den Königsflügel. [%cal Gb2g7,Gc4f7] [%hint Nimm mit dem Läufer, der die lange Diagonale beherrscht.] } 5... Nc6 { Schwarz entwickelt. Droht: Lb4+. } 6. Nf3 { Weiß entwickelt. Droht: 0-0. [%hint Entwickle den Königsspringer.] } 6... Bb4+ { Schwarz gibt Schach. } 7. Nc3 { Weiß blockt. Droht: 0-0. [%hint Blocke das Schach mit dem Springer.] } 7... Nf6 { Schwarz entwickelt. Droht: Sxe4. } 8. Qc2 { Deckt c3 und e4. [%cal Gc2c3,Gc2e4] [%hint Decke c3 und e4 mit der Dame.] } 8... d6 { Schwarz deckt und bereitet ...0-0 vor. Droht: Le6. } 9. O-O-O { Lange Rochade, der Turm drückt auf d6. [%cal Gd1d6] [%hint Rochiere lang.] } *

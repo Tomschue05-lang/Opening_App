@@ -18,9 +18,9 @@ Ablauf je Opening: 1. jeder Halbzug mit Idee und Drohung, 2. häufige Amateurfeh
 | 10 | Caro-Kann Defense (`caro-kann`) | Schwarz | 41 | 1 | fertig (Engine-Drohungen) |
 | 11 | Catalan Opening (`catalan`) | Weiß | 10 | 1 | fertig (Engine-Drohungen) |
 | 12 | Center Game (`center-game`) | Weiß | 9 | 1 | fertig (Engine-Drohungen) |
-| 13 | Closed Sicilian (`closed-sicilian`) | Weiß | 10 | 0 | offen |
-| 14 | Colle System (`colle`) | Weiß | 10 | 0 | offen |
-| 15 | Danish Gambit (`danish-gambit`) | Weiß | 11 | 0 | offen |
+| 13 | Closed Sicilian (`closed-sicilian`) | Weiß | 10 | 1 | fertig (Engine-Drohungen) |
+| 14 | Colle System (`colle`) | Weiß | 10 | 1 | fertig (Engine-Drohungen) |
+| 15 | Danish Gambit (`danish-gambit`) | Weiß | 11 | 1 | fertig (Engine-Drohungen) |
 | 16 | Dutch Defense (`dutch`) | Schwarz | 11 | 0 | offen |
 | 17 | Elephant Gambit (`elephant-gambit`) | Schwarz | 12 | 0 | offen |
 | 18 | English Opening (`english`) | Weiß | 11 | 0 | offen |

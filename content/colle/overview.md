@@ -33,3 +33,10 @@ text: Ld3 zielt auf h7, e4 ist der Durchbruch.
 
 ## Risiken
 - Zu früh e4 verliert Material, wenn die Figuren nicht stehen.
+
+## Fallen und Strafen
+- **e4 ohne Vorbereitung**: erst Sbd2, dann e4.
+- **Ld3 gegen h7**: nach ...0-0 und e4-e5 droht oft Lxh7+.
+
+## Praxis statt Engine
+Gleicher Aufbau gegen fast alles: d4, Sf3, e3, Ld3, 0-0, Sbd2, e4.

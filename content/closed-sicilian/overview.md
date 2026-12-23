@@ -24,3 +24,10 @@ text: Der Läufer auf g2 zielt auf b7, f4 folgt als Hebel.
 ## Schwächen
 - Schwarz kann mit ...b5 und ...Sd4 am Damenflügel kontern.
 - Ohne klaren Plan wirkt die Stellung passiv.
+
+## Fallen und Strafen
+- **Zu frühes f5**: nur mit fertiger Entwicklung, sonst läuft ...exf5 gegen dich.
+- **...d5 von Schwarz**: nimm, und nutze den Lg2 auf der Diagonale.
+
+## Praxis statt Engine
+Kaum Theorie, klarer Plan: g3, Lg2, d3, f4, Sf3, Dann Königsangriff.

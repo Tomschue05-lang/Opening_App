@@ -1,20 +1,4 @@
 [Event "Colle System: 1...e6: b3 und Lb2 nach ...c5"]
 [Result "*"]
 
-1. d4 { [%hint Besetze das Zentrum mit dem Damenbauern.] }
-1... e6 { Schwarz hält ...d5 offen und lässt den Läufer heraus. [%cal Rd7d5] }
-2. Nf3 { Du entwickelst zuerst und hältst d4 im Blick. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
-2... d5
-3. e3 { Ein ruhiger Schritt, der d4 stützt. [%cal Ge3d4] [%hint Befestige das Zentrum mit einem Bauern.] }
-3... Nf6
-4. Bd3 { Der Läufer zielt auf h7. [%cal Gd3h7] [%hint Stell den Läufer auf die Diagonale zum König.] }
-4... c5
-5. b3 { Der Bauer öffnet b2 für den Damenläufer. [%cal Gc1b2] [%hint Bereite ein Fianchetto am Damenflügel vor.] }
-( 5. c3 )
-5... Nc6
-6. Bb2 { Von b2 aus stützt der Läufer d4. [%cal Gb2d4] [%hint Stell den Läufer auf die lange Diagonale.] }
-6... cxd4
-7. exd4 { So behältst du d4 und öffnest die e-Linie. [%cal Gd4c5] [%hint Schlag mit dem Bauern vor dem König.] }
-7... Bd6
-8. O-O { König sicher und h2 bewacht. [%cal Gg1h2] [%hint Bring den König in Sicherheit.] }
-*
+1. d4 { Weiß besetzt die Mitte. [%hint Besetze das Zentrum mit dem Damenbauern.] } 1... e6 { Schwarz hält ...d5 offen und lässt den Läufer heraus. [%cal Rd7d5] } 2. Nf3 { Du entwickelst zuerst und hältst d4 im Blick. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] } 2... d5 { Schwarz besetzt die Mitte. } 3. e3 { Ein ruhiger Schritt, der d4 stützt. [%cal Ge3d4] [%hint Befestige das Zentrum mit einem Bauern.] } 3... Nf6 { Weiß stützt d4. } 4. Bd3 { Der Läufer zielt auf h7. [%cal Gd3h7] [%hint Stell den Läufer auf die Diagonale zum König.] } 4... c5 { Schwarz greift d4 an. } 5. b3 { Der Bauer öffnet b2 für den Damenläufer. [%cal Gc1b2] [%hint Bereite ein Fianchetto am Damenflügel vor.] } ( 5. c3 ) 5... Nc6 { Weiß fianchettiert. } 6. Bb2 { Von b2 aus stützt der Läufer d4. [%cal Gb2d4] [%hint Stell den Läufer auf die lange Diagonale.] } 6... cxd4 { Schwarz tauscht. Droht: e5. } 7. exd4 { So behältst du d4 und öffnest die e-Linie. [%cal Gd4c5] [%hint Schlag mit dem Bauern vor dem König.] } 7... Bd6 { Weiß nimmt zurück. } 8. O-O { König sicher und h2 bewacht. [%cal Gg1h2] [%hint Bring den König in Sicherheit.] } *

@@ -1,21 +1,4 @@
 [Event "Colle System: Gegen ...c6: Läufer tauschen und c4"]
 [Result "*"]
 
-1. d4 { [%hint Besetze das Zentrum mit dem Damenbauern.] }
-1... d5
-2. Nf3 { Der Springer deckt d4 und e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer, er deckt d4 und e5.] }
-2... c6 { Schwarz baut eine feste Kette und plant ...Lg4. [%cal Rc8g4] }
-3. Bf4 { Der Läufer geht vor die Bauernkette. [%cal Gf4b8] [%hint Entwickle den Damenläufer früh.] }
-3... Nf6
-4. e3 { Sicherer Unterbau, und der Lf1 kommt frei. [%cal Ge3d4] [%hint Stütze d4 und öffne den Königsläufer.] }
-4... Bg4
-5. Be2 { Du löst die Fesselung deines Springers. [%cal Ge2f3] [%hint Stell etwas zwischen Läufer und Dame.] }
-( 5. Nbd2 )
-5... e6
-6. Nbd2 { So kann der Springer auf f3 zurückschlagen. [%cal Gd2f3] [%hint Decke den Königsspringer mit dem zweiten.] }
-( 6. h3 )
-6... Bd6
-7. Bxd6 { Du tauschst den aktiven Läufer von d6. [%csl Yd6] [%hint Nimm die angreifende Figur vom Brett.] }
-7... Qxd6
-8. c4 { Jetzt ist die Zeit, d5 anzugreifen. [%cal Gc4d5] [%hint Stoße mit dem c-Bauern vor.] }
-*
+1. d4 { Weiß besetzt die Mitte. [%hint Besetze das Zentrum mit dem Damenbauern.] } 1... d5 { Schwarz hält symmetrisch dagegen. } 2. Nf3 { Der Springer deckt d4 und e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer, er deckt d4 und e5.] } 2... c6 { Schwarz baut eine feste Kette und plant ...Lg4. [%cal Rc8g4] } 3. Bf4 { Der Läufer geht vor die Bauernkette. [%cal Gf4b8] [%hint Entwickle den Damenläufer früh.] } 3... Nf6 { Schwarz stützt d5. } 4. e3 { Sicherer Unterbau, und der Lf1 kommt frei. [%cal Ge3d4] [%hint Stütze d4 und öffne den Königsläufer.] } 4... Bg4 { Weiß stützt d4. } 5. Be2 { Du löst die Fesselung deines Springers. [%cal Ge2f3] [%hint Stell etwas zwischen Läufer und Dame.] } ( 5. Nbd2 ) 5... e6 { Schwarz öffnet den Lf8. } 6. Nbd2 { So kann der Springer auf f3 zurückschlagen. [%cal Gd2f3] [%hint Decke den Königsspringer mit dem zweiten.] } ( 6. h3 ) 6... Bd6 { Schwarz stellt den Läufer. } 7. Bxd6 { Du tauschst den aktiven Läufer von d6. [%csl Yd6] [%hint Nimm die angreifende Figur vom Brett.] } 7... Qxd6 { Weiß tauscht den Läufer. } 8. c4 { Jetzt ist die Zeit, d5 anzugreifen. [%cal Gc4d5] [%hint Stoße mit dem c-Bauern vor.] } *
