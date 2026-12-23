@@ -1,0 +1,28 @@
+[Event "Sicilian Defense, Taimanov Variation: 5.Sb5 d6 6.c4 Sf6 7.S1c3 a6 8.Sa3 Le7"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... e6 { Du öffnest dem Lf8 den Weg und bereitest ...d5 vor. [%cal Ge6d5] [%hint Zieh den e-Bauern ein Feld.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc5d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nc6 { Du greifst den Sd4 an. [%cal Gc6d4] [%hint Entwickle mit Angriff.] }
+5. Nb5 { Weiß droht Sd6+. [%cal Rb5d6] }
+5... d6 { Du sperrst d6. [%cal Gd6e5] [%hint Verhindere das Schach auf d6.] }
+( 5... d5? { 6.exd5 exd5 7.Lf4 droht die Gabel auf c7. Sperre d6. [%cal Rc1f4,Rb5c7] } )
+( 5... a6?! { 6.Sd6+ Lxd6 7.Dxd6 nimmt dir den wichtigen Läufer. Sperre d6. [%cal Rb5d6] } )
+6. c4 { Weiß nimmt dir ...d5. [%cal Rc4d5] }
+6... Nf6 { Du zwingst Weiß, e4 zu decken. [%cal Gf6e4] [%hint Greif e4 an.] }
+7. N1c3 { Weiß deckt e4. [%cal Rc3e4] }
+7... a6 { Der Springer muss an den Rand. [%cal Ga6b5] [%hint Vertreib den Sb5.] }
+8. Na3 { Der Springer steht auf a3 schlecht. [%cal Ra3c2] }
+8... Be7 { Du bereitest die Rochade vor. [%cal Ge8g8] [%hint Entwickle den Läufer.] }
+9. Be2 { Weiß entwickelt. [%cal Re1g1] }
+9... O-O { Du rochierst. [%cal Gb7b6] [%hint Bring den König in Sicherheit.] }
+10. O-O { Weiß rochiert. [%cal Rf2f4] }
+10... b6 { Der Igel: Deine Bauern stehen fest und warten. [%cal Gc8b7] [%hint Mach dem Damenläufer Platz.] }
+11. Be3 { Weiß greift b6 an. [%cal Re3b6] }
+11... Bb7 { Danach wartest du auf ...d5 oder ...b5. [%cal Gd6d5] [%hint Entwickle den Damenläufer.] }
+*

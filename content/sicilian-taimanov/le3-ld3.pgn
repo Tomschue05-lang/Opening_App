@@ -1,0 +1,28 @@
+[Event "Sicilian Defense, Taimanov Variation: 6.Le3 a6 7.Ld3 Sf6 8.0-0 Sxd4 9.Lxd4 Lc5"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... e6 { Du öffnest dem Lf8 den Weg und bereitest ...d5 vor. [%cal Ge6d5] [%hint Zieh den e-Bauern ein Feld.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc5d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nc6 { Du greifst den Sd4 an. [%cal Gc6d4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß entwickelt und deckt e4. [%cal Rc3e4] }
+5... Qc7 { Die Dame kontrolliert e5 und die c-Linie. [%cal Gc7e5,Gc7c3] [%hint Stell die Dame auf ihr Stammfeld.] }
+6. Be3 { Weiß deckt den Springer. [%cal Re3d4] }
+6... a6 { Kein Springer kommt mehr nach b5. [%cal Ga6b5] [%hint Schütze das Feld b5.] }
+7. Bd3 { Weiß entwickelt für die kurze Rochade. [%cal Re1g1] }
+7... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+8. O-O { Weiß rochiert. [%cal Rf2f4] }
+8... Nxd4 { Du tauschst und machst Platz für ...Lc5. [%cal Gf8c5] [%hint Tausche in der Mitte.] }
+( 8... d5?! { 9.exd5 öffnet die Mitte, dein König steht noch auf e8. Tausche zuerst. [%cal Re4d5] } )
+9. Bxd4 { Weiß nimmt zurück. [%cal Rd4f6] }
+9... Bc5 { Du tauschst den starken Läufer. [%cal Gc5d4] [%hint Biete den Läufertausch an.] }
+( 9... Be7? { 10.e5 vertreibt den Springer nach g8. Spiel 9...Lc5. [%cal Re4e5] } )
+10. Bxc5 { Weiß tauscht. [%cal Rc5f8] }
+10... Qxc5 { Deine Dame steht aktiv. [%cal Gc5f2] [%hint Nimm mit der Dame.] }
+11. Kh1 { Weiß bereitet f4 vor. [%cal Rf2f4] }
+11... b5 { Du nimmst Raum und entwickelst den Lc8 nach b7. [%cal Gb5b4,Gc8b7] [%hint Nimm Raum am Damenflügel.] }
+*

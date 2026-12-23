@@ -1,0 +1,20 @@
+[Event "Sicilian Defense, Taimanov Variation: 6.Lc4 a6 7.0-0 b5 8.Lb3 Lb7"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... e6 { Du öffnest dem Lf8 den Weg und bereitest ...d5 vor. [%cal Ge6d5] [%hint Zieh den e-Bauern ein Feld.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc5d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nc6 { Du greifst den Sd4 an. [%cal Gc6d4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß entwickelt und deckt e4. [%cal Rc3e4] }
+5... Qc7 { Die Dame kontrolliert e5 und die c-Linie. [%cal Gc7e5,Gc7c3] [%hint Stell die Dame auf ihr Stammfeld.] }
+6. Bc4 { Der Läufer steht deiner Dame gegenüber. [%cal Rc4e6] }
+6... a6 { Du bereitest ...b5 mit Tempo vor. [%cal Gb7b5] [%hint Bereite den Angriff auf den Läufer vor.] }
+7. O-O { Weiß rochiert. [%cal Rf2f4] }
+7... b5 { Du gewinnst Zeit gegen den Läufer. [%cal Gb5c4] [%hint Greif den Läufer an.] }
+8. Bb3 { Der Läufer weicht aus. [%cal Rb3e6] }
+8... Bb7 { Dein Läufer zielt auf e4. [%cal Gg8f6] [%hint Entwickle den Damenläufer.] }
+*

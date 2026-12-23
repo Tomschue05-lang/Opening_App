@@ -1,0 +1,22 @@
+[Event "Sicilian Defense, Taimanov Variation: 6.Le3 a6 7.Sxc6 bxc6 8.Ld3 Sf6 9.0-0 d5"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... e6 { Du öffnest dem Lf8 den Weg und bereitest ...d5 vor. [%cal Ge6d5] [%hint Zieh den e-Bauern ein Feld.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc5d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nc6 { Du greifst den Sd4 an. [%cal Gc6d4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß entwickelt und deckt e4. [%cal Rc3e4] }
+5... Qc7 { Die Dame kontrolliert e5 und die c-Linie. [%cal Gc7e5,Gc7c3] [%hint Stell die Dame auf ihr Stammfeld.] }
+6. Be3 { Weiß deckt den Springer. [%cal Re3d4] }
+6... a6 { Kein Springer kommt mehr nach b5. [%cal Ga6b5] [%hint Schütze das Feld b5.] }
+7. Nxc6 { Weiß tauscht. [%cal Re4e5] }
+7... bxc6 { Der Bauer deckt d5. [%cal Gc6d5] [%hint Nimm mit dem b-Bauern.] }
+8. Bd3 { Weiß stützt e4. [%cal Rd3e4] }
+8... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+9. O-O { Weiß rochiert. [%cal Rf2f4] }
+9... d5 { Deine Mitte steht. [%cal Gd5e4] [%hint Nimm dir die Mitte.] }
+*

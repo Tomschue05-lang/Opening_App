@@ -1,0 +1,18 @@
+[Event "Sicilian Defense, Taimanov Variation: 5.Lc4 Sf6 6.Lg5? Da5+: Figur gewonnen"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... e6 { Du öffnest dem Lf8 den Weg und bereitest ...d5 vor. [%cal Ge6d5] [%hint Zieh den e-Bauern ein Feld.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc5d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nc6 { Du greifst den Sd4 an. [%cal Gc6d4] [%hint Entwickle mit Angriff.] }
+5. Bc4 { Der Läufer zielt auf e6. [%cal Rc4e6] }
+5... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff.] }
+6. Bg5 { Weiß fesselt und verliert eine Figur. [%cal Rg5f6] }
+6... Qa5+ { Schach und Angriff auf den Lg5 zugleich. [%cal Ga5e1,Ga5g5] [%hint Gib ein Schach mit Doppelangriff.] }
+( 6... Be7?! { 7.Sc3 rettet alles. Gib Schach. [%cal Rb1c3] } )
+( 6... h6?! { 7.Sxc6 bringt Weiß Zeit. Gib Schach. [%cal Rd4c6] } )
+*

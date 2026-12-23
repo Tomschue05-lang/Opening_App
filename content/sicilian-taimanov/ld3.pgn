@@ -1,0 +1,19 @@
+[Event "Sicilian Defense, Taimanov Variation: 6.Ld3? Sxd4: Figur gewonnen"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... e6 { Du öffnest dem Lf8 den Weg und bereitest ...d5 vor. [%cal Ge6d5] [%hint Zieh den e-Bauern ein Feld.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc5d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nc6 { Du greifst den Sd4 an. [%cal Gc6d4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß entwickelt und deckt e4. [%cal Rc3e4] }
+5... Qc7 { Die Dame kontrolliert e5 und die c-Linie. [%cal Gc7e5,Gc7c3] [%hint Stell die Dame auf ihr Stammfeld.] }
+6. Bd3 { Ein grober Fehler: Der Läufer verstellt den Schutz von d4. [%cal Rd3e4] }
+6... Nxd4 { Du gewinnst eine Figur. [%cal Gd4e2] [%hint Zähle die Verteidiger von d4.] }
+( 6... a6?! { Du übersiehst den Sd4. Nimm ihn. [%cal Rd4c6] } )
+7. O-O { Weiß spielt mit einer Figur weniger weiter. [%cal Rc1e3] }
+7... Nc6 { Du bringst den Springer in Sicherheit. [%cal Gc6e5] [%hint Zieh den Springer zurück.] }
+*

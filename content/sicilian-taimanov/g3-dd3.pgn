@@ -1,0 +1,30 @@
+[Event "Sicilian Defense, Taimanov Variation: 8.0-0 Sxd4 9.Dxd4 Lc5 10.Dd3 d6"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... e6 { Du öffnest dem Lf8 den Weg und bereitest ...d5 vor. [%cal Ge6d5] [%hint Zieh den e-Bauern ein Feld.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc5d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nc6 { Du greifst den Sd4 an. [%cal Gc6d4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß entwickelt und deckt e4. [%cal Rc3e4] }
+5... Qc7 { Die Dame kontrolliert e5 und die c-Linie. [%cal Gc7e5,Gc7c3] [%hint Stell die Dame auf ihr Stammfeld.] }
+6. g3 { Weiß stellt den Läufer auf die lange Diagonale. [%cal Rf1g2] }
+6... a6 { Kein Springer kommt mehr nach b5. [%cal Ga6b5] [%hint Schütze das Feld b5.] }
+7. Bg2 { Der Läufer stützt e4. [%cal Rg2e4] }
+7... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+8. O-O { Weiß rochiert. [%cal Rf1e1] }
+8... Nxd4 { Du lockst die Dame heraus. [%cal Gf8c5] [%hint Tausche in der Mitte.] }
+( 8... b5? { 9.e5 gewinnt Material: Der Lg2 zielt durch bis a8. Tausche zuerst. [%cal Re4e5] } )
+9. Qxd4 { Die Dame steht angreifbar. [%cal Re4e5] }
+9... Bc5 { Du entwickelst mit Tempo. [%cal Gc5d4] [%hint Entwickle mit Angriff auf die Dame.] }
+( 9... Be7? { 10.e5 vertreibt deinen Springer. Spiel 9...Lc5. [%cal Re4e5] } )
+( 9... b5? { 10.e5 gewinnt Material auf der langen Diagonale. Spiel 9...Lc5. [%cal Re4e5] } )
+10. Qd3 { Die Dame weicht aus. [%cal Rd3d8] }
+10... d6 { Du nimmst Weiß das Feld e5. [%cal Gd6e5] [%hint Nimm Weiß das Feld e5.] }
+( 10... b5? { 11.e5 öffnet den Lg2 gegen a8. Spiel 10...d6. [%cal Re4e5] } )
+11. Be3 { Weiß bietet den Tausch an. [%cal Re3c5] }
+11... Bxe3 { Du tauschst und rochierst danach. [%cal Ge3f2] [%hint Tausche die Läufer.] }
+*
