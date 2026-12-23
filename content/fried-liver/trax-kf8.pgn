@@ -1,0 +1,25 @@
+[Event "Fried Liver Attack: 4...Lc5 5.Lxf7+ Kf8 mit 6...h6?: Turm und Dame"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Nf6 { Schwarz greift e4 an, deckt f7 aber nicht. [%cal Rf6e4] }
+4. Ng5 { Du greifst f7 zum zweiten Mal an. [%cal Gg5f7,Gc4f7] [%hint Greif f7 mit einer zweiten Figur an.] }
+4... Bc5 { Der Traxler-Gegenangriff: Schwarz lässt f7 hängen und zielt auf f2. [%cal Rc5f2] }
+5. Bxf7+ { Die sichere Wahl: Bauer weg, Rochade weg. [%cal Gf7e8] [%hint Schlag mit der Figur, die Schach gibt.] }
+( 5. Nxf7 { Gewinnt einen Turm, erlaubt aber 5...Lxf2+ mit wildem Angriff. 5.Lxf7+ ist sicherer. [%cal Gf7d8,Gf7h8] } )
+5... Kf8 { Der König geht zur Seite, der Lf7 bleibt angegriffen. [%cal Rf8f7] }
+6. Bb3 { Der Läufer geht zurück und schützt f7. [%cal Gb3f7] [%hint Rette den Läufer auf seine Diagonale.] }
+6... h6 { Schwarz erlaubt die Gabel. [%cal Rh6g5] }
+7. Nf7 { Die Gabel trifft Dame und Turm, dein Lb3 deckt. [%cal Gf7d8,Gf7h8] [%hint Spring in die Gabel.] }
+( 7. Nf3?! { 7...d5 gibt Schwarz Gegenspiel. Die Gabel auf f7 gewinnt Material. [%cal Rd7d5] } )
+7... Qe7 { Die Dame flieht auf ein schlechtes Feld. [%cal Re7f7] }
+8. Nxh8 { Du gewinnst den Turm. [%cal Gh8g6] [%hint Nimm den Turm.] }
+8... Nxe4 { Schwarz greift f2 an und übersieht die nächste Gabel. [%cal Re4f2,Rc5f2] }
+9. Ng6+ { Die Gabel trifft König und Dame. [%cal Gg6f8,Gg6e7] [%hint Der Springer in der Ecke gabelt.] }
+9... Ke8 { Der König weicht aus. [%cal Rf8e8] }
+10. Nxe7 { Du gewinnst auch noch die Dame. [%cal Ge7c6] [%hint Nimm die Dame.] }
+*

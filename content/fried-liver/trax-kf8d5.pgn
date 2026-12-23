@@ -1,0 +1,26 @@
+[Event "Fried Liver Attack: 4...Lc5 5.Lxf7+ Kf8 mit 6...d5"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Nf6 { Schwarz greift e4 an, deckt f7 aber nicht. [%cal Rf6e4] }
+4. Ng5 { Du greifst f7 zum zweiten Mal an. [%cal Gg5f7,Gc4f7] [%hint Greif f7 mit einer zweiten Figur an.] }
+4... Bc5 { Der Traxler-Gegenangriff: Schwarz lässt f7 hängen und zielt auf f2. [%cal Rc5f2] }
+5. Bxf7+ { Die sichere Wahl: Bauer weg, Rochade weg. [%cal Gf7e8] [%hint Schlag mit der Figur, die Schach gibt.] }
+( 5. Nxf7 { Gewinnt einen Turm, erlaubt aber 5...Lxf2+ mit wildem Angriff. 5.Lxf7+ ist sicherer. [%cal Gf7d8,Gf7h8] } )
+5... Kf8 { Der König geht zur Seite, der Lf7 bleibt angegriffen. [%cal Rf8f7] }
+6. Bb3 { Der Läufer geht zurück und schützt f7. [%cal Gb3f7] [%hint Rette den Läufer auf seine Diagonale.] }
+6... d5 { Schwarz sperrt den Läufer und öffnet Linien. [%cal Rd5e4] }
+7. exd5 { Du nimmst den zweiten Bauern und greifst den Sc6 an. [%cal Gd5c6] [%hint Nimm mit dem Bauern.] }
+7... Nd4 { Der Springer greift den Lb3 an. [%cal Rd4b3] }
+8. O-O { Die Sicherheit deines Königs geht vor. [%cal Gf1f2] [%hint Bring den König in Sicherheit.] }
+( 8. d6?! { 8...Sxb3 nimmt den Läufer und behält Gegenspiel. Rochiere. [%cal Rd4b3] } )
+8... Nxb3 { Schwarz tauscht deinen Läufer. [%cal Rd4b3] }
+9. axb3 { Du nimmst zur Mitte und öffnest die a-Linie. [%cal Ga1a7] [%hint Nimm mit dem Randbauern.] }
+9... Qxd5 { Die Dame greift den Sg5 an. [%cal Rd5g5] }
+10. Nc3 { Du greifst die Dame an. Nimmt sie g5, trifft d4 Dame und Läufer. [%cal Gc3d5] [%hint Entwickle mit Angriff auf die Dame.] }
+( 10. c4?! { 10...Dd3 bringt die Dame tief in deine Stellung. Spiel 10.Sc3. [%cal Rd5d3] } )
+*

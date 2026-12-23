@@ -1,0 +1,25 @@
+[Event "Fried Liver Attack: 5...Sd4 6.c3 Sf5: ruhiger Mehrbauer"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Nf6 { Schwarz greift e4 an, deckt f7 aber nicht. [%cal Rf6e4] }
+4. Ng5 { Du greifst f7 zum zweiten Mal an. [%cal Gg5f7,Gc4f7] [%hint Greif f7 mit einer zweiten Figur an.] }
+4... d5 { Der einzige gute Zug: Der Bauer verstellt deinem Läufer den Weg. [%cal Rd5c4] }
+5. exd5 { Du nimmst und greifst den Sc6 an. [%cal Gd5c6] [%hint Nimm mit dem Bauern.] }
+5... Nd4 { Die Fritz-Variante: Der Springer springt ins Zentrum. [%cal Rd4c2] }
+6. c3 { Du fragst den Springer sofort. [%cal Gc3d4] [%hint Greif den Springer mit einem Bauern an.] }
+6... Nf5 { Der Springer weicht aus und kostet weiter Zeit. [%cal Rf5h4] }
+7. O-O { Du hast einen Bauern mehr und entwickelst ruhig. [%cal Gf1e1] [%hint Bring den König in Sicherheit.] }
+( 7. d6?! { 7...Sxd6 nimmt und greift deinen Läufer an. Rochiere. [%cal Rf5d6] } )
+7... Bd6 { Schwarz deckt e5 und bereitet die Rochade vor. [%cal Rd6e5] }
+8. d4 { Du greifst e5 an und öffnest den Lc1. [%cal Gd4e5] [%hint Stoß in der Mitte vor.] }
+8... O-O { Schwarz rochiert, e5 hängt. [%cal Rf8e8] }
+9. dxe5 { Die Gabel trifft Läufer und Springer. [%cal Ge5d6,Ge5f6] [%hint Nimm mit einer Bauerngabel.] }
+9... Bxe5 { Schwarz nimmt zurück. [%cal Re5h2] }
+10. Nf3 { Der Springer kehrt mit Angriff auf den Läufer zurück. [%cal Gf3e5] [%hint Hol den Springer mit Tempo zurück.] }
+( 10. f4? { 10...Ld6 rettet den Läufer, und dein König steht offen. Spiel 10.Sf3. [%cal Re5d6] } )
+*

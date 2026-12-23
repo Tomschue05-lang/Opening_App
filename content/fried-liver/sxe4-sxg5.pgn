@@ -1,0 +1,24 @@
+[Event "Fried Liver Attack: 4...Sxe4 mit 6...Sxg5?: Dame verloren"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Nf6 { Schwarz greift e4 an, deckt f7 aber nicht. [%cal Rf6e4] }
+4. Ng5 { Du greifst f7 zum zweiten Mal an. [%cal Gg5f7,Gc4f7] [%hint Greif f7 mit einer zweiten Figur an.] }
+4... Nxe4 { Schwarz schlägt e4 und greift den Sg5 an. [%cal Re4g5,Re4f2] }
+5. Bxf7+ { Schach zuerst: Der König verliert die Rochade. [%cal Gf7e8] [%hint Schlag mit Schach.] }
+( 5. Nxf7?! { 5...Dh4 droht Matt auf f2. Schlag mit dem Läufer. [%cal Rd8h4] } )
+( 5. Nxe4? { 5...d5 gabelt Läufer und Springer. Schlag zuerst auf f7. [%cal Rd7d5] } )
+5... Ke7 { Der einzige Zug. [%cal Re7f7] }
+6. d4 { Der Lc1 deckt den Sg5, und die Mitte geht auf. [%cal Gc1g5,Gd4e5] [%hint Öffne den Läufer und die Mitte.] }
+( 6. Nxe4?! { 6...Kxf7 nimmt den Läufer, der Angriff ist weg. Öffne zuerst die Mitte. [%cal Re7f7] } )
+6... Nxg5 { Ein Fehler: Der Läufer schlägt mit Schach und trifft die Dame. [%cal Re4g5] }
+7. Bxg5+ { Schach, hinter dem König steht die Dame. [%cal Gg5e7,Gg5d8] [%hint Schlag mit dem Läufer.] }
+7... Kxf7 { Schwarz nimmt den Läufer, die Dame hängt. [%cal Re7f7] }
+8. Bxd8 { Du gewinnst die Dame. [%cal Gd8c7] [%hint Nimm die Dame.] }
+8... Nxd8 { Schwarz holt eine Figur dafür. [%cal Rc6d8] }
+9. dxe5 { Noch ein Bauer, und die d-Linie ist offen. [%cal Gd1d7] [%hint Nimm den Bauern in der Mitte.] }
+*

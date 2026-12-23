@@ -1,0 +1,31 @@
+[Event "Fried Liver Attack: 7...Ke6 8.Sc3 Sb4 mit 9...Sxc2?"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Nf6 { Schwarz greift e4 an, deckt f7 aber nicht. [%cal Rf6e4] }
+4. Ng5 { Du greifst f7 zum zweiten Mal an. [%cal Gg5f7,Gc4f7] [%hint Greif f7 mit einer zweiten Figur an.] }
+4... d5 { Der einzige gute Zug: Der Bauer verstellt deinem Läufer den Weg. [%cal Rd5c4] }
+5. exd5 { Du nimmst und greifst den Sc6 an. [%cal Gd5c6] [%hint Nimm mit dem Bauern.] }
+5... Nxd5 { Ein Fehler: Jetzt steht der Springer allein vor dem König. [%cal Rd5f4] }
+6. Nxf7 { Das Fried-Liver-Opfer: Der König muss heraus. [%cal Gf7d8,Gf7h8] [%hint Opfere den Springer auf dem schwächsten Punkt.] }
+( 6. Qf3? { 6...Dxg5 nimmt deinen ungedeckten Springer. Opfere ihn lieber mit 6.Sxf7. [%cal Rd8g5] } )
+6... Kxf7 { Schwarz muss nehmen, sonst fällt Dame oder Turm. [%cal Rf7e6] }
+7. Qf3+ { Schach, und der Sd5 ist doppelt angegriffen. [%cal Gf3f7,Gf3d5] [%hint Gib Schach mit der Dame und greif dabei d5 an.] }
+7... Ke6 { Nur so bleibt der Sd5 gedeckt. [%cal Re6d5] }
+8. Nc3 { Der dritte Angreifer auf den gefesselten Sd5. [%cal Gc3d5,Gc4d5] [%hint Greif den gefesselten Springer noch einmal an.] }
+8... Nb4 { Schwarz deckt d5 und droht auf c2 zu schlagen. [%cal Rb4d5,Rb4c2] }
+9. O-O { Dein König geht weg, c2 darf Schwarz nehmen. [%cal Gf1e1] [%hint Erst der König, dann der Angriff.] }
+( 9. a3? { 9...Sxc2+ gibt Schach und greift den Ta1 an. Rochiere zuerst. [%cal Rb4c2] } )
+9... Nxc2 { Zu gierig: Der Verteidiger von d5 ist weg. [%cal Rc2a1] }
+10. Bxd5+ { Du holst die Figur mit Schach zurück. [%cal Gd5e6] [%hint Schlag auf d5 mit Schach.] }
+( 10. Rb1?! { 10...c6 stützt den Sd5. Nimm ihn jetzt mit Schach. [%cal Rc7c6] } )
+10... Kd6 { Auf 10...Ke7 folgt 11.Df7+ Kd6 12.Se4 matt. [%cal Re6d6] }
+11. Qe4 { Die Dame greift den Sc2 an und zielt auf e5. [%cal Ge4c2,Ge4e5] [%hint Zentralisiere die Dame mit Angriff auf den Springer.] }
+( 11. Rb1?! { 11...c6 greift deinen Läufer an und gibt Schwarz Luft. Spiel 11.De4. [%cal Rc7c6] } )
+11... Nxa1 { Schwarz hat den Turm, aber keine einzige Figur beim König. [%cal Rc2a1] }
+12. d4 { Der Bauer sprengt die letzte Deckung vor dem König. [%cal Gd4e5] [%hint Öffne die Mitte mit einem Bauern.] }
+*

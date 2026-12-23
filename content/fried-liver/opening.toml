@@ -1,0 +1,440 @@
+name = "Fried Liver Attack"
+side = "white"
+description = "1.e4 e5 2.Sf3 Sc6 3.Lc4 Sf6 4.Sg5: Du greifst f7 zweimal an. Nimmt Schwarz auf d5 mit dem Springer, opferst du auf f7."
+parent = "italian"
+parent_group = "zs"
+stats_from = "1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5"
+position = "1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5"
+
+[[groups]]
+id = "fl"
+name = "5...Sxd5 6.Sxf7: Fried Liver"
+description = "Springeropfer und Jagd auf den König"
+
+[[groups]]
+id = "sa5"
+name = "5...Sa5 6.Lb5+"
+description = "Die beste Antwort: Mehrbauer gegen Aktivität"
+
+[[groups]]
+id = "neb"
+name = "5...Sd4 und 5...b5"
+description = "Fritz- und Ulvestad-Variante, beide mit Lf1"
+
+[[groups]]
+id = "trax"
+name = "4...Lc5: Traxler"
+description = "Der Gegenangriff auf f2"
+
+[[groups]]
+id = "and"
+name = "Andere vierte Züge"
+description = "4...Sxe4, 4...h6, 4...d6, 4...De7 und 4...Le7"
+
+[[variations]]
+id = "fl-sb4"
+file = "fl-sb4.pgn"
+group = "fl"
+title = "7...Ke6 8.Sc3 Sb4: die Hauptlinie"
+intro = "Schwarz hält den Springer fest, du öffnest die Mitte."
+[variations.summary]
+why = "Gegen den König auf e6 zählt jede offene Linie mehr als die Figur."
+my_ideas = ["dxe5 gabelt Dame und Läufer [%cal Gd4e5]", "Se4 greift beide noch einmal an [%cal Gc3e4]"]
+opponent_ideas = ["...Tf8 stützt die Dame [%cal Rh8f8]"]
+continuation = "13...Tf8 14.dxe5 Lc5+ 15.Kh1: Die Figur kommt zurück, der Angriff läuft weiter."
+
+[[variations]]
+id = "fl-c6-sxc2"
+file = "fl-c6-sxc2.pgn"
+group = "fl"
+title = "7...Ke6 8.Sc3 Sb4 mit 10...Sxc2?: Turm gegen König"
+intro = "Schwarz holt den Turm, du holst den König."
+[variations.summary]
+why = "Vier Figuren greifen d5 an, dahinter steht die schwarze Dame."
+my_ideas = ["Sxd5 reißt die Mitte auf [%cal Gc3d5]", "Lxd5+ jagt den König [%cal Gc4d5]"]
+opponent_ideas = ["...Le7 entwickelt [%cal Rf8e7]"]
+continuation = "12...Le7 13.Sxd5 cxd5 14.Lxd5+ Kd7: Das nächste Abzugsschach gewinnt Material."
+
+[[variations]]
+id = "fl-sxc2"
+file = "fl-sxc2.pgn"
+group = "fl"
+title = "7...Ke6 8.Sc3 Sb4 mit 9...Sxc2?"
+intro = "Der gierige Springer gibt d5 auf, und der König steht allein."
+[variations.summary]
+why = "Dame und Läufer in der Mitte sind stärker als der Turm in der Ecke."
+my_ideas = ["dxe5+ öffnet die d-Linie [%cal Gd4e5]", "Td1 bringt den Turm in den Angriff [%cal Gf1d1]"]
+opponent_ideas = ["...c6 greift den Ld5 an [%cal Rc7c6]"]
+continuation = "12...c6 13.Dxe5+ Kd7 14.Le6+ Ke8 15.Lxc8+: Du gewinnst."
+
+[[variations]]
+id = "fl-se7"
+file = "fl-se7.pgn"
+group = "fl"
+title = "7...Ke6 8.Sc3 Sce7"
+intro = "Der Springer deckt d5 von hinten und sperrt Schwarz ein."
+[variations.summary]
+why = "Der Turm auf e1 fesselt alles, was auf e5 landet."
+my_ideas = ["Lf4 greift den Se5 an [%cal Gc1f4]", "Dg3 weicht dem Tausch aus [%cal Gf3g3]"]
+opponent_ideas = ["...Dxf3 tauscht die Damen [%cal Rf6f3]"]
+continuation = "13...Kd7 14.Dg3 Ld6 15.Lg5: Mehrbauer und offener schwarzer König."
+
+[[variations]]
+id = "fl-sd4"
+file = "fl-sd4.pgn"
+group = "fl"
+title = "7...Ke6 8.Sc3 Sd4 9.Lxd5+ Kd6"
+intro = "Schwarz greift deine Dame an, du nimmst zuerst mit Schach."
+[variations.summary]
+why = "Du hast einen Bauern mehr, der schwarze König bleibt in der Mitte."
+my_ideas = ["d3 öffnet den Lc1 [%cal Gd2d3]", "0-0 bringt den König in Sicherheit [%cal Ge1g1]"]
+opponent_ideas = ["...Kc7 bringt den König weg [%cal Rd6c7]"]
+continuation = "11...Kc7 12.d3 Ld6 13.Le3: Mehrbauer und sicherer König."
+
+[[variations]]
+id = "fl-ke7"
+file = "fl-ke7.pgn"
+group = "fl"
+title = "7...Ke6 8.Sc3 Sd4 mit 9...Ke7??: Matt"
+intro = "Ein falscher Königszug, und es ist Matt in zwei."
+[variations.summary]
+why = "Dame und Läufer drängen den König nach d6, der Springer schließt das Netz."
+my_ideas = ["Matt mit Se4 [%csl Gd6]"]
+opponent_ideas = ["Richtig war ...Kd6 [%csl Rd6]"]
+continuation = "Matt. Nach 9...Kd6 10.Dd1 hast du einen Bauern mehr."
+
+[[variations]]
+id = "fl-ke8"
+file = "fl-ke8.pgn"
+group = "fl"
+title = "7...Ke8 8.Lxd5 Sd4??: Matt auf f7"
+intro = "Schwarz greift die Dame an und übersieht das Matt."
+[variations.summary]
+why = "Läufer und Dame treffen sich auf f7."
+my_ideas = ["Matt mit Df7 [%csl Ge8]"]
+opponent_ideas = ["Richtig war ...Df6 [%csl Rf6]"]
+continuation = "Matt. Nach 8...Df6 folgt 9.Lxc6+."
+
+[[variations]]
+id = "fl-ke8-df6"
+file = "fl-ke8-df6.pgn"
+group = "fl"
+title = "7...Ke8 8.Lxd5 Df6"
+intro = "Schwarz deckt f7, du zerstörst die Bauern und den König."
+[variations.summary]
+why = "Du hast einen Bauern mehr und die bessere Bauernstellung."
+my_ideas = ["0-0 bringt den König in Sicherheit [%cal Ge1g1]", "d3 öffnet den Lc1 [%cal Gd2d3]"]
+opponent_ideas = ["...Lf5 zielt auf c2 [%cal Rc8f5]"]
+continuation = "11...Lf5 12.d3 Kd7 13.Sd2: Mehrbauer, der schwarze König steht unsicher."
+
+[[variations]]
+id = "fl-df6"
+file = "fl-df6.pgn"
+group = "fl"
+title = "7...Df6: zwei Bauern gewonnen"
+intro = "Der Block mit der Dame kostet Springer und Bauern."
+[variations.summary]
+why = "Du hast zwei Bauern mehr und den sichereren König."
+my_ideas = ["Se4 gabelt Dame und Läufer [%cal Gc3e4]", "d3 öffnet den Lc1 [%cal Gd2d3]", "0-0 bringt den König in Sicherheit [%cal Ge1g1]"]
+opponent_ideas = ["...Tb8 drückt auf b2 [%cal Ra8b8]"]
+continuation = "11...Tab8 12.d3 Tb6 13.De4: Zwei Mehrbauern, du stehst auf Gewinn."
+
+[[variations]]
+id = "fl-kg8"
+file = "fl-kg8.pgn"
+group = "fl"
+title = "7...Kg8??: Matt in drei"
+intro = "Der König rennt in die Ecke und wird dort gefangen."
+[variations.summary]
+why = "Auf der Diagonale nach g8 schlägst du dreimal mit Schach."
+my_ideas = ["Matt mit Dxe6 [%csl Gg8]"]
+opponent_ideas = ["Richtig war ...Ke6 [%csl Re6]"]
+continuation = "Matt. Nur 7...Ke6 hält den Sd5 fest."
+
+[[variations]]
+id = "sa5-ld6"
+file = "sa5-ld6.pgn"
+group = "sa5"
+title = "5...Sa5 6.Lb5+ c6 mit 10...Ld6"
+intro = "Die Hauptlinie: Du hast einen Bauern, Schwarz hat Tempo."
+[variations.summary]
+why = "Dein Mehrbauer zählt, sobald du fertig entwickelt bist."
+my_ideas = ["0-0 bringt den König in Sicherheit [%cal Ge1g1]", "Sd2 entwickelt [%cal Gb1d2]", "Lf3 drückt auf c6 [%cal Ge2f3]"]
+opponent_ideas = ["...Dc7 zielt mit dem Ld6 auf h2 [%cal Rd8c7]", "...Lf5 entwickelt [%cal Rc8f5]"]
+continuation = "12...0-0 13.0-0 Dc7 14.g3: etwa ausgeglichen, Mehrbauer gegen Aktivität."
+
+[[variations]]
+id = "sa5-lc5"
+file = "sa5-lc5.pgn"
+group = "sa5"
+title = "5...Sa5 6.Lb5+ c6 mit 10...Lc5"
+intro = "Schwarz zielt auf f2, du antwortest mit einer Bauerngabel."
+[variations.summary]
+why = "Mit b4 und d4 nimmst du Schwarz das Tempo."
+my_ideas = ["d4 stützt den Se5 [%cal Gd2d4]", "0-0 bringt den König in Sicherheit [%cal Ge1g1]"]
+opponent_ideas = ["...Ld6 greift den Se5 an [%cal Rc5d6]"]
+continuation = "12...Ld6 13.d4 exd3 14.Sxd3: etwa ausgeglichen, Mehrbauer gegen Aktivität."
+
+[[variations]]
+id = "sa5-dd5"
+file = "sa5-dd5.pgn"
+group = "sa5"
+title = "5...Sa5 6.Lb5+ c6 mit 10...Dd5"
+intro = "Die frühe Dame sieht aktiv aus, wird aber zum Ziel."
+[variations.summary]
+why = "Du behältst den Bauern und entwickelst mit Angriff auf die Dame."
+my_ideas = ["Lf3 greift die Dame an [%cal Ge2f3]", "Sc3 jagt die Dame [%cal Gb1c3]", "0-0 bringt den König in Sicherheit [%cal Ge1g1]"]
+opponent_ideas = ["...Ld6 entwickelt [%cal Rf8d6]"]
+continuation = "12...Ld6 13.0-0 0-0 14.Sc3: gesunder Mehrbauer, du stehst besser."
+
+[[variations]]
+id = "sa5-ld7"
+file = "sa5-ld7.pgn"
+group = "sa5"
+title = "5...Sa5 6.Lb5+ Ld7 7.De2 Ld6"
+intro = "Schwarz blockt mit dem Läufer, du behältst den Bauern."
+[variations.summary]
+why = "Der Bauer d5 engt Schwarz ein, der Sa5 steht abseits."
+my_ideas = ["0-0 bringt den König in Sicherheit [%cal Ge1g1]", "Sge4 tauscht den Sf6 [%cal Gg5e4]"]
+opponent_ideas = ["...c6 greift d5 an [%cal Rc7c6]", "...Lb4 fesselt den Sc3 [%cal Rd6b4]"]
+continuation = "10...c6 11.dxc6 Sxc6 12.0-0: ein Bauer mehr, du stehst etwas besser."
+
+[[variations]]
+id = "sa5-lxb5"
+file = "sa5-lxb5.pgn"
+group = "sa5"
+title = "5...Sa5 6.Lb5+ Ld7 7.De2 Lxb5?"
+intro = "Der Tausch bringt deine Dame mit Doppelangriff ins Spiel."
+[variations.summary]
+why = "b7, c6 und f7 hängen gleichzeitig."
+my_ideas = ["Dxf7 setzt matt [%cal Gb7f7]", "Dxc6+ nimmt den Springer [%cal Gb7c6]"]
+opponent_ideas = ["...Se7 unterbricht die siebte Reihe [%cal Rc6e7]"]
+continuation = "10...Se7 11.Db5+ Dd7 12.Dxe5: Du hast drei Bauern mehr."
+
+[[variations]]
+id = "sa5-sxd5"
+file = "sa5-sxd5.pgn"
+group = "sa5"
+title = "5...Sa5 6.Lb5+ Ld7 7.De2 Sxd5?"
+intro = "Schwarz nimmt den Bauern zurück und verliert zwei."
+[variations.summary]
+why = "Ohne Damen gewinnst du mit zwei Mehrbauern in Ruhe."
+my_ideas = ["Se5+ rettet den Springer mit Schach [%cal Gf7e5]", "0-0 bringt den König in Sicherheit [%cal Ge1g1]"]
+opponent_ideas = ["...Sb4 zielt auf c2 [%cal Rd5b4]"]
+continuation = "11...Thf8 12.Se5+ Kd6 13.Sf3: Du hast zwei Bauern mehr."
+
+[[variations]]
+id = "fritz"
+file = "fritz.pgn"
+group = "neb"
+title = "5...Sd4 6.c3 b5 mit 9...Kd8"
+intro = "Beide Könige sind in Gefahr, deine Rochade kommt gerade rechtzeitig."
+[variations.summary]
+why = "Mit g2 gedeckt hast du den sichereren König."
+my_ideas = ["d3 greift die Dame an [%cal Gd2d3]", "Sc3 greift den Sd5 an [%cal Gb1c3]", "Dxf7 nimmt einen Bauern [%cal Gf3f7]"]
+opponent_ideas = ["...exd4 nimmt einen Bauern [%cal Re5d4]"]
+continuation = "11...exd4 12.d3 De5 13.Sa3: Du stehst etwas besser."
+
+[[variations]]
+id = "fritz-ld7"
+file = "fritz-ld7.pgn"
+group = "neb"
+title = "5...Sd4 6.c3 b5 mit 9...Ld7"
+intro = "Der Tausch auf d7 zieht den König in die Mitte."
+[variations.summary]
+why = "Der offene König gibt dir ständig Schachgebote mit Tempo."
+my_ideas = ["Da4+ gibt Schach und trifft d4 [%cal Gd1a4]", "Df3 greift den Sd5 an [%cal Gd1f3]"]
+opponent_ideas = ["...Dg6 rettet die Dame [%cal Rg5g6]"]
+continuation = "12...Dg6 13.Da4+ Kc8 14.Ld2: Material gleich, der schwarze König steht offen."
+
+[[variations]]
+id = "fritz-sf5"
+file = "fritz-sf5.pgn"
+group = "neb"
+title = "5...Sd4 6.c3 Sf5: ruhiger Mehrbauer"
+intro = "Der Springer zieht dreimal, du öffnest die Mitte."
+[variations.summary]
+why = "Du hast einen Bauern mehr und mehr Raum."
+my_ideas = ["Sxe5 holt das Läuferpaar [%cal Gf3e5]", "Lg5 fesselt den Sf6 [%cal Gc1g5]"]
+opponent_ideas = ["...Ld6 rettet den Läufer [%cal Re5d6]", "...Te8 besetzt die e-Linie [%cal Rf8e8]"]
+continuation = "10...Te8 11.Sxe5 Txe5 12.Lb3: Läuferpaar und Mehrbauer."
+
+[[variations]]
+id = "ulv"
+file = "ulv.pgn"
+group = "neb"
+title = "5...b5 6.Lf1 mit 7...Lb7"
+intro = "Der Rückzug nach f1 sieht seltsam aus und ist der beste Zug."
+[variations.summary]
+why = "Der schwarze König kommt nicht zur kurzen Rochade."
+my_ideas = ["Te1 drückt auf der e-Linie [%cal Gf1e1]", "Dg7 greift den Th8 an [%cal Gh6g7]"]
+opponent_ideas = ["...Dd7 bereitet die lange Rochade vor [%cal Rd8d7]"]
+continuation = "11...Dd7 12.Te1 a6 13.La4: Du stehst etwas besser."
+
+[[variations]]
+id = "ulv-dxg5"
+file = "ulv-dxg5.pgn"
+group = "neb"
+title = "5...b5 6.Lf1 mit 7...Dxg5?: zwei Springer weg"
+intro = "Jeder zweite Gegner nimmt g5 und verliert beide Springer."
+[variations.summary]
+why = "Du hast eine Figur mehr, g2 ist gedeckt."
+my_ideas = ["d3 greift die Dame an [%cal Gd2d3]", "Df3 zielt auf f7 [%cal Gd1f3]"]
+opponent_ideas = ["...Lg4 greift die Dame an [%cal Rd7g4]"]
+continuation = "10...Dg6 11.d3 Lb4 12.0-0: Du hast eine Figur und einen Bauern mehr."
+
+[[variations]]
+id = "trax"
+file = "trax.pgn"
+group = "trax"
+title = "4...Lc5 5.Lxf7+ Ke7 mit 8...Lg4?"
+intro = "Schwarz fesselt nichts: Der Läufer auf g4 ist ungedeckt."
+[variations.summary]
+why = "Das Zwischenschach auf d5 lenkt den Verteidiger ab."
+my_ideas = ["exd5 holt noch eine Figur [%cal Ge4d5]", "Sxh7 greift den Tf8 an [%cal Gg5h7]"]
+opponent_ideas = ["...Sf4 rettet den Springer [%cal Rd5f4]"]
+continuation = "10...Sf4 11.Sxh7: Du hast zwei Bauern mehr und greifst den Turm an."
+
+[[variations]]
+id = "trax-h6"
+file = "trax-h6.pgn"
+group = "trax"
+title = "4...Lc5 5.Lxf7+ Ke7 mit 6...h6?"
+intro = "Schwarz vertreibt den Springer genau in die Gabel."
+[variations.summary]
+why = "Mit dem Mehrturm musst du nur noch die Angreifer vertreiben."
+my_ideas = ["cxd4 nimmt den Springer [%cal Gc3d4]", "d3 öffnet den Lc1 [%cal Gd2d3]"]
+opponent_ideas = ["...Lg4 greift die Dame an [%cal Rc8g4]"]
+continuation = "10...Kf8 11.cxd4 Lg4 12.f3: Du stehst klar auf Gewinn."
+
+[[variations]]
+id = "trax-ruhig"
+file = "trax-ruhig.pgn"
+group = "trax"
+title = "4...Lc5 5.Lxf7+ Ke7 6.Lc4 Tf8 mit 7...h6"
+intro = "Schwarz spielt ruhig, du behältst den Mehrbauern."
+[variations.summary]
+why = "Ein Bauer mehr, und Schwarz darf nicht mehr rochieren."
+my_ideas = ["Le2 löst die Fesselung [%cal Gc4e2]", "d4 besetzt die Mitte [%cal Gd2d4]"]
+opponent_ideas = ["...Lxf3 tauscht den Springer [%cal Rg4f3]", "...De8 will nach h5 [%cal Rd8e8]"]
+continuation = "10...Lxf3 11.Dxf3: Mehrbauer und Läuferpaar."
+
+[[variations]]
+id = "trax-kf8"
+file = "trax-kf8.pgn"
+group = "trax"
+title = "4...Lc5 5.Lxf7+ Kf8 mit 6...h6?: Turm und Dame"
+intro = "Zwei Gabeln hintereinander räumen die schwarze Stellung ab."
+[variations.summary]
+why = "Dein Springer schlägt erst den Turm und dann die Dame."
+my_ideas = ["0-0 deckt f2 [%cal Ge1g1]", "d3 greift den Se4 an [%cal Gd2d3]"]
+opponent_ideas = ["...Lxf2+ gibt noch ein Schach [%cal Rc5f2]"]
+continuation = "10...Sxe7 11.d3 Sf6 12.Le3: Dame und Turm gegen einen Springer."
+
+[[variations]]
+id = "trax-kf8d5"
+file = "trax-kf8d5.pgn"
+group = "trax"
+title = "4...Lc5 5.Lxf7+ Kf8 mit 6...d5"
+intro = "Schwarz sucht offene Linien, du entwickelst mit Tempo."
+[variations.summary]
+why = "Du hast einen Bauern mehr und den sicheren König."
+my_ideas = ["d3 öffnet den Lc1 [%cal Gd2d3]", "Te1 greift e5 an [%cal Gf1e1]"]
+opponent_ideas = ["...Dc6 rettet die Dame [%cal Rd5c6]"]
+continuation = "10...Dd7 11.Te1: gesunder Mehrbauer, e5 ist schwach."
+
+[[variations]]
+id = "sxe4"
+file = "sxe4.pgn"
+group = "and"
+title = "4...Sxe4 5.Lxf7+ Ke7 6.d4 h6"
+intro = "Schwarz schlägt zurück, du zerrst den König heraus."
+[variations.summary]
+why = "Der König auf f7 bleibt dein Ziel, d5 gibt dir Raum."
+my_ideas = ["f4 öffnet die f-Linie [%cal Gf2f4]", "Sbc3 entwickelt [%cal Gb1c3]"]
+opponent_ideas = ["...d6 stützt e5 [%cal Rd7d6]"]
+continuation = "9...Kg8 10.Sbc3 d6 11.f4: Raum und Angriff, du stehst besser."
+
+[[variations]]
+id = "sxe4-sxg5"
+file = "sxe4-sxg5.pgn"
+group = "and"
+title = "4...Sxe4 mit 6...Sxg5?: Dame verloren"
+intro = "Fast jeder zweite Gegner nimmt auf g5 und verliert die Dame."
+[variations.summary]
+why = "Du hast die Dame für zwei Leichtfiguren."
+my_ideas = ["Dh5+ gibt Schach mit Angriff [%cal Gd1h5]", "Sc3 entwickelt [%cal Gb1c3]"]
+opponent_ideas = ["...Lb4+ gibt Schach [%cal Rf8b4]"]
+continuation = "9...Ke8 10.Sc3 Le7 11.Dh5+: Du stehst auf Gewinn."
+
+[[variations]]
+id = "sxe4-d5"
+file = "sxe4-d5.pgn"
+group = "and"
+title = "4...Sxe4 mit 6...d5"
+intro = "Schwarz stützt den Springer, du greifst d5 und f5 an."
+[variations.summary]
+why = "Der König auf e7 kommt nicht mehr in Sicherheit."
+my_ideas = ["g4 greift den Lf5 an [%cal Gg2g4]", "0-0 bringt den König in Sicherheit [%cal Ge1g1]"]
+opponent_ideas = ["...h6 greift den Sg5 an [%cal Rh7h6]"]
+continuation = "10...h6 11.g4 Dd6 12.gxf5: Du gewinnst eine Figur."
+
+[[variations]]
+id = "h6"
+file = "h6.pgn"
+group = "and"
+title = "4...h6? 5.Sxf7 mit 6...d5"
+intro = "Schwarz vergisst f7 und verliert einen Turm."
+[variations.summary]
+why = "Mit dem Mehrturm entwickelst du ruhig und tauschst."
+my_ideas = ["0-0 bringt den König in Sicherheit [%cal Ge1g1]", "Sg6 greift die De7 an [%cal Gh8g6]"]
+opponent_ideas = ["...Lh5 rettet den Läufer [%cal Rg4h5]"]
+continuation = "9...Lh5 10.0-0: Du hast einen Turm und zwei Bauern mehr."
+
+[[variations]]
+id = "h6-sxe4"
+file = "h6-sxe4.pgn"
+group = "and"
+title = "4...h6? 5.Sxf7 mit 6...Sxe4?: die Zwickmühle"
+intro = "Springer und Dame geben abwechselnd Schach und sammeln ein."
+[variations.summary]
+why = "Das Abzugsschach gewinnt bei jeder Runde etwas."
+my_ideas = ["d3 deckt den Se4 [%cal Gd2d3]", "0-0 bringt den König in Sicherheit [%cal Ge1g1]"]
+opponent_ideas = ["...d5 gabelt Läufer und Springer [%cal Rd7d5]"]
+continuation = "12...d5 13.Lxd5: Du hast Turm und Springer mehr."
+
+[[variations]]
+id = "d6"
+file = "d6.pgn"
+group = "and"
+title = "4...d6? 5.Sxf7"
+intro = "Schwarz deckt e5 statt f7 und verliert einen Turm."
+[variations.summary]
+why = "Mit dem Mehrturm brauchst du nur saubere Entwicklung."
+my_ideas = ["Le3 entwickelt [%cal Gc1e3]", "0-0 bringt den König in Sicherheit [%cal Ge1g1]"]
+opponent_ideas = ["...0-0-0 bringt den König weg [%cal Re8c8]", "...d5 öffnet die Mitte [%cal Rd6d5]"]
+continuation = "8...0-0-0 9.Sc3 d5 10.exd5: Du hast einen Turm und zwei Bauern mehr."
+
+[[variations]]
+id = "de7"
+file = "de7.pgn"
+group = "and"
+title = "4...De7 5.Lxf7+"
+intro = "Die Dame deckt f7, das reicht aber nicht."
+[variations.summary]
+why = "Schwarz darf nicht rochieren und verliert nach h6 den Turm."
+my_ideas = ["Lf7+ gibt Schach [%cal Gb3f7]", "dxc7 nimmt noch einen Bauern [%cal Gd6c7]"]
+opponent_ideas = ["...Dxd6 nimmt den Bauern [%cal Re7d6]"]
+continuation = "10...Dxd6 11.Sc3: Du hast einen Turm mehr."
+
+[[variations]]
+id = "le7"
+file = "le7.pgn"
+group = "and"
+title = "4...Le7? 5.Sxf7: Dame gewonnen"
+intro = "Schwarz entwickelt nur, und die Gabel trifft Dame und Turm."
+[variations.summary]
+why = "Das Abzugsschach vom Lc4 macht die Rochade wertlos."
+my_ideas = ["dxc6 gibt Abzugsschach [%cal Gd5c6]", "Sxc6 rettet den Springer [%cal Gd8c6]"]
+opponent_ideas = ["...Txd8 nimmt den Springer [%cal Rf8d8]"]
+continuation = "7...Txd8 8.dxc6+: Du hast eine ganze Dame mehr."

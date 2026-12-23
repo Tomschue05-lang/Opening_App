@@ -1,0 +1,26 @@
+[Event "Fried Liver Attack: 4...Lc5 5.Lxf7+ Ke7 mit 8...Lg4?"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Nf6 { Schwarz greift e4 an, deckt f7 aber nicht. [%cal Rf6e4] }
+4. Ng5 { Du greifst f7 zum zweiten Mal an. [%cal Gg5f7,Gc4f7] [%hint Greif f7 mit einer zweiten Figur an.] }
+4... Bc5 { Der Traxler-Gegenangriff: Schwarz lässt f7 hängen und zielt auf f2. [%cal Rc5f2] }
+5. Bxf7+ { Die sichere Wahl: Bauer weg, Rochade weg. [%cal Gf7e8] [%hint Schlag mit der Figur, die Schach gibt.] }
+( 5. Nxf7 { Gewinnt einen Turm, erlaubt aber 5...Lxf2+ mit wildem Angriff. 5.Lxf7+ ist sicherer. [%cal Gf7d8,Gf7h8] } )
+5... Ke7 { Der König greift den Läufer an. [%cal Re7f7] }
+6. Bc4 { Der Läufer geht zurück und behält f7 im Blick. [%cal Gc4f7] [%hint Rette den Läufer auf seine Diagonale.] }
+6... Rf8 { Der Turm deckt f7. [%cal Rf8f7] }
+7. O-O { Damit ist f2 gedeckt und dein König sicher. [%cal Gf1f2] [%hint Bring den König in Sicherheit.] }
+( 7. Nxh7? { 7...Sxh7 nimmt einfach den Springer. Rochiere. [%cal Rf6h7] } )
+7... d6 { Schwarz gibt dem Lc8 Luft. [%cal Rc8g4] }
+8. Nc3 { Der Springer will nach d5. [%cal Gc3d5] [%hint Entwickle mit Blick auf d5.] }
+8... Bg4 { Ein Fehler: Der Läufer ist ungedeckt. [%cal Rg4d1] }
+9. Nd5+ { Schach! Danach nimmt deine Dame den Lg4. [%cal Gd5e7,Gd1g4] [%hint Gib Schach und lenke den Verteidiger von g4 ab.] }
+( 9. Qe1? { 9...Sd4 zielt auf c2 und f3. Spiel das Schach auf d5. [%cal Rc6d4] } )
+9... Nxd5 { Der Sf6 deckt g4 nicht mehr. [%cal Rf6d5] }
+10. Qxg4 { Du hast die Figur zurück, und der Sd5 hängt auch. [%cal Ge4d5] [%hint Nimm den ungedeckten Läufer.] }
+*

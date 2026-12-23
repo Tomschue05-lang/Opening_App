@@ -1,0 +1,25 @@
+[Event "Fried Liver Attack: 4...De7 5.Lxf7+"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Nf6 { Schwarz greift e4 an, deckt f7 aber nicht. [%cal Rf6e4] }
+4. Ng5 { Du greifst f7 zum zweiten Mal an. [%cal Gg5f7,Gc4f7] [%hint Greif f7 mit einer zweiten Figur an.] }
+4... Qe7 { Die Dame deckt f7 nur einmal, du greifst zweimal an. [%cal Re7f7] }
+5. Bxf7+ { Der Läufer schlägt mit Schach, der Sg5 deckt ihn. [%cal Gf7e8,Gg5f7] [%hint Schlag mit der Figur, die Schach gibt.] }
+( 5. Nxf7?! { 5...d5 greift deinen Läufer an und gibt Schwarz Gegenspiel. Schlag mit dem Läufer. [%cal Rd7d5] } )
+5... Kd8 { Der König verliert die Rochade. [%cal Re8d8] }
+6. Bb3 { Du bringst den Läufer in Sicherheit, f7 bleibt schwach. [%cal Gb3f7] [%hint Zieh den Läufer auf seiner Diagonale zurück.] }
+6... h6 { Schwarz erlaubt die Gabel. [%cal Rh6g5] }
+7. Nf7+ { Die Gabel trifft König und Turm. [%cal Gf7d8,Gf7h8] [%hint Spring in die Gabel.] }
+( 7. Nf3?! { 7...Sxe4 gibt Schwarz den Bauern zurück. Die Gabel gewinnt den Turm. [%cal Rf6e4] } )
+7... Ke8 { Der König weicht aus. [%cal Rd8e8] }
+8. Nxh8 { Du gewinnst den Turm. [%cal Gh8g6] [%hint Nimm den Turm.] }
+8... d5 { Schwarz sperrt deinen Läufer. [%cal Rd5e4] }
+9. exd5 { Du nimmst und greifst den Sc6 an. [%cal Gd5c6] [%hint Nimm mit dem Bauern.] }
+9... Nd4 { Der Springer greift den Lb3 an. [%cal Rd4b3] }
+10. d6 { Der Bauer greift die Dame an und öffnet deinem Läufer den Weg. [%cal Gd6e7,Gb3f7] [%hint Stoß den Bauern mit Tempo vor.] }
+*

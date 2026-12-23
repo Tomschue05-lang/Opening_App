@@ -1,0 +1,28 @@
+[Event "Fried Liver Attack: 7...Ke8 8.Lxd5 Df6"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Nf6 { Schwarz greift e4 an, deckt f7 aber nicht. [%cal Rf6e4] }
+4. Ng5 { Du greifst f7 zum zweiten Mal an. [%cal Gg5f7,Gc4f7] [%hint Greif f7 mit einer zweiten Figur an.] }
+4... d5 { Der einzige gute Zug: Der Bauer verstellt deinem Läufer den Weg. [%cal Rd5c4] }
+5. exd5 { Du nimmst und greifst den Sc6 an. [%cal Gd5c6] [%hint Nimm mit dem Bauern.] }
+5... Nxd5 { Ein Fehler: Jetzt steht der Springer allein vor dem König. [%cal Rd5f4] }
+6. Nxf7 { Das Fried-Liver-Opfer: Der König muss heraus. [%cal Gf7d8,Gf7h8] [%hint Opfere den Springer auf dem schwächsten Punkt.] }
+( 6. Qf3? { 6...Dxg5 nimmt deinen ungedeckten Springer. Opfere ihn lieber mit 6.Sxf7. [%cal Rd8g5] } )
+6... Kxf7 { Schwarz muss nehmen, sonst fällt Dame oder Turm. [%cal Rf7e6] }
+7. Qf3+ { Schach, und der Sd5 ist doppelt angegriffen. [%cal Gf3f7,Gf3d5] [%hint Gib Schach mit der Dame und greif dabei d5 an.] }
+7... Ke8 { Schwarz läuft zurück und gibt den Sd5 her. [%cal Rf7e8] }
+8. Bxd5 { Die Figur ist zurück, und es droht Matt auf f7. [%cal Gf3f7,Gd5f7] [%hint Nimm den Springer mit dem Läufer.] }
+8... Qf6 { Schwarz deckt f7 und bietet den Damentausch an. [%cal Rf6f7,Rf6f3] }
+9. Bxc6+ { Du zerstörst mit Schach die Bauern am Damenflügel. [%cal Gc6e8] [%hint Tausche mit Schach auf c6.] }
+( 9. Qxf6?! { 9...gxf6 nimmt dir den Angriff, du hast nur noch einen Mehrbauern. Gib erst Schach auf c6. [%cal Rg7f6] } )
+9... bxc6 { Schwarz nimmt zurück. [%cal Rb7c6] }
+10. Qh5+ { Schach: Der König verliert die Rochade endgültig aus dem Blick, g6 schwächt ihn weiter. [%cal Gh5e8] [%hint Gib Schach auf der Diagonale.] }
+( 10. Qxc6+? { 10...Dxc6 schlägt deine Dame, die Df6 deckt c6. [%cal Rf6c6] } )
+10... g6 { Der Bauer blockt und lockert die Stellung. [%cal Rg6h5] }
+11. Qe2 { Die Dame steht sicher und drückt auf e5. [%cal Ge2e5] [%hint Zieh die Dame auf die e-Linie zurück.] }
+*

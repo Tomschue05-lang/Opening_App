@@ -1,0 +1,17 @@
+[Event "Fried Liver Attack: 4...Le7? 5.Sxf7: Dame gewonnen"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Nf6 { Schwarz greift e4 an, deckt f7 aber nicht. [%cal Rf6e4] }
+4. Ng5 { Du greifst f7 zum zweiten Mal an. [%cal Gg5f7,Gc4f7] [%hint Greif f7 mit einer zweiten Figur an.] }
+4... Be7 { Schwarz entwickelt, aber f7 bleibt ungedeckt. [%cal Re8f7] }
+5. Nxf7 { Die Gabel trifft Dame und Turm. [%cal Gf7d8,Gf7h8] [%hint Schlag auf f7.] }
+5... O-O { Die Rochade rettet den Turm, nicht die Dame. [%cal Rf8f7] }
+6. Nxd8+ { Du nimmst die Dame, der Lc4 gibt Abzugsschach. [%cal Gc4g8] [%hint Nimm die Dame mit Abzugsschach.] }
+6... d5 { Schwarz unterbricht das Schach. [%cal Rd5c4] }
+7. exd5 { Du nimmst, der Sd8 darf fallen. [%cal Gd5c6] [%hint Nimm mit dem Bauern.] }
+*

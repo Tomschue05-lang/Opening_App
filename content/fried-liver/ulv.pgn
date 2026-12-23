@@ -1,0 +1,29 @@
+[Event "Fried Liver Attack: 5...b5 6.Lf1 mit 7...Lb7"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Nf6 { Schwarz greift e4 an, deckt f7 aber nicht. [%cal Rf6e4] }
+4. Ng5 { Du greifst f7 zum zweiten Mal an. [%cal Gg5f7,Gc4f7] [%hint Greif f7 mit einer zweiten Figur an.] }
+4... d5 { Der einzige gute Zug: Der Bauer verstellt deinem Läufer den Weg. [%cal Rd5c4] }
+5. exd5 { Du nimmst und greifst den Sc6 an. [%cal Gd5c6] [%hint Nimm mit dem Bauern.] }
+5... b5 { Die Ulvestad-Variante: Der Bauer lenkt deinen Läufer ab. [%cal Rb5c4] }
+6. Bf1 { Der beste Zug: b5 hängt, und g2 bleibt gedeckt. [%cal Gf1b5,Gf1g2] [%hint Zieh den Läufer ganz zurück.] }
+( 6. Bb3?! { 6...Sd4 kommt mit Tempo auf deinen Läufer. Spiel 6.Lf1. [%cal Rc6d4] } )
+6... Nxd5 { Der Springer nimmt und gibt der Dame den Weg nach g5 frei. [%cal Rd8g5] }
+7. Bxb5 { Du holst den Bauern und fesselst den Sc6. [%cal Gb5c6] [%hint Nimm den Bauern mit Fesselung.] }
+( 7. Nxf7? { 7...Kxf7: Dein Läufer steht nicht auf c4, der Angriff verpufft. Nimm auf b5. [%cal Re8f7] } )
+7... Bb7 { Schwarz deckt den Sc6. [%cal Rb7c6] }
+8. d4 { Dein Lc1 deckt den Sg5, und e5 ist angegriffen. [%cal Gd4e5,Gc1g5] [%hint Öffne den Läufer und die Mitte.] }
+8... exd4 { Schwarz öffnet die e-Linie vor dem eigenen König. [%cal Re5d4] }
+9. O-O { Du rochierst, der Turm kommt auf die offene e-Linie. [%cal Gf1e1] [%hint Bring den Turm in Richtung der offenen Linie.] }
+( 9. Qxd4? { 9...De7+ gibt Schach und greift den Sg5 an. Rochiere zuerst. [%cal Rd8e7] } )
+9... Be7 { Schwarz schließt die e-Linie und greift den Sg5 an. [%cal Re7g5] }
+10. Qh5 { Du drohst Matt auf f7. [%cal Gh5f7,Gg5f7] [%hint Greif f7 ein zweites Mal an.] }
+( 10. Nxf7? { 10...Kxf7 kostet eine Figur ohne Angriff. Bring erst die Dame. [%cal Re8f7] } )
+10... g6 { Richtig: Auf 10...0-0 folgt 11.Dxh7 matt. [%cal Rg6h5] }
+11. Qh6 { Die Dame verhindert die kurze Rochade und schaut nach g7. [%cal Gh6g7] [%hint Dring auf den schwarzen Feldern ein.] }
+*

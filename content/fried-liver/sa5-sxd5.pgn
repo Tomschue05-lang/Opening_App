@@ -1,0 +1,27 @@
+[Event "Fried Liver Attack: 5...Sa5 6.Lb5+ Ld7 7.De2 Sxd5?"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Nf6 { Schwarz greift e4 an, deckt f7 aber nicht. [%cal Rf6e4] }
+4. Ng5 { Du greifst f7 zum zweiten Mal an. [%cal Gg5f7,Gc4f7] [%hint Greif f7 mit einer zweiten Figur an.] }
+4... d5 { Der einzige gute Zug: Der Bauer verstellt deinem Läufer den Weg. [%cal Rd5c4] }
+5. exd5 { Du nimmst und greifst den Sc6 an. [%cal Gd5c6] [%hint Nimm mit dem Bauern.] }
+5... Na5 { Die beste Antwort: Schwarz greift deinen Läufer an. [%cal Ra5c4] }
+6. Bb5+ { Du rettest den Läufer mit Schach. [%cal Gb5e8] [%hint Bring den Läufer mit Tempo weg.] }
+( 6. d3?! { 6...h6 7.Sf3 e4 gibt Schwarz die Initiative. Spiel 6.Lb5+. [%cal Rh7h6] } )
+6... Bd7 { Schwarz blockt mit dem Läufer. [%cal Rd7b5] }
+7. Qe2 { Die Dame deckt den Lb5 und greift e5 an. [%cal Ge2e5,Ge2b5] [%hint Decke den Läufer und greif e5 an.] }
+7... Nxd5 { Der Bauer kostet Schwarz die Bauern e5 und f7. [%cal Rd5f4] }
+8. Qxe5+ { Schach mit Angriff auf den Sd5. [%cal Ge5e8,Ge5d5] [%hint Schlag in der Mitte mit Schach.] }
+( 8. Bxd7+?! { 8...Dxd7 entwickelt Schwarz und lässt e5 leben. Nimm e5 zuerst. [%cal Rd8d7] } )
+8... Qe7 { Schwarz bietet den Damentausch an. [%cal Re7e5] }
+9. Qxe7+ { Mit einem Mehrbauern tauschst du gern. [%cal Ge7e8] [%hint Tausche die Damen.] }
+9... Bxe7 { Der Läufer greift den Sg5 an. [%cal Re7g5] }
+10. Bxd7+ { Zwischenschach, der König muss nehmen. [%cal Gd7e8] [%hint Tausche erst mit Schach.] }
+10... Kxd7 { Der König deckt f7 jetzt nicht mehr. [%cal Re8d7] }
+11. Nxf7 { Der zweite Bauer fällt, und du greifst den Turm an. [%cal Gf7h8] [%hint Schlag auf f7.] }
+*

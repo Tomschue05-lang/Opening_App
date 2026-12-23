@@ -1,0 +1,29 @@
+[Event "Fried Liver Attack: 4...Sxe4 mit 6...d5"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Nf6 { Schwarz greift e4 an, deckt f7 aber nicht. [%cal Rf6e4] }
+4. Ng5 { Du greifst f7 zum zweiten Mal an. [%cal Gg5f7,Gc4f7] [%hint Greif f7 mit einer zweiten Figur an.] }
+4... Nxe4 { Schwarz schlägt e4 und greift den Sg5 an. [%cal Re4g5,Re4f2] }
+5. Bxf7+ { Schach zuerst: Der König verliert die Rochade. [%cal Gf7e8] [%hint Schlag mit Schach.] }
+( 5. Nxf7?! { 5...Dh4 droht Matt auf f2. Schlag mit dem Läufer. [%cal Rd8h4] } )
+( 5. Nxe4? { 5...d5 gabelt Läufer und Springer. Schlag zuerst auf f7. [%cal Rd7d5] } )
+5... Ke7 { Der einzige Zug. [%cal Re7f7] }
+6. d4 { Der Lc1 deckt den Sg5, und die Mitte geht auf. [%cal Gc1g5,Gd4e5] [%hint Öffne den Läufer und die Mitte.] }
+( 6. Nxe4?! { 6...Kxf7 nimmt den Läufer, der Angriff ist weg. Öffne zuerst die Mitte. [%cal Re7f7] } )
+6... d5 { Schwarz stützt den Se4. [%cal Rd5e4] }
+7. Nc3 { Du greifst e4 und d5 zugleich an. [%cal Gc3e4,Gc3d5] [%hint Entwickle mit doppeltem Angriff.] }
+( 7. Bxd5? { 7...Dxd5 nimmt den Läufer, die Dame deckt d5. Spiel 7.Sc3. [%cal Rd8d5] } )
+( 7. Nxe4?! { 7...Kxf7 nimmt den Läufer. Spiel 7.Sc3. [%cal Re7f7] } )
+7... Nxc3 { Der Springer tauscht sich und greift die Dame an. [%cal Rc3d1] }
+8. bxc3 { Du nimmst zurück und stützt d4. [%cal Gc3d4] [%hint Nimm mit dem Bauern.] }
+( 8. Qf3? { 8...Sxd4 greift deine Dame an. Nimm zuerst den Springer. [%cal Rc6d4] } )
+8... Bf5 { Der Läufer entwickelt sich, d5 wird schwach. [%cal Rf5c2] }
+9. Qf3 { Die Dame greift f5 und d5 zugleich an. [%cal Gf3f5,Gf3d5] [%hint Schaffe einen Doppelangriff mit der Dame.] }
+9... g6 { Schwarz deckt den Lf5, aber nicht d5. [%cal Rg6f5] }
+10. Bxd5 { Du nimmst den Bauern, jetzt gedeckt von der Dame. [%cal Gd5c6] [%hint Schlag in der Mitte.] }
+*

@@ -1,0 +1,29 @@
+[Event "Fried Liver Attack: 7...Ke6 8.Sc3 Sd4 9.Lxd5+ Kd6"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Nf6 { Schwarz greift e4 an, deckt f7 aber nicht. [%cal Rf6e4] }
+4. Ng5 { Du greifst f7 zum zweiten Mal an. [%cal Gg5f7,Gc4f7] [%hint Greif f7 mit einer zweiten Figur an.] }
+4... d5 { Der einzige gute Zug: Der Bauer verstellt deinem Läufer den Weg. [%cal Rd5c4] }
+5. exd5 { Du nimmst und greifst den Sc6 an. [%cal Gd5c6] [%hint Nimm mit dem Bauern.] }
+5... Nxd5 { Ein Fehler: Jetzt steht der Springer allein vor dem König. [%cal Rd5f4] }
+6. Nxf7 { Das Fried-Liver-Opfer: Der König muss heraus. [%cal Gf7d8,Gf7h8] [%hint Opfere den Springer auf dem schwächsten Punkt.] }
+( 6. Qf3? { 6...Dxg5 nimmt deinen ungedeckten Springer. Opfere ihn lieber mit 6.Sxf7. [%cal Rd8g5] } )
+6... Kxf7 { Schwarz muss nehmen, sonst fällt Dame oder Turm. [%cal Rf7e6] }
+7. Qf3+ { Schach, und der Sd5 ist doppelt angegriffen. [%cal Gf3f7,Gf3d5] [%hint Gib Schach mit der Dame und greif dabei d5 an.] }
+7... Ke6 { Nur so bleibt der Sd5 gedeckt. [%cal Re6d5] }
+8. Nc3 { Der dritte Angreifer auf den gefesselten Sd5. [%cal Gc3d5,Gc4d5] [%hint Greif den gefesselten Springer noch einmal an.] }
+8... Nd4 { Schwarz greift deine Dame an, gibt aber d5 auf. [%cal Rd4f3,Rd4c2] }
+9. Bxd5+ { Du nimmst mit Schach, die Dame rettest du danach. [%cal Gd5e6] [%hint Schlag mit Schach, bevor du die Dame ziehst.] }
+9... Kd6 { Der einzige Zug: Auf 9...Ke7 setzt du in zwei Zügen matt. [%cal Re6d6] }
+10. Qd1 { Die Dame deckt c2 und ist aus der Schusslinie. [%cal Gd1c2] [%hint Rette die Dame und decke dabei c2.] }
+( 10. Qe4? { 10...Lf5 greift die Dame wieder an. Geh ganz zurück nach d1. [%cal Rc8f5] } )
+( 10. Nb5+? { 10...Sxb5 nimmt einfach den Springer. Rette die Dame mit 10.Dd1. [%cal Rd4b5] } )
+( 10. Ne4+? { 10...Kxd5, und deine Dame hängt noch immer. Spiel 10.Dd1. [%cal Rd6d5] } )
+10... c6 { Schwarz greift deinen Läufer an. [%cal Rc6d5] }
+11. Be4 { Der Läufer bleibt stark in der Mitte und zielt auf h7. [%cal Ge4h7] [%hint Zieh den Läufer auf ein starkes Mittelfeld.] }
+*

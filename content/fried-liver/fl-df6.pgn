@@ -1,0 +1,27 @@
+[Event "Fried Liver Attack: 7...Df6: zwei Bauern gewonnen"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Nf6 { Schwarz greift e4 an, deckt f7 aber nicht. [%cal Rf6e4] }
+4. Ng5 { Du greifst f7 zum zweiten Mal an. [%cal Gg5f7,Gc4f7] [%hint Greif f7 mit einer zweiten Figur an.] }
+4... d5 { Der einzige gute Zug: Der Bauer verstellt deinem Läufer den Weg. [%cal Rd5c4] }
+5. exd5 { Du nimmst und greifst den Sc6 an. [%cal Gd5c6] [%hint Nimm mit dem Bauern.] }
+5... Nxd5 { Ein Fehler: Jetzt steht der Springer allein vor dem König. [%cal Rd5f4] }
+6. Nxf7 { Das Fried-Liver-Opfer: Der König muss heraus. [%cal Gf7d8,Gf7h8] [%hint Opfere den Springer auf dem schwächsten Punkt.] }
+( 6. Qf3? { 6...Dxg5 nimmt deinen ungedeckten Springer. Opfere ihn lieber mit 6.Sxf7. [%cal Rd8g5] } )
+6... Kxf7 { Schwarz muss nehmen, sonst fällt Dame oder Turm. [%cal Rf7e6] }
+7. Qf3+ { Schach, und der Sd5 ist doppelt angegriffen. [%cal Gf3f7,Gf3d5] [%hint Gib Schach mit der Dame und greif dabei d5 an.] }
+7... Qf6 { Schwarz blockt mit der Dame. [%cal Rf6f3] }
+8. Bxd5+ { Du holst die Figur mit Schach zurück. [%cal Gd5f7] [%hint Schlag auf d5 mit Schach.] }
+8... Be6 { Der Läufer stellt sich dazwischen. [%cal Re6d5] }
+9. Bxc6 { Du nimmst noch einen Springer, deine Df3 ist gedeckt. [%cal Gc6b7] [%hint Schlag den nächsten Springer.] }
+( 9. Qxf6+?! { 9...gxf6 gibt fast den ganzen Vorteil zurück. Nimm zuerst auf c6. [%cal Rg7f6] } )
+9... bxc6 { Schwarz nimmt zurück. [%cal Rb7c6] }
+10. Qxc6 { Der zweite Bauer fällt, und du greifst a8 an. [%cal Gc6a8,Gc6e6] [%hint Hol dir den Bauern mit der Dame.] }
+10... Bd6 { Die Grundreihe ist frei, der Th8 deckt a8. [%cal Rh8a8] }
+11. Nc3 { Der Springer kommt ins Spiel und will nach e4. [%cal Gc3e4] [%hint Entwickle den Damenspringer.] }
+*

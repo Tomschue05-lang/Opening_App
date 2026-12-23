@@ -1,0 +1,21 @@
+[Event "Fried Liver Attack: 4...h6? 5.Sxf7 mit 6...d5"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Nf6 { Schwarz greift e4 an, deckt f7 aber nicht. [%cal Rf6e4] }
+4. Ng5 { Du greifst f7 zum zweiten Mal an. [%cal Gg5f7,Gc4f7] [%hint Greif f7 mit einer zweiten Figur an.] }
+4... h6 { Schwarz greift den Springer an und vergisst f7. [%cal Rh6g5] }
+5. Nxf7 { Die Gabel trifft Dame und Turm. [%cal Gf7d8,Gf7h8] [%hint Schlag auf f7.] }
+5... Qe7 { Die Dame rettet sich, der Turm nicht. [%cal Re7f7] }
+6. Nxh8 { Du gewinnst den Turm. [%cal Gh8g6] [%hint Nimm den Turm.] }
+6... d5 { Schwarz greift deinen Läufer an. [%cal Rd5c4] }
+7. exd5 { Du nimmst und greifst den Sc6 an. [%cal Gd5c6] [%hint Nimm mit dem Bauern.] }
+7... Nd4 { Der Springer sucht Gegenspiel gegen c2. [%cal Rd4c2] }
+8. d3 { Du öffnest den Lc1 und bremst ...e4. [%cal Gc1h6,Gd3e4] [%hint Entwickle ruhig, du hast genug Material.] }
+8... Bg4 { Der Läufer greift deine Dame an. [%cal Rg4d1] }
+9. f3 { Du sperrst die Diagonale mit Tempo. [%cal Gf3g4] [%hint Blocke mit einem Bauern.] }
+*

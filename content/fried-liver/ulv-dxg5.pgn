@@ -1,0 +1,26 @@
+[Event "Fried Liver Attack: 5...b5 6.Lf1 mit 7...Dxg5?: zwei Springer weg"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Nf6 { Schwarz greift e4 an, deckt f7 aber nicht. [%cal Rf6e4] }
+4. Ng5 { Du greifst f7 zum zweiten Mal an. [%cal Gg5f7,Gc4f7] [%hint Greif f7 mit einer zweiten Figur an.] }
+4... d5 { Der einzige gute Zug: Der Bauer verstellt deinem Läufer den Weg. [%cal Rd5c4] }
+5. exd5 { Du nimmst und greifst den Sc6 an. [%cal Gd5c6] [%hint Nimm mit dem Bauern.] }
+5... b5 { Die Ulvestad-Variante: Der Bauer lenkt deinen Läufer ab. [%cal Rb5c4] }
+6. Bf1 { Der beste Zug: b5 hängt, und g2 bleibt gedeckt. [%cal Gf1b5,Gf1g2] [%hint Zieh den Läufer ganz zurück.] }
+( 6. Bb3?! { 6...Sd4 kommt mit Tempo auf deinen Läufer. Spiel 6.Lf1. [%cal Rc6d4] } )
+6... Nxd5 { Der Springer nimmt und gibt der Dame den Weg nach g5 frei. [%cal Rd8g5] }
+7. Bxb5 { Du holst den Bauern und fesselst den Sc6. [%cal Gb5c6] [%hint Nimm den Bauern mit Fesselung.] }
+( 7. Nxf7? { 7...Kxf7: Dein Läufer steht nicht auf c4, der Angriff verpufft. Nimm auf b5. [%cal Re8f7] } )
+7... Qxg5 { Ein Fehler: Der Sc6 ist gefesselt und fällt mit Schach. [%cal Rg5g2] }
+8. Bxc6+ { Du greifst König und Turm zugleich an. [%cal Gc6e8,Gc6a8] [%hint Schlag mit Schach.] }
+8... Bd7 { Schwarz blockt und greift den Läufer an. [%cal Rd7c6] }
+9. Bxd5 { Du nimmst den zweiten Springer und deckst g2. [%cal Gd5a8,Gd5g2] [%hint Nimm den Springer, der Läufer deckt dann g2.] }
+( 9. Bxa8 { Auch gut, aber Schwarz bekommt Gegenspiel auf g2. 9.Lxd5 ist sicherer. [%cal Gc6a8] } )
+9... O-O-O { Schwarz rettet den Turm. [%cal Rd7g4] }
+10. Nc3 { Du hast eine Figur mehr und entwickelst ruhig. [%cal Gc3e4] [%hint Entwickle den Damenspringer.] }
+*
