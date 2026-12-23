@@ -41,3 +41,10 @@ text: Nach c4 greift der Springer b4 den Läufer d3 an.
 ## Risiken
 - Fallen wie 5.Sc3 Sxc3 6.dxc3 Le7 bei falscher Fortsetzung.
 - Nach 3.Sxe5 nicht sofort ...Sxe4? spielen, sonst Dh5.
+
+## Fallen und Strafen
+- **3...Sxe4?? nach 3.Sxe5**: erst ...d6, sonst De2 gewinnt Material.
+- **Sxf7-Opfer**: Cochrane ist gefährlich, aber bei ruhiger Verteidigung nicht ausreichend.
+
+## Praxis statt Engine
+Sehr solide: 3...d6 4.Sf3 Sxe4 5.d4 d5.

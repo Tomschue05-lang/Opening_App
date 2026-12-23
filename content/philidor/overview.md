@@ -23,3 +23,10 @@ text: Hanham-Aufbau: Alles deckt e5.
 ## Stärken und Risiken
 - Stärke: kaum Schwächen, klare Pläne.
 - Risiko: weniger Raum, passives Spiel bei Fehlern.
+
+## Fallen und Strafen
+- **Lc4 gegen f7**: ...Le7 und ...0-0 vor allem anderen.
+- **Zu frühes ...exd4**: gibt Weiß Raum.
+
+## Praxis statt Engine
+Solide und eng: ...d6, ...Sf6, ...Sbd7, ...Le7, ...0-0, ...c6.

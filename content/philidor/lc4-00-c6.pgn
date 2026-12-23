@@ -1,12 +1,4 @@
 [Event "Philidor Defense: 3.Lc4 Le7 4.0-0: ...c6 und ...Te8"]
 [Result "*"]
 
-1. e4 e5 { Besetzt e5 mit einem Bauern. [%cal Ge7e5] [%hint Besetze das Zentrum mit einem Bauern.] }
-2. Nf3 d6 { Stützt e5 und gibt dem Läufer c8 Raum. [%cal Gd7d6] [%hint Stütze e5 und öffne den Läufer.] }
-3. Bc4 Be7 { Der Läufer deckt e5 und f6. [%cal Gf8e7] [%hint Entwickle den Läufer, er deckt e5 und f6.] }
-4. O-O { Weiß rochiert und wartet mit d4. [%csl Yg1] }
-4... Nf6 { Der Springer greift e4 an und bereitet die Rochade vor. [%cal Gf6e4] [%hint Entwickle mit Blick auf den Zentrumsbauern.] }
-5. d3 O-O { Der König ist sicher, jetzt folgt ...c6. [%cal Gf8e8] [%hint Vollende zuerst die Rochade.] }
-6. h3 c6 { Du nimmst b5 und bereitest ...d5 vor. [%cal Gc6d5] [%hint Schaffe eine Stütze für den Damenbauern.] }
-7. a4 Re8 { Nach ...Lf8 stützt der Turm den Bauern e5. [%cal Ge7f8] [%hint Verstärke den Mittelbauern mit dem Turm.] }
-*
+1. e4 { Weiß besetzt die Mitte. } 1... e5 { Besetzt e5 mit einem Bauern. [%cal Ge7e5] [%hint Besetze das Zentrum mit einem Bauern.] } 2. Nf3 { Schwarz spiegelt, Weiß entwickelt. Droht: Sxe5. } 2... d6 { Stützt e5 und gibt dem Läufer c8 Raum. [%cal Gd7d6] [%hint Stütze e5 und öffne den Läufer.] } 3. Bc4 { Weiß entwickelt. } 3... Be7 { Der Läufer deckt e5 und f6. [%cal Gf8e7] [%hint Entwickle den Läufer, er deckt e5 und f6.] } 4. O-O { Weiß rochiert und wartet mit d4. [%csl Yg1] } 4... Nf6 { Der Springer greift e4 an und bereitet die Rochade vor. [%cal Gf6e4] [%hint Entwickle mit Blick auf den Zentrumsbauern.] } 5. d3 { Schwarz entwickelt, Weiß rochiert. } 5... O-O { Der König ist sicher, jetzt folgt ...c6. [%cal Gf8e8] [%hint Vollende zuerst die Rochade.] } 6. h3 { Schwarz rochiert. } 6... c6 { Du nimmst b5 und bereitest ...d5 vor. [%cal Gc6d5] [%hint Schaffe eine Stütze für den Damenbauern.] } 7. a4 { Schwarz plant ...b5. } 7... Re8 { Nach ...Lf8 stützt der Turm den Bauern e5. [%cal Ge7f8] [%hint Verstärke den Mittelbauern mit dem Turm.] } *

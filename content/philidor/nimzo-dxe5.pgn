@@ -1,13 +1,4 @@
 [Event "Philidor Defense: 4.dxe5 Sxe4: Nimzowitsch-Variante"]
 [Result "*"]
 
-1. e4 e5 { Besetzt e5 mit einem Bauern. [%cal Ge7e5] [%hint Besetze das Zentrum mit einem Bauern.] }
-2. Nf3 d6 { Stützt e5 und gibt dem Läufer c8 Raum. [%cal Gd7d6] [%hint Stütze e5 und öffne den Läufer.] }
-3. d4 Nf6 { Greift e4 an. [%cal Gg8f6] [%hint Greif e4 an.] }
-4. dxe5 { Weiß will die Damen tauschen und auf e5 gewinnen. [%cal Re5f6] }
-4... Nxe4 { Statt zurückzuschlagen, nimmst du den Bauern e4. [%cal Ge4f2,Ge4d6] [%hint Weiche dem Tausch aus und kontere im Zentrum.] }
-( 4... dxe5? { Nach dem Damentausch verlierst du die Rochade und den Bauern. } )
-5. exd6 Bxd6 { Der Läufer nimmt d6 und zielt auf h2. [%cal Gd6h2] [%hint Schlag mit der Leichtfigur, die aktiv wird.] }
-6. Bd3 Nc5 { Der Springer weicht aus und greift den Ld3 an. [%cal Gc5d3] [%hint Rette den Springer mit einem Gegenangriff.] }
-7. O-O O-O { Die Rochade bringt den König in Sicherheit. [%cal Gf8e8] [%hint Sorg erst für deinen König.] }
-*
+1. e4 { Weiß besetzt die Mitte. } 1... e5 { Besetzt e5 mit einem Bauern. [%cal Ge7e5] [%hint Besetze das Zentrum mit einem Bauern.] } 2. Nf3 { Schwarz spiegelt, Weiß entwickelt. Droht: Sxe5. } 2... d6 { Stützt e5 und gibt dem Läufer c8 Raum. [%cal Gd7d6] [%hint Stütze e5 und öffne den Läufer.] } 3. d4 { Philidor: Schwarz deckt e5 mit ...d6. Droht: dxe5. } 3... Nf6 { Greift e4 an. [%cal Gg8f6] [%hint Greif e4 an.] } 4. dxe5 { Weiß will die Damen tauschen und auf e5 gewinnen. [%cal Re5f6] } 4... Nxe4 { Statt zurückzuschlagen, nimmst du den Bauern e4. [%cal Ge4f2,Ge4d6] [%hint Weiche dem Tausch aus und kontere im Zentrum.] } ( 4... dxe5 $2 { Nach dem Damentausch verlierst du die Rochade und den Bauern. } ) 5. exd6 { Schwarz tauscht. Droht: De2. } 5... Bxd6 { Der Läufer nimmt d6 und zielt auf h2. [%cal Gd6h2] [%hint Schlag mit der Leichtfigur, die aktiv wird.] } 6. Bd3 { Weiß zielt auf h7. Droht: Lxe4. } 6... Nc5 { Der Springer weicht aus und greift den Ld3 an. [%cal Gc5d3] [%hint Rette den Springer mit einem Gegenangriff.] } 7. O-O { Schwarz bringt den Springer. } 7... O-O { Die Rochade bringt den König in Sicherheit. [%cal Gf8e8] [%hint Sorg erst für deinen König.] } *

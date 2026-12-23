@@ -35,10 +35,10 @@ Ablauf je Opening: 1. jeder Halbzug mit Idee und Drohung, 2. häufige Amateurfeh
 | 27 | London System (`london`) | Weiß | 10 | 1 | fertig (Engine-Drohungen) |
 | 28 | Modern Defense (`modern-defense`) | Schwarz | 12 | 1 | fertig (Engine-Drohungen) |
 | 29 | Nimzo-Indian Defense (`nimzo-indian`) | Schwarz | 12 | 1 | fertig (Engine-Drohungen) |
-| 30 | Nimzowitsch Defense (`nimzowitsch-defense`) | Schwarz | 10 | 0 | offen |
-| 31 | Owen's Defense (`owen`) | Schwarz | 12 | 0 | offen |
-| 32 | Petrov's Defense (`petrov`) | Schwarz | 10 | 0 | offen |
-| 33 | Philidor Defense (`philidor`) | Schwarz | 10 | 0 | offen |
+| 30 | Nimzowitsch Defense (`nimzowitsch-defense`) | Schwarz | 10 | 1 | fertig (Engine-Drohungen) |
+| 31 | Owen's Defense (`owen`) | Schwarz | 12 | 1 | fertig (Engine-Drohungen) |
+| 32 | Petrov's Defense (`petrov`) | Schwarz | 10 | 1 | fertig (Engine-Drohungen) |
+| 33 | Philidor Defense (`philidor`) | Schwarz | 10 | 1 | fertig (Engine-Drohungen) |
 | 34 | Pirc Defense (`pirc`) | Schwarz | 40 | 0 | offen |
 | 35 | Ponziani Opening (`ponziani`) | Weiß | 10 | 0 | offen |
 | 36 | Queen's Gambit Declined (`queens-gambit-declined`) | Schwarz | 8 | 0 | offen |

@@ -1,24 +1,4 @@
 [Event "Nimzowitsch: Kennedy 3.dxe5"]
 [Result "*"]
 
-1. e4
-1... Nc6 { Du greifst d4 an. [%hint Entwickle den Springer und greif das Zentrum an.] }
-2. d4
-2... e5 { Kennedy: Du greifst d4 sofort an. [%cal Ge5d4] [%hint Greif d4 mit einem Bauern an.] }
-3. dxe5
-3... Nxe5 { Der Springer schlägt zurück. [%cal Gc6e5] [%hint Schlag den Bauern zurück.] }
-4. Nf3
-4... Nxf3+ { Du tauschst den aktiven Springer. [%hint Tausche den aktiven Springer.] }
-5. Qxf3
-5... Qf6 { Du bietest den Damentausch an. [%cal Gd8f6] [%hint Biete den Damentausch an.] }
-6. Qxf6
-6... Nxf6 { Die Figuren sind entwickelt, die Stellung ruhig. [%hint Schlag zurück, die Stellung wird ruhig.] }
-7. Nc3
-7... Bb4 { Fesselt den Sc3. [%cal Gb4c3] [%hint Fessle den Springer.] }
-8. Bd3
-8... d6 { Stützt den Läufer und öffnet c8. [%cal Gd6d5] [%hint Stütze den Läufer und öffne den Damenläufer.] }
-9. O-O
-9... Bxc3 { Du zerstörst die Bauernstruktur. [%hint Zerstör die Bauernstruktur.] }
-10. bxc3
-10... O-O { Rochade, die Stellung ist ausgeglichen. [%hint Bring den König in Sicherheit.] }
-*
+1. e4 { Weiß besetzt das Zentrum. } 1... Nc6 { Du greifst d4 an. [%hint Entwickle den Springer und greif das Zentrum an.] } 2. d4 { Schwarz entwickelt den Springer, Weiß nimmt die Mitte. } 2... e5 { Kennedy: Du greifst d4 sofort an. [%cal Ge5d4] [%hint Greif d4 mit einem Bauern an.] } 3. dxe5 { Schwarz tauscht. Droht: Sf3. } 3... Nxe5 { Der Springer schlägt zurück. [%cal Gc6e5] [%hint Schlag den Bauern zurück.] } 4. Nf3 { Schwarz holt e5 und Weiß nimmt zurück. Droht: Sxe5. } 4... Nxf3+ { Du tauschst den aktiven Springer. [%hint Tausche den aktiven Springer.] } 5. Qxf3 { Schwarz tauscht. Droht: Lf4. } 5... Qf6 { Du bietest den Damentausch an. [%cal Gd8f6] [%hint Biete den Damentausch an.] } 6. Qxf6 { Schwarz bietet Damentausch an. Droht: Dc3. } 6... Nxf6 { Die Figuren sind entwickelt, die Stellung ruhig. [%hint Schlag zurück, die Stellung wird ruhig.] } 7. Nc3 { Schwarz nimmt zurück. Droht: e5. } 7... Bb4 { Fesselt den Sc3. [%cal Gb4c3] [%hint Fessle den Springer.] } 8. Bd3 { Schwarz fesselt. } 8... d6 { Stützt den Läufer und öffnet c8. [%cal Gd6d5] [%hint Stütze den Läufer und öffne den Damenläufer.] } 9. O-O { Schwarz macht die Rochade frei. } 9... Bxc3 { Du zerstörst die Bauernstruktur. [%hint Zerstör die Bauernstruktur.] } 10. bxc3 { Schwarz tauscht auf c3. } 10... O-O { Rochade, die Stellung ist ausgeglichen. [%hint Bring den König in Sicherheit.] } *

@@ -34,3 +34,10 @@ text: Vorstoßvariante: Läufer draußen, dann ...f6 gegen e5.
 ## Schwächen
 - Weiß kann mit 2.d4 d5 3.e5 Raum gewinnen.
 - Der Sc6 blockiert den c-Bauern, ...c6 ist nicht mehr möglich.
+
+## Fallen und Strafen
+- **d5 zu früh**: ...Se5 oder ...Sb8 verliert Zeit, plane den Rückzug.
+- **Ungedeckter e5**: ...f6 oder ...Sg6 greifen ihn an.
+
+## Praxis statt Engine
+Selten gespielt: du kennst die Stellung besser als der Gegner. Aufbau: ...d5, ...Lf5, ...e6, ...Sge7-g6.
