@@ -27,7 +27,7 @@
 11... Nxd4 { Schwarz nimmt den Bauern zurück. }
 12. c3 { Der Springer auf d4 wird vertrieben. [%cal Gc3d4] [%hint Greif den Springer mit einem Bauern an.] }
 12... Nxf3+ { Schwarz tauscht mit Schach. }
-13. Bxf3 { Mit dem Läufer zurück, denn die Dame auf d1 hängt sonst. [%cal Rd8d1] [%hint Nimm mit der Figur zurück, die die d-Linie nicht öffnet.] }
+13. Bxf3 { Nimm mit dem Läufer: Nach Dxf3 kommt ...Ld4+, und der Tf8 holt deine Dame. [%cal Rd8d1] [%hint Nimm mit dem Läufer, nicht mit der Dame.] }
 ( 13. Qxf3?? { Die Dame auf d1 fehlt dann: ...Dxd1 gewinnt die Dame. } )
 13... Qxd1 { Schwarz tauscht die Damen. }
 14. Rxd1 { Ausgeglichenes Endspiel mit aktiven Türmen. [%hint Nimm die Dame mit dem Turm zurück.] }
