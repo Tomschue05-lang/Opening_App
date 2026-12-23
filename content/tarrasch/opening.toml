@@ -25,10 +25,10 @@ group = "haupt"
 title = "6.g3 Sf6 7.Lg2 Le7 8.0-0 0-0 9.Lg5: Hauptlinie"
 intro = "Du tauschst auf d4 und stellst ...h6 gegen den Lg5."
 [variations.summary]
-why = "Dein Isolani auf d5 wird durch aktive Figuren und Druck auf d4 aufgewogen."
-my_ideas = ["...Se5 besetzt das Zentrum [%cal Gc6e5]", "...Lb4 gegen den Sc3 [%cal Ge7b4]"]
-opponent_ideas = ["Sb5 greift d6 und c7 an [%cal Rd4b5]"]
-continuation = "12.Tc1 Lf8 13.Sxc6 bxc6: spielbar."
+why = "Aktive Figuren gleichen den Einzelbauern d5 aus."
+my_ideas = ["...Se5 besetzt das Zentrum [%cal Gc6e5]", "...Lb4 greift den Sc3 an [%cal Ge7b4]"]
+opponent_ideas = ["Sb5 bereitet den Druck auf d5 vor [%cal Rd4b5]"]
+continuation = "12.Tc1 Lf8 13.Sxc6 bxc6: Weiß steht etwas besser."
 
 [[variations]]
 id = "main-dxc5"
@@ -49,10 +49,10 @@ group = "abw"
 title = "6.dxc5 d4 7.Sa4"
 intro = "Weiß nimmt sofort auf c5. Du stößt ...d4 und holst die Figur zurück."
 [variations.summary]
-why = "Der Raumvorteil auf d4 und die aktive Dame wiegen den fehlenden Bauern auf."
+why = "Dein Bauer d4 engt Weiß ein, und deine Dame steht aktiv."
 my_ideas = ["...Lg4 entwickelt den Läufer [%cal Gc8g4]", "...Sf6 entwickelt den Springer [%cal Gg8f6]"]
 opponent_ideas = ["e3 greift den Bauern d4 an [%cal Re2e3]"]
-continuation = "10.b4 Df5 11.a4: ausgeglichen."
+continuation = "10.b4 Sxb4 11.Tc1 Dd6: ausgeglichen."
 
 [[variations]]
 id = "swedish"
@@ -73,8 +73,8 @@ group = "abw"
 title = "4.Sf3 Sf6 5.cxd5 Sxd5: Semi-Tarrasch"
 intro = "Du holst den Bauern mit dem Springer zurück und tauschst auf c3."
 [variations.summary]
-why = "Nach dem Tausch auf c3 und d2 steht dein Zentrum gegen d4 unter Druck."
-my_ideas = ["...Sa5 gegen Lc4 [%cal Gc6a5]", "...b6 bereitet ...Lb7 vor [%cal Gb7b6]"]
+why = "Nach den Abtauschen stehst du bequem und greifst d4 an."
+my_ideas = ["...Sa5 greift den Lc4 an [%cal Gc6a5]", "...b6 bereitet ...Lb7 vor [%cal Gb7b6]"]
 opponent_ideas = ["Ld3 und Dc2 greifen h7 an [%cal Rc4d3]"]
 continuation = "12.0-0 b6 13.Tfd1 Lb7: ausgeglichen."
 

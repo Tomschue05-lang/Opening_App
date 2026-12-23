@@ -24,10 +24,10 @@ group = "da5"
 title = "3...Da5 mit Lc4 und Ld2"
 intro = "Schwarz stellt die Dame nach a5. Du entwickelst schnell und rochierst lang."
 [variations.summary]
-why = "Die Dame auf a5 steht im Weg: Ld2 und Sd5 drohen Abzug."
+why = "Dein Läuferpaar und der Bauer e5 geben dir Raum."
 my_ideas = ["g4 jagt den Läufer f5 [%cal Gg2g4]", "The1 und f4 stützen e5 [%cal Gh1e1]", "Lxd5 tauscht den Blocker [%cal Gc4d5]"]
-opponent_ideas = ["...0-0-0 mit Druck auf e5 [%cal Rc7e5]", "...Td8 besetzt die offene d-Linie [%cal Ra8d8]"]
-continuation = "14...0-0-0: ausgeglichen, Weiß hat mehr Raum."
+opponent_ideas = ["Die Dc7 drückt auf e5 [%cal Rc7e5]", "...Td8 besetzt die offene d-Linie [%cal Ra8d8]"]
+continuation = "14...0-0-0: Du stehst etwas besser und hast mehr Raum."
 
 [[variations]]
 id = "da5-lg4-falle"
@@ -39,7 +39,7 @@ intro = "Schwarz fesselt mit ...Lg4. Du jagst den Läufer, bis er keine Felder m
 why = "Mit g4 und h5 sperrst du den Läufer ein, ohne Sf6 fehlt ihm e4."
 my_ideas = ["Ld2 löst die Fesselung [%cal Gc1d2]", "Le4 zielt auf h7 [%cal Ge4h7]", "Du hast eine Figur mehr."]
 opponent_ideas = ["...Lb4 fesselt den Sc3 [%cal Rf8b4]"]
-continuation = "Weiß hat eine Figur mehr. Nach 11...Kxd7 ist es ausgeglichen."
+continuation = "13...Lb4 14.0-0: Du hast eine Figur mehr und gewinnst."
 
 [[variations]]
 id = "dd6-g3"
@@ -49,9 +49,9 @@ title = "3...Dd6 5...a6 mit g3"
 intro = "Schwarz spielt ...a6 gegen Sb5. Du stellst den Läufer nach g2."
 [variations.summary]
 why = "Nach langer Rochade öffnest du mit d5 und triffst b7 und f6."
-my_ideas = ["Tfe1 auf der offenen Linie [%cal Gf1e1]", "Dame zielt auf b7 [%cal Gf3b7]", "Tad1 gegen die d-Linie [%cal Ga1d1]"]
+my_ideas = ["Tfe1 besetzt die offene e-Linie [%cal Gf1e1]", "Dame zielt auf b7 [%cal Gf3b7]", "Tad1 fordert die d-Linie [%cal Ga1d1]"]
 opponent_ideas = ["...Ld6 entwickelt den Läufer [%cal Rf8d6]", "...Te8 besetzt die offene e-Linie [%cal Rd8e8]"]
-continuation = "14...Ld6 15.Tfe1: Weiß hat Initiative."
+continuation = "14...Ld6 15.Tae1: Du stehst etwas besser."
 
 [[variations]]
 id = "dd6-c6"
@@ -62,7 +62,7 @@ intro = "Schwarz deckt mit ...c6. Du greifst die Dame mit dem Springer an."
 [variations.summary]
 why = "Jeder Angriff auf die Dame ist ein Tempo für deine Entwicklung."
 my_ideas = ["Ld3 entwickelt den Läufer [%cal Gf1d3]", "d5 öffnet die Mitte [%cal Gd4d5]", "Le5 zielt auf f6 [%cal Gf4e5]"]
-opponent_ideas = ["...e6 bereitet ...Le7 vor [%cal Re7e6]", "...Ta5 auf der a-Linie [%cal Ra8a5]"]
+opponent_ideas = ["...e6 bereitet ...Le7 vor [%cal Re7e6]", "...Ta5 aktiviert den Turm [%cal Ra8a5]"]
 continuation = "11...e6 12.Le5: Du stehst aktiver."
 
 [[variations]]
