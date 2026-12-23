@@ -1,14 +1,4 @@
 [Event "Läuferspiel: Läuferspiel: Sc3 und Sf3 gegen ...Lb4"]
 [Result "*"]
 
-1. e4 { Der Königsbauer zwei Felder. [%hint Besetze das Zentrum mit dem e-Bauern.] } 1... e5
-2. Bc4 { Läufer auf die Diagonale gegen f7. [%hint Der Läufer zielt auf einen Bauern.] } 2... Nf6
-3. Nc3 { Entwickle den Damenspringer. [%hint Der Damenspringer kommt ins Spiel.] } 3... Nc6
-4. Nf3 { Entwickeln mit Druck auf e5. [%hint Der Königsspringer kommt ins Spiel.] } 4... Bb4
-5. O-O { Rochiere. [%hint Bring den König in Sicherheit.] } 5... O-O
-6. d3 { Deckt e4. [%hint Stütze das Zentrum solide.] } 6... Bxc3
-7. bxc3 { Die Bauern stützen das Zentrum. [%hint Nimm die Figur mit dem b-Bauern.] } 7... d6
-8. Bg5 { Fesselt den Sf6. [%hint Entwickle den Läufer mit Druck auf den Springer.] } 8... Na5
-9. Bb3 { Der Läufer bleibt auf der Diagonale. [%hint Weich mit dem Läufer aus.] } 9... Nxb3
-10. axb3 { Die a-Linie wird frei. [%hint Nimm die Figur mit dem a-Bauern.] } 10... h6
-11. Bh4 { Halte die Fesselung. [%hint Entwickle den Läufer mit Druck auf den Springer.] } 11... Qe7 *
+1. e4 { Der Königsbauer zwei Felder. [%hint Besetze das Zentrum mit dem e-Bauern.] } 1... e5 { Schwarz nimmt das Zentrum symmetrisch. Droht: ...Sf6 gegen e4. } 2. Bc4 { Läufer auf die Diagonale gegen f7. [%hint Der Läufer zielt auf einen Bauern.] } 2... Nf6 { Schwarz greift e4 an. Droht: ...Sxe4. } 3. Nc3 { Entwickle den Damenspringer. [%hint Der Damenspringer kommt ins Spiel.] } 3... Nc6 { Schwarz entwickelt. Droht: ...Sxe4. } 4. Nf3 { Entwickeln mit Druck auf e5. [%hint Der Königsspringer kommt ins Spiel.] } 4... Bb4 { Schwarz fesselt den Sc3, der e4 deckt. Droht: ...Sxe4. } 5. O-O { Rochiere. [%hint Bring den König in Sicherheit.] } 5... O-O { Schwarz ist in Sicherheit. Droht: ...Sxe4. } 6. d3 { Deckt e4. [%hint Stütze das Zentrum solide.] } 6... Bxc3 { Schwarz tauscht den Läufer gegen den Springer. Du bekommst Doppelbauern, aber die offene b-Linie. } 7. bxc3 { Die Bauern stützen das Zentrum. [%hint Nimm die Figur mit dem b-Bauern.] } 7... d6 { Schwarz stützt e5. Droht: ...Sa5 gegen den Läufer. } 8. Bg5 { Fesselt den Sf6. [%hint Entwickle den Läufer mit Druck auf den Springer.] } 8... Na5 { Schwarz greift deinen Läufer an. Droht: ...Sxc4. } 9. Bb3 { Der Läufer bleibt auf der Diagonale. [%hint Weich mit dem Läufer aus.] } 9... Nxb3 { Schwarz schlägt den Läufer. Droht: ...Sxa1. } 10. axb3 { Die a-Linie wird frei. [%hint Nimm die Figur mit dem a-Bauern.] } 10... h6 { Schwarz fragt den Läufer. Droht: ...hxg5. } 11. Bh4 { Halte die Fesselung. [%hint Entwickle den Läufer mit Druck auf den Springer.] } 11... Qe7 { Schwarz entfesselt sich. Droht: ...a5. } *

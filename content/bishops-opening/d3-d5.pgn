@@ -1,11 +1,4 @@
 [Event "Läuferspiel: Läuferspiel: d3 gegen ...d5"]
 [Result "*"]
 
-1. e4 { Der Königsbauer zwei Felder. [%hint Besetze das Zentrum mit dem e-Bauern.] } 1... e5
-2. Bc4 { Läufer auf die Diagonale gegen f7. [%hint Der Läufer zielt auf einen Bauern.] } 2... Nf6
-3. d3 { Solide: e4 gedeckt. [%hint Stütze das Zentrum solide.] } 3... Nc6
-4. Nf3 { Entwickeln mit Druck auf e5. [%hint Der Königsspringer kommt ins Spiel.] } 4... d5
-5. exd5 { Öffnet die e-Linie. [%hint Ein Bauerntausch öffnet das Spiel.] } 5... Nxd5
-6. O-O { Rochiere. [%hint Bring den König in Sicherheit.] } 6... Be7
-7. Re1 { Turm auf die e-Linie. [%hint Turm auf die halboffene Linie.] } 7... O-O
-8. Nc3 { Entwickle den Damenspringer. [%hint Entwickle den Damenspringer aktiv.] } *
+1. e4 { Der Königsbauer zwei Felder. [%hint Besetze das Zentrum mit dem e-Bauern.] } 1... e5 { Schwarz nimmt das Zentrum symmetrisch. Droht: ...Sf6 gegen e4. } 2. Bc4 { Läufer auf die Diagonale gegen f7. [%hint Der Läufer zielt auf einen Bauern.] } 2... Nf6 { Schwarz greift e4 an. Droht: ...Sxe4. } 3. d3 { Solide: e4 gedeckt. [%hint Stütze das Zentrum solide.] } 3... Nc6 { Schwarz entwickelt, statt sofort ...d5 zu spielen. } 4. Nf3 { Entwickeln mit Druck auf e5. [%hint Der Königsspringer kommt ins Spiel.] } 4... d5 { Schwarz besetzt die Mitte mit Tempo. Droht: ...dxc4. } 5. exd5 { Öffnet die e-Linie. [%hint Ein Bauerntausch öffnet das Spiel.] } 5... Nxd5 { Schwarz nimmt zurück und hat ein starkes Zentrum. Droht: ...Lg4. } 6. O-O { Rochiere. [%hint Bring den König in Sicherheit.] } 6... Be7 { Schwarz macht sich rochadebereit. Droht: ...Lg4 gegen deinen Sf3. } 7. Re1 { Turm auf die e-Linie. [%hint Turm auf die halboffene Linie.] } 7... O-O { Schwarz ist fertig entwickelt. Droht: ...Sb6 gegen den Läufer. } 8. Nc3 { Entwickle den Damenspringer. [%hint Entwickle den Damenspringer aktiv.] } *

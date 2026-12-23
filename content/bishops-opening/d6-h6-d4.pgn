@@ -1,19 +1,4 @@
 [Event "Bishop's Opening: 2...d6 3.Sf3 h6 4.d4"]
 [Result "*"]
 
-1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
-1... e5
-2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
-2... d6 { Schwarz stützt e5 und öffnet den Lc8. [%cal Rd6e5] }
-3. Nf3 { Entwickelt und greift den Bauern e5 an. [%cal Gf3e5] [%hint Bring den Königsspringer mit Angriff heraus.] }
-3... h6
-4. d4 { Du nimmst das Zentrum und drückst auf e5. [%cal Gd4e5] [%hint Nutze die Verzögerung im Zentrum.] }
-4... exd4
-5. Nxd4 { Der Springer steht stark im Zentrum. [%cal Gd4f5] [%hint Hol den Bauern mit dem Springer.] }
-5... Nf6
-6. Nc3 { Entwickelt und deckt e4. [%cal Gc3e4] [%hint Entwickle und schütze e4.] }
-6... Be7
-7. O-O { Dein König ist in Sicherheit. [%cal Gf1e1] [%hint Bring den König aus der Mitte.] }
-7... O-O
-8. Re1 { Der Turm stützt e4 auf der e-Linie. [%cal Ge1e4] [%hint Stell den Turm hinter den Bauern.] }
-*
+1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz nimmt das Zentrum symmetrisch. Droht: ...Sf6 gegen e4. } 2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] } 2... d6 { Schwarz stützt e5 und öffnet den Lc8. [%cal Rd6e5] } 3. Nf3 { Entwickelt und greift den Bauern e5 an. [%cal Gf3e5] [%hint Bring den Königsspringer mit Angriff heraus.] } 3... h6 { Schwarz hält g5 frei von deinen Figuren. Droht: ...Sf6. } 4. d4 { Du nimmst das Zentrum und drückst auf e5. [%cal Gd4e5] [%hint Nutze die Verzögerung im Zentrum.] } 4... exd4 { Schwarz tauscht im Zentrum. Droht: ...Sf6 gegen e4. } 5. Nxd4 { Der Springer steht stark im Zentrum. [%cal Gd4f5] [%hint Hol den Bauern mit dem Springer.] } 5... Nf6 { Schwarz entwickelt. Droht: ...Sxe4. } 6. Nc3 { Entwickelt und deckt e4. [%cal Gc3e4] [%hint Entwickle und schütze e4.] } 6... Be7 { Schwarz bereitet die Rochade vor. Droht: ...0-0. } 7. O-O { Dein König ist in Sicherheit. [%cal Gf1e1] [%hint Bring den König aus der Mitte.] } 7... O-O { Schwarz ist sicher. Droht: ...Sxe4 mit Gabel-Motiv ...d5. } 8. Re1 { Der Turm stützt e4 auf der e-Linie. [%cal Ge1e4] [%hint Stell den Turm hinter den Bauern.] } *

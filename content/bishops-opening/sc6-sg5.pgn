@@ -1,22 +1,4 @@
 [Event "Bishop's Opening: Zweispringer: 3.Sf3 Sf6 4.Sg5"]
 [Result "*"]
 
-1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
-1... e5
-2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
-2... Nc6 { Schwarz deckt e5 und entwickelt. [%cal Rc6e5] }
-3. Nf3 { Du entwickelst und greifst den Bauern e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
-3... Nf6
-4. Ng5 { Springer und Läufer zielen gemeinsam auf f7. [%cal Gg5f7,Gc4f7] [%hint Verstärke den Druck auf den Schwachpunkt.] }
-( 4. d3 )
-4... d5
-5. exd5 { Du gewinnst einen Bauern und greifst den Sc6 an. [%cal Gd5c6] [%hint Nimm den vorgestoßenen Bauern.] }
-5... Na5
-6. Bb5+ { Schach, bevor Schwarz deinen Läufer tauschen kann. [%cal Gb5e8] [%hint Rette den Läufer mit Tempo.] }
-6... c6
-7. dxc6 { Der Bauer läuft weiter und droht Richtung b7. [%cal Gc6b7] [%hint Schlag den Bauern, der sich dazwischenstellt.] }
-7... bxc6
-8. Be2 { Der Läufer zieht sich sicher zurück, du bleibst Mehrbauer. [%cal Ge2f3] [%hint Bring den angegriffenen Läufer nach hinten.] }
-( 8. Ba4? { Nach ...h6 und ...e4 wird dein Springer weit zurückgedrängt. } )
-( 8. Bd3 { Auch spielbar, der Läufer schaut dann auf h7. } )
-*
+1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz nimmt das Zentrum symmetrisch. Droht: ...Sf6 gegen e4. } 2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] } 2... Nc6 { Schwarz deckt e5 und entwickelt. [%cal Rc6e5] } 3. Nf3 { Du entwickelst und greifst den Bauern e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] } 3... Nf6 { Schwarz entwickelt, der Zweispringerspiel-Aufbau. Droht: ...Sxe4. } 4. Ng5 { Springer und Läufer zielen gemeinsam auf f7. [%cal Gg5f7,Gc4f7] [%hint Verstärke den Druck auf den Schwachpunkt.] } ( 4. d3 ) 4... d5 { Schwarz schlägt im Zentrum zurück. Droht: ...dxc4. } 5. exd5 { Du gewinnst einen Bauern und greifst den Sc6 an. [%cal Gd5c6] [%hint Nimm den vorgestoßenen Bauern.] } 5... Na5 { Schwarz greift deinen Läufer an, statt auf d5 zu nehmen. Droht: ...Sxc4. } 6. Bb5+ { Schach, bevor Schwarz deinen Läufer tauschen kann. [%cal Gb5e8] [%hint Rette den Läufer mit Tempo.] } 6... c6 { Schwarz blockt. Droht: ...cxb5. } 7. dxc6 { Der Bauer läuft weiter und droht Richtung b7. [%cal Gc6b7] [%hint Schlag den Bauern, der sich dazwischenstellt.] } 7... bxc6 { Schwarz nimmt zurück. Droht: ...cxb5. } 8. Be2 { Der Läufer zieht sich sicher zurück, du bleibst Mehrbauer. [%cal Ge2f3] [%hint Bring den angegriffenen Läufer nach hinten.] } ( 8. Ba4 $2 { Nach ...h6 und ...e4 wird dein Springer weit zurückgedrängt. } ) ( 8. Bd3 { Auch spielbar, der Läufer schaut dann auf h7. } ) *

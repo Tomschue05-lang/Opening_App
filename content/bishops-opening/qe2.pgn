@@ -1,11 +1,4 @@
 [Event "Läuferspiel: Boi-Variante 3.De2"]
 [Result "*"]
 
-1. e4 { Der Königsbauer zwei Felder. [%hint Besetze das Zentrum mit dem e-Bauern.] } 1... e5
-2. Bc4 { Läufer auf die Diagonale gegen f7. [%hint Der Läufer zielt auf einen Bauern.] } 2... Bc5
-3. Qe2 { Deckt e4 und bereitet f4 vor. [%hint Die Dame sichert wichtige Felder.] } 3... Nf6
-4. d3 { Solide: e4 gedeckt. [%hint Öffne den Läufer und stütze das Zentrum.] } 4... c6
-5. Nf3 { Entwickeln mit Druck auf e5. [%hint Entwickle den Königsspringer mit Druck.] } 5... d5
-6. Bb3 { Der Läufer weicht aus und bleibt aktiv. [%hint Weich mit dem Läufer aus.] } 6... Bd6
-7. O-O { Rochiere. [%hint Bring den König in Sicherheit.] } 7... O-O
-8. Nbd2 { Der Springer stützt e4. [%hint Entwickle den Damenspringer aktiv.] } *
+1. e4 { Der Königsbauer zwei Felder. [%hint Besetze das Zentrum mit dem e-Bauern.] } 1... e5 { Schwarz nimmt das Zentrum symmetrisch. Droht: ...Sf6 gegen e4. } 2. Bc4 { Läufer auf die Diagonale gegen f7. [%hint Der Läufer zielt auf einen Bauern.] } 2... Bc5 { Schwarz zielt auf f2. Droht: ...Sf6. } 3. Qe2 { Deckt e4 und bereitet f4 vor. [%hint Die Dame sichert wichtige Felder.] } 3... Nf6 { Schwarz greift e4 an. Droht: ...0-0. } 4. d3 { Solide: e4 gedeckt. [%hint Öffne den Läufer und stütze das Zentrum.] } 4... c6 { Schwarz bereitet ...d5 vor. Droht: ...d5. } 5. Nf3 { Entwickeln mit Druck auf e5. [%hint Entwickle den Königsspringer mit Druck.] } 5... d5 { Schwarz besetzt die Mitte mit Tempo. Droht: ...dxc4. } 6. Bb3 { Der Läufer weicht aus und bleibt aktiv. [%hint Weich mit dem Läufer aus.] } 6... Bd6 { Schwarz stützt e5. Droht: ...0-0. } 7. O-O { Rochiere. [%hint Bring den König in Sicherheit.] } 7... O-O { Schwarz ist fertig. Droht: ...h6 und ...Te8. } 8. Nbd2 { Der Springer stützt e4. [%hint Entwickle den Damenspringer aktiv.] } *

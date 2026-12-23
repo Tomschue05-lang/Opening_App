@@ -1,13 +1,3 @@
-[Event "Läuferspiel: 2...Sf6 3.d4 Sxe4 4.dxe5 Lc5?? 5.Dd5"]
 [Result "*"]
 
-1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] } 1... e5 2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
-2... Nf6 3. d4 { Greift sofort e5 an. [%cal Gd4e5] [%hint Greif das Zentrum mit dem d-Bauern an.] }
-3... Nxe4 { Schwarz nimmt den e-Bauern. Er sollte lieber auf d4 schlagen. }
-4. dxe5 { Jetzt droht Dd5 mit Angriff auf e4 und f7. [%cal Gd1d5] [%hint Schlag den Bauern e5.] }
-4... Bc5 { Ein großer Fehler: Der Springer e4 ist ungedeckt und f7 deckt nur der König. }
-5. Qd5 { Droht Matt auf f7 und greift Lc5 und Se4 an. [%cal Gd5f7,Gd5e4,Gd5c5] [%hint Die Dame greift zwei Dinge gleichzeitig an, darunter f7.] }
-( 5. Bxf7+ { Auch gut: Du bekommst den Springer zurück und einen Bauern. Dd5 bringt mehr. } )
-5... O-O { Deckt f7, lässt aber den Springer stehen. Auf ...Dh4 mit Mattdrohung spielst du 6.g3. }
-6. Qxe4 { Eine ganze Figur mehr. [%hint Nimm den Springer.] }
-*
+1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz nimmt das Zentrum symmetrisch. Droht: ...Sf6 gegen e4. } 2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] } 2... Nf6 { Schwarz greift e4 an. Droht: ...Sxe4. } 3. d4 { Greift sofort e5 an. [%cal Gd4e5] [%hint Greif das Zentrum mit dem d-Bauern an.] } 3... Nxe4 { Schwarz nimmt den e-Bauern. Er sollte lieber auf d4 schlagen. } 4. dxe5 { Jetzt droht Dd5 mit Angriff auf e4 und f7. [%cal Gd1d5] [%hint Schlag den Bauern e5.] } 4... Bc5 { Ein großer Fehler: Der Springer e4 ist ungedeckt und f7 deckt nur der König. } 5. Qd5 { Droht Matt auf f7 und greift Lc5 und Se4 an. [%cal Gd5f7,Gd5e4,Gd5c5] [%hint Die Dame greift zwei Dinge gleichzeitig an, darunter f7.] } ( 5. Bxf7+ { Auch gut: Du bekommst den Springer zurück und einen Bauern. Dd5 bringt mehr. } ) 5... O-O { Deckt f7, lässt aber den Springer stehen. Auf ...Dh4 mit Mattdrohung spielst du 6.g3. } 6. Qxe4 { Eine ganze Figur mehr. [%hint Nimm den Springer.] } *

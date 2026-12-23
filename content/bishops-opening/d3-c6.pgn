@@ -1,11 +1,4 @@
 [Event "Läuferspiel: Läuferspiel: ruhig mit d3 gegen ...c6/...d5"]
 [Result "*"]
 
-1. e4 { Der Königsbauer zwei Felder. [%hint Besetze das Zentrum mit dem e-Bauern.] } 1... e5
-2. Bc4 { Läufer auf die Diagonale gegen f7. [%hint Der Läufer zielt auf einen Bauern.] } 2... Nf6
-3. d3 { Deckt e4 und öffnet den Damenläufer. [%hint Stütze das Zentrum solide.] } 3... c6
-4. Nf3 { Entwickeln mit Druck auf e5. [%hint Der Königsspringer kommt ins Spiel.] } 4... d5
-5. Bb3 { Der Läufer weicht aus und bleibt auf der Diagonale. [%hint Weich mit dem Läufer aus.] } 5... Bd6
-6. O-O { Rochiere. [%hint Bring den König in Sicherheit.] } 6... O-O
-7. Nc3 { Entwickle den Damenspringer. [%hint Entwickle den Damenspringer mit Druck.] } 7... Nbd7
-8. Re1 { Turm stützt e4. [%hint Aktiviere den Turm.] } 8... Re8 *
+1. e4 { Der Königsbauer zwei Felder. [%hint Besetze das Zentrum mit dem e-Bauern.] } 1... e5 { Schwarz nimmt das Zentrum symmetrisch. Droht: ...Sf6 gegen e4. } 2. Bc4 { Läufer auf die Diagonale gegen f7. [%hint Der Läufer zielt auf einen Bauern.] } 2... Nf6 { Schwarz greift e4 an. Droht: ...Sxe4. } 3. d3 { Deckt e4 und öffnet den Damenläufer. [%hint Stütze das Zentrum solide.] } 3... c6 { Schwarz stützt ...d5. Droht: ...d5 mit Tempo gegen den Läufer. } 4. Nf3 { Entwickeln mit Druck auf e5. [%hint Der Königsspringer kommt ins Spiel.] } 4... d5 { Schwarz besetzt die Mitte. Droht: ...dxc4. } 5. Bb3 { Der Läufer weicht aus und bleibt auf der Diagonale. [%hint Weich mit dem Läufer aus.] } 5... Bd6 { Schwarz entwickelt und deckt e5. Droht: ...a5 und ...Sbd7-c5. } 6. O-O { Rochiere. [%hint Bring den König in Sicherheit.] } 6... O-O { Schwarz ist in Sicherheit. Droht: ...a5. } 7. Nc3 { Entwickle den Damenspringer. [%hint Entwickle den Damenspringer mit Druck.] } 7... Nbd7 { Schwarz will ...Sc5 gegen deinen Läufer. Droht: ...Sc5. } 8. Re1 { Turm stützt e4. [%hint Aktiviere den Turm.] } 8... Re8 { Schwarz stützt e5. Droht: ...Sc5. } *

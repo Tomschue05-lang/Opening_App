@@ -12,7 +12,7 @@ Ablauf je Opening: 1. jeder Halbzug mit Idee und Drohung, 2. häufige Amateurfeh
 | 4 | Benko Gambit (`benko`) | Schwarz | 11 → 14 | 1 | fertig (Engine-geprüft) |
 | 5 | Modern Benoni (`benoni`) | Schwarz | 8 → 11 | 1 | fertig (Engine-geprüft) |
 | 6 | Bird's Opening (`bird`) | Weiß | 19 | 1 | fertig (Engine-Drohungen) |
-| 7 | Bishop's Opening (`bishops-opening`) | Weiß | 22 | 0 | offen |
+| 7 | Bishop's Opening (`bishops-opening`) | Weiß | 27 | 1 | fertig (Engine-Drohungen) |
 | 8 | Blackmar-Diemer Gambit (`blackmar-diemer`) | Weiß | 12 | 0 | offen |
 | 9 | Budapest Gambit (`budapest`) | Schwarz | 10 | 0 | offen |
 | 10 | Caro-Kann Defense (`caro-kann`) | Schwarz | 40 | 0 | offen |

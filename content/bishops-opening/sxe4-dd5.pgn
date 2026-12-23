@@ -1,21 +1,4 @@
 [Event "Bishop's Opening: 3.d4 Sxe4 4.dxe5 und 5.Dd5"]
 [Result "*"]
 
-1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
-1... e5
-2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
-2... Nf6
-3. d4 { Greift sofort e5 an. [%cal Gd4e5] [%hint Greif das Zentrum mit dem d-Bauern an.] }
-3... Nxe4 { Schwarz schnappt den Bauern e4 und droht auf f2. [%cal Re4f2] }
-4. dxe5 { Du holst den Bauern und öffnest die d-Linie. [%cal Gd1d7] [%hint Schlag den Bauern auf e5.] }
-( 4. Nf3? { Nach ...d5 und ...exd4 verlierst du das Zentrum. } )
-4... Bc5 { Ein großer Fehler: Der Springer e4 ist ungedeckt und f7 deckt nur der König. }
-5. Qd5 { Du drohst Matt auf f7 und greifst den Se4 an. [%cal Gd5f7,Gd5e4] [%hint Zieh die Dame mit Mattdrohung vor.] }
-( 5. Bxf7+ { Auch stark: Erst das Schach, dann fällt e4. } )
-5... Bxf2+
-6. Kf1 { Der König weicht aus und die Mattdrohung bleibt. [%cal Gd5f7] [%hint Nimm den Läufer noch nicht.] }
-6... O-O
-7. Qxe4 { Du holst den Springer und hast eine Figur mehr. [%cal Ge4h7] [%hint Kassiere jetzt den ungedeckten Springer.] }
-7... Bb6
-8. Nc3 { Der Springer will nach d5. [%cal Gc3d5] [%hint Hole die letzten Figuren ins Spiel.] }
-*
+1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz nimmt das Zentrum symmetrisch. Droht: ...Sf6 gegen e4. } 2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] } 2... Nf6 { Schwarz greift e4 an. Droht: ...Sxe4. } 3. d4 { Greift sofort e5 an. [%cal Gd4e5] [%hint Greif das Zentrum mit dem d-Bauern an.] } 3... Nxe4 { Schwarz schnappt den Bauern e4 und droht auf f2. [%cal Re4f2] } 4. dxe5 { Du holst den Bauern und öffnest die d-Linie. [%cal Gd1d7] [%hint Schlag den Bauern auf e5.] } ( 4. Nf3 $2 { Nach ...d5 und ...exd4 verlierst du das Zentrum. } ) 4... Bc5 { Ein großer Fehler: Der Springer e4 ist ungedeckt und f7 deckt nur der König. } 5. Qd5 { Du drohst Matt auf f7 und greifst den Se4 an. [%cal Gd5f7,Gd5e4] [%hint Zieh die Dame mit Mattdrohung vor.] } ( 5. Bxf7+ { Auch stark: Erst das Schach, dann fällt e4. } ) 5... Bxf2+ { Schwarz' Schach bricht deine Rochade. } 6. Kf1 { Der König weicht aus und die Mattdrohung bleibt. [%cal Gd5f7] [%hint Nimm den Läufer noch nicht.] } 6... O-O { Schwarz ist in Sicherheit. Droht: ...Lxg1. } 7. Qxe4 { Du holst den Springer und hast eine Figur mehr. [%cal Ge4h7] [%hint Kassiere jetzt den ungedeckten Springer.] } 7... Bb6 { Schwarz weicht zurück. Droht: ...d5. } 8. Nc3 { Der Springer will nach d5. [%cal Gc3d5] [%hint Hole die letzten Figuren ins Spiel.] } *

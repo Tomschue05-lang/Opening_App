@@ -57,3 +57,11 @@ text: Das Muster: Dd5+ trifft den König und den ungedeckten Springer.
 - Schwarz gleicht oft leicht aus, wenn du zu passiv spielst.
 
 > Kein Zugzwang: Erst entwickeln, dann d4 oder f4.
+
+## Fallen und Strafen
+- **Lxf7+ Kxf7 Dd5+**: Holt oft Material zurück, wenn Schwarz früh auf e4 schlägt.
+- **...Dxf2 matt droht** nach Lh5-Manövern: f2 nie vergessen.
+- **Damen-Scherz 2...Df6 3.Sf3 Dg6**: 4.0-0 Dxe4?? 5.Lxf7+ und 6.Sg5+ gewinnt die Dame.
+
+## Praxis statt Engine
+Die Engine sieht nur kleinen Vorteil. Für 500–1800 Elo ist der Aufbau ideal: Lc4, d3, Sf3, 0-0, c3, Te1.
