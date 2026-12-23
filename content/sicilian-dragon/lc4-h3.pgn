@@ -1,0 +1,27 @@
+[Event "Sicilian Defense, Dragon Variation: 6.Lc4 Lg7 7.0-0 0-0 8.h3 Sxe4 9.Sxe4 d5"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... d6 { Du nimmst Weiß das Feld e5. [%cal Gd6e5] [%hint Kontrolliere e5 mit einem Bauern.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc5d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+5... g6 { Der Drache: Dein Läufer kommt auf die lange Diagonale. [%cal Gf8g7] [%hint Mach dem Königsläufer den Weg nach g7 frei.] }
+6. Bc4 { Der Läufer zielt auf f7. [%cal Rc4f7] }
+6... Bg7 { Der Läufer drückt auf d4. [%cal Gg7d4] [%hint Stell den Läufer auf die lange Diagonale.] }
+7. O-O { Weiß rochiert. [%cal Rf1e1] }
+7... O-O { Du rochierst auch. [%hint Bring den König in Sicherheit.] }
+8. h3 { Weiß verhindert ...Sg4 und übersieht den Trick. [%cal Rh3g4] }
+8... Nxe4 { Du opferst kurz einen Springer und gabelst danach. [%cal Gd6d5] [%hint Schlag auf e4, der Bauer d5 folgt.] }
+9. Nxe4 { Weiß nimmt. [%cal Re4d6] }
+9... d5 { Die Gabel trifft Läufer und Springer. [%cal Gd5c4,Gd5e4] [%hint Gabel mit dem Bauern.] }
+10. Bxd5 { Jeder zweite Gegner nimmt und verliert eine Figur. [%cal Rd5b7] }
+10... Qxd5 { Du greifst zwei Springer an: e4 und d4. [%cal Gd5e4,Gd5d4] [%hint Nimm mit der Dame.] }
+11. Nc3 { Ein Springer rettet sich mit Tempo. [%cal Rc3d5] }
+11... Qxd4 { Du nimmst den anderen, gedeckt vom Lg7. [%cal Gg7d4] [%hint Nimm den zweiten Springer.] }
+( 11... Qd8? { 12.Le3 deckt den Sd4, die Figur ist gerettet. Nimm auf d4. [%cal Rc1e3] } )
+*

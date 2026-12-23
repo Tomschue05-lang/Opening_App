@@ -1,0 +1,29 @@
+[Event "Sicilian Defense, Dragon Variation: 8.Lc4 Sc6 9.0-0 Db6 10.Dd2? Sxe4"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... d6 { Du nimmst Weiß das Feld e5. [%cal Gd6e5] [%hint Kontrolliere e5 mit einem Bauern.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc5d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+5... g6 { Der Drache: Dein Läufer kommt auf die lange Diagonale. [%cal Gf8g7] [%hint Mach dem Königsläufer den Weg nach g7 frei.] }
+6. Be3 { Weiß bereitet Dd2 und die lange Rochade vor. [%cal Rd1d2] }
+6... Bg7 { Der Läufer drückt auf d4 und schaut bis b2. [%cal Gg7d4] [%hint Stell den Läufer auf die lange Diagonale.] }
+( 6... Ng4? { 7.Lb5+ gewinnt Material: Der Sg4 hängt, sobald du blockst. Spiel erst 6...Lg7. [%cal Rf1b5,Rd1g4] } )
+7. f3 { Weiß nimmt dir g4 und stützt e4. Das ist der Jugoslawische Angriff. [%cal Rf3g4,Rf3e4] }
+7... O-O { Dein König steht sicher, bis der h-Bauer kommt. [%hint Bring den König in Sicherheit.] }
+8. Bc4 { Weiß entwickelt den Läufer vor der Dame. [%cal Rc4f7] }
+8... Nc6 { Du greifst d4 an. [%cal Gc6d4] [%hint Entwickle mit Druck auf d4.] }
+9. O-O { Der König steht jetzt auf der Diagonale nach g1. [%cal Rd1d2] }
+9... Qb6 { Du greifst b2 und d4 zugleich an. [%cal Gb6b2,Gb6d4] [%hint Stell die Dame gegen d4 und b2.] }
+10. Qd2 { Ein Fehler: Weiß deckt b2 nicht und übersieht e4. [%cal Rd2d4] }
+10... Nxe4 { Der Springer öffnet deinem Lg7 den Weg nach d4. [%cal Gg7d4,Ge4d2] [%hint Schlag in der Mitte und öffne die Diagonale.] }
+( 10... Qxb2? { 11.Scb5 droht, deine Dame zu fangen. Schlag auf e4. [%cal Rc3b5] } )
+11. Nxe4 { Weiß nimmt mit dem Springer. [%cal Re4d6] }
+11... Bxd4 { Die Figur ist zurück, und du drohst auf e3 zu schlagen. [%cal Gd4e3,Gb6b2] [%hint Nimm mit dem Läufer.] }
+( 11... Nxd4?! { 12.Tad1 hält alles zusammen. Nimm mit dem Läufer. [%cal Ra1d1] } )
+*

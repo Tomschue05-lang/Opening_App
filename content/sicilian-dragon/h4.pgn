@@ -1,0 +1,24 @@
+[Event "Sicilian Defense, Dragon Variation: 6.h4 Sc6 7.h5 Sxh5: Bauer gewonnen"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... d6 { Du nimmst Weiß das Feld e5. [%cal Gd6e5] [%hint Kontrolliere e5 mit einem Bauern.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc5d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+5... g6 { Der Drache: Dein Läufer kommt auf die lange Diagonale. [%cal Gf8g7] [%hint Mach dem Königsläufer den Weg nach g7 frei.] }
+6. h4 { Weiß stürmt sofort los. [%cal Rh4h5] }
+6... Nc6 { Du greifst zuerst d4 an. [%cal Gc6d4] [%hint Entwickle mit Druck auf d4.] }
+7. h5 { Weiß opfert den Bauern. [%cal Rh5g6] }
+7... Nxh5 { Du nimmst an. [%cal Gh5g3] [%hint Nimm mit dem Springer.] }
+( 7... Bg7? { 8.h6 vertreibt deinen Läufer nach f8. Nimm den Bauern. [%cal Rh5h6] } )
+( 7... Nxd4?! { 8.Dxd4 stellt die Dame gegen deinen Königsflügel. Nimm den Bauern. [%cal Rd1d4] } )
+8. Nxc6 { Weiß tauscht. [%cal Rc6d8] }
+8... bxc6 { Du stärkst die Mitte. [%cal Gc6d5] [%hint Nimm mit dem Bauern.] }
+9. g4 { Weiß jagt den Springer. [%cal Rg4h5] }
+9... Nf6 { Der Springer geht zurück, g4 hängt. [%cal Gf6g4] [%hint Zieh den Springer mit Angriff zurück.] }
+*

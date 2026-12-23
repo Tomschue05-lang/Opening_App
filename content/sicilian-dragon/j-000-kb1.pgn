@@ -1,0 +1,35 @@
+[Event "Sicilian Defense, Dragon Variation: 9.0-0-0 d5 10.Kb1 Sxd4 11.e5 Sf5"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... d6 { Du nimmst Weiß das Feld e5. [%cal Gd6e5] [%hint Kontrolliere e5 mit einem Bauern.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc5d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+5... g6 { Der Drache: Dein Läufer kommt auf die lange Diagonale. [%cal Gf8g7] [%hint Mach dem Königsläufer den Weg nach g7 frei.] }
+6. Be3 { Weiß bereitet Dd2 und die lange Rochade vor. [%cal Rd1d2] }
+6... Bg7 { Der Läufer drückt auf d4 und schaut bis b2. [%cal Gg7d4] [%hint Stell den Läufer auf die lange Diagonale.] }
+( 6... Ng4? { 7.Lb5+ gewinnt Material: Der Sg4 hängt, sobald du blockst. Spiel erst 6...Lg7. [%cal Rf1b5,Rd1g4] } )
+7. f3 { Weiß nimmt dir g4 und stützt e4. Das ist der Jugoslawische Angriff. [%cal Rf3g4,Rf3e4] }
+7... O-O { Dein König steht sicher, bis der h-Bauer kommt. [%hint Bring den König in Sicherheit.] }
+8. Qd2 { Weiß will lang rochieren und Lh6 spielen. [%cal Re3h6] }
+8... Nc6 { Du entwickelst und greifst d4 noch einmal an. [%cal Gc6d4,Gg7d4] [%hint Entwickle mit Druck auf d4.] }
+9. O-O-O { Ohne Lc4 ist das Feld d5 frei. [%cal Rh2h4] }
+9... d5 { Der Befreiungsschlag öffnet die Mitte. [%cal Gd5e4] [%hint Schlag in der Mitte zu.] }
+10. Kb1 { Weiß stellt eine Falle auf der d-Linie. [%cal Rd2d8] }
+10... Nxd4 { Erst tauschen, dann ist die Falle entschärft. [%cal Gc6d4] [%hint Tausche den Springer auf d4.] }
+( 10... dxe4? { 11.Sxc6 trifft deine Dame, weil die d-Linie offen ist. Tausche zuerst auf d4. [%cal Rd4c6] } )
+11. e5 { Das Zwischenspiel: Zwei deiner Springer hängen. [%cal Re5f6] }
+11... Nf5 { Der Springer flieht mit Angriff auf den Le3. [%cal Gf5e3] [%hint Rette den Springer mit Tempo.] }
+( 11... Nh5? { 12.Dxd4 nimmt einfach den Springer. [%cal Rd2d4] } )
+12. exf6 { Weiß holt die Figur zurück. [%cal Rf6g7] }
+12... exf6 { Du nimmst und öffnest die e-Linie. [%cal Gf8e8] [%hint Nimm mit dem Bauern.] }
+( 12... Nxe3? { 13.fxg7 Sxd1 14.gxf8=D+ gewinnt für Weiß. Nimm zuerst auf f6. [%cal Rf6g7] } )
+13. Bc5 { Der Läufer greift den Tf8 an. [%cal Rc5f8] }
+13... d4 { Du opferst die Qualität für die Mitte und die Diagonale. [%cal Gd4c3] [%hint Stoß den Bauern mit Angriff vor.] }
+( 13... Re8?! { 14.Sxd5 gewinnt einen Bauern mit starkem Springer. Spiel 13...d4. [%cal Rc3d5] } )
+*

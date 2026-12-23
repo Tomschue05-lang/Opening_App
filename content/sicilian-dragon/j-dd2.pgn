@@ -1,0 +1,28 @@
+[Event "Sicilian Defense, Dragon Variation: 7.Dd2 Sc6 8.0-0-0 Sg4!"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... d6 { Du nimmst Weiß das Feld e5. [%cal Gd6e5] [%hint Kontrolliere e5 mit einem Bauern.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc5d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+5... g6 { Der Drache: Dein Läufer kommt auf die lange Diagonale. [%cal Gf8g7] [%hint Mach dem Königsläufer den Weg nach g7 frei.] }
+6. Be3 { Weiß bereitet Dd2 und die lange Rochade vor. [%cal Rd1d2] }
+6... Bg7 { Der Läufer drückt auf d4 und schaut bis b2. [%cal Gg7d4] [%hint Stell den Läufer auf die lange Diagonale.] }
+( 6... Ng4? { 7.Lb5+ gewinnt Material: Der Sg4 hängt, sobald du blockst. Spiel erst 6...Lg7. [%cal Rf1b5,Rd1g4] } )
+7. Qd2 { Weiß lässt f3 aus, das Feld g4 ist frei. [%cal Re3h6] }
+7... Nc6 { Du entwickelst und wartest auf die Rochade. [%cal Gc6d4] [%hint Entwickle mit Druck auf d4.] }
+8. O-O-O { Weiß rochiert zu früh. [%cal Rh2h4] }
+8... Ng4 { Jetzt jagst du den Le3. [%cal Gg4e3] [%hint Greif den Läufer mit dem Springer an.] }
+( 8... O-O?! { 9.f3 nimmt dir g4 wieder. Spring sofort. [%cal Rf2f3] } )
+9. Nxc6 { Weiß tauscht. [%cal Rc6d8] }
+9... bxc6 { Du öffnest die b-Linie gegen den König. [%cal Ga8b8] [%hint Nimm mit dem Bauern.] }
+10. Bd4 { Der Läufer weicht aus, die Diagonale nach c1 geht auf. [%cal Rd4g7] }
+10... Bh6 { Du fesselst die Dame an den König. [%cal Gh6d2] [%hint Nutze die andere Diagonale.] }
+( 10... Bxd4?! { 11.Dxd4 rettet die Dame. Du hast einen viel stärkeren Zug. [%cal Rd2d4] } )
+( 10... O-O?! { 11.Lxg7 tauscht deinen besten Läufer. Fessle die Dame. [%cal Rd4g7] } )
+*

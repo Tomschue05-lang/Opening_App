@@ -1,0 +1,39 @@
+[Event "Sicilian Defense, Dragon Variation: 9.0-0-0 d5 mit 13.Dxd5 Dc7 14.Dc5 Db7"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... d6 { Du nimmst Weiß das Feld e5. [%cal Gd6e5] [%hint Kontrolliere e5 mit einem Bauern.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc5d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+5... g6 { Der Drache: Dein Läufer kommt auf die lange Diagonale. [%cal Gf8g7] [%hint Mach dem Königsläufer den Weg nach g7 frei.] }
+6. Be3 { Weiß bereitet Dd2 und die lange Rochade vor. [%cal Rd1d2] }
+6... Bg7 { Der Läufer drückt auf d4 und schaut bis b2. [%cal Gg7d4] [%hint Stell den Läufer auf die lange Diagonale.] }
+( 6... Ng4? { 7.Lb5+ gewinnt Material: Der Sg4 hängt, sobald du blockst. Spiel erst 6...Lg7. [%cal Rf1b5,Rd1g4] } )
+7. f3 { Weiß nimmt dir g4 und stützt e4. Das ist der Jugoslawische Angriff. [%cal Rf3g4,Rf3e4] }
+7... O-O { Dein König steht sicher, bis der h-Bauer kommt. [%hint Bring den König in Sicherheit.] }
+8. Qd2 { Weiß will lang rochieren und Lh6 spielen. [%cal Re3h6] }
+8... Nc6 { Du entwickelst und greifst d4 noch einmal an. [%cal Gc6d4,Gg7d4] [%hint Entwickle mit Druck auf d4.] }
+9. O-O-O { Ohne Lc4 ist das Feld d5 frei. [%cal Rh2h4] }
+9... d5 { Der Befreiungsschlag öffnet die Mitte. [%cal Gd5e4] [%hint Schlag in der Mitte zu.] }
+10. exd5 { Weiß nimmt. [%cal Rd5c6] }
+10... Nxd5 { Du nimmst zurück, dein Lg7 schaut auf b2. [%cal Gg7d4] [%hint Nimm mit dem Springer.] }
+11. Nxc6 { Weiß tauscht. [%cal Rc6d8] }
+11... bxc6 { Du öffnest die b-Linie gegen den König. [%cal Ga8b8] [%hint Nimm mit dem Bauern zur Mitte.] }
+12. Nxd5 { Weiß will den Bauern gewinnen. [%cal Rd2d5] }
+12... cxd5 { Du nimmst mit dem Bauern und lässt ihn stehen. [%cal Ga8b8] [%hint Nimm mit dem Bauern, nicht mit der Dame.] }
+( 12... Qxd5? { 13.Dxd5 cxd5 14.Txd5 gewinnt einen Bauern ohne Damen. Nimm mit dem Bauern. [%cal Rd2d5] } )
+13. Qxd5 { Weiß nimmt und greift den Ta8 an. [%cal Rd5a8] }
+13... Qc7 { Der Trick: Du drohst Matt auf c2 mit ...Lf5. [%cal Gc7c2,Gc8f5] [%hint Lass den Turm stehen und greif c2 an.] }
+( 13... Qxd5? { 14.Txd5 nimmt dir jeden Angriff, der Bauer fehlt. Lass die Damen auf dem Brett. [%cal Rd1d5] } )
+( 13... Be6? { 14.Dxd8 tauscht die Damen, der Bauer fehlt. Spiel 13...Dc7. [%cal Rd5d8] } )
+14. Qc5 { Die beste Antwort: Weiß will die Damen tauschen. [%cal Rc5c7] }
+14... Qb7 { Du greifst b2 an und behältst die Damen. [%cal Gb7b2,Gg7b2] [%hint Weiche dem Tausch aus und ziele auf b2.] }
+( 14... Qxc5? { 15.Lxc5 behält den Mehrbauern ohne Risiko. Weiche aus. [%cal Re3c5] } )
+15. b3 { Weiß schließt die b-Linie und schwächt die Diagonale. [%cal Rc5a5] }
+15... Bf5 { Dein Läufer zielt auf c2, die Türme kommen. [%cal Gf5c2,Ga8c8] [%hint Entwickle den letzten Läufer mit Blick auf c2.] }
+*

@@ -1,0 +1,26 @@
+[Event "Sicilian Defense, Dragon Variation: 6.Lg5 Lg7 7.Dd2 Sc6 8.0-0-0 0-0"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... d6 { Du nimmst Weiß das Feld e5. [%cal Gd6e5] [%hint Kontrolliere e5 mit einem Bauern.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc5d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+5... g6 { Der Drache: Dein Läufer kommt auf die lange Diagonale. [%cal Gf8g7] [%hint Mach dem Königsläufer den Weg nach g7 frei.] }
+6. Bg5 { Der Läufer schaut auf den Sf6. [%cal Rg5f6] }
+6... Bg7 { Du deckst f6 und stellst den Läufer auf. [%cal Gg7f6] [%hint Stell den Läufer auf die lange Diagonale.] }
+7. Qd2 { Weiß will lang rochieren. [%cal Rg5h6] }
+7... Nc6 { Du greifst d4 an. [%cal Gc6d4] [%hint Entwickle mit Druck auf d4.] }
+8. O-O-O { Weiß rochiert lang. [%cal Rh2h4] }
+8... O-O { Du rochierst, dein Turm kommt nach c8. [%cal Ga8c8] [%hint Bring den König in Sicherheit.] }
+9. Nb3 { Der Springer weicht dem Tausch aus. [%cal Rb3c5] }
+9... Be6 { Der Läufer zielt auf b3 und a2. [%cal Ge6b3] [%hint Entwickle den Läufer gegen den Damenflügel.] }
+10. Kb1 { Der König deckt a2. [%cal Rb1a2] }
+10... Rc8 { Der Turm kommt auf die offene Linie. [%cal Gc8c3] [%hint Stell den Turm auf die offene Linie.] }
+11. f3 { Weiß stützt e4. [%cal Rf3e4] }
+11... Ne5 { Der Springer will nach c4. [%cal Ge5c4] [%hint Bring den Springer Richtung c4.] }
+*

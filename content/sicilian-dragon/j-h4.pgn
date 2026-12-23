@@ -1,0 +1,30 @@
+[Event "Sicilian Defense, Dragon Variation: 9.h4? d5!: Schlag in der Mitte"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... d6 { Du nimmst Weiß das Feld e5. [%cal Gd6e5] [%hint Kontrolliere e5 mit einem Bauern.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc5d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+5... g6 { Der Drache: Dein Läufer kommt auf die lange Diagonale. [%cal Gf8g7] [%hint Mach dem Königsläufer den Weg nach g7 frei.] }
+6. Be3 { Weiß bereitet Dd2 und die lange Rochade vor. [%cal Rd1d2] }
+6... Bg7 { Der Läufer drückt auf d4 und schaut bis b2. [%cal Gg7d4] [%hint Stell den Läufer auf die lange Diagonale.] }
+( 6... Ng4? { 7.Lb5+ gewinnt Material: Der Sg4 hängt, sobald du blockst. Spiel erst 6...Lg7. [%cal Rf1b5,Rd1g4] } )
+7. f3 { Weiß nimmt dir g4 und stützt e4. Das ist der Jugoslawische Angriff. [%cal Rf3g4,Rf3e4] }
+7... O-O { Dein König steht sicher, bis der h-Bauer kommt. [%hint Bring den König in Sicherheit.] }
+8. Qd2 { Weiß will lang rochieren und Lh6 spielen. [%cal Re3h6] }
+8... Nc6 { Du entwickelst und greifst d4 noch einmal an. [%cal Gc6d4,Gg7d4] [%hint Entwickle mit Druck auf d4.] }
+9. h4 { Weiß stürmt, ohne vorher zu rochieren. [%cal Rh4h5] }
+9... d5 { Auf den Flügelangriff folgt der Schlag in der Mitte. [%cal Gd5e4] [%hint Antworte in der Mitte.] }
+10. exd5 { Weiß nimmt, die Mitte geht auf. [%cal Rd5c6] }
+10... Nxd5 { Der weiße König steht noch in der Mitte. [%cal Gd5e3] [%hint Nimm mit dem Springer.] }
+11. Nxd5 { Weiß tauscht. [%cal Rd2d5] }
+11... Qxd5 { Du stehst schon aktiver. [%cal Gd5d4] [%hint Nimm mit der Dame.] }
+12. Nxc6 { Weiß tauscht weiter. [%cal Rd2d5] }
+12... Qxc6 { Die Dame bleibt aktiv, b2 und c2 sind schwach. [%cal Gc6c2,Gg7b2] [%hint Nimm mit der Dame.] }
+( 12... Qxd2+?! { 13.Lxd2 tauscht die Damen und rettet den König. Behalte sie. [%cal Re3d2] } )
+*

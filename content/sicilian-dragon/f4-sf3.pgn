@@ -1,0 +1,27 @@
+[Event "Sicilian Defense, Dragon Variation: 6.f4 Sc6 7.Sf3 Lg7"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... d6 { Du nimmst Weiß das Feld e5. [%cal Gd6e5] [%hint Kontrolliere e5 mit einem Bauern.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc5d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+5... g6 { Der Drache: Dein Läufer kommt auf die lange Diagonale. [%cal Gf8g7] [%hint Mach dem Königsläufer den Weg nach g7 frei.] }
+6. f4 { Der Lewenfisch-Angriff: Weiß droht e5. [%cal Re4e5] }
+6... Nc6 { Du deckst e5, bevor du den Läufer entwickelst. [%cal Gc6e5,Gc6d4] [%hint Kontrolliere zuerst e5.] }
+( 6... Bg7?! { 7.e5 dxe5 8.fxe5 Sd5 9.Lb5+ wird gefährlich. Decke zuerst e5. [%cal Re4e5] } )
+7. Nf3 { Weiß behält die Springer und bereitet e5 vor. [%cal Re4e5] }
+7... Bg7 { Jetzt kannst du den Läufer entwickeln. [%cal Gg7e5] [%hint Stell den Läufer auf die lange Diagonale.] }
+8. Bd3 { Weiß stützt e4. [%cal Rd3e4] }
+8... O-O { Du rochierst. [%hint Bring den König in Sicherheit.] }
+9. O-O { Weiß rochiert auch. [%cal Rd1e1] }
+9... Bg4 { Du fesselst den Springer. [%cal Gg4d1] [%hint Fessle den Sf3.] }
+10. h3 { Weiß fragt den Läufer. [%cal Rh3g4] }
+10... Bxf3 { Du tauschst den Verteidiger von d4 und e5. [%cal Gc6d4] [%hint Tausche den Läufer gegen den Springer.] }
+11. Qxf3 { Weiß hat das Läuferpaar. [%cal Rf3f2] }
+11... Nd7 { Du öffnest dem Lg7 die Diagonale, der Springer will nach c5. [%cal Gg7c3,Gd7c5] [%hint Öffne die lange Diagonale.] }
+*

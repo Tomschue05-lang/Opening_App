@@ -1,0 +1,34 @@
+[Event "Sicilian Defense, Dragon Variation: 11.Lb3 Se5 12.Kb1 Sc4"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... d6 { Du nimmst Weiß das Feld e5. [%cal Gd6e5] [%hint Kontrolliere e5 mit einem Bauern.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc5d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+5... g6 { Der Drache: Dein Läufer kommt auf die lange Diagonale. [%cal Gf8g7] [%hint Mach dem Königsläufer den Weg nach g7 frei.] }
+6. Be3 { Weiß bereitet Dd2 und die lange Rochade vor. [%cal Rd1d2] }
+6... Bg7 { Der Läufer drückt auf d4 und schaut bis b2. [%cal Gg7d4] [%hint Stell den Läufer auf die lange Diagonale.] }
+( 6... Ng4? { 7.Lb5+ gewinnt Material: Der Sg4 hängt, sobald du blockst. Spiel erst 6...Lg7. [%cal Rf1b5,Rd1g4] } )
+7. f3 { Weiß nimmt dir g4 und stützt e4. Das ist der Jugoslawische Angriff. [%cal Rf3g4,Rf3e4] }
+7... O-O { Dein König steht sicher, bis der h-Bauer kommt. [%hint Bring den König in Sicherheit.] }
+8. Qd2 { Weiß will lang rochieren und Lh6 spielen. [%cal Re3h6] }
+8... Nc6 { Du entwickelst und greifst d4 noch einmal an. [%cal Gc6d4,Gg7d4] [%hint Entwickle mit Druck auf d4.] }
+9. Bc4 { Der Läufer verhindert ...d5 und zielt auf f7. [%cal Rc4d5,Rc4f7] }
+9... Bd7 { Du machst der c-Linie Platz. [%cal Ga8c8] [%hint Entwickle den Läufer und räume c8.] }
+10. O-O-O { Der Wettlauf beginnt: Weiß stürmt am Königsflügel. [%cal Rh2h4] }
+10... Rc8 { Der Turm schaut auf den Lc4 und den König. [%cal Gc8c4] [%hint Stell den Turm auf die offene Linie.] }
+11. Bb3 { Der Läufer geht aus der Schusslinie. [%cal Rb3f7] }
+11... Ne5 { Der Springer will nach c4 und öffnet die c-Linie. [%cal Ge5c4] [%hint Bring den Springer Richtung c4.] }
+12. Kb1 { Weiß stellt zuerst den König sicher. [%cal Rb1a2] }
+12... Nc4 { Der Springer greift Dame und Läufer an. [%cal Gc4d2,Gc4e3] [%hint Spring nach c4.] }
+13. Bxc4 { Weiß muss tauschen. [%cal Rc4f7] }
+13... Rxc4 { Dein Turm steht aktiv, du hast das Läuferpaar. [%cal Gc4d4] [%hint Nimm mit dem Turm zurück.] }
+14. g4 { Weiß stürmt weiter. [%cal Rg4g5] }
+14... b5 { Dein Gegenangriff: ...b4 vertreibt den Sc3. [%cal Gb5b4] [%hint Greif am Damenflügel an.] }
+( 14... Qb6? { 15.Sf5 droht einen Abzug auf deine Dame. Spiel 14...b5. [%cal Rd4f5] } )
+*
