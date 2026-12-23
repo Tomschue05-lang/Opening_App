@@ -40,7 +40,7 @@ describe('Trainer', () => {
 
     expect(play(t, 'd6')).toBe(true);
     expect(t.feedback?.kind).toBe('good');
-    expect(t.feedback?.text).toMatch(/Kontrolliert e5/);
+    expect(t.feedback?.text).toMatch(/kontrolliert e5/i);
 
     while (t.phase === 'play') {
       vi.runAllTimers();
@@ -132,7 +132,7 @@ describe('Trainer', () => {
     expect(play(t, 'e5')).toBe(false); // auch spielbar, aber nicht die Linie
     expect(t.phase).toBe('failed');
     expect(t.expectedMove).toMatchObject({ san: 'd6', from: 'd7', to: 'd6', ply: 1 });
-    expect(t.expectedMove?.comment).toMatch(/Kontrolliert e5/);
+    expect(t.expectedMove?.comment).toMatch(/kontrolliert e5/i);
     expect(t.feedback?.kind).toBe('bad');
     expect(t.feedback?.title).toMatch(/1\.\.\.d6/);
     expect(t.shapes).toContainEqual({ orig: 'd7', dest: 'd6', color: 'green' });
