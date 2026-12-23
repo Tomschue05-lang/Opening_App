@@ -10,6 +10,7 @@ Ablauf je Opening: 1. jeder Halbzug mit Idee und Drohung, 2. häufige Amateurfeh
 - **Iteration 2:** je Opening bis zu 3 naheliegende Gegnerfehler mit Widerlegung in `overview.md` („Fallen zum Bestrafen“).
 - **Iteration 3:** erzeugte Texte von Hand neu geschrieben, alle Drohungen mit Stockfish abgeglichen, fehlende Tipps ergänzt, „Praxis statt Engine“ und Risiken in den Übersichten. Rund 60 eigene Fehlzüge und rund 55 unmögliche Fortsetzungen korrigiert. „Fertig“ aus Iteration 1 war bei diesen Linien also zu früh.
 - **Iteration 4:** Fehler nach dem Zugmodell Maia (1100 bis 1500 Elo) statt nach der Engine ausgewählt: 514 eigene Fehlzüge in den Linien erklärt, 236 Gegnerfehler ersetzen die alten, unrealistischen „Fallen zum Bestrafen“. Alle Übersichten und die Zusammenfassungen der Linien von `albin` bis `nimzowitsch-defense` von einem zweiten Prüfer gelesen.
+- **Iteration 5:** `ruy-lopez` um 6 praktische Linien erweitert (3...Sd4, 3...g6, 4...d6, 5...b5 mit ...Lb7 oder ...Lc5, 5...Lg4), Zusammenfassungen beider Ruy-Lopez-Seiten geprüft, die weißen neu geschrieben.
 
 **Offen:**
 
