@@ -1,13 +1,4 @@
 [Event "Elephant Gambit: 4.De2: Damentausch auf e4"]
 [Result "*"]
-1. e4 { Der Königsbauer zwei Felder. } 1... e5 { Spiegelt Weiß: Du kämpfst um die Mitte. [%hint Spiegle den Zug des Gegners.] }
-2. Nf3 { Greift e5 an. } 2... d5 { Der Elefant: Du greifst sofort e4 an. [%cal Gd5e4] [%hint Greif das Zentrum sofort mit dem Damenbauern an.] }
-3. exd5 3... e4 { Gambit. [%cal Ge4f3] [%hint Vertreib den Springer mit dem Bauern.] }
-4. Qe2 { Fesselt e4. } 4... Nf6 { Deckt e4. [%hint Entwickle den Königsspringer.] }
-5. d3 { Weiß öffnet die Linie. } 5... Qxd5 { Du holst den Bauern zurück. [%hint Hol den Bauern mit der Dame zurück.] }
-6. dxe4 { Weiß schlägt e4. } 6... Qxe4 { Die Dame holt den Bauern, weil e4 gedeckt ist. [%cal Gd5e4] [%hint Hol den Bauern mit der Dame zurück.] }
-7. Qxe4+ 7... Nxe4 { Der Springer holt die Dame zurück, Material ist gleich. [%cal Gf6e4] [%hint Hol die Dame mit dem Springer zurück.] }
-8. Nbd2 8... Nxd2 { Du tauschst den aktiven Springer ab. [%hint Tausche den aktiven Springer ab.] }
-9. Bxd2 9... Bd6 { Entwickelt den Läufer aktiv. [%cal Gf8d6] [%hint Entwickle den Läufer aktiv.] }
-10. O-O-O 10... O-O { Du rochierst kurz. [%cal Ge8g8] [%hint Bring den König in Sicherheit.] }
-*
+
+1. e4 { Der Königsbauer zwei Felder. } 1... e5 { Spiegelt Weiß: Du kämpfst um die Mitte. [%hint Spiegle den Zug des Gegners.] } 2. Nf3 { Greift e5 an. } 2... d5 { Der Elefant: Du greifst sofort e4 an. [%cal Gd5e4] [%hint Greif das Zentrum sofort mit dem Damenbauern an.] } 3. exd5 { Weiß entwickelt. Droht: Sc3. } 3... e4 { Gambit. [%cal Ge4f3] [%hint Vertreib den Springer mit dem Bauern.] } 4. Qe2 { Fesselt e4. } 4... Nf6 { Deckt e4. [%hint Entwickle den Königsspringer.] } 5. d3 { Weiß öffnet die Linie. } 5... Qxd5 { Du holst den Bauern zurück. [%hint Hol den Bauern mit der Dame zurück.] } 6. dxe4 { Weiß schlägt e4. } 6... Qxe4 { Die Dame holt den Bauern, weil e4 gedeckt ist. [%cal Gd5e4] [%hint Hol den Bauern mit der Dame zurück.] } 7. Qxe4+ { Die Damen werden getauscht. } 7... Nxe4 { Der Springer holt die Dame zurück, Material ist gleich. [%cal Gf6e4] [%hint Hol die Dame mit dem Springer zurück.] } 8. Nbd2 { Weiß entwickelt. Droht: Sxe4. } 8... Nxd2 { Du tauschst den aktiven Springer ab. [%hint Tausche den aktiven Springer ab.] } 9. Bxd2 { Weiß nimmt zurück. Droht: 0-0-0. } 9... Bd6 { Entwickelt den Läufer aktiv. [%cal Gf8d6] [%hint Entwickle den Läufer aktiv.] } 10. O-O-O { Schwarz stellt den Läufer, Weiß rochiert lang. Droht: Te1+. } 10... O-O { Du rochierst kurz. [%cal Ge8g8] [%hint Bring den König in Sicherheit.] } *

@@ -1,15 +1,4 @@
 [Event "Elephant Gambit: 4.Sd4 Dxd5: Paulsen mit ...Sf6 und ...Ld6"]
 [Result "*"]
 
-1. e4 { Der Königsbauer zwei Felder. }
-1... e5 { Spiegelt Weiß: Du kämpfst um die Mitte. [%hint Spiegle den Zug des Gegners.] }
-2. Nf3 { Greift e5 an. }
-2... d5 { Der Elefant: Du greifst sofort e4 an. [%cal Gd5e4] [%hint Greif das Zentrum sofort mit dem Damenbauern an.] }
-3. exd5 { Weiß nimmt den Bauern. }
-3... e4 { Gambit: Der Bauer vertreibt den Springer. [%cal Ge4f3] [%hint Vertreib den Springer mit dem Bauern.] }
-4. Nd4 { Der Springer weicht ins Zentrum aus. [%csl Rd4] }
-4... Qxd5 { Die Dame holt den Bauern und greift den Sd4 an. [%cal Gd5d4] [%hint Nimm den Bauern mit der stärksten Figur zurück.] }
-5. c3 Nf6 { Der Springer entwickelt sich und stützt die Dame. [%cal Gf6d5] [%hint Bring deinen Königsspringer ins Spiel.] }
-6. d3 Bd6 { Der Läufer kommt heraus und zielt auf h2. [%cal Gd6h2] [%hint Entwickle den Königsläufer aktiv.] }
-7. dxe4 Qxe4+ { Schach: Du schlägst zurück und störst den König. [%cal Ge4e1] [%hint Hol den Bauern mit einem Angriff auf den König.] }
-*
+1. e4 { Der Königsbauer zwei Felder. } 1... e5 { Spiegelt Weiß: Du kämpfst um die Mitte. [%hint Spiegle den Zug des Gegners.] } 2. Nf3 { Greift e5 an. } 2... d5 { Der Elefant: Du greifst sofort e4 an. [%cal Gd5e4] [%hint Greif das Zentrum sofort mit dem Damenbauern an.] } 3. exd5 { Weiß nimmt den Bauern. } 3... e4 { Gambit: Der Bauer vertreibt den Springer. [%cal Ge4f3] [%hint Vertreib den Springer mit dem Bauern.] } 4. Nd4 { Der Springer weicht ins Zentrum aus. [%csl Rd4] } 4... Qxd5 { Die Dame holt den Bauern und greift den Sd4 an. [%cal Gd5d4] [%hint Nimm den Bauern mit der stärksten Figur zurück.] } 5. c3 { Schwarz stellt den Springer. } 5... Nf6 { Der Springer entwickelt sich und stützt die Dame. [%cal Gf6d5] [%hint Bring deinen Königsspringer ins Spiel.] } 6. d3 { Schwarz entwickelt. } 6... Bd6 { Der Läufer kommt heraus und zielt auf h2. [%cal Gd6h2] [%hint Entwickle den Königsläufer aktiv.] } 7. dxe4 { Schwarz stellt den Läufer. Droht: exd5. } 7... Qxe4+ { Schach: Du schlägst zurück und störst den König. [%cal Ge4e1] [%hint Hol den Bauern mit einem Angriff auf den König.] } *

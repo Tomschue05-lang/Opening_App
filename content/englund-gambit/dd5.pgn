@@ -1,16 +1,4 @@
 [Event "Englund-Gambit: 4.Dd5"]
 [Result "*"]
 
-1. d4 e5 { Das Englund-Gambit: Schwarz opfert den e-Bauern für schnelles Figurenspiel. [%hint Der Königsbauer zwei Felder, auch wenn er hängt.] }
-2. dxe5 Nc6 { Greift e5 an und entwickelt. [%cal Gc6e5] [%hint Greif den Bauern e5 mit einer Figur an.] }
-3. Nf3 Qe7 { Die Dame greift e5 an und bereitet ...Db4+ vor. [%cal Ge7e5,Ge7b4] [%hint Die Dame greift e5 an.] }
-4. Qd5 f6 { Greift e5 noch einmal an. [%cal Gf6e5] [%hint Greif e5 mit dem f-Bauern an.] }
-5. exf6 Nxf6 { Mit Tempo auf die Dame. [%cal Gf6d5] [%hint Nimm mit dem Springer, greif die Dame an.] }
-6. Qb3 d5 { Zentrum und freie Bahn für den Läufer. [%hint Besetze das Zentrum.] }
-7. Bg5 Bd7 { Deckt b7 nicht direkt, aber ...Sa5 droht. [%cal Gc6a5] [%hint Entwickle den Läufer nach d7.] }
-8. Nc3 Na5 { Mit Tempo auf die Dame. [%cal Ga5b3] [%hint Greif die Dame mit dem Springer an.] }
-9. Bxf6 Nxb3 { [%hint Nimm die Dame.] }
-10. Bxe7 Nxa1 { Nicht zurücknehmen: Erst den Turm a1 holen! [%cal Gb3a1] [%hint Schlag mit dem Springer, bevor er verloren geht.] }
-( 10... Bxe7? { Nach axb3 hat Weiß eine Figur mehr. } )
-11. Bxf8 Rxf8 { Das Material ist ausgeglichen, der Turm f8 drückt auf f2. [%cal Gf8f2] [%hint Nimm den Läufer mit dem Turm zurück.] }
-*
+1. d4 { Weiß besetzt die Mitte. } 1... e5 { Das Englund-Gambit: Schwarz opfert den e-Bauern für schnelles Figurenspiel. [%hint Der Königsbauer zwei Felder, auch wenn er hängt.] } 2. dxe5 { Das Englund-Gambit: Schwarz greift sofort d4 an. } 2... Nc6 { Greift e5 an und entwickelt. [%cal Gc6e5] [%hint Greif den Bauern e5 mit einer Figur an.] } 3. Nf3 { Schwarz greift e5 an. Droht: e4. } 3... Qe7 { Die Dame greift e5 an und bereitet ...Db4+ vor. [%cal Ge7e5,Ge7b4] [%hint Die Dame greift e5 an.] } 4. Qd5 { Schwarz stellt die Dame auf e7. Droht: Sc3. } 4... f6 { Greift e5 noch einmal an. [%cal Gf6e5] [%hint Greif e5 mit dem f-Bauern an.] } 5. exf6 { Schwarz lockt mit ...f6. Droht: fxe7. } 5... Nxf6 { Mit Tempo auf die Dame. [%cal Gf6d5] [%hint Nimm mit dem Springer, greif die Dame an.] } 6. Qb3 { Schwarz holt den Bauern zurück. Droht: Sc3. } 6... d5 { Zentrum und freie Bahn für den Läufer. [%hint Besetze das Zentrum.] } 7. Bg5 { Schwarz befreit die Figuren. Droht: Sc3. } 7... Bd7 { Deckt b7 nicht direkt, aber ...Sa5 droht. [%cal Gc6a5] [%hint Entwickle den Läufer nach d7.] } 8. Nc3 { Schwarz stellt den Läufer. Droht: Sxd5. } 8... Na5 { Mit Tempo auf die Dame. [%cal Ga5b3] [%hint Greif die Dame mit dem Springer an.] } 9. Bxf6 { Schwarz jagt die Dame. Droht: Dxd5. } 9... Nxb3 { Schwarz schlägt auf b3. Droht: Dxf6. [%hint Nimm die Dame.] } 10. Bxe7 { Weiß nimmt zurück, Schwarz plant ...Lb4. Droht: axb3. } 10... Nxa1 { Nicht zurücknehmen: Erst den Turm a1 holen! [%cal Gb3a1] [%hint Schlag mit dem Springer, bevor er verloren geht.] } ( 10... Bxe7 $2 { Nach axb3 hat Weiß eine Figur mehr. } ) 11. Bxf8 { Schwarz holt Material. Droht: Lxg7. } 11... Rxf8 { Das Material ist ausgeglichen, der Turm f8 drückt auf f2. [%cal Gf8f2] [%hint Nimm den Läufer mit dem Turm zurück.] } *

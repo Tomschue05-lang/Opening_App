@@ -1,14 +1,4 @@
 [Event "Dutch: Leningrad Hauptlinie"]
 [Result "*"]
 
-1. d4 f5 { Holländisch: Du kontrollierst e4 sofort. [%hint Kontrolliere e4 mit dem Flügelbauern.] }
-2. g3 Nf6 { Entwickelt und deckt e4. [%hint Entwickle den Springer, er deckt e4.] }
-3. Bg2 g6 { Leningrad: Läufer kommt nach g7. [%cal Gg6g7] [%hint Bereite das Fianchetto vor.] }
-4. Nf3 Bg7 { Der Läufer drückt auf die lange Diagonale. [%cal Gg7a1] [%hint Der Läufer bekommt die lange Diagonale.] }
-5. O-O O-O { [%hint Bring den König in Sicherheit.] }
-6. c4 d6 { Stützt e5 und hält ...e5 offen. [%hint Stütze e5 und halte den Aufbau flexibel.] }
-7. Nc3 Qe8 { Die Dame macht Platz für ...Sc6 oder ...Sa6. [%cal Gd8e8] [%hint Die Dame wandert zum Königsflügel.] }
-8. d5 Na6 { Der Springer zielt auf c5. [%cal Ga6c5] [%hint Der Springer zielt über den Rand auf c5.] }
-9. Rb1 Nc5 { Ein Springer auf c5 stört Weiß am Damenflügel. [%csl Gc5] [%hint Besetze das Feld c5 mit dem Springer.] }
-10. Qc2 a5 { Sichert den Springer auf c5. [%cal Ga5b4] [%hint Sichere den Springer mit einem Randbauern.] }
-*
+1. d4 { Weiß besetzt die Mitte. } 1... f5 { Holländisch: Du kontrollierst e4 sofort. [%hint Kontrolliere e4 mit dem Flügelbauern.] } 2. g3 { Weiß fianchettiert. } 2... Nf6 { Entwickelt und deckt e4. [%hint Entwickle den Springer, er deckt e4.] } 3. Bg2 { Weiß stellt den Läufer. } 3... g6 { Leningrad: Läufer kommt nach g7. [%cal Gg6g7] [%hint Bereite das Fianchetto vor.] } 4. Nf3 { Schwarz plant Leningrader Fianchetto. } 4... Bg7 { Der Läufer drückt auf die lange Diagonale. [%cal Gg7a1] [%hint Der Läufer bekommt die lange Diagonale.] } 5. O-O { Weiß rochiert. } 5... O-O { Schwarz rochiert. [%hint Bring den König in Sicherheit.] } 6. c4 { Weiß nimmt Raum. } 6... d6 { Stützt e5 und hält ...e5 offen. [%hint Stütze e5 und halte den Aufbau flexibel.] } 7. Nc3 { Weiß entwickelt. } 7... Qe8 { Die Dame macht Platz für ...Sc6 oder ...Sa6. [%cal Gd8e8] [%hint Die Dame wandert zum Königsflügel.] } 8. d5 { Schwarz bereitet ...e5 vor. } 8... Na6 { Der Springer zielt auf c5. [%cal Ga6c5] [%hint Der Springer zielt über den Rand auf c5.] } 9. Rb1 { Schwarz bringt den Springer an den Rand. Droht: b4. } 9... Nc5 { Ein Springer auf c5 stört Weiß am Damenflügel. [%csl Gc5] [%hint Besetze das Feld c5 mit dem Springer.] } 10. Qc2 { Schwarz stellt ihn nach c5. } 10... a5 { Sichert den Springer auf c5. [%cal Ga5b4] [%hint Sichere den Springer mit einem Randbauern.] } *

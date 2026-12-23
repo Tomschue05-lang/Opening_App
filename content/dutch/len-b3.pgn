@@ -1,14 +1,4 @@
 [Event "Dutch: Leningrad 7.b3"]
 [Result "*"]
 
-1. d4 f5 { [%hint Kontrolliere e4 mit dem Flügelbauern.] }
-2. g3 Nf6 { [%hint Entwickle den Springer, er deckt e4.] }
-3. Bg2 g6 { Leningrad. [%hint Bereite das Fianchetto vor.] }
-4. Nf3 Bg7 { [%hint Der Läufer bekommt die lange Diagonale.] }
-5. O-O O-O { [%hint Bring den König in Sicherheit.] }
-6. c4 d6 { [%hint Stütze e5 und halte den Aufbau flexibel.] }
-7. b3 Qe8 { Die Dame stützt ...e5 und ...Sc6. [%cal Gd8e8] [%hint Die Dame wandert zum Königsflügel.] }
-8. Bb2 Na6 { Springer nach c7, dann ...e5. [%cal Ga6c7] [%hint Der Springer zielt über den Rand auf c5.] }
-9. Nc3 Nc5 { Aktiver Springer, Weiß kann ihn nicht vertreiben. [%csl Gc5] [%hint Besetze das Feld c5 mit dem Springer.] }
-10. Qd2 a5 { Sichert c5, dann ...c6 oder ...e5. [%cal Ga5b4] [%hint Sichere den Springer mit einem Randbauern.] }
-*
+1. d4 { Weiß besetzt die Mitte. } 1... f5 { Schwarz nimmt e4 ins Visier. [%hint Kontrolliere e4 mit dem Flügelbauern.] } 2. g3 { Weiß fianchettiert. } 2... Nf6 { Schwarz entwickelt. [%hint Entwickle den Springer, er deckt e4.] } 3. Bg2 { Weiß stellt den Läufer. } 3... g6 { Leningrad. [%hint Bereite das Fianchetto vor.] } 4. Nf3 { Schwarz plant Leningrader Fianchetto. } 4... Bg7 { Schwarz stellt den Läufer. [%hint Der Läufer bekommt die lange Diagonale.] } 5. O-O { Weiß rochiert. } 5... O-O { Schwarz rochiert. [%hint Bring den König in Sicherheit.] } 6. c4 { Weiß nimmt Raum. } 6... d6 { Schwarz stützt e5. [%hint Stütze e5 und halte den Aufbau flexibel.] } 7. b3 { Weiß plant Lb2. } 7... Qe8 { Die Dame stützt ...e5 und ...Sc6. [%cal Gd8e8] [%hint Die Dame wandert zum Königsflügel.] } 8. Bb2 { Schwarz bereitet ...e5 vor. } 8... Na6 { Springer nach c7, dann ...e5. [%cal Ga6c7] [%hint Der Springer zielt über den Rand auf c5.] } 9. Nc3 { Schwarz bringt den Springer an den Rand. } 9... Nc5 { Aktiver Springer, Weiß kann ihn nicht vertreiben. [%csl Gc5] [%hint Besetze das Feld c5 mit dem Springer.] } 10. Qd2 { Schwarz bringt ihn nach c5. Droht: dxc5. } 10... a5 { Sichert c5, dann ...c6 oder ...e5. [%cal Ga5b4] [%hint Sichere den Springer mit einem Randbauern.] } *

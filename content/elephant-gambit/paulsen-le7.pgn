@@ -1,19 +1,4 @@
 [Event "Elephant Gambit: 4.De2 Sf6 5.Sc3 Le7: mit ...Sxd5"]
 [Result "*"]
 
-1. e4 { Der Königsbauer zwei Felder. }
-1... e5 { Spiegelt Weiß: Du kämpfst um die Mitte. [%hint Spiegle den Zug des Gegners.] }
-2. Nf3 { Greift e5 an. }
-2... d5 { Der Elefant: Du greifst sofort e4 an. [%cal Gd5e4] [%hint Greif das Zentrum sofort mit dem Damenbauern an.] }
-3. exd5 { Weiß nimmt den Bauern. }
-3... e4 { Gambit: Der Bauer vertreibt den Springer. [%cal Ge4f3] [%hint Vertreib den Springer mit dem Bauern.] }
-4. Qe2 { Die Dame fesselt e4 an deinen König. [%cal Re2e4] }
-4... Nf6 { Du deckst e4 und entwickelst. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
-5. Nc3 { Weiß entwickelt und greift e4 an. [%cal Rc3e4] }
-5... Be7 { Du löst die Fesselung: Nun droht ...exf3. [%cal Ge4f3] [%hint Entwickle und befreie den gefesselten Königsbauern.] }
-( 5... Bf5? { Nach Sd4 und Db5+ fällt dein Bauer b7. } )
-( 5... Bb4? { Weiß schlägt auf e4, und du verlierst nur Material. } )
-6. Nxe4 Nxd5 { Der Springer holt d5 zurück und steht zentral. [%cal Gd5c3] [%hint Schlag den vorgerückten weißen Bauern mit dem Springer.] }
-( 6... O-O )
-7. d4 O-O { Der König geht weg, der Turm kommt auf e8. [%cal Gf8e8] [%hint Rochiere, bevor die e-Linie gefährlich wird.] }
-*
+1. e4 { Der Königsbauer zwei Felder. } 1... e5 { Spiegelt Weiß: Du kämpfst um die Mitte. [%hint Spiegle den Zug des Gegners.] } 2. Nf3 { Greift e5 an. } 2... d5 { Der Elefant: Du greifst sofort e4 an. [%cal Gd5e4] [%hint Greif das Zentrum sofort mit dem Damenbauern an.] } 3. exd5 { Weiß nimmt den Bauern. } 3... e4 { Gambit: Der Bauer vertreibt den Springer. [%cal Ge4f3] [%hint Vertreib den Springer mit dem Bauern.] } 4. Qe2 { Die Dame fesselt e4 an deinen König. [%cal Re2e4] } 4... Nf6 { Du deckst e4 und entwickelst. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] } 5. Nc3 { Weiß entwickelt und greift e4 an. [%cal Rc3e4] } 5... Be7 { Du löst die Fesselung: Nun droht ...exf3. [%cal Ge4f3] [%hint Entwickle und befreie den gefesselten Königsbauern.] } ( 5... Bf5 $2 { Nach Sd4 und Db5+ fällt dein Bauer b7. } ) ( 5... Bb4 $2 { Weiß schlägt auf e4, und du verlierst nur Material. } ) 6. Nxe4 { Schwarz tauscht, Weiß zieht Dame. Droht: Sxf6+. } 6... Nxd5 { Der Springer holt d5 zurück und steht zentral. [%cal Gd5c3] [%hint Schlag den vorgerückten weißen Bauern mit dem Springer.] } ( 6... O-O ) 7. d4 { Schwarz holt d5. Droht: c4. } 7... O-O { Der König geht weg, der Turm kommt auf e8. [%cal Gf8e8] [%hint Rochiere, bevor die e-Linie gefährlich wird.] } *

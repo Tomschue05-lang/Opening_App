@@ -1,12 +1,4 @@
 [Event "Dutch: 2.Sc3 und 3.Lg5"]
 [Result "*"]
 
-1. d4 f5 { [%hint Kontrolliere e4 mit dem Flügelbauern.] }
-2. Nc3 Nf6 { [%hint Entwickle den Springer, er deckt e4.] }
-3. Bg5 e6 { Gibt dem Läufer f8 Platz. [%hint Öffne den Läufer f8 und stütze d5.] }
-4. e4 fxe4 { [%hint Nimm den Bauern in der Mitte.] }
-5. Nxe4 Be7 { Du entfesselst mit Tausch auf f6. [%cal Ge7f6] [%hint Entwickle den Läufer und bereite die Rochade vor.] }
-6. Bxf6 Bxf6 { Läuferpaar und Druck auf d4. [%cal Gf6d4] [%hint Schlag zurück und behalte das Läuferpaar.] }
-7. c3 O-O { [%hint Bring den König in Sicherheit.] }
-8. Nf3 b6 { Läufer kommt nach b7. [%cal Gc8b7] [%hint Bereite die lange Diagonale für den Läufer vor.] }
-*
+1. d4 { Weiß besetzt die Mitte. } 1... f5 { Schwarz nimmt e4 ins Visier. [%hint Kontrolliere e4 mit dem Flügelbauern.] } 2. Nc3 { Weiß entwickelt. Droht: e4. } 2... Nf6 { Schwarz entwickelt. [%hint Entwickle den Springer, er deckt e4.] } 3. Bg5 { Weiß fesselt. } 3... e6 { Gibt dem Läufer f8 Platz. [%hint Öffne den Läufer f8 und stütze d5.] } 4. e4 { Weiß öffnet mit e4. Droht: e5. } 4... fxe4 { Weiß nimmt zurück. Droht: Lb4. [%hint Nimm den Bauern in der Mitte.] } 5. Nxe4 { Weiß holt zurück. Droht: Ld3. } 5... Be7 { Du entfesselst mit Tausch auf f6. [%cal Ge7f6] [%hint Entwickle den Läufer und bereite die Rochade vor.] } 6. Bxf6 { Schwarz tauscht auf f6. Droht: Lxg7. } 6... Bxf6 { Läuferpaar und Druck auf d4. [%cal Gf6d4] [%hint Schlag zurück und behalte das Läuferpaar.] } 7. c3 { Schwarz nimmt mit dem Läufer. } 7... O-O { Weiß rochiert. [%hint Bring den König in Sicherheit.] } 8. Nf3 { Weiß entwickelt. } 8... b6 { Läufer kommt nach b7. [%cal Gc8b7] [%hint Bereite die lange Diagonale für den Läufer vor.] } *

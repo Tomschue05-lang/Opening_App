@@ -1,13 +1,4 @@
 [Event "Dutch: Stonewall 5.0-0 Ld6"]
 [Result "*"]
 
-1. d4 f5 { [%hint Kontrolliere e4 mit dem Flügelbauern.] }
-2. g3 Nf6 { [%hint Entwickle den Springer, er deckt e4.] }
-3. Bg2 e6 { Stonewall: ...e6 und ...d5 bilden die Mauer. [%cal Ge6d5] [%hint Öffne den Läufer f8 und stütze d5.] }
-4. Nf3 d5 { Die Bauernkette f5-e6-d5 hält e4. [%csl Ye4] [%hint Besetze das Zentrum mit dem Damenbauern.] }
-5. O-O Bd6 { Der Läufer zielt auf den Königsflügel. [%cal Gd6h2] [%hint Entwickle den Läufer aktiv.] }
-6. c4 c6 { Stützt d5, die Mauer steht. [%cal Gc6d5] [%hint Stütze d5 mit einem Bauern.] }
-7. Nc3 O-O { [%hint Bring den König in Sicherheit.] }
-8. Qc2 Qe8 { Dame auf den Königsflügel, Ziel ...Dh5. [%cal Gd8e8] [%hint Die Dame wandert zum Königsflügel.] }
-9. Bg5 Nbd7 { Solide: Springer deckt f6. [%hint Entwickle den Damenspringer.] }
-*
+1. d4 { Weiß besetzt die Mitte. } 1... f5 { Schwarz nimmt e4 ins Visier. [%hint Kontrolliere e4 mit dem Flügelbauern.] } 2. g3 { Weiß fianchettiert. } 2... Nf6 { Schwarz entwickelt. [%hint Entwickle den Springer, er deckt e4.] } 3. Bg2 { Weiß stellt den Läufer. } 3... e6 { Stonewall: ...e6 und ...d5 bilden die Mauer. [%cal Ge6d5] [%hint Öffne den Läufer f8 und stütze d5.] } 4. Nf3 { Weiß entwickelt. } 4... d5 { Die Bauernkette f5-e6-d5 hält e4. [%csl Ye4] [%hint Besetze das Zentrum mit dem Damenbauern.] } 5. O-O { Schwarz schiebt, Weiß rochiert. } 5... Bd6 { Der Läufer zielt auf den Königsflügel. [%cal Gd6h2] [%hint Entwickle den Läufer aktiv.] } 6. c4 { Weiß nimmt Raum. } 6... c6 { Stützt d5, die Mauer steht. [%cal Gc6d5] [%hint Stütze d5 mit einem Bauern.] } 7. Nc3 { Schwarz stützt d5. } 7... O-O { Weiß rochiert. [%hint Bring den König in Sicherheit.] } 8. Qc2 { Weiß stellt die Dame. } 8... Qe8 { Dame auf den Königsflügel, Ziel ...Dh5. [%cal Gd8e8] [%hint Die Dame wandert zum Königsflügel.] } 9. Bg5 { Schwarz plant ...Qh5. } 9... Nbd7 { Solide: Springer deckt f6. [%hint Entwickle den Damenspringer.] } *

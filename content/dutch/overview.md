@@ -32,3 +32,10 @@ text: Stonewall: Die Mauer sichert den Springer auf e4.
 - Schwach: die Diagonale a2-g8 und das Feld e6.
 
 > Merke: Erst e4 sichern, dann den Königsflügel angreifen.
+
+## Fallen und Strafen
+- **Lg5 gegen den Sf6**: nach ...Se4 oder ...d6 nicht in eine Fesselung laufen; e3-Aufbau ist harmlos.
+- **...e5-Hebel**: erst mit Turm und Dame vorbereiten.
+
+## Praxis statt Engine
+Ehrgeizig und asymmetrisch: ...Sf6, ...e6, ...Le7, 0-0, ...d6, ...De8, ...Dh5.

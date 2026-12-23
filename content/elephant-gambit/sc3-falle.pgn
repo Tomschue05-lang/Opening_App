@@ -1,14 +1,3 @@
-[Event "Elephant Gambit: 3.Sc3 d4 4.Sxe5? (Falle)"]
 [Result "*"]
-1. e4 { Der Königsbauer zwei Felder. } 1... e5 { Spiegelt Weiß: Du kämpfst um die Mitte. [%hint Spiegle den Zug des Gegners.] }
-2. Nf3 { Greift e5 an. } 2... d5 { Der Elefant: Du greifst sofort e4 an. [%cal Gd5e4] [%hint Greif das Zentrum sofort mit dem Damenbauern an.] }
-3. Nc3 3... d4 { Der Springer c3 wird angegriffen. [%cal Gd4c3] [%hint Der Bauer vertreibt den Springer.] }
-4. Nxe5? { Weiß schlägt e5 und hofft auf dxc3. } 4... Qe7 { Doppelangriff auf e5 und e4 mit Druck. [%cal Gd8e7,Ge7e5] [%hint Die Dame deckt und übt Druck aus.] }
-5. f4 5... dxc3 { Du nimmst den Springer und behältst den Druck. [%cal Gd4c3] [%hint Nimm den Springer.] }
-6. Qf3 6... f6 { Der Bauer greift den Springer an. [%cal Gf7f6] [%hint Greif den Springer mit dem Bauern an.] }
-7. Nc4 7... cxd2+ { Mit Schach und Figurengewinn. [%cal Gc3d2] [%hint Schlag mit Schach und gewinne Material.] }
-8. Bxd2 8... Nc6 { Entwickelt dich mit Mehrmaterial. [%cal Gb8c6] [%hint Entwickle den Damenspringer.] }
-9. Na5 9... Bd7 { Der Läufer entwickelt sich. [%cal Gc8d7] [%hint Entwickle den Läufer.] }
-10. Nxb7 10... Rb8 { Der Turm greift den Springer an. [%cal Ga8b8,Gb8b7] [%hint Der Turm greift den Springer an.] }
-11. Ba6 11... Nb4 { Der Springer greift die Dame an. [%cal Gc6b4,Gb4a6] [%hint Der Springer greift die Dame an.] }
-*
+
+1. e4 { Der Königsbauer zwei Felder. } 1... e5 { Spiegelt Weiß: Du kämpfst um die Mitte. [%hint Spiegle den Zug des Gegners.] } 2. Nf3 { Greift e5 an. } 2... d5 { Der Elefant: Du greifst sofort e4 an. [%cal Gd5e4] [%hint Greif das Zentrum sofort mit dem Damenbauern an.] } 3. Nc3 { Schwarz opfert Bauern für Tempo. Droht: exd5. } 3... d4 { Der Springer c3 wird angegriffen. [%cal Gd4c3] [%hint Der Bauer vertreibt den Springer.] } 4. Nxe5 $2 { Weiß schlägt e5 und hofft auf dxc3. } 4... Qe7 { Doppelangriff auf e5 und e4 mit Druck. [%cal Gd8e7,Ge7e5] [%hint Die Dame deckt und übt Druck aus.] } 5. f4 { Schwarz holt e5 mit der Dame-Manöver. Droht: Lc4. } 5... dxc3 { Du nimmst den Springer und behältst den Druck. [%cal Gd4c3] [%hint Nimm den Springer.] } 6. Qf3 { Schwarz fesselt, Weiß stellt die Dame. Droht: bxc3. } 6... f6 { Der Bauer greift den Springer an. [%cal Gf7f6] [%hint Greif den Springer mit dem Bauern an.] } 7. Nc4 { Schwarz opfert, Weiß zieht den Springer. Droht: bxc3. } 7... cxd2+ { Mit Schach und Figurengewinn. [%cal Gc3d2] [%hint Schlag mit Schach und gewinne Material.] } 8. Bxd2 { Schwarz gibt Schach. Droht: 0-0-0. } 8... Nc6 { Entwickelt dich mit Mehrmaterial. [%cal Gb8c6] [%hint Entwickle den Damenspringer.] } 9. Na5 { Schwarz greift c4 an. Droht: Sxc6. } 9... Bd7 { Der Läufer entwickelt sich. [%cal Gc8d7] [%hint Entwickle den Läufer.] } 10. Nxb7 { Schwarz entwickelt. Droht: 0-0-0. } 10... Rb8 { Der Turm greift den Springer an. [%cal Ga8b8,Gb8b7] [%hint Der Turm greift den Springer an.] } 11. Ba6 { Weiß zieht den Turm. Droht: 0-0-0. } 11... Nb4 { Der Springer greift die Dame an. [%cal Gc6b4,Gb4a6] [%hint Der Springer greift die Dame an.] } *

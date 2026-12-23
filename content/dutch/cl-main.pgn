@@ -1,15 +1,4 @@
 [Event "Dutch: Klassisch 7.0-0 De8"]
 [Result "*"]
 
-1. d4 f5 { [%hint Kontrolliere e4 mit dem Flügelbauern.] }
-2. c4 Nf6 { [%hint Entwickle den Springer, er deckt e4.] }
-3. g3 e6 { Klassisch: flexibel mit ...e6 und ...Le7. [%hint Öffne den Läufer f8 und stütze d5.] }
-4. Bg2 Be7 { [%hint Entwickle den Läufer und bereite die Rochade vor.] }
-5. Nc3 O-O { [%hint Bring den König in Sicherheit.] }
-6. Nf3 d6 { Stützt e5 und hält den Aufbau flexibel. [%hint Stütze e5 und halte den Aufbau flexibel.] }
-7. O-O Qe8 { Dame nach h5 oder g6, Druck auf e4. [%cal Gd8e8,Ge8h5] [%hint Die Dame wandert zum Königsflügel.] }
-8. Re1 Qh5 { Druck auf f3 und e2. [%cal Gh5f3] [%hint Die Dame übt Druck am Königsflügel aus.] }
-9. e4 fxe4 { [%hint Nimm den Bauern in der Mitte.] }
-10. Nxe4 Nxe4 { [%hint Tausche die Figur im Zentrum.] }
-11. Rxe4 Nc6 { Entwickelt mit Druck auf d4. [%cal Gc6d4] [%hint Entwickle den Springer mit Druck auf d4.] }
-*
+1. d4 { Weiß besetzt die Mitte. } 1... f5 { Schwarz nimmt e4 ins Visier. [%hint Kontrolliere e4 mit dem Flügelbauern.] } 2. c4 { Weiß nimmt Raum. } 2... Nf6 { Schwarz entwickelt. [%hint Entwickle den Springer, er deckt e4.] } 3. g3 { Weiß fianchettiert. } 3... e6 { Klassisch: flexibel mit ...e6 und ...Le7. [%hint Öffne den Läufer f8 und stütze d5.] } 4. Bg2 { Schwarz stützt f5. } 4... Be7 { Schwarz stellt den Läufer. [%hint Entwickle den Läufer und bereite die Rochade vor.] } 5. Nc3 { Weiß entwickelt. } 5... O-O { Schwarz rochiert. [%hint Bring den König in Sicherheit.] } 6. Nf3 { Weiß entwickelt. } 6... d6 { Stützt e5 und hält den Aufbau flexibel. [%hint Stütze e5 und halte den Aufbau flexibel.] } 7. O-O { Schwarz hält die Struktur. } 7... Qe8 { Dame nach h5 oder g6, Druck auf e4. [%cal Gd8e8,Ge8h5] [%hint Die Dame wandert zum Königsflügel.] } 8. Re1 { Die Dame will nach h5. } 8... Qh5 { Druck auf f3 und e2. [%cal Gh5f3] [%hint Die Dame übt Druck am Königsflügel aus.] } 9. e4 { Weiß öffnet mit e4. Droht: exf5. } 9... fxe4 { Weiß nimmt zurück. Droht: exf3. [%hint Nimm den Bauern in der Mitte.] } 10. Nxe4 { Schwarz tauscht auf e4. Droht: Seg5. } 10... Nxe4 { Weiß holt zurück. Droht: d5. [%hint Tausche die Figur im Zentrum.] } 11. Rxe4 { Weiß nimmt mit dem Turm. } 11... Nc6 { Entwickelt mit Druck auf d4. [%cal Gc6d4] [%hint Entwickle den Springer mit Druck auf d4.] } *

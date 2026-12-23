@@ -1,13 +1,4 @@
 [Event "Englund-Gambit: die Damenfalle"]
 [Result "*"]
 
-1. d4 e5 { Das Englund-Gambit: Schwarz opfert den e-Bauern für schnelles Figurenspiel. [%hint Der Königsbauer zwei Felder, auch wenn er hängt.] }
-2. dxe5 Nc6 { Greift e5 an und entwickelt. [%cal Gc6e5] [%hint Greif den Bauern e5 mit einer Figur an.] }
-3. Nf3 Qe7 { Die Dame greift e5 an und bereitet ...Db4+ vor. [%cal Ge7e5,Ge7b4] [%hint Die Dame greift e5 an.] }
-4. Bf4 Qb4+ { Schach und Angriff auf b2: Die Gabel. [%cal Gb4b2] [%hint Gib Schach und greif dabei b2 an.] }
-5. Bd2 Qxb2 { Der Bauer b2 fällt. [%hint Schlag auf b2.] }
-6. Bc3 { Ein Fehler: Weiß greift die Dame an, übersieht aber ...Lb4. }
-6... Bb4 { Fesselt den Lc3 und deckt die Dame. [%cal Gb4c3] [%hint Fessle den Läufer, der deine Dame angreift.] }
-7. Qd2 Bxc3 { [%hint Schlag den Läufer.] }
-8. Qxc3 Qc1# { Matt: Der König kann nicht weg, die Dame d1 fehlt. [%hint Die Dame gibt Schach auf der Grundreihe.] }
-*
+1. d4 { Weiß besetzt die Mitte. } 1... e5 { Das Englund-Gambit: Schwarz opfert den e-Bauern für schnelles Figurenspiel. [%hint Der Königsbauer zwei Felder, auch wenn er hängt.] } 2. dxe5 { Das Englund-Gambit: Schwarz greift sofort d4 an. } 2... Nc6 { Greift e5 an und entwickelt. [%cal Gc6e5] [%hint Greif den Bauern e5 mit einer Figur an.] } 3. Nf3 { Schwarz greift e5 an. Droht: e4. } 3... Qe7 { Die Dame greift e5 an und bereitet ...Db4+ vor. [%cal Ge7e5,Ge7b4] [%hint Die Dame greift e5 an.] } 4. Bf4 { Schwarz greift e5 an. Droht: Sc3. } 4... Qb4+ { Schach und Angriff auf b2: Die Gabel. [%cal Gb4b2] [%hint Gib Schach und greif dabei b2 an.] } 5. Bd2 { Schwarz gibt Schach und zielt auf b2. Droht: Lxb4. } 5... Qxb2 { Der Bauer b2 fällt. [%hint Schlag auf b2.] } 6. Bc3 { Ein Fehler: Weiß greift die Dame an, übersieht aber ...Lb4. } 6... Bb4 { Fesselt den Lc3 und deckt die Dame. [%cal Gb4c3] [%hint Fessle den Läufer, der deine Dame angreift.] } 7. Qd2 { Schwarz holt b2, Weiß blockt. Droht: Lxb2. } 7... Bxc3 { Schwarz fesselt, Weiß nimmt zurück. Droht: Dc1#. [%hint Schlag den Läufer.] } 8. Qxc3 { Schwarz tauscht. Droht: Dxb2. } 8... Qc1# { Matt: Der König kann nicht weg, die Dame d1 fehlt. [%hint Die Dame gibt Schach auf der Grundreihe.] } *

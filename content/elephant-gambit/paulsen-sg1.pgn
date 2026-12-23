@@ -1,17 +1,4 @@
 [Event "Elephant Gambit: 4.Sg1 Dxd5: Paulsen mit ...De5 und ...Lb4"]
 [Result "*"]
 
-1. e4 { Der Königsbauer zwei Felder. }
-1... e5 { Spiegelt Weiß: Du kämpfst um die Mitte. [%hint Spiegle den Zug des Gegners.] }
-2. Nf3 { Greift e5 an. }
-2... d5 { Der Elefant: Du greifst sofort e4 an. [%cal Gd5e4] [%hint Greif das Zentrum sofort mit dem Damenbauern an.] }
-3. exd5 { Weiß nimmt den Bauern. }
-3... e4 { Gambit: Der Bauer vertreibt den Springer. [%cal Ge4f3] [%hint Vertreib den Springer mit dem Bauern.] }
-4. Ng1 { Weiß zieht den Springer zurück und wartet. }
-4... Qxd5 { Die Dame holt den Bauern und drückt auf d2. [%cal Gd5d2,Gd5a2] [%hint Nimm den Bauern sofort zurück.] }
-( 4... Nf6 )
-5. Nc3 Qe5 { Die Dame weicht aus und schaut auf h2 und c3. [%cal Ge5h2,Ge5c3] [%hint Zieh die angegriffene Dame aktiv weg.] }
-( 5... Qe6 )
-6. Qe2 Nf6 { Der Springer entwickelt sich und deckt e4. [%cal Gf6e4] [%hint Stütze deinen Zentrumsbauern mit einer Figur.] }
-7. d3 Bb4 { Die Fessel des Sc3 hält den Bauern e4. [%cal Gb4c3] [%hint Fessle den Verteidiger vor dem weißen König.] }
-*
+1. e4 { Der Königsbauer zwei Felder. } 1... e5 { Spiegelt Weiß: Du kämpfst um die Mitte. [%hint Spiegle den Zug des Gegners.] } 2. Nf3 { Greift e5 an. } 2... d5 { Der Elefant: Du greifst sofort e4 an. [%cal Gd5e4] [%hint Greif das Zentrum sofort mit dem Damenbauern an.] } 3. exd5 { Weiß nimmt den Bauern. } 3... e4 { Gambit: Der Bauer vertreibt den Springer. [%cal Ge4f3] [%hint Vertreib den Springer mit dem Bauern.] } 4. Ng1 { Weiß zieht den Springer zurück und wartet. } 4... Qxd5 { Die Dame holt den Bauern und drückt auf d2. [%cal Gd5d2,Gd5a2] [%hint Nimm den Bauern sofort zurück.] } ( 4... Nf6 ) 5. Nc3 { Weiß zieht den Springer zurück. Droht: Sxd5. } 5... Qe5 { Die Dame weicht aus und schaut auf h2 und c3. [%cal Ge5h2,Ge5c3] [%hint Zieh die angegriffene Dame aktiv weg.] } ( 5... Qe6 ) 6. Qe2 { Schwarz stellt die Dame. Droht: Sf3. } 6... Nf6 { Der Springer entwickelt sich und deckt e4. [%cal Gf6e4] [%hint Stütze deinen Zentrumsbauern mit einer Figur.] } 7. d3 { Schwarz entwickelt. Droht: Sf3. } 7... Bb4 { Die Fessel des Sc3 hält den Bauern e4. [%cal Gb4c3] [%hint Fessle den Verteidiger vor dem weißen König.] } *

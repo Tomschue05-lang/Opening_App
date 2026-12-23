@@ -1,13 +1,4 @@
 [Event "Dutch: Nimzo-Holländisch 3.Sc3 Lb4"]
 [Result "*"]
 
-1. d4 f5 { [%hint Kontrolliere e4 mit dem Flügelbauern.] }
-2. c4 Nf6 { [%hint Entwickle den Springer, er deckt e4.] }
-3. Nc3 e6 { [%hint Öffne den Läufer f8 und stütze d5.] }
-4. Nf3 Bb4 { Fesselt den Sc3 und kontrolliert e4. [%cal Gb4c3] [%hint Fessle den gegnerischen Springer.] }
-5. Qc2 O-O { [%hint Bring den König in Sicherheit.] }
-6. a3 Bxc3+ { [%hint Tausche Läufer gegen Springer.] }
-7. Qxc3 b6 { Läufer nach b7, Druck auf e4. [%cal Gc8b7] [%hint Bereite die lange Diagonale für den Läufer vor.] }
-8. Bg5 Bb7 { [%hint Bring den Läufer auf die lange Diagonale.] }
-9. e3 h6 { Fragt den Läufer. [%csl Yg5] [%hint Frag den Läufer.] }
-*
+1. d4 { Weiß besetzt die Mitte. } 1... f5 { Schwarz nimmt e4 ins Visier. [%hint Kontrolliere e4 mit dem Flügelbauern.] } 2. c4 { Weiß nimmt Raum. } 2... Nf6 { Schwarz entwickelt. [%hint Entwickle den Springer, er deckt e4.] } 3. Nc3 { Weiß entwickelt. } 3... e6 { Schwarz stützt f5. [%hint Öffne den Läufer f8 und stütze d5.] } 4. Nf3 { Weiß entwickelt. } 4... Bb4 { Fesselt den Sc3 und kontrolliert e4. [%cal Gb4c3] [%hint Fessle den gegnerischen Springer.] } 5. Qc2 { Schwarz fesselt. } 5... O-O { Weiß rochiert. [%hint Bring den König in Sicherheit.] } 6. a3 { Weiß fragt den Läufer. Droht: axb4. } 6... Bxc3+ { Schwarz tauscht auf c3. [%hint Tausche Läufer gegen Springer.] } 7. Qxc3 { Weiß nimmt mit der Dame. } 7... b6 { Läufer nach b7, Druck auf e4. [%cal Gc8b7] [%hint Bereite die lange Diagonale für den Läufer vor.] } 8. Bg5 { Schwarz bereitet ...Lb7. } 8... Bb7 { Schwarz stellt den Läufer. [%hint Bring den Läufer auf die lange Diagonale.] } 9. e3 { Weiß stützt d4. } 9... h6 { Fragt den Läufer. [%csl Yg5] [%hint Frag den Läufer.] } *

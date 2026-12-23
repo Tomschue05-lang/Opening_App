@@ -44,3 +44,10 @@ text: Die Falle: Nach 5.Sc3? schlägt ...Dxe5 eine Figur.
 ## Risiken
 - Gegen 3.Sxe5 stehst du schlechter, aber mit Gegenspiel.
 - Spiel nicht blind ...e4 gegen jede Antwort.
+
+## Fallen und Strafen
+- **Frühes Dh5 gegen f7**: ...De7 oder ...g6 deckt und gewinnt Tempo.
+- **Ungedeckte Figuren auf e5**: ...De7 holt sie oft zurück.
+
+## Praxis statt Engine
+Objektiv fragwürdig (Engine mag Weiß). Auf 500–1800 Elo erzeugt das Gambit trotzdem Fehler. Nur spielen, wenn du Verwicklungen magst.

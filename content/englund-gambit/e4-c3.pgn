@@ -1,14 +1,4 @@
 [Event "Englund: 2.e4 3.c3 (Danish abgelehnt)"]
 [Result "*"]
 
-1. d4 e5 { [%hint Der Königsbauer zwei Felder.] }
-2. e4 exd4 { [%hint Schlag auf d4.] }
-3. c3 { Das Danish Gambit. }
-3... d5 { Lehn ab: Greif e4 an. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
-4. exd5 Qxd5 { [%hint Nimm mit der Dame zurück.] }
-5. cxd4 Nc6 { Druck auf d4. [%cal Gc6d4] [%hint Greif d4 mit dem Springer an.] }
-6. Nf3 Bg4 { Fesselt den Verteidiger von d4. [%cal Gg4d1] [%hint Fessle den Springer f3.] }
-7. Be2 Bb4+ { [%hint Gib Schach mit dem Läufer.] }
-8. Nc3 Bxf3 { [%hint Schlag den Springer f3.] }
-9. Bxf3 Qc4 { Die Dame verhindert die kurze Rochade. [%cal Gc4f1] [%hint Weich mit der Dame aus, kontrolliere f1.] }
-*
+1. d4 { Weiß besetzt die Mitte. } 1... e5 { Schwarz nimmt den Turm. Droht: exd4. [%hint Der Königsbauer zwei Felder.] } 2. e4 { Schwarz kontert im Zentrum. Droht: dxe5. } 2... exd4 { Schwarz schlägt zurück. [%hint Schlag auf d4.] } 3. c3 { Das Danish Gambit. } 3... d5 { Lehn ab: Greif e4 an. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] } 4. exd5 { Weiß hält dagegen, Schwarz gibt Gegenspiel. } 4... Qxd5 { Schwarz zentralisiert die Dame. Droht: Sc6. [%hint Nimm mit der Dame zurück.] } 5. cxd4 { Weiß nimmt zurück. } 5... Nc6 { Druck auf d4. [%cal Gc6d4] [%hint Greif d4 mit dem Springer an.] } 6. Nf3 { Schwarz entwickelt. Droht: Sc3. } 6... Bg4 { Fesselt den Verteidiger von d4. [%cal Gg4d1] [%hint Fessle den Springer f3.] } 7. Be2 { Schwarz fesselt. Droht: Sc3. } 7... Bb4+ { Schwarz gibt Schach. [%hint Gib Schach mit dem Läufer.] } 8. Nc3 { Weiß blockt. Droht: 0-0. } 8... Bxf3 { Schwarz tauscht. Droht: Lxe2. [%hint Schlag den Springer f3.] } 9. Bxf3 { Weiß nimmt zurück. Droht: Lxd5. } 9... Qc4 { Die Dame verhindert die kurze Rochade. [%cal Gc4f1] [%hint Weich mit der Dame aus, kontrolliere f1.] } *

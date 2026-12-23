@@ -1,15 +1,4 @@
 [Event "Elephant Gambit: 3.d4 dxe4 4.Sxe5"]
 [Result "*"]
-1. e4 { Der Königsbauer zwei Felder. } 1... e5 { Spiegelt Weiß: Du kämpfst um die Mitte. [%hint Spiegle den Zug des Gegners.] }
-2. Nf3 { Greift e5 an. } 2... d5 { Der Elefant: Du greifst sofort e4 an. [%cal Gd5e4] [%hint Greif das Zentrum sofort mit dem Damenbauern an.] }
-3. d4 3... dxe4 { Du schlägst e4 und greifst den Springer an. [%cal Gd5e4] [%hint Nimm den Bauern und öffne die d-Linie.] }
-4. Nxe5 4... Nd7 { Du trittst den Springer und bereitest ...Sxe5 vor. [%cal Gb8d7] [%hint Der Springer bereitet den Tausch auf e5 vor.] }
-5. Qh5 5... g6 { Du jagst die Dame. [%cal Gg7g6] [%hint Vertreib die Dame mit einem Bauernzug.] }
-6. Qe2 6... Bg7 { Fianchetto, der Läufer zielt auf e5. [%cal Gf8g7] [%hint Bring den Läufer ins Fianchetto.] }
-7. Nc3 7... Ngf6 { Entwickelt. [%cal Gg8f6] [%hint Entwickle den Königsspringer.] }
-8. Bg5 8... O-O { Du rochierst kurz. [%cal Ge8g8] [%hint Bring den König in Sicherheit.] }
-9. O-O-O 9... h6 { Du fragst den Läufer. [%hint Frag den Läufer.] }
-10. Bh4 10... Qe8 { Die Dame deckt den Springer d7. [%cal Gd8e8] [%hint Die Dame deckt den Springer.] }
-11. Nxd7 11... Qxd7 { Du tauschst den Springer ab. [%hint Hol die Figur mit der Dame zurück.] }
-12. Bxf6 12... Bxf6 { Das Läuferpaar zielt auf d4. [%cal Gg7f6] [%hint Schlag zurück und behalte das Läuferpaar.] }
-*
+
+1. e4 { Der Königsbauer zwei Felder. } 1... e5 { Spiegelt Weiß: Du kämpfst um die Mitte. [%hint Spiegle den Zug des Gegners.] } 2. Nf3 { Greift e5 an. } 2... d5 { Der Elefant: Du greifst sofort e4 an. [%cal Gd5e4] [%hint Greif das Zentrum sofort mit dem Damenbauern an.] } 3. d4 { Weiß tauscht nicht und öffnet mit d4. Droht: exd5. } 3... dxe4 { Du schlägst e4 und greifst den Springer an. [%cal Gd5e4] [%hint Nimm den Bauern und öffne die d-Linie.] } 4. Nxe5 { Schwarz nimmt e4, Weiß holt e5. Droht: Lc4. } 4... Nd7 { Du trittst den Springer und bereitest ...Sxe5 vor. [%cal Gb8d7] [%hint Der Springer bereitet den Tausch auf e5 vor.] } 5. Qh5 { Schwarz greift den Springer an. Droht: Dxf7#. } 5... g6 { Du jagst die Dame. [%cal Gg7g6] [%hint Vertreib die Dame mit einem Bauernzug.] } 6. Qe2 { Schwarz deckt f7. Droht: Sc3. } 6... Bg7 { Fianchetto, der Läufer zielt auf e5. [%cal Gf8g7] [%hint Bring den Läufer ins Fianchetto.] } 7. Nc3 { Schwarz stellt den Läufer und greift e5. Droht: Sxe4. } 7... Ngf6 { Entwickelt. [%cal Gg8f6] [%hint Entwickle den Königsspringer.] } 8. Bg5 { Schwarz entwickelt. Droht: Sxe4. } 8... O-O { Du rochierst kurz. [%cal Ge8g8] [%hint Bring den König in Sicherheit.] } 9. O-O-O { Schwarz rochiert. Droht: Sxe4. } 9... h6 { Du fragst den Läufer. [%hint Frag den Läufer.] } 10. Bh4 { Schwarz fragt den Läufer. Droht: Sxe4. } 10... Qe8 { Die Dame deckt den Springer d7. [%cal Gd8e8] [%hint Die Dame deckt den Springer.] } 11. Nxd7 { Schwarz bereitet die Fesselung vor. Droht: Sxf6+. } 11... Qxd7 { Du tauschst den Springer ab. [%hint Hol die Figur mit der Dame zurück.] } 12. Bxf6 { Schwarz nimmt zurück. Droht: Lxg7. } 12... Bxf6 { Das Läuferpaar zielt auf d4. [%cal Gg7f6] [%hint Schlag zurück und behalte das Läuferpaar.] } *

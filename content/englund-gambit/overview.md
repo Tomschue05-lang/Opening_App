@@ -45,3 +45,10 @@ text: Die Hauptfalle: Nach 8.Dxc3 setzt ...Dc1 matt.
 - Spiel das Gambit nicht gegen starke Gegner in langen Partien.
 - Lauf nicht mit der Dame Bauern hinterher, wenn Weiß entwickelt ist.
 - Wenn Weiß 4.Dd5 oder 4.Sc3 spielt, musst du genau weiterspielen.
+
+## Fallen und Strafen
+- **...De7, ...Db4+, Dxb2**: Weiß muss genau reagieren (Lc3 und Sc3), sonst gewinnt Schwarz den Turm.
+- **Verteidigt Weiß richtig**, bist du schlechter. Kenne die Rückzüge.
+
+## Praxis statt Engine
+Für schnelle Partien eine Falle, keine Grundlage. Im Turnier besser 1...d5 oder 1...Sf6.

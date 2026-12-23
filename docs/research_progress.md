@@ -21,11 +21,11 @@ Ablauf je Opening: 1. jeder Halbzug mit Idee und Drohung, 2. häufige Amateurfeh
 | 13 | Closed Sicilian (`closed-sicilian`) | Weiß | 10 | 1 | fertig (Engine-Drohungen) |
 | 14 | Colle System (`colle`) | Weiß | 10 | 1 | fertig (Engine-Drohungen) |
 | 15 | Danish Gambit (`danish-gambit`) | Weiß | 11 | 1 | fertig (Engine-Drohungen) |
-| 16 | Dutch Defense (`dutch`) | Schwarz | 11 | 0 | offen |
-| 17 | Elephant Gambit (`elephant-gambit`) | Schwarz | 12 | 0 | offen |
+| 16 | Dutch Defense (`dutch`) | Schwarz | 11 | 1 | fertig (Engine-Drohungen) |
+| 17 | Elephant Gambit (`elephant-gambit`) | Schwarz | 12 | 1 | fertig (Engine-Drohungen) |
 | 18 | English Opening (`english`) | Weiß | 11 | 0 | offen |
-| 19 | Englund Gambit (`englund-gambit`) | Schwarz | 8 | 0 | offen |
-| 20 | Four Knights Game (`four-knights`) | Weiß | 9 | 0 | offen |
+| 19 | Englund Gambit (`englund-gambit`) | Schwarz | 8 | 1 | fertig (Engine-Drohungen) |
+| 20 | Four Knights Game (`four-knights`) | Weiß | 9 | 1 | fertig (Engine-Drohungen) |
 | 21 | French Defense (`french`) | Schwarz | 13 | 0 | offen |
 | 22 | Grünfeld Defense (`gruenfeld`) | Schwarz | 7 | 0 | offen |
 | 23 | Italian Game (`italian`) | Weiß | 19 | 0 | offen |
