@@ -75,3 +75,11 @@ seite: schwarz
 - Wer nur abwartet, lässt Weiß ungestört angreifen: Spiel rechtzeitig ...c5.
 - Nach 4...Sd7 5.De2 ist 5...Sgf6?? 6.Sd6 matt, denn dein e-Bauer darf nicht schlagen: Hinter ihm steht der König, vor ihm auf der e-Linie die De2. Spiel zuerst ...Sdf6 oder ...e6.
 - Achte auf Opfer auf e6 und f7.
+
+## Fallen und Strafen
+- **4...Sd7 und zu frühes ...h6**: 5.Sg5 droht 6.Lc4 und Sxf7, erst ...Sgf6 und ...e6.
+- **2.Sc3/2.Sf3 mit frühem Qf3**: Der Plan ...Lf5/...Lg4, ...e6 reicht, kein Angriff nötig.
+- **Vorstoß 3.e5**: ...Lf5, ...e6, ...c5 und der Springer nach c6; nimm b2 nur, wenn du die Damen tauschen kannst.
+
+## Praxis statt Engine
+Caro-Kann ist solide: Weiß hat selten mehr als +0,3. Auf 500–1800 Elo gewinnst du über die bessere Struktur, nicht über Angriff.
