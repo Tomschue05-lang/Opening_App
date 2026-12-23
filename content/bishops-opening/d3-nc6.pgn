@@ -1,4 +1,21 @@
 [Event "Läuferspiel: Läuferspiel: d3 gegen ...Nc6"]
 [Result "*"]
 
-1. e4 { Der Königsbauer zwei Felder. [%hint Besetze das Zentrum mit dem e-Bauern.] } 1... e5 { Schwarz nimmt das Zentrum symmetrisch. Droht: ...Sf6 gegen e4. } 2. Bc4 { Läufer auf die Diagonale gegen f7. [%hint Der Läufer zielt auf einen Bauern.] } 2... Nf6 { Schwarz greift e4 an. Droht: ...Sxe4. } 3. d3 { Solide: e4 gedeckt, Weg für Lc1 frei. [%hint Stütze das Zentrum solide.] } 3... Nc6 { Schwarz entwickelt, statt sofort ...d5 zu spielen. } 4. Nf3 { Entwickeln mit Druck auf e5. [%hint Der Königsspringer kommt ins Spiel.] } 4... Be7 { Schwarz entwickelt solide. Droht: ...d5. } 5. O-O { Rochiere früh. [%hint Bring den König in Sicherheit.] } 5... O-O { Schwarz ist fertig. Droht: ...d5. } 6. c3 { Bereitet d4 vor. [%hint Greif das Zentrum von der Flanke an.] } 6... d6 { Schwarz stützt e5. Droht: ...Sa5 gegen den Läufer. } 7. Re1 { Turm hinter e4, später d4. [%hint Verbinde die Türme.] } 7... a6 { Schwarz nimmt b5. Droht: ...Sa5 und ...c5. } 8. Bb3 { Der Läufer hält die Diagonale. [%hint Der Läufer zielt auf einen Bauern.] } 8... Na5 { Schwarz greift deinen Läufer an. Droht: ...Sxb3. } 9. Bc2 { Der Läufer bleibt aktiv. [%hint Weich mit dem Läufer aus.] } *
+1. e4 { Der Königsbauer zwei Felder. [%hint Besetze das Zentrum mit dem e-Bauern.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Bc4 { Läufer auf die Diagonale gegen f7. [%hint Der Läufer zielt auf einen Bauern.] }
+2... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
+3. d3 { Solide: e4 gedeckt, Weg für Lc1 frei. [%hint Stütze das Zentrum solide.] }
+3... Nc6 { Schwarz deckt e5 und kontrolliert d4. }
+4. Nf3 { Entwickeln mit Druck auf e5. [%hint Der Königsspringer kommt ins Spiel.] }
+4... Be7 { Schwarz verhindert Sg5 und macht die Rochade frei. }
+5. O-O { Rochiere früh. [%hint Bring den König in Sicherheit.] }
+5... O-O { Schwarz ist sicher. Du baust jetzt mit c3 das Zentrum auf. }
+6. c3 { Bereitet d4 vor. [%hint Greif das Zentrum von der Flanke an.] }
+6... d6 { Schwarz stützt e5. Droht: ...Sa5 gegen den Läufer. }
+7. Re1 { Turm hinter e4, später d4. [%hint Verbinde die Türme.] }
+7... a6 { Schwarz plant Sa5, um deinen Läufer abzutauschen. }
+8. Bb3 { Der Läufer hält die Diagonale. [%hint Der Läufer zielt auf einen Bauern.] }
+8... Na5 { Der Springer jagt deinen Läufer. Droht: Sxb3. Du behältst ihn mit Lc2. [%cal Ra5b3] }
+9. Bc2 { Der Läufer bleibt aktiv. [%hint Weich mit dem Läufer aus.] }
+*

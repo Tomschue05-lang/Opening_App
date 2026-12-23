@@ -1,4 +1,16 @@
 [Event "Bird's Opening: 2...Lg4 3.e3 Sc6 4.Lb5 e6"]
 [Result "*"]
 
-1. f4 { Der Bauer kontrolliert e5 und baut die Stonewall-Struktur auf. [%cal Gf4e5] [%hint Der f-Bauer greift ins Zentrum ein.] } 1... d5 { Schwarz besetzt die Mitte und bremst e4. Droht: ...c5 und ...Sf6. } 2. Nf3 { Entwickeln und e5 kontrollieren. [%cal Gf3e5] [%hint Entwickle den Königsspringer aktiv.] } 2... Bg4 { Der Läufer greift deinen Sf3 an. [%cal Rg4f3] } 3. e3 { Du öffnest den Lf1 und bleibst solide. [%csl Yd4] [%hint Bereite die Läuferentwicklung vor.] } 3... Nc6 { Schwarz fesselt und stützt ...e5. Droht: ...Lxf3. } 4. Bb5 { Der Sc6 kann sich nun nicht rühren. [%cal Gb5e8] [%hint Nutze die Fesselung gegen den König.] } ( 4. Be2 ) 4... e6 { Schwarz hält d5 und öffnet den Läufer. } 5. Bxc6+ { Läufer gegen Springer: Du schwächst die Bauern. [%csl Yc6] [%hint Schlag den gefesselten Springer.] } 5... bxc6 { Schwarz nimmt mit dem Bauern und behält das Läuferpaar. Droht: ...Lxf3. } 6. O-O { Nach dem Tausch bringst du den König unter. [%hint Jetzt ist der König dran.] } *
+1. f4 { Der Bauer kontrolliert e5 und baut die Stonewall-Struktur auf. [%cal Gf4e5] [%hint Der f-Bauer greift ins Zentrum ein.] }
+1... d5 { Schwarz besetzt die Mitte und bremst e4. Droht: ...c5 und ...Sf6. }
+2. Nf3 { Entwickeln und e5 kontrollieren. [%cal Gf3e5] [%hint Entwickle den Königsspringer aktiv.] }
+2... Bg4 { Der Läufer greift deinen Sf3 an. [%cal Rg4f3] }
+3. e3 { Du öffnest den Lf1 und bleibst solide. [%csl Yd4] [%hint Bereite die Läuferentwicklung vor.] }
+3... Nc6 { Schwarz fesselt und stützt ...e5. Droht: ...Lxf3. }
+4. Bb5 { Der Sc6 kann sich nun nicht rühren. [%cal Gb5e8] [%hint Nutze die Fesselung gegen den König.] }
+( 4. Be2 )
+4... e6 { Schwarz stützt d5 und öffnet dem Lf8 den Weg, lässt aber den Doppelbauern zu. }
+5. Bxc6+ { Läufer gegen Springer: Du schwächst die Bauern. [%csl Yc6] [%hint Schlag den gefesselten Springer.] }
+5... bxc6 { Schwarz bekommt Doppelbauern auf der c-Linie. Sie sind dein Ziel für das Endspiel. }
+6. O-O { Nach dem Tausch bringst du den König unter. [%hint Jetzt ist der König dran.] }
+*

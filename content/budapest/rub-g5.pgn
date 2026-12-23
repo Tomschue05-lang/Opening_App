@@ -1,4 +1,22 @@
 [Event "Budapest Gambit: 4.Lf4 g5: Läufer wird gejagt"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum. Droht: e4. } 1... Nf6 { Du antwortest auf 1.d4 mit dem Springer. [%hint Der Königsspringer kommt ins Spiel.] } 2. c4 { Weiß nimmt Raum. Droht: Sc3 und e4. } 2... e5 { Das Budapester Gambit: du opferst den e-Bauern für schnelle Entwicklung. [%cal Ge7e5] [%hint Greif das Zentrum mit dem e-Bauern an.] } 3. dxe5 { Weiß nimmt das Gambit an. Droht: exf6. } 3... Ng4 { Der Springer greift e5 an und zielt auf f2. [%cal Gg4e5,Gg4f2] [%hint Weich mit dem Springer aus.] } 4. Bf4 { Weiß entwickelt den Läufer und deckt e5. Droht: h3. } 4... g5 { Du jagst den Läufer. [%cal Gg7g5] [%hint Der Bauer greift den Läufer an.] } 5. Bg3 { Weiß zieht den Läufer zurück. Droht: h3. } 5... Bg7 { Der Läufer greift e5 an. [%hint Der Läufer nimmt die lange Diagonale.] } 6. Nf3 { Weiß entwickelt. Droht: h3. } 6... Nc6 { Noch ein Angriff auf e5. [%cal Gc6e5] [%hint Entwickle den Damenspringer aktiv.] } 7. Nc3 { Weiß entwickelt. Droht: h4. } 7... Ngxe5 { Du holst den Bauern zurück. [%hint Gewinn einen Bauern.] } 8. Nxe5 { Weiß tauscht. Droht: Sd3. } 8... Nxe5 { Du holst den Bauern zurück. [%hint Hol die Figur zurück.] } 9. e3 { Weiß stützt e3. Droht: h4. } 9... d6 { Der d-Bauer deckt e5. [%hint Der d-Bauer sichert die Mitte.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... Nf6 { Du antwortest auf 1.d4 mit dem Springer. [%hint Der Königsspringer kommt ins Spiel.] }
+2. c4 { Weiß nimmt Raum und kontrolliert d5. }
+2... e5 { Das Budapester Gambit: du opferst den e-Bauern für schnelle Entwicklung. [%cal Ge7e5] [%hint Greif das Zentrum mit dem e-Bauern an.] }
+3. dxe5 { Weiß nimmt den Bauern und greift den Springer an. Droht: exf6. [%cal Re5f6] }
+3... Ng4 { Der Springer greift e5 an und zielt auf f2. [%cal Gg4e5,Gg4f2] [%hint Weich mit dem Springer aus.] }
+4. Bf4 { Weiß deckt e5 mit dem Läufer. Droht: h3. [%cal Rh2h3] }
+4... g5 { Du jagst den Läufer. [%cal Gg7g5] [%hint Der Bauer greift den Läufer an.] }
+5. Bg3 { Der Läufer weicht aus und deckt e5. Droht: h3. [%cal Rh2h3] }
+5... Bg7 { Der Läufer greift e5 an. [%hint Der Läufer nimmt die lange Diagonale.] }
+6. Nf3 { Weiß deckt e5 zum zweiten Mal. Droht: h3. [%cal Rh2h3] }
+6... Nc6 { Noch ein Angriff auf e5. [%cal Gc6e5] [%hint Entwickle den Damenspringer aktiv.] }
+7. Nc3 { Weiß entwickelt. Bald kommt h4 gegen deinen Bauern g5. Droht: h4. [%cal Rh2h4] }
+7... Ngxe5 { Du holst den Bauern zurück. [%hint Gewinn einen Bauern.] }
+8. Nxe5 { Weiß tauscht, um den Angriff auf e5 zu brechen. }
+8... Nxe5 { Du holst den Bauern zurück. [%hint Hol die Figur zurück.] }
+9. e3 { Weiß öffnet dem Lf1 den Weg. Achte auf h4 und den Bauern g5. }
+9... d6 { Der d-Bauer deckt e5. [%hint Der d-Bauer sichert die Mitte.] }
+*

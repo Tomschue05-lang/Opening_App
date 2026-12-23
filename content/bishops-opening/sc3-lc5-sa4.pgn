@@ -1,4 +1,19 @@
 [Event "Bishop's Opening: 3.Sc3 Lc5 4.d3 und 7.Sa4"]
 [Result "*"]
 
-1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz nimmt das Zentrum symmetrisch. Droht: ...Sf6 gegen e4. } 2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] } 2... Nf6 { Schwarz greift e4 an. Droht: ...Sxe4. } 3. Nc3 { Entwickle den Damenspringer. [%hint Der Damenspringer kommt ins Spiel.] } 3... Bc5 { Schwarz entwickelt aktiv und schaut auf f2. [%cal Rc5f2] } 4. d3 { Stützt e4 und öffnet den Lc1. [%cal Gd3e4] [%hint Sichere das Zentrum ruhig ab.] } ( 4. Nf3 ) 4... d6 { Schwarz entwickelt solide. Droht: ...Sg4. } 5. h3 { Kein ...Lg4, dein Spiel bleibt ungestört. [%csl Yg4] [%hint Nimm dem Lc8 ein Feld.] } ( 5. Bg5 ) 5... Be6 { Schwarz bietet den Läufertausch an. Droht: ...Lxc4. } 6. Bxe6 { Du tauschst den starken Läufer und verdoppelst Bauern. [%cal Ge6f7] [%hint Beseitige den Läufer, der dir gegenübersteht.] } 6... fxe6 { Schwarz bekommt die f-Linie, aber Doppelbauern. } 7. Na4 { Der Springer jagt den Lc5. [%cal Ga4c5] [%hint Greif den starken Läufer an.] } *
+1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
+2... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
+3. Nc3 { Entwickle den Damenspringer. [%hint Der Damenspringer kommt ins Spiel.] }
+3... Bc5 { Schwarz entwickelt aktiv und schaut auf f2. [%cal Rc5f2] }
+4. d3 { Stützt e4 und öffnet den Lc1. [%cal Gd3e4] [%hint Sichere das Zentrum ruhig ab.] }
+( 4. Nf3 )
+4... d6 { Schwarz stützt e5 und den Lc5. Dein Sa4 fragt den Läufer gleich. }
+5. h3 { Kein ...Lg4, dein Spiel bleibt ungestört. [%csl Yg4] [%hint Nimm dem Lc8 ein Feld.] }
+( 5. Bg5 )
+5... Be6 { Schwarz bietet den Läufertausch an. Droht: ...Lxc4. }
+6. Bxe6 { Du tauschst den starken Läufer und verdoppelst Bauern. [%cal Ge6f7] [%hint Beseitige den Läufer, der dir gegenübersteht.] }
+6... fxe6 { Schwarz bekommt die f-Linie, aber Doppelbauern. }
+7. Na4 { Der Springer jagt den Lc5. [%cal Ga4c5] [%hint Greif den starken Läufer an.] }
+*

@@ -1,4 +1,18 @@
 [Event "Bird's Opening: 2...c5 3.e3 Sc6 4.Lb5 Ld7"]
 [Result "*"]
 
-1. f4 { Der Bauer kontrolliert e5 und baut die Stonewall-Struktur auf. [%cal Gf4e5] [%hint Der f-Bauer greift ins Zentrum ein.] } 1... d5 { Schwarz besetzt die Mitte und bremst e4. Droht: ...c5 und ...Sf6. } 2. Nf3 { Entwickeln und e5 kontrollieren. [%cal Gf3e5] [%hint Entwickle den Königsspringer aktiv.] } 2... c5 { Schwarz greift d4 an und will ...Sc6. } 3. e3 { Du stützt d4 und öffnest die Diagonale des Lf1. [%hint Stütze das Zentrum solide.] } 3... Nc6 { Der Springer kämpft mit um d4. [%cal Rc6d4] } 4. Bb5 { Du setzt den Verteidiger von d4 unter Druck. [%cal Gb5c6] [%hint Greif den Springer mit dem Läufer an.] } 4... Bd7 { Schwarz fesselt nichts, bereitet ...a6 und ...e6 vor. } 5. b3 { So kann der Lc1 nach b2 und zentral wirken. [%cal Gc1b2] [%hint Gib dem anderen Läufer ein Zuhause.] } ( 5. O-O ) 5... a6 { Schwarz stellt den Läufer in Frage. Droht: ...axb5. } 6. Bxc6 { Du räumst den Verteidiger ab, e5 wird frei. [%cal Gf3e5] [%hint Tausch, bevor du ins Zentrum springst.] } 6... Bxc6 { Schwarz tauscht und hält das Läuferpaar. } 7. Ne5 { Der Springer sitzt stark und greift den Lc6 an. [%cal Ge5c6] [%hint Besetz deinen Vorposten im Zentrum.] } *
+1. f4 { Der Bauer kontrolliert e5 und baut die Stonewall-Struktur auf. [%cal Gf4e5] [%hint Der f-Bauer greift ins Zentrum ein.] }
+1... d5 { Schwarz besetzt die Mitte und bremst e4. Droht: ...c5 und ...Sf6. }
+2. Nf3 { Entwickeln und e5 kontrollieren. [%cal Gf3e5] [%hint Entwickle den Königsspringer aktiv.] }
+2... c5 { Schwarz nimmt Raum und will mit d4 dein Zentrum verhindern. }
+3. e3 { Du stützt d4 und öffnest die Diagonale des Lf1. [%hint Stütze das Zentrum solide.] }
+3... Nc6 { Der Springer kämpft mit um d4. [%cal Rc6d4] }
+4. Bb5 { Du setzt den Verteidiger von d4 unter Druck. [%cal Gb5c6] [%hint Greif den Springer mit dem Läufer an.] }
+4... Bd7 { Schwarz fesselt nichts, bereitet ...a6 und ...e6 vor. }
+5. b3 { So kann der Lc1 nach b2 und zentral wirken. [%cal Gc1b2] [%hint Gib dem anderen Läufer ein Zuhause.] }
+( 5. O-O )
+5... a6 { Schwarz fragt den Läufer. Droht: axb5. [%cal Ra6b5] }
+6. Bxc6 { Du räumst den Verteidiger ab, e5 wird frei. [%cal Gf3e5] [%hint Tausch, bevor du ins Zentrum springst.] }
+6... Bxc6 { Schwarz nimmt zurück. Dafür gehört dir nun das Feld e5. }
+7. Ne5 { Der Springer sitzt stark und greift den Lc6 an. [%cal Ge5c6] [%hint Besetz deinen Vorposten im Zentrum.] }
+*

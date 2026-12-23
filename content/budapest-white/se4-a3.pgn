@@ -1,4 +1,22 @@
 [Event "Budapest Gambit: Fajarowicz 3...Se4 4.a3"]
 [Result "*"]
 
-1. d4 { Du nimmst dir das Zentrum und machst den Lc1 frei. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] } 1... Nf6 { Schwarz entwickelt den Springer nach f6. } 2. c4 { Der zweite Bauer nimmt Schwarz das Feld d5. [%cal Gc4d5] [%hint Nimm mit dem c-Bauern Raum.] } 2... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. Droht: exd4. } 3. dxe5 { Du nimmst den Bauern und greifst den Sf6 an. [%cal Ge5f6] [%hint Nimm das Geschenk an.] } ( 3. d5 $2 { Du lässt den Bauern liegen, und Schwarz steht nach ...Lb4+ bequem. } ) ( 3. Nc3 $2 { Schwarz tauscht auf d4 und gewinnt mit ...Sc6 Zeit gegen deine Dame. } ) 3... Ne4 { Der Springer weicht ins Zentrum aus und droht ...Lb4+. [%cal Rf8b4] } 4. a3 { Nimmt dem Lf8 das Schach auf b4. [%csl Yb4] [%hint Verhindere zuerst das störende Schach.] } ( 4. Nf3 ) 4... d6 { Schwarz zieht den Bauern nach d6 und greift den Bauern e5 an. Droht: dxe5. } 5. Qc2 { Die Dame fragt den Se4, wohin er will. [%cal Gc2e4] [%hint Greif den Springer im Zentrum an.] } 5... Nc5 { Schwarz zieht den Springer nach c5. Droht: dxe5. } 6. exd6 { Schwarz muss zurückschlagen, du behältst den Bauern. [%cal Gd6c7] [%hint Nimm den Bauern, der e5 angreift.] } 6... Bxd6 { Schwarz schlägt den Bauern auf d6 und gewinnt Material. Droht: Sc6. } 7. b4 { Vertreibt den Springer mit Tempo. [%cal Gb4c5] [%hint Jage den Springer mit einem Bauern.] } 7... Ne6 { Schwarz zieht den Springer nach e6. Droht: Sd4. } 8. Bb2 { Der Läufer zielt auf g7. [%cal Gb2g7] [%hint Nutze die lange Diagonale.] } *
+1. d4 { Du nimmst dir das Zentrum und machst den Lc1 frei. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... Nf6 { Schwarz kontrolliert e4 und wartet ab. }
+2. c4 { Der zweite Bauer nimmt Schwarz das Feld d5. [%cal Gc4d5] [%hint Nimm mit dem c-Bauern Raum.] }
+2... e5 { Schwarz opfert einen Bauern, um Zeit für die Entwicklung zu gewinnen. Droht: exd4. [%cal Re5d4] }
+3. dxe5 { Du nimmst den Bauern und greifst den Sf6 an. [%cal Ge5f6] [%hint Nimm das Geschenk an.] }
+( 3. d5? { Du lässt den Bauern liegen, und Schwarz steht nach ...Lb4+ bequem. } )
+( 3. Nc3? { Schwarz tauscht auf d4 und gewinnt mit ...Sc6 Zeit gegen deine Dame. } )
+3... Ne4 { Der Springer weicht ins Zentrum aus und droht ...Lb4+. [%cal Rf8b4] }
+4. a3 { Nimmt dem Lf8 das Schach auf b4. [%csl Yb4] [%hint Verhindere zuerst das störende Schach.] }
+( 4. Nf3 )
+4... d6 { Schwarz öffnet die Mitte und stützt den Rückzug nach c5. }
+5. Qc2 { Die Dame fragt den Se4, wohin er will. [%cal Gc2e4] [%hint Greif den Springer im Zentrum an.] }
+5... Nc5 { Der Springer weicht aus, denn deine Dame griff ihn an. }
+6. exd6 { Schwarz muss zurückschlagen, du behältst den Bauern. [%cal Gd6c7] [%hint Nimm den Bauern, der e5 angreift.] }
+6... Bxd6 { Schwarz holt den Bauern zurück und entwickelt. }
+7. b4 { Vertreibt den Springer mit Tempo. [%cal Gb4c5] [%hint Jage den Springer mit einem Bauern.] }
+7... Ne6 { Der Springer geht aus dem Angriff und hält c5 und d4 im Blick. }
+8. Bb2 { Der Läufer zielt auf g7. [%cal Gb2g7] [%hint Nutze die lange Diagonale.] }
+*

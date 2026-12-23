@@ -1,4 +1,21 @@
 [Event "Blackmar-Diemer: Vienna-Verteidigung 4...Lf5"]
 [Result "*"]
 
-1. d4 { Du besetzt das Zentrum. [%hint Besetze das Zentrum mit dem d-Bauern.] } 1... d5 { Schwarz besetzt ebenfalls die Mitte. Droht: ...c5. } 2. e4 { Das Gambit. [%cal Ge2e4] [%hint Greif das Zentrum mit dem e-Bauern an.] } 2... dxe4 { Das Gambit: Du opferst den e-Bauern für schnelle Entwicklung. Schwarz nimmt. } 3. Nc3 { Du entwickelst und greifst e4 an. [%cal Gc3e4] [%hint Entwickle den Damenspringer mit Druck.] } 3... Nf6 { Schwarz deckt e4. Droht: ...c6 und ...Lf5. } 4. f3 { Das Gambit. [%cal Gf2f3] [%hint Greif den e-Bauern im Zentrum an.] } 4... Bf5 { Schwarz bringt den Läufer mit Droh-Tempo heraus. Droht: ...exf3. } 5. g4 { Jagt den Läufer. [%cal Gg4f5] [%hint Vertreib den Läufer mit dem Bauern.] } 5... Bg6 { Schwarz weicht zurück. Droht: ...exf3. } 6. g5 { Vertreibt den Springer. [%cal Gg5f6] [%hint Vertreib den Springer mit dem Bauern.] } 6... Nfd7 { Schwarz zieht den Springer zurück. Droht: ...e5. } 7. fxe4 { Du hast den Bauern zurück. [%hint Tausche Bauern und öffne die f-Linie.] } 7... e6 { Schwarz schließt. Droht: ...Lb4. } 8. Nf3 { Du entwickelst und greifst an. [%hint Entwickle den Königsspringer aktiv.] } 8... Nc6 { Schwarz entwickelt. Droht: ...Lh5. } 9. Be3 { Du stützt d4 und bereitest Dd2 vor. [%hint Befreie den Läufer auf eine aktive Diagonale.] } *
+1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem d-Bauern.] }
+1... d5 { Schwarz besetzt ebenfalls die Mitte. Droht: ...c5. }
+2. e4 { Das Gambit. [%cal Ge2e4] [%hint Greif das Zentrum mit dem e-Bauern an.] }
+2... dxe4 { Das Gambit: Du opferst den e-Bauern für schnelle Entwicklung. Schwarz nimmt. }
+3. Nc3 { Du entwickelst und greifst e4 an. [%cal Gc3e4] [%hint Entwickle den Damenspringer mit Druck.] }
+3... Nf6 { Schwarz deckt den Bauern e4. }
+4. f3 { Das Gambit. [%cal Gf2f3] [%hint Greif den e-Bauern im Zentrum an.] }
+4... Bf5 { Schwarz hält den Mehrbauern mit dem Läufer. Du gewinnst Zeit mit g4. }
+5. g4 { Jagt den Läufer. [%cal Gg4f5] [%hint Vertreib den Läufer mit dem Bauern.] }
+5... Bg6 { Der Läufer weicht aus und schützt den König auf der Diagonale. }
+6. g5 { Vertreibt den Springer. [%cal Gg5f6] [%hint Vertreib den Springer mit dem Bauern.] }
+6... Nfd7 { Schwarz stellt den Springer passiv, statt ihn nach d5 zu bringen. Droht: e5. [%cal Re7e5] }
+7. fxe4 { Du hast den Bauern zurück. [%hint Tausche Bauern und öffne die f-Linie.] }
+7... e6 { Schwarz stoppt d5, lässt aber dein großes Zentrum stehen. }
+8. Nf3 { Du entwickelst und deckst h4 und d4. [%cal Gf3d4] [%hint Entwickle den Königsspringer aktiv.] }
+8... Nc6 { Schwarz greift d4 an. }
+9. Be3 { Du stützt d4. Mit Dd2 und 0-0-0 bist du fertig. [%cal Ge3d4] [%hint Befreie den Läufer auf eine aktive Diagonale.] }
+*

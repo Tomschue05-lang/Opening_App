@@ -1,4 +1,24 @@
 [Event "Caro-Kann: 2.Lc4 d5 4.Lb3: geschenktes Tempo"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. Droht: d4. } 1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] } 2. Bc4 { Weiß zielt auf f7. } 2... d5 { Du greifst den Läufer über den Bauern an. [%cal Gd5c4] [%hint Greif mit dem d-Bauern Läufer und e4 an.] } 3. exd5 { Weiß tauscht. Droht: Sc3 und d4. } 3... cxd5 { Der Läufer muss weg: ein Tempo für dich. [%cal Gd5c4] [%hint Nimm so zurück, dass der Läufer angegriffen wird.] } 4. Bb3 { Weiß zielt auf f7. Droht: d4. } 4... Nc6 { Kontrolliert d4 und e5. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] } 5. d4 { Weiß baut das Zentrum. Droht: Sf3. } 5... Bf5 { Der Läufer kommt vor ...e6 heraus. [%cal Gf5c2] [%hint Bring den Damenläufer auf die lange freie Diagonale.] } 6. Nf3 { Weiß entwickelt. Droht: 0-0. } 6... e6 { Stützt d5, denn der Lb3 drückt darauf. [%cal Rb3d5] [%hint Stütze d5 und öffne den Läufer f8.] } 7. O-O { Weiß rochiert. Droht: c3. } 7... Bd6 { Der Läufer kontrolliert e5 und zielt auf h2. [%cal Gd6h2] [%hint Entwickle den Königsläufer aktiv.] } 8. c3 { Weiß stützt d4. Droht: Te1. } 8... Nge7 { So bleibt der f-Bauer frei, du brauchst ihn gleich. [%hint Entwickle den zweiten Springer so, dass der f-Bauer frei bleibt.] } 9. Bg5 { Weiß entwickelt. Droht: Te1. } 9... Qc7 { Die Dame weicht der Fesselung aus. [%hint Zieh die Dame aus der Linie des Läufers.] } 10. Bh4 { Weiß entfesselt und blockt. Droht: Lg3. } 10... f6 { Nimmt Weiß die Felder e5 und g5. [%cal Gf6e5] [%hint Sichere e5 mit einem Bauern.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
+2. Bc4 { Der Läufer zielt auf f7, steht aber deinem d-Bauern im Weg. }
+2... d5 { Du greifst den Läufer über den Bauern an. [%cal Gd5c4] [%hint Greif mit dem d-Bauern Läufer und e4 an.] }
+3. exd5 { Weiß tauscht, bevor du den Läufer mit dxc4 schlägst. Droht: dxc6. [%cal Rd5c6] }
+3... cxd5 { Der Läufer muss weg: ein Tempo für dich. [%cal Gd5c4] [%hint Nimm so zurück, dass der Läufer angegriffen wird.] }
+4. Bb3 { Der Läufer weicht aus und schaut auf d5. }
+4... Nc6 { Kontrolliert d4 und e5. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
+5. d4 { Weiß nimmt Raum und verhindert e5. }
+5... Bf5 { Der Läufer kommt vor ...e6 heraus. [%cal Gf5c2] [%hint Bring den Damenläufer auf die lange freie Diagonale.] }
+6. Nf3 { Weiß entwickelt und kontrolliert e5. }
+6... e6 { Stützt d5, denn der Lb3 drückt darauf. [%cal Rb3d5] [%hint Stütze d5 und öffne den Läufer f8.] }
+7. O-O { Weiß ist sicher. Du stellst den Läufer nach d6 gegen h2. }
+7... Bd6 { Der Läufer kontrolliert e5 und zielt auf h2. [%cal Gd6h2] [%hint Entwickle den Königsläufer aktiv.] }
+8. c3 { Weiß stützt d4. Der Lb3 beißt an d5 auf Granit. }
+8... Nge7 { So bleibt der f-Bauer frei, du brauchst ihn gleich. [%hint Entwickle den zweiten Springer so, dass der f-Bauer frei bleibt.] }
+9. Bg5 { Der Läufer greift den Se7 an. Du brichst die Fesselung mit Dc7. }
+9... Qc7 { Die Dame weicht der Fesselung aus. [%hint Zieh die Dame aus der Linie des Läufers.] }
+10. Bh4 { Der Läufer will über g3 deinen Ld6 tauschen. Mit f6 bereitest du e5 vor. }
+10... f6 { Nimmt Weiß die Felder e5 und g5. [%cal Gf6e5] [%hint Sichere e5 mit einem Bauern.] }
+*

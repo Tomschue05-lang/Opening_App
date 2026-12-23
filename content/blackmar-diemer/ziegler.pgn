@@ -1,4 +1,23 @@
 [Event "Blackmar-Diemer: Ziegler-Verteidigung 5...c6"]
 [Result "*"]
 
-1. d4 { Du besetzt das Zentrum. [%hint Besetze das Zentrum mit dem d-Bauern.] } 1... d5 { Schwarz besetzt ebenfalls die Mitte. Droht: ...c5. } 2. e4 { Das Gambit. [%cal Ge2e4] [%hint Greif das Zentrum mit dem e-Bauern an.] } 2... dxe4 { Das Gambit: Du opferst den e-Bauern für schnelle Entwicklung. Schwarz nimmt. } 3. Nc3 { Du entwickelst und greifst e4 an. [%cal Gc3e4] [%hint Entwickle den Damenspringer mit Druck.] } 3... Nf6 { Schwarz deckt e4. Droht: ...c6 und ...Lf5. } 4. f3 { Das Gambit: Du willst e4 zurückgewinnen. [%cal Gf2f3] [%hint Greif den e-Bauern im Zentrum an.] } 4... exf3 { Schwarz nimmt den zweiten Bauern. Droht: ...fxg2. } 5. Nxf3 { Du entwickelst mit dem Springer und holst f3 zurück. [%hint Hol den Bauern zurück.] } 5... c6 { Schwarz spielt Caro-Aufbau und lässt ...Lg4 folgen. } 6. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf einen Bauern.] } 6... Bg4 { Schwarz fesselt den Sf3. Droht: ...Lxf3. } 7. Be3 { Deckt d4 und entwickelt. [%hint Entwickle den Läufer aktiv.] } 7... e6 { Schwarz stützt d5 und öffnet den Lf8. Droht: ...Sbd7. } 8. O-O { Du rochierst. [%hint Bring den König in Sicherheit.] } 8... Nbd7 { Schwarz entwickelt. Droht: ...Ld6. } 9. h3 { Fragt den Läufer. [%cal Gh3g4] [%hint Vertreib den Läufer mit dem Bauern.] } 9... Bxf3 { Schwarz tauscht den Sf3, deinen Angreifer. } 10. Qxf3 { Die Dame schaut auf f7. [%cal Gf3f7] [%hint Hol die Figur zurück.] } *
+1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem d-Bauern.] }
+1... d5 { Schwarz besetzt ebenfalls die Mitte. Droht: ...c5. }
+2. e4 { Das Gambit. [%cal Ge2e4] [%hint Greif das Zentrum mit dem e-Bauern an.] }
+2... dxe4 { Das Gambit: Du opferst den e-Bauern für schnelle Entwicklung. Schwarz nimmt. }
+3. Nc3 { Du entwickelst und greifst e4 an. [%cal Gc3e4] [%hint Entwickle den Damenspringer mit Druck.] }
+3... Nf6 { Schwarz deckt den Bauern e4. }
+4. f3 { Das Gambit: Du willst e4 zurückgewinnen. [%cal Gf2f3] [%hint Greif den e-Bauern im Zentrum an.] }
+4... exf3 { Schwarz nimmt den Bauern. Du bekommst dafür die offene f-Linie. Droht: fxg2. [%cal Rf3g2] }
+5. Nxf3 { Du entwickelst mit dem Springer und holst f3 zurück. [%hint Hol den Bauern zurück.] }
+5... c6 { Schwarz verhindert, dass du d5 spielst, und schützt b7. }
+6. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf einen Bauern.] }
+6... Bg4 { Schwarz fesselt den Springer. Vorsicht für Schwarz: Se5 greift Lg4 und f7 zugleich an. Droht: Lxf3. [%cal Rg4f3] }
+7. Be3 { Deckt d4 und entwickelt. [%hint Entwickle den Läufer aktiv.] }
+7... e6 { Schwarz stützt d5 und öffnet den Lf8. Droht: ...Sbd7. }
+8. O-O { König in Sicherheit und Turm auf die f-Linie. [%cal Gf1f7] [%hint Bring den König in Sicherheit.] }
+8... Nbd7 { Schwarz kontrolliert e5. }
+9. h3 { Fragt den Läufer. [%cal Gh3g4] [%hint Vertreib den Läufer mit dem Bauern.] }
+9... Bxf3 { Schwarz tauscht den Läufer, bevor er eingesperrt wird. Droht: Lxd1. [%cal Rf3d1] }
+10. Qxf3 { Die Dame schaut auf f7. [%cal Gf3f7] [%hint Hol die Figur zurück.] }
+*

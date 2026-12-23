@@ -1,4 +1,23 @@
 [Event "Blackmar-Diemer: Bogoljubow-Verteidigung, Nimzowitsch-Angriff 7.Se5"]
 [Result "*"]
 
-1. d4 { Du besetzt das Zentrum. [%hint Besetze das Zentrum mit dem d-Bauern.] } 1... d5 { Schwarz besetzt ebenfalls die Mitte. Droht: ...c5. } 2. e4 { Das Gambit. [%cal Ge2e4] [%hint Greif das Zentrum mit dem e-Bauern an.] } 2... dxe4 { Das Gambit: Du opferst den e-Bauern für schnelle Entwicklung. Schwarz nimmt. } 3. Nc3 { Du entwickelst und greifst e4 an. [%cal Gc3e4] [%hint Entwickle den Damenspringer mit Druck.] } 3... Nf6 { Schwarz deckt e4. Droht: ...c6 und ...Lf5. } 4. f3 { Das Gambit: Du willst e4 zurückgewinnen. [%cal Gf2f3] [%hint Greif den e-Bauern im Zentrum an.] } 4... exf3 { Schwarz nimmt den zweiten Bauern. Droht: ...fxg2. } 5. Nxf3 { Du entwickelst mit dem Springer und holst f3 zurück. [%hint Hol den Bauern zurück.] } 5... g6 { Schwarz fianchettiert. Droht: ...Lg7. } 6. Bc4 { Du zielst auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf einen Bauern.] } 6... Bg7 { Schwarz stellt den Läufer auf die lange Diagonale. Droht: ...Sc6. } 7. Ne5 { Der Springer blockiert die Diagonale des Lg7. [%cal Gf3e5] [%hint Der Springer setzt einen Bauern unter Druck.] } 7... O-O { Schwarz rochiert. Droht: ...Sc6. } 8. Bf4 { Du deckst e5 und stützt den Springer. [%hint Der Läufer sucht seine Diagonale.] } 8... Nc6 { Schwarz greift d4 an. Droht: ...Sxd4. } 9. Nxc6 { Du schlägst und verhinderst den Angriff auf d4. [%hint Gleiche das Material wieder aus.] } 9... bxc6 { Schwarz nimmt mit dem Bauern. Droht: ...Sd5. } 10. O-O { Du rochierst, die f-Linie ist offen. [%hint Bring den König in Sicherheit.] } *
+1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem d-Bauern.] }
+1... d5 { Schwarz besetzt ebenfalls die Mitte. Droht: ...c5. }
+2. e4 { Das Gambit. [%cal Ge2e4] [%hint Greif das Zentrum mit dem e-Bauern an.] }
+2... dxe4 { Das Gambit: Du opferst den e-Bauern für schnelle Entwicklung. Schwarz nimmt. }
+3. Nc3 { Du entwickelst und greifst e4 an. [%cal Gc3e4] [%hint Entwickle den Damenspringer mit Druck.] }
+3... Nf6 { Schwarz deckt den Bauern e4. }
+4. f3 { Das Gambit: Du willst e4 zurückgewinnen. [%cal Gf2f3] [%hint Greif den e-Bauern im Zentrum an.] }
+4... exf3 { Schwarz nimmt den Bauern. Du bekommst dafür die offene f-Linie. Droht: fxg2. [%cal Rf3g2] }
+5. Nxf3 { Du entwickelst mit dem Springer und holst f3 zurück. [%hint Hol den Bauern zurück.] }
+5... g6 { Schwarz will den Läufer nach g7 stellen, um den König zu schützen. }
+6. Bc4 { Der Läufer zielt auf f7. Mit Se5 kommt gleich die zweite Figur dazu. [%cal Gc4f7] [%hint Der Läufer zielt auf einen Bauern.] }
+6... Bg7 { Schwarz macht die Rochade frei und schaut auf d4. }
+7. Ne5 { Der Springer blockiert die Diagonale des Lg7. [%cal Gf3e5] [%hint Der Springer setzt einen Bauern unter Druck.] }
+7... O-O { Schwarz schützt f7 mit dem Turm. }
+8. Bf4 { Du entwickelst und stützt den Se5. [%cal Gf4e5] [%hint Der Läufer sucht seine Diagonale.] }
+8... Nc6 { Schwarz greift deinen Se5 an und dahinter d4. Droht: Sxd4. [%cal Rc6d4] }
+9. Nxc6 { Du schlägst und verhinderst den Angriff auf d4. [%hint Gleiche das Material wieder aus.] }
+9... bxc6 { Schwarz nimmt zurück. Die c-Bauern sind schwach, aber die b-Linie ist offen. }
+10. O-O { Dein Turm steht sofort auf der offenen f-Linie. [%cal Gf1f6] [%hint Bring den König in Sicherheit.] }
+*

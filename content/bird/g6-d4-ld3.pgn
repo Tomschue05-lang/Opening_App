@@ -1,4 +1,18 @@
 [Event "Bird's Opening: 1...g6 2.Sf3 Lg7 3.e3 d6 4.d4"]
 [Result "*"]
 
-1. f4 { Der Bauer kontrolliert e5 und baut die Stonewall-Struktur auf. [%cal Gf4e5] [%hint Der f-Bauer greift ins Zentrum ein.] } 1... g6 { Schwarz fianchettiert und zielt auf d4. [%cal Rg6f5] } 2. Nf3 { Der Springer verhindert, dass ...e5 leicht fällt. [%cal Gf3e5] [%hint Überwache zuerst das Zentrum.] } 2... Bg7 { Schwarz fianchettiert. Droht: ...Sf6 und ...d6. } 3. e3 { Ein kleiner Zug, der d4 festhält. [%cal Ge3d4] [%hint Befreie den Lf1 mit dem e-Bauern.] } 3... d6 { Schwarz will ...e5. } 4. d4 { Gegen den Lg7 stellst du einen Bauern ins Zentrum. [%cal Gd4e5] [%hint Nimm Raum mit dem d-Bauern.] } ( 4. Be2 ) 4... Nf6 { Du nimmst dem Gegner e5. } 5. Bd3 { Von hier zielt der Läufer auf g6. [%cal Gd3g6] [%hint Stell den Läufer vor den Zentralbauern.] } 5... O-O { Du zielst auf h7 und rochierst gleich. } 6. O-O { Sicherer König, dann kannst du e4 planen. [%cal Ge3e4] [%hint Vollende die Entwicklung am Königsflügel.] } 6... Bg4 { Der Läufer fesselt den Sf3. Droht: ...Lxf3. } 7. h3 { Der Randbauer fragt den Läufer nach seinem Plan. [%cal Gh3g4] [%hint Vertreib die Figur vom Königsflügel.] } *
+1. f4 { Der Bauer kontrolliert e5 und baut die Stonewall-Struktur auf. [%cal Gf4e5] [%hint Der f-Bauer greift ins Zentrum ein.] }
+1... g6 { Schwarz fianchettiert und zielt auf d4. [%cal Rg6f5] }
+2. Nf3 { Der Springer verhindert, dass ...e5 leicht fällt. [%cal Gf3e5] [%hint Überwache zuerst das Zentrum.] }
+2... Bg7 { Schwarz fianchettiert. Droht: ...Sf6 und ...d6. }
+3. e3 { Ein kleiner Zug, der d4 festhält. [%cal Ge3d4] [%hint Befreie den Lf1 mit dem e-Bauern.] }
+3... d6 { Schwarz bremst e5 und bereitet selbst e5 vor. }
+4. d4 { Gegen den Lg7 stellst du einen Bauern ins Zentrum. [%cal Gd4e5] [%hint Nimm Raum mit dem d-Bauern.] }
+( 4. Be2 )
+4... Nf6 { Der Springer kontrolliert e4 und macht die Rochade frei. }
+5. Bd3 { Von hier zielt der Läufer auf g6. [%cal Gd3g6] [%hint Stell den Läufer vor den Zentralbauern.] }
+5... O-O { Schwarz ist sicher. Der Lg4 fesselt gleich deinen Springer. }
+6. O-O { Sicherer König, dann kannst du e4 planen. [%cal Ge3e4] [%hint Vollende die Entwicklung am Königsflügel.] }
+6... Bg4 { Der Läufer fesselt den Sf3. Droht: ...Lxf3. }
+7. h3 { Der Randbauer fragt den Läufer nach seinem Plan. [%cal Gh3g4] [%hint Vertreib die Figur vom Königsflügel.] }
+*

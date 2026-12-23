@@ -1,4 +1,23 @@
 [Event "Caro-Kann: 2.Lc4 d5 3.Lb3: e4 gehört dir"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. Droht: d4. } 1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] } 2. Bc4 { Weiß zielt auf f7. } 2... d5 { Greift e4 und gleich auch den Läufer an. [%cal Gd5c4] [%hint Greif mit dem d-Bauern Läufer und e4 an.] } 3. Bb3 { Ungenau: e4 wird nicht gedeckt. [%csl Re4] } 3... dxe4 { Ein Bauer mehr. [%hint Sieh nach, ob e4 gedeckt ist.] } 4. Qh5 { Weiß droht Dxf7 matt. } 4... g6 { Versperrt der Dame den Weg nach f7 und greift sie an. [%cal Gg6h5] [%hint Stell etwas zwischen Dame und f7 und greif sie dabei an.] } ( 4... Nf6 $4 { Greift die Dame an, aber 5.Dxf7+ kommt mit Schach und dein König irrt durch die Mitte. [%cal Rh5f7] } ) 5. Qe2 { Weiß entwickelt und deckt e4. Droht: Sc3. } 5... Nf6 { Der Springer deckt e4. [%cal Gf6e4] [%hint Decke deinen Mehrbauern mit dem Königsspringer.] } 6. Nc3 { Weiß entwickelt den Springer. Droht: Sxd5. } 6... Bf5 { Deckt e4 ein zweites Mal. [%cal Gf5e4] [%hint Decke e4 mit dem Damenläufer.] } 7. f3 { Weiß stützt e4 mit f3. Droht: exf3 wird zurückgeschlagen. } 7... exf3 { Nimm und bleib einen Bauern vorn. [%hint Nimm den angebotenen Bauern.] } 8. Nxf3 { Weiß holt mit dem Springer zurück. Droht: Lc4. } 8... Bg7 { Auf der langen Diagonale schützt er auch deinen König. [%hint Entwickle den Läufer auf die lange Diagonale.] } 9. d4 { Weiß baut das Zentrum. Droht: Ld3. } 9... O-O { Ein gesunder Bauer mehr. [%hint Bring den König in Sicherheit.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
+2. Bc4 { Der Läufer zielt auf f7, steht aber deinem d-Bauern im Weg. }
+2... d5 { Greift e4 und gleich auch den Läufer an. [%cal Gd5c4] [%hint Greif mit dem d-Bauern Läufer und e4 an.] }
+3. Bb3 { Ungenau: e4 wird nicht gedeckt. [%csl Re4] }
+3... dxe4 { Ein Bauer mehr. [%hint Sieh nach, ob e4 gedeckt ist.] }
+4. Qh5 { Die Dame greift f7 und h7 an. Droht: Dxf7+. Mit g6 vertreibst du sie. [%cal Rh5f7] }
+4... g6 { Versperrt der Dame den Weg nach f7 und greift sie an. [%cal Gg6h5] [%hint Stell etwas zwischen Dame und f7 und greif sie dabei an.] }
+( 4... Nf6?? { Greift die Dame an, aber 5.Dxf7+ kommt mit Schach und dein König irrt durch die Mitte. [%cal Rh5f7] } )
+5. Qe2 { Die Dame weicht aus und greift e4 an. }
+5... Nf6 { Der Springer deckt e4. [%cal Gf6e4] [%hint Decke deinen Mehrbauern mit dem Königsspringer.] }
+6. Nc3 { Zweiter Angriff auf e4. Dein Läufer deckt ihn. }
+6... Bf5 { Deckt e4 ein zweites Mal. [%cal Gf5e4] [%hint Decke e4 mit dem Damenläufer.] }
+7. f3 { Weiß stützt e4 mit f3. Droht: exf3 wird zurückgeschlagen. }
+7... exf3 { Nimm und bleib einen Bauern vorn. [%hint Nimm den angebotenen Bauern.] }
+8. Nxf3 { Weiß holt mit dem Springer zurück. Droht: Lc4. }
+8... Bg7 { Auf der langen Diagonale schützt er auch deinen König. [%hint Entwickle den Läufer auf die lange Diagonale.] }
+9. d4 { Weiß baut die Mitte auf, hat aber einen Bauern weniger. }
+9... O-O { Ein gesunder Bauer mehr. [%hint Bring den König in Sicherheit.] }
+*

@@ -1,4 +1,21 @@
 [Event "Caro-Kann: Vorstoß 4.h4"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. Droht: d4. } 1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] } 2. d4 { Weiß nimmt das Zentrum. Droht: e5. } 2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] } 3. e5 { Weiß schiebt nach e5, der Vorstoßangriff. Droht: Ld3 und Sf3. } 3... Bf5 { Der Läufer kommt vor ...e6 heraus. [%cal Gf5c2] [%hint Entwickle den Damenläufer vor ...e6.] } 4. h4 { Weiß jagt den Läufer mit h4. Droht: h5. } 4... h5 { Stoppt g4 und h5. [%cal Rh4h5] [%hint Halte den h-Bauern auf.] } ( 4... e6 $4 { Nach 5.g4 Le4 6.f3 Lg6 7.h5 ist dein Läufer gefangen. [%cal Rg2g4] } ) 5. c4 { Weiß nimmt Raum. Droht: cxd5. } 5... e6 { Stützt d5 und öffnet den Lf8. [%hint Öffne den Läufer f8.] } 6. Nc3 { Weiß entwickelt. Droht: cxd5. } 6... dxc4 { Weiß bekommt einen isolierten d-Bauern. [%hint Schlag auf c4.] } 7. Bxc4 { Weiß nimmt den Bauern zurück. Droht: 0-0. } 7... Be7 { Entwickelt und greift den h4-Bauern an. [%cal Ge7h4] [%hint Entwickle den Königsläufer.] } 8. Nge2 { Weiß entwickelt. Droht: 0-0. } 8... Nd7 { Dann ...Sb6 und ...Sd5. [%cal Gd7b6] [%hint Entwickle den Damenspringer.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
+2. d4 { Weiß besetzt das ganze Zentrum und lässt dir den Hebel d5. }
+2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
+3. e5 { Weiß schiebt nach e5, der Vorstoßangriff. Droht: Ld3 und Sf3. }
+3... Bf5 { Der Läufer kommt vor ...e6 heraus. [%cal Gf5c2] [%hint Entwickle den Damenläufer vor ...e6.] }
+4. h4 { Weiß will den Lf5 mit g4 fangen. Stoppe das mit h5. }
+4... h5 { Stoppt g4 und h5. [%cal Rh4h5] [%hint Halte den h-Bauern auf.] }
+( 4... e6?? { Nach 5.g4 Le4 6.f3 Lg6 7.h5 ist dein Läufer gefangen. [%cal Rg2g4] } )
+5. c4 { Weiß greift d5 an, um die Mitte zu öffnen. }
+5... e6 { Stützt d5 und öffnet den Lf8. [%hint Öffne den Läufer f8.] }
+6. Nc3 { Weiß entwickelt und verstärkt den Druck auf d5. }
+6... dxc4 { Weiß bekommt einen isolierten d-Bauern. [%hint Schlag auf c4.] }
+7. Bxc4 { Weiß nimmt zurück. Du bekommst dafür das Feld d5 für einen Springer. }
+7... Be7 { Entwickelt und greift den h4-Bauern an. [%cal Ge7h4] [%hint Entwickle den Königsläufer.] }
+8. Nge2 { Weiß entwickelt nach e2, damit der Springer nach g3 oder f4 kann. }
+8... Nd7 { Dann ...Sb6 und ...Sd5. [%cal Gd7b6] [%hint Entwickle den Damenspringer.] }
+*

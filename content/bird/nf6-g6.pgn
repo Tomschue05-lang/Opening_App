@@ -1,4 +1,17 @@
 [Event "Bird: 1...Sf6 2.Sf3 g6"]
 [Result "*"]
 
-1. f4 { Schwarz greift d4 an. Droht: ...Sc6 und ...d5. [%hint Der f-Bauer greift ins Zentrum ein.] } 1... Nf6 { Schwarz verhindert e4. Droht: ...d5. } 2. Nf3 { Du kontrollierst e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer aktiv.] } 2... g6 { Schwarz plant ...Lg7. } 3. g3 { Du fianchettierst den Königsläufer. [%hint Mach den Läufer für die lange Diagonale frei.] } 3... Bg7 { Schwarz stellt den Läufer auf die lange Diagonale. } 4. Bg2 { Dein Läufer zielt auf d5 und b7. [%cal Gg2b7] [%hint Der Läufer nimmt die lange Diagonale.] } 4... O-O { Schwarz rochiert. Droht: ...d6 und ...e5. } 5. O-O { Du rochierst. [%hint Bring den König in Sicherheit.] } 5... d6 { Schwarz will ...e5. Droht: ...e5. } 6. d3 { Du stützt e4. [%cal Gd3e4] [%hint Stütze das Zentrum solide.] } 6... Nc6 { Schwarz entwickelt. Droht: ...e5. } 7. c3 { Stützt d4 und e4 und schafft Platz für die Dame. [%cal Gc3d4] [%hint Stütze das Zentrum von der Flanke.] } *
+1. f4 { Schwarz greift d4 an. Droht: ...Sc6 und ...d5. [%hint Der f-Bauer greift ins Zentrum ein.] }
+1... Nf6 { Bird: Du kontrollierst e5 und nimmst Raum am Königsflügel. [%csl Ge5] [%csl Ge5] }
+2. Nf3 { Der Springer kontrolliert e4 und wartet ab. [%cal Gf3e5] [%hint Entwickle den Königsspringer aktiv.] }
+2... g6 { Du kontrollierst e5 und machst die Rochade möglich. [%cal Gf3e5] }
+3. g3 { Schwarz bringt den Läufer auf die lange Diagonale. [%hint Mach den Läufer für die lange Diagonale frei.] }
+3... Bg7 { Auch dein Läufer geht auf die lange Diagonale und schützt später den König. [%cal Gf1g2] }
+4. Bg2 { Der Läufer schaut Richtung b2. [%cal Gg2b7] [%hint Der Läufer nimmt die lange Diagonale.] }
+4... O-O { Der Läufer kämpft um e4 und d5. [%cal Gg2e4] }
+5. O-O { Schwarz ist sicher. [%hint Bring den König in Sicherheit.] }
+5... d6 { Dein König ist sicher, jetzt geht es um den Hebel e4. [%cal Gf1f3] }
+6. d3 { Schwarz nimmt deinem Springer das Feld e5 und plant selbst e5. [%cal Gd3e4] [%hint Stütze das Zentrum solide.] }
+6... Nc6 { Du bereitest e4 vor. [%cal Ge2e4] }
+7. c3 { Stützt d4 und e4 und schafft Platz für die Dame. [%cal Gc3d4] [%hint Stütze das Zentrum von der Flanke.] }
+*

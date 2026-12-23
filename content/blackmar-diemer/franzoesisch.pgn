@@ -1,4 +1,17 @@
 [Event "Blackmar-Diemer: 2...e6 3.Sc3"]
 [Result "*"]
 
-1. d4 { Du besetzt das Zentrum. [%hint Besetze das Zentrum mit dem d-Bauern.] } 1... d5 { Schwarz besetzt ebenfalls die Mitte. Droht: ...c5. } 2. e4 { Das Gambit. [%cal Ge2e4] [%hint Greif das Zentrum mit dem e-Bauern an.] } 2... e6 { Schwarz verschließt das Zentrum und lehnt das Gambit ab. Droht: ...dxe4. } 3. Nc3 { Entwickelt und stützt e4: eine französische Struktur. [%hint Entwickle den Damenspringer mit Druck.] } 3... Nf6 { Schwarz greift e4 an. Droht: ...Sxe4. } 4. e5 { Vertreibt den Springer. [%cal Ge5f6] [%hint Vertreib den Springer mit dem Bauern.] } 4... Nfd7 { Schwarz weicht zurück. Droht: ...c5 gegen dein Zentrum. } 5. f4 { Stützt e5. [%cal Gf4e5] [%hint Der f-Bauer greift ins Zentrum ein.] } 5... c5 { Schwarz greift d4 an. Droht: ...cxd4. } 6. Nf3 { Du entwickelst und stützt d4. [%hint Der Königsspringer kommt ins Spiel.] } 6... Nc6 { Schwarz erhöht den Druck auf d4. Droht: ...cxd4. } 7. Be3 { Deckt d4. [%hint Entwickle den Läufer aktiv.] } *
+1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem d-Bauern.] }
+1... d5 { Schwarz besetzt ebenfalls die Mitte. Droht: ...c5. }
+2. e4 { Das Gambit. [%cal Ge2e4] [%hint Greif das Zentrum mit dem e-Bauern an.] }
+2... e6 { Schwarz verschließt das Zentrum und lehnt das Gambit ab. Droht: ...dxe4. }
+3. Nc3 { Entwickelt und stützt e4: eine französische Struktur. [%hint Entwickle den Damenspringer mit Druck.] }
+3... Nf6 { Schwarz greift e4 an und stellt dich vor die Wahl. Droht: dxe4. [%cal Rd5e4] }
+4. e5 { Vertreibt den Springer. [%cal Ge5f6] [%hint Vertreib den Springer mit dem Bauern.] }
+4... Nfd7 { Schwarz weicht zurück. Droht: ...c5 gegen dein Zentrum. }
+5. f4 { Stützt e5. [%cal Gf4e5] [%hint Der f-Bauer greift ins Zentrum ein.] }
+5... c5 { Schwarz greift d4 an, die Basis deiner Bauernkette. [%cal Rc5d4] }
+6. Nf3 { Du deckst d4 und entwickelst. [%cal Gf3d4] [%hint Der Königsspringer kommt ins Spiel.] }
+6... Nc6 { Schwarz erhöht den Druck auf d4. Droht: ...cxd4. }
+7. Be3 { Deckt d4. [%hint Entwickle den Läufer aktiv.] }
+*

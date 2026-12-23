@@ -1,3 +1,21 @@
 [Result "*"]
 
-1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz nimmt das Zentrum symmetrisch. Droht: ...Sf6 gegen e4. } 2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] } 2... c6 { Schwarz bereitet ...d5 vor und will deinen Läufer angreifen. [%cal Rd7d5] } 3. Nf3 { Entwickeln mit Druck auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] } 3... d5 { Schwarz baut ...d5 vor. Droht: ...d5 mit Tempo gegen den Läufer. } 4. Bb3 { Der Läufer weicht aus und zielt weiter auf f7. [%cal Gb3f7] [%hint Zieh den Läufer zurück auf derselben Diagonale.] } 4... dxe4 { Ein Fehler: Jetzt springt dein Springer nach e5 und zielt auf f7. } 5. Nxe5 { Holt den Bauern zurück und greift f7 doppelt an. [%cal Ge5f7,Gb3f7] [%hint Hol dir einen Bauern und greif f7 zweimal an.] } ( 5. Ng5 $4 { Die Dame schlägt den Springer: Nichts deckt ihn. [%cal Rd8g5] } ) 5... Be6 { Ein großer Fehler: Nach dem Tausch auf e6 steht der schwarze König offen. } 6. Bxe6 { Tausch den Verteidiger weg. [%csl Ye6] [%hint Schlag den Verteidiger von f7.] } 6... fxe6 { Schwarz tauscht den starken Läufer und hat das Läuferpaar abgegeben. Droht: ...Dg5 gegen e5. } 7. Qh5+ { Schach: Der f-Bauer ist weg, die Diagonale zum König ist offen. [%cal Gh5e8] [%hint Gib Schach auf der offenen Diagonale.] } 7... g6 { Schwarz blockt das Schach und gewinnt Zeit gegen die Dame. Droht: ...gxh5. } 8. Nxg6 { Der Springer schlägt den Blocker und bedroht den Turm h8. [%cal Gg6h8] [%hint Schlag den Bauern mit dem Springer.] } 8... hxg6 { Verliert den Turm. Auch bei ...Sf6 9.Dh3 stehst du klar besser. } 9. Qxh8 { Turm für Springer gewonnen und noch Bauern dazu. [%hint Die Dame holt den Turm.] } *
+1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
+2... c6 { Schwarz bereitet ...d5 vor und will deinen Läufer angreifen. [%cal Rd7d5] }
+3. Nf3 { Entwickeln mit Druck auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+3... d5 { Schwarz baut ...d5 vor. Droht: ...d5 mit Tempo gegen den Läufer. }
+4. Bb3 { Der Läufer weicht aus und zielt weiter auf f7. [%cal Gb3f7] [%hint Zieh den Läufer zurück auf derselben Diagonale.] }
+4... dxe4 { Ein Fehler: Jetzt springt dein Springer nach e5 und zielt auf f7. }
+5. Nxe5 { Holt den Bauern zurück und greift f7 doppelt an. [%cal Ge5f7,Gb3f7] [%hint Hol dir einen Bauern und greif f7 zweimal an.] }
+( 5. Ng5?? { Die Dame schlägt den Springer: Nichts deckt ihn. [%cal Rd8g5] } )
+5... Be6 { Ein großer Fehler: Nach dem Tausch auf e6 steht der schwarze König offen. }
+6. Bxe6 { Tausch den Verteidiger weg. [%csl Ye6] [%hint Schlag den Verteidiger von f7.] }
+6... fxe6 { Schwarz nimmt zurück, aber der König hat jetzt keinen Schutz auf der Diagonale e8-h5. Droht: Dg5. [%cal Rd8g5] }
+7. Qh5+ { Schach: Der f-Bauer ist weg, die Diagonale zum König ist offen. [%cal Gh5e8] [%hint Gib Schach auf der offenen Diagonale.] }
+7... g6 { Schwarz blockt das Schach und gewinnt Zeit gegen die Dame. Droht: ...gxh5. }
+8. Nxg6 { Der Springer schlägt den Blocker und bedroht den Turm h8. [%cal Gg6h8] [%hint Schlag den Bauern mit dem Springer.] }
+8... hxg6 { Verliert den Turm. Auch bei ...Sf6 9.Dh3 stehst du klar besser. }
+9. Qxh8 { Turm für Springer gewonnen und noch Bauern dazu. [%hint Die Dame holt den Turm.] }
+*

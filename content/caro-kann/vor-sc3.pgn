@@ -1,4 +1,24 @@
 [Event "Caro-Kann: Vorstoß 4.Sc3 5.g4"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. Droht: d4. } 1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] } 2. d4 { Weiß nimmt das Zentrum. Droht: e5. } 2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] } 3. e5 { Weiß schiebt nach e5, der Vorstoßangriff. Droht: Ld3 und Sf3. } 3... Bf5 { Der Läufer kommt vor ...e6 heraus. [%cal Gf5c2] [%hint Entwickle den Damenläufer vor ...e6.] } 4. Nc3 { Weiß entwickelt. Droht: Lg5. } 4... e6 { Stützt d5, der Läufer ist schon draußen. [%hint Öffne den Läufer f8.] } 5. g4 { Weiß schiebt g4, Raum am Königsflügel. Droht: f4-f5. } 5... Bg6 { Der Läufer bleibt auf der Diagonale b1-h7. [%hint Weiche mit dem Läufer aus.] } 6. Nge2 { Weiß jagt den Läufer mit dem g-Bauern. Droht: gxf5. } 6... c5 { Gegen den Flügelangriff hilft der Schlag ins Zentrum. [%cal Gc5d4] [%hint Greif d4 an.] } 7. h4 { Weiß schiebt h4. Droht: h5. } 7... h5 { Stoppt h5, der Läufer bekommt h7. [%hint Halte den h-Bauern auf.] } 8. Nf4 { Weiß zieht den Springer nach f4. Droht: Sxh5. } 8... Bh7 { So behältst du den Läufer, er zielt auf c2. [%cal Gh7c2] [%hint Zieh den Läufer nach h7.] } 9. Nxh5 { Weiß schlägt h5 und gewinnt Raum. Droht: Sxg7+. } 9... Nc6 { Entwickeln statt h5 zurückholen: d4 fällt. [%cal Gc6d4] [%hint Mehr Druck auf d4.] } 10. dxc5 { Weiß entwickelt und jagt. Droht: h4-h5 und Sf4. } 10... Bxc5 { Aktive Figuren für den Bauern. [%hint Nimm auf c5 mit dem Läufer.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
+2. d4 { Weiß besetzt das ganze Zentrum und lässt dir den Hebel d5. }
+2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
+3. e5 { Weiß schiebt nach e5, der Vorstoßangriff. Droht: Ld3 und Sf3. }
+3... Bf5 { Der Läufer kommt vor ...e6 heraus. [%cal Gf5c2] [%hint Entwickle den Damenläufer vor ...e6.] }
+4. Nc3 { Weiß deckt nichts Wichtiges. Schau auf die Diagonale d8-g5 deiner Dame. }
+4... e6 { Stützt d5, der Läufer ist schon draußen. [%hint Öffne den Läufer f8.] }
+5. g4 { Weiß schiebt g4, Raum am Königsflügel. Droht: f4-f5. }
+5... Bg6 { Der Läufer bleibt auf der Diagonale b1-h7. [%hint Weiche mit dem Läufer aus.] }
+6. Nge2 { Weiß jagt den Läufer mit dem g-Bauern. Droht: gxf5. }
+6... c5 { Gegen den Flügelangriff hilft der Schlag ins Zentrum. [%cal Gc5d4] [%hint Greif d4 an.] }
+7. h4 { Weiß will den Läufer fangen. Droht: h5. [%cal Rh4h5] }
+7... h5 { Stoppt h5, der Läufer bekommt h7. [%hint Halte den h-Bauern auf.] }
+8. Nf4 { Weiß greift den Lg6 an. Droht: Sxg6. [%cal Rf4g6] }
+8... Bh7 { So behältst du den Läufer, er zielt auf c2. [%cal Gh7c2] [%hint Zieh den Läufer nach h7.] }
+9. Nxh5 { Weiß nimmt den Bauern, vernachlässigt aber die Mitte. Droht: dxc5. [%cal Rd4c5] }
+9... Nc6 { Entwickeln statt h5 zurückholen: d4 fällt. [%cal Gc6d4] [%hint Mehr Druck auf d4.] }
+10. dxc5 { Weiß nimmt den Bauern. Droht: b4, um ihn zu behalten. Du holst ihn sofort zurück. [%cal Rb2b4] }
+10... Bxc5 { Aktive Figuren für den Bauern. [%hint Nimm auf c5 mit dem Läufer.] }
+*

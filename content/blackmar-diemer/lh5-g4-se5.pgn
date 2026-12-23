@@ -1,4 +1,21 @@
 [Event "Blackmar-Diemer Gambit: 6...Lh5: 7.g4 und Springer nach e5"]
 [Result "*"]
 
-1. d4 { Du besetzt das Zentrum. [%hint Besetze das Zentrum mit dem d-Bauern.] } 1... d5 { Schwarz besetzt ebenfalls die Mitte. Droht: ...c5. } 2. e4 { Das Gambit: Du opferst einen Bauern für Entwicklung. [%cal Ge2e4] [%hint Greif das Zentrum mit dem e-Bauern an.] } 2... dxe4 { Das Gambit: Du opferst den e-Bauern für schnelle Entwicklung. Schwarz nimmt. } 3. Nc3 { Der Springer greift e4 an. [%cal Gc3e4] [%hint Entwickle den Damenspringer mit Druck.] } 3... Nf6 { Schwarz deckt e4. Droht: ...c6 und ...Lf5. } 4. f3 { Das Gambit: Du willst e4 zurückgewinnen und die f-Linie öffnen. [%cal Gf2f3] [%hint Greif den e-Bauern im Zentrum an.] } 4... exf3 { Schwarz nimmt den zweiten Bauern. Droht: ...fxg2. } 5. Nxf3 { Entwicklung mit Tempo. [%hint Hol den Bauern zurück.] } 5... Bg4 { Schwarz fesselt den Sf3. Droht: ...e6. } 6. h3 { Fragt den Läufer. [%cal Gh3g4] [%hint Vertreib den Läufer mit dem Bauern.] } 6... Bh5 { Schwarz spielt ...Lh5 und behält die Fesselung. [%cal Rh5f3] } 7. g4 { Noch ein Tempo: Der Lh5 muss erneut weichen. [%cal Gg4h5] [%hint Treib den Läufer noch einen Schritt zurück.] } 7... Bg6 { Schwarz weicht zurück. Droht: ...e6. } 8. Ne5 { Der Springer landet im Zentrum und greift g6 an. [%cal Ge5g6] [%hint Nutze das Vorpostenfeld in der Mitte.] } 8... e6 { Schwarz schließt die Stellung. Droht: ...Sc6. } 9. Bg2 { Von g2 aus drückt der Läufer auf b7. [%cal Gg2b7] [%hint Stelle den Läufer auf die lange Diagonale.] } *
+1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem d-Bauern.] }
+1... d5 { Schwarz besetzt ebenfalls die Mitte. Droht: ...c5. }
+2. e4 { Das Gambit: Du opferst einen Bauern für Entwicklung. [%cal Ge2e4] [%hint Greif das Zentrum mit dem e-Bauern an.] }
+2... dxe4 { Das Gambit: Du opferst den e-Bauern für schnelle Entwicklung. Schwarz nimmt. }
+3. Nc3 { Der Springer greift e4 an. [%cal Gc3e4] [%hint Entwickle den Damenspringer mit Druck.] }
+3... Nf6 { Schwarz deckt den Bauern e4. }
+4. f3 { Das Gambit: Du willst e4 zurückgewinnen und die f-Linie öffnen. [%cal Gf2f3] [%hint Greif den e-Bauern im Zentrum an.] }
+4... exf3 { Schwarz nimmt den Bauern. Du bekommst dafür die offene f-Linie. Droht: fxg2. [%cal Rf3g2] }
+5. Nxf3 { Entwicklung mit Tempo. [%hint Hol den Bauern zurück.] }
+5... Bg4 { Schwarz fesselt den Springer an die Dame, damit Se5 schwerer wird. }
+6. h3 { Fragt den Läufer. [%cal Gh3g4] [%hint Vertreib den Läufer mit dem Bauern.] }
+6... Bh5 { Schwarz spielt ...Lh5 und behält die Fesselung. [%cal Rh5f3] }
+7. g4 { Noch ein Tempo: Der Lh5 muss erneut weichen. [%cal Gg4h5] [%hint Treib den Läufer noch einen Schritt zurück.] }
+7... Bg6 { Der Läufer weicht aus und steht auf g6 eng. Se5 greift ihn gleich an. }
+8. Ne5 { Der Springer landet im Zentrum und greift g6 an. [%cal Ge5g6] [%hint Nutze das Vorpostenfeld in der Mitte.] }
+8... e6 { Schwarz schließt die Stellung. Droht: ...Sc6. }
+9. Bg2 { Von g2 aus drückt der Läufer auf b7. [%cal Gg2b7] [%hint Stelle den Läufer auf die lange Diagonale.] }
+*

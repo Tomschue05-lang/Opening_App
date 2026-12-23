@@ -1,4 +1,25 @@
 [Event "Bishop's Opening: 3.Sf3 Sxe4 mit ...d5 und ...Dg5"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du kämpfst um das Zentrum und öffnest den Lf8. [%cal Gf8c5] [%hint Antworte symmetrisch mit dem Königsbauern.] } 2. Bc4 { Weiß entwickelt den Läufer nach c4. } 2... Nf6 { Du greifst e4 an, statt nur zu entwickeln. [%cal Gf6e4] [%hint Setz den weißen Bauern unter Druck.] } 3. Nf3 { Weiß entwickelt und bedroht deinen e5. [%cal Rf3e5] } 3... Nxe4 { Weiß hat e4 vergessen, der Bauer gehört dir. [%hint Schau, was Weiß hinten gelassen hat.] } ( 3... Bc5 $2 { Dann nimmt Weiß auf e5 und du stehst einen Bauern zurück. } ) ( 3... Nc6 ) 4. Nxe5 { Weiß schlägt den Bauern auf e5 und gewinnt Material. Droht: Lxf7+. } 4... d5 { Du greifst den Lc4 an und befreist den Lc8. [%cal Gd5c4] [%hint Jage den Läufer mit dem d-Bauern.] } ( 4... Qe7 $2 { Nach d4 folgt Lxf7+, und dein König darf nicht mehr rochieren. } ) ( 4... Nd6 $2 { Der Springer verstellt deinen d-Bauern und Weiß zieht d4. } ) 5. Bb3 { Weiß zieht den Läufer nach b3. Droht: 0-0. } 5... Qg5 { Die Dame nimmt e5 und g2 ins Visier. [%cal Gg5e5,Gg5g2] [%hint Greif mit der Dame zwei Dinge an.] } ( 5... Qf6 $2 { Der Springer geht einfach zurück und dein Druck verpufft. } ) 6. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. Droht: Lxg5. } 6... Qxg2 { Du schlägst g2 und drohst Matt auf f2. [%cal Gg2f2,Gg2h1] [%hint Die Dame soll tiefer in Weiß eindringen.] } 7. Qf3 { Weiß stellt die Dame nach f3 und greift die Dame g2 an. Droht: Dxg2. } 7... Qxf3 { Damentausch, dein Mehrbauer bleibt. [%hint Nimm die Dame ab.] } 8. Nxf3 { Weiß schlägt die Dame auf f3 und gewinnt Material. Droht: Lxd5. } 8... Bg4 { Du greifst den Sf3 sofort an. [%cal Gg4f3] [%hint Entwickle mit Angriff auf den Springer.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { Du kämpfst um das Zentrum und öffnest den Lf8. [%cal Gf8c5] [%hint Antworte symmetrisch mit dem Königsbauern.] }
+2. Bc4 { Der Läufer zielt auf f7, deinen schwächsten Punkt. }
+2... Nf6 { Du greifst e4 an, statt nur zu entwickeln. [%cal Gf6e4] [%hint Setz den weißen Bauern unter Druck.] }
+3. Nf3 { Weiß entwickelt und bedroht deinen e5. [%cal Rf3e5] }
+3... Nxe4 { Weiß hat e4 vergessen, der Bauer gehört dir. [%hint Schau, was Weiß hinten gelassen hat.] }
+( 3... Bc5? { Dann nimmt Weiß auf e5 und du stehst einen Bauern zurück. } )
+( 3... Nc6 )
+4. Nxe5 { Weiß nimmt den Bauern zurück und schaut auf f7. Droht: Lxf7+. [%cal Rc4f7] }
+4... d5 { Du greifst den Lc4 an und befreist den Lc8. [%cal Gd5c4] [%hint Jage den Läufer mit dem d-Bauern.] }
+( 4... Qe7? { Nach d4 folgt Lxf7+, und dein König darf nicht mehr rochieren. } )
+( 4... Nd6? { Der Springer verstellt deinen d-Bauern und Weiß zieht d4. } )
+5. Bb3 { Der Läufer weicht aus, lässt aber g2 ungeschützt. }
+5... Qg5 { Die Dame nimmt e5 und g2 ins Visier. [%cal Gg5e5,Gg5g2] [%hint Greif mit der Dame zwei Dinge an.] }
+( 5... Qf6? { Der Springer geht einfach zurück und dein Druck verpufft. } )
+6. d4 { Weiß greift mit dem Lc1 deine Dame an. Droht: Lxg5. [%cal Rc1g5] }
+6... Qxg2 { Du schlägst g2 und drohst Matt auf f2. [%cal Gg2f2,Gg2h1] [%hint Die Dame soll tiefer in Weiß eindringen.] }
+7. Qf3 { Weiß deckt den Turm h1 und will die Damen tauschen. Droht: Dxg2. [%cal Rf3g2] }
+7... Qxf3 { Damentausch, dein Mehrbauer bleibt. [%hint Nimm die Dame ab.] }
+8. Nxf3 { Weiß nimmt zurück und greift d5 an. Droht: Lxd5. [%cal Rb3d5] }
+8... Bg4 { Du greifst den Sf3 sofort an. [%cal Gg4f3] [%hint Entwickle mit Angriff auf den Springer.] }
+*

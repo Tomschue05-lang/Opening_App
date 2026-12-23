@@ -1,4 +1,23 @@
 [Event "Läuferspiel: 3.d4 d5: Damentausch und 0-0-0+"]
 [Result "*"]
 
-1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz nimmt das Zentrum symmetrisch. Droht: ...Sf6 gegen e4. } 2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] } 2... Nf6 { Schwarz greift e4 an. Droht: ...Sxe4. } 3. d4 { Greift sofort e5 an. [%cal Gd4e5] [%hint Greif das Zentrum mit dem d-Bauern an.] } 3... d5 { Schwarz greift alles auf einmal an, aber dein e-Bauer kommt zuerst. [%cal Rd5c4,Rd5e4] } 4. dxe5 { Greift den Sf6 an. [%cal Ge5f6] [%hint Schlag nicht auf d5, sondern in der Mitte.] } 4... dxc4 { Schwarz nimmt den Läufer, du bekommst gleich seinen Springer. [%cal Ge5f6] } 5. Qxd8+ { Tausch die Damen: Der König verliert die Rochade. [%cal Gd1d8] [%hint Tausche die Damen mit Schach.] } 5... Kxd8 { Schwarz bekommt ein Endspiel ohne Damen. Droht: ...Sxe4. } 6. exf6 { Hol die Figur zurück und zerreiß die Bauern. [%cal Ge5f6] [%hint Hol dir die Figur zurück.] } 6... gxf6 { Schwarz zerstört seine eigene Struktur nicht freiwillig. Droht: ...h5. } 7. Nc3 { Entwickelt und deckt e4. [%cal Gc3e4] [%hint Entwickle den Damenspringer.] } 7... Be6 { Schwarz entwickelt. Droht: ...Lc5. } 8. Bf4 { Macht Platz für die lange Rochade. [%cal Ge1c1] [%hint Entwickle den Läufer, damit du lang rochieren kannst.] } 8... c6 { Schwarz nimmt d5 und b5 weg. Droht: ...Sd7. } 9. O-O-O+ { Rochade mit Schach: Der Turm steht sofort auf der d-Linie. [%cal Gd1d8] [%hint Bring König und Turm in einem Zug ins Spiel.] } 9... Kc8 { Schwarz' König steht in der Mitte. Droht: ...Sd7. } 10. Nge2 { Der Springer will nach d4 oder g3. [%cal Ge2d4] [%hint Entwickle den letzten Springer.] } *
+1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
+2... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
+3. d4 { Greift sofort e5 an. [%cal Gd4e5] [%hint Greif das Zentrum mit dem d-Bauern an.] }
+3... d5 { Schwarz greift alles auf einmal an, aber dein e-Bauer kommt zuerst. [%cal Rd5c4,Rd5e4] }
+4. dxe5 { Greift den Sf6 an. [%cal Ge5f6] [%hint Schlag nicht auf d5, sondern in der Mitte.] }
+4... dxc4 { Schwarz nimmt den Läufer, du bekommst gleich seinen Springer. [%cal Ge5f6] }
+5. Qxd8+ { Tausch die Damen: Der König verliert die Rochade. [%cal Gd1d8] [%hint Tausche die Damen mit Schach.] }
+5... Kxd8 { Schwarz bekommt ein Endspiel ohne Damen. Droht: ...Sxe4. }
+6. exf6 { Hol die Figur zurück und zerreiß die Bauern. [%cal Ge5f6] [%hint Hol dir die Figur zurück.] }
+6... gxf6 { Schwarz zerstört seine eigene Struktur nicht freiwillig. Droht: ...h5. }
+7. Nc3 { Entwickelt und deckt e4. [%cal Gc3e4] [%hint Entwickle den Damenspringer.] }
+7... Be6 { Schwarz entwickelt und besetzt die lange Diagonale nach c4. }
+8. Bf4 { Macht Platz für die lange Rochade. [%cal Ge1c1] [%hint Entwickle den Läufer, damit du lang rochieren kannst.] }
+8... c6 { Schwarz schützt b5 und d5 vor deinem Springer, schwächt aber d6. }
+9. O-O-O+ { Rochade mit Schach: Der Turm steht sofort auf der d-Linie. [%cal Gd1d8] [%hint Bring König und Turm in einem Zug ins Spiel.] }
+9... Kc8 { Schwarz' König steht in der Mitte. Droht: ...Sd7. }
+10. Nge2 { Der Springer will nach d4 oder g3. [%cal Ge2d4] [%hint Entwickle den letzten Springer.] }
+*

@@ -1,4 +1,24 @@
 [Event "Caro-Kann: Vorstoß 4.Sf3 (kurzes System)"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. Droht: d4. } 1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] } 2. d4 { Weiß nimmt das Zentrum. Droht: e5. } 2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] } 3. e5 { Weiß schiebt nach e5, der Vorstoßangriff. Droht: Ld3 und Sf3. } 3... Bf5 { Der Läufer kommt vor ...e6 heraus. [%hint Entwickle den Damenläufer vor ...e6.] } 4. Nf3 { Weiß deckt e5 ab. Droht: c3. } 4... e6 { Stützt d5, der Läufer ist schon draußen. [%hint Öffne den Läufer f8.] } 5. Be2 { Weiß entwickelt. Droht: Sxd4. } 5... c5 { Greif die Kette an ihrer Basis an. [%cal Gc5d4] [%hint Greif d4 an.] } 6. Be3 { Weiß entwickelt. Droht: c3. } 6... cxd4 { Der Tausch öffnet die c-Linie für dich. [%hint Tausch auf d4.] } 7. Nxd4 { Weiß zentralisiert. Droht: 0-0. } 7... Ne7 { Über e7, damit ...Sbc6 den Sd4 tauschen kann. [%hint Entwickle den Königsspringer nach e7.] } 8. O-O { Weiß rochiert. Droht: c3. } 8... Nbc6 { Zweiter Springer greift den Sd4 an. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] } 9. c3 { Weiß stützt d4. Droht: Sd2. } 9... Nxd4 { Ein Tausch gibt deinen Figuren mehr Platz. [%hint Tausch die Springer.] } 10. Bxd4 { Weiß nimmt zurück. Droht: Sc3. } 10... Nc6 { Dann ...Le7 und ...0-0. [%hint Bring den Springer nach c6.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
+2. d4 { Weiß besetzt das ganze Zentrum und lässt dir den Hebel d5. }
+2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
+3. e5 { Weiß schiebt nach e5, der Vorstoßangriff. Droht: Ld3 und Sf3. }
+3... Bf5 { Der Läufer kommt vor ...e6 heraus. [%hint Entwickle den Damenläufer vor ...e6.] }
+4. Nf3 { Der ruhige Short-Aufbau: Weiß will einfach entwickeln und rochieren. }
+4... e6 { Stützt d5, der Läufer ist schon draußen. [%hint Öffne den Läufer f8.] }
+5. Be2 { Weiß macht die Rochade frei. Es droht nichts, du kannst c5 spielen. }
+5... c5 { Greif die Kette an ihrer Basis an. [%cal Gc5d4] [%hint Greif d4 an.] }
+6. Be3 { Weiß stützt d4 gegen deinen c-Bauern. Droht: dxc5. [%cal Rd4c5] }
+6... cxd4 { Der Tausch öffnet die c-Linie für dich. [%hint Tausch auf d4.] }
+7. Nxd4 { Weiß nimmt zurück und greift deinen Lf5 an. Droht: Sxf5. [%cal Rd4f5] }
+7... Ne7 { Über e7, damit ...Sbc6 den Sd4 tauschen kann. [%hint Entwickle den Königsspringer nach e7.] }
+8. O-O { Weiß ist sicher und plant c4 gegen deine Mitte. Droht: c4. [%cal Rc2c4] }
+8... Nbc6 { Zweiter Springer greift den Sd4 an. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
+9. c3 { Weiß stützt d4. }
+9... Nxd4 { Ein Tausch gibt deinen Figuren mehr Platz. [%hint Tausch die Springer.] }
+10. Bxd4 { Weiß nimmt zurück. Dein zweiter Springer kommt mit Tempo nach c6. }
+10... Nc6 { Dann ...Le7 und ...0-0. [%hint Bring den Springer nach c6.] }
+*

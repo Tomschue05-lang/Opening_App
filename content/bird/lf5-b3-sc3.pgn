@@ -1,4 +1,16 @@
 [Event "Bird's Opening: 2...Lf5 3.e3 e6 4.b3 Ld6"]
 [Result "*"]
 
-1. f4 { Der Bauer kontrolliert e5 und baut die Stonewall-Struktur auf. [%cal Gf4e5] [%hint Der f-Bauer greift ins Zentrum ein.] } 1... d5 { Schwarz besetzt die Mitte und bremst e4. Droht: ...c5 und ...Sf6. } 2. Nf3 { Entwickeln und e5 kontrollieren. [%cal Gf3e5] [%hint Entwickle den Königsspringer aktiv.] } 2... Bf5 { Der Läufer kommt heraus, bevor ...e6 folgt. [%cal Rf5c2] } 3. e3 { Du öffnest dem Lf1 die Diagonale. [%csl Yd4] [%hint Mach Platz für deinen Königsläufer.] } 3... e6 { Schwarz entwickelt den Läufer vor ...e6. Droht: ...Sf6 und ...h6. } 4. b3 { Das Feld b2 wartet auf den Damenläufer. [%cal Gc1b2] [%hint Plane den Läufer auf die Diagonale.] } ( 4. Be2 ) 4... Bd6 { Schwarz drückt auf f4. Droht: ...Lxf4 nach Figurentausch. } 5. Bb2 { Du greifst g7 an, Schwarz muss reagieren. [%cal Gb2g7] [%hint Setz den Läufer auf die Diagonale.] } 5... Nf6 { Schwarz stützt e4. Droht: ...Se4. } 6. Nc3 { Du erhöhst den Druck auf d5. [%cal Gc3d5] [%hint Hol den letzten Springer heraus.] } *
+1. f4 { Der Bauer kontrolliert e5 und baut die Stonewall-Struktur auf. [%cal Gf4e5] [%hint Der f-Bauer greift ins Zentrum ein.] }
+1... d5 { Schwarz besetzt die Mitte und bremst e4. Droht: ...c5 und ...Sf6. }
+2. Nf3 { Entwickeln und e5 kontrollieren. [%cal Gf3e5] [%hint Entwickle den Königsspringer aktiv.] }
+2... Bf5 { Der Läufer kommt heraus, bevor ...e6 folgt. [%cal Rf5c2] }
+3. e3 { Du öffnest dem Lf1 die Diagonale. [%csl Yd4] [%hint Mach Platz für deinen Königsläufer.] }
+3... e6 { Schwarz öffnet dem Lf8 den Weg. Der Lf5 steht schon draußen, also ist das bequem. }
+4. b3 { Das Feld b2 wartet auf den Damenläufer. [%cal Gc1b2] [%hint Plane den Läufer auf die Diagonale.] }
+( 4. Be2 )
+4... Bd6 { Schwarz drückt auf f4. Droht: ...Lxf4 nach Figurentausch. }
+5. Bb2 { Du greifst g7 an, Schwarz muss reagieren. [%cal Gb2g7] [%hint Setz den Läufer auf die Diagonale.] }
+5... Nf6 { Schwarz entwickelt und kontrolliert e4. }
+6. Nc3 { Du erhöhst den Druck auf d5. [%cal Gc3d5] [%hint Hol den letzten Springer heraus.] }
+*

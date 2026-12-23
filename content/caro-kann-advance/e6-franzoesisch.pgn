@@ -1,4 +1,20 @@
 [Event "Caro-Kann Defense: 3...e6 4.Sf3 mit 6.Ld3"]
 [Result "*"]
 
-1. e4 { Du belegst die Mitte, der Lf1 kann ziehen. [%csl Yd5] [%hint Starte mit dem Königsbauern.] } 1... c6 { Schwarz zieht den Bauern nach c6 und kontrolliert d5. } 2. d4 { Das breite Zentrum ist da, der Lc1 wird frei. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] } 2... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Bauern e4 an. Droht: dxe4. } 3. e5 { Der Vorstoß nimmt Schwarz d6 und f6. [%csl Yd6,Yf6] [%hint Schieb den bedrohten Bauern weiter.] } 3... e6 { Schwarz stützt d5, der Lc8 bleibt dahinter. [%csl Yc8] } 4. Nf3 { Der Springer stärkt d4 gegen den Gegenschlag. [%cal Gf3d4] [%hint Entwickle in Richtung deines Zentrums.] } 4... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. Droht: cxd4. } 5. c3 { d4 bekommt Halt gegen ...cxd4. [%cal Gc3d4] [%hint Sichere die Basis deiner Kette.] } 5... Nc6 { Schwarz entwickelt den Springer nach c6. } 6. Bd3 { Der Läufer schaut auf den Königsflügel. [%cal Gd3h7] [%hint Gib dem Läufer eine lange Sicht.] } ( 6. Bb5 ) 6... Nge7 { Schwarz entwickelt den Springer nach e7. } 7. O-O { Die Rochade, bevor es in der Mitte knallt. [%hint Nimm den König aus der Mitte.] } 7... cxd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. Droht: dxc3. } 8. cxd4 { Die Kette bleibt stark, die c-Linie ist offen. [%cal Gd4e5] [%hint Schlag so zurück, dass e5 steht.] } *
+1. e4 { Du belegst die Mitte, der Lf1 kann ziehen. [%csl Yd5] [%hint Starte mit dem Königsbauern.] }
+1... c6 { Caro-Kann: Schwarz bereitet d5 vor und will dein Zentrum angreifen. }
+2. d4 { Das breite Zentrum ist da, der Lc1 wird frei. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
+2... d5 { Schwarz greift e4 an. Droht: dxe4. [%cal Rd5e4] }
+3. e5 { Der Vorstoß nimmt Schwarz d6 und f6. [%csl Yd6,Yf6] [%hint Schieb den bedrohten Bauern weiter.] }
+3... e6 { Schwarz stützt d5, der Lc8 bleibt dahinter. [%csl Yc8] }
+4. Nf3 { Der Springer stärkt d4 gegen den Gegenschlag. [%cal Gf3d4] [%hint Entwickle in Richtung deines Zentrums.] }
+4... c5 { Schwarz greift die Basis d4 an, der Lc8 bleibt aber hinter e6 stecken. }
+5. c3 { d4 bekommt Halt gegen ...cxd4. [%cal Gc3d4] [%hint Sichere die Basis deiner Kette.] }
+5... Nc6 { Zweiter Angreifer auf d4. }
+6. Bd3 { Der Läufer schaut auf den Königsflügel. [%cal Gd3h7] [%hint Gib dem Läufer eine lange Sicht.] }
+( 6. Bb5 )
+6... Nge7 { Der Springer will nach f5, um d4 ein drittes Mal anzugreifen. }
+7. O-O { Die Rochade, bevor es in der Mitte knallt. [%hint Nimm den König aus der Mitte.] }
+7... cxd4 { Schwarz öffnet die c-Linie und lässt dir den Raum. }
+8. cxd4 { Die Kette bleibt stark, die c-Linie ist offen. [%cal Gd4e5] [%hint Schlag so zurück, dass e5 steht.] }
+*

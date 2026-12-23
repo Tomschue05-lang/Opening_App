@@ -1,4 +1,21 @@
 [Event "Läuferspiel: Philidor-Variante 2...Lc5 3.Sf3 d6"]
 [Result "*"]
 
-1. e4 { Der Königsbauer zwei Felder. [%hint Besetze das Zentrum mit dem e-Bauern.] } 1... e5 { Schwarz nimmt das Zentrum symmetrisch. Droht: ...Sf6 gegen e4. } 2. Bc4 { Läufer auf die Diagonale gegen f7. [%hint Der Läufer zielt auf einen Bauern.] } 2... Bc5 { Schwarz zielt auf f2. Droht: ...Sf6. } 3. Nf3 { Entwickeln mit Druck auf e5. [%hint Entwickle den Königsspringer mit Druck.] } 3... d6 { Schwarz deckt e5 und zielt auf f2. Droht: ...Sf6. } 4. c3 { Bereitet d4 vor. [%hint Stütze das Zentrum von der Flanke.] } 4... Nf6 { Schwarz entwickelt. Droht: ...Sxe4. } 5. d3 { Solide: e4 gedeckt. [%hint Der d-Bauer sichert die Mitte.] } 5... a6 { Schwarz schafft dem Läufer ein Rückzugsfeld. Droht: ...La7. } 6. O-O { Rochiere. [%hint Bring den König in Sicherheit.] } 6... O-O { Schwarz ist in Sicherheit. Droht: ...h6. } 7. Re1 { Turm hinter e4. [%hint Verbinde die Türme.] } 7... Nc6 { Schwarz entwickelt. Droht: ...Sg4. } 8. Nbd2 { Der Springer geht nach f1 und g3. [%hint Entwickle den Damenspringer aktiv.] } 8... Ba7 { Schwarz bringt den Läufer in Sicherheit. Droht: ...Sg4 gegen f2. } 9. Bb3 { Der Läufer zieht sich vor ...b5 zurück. [%hint Der Läufer zielt auf einen Bauern.] } *
+1. e4 { Der Königsbauer zwei Felder. [%hint Besetze das Zentrum mit dem e-Bauern.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Bc4 { Läufer auf die Diagonale gegen f7. [%hint Der Läufer zielt auf einen Bauern.] }
+2... Bc5 { Schwarz spiegelt deinen Zug und zielt auf f2. }
+3. Nf3 { Entwickeln mit Druck auf e5. [%hint Entwickle den Königsspringer mit Druck.] }
+3... d6 { Schwarz stützt e5 und den Lc5. }
+4. c3 { Bereitet d4 vor. [%hint Stütze das Zentrum von der Flanke.] }
+4... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
+5. d3 { Solide: e4 gedeckt. [%hint Der d-Bauer sichert die Mitte.] }
+5... a6 { Schwarz schafft dem Läufer ein Rückzugsfeld. Droht: ...La7. }
+6. O-O { Rochiere. [%hint Bring den König in Sicherheit.] }
+6... O-O { Schwarz ist sicher. }
+7. Re1 { Turm hinter e4. [%hint Verbinde die Türme.] }
+7... Nc6 { Schwarz deckt e5 noch einmal und schaut auf d4. }
+8. Nbd2 { Der Springer geht nach f1 und g3. [%hint Entwickle den Damenspringer aktiv.] }
+8... Ba7 { Der Läufer weicht vorsorglich aus, damit d4 kein Tempo gewinnt. }
+9. Bb3 { Der Läufer zieht sich vor ...b5 zurück. [%hint Der Läufer zielt auf einen Bauern.] }
+*

@@ -1,4 +1,24 @@
 [Event "Caro-Kann: 2.Sf3 3.Sc3: ins Zweispringer-Spiel"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. Droht: d4. } 1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] } 2. Nf3 { Weiß hält sich d4 offen. } 2... d5 { Greif das Zentrum an, c6 stützt den Bauern. [%hint Greif e4 mit dem d-Bauern an.] } 3. Nc3 { Weiß entwickelt. Droht: Sxd5. } 3... Bg4 { Fessle den Sf3: Hinter ihm steht die Dame. [%cal Gg4d1] [%hint Fessle den Königsspringer.] } 4. h3 { Weiß fragt den Läufer. Droht: hxg4. } 4... Bxf3 { Tausch, bevor Weiß den Läufer jagt. [%hint Tausch den Läufer gegen den Springer.] } 5. Qxf3 { Weiß nimmt mit der Dame zurück. Droht: Dxd5. } 5... e6 { Solide: Die Dame findet kein Ziel. [%hint Öffne den Läufer f8.] } 6. d3 { Ruhiger als 6.d4, die Mitte bleibt zu. } 6... Nd7 { Flexibel: Der Springer stützt später ...e5. [%cal Gd7e5] [%hint Entwickle den Damenspringer.] } 7. Be2 { Weiß entwickelt und deckt e4. Droht: Le2. } 7... g6 { Der Läufer soll auf die lange Diagonale. [%cal Gf8g7] [%hint Mach dem Königsläufer Platz auf der langen Diagonale.] } 8. O-O { Weiß rochiert. Droht: Te1. } 8... Bg7 { Auf der langen Diagonale drückt er gegen den Sc3. [%cal Gg7c3] [%hint Entwickle den Königsläufer auf die lange Diagonale.] } 9. Rd1 { Weiß aktiviert den Turm. Droht: exd5. } 9... Ne7 { Danach ...0-0, der f-Bauer bleibt frei. [%cal Gf7f5] [%hint Entwickle den Königsspringer hinter den e-Bauern.] } 10. a4 { Weiß nimmt Raum am Damenflügel. Droht: a5. } 10... a5 { Stoppt den weißen Vormarsch am Damenflügel. [%hint Halte den a-Bauern auf.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
+2. Nf3 { Weiß hält sich d4 offen. }
+2... d5 { Greif das Zentrum an, c6 stützt den Bauern. [%hint Greif e4 mit dem d-Bauern an.] }
+3. Nc3 { Weiß greift d5 mit zwei Figuren an. Du entwickelst mit einer Fesselung. }
+3... Bg4 { Fessle den Sf3: Hinter ihm steht die Dame. [%cal Gg4d1] [%hint Fessle den Königsspringer.] }
+4. h3 { Weiß fragt den Läufer. Droht: hxg4. [%cal Rh3g4] }
+4... Bxf3 { Tausch, bevor Weiß den Läufer jagt. [%hint Tausch den Läufer gegen den Springer.] }
+5. Qxf3 { Weiß nimmt zurück und greift d5 an. Droht: exd5. [%cal Re4d5] }
+5... e6 { Solide: Die Dame findet kein Ziel. [%hint Öffne den Läufer f8.] }
+6. d3 { Ruhiger als 6.d4, die Mitte bleibt zu. }
+6... Nd7 { Flexibel: Der Springer stützt später ...e5. [%cal Gd7e5] [%hint Entwickle den Damenspringer.] }
+7. Be2 { Weiß entwickelt und macht die Rochade frei. }
+7... g6 { Der Läufer soll auf die lange Diagonale. [%cal Gf8g7] [%hint Mach dem Königsläufer Platz auf der langen Diagonale.] }
+8. O-O { Weiß ist sicher. Dein Läufer kommt nach g7 auf die lange Diagonale. }
+8... Bg7 { Auf der langen Diagonale drückt er gegen den Sc3. [%cal Gg7c3] [%hint Entwickle den Königsläufer auf die lange Diagonale.] }
+9. Rd1 { Weiß bereitet d4 vor. }
+9... Ne7 { Danach ...0-0, der f-Bauer bleibt frei. [%cal Gf7f5] [%hint Entwickle den Königsspringer hinter den e-Bauern.] }
+10. a4 { Weiß nimmt Raum am Damenflügel. Mit a5 sicherst du dir das Feld c5. }
+10... a5 { Stoppt den weißen Vormarsch am Damenflügel. [%hint Halte den a-Bauern auf.] }
+*

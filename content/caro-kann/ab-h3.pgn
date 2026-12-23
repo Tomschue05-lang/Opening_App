@@ -1,4 +1,24 @@
 [Event "Caro-Kann: 2.Sf3 Abtausch: 5.h3"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. Droht: d4. } 1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] } 2. Nf3 { Weiß entwickelt und wartet auf ...d5. Droht: d4. } 2... d5 { Greif das Zentrum an, c6 stützt den Bauern. [%hint Greif e4 mit dem d-Bauern an.] } 3. exd5 { Weiß tauscht auf d5. Droht: d4 mit Isolani-Spiel. } 3... cxd5 { Zurück mit dem c-Bauern, die c-Linie wird halboffen. [%hint Nimm mit dem Bauern zurück.] } 4. d4 { Weiß baut das Zentrum. Droht: Ld3 und Sc3. } 4... Nc6 { Der Springer drückt auf d4. [%cal Gc6d4] [%hint Entwickle den Damenspringer zur Mitte.] } 5. h3 { Weiß nimmt dir ...Lg4. Droht: Ld3 und 0-0. } 5... Bf5 { g4 ist versperrt, f5 ist genauso gut. [%cal Gf5c2] [%hint Der Damenläufer braucht ein anderes aktives Feld.] } 6. Bd3 { Weiß bietet den Läufertausch an. Droht: Lxf5. } 6... Bxd3 { Du tauschst deinen Läufer gegen seinen besten Angreifer. [%hint Tausche die Läufer.] } 7. Qxd3 { Weiß nimmt mit der Dame zurück. Droht: Sg5. } 7... e6 { Stützt d5 und öffnet den Lf8. Der andere Läufer ist schon getauscht. [%hint Stütze d5 und öffne den Läufer f8.] } 8. O-O { Weiß rochiert. Droht: Te1 und c3. } 8... Bd6 { Der Läufer kontrolliert e5 und zielt auf h2. [%cal Gd6h2] [%hint Entwickle den Königsläufer aktiv.] } 9. c3 { Weiß stützt d4. Droht: Te1. } 9... Nge7 { So bleibt der f-Bauer frei, und der Springer kann nach g6 oder f5. [%cal Ge7f5] [%hint Entwickle den zweiten Springer hinter den Läufer.] } 10. Bg5 { Weiß fesselt nichts, deckt nur. Droht: Lxe7. } 10... O-O { Der König ist sicher, jetzt kommen die Türme ins Spiel. [%hint Bring den König in Sicherheit.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
+2. Nf3 { Weiß entwickelt und lässt dich in Ruhe d5 spielen. }
+2... d5 { Greif das Zentrum an, c6 stützt den Bauern. [%hint Greif e4 mit dem d-Bauern an.] }
+3. exd5 { Weiß tauscht im Zentrum. Droht: dxc6. [%cal Rd5c6] }
+3... cxd5 { Zurück mit dem c-Bauern, die c-Linie wird halboffen. [%hint Nimm mit dem Bauern zurück.] }
+4. d4 { Weiß baut das Zentrum. Droht: Ld3 und Sc3. }
+4... Nc6 { Der Springer drückt auf d4. [%cal Gc6d4] [%hint Entwickle den Damenspringer zur Mitte.] }
+5. h3 { Weiß verhindert Lg4. Dafür bekommt dein Läufer in Ruhe das Feld f5. }
+5... Bf5 { g4 ist versperrt, f5 ist genauso gut. [%cal Gf5c2] [%hint Der Damenläufer braucht ein anderes aktives Feld.] }
+6. Bd3 { Weiß bietet den Läufertausch an. Droht: Lxf5. }
+6... Bxd3 { Du tauschst deinen Läufer gegen seinen besten Angreifer. [%hint Tausche die Läufer.] }
+7. Qxd3 { Weiß nimmt mit der Dame zurück. Dein schwächster Läufer ist getauscht, das hilft dir. }
+7... e6 { Stützt d5 und öffnet den Lf8. Der andere Läufer ist schon getauscht. [%hint Stütze d5 und öffne den Läufer f8.] }
+8. O-O { Weiß ist sicher. Du öffnest dem Lf8 den Weg und rochierst bald auch. }
+8... Bd6 { Der Läufer kontrolliert e5 und zielt auf h2. [%cal Gd6h2] [%hint Entwickle den Königsläufer aktiv.] }
+9. c3 { Weiß stützt d4. Du planst den Minderheitsangriff mit b5-b4 gegen c3. }
+9... Nge7 { So bleibt der f-Bauer frei, und der Springer kann nach g6 oder f5. [%cal Ge7f5] [%hint Entwickle den zweiten Springer hinter den Läufer.] }
+10. Bg5 { Weiß fesselt nichts, deckt nur. Droht: Lxe7. }
+10... O-O { Der König ist sicher, jetzt kommen die Türme ins Spiel. [%hint Bring den König in Sicherheit.] }
+*

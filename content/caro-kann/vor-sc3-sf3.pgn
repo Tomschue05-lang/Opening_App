@@ -1,4 +1,22 @@
 [Event "Caro-Kann: 4.Sc3 5.Sf3: ohne g4"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. Droht: d4. } 1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] } 2. d4 { Weiß nimmt das Zentrum. Droht: e5. } 2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] } 3. e5 { Weiß schiebt nach e5, der Vorstoßangriff. Droht: Ld3 und Sf3. } 3... Bf5 { Der Läufer kommt vor ...e6 heraus. [%cal Gf5c2] [%hint Bring den Damenläufer heraus, bevor du den e-Bauern ziehst.] } 4. Nc3 { Weiß entwickelt. Droht: Lg5. } 4... e6 { Stützt d5. Der Damenläufer ist schon draußen. [%hint Stütze d5 und öffne den Läufer f8.] } 5. Nf3 { Ohne g4 bleibt es ruhig. Die Stellung entsteht auch über 4.Sf3 e6 5.Sc3. } 5... Ne7 { Über e7 kommt der Springer nach g6 oder f5. [%cal Ge7f5] [%hint Entwickle den Königsspringer hinter den e-Bauern.] } 6. Be2 { Weiß entwickelt und will Sh4. Droht: 0-0. } 6... Nd7 { Der zweite Springer bereitet ...c5 vor. [%cal Gd7c5] [%hint Entwickle den Damenspringer so, dass er c5 stützt.] } 7. O-O { Weiß rochiert. Droht: Sh4. } 7... h6 { Dein Läufer bekommt das Rückzugsfeld h7. [%csl Gh7] [%hint Schaff dem Läufer ein Rückzugsfeld.] } 8. Nh4 { Weiß will deinen Läufer tauschen. } 8... Bh7 { Du behältst den starken Läufer. [%hint Zieh den Läufer zurück.] } 9. f4 { Weiß jagt den Läufer mit f4. Droht: f5. } 9... c5 { Jetzt der Bruch gegen d4, bevor f5 kommt. [%cal Gc5d4] [%hint Greif d4 mit einem Bauern an.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
+2. d4 { Weiß besetzt das ganze Zentrum und lässt dir den Hebel d5. }
+2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
+3. e5 { Weiß schiebt nach e5, der Vorstoßangriff. Droht: Ld3 und Sf3. }
+3... Bf5 { Der Läufer kommt vor ...e6 heraus. [%cal Gf5c2] [%hint Bring den Damenläufer heraus, bevor du den e-Bauern ziehst.] }
+4. Nc3 { Weiß deckt nichts Wichtiges. Schau auf die Diagonale d8-g5 deiner Dame. }
+4... e6 { Stützt d5. Der Damenläufer ist schon draußen. [%hint Stütze d5 und öffne den Läufer f8.] }
+5. Nf3 { Ohne g4 bleibt es ruhig. Die Stellung entsteht auch über 4.Sf3 e6 5.Sc3. }
+5... Ne7 { Über e7 kommt der Springer nach g6 oder f5. [%cal Ge7f5] [%hint Entwickle den Königsspringer hinter den e-Bauern.] }
+6. Be2 { Weiß spielt ruhig und will rochieren. }
+6... Nd7 { Der zweite Springer bereitet ...c5 vor. [%cal Gd7c5] [%hint Entwickle den Damenspringer so, dass er c5 stützt.] }
+7. O-O { Weiß ist sicher. Mit h6 gibst du dem Läufer ein Fluchtfeld auf h7. }
+7... h6 { Dein Läufer bekommt das Rückzugsfeld h7. [%csl Gh7] [%hint Schaff dem Läufer ein Rückzugsfeld.] }
+8. Nh4 { Weiß will deinen Läufer tauschen. }
+8... Bh7 { Du behältst den starken Läufer. [%hint Zieh den Läufer zurück.] }
+9. f4 { Weiß stützt e5 und plant f5. Du hältst mit c5 gegen die Mitte. }
+9... c5 { Jetzt der Bruch gegen d4, bevor f5 kommt. [%cal Gc5d4] [%hint Greif d4 mit einem Bauern an.] }
+*

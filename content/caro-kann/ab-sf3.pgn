@@ -1,4 +1,24 @@
 [Event "Caro-Kann: 2.Sf3 Abtausch: 5.Le2"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. Droht: d4. } 1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] } 2. Nf3 { Weiß entwickelt und wartet auf ...d5. Droht: d4. } 2... d5 { Greif das Zentrum an, c6 stützt den Bauern. [%hint Greif e4 mit dem d-Bauern an.] } 3. exd5 { Weiß tauscht auf d5. Droht: d4 mit Isolani-Spiel. } 3... cxd5 { Zurück mit dem c-Bauern, die c-Linie wird halboffen. [%hint Nimm mit dem Bauern zurück.] } 4. d4 { Weiß baut das Zentrum. Droht: Ld3 und Sc3. } 4... Nc6 { Der Springer drückt auf d4. [%cal Gc6d4] [%hint Entwickle den Damenspringer zur Mitte.] } 5. Be2 { Weiß entwickelt schlicht. Droht: 0-0. } 5... Bg4 { Raus mit dem Läufer, bevor ...e6 ihn einsperrt. Er drückt auf den Sf3, der d4 deckt. [%cal Gg4f3] [%hint Bring den Damenläufer gegen den Springer f3 heraus.] } 6. O-O { Weiß rochiert. Droht: c3 und h3. } 6... e6 { Der Damenläufer ist draußen, jetzt darf ...e6 kommen und d5 stützen. [%hint Stütze d5 und öffne den Läufer f8.] } 7. c3 { Weiß deckt d4. Droht: h3. } 7... Bd6 { Der Läufer kontrolliert e5 und blickt Richtung h2. [%cal Gd6h2] [%hint Entwickle den Königsläufer aktiv.] } 8. h3 { Weiß fragt den Läufer. Droht: hxg4. } 8... Bh5 { Der Läufer soll weiter auf den Sf3 drücken. [%cal Gh5f3] [%hint Weich aus, aber behalte den Springer f3 im Blick.] } 9. Be3 { Weiß entwickelt. Droht: Sbd2. } 9... Nge7 { So bleibt der f-Bauer frei, und der Springer will nach f5. [%cal Ge7f5] [%hint Bring den zweiten Springer so, dass der f-Bauer frei bleibt.] } 10. Nbd2 { Weiß bringt den Damenspringer. Droht: Te1. } 10... Nf5 { Der Springer greift den Le3 an, du tauschst ihn gleich ab. [%cal Gf5e3] [%hint Greif mit dem Springer den Läufer e3 an.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
+2. Nf3 { Weiß entwickelt und lässt dich in Ruhe d5 spielen. }
+2... d5 { Greif das Zentrum an, c6 stützt den Bauern. [%hint Greif e4 mit dem d-Bauern an.] }
+3. exd5 { Weiß tauscht im Zentrum. Droht: dxc6. [%cal Rd5c6] }
+3... cxd5 { Zurück mit dem c-Bauern, die c-Linie wird halboffen. [%hint Nimm mit dem Bauern zurück.] }
+4. d4 { Weiß baut das Zentrum. Droht: Ld3 und Sc3. }
+4... Nc6 { Der Springer drückt auf d4. [%cal Gc6d4] [%hint Entwickle den Damenspringer zur Mitte.] }
+5. Be2 { Weiß verhindert die Fesselung Lb5 nicht, sondern spielt ruhig. Dein Lg4 steht aktiv. }
+5... Bg4 { Raus mit dem Läufer, bevor ...e6 ihn einsperrt. Er drückt auf den Sf3, der d4 deckt. [%cal Gg4f3] [%hint Bring den Damenläufer gegen den Springer f3 heraus.] }
+6. O-O { Weiß ist sicher. Du öffnest dem Lf8 den Weg. }
+6... e6 { Der Damenläufer ist draußen, jetzt darf ...e6 kommen und d5 stützen. [%hint Stütze d5 und öffne den Läufer f8.] }
+7. c3 { Weiß bereitet d4 vor und nimmt deinem Springer b4. }
+7... Bd6 { Der Läufer kontrolliert e5 und blickt Richtung h2. [%cal Gd6h2] [%hint Entwickle den Königsläufer aktiv.] }
+8. h3 { Weiß fragt den Läufer. Droht: hxg4. [%cal Rh3g4] }
+8... Bh5 { Der Läufer soll weiter auf den Sf3 drücken. [%cal Gh5f3] [%hint Weich aus, aber behalte den Springer f3 im Blick.] }
+9. Be3 { Weiß entwickelt, steht aber passiv. }
+9... Nge7 { So bleibt der f-Bauer frei, und der Springer will nach f5. [%cal Ge7f5] [%hint Bring den zweiten Springer so, dass der f-Bauer frei bleibt.] }
+10. Nbd2 { Weiß deckt den Sf3 noch einmal. Dein Springer geht nach f5 gegen e3. }
+10... Nf5 { Der Springer greift den Le3 an, du tauschst ihn gleich ab. [%cal Gf5e3] [%hint Greif mit dem Springer den Läufer e3 an.] }
+*

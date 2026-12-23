@@ -1,4 +1,25 @@
 [Event "Caro-Kann: 4.Lb5+: Schach mit ...Ld7"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. Droht: d4. } 1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] } 2. Bc4 { Weiß zielt auf f7. } 2... d5 { Greif das Zentrum an, c6 stützt den Bauern. [%hint Greif e4 mit dem d-Bauern an.] } 3. exd5 { Weiß tauscht. Droht: Sc3 und d4. } 3... cxd5 { Zurück mit dem c-Bauern, die c-Linie wird halboffen. [%hint Nimm mit dem Bauern zurück.] } 4. Bb5+ { Weiß gibt Schach. Blocke mit ...Ld7. } 4... Bd7 { Der einfachste Weg: Du blockst und bietest den Tausch an. [%cal Gd7b5] [%hint Blocke das Schach mit einer Figur, die tauschen kann.] } ( 4... Qd7 $4 { Die Dame blockt, aber 5.Lxd7+ nimmt sie einfach weg. [%cal Rb5d7] } ) 5. Bxd7+ { Weiß tauscht. Droht: d4. } 5... Nxd7 { Der Springer kommt dabei gleich ins Spiel. [%hint Nimm so zurück, dass sich eine Figur entwickelt.] } 6. d4 { Weiß nimmt das Zentrum. Droht: Sf3 und 0-0. } 6... Ngf6 { Kontrolliert e4, dein bestes Springerfeld. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] } 7. Nf3 { Weiß entwickelt. Droht: 0-0 und Te1. } 7... e6 { Der Damenläufer ist getauscht, ...e6 sperrt also nichts ein. [%hint Stütze d5 und öffne den Läufer f8.] } 8. O-O { Weiß rochiert. Droht: Te1. } 8... Bd6 { Der Läufer kontrolliert e5 und zielt auf h2. [%cal Gd6h2] [%hint Entwickle den Läufer aktiv.] } 9. Qe2 { Weiß deckt und will b3-Lb2. Droht: Lg5. } 9... O-O { Der König ist sicher, danach kommt der Turm auf die c-Linie. [%hint Bring den König in Sicherheit.] } 10. b3 { Weiß fianchettiert. Droht: Lb2. } 10... Rc8 { Der Turm gehört auf die halboffene c-Linie. [%cal Gc8c2] [%hint Stell einen Turm auf die halboffene Linie.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
+2. Bc4 { Der Läufer zielt auf f7, steht aber deinem d-Bauern im Weg. }
+2... d5 { Greif das Zentrum an, c6 stützt den Bauern. [%hint Greif e4 mit dem d-Bauern an.] }
+3. exd5 { Weiß tauscht, bevor du den Läufer mit dxc4 schlägst. Droht: dxc6. [%cal Rd5c6] }
+3... cxd5 { Zurück mit dem c-Bauern, die c-Linie wird halboffen. [%hint Nimm mit dem Bauern zurück.] }
+4. Bb5+ { Weiß gibt Schach und will tauschen, um Zeit zu gewinnen. }
+4... Bd7 { Der einfachste Weg: Du blockst und bietest den Tausch an. [%cal Gd7b5] [%hint Blocke das Schach mit einer Figur, die tauschen kann.] }
+( 4... Qd7?? { Die Dame blockt, aber 5.Lxd7+ nimmt sie einfach weg. [%cal Rb5d7] } )
+5. Bxd7+ { Weiß tauscht deinen Läufer. Dein Springer kommt dadurch mit Tempo heraus. }
+5... Nxd7 { Der Springer kommt dabei gleich ins Spiel. [%hint Nimm so zurück, dass sich eine Figur entwickelt.] }
+6. d4 { Weiß nimmt Raum und verhindert dein e5. }
+6... Ngf6 { Kontrolliert e4, dein bestes Springerfeld. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+7. Nf3 { Weiß entwickelt und kontrolliert e5. }
+7... e6 { Der Damenläufer ist getauscht, ...e6 sperrt also nichts ein. [%hint Stütze d5 und öffne den Läufer f8.] }
+8. O-O { Weiß ist sicher. Es droht nichts, du rochierst ebenfalls. }
+8... Bd6 { Der Läufer kontrolliert e5 und zielt auf h2. [%cal Gd6h2] [%hint Entwickle den Läufer aktiv.] }
+9. Qe2 { Die Dame schaut nach e5 und macht den Turm frei. }
+9... O-O { Der König ist sicher, danach kommt der Turm auf die c-Linie. [%hint Bring den König in Sicherheit.] }
+10. b3 { Weiß stellt den Läufer nach b2. Dein Turm besetzt die offene c-Linie. [%cal Gc8c2] }
+10... Rc8 { Der Turm gehört auf die halboffene c-Linie. [%cal Gc8c2] [%hint Stell einen Turm auf die halboffene Linie.] }
+*

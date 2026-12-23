@@ -1,3 +1,22 @@
 [Result "*"]
 
-1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] } 1... e5 { Schwarz nimmt das Zentrum symmetrisch. Droht: ...Sf6 gegen e4. } 2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] } 2... Nf6 { Schwarz greift e4 an. Droht: ...Sxe4. } 3. d4 { Greift sofort e5 an. [%cal Gd4e5] [%hint Greif das Zentrum mit dem d-Bauern an.] } 3... d6 { Ein Fehler: Nach dem Tausch auf e5 steht die schwarze Dame nur noch vom König gedeckt. [%cal Rd1d8] } 4. dxe5 { Öffnet die d-Linie zwischen den Damen. [%cal Gd1d8] [%hint Schlag auf e5.] } 4... dxe5 { Schwarz hat eine Figur gegen den Damentausch. Droht: ...Dxd1+. } 5. Bxf7+ { Lenkt den König ab: Nimmt er, steht seine Dame ungedeckt. [%cal Gc4f7,Gd1d8] [%hint Welche Figur deckt d8? Lenk sie mit einem Schach ab.] } 5... Kxf7 { Schwarz' König verliert die Rochade. Droht: ...Dxd1+. } 6. Qxd8 { Die Dame ist ungedeckt, nimm sie. [%hint Schlag die ungedeckte Figur.] } 6... Bb4+ { Schwarz holt die Dame mit einem Abzugstrick zurück: Der Turm h8 schaut jetzt auf d8. [%cal Rh8d8] } 7. Qd2 { Gib die Dame geordnet zurück, der Bauer bleibt. [%cal Gd2b4] [%hint Stell die Dame in das Schach.] } 7... Bxd2+ { Schwarz' Schach holt die Dame zurück: Nach ...Lxd2+ bist du im Endspiel gleich. } 8. Nxd2 { Ein Bauer mehr, und der schwarze König kann nicht mehr rochieren. [%hint Nimm mit dem Springer zurück.] } 8... Nc6 { Schwarz entwickelt. Droht: ...Sd4. } 9. Ngf3 { Greift e5 an. [%cal Gf3e5] [%hint Entwickle den Springer mit Angriff.] } 9... Re8 { Schwarz aktiviert den Turm. Droht: ...Sb4. } 10. h3 { Verhindert ...Lg4, dein Springer bleibt aktiv. [%cal Gh3g4] [%hint Nimm dem Läufer das Feld g4.] } *
+1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
+2... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
+3. d4 { Greift sofort e5 an. [%cal Gd4e5] [%hint Greif das Zentrum mit dem d-Bauern an.] }
+3... d6 { Ein Fehler: Nach dem Tausch auf e5 steht die schwarze Dame nur noch vom König gedeckt. [%cal Rd1d8] }
+4. dxe5 { Öffnet die d-Linie zwischen den Damen. [%cal Gd1d8] [%hint Schlag auf e5.] }
+4... dxe5 { Schwarz hat eine Figur gegen den Damentausch. Droht: ...Dxd1+. }
+5. Bxf7+ { Lenkt den König ab: Nimmt er, steht seine Dame ungedeckt. [%cal Gc4f7,Gd1d8] [%hint Welche Figur deckt d8? Lenk sie mit einem Schach ab.] }
+5... Kxf7 { Schwarz' König verliert die Rochade. Droht: ...Dxd1+. }
+6. Qxd8 { Die Dame ist ungedeckt, nimm sie. [%hint Schlag die ungedeckte Figur.] }
+6... Bb4+ { Schwarz holt die Dame mit einem Abzugstrick zurück: Der Turm h8 schaut jetzt auf d8. [%cal Rh8d8] }
+7. Qd2 { Gib die Dame geordnet zurück, der Bauer bleibt. [%cal Gd2b4] [%hint Stell die Dame in das Schach.] }
+7... Bxd2+ { Schwarz' Schach holt die Dame zurück: Nach ...Lxd2+ bist du im Endspiel gleich. }
+8. Nxd2 { Ein Bauer mehr, und der schwarze König kann nicht mehr rochieren. [%hint Nimm mit dem Springer zurück.] }
+8... Nc6 { Schwarz entwickelt und droht den Sprung nach d4. Droht: Sd4 gegen c2. [%cal Rc6d4] }
+9. Ngf3 { Greift e5 an. [%cal Gf3e5] [%hint Entwickle den Springer mit Angriff.] }
+9... Re8 { Schwarz aktiviert den Turm. Droht: ...Sb4. }
+10. h3 { Verhindert ...Lg4, dein Springer bleibt aktiv. [%cal Gh3g4] [%hint Nimm dem Läufer das Feld g4.] }
+*

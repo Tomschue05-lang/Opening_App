@@ -1,4 +1,22 @@
 [Event "Läuferspiel: Urusov-Gambit 3.d4"]
 [Result "*"]
 
-1. e4 { Der Königsbauer zwei Felder. [%hint Besetze das Zentrum mit dem e-Bauern.] } 1... e5 { Schwarz nimmt das Zentrum symmetrisch. Droht: ...Sf6 gegen e4. } 2. Bc4 { Läufer auf die Diagonale gegen f7. [%hint Der Läufer zielt auf einen Bauern.] } 2... Nf6 { Schwarz greift e4 an. Droht: ...Sxe4. } 3. d4 { Greift das Zentrum an. [%hint Greif das Zentrum mit dem d-Bauern an.] } 3... exd4 { Schwarz nimmt das Zentrum. Droht: ...Sc6. } 4. Nf3 { Entwickeln, der Bauer d4 fällt zurück. [%hint Der Königsspringer kommt ins Spiel.] } ( 4. Qxd4 { Auch spielbar, aber ...Sc6 jagt die Dame. Geh dann nach e3: Auf d3 folgt ...Se5 mit Gabel. [%cal Rc6d4] } ) 4... Nxe4 { Schwarz nimmt den Bauern. Droht: ...Lc5. } 5. Qxd4 { Die Dame nimmt zurück und greift e4 an. [%hint Schlag den ungedeckten Bauern.] } 5... Nf6 { Schwarz entwickelt mit Tempo. Droht: ...d5. } 6. Bg5 { Fesselt den Sf6. [%hint Entwickle den Läufer mit Druck auf den Springer.] } 6... Be7 { Schwarz bricht die Fesselung. Droht: ...d5. } 7. Nc3 { Entwickle den Damenspringer. [%hint Entwickle den Damenspringer zum Zentrum.] } 7... Nc6 { Schwarz greift die Dame an. Droht: ...Sxd4. } 8. Qh4 { Druck auf f6 zusammen mit Lg5. [%hint Die Dame greift einen Bauern an.] } 8... O-O { Schwarz ist in Sicherheit. Droht: ...Se8. } 9. O-O-O { Der Turm kommt auf die d-Linie. [%hint Sichere den König, der Turm kommt ins Zentrum.] } *
+1. e4 { Der Königsbauer zwei Felder. [%hint Besetze das Zentrum mit dem e-Bauern.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Bc4 { Läufer auf die Diagonale gegen f7. [%hint Der Läufer zielt auf einen Bauern.] }
+2... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
+3. d4 { Greift das Zentrum an. [%hint Greif das Zentrum mit dem d-Bauern an.] }
+3... exd4 { Schwarz nimmt den Bauern und öffnet die Mitte. Droht: Sc6 mit einem festen Mehrbauern. [%cal Rb8c6] }
+4. Nf3 { Entwickeln, der Bauer d4 fällt zurück. [%hint Der Königsspringer kommt ins Spiel.] }
+( 4. Qxd4 { Auch spielbar, aber ...Sc6 jagt die Dame. Geh dann nach e3: Auf d3 folgt ...Se5 mit Gabel. [%cal Rc6d4] } )
+4... Nxe4 { Schwarz nimmt den Bauern. Du bekommst dafür schnelle Entwicklung. Droht: d5. [%cal Rd7d5] }
+5. Qxd4 { Die Dame nimmt zurück und greift e4 an. [%hint Schlag den ungedeckten Bauern.] }
+5... Nf6 { Der Springer geht zurück, nun kann ihn dein Läufer fesseln. Droht: d5. [%cal Rd7d5] }
+6. Bg5 { Fesselt den Sf6. [%hint Entwickle den Läufer mit Druck auf den Springer.] }
+6... Be7 { Schwarz bricht die Fesselung. Droht: ...d5. }
+7. Nc3 { Entwickle den Damenspringer. [%hint Entwickle den Damenspringer zum Zentrum.] }
+7... Nc6 { Schwarz greift deine Dame an. Droht: Sxd4. [%cal Rc6d4] }
+8. Qh4 { Druck auf f6 zusammen mit Lg5. [%hint Die Dame greift einen Bauern an.] }
+8... O-O { Schwarz rochiert genau dorthin, wo deine Dame und deine Läufer hinzielen. }
+9. O-O-O { Der Turm kommt auf die d-Linie. [%hint Sichere den König, der Turm kommt ins Zentrum.] }
+*

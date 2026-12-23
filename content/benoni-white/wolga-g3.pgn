@@ -1,4 +1,26 @@
 [Event "Benoni Defense and Benko Gambit: Wolga: 6.Sc3 d6 und 9.g3"]
 [Result "*"]
 
-1. d4 { Du besetzt das Zentrum und öffnest den Lc1. [%cal Gd4c5] [%hint Eröffne mit dem Damenbauern.] } 1... Nf6 { Der Springer bewacht e4 und verzögert dein Zentrum. [%cal Rf6e4] } 2. c4 { Der c-Bauer deckt d5 und holt Raum. [%cal Gc4d5,Gc4b5] [%hint Nimm auch am Damenflügel Platz.] } 2... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. Droht: cxd4. } 3. d5 { Statt zu tauschen, schiebst du und gewinnst Raum. [%cal Gd5e6] [%hint Weich dem Bauerntausch aus.] } 3... b5 { Schwarz zieht den Bauern nach b5 und greift den Bauern c4 an. } 4. cxb5 { Du nimmst das Opfer und hast einen Bauern mehr. [%hint Nimm den angebotenen Bauern an.] } ( 4. Nc3 $2 { Schwarz spielt ...b4, und dein Vorteil ist weg. } ) 4... a6 { Schwarz zieht den Bauern nach a6 und greift den Bauern b5 an. Droht: axb5. } 5. bxa6 { Jetzt liegen zwei Bauern mehr auf deinem Konto. [%hint Schlag noch einmal den herausfordernden Bauern.] } ( 5. Nc3 ) 5... Bxa6 { Schwarz schlägt den Bauern auf a6 und gewinnt Material. } 6. Nc3 { Der Springer schützt d5 und bereitet e4 vor. [%cal Gc3d5,Gc3e4] [%hint Entwickle den Damenspringer vor allem anderen.] } 6... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. } 7. e4 { Dein Lf1 schaut jetzt auf den La6. [%cal Gf1a6] [%hint Nimm die Mitte und öffne deinen Königsläufer.] } 7... Bxf1 { Schwarz schlägt den Läufer auf f1 und tauscht ab. Droht: Lxg2. } 8. Kxf1 { Du schlägst zurück, der König geht später nach g2. [%cal Gf1g2] [%hint Hol den Läufer mit dem König zurück.] } 8... g6 { Schwarz öffnet mit g6 das Feld für den Läufer (Fianchetto). } 9. g3 { Macht dem König das Feld g2 frei. [%cal Gf1g2] [%hint Bereite ein sicheres Plätzchen für den König vor.] } ( 9. Nf3 ) 9... Bg7 { Schwarz entwickelt den Läufer nach g7. } 10. Kg2 { Künstliche Rochade: König sicher, jetzt folgt Sf3. [%cal Gg1f3] [%hint Bring den König auf das freie Feld.] } *
+1. d4 { Du besetzt das Zentrum und öffnest den Lc1. [%cal Gd4c5] [%hint Eröffne mit dem Damenbauern.] }
+1... Nf6 { Der Springer bewacht e4 und verzögert dein Zentrum. [%cal Rf6e4] }
+2. c4 { Der c-Bauer deckt d5 und holt Raum. [%cal Gc4d5,Gc4b5] [%hint Nimm auch am Damenflügel Platz.] }
+2... c5 { Schwarz greift d4 an, du sollst dich festlegen. Droht: cxd4. [%cal Rc5d4] }
+3. d5 { Statt zu tauschen, schiebst du und gewinnst Raum. [%cal Gd5e6] [%hint Weich dem Bauerntausch aus.] }
+3... b5 { Das Wolga-Gambit: Schwarz bietet einen Bauern für offene Linien am Damenflügel. }
+4. cxb5 { Du nimmst das Opfer und hast einen Bauern mehr. [%hint Nimm den angebotenen Bauern an.] }
+( 4. Nc3? { Schwarz spielt ...b4, und dein Vorteil ist weg. } )
+4... a6 { Schwarz will die a- und b-Linie öffnen. Droht: axb5. [%cal Ra6b5] }
+5. bxa6 { Jetzt liegen zwei Bauern mehr auf deinem Konto. [%hint Schlag noch einmal den herausfordernden Bauern.] }
+( 5. Nc3 )
+5... Bxa6 { Der Läufer zielt auf f1 und verhindert deine normale Rochade. }
+6. Nc3 { Der Springer schützt d5 und bereitet e4 vor. [%cal Gc3d5,Gc3e4] [%hint Entwickle den Damenspringer vor allem anderen.] }
+6... d6 { Schwarz stoppt e5 und stützt c5. }
+7. e4 { Dein Lf1 schaut jetzt auf den La6. [%cal Gf1a6] [%hint Nimm die Mitte und öffne deinen Königsläufer.] }
+7... Bxf1 { Schwarz tauscht, und du verlierst die Rochade. Dein König geht zu Fuß nach g2. }
+8. Kxf1 { Du schlägst zurück, der König geht später nach g2. [%cal Gf1g2] [%hint Hol den Läufer mit dem König zurück.] }
+8... g6 { Schwarz öffnet mit g6 das Feld für den Läufer (Fianchetto). }
+9. g3 { Macht dem König das Feld g2 frei. [%cal Gf1g2] [%hint Bereite ein sicheres Plätzchen für den König vor.] }
+( 9. Nf3 )
+9... Bg7 { Der Läufer drückt auf die lange Diagonale bis b2. }
+10. Kg2 { Künstliche Rochade: König sicher, jetzt folgt Sf3. [%cal Gg1f3] [%hint Bring den König auf das freie Feld.] }
+*

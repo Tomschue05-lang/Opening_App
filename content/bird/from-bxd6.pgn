@@ -1,4 +1,21 @@
 [Event "Bird: From-Gambit Hauptlinie"]
 [Result "*"]
 
-1. f4 { Der Bauer kontrolliert e5 und baut die Stonewall-Struktur auf. [%cal Gf4e5] [%hint Der f-Bauer greift ins Zentrum ein.] } 1... e5 { Das From-Gambit: Schwarz greift f4 an. Droht: ...exf4. } 2. fxe5 { Du nimmst den Gambitbauern. [%cal Gf4e5] [%hint Ein Bauerntausch öffnet das Spiel.] } 2... d6 { Schwarz bietet den Bauern zurück zu holen: Droht: ...dxe5 oder Entwicklung mit Tempo. } 3. exd6 { Du nimmst den zweiten Bauern. Droht: dxc7. [%hint Schlag mit dem e-Bauern, öffne die Linie.] } 3... Bxd6 { Schwarz droht ...Dh4+ mit Matt-Angriff. Merke: 4.Sc3?? verliert nach ...Dh4+ 5.g3 Dxg3+ 6.hxg3 Lxg3 matt. } 4. Nf3 { Entwickeln und e5 im Auge behalten. [%cal Gf3e5] [%hint Entwickle den Königsspringer zum Zentrum.] } 4... g5 { Schwarz will ...g4 und deinen Sf3 jagen. Droht: ...g4. } 5. d4 { Das Zentrum besetzen, bevor der g-Bauer weiterläuft. [%cal Gd2d4] [%hint Greif das Zentrum mit dem d-Bauern an.] } 5... g4 { Schwarz jagt den Springer. Droht: ...gxf3. } 6. Ne5 { Der Springer zieht auf das starke Feld. [%cal Gf3e5] [%hint Weich mit dem Springer aus.] } 6... Bxe5 { Schwarz schlägt den Springer und will die Damen tauschen. } 7. dxe5 { Du nimmst zurück. Droht: exf6 bzw. Dxd8+. [%hint Nimm die Figur mit dem d-Bauern.] } 7... Qxd1+ { Schwarz tauscht die Damen. Du verlierst die Rochade. } 8. Kxd1 { Die Damen sind weg, dein Läuferpaar zählt. [%hint Schlag zurück.] } 8... Nc6 { Du schlägst zurück, dein König steht sicher genug im Endspiel. } 9. c3 { Sichert d4 und b4, der König ist sicher genug. [%cal Gc2c3] [%hint Greif das Zentrum von der Flanke an.] } *
+1. f4 { Der Bauer kontrolliert e5 und baut die Stonewall-Struktur auf. [%cal Gf4e5] [%hint Der f-Bauer greift ins Zentrum ein.] }
+1... e5 { Das From-Gambit: Schwarz greift f4 an. Droht: ...exf4. }
+2. fxe5 { Du nimmst den Gambitbauern. [%cal Gf4e5] [%hint Ein Bauerntausch öffnet das Spiel.] }
+2... d6 { Schwarz bietet den Bauern zurück zu holen: Droht: ...dxe5 oder Entwicklung mit Tempo. }
+3. exd6 { Du nimmst den zweiten Bauern. Droht: dxc7. [%hint Schlag mit dem e-Bauern, öffne die Linie.] }
+3... Bxd6 { Schwarz droht ...Dh4+ mit Matt-Angriff. Merke: 4.Sc3?? verliert nach ...Dh4+ 5.g3 Dxg3+ 6.hxg3 Lxg3 matt. }
+4. Nf3 { Entwickeln und e5 im Auge behalten. [%cal Gf3e5] [%hint Entwickle den Königsspringer zum Zentrum.] }
+4... g5 { Schwarz will ...g4 und deinen Sf3 jagen. Droht: ...g4. }
+5. d4 { Das Zentrum besetzen, bevor der g-Bauer weiterläuft. [%cal Gd2d4] [%hint Greif das Zentrum mit dem d-Bauern an.] }
+5... g4 { Schwarz jagt den Springer. Droht: ...gxf3. }
+6. Ne5 { Der Springer zieht auf das starke Feld. [%cal Gf3e5] [%hint Weich mit dem Springer aus.] }
+6... Bxe5 { Der Läufer nimmt deinen starken Springer. Danach steht der Läufer nicht mehr auf der Diagonale nach h2. Droht: Dxd4. [%cal Rd8d4] }
+7. dxe5 { Du nimmst zurück und bietest den Damentausch an. Dein Mehrbauer bleibt. Droht: Dxd8+. [%cal Gd1d8] [%hint Nimm die Figur mit dem d-Bauern.] }
+7... Qxd1+ { Schwarz tauscht die Damen, sonst verliert Schwarz die Rochade. }
+8. Kxd1 { Die Damen sind weg, dein Läuferpaar zählt. [%hint Schlag zurück.] }
+8... Nc6 { Du schlägst zurück, dein König steht sicher genug im Endspiel. }
+9. c3 { Sichert d4 und b4, der König ist sicher genug. [%cal Gc2c3] [%hint Greif das Zentrum von der Flanke an.] }
+*

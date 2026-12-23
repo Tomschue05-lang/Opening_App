@@ -1,4 +1,24 @@
 [Event "Caro-Kann: 2.Df3 d5 3.exd5: Dame im Weg"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. Droht: d4. } 1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] } 2. Qf3 { Weiß greift f7 an. Droht: Dxf7+. } 2... d5 { Einfach die Mitte besetzen. [%hint Greif e4 mit dem d-Bauern an.] } 3. exd5 { Weiß tauscht auf d5. Droht: Sc3 mit Tempo. } 3... cxd5 { Zurück mit dem c-Bauern, die c-Linie wird halboffen. [%hint Nimm mit dem Bauern zurück.] } 4. Nc3 { Weiß entwickelt und greift d5 an. } 4... Nf6 { Deckt d5. [%cal Gf6d5] [%hint Decke d5 mit dem Königsspringer.] } 5. d3 { Ein Fehler, weil zu langsam: Es droht ...Sc6 und ...Sd4 gegen Dame und c2. [%csl Rc2] } 5... Nc6 { Droht ...Sd4 gegen Dame und c2. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] } 6. Qg3 { Weiß entwickelt die Dame. Droht: Dg3. } 6... Bf5 { Der Läufer zielt auf d3 und c2. [%cal Gf5c2] [%hint Entwickle den Damenläufer aktiv.] } 7. Nf3 { Weiß entwickelt. Droht: Lg5. } 7... e6 { Stützt d5 und öffnet den Lf8. [%hint Stütze d5 und öffne den Läufer f8.] } 8. Bd2 { Weiß entwickelt. Droht: Lf4. } 8... Bd6 { Mit Tempo gegen die Dame. [%cal Gd6g3] [%hint Entwickle den Läufer so, dass er die Dame angreift.] } 9. Qh4 { Weiß bringt die Dame nach h4. Droht: Sg5. } 9... O-O { Der König ist sicher, jetzt kommen die Türme. [%hint Bring den König in Sicherheit.] } 10. Be2 { Weiß entwickelt. Droht: 0-0. } 10... Rc8 { Der Turm gehört auf die halboffene c-Linie. [%cal Gc8c3] [%hint Stell einen Turm auf die halboffene Linie.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
+2. Qf3 { Weiß hofft auf ein schnelles Matt auf f7. Die Dame nimmt aber dem Sg1 sein Feld. }
+2... d5 { Einfach die Mitte besetzen. [%hint Greif e4 mit dem d-Bauern an.] }
+3. exd5 { Weiß tauscht im Zentrum. Du nimmst einfach zurück. }
+3... cxd5 { Zurück mit dem c-Bauern, die c-Linie wird halboffen. [%hint Nimm mit dem Bauern zurück.] }
+4. Nc3 { Weiß greift d5 zum zweiten Mal an. Droht: Dxd5. [%cal Rf3d5] }
+4... Nf6 { Deckt d5. [%cal Gf6d5] [%hint Decke d5 mit dem Königsspringer.] }
+5. d3 { Ein Fehler, weil zu langsam: Es droht ...Sc6 und ...Sd4 gegen Dame und c2. [%csl Rc2] }
+5... Nc6 { Droht ...Sd4 gegen Dame und c2. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
+6. Qg3 { Die Dame zielt auf g7. Entwickle ruhig, dein Lf5 steht gut. }
+6... Bf5 { Der Läufer zielt auf d3 und c2. [%cal Gf5c2] [%hint Entwickle den Damenläufer aktiv.] }
+7. Nf3 { Weiß entwickelt, die weiße Stellung wird aber eng. Droht: Le2 mit Rochade. [%cal Rf1e2] }
+7... e6 { Stützt d5 und öffnet den Lf8. [%hint Stütze d5 und öffne den Läufer f8.] }
+8. Bd2 { Weiß greift nach b5. Droht: Sb5. Dein Ld6 greift zuerst die Dame an. [%cal Rc3b5] }
+8... Bd6 { Mit Tempo gegen die Dame. [%cal Gd6g3] [%hint Entwickle den Läufer so, dass er die Dame angreift.] }
+9. Qh4 { Die Dame weicht aus und verliert dabei schon das dritte Mal Zeit. }
+9... O-O { Der König ist sicher, jetzt kommen die Türme. [%hint Bring den König in Sicherheit.] }
+10. Be2 { Weiß will endlich rochieren. Dein Turm steht schon auf der offenen c-Linie. }
+10... Rc8 { Der Turm gehört auf die halboffene c-Linie. [%cal Gc8c3] [%hint Stell einen Turm auf die halboffene Linie.] }
+*

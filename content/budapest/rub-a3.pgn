@@ -1,4 +1,25 @@
 [Event "Budapest Gambit: 6.Sbd2 De7 7.a3"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum. Droht: e4. } 1... Nf6 { Du antwortest auf 1.d4 mit dem Springer. [%hint Der Königsspringer kommt ins Spiel.] } 2. c4 { Weiß nimmt Raum. Droht: Sc3 und e4. } 2... e5 { Das Budapester Gambit: du opferst den e-Bauern für schnelle Entwicklung. [%cal Ge7e5] [%hint Greif das Zentrum mit dem e-Bauern an.] } 3. dxe5 { Weiß nimmt das Gambit an. Droht: exf6. } 3... Ng4 { Der Springer greift e5 an und zielt auf f2. [%cal Gg4e5,Gg4f2] [%hint Weich mit dem Springer aus.] } 4. Bf4 { Weiß entwickelt den Läufer und deckt e5. Droht: h3. } 4... Nc6 { Noch ein Angriff auf e5. [%cal Gc6e5] [%hint Entwickle den Damenspringer aktiv.] } 5. Nf3 { Weiß hält e5. Droht: h3. } 5... Bb4+ { Schach: der Springer d2 ist gefesselt. [%cal Gf8b4] [%hint Schach mit dem Läufer gewinnt Zeit.] } 6. Nbd2 { Weiß blockt. Droht: h3. } 6... Qe7 { Dritter Angreifer auf e5. [%cal Ge7e5] [%hint Setz mit der Dame einen Bauern unter Druck.] } 7. a3 { Weiß fragt den Läufer. Droht: axb4. } 7... Ngxe5 { Du holst den Bauern zurück. [%cal Gg4e5] [%hint Gewinn einen Bauern.] } 8. Nxe5 { Weiß tauscht. Droht: Sd3. } 8... Nxe5 { Du holst den Bauern zurück. [%hint Hol die Figur zurück.] } 9. e3 { Weiß deckt. Droht: axb4. } 9... Bxd2+ { Du tauschst den Läufer gegen den Springer. [%hint Nimm den Springer des Gegners.] } 10. Qxd2 { Weiß nimmt zurück. Droht: Tc1. } 10... d6 { Der d-Bauer deckt e5. [%hint Stütze das Zentrum solide.] } 11. Be2 { Weiß will rochieren. Droht: c5. } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... Nf6 { Du antwortest auf 1.d4 mit dem Springer. [%hint Der Königsspringer kommt ins Spiel.] }
+2. c4 { Weiß nimmt Raum und kontrolliert d5. }
+2... e5 { Das Budapester Gambit: du opferst den e-Bauern für schnelle Entwicklung. [%cal Ge7e5] [%hint Greif das Zentrum mit dem e-Bauern an.] }
+3. dxe5 { Weiß nimmt den Bauern und greift den Springer an. Droht: exf6. [%cal Re5f6] }
+3... Ng4 { Der Springer greift e5 an und zielt auf f2. [%cal Gg4e5,Gg4f2] [%hint Weich mit dem Springer aus.] }
+4. Bf4 { Weiß deckt e5 mit dem Läufer. Droht: h3. [%cal Rh2h3] }
+4... Nc6 { Noch ein Angriff auf e5. [%cal Gc6e5] [%hint Entwickle den Damenspringer aktiv.] }
+5. Nf3 { Weiß deckt e5 zum zweiten Mal. Droht: h3 gegen den Springer. [%cal Rh2h3] }
+5... Bb4+ { Schach: der Springer d2 ist gefesselt. [%cal Gf8b4] [%hint Schach mit dem Läufer gewinnt Zeit.] }
+6. Nbd2 { Weiß blockt, ohne Doppelbauern zu bekommen. Droht: h3. [%cal Rh2h3] }
+6... Qe7 { Dritter Angreifer auf e5. [%cal Ge7e5] [%hint Setz mit der Dame einen Bauern unter Druck.] }
+7. a3 { Weiß fragt den Läufer. Nimm trotzdem auf e5, dann droht Matt auf d3! Droht: axb4. [%cal Ra3b4] }
+7... Ngxe5 { Du holst den Bauern zurück. [%cal Gg4e5] [%hint Gewinn einen Bauern.] }
+8. Nxe5 { Weiß tauscht. Jetzt wäre axb4 wegen Sd3# ein Reinfall. [%cal Re5d3] }
+8... Nxe5 { Du holst den Bauern zurück. [%hint Hol die Figur zurück.] }
+9. e3 { Weiß öffnet dem König ein Feld und nimmt dem Springer das Matt. Droht: axb4. [%cal Ra3b4] }
+9... Bxd2+ { Du tauschst den Läufer gegen den Springer. [%hint Nimm den Springer des Gegners.] }
+10. Qxd2 { Weiß nimmt zurück und hat das Läuferpaar, aber keinen Vorsprung. }
+10... d6 { Der d-Bauer deckt e5. [%hint Stütze das Zentrum solide.] }
+11. Be2 { Weiß entwickelt und will rochieren. }
+*

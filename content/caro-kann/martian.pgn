@@ -1,4 +1,27 @@
 [Event "Caro-Kann: gegen das Martian Gambit 5.Sg5"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. Droht: d4. } 1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] } 2. d4 { Weiß nimmt das Zentrum. Droht: e5. } 2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] } 3. Nc3 { Weiß deckt e4. Droht: exd5. } 3... dxe4 { Tausch im Zentrum, dann kommt der Läufer heraus. [%hint Schlag auf e4.] } 4. Nxe4 { Weiß schlägt zurück: Jetzt hat er ein freies Figurenspiel. } 4... Bf5 { Klassisch: Der Läufer kommt vor ...e6 heraus. [%cal Gf5e4] [%hint Entwickle den Damenläufer mit Angriff auf den Springer.] } 5. Ng5 { Weiß springt aggressiv. Droht: Sxf7. } 5... Bg6 { Der Läufer weicht aus und bleibt auf der Diagonale. [%hint Bring den Läufer in Sicherheit.] } 6. N1f3 { Weiß sichert g5. Droht: Se5. } 6... h6 { Frag den Springer. [%cal Gh6g5] [%hint Greif den Springer auf g5 an.] } 7. Ne6 { Das Martian Gambit: Weiß opfert einen Springer. } 7... fxe6 { Nimm an, das Opfer ist nicht korrekt. [%hint Schlag den Springer.] } 8. Ne5 { Das Springeropfer-Manöver: Weiß will deinen König nackt machen. Droht: Se5 und Ld3. } 8... Bf5 { Nicht ...Lf7?, dann holt Weiß zu viel zurück. ...Lf5 deckt g6 und e6. [%cal Gf5g6] [%hint Zieh den Läufer so, dass er g6 deckt.] } ( 8... Bf7 $2 { Nach Lc4 und Sxf7 bekommt Weiß fast alles zurück. } ) 9. g4 { Weiß jagt den Läufer. Droht: gxf5. } 9... Bh7 { Auf h7 bleibt er sicher und deckt g6. [%hint Weiche mit dem Läufer aus.] } 10. Bc4 { Weiß zielt auf e6/f7. Droht: Lxe6. } 10... Qd6 { Die Dame deckt e6 und greift e5 an. [%cal Gd6e5] [%hint Decke e6 und greif den Springer an.] } 11. O-O { Weiß rochiert. Droht: c3 und Sg4. } 11... Nd7 { Tausch den starken Springer, du hast eine Figur mehr. [%cal Gd7e5] [%hint Noch eine Figur gegen e5.] } *
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
+2. d4 { Weiß besetzt das ganze Zentrum und lässt dir den Hebel d5. }
+2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
+3. Nc3 { Weiß deckt e4 mit dem Springer. }
+3... dxe4 { Tausch im Zentrum, dann kommt der Läufer heraus. [%hint Schlag auf e4.] }
+4. Nxe4 { Weiß nimmt zurück. Der Springer in der Mitte ist die wichtigste weiße Figur. }
+4... Bf5 { Klassisch: Der Läufer kommt vor ...e6 heraus. [%cal Gf5e4] [%hint Entwickle den Damenläufer mit Angriff auf den Springer.] }
+5. Ng5 { Weiß will mit S1f3 und Se6 ein Opfer vorbereiten. }
+5... Bg6 { Der Läufer weicht aus und bleibt auf der Diagonale. [%hint Bring den Läufer in Sicherheit.] }
+6. N1f3 { Weiß droht noch nichts Echtes. Mit h6 fragst du den Springer. }
+6... h6 { Frag den Springer. [%cal Gh6g5] [%hint Greif den Springer auf g5 an.] }
+7. Ne6 { Das Martian Gambit: Weiß opfert einen Springer. }
+7... fxe6 { Nimm an, das Opfer ist nicht korrekt. [%hint Schlag den Springer.] }
+8. Ne5 { Das Springeropfer-Manöver: Weiß will deinen König nackt machen. Droht: Se5 und Ld3. }
+8... Bf5 { Nicht ...Lf7?, dann holt Weiß zu viel zurück. ...Lf5 deckt g6 und e6. [%cal Gf5g6] [%hint Zieh den Läufer so, dass er g6 deckt.] }
+( 8... Bf7? { Nach Lc4 und Sxf7 bekommt Weiß fast alles zurück. } )
+9. g4 { Weiß jagt den Läufer. Droht: gxf5. [%cal Rg4f5] }
+9... Bh7 { Auf h7 bleibt er sicher und deckt g6. [%hint Weiche mit dem Läufer aus.] }
+10. Bc4 { Der Läufer greift e6 an. Droht: Lxe6 mit Schachs auf f7. [%cal Rc4e6] }
+10... Qd6 { Die Dame deckt e6 und greift e5 an. [%cal Gd6e5] [%hint Decke e6 und greif den Springer an.] }
+11. O-O { Weiß ist sicher und hat Angriff für die Figur. Deine Antwort Sd7 bringt den Angreifer e5 zum Tausch. }
+11... Nd7 { Tausch den starken Springer, du hast eine Figur mehr. [%cal Gd7e5] [%hint Noch eine Figur gegen e5.] }
+*
