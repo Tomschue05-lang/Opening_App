@@ -1,0 +1,19 @@
+[Event "Ruy Lopez: 6.c3 Sxe4 mit 8...e4"]
+[Result "*"]
+
+1. e4 e5 { Du hältst im Zentrum dagegen und öffnest den Lf8. [%cal Gf8c5] [%hint Antworte symmetrisch mit dem Königsbauern.] }
+2. Nf3 Nc6 { Der Springer verteidigt e5 gegen den weißen Angriff. [%cal Gc6e5] [%hint Deck deinen Bauern mit einer Figur.] }
+3. Bb5 a6 { Du fragst den Läufer, ob er tauschen oder weichen will. [%cal Ga6b5] [%hint Befrage den Läufer mit einem Randbauern.] }
+( 3... d6 )
+4. Ba4 { Der Läufer weicht aus und behält c6 im Blick. [%cal Ra4c6] }
+4... Nf6 { Gegenangriff auf e4, statt nur zu verteidigen. [%cal Gf6e4] [%hint Greif mit dem Königsspringer ins Zentrum.] }
+( 4... b5 )
+( 4... d6 )
+5. O-O Be7 { Du entwickelst den Läufer und machst die Rochade frei. [%cal Ge8g8] [%hint Bereite die kurze Rochade ruhig vor.] }
+( 5... b5 )
+6. c3 { Weiß plant d4, doch e4 bleibt ungedeckt. [%csl Ye4] }
+6... Nxe4 { Weiß hat e4 nicht gedeckt: Der Bauer ist deiner. [%hint Schau, was in der Mitte ungeschützt ist.] }
+7. Re1 Nc5 { Der Springer weicht aus und greift den La4 an. [%cal Gc5a4] [%hint Zieh den Springer mit Tempo zurück.] }
+8. Bc2 e4 { Der Bauer vertreibt den Sf3 und hält Weiß zurück. [%cal Ge4f3] [%hint Stoß mit dem Mehrbauern vor.] }
+9. b4 Ne6 { Der Springer weicht aus und öffnet dem Le7 b4. [%cal Ge7b4] [%hint Weich mit dem Springer ins Zentrum aus.] }
+*

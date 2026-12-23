@@ -1,0 +1,14 @@
+[Event "Wayward Queen Attack: 5.Db3 Sd4 6.Lxf7+ Ke7 (Falle)"]
+[Result "*"]
+
+1. e4 e5 { Du besetzt die Mitte und gibst deinen Figuren Luft. [%cal Ge5d4,Ge5f4] [%hint Antworte klassisch auf den Königsbauern.] }
+2. Qh5 Nc6 { Zuerst den Bauern e5 decken. [%cal Gc6e5] [%hint Schütze deinen Zentrumsbauern mit einer Figur.] }
+3. Bc4 g6 { Das stoppt das Matt auf f7 und jagt die Dame. [%cal Gg6h5] [%hint Sperr den Weg nach f7 mit Angriff.] }
+4. Qf3 Nf6 { Der Springer sperrt die f-Linie und greift e4 an. [%cal Gf6e4] [%hint Stell eine Figur vor die weiße Dame.] }
+5. Qb3 { Die Dame zielt auf f7, verliert aber nach ...Sd4 Zeit. [%cal Gc6d4] }
+5... Nd4 { Der Springer greift die Dame an, f7 gibst du auf. [%cal Gd4b3] [%hint Antworte mit einem Angriff auf die Dame.] }
+( 5... Qe7? { Das deckt nur f7, der starke Gegenschlag auf die Dame fehlt. } )
+( 5... d5? { Schwächer: Die Dame bleibt aktiv, und du gewinnst viel weniger. } )
+6. Bxf7+ Ke7 { Der König greift den Läufer an, der jetzt festhängt. [%cal Ge7f7] [%hint Wehr das Schach ab und bleib am Läufer.] }
+7. Qc4 b5 { Du jagst die Dame, die den Lf7 deckt. [%cal Gb5c4,Ge7f7] [%hint Vertreib den Beschützer des weißen Läufers.] }
+*

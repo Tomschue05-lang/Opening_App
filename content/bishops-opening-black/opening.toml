@@ -1,0 +1,123 @@
+name = "Bishop's Opening"
+side = "black"
+description = "1.e4 e5 2.Lc4 Sf6: Du greifst sofort e4 an und bist gegen ruhige und scharfe Ideen von Weiß gerüstet."
+parent = "bishops-opening"
+parent_group = "andere-seite"
+stats_from = "1.e4 e5 2.Bc4"
+position = "1.e4 e5 2.Bc4 Nf6"   # Platz im Repertoire-Baum
+
+[[groups]]
+id = "bob-ruhig"
+name = "Ruhige Aufbauten mit d3"
+description = "Du baust mit ...c6 und ...d5 ein starkes Zentrum."
+
+[[groups]]
+id = "bob-e4"
+name = "Gegenschlag auf e4"
+description = "Weiß deckt e4 nicht, du schlägst zu."
+
+[[groups]]
+id = "bob-andere"
+name = "3.Df3 und 3.d4"
+description = "Früher Damenzug und Gambit im Zentrum."
+
+[[variations]]
+id = "bob-paulsen-le6"
+file = "bob-paulsen-le6.pgn"
+group = "bob-ruhig"
+title = "Paulsen 3.d3 c6 4.Sf3 d5"
+intro = "Du schlägst im Zentrum zurück und bekommst ein Bauernpaar auf d5 und e5."
+quiz = "Mit welchem Zug schützt du dich vor Lg5? [%cal Gh7h6]"
+[variations.summary]
+why = "Das Zentrum gibt dir Raum, der Lc4 muss weichen."
+my_ideas = ["...0-0 bringt den König in Sicherheit [%cal Ge8g8]", "...h6 nimmt Weiß das Feld g5 [%cal Gh7h6]", "...d4 kann später Raum gewinnen [%cal Gd5d4]"]
+opponent_ideas = ["Lg5 fesselt deinen Sf6 [%cal Rc1g5]", "c4 greift deinen d5 an [%cal Rc2c4]"]
+continuation = "9.Lg5 h6 10.Lh4 0-0: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "bob-d3-sc6"
+file = "bob-d3-sc6.pgn"
+group = "bob-ruhig"
+title = "Ruhiges 2.d3 mit ...Sc6 und ...Lc5"
+intro = "Weiß hält sich zurück, du entwickelst natürlich und bleibst im Gleichgewicht."
+[variations.summary]
+why = "...Lc5, ...d6 und ...a6 geben dir Raum ohne Schwächen."
+my_ideas = ["Rochiere kurz [%cal Ge8g8]", "...Le6 entwickelt den Damenläufer [%cal Gc8e6]", "...h6 hält Lg5 von deinem Springer fern [%cal Gh7h6]"]
+opponent_ideas = ["Le3 will den Lc5 tauschen [%cal Rc1e3]", "Sd5 springt ins Zentrum [%cal Rc3d5]"]
+continuation = "7.Le3 Sd4 8.Lxd4 exd4: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "bob-lg5-d4"
+file = "bob-lg5-d4.pgn"
+group = "bob-ruhig"
+title = "4.Lg5 d5 mit ...d4"
+intro = "Du durchbrichst die Fesselung mit dem Zentrum und gewinnst Raum."
+[variations.summary]
+why = "Du bekommst das Läuferpaar, dafür sind deine Bauern etwas zersplittert."
+my_ideas = ["...Sc6 entwickelt und stützt e5 [%cal Gb8c6]", "...Le6 bietet den Läufertausch an [%cal Gc8e6]", "Der Bauer d4 engt Weiß ein [%cal Gd4c3]"]
+opponent_ideas = ["Sd5 besetzt das starke Feld [%cal Rc3d5]", "Dh5 zielt auf f7 [%cal Rd1h5]"]
+continuation = "9.Sd5 Le6 10.Sxe7 Dxe7: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "bob-boden-dg5"
+file = "bob-boden-dg5.pgn"
+group = "bob-e4"
+title = "3.Sf3 Sxe4 mit ...d5 und ...Dg5"
+intro = "Erst holst du e4, dann auch noch den Bauern g2."
+quiz = "Welcher Springerzug entwickelt dich am besten? [%cal Gb8c6]"
+[variations.summary]
+why = "Nach dem Damentausch bleibst du einen Bauern vorne."
+my_ideas = ["...Sc6 und dann lange rochieren [%cal Gb8c6]", "...c6 stützt d5 fest [%cal Gc7c6]", "...Ld6 entwickelt den Königsläufer [%cal Gf8d6]"]
+opponent_ideas = ["Sbd2 will den starken Springer tauschen [%cal Rb1d2]", "Se5 weicht aus und greift g4 an [%cal Rf3e5]"]
+continuation = "9.Sbd2 Sxd2 10.Sxd2 Sc6: Bauer mehr, du stehst klar besser."
+
+[[variations]]
+id = "bob-fd-sxe4"
+file = "bob-fd-sxe4.pgn"
+group = "bob-e4"
+title = "Frankenstein-Dracula mit 4.Sxe4 d5"
+intro = "Weiß schlägt den Springer, deine Gabel holt die Figur zurück."
+quiz = "Welcher Zug fesselt den Sf3? [%cal Gf5g4]"
+[variations.summary]
+why = "Du hast das Läuferpaar, mehr Entwicklung und den König in Sicherheit."
+my_ideas = ["...Lg4 fesselt den Sf3 an die Dame [%cal Gf5g4]", "...Lb4+ entwickelt mit Schach [%cal Gf8b4]", "Die Dame drückt zentral auf a2 und d3 [%cal Gd5a2]"]
+opponent_ideas = ["Sc3 vertreibt deine Dame [%cal Re4c3]", "Le3 und die lange Rochade [%cal Rc1e3]"]
+continuation = "9.Sc3 Dd7 10.Le3 Lb4: Du stehst klar besser."
+
+[[variations]]
+id = "bob-fd-lxf7"
+file = "bob-fd-lxf7.pgn"
+group = "bob-e4"
+title = "Frankenstein-Dracula mit 4.Lxf7+ Kxf7"
+intro = "Weiß opfert den Läufer auf f7, du bringst den König in Sicherheit."
+quiz = "Wohin entwickelst du den Königsläufer? [%cal Gf8g7]"
+[variations.summary]
+why = "Du hast Läuferpaar und Zentrum, Weiß zu wenig Angriff."
+my_ideas = ["...Le6 entwickelt und stützt d5 [%cal Gc8e6]", "...Lg7 sichert den König [%cal Gf8g7]", "Die Dame kommt nach f6 ins Spiel [%cal Gd8f6]"]
+opponent_ideas = ["Dd1 bringt die Dame zurück [%cal Rh5d1]"]
+continuation = "9.Dd1 h5 10.h3 h4: Du stehst klar besser."
+
+[[variations]]
+id = "bob-df3-d5"
+file = "bob-df3-d5.pgn"
+group = "bob-andere"
+title = "3.Df3 Sc6 mit ...d5"
+intro = "Die frühe Dame verliert Zeit, du schlägst im Zentrum zu."
+quiz = "Welcher Bauer öffnet die f-Linie? [%cal Gf7f5]"
+[variations.summary]
+why = "Weiß hat keine Läufer mehr, dein f-Bauer wird aktiv."
+my_ideas = ["...f5 öffnet die f-Linie [%cal Gf7f5]", "...Sg6 lenkt den Springer nach f4 [%cal Ge7g6]", "...Le6 entwickelt den letzten Läufer [%cal Gc8e6]"]
+opponent_ideas = ["dxc4 holt den Bauern zurück [%cal Rd3c4]"]
+continuation = "9.dxc4 f5 10.Sd2 Sg6: Du stehst etwas besser."
+
+[[variations]]
+id = "bob-d4-gambit"
+file = "bob-d4-gambit.pgn"
+group = "bob-andere"
+title = "Keidansky-Gambit 3.d4 exd4 4.Sf3 Sxe4"
+intro = "Weiß opfert für Entwicklung, du sicherst den Mehrbauern."
+[variations.summary]
+why = "Mit ...c6 und ...d5 baust du ein festes Zentrum."
+my_ideas = ["Rochiere kurz [%cal Ge8g8]", "...Sbd7 entwickelt den letzten Springer [%cal Gb8d7]", "...Le6 deckt d5 [%cal Gc8e6]"]
+opponent_ideas = ["The1 drückt in der e-Linie [%cal Rh1e1]", "Dh4 zielt auf h7 [%cal Rd4h4]"]
+continuation = "9.The1 0-0 10.Dh4 Lf5: Die Stellung ist ausgeglichen."

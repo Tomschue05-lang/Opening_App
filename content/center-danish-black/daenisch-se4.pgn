@@ -1,0 +1,15 @@
+[Event "Center Game and Danish Gambit: 3.c3 d5 4.Dxd4 Sf6 5.e5 Se4"]
+[Result "*"]
+
+1. e4 e5 { Du stellst einen Bauern ins Zentrum und öffnest den Lf8. [%cal Ge5d4,Ge5f4] [%hint Beantworte den Königsbauern symmetrisch.] }
+2. d4 exd4 { Du schlägst den Zentrumsbauern und fragst, wie Weiß zurückholt. [%csl Yd4] [%hint Nimm den angebotenen Bauern mit.] }
+3. c3 { Weiß bietet ein Gambit an, um Linien zu öffnen. [%cal Rc3d4] }
+3... d5 { Sofortiger Gegenstoß, statt das Gambit zu behalten. [%cal Gd5e4] [%hint Kontere in der Mitte, bevor er entwickelt.] }
+4. Qxd4 { Weiß holt den Bauern mit der Dame zurück. [%cal Rd4d5] }
+4... Nf6 { Du entwickelst, deckst d5 und bedrohst e4. [%cal Gf6e4] [%hint Entwickle gegen die weiße Mitte.] }
+( 4... dxe4 { Auch gut: Du tauschst in ein ruhiges Endspiel hinein. } )
+5. e5 Ne4 { Weg vom Angriff des e-Bauern, nach vorn gegen f2. [%cal Ge4f2,Ge4c3] [%hint Weiche nach vorn aus, mitten ins weiße Lager.] }
+6. Be3 Bc5 { Entwickelt mit Angriff auf die Dame. [%cal Gc5d4] [%hint Greif die Dame mit dem Läufer an.] }
+7. Qd3 Nc6 { Du erhöhst den Druck auf e5. [%cal Gc6e5] [%hint Entwickle gegen den vorgerückten Bauern.] }
+8. Nf3 Qe7 { Die Dame greift e5 an und deckt den Lc5. [%cal Ge7e5] [%hint Zwei Angreifer auf den Bauern machen Druck.] }
+*

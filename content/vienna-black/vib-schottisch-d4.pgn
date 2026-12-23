@@ -1,0 +1,16 @@
+[Event "Vienna Game: 4.d4 exd4 5.Sxd4 Lb4"]
+[Result "*"]
+
+1. e4 e5 { So sicherst du dir Raum und den Weg für den Lf8. [%cal Ge5d4] [%hint Stell einen Bauern ins Zentrum.] }
+2. Nc3 Nf6 { Der Springer greift e4 an und wartet auf f4. [%cal Gf6e4] [%hint Entwickle den Königsspringer mit Druck.] }
+3. Nf3 Nc6 { Du deckst e5 und entwickelst zugleich. [%cal Gc6e5] [%hint Gib deinem Königsbauern Halt.] }
+4. d4 { Weiß bricht die Mitte auf. [%cal Rd4e5] }
+4... exd4 { Du nimmst d4 und greifst den Sc3 an. [%cal Gd4c3] [%hint Tausch im Zentrum mit Gewinn.] }
+5. Nxd4 Bb4 { Der Läufer fesselt den Sc3 an den König. [%cal Gb4c3] [%hint Greif den Verteidiger von e4 an.] }
+6. Nxc6 bxc6 { Weiß tauscht, du bekommst die halboffene b-Linie. [%cal Ga8b8] [%hint Schlag zurück und stärke die Mitte.] }
+7. Bd3 d5 { Der Vorstoß öffnet deinen Figuren die Wege. [%cal Gd5e4] [%hint Attackiere e4 mit dem Damenbauern.] }
+( 7... O-O )
+8. exd5 cxd5 { Du hast wieder einen Bauern fest in der Mitte. [%cal Gd5c4] [%hint Halte dein Zentrum mit dem c-Bauern.] }
+9. O-O O-O { Sichere den König und gib dem Turm Arbeit. [%hint Verlass die Mitte, bevor Schachs kommen.] }
+10. Bg5 c6 { Ein zweiter Bauer schützt d5. [%cal Gc6d5] [%hint Sichere das Zentrum gegen Abtausch auf f6.] }
+*

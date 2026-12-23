@@ -1,0 +1,134 @@
+name = "Vienna Game"
+side = "black"
+description = "1.e4 e5 2.Sc3 Sf6: Die Wiener Partie bereitet oft f4 vor. Du antwortest aktiv, meist mit ...d5 oder ...Sc6."
+parent = "vienna-gambit"
+parent_group = "andere-seite"
+
+[[groups]]
+id = "sf3"
+name = "3.Sf3 Sc6 Vierspringer"
+description = "Weiß entwickelt normal, du spielst gegen Lc4, d4, Lb5"
+
+[[groups]]
+id = "f4"
+name = "3.f4 d5 Wiener Gambit"
+description = "Du konterst im Zentrum und nutzt Fehler aus"
+
+[[groups]]
+id = "lc4"
+name = "3.Lc4 und 3.d3"
+description = "Ruhigere Aufbauten, du entwickelst frei"
+
+[[variations]]
+id = "vib-italiener-lg4"
+file = "vib-italiener-lg4.pgn"
+group = "sf3"
+title = "4.Lc4 Lc5: ruhiger Aufbau mit ...g5"
+intro = "Weiß fesselt deinen Springer. Du jagst den Läufer und fesselst selbst."
+quiz = "Welcher Springerzug greift den Sf3 an? [%cal Gc6d4]"
+[variations.summary]
+why = "...h6 und ...g5 befreien deinen Sf6 und nehmen dem Läufer Spielraum."
+my_ideas = ["...Sd4 erhöht den Druck auf Sf3 [%cal Gc6d4]", "...De7 bereitet die lange Rochade vor [%cal Gd8e7]", "...a6 gibt dem Lc5 ein Rückzugsfeld [%cal Ga7a6]"]
+opponent_ideas = ["Sa4 will deinen Lc5 tauschen [%cal Rc3a4]", "h3 befragt den Lg4 [%cal Rh2h3]"]
+continuation = "9.h3 Lh5 10.Sa4 Sd7: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "vib-schottisch-d4"
+file = "vib-schottisch-d4.pgn"
+group = "sf3"
+title = "4.d4 exd4 5.Sxd4 Lb4"
+intro = "Weiß sucht die offene Mitte. Du fesselst und setzt ...d5 durch."
+quiz = "Welchen Randbauern schiebst du gegen den Läufer? [%cal Gh7h6]"
+[variations.summary]
+why = "Damit teilst du das Zentrum und bekommst leichtes Spiel."
+my_ideas = ["...h6 vertreibt oder klärt den Lg5 [%cal Gh7h6]", "...Ld6 richtet sich gegen h2 [%cal Gb4d6]", "...Tb8 nutzt die halboffene b-Linie [%cal Ga8b8]"]
+opponent_ideas = ["Df3 drückt auf f6 [%cal Rd1f3]", "Te1 besetzt die offene e-Linie [%cal Rf1e1]"]
+continuation = "11.Te1 h6 12.Lh4 Ld6: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "vib-spanisch-lc5"
+file = "vib-spanisch-lc5.pgn"
+group = "sf3"
+title = "4.Lb5 Lc5 mit ...Lxf2+"
+intro = "Weiß tauscht auf c6 und nimmt e5. Du holst ihn mit Schachs zurück."
+quiz = "Welcher Läuferzug greift die weiße Dame an? [%cal Gc8g4]"
+[variations.summary]
+why = "Weiß verliert die Rochade, und du bekommst den Bauern wieder."
+my_ideas = ["...0-0 macht den Turm für die e-Linie frei [%cal Ge8g8]", "...Lg4 greift die weiße Dame an [%cal Gc8g4]"]
+opponent_ideas = ["d3 deckt e4 [%cal Rd2d3]", "Df3 bringt die Dame zum Königsflügel [%cal Rd1f3]"]
+continuation = "9.d3 0-0 10.Df3 Sd5: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "vib-paulsen-de4"
+file = "vib-paulsen-de4.pgn"
+group = "f4"
+title = "3.f4 d5 5.Df3 mit Damentausch"
+intro = "Weiß greift e4 an. Du tauschst auf c3 und bietest mit Schach die Damen."
+quiz = "Wie löst du die Fesselung deines Springers? [%cal Gc8d7]"
+[variations.summary]
+why = "Der Damentausch lässt Weiß mit schwachen Bauern auf c und e zurück."
+my_ideas = ["...Ld7 löst die Fesselung des Sc6 [%cal Gc8d7]", "...h5 lockert den weißen Königsflügel [%cal Gh7h5]"]
+opponent_ideas = ["Lxc6+ verdoppelt deine c-Bauern [%cal Rb5c6]", "Se2 bringt den letzten Springer [%cal Rg1e2]"]
+continuation = "10.Se2 h5 11.Lg5 Le7: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "vib-gambit-lc5"
+file = "vib-gambit-lc5.pgn"
+group = "f4"
+title = "5.Sf3 Lc5 und ...c5"
+intro = "Weiß stellt die Zentrumsbauern auf. Du fesselst, tauschst und schlägst d4 an."
+quiz = "Welcher Springer drückt bald auf d4? [%cal Gb8c6]"
+[variations.summary]
+why = "Die weißen Doppelbauern sind schwach, und d4 wird zur Zielscheibe."
+my_ideas = ["...Sc6 bringt den Damenspringer gegen d4 [%cal Gb8c6]", "...Lg4 fesselt den Sf3 [%cal Gc8g4]", "...0-0 sichert den König [%cal Ge8g8]"]
+opponent_ideas = ["Ld3 greift deinen Se4 an [%cal Rf1d3]", "Lb5+ kommt mit Schach [%cal Rf1b5]"]
+continuation = "9.Le2 0-0 10.0-0 Sc6: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "vib-falle-sd4"
+file = "vib-falle-sd4.pgn"
+group = "f4"
+title = "5.Df3 Sc6 6.Sxe4? Sd4 (Falle)"
+intro = "Weiß schlägt den Se4 zu früh. Dein Springer springt nach d4."
+quiz = "Mit welchem Sprung gabelst du König und Turm? [%cal Gd4c2]"
+[variations.summary]
+why = "Die weiße Dame wird gejagt, und c2 bricht danach zusammen."
+my_ideas = ["...Sxc2+ gabelt König und Turm [%cal Gd4c2]", "...Lxe4 räumt die Dame weg [%cal Gf5e4]"]
+opponent_ideas = ["Dxb7 schnappt noch Bauern [%cal Re4b7]"]
+continuation = "9.Dxb7 Tb8 10.Dxa7 Sxc2+: Du gewinnst."
+
+[[variations]]
+id = "vib-falle-lc4"
+file = "vib-falle-lc4.pgn"
+group = "f4"
+title = "5.Sxe4 dxe4 6.Lc4? Sc6 (Falle)"
+intro = "Weiß lässt e5 und d4 schlecht gedeckt. Du gewinnst einen Bauern."
+[variations.summary]
+why = "Nach dem Damentausch droht dein Springer auf c2 mit Gabel."
+my_ideas = ["...Sxc2+ greift König und Turm an [%cal Gd4c2]", "...Lc5 entwickelt mit Blick auf g1 [%cal Gf8c5]"]
+opponent_ideas = ["Lb3 deckt c2 [%cal Rc4b3]"]
+continuation = "9.Lb3 Lc5 10.Lf4 Le6: Du stehst auf Gewinn."
+
+[[variations]]
+id = "vib-hybrid-lc4"
+file = "vib-hybrid-lc4.pgn"
+group = "lc4"
+title = "3.Lc4 Sc6 mit ...Lg4 und ...Lxf3"
+intro = "Weiß will mit f4 angreifen. Du fesselst den Sf3 und tauschst ihn."
+[variations.summary]
+why = "Ohne den Springer hat Weiß weniger Kontrolle über d4 und e5."
+my_ideas = ["...exf4 öffnet e5 für deinen Springer [%cal Ge5f4]", "...Sd4 greift die Dame an [%cal Gc6d4]", "...La5+ gibt ein lästiges Schach [%cal Gb6a5]"]
+opponent_ideas = ["Sxb6 tauscht deinen letzten Läufer [%cal Ra4b6]", "c3 sperrt d4 [%cal Rc2c3]"]
+continuation = "10.c3 exf4 11.Lxf4 Se5: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "vib-d3-d5"
+file = "vib-d3-d5.pgn"
+group = "lc4"
+title = "3.d3 d5 und lange Rochade"
+intro = "Weiß baut zurückhaltend auf. Du öffnest die Mitte und rochierst lang."
+[variations.summary]
+why = "Deine Figuren stehen aktiver, weil Weiß keinen Raum beansprucht."
+my_ideas = ["...f6 und ...g5 starten den Angriff [%cal Gf7f6,Gg7g5]", "...e4 bricht das weiße Zentrum auf [%cal Ge5e4]"]
+opponent_ideas = ["Le3 entwickelt und deckt [%cal Rc1e3]", "a3 bereitet b4 gegen deinen König vor [%cal Ra2a3]"]
+continuation = "9.Le3 f6 10.Sd2 Dd7: Du stehst etwas besser."

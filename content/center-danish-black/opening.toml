@@ -1,0 +1,110 @@
+name = "Center Game and Danish Gambit"
+side = "black"
+description = "1.e4 e5 2.d4 exd4: Du schlägst im Zentrum und nutzt die früh herausgekommene Dame oder die Gambitbauern für schnelle Entwicklung."
+parent = "danish-gambit"
+parent_group = "andere-seite"
+
+[[groups]]
+id = "dame"
+name = "3.Dxd4: die frühe Dame"
+description = "Du entwickelst mit Tempo gegen die weiße Dame"
+
+[[groups]]
+id = "daenisch"
+name = "3.c3: Dänisches Gambit"
+description = "Du antwortest mit ...d5 oder behältst den Bauern"
+
+[[groups]]
+id = "sf3"
+name = "3.Sf3: Weiß entwickelt zuerst"
+description = "Du deckst d4 und baust mit Figuren Druck auf"
+
+[[variations]]
+id = "berger-lc4"
+file = "berger-lc4.pgn"
+group = "dame"
+title = "3.Dxd4 Sc6 4.De3 mit ...Lb4"
+intro = "Die Dame weicht nach e3, Weiß rochiert lang. Du drückst gegen e4."
+quiz = "Welcher Zug befragt den Lc4? [%cal Gc6e5]"
+[variations.summary]
+why = "Du gewinnst Zeit gegen die Dame und kommst zuerst zu Spiel."
+my_ideas = ["...Le6 tauscht den aktiven Lc4 [%cal Gc8e6]", "...Se5 jagt den Läufer [%cal Gc6e5]", "...a6 und ...b5 rollen am Damenflügel [%cal Ga7a6,Gb7b5]"]
+opponent_ideas = ["Dg3 zielt auf g7 [%cal Re3g3]", "f3 stützt den Bauern e4 [%cal Rf2f3]"]
+continuation = "9.Sf3 Le6 10.Lb5: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "dd1-lxc3-falle"
+file = "dd1-lxc3-falle.pgn"
+group = "dame"
+title = "7.Sf3? Lxc3 (Falle)"
+intro = "Weiß vergisst den e-Bauern. Du tauschst auf c3 und schlägst zu."
+quiz = "Welcher Turmzug nutzt die e-Linie? [%cal Gf8e8]"
+[variations.summary]
+why = "Ohne Sc3 hängt e4, und du hast einen Bauern mehr."
+my_ideas = ["...Sxc3 schwächt seine Bauern [%cal Ge4c3]", "...Te8 besetzt die offene e-Linie [%cal Gf8e8]", "...d5 festigt deinen Springer [%cal Gd7d5]"]
+opponent_ideas = ["Ld2 rettet den Läufer [%cal Rc3d2]", "Le2 bereitet die Rochade vor [%cal Rf1e2]"]
+continuation = "9.Ld2 d5 10.Le2 Df6: Du stehst klar besser."
+
+[[variations]]
+id = "daenisch-dxd5"
+file = "daenisch-dxd5.pgn"
+group = "daenisch"
+title = "3.c3 d5 4.exd5 Dxd5 und lange Rochade"
+intro = "Du gibst den Bauern zurück und belagerst den Einzelgänger d4."
+quiz = "Wie nimmst du d4 einen Verteidiger? [%cal Gg4f3]"
+[variations.summary]
+why = "Der vereinzelte d4 ist ein dauerhaftes Ziel für deine Figuren."
+my_ideas = ["...Sf6 entwickelt und deckt d5 [%cal Gg8f6]", "...Lxf3 nimmt d4 einen Verteidiger [%cal Gg4f3]", "Der Turm drückt auf d4 [%cal Gd8d4]"]
+opponent_ideas = ["d5 vertreibt deinen Sc6 [%cal Rd4d5]", "0-0 und Le3 stützen d4 [%cal Rc1e3]"]
+continuation = "9.d5 Lxf3 10.Lxf3 Se5: Die Partie ist ausgeglichen."
+
+[[variations]]
+id = "daenisch-se4"
+file = "daenisch-se4.pgn"
+group = "daenisch"
+title = "3.c3 d5 4.Dxd4 Sf6 5.e5 Se4"
+intro = "Weiß holt d4 mit der Dame zurück. Du setzt den Springer mitten rein."
+[variations.summary]
+why = "Du entwickelst mit Tempo, während die weiße Dame ausweichen muss."
+my_ideas = ["...Lf5 stützt den Se4 [%cal Gc8f5]", "...0-0 bringt den König weg [%cal Ge8g8]", "...Sxe5 holt den vorgerückten Bauern [%cal Gc6e5]"]
+opponent_ideas = ["Dxd5 nimmt dir d5 weg [%cal Rd3d5]", "Sbd2 will den Se4 tauschen [%cal Rb1d2]"]
+continuation = "9.Dxd5 Lxe3 10.Dxe4 Lc1: Du stehst etwas angenehmer."
+
+[[variations]]
+id = "daenisch-dxc3"
+file = "daenisch-dxc3.pgn"
+group = "daenisch"
+title = "4.e5 dxc3 5.Sxc3 c6"
+intro = "Du behältst den Bauern und stellst deine Figuren solide auf."
+quiz = "Welchen Bauern greift dein Sg6 an? [%cal Gg6e5]"
+[variations.summary]
+why = "Ein gesunder Mehrbauer zählt, wenn du den Angriff sauber abwehrst."
+my_ideas = ["Rochiere und bring den König in Sicherheit [%cal Ge8g8]", "...Sd7 entwickelt gegen e5 [%cal Gb8d7]", "...Lg4 fesselt den Sf3 [%cal Gc8g4]"]
+opponent_ideas = ["Te1 stützt den Bauern e5 [%cal Rf1e1]", "Lxg6 bereitet den Vorstoß e6 vor [%cal Rd3g6]"]
+continuation = "9.Te1 Sd7 10.Lxg6 hxg6: Du stehst etwas besser."
+
+[[variations]]
+id = "sf3-klassisch"
+file = "sf3-klassisch.pgn"
+group = "sf3"
+title = "3.Sf3 Sc6 4.Sxd4 Lc5"
+intro = "Weiß tauscht auf c6. Du bekommst die b-Linie und freies Spiel."
+quiz = "Mit welchem Bauern sprengst du die Mitte? [%cal Gd7d5]"
+[variations.summary]
+why = "Der Turm auf e8 und die Läufer geben dir Gegendruck."
+my_ideas = ["...d5 sprengt die weiße Mitte [%cal Gd7d5]", "...Tb8 nutzt die halboffene b-Linie [%cal Ga8b8]", "...Ld4 setzt den Läufer ins Zentrum [%cal Gc5d4]"]
+opponent_ideas = ["Sa4 jagt deinen Läufer c5 [%cal Rc3a4]", "Lg5 fesselt deinen Springer [%cal Rc1g5]"]
+continuation = "9.h3 d5 10.Df3 Tb8: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "max-lange"
+file = "max-lange.pgn"
+group = "sf3"
+title = "4.Lc4 Sf6 5.e5 d5 6.Lb5"
+intro = "Weiß zielt auf f7. Du stoßt ...d5 und gibst den Springer nach e4."
+quiz = "Welcher Bauer greift e5 an? [%cal Gf7f6]"
+[variations.summary]
+why = "Dein Gegenstoß nimmt Weiß den Angriff, du bekommst das Läuferpaar."
+my_ideas = ["Rochiere und bring deinen König weg [%cal Ge8g8]", "...f6 greift den Bauern e5 an [%cal Gf7f6]", "...c5 gewinnt Tempo gegen den Sd4 [%cal Gc6c5]"]
+opponent_ideas = ["Sd2 will den Se4 tauschen [%cal Rb1d2]", "f3 vertreibt deinen Springer [%cal Rf2f3]"]
+continuation = "11.Sd2 De7 12.Sxe4 dxe4: Die Chancen sind ausgeglichen."

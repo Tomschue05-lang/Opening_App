@@ -1,0 +1,16 @@
+[Event "Ponziani Opening: 4.d3 d5 und lange Rochade"]
+[Result "*"]
+
+1. e4 e5 { Mit diesem Bauern beanspruchst du d4 und f4. [%cal Ge5d4] [%hint Halte in der Mitte symmetrisch dagegen.] }
+2. Nf3 Nc6 { Du deckst e5 und bringst die erste Figur heraus. [%cal Gc6e5] [%hint Verteidige den Bauern mit einer Figur.] }
+3. c3 Nf6 { Du greifst e4 an, bevor d4 kommt. [%cal Gf6e4] [%hint Nutze, dass c3 den Damenspringer blockiert.] }
+( 3... Bc5? { Mit d4 jagt Weiß den Läufer und gewinnt das Zentrum. } )
+4. d3 { Weiß deckt e4 und verzichtet vorerst auf d4. [%cal Rd3e4] }
+4... d5 { Du schlägst im Zentrum zu, solange Weiß zögert. [%cal Gd5e4] [%hint Antworte auf den ruhigen Zug mit Gewalt.] }
+( 4... Bc5 )
+5. exd5 Qxd5 { Die Dame steht zentral und drückt auf d3. [%cal Gd5d3] [%hint Schlag mit der stärksten Figur zurück.] }
+( 5... Nxd5 )
+6. Be2 Bf5 { Der Läufer trifft d3, den gefesselten Bauern. [%cal Gf5d3] [%hint Entwickle mit Druck auf den schwachen Bauern.] }
+7. Nh4 Be6 { Der Läufer weicht aus und bleibt zentral. [%hint Bring den angegriffenen Läufer weg.] }
+8. O-O O-O-O { König sicher, der Turm zielt auf d3. [%cal Gd8d3] [%hint Rochiere auf die lange Seite.] }
+*
