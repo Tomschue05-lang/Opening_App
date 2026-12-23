@@ -1,0 +1,23 @@
+[Event "Vienna Game: 2...Lb4 3.Lc4 Lxc3: das Läuferpaar"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nc3 { Der Springer deckt e4, und dein f-Bauer bleibt frei. [%cal Gc3e4,Gf2f4] [%hint Entwickle den Damenspringer.] }
+2... Bb4 { Der Läufer greift den Springer an. [%cal Rb4c3] }
+3. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Bxc3 { Schwarz gibt früh das Läuferpaar her. [%cal Rb4c3] }
+4. bxc3 { Der Bauer c3 stützt später d4. [%cal Gc3d4] [%hint Nimm zur Mitte hin zurück.] }
+4... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+5. d3 { Du deckst e4. [%cal Gd3e4] [%hint Decke den Königsbauern.] }
+5... d5 { Schwarz öffnet die Mitte. [%cal Rd5c4] }
+6. exd5 { Offene Linien helfen deinen Läufern. [%cal Ge4d5] [%hint Schlag in der Mitte.] }
+( 6. Bb3?! { 6...dxe4 gibt Schwarz bequemes Spiel. Nimm mit 6.exd5. [%cal Rd5e4] } )
+6... Nxd5 { Der Springer greift c3 an. [%cal Rd5c3] }
+7. Nf3 { Du greifst e5 an und machst Platz für die Rochade. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+7... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+8. O-O { Du lässt c3 stehen, denn die e-Linie wird wichtiger. [%cal Gf1e1] [%hint Bring den König in Sicherheit.] }
+8... O-O { Schwarz rochiert rechtzeitig. }
+( 8... Nxc3? { 9.De1 greift den Springer an, dahinter droht Dxe5. [%cal Gd1e1] } )
+9. Re1 { Der Turm greift e5 an. [%cal Ge1e5] [%hint Stell den Turm auf die offene Linie.] }
+*

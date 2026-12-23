@@ -1,0 +1,23 @@
+[Event "Vienna Game: 2...Sc6 3...Lc5 4.Dg4 g6 mit ...d6"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nc3 { Der Springer deckt e4, und dein f-Bauer bleibt frei. [%cal Gc3e4,Gf2f4] [%hint Entwickle den Damenspringer.] }
+2... Nc6 { Schwarz deckt e5, bevor der Königsspringer kommt. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Bc5 { Schwarz lässt g7 ungedeckt. [%cal Rc5f2] }
+4. Qg4 { Du greifst g7 an, denn der Lf8 fehlt dort. [%cal Gg4g7] [%hint Greif g7 mit der Dame an.] }
+4... g6 { Schwarz schützt g7, schwächt aber f6. [%cal Rg6f5] }
+( 4... Nf6? { 5.Dxg7 gewinnt einen Bauern, und Schwarz kann nicht mehr kurz rochieren. [%cal Gg4g7] } )
+( 4... d5? { 5.Dxg7 gewinnt einen Bauern und greift den Th8 an. [%cal Gg4g7] } )
+5. Qf3 { Du drohst Dxf7 matt. [%cal Gf3f7] [%hint Drohe Matt auf f7.] }
+( 5. Nf3? { 5...d5 greift Dame und Läufer zugleich an. Drohe mit 5.Df3 Matt. [%cal Rc8g4] } )
+( 5. d3? { 5...d5 greift Dame und Läufer zugleich an. Drohe mit 5.Df3 Matt. [%cal Rc8g4] } )
+5... Nf6 { Der Springer sperrt die f-Linie. [%cal Rg8f6] }
+6. Nge2 { Du deckst d4 und c3. [%cal Ge2d4] [%hint Entwickle den Königsspringer hinter die Dame.] }
+6... d6 { Der bessere Zug: Jetzt darf der Lc8 nach g4. [%cal Rc8g4] }
+7. d3 { Du öffnest dem Lc1 den Weg nach g5. [%cal Gc1g5] [%hint Mach dem Damenläufer den Weg frei.] }
+7... Bg4 { Schwarz vertreibt die Dame. [%cal Rg4f3] }
+8. Qg3 { Die Dame greift den Lg4 an. [%cal Gg3g4] [%hint Weich aus und greif den Läufer an.] }
+*

@@ -1,0 +1,28 @@
+[Event "Vienna Game: 3...Sxe4 5.Lb3 Df6?: Gabel auf c7"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nc3 { Der Springer deckt e4, und dein f-Bauer bleibt frei. [%cal Gc3e4,Gf2f4] [%hint Entwickle den Damenspringer.] }
+2... Nf6 { Schwarz entwickelt und greift e4 an. [%cal Rf6e4] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Nxe4 { Schwarz nimmt den Bauern und hofft auf 4.Sxe4 d5. [%cal Rf6e4] }
+4. Qh5 { Du drohst Dxf7 matt und greifst e5 an. [%cal Gh5f7,Gh5e5] [%hint Drohe Matt, statt gleich zurückzunehmen.] }
+( 4. Nxe4 { Spielbar, aber 4...d5 gabelt Läufer und Springer, und Schwarz steht bequem. [%cal Rd7d5] } )
+4... Nd6 { Der einzige gute Zug: Er deckt f7 und greift den Lc4 an. [%cal Rd6f7,Rd6c4] }
+( 4... Nxc3? { Du setzt sofort matt: 5.Dxf7 matt. [%cal Gh5f7] } )
+( 4... Qf6? { 5.Sxe4 gewinnt eine Figur und greift die Dame an. [%cal Gc3e4] } )
+( 4... d5? { 5.Lxd5 gewinnt den Bauern zurück und hält die Mattdrohung. [%cal Gc4d5] } )
+5. Bb3 { Der Läufer bleibt auf der Diagonale nach f7. [%cal Gb3f7] [%hint Rette den Läufer, aber behalte f7 im Blick.] }
+( 5. Qxe5+ { Solide: 5...De7 6.Dxe7+ Lxe7 7.Lb3 gibt ein ruhiges Endspiel. [%cal Gh5e5] } )
+5... Qf6 { Der häufigste Fehler hier: Die Dame läuft in Sd5 hinein. [%cal Rf6f7] }
+6. Nd5 { Du greifst die Dame und c7 an. [%cal Gd5f6,Gd5c7] [%hint Greif die Dame mit dem Springer an.] }
+( 6. Nf3?! { 6...Df5 tauscht die Damen, und dein Angriff ist weg. Spiel sofort 6.Sd5. [%cal Rf6f5] } )
+6... Qg6 { Schwarz bietet den Damentausch an. [%cal Rg6h5] }
+7. Qxg6 { Nach dem Tausch kommt die Gabel auf c7. [%cal Gh5g6] [%hint Tausche zuerst die Damen.] }
+( 7. Qxe5+? { 7...Kd8 deckt c7 und bringt Schwarz zurück ins Spiel. Tausche mit 7.Dxg6. [%cal Re8d8] } )
+7... hxg6 { Schwarz nimmt zurück. [%cal Rh7g6] }
+8. Nxc7+ { Die Gabel trifft König und Turm. [%cal Gc7e8,Gc7a8] [%hint Such die Gabel.] }
+8... Kd8 { Der König greift den Springer an. [%cal Rd8c7] }
+9. Nxa8 { Du gewinnst den Turm, auch wenn der Springer dort kaum wegkommt. [%cal Gc7a8] [%hint Hol dir den Turm.] }
+*

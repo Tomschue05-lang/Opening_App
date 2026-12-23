@@ -1,0 +1,21 @@
+[Event "Vienna Game: 3...Lc5 5.f4 exf4: lange Rochade"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nc3 { Der Springer deckt e4, und dein f-Bauer bleibt frei. [%cal Gc3e4,Gf2f4] [%hint Entwickle den Damenspringer.] }
+2... Nf6 { Schwarz entwickelt und greift e4 an. [%cal Rf6e4] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Bc5 { Der Läufer zielt auf f2. [%cal Rc5f2] }
+4. d3 { Du deckst e4 und öffnest dem Lc1 den Weg. [%cal Gd3e4] [%hint Decke den Königsbauern.] }
+4... d6 { Schwarz deckt e5 und öffnet dem Lc8 den Weg. [%cal Rc8g4] }
+5. f4 { Der Wiener Hebel greift e5 an. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
+5... exf4 { Schwarz gibt die Mitte auf. [%cal Re5f4] }
+6. Bxf4 { Du entwickelst und hast die halb offene f-Linie. [%cal Gc1f4] [%hint Nimm mit dem Läufer zurück.] }
+6... O-O { Schwarz bringt den König in Sicherheit. }
+( 6... Ng4? { 7.d4 greift den Lc5 an, und du hast die ganze Mitte. [%cal Gd3d4] } )
+7. Nf3 { Der Springer deckt d4 und h4. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
+( 7. Qf3?! { 7...Sc6 8.Sge2 Se5 gabelt Dame und Läufer. Entwickle mit 7.Sf3. [%cal Rb8c6] } )
+7... Nc6 { Schwarz kontrolliert d4. [%cal Rc6d4] }
+8. Qd2 { Du bereitest die lange Rochade vor. [%cal Ge1c1] [%hint Mach den Weg für die lange Rochade frei.] }
+*

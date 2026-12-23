@@ -1,0 +1,30 @@
+[Event "Vienna Game: 2...Sc6 3...Lc5 4.Dg4 g6: Falle auf f6"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nc3 { Der Springer deckt e4, und dein f-Bauer bleibt frei. [%cal Gc3e4,Gf2f4] [%hint Entwickle den Damenspringer.] }
+2... Nc6 { Schwarz deckt e5, bevor der Königsspringer kommt. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Bc5 { Schwarz lässt g7 ungedeckt. [%cal Rc5f2] }
+4. Qg4 { Du greifst g7 an, denn der Lf8 fehlt dort. [%cal Gg4g7] [%hint Greif g7 mit der Dame an.] }
+4... g6 { Schwarz schützt g7, schwächt aber f6. [%cal Rg6f5] }
+( 4... Nf6? { 5.Dxg7 gewinnt einen Bauern, und Schwarz kann nicht mehr kurz rochieren. [%cal Gg4g7] } )
+( 4... d5? { 5.Dxg7 gewinnt einen Bauern und greift den Th8 an. [%cal Gg4g7] } )
+5. Qf3 { Du drohst Dxf7 matt. [%cal Gf3f7] [%hint Drohe Matt auf f7.] }
+( 5. Nf3? { 5...d5 greift Dame und Läufer zugleich an. Drohe mit 5.Df3 Matt. [%cal Rc8g4] } )
+( 5. d3? { 5...d5 greift Dame und Läufer zugleich an. Drohe mit 5.Df3 Matt. [%cal Rc8g4] } )
+5... Nf6 { Der Springer sperrt die f-Linie. [%cal Rg8f6] }
+6. Nge2 { Du deckst d4 und c3. [%cal Ge2d4] [%hint Entwickle den Königsspringer hinter die Dame.] }
+6... O-O { Schwarz rochiert, aber der Sf6 ist nur einmal gedeckt. [%cal Rd8f6] }
+7. d3 { Jetzt kann der Lc1 nach g5. [%cal Gc1g5] [%hint Mach dem Damenläufer den Weg frei.] }
+7... d6 { Der natürliche Zug verliert: Der Sf6 ist nicht mehr zu halten. [%cal Rd6e5] }
+8. Bg5 { Dame und Läufer greifen den gefesselten Sf6 an. [%cal Gg5f6,Gf3f6] [%hint Greif den Springer ein zweites Mal an.] }
+( 8. Bh6? { 8...Lxf2+ 9.Kf1 nimmt dir die Rochade. Greif mit 8.Lg5 den Sf6 an. [%cal Rc5f2] } )
+( 8. h3? { 8...Kg7 deckt den Sf6 noch einmal, und die Chance ist vorbei. Spiel 8.Lg5. [%cal Rg8g7] } )
+8... Bg4 { Schwarz greift deine Dame an. [%cal Rg4f3] }
+9. Qxf6 { Du nimmst den Springer, denn der Lg5 deckt die Dame. [%cal Gf3f6] [%hint Die Dame nimmt, der Läufer deckt sie.] }
+( 9. Bxf6 { Auch gut, aber nach 9...Lxf3 10.Lxd8 Lxe2 bekommt Schwarz eine Figur zurück. [%cal Rg4f3] } )
+9... Qxf6 { Schwarz tauscht die Damen. [%cal Rd8f6] }
+10. Bxf6 { Du hast einen Springer mehr. [%cal Gg5f6] [%hint Nimm zurück.] }
+*

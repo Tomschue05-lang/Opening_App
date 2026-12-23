@@ -1,0 +1,23 @@
+[Event "Vienna Game: 3...Lc5 5.f4 Sg4 6.f5: Gabel gegen Matt"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nc3 { Der Springer deckt e4, und dein f-Bauer bleibt frei. [%cal Gc3e4,Gf2f4] [%hint Entwickle den Damenspringer.] }
+2... Nf6 { Schwarz entwickelt und greift e4 an. [%cal Rf6e4] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Bc5 { Der Läufer zielt auf f2. [%cal Rc5f2] }
+4. d3 { Du deckst e4 und öffnest dem Lc1 den Weg. [%cal Gd3e4] [%hint Decke den Königsbauern.] }
+4... d6 { Schwarz deckt e5 und öffnet dem Lc8 den Weg. [%cal Rc8g4] }
+5. f4 { Der Wiener Hebel greift e5 an. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
+5... Ng4 { Schwarz droht ...Sf2 mit Gabel auf Dame und Turm. [%cal Rg4f2] }
+6. f5 { Du sperrst den Lc8 aus und bereitest Dh5 vor. [%cal Gf4f5] [%hint Schieb den f-Bauern weiter.] }
+( 6. Nh3? { 6...Dh4+ jagt deinen König in die Mitte. Spiel 6.f5 und lass die Gabel zu. [%cal Rd8h4] } )
+6... Nf2 { Schwarz gabelt Dame und Turm. [%cal Rf2d1,Rf2h1] }
+7. Qh5 { Die Dame weicht aus und droht Dxf7 matt. [%cal Gh5f7] [%hint Rette die Dame mit einer Mattdrohung.] }
+7... g6 { Schwarz vertreibt die Dame. [%cal Rg6h5] }
+( 7... Nxh1? { Der Turm kostet den König: 8.Dxf7 matt. [%cal Gh5f7] } )
+( 7... O-O? { 8.Lg5 greift die Dame an, und dein Angriff ist kaum zu stoppen. [%cal Gc1g5] } )
+8. Qh6 { Du drohst Dg7 gegen den Turm und Lg5 gegen die Dame. [%cal Gh6g7,Gc1g5] [%hint Dring mit der Dame ein.] }
+( 8. fxg6 { Spielbar, aber 8...fxg6 öffnet Schwarz die f-Linie. Stärker ist 8.Dh6. [%cal Rf7g6] } )
+*

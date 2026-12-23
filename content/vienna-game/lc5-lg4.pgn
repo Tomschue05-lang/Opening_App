@@ -1,0 +1,23 @@
+[Event "Vienna Game: 3...Sc6 4.d3 Lc5 5.f4 mit ...Lg4"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nc3 { Der Springer deckt e4, und dein f-Bauer bleibt frei. [%cal Gc3e4,Gf2f4] [%hint Entwickle den Damenspringer.] }
+2... Nf6 { Schwarz entwickelt und greift e4 an. [%cal Rf6e4] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Nc6 { Schwarz deckt e5 und entwickelt. [%cal Rc6e5] }
+4. d3 { Du deckst e4 und öffnest dem Lc1 den Weg. [%cal Gd3e4] [%hint Decke den Königsbauern.] }
+4... Bc5 { Der Läufer zielt auf f2 und verhindert deine Rochade nach f4. [%cal Rc5g1] }
+5. f4 { Der Wiener Hebel: Du greifst e5 an, bevor der Springer f3 besetzt. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
+( 5. Nge2?! { 5...Sg4 greift f2 zweimal an. Spiel 5.f4. [%cal Rf6g4] } )
+5... d6 { Schwarz deckt e5. [%cal Rd6e5] }
+6. Nf3 { Der Springer greift e5 an und deckt h4. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+6... Bg4 { Schwarz fesselt den Sf3. [%cal Rg4f3] }
+7. Na4 { Du tauschst den Läufer, der deine Rochade verhindert. [%cal Ga4c5] [%hint Greif den Läufer an, der g1 kontrolliert.] }
+( 7. fxe5?! { 7...Sxe5 greift den gefesselten Sf3 noch einmal an. Tausche zuerst mit 7.Sa4 den Lc5. [%cal Rc6e5] } )
+7... Bb6 { Der Läufer bleibt auf der Diagonale. [%cal Rb6g1] }
+8. Nxb6 { Jetzt ist der Weg für die Rochade frei. [%cal Ga4b6] [%hint Tausche den Läufer.] }
+8... axb6 { Schwarz öffnet die a-Linie. [%cal Ra8a2] }
+9. c3 { Du nimmst dem Sc6 das Feld d4. [%cal Gc3d4] [%hint Sichere d4 mit einem kleinen Bauernzug.] }
+*

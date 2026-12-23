@@ -1,0 +1,22 @@
+[Event "Vienna Game: 3...Sc6 4.d3 Sa5: Läufertausch"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nc3 { Der Springer deckt e4, und dein f-Bauer bleibt frei. [%cal Gc3e4,Gf2f4] [%hint Entwickle den Damenspringer.] }
+2... Nf6 { Schwarz entwickelt und greift e4 an. [%cal Rf6e4] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Nc6 { Schwarz deckt e5 und entwickelt. [%cal Rc6e5] }
+4. d3 { Du deckst e4 und öffnest dem Lc1 den Weg. [%cal Gd3e4] [%hint Decke den Königsbauern.] }
+4... Na5 { Schwarz will deinen starken Läufer tauschen. [%cal Ra5c4] }
+5. Nge2 { Du entwickelst und lässt den Tausch zu. [%cal Ge2g3] [%hint Entwickle den Königsspringer hinter die Bauern.] }
+5... Nxc4 { Schwarz tauscht. [%cal Ra5c4] }
+6. dxc4 { Der Bauer c4 bewacht jetzt d5. [%cal Gc4d5] [%hint Nimm mit dem d-Bauern zurück.] }
+6... Bc5 { Der Läufer zielt auf f2. [%cal Rc5f2] }
+7. O-O { Dein König ist sicher, f2 ist gedeckt. [%cal Gf1f2] [%hint Bring den König in Sicherheit.] }
+( 7. Bg5? { 7...Lxf2+ 8.Kxf2 Sg4+ gewinnt den Läufer zurück und einen Bauern dazu. Rochiere zuerst. [%cal Rc5f2] } )
+( 7. Be3?! { 7...Lxe3 8.fxe3 gibt dir Doppelbauern auf zwei Linien. Rochiere zuerst. [%cal Rc5e3] } )
+7... d6 { Schwarz deckt e5 und öffnet dem Lc8 den Weg. [%cal Rc8e6] }
+8. Qd3 { Die Dame deckt e4 und c4. [%cal Gd3e4,Gd3c4] [%hint Decke beide Bauern mit der Dame.] }
+( 8. Nd5? { 8...Sxe4 nimmt einen ungedeckten Bauern. Decke ihn zuerst mit 8.Dd3. [%cal Rf6e4] } )
+*

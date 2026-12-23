@@ -1,0 +1,21 @@
+[Event "Vienna Game: 3...Sxe4 4.Dh5 g6?: Figur gewonnen"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nc3 { Der Springer deckt e4, und dein f-Bauer bleibt frei. [%cal Gc3e4,Gf2f4] [%hint Entwickle den Damenspringer.] }
+2... Nf6 { Schwarz entwickelt und greift e4 an. [%cal Rf6e4] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Nxe4 { Schwarz nimmt den Bauern und hofft auf 4.Sxe4 d5. [%cal Rf6e4] }
+4. Qh5 { Du drohst Dxf7 matt und greifst e5 an. [%cal Gh5f7,Gh5e5] [%hint Drohe Matt, statt gleich zurückzunehmen.] }
+( 4. Nxe4 { Spielbar, aber 4...d5 gabelt Läufer und Springer, und Schwarz steht bequem. [%cal Rd7d5] } )
+4... g6 { Ein Fehler: Die Dame wird angegriffen, aber e5 hängt mit Schach. [%cal Rg6h5] }
+5. Qxe5+ { Du greifst König, Springer und Turm zugleich an. [%cal Ge5e8,Ge5e4,Ge5h8] [%hint Schlag mit Schach.] }
+5... Qe7 { Schwarz bietet den Damentausch an. [%cal Re7e5] }
+6. Qxe7+ { Nach dem Tausch ist der Se4 ungedeckt. [%cal Ge5e7] [%hint Tausche die Damen.] }
+( 6. Qxh8 { Gewinnt auch, aber 6...Sxc3+ 7.Kf1 wird unübersichtlich. [%cal Re4c3] } )
+6... Bxe7 { Schwarz nimmt zurück. [%cal Rf8e7] }
+7. Nxe4 { Du hast eine Figur mehr. [%cal Gc3e4] [%hint Hol dir den Springer.] }
+7... d5 { Die Gabel kommt zu spät. [%cal Rd5c4,Rd5e4] }
+8. Bxd5 { Der Bauer war ungedeckt: Figur und Bauer mehr. [%cal Gc4d5] [%hint Schlag den Gabelbauern.] }
+*

@@ -1,0 +1,39 @@
+[Event "Vienna Game: 3...Sxe4 5...Sc6 6.Sb5: Turm gegen Angriff"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nc3 { Der Springer deckt e4, und dein f-Bauer bleibt frei. [%cal Gc3e4,Gf2f4] [%hint Entwickle den Damenspringer.] }
+2... Nf6 { Schwarz entwickelt und greift e4 an. [%cal Rf6e4] }
+3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
+3... Nxe4 { Schwarz nimmt den Bauern und hofft auf 4.Sxe4 d5. [%cal Rf6e4] }
+4. Qh5 { Du drohst Dxf7 matt und greifst e5 an. [%cal Gh5f7,Gh5e5] [%hint Drohe Matt, statt gleich zurückzunehmen.] }
+( 4. Nxe4 { Spielbar, aber 4...d5 gabelt Läufer und Springer, und Schwarz steht bequem. [%cal Rd7d5] } )
+4... Nd6 { Der einzige gute Zug: Er deckt f7 und greift den Lc4 an. [%cal Rd6f7,Rd6c4] }
+( 4... Nxc3? { Du setzt sofort matt: 5.Dxf7 matt. [%cal Gh5f7] } )
+( 4... Qf6? { 5.Sxe4 gewinnt eine Figur und greift die Dame an. [%cal Gc3e4] } )
+( 4... d5? { 5.Lxd5 gewinnt den Bauern zurück und hält die Mattdrohung. [%cal Gc4d5] } )
+5. Bb3 { Der Läufer bleibt auf der Diagonale nach f7. [%cal Gb3f7] [%hint Rette den Läufer, aber behalte f7 im Blick.] }
+( 5. Qxe5+ { Solide: 5...De7 6.Dxe7+ Lxe7 7.Lb3 gibt ein ruhiges Endspiel. [%cal Gh5e5] } )
+5... Nc6 { Schwarz deckt e5 und lässt dich angreifen. [%cal Rc6e5] }
+6. Nb5 { Du greifst den Sd6 an, den einzigen Schutz von f7. [%cal Gb5d6,Gh5f7] [%hint Greif den Verteidiger von f7 an.] }
+( 6. Nd5? { 6...g6 vertreibt die Dame, und Schwarz behält den Mehrbauern. Greif mit 6.Sb5 den Sd6 an. [%cal Rg7g6] } )
+( 6. d4?! { 6...Sxd4 nimmt noch einen Bauern. Greif mit 6.Sb5 den Sd6 an. [%cal Rc6d4] } )
+6... g6 { Der einzige Zug: Schwarz jagt die Dame. [%cal Rg6h5] }
+( 6... Nxb5? { Der Springer deckt f7 nicht mehr: 7.Dxf7 matt. [%cal Gh5f7] } )
+7. Qf3 { Du drohst wieder Matt auf f7. [%cal Gf3f7] [%hint Halte die Mattdrohung auf f7.] }
+( 7. Nxd6+? { 7...Lxd6 hilft Schwarz beim Entwickeln, und der Mehrbauer bleibt. Halte mit 7.Df3 den Druck. [%cal Rf8d6] } )
+( 7. Qe2? { 7...Sxb5 8.Dxb5 lässt den Druck auf f7 los. Halte ihn mit 7.Df3. [%cal Rd6b5] } )
+7... f5 { Schwarz sperrt die f-Linie. [%cal Rf5e4] }
+( 7... Bg7? { 8.Sxd6+ Ke7 9.Sxc8+ gewinnt eine Figur, danach fällt f7. [%cal Gb5d6] } )
+8. Qd5 { Die Dame droht von der anderen Seite Matt auf f7. [%cal Gd5f7] [%hint Wechsle die Diagonale nach f7.] }
+( 8. Nxd6+? { 8...Lxd6 beendet deinen Angriff, und Schwarz hat einen Bauern mehr. Spiel 8.Dd5. [%cal Rf8d6] } )
+8... Qe7 { Die Dame deckt f7. [%cal Re7f7] }
+( 8... Nxb5? { Wieder fehlt der Schutz von f7: 9.Df7 matt. [%cal Gd5f7] } )
+9. Nxc7+ { Die Gabel trifft König und Turm. [%cal Gc7e8,Gc7a8] [%hint Such die Gabel.] }
+9... Kd8 { Der König greift den Springer an. [%cal Rd8c7] }
+10. Nxa8 { Du nimmst den Turm. Dein Springer kommt kaum wieder heraus. [%cal Gc7a8] [%hint Hol dir den Turm.] }
+10... b6 { Schwarz sperrt den Springer ein und plant ...Lb7. [%cal Rc8b7] }
+11. d3 { Du entwickelst schnell, denn Schwarz greift gleich an. [%cal Gc1g5] [%hint Mach dem Damenläufer den Weg frei.] }
+( 11. Nf3? { 11...Lb7 greift die Dame an und droht ...Sd4. Spiel zuerst 11.d3. [%cal Rc8b7] } )
+*
