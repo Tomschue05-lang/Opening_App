@@ -7,10 +7,10 @@
 3. Nc3 { Weiß deckt e4 und greift d5 an. Droht: exd5. [%cal Re4d5] }
 3... d4 { Der Springer c3 wird angegriffen. [%cal Gd4c3] [%hint Der Bauer vertreibt den Springer.] }
 4. Nxe5? { Weiß schlägt e5 und hofft auf dxc3. }
-4... Qe7 { Doppelangriff auf e5 und e4 mit Druck. [%cal Gd8e7,Ge7e5] [%hint Die Dame deckt und übt Druck aus.] }
+4... Qe7 { Die Dame greift den Se5 an, dein d-Bauer den Sc3. Droht: dxc3. [%cal Gd4c3] [%hint Greif den zweiten Springer mit der Dame an.] }
 5. f4 { Weiß deckt den Se5, öffnet aber die Diagonale zum König. Droht: Sd5. [%cal Rc3d5] }
 5... dxc3 { Du nimmst den Springer und behältst den Druck. [%cal Gd4c3] [%hint Nimm den Springer.] }
-6. Qf3 { Die Dame geht aus der Gefahr auf der e-Linie. Droht: bxc3. [%cal Rb2c3] }
+6. Qf3 { Die Dame deckt e4 und greift c3 an. Droht: bxc3. [%cal Rb2c3] }
 6... f6 { Der Bauer greift den Springer an. [%cal Gf7f6] [%hint Greif den Springer mit dem Bauern an.] }
 7. Nc4 { Der Springer weicht aus. Droht: bxc3. [%cal Rb2c3] }
 7... cxd2+ { Mit Schach und Figurengewinn. [%cal Gc3d2] [%hint Schlag mit Schach und gewinne Material.] }
@@ -21,5 +21,5 @@
 10. Nxb7 { Weiß nimmt einen Bauern, der Springer verirrt sich aber. }
 10... Rb8 { Der Turm greift den Springer an. [%cal Ga8b8,Gb8b7] [%hint Der Turm greift den Springer an.] }
 11. Ba6 { Weiß stützt den Springer. Droht: 0-0-0. }
-11... Nb4 { Der Springer greift die Dame an. [%cal Gc6b4,Gb4a6] [%hint Der Springer greift die Dame an.] }
+11... Nb4 { Der Springer greift den La6 und c2 an. Droht: Sxa6. [%cal Gb4a6] [%hint Greif den Läufer und c2 zugleich an.] }
 *

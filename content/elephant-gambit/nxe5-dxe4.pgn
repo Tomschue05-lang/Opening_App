@@ -8,7 +8,7 @@
 3. Nxe5 { Weiß nimmt e5. }
 3... dxe4 { Du schlägst e4 und öffnest die d-Linie. [%cal Gd5e4] [%hint Nimm den Bauern und öffne die d-Linie.] }
 4. Nc3 { Weiß greift e4 an. }
-4... Qe7 { Die Dame fesselt und greift e5 an. [%cal Gd8e7,Ge7e5] [%hint Die Dame deckt und übt Druck aus.] }
+4... Qe7 { Die Dame greift den Se5 an. Zieht er weg, deckt sie e4. [%cal Ge7e5] [%hint Die Dame deckt und übt Druck aus.] }
 5. Nc4 { Weiß rettet den Springer. }
 5... Nc6 { Entwickelt dich und zielt auf d4. [%cal Gb8c6] [%hint Entwickle den Damenspringer.] }
 6. d4 { Weiß öffnet das Zentrum. }
@@ -17,8 +17,8 @@
 7... dxc2 { Du schlägst und greifst die Dame an. [%cal Gd3c2] [%hint Schlag und greife die Dame an.] }
 8. Qxc2 { Weiß nimmt zurück und plant 0-0-0. Droht: Sd5. [%cal Rc3d5] }
 8... Nf6 { Entwickelt den Königsspringer. [%hint Entwickle den Königsspringer.] }
-9. O-O-O { Weiß bringt den König weg und den Turm auf die d-Linie. Droht: Sd5. [%cal Rc3d5] }
+9. O-O-O { Weiß bringt den König weg und den Turm auf die d-Linie. Droht: Sb5. [%cal Rc3b5] }
 9... Be6 { Der Läufer entwickelt sich und greift c4 an. [%cal Gc8e6,Ge6c4] [%hint Entwickle den Läufer und greife c4 an.] }
-10. Be2 { Weiß macht die h-Linie frei für den Turm. Droht: Sd5. [%cal Rc3d5] }
-10... g6 { Du bereitest das Fianchetto vor. [%cal Gg7g6] [%hint Vertreib die Dame mit einem Bauernzug.] }
+10. Be2 { Weiß entwickelt den letzten Läufer. Droht: Sb5. [%cal Rc3b5] }
+10... g6 { Du bereitest das Fianchetto vor. [%cal Gg7g6] [%hint Mach Platz für den Königsläufer.] }
 *

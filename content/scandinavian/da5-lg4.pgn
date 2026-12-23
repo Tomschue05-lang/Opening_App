@@ -2,13 +2,13 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Bauern e4 an. Droht: dxe4. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
+1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
 2. exd5 { Weiß nimmt den Bauern. }
-2... Qxd5 { Schwarz schlägt den Bauern auf d5 und gewinnt Material. [%hint Nimm mit der Dame zurück.] }
-3. Nc3 { Weiß entwickelt den Springer nach c3 und greift die Dame d5 an. Droht: Sxd5. }
-3... Qa5 { Schwarz stellt die Dame nach a5. [%hint Aktiviere die Dame mit Druck auf den Springer.] }
+2... Qxd5 { Dame holt den Bauern zurück. [%hint Nimm mit der Dame zurück.] }
+3. Nc3 { Der Springer greift die Dame an und gewinnt Zeit. [%cal Rc3d5] }
+3... Qa5 { Die Dame steht aktiv. [%hint Aktiviere die Dame mit Druck auf den Springer.] }
 4. d4 { Weiß nimmt die Mitte. }
-4... Nf6 { Schwarz entwickelt den Springer nach f6. [%cal Gf6d5] [%hint Bring den Königsspringer ins Spiel.] }
+4... Nf6 { Entwickle mit Druck aufs Zentrum. [%cal Gf6d5] [%hint Bring den Königsspringer ins Spiel.] }
 5. Nf3 { Weiß entwickelt und kontrolliert e5. }
 5... Bg4 { Dein Läufer fesselt den Sf3 an die Dame. Er ist ein Verteidiger von d4. [%cal Gg4f3] [%hint Entwickle den Läufer mit Druck auf den Springer.] }
 6. h3 { Weiß fragt den Läufer. Droht: hxg4. [%cal Rh3g4] }

@@ -6,9 +6,9 @@
 2. d4 { Weiß nimmt die Mitte. }
 2... d5 { Der Angriff auf e4: Weiß muss sich entscheiden. [%cal Gd5e4] [%hint Greif e4 mit dem Damenbauern an.] }
 3. Nc3 { Weiß deckt e4. }
-3... Nf6 { Schwarz entwickelt den Springer nach f6. Droht: Sxe4. [%hint Greif e4 mit dem Springer an.] }
+3... Nf6 { Dein Springer drückt auf e4. [%cal Gf6e4] [%hint Greif e4 mit dem Springer an.] }
 4. e5 { Weiß jagt den Springer und schließt die Mitte. Droht: exf6. [%cal Re5f6] }
-4... Nfd7 { Schwarz zieht den Springer nach d7. Droht: c5. [%hint Weiche mit dem Springer Richtung Damenflügel aus.] }
+4... Nfd7 { Der Springer weicht aus und stützt ...c5. [%cal Gd7c5] [%hint Weiche mit dem Springer Richtung Damenflügel aus.] }
 5. Nce2 { Der Springer macht Platz für c3 und stützt d4. }
 5... c5 { Du greifst die Basis d4 an. [%cal Gc5d4] [%hint Greif d4 an.] }
 6. c3 { Weiß festigt d4. }

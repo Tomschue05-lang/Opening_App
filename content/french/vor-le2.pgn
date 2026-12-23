@@ -5,12 +5,12 @@
 1... e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] }
 2. d4 { Weiß nimmt die Mitte. }
 2... d5 { Der Angriff auf e4: Weiß muss sich entscheiden. [%cal Gd5e4] [%hint Greif e4 mit dem Damenbauern an.] }
-3. e5 { Weiß stellt einen Bauern ins Zentrum nach e5. }
-3... c5 { Schwarz zieht den Bauern nach c5 und kontrolliert d4. Droht: cxd4. [%hint Greif d4 mit einem Bauern an.] }
+3. e5 { Der Vorstoß: Weiß sperrt das Zentrum und gewinnt Raum. }
+3... c5 { Greif die Bauernkette sofort an ihrer Basis an. [%cal Gc5d4] [%hint Greif d4 mit einem Bauern an.] }
 4. c3 { Weiß festigt d4, die Basis der Kette. }
-4... Nc6 { Schwarz entwickelt den Springer nach c6. [%hint Noch eine Figur gegen d4.] }
+4... Nc6 { Dein Springer drückt auf d4. [%cal Gc6d4] [%hint Noch eine Figur gegen d4.] }
 5. Nf3 { Weiß deckt d4 noch einmal. }
-5... Qb6 { Schwarz stellt die Dame nach b6. [%hint Die Dame gegen d4 und b2.] }
+5... Qb6 { Die Dame greift d4 und b2 an. [%cal Gb6d4,Gb6b2] [%hint Die Dame gegen d4 und b2.] }
 6. Be2 { Weiß deckt d4 und will rochieren. }
 6... cxd4 { Öffne die c-Linie, bevor Weiß rochiert. [%hint Tausch auf d4.] }
 7. cxd4 { Weiß nimmt zurück. Die Basis d4 bleibt dein Ziel. }

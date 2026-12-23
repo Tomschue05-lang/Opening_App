@@ -1,7 +1,7 @@
 [Event "Bird: 1...e6 2.Sf3 d5"]
 [Result "*"]
 
-1. f4 { Schwarz greift d4 an. Droht: ...Sc6 und ...d5. [%hint Der f-Bauer greift ins Zentrum ein.] }
+1. f4 { Der Bauer kontrolliert e5 und bereitet Sf3 vor. [%cal Gf4e5] [%hint Der f-Bauer greift ins Zentrum ein.] }
 1... e6 { Schwarz bereitet d5 vor und öffnet dem Lf8 den Weg. }
 2. Nf3 { Du kontrollierst e5 und verhinderst Schachs auf h4. [%cal Gf3e5] [%hint Entwickle den Königsspringer aktiv.] }
 2... d5 { Schwarz nimmt die Mitte. Der Lc8 bleibt aber hinter e6 stecken. }
@@ -14,6 +14,6 @@
 6. b3 { Du bereitest Lb2 vor, damit der Läufer das Feld e5 stützt. [%cal Gc1b2] [%hint Mach den Läufer für die lange Diagonale frei.] }
 6... b6 { Schwarz bringt den Läufer nach b7, weil er auf c8 keine Zukunft hat. }
 7. Bb2 { Der Läufer wirkt auf e5 und die lange Diagonale. [%cal Gb2f6] [%hint Der Läufer nimmt die lange Diagonale.] }
-7... Bb7 { Der Läufer schaut auf e4, das Gegenstück zu deinem Feld e5. }
+7... Bb7 { Der Läufer deckt d5. Zieht dieser Bauer weg, wirkt er auf e4. [%cal Rb7d5] }
 8. Ne5 { Der Springer sitzt fest auf e5, gestützt von f4. [%cal Gf3e5] [%hint Der Springer setzt einen Bauern unter Druck.] }
 *

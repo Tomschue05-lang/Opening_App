@@ -2,7 +2,7 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... d5 { Schwarz stellt einen Bauern ins Zentrum nach d5 und greift den Bauern e4 an. Droht: dxe4. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
+1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
 2. exd5 { Weiß nimmt den Bauern. }
 2... Nf6 { Der Springer holt den Bauern, die Dame bleibt zu Hause. [%cal Gf6d5] [%hint Entwickle den Königsspringer zum Zentrum.] }
 3. d4 { Weiß nimmt die Mitte. }

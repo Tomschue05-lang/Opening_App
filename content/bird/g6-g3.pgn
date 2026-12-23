@@ -1,7 +1,7 @@
 [Event "Bird: 2...g6 mit Fianchetto"]
 [Result "*"]
 
-1. f4 { Schwarz greift d4 an. Droht: ...Sc6 und ...d5. [%hint Der f-Bauer greift ins Zentrum ein.] }
+1. f4 { Der Bauer kontrolliert e5 und bereitet Sf3 vor. [%cal Gf4e5] [%hint Der f-Bauer greift ins Zentrum ein.] }
 1... d5 { Schwarz besetzt die Mitte und bremst dein e4. }
 2. Nf3 { Du entwickelst und kontrollierst e5 ein zweites Mal. [%cal Gf3e5] [%hint Entwickle den Königsspringer aktiv.] }
 2... g6 { Schwarz zielt mit dem Läufer auf die lange Diagonale. }
@@ -15,5 +15,5 @@
 6... c5 { Schwarz nimmt Raum und bremst dein d4. }
 7. c3 { Dein Bauer hält Schwarz am Damenflügel im Zaum. [%cal Gc3d4] [%hint Stütze das Zentrum von der Flanke.] }
 7... Nc6 { Schwarz deckt e5 und d4. Du bereitest e4 mit der Dame vor. }
-8. Qe1 { Deine Dame stützt e4 und kann nach h4 schwenken. [%cal Ge1h4] [%hint Aktiviere die Dame vorsichtig.] }
+8. Qe1 { Die Dame steht hinter dem e-Bauern und bereitet e4 vor. [%hint Aktiviere die Dame vorsichtig.] }
 *

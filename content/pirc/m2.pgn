@@ -3,37 +3,37 @@
 [Result "*"]
 
 1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. }
-1... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. }
+1... d6 { Schwarz kontrolliert e5 und überlässt dir die Mitte. [%cal Gd6e5] }
 2. d4 { Du hast die volle Mitte. }
-2... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: Sxe4. }
+2... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Gf6e4] }
 3. Nc3 { Du deckst e4. }
-3... g6 { Schwarz öffnet mit g6 das Feld für den Läufer (Fianchetto). }
+3... g6 { Schwarz will den Läufer nach g7 stellen. }
 4. Be3 { Du planst Dd2 und Lh6. }
-4... Bg7 { Schwarz entwickelt den Läufer nach g7. }
+4... Bg7 { Der Läufer steht auf der langen Diagonale und macht die Rochade frei. }
 5. Qd2 { Du planst Lh6 und die lange Rochade. }
-5... c6 { Schwarz zieht den Bauern nach c6 und kontrolliert d5. }
+5... c6 { Schwarz bereitet b5 vor und lässt den König in der Mitte. [%cal Gc6b5] }
 6. f3 { Du stützt e4 und planst g4. }
-6... b5 { Schwarz zieht den Bauern nach b5. }
+6... b5 { Schwarz nimmt Raum am Damenflügel. Droht später: b4. }
 7. Nge2 { Du entwickelst und stützt d4. }
-7... Nbd7 { Schwarz entwickelt den Springer nach d7. }
+7... Nbd7 { Schwarz entwickelt und bereitet e5 vor. [%cal Gd7e5] }
 8. Bh6 { Du willst den Lg7 tauschen. Droht: Lxg7. [%cal Gh6g7] }
 8... Bxh6 { Schwarz tauscht die Läufer und lockt deine Dame nach h6. }
 9. Qxh6 { Du nimmst zurück und verhinderst die kurze Rochade. }
-9... Bb7 { Schwarz entwickelt den Läufer nach b7. }
+9... Bb7 { Schwarz entwickelt den Läufer hinter den c-Bauern. }
 10. a3 { Du bremst b4. }
-10... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. }
+10... e5 { Schwarz greift d4 an. Droht: exd4. [%cal Ge5d4] }
 11. O-O-O { Du rochierst lang. }
-11... Qe7 { Schwarz stellt die Dame nach e7. }
+11... Qe7 { Schwarz stützt e5 und macht die lange Rochade frei. }
 12. Kb1 { Du sicherst den König. }
-12... a6 { Schwarz zieht den Bauern nach a6. }
+12... a6 { Schwarz sichert den Bauern b5. }
 13. Nc1 { Der Springer will nach b3. }
-13... O-O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. }
+13... O-O-O { Schwarz rochiert lang, weil deine Dame die kurze Rochade verhindert. }
 14. Nb3 { Du schaust nach a5 und c5. }
-14... exd4 { Schwarz schlägt den Bauern auf d4 und tauscht ab. Droht: dxc3. }
+14... exd4 { Schwarz tauscht in der Mitte. Droht: dxc3. [%cal Gd4c3] }
 15. Rxd4 { Du nimmst mit dem Turm zurück. }
-15... c5 { Schwarz zieht den Bauern nach c5 und greift den Turm d4 an. Droht: cxd4. }
+15... c5 { Schwarz greift deinen Turm an. Droht: cxd4. [%cal Gc5d4] }
 16. Rd1 { Dein Turm weicht dem c-Bauern aus. }
-16... Nb6 { Schwarz zieht den Springer nach b6. }
+16... Nb6 { Der Springer schaut nach c4 und a4. [%cal Gb6c4,Gb6a4] }
 17. g3 { Du willst den Läufer nach h3 stellen. }
 17... Kb8 { Schwarz bringt den König in Sicherheit. [%cal Rb7a8] }
 18. Na5 { Du greifst den Lb7 an. }

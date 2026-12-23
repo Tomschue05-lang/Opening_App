@@ -18,12 +18,12 @@
 ( 3... e5 )
 ( 3... e6 )
 ( 3... Nbd7 )
-4. f4 { Weiß zieht den Bauern nach f4 und kontrolliert e5. }
+4. f4 { f4 stützt e5: ...e5 wäre hier falsch. [%cal Rf4e5] }
 4... Bg7 { Dein Läufer steht auf der langen Diagonale. Zieht der Sf6 weg, wirkt er auf d4 und b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] }
 5. Nf3 { Weiß entwickelt. Droht: e5. [%cal Re4e5] }
 5... O-O { Dein König ist sicher, der Turm kommt ins Spiel. [%hint Bring den König in Sicherheit.] }
 ( 5... c5 )
-6. e5 { Weiß stellt einen Bauern ins Zentrum nach e5 und greift den Springer f6 an. Droht: exf6. }
+6. e5 { Weiß greift den Sf6 an. [%cal Re5f6] }
 6... dxe5 { Erst tauschen, dann gehen die Damen. [%cal Gd8d1] [%hint Schlag zuerst im Zentrum.] }
 ( 6... Nfd7 )
 7. dxe5 { Weiß bietet den Damentausch an. Droht: exf6. [%cal Re5f6] }

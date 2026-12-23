@@ -3,23 +3,23 @@
 [Result "*"]
 
 1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. }
-1... d6 { Schwarz zieht den Bauern nach d6 und kontrolliert e5. }
+1... d6 { Schwarz kontrolliert e5 und überlässt dir die Mitte. [%cal Gd6e5] }
 2. d4 { Du hast die volle Mitte. }
-2... Nf6 { Schwarz entwickelt den Springer nach f6 und greift den Bauern e4 an. Droht: Sxe4. }
+2... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Gf6e4] }
 3. Nc3 { Du deckst e4. }
-3... g6 { Schwarz öffnet mit g6 das Feld für den Läufer (Fianchetto). }
+3... g6 { Schwarz will den Läufer nach g7 stellen. }
 4. Nf3 { Klassisch: Du entwickelst ruhig. }
-4... Bg7 { Schwarz entwickelt den Läufer nach g7. }
+4... Bg7 { Der Läufer steht auf der langen Diagonale und macht die Rochade frei. }
 5. Be2 { Du machst die Rochade frei. }
-5... O-O { Schwarz rochiert: Der König steht sicher, der Turm kommt ins Spiel. }
+5... O-O { Schwarz ist sicher. }
 6. O-O { Dein König ist sicher. Droht: e5. [%cal Ge4e5] }
-6... Bg4 { Schwarz entwickelt den Läufer nach g4. }
+6... Bg4 { Der Läufer greift den Sf3 an, der d4 deckt. [%cal Gg4f3] }
 7. Be3 { Du stützt d4 gegen den schwarzen Druck. }
-7... Nc6 { Schwarz entwickelt den Springer nach c6. }
+7... Nc6 { Schwarz greift d4 an. [%cal Gc6d4] }
 8. Qd2 { Du stützt d4 und planst Lh6. }
-8... e5 { Schwarz stellt einen Bauern ins Zentrum nach e5 und kontrolliert d4. Droht: Lxf3. }
+8... e5 { Schwarz greift deine Mitte an. Mit d5 gewinnst du Zeit. }
 9. d5 { Du jagst den Springer. Droht: dxc6. [%cal Gd5c6] }
-9... Ne7 { Schwarz zieht den Springer nach e7. }
+9... Ne7 { Der Springer weicht aus und soll später f5 unterstützen. [%cal Ge7f5] }
 10. Rad1 { Du besetzt die d-Linie. }
 10... Nd7 { Schwarz macht dem f-Bauern Platz und plant f5. Der Lg4 verliert dabei seine Deckung. }
 11. a4 { Du nimmst Raum am Damenflügel. }
