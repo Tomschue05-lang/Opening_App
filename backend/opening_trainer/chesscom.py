@@ -374,6 +374,7 @@ class RepOpening:
     name: str
     side: str
     parent: str = ""
+    own_from: int = 0  # Halbzüge bis zur eigenen Grundstellung (``position``), 0 = nicht angegeben
     positions: set[str] = field(default_factory=set)
     # EPD vor dem Zug -> [(SAN, Variation-ID)]
     moves: dict[str, list[tuple[str, str]]] = field(default_factory=dict)
@@ -384,7 +385,7 @@ class RepOpening:
 def load_repertoire(content_dir: Path, custom_dir: Path | None = None) -> list[RepOpening]:
     out = []
     for o in load_all(content_dir, [], custom_dir).values():
-        r = RepOpening(o.id, o.name, o.side, o.parent)
+        r = RepOpening(o.id, o.name, o.side, o.parent, len(o.position))
         for v in o.variations:
             for m in v.moves:
                 before = epd_of(chess.Board(m.fen_before))
@@ -450,6 +451,7 @@ def classify(game: dict, book: Book, repertoire: list[RepOpening]) -> dict:  # n
     pos = _positions(moves)
 
     best: tuple[int, RepOpening] | None = None
+    best_rank = (0, 0)
     short: list[tuple[int, RepOpening]] = []
     for r in repertoire:
         if r.side != side:
@@ -460,9 +462,10 @@ def classify(game: dict, book: Book, repertoire: list[RepOpening]) -> dict:  # n
         if n < MIN_REPERTOIRE_PLIES:
             short.append((n, r))
             continue
-        # Mehr Halbzüge gewinnt; bei Gleichstand das speziellere Unter-Opening
-        if best is None or n > best[0] or (n == best[0] and r.parent and not best[1].parent):
-            best = (n, r)
+        # Mehr Halbzüge gewinnt; bei Gleichstand das Unter-Opening, aber erst ab seiner eigenen Grundstellung
+        rank = (n, 1 if not r.parent else 2 if n >= r.own_from else 0)
+        if best is None or rank > best_rank:
+            best, best_rank = (n, r), rank
 
     full, eco = "", ""
     for p in info["plies"]:

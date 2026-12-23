@@ -311,6 +311,17 @@ def test_sub_opening_takes_family_without_own_parent():
     assert c["left_repertoire_at"]["who"] == "me"
 
 
+def test_sub_opening_wins_a_tie_only_from_its_own_position():
+    # 3...Sxe4 verlässt Petrow und Stafford-Gambit an derselben Stelle: Die Partie bleibt beim Eltern-Opening
+    c = _classify_str("e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 Qe7", "b")
+    assert c["opening"]["id"] == "petrov"
+    c = _classify_str("e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6", "b")
+    assert c["opening"]["id"] == "stafford-gambit"
+    # Das Unter-Opening steht im Alphabet vor dem Eltern-Opening
+    c = _classify_str("d4 d5 Nc3 Nf6 Bf4 c5", "w")
+    assert c["opening"]["id"] == "jobava-london"
+
+
 # ───────── Profilbild
 
 AVATAR_URL = "https://images.chesscomfiles.com/uploads/v1/user/123.abc.200x200o.def.jpg"
