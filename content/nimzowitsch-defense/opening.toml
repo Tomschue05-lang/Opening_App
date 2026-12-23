@@ -49,9 +49,9 @@ title = "Williams 5.Le2"
 intro = "Gleicher Aufbau gegen die ruhige Läuferentwicklung."
 [variations.summary]
 why = "Du fesselst den Springer und stellst alles solide auf."
-my_ideas = ["...Sc6 drückt auf d4 [%cal Gc6d4]", "...d5 als Befreiung [%cal Gd6d5]", "...Lxf3 tauscht die Fesselfigur [%cal Gh5f3]"]
-opponent_ideas = ["Sd5 oder d5 [%cal Rc3d5]", "Dd3 und Tad1 [%cal Rd1d3]"]
-continuation = "10.Dd2 d5: ausgeglichen."
+my_ideas = ["...Lxf3 tauscht den Verteidiger von d4 [%cal Gh5f3]", "...0-0 und ...Te8 [%cal Ge8g8]"]
+opponent_ideas = ["Se5 greift deine Leichtfiguren an [%cal Rf3e5]", "c3 stützt d4 [%cal Rc2c3]"]
+continuation = "11.Se5 Lxe2 12.Dxe2 0-0: Weiß steht etwas angenehmer."
 
 [[variations]]
 id = "wil-g6"
@@ -63,7 +63,7 @@ intro = "Du fianchettierst statt ...e6."
 why = "Pirc-artiger Aufbau mit dem Läufer auf g7."
 my_ideas = ["...Lg4 fesselt den Sf3 [%cal Gg4f3]", "...e5 sprengt das Zentrum [%cal Ge7e5]", "...Lg7 drückt auf d4 [%cal Gg7d4]"]
 opponent_ideas = ["Dd2 und Lh6 [%cal Rd1d2]", "h3 vertreibt den Läufer [%cal Rh2h3]"]
-continuation = "8.h3 Bxf3 9.Bxf3: ausgeglichen."
+continuation = "8.h3 Lxf3 9.Lxf3: ausgeglichen."
 
 [[variations]]
 id = "adv-nf3"
@@ -73,9 +73,9 @@ title = "Vorstoß 3.e5 4.Sf3"
 intro = "Weiß stützt den Vorstoß mit Sf3, du baust ...e6 auf."
 [variations.summary]
 why = "Läufer raus, dann ...f6 gegen die Spitze e5."
-my_ideas = ["...f6 greift e5 an [%cal Gf7f6]", "...Sg6 drückt auf e5 [%cal Gg6e5]", "...Dd7 verbindet die Türme [%cal Gd8d7]"]
-opponent_ideas = ["f4 stützt e5 [%cal Rf2f4]", "Sbd2 und Sb3 [%cal Rb1d2]"]
-continuation = "9.Sa3 f6: ausgeglichen."
+my_ideas = ["...e5 baut die Mitte [%cal Ge6e5]", "...Dd7 und lange Rochade [%cal Gd8d7]"]
+opponent_ideas = ["Sxg6 tauscht den Läufer [%cal Rh4g6]", "Lh5 fesselt den Lg6 [%cal Re2h5]"]
+continuation = "9.c3 Dd7 10.Sd2 0-0-0: ausgeglichen, du hast die halboffene g-Linie."
 
 [[variations]]
 id = "adv-c3"
@@ -85,9 +85,9 @@ title = "Vorstoß 3.e5 4.c3"
 intro = "Weiß stützt mit c3, du bleibst bei ...e6 und ...f6."
 [variations.summary]
 why = "Gleiches Aufbauschema, der f-Bauer greift e5 an."
-my_ideas = ["...f6 greift e5 an [%cal Gf6e5]", "...Sg6 drückt auf e5 [%cal Gg6e5]", "...Dd7 verbindet die Türme [%cal Gd8d7]"]
-opponent_ideas = ["Sc2 und Se3 gegen den Läufer [%cal Ra3c2]", "exf6 öffnet die Linie [%cal Re5f6]"]
-continuation = "9.exf6 Bxf6: Schwarz steht aktiv."
+my_ideas = ["...e5 baut die Mitte [%cal Ge6e5]", "...Dd7 und lange Rochade [%cal Gd8d7]"]
+opponent_ideas = ["Db3 greift b7 an [%cal Rd1b3]", "Sh4 jagt den Lf5 [%cal Rf3h4]"]
+continuation = "9.Db3 Dc8 10.Te1 Kf7: Du hast eine starke Bauernmitte, ausgeglichen."
 
 [[variations]]
 id = "exch"
@@ -96,10 +96,10 @@ group = "d4d5"
 title = "Abtausch 3.exd5"
 intro = "Weiß tauscht, deine Dame steht früh, aber sicher."
 [variations.summary]
-why = "Dame früh heraus, aber Weiß gewinnt kaum Tempi."
-my_ideas = ["...Lg4 fesselt den Sf3 [%cal Gg4f3]", "...The8 und ...e5 [%cal Gh8e8]", "...Ld6 zielt auf h2 [%cal Gd6h2]"]
-opponent_ideas = ["Dc2 und 0-0 [%cal Rd1c2]", "Lf4 gegen den Ld6 [%cal Re3f4]"]
-continuation = "9.O-O Rhe8: ausgeglichen."
+why = "Lange Rochade und ...e5: Du öffnest die d-Linie, bevor Weiß sich ordnet."
+my_ideas = ["...Ld6 greift h2 an [%cal Gf8d6]", "...The8 auf die e-Linie [%cal Gh8e8]"]
+opponent_ideas = ["Sf3 oder Sc4 jagt die Dame [%cal Rd2f3,Rd2c4]", "Tfe1 auf die e-Linie [%cal Rf1e1]"]
+continuation = "12.Sf3 De6 13.Sd4 De4: Weiß steht etwas angenehmer."
 
 [[variations]]
 id = "ken-dxe5"
@@ -135,7 +135,7 @@ intro = "Offene Stellung wie in der Schottischen."
 why = "Wie in der Schottischen Partie: aktive Figuren statt Bauernstruktur."
 my_ideas = ["...Ba6 schlägt auf c4 [%cal Ga6c4]", "...Sb6 oder ...Sb4 [%cal Gd5b6]", "...Dxe5 gewinnt den Bauern [%cal Ge7e5]"]
 opponent_ideas = ["cxd5 öffnet die Linie [%cal Rc4d5]", "Sc3 und b3 [%cal Rb1c3]"]
-continuation = "9.b3 Nb6: ausgeglichen."
+continuation = "9.b3 Sb6: ausgeglichen."
 
 [[variations]]
 id = "nc3-e5"

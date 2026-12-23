@@ -43,7 +43,7 @@ intro = "Weiß baut vier Bauern in die Mitte, du greifst sie mit ...dxe5 und ...
 why = "...dxe5, dann ...Sc6 und ...Lf5 greifen die Basis d4 an."
 my_ideas = ["...Lf5 und ...e6 [%cal Gf5c2]", "...Sc6 gegen d4 [%cal Gc6d4]"]
 opponent_ideas = ["e5-e6 oder d5 mit Raum [%cal Re5e6]"]
-continuation = "11.O-O f6: Schwarz hebelt das Zentrum."
+continuation = "11.0-0 f6: Schwarz hebelt das Zentrum."
 
 [[variations]]
 id = "tausch-cxd6"
@@ -91,7 +91,7 @@ intro = "Du fianchettierst den Läufer, Weiß greift den Springer an, du ziehst 
 why = "Der Springer auf b6 ist sicher, der Läufer g7 drückt auf d4."
 my_ideas = ["...Lg7 gegen d4 [%cal Gg7d4]", "...O-O und ...a5 [%cal Gg8g7]"]
 opponent_ideas = ["Lb3 und a4-a5 [%cal Rb3f7]"]
-continuation = "9.O-O Sc6: du greifst d4 an."
+continuation = "9.0-0 Sc6: du greifst d4 an."
 
 [[variations]]
 id = "mod-nb6"

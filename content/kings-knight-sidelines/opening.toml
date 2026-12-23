@@ -49,9 +49,9 @@ title = "Elefant: 3...Dxd5 4.Sc3 De6"
 intro = "Schwarz holt den Bauern mit der Dame. Du hetzt sie über das Brett."
 [variations.summary]
 why = "Jedes Tempo gegen die Dame bringt deine Figuren nach vorn."
-my_ideas = ["d4 jagt die Dame [%cal Gd2d4]", "Te1 besetzt die offene e-Linie [%cal Gf1e1]", "Lb5 fesselt den Sc6 [%cal Ge2b5]"]
-opponent_ideas = ["...Ld7 und lange Rochade [%cal Rc8d7]", "...Sd4 nutzt das Zentrumsfeld [%cal Rc6d4]"]
-continuation = "8...Ld7 9.Te1 0-0-0 10.d3: Du stehst klar besser."
+my_ideas = ["Te1 fesselt den e-Bauern [%cal Gf1e1]", "Lb3 jagt die Dame [%cal Ga4b3]", "d3 öffnet die Mitte [%cal Gd2d3]"]
+opponent_ideas = ["...exf3 nimmt den Springer, verliert aber nach Te1 die Dame [%cal Re4f3]"]
+continuation = "7...exf3? 8.Te1: Die Dame e6 ist gefesselt und verloren."
 
 [[variations]]
 id = "df6-lc4"
@@ -60,10 +60,10 @@ group = "dame"
 title = "2...Df6 3.Lc4 Lc5 4.Sc3"
 intro = "Schwarz deckt mit der Dame und entwickelt sich zäh."
 [variations.summary]
-why = "Du entwickelst schnell und bedrohst die Dame mit Springern."
-my_ideas = ["Sg5 jagt die Dame auf e6 [%cal Gf3g5]", "a4 und a5 bedrängen den Läufer [%cal Ga2a4]", "Sg3 schaut nach f5 [%cal Ge2g3]"]
-opponent_ideas = ["...Lb6 zieht den Läufer zurück [%cal Rc5b6]", "...exd4 öffnet die Mitte [%cal Re5d4]"]
-continuation = "9...Lb6 10.a4 h6 11.a5: Du stehst etwas besser."
+why = "Der schwarze König steht in der Mitte, deshalb öffnest du alle Linien."
+my_ideas = ["Te1 und f4 öffnen die e-Linie [%cal Gf1e1,Gf2f4]", "Sd6+ greift König und f7 an [%cal Ge4d6]"]
+opponent_ideas = ["...De7 deckt d6 [%cal Rf6e7]", "...Lf5 greift den Se4 an [%cal Rc8f5]"]
+continuation = "9...De7 10.f4: Du hast starken Angriff für zwei Bauern."
 
 [[variations]]
 id = "greco-gabel"

@@ -1,4 +1,20 @@
 [Event "Nimzowitsch: Vorstoß 3.e5 4.Sf3"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. } 1... Nc6 { Du greifst d4 an. [%hint Entwickle den Springer und greif das Zentrum an.] } 2. d4 { Schwarz entwickelt den Springer, Weiß nimmt die Mitte. } 2... d5 { Du greifst e4 an, wie in der Skandinavischen. [%cal Gd5e4] [%hint Greif e4 mit einem Bauern an.] } 3. e5 { Schwarz greift e4 an, Weiß schiebt. } 3... Bf5 { Der Läufer kommt vor ...e6 heraus. [%cal Gf5b1] [%hint Bring den Läufer vor ...e6 heraus.] } 4. Nf3 { Weiß entwickelt. } 4... e6 { Stützt d5 und öffnet den Läufer f8. [%cal Ge6d5] [%hint Stütze d5 und öffne den Läufer.] } 5. Be2 { Schwarz stützt d5. } 5... Nge7 { Der Springer macht f6 und g6 frei. [%cal Ge7g6] [%hint Entwickle den Springer mit Weg nach g6.] } 6. O-O { Schwarz bringt den Springer. } 6... Ng6 { Der Springer zielt auf e5. [%cal Gg6e5] [%hint Bring den Springer mit Blick auf e5 nach außen.] } 7. c3 { Schwarz stellt ihn nach g6. Droht: Se1. } 7... Be7 { Entwickelt, dann ...f6 oder ...Dd7. [%cal Gf7f6] [%hint Entwickle den Läufer, ein Hebel folgt.] } *
+1. e4 { Weiß besetzt das Zentrum. }
+1... Nc6 { Du greifst d4 an. [%hint Entwickle den Springer und greif das Zentrum an.] }
+2. d4 { Schwarz entwickelt den Springer, Weiß nimmt die Mitte. }
+2... d5 { Du greifst e4 an, wie in der Skandinavischen. [%cal Gd5e4] [%hint Greif e4 mit einem Bauern an.] }
+3. e5 { Schwarz greift e4 an, Weiß schiebt. }
+3... Bf5 { Der Läufer kommt vor ...e6 heraus. [%cal Gf5b1] [%hint Bring den Läufer vor ...e6 heraus.] }
+4. Nf3 { Weiß entwickelt. }
+4... e6 { Stützt d5 und öffnet den Läufer f8. [%cal Ge6d5] [%hint Stütze d5 und öffne den Läufer.] }
+5. Be2 { Schwarz stützt d5. }
+5... Nge7 { Der Springer macht f6 und g6 frei. [%cal Ge7g6] [%hint Entwickle den Springer mit Weg nach g6.] }
+6. O-O { Schwarz bringt den Springer. }
+6... f6 { Du greifst die Spitze e5 sofort an. Droht: fxe5. [%cal Gf6e5] [%hint Greife die Spitze der Kette an.] }
+7. exf6 { Weiß tauscht. Droht: fxg7. }
+7... gxf6 { Du nimmst mit dem g-Bauern und bereitest ...e5 vor. [%cal Gg7f6,Ge6e5] [%hint Nimm so, dass du die Mitte stärkst.] }
+8. Nh4 { Weiß jagt deinen starken Läufer. Droht: Sxf5. }
+8... Bg6 { Der Läufer weicht aus und schützt deinen König. [%cal Gf5g6] [%hint Bring den Läufer in Sicherheit.] }
+*

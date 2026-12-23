@@ -75,10 +75,10 @@ group = "e6"
 title = "2...e6: Fianchetto mit b3"
 intro = "Du baust mit g3, b3 und Lb2 auf und drückst auf e5 und d5."
 [variations.summary]
-why = "Mit Fianchetto und b3 drückst du auf das Zentrum."
-my_ideas = ["e4 sprengt das Zentrum [%cal Ge3e4]", "Lb2 auf der Diagonale [%cal Gb2g7]", "Tc1 und Sd5-Sprung [%cal Ga1c1]"]
-opponent_ideas = ["...dxc4 gibt Raum [%cal Rd5c4]", "...Sb4 aktiv [%cal Rc6b4]"]
-continuation = "10...cxd4 11.exd4: Weiß hat Zentrum."
+why = "Nach dem Tausch bleiben c5 und d5 als Ziele für Lg2 und Lb2."
+my_ideas = ["dxc5 lässt schwache Bauern zurück [%cal Gd4c5]", "Tc1 drückt auf c5 [%cal Ga1c1]"]
+opponent_ideas = ["...c4 schließt den Damenflügel [%cal Rc5c4]", "...Se5 nutzt das Zentrum [%cal Rc6e5]"]
+continuation = "12...Dd7 13.dxc5 bxc5 14.Tc1: Schwarz muss c5 und d5 bewachen."
 
 [[variations]]
 id = "e6-d4"
@@ -90,7 +90,7 @@ intro = "Du spielst d4 und baust katalanisch mit Fianchetto auf."
 why = "Du kommst in eine Katalanische Struktur mit Druck auf d5."
 my_ideas = ["e4 sprengt das Zentrum [%cal Ge2e4]", "Tfd1 und Tac1 [%cal Gf1d1]", "Lb2 auf der Diagonale [%cal Gb2g7]"]
 opponent_ideas = ["...c5 bricht [%cal Rc6c5]", "...dxc4 gibt Raum [%cal Rd5c4]"]
-continuation = "10...Lb7 11.Lb2: Weiß hat Raumvorteil."
+continuation = "10...Tc8 11.e4 c5: Weiß hat Raumvorteil."
 
 [[variations]]
 id = "e6-dxc4"
@@ -136,9 +136,9 @@ title = "2...dxc4: Läufer holt c4"
 intro = "Schwarz nimmt c4; du holst ihn mit Lxc4 zurück und baust mit b3 auf."
 [variations.summary]
 why = "Du holst c4 zurück und bist besser entwickelt."
-my_ideas = ["Lb2 auf der Diagonale [%cal Gb2g7]", "Sb5 droht [%cal Gc3b5]", "d4 öffnet [%cal Gd2d4]"]
-opponent_ideas = ["...Tc8 [%cal Ra8c8]", "...Le7 [%cal Rf8e7]"]
-continuation = "10...Lb7 11.Sc3: Weiß hat Entwicklungsvorsprung."
+my_ideas = ["Td1 nutzt die offene d-Linie [%cal Gf1d1]", "Sd2 und Tac1 [%cal Gb1d2,Ga1c1]"]
+opponent_ideas = ["...Dxd4 tauscht die Damen [%cal Rd8d4]", "...b5 jagt den Lc4 [%cal Rb7b5]"]
+continuation = "10...Dxd4 11.Lxd4 Ld7 12.Td1: Du bist besser entwickelt."
 
 [[variations]]
 id = "nf6-cxd5"

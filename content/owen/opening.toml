@@ -74,13 +74,13 @@ continuation = "9.Sbd2 cxd4 10.cxd4 f6: ausgeglichen."
 id = "sf6-c5"
 file = "sf6-c5.pgn"
 group = "sf6"
-title = "3.Ld3 Sf6 4.De2 c5"
-intro = "Gegen die Damenaufstellung auf e2 spielst du ...c5 und ...Le7."
+title = "3.Ld3 Sf6 4.Sf3? Der Bauer e4 hängt"
+intro = "Weiß deckt e4 nur mit dem Läufer. Du nimmst den Bauern."
 [variations.summary]
-why = "Nach dem Tausch auf d4 hast du ein solides Zentrum und Druck auf e4."
-my_ideas = ["...d5 oder ...Sc6 [%cal Gd7d5]", "...Sc6 gegen d4 [%cal Gb8c6]"]
-opponent_ideas = ["e5 vertreibt den Springer [%cal Re4e5]", "Sc3 und Td1 [%cal Rb1c3]"]
-continuation = "9.Sc3 Sc6 10.Td1: ausgeglichen."
+why = "Läufer b7 und Springer f6 greifen e4 zweimal an, Weiß deckt nur einmal."
+my_ideas = ["...Lg7 und ...0-0 [%cal Gf8g7]", "...e6 und ...d5 bremst Weiß [%cal Ge7e6,Gd7d5]"]
+opponent_ideas = ["Te1 und d5 suchen Angriff [%cal Rf1e1,Rd4d5]", "Lg5 greift den Sf6 an [%cal Rc1g5]"]
+continuation = "7.Sc3 Lg7 8.Te1 0-0: Du hast einen Bauern mehr, Weiß mehr Raum."
 
 [[variations]]
 id = "sf6-nc6"
@@ -113,22 +113,22 @@ group = "sc3"
 title = "3.Sc3 e6 4.Sf3 Lb4"
 intro = "Du fesselst den Sc3 und greifst e4 mit ...d5 an."
 [variations.summary]
-why = "Die Fesselung bindet e4, danach tauschst du im Zentrum."
-my_ideas = ["...Lb4 fesselt den Sc3 [%cal Gb4c3]", "...c5 gegen d4 [%cal Gc7c5]", "...f6 gegen e5 [%cal Gf7f6]"]
-opponent_ideas = ["Lxh7+ als Falle [%cal Rd3h7]", "f4 stützt e5 [%cal Rf2f4]"]
-continuation = "9.Lxh7+? Kxh7 10.Sg5+ Kg8: Weiß hat nichts."
+why = "Die Mitte ist zu wie im Französischen: Du greifst d4 an, der König wartet."
+my_ideas = ["...c5 und ...Sc6 gegen d4 [%cal Gc5d4,Gc6d4]", "...a5 und ...La6 tauscht den Ld3 [%cal Ga7a5,Gb7a6]"]
+opponent_ideas = ["Lxh7+ als Opfer, falls du rochierst [%cal Rd3h7]", "f4 stützt e5 [%cal Rf2f4]"]
+continuation = "11.Le3 a5 12.Se1 La6: Weiß hat mehr Raum, du hast ein klares Ziel auf d4."
 
 [[variations]]
 id = "nc3-bd3"
 file = "nc3-bd3.pgn"
 group = "sc3"
 title = "3.Sc3 e6 4.Ld3 Sf6"
-intro = "Gegen Ld3 stellst du ...d5 und ...c5 auf."
+intro = "Gegen Ld3 und f4 spielst du ...d5, ...c5 und fängst mit ...c4 den Läufer."
 [variations.summary]
-why = "Nach e5 greifst du die Kette mit ...c5 und ...Sc6 an."
-my_ideas = ["...cxd4 öffnet Lb7 [%cal Gc5d4]", "...Le7 und ...0-0 [%cal Gf8e7]"]
-opponent_ideas = ["Sb5 und Dxe6? [%cal Rc3b5]", "f4 und Sf3 [%cal Rf4f5]"]
-continuation = "9.0-0 Le7 10.Le3: ausgeglichen."
+why = "Nach ...c4 hat der Läufer kein Feld: Du gewinnst eine Figur für Bauern."
+my_ideas = ["...g6 sperrt den Lh7 ein [%cal Gg7g6]", "...Txh7, sobald g5 gedeckt ist [%cal Gh8h7]"]
+opponent_ideas = ["f5 bricht auf [%cal Rf4f5]", "h4 und Sg5 greifen an [%cal Rf3g5]"]
+continuation = "10.f5 Txh7 11.fxe6 Sf8: Du hast eine Figur gegen Bauern, spiele genau."
 
 [[variations]]
 id = "nc3-a3"

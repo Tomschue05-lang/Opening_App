@@ -53,12 +53,12 @@ id = "sc6-e6"
 file = "sc6-e6.pgn"
 group = "sc6"
 title = "2...Sc6 3.g3 e6"
-intro = "Schwarz spielt ruhig ...e6 und ...Sge7."
+intro = "Schwarz spielt ...e6, ...Sge7 und ...Lg7. Dabei bleibt c5 ohne Deckung."
 [variations.summary]
-why = "Du entwickelst nach Plan: Lg2, d3, Le3 und Dd2."
-my_ideas = ["Lh6 tauscht den Läufer [%cal Ge3h6]", "f4 als Hebel [%cal Gf2f4]", "Sd5 als Vorposten [%cal Gc3d5]"]
-opponent_ideas = ["...d5 sprengt das Zentrum [%cal Rd6d5]", "...f5 greift e4 an [%cal Rf7f5]"]
-continuation = "9.0-0: Beide Seiten bleiben solide."
+why = "Nach ...Lg7 deckt niemand mehr c5: Du nimmst den Bauern."
+my_ideas = ["Dd2 und Lh6 [%cal Gd1d2,Ge3h6]", "f4 als Hebel [%cal Gf2f4]"]
+opponent_ideas = ["...d5 sprengt das Zentrum [%cal Rd6d5]", "...Da5 oder ...Db6 gegen b2 [%cal Rd8b6]"]
+continuation = "8...d5 9.exd5 Sxd5 10.Sxd5 exd5 11.d4: Du hast einen Bauern mehr."
 
 [[variations]]
 id = "sc6-d6"
@@ -80,9 +80,9 @@ title = "2...Sc6 3.f4"
 intro = "Du spielst sofort f4 und lässt g3 weg, mit Sf3 und Lc4."
 [variations.summary]
 why = "Mit f4 und Lc4 greifst du auf dem Königsflügel an (Grand-Prix-Stil)."
-my_ideas = ["fxg6 bricht auf [%cal Gf5g6]", "Lg5 gegen die Dame [%cal Gc1g5]", "Sg5 gegen e6 [%cal Gf3g5]"]
-opponent_ideas = ["...exf5 [%cal Re6f5]", "...Sd4 [%cal Rc6d4]"]
-continuation = "8.0-0 0-0: Weiß hat Druck am Königsflügel."
+my_ideas = ["Lg5 fesselt den Se7 [%cal Gc1g5]", "De1-h4 gegen den König [%cal Gd1e1]"]
+opponent_ideas = ["...d5 greift den Lc4 an [%cal Rd7d5]", "...Sd4 besetzt das Zentrum [%cal Rc6d4]"]
+continuation = "9...d5 10.Lb3: Praktisch gutes Angriffsspiel, objektiv ausgeglichen."
 
 [[variations]]
 id = "d6"
@@ -94,7 +94,7 @@ intro = "Schwarz spielt flexibel ...d6 und wartet mit ...Sc6."
 why = "Hier hilft f4 und Sf3, du verzichtest auf g3 und baust schnell auf."
 my_ideas = ["Lc4 zielt auf e6 [%cal Gc4e6]", "f5 als Hebel [%cal Gf4f5]", "Dh4 am Königsflügel [%cal Ge1h4]"]
 opponent_ideas = ["...d5 sprengt das Zentrum [%cal Rd6d5]", "...Sd4 als Vorposten [%cal Rc6d4]"]
-continuation = "8.d3: Weiß hat Spiel am Königsflügel."
+continuation = "8...0-0 9.Lb3 d5: ausgeglichen, dein Spiel liegt am Königsflügel."
 
 [[variations]]
 id = "e6"
@@ -125,9 +125,9 @@ id = "sf6"
 file = "sf6.pgn"
 group = "andere"
 title = "2...Sf6"
-intro = "Schwarz greift e4 sofort mit ...Sf6 an."
+intro = "Schwarz greift e4 mit ...Sf6 an. Du jagst den Springer mit e5."
 [variations.summary]
-why = "Du gibst e4 mit g3 und Lg2 auf und tauschst im Zentrum ab."
-my_ideas = ["Sg5 gegen e6 und f7 [%cal Gf3g5]", "d5 greift auf [%cal Gd4d5]", "Lh6 tauscht den Läufer [%cal Gc1h6]"]
-opponent_ideas = ["...cxd4 öffnet die c-Linie [%cal Rc5d4]", "...Sc6 greift d4 an [%cal Rb8c6]"]
-continuation = "9.d4: Weiß hat ein starkes Zentrum."
+why = "Schwarz verliert zwei Züge mit dem Springer, du öffnest die Mitte."
+my_ideas = ["Sf3 stützt e5 [%cal Gg1f3]", "Sd5 oder Se4 springt ins Zentrum [%cal Gc3e4]"]
+opponent_ideas = ["...f6 greift e5 an [%cal Rf7f6]", "...Dc7 drückt auf e5 [%cal Rd8c7]"]
+continuation = "6...e6 7.Sf3 Dc7 8.Lb5: Du hast viel Entwicklungsvorsprung."

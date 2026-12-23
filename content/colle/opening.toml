@@ -28,7 +28,7 @@ intro = "Der Colle-Klassiker: Aufbau mit Ld3, c3, Sbd2, dann e4."
 why = "Du bereitest e4 vor, danach stehen deine Figuren aktiv."
 my_ideas = ["Dc2 und Lxh7+-Ideen [%cal Gd1c2]", "Sg5 und Dh5 greifen an [%cal Gf3g5]"]
 opponent_ideas = ["...Dc7 zielt auf Le4 [%cal Rd8c7]", "...Sb4 greift d3 an [%cal Rc6b4]"]
-continuation = "11...Qc7 12.Qe2: aktiv und ausgeglichen."
+continuation = "11...Dc7 12.De2: aktiv und ausgeglichen."
 
 [[variations]]
 id = "c-zuk"
@@ -40,7 +40,7 @@ intro = "Statt c3 kommt b3: Der Läufer b2 drückt auf die lange Diagonale."
 why = "Der Läufer b2 und e4 greifen zusammen den Königsflügel an."
 my_ideas = ["e4 durchsetzen [%cal Ge3e4]", "Se5 und Dh5 [%cal Gf3e5]"]
 opponent_ideas = ["...cxd4 öffnet [%cal Rc5d4]", "...dxc4 holt Raum [%cal Rd5c4]"]
-continuation = "10.Rc1 Qe7 11.Qe2: Weiß hat Spiel auf beiden Seiten."
+continuation = "10.Tc1 De7 11.De2: Weiß hat Spiel auf beiden Seiten."
 
 [[variations]]
 id = "c-nbd7"
@@ -52,7 +52,7 @@ intro = "Schwarz baut ruhig auf: Du setzt trotzdem e4 durch."
 why = "e4 ist hier sofort möglich, weil Schwarz nicht ...c5 gespielt hat."
 my_ideas = ["Dc2 und Sg5 [%cal Gd1c2]", "Tae1 und f4 [%cal Ga1e1]"]
 opponent_ideas = ["...c5 greift d4 an [%cal Rc7c5]", "...Se4-Tausch [%cal Rf6e4]"]
-continuation = "10...c5 11.Qf3: Weiß hat Raum."
+continuation = "11...Dd5 12.Df3 Dxf3: ausgeglichen."
 
 [[variations]]
 id = "c-bf5"
@@ -61,10 +61,10 @@ group = "indisch"
 title = "Gegen ...Lf5: Läufer tauschen"
 intro = "Schwarz entwickelt den Läufer vor e6: Du tauschst auf d3 und hältst die Struktur."
 [variations.summary]
-why = "Nach dem Läufertausch ist e4 dein Hebel."
-my_ideas = ["Lb2 und Tad1 [%cal Gc1b2]", "Dh7-Drohungen mit Se5 [%cal Gf3e5]"]
-opponent_ideas = ["...c5 greift d4 an [%cal Rc7c5]", "...e5 sprengt [%cal Re6e5]"]
-continuation = "11.b3 Qf6 12.Bb2: Weiß hat leichten Vorteil."
+why = "Nach dem Läufertausch und e4 bleibt b7 schwach: Die Dame holt ihn ab."
+my_ideas = ["Td1 auf die offene Linie [%cal Gf1d1]", "Le3 greift den Sc5 an [%cal Gc1e3]"]
+opponent_ideas = ["...a5 jagt die Dame [%cal Ra7a5]", "...Tb8 greift über die b-Linie an [%cal Ra8b8]"]
+continuation = "13...a5 14.Dc4 Tc8 15.Td1: Du hast einen gesunden Bauern mehr."
 
 [[variations]]
 id = "c-bg4"
@@ -73,10 +73,10 @@ group = "indisch"
 title = "Gegen ...Lg4"
 intro = "Schwarz fesselt den Springer f3: h3 fragt den Läufer."
 [variations.summary]
-why = "h3 und e4 holen den Läufer h5 aus dem Spiel."
-my_ideas = ["e4 durchsetzen [%cal Ge3e4]", "g4 gegen Lh5 [%cal Gg2g4]"]
-opponent_ideas = ["...Lxf3 tauscht [%cal Rh5f3]", "...c5 öffnet [%cal Rc7c5]"]
-continuation = "9...Qe7 10.e4: Weiß hat Zentrum."
+why = "e4 kommt genau rechtzeitig, bevor Schwarz ...e5 spielt."
+my_ideas = ["Te1 stützt die Mitte [%cal Gf1e1]", "g4 gegen den Lh5 [%cal Gg2g4]"]
+opponent_ideas = ["...e5 öffnet die Stellung [%cal Re6e5]", "...Lxf3 tauscht [%cal Rh5f3]"]
+continuation = "11...c6 12.Te1: Ausgeglichen, du hast freies Spiel."
 
 [[variations]]
 id = "c-c6"
@@ -88,19 +88,19 @@ intro = "Slawischer Aufbau gegen den Colle: du bleibst bei Ld3, c3 und e4."
 why = "Wie gegen ...e6: Du baust fest auf und stößt mit e4 durch."
 my_ideas = ["Sxf6+ und Sd2 [%cal Ge4f6]", "Dc2 und Tae1 [%cal Gd1c2]"]
 opponent_ideas = ["...Lxf3 tauscht [%cal Rh5f3]", "...Sxe4 vereinfacht [%cal Rf6e4]"]
-continuation = "10...Bxf3 11.Qxf3: Weiß hat das Läuferpaar."
+continuation = "10...Lxf3 11.Dxf3: Weiß hat das Läuferpaar."
 
 [[variations]]
 id = "c-g6"
 file = "c-g6.pgn"
 group = "indisch"
 title = "Gegen ...g6: Königsindischer Aufbau"
-intro = "Schwarz fianchettiert: Du baust den Colle ruhig auf und stößt mit e4 durch."
+intro = "Schwarz fianchettiert. Du nimmst auf c5 und hältst den Bauern mit b4."
 [variations.summary]
-why = "Du lässt Schwarz fianchettieren und holst dir das Zentrum."
-my_ideas = ["dxc5 und Se5 [%cal Gd4c5]", "Tae1 und Sg5 [%cal Ga1e1]"]
-opponent_ideas = ["...dxe4 öffnet die lange Diagonale [%cal Rd5e4]", "...Lb7 und ...cxd4 [%cal Rc8b7]"]
-continuation = "9...dxe4 10.Nxe4 Nxe4 11.Bxe4: aktives Spiel für Weiß."
+why = "Mit dxc5 und b4 bekommst du Raum am Damenflügel, Schwarz die Mitte."
+my_ideas = ["Lb2 gegen den Lg7 [%cal Gc1b2]", "Sd4 nutzt das freie Feld [%cal Gf3d4]"]
+opponent_ideas = ["...e5 baut die Mitte [%cal Re7e5]", "...a5 greift b4 an [%cal Ra7a5]"]
+continuation = "9...e5 10.Le2: Du hast einen Bauern mehr, Schwarz die volle Mitte."
 
 [[variations]]
 id = "c-nf6-b6"
@@ -112,7 +112,7 @@ intro = "Schwarz weicht ...d5 aus: Colle mit Ld3 und c4 gegen ...b6."
 why = "Aus dem Colle wird ein Zukertort mit c4, wenn Schwarz ...b6 spielt."
 my_ideas = ["Lb2 auf die lange Diagonale [%cal Gb2g7]", "Se5 setzt sich fest [%cal Gf3e5]"]
 opponent_ideas = ["...cxd4 öffnet [%cal Rc5d4]", "...Se4 tauscht [%cal Rf6e4]"]
-continuation = "11.Rc1 Qc7 12.Qe2: ausgeglichen mit Raum."
+continuation = "10...cxd4 11.exd4 dxc4: ausgeglichen mit Raum."
 
 [[variations]]
 id = "c-e6-first"
@@ -124,7 +124,7 @@ intro = "Gleiche Stellung, andere Zugfolge: ...e6 vor ...d5."
 why = "Egal in welcher Reihenfolge: Du erreichst denselben Colle-Zukertort."
 my_ideas = ["e4 durchsetzen [%cal Ge3e4]", "Dc2 und Tae1 [%cal Gd1c2]"]
 opponent_ideas = ["...dxc4 holt Raum [%cal Rd5c4]", "...cxd4 öffnet [%cal Rc5d4]"]
-continuation = "9...dxc4 10.Nxc4: Weiß hat aktives Spiel."
+continuation = "9...dxc4 10.Sxc4: Weiß hat aktives Spiel."
 
 [[variations]]
 id = "c-e6-sf6"
@@ -136,7 +136,7 @@ intro = "Gleicher Aufbau mit ...e6 vor ...Sf6: der Colle-Zukertort."
 why = "Mit exd4 bekommst du ein festes Zentrum und Ziele am Königsflügel."
 my_ideas = ["Sg3 und Lg5 [%cal Gf1g3]", "Se5 setzt sich fest [%cal Gf3e5]"]
 opponent_ideas = ["...Lxh2+ Opfer prüfen [%cal Rd6h2]", "...Se4 tauscht [%cal Rf6e4]"]
-continuation = "10...Re8 11.Ng3: Weiß hat klares Spiel."
+continuation = "10...Te8 11.Sg3: Weiß hat klares Spiel."
 
 [[variations]]
 id = "sc6-lg4-sbd2"

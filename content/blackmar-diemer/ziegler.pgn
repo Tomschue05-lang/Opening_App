@@ -13,11 +13,9 @@
 5... c6 { Schwarz verhindert, dass du d5 spielst, und schützt b7. }
 6. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf einen Bauern.] }
 6... Bg4 { Schwarz fesselt den Springer. Vorsicht für Schwarz: Se5 greift Lg4 und f7 zugleich an. Droht: Lxf3. [%cal Rg4f3] }
-7. Be3 { Deckt d4 und entwickelt. [%hint Entwickle den Läufer aktiv.] }
-7... e6 { Schwarz schützt f7 und behält den Mehrbauern. }
-8. O-O { König in Sicherheit und Turm auf die f-Linie. [%cal Gf1f7] [%hint Bring den König in Sicherheit.] }
-8... Nbd7 { Schwarz kontrolliert e5. }
-9. h3 { Fragt den Läufer. [%cal Gh3g4] [%hint Vertreib den Läufer mit dem Bauern.] }
-9... Bxf3 { Schwarz tauscht den Läufer, bevor er eingesperrt wird. Droht: Lxd1. [%cal Rf3d1] }
-10. Qxf3 { Die Dame schaut auf f7. [%cal Gf3f7] [%hint Hol die Figur zurück.] }
+7. Bxf7+ { Der Lg4 ist ungedeckt. Du lockst den König in ein Springerschach. [%cal Gc4f7] [%hint Der Lg4 hängt, wenn dein Springer Schach gibt.] }
+7... Kxf7 { Der König muss nehmen, sonst fehlt ein Bauer. }
+8. Ne5+ { Schach! Der Springer gabelt König und Läufer. Droht: Sxg4. [%cal Ge5f7,Ge5g4] [%hint Gib Schach und greife den Läufer an.] }
+8... Kg8 { Der König weicht aus. }
+9. Nxg4 { Du hast die Figur zurück, und der schwarze König hat die Rochade verloren. [%cal Ge5g4] [%hint Hole den Läufer.] }
 *

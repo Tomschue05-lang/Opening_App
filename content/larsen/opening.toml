@@ -29,22 +29,22 @@ group = "e5"
 title = "Hauptlinie 3...d5 4.Lb5"
 intro = "Mit Lb5 und f4 setzt du Schwarz im Zentrum unter Druck."
 [variations.summary]
-why = "Lb2 und f4 greifen e5 an, während Schwarz mit der Dame Zeit verliert."
-my_ideas = ["Lb2 drückt auf e5 und g7 [%cal Gb2g7]", "f4 greift e5 an [%cal Gf4e5]"]
-opponent_ideas = ["...Dh4+ kostet Schwarz Tempo [%cal Re7h4]"]
-continuation = "8...bxc6: Weiß ist solide entwickelt."
+why = "Lb5, Lb2 und f4 greifen e5 dreifach an, ...Sf6 übersieht die Gabel."
+my_ideas = ["Lxc6+ und 0-0 [%cal Gb5c6,Ge1g1]", "Df3 schützt den König [%cal Gd1f3]"]
+opponent_ideas = ["...0-0 und ...f6 [%cal Re8g8]", "...Lh3 stört deine Rochade [%cal Rc8h3]"]
+continuation = "9...0-0 10.Lxc6 bxc6 11.0-0: Du hast eine Figur mehr. Richtig war 7...f6."
 
 [[variations]]
 id = "nf6"
 file = "nf6.pgn"
 group = "e5"
 title = "3...Sf6 4.Lb5 Ld6"
-intro = "Ruhige Entwicklung mit Lb5, Sf3 und Tausch auf c6."
+intro = "Ruhige Entwicklung mit Lb5, Sf3 und d3, bevor du auf c6 tauschst."
 [variations.summary]
-why = "Nach Lxc6 und Sc3 stehst du solide und hast die lange Diagonale."
-my_ideas = ["Lb2 zielt auf e5 [%cal Gb2e5]", "Sc3 entwickelt [%cal Gc3d5]"]
-opponent_ideas = ["...Lg4 fesselt den Springer [%cal Rc8g4]"]
-continuation = "8.0-0: ruhiges, ausgeglichenes Spiel."
+why = "d3 stoppt ...e4, der Lb2 behält e5 im Visier."
+my_ideas = ["Lxc6 und Sbd2 gegen e5 [%cal Gb5c6,Gb1d2]", "e4 hält die Mitte [%cal Ge3e4]"]
+opponent_ideas = ["...a6 fragt den Läufer [%cal Ra7a6]", "...e4 jagt den Sf3 [%cal Re5e4]"]
+continuation = "7...a6 8.Lxc6 dxc6 9.Sbd2: ruhiges, ausgeglichenes Spiel."
 
 [[variations]]
 id = "d6"
@@ -53,10 +53,10 @@ group = "e5"
 title = "2...d6 3.e3 Sf6 4.Lb5+"
 intro = "Gegen ...d6 gewinnst du mit Lb5+ ein Tempo."
 [variations.summary]
-why = "Nach Lb5+ und Ld3 entwickelst du dich natürlich."
-my_ideas = ["Lb2 gegen e5 [%cal Gb2e5]", "c4 nimmt Raum [%cal Gc4d5]"]
-opponent_ideas = ["...Se4 greift an [%cal Rf6e4]"]
-continuation = "8.c4: Weiß hat leicht mehr Raum."
+why = "Der Ld3 blockiert den d-Bauern: Darum c4 und Se2 statt Sf3."
+my_ideas = ["Sbc3 greift d5 an [%cal Gb1c3]", "Lc2 und d4 oder d3 [%cal Gd3c2]"]
+opponent_ideas = ["...e4 jagt den Ld3 [%cal Re5e4]", "...Ld6 und ...0-0 [%cal Rf8d6]"]
+continuation = "8...Ld6 9.Sbc3 0-0 10.Lc2: Schwarz hat die Mitte, du greifst sie an."
 
 [[variations]]
 id = "d5e6"
@@ -65,10 +65,10 @@ group = "d5"
 title = "1...d5 2.Lb2 Sf6 3.e3 e6"
 intro = "Gegen 1...d5 baust du ein flexibles Zentrum mit e3, Sf3 und c4."
 [variations.summary]
-why = "Mit c4 kämpfst du um d5, der Lb2 deckt die Diagonale."
-my_ideas = ["c4 greift d5 an [%cal Gc4d5]", "Lb2 auf der langen Diagonale [%cal Gb2g7]"]
-opponent_ideas = ["...Sc6 entwickelt [%cal Rc6d4]"]
-continuation = "8.Sc3: Weiß hat flexibles Spiel."
+why = "Mit c4 und d4 löst du die Mitte auf, der Lb2 bleibt aktiv."
+my_ideas = ["Sxc6 schwächt die Bauern [%cal Gd4c6]", "Sd2 und Tc1 [%cal Gb1d2,Ga1c1]"]
+opponent_ideas = ["...Sxd4 tauscht [%cal Rc6d4]", "...e5 jagt den Sd4 [%cal Re6e5]"]
+continuation = "9...Sxd4 10.Lxd4 b6 11.Sc3: ausgeglichen, einfaches Spiel."
 
 [[variations]]
 id = "d5c5"
@@ -134,13 +134,13 @@ continuation = "8.Sc3: Weiß hat ein flexibles Zentrum."
 id = "g6"
 file = "g6.pgn"
 group = "andere"
-title = "1...g6 2.Lb2 Lg7 3.e3 d6"
-intro = "Gegen die Moderne Verteidigung spielst du e3, Sf3 und c4."
+title = "Falle: 1...g6 2.Lb2 Lg7??"
+intro = "Schwarz fianchettiert automatisch und verliert Läufer und Turm."
 [variations.summary]
-why = "Der Lb2 trifft auf den Lg7: Ein Tausch auf der Diagonale ist möglich."
-my_ideas = ["Lb2 gegen Lg7 [%cal Gb2g7]", "c4 nimmt Raum [%cal Gc4d5]"]
-opponent_ideas = ["...e5 öffnet das Zentrum [%cal Re5d4]"]
-continuation = "8.Sc3: Weiß hat leicht mehr Raum."
+why = "Der Lb2 schlägt zuerst. Schwarz muss erst 2...Sf6 spielen."
+my_ideas = ["e3, Sf3 und 0-0: einfach entwickeln [%cal Ge2e3,Gg1f3]", "Figuren tauschen, du hast viel mehr"]
+opponent_ideas = ["...exf6 öffnet dem König Luft [%cal Re7f6]"]
+continuation = "5...exf6 6.e3: Du gewinnst mit einfacher Entwicklung."
 
 [[variations]]
 id = "sc6-lg4-lxf3"

@@ -92,14 +92,14 @@ continuation = "9.a3 La5 10.b4 dxc3 11.bxa5 Dxa5: Du stehst klar besser."
 id = "sf6-b3-lb4"
 file = "sf6-b3-lb4.pgn"
 group = "sf6-db6"
-title = "4.b3 cxd4 5.exd4 und 10...Lb4+"
-intro = "Weiß deckt b2 mit b3. Du nimmst auf d4 und stößt ...e5 vor."
-quiz = "Welche Figur kann die weiße Dame angreifen? [%cal Gc8g4]"
+title = "4.b3 cxd4 5.exd4 und ...d5"
+intro = "Weiß deckt b2 mit b3. Du nimmst auf d4 und spielst gegen den Bauern d4."
+quiz = "Welche deiner Figuren soll sich gegen den Lf4 stellen? [%cal Gf8d6]"
 [variations.summary]
-why = "Du bekommst offene Linien, aktive Figuren und ein Schach auf b4."
-my_ideas = ["Rochiere und bring den Turm nach e8 [%cal Ge8g8]", "...Lg4 greift die weiße Dame an [%cal Gc8g4]", "...Se4 stellt den Springer in die Mitte [%cal Gf6e4]"]
-opponent_ideas = ["c3 vertreibt deinen Lb4 [%cal Rc2c3]", "Lxf7+ zielt auf deinen König [%cal Rc4f7]"]
-continuation = "11.c3 0-0 12.0-0 Te8: Weiß hat den Bauern mehr, du hast Spiel."
+why = "Der Sf3 ist gefesselt und d4 braucht ständig Schutz."
+my_ideas = ["...Ld6 tauscht den Lf4 [%cal Gf8d6]", "...Tc8 drückt auf c3 [%cal Ga8c8]"]
+opponent_ideas = ["h3 fragt den Läufer [%cal Rh2h3]", "c4 greift d5 an [%cal Rc3c4]"]
+continuation = "10.0-0 Ld6 11.Lxd6 Dc7: ausgeglichen, du spielst gegen d4."
 
 [[variations]]
 id = "sf6-jobava-a6"

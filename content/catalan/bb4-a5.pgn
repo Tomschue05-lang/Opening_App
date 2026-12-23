@@ -13,11 +13,10 @@
 5... d5 { Schwarz besetzt die Mitte und stellt sich deinem Lg2 entgegen. }
 6. Qc2 { Die Dame deckt c4, lässt aber d4 ohne Schutz. [%cal Gc2c4] [%hint Die Dame greift einen Bauern an.] }
 6... Nc6 { Schwarz greift d4 an, das nur schwach gedeckt ist. Droht: Sxd4. [%cal Rc6d4] }
-7. a3 { Du fragst den Läufer. Droht: axb4. [%cal Ga3b4] [%hint Vertreib den Läufer mit dem Bauern.] }
-7... Bxd2+ { Schwarz tauscht und hätte sogar d4 nehmen können. }
-8. Nxd2 { Du nimmst mit dem Springer zurück und deckst c4. [%cal Gd2c4] [%hint Schlag zurück.] }
-8... O-O { Schwarz rochiert und lässt dir Zeit, d4 zu decken. }
-9. Ngf3 { Du deckst d4 und bist zur Rochade bereit. [%cal Gf3d4] [%hint Der Königsspringer kommt ins Spiel.] }
-9... Qe7 { Schwarz bereitet e5 vor, um sich zu befreien. }
-10. O-O { Dein König ist sicher. Der nächste Hebel ist e4. [%cal Ge2e4] [%hint Bring den König in Sicherheit.] }
+7. Nf3 { Du entwickelst und deckst d4. [%cal Gf3d4] [%hint Decke den Bauern d4.] }
+( 7. a3 { Fragt den Läufer, lässt aber d4 hängen. [%cal Rc6d4] } )
+7... dxc4 { Schwarz nimmt den Bauern. Droht: Sxd4. }
+8. Qxc4 { Du holst den Bauern zurück. [%cal Gc2c4] [%hint Hole den Bauern zurück.] }
+8... Qd5 { Schwarz bietet den Damentausch an. Droht: Dxc4. }
+9. Qd3 { Du weichst aus und willst mit e4 die Dame jagen. [%cal Ge2e4,Gd3e4] [%hint Behalte die Dame und bereite e4 vor.] }
 *

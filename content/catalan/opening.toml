@@ -28,19 +28,19 @@ intro = "Schwarz nimmt c4 und baut mit ...a6, ...Sc6 und ...Tb8 den Damenflügel
 why = "Den Bauern zurückgewinnen, während der Lg2 die lange Diagonale beherrscht."
 my_ideas = ["De2 greift c4 an [%cal Ge2c4]", "Lg2 drückt auf b7 [%cal Gg2b7]"]
 opponent_ideas = ["...b4 vertreibt den Sc3 [%cal Rb5b4]"]
-continuation = "9...Bb7 10.Ne5: Weiß holt c4 zurück."
+continuation = "9...Lb7 10.Se5: Weiß holt c4 zurück."
 
 [[variations]]
 id = "open-bb4"
 file = "open-bb4.pgn"
 group = "open"
 title = "Open Catalan: 5...Lb4+"
-intro = "Mit Schach und ...a5 hält Schwarz den Mehrbauern auf c4."
+intro = "Schwarz tauscht auf d2 die Läufer. Du holst c4 mit dem Springer zurück."
 [variations.summary]
-why = "Dame und Springer holen c4 zurück, danach bleibt der Lg2."
-my_ideas = ["Dc4 zentralisiert die Dame [%cal Gc2c4]", "Lg2 hält die Diagonale offen [%cal Gg2b7]"]
-opponent_ideas = ["...Dxb2 droht [%cal Rb6b2]"]
-continuation = "11...Qxb6 12.O-O: Weiß hat die Initiative."
+why = "Sxc4 holt den Bauern zurück, danach drückst du mit dem Lg2."
+my_ideas = ["Sce5 setzt sich fest [%cal Gc4e5]", "Tfd1 und e4 [%cal Gf1d1,Ge2e4]"]
+opponent_ideas = ["...b6 und ...La6 [%cal Rb7b6,Rc8a6]", "...c5 befreit Schwarz [%cal Rc6c5]"]
+continuation = "10...h6 11.Tfd1: Du hast mehr Raum und den besseren Läufer."
 
 [[variations]]
 id = "open-c5"
@@ -52,7 +52,7 @@ intro = "Schwarz kontert sofort im Zentrum, Weiß drückt auf der Diagonale."
 why = "Dame nach a4 und c4 gewinnt den Bauern mit Tempo zurück."
 my_ideas = ["Dd4 greift den Lc5 an [%cal Gd4c5]", "Lg2 drückt auf b7 [%cal Gg2b7]"]
 opponent_ideas = ["...Lc5 jagt die Dame [%cal Rc5d4]"]
-continuation = "11...Bc5 12.Qd1: ausgeglichen."
+continuation = "11...Lc5 12.Dd1: ausgeglichen."
 
 [[variations]]
 id = "open-qa4"
@@ -62,9 +62,9 @@ title = "Open Catalan: 5.Da4+"
 intro = "Die Dame nimmt c4 mit Schach zurück, bevor Schwarz sich festsetzt."
 [variations.summary]
 why = "Dxc4 gewinnt den Bauern sofort, danach entwickelt Weiß in Ruhe."
-my_ideas = ["Sxb5 greift den b5-Bauern an [%cal Gc3b5]", "Lg2 drückt auf b7 [%cal Gg2b7]"]
-opponent_ideas = ["...Lb7 gegen den Lg2 [%cal Rb7g2]"]
-continuation = "11...Bxc5 12.Rd1: Weiß hat leicht mehr Raum."
+my_ideas = ["Lg2 beherrscht die lange Diagonale [%cal Gg2a8]", "a4 greift b5 an [%cal Ga2a4]"]
+opponent_ideas = ["...Lb7 fordert den Lg2 heraus [%cal Rc8b7]", "...cxd4 öffnet die c-Linie [%cal Rc5d4]"]
+continuation = "11...Lb7 12.Lxb7 Txb7 13.a4: Du stehst klar aktiver."
 
 [[variations]]
 id = "closed-dxc4"
@@ -76,7 +76,7 @@ intro = "Schwarz gibt das Zentrum auf und spielt ...a6, ...Ld7, ...Lc6."
 why = "Dxc4 zurück, dann Druck mit Lg5 und Sc3."
 my_ideas = ["Lxf6 zerstört den Sf6 [%cal Gg5f6]", "Se4 zentralisiert den Springer [%cal Gc3e4]"]
 opponent_ideas = ["...Lxg2 [%cal Rf3g2]"]
-continuation = "12...Bxf3 13.Bxf3: Weiß hat das Läuferpaar."
+continuation = "12...Lxf3 13.Lxf3: Weiß hat das Läuferpaar."
 
 [[variations]]
 id = "closed-nbd7"
@@ -88,7 +88,7 @@ intro = "Schwarz baut mit ...c6 und ...b6 ein solides Zentrum auf."
 why = "Dc2 und Sbd2 bereiten e4 für ein starkes Zentrum vor."
 my_ideas = ["e5 nimmt Raum [%cal Ge4e5]", "Td1 stützt d4 [%cal Gd1d4]"]
 opponent_ideas = ["...c5 greift das Zentrum an [%cal Rc6c5]"]
-continuation = "10...Rc8 11.e5: Weiß hat Raumvorteil."
+continuation = "10...Tc8 11.e5: Weiß hat Raumvorteil."
 
 [[variations]]
 id = "closed-b6"
@@ -100,7 +100,7 @@ intro = "Schwarz tauscht auf d5 und spielt ...Lb7 gegen den Lg2."
 why = "Nach cxd5 hat Weiß Druck auf der c-Linie, Schwarz einen isolierten Bauern-Hebel."
 my_ideas = ["Lf4 zielt auf c7 [%cal Gf4c7]", "Dc2 zielt auf c5 [%cal Gc2c5]"]
 opponent_ideas = ["...cxd4 öffnet die c-Linie [%cal Rc5d4]"]
-continuation = "11...Rc8 12.dxc5: Weiß hat kleinen Vorteil."
+continuation = "11...Tc8 12.dxc5: Weiß hat kleinen Vorteil."
 
 [[variations]]
 id = "bb4-be7"
@@ -112,7 +112,7 @@ intro = "Schwarz bietet den Tausch an und zieht zurück nach e7."
 why = "Ld2 verhindert das Tauschspiel auf Weiß' Kosten."
 my_ideas = ["Sb5 zielt auf c7 [%cal Gc3b5]", "e4 öffnet das Zentrum [%cal Ge2e4]"]
 opponent_ideas = ["...Lb7 gegen den Lg2 [%cal Rb7g2]"]
-continuation = "10...Bb7 11.e4: Weiß hat mehr Raum."
+continuation = "10...Lb7 11.e4: Weiß hat mehr Raum."
 
 [[variations]]
 id = "bb4-a5"
@@ -121,10 +121,10 @@ group = "bb4"
 title = "Schach 3...Lb4+ 4.Ld2 a5"
 intro = "Schwarz verhindert Lxb4 durch ...a5 und tauscht auf d2."
 [variations.summary]
-why = "Das Läuferpaar bleibt dir, die Diagonale auf b7 bleibt offen."
-my_ideas = ["e4 nimmt das Zentrum [%cal Ge2e4]", "Lg2 drückt auf d5 [%cal Gg2d5]"]
-opponent_ideas = ["...e5 versucht das Zentrum [%cal Re6e5]"]
-continuation = "10...Qe7: Weiß hat mehr Raum."
+why = "Mit Sf3 hältst du d4, danach vertreibt e4 die schwarze Dame."
+my_ideas = ["e4 jagt die Dame [%cal Ge2e4]", "0-0 und Sc3 [%cal Ge1g1,Gb1c3]"]
+opponent_ideas = ["...Df5 bietet Tausch an [%cal Rd5f5]", "...e5 sprengt die Mitte [%cal Re6e5]"]
+continuation = "9...Df5 10.Dxf5 exf5 11.0-0: Du stehst etwas besser."
 
 [[variations]]
 id = "bb4-bxd2"
@@ -136,5 +136,5 @@ intro = "Schwarz tauscht früh und hofft auf ein ruhiges Spiel."
 why = "Dxd2 hält die Struktur zusammen, dein Läufer bleibt stark."
 my_ideas = ["Lg2 beherrscht die Diagonale [%cal Gg2b7]", "e4 bereitet das Zentrum vor [%cal Ge2e4]"]
 opponent_ideas = ["...c5 greift d4 an [%cal Rc6c5]"]
-continuation = "10...Bb7 11.Rad1: Weiß hat leichten Vorteil."
+continuation = "10...Lb7 11.Tad1: Weiß hat leichten Vorteil."
 

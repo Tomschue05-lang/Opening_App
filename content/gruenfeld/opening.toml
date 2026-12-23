@@ -42,10 +42,10 @@ group = "ab"
 title = "7.Sf3 c5 8.Le3 Da5"
 intro = "Weiß baut mit Le3 und Dd2 auf, du fesselst den Sf3."
 [variations.summary]
-why = "Druck auf d4 und c3 zwingt Weiß, Material oder Zentrum zu geben."
-my_ideas = ["...Sxd4 gewinnt den Zentrumsbauern [%cal Gc6d4]", "...Dxc3 [%cal Ga5c3]"]
-opponent_ideas = ["Txe7 bedroht dich [%cal Rb7e7]"]
-continuation = "13.Lb5 Dxc3: Du hast einen Bauern mehr."
+why = "Druck auf d4 und die kaputten weißen Bauern entschädigen dich für b7."
+my_ideas = ["...cxd4 öffnet die c-Linie [%cal Gc5d4]", "...0-0 und ...Tfd8 [%cal Ge8g8]"]
+opponent_ideas = ["Lc4 zielt auf f7 [%cal Rf1c4]", "d5 vertreibt den Sc6 [%cal Rd4d5]"]
+continuation = "13.Lc4 0-0 14.0-0 cxd4: Ein Bauer weniger, dafür viel Druck."
 
 [[variations]]
 id = "ex-bc4"
@@ -81,7 +81,7 @@ intro = "Weiß hat ein großes Zentrum, du kontrollierst es mit ...c5 und ...Sa6
 why = "...Sa6 lässt c5 frei und der Läufer kommt über f5 heraus."
 my_ideas = ["...Sb4 gegen d5 [%cal Ga6b4]", "...Te8 gegen e2 [%cal Gf8e8]"]
 opponent_ideas = ["Te1 stützt das Zentrum [%cal Rf1e1]"]
-continuation = "12.Dc2 Sb4 13.Db3: ausgeglichen."
+continuation = "12.Le3 Db6 13.Tad1: ausgeglichen."
 
 [[variations]]
 id = "ru-bg4"

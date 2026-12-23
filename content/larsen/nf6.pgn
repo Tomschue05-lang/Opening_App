@@ -1,4 +1,18 @@
 [Event "Nimzo-Larsen: 3...Sf6 4.Lb5"]
 [Result "*"]
 
-1. b3 { Der Läufer will auf die lange Diagonale. [%cal Gc1b2] [%hint Öffne die lange Diagonale für den Läufer.] } 1... e5 { Schwarz besetzt das Zentrum. } 2. Bb2 { Der Läufer zielt auf g7 und e5. [%cal Gb2g7] [%hint Bring den Läufer auf die lange Diagonale.] } 2... Nc6 { Schwarz stellt ...e5 gegen den Lb2. } 3. e3 { Öffnet den Läufer f1 und stützt d4. [%cal Gf1b5] [%hint Öffne den Läufer f1 und stütze d4.] } 3... Nf6 { Schwarz entwickelt. } 4. Bb5 { Fesselt den Springer c6 gegen e5. [%cal Gb5c6] [%hint Fessle den Springer, der e5 deckt.] } 4... Bd6 { Weiß fesselt, Schwarz stützt. } 5. Nf3 { Entwickelt und deckt d4 und e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer, er deckt d4 und e5.] } 5... Qe7 { Die Dame deckt e7. } 6. Bxc6 { Tauscht den Läufer gegen den Springer. [%cal Gb5c6] [%hint Tausche den Läufer gegen den Springer.] } 6... dxc6 { Schwarz bekommt Doppelbauern und das Läuferpaar. Droht: e4. } 7. Nc3 { Entwickelt den Springer. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] } 7... O-O { Weiß entwickelt. Droht: e4. } 8. O-O { Der König kommt in Sicherheit. [%cal Gg1f1] [%hint Bring den König in Sicherheit.] } *
+1. b3 { Der Läufer will auf die lange Diagonale. [%cal Gc1b2] [%hint Öffne die lange Diagonale für den Läufer.] }
+1... e5 { Schwarz besetzt das Zentrum. }
+2. Bb2 { Der Läufer zielt auf g7 und e5. [%cal Gb2g7] [%hint Bring den Läufer auf die lange Diagonale.] }
+2... Nc6 { Schwarz stellt ...e5 gegen den Lb2. }
+3. e3 { Öffnet den Läufer f1 und stützt d4. [%cal Gf1b5] [%hint Öffne den Läufer f1 und stütze d4.] }
+3... Nf6 { Schwarz entwickelt. }
+4. Bb5 { Fesselt den Springer c6 gegen e5. [%cal Gb5c6] [%hint Fessle den Springer, der e5 deckt.] }
+4... Bd6 { Weiß fesselt, Schwarz stützt. }
+5. Nf3 { Entwickelt und deckt d4 und e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer, er deckt d4 und e5.] }
+5... Qe7 { Die Dame deckt e7. }
+6. d3 { Du nimmst ...e4 die Kraft und machst Sbd2 möglich. [%cal Gd3e4] [%hint Verhindere den Vorstoß ...e4.] }
+( 6. Bxc6 { Zu früh: Nach ...dxc6 droht ...e4 mit Angriff. [%cal Re5e4] } )
+6... O-O { Schwarz ist sicher. }
+7. O-O { Dein König ist sicher. Jetzt kommen Sbd2 und e4. [%cal Gb1d2,Ge3e4] [%hint Rochiere.] }
+*

@@ -47,9 +47,9 @@ title = "3...Da5 5...Lg4"
 intro = "Du fesselst den Sf3 und tauschst ihn gegen deinen Läufer ab."
 [variations.summary]
 why = "Nach ...Lxf3 hat Weiß das Läuferpaar, du eine feste Struktur."
-my_ideas = ["...Da5 drückt auf c3 [%cal Ga5c3]", "...c5 als Hebel [%cal Gc6c5]", "...Se4 als Vorposten [%cal Gf6e4]"]
-opponent_ideas = ["Ld3 zielt auf h7 [%cal Rd3h7]"]
-continuation = "11...0-0: ausgeglichen, Weiß hat das Läuferpaar."
+my_ideas = ["...Dxd4 oder ...Sxe4 [%cal Gb6d4,Gf6e4]", "...c5 greift d4 an [%cal Gc6c5]"]
+opponent_ideas = ["c3 stützt d4 [%cal Rc2c3]", "g4-g5 jagt den Sf6 [%cal Rg2g4]"]
+continuation = "13.c3 Sxe4 14.Lxe4 Sf6: Weiß steht mit dem Läuferpaar etwas besser."
 
 [[variations]]
 id = "dd6-g3"
@@ -130,10 +130,10 @@ group = "sf6"
 title = "3.Lb5+ Ld7"
 intro = "Auf das Läuferschach blockst du mit dem Läufer und tauschst die Damen."
 [variations.summary]
-why = "Nach Damentausch ist die Stellung ruhig und ausgeglichen."
-my_ideas = ["...Sd4 [%cal Gc6d4]", "...Td8 auf die offene Linie [%cal Ga8d8]", "...Lb4+ [%cal Ge7b4]"]
-opponent_ideas = ["Sbc3 entwickelt sich [%cal Rb1c3]"]
-continuation = "10...0-0: ausgeglichenes Endspiel."
+why = "d3 ist dein Ziel: Weiß kann es nach c4 nicht mehr mit Bauern decken."
+my_ideas = ["...Lc5 greift f2 an [%cal Gf8c5]", "...The8 besetzt die e-Linie [%cal Gh8e8]"]
+opponent_ideas = ["Tb1 oder Td1 befragt den Sd3 [%cal Rf1d1]"]
+continuation = "12.Tb1 Lc5 13.Lb2 The8: Du stehst aktiver und besser."
 
 [[variations]]
 id = "e5"
@@ -143,9 +143,9 @@ title = "2.e5 Lf5"
 intro = "Gegen den Vorstoß holst du den Läufer vor ...e6 heraus."
 [variations.summary]
 why = "Der Läufer steht außerhalb der Bauernkette, Weiß hat nur Raum."
-my_ideas = ["...Sg6 greift e5 an [%cal Ge7g6]", "...Sxe5 gewinnt den Bauern [%cal Gc6e5]", "...Dd7 [%cal Gd8d7]"]
-opponent_ideas = ["d4 festigt e5 [%cal Rd3d4]"]
-continuation = "6...h6: ausgeglichen, Weiß hat mehr Raum."
+my_ideas = ["...fxe5 öffnet das Spiel [%cal Gf6e5]", "...0-0-0 und Angriff mit ...g5 [%cal Ge8c8,Gg7g5]"]
+opponent_ideas = ["Lf4 stützt e5 [%cal Rc1f4]", "exf6 löst die Spannung [%cal Re5f6]"]
+continuation = "8.exf6 gxf6 9.Sh4 Le4: Du stehst gut, die g-Linie öffnet sich."
 
 [[variations]]
 id = "sc3"

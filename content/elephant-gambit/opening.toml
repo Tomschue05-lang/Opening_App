@@ -30,9 +30,9 @@ title = "3.exd5 e4 4.De2: Fesselung auf e4"
 intro = "Weiß setzt mit De2 auf die Fesselung, du holst den Bauern zurück."
 [variations.summary]
 why = "Du gewinnst d5 zurück und entwickelst dich mit Tempo auf die Dame."
-my_ideas = ["Dg6 und Sg4 zielen auf e4 und f2 [%cal Gg6e4,Gg4f2]", "Lange Rochade, Turm auf die d-Linie [%cal Gd8d4]"]
+my_ideas = ["...a4 jagt die Dame [%cal Ga5a4]", "...0-0-0 mit Druck auf der d-Linie [%cal Ge8c8]", "Dg6 und Sg4 zielen auf e4 und f2 [%cal Gg6e4,Gg4f2]"]
 opponent_ideas = ["Lc4 zielt auf f7 [%cal Rc4f7]"]
-continuation = "12.Lb5 a6 13.Lxc6 Lxc6: Weiß steht leicht besser."
+continuation = "13.a3 Ld6 14.h3 a4: Du hast Spiel für den Bauern, Weiß steht etwas besser."
 
 [[variations]]
 id = "qe2-tausch"
@@ -56,7 +56,7 @@ intro = "Weiß stellt den Springer auf e5, du holst den Bauern und schlägst en 
 why = "Du gleichst das Material aus und hast schnelle Entwicklung."
 my_ideas = ["Lg4-Idee und Te8 [%cal Gc8g4]", "Sd5 greift c3 an [%cal Gf6d5]"]
 opponent_ideas = ["Lf3 drückt auf b7 [%cal Rf3b7]"]
-continuation = "12.Lf3 Sc6 13.Sxc6: ausgeglichen."
+continuation = "11.Se4 Sxe4 12.Lxe4: ausgeglichen."
 
 [[variations]]
 id = "ne5-falle"
@@ -92,7 +92,7 @@ intro = "Weiß macht Schach auf b5, du öffnest die Linien und opferst einen Bau
 why = "Du bekommst Figurenspiel und Druck auf b2, e5 und f4 für einen Bauern."
 my_ideas = ["Dxb2-Idee: Df6 zielt auf b2 [%cal Gf6b2]", "Tab8 auf die b-Linie [%cal Gf8b8]"]
 opponent_ideas = ["Sxc6 und Dd2 [%cal Re5c6]"]
-continuation = "13.Sxc6 Dxc6: Du hast Gegenspiel für den Bauern."
+continuation = "13.Sxc6 La3 14.0-0: Du hast Gegenspiel für den Bauern."
 
 [[variations]]
 id = "nxe5-dxe4"
@@ -104,7 +104,7 @@ intro = "Du holst den Bauern e4, Weiß greift ihn mit Sc3 an."
 why = "Du hast Material zurück und entwickelst dich mit Tempo."
 my_ideas = ["Lg7 fianchettiert [%cal Gf8g7]", "Sd5 und Dxe4 [%cal Gf6d5]"]
 opponent_ideas = ["Sb5 greift c7 an [%cal Rc3b5]"]
-continuation = "12.Sb5 Sd5: ausgeglichen."
+continuation = "11.Da4 Db4 12.Dxb4: ausgeglichen."
 
 [[variations]]
 id = "wasp"

@@ -85,12 +85,12 @@ id = "sym-g3"
 file = "sym-g3.pgn"
 group = "c5"
 title = "Symmetrisch: Sc3, g3, Lg2"
-intro = "Schwarz kopiert dich; du fianchettierst und baust mit Tb1 und b4 auf."
+intro = "Schwarz kopiert dich und stoppt b4 mit ...a5. Du tauschst den starken Lg7."
 [variations.summary]
-why = "Der Plan ist der b-Bauer: b4 öffnet Linien am Damenflügel."
-my_ideas = ["b5 gewinnt Raum [%cal Gb4b5]", "Lb2 auf der Diagonale [%cal Gc1b2]", "Sd5 als Vorposten [%cal Gc3d5]"]
-opponent_ideas = ["...d5 bricht durch [%cal Rd6d5]", "...Se5 greift c4 an [%cal Rc6e5]"]
-continuation = "11...Sxb4 12.Lb2: Gleichgewicht, Weiß hat Spiel."
+why = "Ohne den Lg7 ist der schwarze König schwächer, und b4 wird wieder möglich."
+my_ideas = ["Lh6 tauscht den Lg7 [%cal Gd2h6]", "Sb5 greift d6 an [%cal Gc3b5]"]
+opponent_ideas = ["...d5 bricht durch [%cal Rd6d5]", "...axb4 öffnet die a-Linie [%cal Ra5b4]"]
+continuation = "11...d5 12.Lh6: ausgeglichen, du tauschst den besten schwarzen Läufer."
 
 [[variations]]
 id = "hedgehog"
@@ -102,7 +102,7 @@ intro = "Schwarz baut den Igel; du erzwingst d4 und nimmst Raum."
 why = "Gegen den Igel erzwingst du früh d4 und nimmst Raum."
 my_ideas = ["Dd4 zentralisiert [%cal Gd4g7]", "Lb2 auf der Diagonale [%cal Gb2g7]", "Td1 und Sd2 [%cal Ga1d1]"]
 opponent_ideas = ["...d5 befreit [%cal Rd6d5]", "...Se4 tauscht [%cal Rf6e4]"]
-continuation = "13.Tfd1 Sbd7: Weiß hat mehr Raum, Schwarz ist solide."
+continuation = "12.La3 Sc5 13.b4: Weiß hat mehr Raum, Schwarz ist solide."
 
 [[variations]]
 id = "sc7"
@@ -114,7 +114,7 @@ intro = "Schwarz öffnet mit ...d5; du tauschst und jagst den Springer nach c7."
 why = "Du kontrollierst d5 und nutzt die Schwäche auf d4."
 my_ideas = ["Ld4-Feld besetzen [%cal Ge3d4]", "Sd5 als Vorposten [%cal Gc3d5]", "Dd2 und Tfd1 [%cal Gd1d2]"]
 opponent_ideas = ["...f5 öffnet [%cal Rf7f5]", "...Lg4 fesselt [%cal Rc8g4]"]
-continuation = "9...O-O 10.Dd2: Weiß hat etwas mehr Raum."
+continuation = "9...0-0 10.Dd2: Weiß hat etwas mehr Raum."
 
 [[variations]]
 id = "kid-setup"

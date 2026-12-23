@@ -13,8 +13,10 @@
 5... e6 { Schwarz schließt die Diagonale nach f7. }
 6. f5 { Das typische Bauernopfer: Du reißt die Linien vor dem König auf. [%cal Gf5e6] [%hint Stoß am Königsflügel vor.] }
 6... Nge7 { Schwarz lehnt ab und deckt f5 noch einmal. Droht: d5 gegen deinen Läufer. [%cal Rd7d5] }
-7. d3 { Du festigst e4 und öffnest dem Lc1 den Weg nach g5. [%cal Gc1g5] [%hint Stütze e4 mit einem Bauern.] }
-7... d6 { Schwarz deckt c5, d5 wäre stärker gewesen. }
-8. O-O { Dein König ist sicher, der Turm steht hinter f5. Droht: Sg5. [%cal Gf3g5] [%hint Bring den König in Sicherheit.] }
-8... O-O { Schwarz ist sicher. Jetzt kommen De1 und Dh4. [%cal Gd1e1] }
+7. fxe6 { Du öffnest die f-Linie für deinen Turm. [%cal Gf5e6,Gh1f1] [%hint Öffne die f-Linie, bevor Schwarz ...d5 spielt.] }
+( 7. O-O { Zu langsam: ...d5 jagt deinen Läufer mit Tempo. [%cal Rd7d5] } )
+7... fxe6 { Schwarz nimmt zurück und kontrolliert d5. }
+8. d3 { Du deckst Läufer und e4 und öffnest dem Lc1 den Weg. [%cal Gd3c4,Gd3e4] [%hint Stütze e4 und den Lc4.] }
+8... O-O { Schwarz bringt den König in Sicherheit. }
+9. O-O { Dein König ist sicher, der Turm steht auf der offenen f-Linie. [%cal Gf1f8] [%hint Bring den Turm auf die offene Linie.] }
 *

@@ -1,4 +1,24 @@
 [Event "Scotch Game: 4.c3 d5: Gambit ablehnen"]
 [Result "*"]
 
-1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. } 1... e5 { Du hältst das Zentrum und öffnest dem Königsläufer die Bahn. [%csl Yd4] [%hint Antworte mit dem eigenen Königsbauern.] } 2. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. } 2... Nc6 { Der Sf3 greift e5 an, dein Springer deckt. [%cal Gc6e5] [%hint Verteidige den Bauern und entwickle dich.] } 3. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. Droht: dxe5. } 3... exd4 { Du räumst das Zentrum ab und zwingst Weiß zum Zurückschlagen. [%hint Warte nicht: Tausche im Zentrum.] } 4. c3 { Weiß bietet einen Bauern für schnelle Entwicklung an. [%cal Rc3d4] } 4... d5 { Du nimmst den c3 nicht, sondern öffnest selbst. [%cal Gd5e4] [%hint Stoß in die Mitte, statt gierig zu sein.] } ( 4... dxc3 ) 5. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: dxc6. } 5... Qxd5 { Die Dame schlägt zurück und blickt auf f3 und a2. [%cal Gd5f3,Gd5a2] [%hint Hol den Bauern mit der stärksten Figur.] } 6. cxd4 { Weiß schlägt den Bauern auf d4 und tauscht ab. Droht: Sc3. } 6... Bg4 { Du fesselst den Sf3 an die Dame. [%cal Gg4f3] [%hint Nimm dem d4 seinen Verteidiger.] } ( 6... Nf6 ) 7. Be2 { Weiß entwickelt den Läufer nach e2. Droht: Sc3. } 7... O-O-O { Der Turm verstärkt hinter der Dame den Druck auf d4. [%cal Gd8d4] [%hint Bring König und Turm zugleich in Stellung.] } 8. Nc3 { Weiß entwickelt den Springer nach c3 und greift die Dame d5 an. Droht: Sxd5. } 8... Bb4 { Jetzt fesselst du auch den zweiten Springer. [%cal Gb4c3] [%hint Nagle den zweiten Verteidiger fest.] } *
+1. e4 { Weiß stellt einen Bauern ins Zentrum nach e4 und kontrolliert d5. }
+1... e5 { Du hältst das Zentrum und öffnest dem Königsläufer die Bahn. [%csl Yd4] [%hint Antworte mit dem eigenen Königsbauern.] }
+2. Nf3 { Weiß entwickelt den Springer nach f3 und greift den Bauern e5 an. Droht: Sxe5. }
+2... Nc6 { Der Sf3 greift e5 an, dein Springer deckt. [%cal Gc6e5] [%hint Verteidige den Bauern und entwickle dich.] }
+3. d4 { Weiß stellt einen Bauern ins Zentrum nach d4 und kontrolliert e5. Droht: dxe5. }
+3... exd4 { Du räumst das Zentrum ab und zwingst Weiß zum Zurückschlagen. [%hint Warte nicht: Tausche im Zentrum.] }
+4. c3 { Weiß bietet einen Bauern für schnelle Entwicklung an. [%cal Rc3d4] }
+4... d5 { Du nimmst den c3 nicht, sondern öffnest selbst. [%cal Gd5e4] [%hint Stoß in die Mitte, statt gierig zu sein.] }
+( 4... dxc3 )
+5. exd5 { Weiß schlägt den Bauern auf d5 und tauscht ab. Droht: dxc6. }
+5... Qxd5 { Die Dame schlägt zurück und blickt auf f3 und a2. [%cal Gd5f3,Gd5a2] [%hint Hol den Bauern mit der stärksten Figur.] }
+6. cxd4 { Weiß schlägt den Bauern auf d4 und tauscht ab. Droht: Sc3. }
+6... Bg4 { Du fesselst den Sf3 an die Dame. [%cal Gg4f3] [%hint Nimm dem d4 seinen Verteidiger.] }
+( 6... Nf6 )
+7. Be2 { Weiß entwickelt den Läufer nach e2. Droht: Sc3. }
+7... O-O-O { Der Turm verstärkt hinter der Dame den Druck auf d4. [%cal Gd8d4] [%hint Bring König und Turm zugleich in Stellung.] }
+8. Nc3 { Weiß entwickelt den Springer nach c3 und greift die Dame d5 an. Droht: Sxd5. }
+8... Qa5 { Die Dame weicht dem Springer aus und fesselt ihn halb. [%cal Ga5c3] [%hint Bring die Dame aus dem Angriff.] }
+9. Be3 { Weiß stützt d4. }
+9... Bc5 { Du greifst den gefesselten Bauern d4 weiter an. Droht: Lxd4. [%cal Gc5d4,Gd8d4] [%hint Greife d4 noch einmal an.] }
+*

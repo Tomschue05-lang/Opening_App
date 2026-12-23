@@ -1,4 +1,13 @@
 [Event "Nimzo-Larsen: Gegen Modern 1...g6"]
 [Result "*"]
 
-1. b3 { Der Läufer will auf die lange Diagonale. [%cal Gc1b2] [%hint Öffne die lange Diagonale für den Läufer.] } 1... g6 { Schwarz plant ...Lg7. } 2. Bb2 { Der Läufer zielt auf g7 und e5. [%cal Gb2g7] [%hint Bring den Läufer auf die lange Diagonale.] } 2... Bg7 { Beide Läufer stehen sich gegenüber. Droht: Lxb2. } 3. e3 { Öffnet den Läufer f1 und stützt d4. [%cal Gf1b5] [%hint Öffne den Läufer f1 und stütze d4.] } 3... d6 { Schwarz stützt e5. Droht: Lxb2. } 4. Nf3 { Entwickelt und deckt d4 und e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer, er deckt d4 und e5.] } 4... Nf6 { Schwarz entwickelt. } 5. Be2 { Entwickelt den Läufer kompakt. [%cal Ge2f3] [%hint Entwickle den Läufer kompakt.] } 5... O-O { Schwarz rochiert. } 6. O-O { Der König kommt in Sicherheit. [%cal Gg1f1] [%hint Bring den König in Sicherheit.] } 6... Nc6 { Schwarz entwickelt gegen e2-Aufbau. } 7. c4 { Greift im Zentrum an. [%cal Gc4d5] [%hint Greif das Zentrum von der Flanke an.] } 7... e5 { Schwarz besetzt das Zentrum. } 8. Nc3 { Entwickelt den Springer. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] } *
+1. b3 { Der Läufer will auf die lange Diagonale. [%cal Gc1b2] [%hint Öffne die lange Diagonale für den Läufer.] }
+1... g6 { Schwarz plant ...Lg7. }
+2. Bb2 { Der Läufer zielt auf g7 und e5. [%cal Gb2g7] [%hint Bring den Läufer auf die lange Diagonale.] }
+2... Bg7?? { Schwarz stellt den Läufer ungedeckt auf deine Diagonale. Droht: Lxb2. }
+3. Bxg7 { Du nimmst den Läufer, und der Turm h8 hängt gleich mit. [%cal Gb2g7,Gg7h8] [%hint Deine Diagonale ist offen: Was hängt?] }
+3... Nf6 { Schwarz sperrt den Läufer ein, rettet aber den Turm nicht. }
+4. Bxh8 { Du nimmst auch den Turm. [%cal Gg7h8] [%hint Nimm den Turm.] }
+4... Kf8 { Schwarz will den Läufer mit Kg8 fangen. }
+5. Bxf6 { Du tauschst den Läufer rechtzeitig und hast einen ganzen Turm und eine Figur mehr. [%cal Gh8f6] [%hint Rette den Läufer mit einem Tausch.] }
+*

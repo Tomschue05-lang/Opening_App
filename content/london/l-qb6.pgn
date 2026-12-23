@@ -1,4 +1,21 @@
 [Event "Gegen 1...d5: ...Sf6, ...c5, ...Db6"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum. [%hint Besetze das Zentrum mit dem Damenbauern.] } 1... d5 { Schwarz besetzt die Mitte. } 2. Bf4 { Läufer vor e3. [%cal Gc1f4] [%hint Entwickle den Läufer vor der Bauernkette.] } 2... Nf6 { Schwarz entwickelt. } 3. e3 { Weiß stützt d4. [%hint Öffne den Läufer f1 und stütze d4.] } 3... c5 { Schwarz greift früh mit ...c5 an. } 4. c3 { c3 deckt b2 und d4. [%cal Gc3d4] [%hint Stütze d4 mit einem Bauern.] } 4... Qb6 { Schwarz stellt die Dame gegen b2. Droht: Dxb2. } 5. Qb3 { Die Damen werden getauscht, b2 ist sicher. [%cal Gb3b6] [%hint Biete den Damentausch an.] } 5... c4 { Weiß bietet den Damentausch an, Schwarz schiebt. Droht: cxb3. } 6. Qxb6 { Weiß tauscht. Droht: Db5+. [%hint Tausche die Damen.] } 6... axb6 { Schwarz nimmt mit dem a-Bauern. } 7. Nd2 { Weiß entwickelt. [%hint Entwickle den Damenspringer, er bereitet e4 vor.] } 7... e6 { Schwarz stützt d5. } 8. Ngf3 { Weiß entwickelt. [%hint Entwickle den Königsspringer.] } 8... Bd6 { Schwarz bietet den Tausch an. Droht: Lxf4. } 9. Bg3 { Weiß weicht aus. Droht: Lxd6. [%hint Der Läufer weicht dem Tausch aus.] } *
+1. d4 { Weiß besetzt das Zentrum. [%hint Besetze das Zentrum mit dem Damenbauern.] }
+1... d5 { Schwarz besetzt die Mitte. }
+2. Bf4 { Läufer vor e3. [%cal Gc1f4] [%hint Entwickle den Läufer vor der Bauernkette.] }
+2... Nf6 { Schwarz entwickelt. }
+3. e3 { Weiß stützt d4. [%hint Öffne den Läufer f1 und stütze d4.] }
+3... c5 { Schwarz greift früh mit ...c5 an. }
+4. c3 { c3 deckt b2 und d4. [%cal Gc3d4] [%hint Stütze d4 mit einem Bauern.] }
+4... Qb6 { Schwarz stellt die Dame gegen b2. Droht: Dxb2. }
+5. Qb3 { Die Damen werden getauscht, b2 ist sicher. [%cal Gb3b6] [%hint Biete den Damentausch an.] }
+5... c4 { Weiß bietet den Damentausch an, Schwarz schiebt. Droht: cxb3. }
+6. Qxb6 { Weiß tauscht. Droht: Db5+. [%hint Tausche die Damen.] }
+6... axb6 { Schwarz nimmt mit dem a-Bauern. }
+7. Nd2 { Weiß entwickelt. [%hint Entwickle den Damenspringer, er bereitet e4 vor.] }
+7... e6 { Schwarz stützt d5. }
+8. Ngf3 { Weiß entwickelt. [%hint Entwickle den Königsspringer.] }
+8... b5 { Schwarz nimmt Raum und will ...b4. }
+9. a3 { Du bremst ...b4. [%cal Ga3b4] [%hint Verhindere den Vorstoß ...b4.] }
+*

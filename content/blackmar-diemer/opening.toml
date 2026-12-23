@@ -78,22 +78,22 @@ group = "fianchetto"
 title = "Gunderam-Verteidigung 5...Lf5"
 intro = "Se5 und g4 jagen den Läufer, h4-h5 gewinnt weiteren Raum."
 [variations.summary]
-why = "Schwarz zieht den Läufer früh heraus: g4 und h4-h5 gewinnen Tempi."
-my_ideas = ["g4 vertreibt den Läufer [%cal Gg4g5]", "Dd3 zielt auf h7 [%cal Gd3h7]", "Sg6 klemmt den Läufer ein [%cal Ge5g6]"]
-opponent_ideas = ["...Sc6 greift d4 an [%cal Rb8c6]", "...Sbd7 greift e5 an [%cal Rb8d7]"]
-continuation = "10.Ld3 Lxd3 11.Dxd3: du hast Raum am Königsflügel."
+why = "Schwarz zieht den Läufer früh heraus: Se5, g4 und h4 jagen ihn."
+my_ideas = ["Dxg6+ holt den Bauern mit Schach [%cal Gd3g6]", "Lf4 und lange Rochade [%cal Gc1f4]"]
+opponent_ideas = ["...Kf7 deckt g6 [%cal Re8f7]", "...Sbd7 entwickelt [%cal Rb8d7]"]
+continuation = "11...Kf7 12.0-0: Der schwarze König steht offen, du hast Angriff."
 
 [[variations]]
 id = "ziegler"
 file = "ziegler.pgn"
 group = "klassisch"
 title = "Ziegler-Verteidigung 5...c6"
-intro = "Lc4 und Le3 entwickeln ruhig, h3 und Dxf3 setzen auf f7."
+intro = "Schwarz fesselt mit ...Lg4 zu früh: Der Läufer hängt nach Lxf7+ und Se5+."
 [variations.summary]
-why = "Schnelle Entwicklung vor dem Rückgewinn des Läufers zahlt sich aus."
-my_ideas = ["Df3 drückt auf f7 [%cal Gf3f7]", "Lc4 zielt auf f7 [%cal Gc4f7]", "Tad1 und d5 öffnen das Zentrum [%cal Gd4d5]"]
-opponent_ideas = ["...Dc7 [%cal Rd8c7]"]
-continuation = "10...Dc7 11.Tad1: Du hast Entwicklungsvorsprung."
+why = "Lxf7+ und Se5+ holen die Figur zurück und nehmen Schwarz die Rochade."
+my_ideas = ["0-0 und Druck auf der f-Linie [%cal Ge1g1]", "De2 und Lg5 entwickeln [%cal Gd1e2,Gc1g5]"]
+opponent_ideas = ["...Sxg4 tauscht [%cal Rf6g4]", "...Sbd7 entwickelt [%cal Rb8d7]"]
+continuation = "9...Sxg4 10.Dxg4 Dxd4?? 11.De6#: Schwarz muss genau spielen, du greifst an."
 
 [[variations]]
 id = "vienna"
@@ -124,12 +124,12 @@ id = "lemberger"
 file = "lemberger.pgn"
 group = "gegenspiel"
 title = "Lemberger-Gegengambit 3...e5"
-intro = "dxe5 tauscht die Damen, Schwarz verliert die Rochade."
+intro = "dxe5 tauscht die Damen. Nimmt Schwarz zu früh auf e5, gewinnst du eine Figur."
 [variations.summary]
-why = "Nach dem Damentausch bleibt der schwarze König in der Mitte."
-my_ideas = ["Sd5 greift c7 an [%cal Ge4d6]", "Lf4 aktiviert den Läufer [%cal Gf4e5]"]
-opponent_ideas = ["...Sf6 aktiviert [%cal Rg8f6]"]
-continuation = "9...Sf6: ausgeglichenes Endspiel."
+why = "Schwarz musste zuerst 8...0-0-0+ spielen, erst dann auf e5 nehmen."
+my_ideas = ["Td1 fordert die d-Linie [%cal Ga1d1]", "Lg4+ gibt Schach [%cal Ge2g4]"]
+opponent_ideas = ["...Se7 greift nichts an, entwickelt nur [%cal Rg8e7]", "...f6 jagt den Läufer [%cal Rf7f6]"]
+continuation = "10...f6 11.Lg4+ Kb8 12.Lg3: Du hast eine Figur mehr."
 
 [[variations]]
 id = "bogoljubow-ne5"

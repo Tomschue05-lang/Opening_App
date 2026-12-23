@@ -1,4 +1,23 @@
 [Event "Gegen 1...d5: ...e6, ...Sbd7"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum. [%hint Besetze das Zentrum mit dem Damenbauern.] } 1... d5 { Schwarz besetzt die Mitte. } 2. Bf4 { Läufer vor e3. [%cal Gc1f4] [%hint Entwickle den Läufer vor der Bauernkette.] } 2... Nf6 { Schwarz entwickelt. } 3. e3 { Weiß stützt d4. [%hint Öffne den Läufer f1 und stütze d4.] } 3... e6 { Schwarz besetzt die Mitte. } 4. Nf3 { Weiß entwickelt. [%hint Entwickle den Königsspringer.] } 4... Bd6 { Schwarz bietet den Läufertausch an. } 5. Bg3 { Weiß weicht aus. [%hint Der Läufer weicht dem Tausch aus.] } 5... O-O { Schwarz rochiert. } 6. Nbd2 { Weiß entwickelt. [%hint Entwickle den Damenspringer, er bereitet e4 vor.] } 6... Nbd7 { Schwarz bringt den Springer. } 7. c3 { Weiß stützt d4. [%hint Stütze d4 mit einem Bauern.] } 7... b6 { Schwarz plant ...Lb7. } 8. Bd3 { Weiß zielt auf h7. [%hint Der Läufer zielt auf den Königsflügel.] } 8... Bb7 { Schwarz aktiviert den Läufer. } 9. Qe2 { Die Dame bereitet e4 vor. [%cal Gd1e2] [%hint Die Dame bereitet e4 vor.] } 9... Re8 { Weiß will e4, Schwarz bringt den Turm. } 10. O-O { Weiß rochiert. [%hint Bring den König in Sicherheit.] } *
+1. d4 { Weiß besetzt das Zentrum. [%hint Besetze das Zentrum mit dem Damenbauern.] }
+1... d5 { Schwarz besetzt die Mitte. }
+2. Bf4 { Läufer vor e3. [%cal Gc1f4] [%hint Entwickle den Läufer vor der Bauernkette.] }
+2... Nf6 { Schwarz entwickelt. }
+3. e3 { Weiß stützt d4. [%hint Öffne den Läufer f1 und stütze d4.] }
+3... e6 { Schwarz besetzt die Mitte. }
+4. Nf3 { Weiß entwickelt. [%hint Entwickle den Königsspringer.] }
+4... Bd6 { Schwarz bietet den Läufertausch an. }
+5. Bg3 { Weiß weicht aus. [%hint Der Läufer weicht dem Tausch aus.] }
+5... O-O { Schwarz rochiert. }
+6. Nbd2 { Weiß entwickelt. [%hint Entwickle den Damenspringer, er bereitet e4 vor.] }
+6... Nbd7 { Schwarz bringt den Springer. }
+7. c3 { Weiß stützt d4. [%hint Stütze d4 mit einem Bauern.] }
+7... b6 { Schwarz plant ...Lb7. }
+8. Bd3 { Weiß zielt auf h7. [%hint Der Läufer zielt auf den Königsflügel.] }
+8... Bb7 { Schwarz aktiviert den Läufer. }
+9. Qe2 { Die Dame bereitet e4 vor. [%cal Gd1e2] [%hint Die Dame bereitet e4 vor.] }
+9... Re8 { Weiß will e4, Schwarz bringt den Turm. }
+10. Ne5 { Der Springer setzt sich fest, bevor Schwarz ...e5 oder ...Se4 spielt. [%cal Ge5f7,Ge5d7] [%hint Besetze das beste Feld im Zentrum.] }
+( 10. O-O { Erlaubt Schwarz ...e5 mit gutem Spiel. [%cal Re6e5] } ) *

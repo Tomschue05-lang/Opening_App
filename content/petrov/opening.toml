@@ -132,10 +132,10 @@ group = "andere"
 title = "Cochrane-Gambit 4.Sxf7"
 intro = "Weiß opfert einen Springer für zwei Bauern: du nimmst an und baust einen sicheren König."
 [variations.summary]
-why = "Du hast eine Figur mehr und Weiß hat nur Zentrum und Angriff."
-my_ideas = ["...Kxe6 und ...Sd5 [%cal Gf6d5]", "...Dd7 stützt den König [%cal Gd8d7]"]
-opponent_ideas = ["Dd5+ [%cal Rd1d5]", "Lg5 [%cal Rc1g5]"]
-continuation = "9.0-0: Schwarz hat eine Figur für zwei Bauern."
+why = "Mit ...d5 stoppst du die Bauern. Danach zählt deine Mehrfigur."
+my_ideas = ["...Le6 deckt d5 [%cal Gc8e6]", "...Lxc5 gibt notfalls die Figur zurück [%cal Gf8c5]"]
+opponent_ideas = ["Df3+ greift König und Se4 an [%cal Rd1f3]", "Sd2 fragt den Se4 [%cal Rb1d2]"]
+continuation = "9.Sd2 Le6 10.Sxe4 dxe4: Du hast eine Figur für drei Bauern."
 
 [[variations]]
 id = "murey"

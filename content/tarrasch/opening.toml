@@ -52,7 +52,7 @@ intro = "Weiß nimmt sofort auf c5. Du stößt ...d4 und holst die Figur zurück
 why = "Der Raumvorteil auf d4 und die aktive Dame wiegen den fehlenden Bauern auf."
 my_ideas = ["...Lg4 und ...Sf6 [%cal Gc8g4]", "...Td8 gegen d4 [%cal Ge8d8]"]
 opponent_ideas = ["Sxd4 gewinnt den Bauern [%cal Rf3d4]"]
-continuation = "10.Dxd4? Dxd4 11.Sxd4 Sxd4: ausgeglichen."
+continuation = "10.b4 Df5 11.a4: ausgeglichen."
 
 [[variations]]
 id = "swedish"
@@ -88,7 +88,7 @@ intro = "Weiß wartet ab und tauscht auf c5. Du greifst b4 an."
 why = "Nach ...a6 und ...Ld6 hast du freie Figuren und Druck auf h2."
 my_ideas = ["...dxc4 und ...b5 [%cal Gd5c4]", "...Dc7 und ...e5 [%cal Gd8c7]"]
 opponent_ideas = ["Ld3 und 0-0 mit Druck auf h7 [%cal Rf1d3]"]
-continuation = "10.Lxc4? e5 11.0-0 Dc7: ausgeglichen."
+continuation = "10.cxd5 exd5 11.Le2: ausgeglichen."
 
 [[variations]]
 id = "e3-isolani"
@@ -100,4 +100,4 @@ intro = "Weiß baut ruhig auf. Du wählst das Tarrasch-Standardsetup."
 why = "Mit Springern auf c6 und f6 hältst du d5 und e4 im Griff."
 my_ideas = ["...Lg4 und ...Sa5 [%cal Gc8g4]", "...Te8 und ...Lf8 [%cal Gf8e8]"]
 opponent_ideas = ["dxc5 Lxc5 b3 und Lb2 [%cal Rd4c5]"]
-continuation = "10.dxc5 Lxc5 11.b3 Lg4: ausgeglichen."
+continuation = "9.b3 Se4 10.Lb2: ausgeglichen."

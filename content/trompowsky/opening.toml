@@ -30,9 +30,9 @@ title = "3...c5 4.f3 Da5+"
 intro = "Du vertreibst den Springer mit f3 und stößt mit d5 vor."
 [variations.summary]
 why = "Mit f3 und c3 baust du ein breites Zentrum, Schwarz hat die Dame früh bewegt."
-my_ideas = ["Lf4 hält den Druck auf d6 [%cal Gf4d6]", "Sb3 und Lb5+ [%cal Gd2b3,Gf1b5]"]
-opponent_ideas = ["...Lf5 entwickelt aktiv [%cal Rc8f5]", "...Dxb2 droht auf der b-Linie [%cal Rb6b2]"]
-continuation = "9...d6: Weiß hat mehr Raum."
+my_ideas = ["c4 stützt d5 [%cal Gc3c4]", "Sa3-c4 jagt die Dame [%cal Gb1a3]"]
+opponent_ideas = ["...d6 und ...g6 [%cal Rd7d6,Rg7g6]", "...Ld6 oder ...De5+ [%cal Rf8d6]"]
+continuation = "9...d6 10.a4 g6 11.Sa3: Du hast mehr Raum."
 
 [[variations]]
 id = "ne4-d5"
@@ -89,10 +89,10 @@ group = "e6"
 title = "2...e6 3.e4 h6 4.Lxf6 Dxf6 5.Sc3"
 intro = "Du baust das Zentrum auf und zerstörst die Bauernstruktur des Gegners."
 [variations.summary]
-why = "Nach Lxf6 und e4 hast du das Zentrum, Schwarz hat Läufer-Springer-Problem."
-my_ideas = ["Sb5 zielt auf c7 [%cal Gc3b5]", "Dh5 greift an [%cal Gd1h5]"]
-opponent_ideas = ["...Sd4 besetzt ein Feld [%cal Rc6d4]", "...Dxf6 Druck auf d4 [%cal Rf6d4]"]
-continuation = "9...e5: ausgeglichen."
+why = "Du gibst das Läuferpaar und bekommst dafür die volle Mitte."
+my_ideas = ["b4 löst die Fesselung [%cal Gb2b4]", "e5 greift Dame und d6 an [%cal Ge4e5]"]
+opponent_ideas = ["...e5 greift die Mitte an [%cal Re6e5]", "...Lb6 drückt auf d4 [%cal Ra5b6]"]
+continuation = "8...Sd7 9.Ld3 e5: ausgeglichen, du hast mehr Raum."
 
 [[variations]]
 id = "d5-e3"

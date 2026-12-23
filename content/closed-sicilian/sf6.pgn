@@ -5,17 +5,11 @@
 1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
 2. Nc3 { Der Springer hält d4 für Schwarz unter Kontrolle und bereitet g3, Lg2 und f4 vor. [%cal Gb1c3,Gg2g3] [%hint Der Damenspringer hält d4 im Blick.] }
 2... Nf6 { Schwarz greift e4 an, erlaubt dir aber e5. }
-3. g3 { Du bleibst beim ruhigen Aufbau. Schärfer ist sofort e5. [%hint Bereite das Fianchetto des Königsläufers vor.] }
-3... d5 { Schwarz schlägt in der Mitte zu. Droht: d4 gegen deinen Springer. [%cal Rd5d4] }
-4. exd5 { Du tauschst und öffnest dem Lg2 die Diagonale. [%cal Gg2d5] [%hint Öffne die Mitte mit einem Tausch.] }
-4... Nxd5 { Der Springer nimmt zurück und steht mitten im Brett. }
-5. Bg2 { Der Läufer greift den Springer an. Droht: Sxd5. [%cal Gc3d5] [%hint Bring den Läufer auf die lange Diagonale.] }
-5... Nxc3 { Schwarz tauscht, bevor d5 fällt. Droht: Sxd1. [%cal Rc3d1] }
-6. bxc3 { Du nimmst mit dem b-Bauern zur Mitte: Die b-Linie ist offen und c3 stützt d4. [%cal Gc3d4] [%hint Nimm mit dem Randbauern zurück.] }
-6... g6 { Schwarz stellt den Läufer deinem Lg2 gegenüber. }
-7. Nf3 { Du entwickelst und bereitest d4 vor. [%cal Gd2d4] [%hint Entwickle den Königsspringer.] }
-7... Bg7 { Der Läufer drückt auf c3 und d4. }
-8. O-O { Dein König ist sicher. Der Turm kann nach b1. [%cal Ga1b1] [%hint Bring den König in Sicherheit.] }
-8... O-O { Schwarz ist sicher. }
-9. d4 { Du nimmst die Mitte mit einem gut gestützten Bauern. Droht: dxc5. [%cal Gd4c5] [%hint Stoß im Zentrum vor.] }
+3. e5 { Der Springer steht im Weg: Du jagst ihn sofort. Droht: exf6. [%cal Ge5f6] [%hint Greife den Springer mit einem Bauern an.] }
+3... Ng8 { Der Springer muss nach Hause. Schwarz hat zwei Züge verloren. }
+4. d4 { Du öffnest die Mitte, solange Schwarz nichts entwickelt hat. Droht: dxc5. [%cal Gd4c5] [%hint Du bist vorn: Öffne das Spiel.] }
+4... cxd4 { Schwarz tauscht. Droht: dxc3. }
+5. Qxd4 { Du nimmst zurück, deine Dame steht zentral. [%cal Gd4e5] [%hint Nimm mit der Dame.] }
+5... Nc6 { Schwarz entwickelt mit Angriff. Droht: Sxd4. }
+6. Qf4 { Die Dame weicht aus, deckt e5 und schaut nach f7. [%cal Gf4e5,Gf4f7] [%hint Weiche aus und decke e5.] }
 *

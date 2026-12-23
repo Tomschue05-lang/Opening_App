@@ -15,6 +15,10 @@
 6... O-O { Schwarz ist sicher und hat ein breites Zentrum. Du greifst es mit Figuren an. }
 7. Nc3 { Entwickle den Damenspringer. [%hint Entwickle den Damenspringer mit Druck.] }
 7... Nbd7 { Schwarz entwickelt, lässt aber d5 schwächer gedeckt. Droht: Sc5 gegen deinen Lb3. [%cal Rd7c5] }
-8. Re1 { Turm stützt e4. [%hint Aktiviere den Turm.] }
-8... Re8 { Schwarz stellt den Turm auf die Linie, die sich gleich öffnet. }
+8. exd5 { Der e-Bauer von Schwarz ist nur einmal wirklich gedeckt: Du gewinnst d5. Droht: dxc6. [%cal Ge4d5] [%hint Zähle, wer d5 angreift und wer es deckt.] }
+( 8. Re1 { Deckt e4, verschenkt aber den Bauern d5. [%cal Ge1e4] } )
+8... Nxd5 { Schwarz nimmt mit dem Springer zurück. }
+9. Nxd5 { Du tauschst den Verteidiger. [%cal Gc3d5] [%hint Tausche den Springer auf d5.] }
+9... cxd5 { Schwarz nimmt zurück, doch d5 hat keinen Verteidiger mehr. }
+10. Bxd5 { Du hast einen gesunden Bauern mehr. Der Läufer schaut nach f7 und b7. [%cal Gd5f7,Gd5b7] [%hint Hole den Bauern mit dem Läufer.] }
 *

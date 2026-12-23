@@ -123,10 +123,10 @@ group = "and"
 title = "2...d6: Läuferpaar"
 intro = "Schwarz fesselt den Springer. Du vertreibst den Sc6 mit d5."
 [variations.summary]
-why = "Läuferpaar und Raum: d5 schneidet Schwarz ein."
-my_ideas = ["Le3 und Tac1 [%cal Gc1e3]", "e5 öffnet für die Läufer [%cal Ge4e5]"]
-opponent_ideas = ["...Lg7 und ...0-0 [%cal Rf8g7]", "...a6 fragt den Läufer [%cal Ra7a6]"]
-continuation = "11...Lg7 12.Le3 0-0: Weiß hat das Läuferpaar."
+why = "Beide Verteidiger von f6 werden getauscht, dann fällt der Bauer."
+my_ideas = ["0-0 und Tfe1 gegen den König [%cal Ge1g1]", "Df3 behält den Mehrbauern [%cal Gf6f3]"]
+opponent_ideas = ["...Lg7 jagt die Dame [%cal Rf8g7]", "...f5 öffnet Linien [%cal Rd7g4]"]
+continuation = "14...Tg8 15.0-0 Lg7 16.Df3: Du hast einen Bauern mehr."
 
 [[variations]]
 id = "d6-falle"

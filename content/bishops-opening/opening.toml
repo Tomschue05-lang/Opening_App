@@ -22,12 +22,12 @@ id = "d3-c6"
 file = "d3-c6.pgn"
 group = "ruhig"
 title = "3.d3 c6 4.Sf3 d5"
-intro = "Schwarz baut ein Zentrum, du ziehst den Läufer nach b3 zurück."
+intro = "Schwarz baut mit c6 und d5 ein Zentrum, vergisst aber, d5 genug zu decken."
 [variations.summary]
-why = "Mit d3 und Lb3 bleibt e4 gedeckt und der Läufer aktiv."
-my_ideas = ["Lg5 fesselt den Sf6 [%cal Gc1g5]", "Sb5 gegen d6 [%cal Gc3b5]"]
-opponent_ideas = ["...dxe4 öffnet die d-Linie [%cal Rd5e4]"]
-continuation = "8...Re8 9.Lg5: Weiß hat leicht mehr Raum."
+why = "Lb3 und Sc3 greifen d5 an: Nach zwei Tauschen fällt der Bauer."
+my_ideas = ["Läufer d5 drückt auf f7 und b7 [%cal Gd5f7,Gd5b7]", "c3 und d4 im Zentrum [%cal Gc2c3,Gd3d4]"]
+opponent_ideas = ["...Sf6 jagt den Läufer [%cal Rd7f6]", "...Lg4 fesselt den Sf3 [%cal Rc8g4]"]
+continuation = "10...Sf6 11.Lb3 Lg4 12.h3: Du hast einen Bauern mehr."
 
 [[variations]]
 id = "d3-nc6"
@@ -87,7 +87,7 @@ intro = "Du entwickelst mit Sc3 und Sf3 und nimmst nach ...Lxc3 mit dem b-Bauern
 why = "Die Doppelbauern geben dir die b-Linie und die Fesselung auf f6."
 my_ideas = ["Lxf6 schwächt den Königsflügel [%cal Gh4f6]", "Sh4 und f4 [%cal Gf3h4]"]
 opponent_ideas = ["...Sh5 tauscht den Läufer [%cal Rf6h5]"]
-continuation = "11...Qe7 12.Sd2: ausgeglichen, Läuferpaar bei Weiß."
+continuation = "11...De7 12.Sd2: ausgeglichen, Läuferpaar bei Weiß."
 
 [[variations]]
 id = "philidor"
@@ -99,7 +99,7 @@ intro = "Du baust wie in der Italienischen Partie auf, mit d3 statt d4."
 why = "c3, d3 und Te1 sichern das Zentrum für ein späteres d4."
 my_ideas = ["Sd2-f1-g3 [%cal Gd2f1]", "d4 im richtigen Moment [%cal Gd3d4]"]
 opponent_ideas = ["...b5 gegen den Läufer [%cal Ra6b5]"]
-continuation = "13...Sg4 14.h3: Weiß hat leicht mehr Raum."
+continuation = "9...Sg4 10.Te2 Kh8: Weiß hat leicht mehr Raum."
 
 [[variations]]
 id = "qe2"
@@ -108,10 +108,10 @@ group = "lc5"
 title = "3.De2 Sf6 4.d3 c6"
 intro = "Die Dame deckt e4, du entwickelst ohne Eile."
 [variations.summary]
-why = "De2 und d3 halten e4 und bereiten f4 vor."
-my_ideas = ["f4 gegen e5 [%cal Gf2f4]", "Sd2-c4 gegen d6 [%cal Gd2c4]"]
-opponent_ideas = ["...Sbd7 und ...Te8 [%cal Rb8d7]"]
-continuation = "8.Sbd2: Weiß steht solide."
+why = "Die Dame auf e2 wird stark, sobald die e-Linie offen ist."
+my_ideas = ["d4 greift e5 an [%cal Gd3d4]", "Te1 auf der e-Linie [%cal Gf1e1]"]
+opponent_ideas = ["...Sd7 deckt e5 [%cal Rb8d7]", "...Te8 stützt e5 [%cal Rf8e8]"]
+continuation = "10...Sd7 11.d4: Du stehst etwas aktiver."
 
 [[groups]]
 id = "strafe"

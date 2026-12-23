@@ -32,21 +32,21 @@ title = "4.Le3 a6: ...b5-Plan"
 intro = "Weiß baut das 150-Angriff-System auf, du gewinnst mit ...a6 und ...b5 Raum."
 [variations.summary]
 why = "Der Damenflügel-Raum kostet Weiß die Angriffszeit."
-my_ideas = ["...Lb7 drückt auf e4 [%cal Gb7e4]", "...c5 sprengt das Zentrum [%cal Gc7c5]"]
-opponent_ideas = ["Dd2 und Lh6 gegen g7 [%cal Rd2h6]"]
-continuation = "9.O-O-O: scharf, beide Seiten greifen an."
+my_ideas = ["...c4 jagt den Ld3 [%cal Gc5c4]", "...Sgf6 und ...0-0 [%cal Gg8f6]"]
+opponent_ideas = ["Sf4 und Sfd5 [%cal Re2f4]", "Lh6 tauscht den Lg7 [%cal Re3h6]"]
+continuation = "10.0-0 Sgf6 11.Tfd1 Dc7: Du stehst mindestens gleich gut."
 
 [[variations]]
 id = "be3-c6"
 file = "be3-c6.pgn"
 group = "be3"
 title = "4.Le3 c6: ...b5"
-intro = "Mit ...c6 und ...b5 stützt du das Zentrum und lässt ...Lh6 zu."
+intro = "Mit ...c6 und ...b5 nimmst du Raum und tauschst den Lh6 sofort."
 [variations.summary]
-why = "Der Läuferabtausch auf g7 nimmt Weiß den Angriffstrumpf."
-my_ideas = ["...Lxh6 tauscht den Angreifer [%cal Gg7h6]", "...e5 oder ...c5 hebelt [%cal Ge7e5]"]
-opponent_ideas = ["Dd2 und h4-h5 [%cal Rd2h6]"]
-continuation = "9.Lxg7 Kxg7 10.O-O-O: Weiß hat mehr Raum, du bist solide."
+why = "Die weiße Dame steht am Rand, du greifst schnell am Damenflügel an."
+my_ideas = ["...b4 jagt den Sc3 [%cal Gb5b4]", "...Lb7 und ...0-0-0 [%cal Gc8b7]"]
+opponent_ideas = ["Dd2 kehrt zurück [%cal Rh6d2]", "h4-h5 bleibt gefährlich [%cal Rh2h4]"]
+continuation = "10.Dd2 b4 11.Sd1 c5: Du hast aktives Spiel."
 
 [[variations]]
 id = "be3-nf6"
@@ -70,7 +70,7 @@ intro = "Weiß baut das große Zentrum, du spielst ...Sf6, ...O-O und ...c5."
 why = "...c5 greift d4 an, bevor Weiß e5 spielt."
 my_ideas = ["...e6 oder ...b5 [%cal Ge7e6]", "...Lg4 fesselt den Sf3 [%cal Gg4f3]"]
 opponent_ideas = ["e5 vertreibt den Sf6 [%cal Re4e5]"]
-continuation = "9.Dd3 oder Lb5: ausgeglichen."
+continuation = "9.h3 Lxf3 10.Txf3: ausgeglichen."
 
 [[variations]]
 id = "f4-a6"
@@ -82,7 +82,7 @@ intro = "Gegen den Österreichischen Angriff kommt ...a6 und ...b5 mit Raum am D
 why = "...Lb7 drückt auf e4, bevor Weiß e5 spielen kann."
 my_ideas = ["...Lb7 gegen e4 [%cal Gb7e4]", "...Sd7 und ...c5 [%cal Gd7b6]"]
 opponent_ideas = ["e5 vertreibt deine Figuren [%cal Re4e5]"]
-continuation = "8.Dd3 oder Se1: unklares Spiel."
+continuation = "8.e5 c5: unklares Spiel."
 
 [[variations]]
 id = "sf3-nf6"
@@ -118,7 +118,7 @@ intro = "...c6 stützt d5 und e5, dann ...Sd7 und ...e5."
 why = "...c6 und ...Sd7 bereiten ...e5 ohne Schwächen vor."
 my_ideas = ["...exd4 öffnet das Zentrum [%cal Ge5d4]", "...Dc7 [%cal Gd8c7]"]
 opponent_ideas = ["Te1 drückt auf e5 [%cal Re1e5]"]
-continuation = "8.Te1 Sgf6: Spiel wie im Pirc."
+continuation = "8.dxe5 dxe5 9.a4: Spiel wie im Pirc."
 
 [[variations]]
 id = "bc4"
@@ -130,7 +130,7 @@ intro = "Weiß zielt mit Lc4 auf f7, du rochierst und stellst ...c6 dagegen."
 why = "...c6 und ...b5 jagen den Läufer weg."
 my_ideas = ["...c6 und ...b5 [%cal Gc6b5]", "...Sf6 greift e4 an [%cal Gf6e4]"]
 opponent_ideas = ["e5 vertreibt den Sf6 [%cal Re4e5]"]
-continuation = "8.Lb3 a5: ausgeglichen, Weiß hat mehr Raum."
+continuation = "8.a4 Dc7 9.e5: ausgeglichen, Weiß hat mehr Raum."
 
 [[variations]]
 id = "c3"
@@ -142,7 +142,7 @@ intro = "Weiß baut ruhig mit c3 und Ld3, du entwickelst und hebelst mit ...e5."
 why = "...Sc6 und ...e5 kontern das ruhige Zentrum."
 my_ideas = ["...exd4 [%cal Ge5d4]", "...Sc6 drückt auf d4 [%cal Gc6d4]"]
 opponent_ideas = ["Te1 drückt auf e5 [%cal Re1e5]"]
-continuation = "8.Sbd2 e5 oder 8...Lg4: ausgeglichen."
+continuation = "8.h3 a5 9.Lc2: ausgeglichen."
 
 [[variations]]
 id = "c4"
@@ -154,7 +154,7 @@ intro = "Mit c4 baut Weiß ein breites Zentrum, du antwortest wie im Königsindi
 why = "...e5 und ...Sc6 setzen auf Königsindisch-Strukturen."
 my_ideas = ["...f5 am Königsflügel [%cal Gf7f5]", "...Sg6 [%cal Ge7g6]"]
 opponent_ideas = ["c5 und Sd5 am Damenflügel [%cal Rc4c5]"]
-continuation = "9.Le3 f5: Königsindisch."
+continuation = "9.b4 Sh5 10.Te1: Königsindisch."
 
 [[variations]]
 id = "g3"

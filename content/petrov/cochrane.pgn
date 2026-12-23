@@ -1,4 +1,21 @@
 [Event "Petrov: Cochrane 4.Sxf7"]
 [Result "*"]
 
-1. e4 { Weiß besetzt das Zentrum. } 1... e5 { Spiegelt Weiß im Zentrum. [%cal Ge5e4] [%hint Spiegle Weiß im Zentrum.] } 2. Nf3 { Schwarz spiegelt, Weiß greift e5 an. Droht: Sxe5. } 2... Nf6 { Petrov: Du greifst e4 an, statt e5 zu decken. [%cal Gf6e4] [%hint Greif e4 an, statt e5 zu decken.] } 3. Nxe5 { Petrov: Schwarz greift e4 an, Weiß holt e5. Droht: Lc4. } 3... d6 { Vertreibt den Springer, wie immer. [%hint Vertreib den Springer, bevor du e4 holst.] } 4. Nxf7 { Weiß opfert auf f7. Droht: Sxh8. } 4... Kxf7 { Nimm das Opfer an: Der König bleibt in der Mitte, aber sicher. [%hint Nimm das Opfer an, der König bleibt sicher.] } 5. d4 { Schwarz nimmt, Weiß öffnet mit d4. Droht: Sc3. } 5... c5 { Greift das Zentrum an. [%cal Gc5d4] [%hint Greif das Zentrum an.] } 6. dxc5 { Schwarz greift d4 an. Droht: Sc3. } 6... Nc6 { Entwickelt mit Druck auf c5. [%cal Gc6d4] [%hint Entwickle mit Druck auf c5.] } 7. Bc4+ { Schwarz entwickelt, Weiß gibt Schach. } 7... Be6 { Tauscht Weißens Läufer und nimmt Tempo. [%hint Tausche Weißens Läufer.] } 8. Bxe6+ { Schwarz blockt, Weiß tauscht. } 8... Kxe6 { Der König ist hinter den Bauern sicher. [%hint Schlag zurück, der König steht sicher.] } *
+1. e4 { Weiß besetzt das Zentrum. }
+1... e5 { Spiegelt Weiß im Zentrum. [%cal Ge5e4] [%hint Spiegle Weiß im Zentrum.] }
+2. Nf3 { Schwarz spiegelt, Weiß greift e5 an. Droht: Sxe5. }
+2... Nf6 { Petrov: Du greifst e4 an, statt e5 zu decken. [%cal Gf6e4] [%hint Greif e4 an, statt e5 zu decken.] }
+3. Nxe5 { Petrov: Schwarz greift e4 an, Weiß holt e5. Droht: Lc4. }
+3... d6 { Vertreibt den Springer, wie immer. [%hint Vertreib den Springer, bevor du e4 holst.] }
+4. Nxf7 { Weiß opfert auf f7. Droht: Sxh8. }
+4... Kxf7 { Nimm das Opfer an: Der König bleibt in der Mitte, aber sicher. [%hint Nimm das Opfer an, der König bleibt sicher.] }
+5. d4 { Schwarz nimmt, Weiß öffnet mit d4. Droht: Sc3. }
+5... c5 { Greift das Zentrum an. [%cal Gc5d4] [%hint Greif das Zentrum an.] }
+6. dxc5 { Schwarz greift d4 an. Droht: Sc3. }
+6... d5 { Du bremst die weißen Bauern und öffnest dem Lf8 den Weg. Droht: dxe4. [%cal Gd5e4] [%hint Halte die Bauernmitte auf.] }
+( 6... Nc6 { Entwickelt, gibt Weiß aber Lc4+ mit Angriff. [%cal Rf1c4] } )
+7. e5 { Weiß jagt den Springer. Droht: exf6. }
+7... Ne4 { Der Springer steht stark in der Mitte und schaut nach f2. [%cal Ge4f2,Ge4c5] [%hint Stelle den Springer ins Zentrum.] }
+8. b4 { Weiß hält c5. }
+8... Nc6 { Du entwickelst und greifst e5 und b4 an. Droht: Sxe5. [%cal Gc6e5,Gc6b4] [%hint Entwickle mit Angriff auf die Bauern.] }
+*

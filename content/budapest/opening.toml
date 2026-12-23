@@ -77,10 +77,10 @@ group = "rub"
 title = "4.Lf4 Lb4+ 5.Sd2 d6"
 intro = "Weiß lässt das Schach zu und hält e5, du opferst weiter."
 [variations.summary]
-why = "Du öffnest mit ...d6 die Linien, die Dame wirbelt auf b2."
-my_ideas = ["Dame b2 gegen Ta1 [%cal Gb2a1]", "Sf2 droht [%cal Gg4f2]"]
-opponent_ideas = ["Tb1 jagt die Dame [%cal Ra1b1]"]
-continuation = "Scharf und taktisch: genau berechnen."
+why = "...d6 öffnet Linien, die Dame holt den Bauern auf b2."
+my_ideas = ["...Lf5 greift den Se4 an [%cal Gc8f5]", "...Sc6 und ...Sge5 [%cal Gb8c6,Gg4e5]"]
+opponent_ideas = ["Sxd6 nimmt den Bauern [%cal Re4d6]", "Tb1 jagt die Dame [%cal Ra1b1]"]
+continuation = "11.Le2 Lf5 12.Sg3 Ld3: Du hast aktives Spiel, Weiß steht etwas besser."
 
 [[variations]]
 id = "adler"
@@ -92,7 +92,7 @@ intro = "Weiß entwickelt den Springer, du stellst den Läufer auf c5."
 why = "Der Läufer c5 und der Springer g4 drücken auf f2 und e5."
 my_ideas = ["Se5 greift c4 an [%cal Ge5c4]", "Lc5 gegen e3 [%cal Gc5e3]", "d6 festigt den Springer [%cal Gd7d6]"]
 opponent_ideas = ["Lb2 gegen e5 [%cal Rb2e5]", "Sb5 [%cal Rc3b5]"]
-continuation = "12.Lb2: Bauer zurück, gleiches Spiel."
+continuation = "11...Ta6 12.Dd5 La7: Bauer zurück, gleiches Spiel."
 
 [[variations]]
 id = "e3"
@@ -104,7 +104,7 @@ intro = "Weiß lenkt den Läufer um und stützt d4."
 why = "Du holst e5 sofort zurück und tauschst auf d2."
 my_ideas = ["Se5 greift c4 an [%cal Ge5c4]", "Lg4 entwickelt [%cal Gc8g4]"]
 opponent_ideas = ["Sf4 gegen e6 [%cal Rf4e6]", "Dd2 und 0-0 [%cal Rd2c3]"]
-continuation = "9.0-0: Bauer zurück, gleiches Spiel."
+continuation = "9.Le2 Sbd7 10.Sc3: Bauer zurück, gleiches Spiel."
 
 [[variations]]
 id = "alekhine"
@@ -137,7 +137,7 @@ group = "faj"
 title = "3...Se4 4.a3: Bonsdorf-Variante"
 intro = "Weiß verhindert ...Lb4+ und will den Bauern halten."
 [variations.summary]
-why = "Du öffnest mit ...d6 die Diagonale und holst den Bauern zurück."
-my_ideas = ["Dame f6 gegen b2 [%cal Gf6b2]", "Sc6 auf e5 [%cal Gc6e5]"]
-opponent_ideas = ["Dd1 auf die d-Linie [%cal Rd1d4]"]
-continuation = "Aktives Spiel für den Bauern."
+why = "Für den Bauern bekommst du offene Linien und einen starken Springer auf e4."
+my_ideas = ["Sxf2 und Lg3+ als Motiv [%cal Ge4f2,Gd6g3]", "...De7 und lange Rochade [%cal Gd8e7]"]
+opponent_ideas = ["Dd5 greift den Se4 an [%cal Rd1d5]", "Sfd2 fragt den Se4 [%cal Rf3d2]"]
+continuation = "7.e3 De7 8.Le2 Sc6: Du hast schnelles Spiel für den Bauern."

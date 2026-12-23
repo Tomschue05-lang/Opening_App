@@ -20,9 +20,10 @@
 9. Qd2 { Weiß deckt c3 gegen deine Dame. }
 9... Bg4 { Fessle den Springer, damit d4 unter Druck bleibt. [%cal Gg4f3] [%hint Fessle den Springer.] }
 10. Rb1 { Weiß greift b7 an. Droht: Txb7. [%cal Rb1b7] }
-10... O-O { Dein König ist sicher. Der Bauer b7 darf fallen, wenn du dafür Aktivität bekommst. [%hint Bring den König in Sicherheit.] }
-11. Rxb7 { Weiß nimmt den Bauern. Droht: Tb5 gegen deine Dame. [%cal Rb7b5] }
-11... Bxf3 { Du zerstörst den Königsflügel von Weiß. Droht: Lxe4. [%cal Gf3e4] [%hint Zerstör die Königsstellung durch Tausch.] }
-12. gxf3 { Weiß nimmt zurück und hat zerrissene Bauern. Droht: Tb5. [%cal Rb7b5] }
-12... Nc6 { Jetzt fällt d4 bald. [%cal Gc6d4] [%hint Entwickle den Springer mit Druck auf d4.] }
+10... a6 { Du nimmst dem Turm das Feld b5. Das macht Txb7 viel weniger gefährlich. [%cal Ga6b5] [%hint Txb7 mit Tb5 ist die Drohung. Nimm das Feld b5.] }
+( 10... O-O { Nach Txb7 kommt der Turm mit Tempo über b5 zurück. [%cal Rb7b5] } )
+11. Rxb7 { Weiß nimmt den Bauern trotzdem. }
+11... Bxf3 { Du zerstörst den Königsflügel von Weiß. [%cal Gg4f3] [%hint Tausche den Verteidiger von d4.] }
+12. gxf3 { Weiß nimmt zurück und hat zerrissene Bauern. }
+12... Nc6 { Du entwickelst und greifst d4 an. [%cal Gc6d4,Gc5d4] [%hint Entwickle mit Angriff auf d4.] }
 *

@@ -116,10 +116,10 @@ id = "d6-sc3-f4"
 file = "d6-sc3-f4.pgn"
 group = "sc6"
 title = "4...d6 5.Sc3 mit langer Rochade und f4"
-intro = "Schwarz baut mit ...d6 auf. Du rochierst lang und greifst an."
+intro = "Schwarz baut mit ...d6 auf. Du rochierst lang und greifst am Königsflügel an."
 quiz = "Welcher Königsspringerzug fehlt noch? [%cal Gg1f3]"
 [variations.summary]
-why = "Mit f4 bereitest du den Vorstoß e5 vor."
-my_ideas = ["Sf3 entwickelt den Königsspringer [%cal Gg1f3]", "e5 kann den Sf6 vertreiben [%cal Ge4e5]", "Lc4 zielt auf f7 [%cal Gf1c4]"]
-opponent_ideas = ["...d5 öffnet das Zentrum [%cal Rd6d5]", "...Te8 setzt e4 unter Druck [%cal Rf8e8]"]
-continuation = "8...d5 9.exd5 Sb4 10.a3: Die Stellung ist ausgeglichen."
+why = "Auf g3 greift die Dame g7 an und steht der eigenen f-Linie nicht im Weg."
+my_ideas = ["Lh6 droht Matt auf g7 [%cal Gd2h6,Gg3g7]", "f4 und e5 rollen vor [%cal Gf2f4,Ge4e5]", "h4-h5 im Königsangriff [%cal Gh2h4]"]
+opponent_ideas = ["...Sh5 jagt die Dame [%cal Rf6h5]", "...Te8 drückt auf e4 [%cal Rf8e8]"]
+continuation = "8...Te8 9.f3 Se5 10.h4: Du hast Angriff."
