@@ -11,10 +11,11 @@ Ablauf je Opening: 1. jeder Halbzug mit Idee und Drohung, 2. häufige Amateurfeh
 - **Iteration 3:** erzeugte Texte von Hand neu geschrieben, alle Drohungen mit Stockfish abgeglichen, fehlende Tipps ergänzt, „Praxis statt Engine“ und Risiken in den Übersichten. Rund 60 eigene Fehlzüge und rund 55 unmögliche Fortsetzungen korrigiert. „Fertig“ aus Iteration 1 war bei diesen Linien also zu früh.
 - **Iteration 4:** Fehler nach dem Zugmodell Maia (1100 bis 1500 Elo) statt nach der Engine ausgewählt: 514 eigene Fehlzüge in den Linien erklärt, 236 Gegnerfehler ersetzen die alten, unrealistischen „Fallen zum Bestrafen“. Alle Übersichten und die Zusammenfassungen der Linien von `albin` bis `nimzowitsch-defense` von einem zweiten Prüfer gelesen.
 - **Iteration 5:** `ruy-lopez` um 6 praktische Linien erweitert (3...Sd4, 3...g6, 4...d6, 5...b5 mit ...Lb7 oder ...Lc5, 5...Lg4), Zusammenfassungen beider Ruy-Lopez-Seiten geprüft, die weißen neu geschrieben.
+- **Iteration 6:** Zusammenfassungen der restlichen 29 Openings geprüft. Zusätzlich hat Stockfish über alle Openings gerechnet: Fortsetzungen mit Verlustzügen (z. B. Damenverlust in `slav/dc2`), falsche Urteile, unmögliche Pläne und Pläne, die Material kosten, sind ersetzt. 444 Pläne ohne Begründung haben jetzt einen kurzen Grund.
 
 **Offen:**
 
-- Zusammenfassungen der Linien (`intro`, `why`, Pläne, `continuation` in `opening.toml`) von `owen` bis `reti-black` und `scandinavian` bis `vienna-gambit` (29 Openings) haben den zweiten Prüfer noch nicht gesehen.
+- 13 späte Fehler der Kasparow-Linie `pirc/m2` haben noch keine Erklärung.
 - Die 514 eigenen Fehlzüge und 236 Fallen sind per Skript und Stockfish geprüft (legal, Wirkung), aber nicht von einem zweiten Prüfer gelesen.
 - Ohne Fallen-Abschnitt, weil kein häufiger Gegnerfehler gefunden wurde: `d4-systems-black`, `gruenfeld`, `gruenfeld-white`, `kings-indian-saemisch`, `philidor`.
 - Erweiterung um neue Openings (Phase 4) ist nicht begonnen.
