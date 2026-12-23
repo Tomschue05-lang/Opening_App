@@ -61,7 +61,7 @@ intro = "Schwarz nimmt d4 zu früh. Ein Abzugsschach holt die Dame."
 quiz = "Welche Figur schlägt nach dem Schach die Dame? [%cal Gd1d4]"
 [variations.summary]
 why = "Dein Ld3 räumt die d-Linie mit Schach, die Dame steht ungedeckt."
-my_ideas = ["Dxd4 holt nach dem Block die Dame [%cal Gd1d4]", "Lxd7+ nimmt den Blocker zuerst [%cal Gb5d7]"]
+my_ideas = ["Dxd4 holt nach dem Block die Dame [%cal Gd1d4]", "Nach ...Ld7 folgt Lxd7+, dann hängt die Dd4 [%cal Gb5d7]"]
 opponent_ideas = ["...Ld7 blockt das Schach [%cal Rc8d7]", "...Ke7 weicht aus, die Dame fällt [%cal Re8e7]"]
 continuation = "9...Ld7 10.Lxd7+ Kxd7 11.Dxd4: Du gewinnst."
 

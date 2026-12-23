@@ -55,7 +55,7 @@ quiz = "Mit welchem Bauernzug stützt du den Springer auf e5? [%cal Gf2f4]"
 why = "Der Läufer auf d3 und die Dame auf e2 zielen auf den König."
 my_ideas = ["f4-f5 öffnet [%cal Gf2f4]", "Sg6 greift den Turm h8 an [%cal Ge5g6]"]
 opponent_ideas = ["...Sxe5 tauscht [%cal Rd7e5]", "...c5 öffnet das Zentrum [%cal Rc6c5]"]
-continuation = "12.Sg6 Lf7 13.Sxh8 Kxh8: Du hast Turm und Bauer für zwei Figuren, Schwarz steht etwas besser."
+continuation = "12.Sg6 Lf7 13.Sxh8 Kxh8: Du hast Turm und Bauer für zwei Figuren, Schwarz steht besser."
 
 [[variations]]
 id = "a-c5"
@@ -127,7 +127,7 @@ intro = "Der Läufer geht nach f7. Das ist der häufigste Fehler."
 why = "Nach Lc4 und Sxf7 holt Weiß fast alles zurück."
 my_ideas = ["Sxf7 tauscht den Verteidiger [%cal Ge5f7]", "Lxe6 holt Bauern [%cal Gc4e6]"]
 opponent_ideas = ["...Sd5 blockiert [%cal Rf6d5]", "...Sbd7 tauscht e5 [%cal Rb8d7]"]
-continuation = "11...Sd5 12.0-0: fast ausgeglichen."
+continuation = "11...Sd5 12.0-0: Schwarz steht etwas besser, dein Angriff läuft weiter."
 
 [[variations]]
 id = "m-lh7"

@@ -20,7 +20,7 @@ title = "3...dxc3 4...Sc6 5...d6"
 intro = "Schwarz nimmt an und baut mit ...Sc6, ...d6 und ...e6 auf."
 [variations.summary]
 why = "Läufer c4, Dame e2 und Türme auf d1 und c1 gegen den Rückstand in der Entwicklung."
-my_ideas = ["Sd5 als Vorposten [%cal Gc3d5]", "Lxf6 zerstört die Deckung [%cal Gg5f6]", "Sg5 gegen f7 [%cal Gf3g5]"]
+my_ideas = ["Sd5 als Vorposten [%cal Gc3d5]", "Lxf6 zerstört die Deckung [%cal Gg5f6]", "Lxf6 nimmt einen Verteidiger von d5 [%cal Gg5f6]"]
 opponent_ideas = ["...d5 sprengt das Zentrum [%cal Rd6d5]", "...Sd4 tauscht [%cal Rc6d4]"]
 continuation = "10.Lg5 0-0: Weiß hat Initiative für den Bauern."
 
@@ -82,7 +82,7 @@ intro = "Schwarz spielt die Dame nicht, sondern ...d6 mit späterem ...Sc6."
 why = "De2 und Td1 machen e5 stark, weil d6 vor der Dame gefesselt ist."
 my_ideas = ["e5 bricht auf [%cal Ge4e5]", "Lf4 greift d6 an [%cal Gc1f4]"]
 opponent_ideas = ["...a6 und ...b5 gewinnen Raum [%cal Ra7a6,Rb7b5]", "...e5 blockiert [%cal Re6e5]"]
-continuation = "9...Dc7 10.Lf4: Ein Bauer weniger, dafür viel Entwicklung."
+continuation = "9...Ld7 10.e5: ausgeglichen, du hast viel Entwicklung für den Bauern."
 
 [[variations]]
 id = "sf6"

@@ -251,7 +251,7 @@ intro = "Der Läufer muss nach dem Tausch auf d5 noch einmal ziehen, und du entw
 [variations.summary]
 why = "Du gewinnst Zeit gegen den Läufer und baust dich ohne Schwächen auf."
 my_ideas = ["...e5 öffnet die Mitte [%cal Ge6e5]", "...Lg6 hält die Diagonale [%cal Gf5g6]", "...0-0 und Turm nach e8 [%cal Ge8g8,Ga8e8]"]
-opponent_ideas = ["Lg3 tauscht deinen Ld6 [%cal Rh4g3]", "Sh4 jagt deinen Läufer [%cal Rf3h4]"]
+opponent_ideas = ["Lg3 tauscht deinen Ld6 [%cal Rh4g3]", "Te1 zielt auf den Bauern e6 [%cal Rf1e1]"]
 continuation = "11.Lg3 Lxg3 12.fxg3 0-0: ausgeglichen."
 
 [[variations]]
@@ -312,7 +312,7 @@ title = "2.Lc4 d5 3.Lb3: e4 gehört dir"
 intro = "Weiß zieht den Läufer zurück und lässt e4 im Stich."
 [variations.summary]
 why = "3.Lb3 deckt e4 nicht, und du holst dir einen Bauern."
-my_ideas = ["...Sc6 oder ...Sbd7 entwickelt [%cal Gb8c6,Gb8d7]", "...e6 schließt die Diagonale [%cal Ge7e6]", "...a5 jagt den Lb3 [%cal Ga7a5]"]
+my_ideas = ["...Sbd7 entwickelt den letzten Springer [%cal Gb8d7]", "...e6 schließt die Diagonale [%cal Ge7e6]", "...a5 jagt den Lb3 [%cal Ga7a5]"]
 opponent_ideas = ["Lg5 fesselt [%cal Rc1g5]", "Se5 greift f7 an [%cal Rf3e5]"]
 continuation = "10.0-0 e6 11.Lg5 Sbd7: du behältst den Bauern."
 

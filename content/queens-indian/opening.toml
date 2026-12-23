@@ -26,7 +26,7 @@ intro = "Weiß deckt c4 mit b3. Du kommst mit ...Bb4+ und ...c6 ins Spiel."
 [variations.summary]
 why = "Du tauschst den Läufer und stützt ...d5 mit ...c6."
 my_ideas = ["...c5 greift d4 an [%cal Gc6c5]", "...Tc8 [%cal Ga8c8]", "...Sf6 [%cal Gd7f6]"]
-opponent_ideas = ["Se4 [%cal Rd2e4]", "Dc2 [%cal Rd1c2]"]
+opponent_ideas = ["0-0 bringt den König in Sicherheit [%cal Re1g1]", "Dc2 [%cal Rd1c2]"]
 continuation = "12.0-0 Tc8 13.Te1: ausgeglichen."
 
 [[variations]]
@@ -62,8 +62,8 @@ intro = "Weiß entwickelt solide. Du antwortest mit ...Lb7 und ...c5."
 [variations.summary]
 why = "...c5 und ...cxd4 geben dir die c-Linie."
 my_ideas = ["...Sc6 [%cal Gb8c6]", "...Lc5 [%cal Gf8c5]", "...d5 [%cal Gd7d5]"]
-opponent_ideas = ["Sxd4 [%cal Rf3d4]", "Lxb7 [%cal Rg2b7]"]
-continuation = "8.0-0 d6 9.Sxd4: ausgeglichen."
+opponent_ideas = ["Sxd4 [%cal Rf3d4]", "0-0 bringt den König in Sicherheit [%cal Re1g1]"]
+continuation = "8.0-0 d6 9.Sxd4: Weiß steht etwas besser."
 
 [[variations]]
 id = "q-oo"

@@ -109,7 +109,7 @@ intro = "Weiß gibt Schach statt d4. Du blockst und tauschst die Läufer."
 why = "Nach dem Läufertausch spielst du gegen c4 mit ...a6 und ...b5."
 my_ideas = ["...a6 und ...b5 [%cal Ga7a6,Gb7b5]", "Lg7 drückt auf d4 [%cal Gg7d4]"]
 opponent_ideas = ["0-0 und Sde2 [%cal Rd4e2]", "Sd5 im Zentrum [%cal Rc3d5]"]
-continuation = "11.0-0 a6 12.Tc1 b5: Gegenspiel am Damenflügel."
+continuation = "11.0-0 a6 12.Tc1 Sxd4 13.Lxd4: ausgeglichen."
 
 [[variations]]
 id = "morra"
@@ -192,7 +192,7 @@ title = "Sveshnikov 2...Sc6 5...e5"
 intro = "Du lässt ein Loch auf d5 zu und gewinnst dafür Raum und Figurenspiel."
 [variations.summary]
 why = "Das Loch auf d5 ist der Preis für die kompakte Bauernkette und ...f5."
-my_ideas = ["...f5 sprengt das Zentrum [%cal Gf7f5]", "...Lg5 und ...Le6 [%cal Gf6g5]"]
+my_ideas = ["...Lg5 macht dem f-Bauern Platz für ...f5 [%cal Gf6g5]", "...Le6 greift den Sd5 an [%cal Gc8e6]"]
 opponent_ideas = ["Se3 stützt den starken Sd5 [%cal Rc2e3]", "a4 schwächt b5 [%cal Ra2a4]"]
 continuation = "13.h4 g6 14.g3: Weiß hat das Feld d5, du das Läuferpaar."
 

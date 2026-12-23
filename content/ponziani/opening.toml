@@ -30,9 +30,9 @@ title = "Steinitz-Variante 4.Da4 f6 5.d3"
 intro = "Die Dame fesselt den Sc6, dann baust du ruhig mit d3 auf."
 [variations.summary]
 why = "d3 deckt e4, danach entwickelst du ohne Risiko."
-my_ideas = ["Sc4 gegen e5 und d6 [%cal Gd2c4]", "Dame bleibt auf a4 aktiv [%cal Ga4c6]"]
+my_ideas = ["exd5 öffnet das Zentrum [%cal Ge4d5]", "Dame bleibt auf a4 aktiv [%cal Ga4c6]"]
 opponent_ideas = ["...Dd7 zielt auf a4 [%cal Rd7a4]"]
-continuation = "9.Sc4 und Lb4: Weiß hat leichten Raumvorteil."
+continuation = "9.d4 exd4: ausgeglichen."
 
 [[variations]]
 id = "steinitz-bb5"
@@ -102,7 +102,7 @@ title = "Jaenisch 4.d4 exd4 5.e5"
 intro = "Du vertreibst den Springer und baust ein Bauernzentrum auf d4."
 [variations.summary]
 why = "Das Zentrum d4 und Lb5-Druck geben dir die Initiative."
-my_ideas = ["Db3 gegen d5 und b7 [%cal Gb3d5,Gb3b7]", "Sb3 oder Sc4 [%cal Gd2b3]"]
+my_ideas = ["Db3 gegen d5 und b7 [%cal Gb3d5,Gb3b7]", "Sc4 greift den Sb6 an [%cal Gd2c4]"]
 opponent_ideas = ["...Sb6 deckt c4 und d5 [%cal Rb6c4]"]
 continuation = "10.Le2: Weiß hat gutes Spiel."
 
@@ -128,7 +128,7 @@ intro = "Schwarz baut passiv auf, du hältst das Zentrum und fesselst c6."
 why = "Du hast mehr Raum und baust ohne Eile auf."
 my_ideas = ["Lb5 fesselt den Sc6 [%cal Gb5c6]", "Te1 stützt e5 [%cal Ge1e5]"]
 opponent_ideas = ["...exd4 öffnet [%cal Re5d4]"]
-continuation = "8.Sbd2: Weiß hat mehr Raum."
+continuation = "8.La4 exd4: Du stehst etwas besser."
 
 [[variations]]
 id = "f5"
@@ -139,5 +139,5 @@ intro = "Schwarz schlägt zurück, du gewinnst e5 und stellst Fallen."
 [variations.summary]
 why = "Nach Sxe5 hast du Bauern und Zentrum, Schwarz die offene f-Linie."
 my_ideas = ["Lg5 fesselt den Sf6 [%cal Gg5f6]", "Dd1 gegen e4 und g4 [%cal Gd1h5]"]
-opponent_ideas = ["...Dd5 und ...Lb4 [%cal Rd8d5]"]
+opponent_ideas = ["...Le7 löst die Fesselung [%cal Rf8e7]"]
 continuation = "8.Sd2 d5 9.f3: Weiß hat Initiative."

@@ -109,7 +109,7 @@ intro = "Du fesselst den Sf3 und rochierst schnell."
 why = "Druck auf d4 verhindert, dass Weiß sein Zentrum frei aufbaut."
 my_ideas = ["...Lxf3 nimmt den Springer [%cal Gg4f3]", "...Sxd4 greift d4 an [%cal Gc6d4]", "...Lf6 drückt auf d4 [%cal Gf6d4]"]
 opponent_ideas = ["d5 als Durchbruch [%cal Rd4d5]"]
-continuation = "10...Lf6: ausgeglichen."
+continuation = "10...Lf6: Weiß steht etwas besser."
 
 [[variations]]
 id = "portugiesisch"
@@ -131,7 +131,7 @@ title = "3.Lb5+ Ld7"
 intro = "Auf das Läuferschach blockst du mit dem Läufer und tauschst die Damen."
 [variations.summary]
 why = "d3 ist dein Ziel: Weiß kann es nach c4 nicht mehr mit Bauern decken."
-my_ideas = ["...Lc5 greift f2 an [%cal Gf8c5]", "...The8 besetzt die e-Linie [%cal Gh8e8]"]
+my_ideas = ["...Lc5 greift f2 an [%cal Gf8c5]", "...Ld6 entwickelt den Läufer und macht dem Th8 Platz [%cal Gf8d6]"]
 opponent_ideas = ["Tb1 oder Td1 befragt den Sd3 [%cal Rf1d1]"]
 continuation = "12.Tb1 Lc5 13.Lb2 The8: Du stehst aktiver und besser."
 
@@ -156,7 +156,7 @@ intro = "Du vertreibst den Springer mit ...d4 und nimmst Raum."
 [variations.summary]
 why = "Weiß hat den Zentrumsbauern e4 verloren, du hast Raum."
 my_ideas = ["...f5 hebelt gegen e4 [%cal Gf7f5]", "...Sb4 [%cal Gc6b4]", "...Dd7 [%cal Gd8d7]"]
-opponent_ideas = ["Sh5 greift g7 an [%cal Rg3h5]"]
+opponent_ideas = ["h3 hält ...Lg4 fern [%cal Rh2h3]"]
 continuation = "8...0-0: ausgeglichen, du hast Raum."
 
 [[variations]]
@@ -244,7 +244,7 @@ intro = "Du holst den Bauern zurück und entwickelst dich ruhig."
 [variations.summary]
 why = "Ohne Bauernschwächen bist du sofort gleichwertig aufgestellt."
 my_ideas = ["...c5 greift d4 an [%cal Gc7c5]", "...Sc6 entwickelt mit Druck auf d4 [%cal Gb8c6]", "...Sb6 vertreibt den Lc4 [%cal Gd5b6]"]
-opponent_ideas = ["h3 fragt, wohin dein Läufer geht [%cal Rh2h3]", "c4 vertreibt deinen Sd5 [%cal Rc2c4]"]
+opponent_ideas = ["h3 fragt, wohin dein Läufer geht [%cal Rh2h3]", "h3 befragt deinen Lg4 [%cal Rh2h3]"]
 continuation = "8.h3 Lh5 9.Le2 c5: Die Stellung ist ausgeglichen."
 
 [[variations]]

@@ -44,7 +44,7 @@ intro = "Schwarz vertreibt den Springer mit ...d6. Du holst dir g4."
 why = "Großes Zentrum, der Bauer f4 fällt bald."
 my_ideas = ["Lxf4 holt den Bauern [%cal Gc1f4]", "Sc3 und Le2 [%cal Gb1c3]"]
 opponent_ideas = ["...Sc6 gegen d4 [%cal Rb8c6]", "...De7 gegen e4 [%cal Rd8e7]"]
-continuation = "9...Sc6 10.Sc3 Sf6: ausgeglichen."
+continuation = "9...Sc6 10.Sc3 Sf6: Du stehst besser."
 
 [[variations]]
 id = "fischer"
@@ -56,7 +56,7 @@ intro = "Schwarz spielt erst ...d6, dann ...g5. Du ziehst den Springer zurück."
 why = "Für die zwei Bauern bist du weit voraus in der Entwicklung."
 my_ideas = ["dxe5 öffnet die d-Linie [%cal Gd4e5]", "Ld3 gegen die Dame [%cal Gf1d3]"]
 opponent_ideas = ["...f5 jagt den Se4 [%cal Rf7f5]", "...exd4 öffnet [%cal Re5d4]"]
-continuation = "11...exd4 12.Dxd4: Weiß hat Initiative."
+continuation = "11...Lg7 12.h5: ausgeglichen."
 
 [[variations]]
 id = "sf6"
@@ -69,7 +69,7 @@ quiz = "Wie vertreibst du den Springer am Rand? [%cal Gg2g4]"
 why = "Der Sh5 steht am Rand, du holst f4 zurück und greifst mit g4 an."
 my_ideas = ["g4 jagt den Sh5 [%cal Gg2g4]", "Sb5 und c4 [%cal Gc3b5]"]
 opponent_ideas = ["...Lg4 fesselt [%cal Rc8g4]", "...g5 hält f4 [%cal Rg7g5]"]
-continuation = "9...Lg4 10.De1: ausgeglichen."
+continuation = "9...Le6 10.Df2 Dd7 11.g3: ausgeglichen."
 
 [[variations]]
 id = "d5"
@@ -81,7 +81,7 @@ intro = "Schwarz gibt den Bauern zurück. Du stellst das Zentrum wieder her."
 why = "Ruhige Entwicklung, dann holst du f4 zurück."
 my_ideas = ["Sc4 tauscht den Ld6 [%cal Gd2c4]", "Lxc6 und Se5 [%cal Gb5c6]"]
 opponent_ideas = ["...Lg4 fesselt [%cal Rc8g4]", "...Sd5 und ...Se3 [%cal Rf6d5]"]
-continuation = "9...Lg4 10.Sc4 Lc7: ausgeglichen."
+continuation = "9...Lg4 10.Sc4 Lc7: Schwarz steht etwas besser."
 
 [[variations]]
 id = "le7"

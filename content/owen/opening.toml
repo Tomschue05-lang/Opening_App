@@ -54,7 +54,7 @@ title = "3.Ld3 e6 4.Sf3 d6"
 intro = "Mit ...d6 und ...Sd7 baust du ein flexibles Zentrum wie in der Altindischen Verteidigung."
 [variations.summary]
 why = "Der Sd7 stützt ...c5 und ...e5, der Lb7 drückt auf e4."
-my_ideas = ["...c5 oder ...e5 [%cal Gc7c5,Ge6e5]", "...Dc7 [%cal Gd8c7]", "...Tc8 [%cal Ga8c8]"]
+my_ideas = ["...c5 oder ...e5 [%cal Gc7c5,Ge6e5]", "...a6 bereitet ...b5 vor [%cal Ga7a6]", "...Tc8 [%cal Ga8c8]"]
 opponent_ideas = ["e5 gewinnt Raum [%cal Re4e5]", "Lc2 und Dd3 [%cal Rd3c2]"]
 continuation = "9.e5 Se8: Weiß hat viel Raum und steht klar besser."
 
@@ -116,7 +116,7 @@ intro = "Du fesselst den Sc3 und greifst e4 mit ...d5 an."
 why = "Die Mitte ist zu wie im Französischen: Du greifst d4 an, der König wartet."
 my_ideas = ["...c5 und ...Sc6 gegen d4 [%cal Gc5d4,Gc6d4]", "...a5 und ...La6 tauscht den Ld3 [%cal Ga7a5,Gb7a6]"]
 opponent_ideas = ["Lxh7+ als Opfer, falls du rochierst [%cal Rd3h7]", "Te1 stützt den Bauern e5 [%cal Rf1e1]"]
-continuation = "11.Le3 a5 12.Se1 La6: Weiß hat mehr Raum, du hast ein klares Ziel auf d4."
+continuation = "11.Le3 a5 12.Se1 0-0: Weiß hat mehr Raum, du greifst d4 an."
 
 [[variations]]
 id = "nc3-bd3"

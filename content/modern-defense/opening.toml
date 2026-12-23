@@ -34,7 +34,7 @@ intro = "Weiß baut das 150-Angriff-System auf, du gewinnst mit ...a6 und ...b5 
 why = "Mit Raum am Damenflügel kommst du dem weißen Königsangriff zuvor."
 my_ideas = ["...c4 jagt den Ld3 [%cal Gc5c4]", "...Sgf6 und ...0-0 [%cal Gg8f6]"]
 opponent_ideas = ["Sf4 und Sfd5 [%cal Re2f4]", "Lh6 tauscht den Lg7 [%cal Re3h6]"]
-continuation = "10.0-0 Sgf6 11.Tfd1 Dc7: Du stehst mindestens gleich gut."
+continuation = "10.Sf4 e6 11.h4 Se7: ausgeglichen."
 
 [[variations]]
 id = "be3-c6"
@@ -70,7 +70,7 @@ intro = "Weiß baut das große Zentrum, du spielst ...Sf6, ...0-0 und ...c5."
 why = "...c5 greift d4 an, bevor Weiß e5 spielt."
 my_ideas = ["...e6 oder ...b5 [%cal Ge7e6]", "...Lxf3 nimmt e5 einen Unterstützer [%cal Gg4f3]"]
 opponent_ideas = ["e5 vertreibt den Sf6 [%cal Re4e5]"]
-continuation = "9.h3 Lxf3 10.Txf3: ausgeglichen."
+continuation = "9.h3 Lxf3 10.Txf3: Weiß steht etwas besser."
 
 [[variations]]
 id = "f4-a6"
@@ -106,7 +106,7 @@ intro = "...a6 verhindert Sb5, danach folgen ...Sf6 und ...0-0."
 why = "...b6 macht Platz für ...Lb7 mit Druck auf e4."
 my_ideas = ["...Lb7 greift e4 an [%cal Gc8b7]", "...e5 oder ...c5 [%cal Ge7e5]"]
 opponent_ideas = ["e5 vertreibt den Sf6 [%cal Re4e5]"]
-continuation = "8.Te1 Lb7: ausgeglichen."
+continuation = "8.Te1 Lb7: Weiß steht etwas besser."
 
 [[variations]]
 id = "sf3-c6"
@@ -142,7 +142,7 @@ intro = "Weiß baut ruhig mit c3 und Ld3, du entwickelst und hebelst mit ...e5."
 why = "...Sc6 und ...e5 kontern das ruhige Zentrum."
 my_ideas = ["...exd4 greift das Zentrum an [%cal Ge5d4]", "...Sc6 drückt auf d4 [%cal Gc6d4]"]
 opponent_ideas = ["d5 vertreibt den Sc6 [%cal Rd4d5]"]
-continuation = "8.h3 a5 9.Lc2: ausgeglichen."
+continuation = "8.h3 a5 9.Lc2: Weiß steht etwas besser."
 
 [[variations]]
 id = "c4"

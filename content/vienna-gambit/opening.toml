@@ -62,7 +62,7 @@ intro = "Schwarz fesselt den Springer, du hebst die Fesselung mit De2 auf."
 why = "Nach dem Tausch hast du das Läuferpaar und Druck auf d5."
 my_ideas = ["Druck auf d5 mit Turm und Dame [%cal Gd1d5,Gf3d5]", "Lb5 gegen den Sc6 [%cal Gf1b5]"]
 opponent_ideas = ["...Le7 und ...The8 [%cal Rf8e7,Rh8e8]", "...d4 öffnet Linien [%cal Rd5d4]"]
-continuation = "11...Le7 12.Lb5: Läuferpaar, leichter Vorteil für Weiß."
+continuation = "11...De6 12.Dg3: ausgeglichen, du hast das Läuferpaar."
 
 [[variations]]
 id = "d5-sc6"
@@ -74,7 +74,7 @@ intro = "Schwarz entwickelt den Springer, du fesselst ihn."
 why = "Der Doppelbauer schwächt Schwarz, deine Dame kommt über e1."
 my_ideas = ["Dh4 greift Le7 und Lg4 an [%cal Ge1h4]", "Se4 tauschen, dann f-Linie [%cal Gc3e4]"]
 opponent_ideas = ["...Sxc3 und ...c5 [%cal Re4c3,Rc6c5]"]
-continuation = "10...0-0 11.Sxe4 dxe4 12.Dg3: Weiß steht etwas besser."
+continuation = "10...Lb4 11.h3: ausgeglichen."
 
 [[variations]]
 id = "d5-lc5"
@@ -86,7 +86,7 @@ intro = "Der Läufer wird mit d4 vertrieben."
 why = "Jeder Angriff auf eine schwarze Figur bringt dir ein Tempo."
 my_ideas = ["Rochade, dann Tf1 und Df4 [%cal Ge1g1]", "dxc5 öffnet das Zentrum [%cal Gd4c5]"]
 opponent_ideas = ["...Sc6 und ...Lg4 [%cal Rb8c6,Rc8g4]", "...cxd4 gegen das Zentrum [%cal Rc5d4]"]
-continuation = "9...Sc6 10.0-0: ausgeglichen, Weiß hat mehr Raum."
+continuation = "9...cxd4 10.Sxd4 Sc6 11.Df4: ausgeglichen."
 
 [[variations]]
 id = "d5-sxc3"
@@ -159,7 +159,7 @@ intro = "Schwarz deckt e5 nur mit dem Springer. Jag ihn."
 why = "Mit d4 und e5 jagst du beide Springer zurück: großer Vorsprung."
 my_ideas = ["0-0 und f-Linie [%cal Ge1g1]", "Sb5 gegen c7 [%cal Gc3b5]"]
 opponent_ideas = ["...Lg4 fesselt den Sf3 [%cal Rc8g4]", "...f6 gegen e5 [%cal Rf7f6]"]
-continuation = "8...Lg4 9.0-0: großer Entwicklungsvorsprung."
+continuation = "8...Lg4 9.Le3 Sge7: Du stehst klar besser."
 
 [[variations]]
 id = "abg-lc5"
@@ -195,7 +195,7 @@ intro = "Der Läufer verhindert f4. Du öffnest das Zentrum mit d4."
 why = "Mit d4 nutzt du, dass der Läufer auf c5 angreifbar ist."
 my_ideas = ["Kh1 und f4 [%cal Gf2f4]", "Sb3 vertreibt den Lc5 [%cal Gd4b3]"]
 opponent_ideas = ["...Te8 gegen e4 [%cal Rf8e8]", "...a5 und ...Sc6 [%cal Ra7a5,Rb8c6]"]
-continuation = "7...Te8 8.Kh1: ruhig, Weiß hat mehr Raum."
+continuation = "7...Te8 8.Sb3 Lb6: ausgeglichen."
 
 [[variations]]
 id = "d6-lc4-f4"

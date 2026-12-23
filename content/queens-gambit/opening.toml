@@ -45,7 +45,7 @@ intro = "Ein anderer Plan: Der Springer geht nach e2, dann kommt e4."
 why = "Mit f3 und e4 greifst du d5 im Zentrum an statt am Flügel."
 my_ideas = ["e4 öffnet das Zentrum [%cal Ge3e4]", "Tae1 und Sg3 [%cal Ga1e1,Ge2g3]"]
 opponent_ideas = ["...Se6 und ...g6 [%cal Rf8e6]", "...c5 öffnet [%cal Rc6c5]"]
-continuation = "11...Se6 12.Lh4 c5 13.Tad1: Weiß hat mehr Raum."
+continuation = "11...Se6 12.Lh4 g6 13.Tae1: ausgeglichen."
 
 [[variations]]
 id = "tq-sbd7"
@@ -81,7 +81,7 @@ intro = "Schwarz kontert mit ...e5. Du holst c4 und gleich d4 zurück."
 why = "Nach Sb3 und Sbxd4 hast du freies Spiel und den Bauern zurück."
 my_ideas = ["Sbxd4 holt den Bauern [%cal Gb3d4]", "Lg5 und Dd3 [%cal Gc1g5]"]
 opponent_ideas = ["...Lg4 fesselt [%cal Rc8g4]", "...Sb6 jagt den Läufer [%cal Rd5b6]"]
-continuation = "9...0-0 10.Sbxd4 Sxd4 11.Dxd4: ausgeglichen."
+continuation = "9...Le7 10.De2: Du stehst etwas besser."
 
 [[variations]]
 id = "qga-sf6"
@@ -93,7 +93,7 @@ intro = "Schwarz greift e4 an. Du vertreibst den Springer mit e5."
 why = "e5 gibt dir Raum am Königsflügel, Sf4 und Dg4 folgen."
 my_ideas = ["Sf4 und d5 [%cal Ge2f4,Gd4d5]", "a4-a5 jagt den Sb6 [%cal Ga2a4]"]
 opponent_ideas = ["...Le7 und ...0-0 [%cal Rf8e7]", "...Sa5 tauscht den Lb3 [%cal Rc6a5]"]
-continuation = "9...Le7 10.Sg3 Lg6 11.f4: Weiß hat mehr Raum."
+continuation = "9...Le7 10.Sg3 Lg6 11.d5: Du öffnest das Zentrum."
 
 [[variations]]
 id = "qga-c5"
@@ -104,7 +104,7 @@ intro = "Schwarz greift d4 an. Nach ...Ld6 jagst du den Läufer."
 [variations.summary]
 why = "Nach Sb5 tauschst du den Ld6: Läuferpaar und starker d-Bauer."
 my_ideas = ["Sxd6 holt das Läuferpaar [%cal Gb5d6]", "Lf4 und 0-0-0 [%cal Gc1f4]"]
-opponent_ideas = ["...Lb8 rettet den Läufer [%cal Rd6b8]", "...a6 jagt den Sb5 [%cal Ra7a6]"]
+opponent_ideas = ["...Td8 deckt den angegriffenen Läufer [%cal Rh8d8]", "...a6 jagt den Sb5 [%cal Ra7a6]"]
 continuation = "11...Td8 12.Sxd6 Txd6 13.Lf4: Weiß steht klar besser."
 
 [[variations]]
@@ -153,7 +153,7 @@ intro = "Schwarz kontert mit ...e5. Spiel Sf3, nicht e3."
 why = "Ein Bauer mehr: Fianchetto und Sb3 greifen d4 an."
 my_ideas = ["b4-b5 gegen den König [%cal Gb2b4]", "Sb3 greift d4 an [%cal Gd2b3]"]
 opponent_ideas = ["...Lh3 tauscht den Lg2 [%cal Re6h3]", "...h5-h4 Angriff [%cal Rh7h5]"]
-continuation = "8...Lh3 9.b4: Weiß hat einen Bauern mehr."
+continuation = "8...Lh3 9.Da4 Lxg2: Du stehst etwas besser."
 
 [[variations]]
 id = "chigorin"
@@ -177,7 +177,7 @@ intro = "Der Läufer kommt früh. Nach cxd5 und ...Lxb1 gibst du erst Schach."
 why = "Da4+ holt den Bauern c6: Du hast einen Bauern mehr."
 my_ideas = ["Sf3 und e3 [%cal Gg1f3]", "d5 jagt den Sc6 [%cal Gd4d5]"]
 opponent_ideas = ["...e5 öffnet [%cal Re7e5]", "...Db6 gegen b2 [%cal Rd8b6]"]
-continuation = "6...e5 7.d5: Weiß hat einen Bauern mehr."
+continuation = "6...e5 7.Ld2 Dxd4: Du stehst etwas besser."
 
 [[variations]]
 id = "qga-nf3"

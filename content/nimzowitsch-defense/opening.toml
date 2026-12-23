@@ -39,7 +39,7 @@ intro = "Du fesselst den Sf3 und bereitest ...d5 vor."
 why = "Dein Lh5 und der Sc6 setzen d4 unter Druck, ...d5 greift dann e4 an."
 my_ideas = ["...Sc6 drückt auf d4 [%cal Gc6d4]", "...d5 sprengt das Zentrum [%cal Gd6d5]", "...Lxf3 nimmt Weiß den Springer [%cal Gh5f3]"]
 opponent_ideas = ["Dd2 und 0-0-0 [%cal Rd1d2]", "d5 vertreibt den Sc6 [%cal Rd4d5]"]
-continuation = "9.Dd3 d5: ausgeglichen."
+continuation = "9.d5 Lxf3 10.Lxf3 Se5: Weiß steht etwas besser."
 
 [[variations]]
 id = "wil-be2"
@@ -99,7 +99,7 @@ intro = "Weiß tauscht, deine Dame steht früh, aber sicher."
 why = "Lange Rochade und ...e5: Du öffnest die d-Linie, bevor Weiß sich ordnet."
 my_ideas = ["...Ld6 greift h2 an [%cal Gf8d6]", "Nach ...Ld6 besetzt ...The8 die e-Linie [%cal Gf8d6,Gh8e8]"]
 opponent_ideas = ["Sf3 oder Sc4 jagt die Dame [%cal Rd2f3,Rd2c4]", "Tfe1 auf die e-Linie [%cal Rf1e1]"]
-continuation = "12.Sf3 De6 13.Sd4 De4: Weiß steht etwas angenehmer."
+continuation = "12.Sf3 De4: Weiß steht etwas angenehmer."
 
 [[variations]]
 id = "ken-dxe5"
@@ -147,7 +147,7 @@ intro = "Du landest im Vierspringerspiel."
 why = "Dein Se6 greift den Lg5 an, und ...c5 trifft das weiße Zentrum."
 my_ideas = ["...Se6 greift den Lg5 an [%cal Ge6g5]", "...c6 vertreibt den Lb5 [%cal Gc7c6]", "...c5 gegen d4 [%cal Gc7c5]"]
 opponent_ideas = ["Lc1 bringt den Läufer in Sicherheit [%cal Rg5c1]", "Sh4 will nach f5 [%cal Rf3h4]"]
-continuation = "11.Sh4 g6: ausgeglichen."
+continuation = "11.Lc1 a6: Weiß steht etwas besser."
 
 [[variations]]
 id = "lc4-g6"
