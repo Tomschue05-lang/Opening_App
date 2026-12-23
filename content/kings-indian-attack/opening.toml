@@ -44,7 +44,7 @@ title = "Gegen ...Sc6 und ...e5: Königsindisch mit Mehrtempo"
 intro = "Schwarz nimmt die ganze Mitte, du greifst sie mit e4 an."
 [variations.summary]
 why = "Nach e4 und dxe4 bekommt dein Springer das starke Feld c4."
-my_ideas = ["Td1 besetzt die offene d-Linie [%cal Gf1d1]", "Sg5 greift den Le6 an [%cal Gf3g5]"]
+my_ideas = ["Se3 zielt auf d5 und f5 [%cal Gc4e3]", "Sg5 greift den Le6 an [%cal Gf3g5]"]
 opponent_ideas = ["...Lxc4 tauscht deinen aktiven Springer [%cal Re6c4]"]
 continuation = "11...Sd7 12.Td1 Dc8 13.Sg5: etwa ausgeglichen, leicht zu spielen."
 
@@ -69,7 +69,7 @@ intro = "De1 stützt e4, danach jagst du den Läufer."
 [variations.summary]
 why = "Ohne den Lg6 fehlt Schwarz der Schutz auf den hellen Feldern."
 my_ideas = ["f4 stützt e5 und nimmt Raum [%cal Gf2f4]", "Sf3 bringt den Springer zum Königsflügel [%cal Gd2f3]"]
-opponent_ideas = ["...c5 sucht Gegenspiel am Damenflügel [%cal Rc6c5]"]
+opponent_ideas = ["Erst weicht der Sf6, dann kommt ...c5 [%cal Rf6e8,Rc6c5]"]
 continuation = "11...Sh7 12.f4 a5 13.h4: Du hast Läuferpaar und Raum."
 
 [[variations]]
@@ -81,7 +81,7 @@ intro = "Schwarz fesselt den Sf3, du löst dich mit h3 und De1."
 [variations.summary]
 why = "Die Dame verlässt die Fesselung, dein Springer c4 greift zwei Bauern an."
 my_ideas = ["Sh4 will nach f5 [%cal Gf3h4]", "Ld2 greift a5 noch einmal an [%cal Gc1d2]"]
-opponent_ideas = ["...b5 will deinen Sc4 vertreiben [%cal Rb7b5]"]
+opponent_ideas = ["...Lb4 greift deine De1 an [%cal Rc5b4]"]
 continuation = "12...Te8 13.Sh4 b6: Du stehst etwas aktiver."
 
 [[variations]]
@@ -129,7 +129,7 @@ intro = "Schwarz rochiert lang, also greifst du am Damenflügel an."
 [variations.summary]
 why = "Dein Plan richtet sich nach dem König: Steht er auf c8, kommt b4."
 my_ideas = ["b4 öffnet Linien gegen den König [%cal Gb2b4]", "Se4 schaut nach d6 [%cal Gd2e4]"]
-opponent_ideas = ["...f6 greift deinen Bauern e5 an [%cal Rf7f6]"]
+opponent_ideas = ["Nach ...Kb8 greift ...f6 den Bauern e5 an [%cal Rf7f6]"]
 continuation = "13...Kb8 14.Se4 f6 15.Tb1: Du bereitest b4 vor und stehst besser."
 
 [[variations]]
@@ -141,7 +141,7 @@ intro = "Steht dein Turm auf e1, gewinnt e5 eine Figur."
 [variations.summary]
 why = "Läufer d6 und Springer f6 stehen genau vor deinem e-Bauern."
 my_ideas = ["Sb3 greift c5 an [%cal Gd2b3]", "cxd5 öffnet die Mitte für deine Mehrfigur [%cal Gc4d5]"]
-opponent_ideas = ["...e5 baut noch ein Zentrum auf [%cal Re6e5]"]
+opponent_ideas = ["...dxc4 öffnet die Mitte [%cal Rd5c4]"]
 continuation = "11...Td8 12.Sb3 h6 13.cxd5: Du hast eine Figur mehr."
 
 [[variations]]
