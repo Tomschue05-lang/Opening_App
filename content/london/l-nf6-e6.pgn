@@ -1,22 +1,27 @@
 [Event "Gegen 1...Sf6: ...e6, ...b6"]
 [Result "*"]
 
-1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem Damenbauern.] }
-1... Nf6 { Schwarz kontrolliert e4 und wartet ab. }
-2. Bf4 { Läufer vor e3. [%cal Gc1f4] [%hint Entwickle den Läufer vor der Bauernkette.] }
-2... e6 { Schwarz baut flexibel auf. }
-3. e3 { Du stützt d4 und den Lf4. [%cal Ge3d4] [%hint Nimm mit dem e-Bauern Einfluss auf die Mitte.] }
-3... b6 { Schwarz stellt den Läufer nach b7 gegen e4. }
-4. Nf3 { Du entwickelst und kontrollierst e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
-4... Bb7 { Schwarz kontrolliert e4. }
-5. Nbd2 { Du stützt e4. [%cal Gd2e4] [%hint Entwickle den Damenspringer.] }
-5... Be7 { Schwarz macht die Rochade frei. Droht: Sh5 gegen deinen Läufer. [%cal Rf6h5] }
-6. h3 { Du schaffst dem Lf4 ein Rückzugsfeld auf h2. [%cal Gf4h2] [%hint Ein ruhiger Zug mit dem h-Bauern hilft hier.] }
-6... O-O { Schwarz ist sicher. }
-7. Bd3 { Dein Läufer schaut nach h7 und stützt e4. [%cal Gd3h7,Ge3e4] [%hint Entwickle den weißfeldrigen Läufer.] }
-7... c5 { Schwarz greift d4 an. }
-8. c3 { Du stützt d4. [%cal Gc3d4] [%hint Ein ruhiger Zug mit dem c-Bauern hilft hier.] }
-8... Nc6 { Schwarz greift d4 noch einmal an. }
-9. O-O { Dein König ist sicher. Jetzt kommt e4 oder Se5. [%cal Ge3e4,Gf3e5] [%hint Bring den König in Sicherheit.] }
-9... d6 { Schwarz nimmt dir e5. }
+1. d4 { Du nimmst die Mitte. Dein Plan: erst der Läufer, dann e3 und c3, später ein Springer nach e5. [%cal Gc1f4] [%hint Welcher Mittelbauer gibt deinem Damenläufer den Weg nach draußen?] }
+1... Nf6 { Schwarz wartet mit ...d5 und bewacht e4. [%cal Rf6e4] }
+2. Bf4 { Erst der Läufer, dann e3: So bleibt er außerhalb der eigenen Bauern. [%cal Gf4c7,Gf4e5] [%hint Welche Figur muss vor dem e-Bauern ziehen?] }
+2... e6 { Schwarz hält sich ...d5, ...b6 und ...c5 offen. }
+3. e3 { d4 bekommt Halt, und der Lf1 wird frei. [%cal Ge3d4,Gf1d3] [%hint Wie stützt du d4, jetzt wo der Läufer draußen ist?] }
+3... b6 { Der Läufer soll nach b7 und e4 bewachen. [%cal Rc8b7] }
+4. Nf3 { Der Springer deckt d4 und schaut nach e5. [%cal Gf3e5] [%hint Welche Figur deckt d4 und sieht e5?] }
+4... Bb7 { Von b7 aus bewacht der Läufer e4. [%cal Rb7e4] }
+5. Nbd2 { Der Springer kämpft um e4, wo Schwarz sonst hinspringt. [%cal Gd2e4] [%hint Welche Figur kann um e4 kämpfen?] }
+5... Be7 { Schwarz macht die Rochade frei. }
+6. h3 { Kommt ...Sh5, weicht dein Läufer nach h2 aus. [%cal Gf4h2,Rf6h5] [%hint Wohin kann der Läufer fliehen, wenn ein Springer ihn jagt?] }
+6... O-O { Schwarz rochiert. }
+7. Bd3 { Ohne ...g6 steht der Läufer auf d3 richtig und zielt nach h7. [%cal Gd3h7,Ge3e4] [%hint Auf welcher Diagonale hat der Läufer freie Sicht zum König?] }
+7... c5 { Schwarz greift d4 an. [%cal Rc5d4] }
+8. c3 { c3 hält d4 gegen ...c5. [%cal Gc3d4] [%hint Welcher Bauer hält die Mitte gegen den Flügelstoß?] }
+( 8. c4?! { 8...cxd4 9.exd4 Sc6, und ...d5 greift dein Zentrum an. } )
+8... Nc6 { Ein weiterer Angreifer auf d4. [%cal Rc6d4] }
+9. O-O { Der König ist sicher, und alles steht bereit für e3-e4. [%cal Ge3e4] [%hint Sichere den König, bevor du die Mitte öffnest.] }
+9... d6 { Schwarz bewacht e5 und wartet auf deinen Stoß. [%cal Rd6e5] }
+10. e4 { Der Bruch, auf den alles zielte: Ld3 und Sd2 stützen e4. [%cal Gd3e4,Gd2e4] [%hint Welcher Bauernstoß öffnet das Spiel für deine Figuren?] }
+( 10. d5? { 10...Sxd5 gewinnt einen Bauern, denn dein Vorstoß war nicht gedeckt. } )
+( 10. Ne5?? { 10...dxe5, und du gibst den Springer für nur einen Bauern. } )
+( 10. Qe2 { Auch gut: Du bereitest e4 weiter vor. } )
 *

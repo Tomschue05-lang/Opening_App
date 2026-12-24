@@ -1,25 +1,30 @@
 [Event "Gegen 1...d5: ...Lf5"]
 [Result "*"]
 
-1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem Damenbauern.] }
-1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
-2. Bf4 { Der Läufer kommt vor die Bauernkette. [%cal Gc1f4] [%hint Entwickle den Läufer vor der Bauernkette.] }
-2... Nf6 { Schwarz entwickelt und kontrolliert e4. }
-3. e3 { Du stützt d4 und öffnest dem Lf1 den Weg. [%cal Gf1d3] [%hint Nimm mit dem e-Bauern Einfluss auf die Mitte.] }
-3... Bf5 { Schwarz holt den Läufer heraus, bevor e6 ihn einsperrt. }
-4. Nf3 { Du entwickelst und kontrollierst e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+1. d4 { Du nimmst die Mitte. Dein Plan: erst der Läufer, dann e3 und c3, später ein Springer nach e5. [%cal Gc1f4] [%hint Welcher Mittelbauer gibt deinem Damenläufer den Weg nach draußen?] }
+1... d5 { Schwarz hält dagegen und verhindert, dass du einfach e4 spielst. [%cal Rd5e4] }
+2. Bf4 { Erst der Läufer, dann e3, sonst bleibt er eingesperrt. Von f4 schielt er auf c7 und kontrolliert e5. [%cal Gf4c7,Gf4e5] [%hint Welche Figur muss raus, bevor der e-Bauer die Tür schließt?] }
+( 2. e3 { Auch gut, aber ein anderes System: Dein Damenläufer bleibt vorerst hinter e3. } )
+2... Nf6 { Schwarz entwickelt und bewacht e4. [%cal Rf6e4] }
+3. e3 { Der Läufer ist draußen, also darf e3: d4 bekommt Halt, und der Lf1 wird frei. [%cal Ge3d4,Gf1d3] [%hint Wie stützt du d4 und öffnest gleich den zweiten Läufer?] }
+3... Bf5 { Schwarz bringt den Läufer raus, bevor ...e6 ihn einsperrt, genau wie du. }
+4. Nf3 { Du entwickelst ruhig. Den Lf5 holst du dir gleich mit dem Springer. [%cal Gf3h4] [%hint Welche Figur kann später den Läufer f5 jagen?] }
+( 4. c4 { Auch gut: c4 drückt sofort gegen d5. } )
+( 4. Bd3 { Auch gut: Du bietest den Tausch direkt an und nimmst mit der Dame zurück. } )
 4... e6 { Schwarz stützt d5. }
-5. Nh4 { Der Springer will den Läufer f5 tauschen. [%cal Gf3h4] [%hint Der Springer will den Läufer tauschen.] }
-5... Bg6 { Der Läufer weicht deinem Springer aus. }
-6. Nxg6 { Der Läufer g6 wird abgetauscht. [%cal Gh4g6] [%hint Tausche den Läufer ab.] }
-6... hxg6 { Schwarz nimmt zurück und öffnet die h-Linie. Rochiere noch nicht zu früh. }
-7. Nd2 { Du stützt e4. [%cal Ge3e4] [%hint Entwickle den Damenspringer.] }
-7... Nbd7 { Schwarz bereitet c5 vor. }
-8. c3 { Du stützt d4 und gibst der Dame Raum. [%cal Gc3d4] [%hint Ein ruhiger Zug mit dem c-Bauern hilft hier.] }
-8... c6 { Schwarz stützt d5. }
-9. Bd3 { Dein Läufer schaut nach g6 und stützt e4. [%cal Gd3g6] [%hint Entwickle den weißfeldrigen Läufer.] }
+5. Nh4 { Der Lf5 bewacht e4. Ist er getauscht, wird dein Stoß e3-e4 leichter. [%cal Gh4f5,Ge3e4] [%hint Welcher schwarze Verteidiger von e4 muss weg?] }
+5... Bg6 { Schwarz weicht aus, doch dein Springer folgt. }
+6. Nxg6 { Du holst das Läuferpaar, und der Wächter von e4 ist weg. [%cal Ge3e4] [%hint Womit tauschst du den Läufer, bevor er wieder ausweicht?] }
+6... hxg6 { Schwarz nimmt zum Zentrum hin und bekommt die halboffene h-Linie. [%cal Rh8h2] }
+7. Nd2 { Der Springer stützt e4 und lässt c3 möglich. [%cal Gd2e4] [%hint Welche Figur unterstützt deinen geplanten Stoß?] }
+7... Nbd7 { Schwarz bereitet ...c5 vor. [%cal Rc7c5] }
+8. c3 { Die Pyramide steht, damit ...c5 die Mitte nicht sprengt. [%cal Gc3d4] [%hint Wie sicherst du d4 gegen den geplanten Flügelstoß?] }
+8... c6 { Schwarz stützt d5 noch einmal. }
+9. Bd3 { Der Läufer zielt auf g6 und hilft bei e4. [%cal Gd3g6,Gd3e4] [%hint Wo wirkt dein weißfeldriger Läufer gegen den König?] }
 9... Be7 { Schwarz macht die Rochade frei. }
-10. O-O { Dein König ist sicher, der Turm stützt später f4 oder e4. [%cal Ge3e4] [%hint Rochiere.] }
-10... O-O { Schwarz ist sicher. }
-11. Qe2 { Du bereitest e4 vor. Droht: e4. [%cal Ge2e4,Ge3e4] [%hint Stütze den Vorstoß e4.] }
+10. O-O { Der König steht sicher, der Turm kann später e4 stützen. [%cal Gf1e1] [%hint Bring den König weg, bevor du die Mitte öffnest.] }
+10... O-O { Schwarz rochiert auch. }
+11. Qe2 { Die Dame stützt e4. Den Stoß spielst du, wenn alles bereit ist. [%cal Ge3e4] [%hint Welche Figur macht den Stoß nach e4 möglich?] }
+( 11. g4 { Auch gut und sogar scharf: g4 nimmt f5 und h5 und greift an. } )
+( 11. f3?! { 11...Sh5 greift deinen Lf4 an, und dein Königsflügel wird löchrig. [%cal Rf6h5] } )
 *

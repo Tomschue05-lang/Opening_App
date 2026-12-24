@@ -1,21 +1,25 @@
 [Event "Gegen 1...f5: Holländisch"]
 [Result "*"]
 
-1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem Damenbauern.] }
-1... f5 { Schwarz kontrolliert e4, schwächt aber die Diagonale e8-h5. }
-2. Bf4 { Der Läufer kontrolliert e5. [%cal Gf4e5] [%hint Entwickle den Läufer vor der Bauernkette.] }
-2... Nf6 { Schwarz kontrolliert e4. }
-3. e3 { Du stützt d4 und öffnest dem Lf1 den Weg. [%cal Gf1d3] [%hint Nimm mit dem e-Bauern Einfluss auf die Mitte.] }
+1. d4 { Du nimmst die Mitte. Dein Plan: erst der Läufer, dann e3 und c3, später ein Springer nach e5. [%cal Gc1f4] [%hint Welcher Mittelbauer gibt deinem Damenläufer den Weg nach draußen?] }
+1... f5 { Schwarz greift nach e4, lockert aber seinen Königsflügel. [%cal Rf5e4] }
+2. Bf4 { Der Läufer kommt vor e3 raus und kontrolliert e5. [%cal Gf4e5] [%hint Welche Figur sichert dir das Feld e5?] }
+2... Nf6 { Schwarz verstärkt den Griff nach e4. [%cal Rf6e4] }
+3. e3 { d4 bekommt Halt, und der Lf1 wird frei. [%cal Ge3d4,Gf1d3] [%hint Wie stützt du d4, jetzt wo der Läufer draußen ist?] }
 3... e6 { Schwarz stützt f5. }
-4. Nf3 { Du entwickelst und kontrollierst e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+4. Nf3 { Lf4 und Sf3 bewachen e5 gemeinsam. [%cal Gf3e5,Gf4e5] [%hint Welche Figur bewacht e5 noch einmal?] }
 4... Be7 { Schwarz macht die Rochade frei. }
-5. Bd3 { Dein Läufer greift f5 an. [%cal Gd3f5] [%hint Entwickle den weißfeldrigen Läufer.] }
-5... O-O { Schwarz ist sicher. }
-6. h3 { Du schaffst dem Lf4 ein Rückzugsfeld auf h2. [%cal Gf4h2] [%hint Ein ruhiger Zug mit dem h-Bauern hilft hier.] }
-6... b6 { Schwarz stellt den Läufer nach b7 gegen e4. }
-7. Nbd2 { Du entwickelst und stützt e4. [%cal Gd2e4] [%hint Entwickle den Damenspringer.] }
-7... Bb7 { Schwarz kontrolliert e4. }
-8. c3 { Du stützt d4. [%cal Gc3d4] [%hint Ein ruhiger Zug mit dem c-Bauern hilft hier.] }
-8... Qe8 { Schwarz will mit der Dame nach g6 oder h5. }
-9. O-O { Dein König ist sicher. Danach kommt e4. [%cal Ge3e4] [%hint Bring den König in Sicherheit.] }
+5. Bd3 { Hier stört kein g6: Der Läufer drückt direkt gegen f5. [%cal Gd3f5] [%hint Gegen welchen Bauern kann dein Läufer drücken?] }
+( 5. c4 { Auch gut: Du nimmst mehr Raum. } )
+( 5. Be2 { Auch gut, ruhiger und ohne Druck auf f5. } )
+5... O-O { Schwarz rochiert. }
+6. h3 { Kommt ...Sh5, weicht dein Läufer nach h2 aus. [%cal Gf4h2,Rf6h5] [%hint Wohin kann der Läufer fliehen, wenn ein Springer ihn jagt?] }
+6... b6 { Der Läufer soll nach b7 und e4 bewachen. [%cal Rc8b7] }
+7. Nbd2 { Der Springer kämpft um e4, wo Schwarz seinen Springer will. [%cal Gd2e4] [%hint Welche Figur streitet um e4?] }
+7... Bb7 { Auch der Läufer bewacht jetzt e4. [%cal Rb7e4] }
+8. c3 { c3 sichert d4, auch falls ...c5 kommt. [%cal Gc3d4] [%hint Wie sicherst du d4 gegen einen Flügelstoß?] }
+8... Qe8 { Die Dame will nach h5 oder g6 zum Königsflügel. [%cal Re8h5] }
+9. O-O { Der König ist sicher, danach bereitest du e4 vor. [%cal Gf1e1,Ge3e4] [%hint Sichere den König, bevor du die Mitte öffnest.] }
+( 9. Ne5?! { 9...d6 jagt den Springer sofort wieder weg. Erst rochieren. [%csl Re5] } )
+( 9. Qe2 { Auch gut: Du hältst dir die lange Rochade offen. } )
 *

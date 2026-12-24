@@ -1,19 +1,23 @@
 [Event "London System: 2...Sc6: Fesselung mit ...Lg4 und 6.h3"]
 [Result "*"]
 
-1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem Damenbauern.] }
-1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
-2. Bf4 { Der Läufer kommt vor die Bauernkette. [%cal Gc1f4] [%hint Entwickle den Läufer vor der Bauernkette.] }
-2... Nc6 { Schwarz entwickelt früh und greift d4 an. [%cal Rc6d4] }
-3. e3 { Der Bauer deckt d4 und befreit den Lf1. [%cal Ge3d4] [%hint Stütze dein Zentrum und öffne den Königsläufer.] }
-3... Nf6 { Schwarz entwickelt und kontrolliert e4. }
-4. Nf3 { Entwicklung mit Deckung von d4. [%cal Gf3d4] [%hint Bring den Königsspringer heraus.] }
-4... Bg4 { Schwarz fesselt deinen Sf3. }
-5. Be2 { So löst sich die Fesselung auf deinen Springer. [%cal Ge2f3] [%hint Hebe die Fesselung mit dem Läufer auf.] }
-( 5. Nbd2 )
+1. d4 { Du nimmst die Mitte. Dein Plan: erst der Läufer, dann e3 und c3, später ein Springer nach e5. [%cal Gc1f4] [%hint Welcher Mittelbauer gibt deinem Damenläufer den Weg nach draußen?] }
+1... d5 { Schwarz hält dagegen und verhindert, dass du einfach e4 spielst. [%cal Rd5e4] }
+2. Bf4 { Erst der Läufer, dann e3, sonst bleibt er eingesperrt. Von f4 schielt er auf c7 und kontrolliert e5. [%cal Gf4c7,Gf4e5] [%hint Welche Figur muss raus, bevor der e-Bauer die Tür schließt?] }
+( 2. e3 { Auch gut, aber ein anderes System: Dein Damenläufer bleibt vorerst hinter e3. } )
+2... Nc6 { Der Springer versperrt den eigenen c-Bauern: Ein schnelles ...c5 fällt weg. [%cal Rc6d4] }
+3. e3 { d4 wird gedeckt, und der Lf1 kann raus. [%cal Ge3d4,Gf1d3] [%hint Wie stützt du d4 und öffnest den zweiten Läufer?] }
+( 3. c4 { Auch gut: Schwarz kann mit ...c6 nicht stützen, also greift c4 sofort an. } )
+3... Nf6 { Schwarz entwickelt und bewacht e4. [%cal Rf6e4] }
+4. Nf3 { Der Springer deckt d4 und schaut nach e5. [%cal Gf3e5] [%hint Welche Figur kann d4 decken und e5 ansehen?] }
+4... Bg4 { Schwarz fesselt deinen Sf3 an die Dame und schwächt deine Kontrolle über e5. [%cal Rg4d1] }
+5. Be2 { Der Läufer löst die Fesselung: Jetzt darf der Sf3 wieder ziehen. [%cal Ge2f3] [%hint Wie nimmst du der Fesselung die Kraft?] }
+( 5. Nbd2 { Auch gut: Der zweite Springer deckt f3. } )
 5... e6 { Schwarz stützt d5 und öffnet dem Lf8 den Weg. }
-6. h3 { Frag den Läufer, ob er auf g4 bleiben will. [%cal Gh3g4] [%hint Stell dem fesselnden Läufer eine Frage.] }
-( 6. O-O )
+6. h3 { Der Läufer muss sich entscheiden: auf f3 tauschen oder zurückweichen. [%cal Gh3g4] [%hint Stelle dem fesselnden Läufer eine Frage.] }
+( 6. O-O { Auch gut: Du rochierst zuerst. } )
 6... Bh5 { Schwarz hält die Fesselung. }
-7. Nbd2 { Der zweite Springer deckt f3 und stützt das Zentrum. [%cal Gd2f3] [%hint Verstärke den Springer, ohne den c-Bauern zu versperren.] }
+7. Nbd2 { Ohne ...c5 braucht d4 kein c3, und c4 bleibt als Hebel. [%cal Gc2c4] [%hint Wie entwickelst du den Damenspringer, ohne den c-Bauern zu verstellen?] }
+( 7. g4?! { 7...Lg6, und du hast deinen Königsflügel ohne Not geschwächt. } )
+( 7. Ne5 { Auch gut: Der Springer bricht die Fesselung, Schwarz tauscht auf e2. } )
 *

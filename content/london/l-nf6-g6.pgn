@@ -1,19 +1,21 @@
 [Event "Gegen 1...Sf6: ...g6"]
 [Result "*"]
 
-1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem Damenbauern.] }
-1... Nf6 { Schwarz kontrolliert e4 und wartet ab. }
-2. Bf4 { Der Läufer kommt vor die Bauernkette. [%cal Gc1f4] [%hint Entwickle den Läufer vor der Bauernkette.] }
-2... g6 { Schwarz will den Läufer nach g7 stellen. }
-3. Nf3 { Du entwickelst und kontrollierst e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
-3... Bg7 { Schwarz macht die Rochade frei. Zieht der Sf6 weg, drückt der Läufer auf d4. }
-4. e3 { Du stützt d4 und den Lf4. [%cal Ge3d4] [%hint Nimm mit dem e-Bauern Einfluss auf die Mitte.] }
-4... O-O { Schwarz ist sicher. }
-5. h3 { h3 sichert den Läufer f4. [%cal Gh3g4] [%hint Gib dem Läufer ein Rückzugsfeld.] }
-5... d6 { Schwarz nimmt deinem Läufer e5. }
-6. Be2 { Gegen g6 steht der Läufer auf e2 gut, dann rochierst du. [%cal Ge1g1] [%hint Bereite die Königssicherheit vor.] }
-6... Nbd7 { Schwarz bereitet e5 vor. }
-7. c3 { Du stützt d4 gegen c5 und e5. [%cal Gc3d4] [%hint Ein ruhiger Zug mit dem c-Bauern hilft hier.] }
-7... c5 { Schwarz greift d4 an. }
-8. Nbd2 { Du entwickelst und hältst die Mitte. [%cal Gd2c4] [%hint Entwickle den Damenspringer.] }
+1. d4 { Du nimmst die Mitte. Dein Plan: erst der Läufer, dann e3 und c3, später ein Springer nach e5. [%cal Gc1f4] [%hint Welcher Mittelbauer gibt deinem Damenläufer den Weg nach draußen?] }
+1... Nf6 { Schwarz wartet mit ...d5 und bewacht e4. [%cal Rf6e4] }
+2. Bf4 { Erst der Läufer, dann e3: So bleibt er außerhalb der eigenen Bauern. [%cal Gf4c7,Gf4e5] [%hint Welche Figur muss vor dem e-Bauern ziehen?] }
+2... g6 { Schwarz plant ...Lg7 gegen deine Mitte. [%cal Rf8g7] }
+3. Nf3 { Der Springer deckt d4 und kontrolliert e5. [%cal Gf3e5] [%hint Welche Figur deckt d4 und sieht e5?] }
+3... Bg7 { Der Läufer zielt auf d4, sobald der Sf6 wegzieht. }
+4. e3 { d4 bekommt Halt gegen den Lg7, und der Lf4 ist schon draußen. [%cal Ge3d4] [%hint Wie stützt du das Feld, auf das der Läufer zielt?] }
+4... O-O { Schwarz bringt den König in Sicherheit. }
+5. h3 { Kommt ...Sh5, weicht dein Läufer nach h2 aus. [%cal Gf4h2,Rf6h5] [%hint Wohin kann der Läufer fliehen, wenn ein Springer ihn jagt?] }
+5... d6 { Schwarz bereitet ...e5 vor, seinen Hauptstoß gegen dein London. [%cal Re7e5] }
+6. Be2 { Auf d3 liefe er gegen g6 auf, von e2 aus bist du schnell rochiert. [%cal Ge1g1] [%hint Wo steht der Läufer, wenn g6 die Diagonale verstellt?] }
+( 6. Bc4 { Auch gut: Der Läufer schaut auf f7. } )
+6... Nbd7 { Der Springer unterstützt ...e5. [%cal Re7e5] }
+7. c3 { c3 hält d4, gleich ob Schwarz ...c5 oder ...e5 spielt. [%cal Gc3d4] [%hint Welcher Bauer macht die Mitte gegen beide Stöße stabil?] }
+7... c5 { Schwarz greift d4 vom Flügel an. [%cal Rc5d4] }
+8. Nbd2 { Der Springer stützt e4, und dein Block c3, d4, e3 bleibt stehen. [%cal Gd2e4] [%hint Welche Figur fehlt noch in deinem Aufbau?] }
+( 8. dxc5?! { 8...Sxc5 aktiviert den Springer, und Schwarz bekommt freies Spiel. } )
 *

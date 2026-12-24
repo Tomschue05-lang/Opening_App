@@ -1,20 +1,22 @@
 [Event "London System: Gegen ...g6: h3, Le2 und 7.a4"]
 [Result "*"]
 
-1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem Damenbauern.] }
-1... g6 { Der Läufer soll von g7 ins Zentrum drücken. [%cal Rf8g7] }
-2. Bf4 { Läufer raus, bevor die Bauern ihn einschließen. [%cal Gf4c7] [%hint Entwickle den Damenläufer nach vorn.] }
-2... Bg7 { Schwarz drückt auf d4. }
-3. e3 { So hält d4 gegen den Lg7 stand. [%cal Ge3d4] [%hint Stütze das Feld, auf das der Läufer zielt.] }
-3... d6 { Schwarz nimmt deinem Läufer e5. }
-4. Nf3 { Der Springer verstärkt d4 und beobachtet e5. [%cal Gf3e5] [%hint Bring den Königsspringer ins Spiel.] }
-4... Nf6 { Schwarz kontrolliert e4. Droht: Sh5 gegen deinen Läufer. [%cal Rf6h5] }
-5. h3 { Dein Lf4 bekommt h2 als Rückzug vor ...Sh5. [%cal Gf4h2] [%hint Schaff deinem Läufer ein Rückzugsfeld.] }
-( 5. Bd3 )
-5... O-O { Schwarz ist sicher. }
-6. Be2 { Ruhig entwickeln, danach geht es in die Rochade. [%cal Ge1g1] [%hint Bereite die Königssicherheit vor.] }
-6... Nbd7 { Schwarz bereitet e5 vor. }
-7. a4 { Du bremst den schwarzen Vorstoß am Damenflügel. [%cal Ga4b5] [%hint Nimm Schwarz Raum am Rand.] }
-7... b6 { Schwarz will den Läufer nach b7 stellen. }
-8. O-O { König in Sicherheit, als Nächstes folgt der Damenspringer. [%cal Gb1d2] [%hint Jetzt ist es Zeit für den König.] }
+1. d4 { Du nimmst die Mitte. Dein Plan: erst der Läufer, dann e3 und c3, später ein Springer nach e5. [%cal Gc1f4] [%hint Welcher Mittelbauer gibt deinem Damenläufer den Weg nach draußen?] }
+1... g6 { Schwarz wartet mit dem Zentrum und will mit ...Lg7 auf d4 drücken. [%cal Rf8g7] }
+2. Bf4 { Der Läufer zieht raus, bevor deine Bauern ihn einschließen. [%cal Gf4c7] [%hint Welche Figur muss vor dem e-Bauern ziehen?] }
+2... Bg7 { Der Läufer zielt auf d4. [%cal Rg7d4] }
+3. e3 { d4 bekommt Halt gegen den Lg7. [%cal Ge3d4] [%hint Wie stützt du das Feld, auf das der Läufer zielt?] }
+3... d6 { Schwarz bereitet ...e5 vor. [%cal Re7e5] }
+4. Nf3 { Der Springer verstärkt d4 und bewacht e5. [%cal Gf3e5] [%hint Welche Figur kann d4 und e5 zugleich kontrollieren?] }
+4... Nf6 { Der Springer will später mit ...Sh5 deinen Läufer jagen. [%cal Rf6h5] }
+5. h3 { Dein Läufer bekommt h2 und lässt sich nicht einfach abtauschen. [%cal Gf4h2] [%hint Schaffe deinem Läufer ein Rückzugsfeld.] }
+( 5. Bd3 { Auch gut, doch g6 macht den Läufer dort stumpf. } )
+5... O-O { Schwarz bringt den König in Sicherheit. }
+6. Be2 { Von e2 aus stört kein g6, und du rochierst schnell. [%cal Ge1g1] [%hint Wo steht der Läufer, wenn g6 die Diagonale verstellt?] }
+6... Nbd7 { Schwarz bereitet ...e5 vor. [%cal Re7e5] }
+7. a4 { Kein Angriff am Königsflügel nötig: a4 nimmt Raum am Damenflügel und bremst ...b5. [%cal Ga4b5] [%hint Wo findest du gegen ...g6 mehr Raum als beim König?] }
+( 7. c3 { Auch gut: Du stützt erst d4. } )
+( 7. O-O { Auch gut: Du rochierst zuerst. } )
+7... b6 { Schwarz will den Läufer nach b7 stellen. [%cal Rc8b7] }
+8. O-O { Der König ist sicher, als Nächstes folgt der Damenspringer. [%cal Gb1d2] [%hint Sichere zuerst den König.] }
 *

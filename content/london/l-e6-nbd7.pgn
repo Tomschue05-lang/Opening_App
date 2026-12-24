@@ -1,23 +1,29 @@
 [Event "Gegen 1...d5: ...e6, ...Sbd7"]
 [Result "*"]
 
-1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem Damenbauern.] }
-1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
-2. Bf4 { Der Läufer kommt vor die Bauernkette. [%cal Gc1f4] [%hint Entwickle den Läufer vor der Bauernkette.] }
-2... Nf6 { Schwarz entwickelt und kontrolliert e4. }
-3. e3 { Du stützt d4 und öffnest dem Lf1 den Weg. [%cal Gf1d3] [%hint Nimm mit dem e-Bauern Einfluss auf die Mitte.] }
-3... e6 { Schwarz stützt d5, der Lc8 bleibt eingesperrt. }
-4. Nf3 { Du entwickelst und kontrollierst e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
-4... Bd6 { Schwarz will deinen Lf4 tauschen. Droht: Lxf4. [%cal Rd6f4] }
-5. Bg3 { Du lässt Schwarz tauschen, dann öffnet hxg3 deine h-Linie. [%cal Gh2g3] [%hint Der Läufer weicht dem Tausch aus.] }
-5... O-O { Schwarz ist sicher. }
-6. Nbd2 { Du entwickelst und stützt e4. [%cal Gd2e4] [%hint Entwickle den Damenspringer.] }
-6... Nbd7 { Schwarz bereitet c5 oder e5 vor. }
-7. c3 { Du stützt d4. [%cal Gc3d4] [%hint Ein ruhiger Zug mit dem c-Bauern hilft hier.] }
-7... b6 { Schwarz will den Läufer nach b7 stellen. }
-8. Bd3 { Dein Läufer schaut nach h7. [%cal Gd3h7] [%hint Entwickle den weißfeldrigen Läufer.] }
-8... Bb7 { Schwarz stützt d5. Öffnet sich die Diagonale, schaut der Läufer nach e4. }
-9. Qe2 { Die Dame bereitet e4 vor. [%cal Gd1e2] [%hint Die Dame bereitet e4 vor.] }
-9... Re8 { Schwarz bereitet e5 vor. }
-10. Ne5 { Der Springer setzt sich fest, bevor Schwarz ...e5 oder ...Se4 spielt. [%cal Ge5f7,Ge5d7] [%hint Besetze das beste Feld im Zentrum.] }
-( 10. O-O { Erlaubt Schwarz ...e5 mit gutem Spiel. [%cal Re6e5] } ) *
+1. d4 { Du nimmst die Mitte. Dein Plan: erst der Läufer, dann e3 und c3, später ein Springer nach e5. [%cal Gc1f4] [%hint Welcher Mittelbauer gibt deinem Damenläufer den Weg nach draußen?] }
+1... d5 { Schwarz hält dagegen und verhindert, dass du einfach e4 spielst. [%cal Rd5e4] }
+2. Bf4 { Erst der Läufer, dann e3, sonst bleibt er eingesperrt. Von f4 schielt er auf c7 und kontrolliert e5. [%cal Gf4c7,Gf4e5] [%hint Welche Figur muss raus, bevor der e-Bauer die Tür schließt?] }
+( 2. e3 { Auch gut, aber ein anderes System: Dein Damenläufer bleibt vorerst hinter e3. } )
+2... Nf6 { Schwarz entwickelt und bewacht e4. [%cal Rf6e4] }
+3. e3 { Der Läufer ist draußen, also darf e3: d4 bekommt Halt, und der Lf1 wird frei. [%cal Ge3d4,Gf1d3] [%hint Wie stützt du d4 und öffnest gleich den zweiten Läufer?] }
+3... e6 { Schwarz stützt d5 und öffnet dem Lf8 den Weg. Sein Lc8 bleibt dafür eingesperrt. }
+4. Nf3 { Der Springer deckt d4 und schaut nach e5, deinem Wunschfeld. [%cal Gf3e5] [%hint Welche Figur kann zugleich d4 decken und e5 ansehen?] }
+4... Bd6 { Schwarz will deinen Lf4 tauschen, weil er e5 mit bewacht. [%cal Rd6f4] }
+5. Bg3 { Du bietest den Tausch zu deinen Bedingungen: Nach ...Lxg3 öffnet hxg3 deinem Turm die h-Linie. [%cal Gh2g3] [%hint Weiche auf der Diagonale aus. Was bekommst du, wenn Schwarz trotzdem tauscht?] }
+( 5. Bxd6 { Auch gut, doch Lg3 lässt Schwarz die Wahl und behält die Spannung. } )
+( 5. Nbd2 { Auch gut: Nach ...Lxf4 exf4 bewacht dein Bauer e5. } )
+5... O-O { Schwarz bringt den König in Sicherheit und wartet ab. }
+6. Nbd2 { Der Springer geht nach d2, damit dein c-Bauer noch ziehen kann. [%cal Gc2c3] [%hint Wohin kann der Damenspringer, ohne den c-Bauern zu verstellen?] }
+6... Nbd7 { Der Springer hilft bei ...e5 oder ...c5, um das Feld e5 zurückzuholen. [%cal Re6e5] }
+7. c3 { Noch ist ...c5 nicht da, doch c3 hält die Mitte schon jetzt stabil. [%cal Gc3d4] [%hint Welcher Bauer baut die Pyramide fertig?] }
+( 7. e4? { Noch nicht: 7...Sxe4 8.Sxe4 dxe4 kostet dich einen Bauern. } )
+( 7. c4 { Auch gut: Ohne ...c5 kannst du selbst gegen d5 drücken. } )
+7... b6 { Schwarz will seinen eingesperrten Lc8 über b7 befreien. [%cal Rc8b7] }
+8. Bd3 { Der Läufer kontrolliert e4 und zielt weiter nach h7. [%cal Gd3h7] [%hint Wo steht dein Läufer, damit er zum schwarzen König schaut?] }
+8... Bb7 { Der Läufer stützt d5 und wartet, bis seine Diagonale aufgeht. }
+9. Qe2 { Die Dame hilft bei e4 und macht die lange Rochade möglich. [%cal Ge3e4,Ge1c1] [%hint Welche Figur fehlt noch, bevor du lang rochieren kannst?] }
+9... Re8 { Schwarz bereitet seinen Befreiungsstoß ...e5 vor. [%cal Re6e5] }
+10. Ne5 { Jetzt, sonst kommt ...e5. Der Springer steht dort, gestützt von Lf4 und d4. [%cal Gf2f4] [%hint Schwarz will ...e5. Welches Feld besetzt du vorher?] }
+( 10. O-O?! { Zu lahm: 10...Lxg3 11.hxg3 e5, und Schwarz bekommt seinen Befreiungsstoß. [%cal Re6e5] } )
+*

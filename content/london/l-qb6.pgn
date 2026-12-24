@@ -1,21 +1,30 @@
 [Event "Gegen 1...d5: ...Sf6, ...c5, ...Db6"]
 [Result "*"]
 
-1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem Damenbauern.] }
-1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
-2. Bf4 { Der Läufer kommt vor die Bauernkette. [%cal Gc1f4] [%hint Entwickle den Läufer vor der Bauernkette.] }
-2... Nf6 { Schwarz entwickelt und kontrolliert e4. }
-3. e3 { Du stützt d4 und öffnest dem Lf1 den Weg. [%cal Gf1d3] [%hint Nimm mit dem e-Bauern Einfluss auf die Mitte.] }
-3... c5 { Schwarz greift d4 sofort an. Droht: cxd4. [%cal Rc5d4] }
-4. c3 { c3 stützt d4 und macht deiner Dame das Feld b3 frei. [%cal Gc3d4] [%hint Stütze d4 mit einem Bauern.] }
-4... Qb6 { Schwarz greift b2 an. Droht: Dxb2. [%cal Rb6b2] }
-5. Qb3 { Die Damen werden getauscht, b2 ist sicher. [%cal Gb3b6] [%hint Biete den Damentausch an.] }
-5... c4 { Schwarz jagt deine Dame. Droht: cxb3. [%cal Rc4b3] }
-6. Qxb6 { Du tauschst die Damen und gibst Schwarz Doppelbauern. [%hint Schlag die Dame mit der Dame.] }
-6... axb6 { Schwarz nimmt zurück und öffnet die a-Linie. }
-7. Nd2 { Du bereitest e4 vor, dann fällt die schwarze Mitte. [%cal Ge3e4] [%hint Entwickle den Damenspringer.] }
-7... e6 { Schwarz stützt d5. }
-8. Ngf3 { Du entwickelst und kontrollierst e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
-8... b5 { Schwarz nimmt Raum und will ...b4. }
-9. a3 { Du bremst ...b4. [%cal Ga3b4] [%hint Verhindere den Vorstoß ...b4.] }
+1. d4 { Du nimmst die Mitte. Dein Plan: erst der Läufer, dann e3 und c3, später ein Springer nach e5. [%cal Gc1f4] [%hint Welcher Mittelbauer gibt deinem Damenläufer den Weg nach draußen?] }
+1... d5 { Schwarz hält dagegen und verhindert, dass du einfach e4 spielst. [%cal Rd5e4] }
+2. Bf4 { Erst der Läufer, dann e3, sonst bleibt er eingesperrt. Von f4 schielt er auf c7 und kontrolliert e5. [%cal Gf4c7,Gf4e5] [%hint Welche Figur muss raus, bevor der e-Bauer die Tür schließt?] }
+( 2. e3 { Auch gut, aber ein anderes System: Dein Damenläufer bleibt vorerst hinter e3. } )
+2... Nf6 { Schwarz entwickelt und bewacht e4. [%cal Rf6e4] }
+3. e3 { Der Läufer ist draußen, also darf e3: d4 bekommt Halt, und der Lf1 wird frei. [%cal Ge3d4,Gf1d3] [%hint Wie stützt du d4 und öffnest gleich den zweiten Läufer?] }
+3... c5 { Schwarz greift d4 an, und seine Dame kommt gleich nach b6. [%cal Rc5d4] }
+4. c3 { c3 deckt d4 und öffnet deiner Dame den Weg nach b3. [%cal Gc3d4,Gd1b3] [%hint Welcher Bauer hält d4 und öffnet deiner Dame einen Weg?] }
+4... Qb6 { Der Preis für Lf4: Der Läufer deckt b2 nicht mehr, und die Dame greift an. [%cal Rb6b2] }
+5. Qb3 { Dame gegen Dame: b2 ist gedeckt, und ein Endspiel schadet dir nicht. [%cal Gb3b6] [%hint Wie deckst du b2 und bietest gleich den Tausch an?] }
+( 5. Nd2?! { b2 hängt: 5...Dxb2, und du hast wenig Spiel für den Bauern. } )
+( 5. Nf3?! { 5...Dxb2 nimmt den Bauern, deine Entwicklung gleicht das nicht aus. } )
+( 5. Qc1 { Auch gut: Die Dame deckt b2, und die Damen bleiben. } )
+( 5. b3 { Auch gut: Der Bauer geht aus der Schusslinie, dafür wird c3 weicher. } )
+5... c4 { Schwarz jagt deine Dame und nimmt Raum am Damenflügel. [%cal Rc4b3] }
+6. Qxb6 { Du tauschst: Schwarz bekommt Doppelbauern auf der b-Linie. [%hint Womit gibst du Schwarz eine schlechtere Bauernstruktur?] }
+( 6. Qc2 { Auch gut: Du behältst die Damen. } )
+( 6. Qa4+?! { 6...Sc6 7.Dc2 Lf5, und deine Dame verliert nur Zeit. } )
+6... axb6 { Schwarz bekommt dafür die halboffene a-Linie für seinen Turm. [%cal Ra8a2] }
+7. Nd2 { Der Springer greift c4 an und unterstützt später e4. [%cal Gd2c4,Ge3e4] [%hint Welche Figur kann den Bauern c4 ansehen und e4 helfen?] }
+7... e6 { Schwarz stützt d5, und damit hält auch c4. }
+8. Ngf3 { e5 bleibt auch ohne Damen dein Vorposten. [%cal Gf3e5] [%hint Welches Feld soll dein zweiter Springer ansehen?] }
+8... b5 { Schwarz stützt c4 und will mit ...b4 aufbrechen. [%cal Rb5b4] }
+9. a3 { a3 bremst ...b4: Kommt der Stoß trotzdem, schlägst du mit dem c-Bauern. [%cal Ga3b4] [%hint Wie nimmst du dem schwarzen b-Bauern den Vormarsch?] }
+( 9. a4?! { 9...Sc6 10.b3 b4 11.cxb4 c3, und Schwarz bekommt einen starken Freibauern. } )
+( 9. e4?! { 9...b4, und dein Damenflügel gerät unter Druck, bevor die Mitte zählt. [%cal Rb5b4] } )
 *

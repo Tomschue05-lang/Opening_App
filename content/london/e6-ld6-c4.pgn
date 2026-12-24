@@ -1,19 +1,23 @@
 [Event "London System: 1...e6: Läufertausch auf g3 und 8.c4"]
 [Result "*"]
 
-1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem Damenbauern.] }
-1... e6 { Schwarz wartet ab und hält sich ...d5 oder ...c5 offen. [%cal Rf8d6] }
-2. Bf4 { Der Läufer kommt heraus, bevor e3 ihn einsperrt. [%cal Gf4c7] [%hint Entwickle den Damenläufer zuerst.] }
-2... d5 { Schwarz stoppt e4. }
-3. e3 { Die Kette d4 und e3 steht fest. [%cal Ge3d4] [%hint Stütze den Damenbauern.] }
-3... Bd6 { Schwarz stellt sich deinem Lf4 entgegen. }
-4. Bg3 { Du weichst aus und bleibst auf der Diagonale. [%cal Gg3d6] [%hint Behalte den Läufer und lass Schwarz tauschen.] }
-4... Bxg3 { Schwarz tauscht und öffnet dir die h-Linie. }
-5. hxg3 { Der Doppelbauer öffnet dir die h-Linie. [%cal Gh1h7] [%hint Schlag zum Zentrum hin zurück.] }
-5... Nf6 { Schwarz entwickelt und kontrolliert e4. }
-6. Nd2 { Der Springer lässt dem c-Bauern den Weg frei. [%cal Gc2c4] [%hint Entwickle so, dass c4 noch möglich bleibt.] }
-6... Nc6 { Schwarz bereitet e5 vor. }
-7. Ngf3 { Der Springer deckt d4 und will nach e5. [%cal Gf3e5] [%hint Bring den zweiten Springer dazu.] }
-7... Qe7 { Schwarz bereitet e5 vor. }
-8. c4 { Jetzt greifst du d5 an und gewinnst Raum. [%cal Gc4d5] [%hint Fordere das schwarze Zentrum heraus.] }
+1. d4 { Du nimmst die Mitte. Dein Plan: erst der Läufer, dann e3 und c3, später ein Springer nach e5. [%cal Gc1f4] [%hint Welcher Mittelbauer gibt deinem Damenläufer den Weg nach draußen?] }
+1... e6 { Schwarz legt sich nicht fest: ...d5, ...c5 und ...Sf6 bleiben offen. }
+2. Bf4 { Der Läufer geht zuerst raus, denn nach e3 käme er nicht mehr hinaus. [%cal Gf4c7] [%hint Welche Figur muss vor dem e-Bauern ziehen?] }
+2... d5 { Schwarz besetzt die Mitte, und du bist im gewohnten Aufbau. [%cal Rd5e4] }
+3. e3 { Die Kette d4 und e3 steht, und der Lf1 wird frei. [%cal Ge3d4,Gf1d3] [%hint Wie stützt du d4, jetzt wo der Läufer draußen ist?] }
+3... Bd6 { Schwarz stellt seinen Läufer gegen deinen, um e5 zu gewinnen. [%cal Rd6f4] }
+4. Bg3 { Nimmt Schwarz auf g3, bekommst du die halboffene h-Linie. [%cal Gh2g3] [%hint Wie weichst du aus und lässt Schwarz trotzdem tauschen?] }
+( 4. Bxd6 { Auch gut, doch dein aktivster Läufer verschwindet dann. } )
+4... Bxg3 { Schwarz tauscht deinen Läufer, öffnet dir dafür die h-Linie. }
+5. hxg3 { Zum Zentrum hin: Dein Turm wirkt auf h7, ohne selbst zu ziehen. [%cal Gh1h7] [%hint Mit welchem Bauern bekommt dein Turm eine Linie?] }
+( 5. fxg3?! { e3 wird rückständig, und die h-Linie bleibt zu. Nimm zum Zentrum hin. } )
+5... Nf6 { Der Springer deckt h7 und bewacht e4. [%cal Rf6h7] }
+6. Nd2 { Der Springer geht nach d2, damit der c-Bauer frei bleibt. [%cal Gc2c4] [%hint Wohin mit dem Damenspringer, ohne den c-Bauern zu verstellen?] }
+6... Nc6 { Schwarz bereitet ...e5 vor. [%cal Re6e5] }
+7. Ngf3 { Der Springer deckt d4 und kontrolliert e5. [%cal Gf3e5] [%hint Welche Figur hält den schwarzen Stoß nach e5 auf?] }
+7... Qe7 { Die Dame unterstützt ...e5, mit dem Schwarz sich befreien will. [%cal Re6e5] }
+8. c4 { Schwarz hat kein ...c5 gespielt, also drückst du mit c4 selbst gegen d5. [%cal Gc4d5] [%hint Welcher Bauer kann d5 jetzt vom Flügel angreifen?] }
+( 8. Bd3?! { 8...e5 9.dxe5 Sxe5, und Schwarz ist befreit. } )
+( 8. c3 { Auch gut: c3 hält d4 ruhig, macht aber weniger Druck. } )
 *

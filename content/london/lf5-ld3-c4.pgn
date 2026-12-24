@@ -1,21 +1,25 @@
 [Event "London System: 2...Lf5: Läuferangebot mit 6.Ld3 und 7.c4"]
 [Result "*"]
 
-1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem Damenbauern.] }
-1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
-2. Bf4 { Der Läufer kommt vor die Bauernkette. [%cal Gc1f4] [%hint Entwickle den Läufer vor der Bauernkette.] }
-2... Bf5 { Schwarz stellt seinen Läufer aktiv heraus. [%cal Rf5c2] }
-3. e3 { Du baust ruhig, der Lf1 darf nach d3. [%cal Gf1d3] [%hint Öffne den Weg für den zweiten Läufer.] }
+1. d4 { Du nimmst die Mitte. Dein Plan: erst der Läufer, dann e3 und c3, später ein Springer nach e5. [%cal Gc1f4] [%hint Welcher Mittelbauer gibt deinem Damenläufer den Weg nach draußen?] }
+1... d5 { Schwarz hält dagegen und verhindert, dass du einfach e4 spielst. [%cal Rd5e4] }
+2. Bf4 { Erst der Läufer, dann e3, sonst bleibt er eingesperrt. Von f4 schielt er auf c7 und kontrolliert e5. [%cal Gf4c7,Gf4e5] [%hint Welche Figur muss raus, bevor der e-Bauer die Tür schließt?] }
+( 2. e3 { Auch gut, aber ein anderes System: Dein Damenläufer bleibt vorerst hinter e3. } )
+2... Bf5 { Schwarz spiegelt dich: Läufer raus, bevor ...e6 ihn einsperrt. }
+3. e3 { d4 steht fest, und Ld3 wird möglich. [%cal Ge3d4,Gf1d3] [%hint Wie öffnest du den Weg für deinen zweiten Läufer?] }
+( 3. c4 { Auch gut: Der Damenflügel ist ohne Läufer schwächer, also greift c4 an. } )
 3... e6 { Schwarz stützt d5. }
-4. Nf3 { Entwicklung zuerst, dann geht es gegen d5. [%cal Gc2c4] [%hint Bring eine Leichtfigur heraus.] }
-( 4. Bd3 )
-4... Bd6 { Schwarz bietet den Läufertausch an. Droht: Lxf4 mit Doppelbauern. [%cal Rd6f4] }
-5. Bg3 { Du weichst dem Tausch aus und lässt Schwarz wählen. [%cal Gg3d6] [%hint Zieh den Läufer auf der Diagonale zurück.] }
-5... Nf6 { Schwarz kontrolliert e4. }
-6. Bd3 { Du bietest den Tausch gegen den guten Lf5 an. [%cal Gd3f5] [%hint Stell dem schwarzen Läufer deinen entgegen.] }
-( 6. c3 )
-6... Bg6 { Schwarz will nach Lxg6 mit dem h-Bauern nehmen und die h-Linie öffnen. }
-7. c4 { Jetzt drückst du gegen d5. [%cal Gc4d5] [%hint Greif das Zentrum mit einem Flügelbauern an.] }
-7... dxc4 { Schwarz tauscht und gibt die Mitte frei. Droht: cxd3. [%cal Rc4d3] }
-8. Bxc4 { Der Läufer kommt aktiv zurück und blickt auf e6. [%cal Gc4e6] [%hint Hol den Bauern mit dem Läufer zurück.] }
+4. Nf3 { Erst entwickeln, dann gezielt gegen den Lf5 oder d5. [%cal Gf3e5] [%hint Welche Figur schaut auf dein Wunschfeld e5?] }
+( 4. Bd3 { Auch gut: Du forderst den starken Lf5 sofort heraus. } )
+4... Bd6 { Schwarz bietet den Tausch deines Läufers an. [%cal Rd6f4] }
+5. Bg3 { Schwarz darf wählen: Nimmt er auf g3, öffnet sich deine h-Linie. [%cal Gh2g3] [%hint Wie weichst du aus und lässt Schwarz trotzdem tauschen?] }
+5... Nf6 { Schwarz entwickelt und bewacht e4. [%cal Rf6e4] }
+6. Bd3 { Du tauschst deinen Läufer gegen seinen aktivsten, der nach c2 schaut. [%cal Gd3f5] [%hint Welche Figur kann den starken Lf5 herausfordern?] }
+( 6. c3 { Auch gut: Die Pyramide, der Tausch wartet. } )
+6... Bg6 { Nimmst du auf g6, nimmt Schwarz mit dem h-Bauern und bekommt die h-Linie. }
+7. c4 { Kein ...c5 greift d4 an, also drückst du selbst gegen d5. [%cal Gc4d5] [%hint Welcher Flügelbauer greift d5 jetzt an?] }
+( 7. Bxg6 { Auch gut: Du tauschst sofort. } )
+( 7. O-O { Auch gut: Du rochierst und wartest mit c4. } )
+7... dxc4 { Schwarz löst die Spannung und greift deinen Ld3 an. [%cal Rc4d3] }
+8. Bxc4 { Der Läufer zielt aktiv auf e6, und dein Bauer d4 hält die Mitte. [%cal Gc4e6] [%hint Womit holst du den Bauern zurück und stellst die Figur aktiv?] }
 *

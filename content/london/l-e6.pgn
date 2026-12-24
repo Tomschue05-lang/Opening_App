@@ -1,19 +1,25 @@
 [Event "Gegen 1...d5: ...e6, ...Ld6"]
 [Result "*"]
 
-1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem Damenbauern.] }
-1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
-2. Bf4 { Der Läufer kommt vor die Bauernkette. [%cal Gc1f4] [%hint Entwickle den Läufer vor der Bauernkette.] }
-2... Nf6 { Schwarz entwickelt und kontrolliert e4. }
-3. e3 { Du stützt d4 und öffnest dem Lf1 den Weg. [%cal Gf1d3] [%hint Nimm mit dem e-Bauern Einfluss auf die Mitte.] }
-3... e6 { Schwarz stützt d5, der Lc8 bleibt eingesperrt. }
-4. Nf3 { Du entwickelst und kontrollierst e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
-4... Bd6 { Schwarz will deinen Lf4 tauschen. Droht: Lxf4. [%cal Rd6f4] }
-5. Bg3 { Der Läufer weicht dem Tausch auf d6 aus. [%cal Gf4g3] [%hint Der Läufer weicht dem Tausch aus.] }
-5... O-O { Schwarz ist sicher. }
-6. Nbd2 { Du entwickelst und stützt e4. [%cal Gd2e4] [%hint Entwickle den Damenspringer.] }
-6... c5 { Schwarz greift d4 an. Droht: cxd4. [%cal Rc5d4] }
-7. c3 { Dein Bauer stützt d4. [%cal Gc3d4] [%hint Stütze d4 mit einem Bauern.] }
-7... Nc6 { Schwarz greift d4 noch einmal an. }
-8. Bd3 { Dein Läufer schaut nach h7. Der Plan ist Se5 und f4. [%cal Gd3h7,Gf3e5] [%hint Entwickle den weißfeldrigen Läufer.] }
+1. d4 { Du nimmst die Mitte. Dein Plan: erst der Läufer, dann e3 und c3, später ein Springer nach e5. [%cal Gc1f4] [%hint Welcher Mittelbauer gibt deinem Damenläufer den Weg nach draußen?] }
+1... d5 { Schwarz hält dagegen und verhindert, dass du einfach e4 spielst. [%cal Rd5e4] }
+2. Bf4 { Erst der Läufer, dann e3, sonst bleibt er eingesperrt. Von f4 schielt er auf c7 und kontrolliert e5. [%cal Gf4c7,Gf4e5] [%hint Welche Figur muss raus, bevor der e-Bauer die Tür schließt?] }
+( 2. e3 { Auch gut, aber ein anderes System: Dein Damenläufer bleibt vorerst hinter e3. } )
+2... Nf6 { Schwarz entwickelt und bewacht e4. [%cal Rf6e4] }
+3. e3 { Der Läufer ist draußen, also darf e3: d4 bekommt Halt, und der Lf1 wird frei. [%cal Ge3d4,Gf1d3] [%hint Wie stützt du d4 und öffnest gleich den zweiten Läufer?] }
+3... e6 { Schwarz stützt d5 und öffnet dem Lf8 den Weg. Sein Lc8 bleibt dafür eingesperrt. }
+4. Nf3 { Der Springer deckt d4 und schaut nach e5, deinem Wunschfeld. [%cal Gf3e5] [%hint Welche Figur kann zugleich d4 decken und e5 ansehen?] }
+4... Bd6 { Schwarz will deinen Lf4 tauschen, weil er e5 mit bewacht. [%cal Rd6f4] }
+5. Bg3 { Du bietest den Tausch zu deinen Bedingungen: Nach ...Lxg3 öffnet hxg3 deinem Turm die h-Linie. [%cal Gh2g3] [%hint Weiche auf der Diagonale aus. Was bekommst du, wenn Schwarz trotzdem tauscht?] }
+( 5. Bxd6 { Auch gut, doch Lg3 lässt Schwarz die Wahl und behält die Spannung. } )
+( 5. Nbd2 { Auch gut: Nach ...Lxf4 exf4 bewacht dein Bauer e5. } )
+5... O-O { Schwarz bringt den König in Sicherheit und wartet ab. }
+6. Nbd2 { Der Springer geht nach d2, damit dein c-Bauer noch ziehen kann. [%cal Gc2c3] [%hint Wohin kann der Damenspringer, ohne den c-Bauern zu verstellen?] }
+6... c5 { Der typische Hebel: Schwarz greift d4 vom Flügel an. [%cal Rc5d4] }
+7. c3 { Die Pyramide: c3 und e3 halten d4, damit dein Zentrum nicht zerfällt. [%cal Gc3d4] [%hint Wie hält ein zweiter Bauer die Mitte gegen ...c5?] }
+( 7. dxc5 { Auch gut, doch du gibst die Spannung auf. Die Linie hält lieber d4 fest. } )
+7... Nc6 { Ein zweiter Angreifer auf d4. Der Springer hilft außerdem bei ...e5. [%cal Rc6d4] }
+8. Bd3 { Der Läufer zielt nach h7 und wacht über e4. Se5 und der Angriff folgen. [%cal Gd3h7,Gf3e5] [%hint Welches Feld vor dem schwarzen König willst du ins Visier nehmen?] }
+( 8. e4?? { Viel zu früh: 8...Lxg3 9.hxg3 dxe4, und dein Sf3 ist angegriffen. Du verlierst Material. } )
+( 8. Ne5 { Auch gut: Der Springer besetzt den Vorposten sofort. } )
 *

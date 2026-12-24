@@ -1,16 +1,22 @@
 [Event "London System: 3...Lf5 4.c4: Turm nach c1"]
 [Result "*"]
 
-1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Besetze das Zentrum mit dem Damenbauern.] }
-1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
-2. Bf4 { Der Läufer kommt vor die Bauernkette. [%cal Gc1f4] [%hint Entwickle den Läufer vor der Bauernkette.] }
-2... Nc6 { Schwarz entwickelt früh und greift d4 an. [%cal Rc6d4] }
-3. e3 { Der Bauer deckt d4 und befreit den Lf1. [%cal Ge3d4] [%hint Stütze dein Zentrum und öffne den Königsläufer.] }
-3... Bf5 { Schwarz entwickelt den Läufer und zielt auf c2. [%cal Rf5c2] }
-4. c4 { Du greifst d5 an, bevor Schwarz sich einrichtet. [%cal Gc4d5] [%hint Greif d5 vom Flügel aus an.] }
-( 4. Nf3 )
-4... e6 { Schwarz stützt d5. Droht: g5 gegen deinen Läufer. [%cal Rg7g5] }
-5. Nc3 { Der Springer vermehrt den Druck gegen d5. [%cal Gc3d5] [%hint Bring eine Figur, die d5 angreift.] }
-5... Bb4 { Schwarz fesselt den Sc3. }
-6. Rc1 { Der Turm deckt c3, so bleibt deine Bauernstruktur gesund. [%cal Gc1c3] [%hint Bereite dich auf den Tausch am Damenflügel vor.] }
+1. d4 { Du nimmst die Mitte. Dein Plan: erst der Läufer, dann e3 und c3, später ein Springer nach e5. [%cal Gc1f4] [%hint Welcher Mittelbauer gibt deinem Damenläufer den Weg nach draußen?] }
+1... d5 { Schwarz hält dagegen und verhindert, dass du einfach e4 spielst. [%cal Rd5e4] }
+2. Bf4 { Erst der Läufer, dann e3, sonst bleibt er eingesperrt. Von f4 schielt er auf c7 und kontrolliert e5. [%cal Gf4c7,Gf4e5] [%hint Welche Figur muss raus, bevor der e-Bauer die Tür schließt?] }
+( 2. e3 { Auch gut, aber ein anderes System: Dein Damenläufer bleibt vorerst hinter e3. } )
+2... Nc6 { Der Springer versperrt den eigenen c-Bauern: Ein schnelles ...c5 fällt weg. [%cal Rc6d4] }
+3. e3 { d4 wird gedeckt, und der Lf1 kann raus. [%cal Ge3d4,Gf1d3] [%hint Wie stützt du d4 und öffnest den zweiten Läufer?] }
+( 3. c4 { Auch gut: Schwarz kann mit ...c6 nicht stützen, also greift c4 sofort an. } )
+3... Bf5 { Der Läufer kommt raus und schielt auf c2. [%cal Rf5c2] }
+4. c4 { Der Sc6 versperrt ...c6, also greifst du d5 sofort an. [%cal Gc4d5] [%hint Welcher Bauer drückt jetzt am stärksten gegen d5?] }
+( 4. Nf3 { Auch gut: Du entwickelst zuerst. } )
+4... e6 { Schwarz stützt d5. }
+5. Nc3 { Der Springer verstärkt den Druck gegen d5. [%cal Gc3d5] [%hint Welche Figur kann d5 zusätzlich angreifen?] }
+( 5. Nf3?! { 5...Sb4 droht auf c2, und du musst den Springer an den Rand stellen. [%cal Rc6b4] } )
+( 5. a3 { Auch gut: a3 verhindert ...Sb4. } )
+5... Bb4 { Schwarz fesselt den Sc3 an deinen König. [%cal Rb4e1] }
+6. Rc1 { Der Turm deckt c3 vorab: Nach ...Lxc3+ kannst du ohne Doppelbauern schlagen. [%cal Gc1c3] [%hint Wie deckst du c3, bevor Schwarz dort tauscht?] }
+( 6. cxd5 { Auch gut: Nach ...Lxc3+ 7.bxc3 wächst deine Mitte. } )
+( 6. Qb3?! { 6...a5 vertreibt deine Dame bald wieder. Der Turmzug ist klarer. [%csl Ra4] } )
 *
