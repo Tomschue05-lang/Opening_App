@@ -1,30 +1,36 @@
 [Event "Sizilianisch Najdorf: 6.Le3 (Englischer Angriff)"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c5 { Asymmetrisch: c5 kämpft um d4, ohne e5 festzulegen. [%cal Gc5d4] [%hint Der c-Bauer zwei Felder.] }
-2. Nf3 { Weiß entwickelt und plant d4. }
-2... d6 { Dein Bauer hält e5 unter Kontrolle und öffnet den Läufer c8. [%hint Der d-Bauer ein Feld.] }
-3. d4 { Offenes Sizilianisch: Weiß öffnet die Mitte. Droht: dxc5. [%cal Rd4c5] }
-3... cxd4 { Tausch einen Flügelbauern gegen einen Zentrumsbauern. [%hint Nimm auf d4.] }
-4. Nxd4 { Weiß nimmt zurück und steht zentral. }
-4... Nf6 { Greif e4 an, bevor Weiß c4 spielt. [%cal Gf6e4] [%hint Greif e4 mit dem Springer an.] }
-5. Nc3 { Weiß deckt e4. }
-5... a6 { Najdorf: verhindert Sb5 und Lb5 und bereitet ...e5 oder ...b5 vor. [%csl Gb5] [%hint Der a-Bauer ein Feld: nimm Weiß das Feld b5.] }
-6. Be3 { Englischer Angriff: Weiß plant f3, Dd2 und g4. }
-6... e5 { Vertreib den Springer aus dem Zentrum. [%cal Ge5d4] [%hint Greif den Springer auf d4 mit einem Bauern an.] }
-7. Nb3 { Der Springer weicht aus. }
-7... Be6 { Dein Läufer kontrolliert d5, das wichtigste Feld. [%cal Ge6d5] [%hint Entwickle den Läufer, der d5 deckt.] }
-8. f3 { Weiß stützt e4 und plant g4. }
-8... Be7 { Du machst die Rochade frei. [%cal Ge8g8] [%hint Entwickle den schwarzfeldrigen Läufer.] }
-9. Qd2 { Weiß macht die lange Rochade frei. }
-9... O-O { Dein König ist sicher, dein Angriff kommt mit b5. [%cal Gb7b5] [%hint Bring den König in Sicherheit.] }
-10. O-O-O { Weiß rochiert lang, jetzt stürmen beide. }
-10... Nbd7 { Der Springer deckt f6 und kann nach b6. [%hint Entwickle den Damenspringer nach d7.] }
-11. g4 { Weiß stürmt am Königsflügel. Droht: g5. [%cal Rg4g5] }
-11... b5 { Gegenangriff! Wer zuerst kommt, gewinnt. [%cal Gb5b4] [%hint Starte deinen Bauernsturm.] }
-12. g5 { Weiß jagt den Springer. Droht: gxf6. [%cal Rg5f6] }
-12... b4 { Vertreib den Sc3, bevor du den Sf6 bewegst. [%cal Gb4c3] [%hint Greif den Springer auf c3 an.] }
-13. Ne2 { Der Springer weicht aus. Droht: gxf6. [%cal Rg5f6] }
-13... Ne8 { Der Springer rettet sich nach e8 und deckt dort g7 und d6. [%hint Weiche mit dem Springer nach hinten aus.] }
+1. e4 { Weiß besetzt die Mitte und will als Nächstes d4 dazustellen. [%cal Rd2d4] }
+1... c5 { Dein Flügelbauer kämpft um d4. Kommt dort ein weißer Bauer hin, tauschst du gegen ihn. [%cal Gc5d4] [%hint Wie hältst du Weiß von d4 ab, ohne e4 zu spiegeln?] }
+2. Nf3 { Weiß bereitet d4 vor: Nach dem Tausch kann der Springer zurückschlagen. [%cal Rd2d4] }
+2... d6 { Du nimmst Weiß e5 und öffnest deinem Lc8 den Weg, noch ohne dich festzulegen. [%cal Gd6e5] [%hint Welches Feld vor seinem e-Bauern soll Weiß nicht bekommen?] }
+3. d4 { Weiß öffnet die Mitte: Er gibt seinen d-Bauern und bekommt schnell freie Figuren. [%cal Rd4c5] }
+3... cxd4 { Genau dafür war c5 da: Flügelbauer gegen Mittelbauer. Du behältst zwei Mittelbauern und bekommst die c-Linie. [%csl Gd6,Ge7] [%hint Welchen Tausch hat dein c-Bauer vorbereitet?] }
+4. Nxd4 { Der Springer steht zentral, doch die c-Linie gehört jetzt dir. }
+4... Nf6 { Du greifst e4 an, damit Weiß Sc3 spielt und nicht mit c4 d5 festhält. [%cal Gf6e4] [%hint Zwing Weiß, seinen e-Bauern zu decken, bevor c4 kommt.] }
+5. Nc3 { Der Springer deckt e4, steht aber jetzt dem c-Bauern im Weg. }
+5... a6 { Sperrt b5 für Springer und Läufer. Erst so gehen ...e5 und ...b5 gefahrlos. [%cal Ga6b5] [%csl Gb5] [%hint Welches Feld brauchen die weißen Figuren, um dich zu stören?] }
+( 5... e5?! { Zu früh: 6.Lb5+ nutzt das Feld b5, und d5 bleibt schwach. Erst 5...a6. [%cal Rf1b5] } )
+6. Be3 { Weiß plant f3, Dd2, lange Rochade und dann g4 gegen deinen König. [%cal Rg2g4] }
+6... e5 { Du jagst den Sd4 und nimmst Raum. Dafür musst du d5 im Auge behalten. [%cal Ge5d4] [%csl Yd5] [%hint Wie vertreibst du den zentralen Springer und gewinnst dabei Raum?] }
+( 6... Ng4 { Auch gut: Du jagst den Le3 sofort. Unsere Linie nimmt mit 6...e5 zuerst Raum. } )
+7. Nb3 { Weiß weicht aus. Auf f5 stünde der Springer deinem Lc8 direkt vor der Nase. }
+7... Be6 { Du bewachst d5, das Loch hinter deinem e5, und machst Druck auf der Diagonale. [%cal Ge6d5] [%hint Welches Feld hat ...e5 schwach gemacht, und wer deckt es?] }
+( 7... Be7 { Auch gut: Erst rochieren, dann ...Le6. Die Linie zieht gleich den Läufer nach e6. } )
+8. f3 { Stützt e4 und bereitet g4 vor. Dein Sf6 bekommt g4 nicht mehr. [%cal Rg2g4] }
+8... Be7 { Du machst die Rochade frei. Noch wartet ...d5, weil dein König in der Mitte steht. [%cal Ge8g8] [%hint Was fehlt noch, bevor du die Mitte öffnen darfst?] }
+( 8... d5?! { Zu früh: 9.exd5, und nach dem Abtausch auf d5 steht Weiß besser entwickelt. Erst rochieren. [%cal Re4d5] } )
+( 8... h5 { Auch gut: Du bremst g4 sofort. Unsere Linie rochiert und greift am Damenflügel an. } )
+9. Qd2 { Weiß macht die lange Rochade frei und stützt den Le3. }
+9... O-O { Weiß rochiert lang, du kurz: Jetzt zählt, wer schneller am fremden König ist. [%cal Gb7b5] [%hint Bring den König weg, dann kann der Angriff starten.] }
+10. O-O-O { Weißes Ziel ist dein Königsflügel, deins ist der König auf der c-Seite. [%cal Rg2g4] }
+10... Nbd7 { Der Springer deckt f6 und will über b6 nach c4. [%cal Gd7b6] [%csl Gc4] [%hint Welche Figur braucht einen Weg zum Feld c4?] }
+11. g4 { Der Sturm beginnt: g5 soll deinen Verteidiger f6 verjagen. [%cal Rg4g5] }
+11... b5 { Nicht abwehren, angreifen: ...b4 vertreibt gleich den Sc3, der e4 und d5 hält. [%cal Gb5b4] [%hint Womit kommst du am Damenflügel voran?] }
+12. g5 { Weiß jagt den Sf6, der d5 bewacht. [%cal Rg5f6] }
+12... b4 { Zwischenzug: Erst vertreibst du den Sc3, dann erst ziehst du deinen Springer. [%cal Gb4c3] [%hint Dein Springer ist bedroht. Was kannst du vorher mit Tempo angreifen?] }
+( 12... Nh5 { Auch gut: Der Springer versteckt sich am Rand. Unsere Linie greift erst mit 12...b4 zu. } )
+13. Ne2 { Der Springer muss weg und steht jetzt weit von d5. [%cal Rg5f6] }
+13... Ne8 { Von e8 aus deckt er d6 und g7. Danach läuft ...a5 weiter gegen den weißen König. [%cal Ga6a5] [%hint Zieh den Springer dorthin, wo er noch d6 und g7 deckt.] }
 *

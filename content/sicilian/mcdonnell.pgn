@@ -1,22 +1,24 @@
 [Event "Sicilian Defense: 2.f4 Sc6: Angriff auf d4 über f5"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c5 { Asymmetrisch: c5 kämpft um d4, ohne e5 festzulegen. [%cal Gc5d4] [%hint Der c-Bauer zwei Felder.] }
-2. f4 { Weiß nimmt Raum am Königsflügel. [%csl Re5] }
-2... Nc6 { Du entwickelst und nimmst Einfluss auf d4 und e5. [%cal Gc6d4,Gc6e5] [%hint Beginne mit dem Damenspringer.] }
-3. Nf3 { Weiß entwickelt und kontrolliert d4. }
-3... e6 { Der e-Bauer bereitet ...d5 vor. [%cal Ge6d5] [%hint Mach dich für den Zentrumsstoß bereit.] }
-( 3... d6 )
-4. c3 { Weiß bereitet d4 vor. }
-4... d5 { Du schlägst gegen e4 zu, bevor Weiß d4 erreicht. [%cal Gd5e4] [%hint Antworte mit dem Damenbauern im Zentrum.] }
-5. e5 { Weiß schließt die Mitte. }
-5... Nge7 { Der Springer will nach f5 gegen d4. [%cal Ge7f5] [%hint Entwickle den Königsspringer nach e7.] }
-( 5... Qb6 )
-6. d4 { Weiß stützt e5. }
-6... Nf5 { Von f5 drückst du auf d4. [%cal Gf5d4] [%hint Stell den Springer auf den Angriffsposten.] }
-7. Bd3 { Weiß greift den Sf5 an. }
-7... Nh4 { Du greifst g2 und den Sf3 an. [%cal Gh4g2,Gh4f3] [%hint Dring mit dem Springer in den Königsflügel ein.] }
-8. Nxh4 { Weiß tauscht, deine Dame kommt mit Schach. }
-8... Qxh4+ { Die Dame kommt mit Schach ins Spiel. [%cal Gh4e1] [%hint Nimm zurück und störe den König.] }
+1. e4 { Weiß besetzt die Mitte und will als Nächstes d4 dazustellen. [%cal Rd2d4] }
+1... c5 { Dein Flügelbauer kämpft um d4. Kommt dort ein weißer Bauer hin, tauschst du gegen ihn. [%cal Gc5d4] [%hint Wie hältst du Weiß von d4 ab, ohne e4 zu spiegeln?] }
+2. f4 { Weiß will f5 und angreifen, lässt aber d4 noch liegen. [%cal Rf4f5] }
+2... Nc6 { Du entwickelst und nimmst d4 und e5 ins Visier. [%cal Gc6d4,Gc6e5] [%hint Womit kontrollierst du d4 und e5 zugleich?] }
+( 2... d5 { Auch gut: Du schlägst sofort im Zentrum zu. Unsere Linie bereitet das erst vor. } )
+3. Nf3 { Weiß hält d4 und e5 im Blick. }
+3... e6 { Bereitet ...d5 vor und hält f5 unter Kontrolle. [%cal Ge6f5,Gd7d5] [%hint Welcher Bauer stützt den Vorstoß ...d5?] }
+( 3... d6 { Auch gut: ruhiger Aufbau. Unsere Linie will mit ...d5 sofort die Mitte. } )
+4. c3 { Weiß bereitet d4 vor, um die Mitte zu besetzen. [%cal Rd2d4] }
+4... d5 { Du kommst d4 zuvor und greifst e4 an. [%cal Gd5e4] [%hint Schlag im Zentrum zu, bevor Weiß d4 spielt.] }
+5. e5 { Weiß schließt die Mitte, gewinnt Raum und will am Königsflügel spielen. }
+5... Nge7 { Der Springer will nach f5, dort drückt er auf d4. [%cal Ge7f5] [%hint Welchen Weg nimmt dein Königsspringer nach f5?] }
+( 5... Qb6 { Auch gut: Die Dame drückt sofort auf d4. } )
+6. d4 { Weiß baut die Mitte auf. d4 ist jetzt dein Ziel. }
+6... Nf5 { Von hier greift der Springer d4 an und ist schwer zu vertreiben. [%cal Gf5d4] [%hint Stell den Springer auf sein Ziel.] }
+7. Bd3 { Weiß will den Sf5 abtauschen. [%cal Rd3f5] }
+7... Nh4 { Du weichst mit Gewinn aus: Sh4 droht g2 und tauscht den Verteidiger f3. [%cal Gh4g2,Gh4f3] [%hint Wohin zieht der Springer und bedroht dabei etwas?] }
+( 7... cxd4 { Auch gut: Du öffnest die Mitte zuerst. Unsere Linie nimmt den Springertausch. } )
+8. Nxh4 { Weiß tauscht, gibt dir aber die Dame mit Tempo. }
+8... Qxh4+ { Die Dame kommt mit Schach und muss von Weiß erst vertrieben werden. [%cal Gh4e1] [%hint Nimm zurück und stör gleichzeitig den König.] }
 *

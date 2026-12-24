@@ -1,22 +1,25 @@
 [Event "Sizilianisch: Geschlossen 3.g3"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c5 { Du greifst d4 an, ohne e4 zu spiegeln. [%cal Gc5d4] [%hint Der c-Bauer zwei Felder.] }
-2. Nc3 { Geschlossen: Weiß verzichtet auf d4 und kontrolliert d5. }
-2... Nc6 { Du kontrollierst d4. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
-3. g3 { Weiß will den Läufer nach g2 stellen. }
-3... g6 { Spiegelbild: Fianchetto gegen Fianchetto. [%hint Bereite das Fianchetto vor.] }
-4. Bg2 { Weiß stützt e4 und schaut nach d5. }
-4... Bg7 { Dein Läufer kontrolliert d4 und die lange Diagonale. [%cal Gg7d4] [%hint Bring den Läufer auf die lange Diagonale.] }
-5. d3 { Weiß stützt e4. }
-5... d6 { Du kontrollierst e5 und öffnest dem Lc8 den Weg. [%cal Gd6e5] [%hint Nimm mit dem d-Bauern Einfluss auf die Mitte.] }
-6. Be3 { Weiß plant Dd2 und Lh6. }
-6... e5 { Botwinnik-Aufbau: d4 fest im Griff. [%csl Gd4] [%hint Kontrolliere d4 mit dem e-Bauern.] }
-7. Qd2 { Weiß stellt die Dame hinter den Läufer. Lh6 geht erst, wenn dein Sg8 gezogen hat. [%csl Rh6] }
-7... Nge7 { Über e7, damit f-Bauer frei bleibt. [%cal Gf7f5] [%hint Entwickle den Königsspringer nach e7.] }
-8. Bh6 { Weiß will deinen besten Verteidiger tauschen. Droht: Lxg7. [%cal Rh6g7] }
-8... O-O { Du rochierst und deckst den Lg7. [%cal Gg8g7] [%hint Bring den König in Sicherheit.] }
-9. h4 { Weiß stürmt gegen deinen König. Droht: h5. [%cal Rh4h5] }
-9... f6 { Auf h5 antwortest du mit ...g5, so bleibt die h-Linie zu. Der Bauer f6 stützt g5 und e5. [%hint Sichere g7 und e5 mit dem f-Bauern.] }
+1. e4 { Weiß besetzt die Mitte und will als Nächstes d4 dazustellen. [%cal Rd2d4] }
+1... c5 { Dein Flügelbauer kämpft um d4. Kommt dort ein weißer Bauer hin, tauschst du gegen ihn. [%cal Gc5d4] [%hint Wie hältst du Weiß von d4 ab, ohne e4 zu spiegeln?] }
+2. Nc3 { Weiß deckt e4 und hält d5, aber spielt noch kein d4. Das Feld gehört bald dir. [%csl Yd4] }
+2... Nc6 { Du kontrollierst d4, denn solange Weiß nicht tauscht, willst du selbst dorthin. [%cal Gc6d4] [%hint Weiß lässt d4 liegen. Wer passt darauf auf?] }
+3. g3 { Weiß will den Läufer nach g2 stellen und am Königsflügel angreifen. [%cal Rf1g2] }
+3... g6 { Du spiegelst: Auch dein Läufer geht auf die lange Diagonale und deckt d4. [%cal Gf8g7] [%hint Welche Aufstellung passt gegen einen Lg2?] }
+4. Bg2 { Der Läufer stützt e4 und drückt Richtung d5. [%cal Rg2d5] }
+4... Bg7 { Dein Läufer schaut auf d4 und hält später den Damenflügel unter Druck. [%cal Gg7d4] [%hint Stell den Läufer auf seine Diagonale.] }
+5. d3 { Weiß hält die Mitte geschlossen und wartet. }
+5... d6 { Du deckst e5 und öffnest dem Lc8 den Weg. [%cal Gd6e5] [%hint Öffne deinem zweiten Läufer den Weg.] }
+6. Be3 { Weiß plant Dd2 und Lh6, um deinen Fianchettoläufer zu tauschen. [%cal Re3h6] }
+6... e5 { Ohne weißes d4 nimmst du dir das Feld selbst: Bauern c5 und e5 halten d4. [%cal Gc5d4,Ge5d4] [%hint Welches Feld kannst du dir fest sichern?] }
+( 6... e6 { Auch gut: Du bleibst flexibel. Unsere Linie legt d4 mit ...e5 fest. } )
+7. Qd2 { Weiß zielt auf Lh6. Sofort geht es nicht, weil dein Sg8 h6 deckt. [%csl Rh6] }
+7... Nge7 { Der Springer lässt den f-Bauern frei und kann nach d4 oder f5 ziehen. [%cal Gf7f5] [%hint Entwickle so, dass dein f-Bauer frei bleibt.] }
+8. Bh6 { Weiß will deinen besten Verteidiger tauschen. [%cal Rh6g7] }
+8... O-O { Der Tausch schadet dir nicht, wenn h-Linie und Feld g7 sicher bleiben. [%cal Gg8g7] [%hint Lass den Tausch zu und bring den König weg.] }
+( 8... Bxh6 { Auch gut: Du tauschst sofort und holst die weiße Dame nach h6. } )
+9. h4 { Weiß will mit h5 die h-Linie gegen deinen König öffnen. [%cal Rh4h5] }
+9... f6 { Stützt g5: Auf h5 antwortest du mit ...g5, und die h-Linie bleibt zu. [%cal Gg6g5] [%hint Bereite eine Antwort auf h5 vor, die Linien schließt.] }
+( 9... Be6? { Zu langsam: 10.h5 öffnet die h-Linie gegen deinen König. [%cal Rh4h5] } )
 *

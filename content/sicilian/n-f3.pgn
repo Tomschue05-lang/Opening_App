@@ -1,18 +1,21 @@
 [Event "Sizilianisch: 5.f3"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c5 { Du greifst d4 an, ohne e4 zu spiegeln. [%cal Gc5d4] [%hint Der c-Bauer zwei Felder.] }
-2. Nf3 { Weiß entwickelt und plant d4. }
-2... d6 { Dein Bauer hält e5 unter Kontrolle und öffnet den Läufer c8. [%hint Der d-Bauer ein Feld.] }
-3. d4 { Offenes Sizilianisch: Weiß öffnet die Mitte. Droht: dxc5. [%cal Rd4c5] }
-3... cxd4 { Du tauschst deinen Flügelbauern gegen einen Mittelbauern. [%csl Gd7,Ge7] [%hint Nimm auf d4.] }
-4. Nxd4 { Weiß nimmt zurück und steht zentral. }
-4... Nf6 { Du greifst e4 an und lockst Sc3 hervor. Droht: Sxe4. [%cal Gf6e4] [%hint Greif e4 mit dem Springer an.] }
-5. f3 { Weiß will c4 spielen und Maroczy aufbauen. }
-5... e5 { Sofort den Springer vertreiben. [%cal Ge5d4] [%hint Greif den Springer auf d4 an.] }
-6. Bb5+ { Weiß gibt Schach, bevor der Springer ziehen muss. }
-6... Nbd7 { Du blockst, der Sd4 bleibt angegriffen. Droht: exd4. [%cal Ge5d4] [%hint Stell dem Schach eine Figur in den Weg.] }
-7. Nf5 { Der Springer springt vor und greift d6 an. Droht: Sxd6+. [%cal Rf5d6] }
-7... d5 { Zentrumsbruch: Der Bf3 hat Weiß Entwicklung gekostet. [%cal Gd5e4] [%hint Öffne das Zentrum mit dem d-Bauern.] }
-( 7... g6?? { 8.Sxd6+! gibt Schach und nimmt den Bauern. Greif zuerst mit 7...d5 die Mitte an. [%cal Rf5d6] } ) *
+1. e4 { Weiß besetzt die Mitte und will als Nächstes d4 dazustellen. [%cal Rd2d4] }
+1... c5 { Dein Flügelbauer kämpft um d4. Kommt dort ein weißer Bauer hin, tauschst du gegen ihn. [%cal Gc5d4] [%hint Wie hältst du Weiß von d4 ab, ohne e4 zu spiegeln?] }
+2. Nf3 { Weiß bereitet d4 vor: Nach dem Tausch kann der Springer zurückschlagen. [%cal Rd2d4] }
+2... d6 { Du nimmst Weiß e5 und öffnest deinem Lc8 den Weg, noch ohne dich festzulegen. [%cal Gd6e5] [%hint Welches Feld vor seinem e-Bauern soll Weiß nicht bekommen?] }
+3. d4 { Weiß öffnet die Mitte: Er gibt seinen d-Bauern und bekommt schnell freie Figuren. [%cal Rd4c5] }
+3... cxd4 { Genau dafür war c5 da: Flügelbauer gegen Mittelbauer. Du behältst zwei Mittelbauern und bekommst die c-Linie. [%csl Gd6,Ge7] [%hint Welchen Tausch hat dein c-Bauer vorbereitet?] }
+4. Nxd4 { Der Springer steht zentral, doch die c-Linie gehört jetzt dir. }
+4... Nf6 { Du greifst e4 an, damit Weiß Sc3 spielt und nicht mit c4 d5 festhält. [%cal Gf6e4] [%hint Zwing Weiß, seinen e-Bauern zu decken, bevor c4 kommt.] }
+5. f3 { Weiß deckt e4 mit dem Bauern und will mit c4 d5 sichern. Dafür entwickelt er keine Figur. [%cal Rc2c4] }
+5... e5 { Du jagst den Sd4 sofort, solange Weiß hinterher ist. [%cal Ge5d4] [%hint Weiß verliert Zeit. Wie nutzt du das in der Mitte?] }
+6. Bb5+ { Weiß gibt Schach, um in Ruhe zu entwickeln, bevor er den Springer zieht. }
+6... Nbd7 { Du blockst mit dem Springer, und der Sd4 bleibt angegriffen. [%cal Ge5d4] [%hint Block das Schach so, dass du weiter angreifst.] }
+( 6... Bd7 { Auch gut: Du tauschst den starken Läufer. Unsere Linie behält ihn und blockt mit dem Springer. } )
+7. Nf5 { Der Springer springt nach vorn und greift d6 an. [%cal Rf5d6] }
+7... d5 { Du nimmst dem Sf5 sein Ziel d6 und öffnest die Mitte, während Weiß noch nicht rochiert hat. [%cal Gd5e4] [%hint Antworte mit dem Bauern, der angegriffen wird.] }
+( 7... g6?? { 8.Sxd6+ nimmt den Bauern mit Schach, und Weiß steht klar besser. [%cal Rf5d6] } )
+( 7... a6 { Auch gut: Du befragst zuerst den Läufer. Unsere Linie stößt gleich mit 7...d5 vor. } )
+*

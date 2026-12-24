@@ -1,25 +1,26 @@
 [Event "Sizilianisch: Smith-Morra-Gambit"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c5 { Du greifst d4 an, ohne e4 zu spiegeln. [%cal Gc5d4] [%hint Der c-Bauer zwei Felder.] }
-2. d4 { Morra-Gambit: Weiß bietet einen Bauern an. Droht: dxc5. [%cal Rd4c5] }
-2... cxd4 { Du nimmst an. [%csl Gd4] [%hint Nimm auf d4.] }
-3. c3 { Weiß bietet den Bauern für schnelle Entwicklung an. }
-3... dxc3 { Nimm den Bauern an, solide entwickeln ist die beste Antwort. [%hint Nimm das Gambit an.] }
-4. Nxc3 { Weiß nimmt zurück und ist besser entwickelt. }
-4... Nc6 { Du kontrollierst d4 und e5. [%cal Gc6e5] [%hint Entwickle den Damenspringer.] }
-5. Nf3 { Weiß entwickelt. }
-5... d6 { Du bremst e5. [%cal Gd6e5] [%hint Nimm mit dem d-Bauern Einfluss auf die Mitte.] }
-6. Bc4 { Weiß schaut nach f7. }
-6... e6 { Schließt die Diagonale gegen f7. [%cal Rc4f7] [%hint Schütze f7 mit einem Bauern.] }
-( 6... Bg4? { 7.Lxf7+! Kxf7 8.Sg5+ und 9.Dxg4 gewinnt einen Bauern und deine Rochade. Spiel zuerst 6...e6. [%cal Rc4f7] } )
-7. O-O { Weiß ist sicher. }
-7... Nf6 { Du entwickelst und greifst e4 an. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
-8. Qe2 { Weiß macht d1 für den Turm frei. }
-8... Be7 { Du machst die Rochade frei. [%cal Ge8g8] [%hint Entwickle den schwarzfeldrigen Läufer.] }
-9. Rd1 { Weiß greift auf der d-Linie an. Droht: e5. [%cal Re4e5] }
-9... e5 { Blockiert die d-Linie und hält Sd5 im Blick. [%cal Ge5d4] [%hint Schließ das Zentrum mit dem e-Bauern.] }
-10. h3 { Weiß verhindert Lg4. }
-10... O-O { Ein Bauer mehr, sicherer König. [%hint Rochiere.] }
+1. e4 { Weiß besetzt die Mitte und will als Nächstes d4 dazustellen. [%cal Rd2d4] }
+1... c5 { Dein Flügelbauer kämpft um d4. Kommt dort ein weißer Bauer hin, tauschst du gegen ihn. [%cal Gc5d4] [%hint Wie hältst du Weiß von d4 ab, ohne e4 zu spiegeln?] }
+2. d4 { Smith-Morra: Weiß bietet einen Bauern an, um schnell zu entwickeln. [%cal Rd4c5] }
+2... cxd4 { Du nimmst an: Ein Mittelbauer für deinen c-Bauern. [%csl Gd4] [%hint Weiß bietet einen Tausch an. Nimmst du ihn?] }
+3. c3 { Weiß opfert den Bauern für offene Linien und Zeit. [%cal Rc3d4] }
+3... dxc3 { Nimm ihn. Mit sauberer Entwicklung zählt am Ende der Bauer mehr. [%hint Was passiert, wenn du das Opfer annimmst?] }
+4. Nxc3 { Weiß hat einen Springer mehr im Spiel. }
+4... Nc6 { Du deckst d4 und e5, die Felder, die Weiß für den Angriff braucht. [%cal Gc6d4,Gc6e5] [%hint Welche Felder will Weiß besetzen?] }
+5. Nf3 { Weiß entwickelt und zielt auf e5. }
+5... d6 { Du stoppst e5 und machst den Lc8 frei. [%cal Gd6e5] [%hint Halte den e-Bauern auf.] }
+6. Bc4 { Der Läufer zielt auf f7. [%cal Rc4f7] }
+6... e6 { Die Diagonale ist zu. Ohne ...e6 kostet ein Opfer auf f7 die Rochade. [%cal Ge6d5] [%hint Wie schützt du f7 gegen den Läufer?] }
+( 6... Bg4?? { 7.Lxf7+ Kxf7 8.Sg5+ gewinnt den Läufer g4 zurück, und dein König steht offen. [%cal Rc4f7] } )
+7. O-O { Weiß rochiert und will Türme auf die offenen Linien. }
+7... Nf6 { Du entwickelst und greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff auf e4.] }
+8. Qe2 { Die Dame macht d1 für den Turm frei. [%cal Rf1d1] }
+8... Be7 { Du machst die Rochade frei, ohne die d-Linie zu schwächen. [%cal Ge8g8] [%hint Dein König will weg.] }
+9. Rd1 { Der Turm zielt auf d6 und droht e5. [%cal Re4e5] }
+9... e5 { Du stoppst e5 selbst und schließt die Linie gegen deine Dame. [%cal Gc8e6] [%hint Wie verhinderst du den Durchbruch e5?] }
+( 9... O-O?! { 10.e5 öffnet die Linien, die Weiß für sein Opfer braucht. Erst 9...e5. [%cal Re4e5] } )
+10. h3 { Weiß verhindert ...Lg4. }
+10... O-O { Der König ist sicher, du hast einen Bauern mehr. Später tauscht ...Le6 den Angriffsläufer. [%cal Gc8e6] [%hint Bring den König in Sicherheit.] }
 *

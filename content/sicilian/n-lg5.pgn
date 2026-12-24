@@ -1,28 +1,32 @@
 [Event "Sizilianisch Najdorf: 6.Lg5"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c5 { Asymmetrisch: c5 kämpft um d4, ohne e5 festzulegen. [%cal Gc5d4] [%hint Der c-Bauer zwei Felder.] }
-2. Nf3 { Weiß entwickelt und plant d4. }
-2... d6 { Dein Bauer hält e5 unter Kontrolle und öffnet den Läufer c8. [%hint Der d-Bauer ein Feld.] }
-3. d4 { Offenes Sizilianisch: Weiß öffnet die Mitte. Droht: dxc5. [%cal Rd4c5] }
-3... cxd4 { Tausch einen Flügelbauern gegen einen Zentrumsbauern. [%hint Nimm auf d4.] }
-4. Nxd4 { Weiß nimmt zurück und steht zentral. }
-4... Nf6 { Greif e4 an, bevor Weiß c4 spielt. [%cal Gf6e4] [%hint Greif e4 mit dem Springer an.] }
-5. Nc3 { Weiß deckt e4. }
-5... a6 { Najdorf: verhindert Sb5 und Lb5 und bereitet ...e5 oder ...b5 vor. [%csl Gb5] [%hint Der a-Bauer ein Feld: nimm Weiß das Feld b5.] }
-6. Bg5 { Weiß fesselt den Sf6 halb und droht Doppelbauern. }
-6... e6 { Dein Bauer stützt d5 und öffnet den Läufer f8. [%hint Der e-Bauer nur ein Feld.] }
-7. f4 { Weiß plant e5. }
-7... Be7 { Dein Läufer entfesselt den Sf6. [%hint Heb die Fesselung auf.] }
-8. Qf3 { Weiß stützt e4 und macht die lange Rochade frei. }
-8... Qc7 { Die Dame deckt e5 und steht auf der c-Linie. [%cal Gc7c3] [%hint Die Dame auf die c-Linie.] }
-9. O-O-O { Weiß rochiert lang. }
-9... Nbd7 { Du deckst den Sf6. [%cal Gd7f6] [%hint Entwickle den Damenspringer.] }
-10. g4 { Weiß stürmt am Königsflügel. }
-10... b5 { Dein Angriff am Damenflügel. [%cal Gb5b4] [%hint Starte den Bauernsturm.] }
-11. Bxf6 { Weiß tauscht, damit g5 Tempo gewinnt. }
-11... Nxf6 { Mit dem Springer zurück, er wird gleich vertrieben. [%hint Nimm mit dem Springer zurück.] }
-12. g5 { Weiß jagt den Springer. Droht: gxf6. [%cal Rg5f6] }
-12... Nd7 { Der Springer geht nach c5 oder b6. [%cal Gd7c5] [%hint Weiche mit dem Springer nach d7 aus.] }
+1. e4 { Weiß besetzt die Mitte und will als Nächstes d4 dazustellen. [%cal Rd2d4] }
+1... c5 { Dein Flügelbauer kämpft um d4. Kommt dort ein weißer Bauer hin, tauschst du gegen ihn. [%cal Gc5d4] [%hint Wie hältst du Weiß von d4 ab, ohne e4 zu spiegeln?] }
+2. Nf3 { Weiß bereitet d4 vor: Nach dem Tausch kann der Springer zurückschlagen. [%cal Rd2d4] }
+2... d6 { Du nimmst Weiß e5 und öffnest deinem Lc8 den Weg, noch ohne dich festzulegen. [%cal Gd6e5] [%hint Welches Feld vor seinem e-Bauern soll Weiß nicht bekommen?] }
+3. d4 { Weiß öffnet die Mitte: Er gibt seinen d-Bauern und bekommt schnell freie Figuren. [%cal Rd4c5] }
+3... cxd4 { Genau dafür war c5 da: Flügelbauer gegen Mittelbauer. Du behältst zwei Mittelbauern und bekommst die c-Linie. [%csl Gd6,Ge7] [%hint Welchen Tausch hat dein c-Bauer vorbereitet?] }
+4. Nxd4 { Der Springer steht zentral, doch die c-Linie gehört jetzt dir. }
+4... Nf6 { Du greifst e4 an, damit Weiß Sc3 spielt und nicht mit c4 d5 festhält. [%cal Gf6e4] [%hint Zwing Weiß, seinen e-Bauern zu decken, bevor c4 kommt.] }
+5. Nc3 { Der Springer deckt e4, steht aber jetzt dem c-Bauern im Weg. }
+5... a6 { Sperrt b5 für Springer und Läufer. Erst so gehen ...e5 und ...b5 gefahrlos. [%cal Ga6b5] [%csl Gb5] [%hint Welches Feld brauchen die weißen Figuren, um dich zu stören?] }
+( 5... e5?! { Zu früh: 6.Lb5+ nutzt das Feld b5, und d5 bleibt schwach. Erst 5...a6. [%cal Rf1b5] } )
+6. Bg5 { Weiß fesselt den Sf6 an die Dame und droht, deine Bauern zu verdoppeln. [%cal Rg5f6] }
+6... e6 { Nun kannst du auf f6 mit der Dame zurückschlagen, und d5 ist gedeckt. [%cal Ge6d5,Gd8f6] [%hint Wie löst du die Drohung auf f6, ohne d5 aufzugeben?] }
+( 6... e5?! { Hier passt ...e5 nicht: 7.Sf5, und der Lg5 hilft Weiß, d5 zu erobern. [%cal Rd4f5,Rg5f6] } )
+7. f4 { Weiß will e5 spielen und deinen gefesselten Springer treffen. [%cal Re4e5] }
+7... Be7 { Der Läufer hebt die Fesselung auf: Auf e5 kann dein Sf6 wieder reagieren. [%cal Ge7f6] [%hint Befreie den gefesselten Springer.] }
+( 7... b5 { Auch gut und sehr scharf: Du greifst sofort an. Unsere Linie stellt erst den Läufer nach e7. } )
+8. Qf3 { Weiß macht die lange Rochade frei und deckt Sc3. }
+8... Qc7 { Die Dame deckt e5 und steht auf der c-Linie, gegen Sc3 und c2. [%cal Gc7e5,Gc7c3] [%hint Welche Linie hast du durch ...cxd4 gewonnen?] }
+( 8... O-O?! { Zu früh: Weiß rochiert lang und stürmt genau dorthin. Warte noch mit der Rochade. [%cal Rg2g4] } )
+9. O-O-O { Weiß rochiert lang und will mit g4 und g5 angreifen. [%cal Rg2g4] }
+9... Nbd7 { Der zweite Springer stützt f6 und zielt später auf c5. [%cal Gd7f6,Gd7c5] [%hint Wer kann deinem Sf6 den Rücken stärken?] }
+10. g4 { Weiß droht g5 und will den Verteidiger f6 verjagen. [%cal Rg4g5] }
+10... b5 { Dein Gegenangriff: ...b4 vertreibt den Sc3, dann fällt Weiß ein Verteidiger von e4 weg. [%cal Gb5b4] [%hint Weiß greift am Königsflügel an. Wo greifst du an?] }
+11. Bxf6 { Weiß tauscht, damit g5 gleich mit Tempo kommt. }
+11... Nxf6 { Mit dem Springer, dann bleiben deine Bauern heil und e4 wieder angegriffen. [%cal Gf6e4] [%hint Schlag so zurück, dass e4 weiter unter Druck steht.] }
+12. g5 { Weiß jagt den Springer vom Feld f6. [%cal Rg5f6] }
+12... Nd7 { Der Springer zieht zurück, um über c5 oder b6 wieder anzugreifen. [%cal Gd7c5,Gd7b6] [%hint Wohin kann er ausweichen und später noch e4 angreifen?] }
 *

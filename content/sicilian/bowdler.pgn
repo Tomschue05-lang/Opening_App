@@ -1,19 +1,21 @@
 [Event "Sicilian Defense: 2.Lc4 e6: gegen den Bowdler-Angriff"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c5 { Asymmetrisch: c5 kämpft um d4, ohne e5 festzulegen. [%cal Gc5d4] [%hint Der c-Bauer zwei Felder.] }
-2. Bc4 { Der Läufer zielt früh auf f7. [%cal Rc4f7] }
-2... e6 { Dein Bauer stützt d5 und nimmt dem Lc4 die Diagonale. [%cal Ge6d5] [%hint Bereite ...d5 mit dem e-Bauern vor.] }
-3. Nf3 { Weiß entwickelt und kontrolliert e5. }
-3... a6 { Dein Bauer verhindert Figuren auf b5. [%csl Yb5] [%hint Sichere das Feld am Damenflügel.] }
-( 3... Nc6 )
-4. a4 { Weiß verhindert b5. }
-4... Nc6 { Entwickelt den Springer und kontrolliert d4. [%cal Gc6d4] [%hint Bring den Damenspringer ins Spiel.] }
-5. c3 { Weiß bereitet d4 vor. }
-5... d5 { Du schlägst im Zentrum zu und greifst den Lc4 an. [%cal Gd5c4,Gd5e4] [%hint Stoß jetzt mit dem Damenbauern vor.] }
-6. exd5 { Weiß tauscht. Droht: dxc6. [%cal Rd5c6] }
-6... exd5 { Der e-Bauer schlägt zurück und attackiert den Läufer. [%cal Gd5c4] [%hint Nimm so, dass dein Damenläufer frei wird.] }
-7. Ba2 { Der Läufer weicht deinem Bauern aus. }
-7... Qe7+ { Schach: Weiß muss reagieren, bevor er sich entwickelt. [%cal Ge7e1] [%hint Störe den weißen König sofort.] }
+1. e4 { Weiß besetzt die Mitte und will als Nächstes d4 dazustellen. [%cal Rd2d4] }
+1... c5 { Dein Flügelbauer kämpft um d4. Kommt dort ein weißer Bauer hin, tauschst du gegen ihn. [%cal Gc5d4] [%hint Wie hältst du Weiß von d4 ab, ohne e4 zu spiegeln?] }
+2. Bc4 { Weiß stellt den Läufer früh auf f7. [%cal Rc4f7] }
+2... e6 { Der Läufer prallt ab, und ...d5 ist vorbereitet. Dein Plan geht gegen den Lc4. [%cal Ge6d5] [%hint Wie bereitest du ...d5 vor und deckst f7?] }
+3. Nf3 { Weiß entwickelt und hofft auf d4. }
+3... a6 { Nimmt dem Läufer und den Springern b5 und bereitet ...b5 vor. [%cal Ga6b5] [%csl Yb5] [%hint Welches Feld braucht der weiße Läufer als Ausweg?] }
+( 3... Nc6 { Auch gut: Du entwickelst. ...d5 folgt trotzdem. } )
+( 3... d5 { Auch gut: Du stößt sofort vor. Die Linie nimmt erst b5 weg. } )
+4. a4 { Weiß stoppt ...b5, das dem Läufer das Feld nähme. [%cal Ra4b5] }
+4... Nc6 { Der Springer hält d4, bevor du die Mitte öffnest. [%cal Gc6d4] [%hint Bereite ...d5 vor und halte d4 fest.] }
+5. c3 { Weiß will d4 nachholen. [%cal Rd2d4] }
+5... d5 { Jetzt ist alles bereit: Du greifst den Läufer an und nimmst die Mitte. [%cal Gd5c4,Gd5e4] [%hint Jetzt ist der Vorstoß dran. Welcher Bauer?] }
+6. exd5 { Weiß tauscht und greift mit dem d-Bauern deinen Sc6 an. [%cal Rd5c6] }
+6... exd5 { Du nimmst mit dem e-Bauern, greifst den Läufer an und machst den Lc8 frei. [%cal Gd5c4] [%hint Welcher Schlag greift den Läufer an?] }
+7. Ba2 { Der Läufer weicht zurück. }
+7... Qe7+ { Schach vor der Rochade: Stellt Weiß die Dame nach e2, kannst du die Damen tauschen. [%cal Ge7e1] [%hint Stör den weißen König, bevor er rochiert.] }
+( 7... Nf6 { Auch gut: Du entwickelst und rochierst bald. } )
 *

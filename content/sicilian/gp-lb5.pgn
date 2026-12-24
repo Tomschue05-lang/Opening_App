@@ -1,22 +1,24 @@
 [Event "Sizilianisch: Grand-Prix-Angriff 5.Lb5"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c5 { Du greifst d4 an, ohne e4 zu spiegeln. [%cal Gc5d4] [%hint Der c-Bauer zwei Felder.] }
-2. Nc3 { Geschlossen: Weiß verzichtet auf d4 und kontrolliert d5. }
-2... Nc6 { Du kontrollierst d4. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
-3. f4 { Grand-Prix-Angriff: Weiß will f5 und Angriff. }
-3... g6 { Dein Läufer geht nach g7 und bremst f5. [%cal Gf8g7] [%hint Bereite das Fianchetto vor.] }
-4. Nf3 { Weiß entwickelt. }
-4... Bg7 { Dein Läufer kontrolliert d4 und e5. [%cal Gg7e5] [%hint Bring den Läufer auf die lange Diagonale.] }
-5. Bb5 { Weiß will auf c6 tauschen. Du weichst mit Sd4 aus. }
-5... Nd4 { Weich der Fesselung aus und besetze d4. [%cal Gc6d4] [%hint Springer ins Zentrum.] }
-6. O-O { Weiß ist sicher. }
-6... a6 { Frag den Läufer. [%cal Ga6b5] [%hint Stell dem Läufer auf b5 eine Frage.] }
-7. Bd3 { Der Läufer weicht aus und steht vor seinem d-Bauern. }
-7... d6 { Du bremst e5 und öffnest dem Lc8 den Weg. [%cal Gd6e5] [%hint Nimm mit dem d-Bauern Einfluss auf die Mitte.] }
-8. Nxd4 { Weiß tauscht den starken Springer. }
-8... cxd4 { Der Bauer d4 nimmt dem Sc3 das Feld. [%cal Gd4c3] [%hint Nimm mit dem Bauern zurück.] }
-9. Ne2 { Der Springer weicht aus und greift d4 an. }
-9... Nf6 { Du entwickelst und greifst e4 an. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+1. e4 { Weiß besetzt die Mitte und will als Nächstes d4 dazustellen. [%cal Rd2d4] }
+1... c5 { Dein Flügelbauer kämpft um d4. Kommt dort ein weißer Bauer hin, tauschst du gegen ihn. [%cal Gc5d4] [%hint Wie hältst du Weiß von d4 ab, ohne e4 zu spiegeln?] }
+2. Nc3 { Weiß deckt e4 und hält d5, aber spielt noch kein d4. Das Feld gehört bald dir. [%csl Yd4] }
+2... Nc6 { Du kontrollierst d4, denn solange Weiß nicht tauscht, willst du selbst dorthin. [%cal Gc6d4] [%hint Weiß lässt d4 liegen. Wer passt darauf auf?] }
+3. f4 { Grand-Prix-Angriff: Weiß will f5 und dann gegen deinen König. [%cal Rf4f5] }
+3... g6 { Der Läufer kommt nach g7 und der g-Bauer bremst f5. [%cal Gg6f5,Gf8g7] [%hint Weiß will f5. Womit stellst du dich dagegen?] }
+4. Nf3 { Weiß entwickelt und will mit dem Läufer und der Dame zum Königsflügel. }
+4... Bg7 { Der Läufer deckt d4 und e5, die Felder, die Weiß mit f4 offen lässt. [%cal Gg7d4] [%hint Stell den Läufer auf die lange Diagonale.] }
+5. Bb5 { Weiß will auf c6 tauschen, dir Doppelbauern geben und d6 schwächen. [%cal Rb5c6] }
+5... Nd4 { Du weichst dem Tausch aus und stellst den Springer auf das freie Feld d4. [%cal Gd4b5] [%hint Weiß lässt d4 frei. Wohin kann dein Springer?] }
+( 5... e6? { 6.Lxc6 bxc6, und deine Bauern sind doppelt und d6 wird schwach. [%cal Rb5c6] } )
+6. O-O { Weiß bringt den König weg, bevor er den Springer tauscht. }
+6... a6 { Du befragst den Läufer: Er muss tauschen oder weg. [%cal Ga6b5] [%hint Stell dem Läufer eine Frage.] }
+7. Bd3 { Der Läufer weicht zurück und steht nun vor seinem eigenen d-Bauern. [%csl Yd3] }
+7... d6 { Du deckst e5 und machst den Lc8 frei. [%cal Gd6e5] [%hint Halte Weiß von e5 fern.] }
+8. Nxd4 { Weiß tauscht deinen starken Springer. }
+8... cxd4 { Der Bauer d4 nimmt dem Sc3 die Felder, und die c-Linie öffnet sich. [%cal Gd4c3] [%hint Schlag so zurück, dass ein Bauer den Springer jagt.] }
+( 8... Bxd4+ { Auch gut: Du tauschst mit dem Läufer. Unsere Linie nimmt lieber mit dem Bauern Raum. } )
+9. Ne2 { Der Springer weicht aus und zielt auf d4. }
+9... Nf6 { Du entwickelst und greifst e4 an, das nur der Ld3 deckt. [%cal Gf6e4] [%hint Greif den weißen Zentrumsbauern an.] }
 *

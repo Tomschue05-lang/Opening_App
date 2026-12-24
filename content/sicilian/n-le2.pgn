@@ -1,26 +1,31 @@
 [Event "Sizilianisch Najdorf: 6.Le2"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c5 { Asymmetrisch: c5 kämpft um d4, ohne e5 festzulegen. [%cal Gc5d4] [%hint Der c-Bauer zwei Felder.] }
-2. Nf3 { Weiß entwickelt und plant d4. }
-2... d6 { Dein Bauer hält e5 unter Kontrolle und öffnet den Läufer c8. [%hint Der d-Bauer ein Feld.] }
-3. d4 { Offenes Sizilianisch: Weiß öffnet die Mitte. Droht: dxc5. [%cal Rd4c5] }
-3... cxd4 { Tausch einen Flügelbauern gegen einen Zentrumsbauern. [%hint Nimm auf d4.] }
-4. Nxd4 { Weiß nimmt zurück und steht zentral. }
-4... Nf6 { Greif e4 an, bevor Weiß c4 spielt. [%cal Gf6e4] [%hint Greif e4 mit dem Springer an.] }
-5. Nc3 { Weiß deckt e4. }
-5... a6 { Najdorf: verhindert Sb5 und Lb5 und bereitet ...e5 oder ...b5 vor. [%csl Gb5] [%hint Der a-Bauer ein Feld: nimm Weiß das Feld b5.] }
-6. Be2 { Weiß entwickelt ruhig und macht die Rochade frei. }
-6... e5 { Du nimmst Raum und jagst den Springer. Droht: exd4. [%cal Ge5d4] [%hint Greif den Springer mit einem Bauern an.] }
-7. Nb3 { Der Springer weicht aus. }
-7... Be7 { Du machst die Rochade frei. [%cal Ge8g8] [%hint Entwickle den schwarzfeldrigen Läufer.] }
-8. O-O { Weiß ist sicher. }
-8... O-O { Dein König ist sicher. [%cal Gc8e6] [%hint Bring den König in Sicherheit.] }
-9. Be3 { Weiß schaut auf den Damenflügel. }
-9... Be6 { Dein Läufer kontrolliert d5. [%cal Ge6d5] [%hint Entwickle den Läufer, der d5 deckt.] }
-10. Qd2 { Weiß verbindet die Türme. }
-10... Nbd7 { Du deckst den Sf6 und kontrollierst c5. [%cal Gd7c5] [%hint Entwickle den Damenspringer.] }
-11. a4 { Weiß bremst b5. }
-11... Rc8 { Turm auf die halboffene c-Linie, Druck auf c2. [%cal Gc8c2] [%hint Turm auf die c-Linie.] }
+1. e4 { Weiß besetzt die Mitte und will als Nächstes d4 dazustellen. [%cal Rd2d4] }
+1... c5 { Dein Flügelbauer kämpft um d4. Kommt dort ein weißer Bauer hin, tauschst du gegen ihn. [%cal Gc5d4] [%hint Wie hältst du Weiß von d4 ab, ohne e4 zu spiegeln?] }
+2. Nf3 { Weiß bereitet d4 vor: Nach dem Tausch kann der Springer zurückschlagen. [%cal Rd2d4] }
+2... d6 { Du nimmst Weiß e5 und öffnest deinem Lc8 den Weg, noch ohne dich festzulegen. [%cal Gd6e5] [%hint Welches Feld vor seinem e-Bauern soll Weiß nicht bekommen?] }
+3. d4 { Weiß öffnet die Mitte: Er gibt seinen d-Bauern und bekommt schnell freie Figuren. [%cal Rd4c5] }
+3... cxd4 { Genau dafür war c5 da: Flügelbauer gegen Mittelbauer. Du behältst zwei Mittelbauern und bekommst die c-Linie. [%csl Gd6,Ge7] [%hint Welchen Tausch hat dein c-Bauer vorbereitet?] }
+4. Nxd4 { Der Springer steht zentral, doch die c-Linie gehört jetzt dir. }
+4... Nf6 { Du greifst e4 an, damit Weiß Sc3 spielt und nicht mit c4 d5 festhält. [%cal Gf6e4] [%hint Zwing Weiß, seinen e-Bauern zu decken, bevor c4 kommt.] }
+5. Nc3 { Der Springer deckt e4, steht aber jetzt dem c-Bauern im Weg. }
+5... a6 { Sperrt b5 für Springer und Läufer. Erst so gehen ...e5 und ...b5 gefahrlos. [%cal Ga6b5] [%csl Gb5] [%hint Welches Feld brauchen die weißen Figuren, um dich zu stören?] }
+( 5... e5?! { Zu früh: 6.Lb5+ nutzt das Feld b5, und d5 bleibt schwach. Erst 5...a6. [%cal Rf1b5] } )
+6. Be2 { Weiß will nur rochieren und ruhig spielen. Du hast Zeit für deinen Aufbau. }
+6... e5 { Du jagst den Sd4 und nimmst Raum. d5 musst du dafür bewachen. [%cal Ge5d4] [%csl Yd5] [%hint Wie vertreibst du den Springer und gewinnst Raum?] }
+( 6... e6 { Auch gut: ein kompakter Aufbau. Unsere Linie nimmt mit 6...e5 Raum. } )
+7. Nb3 { Weiß weicht zurück und schaut jetzt auf c5 und a5. }
+7... Be7 { Erst rochieren. e4 nimmst du nicht, der Springer steht noch zu gut gedeckt. [%cal Ge8g8] [%hint Sorge zuerst für deinen König.] }
+( 7... Nxe4?? { 8.Sxe4 d5 9.Lg5 greift deine Dame an, und du holst die Figur nicht zurück. [%cal Rc3e4] } )
+8. O-O { Weiß bringt den König in Sicherheit, ein Sturm ist nicht geplant. }
+8... O-O { Dein König steht sicher, jetzt kümmern sich deine Figuren um d5. [%cal Gc8e6] [%hint Bring den König in Sicherheit.] }
+9. Be3 { Der Läufer zielt auf b6 und hält d4 und c5 unter Kontrolle. }
+9... Be6 { Dein Läufer bewacht d5. Bleibt das Feld in deiner Hand, kommt später selbst ...d5. [%cal Ge6d5] [%hint Welche Figur kann das Loch auf d5 bewachen?] }
+( 9... d5? { Noch nicht: 10.Sxd5 Sxd5 11.exd5, und du hast einen Bauern weniger. [%cal Rc3d5] } )
+10. Qd2 { Weiß will einen Turm nach d1 bringen, gegen deinen Bauern d6. [%cal Rf1d1] }
+10... Nbd7 { Er stützt den Sf6 und macht c8 für den Turm frei. [%cal Gd7f6,Ga8c8] [%hint Welcher Springer lässt die c-Linie offen?] }
+11. a4 { Weiß hält ...b5 auf, sonst hättest du Raum am Damenflügel. [%cal Ra4b5] }
+11... Rc8 { Der Turm nutzt die halb offene c-Linie: Von hier drückst du auf c2 und c3. [%cal Gc8c2] [%hint Welche Linie ist seit ...cxd4 für dich offen?] }
+( 11... b5? { 12.axb5 axb5 13.Lxb5, und a4 hat genau das vorbereitet. Ein Bauer ist weg. [%cal Ra4b5,Re2b5] } )
 *

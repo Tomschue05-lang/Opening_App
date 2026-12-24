@@ -1,24 +1,26 @@
 [Event "Sizilianisch: 3.Lb5+ (Moskauer Variante)"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c5 { Du greifst d4 an, ohne e4 zu spiegeln. [%cal Gc5d4] [%hint Der c-Bauer zwei Felder.] }
-2. Nf3 { Weiß entwickelt und plant d4. }
-2... d6 { Dein Bauer hält e5 unter Kontrolle und öffnet den Läufer c8. [%hint Der d-Bauer ein Feld.] }
-3. Bb5+ { Moskauer Variante: Weiß gibt Schach und vermeidet die Hauptwege. }
-3... Bd7 { Blocke und tausche Läufer. [%hint Blocke mit dem Läufer.] }
-4. Bxd7+ { Weiß tauscht die Läufer. }
-4... Qxd7 { Du nimmst zurück und lässt c6 für den Springer frei. [%cal Gb8c6] [%hint Schlag die schachgebende Figur.] }
-5. c4 { Weiß kontrolliert d5. }
-5... Nc6 { Du kontrollierst d4. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
+1. e4 { Weiß besetzt die Mitte und will als Nächstes d4 dazustellen. [%cal Rd2d4] }
+1... c5 { Dein Flügelbauer kämpft um d4. Kommt dort ein weißer Bauer hin, tauschst du gegen ihn. [%cal Gc5d4] [%hint Wie hältst du Weiß von d4 ab, ohne e4 zu spiegeln?] }
+2. Nf3 { Weiß bereitet d4 vor: Nach dem Tausch kann der Springer zurückschlagen. [%cal Rd2d4] }
+2... d6 { Du nimmst Weiß e5 und öffnest deinem Lc8 den Weg, noch ohne dich festzulegen. [%cal Gd6e5] [%hint Welches Feld vor seinem e-Bauern soll Weiß nicht bekommen?] }
+3. Bb5+ { Moskauer Variante: Weiß gibt Schach, um d4 und deine Hauptlinien zu vermeiden. }
+3... Bd7 { Du blockst und bietest den Tausch an. Danach wird dein Spiel leichter. [%hint Womit blockst du und tauschst dabei?] }
+( 3... Nd7 { Auch gut: Du behältst den Läufer. Unsere Linie tauscht ihn und spielt ruhiger. } )
+4. Bxd7+ { Weiß tauscht seinen Läufer gegen deinen. }
+4... Qxd7 { Die Dame nimmt, damit c6 für den Springer frei bleibt. [%cal Gb8c6] [%hint Welches Feld soll für deinen Springer frei bleiben?] }
+( 4... Nxd7 { Auch gut: Der Springer kommt sofort ins Spiel. Unsere Linie lässt dem anderen lieber c6. } )
+5. c4 { Weiß will d4 spielen und d5 kontrollieren. Er hält auch ...b5 auf. [%cal Rc4d5] }
+5... Nc6 { Du hältst d4 unter Druck. [%cal Gc6d4] [%hint Entwickle mit Blick auf d4.] }
 6. Nc3 { Weiß stützt e4 und d5. }
-6... Nf6 { Du entwickelst und greifst e4 an. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
-7. d4 { Weiß öffnet die Mitte. Droht: d5. [%cal Rd4d5] }
-7... cxd4 { Du tauschst und öffnest die c-Linie. Droht: dxc3. [%cal Gd4c3] [%hint Schlag den Bauern mit einem Bauern.] }
-8. Nxd4 { Weiß nimmt zurück. }
-8... g6 { Fianchetto: Der Läufer drückt auf die lange Diagonale. [%cal Gf8g7] [%hint Bereite das Fianchetto vor.] }
-9. f3 { Weiß stützt e4. }
-9... Bg7 { Der Läufer steht auf der langen Diagonale. Zieht der Sf6 weg, drückt er auf d4. [%csl Gg7] [%hint Bring den Läufer auf die lange Diagonale.] }
-10. Be3 { Weiß deckt den Sd4. }
-10... O-O { Dann ...a6 und ...b5 gegen c4. [%cal Ga7a6,Gb7b5] [%hint Rochiere.] }
+6... Nf6 { Du entwickelst und greifst e4 an. [%cal Gf6e4] [%hint Greif e4 an.] }
+7. d4 { Weiß öffnet die Mitte, damit seine Figuren Platz bekommen. [%cal Rd4d5] }
+7... cxd4 { Dein Lieblingstausch: Flügelbauer gegen Mittelbauer, und die c-Linie geht auf. [%hint Welcher Tausch gibt dir die c-Linie?] }
+8. Nxd4 { Weiß hält die Mitte mit dem Springer. }
+8... g6 { Der Läufer kommt nach g7 und sieht die lange Diagonale. [%cal Gf8g7] [%hint Wohin passt dein letzter Läufer am besten?] }
+9. f3 { Weiß deckt e4, damit der Sc3 frei wird. }
+9... Bg7 { Der Läufer deckt den König und drückt nach dem Springerzug auf d4. [%csl Gg7] [%hint Stell den Läufer auf die lange Diagonale.] }
+10. Be3 { Weiß stützt den Sd4. }
+10... O-O { König sicher, jetzt folgen ...a6 und ...b5 gegen c4. [%cal Ga7a6,Gb7b5] [%hint Bring den König weg und denk an den Hebel.] }
 *

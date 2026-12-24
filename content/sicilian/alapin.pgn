@@ -1,22 +1,24 @@
 [Event "Sizilianisch: gegen Alapin 2.c3 d5"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c5 { Du greifst d4 an, ohne e4 zu spiegeln. [%cal Gc5d4] [%hint Der c-Bauer zwei Felder.] }
-2. c3 { Weiß will mit d4 eine volle Bauernmitte. Droht: d4. [%cal Rd2d4] }
-2... d5 { Gegen 2.c3: sofort das Zentrum öffnen. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
-3. exd5 { Weiß tauscht, du nimmst mit der Dame zurück. }
-3... Qxd5 { Die Dame steht zentral, Sc3 ist nicht möglich. [%hint Nimm mit der Dame zurück.] }
-4. d4 { Weiß nimmt die Mitte. }
+1. e4 { Weiß besetzt die Mitte und will als Nächstes d4 dazustellen. [%cal Rd2d4] }
+1... c5 { Dein Flügelbauer kämpft um d4. Kommt dort ein weißer Bauer hin, tauschst du gegen ihn. [%cal Gc5d4] [%hint Wie hältst du Weiß von d4 ab, ohne e4 zu spiegeln?] }
+2. c3 { Weiß will d4 und dann mit dem c-Bauern zurückschlagen. So bliebe seine Mitte doppelt. [%cal Rd2d4] }
+2... d5 { Jetzt ist c3 belegt, der Sb1 kann nicht nach c3. Deine Dame nimmt gefahrlos zurück. [%cal Gd5e4] [%hint Was macht Weiß seinem Springer mit c3 kaputt?] }
+3. exd5 { Weiß tauscht, du kannst mit der Dame zurückschlagen. }
+3... Qxd5 { Die Dame steht zentral, weil Sc3 sie nicht vertreiben kann. [%hint Welche Figur schlägt zurück, ohne verjagt zu werden?] }
+( 3... Nf6 { Auch gut: Du holst den Bauern später. Mit 3...Dxd5 hast du sofort eine aktive Dame. } )
+4. d4 { Weiß nimmt die Mitte und droht dxc5 oder c4. }
 4... Nf6 { Du entwickelst und stützt deine Dame. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
-5. Nf3 { Weiß entwickelt und stützt d4. }
-5... e6 { Du machst dem Lf8 den Weg frei und stützt d5. [%cal Gf8e7] [%hint Nimm mit dem e-Bauern Einfluss auf die Mitte.] }
+5. Nf3 { Weiß entwickelt und deckt d4. }
+5... e6 { Der Lf8 bekommt Platz, und d5 steht in deiner Hand. [%cal Gf8e7,Ge6d5] [%hint Mach den Läufer frei und sichere d5.] }
 6. Be2 { Weiß macht die Rochade frei. }
-6... Nc6 { Du erhöhst den Druck auf d4. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
-7. O-O { Weiß ist sicher. }
-7... cxd4 { Weiß bekommt einen isolierten d-Bauern. [%csl Gd4] [%hint Tausch auf d4.] }
-8. cxd4 { Weiß nimmt zurück und hat einen Isolani. [%csl Gd4] }
-8... Be7 { Du machst die Rochade frei. [%cal Ge8g8] [%hint Entwickle den schwarzfeldrigen Läufer.] }
-9. Nc3 { Weiß greift deine Dame an. Droht: Sxd5. [%cal Rc3d5] }
-9... Qd6 { Die Dame weicht aus und behält d4 im Blick. [%cal Gd6d4] [%hint Weiche mit der Dame aus, bleib nah an d4.] }
+6... Nc6 { Der Springer erhöht den Druck auf d4. [%cal Gc6d4] [%hint Greif den weißen d-Bauern weiter an.] }
+7. O-O { Weiß ist sicher und will d4 halten. }
+7... cxd4 { Nach cxd4 steht Weiß allein auf d4: Dieser Bauer wird dein Ziel. [%csl Gd4,Yd5] [%hint Welcher Tausch lässt Weiß einen einzelnen Bauern?] }
+8. cxd4 { Weiß hat einen isolierten d-Bauern, aber freie Linien. [%csl Rd4] }
+8... Be7 { Du blockst erst den Isolani: Rochade, dann Figuren auf d5. [%cal Ge8g8,Gf6d5] [%hint Bring erst deinen König in Sicherheit.] }
+9. Nc3 { Weiß greift deine Dame an und will Sxd5 oder d5. [%cal Rc3d5] }
+9... Qd6 { Die Dame weicht aus, bleibt aber auf der d-Linie vor d4. [%cal Gd6d4] [%hint Zieh die Dame so, dass d4 weiter beobachtet bleibt.] }
+( 9... Qa5 { Auch gut: Die Dame geht zur Seite. Von d6 bleibst du näher an d4. } )
 *

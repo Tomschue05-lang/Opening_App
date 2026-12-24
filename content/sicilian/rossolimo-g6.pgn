@@ -1,18 +1,20 @@
 [Event "Sicilian Defense: 3.Lb5 g6: Rossolimo mit Fianchetto"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c5 { Asymmetrisch: c5 kämpft um d4, ohne e5 festzulegen. [%cal Gc5d4] [%hint Der c-Bauer zwei Felder.] }
-2. Nf3 { Weiß entwickelt und plant d4. }
-2... Nc6 { Du kontrollierst d4 und e5. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
-3. Bb5 { Weiß will auf c6 tauschen und deine Bauern stören. [%cal Rb5c6] }
-3... g6 { Der Läufer kommt nach g7 und drückt aufs Zentrum. [%cal Gf8g7] [%hint Bereite das Fianchetto vor.] }
-4. Bxc6 { Weiß tauscht. Du bekommst das Läuferpaar. }
-4... bxc6 { Der b-Bauer stärkt dein Zentrum. [%cal Gc6d5] [%hint Schlag Richtung Mitte zurück.] }
-5. O-O { Weiß ist sicher. }
-5... Bg7 { Der Läufer wirkt auf der langen Diagonale. [%cal Gg7b2] [%hint Stell den Läufer auf sein Fianchettofeld.] }
-6. c3 { Weiß bereitet d4 vor. }
-6... Nf6 { Du entwickelst und greifst e4 an. [%cal Gf6e4] [%hint Entwickle den Königsspringer mit Blick aufs Zentrum.] }
-7. Re1 { Weiß deckt e4. }
-7... O-O { Rochade, der Turm kann jetzt helfen. [%cal Gf8e8] [%hint Schaff deinen König aus der Mitte.] }
+1. e4 { Weiß besetzt die Mitte und will als Nächstes d4 dazustellen. [%cal Rd2d4] }
+1... c5 { Dein Flügelbauer kämpft um d4. Kommt dort ein weißer Bauer hin, tauschst du gegen ihn. [%cal Gc5d4] [%hint Wie hältst du Weiß von d4 ab, ohne e4 zu spiegeln?] }
+2. Nf3 { Weiß bereitet d4 vor: Nach dem Tausch kann der Springer zurückschlagen. [%cal Rd2d4] }
+2... Nc6 { Du deckst d4 und e5, bevor Weiß sich festlegt. [%cal Gc6d4,Gc6e5] [%hint Womit kontrollierst du d4 und e5?] }
+3. Bb5 { Rossolimo: Weiß droht auf c6 zu tauschen und deine Bauern zu verdoppeln. [%cal Rb5c6] }
+3... g6 { Du lässt den Tausch zu. Der Lg7 soll die lange Diagonale bekommen. [%cal Gf8g7] [%hint Welche Entwicklung macht den Tausch auf c6 harmlos?] }
+4. Bxc6 { Weiß gibt den Läufer, um deine Bauern zu verdoppeln. }
+4... bxc6 { Zur Mitte schlagen: Du bekommst die halb offene b-Linie und kannst d5 oder e5 stützen. [%cal Gc6d5] [%hint Schlag zur Mitte hin.] }
+( 4... dxc6 { Auch gut: Dein Lc8 wird sofort frei. Unsere Linie nimmt lieber zur Mitte. } )
+5. O-O { Weiß rochiert und plant c3 mit d4. }
+5... Bg7 { Der Läufer schaut auf d4, die wichtigste Stelle für Weiß. [%cal Gg7d4] [%hint Stell den Läufer auf sein Fianchettofeld.] }
+6. c3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+6... Nf6 { Du greifst e4 an und hältst den Plan von Weiß auf. [%cal Gf6e4] [%hint Entwickle mit Druck auf e4.] }
+( 6... e5 { Auch gut: Du nimmst selbst Raum in der Mitte. } )
+7. Re1 { Weiß deckt e4 und kann gleich d4 spielen. }
+7... O-O { König sicher. Danach kommen ...d6 oder ...d5 gegen die weiße Mitte. [%cal Gd7d6,Gd7d5] [%hint Bring den König in Sicherheit.] }
 *

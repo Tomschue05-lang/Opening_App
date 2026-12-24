@@ -1,22 +1,26 @@
 [Event "Sizilianisch Najdorf: 6.h3"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c5 { Asymmetrisch: c5 kämpft um d4, ohne e5 festzulegen. [%cal Gc5d4] [%hint Der c-Bauer zwei Felder.] }
-2. Nf3 { Weiß entwickelt und plant d4. }
-2... d6 { Dein Bauer hält e5 unter Kontrolle und öffnet den Läufer c8. [%hint Der d-Bauer ein Feld.] }
-3. d4 { Offenes Sizilianisch: Weiß öffnet die Mitte. Droht: dxc5. [%cal Rd4c5] }
-3... cxd4 { Tausch einen Flügelbauern gegen einen Zentrumsbauern. [%hint Nimm auf d4.] }
-4. Nxd4 { Weiß nimmt zurück und steht zentral. }
-4... Nf6 { Greif e4 an, bevor Weiß c4 spielt. [%cal Gf6e4] [%hint Greif e4 mit dem Springer an.] }
-5. Nc3 { Weiß deckt e4. }
-5... a6 { Najdorf: verhindert Sb5 und Lb5 und bereitet ...e5 oder ...b5 vor. [%csl Gb5] [%hint Der a-Bauer ein Feld: nimm Weiß das Feld b5.] }
-6. h3 { Weiß plant g4. }
-6... e5 { Du nimmst Raum und jagst den Springer. Droht: exd4. [%cal Ge5d4] [%hint Greif den Springer mit einem Bauern an.] }
-7. Nde2 { Der Springer weicht aus und stützt den Sc3. }
-7... h5 { Dein Bauer verhindert g4. [%cal Gh5g4] [%hint Verhindere den Vorstoß g4.] }
-8. g3 { Weiß will den Läufer nach g2 stellen. }
-8... Be6 { Du kontrollierst d5. [%cal Ge6d5] [%hint Entwickle den weißfeldrigen Läufer.] }
-9. Bg2 { Weiß stützt d5 und e4. }
-9... Nbd7 { Dann ...b5 und ...Le7. [%cal Gb7b5] [%hint Entwickle den Damenspringer.] }
+1. e4 { Weiß besetzt die Mitte und will als Nächstes d4 dazustellen. [%cal Rd2d4] }
+1... c5 { Dein Flügelbauer kämpft um d4. Kommt dort ein weißer Bauer hin, tauschst du gegen ihn. [%cal Gc5d4] [%hint Wie hältst du Weiß von d4 ab, ohne e4 zu spiegeln?] }
+2. Nf3 { Weiß bereitet d4 vor: Nach dem Tausch kann der Springer zurückschlagen. [%cal Rd2d4] }
+2... d6 { Du nimmst Weiß e5 und öffnest deinem Lc8 den Weg, noch ohne dich festzulegen. [%cal Gd6e5] [%hint Welches Feld vor seinem e-Bauern soll Weiß nicht bekommen?] }
+3. d4 { Weiß öffnet die Mitte: Er gibt seinen d-Bauern und bekommt schnell freie Figuren. [%cal Rd4c5] }
+3... cxd4 { Genau dafür war c5 da: Flügelbauer gegen Mittelbauer. Du behältst zwei Mittelbauern und bekommst die c-Linie. [%csl Gd6,Ge7] [%hint Welchen Tausch hat dein c-Bauer vorbereitet?] }
+4. Nxd4 { Der Springer steht zentral, doch die c-Linie gehört jetzt dir. }
+4... Nf6 { Du greifst e4 an, damit Weiß Sc3 spielt und nicht mit c4 d5 festhält. [%cal Gf6e4] [%hint Zwing Weiß, seinen e-Bauern zu decken, bevor c4 kommt.] }
+5. Nc3 { Der Springer deckt e4, steht aber jetzt dem c-Bauern im Weg. }
+5... a6 { Sperrt b5 für Springer und Läufer. Erst so gehen ...e5 und ...b5 gefahrlos. [%cal Ga6b5] [%csl Gb5] [%hint Welches Feld brauchen die weißen Figuren, um dich zu stören?] }
+( 5... e5?! { Zu früh: 6.Lb5+ nutzt das Feld b5, und d5 bleibt schwach. Erst 5...a6. [%cal Rf1b5] } )
+6. h3 { Weiß bereitet g4 vor, um deinen Sf6 zu verjagen. [%cal Rg2g4] }
+6... e5 { Du jagst den Sd4, bevor g4 kommt, und nimmst Raum. [%cal Ge5d4] [%hint Schlag in der Mitte zurück, bevor der Flügelsturm kommt.] }
+( 6... e6 { Auch gut: ein ruhiger Aufbau. Unsere Linie nimmt mit 6...e5 Raum. } )
+7. Nde2 { Der Springer bleibt nah an d5 und lässt g2 für den Läufer frei. }
+7... h5 { Der Bauer stoppt g4 sofort. Ohne ihn hätte Weiß am Königsflügel freie Fahrt. [%cal Gh5g4] [%hint Weiß will g4. Wie stoppst du das, bevor er zieht?] }
+( 7... Be7?! { Lässt 8.g4 zu, und dein Sf6 wird bald vertrieben. [%cal Rg2g4] } )
+( 7... Be6 { Auch gut: Du bewachst d5 zuerst. Unsere Linie stoppt g4 mit 7...h5. } )
+8. g3 { Weiß will den Läufer nach g2 stellen und auf d5 drücken. [%cal Rf1g2] }
+8... Be6 { Du bewachst d5, bevor der Lg2 dort mitredet. [%cal Ge6d5] [%hint Welches Feld braucht Schutz?] }
+9. Bg2 { Weiß verstärkt den Druck auf d5 und e4. [%cal Rg2d5] }
+9... Nbd7 { Er stützt Sf6 und e5. Danach kommt ...b5 und der Turm nach c8. [%cal Gb7b5,Ga8c8] [%hint Welcher Springer hat noch keinen Platz?] }
 *

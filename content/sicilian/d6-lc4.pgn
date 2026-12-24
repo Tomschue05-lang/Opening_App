@@ -1,25 +1,27 @@
 [Event "Sicilian Defense: 2...d6 3.Lc4: der Trick mit ...Sxe4"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c5 { Asymmetrisch: c5 kämpft um d4, ohne e5 festzulegen. [%cal Gc5d4] [%hint Der c-Bauer zwei Felder.] }
-2. Nf3 { Weiß entwickelt und plant d4. }
-2... d6 { Dein Bauer hält e5 unter Kontrolle und öffnet den Läufer c8. [%hint Der d-Bauer ein Feld.] }
+1. e4 { Weiß besetzt die Mitte und will als Nächstes d4 dazustellen. [%cal Rd2d4] }
+1... c5 { Dein Flügelbauer kämpft um d4. Kommt dort ein weißer Bauer hin, tauschst du gegen ihn. [%cal Gc5d4] [%hint Wie hältst du Weiß von d4 ab, ohne e4 zu spiegeln?] }
+2. Nf3 { Weiß bereitet d4 vor: Nach dem Tausch kann der Springer zurückschlagen. [%cal Rd2d4] }
+2... d6 { Du nimmst Weiß e5 und öffnest deinem Lc8 den Weg, noch ohne dich festzulegen. [%cal Gd6e5] [%hint Welches Feld vor seinem e-Bauern soll Weiß nicht bekommen?] }
 3. Bc4 { Der Läufer schielt auf f7. [%cal Rc4f7] }
-3... e6 { Gegen den Lc4 baust du eine solide Kette. [%cal Ge6d5] [%hint Sperr die Diagonale mit dem Königsbauern.] }
-( 3... Nf6 )
-4. O-O { Weiß ist sicher. }
-4... Nf6 { Der Springer greift e4 an. [%cal Gf6e4] [%hint Mach Druck auf den ungedeckten Zentrumsbauern.] }
-( 4... a6 )
-5. Re1 { Weiß deckt e4. }
-5... Be7 { Ruhig entwickeln, der König geht gleich weg. [%hint Mach den Weg zur Rochade frei.] }
-6. c3 { Weiß bereitet d4 vor. }
-6... O-O { Der König ist in Sicherheit, der Turm wird aktiv. [%cal Gf8e8] [%hint Bring erst deinen König in Sicherheit.] }
-7. d4 { Weiß nimmt die Mitte, übersieht aber die Gabel auf d5. }
-7... Nxe4 { Trick: nach Txe4 holst du mit ...d5 Material zurück. [%cal Ge4c3,Ge4f2] [%hint Schlag den Zentrumsbauern, trotz des Turms.] }
-8. Rxe4 { Weiß nimmt an. Mit d5 gabelst du Turm und Läufer. }
-8... d5 { Die Bauerngabel trifft Turm und Läufer. [%cal Gd5c4,Gd5e4] [%hint Greif zwei weiße Figuren gleichzeitig an.] }
-( 8... cxd4?? { 9.Txd4 bringt den Turm mit Tempo in Sicherheit. Mit 8...d5 gabelst du Turm und Läufer. [%cal Re4d4] } )
-9. Bxd5 { Weiß gibt den Läufer für den Bauern d5. Danach ist das Material wieder gleich. }
-9... exd5 { Der Rückschlag greift den Turm an und befreit den Lc8. [%cal Gd5e4] [%hint Nimm den Läufer mit dem e-Bauern.] }
+3... e6 { Deine Bauern machen die Diagonale dicht und bereiten ...d5 vor. [%cal Ge6d5] [%hint Wie stoppst du den Läufer auf c4?] }
+( 3... Nf6 { Auch gut: Du greifst e4 an. Die Linie baut erst die Mauer. } )
+4. O-O { Weiß rochiert und plant c3 mit d4. }
+4... Nf6 { Du greifst e4 an und zwingst Weiß, es zu decken. [%cal Gf6e4] [%hint Greif den ungedeckten Bauern an.] }
+( 4... a6 { Auch gut: Du nimmst b5 weg. Die Linie greift sofort e4 an. } )
+5. Re1 { Weiß deckt e4 mit dem Turm. Dieser Turm wird gleich zum Ziel. }
+5... Be7 { Du machst die Rochade frei. [%cal Ge8g8] [%hint Mach den Weg zur Rochade frei.] }
+6. c3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+6... O-O { König sicher, bevor die Mitte aufgeht. [%cal Gf8e8] [%hint Sichere erst den König.] }
+7. d4 { Weiß will die volle Mitte, lässt aber einen Trick auf e4 zu. }
+7... Nxe4 { Trick: Nimmt der Turm, gabelt ...d5 Turm und Läufer. [%cal Gd6d5] [%hint Gibt es einen Bauern, den du nehmen darfst, obwohl ein Turm ihn deckt?] }
+( 7... cxd4 { Auch gut: ein normaler Tausch. Aber der Trick mit ...Sxe4 ist mehr wert. } )
+8. Rxe4 { Weiß muss nehmen. }
+8... d5 { Die Gabel trifft Turm und Läufer, der Springer kommt zurück. [%cal Gd5c4,Gd5e4] [%hint Welcher Bauernzug greift zwei Figuren an?] }
+( 8... cxd4?? { 9.Txd4 rettet den Turm mit Tempo, und du hast eine Figur weniger. [%cal Re4d4] } )
+9. Bxd5 { Weiß gibt den Läufer für den Bauern d5. Dafür bekommst du das Läuferpaar. }
+9... exd5 { Du greifst den Turm an und befreist den Lc8. [%cal Gd5e4] [%hint Schlag so, dass der Turm wieder angegriffen ist.] }
+( 9... Qxd5 { Auch gut: Die Dame nimmt. Mit dem Bauern greifst du sofort den Turm an. } )
 *

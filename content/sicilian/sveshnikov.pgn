@@ -1,29 +1,35 @@
 [Event "Sveshnikov 2...Sc6 5...e5"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c5 { Du greifst d4 an, ohne e4 zu spiegeln. [%cal Gc5d4] [%hint Der c-Bauer zwei Felder.] }
-2. Nf3 { Weiß entwickelt und plant d4. }
-2... Nc6 { Du kontrollierst d4 und e5. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
-3. d4 { Offenes Sizilianisch: Weiß öffnet die Mitte. Droht: d5. [%cal Rd4d5] }
-3... cxd4 { Du tauschst deinen Flügelbauern gegen einen Mittelbauern. [%csl Gd7,Ge7] [%hint Tausche auf d4.] }
-( 3... e6? { 4.d5 vertreibt deinen Springer an den Rand. Tausch zuerst mit 3...cxd4. [%cal Rd4d5] } )
-4. Nxd4 { Weiß nimmt zurück. }
-4... Nf6 { Du greifst e4 an. Droht: Sxe4. [%cal Gf6e4] [%hint Greif einen Bauern mit dem Springer an.] }
+1. e4 { Weiß besetzt die Mitte und will als Nächstes d4 dazustellen. [%cal Rd2d4] }
+1... c5 { Dein Flügelbauer kämpft um d4. Kommt dort ein weißer Bauer hin, tauschst du gegen ihn. [%cal Gc5d4] [%hint Wie hältst du Weiß von d4 ab, ohne e4 zu spiegeln?] }
+2. Nf3 { Weiß bereitet d4 vor: Nach dem Tausch kann der Springer zurückschlagen. [%cal Rd2d4] }
+2... Nc6 { Du deckst d4 und e5, bevor Weiß sich festlegt. [%cal Gc6d4,Gc6e5] [%hint Womit kontrollierst du d4 und e5?] }
+3. d4 { Weiß öffnet die Mitte, um schnell Figuren zu entwickeln. [%cal Rd4d5] }
+3... cxd4 { Flügelbauer gegen Mittelbauer: Du bekommst die c-Linie und die Mehrheit in der Mitte. [%csl Gd7,Ge7] [%hint Welchen Tausch bietet Weiß an?] }
+( 3... e6? { 4.d5 jagt deinen Springer an den Rand. Erst mit 3...cxd4 tauschen. [%cal Rd4d5] } )
+4. Nxd4 { Weiß hält die Mitte mit dem Springer. }
+4... Nf6 { Du greifst e4 an und bringst den Sc3. [%cal Gf6e4] [%hint Mach Druck auf e4.] }
 5. Nc3 { Weiß deckt e4. }
-5... e5 { Der Sveshnikov: Springer wird vertrieben. [%csl Gd5] [%hint Vertreibe den Springer d4.] }
-6. Ndb5 { Weiß will nach d6. Mit d6 sperrst du das Feld. }
-6... d6 { Der Bauer sperrt dem Sb5 das Feld d6 und deckt e5. [%hint Decke e5 mit dem d-Bauern.] }
-7. Bg5 { Weiß fesselt den Sf6 und kämpft um d5. }
-7... a6 { Wirft den Sb5 zurück. [%cal Ga6b5] [%hint Greife den Springer b5 an.] }
-8. Na3 { Der Springer muss an den Rand. }
-8... b5 { Du gewinnst Raum und willst beide Springer gabeln. Droht: b4. [%cal Gb5b4] [%hint Folge mit dem b-Bauern.] }
-9. Nd5 { Weiß besetzt das starke Feld d5. }
-9... Be7 { Tauschfreudig: der Springer d5 wird abgetauscht. [%hint Entwickle den Läufer f8.] }
-10. Bxf6 { Weiß tauscht einen Verteidiger von d5. }
-10... Bxf6 { Du nimmst zurück und behältst das Läuferpaar. [%cal Gf6g5] [%hint Nimm mit dem Läufer zurück.] }
-11. c3 { Weiß holt den Sa3 über c2 zurück. }
-11... O-O { Dein König ist sicher. [%cal Gf6g5] [%hint Bring den König in Sicherheit.] }
-12. Nc2 { Der Springer kommt zurück und schaut nach b4 und e3. }
-12... Rb8 { Der Turm deckt b5 und bereitet ...Lg5 vor. [%hint Turm auf die b-Linie.] }
+5... e5 { Sveshnikov: Du jagst den Sd4 und nimmst Raum. Dafür bleibt ein Loch auf d5. [%cal Ge5d4] [%csl Yd5] [%hint Wie verjagst du den Springer und nimmst dir Raum?] }
+6. Ndb5 { Der Springer zielt auf d6, das ...e5 ohne Bauern gelassen hat. [%cal Rb5d6] }
+6... d6 { Du verschließt d6 und deckst e5. [%cal Gd6e5] [%hint Wie verhinderst du das Schach auf d6?] }
+( 6... a6? { 7.Sd6+ Lxd6 8.Dxd6, und Weiß hat das Läuferpaar und steht besser. [%cal Rb5d6] } )
+7. Bg5 { Weiß fesselt den Sf6, der d5 bewacht. [%cal Rg5f6] }
+7... a6 { Du jagst den Sb5 zurück, bevor er sich festsetzt. [%cal Ga6b5] [%hint Welche weiße Figur stört am meisten? Frag sie.] }
+( 7... Be6?! { 8.Lxf6 gxf6 9.Sd5, und Weiß hat d5 fest. Erst den Springer vertreiben. [%cal Rg5f6] } )
+8. Na3 { Der Springer muss an den Rand, weit weg vom Geschehen. }
+8... b5 { Du nimmst dem Sa3 c4 und drohst ...b4 mit Gabel auf zwei Springer. [%cal Gb5b4] [%hint Wie nutzt du den schlecht stehenden Springer aus?] }
+9. Nd5 { Weiß besetzt das Loch auf d5 und will deinen Sf6 tauschen. [%cal Rd5f6] }
+9... Be7 { Du deckst f6 mit dem Läufer und bereitest Rochade vor. [%cal Ge7f6] [%hint Wie antwortest du auf den Tausch auf f6?] }
+( 9... Nxe4?? { 10.Lxd8, und du verlierst die Dame. Der Springer war gefesselt. [%cal Rg5d8] } )
+10. Bxf6 { Weiß tauscht, um die Verteidiger von d5 zu verringern. }
+10... Bxf6 { Du nimmst mit dem Läufer: Er behält d4 und e5 im Blick. [%cal Gf6g5] [%hint Womit nimmst du, ohne die Königsstellung zu öffnen?] }
+( 10... gxf6?! { Die Bauern werden locker. Mit dem Läufer bleibt alles kompakt. } )
+11. c3 { Weiß holt den Sa3 über c2 zurück ins Spiel. [%cal Ra3c2] }
+11... O-O { König sicher. Danach willst du ...Lg5 und ...f5. [%cal Gf6g5,Gf7f5] [%hint Bring den König in Sicherheit.] }
+( 11... Bg5 { Auch gut: Du stellst den Läufer sofort um. } )
+12. Nc2 { Der Springer kommt nach e3 oder b4, um d5 zu stützen. [%cal Rc2e3] }
+12... Rb8 { Der Turm deckt b5, damit ...Lg5 und ...a5 gefahrlos folgen. [%cal Gb8b5] [%hint Welcher Bauer ist noch ungedeckt?] }
+( 12... Bg5 { Auch gut: Du aktivierst den Läufer sofort. } )
 *

@@ -1,19 +1,20 @@
 [Event "Sicilian Defense: 3.c3 Sf6 mit ...d6 und ...Sbd7"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c5 { Asymmetrisch: c5 kämpft um d4, ohne e5 festzulegen. [%cal Gc5d4] [%hint Der c-Bauer zwei Felder.] }
-2. Nf3 { Weiß entwickelt und plant d4. }
-2... d6 { Dein Bauer hält e5 unter Kontrolle und öffnet den Läufer c8. [%hint Der d-Bauer ein Feld.] }
-3. c3 { Weiß will mit d4 die Mitte besetzen. [%csl Yd4] }
-3... Nf6 { Du greifst e4 an, bevor Weiß d4 spielt. [%cal Gf6e4] [%hint Entwickle mit Angriff auf den Königsbauern.] }
-4. e5 { Weiß jagt den Springer. Droht: exf6. [%cal Re5f6] }
-4... dxe5 { Du nimmst den Bauern und öffnest die d-Linie. [%cal Gd8d2] [%hint Tausche den vorgerückten Bauern ab.] }
-5. Nxe5 { Weiß holt den Bauern zurück und schaut nach f7. }
-5... Nbd7 { Du greifst den Se5 an. [%cal Gd7e5] [%hint Frag den weißen Springer, wohin er will.] }
-( 5... e6 )
-6. Bb5 { Weiß fesselt den Sd7. }
-6... a6 { Der a-Bauer zwingt den Läufer zur Entscheidung. [%cal Ga6b5] [%hint Stell dem Läufer eine Frage am Rand.] }
-7. Bxd7+ { Weiß tauscht. Du bekommst das Läuferpaar. }
-7... Nxd7 { Der Springer schlägt zurück und attackiert erneut e5. [%cal Gd7e5] [%hint Nimm den Läufer mit der richtigen Figur.] }
+1. e4 { Weiß besetzt die Mitte und will als Nächstes d4 dazustellen. [%cal Rd2d4] }
+1... c5 { Dein Flügelbauer kämpft um d4. Kommt dort ein weißer Bauer hin, tauschst du gegen ihn. [%cal Gc5d4] [%hint Wie hältst du Weiß von d4 ab, ohne e4 zu spiegeln?] }
+2. Nf3 { Weiß bereitet d4 vor: Nach dem Tausch kann der Springer zurückschlagen. [%cal Rd2d4] }
+2... d6 { Du nimmst Weiß e5 und öffnest deinem Lc8 den Weg, noch ohne dich festzulegen. [%cal Gd6e5] [%hint Welches Feld vor seinem e-Bauern soll Weiß nicht bekommen?] }
+3. c3 { Weiß will d4 spielen und mit dem c-Bauern zurückschlagen. [%cal Rd2d4] }
+3... Nf6 { Du greifst e4 an, bevor Weiß d4 schafft. [%cal Gf6e4] [%hint Greif e4 an, bevor Weiß d4 spielt.] }
+4. e5 { Weiß jagt den Springer, aber der Bauer steht dort bald allein. [%cal Re5f6] }
+4... dxe5 { Du nimmst den Bauern, Weiß muss ihn mit dem Springer zurückholen. [%hint Womit kommst du an den vorgerückten Bauern?] }
+5. Nxe5 { Der Springer steht vorn und schaut nach f7. [%cal Re5f7] }
+5... Nbd7 { Du fragst den Se5 sofort und entwickelst dabei. [%cal Gd7e5] [%hint Welche Figur kann den weißen Springer angreifen?] }
+( 5... e6 { Auch gut: ruhiger Aufbau. Unsere Linie greift den Springer zuerst an. } )
+6. Bb5 { Weiß fesselt den Sd7, um seinen Springer zu halten. [%cal Rb5d7] }
+6... a6 { Du zwingst den Läufer zur Entscheidung: Er muss tauschen oder weichen. [%cal Ga6b5] [%hint Was hält die Fesselung am Leben? Frag den Läufer.] }
+7. Bxd7+ { Weiß tauscht und gibt dir das Läuferpaar. }
+7... Nxd7 { Der Springer greift e5 sofort wieder an. [%cal Gd7e5] [%hint Schlag mit der Figur, die weiter Druck auf e5 macht.] }
+( 7... Bxd7?! { Auch spielbar, aber der Se5 bleibt stehen. Mit dem Springer greifst du ihn gleich an. [%cal Re5d7] } )
 *
