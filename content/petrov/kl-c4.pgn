@@ -1,28 +1,34 @@
 [Event "Petrov: 5.c4 Le7"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e5 { Spiegelt Weiß im Zentrum. [%cal Ge5e4] [%hint Spiegle Weiß im Zentrum.] }
-2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
-2... Nf6 { Petrov: Du greifst e4 an, statt e5 zu decken. [%cal Gf6e4] [%hint Greif e4 an, statt e5 zu decken.] }
-3. Nxe5 { Weiß nimmt den Bauern. Spiele erst d6, nie sofort Sxe4. }
-3... d6 { Dein Bauer vertreibt den Springer, wie immer. [%hint Vertreib den Springer, bevor du e4 holst.] }
-4. Nf3 { Der Springer geht zurück. Jetzt hängt e4. }
-4... Nxe4 { Erst jetzt holst du den Bauern zurück. [%hint Hol den Bauern zurück.] }
-( 4... Bg4? { 5.h3 fragt den Läufer, und du hast einen Bauern weniger. Hol ihn mit 4...Sxe4 zurück. [%cal Rh2h3] } )
-5. c4 { Weiß bremst d5. }
-5... Be7 { Der Läufer stützt den Springer und entwickelt. [%cal Gf8e7] [%hint Stütze den Springer und entwickle.] }
-6. d4 { Weiß nimmt die Mitte. }
-6... O-O { Der König ist sicher. [%hint Bring den König in Sicherheit.] }
-7. Bd3 { Weiß greift den Se4 an. Droht: Lxe4. [%cal Rd3e4] }
-7... Ng5 { Der Springer tauscht den Sf3. [%cal Ge4g5] [%hint Tausche den gegnerischen Springer.] }
-8. Nxg5 { Weiß tauscht und öffnet die Diagonale nach h7. Droht: Lxh7+. [%cal Rd3h7] }
-8... Bxg5 { Läufer schlägt zurück. [%hint Schlag mit dem Läufer zurück.] }
-9. Qh5 { Doppelangriff auf h7 und g5. Droht: Dxh7#. [%cal Rh5h7] }
-9... Re8+ { Schach auf der offenen e-Linie. [%cal Gf8e8] [%hint Gib Schach auf der e-Linie.] }
+1. e4 { Weiß nimmt die Mitte und will Figuren schnell entwickeln. }
+1... e5 { Du hältst dagegen und sicherst dir denselben Anteil an der Mitte. [%cal Ge5d4] [%hint Wie verhinderst du, dass Weiß die Mitte allein bekommt?] }
+2. Nf3 { Der Springer greift e5 an und zwingt dich zu einer Antwort. [%cal Rf3e5] }
+2... Nf6 { Statt e5 zu decken, greifst du sofort e4 an. Das ist der Kern von Petrov. [%cal Gf6e4] [%hint Du musst e5 nicht decken. Welchen weißen Bauern kannst du angreifen?] }
+3. Nxe5 { Weiß nimmt zuerst. Nimm nicht sofort zurück: Die e-Linie ist für deinen König gefährlich. [%cal Rf3e5] }
+3... d6 { Erst den Springer vertreiben, dann e4 nehmen. So kann keine Dame auf e2 stören. [%cal Gd6e5] [%hint Bevor du den Bauern holst: Welche weiße Figur muss weg?] }
+( 3... Nxe4 { Geht, ist aber heikel: Nach 4.De2 brauchst du 4...De7. 4...Sf6?? verliert die Dame durch 5.Sc6+. [%cal Rd1e2] } )
+4. Nf3 { Der Springer geht zurück. Jetzt ist e4 ungedeckt, und du kannst den Bauern zurückholen. [%cal Gf6e4] }
+4... Nxe4 { Jetzt ist die Zeit: Der Springer e5 ist weg, und auf 5.De2 reicht 5...De7. [%cal Gf6e4] [%hint Der Springer ist vertrieben. Was holst du dir jetzt zurück?] }
+( 4... Bg4? { 5.h3 fragt den Läufer, und du bleibst einen Bauern zurück. Nimm zuerst mit 4...Sxe4. [%cal Rh2h3] } )
+5. c4 { Weiß verhindert ...d5 noch nicht, will es aber teuer machen. [%cal Rc4d5] }
+5... Be7 { Du entwickelst und rochierst zuerst. Der Springer e4 kann später noch tauschen. [%cal Ge8g8] [%hint Wie bringst du den König schnell aus der Mitte?] }
+( 5... Nc6 { Auch gut: Entwickeln mit Blick auf d4. Die Linie zieht zuerst den Läufer. } )
+( 5... d5 { Auch gut: Der Stoß geht auch sofort. Die Linie rochiert zuerst. } )
+6. d4 { Weiß baut das große Zentrum mit c4 und d4. }
+6... O-O { Der König ist weg von der e-Linie, der Turm wird frei. [%cal Gf8e8] [%hint Deine Mitte kommt später. Was ist jetzt dringend?] }
+7. Bd3 { Weiß greift den Se4 an. [%cal Rd3e4] }
+7... Ng5 { Du tauschst den Sf3. Ohne ihn ist Weiß' Mitte schwächer gedeckt. [%cal Gg5f3] [%hint Dein Springer ist angegriffen. Kannst du dabei einen Verteidiger abtauschen?] }
+( 7... d5 { Auch gut: Du stützt den Springer. Die Linie tauscht lieber auf g5. } )
+8. Nxg5 { Weiß tauscht und öffnet dem Ld3 den Blick auf h7. [%cal Rd3h7] }
+8... Bxg5 { Der Läufer steht aktiv auf g5 und greift den Lc1 an. [%cal Gg5c1] [%hint Womit schlägst du zurück, damit die Figur aktiv wird?] }
+9. Qh5 { Weiß droht Matt auf h7 und greift deinen Läufer an. [%cal Rh5h7,Rh5g5] }
+9... Re8+ { Schach auf der offenen e-Linie: Du gewinnst Zeit, um h7 zu retten. [%cal Ge8e1] [%hint Matt droht. Welcher Zug mit Tempo kommt dazwischen?] }
 ( 9... g6?? { 10.Dxg5 gewinnt den Läufer. Gib zuerst mit 9...Te8+ Schach. [%cal Rh5g5] } )
-( 9... Bxc1?? { 10.Dxh7 ist matt! Gib zuerst mit 9...Te8+ Schach, dann hat dein König f8. [%cal Rh5h7] } )
-10. Kd1 { Der König weicht aus. Jetzt musst du h7 decken. Droht: Dxh7+. [%cal Rh5h7] }
-10... h6 { Du deckst Läufer und h7 mit einem Zug. Droht: Lxc1. [%cal Gh6g5] [%hint Ein ruhiger Zug mit dem h-Bauern hilft hier.] }
+( 9... Bxc1?? { 10.Dxh7 ist matt. Erst 9...Te8+ gibt deinem König das Feld f8. [%cal Rh5h7] } )
+10. Kd1 { Weiß verliert die Rochade. Er droht weiter Dxh7+. [%cal Rh5h7] }
+10... h6 { Der h-Bauer weicht von h7 und deckt zugleich deinen Läufer. [%cal Gh6g5] [%hint Zwei Probleme, ein Zug: h7 hängt und dein Läufer auch.] }
 ( 10... g6?? { 11.Dxg5 gewinnt den Läufer. Decke ihn mit 10...h6. [%cal Rh5g5] } )
-( 10... Bh6? { 11.Lxh6 gxh6 12.Dxh6 reißt deine Königsstellung auf. Decke den Läufer auf g5 mit 10...h6. [%cal Rc1h6] } ) *
+( 10... Bh6?? { 11.Lxh6 gxh6 12.Dxh6 reißt deine Königsstellung auf. [%cal Rc1h6] } )
+( 10... Bxc1 { Auch gut und scharf: Nach 11.Dxh7+ Kf8 läuft dein König davon. } )
+*

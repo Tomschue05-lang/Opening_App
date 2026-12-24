@@ -1,29 +1,32 @@
 [Event "Petrov: 5.d3 Sf6"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e5 { Spiegelt Weiß im Zentrum. [%cal Ge5e4] [%hint Spiegle Weiß im Zentrum.] }
-2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
-2... Nf6 { Petrov: Du greifst e4 an, statt e5 zu decken. [%cal Gf6e4] [%hint Greif e4 an, statt e5 zu decken.] }
-3. Nxe5 { Weiß nimmt den Bauern. Spiele erst d6, nie sofort Sxe4. }
-3... d6 { Dein Bauer vertreibt den Springer, wie immer. [%hint Vertreib den Springer, bevor du e4 holst.] }
-4. Nf3 { Der Springer geht zurück. Jetzt hängt e4. }
-4... Nxe4 { Erst jetzt holst du den Bauern zurück. [%hint Hol den Bauern zurück.] }
-( 4... Bg4? { 5.h3 fragt den Läufer, und du hast einen Bauern weniger. Hol ihn mit 4...Sxe4 zurück. [%cal Rh2h3] } )
-5. d3 { Weiß fragt den Springer. Droht: dxe4. [%cal Rd3e4] }
-5... Nf6 { Der Springer zieht zurück. [%hint Zieh den Springer zurück.] }
-6. d4 { Weiß nimmt die Mitte. Die Stellung ist jetzt symmetrisch. }
-6... d5 { Dein Bauer gewinnt das Zentrum. [%cal Gd5d4] [%hint Gewinne das Zentrum.] }
-7. Bd3 { Weiß zielt auf h7. }
-7... Bd6 { Dein Läufer kommt ins Spiel und deckt e5. [%cal Gd6e5] [%hint Entwickle den Läufer und decke e5.] }
-8. O-O { Weiß ist sicher. }
-8... O-O { Der König ist sicher. [%hint Bring den König in Sicherheit.] }
-9. Bg5 { Weiß fesselt den Sf6. Du fesselst einfach zurück. }
-9... Bg4 { Dein Läufer fesselt den Sf3. [%cal Gg4f3] [%hint Fessle den Springer.] }
-10. Nbd2 { Weiß deckt den Sf3. }
-10... Nbd7 { Du entwickelst und deckst den gefesselten Sf6. [%cal Gd7f6] [%hint Decke deinen Königsspringer mit seinem Kollegen.] }
-11. c3 { Weiß festigt d4. }
-11... c6 { Du stützt d5. [%cal Gc6d5] [%hint Befestige dein Zentrum mit einem Flügelbauern.] }
-12. Qc2 { Weiß greift h7 an. Droht: Lxh7+. [%cal Rd3h7] }
-12... Qc7 { Die Dame verlässt die Fesselung, jetzt deckt der Sf6 h7 wieder. [%cal Gf6h7] [%hint Löse die Fesselung, damit h7 gedeckt ist.] }
+1. e4 { Weiß nimmt die Mitte und will Figuren schnell entwickeln. }
+1... e5 { Du hältst dagegen und sicherst dir denselben Anteil an der Mitte. [%cal Ge5d4] [%hint Wie verhinderst du, dass Weiß die Mitte allein bekommt?] }
+2. Nf3 { Der Springer greift e5 an und zwingt dich zu einer Antwort. [%cal Rf3e5] }
+2... Nf6 { Statt e5 zu decken, greifst du sofort e4 an. Das ist der Kern von Petrov. [%cal Gf6e4] [%hint Du musst e5 nicht decken. Welchen weißen Bauern kannst du angreifen?] }
+3. Nxe5 { Weiß nimmt zuerst. Nimm nicht sofort zurück: Die e-Linie ist für deinen König gefährlich. [%cal Rf3e5] }
+3... d6 { Erst den Springer vertreiben, dann e4 nehmen. So kann keine Dame auf e2 stören. [%cal Gd6e5] [%hint Bevor du den Bauern holst: Welche weiße Figur muss weg?] }
+( 3... Nxe4 { Geht, ist aber heikel: Nach 4.De2 brauchst du 4...De7. 4...Sf6?? verliert die Dame durch 5.Sc6+. [%cal Rd1e2] } )
+4. Nf3 { Der Springer geht zurück. Jetzt ist e4 ungedeckt, und du kannst den Bauern zurückholen. [%cal Gf6e4] }
+4... Nxe4 { Jetzt ist die Zeit: Der Springer e5 ist weg, und auf 5.De2 reicht 5...De7. [%cal Gf6e4] [%hint Der Springer ist vertrieben. Was holst du dir jetzt zurück?] }
+( 4... Bg4? { 5.h3 fragt den Läufer, und du bleibst einen Bauern zurück. Nimm zuerst mit 4...Sxe4. [%cal Rh2h3] } )
+5. d3 { Weiß fragt den Springer, ohne die Mitte schon zu besetzen. [%cal Rd3e4] }
+5... Nf6 { Der Springer kehrt zurück. Die Stellung ist fast symmetrisch, Entwicklung entscheidet. [%hint Ein Bauer greift deinen Springer an. Wohin mit ihm?] }
+( 5... Nc5?! { Der Springer steht dort locker: 6.d4 jagt ihn wieder mit Tempo. Geh nach f6 zurück. [%csl Rc5] } )
+6. d4 { Weiß nimmt die Mitte mit dem d-Bauern. [%cal Rf1d3] }
+6... d5 { Du setzt denselben Bauern dagegen. Die Struktur wird symmetrisch. [%cal Gd5e4] [%hint Weiß hat einen Bauern in der Mitte. Was stellst du ihm entgegen?] }
+7. Bd3 { Weiß zielt auf h7. [%cal Rd3h7] }
+7... Bd6 { Du spiegelst den Läufer und nimmst e5 unter Kontrolle. [%cal Gd6e5] [%hint Welcher Läufer antwortet dem weißen auf d3?] }
+8. O-O { Weiß rochiert. }
+8... O-O { Dein König verlässt die e-Linie. [%cal Gf8e8] [%hint Bring den König weg, bevor die e-Linie brennt.] }
+9. Bg5 { Weiß fesselt den Sf6 an deine Dame. [%cal Rg5f6] }
+9... Bg4 { Du fesselst zurück: Auch der Sf3 hängt jetzt an seiner Dame. [%cal Gg4f3] [%hint Weiß hat dich gefesselt. Kannst du ihm dasselbe antun?] }
+10. Nbd2 { Weiß deckt den Sf3, damit ein Tausch seine Bauern nicht zerreißt. [%cal Rd2f3] }
+10... Nbd7 { Du deckst den gefesselten Sf6 mit dem Kollegen. [%cal Gd7f6] [%hint Wer kann deinen gefesselten Springer stützen?] }
+11. c3 { Weiß festigt d4. [%cal Rc3d4] }
+11... c6 { Du festigst d5 und öffnest der Dame den Weg nach c7. [%cal Gc6d5,Gd8c7] [%hint Dein Zentrum braucht Halt, und deine Dame einen Ausweg.] }
+12. Qc2 { Weiß zielt mit Dame und Läufer auf h7. [%cal Rd3h7] }
+12... Qc7 { Die Dame verlässt die Fesselung, also deckt der Sf6 wieder h7. [%cal Gf6h7] [%hint h7 wird angegriffen, und dein Springer ist gefesselt. Was löst beides?] }
+( 12... Re8? { 13.Lxh7+ gewinnt einen Bauern, denn der Sf6 darf nicht schlagen. Erst die Fesselung lösen. [%cal Rd3h7] } )
 *

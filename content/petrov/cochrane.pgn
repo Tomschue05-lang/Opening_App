@@ -1,23 +1,24 @@
 [Event "Petrov: Cochrane 4.Sxf7"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e5 { Spiegelt Weiß im Zentrum. [%cal Ge5e4] [%hint Spiegle Weiß im Zentrum.] }
-2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
-2... Nf6 { Petrov: Du greifst e4 an, statt e5 zu decken. [%cal Gf6e4] [%hint Greif e4 an, statt e5 zu decken.] }
-3. Nxe5 { Weiß nimmt den Bauern. Spiele erst d6, nie sofort Sxe4. }
-3... d6 { Dein Bauer vertreibt den Springer, wie immer. [%hint Vertreib den Springer, bevor du e4 holst.] }
-4. Nxf7 { Cochrane-Gambit: Weiß opfert den Springer für zwei Bauern. Droht: Sxd8 oder Sxh8. [%cal Rf7d8] }
-4... Kxf7 { Nimm das Opfer an: Der König bleibt in der Mitte, aber sicher. [%hint Nimm das Opfer an, der König bleibt sicher.] }
-5. d4 { Weiß baut eine große Bauernmitte. Droht: Sc3 mit Lc4+. [%cal Rb1c3] }
-5... c5 { Dein Bauer greift das Zentrum an. [%cal Gc5d4] [%hint Greif das Zentrum an.] }
-( 5... Nxe4? { 6.Dh5+ g6 7.Dd5+ gewinnt den Springer e4 zurück. Greif zuerst mit 5...c5 die Mitte an. [%cal Rd1h5] } )
-6. dxc5 { Weiß nimmt den dritten Bauern. Droht: Lc4+. [%cal Rf1c4] }
-6... d5 { Du bremst die weißen Bauern und öffnest dem Lf8 den Weg. Droht: dxe4. [%cal Gd5e4] [%hint Halte die Bauernmitte auf.] }
-( 6... Nc6 { Entwickelt, gibt Weiß aber Lc4+ mit Angriff. [%cal Rf1c4] } )
-( 6... Nxe4?? { 7.Dd5+! greift König und Springer zugleich an. Nimm mit 6...d5 selbst die Mitte. [%cal Rd1d5] } )
-7. e5 { Weiß jagt den Springer. Droht: exf6. [%cal Re5f6] }
-7... Ne4 { Der Springer steht stark in der Mitte und schaut nach f2. [%cal Ge4f2,Ge4c5] [%hint Stelle den Springer ins Zentrum.] }
-8. b4 { Weiß hält c5. }
-8... Nc6 { Du entwickelst und greifst e5 und b4 an. Droht: Sxe5. [%cal Gc6e5,Gc6b4] [%hint Entwickle mit Angriff auf die Bauern.] }
+1. e4 { Weiß nimmt die Mitte und will Figuren schnell entwickeln. }
+1... e5 { Du hältst dagegen und sicherst dir denselben Anteil an der Mitte. [%cal Ge5d4] [%hint Wie verhinderst du, dass Weiß die Mitte allein bekommt?] }
+2. Nf3 { Der Springer greift e5 an und zwingt dich zu einer Antwort. [%cal Rf3e5] }
+2... Nf6 { Statt e5 zu decken, greifst du sofort e4 an. Das ist der Kern von Petrov. [%cal Gf6e4] [%hint Du musst e5 nicht decken. Welchen weißen Bauern kannst du angreifen?] }
+3. Nxe5 { Weiß nimmt zuerst. Nimm nicht sofort zurück: Die e-Linie ist für deinen König gefährlich. [%cal Rf3e5] }
+3... d6 { Erst den Springer vertreiben, dann e4 nehmen. So kann keine Dame auf e2 stören. [%cal Gd6e5] [%hint Bevor du den Bauern holst: Welche weiße Figur muss weg?] }
+( 3... Nxe4 { Geht, ist aber heikel: Nach 4.De2 brauchst du 4...De7. 4...Sf6?? verliert die Dame durch 5.Sc6+. [%cal Rd1e2] } )
+4. Nxf7 { Cochrane: Weiß gibt den Springer für zwei Bauern, um deinen König herauszuziehen. [%cal Rf7d8,Rf7h8] }
+4... Kxf7 { Nimm die Figur. Dein König steht offen, aber du hast einen Stein mehr. [%hint Weiß greift Dame und Turm an. Was tust du mit dem Springer?] }
+5. d4 { Weiß baut die Bauernmitte, sein Ersatz für die Figur. [%cal Rf1c4] }
+5... c5 { Du greifst die Mitte sofort an, bevor sie rollt. [%cal Gc5d4] [%hint Weiß' Ersatz ist seine Mitte. Wie greifst du sie an?] }
+( 5... Nxe4? { 6.Dh5+ g6 7.Dd5+ gewinnt den Springer e4 zurück. Erst 5...c5. [%cal Rd1h5] } )
+6. dxc5 { Weiß nimmt den dritten Bauern. [%cal Rf1c4] }
+6... d5 { Du stoppst den weißen e-Bauern und öffnest dem Lf8 den Weg. [%cal Gd5e4] [%hint Was bremst die weißen Bauern und öffnet deinen Läufer?] }
+( 6... Nc6 { Auch gut: Du entwickelst. Die Linie stoppt zuerst die Mitte. } )
+( 6... Nxe4?? { 7.Dd5+ greift König und Springer zugleich an. [%cal Rd1d5] } )
+7. e5 { Weiß jagt den Springer. [%cal Re5f6] }
+7... Ne4 { Der Springer steht stark in der Mitte und schaut auf f2. [%cal Ge4f2,Ge4c5] [%hint Wieder dasselbe Feld: Wohin mit dem Springer?] }
+8. b4 { Weiß hält seinen Mehrbauern auf c5. [%cal Rb4c5] }
+8... Nc6 { Du entwickelst mit Angriff auf e5 und b4. [%cal Gc6e5,Gc6b4] [%hint Kannst du entwickeln und zwei Bauern zugleich angreifen?] }
 *

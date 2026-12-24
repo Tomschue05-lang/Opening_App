@@ -1,31 +1,108 @@
-> Du antwortest spiegelbildlich und greifst e4 an. Nimm den Bauern aber erst zurück, wenn du den Springer mit ...d6 vertrieben hast.
+> Greif e4 an, statt e5 zu decken. Nimm aber erst, wenn der Springer e5 vertrieben ist.
 
-## Die Idee
-Nach 2.Sf3 Sf6 greifst du den Bauern e4 an. Weiß schlägt meist mit 3.Sxe5. Dann spielst du ...d6, vertreibst den Springer und holst mit ...Sxe4 den Bauern zurück. Danach baust du mit ...d5 ein stabiles Zentrum.
+## 1. Gegenangriff statt Verteidigung
+Mit 2...Sf6 drehst du den Spieß um: Weiß muss sich auch um e4 kümmern.
 
 ```brett
-züge: 1.e4 e5 2.Nf3 Nf6 3.Nxe5 d6 4.Nf3 Nxe4
-pfeile: [%cal Gd6d5,Gf8e7] [%csl Ye4]
+züge: 1.e4 e5 2.Nf3 Nf6
+pfeile: [%cal Gf6e4,Rf3e5]
 seite: schwarz
-text: Erst vertreibt ...d6 den Springer, dann nimmst du auf e4. Als Nächstes stützt ...d5 deinen Springer.
+text: Beide Seiten greifen einen Bauern an.
 ```
 
-## Bauernhebel
-- **...d5**: stützt deinen Springer auf e4 und gibt dir einen festen Bauern im Zentrum.
-- **...c5**: greift d4 an, solange dein Springer nicht auf c6 davor steht.
-- **...f5**: stützt den Springer e4 in manchen Linien.
+## 2. Erst ...d6, dann ...Sxe4
+Vertreib zuerst den Springer e5. Danach ist der Bauer e4 ohne Risiko zu holen.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nf6 3.Nxe5 d6
+pfeile: [%cal Gd6e5,Gf6e4]
+seite: schwarz
+text: ...d6 jagt den Springer, dann fällt e4.
+```
+
+## Was wäre, wenn du sofort nimmst?
+Die Dame stellt sich auf die e-Linie. Mit 4...De7 bleibst du im Spiel, 4...Sf6 kostet die Dame.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nf6 3.Nxe5 Nxe4 4.Qe2 Nf6 5.Nc6+
+pfeile: [%cal Re2e8,Rc6d8]
+seite: schwarz
+text: Abzugsschach: Der Springer greift deine Dame an.
+```
+
+## 3. Den Springer e4 stützen
+Mit ...d5 bleibt dein Springer stehen. Er ist der Angelpunkt deiner Stellung.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nf6 3.Nxe5 d6 4.Nf3 Nxe4 5.d4 d5 6.Bd3 Nc6
+pfeile: [%cal Gd5e4,Gc6d4,Rd3e4]
+seite: schwarz
+text: ...d5 stützt e4, der Sc6 drückt auf d4.
+```
+
+## 4. Weiß greift die Stütze an
+Nach c4 störst du den Läufer d3, den Angreifer von e4.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nf6 3.Nxe5 d6 4.Nf3 Nxe4 5.d4 d5 6.Bd3 Nc6 7.O-O Be7 8.c4 Nb4
-pfeile: [%cal Gb4d3,Gd5c4] [%csl Yd4]
+pfeile: [%cal Gb4d3,Rc4d5]
 seite: schwarz
-text: Nach c4 greift der Springer b4 den Läufer d3 an.
+text: Der Springer b4 greift den Läufer an.
 ```
 
-## Wichtige Felder
-- **e4**: Hier steht dein Springer stark, solange ...d5 oder ...f5 ihn stützt.
-- **d5**: Fundament deines Zentrums.
-- **e5**: Hier steht nach 3.Sxe5 der weiße Springer. Vertreib ihn zuerst mit ...d6.
+## 5. Die offene e-Linie
+Die Stellung ist fast symmetrisch: Rochiere schnell und stell einen Turm auf die e-Linie.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nf6 3.Nxe5 d6 4.Nf3 Nxe4 5.d4 d5 6.Bd3 Nc6 7.O-O Be7 8.c4 Nb4 9.Be2 O-O 10.Nc3 Bf5 11.a3 Nxc3 12.bxc3 Nc6 13.Re1 Re8
+pfeile: [%cal Ge8e1,Re1e8]
+seite: schwarz
+text: Dein Turm stellt sich dem weißen entgegen.
+```
+
+## Was wäre, wenn e4 an den König gefesselt ist?
+Nach 5.De2 darf der Springer nicht weg. Deck ihn mit ...De7.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nf6 3.Nxe5 d6 4.Nf3 Nxe4 5.Qe2 d5 6.d3
+pfeile: [%cal Re2e8,Rd3e4]
+seite: schwarz
+text: 5...d5 reicht nicht: Der Springer ist verloren.
+```
+
+## Welcher Plan wann?
+Schau, was Weiß nach 3.Sxe5 d6 4.Sf3 Sxe4 macht:
+
+- **5.d4 oder 5.c4:** e4 stützen oder tauschen, dann die weiße Mitte angreifen.
+- **5.Ld3 oder 5.d3:** Springer nach f6 zurück, Läufer raus, rochieren.
+- **5.Sc3:** tauschen, kurz rochieren und dort angreifen, wo der weiße König steht.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nf6 3.Nxe5 d6 4.Nf3 Nxe4 5.Nc3 Nxc3 6.dxc3 Be7 7.Be3 O-O 8.Qd2 Nd7 9.O-O-O Nf6 10.Bd3 c5
+pfeile: [%cal Gc5c4,Rd3h7]
+seite: schwarz
+text: Entgegengesetzte Rochaden: Du kommst am Damenflügel.
+```
+
+## Wenn Weiß 3.d4 spielt
+Wieder geht es um den Springer auf e4. Du stützt ihn mit ...d5.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nf6 3.d4 Nxe4 4.Bd3 d5
+pfeile: [%cal Gd5e4,Rd3e4]
+seite: schwarz
+text: Dasselbe Bild: ...d5 stützt den Springer.
+```
+
+## Was der Gegner will: das Cochrane-Gambit
+Mit 4.Sxf7 holt Weiß deinen König heraus und setzt auf seine Bauern. Greif sie mit ...c5 an.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nf6 3.Nxe5 d6 4.Nxf7 Kxf7 5.d4 c5
+pfeile: [%cal Gc5d4]
+seite: schwarz
+text: Stoppe die Bauern, dann zählt deine Mehrfigur.
+```
 
 ## Stärken
 - Sehr solide: viele Partien enden mit Remis.
@@ -35,12 +112,9 @@ text: Nach c4 greift der Springer b4 den Läufer d3 an.
 - Wenig Gewinnchancen gegen starke Spieler.
 - Weiß kann früh Figuren tauschen und auf Remis spielen.
 
-## Langfristige Chancen
-- Mit ...Lg4 und ...Sc6 setzt du den Bauern d4 unter Druck, und auf der offenen e-Linie steht dein Turm gut.
-
 ## Risiken
 - Nach 5.Sc3 Sxc3 6.dxc3 rochiert Weiß oft lang und stürmt mit h4 und g4. Suche dann schnell Gegenspiel am Damenflügel.
-- Spiel nach 3.Sxe5 nicht sofort ...Sxe4?. Nach 4.De2 verlierst du mindestens einen Bauern und nach 4...Sf6?? wegen 5.Sc6+ sogar die Dame.
+- Spiel nach 3.Sxe5 besser nicht sofort ...Sxe4. Nach 4.De2 musst du genau sein, und 4...Sf6?? verliert wegen 5.Sc6+ die Dame.
 
 ## Praxis statt Engine
 Stockfish gibt Weiß rund +0,4, und 62 % der Meisterpartien enden remis. Unter Amateuren entscheiden oft Fehler auf der offenen e-Linie. Lerne deshalb zuerst 3...d6 4.Sf3 Sxe4 5.d4 d5.

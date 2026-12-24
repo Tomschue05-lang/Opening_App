@@ -1,33 +1,37 @@
 [Event "Petrov: 5.d4 d5 6.Ld3 Sc6"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e5 { Spiegelt Weiß im Zentrum. [%cal Ge5e4] [%hint Spiegle Weiß im Zentrum.] }
-2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
-2... Nf6 { Petrov: Du greifst e4 an, statt e5 zu decken. [%cal Gf6e4] [%hint Greif e4 an, statt e5 zu decken.] }
-3. Nxe5 { Weiß nimmt den Bauern. Spiele erst d6, nie sofort Sxe4. }
-3... d6 { Dein Bauer vertreibt den Springer, erst dann holst du e4. [%cal Gd6e5] [%hint Vertreib den Springer, bevor du e4 holst.] }
-4. Nf3 { Der Springer geht zurück. Jetzt hängt e4. }
-4... Nxe4 { Jetzt nimmst du den Bauern zurück. [%cal Gf6e4] [%hint Hol den Bauern zurück.] }
-( 4... Bg4? { 5.h3 fragt den Läufer, und du hast einen Bauern weniger. Hol ihn mit 4...Sxe4 zurück. [%cal Rh2h3] } )
-5. d4 { Weiß nimmt die Mitte. }
-5... d5 { Dein Bauer stützt den Springer und holt dir ein Zentrum. [%hint Stütze den Springer mit einem Zentrumsbauern.] }
-6. Bd3 { Weiß greift den Se4 an. }
-6... Nc6 { Dein Springer kommt mit Druck auf d4 ins Spiel. [%cal Gc6d4] [%hint Entwickle mit Druck auf d4.] }
-7. O-O { Weiß ist sicher. }
-7... Be7 { Dein Läufer macht Platz zum Rochieren. [%hint Mach Platz zum Rochieren.] }
-8. c4 { Weiß greift d5 an. Droht: cxd5. [%cal Rc4d5] }
-8... Nb4 { Dein Springer greift den Ld3 an. [%cal Gb4d3] [%hint Greif den Läufer an.] }
-9. Be2 { Weiß behält den Läufer. }
-9... O-O { Der König ist sicher. [%hint Bring den König in Sicherheit.] }
-10. Nc3 { Weiß greift den Se4 und d5 an. }
-10... Bf5 { Der Läufer entwickelt sich und deckt den Se4. [%cal Gf5e4] [%hint Decke den Springer mit dem Läufer.] }
-11. a3 { Weiß jagt den Sb4. Droht: axb4. [%cal Ra3b4] }
-11... Nxc3 { Zwischenzug! Du tauschst zuerst. Droht: Sxd1. [%cal Gc3d1] [%hint Schlag den Springer mit dem Springer.] }
-( 11... Nc6? { 12.Sxd5 gewinnt den Bauern d5. Tausch zuerst mit 11...Sxc3. [%cal Rc3d5] } )
-12. bxc3 { Weiß nimmt zurück und greift den Sb4 an. Droht: cxb4. [%cal Rc3b4] }
-12... Nc6 { Der Springer kehrt zurück und schaut auf d4. [%cal Gc6d4] [%hint Dein Springer ist angegriffen und braucht ein neues Feld.] }
-( 12... Nc2?? { 13.Ta2! fängt deinen Springer ein: Er hat kein Feld mehr. Geh mit 12...Sc6 zurück. [%cal Ra1a2] } )
-13. Re1 { Weiß besetzt die e-Linie. }
-13... Re8 { Du stellst dich auf der e-Linie entgegen. [%cal Ge8e1] [%hint Bring einen Turm auf eine wichtige Linie.] }
+1. e4 { Weiß nimmt die Mitte und will Figuren schnell entwickeln. }
+1... e5 { Du hältst dagegen und sicherst dir denselben Anteil an der Mitte. [%cal Ge5d4] [%hint Wie verhinderst du, dass Weiß die Mitte allein bekommt?] }
+2. Nf3 { Der Springer greift e5 an und zwingt dich zu einer Antwort. [%cal Rf3e5] }
+2... Nf6 { Statt e5 zu decken, greifst du sofort e4 an. Das ist der Kern von Petrov. [%cal Gf6e4] [%hint Du musst e5 nicht decken. Welchen weißen Bauern kannst du angreifen?] }
+3. Nxe5 { Weiß nimmt zuerst. Nimm nicht sofort zurück: Die e-Linie ist für deinen König gefährlich. [%cal Rf3e5] }
+3... d6 { Erst den Springer vertreiben, dann e4 nehmen. So kann keine Dame auf e2 stören. [%cal Gd6e5] [%hint Bevor du den Bauern holst: Welche weiße Figur muss weg?] }
+( 3... Nxe4 { Geht, ist aber heikel: Nach 4.De2 brauchst du 4...De7. 4...Sf6?? verliert die Dame durch 5.Sc6+. [%cal Rd1e2] } )
+4. Nf3 { Der Springer geht zurück. Jetzt ist e4 ungedeckt, und du kannst den Bauern zurückholen. [%cal Gf6e4] }
+4... Nxe4 { Jetzt ist die Zeit: Der Springer e5 ist weg, und auf 5.De2 reicht 5...De7. [%cal Gf6e4] [%hint Der Springer ist vertrieben. Was holst du dir jetzt zurück?] }
+( 4... Bg4? { 5.h3 fragt den Läufer, und du bleibst einen Bauern zurück. Nimm zuerst mit 4...Sxe4. [%cal Rh2h3] } )
+5. d4 { Weiß nimmt die Mitte und will den Springer e4 mit Ld3 befragen. [%cal Rf1d3] }
+5... d5 { Du stützt e4 mit dem Bauern. So bleibt dein Springer als Vorposten stehen. [%cal Gd5e4] [%hint Wie bleibt dein Springer auf e4 stehen?] }
+( 5... Be7 { Auch gut: erst entwickeln. Die Linie stützt den Springer sofort mit 5...d5. } )
+6. Bd3 { Weiß greift den Se4 an, den Angelpunkt deiner Stellung. [%cal Rd3e4] }
+6... Nc6 { d5 deckt e4 schon. Darum entwickelst du mit Druck auf d4. [%cal Gc6d4] [%hint e4 ist gedeckt. Welche weiße Stütze kannst du jetzt angreifen?] }
+( 6... Bf5 { Auch gut: Der Läufer deckt e4 mit. Die Linie spielt 6...Sc6. } )
+7. O-O { Weiß bringt den König weg und bereitet c4 gegen d5 vor. [%cal Rc2c4] }
+7... Be7 { Vor deinem König liegt die offene e-Linie. Der Läufer macht die Rochade frei. [%cal Ge8g8] [%hint Die e-Linie ist offen. Was braucht dein König zuerst?] }
+8. c4 { Weiß greift d5 an. Fällt d5, verliert dein Springer e4 seinen Halt. [%cal Rc4d5] }
+8... Nb4 { Du greifst den Ld3 an, den Angreifer von e4. So bleibt das Zentrum stehen. [%cal Gb4d3] [%hint Welcher weiße Läufer zielt auf e4? Störe ihn.] }
+( 8... Nf6 { Auch gut: Du sicherst d5 mit dem Springer. Die Linie hält e4 mit 8...Sb4 aktiv. } )
+9. Be2 { Weiß behält den Läufer. Tauschen will er ihn nicht. }
+9... O-O { Der König verlässt die e-Linie, und der Turm kommt ins Spiel. [%cal Gf8e8] [%hint Die Mitte hält. Was fehlt deinem König noch?] }
+10. Nc3 { Weiß greift e4 und d5 an. [%cal Rc3e4,Rc3d5] }
+10... Bf5 { Der Läufer entwickelt sich und deckt e4 ein zweites Mal. [%cal Gf5e4] [%hint Der Springer e4 braucht mehr Halt. Welche Figur ist noch zu Hause?] }
+11. a3 { Weiß fragt den Sb4, bevor du ihn gebrauchen kannst. [%cal Ra3b4] }
+11... Nxc3 { Zwischenzug: Zuerst nimmst du auf c3, dann rettest du den Sb4. [%cal Gc3d1] [%hint Dein Sb4 ist angegriffen. Gibt es vorher etwas Wichtigeres?] }
+( 11... Nc6? { 12.Sxd5 holt den Bauern d5. Tausch zuerst mit 11...Sxc3. [%cal Rc3d5] } )
+12. bxc3 { Weiß nimmt zurück, deckt d4 und greift den Sb4 an. [%cal Rc3b4] }
+12... Nc6 { Zurück nach c6: Von dort drückst du wieder auf d4. [%cal Gc6d4] [%hint Dein Springer ist angegriffen. Wo stört er die Mitte am meisten?] }
+( 12... Nc2?? { 13.Ta2 fängt den Springer: Er hat kein sicheres Feld mehr. [%csl Rc2] } )
+13. Re1 { Weiß besetzt die offene e-Linie. [%cal Re1e7] }
+13... Re8 { Wer die e-Linie überlässt, gerät unter Druck. Du stellst deinen Turm dagegen. [%cal Ge8e1] [%hint Weiß hat einen Turm auf der offenen Linie. Wie antwortest du?] }
 *

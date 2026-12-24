@@ -1,29 +1,34 @@
 [Event "Petrov: 5.Sc3 Sxc3"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e5 { Spiegelt Weiß im Zentrum. [%cal Ge5e4] [%hint Spiegle Weiß im Zentrum.] }
-2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
-2... Nf6 { Petrov: Du greifst e4 an, statt e5 zu decken. [%cal Gf6e4] [%hint Greif e4 an, statt e5 zu decken.] }
-3. Nxe5 { Weiß nimmt den Bauern. Spiele erst d6, nie sofort Sxe4. }
-3... d6 { Dein Bauer vertreibt den Springer, wie immer. [%hint Vertreib den Springer, bevor du e4 holst.] }
-4. Nf3 { Der Springer geht zurück. Jetzt hängt e4. }
-4... Nxe4 { Erst jetzt holst du den Bauern zurück. [%hint Hol den Bauern zurück.] }
-( 4... Bg4? { 5.h3 fragt den Läufer, und du hast einen Bauern weniger. Hol ihn mit 4...Sxe4 zurück. [%cal Rh2h3] } )
-5. Nc3 { Weiß fragt den Springer. Droht: Sxe4. [%cal Rc3e4] }
-5... Nxc3 { Dein Springer tauscht den aktiven Springer. [%hint Tausche den aktiven Springer.] }
-6. dxc3 { Weiß nimmt zurück und öffnet Linien. Er plant die lange Rochade. }
-6... Be7 { Dein Läufer kommt ins Spiel und deckt den Königsflügel. [%hint Entwickle den Läufer und decke den Königsflügel.] }
+1. e4 { Weiß nimmt die Mitte und will Figuren schnell entwickeln. }
+1... e5 { Du hältst dagegen und sicherst dir denselben Anteil an der Mitte. [%cal Ge5d4] [%hint Wie verhinderst du, dass Weiß die Mitte allein bekommt?] }
+2. Nf3 { Der Springer greift e5 an und zwingt dich zu einer Antwort. [%cal Rf3e5] }
+2... Nf6 { Statt e5 zu decken, greifst du sofort e4 an. Das ist der Kern von Petrov. [%cal Gf6e4] [%hint Du musst e5 nicht decken. Welchen weißen Bauern kannst du angreifen?] }
+3. Nxe5 { Weiß nimmt zuerst. Nimm nicht sofort zurück: Die e-Linie ist für deinen König gefährlich. [%cal Rf3e5] }
+3... d6 { Erst den Springer vertreiben, dann e4 nehmen. So kann keine Dame auf e2 stören. [%cal Gd6e5] [%hint Bevor du den Bauern holst: Welche weiße Figur muss weg?] }
+( 3... Nxe4 { Geht, ist aber heikel: Nach 4.De2 brauchst du 4...De7. 4...Sf6?? verliert die Dame durch 5.Sc6+. [%cal Rd1e2] } )
+4. Nf3 { Der Springer geht zurück. Jetzt ist e4 ungedeckt, und du kannst den Bauern zurückholen. [%cal Gf6e4] }
+4... Nxe4 { Jetzt ist die Zeit: Der Springer e5 ist weg, und auf 5.De2 reicht 5...De7. [%cal Gf6e4] [%hint Der Springer ist vertrieben. Was holst du dir jetzt zurück?] }
+( 4... Bg4? { 5.h3 fragt den Läufer, und du bleibst einen Bauern zurück. Nimm zuerst mit 4...Sxe4. [%cal Rh2h3] } )
+5. Nc3 { Weiß will den starken Se4 abtauschen und schnell entwickeln. [%cal Rc3e4] }
+5... Nxc3 { Du tauschst. So verschwindet die Spannung, und Weiß bekommt Doppelbauern. [%cal Ge4c3] [%hint Dein Springer ist angegriffen. Was passiert mit Weiß' Bauern nach dem Tausch?] }
+( 5... Nf6 { Auch gut: Rückzug und solider Aufbau. Die Linie tauscht lieber. } )
+( 5... d5?! { 6.De2 fesselt den Springer an deinen König und du kommst unter Druck. [%cal Rd1e2] } )
+( 5... Bf5?? { 6.De2 fesselt den Springer, und danach gewinnt d3 ihn. [%cal Rd1e2] } )
+6. dxc3 { Weiß nimmt mit dem d-Bauern, um die d-Linie zu öffnen und lang zu rochieren. }
+6... Be7 { Der Läufer deckt den Königsflügel, dann rochierst du kurz. [%cal Ge8g8] [%hint Weiß will lang rochieren. Sichere zuerst deinen König.] }
 7. Be3 { Weiß bereitet Dd2 und die lange Rochade vor. }
-7... O-O { Der König ist sicher. [%hint Bring den König in Sicherheit.] }
-8. Qd2 { Weiß bereitet die lange Rochade vor. }
-8... Nd7 { Springer umgeht die Fesselung und geht nach f6. [%cal Gd7f6] [%hint Entkomm der Fesselung und plane den Rückweg.] }
-9. O-O-O { Weiß plant den Bauernsturm mit h4 und g4. }
-9... Nf6 { Der Springer schützt den Königsflügel und schaut nach e4 und g4. [%cal Gf6g4] [%hint Stell den Springer auf ein besseres Feld.] }
-10. Bd3 { Weiß schaut nach h7. }
-10... c5 { Du greifst am Damenflügel an, dort steht der weiße König. [%cal Gc5c4] [%hint Ein ruhiger Zug mit dem c-Bauern hilft hier.] }
+7... O-O { Dein König ist auf der Gegenseite, das Rennen beginnt. [%hint Wohin gehört der König, bevor Weiß angreift?] }
+8. Qd2 { Die lange Rochade ist vorbereitet. }
+8... Nd7 { Der Springer will nach f6 oder c5 und lässt den c-Bauern frei. [%cal Gd7f6,Gd7c5] [%hint Dein c-Bauer soll später vorrücken. Wohin darf der Springer dann nicht?] }
+( 8... Nc6 { Auch gut: Der Springer geht aktiv nach c6. Die Linie hält den c-Bauern frei. } )
+9. O-O-O { Weiß plant den Sturm mit h4 und g4. [%cal Rh2h4,Rg2g4] }
+9... Nf6 { Der Springer schützt deinen König und blickt auf g4. [%cal Gf6g4] [%hint Weiß will am Königsflügel stürmen. Wer verteidigt dort?] }
+10. Bd3 { Weiß richtet den Läufer auf h7. [%cal Rd3h7] }
+10... c5 { Dein Angriff geht dorthin, wo sein König steht. [%cal Gc5c4] [%hint Wo steht der weiße König? Bau dort Druck auf.] }
 11. Rhe1 { Weiß besetzt die e-Linie. }
-11... Be6 { Du greifst a2 an. [%cal Ge6a2] [%hint Greif einen Bauern mit dem Läufer an.] }
+11... Be6 { Der Läufer entwickelt sich und zielt auf a2 beim weißen König. [%cal Ge6a2] [%hint Welche Diagonale führt zum weißen König?] }
 12. Kb1 { Weiß deckt a2. }
-12... Qa5 { Deine Dame bedrängt den König. Droht: Lxa2+. [%cal Ge6a2,Ga5a2] [%hint Gib der Dame ein besseres Feld.] }
+12... Qa5 { Dame und Läufer greifen a2 gemeinsam an. [%cal Ga5a2,Ge6a2] [%hint a2 ist nur vom König gedeckt. Wer greift noch an?] }
 *

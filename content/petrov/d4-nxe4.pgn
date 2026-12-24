@@ -1,29 +1,32 @@
 [Event "Petrov: 3.d4 Sxe4"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e5 { Spiegelt Weiß im Zentrum. [%cal Ge5e4] [%hint Spiegle Weiß im Zentrum.] }
-2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
-2... Nf6 { Petrov: Du greifst e4 an, statt e5 zu decken. [%cal Gf6e4] [%hint Greif e4 an, statt e5 zu decken.] }
-3. d4 { Weiß greift e5 an. Droht: dxe5. [%cal Rd4e5] }
-3... Nxe4 { Du nimmst den Bauern e4: Weiß hat dafür nur Zentrum. [%hint Nimm den Bauern, Weiß hat nur Zentrum.] }
-4. Bd3 { Weiß greift den Se4 an. Droht: Lxe4. [%cal Rd3e4] }
-4... d5 { Dein Bauer stützt e4 und schaltet das Zentrum aus. [%cal Gd5e4] [%hint Stütze den Springer und schalte das Zentrum aus.] }
-( 4... Nf6? { 5.dxe5 vertreibt deinen Springer und gewinnt den Bauern. Stütze ihn mit 4...d5. [%cal Rd4e5] } )
-5. Nxe5 { Weiß nimmt den Bauern und schaut nach f7. Droht: 0-0 mit Druck auf e4. }
-5... Nd7 { Dein Springer tauscht die Figuren und deckt e5. [%hint Tausche die Figuren.] }
-6. Nxd7 { Weiß tauscht. Droht: Sxf8. [%cal Rd7f8] }
-6... Bxd7 { Du nimmst zurück und entwickelst den Läufer. [%hint Schlag zurück und entwickle dich.] }
-7. O-O { Weiß ist sicher. }
-7... Bd6 { Der Läufer zielt auf h2. [%cal Gd6h2] [%hint Richte den Läufer auf h2.] }
-8. c4 { Weiß greift d5 an, die Stütze deines Springers. Droht: cxd5. [%cal Rc4d5] }
-8... c6 { Dein Bauer stützt d5. [%cal Gc6d5] [%hint Stütze d5 mit einem Bauern.] }
-( 8... dxc4?? { 9.Lxe4 gewinnt den Springer, denn der Bauer hat ihn gedeckt. Stütze d5 mit 8...c6. [%cal Rd3e4] } )
-9. cxd5 { Weiß tauscht. Droht: Lxe4. [%cal Rd3e4] }
-9... cxd5 { Du nimmst zurück und stützt den Se4. [%cal Gd5e4] [%hint Nimm mit einem Bauern zurück.] }
-10. Nc3 { Weiß greift Se4 und d5 an. Droht: Sxd5. [%cal Rc3d5] }
-10... Nxc3 { Du tauschst den Angreifer. Droht: Sxd1. [%cal Gc3d1] [%hint Schlag den Springer mit dem Springer.] }
-( 10... Qh4? { 11.g3 vertreibt die Dame, und d5 wird schwach. Tausch zuerst mit 10...Sxc3. [%cal Rg2g3] } )
-11. bxc3 { Weiß nimmt zurück und stützt d4. }
-11... O-O { Dein König ist sicher, der Ld6 schaut nach h2. [%cal Gd6h2] [%hint Bring den König in Sicherheit.] }
+1. e4 { Weiß nimmt die Mitte und will Figuren schnell entwickeln. }
+1... e5 { Du hältst dagegen und sicherst dir denselben Anteil an der Mitte. [%cal Ge5d4] [%hint Wie verhinderst du, dass Weiß die Mitte allein bekommt?] }
+2. Nf3 { Der Springer greift e5 an und zwingt dich zu einer Antwort. [%cal Rf3e5] }
+2... Nf6 { Statt e5 zu decken, greifst du sofort e4 an. Das ist der Kern von Petrov. [%cal Gf6e4] [%hint Du musst e5 nicht decken. Welchen weißen Bauern kannst du angreifen?] }
+3. d4 { Weiß öffnet sofort die Mitte, statt auf e5 zu schlagen. [%cal Rd4e5] }
+3... Nxe4 { Du nimmst e4, und dein Springer steht mitten in Weiß' Hälfte. [%cal Gf6e4] [%hint Weiß hat d4 gezogen. Welcher weiße Bauer ist jetzt ungedeckt?] }
+( 3... Nc6?! { 4.d5 jagt den Springer, und Weiß hat viel Raum. [%cal Rd4d5] } )
+4. Bd3 { Weiß greift den Se4 an und entwickelt dabei. [%cal Rd3e4] }
+4... d5 { Der Bauer stützt e4. Dein Springer wird zum Vorposten. [%cal Gd5e4] [%hint Wie bleibt dein Springer auf e4 stehen?] }
+( 4... Nf6? { 5.dxe5 vertreibt den Springer, und der Bauer bleibt weg. [%cal Rd4e5] } )
+( 4... Nc6 { Auch gut: die Murey-Variante. Du lässt den Springer hängen und greifst d4 an. } )
+5. Nxe5 { Weiß holt den Bauern zurück und stellt den Springer auf e5. }
+5... Nd7 { Du fragst den Springer e5 sofort. Ein starker Springer in der Mitte gehört getauscht. [%cal Gd7e5] [%hint Weiß hat einen Springer in deiner Hälfte. Wie wirst du ihn los?] }
+( 5... Bd6 { Auch gut: Du entwickelst. Die Linie fragt zuerst den Springer. } )
+6. Nxd7 { Weiß tauscht, damit sein Springer nicht vertrieben wird. }
+6... Bxd7 { Du nimmst mit dem Läufer und entwickelst ihn dabei. [%hint Mit welcher Figur nimmst du, damit sie gleich im Spiel ist?] }
+7. O-O { Weiß rochiert. }
+7... Bd6 { Der Läufer zielt auf h2 und macht die Rochade frei. [%cal Gd6h2,Ge8g8] [%hint Welches Feld beim weißen König kannst du ansehen?] }
+8. c4 { Weiß greift d5 an, die Stütze deines Springers. [%cal Rc4d5] }
+8... c6 { Du stützt d5, damit der Springer e4 stehen bleibt. [%cal Gc6d5] [%hint Die Stütze deines Springers wird angegriffen. Wie hältst du sie?] }
+( 8... dxc4?? { 9.Lxe4 gewinnt den Springer, denn d5 hat ihn gedeckt. [%cal Rd3e4] } )
+9. cxd5 { Weiß tauscht und will danach e4 erneut angreifen. [%cal Rd3e4] }
+9... cxd5 { Der c-Bauer nimmt zurück, d5 deckt e4 wieder. [%cal Gd5e4] [%hint Womit nimmst du, damit dein Springer gestützt bleibt?] }
+10. Nc3 { Weiß greift e4 und d5 an. [%cal Rc3e4,Rc3d5] }
+10... Nxc3 { Du tauschst den Angreifer, dann ist d5 sicher. [%cal Ge4c3] [%hint Zwei deiner Steine werden angegriffen. Welcher Tausch löst das?] }
+( 10... Qh4? { 11.g3 jagt die Dame weg, und dein Zentrum bleibt angegriffen. Erst 10...Sxc3. [%csl Rh4] } )
+11. bxc3 { Weiß nimmt zurück und deckt d4. }
+11... O-O { Der König ist sicher, und der Turm kann nach e8. [%cal Gf8e8] [%hint Was fehlt, bevor du auf die e-Linie gehst?] }
 *

@@ -1,26 +1,30 @@
 [Event "Petrov: 3.d4 exd4 4.e5"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e5 { Spiegelt Weiß im Zentrum. [%cal Ge5e4] [%hint Spiegle Weiß im Zentrum.] }
-2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
-2... Nf6 { Petrov: Du greifst e4 an, statt e5 zu decken. [%cal Gf6e4] [%hint Greif e4 an, statt e5 zu decken.] }
-3. d4 { Weiß greift e5 an. Droht: dxe5. [%cal Rd4e5] }
-3... exd4 { Du nimmst den d-Bauern. [%hint Nimm den Zentrumsbauern.] }
-4. e5 { Weiß jagt den Springer. Droht: exf6. [%cal Re5f6] }
-4... Ne4 { Der Springer geht auf e4 vor dem Vorstoß. [%cal Gf6e4] [%hint Weiche dem Bauernvorstoß aus.] }
-5. Qxd4 { Weiß greift den Se4 an. Droht: Dxe4+. [%cal Rd4e4] }
-5... d5 { Dein Bauer stützt den Springer und öffnet den Läufer. [%hint Stütze den Springer und öffne den Läufer.] }
-6. exd6 { Weiß nimmt im Vorbeigehen. Droht: Dxe4+. [%cal Rd4e4] }
-6... Nxd6 { Du holst den Bauern zurück. [%cal Ge4d6] [%hint Hol den Bauern zurück.] }
-7. Nc3 { Weiß entwickelt schnell. }
-7... Nc6 { Dein Springer kommt mit Druck auf d4 ins Spiel. [%cal Gc6d4] [%hint Entwickle mit Druck auf d4.] }
-8. Qf4 { Die Dame weicht deinem Sc6 aus. }
-8... Nf5 { Du machst d6 für den Läufer frei. [%cal Gf8d6] [%hint Stell den Springer auf ein besseres Feld.] }
-9. Bb5 { Weiß fesselt den Sc6. Droht: Lxc6+. [%cal Rb5c6] }
-9... Bd6 { Du entwickelst mit Angriff auf die Dame. Droht: Lxf4. [%cal Gd6f4] [%hint Entwickle den schwarzfeldrigen Läufer.] }
-10. Qe4+ { Weiß gibt Schach und greift c6 an. Droht: Lxc6+. }
-10... Qe7 { Du blockst und bietest den Damentausch an. [%cal Ge7e4] [%hint Stell dem Schach eine Figur in den Weg.] }
-11. O-O { Weiß ist sicher. Droht: Lxc6+. [%cal Rb5c6] }
-11... O-O { Dein König ist sicher. Jetzt hängt auf c6 nichts mehr entscheidend. [%cal Gf8e8] [%hint Bring den König in Sicherheit.] }
+1. e4 { Weiß nimmt die Mitte und will Figuren schnell entwickeln. }
+1... e5 { Du hältst dagegen und sicherst dir denselben Anteil an der Mitte. [%cal Ge5d4] [%hint Wie verhinderst du, dass Weiß die Mitte allein bekommt?] }
+2. Nf3 { Der Springer greift e5 an und zwingt dich zu einer Antwort. [%cal Rf3e5] }
+2... Nf6 { Statt e5 zu decken, greifst du sofort e4 an. Das ist der Kern von Petrov. [%cal Gf6e4] [%hint Du musst e5 nicht decken. Welchen weißen Bauern kannst du angreifen?] }
+3. d4 { Weiß öffnet sofort die Mitte, statt auf e5 zu schlagen. [%cal Rd4e5] }
+3... exd4 { Du nimmst den Mittelbauern. Holt Weiß ihn zurück, gewinnst du Zeit gegen seine Figuren. [%hint Weiß stellt einen Bauern in die Mitte. Was passiert, wenn du ihn nimmst?] }
+( 3... Nc6?! { 4.d5 jagt den Springer, und Weiß hat viel Raum. [%cal Rd4d5] } )
+4. e5 { Weiß jagt den Springer, bevor er d4 zurückholt. [%cal Re5f6] }
+4... Ne4 { Der Springer geht wieder nach e4, seinem starken Feld. [%cal Ge4c3] [%hint Dein Springer ist angegriffen. Welches Feld kennst du schon?] }
+( 4... Qe7?! { 5.Le2 lässt Weiß in Ruhe entwickeln, deine Dame steht im Weg. [%cal Rf1e2] } )
+5. Qxd4 { Weiß holt den Bauern zurück und greift den Se4 an. [%cal Rd4e4] }
+5... d5 { Du stützt den Springer und öffnest dem Lc8 den Weg. [%cal Gd5e4] [%hint Wie hältst du den Springer und öffnest gleichzeitig Linien?] }
+6. exd6 { Weiß nimmt im Vorbeigehen, sonst stünde dein Springer fest. [%cal Rd4e4] }
+6... Nxd6 { Du nimmst mit dem Springer: Auf der offenen e-Linie steht er ungefährlich. [%cal Ge4d6] [%hint Womit nimmst du zurück, ohne die Dame einzuladen?] }
+( 6... Bxd6?? { 7.Dxe4+ gewinnt den Springer mit Schach. Nimm mit dem Springer. [%cal Rd4e4] } )
+7. Nc3 { Weiß entwickelt und will lang rochieren. }
+7... Nc6 { Du entwickelst mit Angriff auf die Dame. [%cal Gc6d4] [%hint Weiß' Dame steht mitten auf dem Brett. Welche Figur gewinnt Tempo?] }
+8. Qf4 { Die Dame weicht und schaut weiter nach c7 und d6. [%cal Rf4d6] }
+8... Nf5 { Der Springer geht aktiv weg, und dein Lf8 bekommt d6. [%cal Gf8d6] [%hint Der Sd6 blockiert deinen Läufer. Wohin mit ihm?] }
+9. Bb5 { Weiß fesselt den Sc6 an deinen König. [%cal Rb5c6] }
+9... Bd6 { Du entwickelst mit Angriff auf die Dame, statt c6 sofort zu decken. [%cal Gd6f4] [%hint Kannst du entwickeln und gleichzeitig die Dame angreifen?] }
+10. Qe4+ { Weiß weicht mit Schach aus und droht Lxc6+. [%cal Re4e8] }
+10... Qe7 { Du blockst und bietest den Damentausch an. [%cal Ge7e4] [%hint Welcher Block nimmt Weiß auch gleich den Angriff?] }
+( 10... Be6?! { 11.Lg5 greift deine Dame an und Weiß wird sehr aktiv. [%csl Rd8] } )
+11. O-O { Weiß bringt den König weg. }
+11... O-O { Dein König ist sicher. Nimmt Weiß auf c6, holst du mit dem b-Bauern zurück. [%cal Gb7c6] [%hint Was fehlt noch, bevor du die Damen tauschst?] }
 *
