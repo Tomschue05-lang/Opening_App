@@ -1,20 +1,29 @@
 [Event "Philidor: 5.Le2 c6 6.a4 Le7 7.0-0 0-0"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e5 { Dein Bauer besetzt e5 mit einem Bauern. [%cal Ge7e5] [%hint Besetze das Zentrum mit einem Bauern.] }
-2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
-2... d6 { Dein Bauer stützt e5 und gibt dem Läufer c8 Raum. [%cal Gd7d6] [%hint Stütze e5 und öffne den Läufer.] }
-3. d4 { Weiß greift e5 an. Droht: dxe5. [%cal Rd4e5] }
-3... Nf6 { Dein Springer greift e4 an. [%cal Gg8f6] [%hint Greif e4 an.] }
-4. Nc3 { Weiß deckt e4. Droht: dxe5 mit Damentausch. [%cal Rd4e5] }
-4... Nbd7 { Der Springer stützt e5. [%cal Gb8d7] [%hint Stütze e5 mit dem Springer.] }
-5. Be2 { Weiß entwickelt ruhig. }
-5... c6 { Dein Bauer stützt d5 und e5. [%cal Gc7c6] [%hint Stütze d5 mit einem Bauern.] }
-6. a4 { Weiß verhindert b5. }
-6... Be7 { Der Läufer macht die Rochade frei. [%cal Gf8e7] [%hint Entwickle den Läufer und bereite die Rochade vor.] }
-7. O-O { Weiß ist sicher. }
-7... O-O { Dein König ist sicher, der Turm kommt ins Spiel. [%cal Ge8g8] [%hint Bring den König in Sicherheit.] }
-8. Re1 { Weiß deckt e4. }
-8... a5 { Du stoppst a5 und sicherst deinem Springer das Feld c5. [%cal Ga7a5] [%hint Verhindere den weißen Vorstoß am Damenflügel.] }
+1. e4 { Weiß besetzt die Mitte und öffnet Dame und Läufer. }
+1... e5 { Du hältst sofort dagegen. Um diesen Bauern dreht sich die ganze Eröffnung. [%cal Ge5d4] [%hint Wie verhinderst du, dass Weiß allein im Zentrum steht?] }
+2. Nf3 { Der Springer greift e5 an. Jetzt musst du dich entscheiden, womit du deckst. [%cal Rf3e5] }
+2... d6 { Ein Bauer deckt e5, den vertreibt niemand so leicht. Preis: Der Lf8 ist eingesperrt. [%cal Gd6e5] [%hint Deck e5 so, dass ihn kein Angriff auf eine Figur schwächt.] }
+( 2... Nc6 { Auch gut: Eine Figur deckt e5, und dein Lf8 bleibt frei. Das ist dann eine andere Eröffnung. [%cal Gc6e5] } )
+( 2... f6? { Der f-Bauer nimmt dem Sg8 sein Feld und öffnet die Diagonale zum König. Nach 3.Sxe5 fxe5 4.Dh5+ gerät dein König in Not. [%cal Rf3e5] } )
+3. d4 { Weiß greift e5 ein zweites Mal an. Du hältst e5 oder gibst die Mitte auf. [%cal Rd4e5] }
+3... Nf6 { Gegenangriff auf e4 statt nur zu decken. So bleibt e5 im Zentrum stehen. [%cal Gf6e4] [%hint Kann ein Gegenangriff auf den anderen Mittelbauern e5 indirekt schützen?] }
+( 3... Bg4?! { 4.dxe5 Lxf3 5.Dxf3 dxe5 6.Lc4: Weiß hat das Läuferpaar, und f7 wird zum Ziel. [%cal Rf3f7] [%csl Rf7] } )
+( 3... f5? { Das öffnet deinen eigenen König: 4.Lc4 beherrscht die Diagonale nach g8, und du kannst kaum rochieren. [%csl Rg8] } )
+4. Nc3 { Weiß deckt e4. Nun droht wieder dxe5. [%cal Rc3e4,Rd4e5] }
+4... Nbd7 { Erst der Springer: Er deckt e5 und sperrt die d-Linie, so droht kein Damentausch. [%cal Gd7e5] [%hint Welche Figur deckt e5 und steht zugleich zwischen den Damen?] }
+( 4... Be7? { Zu früh: 5.dxe5 dxe5 6.Dxd8+ Lxd8 7.Sxe5, und der Bauer e5 ist weg. [%cal Rd4e5,Rd1d8] } )
+( 4... c6? { 5.dxe5 dxe5 6.Dxd8+ Kxd8 7.Sxe5: Bauer weg, und die Rochade auch. [%cal Rd4e5,Rd1d8] } )
+( 4... exd4 { Auch gut: Du gibst die Mitte auf und drückst danach auf e4. [%cal Gf6e4] } )
+5. Be2 { Weiß spielt ruhig und lässt f7 in Ruhe. }
+5... c6 { Ohne Druck auf f7 hast du Zeit: d5 und b5 bewachen. [%cal Gc6d5,Gc6b5] [%hint Weiß droht nichts. Welche Felder willst du seinen Springern nehmen?] }
+( 5... Be7 { Auch gut: erst entwickeln, ...c6 folgt danach. } )
+6. a4 { Weiß bremst ...b5. [%cal Ra4b5] }
+6... Be7 { Der Läufer macht die Rochade frei. Passiv, aber er deckt g5 und d6. [%cal Ge7g5] [%hint Welche Figur fehlt noch, bevor du rochieren kannst?] }
+( 6... b5?? { 7.axb5 gewinnt den Bauern, und dein Damenflügel bricht zusammen. [%cal Ra4b5] } )
+7. O-O { Weiß rochiert und wartet ab. }
+7... O-O { Dein König ist sicher, der Turm bereitet ...Te8 vor. [%cal Gf8e8] [%hint Bring den König weg, bevor sich die Mitte öffnet.] }
+8. Re1 { Der Turm stärkt e4. [%cal Re1e4] }
+8... a5 { Du hältst a4-a5 auf und sicherst dir das Feld c5. [%cal Gd7c5] [%hint Weiß will am Damenflügel weiter vorrücken. Halte den Bauern an.] }
 *

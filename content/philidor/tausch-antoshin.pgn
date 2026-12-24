@@ -1,22 +1,28 @@
 [Event "Philidor: 3.d4 exd4 4.Dxd4 Sc6: Antoshin"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e5 { Dein Bauer besetzt e5 mit einem Bauern. [%cal Ge7e5] [%hint Besetze das Zentrum mit einem Bauern.] }
-2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
-2... d6 { Dein Bauer stützt e5 und gibt dem Läufer c8 Raum. [%cal Gd7d6] [%hint Stütze e5 und öffne den Läufer.] }
-3. d4 { Weiß greift e5 an. Droht: dxe5. [%cal Rd4e5] }
-3... exd4 { Dein Bauer schlägt zurück. [%cal Ge5d4] [%hint Schlag im Zentrum zurück.] }
-4. Qxd4 { Weiß nimmt mit der Dame zurück. Droht: Sc3 mit Raumvorteil. [%cal Rb1c3] }
-4... Nc6 { Dein Springer greift die Dame an und gewinnt Zeit. [%cal Gb8c6] [%hint Greif die Dame mit Tempo an.] }
-5. Bb5 { Weiß fesselt den Sc6, damit die Dame stehen bleibt. }
-5... Bd7 { Der Läufer deckt Sc6. [%cal Gc8d7] [%hint Decke den Springer mit dem Läufer.] }
-6. Bxc6 { Weiß tauscht. Droht: Lxd7+. [%cal Rc6d7] }
-6... Bxc6 { Du behältst das Läuferpaar. [%cal Gd7c6] [%hint Schlag zurück, du behältst das Läuferpaar.] }
-7. Nc3 { Weiß deckt e4. }
-7... Nf6 { Dein Springer kommt ins Spiel. [%cal Gg8f6] [%hint Entwickle den Springer.] }
-8. Bg5 { Weiß fesselt den Sf6. Droht: 0-0-0 mit e5. }
-8... Be7 { Der Läufer löst die Fesselung und macht die Rochade frei. [%cal Gf8e7] [%hint Entwickle den Läufer.] }
-9. O-O-O { Weiß drückt auf die d-Linie. Droht: e5. [%cal Re4e5] }
-9... O-O { Dein König verlässt die Mitte, bevor e5 kommt. [%cal Ge8g8] [%hint Bring den König in Sicherheit.] }
+1. e4 { Weiß besetzt die Mitte und öffnet Dame und Läufer. }
+1... e5 { Du hältst sofort dagegen. Um diesen Bauern dreht sich die ganze Eröffnung. [%cal Ge5d4] [%hint Wie verhinderst du, dass Weiß allein im Zentrum steht?] }
+2. Nf3 { Der Springer greift e5 an. Jetzt musst du dich entscheiden, womit du deckst. [%cal Rf3e5] }
+2... d6 { Ein Bauer deckt e5, den vertreibt niemand so leicht. Preis: Der Lf8 ist eingesperrt. [%cal Gd6e5] [%hint Deck e5 so, dass ihn kein Angriff auf eine Figur schwächt.] }
+( 2... Nc6 { Auch gut: Eine Figur deckt e5, und dein Lf8 bleibt frei. Das ist dann eine andere Eröffnung. [%cal Gc6e5] } )
+( 2... f6? { Der f-Bauer nimmt dem Sg8 sein Feld und öffnet die Diagonale zum König. Nach 3.Sxe5 fxe5 4.Dh5+ gerät dein König in Not. [%cal Rf3e5] } )
+3. d4 { Weiß greift e5 ein zweites Mal an. Du hältst e5 oder gibst die Mitte auf. [%cal Rd4e5] }
+3... exd4 { Der zweite Weg: Du gibst die Mitte auf, und e4 wird dein Ziel. [%csl Ye4] [%hint Statt e5 zu halten, kannst du auch die Spannung auflösen.] }
+( 3... Bg4?! { 4.dxe5 Lxf3 5.Dxf3 dxe5 6.Lc4: Weiß hat das Läuferpaar, und f7 wird zum Ziel. [%cal Rf3f7] [%csl Rf7] } )
+( 3... f5? { Das öffnet deinen eigenen König: 4.Lc4 beherrscht die Diagonale nach g8, und du kannst kaum rochieren. [%csl Rg8] } )
+4. Qxd4 { Weiß nimmt mit der Dame. Sie steht zentral, aber angreifbar. }
+4... Nc6 { Du entwickelst mit Angriff auf die Dame und gewinnst Zeit. [%cal Gc6d4] [%hint Welche Entwicklung zwingt die Dame zu reagieren?] }
+5. Bb5 { Weiß fesselt den Sc6 an deinen König, damit die Dame stehen darf. [%cal Rb5c6] }
+5... Bd7 { Du löst die Fesselung: Jetzt darf der Springer wieder ziehen. [%cal Gd7c6] [%hint Wie befreist du den gefesselten Springer?] }
+6. Bxc6 { Weiß tauscht, sonst müsste die Dame weichen. }
+6... Bxc6 { So behältst du die Bauern gesund und das Läuferpaar, mit Blick auf e4. [%cal Gc6e4] [%hint Mit welcher Figur bleibt deine Bauernstruktur heil?] }
+( 6... bxc6 { Auch gut, aber dein a-Bauer steht dann allein. Mit dem Läufer bleibt alles gesund. } )
+7. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+7... Nf6 { Der Springer greift e4 an. [%cal Gf6e4] [%hint Setz e4 ein weiteres Mal unter Druck.] }
+8. Bg5 { Weiß fesselt den Sf6 an die Dame und lockert den Druck auf e4. [%cal Rg5d8] }
+8... Be7 { Der Läufer stellt sich dazwischen: Die Fesselung ist gelöst, die Rochade frei. [%cal Ge7g5] [%hint Wie befreist du den Springer und machst zugleich die Rochade möglich?] }
+9. O-O-O { Der Turm kommt auf die offene d-Linie. Es kann e5 folgen. [%cal Re4e5,Rd4d6] }
+9... O-O { Erst den König in Sicherheit. Auf e5 kannst du dann in Ruhe mit ...dxe5 antworten. [%cal Gd6e5] [%hint Wo steht dein König sicher, wenn sich die Mitte öffnet?] }
+( 9... Qd7? { 10.e5 dxe5 11.Dxe5, und danach fällt c7. [%cal Re4e5,Rd4c7] } )
 *

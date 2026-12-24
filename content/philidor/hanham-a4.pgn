@@ -1,21 +1,32 @@
 [Event "Philidor: 5.Lc4 Le7 6.0-0 0-0 7.a4 c6"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e5 { Dein Bauer besetzt e5 mit einem Bauern. [%cal Ge7e5] [%hint Besetze das Zentrum mit einem Bauern.] }
-2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
-2... d6 { Dein Bauer stützt e5 und gibt dem Läufer c8 Raum. [%cal Gd7d6] [%hint Stütze e5 und öffne den Läufer.] }
-3. d4 { Weiß greift e5 an. Droht: dxe5. [%cal Rd4e5] }
-3... Nf6 { Dein Springer greift e4 an. [%cal Gg8f6] [%hint Greif e4 an.] }
-4. Nc3 { Weiß deckt e4. Droht: dxe5 mit Damentausch. [%cal Rd4e5] }
-4... Nbd7 { Der Springer stützt e5. [%cal Gb8d7] [%hint Stütze e5 mit dem Springer.] }
-5. Bc4 { Weiß schaut nach f7. Droht: Sg5. [%cal Rf3g5] }
-5... Be7 { Der Läufer entwickelt sich und macht die Rochade frei. [%cal Gf8e7] [%hint Entwickle den Läufer und bereite die Rochade vor.] }
-( 5... g6?? { 6.Sg5! greift f7 an, und du kannst es nicht decken. Mit 5...Le7 deckst du g5. [%cal Rf3g5] } )
-6. O-O { Weiß ist sicher. }
-6... O-O { Dein König ist sicher, der Turm kommt ins Spiel. [%cal Ge8g8] [%hint Bring den König in Sicherheit.] }
-7. a4 { Weiß verhindert b5. }
-7... c6 { Dein Bauer stützt d5 und e5. [%cal Gc7c6] [%hint Stütze d5 mit einem Bauern.] }
-8. Re1 { Weiß deckt e4. }
-8... a5 { Du stoppst a5 und sicherst deinem Springer das Feld c5. [%cal Ga7a5] [%hint Verhindere den weißen Vorstoß am Damenflügel.] }
+1. e4 { Weiß besetzt die Mitte und öffnet Dame und Läufer. }
+1... e5 { Du hältst sofort dagegen. Um diesen Bauern dreht sich die ganze Eröffnung. [%cal Ge5d4] [%hint Wie verhinderst du, dass Weiß allein im Zentrum steht?] }
+2. Nf3 { Der Springer greift e5 an. Jetzt musst du dich entscheiden, womit du deckst. [%cal Rf3e5] }
+2... d6 { Ein Bauer deckt e5, den vertreibt niemand so leicht. Preis: Der Lf8 ist eingesperrt. [%cal Gd6e5] [%hint Deck e5 so, dass ihn kein Angriff auf eine Figur schwächt.] }
+( 2... Nc6 { Auch gut: Eine Figur deckt e5, und dein Lf8 bleibt frei. Das ist dann eine andere Eröffnung. [%cal Gc6e5] } )
+( 2... f6? { Der f-Bauer nimmt dem Sg8 sein Feld und öffnet die Diagonale zum König. Nach 3.Sxe5 fxe5 4.Dh5+ gerät dein König in Not. [%cal Rf3e5] } )
+3. d4 { Weiß greift e5 ein zweites Mal an. Du hältst e5 oder gibst die Mitte auf. [%cal Rd4e5] }
+3... Nf6 { Gegenangriff auf e4 statt nur zu decken. So bleibt e5 im Zentrum stehen. [%cal Gf6e4] [%hint Kann ein Gegenangriff auf den anderen Mittelbauern e5 indirekt schützen?] }
+( 3... Bg4?! { 4.dxe5 Lxf3 5.Dxf3 dxe5 6.Lc4: Weiß hat das Läuferpaar, und f7 wird zum Ziel. [%cal Rf3f7] [%csl Rf7] } )
+( 3... f5? { Das öffnet deinen eigenen König: 4.Lc4 beherrscht die Diagonale nach g8, und du kannst kaum rochieren. [%csl Rg8] } )
+4. Nc3 { Weiß deckt e4. Nun droht wieder dxe5. [%cal Rc3e4,Rd4e5] }
+4... Nbd7 { Erst der Springer: Er deckt e5 und sperrt die d-Linie, so droht kein Damentausch. [%cal Gd7e5] [%hint Welche Figur deckt e5 und steht zugleich zwischen den Damen?] }
+( 4... Be7? { Zu früh: 5.dxe5 dxe5 6.Dxd8+ Lxd8 7.Sxe5, und der Bauer e5 ist weg. [%cal Rd4e5,Rd1d8] } )
+( 4... c6? { 5.dxe5 dxe5 6.Dxd8+ Kxd8 7.Sxe5: Bauer weg, und die Rochade auch. [%cal Rd4e5,Rd1d8] } )
+( 4... exd4 { Auch gut: Du gibst die Mitte auf und drückst danach auf e4. [%cal Gf6e4] } )
+5. Bc4 { Weiß zielt auf f7, deine wunde Stelle. Es droht Sg5. [%cal Rc4f7,Rf3g5] }
+5... Be7 { Der Läufer deckt g5 gegen den Springer und macht die Rochade frei. [%cal Ge7g5] [%hint Weiß will mit dem Springer nach g5. Wer bewacht das Feld und hilft beim Rochieren?] }
+( 5... g6?? { 6.Sg5 greift f7 zweimal an, und du bist verloren. ...Le7 hätte g5 gedeckt. [%cal Rf3g5,Rc4f7] } )
+( 5... c6? { 6.dxe5 Sxe5 7.Sxe5 dxe5 8.Lxf7+: Nimmt dein König, fällt die Dame. [%cal Rc4f7,Rd1d8] } )
+( 5... h6 { Auch gut: Du nimmst dem Springer g5. Le7 spielt die Linie und entwickelt gleich mit. [%cal Gh6g5] } )
+6. O-O { Weiß rochiert und behält die Spannung in der Mitte. }
+6... O-O { Der König verlässt die Mitte, und der Turm deckt nun f7 mit. [%cal Gf8f7] [%hint f7 ist nur vom König gedeckt. Wie holst du einen zweiten Verteidiger?] }
+7. a4 { Weiß bremst ...b5, deinen Raumgewinn am Damenflügel. [%cal Ra4b5] }
+7... c6 { c6 nimmt den weißen Figuren b5 und d5 und gibt deiner Dame c7. [%cal Gc6d5,Gc6b5,Gd8c7] [%hint Welcher kleine Bauernzug bewacht d5 und schafft der Dame Platz?] }
+( 7... exd4 { Auch gut: Du gibst die Mitte auf und nimmst danach e4 ins Visier. [%cal Gf6e4] } )
+8. Re1 { Der Turm deckt e4 ein zweites Mal. [%cal Re1e4] }
+8... a5 { Du hältst a4-a5 auf. Damit bleiben dir c5 und b6 als Felder. [%cal Gd7c5] [%hint Weiß will am Damenflügel weiter vorrücken. Halte den Bauern an.] }
+( 8... b5? { Noch zu früh: 9.axb5 cxb5 10.Lxb5, und der Bauer ist einfach weg. [%cal Ra4b5,Rc4b5] } )
 *

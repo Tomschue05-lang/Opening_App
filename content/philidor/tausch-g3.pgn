@@ -1,22 +1,28 @@
 [Event "Philidor: 3.d4 exd4 4.Sxd4 Sf6 5.Sc3 Le7 6.g3"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e5 { Dein Bauer besetzt e5 mit einem Bauern. [%cal Ge7e5] [%hint Besetze das Zentrum mit einem Bauern.] }
-2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
-2... d6 { Dein Bauer stützt e5 und gibt dem Läufer c8 Raum. [%cal Gd7d6] [%hint Stütze e5 und öffne den Läufer.] }
-3. d4 { Weiß greift e5 an. Droht: dxe5. [%cal Rd4e5] }
-3... exd4 { Dein Bauer schlägt zurück. [%cal Ge5d4] [%hint Schlag im Zentrum zurück.] }
-4. Nxd4 { Weiß nimmt zurück. }
-4... Nf6 { Dein Springer greift e4 an. [%cal Gg8f6] [%hint Greif e4 an.] }
-5. Nc3 { Weiß deckt e4. }
-5... Be7 { Dein Läufer kommt ins Spiel. [%cal Gf8e7] [%hint Entwickle den Läufer.] }
-6. g3 { Weiß will den Läufer nach g2 stellen. }
-6... O-O { Dein König ist sicher. [%cal Ge8g8] [%hint Bring den König in Sicherheit.] }
-7. Bg2 { Weiß stützt e4. }
-7... c6 { Du nimmst dem Springer d5 und b5 und bereitest ...d5 vor. [%cal Gc7c6] [%hint Stütze d5 mit einem Bauern.] }
-8. O-O { Weiß ist sicher. }
-8... Re8 { Der Turm drückt auf e4. Droht später: ...d5. [%cal Ge8e4] [%hint Greife e4 an.] }
-9. h3 { Weiß nimmt dir Lg4 und Sg4. }
-9... a5 { Du nimmst Raum und sicherst dem Springer das Feld c5. [%cal Gb8a6] [%hint Bereite einen Platz auf c5 vor.] }
+1. e4 { Weiß besetzt die Mitte und öffnet Dame und Läufer. }
+1... e5 { Du hältst sofort dagegen. Um diesen Bauern dreht sich die ganze Eröffnung. [%cal Ge5d4] [%hint Wie verhinderst du, dass Weiß allein im Zentrum steht?] }
+2. Nf3 { Der Springer greift e5 an. Jetzt musst du dich entscheiden, womit du deckst. [%cal Rf3e5] }
+2... d6 { Ein Bauer deckt e5, den vertreibt niemand so leicht. Preis: Der Lf8 ist eingesperrt. [%cal Gd6e5] [%hint Deck e5 so, dass ihn kein Angriff auf eine Figur schwächt.] }
+( 2... Nc6 { Auch gut: Eine Figur deckt e5, und dein Lf8 bleibt frei. Das ist dann eine andere Eröffnung. [%cal Gc6e5] } )
+( 2... f6? { Der f-Bauer nimmt dem Sg8 sein Feld und öffnet die Diagonale zum König. Nach 3.Sxe5 fxe5 4.Dh5+ gerät dein König in Not. [%cal Rf3e5] } )
+3. d4 { Weiß greift e5 ein zweites Mal an. Du hältst e5 oder gibst die Mitte auf. [%cal Rd4e5] }
+3... exd4 { Der zweite Weg: Du gibst die Mitte auf, und e4 wird dein Ziel. [%csl Ye4] [%hint Statt e5 zu halten, kannst du auch die Spannung auflösen.] }
+( 3... Bg4?! { 4.dxe5 Lxf3 5.Dxf3 dxe5 6.Lc4: Weiß hat das Läuferpaar, und f7 wird zum Ziel. [%cal Rf3f7] [%csl Rf7] } )
+( 3... f5? { Das öffnet deinen eigenen König: 4.Lc4 beherrscht die Diagonale nach g8, und du kannst kaum rochieren. [%csl Rg8] } )
+4. Nxd4 { Der Springer nimmt zurück. Weiß hat mehr Raum, du die halboffene e-Linie gegen e4. [%cal Rd4f5] }
+4... Nf6 { Sofort gegen e4. Das zwingt Weiß zum Decken. [%cal Gf6e4] [%hint Welcher weiße Bauer ist ohne seinen Nachbarn jetzt dein Ziel?] }
+5. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+5... Be7 { Erst rochieren, dann drücken. Von e7 geht der Läufer später nach f8. [%cal Ge8g8] [%hint Welche Figur steht noch zwischen dir und der Rochade?] }
+6. g3 { Weiß will den Läufer nach g2 stellen und e4 stützen. [%cal Rf1g2] }
+6... O-O { Erst rochieren, der Turm will nach e8. [%cal Gf8e8] [%hint Bring den König in Sicherheit.] }
+7. Bg2 { Der Läufer deckt e4. [%cal Rg2e4] }
+7... c6 { c6 nimmt den Springern b5 und d5 und hält ...d5 bereit. [%cal Gc6d5,Gc6b5] [%hint Welche Felder sollen die weißen Springer nicht betreten?] }
+8. O-O { Weiß rochiert. }
+8... Re8 { Der Turm zielt auf e4. Weiß muss den Bauern weiter decken. [%cal Ge8e4] [%hint Welcher Turmzug setzt e4 unter Druck?] }
+( 8... d5 { Auch gut: Du befreist dich sofort im Zentrum. [%cal Gd5e4] } )
+9. h3 { Weiß nimmt deinen Figuren g4. [%cal Rh3g4] }
+9... a5 { Der Springer soll nach c5 gegen e4. a5 hält b4 auf, das ihn vertreibt. [%cal Gb8a6,Ga5b4] [%hint Dein Damenspringer will nach c5. Wie bleibt er dort?] }
+( 9... d5 { Auch gut: Du befreist dich im Zentrum. Nach 10.exd5 nimm mit dem c-Bauern zurück. [%cal Gd5e4,Gc6d5] } )
 *

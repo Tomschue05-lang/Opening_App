@@ -1,22 +1,30 @@
 [Event "Philidor: 5.g3 c6 6.Lg2 Le7 7.0-0 0-0"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e5 { Dein Bauer besetzt e5 mit einem Bauern. [%cal Ge7e5] [%hint Besetze das Zentrum mit einem Bauern.] }
-2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
-2... d6 { Dein Bauer stützt e5 und gibt dem Läufer c8 Raum. [%cal Gd7d6] [%hint Stütze e5 und öffne den Läufer.] }
-3. d4 { Weiß greift e5 an. Droht: dxe5. [%cal Rd4e5] }
-3... Nf6 { Dieselbe Struktur aus anderer Reihenfolge. Droht: exd4. [%cal Gg8f6] [%hint Greif e4 an.] }
-4. Nc3 { Weiß deckt e4. Droht: dxe5 mit Damentausch. [%cal Rd4e5] }
-4... Nbd7 { Der Springer stützt e5. [%cal Gb8d7] [%hint Stütze e5 mit dem Springer.] }
-5. g3 { Weiß will den Läufer nach g2 stellen. }
-5... c6 { Dein Bauer stützt d5 und e5. [%cal Gc7c6] [%hint Stütze d5 mit einem Bauern.] }
-6. Bg2 { Der Läufer steht auf der langen Diagonale. Zieht der Sf3 weg, wirkt er auf e4. [%cal Rg2e4] }
-6... Be7 { Du machst die Rochade frei. [%hint Entwickle den Läufer und bereite die Rochade vor.] }
-7. O-O { Weiß ist sicher. }
-7... O-O { Dein König ist sicher, der Turm kommt ins Spiel. [%cal Ge8g8] [%hint Bring den König in Sicherheit.] }
-8. a4 { Weiß verhindert b5. }
-8... Qc7 { Die Dame steht hinter deiner Bauernkette und macht d8 frei. [%cal Gd8c7] [%hint Stütze e5 mit der Dame.] }
-9. Re1 { Weiß deckt e4. }
-9... Re8 { Der Turm geht auf die e-Linie und macht f8 für den Läufer frei. [%cal Gf8e8] [%hint Stell den Turm auf die e-Linie.] }
+1. e4 { Weiß besetzt die Mitte und öffnet Dame und Läufer. }
+1... e5 { Du hältst sofort dagegen. Um diesen Bauern dreht sich die ganze Eröffnung. [%cal Ge5d4] [%hint Wie verhinderst du, dass Weiß allein im Zentrum steht?] }
+2. Nf3 { Der Springer greift e5 an. Jetzt musst du dich entscheiden, womit du deckst. [%cal Rf3e5] }
+2... d6 { Ein Bauer deckt e5, den vertreibt niemand so leicht. Preis: Der Lf8 ist eingesperrt. [%cal Gd6e5] [%hint Deck e5 so, dass ihn kein Angriff auf eine Figur schwächt.] }
+( 2... Nc6 { Auch gut: Eine Figur deckt e5, und dein Lf8 bleibt frei. Das ist dann eine andere Eröffnung. [%cal Gc6e5] } )
+( 2... f6? { Der f-Bauer nimmt dem Sg8 sein Feld und öffnet die Diagonale zum König. Nach 3.Sxe5 fxe5 4.Dh5+ gerät dein König in Not. [%cal Rf3e5] } )
+3. d4 { Weiß greift e5 ein zweites Mal an. Du hältst e5 oder gibst die Mitte auf. [%cal Rd4e5] }
+3... Nf6 { Gegenangriff auf e4 statt nur zu decken. So bleibt e5 im Zentrum stehen. [%cal Gf6e4] [%hint Kann ein Gegenangriff auf den anderen Mittelbauern e5 indirekt schützen?] }
+( 3... Bg4?! { 4.dxe5 Lxf3 5.Dxf3 dxe5 6.Lc4: Weiß hat das Läuferpaar, und f7 wird zum Ziel. [%cal Rf3f7] [%csl Rf7] } )
+( 3... f5? { Das öffnet deinen eigenen König: 4.Lc4 beherrscht die Diagonale nach g8, und du kannst kaum rochieren. [%csl Rg8] } )
+4. Nc3 { Weiß deckt e4. Nun droht wieder dxe5. [%cal Rc3e4,Rd4e5] }
+4... Nbd7 { Erst der Springer: Er deckt e5 und sperrt die d-Linie, so droht kein Damentausch. [%cal Gd7e5] [%hint Welche Figur deckt e5 und steht zugleich zwischen den Damen?] }
+( 4... Be7? { Zu früh: 5.dxe5 dxe5 6.Dxd8+ Lxd8 7.Sxe5, und der Bauer e5 ist weg. [%cal Rd4e5,Rd1d8] } )
+( 4... c6? { 5.dxe5 dxe5 6.Dxd8+ Kxd8 7.Sxe5: Bauer weg, und die Rochade auch. [%cal Rd4e5,Rd1d8] } )
+( 4... exd4 { Auch gut: Du gibst die Mitte auf und drückst danach auf e4. [%cal Gf6e4] } )
+5. g3 { Der Läufer soll nach g2 und e4 von hinten stützen. [%cal Rf1g2] }
+5... c6 { Du bewachst d5, die spätere Öffnung der Diagonale g2. [%cal Gc6d5,Gc6b5] [%hint Welches Feld vor dem Lg2 solltest du kontrollieren?] }
+6. Bg2 { Der Läufer deckt e4. f7 lässt er in Ruhe. [%cal Rg2e4] }
+6... Be7 { Gleicher Aufbau wie immer: Läufer raus, Rochade frei. [%cal Ge7g5] [%hint Was fehlt noch zur Rochade?] }
+7. O-O { Weiß rochiert. }
+7... O-O { Dein König ist sicher, der Turm kommt ins Spiel. [%cal Gf8e8] [%hint Bring den König in Sicherheit.] }
+8. a4 { Weiß bremst ...b5. [%cal Ra4b5] }
+8... Qc7 { Die Dame deckt e5 und macht d8 frei. [%cal Gc7e5] [%hint Stütze e5, bevor du den Turm nach e8 stellst.] }
+( 8... b5? { 9.axb5 cxb5 10.Sxb5 gewinnt einen Bauern. [%cal Ra4b5,Rc3b5] } )
+9. Re1 { Weiß stärkt e4 noch einmal. [%cal Re1e4] }
+9... Re8 { Der Turm steht gegenüber von e4. Zieht der Le7 nach f8, sieht der Turm besser. [%cal Ge7f8,Ge8e4] [%hint Welche Linie wird wichtig, wenn sich die Mitte öffnet?] }
 *

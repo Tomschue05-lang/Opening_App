@@ -1,22 +1,30 @@
 [Event "Philidor Defense: 3.Lc4 Le7 4.d4 exd4: mit ...c5"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e5 { Dein Bauer besetzt e5 mit einem Bauern. [%cal Ge7e5] [%hint Besetze das Zentrum mit einem Bauern.] }
-2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
-2... d6 { Dein Bauer stützt e5 und gibt dem Läufer c8 Raum. [%cal Gd7d6] [%hint Stütze e5 und öffne den Läufer.] }
-3. Bc4 { Weiß schaut nach f7. }
-3... Be7 { Der Läufer deckt g5 und macht die Rochade frei. [%cal Gf8e7] [%hint Entwickle den Läufer, er verhindert Sg5.] }
-4. d4 { Weiß greift den Bauern e5 sofort an. [%cal Rd4e5] }
-4... exd4 { Du löst die Spannung und behältst Spielraum für die Figuren. [%csl Yd4] [%hint Tausche im Zentrum den Bauern.] }
-5. Nxd4 { Weiß nimmt zurück. Droht: Dh5 gegen f7. [%cal Rd1h5] }
-5... Nf6 { Der Springer greift e4 an. [%cal Gf6e4] [%hint Bring den Königsspringer mit Druck ins Spiel.] }
-6. Nc3 { Weiß deckt e4. }
-6... O-O { Die Rochade sichert den König und f7. [%cal Gf8e8] [%hint Räume den König aus dem Zentrum weg.] }
-7. O-O { Weiß ist sicher. }
-7... a6 { Dein Bauer nimmt b5 und bereitet Raum am Damenflügel vor. [%csl Yb5] [%hint Verhindere Figuren auf dem Feld b5.] }
-8. a4 { Weiß verhindert b5. }
-8... c5 { Du greifst den Sd4 an. [%cal Gc5d4] [%hint Jage den Zentrumsspringer mit einem Bauern.] }
-9. Nf3 { Der Springer weicht deinem c-Bauern aus. }
-9... Nc6 { Der Springer entwickelt sich und kann nach b4. [%cal Gc6b4] [%hint Mach den Damenspringer einsatzbereit.] }
+1. e4 { Weiß besetzt die Mitte und öffnet Dame und Läufer. }
+1... e5 { Du hältst sofort dagegen. Um diesen Bauern dreht sich die ganze Eröffnung. [%cal Ge5d4] [%hint Wie verhinderst du, dass Weiß allein im Zentrum steht?] }
+2. Nf3 { Der Springer greift e5 an. Jetzt musst du dich entscheiden, womit du deckst. [%cal Rf3e5] }
+2... d6 { Ein Bauer deckt e5, den vertreibt niemand so leicht. Preis: Der Lf8 ist eingesperrt. [%cal Gd6e5] [%hint Deck e5 so, dass ihn kein Angriff auf eine Figur schwächt.] }
+( 2... Nc6 { Auch gut: Eine Figur deckt e5, und dein Lf8 bleibt frei. Das ist dann eine andere Eröffnung. [%cal Gc6e5] } )
+( 2... f6? { Der f-Bauer nimmt dem Sg8 sein Feld und öffnet die Diagonale zum König. Nach 3.Sxe5 fxe5 4.Dh5+ gerät dein König in Not. [%cal Rf3e5] } )
+3. Bc4 { Weiß zielt sofort auf f7 und droht später Sg5. [%cal Rc4f7,Rf3g5] }
+3... Be7 { Der Läufer bewacht g5, bevor der Springer dorthin kommt. [%cal Ge7g5] [%hint Wie verhinderst du einen frühen Springerausfall gegen f7?] }
+( 3... Nf6 { Auch gut: Auf 4.Sg5 antwortest du mit 4...d5. Le7 ist einfacher. [%cal Gd6d5] } )
+4. d4 { Weiß greift e5 an, solange dein Aufbau noch nicht steht. [%cal Rd4e5] }
+4... exd4 { Hier gibst du die Mitte auf, denn e5 zu decken scheitert an dxe5. [%csl Yd4] [%hint Decken geht hier schief. Was bleibt im Zentrum?] }
+( 4... Nd7? { 5.dxe5 dxe5 6.Dd5 droht Matt auf f7. [%cal Rd1d5,Rc4f7] } )
+( 4... Nf6? { 5.dxe5 dxe5 6.Dxd8+ Lxd8 7.Sxe5 gewinnt einen Bauern. [%cal Rd4e5,Rd1d8] } )
+5. Nxd4 { Weiß nimmt zurück und hat mehr Raum. [%cal Rd4f5] }
+5... Nf6 { Jetzt ist e4 dein Ziel. [%cal Gf6e4] [%hint Welchen Bauern kannst du nach dem Tausch angreifen?] }
+6. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+6... O-O { Erst rochieren: Jetzt ist f7 gedeckt, und ...Sxe4 wird später möglich. [%cal Gf8f7] [%hint Bevor du e4 schlägst: Wo steht dein König sicher?] }
+( 6... Nxe4?! { Zu früh: 7.Dh5 greift f7 an, und dein König steht noch in der Mitte. [%cal Rd1h5,Rc4f7] } )
+7. O-O { Weiß rochiert. }
+7... a6 { a6 nimmt dem Springer b5 und bereitet ...b5 gegen den Lc4 vor. [%cal Ga6b5,Gb7b5] [%hint Welches Feld willst du dem weißen Springer nehmen?] }
+( 7... Nxe4 { Auch gut: Nach 8.Sxe4 holt die Gabel 8...d5 die Figur zurück. [%cal Gd6d5] } )
+8. a4 { Weiß bremst ...b5. [%cal Ra4b5] }
+8... c5 { Du vertreibst den Springer und bekommst Raum. Dafür gibst du d5 auf. [%cal Gc5d4] [%csl Yd5] [%hint Vertreib den Springer aus der Mitte mit einem Bauern.] }
+( 8... Nxe4 { Auch gut und sogar genauer: 9.Sxe4 d5 gabelt Läufer und Springer. [%cal Gd6d5] } )
+9. Nf3 { Der Springer weicht zurück. d5 und d6 werden jetzt wichtig. [%cal Rc3d5,Rd1d6] }
+9... Nc6 { Der Springer entwickelt sich und kann nach b4, um d5 zu bewachen. [%cal Gc6b4] [%hint Welche Figur kann dein schwaches Feld d5 bewachen?] }
 *

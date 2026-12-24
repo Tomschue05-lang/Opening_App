@@ -1,18 +1,23 @@
 [Event "Philidor: 3.Lc4 Le7 4.c3 Sf6 5.d3"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e5 { Dein Bauer besetzt e5 mit einem Bauern. [%cal Ge7e5] [%hint Besetze das Zentrum mit einem Bauern.] }
-2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
-2... d6 { Dein Bauer stützt e5 und gibt dem Läufer c8 Raum. [%cal Gd7d6] [%hint Stütze e5 und öffne den Läufer.] }
-3. Bc4 { Weiß schaut nach f7. }
-3... Be7 { Der Läufer deckt g5 und macht die Rochade frei. [%cal Gf8e7] [%hint Entwickle den Läufer, er verhindert Sg5.] }
-4. c3 { Weiß bereitet d4 vor. Droht: d4. [%cal Rd2d4] }
-4... Nf6 { Du greifst e4 an. Droht: Sxe4. [%hint Entwickle mit Druck auf e4.] }
-5. d3 { Weiß deckt e4. }
-5... O-O { Dein König ist sicher, der Turm deckt f7. [%cal Ge8g8] [%hint Bring den König in Sicherheit.] }
-6. O-O { Weiß ist sicher. }
-6... c6 { Du stützt d5 und bereitest ...d5 vor. [%cal Gc7c6] [%hint Stütze d5 mit einem Bauern.] }
-7. Re1 { Weiß deckt e4 und bereitet d4 vor. }
-7... Nbd7 { Der Springer entwickelt sich und deckt e5. [%cal Gb8d7] [%hint Entwickle den zweiten Springer.] }
+1. e4 { Weiß besetzt die Mitte und öffnet Dame und Läufer. }
+1... e5 { Du hältst sofort dagegen. Um diesen Bauern dreht sich die ganze Eröffnung. [%cal Ge5d4] [%hint Wie verhinderst du, dass Weiß allein im Zentrum steht?] }
+2. Nf3 { Der Springer greift e5 an. Jetzt musst du dich entscheiden, womit du deckst. [%cal Rf3e5] }
+2... d6 { Ein Bauer deckt e5, den vertreibt niemand so leicht. Preis: Der Lf8 ist eingesperrt. [%cal Gd6e5] [%hint Deck e5 so, dass ihn kein Angriff auf eine Figur schwächt.] }
+( 2... Nc6 { Auch gut: Eine Figur deckt e5, und dein Lf8 bleibt frei. Das ist dann eine andere Eröffnung. [%cal Gc6e5] } )
+( 2... f6? { Der f-Bauer nimmt dem Sg8 sein Feld und öffnet die Diagonale zum König. Nach 3.Sxe5 fxe5 4.Dh5+ gerät dein König in Not. [%cal Rf3e5] } )
+3. Bc4 { Weiß zielt sofort auf f7 und droht später Sg5. [%cal Rc4f7,Rf3g5] }
+3... Be7 { Der Läufer bewacht g5, bevor der Springer dorthin kommt. [%cal Ge7g5] [%hint Wie verhinderst du einen frühen Springerausfall gegen f7?] }
+( 3... Nf6 { Auch gut: Auf 4.Sg5 antwortest du mit 4...d5. Le7 ist einfacher. [%cal Gd6d5] } )
+4. c3 { Weiß bereitet d4 vor, um die Mitte mit Bauern zu besetzen. [%cal Rd2d4] }
+4... Nf6 { Du greifst e4 an und zwingst Weiß zu einer Entscheidung. [%cal Gf6e4] [%hint Weiß will d4. Welcher Angriff auf e4 stört diesen Plan?] }
+( 4... Bg4?! { 5.Db3 stellt sich hinter den Lc4 gegen f7 und greift b7 an. [%cal Rc4f7] [%csl Rb7] } )
+5. d3 { Weiß deckt e4 und verschiebt d4. [%cal Rd3e4] }
+5... O-O { Der König geht aus der Mitte, und der Turm deckt f7. [%cal Gf8f7] [%hint Wie schützt du f7 ein zweites Mal?] }
+6. O-O { Weiß rochiert. }
+6... c6 { Damit bereitest du ...d5 vor und nimmst den weißen Figuren b5 und d5. [%cal Gd6d5,Gc6d5] [%hint Welcher Bauernzug macht später den Stoß im Zentrum möglich?] }
+7. Re1 { Der Turm stärkt e4 und bereitet d4 vor. [%cal Rd3d4] }
+7... Nbd7 { Der Springer deckt e5, damit d4 nichts gewinnt. [%cal Gd7e5] [%hint Deck e5 noch einmal, bevor Weiß in der Mitte vorstößt.] }
+( 7... d5 { Auch gut: Du stößt sofort vor. [%cal Gd5e4] } )
 *
