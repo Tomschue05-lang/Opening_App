@@ -1,0 +1,20 @@
+[Event "Cochrane Gambit: 4...De7"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4e5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält dagegen. [%cal Re5d4] }
+2. Nf3 { Du greifst e5 an. [%cal Gf3e5] [%hint Greif e5 mit dem Springer an.] }
+2... Nf6 { Russisch: Schwarz greift e4 an, statt e5 zu decken. [%cal Rf6e4] }
+3. Nxe5 { Du nimmst den Bauern. [%cal Ge5f7] [%hint Nimm auf e5.] }
+3... d6 { Schwarz jagt den Springer. [%cal Rd6e5] }
+4. Nxf7 { Das Cochrane-Gambit: Du opferst den Springer für zwei Bauern und den offenen König. [%cal Gf7d8,Gf7h8] [%hint Schlag dort zu, wo nur der König deckt.] }
+4... Qe7 { Schwarz nimmt den Springer nicht und setzt auf e4. [%cal Re7e4] }
+5. Nxh8 { Du gewinnst den Turm. [%cal Gh8g6] [%hint Nimm den Turm.] }
+( 5. Nxd6+? { Dann nimmt der c-Bauer den Springer. Der Turm h8 ist mehr wert. [%cal Rc7d6] } )
+5... Qxe4+ { Schwarz holt einen Bauern mit Schach. [%cal Re4e1] }
+6. Qe2 { Du bietest den Damentausch an, das hilft dir. [%cal Ge2e4] [%hint Verstell mit der Dame.] }
+6... Qe7 { Schwarz weicht zurück. [%cal Re7e2] }
+7. Qxe7+ { Du tauschst, solange du einen Turm mehr hast. [%cal Ge7f8] [%hint Tausch die Damen.] }
+7... Bxe7 { Schwarz will jetzt h8 abholen. [%cal Re8f8] }
+8. d4 { Du entwickelst dich, der Springer h8 darf fallen. [%cal Gc1f4] [%hint Nimm die Mitte.] }
+*

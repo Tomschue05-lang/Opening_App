@@ -1,0 +1,20 @@
+[Event "Polish Opening: 1...e6 2.Lb2 Lxb4"]
+[Result "*"]
+
+1. b4 { Der Orang-Utan: Du nimmst Raum am Damenflügel und machst b2 für den Läufer frei. [%cal Gc1b2,Gb4b5] [%hint Rück den b-Bauern zwei Felder vor.] }
+1... e6 { Schwarz greift b4 an. [%cal Rf8b4] }
+2. Bb2 { Du lässt b4 stehen und zielst auf g7. [%cal Gb2g7] [%hint Stell den Läufer nach b2.] }
+2... Bxb4 { Ein Fehler: g7 verliert seinen Schutz. [%cal Rb4d2] }
+3. Bxg7 { Du nimmst den Bauern und greifst h8 an. [%cal Gg7h8] [%hint Nimm auf g7.] }
+( 3. a3? { Verpass Lxg7 nicht: Der Turm h8 fällt. [%cal Gb2g7] } )
+3... d5 { Schwarz lässt den Turm stehen. [%cal Rd5d4] }
+4. Bxh8 { Du gewinnst den Turm. [%cal Gh8f6] [%hint Nimm den Turm.] }
+4... Nc6 { Schwarz entwickelt sich. [%cal Re6e5] }
+5. Bb2 { Du holst den Läufer in Sicherheit. [%cal Gb2f6] [%hint Zieh den Läufer zurück.] }
+5... e5 { Schwarz nimmt die Mitte. [%cal Rd5d4] }
+6. g3 { Dein Läufer kommt nach g2. [%cal Gf1g2] [%hint Bereite Lg2 vor.] }
+6... Nf6 { Schwarz entwickelt sich. [%cal Rf6e4] }
+7. Bg2 { Beide Läufer zielen in die Mitte. [%cal Gg2d5] [%hint Stell den Läufer nach g2.] }
+7... d4 { Schwarz sperrt deinen Läufer b2. [%cal Rd4d3] }
+8. c3 { Du öffnest die Diagonale wieder und jagst b4. [%cal Gc3b4,Gc3d4] [%hint Greif d4 und b4 zugleich an.] }
+*

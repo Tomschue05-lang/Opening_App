@@ -1,0 +1,21 @@
+[Event "Polish Opening: 4...d5"]
+[Result "*"]
+
+1. b4 { Der Orang-Utan: Du nimmst Raum am Damenflügel und machst b2 für den Läufer frei. [%cal Gc1b2,Gb4b5] [%hint Rück den b-Bauern zwei Felder vor.] }
+1... e5 { Schwarz nimmt die Mitte und greift b4 an. [%cal Rf8b4] }
+2. Bb2 { Du greifst e5 an, statt b4 zu decken. [%cal Gb2e5] [%hint Greif e5 mit dem Läufer an.] }
+( 2. b5? { Verpass Lb2 nicht: Der Zug greift e5 an. [%cal Gc1b2] } )
+2... Bxb4 { Schwarz tauscht seinen e-Bauern gegen deinen b-Bauern. [%cal Rb4d2] }
+3. Bxe5 { Du bekommst dafür den wichtigen Mittelbauern. [%cal Ge5g7] [%hint Nimm auf e5.] }
+( 3. a3? { Dann bleibt e5 stehen. Nimm lieber den Mittelbauern. [%cal Rb4d6] } )
+3... Nf6 { Schwarz deckt g7 und entwickelt sich. [%cal Re8g8] }
+4. Nf3 { Du entwickelst dich und deckst e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+4... d5 { Schwarz nimmt die Mitte. [%cal Rd5d4] }
+5. e3 { Du machst den Läufer f1 frei. [%cal Gf1e2] [%hint Öffne den Königsläufer.] }
+5... Bd6 { Schwarz bietet den Tausch an. [%cal Rd6e5] }
+6. Bxd6 { Du tauschst, Schwarz verliert einen Verteidiger der dunklen Felder. [%cal Gd6e7] [%hint Tausch die Läufer.] }
+6... Qxd6 { Schwarz entwickelt die Dame. [%cal Re8g8] }
+7. c4 { Du greifst d5 an. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] }
+7... O-O { Schwarz rochiert. [%cal Rc7c5] }
+8. Nc3 { Du greifst d5 noch einmal an. [%cal Gc3d5,Gc3b5] [%hint Entwickle den Damenspringer.] }
+*
