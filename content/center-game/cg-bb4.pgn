@@ -1,19 +1,27 @@
 [Event "Center Game: 4...Lb4+"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. d4 { Du öffnest sofort die Mitte. Droht: dxe5. [%cal Gd4e5] [%hint Greif e5 mit dem Damenbauern an.] }
-2... exd4 { Schwarz nimmt den Bauern und lockt deine Dame früh heraus. }
-3. Qxd4 { Das Center Game: Die Dame nimmt sofort zurück. [%hint Nimm mit der Dame zurück.] }
-3... Nc6 { Schwarz greift deine Dame mit Tempo an. Droht: Sxd4. [%cal Rc6d4] }
-4. Qe3 { Die Dame weicht aus und deckt e4. Der Lc1 kann über d2 ins Spiel. [%hint Weich mit der Dame nach e3 aus.] }
-4... Bb4+ { Schwarz gibt Schach und will schnell entwickeln. }
-5. Bd2 { Du blockst mit Entwicklung, danach geht die lange Rochade. [%cal Gd2b4] [%hint Blocke das Schach mit dem Läufer.] }
-5... Nf6 { Schwarz greift e4 an und will rochieren. }
-6. a3 { Frag den Läufer. [%cal Ga3b4] [%hint Stell dem Läufer eine Frage.] }
-6... Bxd2+ { Schwarz tauscht den Läufer. }
-7. Nxd2 { Der Springer nimmt zurück und deckt e4. [%cal Gd2e4] [%hint Nimm mit dem Springer zurück.] }
-7... O-O { Schwarz ist sicher. }
-8. Bd3 { Dein Läufer deckt e4, dann Sgf3 und 0-0. [%cal Gd3e4] [%hint Decke e4 mit dem Läufer.] }
+1. e4 { Du nimmst die Mitte und machst Dame und Lf1 den Weg frei. [%hint Welcher Bauer öffnet Dame und Läufer zugleich?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. d4 { Du fragst e5 sofort: Jetzt muss Schwarz tauschen oder decken. Droht: dxe5. [%cal Gd4e5] [%hint Warte nicht. Welcher Bauer greift e5 an?] }
+2... exd4 { Schwarz tauscht und lockt damit deine Dame früh heraus. }
+3. Qxd4 { Du holst den Bauern sofort zurück. Die Dame kostet bald Zeit, macht aber d1 frei. [%cal Ge1c1] [%hint Hol den Bauern sofort zurück, auch wenn die Dame früh herauskommt.] }
+3... Nc6 { Schwarz entwickelt sich mit Tempo, denn der Springer greift deine Dame an. [%cal Rc6d4] }
+4. Qe3 { Von e3 deckt die Dame e4 und lässt Ld2 und die lange Rochade zu. [%cal Ge3e4,Gc1d2] [%hint Die Dame muss weg. Wo deckt sie e4 weiter?] }
+( 4. Qc3?? { 4...Lb4 fesselt die Dame an deinen König, und sie geht verloren. [%cal Rf8b4] } )
+( 4. Qa4 { Auch gut: Die Dame fesselt später den Sc6. In dieser Linie bleibst du bei 4.De3. } )
+( 4. Qd1 { Spielbar, aber etwas ungenauer: Schwarz hat ein Tempo, und deine Dame hat nichts erreicht. } )
+4... Bb4+ { Schwarz will mit Schach entwickeln, bevor du dich aufgestellt hast. [%cal Rb4e1] }
+5. Bd2 { Du blockst mit Entwicklung und bereitest wieder die lange Rochade vor. [%cal Gd2b4,Ge1c1] [%hint Wie parierst du das Schach und entwickelst dich dabei?] }
+( 5. c3 { Auch gut: Der Läufer muss weg, aber dem Sb1 fehlt dann das Feld c3. } )
+5... Nf6 { Schwarz greift e4 an und will rasch rochieren. [%cal Rf6e4] }
+6. a3 { Du zwingst den Läufer zur Entscheidung, bevor er mehr Druck macht. [%cal Ga3b4] [%hint Stell dem Läufer eine Frage mit einem Randbauern.] }
+( 6. e5?! { Zu früh: 6...0-0 7.Lxb4 Sxb4, und e5 wird zum Ziel. } )
+( 6. Nc3 { Spielbar, aber etwas ungenauer: Schwarz rochiert und bringt ...Te8 gegen e4. } )
+6... Bxd2+ { Schwarz tauscht, denn ein Rückzug würde ihn Zeit kosten. }
+7. Nxd2 { Der Springer deckt jetzt e4, und deine Dame bleibt auf ihrem Posten. [%cal Gd2e4] [%hint Welche Figur nimmt zurück und deckt dabei e4?] }
+( 7. Qxd2? { 7...Sxe4 greift deine Dame an und gewinnt den Bauern. [%cal Rf6e4] } )
+7... O-O { Schwarz bringt den König weg, damit ...Te8 und ...d5 folgen können. [%cal Rf8e8] }
+8. Bd3 { Erst e4 sichern: Der Läufer deckt ihn gegen ...d5 und ...Te8. [%cal Gd3e4] [%hint e4 ist dein einziger Zentrumsbauer. Wer hilft ihm?] }
+( 8. O-O-O { Auch gut: Die lange Rochade stellt den Turm sofort auf die d-Linie. } )
 *

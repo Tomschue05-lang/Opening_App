@@ -1,19 +1,26 @@
 [Event "Center Game: 4...Le7"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. d4 { Du öffnest sofort die Mitte. Droht: dxe5. [%cal Gd4e5] [%hint Greif e5 mit dem Damenbauern an.] }
-2... exd4 { Schwarz nimmt den Bauern und lockt deine Dame früh heraus. }
-3. Qxd4 { Das Center Game: Die Dame nimmt sofort zurück. [%hint Nimm mit der Dame zurück.] }
-3... Nc6 { Schwarz greift deine Dame mit Tempo an. Droht: Sxd4. [%cal Rc6d4] }
-4. Qe3 { Die Dame weicht aus und deckt e4. Der Lc1 kann über d2 ins Spiel. [%hint Weich mit der Dame nach e3 aus.] }
-4... Be7 { Schwarz verstellt die e-Linie und bereitet Sf6 mit d5 vor. }
-5. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer gegen f7.] }
-5... Nf6 { Schwarz greift e4 an. Droht: d5 mit Öffnung der Mitte. [%cal Rd7d5] }
-6. Nc3 { Du deckst e4 und kontrollierst d5. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
-6... O-O { Schwarz ist sicher. }
-7. Nf3 { Du entwickelst und machst die Rochade frei. [%cal Gf3g5] [%hint Entwickle den Königsspringer.] }
-7... d6 { Schwarz öffnet dem Lc8 den Weg und stoppt e5. }
-8. O-O { Ruhig: freie Figuren, ausgeglichen. [%hint Rochiere.] }
+1. e4 { Du nimmst die Mitte und machst Dame und Lf1 den Weg frei. [%hint Welcher Bauer öffnet Dame und Läufer zugleich?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. d4 { Du fragst e5 sofort: Jetzt muss Schwarz tauschen oder decken. Droht: dxe5. [%cal Gd4e5] [%hint Warte nicht. Welcher Bauer greift e5 an?] }
+2... exd4 { Schwarz tauscht und lockt damit deine Dame früh heraus. }
+3. Qxd4 { Du holst den Bauern sofort zurück. Die Dame kostet bald Zeit, macht aber d1 frei. [%cal Ge1c1] [%hint Hol den Bauern sofort zurück, auch wenn die Dame früh herauskommt.] }
+3... Nc6 { Schwarz entwickelt sich mit Tempo, denn der Springer greift deine Dame an. [%cal Rc6d4] }
+4. Qe3 { Von e3 deckt die Dame e4 und lässt Ld2 und die lange Rochade zu. [%cal Ge3e4,Gc1d2] [%hint Die Dame muss weg. Wo deckt sie e4 weiter?] }
+( 4. Qc3?? { 4...Lb4 fesselt die Dame an deinen König, und sie geht verloren. [%cal Rf8b4] } )
+( 4. Qa4 { Auch gut: Die Dame fesselt später den Sc6. In dieser Linie bleibst du bei 4.De3. } )
+( 4. Qd1 { Spielbar, aber etwas ungenauer: Schwarz hat ein Tempo, und deine Dame hat nichts erreicht. } )
+4... Be7 { Schwarz spielt sicher: ...Sf6, Rochade und später ...d5 oder ...d6. }
+5. Bc4 { Ohne Druck auf e4 darf der Läufer gleich auf f7 zielen. [%cal Gc4f7] [%hint Schwarz drängt nicht. Welches Läuferfeld schaut zum König?] }
+( 5. Nc3 { Auch gut: erst e4 decken, dann den Läufer stellen. } )
+5... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+6. Nc3 { Du deckst e4 und hältst ein Auge auf d5. [%cal Gc3e4,Gc3d5] [%hint Welche Figur deckt e4 und kontrolliert zugleich d5?] }
+( 6. e5? { 6...0-0 7.exf6 Lb4+ 8.c3 Te8, und deine Dame hängt am König fest. [%cal Re7b4] [%csl Re8] } )
+6... O-O { Schwarz bringt den König weg und will ...Te8. }
+7. Nf3 { Erst fertig entwickeln, dann kann der König rochieren. [%cal Gf3d4] [%hint Welche Figur fehlt noch vor der Rochade?] }
+( 7. Bd2?! { 7...Sg4 jagt sofort deine Dame. } )
+7... d6 { Schwarz stoppt e5 und öffnet dem Lc8 den Weg. [%cal Rc8g4] }
+8. O-O { Ohne ...Lb4 ist e4 ruhig, also bringst du den König sofort weg. [%hint Schwarz greift gerade nichts an. Was fehlt deinem König?] }
+( 8. Bd2 { Auch gut: Du hältst dir die lange Rochade offen. } )
 *

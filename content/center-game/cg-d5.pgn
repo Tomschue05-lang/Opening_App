@@ -1,19 +1,24 @@
 [Event "Center Game: 3...d5"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. d4 { Du öffnest sofort die Mitte. Droht: dxe5. [%cal Gd4e5] [%hint Greif e5 mit dem Damenbauern an.] }
-2... exd4 { Schwarz nimmt den Bauern und lockt deine Dame früh heraus. }
-3. Qxd4 { Das Center Game: Die Dame nimmt sofort zurück. [%hint Nimm mit der Dame zurück.] }
-3... d5 { Schwarz öffnet sofort, das ist ungenau. }
-4. exd5 { Du nimmst einfach den Bauern. [%csl Gd5] [%hint Nimm auf d5.] }
-4... Nf6 { Schwarz greift d5 an. Droht: Dxd5. [%cal Rd8d5] }
-5. Bb5+ { Schach, damit Schwarz den Läufer nicht in Ruhe entwickeln kann. [%hint Gib Schach mit dem Läufer.] }
-5... c6 { Schwarz greift deinen Läufer an. Droht: cxb5. [%cal Rc6b5] }
-6. dxc6 { Du nimmst einen zweiten Bauern. Droht: cxb7+. [%cal Gc6b7] [%hint Nimm auf c6.] }
-6... Nxc6 { Schwarz nimmt den Bauern. Der Springer ist durch deinen Lb5 gefesselt, aber die Dame greift an. Droht: Dxd4. [%cal Rd8d4] }
-7. Qxd8+ { Damentausch mit Schach, der König verliert die Rochade. [%hint Tausch die Damen mit Schach.] }
-7... Kxd8 { Schwarz nimmt zurück und darf nicht mehr rochieren. Dein Mehrbauer bleibt. }
-8. Bg5 { Dein Läufer fesselt den Sf6, du hast einen Bauern mehr. [%cal Gg5f6] [%hint Fessle den Springer.] }
+1. e4 { Du nimmst die Mitte und machst Dame und Lf1 den Weg frei. [%hint Welcher Bauer öffnet Dame und Läufer zugleich?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. d4 { Du fragst e5 sofort: Jetzt muss Schwarz tauschen oder decken. Droht: dxe5. [%cal Gd4e5] [%hint Warte nicht. Welcher Bauer greift e5 an?] }
+2... exd4 { Schwarz tauscht und lockt damit deine Dame früh heraus. }
+3. Qxd4 { Du holst den Bauern sofort zurück. Die Dame kostet bald Zeit, macht aber d1 frei. [%cal Ge1c1] [%hint Hol den Bauern sofort zurück, auch wenn die Dame früh herauskommt.] }
+3... d5 { Schwarz will die Mitte öffnen, ist aber noch nicht entwickelt. }
+4. exd5 { Du nimmst den Bauern einfach, denn ...Dxd5 bringt deine Dame nicht in Not. [%csl Gd5] [%hint Ist der angebotene Bauer gefährlich? Nimm ihn.] }
+4... Nf6 { Schwarz entwickelt sich und will d5 zurückholen. [%cal Rf6d5] }
+5. Bb5+ { Schach mit Entwicklung: Schwarz muss reagieren, statt sofort auf d5 zu nehmen. [%cal Gb5e8] [%hint Welches Schach stört Schwarz beim Zurückholen?] }
+( 5. Nc3 { Auch gut: Du deckst d5 mit Entwicklung. } )
+( 5. Bc4?! { Der Läufer deckt d5 zu langsam: Mit ...Sbd7 und ...Sb6 holt Schwarz den Bauern zurück. [%cal Rb8d7] } )
+5... c6 { Schwarz bietet noch einen Bauern an und greift den Läufer an. [%cal Rc6b5] }
+6. dxc6 { Du nimmst: Auf 6...Dxd4 holt cxb7+ mit Schach viel Material zurück. [%cal Gc6b7] [%hint Darf der c-Bauer noch weiter? Rechne nach ...Dxd4.] }
+6... Nxc6 { Schwarz holt sich den Bauern und greift deine Dame zweimal an. [%cal Rd8d4,Rc6d4] }
+7. Qxd8+ { Mit Damentausch bleibt dein Mehrbauer, und der schwarze König verliert die Rochade. [%cal Gd4d8] [%hint Was passiert, wenn du die Damen mit Schach tauschst?] }
+( 7. Bxc6+?! { 7...bxc6 gibt Schwarz offene Linien, und dein Vorteil schrumpft. } )
+7... Kxd8 { Schwarz muss mit dem König nehmen und darf nicht mehr rochieren. }
+8. Bg5 { Du fesselst den Sf6 an den König, während du den Mehrbauern hältst. [%cal Gg5f6] [%hint Welche Figur fesselt den Sf6 an den König?] }
+( 8. Nc3 { Auch gut, aber 8...Sb4 greift c2 an. [%cal Rc6b4] } )
+( 8. Bxc6?! { Du gibst dein Läuferpaar her, und Schwarz bekommt Spiel. } )
 *

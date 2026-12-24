@@ -1,19 +1,27 @@
 [Event "Center Game: 4...g6"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. d4 { Du öffnest sofort die Mitte. Droht: dxe5. [%cal Gd4e5] [%hint Greif e5 mit dem Damenbauern an.] }
-2... exd4 { Schwarz nimmt den Bauern und lockt deine Dame früh heraus. }
-3. Qxd4 { Das Center Game: Die Dame nimmt sofort zurück. [%hint Nimm mit der Dame zurück.] }
-3... Nc6 { Schwarz greift deine Dame mit Tempo an. Droht: Sxd4. [%cal Rc6d4] }
-4. Qe3 { Die Dame weicht aus und deckt e4. Der Lc1 kann über d2 ins Spiel. [%hint Weich mit der Dame nach e3 aus.] }
-4... g6 { Schwarz will den Läufer nach g7 stellen, schwächt aber den Königsflügel. }
-5. h4 { Gegen das Fianchetto: h4-h5. [%cal Gh4h5] [%hint Greif mit dem h-Bauern an.] }
-5... Nf6 { Schwarz entwickelt und greift e4 an. }
-6. h5 { Du opferst einen Bauern, um die h-Linie zu öffnen. Droht: h6 oder hxg6. [%cal Gh5h6] [%hint Weiter mit dem h-Bauern.] }
-6... Nxh5 { Schwarz nimmt den Bauern. Der Springer steht am Rand und wird gleich angegriffen. }
-7. Be2 { Der Springer h5 wird angegriffen, die h-Linie ist offen. [%cal Ge2h5,Gh1h7] [%hint Greif den Springer auf h5 an.] }
-7... Nf6 { Der Springer geht zurück. Deine h-Linie bleibt dafür offen. }
-8. Nc3 { Entwicklung und Druck auf der h-Linie. [%hint Entwickle den Damenspringer.] }
+1. e4 { Du nimmst die Mitte und machst Dame und Lf1 den Weg frei. [%hint Welcher Bauer öffnet Dame und Läufer zugleich?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. d4 { Du fragst e5 sofort: Jetzt muss Schwarz tauschen oder decken. Droht: dxe5. [%cal Gd4e5] [%hint Warte nicht. Welcher Bauer greift e5 an?] }
+2... exd4 { Schwarz tauscht und lockt damit deine Dame früh heraus. }
+3. Qxd4 { Du holst den Bauern sofort zurück. Die Dame kostet bald Zeit, macht aber d1 frei. [%cal Ge1c1] [%hint Hol den Bauern sofort zurück, auch wenn die Dame früh herauskommt.] }
+3... Nc6 { Schwarz entwickelt sich mit Tempo, denn der Springer greift deine Dame an. [%cal Rc6d4] }
+4. Qe3 { Von e3 deckt die Dame e4 und lässt Ld2 und die lange Rochade zu. [%cal Ge3e4,Gc1d2] [%hint Die Dame muss weg. Wo deckt sie e4 weiter?] }
+( 4. Qc3?? { 4...Lb4 fesselt die Dame an deinen König, und sie geht verloren. [%cal Rf8b4] } )
+( 4. Qa4 { Auch gut: Die Dame fesselt später den Sc6. In dieser Linie bleibst du bei 4.De3. } )
+( 4. Qd1 { Spielbar, aber etwas ungenauer: Schwarz hat ein Tempo, und deine Dame hat nichts erreicht. } )
+4... g6 { Schwarz will ...Lg7, aber der Bauer g6 gibt deinem h-Bauern ein Ziel. [%cal Rf8g7] }
+5. h4 { Du willst mit h5 an g6 rütteln, bevor Schwarz rochiert hat. [%cal Gh4h5] [%hint Welcher Bauer kann g6 bald angreifen?] }
+( 5. Nc3 { Auch gut: Du entwickelst dich und rochierst später lang. } )
+5... Nf6 { Schwarz entwickelt sich und greift e4 an. [%cal Rf6e4] }
+6. h5 { Du gibst den h-Bauern für eine offene Linie gegen den schwarzen König. [%cal Gh5g6] [%hint Bleib beim Plan. Was öffnet die h-Linie?] }
+( 6. Nc3 { Auch gut: Du deckst zuerst e4 und entwickelst dich. } )
+( 6. e5?! { 6...Sg4 greift Dame und e5 an, dein Angriff stockt. [%csl Re3,Re5] } )
+6... Nxh5 { Schwarz nimmt, aber der Springer steht am Rand. }
+7. Be2 { Du entwickelst mit Tempo gegen den Sh5. [%cal Ge2h5] [%hint Welche Figur kann den Springer am Rand angreifen?] }
+( 7. Rxh5? { 7...gxh5, und du hast einen Turm für einen Springer gegeben. } )
+7... Nf6 { Der Springer kehrt zurück, und deine h-Linie bleibt offen. [%cal Gh1h7] }
+8. Nc3 { Du entwickelst dich und deckst e4, der Turm h1 schaut schon nach h7. [%cal Gh1h7] [%hint Schwarz greift wieder e4 an. Welche Figur hilft deiner Dame?] }
+( 8. e5 { Auch gut: Der Vorstoß jagt den Springer sofort weg. } )
 *

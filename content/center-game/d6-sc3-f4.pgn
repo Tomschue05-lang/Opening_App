@@ -1,19 +1,24 @@
 [Event "Center Game: 4...d6 5.Sc3 mit langer Rochade und f4"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. d4 { Du öffnest sofort die Mitte. Droht: dxe5. [%cal Gd4e5] [%hint Greif e5 mit dem Damenbauern an.] }
-2... exd4 { Schwarz nimmt den Bauern und lockt deine Dame früh heraus. }
-3. Qxd4 { Das Center Game: Die Dame nimmt sofort zurück. [%hint Nimm mit der Dame zurück.] }
-3... Nc6 { Schwarz greift deine Dame mit Tempo an. Droht: Sxd4. [%cal Rc6d4] }
-4. Qe3 { Die Dame weicht aus und deckt e4. Der Lc1 kann über d2 ins Spiel. [%hint Weich mit der Dame nach e3 aus.] }
-4... d6 { Schwarz öffnet den Lc8 und kontrolliert e5. [%cal Rc8g4] }
-5. Nc3 { Dein Springer kommt ins Spiel und kontrolliert d5. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
-5... Nf6 { Schwarz greift e4 an. }
-6. Bd2 { Dein Läufer macht den Weg für die lange Rochade frei. [%cal Gd2c3] [%hint Räum die Grundreihe für den König.] }
-6... Be7 { Schwarz macht die Rochade frei. }
-7. O-O-O { König weg, Turm auf die d-Linie. [%cal Gd1d6] [%hint Rochiere zur Damenseite.] }
-7... O-O { Schwarz ist sicher. Jetzt beginnt dein Angriff am Königsflügel. }
-8. Qg3 { Die Dame verlässt die e-Linie und schaut nach g7. [%cal Gg3g7,Gd2h6] [%hint Bring die Dame an den Königsflügel.] }
-( 8. f4 { Zu früh: Nach ...d5 öffnet sich die Mitte gegen deine Dame. [%cal Rd6d5] } ) *
+1. e4 { Du nimmst die Mitte und machst Dame und Lf1 den Weg frei. [%hint Welcher Bauer öffnet Dame und Läufer zugleich?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. d4 { Du fragst e5 sofort: Jetzt muss Schwarz tauschen oder decken. Droht: dxe5. [%cal Gd4e5] [%hint Warte nicht. Welcher Bauer greift e5 an?] }
+2... exd4 { Schwarz tauscht und lockt damit deine Dame früh heraus. }
+3. Qxd4 { Du holst den Bauern sofort zurück. Die Dame kostet bald Zeit, macht aber d1 frei. [%cal Ge1c1] [%hint Hol den Bauern sofort zurück, auch wenn die Dame früh herauskommt.] }
+3... Nc6 { Schwarz entwickelt sich mit Tempo, denn der Springer greift deine Dame an. [%cal Rc6d4] }
+4. Qe3 { Von e3 deckt die Dame e4 und lässt Ld2 und die lange Rochade zu. [%cal Ge3e4,Gc1d2] [%hint Die Dame muss weg. Wo deckt sie e4 weiter?] }
+( 4. Qc3?? { 4...Lb4 fesselt die Dame an deinen König, und sie geht verloren. [%cal Rf8b4] } )
+( 4. Qa4 { Auch gut: Die Dame fesselt später den Sc6. In dieser Linie bleibst du bei 4.De3. } )
+( 4. Qd1 { Spielbar, aber etwas ungenauer: Schwarz hat ein Tempo, und deine Dame hat nichts erreicht. } )
+4... d6 { Schwarz baut fest auf und kontrolliert e5. [%cal Rd6e5] }
+5. Nc3 { Du deckst e4 und machst die lange Rochade weiter vorbereitet. [%cal Gc3d5] [%hint Welche Figur sichert e4 und räumt b1?] }
+5... Nf6 { Schwarz greift e4 an und will ...Le7 und kurz rochieren. [%cal Rf6e4] }
+6. Bd2 { Die Grundreihe ist frei, du kannst gleich lang rochieren. [%cal Ge1c1] [%hint Was steht deiner langen Rochade noch im Weg?] }
+( 6. f4 { Spielbar, aber etwas ungenauer: Du nimmst früh Raum, deine Figuren warten noch. } )
+6... Be7 { Schwarz bereitet seine kurze Rochade vor. }
+7. O-O-O { Du rochierst zur anderen Seite, damit deine Königsflügelbauern vorrücken dürfen. [%cal Gd1d6] [%hint Schwarz geht nach rechts. Wohin geht dein König?] }
+7... O-O { Der schwarze König steht am Königsflügel: Dort greifst du jetzt an. [%csl Yg7] }
+8. Qg3 { Die Dame verlässt die e-Linie und schaut von g3 nach g7. [%cal Gg3g7] [%hint Die Dame steht noch im Weg. Wo zielt sie auf den König?] }
+( 8. f4 { Auch gut: Der Bauer rückt sofort vor. Rechne mit ...d5 als Gegenschlag. [%cal Rd6d5] } )
+*

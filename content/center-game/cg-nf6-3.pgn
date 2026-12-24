@@ -1,20 +1,23 @@
 [Event "Center Game: 3...Sf6"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. d4 { Du öffnest sofort die Mitte. Droht: dxe5. [%cal Gd4e5] [%hint Greif e5 mit dem Damenbauern an.] }
-2... exd4 { Schwarz nimmt den Bauern und lockt deine Dame früh heraus. }
-3. Qxd4 { Das Center Game: Die Dame nimmt sofort zurück. [%hint Nimm mit der Dame zurück.] }
-3... Nf6 { Schwarz greift e4 an, bevor er deine Dame jagt. }
-4. Nc3 { Dein Springer deckt e4. [%cal Gc3e4] [%hint Decke e4 mit dem Springer.] }
-4... Nc6 { Schwarz greift deine Dame mit Tempo an. Droht: Sxd4. [%cal Rc6d4] }
-5. Qa4 { Die Dame steht sicher auf a4 und drückt auf c6. [%hint Weich mit der Dame nach a4 aus.] }
-5... Bc5 { Der Läufer zielt auf f2. Droht: Sg4 gegen f2. [%cal Rf6g4] }
-6. Nf3 { Du entwickelst und bereitest den Vorstoß vor. Droht: e5. [%cal Ge4e5] [%hint Entwickle den Königsspringer.] }
-( 6. Bg5? { 6...Lxf2+! gewinnt einen Bauern, denn 7.Kxf2 Sg4+ holt den Lg5. Decke f2 mit 6.Sf3. [%cal Rc5f2] } )
-6... O-O { Schwarz ist sicher. Droht: Sg4. [%cal Rf6g4] }
-7. Bg5 { Dein Läufer fesselt den Sf6. [%cal Gg5f6] [%hint Fessle den Springer.] }
-7... h6 { Schwarz fragt den Läufer. Droht: hxg5. [%cal Rh6g5] }
-8. Bh4 { Dein Läufer hält die Fesselung. [%hint Behalte die Fesselung.] }
+1. e4 { Du nimmst die Mitte und machst Dame und Lf1 den Weg frei. [%hint Welcher Bauer öffnet Dame und Läufer zugleich?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. d4 { Du fragst e5 sofort: Jetzt muss Schwarz tauschen oder decken. Droht: dxe5. [%cal Gd4e5] [%hint Warte nicht. Welcher Bauer greift e5 an?] }
+2... exd4 { Schwarz tauscht und lockt damit deine Dame früh heraus. }
+3. Qxd4 { Du holst den Bauern sofort zurück. Die Dame kostet bald Zeit, macht aber d1 frei. [%cal Ge1c1] [%hint Hol den Bauern sofort zurück, auch wenn die Dame früh herauskommt.] }
+3... Nf6 { Schwarz greift zuerst e4 an und jagt deine Dame erst danach. [%cal Rf6e4] }
+4. Nc3 { Du deckst e4 mit Entwicklung. [%cal Gc3e4] [%hint Welche Figur deckt e4 und entwickelt sich?] }
+( 4. e5 { Spielbar, aber etwas ungenauer: 4...Sc6 vertreibt die Dame, und e5 braucht Schutz. } )
+4... Nc6 { Jetzt greift der Springer deine Dame mit Tempo an. [%cal Rc6d4] }
+5. Qa4 { Weil f6 schon besetzt ist, geht die Dame nach a4 und drückt auf c6. [%cal Ga4c6] [%hint Wo steht die Dame sicher und bleibt aktiv?] }
+( 5. Qe3 { Auch gut: Du kommst in den Aufbau mit langer Rochade. } )
+5... Bc5 { Schwarz zielt auf f2 und plant ...Sg4. [%cal Rc5f2,Rf6g4] }
+6. Nf3 { Du entwickelst den letzten Springer und bereitest e5 vor. [%cal Ge4e5] [%hint Welche Figur entwickelt sich und macht e5 möglich?] }
+( 6. Bg5? { 6...Lxf2+ gewinnt einen Bauern, denn nach 7.Kxf2 holt 7...Sg4+ den Lg5. [%cal Rc5f2] } )
+6... O-O { Schwarz bringt den König weg und hält ...Sg4 bereit. [%cal Rf6g4] }
+7. Bg5 { Du fesselst den Sf6 an die Dame, so kann er nicht nach g4. [%cal Gg5f6] [%hint Wie hinderst du den Sf6 am Sprung nach g4?] }
+7... h6 { Schwarz fragt den Läufer. [%cal Rh6g5] }
+8. Bh4 { Du hältst die Fesselung und tauschst den Läufer nicht her. [%cal Gh4f6] [%hint Soll der Läufer tauschen oder die Fesselung behalten?] }
+( 8. Bxf6?! { 8...Dxf6, und Schwarz hat das Läuferpaar und eine aktive Dame. } )
 *
