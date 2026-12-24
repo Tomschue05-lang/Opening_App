@@ -3,22 +3,23 @@
 
 1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Erobere Raum im Zentrum.] }
 1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Bring den Königsspringer ins Spiel.] }
-2... Nc6 { Schwarz deckt e5. }
-3. Bb5 { Die Spanische Partie: Druck auf den Sc6, der e5 deckt. [%cal Gb5c6,Gc6e5] [%hint Entwickle den Läufer mit Druck auf den Deckungsspringer.] }
-3... a6 { Schwarz fragt den Läufer sofort. Droht: axb5. [%cal Ra6b5] }
-4. Bxc6 { Du zerstörst die schwarze Bauernstruktur. [%cal Gb5c6] [%hint Tausche gegen den Springer.] }
-4... dxc6 { Schwarz nimmt zurück, du hast die bessere Bauernstruktur. [%csl Rc6,Rc7] }
-5. O-O { Du rochierst, denn jetzt hängt e5 wirklich. Droht: Sxe5. [%cal Gf3e5] [%hint Bring den König in Sicherheit.] }
-5... f6 { Schwarz deckt e5 und bleibt solide. }
+2. Nf3 { Du greifst e5 an. Schwarz muss sich schon im zweiten Zug kümmern. [%cal Gf3e5] [%hint Greif den Bauern e5 mit einer Figur an.] }
+2... Nc6 { Dieser Springer ist der einzige Verteidiger von e5. Merk ihn dir. [%cal Rc6e5] }
+3. Bb5 { Du nimmst den einzigen Verteidiger von e5 aufs Korn. [%cal Gb5c6,Gf3e5] [%hint Wer deckt e5? Greif genau diese Figur an.] }
+3... a6 { Schwarz fragt den Läufer, denn der Bauer e5 ist noch nicht verloren: Nach Lxc6 und Sxe5 holt ...Dd4 ihn zurück. [%cal Ra6b5] }
+4. Bxc6 { Du gibst einen Läufer. Dafür kann Schwarz links kaum noch einen Freibauern machen. [%cal Gb5c6] [%hint Tausch den Läufer gegen die Bauernstruktur.] }
+4... dxc6 { Schwarz hat das Läuferpaar, aber Doppelbauern. [%csl Rc6,Rc7] }
+5. O-O { Jetzt droht Sxe5 wirklich: Auf ...Dd4 folgt Sf3, und ...Dxe4 scheitert an Te1. [%cal Gf3e5,Gf1e1] [%hint Mach die Drohung auf e5 erst echt.] }
+( 5. Nxe5?! { Zu früh: 5...Dd4 greift Se5 und e4 an, der Bauer ist wieder weg. Erst 5.0-0. } )
+5... f6 { Schwarz deckt e5 mit dem Bauern. [%cal Rf6e5] }
 ( 5... Nf6? { 6.Sxe5 nimmt den Bauern, den niemand deckt. Schwarz muss ihn mit 5...f6 stützen. [%cal Rf3e5] } )
-6. d4 { Du öffnest das Zentrum: Dein e4 gegen schwache Doppelbauern. [%cal Gd4e5] [%hint Besetze das Zentrum mit einem Bauern.] }
-6... exd4 { Schwarz tauscht. }
-7. Nxd4 { Du nimmst zurück. Am Königsflügel hast du einen Bauern mehr. [%cal Gd4e6] [%hint Nimm mit dem Springer zurück.] }
-7... c5 { Schwarz jagt den Springer. Droht: cxd4. [%cal Rc5d4] }
-8. Nb3 { Der Springer weicht aus. Droht: Dh5+. [%cal Gd1h5] [%hint Dein Springer ist angegriffen und braucht ein neues Feld.] }
+6. d4 { Tauschen die d- und e-Bauern, hast du rechts vier gegen drei. [%cal Gd4e5] [%csl Ge4,Gf2,Gg2,Gh2] [%hint Welcher Tausch macht deine Mehrheit am Königsflügel wertvoll?] }
+6... exd4 { Schwarz tauscht seinen letzten Mittelbauern. }
+7. Nxd4 { Das ist deine Traumstruktur: rechts vier gegen drei, links nur Doppelbauern. [%csl Ge4,Gf2,Gg2,Gh2,Rc6,Rc7] [%hint Nimm zurück und bring den Springer in die Mitte.] }
+7... c5 { Schwarz jagt den Springer. [%cal Rc5d4] }
+8. Nb3 { Damentausch ist dir recht: Je weniger Figuren, desto mehr zählen deine Bauern. [%cal Gd1d8] [%hint Weich aus und biete den Damentausch an.] }
 8... Qxd1 { Schwarz tauscht die Damen. }
-9. Rxd1 { Du nimmst zurück und hast das bessere Endspiel. [%cal Gd1d8] [%hint Nimm mit dem Turm zurück.] }
-9... Bg4 { Schwarz greift den Turm an. Droht: Lxd1. [%cal Rg4d1] }
-10. f3 { Der Bauer fragt den Läufer und stützt e4. [%cal Gf2f3] [%hint Vertreib den Läufer mit einem Bauern.] }
+9. Rxd1 { Der Turm steht sofort auf der offenen d-Linie. [%cal Gd1d8] [%hint Nimm mit dem Turm zurück.] }
+9... Bg4 { Schwarz greift den Turm an. [%cal Rg4d1] }
+10. f3 { Der Läufer muss weg, und e4 ist gestützt. [%cal Gf3g4,Gf3e4] [%hint Vertreib den Läufer und stütze e4.] }
 *

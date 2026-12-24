@@ -3,22 +3,25 @@
 
 1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit einem Bauern.] }
 1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer zum Zentrum.] }
-2... Nc6 { Schwarz deckt e5. }
-3. Bb5 { Die Spanische Partie: Druck auf den Sc6, der e5 deckt. [%cal Gb5c6,Gc6e5] [%hint Entwickle den Läufer mit Druck auf den Deckungsspringer.] }
-3... a6 { Schwarz fragt den Läufer: tauschen oder zurückgehen? }
-4. Ba4 { Du hältst den Druck auf den Sc6. [%cal Ga4c6] [%hint Zieh den Läufer zurück, ohne den Druck aufzugeben.] }
-4... Nf6 { Schwarz entwickelt und greift e4 an. [%cal Rf6e4] }
-5. O-O { Dein König ist sicher. Nimmt Schwarz e4, wird die e-Linie für deinen Turm offen. [%hint Bring zuerst den König in Sicherheit.] }
+2. Nf3 { Du greifst e5 an. Schwarz muss sich schon im zweiten Zug kümmern. [%cal Gf3e5] [%hint Greif den Bauern e5 mit einer Figur an.] }
+2... Nc6 { Dieser Springer ist der einzige Verteidiger von e5. Merk ihn dir. [%cal Rc6e5] }
+3. Bb5 { Du nimmst den einzigen Verteidiger von e5 aufs Korn. [%cal Gb5c6,Gf3e5] [%hint Wer deckt e5? Greif genau diese Figur an.] }
+3... a6 { Schwarz fragt den Läufer, denn der Bauer e5 ist noch nicht verloren: Nach Lxc6 und Sxe5 holt ...Dd4 ihn zurück. [%cal Ra6b5] }
+4. Ba4 { Du wartest, bis e4 gedeckt ist. Dann droht Lxc6 mit Sxe5 wirklich. [%cal Ga4c6,Gf3e5] [%hint Halte den Druck auf den Sc6 aufrecht.] }
+4... Nf6 { Statt e5 zu decken, greift Schwarz deinen Bauern e4 an. [%cal Rf6e4] }
+5. O-O { e4 darf hängen: Nimmt Schwarz, öffnet sich die e-Linie gegen seinen König. [%cal Gf1e1] [%hint Lass e4 ruhig stehen und denk an deinen König.] }
+( 5. Bxc6?! { Noch bringt das nichts: 5...dxc6 6.Sxe5 Sxe4, und beide Bauern sind weg. Erst muss e4 gedeckt sein. } )
+( 5. d3 { Auch gut: e4 ist gedeckt, und du spielst ruhig weiter. } )
 5... b5 { Schwarz vertreibt den Läufer sofort. [%cal Rb5a4] }
-6. Bb3 { Der Läufer zielt jetzt auf f7. [%cal Gb3f7] [%hint Weich aus und nimm f7 ins Visier.] }
-6... Bb7 { Der Läufer zielt auf e4. [%cal Rb7e4] }
-7. d3 { e4 ist fest gedeckt, der Lb7 beißt auf Granit. [%cal Gd3e4] [%hint Deck e4 mit einem Bauern.] }
+6. Bb3 { Der Läufer schaut jetzt nach f7, und der Lf8 steht noch zu Hause. [%cal Gb3f7] [%hint Weich aus und nimm f7 ins Visier.] }
+6... Bb7 { Der Läufer zielt durch den Sc6 auf e4. [%cal Rb7e4] }
+7. d3 { Ein Bauer auf d3 macht den Lb7 stumpf. [%cal Gd3e4] [%hint Wie wird der Lb7 stumpf?] }
 ( 7. Ng5?! { Zu früh: 7...d5 8.exd5 Sd4 gibt Schwarz starkes Spiel. [%cal Gf3g5,Rd7d5] } )
+( 7. Re1 { Spielbar, aber 7...Lc5 zielt auf f2, das der Turm gerade verlassen hat. } )
 7... Be7 { Schwarz bereitet die Rochade vor. }
-8. Nc3 { Du entwickelst und schaust nach b5 und d5. [%cal Gc3d5,Gc3b5] [%hint Entwickle den Damenspringer.] }
-8... O-O { Schwarz bringt den König in Sicherheit. }
-9. a3 { Du schaffst dem Läufer das Rückzugsfeld a2. [%cal Gb3a2] [%hint Mach dem Läufer mit dem Randbauern Platz.] }
+8. Nc3 { Ohne den Plan c3 und d4 gehört dem Springer das Feld c3. Er schaut nach d5. [%cal Gc3d5] [%hint d4 ist nicht geplant. Welches Feld ist damit frei?] }
+8... O-O { Schwarz rochiert. }
+9. a3 { ...Sa5 will den Lb3 tauschen, a3 gibt ihm das Feld a2. [%cal Rc6a5,Gb3a2] [%hint Welche Figur will Schwarz tauschen? Gib ihr einen Fluchtweg.] }
 9... d6 { Schwarz stützt e5. [%cal Rd6e5] }
 10. Ba2 { Jetzt kann ...Sa5 den Läufer nicht mehr tauschen. [%cal Ga2f7] [%hint Bring den Läufer vor dem Tausch in Sicherheit.] }
 *

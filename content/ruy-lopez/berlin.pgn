@@ -3,26 +3,29 @@
 
 1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Erobere Raum im Zentrum.] }
 1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer zum Zentrum.] }
-2... Nc6 { Schwarz deckt e5. }
-3. Bb5 { Die Spanische Partie: Druck auf den Sc6, der e5 deckt. [%cal Gb5c6,Gc6e5] [%hint Entwickle den Läufer mit Druck auf den Deckungsspringer.] }
-3... Nf6 { Die Berliner Verteidigung: Schwarz greift e4 an. }
-4. O-O { Rochiere, den Bauern e4 holt Schwarz. [%hint Sichere den König und aktiviere den Turm.] }
-4... Nxe4 { Schwarz nimmt den Bauern, du bekommst die offene Mitte. }
-5. d4 { Du öffnest das Zentrum. [%cal Gd4e5] [%hint Besetze das Zentrum mit einem Bauern.] }
-5... Nd6 { Der Springer greift deinen Läufer an. Droht: Sxb5. [%cal Rd6b5] }
-6. Bxc6 { Zerstört die schwarzen Bauern. [%cal Gb5c6] [%hint Tausche gegen den Springer.] }
-6... dxc6 { Schwarz nimmt zurück und öffnet den Lc8. Droht: e4. [%cal Re5e4] }
-7. dxe5 { Du holst den Bauern zurück. Droht: exd6. [%cal Ge5d6] [%hint Schlag den Bauern mit einem Bauern.] }
+2. Nf3 { Du greifst e5 an. Schwarz muss sich schon im zweiten Zug kümmern. [%cal Gf3e5] [%hint Greif den Bauern e5 mit einer Figur an.] }
+2... Nc6 { Dieser Springer ist der einzige Verteidiger von e5. Merk ihn dir. [%cal Rc6e5] }
+3. Bb5 { Du nimmst den einzigen Verteidiger von e5 aufs Korn. [%cal Gb5c6,Gf3e5] [%hint Wer deckt e5? Greif genau diese Figur an.] }
+3... Nf6 { Schwarz greift e4 an, statt e5 zu decken. [%cal Rf6e4] }
+4. O-O { e4 bekommst du über die offene e-Linie zurück. [%cal Gf1e1] [%hint Lass e4 stehen und denk an deinen König.] }
+( 4. Bxc6 { Noch gewinnt das keinen Bauern: 4...dxc6 5.Sxe5 Sxe4, ausgeglichen. } )
+4... Nxe4 { Schwarz nimmt, aber sein König steht auf der e-Linie. [%csl Re8] }
+5. d4 { Du öffnest die Mitte, solange der schwarze König dort steht. [%cal Gd4e5,Gf1e1] [%hint Der schwarze König steht in der Mitte. Was öffnest du?] }
+( 5. Re1 { Ruhiger: Nach 5...Sd6 6.Sxe5 hast du den Bauern zurück, die Damen bleiben. } )
+5... Nd6 { Der Springer greift deinen Läufer an. [%cal Rd6b5] }
+6. Bxc6 { Der Läufer hängt, also tauschst du und gibst Schwarz einen Doppelbauern. [%csl Rc6,Rc7] [%hint Dein Läufer hängt. Verkauf ihn teuer.] }
+6... dxc6 { Schwarz nimmt zurück und öffnet dem Lc8 den Weg. }
+7. dxe5 { Du holst den Bauern und greifst den Springer an. [%cal Ge5d6] [%hint Nimm den Bauern mit Tempo zurück.] }
 7... Nf5 { Der Springer weicht aus. }
-8. Qxd8+ { Der Damentausch führt ins Endspiel mit schwarzem Königsproblem. [%hint Schlag mit der Dame, aber sicher.] }
-8... Kxd8 { Schwarz muss mit dem König nehmen und kann nicht mehr rochieren. }
-9. Nc3 { Entwickeln und e4 stützen. [%hint Bring den Damenspringer ins Spiel.] }
-9... Ke8 { Der König geht von der d-Linie weg. }
-10. h3 { Dein Bauer nimmt dem Läufer g4. [%cal Gh2h3] [%hint Schaff Luft am Königsflügel.] }
-10... h5 { Schwarz verhindert g4. }
-11. Bf4 { Dein Läufer stützt e5. [%cal Gf4e5] [%hint Entwickle den schwarzfeldrigen Läufer.] }
+8. Qxd8+ { Zwei Gewinne: Schwarz darf nicht mehr rochieren, und rechts hast du vier Bauern gegen drei. [%csl Ge5,Gf2,Gg2,Gh2] [%hint Was verliert der König, wenn er zurücknehmen muss?] }
+8... Kxd8 { Die Rochade ist weg. Dafür hat Schwarz beide Läufer. [%csl Rc8,Rf8] }
+9. Nc3 { Der Springer will nach e4 oder e2, immer Richtung Königsflügel. [%cal Gc3e4,Gc3e2] [%hint Bring den Damenspringer ins Spiel.] }
+9... Ke8 { Der König räumt die d-Linie, bevor dein Turm kommt. }
+10. h3 { Du bereitest g4 vor, das den Sf5 vertreibt. [%cal Gg2g4] [%csl Gf5] [%hint Bereite den Stoß gegen den Sf5 vor.] }
+( 10. g4? { Zu früh: 10...Se7, und der Lc8 greift g4 an. Bereite den Stoß mit 10.h3 vor. } )
+10... h5 { Schwarz verhindert g4. [%csl Rg4] }
+11. Bf4 { e5 ist dein wichtigster Bauer, also stützt du ihn. [%cal Gf4e5] [%hint Welcher Bauer gibt dir den Raum? Stütze ihn.] }
 11... Be7 { Schwarz entwickelt. }
-12. Rad1 { Der Turm besetzt die d-Linie. [%cal Ga1d1] [%hint Besetze eine offene Linie mit dem Turm.] }
-12... Be6 { Schwarz entwickelt und schaut nach a2. }
+12. Rad1 { Die d-Linie ist die einzige offene Linie, du bist zuerst da. [%cal Gd1d8] [%hint Welche Linie ist offen?] }
+12... Be6 { Der Läufer steht gut, aber angreifbar: Ein Springer auf g5 trifft ihn. [%cal Gf3g5] [%csl Ge6] }
 *

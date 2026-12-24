@@ -3,21 +3,21 @@
 
 1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit einem Bauern.] }
 1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer zum Zentrum.] }
-2... Nc6 { Schwarz deckt e5. }
-3. Bb5 { Die Spanische Partie: Druck auf den Sc6, der e5 deckt. [%cal Gb5c6,Gc6e5] [%hint Entwickle den Läufer mit Druck auf den Deckungsspringer.] }
-3... Bc5 { Der Läufer schaut auf f2. [%cal Rc5f2] }
-4. O-O { Der König ist sicher, c3 und d4 können folgen. [%cal Gf1e1] [%hint Rochiere, bevor du das Zentrum öffnest.] }
-( 4. c3 )
-4... d6 { Schwarz stützt e5 und den Lc5. }
-5. c3 { Du bereitest d4 mit einem zweiten Bauern vor. [%cal Gc3d4] [%hint Stütze den nächsten Zentrumsbauern.] }
-( 5. h3 )
-5... Bd7 { Schwarz löst die Fesselung. }
-6. d4 { Das Zentrum geht auf, der Lc5 ist angegriffen. [%cal Gd4c5] [%hint Schlag jetzt im Zentrum zu.] }
-6... exd4 { Schwarz tauscht. Droht: dxc3. [%cal Rd4c3] }
-7. cxd4 { Zwei Bauern im Zentrum und der Läufer muss weichen. [%cal Gd4c5,Gd4e5] [%hint Nimm mit dem c-Bauern zurück.] }
-7... Bb6 { Der Läufer weicht aus und drückt auf d4. }
-8. Nc3 { Du entwickelst und hast d5 im Blick. [%cal Gc3d5] [%hint Bringe die nächste Leichtfigur ins Spiel.] }
-8... Nge7 { Schwarz entwickelt und will rochieren. }
-9. Bg5 { Dein Läufer fesselt den Se7 an die Dame. [%cal Gg5e7] [%hint Binde den neuen Springer.] }
+2. Nf3 { Du greifst e5 an. Schwarz muss sich schon im zweiten Zug kümmern. [%cal Gf3e5] [%hint Greif den Bauern e5 mit einer Figur an.] }
+2... Nc6 { Dieser Springer ist der einzige Verteidiger von e5. Merk ihn dir. [%cal Rc6e5] }
+3. Bb5 { Du nimmst den einzigen Verteidiger von e5 aufs Korn. [%cal Gb5c6,Gf3e5] [%hint Wer deckt e5? Greif genau diese Figur an.] }
+3... Bc5 { Der Läufer steht aktiv, aber dein Stoß d4 wird ihn treffen. [%cal Rc5f2] [%csl Yd4] }
+4. O-O { Erst der König, denn mit d4 öffnest du gleich die Mitte. [%cal Gf1e1] [%hint Rochiere, bevor du das Zentrum öffnest.] }
+( 4. c3 { Auch gut: Du bereitest d4 sofort vor und rochierst danach. } )
+4... d6 { Schwarz stützt e5, aber der Sc6 ist jetzt gefesselt. [%cal Rd6e5,Gb5e8] }
+5. c3 { Es droht d4 und dann d5: Der gefesselte Sc6 kann nicht weg. [%cal Gc3d4] [%csl Gd5] [%hint Bereite den Stoß vor, der Lc5 und Sc6 trifft.] }
+( 5. h3 { Spielbar, aber langsam. 5.c3 droht schon etwas. } )
+5... Bd7 { Schwarz löst die Fesselung gerade rechtzeitig. }
+6. d4 { Der Stoß gewinnt Zeit, denn der Lc5 muss reagieren. [%cal Gd4c5,Gd4e5] [%hint Welcher Stoß greift den Lc5 an?] }
+6... exd4 { Schwarz tauscht. [%cal Rd4c3] }
+7. cxd4 { Mit dem Bauern zurück, und der Läufer hängt immer noch. [%cal Gd4c5] [%csl Gd4,Ge4] [%hint Halte die Mitte besetzt.] }
+7... Bb6 { Der Läufer weicht aus und drückt auf d4. [%cal Rb6d4] }
+8. Nc3 { Der Springer kann nach d5 und dort den Lb6 fragen. [%cal Gc3d5] [%hint Welches Feld in der Mitte ist frei für deinen Springer?] }
+8... Nge7 { Schwarz will rochieren und schaut nach d5. [%cal Re7d5] }
+9. Bg5 { Der Se7 bewacht d5, also fesselst du ihn. [%cal Gg5e7,Gc3d5] [%hint Wer bewacht d5? Binde ihn.] }
 *

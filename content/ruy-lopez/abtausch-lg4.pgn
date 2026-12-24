@@ -3,13 +3,14 @@
 
 1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit einem Bauern.] }
 1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer zum Zentrum.] }
-2... Nc6 { Schwarz deckt e5. }
-3. Bb5 { Die Spanische Partie: Druck auf den Sc6, der e5 deckt. [%cal Gb5c6,Gc6e5] [%hint Entwickle den Läufer mit Druck auf den Deckungsspringer.] }
-3... a6 { Schwarz fragt den Läufer: tauschen oder zurückgehen? }
-4. Bxc6 { Du gibst Schwarz einen Doppelbauern. [%cal Gb5c6] [%hint Tausch den Läufer und verdirb die Bauern.] }
-4... dxc6 { Schwarz nimmt zurück und öffnet Dame und Lc8 den Weg. }
-5. O-O { Dein König ist sicher, jetzt droht Sxe5. [%cal Gf3e5] [%hint Bring den König in Sicherheit.] }
+2. Nf3 { Du greifst e5 an. Schwarz muss sich schon im zweiten Zug kümmern. [%cal Gf3e5] [%hint Greif den Bauern e5 mit einer Figur an.] }
+2... Nc6 { Dieser Springer ist der einzige Verteidiger von e5. Merk ihn dir. [%cal Rc6e5] }
+3. Bb5 { Du nimmst den einzigen Verteidiger von e5 aufs Korn. [%cal Gb5c6,Gf3e5] [%hint Wer deckt e5? Greif genau diese Figur an.] }
+3... a6 { Schwarz fragt den Läufer, denn der Bauer e5 ist noch nicht verloren: Nach Lxc6 und Sxe5 holt ...Dd4 ihn zurück. [%cal Ra6b5] }
+4. Bxc6 { Du gibst einen Läufer. Dafür kann Schwarz links kaum noch einen Freibauern machen. [%cal Gb5c6] [%hint Tausch den Läufer gegen die Bauernstruktur.] }
+4... dxc6 { Schwarz hat das Läuferpaar, aber Doppelbauern. [%csl Rc6,Rc7] }
+5. O-O { Jetzt droht Sxe5 wirklich: Auf ...Dd4 folgt Sf3, und ...Dxe4 scheitert an Te1. [%cal Gf3e5,Gf1e1] [%hint Mach die Drohung auf e5 erst echt.] }
+( 5. Nxe5?! { Zu früh: 5...Dd4 greift Se5 und e4 an, der Bauer ist wieder weg. Erst 5.0-0. } )
 5... Bg4 { Schwarz fesselt den Sf3 und schützt so e5. [%cal Rg4d1] }
 6. h3 { Du fragst den Läufer. [%cal Gh3g4] [%hint Frag den Läufer mit dem Randbauern.] }
 6... h5 { Der Köder: Nimmst du auf g4, öffnet Schwarz die h-Linie. [%cal Rh5g4,Rh8h1] }

@@ -3,27 +3,31 @@
 
 1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit einem Bauern.] }
 1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Bring den Königsspringer ins Spiel.] }
-2... Nc6 { Schwarz deckt e5. }
-3. Bb5 { Die Spanische Partie: Druck auf den Sc6, der e5 deckt. [%cal Gb5c6,Gc6e5] [%hint Entwickle den Läufer mit Druck auf den Deckungsspringer.] }
-3... a6 { Schwarz fragt den Läufer sofort. Droht: axb5. [%cal Ra6b5] }
-4. Ba4 { Der Läufer weicht aus und behält den Druck auf den Sc6. [%cal Ga4c6] [%hint Setz den Springer mit dem Läufer unter Druck.] }
-4... Nf6 { Schwarz greift e4 an. }
-5. O-O { Dein König steht sicher, der Turm kommt ins Spiel. Droht: Lxc6. [%cal Ga4c6] [%hint Bring den König in Sicherheit.] }
-5... Nxe4 { Schwarz nimmt den e-Bauern und spielt offen. }
-6. d4 { Das Zentrum öffnen, bevor Schwarz sich sortiert. [%cal Gd4e5] [%hint Stoß mit dem d-Bauern ins Zentrum.] }
-6... b5 { Schwarz jagt den Läufer. Droht: bxa4. [%cal Rb5a4] }
-7. Bb3 { Der Läufer schaut nach f7 und d5. [%cal Gb3d5] [%hint Dein Läufer ist angegriffen und braucht ein neues Feld.] }
-7... d5 { Schwarz stützt den Se4. Droht: exd4. [%cal Re5d4] }
-8. dxe5 { Der Bauer nimmt Raum und gewinnt Zeit. [%cal Gd4e5] [%hint Hol das Material zurück.] }
-8... Be6 { Schwarz deckt d5. }
-9. Nbd2 { Der Springer greift den Se4 an. [%cal Gb1d2,Gd2e4] [%hint Entwickle den Damenspringer mit Druck auf den Springer.] }
-9... Nc5 { Der Springer greift den Lb3 an. }
-10. c3 { Dein Bauer stützt d4 und gibt dem Läufer c2. [%cal Gc3d4] [%hint Stütze das Zentrum und gib der Dame Raum.] }
+2. Nf3 { Du greifst e5 an. Schwarz muss sich schon im zweiten Zug kümmern. [%cal Gf3e5] [%hint Greif den Bauern e5 mit einer Figur an.] }
+2... Nc6 { Dieser Springer ist der einzige Verteidiger von e5. Merk ihn dir. [%cal Rc6e5] }
+3. Bb5 { Du nimmst den einzigen Verteidiger von e5 aufs Korn. [%cal Gb5c6,Gf3e5] [%hint Wer deckt e5? Greif genau diese Figur an.] }
+3... a6 { Schwarz fragt den Läufer, denn der Bauer e5 ist noch nicht verloren: Nach Lxc6 und Sxe5 holt ...Dd4 ihn zurück. [%cal Ra6b5] }
+4. Ba4 { Du wartest, bis e4 gedeckt ist. Dann droht Lxc6 mit Sxe5 wirklich. [%cal Ga4c6,Gf3e5] [%hint Halte den Druck auf den Sc6 aufrecht.] }
+4... Nf6 { Statt e5 zu decken, greift Schwarz deinen Bauern e4 an. [%cal Rf6e4] }
+5. O-O { e4 darf hängen: Nimmt Schwarz, öffnet sich die e-Linie gegen seinen König. [%cal Gf1e1] [%hint Lass e4 ruhig stehen und denk an deinen König.] }
+( 5. Bxc6?! { Noch bringt das nichts: 5...dxc6 6.Sxe5 Sxe4, und beide Bauern sind weg. Erst muss e4 gedeckt sein. } )
+( 5. d3 { Auch gut: e4 ist gedeckt, und du spielst ruhig weiter. } )
+5... Nxe4 { Schwarz nimmt, aber sein König steht noch auf der e-Linie. [%csl Re8] }
+6. d4 { Nicht gleich zurücknehmen: Erst öffnest du die Mitte gegen den König. [%cal Gd4e5,Gf1e1] [%hint Der schwarze König steht in der Mitte. Was öffnest du?] }
+( 6. Re1 { Holt den Bauern zurück, aber nach 6...Sc5 steht Schwarz bequem. } )
+6... b5 { Gieriges 6...exd4 verliert Zeit: 7.Te1 fesselt den Se4. [%cal Rb5a4] [%csl Ge4] }
+7. Bb3 { Der Läufer schaut nach f7 und d5. [%cal Gb3d5,Gb3f7] [%hint Weich aus und schau auf d5.] }
+7... d5 { Schwarz stützt den Se4. [%cal Rd5e4] }
+8. dxe5 { Dein Bauer e5 nimmt dem Springer f6: Dem schwarzen König fehlt sein Verteidiger. [%csl Rf6] [%hint Hol den Bauern zurück und nimm ein wichtiges Feld.] }
+8... Be6 { Schwarz deckt d5. [%cal Re6d5] }
+9. Nbd2 { Der Se4 ist seine beste Figur, also forderst du ihn heraus. [%cal Gd2e4] [%hint Welche schwarze Figur stört am meisten? Greif sie an.] }
+9... Nc5 { Der Springer weicht aus und greift den Lb3 an. [%cal Rc5b3] }
+10. c3 { Der Läufer bekommt das Feld c2, von dort zielt er auf h7. [%cal Gb3c2,Gc2h7] [%hint Gib dem Läufer einen Fluchtweg.] }
 10... Be7 { Schwarz macht die Rochade frei. }
-11. Bc2 { Dein Läufer schaut nach h7. [%cal Gc2h7] [%hint Gib dem Läufer ein besseres Feld.] }
-11... d4 { Schwarz öffnet die Mitte. }
-12. Nb3 { Der Springer greift den Sc5 und den Bauern d4 an. [%cal Gb3c5,Gb3d4] [%hint Setz den Springer mit dem Springer unter Druck.] }
-12... d3 { Schwarz jagt den Läufer. Droht: dxc2. [%cal Rd3c2] }
-13. Bb1 { Der Läufer weicht aus, der d3-Bauer wird zur Schwäche. [%cal Gc2b1] [%hint Rette den angegriffenen Läufer.] }
+11. Bc2 { f6 ist versperrt, also zielt der Läufer auf das schwächste Feld: h7. [%cal Gc2h7] [%hint Welche Diagonale führt zum schwarzen König?] }
+11... d4 { Schwarz stößt vor, bevor du d4 besetzt. [%cal Rd4c3] }
+12. Nb3 { Zwei Ziele: der Sc5 und der Bauer d4. [%cal Gb3c5,Gb3d4] [%hint Greif zwei Dinge auf einmal an.] }
+( 12. cxd4 { Auch spielbar: Nach 12...Sxd4 wird viel getauscht. } )
+12... d3 { Der Bauer gewinnt Zeit, steht dort aber allein. [%cal Rd3c2] }
+13. Bb1 { Der Bauer d3 ist weit weg von seinen Helfern: Er ist jetzt dein Ziel. [%cal Gb1d3] [%hint Weich aus, aber behalte den Bauern im Blick.] }
 *

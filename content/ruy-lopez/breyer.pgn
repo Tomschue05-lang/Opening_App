@@ -3,31 +3,36 @@
 
 1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Erobere Raum im Zentrum.] }
 1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Bring den Königsspringer ins Spiel.] }
-2... Nc6 { Schwarz deckt e5. }
-3. Bb5 { Die Spanische Partie: Druck auf den Sc6, der e5 deckt. [%cal Gb5c6,Gc6e5] [%hint Entwickle den Läufer mit Druck auf den Deckungsspringer.] }
-3... a6 { Schwarz fragt den Läufer sofort. Droht: axb5. [%cal Ra6b5] }
-4. Ba4 { Der Läufer behält den Druck. [%hint Setz den Springer mit dem Läufer unter Druck.] }
-4... Nf6 { Schwarz greift e4 an. }
-5. O-O { Du rochierst. Den Bauern e4 deckt später der Turm auf e1. [%hint Bring den König in Sicherheit.] }
-5... Be7 { Schwarz macht die Rochade frei. }
-6. Re1 { Der Turm deckt e4 und macht Sxe5 möglich. [%cal Gf1e1] [%hint Deck e4 mit dem Turm.] }
-6... b5 { Schwarz jagt den Läufer. Droht: bxa4. [%cal Rb5a4] }
-7. Bb3 { Der Läufer zielt auf f7 und bleibt auf der Diagonale. [%cal Gb3f7] [%hint Rette den angegriffenen Läufer.] }
-7... d6 { Schwarz stützt e5. }
-8. c3 { Dein Bauer bereitet d4 vor und gibt dem Läufer das Feld c2. [%cal Gc3d4] [%hint Stütze das Zentrum und gib der Dame Raum.] }
-8... O-O { Schwarz ist sicher. }
-9. h3 { Dein Bauer verhindert ...Lg4. [%hint Schaff Luft am Königsflügel.] }
-9... Nb8 { Der Springer geht über b8 nach d7. So wird die Diagonale für ...Lb7 frei. [%cal Rb8d7] }
-10. d4 { Du nimmst die Mitte. Droht: dxe5. [%cal Gd4e5] [%hint Greif die gegnerischen Bauern mit dem d-Bauern an.] }
-10... Nbd7 { Schwarz stützt e5. }
-11. Nbd2 { Dein Springer kommt ins Spiel und deckt e4. [%hint Bring den Damenspringer ins Spiel.] }
-11... Bb7 { Schwarz greift e4 an. }
-12. Bc2 { Du deckst e4 und schaust nach h7. [%cal Gc2e4] [%hint Gib dem Läufer ein besseres Feld.] }
-12... Re8 { Schwarz stellt den Turm hinter den e-Bauern. Nach ...Lf8 wird er wirksam. [%cal Re8f8] }
-13. Nf1 { Der Springer zieht nach g3. [%cal Gd2f1,Gf1g3] [%hint Bring den Springer auf ein aktives Feld.] }
-13... Bf8 { Schwarz öffnet dem Turm die e-Linie. Droht: exd4. [%cal Re5d4] }
-14. Ng3 { Dein Springer schaut nach f5 und deckt e4. [%cal Gg3f5] [%hint Bring den Springer an den Königsflügel.] }
-14... g6 { Schwarz nimmt deinem Springer f5. }
-15. a4 { Hebel gegen die b5-Kette. [%cal Ga4b5] [%hint Greif den feindlichen Bauern an.] }
+2. Nf3 { Du greifst e5 an. Schwarz muss sich schon im zweiten Zug kümmern. [%cal Gf3e5] [%hint Greif den Bauern e5 mit einer Figur an.] }
+2... Nc6 { Dieser Springer ist der einzige Verteidiger von e5. Merk ihn dir. [%cal Rc6e5] }
+3. Bb5 { Du nimmst den einzigen Verteidiger von e5 aufs Korn. [%cal Gb5c6,Gf3e5] [%hint Wer deckt e5? Greif genau diese Figur an.] }
+3... a6 { Schwarz fragt den Läufer, denn der Bauer e5 ist noch nicht verloren: Nach Lxc6 und Sxe5 holt ...Dd4 ihn zurück. [%cal Ra6b5] }
+4. Ba4 { Du wartest, bis e4 gedeckt ist. Dann droht Lxc6 mit Sxe5 wirklich. [%cal Ga4c6,Gf3e5] [%hint Halte den Druck auf den Sc6 aufrecht.] }
+4... Nf6 { Statt e5 zu decken, greift Schwarz deinen Bauern e4 an. [%cal Rf6e4] }
+5. O-O { e4 darf hängen: Nimmt Schwarz, öffnet sich die e-Linie gegen seinen König. [%cal Gf1e1] [%hint Lass e4 ruhig stehen und denk an deinen König.] }
+( 5. Bxc6?! { Noch bringt das nichts: 5...dxc6 6.Sxe5 Sxe4, und beide Bauern sind weg. Erst muss e4 gedeckt sein. } )
+( 5. d3 { Auch gut: e4 ist gedeckt, und du spielst ruhig weiter. } )
+5... Be7 { Der Läufer schließt die e-Linie: Jetzt droht ...Sxe4 ohne Gefahr. [%cal Rf6e4] }
+6. Re1 { Der Turm deckt e4, und damit wird die alte Drohung echt: Lxc6 und Sxe5. [%cal Ge1e4,Ga4c6,Gf3e5] [%hint Jetzt hängt e4 wirklich. Welche Figur kann ihn decken?] }
+6... b5 { Schwarz muss den Läufer vertreiben, sonst fällt e5. Dafür wird b5 später dein Ziel. [%cal Rb5a4] [%csl Yb5] }
+7. Bb3 { Neues Ziel: Von b3 aus schaut der Läufer nach f7. [%cal Gb3f7] [%hint Weich aus und such dir eine neue Diagonale.] }
+7... d6 { e5 steht jetzt fest. Dein Plan wechselt: Du willst mit d4 die Mitte. [%cal Rd6e5] [%csl Yd4] }
+8. c3 { Zwei Gründe: c3 stützt d4, und nach ...Sa5 hat der Läufer das Feld c2. [%cal Gc3d4,Gb3c2] [%hint Bereite d4 vor und gib dem Läufer einen Fluchtweg.] }
+( 8. d4?! { Zu früh: 8...Sxd4 9.Sxd4 exd4 10.Dxd4?? c5, und ...c4 fängt deinen Läufer. Erst c3. } )
+8... O-O { Schwarz rochiert und wartet auf dein d4. }
+9. h3 { Warum nicht gleich d4? Wegen ...Lg4: Die Fesselung nimmt d4 den Verteidiger. [%cal Rc8g4,Gf3d4] [%hint Welche schwarze Figur würde d4 stören? Nimm ihr das Feld.] }
+( 9. d4 { Spielbar, aber 9...Lg4 fesselt den Sf3 und drückt sofort auf d4. Mit 9.h3 ersparst du dir das. } )
+9... Nb8 { Der Springer geht nach d7: Dort deckt er e5, und der Läufer bekommt b7. [%cal Rb8d7,Rc8b7] }
+10. d4 { ...Lg4 ist verhindert, also ist d4 dran. Es droht dxe5, denn e5 ist kurz schwach gedeckt. [%cal Gd4e5] [%hint Der Sc6 ist weg. Welcher Stoß kommt jetzt?] }
+10... Nbd7 { e5 ist wieder gut gedeckt. [%cal Rd7e5] }
+11. Nbd2 { Der Springer startet seine Reise: d2, f1, g3. [%cal Gd2f1] [%csl Gg3] [%hint Dein letzter Springer schläft noch. Wohin führt sein Weg?] }
+11... Bb7 { Schwarz greift e4 zum zweiten Mal an. [%cal Rb7e4,Rf6e4] }
+12. Bc2 { Der Läufer übernimmt e4, damit der Springer weiterziehen kann. [%cal Gc2e4,Gd2f1] [%hint Der Sd2 will weg. Wer deckt dann e4?] }
+( 12. Nf1?! { Zu früh: 12...Sxe4, denn der Sd2 hat e4 gedeckt. Erst 12.Lc2. } )
+12... Re8 { Der Turm zielt durch e5 hindurch auf e4. [%cal Re8e4] }
+13. Nf1 { Jetzt deckt der Lc2 mit, der Springer ist frei. [%cal Gf1g3,Gc2e4] [%hint Setz die Springerreise fort.] }
+13... Bf8 { Der Weg des Turms ist frei: ...exd4 greift dann e4 an. [%cal Re8e4] }
+14. Ng3 { Angekommen: Der Springer deckt e4 und schaut nach f5. [%cal Gg3e4,Gg3f5] [%hint Bring den Springer an sein Ziel.] }
+14... g6 { Schwarz nimmt dem Springer f5. Dafür fehlt der Bauer g7: f6 und h6 werden schwach. [%csl Rf5,Yf6,Yh6] }
+15. a4 { Rechts ist f5 zu, also wechselst du die Seite: b5 ist seit Zug 6 dein Ziel. [%cal Ga4b5,Ga1a4] [%hint Am Königsflügel geht es nicht weiter. Welcher Bauer ist links dein Ziel?] }
 *

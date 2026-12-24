@@ -3,21 +3,25 @@
 
 1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit einem Bauern.] }
 1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer zum Zentrum.] }
-2... Nc6 { Schwarz deckt e5. }
-3. Bb5 { Die Spanische Partie: Druck auf den Sc6, der e5 deckt. [%cal Gb5c6,Gc6e5] [%hint Entwickle den Läufer mit Druck auf den Deckungsspringer.] }
-3... f5 { Das Schliemann-Gambit: Schwarz greift sofort an. }
-4. Nc3 { Du entwickelst und lässt ...fxe4 zu. [%hint Bring den Damenspringer ins Spiel.] }
-4... fxe4 { Schwarz nimmt. Droht: exf3. [%cal Re4f3] }
-5. Nxe4 { Du nimmst zurück und kontrollierst die Mitte. [%cal Ge4f6] [%hint Nimm mit dem Springer zurück.] }
-5... Nf6 { Schwarz greift den Se4 an. Droht: Sxe4. [%cal Rf6e4] }
-6. Nxf6+ { Du tauschst den Springer mit Schach. [%hint Schlag den Springer mit dem Springer und gib Schach.] }
-6... Qxf6 { Schwarz nimmt zurück und nutzt die f-Linie. }
-7. Qe2 { Die Dame deckt Lb5 und die e-Linie. [%cal Gd1e2] [%hint Aktiviere die Dame, ohne sie zu gefährden.] }
-7... Be7 { Schwarz macht die Rochade frei und gibt e5 auf. }
-8. Bxc6 { Entfernt den Verteidiger und öffnet e5. [%cal Gb5c6] [%hint Tausche gegen den Springer.] }
-8... bxc6 { Schwarz nimmt zurück. }
-9. Nxe5 { Du gewinnst einen Bauern, denn deine Dame deckt den Springer. [%hint Hol dir den Bauern, die Dame deckt dich.] }
-9... Qe6 { Die Dame weicht aus und fesselt den Se5. }
-10. d4 { Das Zentrum stützt den Springer. [%cal Gd2d4] [%hint Erobere Raum im Zentrum.] }
-( 10. O-O?? { 10...d6 greift den Se5 an, und dahinter steht deine Dame. Stütze den Se5 mit 10.d4. [%cal Rd7d6] } ) *
+2. Nf3 { Du greifst e5 an. Schwarz muss sich schon im zweiten Zug kümmern. [%cal Gf3e5] [%hint Greif den Bauern e5 mit einer Figur an.] }
+2... Nc6 { Dieser Springer ist der einzige Verteidiger von e5. Merk ihn dir. [%cal Rc6e5] }
+3. Bb5 { Du nimmst den einzigen Verteidiger von e5 aufs Korn. [%cal Gb5c6,Gf3e5] [%hint Wer deckt e5? Greif genau diese Figur an.] }
+3... f5 { Schwarz greift e4 sofort an und öffnet dabei seinen eigenen König. [%cal Rf5e4] [%csl Yf7] }
+4. Nc3 { Nimmt Schwarz e4, steht dein Springer danach stark in der Mitte. [%cal Gc3e4] [%hint Deck e4 und entwickle dabei eine Figur.] }
+( 4. exf5?! { Du gibst die Mitte her: 4...e4 jagt deinen Sf3. Deck e4 mit 4.Sc3. } )
+( 4. d3 { Auch gut: e4 ist fest, und die schwarze Königsstellung bleibt offen. } )
+4... fxe4 { Schwarz nimmt. [%cal Re4f3] }
+5. Nxe4 { Der Springer steht in der Mitte, die schwarze Königsstellung ist offen. [%cal Ge4f6] [%hint Nimm mit dem Springer zurück.] }
+5... Nf6 { Schwarz greift den Se4 an. [%cal Rf6e4] }
+6. Nxf6+ { Du tauschst mit Schach und behältst den Zug. [%cal Gf6e8] [%hint Tausch, ohne Zeit zu verlieren.] }
+6... Qxf6 { Schwarz nimmt mit der Dame zurück, sie deckt e5. [%cal Rf6e5] }
+7. Qe2 { Deine Dame steht auf der Linie des schwarzen Königs: Jetzt droht Lxc6 mit Sxe5. [%cal Ge2e8,Gb5c6] [%hint Stell die Dame auf die Linie des schwarzen Königs.] }
+( 7. Bxc6?! { Zu früh: Nach 7...dxc6 8.Sxe5?? Dxe5+ ist der Springer weg. Erst 7.De2 schützt ihn. } )
+7... Be7 { Schwarz will rochieren und gibt e5 auf. }
+8. Bxc6 { Jetzt ist es so weit: Der Verteidiger von e5 verschwindet. [%cal Gb5c6,Gf3e5] [%hint Wer deckt e5? Beseitige ihn.] }
+8... bxc6 { Schwarz nimmt zurück und hat das Läuferpaar. }
+9. Nxe5 { Der Bauer gehört dir, denn die De2 deckt den Springer. [%cal Ge2e5] [%hint Hol dir den Bauern, die Dame deckt dich.] }
+9... Qe6 { Schwarz fesselt den Se5 an die Dame. [%cal Re6e5] }
+10. d4 { Ein gefesselter Springer braucht einen Bauern als Stütze. [%cal Gd4e5] [%hint Stütze den gefesselten Springer.] }
+( 10. O-O?? { 10...d6 greift den Se5 an, und dahinter steht deine Dame. Stütze den Se5 mit 10.d4. [%cal Rd7d6] } )
+*

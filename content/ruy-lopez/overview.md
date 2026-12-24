@@ -1,30 +1,100 @@
-> Läufer nach b5 gegen den Sc6: Du erhöhst den Druck auf e5 und baust ein festes Zentrum mit c3 und d4.
+> Alles beginnt bei e5: Du bedrohst den Bauern, bis Schwarz ihn fest deckt. Dann nimmst du die Mitte mit c3 und d4, danach kommt der Königsflügel.
 
-## Die Idee
-Nach 3.Lb5 greifst du den Sc6 an, der e5 deckt. Sofort gewinnst du den Bauern nicht, denn nach Lxc6 dxc6 und Sxe5 holt Schwarz ihn mit ...Dd4 zurück. Meist hält Schwarz die Spannung, und du baust mit c3, h3 und d4 ein Zentrum auf.
+## 1. Druck auf e5
+Nur der Sc6 deckt e5, also greifst du ihn an.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5
+pfeile: [%cal Gb5c6,Gf3e5,Rc6e5]
+text: Der Läufer greift den einzigen Verteidiger von e5 an.
+```
+
+### Warum nicht sofort nehmen?
+Weil dein e4 noch ungedeckt ist.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Bxc6 dxc6 5.Nxe5 Qd4
+pfeile: [%cal Rd4e5,Rd4e4]
+text: Zu früh: ...Dd4 greift Se5 und e4 an, der Bauer ist wieder weg.
+```
+
+### Ab wann droht es wirklich?
+Sobald der Turm e4 deckt. Darum spielt Schwarz jetzt ...b5.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1
+pfeile: [%cal Ge1e4,Ga4c6,Gf3e5]
+text: e4 ist gedeckt: Lxc6 und Sxe5 gewinnt jetzt einen Bauern.
+```
+
+## 2. Die Mitte: c3, h3, d4
+Mit ...d6 steht e5 fest. Jetzt willst du d4, aber die Reihenfolge zählt.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.c3 O-O 9.h3
-pfeile: [%cal Gc3d4,Gb3f7] [%csl Yd4,Yf7]
-text: Geschlossene Spanische: c3 bereitet d4 vor, der Lb3 zielt auf f7.
+pfeile: [%cal Gd2d4,Gc3d4,Gb3c2]
+text: c3 stützt d4 und gibt dem Läufer c2, h3 verhindert ...Lg4.
 ```
 
-## Bauernhebel
-- **c2-c3 und d2-d4**: der zentrale Hebel. Nach ...exd4 nimmst du mit dem c-Bauern zurück.
-- **a2-a4** gegen die b5-Kette, besonders im Breyer-System.
-- Schwarz kontert mit **...c5** und **...d5**: Im Marshall-Angriff ist ...d5 das Opfer.
+### Was wäre, wenn du c3 weglässt?
+Dann läuft dein Läufer in eine alte Falle.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.d4 Nxd4 9.Nxd4 exd4 10.Qxd4 c5
+pfeile: [%cal Rc5d4,Rc5c4] [%csl Rb3]
+text: Die Dame muss weg, dann fängt ...c4 den Läufer.
+```
+
+### Was wäre, wenn du h3 weglässt?
+Dann fesselt Schwarz den Springer, der d4 deckt.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.c3 O-O 9.d4 Bg4
+pfeile: [%cal Rg4f3,Rc6d4,Re5d4]
+text: Spielbar, aber d4 steht sofort unter Druck.
+```
+
+## 3. Der Springer wandert
+Steht die Mitte, bringst du den Sb1 nach g3: über d2 und f1.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.c3 O-O 9.h3 Nb8 10.d4 Nbd7 11.Nbd2
+pfeile: [%cal Gd2f1] [%csl Yg3,Yf5]
+text: Der Weg: d2, f1, g3, dann f5. Vorher deckt Lc2 den Bauern e4.
+```
+
+### Wenn f5 zu ist
+Dann wechselst du die Seite: b5 ist seit ...b5 dein zweites Ziel.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.c3 O-O 9.h3 Nb8 10.d4 Nbd7 11.Nbd2 Bb7 12.Bc2 Re8 13.Nf1 Bf8 14.Ng3 g6 15.a4
+pfeile: [%cal Ga4b5] [%csl Yf5]
+text: ...g6 nimmt dir f5, also öffnet a4 den Damenflügel.
+```
+
+## Welcher Plan wann?
+Schau, was Schwarz mit e5 macht:
+
+- **Er hält e5**: c3, h3, d4 und der Springer nach g3.
+- **Er stellt den Läufer nach c5 oder b7**: d4 trifft den Lc5, d3 macht den Lb7 stumpf.
+- **Er öffnet die Mitte** (...Sxe4, ...d5, ...f5): Linien gegen den König öffnen, genau rechnen.
+- **Er gibt e5 auf** (...exd4): Nimm mit dem c-Bauern zurück und nutze den Raum.
+- **Du tauschst auf c6**: Figuren tauschen, denn rechts hast du vier Bauern gegen drei.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Bxc6 dxc6 5.O-O f6 6.d4 exd4 7.Nxd4
+pfeile: [%csl Ge4,Gf2,Gg2,Gh2,Rc6,Rc7]
+text: Nach dem Tausch: rechts vier gegen drei, links Doppelbauern.
+```
+
+## Was Schwarz will
+Mit ...c5 greift er d4 an, mit ...d5 will er die Mitte sprengen.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 O-O 8.c3 d5
-pfeile: [%cal Ge4d5] [%csl Rd5]
-text: Marshall-Angriff: Schwarz opfert einen Bauern für Angriff.
+pfeile: [%cal Rd5e4] [%csl Yb1,Yc1,Ya1]
+text: Marshall-Angriff: Schwarz opfert einen Bauern, weil dein Damenflügel schläft.
 ```
-
-## Wichtige Felder
-- **e5**: Dein Ziel, Schwarz muss es ständig decken.
-- **d4 und d5**: Wer das Zentrum hält, bestimmt das Spiel.
-- **f7**: Ziel für den Lb3 hinter dem Zentrum.
-- **g3 und f5**: Dein Damenspringer wandert über d2, f1 und g3 zum Königsflügel.
 
 ## Stärken
 - Du übst von Beginn an natürlichen Druck auf e5 aus.
