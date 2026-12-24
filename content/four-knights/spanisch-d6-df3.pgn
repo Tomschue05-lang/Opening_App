@@ -1,20 +1,22 @@
 [Event "Four Knights Game: Spanisch 4...d6 5.d4 und 8.Df3"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit dem Königsbauern.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Springer mit Angriff auf e5.] }
-2... Nc6 { Schwarz deckt e5. }
-3. Nc3 { Das Vierspringerspiel: ruhig entwickeln, e4 gedeckt. [%hint Entwickle den Damenspringer, er deckt e4.] }
-3... Nf6 { Schwarz greift e4 an. Alle vier Springer sind im Spiel. }
-4. Bb5 { Spanischer Läufer: Druck auf den Sc6, der e5 deckt. [%cal Gb5c6] [%hint Der Läufer übt Druck auf den Verteidiger von e5 aus.] }
-4... d6 { Schwarz stützt e5 und macht den Lc8 frei. [%cal Rd6e5] }
-5. d4 { Du öffnest das Zentrum und greifst e5 an. [%cal Gd4e5] [%hint Fordere das Zentrum heraus.] }
-5... exd4 { Schwarz gibt die Mitte auf. Droht: dxc3. [%cal Rd4c3] }
-6. Nxd4 { Du holst den Bauern zurück und bedrängst den gefesselten Sc6. [%cal Gd4c6] [%hint Schlag zurück und erhöhe den Druck.] }
-6... Bd7 { Schwarz löst die Fesselung des Sc6. }
-7. Bxc6 { Du tauschst den Springer und gibst Schwarz einen Doppelbauern. [%csl Rc6] [%hint Tausch den angegriffenen Springer ab.] }
-( 7. O-O )
-7... bxc6 { Schwarz nimmt mit dem Bauern und hält d5 im Blick. }
-8. Qf3 { Die Dame stützt e4 und schaut auf f6. [%cal Gf3f6] [%hint Entwickle die Dame mit Blick auf f6.] }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer nimmt die Mitte und befreit zwei Figuren?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. Nf3 { Du greifst e5 an, Schwarz muss sofort reagieren. [%cal Gf3e5] [%hint Wie zwingst du Schwarz schon jetzt zu einer Antwort?] }
+2... Nc6 { Der Sc6 deckt e5. Dieser Verteidiger wird später dein Thema. [%cal Rc6e5] }
+3. Nc3 { Du deckst e4, bevor er angegriffen wird. Die Entscheidung in der Mitte kommt gleich. [%cal Gc3e4] [%hint Welche Figur entwickelt sich und schützt schon deinen e-Bauern?] }
+3... Nf6 { Symmetrie: e4 und e5 sind gedeckt. Du bist am Zug und darfst sie brechen. [%cal Rf6e4] }
+4. Bb5 { Du greifst den Verteidiger von e5 an und drückst so auf die Mitte. [%cal Gb5c6,Gf3e5] [%hint Wer deckt e5? Nimm genau diese Figur ins Visier.] }
+( 4. g3 { Auch gut: Du fianchettierst den Läufer und hältst die Mitte ruhig. } )
+( 4. d4 { Auch gut: Schottisch öffnet die Mitte sofort. } )
+4... d6 { Schwarz stützt e5 mit dem Bauern. Sein Sc6 ist jetzt an den König gefesselt. [%cal Rd6e5,Gb5e8] }
+5. d4 { Die Fesselung schwächt den Sc6, also greifst du e5 sofort an. [%cal Gd4e5,Gb5c6] [%hint Der Sc6 ist gefesselt. Welchen Bauern trifft das?] }
+5... exd4 { Schwarz gibt die Mitte auf und greift den Sc3 an. [%cal Rd4c3] }
+6. Nxd4 { Du holst den Bauern zurück und greifst den gefesselten Sc6 ein zweites Mal an. [%cal Gd4c6,Gb5c6] [%hint Wie schlägst du zurück und erhöhst den Druck auf c6?] }
+6... Bd7 { Schwarz hebt die Fesselung auf und deckt c6. }
+7. Bxc6 { Der Tausch gibt Schwarz schwache Bauern: a7 bleibt allein, auf c stehen zwei. [%csl Ya7,Yc7] [%hint Welcher Tausch beschädigt die schwarzen Bauern dauerhaft?] }
+( 7. O-O { Auch gut: Du rochierst und lässt die Spannung stehen. } )
+7... bxc6 { Schwarz nimmt mit dem Bauern und behält Einfluss auf d5. }
+8. Qf3 { Die Dame deckt e4 und macht d1 frei für einen Turm. [%cal Gf3e4] [%hint Welche Entwicklung schützt e4 und bleibt aktiv?] }
 *

@@ -1,21 +1,26 @@
 [Event "Four Knights Game: Schottisch: 7.Lf4 und lange Rochade"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit dem Königsbauern.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Springer mit Angriff auf e5.] }
-2... Nc6 { Schwarz deckt e5. }
-3. Nc3 { Das Vierspringerspiel: ruhig entwickeln, e4 gedeckt. [%hint Entwickle den Damenspringer, er deckt e4.] }
-3... Nf6 { Schwarz greift e4 an. Alle vier Springer sind im Spiel. }
-4. d4 { Schottisch: Du öffnest das Zentrum. [%cal Gd4e5] [%hint Stoß im Zentrum vor.] }
-4... exd4 { Schwarz nimmt. Droht: dxc3. [%cal Rd4c3] }
-5. Nxd4 { Du nimmst zurück und stehst zentral. [%cal Gd4c6] [%hint Tausche im Zentrum.] }
-5... Nxd4 { Schwarz tauscht die Springer, bevor es eng wird. [%csl Yd4] }
-6. Qxd4 { Die Dame greift den Sf6 an und steht zentral. [%cal Gd4f6] [%hint Nimm mit der Dame zurück.] }
-6... d6 { Schwarz bremst dein e5. }
-7. Bf4 { Der Läufer drückt auf d6 und macht die Rochade frei. [%cal Gf4d6] [%hint Entwickle mit Blick auf d6.] }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer nimmt die Mitte und befreit zwei Figuren?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. Nf3 { Du greifst e5 an, Schwarz muss sofort reagieren. [%cal Gf3e5] [%hint Wie zwingst du Schwarz schon jetzt zu einer Antwort?] }
+2... Nc6 { Der Sc6 deckt e5. Dieser Verteidiger wird später dein Thema. [%cal Rc6e5] }
+3. Nc3 { Du deckst e4, bevor er angegriffen wird. Die Entscheidung in der Mitte kommt gleich. [%cal Gc3e4] [%hint Welche Figur entwickelt sich und schützt schon deinen e-Bauern?] }
+3... Nf6 { Symmetrie: e4 und e5 sind gedeckt. Du bist am Zug und darfst sie brechen. [%cal Rf6e4] }
+4. d4 { Schottisch: Du öffnest die Mitte sofort, solange du den Anzug hast. [%cal Gd4e5] [%hint Wie brichst du die Symmetrie direkt in der Mitte?] }
+( 4. g3 { Auch gut: Du fianchettierst den Läufer und hältst die Mitte ruhig. } )
+( 4. Bb5 { Auch gut: Spanisch greift den Verteidiger von e5 an. } )
+4... exd4 { Schwarz nimmt und greift den Sc3 an. [%cal Rd4c3] }
+5. Nxd4 { Du nimmst zurück: Der Springer steht zentral und du hast freie Linien. [%cal Gd4c6] [%hint Welche Figur schlägt zurück und steht danach in der Mitte?] }
+( 5. Nd5 { Auch gut: Du lässt d4 vorerst stehen und gehst nach vorn. } )
+5... Nxd4 { Ungenau: Deine Dame kommt nach d4, und kein Sc6 kann sie vertreiben. }
+6. Qxd4 { Die Dame steht mächtig in der Mitte und schaut auf f6. [%cal Gd4f6] [%hint Wer nimmt zurück und wird dadurch stark?] }
+6... d6 { Schwarz verhindert e5. }
+7. Bf4 { Der Läufer drückt auf d6 und macht Platz für die lange Rochade. [%cal Gf4d6] [%hint Welche Entwicklung drückt auf den Bauern d6?] }
+( 7. Bg5 { Spielbar, aber etwas ungenauer: Von f4 aus drückt der Läufer auf d6. } )
 7... Be7 { Schwarz macht die Rochade frei. }
-8. O-O-O { Lange Rochade: Der Turm kommt auf die d-Linie. [%cal Gd1d8] [%hint Verbinde Königssicherheit und Turmzug.] }
-8... O-O { Schwarz ist sicher. Du greifst mit g4 und h4 an. [%cal Gg2g4] }
-9. f3 { Dein Bauer deckt e4 und bereitet g4 vor. [%cal Gf3e4,Gg2g4] [%hint Stütze e4 mit einem Bauern.] }
+8. O-O-O { Der Turm kommt auf die d-Linie, und die Bauern dürfen stürmen. [%cal Gg2g4] [%hint Wie sicherst du den König und bringst den Turm zur Mitte?] }
+8... O-O { Schwarz rochiert kurz. Die Könige stehen auf verschiedenen Flügeln. [%cal Gg2g4] }
+9. f3 { Du deckst e4 fest, damit g4 ohne ...Sxg4 kommt. [%cal Gf3e4,Gf3g4] [%hint Was braucht g4, bevor er losmarschieren kann?] }
+( 9. e5 { Auch gut: Du öffnest die Mitte sofort. } )
 *

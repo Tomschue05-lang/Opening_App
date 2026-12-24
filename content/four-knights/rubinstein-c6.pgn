@@ -1,20 +1,26 @@
 [Event "Vierspringer: Rubinstein 5.Ba4 c6"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit dem Königsbauern.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Springer mit Angriff auf e5.] }
-2... Nc6 { Schwarz deckt e5. }
-3. Nc3 { Das Vierspringerspiel: ruhig entwickeln, e4 gedeckt. [%hint Entwickle den Damenspringer, er deckt e4.] }
-3... Nf6 { Schwarz greift e4 an. Alle vier Springer sind im Spiel. }
-4. Bb5 { Spanischer Läufer: Druck auf den Sc6, der e5 deckt. [%cal Gb5c6] [%hint Der Läufer übt Druck auf den Verteidiger von e5 aus.] }
-4... Nd4 { Rubinstein: Schwarz greift deinen Lb5 an, statt zu decken. }
-5. Ba4 { Du rettest den Läufer und greifst weiter e5 an. Droht: Sxe5. [%cal Gf3e5] [%hint Bring den angegriffenen Läufer in Sicherheit.] }
-5... c6 { Schwarz schränkt den La4 ein und bereitet b5 oder d6 vor. }
-6. Nxe5 { Der Bauer e5 ist nur scheinbar gedeckt. [%hint Der Bauer e5 ist nur scheinbar gedeckt.] }
-6... d6 { Schwarz jagt deinen Springer. Droht: dxe5. [%cal Rd6e5] }
-7. Nf3 { Der Springer geht zurück und greift den Sd4 an. Droht: Sxd4. [%cal Gf3d4] [%hint Zieh den Springer zurück und greif den Sd4 an.] }
-( 7. Nc4?? { 7...b5 greift Springer und Läufer zugleich an. Geh mit 7.Sf3 zurück. [%cal Rb7b5] } )
-7... Bg4 { Schwarz fesselt den Sf3 und hat für den Bauern viel Aktivität. }
-8. d3 { Ruhig: e4 gedeckt, der Läufer a4 bleibt. [%cal Gd3e4] [%hint Stütze e4 mit dem d-Bauern.] }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer nimmt die Mitte und befreit zwei Figuren?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. Nf3 { Du greifst e5 an, Schwarz muss sofort reagieren. [%cal Gf3e5] [%hint Wie zwingst du Schwarz schon jetzt zu einer Antwort?] }
+2... Nc6 { Der Sc6 deckt e5. Dieser Verteidiger wird später dein Thema. [%cal Rc6e5] }
+3. Nc3 { Du deckst e4, bevor er angegriffen wird. Die Entscheidung in der Mitte kommt gleich. [%cal Gc3e4] [%hint Welche Figur entwickelt sich und schützt schon deinen e-Bauern?] }
+3... Nf6 { Symmetrie: e4 und e5 sind gedeckt. Du bist am Zug und darfst sie brechen. [%cal Rf6e4] }
+4. Bb5 { Du greifst den Verteidiger von e5 an und drückst so auf die Mitte. [%cal Gb5c6,Gf3e5] [%hint Wer deckt e5? Nimm genau diese Figur ins Visier.] }
+( 4. g3 { Auch gut: Du fianchettierst den Läufer und hältst die Mitte ruhig. } )
+( 4. d4 { Auch gut: Schottisch öffnet die Mitte sofort. } )
+4... Nd4 { Rubinstein: Schwarz deckt e5 nicht, sondern greift deinen Lb5 an. [%cal Rd4b5] }
+5. Ba4 { Der Läufer bleibt auf der Diagonale, und e5 hängt jetzt. [%cal Gf3e5] [%hint Wie rettest du den Läufer, ohne den Druck aufzugeben?] }
+( 5. Bc4 { Auch gut: Der Läufer wechselt auf die Diagonale nach f7. } )
+( 5. Nxd4 { Auch gut: Du tauschst den Sd4 und spielst e5. } )
+5... c6 { Schwarz bereitet ...b5 gegen den La4 und später ...d5 vor. [%cal Rb7b5] }
+6. Nxe5 { Der Sc6 ist weg, also ist e5 ungedeckt. Schwarz bekommt dafür Aktivität. [%csl Ye5] [%hint Welcher Bauer hat keinen Verteidiger mehr?] }
+( 6. d3 { Auch gut: Du nimmst den Bauern nicht und hältst e4 fest. } )
+6... d6 { Schwarz jagt deinen Springer und öffnet dem Lc8 den Weg. [%cal Rd6e5] }
+7. Nf3 { Der Springer geht zurück und greift dabei den Sd4 an. [%cal Gf3d4] [%hint Wie ziehst du zurück und stellst selbst eine Drohung auf?] }
+( 7. Nc4?? { 7...b5 greift La4 und Sc4 zugleich an, eine Figur geht verloren. [%cal Rb7b5] } )
+7... Bg4 { Schwarz fesselt den Sf3 an die Dame und hat für den Bauern Spiel. [%cal Rg4f3] }
+8. d3 { Du hältst e4 fest und befreist den Lc1, der den Sd4 angreifen will. [%cal Gd3e4,Gc1e3] [%hint Wie sicherst du e4 und öffnest den Damenläufer?] }
+( 8. Nxd4?? { 8...Lxd1 schlägt deine Dame, denn der Sf3 war gefesselt. [%cal Rg4d1] } )
 *

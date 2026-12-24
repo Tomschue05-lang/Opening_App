@@ -1,24 +1,30 @@
 [Event "Vierspringer: Rubinstein 5.Nxd4"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit dem Königsbauern.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Springer mit Angriff auf e5.] }
-2... Nc6 { Schwarz deckt e5. }
-3. Nc3 { Das Vierspringerspiel: ruhig entwickeln, e4 gedeckt. [%hint Entwickle den Damenspringer, er deckt e4.] }
-3... Nf6 { Schwarz greift e4 an. Alle vier Springer sind im Spiel. }
-4. Bb5 { Spanischer Läufer: Druck auf den Sc6, der e5 deckt. [%cal Gb5c6] [%hint Der Läufer übt Druck auf den Verteidiger von e5 aus.] }
-4... Nd4 { Rubinstein: Schwarz greift deinen Lb5 an, statt zu decken. }
-5. Nxd4 { Tausch, dann e5 mit Tempo. [%hint Tausche im Zentrum.] }
-5... exd4 { Schwarz nimmt zurück und greift den Sc3 an. Droht: dxc3. [%cal Rd4c3] }
-6. e5 { Dein Bauer greift den Sf6 an. [%cal Ge5f6] [%hint Stoß vor und vertreib den Springer.] }
-6... dxc3 { Schwarz nimmt. Beide Seiten schlagen jetzt der Reihe nach. Droht: cxd2+. [%cal Rc3d2] }
-7. exf6 { Du nimmst auch und greifst g7 an. Droht: fxg7. [%cal Gf6g7] [%hint Nimm die Figur.] }
-7... Qxf6 { Schwarz nimmt mit der Dame zurück. Droht: cxb2. [%cal Rc3b2] }
-8. dxc3 { Offene Linien für die Läufer. [%hint Nimm zurück und halte das Zentrum offen.] }
-8... Qe5+ { Schwarz gibt Schach, um die Damen zu tauschen. }
-9. Qe2 { Damentausch. [%cal Gd1e2] [%hint Biete den Damentausch an.] }
-( 9. Be3?? { 9...Dxb5 nimmt deinen Läufer umsonst. Stell die Dame mit 9.De2 dazwischen. [%cal Re5b5] } )
-9... Qxe2+ { Schwarz tauscht. Du hast das Läuferpaar im Endspiel. }
-10. Bxe2 { Läuferpaar und gesunde Struktur. [%cal Ge2f3] [%hint Nimm mit dem Läufer und behalte das Läuferpaar.] }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer nimmt die Mitte und befreit zwei Figuren?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. Nf3 { Du greifst e5 an, Schwarz muss sofort reagieren. [%cal Gf3e5] [%hint Wie zwingst du Schwarz schon jetzt zu einer Antwort?] }
+2... Nc6 { Der Sc6 deckt e5. Dieser Verteidiger wird später dein Thema. [%cal Rc6e5] }
+3. Nc3 { Du deckst e4, bevor er angegriffen wird. Die Entscheidung in der Mitte kommt gleich. [%cal Gc3e4] [%hint Welche Figur entwickelt sich und schützt schon deinen e-Bauern?] }
+3... Nf6 { Symmetrie: e4 und e5 sind gedeckt. Du bist am Zug und darfst sie brechen. [%cal Rf6e4] }
+4. Bb5 { Du greifst den Verteidiger von e5 an und drückst so auf die Mitte. [%cal Gb5c6,Gf3e5] [%hint Wer deckt e5? Nimm genau diese Figur ins Visier.] }
+( 4. g3 { Auch gut: Du fianchettierst den Läufer und hältst die Mitte ruhig. } )
+( 4. d4 { Auch gut: Schottisch öffnet die Mitte sofort. } )
+4... Nd4 { Rubinstein: Schwarz deckt e5 nicht, sondern greift deinen Lb5 an. [%cal Rd4b5] }
+5. Nxd4 { Du tauschst den starken Springer, dann gewinnt dein e-Bauer Tempo. [%cal Ge4e5] [%hint Welche Figur stört dich am meisten in der Mitte?] }
+( 5. Bc4 { Auch gut: Der Läufer wechselt auf die Diagonale nach f7. } )
+5... exd4 { Schwarz nimmt zurück, und der d4-Bauer greift den Sc3 an. [%cal Rd4c3] }
+6. e5 { Du lässt den Springer hängen und greifst selbst den Sf6 an. [%cal Ge5f6] [%hint Welcher Gegenangriff ist stärker als ein Rückzug?] }
+6... dxc3 { Schwarz nimmt. Jetzt wird auf beiden Seiten weitergeschlagen. [%cal Rc3d2] }
+7. exf6 { Erst den Springer: Der Bauer auf f6 droht fxg7. [%cal Gf6g7] [%hint Welches Schlagen droht gleich weiter?] }
+( 7. dxc3?? { 7...Se4 rettet den Springer, und mit ...c6 gerät dein Lb5 in Not. [%cal Rf6e4] } )
+7... Qxf6 { Die Dame nimmt und hält c3 auf b2 gerichtet. [%cal Rc3b2] }
+8. dxc3 { Du holst die Figur zurück und öffnest dem Lc1 den Weg. [%hint Welches Zurückschlagen öffnet deine Linien?] }
+8... Qe5+ { Schwarz gibt Schach und greift so auch den Lb5 an. [%cal Re5b5] }
+9. Qe2 { Die Dame pariert das Schach und deckt den Lb5. [%cal Ge2b5] [%hint Wie parierst du das Schach und schützt deinen Läufer?] }
+( 9. Be3?? { 9...Dxb5 nimmt deinen Läufer umsonst. [%cal Re5b5] } )
+( 9. Be2 { Auch gut: Du blockst mit dem Läufer und behältst die Damen. } )
+9... Qxe2+ { Schwarz tauscht die Damen und will ein ruhiges Endspiel. }
+10. Bxe2 { Von e2 aus kann der Läufer nach f3 und auf b7 zielen. [%cal Ge2f3] [%hint Womit nimmst du, um den Läufer neu aufzustellen?] }
+( 10. Kxe2 { Auch gut: Im Endspiel steht der König in der Mitte richtig. } )
 *

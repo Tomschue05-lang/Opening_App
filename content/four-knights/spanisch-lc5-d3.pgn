@@ -1,18 +1,23 @@
 [Event "Four Knights Game: Spanisch 4...Lc5 5.0-0 und 6.Lxc6"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit dem Königsbauern.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Springer mit Angriff auf e5.] }
-2... Nc6 { Schwarz deckt e5. }
-3. Nc3 { Das Vierspringerspiel: ruhig entwickeln, e4 gedeckt. [%hint Entwickle den Damenspringer, er deckt e4.] }
-3... Nf6 { Schwarz greift e4 an. Alle vier Springer sind im Spiel. }
-4. Bb5 { Spanischer Läufer: Druck auf den Sc6, der e5 deckt. [%cal Gb5c6] [%hint Der Läufer übt Druck auf den Verteidiger von e5 aus.] }
-4... Bc5 { Der Läufer zielt auf f2. [%cal Rc5f2] }
-5. O-O { Du rochierst, jetzt droht Lxc6 und Sxe5. [%cal Gb5c6,Gf3e5] [%hint Bring erst den König in Sicherheit.] }
-( 5. Bxc6 )
-5... O-O { Schwarz ist sicher. Droht nichts, du kannst auf e5 spielen. }
-6. Bxc6 { Du nimmst dem e5-Bauern seinen Verteidiger. [%cal Gc6b7] [%hint Tausche den Verteidiger von e5.] }
-6... dxc6 { Schwarz nimmt mit dem d-Bauern, damit der Lc8 frei wird. }
-7. d3 { Dein Bauer stützt e4 und öffnet den Lc1. [%cal Gd3e4] [%hint Sichere dein Zentrum ohne Eile.] }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer nimmt die Mitte und befreit zwei Figuren?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. Nf3 { Du greifst e5 an, Schwarz muss sofort reagieren. [%cal Gf3e5] [%hint Wie zwingst du Schwarz schon jetzt zu einer Antwort?] }
+2... Nc6 { Der Sc6 deckt e5. Dieser Verteidiger wird später dein Thema. [%cal Rc6e5] }
+3. Nc3 { Du deckst e4, bevor er angegriffen wird. Die Entscheidung in der Mitte kommt gleich. [%cal Gc3e4] [%hint Welche Figur entwickelt sich und schützt schon deinen e-Bauern?] }
+3... Nf6 { Symmetrie: e4 und e5 sind gedeckt. Du bist am Zug und darfst sie brechen. [%cal Rf6e4] }
+4. Bb5 { Du greifst den Verteidiger von e5 an und drückst so auf die Mitte. [%cal Gb5c6,Gf3e5] [%hint Wer deckt e5? Nimm genau diese Figur ins Visier.] }
+( 4. g3 { Auch gut: Du fianchettierst den Läufer und hältst die Mitte ruhig. } )
+( 4. d4 { Auch gut: Schottisch öffnet die Mitte sofort. } )
+4... Bc5 { Schwarz entwickelt aktiv und zielt auf f2. [%cal Rc5f2] }
+5. O-O { Der König geht in Sicherheit. Auf e5 kannst du gleich danach spielen. [%cal Gf3e5] [%hint Was tust du zuerst, solange f2 im Visier steht?] }
+( 5. Bxc6 { Auch gut: Du tauschst sofort auf c6. } )
+( 5. Nxe5 { Auch gut: Nach ...Sxe5 6.d4 holst du die Figur zurück. } )
+5... O-O { Schwarz rochiert und lässt dir die Wahl. }
+6. Bxc6 { Du tauschst den Verteidiger von e5 und gibst Schwarz einen Doppelbauern. [%csl Yc6] [%hint Wie bekommst du eine klare Struktur mit einem Ziel?] }
+( 6. Nxe5 { Auch gut, sogar etwas stärker: Nach ...Sxe5 7.d4 holst du die Figur zurück. } )
+6... dxc6 { Mit dem d-Bauern bekommt der Lc8 freie Bahn. }
+7. d3 { Du sicherst e4 und öffnest den Lc1. e5 läuft nicht weg. [%cal Gd3e4] [%hint Wie deckst du e4 und bringst den Damenläufer ins Spiel?] }
+( 7. Nxe5 { Spielbar, aber etwas ungenauer: ...Te8 8.Sf3 Sxe4 holt den Bauern zurück. } )
 *

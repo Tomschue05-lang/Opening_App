@@ -1,26 +1,32 @@
 [Event "Vierspringer: Doppelspanisch"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit dem Königsbauern.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Springer mit Angriff auf e5.] }
-2... Nc6 { Schwarz deckt e5. }
-3. Nc3 { Das Vierspringerspiel: ruhig entwickeln, e4 gedeckt. [%hint Entwickle den Damenspringer, er deckt e4.] }
-3... Nf6 { Schwarz greift e4 an. Alle vier Springer sind im Spiel. }
-4. Bb5 { Spanischer Läufer: Druck auf den Sc6, der e5 deckt. [%cal Gb5c6] [%hint Der Läufer übt Druck auf den Verteidiger von e5 aus.] }
-4... Bb4 { Schwarz macht dir alles nach und greift den Sc3 an. }
-5. O-O { Dein König ist sicher. Der Sc3 ist dadurch nicht mehr gefesselt. [%cal Gf1e1] [%hint Bring den König in Sicherheit.] }
-5... O-O { Schwarz ist sicher. }
-6. d3 { Ruhig: e4 gedeckt, Lg5 kommt. [%cal Gd3e4] [%hint Stütze e4 mit dem d-Bauern.] }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer nimmt die Mitte und befreit zwei Figuren?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. Nf3 { Du greifst e5 an, Schwarz muss sofort reagieren. [%cal Gf3e5] [%hint Wie zwingst du Schwarz schon jetzt zu einer Antwort?] }
+2... Nc6 { Der Sc6 deckt e5. Dieser Verteidiger wird später dein Thema. [%cal Rc6e5] }
+3. Nc3 { Du deckst e4, bevor er angegriffen wird. Die Entscheidung in der Mitte kommt gleich. [%cal Gc3e4] [%hint Welche Figur entwickelt sich und schützt schon deinen e-Bauern?] }
+3... Nf6 { Symmetrie: e4 und e5 sind gedeckt. Du bist am Zug und darfst sie brechen. [%cal Rf6e4] }
+4. Bb5 { Du greifst den Verteidiger von e5 an und drückst so auf die Mitte. [%cal Gb5c6,Gf3e5] [%hint Wer deckt e5? Nimm genau diese Figur ins Visier.] }
+( 4. g3 { Auch gut: Du fianchettierst den Läufer und hältst die Mitte ruhig. } )
+( 4. d4 { Auch gut: Schottisch öffnet die Mitte sofort. } )
+4... Bb4 { Schwarz spiegelt dich und greift den Sc3 an, den Verteidiger von e4. [%cal Rb4c3] }
+5. O-O { Erst den König sichern. Die Antwort auf ...Lxc3 kannst du später wählen. [%cal Gf1e1] [%hint Was fehlt deinem König noch, bevor die Mitte aufgeht?] }
+( 5. Nd5 { Auch gut: Der Springer weicht dem Läufer nach vorn aus. } )
+5... O-O { Auch Schwarz rochiert. Noch steht alles gespiegelt. }
+6. d3 { Du stützt e4 fest und öffnest dem Lc1 den Weg nach g5. [%cal Gd3e4,Gc1g5] [%hint Wie deckst du e4 und befreist zugleich den Damenläufer?] }
 ( 6. Bxc6 { Auch spielbar, hier lernst du den ruhigen Aufbau. } )
-6... d6 { Schwarz deckt e5 und öffnet dem Lc8 den Weg. }
-( 6... a6? { 7.Lxc6 bxc6 8.Sxe5 gewinnt den Bauern e5. Besser deckt ihn 6...d6. [%cal Rb5c6] } )
-7. Bg5 { Dein Läufer fesselt den Sf6 gegen die Dame. [%cal Gg5f6] [%hint Fessle den Springer gegen die Dame.] }
-7... Bxc3 { Schwarz tauscht, sonst springt dein Sc3 nach d5. }
-( 7... h6? { 8.Lxf6 gxf6 und 9.Lxc6 zerreißen die schwarzen Bauern. Besser tauscht Schwarz zuerst mit 7...Lxc3. [%cal Rg5f6] } )
-8. bxc3 { Das Läuferpaar ist die Entschädigung. [%hint Nimm mit dem b-Bauern zurück.] }
-8... Qe7 { Schwarz löst die Fesselung und bereitet Sd8-e6 vor. }
-9. Re1 { Turm auf die e-Linie, bereitet d4 vor. [%cal Ge1e5] [%hint Der Turm besetzt die e-Linie.] }
-9... Nd8 { Der Springer will nach e6 und dort deinen Lg5 angreifen. }
-10. d4 { Zentrum und Raum. [%cal Gd4e5] [%hint Stoß im Zentrum vor.] }
+6... d6 { Schwarz deckt e5 ein zweites Mal und öffnet dem Lc8 den Weg. [%cal Rd6e5] }
+( 6... a6? { 7.Lxc6 bxc6 8.Sxe5 gewinnt den Bauern, denn der einzige Verteidiger ist weg. [%cal Rb5c6] } )
+7. Bg5 { Jetzt fesselt der Läufer den Sf6 an die Dame, und Sd5 droht stark zu werden. [%cal Gg5f6,Gc3d5] [%hint Welche schwarze Figur steht vor der Dame?] }
+( 7. Nd5 { Spielbar, aber etwas ungenauer: 7...Sxd5 tauscht, und dein Druck ist weg. } )
+7... Bxc3 { Schwarz gibt den Läufer, damit dein Springer nicht nach d5 kommt. }
+( 7... h6? { 8.Lxf6 gxf6 zerreißt den Königsflügel, denn auf ...Dxf6 gabelt Sd5 Dame und Läufer. [%cal Rg5f6] } )
+8. bxc3 { Du behältst das Läuferpaar, und der c3-Bauer stützt später d4. [%cal Gc3d4] [%hint Mit welchem Zurückschlagen stärkst du deine Mitte?] }
+8... Qe7 { Die Dame räumt d8: So kann der Sc6 über d8 nach e6. [%cal Rc6d8,Rd8e6] }
+9. Re1 { Der Turm stellt sich hinter e4, damit du d4 in Ruhe durchsetzt. [%cal Ge1e4] [%hint Welche Figur stärkt deine Mitte vor dem Vorstoß?] }
+( 9. d4 { Auch gut: Du stößt sofort vor. } )
+9... Nd8 { Der Springer will nach e6 und dort deinen Lg5 angreifen. [%cal Rd8e6] }
+10. d4 { Genau dafür waren c3 und Te1 da: Du besetzt die Mitte. [%cal Gd4e5,Gc3d4] [%hint Alles ist vorbereitet. Welcher Stoß nimmt die Mitte?] }
+( 10. h3 { Auch gut: Du wartest und hältst Figuren von g4 fern. } )
 *

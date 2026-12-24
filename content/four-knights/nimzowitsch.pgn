@@ -1,24 +1,31 @@
 [Event "Vierspringer: Nimzowitsch-Variante"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit dem Königsbauern.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Springer mit Angriff auf e5.] }
-2... Nc6 { Schwarz deckt e5. }
-3. Nc3 { Das Vierspringerspiel: ruhig entwickeln, e4 gedeckt. [%hint Entwickle den Damenspringer, er deckt e4.] }
-3... Nf6 { Schwarz greift e4 an. Alle vier Springer sind im Spiel. }
-4. Bb5 { Spanischer Läufer: Druck auf den Sc6, der e5 deckt. [%cal Gb5c6] [%hint Der Läufer übt Druck auf den Verteidiger von e5 aus.] }
-4... Bb4 { Schwarz macht dir alles nach und greift den Sc3 an. }
-5. O-O { Dein König ist sicher. Der Sc3 ist dadurch nicht mehr gefesselt. [%cal Gf1e1] [%hint Bring den König in Sicherheit.] }
-5... O-O { Schwarz ist sicher. }
-6. Bxc6 { Doppelbauer auf c6 als Dauerschwäche. [%cal Gc6d7] [%hint Tausche Läufer gegen Springer und schwäche die Struktur.] }
-6... dxc6 { Schwarz nimmt mit dem d-Bauern und öffnet dem Lc8 den Weg. }
-7. Nxe5 { Der Bauer e5 hängt, Schwarz bekommt Aktivität. [%hint Der Bauer e5 ist nur scheinbar gedeckt.] }
-7... Re8 { Schwarz greift deinen Springer an. Droht: Txe5. [%cal Re8e5] }
-8. Nd3 { Der Springer weicht aus und deckt f2. [%cal Gd3f2] [%hint Der Springer weicht aus und deckt f2.] }
-8... Bxc3 { Schwarz nimmt den Verteidiger von e4. }
-9. dxc3 { Lieber der d-Bauer: Das Zentrum bleibt offen für die Dame. [%hint Nimm zurück und halte das Zentrum offen.] }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer nimmt die Mitte und befreit zwei Figuren?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. Nf3 { Du greifst e5 an, Schwarz muss sofort reagieren. [%cal Gf3e5] [%hint Wie zwingst du Schwarz schon jetzt zu einer Antwort?] }
+2... Nc6 { Der Sc6 deckt e5. Dieser Verteidiger wird später dein Thema. [%cal Rc6e5] }
+3. Nc3 { Du deckst e4, bevor er angegriffen wird. Die Entscheidung in der Mitte kommt gleich. [%cal Gc3e4] [%hint Welche Figur entwickelt sich und schützt schon deinen e-Bauern?] }
+3... Nf6 { Symmetrie: e4 und e5 sind gedeckt. Du bist am Zug und darfst sie brechen. [%cal Rf6e4] }
+4. Bb5 { Du greifst den Verteidiger von e5 an und drückst so auf die Mitte. [%cal Gb5c6,Gf3e5] [%hint Wer deckt e5? Nimm genau diese Figur ins Visier.] }
+( 4. g3 { Auch gut: Du fianchettierst den Läufer und hältst die Mitte ruhig. } )
+( 4. d4 { Auch gut: Schottisch öffnet die Mitte sofort. } )
+4... Bb4 { Schwarz spiegelt dich und greift den Sc3 an, den Verteidiger von e4. [%cal Rb4c3] }
+5. O-O { Erst den König sichern. Die Antwort auf ...Lxc3 kannst du später wählen. [%cal Gf1e1] [%hint Was fehlt deinem König noch, bevor die Mitte aufgeht?] }
+( 5. Nd5 { Auch gut: Der Springer weicht dem Läufer nach vorn aus. } )
+5... O-O { Auch Schwarz rochiert. Noch steht alles gespiegelt. }
+6. Bxc6 { Du nimmst e5 den Verteidiger und gibst Schwarz einen Doppelbauern. [%cal Gf3e5] [%csl Yc6] [%hint Welche Figur deckt e5? Tausche sie ab.] }
+6... dxc6 { Mit dem d-Bauern bekommt der Lc8 freie Bahn. }
+7. Nxe5 { Der Bauer ist ungedeckt. Schwarz holt sich dafür e4 zurück. [%csl Ye5] [%hint Was hat der Tausch auf c6 ungedeckt gelassen?] }
+( 7. d3 { Auch gut: Du verzichtest auf den Bauern und hältst e4 fest. } )
+7... Re8 { Der Turm greift den Se5 an und schaut durch ihn auf e4. [%cal Re8e5] }
+8. Nd3 { Der Springer weicht aus und greift dabei den Lb4 an. [%cal Gd3b4] [%hint Wohin weichst du aus und stellst selbst eine Drohung auf?] }
+( 8. Nf3 { Auch gut: Der Springer geht zurück nach Hause. } )
+8... Bxc3 { Schwarz gibt den Läufer, um den Verteidiger von e4 zu entfernen. [%cal Rf6e4] }
+9. dxc3 { Der d-Bauer öffnet die d-Linie und gibt dem Lc1 mehr Platz. [%hint Welches Zurückschlagen befreit Dame und Läufer?] }
+( 9. bxc3 { Spielbar, aber etwas ungenauer: Deine Figuren kommen so schlechter heraus. } )
 9... Nxe4 { Schwarz holt den Bauern zurück. }
-10. Qf3 { Die Dame greift den Se4 an. Droht: Dxe4. [%cal Gf3e4] [%hint Greif den Springer mit der Dame an.] }
-10... Nd6 { Der Springer weicht der Dame aus und steht auf d6 sicher. }
+10. Qf3 { Die Dame greift den Se4 an, bevor er sich festsetzt. [%cal Gf3e4] [%hint Welche Figur kann den Springer sofort angreifen?] }
+( 10. Re1 { Auch gut: Der Turm fesselt den Se4 an den Te8. } )
+10... Nd6 { Der Springer weicht aus und bleibt auf d6 nützlich. }
 *

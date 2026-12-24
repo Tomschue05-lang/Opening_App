@@ -1,23 +1,26 @@
 [Event "Vierspringer: Janowski-Variante"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit dem Königsbauern.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Springer mit Angriff auf e5.] }
-2... Nc6 { Schwarz deckt e5. }
-3. Nc3 { Das Vierspringerspiel: ruhig entwickeln, e4 gedeckt. [%hint Entwickle den Damenspringer, er deckt e4.] }
-3... Nf6 { Schwarz greift e4 an. Alle vier Springer sind im Spiel. }
-4. Bb5 { Spanischer Läufer: Druck auf den Sc6, der e5 deckt. [%cal Gb5c6] [%hint Der Läufer übt Druck auf den Verteidiger von e5 aus.] }
-4... Bb4 { Schwarz macht dir alles nach und greift den Sc3 an. }
-5. O-O { Dein König ist sicher. Der Sc3 ist dadurch nicht mehr gefesselt. [%cal Gf1e1] [%hint Bring den König in Sicherheit.] }
-5... O-O { Schwarz ist sicher. }
-6. d3 { Ruhig: e4 gedeckt, Lg5 kommt. [%cal Gd3e4] [%hint Stütze e4 mit dem d-Bauern.] }
-6... Bxc3 { Schwarz tauscht sofort, damit d5 möglich wird. }
-( 6... a6? { 7.Lxc6 bxc6 8.Sxe5 gewinnt den Bauern e5. Besser tauscht Schwarz zuerst mit 6...Lxc3. [%cal Rb5c6] } )
-7. bxc3 { Du nimmst zurück und stützt d4. Droht: Lxc6 mit Bauerngewinn auf e5. [%cal Gb5c6] [%hint Nimm mit dem b-Bauern zurück.] }
-7... d6 { Schwarz deckt e5. }
-8. Re1 { Turm auf die e-Linie, d4 und e5 folgen. [%cal Ge1e5] [%hint Der Turm besetzt die e-Linie.] }
-8... Ne7 { Der Springer geht nach g6 und lässt den Läufer ins Leere schauen. }
-9. d4 { Das Zentrum wird besetzt. [%cal Gd4e5] [%hint Stoß im Zentrum vor.] }
-9... Ng6 { Der Springer deckt e5 und schaut nach f4. }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer nimmt die Mitte und befreit zwei Figuren?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. Nf3 { Du greifst e5 an, Schwarz muss sofort reagieren. [%cal Gf3e5] [%hint Wie zwingst du Schwarz schon jetzt zu einer Antwort?] }
+2... Nc6 { Der Sc6 deckt e5. Dieser Verteidiger wird später dein Thema. [%cal Rc6e5] }
+3. Nc3 { Du deckst e4, bevor er angegriffen wird. Die Entscheidung in der Mitte kommt gleich. [%cal Gc3e4] [%hint Welche Figur entwickelt sich und schützt schon deinen e-Bauern?] }
+3... Nf6 { Symmetrie: e4 und e5 sind gedeckt. Du bist am Zug und darfst sie brechen. [%cal Rf6e4] }
+4. Bb5 { Du greifst den Verteidiger von e5 an und drückst so auf die Mitte. [%cal Gb5c6,Gf3e5] [%hint Wer deckt e5? Nimm genau diese Figur ins Visier.] }
+( 4. g3 { Auch gut: Du fianchettierst den Läufer und hältst die Mitte ruhig. } )
+( 4. d4 { Auch gut: Schottisch öffnet die Mitte sofort. } )
+4... Bb4 { Schwarz spiegelt dich und greift den Sc3 an, den Verteidiger von e4. [%cal Rb4c3] }
+5. O-O { Erst den König sichern. Die Antwort auf ...Lxc3 kannst du später wählen. [%cal Gf1e1] [%hint Was fehlt deinem König noch, bevor die Mitte aufgeht?] }
+( 5. Nd5 { Auch gut: Der Springer weicht dem Läufer nach vorn aus. } )
+5... O-O { Auch Schwarz rochiert. Noch steht alles gespiegelt. }
+6. d3 { Du stützt e4 fest und öffnest dem Lc1 den Weg nach g5. [%cal Gd3e4,Gc1g5] [%hint Wie deckst du e4 und befreist zugleich den Damenläufer?] }
+6... Bxc3 { Schwarz tauscht sofort, damit dein Sc3 nie nach d5 kommt. }
+( 6... a6? { 7.Lxc6 bxc6 8.Sxe5 gewinnt den Bauern, denn der einzige Verteidiger ist weg. [%cal Rb5c6] } )
+7. bxc3 { Der Bauer stützt d4, und Lxc6 mit Sxe5 droht wieder. [%cal Gc3d4,Gb5c6] [%hint Welches Zurückschlagen hilft deiner Mitte?] }
+7... d6 { Schwarz deckt e5 und baut sich fest auf. [%cal Rd6e5] }
+8. Re1 { Der Turm stützt e4 und wartet darauf, dass d4 die e-Linie öffnet. [%cal Ge1e4] [%hint Welche Figur sollte hinter e4 stehen, bevor d4 kommt?] }
+8... Ne7 { Der Springer geht nach g6, und dein Lb5 verliert sein Ziel. }
+9. d4 { Jetzt nimmst du die Mitte. Die c-Bauern geben dir dafür Halt. [%cal Gd4e5] [%hint Womit forderst du den Bauern e5 heraus?] }
+9... Ng6 { Natürlich, aber ungenau: Nach 10.dxe5 dxe5 trifft La3 den Turm f8. [%cal Rg6e5] }
 *

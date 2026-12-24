@@ -1,19 +1,26 @@
 [Event "Vierspringer: Italienisch 4.Lc4"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit dem Königsbauern.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Springer mit Angriff auf e5.] }
-2... Nc6 { Schwarz deckt e5. }
-3. Nc3 { Das Vierspringerspiel: ruhig entwickeln, e4 gedeckt. [%hint Entwickle den Damenspringer, er deckt e4.] }
-3... Nf6 { Schwarz greift e4 an. Alle vier Springer sind im Spiel. }
-4. Bc4 { Der Läufer zielt auf f7. Schwarz kann aber mit ...Sxe4 kontern. [%cal Gc4f7] [%hint Der Läufer zielt auf f7.] }
-4... Nxe4 { Der bekannte Gabeltrick: Schwarz gewinnt den Springer mit d5 zurück. Droht: Sxc3. [%cal Re4c3] }
-5. Nxe4 { Du nimmst. Die Gabel d5 ist nicht schlimm. [%cal Gc4d3] [%hint Hol die Figur zurück.] }
-5... d5 { Die Gabel: Läufer und Springer hängen. Droht: dxe4. [%cal Rd5e4] }
-6. Bd3 { Der Läufer weicht der Gabel aus. Nach ...dxe4 nimmst du zurück, das Material ist gleich. [%cal Gd3e4] [%hint Der Läufer zieht sich aktiv zurück.] }
-6... dxe4 { Schwarz holt die Figur zurück. Droht: exd3. [%cal Re4d3] }
-7. Bxe4 { Du nimmst zurück. Dein Läufer steht stark und zielt auf c6 und h7. [%cal Ge4c6] [%hint Hol den Bauern mit dem Läufer zurück.] }
-7... Bd6 { Schwarz deckt e5. }
-8. O-O { Rochade, später d4. [%cal Gd2d4] [%hint Bring den König in Sicherheit.] }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer nimmt die Mitte und befreit zwei Figuren?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. Nf3 { Du greifst e5 an, Schwarz muss sofort reagieren. [%cal Gf3e5] [%hint Wie zwingst du Schwarz schon jetzt zu einer Antwort?] }
+2... Nc6 { Der Sc6 deckt e5. Dieser Verteidiger wird später dein Thema. [%cal Rc6e5] }
+3. Nc3 { Du deckst e4, bevor er angegriffen wird. Die Entscheidung in der Mitte kommt gleich. [%cal Gc3e4] [%hint Welche Figur entwickelt sich und schützt schon deinen e-Bauern?] }
+3... Nf6 { Symmetrie: e4 und e5 sind gedeckt. Du bist am Zug und darfst sie brechen. [%cal Rf6e4] }
+4. Bc4 { Der Läufer zielt auf f7. Dafür erlaubst du den Gabeltrick ...Sxe4. [%cal Gc4f7,Rf6e4] [%hint Welches Feld neben dem schwarzen König ist am schwächsten?] }
+( 4. g3 { Auch gut: Du fianchettierst den Läufer und hältst die Mitte ruhig. } )
+( 4. d4 { Auch gut: Schottisch öffnet die Mitte sofort. } )
+( 4. Bb5 { Auch gut: Spanisch greift den Verteidiger von e5 an. } )
+4... Nxe4 { Der Gabeltrick: Schwarz gibt den Springer und holt ihn mit ...d5 zurück. [%cal Rd7d5] }
+5. Nxe4 { Du nimmst die Figur. Die Gabel ...d5 kostet dich kein Material. [%hint Nimmst du an, was Schwarz dir anbietet?] }
+( 5. Bxf7+? { 5...Kxf7 6.Sxe4 d5, und Schwarz hat Mitte und Läuferpaar. } )
+( 5. O-O?! { 5...Sxc3 6.dxc3, und du hast einfach einen Bauern weniger. } )
+5... d5 { Die Gabel: Der Bauer greift Läufer und Springer an. [%cal Rd5c4,Rd5e4] }
+6. Bd3 { Du deckst den Se4, sodass du nach ...dxe4 zurückschlägst. [%cal Gd3e4] [%hint Wie bleibt nach ...dxe4 eine Figur von dir auf e4?] }
+( 6. Bxd5? { 6...Dxd5, und Schwarz hat Läuferpaar und eine aktive Dame. } )
+6... dxe4 { Schwarz holt die Figur zurück und greift den Ld3 an. [%cal Re4d3] }
+7. Bxe4 { Vom Zentrum aus schaut der Läufer auf c6 und h7. [%cal Ge4c6,Ge4h7] [%hint Womit nimmst du zurück und stellst dich aktiv auf?] }
+7... Bd6 { Schwarz deckt e5 und macht die Rochade frei. [%cal Rd6e5] }
+8. O-O { Erst den König sichern, dann mit c3 und d4 die Mitte nehmen. [%cal Gd2d4] [%hint Was kommt, bevor du die Mitte öffnest?] }
+( 8. d4 { Auch gut: Du greifst e5 sofort an. } )
 *
