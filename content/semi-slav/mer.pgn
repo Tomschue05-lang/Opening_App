@@ -1,0 +1,29 @@
+[Event "Semi-Slav Defense: 5.e3 Sbd7 6.Ld3 dxc4 7.Lxc4 b5 8.Ld3"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 an. [%cal Rc4d5] }
+2... c6 { Du stützt d5 mit dem c-Bauern. [%cal Gc6d5] [%hint Stütz d5, ohne den e-Bauern zu ziehen.] }
+3. Nf3 { Weiß entwickelt. [%cal Rf3e5] }
+3... Nf6 { Du bewachst e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+4. Nc3 { Weiß greift d5 noch einmal an. [%cal Rc3d5] }
+4... e6 { Das Halbslawische: Dein Zentrum steht fest, ...dxc4 mit ...b5 droht. [%cal Gd5c4,Ge6d5] [%hint Stütz d5 ein zweites Mal.] }
+5. e3 { Weiß deckt c4. [%cal Rf1c4] }
+5... Nbd7 { Du bereitest ...e5 und ...c5 vor. [%cal Ge6e5] [%hint Entwickle den Damenspringer.] }
+6. Bd3 { Weiß zieht den Läufer, gleich zieht er noch einmal. [%cal Rd3h7] }
+6... dxc4 { Jetzt kostet das Zurücknehmen einen zweiten Läuferzug. [%cal Gc4d3] [%hint Nimm, sobald der Läufer gezogen hat.] }
+7. Bxc4 { Der Läufer zieht zum zweiten Mal. [%cal Rc4e6] }
+7... b5 { Du gewinnst Tempo und Raum. [%cal Gb5c4,Gc8b7] [%hint Greif den Läufer c4 an.] }
+8. Bd3 { Der Läufer zielt auf h7 und stützt e4. [%cal Rd3h7] }
+8... Bb7 { Dein Läufer wartet auf ...c5. [%cal Gb7c6] [%hint Stell den Läufer auf die lange Diagonale.] }
+9. O-O { Weiß rochiert. [%cal Rf1e1] }
+9... a6 { Du deckst b5, damit ...c5 geht. [%cal Ga6b5] [%hint Decke den Bauern b5.] }
+10. e4 { Weiß droht e5. [%cal Re4e5] }
+10... c5 { Du brichst das Zentrum rechtzeitig auf. [%cal Gc5d4,Gb7e4] [%hint Greif sofort d4 an.] }
+( 10... Be7? { 11.e5 vertreibt deinen Springer, und ...c5 kommt zu spät. Greif sofort d4 an. [%cal Re4e5] } )
+11. d5 { Weiß stößt vor. [%cal Rd5e6] }
+11... Qc7 { Deine Dame bewacht e5. [%cal Gc7e5] [%hint Bring die Dame von der d-Linie weg.] }
+12. dxe6 { Weiß öffnet die Mitte. [%cal Re6f7] }
+12... fxe6 { Dein Bauer e6 bewacht d5. [%cal Ge6d5,Gc7e5] [%hint Nimm mit dem f-Bauern zurück.] }
+*

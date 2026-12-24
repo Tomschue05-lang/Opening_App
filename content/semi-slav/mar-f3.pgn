@@ -1,0 +1,21 @@
+[Event "Semi-Slav Defense: 4.e4 dxe4 5.f3 Lb4 6.fxe4 Dh4+ 7.g3? Dxe4+"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 an. [%cal Rc4d5] }
+2... c6 { Du stützt d5 mit dem c-Bauern. [%cal Gc6d5] [%hint Stütz d5, ohne den e-Bauern zu ziehen.] }
+3. Nc3 { Weiß entwickelt den Damenspringer zuerst. [%cal Rc3d5] }
+3... e6 { Die Dreieck-Stellung: ...dxc4 mit ...b5 wird zur echten Drohung. [%cal Gd5c4] [%hint Stütz d5 ein zweites Mal.] }
+4. e4 { Das Marshall-Gambit: Weiß opfert einen Bauern für Angriff. [%cal Re4e5] }
+4... dxe4 { Du nimmst an. [%cal Ge4c3] [%hint Nimm auf e4.] }
+5. f3 { Weiß opfert weiter und schwächt seinen König. [%cal Rf3e4] }
+5... Bb4 { Du fesselst c3 und drohst ...Dh4+. [%cal Gb4c3,Gd8h4] [%hint Fessle den Springer c3.] }
+6. fxe4 { Weiß nimmt und öffnet die Diagonale. [%cal Re4e5] }
+6... Qh4+ { Das Schach trifft den offenen König. [%cal Gh4e1,Gh4e4] [%hint Gib Schach auf der offenen Diagonale.] }
+( 6... Nf6? { 7.e5 vertreibt den Springer. Gib zuerst Schach. [%cal Re4e5] } )
+7. g3 { Sechs von zehn Gegnern blocken so und verlieren den Turm. [%cal Rg3h4] }
+7... Qxe4+ { Die Dame greift König und Turm an. [%cal Ge4e1,Ge4h1] [%hint Nimm mit Doppelangriff.] }
+8. Qe2 { Weiß blockt. [%cal Re2e4] }
+8... Qxh1 { Du hast einen Turm gewonnen. [%cal Gh1g1] [%hint Nimm den Turm.] }
+*

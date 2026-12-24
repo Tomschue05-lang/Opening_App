@@ -1,0 +1,18 @@
+[Event "Semi-Slav Defense: 4.Sf3 dxc4 5.e3 b5 6.Le2 Lb7"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 an. [%cal Rc4d5] }
+2... c6 { Du stützt d5 mit dem c-Bauern. [%cal Gc6d5] [%hint Stütz d5, ohne den e-Bauern zu ziehen.] }
+3. Nc3 { Weiß entwickelt den Damenspringer zuerst. [%cal Rc3d5] }
+3... e6 { Die Dreieck-Stellung: ...dxc4 mit ...b5 wird zur echten Drohung. [%cal Gd5c4] [%hint Stütz d5 ein zweites Mal.] }
+4. Nf3 { Weiß lässt c4 ungedeckt. [%cal Rf3e5] }
+4... dxc4 { Die Noteboom-Variante: Du nimmst und hältst. [%cal Gb7b5] [%hint Nimm auf c4.] }
+5. e3 { Weiß greift c4 an. [%cal Rf1c4] }
+5... b5 { Du hältst den Mehrbauern. [%cal Gb5c4] [%hint Decke den Bauern c4.] }
+6. Be2 { Weiß greift b5 nicht an. [%cal Re1g1] }
+6... Bb7 { Du stützt c6. [%cal Gb7c6] [%hint Stell den Läufer auf die lange Diagonale.] }
+7. O-O { Weiß rochiert. [%cal Re3e4] }
+7... Nf6 { Du hast einen gesunden Mehrbauern. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+*

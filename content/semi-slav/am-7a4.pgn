@@ -1,0 +1,22 @@
+[Event "Semi-Slav Defense: 5.Lg5 h6 6.Lh4 dxc4 7.a4 Lb4 8.e3 b5"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 an. [%cal Rc4d5] }
+2... c6 { Du stützt d5 mit dem c-Bauern. [%cal Gc6d5] [%hint Stütz d5, ohne den e-Bauern zu ziehen.] }
+3. Nf3 { Weiß entwickelt. [%cal Rf3e5] }
+3... Nf6 { Du bewachst e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+4. Nc3 { Weiß greift d5 noch einmal an. [%cal Rc3d5] }
+4... e6 { Das Halbslawische: Dein Zentrum steht fest, ...dxc4 mit ...b5 droht. [%cal Gd5c4,Ge6d5] [%hint Stütz d5 ein zweites Mal.] }
+5. Bg5 { Weiß fesselt deinen Springer. [%cal Rg5f6] }
+5... h6 { Du stellst die Frage: tauschen oder gejagt werden? [%cal Gh6g5] [%hint Frag den Läufer.] }
+6. Bh4 { Weiß behält die Fesselung und lässt c4 los. [%cal Rh4f6] }
+6... dxc4 { Du nimmst den Bauern und kannst ihn halten. [%cal Gb7b5] [%hint Nimm auf c4.] }
+7. a4 { Weiß verhindert ...b5, scheinbar. [%cal Ra4b5] }
+7... Bb4 { Der Läufer fesselt c3, dann geht ...b5 doch. [%cal Gb4c3] [%hint Fessle den Springer c3.] }
+8. e3 { Weiß greift c4 an. [%cal Rf1c4] }
+8... b5 { Du hältst den Bauern. [%cal Gb5c4] [%hint Decke den Bauern c4.] }
+( 8... g5? { 9.Lg3 und Lxc4 holt den Bauern, dein König steht offen. Decke c4. [%cal Rh4g3] } )
+( 8... O-O?! { 9.Lxc4 holt den Bauern. Decke c4. [%cal Rf1c4] } )
+*

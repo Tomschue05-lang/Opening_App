@@ -1,0 +1,31 @@
+[Event "Semi-Slav Defense: 5.Lg5 h6 6.Lh4 dxc4 7.e4 g5 8.Lg3 b5 9.Le2"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 an. [%cal Rc4d5] }
+2... c6 { Du stützt d5 mit dem c-Bauern. [%cal Gc6d5] [%hint Stütz d5, ohne den e-Bauern zu ziehen.] }
+3. Nf3 { Weiß entwickelt. [%cal Rf3e5] }
+3... Nf6 { Du bewachst e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+4. Nc3 { Weiß greift d5 noch einmal an. [%cal Rc3d5] }
+4... e6 { Das Halbslawische: Dein Zentrum steht fest, ...dxc4 mit ...b5 droht. [%cal Gd5c4,Ge6d5] [%hint Stütz d5 ein zweites Mal.] }
+5. Bg5 { Weiß fesselt deinen Springer. [%cal Rg5f6] }
+5... h6 { Du stellst die Frage: tauschen oder gejagt werden? [%cal Gh6g5] [%hint Frag den Läufer.] }
+6. Bh4 { Weiß behält die Fesselung und lässt c4 los. [%cal Rh4f6] }
+6... dxc4 { Du nimmst den Bauern und kannst ihn halten. [%cal Gb7b5] [%hint Nimm auf c4.] }
+7. e4 { Weiß nimmt die Mitte. [%cal Re4e5] }
+7... g5 { Die Fesselung endet, bevor e5 kommt. [%cal Gg5h4] [%hint Löse die Fesselung mit dem g-Bauern.] }
+8. Bg3 { Der Läufer weicht aus. [%cal Rg3b8] }
+8... b5 { Du hältst den Mehrbauern. [%cal Gb5c4] [%hint Decke den Bauern c4.] }
+9. Be2 { Weiß entwickelt und setzt auf seine Mitte. [%cal Re2c4] }
+9... Bb7 { Du stützt c6 und schaust auf e4. [%cal Gb7e4] [%hint Stell den Läufer auf die lange Diagonale.] }
+( 9... Bd6? { 10.e5 gabelt Läufer und Springer. Entwickle nach b7. [%cal Re4e5] } )
+10. O-O { Weiß rochiert. [%cal Rf1e1] }
+10... Nbd7 { Du bewachst e5. [%cal Gd7e5] [%hint Entwickle den Damenspringer.] }
+( 10... Bd6? { 11.e5 gabelt Läufer und Springer. Bewache e5 zuerst. [%cal Re4e5] } )
+11. Ne5 { Der Springer schaut auf f7. [%cal Re5f7] }
+11... Bg7 { Du schützt deinen Königsflügel. [%cal Gg7e5] [%hint Stell den Läufer hinter den g-Bauern.] }
+( 11... Bd6? { 12.Sxd7 Dxd7 13.e5 gabelt wieder. Stell den Läufer nach g7. [%cal Re5d7] } )
+12. Nxd7 { Weiß tauscht. [%cal Rd7f6] }
+12... Nxd7 { Dein Läufer g7 drückt auf d4. [%cal Gg7d4] [%hint Nimm mit dem Springer zurück.] }
+*

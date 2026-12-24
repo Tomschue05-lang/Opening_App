@@ -1,0 +1,21 @@
+[Event "Semi-Slav Defense: 5.Sxe4 Lb4+ 6.Sc3 c5 7.d5? Sf6"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 an. [%cal Rc4d5] }
+2... c6 { Du stützt d5 mit dem c-Bauern. [%cal Gc6d5] [%hint Stütz d5, ohne den e-Bauern zu ziehen.] }
+3. Nc3 { Weiß entwickelt den Damenspringer zuerst. [%cal Rc3d5] }
+3... e6 { Die Dreieck-Stellung: ...dxc4 mit ...b5 wird zur echten Drohung. [%cal Gd5c4] [%hint Stütz d5 ein zweites Mal.] }
+4. e4 { Das Marshall-Gambit: Weiß opfert einen Bauern für Angriff. [%cal Re4e5] }
+4... dxe4 { Du nimmst an. [%cal Ge4c3] [%hint Nimm auf e4.] }
+5. Nxe4 { Weiß nimmt zurück. [%cal Re4d6] }
+5... Bb4+ { Das Schach stellt die Frage. [%cal Gb4e1] [%hint Gib Schach mit dem Läufer.] }
+6. Nc3 { Weiß spielt ruhig ohne Opfer. [%cal Rc3b5] }
+6... c5 { Du greifst d4 an. [%cal Gc5d4] [%hint Greif d4 mit dem c-Bauern an.] }
+7. d5 { Vier von zehn Gegnern ziehen vorbei. [%cal Rd5e6] }
+7... Nf6 { Du greifst d5 an. [%cal Gf6d5] [%hint Entwickle mit Angriff auf d5.] }
+8. Nf3 { Weiß entwickelt. [%cal Rf3e5] }
+8... O-O { Jetzt droht ...exd5 mit offener e-Linie. [%cal Gf8e8,Ge6d5] [%hint Rochiere.] }
+( 8... Ne4? { 9.Dc2 greift den Springer an. Rochiere zuerst. [%cal Rd1c2] } )
+*

@@ -1,0 +1,24 @@
+[Event "Semi-Slav Defense: 7.Lxc4 b5 8.Lxb5? cxb5 9.Sxb5 Da5+"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 an. [%cal Rc4d5] }
+2... c6 { Du stützt d5 mit dem c-Bauern. [%cal Gc6d5] [%hint Stütz d5, ohne den e-Bauern zu ziehen.] }
+3. Nf3 { Weiß entwickelt. [%cal Rf3e5] }
+3... Nf6 { Du bewachst e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+4. Nc3 { Weiß greift d5 noch einmal an. [%cal Rc3d5] }
+4... e6 { Das Halbslawische: Dein Zentrum steht fest, ...dxc4 mit ...b5 droht. [%cal Gd5c4,Ge6d5] [%hint Stütz d5 ein zweites Mal.] }
+5. e3 { Weiß deckt c4. [%cal Rf1c4] }
+5... Nbd7 { Du bereitest ...e5 und ...c5 vor. [%cal Ge6e5] [%hint Entwickle den Damenspringer.] }
+6. Bd3 { Weiß zieht den Läufer, gleich zieht er noch einmal. [%cal Rd3h7] }
+6... dxc4 { Jetzt kostet das Zurücknehmen einen zweiten Läuferzug. [%cal Gc4d3] [%hint Nimm, sobald der Läufer gezogen hat.] }
+7. Bxc4 { Der Läufer zieht zum zweiten Mal. [%cal Rc4e6] }
+7... b5 { Du gewinnst Tempo und Raum. [%cal Gb5c4,Gc8b7] [%hint Greif den Läufer c4 an.] }
+8. Bxb5 { Weiß opfert für zwei Bauern. [%cal Rb5c6] }
+8... cxb5 { Nimm an, es reicht nicht. [%cal Gb5b4] [%hint Nimm den Läufer.] }
+9. Nxb5 { Der Springer schaut auf d6 und c7. [%cal Rb5d6,Rb5c7] }
+9... Qa5+ { Das Schach greift auch den Springer an. [%cal Ga5e1,Ga5b5] [%hint Gib Schach und greif b5 an.] }
+10. Nc3 { Der Springer muss zurück. [%cal Rc3d5] }
+10... Ba6 { Weiß darf nicht rochieren. [%cal Ga6f1] [%hint Nimm Weiß die Rochade.] }
+*

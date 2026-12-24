@@ -1,0 +1,26 @@
+[Event "Semi-Slav Defense: 5.Lf4 dxc4 6.e3 b5 7.a4 Lb4 8.axb5 cxb5"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 an. [%cal Rc4d5] }
+2... c6 { Du stützt d5 mit dem c-Bauern. [%cal Gc6d5] [%hint Stütz d5, ohne den e-Bauern zu ziehen.] }
+3. Nf3 { Weiß entwickelt. [%cal Rf3e5] }
+3... Nf6 { Du bewachst e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+4. Nc3 { Weiß greift d5 noch einmal an. [%cal Rc3d5] }
+4... e6 { Das Halbslawische: Dein Zentrum steht fest, ...dxc4 mit ...b5 droht. [%cal Gd5c4,Ge6d5] [%hint Stütz d5 ein zweites Mal.] }
+5. Bf4 { Der Läufer deckt c4 nicht. [%cal Rf4b8] }
+5... dxc4 { Du nimmst und hältst den Bauern. [%cal Gb7b5] [%hint Nimm auf c4.] }
+6. e3 { Weiß greift c4 an. [%cal Rf1c4] }
+6... b5 { Du deckst. [%cal Gb5c4] [%hint Decke den Bauern c4.] }
+( 6... Bb4? { 7.Lxc4 holt den Bauern. Decke c4. [%cal Rf1c4] } )
+( 6... Bd6? { 7.Lxd6 Dxd6 8.Lxc4 holt den Bauern. Decke c4. [%cal Rf4d6] } )
+7. a4 { Weiß greift b5 an. [%cal Ra4b5] }
+7... Bb4 { Du fesselst den Angreifer von b5. [%cal Gb4c3] [%hint Fessle den Springer c3.] }
+( 7... a6?! { 8.axb5 cxb5 9.Sxb5 holt den Bauern, dein a-Bauer ist gefesselt. Fessle c3. [%cal Ra4b5] } )
+8. axb5 { Weiß nimmt. [%cal Rb5c6] }
+8... cxb5 { Deine Bauern bleiben verbunden. [%cal Gb5c4] [%hint Nimm mit dem c-Bauern zurück.] }
+9. Be2 { Weiß entwickelt. [%cal Re2c4] }
+9... Bb7 { Du beherrschst e4 und deckst a8. [%cal Gb7e4,Gb7g2] [%hint Stell den Läufer auf die lange Diagonale.] }
+( 9... Ne4?! { 10.Dc2 greift den Springer an. Entwickle zuerst den Läufer. [%cal Rd1c2] } )
+*

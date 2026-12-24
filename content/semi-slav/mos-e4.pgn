@@ -1,0 +1,24 @@
+[Event "Semi-Slav Defense: 6.Lxf6 Dxf6 7.e4 dxe4 8.Sxe4 Lb4+ 9.Ke2"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 an. [%cal Rc4d5] }
+2... c6 { Du stützt d5 mit dem c-Bauern. [%cal Gc6d5] [%hint Stütz d5, ohne den e-Bauern zu ziehen.] }
+3. Nf3 { Weiß entwickelt. [%cal Rf3e5] }
+3... Nf6 { Du bewachst e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+4. Nc3 { Weiß greift d5 noch einmal an. [%cal Rc3d5] }
+4... e6 { Das Halbslawische: Dein Zentrum steht fest, ...dxc4 mit ...b5 droht. [%cal Gd5c4,Ge6d5] [%hint Stütz d5 ein zweites Mal.] }
+5. Bg5 { Weiß fesselt deinen Springer. [%cal Rg5f6] }
+5... h6 { Du stellst die Frage: tauschen oder gejagt werden? [%cal Gh6g5] [%hint Frag den Läufer.] }
+6. Bxf6 { Weiß tauscht und spielt auf Entwicklung. [%cal Rf6d8] }
+6... Qxf6 { Du hast das Läuferpaar. [%cal Gf6d4] [%hint Nimm mit der Dame zurück.] }
+7. e4 { Weiß öffnet die Mitte. [%cal Re4d5] }
+7... dxe4 { Du nimmst. [%cal Ge4f3] [%hint Nimm auf e4.] }
+8. Nxe4 { Der Springer greift deine Dame an. [%cal Re4f6] }
+8... Bb4+ { Das Schach kommt der Dame zuvor. [%cal Gb4e1] [%hint Gib Schach, statt die Dame zu ziehen.] }
+( 8... Qd8? { Spielbar, doch 9.Dd2 lässt Weiß bequem lang rochieren. Gib Schach. [%cal Rd1d2] } )
+( 8... Qe7? { 9.Dc2 gibt Weiß Raum und Ruhe. Gib zuerst Schach. [%cal Rd1c2] } )
+9. Ke2 { Der König bleibt in der Mitte. [%cal Re4f6] }
+9... Qe7 { Die Dame weicht aus, Weiß kann nicht mehr rochieren. [%cal Ge7b4] [%hint Bring die Dame in Sicherheit und decke b4.] }
+*

@@ -1,0 +1,27 @@
+[Event "Semi-Slav Defense: 7.Lxb4 Dxe4+ 8.Le2 Sa6 9.La5 b6"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 an. [%cal Rc4d5] }
+2... c6 { Du stützt d5 mit dem c-Bauern. [%cal Gc6d5] [%hint Stütz d5, ohne den e-Bauern zu ziehen.] }
+3. Nc3 { Weiß entwickelt den Damenspringer zuerst. [%cal Rc3d5] }
+3... e6 { Die Dreieck-Stellung: ...dxc4 mit ...b5 wird zur echten Drohung. [%cal Gd5c4] [%hint Stütz d5 ein zweites Mal.] }
+4. e4 { Das Marshall-Gambit: Weiß opfert einen Bauern für Angriff. [%cal Re4e5] }
+4... dxe4 { Du nimmst an. [%cal Ge4c3] [%hint Nimm auf e4.] }
+5. Nxe4 { Weiß nimmt zurück. [%cal Re4d6] }
+5... Bb4+ { Das Schach stellt die Frage. [%cal Gb4e1] [%hint Gib Schach mit dem Läufer.] }
+6. Bd2 { Weiß gibt d4 her. [%cal Rd2b4] }
+6... Qxd4 { Du greifst d4, e4 und b2 zugleich an. [%cal Gd4e4,Gd4b2] [%hint Nimm auf d4.] }
+( 6... Qa5? { 7.Sd6+ nutzt die schwachen schwarzen Felder. Nimm auf d4. [%cal Re4d6] } )
+7. Bxb4 { Weiß bekommt das starke Läuferfeld. [%cal Rb4f8] }
+7... Qxe4+ { Du hast einen Bauern mehr. [%cal Ge4e1] [%hint Nimm mit Schach.] }
+8. Be2 { Weiß bietet auch g2 an. [%cal Re1g1] }
+8... Na6 { Du greifst den starken Läufer an. [%cal Ga6b4] [%hint Greif den Läufer b4 an.] }
+9. Ba5 { Weiß droht matt auf d8. [%cal Rd1d8] }
+9... b6 { Du vertreibst den Läufer. [%cal Gb6a5] [%hint Greif den Läufer a5 an.] }
+( 9... Qxg2? { 10.Dd8 ist matt. Vertreibe zuerst den Läufer. [%cal Rd1d8] } )
+10. Qd6 { Weiß greift c6 an. [%cal Rd6c6] }
+10... Bd7 { Du deckst c6 und machst d8 für den Turm frei. [%cal Gd7c6,Ga8d8] [%hint Stell den Läufer vor die Dame.] }
+( 10... Qxg2? { 11.Lf3 fängt deine Dame. Decke zuerst c6. [%cal Re2f3] } )
+*
