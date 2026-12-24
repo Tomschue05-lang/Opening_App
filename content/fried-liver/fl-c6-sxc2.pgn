@@ -1,33 +1,37 @@
 [Event "Fried Liver Attack: 7...Ke6 8.Sc3 Sb4 mit 10...Sxc2?: Turm gegen König"]
 [Result "*"]
 
-1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1. e4 { Du besetzt die Mitte und gibst dem Läufer den Weg nach c4, Richtung f7. [%cal Gf1c4] [%hint Welcher Bauer macht deinem Königsläufer den Weg frei?] }
 1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+2. Nf3 { Du greifst e5 an. Schwarz muss reagieren, bevor er in Ruhe aufbauen kann. [%cal Gf3e5] [%hint Was kann Schwarz jetzt nicht ignorieren?] }
 2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
-3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
-3... Nf6 { Schwarz greift e4 an, deckt f7 aber nicht. [%cal Rf6e4] }
-4. Ng5 { Du greifst f7 zum zweiten Mal an. [%cal Gg5f7,Gc4f7] [%hint Greif f7 mit einer zweiten Figur an.] }
-4... d5 { Der einzige gute Zug: Der Bauer verstellt deinem Läufer den Weg. [%cal Rd5c4] }
-5. exd5 { Du nimmst und greifst den Sc6 an. [%cal Gd5c6] [%hint Nimm mit dem Bauern.] }
-5... Nxd5 { Ein Fehler: Jetzt steht der Springer allein vor dem König. [%cal Rd5f4] }
-6. Nxf7 { Das Fried-Liver-Opfer: Der König muss heraus. [%cal Gf7d8,Gf7h8] [%hint Opfere den Springer auf dem schwächsten Punkt.] }
-( 6. Qf3? { 6...Dxg5 nimmt deinen ungedeckten Springer. Opfere ihn lieber mit 6.Sxf7. [%cal Rd8g5] } )
+3. Bc4 { f7 deckt nur der König. Darum zielt dein Läufer genau dorthin. [%cal Gc4f7] [%hint Welches schwarze Feld hat nur einen Verteidiger?] }
+3... Nf6 { Schwarz greift e4 an und lässt dafür Sg5 gegen f7 zu. [%cal Rf6e4] }
+4. Ng5 { Sg5 und Lc4 greifen f7 zweimal an. Jetzt, weil Schwarz noch nicht rochiert hat. [%cal Gg5f7,Gc4f7] [%hint Dein Läufer braucht Hilfe auf f7. Welche Figur kommt hin?] }
+( 4. d3 { Auch gut: Du deckst e4 und spielst ruhig weiter. [%cal Gd3e4] } )
+4... d5 { Decken reicht nicht: ...d5 sperrt deinen Lc4 aus. Das ist der einzige gute Zug. [%cal Rd5c4] }
+5. exd5 { Du hältst die Diagonale zu und greifst gleichzeitig den Sc6 an. [%cal Gd5c6] [%hint Wie nimmst du so, dass Schwarz sofort wieder reagieren muss?] }
+( 5. Bxd5?? { Nach 5...Sxd5 6.exd5 Dxg5 ist dein ungedeckter Springer weg. Nimm mit dem Bauern. [%cal Rd8g5] } )
+5... Nxd5 { Sieht natürlich aus, aber der Sd5 steht zwischen deinem Lc4 und f7. Nur die Dame deckt ihn. [%cal Gc4f7] }
+6. Nxf7 { Nimmt der König auf f7, ist der Sd5 gefesselt und du gibst mit Tempo Schach. [%cal Gf7d8,Gf7h8] [%hint Wie holst du den König vor den Sd5 auf die Läuferdiagonale?] }
+( 6. Qf3? { 6...Dxg5 nimmt deinen ungedeckten Springer. Opfere ihn lieber auf f7. [%cal Rd8g5] } )
+( 6. d4 { Auch gut: Du öffnest erst die Mitte und opferst später. [%cal Gd4e5] } )
 6... Kxf7 { Schwarz muss nehmen, sonst fällt Dame oder Turm. [%cal Rf7e6] }
-7. Qf3+ { Schach, und der Sd5 ist doppelt angegriffen. [%cal Gf3f7,Gf3d5] [%hint Gib Schach mit der Dame und greif dabei d5 an.] }
-7... Ke6 { Nur so bleibt der Sd5 gedeckt. [%cal Re6d5] }
-8. Nc3 { Der dritte Angreifer auf den gefesselten Sd5. [%cal Gc3d5,Gc4d5] [%hint Greif den gefesselten Springer noch einmal an.] }
-8... Nb4 { Schwarz deckt d5 und droht auf c2 zu schlagen. [%cal Rb4d5,Rb4c2] }
-9. O-O { Dein König geht weg, c2 darf Schwarz nehmen. [%cal Gf1e1] [%hint Erst der König, dann der Angriff.] }
-( 9. a3? { 9...Sxc2+ gibt Schach und greift den Ta1 an. Rochiere zuerst. [%cal Rb4c2] } )
-9... c6 { Schwarz stützt den Sd5 mit dem Bauern. [%cal Rc6d5] }
-10. d4 { Du öffnest die Mitte gegen den König. [%cal Gd4e5] [%hint Reiß die Mitte mit dem Damenbauern auf.] }
-( 10. a3? { 10...Sxc2 greift den Ta1 an, und die Mitte bleibt zu. Spiel sofort 10.d4. [%cal Rb4c2] } )
-( 10. Re1? { 10...Sxc2 greift beide Türme an. Spiel sofort 10.d4. [%cal Rb4c2] } )
-10... Nxc2 { Schwarz greift den Turm an, lässt aber d5 im Stich. [%cal Rc2a1] }
-11. dxe5 { Du lässt den Turm stehen und öffnest die d-Linie. [%cal Ge5d6,Ge5f6] [%hint Der Angriff zählt mehr als der Turm.] }
-( 11. Rb1? { 11...Sxd4 nimmt den Bauern und greift deine Dame an. Spiel 11.dxe5. [%cal Rc2d4] } )
-11... Nxa1 { Der Springer steht jetzt in der Ecke und fehlt der Verteidigung. [%cal Rc2a1] }
-12. Rd1 { Der vierte Angreifer auf d5, dahinter steht die Dame. [%cal Gd1d5] [%hint Stell den Turm auf die offene Linie.] }
-( 12. Re1?! { 12...Lc5 entwickelt mit Blick auf f2. Der Turm gehört auf die d-Linie gegen den Sd5. [%cal Rf8c5] } )
+7. Qf3+ { Schach und zweiter Angreifer auf d5. Der Sd5 ist gefesselt, nur die Dame deckt ihn. [%cal Gf3f7,Gf3d5,Gc4d5] [%hint Welches Schach greift zugleich den gefesselten Springer an?] }
+7... Ke6 { Der König muss selbst nach vorn, um den Sd5 ein zweites Mal zu decken. [%cal Re6d5] }
+8. Nc3 { Dritter Angreifer. Der Sd5 darf wegen der Fesselung nicht weg, also häufst du Druck auf ihn. [%cal Gc3d5,Gc4d5,Gf3d5] [%hint Der Sd5 kann nicht fliehen. Wer greift ihn noch an?] }
+8... Nb4 { Der zweite Springer deckt d5 und droht auf c2 zu schlagen. [%cal Rb4d5,Rb4c2] }
+9. O-O { Erst der König, denn c2 ist egal: Geht der Sb4 weg, verliert d5 einen Verteidiger. [%cal Gf1e1] [%hint Was muss vor dem Angriff in Sicherheit?] }
+( 9. a3? { 9...Sxc2+ kommt mit Schach und greift den Ta1 an. Rochiere zuerst. [%cal Rb4c2] } )
+( 9. Bb3 { Auch gut: Du deckst c2 und behältst den Druck auf d5. [%cal Gb3d5] } )
+9... c6 { Schwarz stützt den Sd5 mit dem Bauern, damit nicht alles am Sb4 hängt. [%cal Rc6d5] }
+10. d4 { Jetzt geht die Mitte auf: d4 greift e5 an und befreit den Lc1. [%cal Gd4e5] [%hint Dein König ist sicher, seiner nicht. Wo öffnest du Linien?] }
+( 10. a3? { 10...Sxc2 greift den Ta1 an, und die Mitte bleibt zu. Öffne sie mit d4. [%cal Rb4c2] } )
+( 10. Re1? { 10...Sxc2 greift beide Türme an. Öffne lieber sofort mit d4. [%cal Rb4c2] } )
+10... Nxc2 { Schwarz greift den Ta1 an, lässt aber d5 im Stich. [%cal Rc2a1] }
+11. dxe5 { Der Turm ist egal: Jetzt geht die d-Linie zum Sd5 und zur Dame auf. [%cal Ge5d6,Ge5f6] [%hint Rettest du den Turm, oder öffnest du Linien?] }
+( 11. Rb1?? { 11...Sxd4 nimmt den Bauern und greift deine Dame an. Lass den Turm stehen. [%cal Rc2d4] } )
+11... Nxa1 { Der Springer steht in der Ecke und fehlt der Verteidigung. }
+12. Rd1 { Vierter Angreifer auf d5, und dahinter steht die schwarze Dame. [%cal Gd1d5] [%hint Auf welcher offenen Linie steht die schwarze Dame?] }
+( 12. Re1?? { 12...Lb4 fesselt den Sc3 an den Te1. Der Turm gehört auf die d-Linie. [%cal Rf8b4] } )
 *
