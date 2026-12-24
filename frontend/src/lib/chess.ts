@@ -43,6 +43,22 @@ export function de(san: string): string {
     .replace(/[NBRQ]/g, (c) => ({ N: 'S', B: 'L', R: 'T', Q: 'D' })[c]!);
 }
 
+/** Gegenstück zu `de`: deutsche Züge aus den Texten als SAN (Sf3 → Nf3, 0-0 → O-O, =D → =Q). */
+const fromDe = (zug: string): string => zug.replace(/0/g, 'O').replace(/[SLTD]/g, (c) => ({ S: 'N', L: 'B', T: 'R', D: 'Q' })[c]!);
+
+/** „8...Lg4 9.Sb5“ auf `g` ausführen; null (und `g` halb gezogen), wenn Nummer, Seite oder Zug nicht passen. */
+export function playDe(g: Chess, text: string): Move[] | null {
+  const out: Move[] = [];
+  for (const token of text.trim().split(/\s+/)) {
+    const m = token.match(/^(?:(\d+)(\.{3}|\.))?(\S+)$/);
+    if (!m || (m[1] && (Number(m[1]) !== g.moveNumber() || (m[2] === '...') !== (g.turn() === 'b')))) return null;
+    const mv = tryMove(g, strip(fromDe(m[3])));
+    if (!mv) return null;
+    out.push(mv);
+  }
+  return out;
+}
+
 export const strip = (san: string) => san.replace(/[+#!?]/g, '');
 
 /** Hauptvariante (UCI) als SAN-Züge ab einer Stellung. */

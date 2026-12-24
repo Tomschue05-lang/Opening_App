@@ -1,7 +1,7 @@
 // Nach dem letzten Zug einer Linie: was der Gegner vorhat, dein Plan und die Fortsetzung, Schritt für Schritt auf dem Brett.
 import { Chess } from 'chess.js';
 import type { Side, Summary } from './api';
-import { tryMove } from './chess';
+import { de, playDe, tryMove } from './chess';
 import { parseNotes, type Shape } from './shapes';
 
 export interface OutroStep {
@@ -12,26 +12,19 @@ export interface OutroStep {
   sans: string[];
 }
 
-const EN: Record<string, string> = { S: 'N', L: 'B', T: 'R', D: 'Q' };
-const toSan = (t: string) => t.replace(/0/g, 'O').replace(/[SLTD]/g, (c) => EN[c]);
-
 /** „8...Lg4 9.Sb5: Urteil“ in Züge ab der Endstellung zerlegen; null, wenn es keine abspielbare Zugfolge ist. */
 function playable(line: string[], text: string): { labels: string[]; sans: string[]; verdict: string } | null {
   const g = new Chess();
   for (const s of line) if (!tryMove(g, s)) return null;
   const [head, ...tail] = text.split(': ');
-  const labels: string[] = [];
-  const sans: string[] = [];
-  for (const token of head.replace(/\.$/, '').split(/\s+/)) {
-    const m = token.match(/^(?:(\d+)(\.{3}|\.))?(\S+)$/);
-    const black = g.turn() === 'b';
-    const no = g.moveNumber();
-    if (!m || (m[1] && (Number(m[1]) !== no || (m[2] === '...') !== black)) || !tryMove(g, toSan(m[3]))) return null;
-    labels.push(`${no}${black ? '...' : '.'}${m[3]}`);
-    sans.push(toSan(m[3]));
-  }
+  const moves = playDe(g, head.replace(/\.$/, ''));
+  if (!moves) return null;
+  const labels = moves.map((m, i) => {
+    const ply = line.length + i;
+    return `${Math.floor(ply / 2) + 1}${ply % 2 ? '...' : '.'}${de(m.san)}`;
+  });
   const verdict = tail.join(': ');
-  return { labels, sans, verdict: verdict.charAt(0).toUpperCase() + verdict.slice(1) };
+  return { labels, sans: moves.map((m) => m.san), verdict: verdict.charAt(0).toUpperCase() + verdict.slice(1) };
 }
 
 export function outroSteps(line: string[], side: Side, summary: Summary | undefined): OutroStep[] {

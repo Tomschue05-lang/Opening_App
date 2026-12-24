@@ -3,6 +3,7 @@
   import { router } from './lib/router.svelte';
   import TreePage from './pages/TreePage.svelte';
   import ListPage from './pages/ListPage.svelte';
+  import LearnPage from './pages/LearnPage.svelte';
   import TrainPage from './pages/TrainPage.svelte';
   import OverviewPage from './pages/OverviewPage.svelte';
   import AnalysePage from './pages/AnalysePage.svelte';
@@ -73,7 +74,7 @@
       {:else if r.page === 'mixed'}
         {#key `${r.opening ?? ''}|${r.openings?.join(',') ?? ''}`}<TrainPage openingId={r.opening} openingIds={r.openings} mixed />{/key}
       {:else if r.page === 'learn'}
-        {#key r.opening ?? ''}<TrainPage learn openingId={r.opening} />{/key}
+        {#if r.opening}{#key r.opening}<LearnPage openingId={r.opening} />{/key}{:else}<TrainPage learn />{/if}
       {:else if r.page === 'perfect'}
         {#key `p:${r.openings.join(',')}`}<TrainPage perfect={r.openings} />{/key}
       {:else if r.page === 'play'}

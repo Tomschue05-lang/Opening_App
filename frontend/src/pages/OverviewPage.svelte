@@ -3,8 +3,7 @@
   // Übersichtsseite eines Openings (content/<id>/overview.md): Konzepte, Hebel, Felder, Stärken, Schwächen …
   // Text links, die Diagramme des Abschnitts rechts daneben.
   import { api, toApiError, type ApiError, type Opening } from '../lib/api';
-  import { renderMarkdown, slug } from '../lib/markdown';
-  import { parseNotes } from '../lib/shapes';
+  import { guideSections } from '../lib/guide';
   import Board from '../components/Board.svelte';
   import StatsPanel from '../components/StatsPanel.svelte';
   import type { OpeningStats } from '../lib/api';
@@ -26,45 +25,7 @@
     load();
   });
 
-  interface Diagram {
-    fen: string;
-    lastMove?: [Key, Key];
-    shapes: ReturnType<typeof parseNotes>['shapes'];
-    caption: string;
-    orientation: 'white' | 'black';
-    turn: 'white' | 'black';
-  }
-  interface Section {
-    title: string;
-    id: string;
-    html: string;
-    boards: Diagram[];
-  }
-
-  // Blöcke zu Abschnitten zusammenfassen: eine ##-Überschrift beginnt einen neuen Abschnitt,
-  // Bretter gehören zu dem Abschnitt, in dem sie stehen.
-  // eslint-disable-next-line sonarjs/cognitive-complexity -- Bestand (K6): Aufteilen wäre ein Umbau
-  const sections = $derived.by(() => {
-    const out: Section[] = [{ title: '', id: 'start', html: '', boards: [] }];
-    for (const b of opening?.guide ?? []) {
-      if (b.type === 'text') {
-        for (const part of renderMarkdown(b.md)) {
-          if (part.title) out.push({ title: part.title, id: slug(part.title), html: part.html, boards: [] });
-          else out[out.length - 1].html += part.html;
-        }
-      } else {
-        out[out.length - 1].boards.push({
-          fen: b.fen,
-          lastMove: b.last_move.length === 2 ? (b.last_move as [Key, Key]) : undefined,
-          shapes: parseNotes(b.shapes).shapes,
-          caption: b.caption,
-          orientation: b.orientation === 'w' ? 'white' : 'black',
-          turn: b.fen.split(' ')[1] === 'w' ? 'white' : 'black',
-        });
-      }
-    }
-    return out.filter((s) => s.title || s.html || s.boards.length);
-  });
+  const sections = $derived(guideSections(opening?.guide ?? []));
 
   // Statistik steht direkt nach dem ersten Abschnitt („Die Idee“)
   const stats = $derived(opening?.stats?.lines ? (opening.stats as OpeningStats) : null);
