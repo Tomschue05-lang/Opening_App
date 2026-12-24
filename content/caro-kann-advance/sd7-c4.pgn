@@ -1,21 +1,23 @@
 [Event "Caro-Kann Defense: 5...Sd7 6.0-0 und 7.c4"]
 [Result "*"]
 
-1. e4 { Du belegst die Mitte, der Lf1 kann ziehen. [%csl Yd5] [%hint Starte mit dem Königsbauern.] }
-1... c6 { Caro-Kann: Schwarz bereitet d5 vor und will dein Zentrum angreifen. }
-2. d4 { Das breite Zentrum ist da, der Lc1 wird frei. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
-2... d5 { Schwarz greift e4 an. Droht: dxe4. [%cal Rd5e4] }
-3. e5 { Der Vorstoß nimmt Schwarz d6 und f6. [%csl Yd6,Yf6] [%hint Schieb den bedrohten Bauern weiter.] }
-3... Bf5 { Der Läufer kommt raus, bevor ...e6 ihn einsperrt. [%cal Rf5c2] }
-4. Nf3 { Erst entwickeln, der Springer stützt d4. [%cal Gf3d4] [%hint Bring den Königsspringer zuerst.] }
-( 4. h4 )
-4... e6 { Schwarz stützt d5. Der Läufer steht schon draußen, das ist der Vorteil des Caro-Kann. }
-5. Be2 { Der Läufer geht bescheiden heraus, die Rochade ist nah. [%csl Yg1] [%hint Mach den Weg zur Rochade frei.] }
-( 5. Bd3 )
-5... Nd7 { Der Springer bereitet ...c5 vor und drückt auf e5. [%cal Rd7e5] }
-6. O-O { Du bringst den König in Sicherheit, bevor es aufgeht. [%hint Zuerst den König wegstellen.] }
-6... c5 { Schwarz greift d4 an, hat aber noch nicht zu Ende entwickelt. }
-7. c4 { Gegenschlag auf d5, solange Schwarz noch hinterherhinkt. [%cal Gc4d5] [%hint Greife das Zentrum mit einem Bauern an.] }
-7... Ne7 { Schwarz entwickelt und deckt d5. }
-8. Nc3 { Dein Springer drückt auf d5. [%cal Gc3d5] [%hint Entwickle den letzten Springer mit Angriff.] }
+1. e4 { Du belegst die Mitte und öffnest Lf1 und Dame. [%hint Welcher Bauer macht zwei Figuren auf einmal den Weg frei?] }
+1... c6 { Schwarz bereitet ...d5 vor, ohne den Lc8 einzusperren. [%cal Rc6d5] }
+2. d4 { Schwarz lässt dir das volle Zentrum, also nimm es. [%hint Welcher zweite Bauer gehört neben e4?] }
+2... d5 { Schwarz greift e4 an. Du musst entscheiden, ob du tauschst, deckst oder vorziehst. [%cal Rd5e4] }
+3. e5 { Du nimmst Raum und f6. Der Preis: Dein d4 wird zur Basis, die Schwarz angreift. [%cal Gd4e5] [%csl Gf6,Yd4] [%hint Wie rettest du e4 und nimmst Schwarz zugleich Platz?] }
+3... Bf5 { Der Läufer kommt heraus, bevor ...e6 ihn einsperrt. Er wird dein Ziel. [%cal Rf5c2] }
+4. Nf3 { Der ruhige Weg: Der Springer stützt d4 und e5, deine Rochade rückt näher. [%cal Gf3d4,Gf3e5] [%hint Welche Figur stützt beide Bauern deiner Kette?] }
+( 4. h4 { Auch gut: Du jagst den Läufer sofort. Hier entwickelst du erst mit Sf3. [%cal Gh4h5] } )
+4... e6 { Schwarz stützt d5 und bereitet ...c5 vor, den Angriff auf deine Basis. }
+5. Be2 { Ruhig auf e2: Du rochierst bald und hältst d4 mit Figuren bereit. [%csl Gg1] [%hint Was braucht dein König, bevor Schwarz die Mitte angreift?] }
+( 5. Bd3 { Auch gut: Du bietest den Läufertausch an. Hier bleibt er und du spielst Le2. [%cal Gd3f5] } )
+( 5. Nh4?? { Der Läufer f5 soll weg, doch 5...Dxh4 nimmt den Springer: Die Dame d8 sieht h4. [%cal Rd8h4] } )
+5... Nd7 { Der Springer bereitet ...c5 vor und kann dort zurückschlagen. [%cal Rd7c5] }
+6. O-O { Erst rochieren. Danach darf die Mitte aufgehen, ohne deinen König zu treffen. [%hint Was machst du, bevor die Mitte aufbricht?] }
+6... c5 { Zu früh: Schwarz hat den Königsflügel noch nicht entwickelt und rochiert. [%cal Rc5d4] }
+7. c4 { Du schlägst an d5 zurück, solange Schwarz hinten liegt. Das öffnet Linien zum König. [%cal Gc4d5] [%hint Wie greifst du die andere Seite der schwarzen Kette an?] }
+7... Ne7 { Schwarz deckt d5 ein zweites Mal und bereitet ...Sc6 vor. }
+8. Nc3 { Noch ein Angreifer auf d5. Du hältst die Spannung, bis alle Figuren mitspielen. [%cal Gc3d5] [%hint Welche Figur erhöht den Druck auf d5?] }
+( 8. cxd5?! { 8...Sxd5 gibt dem schwarzen Springer ein schönes Feld. Halte die Spannung mit Sc3. [%cal Re7d5] } )
 *

@@ -1,19 +1,22 @@
 [Event "Caro-Kann Defense: 4.h4 h5 5.c4: Tal-Variante"]
 [Result "*"]
 
-1. e4 { Du belegst die Mitte, der Lf1 kann ziehen. [%csl Yd5] [%hint Starte mit dem Königsbauern.] }
-1... c6 { Caro-Kann: Schwarz bereitet d5 vor und will dein Zentrum angreifen. }
-2. d4 { Das breite Zentrum ist da, der Lc1 wird frei. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
-2... d5 { Schwarz greift e4 an. Droht: dxe4. [%cal Rd5e4] }
-3. e5 { Der Vorstoß nimmt Schwarz d6 und f6. [%csl Yd6,Yf6] [%hint Schieb den bedrohten Bauern weiter.] }
-3... Bf5 { Der Läufer kommt raus, bevor ...e6 ihn einsperrt. [%cal Rf5c2] }
-4. h4 { Der h-Bauer will den Lf5 bedrängen. [%cal Gh4h5] [%hint Starte einen Vormarsch am Rand.] }
-( 4. Nf3 )
-4... h5 { Schwarz stoppt g4. Dafür ist g5 ab jetzt dein Feld. }
-5. c4 { Du greifst sofort die Basis auf d5 an. [%cal Gc4d5] [%hint Schlage seitlich gegen den d5-Bauern.] }
-( 5. Bd3 )
-5... e6 { Schwarz stützt d5 und öffnet dem Lf8 den Weg. }
-6. Nc3 { Dein Springer greift d5 zusätzlich an. [%cal Gc3d5] [%hint Entwickle mit Druck aufs Zentrum.] }
-6... Be7 { Schwarz greift h4 an und bereitet die Entwicklung vor. }
-7. Nf3 { Der Springer deckt h4 und entwickelt sich. [%cal Gf3h4] [%hint Sichere den Randbauern mit einer Figur.] }
+1. e4 { Du belegst die Mitte und öffnest Lf1 und Dame. [%hint Welcher Bauer macht zwei Figuren auf einmal den Weg frei?] }
+1... c6 { Schwarz bereitet ...d5 vor, ohne den Lc8 einzusperren. [%cal Rc6d5] }
+2. d4 { Schwarz lässt dir das volle Zentrum, also nimm es. [%hint Welcher zweite Bauer gehört neben e4?] }
+2... d5 { Schwarz greift e4 an. Du musst entscheiden, ob du tauschst, deckst oder vorziehst. [%cal Rd5e4] }
+3. e5 { Du nimmst Raum und f6. Der Preis: Dein d4 wird zur Basis, die Schwarz angreift. [%cal Gd4e5] [%csl Gf6,Yd4] [%hint Wie rettest du e4 und nimmst Schwarz zugleich Platz?] }
+3... Bf5 { Der Läufer kommt heraus, bevor ...e6 ihn einsperrt. Er wird dein Ziel. [%cal Rf5c2] }
+4. h4 { Du willst den Lf5 mit g4 jagen. Der h-Bauer sichert dafür Raum. [%cal Gh4h5,Gg2g4] [%hint Mit welchem Randbauern bereitest du die Jagd auf den Läufer vor?] }
+( 4. Nf3 { Auch gut: ruhig entwickeln. Hier jagst du den Läufer mit h4. } )
+4... h5 { Schwarz verhindert g4. Dafür bleibt g5 für deine Figuren. [%csl Gg5] }
+( 4... e6?? { Fehler: ...e6 nimmt dem Läufer den Rückweg nach d7. Ihm gehen die Felder aus. [%csl Rf5] } )
+5. c4 { Der Läufer ist abgesichert, also schlägst du in der Mitte zu. [%cal Gc4d5] [%hint Welcher Bauer greift jetzt d5 an?] }
+( 5. Bd3 { Auch gut: Du tauschst den guten Läufer. Hier greifst du d5 an. [%cal Gd3f5] } )
+( 5. g4? { 5...hxg4 gewinnt den Bauern, denn auf g4 schauen h5 und Lf5. [%cal Rh5g4] } )
+( 5. Bg5?! { 5...Db6 greift b2 an. Greif zuerst d5 an. [%cal Rd8b6] } )
+5... e6 { Schwarz stützt d5 und öffnet den Lf8. }
+6. Nc3 { Ein Angreifer mehr auf d5. [%cal Gc3d5] [%hint Welche Figur erhöht den Druck auf d5?] }
+6... Be7 { Der Läufer greift h4 an und macht die Rochade frei. [%cal Re7h4] }
+7. Nf3 { Der Springer deckt h4 und darf später nach g5. [%cal Gf3h4,Gf3g5] [%hint Wie deckst du den Randbauern und entwickelst zugleich?] }
 *

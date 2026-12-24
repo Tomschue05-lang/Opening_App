@@ -1,20 +1,21 @@
 [Event "Caro-Kann Defense: 3...e6 4.Sf3 mit 6.Ld3"]
 [Result "*"]
 
-1. e4 { Du belegst die Mitte, der Lf1 kann ziehen. [%csl Yd5] [%hint Starte mit dem Königsbauern.] }
-1... c6 { Caro-Kann: Schwarz bereitet d5 vor und will dein Zentrum angreifen. }
-2. d4 { Das breite Zentrum ist da, der Lc1 wird frei. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
-2... d5 { Schwarz greift e4 an. Droht: dxe4. [%cal Rd5e4] }
-3. e5 { Der Vorstoß nimmt Schwarz d6 und f6. [%csl Yd6,Yf6] [%hint Schieb den bedrohten Bauern weiter.] }
-3... e6 { Schwarz stützt d5, der Lc8 bleibt dahinter. [%csl Yc8] }
-4. Nf3 { Der Springer stärkt d4 gegen den Gegenschlag. [%cal Gf3d4] [%hint Entwickle in Richtung deines Zentrums.] }
-4... c5 { Schwarz greift die Basis d4 an, der Lc8 bleibt aber hinter e6 stecken. }
-5. c3 { d4 bekommt Halt gegen ...cxd4. [%cal Gc3d4] [%hint Sichere die Basis deiner Kette.] }
-5... Nc6 { Der Springer ist der zweite Angreifer auf d4. }
-6. Bd3 { Der Läufer schaut auf den Königsflügel. [%cal Gd3h7] [%hint Gib dem Läufer eine lange Sicht.] }
-( 6. Bb5 )
-6... Nge7 { Der Springer will nach f5, um d4 ein drittes Mal anzugreifen. }
-7. O-O { Die Rochade, bevor es in der Mitte knallt. [%hint Nimm den König aus der Mitte.] }
-7... cxd4 { Schwarz öffnet die c-Linie und lässt dir den Raum. }
-8. cxd4 { Die Kette bleibt stark, die c-Linie ist offen. [%cal Gd4e5] [%hint Schlag so zurück, dass e5 steht.] }
+1. e4 { Du belegst die Mitte und öffnest Lf1 und Dame. [%hint Welcher Bauer macht zwei Figuren auf einmal den Weg frei?] }
+1... c6 { Schwarz bereitet ...d5 vor, ohne den Lc8 einzusperren. [%cal Rc6d5] }
+2. d4 { Schwarz lässt dir das volle Zentrum, also nimm es. [%hint Welcher zweite Bauer gehört neben e4?] }
+2... d5 { Schwarz greift e4 an. Du musst entscheiden, ob du tauschst, deckst oder vorziehst. [%cal Rd5e4] }
+3. e5 { Du nimmst Raum und f6. Der Preis: Dein d4 wird zur Basis, die Schwarz angreift. [%cal Gd4e5] [%csl Gf6,Yd4] [%hint Wie rettest du e4 und nimmst Schwarz zugleich Platz?] }
+3... e6 { Wie Französisch: d5 ist fest, aber der Lc8 bleibt hinter e6 eingesperrt. [%csl Rc8] }
+4. Nf3 { Ohne Läufer draußen gibt es nichts zu jagen. Du entwickelst und hältst d4. [%cal Gf3d4] [%hint Welche Figur stärkt die Basis, die Schwarz gleich angreift?] }
+4... c5 { Der Hebel gegen d4. [%cal Rc5d4] }
+5. c3 { Der Bauer stützt d4: Nach ...cxd4 nimmst du mit c3 zurück. [%cal Gc3d4] [%hint Wie bleibt ein Bauer auf d4, wenn Schwarz dort tauscht?] }
+5... Nc6 { Der zweite Angreifer auf d4. [%cal Rc6d4] }
+6. Bd3 { Der Läufer zielt auf h7. Dein Raum am Königsflügel ist die Grundlage für den Angriff. [%cal Gd3h7] [%hint Auf welcher Diagonale schaut dein Läufer zum schwarzen Königsflügel?] }
+( 6. Bb5 { Auch gut: Du fesselst den Sc6, einen Angreifer von d4. Hier zielst du auf h7. } )
+6... Nge7 { Der Springer will nach f5 und d4 ein drittes Mal angreifen. [%cal Re7f5] }
+7. O-O { Die Rochade, bevor es in der Mitte knallt. [%hint Was fehlt deinem König, bevor die Mitte aufgeht?] }
+7... cxd4 { Schwarz öffnet die c-Linie und räumt die Spannung auf. }
+8. cxd4 { Genau dafür war c3 da: d4 bleibt ein Bauer, e5 bleibt gestützt. [%cal Gd4e5] [%hint Wie schlägst du zurück, damit e5 weiter eine Basis hat?] }
+( 8. Nxd4? { 8...Sxe5 gewinnt den Bauern, denn e5 hat den Sf3 verloren. [%cal Rc6e5] } )
 *

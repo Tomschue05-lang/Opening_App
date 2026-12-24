@@ -1,21 +1,23 @@
 [Event "Caro-Kann Defense: 4...e6 5.Le3 mit 7.b4"]
 [Result "*"]
 
-1. e4 { Du belegst die Mitte, der Lf1 kann ziehen. [%csl Yd5] [%hint Starte mit dem Königsbauern.] }
-1... c6 { Caro-Kann: Schwarz bereitet d5 vor und will dein Zentrum angreifen. }
-2. d4 { Das breite Zentrum ist da, der Lc1 wird frei. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
-2... d5 { Schwarz greift e4 an. Droht: dxe4. [%cal Rd5e4] }
-3. e5 { Der Vorstoß nimmt Schwarz d6 und f6. [%csl Yd6,Yf6] [%hint Schieb den bedrohten Bauern weiter.] }
-3... c5 { Schwarz greift d4 sofort an. [%cal Rc5d4] }
-4. dxc5 { Du nimmst den Bauern und öffnest deiner Dame d5. [%cal Gd1d5] [%hint Nimm, was Schwarz dir anbietet.] }
-( 4. c3 )
-4... e6 { Der Lf8 soll den Bauern auf c5 zurückholen. [%cal Rf8c5] }
-5. Be3 { Dein Läufer deckt c5, du behältst den Bauern. [%cal Ge3c5] [%hint Schütze den Extrabauern mit einer Figur.] }
-5... Nd7 { Schwarz greift c5 an und will den Bauern zurückholen. }
-6. Bb5 { Dein Läufer fesselt den Sd7, der c5 schlagen könnte. [%cal Gb5d7] [%hint Binde den Verteidiger an den König.] }
-6... Qc7 { Schwarz greift c5 und e5 an. Droht: Dxe5. [%cal Rc7e5] }
-7. b4 { Ein Bauer mehr, jetzt gut abgesichert. [%cal Gb4c5] [%hint Baue um c5 eine Mauer.] }
-7... Qxe5 { Schwarz nimmt den Bauern und greift den Turm a1 an. Droht: Dxa1. [%cal Re5a1] }
-8. Nd2 { Räumt b1, so deckt die Dame deinen Turm a1. [%cal Gd1a1] [%hint Denk an deinen bedrohten Turm.] }
-( 8. c6?? { 8...bxc6 9.Lxc6 Dxa1 kostet dich den Turm. Nach 8.Sd2 deckt ihn deine Dame. [%cal Rb7c6] } )
-( 8. Nf3? { 8...Dxa1 nimmt den Turm, denn die lange Diagonale ist offen. Mit 8.Sd2 deckst du ihn mit der Dame. [%cal Re5a1] } ) *
+1. e4 { Du belegst die Mitte und öffnest Lf1 und Dame. [%hint Welcher Bauer macht zwei Figuren auf einmal den Weg frei?] }
+1... c6 { Schwarz bereitet ...d5 vor, ohne den Lc8 einzusperren. [%cal Rc6d5] }
+2. d4 { Schwarz lässt dir das volle Zentrum, also nimm es. [%hint Welcher zweite Bauer gehört neben e4?] }
+2... d5 { Schwarz greift e4 an. Du musst entscheiden, ob du tauschst, deckst oder vorziehst. [%cal Rd5e4] }
+3. e5 { Du nimmst Raum und f6. Der Preis: Dein d4 wird zur Basis, die Schwarz angreift. [%cal Gd4e5] [%csl Gf6,Yd4] [%hint Wie rettest du e4 und nimmst Schwarz zugleich Platz?] }
+3... c5 { Schwarz greift die Basis d4 sofort an. [%cal Rc5d4] }
+4. dxc5 { Du nimmst den Bauern. Schwarz muss Zeit investieren, um ihn zurückzuholen. [%hint Was machst du mit dem Angreifer deiner Basis?] }
+( 4. c3 { Auch gut: d4 stützen. Hier nimmst du den Bauern. } )
+4... e6 { Der Lf8 soll c5 zurückholen. [%cal Rf8c5] }
+5. Be3 { Dein Läufer deckt c5, der Bauer bleibt. [%cal Ge3c5] [%hint Welche Figur kann den Mehrbauern halten?] }
+5... Nd7 { Ein zweiter Angreifer auf c5. [%cal Rd7c5] }
+6. Bb5 { Du fesselst den Sd7: Er darf nicht mehr auf c5 schlagen. [%cal Gb5d7] [%hint Wie legst du den zweiten Angreifer von c5 lahm?] }
+6... Qc7 { Die Dame greift c5 an und drückt auf e5. [%cal Rc7c5,Rc7e5] }
+7. b4 { c5 steht nun fest. Du gibst e5, weil die Dame danach zur Zielscheibe wird. [%cal Gb4c5] [%hint Wie stützt du c5 so, dass er bleibt?] }
+( 7. Nf3?! { 7...Lxc5 holt den Bauern zurück. Stütze c5 mit b4. [%cal Rf8c5] } )
+7... Qxe5 { Schwarz nimmt e5 und zielt auf den Turm a1. [%cal Re5a1] }
+8. Nd2 { Der Springer räumt b1, so deckt Dd1 den Turm. [%cal Gd1a1] [%hint Wie deckst du a1 und entwickelst dabei?] }
+( 8. c6?? { 8...bxc6 9.Lxc6 Dxa1, und der Turm ist weg. [%cal Re5a1] } )
+( 8. Nf3? { 8...Dxa1 nimmt den Turm, die lange Diagonale ist offen. [%cal Re5a1] } )
+*

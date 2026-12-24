@@ -1,24 +1,25 @@
 [Event "Caro-Kann Defense: 6...Sxe5 7.Sxe5 (Falle)"]
 [Result "*"]
 
-1. e4 { Du belegst die Mitte, der Lf1 kann ziehen. [%csl Yd5] [%hint Starte mit dem Königsbauern.] }
-1... c6 { Caro-Kann: Schwarz bereitet d5 vor und will dein Zentrum angreifen. }
-2. d4 { Das breite Zentrum ist da, der Lc1 wird frei. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
-2... d5 { Schwarz greift e4 an. Droht: dxe4. [%cal Rd5e4] }
-3. e5 { Der Vorstoß nimmt Schwarz d6 und f6. [%csl Yd6,Yf6] [%hint Schieb den bedrohten Bauern weiter.] }
-3... c5 { Schwarz greift d4 sofort an. [%cal Rc5d4] }
-4. dxc5 { Du nimmst den Bauern und öffnest deiner Dame d5. [%cal Gd1d5] [%hint Nimm, was Schwarz dir anbietet.] }
-( 4. c3 )
-4... Nc6 { Schwarz entwickelt und greift e5 an. }
-5. Nf3 { Dein Springer deckt e5 und bereitet Lb5 vor. [%cal Gf3e5] [%hint Schütze die Spitze deiner Kette.] }
-( 5. Bb5 )
-5... Bg4 { Schwarz fesselt den Verteidiger von e5. }
-6. c3 { Dein Bauer macht b4 und d4 für Schwarz unbequem. [%csl Yd4,Yb4] [%hint Halt das Zentrum mit einem Bauern.] }
-( 6. Bf4? { Nach ...e6 schnappt sich Schwarz den Bauern c5 leicht. } )
-( 6. Bb5 )
-6... Nxe5 { Grober Fehler: Nach dem Zurückschlagen wackelt der Lg4. [%csl Rg4] }
-7. Nxe5 { Nimm, obwohl deine Dame hängt: Nach ...Lxd1 kommt Lb5+, und du gewinnst die Dame zurück. [%cal Gf1b5] [%hint Nimm den Springer und schau weiter.] }
-( 7. Qa4+?? { Verpasst: 7.Sxe5! gewinnt eine Figur. Nimmt der Läufer deine Dame, folgt 8.Lb5+. } )
-7... Bd7 { Der Läufer weicht deinem Springer aus. Schwarz hat schon eine Figur weniger. }
-8. Nxd7 { Du schlägst den Läufer und greifst f8 an. [%cal Gd7f8] [%hint Nimm den Läufer, der sich versteckt.] }
+1. e4 { Du belegst die Mitte und öffnest Lf1 und Dame. [%hint Welcher Bauer macht zwei Figuren auf einmal den Weg frei?] }
+1... c6 { Schwarz bereitet ...d5 vor, ohne den Lc8 einzusperren. [%cal Rc6d5] }
+2. d4 { Schwarz lässt dir das volle Zentrum, also nimm es. [%hint Welcher zweite Bauer gehört neben e4?] }
+2... d5 { Schwarz greift e4 an. Du musst entscheiden, ob du tauschst, deckst oder vorziehst. [%cal Rd5e4] }
+3. e5 { Du nimmst Raum und f6. Der Preis: Dein d4 wird zur Basis, die Schwarz angreift. [%cal Gd4e5] [%csl Gf6,Yd4] [%hint Wie rettest du e4 und nimmst Schwarz zugleich Platz?] }
+3... c5 { Schwarz greift die Basis d4 sofort an. [%cal Rc5d4] }
+4. dxc5 { Du nimmst den Bauern. Schwarz muss Zeit investieren, um ihn zurückzuholen. [%hint Was machst du mit dem Angreifer deiner Basis?] }
+( 4. c3 { Auch gut: d4 stützen. Hier nimmst du den Bauern. } )
+4... Nc6 { Schwarz entwickelt und greift e5 an. [%cal Rc6e5] }
+5. Nf3 { Der Springer deckt e5 und bringt deine Rochade näher. [%cal Gf3e5] [%hint Welche Figur deckt die Spitze deiner Kette?] }
+( 5. Bb5 { Auch gut: Du fesselst den Angreifer von e5. } )
+5... Bg4 { Schwarz fesselt den Sf3, den Verteidiger von e5. [%cal Rg4f3] }
+6. c3 { Der c-Bauer nimmt Schwarz b4 und d4 und hält die Mitte ruhig. [%cal Gc3d4,Gc3b4] [%hint Wie nimmst du den schwarzen Figuren die Felder b4 und d4?] }
+( 6. Bf4?! { 6...e6, und der Bauer c5 fällt bald ohne Ausgleich. Halte zuerst die Mitte mit c3. [%cal Rf8c5] } )
+( 6. Bb5 { Auch gut: Du fesselst den zweiten Angreifer von e5. } )
+6... Nxe5 { Grober Fehler: Ohne ...e6 kann der König nach Lb5+ nirgends hin. [%csl Rg4] }
+7. Nxe5 { Nimm, obwohl deine Dame hängt: Nach ...Lxd1 folgt Lb5+, und du holst die Dame zurück. [%cal Gf1b5] [%hint Was passiert nach dem Damenschlag, wenn du Schach geben kannst?] }
+( 7. Qa4+?? { 7...Ld7, und du verlierst Zeit statt eine Figur zu gewinnen. Nimm den Springer. [%cal Rg4d7] } )
+7... Bd7 { Schwarz verzichtet auf die Dame und rettet den Läufer. Eine Figur fehlt ihm schon. }
+8. Nxd7 { Du tauschst einen Verteidiger ab und vereinfachst mit Mehrfigur. [%hint Wie tauschst du ab, wenn du eine Figur mehr hast?] }
+( 8. Qxd5 { Auch gut: Die Dame holt d5 und zielt auf b7. Hier vereinfachst du zuerst. [%cal Gd5b7] } )
 *

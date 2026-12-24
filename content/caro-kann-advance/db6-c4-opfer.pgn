@@ -1,22 +1,26 @@
 [Event "Caro-Kann Defense: 6...Db6 7.c4: Bauern anbieten"]
 [Result "*"]
 
-1. e4 { Du belegst die Mitte, der Lf1 kann ziehen. [%csl Yd5] [%hint Starte mit dem Königsbauern.] }
-1... c6 { Caro-Kann: Schwarz bereitet d5 vor und will dein Zentrum angreifen. }
-2. d4 { Das breite Zentrum ist da, der Lc1 wird frei. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
-2... d5 { Schwarz greift e4 an. Droht: dxe4. [%cal Rd5e4] }
-3. e5 { Der Vorstoß nimmt Schwarz d6 und f6. [%csl Yd6,Yf6] [%hint Schieb den bedrohten Bauern weiter.] }
-3... Bf5 { Der Läufer kommt raus, bevor ...e6 ihn einsperrt. [%cal Rf5c2] }
-4. Nf3 { Erst entwickeln, der Springer stützt d4. [%cal Gf3d4] [%hint Bring den Königsspringer zuerst.] }
-( 4. h4 )
-4... e6 { Schwarz stützt d5. Der Läufer steht schon draußen, das ist der Vorteil des Caro-Kann. }
-5. Be2 { Der Läufer geht bescheiden heraus, die Rochade ist nah. [%csl Yg1] [%hint Mach den Weg zur Rochade frei.] }
-( 5. Bd3 )
-5... c5 { Schwarz greift die Basis d4 an. }
-6. Be3 { Dein Läufer stützt d4 und droht, auf c5 zu schlagen. [%cal Ge3d4,Gd4c5] [%hint Verstärke dein Zentrum mit dem Damenläufer.] }
-( 6. c3 )
-6... Qb6 { Die Dame greift deinen Bauern b2 an. [%cal Rb6b2] }
-7. c4 { Du greifst d5 an, obwohl b2 hängt. [%cal Gc4d5] [%hint Antworte im Zentrum statt zu decken.] }
-7... Qxb2 { Schwarz nimmt den Bauern und greift den Turm an. Droht: Dxa1. [%cal Rb2a1] }
-8. Nbd2 { Ein Bauer für schnelle Entwicklung: Die Dame wird gejagt. [%csl Yb2] [%hint Lass den Bauern und entwickle.] }
+1. e4 { Du belegst die Mitte und öffnest Lf1 und Dame. [%hint Welcher Bauer macht zwei Figuren auf einmal den Weg frei?] }
+1... c6 { Schwarz bereitet ...d5 vor, ohne den Lc8 einzusperren. [%cal Rc6d5] }
+2. d4 { Schwarz lässt dir das volle Zentrum, also nimm es. [%hint Welcher zweite Bauer gehört neben e4?] }
+2... d5 { Schwarz greift e4 an. Du musst entscheiden, ob du tauschst, deckst oder vorziehst. [%cal Rd5e4] }
+3. e5 { Du nimmst Raum und f6. Der Preis: Dein d4 wird zur Basis, die Schwarz angreift. [%cal Gd4e5] [%csl Gf6,Yd4] [%hint Wie rettest du e4 und nimmst Schwarz zugleich Platz?] }
+3... Bf5 { Der Läufer kommt heraus, bevor ...e6 ihn einsperrt. Er wird dein Ziel. [%cal Rf5c2] }
+4. Nf3 { Der ruhige Weg: Der Springer stützt d4 und e5, deine Rochade rückt näher. [%cal Gf3d4,Gf3e5] [%hint Welche Figur stützt beide Bauern deiner Kette?] }
+( 4. h4 { Auch gut: Du jagst den Läufer sofort. Hier entwickelst du erst mit Sf3. [%cal Gh4h5] } )
+4... e6 { Schwarz stützt d5 und bereitet ...c5 vor, den Angriff auf deine Basis. }
+5. Be2 { Ruhig auf e2: Du rochierst bald und hältst d4 mit Figuren bereit. [%csl Gg1] [%hint Was braucht dein König, bevor Schwarz die Mitte angreift?] }
+( 5. Bd3 { Auch gut: Du bietest den Läufertausch an. Hier bleibt er und du spielst Le2. [%cal Gd3f5] } )
+( 5. Nh4?? { Der Läufer f5 soll weg, doch 5...Dxh4 nimmt den Springer: Die Dame d8 sieht h4. [%cal Rd8h4] } )
+5... c5 { Jetzt der Hebel: Schwarz greift d4 an, den Stützbauern von e5. [%cal Rc5d4] }
+6. Be3 { Du hältst d4 und zielst selbst auf c5. [%cal Ge3d4,Gd4c5] [%hint Welche Figur kann d4 decken und gleichzeitig Richtung c5 schauen?] }
+( 6. c3 { Auch gut: c3 stützt d4 mit einem Bauern. Hier nutzt du den Damenläufer. [%cal Gc3d4] } )
+( 6. dxc5?! { 6...Lxc5 holt den Bauern sofort mit Entwicklung zurück. Spiel erst Le3. [%cal Rf8c5] } )
+6... Qb6 { Dein Le3 hat b2 verlassen: Die Dame greift den Bauern an. [%cal Rb6b2] }
+7. c4 { Statt b2 zu decken, greifst du d5 an. Die Dame auf b2 kostet Schwarz Zeit. [%cal Gc4d5] [%hint Womit antwortest du in der Mitte, statt b2 zu decken?] }
+( 7. b3 { Auch gut: ruhig b2 decken. Hier gibst du den Bauern für Tempo. } )
+7... Qxb2 { Schwarz nimmt. Droht: Dxa1. [%cal Rb2a1] }
+8. Nbd2 { Der Springer räumt b1, so deckt Dd1 deinen Turm a1. [%cal Gd1a1] [%hint Wie deckst du a1 und entwickelst zugleich?] }
+( 8. Nc3?? { 8...Dxc3+ nimmt den Springer mit Schach. Der Sb1 muss nach d2. [%cal Rb2c3] } )
 *

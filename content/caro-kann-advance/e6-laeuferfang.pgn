@@ -1,18 +1,20 @@
 [Event "Caro-Kann Defense: 4...e6 5.g4: Läufer gefangen (Falle)"]
 [Result "*"]
 
-1. e4 { Du belegst die Mitte, der Lf1 kann ziehen. [%csl Yd5] [%hint Starte mit dem Königsbauern.] }
-1... c6 { Caro-Kann: Schwarz bereitet d5 vor und will dein Zentrum angreifen. }
-2. d4 { Das breite Zentrum ist da, der Lc1 wird frei. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
-2... d5 { Schwarz greift e4 an. Droht: dxe4. [%cal Rd5e4] }
-3. e5 { Der Vorstoß nimmt Schwarz d6 und f6. [%csl Yd6,Yf6] [%hint Schieb den bedrohten Bauern weiter.] }
-3... Bf5 { Der Läufer kommt raus, bevor ...e6 ihn einsperrt. [%cal Rf5c2] }
-4. h4 { Der h-Bauer will den Lf5 bedrängen. [%cal Gh4h5] [%hint Starte einen Vormarsch am Rand.] }
-( 4. Nf3 )
-4... e6 { Fehler: Dem Lf5 gehen die Felder aus. [%csl Rf5] }
-5. g4 { Dein Bauer greift den Lf5 an und jagt ihn weiter. [%cal Gg4f5] [%hint Greif den Läufer mit dem g-Bauern an.] }
-5... Be4 { Schwarz rettet den Läufer mit einem Angriff auf h1. Droht: Lxh1. [%cal Re4h1] }
-6. f3 { f3 greift an, der Läufer muss zurück. [%cal Gf3e4] [%hint Frag den Läufer noch einmal.] }
-6... Bg6 { Der Läufer weicht aus, hat auf g6 aber kein Feld mehr, wenn dein h-Bauer kommt. }
-7. h5 { Jetzt sitzt der Lg6 fest und geht verloren. [%cal Gh5g6] [%hint Schließ die letzte Falle mit dem Randbauern.] }
+1. e4 { Du belegst die Mitte und öffnest Lf1 und Dame. [%hint Welcher Bauer macht zwei Figuren auf einmal den Weg frei?] }
+1... c6 { Schwarz bereitet ...d5 vor, ohne den Lc8 einzusperren. [%cal Rc6d5] }
+2. d4 { Schwarz lässt dir das volle Zentrum, also nimm es. [%hint Welcher zweite Bauer gehört neben e4?] }
+2... d5 { Schwarz greift e4 an. Du musst entscheiden, ob du tauschst, deckst oder vorziehst. [%cal Rd5e4] }
+3. e5 { Du nimmst Raum und f6. Der Preis: Dein d4 wird zur Basis, die Schwarz angreift. [%cal Gd4e5] [%csl Gf6,Yd4] [%hint Wie rettest du e4 und nimmst Schwarz zugleich Platz?] }
+3... Bf5 { Der Läufer kommt heraus, bevor ...e6 ihn einsperrt. Er wird dein Ziel. [%cal Rf5c2] }
+4. h4 { Du willst den Lf5 mit g4 jagen. Der h-Bauer sichert dafür Raum. [%cal Gh4h5,Gg2g4] [%hint Mit welchem Randbauern bereitest du die Jagd auf den Läufer vor?] }
+( 4. Nf3 { Auch gut: ruhig entwickeln. Hier jagst du den Läufer mit h4. } )
+4... e6 { Fehler: ...e6 nimmt dem Läufer den Rückweg nach d7. Ihm gehen die Felder aus. [%csl Rf5] }
+5. g4 { Jetzt trifft g4 den Läufer mit voller Wucht. [%cal Gg4f5] [%hint Was passiert, wenn du den Läufer sofort angreifst?] }
+( 5. Nf3? { Zu zahm: Schwarz spielt ...c5 und rettet seinen Läufer. Die Falle ist weg. } )
+5... Be4 { Der Läufer flieht nach vorn. Droht: Lxh1. [%cal Re4h1] }
+6. f3 { Du deckst h1 und greifst den Läufer an. Er muss wieder ziehen. [%cal Gf3e4] [%hint Wie greifst du den Läufer an und rettest zugleich h1?] }
+( 6. Nc3?? { 6...Lxh1 nimmt den Turm, weil g2 leer ist. Zuerst f3. [%cal Re4h1] } )
+6... Bg6 { Auf g6 sind f5 und h5 für ihn verboten. Es fehlt nur noch ein Schritt. }
+7. h5 { Der Läufer ist gefangen: Kein Rückzugsfeld, er gibt sich höchstens für einen Bauern. [%cal Gh5g6] [%hint Welcher Bauer sperrt den Läufer ganz ein?] }
 *
