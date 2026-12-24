@@ -1,0 +1,18 @@
+[Event "Shilling and Rousseau: 4.Sc3 Sxf3+ 5.gxf3"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Rf1c4] }
+1... e5 { Du hältst dagegen. [%cal Gf8c5] [%hint Besetz ebenfalls die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Deck den Bauern e5.] }
+3. Bc4 { Weiß zielt auf f7. [%cal Rc4f7] }
+3... Nd4 { Shilling: Du bietest e5 als Köder an. [%cal Gd4f3] [%hint Spring in die Mitte.] }
+4. Nc3 { Weiß entwickelt sich. [%cal Rc3d5] }
+4... Nxf3+ { Du tauschst. [%cal Gd8f6] [%hint Tausch auf f3.] }
+5. gxf3 { Weiß nimmt mit dem Bauern und öffnet seinen König. [%cal Rh1g1] }
+5... Bc5 { Der Läufer zielt auf f2. [%cal Gc5f2] [%hint Ziel auf f2.] }
+6. Rg1 { Weiß greift g7 an. [%cal Rg1g7] }
+6... Qh4 { Dame und Läufer greifen f2 an. [%cal Gh4f2,Gc5f2] [%hint Greif f2 ein zweites Mal an.] }
+7. Rxg7 { Weiß nimmt gierig. [%cal Rg7f7] }
+7... Qxf2# { Matt: Der Läufer c5 deckt die Dame. [%cal Gf2e1,Gc5f2] [%hint Setz auf f2 matt.] }
+*

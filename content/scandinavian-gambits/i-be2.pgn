@@ -1,0 +1,21 @@
+[Event "Scandinavian Gambits: 5.Le2 Sc6 6.Sf3 Lc5 7.0-0 0-0 8.d3"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... d5 { Du greifst e4 sofort an. [%cal Gd5e4] [%hint Greif den Bauern e4 an.] }
+2. exd5 { Weiß nimmt. [%cal Rd5e6] }
+2... Nf6 { Du holst den Bauern nicht sofort, sondern entwickelst dich. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
+3. c4 { Weiß hält den Mehrbauern fest. [%cal Rc4d5] }
+3... e6 { Isländisch: Du opferst einen Bauern für schnelle Figuren. [%cal Ge6d5] [%hint Öffne die Mitte.] }
+4. dxe6 { Weiß nimmt an. [%cal Re6f7] }
+4... Bxe6 { Dein Läufer ist entwickelt und greift c4 an. [%cal Ge6c4] [%hint Nimm mit dem Läufer.] }
+5. Be2 { Weiß entwickelt ruhig. [%cal Re2f3] }
+5... Nc6 { Du entwickelst dich. [%cal Gc6d4] [%hint Entwickle den Springer.] }
+6. Nf3 { Weiß entwickelt sich. [%cal Rf3d4] }
+( 6. b3? { ...Dd4 greift a1 und f2 an. [%cal Gd8d4] } )
+6... Bc5 { Der Läufer bremst d4 und zielt auf f2. [%cal Gc5f2,Gc5d4] [%hint Verhindere d4.] }
+7. O-O { Weiß rochiert. [%cal Rf1e1] }
+7... O-O { Du rochierst auch. [%cal Gf8e8] [%hint Rochiere.] }
+8. d3 { Weiß deckt c4. [%cal Rd3c4] }
+8... Re8 { Alle Figuren stehen aktiv, das ist dein Gegenwert. [%cal Ge8e2] [%hint Besetz die offene Linie.] }
+*

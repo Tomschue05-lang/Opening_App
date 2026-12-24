@@ -1,0 +1,23 @@
+[Event "Shilling and Rousseau: 5.Lxf7+ Kd8 6.0-0"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Rf1c4] }
+1... e5 { Du hältst dagegen. [%cal Gf8c5] [%hint Besetz ebenfalls die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Deck den Bauern e5.] }
+3. Bc4 { Weiß zielt auf f7. [%cal Rc4f7] }
+3... Nd4 { Shilling: Du bietest e5 als Köder an. [%cal Gd4f3] [%hint Spring in die Mitte.] }
+4. Nxe5 { Weiß nimmt den Köder. [%cal Re5f7] }
+4... Qg5 { Die Dame greift e5 und g2 zugleich an. [%cal Gg5e5,Gg5g2] [%hint Greif zwei Ziele mit der Dame an.] }
+5. Bxf7+ { Weiß opfert den Läufer für Zeit, das ist am besten. [%cal Rf7e8] }
+5... Kd8 { Dein König weicht aus, e5 und g2 bleiben angegriffen. [%cal Gg5e5,Gg5g2] [%hint Zieh den König zur Seite.] }
+6. O-O { Weiß deckt g2. [%cal Rg1g2] }
+6... Qxe5 { Du gewinnst die Figur. [%cal Ge5e4] [%hint Nimm den Springer.] }
+7. c3 { Weiß jagt den Springer. [%cal Rc3d4] }
+7... Ne6 { Der Springer zieht zurück und deckt. [%cal Ge5e4] [%hint Zieh den Springer zurück.] }
+8. d4 { Weiß jagt die Dame. [%cal Rd4e5] }
+8... Qxe4 { Du nimmst noch einen Bauern. [%cal Ge4f5] [%hint Nimm auf e4.] }
+( 8... Qf6? { Die Dame lässt den Bauern e4 liegen. ...Dxe4 nimmt ihn. [%cal Rf7e6] } )
+9. Re1 { Weiß greift die Dame an. [%cal Re1e4] }
+9... Qf5 { Die Dame greift den Läufer f7 an. [%cal Gf5f7] [%hint Greif den Läufer an.] }
+*

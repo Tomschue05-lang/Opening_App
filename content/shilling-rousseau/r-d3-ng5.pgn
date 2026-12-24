@@ -1,0 +1,25 @@
+[Event "Shilling and Rousseau: 5.Sg5 d5 6.exd5 Sa5 7.Lb5+ c6 8.dxc6 bxc6 9.La4"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Rf1c4] }
+1... e5 { Du hältst dagegen. [%cal Gf8c5] [%hint Besetz ebenfalls die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Deck den Bauern e5.] }
+3. Bc4 { Weiß zielt auf f7. [%cal Rc4f7] }
+3... f5 { Rousseau: Du greifst e4 sofort an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+4. d3 { Weiß deckt e4. [%cal Rd3e4] }
+4... Nf6 { Du greifst e4 noch einmal an. [%cal Gf6e4] [%hint Entwickle den Springer.] }
+5. Ng5 { Weiß zielt auf f7. [%cal Rg5f7,Rc4f7] }
+5... d5 { Du sperrst die Diagonale des Läufers. [%cal Gd5c4] [%hint Versperr den Weg nach f7.] }
+6. exd5 { Weiß nimmt. [%cal Rd5c6] }
+6... Na5 { Wie im Zweispringerspiel: Du jagst den Läufer. [%cal Ga5c4] [%hint Greif den Läufer an, statt zu nehmen.] }
+( 6... Nxd5? { Dame h5 oder f3 greift f7 und d5 an. Besser ist ...Sa5. [%cal Rd1f3] } )
+7. Bb5+ { Weiß weicht mit Schach aus. [%cal Rb5e8] }
+7... c6 { Du opferst einen Bauern für Zeit. [%cal Gc6b5] [%hint Stell den Bauern dazwischen.] }
+8. dxc6 { Weiß nimmt. [%cal Rc6b7] }
+8... bxc6 { Der Läufer muss wieder ziehen. [%cal Gc6b5] [%hint Nimm zurück.] }
+9. Ba4 { Weiß hält die Fesselung. [%cal Ra4c6] }
+9... h6 { Du jagst den Springer. [%cal Gh6g5] [%hint Greif den Springer an.] }
+10. Nf3 { Weiß zieht zurück. [%cal Rf3e5] }
+10... Bd6 { Du deckst e5 und hast die ganze Mitte. [%cal Gd6e5] [%hint Deck e5 und entwickle dich.] }
+*

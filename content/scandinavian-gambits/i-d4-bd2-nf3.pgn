@@ -1,0 +1,25 @@
+[Event "Scandinavian Gambits: 5.d4 Lb4+ 6.Ld2 De7 7.Sf3 Lxc4+ 8.Le2 Sc6 9.0-0?"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... d5 { Du greifst e4 sofort an. [%cal Gd5e4] [%hint Greif den Bauern e4 an.] }
+2. exd5 { Weiß nimmt. [%cal Rd5e6] }
+2... Nf6 { Du holst den Bauern nicht sofort, sondern entwickelst dich. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
+3. c4 { Weiß hält den Mehrbauern fest. [%cal Rc4d5] }
+3... e6 { Isländisch: Du opferst einen Bauern für schnelle Figuren. [%cal Ge6d5] [%hint Öffne die Mitte.] }
+4. dxe6 { Weiß nimmt an. [%cal Re6f7] }
+4... Bxe6 { Dein Läufer ist entwickelt und greift c4 an. [%cal Ge6c4] [%hint Nimm mit dem Läufer.] }
+5. d4 { Weiß baut die Mitte auf. [%cal Rd4d5] }
+5... Bb4+ { Wieder ein Zug mit Tempo. [%cal Gb4e1] [%hint Gib Schach.] }
+6. Bd2 { Weiß stellt den Läufer dazwischen. [%cal Rd2b4] }
+6... Qe7 { Die Dame droht ein Abzugsschach auf der e-Linie. [%cal Ge7e1,Ge6c4] [%hint Stell die Dame gegen den König.] }
+( 6... Qxd4? { Lxb4 gewinnt eine Figur, denn c4 versperrt deiner Dame den Weg. [%cal Rd2b4] } )
+7. Nf3 { Weiß entwickelt sich, übersieht aber die e-Linie. [%cal Rf3e5] }
+7... Bxc4+ { Abzugsschach: Der Läufer nimmt, die Dame gibt Schach. [%cal Ge7e1,Gc4f1] [%hint Nimm mit Abzugsschach.] }
+8. Be2 { Weiß stellt den Läufer dazwischen. [%cal Re2c4] }
+8... Nc6 { Du entwickelst dich, der Läufer e2 bleibt gefesselt. [%cal Gc6d4] [%hint Greif d4 an.] }
+9. O-O { Ein natürlicher Fehler: e2 ist zu wenig gedeckt. [%cal Re2c4] }
+9... Bxe2 { Nimmt die weiße Dame, nimmt deine Dame auf e2 zurück. [%cal Ge2d1,Ge7e2] [%hint Nimm den Läufer.] }
+10. Re1 { Weiß will den Läufer fesseln. [%cal Re1e2] }
+10... Bxd1 { Du nimmst einfach die Dame. [%cal Ge7e1] [%hint Nimm die Dame.] }
+*

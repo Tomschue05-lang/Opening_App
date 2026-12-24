@@ -1,0 +1,20 @@
+[Event "Shilling and Rousseau: 5.c3 d5 6.exd5 De7+ 7.Kf1 a6 8.d3"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Rf1c4] }
+1... e5 { Du hältst dagegen. [%cal Gf8c5] [%hint Besetz ebenfalls die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Deck den Bauern e5.] }
+3. Bc4 { Weiß zielt auf f7. [%cal Rc4f7] }
+3... Nd4 { Shilling: Du bietest e5 als Köder an. [%cal Gd4f3] [%hint Spring in die Mitte.] }
+4. Nxd4 { Weiß lehnt den Köder ab, das ist am besten. [%cal Rd4c6] }
+4... exd4 { Dein Bauer nimmt c3 weg und engt Weiß ein. [%cal Gd4c3] [%hint Nimm zurück.] }
+5. c3 { Weiß greift d4 an. [%cal Rc3d4] }
+5... d5 { Du öffnest die Mitte. [%cal Gd5c4] [%hint Greif den Läufer an.] }
+6. exd5 { Weiß nimmt. [%cal Rd5d6] }
+6... Qe7+ { Das Schach nimmt Weiß die Rochade. [%cal Ge7e1] [%hint Gib Schach mit der Dame.] }
+7. Kf1 { Der König muss ziehen. [%cal Rf1g1] }
+7... a6 { Du verhinderst Lb5+ und bereitest ...b5 vor. [%cal Gb7b5] [%hint Nimm dem Läufer das Feld b5.] }
+8. d3 { Weiß entwickelt sich. [%cal Rc1f4] }
+8... Nf6 { Du greifst d5 an. [%cal Gf6d5] [%hint Entwickle den Springer.] }
+*

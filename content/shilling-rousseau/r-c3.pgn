@@ -1,0 +1,20 @@
+[Event "Shilling and Rousseau: 4.c3 fxe4 5.Sg1 d5 6.Lb3"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Rf1c4] }
+1... e5 { Du hältst dagegen. [%cal Gf8c5] [%hint Besetz ebenfalls die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Deck den Bauern e5.] }
+3. Bc4 { Weiß zielt auf f7. [%cal Rc4f7] }
+3... f5 { Rousseau: Du greifst e4 sofort an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+4. c3 { Weiß bereitet d4 vor, das ist zu langsam. [%cal Rd2d4] }
+4... fxe4 { Du nimmst mit Angriff. [%cal Ge4f3] [%hint Nimm auf e4.] }
+( 4... Nf6? { Weiß deckt e4 in Ruhe mit d3. Nimm sofort. [%cal Gf5e4] } )
+5. Ng1 { Der Springer muss nach Hause. [%cal Rd1h5] }
+( 5. Nxe5? { ...Sxe5 gewinnt eine Figur, Dh5+ beantwortest du mit ...Sg6. [%cal Gc6e5] } )
+5... d5 { Du hast die ganze Mitte. [%cal Gd5c4] [%hint Greif den Läufer an.] }
+6. Bb3 { Weiß zieht zurück. [%cal Rb3d5] }
+6... Bf5 { Du deckst e4. [%cal Gf5e4] [%hint Entwickle den Läufer.] }
+7. Ne2 { Weiß entwickelt sich. [%cal Re2g3] }
+7... Nf6 { Du bist mit einem Bauern mehr voraus. [%cal Gf6e4] [%hint Entwickle den Springer.] }
+*

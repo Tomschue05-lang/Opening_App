@@ -1,0 +1,20 @@
+[Event "Shilling and Rousseau: 4.Lxg8 Txg8 5.exf5"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Rf1c4] }
+1... e5 { Du hältst dagegen. [%cal Gf8c5] [%hint Besetz ebenfalls die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Deck den Bauern e5.] }
+3. Bc4 { Weiß zielt auf f7. [%cal Rc4f7] }
+3... f5 { Rousseau: Du greifst e4 sofort an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+4. Bxg8 { Weiß tauscht den Springer. [%cal Rg8h7] }
+4... Rxg8 { Du hast das Läuferpaar. [%cal Gf5e4] [%hint Nimm zurück.] }
+5. exf5 { Weiß nimmt den Bauern. [%cal Rf5f6] }
+5... e4 { Du jagst den Springer. [%cal Ge4f3] [%hint Jag den Springer.] }
+6. Ng1 { Der Springer muss nach Hause. [%cal Rd1h5] }
+6... d5 { Du hast Mitte und Läuferpaar. [%cal Gc8f5] [%hint Besetz die Mitte.] }
+7. Qh5+ { Weiß gibt Schach. [%cal Rh5h7] }
+7... g6 { Du blockst mit Tempo. [%cal Gg6h5] [%hint Stell den Bauern dazwischen.] }
+8. Qxh7 { Weiß nimmt. [%cal Rh7g8] }
+8... Rg7 { Du jagst die Dame. [%cal Gg7h7] [%hint Greif die Dame an.] }
+*

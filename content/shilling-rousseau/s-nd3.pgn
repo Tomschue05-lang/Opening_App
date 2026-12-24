@@ -1,0 +1,18 @@
+[Event "Shilling and Rousseau: 5.Sd3?"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Rf1c4] }
+1... e5 { Du hältst dagegen. [%cal Gf8c5] [%hint Besetz ebenfalls die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Deck den Bauern e5.] }
+3. Bc4 { Weiß zielt auf f7. [%cal Rc4f7] }
+3... Nd4 { Shilling: Du bietest e5 als Köder an. [%cal Gd4f3] [%hint Spring in die Mitte.] }
+4. Nxe5 { Weiß nimmt den Köder. [%cal Re5f7] }
+4... Qg5 { Die Dame greift e5 und g2 zugleich an. [%cal Gg5e5,Gg5g2] [%hint Greif zwei Ziele mit der Dame an.] }
+5. Nd3 { Der Rückzug versperrt den d-Bauern. [%cal Rd3f4] }
+5... Qxg2 { Du greifst den Turm an. [%cal Gg2h1,Gg2e4] [%hint Nimm auf g2.] }
+6. Rf1 { Weiß rettet den Turm. [%cal Rd3f4] }
+6... Qxe4+ { Schach auf der e-Linie. [%cal Ge4e1] [%hint Gib Schach.] }
+7. Qe2 { Weiß stellt die Dame dazwischen. [%cal Re2e4] }
+7... Qxe2# { Matt: Der Springer d4 deckt deine Dame. [%cal Gd4e2,Ge2e1] [%hint Setz matt.] }
+*

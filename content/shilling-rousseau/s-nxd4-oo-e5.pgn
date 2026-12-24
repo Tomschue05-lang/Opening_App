@@ -1,0 +1,20 @@
+[Event "Shilling and Rousseau: 5.0-0 Sf6 6.e5?"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Rf1c4] }
+1... e5 { Du hältst dagegen. [%cal Gf8c5] [%hint Besetz ebenfalls die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Deck den Bauern e5.] }
+3. Bc4 { Weiß zielt auf f7. [%cal Rc4f7] }
+3... Nd4 { Shilling: Du bietest e5 als Köder an. [%cal Gd4f3] [%hint Spring in die Mitte.] }
+4. Nxd4 { Weiß lehnt den Köder ab, das ist am besten. [%cal Rd4c6] }
+4... exd4 { Dein Bauer nimmt c3 weg und engt Weiß ein. [%cal Gd4c3] [%hint Nimm zurück.] }
+5. O-O { Weiß rochiert. [%cal Rf1e1] }
+5... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle den Springer.] }
+6. e5 { Weiß jagt den Springer zu früh. [%cal Re5f6] }
+6... d5 { Gegenangriff: Du greifst den Läufer an. [%cal Gd5c4] [%hint Greif zurück, statt zu ziehen.] }
+7. exf6 { Weiß nimmt. [%cal Rf6g7] }
+7... dxc4 { Du nimmst auch. [%cal Gd8f6] [%hint Nimm den Läufer.] }
+8. Qe2+ { Weiß gibt Schach und schaut auf c4. [%cal Re2c4] }
+8... Be6 { Du deckst c4 und entwickelst dich. [%cal Ge6c4] [%hint Stell den Läufer dazwischen.] }
+*

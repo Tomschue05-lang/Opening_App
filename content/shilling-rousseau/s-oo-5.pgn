@@ -1,0 +1,22 @@
+[Event "Shilling and Rousseau: 5.0-0"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Rf1c4] }
+1... e5 { Du hältst dagegen. [%cal Gf8c5] [%hint Besetz ebenfalls die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Deck den Bauern e5.] }
+3. Bc4 { Weiß zielt auf f7. [%cal Rc4f7] }
+3... Nd4 { Shilling: Du bietest e5 als Köder an. [%cal Gd4f3] [%hint Spring in die Mitte.] }
+4. Nxe5 { Weiß nimmt den Köder. [%cal Re5f7] }
+4... Qg5 { Die Dame greift e5 und g2 zugleich an. [%cal Gg5e5,Gg5g2] [%hint Greif zwei Ziele mit der Dame an.] }
+5. O-O { Weiß gibt den Springer zurück. [%cal Rg1g2] }
+5... Qxe5 { Du hast eine Figur mehr. [%cal Ge5e4] [%hint Nimm den Springer.] }
+6. c3 { Weiß jagt den Springer. [%cal Rc3d4] }
+6... Ne6 { Der Springer steht hier fest. [%cal Ge5e4] [%hint Zieh den Springer zurück.] }
+7. d4 { Weiß jagt die Dame. [%cal Rd4e5] }
+7... Qxe4 { Du nimmst noch einen Bauern. [%cal Ge4c4] [%hint Nimm auf e4.] }
+8. Re1 { Weiß greift die Dame an. [%cal Re1e4] }
+8... Qc6 { Die Dame greift den Läufer c4 an. [%cal Gc6c4] [%hint Zieh die Dame mit Gegenangriff.] }
+9. d5 { Weiß greift die Dame an, das kostet den Läufer. [%cal Rd5c6] }
+9... Qxc4 { Du nimmst den Läufer. [%cal Gc4d5] [%hint Nimm den Läufer.] }
+*

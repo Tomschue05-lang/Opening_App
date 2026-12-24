@@ -1,0 +1,19 @@
+[Event "Shilling and Rousseau: 5.Lxg8?"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Rf1c4] }
+1... e5 { Du hältst dagegen. [%cal Gf8c5] [%hint Besetz ebenfalls die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Deck den Bauern e5.] }
+3. Bc4 { Weiß zielt auf f7. [%cal Rc4f7] }
+3... f5 { Rousseau: Du greifst e4 sofort an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+4. d4 { Weiß öffnet die Mitte, das ist am stärksten. [%cal Rd4e5] }
+4... fxe4 { Du nimmst und greifst den Springer an. [%cal Ge4f3] [%hint Nimm auf e4.] }
+5. Bxg8 { Weiß nimmt den Springer. [%cal Rg8h7] }
+5... exf3 { Zwischenzug: Auch du nimmst einen Springer. [%cal Gf3g2] [%hint Nimm zuerst den Springer.] }
+( 5... Rxg8? { Nimm zuerst auf f3, der Läufer g8 läuft nicht weg. [%cal Ge4f3] } )
+6. Bd5 { Weiß rettet den Läufer. [%cal Rd5c6] }
+6... fxg2 { Dein Bauer greift den Turm an. [%cal Gg2h1] [%hint Nimm weiter.] }
+7. Bxg2 { Weiß nimmt. [%cal Rg2c6] }
+7... Nxd4 { Du hast zwei Bauern mehr. [%cal Gd4c2] [%hint Nimm auf d4.] }
+*

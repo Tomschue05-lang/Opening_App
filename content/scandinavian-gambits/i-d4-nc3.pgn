@@ -1,0 +1,23 @@
+[Event "Scandinavian Gambits: 5.d4 Lb4+ 6.Sc3 Se4 7.Dd3 Lf5 8.De3 0-0 9.Ld3"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... d5 { Du greifst e4 sofort an. [%cal Gd5e4] [%hint Greif den Bauern e4 an.] }
+2. exd5 { Weiß nimmt. [%cal Rd5e6] }
+2... Nf6 { Du holst den Bauern nicht sofort, sondern entwickelst dich. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
+3. c4 { Weiß hält den Mehrbauern fest. [%cal Rc4d5] }
+3... e6 { Isländisch: Du opferst einen Bauern für schnelle Figuren. [%cal Ge6d5] [%hint Öffne die Mitte.] }
+4. dxe6 { Weiß nimmt an. [%cal Re6f7] }
+4... Bxe6 { Dein Läufer ist entwickelt und greift c4 an. [%cal Ge6c4] [%hint Nimm mit dem Läufer.] }
+5. d4 { Weiß baut die Mitte auf. [%cal Rd4d5] }
+5... Bb4+ { Wieder ein Zug mit Tempo. [%cal Gb4e1] [%hint Gib Schach.] }
+6. Nc3 { Weiß stellt den Springer dazwischen. [%cal Rc3d5] }
+6... Ne4 { Du greifst c3 ein zweites Mal an. [%cal Ge4c3,Gb4c3] [%hint Greif den gefesselten Springer an.] }
+( 6... O-O? { Weiß entwickelt sich mit Ld3 und behält den Bauern. ...Se4 ist aktiver. [%cal Gf6e4] } )
+7. Qd3 { Weiß deckt und greift e4 an. [%cal Rd3e4] }
+7... Bf5 { Du deckst den Springer mit Gegendrohung gegen die Dame. [%cal Gf5d3] [%hint Deck den Springer mit dem Läufer.] }
+8. Qe3 { Weiß fesselt den Springer auf der e-Linie. [%cal Re3e4] }
+8... O-O { Du hebst die Fesselung auf und drohst ...Te8. [%cal Gf8e8] [%hint Rochiere.] }
+9. Bd3 { Weiß greift e4 an. [%cal Rd3e4] }
+9... Re8 { Der Turm zielt durch den Springer auf Dame und König. [%cal Ge8e3] [%hint Besetz die e-Linie.] }
+*

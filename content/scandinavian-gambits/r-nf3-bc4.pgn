@@ -1,0 +1,21 @@
+[Event "Scandinavian Gambits: 3.Sf3 Sxd5 4.Lc4 Sb6 5.Lb3 Sc6 6.0-0 Lf5 7.d4"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... d5 { Du greifst e4 sofort an. [%cal Gd5e4] [%hint Greif den Bauern e4 an.] }
+2. exd5 { Weiß nimmt. [%cal Rd5e6] }
+2... Nf6 { Du holst den Bauern nicht sofort, sondern entwickelst dich. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
+3. Nf3 { Weiß gibt den Bauern zurück. [%cal Rf3d4] }
+3... Nxd5 { Du nimmst ihn gern. [%cal Gd5b4] [%hint Hol dir den Bauern.] }
+4. Bc4 { Weiß greift d5 an. [%cal Rc4d5] }
+4... Nb6 { Du ziehst mit Gegenangriff weg. [%cal Gb6c4] [%hint Greif den Läufer an.] }
+5. Bb3 { Der Läufer bleibt auf seiner Diagonale. [%cal Rb3f7] }
+5... Nc6 { Du bremst d4. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
+6. O-O { Weiß rochiert. [%cal Rf1e1] }
+6... Bf5 { Der Läufer kommt vor ...e6 heraus. [%cal Gf5c2] [%hint Entwickle den Läufer vor ...e6.] }
+( 6... Bg4? { Lxf7+ nimmt den Bauern: Nach ...Kxf7 folgt Sg5+ und Dxg4. [%cal Rb3f7] } )
+7. d4 { Weiß besetzt die Mitte. [%cal Rd4d5] }
+7... e6 { Du verhinderst d5. [%cal Ge6d5] [%hint Halt d5 unter Kontrolle.] }
+8. c3 { Weiß stützt d4. [%cal Rc3d4] }
+8... Be7 { Du machst die Rochade bereit. [%cal Ge8g8] [%hint Entwickle den Läufer.] }
+*

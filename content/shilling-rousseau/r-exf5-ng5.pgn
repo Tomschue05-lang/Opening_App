@@ -1,0 +1,20 @@
+[Event "Shilling and Rousseau: 4.exf5 e4 5.Sg5?"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Rf1c4] }
+1... e5 { Du hältst dagegen. [%cal Gf8c5] [%hint Besetz ebenfalls die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Deck den Bauern e5.] }
+3. Bc4 { Weiß zielt auf f7. [%cal Rc4f7] }
+3... f5 { Rousseau: Du greifst e4 sofort an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+4. exf5 { Weiß nimmt an. [%cal Rf5f6] }
+4... e4 { Du jagst den Springer. [%cal Ge4f3] [%hint Jag den Springer.] }
+5. Ng5 { Weiß übersieht, dass die Diagonale nach g5 offen ist. [%cal Rg5f7] }
+5... Qxg5 { Du nimmst den Springer. [%cal Gg5g2] [%hint Nimm den Springer.] }
+6. d3 { Weiß greift die Dame an. [%cal Rc1g5] }
+6... Qxg2 { Du nimmst weiter und greifst den Turm an. [%cal Gg2h1] [%hint Nimm auf g2.] }
+7. Rf1 { Weiß rettet den Turm. [%cal Rd3e4] }
+7... Nf6 { Du deckst e4 und verhinderst Dh5+. [%cal Gf6e4,Gf6h5] [%hint Entwickle den Springer.] }
+8. dxe4 { Weiß nimmt. [%cal Re4e5] }
+8... Qxe4+ { Du nimmst mit Schach. [%cal Ge4e1,Ge4c4] [%hint Nimm mit Schach.] }
+*

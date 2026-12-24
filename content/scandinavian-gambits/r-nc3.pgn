@@ -1,0 +1,18 @@
+[Event "Scandinavian Gambits: 3.Sc3 Sxd5 4.Sxd5 Dxd5 5.d4 Sc6 6.Sf3 Lg4 7.Le2"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... d5 { Du greifst e4 sofort an. [%cal Gd5e4] [%hint Greif den Bauern e4 an.] }
+2. exd5 { Weiß nimmt. [%cal Rd5e6] }
+2... Nf6 { Du holst den Bauern nicht sofort, sondern entwickelst dich. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
+3. Nc3 { Weiß entwickelt sich. [%cal Rc3d5] }
+3... Nxd5 { Du holst den Bauern zurück. [%cal Gd5c3] [%hint Hol dir den Bauern.] }
+4. Nxd5 { Weiß tauscht. [%cal Rd5c7] }
+4... Qxd5 { Die Dame steht stark, kein Springer jagt sie mehr. [%cal Gd5g2] [%hint Nimm mit der Dame.] }
+5. d4 { Weiß besetzt die Mitte. [%cal Rc2c4] }
+5... Nc6 { Du greifst d4 an. [%cal Gc6d4] [%hint Greif d4 an.] }
+6. Nf3 { Weiß deckt d4. [%cal Rf3d4] }
+6... Bg4 { Du fesselst den Verteidiger. [%cal Gg4f3] [%hint Fessle den Springer.] }
+7. Be2 { Weiß löst die Fesselung. [%cal Re2g4] }
+7... O-O-O { Dein Turm greift d4 an. [%cal Gd8d4] [%hint Rochiere lang.] }
+*

@@ -1,0 +1,22 @@
+[Event "Scandinavian Gambits: 4.d4 exd5 5.Sc3 Lb4 6.cxd5 0-0 7.Ld3"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... d5 { Du greifst e4 sofort an. [%cal Gd5e4] [%hint Greif den Bauern e4 an.] }
+2. exd5 { Weiß nimmt. [%cal Rd5e6] }
+2... Nf6 { Du holst den Bauern nicht sofort, sondern entwickelst dich. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
+3. c4 { Weiß hält den Mehrbauern fest. [%cal Rc4d5] }
+3... e6 { Isländisch: Du opferst einen Bauern für schnelle Figuren. [%cal Ge6d5] [%hint Öffne die Mitte.] }
+4. d4 { Weiß lehnt ab und stützt die Mitte. [%cal Rd4d5] }
+4... exd5 { Du holst den Bauern zurück. [%cal Gd5c4] [%hint Nimm auf d5.] }
+5. Nc3 { Weiß greift d5 an. [%cal Rc3d5] }
+5... Bb4 { Du fesselst den Springer. [%cal Gb4c3] [%hint Fessle den Springer.] }
+6. cxd5 { Weiß nimmt. [%cal Rd5d6] }
+6... O-O { Erst die Rochade, d5 läuft nicht weg. [%cal Gf8e8] [%hint Rochiere.] }
+7. Bd3 { Weiß will rochieren. [%cal Rd3h7] }
+7... Re8+ { Dein Turm kommt mit Schach. [%cal Ge8e1] [%hint Gib Schach auf der e-Linie.] }
+8. Ne2 { Weiß stellt den Springer dazwischen. [%cal Re2f4] }
+8... Nxd5 { Jetzt holst du d5. [%cal Gd5c3] [%hint Hol dir den Bauern.] }
+9. O-O { Weiß rochiert. [%cal Rf1e1] }
+9... Nc6 { Der Bauer d4 steht allein und wird dein Ziel. [%cal Gc6d4] [%hint Greif d4 an.] }
+*

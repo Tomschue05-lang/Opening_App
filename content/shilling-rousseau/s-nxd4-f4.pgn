@@ -1,0 +1,18 @@
+[Event "Shilling and Rousseau: 5.f4 d5 6.exd5 Dh4+ 7.g3"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Rf1c4] }
+1... e5 { Du hältst dagegen. [%cal Gf8c5] [%hint Besetz ebenfalls die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Deck den Bauern e5.] }
+3. Bc4 { Weiß zielt auf f7. [%cal Rc4f7] }
+3... Nd4 { Shilling: Du bietest e5 als Köder an. [%cal Gd4f3] [%hint Spring in die Mitte.] }
+4. Nxd4 { Weiß lehnt den Köder ab, das ist am besten. [%cal Rd4c6] }
+4... exd4 { Dein Bauer nimmt c3 weg und engt Weiß ein. [%cal Gd4c3] [%hint Nimm zurück.] }
+5. f4 { Weiß schwächt seinen König. [%cal Rf4f5] }
+5... d5 { Du öffnest die Mitte sofort. [%cal Gd5c4] [%hint Greif den Läufer an.] }
+6. exd5 { Weiß nimmt. [%cal Rd5d6] }
+6... Qh4+ { Jetzt rächt sich f4. [%cal Gh4e1] [%hint Gib Schach auf der Diagonale.] }
+7. g3 { Weiß stellt den Bauern dazwischen. [%cal Rg3h4] }
+7... Qe7+ { Ein zweites Schach nimmt Weiß die Rochade. [%cal Ge7e1] [%hint Gib Schach auf der e-Linie.] }
+*
