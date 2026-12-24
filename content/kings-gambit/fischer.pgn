@@ -1,27 +1,30 @@
 [Event "Königsgambit: Fischer-Verteidigung 3...d6"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
-2... exf4 { Schwarz nimmt an und verhindert fxe5. Droht: Dh4+. [%cal Rd8h4] }
-3. Nf3 { Dein Springer verhindert ...Dh4+ und entwickelt. [%cal Gf3h4] [%hint Entwickle den Springer, der h4 deckt.] }
-3... d6 { Fischers Zug: Schwarz verhindert Se5 und bereitet g5 vor. Droht: g5. [%cal Rg7g5] }
-4. d4 { Du nimmst die Mitte und greifst f4 an. Droht: Lxf4. [%cal Gc1f4] [%hint Besetze das Zentrum.] }
-4... g5 { Schwarz hält f4 fest. Droht: g4. [%cal Rg5g4] }
-5. h4 { Du greifst die Bauernkette sofort an. Droht: hxg5. [%cal Gh4g5] [%hint Greif den g-Bauern mit dem h-Bauern an.] }
-5... g4 { Schwarz geht vorbei und jagt den Springer. Droht: gxf3. [%cal Rg4f3] }
-6. Ng1 { Zurück: Der Springer kommt über e2. [%hint Zieh den Springer zurück.] }
-6... Bh6 { Schwarz deckt f4. }
-7. Nc3 { Du entwickelst und bereitest Sge2 gegen f4 vor. [%cal Gg1e2] [%hint Entwickle den Damenspringer.] }
-( 7. Be2? { 7...Sf6 greift e4 an, und d5 folgt. Decke e4 mit 7.Sc3. [%cal Rg8f6] } )
-7... c6 { Schwarz nimmt deinem Springer d5 und b5. }
-8. Nge2 { Dein Springer greift f4 an. [%cal Ge2f4] [%hint Bring den Springer über e2 gegen f4.] }
-8... Qf6 { Schwarz deckt f4 und greift d4 an. Droht: f3. [%cal Rf4f3] }
-9. e5 { Dein Bauer öffnet die Linien gegen die Dame. [%cal Ge5f6] [%hint Greif die Dame mit dem e-Bauern an.] }
-( 9. d5? { 9...Sd7 bringt den Springer nach e5. Stark ist 9.e5. [%cal Rb8d7] } )
-9... dxe5 { Schwarz nimmt. Dein Springer kommt mit Angriff nach e4. }
-10. Ne4 { Dein Springer greift die Dame an und gewinnt Zeit. [%cal Ge4f6] [%hint Greif die Dame mit dem Springer an.] }
-10... Qg6 { Die Dame weicht aus und greift den Se4 an. Droht: Dxe4. [%cal Rg6e4] }
-11. N2c3 { Der Springer deckt den Se4 und entwickelt sich. [%hint Decke den angegriffenen Springer.] }
-( 11. dxe5?? { 11...Dxe4+ nimmt den Springer mit Schach. Decke ihn zuerst mit 11.S2c3. [%cal Rg6e4] } ) *
+1. e4 { Mitte besetzen. Bald hilft dir der f-Bauer, den schwarzen Stützpunkt e5 anzugreifen. [%hint Welcher Bauer öffnet Dame und Läufer zugleich?] }
+1... e5 { Schwarz hält mit e5 die Mitte. Genau diesen Bauern willst du weglocken. [%cal Re5d4] }
+2. f4 { Der f-Bauer lockt e5 weg. Danach gehören dir d4 und später die offene f-Linie. [%cal Gf4e5] [%hint Welchen Flügelbauern kannst du anbieten, um e5 wegzulocken?] }
+2... exf4 { Schwarz nimmt. Jetzt droht ...Dh4+, denn dein f-Bauer fehlt vor dem König. [%cal Rd8h4] [%csl Yh4] }
+3. Nf3 { Erst h4 decken, dann d4: Sonst kostet das Damenschach dein Rochaderecht. [%cal Gf3h4] [%hint Dein König ist offen. Welches Feld musst du zuerst sichern?] }
+( 3. d4?! { 3...Dh4+ 4.Ke2, und dein König muss früh in die Mitte. Erst den Springer nach f3. [%cal Rd8h4] } )
+3... d6 { Schwarz verhindert Se5 und will mit ...g5 den Bauern halten. [%cal Rg7g5] }
+4. d4 { Mitte besetzen: Der Lc1 greift jetzt f4 an. [%cal Gc1f4] [%hint Du hast freie Bahn in der Mitte. Welcher Bauer öffnet den Lc1?] }
+4... g5 { Schwarz stützt f4 und droht, deinen Springer mit ...g4 zu vertreiben. [%cal Rg5g4] }
+5. h4 { Du zerstörst die Bauernkette, bevor sie fest steht. [%cal Gh4g5] [%hint Welcher Bauer kann die Stütze g5 angreifen?] }
+5... g4 { Schwarz geht vorbei und jagt den Springer. [%cal Rg4f3] }
+6. Ng1 { Der Springer geht zurück und kommt später über e2 gegen f4. [%cal Gg1e2] [%hint Wohin mit dem angegriffenen Springer, damit er später f4 jagt?] }
+6... Bh6 { Der Läufer deckt f4. [%cal Rh6f4] }
+7. Nc3 { Der Springer deckt e4 und gibt später Sge2 gegen f4 Halt. [%cal Gc3e4,Gg1e2] [%hint Wie deckst du e4 und entwickelst gleichzeitig?] }
+( 7. Be2? { 7...Sf6 greift e4 an, und dein Spiel kommt ins Stocken. [%cal Rg8f6] [%csl Re4] } )
+7... c6 { Schwarz nimmt deinem Springer die Felder b5 und d5. [%cal Rc6d5] }
+8. Nge2 { Der Springer greift f4 an: Der Bauer ist der Kern der Kette. [%cal Ge2f4,Gc1f4] [%hint Welche Figur kann jetzt ein zweites Mal auf f4 drücken?] }
+8... Qf6 { Die Dame deckt f4 und droht auf d4 zu drücken. [%cal Rf6d4] }
+9. e5 { Der Bauer jagt die Dame und öffnet Linien, bevor Schwarz rochiert. [%cal Ge5f6] [%hint Die Dame steht in der Schusslinie. Welcher Bauer stößt sie an?] }
+( 9. d5? { 9...Sd7 bringt den Springer nach e5. Besser 9.e5. [%cal Rb8d7] [%csl Re5] } )
+( 9. g3?! { 9...f3 schiebt den Bauern vor und hält deinen König in der Mitte. Besser 9.e5. [%cal Rf4f3] } )
+9... dxe5 { Schwarz nimmt. Dein Springer bekommt jetzt das Feld e4. }
+10. Ne4 { Mit Tempo auf die Dame, und der Springer blickt nach d6 und f6. [%cal Ge4f6,Ge4d6] [%hint Wohin springt dein Springer mit Angriff auf die Dame?] }
+10... Qg6 { Die Dame weicht aus und greift e4 an. [%cal Rg6e4] }
+11. N2c3 { Du deckst e4 mit dem zweiten Springer und entwickelst weiter. [%cal Gc3e4] [%hint Dein Se4 hängt. Welche Figur deckt ihn und bleibt aktiv?] }
+( 11. dxe5?? { 11...Dxe4 nimmt den Springer. Erst e4 decken. [%cal Rg6e4] } )
+*

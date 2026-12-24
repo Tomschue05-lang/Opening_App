@@ -1,27 +1,30 @@
 [Event "King's Gambit: Muzio-Gambit: 4.Lc4 g4 5.0-0 und 9.Sc3"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
-2... exf4 { Schwarz nimmt an und verhindert fxe5. Droht: Dh4+. [%cal Rd8h4] }
-3. Nf3 { Dein Springer verhindert ...Dh4+ und entwickelt. [%cal Gf3h4] [%hint Entwickle den Springer, der h4 deckt.] }
-3... g5 { Schwarz deckt f4 und will dich zurückdrängen. [%cal Rg5f4] }
-4. Bc4 { Du zielst auf f7, statt den Bauern zurückzuholen. [%cal Gc4f7] [%hint Entwickle mit Blick auf f7.] }
-( 4. h4 )
-4... g4 { Schwarz jagt den Springer. Du lässt ihn stehen! Droht: gxf3. [%cal Rg4f3] }
-5. O-O { Du opferst den Springer für rasende Entwicklung. [%cal Gf1f4] [%hint Lass den Springer stehen und entwickle.] }
-( 5. Bxf7+? { Zu früh: Schwarz behält die Figur und wehrt ab. } )
-5... gxf3 { Schwarz nimmt die Figur. Du bekommst die ganze f-Linie. Droht: fxg2. [%cal Rf3g2] }
-6. Qxf3 { Die Dame greift f4 an, mit dem Turm dahinter. [%cal Gf3f4] [%hint Schlag zurück mit der stärksten Figur.] }
-6... Qf6 { Schwarz deckt f7 und f4. Droht: Dd4+. [%cal Rf6d4] }
-7. e5 { Der Bauer jagt die Dame und öffnet Linien. [%cal Ge5f6] [%hint Vertreibe die Dame mit einem Bauern.] }
-( 7. c3? { Zu langsam: Schwarz festigt mit ...d6 und ...Lh6. } )
-( 7. d4?? { 7...Dxd4+ nimmt den Bauern mit Schach und greift den Lc4 an. Spiel 7.e5, das lenkt die Df6 ab. [%cal Rf6d4] } )
-( 7. Nc3? { 7...Dd4+ gibt Schach und nimmt danach den Lc4. Spiel 7.e5, das lenkt die Df6 ab. [%cal Rf6d4] } )
-7... Qxe5 { Schwarz nimmt den Bauern. Die e-Linie ist jetzt offen. Droht: Dd4+. [%cal Re5d4] }
-8. d3 { Dein Bauer öffnet den Lc1, der auf f4 zielt. [%cal Gc1f4] [%hint Mach den Weg für den Läufer frei.] }
-( 8. d4?? { 8...Dxd4+ nimmt den Bauern mit Schach und greift den Lc4 an. Spiel 8.d3. [%cal Re5d4] } )
-8... Bh6 { Schwarz deckt f4. Droht: Se7 mit Rochade. [%cal Rg8e7] }
-9. Nc3 { Der Springer hat d5 im Blick. [%cal Gc3d5] [%hint Bring die nächste Figur ins Spiel.] }
+1. e4 { Mitte besetzen. Bald hilft dir der f-Bauer, den schwarzen Stützpunkt e5 anzugreifen. [%hint Welcher Bauer öffnet Dame und Läufer zugleich?] }
+1... e5 { Schwarz hält mit e5 die Mitte. Genau diesen Bauern willst du weglocken. [%cal Re5d4] }
+2. f4 { Der f-Bauer lockt e5 weg. Danach gehören dir d4 und später die offene f-Linie. [%cal Gf4e5] [%hint Welchen Flügelbauern kannst du anbieten, um e5 wegzulocken?] }
+2... exf4 { Schwarz nimmt. Jetzt droht ...Dh4+, denn dein f-Bauer fehlt vor dem König. [%cal Rd8h4] [%csl Yh4] }
+3. Nf3 { Erst h4 decken, dann d4: Sonst kostet das Damenschach dein Rochaderecht. [%cal Gf3h4] [%hint Dein König ist offen. Welches Feld musst du zuerst sichern?] }
+( 3. d4?! { 3...Dh4+ 4.Ke2, und dein König muss früh in die Mitte. Erst den Springer nach f3. [%cal Rd8h4] } )
+3... g5 { Schwarz hält f4 mit ...g5 und will mit ...g4 deinen Springer jagen. [%cal Rg5g4] }
+4. Bc4 { Du entwickelst auf f7, statt den Bauern zu holen: das Muzio-Gambit. [%cal Gc4f7] [%hint Welches schwache Feld kannst du sofort ins Visier nehmen?] }
+( 4. h4 { Auch gut: Kieseritzky ist objektiv stärker. [%cal Gh4g5] } )
+4... g4 { Schwarz jagt den Springer. [%cal Rg4f3] }
+5. O-O { Du gibst den Springer her: Der Turm kommt auf die offene f-Linie. [%cal Gf1f4] [%hint Was, wenn du den Springer gar nicht rettest, sondern entwickelst?] }
+( 5. Bxf7+? { Zu früh: Nach 5...Kxf7 reicht dein Angriff für die Figur nicht. [%cal Re8f7] } )
+( 5. Ne5 { Auch gut: Der Springer weicht nach e5 aus. [%cal Ge5f7] } )
+5... gxf3 { Schwarz nimmt die Figur, dafür gehört dir die f-Linie. }
+6. Qxf3 { Dame und Turm greifen gemeinsam auf der f-Linie f4 an. [%cal Gf3f4] [%hint Welche Figur nimmt zurück und baut eine Batterie mit dem Turm?] }
+6... Qf6 { Die Dame deckt f4 und f7. [%cal Rf6f7] }
+7. e5 { Der Bauer lenkt die Dame ab und öffnet die e-Linie. [%cal Ge5f6] [%hint Welcher Bauer zwingt die Dame zu entscheiden?] }
+( 7. c3? { Zu langsam: ...d6 und ...Lh6 festigen f4. Erst 7.e5. [%cal Rd7d6] } )
+( 7. d4?? { 7...Dxd4+ nimmt den Bauern mit Schach und greift den Lc4 an. [%cal Rf6d4] } )
+( 7. Nc3? { 7...Dd4+ gibt Schach und holt den Lc4. [%cal Rf6d4] } )
+7... Qxe5 { Schwarz nimmt, aber seine Dame steht auf der offenen e-Linie. [%cal Re5d4] }
+8. d3 { d3 öffnet dem Lc1 den Weg nach f4, und Lc4 bleibt gedeckt. [%cal Gc1f4] [%hint Wie bekommt dein Lc1 die Diagonale nach f4?] }
+( 8. d4?? { 8...Dxd4+ nimmt den Bauern mit Schach und greift den Lc4 an. [%cal Re5d4] } )
+8... Bh6 { Schwarz deckt f4. [%cal Rh6f4] }
+9. Nc3 { Der Springer entwickelt sich und schaut nach d5. [%cal Gc3d5] [%hint Welche Figur fehlt noch für den Angriff?] }
+( 9. Bd2 { Auch gut: Du machst Platz für den Turm a1. [%cal Gd2f4] } )
 *

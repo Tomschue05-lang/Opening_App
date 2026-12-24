@@ -1,18 +1,18 @@
 [Event "King's Gambit: Abgelehnt 2...d6 3.d3 mit Läufertausch"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
-2... d6 { Schwarz stützt e5 und lehnt den Bauern ab. [%cal Rd6e5] }
-3. d3 { Der Lc1 deckt jetzt f4, e4 ist gestützt. [%cal Gd3e4] [%hint Deck deinen angegriffenen f-Bauern.] }
-3... Nc6 { Schwarz deckt e5. }
-4. Nf3 { Dein Springer kommt ins Spiel und greift e5 an. [%cal Gf3e5] [%hint Bring den Königsspringer ins Spiel.] }
-( 4. f5? { Nach ...g6 und ...d5 verpufft der Vorstoß, Schwarz steht besser. } )
-4... Bg4 { Schwarz fesselt den Sf3. }
-5. Be2 { Dein Läufer löst die Fesselung und deckt den Sf3. [%cal Ge2f3] [%hint Befreie deinen Springer.] }
-5... Bxf3 { Schwarz tauscht. Du bekommst das Läuferpaar. Droht: Lxe2. [%cal Rf3e2] }
-6. Bxf3 { Du nimmst mit dem Läufer zurück und hast das Läuferpaar. [%hint Schlag zurück, ohne die Bauern zu schwächen.] }
-6... g6 { Schwarz will den Läufer nach g7 stellen. }
-7. O-O { Der Turm kommt auf die f-Linie. [%cal Gf1f4] [%hint Bring den König in Sicherheit.] }
+1. e4 { Mitte besetzen. Bald hilft dir der f-Bauer, den schwarzen Stützpunkt e5 anzugreifen. [%hint Welcher Bauer öffnet Dame und Läufer zugleich?] }
+1... e5 { Schwarz hält mit e5 die Mitte. Genau diesen Bauern willst du weglocken. [%cal Re5d4] }
+2. f4 { Der f-Bauer lockt e5 weg. Danach gehören dir d4 und später die offene f-Linie. [%cal Gf4e5] [%hint Welchen Flügelbauern kannst du anbieten, um e5 wegzulocken?] }
+2... d6 { Schwarz lehnt ab und hält e5 mit dem d-Bauern. [%cal Rd6e5] }
+3. d3 { d3 deckt e4 und öffnet dem Lc1 die Diagonale nach f4. [%cal Gc1f4] [%hint Wie schützt du f4 und e4 mit einem Zug?] }
+3... Nc6 { Der Springer deckt e5. }
+4. Nf3 { Du entwickelst und drückst zusätzlich auf e5. [%cal Gf3e5] [%hint Welcher Springer erhöht den Druck auf e5?] }
+( 4. f5?! { Du gibst den Druck auf e5 auf. Nach ...g6 verliert f5 seinen Sinn. [%cal Rg7g6] } )
+4... Bg4 { Der Läufer fesselt den Sf3 an die Dame. [%cal Rg4d1] }
+5. Be2 { Du löst die Fesselung und hast einen Verteidiger mehr für f3. [%cal Ge2f3] [%hint Wie nimmst du die Fesselung heraus?] }
+5... Bxf3 { Schwarz tauscht und gibt dir das Läuferpaar. }
+6. Bxf3 { Du behältst das Läuferpaar. [%hint Womit schlägst du zurück, ohne die Bauern zu beschädigen?] }
+6... g6 { Der Läufer soll nach g7 oder h6. }
+7. O-O { Der Turm steht hinter f4: fxe5 öffnet später die f-Linie. [%cal Gf1f4] [%hint Wie bringst du den Turm auf die f-Linie?] }
 *

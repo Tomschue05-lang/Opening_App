@@ -1,21 +1,24 @@
 [Event "Königsgambit: 3...Sf6"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
-2... exf4 { Schwarz nimmt an und verhindert fxe5. Droht: Dh4+. [%cal Rd8h4] }
-3. Nf3 { Dein Springer verhindert ...Dh4+ und entwickelt. [%cal Gf3h4] [%hint Entwickle den Springer, der h4 deckt.] }
-3... Nf6 { Schwarz greift e4 an und erlaubt dir e5. }
-4. e5 { Vertreib den Springer. [%cal Ge5f6] [%hint Greif den Springer an.] }
-4... Nh5 { Der Springer deckt f4 vom Rand aus. }
-5. d4 { Du nimmst die Mitte. Droht: g4 gegen den Springer. [%cal Gg2g4] [%hint Besetze das Zentrum.] }
-5... d6 { Schwarz greift e5 an. Droht: dxe5. [%cal Rd6e5] }
-6. Qe2 { Deine Dame deckt e5 und verhindert ...dxe5. [%cal Ge2e5] [%hint Decke e5 mit der Dame.] }
-6... d5 { Schwarz schließt die Mitte. }
-7. Bd2 { Dann Sc3 und 0-0-0. [%hint Entwickle den Damenläufer.] }
-7... Nc6 { Schwarz greift d4 an. }
-8. Nc3 { Du entwickelst und greifst d5 an. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
-8... Be7 { Schwarz schaut nach h4. }
-9. O-O-O { Lange Rochade, dann Lxf4 und g4. [%cal Gg2g4] [%hint Rochiere lang.] }
+1. e4 { Mitte besetzen. Bald hilft dir der f-Bauer, den schwarzen Stützpunkt e5 anzugreifen. [%hint Welcher Bauer öffnet Dame und Läufer zugleich?] }
+1... e5 { Schwarz hält mit e5 die Mitte. Genau diesen Bauern willst du weglocken. [%cal Re5d4] }
+2. f4 { Der f-Bauer lockt e5 weg. Danach gehören dir d4 und später die offene f-Linie. [%cal Gf4e5] [%hint Welchen Flügelbauern kannst du anbieten, um e5 wegzulocken?] }
+2... exf4 { Schwarz nimmt. Jetzt droht ...Dh4+, denn dein f-Bauer fehlt vor dem König. [%cal Rd8h4] [%csl Yh4] }
+3. Nf3 { Erst h4 decken, dann d4: Sonst kostet das Damenschach dein Rochaderecht. [%cal Gf3h4] [%hint Dein König ist offen. Welches Feld musst du zuerst sichern?] }
+( 3. d4?! { 3...Dh4+ 4.Ke2, und dein König muss früh in die Mitte. Erst den Springer nach f3. [%cal Rd8h4] } )
+3... Nf6 { Schwarz greift e4 an, statt den Bauern zu halten. [%cal Rf6e4] }
+4. e5 { Du jagst den Springer und machst die Mitte breit. [%cal Ge5f6] [%hint Kannst du e4 retten und zugleich den Sf6 ärgern?] }
+( 4. Nc3 { Auch gut: e4 ist gedeckt, und du entwickelst normal. [%cal Gc3e4] } )
+4... Nh5 { Am Rand deckt der Springer f4, steht dort aber schlecht. [%cal Rh5f4] }
+5. d4 { d4 stützt e5 und öffnet dem Lc1 den Weg nach f4. [%cal Gd4e5,Gc1f4] [%hint Mit welchem Zug stützt du e5 und befreist den Lc1?] }
+5... d6 { Schwarz greift die Spitze e5 an. [%cal Rd6e5] }
+6. Qe2 { Die Dame deckt e5 und macht Platz für die lange Rochade. [%cal Ge2e5] [%hint e5 wackelt. Welche Figur kann ihn halten und zugleich die Rochade vorbereiten?] }
+6... d5 { Schwarz gibt den Angriff auf e5 auf und hält die Mitte zu. }
+7. Bd2 { Du machst Platz für 0-0-0. Der König geht vom offenen Königsflügel weg. [%cal Gd2f4] [%hint Wohin soll dein König? Mach ihm dort Platz.] }
+( 7. g4? { 7...Lxg4 nimmt den Bauern und fesselt den Sf3. Erst entwickeln. [%cal Rc8g4] } )
+7... Nc6 { Der Springer erhöht den Druck auf d4. [%cal Rc6d4] }
+8. Nc3 { Der Springer greift d5 an und vollendet fast die Entwicklung. [%cal Gc3d5] [%hint Welche Figur kann d5 unter Druck setzen?] }
+8... Be7 { Schwarz bereitet die Rochade vor. }
+9. O-O-O { Dein König geht nach c1, der Turm kommt auf die d-Linie. Später hebelt g3 an f4. [%cal Gg2g3] [%hint Auf welcher Seite ist dein König sicherer?] }
 *

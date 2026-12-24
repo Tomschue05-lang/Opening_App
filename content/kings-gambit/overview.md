@@ -1,31 +1,112 @@
-> Du opferst den f-Bauern, um das Zentrum mit d4 zu besetzen und die f-Linie gegen f7 zu öffnen.
+> Du gibst den f-Bauern, um e5 wegzulocken: Dann gehören dir d4 und die f-Linie gegen f7.
 
-## Die Idee
-2.f4 ist eines der ältesten Gambits. Nimmt Schwarz, gehört dir das Zentrum: d4 und Lc4 kommen mit Tempo, und später holst du den Bauern auf f4 zurück oder greifst über die f-Linie an. Lehnt Schwarz ab, steht dein Bauer f4 gegen e5, und fxe5 öffnet ebenfalls die f-Linie.
+## 1. e5 weglocken
+Schwarz stützt sich auf e5. Nimmt er f4, ist diese Stütze weg.
+
+```brett
+züge: 1.e4 e5 2.f4 exf4
+pfeile: [%cal Gd2d4,Rd8h4] [%csl Yf4]
+text: d4 wird frei, aber dein König hat eine Lücke zur Dame.
+```
+
+## 2. Zuerst h4 decken
+Die offene Diagonale e1-h4 ist der Preis. Sf3 nimmt der Dame das Feld.
 
 ```brett
 züge: 1.e4 e5 2.f4 exf4 3.Nf3
-pfeile: [%cal Gd2d4,Gf1c4,Rd8h4] [%csl Yf4]
-text: Dein Sf3 deckt h4, also würde ...Dh4+ die Dame kosten. Nächste Ziele: d4 und Lc4.
+pfeile: [%cal Gf3h4,Gd2d4,Gf1c4]
+text: Erst Sf3, dann d4 und Lc4.
 ```
 
-## Bauernhebel
-- **f2-f4**: der Gambitzug, er greift e5 an.
-- **d2-d4**: Mit zwei Bauern im Zentrum hast du Raum und freie Linien.
-- **h2-h4** gegen einen Bauern auf g5: Er löst die schwarze Bauernkette f4-g5 auf (Kieseritzky).
-- Schwarz kontert mit **...d5**: Gibt den Bauern zurück und öffnet das Zentrum, oft die beste Antwort.
+## 3. Ziel f7
+Lc4 und der Turm auf der f-Linie treffen den schwächsten Punkt bei Schwarz.
+
+```brett
+züge: 1.e4 e5 2.f4 exf4 3.Nf3 Be7 4.Bc4
+pfeile: [%cal Gc4f7,Ge1g1] [%csl Yf7]
+text: Rochierst du kurz, steht der Turm auf der f-Linie.
+```
+
+### Was wäre, wenn du sofort auf f7 opferst?
+Dann fehlen dir die Angreifer.
+
+```brett
+züge: 1.e4 e5 2.f4 exf4 3.Nf3 Be7 4.Bc4 Nf6 5.Bxf7+ Kxf7
+pfeile: [%csl Yf7]
+text: Eine Figur weniger und kaum Angriff.
+```
+
+## 4. Schwarz hält f4 mit ...g5
+Der g-Bauer ist die Stütze. h4 greift sie an, bevor ...Lg7 kommt.
 
 ```brett
 züge: 1.e4 e5 2.f4 exf4 3.Nf3 g5 4.h4
-pfeile: [%cal Gh4g5,Rg5g4] [%csl Yf4,Yg5]
-text: Kieseritzky: h4 greift die Bauernkette an. Nach ...g4 springt der Springer nach e5.
+pfeile: [%cal Gh4g5,Rg5g4] [%csl Yf4]
+text: Nach ...g4 springt der Springer nach e5.
 ```
 
-## Wichtige Felder
-- **f4**: Holst du diesen Bauern zurück, ist das Gambit aufgegangen.
-- **f7**: Ziel für Lc4, Turm f1 und Sg5 oder Se5.
-- **e5**: Für deinen Springer nach ...g4 und für den Bauernvorstoß e5.
-- **Diagonale e1-h4**: Deine größte Schwäche, ...Dh4+ kann vor Sf3 gefährlich werden.
+## 5. Springer für die f-Linie
+Im Muzio-Gambit lässt du den Springer stehen und rochierst.
+
+```brett
+züge: 1.e4 e5 2.f4 exf4 3.Nf3 g5 4.Bc4 g4 5.O-O gxf3 6.Qxf3
+pfeile: [%cal Gf3f4,Gf1f3]
+text: Dame und Turm drücken gemeinsam. Objektiv steht Schwarz besser.
+```
+
+## 6. Schwarz kontert mit ...d5
+Er öffnet die Mitte, bevor du d4 spielst. Nimm mit dem e-Bauern.
+
+```brett
+züge: 1.e4 e5 2.f4 d5 3.exd5
+pfeile: [%cal Rd8d5,Rf8c5]
+text: Nicht fxe5: Darauf kommt ...Dh4+.
+```
+
+### Was wäre, wenn du e5 schlägst?
+Das Damenschach gewinnt den Turm.
+
+```brett
+züge: 1.e4 e5 2.f4 d5 3.fxe5 Qh4+ 4.g3 Qxe4+
+pfeile: [%cal Re4h1]
+text: Die Dame trifft König und Turm h1 zugleich.
+```
+
+## 7. Schwarz lehnt ab
+Mit ...Lc5 sperrt er deine Rochade. c3 und d4 vertreiben den Läufer.
+
+```brett
+züge: 1.e4 e5 2.f4 Bc5 3.Nf3 d6 4.c3 Nf6 5.d4
+pfeile: [%cal Gd4c5,Ge4e5]
+text: Du bekommst zwei Bauern in der Mitte.
+```
+
+## 8. Frühes Damenschach
+Vor Sf3 kommt ...Dh4+: Blocke mit g3 oder weiche mit Kf1 aus. Dann jagst du die Dame.
+
+```brett
+züge: 1.e4 e5 2.f4 exf4 3.Bc4 Qh4+ 4.Kf1
+pfeile: [%cal Gg1f3] [%csl Yh4]
+text: Sf3 gewinnt bald Zeit gegen die Dame.
+```
+
+## Welcher Plan wann?
+- **...g5**: h4 gegen die Kette, oder im Muzio den Springer für die f-Linie geben.
+- **...Le7, ...Sf6, ...d5 nach 3.Sf3**: Mitte nehmen, sicher rochieren, f4 zurückholen.
+- **2...d5**: exd5 und den Keil oder Bauern angreifen.
+- **Schwarz lehnt ab**: c3 oder d3 bauen die Mitte, fxe5 öffnet später die f-Linie.
+- **...Dh4+**: blocken oder ausweichen, dann mit Tempo entwickeln.
+
+## Was der Gegner will
+- Den Bauern f4 mit ...g5 halten und deinen Springer mit ...g4 jagen.
+- Mit ...d5 die Mitte öffnen und den Bauern zurückgeben.
+- Deinen König über h4 oder die Diagonale a7-g1 erwischen.
+
+## Bauernstruktur und Hebel
+- **d2-d4**: baut die Mitte und öffnet den Lc1 gegen f4.
+- **h2-h4**: sprengt die Kette f4-g5.
+- **g2-g3**: greift f4 an, sobald dein König weg ist.
+- **c2-c3**: bereitet d4 vor, wenn Schwarz ablehnt.
 
 ## Stärken
 - Schnelles Spiel um die Initiative, der Gegner muss sofort genau verteidigen.

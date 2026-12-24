@@ -1,20 +1,24 @@
 [Event "Königsgambit abgelehnt: Falkbeer 3...exf4"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
-2... d5 { Das Falkbeer-Gegengambit: Schwarz greift in der Mitte an. Droht: exf4. [%cal Re5f4] }
-3. exd5 { Du nimmst, sonst öffnet sich die Diagonale zu deinem König. [%cal Gd2d3] [%hint Nimm auf d5.] }
-( 3. fxe5?? { 3...Dh4+! 4.g3 Dxe4+ gewinnt den Turm h1. Nimm mit 3.exd5. [%cal Rd8h4] } )
-3... exf4 { Schwarz nimmt. Droht: Dh4+. [%cal Rd8h4] }
-4. Nf3 { Du verhinderst das Schach auf h4. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
-4... Nf6 { Schwarz greift d5 an, statt sofort zu nehmen. }
-5. c4 { Dein Bauer hält den Bauern d5. [%cal Gc4d5] [%hint Stütze d5 mit dem c-Bauern.] }
-5... c6 { Schwarz opfert einen Bauern für Entwicklung. }
-6. d4 { Du nimmst die Mitte und greifst f4 an. Droht: Lxf4. [%cal Gc1f4] [%hint Besetze das Zentrum.] }
-6... Bb4+ { Schwarz gibt Schach und stört deine Entwicklung. }
-7. Nc3 { Du blockst und entwickelst. [%cal Gc1f4] [%hint Blocke das Schach mit dem Springer.] }
-7... cxd5 { Schwarz nimmt den Bauern zurück. Dafür bekommst du f4. }
-8. Bxf4 { Bauer zurück, freies Spiel. [%hint Hol dir den Bauern f4 zurück.] }
+1. e4 { Mitte besetzen. Bald hilft dir der f-Bauer, den schwarzen Stützpunkt e5 anzugreifen. [%hint Welcher Bauer öffnet Dame und Läufer zugleich?] }
+1... e5 { Schwarz hält mit e5 die Mitte. Genau diesen Bauern willst du weglocken. [%cal Re5d4] }
+2. f4 { Der f-Bauer lockt e5 weg. Danach gehören dir d4 und später die offene f-Linie. [%cal Gf4e5] [%hint Welchen Flügelbauern kannst du anbieten, um e5 wegzulocken?] }
+2... d5 { Falkbeer: Schwarz öffnet die Mitte, bevor du d4 spielst. [%cal Rd5e4] }
+3. exd5 { Du nimmst: fxe5 ließe ...Dh4+ mit Turmgewinn zu. [%cal Gd5c6] [%hint Schwarz bietet in der Mitte an. Welcher Bauer darf nehmen?] }
+( 3. fxe5?? { 3...Dh4+ 4.g3 Dxe4+ gewinnt den Turm h1. Nimm mit 3.exd5. [%cal Rd8h4] } )
+3... exf4 { Schwarz nimmt nun doch den f-Bauern und droht ...Dh4+. [%cal Rd8h4] }
+4. Nf3 { Auch hier zuerst h4 decken. [%cal Gf3h4] [%hint Welches Schach musst du verhindern?] }
+4... Nf6 { Schwarz holt d5 in Ruhe zurück. [%cal Rf6d5] }
+5. c4 { c4 hält den Bauern d5 und gibt dir Raum. [%cal Gc4d5] [%hint Wie hältst du den Bauern d5 fest?] }
+( 5. Bb5+ { Spielbar, aber etwas ungenauer: 5...c6 trifft deinen Läufer mit Tempo. [%cal Rc7c6] } )
+5... c6 { Schwarz sprengt deine Stütze d5 an. [%cal Rc6d5] }
+6. d4 { d4 nimmt die Mitte, und der Lc1 greift f4 an. [%cal Gc1f4] [%hint Welcher Bauer befreit den Lc1 gegen f4?] }
+6... Bb4+ { Schwarz gibt Schach, um die Entwicklung zu stören. [%cal Rb4e1] }
+7. Nc3 { Du blockst mit Entwicklung und lässt den Lc1 frei für f4. [%cal Gc3d5] [%hint Welche Figur blockt und drückt gleichzeitig auf d5?] }
+( 7. Bd2 { Spielbar, aber etwas ungenauer: 7...Lxd2+ tauscht deinen aktiven Läufer ab. [%cal Rb4d2] } )
+( 7. Nbd2? { 7...0-0 entwickelt, und dein Sd2 sperrt den Lc1 ein. [%cal Re8g8] } )
+7... cxd5 { Schwarz holt den Bauern zurück, dafür gehört dir gleich f4. }
+8. Bxf4 { Der Gambitbauer ist zurück, deine Figuren stehen frei. [%hint Dein Lc1 sieht etwas. Was kannst du zurückholen?] }
+( 8. c5?! { 8...0-0, und f4 bleibt stehen. Hol zuerst diesen Bauern zurück. [%cal Re8g8] } )
 *

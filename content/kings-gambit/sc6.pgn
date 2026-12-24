@@ -1,20 +1,22 @@
 [Event "Königsgambit: 2...Sc6"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
-2... Nc6 { Schwarz entwickelt und deckt e5. Droht: exf4. [%cal Re5f4] }
-3. Nf3 { Du verhinderst Dh4+ und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
-3... exf4 { Schwarz nimmt an. Droht: g5. [%cal Rg7g5] }
-4. d4 { Du nimmst die Mitte und greifst f4 an. Droht: Lxf4. [%cal Gc1f4] [%hint Besetze das Zentrum.] }
-4... g5 { Schwarz hält f4 fest. Droht: g4. [%cal Rg5g4] }
-5. d5 { Dein Bauer greift den Sc6 an und gewinnt Zeit. [%cal Gd5c6] [%hint Greif den Springer mit dem d-Bauern an.] }
-5... g4 { Schwarz jagt den Springer. Droht: gxf3. [%cal Rg4f3] }
-6. dxc6 { Du nimmst auch eine Figur. Droht: cxb7. [%cal Gc6b7] [%hint Schlag den Springer.] }
-( 6. Nd4? { 6...Dh4+ jagt deinen König. Nimm mit 6.dxc6 den Springer, dann haben beide eine Figur geschlagen. [%cal Rd8h4] } )
-6... gxf3 { Schwarz nimmt die Figur. Droht: Dh4+. [%cal Rd8h4] }
-7. Qxf3 { Du nimmst zurück und entwickelst. Droht: cxb7. [%cal Gc6b7] [%hint Nimm mit der Dame zurück.] }
-7... Qh4+ { Schwarz gibt Schach, du blockst mit g3. }
-8. g3 { Dann Lxf4 oder Dxf4: Weiß entwickelt schnell. [%hint Blocke das Schach mit einem Bauern.] }
+1. e4 { Mitte besetzen. Bald hilft dir der f-Bauer, den schwarzen Stützpunkt e5 anzugreifen. [%hint Welcher Bauer öffnet Dame und Läufer zugleich?] }
+1... e5 { Schwarz hält mit e5 die Mitte. Genau diesen Bauern willst du weglocken. [%cal Re5d4] }
+2. f4 { Der f-Bauer lockt e5 weg. Danach gehören dir d4 und später die offene f-Linie. [%cal Gf4e5] [%hint Welchen Flügelbauern kannst du anbieten, um e5 wegzulocken?] }
+2... Nc6 { Schwarz entwickelt erst und wartet, ob du e5 angreifst. [%cal Rc6e5] }
+3. Nf3 { Du verhinderst ...Dh4+ und greifst e5 an. [%cal Gf3h4,Gf3e5] [%hint Welches Feld musst du sichern, bevor du e5 schlägst?] }
+( 3. fxe5?? { 3...Dh4+ 4.g3 Dxe4+ gewinnt den Turm h1. Erst 3.Sf3. [%cal Rd8h4] } )
+3... exf4 { Schwarz nimmt jetzt doch. }
+4. d4 { d4 nimmt die Mitte, und der Lc1 greift f4 an. [%cal Gc1f4] [%hint Welcher Bauer baut die Mitte und befreit den Lc1?] }
+4... g5 { Schwarz hält f4 fest. [%cal Rg5g4] }
+5. d5 { Der d-Bauer jagt den Sc6, bevor ...g4 deinen Springer trifft. [%cal Gd5c6] [%hint Welche schwarze Figur kannst du mit einem Bauern angreifen?] }
+( 5. h4 { Auch gut: h4 zerschlägt die Bauernkette. [%cal Gh4g5] } )
+5... g4 { Schwarz greift deinen Springer an und lässt seinen stehen. [%cal Rg4f3] }
+6. dxc6 { Du nimmst zuerst: Beide Seiten schlagen dann je eine Figur. [%cal Gc6b7] [%hint Lass den Springer ruhig hängen. Was schlägst du zuerst?] }
+( 6. Nd4? { 6...Dh4+ schickt deinen König ins Wandern. Schlag erst auf c6. [%cal Rd8h4] } )
+6... gxf3 { Schwarz nimmt deinen Springer. }
+7. Qxf3 { Du nimmst zurück, entwickelst und drohst cxb7. [%cal Gc6b7] [%hint Welche Figur nimmt zurück und bringt neue Drohungen?] }
+7... Qh4+ { Schwarz gibt Schach auf der Diagonale zu deinem König. [%cal Rh4e1] }
+8. g3 { Du blockst. Nimmt ...fxg3, öffnet hxg3 dir die h-Linie. [%cal Gh2g3] [%hint Wie beendest du das Schach und öffnest Linien?] }
 *

@@ -1,22 +1,24 @@
 [Event "Läuferspiel 3.Lc4 Dh4+"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. f4 { Das Königsgambit. [%hint Spiele den f-Bauern zwei Felder.] }
-2... exf4 { Schwarz nimmt an und verhindert fxe5. Droht: Dh4+. [%cal Rd8h4] }
-3. Bc4 { Dein Läufer zielt auf f7. [%cal Gc4f7] [%hint Läufer nach c4.] }
-3... Qh4+ { Schwarz gibt Schach. }
-4. Kf1 { Der König zieht, Rochade ist weg. [%hint Zieh den König nach f1.] }
-( 4. g3?? { 4...fxg3 nimmt den Bauern, danach droht gxh2+. Geh mit 4.Kf1 zur Seite. [%cal Rf4g3] } )
-4... Bc5 { Schwarz droht Matt auf f2! Droht: Df2#. [%cal Rh4f2] }
-5. d4 { Der beste Zug: Du sperrst die Diagonale nach f2 und greifst den Läufer an. Droht: dxc5. [%cal Gd4c5] [%hint Df2 ist Matt! Schließe mit Tempo die Diagonale.] }
-( 5. Nf3?? { Greift die Dame an, aber Schwarz setzt mit Df2 matt. [%cal Rh4f2] } )
-( 5. Qf3?? { 5...Sc6 plant ...Sd4 gegen die Dame. Mit 5.d4 greifst du den Lc5 an. [%cal Rb8c6] } )
-5... Bb6 { Der Läufer weicht aus und schaut weiter auf d4. }
-6. Nf3 { Der Springer entwickelt sich und greift die Dame an. Droht: Sxh4. [%cal Gf3h4] [%hint Entwickle mit Angriff auf die Dame.] }
-6... Qh5 { Die Dame weicht aus und deckt e5 und g5. }
-7. Nc3 { Du entwickelst und willst mit Se2 den Bauern f4 angreifen. [%cal Gc3e2,Gc1f4] [%hint Entwickle den Damenspringer.] }
-7... Ne7 { Schwarz bereitet die Rochade vor und kann f4 mit Sg6 decken. }
-8. Ne2 { Springer und Läufer greifen jetzt beide f4 an. [%cal Ge2f4,Gc1f4] [%hint Greife f4 ein zweites Mal an.] }
+1. e4 { Mitte besetzen. Bald hilft dir der f-Bauer, den schwarzen Stützpunkt e5 anzugreifen. [%hint Welcher Bauer öffnet Dame und Läufer zugleich?] }
+1... e5 { Schwarz hält mit e5 die Mitte. Genau diesen Bauern willst du weglocken. [%cal Re5d4] }
+2. f4 { Der f-Bauer lockt e5 weg. Danach gehören dir d4 und später die offene f-Linie. [%cal Gf4e5] [%hint Welchen Flügelbauern kannst du anbieten, um e5 wegzulocken?] }
+2... exf4 { Schwarz nimmt. Jetzt droht ...Dh4+, denn dein f-Bauer fehlt vor dem König. [%cal Rd8h4] [%csl Yh4] }
+3. Bc4 { Ohne Sf3 darf die Dame nach h4: Der Läufer zielt stattdessen auf f7. [%cal Gc4f7] [%hint Welches schwarze Feld kannst du noch vor dem Springer angreifen?] }
+( 3. d4?! { 3...Dh4+ 4.Ke2, und dein König muss früh in die Mitte. Erst den Springer nach f3. [%cal Rd8h4] } )
+3... Qh4+ { Genau das erlaubt Schwarz: Schach über die offene Diagonale. [%cal Rh4e1] }
+4. Kf1 { Der König weicht aus. Die Dame steht zu früh draußen. [%hint Blocken kostet zu viel. Wohin mit dem König?] }
+( 4. g3?? { 4...fxg3 nimmt, und gxh2+ droht. Weiche mit Kf1 aus. [%cal Rf4g3] } )
+4... Bc5 { Droht Matt auf f2. [%cal Rh4f2,Rc5f2] }
+5. d4 { d4 sperrt die Diagonale zum Matt und greift den Lc5 an. [%cal Gd4c5] [%hint Matt droht auf f2. Wie sperrst du den Läufer mit Tempo?] }
+( 5. Nf3?? { 5...Df2 ist Matt. [%cal Rh4f2] } )
+( 5. Qf3?? { 5...Sc6 holt den Springer nach d4, und deine Dame wird zur Zielscheibe. [%cal Rb8c6] [%csl Rd4] } )
+5... Bb6 { Der Läufer weicht aus und drückt weiter auf d4. [%cal Rb6d4] }
+6. Nf3 { Jetzt kommt der Springer mit Tempo gegen die Dame. [%cal Gf3h4] [%hint Wie vertreibst du die Dame mit einer Figur?] }
+6... Qh5 { Die Dame weicht aus. }
+7. Nc3 { Entwickeln, e4 decken, dann Se2 oder Lxf4. [%cal Gc3e4,Gc1f4] [%hint Welche Figur fehlt noch im Spiel?] }
+( 7. Bxf4 { Auch gut: Du holst den Bauern sofort. [%cal Gc1f4] } )
+7... Ne7 { Schwarz bereitet die Rochade vor und kann f4 mit ...Sg6 decken. [%cal Re7g6] }
+8. Ne2 { Der Springer greift f4 an, gemeinsam mit dem Lc1. [%cal Ge2f4,Gc1f4] [%hint Wie bringst du eine zweite Figur gegen f4?] }
 *

@@ -1,24 +1,27 @@
 [Event "Königsgambit: 3...Le7"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
-2... exf4 { Schwarz nimmt an und verhindert fxe5. Droht: Dh4+. [%cal Rd8h4] }
-3. Nf3 { Dein Springer verhindert ...Dh4+ und entwickelt. [%cal Gf3h4] [%hint Entwickle den Springer, der h4 deckt.] }
-3... Be7 { Schwarz will ...Lh4+ spielen. [%cal Re7h4] }
-4. Bc4 { Dein Läufer drückt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer gegen f7.] }
-4... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
-5. e5 { Vertreib den Springer. [%hint Greif den Springer an.] }
-( 5. Bxf7+?? { 5...Kxf7 nimmt den Läufer, der Angriff kommt zu langsam. Vertreib den Sf6 mit 5.e5. [%cal Re8f7] } )
-5... Ng4 { Der Springer weicht aus und schaut nach e3 und f2. Droht: d6. [%cal Rd7d6] }
-6. O-O { Dein König ist sicher. Droht: h3 gegen den Springer. [%cal Gh2h3] [%hint Rochiere.] }
-( 6. h3? { 6...Lh4+! 7.Kf1 Sf2 gewinnt den Turm h1. Rochiere mit 6.0-0, dann gibt es kein Schach auf h4. [%cal Re7h4] } )
-6... Nc6 { Schwarz greift e5 zweimal an. Droht: Sgxe5. [%cal Rg4e5] }
-7. d4 { Du stützt e5 und greifst f4 an. Droht: Lxf4. [%cal Gc1f4] [%hint Besetze das Zentrum.] }
-( 7. h3? { 7...Sgxe5 nimmt den Bauern, und dein Zug h3 schwächt nur. Stütze e5 mit 7.d4. [%cal Rg4e5] } )
-7... d5 { Schwarz greift deinen Läufer an. Droht: dxc4. [%cal Rd5c4] }
-8. exd6 { Du nimmst im Vorbeigehen und öffnest die Stellung. Droht: dxe7. [%cal Gd6e7] [%hint Schlag im Vorbeigehen.] }
-8... Bxd6 { Schwarz nimmt zurück und hält f4. }
-9. Nc3 { Dann Lxf4: Material ausgeglichen, gute Figuren. [%hint Entwickle den Damenspringer.] }
-( 9. Bxf7+?? { 9...Kxf7 nimmt den Läufer, und für den Angriff fehlen dir Figuren. Entwickle zuerst mit 9.Sc3. [%cal Re8f7] } ) *
+1. e4 { Mitte besetzen. Bald hilft dir der f-Bauer, den schwarzen Stützpunkt e5 anzugreifen. [%hint Welcher Bauer öffnet Dame und Läufer zugleich?] }
+1... e5 { Schwarz hält mit e5 die Mitte. Genau diesen Bauern willst du weglocken. [%cal Re5d4] }
+2. f4 { Der f-Bauer lockt e5 weg. Danach gehören dir d4 und später die offene f-Linie. [%cal Gf4e5] [%hint Welchen Flügelbauern kannst du anbieten, um e5 wegzulocken?] }
+2... exf4 { Schwarz nimmt. Jetzt droht ...Dh4+, denn dein f-Bauer fehlt vor dem König. [%cal Rd8h4] [%csl Yh4] }
+3. Nf3 { Erst h4 decken, dann d4: Sonst kostet das Damenschach dein Rochaderecht. [%cal Gf3h4] [%hint Dein König ist offen. Welches Feld musst du zuerst sichern?] }
+( 3. d4?! { 3...Dh4+ 4.Ke2, und dein König muss früh in die Mitte. Erst den Springer nach f3. [%cal Rd8h4] } )
+3... Be7 { Der Läufer will von h4 aus Schach geben. [%cal Re7h4] }
+4. Bc4 { Der Läufer zielt auf f7: Das ist das Ziel der offenen f-Linie. [%cal Gc4f7] [%hint Welches Feld neben dem schwarzen König ist am schwächsten?] }
+4... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+5. e5 { Du vertreibst den Springer mit Tempo, statt e4 zu decken. [%cal Ge5f6] [%hint Kannst du e4 retten und zugleich den Sf6 ärgern?] }
+( 5. Bxf7+?? { 5...Kxf7 nimmt den Läufer, und dein Angriff reicht nicht. [%cal Re8f7] } )
+( 5. Nc3?! { 5...Sxe4 nimmt den Bauern, denn die Mitte bleibt offen. Vertreib lieber den Sf6. [%cal Rf6e4] } )
+5... Ng4 { Der Springer weicht aus und schaut nach e3 und f2. [%cal Rg4e3,Rg4f2] }
+6. O-O { Rochieren nimmt ...Lh4+ die Wirkung, und der Turm blickt auf f4. [%cal Gf1f4] [%hint Wie verhinderst du das Schach auf h4 ein für alle Mal?] }
+( 6. h3?? { 6...Lh4+ 7.Kf1 Sf2 gabelt Dame und Turm h1. Rochiere zuerst. [%cal Re7h4,Rg4f2] } )
+6... Nc6 { Schwarz greift e5 zweimal an. [%cal Rg4e5,Rc6e5] }
+7. d4 { d4 deckt e5 und öffnet dem Lc1 den Weg nach f4. [%cal Gd4e5,Gc1f4] [%hint Welcher Bauer stützt e5 und befreit den Lc1?] }
+( 7. h3? { 7...Sgxe5 nimmt den Bauern, und h3 hat nichts erreicht. [%cal Rg4e5] } )
+7... d5 { Schwarz schlägt zurück in der Mitte und greift deinen Läufer an. [%cal Rd5c4] }
+8. exd6 { Im Vorbeigehen nehmen: Der Läufer bleibt, und die Linien öffnen sich. [%cal Gd6e7] [%hint Schwarz zieht den Bauern zwei Felder vorbei. Was darfst du?] }
+8... Bxd6 { Der Läufer hält f4, den du zurückhaben willst. [%cal Rd6f4] }
+9. Nc3 { Erst entwickeln, dann holst du f4 und nutzt die f-Linie. [%cal Gc3d5] [%hint Welche Figur fehlt dir noch im Spiel?] }
+( 9. Bxf7+?? { 9...Kxf7 nimmt den Läufer, und dir fehlen die Angreifer. [%cal Re8f7] } )
+*

@@ -1,31 +1,36 @@
 [Event "Königsgambit: Kieseritzky 5...Sf6"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
-2... exf4 { Schwarz nimmt an und verhindert fxe5. Droht: Dh4+. [%cal Rd8h4] }
-3. Nf3 { Dein Springer verhindert ...Dh4+ und entwickelt. [%cal Gf3h4] [%hint Entwickle den Springer, der h4 deckt.] }
-3... g5 { Schwarz hält den Bauern f4 mit ...g5. }
-4. h4 { Greif die Bauernkette an, bevor ...Lg7 kommt. [%cal Gh4g5] [%hint Greif den g-Bauern mit dem h-Bauern an.] }
-4... g4 { Schwarz jagt den Springer. Droht: gxf3. [%cal Rg4f3] }
-5. Ne5 { Kieseritzky: Der Springer springt ins Zentrum. [%cal Ge5f7] [%hint Springer ins Zentrum.] }
-5... Nf6 { Schwarz greift e4 an und lässt den Se5 stehen. Droht: Sxe4. [%cal Rf6e4] }
-6. Bc4 { Dein Läufer drückt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer gegen f7.] }
-6... d5 { Schwarz schließt deinem Läufer die Diagonale. Droht: dxc4. [%cal Rd5c4] }
-7. exd5 { Du nimmst und hältst den Bauern. [%cal Gd2d4] [%hint Nimm auf d5.] }
-7... Bd6 { Schwarz greift den Se5 an. Droht: Lxe5. [%cal Rd6e5] }
-8. d4 { Dein Bauer stützt den Se5. [%cal Gd4e5] [%hint Stütze den Springer.] }
-( 8. Nd3?? { 8...0-0 bringt den König in Sicherheit, und f4 bleibt gedeckt. Mit 8.d4 stützt du den Se5. [%cal Re8g8] } )
-( 8. Qe2? { 8...0-0 bringt den schwarzen König in Sicherheit, dann fällt h4. Mit 8.d4 öffnest du dem Lc1 den Weg nach f4. [%cal Re8g8] } )
-8... Nh5 { Schwarz deckt f4 und plant Sg3. Droht: 0-0. }
-9. O-O { Opfere den h-Bauern, die f-Linie öffnet sich. [%cal Gf1f4] [%hint Rochiere.] }
-( 9. Nxg4? { 9...Sg3! greift den Turm h1 an, und die Dame nimmt h4. Rochiere zuerst. [%cal Rh5g3] } )
-( 9. Qe2?? { 9...Sg3! greift Dame und Turm zugleich an. Rochiere zuerst. [%cal Rh5g3] } )
-9... Qxh4 { Schwarz nimmt den Bauern und droht am Königsflügel. Droht: Sg3. [%cal Rh5g3] }
-10. Qe1 { Biete den Damentausch an. [%cal Ge1h4] [%hint Stell die Dame gegen die schwarze Dame.] }
-( 10. Bxf4?? { 10...g3! droht Matt auf h2, und der Lf4 hängt. Tausch mit 10.De1 die Damen an. [%cal Rg4g3] } )
-10... Qxe1 { Schwarz tauscht die Damen. Droht: Dxf1+. [%cal Re1f1] }
-11. Rxe1 { Du nimmst zurück. Jetzt droht dein Se5 mit Abzug. Droht: Sg6+. [%cal Ge5g6] [%hint Nimm mit dem Turm zurück.] }
-11... O-O { Schwarz bringt den König aus dem Abzugsschach. }
+1. e4 { Mitte besetzen. Bald hilft dir der f-Bauer, den schwarzen Stützpunkt e5 anzugreifen. [%hint Welcher Bauer öffnet Dame und Läufer zugleich?] }
+1... e5 { Schwarz hält mit e5 die Mitte. Genau diesen Bauern willst du weglocken. [%cal Re5d4] }
+2. f4 { Der f-Bauer lockt e5 weg. Danach gehören dir d4 und später die offene f-Linie. [%cal Gf4e5] [%hint Welchen Flügelbauern kannst du anbieten, um e5 wegzulocken?] }
+2... exf4 { Schwarz nimmt. Jetzt droht ...Dh4+, denn dein f-Bauer fehlt vor dem König. [%cal Rd8h4] [%csl Yh4] }
+3. Nf3 { Erst h4 decken, dann d4: Sonst kostet das Damenschach dein Rochaderecht. [%cal Gf3h4] [%hint Dein König ist offen. Welches Feld musst du zuerst sichern?] }
+( 3. d4?! { 3...Dh4+ 4.Ke2, und dein König muss früh in die Mitte. Erst den Springer nach f3. [%cal Rd8h4] } )
+3... g5 { Schwarz hält f4 mit ...g5 und will mit ...g4 deinen Springer jagen. [%cal Rg5g4] }
+4. h4 { Jetzt, solange ...Lg7 fehlt: Der Hebel zerschlägt die Kette f4-g5. [%cal Gh4g5] [%hint Der Bauer g5 stützt f4. Wie greifst du ihn an?] }
+( 4. Bc4 { Spielbar, aber etwas ungenauer: Das Muzio-Gambit opfert den Springer und ist objektiv schwächer. [%cal Gc4f7] } )
+4... g4 { Schwarz muss vorbeiziehen, sonst öffnest du die h-Linie. [%cal Rg4f3] }
+5. Ne5 { Kieseritzky: Der Springer geht nach vorn und blickt auf g4 und f7. [%cal Ge5g4,Ge5f7] [%hint Wohin kann der Springer, statt zurückzugehen?] }
+5... Nf6 { Schwarz greift e4 an und lässt deinen Springer stehen. [%cal Rf6e4] }
+6. Bc4 { Der Läufer zielt auf f7, gemeinsam mit dem Se5. [%cal Gc4f7,Ge5f7] [%hint Welches Feld beim schwarzen König greift der Se5 schon an?] }
+( 6. d4 { Auch gut: Mitte nehmen und e4 liegen lassen. [%cal Gd4e5] } )
+( 6. Nxg4?! { Du holst zwar g4, aber 6...Sxe4 nimmt dafür deinen Mittelbauern. [%cal Rf6e4] } )
+6... d5 { Schwarz opfert d5, um die Diagonale nach f7 zu schließen. [%cal Rd5c4] }
+7. exd5 { Du nimmst den Bauern und blockierst die Mitte. [%cal Gd5c6] [%hint Schwarz sperrt deinen Läufer. Was tust du mit dem Sperrbauern?] }
+7... Bd6 { Schwarz entwickelt mit Angriff auf den Se5. [%cal Rd6e5] }
+8. d4 { d4 stützt den Se5 und öffnet dem Lc1 den Weg nach f4. [%cal Gd4e5,Gc1f4] [%hint Wie deckst du den Se5 und entwickelst zugleich?] }
+( 8. Nd3?? { Der Sd3 sperrt d2 und den Lc1 ein, und f4 bleibt stark. Nach 8...0-0 stehst du sehr schlecht. [%cal Re8g8] } )
+( 8. Qe2? { 8...0-0 9.d4 Sh5 deckt f4 und zielt auf h4. Besser sofort 8.d4. [%cal Re8g8] } )
+8... Nh5 { Der Springer deckt f4 und will nach g3. [%cal Rh5g3] }
+9. O-O { h4 darf fallen: Dafür geht der Turm auf die f-Linie. [%cal Gf1f4] [%hint Lohnt es sich, h4 herzugeben, um den Turm zu aktivieren?] }
+( 9. Nxg4?? { 9...Sg3 greift den Turm h1 an, und die Dame nimmt h4. Rochiere zuerst. [%cal Rh5g3] } )
+( 9. Qe2?? { 9...Sg3 greift Dame und Turm h1 an. Rochiere zuerst. [%cal Rh5g3] } )
+9... Qxh4 { Schwarz nimmt den Bauern und zielt mit Dame und Springer auf g3. [%cal Rh5g3] }
+10. Qe1 { Biete den Damentausch an: Ohne Damen ist dein König sicher. [%cal Ge1h4] [%hint Wie nimmst du dem schwarzen Angriff die Dame?] }
+( 10. Bxf4?? { 10...g3 droht Matt auf h2, und der Lf4 hängt. Tausche die Damen. [%cal Rg4g3,Rh4f4] } )
+( 10. Qd3?? { 10...Sd7 greift den Se5 an, und dein Angriff ist weg. Tausche die Damen. [%cal Rb8d7] } )
+10... Qxe1 { Schwarz tauscht die Damen. }
+11. Rxe1 { Nimm mit dem Turm: Er steht auf der e-Linie, und Se5 droht Sg6+. [%cal Ge5g6] [%hint Welche Figur nimmt zurück und zielt danach auf den König?] }
+11... O-O { Schwarz geht aus der e-Linie. }
 *

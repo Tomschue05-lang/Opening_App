@@ -1,23 +1,25 @@
 [Event "Königsgambit abgelehnt: Falkbeer 3...e4"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. f4 { Das Königsgambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
-2... d5 { Das Falkbeer-Gegengambit: Schwarz greift in der Mitte an. Droht: exf4. [%cal Re5f4] }
-3. exd5 { Du nimmst, sonst öffnet sich die Diagonale zu deinem König. [%cal Gd2d3] [%hint Nimm auf d5.] }
-( 3. fxe5?? { 3...Dh4+! 4.g3 Dxe4+ gewinnt den Turm h1. Nimm mit 3.exd5. [%cal Rd8h4] } )
-3... e4 { Schwarz nimmt dir das Feld f3. }
-4. d3 { Greif den Keil e4 sofort an. [%cal Gd3e4] [%hint Greif e4 mit dem d-Bauern an.] }
-4... Nf6 { Schwarz deckt e4. Droht: Lc5. [%cal Rf8c5] }
-5. dxe4 { Du nimmst den Bauern. Droht: e5. [%cal Ge4e5] [%hint Schlag auf e4.] }
-5... Nxe4 { Schwarz nimmt zurück und schaut auf f2. Droht: Lc5. [%cal Rf8c5] }
-6. Nf3 { Du verhinderst Dh4+. Droht: Dd4 oder Ld3. [%cal Gd1d4] [%hint Entwickle den Königsspringer.] }
-6... Bc5 { Schwarz droht auf f2. Droht: Lf2+. [%cal Rc5f2] }
-7. Qe2 { Deine Dame fesselt den Se4. [%cal Ge2e4] [%hint Stell die Dame gegen den Springer.] }
-7... Bf5 { Schwarz deckt den Springer. Droht: 0-0. }
-8. Nc3 { Du greifst den gefesselten Springer noch einmal an. Droht: Sxe4. [%cal Gc3e4] [%hint Greif den Springer noch einmal an.] }
-( 8. Qb5+?? { 8...Sd7 entwickelt, und deine Dame hat nichts erreicht. Greif den Se4 mit 8.Sc3 an. [%cal Rb8d7] } )
-8... Qe7 { Schwarz deckt den Springer mit der Dame. Droht: 0-0-0. }
-9. Be3 { Ein Bauer mehr für Weiß. [%cal Ge3c5] [%hint Stell den Läufer gegen den Lc5.] }
+1. e4 { Mitte besetzen. Bald hilft dir der f-Bauer, den schwarzen Stützpunkt e5 anzugreifen. [%hint Welcher Bauer öffnet Dame und Läufer zugleich?] }
+1... e5 { Schwarz hält mit e5 die Mitte. Genau diesen Bauern willst du weglocken. [%cal Re5d4] }
+2. f4 { Der f-Bauer lockt e5 weg. Danach gehören dir d4 und später die offene f-Linie. [%cal Gf4e5] [%hint Welchen Flügelbauern kannst du anbieten, um e5 wegzulocken?] }
+2... d5 { Falkbeer: Schwarz öffnet die Mitte, bevor du d4 spielst. [%cal Rd5e4] }
+3. exd5 { Du nimmst: fxe5 ließe ...Dh4+ mit Turmgewinn zu. [%cal Gd5c6] [%hint Schwarz bietet in der Mitte an. Welcher Bauer darf nehmen?] }
+( 3. fxe5?? { 3...Dh4+ 4.g3 Dxe4+ gewinnt den Turm h1. Nimm mit 3.exd5. [%cal Rd8h4] } )
+3... e4 { Der Keil e4 nimmt dem Sg1 das Feld f3. [%cal Re4f3] }
+4. d3 { Den Keil sofort angreifen, bevor Schwarz ihn stützt. [%cal Gd3e4] [%hint Welcher Bauer kann den Keil e4 sofort angreifen?] }
+( 4. Nc3?! { 4...Sf6 deckt e4, und der Keil bleibt. Greif ihn mit d3 an. [%cal Rg8f6] [%csl Re4] } )
+4... Nf6 { Der Springer deckt e4 und entwickelt. [%cal Rf6e4] }
+5. dxe4 { Du nimmst den Keil weg und hast einen Mehrbauern. [%cal Ge4e5] [%hint Kann dein d-Bauer jetzt etwas holen?] }
+5... Nxe4 { Schwarz nimmt zurück und zielt mit ...Lc5 auf f2. [%cal Rf8c5] }
+6. Nf3 { Du verhinderst ...Dh4+ und entwickelst. [%cal Gf3h4] [%hint Welches Schach gegen deinen König musst du verhindern?] }
+6... Bc5 { Der Läufer droht über f2 gegen deinen König. [%cal Rc5f2] }
+7. Qe2 { Die Dame fesselt den Se4 an den König. [%cal Ge2e4,Ge4e8] [%hint Der Se4 steht vor seinem König. Wie nutzt du das?] }
+7... Bf5 { Schwarz stützt den gefesselten Springer. [%cal Rf5e4] }
+8. Nc3 { Noch ein Angreifer auf den gefesselten Se4. [%cal Gc3e4] [%hint Wie greifst du den Se4 ein zweites Mal an?] }
+( 8. Qb5+?? { 8...Sd7 blockt, und dein Damenschach hat nichts erreicht. [%cal Rb8d7] } )
+8... Qe7 { Die Dame deckt e4 und bereitet die lange Rochade vor. [%cal Re7e4] }
+9. Be3 { Du bietest den Tausch des Lc5 an, der f2 bedroht. [%cal Ge3c5] [%hint Welche schwarze Figur zielt auf deinen König? Tausche sie.] }
+( 9. Nxe4?! { 9...Lxe4 nimmt zurück, und dein Vorteil ist fast weg. Erst den Lc5 tauschen. [%cal Rf5e4] } )
 *
