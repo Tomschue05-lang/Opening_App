@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { legacyHash, parse } from './router-core';
+import { legacyHash, parse, viewAfter } from './router-core';
 
 describe('router parse', () => {
   it('kennt normale Routen', () => {
@@ -22,6 +22,7 @@ describe('router Repertoire-Baum', () => {
     expect(parse('#/z/e4,Qxf7%2B')).toEqual({ page: 'home', moves: ['e4', 'Qxf7+'] });
     expect(parse('#/z')).toEqual({ page: 'home' });
     expect(parse('#/liste')).toEqual({ page: 'list' });
+    expect(parse('#/liste/caro-kann')).toEqual({ page: 'list-opening', opening: 'caro-kann' });
   });
 });
 
@@ -50,6 +51,17 @@ describe('router Meine Partien (abgeschafft)', () => {
   });
   it('alte Login-Adressen führen zur Startseite (Login gestrichen)', () => {
     expect(parse('#/login/%2Fpartien')).toEqual({ page: 'home' });
+  });
+});
+
+describe('Baum oder Liste', () => {
+  it('jede Ansicht setzt sich selbst, alle anderen Seiten behalten die letzte', () => {
+    expect(viewAfter(parse('#/liste'), 'tree')).toBe('list');
+    expect(viewAfter(parse('#/liste/pirc'), 'tree')).toBe('list');
+    expect(viewAfter(parse('#/o/pirc'), 'list')).toBe('tree');
+    expect(viewAfter(parse('#/'), 'list')).toBe('tree');
+    expect(viewAfter(parse('#/o/pirc/v/g1'), 'list')).toBe('list');
+    expect(viewAfter(parse('#/insights'), 'tree')).toBe('tree');
   });
 });
 

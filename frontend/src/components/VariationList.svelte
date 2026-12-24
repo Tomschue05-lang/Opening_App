@@ -71,6 +71,7 @@
         <li
           class="row"
           class:active={v.id === active}
+          class:gold={status === 'perfect'}
           data-row={v.id}
           onpointermove={(e) => e.pointerType === 'mouse' && v.id !== active && onactive(v)}
         >
@@ -159,6 +160,20 @@
   .row.active {
     background: var(--panel);
   }
+  /* Gemeistert: Goldfläche wie in der Listenansicht. Nur innere Schatten, die Liste schneidet seitlich ab. */
+  .row.gold {
+    padding-right: var(--s-1);
+    background: var(--gold-surface);
+    box-shadow:
+      inset 0 0 0 1px var(--gold-line),
+      inset 0 0.125rem 0 var(--gold-edge);
+  }
+  .row.gold.active {
+    box-shadow: inset 0 0 0 0.125rem var(--gold);
+  }
+  .row.gold + .row.gold {
+    margin-top: var(--s-1);
+  }
   .row > a {
     display: flex;
     align-items: center;
@@ -245,6 +260,16 @@
   }
   .row.active .state:not(.perfect) {
     stroke: var(--acc);
+  }
+  .gold :is(.moves, .note, .stars, .next),
+  .gold .ways svg {
+    color: var(--gold-ink);
+  }
+  .gold .stars i {
+    color: color-mix(in srgb, var(--gold-ink) 30%, transparent);
+  }
+  .gold .ways :is(a, button):hover {
+    background: color-mix(in srgb, var(--gold-ink) 14%, transparent);
   }
   .empty {
     padding: var(--s-5) var(--s-2);

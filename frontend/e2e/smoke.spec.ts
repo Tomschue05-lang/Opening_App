@@ -35,6 +35,7 @@ test.describe('Routen ohne Konsolenfehler', () => {
     '#/',
     '#/z/e4',
     '#/liste',
+    '#/liste/pirc',
     '#/o/pirc',
     '#/o/pirc/uebersicht',
     '#/mixed',
@@ -181,6 +182,150 @@ test.describe('Repertoire-Baum', () => {
   });
 });
 
+test.describe('Liste', () => {
+  /** Klick auf die Pirc-Kachel in #/liste: führt zur langen Liste der Variationen */
+  async function oeffnePirc(page: Page) {
+    await page.goto('/#/liste');
+    await page.locator('a.card[href="#/liste/pirc"]').click();
+    await expect(page).toHaveURL(/#\/liste\/pirc$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Pirc Defense' })).toBeVisible();
+  }
+
+  test('Klick auf die Kachel öffnet die lange Liste, ohne Baum', async ({ page }) => {
+    const fehler = beobachte(page);
+    const o = await ersteVariation(page);
+    await oeffnePirc(page);
+    await expect(page.getByRole('link', { name: 'Übersicht: Konzepte und Pläne' })).toHaveAttribute('href', '#/o/pirc/uebersicht');
+    await expect(page.locator('li.var')).toHaveCount(o.variations.length);
+    await expect(page.locator('[data-board], [data-card], [data-row]')).toHaveCount(0);
+    expect(fehler).toEqual([]);
+  });
+
+  test('aus dem Training zurück bleibt man in der Liste, aus dem Baum im Baum', async ({ page }) => {
+    const fehler = beobachte(page);
+    const zurueck = page.getByTitle('Zurück zum Opening');
+    const tab = page.getByRole('link', { name: 'Openings', exact: true });
+    await oeffnePirc(page);
+    await page.locator('li.var a.main').first().click();
+    await expect(page).toHaveURL(/#\/o\/pirc\/v\//);
+    await expect(zurueck).toHaveAttribute('href', '#/liste/pirc');
+
+    // Die Ansicht übersteht ein Neuladen
+    await page.reload();
+    await expect(zurueck).toHaveAttribute('href', '#/liste/pirc');
+    await expect(tab).toHaveAttribute('href', '#/liste');
+    await zurueck.click();
+    await expect(page).toHaveURL(/#\/liste\/pirc$/);
+    await page.locator('li.var a.main').first().click();
+    await expect(page).toHaveURL(/#\/o\/pirc\/v\//);
+    await tab.click();
+    await expect(page).toHaveURL(/#\/liste$/);
+
+    await page.getByRole('link', { name: 'Baum', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Erster Zug' })).toBeVisible();
+    await page.getByRole('searchbox').fill('pirc');
+    await expect(page.getByRole('option').first()).toBeVisible();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/#\/o\/pirc$/);
+    await page.getByRole('region', { name: 'Variationen' }).getByRole('listitem').first().getByRole('link').first().click();
+    await expect(page).toHaveURL(/#\/o\/pirc\/v\//);
+    await expect(zurueck).toHaveAttribute('href', '#/o/pirc');
+    await expect(tab).toHaveAttribute('href', '#/');
+    expect(fehler).toEqual([]);
+  });
+
+  test('die Suche auf der Opening-Seite grenzt die Variationen ein', async ({ page }) => {
+    const fehler = beobachte(page);
+    await oeffnePirc(page);
+    const suche = page.getByRole('searchbox', { name: 'Variationen suchen' });
+    await suche.fill('Sf3');
+    await expect(page.locator('li.var').first()).toBeVisible();
+    await suche.fill('qqqxyz');
+    await expect(page.getByText('Keine Variation passt')).toBeVisible();
+    await expect(page.locator('li.var')).toHaveCount(0);
+    expect(fehler).toEqual([]);
+  });
+});
+
+test('zwei schnelle Schritte zurück: Die Seite passt zur Adresse', async ({ page }) => {
+  await page.goto('/#/liste');
+  await expect(page.locator('a.card').first()).toBeVisible();
+  for (const [id, name] of [
+    ['pirc', 'Pirc Defense'],
+    ['larsen', 'Nimzo-Larsen Attack'],
+  ]) {
+    await page.evaluate((x) => (location.hash = `#/liste/${x}`), id);
+    await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
+    await expect(page.locator('html')).not.toHaveAttribute('data-vt'); // Überblendung ist fertig
+  }
+  await page.evaluate(async () => {
+    history.back();
+    await new Promise((weiter) => addEventListener('hashchange', weiter, { once: true }));
+    history.back();
+  });
+  await expect(page).toHaveURL(/#\/liste$/);
+  await expect(page.locator('a.card').first()).toBeVisible();
+});
+
+test.describe('Gemeistert', () => {
+  /** IDs der Variationen je Opening */
+  async function variationen(page: Page, ...openings: string[]) {
+    const r = await page.request.get('/api/openings');
+    expect(r.ok()).toBeTruthy();
+    const alle = ((await r.json()) as { openings: { id: string; titles: { id: string }[] }[] }).openings;
+    return openings.map((id) => {
+      const ids = alle.find((o) => o.id === id)?.titles.map((t) => t.id) ?? [];
+      expect(ids.length, `Variationen von ${id}`).toBeGreaterThan(0);
+      return ids.map((v) => `${id}/${v}`);
+    });
+  }
+
+  /** Lernstand vor dem Laden der Seite setzen: Diese Variationen („<opening>/<variation>“) sind gemeistert */
+  async function meistere(page: Page, keys: string[]) {
+    const rec = { stars: 3, plays: 1, perfect: '2026-12-01', weak: {} };
+    const store = { v: 2, variations: Object.fromEntries(keys.map((k) => [k, rec])) };
+    await page.addInitScript((s) => localStorage.setItem('opening-trainer-v2', s), JSON.stringify(store));
+  }
+
+  const GOLD = /(^|\s)gold(\s|$)/;
+
+  test('eine Kachel ist erst golden, wenn alle Openings dahinter gemeistert sind; der Filter zählt mit', async ({ page }) => {
+    const fehler = beobachte(page);
+    const [larsen, english] = await variationen(page, 'larsen', 'english');
+    await meistere(page, [...larsen, ...english]);
+    await page.goto('/#/');
+    const b3 = page.locator('[data-card="b3"]');
+    const c4 = page.locator('[data-card="c4"]');
+    await expect(b3).toHaveClass(GOLD);
+    await expect(c4).toBeVisible();
+    await expect(c4).not.toHaveClass(GOLD);
+    await page.getByRole('radio', { name: 'Weiß' }).click();
+    await expect(c4).toHaveClass(GOLD);
+    expect(fehler).toEqual([]);
+  });
+
+  test('mit beiden English-Openings ist c4 auch ohne Filter golden', async ({ page }) => {
+    const fehler = beobachte(page);
+    const keys = await variationen(page, 'larsen', 'english', 'english-black');
+    await meistere(page, keys.flat());
+    await page.goto('/#/');
+    await expect(page.locator('[data-card="c4"]')).toHaveClass(GOLD);
+    expect(fehler).toEqual([]);
+  });
+
+  test('am Opening sind genau die gemeisterten Variationen golden', async ({ page }) => {
+    const fehler = beobachte(page);
+    const [larsen] = await variationen(page, 'larsen');
+    const [offen, ...gemeistert] = larsen;
+    await meistere(page, gemeistert);
+    await page.goto('/#/o/larsen');
+    await expect(page.locator('[data-row]')).toHaveCount(larsen.length);
+    await expect(page.locator(`[data-row="${offen.split('/')[1]}"]`)).not.toHaveClass(GOLD);
+    await expect(page.locator('[data-row].gold')).toHaveCount(gemeistert.length);
+    expect(fehler).toEqual([]);
+  });
+});
+
 test('alte Adresse #/partien landet auf Insights', async ({ page }) => {
   await page.goto('/#/partien');
   await expect(page).toHaveURL(/#\/insights/);
@@ -242,7 +387,7 @@ test.describe('Training', () => {
 
 test.describe('Handy 390x844', () => {
   test.use({ viewport: { width: 390, height: 844 } });
-  for (const route of ['#/', '#/z/e4', '#/liste', '#/o/pirc', '#/insights']) {
+  for (const route of ['#/', '#/z/e4', '#/liste', '#/liste/pirc', '#/o/pirc', '#/insights']) {
     test(`kein waagerechtes Scrollen auf ${route}`, async ({ page }) => {
       await page.goto('/' + route);
       await page.waitForLoadState('networkidle');

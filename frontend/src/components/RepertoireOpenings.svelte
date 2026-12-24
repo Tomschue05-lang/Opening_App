@@ -1,6 +1,7 @@
 <script lang="ts">
   // Openings der chess.com-Partien: Häufigkeit, Gewinnquote, Genauigkeit im Opening, Repertoire (sortierbar).
   import { pct, sortRows, type OpeningRow, type SortKey } from '../lib/partien-core';
+  import { openingPath } from '../lib/router.svelte';
   import SideDot from './SideDot.svelte';
   import './partien-table.css';
 
@@ -45,7 +46,7 @@
         <tr>
           <td data-label="Opening" class="name">
             <SideDot side={r.side} />
-            {#if r.id}<a href="#/o/{r.id}">{r.name}</a>{:else}<span>{r.name}</span>{/if}
+            {#if r.id}<a href="#{openingPath(r.id)}">{r.name}</a>{:else}<span>{r.name}</span>{/if}
           </td>
           <td data-label="Partien" class="num">{fmt(r.games)} <small>{fmt(r.share * 100)} %</small></td>
           <td data-label="Gewinnquote">
@@ -67,7 +68,7 @@
           <td data-label="Repertoire" class="rep">
             {#if r.inRepertoire}
               <span class="yes">im Repertoire</span>
-              {#if r.id}<a class="btn sm" href="#/o/{r.id}">Üben</a>{/if}
+              {#if r.id}<a class="btn sm" href="#{openingPath(r.id)}">Üben</a>{/if}
             {:else if r.suggest}
               <span class="suggest">nicht im Repertoire</span>
             {:else}

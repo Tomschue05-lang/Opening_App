@@ -9,6 +9,7 @@ const PLACE: Record<Route['page'], { tab: string; depth: number }> = {
   home: { tab: 'openings', depth: 0 },
   list: { tab: 'openings', depth: 0 },
   opening: { tab: 'openings', depth: 1 },
+  'list-opening': { tab: 'openings', depth: 1 },
   pick: { tab: 'openings', depth: 1 },
   overview: { tab: 'openings', depth: 2 },
   train: { tab: 'openings', depth: 2 },

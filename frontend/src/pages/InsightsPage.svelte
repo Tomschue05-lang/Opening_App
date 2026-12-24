@@ -12,7 +12,7 @@
   // Mit `opening`: Drill-down auf ein Opening mit Winrate nach Elo-Abstand, Tageszeit, Wochentag und Länge.
   import { onDestroy, untrack } from 'svelte';
   import { api, toApiError, type ApiError, type OpeningOverview } from '../lib/api';
-  import { navigate } from '../lib/router.svelte';
+  import { navigate, openingPath } from '../lib/router.svelte';
   import { pushInsights } from '../lib/insights-nav';
   import { insightsApi, type WarehouseAccount } from '../lib/insights-api';
   import {
@@ -357,7 +357,7 @@
           <span class="dot {detail.color}" aria-hidden="true"></span>{detail.name}<span class="side">mit {sideName(detail.color)}</span>
         </h2>
         {#if repId}
-          <a class="btn pri sm" href="#/o/{repId}">Üben</a>
+          <a class="btn pri sm" href="#{openingPath(repId)}">Üben</a>
         {:else if data && row && !row.in_repertoire}
           <span class="mute hint">Nicht in deinem Repertoire</span>
         {/if}

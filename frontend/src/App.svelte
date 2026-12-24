@@ -3,6 +3,7 @@
   import { router } from './lib/router.svelte';
   import TreePage from './pages/TreePage.svelte';
   import ListPage from './pages/ListPage.svelte';
+  import ListOpeningPage from './pages/ListOpeningPage.svelte';
   import TrainPage from './pages/TrainPage.svelte';
   import OverviewPage from './pages/OverviewPage.svelte';
   import AnalysePage from './pages/AnalysePage.svelte';
@@ -61,6 +62,8 @@
         <TreePage route={r} />
       {:else if r.page === 'list'}
         <ListPage />
+      {:else if r.page === 'list-opening'}
+        {#key r.opening}<ListOpeningPage openingId={r.opening} />{/key}
       {:else if r.page === 'overview'}
         {#key r.opening}<OverviewPage openingId={r.opening} />{/key}
       {:else if r.page === 'train'}

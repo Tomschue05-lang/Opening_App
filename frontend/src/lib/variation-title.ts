@@ -25,7 +25,7 @@ const LINKED = /^(?:und|mit|gegen|nach|statt|sofort|kommt|\()/i;
 const VAGUE = /^(?:Main|Modern|Normal|Classical|Old|New|\w+) Line$/;
 
 /** Züge im Text deutsch: „O-O“ wird „0-0“, „Bg4 Line“ wird „Lg4 Line“. */
-const german = (s: string) => s.replace(/O-O(?:-O)?/g, de).replace(/\b[NBRQ](?=[a-h1-8]?x?[a-h][1-8])/g, de);
+export const german = (s: string) => s.replace(/O-O(?:-O)?/g, de).replace(/\b[NBRQ](?=[a-h1-8]?x?[a-h][1-8])/g, de);
 
 /** Satzanfang groß, außer bei Feldern und Linien („d4 mit Tempo“, „f-Linie öffnen“). */
 const upper = (s: string) => (/^[a-h][1-8-]/.test(s) ? s : s.charAt(0).toUpperCase() + s.slice(1));

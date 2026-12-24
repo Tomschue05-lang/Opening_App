@@ -2,7 +2,7 @@
   // App-Leiste (Entwurf C): Marke links, Segment-Schalter in der Mitte, rechts Slot, Hilfe, Hell/Dunkel und Konto.
   // Weitere Bereiche: Eintrag mit `href` und `enabled: true` ergänzen bzw. freischalten.
   import type { Snippet } from 'svelte';
-  import { router } from '../lib/router.svelte';
+  import { router, startPath } from '../lib/router.svelte';
   import { isEditableTarget } from '../lib/shortcuts';
   import ThemeToggle from './ThemeToggle.svelte';
   import HelpDialog from './HelpDialog.svelte';
@@ -23,8 +23,13 @@
     /** Unterkategorien (Unterleiste); der Eintrag selbst öffnet die erste */
     subs?: Sub[];
   }
-  const items: Item[] = [
-    { label: 'Openings', href: '#/', pages: ['home', 'list', 'opening', 'overview', 'train', 'mixed', 'pick', 'learn'] },
+  const items: Item[] = $derived([
+    // Wer zuletzt in der Liste war, landet über den Tab wieder dort
+    {
+      label: 'Openings',
+      href: `#${startPath()}`,
+      pages: ['home', 'list', 'opening', 'list-opening', 'overview', 'train', 'mixed', 'pick', 'learn'],
+    },
     {
       label: 'Train',
       href: '#/perfect',
@@ -44,7 +49,7 @@
       ],
     },
     { label: 'Insights', href: '#/insights', pages: ['insights', 'insight'] },
-  ];
+  ]);
 
   let { extra }: { extra?: Snippet } = $props();
   const page = $derived(router.route.page as string);

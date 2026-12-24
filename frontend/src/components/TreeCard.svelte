@@ -41,6 +41,7 @@
   class="tcard"
   class:active
   class:named
+  class:gold
   {href}
   data-card={id}
   onpointermove={(e) => e.pointerType === 'mouse' && onactive()}
@@ -84,6 +85,26 @@
   }
   .tcard:active {
     background: var(--surface-2);
+  }
+  /* Gemeistert: dieselbe Goldfläche wie die Kacheln der Listenansicht */
+  .tcard.gold {
+    background: var(--gold-surface);
+    box-shadow:
+      inset 0 0 0 1px var(--gold-line),
+      var(--gold-glow);
+  }
+  .tcard.gold.active {
+    box-shadow:
+      inset 0 0 0 0.125rem var(--gold),
+      var(--gold-glow);
+  }
+  .tcard.gold:active {
+    background:
+      linear-gradient(color-mix(in srgb, var(--gold) 14%, transparent), color-mix(in srgb, var(--gold) 14%, transparent)),
+      var(--gold-surface);
+  }
+  .gold .sub {
+    color: var(--gold-ink);
   }
   .mini {
     display: block;

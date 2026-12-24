@@ -29,6 +29,11 @@
   --gold-shadow: light-dark(rgb(120 80 0 / 0.3), rgb(0 0 0 / 0.5));
   --gold-sheen-top: light-dark(rgb(255 255 255 / 0.5), rgb(255 240 190 / 0.14));
   --gold-sheen: light-dark(rgb(255 255 255 / 0.5), rgb(255 235 170 / 0.16));
+  /* Fertige Goldfläche (Füllung, heller Verlauf oben, diagonaler Streifen) und ihr Schein: gleich auf Kacheln und Zeilen */
+  --gold-surface:
+    linear-gradient(105deg, transparent 38%, var(--gold-sheen) 50%, transparent 62%),
+    linear-gradient(180deg, var(--gold-sheen-top), transparent 55%), var(--gold-fill);
+  --gold-glow: inset 0 1px 0 var(--gold-edge), inset 0 -1px 0 rgb(160 110 0 / 0.2), 0 0.5rem 1.25rem -0.5rem var(--gold-shadow);
   --plan: light-dark(#15781b, #5fae8a);
   --threat: light-dark(#882020, #ff8a80);
   /* Hauptbutton und Schalterknopf: ruhig, kein reines Weiß auf Dunkel */

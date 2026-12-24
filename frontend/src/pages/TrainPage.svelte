@@ -39,7 +39,7 @@
   import { Trainer } from '../lib/trainer.svelte';
   import { AnalysisBoard } from '../lib/analysis.svelte';
   import { lastSeen, progress, record, save, variationPath } from '../lib/progress.svelte';
-  import { navigate } from '../lib/router.svelte';
+  import { navigate, openingPath, startPath } from '../lib/router.svelte';
   import { plyLabel, weakPlies, weakStart } from '../lib/progress-core';
   import {
     advanceStep,
@@ -365,7 +365,7 @@
     }
     if (inWeakSession && openingId) {
       const it = nextInSession();
-      return navigate(it ? `/o/${openingId}/v/${it.variation}/ab/${it.ply}` : `/o/${openingId}`);
+      return navigate(it ? `/o/${openingId}/v/${it.variation}/ab/${it.ply}` : openingPath(openingId));
     }
     if (ab !== undefined && openingId) endSession();
     if (mixed) return newMixedRound();
@@ -797,7 +797,9 @@
         ? `${lCount} ${lCount === 1 ? 'neue Linie' : 'neue Linien'} geschafft.`
         : 'Heute gibt es keine neue Linie mehr. Das Tageslimit ist erreicht oder alles wurde schon geübt.'}
     </p>
-    <a class="btn pri" href={openingIdProp ? `#/o/${openingIdProp}` : '#/'}>{openingIdProp ? 'Zurück zum Opening' : 'Zur Startseite'}</a>
+    <a class="btn pri" href="#{openingIdProp ? openingPath(openingIdProp) : startPath()}">
+      {openingIdProp ? 'Zurück zum Opening' : 'Zur Startseite'}
+    </a>
   </section>
 {:else if trainer && board}
   <div class="fit">
@@ -811,7 +813,7 @@
               {#if reviewHidden}
                 <span class="on">Abschluss</span>
               {:else if opening}
-                <a class="on" href="#/o/{opening.id}" title="Zurück zum Opening">{opening.name}</a>
+                <a class="on" href="#{openingPath(opening.id)}" title="Zurück zum Opening">{opening.name}</a>
               {/if}
               {#if crumb}<span class="on">{crumb}</span>{/if}
               {#if named?.moves && !reviewHidden}<span>{named.moves}</span>{/if}

@@ -3,6 +3,7 @@
   import { api } from '../lib/api';
   import { progress } from '../lib/progress.svelte';
   import { relDay } from '../lib/progress-core';
+  import { openingPath } from '../lib/router.svelte';
   import { cellTitle, thisWeek, weekGrid } from '../lib/activity-core';
   import { analysisGame, chartScale, gameDelta, hasRating, lastPoints, openingRows, recentGames, trend } from '../lib/rating-view';
 
@@ -176,7 +177,7 @@
                 <tbody>
                   {#each rows as r (r.id)}
                     <tr>
-                      <td><a href="#/o/{r.id}">{nameOf(r.id)}</a></td>
+                      <td><a href="#{openingPath(r.id)}">{nameOf(r.id)}</a></td>
                       <td class="n">{r.rating}</td>
                       <td class="n">{r.games}</td>
                       <td class="n mute">{r.lastPlayed ? relDay(r.lastPlayed) : '–'}</td>

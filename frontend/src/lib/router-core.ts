@@ -1,8 +1,9 @@
-// Minimaler Hash-Router: #/ (Repertoire-Baum) , #/z/e4,e5 (Stellung im Baum) , #/liste (Openings als Liste) , #/o/pirc , #/o/pirc/uebersicht , #/o/pirc/v/g1 , #/o/pirc/v/g1/ab/5 , #/lernen , #/lernen/pirc (Neu lernen) , #/partien (alt, führt zu Insights) , #/analyse (Partie durchgehen) , #/analyse/chesscom%3A123 (Partie aus dem Warehouse per Kennung) , #/mixed (Auswahl) , #/mixed/s/pirc,danish-gambit (Auswahl mit Vorgabe) , #/mixed/go/pirc,danish (Training) , #/puzzles (Puzzle-Auswahl) , #/puzzles/s/pirc (Auswahl mit Vorgabe) , #/puzzles/go/pirc,caro-kann (Puzzles) , #/mixed/pirc , #/perfect/pirc,danish-gambit (Perfektionieren; ohne IDs alle Openings) , #/insights?tc=blitz (Insights) , #/insights/o/b/Pirc%20Defense (Insights je Opening)
+// Minimaler Hash-Router: #/ (Repertoire-Baum) , #/z/e4,e5 (Stellung im Baum) , #/liste (Openings als Liste) , #/liste/pirc (Opening in der Liste) , #/o/pirc , #/o/pirc/uebersicht , #/o/pirc/v/g1 , #/o/pirc/v/g1/ab/5 , #/lernen , #/lernen/pirc (Neu lernen) , #/partien (alt, führt zu Insights) , #/analyse (Partie durchgehen) , #/analyse/chesscom%3A123 (Partie aus dem Warehouse per Kennung) , #/mixed (Auswahl) , #/mixed/s/pirc,danish-gambit (Auswahl mit Vorgabe) , #/mixed/go/pirc,danish (Training) , #/puzzles (Puzzle-Auswahl) , #/puzzles/s/pirc (Auswahl mit Vorgabe) , #/puzzles/go/pirc,caro-kann (Puzzles) , #/mixed/pirc , #/perfect/pirc,danish-gambit (Perfektionieren; ohne IDs alle Openings) , #/insights?tc=blitz (Insights) , #/insights/o/b/Pirc%20Defense (Insights je Opening)
 
 export type Route =
   | { page: 'home'; moves?: string[] }
   | { page: 'list' }
+  | { page: 'list-opening'; opening: string }
   | { page: 'opening'; opening: string }
   | { page: 'overview'; opening: string }
   | { page: 'train'; opening: string; variation: string; watch?: boolean; ab?: number }
@@ -31,6 +32,13 @@ function parseInsights(hash: string): Route | undefined {
   return { page: 'insights', query };
 }
 
+/** Ansicht, in der man die Openings durchgeht: Baum oder Liste. Jede hat ihre eigene Opening-Seite. */
+export type View = 'tree' | 'list';
+const VIEW: Partial<Record<Route['page'], View>> = { home: 'tree', opening: 'tree', list: 'list', 'list-opening': 'list' };
+
+/** Ansicht nach einem Seitenwechsel. Training, Insights usw. behalten die letzte: Von dort geht es dahin zurück. */
+export const viewAfter = (route: Route, before: View): View => VIEW[route.page] ?? before;
+
 /** Neue Adresse für eine abgeschaffte Seite, sonst null. */
 export const legacyHash = (hash: string): string | null => (/^#?\/?partien(?=$|[/?])/.test(hash) ? '#/insights' : null);
 
@@ -57,7 +65,7 @@ export function parse(hash: string): Route {
   if (parts[0] === 'o' && parts[1] && parts[2] === 'uebersicht') return { page: 'overview', opening: parts[1] };
   if (parts[0] === 'o' && parts[1]) return { page: 'opening', opening: parts[1] };
   if (parts[0] === 'z' && parts[1]) return { page: 'home', moves: ids(parts[1]) };
-  if (parts[0] === 'liste') return { page: 'list' };
+  if (parts[0] === 'liste') return parts[1] ? { page: 'list-opening', opening: parts[1] } : { page: 'list' };
   if (parts[0] === 'review') return { page: 'perfect', openings: [] }; // alte Adresse: Wiederholen entfiel
   if (parts[0] === 'lernen') return parts[1] ? { page: 'learn', opening: parts[1] } : { page: 'learn' };
   if (parts[0] === 'partien') return { page: 'insights', query: '' }; // „Meine Partien“ ging in Insights auf

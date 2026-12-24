@@ -64,7 +64,7 @@
     {/if}
     {#each shown as o, i (o.id)}
       {@const t = tileStatus(progress, o.id, o.variation_count)}
-      <a class="card handoff" class:gold={t.gold} style:animation-delay="{i * 40}ms" href="#/o/{o.id}">
+      <a class="card handoff" class:gold={t.gold} style:animation-delay="{i * 40}ms" href="#/liste/{o.id}">
         <div class="top">
           <SideDot side={o.side} />
           <h2 title={o.name}>{shortName(o.name)}</h2>
@@ -159,32 +159,14 @@
   }
   /* Gemeistert (W3b): Liquid-Glass-Gold, Form wie jede Kachel */
   .card.gold {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    background: var(--gold-fill);
-    backdrop-filter: blur(0.875rem) saturate(1.5);
+    background: var(--gold-surface);
     border-color: var(--gold-line);
-    box-shadow:
-      inset 0 1px 0 var(--gold-edge),
-      inset 0 -1px 0 rgb(160 110 0 / 0.2),
-      0 0.5rem 1.25rem -0.5rem var(--gold-shadow);
-  }
-  /* Glanz: heller Verlauf oben und diagonaler Streifen */
-  .card.gold::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background:
-      linear-gradient(105deg, transparent 38%, var(--gold-sheen) 50%, transparent 62%),
-      linear-gradient(180deg, var(--gold-sheen-top), transparent 55%);
+    box-shadow: var(--gold-glow);
   }
   .card.gold:hover,
   .card.gold:focus-visible {
     border-color: var(--gold);
-    background: var(--gold-fill);
+    background: var(--gold-surface);
     box-shadow:
       inset 0 1px 0 var(--gold-edge),
       inset 0 -1px 0 rgb(160 110 0 / 0.2),

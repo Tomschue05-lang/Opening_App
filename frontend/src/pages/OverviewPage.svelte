@@ -4,6 +4,7 @@
   // Text links, die Diagramme des Abschnitts rechts daneben.
   import { api, toApiError, type ApiError, type Opening } from '../lib/api';
   import { renderMarkdown, slug } from '../lib/markdown';
+  import { openingPath } from '../lib/router.svelte';
   import { parseNotes } from '../lib/shapes';
   import Board from '../components/Board.svelte';
   import StatsPanel from '../components/StatsPanel.svelte';
@@ -92,10 +93,10 @@
   />
 {:else if opening}
   <header class="page-head">
-    {#if opening.parent}<a class="btn link parent" href="#/o/{opening.parent}">Teil von {opening.parent_name}</a>{/if}
+    {#if opening.parent}<a class="btn link parent" href="#{openingPath(opening.parent)}">Teil von {opening.parent_name}</a>{/if}
     <div class="row">
       <h1>{opening.name}</h1>
-      <a class="btn pri" href="#/o/{opening.id}">Variationen üben</a>
+      <a class="btn pri" href="#{openingPath(opening.id)}">Variationen üben</a>
     </div>
     <p class="sub">Übersicht: Konzepte, Hebel und Pläne, du spielst {opening.side === 'w' ? 'Weiß' : 'Schwarz'}.</p>
   </header>
@@ -160,7 +161,7 @@
       </section>
     {/if}
 
-    <p class="foot handoff"><a class="btn" href="#/o/{opening.id}">Zu den Variationen</a></p>
+    <p class="foot handoff"><a class="btn" href="#{openingPath(opening.id)}">Zu den Variationen</a></p>
   {/if}
 {:else}
   <div aria-hidden="true">

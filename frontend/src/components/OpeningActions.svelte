@@ -1,11 +1,9 @@
 <script lang="ts">
   // Das ganze Opening üben: eine Hauptaktion, der Rest als ruhige Zeilen. Einzelne Linien startet die Liste links.
   import type { Opening, Variation } from '../lib/api';
-  import { remainingToday } from '../lib/learn-core';
-  import { isNeverPlayed, weakQueue } from '../lib/progress-core';
-  import { progress, save, variationPath } from '../lib/progress.svelte';
-  import { navigate } from '../lib/router.svelte';
-  import { startSession } from '../lib/weak-session';
+  import { canLearnNew, neverPlayed, playMaia, practiceWeak, weakSpots } from '../lib/opening-practice';
+  import { isNeverPlayed } from '../lib/progress-core';
+  import { progress, variationPath } from '../lib/progress.svelte';
 
   let {
     opening,
@@ -16,23 +14,10 @@
     only?: Variation;
   } = $props();
 
-  const fresh = $derived(opening.variations.filter((v) => isNeverPlayed(progress, opening.id, v.id)).length);
+  const fresh = $derived(neverPlayed(opening));
   const started = $derived(fresh < opening.variations.length);
-  // Neu lernen (I7): nur mit neuen Linien und solange das Tageslimit nicht erreicht ist
-  const canLearn = $derived(fresh > 0 && remainingToday(progress) > 0);
-  // Schwachstellen (C4): alle unsicheren Stellen dieses Openings, häufigste zuerst
-  const weak = $derived(weakQueue(progress, opening.id, Object.fromEntries(opening.variations.map((v) => [v.id, v.moves.length]))));
-
-  function practiceWeak() {
-    const first = startSession(opening.id, weak);
-    if (first) navigate(`/o/${opening.id}/v/${first.variation}/ab/${first.ply}`);
-  }
-  /** Die Maia-Seite liest die Auswahl aus den Einstellungen. */
-  function playMaia() {
-    progress.settings.playSelection = [opening.id];
-    save();
-    navigate('/play');
-  }
+  const canLearn = $derived(canLearnNew(opening));
+  const weak = $derived(weakSpots(opening));
 </script>
 
 <div class="acts">
@@ -50,11 +35,11 @@
     <a class="way" href="#/lernen/{opening.id}">Neu lernen<span class="num">{fresh}</span></a>
   {/if}
   {#if weak.length}
-    <button class="plain way" onclick={practiceWeak}>Schwachstellen üben<span class="num">{weak.length}</span></button>
+    <button class="plain way" onclick={() => practiceWeak(opening)}>Schwachstellen üben<span class="num">{weak.length}</span></button>
   {/if}
   <a class="way" href="#/perfect/{opening.id}">Perfektionieren</a>
   <a class="way" href="#/puzzles/go/{opening.id}">Puzzles</a>
-  <button class="plain way" onclick={playMaia}>Gegen Maia</button>
+  <button class="plain way" onclick={() => playMaia(opening)}>Gegen Maia</button>
   {#if opening.guide.length || opening.stats?.lines}<a class="way" href="#/o/{opening.id}/uebersicht">Konzepte und Pläne</a>{/if}
 </div>
 

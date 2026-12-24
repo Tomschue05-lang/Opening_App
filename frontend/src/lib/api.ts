@@ -96,7 +96,7 @@ type GuideBlock =
   { type: 'text'; md: string } | { type: 'board'; fen: string; last_move: string[]; shapes: string; caption: string; orientation: Side };
 
 /** Ein Unter-Opening, wie es auf der Seite des Eltern-Openings erscheint */
-interface ChildRef {
+export interface ChildRef {
   id: string;
   name: string;
   side: Side;
