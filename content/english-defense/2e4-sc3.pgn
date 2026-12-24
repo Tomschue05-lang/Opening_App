@@ -1,0 +1,20 @@
+[Event "English Defense: 2.e4 b6 3.Sc3 Lb7"]
+[Result "*"]
+
+1. d4 { Weiß nimmt die Mitte. [%cal Rd4e5] }
+1... e6 { Du öffnest dem Läufer f8 den Weg. [%cal Gf8b4] [%hint Mach den Läufer f8 frei.] }
+2. e4 { Weiß nimmt die volle Mitte. [%cal Re4e5] }
+2... b6 { Du meidest Französisch und gehst nach b7. [%cal Gc8b7] [%hint Bereite ...Lb7 vor.] }
+3. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+3... Bb7 { Du greifst e4 an. [%cal Gb7e4] [%hint Ziel auf e4.] }
+4. Nf3 { Weiß entwickelt sich. [%cal Rf3e5] }
+4... Bb4 { Du fesselst den Springer. [%cal Gb4c3] [%hint Fessle den Springer.] }
+5. Bd3 { Weiß deckt e4. [%cal Rd3e4] }
+5... Nf6 { Du greifst e4 noch einmal an. [%cal Gf6e4] [%hint Greif e4 an.] }
+6. Nd2 { Weiß deckt e4 passiv. [%cal Rd2e4] }
+6... c5 { Du greifst d4 an. [%cal Gc5d4] [%hint Greif die Mitte an.] }
+7. a3 { Weiß fragt den Läufer. [%cal Ra3b4] }
+7... cxd4 { Du antwortest mit einem Gegenangriff. [%cal Gd4c3] [%hint Greif zurück an.] }
+8. axb4 { Weiß nimmt. [%cal Ra1a7] }
+8... dxc3 { Du nimmst zurück. [%cal Gc3b2] [%hint Nimm den Springer.] }
+*

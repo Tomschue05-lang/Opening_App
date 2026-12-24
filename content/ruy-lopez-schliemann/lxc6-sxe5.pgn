@@ -1,0 +1,21 @@
+[Event "Schliemann: 5.Sxe5 Dd4 6.Sf3 Dxe4+"]
+[Result "*"]
+
+1. e4 { Weiß nimmt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst dagegen. [%cal Ge5d4] [%hint Antworte symmetrisch.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Deck den Bauern.] }
+3. Bb5 { Weiß greift den Wächter von e5 an. [%cal Rb5c6] }
+3... f5 { Du schlägst sofort gegen e4 zu. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+4. Bxc6 { Weiß tauscht, um e5 zu nehmen. [%cal Rf3e5] }
+4... dxc6 { Der d-Bauer nimmt, die Dame sieht d4. [%cal Gd8d4] [%hint Nimm mit dem d-Bauern.] }
+5. Nxe5 { Weiß nimmt den Bauern. [%cal Rd1h5] }
+5... Qd4 { Du greifst e5 und e4 an. [%cal Gd4e5,Gd4e4] [%hint Doppelangriff mit der Dame.] }
+( 5... fxe4? { Dann kommt Dh5+ mit starkem Angriff. [%cal Rd1h5] } )
+6. Nf3 { Der Springer greift die Dame an. [%cal Rf3d4] }
+6... Qxe4+ { Du holst den Bauern mit Schach. [%cal Ge4e1] [%hint Nimm mit Schach.] }
+7. Kf1 { Weiß verliert die Rochade. [%cal Rd2d3] }
+7... Be6 { Du entwickelst dich für 0-0-0. [%cal Ge8c8] [%hint Entwickle dich.] }
+8. Nc3 { Weiß greift die Dame an. [%cal Rc3e4] }
+8... Qb4 { Die Dame bleibt aktiv. [%cal Gb4b2] [%hint Bleib aktiv.] }
+*

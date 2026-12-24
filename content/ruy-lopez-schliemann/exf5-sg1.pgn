@@ -1,0 +1,22 @@
+[Event "Schliemann: 5.Sg1 Dg5 6.g4 Sf6"]
+[Result "*"]
+
+1. e4 { Weiß nimmt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst dagegen. [%cal Ge5d4] [%hint Antworte symmetrisch.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Deck den Bauern.] }
+3. Bb5 { Weiß greift den Wächter von e5 an. [%cal Rb5c6] }
+3... f5 { Du schlägst sofort gegen e4 zu. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+4. exf5 { Weiß nimmt an. [%cal Rf3e5] }
+4... e4 { Du jagst den Springer. [%cal Ge4f3] [%hint Stoß vor.] }
+( 4... d6? { Du bekommst zu wenig für den Bauern. [%cal Ge5e4] } )
+5. Ng1 { Der Springer geht nach Hause. [%cal Rd1h5] }
+5... Qg5 { Du greifst g2 und f5 an. [%cal Gg5g2,Gg5f5] [%hint Doppelangriff mit der Dame.] }
+( 5... d5? { Weiß kommt mit Dh5+ zuerst. [%cal Rd1h5] } )
+6. g4 { Weiß deckt f5. [%cal Rg4f5] }
+6... Nf6 { Du greifst g4 an. [%cal Gf6g4] [%hint Entwickle dich mit Angriff.] }
+7. d3 { Weiß greift die Dame an. [%cal Rc1g5] }
+7... Qh4 { Die Dame zielt auf f2. [%cal Gh4f2] [%hint Ziel auf f2.] }
+8. Bf4 { Weiß entwickelt sich. [%cal Rf4c7] }
+8... e3 { Du drohst Matt auf f2. [%cal Gh4f2,Ge3f2] [%hint Droh Matt.] }
+*

@@ -1,0 +1,22 @@
+[Event "English Defense: 4.e5 Lb4+"]
+[Result "*"]
+
+1. d4 { Weiß nimmt die Mitte. [%cal Rd4e5] }
+1... e6 { Du öffnest dem Läufer f8 den Weg. [%cal Gf8b4] [%hint Mach den Läufer f8 frei.] }
+2. c4 { Weiß nimmt mehr Raum. [%cal Rc4d5] }
+2... b6 { Dein Läufer geht auf die lange Diagonale. [%cal Gc8b7] [%hint Bereite ...Lb7 vor.] }
+3. e4 { Weiß nimmt sofort die ganze Mitte. [%cal Re4e5] }
+3... Bb7 { Du greifst e4 sofort an. [%cal Gb7e4] [%hint Ziel auf e4.] }
+4. e5 { Weiß schließt und öffnet deine Diagonale. [%cal Re5e6] }
+4... Bb4+ { Du entwickelst dich mit Schach. [%cal Gb4e1] [%hint Gib Schach.] }
+5. Bd2 { Weiß verstellt. [%cal Rd2b4] }
+5... Bxd2+ { Du tauschst, d4 verliert einen Schutz. [%cal Gd2e1] [%hint Tausch.] }
+( 5... Ne7? { Der Läufer b4 hängt. [%cal Rd2b4] } )
+6. Nxd2 { Weiß nimmt zurück. [%cal Rg1f3] }
+6... d6 { Du greifst e5 an. [%cal Gd6e5] [%hint Greif die Mitte an.] }
+7. Qg4 { Weiß greift g7 an. [%cal Rg4g7] }
+7... dxe5 { Du nimmst in der Mitte. [%cal Ge5d4] [%hint Nimm e5.] }
+8. Qxg7 { Weiß greift den Turm an. [%cal Rg7h8] }
+8... Qf6 { Du deckst den Turm und tauschst Damen. [%cal Gf6g7] [%hint Deck h8.] }
+( 8... Qxd4? { Danach nimmt Weiß den Turm h8. [%cal Rg7h8] } )
+*

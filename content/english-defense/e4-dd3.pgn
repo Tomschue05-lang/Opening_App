@@ -1,0 +1,21 @@
+[Event "English Defense: 5.Dd3 Sf6"]
+[Result "*"]
+
+1. d4 { Weiß nimmt die Mitte. [%cal Rd4e5] }
+1... e6 { Du öffnest dem Läufer f8 den Weg. [%cal Gf8b4] [%hint Mach den Läufer f8 frei.] }
+2. c4 { Weiß nimmt mehr Raum. [%cal Rc4d5] }
+2... b6 { Dein Läufer geht auf die lange Diagonale. [%cal Gc8b7] [%hint Bereite ...Lb7 vor.] }
+3. Nc3 { Weiß bereitet e4 vor. [%cal Rc3e4] }
+3... Bb7 { Du bewachst e4 aus der Ferne. [%cal Gb7e4] [%hint Ziel auf e4.] }
+4. e4 { Weiß nimmt die ganze Mitte. [%cal Re4e5] }
+4... Bb4 { Du fesselst den Wächter von e4. [%cal Gb4c3,Gb7e4] [%hint Fessle den Springer.] }
+( 4... Nf6? { Dann jagt e5 den Springer. Fessle zuerst. [%cal Re4e5] } )
+5. Qd3 { Weiß deckt e4 und c3 mit der Dame. [%cal Rd3e4] }
+5... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Greif e4 an.] }
+6. e5 { Weiß jagt den Springer. [%cal Re5f6] }
+6... Ne4 { Dein Springer besetzt e4. [%cal Ge4c3] [%hint Besetze e4.] }
+7. Be2 { Weiß will Lf3 spielen. [%cal Re2f3] }
+7... d5 { Du stützt den Springer. [%cal Gd5e4] [%hint Stütze e4.] }
+8. cxd5 { Weiß tauscht. [%cal Rd5e6] }
+8... exd5 { Dein Springer e4 bleibt stark. [%cal Gd5e4] [%hint Nimm mit dem e-Bauern.] }
+*

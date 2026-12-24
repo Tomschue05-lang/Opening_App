@@ -1,0 +1,21 @@
+[Event "English Defense: 6.f3 Sc6"]
+[Result "*"]
+
+1. d4 { Weiß nimmt die Mitte. [%cal Rd4e5] }
+1... e6 { Du öffnest dem Läufer f8 den Weg. [%cal Gf8b4] [%hint Mach den Läufer f8 frei.] }
+2. c4 { Weiß nimmt mehr Raum. [%cal Rc4d5] }
+2... b6 { Dein Läufer geht auf die lange Diagonale. [%cal Gc8b7] [%hint Bereite ...Lb7 vor.] }
+3. Nc3 { Weiß bereitet e4 vor. [%cal Rc3e4] }
+3... Bb7 { Du bewachst e4 aus der Ferne. [%cal Gb7e4] [%hint Ziel auf e4.] }
+4. e4 { Weiß nimmt die ganze Mitte. [%cal Re4e5] }
+4... Bb4 { Du fesselst den Wächter von e4. [%cal Gb4c3,Gb7e4] [%hint Fessle den Springer.] }
+( 4... Nf6? { Dann jagt e5 den Springer. Fessle zuerst. [%cal Re4e5] } )
+5. Bd3 { Weiß deckt e4. [%cal Rd3e4] }
+5... f5 { Du greifst e4 ein drittes Mal an. [%cal Gf5e4,Gb7e4] [%hint Greif e4 mit dem f-Bauern an.] }
+6. f3 { Weiß stützt e4 und schwächt e1–h4. [%cal Rf3e4] }
+6... Nc6 { Du greifst d4 an. [%cal Gc6d4] [%hint Greif d4 an.] }
+7. Ne2 { Weiß deckt d4. [%cal Re2d4] }
+7... fxe4 { Du öffnest die f-Linie. [%cal Ge4f3] [%hint Tausch auf e4.] }
+8. Bxe4 { Weiß nimmt mit dem Läufer. [%cal Re4c6] }
+8... Qh4+ { Du nutzt die Schwäche vor dem König. [%cal Gh4e1,Gh4e4] [%hint Gib Schach.] }
+*

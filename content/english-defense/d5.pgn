@@ -1,0 +1,20 @@
+[Event "English Defense: 3.d5 Lb7"]
+[Result "*"]
+
+1. d4 { Weiß nimmt die Mitte. [%cal Rd4e5] }
+1... e6 { Du öffnest dem Läufer f8 den Weg. [%cal Gf8b4] [%hint Mach den Läufer f8 frei.] }
+2. c4 { Weiß nimmt mehr Raum. [%cal Rc4d5] }
+2... b6 { Dein Läufer geht auf die lange Diagonale. [%cal Gc8b7] [%hint Bereite ...Lb7 vor.] }
+3. d5 { Weiß verstellt deine Diagonale im Voraus. [%cal Rd5e6] }
+3... Bb7 { Du greifst d5 an. [%cal Gb7d5] [%hint Greif d5 an.] }
+4. Nc3 { Weiß stützt d5. [%cal Rc3d5] }
+4... Bb4 { Du fesselst den Wächter von d5. [%cal Gb4c3] [%hint Fessle den Springer.] }
+5. Bd2 { Weiß löst die Fesselung. [%cal Rd2b4] }
+5... Nf6 { Du greifst d5 noch einmal an. [%cal Gf6d5,Ge6d5] [%hint Greif d5 an.] }
+6. g3 { Weiß stützt d5 bald mit Lg2. [%cal Rf1g2] }
+6... exd5 { Du nimmst in der Mitte. [%cal Gd5c4] [%hint Nimm d5.] }
+7. Bg2 { Weiß drückt auf d5. [%cal Rg2d5] }
+7... c6 { Du stützt d5. [%cal Gc6d5] [%hint Stütze d5.] }
+8. cxd5 { Weiß tauscht. [%cal Rd5c6] }
+8... O-O { Dein König ist sicher. [%cal Gf6d5,Gf8e8] [%hint Rochiere.] }
+*

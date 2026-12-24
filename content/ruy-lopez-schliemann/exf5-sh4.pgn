@@ -1,0 +1,21 @@
+[Event "Schliemann: 5.Se5? Sxe5 6.Dh5+ Sf7"]
+[Result "*"]
+
+1. e4 { Weiß nimmt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst dagegen. [%cal Ge5d4] [%hint Antworte symmetrisch.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Deck den Bauern.] }
+3. Bb5 { Weiß greift den Wächter von e5 an. [%cal Rb5c6] }
+3... f5 { Du schlägst sofort gegen e4 zu. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+4. exf5 { Weiß nimmt an. [%cal Rf3e5] }
+4... e4 { Du jagst den Springer. [%cal Ge4f3] [%hint Stoß vor.] }
+( 4... d6? { Du bekommst zu wenig für den Bauern. [%cal Ge5e4] } )
+5. Ne5 { Der Springer greift c6 an. [%cal Re5c6] }
+5... Nxe5 { Du nimmst ihn. [%cal Ge5c4] [%hint Nimm den Springer.] }
+6. Qh5+ { Weiß gibt Schach. [%cal Rh5e5] }
+6... Nf7 { Du verstellst und behältst die Figur. [%cal Gg8f6] [%hint Verstell mit dem Springer.] }
+7. Nc3 { Weiß greift e4 an. [%cal Rc3e4] }
+7... c6 { Du fragst den Läufer. [%cal Gc6b5] [%hint Frag den Läufer.] }
+8. Be2 { Der Läufer geht zurück. [%cal Re2h5] }
+8... Nf6 { Du jagst die Dame. [%cal Gf6h5] [%hint Entwickle dich mit Angriff.] }
+*

@@ -1,0 +1,21 @@
+[Event "English Defense: 5.f3 f5 6.e5 Dh4+"]
+[Result "*"]
+
+1. d4 { Weiß nimmt die Mitte. [%cal Rd4e5] }
+1... e6 { Du öffnest dem Läufer f8 den Weg. [%cal Gf8b4] [%hint Mach den Läufer f8 frei.] }
+2. c4 { Weiß nimmt mehr Raum. [%cal Rc4d5] }
+2... b6 { Dein Läufer geht auf die lange Diagonale. [%cal Gc8b7] [%hint Bereite ...Lb7 vor.] }
+3. Nc3 { Weiß bereitet e4 vor. [%cal Rc3e4] }
+3... Bb7 { Du bewachst e4 aus der Ferne. [%cal Gb7e4] [%hint Ziel auf e4.] }
+4. e4 { Weiß nimmt die ganze Mitte. [%cal Re4e5] }
+4... Bb4 { Du fesselst den Wächter von e4. [%cal Gb4c3,Gb7e4] [%hint Fessle den Springer.] }
+( 4... Nf6? { Dann jagt e5 den Springer. Fessle zuerst. [%cal Re4e5] } )
+5. f3 { Weiß stützt e4 mit dem Bauern. [%cal Rf3e4] }
+5... f5 { Du greifst e4 noch einmal an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+6. e5 { Weiß schließt die Mitte. [%cal Re5f6] }
+6... Qh4+ { Du nutzt die Schwäche von f3. [%cal Gh4e1] [%hint Gib Schach.] }
+7. g3 { Weiß schwächt die Diagonale zu h1. [%cal Rg3h4] }
+7... Qe7 { Die Dame geht zurück, f3 bleibt schwach. [%cal Gb7f3,Ge7b4] [%hint Geh zurück.] }
+8. Bd2 { Weiß löst die Fesselung. [%cal Rd2b4] }
+8... Nh6 { Der Springer geht nach f7 und greift e5 an. [%cal Gh6f7] [%hint Entwickle dich über h6.] }
+*

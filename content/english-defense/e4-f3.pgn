@@ -1,0 +1,21 @@
+[Event "English Defense: 5.f3 f5 6.exf5 Sh6 7.fxe6 Sf5"]
+[Result "*"]
+
+1. d4 { Weiß nimmt die Mitte. [%cal Rd4e5] }
+1... e6 { Du öffnest dem Läufer f8 den Weg. [%cal Gf8b4] [%hint Mach den Läufer f8 frei.] }
+2. c4 { Weiß nimmt mehr Raum. [%cal Rc4d5] }
+2... b6 { Dein Läufer geht auf die lange Diagonale. [%cal Gc8b7] [%hint Bereite ...Lb7 vor.] }
+3. Nc3 { Weiß bereitet e4 vor. [%cal Rc3e4] }
+3... Bb7 { Du bewachst e4 aus der Ferne. [%cal Gb7e4] [%hint Ziel auf e4.] }
+4. e4 { Weiß nimmt die ganze Mitte. [%cal Re4e5] }
+4... Bb4 { Du fesselst den Wächter von e4. [%cal Gb4c3,Gb7e4] [%hint Fessle den Springer.] }
+( 4... Nf6? { Dann jagt e5 den Springer. Fessle zuerst. [%cal Re4e5] } )
+5. f3 { Weiß stützt e4 mit dem Bauern. [%cal Rf3e4] }
+5... f5 { Du greifst e4 noch einmal an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+6. exf5 { Weiß nimmt. [%cal Rf5e6] }
+6... Nh6 { Du opferst einen Bauern für schnelle Figuren. [%cal Gh6f5] [%hint Bring den Springer nach f5.] }
+7. fxe6 { Weiß nimmt weiter. [%cal Re6d7] }
+7... Nf5 { Du drohst ...Dh4+. [%cal Gf5d4,Gd8h4] [%hint Bring den Springer in Stellung.] }
+8. Bd3 { Weiß greift den Springer an. [%cal Rd3f5] }
+8... Qh4+ { Du nimmst Weiß die Rochade. [%cal Gh4e1] [%hint Gib Schach.] }
+*
