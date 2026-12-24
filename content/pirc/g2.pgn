@@ -1,33 +1,36 @@
 [Event "Weiß stürmt mit 3.e5"]
-[Site "Opening-Trainer"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... d6 { Dein Bauer kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+1. e4 { Weiß besetzt die Mitte und öffnet Dame und Läufer. }
+1... d6 { Dein Bauer kontrolliert e5. Du lässt Weiß die Mitte und greifst sie später an. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
 ( 1... e5 )
-( 1... c6 )
-( 1... c5 )
-2. d4 { Weiß nimmt die volle Mitte. }
-2... Nf6 { Dein Springer greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
-( 2... e5 )
-( 2... g6 )
-( 2... c6 )
-3. e5 { Der Bauer vertreibt den Springer, aber ungenau. [%cal Re5f6] }
-3... dxe5 { Erst tauschen: Dann gehen die Damen. [%cal Gd8d1] [%hint Schlag zuerst im Zentrum. Was passiert danach mit den Damen?] }
-( 3... Nd5?! { Spielbar, aber du verschenkst den Vorteil. } )
-( 3... Nfd7?! { Zu passiv. } )
+( 1... c6 { Auch gut: Caro-Kann: Du bereitest ...d5 vor und lässt den Lc8 frei. } )
+( 1... c5 { Auch gut: Sizilianisch: Du kämpfst sofort um d4. Das ist eine andere Eröffnung. } )
+( 1... e6 { Auch gut: Französisch: Du bereitest ...d5 vor. Das ist eine andere Eröffnung. } )
+2. d4 { Weiß baut das volle Zentrum. Genau das wirst du angreifen. }
+2... Nf6 { Erst der Angriff auf e4: Weiß muss decken, bevor er c4 spielen kann. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
+( 2... e5 { Auch gut: Du schlägst sofort gegen d4. Weiß darf aber die Damen tauschen und dir die Rochade nehmen. } )
+( 2... g6 { Auch gut: Erst der Läufer nach g7. Dabei greift noch nichts e4 an. } )
+( 2... c6 { Auch gut: Du bereitest ...d5 oder ...b5 vor. Weiß hat dabei beide Mittelbauern. } )
+( 2... Nd7 { Auch gut: Du bereitest ...e5 vor, sperrst aber vorerst den Lc8. } )
+( 2... a6 { Auch gut: Du bereitest ...b5 vor, tust aber noch nichts gegen das Zentrum. } )
+3. e5 { Weiß schiebt zu früh. Die Stützen fehlen noch. [%cal Re5f6] }
+3... dxe5 { Du tauschst, weil danach die Damen mit Schach vom Brett gehen. [%cal Gd8d1] [%hint Schlag zuerst im Zentrum. Was passiert danach mit den Damen?] }
+( 3... Nd5? { Spielbar, aber du verschenkst den Vorteil. } )
+( 3... Nfd7? { Zu passiv. } )
 4. dxe5 { Weiß nimmt zurück. Droht: exf6. [%cal Re5f6] }
 4... Qxd1+ { Mit Schach, der König muss schlagen. [%hint Tausch die Damen mit Schach.] }
 5. Kxd1 { Weiß nimmt zurück und kann nicht mehr rochieren. Droht: exf6. [%cal Re5f6] }
-5... Ng4 { Dein Springer greift e5 und f2 zugleich an. [%cal Gg4e5,Gg4f2] [%hint Ein Springerzug greift zwei Ziele an: e5 und f2.] }
+5... Ng4 { Ohne Rochade steht der weiße König offen: Der Springer greift e5 und f2 an. [%cal Gg4e5,Gg4f2] [%hint Ein Springerzug greift zwei Ziele an: e5 und f2.] }
 6. Ke1 { Weiß deckt f2, dafür fällt e5. }
 6... Nxe5 { Bauer mehr, Weiß kann nie mehr rochieren. [%csl Ye1] [%hint f2 ist gedeckt, das andere Ziel nicht.] }
 7. Nc3 { Weiß entwickelt für den Bauern. }
 7... Bd7 { Entwickeln, dann ...Sc6 und ...0-0-0. [%cal Gb8c6] [%hint Entwickle den Läufer c8.] }
-( 7... Nbc6 )
-( 7... f6 )
-( 7... e6 )
+( 7... Nbc6 { Auch gut: Der Springer entwickelt sich und deckt e5. } )
+( 7... f6 { Auch gut: Du gibst e5 eine zweite Deckung. } )
+( 7... e6 { Auch gut: Du deckst d5 und machst dem Lf8 Platz. } )
 8. f4 { Weiß jagt den Springer. Droht: fxe5. [%cal Rf4e5] }
 8... Ng6 { Dein Springer weicht aus und deckt e5 und f4. [%cal Gg6e5,Gg6f4] [%hint Der Springer wird angegriffen. Wohin?] }
-( 8... Ng4 )
-( 8... Nec6 ) *
+( 8... Ng4 { Auch gut: Der Springer weicht nach g4 aus und blickt auf f2. } )
+( 8... Nec6 { Auch gut: Der Springer zieht zurück. Weiß bekommt mit Sd5 Spiel. } )
+*

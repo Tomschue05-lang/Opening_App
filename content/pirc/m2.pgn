@@ -1,41 +1,86 @@
 [Event "Kasparows Unsterbliche: 24.Txd4!!"]
-[Site "Opening-Trainer"]
 [Result "*"]
 
-1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. }
-1... d6 { Schwarz kontrolliert e5 und überlässt dir die Mitte. [%cal Gd6e5] }
-2. d4 { Du hast die volle Mitte. }
-2... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Gf6e4] }
-3. Nc3 { Du deckst e4. }
-( 3. e5? { 3...dxe5 4.dxe5 Dxd1+ nimmt dir die Rochade, und ...Sg4 greift e5 an. Decke e4 mit 3.Sc3. [%cal Rd6e5] } )
-3... g6 { Schwarz will den Läufer nach g7 stellen. }
-4. Be3 { Du planst Dd2 und Lh6. }
+1. e4 { Weiß besetzt die Mitte und öffnet Dame und Läufer. }
+1... d6 { Dein Bauer kontrolliert e5. Du lässt Weiß die Mitte und greifst sie später an. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+( 1... e6 { Auch gut: Französisch: Du bereitest ...d5 vor. Das ist eine andere Eröffnung. } )
+( 1... c5 { Auch gut: Sizilianisch: Du kämpfst sofort um d4. Das ist eine andere Eröffnung. } )
+( 1... c6 { Auch gut: Caro-Kann: Du bereitest ...d5 vor und lässt den Lc8 frei. } )
+2. d4 { Weiß baut das volle Zentrum. Genau das wirst du angreifen. }
+2... Nf6 { Erst der Angriff auf e4: Weiß muss decken, bevor er c4 spielen kann. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
+( 2... e5 { Auch gut: Du schlägst sofort gegen d4. Weiß darf aber die Damen tauschen und dir die Rochade nehmen. } )
+( 2... c6 { Auch gut: Du bereitest ...d5 oder ...b5 vor. Weiß hat dabei beide Mittelbauern. } )
+( 2... g6 { Auch gut: Erst der Läufer nach g7. Dabei greift noch nichts e4 an. } )
+( 2... Nd7 { Auch gut: Du bereitest ...e5 vor, sperrst aber vorerst den Lc8. } )
+( 2... a6 { Auch gut: Du bereitest ...b5 vor, tust aber noch nichts gegen das Zentrum. } )
+3. Nc3 { Weiß deckt e4. Dafür steht der Springer vor dem c-Bauern. }
+( 3. e5? { Zu früh: Nach 3...dxe5 4.dxe5 Dxd1+ verliert Weiß die Rochade, und ...Sg4 greift e5 an. Erst gehört e4 gedeckt. [%cal Gd6e5] } )
+3... g6 { Der Läufer will nach g7, um später von dort gegen d4 zu drücken. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] }
+( 3... e5 { Auch gut: Du hältst sofort im Zentrum dagegen, wie in der Philidor-Verteidigung. } )
+( 3... e6 { Auch gut: Ein fester Aufbau, doch der Lc8 bleibt hinter e6 eingesperrt. } )
+( 3... Nbd7 { Auch gut: Du bereitest ...e5 vor. Die d-Linie ist dann verstellt, ein Damentausch droht nicht. } )
+( 3... Nc6 { Auch gut: Der Springer drückt auf d4. Nach d4-d5 muss er aber wieder weg. } )
+( 3... c6 { Auch gut: Du bereitest ...b5 oder ...e5 vor und hältst den Läufer noch zurück. } )
+( 3... a6 { Auch gut: Du bereitest ...b5 vor. Die Entwicklung wartet dabei noch. } )
+4. Be3 { Der 150-Angriff: Dd2, Lh6, lange Rochade und h4-h5. [%cal Re3h6] }
 4... Bg7 { Der Läufer steht auf der langen Diagonale und macht die Rochade frei. }
+( 4... a6 { Auch gut: Du bereitest ...b5 vor. } )
+( 4... Nbd7?! { Jetzt kann Weiß mit f2-f4 viel Raum nehmen, ...c6 war flexibler. } )
+( 4... Nc6 { Auch gut: Der Springer drückt auf d4, muss nach d5 aber weg. } )
+( 4... c6 { Auch gut: Der Aufbau mit ...c6 führt zu ...b5 am Damenflügel. } )
 5. Qd2 { Du planst Lh6 und die lange Rochade. }
-5... c6 { Schwarz bereitet b5 vor und lässt den König in der Mitte. [%cal Gc6b5] }
+5... c6 { Bleib mit dem König in der Mitte: Nach 0-0 bekäme h4-h5 ein Ziel. [%cal Gb7b5] [%hint Halte den König in der Mitte. Ein Bauernzug bereitet ...b5 vor.] }
+( 5... Nbd7 { Auch gut: Der Springer bereitet ...e5 vor. } )
+( 5... Nc6 { Auch gut: Der Springer drückt auf d4. } )
+( 5... a6 { Auch gut: Du bereitest ...b5 vor, ohne die Rochade festzulegen. } )
+( 5... Ng4 { Auch gut: Der Springer jagt den Le3, doch Lg5 weicht aus. } )
+( 5... O-O { Auch gut: Du rochierst. Weiß bekommt mit Lh6 und h4 aber ein Angriffsziel. } )
 6. f3 { Du stützt e4 und planst g4. }
-6... b5 { Schwarz nimmt Raum am Damenflügel. Droht später: b4. }
+6... b5 { Nimm Raum, bevor Weiß am Königsflügel losschlägt. ...b4 liegt in der Luft. [%cal Gb5b4] [%hint Raum am Damenflügel.] }
+( 6... Nbd7 { Auch gut: Der Springer bereitet ...e5 vor. } )
+( 6... Qa5 { Auch gut: Die Dame fesselt den Sc3. } )
 7. Nge2 { Du entwickelst und stützt d4. }
-7... Nbd7 { Schwarz entwickelt und bereitet e5 vor. [%cal Gd7e5] }
+7... Nbd7 { Bevor du am Flügel losgehst, entwickelst du: ...e5 und ...Sb6 sind möglich. [%cal Ge7e5] [%hint Ein flexibler Springerzug.] }
+( 7... h5 { Auch gut: Du verhinderst g2-g4. } )
+( 7... a5 { Auch gut: Du holst Raum am Damenflügel. } )
+( 7... h6 { Auch gut: Du nimmst Weiß das Feld g5. } )
 8. Bh6 { Du willst den Lg7 tauschen. Droht: Lxg7. [%cal Gh6g7] }
-8... Bxh6 { Schwarz tauscht die Läufer und lockt deine Dame nach h6. }
+8... Bxh6 { Du tauschst den Läufer selbst und lockst die Dame weg vom Zentrum. [%hint Tausch die Läufer.] }
 9. Qxh6 { Du nimmst zurück und verhinderst die kurze Rochade. }
-9... Bb7 { Schwarz entwickelt den Läufer hinter den c-Bauern. }
+9... Bb7 { Der Läufer deckt c6. Nach ...c5 zielt er auf e4. [%cal Gb7c6] [%hint Der Läufer deckt c6 und wartet auf ...c5.] }
+( 9... Qb6 { Auch gut: Die Dame drückt auf d4. } )
+( 9... Qa5 { Auch gut: Die Dame fesselt den Sc3. } )
+( 9... b4 { Auch gut: Du jagst den Sc3, doch er kommt über d1 nach e3. } )
 10. a3 { Du bremst b4. }
-10... e5 { Schwarz greift d4 an. Droht: exd4. [%cal Ge5d4] }
+10... e5 { Jetzt greifst du d4 an, sonst bekommt Weiß freie Hand. [%cal Ge5d4] [%hint Der Hebel im Zentrum.] }
+( 10... Qb6 { Auch gut: Die Dame drückt auf d4. } )
+( 10... a6 { Auch gut: Du sicherst den Bauern b5. } )
+( 10... Qc7 { Auch gut: Die Dame stützt ...e5. } )
 11. O-O-O { Du rochierst lang. }
-11... Qe7 { Schwarz stützt e5 und macht die lange Rochade frei. }
+11... Qe7 { Die Dame deckt e5 und macht die lange Rochade frei. [%cal Ge8c8] [%hint Die Dame deckt e5 und macht die Grundreihe frei.] }
+( 11... a5 { Auch gut: Du holst Raum am Damenflügel. } )
+( 11... Qc7 { Auch gut: Die Dame stützt e5. } )
 12. Kb1 { Du sicherst den König. }
-12... a6 { Schwarz sichert den Bauern b5. }
+12... a6 { Sichere erst b5, dann kann der König lang rochieren. [%csl Yb5] [%hint Sichere den Bauern b5.] }
+( 12... a5 { Auch gut: Du willst mit ...a4 weiter am Damenflügel vorrücken. } )
+( 12... O-O-O { Auch gut: Du rochierst sofort. ...a6 sichert vorher den Bauern b5. } )
+( 12... Nb6 { Auch gut: Der Springer blickt auf c4. } )
 13. Nc1 { Der Springer will nach b3. }
-13... O-O-O { Schwarz rochiert lang, weil deine Dame die kurze Rochade verhindert. }
+13... O-O-O { Der König geht dorthin, wo Weiß nicht stürmt. [%hint Wohin mit dem König, wenn Weiß lang rochiert hat und am Königsflügel stürmt?] }
+( 13... exd4 { Auch gut: Du tauschst zuerst im Zentrum. Die Rochade folgt danach. } )
 14. Nb3 { Du schaust nach a5 und c5. }
 14... exd4 { Schwarz tauscht in der Mitte. Droht: dxc3. [%cal Gd4c3] }
 15. Rxd4 { Du nimmst mit dem Turm zurück. }
 15... c5 { Schwarz greift deinen Turm an. Droht: cxd4. [%cal Gc5d4] }
+( 15... Nb6 { Auch gut: Der Springer blickt auf c4 und a4. } )
+( 15... Rhe8 { Auch gut: Der Turm stellt sich auf die offene e-Linie. } )
+( 15... d5 { Auch gut: Du brichst sofort durch, ...c5 folgt. } )
 16. Rd1 { Dein Turm weicht dem c-Bauern aus. }
 16... Nb6 { Der Springer schaut nach c4 und a4. [%cal Gb6c4,Gb6a4] }
 ( 16... b4? { 17.axb4 cxb4 18.Sa4 bringt deinen Springer in Stellung. Besser hält 16...Sb6 die Linien geschlossen. [%cal Ra3b4] } )
+( 16... Rhe8 { Auch gut: Der Turm kommt auf die offene e-Linie. } )
+( 16... Kb8 { Auch gut: Der König geht von der c-Linie weg. } )
+( 16... d5 { Auch gut: Du schlägst sofort im Zentrum zu. } )
 17. g3 { Du willst den Läufer nach h3 stellen. }
 17... Kb8 { Schwarz bringt den König in Sicherheit. [%cal Rb7a8] }
 18. Na5 { Du greifst den Lb7 an. }
@@ -51,10 +96,10 @@
 23. exd5 { Du greifst die De7 mit dem Te1 an. Droht: Txe7+. [%cal Ge1e7] }
 23... Qd6 { Schwarz rettet die Dame und greift deine an. Droht: Dxf4. Jetzt der Blitz. [%cal Gd6f4] }
 24. Rxd4 { Das berühmte Turmopfer öffnet die Linien. [%cal Ge1e7] [%hint Ein Opfer auf d4 öffnet Linien.] }
-( 24. Qxd6? { 24...Txd6 tauscht die Damen, und dir fehlt ein Springer. Halte den Angriff mit 24.Txd4 am Leben. [%cal Rd8d6] } )
+( 24. Qxd6?! { 24...Txd6 tauscht die Damen, und dir fehlt ein Springer. Halte den Angriff mit 24.Txd4 am Leben. [%cal Rd8d6] } )
 24... cxd4 { Schwarz nimmt den Turm. Besser war Kb6. Droht: Dxf4. [%cal Rd6f4] }
 25. Re7+ { Turm mit Schach, ...Dxe7 scheitert an Dxd4+. [%cal Gf4d4] [%hint Der zweite Turm kommt mit Schach.] }
-( 25. Qxd6? { 25...Txd6 nimmt zurück, und dir fehlen Turm und Springer. Gib zuerst mit 25.Te7+ Schach. [%cal Rd8d6] } )
+( 25. Qxd6?? { 25...Txd6 nimmt zurück, und dir fehlen Turm und Springer. Gib zuerst mit 25.Te7+ Schach. [%cal Rd8d6] } )
 25... Kb6 { Schwarz lehnt ab, denn Dxe7 verliert nach Dxd4+. Droht: Dxf4. [%cal Rd6f4] }
 26. Qxd4+ { Schach, der König muss aufs offene Brett. [%hint Die Dame schlägt mit Schach.] }
 26... Kxa5 { Schwarz nimmt den Springer, der König geht ins Freie. }
@@ -62,7 +107,7 @@
 ( 27. Qc3+? { 27...Kb6 bringt den König zurück in Sicherheit. Mit 27.b4+ treibst du ihn nach vorn. [%cal Ra5b6] } )
 27... Ka4 { Das einzige Feld. }
 28. Qc3 { Still, aber Db3 droht matt. [%cal Gc3b3] [%hint Ein stiller Damenzug mit Mattdrohung auf b3.] }
-( 28. Ra7? { 28...Sxd5 nimmt den Bauern, und dein Angriff stockt. Drohe zuerst mit 28.Dc3 Matt auf b3. [%cal Rf6d5] } )
+( 28. Ra7 { 28...Sxd5 nimmt den Bauern. Das hält die Partie im Gleichgewicht, 28.Dc3 droht dagegen Matt. [%cal Rf6d5] } )
 28... Qxd5 { Schwarz deckt b3. Droht: Dxf3. [%cal Rd5f3] }
 29. Ra7 { Der Turm greift a6 und den La8 an. Droht: Txa6#. [%cal Ra7a6] [%hint Der Turm greift den Läufer in der Ecke an.] }
 ( 29. Be6 { 29...fxe6 nimmt den Läufer, danach rettet sich Schwarz ins Dauerschach. [%cal Rf7e6] } )
@@ -73,14 +118,14 @@
 ( 30. Qc7 { 30...Dd1+ gibt Dauerschach, es wird remis. [%cal Rd5d1] } )
 30... Qc4 { Schwarz bietet den Damentausch an. Droht: Dxc3. [%cal Rc4c3] }
 31. Qxf6 { Material zurück, der König bleibt gefangen. [%hint Hol Material zurück.] }
-( 31. Qxc4? { 31...bxc4 beendet deinen Angriff, denn ohne Damen ist der König sicher. Nimm mit 31.Dxf6 den Springer. [%cal Rb5c4] } )
+( 31. Qxc4?? { 31...bxc4 beendet deinen Angriff, denn ohne Damen ist der König sicher. Nimm mit 31.Dxf6 den Springer. [%cal Rb5c4] } )
 31... Kxa3 { Schwarz greift selbst an. Droht: Td1#. [%cal Rd8d1] }
 32. Qxa6+ { Wieder Schach. [%hint Schach auf der a-Linie.] }
 32... Kxb4 { Der König flieht weiter. Droht: Td1+. [%cal Rd8d1] }
 33. c3+ { Noch ein Bauernopfer, der König wandert. [%hint Ein Bauernopfer mit Schach.] }
 33... Kxc3 { Der König muss nehmen. Droht: Td1#. [%cal Rd8d1] }
 34. Qa1+ { Schach, der König muss weiter. [%hint Die Dame gibt Schach aus der Ecke.] }
-( 34. Qa5+? { 34...Db4+ tauscht die Damen mit Schach. Gib mit 34.Da1+ aus der Ecke Schach. [%cal Rc4b4] } )
+( 34. Qa5+?? { 34...Db4+ tauscht die Damen mit Schach. Gib mit 34.Da1+ aus der Ecke Schach. [%cal Rc4b4] } )
 34... Kd2 { Der König läuft weiter. Droht: Dc2#. [%cal Rc4c2] }
 35. Qb2+ { Weiter Schach. [%hint Wieder Schach mit der Dame.] }
 35... Kd1 { Der König steht auf der weißen Grundreihe. Droht: Dd3+. [%cal Rc4d3] }

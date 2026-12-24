@@ -1,32 +1,70 @@
 [Event "Falle: Sg5 mit Abzug"]
-[Site "Opening-Trainer"]
 [Result "*"]
 
-1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. }
-1... d6 { Schwarz kontrolliert e5 und überlässt dir die Mitte. [%cal Gd6e5] }
-2. d4 { Du hast die volle Mitte. }
-2... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Gf6e4] }
-3. Nc3 { Du deckst e4. }
-( 3. e5? { 3...dxe5 4.dxe5 Dxd1+ nimmt dir die Rochade, und ...Sg4 greift e5 an. Decke e4 mit 3.Sc3. [%cal Rd6e5] } )
-3... g6 { Schwarz will den Läufer nach g7 stellen. }
-4. Nf3 { Klassisch: Du entwickelst ruhig. }
-4... Bg7 { Der Läufer steht auf der langen Diagonale und macht die Rochade frei. }
-5. Be2 { Du machst die Rochade frei. }
-5... O-O { Schwarz ist sicher. }
-6. O-O { Dein König ist sicher. Droht: e5. [%cal Ge4e5] }
-6... Bg4 { Der Läufer greift den Sf3 an, der d4 deckt. [%cal Gg4f3] }
-7. Be3 { Du stützt d4 gegen den schwarzen Druck. }
-7... Nc6 { Schwarz greift d4 an. [%cal Gc6d4] }
-8. Qd2 { Du stützt d4 und planst Lh6. }
-8... e5 { Schwarz greift deine Mitte an. Mit d5 gewinnst du Zeit. }
-9. d5 { Du jagst den Springer. Droht: dxc6. [%cal Gd5c6] }
-9... Ne7 { Der Springer weicht aus und soll später f5 unterstützen. [%cal Ge7f5] }
+1. e4 { Weiß besetzt die Mitte und öffnet Dame und Läufer. }
+1... d6 { Dein Bauer kontrolliert e5. Du lässt Weiß die Mitte und greifst sie später an. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+( 1... e6 { Auch gut: Französisch: Du bereitest ...d5 vor. Das ist eine andere Eröffnung. } )
+( 1... c5 { Auch gut: Sizilianisch: Du kämpfst sofort um d4. Das ist eine andere Eröffnung. } )
+( 1... c6 { Auch gut: Caro-Kann: Du bereitest ...d5 vor und lässt den Lc8 frei. } )
+2. d4 { Weiß baut das volle Zentrum. Genau das wirst du angreifen. }
+2... Nf6 { Erst der Angriff auf e4: Weiß muss decken, bevor er c4 spielen kann. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
+( 2... e5 { Auch gut: Du schlägst sofort gegen d4. Weiß darf aber die Damen tauschen und dir die Rochade nehmen. } )
+( 2... c6 { Auch gut: Du bereitest ...d5 oder ...b5 vor. Weiß hat dabei beide Mittelbauern. } )
+( 2... g6 { Auch gut: Erst der Läufer nach g7. Dabei greift noch nichts e4 an. } )
+( 2... Nd7 { Auch gut: Du bereitest ...e5 vor, sperrst aber vorerst den Lc8. } )
+( 2... a6 { Auch gut: Du bereitest ...b5 vor, tust aber noch nichts gegen das Zentrum. } )
+3. Nc3 { Weiß deckt e4. Dafür steht der Springer vor dem c-Bauern. }
+( 3. e5? { Zu früh: Nach 3...dxe5 4.dxe5 Dxd1+ verliert Weiß die Rochade, und ...Sg4 greift e5 an. Erst gehört e4 gedeckt. [%cal Gd6e5] } )
+3... g6 { Der Läufer will nach g7, um später von dort gegen d4 zu drücken. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] }
+( 3... e5 { Auch gut: Du hältst sofort im Zentrum dagegen, wie in der Philidor-Verteidigung. } )
+( 3... e6 { Auch gut: Ein fester Aufbau, doch der Lc8 bleibt hinter e6 eingesperrt. } )
+( 3... Nbd7 { Auch gut: Du bereitest ...e5 vor. Die d-Linie ist dann verstellt, ein Damentausch droht nicht. } )
+( 3... Nc6 { Auch gut: Der Springer drückt auf d4. Nach d4-d5 muss er aber wieder weg. } )
+( 3... c6 { Auch gut: Du bereitest ...b5 oder ...e5 vor und hältst den Läufer noch zurück. } )
+( 3... a6 { Auch gut: Du bereitest ...b5 vor. Die Entwicklung wartet dabei noch. } )
+4. Nf3 { Weiß entwickelt ruhig und deckt d4 ein zweites Mal. [%cal Rf3d4] }
+4... Bg7 { Der Läufer zielt auf die Mitte. Sobald der Sf6 weicht, drückt er auf d4. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] }
+( 4... c6 { Auch gut: Du hältst ...b5 bereit und lässt ...Lg4 offen. } )
+( 4... Nc6 { Auch gut: Druck auf d4. Nach d4-d5 muss der Springer aber wieder weg. } )
+( 4... a6 { Auch gut: Du bereitest ...b5 vor. Weiß kann dafür sofort e4-e5 versuchen. } )
+5. Be2 { Weiß macht die Rochade frei. }
+5... O-O { Erst den König sichern: Danach darfst du das Zentrum ohne Sorge öffnen. [%hint Bring den König in Sicherheit.] }
+( 5... a6 { Auch gut: Du bereitest ...b5 vor. Die Rochade kann noch einen Zug warten. } )
+( 5... c5 { Auch gut: Du greifst d4 sofort an. Nach dxc5 holt ...Da5 den Bauern zurück. } )
+( 5... c6 { Auch gut: Du bereitest ...Lg4 oder ...b5 vor und hältst d5 unter Kontrolle. } )
+( 5... d5 { Spielbar, aber etwas ungenauer. Du greifst e4 an, doch nach e4-e5 und ...Se4 hat Weiß mehr Raum. } )
+( 5... Nc6 { Auch gut: Druck auf d4. Nach d4-d5 muss der Springer weichen. } )
+6. O-O { Weiß rochiert. Sein Zentrum steht, jetzt musst du es angreifen. [%cal Re4e5] }
+6... Bg4 { Der Sf3 deckt d4 und e5. Greifst du ihn an, wackelt d4. [%cal Gg4f3,Gf3d4] [%hint Welche weiße Figur deckt d4 und e5 zugleich?] }
+( 6... c5 { Auch gut: Der andere Hebel gegen d4. Auf d5 folgt ...e6. } )
+( 6... a6 { Auch gut: Du bereitest ...b5 vor. } )
+( 6... e5 { Auch gut: Du gibst sofort den Zentrumshebel. Auf dxe5 nimmst du zurück. } )
+( 6... Nc6 { Auch gut: Der Springer drückt auf d4. Nach d5 weicht er nach b8. } )
+7. Be3 { Weiß deckt d4 ein weiteres Mal gegen deinen Druck. }
+7... Nc6 { Zweiter Angreifer auf d4, und der c-Bauer bleibt frei. Danach kommt ...e5. [%cal Gc6d4,Ge7e5] [%hint Welche Figur greift d4 zusätzlich an, ohne ...e5 zu verstellen?] }
+( 7... e5 { Auch gut: Der Hebel schon jetzt. Auf d4-d5 kannst du mit ...c6 dagegenhalten. } )
+( 7... e6 { Auch gut: Du hältst d5 unter Kontrolle und bereitest ...Sc6 vor. } )
+( 7... Bxf3 { Auch gut: Du beseitigst den Wächter von d4, gibst aber das Läuferpaar ab. } )
+( 7... Nbd7 { Auch gut: Du bereitest ...e5 vor und lässt den c-Bauern frei. } )
+8. Qd2 { Die Dame deckt d4 mit und bereitet Lh6 gegen deinen Lg7 vor. }
+8... e5 { Jetzt, wo alle Figuren auf d4 schauen, kommt der Hebel. Weiß muss sich entscheiden. [%cal Ge5d4] [%hint Jetzt der Hebel im Zentrum.] }
+( 8... Re8 { Auch gut: Der Turm stellt sich auf die künftige e-Linie, ...e5 kann folgen. } )
+( 8... a6 { Auch gut: Du bereitest ...b5 am Damenflügel vor. } )
+( 8... a5 { Auch gut: Du sicherst b4 für deinen Springer, falls Weiß d4-d5 spielt. } )
+( 8... Bxf3 { Auch gut: Du tauschst den Wächter von d4 und hältst die Spannung. } )
+9. d5 { Weiß schließt die Mitte und jagt deinen Springer. [%cal Rd5c6] }
+9... Ne7 { Die Mitte ist zu. Jetzt zählen die Flügel: Der Springer macht ...f5 möglich. [%cal Gf7f5] [%hint Der Springer wird angegriffen. Er soll später ...f5 unterstützen.] }
+( 9... Bxf3 { Auch gut: Du tauschst zuerst. Nach Lxf3 bekommt dein Springer ein neues Feld. } )
+( 9... Nb8 { Der Springer geht zurück und kommt über d7 wieder. Das kostet Zeit. } )
 10. Rad1 { Du besetzt die d-Linie. }
 10... Nd7 { Schwarz macht dem f-Bauern Platz und plant f5. Der Lg4 verliert dabei seine Deckung. }
+( 10... Ne8 { Auch gut: Auch dieser Springer macht ...f5 möglich. } )
+( 10... Qe8 { Auch gut: Die Dame verlässt die d-Linie, auf der der weiße Turm steht. } )
+( 10... a6 { Auch gut: Du bereitest ...b5 am Damenflügel vor. } )
 11. a4 { Du nimmst Raum am Damenflügel. }
 11... f5 { Der Lg4 steht noch auf der Linie des Le2. }
 12. Ng5 { Dein Springer öffnet e2-g4 und droht Se6 mit Gabel. [%cal Ge2g4,Gg5e6] [%hint Ein Springerzug, der die Linie e2-g4 öffnet.] }
-( 12. exf5?! { Normal, verpasst aber die Taktik. } )
+( 12. exf5? { Schlägt nur zurück und verpasst die Taktik: 12.Sg5 droht Se6 mit Gabel. } )
 12... Bxe2 { Schwarz tauscht und greift beide Türme an. Droht: Lxf1. [%cal Ge2f1] }
 13. Qxe2 { Se6 droht weiter. [%cal Gg5e6] [%hint Schlag zurück, die Drohung Se6 bleibt.] }
 13... f4 { Schwarz greift den Le3 an, übersieht aber Se6. Droht: fxe3. [%cal Rf4e3] }

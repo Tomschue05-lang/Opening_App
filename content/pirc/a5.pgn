@@ -1,29 +1,51 @@
 [Event "Bestrafe die frühe Rochade"]
-[Site "Opening-Trainer"]
 [Result "*"]
 
-1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. }
-1... d6 { Schwarz kontrolliert e5 und überlässt dir die Mitte. [%cal Gd6e5] }
-2. d4 { Du hast die volle Mitte. }
-2... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Gf6e4] }
-3. Nc3 { Du deckst e4. }
-( 3. e5? { 3...dxe5 4.dxe5 Dxd1+ nimmt dir die Rochade, und ...Sg4 greift e5 an. Decke e4 mit 3.Sc3. [%cal Rd6e5] } )
-3... g6 { Schwarz will den Läufer nach g7 stellen. }
-4. Be3 { Du planst Dd2 und Lh6. }
+1. e4 { Weiß besetzt die Mitte und öffnet Dame und Läufer. }
+1... d6 { Dein Bauer kontrolliert e5. Du lässt Weiß die Mitte und greifst sie später an. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+( 1... e6 { Auch gut: Französisch: Du bereitest ...d5 vor. Das ist eine andere Eröffnung. } )
+( 1... c5 { Auch gut: Sizilianisch: Du kämpfst sofort um d4. Das ist eine andere Eröffnung. } )
+( 1... c6 { Auch gut: Caro-Kann: Du bereitest ...d5 vor und lässt den Lc8 frei. } )
+2. d4 { Weiß baut das volle Zentrum. Genau das wirst du angreifen. }
+2... Nf6 { Erst der Angriff auf e4: Weiß muss decken, bevor er c4 spielen kann. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
+( 2... e5 { Auch gut: Du schlägst sofort gegen d4. Weiß darf aber die Damen tauschen und dir die Rochade nehmen. } )
+( 2... c6 { Auch gut: Du bereitest ...d5 oder ...b5 vor. Weiß hat dabei beide Mittelbauern. } )
+( 2... g6 { Auch gut: Erst der Läufer nach g7. Dabei greift noch nichts e4 an. } )
+( 2... Nd7 { Auch gut: Du bereitest ...e5 vor, sperrst aber vorerst den Lc8. } )
+( 2... a6 { Auch gut: Du bereitest ...b5 vor, tust aber noch nichts gegen das Zentrum. } )
+3. Nc3 { Weiß deckt e4. Dafür steht der Springer vor dem c-Bauern. }
+( 3. e5? { Zu früh: Nach 3...dxe5 4.dxe5 Dxd1+ verliert Weiß die Rochade, und ...Sg4 greift e5 an. Erst gehört e4 gedeckt. [%cal Gd6e5] } )
+3... g6 { Der Läufer will nach g7, um später von dort gegen d4 zu drücken. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] }
+( 3... e5 { Auch gut: Du hältst sofort im Zentrum dagegen, wie in der Philidor-Verteidigung. } )
+( 3... e6 { Auch gut: Ein fester Aufbau, doch der Lc8 bleibt hinter e6 eingesperrt. } )
+( 3... Nbd7 { Auch gut: Du bereitest ...e5 vor. Die d-Linie ist dann verstellt, ein Damentausch droht nicht. } )
+( 3... Nc6 { Auch gut: Der Springer drückt auf d4. Nach d4-d5 muss er aber wieder weg. } )
+( 3... c6 { Auch gut: Du bereitest ...b5 oder ...e5 vor und hältst den Läufer noch zurück. } )
+( 3... a6 { Auch gut: Du bereitest ...b5 vor. Die Entwicklung wartet dabei noch. } )
+4. Be3 { Der 150-Angriff: Dd2, Lh6, lange Rochade und h4-h5. [%cal Re3h6] }
 4... Bg7 { Der Läufer steht auf der langen Diagonale und macht die Rochade frei. }
+( 4... a6 { Auch gut: Du bereitest ...b5 vor. } )
+( 4... Nbd7?! { Jetzt kann Weiß mit f2-f4 viel Raum nehmen, ...c6 war flexibler. } )
+( 4... Nc6 { Auch gut: Der Springer drückt auf d4, muss nach d5 aber weg. } )
+( 4... c6 { Auch gut: Der Aufbau mit ...c6 führt zu ...b5 am Damenflügel. } )
 5. Qd2 { Du planst Lh6 und die lange Rochade. }
 5... O-O { Zu früh: Der König auf g8 ist ein Ziel. }
+( 5... Nbd7 { Auch gut: Der Springer bereitet ...e5 vor. } )
+( 5... Nc6 { Auch gut: Der Springer drückt auf d4. } )
+( 5... a6 { Auch gut: Du bereitest ...b5 vor, ohne die Rochade festzulegen. } )
+( 5... Ng4 { Auch gut: Der Springer jagt den Le3, doch Lg5 weicht aus. } )
 6. O-O-O { Du rochierst lang und greifst am Königsflügel an. }
 6... c6 { Schwarz bereitet b5 gegen deinen König vor. [%cal Rb7b5] }
 7. f3 { Du stützt e4 und planst g4. }
 7... b5 { Schwarz startet den Gegenangriff. Droht: b4. [%cal Gb5b4] }
 8. h4 { Der h-Bauer läuft. [%cal Gh4h5] [%hint Der h-Bauer will laufen.] }
-( 8. Bh6 { Ebenso stark. } )
-( 8. Kb1 { Vorbeugend, aber zu langsam. } )
+( 8. Bh6 { Du greifst sofort den Lg7 an. Das ist ebenso stark. } )
+( 8. Kb1 { Du sicherst zuerst den König. Der Angriff folgt danach. } )
 8... b4 { Schwarz jagt deinen Springer. Droht: bxc3. [%cal Gb4c3] }
 9. Nce2 { Dein Springer weicht aus und bleibt am Königsflügel. [%cal Ge2f4] [%hint Der Springer wird angegriffen. Wohin, damit er beim Angriff hilft?] }
 9... h5 { Schwarz stoppt deinen h-Bauern. Droht: Da5 gegen a2. [%cal Gd8a5] }
 10. Kb1 { Sicherheit zuerst, dann Lh6 und g4. [%cal Ge3h6,Gg2g4] [%hint Ein ruhiger Königszug vor dem Sturm.] }
-( 10. Bh6 )
-( 10. g4 )
-( 10. Qxb4 ) *
+( 10. Bh6 { Auch gut: Du tauschst sofort den Lg7. } )
+( 10. g4 { Auch gut: Du brichst sofort am Königsflügel auf. } )
+( 10. Qxb4 { Auch gut: Du nimmst den Bauern b4 und bleibst im Vorteil. } )
+*

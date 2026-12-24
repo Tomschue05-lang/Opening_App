@@ -1,21 +1,20 @@
 [Event "2.Sc3 Sf6 3.f4"]
-[Site "Opening-Trainer"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... d6 { Dein Bauer kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
-( 1... c5 )
+1. e4 { Weiß besetzt die Mitte und öffnet Dame und Läufer. }
+1... d6 { Dein Bauer kontrolliert e5. Du lässt Weiß die Mitte und greifst sie später an. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+( 1... c5 { Auch gut: Sizilianisch: Du kämpfst sofort um d4. Das ist eine andere Eröffnung. } )
 ( 1... e5 )
-( 1... c6 )
-( 1... e6 )
+( 1... c6 { Auch gut: Caro-Kann: Du bereitest ...d5 vor und lässt den Lc8 frei. } )
+( 1... e6 { Auch gut: Französisch: Du bereitest ...d5 vor. Das ist eine andere Eröffnung. } )
 2. Nc3 { Weiß entwickelt und lässt den d-Bauern noch stehen. }
 2... Nf6 { Dein Springer greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
-( 2... c5 )
-( 2... Nd7 )
-( 2... e5 )
+( 2... c5 { Auch gut: Sizilianisch: Du kämpfst um d4. } )
+( 2... Nd7 { Auch gut: Du bereitest ...e5 vor, der Lc8 bleibt kurz eingesperrt. } )
+( 2... e5 { Auch gut: Du schlägst sofort im Zentrum zu. } )
 3. f4 { Weiß greift früh an und plant e5. }
-3... c5 { Gegen f4 ohne d4 passt ...c5. [%cal Gc5d4] [%hint Verhindere d4 mit einem Bauern.] }
-( 3... e5 )
+3... c5 { Ohne d4 nimmst du Weiß das Feld d4 mit ...c5. [%cal Gc5d4] [%hint Verhindere d4 mit einem Bauern.] }
+( 3... e5 { Auch gut: Du greifst f4 direkt an. } )
 4. Nf3 { Weiß entwickelt und stützt e5. }
 4... g6 { Jetzt der Läufer. [%cal Gf8g7] [%hint Bereite den Läufer vor.] }
 5. e5 { Weiß bricht vor. Droht: exf6. [%cal Re5f6] }

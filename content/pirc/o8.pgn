@@ -1,17 +1,38 @@
-[Site "Opening-Trainer"]
+[Event "?"]
 [Result "*"]
 
-1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. }
-1... d6 { Schwarz kontrolliert e5 und überlässt dir die Mitte. [%cal Gd6e5] }
-2. d4 { Du hast die volle Mitte. }
-2... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Gf6e4] }
-3. Nc3 { Du deckst e4. }
-( 3. e5? { 3...dxe5 4.dxe5 Dxd1+ nimmt dir die Rochade, und ...Sg4 greift e5 an. Decke e4 mit 3.Sc3. [%cal Rd6e5] } )
-3... g6 { Schwarz will den Läufer nach g7 stellen. }
-4. f4 { Du kontrollierst e5 mit dem f-Bauern. }
-4... Bg7 { Der Läufer steht auf der langen Diagonale und macht die Rochade frei. }
-5. Nf3 { Du entwickelst. Droht: e5. [%cal Ge4e5] }
+1. e4 { Weiß besetzt die Mitte und öffnet Dame und Läufer. }
+1... d6 { Dein Bauer kontrolliert e5. Du lässt Weiß die Mitte und greifst sie später an. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+( 1... e6 { Auch gut: Französisch: Du bereitest ...d5 vor. Das ist eine andere Eröffnung. } )
+( 1... c5 { Auch gut: Sizilianisch: Du kämpfst sofort um d4. Das ist eine andere Eröffnung. } )
+( 1... c6 { Auch gut: Caro-Kann: Du bereitest ...d5 vor und lässt den Lc8 frei. } )
+2. d4 { Weiß baut das volle Zentrum. Genau das wirst du angreifen. }
+2... Nf6 { Erst der Angriff auf e4: Weiß muss decken, bevor er c4 spielen kann. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
+( 2... e5 { Auch gut: Du schlägst sofort gegen d4. Weiß darf aber die Damen tauschen und dir die Rochade nehmen. } )
+( 2... c6 { Auch gut: Du bereitest ...d5 oder ...b5 vor. Weiß hat dabei beide Mittelbauern. } )
+( 2... g6 { Auch gut: Erst der Läufer nach g7. Dabei greift noch nichts e4 an. } )
+( 2... Nd7 { Auch gut: Du bereitest ...e5 vor, sperrst aber vorerst den Lc8. } )
+( 2... a6 { Auch gut: Du bereitest ...b5 vor, tust aber noch nichts gegen das Zentrum. } )
+3. Nc3 { Weiß deckt e4. Dafür steht der Springer vor dem c-Bauern. }
+( 3. e5? { Zu früh: Nach 3...dxe5 4.dxe5 Dxd1+ verliert Weiß die Rochade, und ...Sg4 greift e5 an. Erst gehört e4 gedeckt. [%cal Gd6e5] } )
+3... g6 { Der Läufer will nach g7, um später von dort gegen d4 zu drücken. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] }
+( 3... e5 { Auch gut: Du hältst sofort im Zentrum dagegen, wie in der Philidor-Verteidigung. } )
+( 3... e6 { Auch gut: Ein fester Aufbau, doch der Lc8 bleibt hinter e6 eingesperrt. } )
+( 3... Nbd7 { Auch gut: Du bereitest ...e5 vor. Die d-Linie ist dann verstellt, ein Damentausch droht nicht. } )
+( 3... Nc6 { Auch gut: Der Springer drückt auf d4. Nach d4-d5 muss er aber wieder weg. } )
+( 3... c6 { Auch gut: Du bereitest ...b5 oder ...e5 vor und hältst den Läufer noch zurück. } )
+( 3... a6 { Auch gut: Du bereitest ...b5 vor. Die Entwicklung wartet dabei noch. } )
+4. f4 { Österreichischer Angriff: f4 stützt e5. Jetzt wäre ...e5 zu früh, ...c5 passt. [%cal Rf4e5] }
+4... Bg7 { Erst der Läufer: Er drückt später mit ...c5 zusammen auf d4. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] }
+( 4... d5 { Spielbar, aber etwas ungenauer. Du kämpfst sofort um e4, doch nach e4-e5 muss der Springer zurück. } )
+( 4... a6 { Auch gut: Du bereitest ...b5 vor und lässt Weiß noch mehr Raum. } )
+( 4... c5 { Spielbar, aber etwas ungenauer. Sofort gegen d4. Nach dxc5 hat Weiß zunächst einen Bauern mehr. } )
+( 4... c6?! { Du verlierst Tempo gegen f4. Nach Sf3 Lg7 hat Weiß mehr Raum im Zentrum. } )
+5. Nf3 { Weiß entwickelt und plant e4-e5 gegen deinen Sf6. [%cal Re4e5] }
 5... e5 { Gegen f4 zu früh. }
+( 5... c5 { Auch gut: Auch vor der Rochade möglich: ...c5 trifft d4 sofort. } )
+( 5... a6 { Auch gut: Du bereitest ...b5 vor, doch e4-e5 kommt mit Tempo. } )
+( 5... O-O { Auch gut: Du rochierst erst. Der Hebel ...c5 kommt dann mit der Rochade. } )
 6. dxe5 { Du nimmst. Droht: exf6. [%cal Ge5f6] }
 6... dxe5 { Schwarz nimmt zurück. Droht: Dxd1+. [%cal Rd8d1] }
 7. Qxd8+ { Du tauschst die Damen und nimmst Schwarz die Rochade. }
@@ -21,7 +42,7 @@
 9. Bg5+ { Du gibst Schach und entwickelst. }
 9... Ke8 { Der König geht zurück. Droht: c6. [%cal Rc7c6] }
 10. Nd5 { Droht Sxc7+ mit Gabel auf König und Turm. [%cal Gd5c7] [%hint Welches Feld im schwarzen Lager ist ungedeckt? Denk an c7.] }
-( 10. h3?! { Stark, aber nicht am wuchtigsten. } )
+( 10. h3? { Gewinnt noch, verpasst aber mehr: 10.Sd5 droht die Gabel auf c7. } )
 10... h6 { Schwarz fragt den Läufer. Droht: hxg5. [%cal Rh6g5] }
 11. Bh4 { Bleibt auf der Diagonale, Sxc7+ droht weiter. [%cal Gh4d8,Gd5c7] [%hint Der Läufer wird angegriffen. Bleib auf der Diagonale d8-h4.] }
 11... g5 { Schwarz fragt den Läufer erneut. Droht: gxh4. [%cal Rg5h4] }

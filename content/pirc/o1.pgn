@@ -1,51 +1,62 @@
 [Event "6.Ld3 Sa6 und die Benoni-Struktur"]
-[Site "Opening-Trainer"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... d6 { Dein Bauer kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+1. e4 { Weiß besetzt die Mitte und öffnet Dame und Läufer. }
+1... d6 { Dein Bauer kontrolliert e5. Du lässt Weiß die Mitte und greifst sie später an. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
 ( 1... e5 )
-( 1... c5 )
-( 1... e6 )
-( 1... c6 )
-2. d4 { Weiß nimmt die volle Mitte. }
-2... Nf6 { Dein Springer greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
-( 2... e5 )
-( 2... g6 )
-( 2... Nd7 )
-3. Nc3 { Weiß deckt e4. }
-( 3. e5? { 3...dxe5 4.dxe5 Dxd1+ nimmt Weiß die Rochade, und ...Sg4 greift e5 an. Besser deckt 3.Sc3 den Bauern e4. [%cal Rd6e5] } )
-3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] }
-( 3... e5 )
-( 3... Nbd7 )
-( 3... e6 )
-( 3... Nc6 )
-4. f4 { Weiß droht e4-e5 gegen den Sf6. [%cal Re4e5] }
-4... Bg7 { Dein Läufer steht auf der langen Diagonale. Zieht der Sf6 weg, wirkt er auf d4 und b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] }
-5. Nf3 { Weiß entwickelt. Droht: e5. [%cal Re4e5] }
-5... O-O { Dein König ist sicher, der Turm kommt ins Spiel. [%hint Bring den König in Sicherheit.] }
-( 5... c5 )
-6. Bd3 { Der Läufer deckt e4 und zielt auf h7. [%cal Rd3h7] }
-6... Na6 { Dein Springer stützt ...c5 und zieht über c7 weiter. [%cal Ga6c5] [%hint Ein Springer stützt ...c5, ohne den c-Bauern zu blockieren.] }
-( 6... Nc6 )
-( 6... c5 { Spielbar, aber nach dxc5 und e5 unangenehm. } )
-( 6... a6 )
+( 1... c5 { Auch gut: Sizilianisch: Du kämpfst sofort um d4. Das ist eine andere Eröffnung. } )
+( 1... e6 { Auch gut: Französisch: Du bereitest ...d5 vor. Das ist eine andere Eröffnung. } )
+( 1... c6 { Auch gut: Caro-Kann: Du bereitest ...d5 vor und lässt den Lc8 frei. } )
+2. d4 { Weiß baut das volle Zentrum. Genau das wirst du angreifen. }
+2... Nf6 { Erst der Angriff auf e4: Weiß muss decken, bevor er c4 spielen kann. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
+( 2... e5 { Auch gut: Du schlägst sofort gegen d4. Weiß darf aber die Damen tauschen und dir die Rochade nehmen. } )
+( 2... g6 { Auch gut: Erst der Läufer nach g7. Dabei greift noch nichts e4 an. } )
+( 2... Nd7 { Auch gut: Du bereitest ...e5 vor, sperrst aber vorerst den Lc8. } )
+( 2... c6 { Auch gut: Du bereitest ...d5 oder ...b5 vor. Weiß hat dabei beide Mittelbauern. } )
+( 2... a6 { Auch gut: Du bereitest ...b5 vor, tust aber noch nichts gegen das Zentrum. } )
+3. Nc3 { Weiß deckt e4. Dafür steht der Springer vor dem c-Bauern. }
+( 3. e5? { Zu früh: Nach 3...dxe5 4.dxe5 Dxd1+ verliert Weiß die Rochade, und ...Sg4 greift e5 an. Erst gehört e4 gedeckt. [%cal Gd6e5] } )
+3... g6 { Der Läufer will nach g7, um später von dort gegen d4 zu drücken. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] }
+( 3... e5 { Auch gut: Du hältst sofort im Zentrum dagegen, wie in der Philidor-Verteidigung. } )
+( 3... Nbd7 { Auch gut: Du bereitest ...e5 vor. Die d-Linie ist dann verstellt, ein Damentausch droht nicht. } )
+( 3... e6 { Auch gut: Ein fester Aufbau, doch der Lc8 bleibt hinter e6 eingesperrt. } )
+( 3... Nc6 { Auch gut: Der Springer drückt auf d4. Nach d4-d5 muss er aber wieder weg. } )
+( 3... c6 { Auch gut: Du bereitest ...b5 oder ...e5 vor und hältst den Läufer noch zurück. } )
+( 3... a6 { Auch gut: Du bereitest ...b5 vor. Die Entwicklung wartet dabei noch. } )
+4. f4 { Österreichischer Angriff: f4 stützt e5. Jetzt wäre ...e5 zu früh, ...c5 passt. [%cal Rf4e5] }
+4... Bg7 { Erst der Läufer: Er drückt später mit ...c5 zusammen auf d4. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] }
+( 4... d5 { Spielbar, aber etwas ungenauer. Du kämpfst sofort um e4, doch nach e4-e5 muss der Springer zurück. } )
+( 4... a6 { Auch gut: Du bereitest ...b5 vor und lässt Weiß noch mehr Raum. } )
+( 4... c5 { Spielbar, aber etwas ungenauer. Sofort gegen d4. Nach dxc5 hat Weiß zunächst einen Bauern mehr. } )
+( 4... c6?! { Du verlierst Tempo gegen f4. Nach Sf3 Lg7 hat Weiß mehr Raum im Zentrum. } )
+5. Nf3 { Weiß entwickelt und plant e4-e5 gegen deinen Sf6. [%cal Re4e5] }
+5... O-O { Rochiere zuerst. Der Hebel ...c5 läuft dir nicht weg. [%hint Bring den König in Sicherheit.] }
+( 5... c5 { Auch gut: Auch vor der Rochade möglich: ...c5 trifft d4 sofort. } )
+( 5... a6 { Auch gut: Du bereitest ...b5 vor, doch e4-e5 kommt mit Tempo. } )
+6. Bd3 { Weiß deckt e4 mit dem Läufer. Nach e4-e5 schaut er auch nach h7. [%cal Re4e5] }
+6... Na6 { Der Springer stützt ...c5 und lässt den c-Bauern frei. Über c7 geht es weiter. [%cal Ga6c5] [%hint Ein Springer stützt ...c5, ohne den c-Bauern zu blockieren.] }
+( 6... Nc6 { Auch gut: Der Springer drückt auf d4, der Zentrumshebel ...e5 bleibt möglich. } )
+( 6... c5 { Auch gut: Du schlägst sofort gegen d4. } )
+( 6... a6 { Auch gut: Du bereitest ...b5 vor. } )
 7. O-O { Weiß ist sicher. Droht: e5. [%cal Re4e5] }
-7... c5 { Der Hebel gegen d4. [%cal Gc5d4] [%hint Der Springer auf a6 hat das Feld schon vorbereitet.] }
-( 7... Bg4 )
-( 7... Nb4 )
-( 7... Rb8 )
+7... c5 { Jetzt greifst du d4 an, der Sa6 deckt c5 mit. [%cal Gc5d4] [%hint Der Springer auf a6 hat das Feld schon vorbereitet.] }
+( 7... Bg4 { Auch gut: Du fesselst den Sf3. Weiß darf dafür auf a6 tauschen. } )
+( 7... Nb4 { Auch gut: Der Springer jagt den Ld3. } )
+( 7... Rb8 { Auch gut: Du bereitest ...b5 vor. Weiß kann aber e4-e5 spielen. } )
 8. d5 { Benoni-Struktur, das Zentrum ist halb zu. }
-8... Rb8 { Der Turm geht vor ...b5 auf die b-Linie. [%cal Gb7b5] [%hint Ein Turm bereitet ...b5 vor.] }
-( 8... Bg4 )
-( 8... c4 )
-( 8... b6 )
+8... Rb8 { Die Mitte ist zu, also zählt der Damenflügel. Der Turm rüstet ...b5. [%cal Gb7b5] [%hint Ein Turm bereitet ...b5 vor.] }
+( 8... Bg4 { Auch gut: Du fesselst den Sf3. } )
+( 8... c4 { Auch gut: Ein Bauernopfer: Nach Lxc4 gewinnst du mit ...b5 Zeit. } )
+( 8... b6 { Auch gut: Du hältst c5 fest und willst ...Lb7. } )
+( 8... Nb4 { Auch gut: Der Springer fragt den Läufer d3. } )
 9. Kh1 { Weiß geht aus der Diagonale des späteren Db6. }
 9... Nc7 { Dein Springer stützt ...b5 und blickt auf d5. [%cal Gc7b5] [%hint Der Springer auf a6 sucht ein besseres Feld, das b5 stützt.] }
-( 9... Bd7 )
-( 9... Nb4 )
-( 9... Bg4 )
+( 9... Bd7 { Auch gut: Der Läufer bereitet ...b5 vor. } )
+( 9... Nb4 { Auch gut: Der Springer greift den Ld3 an. } )
+( 9... Bg4 { Auch gut: Du fesselst den Sf3. } )
+( 9... b5?! { Zu früh: Nach Sxb5 ist der Bauer weg, ...e6 bringt nicht genug zurück. [%cal Rc3b5] } )
 10. a4 { Weiß bremst b5. }
-10... a6 { Gegen a4 braucht ...b5 Unterstützung. [%cal Ga6b5,Gb7b5] [%hint Gegen a4 brauchst du einen zweiten Bauern für ...b5.] }
-( 10... Na6 )
-( 10... Bg4 ) *
+10... a6 { Weiß bremst ...b5. Mit dem a-Bauern als zweiter Stütze geht er trotzdem. [%cal Ga6b5,Gb7b5] [%hint Gegen a4 brauchst du einen zweiten Bauern für ...b5.] }
+( 10... Na6 { Auch gut: Der Springer geht zurück. Das bringt nichts Neues und ist passiv. } )
+( 10... Bg4 { Auch gut: Du fesselst den Sf3, doch ...b5 bleibt erst einmal aus. } )
+*

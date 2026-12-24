@@ -1,47 +1,53 @@
 [Event "Byrne 4.Lg5: das Läuferpaar holen"]
-[Site "Opening-Trainer"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... d6 { Dein Bauer kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
-( 1... c6 )
-( 1... e6 )
+1. e4 { Weiß besetzt die Mitte und öffnet Dame und Läufer. }
+1... d6 { Dein Bauer kontrolliert e5. Du lässt Weiß die Mitte und greifst sie später an. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
+( 1... c6 { Auch gut: Caro-Kann: Du bereitest ...d5 vor und lässt den Lc8 frei. } )
+( 1... e6 { Auch gut: Französisch: Du bereitest ...d5 vor. Das ist eine andere Eröffnung. } )
 ( 1... e5 )
-( 1... c5 )
-2. d4 { Weiß nimmt die volle Mitte. }
-2... Nf6 { Dein Springer greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
-( 2... e5 )
-( 2... g6 )
-( 2... c6 )
-3. Nc3 { Weiß deckt e4. }
-( 3. e5? { 3...dxe5 4.dxe5 Dxd1+ nimmt Weiß die Rochade, und ...Sg4 greift e5 an. Besser deckt 3.Sc3 den Bauern e4. [%cal Rd6e5] } )
-3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] }
-( 3... e5 )
-( 3... e6 )
-4. Bg5 { Der Läufer bereitet Dd2 und Lh6 vor. [%cal Rg5h6] }
+( 1... c5 { Auch gut: Sizilianisch: Du kämpfst sofort um d4. Das ist eine andere Eröffnung. } )
+2. d4 { Weiß baut das volle Zentrum. Genau das wirst du angreifen. }
+2... Nf6 { Erst der Angriff auf e4: Weiß muss decken, bevor er c4 spielen kann. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
+( 2... e5 { Auch gut: Du schlägst sofort gegen d4. Weiß darf aber die Damen tauschen und dir die Rochade nehmen. } )
+( 2... g6 { Auch gut: Erst der Läufer nach g7. Dabei greift noch nichts e4 an. } )
+( 2... c6 { Auch gut: Du bereitest ...d5 oder ...b5 vor. Weiß hat dabei beide Mittelbauern. } )
+( 2... Nd7 { Auch gut: Du bereitest ...e5 vor, sperrst aber vorerst den Lc8. } )
+( 2... a6 { Auch gut: Du bereitest ...b5 vor, tust aber noch nichts gegen das Zentrum. } )
+3. Nc3 { Weiß deckt e4. Dafür steht der Springer vor dem c-Bauern. }
+( 3. e5? { Zu früh: Nach 3...dxe5 4.dxe5 Dxd1+ verliert Weiß die Rochade, und ...Sg4 greift e5 an. Erst gehört e4 gedeckt. [%cal Gd6e5] } )
+3... g6 { Der Läufer will nach g7, um später von dort gegen d4 zu drücken. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] }
+( 3... e5 { Auch gut: Du hältst sofort im Zentrum dagegen, wie in der Philidor-Verteidigung. } )
+( 3... e6 { Auch gut: Ein fester Aufbau, doch der Lc8 bleibt hinter e6 eingesperrt. } )
+( 3... Nbd7 { Auch gut: Du bereitest ...e5 vor. Die d-Linie ist dann verstellt, ein Damentausch droht nicht. } )
+( 3... Nc6 { Auch gut: Der Springer drückt auf d4. Nach d4-d5 muss er aber wieder weg. } )
+( 3... c6 { Auch gut: Du bereitest ...b5 oder ...e5 vor und hältst den Läufer noch zurück. } )
+( 3... a6 { Auch gut: Du bereitest ...b5 vor. Die Entwicklung wartet dabei noch. } )
+4. Bg5 { Weiß will Dd2 und Lh6 oder lang rochieren. [%cal Rg5h6] }
 4... Bg7 { Dein Läufer steht auf der langen Diagonale. Zieht der Sf6 weg, wirkt er auf d4 und b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] }
-( 4... h6 )
-( 4... c6 )
-( 4... Nc6 )
+( 4... h6 { Auch gut: Du fragst den Läufer sofort. } )
+( 4... c6 { Auch gut: Du bereitest ...b5 oder ...Da5 vor. } )
+( 4... Nc6 { Auch gut: Der Springer drückt auf d4, muss nach d5 aber weg. } )
 5. Qd2 { Weiß plant Lh6 oder die lange Rochade. }
-5... h6 { Stell dem Läufer die Frage. [%cal Gh6g5] [%hint Stell dem Läufer die Frage.] }
-( 5... c6 { Möglich, dann mit ...b5. } )
-( 5... Nc6 )
-( 5... Nbd7 { Möglich. } )
+5... h6 { Frag den Läufer sofort, bevor er mit Lh6 tauschen kann. [%cal Gh6g5] [%hint Stell dem Läufer die Frage.] }
+( 5... c6 { Auch gut: Du bereitest ...b5 vor und lässt die Rochade offen. } )
+( 5... Nc6 { Auch gut: Der Springer drückt auf d4. } )
+( 5... Nbd7?! { Der Springer bereitet ...e5 vor. ...h6 war genauer. } )
 ( 5... O-O?! { Gefährlich: Lh6 und lange Rochade folgen. } )
 6. Bh4 { Der Läufer weicht aus. Mit g5 jagst du ihn weiter. }
-6... g5 { Dein Bauer verjagt den Läufer weiter. [%cal Gg5h4] [%hint Verjag den Läufer weiter.] }
-( 6... Nbd7 )
-( 6... O-O )
-( 6... Nc6 )
+6... g5 { Der Läufer wird verjagt, und dein Springer bekommt h5. [%cal Gg5h4] [%hint Verjag den Läufer weiter.] }
+( 6... Nbd7 { Auch gut: Erst die Entwicklung, ...g5 folgt später. } )
+( 6... O-O { Auch gut: Du rochierst, ...g5 kann warten. } )
+( 6... Nc6 { Auch gut: Der Springer drückt auf d4. } )
 7. Bg3 { Der Läufer steht dort fest, dein Sh5 holt ihn. }
-7... Nh5 { Dein Springer holt sich den Lg3. [%cal Gh5g3] [%hint Ein Springerzug greift den Läufer an.] }
+7... Nh5 { Der Springer holt den Lg3. Du bekommst das Läuferpaar. [%cal Gh5g3] [%hint Ein Springerzug greift den Läufer an.] }
 8. O-O-O { Weiß rochiert lang. }
 8... Nd7 { Entwicklung, deckt e5. [%cal Gd7e5] [%hint Entwickle den zweiten Springer.] }
-( 8... Nc6 )
-( 8... Nxg3 )
-( 8... e6 )
+( 8... Nc6 { Auch gut: Du entwickelst den Springer Richtung d4. } )
+( 8... Nxg3 { Auch gut: Du holst dir sofort den Läufer. } )
+( 8... e6 { Auch gut: Du nimmst Weiß das Feld d5 und holst den Lg3 später. } )
 9. e5 { Weiß öffnet die Mitte, du nimmst den Läufer. }
 9... Nxg3 { Das Läuferpaar gehört dir. [%cal Gg7d4] [%hint Nimm den Läufer.] }
-( 9... Nb6 )
-( 9... c6 ) *
+( 9... Nb6 { Auch gut: Du weichst dem e-Bauern aus und nimmst den Läufer später. } )
+( 9... c6 { Auch gut: Du sicherst d5 und lässt den Läufer noch leben. } )
+*

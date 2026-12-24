@@ -1,33 +1,39 @@
 [Event "Die Pirc-Grundstellung"]
-[Site "Opening-Trainer"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... d6 { Dein Bauer kontrolliert e5 und öffnet den Lc8. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 und c5 kontrolliert.] }
+1. e4 { Weiß besetzt die Mitte und öffnet Dame und Läufer. }
+1... d6 { Dein Bauer kontrolliert e5. Du lässt Weiß die Mitte und greifst sie später an. [%cal Gd6e5] [%hint Ein bescheidener Bauernzug, der e5 kontrolliert.] }
 ( 1... e5 )
-( 1... e6 )
-( 1... c5 )
-( 1... c6 )
-2. d4 { Das große Zentrum ist auch ein Ziel. [%csl Rd4,Re4] }
-2... Nf6 { Dein Springer greift e4 sofort an. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
-( 2... e5 )
-( 2... c6 )
-( 2... g6 )
-3. Nc3 { Sc3 versperrt den c-Bauern: kein c4. }
-( 3. e5? { 3...dxe5 4.dxe5 Dxd1+ nimmt Weiß die Rochade, und ...Sg4 greift e5 an. Besser deckt 3.Sc3 den Bauern e4. [%cal Rd6e5] } )
-3... g6 { Platz für den Läufer auf g7. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] }
-( 3... e5 )
-( 3... e6 )
-( 3... Nbd7 )
-4. Nf3 { Klassisch: Weiß entwickelt ruhig. }
-4... Bg7 { Dein Läufer steht auf der langen Diagonale. Zieht der Sf6 weg, wirkt er auf d4 und b2. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] }
-( 4... c6 )
-( 4... Nc6 )
-( 4... a6 )
+( 1... e6 { Auch gut: Französisch: Du bereitest ...d5 vor. Das ist eine andere Eröffnung. } )
+( 1... c5 { Auch gut: Sizilianisch: Du kämpfst sofort um d4. Das ist eine andere Eröffnung. } )
+( 1... c6 { Auch gut: Caro-Kann: Du bereitest ...d5 vor und lässt den Lc8 frei. } )
+2. d4 { Weiß baut das volle Zentrum. Genau das wirst du angreifen. }
+2... Nf6 { Erst der Angriff auf e4: Weiß muss decken, bevor er c4 spielen kann. [%cal Gf6e4] [%hint Greif den Bauern e4 mit einer Figur an.] }
+( 2... e5 { Auch gut: Du schlägst sofort gegen d4. Weiß darf aber die Damen tauschen und dir die Rochade nehmen. } )
+( 2... c6 { Auch gut: Du bereitest ...d5 oder ...b5 vor. Weiß hat dabei beide Mittelbauern. } )
+( 2... g6 { Auch gut: Erst der Läufer nach g7. Dabei greift noch nichts e4 an. } )
+( 2... Nd7 { Auch gut: Du bereitest ...e5 vor, sperrst aber vorerst den Lc8. } )
+( 2... a6 { Auch gut: Du bereitest ...b5 vor, tust aber noch nichts gegen das Zentrum. } )
+3. Nc3 { Weiß deckt e4. Dafür steht der Springer vor dem c-Bauern. }
+( 3. e5? { Zu früh: Nach 3...dxe5 4.dxe5 Dxd1+ verliert Weiß die Rochade, und ...Sg4 greift e5 an. Erst gehört e4 gedeckt. [%cal Gd6e5] } )
+3... g6 { Der Läufer will nach g7, um später von dort gegen d4 zu drücken. [%cal Gf8g7] [%hint Mach Platz für den Läufer auf g7.] }
+( 3... e5 { Auch gut: Du hältst sofort im Zentrum dagegen, wie in der Philidor-Verteidigung. } )
+( 3... e6 { Auch gut: Ein fester Aufbau, doch der Lc8 bleibt hinter e6 eingesperrt. } )
+( 3... Nbd7 { Auch gut: Du bereitest ...e5 vor. Die d-Linie ist dann verstellt, ein Damentausch droht nicht. } )
+( 3... Nc6 { Auch gut: Der Springer drückt auf d4. Nach d4-d5 muss er aber wieder weg. } )
+( 3... c6 { Auch gut: Du bereitest ...b5 oder ...e5 vor und hältst den Läufer noch zurück. } )
+( 3... a6 { Auch gut: Du bereitest ...b5 vor. Die Entwicklung wartet dabei noch. } )
+4. Nf3 { Weiß entwickelt ruhig und deckt d4 ein zweites Mal. [%cal Rf3d4] }
+4... Bg7 { Der Läufer zielt auf die Mitte. Sobald der Sf6 weicht, drückt er auf d4. [%cal Gg7b2] [%hint Der Läufer geht auf die lange Diagonale.] }
+( 4... c6 { Auch gut: Du hältst ...b5 bereit und lässt ...Lg4 offen. } )
+( 4... Nc6 { Auch gut: Druck auf d4. Nach d4-d5 muss der Springer aber wieder weg. } )
+( 4... a6 { Auch gut: Du bereitest ...b5 vor. Weiß kann dafür sofort e4-e5 versuchen. } )
 5. Be2 { Weiß macht die Rochade frei. }
-5... O-O { Gegen ruhige Systeme früh rochieren. [%hint Bring den König in Sicherheit.] }
-( 5... a6 )
-( 5... c5 )
-( 5... c6 )
-6. O-O { Weiß ist sicher. Droht: e5. [%cal Re4e5] }
+5... O-O { Erst den König sichern: Danach darfst du das Zentrum ohne Sorge öffnen. [%hint Bring den König in Sicherheit.] }
+( 5... a6 { Auch gut: Du bereitest ...b5 vor. Die Rochade kann noch einen Zug warten. } )
+( 5... c5 { Auch gut: Du greifst d4 sofort an. Nach dxc5 holt ...Da5 den Bauern zurück. } )
+( 5... c6 { Auch gut: Du bereitest ...Lg4 oder ...b5 vor und hältst d5 unter Kontrolle. } )
+( 5... d5 { Spielbar, aber etwas ungenauer. Du greifst e4 an, doch nach e4-e5 und ...Se4 hat Weiß mehr Raum. } )
+( 5... Nc6 { Auch gut: Druck auf d4. Nach d4-d5 muss der Springer weichen. } )
+6. O-O { Weiß rochiert. Sein Zentrum steht, jetzt musst du es angreifen. [%cal Re4e5] }
 *
