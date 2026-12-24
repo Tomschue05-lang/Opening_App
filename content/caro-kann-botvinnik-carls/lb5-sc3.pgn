@@ -1,0 +1,20 @@
+[Event "Caro-Kann Defense, Botvinnik-Carls: 5.Lb5 e6 6.Sf3 Lxc5"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c6 { Du bereitest ...d5 vor. [%cal Gc6d5] [%hint Bereite ...d5 mit dem c-Bauern vor.] }
+2. d4 { Weiß baut die volle Mitte auf. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
+3. e5 { Weiß nimmt Raum. Jetzt hängt alles an d4. [%cal Re5d6,Re5f6] }
+3... c5 { Du greifst d4 sofort an, statt erst den Läufer zu entwickeln. [%cal Gc5d4] [%hint Greif die Basis der weißen Kette an.] }
+4. dxc5 { Weiß nimmt den Bauern, verliert dafür den Halt von e5. [%cal Rc5b6] }
+4... Nc6 { Du greifst e5 an, c5 holst du dir später. [%cal Gc6e5] [%hint Entwickle dich mit Angriff auf e5.] }
+5. Bb5 { Weiß fesselt, bevor e5 fällt. [%cal Rb5c6] }
+5... e6 { Du öffnest den Weg nach c5. [%cal Gf8c5] [%hint Öffne deinen Königsläufer.] }
+6. Nf3 { Weiß lässt c5 los. [%cal Rf3e5] }
+6... Bxc5 { Der Bauer ist zurück. [%cal Gc5f2] [%hint Hol dir c5.] }
+7. O-O { Weiß rochiert. [%cal Rf1e1] }
+7... Ne7 { Du löst die Fesselung auf c6. [%cal Ge7c6] [%hint Deck c6.] }
+8. Bd3 { Weiß zielt auf h7. [%cal Rd3h7] }
+8... Ng6 { Du deckst h7 zu und greifst e5 an. [%cal Gg6e5,Gc6e5] [%hint Greif e5 noch einmal an.] }
+*

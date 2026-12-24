@@ -1,0 +1,22 @@
+[Event "Caro-Kann Defense, Tartakower: 6.Le3 Ld6 7.Df3 0-0 8.0-0-0 Le6"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c6 { Du bereitest ...d5 vor. [%cal Gc6d5] [%hint Bereite ...d5 mit dem c-Bauern vor.] }
+2. d4 { Weiß baut die volle Mitte auf. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
+3. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+3... dxe4 { Du löst die Spannung. [%cal Ge4c3] [%hint Nimm auf e4.] }
+4. Nxe4 { Weiß nimmt zurück. [%cal Re4f6] }
+4... Nf6 { Du forderst den Springer sofort heraus. [%cal Gf6e4] [%hint Greif den Springer e4 an.] }
+5. Nxf6+ { Weiß tauscht mit Schach. [%cal Rf6e8] }
+5... exf6 { Du öffnest e-Linie und Läufer: Entwicklung geht vor Struktur. [%cal Gf8d6,Gd8e7] [%hint Nimm mit dem e-Bauern.] }
+6. Be3 { Weiß schließt die e-Linie. [%cal Rd1d2] }
+6... Bd6 { Der Läufer schaut auf h2. [%cal Gd6h2] [%hint Stell den Läufer auf seine beste Diagonale.] }
+7. Qf3 { Weiß macht die lange Rochade frei. [%cal Re1c1] }
+7... O-O { Du rochierst. [%cal Gf8e8] [%hint Bring den König in Sicherheit.] }
+8. O-O-O { Weiß lässt a2 ungedeckt. [%cal Rh2h4] }
+8... Be6 { Du greifst a2 an. [%cal Ge6a2] [%hint Greif den Bauern a2 an.] }
+9. Kb1 { Weiß deckt a2. [%cal Rb1a2] }
+9... Qa5 { Dame und Läufer greifen a2 an. [%cal Ga5a2,Ge6a2] [%hint Greif a2 noch einmal an.] }
+*

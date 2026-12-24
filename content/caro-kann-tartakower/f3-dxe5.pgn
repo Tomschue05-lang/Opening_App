@@ -1,0 +1,21 @@
+[Event "Caro-Kann Defense, Tartakower: 5.f3 Sxe4 6.fxe4 e5 7.dxe5? Dh4+"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c6 { Du bereitest ...d5 vor. [%cal Gc6d5] [%hint Bereite ...d5 mit dem c-Bauern vor.] }
+2. d4 { Weiß baut die volle Mitte auf. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
+3. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+3... dxe4 { Du löst die Spannung. [%cal Ge4c3] [%hint Nimm auf e4.] }
+4. Nxe4 { Weiß nimmt zurück. [%cal Re4f6] }
+4... Nf6 { Du forderst den Springer sofort heraus. [%cal Gf6e4] [%hint Greif den Springer e4 an.] }
+5. f3 { Weiß deckt e4, öffnet aber den Weg nach h4. [%cal Rf3e4] }
+5... Nxe4 { Du tauschst. [%cal Ge7e5] [%hint Tausch auf e4.] }
+6. fxe4 { Weiß hat eine breite Mitte. [%cal Re4e5] }
+6... e5 { Du greifst sie sofort an, ...Dh4+ liegt in der Luft. [%cal Ge5d4,Gd8h4] [%hint Greif d4 an.] }
+7. dxe5 { Ein Fehler: Der Weg nach h4 ist offen. [%cal Rd1d8] }
+7... Qh4+ { Schach und Angriff auf e4. [%cal Gh4e1,Gh4e4] [%hint Gib Schach auf der offenen Diagonale.] }
+8. Kd2 { Nach g3 fiele der Turm h1. [%cal Rd1e1] }
+( 8. g3? { ...Dxe4+ greift König und Turm h1 an. [%cal Gh4e4] } )
+8... Qxe4 { Der weiße König steht ungeschützt in der Mitte. [%cal Ge4e5] [%hint Nimm e4.] }
+*

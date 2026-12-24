@@ -1,0 +1,21 @@
+[Event "Caro-Kann Defense, Botvinnik-Carls: 5.f4 e6 6.Le3 d4 7.Lf2 Lxc5"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c6 { Du bereitest ...d5 vor. [%cal Gc6d5] [%hint Bereite ...d5 mit dem c-Bauern vor.] }
+2. d4 { Weiß baut die volle Mitte auf. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
+3. e5 { Weiß nimmt Raum. Jetzt hängt alles an d4. [%cal Re5d6,Re5f6] }
+3... c5 { Du greifst d4 sofort an, statt erst den Läufer zu entwickeln. [%cal Gc5d4] [%hint Greif die Basis der weißen Kette an.] }
+4. dxc5 { Weiß nimmt den Bauern, verliert dafür den Halt von e5. [%cal Rc5b6] }
+4... Nc6 { Du greifst e5 an, c5 holst du dir später. [%cal Gc6e5] [%hint Entwickle dich mit Angriff auf e5.] }
+5. f4 { Weiß stützt e5, schwächt aber die Diagonale zum König. [%cal Rf4e5] }
+5... e6 { Du greifst c5 an. [%cal Gf8c5] [%hint Öffne deinen Königsläufer.] }
+6. Be3 { Weiß deckt c5. [%cal Re3c5] }
+6... d4 { Du vertreibst den Verteidiger mit Tempo. [%cal Gd4e3] [%hint Greif den Läufer e3 mit dem Bauern an.] }
+7. Bf2 { Weiß zielt weiter auf c5 und d4. [%cal Rf2d4] }
+7... Bxc5 { c5 fällt, d4 ist gedeckt. [%cal Gc5d4] [%hint Hol dir c5.] }
+8. Nf3 { Weiß greift d4 an. [%cal Rf3d4] }
+( 8. Bb5? { ...Da5+ greift König und Läufer an. [%cal Gd8a5] } )
+8... Nge7 { Du willst nach f5, um d4 zu halten. [%cal Ge7f5] [%hint Spring in Richtung f5.] }
+*

@@ -1,0 +1,26 @@
+[Event "Caro-Kann Defense, Botvinnik-Carls: 7.Sc3 e6 8.Dd4"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c6 { Du bereitest ...d5 vor. [%cal Gc6d5] [%hint Bereite ...d5 mit dem c-Bauern vor.] }
+2. d4 { Weiß baut die volle Mitte auf. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
+3. e5 { Weiß nimmt Raum. Jetzt hängt alles an d4. [%cal Re5d6,Re5f6] }
+3... c5 { Du greifst d4 sofort an, statt erst den Läufer zu entwickeln. [%cal Gc5d4] [%hint Greif die Basis der weißen Kette an.] }
+4. dxc5 { Weiß nimmt den Bauern, verliert dafür den Halt von e5. [%cal Rc5b6] }
+4... Nc6 { Du greifst e5 an, c5 holst du dir später. [%cal Gc6e5] [%hint Entwickle dich mit Angriff auf e5.] }
+5. Nf3 { Weiß deckt e5. [%cal Rf3e5] }
+5... Bg4 { Du fesselst den einzigen Verteidiger von e5. [%cal Gg4f3] [%hint Fessle den Springer, der e5 deckt.] }
+( 5... Bf5?! { Der Läufer greift e5 nicht an. Weiß hält c5 mit Lb5 und b4. [%cal Gf5c2] } )
+6. Bb5 { Weiß fesselt deinen Springer. [%cal Rb5c6] }
+6... Qa5+ { Schach und Angriff auf b5: Weiß muss genau antworten. [%cal Ga5e1,Ga5b5] [%hint Gib Schach und greif zugleich den Läufer an.] }
+7. Nc3 { Der einzige Zug, der b5 deckt und das Schach abwehrt. [%cal Rc3b5] }
+7... e6 { Du stützt d5 und öffnest den Weg nach c5. [%cal Gf8c5] [%hint Öffne deinen Königsläufer.] }
+( 7... d4? { Nach Lxc6+ und Dxd4 ist der Bauer weg, und Weiß greift an. [%cal Gd4c3] } )
+8. Qd4 { Weiß stellt die Dame in die Mitte. [%cal Rd4g4] }
+8... Bxf3 { Du zerstörst den Königsflügel. [%cal Gc6d4] [%hint Tausch den Läufer gegen den Springer.] }
+9. gxf3 { Weiß hat Doppelbauern. [%cal Rd4g4] }
+9... Ne7 { Du deckst c6 und willst mit ...Sf5 die Dame jagen. [%cal Ge7f5,Ge7c6] [%hint Deck c6 mit dem zweiten Springer.] }
+10. Bd2 { Weiß droht wieder mit dem Springerabzug. [%cal Rc3d5,Rd2a5] }
+10... a6 { Du zwingst den Läufer zum Tausch. [%cal Ga6b5] [%hint Frag den Läufer b5.] }
+*

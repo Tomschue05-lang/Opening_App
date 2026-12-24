@@ -1,0 +1,28 @@
+[Event "Caro-Kann Defense, Tartakower: 8.Dc2 Te8+ 9.Se2 h5 10.0-0 h4"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c6 { Du bereitest ...d5 vor. [%cal Gc6d5] [%hint Bereite ...d5 mit dem c-Bauern vor.] }
+2. d4 { Weiß baut die volle Mitte auf. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
+3. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+3... dxe4 { Du löst die Spannung. [%cal Ge4c3] [%hint Nimm auf e4.] }
+4. Nxe4 { Weiß nimmt zurück. [%cal Re4f6] }
+4... Nf6 { Du forderst den Springer sofort heraus. [%cal Gf6e4] [%hint Greif den Springer e4 an.] }
+5. Nxf6+ { Weiß tauscht mit Schach. [%cal Rf6e8] }
+5... exf6 { Du öffnest e-Linie und Läufer: Entwicklung geht vor Struktur. [%cal Gf8d6,Gd8e7] [%hint Nimm mit dem e-Bauern.] }
+6. c3 { Weiß plant Ld3, Dc2 und Se2. [%cal Rf1d3,Rd1c2] }
+6... Bd6 { Der Läufer schaut auf h2. [%cal Gd6h2] [%hint Stell den Läufer auf seine beste Diagonale.] }
+7. Bd3 { Weiß zielt auf h7. [%cal Rd3h7] }
+7... O-O { Du rochierst trotzdem. [%cal Gf8e8] [%hint Bring den König in Sicherheit.] }
+8. Qc2 { Weiß greift h7 zweimal an. [%cal Rc2h7,Rd3h7] }
+8... Re8+ { Erst das Schach. [%cal Ge8e1] [%hint Gib Schach auf der e-Linie.] }
+9. Ne2 { Weiß deckt sich. [%cal Re2g3] }
+9... h5 { Statt h7 nur zu decken, gehst du zum Angriff über. [%cal Gh5h4] [%hint Rette den h-Bauern mit einem Angriffszug.] }
+( 9... Bg4? { Lxh7+ gewinnt einen Bauern, und dein König steht offen. [%cal Rd3h7] } )
+10. O-O { Weiß rochiert in deinen Angriff. [%cal Rf1e1] }
+10... h4 { Du nimmst Weiß das Feld g3. [%cal Gh4h3] [%hint Rück mit dem h-Bauern weiter vor.] }
+11. Bf4 { Weiß tauscht deinen besten Läufer. [%cal Rf4d6] }
+11... Na6 { Der Springer geht über c7 nach d5 oder e6. [%cal Ga6c7] [%hint Entwickle den Springer am Rand entlang.] }
+( 11... g5? { Weiß tauscht auf d6 und bricht mit f4 auf. [%cal Rf4d6,Rf2f4] } )
+*

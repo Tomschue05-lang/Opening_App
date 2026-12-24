@@ -1,0 +1,31 @@
+[Event "Caro-Kann Defense, Botvinnik-Carls: 8.Ld2 Dc7 9.Lf4"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c6 { Du bereitest ...d5 vor. [%cal Gc6d5] [%hint Bereite ...d5 mit dem c-Bauern vor.] }
+2. d4 { Weiß baut die volle Mitte auf. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
+3. e5 { Weiß nimmt Raum. Jetzt hängt alles an d4. [%cal Re5d6,Re5f6] }
+3... c5 { Du greifst d4 sofort an, statt erst den Läufer zu entwickeln. [%cal Gc5d4] [%hint Greif die Basis der weißen Kette an.] }
+4. dxc5 { Weiß nimmt den Bauern, verliert dafür den Halt von e5. [%cal Rc5b6] }
+4... Nc6 { Du greifst e5 an, c5 holst du dir später. [%cal Gc6e5] [%hint Entwickle dich mit Angriff auf e5.] }
+5. Nf3 { Weiß deckt e5. [%cal Rf3e5] }
+5... Bg4 { Du fesselst den einzigen Verteidiger von e5. [%cal Gg4f3] [%hint Fessle den Springer, der e5 deckt.] }
+( 5... Bf5?! { Der Läufer greift e5 nicht an. Weiß hält c5 mit Lb5 und b4. [%cal Gf5c2] } )
+6. Bb5 { Weiß fesselt deinen Springer. [%cal Rb5c6] }
+6... Qa5+ { Schach und Angriff auf b5: Weiß muss genau antworten. [%cal Ga5e1,Ga5b5] [%hint Gib Schach und greif zugleich den Läufer an.] }
+7. Nc3 { Der einzige Zug, der b5 deckt und das Schach abwehrt. [%cal Rc3b5] }
+7... e6 { Du stützt d5 und öffnest den Weg nach c5. [%cal Gf8c5] [%hint Öffne deinen Königsläufer.] }
+( 7... d4? { Nach Lxc6+ und Dxd4 ist der Bauer weg, und Weiß greift an. [%cal Gd4c3] } )
+8. Bd2 { Achtung: Jetzt droht Sxd5 mit Angriff auf deine Dame. [%cal Rc3d5,Rd2a5] }
+8... Qc7 { Du gehst aus der Schusslinie und schaust auf e5. [%cal Gc7e5] [%hint Bring die Dame in Sicherheit, mit Blick auf e5.] }
+( 8... Bxc5? { Sxd5 deckt den Ld2 auf: Deine Dame hängt. [%cal Rc3d5,Rd2a5] } )
+9. Bf4 { Weiß deckt e5 mit dem Läufer. [%cal Rf4e5] }
+9... Bxc5 { Du nimmst den Bauern zurück. [%cal Gc5f2] [%hint Hol dir c5.] }
+10. O-O { Weiß bringt den König in Sicherheit. [%cal Rf1e1] }
+10... Ne7 { Du löst die Fesselung auf c6. [%cal Ge7c6] [%hint Deck c6 ein zweites Mal.] }
+11. h3 { Weiß fragt den Läufer. [%cal Rh3g4] }
+11... Bxf3 { Der wichtigste Verteidiger von e5 verschwindet. [%cal Gc6e5] [%hint Tausch auf f3.] }
+12. Qxf3 { Weiß nimmt zurück. [%cal Rf4e5] }
+12... Ng6 { Du greifst f4 und e5 an. [%cal Gg6f4,Gg6e5] [%hint Greif den Läufer f4 an.] }
+*

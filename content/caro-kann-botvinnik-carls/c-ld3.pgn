@@ -1,0 +1,21 @@
+[Event "Caro-Kann Defense, Botvinnik-Carls: 4.c3 Sc6 5.Ld3? cxd4 6.cxd4 Sxd4"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c6 { Du bereitest ...d5 vor. [%cal Gc6d5] [%hint Bereite ...d5 mit dem c-Bauern vor.] }
+2. d4 { Weiß baut die volle Mitte auf. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
+3. e5 { Weiß nimmt Raum. Jetzt hängt alles an d4. [%cal Re5d6,Re5f6] }
+3... c5 { Du greifst d4 sofort an, statt erst den Läufer zu entwickeln. [%cal Gc5d4] [%hint Greif die Basis der weißen Kette an.] }
+4. c3 { Weiß stützt d4. [%cal Rc3d4] }
+4... Nc6 { Du greifst d4 noch einmal an. [%cal Gc6d4] [%hint Entwickle dich mit Druck auf d4.] }
+5. Bd3 { Ein Fehler: Der Läufer verstellt der Dame den Bauern d4. [%cal Rd3h7] }
+5... cxd4 { Du öffnest die Mitte. [%cal Gc6d4] [%hint Tausch in der Mitte.] }
+6. cxd4 { d4 ist jetzt ungedeckt. [%cal Rd4c5] }
+6... Nxd4 { Du nimmst den ungedeckten Bauern. [%cal Gd4c2] [%hint Zähl die Verteidiger von d4.] }
+7. Nf3 { Weiß entwickelt mit Angriff. [%cal Rf3d4] }
+( 7. Bb5+? { ...Sxb5: Das Feld b5 ist gedeckt. [%cal Gd4b5] } )
+7... Nc6 { Zurück mit Angriff auf e5. [%cal Gc6e5] [%hint Zieh den Springer mit Angriff zurück.] }
+8. O-O { Weiß setzt auf Entwicklung. [%cal Rf1e1] }
+8... Bg4 { Du fesselst den Verteidiger von e5. [%cal Gg4f3] [%hint Fessle den Springer f3.] }
+*

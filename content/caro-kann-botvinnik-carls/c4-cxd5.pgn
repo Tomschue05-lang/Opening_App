@@ -1,0 +1,25 @@
+[Event "Caro-Kann Defense, Botvinnik-Carls: 4.c4 cxd4 5.cxd5 Dxd5 8.Sxd4 Dxe5+ 9.Le2? Sxd4"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c6 { Du bereitest ...d5 vor. [%cal Gc6d5] [%hint Bereite ...d5 mit dem c-Bauern vor.] }
+2. d4 { Weiß baut die volle Mitte auf. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
+3. e5 { Weiß nimmt Raum. Jetzt hängt alles an d4. [%cal Re5d6,Re5f6] }
+3... c5 { Du greifst d4 sofort an, statt erst den Läufer zu entwickeln. [%cal Gc5d4] [%hint Greif die Basis der weißen Kette an.] }
+4. c4 { Weiß greift d5 an und öffnet alles. [%cal Rc4d5] }
+4... cxd4 { Du nimmst den Bauern. [%cal Gd4d3] [%hint Nimm auf d4.] }
+5. cxd5 { Weiß nimmt. [%cal Rd1d4] }
+5... Qxd5 { Die Dame steht stark und deckt d4. [%cal Gd5d4,Gd5e5] [%hint Nimm mit der Dame.] }
+6. Nf3 { Weiß greift d4 an. [%cal Rf3d4] }
+( 6. Nc3? { ...Dxe5+ gewinnt den Bauern mit Schach. [%cal Gd5e5] } )
+6... Nc6 { Du deckst d4 und greifst e5 an. [%cal Gc6e5] [%hint Entwickle dich und deck d4.] }
+7. Nc3 { Weiß gewinnt ein Tempo. [%cal Rc3d5] }
+( 7. Bf4? { ...De4+ greift König und Läufer an. [%cal Gd5e4] } )
+7... Qa5 { Die Dame fesselt den Springer. [%cal Ga5c3] [%hint Fessle den Springer c3.] }
+( 7... Qe6? { Sb5 droht die Gabel auf c7. [%cal Rc3b5] } )
+8. Nxd4 { Weiß holt den Bauern. [%cal Rd4c6] }
+8... Qxe5+ { Schach, und der Springer d4 hängt. [%cal Ge5e1,Ge5d4] [%hint Gib Schach und greif d4 an.] }
+9. Be2 { Ein Fehler: d4 ist doppelt angegriffen. [%cal Re1g1] }
+9... Nxd4 { Du gewinnst eine Figur. [%cal Gd4c2] [%hint Nimm den Springer d4.] }
+*

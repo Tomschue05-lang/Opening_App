@@ -1,6 +1,6 @@
 # Research-Fortschritt Openings
 
-100 Openings im Repertoire. Iteration = Durchlauf aus Recherche, Engine-Prüfung, Didaktik-Review und Commit.
+102 Openings im Repertoire. Iteration = Durchlauf aus Recherche, Engine-Prüfung, Didaktik-Review und Commit.
 
 Ablauf je Opening: 1. jeder Halbzug mit Idee und Drohung, 2. häufige Amateurfehler mit Widerlegung, 3. Übersicht (Plan, Vor- und Nachteile, Hebel, Felder, Fallen, Praxis gegen Engine), 4. Prüfung mit Stockfish 19 aus der App, `uv run trainer validate` und Review.
 
@@ -13,7 +13,7 @@ Ablauf je Opening: 1. jeder Halbzug mit Idee und Drohung, 2. häufige Amateurfeh
 - **Iteration 5:** `ruy-lopez` um 6 praktische Linien erweitert (3...Sd4, 3...g6, 4...d6, 5...b5 mit ...Lb7 oder ...Lc5, 5...Lg4), Zusammenfassungen beider Ruy-Lopez-Seiten geprüft, die weißen neu geschrieben.
 - **Iteration 6:** Zusammenfassungen der restlichen 29 Openings geprüft. Zusätzlich hat Stockfish über alle Openings gerechnet: Fortsetzungen mit Verlustzügen (z. B. Damenverlust in `slav/dc2`), falsche Urteile, unmögliche Pläne und Pläne, die Material kosten, sind ersetzt. 444 Pläne ohne Begründung haben jetzt einen kurzen Grund.
 - **Iteration 7:** Alle Erklärungen von Fehlzügen gegengelesen. 94 empfahlen einen anderen Zug als die Linie, 82 erklärten Fehler des Gegners so, als hätte der Lernende sie gemacht; beides ist behoben. Alle 1.450 Zugfolgen in den Erklärungen sind nachgespielt, 586 Widerlegungen mit Stockfish bestätigt. Alle 239 Fallen der Übersichten zum zweiten Mal gelesen (eine Begründung korrigiert). Kasparows Partie in `pirc/m2` erklärt jetzt auch die späten Fehler.
-- **Phase 4:** neu sind `kings-indian-attack` (16 Linien), `jobava-london` (17), `vienna-game` mit 3.Lc4 (18), `scotch-gambit` (21), `stafford-gambit` (23), `latvian-gambit` (28), `fried-liver` (34), `evans-gambit` (38), `sicilian-dragon` (37), `sicilian-accelerated-dragon` (41), `sicilian-sveshnikov` (43), `sicilian-taimanov` (47), `ruy-lopez-berlin` (61), `french-winawer` (61), `queens-gambit-accepted` (72) und `semi-slav` (70), jeweils mit eigener Fallenliste. Alle geprüft im Rollenwechsel, nicht von einem getrennten Prüfer.
+- **Phase 4:** neu sind `kings-indian-attack` (16 Linien), `jobava-london` (17), `vienna-game` mit 3.Lc4 (18), `scotch-gambit` (21), `stafford-gambit` (23), `latvian-gambit` (28), `fried-liver` (34), `evans-gambit` (38), `sicilian-dragon` (37), `sicilian-accelerated-dragon` (41), `sicilian-sveshnikov` (43), `sicilian-taimanov` (47), `ruy-lopez-berlin` (61), `french-winawer` (61), `queens-gambit-accepted` (72), `semi-slav` (70), `caro-kann-botvinnik-carls` (70) und `caro-kann-tartakower` (67), jeweils mit eigener Fallenliste. Alle geprüft im Rollenwechsel, nicht von einem getrennten Prüfer.
 
 **Offen:**
 
@@ -38,92 +38,94 @@ Ablauf je Opening: 1. jeder Halbzug mit Idee und Drohung, 2. häufige Amateurfeh
 | 12 | Budapest Gambit (`budapest-white`) | Weiß | 5 | 4 | Approved (2 Funde eingearbeitet) |
 | 13 | Budapest Gambit (`budapest`) | Schwarz | 10 | 4 | Approved (24 Funde eingearbeitet) |
 | 14 | Caro-Kann Defense (`caro-kann-advance`) | Weiß | 12 | 4 | Approved (6 Funde eingearbeitet) |
-| 15 | Caro-Kann Defense (`caro-kann`) | Schwarz | 41 | 4 | Approved (33 Funde eingearbeitet) |
-| 16 | Catalan Opening (`catalan`) | Weiß | 10 | 4 | Approved (16 Funde eingearbeitet) |
-| 17 | Center Game and Danish Gambit (`center-danish-black`) | Schwarz | 7 | 4 | Approved (1 Funde eingearbeitet) |
-| 18 | Center Game (`center-game`) | Weiß | 9 | 4 | Approved (3 Funde eingearbeitet) |
-| 19 | Closed Sicilian (`closed-sicilian`) | Weiß | 10 | 4 | Approved (11 Funde eingearbeitet) |
-| 20 | Colle System (`colle`) | Weiß | 15 | 4 | Approved (3 Funde eingearbeitet) |
-| 21 | Rare Defenses to 1.d4 (`d4-sidelines-white`) | Weiß | 9 | 4 | Approved (3 Funde eingearbeitet) |
-| 22 | Colle, Torre, Trompowsky and Veresov (`d4-systems-black`) | Schwarz | 11 | 4 | Approved |
-| 23 | Danish Gambit (`danish-gambit`) | Weiß | 12 | 4 | Approved (14 Funde eingearbeitet) |
-| 24 | Dutch Defense (`dutch-white`) | Weiß | 9 | 4 | Approved (6 Funde eingearbeitet) |
-| 25 | Dutch Defense (`dutch`) | Schwarz | 12 | 4 | Approved (7 Funde eingearbeitet) |
-| 26 | Owen, Nimzowitsch and St. George (`e4-sidelines-white`) | Weiß | 7 | 4 | Approved |
-| 27 | Wayward Queen Attack (`early-queen-black`) | Schwarz | 9 | 4 | Approved |
-| 28 | Elephant Gambit (`elephant-gambit`) | Schwarz | 17 | 4 | Approved (36 Funde eingearbeitet) |
-| 29 | English Opening (`english-black`) | Schwarz | 10 | 4 | Approved (1 Funde eingearbeitet) |
-| 30 | English Opening (`english`) | Weiß | 19 | 4 | Approved (12 Funde eingearbeitet) |
-| 31 | Englund Gambit (`englund-gambit-white`) | Weiß | 6 | 4 | Approved (3 Funde eingearbeitet) |
-| 32 | Englund Gambit (`englund-gambit`) | Schwarz | 8 | 4 | Approved (5 Funde eingearbeitet) |
-| 33 | Evans Gambit (`evans-gambit`) | Weiß | 38 | 4 | Approved |
-| 34 | Flank Openings (`flank-black`) | Schwarz | 15 | 4 | Approved (2 Funde eingearbeitet) |
-| 35 | Four Knights Game (`four-knights-black`) | Schwarz | 8 | 4 | Approved (1 Funde eingearbeitet) |
-| 36 | Four Knights Game (`four-knights`) | Weiß | 13 | 4 | Approved (12 Funde eingearbeitet) |
-| 37 | French Defense (`french-advance`) | Weiß | 10 | 4 | Approved (3 Funde eingearbeitet) |
-| 38 | French Defense: Winawer Variation (`french-winawer`) | Schwarz | 61 | 4 | Approved |
-| 39 | French Defense (`french`) | Schwarz | 16 | 4 | Approved (8 Funde eingearbeitet) |
-| 40 | Fried Liver Attack (`fried-liver`) | Weiß | 34 | 4 | Approved |
-| 41 | Grünfeld Defense (`gruenfeld-white`) | Weiß | 5 | 4 | Approved |
-| 42 | Grünfeld Defense (`gruenfeld`) | Schwarz | 7 | 4 | Approved (9 Funde eingearbeitet) |
-| 43 | Italian Game (`italian-black`) | Schwarz | 12 | 4 | Approved (1 Funde eingearbeitet) |
-| 44 | Italian Game (`italian`) | Weiß | 20 | 4 | Approved (3 Funde eingearbeitet) |
-| 45 | Jobava London (`jobava-london`) | Weiß | 17 | 4 | Approved |
-| 46 | King's Gambit (`kings-gambit-black`) | Schwarz | 8 | 4 | Approved |
-| 47 | King's Gambit (`kings-gambit`) | Weiß | 15 | 4 | Approved (5 Funde eingearbeitet) |
-| 48 | King's Indian Attack (`kings-indian-attack`) | Weiß | 16 | 4 | Approved |
-| 49 | King's Indian Defense (`kings-indian-saemisch`) | Weiß | 7 | 4 | Approved (2 Funde eingearbeitet) |
-| 50 | King's Indian Defense (`kings-indian`) | Schwarz | 11 | 4 | Approved (5 Funde eingearbeitet) |
-| 51 | Damiano, Elephant and Latvian (`kings-knight-sidelines`) | Weiß | 13 | 4 | Approved (3 Funde eingearbeitet) |
-| 52 | Nimzo-Larsen Attack (`larsen`) | Weiß | 15 | 4 | Approved (11 Funde eingearbeitet) |
-| 53 | Latvian Gambit (`latvian-gambit`) | Schwarz | 28 | 4 | Approved |
-| 54 | London System (`london-black`) | Schwarz | 11 | 4 | Approved (2 Funde eingearbeitet) |
-| 55 | London System (`london`) | Weiß | 16 | 4 | Approved (7 Funde eingearbeitet) |
-| 56 | Modern Defense (`modern-defense`) | Schwarz | 19 | 4 | Approved (6 Funde eingearbeitet) |
-| 57 | Nimzo-Indian Defense (`nimzo-indian-white`) | Weiß | 7 | 4 | Approved |
-| 58 | Nimzo-Indian Defense (`nimzo-indian`) | Schwarz | 12 | 4 | Approved (8 Funde eingearbeitet) |
-| 59 | Nimzowitsch Defense (`nimzowitsch-defense`) | Schwarz | 15 | 4 | Approved (7 Funde eingearbeitet) |
-| 60 | Owen's Defense (`owen`) | Schwarz | 16 | 4 | Approved (10 Funde eingearbeitet) |
-| 61 | Petrov's Defense (`petrov-white`) | Weiß | 10 | 4 | Approved (3 Funde eingearbeitet) |
-| 62 | Petrov's Defense (`petrov`) | Schwarz | 11 | 4 | Approved (3 Funde eingearbeitet) |
-| 63 | Philidor Defense (`philidor-white`) | Weiß | 10 | 4 | Approved (3 Funde eingearbeitet) |
-| 64 | Philidor Defense (`philidor`) | Schwarz | 14 | 4 | Approved (20 Funde eingearbeitet) |
-| 65 | Pirc and Modern Defense (`pirc-modern-white`) | Weiß | 10 | 4 | Approved |
-| 66 | Pirc Defense (`pirc`) | Schwarz | 43 | 4 | Approved (56 Funde eingearbeitet) |
-| 67 | Ponziani Opening (`ponziani-black`) | Schwarz | 5 | 4 | Approved (4 Funde eingearbeitet) |
-| 68 | Ponziani Opening (`ponziani`) | Weiß | 10 | 4 | Approved (10 Funde eingearbeitet) |
-| 69 | Queen's Gambit Accepted (`queens-gambit-accepted`) | Schwarz | 72 | 4 | Approved |
-| 70 | Queen's Gambit Declined (`queens-gambit-declined`) | Schwarz | 8 | 4 | Approved (8 Funde eingearbeitet) |
-| 71 | Queen's Gambit (`queens-gambit`) | Weiß | 16 | 4 | Approved (10 Funde eingearbeitet) |
-| 72 | Queen's Indian Defense (`queens-indian`) | Schwarz | 10 | 4 | Approved (8 Funde eingearbeitet) |
-| 73 | Queen's Pawn Game (`queens-pawn`) | Schwarz | 13 | 4 | Approved (6 Funde eingearbeitet) |
-| 74 | Réti Opening and King's Indian Attack (`reti-black`) | Schwarz | 9 | 4 | Approved (2 Funde eingearbeitet) |
-| 75 | Réti Opening (`reti`) | Weiß | 18 | 4 | Approved (10 Funde eingearbeitet) |
-| 76 | Ruy Lopez: Berlin Defense (`ruy-lopez-berlin`) | Schwarz | 61 | 4 | Approved |
-| 77 | Ruy Lopez (`ruy-lopez-black`) | Schwarz | 16 | 4 | Approved (3 Funde eingearbeitet) |
-| 78 | Ruy Lopez (`ruy-lopez`) | Weiß | 19 | 4 | Approved (14 Funde eingearbeitet) |
-| 79 | Scandinavian Defense (`scandinavian-white`) | Weiß | 8 | 4 | Approved (1 Funde eingearbeitet) |
-| 80 | Scandinavian Defense (`scandinavian`) | Schwarz | 26 | 4 | Approved (13 Funde eingearbeitet) |
-| 81 | Scotch Game (`scotch-black`) | Schwarz | 11 | 4 | Approved (5 Funde eingearbeitet) |
-| 82 | Scotch Gambit (`scotch-gambit`) | Weiß | 21 | 4 | Approved |
-| 83 | Scotch Game (`scotch`) | Weiß | 12 | 4 | Approved (9 Funde eingearbeitet) |
-| 84 | Semi-Slav Defense (`semi-slav`) | Schwarz | 70 | 4 | Approved |
-| 85 | Sicilian Defense: Accelerated Dragon (`sicilian-accelerated-dragon`) | Schwarz | 41 | 4 | Approved |
-| 86 | Sicilian Defense: Alapin Variation (`sicilian-alapin`) | Weiß | 14 | 4 | Approved (6 Funde eingearbeitet) |
-| 87 | Sicilian Defense: Dragon Variation (`sicilian-dragon`) | Schwarz | 37 | 4 | Approved |
-| 88 | Open Sicilian (`sicilian-open`) | Weiß | 13 | 4 | Approved (2 Funde eingearbeitet) |
-| 89 | Sicilian Defense: Sveshnikov Variation (`sicilian-sveshnikov`) | Schwarz | 43 | 4 | Approved |
-| 90 | Sicilian Defense: Taimanov Variation (`sicilian-taimanov`) | Schwarz | 47 | 4 | Approved |
-| 91 | Sicilian Defense (`sicilian`) | Schwarz | 21 | 4 | Approved (9 Funde eingearbeitet) |
-| 92 | Slav Defense (`slav`) | Schwarz | 20 | 4 | Approved (7 Funde eingearbeitet) |
-| 93 | Smith-Morra Gambit (`smith-morra`) | Weiß | 10 | 4 | Approved |
-| 94 | Stafford Gambit (`stafford-gambit`) | Schwarz | 23 | 4 | Approved |
-| 95 | Tarrasch Defense (`tarrasch`) | Schwarz | 7 | 4 | Approved (15 Funde eingearbeitet) |
-| 96 | Trompowsky Attack (`trompowsky`) | Weiß | 11 | 4 | Approved (11 Funde eingearbeitet) |
-| 97 | Two Knights Defense (`two-knights`) | Schwarz | 8 | 4 | Approved (12 Funde eingearbeitet) |
-| 98 | Vienna Game (`vienna-black`) | Schwarz | 9 | 4 | Approved |
-| 99 | Vienna Gambit (`vienna-gambit`) | Weiß | 15 | 4 | Approved (5 Funde eingearbeitet) |
-| 100 | Vienna Game (`vienna-game`) | Weiß | 18 | 4 | Approved |
+| 15 | Caro-Kann Defense: Advance, Botvinnik-Carls Defense (`caro-kann-botvinnik-carls`) | Schwarz | 70 | 4 | Approved |
+| 16 | Caro-Kann Defense: Tartakower Variation (`caro-kann-tartakower`) | Schwarz | 67 | 4 | Approved |
+| 17 | Caro-Kann Defense (`caro-kann`) | Schwarz | 41 | 4 | Approved (33 Funde eingearbeitet) |
+| 18 | Catalan Opening (`catalan`) | Weiß | 10 | 4 | Approved (16 Funde eingearbeitet) |
+| 19 | Center Game and Danish Gambit (`center-danish-black`) | Schwarz | 7 | 4 | Approved (1 Funde eingearbeitet) |
+| 20 | Center Game (`center-game`) | Weiß | 9 | 4 | Approved (3 Funde eingearbeitet) |
+| 21 | Closed Sicilian (`closed-sicilian`) | Weiß | 10 | 4 | Approved (11 Funde eingearbeitet) |
+| 22 | Colle System (`colle`) | Weiß | 15 | 4 | Approved (3 Funde eingearbeitet) |
+| 23 | Rare Defenses to 1.d4 (`d4-sidelines-white`) | Weiß | 9 | 4 | Approved (3 Funde eingearbeitet) |
+| 24 | Colle, Torre, Trompowsky and Veresov (`d4-systems-black`) | Schwarz | 11 | 4 | Approved |
+| 25 | Danish Gambit (`danish-gambit`) | Weiß | 12 | 4 | Approved (14 Funde eingearbeitet) |
+| 26 | Dutch Defense (`dutch-white`) | Weiß | 9 | 4 | Approved (6 Funde eingearbeitet) |
+| 27 | Dutch Defense (`dutch`) | Schwarz | 12 | 4 | Approved (7 Funde eingearbeitet) |
+| 28 | Owen, Nimzowitsch and St. George (`e4-sidelines-white`) | Weiß | 7 | 4 | Approved |
+| 29 | Wayward Queen Attack (`early-queen-black`) | Schwarz | 9 | 4 | Approved |
+| 30 | Elephant Gambit (`elephant-gambit`) | Schwarz | 17 | 4 | Approved (36 Funde eingearbeitet) |
+| 31 | English Opening (`english-black`) | Schwarz | 10 | 4 | Approved (1 Funde eingearbeitet) |
+| 32 | English Opening (`english`) | Weiß | 19 | 4 | Approved (12 Funde eingearbeitet) |
+| 33 | Englund Gambit (`englund-gambit-white`) | Weiß | 6 | 4 | Approved (3 Funde eingearbeitet) |
+| 34 | Englund Gambit (`englund-gambit`) | Schwarz | 8 | 4 | Approved (5 Funde eingearbeitet) |
+| 35 | Evans Gambit (`evans-gambit`) | Weiß | 38 | 4 | Approved |
+| 36 | Flank Openings (`flank-black`) | Schwarz | 15 | 4 | Approved (2 Funde eingearbeitet) |
+| 37 | Four Knights Game (`four-knights-black`) | Schwarz | 8 | 4 | Approved (1 Funde eingearbeitet) |
+| 38 | Four Knights Game (`four-knights`) | Weiß | 13 | 4 | Approved (12 Funde eingearbeitet) |
+| 39 | French Defense (`french-advance`) | Weiß | 10 | 4 | Approved (3 Funde eingearbeitet) |
+| 40 | French Defense: Winawer Variation (`french-winawer`) | Schwarz | 61 | 4 | Approved |
+| 41 | French Defense (`french`) | Schwarz | 16 | 4 | Approved (8 Funde eingearbeitet) |
+| 42 | Fried Liver Attack (`fried-liver`) | Weiß | 34 | 4 | Approved |
+| 43 | Grünfeld Defense (`gruenfeld-white`) | Weiß | 5 | 4 | Approved |
+| 44 | Grünfeld Defense (`gruenfeld`) | Schwarz | 7 | 4 | Approved (9 Funde eingearbeitet) |
+| 45 | Italian Game (`italian-black`) | Schwarz | 12 | 4 | Approved (1 Funde eingearbeitet) |
+| 46 | Italian Game (`italian`) | Weiß | 20 | 4 | Approved (3 Funde eingearbeitet) |
+| 47 | Jobava London (`jobava-london`) | Weiß | 17 | 4 | Approved |
+| 48 | King's Gambit (`kings-gambit-black`) | Schwarz | 8 | 4 | Approved |
+| 49 | King's Gambit (`kings-gambit`) | Weiß | 15 | 4 | Approved (5 Funde eingearbeitet) |
+| 50 | King's Indian Attack (`kings-indian-attack`) | Weiß | 16 | 4 | Approved |
+| 51 | King's Indian Defense (`kings-indian-saemisch`) | Weiß | 7 | 4 | Approved (2 Funde eingearbeitet) |
+| 52 | King's Indian Defense (`kings-indian`) | Schwarz | 11 | 4 | Approved (5 Funde eingearbeitet) |
+| 53 | Damiano, Elephant and Latvian (`kings-knight-sidelines`) | Weiß | 13 | 4 | Approved (3 Funde eingearbeitet) |
+| 54 | Nimzo-Larsen Attack (`larsen`) | Weiß | 15 | 4 | Approved (11 Funde eingearbeitet) |
+| 55 | Latvian Gambit (`latvian-gambit`) | Schwarz | 28 | 4 | Approved |
+| 56 | London System (`london-black`) | Schwarz | 11 | 4 | Approved (2 Funde eingearbeitet) |
+| 57 | London System (`london`) | Weiß | 16 | 4 | Approved (7 Funde eingearbeitet) |
+| 58 | Modern Defense (`modern-defense`) | Schwarz | 19 | 4 | Approved (6 Funde eingearbeitet) |
+| 59 | Nimzo-Indian Defense (`nimzo-indian-white`) | Weiß | 7 | 4 | Approved |
+| 60 | Nimzo-Indian Defense (`nimzo-indian`) | Schwarz | 12 | 4 | Approved (8 Funde eingearbeitet) |
+| 61 | Nimzowitsch Defense (`nimzowitsch-defense`) | Schwarz | 15 | 4 | Approved (7 Funde eingearbeitet) |
+| 62 | Owen's Defense (`owen`) | Schwarz | 16 | 4 | Approved (10 Funde eingearbeitet) |
+| 63 | Petrov's Defense (`petrov-white`) | Weiß | 10 | 4 | Approved (3 Funde eingearbeitet) |
+| 64 | Petrov's Defense (`petrov`) | Schwarz | 11 | 4 | Approved (3 Funde eingearbeitet) |
+| 65 | Philidor Defense (`philidor-white`) | Weiß | 10 | 4 | Approved (3 Funde eingearbeitet) |
+| 66 | Philidor Defense (`philidor`) | Schwarz | 14 | 4 | Approved (20 Funde eingearbeitet) |
+| 67 | Pirc and Modern Defense (`pirc-modern-white`) | Weiß | 10 | 4 | Approved |
+| 68 | Pirc Defense (`pirc`) | Schwarz | 43 | 4 | Approved (56 Funde eingearbeitet) |
+| 69 | Ponziani Opening (`ponziani-black`) | Schwarz | 5 | 4 | Approved (4 Funde eingearbeitet) |
+| 70 | Ponziani Opening (`ponziani`) | Weiß | 10 | 4 | Approved (10 Funde eingearbeitet) |
+| 71 | Queen's Gambit Accepted (`queens-gambit-accepted`) | Schwarz | 72 | 4 | Approved |
+| 72 | Queen's Gambit Declined (`queens-gambit-declined`) | Schwarz | 8 | 4 | Approved (8 Funde eingearbeitet) |
+| 73 | Queen's Gambit (`queens-gambit`) | Weiß | 16 | 4 | Approved (10 Funde eingearbeitet) |
+| 74 | Queen's Indian Defense (`queens-indian`) | Schwarz | 10 | 4 | Approved (8 Funde eingearbeitet) |
+| 75 | Queen's Pawn Game (`queens-pawn`) | Schwarz | 13 | 4 | Approved (6 Funde eingearbeitet) |
+| 76 | Réti Opening and King's Indian Attack (`reti-black`) | Schwarz | 9 | 4 | Approved (2 Funde eingearbeitet) |
+| 77 | Réti Opening (`reti`) | Weiß | 18 | 4 | Approved (10 Funde eingearbeitet) |
+| 78 | Ruy Lopez: Berlin Defense (`ruy-lopez-berlin`) | Schwarz | 61 | 4 | Approved |
+| 79 | Ruy Lopez (`ruy-lopez-black`) | Schwarz | 16 | 4 | Approved (3 Funde eingearbeitet) |
+| 80 | Ruy Lopez (`ruy-lopez`) | Weiß | 19 | 4 | Approved (14 Funde eingearbeitet) |
+| 81 | Scandinavian Defense (`scandinavian-white`) | Weiß | 8 | 4 | Approved (1 Funde eingearbeitet) |
+| 82 | Scandinavian Defense (`scandinavian`) | Schwarz | 26 | 4 | Approved (13 Funde eingearbeitet) |
+| 83 | Scotch Game (`scotch-black`) | Schwarz | 11 | 4 | Approved (5 Funde eingearbeitet) |
+| 84 | Scotch Gambit (`scotch-gambit`) | Weiß | 21 | 4 | Approved |
+| 85 | Scotch Game (`scotch`) | Weiß | 12 | 4 | Approved (9 Funde eingearbeitet) |
+| 86 | Semi-Slav Defense (`semi-slav`) | Schwarz | 70 | 4 | Approved |
+| 87 | Sicilian Defense: Accelerated Dragon (`sicilian-accelerated-dragon`) | Schwarz | 41 | 4 | Approved |
+| 88 | Sicilian Defense: Alapin Variation (`sicilian-alapin`) | Weiß | 14 | 4 | Approved (6 Funde eingearbeitet) |
+| 89 | Sicilian Defense: Dragon Variation (`sicilian-dragon`) | Schwarz | 37 | 4 | Approved |
+| 90 | Open Sicilian (`sicilian-open`) | Weiß | 13 | 4 | Approved (2 Funde eingearbeitet) |
+| 91 | Sicilian Defense: Sveshnikov Variation (`sicilian-sveshnikov`) | Schwarz | 43 | 4 | Approved |
+| 92 | Sicilian Defense: Taimanov Variation (`sicilian-taimanov`) | Schwarz | 47 | 4 | Approved |
+| 93 | Sicilian Defense (`sicilian`) | Schwarz | 21 | 4 | Approved (9 Funde eingearbeitet) |
+| 94 | Slav Defense (`slav`) | Schwarz | 20 | 4 | Approved (7 Funde eingearbeitet) |
+| 95 | Smith-Morra Gambit (`smith-morra`) | Weiß | 10 | 4 | Approved |
+| 96 | Stafford Gambit (`stafford-gambit`) | Schwarz | 23 | 4 | Approved |
+| 97 | Tarrasch Defense (`tarrasch`) | Schwarz | 7 | 4 | Approved (15 Funde eingearbeitet) |
+| 98 | Trompowsky Attack (`trompowsky`) | Weiß | 11 | 4 | Approved (11 Funde eingearbeitet) |
+| 99 | Two Knights Defense (`two-knights`) | Schwarz | 8 | 4 | Approved (12 Funde eingearbeitet) |
+| 100 | Vienna Game (`vienna-black`) | Schwarz | 9 | 4 | Approved |
+| 101 | Vienna Gambit (`vienna-gambit`) | Weiß | 15 | 4 | Approved (5 Funde eingearbeitet) |
+| 102 | Vienna Game (`vienna-game`) | Weiß | 18 | 4 | Approved |
 
 ## Bewusst so gelassen
 

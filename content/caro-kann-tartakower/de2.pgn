@@ -1,0 +1,23 @@
+[Event "Caro-Kann Defense, Tartakower: 7.De2+ Le7 8.Lf4 0-0"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c6 { Du bereitest ...d5 vor. [%cal Gc6d5] [%hint Bereite ...d5 mit dem c-Bauern vor.] }
+2. d4 { Weiß baut die volle Mitte auf. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
+3. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+3... dxe4 { Du löst die Spannung. [%cal Ge4c3] [%hint Nimm auf e4.] }
+4. Nxe4 { Weiß nimmt zurück. [%cal Re4f6] }
+4... Nf6 { Du forderst den Springer sofort heraus. [%cal Gf6e4] [%hint Greif den Springer e4 an.] }
+5. Nxf6+ { Weiß tauscht mit Schach. [%cal Rf6e8] }
+5... exf6 { Du öffnest e-Linie und Läufer: Entwicklung geht vor Struktur. [%cal Gf8d6,Gd8e7] [%hint Nimm mit dem e-Bauern.] }
+6. Nf3 { Weiß entwickelt. [%cal Rf1d3] }
+6... Bd6 { Der Läufer schaut auf h2. [%cal Gd6h2] [%hint Stell den Läufer auf seine beste Diagonale.] }
+7. Qe2+ { Weiß will die Damen tauschen. [%cal Re2e8] }
+7... Be7 { Du behältst die Damen, denn Weiß blockiert sich selbst. [%cal Ge8g8] [%hint Stell den Läufer dazwischen.] }
+8. Bf4 { Weiß entwickelt. [%cal Rf4b8] }
+8... O-O { Du stehst sicher, die Dame e2 stört ihren eigenen Läufer. [%cal Gf8e8] [%hint Bring den König in Sicherheit.] }
+9. O-O-O { Weiß greift am Königsflügel an. [%cal Rh2h4] }
+( 9. Bxb8?! { ...Te8 nutzt die e-Linie, bevor der Läufer wegkommt. [%cal Gf8e8] } )
+9... Be6 { Du greifst a2 an. [%cal Ge6a2] [%hint Greif den Bauern a2 an.] }
+*
