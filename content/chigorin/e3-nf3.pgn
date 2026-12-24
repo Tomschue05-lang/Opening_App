@@ -1,0 +1,24 @@
+[Event "Chigorin Defense: 4.e3 e5 5.Sf3 exd4 6.exd4"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. Nc3 { Weiß greift d5 noch einmal an. [%cal Rc3d5] }
+3... dxc4 { Du nimmst, denn d4 hat gerade weniger Schutz. [%cal Gd8d4] [%hint Nimm auf c4.] }
+4. e3 { Weiß deckt d4 und greift c4 an. [%cal Rf1c4] }
+4... e5 { Du öffnest die Mitte sofort. [%cal Ge5d4] [%hint Greif d4 mit dem e-Bauern an.] }
+( 4... Be6? { d5 gabelt Läufer und Springer. [%cal Rd4d5] } )
+5. Nf3 { Weiß deckt d4 noch einmal. [%cal Rf3e5] }
+5... exd4 { Du gibst Weiß einen Einzelbauern. [%cal Gd4c3] [%hint Tausch auf d4.] }
+6. exd4 { Weiß nimmt zurück. [%cal Rd4d5] }
+6... Bd6 { Du entwickelst dich. [%cal Ge8g8] [%hint Entwickle den Königsläufer.] }
+7. Bxc4 { Weiß holt c4. [%cal Rc4f7] }
+7... Nf6 { Du machst die Rochade fertig. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
+8. O-O { Weiß rochiert. [%cal Rf1e1] }
+8... O-O { Beide Könige sind sicher, d4 bleibt schwach. [%cal Gf8e8] [%hint Rochiere.] }
+( 8... Bg4?! { Te1+ stört deine Rochade. [%cal Rf1e1] } )
+9. Bg5 { Weiß fesselt den Springer. [%cal Rg5f6] }
+9... h6 { Du fragst den Läufer. [%cal Gh6g5] [%hint Vertreib den Läufer.] }
+*

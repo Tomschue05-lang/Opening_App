@@ -1,0 +1,21 @@
+[Event "Chigorin Defense: 4.e3 e5 5.dxe5 Dxd1+ 6.Sxd1 Sxe5"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. Nc3 { Weiß greift d5 noch einmal an. [%cal Rc3d5] }
+3... dxc4 { Du nimmst, denn d4 hat gerade weniger Schutz. [%cal Gd8d4] [%hint Nimm auf c4.] }
+4. e3 { Weiß deckt d4 und greift c4 an. [%cal Rf1c4] }
+4... e5 { Du öffnest die Mitte sofort. [%cal Ge5d4] [%hint Greif d4 mit dem e-Bauern an.] }
+( 4... Be6? { d5 gabelt Läufer und Springer. [%cal Rd4d5] } )
+5. dxe5 { Weiß nimmt und verliert die Rochade. [%cal Rd1d8] }
+5... Qxd1+ { Du tauschst die Damen. [%cal Gd1e1] [%hint Tausch die Damen.] }
+6. Nxd1 { Weiß nimmt mit dem Springer. [%cal Rf2f4] }
+6... Nxe5 { Du hast e5 und deckst c4. [%cal Ge5c4,Ge5d3] [%hint Nimm auf e5.] }
+7. f4 { Weiß vertreibt den Springer ins Schach. [%cal Rf4e5] }
+7... Nd3+ { Du gibst Schach auf d3. [%cal Gd3e1] [%hint Gib Schach.] }
+8. Bxd3 { Weiß muss den Läufer geben. [%cal Rd3c4] }
+8... cxd3 { Dein Freibauer auf d3 lähmt Weiß. [%cal Gd3d2] [%hint Nimm zurück.] }
+*

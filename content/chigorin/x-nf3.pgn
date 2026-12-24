@@ -1,0 +1,23 @@
+[Event "Chigorin Defense: 4.Sf3 e5 5.Sc3 Lb4 6.Ld2 Lxc3 7.Lxc3 e4 8.Se5"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. cxd5 { Weiß löst die Spannung. [%cal Rd5c6] }
+3... Qxd5 { Deine Dame greift d4 an, Sc3 geht erst nach e3. [%cal Gd5d4,Gc6d4] [%hint Nimm mit der Dame.] }
+4. Nf3 { Weiß deckt d4 mit dem Springer. [%cal Rf3d4] }
+4... e5 { Du greifst d4 noch einmal an. [%cal Ge5d4] [%hint Stoß in der Mitte vor.] }
+( 4... Bg4? { Sc3 greift die Dame an, d5 jagt danach den Springer. [%cal Rb1c3,Rd4d5] } )
+5. Nc3 { Weiß greift die Dame an. [%cal Rc3d5] }
+5... Bb4 { Du fesselst den Springer. [%cal Gb4c3] [%hint Fessle den Springer c3.] }
+6. Bd2 { Weiß löst die Fesselung. [%cal Rd2c3] }
+6... Bxc3 { Du tauschst den Angreifer. [%cal Gc3d2] [%hint Tausch den Springer.] }
+7. Bxc3 { Weiß nimmt mit dem Läufer. [%cal Rc3e5] }
+7... e4 { Du gewinnst Raum mit Angriff auf f3. [%cal Ge4f3] [%hint Greif den Springer an.] }
+8. Ne5 { Weiß springt in die Mitte. [%cal Re5c6] }
+8... Nxe5 { Du tauschst. [%cal Ge5c4] [%hint Tausch den Springer.] }
+9. dxe5 { Weiß öffnet die d-Linie. [%cal Rd1d5] }
+9... Ne7 { Du deckst die Dame und machst die Rochade fertig. [%cal Ge7d5] [%hint Entwickle den Königsspringer.] }
+*

@@ -1,0 +1,25 @@
+[Event "Chigorin Defense: 6.d5 Se5 7.Dd4"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. Nc3 { Weiß greift d5 noch einmal an. [%cal Rc3d5] }
+3... dxc4 { Du nimmst, denn d4 hat gerade weniger Schutz. [%cal Gd8d4] [%hint Nimm auf c4.] }
+4. Nf3 { Weiß deckt d4. [%cal Rf3d4] }
+4... Nf6 { Du bremst den Vorstoß e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+( 4... Bg4? { Nach d5 und Se5 hängt der Läufer g4. [%cal Rd4d5,Rf3e5] } )
+5. e4 { Weiß nimmt sich die ganze Mitte. [%cal Rf1c4] }
+5... Bg4 { Du fesselst den Verteidiger von d4. [%cal Gg4f3,Gc6d4] [%hint Fessle den Springer f3.] }
+6. d5 { Weiß jagt den Springer. [%cal Rd5c6] }
+6... Ne5 { Du greifst f3 und c4 im Blick an. [%cal Ge5f3,Gg4f3] [%hint Stell den Springer in die Mitte.] }
+( 6... Nb4? { Da4+ greift König und Springer an. [%cal Rd1a4] } )
+7. Qd4 { Weiß greift den Springer mit der Dame an. [%cal Rd4e5] }
+7... Nxf3+ { Du tauschst mit Schach. [%cal Gf3e1] [%hint Nimm mit Schach.] }
+( 7... Bxf3? { Nach Dxe5 muss der Läufer weichen, Weiß hat eine Figur mehr. [%cal Rd4e5] } )
+8. gxf3 { Weiß nimmt und greift deinen Läufer an. [%cal Rf3g4] }
+8... Bxf3 { Du nimmst den Bauern mit. [%cal Gf3h1,Gf3e4] [%hint Nimm den Bauern f3.] }
+9. Rg1 { Weiß rettet den Turm. [%cal Rg1g7] }
+9... e5 { Du vertreibst die Dame mit Tempo. [%cal Ge5d4] [%hint Greif die Dame an.] }
+*

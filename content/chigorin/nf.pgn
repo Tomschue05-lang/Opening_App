@@ -1,0 +1,26 @@
+[Event "Chigorin Defense: 4.cxd5 Lxf3 5.gxf3 Dxd5 6.e3 e5 7.Sc3 Lb4 8.Ld2 Lxc3 9.bxc3"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. Nf3 { Weiß deckt d4. [%cal Rf3d4] }
+3... Bg4 { Du fesselst den Verteidiger. [%cal Gg4f3,Gc6d4] [%hint Fessle den Springer f3.] }
+4. cxd5 { Weiß greift den Springer an. [%cal Rd5c6] }
+4... Bxf3 { Du nimmst zuerst auf f3. [%cal Gf3d5] [%hint Schlag zuerst auf f3.] }
+5. gxf3 { Weiß nimmt mit dem g-Bauern. [%cal Rd5c6] }
+5... Qxd5 { Du holst d5 und greifst d4 an. [%cal Gd5d4] [%hint Nimm auf d5.] }
+6. e3 { Weiß deckt d4. [%cal Re3d4] }
+6... e5 { Du öffnest die Mitte gegen den König. [%cal Ge5d4] [%hint Stoß in der Mitte vor.] }
+7. Nc3 { Weiß greift die Dame an. [%cal Rc3d5] }
+7... Bb4 { Du fesselst den Springer. [%cal Gb4c3] [%hint Fessle den Springer c3.] }
+8. Bd2 { Weiß löst die Fesselung. [%cal Rd2c3] }
+( 8. e4? { ...Dxd4: Weiß hat seinen eigenen Bauern d4 vergessen. [%cal Gd5d4] } )
+8... Bxc3 { Du tauschst den Angreifer. [%cal Gc3d2] [%hint Tausch den Springer.] }
+9. bxc3 { Weiß bekommt das Läuferpaar und eine breite Mitte. [%cal Rc3c4] }
+( 9. Bxc3? { ...exd4 gewinnt einen Bauern, denn f3 hängt auch. [%cal Ge5d4,Gd5f3] } )
+9... Qd6 { Du weichst c4 aus und stützt e5. [%cal Gd6e5] [%hint Stell die Dame nach d6.] }
+10. Rb1 { Weiß greift b7 an. [%cal Rb1b7] }
+10... b6 { Du deckst b7 einfach. [%cal Gg8e7] [%hint Deck b7.] }
+*

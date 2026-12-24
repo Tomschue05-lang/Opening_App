@@ -1,0 +1,20 @@
+[Event "Chigorin Defense: 4.cxd5 Lxf3 5.gxf3 Dxd5 6.e3 e5 7.dxe5 Dxe5"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. Nf3 { Weiß deckt d4. [%cal Rf3d4] }
+3... Bg4 { Du fesselst den Verteidiger. [%cal Gg4f3,Gc6d4] [%hint Fessle den Springer f3.] }
+4. cxd5 { Weiß greift den Springer an. [%cal Rd5c6] }
+4... Bxf3 { Du nimmst zuerst auf f3. [%cal Gf3d5] [%hint Schlag zuerst auf f3.] }
+5. gxf3 { Weiß nimmt mit dem g-Bauern. [%cal Rd5c6] }
+5... Qxd5 { Du holst d5 und greifst d4 an. [%cal Gd5d4] [%hint Nimm auf d5.] }
+6. e3 { Weiß deckt d4. [%cal Re3d4] }
+6... e5 { Du öffnest die Mitte gegen den König. [%cal Ge5d4] [%hint Stoß in der Mitte vor.] }
+7. dxe5 { Weiß nimmt. [%cal Rd1d5] }
+7... Qxe5 { Du behältst die Damen, sein König ist offen. [%cal Ge5e3] [%hint Nimm mit der Dame.] }
+8. f4 { Weiß jagt die Dame. [%cal Rf4e5] }
+8... Qa5+ { Du weichst mit Schach aus. [%cal Ga5e1] [%hint Gib Schach.] }
+*

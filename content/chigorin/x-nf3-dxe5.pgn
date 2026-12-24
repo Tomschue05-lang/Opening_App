@@ -1,0 +1,21 @@
+[Event "Chigorin Defense: 4.Sf3 e5 5.dxe5 Dxd1+ 6.Kxd1 Lg4"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. cxd5 { Weiß löst die Spannung. [%cal Rd5c6] }
+3... Qxd5 { Deine Dame greift d4 an, Sc3 geht erst nach e3. [%cal Gd5d4,Gc6d4] [%hint Nimm mit der Dame.] }
+4. Nf3 { Weiß deckt d4 mit dem Springer. [%cal Rf3d4] }
+4... e5 { Du greifst d4 noch einmal an. [%cal Ge5d4] [%hint Stoß in der Mitte vor.] }
+( 4... Bg4? { Sc3 greift die Dame an, d5 jagt danach den Springer. [%cal Rb1c3,Rd4d5] } )
+5. dxe5 { Weiß nimmt den Bauern. [%cal Rd1d5] }
+5... Qxd1+ { Du tauschst die Damen. [%cal Gd1e1] [%hint Tausch die Damen.] }
+6. Kxd1 { Der König verliert die Rochade. [%cal Rd1c2] }
+6... Bg4 { Du greifst den Verteidiger von e5 an. [%cal Gg4f3,Gc6e5] [%hint Fessle den Springer f3.] }
+7. Bf4 { Weiß deckt e5. [%cal Rf4e5] }
+7... O-O-O+ { Du rochierst mit Schach. [%cal Gd8d1] [%hint Rochiere mit Tempo.] }
+8. Kc1 { Der König läuft weg. [%cal Rb1c3] }
+8... Nge7 { Der Springer geht nach g6 gegen e5 und f4. [%cal Ge7g6] [%hint Bring den Springer Richtung g6.] }
+*

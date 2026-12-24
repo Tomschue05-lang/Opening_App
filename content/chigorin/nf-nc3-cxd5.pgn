@@ -1,0 +1,19 @@
+[Event "Chigorin Defense: 4.Sc3 e6 5.cxd5 exd5 6.Lg5"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. Nf3 { Weiß deckt d4. [%cal Rf3d4] }
+3... Bg4 { Du fesselst den Verteidiger. [%cal Gg4f3,Gc6d4] [%hint Fessle den Springer f3.] }
+4. Nc3 { Weiß greift d5 an. [%cal Rc3d5] }
+4... e6 { Du stützt d5. [%cal Gf8b4] [%hint Deck d5 mit dem e-Bauern.] }
+( 4... dxc4? { d5 jagt den Springer, dann kommt Se5 oder e4 mit Tempo. [%cal Rd4d5] } )
+5. cxd5 { Weiß tauscht in der Mitte. [%cal Rd5c6] }
+5... exd5 { Du nimmst mit dem Bauern. [%cal Gd5e4] [%hint Nimm mit dem e-Bauern.] }
+6. Bg5 { Weiß greift die Dame an. [%cal Rg5d8] }
+6... f6 { Du fragst den Läufer. [%cal Gf6g5] [%hint Vertreib den Läufer.] }
+7. Bf4 { Weiß schaut auf c7. [%cal Rf4c7] }
+7... Bb4 { Du fesselst den Springer. [%cal Gb4c3] [%hint Fessle den Springer c3.] }
+*

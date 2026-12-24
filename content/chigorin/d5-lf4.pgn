@@ -1,0 +1,23 @@
+[Event "Chigorin Defense: 4.d5 Se5 5.Lf4 Sg6 6.Lg3"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. Nc3 { Weiß greift d5 noch einmal an. [%cal Rc3d5] }
+3... dxc4 { Du nimmst, denn d4 hat gerade weniger Schutz. [%cal Gd8d4] [%hint Nimm auf c4.] }
+4. d5 { Weiß jagt den Springer sofort. [%cal Rd5c6] }
+4... Ne5 { Der Springer deckt c4 und steht in der Mitte. [%cal Ge5c4] [%hint Stell den Springer nach e5.] }
+( 4... Nb4? { Da4+ greift König und Springer an. [%cal Rd1a4] } )
+5. Bf4 { Weiß greift den Springer an. [%cal Rf4e5] }
+5... Ng6 { Du weichst mit Gegenangriff aus. [%cal Gg6f4] [%hint Greif den Läufer an.] }
+6. Bg3 { Weiß behält den Läufer. [%cal Rg3c7] }
+( 6. e4? { ...Sxf4: Der Läufer war ungedeckt. [%cal Gg6f4] } )
+6... e5 { Du greifst nach der Mitte. [%cal Gf8b4] [%hint Stoß in der Mitte vor.] }
+7. dxe6 { Weiß nimmt im Vorbeigehen. [%cal Rd1d8] }
+7... Bxe6 { Der Läufer kommt mit Schutz für c4 heraus. [%cal Ge6c4] [%hint Nimm mit dem Läufer.] }
+8. Nf3 { Weiß entwickelt sich. [%cal Rf3d4] }
+8... Nf6 { Du behältst den Mehrbauern. [%cal Gf8b4] [%hint Entwickle den Königsspringer.] }
+( 8... Bb4? { Da4+ greift König und Läufer an. [%cal Rd1a4] } )
+*

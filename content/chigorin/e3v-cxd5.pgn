@@ -1,0 +1,22 @@
+[Event "Chigorin Defense: 3.e3 e5 4.cxd5 Dxd5 5.Sf3 exd4 6.Sc3"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. e3 { Weiß stützt d4 und sperrt seinen Läufer ein. [%cal Re3d4] }
+3... e5 { Du nutzt das sofort in der Mitte. [%cal Ge5d4] [%hint Stoß in der Mitte vor.] }
+4. cxd5 { Weiß tauscht. [%cal Rd5c6] }
+4... Qxd5 { Du nimmst mit der Dame. [%cal Gd5d4] [%hint Nimm mit der Dame.] }
+5. Nf3 { Weiß deckt d4. [%cal Rf3e5] }
+5... exd4 { Du tauschst. [%cal Gd4e3] [%hint Tausch auf d4.] }
+6. Nc3 { Weiß greift erst die Dame an. [%cal Rc3d5] }
+6... Bb4 { Du fesselst den Springer. [%cal Gb4c3] [%hint Fessle den Springer c3.] }
+7. Nxd4 { Weiß holt den Bauern. [%cal Rd4c6] }
+7... Nxd4 { Du tauschst. [%cal Gd4e6] [%hint Tausch den Springer.] }
+8. Qxd4 { Weiß nimmt. [%cal Rd4b4] }
+8... Qxd4 { Du tauschst die Damen. [%cal Gd4c3] [%hint Tausch die Damen.] }
+9. exd4 { Weiß hat einen Einzelbauern. [%cal Rf1b5] }
+9... Nf6 { Der Springer geht nach d5. [%cal Gf6d5] [%hint Entwickle den Springer.] }
+*

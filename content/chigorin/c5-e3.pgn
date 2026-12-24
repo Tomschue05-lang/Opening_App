@@ -1,0 +1,20 @@
+[Event "Chigorin Defense: 3.c5 e5 4.e3 Sf6 5.Sf3 e4"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. c5 { Weiß nimmt den Druck von d5. [%cal Rb2b4] }
+3... e5 { Du greifst das Fundament von c5 an. [%cal Ge5d4] [%hint Greif d4 an.] }
+4. e3 { Weiß stützt d4. [%cal Re3d4] }
+4... Nf6 { Du deckst d5. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
+5. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+5... e4 { Du vertreibst den Springer. [%cal Ge4f3] [%hint Schieb den e-Bauern vor.] }
+6. Ne5 { Weiß springt nach vorn. [%cal Re5c6] }
+6... Nxe5 { Du tauschst. [%cal Ge5c4] [%hint Tausch den Springer.] }
+7. dxe5 { Weiß greift f6 an. [%cal Re5f6] }
+7... Ng4 { Dein Springer greift e5 an. [%cal Gg4e5,Gg4f2] [%hint Greif den Bauern e5 an.] }
+8. Qd4 { Weiß deckt e5. [%cal Rd4e5] }
+8... h5 { Du stützt den Springer, e5 bleibt schwach. [%cal Gh5g4] [%hint Deck den Springer g4.] }
+*

@@ -1,0 +1,16 @@
+[Event "Chigorin Defense: 4.Sc3? Dxd4 5.Le3"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. cxd5 { Weiß löst die Spannung. [%cal Rd5c6] }
+3... Qxd5 { Deine Dame greift d4 an, Sc3 geht erst nach e3. [%cal Gd5d4,Gc6d4] [%hint Nimm mit der Dame.] }
+4. Nc3 { Weiß greift die Dame an und vergisst d4. [%cal Rc3d5] }
+4... Qxd4 { Du nimmst den Bauern. [%cal Gd4d1] [%hint Nimm auf d4.] }
+5. Be3 { Weiß greift die Dame an. [%cal Re3d4] }
+5... Qxd1+ { Du tauschst mit einem Bauern mehr. [%cal Gd1e1] [%hint Tausch die Damen.] }
+6. Rxd1 { Weiß setzt auf Entwicklung. [%cal Rc3b5] }
+6... Bf5 { Du entwickelst dich und deckst c2 mit ab. [%cal Gf5c2] [%hint Entwickle den Damenläufer.] }
+*

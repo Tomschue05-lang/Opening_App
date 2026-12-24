@@ -1,0 +1,24 @@
+[Event "Chigorin Defense: 4.e3 e5 5.d5 Sce7 6.Lxc4"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. Nc3 { Weiß greift d5 noch einmal an. [%cal Rc3d5] }
+3... dxc4 { Du nimmst, denn d4 hat gerade weniger Schutz. [%cal Gd8d4] [%hint Nimm auf c4.] }
+4. e3 { Weiß deckt d4 und greift c4 an. [%cal Rf1c4] }
+4... e5 { Du öffnest die Mitte sofort. [%cal Ge5d4] [%hint Greif d4 mit dem e-Bauern an.] }
+( 4... Be6? { d5 gabelt Läufer und Springer. [%cal Rd4d5] } )
+5. d5 { Weiß weicht mit Tempo aus. [%cal Rd5c6] }
+5... Nce7 { Der Springer geht zum Königsflügel. [%cal Ge7g6] [%hint Zieh den Springer hinter die Bauern.] }
+6. Bxc4 { Weiß holt den Bauern. [%cal Rc4b5] }
+6... Nf6 { Du greifst d5 an. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
+7. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+7... Ng6 { Du deckst e5. [%cal Gg6e5] [%hint Deck den Bauern e5.] }
+8. O-O { Weiß rochiert. [%cal Re3e4] }
+8... Bd6 { Du blockierst d5 und stützt e5. [%cal Gd6e5] [%hint Blockiere den d-Bauern.] }
+( 8... Bb4? { Da4+ greift König und Läufer an. [%cal Rd1a4] } )
+9. e4 { Weiß schließt die Mitte. [%cal Rc1g5] }
+9... O-O { Jetzt spielst du am Königsflügel. [%cal Gg6f4] [%hint Rochiere.] }
+*

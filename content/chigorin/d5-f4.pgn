@@ -1,0 +1,23 @@
+[Event "Chigorin Defense: 4.d5 Se5 5.f4 Sg4 6.e4"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. Nc3 { Weiß greift d5 noch einmal an. [%cal Rc3d5] }
+3... dxc4 { Du nimmst, denn d4 hat gerade weniger Schutz. [%cal Gd8d4] [%hint Nimm auf c4.] }
+4. d5 { Weiß jagt den Springer sofort. [%cal Rd5c6] }
+4... Ne5 { Der Springer deckt c4 und steht in der Mitte. [%cal Ge5c4] [%hint Stell den Springer nach e5.] }
+( 4... Nb4? { Da4+ greift König und Springer an. [%cal Rd1a4] } )
+5. f4 { Weiß jagt den Springer weiter. [%cal Rf4e5] }
+5... Ng4 { Der Springer schaut auf e3 und f2. [%cal Gg4e3,Gg4f2] [%hint Spring in die weiße Hälfte.] }
+6. e4 { Weiß baut eine riesige Mitte. [%cal Rd1g4] }
+6... e5 { Du deckst über die Diagonale den Springer und bremst die Bauern. [%cal Ge5f4,Gc8g4] [%hint Stoß in der Mitte dagegen.] }
+( 6... e6? { Dxg4: Der Läufer c8 deckt g4 nicht mehr. [%cal Rd1g4] } )
+7. f5 { Weiß sperrt deinen Läufer aus. [%cal Rf5c8] }
+( 7. h3? { ...Dh4+ zerreißt die weiße Königsstellung. [%cal Gd8h4] } )
+7... h5 { Du stützt den Springer g4. [%cal Gh5g4] [%hint Deck den Springer mit dem h-Bauern.] }
+8. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+8... Bc5 { Du zielst auf f2. [%cal Gc5f2,Gg4f2] [%hint Ziel auf die Schwäche f2.] }
+*

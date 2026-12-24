@@ -1,0 +1,26 @@
+[Event "Chigorin Defense: 4.e3 e5 5.Sc3 Lb4 6.Ld2 Lxc3 7.Lxc3 exd4 8.Lxd4"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. cxd5 { Weiß löst die Spannung. [%cal Rd5c6] }
+3... Qxd5 { Deine Dame greift d4 an, Sc3 geht erst nach e3. [%cal Gd5d4,Gc6d4] [%hint Nimm mit der Dame.] }
+4. e3 { Weiß deckt d4. [%cal Rb1c3] }
+4... e5 { Du greifst d4 weiter an. [%cal Ge5d4] [%hint Stoß in der Mitte vor.] }
+( 4... Bf5? { Sc3 greift die Dame an, sie verliert Zeit. [%cal Rb1c3] } )
+5. Nc3 { Weiß greift die Dame an. [%cal Rc3d5] }
+5... Bb4 { Du fesselst den Angreifer, die Dame bleibt. [%cal Gb4c3] [%hint Fessle den Springer c3.] }
+6. Bd2 { Weiß löst die Fesselung. [%cal Rd2c3] }
+6... Bxc3 { Du nimmst, sonst muss die Dame weg. [%cal Gc3d2] [%hint Tausch den Springer.] }
+7. Bxc3 { Weiß nimmt mit dem Läufer. [%cal Rc3e5] }
+7... exd4 { Du tauschst in der Mitte. [%cal Gd4c3] [%hint Tausch auf d4.] }
+( 7... Nf6? { dxe5 öffnet die d-Linie, und e5 ist weg. [%cal Rd4e5] } )
+8. Bxd4 { Weiß nimmt mit dem Läufer. [%cal Rd4g7] }
+8... Nxd4 { Du tauschst den Läufer. [%cal Gd4e6] [%hint Nimm den Läufer.] }
+9. Qxd4 { Weiß nimmt mit der Dame. [%cal Rd4d5] }
+9... Qxd4 { Du tauschst die Damen. [%cal Gd4b2] [%hint Tausch die Damen.] }
+10. exd4 { Weiß behält einen Einzelbauern. [%cal Rd4d5] }
+10... Nf6 { Dein Springer kommt nach d5 vor den Bauern. [%cal Gf6d5] [%hint Entwickle den Springer.] }
+*

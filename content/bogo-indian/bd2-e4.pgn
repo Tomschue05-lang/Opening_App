@@ -1,0 +1,21 @@
+[Event "Bogo-Indian Defense: 5.e4? Sxe4 6.a3"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Kontrollier das Feld e4.] }
+2. c4 { Weiß nimmt sich Raum. [%cal Rc4d5] }
+2... e6 { Du öffnest dem Läufer f8 den Weg. [%cal Gf8b4] [%hint Mach Platz für den Königsläufer.] }
+3. Nf3 { Weiß vermeidet Nimzo-Indisch. [%cal Rf3e5] }
+3... Bb4+ { Du gibst Schach und entwickelst dich sofort. [%cal Gb4e1] [%hint Gib Schach mit dem Läufer.] }
+4. Nbd2 { Weiß will das Läuferpaar gewinnen. [%cal Ra2a3] }
+4... b6 { Dein zweiter Läufer kontrolliert bald e4. [%cal Gc8b7] [%hint Bereite den Läufer nach b7 vor.] }
+5. e4 { Weiß greift nach der Mitte, e4 hängt. [%cal Re4e5] }
+5... Nxe4 { Du nimmst: Der Springer d2 ist gefesselt. [%cal Ge4d2] [%hint Nimm den Bauern e4.] }
+( 5... Bxd2+?! { Nach Sxd2 hat Weiß die Mitte und das Läuferpaar. [%cal Rf3d2] } )
+6. a3 { Weiß fragt den Läufer. [%cal Ra3b4] }
+6... Nxd2 { Du tauschst den gefesselten Springer. [%cal Gd2f3] [%hint Tausch auf d2.] }
+7. Bxd2 { Weiß nimmt zurück. [%cal Rd2b4] }
+7... Bxd2+ { Du tauschst weiter ab. [%cal Gd2e1] [%hint Tausch die Läufer.] }
+8. Qxd2 { Weiß nimmt. [%cal Rf1d3] }
+8... Bb7 { Du hast einen gesunden Mehrbauern. [%cal Gb7f3] [%hint Entwickle den Läufer.] }
+*

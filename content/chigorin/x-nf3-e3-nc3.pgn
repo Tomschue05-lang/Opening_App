@@ -1,0 +1,25 @@
+[Event "Chigorin Defense: 4.Sf3 e5 5.e3 exd4 6.exd4 Lg4 7.Sc3 Lxf3"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. cxd5 { Weiß löst die Spannung. [%cal Rd5c6] }
+3... Qxd5 { Deine Dame greift d4 an, Sc3 geht erst nach e3. [%cal Gd5d4,Gc6d4] [%hint Nimm mit der Dame.] }
+4. Nf3 { Weiß deckt d4 mit dem Springer. [%cal Rf3d4] }
+4... e5 { Du greifst d4 noch einmal an. [%cal Ge5d4] [%hint Stoß in der Mitte vor.] }
+( 4... Bg4? { Sc3 greift die Dame an, d5 jagt danach den Springer. [%cal Rb1c3,Rd4d5] } )
+5. e3 { Weiß deckt d4 mit dem Bauern. [%cal Re3d4] }
+5... exd4 { Du tauschst. [%cal Gd4e3] [%hint Tausch auf d4.] }
+6. exd4 { Weiß hat einen Einzelbauern. [%cal Rb1c3] }
+6... Bg4 { Du fesselst den Verteidiger von d4. [%cal Gg4f3,Gc6d4] [%hint Fessle den Springer f3.] }
+7. Nc3 { Weiß greift die Dame an. [%cal Rc3d5] }
+7... Bxf3 { Du antwortest mit einem Gegenangriff auf die Dame. [%cal Gf3d1] [%hint Gegenangriff statt Rückzug.] }
+8. Nxd5 { Weiß nimmt deine Dame. [%cal Rd5c7] }
+8... Bxd1 { Du nimmst seine Dame. [%cal Gd1g4] [%hint Nimm die Dame.] }
+9. Nxc7+ { Weiß gabelt König und Turm. [%cal Rc7e8,Rc7a8] }
+9... Kd7 { Der Springer kommt aus a8 nicht mehr heraus. [%cal Gd7c7] [%hint Schneid dem Springer den Rückweg ab.] }
+10. Nxa8 { Weiß nimmt den Turm. [%cal Ra8c7] }
+10... Bh5 { Dein Läufer ist gerettet, der Springer a8 bleibt gefangen. [%cal Gf8d6] [%hint Rette den Läufer.] }
+*

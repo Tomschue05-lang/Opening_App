@@ -1,0 +1,25 @@
+[Event "Bogo-Indian Defense: 5.Sc3 0-0 6.e3 d6 7.Dc2 Sbd7 8.Ld3 e5 9.0-0 Te8 10.a3?"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Kontrollier das Feld e4.] }
+2. c4 { Weiß nimmt sich Raum. [%cal Rc4d5] }
+2... e6 { Du öffnest dem Läufer f8 den Weg. [%cal Gf8b4] [%hint Mach Platz für den Königsläufer.] }
+3. Nf3 { Weiß vermeidet Nimzo-Indisch. [%cal Rf3e5] }
+3... Bb4+ { Du gibst Schach und entwickelst dich sofort. [%cal Gb4e1] [%hint Gib Schach mit dem Läufer.] }
+4. Bd2 { Weiß stellt den Läufer dazwischen. [%cal Rd2b4] }
+4... a5 { Du deckst den Läufer. Schlägt Weiß, bekommst du die a-Linie. [%cal Ga5b4,Ga8a5] [%hint Deck den Läufer mit dem a-Bauern.] }
+5. Nc3 { Weiß deckt sich mit dem Springer. [%cal Rc3e4] }
+5... O-O { Du rochierst. [%cal Gf8e8] [%hint Rochiere.] }
+6. e3 { Weiß baut ruhig auf. [%cal Rf1d3] }
+( 6. e4? { ...Lxc3 Lxc3 Sxe4: Der Springer c3 war der einzige Verteidiger. [%cal Gb4c3,Gf6e4] } )
+6... d6 { Du bereitest ...e5 vor. [%cal Ge6e5] [%hint Bereite ...e5 vor.] }
+7. Qc2 { Weiß will e4 spielen. [%cal Rc2e4] }
+7... Nbd7 { Der Springer stützt ...e5. [%cal Gd7e5] [%hint Stütz den Vorstoß ...e5.] }
+8. Bd3 { Weiß zielt auf h7. [%cal Rd3h7] }
+8... e5 { Du drohst ...e4 mit Gabel. [%cal Ge5e4] [%hint Stoß in der Mitte vor.] }
+9. O-O { Weiß rochiert. [%cal Rf1d1] }
+9... Re8 { Jetzt droht ...e4 wirklich. [%cal Ge5e4,Ge8e5] [%hint Stütz den e-Bauern mit dem Turm.] }
+10. a3 { Weiß fragt den Läufer und übersieht die Gabel. [%cal Ra3b4] }
+10... Bxc3 { Du beseitigst den Verteidiger von e4. [%cal Ge5e4] [%hint Nimm den Springer c3.] }
+*

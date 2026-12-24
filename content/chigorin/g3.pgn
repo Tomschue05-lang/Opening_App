@@ -1,0 +1,20 @@
+[Event "Chigorin Defense: 3.g3 dxc4 4.Lg2 Sxd4 5.Da4+? Ld7"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. g3 { Weiß will den Läufer nach g2 stellen. [%cal Rf1g2] }
+3... dxc4 { Du nimmst c4, d4 steht allein. [%cal Gd8d4] [%hint Nimm auf c4.] }
+4. Bg2 { Weiß entwickelt sich und opfert d4. [%cal Rg2c6] }
+4... Nxd4 { Du nimmst mit dem Springer. [%cal Gd4c2] [%hint Nimm auf d4 mit dem Springer.] }
+( 4... Qxd4? { Lxc6+ gewinnt die Dame: Sie steht ohne Deckung auf d4. [%cal Rg2c6,Rd1d4] } )
+5. Qa4+ { Weiß gibt Schach und schaut auf c4. [%cal Ra4c4,Ra4d4] }
+5... Bd7 { Du entwickelst dich gegen die Dame. [%cal Gd7a4] [%hint Stell den Läufer dazwischen.] }
+6. Qxc4 { Weiß greift d4 an. [%cal Rc4d4] }
+6... Bb5 { Du greifst die Dame an, c2 bleibt bedroht. [%cal Gb5c4,Gd4c2] [%hint Greif die Dame an.] }
+7. Qc3 { Weiß deckt c2 und greift d4 an. [%cal Rc3d4] }
+( 7. Qb4? { ...Sc2+ greift König und Dame an. [%cal Gd4c2] } )
+7... e5 { Du deckst den Springer fest. [%cal Ge5d4] [%hint Deck den Springer.] }
+*

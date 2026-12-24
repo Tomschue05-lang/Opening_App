@@ -1,0 +1,22 @@
+[Event "Chigorin Defense: 4.d5 Se5 5.Sf3 Sxf3+ 6.exf3"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. Nc3 { Weiß greift d5 noch einmal an. [%cal Rc3d5] }
+3... dxc4 { Du nimmst, denn d4 hat gerade weniger Schutz. [%cal Gd8d4] [%hint Nimm auf c4.] }
+4. d5 { Weiß jagt den Springer sofort. [%cal Rd5c6] }
+4... Ne5 { Der Springer deckt c4 und steht in der Mitte. [%cal Ge5c4] [%hint Stell den Springer nach e5.] }
+( 4... Nb4? { Da4+ greift König und Springer an. [%cal Rd1a4] } )
+5. Nf3 { Weiß will sofort tauschen. [%cal Rf3e5] }
+5... Nxf3+ { Du nimmst mit Schach. [%cal Gf3e1] [%hint Tausch mit Schach.] }
+6. exf3 { Weiß öffnet die e-Linie, hat aber einen Doppelbauern. [%cal Rf1c4] }
+6... e5 { Du bekommst deinen Platz in der Mitte. [%cal Ge5d4] [%hint Stell den e-Bauern in die Mitte.] }
+7. Bxc4 { Weiß holt c4. [%cal Rc4b5] }
+7... Bd6 { Du stützt e5 und blockierst d5. [%cal Gd6e5] [%hint Blockiere den d-Bauern.] }
+( 7... Bb4? { Da4+ greift König und Läufer an. [%cal Rd1a4] } )
+8. O-O { Weiß rochiert. [%cal Rf3f4] }
+8... Ne7 { Der Springer lässt dem f-Bauern Platz. [%cal Gf7f5] [%hint Entwickle den Springer hinter die Bauern.] }
+*

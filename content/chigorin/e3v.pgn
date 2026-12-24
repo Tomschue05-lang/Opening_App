@@ -1,0 +1,19 @@
+[Event "Chigorin Defense: 3.e3 e5 4.dxe5 d4 5.exd4"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. e3 { Weiß stützt d4 und sperrt seinen Läufer ein. [%cal Re3d4] }
+3... e5 { Du nutzt das sofort in der Mitte. [%cal Ge5d4] [%hint Stoß in der Mitte vor.] }
+4. dxe5 { Weiß nimmt. [%cal Rd1d5] }
+4... d4 { Du öffnest Linien für deine Figuren. [%cal Gd4e3] [%hint Schieb den d-Bauern vor.] }
+5. exd4 { Weiß nimmt noch einmal. [%cal Rd4c5] }
+5... Qxd4 { Du nimmst mit der Dame. [%cal Gd4e5] [%hint Nimm mit der Dame.] }
+( 5... Nxd4?! { Le3 greift d4 an und gewinnt Zeit. [%cal Rc1e3] } )
+6. Qxd4 { Weiß tauscht. [%cal Rd4a7] }
+6... Nxd4 { Du drohst ...Sc2+. [%cal Gd4c2] [%hint Nimm mit dem Springer.] }
+7. Bd3 { Weiß deckt c2. [%cal Rd3c2] }
+7... Bg4 { Du nimmst Weiß die Felder e2 und d1. [%cal Gg4d1,Gg4e2] [%hint Entwickle den Läufer aktiv.] }
+*

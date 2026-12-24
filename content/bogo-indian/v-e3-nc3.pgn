@@ -1,0 +1,19 @@
+[Event "Bogo-Indian Defense: 3.e3 Lb4+ 4.Sc3 b6"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Kontrollier das Feld e4.] }
+2. c4 { Weiß nimmt sich Raum. [%cal Rc4d5] }
+2... e6 { Du öffnest dem Läufer f8 den Weg. [%cal Gf8b4] [%hint Mach Platz für den Königsläufer.] }
+3. e3 { Weiß baut ruhig auf. [%cal Rf1d3] }
+3... Bb4+ { Du gibst Schach. [%cal Gb4e1] [%hint Gib Schach mit dem Läufer.] }
+4. Nc3 { Weiß stellt den Springer dazwischen. [%cal Rc3e4] }
+4... b6 { Du kämpfst um e4 und g2. [%cal Gc8b7] [%hint Bereite den Läufer nach b7 vor.] }
+5. Bd3 { Weiß lässt g2 ungedeckt. [%cal Rd3e4] }
+5... Bb7 { Du greifst g2 an. [%cal Gb7g2] [%hint Stell den Läufer auf die lange Diagonale.] }
+6. Nf3 { Weiß schließt die Diagonale. [%cal Rf3e5] }
+( 6. Bd2? { ...Lxg2 gewinnt Bauer und Turm h1. [%cal Gb7g2] } )
+6... O-O { Du rochierst. [%cal Gf8e8] [%hint Rochiere.] }
+7. Bd2 { Weiß verhindert den Doppelbauern. [%cal Rd2c3] }
+7... d6 { Du stützt e5 und c5. [%cal Gd6e5] [%hint Stell den d-Bauern auf ein dunkles Feld.] }
+*

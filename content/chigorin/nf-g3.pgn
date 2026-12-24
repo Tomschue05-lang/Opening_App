@@ -1,0 +1,18 @@
+[Event "Chigorin Defense: 4.g3 Lxf3 5.exf3 e5"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. Nf3 { Weiß deckt d4. [%cal Rf3d4] }
+3... Bg4 { Du fesselst den Verteidiger. [%cal Gg4f3,Gc6d4] [%hint Fessle den Springer f3.] }
+4. g3 { Weiß lässt sich die Bauern verdoppeln. [%cal Rf1g2] }
+4... Bxf3 { Du tauschst sofort. [%cal Gf3h1] [%hint Tausch auf f3.] }
+5. exf3 { Weiß nimmt, d4 verliert seinen Bauernschutz. [%cal Rc4d5] }
+5... e5 { Du greifst d4 an. [%cal Ge5d4] [%hint Stoß in der Mitte vor.] }
+6. dxe5 { Weiß nimmt. [%cal Rd1d5] }
+6... dxc4 { Du nimmst c4 und bietest den Damentausch an. [%cal Gd8d1] [%hint Nimm auf c4.] }
+7. Qxd8+ { Weiß tauscht. [%cal Rd8e8] }
+7... Rxd8 { Dein Turm beherrscht die d-Linie. [%cal Gd8d1] [%hint Nimm mit dem Turm.] }
+*

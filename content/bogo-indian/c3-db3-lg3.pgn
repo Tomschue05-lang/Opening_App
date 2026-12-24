@@ -1,0 +1,22 @@
+[Event "Bogo-Indian Defense: 5.Db3 c5 6.a3 La5"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Kontrollier das Feld e4.] }
+2. c4 { Weiß nimmt sich Raum. [%cal Rc4d5] }
+2... e6 { Du öffnest dem Läufer f8 den Weg. [%cal Gf8b4] [%hint Mach Platz für den Königsläufer.] }
+3. Nf3 { Weiß vermeidet Nimzo-Indisch. [%cal Rf3e5] }
+3... Bb4+ { Du gibst Schach und entwickelst dich sofort. [%cal Gb4e1] [%hint Gib Schach mit dem Läufer.] }
+4. Nc3 { Weiß stellt den Springer dazwischen, das ist jetzt Nimzo-Indisch. [%cal Rc3e4] }
+4... b6 { Du kämpfst mit dem Läufer b7 um e4. [%cal Gc8b7] [%hint Bereite den Läufer nach b7 vor.] }
+5. Qb3 { Weiß greift den Läufer an. [%cal Rb3b4] }
+5... c5 { Du deckst ihn und greifst d4 an. [%cal Gc5d4,Gc5b4] [%hint Deck den Läufer mit dem c-Bauern.] }
+6. a3 { Weiß fragt den Läufer. [%cal Ra3b4] }
+6... Ba5 { Du hältst die Fesselung. [%cal Ga5c3] [%hint Halt die Fesselung.] }
+7. Bg5 { Weiß fesselt den Springer. [%cal Rg5f6] }
+7... h6 { Du fragst den Läufer. [%cal Gh6g5] [%hint Vertreib den Läufer.] }
+8. Bh4 { Weiß hält die Fesselung. [%cal Rh4f6] }
+8... g5 { Du löst sie auf. [%cal Gg5h4] [%hint Vertreib den Läufer endgültig.] }
+9. Bg3 { Der Läufer weicht aus. [%cal Rg3b8] }
+9... Ne4 { Drei Figuren greifen c3 an. [%cal Ge4c3,Ga5c3] [%hint Besetz das Feld e4.] }
+*

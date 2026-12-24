@@ -1,0 +1,19 @@
+[Event "Bogo-Indian Defense: 3.g3 Lb4+ 4.Sd2 c5"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Kontrollier das Feld e4.] }
+2. c4 { Weiß nimmt sich Raum. [%cal Rc4d5] }
+2... e6 { Du öffnest dem Läufer f8 den Weg. [%cal Gf8b4] [%hint Mach Platz für den Königsläufer.] }
+3. g3 { Weiß spielt Katalanisch. [%cal Rf1g2] }
+3... Bb4+ { Du gibst auch hier Schach. [%cal Gb4e1] [%hint Gib Schach mit dem Läufer.] }
+4. Nd2 { Weiß stellt den Springer dazwischen. [%cal Ra2a3] }
+4... c5 { Ohne Sf3 ist d4 schwach. [%cal Gc5d4] [%hint Greif d4 mit dem c-Bauern an.] }
+5. a3 { Weiß fragt den Läufer. [%cal Ra3b4] }
+5... Bxd2+ { Du tauschst. [%cal Gd2e1] [%hint Tausch auf d2.] }
+( 5... Ba5? { dxc5: Der Läufer hat den Bauern c5 im Stich gelassen. [%cal Rd4c5] } )
+6. Qxd2 { Weiß nimmt mit der Dame. [%cal Rd2d4] }
+6... cxd4 { Du nimmst d4. [%cal Gb8c6] [%hint Nimm auf d4.] }
+7. Nf3 { Weiß greift d4 an. [%cal Rf3d4] }
+7... Nc6 { Du deckst d4. [%cal Gc6d4] [%hint Deck den Bauern d4.] }
+*

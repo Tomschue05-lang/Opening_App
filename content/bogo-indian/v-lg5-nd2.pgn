@@ -1,0 +1,22 @@
+[Event "Bogo-Indian Defense: 3.Lg5 Lb4+ 4.Sd2 h6 5.Lh4 c5"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Kontrollier das Feld e4.] }
+2. c4 { Weiß nimmt sich Raum. [%cal Rc4d5] }
+2... e6 { Du öffnest dem Läufer f8 den Weg. [%cal Gf8b4] [%hint Mach Platz für den Königsläufer.] }
+3. Bg5 { Weiß fesselt, bevor er sich deckt. [%cal Rg5f6] }
+3... Bb4+ { Du gibst Schach. [%cal Gb4e1] [%hint Gib Schach mit dem Läufer.] }
+4. Nd2 { Weiß vermeidet den Doppelbauern. [%cal Ra2a3] }
+4... h6 { Du fragst den Läufer. [%cal Gh6g5] [%hint Vertreib den Läufer.] }
+5. Bh4 { Weiß hält die Fesselung. [%cal Rh4f6] }
+5... c5 { Du greifst d4 an. [%cal Gc5d4] [%hint Greif d4 mit dem c-Bauern an.] }
+6. a3 { Weiß fragt den Läufer. [%cal Ra3b4] }
+6... Bxd2+ { Du tauschst. [%cal Gd2e1] [%hint Tausch auf d2.] }
+( 6... Ba5? { dxc5 gewinnt einen Bauern. [%cal Rd4c5] } )
+7. Qxd2 { Weiß nimmt mit der Dame. [%cal Rd4c5] }
+7... g5 { Du löst zuerst die Fesselung. [%cal Gg5h4] [%hint Vertreib den Läufer endgültig.] }
+( 7... O-O? { dxc5 gewinnt einen Bauern, denn dein Springer f6 bleibt gefesselt. [%cal Rd4c5] } )
+8. Bg3 { Der Läufer weicht aus. [%cal Rg3b8] }
+8... Ne4 { Du greifst Dame und Läufer an. [%cal Ge4d2,Ge4g3] [%hint Spring mit Doppelangriff nach e4.] }
+*

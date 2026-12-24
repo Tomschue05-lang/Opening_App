@@ -1,0 +1,21 @@
+[Event "Chigorin Defense: 5.e4 Lg4 6.e5 Sd5 7.Lxc4"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. Nc3 { Weiß greift d5 noch einmal an. [%cal Rc3d5] }
+3... dxc4 { Du nimmst, denn d4 hat gerade weniger Schutz. [%cal Gd8d4] [%hint Nimm auf c4.] }
+4. Nf3 { Weiß deckt d4. [%cal Rf3d4] }
+4... Nf6 { Du bremst den Vorstoß e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+( 4... Bg4? { Nach d5 und Se5 hängt der Läufer g4. [%cal Rd4d5,Rf3e5] } )
+5. e4 { Weiß nimmt sich die ganze Mitte. [%cal Rf1c4] }
+5... Bg4 { Du fesselst den Verteidiger von d4. [%cal Gg4f3,Gc6d4] [%hint Fessle den Springer f3.] }
+6. e5 { Weiß vertreibt den Springer. [%cal Re5f6] }
+6... Nd5 { Der Springer bekommt ein starkes Feld. [%cal Gd5c3] [%hint Stell den Springer nach d5.] }
+7. Bxc4 { Weiß greift d5 an. [%cal Rc4d5] }
+7... e6 { Du stützt den Springer dauerhaft. [%cal Ge6d5] [%hint Deck den Springer d5.] }
+8. O-O { Weiß rochiert. [%cal Rc3e4] }
+8... Be7 { Du machst die Rochade fertig. [%cal Ge8g8] [%hint Bereite die Rochade vor.] }
+*

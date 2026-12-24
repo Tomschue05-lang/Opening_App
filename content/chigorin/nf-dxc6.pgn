@@ -1,0 +1,21 @@
+[Event "Chigorin Defense: 4.cxd5 Lxf3 5.dxc6 Lxc6"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. Nf3 { Weiß deckt d4. [%cal Rf3d4] }
+3... Bg4 { Du fesselst den Verteidiger. [%cal Gg4f3,Gc6d4] [%hint Fessle den Springer f3.] }
+4. cxd5 { Weiß greift den Springer an. [%cal Rd5c6] }
+4... Bxf3 { Du nimmst zuerst auf f3. [%cal Gf3d5] [%hint Schlag zuerst auf f3.] }
+5. dxc6 { Weiß nimmt den Springer statt des Läufers. [%cal Rc6b7] }
+5... Bxc6 { Dein Läufer beherrscht die lange Diagonale. [%cal Gc6g2] [%hint Nimm mit dem Läufer.] }
+6. Nc3 { Weiß bereitet e4 vor. [%cal Re2e4] }
+6... Nf6 { Du bremst e4. [%cal Gf6e4,Gc6e4] [%hint Kontrollier das Feld e4.] }
+7. f3 { Weiß will e4 erzwingen. [%cal Re2e4] }
+7... e5 { Du öffnest die Mitte, bevor Weiß fertig ist. [%cal Ge5d4] [%hint Stoß in der Mitte vor.] }
+8. dxe5 { Weiß nimmt. [%cal Re5f6] }
+( 8. e4? { ...exd4: Du gewinnst den Bauern und öffnest die Mitte. [%cal Ge5d4] } )
+8... Nd7 { Du holst e5 in Ruhe zurück und planst ...Lc5. [%cal Gd7e5,Gf8c5] [%hint Zieh den Springer zurück gegen e5.] }
+*

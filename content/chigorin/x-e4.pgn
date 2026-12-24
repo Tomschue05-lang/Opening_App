@@ -1,0 +1,17 @@
+[Event "Chigorin Defense: 4.e4? Dxd4"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. cxd5 { Weiß löst die Spannung. [%cal Rd5c6] }
+3... Qxd5 { Deine Dame greift d4 an, Sc3 geht erst nach e3. [%cal Gd5d4,Gc6d4] [%hint Nimm mit der Dame.] }
+4. e4 { Weiß greift die Dame an, d4 fällt. [%cal Re4d5] }
+4... Qxd4 { Du nimmst den Bauern. [%cal Gd4d1] [%hint Nimm auf d4.] }
+5. Qxd4 { Weiß tauscht. [%cal Rd4g7] }
+5... Nxd4 { Du drohst ...Sc2+. [%cal Gd4c2] [%hint Nimm mit dem Springer.] }
+6. Bd3 { Weiß deckt c2. [%cal Rd3c2] }
+( 6. Be3? { ...Sc2+ gabelt König und Turm. [%cal Gd4c2] } )
+6... e5 { Dein Springer steht fest, der Bauer bleibt. [%cal Ge5d4] [%hint Stütz den Springer.] }
+*

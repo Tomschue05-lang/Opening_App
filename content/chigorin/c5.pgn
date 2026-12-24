@@ -1,0 +1,15 @@
+[Event "Chigorin Defense: 3.c5 e5 4.dxe5 Sxe5 5.Dxd5? Dxd5"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. c5 { Weiß nimmt den Druck von d5. [%cal Rb2b4] }
+3... e5 { Du greifst das Fundament von c5 an. [%cal Ge5d4] [%hint Greif d4 an.] }
+4. dxe5 { Weiß nimmt. [%cal Re5e6] }
+( 4. Nf3?! { ...exd4 Sxd4 Lxc5 gewinnt einen Bauern. [%cal Ge5d4,Gf8c5] } )
+4... Nxe5 { Du nimmst zurück. [%cal Gf8c5] [%hint Nimm mit dem Springer.] }
+5. Qxd5 { Weiß greift d5 und übersieht deine Dame. [%cal Rd5e5] }
+5... Qxd5 { Deine Dame deckt d5. [%cal Gd5c5] [%hint Nimm die Dame.] }
+*

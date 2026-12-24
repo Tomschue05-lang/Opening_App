@@ -1,0 +1,22 @@
+[Event "Chigorin Defense: 5.e3 e5 6.dxe5 Dxd1+ 7.Sxd1 Sg4"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. Nc3 { Weiß greift d5 noch einmal an. [%cal Rc3d5] }
+3... dxc4 { Du nimmst, denn d4 hat gerade weniger Schutz. [%cal Gd8d4] [%hint Nimm auf c4.] }
+4. Nf3 { Weiß deckt d4. [%cal Rf3d4] }
+4... Nf6 { Du bremst den Vorstoß e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+( 4... Bg4? { Nach d5 und Se5 hängt der Läufer g4. [%cal Rd4d5,Rf3e5] } )
+5. e3 { Weiß will c4 ruhig zurückholen. [%cal Rf1c4] }
+5... e5 { Du stößt sofort in der Mitte vor. [%cal Ge5d4] [%hint Öffne die Mitte.] }
+6. dxe5 { Weiß nimmt und öffnet die d-Linie. [%cal Re5f6] }
+6... Qxd1+ { Du nimmst Weiß die Rochade. [%cal Gd1e1] [%hint Tausch die Damen.] }
+( 6... Nxe5? { Nach dem Damentausch auf d8 nimmt Sxe5, eine Figur ist weg. [%cal Rd1d8,Rf3e5] } )
+7. Nxd1 { Weiß nimmt zurück. [%cal Rf1c4] }
+7... Ng4 { Zwei Springer greifen e5 an. [%cal Gg4e5,Gc6e5] [%hint Greif e5 noch einmal an.] }
+8. Bxc4 { Weiß holt c4. [%cal Rc4f7] }
+8... Ngxe5 { Du holst e5 und greifst c4 an. [%cal Ge5c4,Ge5f3] [%hint Nimm auf e5.] }
+*
