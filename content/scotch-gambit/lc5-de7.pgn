@@ -1,29 +1,33 @@
 [Event "Scotch Gambit: 4...Lc5 5.c3 Sf6 6.e5 De7?"]
 [Result "*"]
 
-1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
-1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+1. e4 { Du nimmst die Mitte und öffnest dem Lf1 den Weg nach c4. [%cal Gf1c4] [%hint Welcher Bauer öffnet Läufer und Dame zugleich?] }
+1... e5 { Schwarz hält in der Mitte dagegen. }
+2. Nf3 { Du greifst e5 an und bereitest d4 vor. [%cal Gf3e5,Gd2d4] [%hint Greif e5 an und hilf deinem nächsten Bauernstoß.] }
 2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
-3. d4 { Du öffnest sofort die Mitte. [%cal Gd4e5] [%hint Stoß mit dem Damenbauern vor.] }
-3... exd4 { Schwarz nimmt den Bauern. [%cal Re5d4] }
-4. Bc4 { Das Gambit: Du entwickelst mit Blick auf f7, statt gleich d4 zurückzuholen. [%cal Gc4f7] [%hint Entwickle weiter, statt zurückzunehmen.] }
-4... Bc5 { Schwarz verteidigt den Bauern d4. [%cal Rc5d4] }
-5. c3 { Du greifst d4 an und willst die ganze Mitte. [%cal Gc3d4] [%hint Greif den Bauern d4 noch einmal an.] }
-( 5. Bxf7+? { 5...Kxf7 kostet eine Figur, denn der Lc5 ist nicht mit Schach zu holen. Spiel erst 5.c3. [%cal Re8f7] } )
-5... Nf6 { Die stärkste Antwort: Schwarz greift e4 an. [%cal Rf6e4] }
-6. e5 { Du greifst den Springer an. [%cal Ge5f6] [%hint Greif den Springer mit dem Bauern an.] }
-( 6. O-O?! { 6...Sxe4 nimmt den zweiten Bauern. Greif mit 6.e5 den Springer an. [%cal Rf6e4] } )
-6... Qe7 { Schwarz fesselt den e-Bauern, verliert aber Zeit. [%cal Re7e5] }
-7. cxd4 { Du nimmst die Mitte und greifst den Lc5 an. [%cal Gd4c5] [%hint Hol den Bauern in der Mitte zurück.] }
-7... Bb4+ { Schwarz rettet den Läufer mit Schach. [%cal Rb4e1] }
-8. Nc3 { Du blockst mit Entwicklung. [%cal Gc3e4] [%hint Block das Schach mit einer Figur.] }
-( 8. Bd2?! { 8...Se4 tauscht Figuren und erleichtert Schwarz das Spiel. Block mit 8.Sc3. [%cal Rf6e4] } )
-8... Ne4 { Der Springer greift c3 an. [%cal Re4c3] }
-( 8... O-O? { 9.0-0 beendet die Fesselung, danach gewinnt exf6 eine Figur. [%cal Ge1g1] } )
-9. Qc2 { Du greifst den Se4 an und deckst c3. [%cal Gc2e4,Gc2c3] [%hint Greif den Springer mit der Dame an.] }
-9... Nxc3 { Schwarz tauscht. [%cal Re4c3] }
-10. bxc3 { Du nimmst zurück und greifst den Lb4 an. [%cal Gc3b4] [%hint Nimm mit dem Bauern zurück.] }
-10... Ba3 { Der Läufer sucht den Tausch. [%cal Ra3c1] }
-11. O-O { Du hast die ganze Mitte und mehr Figuren im Spiel. [%cal Gf1e1] [%hint Bring den König in Sicherheit.] }
+3. d4 { Du öffnest die Mitte, bevor Schwarz fertig entwickelt ist. [%cal Gd4e5] [%hint Welcher Stoß fordert e5 sofort heraus?] }
+3... exd4 { Schwarz nimmt. Der Bauer d4 wird jetzt dein Ziel, aber er läuft nicht weg. [%csl Yd4] }
+4. Bc4 { Du nimmst d4 noch nicht zurück, sondern zielst auf f7. c3 oder e5 kommt, wenn es trifft. [%cal Gc4f7] [%hint Welche Figur trifft den schwächsten Punkt am schwarzen König?] }
+( 4. Nxd4 { Auch gut: Das ist die normale Schottische Partie, ohne Gambit. } )
+4... Bc5 { Schwarz deckt d4 mit dem Läufer. [%cal Rc5d4] }
+5. c3 { Jetzt trifft c3: Nimmt Schwarz, öffnet sich die d-Linie. Sonst baust du die Mitte. [%cal Gc3d4] [%hint Welcher Bauer fordert d4 heraus?] }
+( 5. Bxf7+?? { 5...Kxf7 kostet eine Figur: Der d4-Bauer versperrt deiner Dame den Weg nach d5. [%cal Re8f7] } )
+( 5. O-O { Spielbar, aber etwas ungenauer: Du rochierst und spielst c3 später. } )
+5... Nf6 { Die stärkste Antwort: Schwarz greift e4 an, statt auf c3 zu nehmen. [%cal Rf6e4] }
+6. e5 { Wie gegen 4...Sf6: Der Stoß jagt den Springer. [%cal Ge5f6] [%hint Dein e4 ist angegriffen. Kann er selbst angreifen?] }
+( 6. O-O { Spielbar, aber etwas ungenauer: 6...Sxe4 holt noch einen Bauern. } )
+( 6. cxd4 { Auch gut: Du nimmst sofort mit Tempo gegen den Lc5. } )
+6... Qe7 { Schwarz fesselt den e-Bauern, stellt die Dame aber vor den König. [%cal Re7e5] }
+7. cxd4 { e5 bleibt gedeckt, und du triffst den Lc5 mit Tempo. [%cal Gd4c5] [%hint Hol die Mitte so, dass du etwas angreifst.] }
+( 7. O-O { Auch gut, aber 7...Sxe5 nimmt den Bauern. [%cal Rc6e5] } )
+7... Bb4+ { Der Läufer rettet sich mit Schach. [%cal Rb4e1] }
+8. Nc3 { Du blockst mit Entwicklung. [%cal Gc3d5] [%hint Block das Schach mit einer Figur, die ins Spiel will.] }
+( 8. Bd2?! { 8...Se4 tauscht Figuren und erleichtert Schwarz das Spiel. [%cal Rf6e4] } )
+8... Ne4 { Der Springer greift den gefesselten Sc3 an. [%cal Re4c3] }
+( 8... O-O? { 9.0-0 beendet die Fesselung von e5, dann gewinnt exf6 eine Figur. [%cal Ge5f6] } )
+9. Qc2 { Ein Zug, zwei Aufgaben: Se4 angreifen und Sc3 decken. [%cal Gc2e4,Gc2c3] [%hint Welche Figur kann angreifen und zugleich c3 decken?] }
+9... Nxc3 { Schwarz tauscht. }
+10. bxc3 { Du nimmst zurück, und der Bauer trifft den Lb4. [%cal Gc3b4] [%hint Nimm so zurück, dass gleich etwas angegriffen ist.] }
+10... Ba3 { Der Läufer sucht den Abtausch. [%cal Ra3c1] }
+11. O-O { Du lässt den Tausch zu: Deine Mitte zählt mehr als der Lc1. [%csl Gd4,Ge5] [%hint Was fehlt noch, bevor beide Türme mitspielen?] }
 *

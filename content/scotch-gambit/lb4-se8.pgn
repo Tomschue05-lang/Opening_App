@@ -1,37 +1,41 @@
 [Event "Scotch Gambit: 4...Lb4+ 5.c3 mit 9...Se8?: Mattangriff"]
 [Result "*"]
 
-1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
-1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+1. e4 { Du nimmst die Mitte und öffnest dem Lf1 den Weg nach c4. [%cal Gf1c4] [%hint Welcher Bauer öffnet Läufer und Dame zugleich?] }
+1... e5 { Schwarz hält in der Mitte dagegen. }
+2. Nf3 { Du greifst e5 an und bereitest d4 vor. [%cal Gf3e5,Gd2d4] [%hint Greif e5 an und hilf deinem nächsten Bauernstoß.] }
 2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
-3. d4 { Du öffnest sofort die Mitte. [%cal Gd4e5] [%hint Stoß mit dem Damenbauern vor.] }
-3... exd4 { Schwarz nimmt den Bauern. [%cal Re5d4] }
-4. Bc4 { Das Gambit: Du entwickelst mit Blick auf f7, statt gleich d4 zurückzuholen. [%cal Gc4f7] [%hint Entwickle weiter, statt zurückzunehmen.] }
-4... Bb4+ { Ein Schach, das dir hilft: Der Läufer wird gleich angegriffen. [%cal Rb4e1] }
-5. c3 { Du blockst das Schach und greifst den Läufer an. [%cal Gc3b4] [%hint Block das Schach mit einem Bauern.] }
+3. d4 { Du öffnest die Mitte, bevor Schwarz fertig entwickelt ist. [%cal Gd4e5] [%hint Welcher Stoß fordert e5 sofort heraus?] }
+3... exd4 { Schwarz nimmt. Der Bauer d4 wird jetzt dein Ziel, aber er läuft nicht weg. [%csl Yd4] }
+4. Bc4 { Du nimmst d4 noch nicht zurück, sondern zielst auf f7. c3 oder e5 kommt, wenn es trifft. [%cal Gc4f7] [%hint Welche Figur trifft den schwächsten Punkt am schwarzen König?] }
+( 4. Nxd4 { Auch gut: Das ist die normale Schottische Partie, ohne Gambit. } )
+4... Bb4+ { Schwarz gibt Schach, stellt den Läufer aber angreifbar hin. [%cal Rb4e1] }
+5. c3 { Auch hier trifft c3: Es blockt das Schach und greift den Läufer an. [%cal Gc3b4] [%hint Welcher Bauer blockt und greift zugleich an?] }
+( 5. Nbd2?! { 5...Sf6 entwickelt, und Schwarz behält den Bauern d4 bequem. } )
 5... dxc3 { Schwarz nimmt weiter Bauern. [%cal Rd4c3] }
-6. O-O { Du rochierst, denn Tempo zählt mehr als der Bauer. [%hint Bring den König in Sicherheit.] }
+6. O-O { Du rochierst statt zu nehmen: Entwicklung zählt jetzt mehr als Bauern. [%hint Was ist jetzt wichtiger als der Bauer c3?] }
+( 6. bxc3 { Auch gut: Du nimmst den Bauern und opferst weniger. } )
 6... cxb2 { Schwarz nimmt den dritten Bauern. [%cal Rc3b2] }
-7. Bxb2 { Zwei Läufer zielen auf den schwarzen König. [%cal Gb2g7,Gc4f7] [%hint Nimm mit dem Läufer zurück.] }
-7... Nf6 { Schwarz schließt die lange Diagonale. [%cal Rf6e4] }
-8. Ng5 { Du greifst f7 zweimal an. [%cal Gg5f7,Gc4f7] [%hint Greif f7 ein zweites Mal an.] }
+7. Bxb2 { Dafür bekommst du zwei Läufer, die auf den Königsflügel zielen. [%cal Gb2g7,Gc4f7] [%hint Nimm so zurück, dass eine lange Diagonale dir gehört.] }
+7... Nf6 { Schwarz verstellt die lange Diagonale. [%cal Rf6e4] }
+8. Ng5 { Springer und Läufer greifen f7 zusammen an. [%cal Gg5f7,Gc4f7] [%hint Welche Figur kann dem Läufer auf f7 helfen?] }
+( 8. e5 { Auch gut: Du jagst den Verteidiger sofort. } )
 8... O-O { Schwarz deckt f7 mit dem Turm. [%cal Rf8f7] }
 ( 8... d5? { 9.exd5 öffnet die e-Linie, und der schwarze König steht noch in der Mitte. [%cal Ge4d5] } )
-9. e5 { Du greifst den Verteidiger auf f6 an. [%cal Ge5f6] [%hint Vertreib den Springer.] }
-( 9. Nxf7? { 9...Txf7 10.Lxf7+ Kxf7 tauscht deine Angreifer ab. Spiel 9.e5. [%cal Rf8f7] } )
-( 9. Qb3? { 9...De7 deckt f7, und dein Angriff stockt. Spiel 9.e5. [%cal Rd8e7] } )
-9... Ne8 { Der natürliche Rückzug verliert: Die Diagonale zum Königsflügel ist frei. [%cal Rf6e8] }
-10. Qh5 { Du drohst Dxh7 matt und greifst f7 zum dritten Mal an. [%cal Gh5h7,Gh5f7] [%hint Bring die Dame in den Angriff.] }
-( 10. Nxf7? { 10...Txf7 11.Lxf7+ Kxf7 tauscht deine Angreifer ab. Bring zuerst mit 10.Dh5 die Dame. [%cal Rf8f7] } )
-10... h6 { Schwarz greift den Springer an. [%cal Rh6g5] }
-11. Nxf7 { Der Springer greift die Dame an und droht Sxh6 mit Doppelschach. [%cal Gf7d8,Gf7h6] [%hint Schlag auf f7 mit dem Springer.] }
-( 11. Bxf7+?! { 11...Kh8 gibt Schwarz mehr Zeit. Schlag mit dem Springer: 11.Sxf7. [%cal Rg8h8] } )
-11... Rxf7 { Schwarz opfert den Turm. [%cal Rf8f7] }
-( 11... Qe7? { 12.Sxh6+ Kh7 13.Sg4 matt: Die Dame gibt Schach, und der König hat kein Feld. [%cal Gf7h6] } )
-12. Qxf7+ { Die Dame dringt mit Schach ein. [%cal Gf7g8] [%hint Nimm den Turm mit der Dame.] }
-12... Kh7 { Der König hat fast keine Felder. [%cal Rg8h7] }
-13. Qg8+ { Du treibst den König nach vorn. [%cal Gg8h7] [%hint Gib Schach von hinten.] }
-13... Kg6 { Der einzige Zug: Der König muss heraus. [%cal Rh7g6] }
-14. Bd3+ { Der König verlässt seine letzte Deckung, Matt folgt in wenigen Zügen. [%cal Gd3g6] [%hint Gib mit dem Läufer Schach.] }
+9. e5 { Der Sf6 verstellt deine Diagonale und deckt h7. Also muss er weg. [%cal Ge5f6] [%hint Wer verteidigt den schwarzen König am besten? Vertreib ihn.] }
+( 9. Nxf7? { 9...Txf7 10.Lxf7+ Kxf7 tauscht deine Angreifer ab. [%cal Rf8f7] } )
+( 9. Qb3? { 9...De7 deckt f7, und dein Angriff stockt. [%cal Rd8e7] } )
+9... Ne8 { Der natürliche Rückzug lässt h7 und f7 ohne Hilfe. [%csl Yh7,Yf7] }
+10. Qh5 { Du drohst Matt auf h7 und greifst f7 dreimal an. [%cal Gh5h7,Gh5f7] [%hint h7 und f7 sind schwach. Welche Figur trifft beide?] }
+( 10. Nxf7?? { 10...Txf7 11.Lxf7+ Kxf7 tauscht deine Angreifer ab. [%cal Rf8f7] } )
+10... h6 { Schwarz deckt h7 nicht anders und greift den Springer an. [%cal Rh6g5] }
+11. Nxf7 { Der Springer greift die Dame an und droht Sxh6 mit Doppelschach. [%cal Gf7d8,Gf7h6] [%hint Muss der Springer zurück, oder gibt es etwas Stärkeres?] }
+( 11. Bxf7+? { Gewinnt noch, verpasst aber mehr: 11...Kh8 gibt Schwarz Zeit. [%cal Rg8h8] } )
+11... Rxf7 { Schwarz gibt den Turm. }
+( 11... Qe7? { 12.Sxh6+ Kh7 13.Sg4 matt. [%cal Gf7h6] } )
+12. Qxf7+ { Die Dame dringt mit Schach ein. [%cal Gf7g8] [%hint Wer nimmt auf f7 mit Schach?] }
+12... Kh7 { Der König hat fast keine Felder. }
+13. Qg8+ { Du treibst den König nach vorn, weg von seinen Figuren. [%cal Gg8h7] [%hint Treib den König ins Freie.] }
+13... Kg6 { Der einzige Zug. }
+14. Bd3+ { Jetzt hilft der zweite Läufer mit, das Matt ist nah. [%cal Gd3g6] [%hint Welche Figur kann noch Schach geben?] }
 *

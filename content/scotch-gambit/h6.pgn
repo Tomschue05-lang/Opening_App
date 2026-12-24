@@ -1,23 +1,26 @@
 [Event "Scotch Gambit: 4...h6: Entwicklungsvorsprung"]
 [Result "*"]
 
-1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
-1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+1. e4 { Du nimmst die Mitte und öffnest dem Lf1 den Weg nach c4. [%cal Gf1c4] [%hint Welcher Bauer öffnet Läufer und Dame zugleich?] }
+1... e5 { Schwarz hält in der Mitte dagegen. }
+2. Nf3 { Du greifst e5 an und bereitest d4 vor. [%cal Gf3e5,Gd2d4] [%hint Greif e5 an und hilf deinem nächsten Bauernstoß.] }
 2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
-3. d4 { Du öffnest sofort die Mitte. [%cal Gd4e5] [%hint Stoß mit dem Damenbauern vor.] }
-3... exd4 { Schwarz nimmt den Bauern. [%cal Re5d4] }
-4. Bc4 { Das Gambit: Du entwickelst mit Blick auf f7, statt gleich d4 zurückzuholen. [%cal Gc4f7] [%hint Entwickle weiter, statt zurückzunehmen.] }
-4... h6 { Schwarz verhindert Sg5, verliert aber Zeit. [%cal Rh6g5] }
-5. Nxd4 { Du holst den Bauern zurück und bist in der Entwicklung vorn. [%cal Gd4c6] [%hint Hol den Bauern zurück.] }
+3. d4 { Du öffnest die Mitte, bevor Schwarz fertig entwickelt ist. [%cal Gd4e5] [%hint Welcher Stoß fordert e5 sofort heraus?] }
+3... exd4 { Schwarz nimmt. Der Bauer d4 wird jetzt dein Ziel, aber er läuft nicht weg. [%csl Yd4] }
+4. Bc4 { Du nimmst d4 noch nicht zurück, sondern zielst auf f7. c3 oder e5 kommt, wenn es trifft. [%cal Gc4f7] [%hint Welche Figur trifft den schwächsten Punkt am schwarzen König?] }
+( 4. Nxd4 { Auch gut: Das ist die normale Schottische Partie, ohne Gambit. } )
+4... h6 { Schwarz verhindert Sg5, tut aber nichts für die Entwicklung. [%cal Rh6g5] }
+5. Nxd4 { Gegen ...h6 trifft weder e5 noch c3 etwas. Also holst du d4. [%hint Schwarz hat Zeit verschwendet. Braucht es noch ein Gambit?] }
+( 5. O-O { Auch gut: Du spielst weiter auf Entwicklung. } )
 5... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
-( 5... Bc5? { 6.Lxf7+ gewinnt einen Bauern: Nach 6...Kxf7 7.Dh5+ fällt der Lc5. [%cal Gc4f7] } )
-6. Nc3 { Du deckst e4. [%cal Gc3e4] [%hint Decke den Königsbauern.] }
-6... Bb4 { Schwarz fesselt den Sc3. [%cal Rb4c3] }
-7. Nxc6 { Du tauschst und verdoppelst die schwarzen Bauern. [%cal Gd4c6] [%hint Tausche die Springer.] }
-( 7. Bd2? { 7...Sxd4 gewinnt eine Figur: Der Läufer verstellt deiner Dame den Weg nach d4. Tausche mit 7.Sxc6. [%cal Rc6d4] } )
-7... bxc6 { Schwarz nimmt zurück. [%cal Rb7c6] }
-8. O-O { Die Fesselung ist weg, der Turm geht nach e1. [%cal Gf1e1] [%hint Bring den König in Sicherheit.] }
-8... O-O { Schwarz bringt den König in Sicherheit. }
-9. e5 { Du vertreibst den besten Verteidiger des Königs. [%cal Ge5f6] [%hint Greif den Springer mit dem Bauern an.] }
+( 5... Bc5? { 6.Lxf7+ Kxf7 7.Dh5+ holt den Lc5 zurück, mit Bauerngewinn. [%cal Gc4f7] } )
+6. Nc3 { Du deckst e4 und entwickelst. [%cal Gc3e4] [%hint Decke e4 mit einer neuen Figur.] }
+6... Bb4 { Schwarz fesselt den Sc3, der e4 deckt. [%cal Rb4c3] }
+7. Nxc6 { Du tauschst, bevor Schwarz auf d4 nimmt, und gibst ihm Doppelbauern. [%cal Gd4c6] [%hint Dein Sd4 ist angreifbar. Was bringt ein Tausch?] }
+( 7. Bd2?? { 7...Sxd4 gewinnt eine Figur: Der Ld2 verstellt deiner Dame den Weg. [%cal Rc6d4] } )
+7... bxc6 { Schwarz nimmt zurück. [%csl Yc7,Yc6] }
+8. O-O { Die Fesselung ist weg, der König sicher. [%hint Löse die Fesselung mit dem König.] }
+8... O-O { Schwarz rochiert. }
+9. e5 { Wieder e5: Der Verteidiger auf f6 muss weg vom König. [%cal Ge5f6] [%hint Womit vertreibst du den Verteidiger des Königs?] }
+( 9. Bd3?! { 9...d5 gibt Schwarz die Mitte und freies Spiel. [%cal Rd7d5] } )
 *

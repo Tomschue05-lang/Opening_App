@@ -1,24 +1,27 @@
 [Event "Scotch Gambit: 4...Lc5 5.c3 dxc3 6.Lxf7+ mit ...Kf8"]
 [Result "*"]
 
-1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
-1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+1. e4 { Du nimmst die Mitte und öffnest dem Lf1 den Weg nach c4. [%cal Gf1c4] [%hint Welcher Bauer öffnet Läufer und Dame zugleich?] }
+1... e5 { Schwarz hält in der Mitte dagegen. }
+2. Nf3 { Du greifst e5 an und bereitest d4 vor. [%cal Gf3e5,Gd2d4] [%hint Greif e5 an und hilf deinem nächsten Bauernstoß.] }
 2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
-3. d4 { Du öffnest sofort die Mitte. [%cal Gd4e5] [%hint Stoß mit dem Damenbauern vor.] }
-3... exd4 { Schwarz nimmt den Bauern. [%cal Re5d4] }
-4. Bc4 { Das Gambit: Du entwickelst mit Blick auf f7, statt gleich d4 zurückzuholen. [%cal Gc4f7] [%hint Entwickle weiter, statt zurückzunehmen.] }
-4... Bc5 { Schwarz verteidigt den Bauern d4. [%cal Rc5d4] }
-5. c3 { Du greifst d4 an und willst die ganze Mitte. [%cal Gc3d4] [%hint Greif den Bauern d4 noch einmal an.] }
-( 5. Bxf7+? { 5...Kxf7 kostet eine Figur, denn der Lc5 ist nicht mit Schach zu holen. Spiel erst 5.c3. [%cal Re8f7] } )
-5... dxc3 { Die meisten nehmen hier und öffnen dir die d-Linie. [%cal Rd4c3] }
-6. Bxf7+ { Du gibst den Läufer kurz her und holst gleich den Lc5. [%cal Gc4f7] [%hint Opfere auf f7.] }
-6... Kxf7 { Der König nimmt den Läufer. [%cal Re8f7] }
-7. Qd5+ { Doppelangriff auf König und Lc5. [%cal Gd5f7,Gd5c5] [%hint Gib Schach mit Doppelangriff.] }
-7... Kf8 { Der König weicht aus. [%cal Rf7f8] }
-8. Qxc5+ { Du holst den Läufer mit Schach zurück. [%cal Gd5c5] [%hint Hol die Figur zurück.] }
+3. d4 { Du öffnest die Mitte, bevor Schwarz fertig entwickelt ist. [%cal Gd4e5] [%hint Welcher Stoß fordert e5 sofort heraus?] }
+3... exd4 { Schwarz nimmt. Der Bauer d4 wird jetzt dein Ziel, aber er läuft nicht weg. [%csl Yd4] }
+4. Bc4 { Du nimmst d4 noch nicht zurück, sondern zielst auf f7. c3 oder e5 kommt, wenn es trifft. [%cal Gc4f7] [%hint Welche Figur trifft den schwächsten Punkt am schwarzen König?] }
+( 4. Nxd4 { Auch gut: Das ist die normale Schottische Partie, ohne Gambit. } )
+4... Bc5 { Schwarz deckt d4 mit dem Läufer. [%cal Rc5d4] }
+5. c3 { Jetzt trifft c3: Nimmt Schwarz, öffnet sich die d-Linie. Sonst baust du die Mitte. [%cal Gc3d4] [%hint Welcher Bauer fordert d4 heraus?] }
+( 5. Bxf7+?? { 5...Kxf7 kostet eine Figur: Der d4-Bauer versperrt deiner Dame den Weg nach d5. [%cal Re8f7] } )
+( 5. O-O { Spielbar, aber etwas ungenauer: Du rochierst und spielst c3 später. } )
+5... dxc3 { Schwarz nimmt den zweiten Bauern und öffnet dir die d-Linie. [%csl Yd1] }
+6. Bxf7+ { Der d4-Bauer ist weg: Jetzt holst du den Lc5 per Damenschach zurück. [%cal Gd1d5] [%hint Die d-Linie ist frei. Wie nutzt du das gegen f7 und c5?] }
+( 6. Nxc3?! { Entwickelt, verpasst aber mehr: Lxf7+ nimmt Schwarz die Rochade. } )
+6... Kxf7 { Der König muss nehmen. }
+7. Qd5+ { Das Schach trifft gleichzeitig den Lc5. [%cal Gd5f7,Gd5c5] [%hint Welches Schach greift zugleich den Läufer an?] }
+7... Kf8 { Der König weicht nach f8. }
+8. Qxc5+ { Du holst die Figur mit Schach zurück. [%cal Gc5f8] [%hint Hol die Figur zurück.] }
 8... d6 { Schwarz blockt und greift die Dame an. [%cal Rd6c5] }
-9. Qxc3 { Das Material ist gleich, aber Schwarz darf nicht mehr rochieren. [%cal Gc3g7] [%hint Nimm den Bauern und bring die Dame in Sicherheit.] }
-9... Qf6 { Schwarz bietet den Damentausch an. [%cal Rf6c3] }
-10. Be3 { Du entwickelst und lässt den Tausch auf c3 zu, denn dann kommt der Springer ins Spiel. [%cal Ge3d4] [%hint Entwickle den Damenläufer.] }
+9. Qxc3 { Material gleich, aber der schwarze König kann nicht mehr rochieren. [%cal Gc3g7] [%hint Wohin weicht die Dame, sodass sie auf g7 schaut?] }
+9... Qf6 { Schwarz bietet den Damentausch an, um den König zu schützen. [%cal Rf6c3] }
+10. Be3 { Tauscht Schwarz auf c3, kommt dein Sb1 gratis ins Spiel. [%cal Gb1c3] [%hint Muss deine Dame weg? Entwickle lieber.] }
 *

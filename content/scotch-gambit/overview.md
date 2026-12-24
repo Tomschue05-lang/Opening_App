@@ -1,20 +1,66 @@
-> Statt den Bauern auf d4 zurückzunehmen, bringst du mit 4.Lc4 sofort den Läufer. Du bekommst schnelle Entwicklung, offene Linien und Druck auf f7. Schwarz muss genau spielen.
+> Du holst d4 nicht sofort zurück, sondern entwickelst mit Lc4 gegen f7. Der Bauer läuft nicht weg: e5 oder c3 kommt, wenn es Schwarz trifft.
 
 ## Die Idee
-Du gibst einen Bauern und gewinnst Zeit. Rochade, Turm auf der e-Linie und der Vorstoß e5 kommen fast von selbst. Je nach Antwort holst du den Bauern später zurück oder opferst weiter für Angriff.
+Du gibst einen Bauern und gewinnst Zeit. Lc4 zielt auf f7, die Rochade ist fast frei.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Bc4
-pfeile: [%cal Gc4f7,Ge1g1,Ge4e5]
-text: Der Läufer zielt auf f7, die Rochade ist frei und e5 liegt in der Luft.
+pfeile: [%cal Gc4f7,Ge1g1] [%csl Yd4]
+text: d4 bleibt dein Ziel, der Läufer zielt schon auf f7.
+```
+
+## Gegen ...Sf6: e5 und Lb5
+e5 rettet e4 und jagt den Springer. Auf ...d5 fesselt Lb5 den Sc6, dann fällt d4.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Bc4 Nf6 5.e5 d5 6.Bb5
+pfeile: [%cal Gb5c6,Gf3d4]
+text: Der Sc6 ist gefesselt, gleich holst du d4.
+```
+
+## Gegen ...Lc5: c3
+c3 greift d4 an. Stützt Schwarz seinen Läufer mit ...d6, bekommst du die ganze Mitte.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Bc4 Bc5 5.c3 d6 6.cxd4
+pfeile: [%cal Gd4c5] [%csl Gd4,Ge4]
+text: Zwei Bauern in der Mitte, der Lc5 muss weg.
+```
+
+## Was wäre, wenn Schwarz auf c3 nimmt?
+Dann ist die d-Linie frei. Lxf7+ und Dd5+ holen den Läufer zurück.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Bc4 Bc5 5.c3 dxc3 6.Bxf7+ Kxf7 7.Qd5+
+pfeile: [%cal Gd5f7,Gd5c5]
+text: Schach und Angriff auf c5, der König verliert die Rochade.
+```
+
+## Was wäre, wenn du Lxf7+ ohne c3 spielst?
+Der Bauer d4 versperrt deiner Dame den Weg nach d5.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Bc4 Bc5 5.Bxf7+ Kxf7
+pfeile: [%cal Gd1d3] [%csl Yd4]
+text: Kein Dd5+ möglich, der Läufer ist einfach weg.
+```
+
+## Was wäre, wenn Schwarz 4...Lb4+ spielt?
+c3 blockt das Schach. Du rochierst und gibst Bauern für zwei starke Läufer.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Bc4 Bb4+ 5.c3 dxc3 6.O-O cxb2 7.Bxb2
+pfeile: [%cal Gb2g7,Gc4f7]
+text: Beide Läufer zielen auf den Königsflügel.
 ```
 
 ## Welche Antwort, welcher Plan
-- **4...Sf6:** 5.e5. Auf 5...d5 kommt 6.Lb5, auf 5...Sg4 die Rochade, auf 5...De7 ebenfalls die Rochade.
+- **4...Sf6:** 5.e5. Auf 5...d5 kommt 6.Lb5, auf 5...Sg4 oder 5...De7 die Rochade.
 - **4...Lc5:** 5.c3. Nimmt Schwarz auf c3, folgt 6.Lxf7+ und Dd5+.
-- **4...Lb4+:** 5.c3 und nach 5...dxc3 die Rochade. Du opferst drei Bauern für zwei starke Läufer.
-- **4...d6 oder 4...h6:** 5.Sxd4 holt den Bauern zurück, du hast mehr Raum.
+- **4...Lb4+:** 5.c3 und nach 5...dxc3 die Rochade.
 - **4...Le7:** 5.c3 dxc3 6.Dd5 mit Mattdrohung.
+- **4...d6 oder 4...h6:** Nichts zu treffen, 5.Sxd4 holt den Bauern.
+- **3...d6 oder 3...Sxd4:** Damentausch oder Dame in die Mitte, hier braucht es kein Gambit.
 
 ## Bauernhebel
 - **e5** greift den Sf6 an. Der wichtigste Zug der Eröffnung.
@@ -30,7 +76,7 @@ text: Der Läufer zielt auf f7, die Rochade ist frei und e5 liegt in der Luft.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Bc4 Nf6 5.e5 Ng4 6.O-O Ngxe5 7.Nxe5 Nxe5 8.Re1 d6 9.f4
-pfeile: [%cal Ge1e8,Gf4e5]
+pfeile: [%cal Ge1e5,Gf4e5]
 text: Das Muster zum Merken: Der Turm fesselt, der Bauer gewinnt die Figur.
 ```
 
@@ -39,6 +85,15 @@ text: Das Muster zum Merken: Der Turm fesselt, der Bauer gewinnt die Figur.
 - **e5**: Dein Bauer dort vertreibt den Sf6, eine schwarze Figur dort wird gefesselt.
 - **d5**: Von hier gibt die Dame Schach und greift c5 an.
 - **g7**: schwach, wenn dein Damenläufer auf b2 steht.
+
+## Was der Gegner will
+Schwarz will mit ...d5 befreien und deinen Läufer mit Tempo treffen.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Bc4 Nf6 5.e5 d5
+pfeile: [%cal Rd5c4]
+text: Nimm nicht auf f6, sondern weiche mit Lb5 aus.
+```
 
 ## Stärken
 - Viele natürliche schwarze Züge verlieren sofort Material.

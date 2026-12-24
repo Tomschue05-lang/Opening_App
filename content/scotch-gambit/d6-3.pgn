@@ -1,20 +1,21 @@
 [Event "Scotch Gambit: 3...d6: Endspiel mit Vorteil"]
 [Result "*"]
 
-1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
-1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+1. e4 { Du nimmst die Mitte und öffnest dem Lf1 den Weg nach c4. [%cal Gf1c4] [%hint Welcher Bauer öffnet Läufer und Dame zugleich?] }
+1... e5 { Schwarz hält in der Mitte dagegen. }
+2. Nf3 { Du greifst e5 an und bereitest d4 vor. [%cal Gf3e5,Gd2d4] [%hint Greif e5 an und hilf deinem nächsten Bauernstoß.] }
 2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
-3. d4 { Du öffnest sofort die Mitte. [%cal Gd4e5] [%hint Stoß mit dem Damenbauern vor.] }
-3... d6 { Schwarz lehnt das Gambit ab. [%cal Rd6e5] }
-4. dxe5 { Du tauschst und nimmst Schwarz die Rochade. [%cal Gd4e5] [%hint Tausche in der Mitte.] }
-4... dxe5 { Schwarz nimmt zurück. [%cal Rd6e5] }
-5. Qxd8+ { Nach dem Damentausch muss Schwarz wählen: Rochade oder Bauer e5. [%cal Gd1d8] [%hint Tausche die Damen.] }
-5... Kxd8 { Der König nimmt, die Rochade ist weg. [%cal Rc6e5] }
+3. d4 { Du öffnest die Mitte, bevor Schwarz fertig entwickelt ist. [%cal Gd4e5] [%hint Welcher Stoß fordert e5 sofort heraus?] }
+3... d6 { Schwarz lehnt das Gambit ab und stützt e5. [%cal Rd6e5] }
+4. dxe5 { Du tauschst, denn nach ...dxe5 verliert Schwarz die Rochade. [%cal Gd1d8] [%hint Wie öffnest du die d-Linie?] }
+( 4. d5 { Auch gut: Du nimmst Raum und behältst die Damen. } )
+4... dxe5 { Schwarz nimmt zurück. }
+5. Qxd8+ { Der schwarze König muss nehmen, sonst fällt e5. [%cal Gd1d8] [%hint Die d-Linie ist offen. Was tauschst du?] }
+5... Kxd8 { Die Rochade ist weg. }
 ( 5... Nxd8? { 6.Sxe5 gewinnt einen Bauern, denn der Springer deckt e5 nicht mehr. [%cal Gf3e5] } )
-6. Nc3 { Du entwickelst schnell, solange der König in der Mitte steht. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
+6. Nc3 { Du entwickelst schnell, solange der König in der Mitte steht. [%cal Gc3d5] [%hint Welche Figur entwickelt sich Richtung d5?] }
 6... f6 { Schwarz deckt e5. [%cal Rf6e5] }
-7. Be3 { Du machst Platz für die lange Rochade. [%cal Ge1c1] [%hint Entwickle den Damenläufer.] }
-7... Be6 { Schwarz entwickelt. [%cal Rc8e6] }
-8. O-O-O+ { Du rochierst und gibst gleichzeitig Schach. [%cal Gd1d8] [%hint Rochiere mit Schach.] }
+7. Be3 { Du machst den Weg für die lange Rochade frei. [%cal Ge1c1] [%hint Was braucht es noch für die lange Rochade?] }
+7... Be6 { Schwarz entwickelt. }
+8. O-O-O+ { Rochade mit Schach: Der Turm ist sofort auf der offenen Linie. [%cal Gd1d8] [%hint Ein Zug rettet den König und gibt Schach.] }
 *

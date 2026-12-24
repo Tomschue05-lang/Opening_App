@@ -1,29 +1,32 @@
 [Event "Scotch Gambit: 4...Sf6 5.e5 De7?: die Dame auf der e-Linie"]
 [Result "*"]
 
-1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
-1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+1. e4 { Du nimmst die Mitte und öffnest dem Lf1 den Weg nach c4. [%cal Gf1c4] [%hint Welcher Bauer öffnet Läufer und Dame zugleich?] }
+1... e5 { Schwarz hält in der Mitte dagegen. }
+2. Nf3 { Du greifst e5 an und bereitest d4 vor. [%cal Gf3e5,Gd2d4] [%hint Greif e5 an und hilf deinem nächsten Bauernstoß.] }
 2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
-3. d4 { Du öffnest sofort die Mitte. [%cal Gd4e5] [%hint Stoß mit dem Damenbauern vor.] }
-3... exd4 { Schwarz nimmt den Bauern. [%cal Re5d4] }
-4. Bc4 { Das Gambit: Du entwickelst mit Blick auf f7, statt gleich d4 zurückzuholen. [%cal Gc4f7] [%hint Entwickle weiter, statt zurückzunehmen.] }
-4... Nf6 { Die beste Antwort: Schwarz greift e4 an. [%cal Rf6e4] }
-5. e5 { Du greifst den Springer an und gewinnst Raum. [%cal Ge5f6] [%hint Greif den Springer mit dem Bauern an.] }
-5... Qe7 { Schwarz fesselt den e-Bauern, stellt die Dame aber auf die e-Linie. [%cal Re7e5] }
-6. O-O { Die Fesselung ist weg, der Sf6 hängt jetzt. [%cal Ge5f6] [%hint Bring den König aus der Fesselung.] }
-( 6. Qe2? { 6...Sg4 greift e5 noch einmal an. Rochiere, dann hängt der Sf6. [%cal Rf6g4] } )
-6... Nxe5 { Schwarz nimmt den Bauern. [%cal Rc6e5] }
-7. Nxe5 { Du tauschst und lockst die Dame nach vorn. [%cal Gf3e5] [%hint Tausche die Springer.] }
-( 7. Re1? { 7...d6 deckt den Springer. Tausche zuerst mit 7.Sxe5. [%cal Rd7d6] } )
-7... Qxe5 { Die Dame steht vor ihrem König. [%cal Re5e8] }
-8. Re1 { Der Turm spießt die Dame gegen den König auf. [%cal Ge1e5,Ge1e8] [%hint Greif Dame und König auf einer Linie an.] }
+3. d4 { Du öffnest die Mitte, bevor Schwarz fertig entwickelt ist. [%cal Gd4e5] [%hint Welcher Stoß fordert e5 sofort heraus?] }
+3... exd4 { Schwarz nimmt. Der Bauer d4 wird jetzt dein Ziel, aber er läuft nicht weg. [%csl Yd4] }
+4. Bc4 { Du nimmst d4 noch nicht zurück, sondern zielst auf f7. c3 oder e5 kommt, wenn es trifft. [%cal Gc4f7] [%hint Welche Figur trifft den schwächsten Punkt am schwarzen König?] }
+( 4. Nxd4 { Auch gut: Das ist die normale Schottische Partie, ohne Gambit. } )
+4... Nf6 { Die beste Antwort: Schwarz greift e4 an, das noch niemand deckt. [%cal Rf6e4] }
+5. e5 { Jetzt kommt der Stoß: Er rettet e4 und jagt den Springer. [%cal Ge5f6] [%hint Dein e4 ist angegriffen. Kann er selbst angreifen?] }
+( 5. O-O { Auch gut: Du gibst e4 her und holst dir Entwicklung und die e-Linie. } )
+( 5. Ng5?! { 5...d5 sperrt deinen Läufer aus, und der Angriff auf f7 verpufft. [%cal Rd7d5] } )
+5... Qe7 { Schwarz fesselt deinen e-Bauern, stellt die Dame aber vor den eigenen König. [%cal Re7e5] }
+6. O-O { Dein König verlässt die e-Linie. Die Fesselung ist weg, der Sf6 hängt. [%cal Ge5f6] [%hint Wie wird dein gefesselter Bauer wieder frei?] }
+( 6. Qe2? { 6...Sg4 greift e5 noch einmal an, und dein Vorteil ist weg. [%cal Rf6g4] } )
+6... Nxe5 { Schwarz nimmt den Bauern. }
+7. Nxe5 { Erst tauschen: So kommt die Dame nach e5, direkt vor ihren König. [%cal Gf3e5] [%hint Welche Figur willst du nach e5 locken?] }
+( 7. Re1? { 7...d6 deckt den Se5, und der Druck ist weg. [%cal Rd7d6] } )
+7... Qxe5 { Die Dame steht auf der e-Linie vor ihrem König. [%csl Ye5,Ye8] }
+8. Re1 { Der Turm fesselt die Dame an den König. [%cal Ge1e5] [%hint Dame und König stehen auf einer Linie. Wer nutzt das?] }
 8... Ne4 { Schwarz stellt den Springer dazwischen. [%cal Rf6e4] }
-9. f4 { Du greifst die Dame an, die den Se4 deckt. [%cal Gf4e5] [%hint Vertreib die Dame vom Schutz des Springers.] }
-( 9. f3?! { 9...d5 deckt den Springer und greift den Läufer an. Vertreib zuerst mit 9.f4 die Dame. [%cal Rd7d5] } )
-( 9. Qf3? { 9...d5 deckt den Springer und greift den Läufer an. Vertreib zuerst mit 9.f4 die Dame. [%cal Rd7d5] } )
+9. f4 { Der Se4 hängt nur an der Dame. Also vertreibst du die Dame. [%cal Gf4e5] [%hint Wer deckt den Springer? Greif diese Figur an.] }
+( 9. f3? { 9...d5 deckt den Se4 ein zweites Mal und greift den Lc4 an. [%cal Rd7d5] } )
+( 9. Qf3?? { 9...d5 deckt den Se4 und greift den Lc4 an, dein Vorteil ist weg. [%cal Rd7d5] } )
 9... Qf5 { Die Dame deckt den Springer weiter. [%cal Rf5e4] }
-10. g4 { Du jagst die Dame noch einmal, sie kann e4 nicht mehr halten. [%cal Gg4f5] [%hint Greif die Dame mit dem nächsten Bauern an.] }
+10. g4 { Noch ein Bauer jagt die Dame, bis sie e4 nicht mehr halten kann. [%cal Gg4f5] [%hint Die Dame deckt noch. Womit jagst du sie weiter?] }
 10... Qc5 { Die Dame weicht aus und greift den Lc4 an. [%cal Rc5c4] }
-11. Rxe4+ { Du gewinnst den Springer mit Schach. [%cal Ge4e8] [%hint Nimm die Figur mit Schach.] }
+11. Rxe4+ { Niemand deckt den Se4: Du schlägst ihn mit Schach. [%cal Ge4e8] [%hint Welche Figur steht jetzt ungedeckt?] }
 *

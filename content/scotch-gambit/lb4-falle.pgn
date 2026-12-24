@@ -1,25 +1,28 @@
 [Event "Scotch Gambit: 4...Lb4+ 5.c3 mit 7...d6?: Turm gewonnen"]
 [Result "*"]
 
-1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
-1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+1. e4 { Du nimmst die Mitte und öffnest dem Lf1 den Weg nach c4. [%cal Gf1c4] [%hint Welcher Bauer öffnet Läufer und Dame zugleich?] }
+1... e5 { Schwarz hält in der Mitte dagegen. }
+2. Nf3 { Du greifst e5 an und bereitest d4 vor. [%cal Gf3e5,Gd2d4] [%hint Greif e5 an und hilf deinem nächsten Bauernstoß.] }
 2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
-3. d4 { Du öffnest sofort die Mitte. [%cal Gd4e5] [%hint Stoß mit dem Damenbauern vor.] }
-3... exd4 { Schwarz nimmt den Bauern. [%cal Re5d4] }
-4. Bc4 { Das Gambit: Du entwickelst mit Blick auf f7, statt gleich d4 zurückzuholen. [%cal Gc4f7] [%hint Entwickle weiter, statt zurückzunehmen.] }
-4... Bb4+ { Ein Schach, das dir hilft: Der Läufer wird gleich angegriffen. [%cal Rb4e1] }
-5. c3 { Du blockst das Schach und greifst den Läufer an. [%cal Gc3b4] [%hint Block das Schach mit einem Bauern.] }
+3. d4 { Du öffnest die Mitte, bevor Schwarz fertig entwickelt ist. [%cal Gd4e5] [%hint Welcher Stoß fordert e5 sofort heraus?] }
+3... exd4 { Schwarz nimmt. Der Bauer d4 wird jetzt dein Ziel, aber er läuft nicht weg. [%csl Yd4] }
+4. Bc4 { Du nimmst d4 noch nicht zurück, sondern zielst auf f7. c3 oder e5 kommt, wenn es trifft. [%cal Gc4f7] [%hint Welche Figur trifft den schwächsten Punkt am schwarzen König?] }
+( 4. Nxd4 { Auch gut: Das ist die normale Schottische Partie, ohne Gambit. } )
+4... Bb4+ { Schwarz gibt Schach, stellt den Läufer aber angreifbar hin. [%cal Rb4e1] }
+5. c3 { Auch hier trifft c3: Es blockt das Schach und greift den Läufer an. [%cal Gc3b4] [%hint Welcher Bauer blockt und greift zugleich an?] }
+( 5. Nbd2?! { 5...Sf6 entwickelt, und Schwarz behält den Bauern d4 bequem. } )
 5... dxc3 { Schwarz nimmt weiter Bauern. [%cal Rd4c3] }
-6. O-O { Du rochierst, denn Tempo zählt mehr als der Bauer. [%hint Bring den König in Sicherheit.] }
+6. O-O { Du rochierst statt zu nehmen: Entwicklung zählt jetzt mehr als Bauern. [%hint Was ist jetzt wichtiger als der Bauer c3?] }
+( 6. bxc3 { Auch gut: Du nimmst den Bauern und opferst weniger. } )
 6... cxb2 { Schwarz nimmt den dritten Bauern. [%cal Rc3b2] }
-7. Bxb2 { Zwei Läufer zielen auf den schwarzen König. [%cal Gb2g7,Gc4f7] [%hint Nimm mit dem Läufer zurück.] }
-7... d6 { Schwarz vergisst die lange Diagonale. [%cal Rc8g4] }
-8. Bxg7 { Der Turm auf h8 kann nicht weg. [%cal Gg7h8] [%hint Nutze die lange Diagonale.] }
-( 8. Qb3?! { Gut, aber 8.Lxg7 gewinnt sofort einen Turm. [%cal Gb2g7] } )
+7. Bxb2 { Dafür bekommst du zwei Läufer, die auf den Königsflügel zielen. [%cal Gb2g7,Gc4f7] [%hint Nimm so zurück, dass eine lange Diagonale dir gehört.] }
+7... d6 { Schwarz übersieht die lange Diagonale: g7 hat keine Deckung. [%csl Yg7,Yh8] }
+8. Bxg7 { Der Läufer frisst g7, und der Turm auf h8 sitzt fest. [%cal Gg7h8] [%hint Schau die lange Diagonale deines Lb2 entlang.] }
+( 8. Qb3? { Gewinnt noch, verpasst aber den Turm: 8.Lxg7 ist viel stärker. [%cal Gb2g7] } )
 8... Bg4 { Schwarz sucht Gegenspiel. [%cal Rg4f3] }
-9. Qb3 { Du greifst f7 und den Lb4 an, der Turm läuft nicht weg. [%cal Gb3f7,Gb3b4] [%hint Greif zwei Punkte zugleich an.] }
-9... Qe7 { Schwarz deckt f7 und b4. [%cal Re7f7,Re7b4] }
+9. Qb3 { Der Turm kann warten: Die Dame greift erst Lb4 und f7 an. [%cal Gb3f7,Gb3b4] [%hint Der Turm läuft nicht weg. Welche zwei Ziele gibt es noch?] }
+9... Qe7 { Schwarz deckt f7. [%cal Re7f7] }
 ( 9... Bxf3? { 10.Lxf7+ Ke7 11.De6 matt. [%cal Gc4f7] } )
-10. Bxh8 { Du hast einen Turm gewonnen. [%cal Gg7h8] [%hint Hol dir den Turm.] }
+10. Bxh8 { Jetzt holst du den Turm. [%cal Gg7h8] [%hint Hol dir den Lohn.] }
 *

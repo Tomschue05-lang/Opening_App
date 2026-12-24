@@ -1,24 +1,28 @@
 [Event "Scotch Gambit: 4...Lc5 5.c3 dxc3 6.Lxf7+ mit ...Ke8"]
 [Result "*"]
 
-1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
-1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
+1. e4 { Du nimmst die Mitte und öffnest dem Lf1 den Weg nach c4. [%cal Gf1c4] [%hint Welcher Bauer öffnet Läufer und Dame zugleich?] }
+1... e5 { Schwarz hält in der Mitte dagegen. }
+2. Nf3 { Du greifst e5 an und bereitest d4 vor. [%cal Gf3e5,Gd2d4] [%hint Greif e5 an und hilf deinem nächsten Bauernstoß.] }
 2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
-3. d4 { Du öffnest sofort die Mitte. [%cal Gd4e5] [%hint Stoß mit dem Damenbauern vor.] }
-3... exd4 { Schwarz nimmt den Bauern. [%cal Re5d4] }
-4. Bc4 { Das Gambit: Du entwickelst mit Blick auf f7, statt gleich d4 zurückzuholen. [%cal Gc4f7] [%hint Entwickle weiter, statt zurückzunehmen.] }
-4... Bc5 { Schwarz verteidigt den Bauern d4. [%cal Rc5d4] }
-5. c3 { Du greifst d4 an und willst die ganze Mitte. [%cal Gc3d4] [%hint Greif den Bauern d4 noch einmal an.] }
-( 5. Bxf7+? { 5...Kxf7 kostet eine Figur, denn der Lc5 ist nicht mit Schach zu holen. Spiel erst 5.c3. [%cal Re8f7] } )
-5... dxc3 { Die meisten nehmen hier und öffnen dir die d-Linie. [%cal Rd4c3] }
-6. Bxf7+ { Du gibst den Läufer kurz her und holst gleich den Lc5. [%cal Gc4f7] [%hint Opfere auf f7.] }
-6... Kxf7 { Der König nimmt den Läufer. [%cal Re8f7] }
-7. Qd5+ { Doppelangriff auf König und Lc5. [%cal Gd5f7,Gd5c5] [%hint Gib Schach mit Doppelangriff.] }
-7... Ke8 { Der König geht zurück, darf aber nicht mehr rochieren. [%cal Rf7e8] }
-8. Qh5+ { Ein Zwischenschach: Schwarz muss g6 spielen und schwächt sich. [%cal Gh5e8,Gh5c5] [%hint Gib erst noch ein Schach.] }
-8... g6 { Der Zug schwächt f6 und h6. [%cal Rg6h5] }
-9. Qxc5 { Jetzt holst du den Läufer. [%cal Gh5c5] [%hint Hol die Figur zurück.] }
+3. d4 { Du öffnest die Mitte, bevor Schwarz fertig entwickelt ist. [%cal Gd4e5] [%hint Welcher Stoß fordert e5 sofort heraus?] }
+3... exd4 { Schwarz nimmt. Der Bauer d4 wird jetzt dein Ziel, aber er läuft nicht weg. [%csl Yd4] }
+4. Bc4 { Du nimmst d4 noch nicht zurück, sondern zielst auf f7. c3 oder e5 kommt, wenn es trifft. [%cal Gc4f7] [%hint Welche Figur trifft den schwächsten Punkt am schwarzen König?] }
+( 4. Nxd4 { Auch gut: Das ist die normale Schottische Partie, ohne Gambit. } )
+4... Bc5 { Schwarz deckt d4 mit dem Läufer. [%cal Rc5d4] }
+5. c3 { Jetzt trifft c3: Nimmt Schwarz, öffnet sich die d-Linie. Sonst baust du die Mitte. [%cal Gc3d4] [%hint Welcher Bauer fordert d4 heraus?] }
+( 5. Bxf7+?? { 5...Kxf7 kostet eine Figur: Der d4-Bauer versperrt deiner Dame den Weg nach d5. [%cal Re8f7] } )
+( 5. O-O { Spielbar, aber etwas ungenauer: Du rochierst und spielst c3 später. } )
+5... dxc3 { Schwarz nimmt den zweiten Bauern und öffnet dir die d-Linie. [%csl Yd1] }
+6. Bxf7+ { Der d4-Bauer ist weg: Jetzt holst du den Lc5 per Damenschach zurück. [%cal Gd1d5] [%hint Die d-Linie ist frei. Wie nutzt du das gegen f7 und c5?] }
+( 6. Nxc3?! { Entwickelt, verpasst aber mehr: Lxf7+ nimmt Schwarz die Rochade. } )
+6... Kxf7 { Der König muss nehmen. }
+7. Qd5+ { Das Schach trifft gleichzeitig den Lc5. [%cal Gd5f7,Gd5c5] [%hint Welches Schach greift zugleich den Läufer an?] }
+7... Ke8 { Der König geht zurück, darf aber nicht mehr rochieren. }
+8. Qh5+ { Erst ein Zwischenschach: Nach ...g6 werden f6 und h6 schwach. [%cal Gh5e8] [%hint Kannst du Schwarz schwächen, bevor du den Läufer nimmst?] }
+( 8. Qxc5 { Auch gut: Du nimmst den Läufer sofort, ohne Schwarz zu schwächen. } )
+8... g6 { Der Zug schwächt f6 und h6. [%csl Yf6,Yh6] }
+9. Qxc5 { Jetzt holst du den Läufer. [%cal Gh5c5] [%hint Welche Figur ist jetzt fällig?] }
 9... d6 { Schwarz vertreibt die Dame. [%cal Rd6c5] }
-10. Qe3 { Die Dame deckt e4 und schaut nach h6. [%cal Ge3h6,Ge3e4] [%hint Zieh die Dame auf die Diagonale nach h6.] }
+10. Qe3 { Die Dame deckt e4 und schaut auf das schwache h6. [%cal Ge3h6,Ge3e4] [%hint Welches Feld deckt e4 und zielt auf h6?] }
 *
