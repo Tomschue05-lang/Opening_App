@@ -25,7 +25,7 @@ import chess.pgn
 import httpx
 
 from . import platform_client as pc
-from .book import Book, epd_of
+from .book import Book, epd_of, epd_of_fen
 from .content import load_all
 from .opening_names import family_of, in_family, matches_any
 
@@ -387,7 +387,7 @@ def load_repertoire(content_dir: Path, custom_dir: Path | None = None) -> list[R
         r = RepOpening(o.id, o.name, o.side, o.parent)
         for v in o.variations:
             for m in v.moves:
-                before = epd_of(chess.Board(m.fen_before))
+                before = epd_of_fen(m.fen_before)
                 r.positions.add(before)
                 r.moves.setdefault(before, []).append((m.san, v.id))
             if v.moves:

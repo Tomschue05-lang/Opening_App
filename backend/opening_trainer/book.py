@@ -12,7 +12,7 @@ from pathlib import Path
 import chess
 import chess.pgn
 
-from .content import load_all
+from .content import content_signature, load_all
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / "data" / "openings"
@@ -23,6 +23,11 @@ TSV_URL = "https://raw.githubusercontent.com/lichess-org/chess-openings/master/{
 def epd_of(board: chess.Board) -> str:
     """Stellung ohne Zugzähler (erste vier FEN-Felder), damit Zugumstellungen gleich sind."""
     return " ".join(board.fen(en_passant="legal").split()[:4])
+
+
+def epd_of_fen(fen: str) -> str:
+    """Wie ``epd_of`` für eine FEN aus ``Board.fen()``, ohne das Brett aufzubauen (bei allen Linien Sekunden)."""
+    return " ".join(fen.split()[:4])
 
 
 def update_data(data_dir: Path = DATA_DIR) -> list[Path]:
@@ -74,17 +79,8 @@ class Book:
 
     # ───────── Laden
 
-    def _files(self) -> list[Path]:
-        files = [self.data_dir / n for n in TSV_FILES]
-        for d in (self.content_dir, self.custom_dir):
-            if d is not None and d.exists():
-                for p in d.rglob("*"):
-                    if p.suffix in (".pgn", ".toml") or p.name == "stats.json":
-                        files.append(p)
-        return sorted(f for f in files if f.exists())
-
     def _signature(self) -> tuple:
-        return tuple((str(f), f.stat().st_mtime_ns, f.stat().st_size) for f in self._files())
+        return content_signature(self.data_dir, self.content_dir, self.custom_dir)
 
     def _ensure(self) -> None:
         if self._frozen and self._sig is not None:
@@ -107,9 +103,7 @@ class Book:
         if self.content_dir.exists():
             for o in load_all(self.content_dir, [], self.custom_dir).values():
                 for v in o.variations:
-                    for m in v.moves:
-                        b = chess.Board(m.fen_before)
-                        rep.add(epd_of(b))
+                    rep.update(epd_of_fen(m.fen_before) for m in v.moves)
                     if v.moves:
                         b = chess.Board(v.moves[-1].fen_before)
                         b.push_uci(v.moves[-1].uci)

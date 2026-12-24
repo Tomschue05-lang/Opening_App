@@ -14,7 +14,7 @@ def _opening_load_cache():
 
     Je Worker einmal laden, danach pro Aufruf eine frische Kopie (pickle); der Schlüssel enthält Pfad sowie
     Größe und Änderungszeit aller Dateien im Ordner, geänderte Inhalte werden also neu geladen. Die App selbst
-    lädt weiterhin bei jedem Aufruf neu (nur in Tests ersetzt).
+    hat dafür ``content._load_cached`` (nur in Tests ersetzt).
     """
     from opening_trainer import content
 
@@ -65,6 +65,9 @@ def _opening_load_cache():
 
     mp = pytest.MonkeyPatch()
     mp.setattr(content, "load_opening", cached)
+    # Der Cache der App hielte jede Testkopie von content/ im Speicher; test_cache.py prüft ihn über ``app_cache``.
+    cached.app_cache = content._load_cached
+    mp.setattr(content, "_load_cached", cached)
     mp.setattr(chesscom, "load_repertoire", cached_rep)
     mp.setattr(book.Book, "_load", cached_book_load)
     yield

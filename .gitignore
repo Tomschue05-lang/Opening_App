@@ -47,3 +47,6 @@ data/.restore-*/
 data/*.sqlite*
 data/*.duckdb*
 data/*.db
+
+# geparste Openings (Cache, wird bei Bedarf neu erzeugt)
+data/inhalte-cache/
