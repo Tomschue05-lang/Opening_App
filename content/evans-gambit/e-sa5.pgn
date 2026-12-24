@@ -1,34 +1,41 @@
 [Event "Evans Gambit: 5...Le7 6.d4 Sa5 7.Le2: Kasparows Idee"]
 [Result "*"]
 
-1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1. e4 { Dein Bauer nimmt die Mitte und öffnet Läufer und Dame den Weg. [%cal Ge4d5] [%hint Welcher Bauer nimmt die Mitte und befreit zwei Figuren?] }
 1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
-2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
-3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
-3... Bc5 { Der Läufer zielt auf f2 und steht im Weg von b4. [%cal Rc5f2] }
-4. b4 { Das Evans-Gambit: Der Bauer lenkt den Läufer ab. [%cal Gb4c5] [%hint Biete am Damenflügel einen Bauern an.] }
-4... Bxb4 { Schwarz nimmt an. [%cal Rc5b4] }
-5. c3 { Du greifst den Läufer an und bereitest d4 vor. [%cal Gc3b4,Gd2d4] [%hint Greif den Läufer mit einem Bauern an.] }
-5... Be7 { Der vorsichtige Rückzug. [%cal Re7g5] }
-6. d4 { Du besetzt die Mitte mit Angriff auf e5. [%cal Gd4e5] [%hint Stoß in der Mitte vor.] }
+2. Nf3 { Du greifst e5 an, damit Schwarz reagieren muss. [%cal Gf3e5] [%hint Wie setzt du e5 sofort unter Druck?] }
+2... Nc6 { Schwarz deckt e5 und entwickelt dabei eine Figur. [%cal Rc6e5] }
+3. Bc4 { Warum nach c4? f7 deckt nur der König, und dorthin zielt dein Läufer. [%cal Gc4f7] [%hint Welches schwarze Feld hat nur einen Verteidiger?] }
+3... Bc5 { Der Läufer zielt auf f2 und bewacht d4, wo du deine Mitte willst. [%cal Rc5f2,Rc5d4] }
+4. b4 { Du gibst den b-Bauern, um den Läufer wegzulocken: c3 und d4 kommen dann mit Tempo. [%cal Gb4c5] [%hint Wie lockst du den Läufer weg, der d4 bewacht?] }
+( 4. c3 { Auch gut: ruhiger. Mit 4.b4 holst du dir zusätzlich Zeit. } )
+( 4. Bxf7+?? { 4...Kxf7 5.Sxe5+ Sxe5, und du bekommst für den Läufer zu wenig zurück. } )
+4... Bxb4 { Schwarz nimmt an. Dafür muss sein Läufer noch einmal ziehen. [%cal Rc5b4] }
+5. c3 { c3 greift den Läufer mit Tempo an und stützt den Vorstoß d4. [%cal Gc3b4,Gd2d4] [%hint Womit jagst du den Läufer und bereitest zugleich die Mitte vor?] }
+( 5. O-O?! { Zu langsam: Schwarz entwickelt sich in Ruhe. Nutze den Läufer auf b4 mit 5.c3. } )
+5... Be7 { Der vorsichtige Rückzug: Schwarz will keinen Angriff auf den Läufer zulassen. }
+6. d4 { d4 besetzt die Mitte und greift e5 an, bevor Schwarz rochiert. [%cal Gd4e5] [%hint Der Läufer steht brav auf e7. Was nimmst du dir jetzt?] }
+( 6. Qb3?! { 6...Sh6 deckt f7, und du hast noch keine Mitte. Stoß zuerst mit d4 vor. } )
+( 6. O-O?! { 6...Sf6 entwickelt, ohne dass d4 gespielt ist. Nimm erst die Mitte. } )
 6... Na5 { Der Springer greift deinen Läufer an. [%cal Ra5c4] }
-7. Be2 { Kasparows Zug: Der Läufer bleibt, der Sa5 steht abseits. [%cal Ge2f3] [%hint Rette den Läufer bescheiden zurück.] }
-( 7. Bxf7+? { 7...Kxf7 8.Sxe5+ Ke8 kostet eine Figur ohne genug Angriff. [%cal Re8f7] } )
-7... exd4 { Schwarz nimmt den Bauern. [%cal Re5d4] }
-8. Qxd4 { Die Dame greift g7 an. [%cal Gd4g7] [%hint Nimm mit der Dame.] }
-8... Nf6 { Schwarz deckt g7 mit Entwicklung. [%cal Rf6e4] }
-9. e5 { Du vertreibst den Springer. [%cal Ge5f6] [%hint Stoß gegen den Springer vor.] }
-( 9. O-O? { 9...d6 bremst e5 und behält den Mehrbauern. Stoß sofort vor. [%cal Rd7d6] } )
-9... Nc6 { Der Springer greift die Dame an. [%cal Rc6d4] }
-10. Qh4 { Die Dame geht zum Königsflügel. [%cal Gh4f6] [%hint Bring die Dame zum Königsflügel.] }
-( 10. Qe3? { 10...Sg4 greift Dame und e5 an. Spiel 10.Dh4. [%cal Rf6g4] } )
-( 10. Qc4? { 10...d5 greift die Dame an. Spiel 10.Dh4. [%cal Rd7d5] } )
-10... Nd5 { Der Springer weicht aus, der Le7 zielt auf deine Dame. [%cal Re7h4] }
-11. Qg3 { Die Dame greift g7 an. [%cal Gg3g7] [%hint Weiche mit Angriff aus.] }
-( 11. Bg5? { 11...Lxg5 12.Sxg5 h6 gewinnt den gefesselten Springer. Spiel 11.Dg3. [%cal Re7g5] } )
-( 11. Qe4? { 11...Sb6 und danach ...d5 bringt Schwarz Tempo. Spiel 11.Dg3. [%cal Rd5b6] } )
-11... g6 { Schwarz deckt g7, schwächt aber h6. [%cal Rg7g6] }
-12. O-O { Dein König ist sicher, h6 ist ein Ziel. [%cal Gc1h6] [%hint Bring den König in Sicherheit.] }
-( 12. Bc4?! { 12...Sb6 greift den Läufer an und gewinnt Zeit. Rochiere. [%cal Rd5b6] } )
+7. Be2 { Kasparows Zug: Der Läufer bleibt, während der Sa5 am Rand abseits steht. [%cal Ge2a6] [%hint Deinen Läufer brauchst du noch. Wo bleibt er ruhig?] }
+( 7. Bxf7+? { 7...Kxf7 8.Sxe5+ Ke8 kostet eine Figur ohne genug Angriff. } )
+( 7. Nxe5 { Auch gut: Du holst sofort den Bauern zurück. } )
+( 7. Bd3 { Auch gut: Der Läufer deckt e4. } )
+7... exd4 { Schwarz nimmt den Bauern. }
+8. Qxd4 { Die Dame nimmt zurück und greift g7 an. [%cal Gd4g7] [%hint Nimm so zurück, dass du g7 ansiehst.] }
+8... Nf6 { Schwarz deckt g7 mit Entwicklung. [%cal Rf6d5] }
+9. e5 { e5 vertreibt den Springer und engt Schwarz ein, bevor er rochiert. [%cal Ge5f6] [%hint Der Springer steht vor deinem e-Bauern. Wie nutzt du das?] }
+( 9. O-O? { 9...d6 bremst e5 und behält den Mehrbauern. Stoß sofort vor. } )
+9... Nc6 { Der Springer greift deine Dame an. [%cal Rc6d4] }
+10. Qh4 { Die Dame geht zum Königsflügel und bleibt am Angriff. [%cal Gh4h7] [%hint Wohin weicht die Dame und greift weiter an?] }
+( 10. Qe3? { 10...Sg4 greift Dame und e5 an. } )
+( 10. Qc4? { 10...d5 greift die Dame an und befreit Schwarz. } )
+10... Nd5 { Der Springer weicht aus, der Le7 schaut auf deine Dame. [%cal Re7h4] }
+11. Qg3 { Die Dame weicht aus und greift g7 an. [%cal Gg3g7] [%hint g7 bleibt das Ziel. Wo ist die Dame sicher?] }
+( 11. Bg5?? { 11...Lxg5 12.Sxg5 h6 gewinnt den gefesselten Springer. } )
+( 11. Qe4? { 11...Sb6 und danach ...d5 bringt Schwarz Zeit. } )
+11... g6 { Schwarz deckt g7, schwächt aber h6. [%cal Rg6g7] }
+12. O-O { Dein König ist sicher, und h6 wird zum Ziel des Läufers. [%cal Gc1h6] [%hint Dein König steht noch in der Mitte. Was folgt zuerst?] }
+( 12. Bc4? { 12...Sb6 greift den Läufer an und gewinnt Zeit. Rochiere. } )
 *

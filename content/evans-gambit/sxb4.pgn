@@ -1,22 +1,28 @@
 [Event "Evans Gambit: 4...Sxb4 5.c3 Sc6 6.d4"]
 [Result "*"]
 
-1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1. e4 { Dein Bauer nimmt die Mitte und öffnet Läufer und Dame den Weg. [%cal Ge4d5] [%hint Welcher Bauer nimmt die Mitte und befreit zwei Figuren?] }
 1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
-2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
-3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
-3... Bc5 { Der Läufer zielt auf f2 und steht im Weg von b4. [%cal Rc5f2] }
-4. b4 { Das Evans-Gambit: Der Bauer lenkt den Läufer ab. [%cal Gb4c5] [%hint Biete am Damenflügel einen Bauern an.] }
-4... Nxb4 { Schwarz nimmt mit dem Springer. [%cal Rb4c2] }
-5. c3 { Du vertreibst den Springer. [%cal Gc3b4] [%hint Greif den Springer mit einem Bauern an.] }
-( 5. Nxe5? { 5...Df6 greift Springer und f2 an. Vertreib zuerst den Springer. [%cal Rd8f6] } )
-5... Nc6 { Der Springer geht zurück. [%cal Rc6e5] }
-6. d4 { Du greifst Läufer und e5 zugleich an. [%cal Gd4c5,Gd4e5] [%hint Stoß in der Mitte vor.] }
-6... exd4 { Schwarz nimmt. [%cal Rd4c3] }
-7. cxd4 { Du nimmst mit Angriff auf den Läufer. [%cal Gd4c5] [%hint Nimm mit Tempo zurück.] }
+2. Nf3 { Du greifst e5 an, damit Schwarz reagieren muss. [%cal Gf3e5] [%hint Wie setzt du e5 sofort unter Druck?] }
+2... Nc6 { Schwarz deckt e5 und entwickelt dabei eine Figur. [%cal Rc6e5] }
+3. Bc4 { Warum nach c4? f7 deckt nur der König, und dorthin zielt dein Läufer. [%cal Gc4f7] [%hint Welches schwarze Feld hat nur einen Verteidiger?] }
+3... Bc5 { Der Läufer zielt auf f2 und bewacht d4, wo du deine Mitte willst. [%cal Rc5f2,Rc5d4] }
+4. b4 { Du gibst den b-Bauern, um den Läufer wegzulocken: c3 und d4 kommen dann mit Tempo. [%cal Gb4c5] [%hint Wie lockst du den Läufer weg, der d4 bewacht?] }
+( 4. c3 { Auch gut: ruhiger. Mit 4.b4 holst du dir zusätzlich Zeit. } )
+( 4. Bxf7+?? { 4...Kxf7 5.Sxe5+ Sxe5, und du bekommst für den Läufer zu wenig zurück. } )
+4... Nxb4 { Schwarz nimmt mit dem Springer, der jetzt wieder ziehen muss. }
+5. c3 { c3 verjagt den Springer mit Tempo und bereitet d4 vor. [%cal Gc3b4,Gd2d4] [%hint Womit vertreibst du den Springer und baust die Mitte?] }
+( 5. Nxe5? { 5...Df6 greift Springer und f2 an. Vertreib zuerst den Springer. } )
+( 5. O-O { Auch gut: Du sicherst zuerst den König. } )
+5... Nc6 { Der Springer geht zurück, Schwarz hat Zeit verschenkt. }
+6. d4 { d4 greift e5 an, deine Mitte kommt mit Tempo. [%cal Gd4e5] [%hint c3 hat den Stoß vorbereitet. Welcher ist es?] }
+( 6. O-O?! { 6...d6 bremst deine Mitte. Stoß zuerst vor. } )
+( 6. Qb3? { 6...De7 deckt f7, und die Mitte ist noch nicht gebaut. Stoß vor. } )
+6... exd4 { Schwarz nimmt. }
+7. cxd4 { Du nimmst zurück, zwei Bauern stehen stark in der Mitte. [%cal Gd4d5,Ge4e5] [%hint Wie baust du zwei Mittelbauern?] }
 7... Bb4+ { Schwarz gibt Schach. [%cal Rb4e1] }
-8. Nbd2 { Der Springer blockt und entwickelt sich. [%cal Gd2b3] [%hint Blocke mit einer Leichtfigur.] }
-8... d6 { Schwarz öffnet den Lc8. [%cal Rc8g4] }
-9. d5 { Du nimmst Raum mit Angriff auf den Springer. [%cal Gd5c6] [%hint Stoß gegen den Springer vor.] }
+8. Nbd2 { Der Springer blockt und entwickelt sich zugleich. [%cal Gd2e4] [%hint Welche Figur blockt und entwickelt sich dabei?] }
+( 8. Bd2 { Spielbar, aber etwas ungenauer: 8.Sbd2 lässt die Läufer auf dem Brett. } )
+8... d6 { Schwarz öffnet den Lc8. }
+9. d5 { d5 nimmt Raum und jagt den Springer. [%cal Gd5c6] [%hint Welcher Bauer nimmt Raum und trifft den Sc6?] }
 *

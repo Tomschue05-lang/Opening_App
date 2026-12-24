@@ -1,25 +1,29 @@
 [Event "Evans Gambit: 4...Le7 5.b5 Sa5 6.Sxe5"]
 [Result "*"]
 
-1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1. e4 { Dein Bauer nimmt die Mitte und öffnet Läufer und Dame den Weg. [%cal Ge4d5] [%hint Welcher Bauer nimmt die Mitte und befreit zwei Figuren?] }
 1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
-2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
-3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
-3... Bc5 { Der Läufer zielt auf f2 und steht im Weg von b4. [%cal Rc5f2] }
-4. b4 { Das Evans-Gambit: Der Bauer lenkt den Läufer ab. [%cal Gb4c5] [%hint Biete am Damenflügel einen Bauern an.] }
-4... Be7 { Schwarz zieht vorsichtig zurück. [%cal Re7b4] }
-5. b5 { Du vertreibst den Springer von e5. [%cal Gb5c6] [%hint Stoß gegen den Springer vor.] }
+2. Nf3 { Du greifst e5 an, damit Schwarz reagieren muss. [%cal Gf3e5] [%hint Wie setzt du e5 sofort unter Druck?] }
+2... Nc6 { Schwarz deckt e5 und entwickelt dabei eine Figur. [%cal Rc6e5] }
+3. Bc4 { Warum nach c4? f7 deckt nur der König, und dorthin zielt dein Läufer. [%cal Gc4f7] [%hint Welches schwarze Feld hat nur einen Verteidiger?] }
+3... Bc5 { Der Läufer zielt auf f2 und bewacht d4, wo du deine Mitte willst. [%cal Rc5f2,Rc5d4] }
+4. b4 { Du gibst den b-Bauern, um den Läufer wegzulocken: c3 und d4 kommen dann mit Tempo. [%cal Gb4c5] [%hint Wie lockst du den Läufer weg, der d4 bewacht?] }
+( 4. c3 { Auch gut: ruhiger. Mit 4.b4 holst du dir zusätzlich Zeit. } )
+( 4. Bxf7+?? { 4...Kxf7 5.Sxe5+ Sxe5, und du bekommst für den Läufer zu wenig zurück. } )
+4... Be7 { Schwarz lehnt ab und zieht den Läufer vorsichtig zurück. }
+5. b5 { b5 vertreibt den Springer, der e5 deckt. [%cal Gb5c6] [%hint Wer deckt e5? Jag genau diese Figur.] }
+( 5. c3 { Auch gut: ruhiger Aufbau. } )
+( 5. d4 { Auch gut: Du öffnest sofort die Mitte. } )
 5... Na5 { Der Springer greift deinen Läufer an. [%cal Ra5c4] }
-6. Nxe5 { Du nimmst den Bauern, den niemand mehr deckt. [%cal Ge5f7] [%hint Nimm den ungedeckten Bauern.] }
-( 6. Bxf7+? { 6...Kxf7 7.Sxe5+ kostet eine Figur für zu wenig. Nimm auf e5. [%cal Re8f7] } )
-6... Nxc4 { Schwarz holt sich den Läufer. [%cal Ra5c4] }
-7. Nxc4 { Du hast einen Bauern mehr. [%cal Gc4e5] [%hint Nimm zurück.] }
-7... d5 { Schwarz öffnet das Spiel für das Läuferpaar. [%cal Rd5c4] }
-8. exd5 { Du nimmst. [%cal Gd5c6] [%hint Nimm mit dem Bauern.] }
+6. Nxe5 { Du nimmst e5, den niemand mehr deckt. [%cal Ge5f7] [%hint Der Springer ist weg. Was steht jetzt allein?] }
+( 6. Bxf7+? { 6...Kxf7 7.Sxe5+ kostet eine Figur für zu wenig. } )
+6... Nxc4 { Schwarz holt sich den Läufer. }
+7. Nxc4 { Du nimmst zurück und hast einen Bauern mehr. [%hint Womit nimmst du zurück?] }
+7... d5 { Schwarz öffnet das Spiel für sein Läuferpaar. [%cal Rd5c4] }
+8. exd5 { Du nimmst und hältst den Mehrbauern vorerst. [%cal Gd5c6] [%hint Wie bleibt dein Bauer mehr?] }
 8... Qxd5 { Die Dame greift c4 und g2 an. [%cal Rd5c4,Rd5g2] }
-9. Ne3 { Der Springer deckt g2 und greift die Dame an. [%cal Ge3d5,Ge3g2] [%hint Decke g2 mit Tempo.] }
-( 9. d3? { 9...Dxg2 greift den Th1 an. Decke zuerst g2. [%cal Rd5g2] } )
+9. Ne3 { Se3 deckt g2 und greift dabei die Dame an. [%cal Ge3g2,Ge3d5] [%hint g2 und dein Springer hängen. Welches Feld löst beides?] }
+( 9. d3?? { 9...Dxg2 greift den Th1 an. Decke zuerst g2. } )
 9... Qe5 { Die Dame greift den Ta1 an. [%cal Re5a1] }
-10. Nc3 { Du schließt die Diagonale und entwickelst. [%cal Gc3d5] [%hint Blocke mit Entwicklung.] }
+10. Nc3 { Sc3 schließt die Diagonale und entwickelt. [%cal Gc3d5] [%hint Wie deckst du den Turm und entwickelst eine Figur?] }
 *

@@ -1,30 +1,40 @@
 [Event "Evans Gambit: 5...La5 mit 8.Db3 Df6 9.e5 Sxe5?: Fesselung"]
 [Result "*"]
 
-1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1. e4 { Dein Bauer nimmt die Mitte und öffnet Läufer und Dame den Weg. [%cal Ge4d5] [%hint Welcher Bauer nimmt die Mitte und befreit zwei Figuren?] }
 1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
-2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
-3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
-3... Bc5 { Der Läufer zielt auf f2 und steht im Weg von b4. [%cal Rc5f2] }
-4. b4 { Das Evans-Gambit: Der Bauer lenkt den Läufer ab. [%cal Gb4c5] [%hint Biete am Damenflügel einen Bauern an.] }
-4... Bxb4 { Schwarz nimmt an. [%cal Rc5b4] }
-5. c3 { Du greifst den Läufer an und bereitest d4 vor. [%cal Gc3b4,Gd2d4] [%hint Greif den Läufer mit einem Bauern an.] }
-5... Ba5 { Der Läufer weicht aus und fesselt den c-Bauern. [%cal Ra5c3] }
-6. d4 { Du besetzt die Mitte mit Angriff auf e5. [%cal Gd4e5] [%hint Stoß in der Mitte vor.] }
-6... exd4 { Schwarz nimmt den zweiten Bauern. [%cal Rd4c3] }
-7. O-O { Entwicklung vor Material: Dein König ist sicher, der Turm bereit. [%cal Gf1e1] [%hint Rochiere, statt zurückzunehmen.] }
-7... dxc3 { Schwarz frisst drei Bauern und hat keine Figur im Spiel. [%cal Rc3b2] }
-8. Qb3 { Dame und Läufer greifen f7 an. [%cal Gb3f7,Gc4f7] [%hint Bau die Batterie gegen f7.] }
-( 8. Bxf7+? { 8...Kxf7 9.Db3+ Ke8, und der Angriff ist vorbei. Stell zuerst die Dame auf. [%cal Re8f7] } )
-( 8. Qd5? { 8...De7 deckt f7, und deine Dame steht im Weg. Spiel 8.Db3. [%cal Rd8e7] } )
+2. Nf3 { Du greifst e5 an, damit Schwarz reagieren muss. [%cal Gf3e5] [%hint Wie setzt du e5 sofort unter Druck?] }
+2... Nc6 { Schwarz deckt e5 und entwickelt dabei eine Figur. [%cal Rc6e5] }
+3. Bc4 { Warum nach c4? f7 deckt nur der König, und dorthin zielt dein Läufer. [%cal Gc4f7] [%hint Welches schwarze Feld hat nur einen Verteidiger?] }
+3... Bc5 { Der Läufer zielt auf f2 und bewacht d4, wo du deine Mitte willst. [%cal Rc5f2,Rc5d4] }
+4. b4 { Du gibst den b-Bauern, um den Läufer wegzulocken: c3 und d4 kommen dann mit Tempo. [%cal Gb4c5] [%hint Wie lockst du den Läufer weg, der d4 bewacht?] }
+( 4. c3 { Auch gut: ruhiger. Mit 4.b4 holst du dir zusätzlich Zeit. } )
+( 4. Bxf7+?? { 4...Kxf7 5.Sxe5+ Sxe5, und du bekommst für den Läufer zu wenig zurück. } )
+4... Bxb4 { Schwarz nimmt an. Dafür muss sein Läufer noch einmal ziehen. [%cal Rc5b4] }
+5. c3 { c3 greift den Läufer mit Tempo an und stützt den Vorstoß d4. [%cal Gc3b4,Gd2d4] [%hint Womit jagst du den Läufer und bereitest zugleich die Mitte vor?] }
+( 5. O-O?! { Zu langsam: Schwarz entwickelt sich in Ruhe. Nutze den Läufer auf b4 mit 5.c3. } )
+5... Ba5 { Auf a5 bleibt der Läufer an der Diagonale zu deinem König: c3 wird gefesselt, sobald d2 wegzieht. [%cal Ra5c3] }
+6. d4 { Jetzt zahlt sich der Bauer aus: d4 kommt, bevor Schwarz fertig ist. [%cal Gd4e5] [%hint Du hast Zeit gewonnen. Welcher Stoß nutzt sie in der Mitte?] }
+( 6. O-O { Spielbar, aber etwas ungenauer. Mit 6.d4 nutzt du sofort deinen Zeitvorsprung. } )
+( 6. Qb3?! { Zu früh: Die Dame allein erreicht wenig. Zuerst gehört d4 in die Mitte. } )
+6... exd4 { Schwarz nimmt. Dein c3 ist jetzt gefesselt und kann nicht zurückschlagen. [%cal Ra5c3] }
+7. O-O { Erst der König: Danach ist c3 nicht mehr gefesselt, und dein Turm kommt ins Spiel. [%cal Gf1e1,Gc3d4] [%hint c3 ist gefesselt. Wie löst du das und entwickelst zugleich?] }
+( 7. Qb3 { Auch gut: Dame und Läufer zielen sofort auf f7. } )
+( 7. e5? { Der Vorstoß kommt zu früh: 7...d5 schlägt zurück, und dein König steht noch in der Mitte. } )
+7... dxc3 { Schwarz frisst einen dritten Bauern, statt sich zu entwickeln. }
+8. Qb3 { Db3 baut mit dem Lc4 die Batterie auf f7. Schwarz muss sofort decken. [%cal Gb3f7,Gc4f7] [%hint Wie greifen Dame und Läufer gemeinsam den schwächsten Punkt an?] }
+( 8. Bxf7+?? { 8...Kxf7 9.Db3+ Ke8, und dein Angriff ist vorbei. Beim La5 fehlt der zweite Angriffspunkt. } )
+( 8. Qd5? { 8...De7 deckt f7, und deine Dame erreicht nichts. Ziel auf f7 von b3 aus. } )
+( 8. Nxc3?? { 8...Lxc3 nimmt den Springer. Zuerst kommt der Druck auf f7. } )
 8... Qf6 { Die Dame deckt f7 und den Bauern c3. [%cal Rf6f7,Rf6c3] }
-9. e5 { Du vertreibst die Dame. [%cal Ge5f6] [%hint Greif die Dame mit einem Bauern an.] }
-9... Nxe5 { Ein Fehler: Auf der e-Linie steht der König dahinter. [%cal Re5f3] }
-10. Re1 { Der Turm fesselt den Springer. [%cal Ge1e5] [%hint Fessle den Springer auf der offenen Linie.] }
-( 10. Nxe5? { 10...Dxe5 deckt alles und behält die Bauern. Fessle zuerst. [%cal Rf6e5] } )
-10... d6 { Schwarz deckt den Springer. [%cal Rd6e5] }
-11. Qb5+ { Schach und Angriff auf den La5. [%cal Gb5e8,Gb5a5] [%hint Suche ein Schach mit Doppelangriff.] }
-11... Bd7 { Schwarz blockt mit Angriff auf die Dame. [%cal Rd7b5] }
-12. Qxa5 { Du hast eine Figur mehr, der Se5 bleibt gefesselt. [%cal Ga5c7,Ge1e5] [%hint Nimm die lose Figur.] }
+9. e5 { e5 vertreibt die Dame mit Tempo und öffnet Linien zum König. [%cal Ge5f6] [%hint Die Dame hält alles zusammen. Wie vertreibst du sie mit Tempo?] }
+( 9. Bg5 { Auch gut: Der Läufer jagt die Dame. } )
+( 9. Nxc3?? { 9...Dxc3, die Dame deckt c3 bereits. Vertreibe sie zuerst. } )
+9... Nxe5 { Ein Fehler: Hinter dem Springer steht der König auf der offenen e-Linie. }
+10. Re1 { Te1 fesselt den Springer an den König: Er kann nicht weg. [%cal Ge1e8] [%hint Was steht auf der e-Linie hinter dem Springer?] }
+( 10. Nxe5?? { 10...Dxe5 nimmt zurück, und Schwarz behält die Bauern. Fessle zuerst. } )
+10... d6 { Schwarz deckt den gefesselten Springer. [%cal Rd6e5] }
+11. Qb5+ { Jetzt kommt das Schach, das zugleich den losen La5 angreift. [%cal Gb5e8,Gb5a5] [%hint Der La5 steht ohne Schutz. Wo gibst du Schach und greifst ihn an?] }
+11... Bd7 { Schwarz blockt und greift deine Dame an. [%cal Rd7b5] }
+12. Qxa5 { Die Figur ist dein, und der Se5 bleibt gefesselt. [%cal Ge1e5] [%hint Was hängt nach dem Schach noch?] }
 *

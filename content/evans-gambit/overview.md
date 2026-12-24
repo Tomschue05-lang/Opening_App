@@ -1,45 +1,92 @@
-> Mit 4.b4 opferst du einen Bauern am Damenflügel. Der Läufer auf c5 verliert Zeit, du bekommst mit c3 und d4 die Mitte und greifst f7 an, bevor Schwarz rochiert.
+> Ein Bauer für Zeit: Jag den Läufer mit c3 und d4, dann halte den schwarzen König in der Mitte.
 
-## Die Idee
-Schwarz nimmt auf b4, du spielst c3 mit Tempo und dann d4. Danach zählen Rochade, Db3 gegen f7 und La3 gegen die Rochade. Material ist zweitrangig: Dein Ziel ist der König in der Mitte.
+## 1. Den Läufer weglocken
+Der Lc5 bewacht d4. 4.b4 lockt ihn weg, und du verlierst dabei nur einen Flügelbauern.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.b4
+pfeile: [%cal Gb4c5,Rc5d4]
+text: b4 greift den Wächter von d4 an.
+```
+
+## 2. Mit Tempo in die Mitte
+c3 greift den Läufer an und bereitet d4 vor. Schwarz zieht, während du baust.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.b4 Bxb4 5.c3
-pfeile: [%cal Gc3b4,Gd2d4,Gd1b3]
-text: Der Bauer c3 greift den Läufer an, danach kommen d4 und Db3.
+pfeile: [%cal Gc3b4,Gd2d4]
+text: Erst der Läufer, dann die Mitte.
 ```
 
-## Welche Antwort, welcher Plan
-- **5...La5:** 6.d4. Nach 6...exd4 rochierst du, nach 6...d6 kommt 7.Db3.
-- **5...Lc5:** 6.d4 exd4 7.0-0. Nimmt Schwarz auf c3, folgt 8.Lxf7+ und Dd5+.
-- **5...Le7:** 6.d4. Auf 6...exd4 und 6...d6 folgt 7.Db3, auf 6...Sa5 geht der Läufer nach e2.
-- **5...Ld6:** 6.d4 und Rochade. Nimmt Schwarz auf d4, gabelt e5.
-- **4...Lb6:** 5.a4 droht, den Läufer mit a5 zu fangen.
-- **4...Sxb4:** 5.c3 und 6.d4, du hast die volle Mitte.
+## 3. f7 unter Feuer
+Stützt Schwarz e5 mit ...d6, kommt Db3. Zwei Figuren treffen f7, das nur der König deckt.
 
-## Bauernhebel
-- **c3** und **d4** bauen die Mitte mit Tempo auf.
-- **e5** vertreibt den Sf6 oder gabelt Figuren auf d6 und f6.
-- **d5** vertreibt den Sc6, oft hängt danach ein Läufer auf a5 oder b4.
-- Schwarz kontert mit **...d5**. Öffne dann die e-Linie mit exd5.
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.b4 Bxb4 5.c3 Ba5 6.d4 d6 7.Qb3
+pfeile: [%cal Gb3f7,Gc4f7]
+text: Die Batterie gegen f7.
+```
 
-## Wohin die Figuren gehören
-- **Dame** nach **b3**, wenn Schwarz nicht mit ...Sa5 gabeln kann, oder mit Schach nach **a4** und **b5**.
-- **Damenläufer** nach **a3** gegen die Rochade oder nach **b2** auf die lange Diagonale.
-- **Turm f1** nach **e1**, sobald die e-Linie offen ist.
-- **Damenspringer** nach **c3** oder **d2**.
+## 4. Die Rochade verbieten
+La3 beherrscht f8. Bleibt der König in der Mitte, zählt Zeit mehr als Bauern.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.b4 Bxb4 5.c3 Ba5 6.d4 exd4 7.O-O Nf6 8.Ba3
+pfeile: [%cal Ga3f8]
+text: Der König kommt nicht kurz weg.
+```
+
+## Was wäre, wenn der Läufer lose ist?
+Nach 5...Lc5 und 7...dxc3 deckt niemand den Läufer. Lxf7+ und Dd5+ holen ihn zurück.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.b4 Bxb4 5.c3 Bc5 6.d4 exd4 7.O-O dxc3 8.Bxf7+ Kxf7 9.Qd5+
 pfeile: [%cal Gd5f7,Gd5c5]
-text: Das Muster zum Merken: Schach und Angriff auf den losen Läufer.
+text: Schach und Angriff auf den Läufer.
 ```
 
-## Wichtige Felder
-- **f7**: Ziel von Läufer und Dame.
-- **d5**, **a4** und **b5**: Von hier gibt die Dame Schach und greift einen losen Läufer an.
-- **a3**: Der Läufer dort hält den König in der Mitte fest.
-- **a5**: Das Feld für die schwarze Gabel ...Sa5.
+## Was wäre, wenn du bei 5...La5 auch auf f7 schlägst?
+Hier taugt das Opfer nichts: Kein zweites Ziel wartet. Spiel zuerst 8.Db3.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.b4 Bxb4 5.c3 Ba5 6.d4 exd4 7.O-O dxc3 8.Qb3
+pfeile: [%cal Gb3f7,Gc4f7]
+text: Erst Druck, dann zuschlagen.
+```
+
+## Was wäre, wenn Schwarz ablehnt?
+Nach 4...Lb6 jagt a4 den Läufer mit a5. Du gewinnst Raum, ohne Material zu geben.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.b4 Bb6 5.a4
+pfeile: [%cal Ga4a5]
+text: a5 droht den Läufer zu fangen.
+```
+
+## Welcher Plan wann?
+- **5...La5:** d4, dann Rochade oder Db3 gegen f7.
+- **5...Lc5:** d4 mit Tempo; bei ...dxc3 das Opfer auf f7.
+- **5...Le7 / 5...Ld6:** d4; auf ...exd4 oder ...d6 Db3, gegen ...Ld6 oft e5.
+- **4...Lb6:** a4, Sc3, Sd5 und Lg5.
+- **4...Sxb4 / 4...d5 / 4...Le7:** Mit c3, exd5 oder b5 Tempo holen.
+
+## Die Bauern und ihre Hebel
+d4 und e4 sind deine Stärke. e5 vertreibt oder gabelt, d5 jagt den Sc6.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.b4 Bxb4 5.c3 Bc5 6.d4 exd4 7.O-O d6 8.cxd4 Bb6
+pfeile: [%cal Gd4d5,Ge4e5]
+text: Zwei Hebel, je nach Gegner.
+```
+
+## Was der Gegner will
+Schwarz will den Bauern mit ...d5 zurückgeben oder mit ...Sa5 Dame und Läufer gabeln.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.b4 Bxb4 5.c3 Ba5 6.d4 d6 7.Qb3 Qd7 8.dxe5 Bb6 9.Nbd2 Na5
+pfeile: [%cal Ra5b3,Ra5c4]
+text: Die Gabel ...Sa5: vorher an den Lc4 denken.
+```
 
 ## Stärken
 - Du entwickelst viel schneller und bestimmst das Spiel.

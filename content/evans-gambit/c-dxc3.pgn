@@ -1,28 +1,39 @@
 [Event "Evans Gambit: 5...Lc5 6.d4 exd4 7.0-0 dxc3 8.Lxf7+ Kf8"]
 [Result "*"]
 
-1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1. e4 { Dein Bauer nimmt die Mitte und öffnet Läufer und Dame den Weg. [%cal Ge4d5] [%hint Welcher Bauer nimmt die Mitte und befreit zwei Figuren?] }
 1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
-2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
-3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
-3... Bc5 { Der Läufer zielt auf f2 und steht im Weg von b4. [%cal Rc5f2] }
-4. b4 { Das Evans-Gambit: Der Bauer lenkt den Läufer ab. [%cal Gb4c5] [%hint Biete am Damenflügel einen Bauern an.] }
-4... Bxb4 { Schwarz nimmt an. [%cal Rc5b4] }
-5. c3 { Du greifst den Läufer an und bereitest d4 vor. [%cal Gc3b4,Gd2d4] [%hint Greif den Läufer mit einem Bauern an.] }
-5... Bc5 { Der Läufer kehrt auf seine Diagonale zurück. [%cal Rc5f2] }
-6. d4 { Du greifst Läufer und e5 zugleich an. [%cal Gd4c5,Gd4e5] [%hint Stoß in der Mitte vor.] }
-6... exd4 { Schwarz nimmt den zweiten Bauern. [%cal Rd4c3] }
-7. O-O { Entwicklung vor Material. [%cal Gf1e1] [%hint Rochiere, statt zurückzunehmen.] }
-7... dxc3 { Schwarz nimmt weiter und lässt den Lc5 ungedeckt. [%cal Rc3b2] }
-8. Bxf7+ { Das Opfer lockt den König heraus. [%cal Gd1d5] [%hint Opfere auf f7.] }
-8... Kxf7 { Schwarz nimmt an. [%cal Re8f7] }
-9. Qd5+ { Schach und Angriff auf den Lc5. [%cal Gd5f7,Gd5c5] [%hint Suche ein Schach mit Doppelangriff.] }
-9... Kf8 { Der König weicht aus, der Lc5 hängt weiter. [%cal Rf7f8] }
-10. Qxc5+ { Die Figur ist zurück, wieder mit Schach. [%cal Gc5f8] [%hint Nimm die lose Figur.] }
-10... d6 { Schwarz blockt mit Angriff auf die Dame. [%cal Rd6c5] }
-11. Qxc3 { Du holst den nächsten Bauern und zielst auf g7. [%cal Gc3g7] [%hint Hol den Bauern und bleib aktiv.] }
-11... Nf6 { Schwarz greift e4 an und deckt die Diagonale. [%cal Rf6e4] }
-12. Nbd2 { Du deckst e4 und entwickelst. [%cal Gd2e4] [%hint Decke e4 mit Entwicklung.] }
-( 12. Bg5?! { 12...Sxe4 greift Dame und Läufer an. Decke zuerst e4. [%cal Rf6e4] } )
+2. Nf3 { Du greifst e5 an, damit Schwarz reagieren muss. [%cal Gf3e5] [%hint Wie setzt du e5 sofort unter Druck?] }
+2... Nc6 { Schwarz deckt e5 und entwickelt dabei eine Figur. [%cal Rc6e5] }
+3. Bc4 { Warum nach c4? f7 deckt nur der König, und dorthin zielt dein Läufer. [%cal Gc4f7] [%hint Welches schwarze Feld hat nur einen Verteidiger?] }
+3... Bc5 { Der Läufer zielt auf f2 und bewacht d4, wo du deine Mitte willst. [%cal Rc5f2,Rc5d4] }
+4. b4 { Du gibst den b-Bauern, um den Läufer wegzulocken: c3 und d4 kommen dann mit Tempo. [%cal Gb4c5] [%hint Wie lockst du den Läufer weg, der d4 bewacht?] }
+( 4. c3 { Auch gut: ruhiger. Mit 4.b4 holst du dir zusätzlich Zeit. } )
+( 4. Bxf7+?? { 4...Kxf7 5.Sxe5+ Sxe5, und du bekommst für den Läufer zu wenig zurück. } )
+4... Bxb4 { Schwarz nimmt an. Dafür muss sein Läufer noch einmal ziehen. [%cal Rc5b4] }
+5. c3 { c3 greift den Läufer mit Tempo an und stützt den Vorstoß d4. [%cal Gc3b4,Gd2d4] [%hint Womit jagst du den Läufer und bereitest zugleich die Mitte vor?] }
+( 5. O-O?! { Zu langsam: Schwarz entwickelt sich in Ruhe. Nutze den Läufer auf b4 mit 5.c3. } )
+5... Bc5 { Der Läufer geht auf seine alte Diagonale zurück und deckt d4. [%cal Rc5d4] }
+6. d4 { d4 greift Läufer und e5 an und kommt mit Tempo. [%cal Gd4c5,Gd4e5] [%hint c3 hat d4 vorbereitet. Welcher Stoß trifft zwei Ziele?] }
+( 6. O-O?! { Zu langsam: 6...d6 nimmt d4 den Schwung. Stoß sofort vor. } )
+( 6. Qb3? { 6...Df6 deckt f7 und hält deine Bauern auf. Zuerst d4. } )
+6... exd4 { Schwarz nimmt, sonst hängt der Läufer oder e5. }
+7. O-O { Erst der König: Die e-Linie wird frei für den Turm, der Bauer d4 läuft nicht weg. [%cal Gf1e1,Gc3d4] [%hint Sicher den König, bevor du zurücknimmst. Wie?] }
+( 7. cxd4 { Auch gut: Du nimmst sofort mit Angriff auf den Läufer. } )
+( 7. e5? { 7...d5 greift den Lc4 an, und dein Vorteil ist weg. } )
+7... dxc3 { Schwarz nimmt weiter und lässt seinen Lc5 ungedeckt. }
+8. Bxf7+ { Beim Lc5 wirkt das Opfer: Der König kommt heraus, danach gibt die Dame Schach. [%cal Gd1d5] [%hint Der Lc5 ist lose. Welches Opfer öffnet den Weg für deine Dame?] }
+( 8. Nxc3?! { 8...d6 schließt die Lücken. Der lose Lc5 ist mehr wert als ein Bauer. } )
+( 8. Qb3 { Spielbar, aber etwas ungenauer: 8...Df6 deckt f7. Schlag lieber sofort auf f7. } )
+8... Kxf7 { Schwarz nimmt an. }
+9. Qd5+ { Schach und Angriff auf den Lc5: Die Figur kommt zurück. [%cal Gd5f7,Gd5c5] [%hint Welches Damenschach trifft auch den losen Läufer?] }
+( 9. Qb3+?? { 9...Ke8, und der Lc5 bleibt ungeschoren. Die Dame muss beide Ziele treffen. } )
+( 9. Ng5+?? { 9...Ke8, und du hast eine Figur weniger ohne Angriff. } )
+9... Kf8 { Der König weicht aus, der Lc5 hängt weiter. }
+10. Qxc5+ { Die Figur ist zurück, wieder mit Schach. [%cal Gc5f8] [%hint Was steht noch ungedeckt?] }
+10... d6 { Schwarz blockt und greift deine Dame an. [%cal Rd6c5] }
+11. Qxc3 { Du holst noch einen Bauern und zielst von c3 auf g7. [%cal Gc3g7] [%hint Wohin weicht die Dame und holt einen Bauern?] }
+11... Nf6 { Schwarz greift e4 an und schließt die Diagonale. [%cal Rf6e4] }
+12. Nbd2 { Du deckst e4 und entwickelst die letzte Leichtfigur. [%cal Gd2e4] [%hint e4 ist angegriffen. Welche Figur deckt und entwickelt zugleich?] }
+( 12. Bg5? { 12...Sxe4 greift Dame und Läufer an. Decke zuerst e4. } )
 *

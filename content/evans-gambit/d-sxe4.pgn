@@ -1,24 +1,29 @@
 [Event "Evans Gambit: 5...Ld6 6.d4 Sf6 7.0-0 Sxe4?"]
 [Result "*"]
 
-1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1. e4 { Dein Bauer nimmt die Mitte und öffnet Läufer und Dame den Weg. [%cal Ge4d5] [%hint Welcher Bauer nimmt die Mitte und befreit zwei Figuren?] }
 1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
-2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
-3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
-3... Bc5 { Der Läufer zielt auf f2 und steht im Weg von b4. [%cal Rc5f2] }
-4. b4 { Das Evans-Gambit: Der Bauer lenkt den Läufer ab. [%cal Gb4c5] [%hint Biete am Damenflügel einen Bauern an.] }
-4... Bxb4 { Schwarz nimmt an. [%cal Rc5b4] }
-5. c3 { Du greifst den Läufer an und bereitest d4 vor. [%cal Gc3b4,Gd2d4] [%hint Greif den Läufer mit einem Bauern an.] }
-5... Bd6 { Der Läufer deckt e5, sperrt aber den d-Bauern. [%cal Rd6e5] }
-6. d4 { Du besetzt die Mitte. [%cal Gd4e5] [%hint Stoß in der Mitte vor.] }
+2. Nf3 { Du greifst e5 an, damit Schwarz reagieren muss. [%cal Gf3e5] [%hint Wie setzt du e5 sofort unter Druck?] }
+2... Nc6 { Schwarz deckt e5 und entwickelt dabei eine Figur. [%cal Rc6e5] }
+3. Bc4 { Warum nach c4? f7 deckt nur der König, und dorthin zielt dein Läufer. [%cal Gc4f7] [%hint Welches schwarze Feld hat nur einen Verteidiger?] }
+3... Bc5 { Der Läufer zielt auf f2 und bewacht d4, wo du deine Mitte willst. [%cal Rc5f2,Rc5d4] }
+4. b4 { Du gibst den b-Bauern, um den Läufer wegzulocken: c3 und d4 kommen dann mit Tempo. [%cal Gb4c5] [%hint Wie lockst du den Läufer weg, der d4 bewacht?] }
+( 4. c3 { Auch gut: ruhiger. Mit 4.b4 holst du dir zusätzlich Zeit. } )
+( 4. Bxf7+?? { 4...Kxf7 5.Sxe5+ Sxe5, und du bekommst für den Läufer zu wenig zurück. } )
+4... Bxb4 { Schwarz nimmt an. Dafür muss sein Läufer noch einmal ziehen. [%cal Rc5b4] }
+5. c3 { c3 greift den Läufer mit Tempo an und stützt den Vorstoß d4. [%cal Gc3b4,Gd2d4] [%hint Womit jagst du den Läufer und bereitest zugleich die Mitte vor?] }
+( 5. O-O?! { Zu langsam: Schwarz entwickelt sich in Ruhe. Nutze den Läufer auf b4 mit 5.c3. } )
+5... Bd6 { Der Läufer deckt e5, sperrt aber den eigenen d-Bauern. [%cal Rd6e5] }
+6. d4 { d4 besetzt die Mitte, während Schwarz verknotet ist. [%cal Gd4e5] [%hint Der Ld6 steht im Weg. Wie nimmst du dir die Mitte?] }
 6... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
-7. O-O { Du rochierst, e4 darf Schwarz nehmen. [%cal Gf1e1] [%hint Bring den König in Sicherheit.] }
-7... Nxe4 { Schwarz nimmt den Bauern auf der offenen Linie. [%cal Re4c3] }
-8. dxe5 { Du greifst den Läufer an. [%cal Ge5d6] [%hint Schlag in der Mitte mit Angriff.] }
-( 8. Re1?! { 8...Le7 rettet den Läufer und schließt die Linie. Nimm zuerst e5. [%cal Rd6e7] } )
+7. O-O { Du rochierst: e4 darf Schwarz nehmen, denn die e-Linie öffnet sich für deinen Turm. [%cal Gf1e1] [%hint Muss e4 wirklich gedeckt werden? Denk an die e-Linie.] }
+( 7. Qc2?! { e4 ist gedeckt, aber die Rochade bringt mehr und öffnet die e-Linie. } )
+7... Nxe4 { Schwarz nimmt den Bauern und öffnet die e-Linie vor seinem König. }
+8. dxe5 { Du greifst den Läufer an und öffnest die e-Linie. [%cal Ge5d6] [%hint Wie holst du den Läufer und öffnest dabei eine Linie?] }
+( 8. Re1? { 8...Le7 rettet den Läufer und schließt die Linie. Nimm zuerst e5. } )
+( 8. Bd5? { Gewinnt Material zurück, aber weniger: 8.dxe5 ist viel stärker. } )
 8... Nxe5 { Schwarz nimmt zurück und greift zwei Figuren an. [%cal Re5c4,Re5f3] }
-9. Re1 { Der Turm greift beide Springer auf der e-Linie an. [%cal Ge1e4] [%hint Stell den Turm auf die offene Linie.] }
-9... Nxc4 { Schwarz nimmt deinen Läufer. [%cal Re5c4] }
-10. Rxe4+ { Schach, und der Sc4 hängt auch. [%cal Ge4e8,Ge4c4] [%hint Schlag mit Schach.] }
+9. Re1 { Der Turm greift den Se4 an, dahinter stehen der Se5 und der König. [%cal Ge1e4] [%hint Zwei Springer auf der e-Linie. Welche Figur trifft sie?] }
+9... Nxc4 { Schwarz nimmt deinen Läufer. }
+10. Rxe4+ { Schach auf der e-Linie, und der Sc4 hängt auch. [%cal Ge4e8,Ge4c4] [%hint Wie gibst du Schach und greifst gleich noch c4 an?] }
 *

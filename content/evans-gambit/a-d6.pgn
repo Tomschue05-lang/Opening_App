@@ -1,30 +1,40 @@
 [Event "Evans Gambit: 5...La5 6.d4 d6 7.Db3 Dd7"]
 [Result "*"]
 
-1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1. e4 { Dein Bauer nimmt die Mitte und öffnet Läufer und Dame den Weg. [%cal Ge4d5] [%hint Welcher Bauer nimmt die Mitte und befreit zwei Figuren?] }
 1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
-2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
-3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
-3... Bc5 { Der Läufer zielt auf f2 und steht im Weg von b4. [%cal Rc5f2] }
-4. b4 { Das Evans-Gambit: Der Bauer lenkt den Läufer ab. [%cal Gb4c5] [%hint Biete am Damenflügel einen Bauern an.] }
-4... Bxb4 { Schwarz nimmt an. [%cal Rc5b4] }
-5. c3 { Du greifst den Läufer an und bereitest d4 vor. [%cal Gc3b4,Gd2d4] [%hint Greif den Läufer mit einem Bauern an.] }
-5... Ba5 { Der Läufer weicht aus und fesselt den c-Bauern. [%cal Ra5c3] }
-6. d4 { Du besetzt die Mitte mit Angriff auf e5. [%cal Gd4e5] [%hint Stoß in der Mitte vor.] }
-6... d6 { Schwarz stützt e5, statt zu nehmen. [%cal Rd6e5] }
-7. Qb3 { Dame und Läufer greifen f7 an. [%cal Gb3f7,Gc4f7] [%hint Bau die Batterie gegen f7.] }
-7... Qd7 { Die beste Deckung, auch wenn sie den Lc8 einsperrt. [%cal Rd7f7] }
-8. dxe5 { Du öffnest die Mitte. [%cal Ge5d6] [%hint Öffne Linien in der Mitte.] }
-( 8. Ng5? { 8...Sxd4 greift deine Dame an. Tausche zuerst auf e5. [%cal Rc6d4] } )
-( 8. d5? { 8...Sce7 schließt die Mitte, dein Angriff endet. Öffne sie lieber. [%cal Rc6e7] } )
-8... Bb6 { Der Läufer macht dem Springer a5 frei. [%cal Rc6a5] }
-9. Nbd2 { Du entwickelst und deckst den Lc4. [%cal Gd2c4] [%hint Entwickle den Damenspringer.] }
-( 9. Ng5? { 9...Sxe5 deckt f7 und greift den Lc4 an. Entwickle zuerst. [%cal Rc6e5] } )
-9... Na5 { Die Gabel trifft Dame und Läufer. [%cal Ra5b3,Ra5c4] }
-10. Qc2 { Die Dame weicht aus und deckt den Lc4. [%cal Gc2c4] [%hint Weiche aus und decke den Läufer.] }
-( 10. Bb5? { 10...c6 greift den Läufer an, während deine Dame hängt. Spiel 10.Dc2. [%cal Rc7c6] } )
-( 10. Bxf7+? { 10...Dxf7 11.Dxf7+ Kxf7 kostet dich eine Figur. Spiel 10.Dc2. [%cal Rd7f7] } )
-10... Nxc4 { Schwarz holt sich das Läuferpaar. [%cal Ra5c4] }
-11. Nxc4 { Dein Springer greift den Lb6 an. [%cal Gc4b6] [%hint Nimm mit dem Springer.] }
+2. Nf3 { Du greifst e5 an, damit Schwarz reagieren muss. [%cal Gf3e5] [%hint Wie setzt du e5 sofort unter Druck?] }
+2... Nc6 { Schwarz deckt e5 und entwickelt dabei eine Figur. [%cal Rc6e5] }
+3. Bc4 { Warum nach c4? f7 deckt nur der König, und dorthin zielt dein Läufer. [%cal Gc4f7] [%hint Welches schwarze Feld hat nur einen Verteidiger?] }
+3... Bc5 { Der Läufer zielt auf f2 und bewacht d4, wo du deine Mitte willst. [%cal Rc5f2,Rc5d4] }
+4. b4 { Du gibst den b-Bauern, um den Läufer wegzulocken: c3 und d4 kommen dann mit Tempo. [%cal Gb4c5] [%hint Wie lockst du den Läufer weg, der d4 bewacht?] }
+( 4. c3 { Auch gut: ruhiger. Mit 4.b4 holst du dir zusätzlich Zeit. } )
+( 4. Bxf7+?? { 4...Kxf7 5.Sxe5+ Sxe5, und du bekommst für den Läufer zu wenig zurück. } )
+4... Bxb4 { Schwarz nimmt an. Dafür muss sein Läufer noch einmal ziehen. [%cal Rc5b4] }
+5. c3 { c3 greift den Läufer mit Tempo an und stützt den Vorstoß d4. [%cal Gc3b4,Gd2d4] [%hint Womit jagst du den Läufer und bereitest zugleich die Mitte vor?] }
+( 5. O-O?! { Zu langsam: Schwarz entwickelt sich in Ruhe. Nutze den Läufer auf b4 mit 5.c3. } )
+5... Ba5 { Auf a5 bleibt der Läufer an der Diagonale zu deinem König: c3 wird gefesselt, sobald d2 wegzieht. [%cal Ra5c3] }
+6. d4 { Jetzt zahlt sich der Bauer aus: d4 kommt, bevor Schwarz fertig ist. [%cal Gd4e5] [%hint Du hast Zeit gewonnen. Welcher Stoß nutzt sie in der Mitte?] }
+( 6. O-O { Spielbar, aber etwas ungenauer. Mit 6.d4 nutzt du sofort deinen Zeitvorsprung. } )
+( 6. Qb3?! { Zu früh: Die Dame allein erreicht wenig. Zuerst gehört d4 in die Mitte. } )
+6... d6 { Schwarz stützt e5, statt zu nehmen, und bleibt kompakt. [%cal Rd6e5] }
+7. Qb3 { Db3 zielt mit dem Lc4 auf f7: Schwarz muss reagieren, statt zu entwickeln. [%cal Gb3f7,Gc4f7] [%hint e5 ist gedeckt. Welches andere Feld ist schwach?] }
+( 7. O-O { Auch gut, aber 7...Lg4 fesselt den Sf3 und drückt auf d4. } )
+( 7. dxe5?! { 7...Lg4 fesselt den Sf3, und der Schwung ist weg. Greif zuerst f7 an. } )
+( 7. d5? { 7...Sb8 zieht zurück, und die geschlossene Mitte bremst deinen Angriff. } )
+7... Qd7 { Die beste Deckung, auch wenn die Dame den Lc8 einsperrt. [%cal Rd7f7] }
+8. dxe5 { Du öffnest die Mitte, solange Schwarz unentwickelt ist und der Lc8 steckt. [%cal Ge5d6] [%hint Die schwarzen Figuren sind verknotet. Wie öffnest du das Spiel?] }
+( 8. Ng5?? { 8...Sxd4 greift deine Dame an, und dein Angriff auf f7 läuft ins Leere. } )
+( 8. d5? { 8...Sce7 schließt die Mitte, und dein Angriff verpufft. } )
+( 8. O-O { Auch gut: Erst den König sichern. } )
+( 8. Nbd2 { Auch gut: ruhig entwickeln. } )
+8... Bb6 { Der Läufer macht dem Springer das Feld a5 frei. [%cal Rc6a5] }
+9. Nbd2 { Der Springer stützt den Lc4, weil ...Sa5 gleich kommt. [%cal Gd2c4] [%hint ...Sa5 droht. Wer kann deinen Läufer vorher stützen?] }
+( 9. Ng5?? { 9...Sxe5 deckt f7 und greift deinen Lc4 an. Zuerst entwickeln. } )
+9... Na5 { Schwarz greift Dame und Läufer zugleich an. [%cal Ra5b3,Ra5c4] }
+10. Qc2 { Die Dame weicht so, dass sie Lc4 und e4 weiter deckt. [%cal Gc2c4,Gc2e4] [%hint Wohin weicht die Dame, ohne den Läufer aufzugeben?] }
+( 10. Bb5?? { 10...c6 greift den Läufer an, während auch deine Dame hängt. } )
+( 10. Bxf7+?? { 10...Dxf7 11.Dxf7+ Kxf7, und du hast eine Figur weniger. } )
+10... Nxc4 { Schwarz holt sich das Läuferpaar. }
+11. Nxc4 { Du nimmst zurück und greifst den starken Lb6 an. [%cal Gc4b6] [%hint Nimm mit der Figur zurück, die gleich angreift.] }
 *

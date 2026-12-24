@@ -1,26 +1,31 @@
 [Event "Evans Gambit: 4...Lb6 5.a4 a6: richtig abgelehnt"]
 [Result "*"]
 
-1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1. e4 { Dein Bauer nimmt die Mitte und öffnet Läufer und Dame den Weg. [%cal Ge4d5] [%hint Welcher Bauer nimmt die Mitte und befreit zwei Figuren?] }
 1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
-2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
-3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
-3... Bc5 { Der Läufer zielt auf f2 und steht im Weg von b4. [%cal Rc5f2] }
-4. b4 { Das Evans-Gambit: Der Bauer lenkt den Läufer ab. [%cal Gb4c5] [%hint Biete am Damenflügel einen Bauern an.] }
-4... Bb6 { Schwarz lehnt das Gambit ab. [%cal Rb6f2] }
-5. a4 { Du drohst, den Läufer mit a5 zu fangen. [%cal Ga4a5] [%hint Nimm am Damenflügel mehr Raum.] }
-5... a6 { Schwarz macht dem Läufer ein Feld frei. [%cal Rb6a7] }
-6. Nc3 { Der Springer will nach d5. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
+2. Nf3 { Du greifst e5 an, damit Schwarz reagieren muss. [%cal Gf3e5] [%hint Wie setzt du e5 sofort unter Druck?] }
+2... Nc6 { Schwarz deckt e5 und entwickelt dabei eine Figur. [%cal Rc6e5] }
+3. Bc4 { Warum nach c4? f7 deckt nur der König, und dorthin zielt dein Läufer. [%cal Gc4f7] [%hint Welches schwarze Feld hat nur einen Verteidiger?] }
+3... Bc5 { Der Läufer zielt auf f2 und bewacht d4, wo du deine Mitte willst. [%cal Rc5f2,Rc5d4] }
+4. b4 { Du gibst den b-Bauern, um den Läufer wegzulocken: c3 und d4 kommen dann mit Tempo. [%cal Gb4c5] [%hint Wie lockst du den Läufer weg, der d4 bewacht?] }
+( 4. c3 { Auch gut: ruhiger. Mit 4.b4 holst du dir zusätzlich Zeit. } )
+( 4. Bxf7+?? { 4...Kxf7 5.Sxe5+ Sxe5, und du bekommst für den Läufer zu wenig zurück. } )
+4... Bb6 { Schwarz lehnt das Gambit ab und hält den Läufer auf der Diagonale nach f2. [%cal Rb6f2] }
+5. a4 { a4 droht a5 und jagt den Läufer. So bekommst du Raum, ohne Bauern zu opfern. [%cal Ga4a5] [%hint Der Läufer weigert sich. Wie jagst du ihn am Damenflügel?] }
+( 5. O-O { Auch gut: Du sicherst zuerst den König. } )
+( 5. b5 { Spielbar, aber etwas ungenauer als 5.a4. } )
+5... a6 { Schwarz macht dem Läufer das Fluchtfeld a7 frei. [%cal Rb6a7] }
+6. Nc3 { Der Springer zielt nach d5, weil der Lb6 jetzt ein Ziel ist. [%cal Gc3d5] [%hint Welches Mittelfeld greift den Lb6 an? Bring eine Figur hin.] }
+( 6. a5 { Auch gut: Der Läufer muss sofort weichen. } )
 6... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
-7. Nd5 { Der Springer greift den Lb6 an. [%cal Gd5b6,Gd5f6] [%hint Spring ins Zentrum.] }
-( 7. b5? { 7...axb5 8.Lxb5 löst deinen Druck am Damenflügel auf. Spiel 7.Sd5. [%cal Ra6b5] } )
-7... Nxe4 { Schwarz nimmt den Bauern. [%cal Re4f2] }
-8. O-O { Du opferst e4 für schnelle Entwicklung. [%cal Gf1e1] [%hint Bring den König in Sicherheit.] }
-( 8. Nxb6?! { 8...cxb6 tauscht deinen starken Springer. Rochiere zuerst. [%cal Rc7b6] } )
-8... O-O { Schwarz rochiert auch. [%cal Rf8e8] }
-9. d3 { Du vertreibst den Springer und öffnest den Lc1. [%cal Gd3e4,Gc1g5] [%hint Vertreib den Springer mit einem Bauern.] }
-9... Nf6 { Der Springer geht zurück. [%cal Rf6d5] }
-10. Bg5 { Zwei Figuren greifen den gefesselten Sf6 an. [%cal Gg5f6,Gd5f6] [%hint Fessle den Springer.] }
-( 10. a5?! { 10...Sxd5 tauscht deinen besten Springer. Fessle zuerst. [%cal Rf6d5] } )
+7. Nd5 { Sd5 greift den Lb6 an und steht mitten im Zentrum. [%cal Gd5b6,Gd5f6] [%hint Wo steht dein Springer am stärksten?] }
+( 7. b5? { 7...axb5 8.Lxb5 löst den Druck am Damenflügel auf. } )
+7... Nxe4 { Schwarz nimmt den Bauern. }
+8. O-O { Du gibst e4 für Entwicklung: Dein König ist sicher, der Turm bereit. [%cal Gf1e1] [%hint Der Bauer e4 ist weg. Was nutzt die offene Linie?] }
+( 8. Nxb6?! { 8...cxb6 tauscht deinen starken Springer. Rochiere zuerst. } )
+8... O-O { Schwarz rochiert auch. }
+9. d3 { d3 vertreibt den Springer und öffnet den Lc1. [%cal Gd3e4] [%hint Der Springer e4 steht im Weg. Wie jagst du ihn und befreist den Läufer?] }
+9... Nf6 { Der Springer geht zurück. }
+10. Bg5 { Lg5 fesselt den Sf6 an die Dame, der Sd5 greift mit an. [%cal Gg5d8,Gd5f6] [%hint Der Springer f6 schützt den König. Wie fesselst du ihn?] }
+( 10. a5? { 10...Sxd5 tauscht deinen besten Springer. Fessle zuerst. } )
 *

@@ -1,30 +1,40 @@
 [Event "Evans Gambit: 5...Lc5 mit 7...d6 und 9...Lg4"]
 [Result "*"]
 
-1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1. e4 { Dein Bauer nimmt die Mitte und öffnet Läufer und Dame den Weg. [%cal Ge4d5] [%hint Welcher Bauer nimmt die Mitte und befreit zwei Figuren?] }
 1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
-2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
-3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
-3... Bc5 { Der Läufer zielt auf f2 und steht im Weg von b4. [%cal Rc5f2] }
-4. b4 { Das Evans-Gambit: Der Bauer lenkt den Läufer ab. [%cal Gb4c5] [%hint Biete am Damenflügel einen Bauern an.] }
-4... Bxb4 { Schwarz nimmt an. [%cal Rc5b4] }
-5. c3 { Du greifst den Läufer an und bereitest d4 vor. [%cal Gc3b4,Gd2d4] [%hint Greif den Läufer mit einem Bauern an.] }
-5... Bc5 { Der Läufer kehrt auf seine Diagonale zurück. [%cal Rc5f2] }
-6. d4 { Du greifst Läufer und e5 zugleich an. [%cal Gd4c5,Gd4e5] [%hint Stoß in der Mitte vor.] }
-6... exd4 { Schwarz nimmt den zweiten Bauern. [%cal Rd4c3] }
-7. O-O { Entwicklung vor Material. [%cal Gf1e1] [%hint Rochiere, statt zurückzunehmen.] }
-7... d6 { Schwarz öffnet den Lc8. [%cal Rc8g4] }
-8. cxd4 { Du nimmst mit Angriff auf den Läufer. [%cal Gd4c5] [%hint Nimm mit Tempo zurück.] }
-8... Bb6 { Der Läufer drückt auf d4. [%cal Rb6d4] }
-9. Nc3 { Der Morphy-Angriff: Der Springer will nach d5. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
-( 9. Qb3?! { 9...Sa5 gabelt Dame und Läufer. Entwickle zuerst. [%cal Rc6a5] } )
-( 9. Ng5?! { 9...Sh6 deckt f7. Entwickle zuerst. [%cal Rg8h6] } )
-9... Bg4 { Schwarz fesselt den Sf3 und greift damit d4 an. [%cal Rg4d1] }
-10. Bb5 { Du fesselst den Sc6, der d4 angreift. [%cal Gb5c6] [%hint Antworte auf die Fesselung mit einer Fesselung.] }
-( 10. Qb3? { 10...Lxf3 11.Lxf7+ Kf8 kostet dich den Springer. Spiel 10.Lb5. [%cal Rg4f3] } )
-10... Bd7 { Der Läufer geht zurück und deckt c6. [%cal Rd7c6] }
-11. d5 { Du nimmst Raum mit Angriff auf den Springer. [%cal Gd5c6] [%hint Stoß gegen den Springer vor.] }
-11... Nce7 { Der Springer weicht zurück. [%cal Re7g6] }
-12. Bxd7+ { Du tauschst den letzten gut stehenden Verteidiger. [%cal Gd7e8] [%hint Tausche mit Schach.] }
+2. Nf3 { Du greifst e5 an, damit Schwarz reagieren muss. [%cal Gf3e5] [%hint Wie setzt du e5 sofort unter Druck?] }
+2... Nc6 { Schwarz deckt e5 und entwickelt dabei eine Figur. [%cal Rc6e5] }
+3. Bc4 { Warum nach c4? f7 deckt nur der König, und dorthin zielt dein Läufer. [%cal Gc4f7] [%hint Welches schwarze Feld hat nur einen Verteidiger?] }
+3... Bc5 { Der Läufer zielt auf f2 und bewacht d4, wo du deine Mitte willst. [%cal Rc5f2,Rc5d4] }
+4. b4 { Du gibst den b-Bauern, um den Läufer wegzulocken: c3 und d4 kommen dann mit Tempo. [%cal Gb4c5] [%hint Wie lockst du den Läufer weg, der d4 bewacht?] }
+( 4. c3 { Auch gut: ruhiger. Mit 4.b4 holst du dir zusätzlich Zeit. } )
+( 4. Bxf7+?? { 4...Kxf7 5.Sxe5+ Sxe5, und du bekommst für den Läufer zu wenig zurück. } )
+4... Bxb4 { Schwarz nimmt an. Dafür muss sein Läufer noch einmal ziehen. [%cal Rc5b4] }
+5. c3 { c3 greift den Läufer mit Tempo an und stützt den Vorstoß d4. [%cal Gc3b4,Gd2d4] [%hint Womit jagst du den Läufer und bereitest zugleich die Mitte vor?] }
+( 5. O-O?! { Zu langsam: Schwarz entwickelt sich in Ruhe. Nutze den Läufer auf b4 mit 5.c3. } )
+5... Bc5 { Der Läufer geht auf seine alte Diagonale zurück und deckt d4. [%cal Rc5d4] }
+6. d4 { d4 greift Läufer und e5 an und kommt mit Tempo. [%cal Gd4c5,Gd4e5] [%hint c3 hat d4 vorbereitet. Welcher Stoß trifft zwei Ziele?] }
+( 6. O-O?! { Zu langsam: 6...d6 nimmt d4 den Schwung. Stoß sofort vor. } )
+( 6. Qb3? { 6...Df6 deckt f7 und hält deine Bauern auf. Zuerst d4. } )
+6... exd4 { Schwarz nimmt, sonst hängt der Läufer oder e5. }
+7. O-O { Erst der König: Die e-Linie wird frei für den Turm, der Bauer d4 läuft nicht weg. [%cal Gf1e1,Gc3d4] [%hint Sicher den König, bevor du zurücknimmst. Wie?] }
+( 7. cxd4 { Auch gut: Du nimmst sofort mit Angriff auf den Läufer. } )
+( 7. e5? { 7...d5 greift den Lc4 an, und dein Vorteil ist weg. } )
+7... d6 { Schwarz öffnet den Lc8 und stützt die Mitte. [%cal Rc8g4] }
+8. cxd4 { Du holst die Mitte zurück und greifst den Lc5 an. [%cal Gd4c5] [%hint Wie baust du zwei Mittelbauern und greifst dabei an?] }
+( 8. Qb3? { 8...De7 deckt f7, und du hast die Mitte verpasst. Nimm zuerst auf d4. } )
+( 8. Ng5? { 8...Sh6 deckt f7, dein Springer steht allein. Nimm zuerst auf d4. } )
+8... Bb6 { Der Läufer geht zurück und drückt auf d4. [%cal Rb6d4] }
+9. Nc3 { Der Morphy-Angriff: Der Springer zielt nach d5 und stützt die Mitte. [%cal Gc3d5] [%hint Welche Figur fehlt, und welches Feld will sie erobern?] }
+( 9. Qb3?! { 9...Sa5 gabelt Dame und Läufer. Entwickle zuerst. } )
+( 9. Ng5?! { 9...Sh6 deckt f7. Entwickle zuerst. } )
+( 9. d5 { Auch gut: Du nimmst Raum. } )
+9... Bg4 { Schwarz fesselt den Sf3 an die Dame und setzt d4 unter Druck. [%cal Rg4d1] }
+10. Bb5 { Gegenfesselung: Du bindest den Sc6, der d4 angreift, an den König. [%cal Gb5e8] [%hint Wer greift d4 an? Fessle diese Figur.] }
+( 10. Qb3? { 10...Lxf3 11.Lxf7+ Kf8 kostet dich den Springer. } )
+10... Bd7 { Der Läufer geht zurück, deckt c6 und greift deinen Lb5 an. [%cal Rd7b5] }
+11. d5 { d5 nimmt Raum und jagt den Springer. [%cal Gd5c6] [%hint Der Sc6 ist nicht mehr gefesselt. Wie jagst du ihn mit Raumgewinn?] }
+11... Nce7 { Der Springer weicht zurück. }
+12. Bxd7+ { Du tauschst mit Schach, bevor Schwarz deinen Läufer nimmt. [%cal Gd7e8] [%hint Dein Läufer ist angegriffen. Wie tauschst du ihn mit Tempo?] }
 *

@@ -1,20 +1,24 @@
 [Event "Evans Gambit: 4...d5 5.exd5: das Gegengambit"]
 [Result "*"]
 
-1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1. e4 { Dein Bauer nimmt die Mitte und öffnet Läufer und Dame den Weg. [%cal Ge4d5] [%hint Welcher Bauer nimmt die Mitte und befreit zwei Figuren?] }
 1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
-2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
-3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
-3... Bc5 { Der Läufer zielt auf f2 und steht im Weg von b4. [%cal Rc5f2] }
-4. b4 { Das Evans-Gambit: Der Bauer lenkt den Läufer ab. [%cal Gb4c5] [%hint Biete am Damenflügel einen Bauern an.] }
-4... d5 { Schwarz antwortet mit einem Gegengambit. [%cal Rd5c4] }
-5. exd5 { Du nimmst und greifst den Sc6 an. [%cal Gd5c6] [%hint Nimm mit dem Bauern.] }
-5... Nxb4 { Der Springer flieht und nimmt b4. [%cal Rb4d5] }
-6. O-O { Erst der König, d5 ist weiter gedeckt. [%cal Gc4d5] [%hint Bring den König in Sicherheit.] }
-6... Nf6 { Schwarz greift d5 noch einmal an. [%cal Rf6d5,Rb4d5] }
-7. Nxe5 { Du nimmst den freien Bauern. [%cal Ge5f7] [%hint Nimm den ungedeckten Bauern.] }
-( 7. d4?! { 7...exd4 gibt Schwarz Tempo. Nimm auf e5. [%cal Re5d4] } )
-7... Nbxd5 { Schwarz holt einen Bauern zurück. [%cal Rb4d5] }
-8. d4 { Du greifst den Läufer an und stützt den Se5. [%cal Gd4c5,Gd4e5] [%hint Stoß mit Tempo vor.] }
+2. Nf3 { Du greifst e5 an, damit Schwarz reagieren muss. [%cal Gf3e5] [%hint Wie setzt du e5 sofort unter Druck?] }
+2... Nc6 { Schwarz deckt e5 und entwickelt dabei eine Figur. [%cal Rc6e5] }
+3. Bc4 { Warum nach c4? f7 deckt nur der König, und dorthin zielt dein Läufer. [%cal Gc4f7] [%hint Welches schwarze Feld hat nur einen Verteidiger?] }
+3... Bc5 { Der Läufer zielt auf f2 und bewacht d4, wo du deine Mitte willst. [%cal Rc5f2,Rc5d4] }
+4. b4 { Du gibst den b-Bauern, um den Läufer wegzulocken: c3 und d4 kommen dann mit Tempo. [%cal Gb4c5] [%hint Wie lockst du den Läufer weg, der d4 bewacht?] }
+( 4. c3 { Auch gut: ruhiger. Mit 4.b4 holst du dir zusätzlich Zeit. } )
+( 4. Bxf7+?? { 4...Kxf7 5.Sxe5+ Sxe5, und du bekommst für den Läufer zu wenig zurück. } )
+4... d5 { Schwarz gibt einen Bauern zurück, um deine Zeit zu stehlen. [%cal Rd5c4,Rd5e4] }
+5. exd5 { Du nimmst mit dem e-Bauern und greifst dabei den Sc6 an. [%cal Gd5c6] [%hint Wie nimmst du so, dass du sofort etwas angreifst?] }
+( 5. Bxd5 { Auch gut: Der Läufer nimmt und behält die Initiative. } )
+5... Nxb4 { Der Springer flieht und nimmt b4. }
+6. O-O { Erst der König: d5 bleibt durch den Lc4 gedeckt. [%cal Gc4d5,Gf1e1] [%hint Der Bauer d5 ist gedeckt. Was ist jetzt dran?] }
+( 6. d6? { Der Bauer geht zu früh: 6...Dxd6 holt ihn ab. } )
+6... Nf6 { Schwarz greift d5 noch einmal an. [%cal Rf6d5] }
+7. Nxe5 { Du nimmst den ungedeckten e5. [%cal Ge5f7] [%hint Welcher Bauer steht jetzt ohne Schutz?] }
+( 7. d4?! { Der Bauer e5 hängt. Hol ihn dir zuerst mit 7.Sxe5. } )
+7... Nbxd5 { Schwarz holt einen Bauern zurück. }
+8. d4 { d4 greift den Läufer an und stützt den Se5. [%cal Gd4c5,Gd4e5] [%hint Der Se5 braucht Halt. Welcher Bauer gibt ihn und greift an?] }
 *

@@ -1,23 +1,27 @@
 [Event "Evans Gambit: 4...Lb6 5.a4 Sf6? 6.a5: Läufer gefangen"]
 [Result "*"]
 
-1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1. e4 { Dein Bauer nimmt die Mitte und öffnet Läufer und Dame den Weg. [%cal Ge4d5] [%hint Welcher Bauer nimmt die Mitte und befreit zwei Figuren?] }
 1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
-2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
-3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
-3... Bc5 { Der Läufer zielt auf f2 und steht im Weg von b4. [%cal Rc5f2] }
-4. b4 { Das Evans-Gambit: Der Bauer lenkt den Läufer ab. [%cal Gb4c5] [%hint Biete am Damenflügel einen Bauern an.] }
-4... Bb6 { Schwarz lehnt das Gambit ab. [%cal Rb6f2] }
-5. a4 { Du drohst, den Läufer mit a5 zu fangen. [%cal Ga4a5] [%hint Nimm am Damenflügel mehr Raum.] }
-5... Nf6 { Schwarz übersieht die Drohung a5. [%cal Rf6e4] }
-6. a5 { Der Läufer hat kein gutes Feld mehr. [%cal Ga5b6] [%hint Fang den Läufer.] }
-( 6. c3?! { 6...Sxe4 nimmt einen Bauern. Greif zuerst den Läufer an. [%cal Rf6e4] } )
-6... Bd4 { Der Läufer flieht in die Mitte. [%cal Rd4a1] }
-7. c3 { Der Läufer ist gefangen. [%cal Gc3d4] [%hint Greif den Läufer noch einmal an.] }
-7... Bxf2+ { Schwarz holt wenigstens einen Bauern. [%cal Rf2e1] }
-8. Kxf2 { Du nimmst den Läufer. [%cal Gf2f3] [%hint Nimm mit dem König.] }
-8... Nxe4+ { Noch ein Bauer mit Schach. [%cal Re4f2] }
-9. Kg1 { Der König steht hier am sichersten. [%cal Gd2d3] [%hint Bring den König hinter seine Bauern.] }
-( 9. Ke3?! { 9...d5 greift den Läufer an, und dein König steht offen. [%cal Rd7d5] } )
+2. Nf3 { Du greifst e5 an, damit Schwarz reagieren muss. [%cal Gf3e5] [%hint Wie setzt du e5 sofort unter Druck?] }
+2... Nc6 { Schwarz deckt e5 und entwickelt dabei eine Figur. [%cal Rc6e5] }
+3. Bc4 { Warum nach c4? f7 deckt nur der König, und dorthin zielt dein Läufer. [%cal Gc4f7] [%hint Welches schwarze Feld hat nur einen Verteidiger?] }
+3... Bc5 { Der Läufer zielt auf f2 und bewacht d4, wo du deine Mitte willst. [%cal Rc5f2,Rc5d4] }
+4. b4 { Du gibst den b-Bauern, um den Läufer wegzulocken: c3 und d4 kommen dann mit Tempo. [%cal Gb4c5] [%hint Wie lockst du den Läufer weg, der d4 bewacht?] }
+( 4. c3 { Auch gut: ruhiger. Mit 4.b4 holst du dir zusätzlich Zeit. } )
+( 4. Bxf7+?? { 4...Kxf7 5.Sxe5+ Sxe5, und du bekommst für den Läufer zu wenig zurück. } )
+4... Bb6 { Schwarz lehnt das Gambit ab und hält den Läufer auf der Diagonale nach f2. [%cal Rb6f2] }
+5. a4 { a4 droht a5 und jagt den Läufer. So bekommst du Raum, ohne Bauern zu opfern. [%cal Ga4a5] [%hint Der Läufer weigert sich. Wie jagst du ihn am Damenflügel?] }
+( 5. O-O { Auch gut: Du sicherst zuerst den König. } )
+( 5. b5 { Spielbar, aber etwas ungenauer als 5.a4. } )
+5... Nf6 { Schwarz übersieht die Drohung a5. }
+6. a5 { a5 greift den Läufer an, der kein gutes Feld mehr hat. [%cal Ga5b6] [%hint Der Läufer hat wenig Platz. Wie jagst du ihn?] }
+( 6. c3? { 6...Sxe4 nimmt einen Bauern. Greif zuerst den Läufer an. } )
+6... Bd4 { Der Läufer flieht in die Mitte. }
+7. c3 { c3 nimmt ihm alle Rückwege: Er ist gefangen. [%cal Gc3d4] [%hint Wie nimmst du dem Läufer das letzte Feld?] }
+7... Bxf2+ { Schwarz holt wenigstens einen Bauern. }
+8. Kxf2 { Du nimmst den Läufer. [%hint Die Figur wartet. Nimm sie.] }
+8... Nxe4+ { Noch ein Bauer mit Schach. }
+9. Kg1 { Der König geht nach g1, wo er am sichersten steht. [%hint Wohin weicht der König, ohne in der Mitte zu bleiben?] }
+( 9. Ke3? { 9...d5 greift den Läufer an, und dein König steht offen. } )
 *

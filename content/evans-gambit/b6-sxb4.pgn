@@ -1,27 +1,31 @@
 [Event "Evans Gambit: 4...Lb6 5.a4 Sxb4? 6.a5"]
 [Result "*"]
 
-1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1. e4 { Dein Bauer nimmt die Mitte und öffnet Läufer und Dame den Weg. [%cal Ge4d5] [%hint Welcher Bauer nimmt die Mitte und befreit zwei Figuren?] }
 1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
-2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
-3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
-3... Bc5 { Der Läufer zielt auf f2 und steht im Weg von b4. [%cal Rc5f2] }
-4. b4 { Das Evans-Gambit: Der Bauer lenkt den Läufer ab. [%cal Gb4c5] [%hint Biete am Damenflügel einen Bauern an.] }
-4... Bb6 { Schwarz lehnt das Gambit ab. [%cal Rb6f2] }
-5. a4 { Du drohst, den Läufer mit a5 zu fangen. [%cal Ga4a5] [%hint Nimm am Damenflügel mehr Raum.] }
-5... Nxb4 { Schwarz nimmt den Bauern mit dem Springer. [%cal Rb4c2] }
-6. a5 { Du greifst den Läufer an. [%cal Ga5b6] [%hint Vertreib den Läufer mit dem Randbauern.] }
-( 6. c3?! { 6...Sc6 rettet alles in Ruhe. Vertreib zuerst den Läufer. [%cal Rb4c6] } )
-( 6. Nxe5? { 6...Df6 greift Springer und f2 an. Vertreib zuerst den Läufer. [%cal Rd8f6] } )
-6... Bc5 { Der Läufer weicht aus. [%cal Rc5f2] }
-7. c3 { Du vertreibst auch den Springer. [%cal Gc3b4] [%hint Greif den Springer mit einem Bauern an.] }
-7... Nc6 { Der Springer geht zurück. [%cal Rc6a5] }
-8. O-O { Ruhig entwickeln: Auf ...Sxa5 folgt Txa5. [%cal Ga1a5] [%hint Bring den König in Sicherheit.] }
-8... d6 { Schwarz stützt e5 und übersieht d4. [%cal Rd6e5] }
-9. d4 { Du greifst den Läufer an. [%cal Gd4c5,Gd4e5] [%hint Stoß in der Mitte vor.] }
-9... exd4 { Schwarz nimmt. [%cal Rd4c3] }
-10. cxd4 { Der Läufer ist wieder angegriffen. [%cal Gd4c5] [%hint Nimm mit Tempo zurück.] }
-10... Bb4 { Der Läufer steht hier ungedeckt. [%cal Rb4a5] }
-11. d5 { Du greifst den Sc6 an, danach hängt der Lb4. [%cal Gd5c6] [%hint Stoß gegen den Springer vor.] }
+2. Nf3 { Du greifst e5 an, damit Schwarz reagieren muss. [%cal Gf3e5] [%hint Wie setzt du e5 sofort unter Druck?] }
+2... Nc6 { Schwarz deckt e5 und entwickelt dabei eine Figur. [%cal Rc6e5] }
+3. Bc4 { Warum nach c4? f7 deckt nur der König, und dorthin zielt dein Läufer. [%cal Gc4f7] [%hint Welches schwarze Feld hat nur einen Verteidiger?] }
+3... Bc5 { Der Läufer zielt auf f2 und bewacht d4, wo du deine Mitte willst. [%cal Rc5f2,Rc5d4] }
+4. b4 { Du gibst den b-Bauern, um den Läufer wegzulocken: c3 und d4 kommen dann mit Tempo. [%cal Gb4c5] [%hint Wie lockst du den Läufer weg, der d4 bewacht?] }
+( 4. c3 { Auch gut: ruhiger. Mit 4.b4 holst du dir zusätzlich Zeit. } )
+( 4. Bxf7+?? { 4...Kxf7 5.Sxe5+ Sxe5, und du bekommst für den Läufer zu wenig zurück. } )
+4... Bb6 { Schwarz lehnt das Gambit ab und hält den Läufer auf der Diagonale nach f2. [%cal Rb6f2] }
+5. a4 { a4 droht a5 und jagt den Läufer. So bekommst du Raum, ohne Bauern zu opfern. [%cal Ga4a5] [%hint Der Läufer weigert sich. Wie jagst du ihn am Damenflügel?] }
+( 5. O-O { Auch gut: Du sicherst zuerst den König. } )
+( 5. b5 { Spielbar, aber etwas ungenauer als 5.a4. } )
+5... Nxb4 { Schwarz nimmt den Bauern mit dem Springer. }
+6. a5 { a5 greift den Läufer an, bevor c3 den Springer jagt. [%cal Ga5b6] [%hint Zwei Figuren kann man jagen. Welche steht schlechter?] }
+( 6. c3? { 6...Sc6 rettet alles in Ruhe. Vertreib zuerst den Läufer. } )
+( 6. Nxe5?? { 6...Df6 greift Springer und f2 an. Vertreib zuerst den Läufer. } )
+6... Bc5 { Der Läufer weicht aus. }
+7. c3 { Jetzt jagt c3 den Springer und bereitet d4 vor. [%cal Gc3b4,Gd2d4] [%hint Der Springer b4 steht lose. Welcher Bauer jagt ihn?] }
+7... Nc6 { Der Springer geht zurück. }
+8. O-O { Ruhig rochieren: Nimmt Schwarz a5, schlägt dein Turm zurück. [%cal Ga1a5] [%hint Der a5 hängt scheinbar. Welche Figur deckt ihn?] }
+8... d6 { Schwarz stützt e5 und übersieht d4. }
+9. d4 { d4 greift den Läufer an und erobert die Mitte. [%cal Gd4c5] [%hint Deine Entwicklung ist fertig. Welcher Stoß jagt den Läufer?] }
+9... exd4 { Schwarz nimmt. }
+10. cxd4 { Zurücknehmen greift den Läufer erneut an. [%cal Gd4c5] [%hint Nimm so zurück, dass es wieder ein Tempo gibt.] }
+10... Bb4 { Der Läufer steht hier ungedeckt. }
+11. d5 { d5 jagt den Sc6, danach hängt der Lb4. [%cal Gd5c6] [%hint Der Lb4 ist lose. Jage zuerst den Springer.] }
 *

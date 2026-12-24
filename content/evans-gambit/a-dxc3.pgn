@@ -1,33 +1,43 @@
 [Event "Evans Gambit: 5...La5 6.d4 exd4 7.0-0 dxc3 8.Db3 Df6"]
 [Result "*"]
 
-1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1. e4 { Dein Bauer nimmt die Mitte und öffnet Läufer und Dame den Weg. [%cal Ge4d5] [%hint Welcher Bauer nimmt die Mitte und befreit zwei Figuren?] }
 1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nf3 { Du entwickelst und greifst e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
-2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
-3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
-3... Bc5 { Der Läufer zielt auf f2 und steht im Weg von b4. [%cal Rc5f2] }
-4. b4 { Das Evans-Gambit: Der Bauer lenkt den Läufer ab. [%cal Gb4c5] [%hint Biete am Damenflügel einen Bauern an.] }
-4... Bxb4 { Schwarz nimmt an. [%cal Rc5b4] }
-5. c3 { Du greifst den Läufer an und bereitest d4 vor. [%cal Gc3b4,Gd2d4] [%hint Greif den Läufer mit einem Bauern an.] }
-5... Ba5 { Der Läufer weicht aus und fesselt den c-Bauern. [%cal Ra5c3] }
-6. d4 { Du besetzt die Mitte mit Angriff auf e5. [%cal Gd4e5] [%hint Stoß in der Mitte vor.] }
-6... exd4 { Schwarz nimmt den zweiten Bauern. [%cal Rd4c3] }
-7. O-O { Entwicklung vor Material: Dein König ist sicher, der Turm bereit. [%cal Gf1e1] [%hint Rochiere, statt zurückzunehmen.] }
-7... dxc3 { Schwarz frisst drei Bauern und hat keine Figur im Spiel. [%cal Rc3b2] }
-8. Qb3 { Dame und Läufer greifen f7 an. [%cal Gb3f7,Gc4f7] [%hint Bau die Batterie gegen f7.] }
-( 8. Bxf7+? { 8...Kxf7 9.Db3+ Ke8, und der Angriff ist vorbei. Stell zuerst die Dame auf. [%cal Re8f7] } )
-( 8. Qd5? { 8...De7 deckt f7, und deine Dame steht im Weg. Spiel 8.Db3. [%cal Rd8e7] } )
+2. Nf3 { Du greifst e5 an, damit Schwarz reagieren muss. [%cal Gf3e5] [%hint Wie setzt du e5 sofort unter Druck?] }
+2... Nc6 { Schwarz deckt e5 und entwickelt dabei eine Figur. [%cal Rc6e5] }
+3. Bc4 { Warum nach c4? f7 deckt nur der König, und dorthin zielt dein Läufer. [%cal Gc4f7] [%hint Welches schwarze Feld hat nur einen Verteidiger?] }
+3... Bc5 { Der Läufer zielt auf f2 und bewacht d4, wo du deine Mitte willst. [%cal Rc5f2,Rc5d4] }
+4. b4 { Du gibst den b-Bauern, um den Läufer wegzulocken: c3 und d4 kommen dann mit Tempo. [%cal Gb4c5] [%hint Wie lockst du den Läufer weg, der d4 bewacht?] }
+( 4. c3 { Auch gut: ruhiger. Mit 4.b4 holst du dir zusätzlich Zeit. } )
+( 4. Bxf7+?? { 4...Kxf7 5.Sxe5+ Sxe5, und du bekommst für den Läufer zu wenig zurück. } )
+4... Bxb4 { Schwarz nimmt an. Dafür muss sein Läufer noch einmal ziehen. [%cal Rc5b4] }
+5. c3 { c3 greift den Läufer mit Tempo an und stützt den Vorstoß d4. [%cal Gc3b4,Gd2d4] [%hint Womit jagst du den Läufer und bereitest zugleich die Mitte vor?] }
+( 5. O-O?! { Zu langsam: Schwarz entwickelt sich in Ruhe. Nutze den Läufer auf b4 mit 5.c3. } )
+5... Ba5 { Auf a5 bleibt der Läufer an der Diagonale zu deinem König: c3 wird gefesselt, sobald d2 wegzieht. [%cal Ra5c3] }
+6. d4 { Jetzt zahlt sich der Bauer aus: d4 kommt, bevor Schwarz fertig ist. [%cal Gd4e5] [%hint Du hast Zeit gewonnen. Welcher Stoß nutzt sie in der Mitte?] }
+( 6. O-O { Spielbar, aber etwas ungenauer. Mit 6.d4 nutzt du sofort deinen Zeitvorsprung. } )
+( 6. Qb3?! { Zu früh: Die Dame allein erreicht wenig. Zuerst gehört d4 in die Mitte. } )
+6... exd4 { Schwarz nimmt. Dein c3 ist jetzt gefesselt und kann nicht zurückschlagen. [%cal Ra5c3] }
+7. O-O { Erst der König: Danach ist c3 nicht mehr gefesselt, und dein Turm kommt ins Spiel. [%cal Gf1e1,Gc3d4] [%hint c3 ist gefesselt. Wie löst du das und entwickelst zugleich?] }
+( 7. Qb3 { Auch gut: Dame und Läufer zielen sofort auf f7. } )
+( 7. e5? { Der Vorstoß kommt zu früh: 7...d5 schlägt zurück, und dein König steht noch in der Mitte. } )
+7... dxc3 { Schwarz frisst einen dritten Bauern, statt sich zu entwickeln. }
+8. Qb3 { Db3 baut mit dem Lc4 die Batterie auf f7. Schwarz muss sofort decken. [%cal Gb3f7,Gc4f7] [%hint Wie greifen Dame und Läufer gemeinsam den schwächsten Punkt an?] }
+( 8. Bxf7+?? { 8...Kxf7 9.Db3+ Ke8, und dein Angriff ist vorbei. Beim La5 fehlt der zweite Angriffspunkt. } )
+( 8. Qd5? { 8...De7 deckt f7, und deine Dame erreicht nichts. Ziel auf f7 von b3 aus. } )
+( 8. Nxc3?? { 8...Lxc3 nimmt den Springer. Zuerst kommt der Druck auf f7. } )
 8... Qf6 { Die Dame deckt f7 und den Bauern c3. [%cal Rf6f7,Rf6c3] }
-9. e5 { Du vertreibst die Dame. [%cal Ge5f6] [%hint Greif die Dame mit einem Bauern an.] }
-9... Qg6 { Die Dame bleibt bei f7. [%cal Rg6f7] }
-10. Nxc3 { Alle deine Figuren kommen ins Spiel. [%cal Gc3d5] [%hint Hol einen Bauern mit Entwicklung zurück.] }
-( 10. Ng5?! { 10...Sh6 deckt f7. Entwickle zuerst mit 10.Sxc3. [%cal Rg8h6] } )
-10... Nge7 { Schwarz will endlich rochieren. [%cal Re8g8] }
-11. Ba3 { Der Läufer drückt auf den Se7. [%cal Ga3e7] [%hint Stell den Läufer auf die lange Diagonale gegen e7.] }
-( 11. Ng5? { 11...0-0 bringt den König weg, dein Springer steht dann schlecht. [%cal Re8g8] } )
-( 11. Nd5?! { 11...Sxd5 tauscht eine Figur und hilft Schwarz. Baue Druck auf. [%cal Re7d5] } )
-11... O-O { Schwarz rochiert, der Damenflügel schläft noch. [%cal Rf8e8] }
-12. Rad1 { Der Turm hält d7 fest, der Lc8 bleibt eingesperrt. [%cal Gd1d7] [%hint Stell den Turm auf die offene Linie.] }
-( 12. Nd5?! { 12...Sxd5 tauscht und entlastet Schwarz. Bring erst den Turm. [%cal Re7d5] } )
+9. e5 { e5 vertreibt die Dame mit Tempo und öffnet Linien zum König. [%cal Ge5f6] [%hint Die Dame hält alles zusammen. Wie vertreibst du sie mit Tempo?] }
+( 9. Bg5 { Auch gut: Der Läufer jagt die Dame. } )
+( 9. Nxc3?? { 9...Dxc3, die Dame deckt c3 bereits. Vertreibe sie zuerst. } )
+9... Qg6 { Die Dame bleibt an f7 und hält die Verteidigung zusammen. [%cal Rg6f7] }
+10. Nxc3 { Jetzt nimmst du c3: Der Springer droht ins Zentrum, alle Figuren kommen ins Spiel. [%cal Gc3d5,Gc3e4] [%hint Welche Figur fehlt noch und holt dabei einen Bauern?] }
+( 10. Ng5?! { 10...Sh6 deckt f7. Entwickle zuerst mit 10.Sxc3. } )
+10... Nge7 { Schwarz will endlich rochieren. }
+11. Ba3 { La3 drückt auf den Se7: Die Rochade kostet Schwarz Zeit. [%cal Ga3e7] [%hint Welche Diagonale zielt auf den Springer und das Feld f8?] }
+( 11. Ng5? { 11...0-0 bringt den König weg, und dein Springer steht nur herum. } )
+( 11. Nd5?! { 11...Sxd5 tauscht eine Figur und entlastet Schwarz. Baue erst Druck auf. } )
+11... O-O { Schwarz rochiert, doch sein Damenflügel schläft noch. }
+12. Rad1 { Der Turm drückt auf d7: Solange der Bauer dort stehen muss, bleibt der Lc8 eingesperrt. [%cal Gd1d7] [%hint Welche schwarze Figur ist noch nicht entwickelt? Halte sie fest.] }
+( 12. Nd5? { 12...Sxd5 tauscht und entlastet Schwarz. Bring erst den Turm. } )
 *
