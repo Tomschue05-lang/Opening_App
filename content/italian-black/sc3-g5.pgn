@@ -1,24 +1,25 @@
 [Event "Italian Game: 6.Lg5 h6 7.Lh4 g5 8.Lg3"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e5 { Du nimmst Weiß das Feld d4 und öffnest deinen Lf8. [%csl Yd4] [%hint Halte im Zentrum sofort dagegen.] }
-2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
-2... Nc6 { Der Sf3 greift e5 an, dein Springer deckt. [%cal Gc6e5] [%hint Schütze deinen Bauern mit einer Figur.] }
-3. Bc4 { Weiß schaut nach f7. }
-3... Bc5 { Dein Läufer zielt auf den schwachen Punkt f2. [%cal Gc5f2] [%hint Stell den Läufer auf die Diagonale gegen f2.] }
-( 3... Nf6 )
-4. Nc3 { Weiß entwickelt, deckt e4 und schielt nach d5. [%cal Rc3d5] }
-4... Nf6 { Der Sf6 greift e4 an und spiegelt den Aufbau. [%cal Gf6e4] [%hint Entwickle gegen den e-Bauern.] }
-( 4... d6 )
+1. e4 { Weiß nimmt die Mitte und öffnet Dame und Läufer den Weg. }
+1... e5 { Du hältst sofort dagegen: Weiß soll nicht ungestört d4 spielen. [%csl Yd4] [%hint Wie verhinderst du, dass Weiß die Mitte allein bekommt?] }
+2. Nf3 { Weiß greift e5 an. Droht: Sxe5. Dieser Bauer bleibt dein Halt in der Mitte. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5 mit einer Figur, die zugleich d4 bewacht. [%cal Gc6e5,Gc6d4] [%hint e5 ist angegriffen. Welche Figur deckt ihn und entwickelt sich dabei?] }
+3. Bc4 { Weiß zielt auf f7: Das Feld deckt nur dein König. [%cal Rc4f7] [%csl Yf7] }
+3... Bc5 { Du antwortest auf f2 und bewachst d4, wo Weiß seine Mitte bauen will. [%cal Gc5f2,Gc5d4] [%hint Welches Feld bei Weiß deckt nur der König?] }
+( 3... Nf6 { Auch gut: das Zweispringerspiel. Dein Läufer soll hier zuerst nach c5. } )
+4. Nc3 { Weiß deckt e4 mit dem Springer. Ein schnelles c3 und d4 fällt damit weg. [%cal Rc3d5] }
+4... Nf6 { Du greifst e4 an und behältst alles symmetrisch. [%cal Gf6e4] [%hint Welcher Springer fragt Weiß nach dem Bauern e4?] }
+( 4... d6 { Auch gut: erst e5 stützen. } )
 5. d3 { Weiß stützt e4 und öffnet dem Lc1 den Weg. }
-5... d6 { Dein Bauer gibt e5 Halt und dem Lc8 freie Sicht. [%cal Gc8g4] [%hint Stütze das Zentrum mit einem Bauern.] }
-( 5... O-O )
-6. Bg5 { Weiß fesselt den Sf6. Droht: Sd5. [%cal Rc3d5] }
-6... h6 { Du fragst den Läufer sofort, was er will. [%cal Gh6g5] [%hint Vertreib den fesselnden Läufer.] }
-( 6... O-O? { Nach Sd5 und Sxf6+ reißt Weiß deinen Königsflügel auf. } )
-7. Bh4 { Weiß hält die Fesselung. Mit g5 löst du sie. }
-7... g5 { Du sprengst die Fesselung, dein König ist noch nicht rochiert. [%cal Gg5h4] [%hint Jage den Läufer weiter.] }
-8. Bg3 { Der Läufer weicht aus. Dein Lg4 fesselt jetzt den Sf3. }
-8... Bg4 { Jetzt fesselst du und drohst ...Sd4. [%cal Gg4f3,Gc6d4] [%hint Fessle den Sf3 vor der Dame.] }
+5... d6 { Du gibst e5 Halt und dem Lc8 freie Sicht. [%cal Gc8g4] [%hint Wie stützt du e5 und befreist den Damenläufer?] }
+( 5... O-O { Auch gut: erst rochieren. } )
+6. Bg5 { Weiß fesselt den Sf6 und will mit Sd5 nachlegen. [%cal Rc3d5] }
+6... h6 { Du fragst den Läufer sofort, noch vor der Rochade. [%cal Gh6g5] [%hint Wie stellst du dem fesselnden Läufer eine Frage?] }
+( 6... O-O?! { 7.Sd5 Le6 8.Sxf6+ gxf6, und dein Königsflügel ist offen. } )
+7. Bh4 { Weiß hält die Fesselung aufrecht. [%cal Rh4d8] }
+7... g5 { Das darfst du, weil dein König noch nicht rochiert ist. [%cal Gg5h4] [%hint Wie löst du die Fesselung ganz auf?] }
+8. Bg3 { Der Läufer weicht aus und zielt weiter auf e5. [%cal Rg3e5] }
+8... Bg4 { Jetzt fesselst du selbst, und ...Sd4 kann nachlegen. [%cal Gg4f3,Gc6d4] [%hint Welcher weiße Springer steht vor der Dame?] }
+( 8... a6 { Auch gut: Du sicherst deinem Lc5 das Feld a7. } )
 *

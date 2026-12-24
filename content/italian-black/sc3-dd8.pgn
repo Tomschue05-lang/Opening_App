@@ -1,28 +1,32 @@
 [Event "Italian Game: 9.Lxf6 Dxf6 10.Sd5 Dd8"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e5 { Du nimmst Weiß das Feld d4 und öffnest deinen Lf8. [%csl Yd4] [%hint Halte im Zentrum sofort dagegen.] }
-2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
-2... Nc6 { Der Sf3 greift e5 an, dein Springer deckt. [%cal Gc6e5] [%hint Schütze deinen Bauern mit einer Figur.] }
-3. Bc4 { Weiß schaut nach f7. }
-3... Bc5 { Dein Läufer zielt auf den schwachen Punkt f2. [%cal Gc5f2] [%hint Stell den Läufer auf die Diagonale gegen f2.] }
-( 3... Nf6 )
-4. Nc3 { Weiß entwickelt, deckt e4 und schielt nach d5. [%cal Rc3d5] }
-4... Nf6 { Der Sf6 greift e4 an und spiegelt den Aufbau. [%cal Gf6e4] [%hint Entwickle gegen den e-Bauern.] }
-( 4... d6 )
-5. O-O { Weiß rochiert und wartet mit dem Zentrum ab. [%cal Rf1e1] }
-5... d6 { Dein Bauer stützt e5, noch bevor Weiß d3 spielt. [%cal Gc8g4] [%hint Decke e5 und befreie den Lc8.] }
-( 5... O-O )
+1. e4 { Weiß nimmt die Mitte und öffnet Dame und Läufer den Weg. }
+1... e5 { Du hältst sofort dagegen: Weiß soll nicht ungestört d4 spielen. [%csl Yd4] [%hint Wie verhinderst du, dass Weiß die Mitte allein bekommt?] }
+2. Nf3 { Weiß greift e5 an. Droht: Sxe5. Dieser Bauer bleibt dein Halt in der Mitte. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5 mit einer Figur, die zugleich d4 bewacht. [%cal Gc6e5,Gc6d4] [%hint e5 ist angegriffen. Welche Figur deckt ihn und entwickelt sich dabei?] }
+3. Bc4 { Weiß zielt auf f7: Das Feld deckt nur dein König. [%cal Rc4f7] [%csl Yf7] }
+3... Bc5 { Du antwortest auf f2 und bewachst d4, wo Weiß seine Mitte bauen will. [%cal Gc5f2,Gc5d4] [%hint Welches Feld bei Weiß deckt nur der König?] }
+( 3... Nf6 { Auch gut: das Zweispringerspiel. Dein Läufer soll hier zuerst nach c5. } )
+4. Nc3 { Weiß deckt e4 mit dem Springer. Ein schnelles c3 und d4 fällt damit weg. [%cal Rc3d5] }
+4... Nf6 { Du greifst e4 an und behältst alles symmetrisch. [%cal Gf6e4] [%hint Welcher Springer fragt Weiß nach dem Bauern e4?] }
+( 4... d6 { Auch gut: erst e5 stützen. } )
+5. O-O { Weiß rochiert und wartet mit dem Zentrum. }
+5... d6 { Du sicherst e5, bevor du den Damenläufer herausbringst. [%cal Gc8g4] [%hint Wie stützt du e5 und befreist den Lc8?] }
+( 5... O-O { Auch gut: erst rochieren. } )
 6. d3 { Weiß stützt e4 und öffnet dem Lc1 den Weg. }
-6... Bg4 { Fessle zuerst, dann droht der Sprung nach d4. [%cal Gg4f3,Gc6d4] [%hint Nutze, dass die Dame hinter dem Springer steht.] }
+6... Bg4 { Jetzt fesseln: Später greift auch ...Sd4 den gefesselten Sf3 an. [%cal Gg4f3,Gc6d4] [%hint Die Dame steht hinter dem Springer. Wie nutzt du das?] }
 7. h3 { Weiß fragt den Läufer. Droht: hxg4. [%cal Rh3g4] }
-7... Bh5 { Der Läufer hält seinen Griff um den Springer. [%cal Gh5f3] [%hint Behalte die Fesselung.] }
-( 7... Bxf3 )
-8. Bg5 { Weiß fesselt den Sf6. Droht: Sd5. [%cal Rc3d5] }
-8... h6 { Du zwingst den Läufer zur Entscheidung, noch vor der Rochade. [%cal Gh6g5] [%hint Frag den zweiten Angreifer nach seinen Plänen.] }
-9. Bxf6 { Weiß tauscht. Droht: Lxd8. [%cal Rf6d8] }
-9... Qxf6 { Die Dame schlägt zurück, deckt e5 und schaut auf f3. [%cal Gf6f3] [%hint Schlag so, dass die Bauern heil bleiben.] }
-10. Nd5 { Weiß greift Dame und c7 an. Droht: Sxf6+. [%cal Rd5f6] }
-10... Qd8 { Die Dame weicht Sd5 aus und schützt c7. [%cal Gd8c7] [%hint Die Dame muss weg, c7 braucht Schutz.] }
+7... Bh5 { Der Läufer bleibt auf der Diagonale und hält die Fesselung. [%cal Gh5f3] [%hint Wohin, damit der Sf3 gefesselt bleibt?] }
+( 7... Bxf3 { Auch gut: Du tauschst und springst danach nach d4. } )
+8. Bg5 { Weiß fesselt den Sf6 und will mit Sd5 nachlegen. [%cal Rc3d5] }
+8... h6 { Frag den Läufer noch vor der Rochade, sonst wird Sd5 sehr stark. [%cal Gh6g5] [%hint Sd5 droht. Was klärst du vorher?] }
+( 8... O-O? { 9.Sd5 nutzt die Fesselung: Schlägst du auf d5, fällt deine Dame. } )
+9. Bxf6 { Weiß tauscht, um seinen Springer nach d5 zu bringen. [%cal Rc3d5] }
+9... Qxf6 { Die Dame nimmt zurück, deckt e5 und schaut auf f3. Deine Bauern bleiben heil. [%cal Gf6f3] [%hint Welches Zurückschlagen hält deine Bauern ganz?] }
+( 9... gxf6? { 10.Sd5, und dein König hat am Königsflügel keine gute Deckung mehr. } )
+10. Nd5 { Weiß greift Dame und c7 an. Droht: Sxf6+. [%cal Rd5f6,Rd5c7] }
+10... Qd8 { Die Dame weicht zurück und deckt c7. Den Sd5 tauschst du später. [%cal Gd8c7] [%hint Zwei Dinge sind bedroht. Welches Feld deckt c7 mit?] }
+( 10... Qg6? { 11.Sxc7+ gabelt König und Turm. } )
+( 10... Bxf3?? { 11.Sxf6+ gxf6 12.Dxf3, und du hast die Dame für zu wenig gegeben. } )
 *
