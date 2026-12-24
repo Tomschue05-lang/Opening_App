@@ -6,18 +6,23 @@ parent_group = "andere-seite"
 
 [[groups]]
 id = "rls-haupt"
-name = "Hauptlinien mit 5.0-0 Le7"
-description = "Marshall, Sxe4, Anti-Marshall und Martinez."
+name = "Weiß spielt c3: du schlägst zu"
+description = "Dein Plan: mit ...d5 oder ...Sxe4 die Mitte öffnen, solange Weiß nicht entwickelt ist."
 
 [[groups]]
-id = "rls-tausch"
-name = "Abtausch 4.Lxc6 dxc6"
-description = "Weiß nimmt den Springer und verdoppelt deine Bauern."
+id = "rls-anti"
+name = "Weiß bremst dich: 8.a4, 8.h3 und 6.d3"
+description = "Dein Plan: e5 festhalten, den Lb3 angreifen oder tauschen und Raum nehmen."
 
 [[groups]]
 id = "rls-neben"
-name = "Nebenwege mit 5.d3, 5.Sc3 und 4...d6"
-description = "Ruhige Aufbauten und die Falle der Arche Noah."
+name = "5.d3, 5.Sc3 und 4...d6"
+description = "Dein Plan: Läufer aktiv nach c5 oder den Lb3 mit Bauern fangen."
+
+[[groups]]
+id = "rls-tausch"
+name = "Abtausch 4.Lxc6"
+description = "Dein Plan: Läuferpaar nutzen, e5 halten und Weiß' Königsflügel angreifen."
 
 [[variations]]
 id = "rls-marshall"
@@ -27,7 +32,7 @@ title = "Marshall-Angriff 8.c3 d5"
 intro = "Du opferst einen Bauern und lenkst alle Figuren gegen den weißen König."
 quiz = "Welcher Bauer bricht gegen g3 auf? [%cal Gf7f5]"
 [variations.summary]
-why = "Weiß hat den Bauern, aber kaum Figuren am Königsflügel."
+why = "Für den Bauern zielen Dame und beide Läufer auf den weißen König."
 my_ideas = ["...Dh5 hält die Dame im Angriff [%cal Gh3h5]", "...Te6 schwenkt den Turm zum König [%cal Ge8e6]", "...f5 und ...f4 greifen g3 an [%cal Gf7f5]"]
 opponent_ideas = ["Lxd5 nimmt deinen starken Springer [%cal Rb3d5]", "Df1 bietet den Damentausch an [%cal Rd3f1]"]
 continuation = "17.Sd2 Dh5 18.a4: Ausgeglichen, dein Angriff wiegt den Bauern auf."
@@ -41,16 +46,17 @@ intro = "Weiß lässt e4 ungedeckt, du nimmst und hältst den Bauern mit Tempo."
 quiz = "Welcher Zug stützt den Bauern e4? [%cal Gd7d5]"
 [variations.summary]
 why = "Der Bauer e4 greift den Sf3 an und stört den weißen Aufbau."
-my_ideas = ["...d5 stützt den Bauern e4 [%cal Gd7d5]", "Rochiere kurz und bleib sicher [%cal Ge8g8]", "...exf3 gewinnt, falls Weiß nichts tut [%cal Ge4f3]"]
+my_ideas = ["...d5 stützt den Bauern e4 [%cal Gd7d5]", "Nach ...d5 rochierst du kurz [%cal Ge8g8]", "...exf3 tauscht, falls e4 wackelt [%cal Ge4f3]"]
 opponent_ideas = ["Lxe4 holt den Bauern zurück [%cal Rc2e4]", "Txe4 will ihn mit dem Turm [%cal Re1e4]"]
 continuation = "10.Lxe4 d5 11.Lf5 d4: Du stehst etwas angenehmer."
 
 [[variations]]
 id = "rls-a4-axb5"
 file = "rls-a4-axb5.pgn"
-group = "rls-haupt"
+group = "rls-anti"
 title = "Anti-Marshall 8.a4 Lb7 9.axb5"
 intro = "Weiß tauscht die a-Bauern, du holst die offene Linie."
+quiz = "Welcher Springerzug verjagt oder tauscht den Lb3? [%cal Gc6a5]"
 [variations.summary]
 why = "Nach dem Turmtausch steht deine Dame aktiv und du ohne Schwächen."
 my_ideas = ["...Sa5 tauscht den Lb3 ab [%cal Gc6a5]", "...d6 stützt e5 [%cal Gd7d6]", "Die Dame nutzt die offene a-Linie [%cal Ga8a1]"]
@@ -60,7 +66,7 @@ continuation = "11.c3 d6 12.d3 Sa5: Die Stellung ist ausgeglichen."
 [[variations]]
 id = "rls-a4-sa5"
 file = "rls-a4-sa5.pgn"
-group = "rls-haupt"
+group = "rls-anti"
 title = "Anti-Marshall 9.d3 d6 mit ...c5"
 intro = "Weiß baut ruhig auf, du nimmst mit ...Sa5 und ...c5 Raum."
 quiz = "Wie gewinnst du Raum am Damenflügel? [%cal Gb5b4]"
@@ -71,9 +77,21 @@ opponent_ideas = ["Sf1 wandert zum Königsflügel [%cal Rd2f1]", "axb5 öffnet d
 continuation = "12.Sf1 Tb8 13.axb5 axb5: Die Stellung ist ausgeglichen."
 
 [[variations]]
+id = "rls-h3-dd7"
+file = "rls-h3-dd7.pgn"
+group = "rls-anti"
+title = "Anti-Marshall mit 8.h3 und ...Dd7"
+intro = "Weiß nimmt dir g4, du entwickelst ruhig und verbindest die Türme."
+[variations.summary]
+why = "Deine Türme sehen sich, und dein Sc6 kann nach d8 oder a5."
+my_ideas = ["...Tfe8 stützt e5 [%cal Gf8e8]", "...Sd8 macht den c-Bauern frei [%cal Gc6d8]", "...h6 nimmt Weiß das Feld g5 [%cal Gh7h6]"]
+opponent_ideas = ["c3 bereitet d4 vor [%cal Rc2c3]", "Sc3 zielt auf d5 [%cal Rb1c3]"]
+continuation = "11.Sbd2 Sd8 12.c3 c5: Die Stellung ist ausgeglichen."
+
+[[variations]]
 id = "rls-martinez"
 file = "rls-martinez.pgn"
-group = "rls-haupt"
+group = "rls-anti"
 title = "6.d3 b5 mit Läufertausch auf e6"
 intro = "Weiß spielt zurückhaltend, du tauschst seinen guten Läufer ab."
 [variations.summary]
@@ -83,117 +101,17 @@ opponent_ideas = ["Sbd2 will über f1 zum Königsflügel [%cal Rb1d2]", "a4 grei
 continuation = "11.Sbd2 h6 12.Te1 De8: Die Stellung ist ausgeglichen."
 
 [[variations]]
-id = "rls-h3-dd7"
-file = "rls-h3-dd7.pgn"
-group = "rls-haupt"
-title = "Anti-Marshall mit 8.h3 und ...Dd7"
-intro = "Weiß nimmt dir g4, du entwickelst ruhig und verbindest die Türme."
-[variations.summary]
-why = "Deine Dame macht Platz und die Türme können ins Zentrum."
-my_ideas = ["...Tfe8 stützt e5 [%cal Gf8e8]", "...Sd8 macht den c-Bauern frei [%cal Gc6d8]", "...d5 öffnet später das Zentrum [%cal Gd6d5]"]
-opponent_ideas = ["c3 bereitet d4 vor [%cal Rc2c3]", "Sc3 zielt auf d5 [%cal Rb1c3]"]
-continuation = "11.Sbd2 Sd8 12.c3 c5: Die Stellung ist ausgeglichen."
-
-[[variations]]
-id = "rls-abtausch-dd4"
-file = "rls-abtausch-dd4.pgn"
-group = "rls-tausch"
-title = "Abtausch 5.Sxe5 Dd4"
-intro = "Weiß nimmt e5, deine Dame holt den Bauern sofort zurück."
-quiz = "Welchen weißen Bauern greift dein Ld6 an? [%cal Gd6h2]"
-[variations.summary]
-why = "Nach dem Damentausch sind die weißen Bauern am Königsflügel zersplittert."
-my_ideas = ["Der Ld6 drückt auf h2 [%cal Gd6h2]", "...Se7 bringt den Springer nach f5 [%cal Gg8e7]", "Ein Turm besetzt die offene e-Linie [%cal Gh8e8]"]
-opponent_ideas = ["d4 nimmt das Zentrum [%cal Rd2d4]", "h3 schützt den Randbauern [%cal Rh2h3]"]
-continuation = "12.h3 Se7 13.Sc3 c5: Du stehst etwas besser."
-
-[[variations]]
-id = "rls-lg4-h5"
-file = "rls-lg4-h5.pgn"
-group = "rls-tausch"
-title = "5.0-0 Lg4 6.h3 h5"
-intro = "Du fesselst den Springer und lässt den Läufer stehen, statt ihn zurückzuziehen."
-quiz = "Wohin zieht dein Springer als Nächstes? [%cal Gg6f4]"
-[variations.summary]
-why = "Nimmt Weiß auf g4, öffnet sich die h-Linie zu seinem König."
-my_ideas = ["...Sf4 setzt den Springer auf den Vorposten [%cal Gg6f4]", "...Ld6 entwickelt und deckt e5 [%cal Gf8d6]", "...Lc5 zielt auf f2 [%cal Gf8c5]"]
-opponent_ideas = ["d4 greift dein Zentrum an [%cal Rd3d4]", "Kf1 weicht vom Königsflügel weg [%cal Rg1f1]"]
-continuation = "10.d4 Sf4 11.dxe5 Dg6: Die Chancen sind ausgeglichen."
-
-[[variations]]
-id = "rls-abtausch-d3"
-file = "rls-abtausch-d3.pgn"
-group = "rls-tausch"
-title = "5.d3 Ld6 mit langer Rochade"
-intro = "Weiß spielt das Endspiel an, du entwickelst schnell und rochierst lang."
-quiz = "Welche Seite bekommt dein König? [%cal Ge8c8]"
-[variations.summary]
-why = "Dein Läuferpaar und das feste e5 gleichen die Doppelbauern aus."
-my_ideas = ["Rochiere lang [%cal Ge8c8]", "...Sd7 stützt e5 und befreit den f-Bauern [%cal Gf6d7]", "...b5 nimmt Raum am Damenflügel [%cal Gb7b5]"]
-opponent_ideas = ["d4 öffnet das Zentrum [%cal Rd3d4]", "h3 verhindert ...Lg4 [%cal Rh2h3]"]
-continuation = "10.0-0-0 0-0-0 11.Kb1 The8: Die Stellung ist ausgeglichen."
-
-[[variations]]
-id = "rls-abtausch-d4"
-file = "rls-abtausch-d4.pgn"
-group = "rls-tausch"
-title = "5.d4 exd4 mit frühem Damentausch"
-intro = "Weiß tauscht die Damen und hofft auf ein besseres Endspiel."
-[variations.summary]
-why = "Mit dem Läuferpaar und schneller Entwicklung hältst du gut dagegen."
-my_ideas = ["Rochiere lang, der Turm geht nach d8 [%cal Ge8c8]", "...b6 stützt den Lc5 [%cal Gb7b6]"]
-opponent_ideas = ["Kf2 holt den König ins Spiel [%cal Re1f2]", "Sd2 entwickelt den zweiten Springer [%cal Rb1d2]"]
-continuation = "10.h4 0-0-0 11.Kf2 b6: Die Stellung ist ausgeglichen."
-
-[[variations]]
-id = "rls-keres-f6"
-file = "rls-keres-f6.pgn"
-group = "rls-tausch"
-title = "5.Sc3 f6 mit Damentausch"
-intro = "Du deckst e5 mit dem f-Bauern und steuerst auf das Endspiel zu."
-[variations.summary]
-why = "Ohne Damen ist dein Läuferpaar ein guter Ausgleich für die Doppelbauern."
-my_ideas = ["...Se7 bringt den Springer ins Spiel [%cal Gg8e7]", "...c5 vertreibt den Sd4 [%cal Gc6c5]", "...Ld6 entwickelt den zweiten Läufer [%cal Gf8d6]"]
-opponent_ideas = ["f3 sichert den Bauern e4 [%cal Rf2f3]", "h5 engt deinen Königsflügel ein [%cal Rh4h5]"]
-continuation = "10.f3 Se7 11.h5 c5: Die Stellung ist ausgeglichen."
-
-[[variations]]
-id = "rls-angelrute"
-file = "rls-angelrute.pgn"
-group = "rls-tausch"
-title = "Angelrute mit 6.h3 h5 (Falle)"
-intro = "Der Läufer auf g4 ist ein Köder. Nimmt Weiß, wird die h-Linie tödlich."
-quiz = "Wo setzt deine Dame matt? [%cal Gh4h1]"
-[variations.summary]
-why = "Dame und Turm kommen über die h-Linie direkt an den weißen König."
-my_ideas = ["...Dh1 setzt matt [%cal Gh4h1]", "Auch Dh2 setzt matt [%cal Gh4h2]"]
-opponent_ideas = ["d3 kann das Matt nicht aufhalten [%cal Rd2d3]"]
-continuation = "10.d3 Dh1#: Du setzt matt."
-
-[[variations]]
 id = "rls-anderssen-sa5"
 file = "rls-anderssen-sa5.pgn"
 group = "rls-neben"
 title = "5.d3 b5 6.Lb3 mit ...Sa5"
 intro = "Weiß spielt ruhig, du baust dich aktiv auf und jagst den Läufer."
+quiz = "Wie tauschst du den spanischen Läufer ab? [%cal Ga5b3]"
 [variations.summary]
 why = "Ohne den Lb3 hat Weiß weniger Druck auf f7."
-my_ideas = ["...Sxb3 tauscht den starken Läufer [%cal Ga5b3]", "Rochiere kurz [%cal Ge8g8]", "...Lb7 oder ...Le6 entwickelt den Damenläufer [%cal Gc8b7,Gc8e6]"]
+my_ideas = ["...Sxb3 tauscht den starken Läufer [%cal Ga5b3]", "Nach 11.cxb3 rochierst du kurz [%cal Ge8g8]", "Später entwickelt ...Lb7 den Damenläufer [%cal Gc8b7]"]
 opponent_ideas = ["axb5 öffnet die a-Linie [%cal Ra4b5]", "Ld5 greift den Ta8 an [%cal Rb3d5]"]
-continuation = "10.axb5 Sxb3 11.cxb3 0-0: Die Stellung ist ausgeglichen."
-
-[[variations]]
-id = "rls-arche-noah"
-file = "rls-arche-noah.pgn"
-group = "rls-neben"
-title = "Arche Noah mit 4...d6 und ...c4 (Falle)"
-intro = "Nimmt Weiß mit der Dame auf d4, fangen deine Bauern den Läufer."
-quiz = "Wie holst du dir den gefangenen Läufer? [%cal Gc4b3]"
-[variations.summary]
-why = "Die Bauern a6, b5 und c4 sperren den Lb3 ein."
-my_ideas = ["...cxb3 holt den gefangenen Läufer [%cal Gc4b3]", "...Sf6 und ...Le7, dann rochieren [%cal Gg8f6,Gf8e7]"]
-opponent_ideas = ["Lxc4 rettet wenigstens zwei Bauern [%cal Rb3c4]"]
-continuation = "12.Lxc4 bxc4 13.Dxc4 Le7: Figur für zwei Bauern, du gewinnst."
+continuation = "10.axb5 Sxb3 11.cxb3 0-0: ausgeglichen. Nicht 11...axb5, sonst fällt der Ta8."
 
 [[variations]]
 id = "rls-anderssen-b4"
@@ -213,8 +131,99 @@ file = "rls-sc3-tb8.pgn"
 group = "rls-neben"
 title = "5.Sc3 b5 mit 8...Tb8"
 intro = "Gegen den frühen Sc3 entwickelst du dich sicher und aktiv."
+quiz = "Nach 10.Sd5: Welcher Randbauer nimmt dem Lc1 das Feld g5? [%cal Gh7h6]"
 [variations.summary]
-why = "Du deckst b5 und stellst den Läufer gegen f2."
-my_ideas = ["...d6 stützt e5 und öffnet den Lc8 [%cal Gd7d6]", "...h6 nimmt Weiß das Feld g5 [%cal Gh7h6]", "...b4 kann den Sc3 vertreiben [%cal Gb5b4]"]
+why = "Dein b5 ist gedeckt und der Läufer zielt auf f2."
+my_ideas = ["...h6 nimmt Weiß das Feld g5 [%cal Gh7h6]", "Nach ...h6 stützt ...d6 e5 [%cal Gd7d6]", "...Sxd5 tauscht den starken Springer [%cal Gf6d5]"]
 opponent_ideas = ["Sd5 springt ins Zentrum [%cal Rc3d5]", "h3 verhindert ...Lg4 [%cal Rh2h3]"]
 continuation = "10.Sd5 h6 11.c3 d6: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "rls-arche-noah"
+file = "rls-arche-noah.pgn"
+group = "rls-neben"
+title = "Arche Noah mit 4...d6 und ...c4 (Falle)"
+intro = "Nimmt Weiß mit der Dame auf d4, fangen deine Bauern den Läufer."
+quiz = "Nach 12.Lxc4: Womit nimmst du zurück? [%cal Gb5c4]"
+[variations.summary]
+why = "Die Bauern a6, b5 und c4 sperren den Lb3 ein."
+my_ideas = ["Nach 12.Lxc4 nimmt ...bxc4 den Läufer [%cal Gb5c4]", "Danach ...Sf6 oder ...Le7 und rochieren [%cal Gg8f6,Gf8e7]"]
+opponent_ideas = ["Lxc4 rettet wenigstens zwei Bauern [%cal Rb3c4]"]
+continuation = "12.Lxc4 bxc4 13.Dxc4 Le7: Figur für zwei Bauern, du gewinnst."
+
+[[variations]]
+id = "rls-abtausch-dd4"
+file = "rls-abtausch-dd4.pgn"
+group = "rls-tausch"
+title = "Abtausch 5.Sxe5 Dd4"
+intro = "Weiß nimmt e5, deine Dame holt den Bauern sofort zurück."
+quiz = "Dein Sg8 will nach f5. Welches Feld auf dem Weg liegt nicht am Rand? [%cal Gg8e7]"
+[variations.summary]
+why = "Nach dem Damentausch sind die weißen Bauern am Königsflügel zersplittert."
+my_ideas = ["Der Ld6 drückt auf h2 [%csl Yh2]", "...Se7 bringt den Springer nach f5 [%cal Gg8e7]", "Danach geht ein Turm auf e8 [%csl Ge8]"]
+opponent_ideas = ["d4 nimmt das Zentrum [%cal Rd2d4]", "h3 schützt den Randbauern [%cal Rh2h3]"]
+continuation = "12.h3 Se7 13.Sc3 c5: Du stehst etwas besser."
+
+[[variations]]
+id = "rls-abtausch-d4"
+file = "rls-abtausch-d4.pgn"
+group = "rls-tausch"
+title = "5.d4 exd4 mit frühem Damentausch"
+intro = "Weiß tauscht die Damen und hofft auf ein besseres Endspiel."
+quiz = "Welcher Bauer stützt deinen Lc5? [%cal Gb7b6]"
+[variations.summary]
+why = "Mit dem Läuferpaar und schneller Entwicklung hältst du gut dagegen."
+my_ideas = ["Rochiere lang, der Turm geht nach d8 [%cal Ge8c8]", "...b6 stützt den Lc5 [%cal Gb7b6]"]
+opponent_ideas = ["Kf2 holt den König ins Spiel [%cal Re1f2]", "Sd2 entwickelt den zweiten Springer [%cal Rb1d2]"]
+continuation = "10.h4 0-0-0 11.Kf2 b6: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "rls-abtausch-d3"
+file = "rls-abtausch-d3.pgn"
+group = "rls-tausch"
+title = "5.d3 Ld6 mit langer Rochade"
+intro = "Weiß spielt das Endspiel an, du entwickelst schnell und rochierst lang."
+quiz = "Welche Seite bekommt dein König? [%cal Ge8c8]"
+[variations.summary]
+why = "Dein Läuferpaar und das feste e5 gleichen die Doppelbauern aus."
+my_ideas = ["Rochiere lang [%cal Ge8c8]", "...Sd7 stützt e5 und befreit den f-Bauern [%cal Gf6d7]", "...b5 nimmt Raum am Damenflügel [%cal Gb7b5]"]
+opponent_ideas = ["d4 öffnet das Zentrum [%cal Rd3d4]", "h3 verhindert ...Lg4 [%cal Rh2h3]"]
+continuation = "10.0-0-0 0-0-0 11.Kb1 The8: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "rls-keres-f6"
+file = "rls-keres-f6.pgn"
+group = "rls-tausch"
+title = "5.Sc3 f6 mit Damentausch"
+intro = "Du deckst e5 mit dem f-Bauern und steuerst auf das Endspiel zu."
+quiz = "Welcher Bauer vertreibt den Sd4? [%cal Gc6c5]"
+[variations.summary]
+why = "Ohne Damen ist dein Läuferpaar ein guter Ausgleich für die Doppelbauern."
+my_ideas = ["...Se7 bringt den Springer ins Spiel [%cal Gg8e7]", "...c5 vertreibt den Sd4 [%cal Gc6c5]", "...Ld6 entwickelt den zweiten Läufer [%cal Gf8d6]"]
+opponent_ideas = ["f3 sichert den Bauern e4 [%cal Rf2f3]", "h5 engt deinen Königsflügel ein [%cal Rh4h5]"]
+continuation = "10.f3 Se7 11.h5 c5: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "rls-lg4-h5"
+file = "rls-lg4-h5.pgn"
+group = "rls-tausch"
+title = "5.0-0 Lg4 6.h3 h5"
+intro = "Du fesselst den Springer und lässt den Läufer stehen, statt ihn zurückzuziehen."
+quiz = "Wohin zieht dein Springer als Nächstes? [%cal Gg6f4]"
+[variations.summary]
+why = "Nimmt Weiß auf g4, öffnet sich die h-Linie zu seinem König."
+my_ideas = ["...Sf4 setzt den Springer auf den Vorposten [%cal Gg6f4]", "...Ld6 entwickelt und deckt e5 [%cal Gf8d6]", "Nimmt Weiß auf g4, öffnet ...hxg4 [%cal Gh5g4]"]
+opponent_ideas = ["d4 greift dein Zentrum an [%cal Rd3d4]", "Kf1 weicht vom Königsflügel weg [%cal Rg1f1]"]
+continuation = "10.d4 Sf4 11.dxe5 Dg6: Die Chancen sind ausgeglichen."
+
+[[variations]]
+id = "rls-angelrute"
+file = "rls-angelrute.pgn"
+group = "rls-tausch"
+title = "Angelrute mit 6.h3 h5 (Falle)"
+intro = "Der Läufer auf g4 ist ein Köder. Nimmt Weiß, wird die h-Linie tödlich."
+[variations.summary]
+why = "Dame und Turm kommen über die h-Linie direkt an den weißen König."
+my_ideas = ["Nach 10.d3 setzt ...Dh1 matt [%cal Gh4h1]", "Auch ...Dh2 setzt dann matt [%cal Gh4h2]"]
+opponent_ideas = ["d3 kann das Matt nicht aufhalten [%cal Rd2d3]"]
+continuation = "10.d3 Dh1#: Du setzt matt."

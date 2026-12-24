@@ -1,26 +1,29 @@
 [Event "Ruy Lopez: 5.d3 mit 7.c3 d6 und ...b4"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e5 { Du hältst im Zentrum dagegen und öffnest den Lf8. [%cal Gf8c5] [%hint Antworte symmetrisch mit dem Königsbauern.] }
-2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
-2... Nc6 { Der Springer verteidigt e5 gegen den weißen Angriff. [%cal Gc6e5] [%hint Deck deinen Bauern mit einer Figur.] }
-3. Bb5 { Spanisch: Weiß greift den Verteidiger von e5 an. }
-3... a6 { Du fragst den Läufer, ob er tauschen oder weichen will. [%cal Ga6b5] [%hint Befrage den Läufer mit einem Randbauern.] }
-( 3... d6 )
-4. Ba4 { Der Läufer weicht aus und behält c6 im Blick. [%cal Ra4c6] }
-4... Nf6 { Gegenangriff auf e4, statt nur zu verteidigen. [%cal Gf6e4] [%hint Greif mit dem Königsspringer ins Zentrum.] }
-( 4... b5 )
-( 4... d6 )
-5. d3 { Weiß deckt e4 und baut ruhig auf. [%cal Rd3e4] }
-5... b5 { Weiß deckt e4, nun droht Lxc6 mit Sxe5. Vertreib ihn. [%cal Gb5a4] [%hint Verjage zuerst den Läufer.] }
-6. Bb3 { Der Läufer schaut nach f7. }
-6... Bc5 { Der Läufer zielt auf den schwachen Punkt f2. [%cal Gc5f2] [%hint Stell den Läufer aktiv gegen f2.] }
-( 6... Be7 )
-7. c3 { Weiß will d4 und gibt dem Läufer das Feld c2. [%cal Rb3c2] }
-7... d6 { Dein Bauer stützt e5 und lässt den Lc8 heraus. [%cal Gd6e5] [%hint Festige zuerst deinen Bauern im Zentrum.] }
-8. h3 { Weiß nimmt dir Lg4. }
-8... h6 { Du nimmst Lg5 aus dem Spiel. [%csl Yg5] [%hint Verhindere die Fesselung deines Springers.] }
-9. a4 { Weiß greift b5 an. Droht: axb5. [%cal Ra4b5] }
-9... b4 { Du greifst c3 an und gewinnst Raum. [%cal Gb4c3] [%hint Stoße am Damenflügel vor.] }
+1. e4 { Weiß nimmt die Mitte. Läufer und Dame haben jetzt Platz. }
+1... e5 { Du stellst dich in die Mitte. Um diesen Bauern dreht sich die ganze Eröffnung. [%cal Ge5d4] [%hint Halte mit einem eigenen Bauern in der Mitte dagegen.] }
+2. Nf3 { Weiß greift e5 an, und du hast noch nichts, was ihn deckt. [%cal Rf3e5] }
+2... Nc6 { Der Springer deckt e5 und entwickelt sich dabei. [%cal Gc6e5] [%hint Dein Bauer e5 ist angegriffen. Wer kann ihn decken und sich dabei entwickeln?] }
+3. Bb5 { Weiß greift den Verteidiger von e5 an. Noch ist das keine echte Drohung. [%cal Rb5c6,Rf3e5] }
+3... a6 { Du fragst den Läufer jetzt. Nimmt er auf c6, holt ...Dd4 den Bauern e5 zurück. [%cal Ga6b5] [%hint Frag den Läufer, ob er tauschen oder weichen will.] }
+( 3... d6 { Auch gut, aber passiv: Du deckst e5 und sperrst deinen Lf8 ein. } )
+( 3... Nf6 { Auch gut: die Berliner Verteidigung. Du greifst e4 an, statt den Läufer zu fragen. } )
+4. Ba4 { Der Läufer behält c6 im Blick. Deckt Weiß später e4, wird die Drohung auf e5 echt. [%cal Ra4c6] }
+4... Nf6 { Du greifst e4 an. Weiß hat jetzt selbst etwas zu decken. [%cal Gf6e4] [%hint Entwickle den Königsspringer und greif dabei einen Bauern an.] }
+( 4... b5 { Auch gut, aber der Läufer geht gern nach b3 und schaut auf f7. } )
+( 4... d6 { Auch gut: Du deckst e5 fest. So beginnt die Arche-Noah-Linie. } )
+5. d3 { Weiß deckt e4 sofort. Damit droht Lxc6 und Sxe5. [%cal Ra4c6,Rf3e5] }
+5... b5 { Du vertreibst den Läufer, weil e4 nun gedeckt ist. [%cal Gb5a4] [%hint Weiß hat e4 gedeckt. Wen musst du vertreiben?] }
+( 5... d6 { Auch gut: Du deckst e5 und lässt den Läufer stehen. } )
+6. Bb3 { Der Läufer zielt auf f7. [%cal Rb3f7] }
+6... Bc5 { Ohne Te1 darf der Läufer aktiv nach c5 und zielt auf f2. [%cal Gc5f2] [%hint Stell den Königsläufer so aktiv wie möglich.] }
+( 6... Be7 { Auch gut und ruhiger: Der Läufer deckt die e-Linie. } )
+7. c3 { Weiß will d4 mit Tempo auf deinen Läufer. [%cal Rd3d4] }
+7... d6 { Du stützt e5 und Lc5. So tut d4 weniger weh. [%cal Gd6e5] [%hint Festige e5, bevor d4 kommt.] }
+8. h3 { Weiß nimmt dir g4. }
+8... h6 { Du nimmst Lg5 aus dem Spiel, sonst wird dein Sf6 gefesselt. [%csl Yg5] [%hint Welches Feld will der weiße Läufer noch nutzen?] }
+9. a4 { Weiß greift b5 an. [%cal Ra4b5] }
+9... b4 { Du gehst vorbei und greifst c3 an, den Helfer von d4. [%cal Gb4c3] [%hint Dein b-Bauer kann den weißen Zentrumsaufbau stören.] }
+( 9... Bb7 { Auch gut: Du entwickelst und lässt die Spannung am Damenflügel stehen. } )
 *

@@ -1,7 +1,47 @@
-> Frag den Läufer mit ...a6, gewinn mit ...b5 Raum und halte e5 oder gib ihn für Angriff.
+> Frag den Läufer mit ...a6, halte e5 und entscheide dann: ruhig aufbauen oder mit ...d5 losschlagen.
 
-## Die Idee
-Gegen 3.Lb5 spielst du ...a6. Zieht der Läufer zurück, entwickelst du ...Sf6, ...Le7, ...b5 und rochierst. Nach 8.c3 opferst du mit ...d5 einen Bauern und greifst den weißen König an. Tauscht Weiß auf c6, holst du mit ...dxc6 zurück und bekommst das Läuferpaar.
+## 1. Worum es geht
+Weiß greift mit Lb5 deinen Sc6 an, den Verteidiger von e5. Noch droht nichts.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Bxc6 dxc6 5.Nxe5 Qd4
+pfeile: [%cal Gd4e5,Gd4e4]
+seite: schwarz
+text: Nimmt Weiß sofort, holt ...Dd4 den Bauern zurück.
+```
+
+## 2. Frag den Läufer
+Mit ...a6 und später ...b5 vertreibst du ihn und gewinnst Raum am Damenflügel.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6
+pfeile: [%cal Ga6b5,Rb5c6]
+seite: schwarz
+text: Weiß muss wählen: auf c6 tauschen oder zurückweichen.
+```
+
+## 3. ...b5, wenn es droht
+Deckt Weiß e4, wird Lxc6 mit Sxe5 gefährlich. Genau dann kommt ...b5.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1
+pfeile: [%cal Gb7b5,Ra4c6,Rf3e5]
+seite: schwarz
+text: e4 ist gedeckt: Jetzt muss der Läufer vom Sc6 weg.
+```
+
+## Was wäre, wenn du stattdessen rochierst?
+Dann verlierst du e5.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 O-O 7.Bxc6 dxc6 8.Nxe5
+pfeile: [%cal Re1e4]
+seite: schwarz
+text: Der Turm deckt e4, den Bauern bekommst du nicht einfach zurück.
+```
+
+## 4. Der Gegenschlag ...d5
+Nach 8.c3 ist Weiß am Damenflügel unentwickelt. Du gibst einen Bauern für den Angriff.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 O-O 8.c3 d5 9.exd5 Nxd5 10.Nxe5 Nxe5 11.Rxe5 c6 12.d4 Bd6 13.Re1
@@ -10,24 +50,51 @@ seite: schwarz
 text: Marshall: Dame nach h4, Läufer nach g4. Dein Ziel ist der König.
 ```
 
-## Bauernhebel
-- **...d5**: das Marshall-Opfer nach 8.c3.
-- **...c5**: nach ...Sa5 gegen das Zentrum, etwa in den 8.a4-Linien.
-- **...b4**: gegen a4 gewinnst du Raum am Damenflügel.
-- **...c4**: fängt in der Arche-Noah-Falle den Läufer auf b3.
+## Was wäre, wenn du auf g3 schlägst?
+Nach 14.g3 lockt der Bauer, doch dein Läufer wird gebraucht.
 
 ```brett
-züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Bxc6 dxc6 5.Nxe5 Qd4
-pfeile: [%cal Gd4e5,Gd4e4]
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 O-O 8.c3 d5 9.exd5 Nxd5 10.Nxe5 Nxe5 11.Rxe5 c6 12.d4 Bd6 13.Re1 Qh4 14.g3
+pfeile: [%cal Gh4h3]
 seite: schwarz
-text: Abtausch: 5...Dd4 greift e5 und e4 an, den Bauern bekommst du zurück.
+text: ...Dh3 hält den Angriff, ...Lxg3 gäbe nur eine Figur her.
 ```
 
-## Wichtige Felder
-- **d5**: hier steht im Marshall dein Springer.
-- **h2 und h3**: Angriffsziele für Dame und Läufer.
-- **a5**: von dort jagt dein Springer den Läufer b3.
-- **b3**: Hier steht der weiße Läufer, den du angreifen oder absperren willst.
+## 5. Wenn Weiß ...d5 verhindert
+Gegen 8.a4 und 8.h3 baust du ruhig: Lb7, d6 und den Lb3 mit ...Sa5 befragen.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 O-O 8.a4 Bb7 9.d3 d6 10.Nbd2
+pfeile: [%cal Gc6a5,Gc7c5]
+seite: schwarz
+text: ...Sa5 jagt den Läufer, ...c5 nimmt Raum.
+```
+
+## Welcher Plan wann?
+- **Weiß spielt c3 nach 7...0-0**: ...d5, der Marshall-Angriff.
+- **Weiß lässt e4 ungedeckt** (6.c3): ...Sxe4, dann ...e4.
+- **Weiß bremst mit a4, h3 oder d3**: e5 halten, Lb3 angreifen oder tauschen.
+- **Kein Te1** (5.d3): ...Lc5 gegen f2.
+- **Weiß tauscht auf c6**: ...dxc6, Läuferpaar nutzen.
+
+## Die Arche Noah
+Nach 4...d6 läuft ein gieriger Aufbau in eine Falle.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 d6 5.d4 b5 6.Bb3 Nxd4 7.Nxd4 exd4 8.Qxd4 c5
+pfeile: [%cal Gc5c4]
+seite: schwarz
+text: ...c4 sperrt den Lb3 ein.
+```
+
+## Bauernstruktur und Hebel
+- **...d5** ist dein großer Schlag im Zentrum.
+- **...c5** nimmt Raum, meist nach ...Sa5.
+- **...b4** stört c3 oder den Sc3.
+- **f6 im Abtausch** hält e5 ganz ohne Figur.
+
+## Was der Gegner will
+Weiß will Druck auf e5, dann c3 und d4. Oder er tauscht auf c6 und hofft auf das Endspiel.
 
 ## Stärken
 - Läuferpaar in vielen Abtauschlinien.

@@ -1,28 +1,31 @@
 [Event "Ruy Lopez: Abtausch 5.Sxe5 Dd4"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e5 { Du hältst im Zentrum dagegen und öffnest den Lf8. [%cal Gf8c5] [%hint Antworte symmetrisch mit dem Königsbauern.] }
-2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
-2... Nc6 { Der Springer verteidigt e5 gegen den weißen Angriff. [%cal Gc6e5] [%hint Deck deinen Bauern mit einer Figur.] }
-3. Bb5 { Spanisch: Weiß greift den Verteidiger von e5 an. }
-3... a6 { Du fragst den Läufer, ob er tauschen oder weichen will. [%cal Ga6b5] [%hint Befrage den Läufer mit einem Randbauern.] }
-( 3... d6 )
-4. Bxc6 { Weiß gibt den Läufer für deinen Springer und deine Bauernstruktur. [%csl Rc6] }
-4... dxc6 { Du öffnest der Dame die d-Linie und dem Lc8 Wege. [%cal Gd8d2] [%hint Schlag so, dass deine Dame Luft bekommt.] }
-5. Nxe5 { Weiß nimmt den Bauern. Mit Dd4 holst du ihn zurück. Droht: d4. [%cal Rd2d4] }
-5... Qd4 { Die Dame greift Se5 und e4 zugleich an. [%cal Gd4e5,Gd4e4] [%hint Finde einen Doppelangriff mit der Dame.] }
-( 5... Nf6? { Weiß behält den Mehrbauern, dein Gegenspiel reicht nicht. } )
-6. Nf3 { Der Springer weicht aus. Droht: Sxd4. [%cal Rf3d4] }
-6... Qxe4+ { Du holst den Bauern mit Schach zurück. [%cal Ge4f3] [%hint Sammle den Bauern mit Schach ein.] }
-7. Qe2 { Weiß bietet den Damentausch an. Droht: Dxe4+. [%cal Re2e4] }
-7... Qxe2+ { Der Damentausch führt in ein bequemes Endspiel für dich. [%hint Tausch die Damen mit Schach.] }
-8. Kxe2 { Weiß nimmt zurück und kann nicht mehr rochieren. }
-8... Bg4 { Dein Läufer fesselt den Sf3 an den weißen König. [%cal Gg4e2] [%hint Leg den Springer mit dem Läufer fest.] }
-9. Re1 { Weiß macht dem König f1 frei. }
-9... O-O-O { König weg aus der Mitte, Turm auf die d-Linie. [%cal Gd8d2] [%hint Rochiere dorthin, wo der Turm sofort wirkt.] }
+1. e4 { Weiß nimmt die Mitte. Läufer und Dame haben jetzt Platz. }
+1... e5 { Du stellst dich in die Mitte. Um diesen Bauern dreht sich die ganze Eröffnung. [%cal Ge5d4] [%hint Halte mit einem eigenen Bauern in der Mitte dagegen.] }
+2. Nf3 { Weiß greift e5 an, und du hast noch nichts, was ihn deckt. [%cal Rf3e5] }
+2... Nc6 { Der Springer deckt e5 und entwickelt sich dabei. [%cal Gc6e5] [%hint Dein Bauer e5 ist angegriffen. Wer kann ihn decken und sich dabei entwickeln?] }
+3. Bb5 { Weiß greift den Verteidiger von e5 an. Noch ist das keine echte Drohung. [%cal Rb5c6,Rf3e5] }
+3... a6 { Du fragst den Läufer jetzt. Nimmt er auf c6, holt ...Dd4 den Bauern e5 zurück. [%cal Ga6b5] [%hint Frag den Läufer, ob er tauschen oder weichen will.] }
+( 3... d6 { Auch gut, aber passiv: Du deckst e5 und sperrst deinen Lf8 ein. } )
+( 3... Nf6 { Auch gut: die Berliner Verteidigung. Du greifst e4 an, statt den Läufer zu fragen. } )
+4. Bxc6 { Weiß nimmt den Verteidiger von e5 und will deine Bauern verdoppeln. }
+4... dxc6 { Du nimmst mit dem d-Bauern. Dame und Lc8 werden frei, ...Dd4 wird möglich. [%cal Gd8d4] [%hint Schlag so zurück, dass deine Dame und der Läufer Luft bekommen.] }
+5. Nxe5 { Weiß nimmt e5, doch du holst den Bauern sofort zurück. }
+5... Qd4 { Die Dame greift Se5 und e4 an. Darum bringt der Tausch Weiß keinen Bauern. [%cal Gd4e5,Gd4e4] [%hint Finde mit der Dame einen Doppelangriff.] }
+( 5... Nf6? { 6.d3 deckt e4, und Weiß behält den Mehrbauern. Nur ...Dd4 holt ihn zurück. } )
+( 5... Qg5 { Auch gut: Die Dame greift Se5 und g2 an. } )
+6. Nf3 { Der Springer muss weg. [%cal Rf3d4] }
+6... Qxe4+ { Du holst den Bauern mit Schach zurück. [%cal Ge4e1] [%hint Sammle den Bauern mit Schach ein.] }
+7. Qe2 { Weiß stellt die Dame dazwischen. }
+7... Qxe2+ { Du tauschst die Damen. Dein Läuferpaar zählt jetzt mehr. [%hint Tausch die Damen mit Schach.] }
+8. Kxe2 { Der König kann nicht mehr rochieren. }
+8... Bg4 { Der Läufer fesselt den Sf3 an den König. [%cal Gg4e2] [%hint Nagle den Springer mit dem Läufer fest.] }
+( 8... Bf5 { Auch gut: Der Läufer greift c2 an. } )
+9. Re1 { Weiß macht dem König das Feld f1 frei. }
+9... O-O-O { Der König geht weg, der Turm steht sofort auf der offenen d-Linie. [%cal Gd8d2] [%hint Bring König und Turm mit einem Zug ins Spiel.] }
 10. Kf1 { Der König entgeht der Fesselung. }
-10... Bxf3 { Du zerstörst die weiße Bauernstellung am Königsflügel. [%cal Gf3g2] [%hint Tausch auf dem Feld, wo Weiß zurücknehmen muss.] }
-11. gxf3 { Weiß nimmt zurück und hat zerrissene Bauern. [%csl Gf3,Gf2,Gh2] }
-11... Bd6 { Der Läufer greift sofort h2 an. [%cal Gd6h2] [%hint Nimm den ungeschützten Randbauern ins Visier.] }
+10... Bxf3 { Jetzt muss gxf3 nehmen, und die weißen Königsbauern zerfallen. [%cal Gg4f3] [%hint Tausch so, dass Weiß mit dem g-Bauern zurücknehmen muss.] }
+11. gxf3 { Weiß hat nun zerrissene Bauern. [%csl Gf2,Gf3,Gh2] }
+11... Bd6 { Der Läufer greift den ungeschützten h2 an. [%cal Gd6h2] [%hint Welcher weiße Bauer ist jetzt schwach?] }
 *

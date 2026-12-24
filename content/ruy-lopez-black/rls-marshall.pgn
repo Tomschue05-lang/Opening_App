@@ -1,45 +1,52 @@
 [Event "Ruy Lopez: Marshall-Angriff 8.c3 d5"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e5 { Du hältst im Zentrum dagegen und öffnest den Lf8. [%cal Gf8c5] [%hint Antworte symmetrisch mit dem Königsbauern.] }
-2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
-2... Nc6 { Der Springer verteidigt e5 gegen den weißen Angriff. [%cal Gc6e5] [%hint Deck deinen Bauern mit einer Figur.] }
-3. Bb5 { Spanisch: Weiß greift den Verteidiger von e5 an. }
-3... a6 { Du fragst den Läufer, ob er tauschen oder weichen will. [%cal Ga6b5] [%hint Befrage den Läufer mit einem Randbauern.] }
-( 3... d6 )
-4. Ba4 { Der Läufer weicht aus und behält c6 im Blick. [%cal Ra4c6] }
-4... Nf6 { Gegenangriff auf e4, statt nur zu verteidigen. [%cal Gf6e4] [%hint Greif mit dem Königsspringer ins Zentrum.] }
-( 4... b5 )
-( 4... d6 )
-5. O-O { Weiß rochiert und lässt e4 scheinbar hängen. }
-5... Be7 { Du entwickelst den Läufer und machst die Rochade frei. [%cal Ge8g8] [%hint Bereite die kurze Rochade ruhig vor.] }
-( 5... b5 )
-6. Re1 { Weiß deckt e4. Jetzt droht der Bauerngewinn auf e5. Droht: Lxc6. [%cal Ra4c6] }
-6... b5 { Weiß deckt e4, darum vertreibst du jetzt den Läufer. [%cal Gb5a4] [%hint Jage den Läufer, bevor er auf c6 schlägt.] }
-7. Bb3 { Der Läufer schaut nach f7. }
-7... O-O { Der König ist sicher, dein Turm kann helfen. [%cal Gf8e8] [%hint Bring zuerst deinen König in Sicherheit.] }
-( 7... d6 )
-8. c3 { Weiß bereitet d4 vor. }
-8... d5 { Marshall: Du gibst einen Bauern für schnellen Angriff. [%cal Gd5e4] [%hint Antworte im Zentrum, auch mit Opfer.] }
-( 8... d6 )
-9. exd5 { Weiß nimmt den Bauern an. Droht: dxc6. [%cal Rd5c6] }
-9... Nxd5 { Der Springer steht zentral und schielt auf c3. [%cal Gd5c3] [%hint Hol den Bauern mit dem Springer zurück.] }
-10. Nxe5 { Weiß nimmt den Bauern e5. Droht: Sxc6. [%cal Re5c6] }
-10... Nxe5 { Du tauschst den Springer und lädst den Turm ein. [%cal Ge5d3] [%hint Nimm den Eindringling weg.] }
-11. Rxe5 { Weiß greift den Sd5 an. Droht: Txd5. [%cal Re5d5] }
-11... c6 { Der Bauer stützt deinen Springer auf d5. [%cal Gc6d5] [%hint Sichere den Springer im Zentrum mit einem Bauern.] }
-12. d4 { Weiß stützt den Te5. }
-12... Bd6 { Mit Tempo auf den Turm, dahinter wartet h2. [%cal Gd6e5] [%hint Entwickle mit Angriff auf den Turm.] }
-13. Re1 { Der Turm geht zurück und deckt die Grundreihe. }
-13... Qh4 { Die Dame droht auf h2 und drückt gegen f2. [%cal Gh4h2,Gh4f2] [%hint Bring die Dame an den weißen König.] }
-14. g3 { Weiß blockt. Droht: gxh4. [%cal Rg3h4] }
-14... Qh3 { Die Dame bleibt nah am König, g2 ist nun Ziel. [%cal Gh3g2] [%hint Weich aus, ohne den Königsflügel zu verlassen.] }
-15. Be3 { Weiß deckt f2 und entwickelt. }
-( 15. Nd2? { 15...Lg4 greift die Dame an und bringt deine nächste Figur. Besser entwickelt 15.Le3. [%cal Rc8g4] } )
-15... Bg4 { Dein Läufer kommt mit Tempo gegen die Dame ins Spiel. [%cal Gg4d1] [%hint Hol den Damenläufer mit Angriff ins Spiel.] }
-16. Qd3 { Die Dame weicht deinem Lg4 aus und will nach f1, um deine Dame zu vertreiben. [%cal Rd3f1] }
-( 16. Qd2?? { 16...Lf3! droht Matt auf g2, und Weiß kann es nicht verhindern. Nur 16.Dd3 bringt die Dame rechtzeitig nach f1. [%cal Rg4f3] } )
-( 16. f3?? { 16...Lxg3! reißt den weißen König auf. Besser kommt die Dame mit 16.Dd3 nach f1. [%cal Rd6g3] } )
-16... Rae8 { Der letzte Turm kommt ins Spiel und drückt auf den Le3. [%cal Ge8e3] [%hint Bring den schlafenden Turm in die offene Linie.] }
+1. e4 { Weiß nimmt die Mitte. Läufer und Dame haben jetzt Platz. }
+1... e5 { Du stellst dich in die Mitte. Um diesen Bauern dreht sich die ganze Eröffnung. [%cal Ge5d4] [%hint Halte mit einem eigenen Bauern in der Mitte dagegen.] }
+2. Nf3 { Weiß greift e5 an, und du hast noch nichts, was ihn deckt. [%cal Rf3e5] }
+2... Nc6 { Der Springer deckt e5 und entwickelt sich dabei. [%cal Gc6e5] [%hint Dein Bauer e5 ist angegriffen. Wer kann ihn decken und sich dabei entwickeln?] }
+3. Bb5 { Weiß greift den Verteidiger von e5 an. Noch ist das keine echte Drohung. [%cal Rb5c6,Rf3e5] }
+3... a6 { Du fragst den Läufer jetzt. Nimmt er auf c6, holt ...Dd4 den Bauern e5 zurück. [%cal Ga6b5] [%hint Frag den Läufer, ob er tauschen oder weichen will.] }
+( 3... d6 { Auch gut, aber passiv: Du deckst e5 und sperrst deinen Lf8 ein. } )
+( 3... Nf6 { Auch gut: die Berliner Verteidigung. Du greifst e4 an, statt den Läufer zu fragen. } )
+4. Ba4 { Der Läufer behält c6 im Blick. Deckt Weiß später e4, wird die Drohung auf e5 echt. [%cal Ra4c6] }
+4... Nf6 { Du greifst e4 an. Weiß hat jetzt selbst etwas zu decken. [%cal Gf6e4] [%hint Entwickle den Königsspringer und greif dabei einen Bauern an.] }
+( 4... b5 { Auch gut, aber der Läufer geht gern nach b3 und schaut auf f7. } )
+( 4... d6 { Auch gut: Du deckst e5 fest. So beginnt die Arche-Noah-Linie. } )
+5. O-O { Weiß lässt e4 stehen: Nimmst du, steht dein König noch auf der e-Linie. [%cal Rf1e1] }
+5... Be7 { Der Läufer schützt deinen König auf der e-Linie und macht die Rochade frei. [%cal Ge8g8] [%hint Bring den Läufer so heraus, dass dein König geschützt ist.] }
+( 5... b5 { Auch gut: Du vertreibst den Läufer sofort und hältst dir ...Lc5 oder ...Lb7 offen. } )
+( 5... Nxe4 { Auch gut: das offene Spanisch. Du nimmst e4, Weiß öffnet dafür die Mitte. } )
+6. Re1 { Der Turm deckt e4. Erst jetzt droht wirklich Lxc6 und Sxe5. [%cal Re1e4,Ra4c6,Rf3e5] }
+6... b5 { Jetzt muss der Läufer weg, sonst fällt e5. Nebenbei gewinnst du Raum. [%cal Gb5a4] [%hint Weiß droht nun, deinen Verteidiger von e5 zu tauschen. Wie verhinderst du das?] }
+( 6... O-O? { 7.Lxc6 dxc6 8.Sxe5: Nun deckt der Turm e4, und der Bauer bleibt weg. Erst 6...b5. [%cal Ra4c6,Rf3e5] } )
+( 6... d6 { Auch gut: e5 steht fest, der Läufer bleibt aber auf a4. } )
+7. Bb3 { Der Läufer weicht und zielt jetzt auf f7. [%cal Rb3f7] }
+7... O-O { Du rochierst vor ...d6. So kann der d-Bauer noch in einem Zug nach d5. [%cal Gd7d5] [%hint Bring den König weg und lass dir für den d-Bauern alles offen.] }
+( 7... d6 { Auch gut: e5 steht fest. Damit verzichtest du auf den Marshall-Angriff. } )
+8. c3 { Weiß will d4. Der Preis: Sein Sb1 verliert das Feld c3. [%cal Rd2d4] }
+8... d5 { Gerade jetzt: Du gibst e5, weil Weiß am Damenflügel noch nicht entwickelt ist. [%cal Gd5e4] [%hint Weiß will d4. Schlag zuerst in der Mitte zu, auch für einen Bauern.] }
+( 8... d6 { Auch gut: der geschlossene Aufbau. Du hältst e5 und spielst später ...Sa5 und ...c5. } )
+9. exd5 { Weiß nimmt an. Jetzt muss dein Angriff den Bauern wert sein. [%cal Rd5c6] }
+9... Nxd5 { Du nimmst zurück. e5 ist nun zweimal angegriffen, nur einmal gedeckt: Du gibst ihn. [%cal Gd5c3] [%hint Hol den Bauern mit dem Springer zurück, der dann zentral steht.] }
+( 9... e4?! { 10.dxc6 exf3: Deinen Sc6 bist du los, und Weiß steht besser. Nimm auf d5. } )
+10. Nxe5 { Weiß nimmt den Bauern und verliert dafür Zeit. [%cal Re5c6] }
+10... Nxe5 { Du tauschst den Springer, damit der Turm auf e5 zur Zielscheibe wird. [%cal Gc6e5] [%hint Tausch den Eindringling ab.] }
+11. Rxe5 { Der Turm greift deinen Sd5 an. Am weißen Königsflügel fehlen nun Verteidiger. [%cal Re5d5] }
+11... c6 { Du stützt den Springer und gibst deinem Läufer das Feld d6. [%cal Gc6d5,Ge7d6] [%hint Sichere den Springer und mach gleichzeitig d6 frei.] }
+( 11... Nf6 { Auch gut: die alte Fortsetzung. Du ziehst den Springer zurück, statt ihn zu stützen. } )
+12. d4 { Der Bauer deckt den Turm und öffnet dem Lc1 den Weg. [%cal Rd4e5] }
+12... Bd6 { Mit Tempo auf den Turm. Dahinter zielt der Läufer schon auf h2. [%cal Gd6e5,Gd6h2] [%hint Entwickle den Läufer so, dass er etwas angreift.] }
+13. Re1 { Der Turm weicht und hält die e-Linie. }
+13... Qh4 { Du drohst ...Dxh2+. Die Dame kommt, solange Weiß noch nicht entwickelt ist. [%cal Gh4h2,Gd6h2] [%hint Bring die Dame zum weißen König und droh etwas auf h2.] }
+14. g3 { Der Bauer greift deine Dame an und sperrt den Ld6 aus. [%cal Rg3h4] }
+14... Qh3 { Die Dame bleibt am König. Der Zug g3 hat f3 und h3 geschwächt. [%cal Gh3g2] [%hint Weich aus, aber bleib am weißen König.] }
+( 14... Bxg3?? { 15.hxg3: Der Läufer ist weg, und dein Angriff reicht nicht. } )
+15. Be3 { Weiß deckt f2 und entwickelt endlich. }
+( 15. Nd2? { 15...Lg4 greift die Dame an und bringt deine nächste Figur. Besser entwickelt Weiß 15.Le3. [%cal Gc8g4] } )
+15... Bg4 { Der Läufer kommt mit Tempo auf die Dame ins Spiel. [%cal Gg4d1] [%hint Hol den Damenläufer mit einem Angriff ins Spiel.] }
+16. Qd3 { Die Dame weicht und will nach f1, um deine Dame zu vertreiben. [%cal Rd3f1] }
+( 16. Qd2?? { 16...Lf3 droht Matt auf g2, und Weiß kann es nicht verhindern. [%cal Gg4f3] } )
+( 16. f3?? { 16...Lxg3 reißt den weißen König auf. [%cal Gd6g3] } )
+16... Rae8 { Der letzte Turm greift den Le3 an. Jetzt spielen alle deine Figuren mit. [%cal Ge8e3] [%hint Ein Turm schläft noch. Wohin gehört er?] }
 *

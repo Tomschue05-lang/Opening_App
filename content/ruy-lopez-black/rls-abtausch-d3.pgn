@@ -1,24 +1,26 @@
 [Event "Ruy Lopez: 5.d3 Ld6 mit langer Rochade"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e5 { Du hältst im Zentrum dagegen und öffnest den Lf8. [%cal Gf8c5] [%hint Antworte symmetrisch mit dem Königsbauern.] }
-2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
-2... Nc6 { Der Springer verteidigt e5 gegen den weißen Angriff. [%cal Gc6e5] [%hint Deck deinen Bauern mit einer Figur.] }
-3. Bb5 { Spanisch: Weiß greift den Verteidiger von e5 an. }
-3... a6 { Du fragst den Läufer, ob er tauschen oder weichen will. [%cal Ga6b5] [%hint Befrage den Läufer mit einem Randbauern.] }
-( 3... d6 )
-4. Bxc6 { Weiß gibt den Läufer für deinen Springer und deine Bauernstruktur. [%csl Rc6] }
-4... dxc6 { Du öffnest der Dame die d-Linie und dem Lc8 Wege. [%cal Gd8d2] [%hint Schlag so, dass deine Dame Luft bekommt.] }
-5. d3 { Ruhig: Weiß stützt e4 und öffnet den Lc1. [%cal Rc1g5] }
-5... Bd6 { Der Läufer deckt e5 und lässt die Bauern zusammen. [%cal Gd6e5] [%hint Deck e5 mit dem Läufer.] }
-( 5... Nf6? { Dann nimmt Weiß auf e5 und du hast einen Bauern weniger. } )
-6. Nc3 { Weiß entwickelt und kontrolliert d5. }
-6... Nf6 { Dein Springer kommt mit Angriff auf e4 ins Spiel. [%cal Gf6e4] [%hint Bring den Königsspringer gegen den Bauern.] }
-7. Bg5 { Weiß fesselt den Sf6. }
-7... h6 { Du fragst den Läufer, wohin er will. [%cal Gh6g5] [%hint Stell dem Läufer eine Frage.] }
-8. Be3 { Der Läufer weicht aus. }
-8... Be6 { Der Läufer kommt heraus und schaut auf a2. [%cal Ge6a2] [%hint Entwickle den zweiten Läufer.] }
-9. Qe2 { Weiß bereitet die lange Rochade vor. }
-9... Qe7 { Die Dame macht Platz für die lange Rochade. [%cal Ge8c8] [%hint Bereite die lange Rochade vor.] }
+1. e4 { Weiß nimmt die Mitte. Läufer und Dame haben jetzt Platz. }
+1... e5 { Du stellst dich in die Mitte. Um diesen Bauern dreht sich die ganze Eröffnung. [%cal Ge5d4] [%hint Halte mit einem eigenen Bauern in der Mitte dagegen.] }
+2. Nf3 { Weiß greift e5 an, und du hast noch nichts, was ihn deckt. [%cal Rf3e5] }
+2... Nc6 { Der Springer deckt e5 und entwickelt sich dabei. [%cal Gc6e5] [%hint Dein Bauer e5 ist angegriffen. Wer kann ihn decken und sich dabei entwickeln?] }
+3. Bb5 { Weiß greift den Verteidiger von e5 an. Noch ist das keine echte Drohung. [%cal Rb5c6,Rf3e5] }
+3... a6 { Du fragst den Läufer jetzt. Nimmt er auf c6, holt ...Dd4 den Bauern e5 zurück. [%cal Ga6b5] [%hint Frag den Läufer, ob er tauschen oder weichen will.] }
+( 3... d6 { Auch gut, aber passiv: Du deckst e5 und sperrst deinen Lf8 ein. } )
+( 3... Nf6 { Auch gut: die Berliner Verteidigung. Du greifst e4 an, statt den Läufer zu fragen. } )
+4. Bxc6 { Weiß nimmt den Verteidiger von e5 und will deine Bauern verdoppeln. }
+4... dxc6 { Du nimmst mit dem d-Bauern. Dame und Lc8 werden frei, ...Dd4 wird möglich. [%cal Gd8d4] [%hint Schlag so zurück, dass deine Dame und der Läufer Luft bekommen.] }
+5. d3 { Weiß deckt e4 und hofft auf ein ruhiges Endspiel. }
+5... Bd6 { Der Läufer deckt e5 und hält deine Bauern zusammen. [%cal Gd6e5] [%hint Deck e5 mit einem Läufer.] }
+( 5... Nf6? { 6.Sxe5 Dd4 7.Sf3: e4 ist gedeckt, den Bauern bekommst du nicht zurück. } )
+( 5... f6 { Auch gut: Der Bauer hält e5 ebenso fest. } )
+6. Nc3 { Weiß entwickelt und deckt e4 doppelt. }
+6... Nf6 { Der Springer greift e4 an und macht die Rochade möglich. [%cal Gf6e4] [%hint Entwickle den Königsspringer gegen e4.] }
+7. Bg5 { Der Läufer fesselt den Sf6 an die Dame. [%cal Rg5d8] }
+7... h6 { Du fragst den Läufer sofort, ob er tauscht oder weicht. [%cal Gh6g5] [%hint Stell dem Läufer eine Frage.] }
+8. Be3 { Der Läufer weicht. }
+8... Be6 { Der zweite Läufer kommt heraus und zielt auf a2. [%cal Ge6a2] [%hint Entwickle den Damenläufer.] }
+9. Qe2 { Weiß will lang rochieren. }
+9... Qe7 { Die Dame macht d8 frei, damit du lang rochieren kannst. [%cal Ge8c8] [%hint Räum das Feld für die lange Rochade.] }
 *

@@ -1,26 +1,31 @@
 [Event "Ruy Lopez: 5.0-0 Lg4 6.h3 h5"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e5 { Du hältst im Zentrum dagegen und öffnest den Lf8. [%cal Gf8c5] [%hint Antworte symmetrisch mit dem Königsbauern.] }
-2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
-2... Nc6 { Der Springer verteidigt e5 gegen den weißen Angriff. [%cal Gc6e5] [%hint Deck deinen Bauern mit einer Figur.] }
-3. Bb5 { Spanisch: Weiß greift den Verteidiger von e5 an. }
-3... a6 { Du fragst den Läufer, ob er tauschen oder weichen will. [%cal Ga6b5] [%hint Befrage den Läufer mit einem Randbauern.] }
-( 3... d6 )
-4. Bxc6 { Weiß gibt den Läufer für deinen Springer und deine Bauernstruktur. [%csl Rc6] }
-4... dxc6 { Du öffnest der Dame die d-Linie und dem Lc8 Wege. [%cal Gd8d2] [%hint Schlag so, dass deine Dame Luft bekommt.] }
-5. O-O { Weiß rochiert und droht jetzt Sxe5. [%cal Rf3e5] }
-5... Bg4 { Du fesselst den Sf3, Sxe5 ist damit teuer. [%cal Gg4d1] [%hint Leg den weißen Springer mit dem Läufer fest.] }
-( 5... Nf6? { Weiß schlägt einfach auf e5 und du hast einen Bauern weniger. } )
-6. h3 { Weiß fragt den Läufer. Mit h5 stellst du eine Falle. Droht: hxg4. [%cal Rh3g4] }
-6... h5 { Du deckst den Läufer und lockst Weiß auf g4. [%cal Gh5g4,Gh8h2] [%hint Halte den Läufer mit dem Randbauern fest.] }
-( 6... Bxf3 )
-7. d3 { Weiß öffnet dem Lc1 den Weg und nimmt den Läufer nicht. }
-7... Qf6 { Die Dame drückt auf f3 und deckt e5. [%cal Gf6f3,Gf6e5] [%hint Stell die Dame hinter den gefesselten Springer.] }
+1. e4 { Weiß nimmt die Mitte. Läufer und Dame haben jetzt Platz. }
+1... e5 { Du stellst dich in die Mitte. Um diesen Bauern dreht sich die ganze Eröffnung. [%cal Ge5d4] [%hint Halte mit einem eigenen Bauern in der Mitte dagegen.] }
+2. Nf3 { Weiß greift e5 an, und du hast noch nichts, was ihn deckt. [%cal Rf3e5] }
+2... Nc6 { Der Springer deckt e5 und entwickelt sich dabei. [%cal Gc6e5] [%hint Dein Bauer e5 ist angegriffen. Wer kann ihn decken und sich dabei entwickeln?] }
+3. Bb5 { Weiß greift den Verteidiger von e5 an. Noch ist das keine echte Drohung. [%cal Rb5c6,Rf3e5] }
+3... a6 { Du fragst den Läufer jetzt. Nimmt er auf c6, holt ...Dd4 den Bauern e5 zurück. [%cal Ga6b5] [%hint Frag den Läufer, ob er tauschen oder weichen will.] }
+( 3... d6 { Auch gut, aber passiv: Du deckst e5 und sperrst deinen Lf8 ein. } )
+( 3... Nf6 { Auch gut: die Berliner Verteidigung. Du greifst e4 an, statt den Läufer zu fragen. } )
+4. Bxc6 { Weiß nimmt den Verteidiger von e5 und will deine Bauern verdoppeln. }
+4... dxc6 { Du nimmst mit dem d-Bauern. Dame und Lc8 werden frei, ...Dd4 wird möglich. [%cal Gd8d4] [%hint Schlag so zurück, dass deine Dame und der Läufer Luft bekommen.] }
+5. O-O { Weiß rochiert, e4 kann nun der Turm decken. Damit droht Sxe5. [%cal Rf3e5] }
+5... Bg4 { Du fesselst den Sf3 an die Dame. So ist e5 indirekt gedeckt. [%cal Gg4d1] [%hint Welche weiße Figur will e5 nehmen? Fessle sie.] }
+( 5... Nf6? { 6.Sxe5 nimmt den Bauern. Erst den Sf3 fesseln oder e5 decken. [%cal Rf3e5] } )
+( 5... f6 { Auch gut: Du deckst e5 mit dem Bauern. } )
+( 5... Qd6 { Auch gut: Die Dame deckt e5 und bereitet die lange Rochade vor. } )
+6. h3 { Weiß fragt den Läufer. [%cal Rh3g4] }
+6... h5 { Nimmt Weiß auf g4, öffnet sich die h-Linie zu seinem König. [%cal Gh5g4,Gh8h2] [%hint Decke den Läufer so, dass Schlagen gefährlich wird.] }
+( 6... Bxf3 { Auch gut: Du tauschst und behältst eine solide Stellung. } )
+( 6... Bh5?! { 7.g4 Lg6 8.Sxe5: Die Fesselung ist weg, und e5 fällt. [%cal Rg2g4] } )
+7. d3 { Weiß nimmt den Läufer nicht und öffnet dem Lc1 den Weg. }
+7... Qf6 { Die Dame drückt auf den gefesselten Sf3 und deckt e5. [%cal Gf6f3,Gf6e5] [%hint Wie erhöhst du den Druck auf den gefesselten Springer?] }
 8. Nbd2 { Weiß deckt den Sf3. }
-8... Ne7 { Der Springer will über g6 nach f4. [%cal Ge7g6] [%hint Entwickle den Springer, ohne die Dame zu stören.] }
-( 8... O-O-O? { 9.hxg4 hxg4 10.Sh2 hält Weiß den Königsflügel zu. Entwickle mit 8...Se7. [%cal Rh3g4] } )
-9. Re1 { Weiß macht dem König f1 frei. Droht: hxg4. [%cal Rh3g4] }
-9... Ng6 { Dein Springer stützt e5 und zielt auf f4. [%cal Gg6f4] [%hint Führe den Springer zum Königsflügel.] }
-( 9... O-O-O?? { 10.hxg4 hxg4 11.Sh2 nimmt den Läufer, dein Angriff ist zu langsam. Bring zuerst mit 9...Sg6 den Springer. [%cal Rh3g4] } ) *
+8... Ne7 { Der Springer will über g6 nach f4. [%cal Ge7g6] [%hint Entwickle den Springer in Richtung Königsflügel.] }
+( 8... O-O-O?? { 9.hxg4 hxg4 10.Sh2 hält den Königsflügel zu, und der Läufer ist weg. [%cal Rh3g4] } )
+9. Re1 { Weiß macht dem König das Feld f1 frei. Nun droht hxg4 ernsthafter. [%cal Rh3g4] }
+9... Ng6 { Der Springer deckt e5 und zielt auf f4. [%cal Gg6f4] [%hint Führe den Springer weiter zum Königsflügel.] }
+( 9... O-O-O?? { 10.hxg4 hxg4 11.Sh2 nimmt den Läufer, dein Angriff ist zu langsam. [%cal Rh3g4] } )
+*

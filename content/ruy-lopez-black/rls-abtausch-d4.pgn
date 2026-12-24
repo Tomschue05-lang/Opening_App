@@ -1,23 +1,26 @@
 [Event "Ruy Lopez: 5.d4 exd4 mit frühem Damentausch"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e5 { Du hältst im Zentrum dagegen und öffnest den Lf8. [%cal Gf8c5] [%hint Antworte symmetrisch mit dem Königsbauern.] }
-2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
-2... Nc6 { Der Springer verteidigt e5 gegen den weißen Angriff. [%cal Gc6e5] [%hint Deck deinen Bauern mit einer Figur.] }
-3. Bb5 { Spanisch: Weiß greift den Verteidiger von e5 an. }
-3... a6 { Du fragst den Läufer, ob er tauschen oder weichen will. [%cal Ga6b5] [%hint Befrage den Läufer mit einem Randbauern.] }
-( 3... d6 )
-4. Bxc6 { Weiß gibt den Läufer für deinen Springer und deine Bauernstruktur. [%csl Rc6] }
-4... dxc6 { Du öffnest der Dame die d-Linie und dem Lc8 Wege. [%cal Gd8d2] [%hint Schlag so, dass deine Dame Luft bekommt.] }
-5. d4 { Weiß greift e5 an und will Damen tauschen. [%cal Rd4e5] }
-5... exd4 { Du schlägst im Zentrum und gehst zum Endspiel. [%hint Nimm den Bauern im Zentrum.] }
-6. Qxd4 { Weiß nimmt zurück und lässt den Damentausch zu. }
-6... Qxd4 { Damentausch: Ohne Damen zählt dein Läuferpaar. [%hint Tausch die Damen ab.] }
-7. Nxd4 { Weiß nimmt zurück und hat am Königsflügel einen Bauern mehr. }
-7... Bc5 { Dein Läufer greift den Springer an und entwickelt mit Tempo. [%cal Gc5d4] [%hint Setz den Springer im Zentrum unter Druck.] }
+1. e4 { Weiß nimmt die Mitte. Läufer und Dame haben jetzt Platz. }
+1... e5 { Du stellst dich in die Mitte. Um diesen Bauern dreht sich die ganze Eröffnung. [%cal Ge5d4] [%hint Halte mit einem eigenen Bauern in der Mitte dagegen.] }
+2. Nf3 { Weiß greift e5 an, und du hast noch nichts, was ihn deckt. [%cal Rf3e5] }
+2... Nc6 { Der Springer deckt e5 und entwickelt sich dabei. [%cal Gc6e5] [%hint Dein Bauer e5 ist angegriffen. Wer kann ihn decken und sich dabei entwickeln?] }
+3. Bb5 { Weiß greift den Verteidiger von e5 an. Noch ist das keine echte Drohung. [%cal Rb5c6,Rf3e5] }
+3... a6 { Du fragst den Läufer jetzt. Nimmt er auf c6, holt ...Dd4 den Bauern e5 zurück. [%cal Ga6b5] [%hint Frag den Läufer, ob er tauschen oder weichen will.] }
+( 3... d6 { Auch gut, aber passiv: Du deckst e5 und sperrst deinen Lf8 ein. } )
+( 3... Nf6 { Auch gut: die Berliner Verteidigung. Du greifst e4 an, statt den Läufer zu fragen. } )
+4. Bxc6 { Weiß nimmt den Verteidiger von e5 und will deine Bauern verdoppeln. }
+4... dxc6 { Du nimmst mit dem d-Bauern. Dame und Lc8 werden frei, ...Dd4 wird möglich. [%cal Gd8d4] [%hint Schlag so zurück, dass deine Dame und der Läufer Luft bekommen.] }
+5. d4 { Weiß will die Damen tauschen und mit der besseren Bauernstruktur ins Endspiel. [%cal Rd4e5] }
+5... exd4 { Du tauschst in der Mitte. Ohne e5 sind deine Läufer frei. [%hint Nimm den Bauern in der Mitte.] }
+( 5... Bg4 { Auch gut: Du fesselst erst den Sf3. } )
+6. Qxd4 { Weiß nimmt und bietet den Damentausch an. }
+6... Qxd4 { Du tauschst: Ohne Damen ist dein König sicher, das Läuferpaar stark. [%hint Fürchte das Endspiel nicht und tausch die Damen.] }
+7. Nxd4 { Weiß hat am Königsflügel vier Bauern gegen drei. Dein Ausgleich sind die Läufer. }
+7... Bc5 { Der Läufer greift den Sd4 an und entwickelt sich mit Tempo. [%cal Gc5d4] [%hint Entwickle den Läufer mit einem Angriff.] }
+( 7... Bd7 { Auch gut: Du bereitest sofort die lange Rochade vor. } )
 8. Be3 { Weiß deckt den Sd4. }
-8... Nf6 { Noch eine Figur mit Angriff auf e4. [%cal Gf6e4] [%hint Entwickle den Springer gegen e4.] }
+8... Nf6 { Der Springer entwickelt sich mit Angriff auf e4. [%cal Gf6e4] [%hint Entwickle den Springer und greif dabei etwas an.] }
 9. f3 { Weiß stützt e4. }
-9... Bd7 { Dein Läufer deckt c6 und macht den Weg zur Rochade frei. [%cal Gd7c6] [%hint Schütze den angegriffenen c-Bauern.] }
+9... Bd7 { Der Läufer deckt c6 und macht den Weg zur langen Rochade frei. [%cal Gd7c6] [%hint Schütze c6 und bereite die Rochade vor.] }
 *

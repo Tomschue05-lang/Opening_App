@@ -1,30 +1,32 @@
 [Event "Ruy Lopez: Arche Noah mit 4...d6 und ...c4 (Falle)"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e5 { Du hältst im Zentrum dagegen und öffnest den Lf8. [%cal Gf8c5] [%hint Antworte symmetrisch mit dem Königsbauern.] }
-2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
-2... Nc6 { Der Springer verteidigt e5 gegen den weißen Angriff. [%cal Gc6e5] [%hint Deck deinen Bauern mit einer Figur.] }
-3. Bb5 { Spanisch: Weiß greift den Verteidiger von e5 an. }
-3... a6 { Du fragst den Läufer, ob er tauschen oder weichen will. [%cal Ga6b5] [%hint Befrage den Läufer mit einem Randbauern.] }
-( 3... d6 )
-4. Ba4 { Der Läufer weicht aus und behält c6 im Blick. [%cal Ra4c6] }
-4... d6 { Du deckst e5 fest und öffnest den Lc8. [%cal Gd6e5] [%hint Stütze den Zentrumsbauern.] }
-( 4... b5 )
-( 4... Nf6 )
-5. d4 { Weiß greift e5 an. Droht: Lxc6+. [%cal Ra4c6] }
-5... b5 { Dein Bauer vertreibt den Läufer und entfesselt deinen Springer. [%cal Gb5a4] [%hint Löse zuerst die Fesselung am Damenflügel.] }
-6. Bb3 { Weiß weicht aus und läuft in die Falle. Jetzt droht c5-c4. }
-6... Nxd4 { Du gewinnst d4 und greifst den Lb3 an. [%cal Gd4b3] [%hint Schlag den Bauern im Zentrum.] }
-7. Nxd4 { Weiß nimmt zurück und steuert auf die Arche-Noah-Falle zu. Droht: Ld5. [%cal Rb3d5] }
-7... exd4 { Der Bauer nimmt zurück, die Dame muss aufpassen. [%cal Gc7c5] [%hint Nimm mit dem Bauern zurück.] }
-8. Qxd4 { Grober Fehler: ...c5 und ...c4 fangen jetzt den Lb3. [%csl Rd4,Yb3] }
-8... c5 { Arche Noah: Mit Tempo beginnt die Jagd auf den Läufer. [%cal Gc5d4,Gc5c4] [%hint Greif die Dame mit einem Bauern an.] }
-9. Qd5 { Weiß droht Matt auf f7. Droht: Dxf7#. [%cal Rd5f7] }
-9... Be6 { Sperrt das Matt auf f7 und jagt die Dame. [%cal Ge6d5] [%csl Yf7] [%hint Schütze f7 und greif dabei die Dame an.] }
-10. Qc6+ { Weiß gibt noch ein Schach. Dein Ld7 blockt. }
-10... Bd7 { Du wehrst das Schach ab und greifst die Dame an. [%cal Gd7c6] [%hint Blocke das Schach und greif dabei an.] }
-( 10... Ke7?? { 11.Lg5+! gibt Schach und gewinnt Zeit gegen deine Dame. Stell mit 10...Ld7 den Läufer dazwischen. [%cal Rc1g5] } )
-11. Qd5 { Weiß droht wieder Matt, aber c4 fängt den Läufer. Droht: Dxf7#. [%cal Rd5f7] }
-11... c4 { Der Lb3 hat kein Feld mehr und ist gefangen. [%cal Gc4b3] [%hint Schließ den Käfig um den Läufer.] }
+1. e4 { Weiß nimmt die Mitte. Läufer und Dame haben jetzt Platz. }
+1... e5 { Du stellst dich in die Mitte. Um diesen Bauern dreht sich die ganze Eröffnung. [%cal Ge5d4] [%hint Halte mit einem eigenen Bauern in der Mitte dagegen.] }
+2. Nf3 { Weiß greift e5 an, und du hast noch nichts, was ihn deckt. [%cal Rf3e5] }
+2... Nc6 { Der Springer deckt e5 und entwickelt sich dabei. [%cal Gc6e5] [%hint Dein Bauer e5 ist angegriffen. Wer kann ihn decken und sich dabei entwickeln?] }
+3. Bb5 { Weiß greift den Verteidiger von e5 an. Noch ist das keine echte Drohung. [%cal Rb5c6,Rf3e5] }
+3... a6 { Du fragst den Läufer jetzt. Nimmt er auf c6, holt ...Dd4 den Bauern e5 zurück. [%cal Ga6b5] [%hint Frag den Läufer, ob er tauschen oder weichen will.] }
+( 3... d6 { Auch gut, aber passiv: Du deckst e5 und sperrst deinen Lf8 ein. } )
+( 3... Nf6 { Auch gut: die Berliner Verteidigung. Du greifst e4 an, statt den Läufer zu fragen. } )
+4. Ba4 { Der Läufer behält c6 im Blick. Deckt Weiß später e4, wird die Drohung auf e5 echt. [%cal Ra4c6] }
+4... d6 { Du deckst e5 mit dem Bauern. Der Sc6 ist jetzt gefesselt. [%cal Gd6e5,Ra4e8] [%hint Deck e5 mit einem Bauern.] }
+( 4... b5 { Auch gut, aber der Läufer geht gern nach b3 und schaut auf f7. } )
+( 4... Nf6 { Auch gut: die Hauptlinie mit Gegenangriff auf e4. } )
+5. d4 { Weiß greift e5 an, während dein Sc6 gefesselt ist. [%cal Rd4e5] }
+5... b5 { Du löst die Fesselung mit Tempo. Der Läufer muss weichen. [%cal Gb5a4] [%hint Befreie deinen Springer aus der Fesselung.] }
+( 5... Bd7 { Auch gut: Du entfesselst den Springer ruhig mit dem Läufer. } )
+6. Bb3 { Von hier hat der Läufer kaum Rückwege. Das nutzt du. }
+6... Nxd4 { Du tauschst auf d4 und lockst Weiß zum Zurücknehmen. [%cal Gd4b3] [%hint Nimm in der Mitte und greif den Läufer an.] }
+7. Nxd4 { Weiß nimmt mit dem Springer. }
+7... exd4 { Der Bauer nimmt zurück und macht den Weg für ...c5 bereit. [%cal Gc7c5] [%hint Nimm mit dem Bauern zurück.] }
+8. Qxd4 { Grober Fehler: Die Dame lädt ...c5 mit Tempo ein, dann droht ...c4. [%csl Rd4,Yb3] }
+8... c5 { Die Arche Noah: Du greifst die Dame an und drohst ...c4. [%cal Gc5d4,Gc5c4] [%hint Greif die Dame mit einem Bauern an.] }
+9. Qd5 { Weiß droht Matt auf f7, der Lb3 deckt die Dame. [%cal Rd5f7] }
+9... Be6 { Du sperrst das Matt und greifst gleichzeitig die Dame an. [%cal Ge6d5] [%csl Yf7] [%hint Schütze f7 und greif dabei die Dame an.] }
+10. Qc6+ { Weiß gibt ein Zwischenschach. }
+10... Bd7 { Du blockst das Schach und greifst wieder die Dame an. [%cal Gd7c6] [%hint Blocke das Schach so, dass du etwas angreifst.] }
+( 10... Ke7?? { 11.Lg5+ gibt Schach, dein König bleibt in der Mitte und Weiß greift an. [%cal Rc1g5] } )
+11. Qd5 { Weiß droht wieder Matt. Er hat aber keine Zeit, den Lb3 zu retten. [%cal Rd5f7] }
+11... c4 { Die Bauern a6, b5 und c4 sperren den Läufer ein. [%cal Gc4b3] [%hint Schließ den Käfig um den Läufer.] }
 *

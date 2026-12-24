@@ -1,29 +1,33 @@
 [Event "Ruy Lopez: 6.d3 b5 mit Läufertausch auf e6"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e5 { Du hältst im Zentrum dagegen und öffnest den Lf8. [%cal Gf8c5] [%hint Antworte symmetrisch mit dem Königsbauern.] }
-2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
-2... Nc6 { Der Springer verteidigt e5 gegen den weißen Angriff. [%cal Gc6e5] [%hint Deck deinen Bauern mit einer Figur.] }
-3. Bb5 { Spanisch: Weiß greift den Verteidiger von e5 an. }
-3... a6 { Du fragst den Läufer, ob er tauschen oder weichen will. [%cal Ga6b5] [%hint Befrage den Läufer mit einem Randbauern.] }
-( 3... d6 )
-4. Ba4 { Der Läufer weicht aus und behält c6 im Blick. [%cal Ra4c6] }
-4... Nf6 { Gegenangriff auf e4, statt nur zu verteidigen. [%cal Gf6e4] [%hint Greif mit dem Königsspringer ins Zentrum.] }
-( 4... b5 )
-( 4... d6 )
-5. O-O { Weiß rochiert und lässt e4 scheinbar hängen. }
-5... Be7 { Du entwickelst den Läufer und machst die Rochade frei. [%cal Ge8g8] [%hint Bereite die kurze Rochade ruhig vor.] }
-( 5... b5 )
-6. d3 { Weiß spielt langsam und deckt e4. [%cal Rd3e4] }
-6... b5 { Du verjagst den Läufer, weil Sxe5 sonst droht. [%cal Gb5a4] [%hint Verjage zuerst den Läufer.] }
-7. Bb3 { Der Läufer schaut nach f7. }
-7... O-O { Rochieren, bevor Weiß das Zentrum öffnet. [%hint Denk an die Sicherheit deines Königs.] }
-( 7... d6 )
-8. c3 { Weiß bereitet d4 vor. }
-8... d6 { Festigt e5 und gibt dem Lc8 Luft. [%cal Gd6e5] [%hint Baue dein Zentrum ruhig aus.] }
-9. h3 { Weiß nimmt dir Lg4. }
-9... Be6 { Du bietest dem Lb3 den Tausch an. [%cal Ge6b3] [%hint Stell dem guten Läufer deinen entgegen.] }
-10. Bxe6 { Weiß tauscht. Du bekommst die offene f-Linie. }
-10... fxe6 { Der Bauer öffnet die f-Linie und stärkt die Mitte. [%csl Yd5,Yf5] [%hint Nimm mit dem Bauern, der zur Mitte führt.] }
+1. e4 { Weiß nimmt die Mitte. Läufer und Dame haben jetzt Platz. }
+1... e5 { Du stellst dich in die Mitte. Um diesen Bauern dreht sich die ganze Eröffnung. [%cal Ge5d4] [%hint Halte mit einem eigenen Bauern in der Mitte dagegen.] }
+2. Nf3 { Weiß greift e5 an, und du hast noch nichts, was ihn deckt. [%cal Rf3e5] }
+2... Nc6 { Der Springer deckt e5 und entwickelt sich dabei. [%cal Gc6e5] [%hint Dein Bauer e5 ist angegriffen. Wer kann ihn decken und sich dabei entwickeln?] }
+3. Bb5 { Weiß greift den Verteidiger von e5 an. Noch ist das keine echte Drohung. [%cal Rb5c6,Rf3e5] }
+3... a6 { Du fragst den Läufer jetzt. Nimmt er auf c6, holt ...Dd4 den Bauern e5 zurück. [%cal Ga6b5] [%hint Frag den Läufer, ob er tauschen oder weichen will.] }
+( 3... d6 { Auch gut, aber passiv: Du deckst e5 und sperrst deinen Lf8 ein. } )
+( 3... Nf6 { Auch gut: die Berliner Verteidigung. Du greifst e4 an, statt den Läufer zu fragen. } )
+4. Ba4 { Der Läufer behält c6 im Blick. Deckt Weiß später e4, wird die Drohung auf e5 echt. [%cal Ra4c6] }
+4... Nf6 { Du greifst e4 an. Weiß hat jetzt selbst etwas zu decken. [%cal Gf6e4] [%hint Entwickle den Königsspringer und greif dabei einen Bauern an.] }
+( 4... b5 { Auch gut, aber der Läufer geht gern nach b3 und schaut auf f7. } )
+( 4... d6 { Auch gut: Du deckst e5 fest. So beginnt die Arche-Noah-Linie. } )
+5. O-O { Weiß lässt e4 stehen: Nimmst du, steht dein König noch auf der e-Linie. [%cal Rf1e1] }
+5... Be7 { Der Läufer schützt deinen König auf der e-Linie und macht die Rochade frei. [%cal Ge8g8] [%hint Bring den Läufer so heraus, dass dein König geschützt ist.] }
+( 5... b5 { Auch gut: Du vertreibst den Läufer sofort und hältst dir ...Lc5 oder ...Lb7 offen. } )
+( 5... Nxe4 { Auch gut: das offene Spanisch. Du nimmst e4, Weiß öffnet dafür die Mitte. } )
+6. d3 { Weiß deckt e4 leise. Damit droht wieder Lxc6 und Sxe5. [%cal Ra4c6,Rf3e5] }
+6... b5 { Du vertreibst den Läufer, bevor er den Verteidiger von e5 nimmt. [%cal Gb5a4] [%hint Weiß hat e4 gedeckt. Was droht jetzt?] }
+7. Bb3 { Der Läufer zielt auf f7. [%cal Rb3f7] }
+7... O-O { Du rochierst, solange die Mitte noch ruhig ist. [%cal Gf8e8] [%hint Bring deinen König in Sicherheit.] }
+( 7... d6 { Auch gut: Du machst e5 fest und rochierst danach. } )
+8. c3 { Weiß will später d4. [%cal Rd3d4] }
+8... d6 { Du deckst e5 und gibst dem Lc8 den Weg nach e6. [%cal Gd6e5,Gc8e6] [%hint Mach e5 fest und öffne deinen Damenläufer.] }
+( 8... d5 { Auch gut: Du öffnest die Mitte sofort, ähnlich wie im Marshall. } )
+9. h3 { Weiß nimmt dir g4. }
+9... Be6 { Der Lb3 ist Weiß' Druck auf f7. Du bietest den Tausch an. [%cal Ge6b3] [%hint Welche Figur von Weiß drückt am stärksten? Fordere sie heraus.] }
+( 9... Na5 { Auch gut: Auch der Springer kann den Lb3 herausfordern. } )
+10. Bxe6 { Weiß tauscht und gibt dir die f-Linie. }
+10... fxe6 { Die f-Linie öffnet sich für deinen Turm, e6 deckt d5 und f5. [%cal Gf8f2] [%csl Yd5,Yf5] [%hint Nimm zurück und öffne dabei deinem Turm eine Linie.] }
 *
