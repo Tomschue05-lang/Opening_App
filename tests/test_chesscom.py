@@ -313,7 +313,8 @@ def test_white_opening_of_the_family_gets_the_game():
 def test_sub_opening_takes_family_without_own_parent():
     # Weiß gegen Sizilianisch/Caro-Kann ohne eigenes Weiß-Eltern-Opening: das Unter-Opening (Alapin, Alien Gambit)
     # bekommt die Familie, die Abweichung zeigt den eigenen Zug
-    without = ("sicilian-open", "sicilian-rossolimo", "caro-kann-advance", "kings-indian-attack")
+    # van-geet auch weg: 1.Sc3 d5 2.e4 c6 geht in Caro-Kann über und zählt sonst zur Familie
+    without = ("sicilian-open", "sicilian-rossolimo", "caro-kann-advance", "kings-indian-attack", "van-geet")
     c = _classify_str("e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6", "w", without)
     assert c["opening"]["id"] == "sicilian-alapin" and c["opening"]["in_repertoire"]
     c = _classify_str("e4 c6 Bc4 d5 exd5 cxd5", "w", without)
