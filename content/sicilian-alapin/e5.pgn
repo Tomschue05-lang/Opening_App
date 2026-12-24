@@ -1,17 +1,18 @@
 [Event "Alapin: 2...e5"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
-2. c3 { Die Alapin-Variante: Du bereitest d4 vor und kannst dort mit dem c-Bauern zurücknehmen. [%cal Gc3d4,Gd2d4] [%hint Bereite d4 mit einem Flügelbauern vor.] }
-2... e5 { Schwarz verhindert d4 nicht, sondern nimmt Raum. }
-3. Nf3 { Du greifst e5 an. Droht: Sxe5. [%cal Gf3e5] [%hint Greif einen Bauern mit dem Springer an.] }
-3... Nc6 { Schwarz deckt e5. }
-4. Bc4 { Läufer auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum Punkt f7.] }
-4... Be7 { Schwarz macht die Rochade frei. }
-5. d4 { Du öffnest die Mitte. Droht: dxe5. [%cal Gd4e5] [%hint Greif die gegnerischen Bauern mit dem d-Bauern an.] }
-5... d6 { Schwarz stützt e5, steht aber gedrückt. d5 jagt den Springer. }
-6. d5 { Mit Tempo, und das Loch auf d5 ist zu. [%cal Gd5c6] [%hint Greif den Springer mit dem d-Bauern an.] }
+1. e4 { Du nimmst die Mitte. Dame und Läufer bekommen Wege. [%hint Welcher Bauer öffnet Dame und Läufer zugleich?] }
+1... c5 { Schwarz bekämpft d4 von der Seite. Zieht dort dein Bauer hin, will er ihn tauschen. [%cal Rc5d4] }
+2. c3 { Zuerst c3, dann d4: Nach ...cxd4 schlägt ein Bauer zurück, und zwei Mittelbauern bleiben. [%cal Gc3d4,Gd2d4] [%hint Was brauchst du, damit nach d4 ein Bauer zurückschlagen kann?] }
+2... e5 { Schwarz bremst deine zwei Mittelbauern und nimmt selbst Raum. [%cal Re5d4] }
+3. Nf3 { Du greifst e5 an, bevor du d4 spielst. [%cal Gf3e5] [%hint Welcher Bauer ist ein Ziel?] }
+3... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+4. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Wo ist Schwarz am König schwach?] }
+4... Be7 { Schwarz bereitet die Rochade vor. }
+5. d4 { Jetzt d4, c3 stützt es. Du greifst e5 ein zweites Mal an. [%cal Gd4e5,Gc3d4] [%hint Was hat c3 vorbereitet?] }
+5... d6 { Schwarz stützt e5 und steht gedrückt. }
+6. d5 { Du sperrst die Mitte, jagst den Sc6 und sicherst dir viel Raum. [%cal Gd5c6] [%hint Welcher Bauernzug jagt den Sc6 und sperrt die Mitte?] }
+( 6. dxc5 { Auch gut: Du nimmst den Bauern, gibst aber den Raum her. } )
 6... Nb8 { Der Springer muss zurück. }
-7. Bd3 { Dann c4 und Sc3: Raumvorteil. [%cal Gc3c4] [%hint Bring den Läufer zurück, mach Platz für c4.] }
+7. Bd3 { Der Läufer deckt e4. Danach stützt c4 den d5, und c3 wird frei. [%cal Gd3e4,Gc3c4] [%hint e4 braucht Schutz, denn dein Springer kann nicht nach c3.] }
 *

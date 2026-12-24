@@ -1,26 +1,30 @@
 [Event "Alapin: 2...d5 4...Sf6 5...Lg4"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
-2. c3 { Die Alapin-Variante: Du bereitest d4 vor und kannst dort mit dem c-Bauern zurücknehmen. [%cal Gc3d4,Gd2d4] [%hint Bereite d4 mit einem Flügelbauern vor.] }
-2... d5 { Schwarz greift e4 sofort an. Droht: dxe4. [%cal Rd5e4] }
-3. exd5 { Du tauschst und lockst die Dame heraus. [%hint Schlag den Bauern mit einem Bauern.] }
-3... Qxd5 { Schwarz nimmt zurück. Dein c3 verhindert Sc3 vorerst. }
-4. d4 { Zentrum. Die Dame auf d5 wird später mit Tempo gejagt. [%hint Besetze das Zentrum.] }
-4... Nf6 { Schwarz entwickelt und stützt die Dame. }
-5. Nf3 { Du entwickelst und stützt d4. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
-5... Bg4 { Schwarz fesselt den Sf3. }
-6. Be2 { Hebt die Fesselung vorab auf. [%cal Ge2f3] [%hint Stell eine Figur zwischen Läufer und Dame.] }
-6... e6 { Schwarz öffnet dem Lf8 den Weg. }
-7. h3 { Frag den Läufer. [%cal Gh3g4] [%hint Stell dem Läufer auf g4 eine Frage.] }
-7... Bh5 { Schwarz hält die Fesselung. }
-8. O-O { Dein König ist sicher. [%cal Gc1e3] [%hint Bring den König in Sicherheit.] }
-8... Nc6 { Schwarz greift d4 an. }
-9. Be3 { Dein Läufer deckt d4 noch einmal. [%cal Ge3d4] [%hint Decke d4 mit dem Läufer.] }
-9... cxd4 { Schwarz tauscht. Droht: dxe3. [%cal Rd4e3] }
-10. cxd4 { Isolierter Bauer, aber freie Figuren und Raum. [%csl Yd4] [%hint Nimm mit dem Bauern zurück.] }
-10... Be7 { Schwarz macht die Rochade frei. }
-11. Nc3 { Dein Springer greift die Dame an und gewinnt Zeit. [%cal Gc3d5] [%hint Entwickle mit Angriff auf die Dame.] }
-11... Qd6 { Die Dame weicht deinem Springer aus. }
+1. e4 { Du nimmst die Mitte. Dame und Läufer bekommen Wege. [%hint Welcher Bauer öffnet Dame und Läufer zugleich?] }
+1... c5 { Schwarz bekämpft d4 von der Seite. Zieht dort dein Bauer hin, will er ihn tauschen. [%cal Rc5d4] }
+2. c3 { Zuerst c3, dann d4: Nach ...cxd4 schlägt ein Bauer zurück, und zwei Mittelbauern bleiben. [%cal Gc3d4,Gd2d4] [%hint Was brauchst du, damit nach d4 ein Bauer zurückschlagen kann?] }
+2... d5 { Schwarz nutzt den Preis von c3: Dein Springer kann die Dame nicht von c3 jagen. [%cal Rd5e4] [%csl Yc3] }
+3. exd5 { Du tauschst. Schwarz muss mit der Dame früh heraus oder auf seinen Bauern warten. [%hint Dein Bauer e4 ist angegriffen. Wie löst du die Spannung?] }
+3... Qxd5 { Die Dame steht mitten auf dem Brett und vorerst sicher, denn c3 ist besetzt. [%csl Yc3] }
+4. d4 { Dafür war c3 da: Du baust die Mitte. Tauscht Schwarz auf d4, wird c3 wieder frei. [%cal Gc3d4] [%hint Was hat dein zweiter Zug vorbereitet?] }
+( 4. Nf3 { Auch gut: Du entwickelst erst und spielst d4 danach. } )
+4... Nf6 { Schwarz entwickelt sich und stützt die Dame. [%cal Rf6d5] }
+5. Nf3 { Der Springer deckt d4. Der Lf1 bleibt noch zu Hause, er bewacht g2. [%cal Gf3d4,Gf1g2] [%hint Welche Figur entwickelst du, ohne g2 loszulassen?] }
+( 5. Be2? { Zu früh: Der Läufer verlässt g2, und 5...Dxg2 kostet dich den Bauern. [%cal Rd5g2] } )
+5... Bg4 { Schwarz fesselt den Sf3 an deine Dame und schwächt so d4. [%cal Rg4d1] }
+6. Be2 { Du stellst den Läufer dazwischen. Der Sf3 darf wieder ziehen, und du kannst rochieren. [%cal Ge2f3,Ge1g1] [%hint Der Sf3 hängt an der Dame. Wie löst du ihn?] }
+( 6. h3?! { Erst entfesseln: Nach 6...Lxf3 7.Dxf3 Dxf3 8.gxf3 hast du Doppelbauern. [%cal Rg4f3] } )
+6... e6 { Schwarz öffnet dem Lf8 den Weg und stützt die Dame. [%cal Re6d5] }
+7. h3 { Jetzt ist die Frage ungefährlich: Schlägt er auf f3, nimmt dein Läufer zurück. [%cal Gh3g4,Ge2f3] [%hint Der Sf3 ist nicht mehr gefesselt. Was fragst du den Läufer?] }
+( 7. O-O { Auch gut: Du rochierst zuerst und fragst den Läufer später. } )
+7... Bh5 { Schwarz behält den Läufer und das Auge auf f3. [%cal Rh5f3] }
+8. O-O { Der König kommt in Sicherheit, bevor sich die Mitte öffnet. [%hint Bevor sich die Mitte öffnet: Was fehlt noch?] }
+8... Nc6 { Schwarz bringt den nächsten Angreifer gegen d4. [%cal Rc6d4] }
+9. Be3 { Der Läufer deckt d4 zusätzlich. So bleibt der Bauer auch nach ...cxd4 gut geschützt. [%cal Ge3d4] [%hint Welche Figur kann d4 noch decken?] }
+9... cxd4 { Schwarz tauscht, damit dein d-Bauer allein steht und zum Ziel wird. [%csl Yd4] }
+10. cxd4 { Einzelbauer d4: Du bekommst Raum und offene Linien, und c3 ist wieder frei. [%csl Gc3,Yd4] [%hint Womit schlägst du, damit c3 frei wird?] }
+10... Be7 { Schwarz bereitet die Rochade vor. }
+11. Nc3 { Jetzt holst du die Zeit nach: Der Springer greift die Dame an. [%cal Gc3d5] [%hint Welches Feld ist eben frei geworden, und wen triffst du von dort?] }
+11... Qd6 { Die Dame weicht aus und drückt weiter auf der d-Linie. [%cal Rd6d4] }
 *

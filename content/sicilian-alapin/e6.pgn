@@ -1,22 +1,24 @@
 [Event "Alapin: 2...e6"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
-2. c3 { Die Alapin-Variante: Du bereitest d4 vor und kannst dort mit dem c-Bauern zurücknehmen. [%cal Gc3d4,Gd2d4] [%hint Bereite d4 mit einem Flügelbauern vor.] }
-2... e6 { Schwarz bereitet d5 vor. }
-3. d4 { Du nimmst die Mitte. [%cal Gd4c5] [%hint Greif die gegnerischen Bauern mit dem d-Bauern an.] }
-3... d5 { Schwarz greift e4 an. Droht: dxe4. [%cal Rd5e4] }
-4. e5 { Wie Französisch Vorstoß: Raum für dich. [%cal Ge5f6] [%hint Ziehe am Bauern vorbei, gewinne Raum.] }
-4... Nc6 { Der Springer ist der zweite Angreifer auf d4. }
-5. Nf3 { Du stützt d4 und e5. [%cal Gf3d4] [%hint Entwickle den Königsspringer als Wächter.] }
-5... Qb6 { Schwarz greift d4 und b2 an. }
-6. a3 { Dein Bauer bereitet b4 vor. [%cal Gb2b4] [%hint Bereite b4 vor.] }
-6... c4 { Schwarz verhindert b4 und schließt den Damenflügel. }
-7. Nbd2 { Der Springer kann später nach f1 und g3. [%hint Entwickle den Damenspringer nach d2.] }
-7... Na5 { Schwarz schaut nach b3. }
-8. Be2 { Du machst die Rochade frei. [%cal Ge1g1] [%hint Entwickle den weißfeldrigen Läufer.] }
+1. e4 { Du nimmst die Mitte. Dame und Läufer bekommen Wege. [%hint Welcher Bauer öffnet Dame und Läufer zugleich?] }
+1... c5 { Schwarz bekämpft d4 von der Seite. Zieht dort dein Bauer hin, will er ihn tauschen. [%cal Rc5d4] }
+2. c3 { Zuerst c3, dann d4: Nach ...cxd4 schlägt ein Bauer zurück, und zwei Mittelbauern bleiben. [%cal Gc3d4,Gd2d4] [%hint Was brauchst du, damit nach d4 ein Bauer zurückschlagen kann?] }
+2... e6 { Schwarz bereitet ...d5 vor und will wie im Französisch spielen. }
+3. d4 { Du nimmst die Mitte, c3 hält d4. [%cal Gc3d4] [%hint Was hat c3 vorbereitet?] }
+3... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+4. e5 { Du schließt die Mitte. Der Lc8 bleibt hinter e6 eingesperrt, du hast Raum. [%cal Gd4e5] [%csl Yc8] [%hint e4 ist angegriffen. Kannst du Raum gewinnen statt zu tauschen?] }
+( 4. exd5 { Auch gut: Nach 4...exd5 spielst du ruhig mit freien Figuren. } )
+4... Nc6 { Der Springer greift d4 an, die Basis deiner Kette. [%cal Rc6d4] }
+5. Nf3 { Der Springer deckt d4 und e5. [%cal Gf3d4,Gf3e5] [%hint Welche Figur deckt beide Mittelbauern?] }
+5... Qb6 { Schwarz greift d4 und b2 an. [%cal Rb6d4,Rb6b2] }
+6. a3 { Du planst b4, um am Damenflügel Raum zu nehmen. [%cal Gb2b4] [%hint Wie bereitest du Raum am Damenflügel vor?] }
+( 6. Be2 { Auch gut: Du machst die Rochade fertig. } )
+6... c4 { Schwarz verhindert b4, gibt aber den Druck auf d4 auf. [%cal Rc4b3] }
+7. Nbd2 { Der Sb1 geht nach d2, denn c3 ist besetzt. Er bewacht b3. [%cal Gd2b3] [%hint c3 ist besetzt. Wohin kann der Damenspringer?] }
+7... Na5 { Schwarz will nach b3. [%cal Ra5b3] }
+8. Be2 { Du machst die Rochade frei. Nach ...Sb3 schlägst du und gewinnst den Bauern b3. [%cal Gd2b3] [%hint Was fehlt, damit du rochieren kannst?] }
 8... Bd7 { Schwarz entwickelt den schlechten Läufer. }
-( 8... Nb3? { 9.Sxb3 tauscht den Springer, und b3 wird schwach. Besser entwickelt zuerst 8...Ld7. [%cal Rd2b3] } )
-9. O-O { Dann Se1-c2 und f4-f5. [%cal Gf3e1] [%hint Rochiere.] }
+( 8... Nb3? { 9.Sxb3 Dxb3 10.Dxb3 cxb3, und der Bauer b3 geht verloren. } )
+9. O-O { Der König ist sicher. Dein Hebel wird b4, sobald der Tb1 ihn stützt. [%cal Ga1b1,Gb2b4] [%hint Bring den König weg, bevor du angreifst.] }
 *

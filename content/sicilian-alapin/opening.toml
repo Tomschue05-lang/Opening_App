@@ -6,25 +6,36 @@ description = "1.e4 c5 2.c3: Weiß bereitet d4 vor und nimmt mit einem Bauern zu
 
 [[groups]]
 id = "d5"
-name = "2...d5"
-description = "Die Dame kommt früh, du jagst sie mit Sc3"
+name = "2...d5: Dame im Zentrum"
+description = "Dein Plan: d4, entwickeln und mit Sc3 die Dame jagen, sobald c3 frei ist."
 
 [[groups]]
 id = "sf6"
-name = "2...Sf6"
-description = "e5 vertreibt den Springer, dann Zentrum"
+name = "2...Sf6: Angriff auf e4"
+description = "Dein Plan: e5 vertreibt den Springer, dann d4 und aktive Figuren."
 
 [[groups]]
-id = "and"
-name = "Andere Antworten"
-description = "2...e6, 2...d6, 2...Sc6, 2...g6, 2...e5"
+id = "sc6"
+name = "2...Sc6: Kampf um d4"
+description = "Dein Plan: d4 trotzdem spielen und mit dem Bauern zurücknehmen."
+
+[[groups]]
+id = "kette"
+name = "Geschlossene Mitte"
+description = "Dein Plan: Gegen 2...e5, 2...g6 und 2...e6 die Mitte vorschieben und Raum nutzen."
+
+[[groups]]
+id = "d6"
+name = "2...d6: Volle Mitte"
+description = "Dein Plan: e4 decken, die Mitte halten und mit d5 vorstoßen."
 
 [[variations]]
 id = "d5-sf6"
 file = "d5-sf6.pgn"
 group = "d5"
 title = "2...d5 5...Lg4"
-intro = "Schwarz nimmt mit der Dame zurück und fesselt mit ...Lg4."
+intro = "Schwarz fesselt mit ...Lg4, du entfesselst und jagst später die Dame."
+quiz = "Welcher Springerzug am Damenflügel greift die Dame an? [%cal Gc3b5]"
 [variations.summary]
 why = "Der Einzelbauer d4 gibt dir Raum und freie Figuren."
 my_ideas = ["Sb5 greift die Dame an [%cal Gc3b5]", "Db3 greift den Bauern b7 an [%cal Gd1b3]", "Tc1 besetzt die offene c-Linie [%cal Ga1c1]"]
@@ -36,20 +47,21 @@ id = "d5-e6"
 file = "d5-e6.pgn"
 group = "d5"
 title = "2...d5 5...e6"
-intro = "Schwarz spielt ...e6. Du deckst d4 mit Le3 und baust auf."
-quiz = "Welcher Bauernzug sprengt Schwarz' Zentrum? [%cal Gd4d5]"
+intro = "Schwarz spielt ...e6. Du deckst d4, befreist c3 und jagst die Dame."
+quiz = "Welcher Bauernzug hält den Sc6 von b4 fern? [%cal Ga2a3]"
 [variations.summary]
-why = "Mit dem Isolani hast du Raum und Angriffschancen am Königsflügel."
-my_ideas = ["a3 nimmt Schwarz das Feld b4 [%cal Ga2a3]", "De2 stützt den Vorstoß d5 [%cal Gd1e2]", "Tc1 besetzt die offene c-Linie [%cal Ga1c1]"]
-opponent_ideas = ["...Sb4 tauscht den Ld3 [%cal Rc6b4]", "...b6 bereitet ...Lb7 vor [%cal Rb7b6]"]
-continuation = "11.a3 b6 12.De2 Lb7: ausgeglichen, Weiß hat mehr Raum."
+why = "Mit dem Einzelbauern hast du Raum und Angriffschancen am Königsflügel."
+my_ideas = ["a3 nimmt Schwarz das Feld b4 [%cal Ga2a3]", "De2 macht d1 für einen Turm frei [%cal Gd1e2]", "Tc1 besetzt die offene c-Linie [%cal Ga1c1]"]
+opponent_ideas = ["...Sb4 greift den Ld3 an [%cal Rc6b4]", "...b6 bereitet ...Lb7 vor [%cal Rb7b6]"]
+continuation = "11.a3 b6 12.De2 Lb7: ausgeglichen, du hast mehr Raum."
 
 [[variations]]
 id = "d5-sc6"
 file = "d5-sc6.pgn"
 group = "d5"
 title = "2...d5 4...Sc6"
-intro = "Schwarz entwickelt den Damenspringer zuerst."
+intro = "Schwarz drückt früh auf d4. Du entfesselst und jagst die Dame."
+quiz = "Welcher Bauernzug bereitet b4 gegen die Dame vor? [%cal Ga2a3]"
 [variations.summary]
 why = "Der Einzelbauer d4 gibt dir Raum, h3 befragt den Läufer."
 my_ideas = ["a3 bereitet b4 gegen die Dame vor [%cal Ga2a3]", "Le3 deckt den Bauern d4 [%cal Gc1e3]"]
@@ -57,38 +69,14 @@ opponent_ideas = ["...Le7 entwickelt den Läufer [%cal Rf8e7]", "...Td8 drückt 
 continuation = "11.Db3 Db4: ausgeglichen, du hast mehr Raum."
 
 [[variations]]
-id = "sf6-sc6"
-file = "sf6-sc6.pgn"
-group = "sf6"
-title = "2...Sf6 5...Sc6"
-intro = "Schwarz greift dein Zentrum an. Du jagst den Springer mit Lc4."
-[variations.summary]
-why = "Nach dem Abtausch steht deine Dame zentral, die Entwicklung ist leicht."
-my_ideas = ["Sa3 bereitet Sb5 oder Sc2 vor [%cal Gb1a3]", "Td1 besetzt die offene d-Linie [%cal Gf1d1]", "Lf4 entwickelt den Läufer [%cal Gc1f4]"]
-opponent_ideas = ["...Td8 greift deine Dame an [%cal Ra8d8]", "...g6 bereitet ...Lg7 vor [%cal Rg7g6]"]
-continuation = "12...Td8 13.Db4: ausgeglichen."
-
-[[variations]]
-id = "sf6-dxc3"
-file = "sf6-dxc3.pgn"
-group = "sf6"
-title = "2...Sf6 9...dxc3: Gambit"
-intro = "Schwarz nimmt einen Bauern mehr. Du bekommst Entwicklung."
-[variations.summary]
-why = "Ein Bauer weniger, aber du bist weit voraus in der Entwicklung."
-my_ideas = ["Sb5 greift die Dame an [%cal Gc3b5]", "Sg5 greift den Bauern f7 an [%cal Gf3g5]"]
-opponent_ideas = ["...Dxd1 tauscht die Damen [%cal Rd6d1]", "...e6 bereitet ...Le7 vor [%cal Re7e6]"]
-continuation = "10...Dxd1 11.Txd1 Lg4 12.Le3: ausgeglichen, du bist schneller entwickelt."
-
-[[variations]]
 id = "sf6-e6"
 file = "sf6-e6.pgn"
 group = "sf6"
 title = "2...Sf6 5...e6"
-intro = "Schwarz spielt ...e6. Du bekommst das Zentrum d4-e5."
+intro = "Schwarz stützt den Sd5. Du baust d4 und e5 auf."
 [variations.summary]
 why = "Das Zentrum d4-e5 gibt dir Raum am Königsflügel."
-my_ideas = ["Sxd5 tauscht den Sd5 [%cal Gc3d5]", "Ld3 zielt auf h7 [%cal Gc4d3]"]
+my_ideas = ["Nach ...Sxc3 festigt bxc3 dein Zentrum [%cal Gb2c3]", "Später zielt Ld3 auf h7 [%cal Gc4d3]", "Später zielt die Dame auf h7 [%cal Ge2e4]"]
 opponent_ideas = ["...dxe5 öffnet das Zentrum [%cal Rd6e5]", "...Sxc3 tauscht den Sc3 [%cal Rd5c3]"]
 continuation = "10...Sxc3 11.bxc3: ausgeglichen, du hast mehr Raum."
 
@@ -97,94 +85,119 @@ id = "sf6-d6"
 file = "sf6-d6.pgn"
 group = "sf6"
 title = "2...Sf6 5...d6"
-intro = "Schwarz greift e5 sofort an. Du tauschst mit Lb5+ und rochierst."
+intro = "Schwarz greift e5 an. Du tauschst mit Lb5+ und stützt die Mitte."
 [variations.summary]
 why = "Nach dem Läufertausch entwickelst du schnell und hältst das Zentrum."
-my_ideas = ["Sc3 entwickelt den Springer [%cal Gb1c3]", "a4 will den Sb6 mit a5 vertreiben [%cal Ga2a4]"]
+my_ideas = ["Nach dem Zurücknehmen auf e5 folgt Sc3 [%cal Gb1c3]", "Später vertreibt a4-a5 den Sb6 [%cal Ga2a4]"]
 opponent_ideas = ["...dxe5 öffnet das Zentrum [%cal Rd6e5]", "...Sd5 besetzt das Zentrum [%cal Rb6d5]"]
 continuation = "10...dxe5 11.dxe5 g6 12.Sc3: ausgeglichen."
 
 [[variations]]
+id = "sf6-sc6"
+file = "sf6-sc6.pgn"
+group = "sf6"
+title = "2...Sf6 5...Sc6"
+intro = "Schwarz greift e5 an. Du befragst den Springer und holst den Bauern."
+[variations.summary]
+why = "Nach dem Abtausch steht deine Dame zentral, die Entwicklung ist leicht."
+my_ideas = ["Nach ...Td8 weicht die Dame nach b4 [%cal Gd4b4]", "Später besetzt Td1 die d-Linie [%cal Gf1d1]", "Später kommen Sa3 und Lf4 [%cal Gb1a3,Gc1f4]"]
+opponent_ideas = ["...Td8 greift deine Dame an [%cal Ra8d8]", "...g6 bereitet ...Lg7 vor [%cal Rg7g6]"]
+continuation = "12...Td8 13.Db4: ausgeglichen."
+
+[[variations]]
+id = "sf6-dxc3"
+file = "sf6-dxc3.pgn"
+group = "sf6"
+title = "2...Sf6 9...dxc3: Gambit"
+intro = "Schwarz nimmt den zweiten Bauern. Du bekommst Entwicklung."
+[variations.summary]
+why = "Ein Bauer weniger, aber du bist weit voraus in der Entwicklung."
+my_ideas = ["Nach ...Dxd1 nimmt der Turm zurück [%cal Gf1d1]", "Bleiben die Damen, folgt Sb5 [%cal Gc3b5]", "Später entwickelt Le3 den Läufer [%cal Gc1e3]"]
+opponent_ideas = ["...Dxd1 tauscht die Damen [%cal Rd6d1]", "...e6 bereitet ...Le7 vor [%cal Re7e6]"]
+continuation = "10...Dxd1 11.Txd1 Lg4 12.Le3: ausgeglichen, du bist schneller entwickelt."
+
+[[variations]]
+id = "sc6-cxd4-e5"
+file = "sc6-cxd4-e5.pgn"
+group = "sc6"
+title = "2...Sc6 3.d4: Vorstoß e5 und Läufertausch"
+intro = "Schwarz tauscht früh. Du schiebst e5 und tauschst die Läufer."
+[variations.summary]
+why = "Nach dem Tausch bleibt dein Raumvorteil im Zentrum."
+my_ideas = ["Sc3 blockt ...Lb4+ und drückt auf d5 [%cal Gb1c3]", "Danach rochierst du [%cal Ge1g1]", "h4 nimmt Raum am Königsflügel [%cal Gh2h4]"]
+opponent_ideas = ["...Sge7 will nach f5 [%cal Rg8e7]", "...Lb4+ gibt Schach [%cal Rf8b4]"]
+continuation = "8...Sge7 9.0-0 Sf5 10.Sc3: Die Stellung ist ausgeglichen."
+
+[[variations]]
+id = "sc6"
+file = "sc6.pgn"
+group = "sc6"
+title = "2...Sc6 6...e5"
+intro = "Schwarz spielt ...d5 und ...e5. Du jagst die Dame und bekommst das Läuferpaar."
+[variations.summary]
+why = "Das Läuferpaar und der Druck auf c6 geben dir Chancen."
+my_ideas = ["Nach ...Sxe5 nimmt der d-Bauer zurück [%cal Gd4e5]", "Später kommt der Lf1 aktiv dazu [%cal Gf1c4]"]
+opponent_ideas = ["...Sxe5 tauscht deinen starken Springer [%cal Rc6e5]", "...Sge7 entwickelt den Springer [%cal Rg8e7]"]
+continuation = "10...Sxe5 11.dxe5 Se7 12.Da4+: Du hast das Läuferpaar und stehst etwas besser."
+
+[[variations]]
+id = "e5"
+file = "e5.pgn"
+group = "kette"
+title = "2...e5: Raum mit d5"
+intro = "Schwarz besetzt e5. Du sperrst mit d5 und gewinnst Raum."
+quiz = "Welcher Bauer stützt d5 und macht c3 frei? [%cal Gc3c4]"
+[variations.summary]
+why = "d5 sperrt das Zentrum, c4 gibt dir Raum am Damenflügel."
+my_ideas = ["c4 stützt den Bauern d5 [%cal Gc3c4]", "Später kommt Sc3 [%cal Gb1c3]"]
+opponent_ideas = ["...Sf6 greift den Bauern e4 an [%cal Rg8f6]", "...Sd7 deckt den Bauern e5 [%cal Rb8d7]"]
+continuation = "7...Sf6 8.c4 0-0 9.Sc3: Du hast mehr Raum und stehst besser."
+
+[[variations]]
+id = "g6"
+file = "g6.pgn"
+group = "kette"
+title = "2...g6: Zentrum mit e5"
+intro = "Schwarz fianchettiert. Du besetzt das Zentrum."
+[variations.summary]
+why = "Mit e5 und Lb5 bleibt der Lg7 wirkungslos."
+my_ideas = ["Nach ...a6 verdoppelt Lxc6 die Bauern [%cal Gb5c6]", "Danach rochierst du [%cal Ge1g1]"]
+opponent_ideas = ["...e6 bereitet ...Sge7 vor [%cal Re7e6]", "...a6 befragt den Lb5 [%cal Ra7a6]"]
+continuation = "8...a6 9.Lxc6: Du stehst etwas besser."
+
+[[variations]]
 id = "e6"
 file = "e6.pgn"
-group = "and"
+group = "kette"
 title = "2...e6: wie Französisch"
-intro = "Schwarz spielt Französisch. Du gehst mit e5 vor."
+intro = "Schwarz spielt Französisch. Du gehst mit e5 vor und planst b4."
+quiz = "Welcher Turmzug bereitet b4 vor? [%cal Ga1b1]"
 [variations.summary]
-why = "Raum am Königsflügel, Schwarz spielt am Damenflügel."
-my_ideas = ["Se1 macht dem f-Bauern Platz [%cal Gf3e1]", "Tb1 stellt den Turm hinter den b-Bauern [%cal Ga1b1]"]
+why = "Du hast Raum in der Mitte, mit b4 brichst du am Damenflügel auf."
+my_ideas = ["Tb1 bereitet b4 vor [%cal Ga1b1]", "Danach folgt b4 [%cal Gb2b4]"]
 opponent_ideas = ["...Sb3 greift a1 an [%cal Ra5b3]", "...Lb5 tauscht den Läufer [%cal Rd7b5]"]
 continuation = "9...Se7 10.Tb1: ausgeglichen, das Zentrum ist geschlossen."
 
 [[variations]]
 id = "d6"
 file = "d6.pgn"
-group = "and"
+group = "d6"
 title = "2...d6: Läuferpaar"
 intro = "Schwarz fesselt den Springer. Du vertreibst den Sc6 mit d5."
 [variations.summary]
 why = "Beide Verteidiger von f6 werden getauscht, dann fällt der Bauer."
-my_ideas = ["0-0 und Tfe1 gegen den König [%cal Ge1g1]", "Df3 behält den Mehrbauern [%cal Gf6f3]"]
+my_ideas = ["Rochade bringt den König weg [%cal Ge1g1]", "Df3 behält den Mehrbauern [%cal Gf6f3]"]
 opponent_ideas = ["...Lg7 jagt die Dame [%cal Rf8g7]", "...Tg8 deckt den Bauern g6 [%cal Rh8g8]"]
 continuation = "14...Tg8 15.0-0 Lg7 16.Df3: Du hast einen Bauern mehr."
 
 [[variations]]
 id = "d6-falle"
 file = "d6-falle.pgn"
-group = "and"
-title = "2...d6 7...Se5? (Falle)"
+group = "d6"
+title = "2...d6 7...Se5 (Falle)"
 intro = "Der Springer springt ins Zentrum. Opfere die Dame!"
 [variations.summary]
 why = "Nach Sxe5 kostet ...Lxd1 Schwarz eine Figur: Lb5+ und Sxd7."
-my_ideas = ["Le3 und Sc3: Figur mehr nutzen [%cal Gc1e3,Gb1c3]"]
+my_ideas = ["Le3 und Sc3 nutzen die Mehrfigur [%cal Gc1e3,Gb1c3]"]
 opponent_ideas = ["...e6 öffnet für den Läufer [%cal Re7e6]"]
 continuation = "12...e6 13.Sc3: Weiß hat eine Figur mehr."
-
-[[variations]]
-id = "sc6"
-file = "sc6.pgn"
-group = "and"
-title = "2...Sc6 6...e5"
-intro = "Schwarz spielt ...d5. Du jagst die Dame und nimmst das Läuferpaar."
-[variations.summary]
-why = "Das Läuferpaar und der Druck auf c6 geben dir leichten Vorteil."
-my_ideas = ["Sxc6 tauscht den Sc6 [%cal Ge5c6]", "Lb5 fesselt den Sc6 [%cal Gf1b5]"]
-opponent_ideas = ["...Sxe5 tauscht deinen starken Springer [%cal Rc6e5]", "...Sge7 entwickelt den Springer [%cal Rg8e7]"]
-continuation = "10...Sxe5 11.dxe5 Dxd1+ 12.Txd1: Du hast das Läuferpaar im Endspiel."
-
-[[variations]]
-id = "g6"
-file = "g6.pgn"
-group = "and"
-title = "2...g6: Zentrum mit e5"
-intro = "Schwarz fianchettiert. Du besetzt das Zentrum."
-[variations.summary]
-why = "Mit e5 und Lb5 bleibt der Lg7 wirkungslos."
-my_ideas = ["0-0 bringt den König in Sicherheit [%cal Ge1g1]", "Lxc6 verdirbt Schwarz die Bauern [%cal Gb5c6]"]
-opponent_ideas = ["...e6 bereitet ...Sge7 vor [%cal Re7e6]", "...a6 befragt den Lb5 [%cal Ra7a6]"]
-continuation = "8...a6 9.Lxc6: Du stehst etwas besser."
-
-[[variations]]
-id = "e5"
-file = "e5.pgn"
-group = "and"
-title = "2...e5: Raum mit d5"
-intro = "Schwarz besetzt e5. Du sperrst mit d5 und gewinnst Raum."
-[variations.summary]
-why = "d5 sperrt das Zentrum, c4 gibt dir Raum am Damenflügel."
-my_ideas = ["c4 stützt den Bauern d5 [%cal Gc3c4]", "Sbd2 entwickelt den Springer [%cal Gb1d2]"]
-opponent_ideas = ["...Sf6 greift den Bauern e4 an [%cal Rg8f6]", "...Sd7 deckt den Bauern e5 [%cal Rb8d7]"]
-continuation = "7...Sf6 8.c4 0-0 9.Sc3: Du hast mehr Raum und stehst besser."
-
-[[variations]]
-id = "sc6-cxd4-e5"
-file = "sc6-cxd4-e5.pgn"
-group = "and"
-title = "2...Sc6 3.d4: Vorstoß e5 und Läufertausch"
-intro = "Schwarz greift dein Zentrum an. Du schiebst e5 und tauschst Läufer."
-quiz = "Welches Feld ist für deinen Damenspringer am natürlichsten? [%cal Gb1c3]"
-[variations.summary]
-why = "Nach dem Tausch bleibt dein Raumvorteil im Zentrum."
-my_ideas = ["Rochiere und halte d4 fest [%cal Ge1g1]", "Sc3 drückt auf d5 [%cal Gb1c3]", "h4 nimmt Raum am Königsflügel [%cal Gh2h4]"]
-opponent_ideas = ["...Sge7 will nach f5 [%cal Rg8e7]", "...Lb4+ gibt Schach [%cal Rf8b4]"]
-continuation = "8...Sge7 9.0-0 Sf5 10.Sc3: Die Stellung ist ausgeglichen."

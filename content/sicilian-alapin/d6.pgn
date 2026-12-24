@@ -1,31 +1,34 @@
 [Event "Alapin: 2...d6"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
-2. c3 { Die Alapin-Variante: Du bereitest d4 vor und kannst dort mit dem c-Bauern zurücknehmen. [%cal Gc3d4,Gd2d4] [%hint Bereite d4 mit einem Flügelbauern vor.] }
+1. e4 { Du nimmst die Mitte. Dame und Läufer bekommen Wege. [%hint Welcher Bauer öffnet Dame und Läufer zugleich?] }
+1... c5 { Schwarz bekämpft d4 von der Seite. Zieht dort dein Bauer hin, will er ihn tauschen. [%cal Rc5d4] }
+2. c3 { Zuerst c3, dann d4: Nach ...cxd4 schlägt ein Bauer zurück, und zwei Mittelbauern bleiben. [%cal Gc3d4,Gd2d4] [%hint Was brauchst du, damit nach d4 ein Bauer zurückschlagen kann?] }
 2... d6 { Schwarz spielt ruhig und lässt dir die Mitte. }
-3. d4 { Du nimmst die Mitte. [%cal Gd4c5] [%hint Greif die gegnerischen Bauern mit dem d-Bauern an.] }
-3... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
-4. Bd3 { Dein Läufer deckt e4. [%cal Gd3e4] [%hint Decke e4 mit dem Läufer.] }
-4... Nc6 { Schwarz greift d4 an. Droht: cxd4 mit Sxd4. [%cal Rc5d4] }
-5. Nf3 { Du stützt d4. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
-5... cxd4 { Schwarz tauscht. Droht: dxc3. [%cal Rd4c3] }
-6. cxd4 { Du nimmst zurück und hast die volle Mitte. [%csl Gd4,Ge4] [%hint Nimm mit dem Bauern zurück.] }
-6... Bg4 { Schwarz fesselt den Sf3 und greift d4 an. Droht: Lxf3. [%cal Rg4f3] }
-7. d5 { Du jagst den Springer. Droht: dxc6. [%cal Gd5c6] [%hint Greif den Springer mit dem d-Bauern an.] }
-7... Bxf3 { Schwarz tauscht. Droht: Lxd1. [%cal Rf3d1] }
-8. Qxf3 { Das Läuferpaar gehört dir. [%hint Nimm mit der Dame zurück.] }
-8... Ne5 { Der Springer greift Dame und Läufer an. Droht: Sxf3+. [%cal Re5f3] }
-9. Bb5+ { Dein Läufer entkommt mit Schach. [%cal Gb5e8] [%hint Gib Schach mit dem Läufer.] }
-9... Ned7 { Schwarz blockt mit dem Springer. }
-10. Nc3 { Du entwickelst und stützt e4. [%cal Ge4e5] [%hint Entwickle den Damenspringer.] }
-10... g6 { Schwarz will den Läufer nach g7 stellen und schwächt f6. }
-11. Bg5 { Du greifst den Sf6 an, der an den gefesselten Sd7 gebunden ist. Droht: Lxf6. [%cal Gg5f6] [%hint Greife den überlasteten Springer an.] }
-11... h6 { Schwarz fragt den Läufer. Droht: hxg5. [%cal Rh6g5] }
-12. Bxf6 { Du tauschst und zerstörst die Bauern. Droht: Lxh8. [%cal Gf6h8] [%hint Nimm den Springer.] }
-12... exf6 { Schwarz muss mit dem Bauern nehmen, denn der Sd7 ist an den König gefesselt. }
-13. Bxd7+ { Du tauschst den zweiten Verteidiger von f6. [%hint Beseitige den Verteidiger von f6.] }
+3. d4 { Dafür war c3 da: Du hast zwei Bauern in der Mitte. [%cal Gc3d4] [%hint Was hat c3 vorbereitet?] }
+3... Nf6 { Schwarz greift e4 an, und dein Springer kann nicht nach c3. [%cal Rf6e4] [%csl Yc3] }
+4. Bd3 { Der Läufer deckt e4, weil Sc3 nicht geht. [%cal Gd3e4] [%hint e4 hängt, und c3 ist besetzt. Wer kann helfen?] }
+4... Nc6 { Schwarz greift d4 an. [%cal Rc6d4] }
+5. Nf3 { Der Springer deckt d4. [%cal Gf3d4] [%hint Welche Figur deckt d4?] }
+5... cxd4 { Schwarz tauscht den c-Bauern. }
+6. cxd4 { Volle Mitte, und c3 ist frei für den Springer. [%csl Gd4,Ge4,Gc3] [%hint Womit schlägst du, damit beide Bauern bleiben?] }
+6... Bg4 { Schwarz fesselt den Sf3 an die Dame und schwächt d4. [%cal Rg4d1] }
+7. d5 { Du gehst mit Tempo vor. Jetzt greift der Bauer den Sc6 an. [%cal Gd5c6] [%hint d4 wird weich. Welcher Vorstoß greift eine Figur an?] }
+( 7. Be3 { Auch gut: d4 ruhig decken. } )
+7... Bxf3 { Schwarz gibt den Läufer für den Springer, bevor er vertrieben wird. }
+8. Qxf3 { Die Dame nimmt zurück. Du hast das Läuferpaar. [%hint Womit nimmst du zurück, ohne die Bauern zu verdoppeln?] }
+8... Ne5 { Der Springer greift Dame und Läufer zugleich an. [%cal Re5f3,Re5d3] }
+9. Bb5+ { Der Läufer flieht mit Schach, deshalb bleibt dir Zeit für die Dame. [%cal Gb5e8] [%hint Zwei Figuren hängen. Kann eine mit Schach entkommen?] }
+( 9. Qe2 { Spielbar, aber etwas ungenauer: 9...Sxd3+ 10.Dxd3, und dein Läuferpaar ist weg. [%cal Re5d3] } )
+9... Ned7 { Schwarz blockt. Der Sd7 ist jetzt an den König gefesselt. }
+10. Nc3 { Sc3 geht jetzt: Du entwickelst dich und deckst e4. [%cal Gc3e4] [%hint Dein Damenspringer hat endlich sein Feld.] }
+10... g6 { Schwarz will den Läufer nach g7 stellen. [%cal Rf8g7] }
+11. Bg5 { Du greifst den Sf6 an. Der Sd7 darf ihm wegen der Fesselung nicht helfen. [%cal Gg5f6,Gb5e8] [%hint Welche Figur kann nicht mithelfen? Greif ihren Nachbarn an.] }
+11... h6 { Schwarz befragt den Läufer. [%cal Rh6g5] }
+12. Bxf6 { Du tauschst, solange Schwarz mit dem e-Bauern nehmen muss. [%hint Zurückziehen oder die Bauern zerstören?] }
+( 12. Bh4? { Zu brav: 12...Lg7, Schwarz rochiert, und dein Druck ist weg. } )
+12... exf6 { Nur der e-Bauer kann nehmen, denn der Sd7 ist gefesselt. }
+13. Bxd7+ { Du nimmst den zweiten Verteidiger von f6. [%hint Wer deckt f6 noch?] }
 13... Qxd7 { Schwarz nimmt mit der Dame, f6 ist jetzt allein. }
-14. Qxf6 { Du gewinnst den Bauern und greifst den Turm an. Droht: Dxh8. [%cal Gf6h8] [%hint Nimm den ungedeckten Bauern.] }
+14. Qxf6 { Du hast einen Bauern mehr und greifst den Turm an. [%cal Gf6h8] [%hint Welcher Bauer ist jetzt ohne Schutz?] }
 *

@@ -1,22 +1,22 @@
 [Event "Sicilian Defense: Alapin Variation: 2...Sc6 3.d4: Vorstoß e5 und Läufertausch"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
-2. c3 { Die Alapin-Variante: Du bereitest d4 vor und kannst dort mit dem c-Bauern zurücknehmen. [%cal Gc3d4,Gd2d4] [%hint Bereite d4 mit einem Flügelbauern vor.] }
-2... Nc6 { Schwarz kontrolliert d4. }
-3. d4 { Du nimmst die Mitte trotzdem. [%cal Gd4c5] [%hint Greif die gegnerischen Bauern mit dem d-Bauern an.] }
-3... cxd4 { Schwarz tauscht die c-Bauern und öffnet die c-Linie. [%csl Yc3] }
-4. cxd4 { Jetzt hast du zwei Bauern im Zentrum. [%cal Gd4e5,Gd4c5] [%hint Nimm mit dem c-Bauern zurück.] }
-4... d5 { Schwarz greift e4 an. Droht: dxe4. [%cal Rd5e4] }
-5. e5 { Du weichst dem Tausch aus und gewinnst Raum. [%cal Ge5d6,Ge5f6] [%hint Schieb den Bauern vor.] }
-( 5. exd5 )
-5... Bf5 { Schwarz stellt den Läufer vor e6 heraus. }
-6. Nf3 { Dein Springer deckt d4 und e5 auf einmal. [%cal Gf3d4,Gf3e5] [%hint Entwickle und stütze die Bauern.] }
-( 6. Nc3 )
+1. e4 { Du nimmst die Mitte. Dame und Läufer bekommen Wege. [%hint Welcher Bauer öffnet Dame und Läufer zugleich?] }
+1... c5 { Schwarz bekämpft d4 von der Seite. Zieht dort dein Bauer hin, will er ihn tauschen. [%cal Rc5d4] }
+2. c3 { Zuerst c3, dann d4: Nach ...cxd4 schlägt ein Bauer zurück, und zwei Mittelbauern bleiben. [%cal Gc3d4,Gd2d4] [%hint Was brauchst du, damit nach d4 ein Bauer zurückschlagen kann?] }
+2... Nc6 { Schwarz entwickelt sich und bewacht d4. [%cal Rc6d4] }
+3. d4 { Du setzt d4 trotzdem durch, denn c3 hält den Bauern. [%cal Gc3d4] [%hint Du hast d4 vorbereitet. Traust du dich?] }
+3... cxd4 { Schwarz tauscht früh, bevor er sich mit ...d5 meldet. }
+4. cxd4 { Zwei Bauern in der Mitte, und c3 ist frei. Genau das sollte c3 erreichen. [%csl Gd4,Ge4] [%hint Womit schlägst du, damit zwei Bauern bleiben?] }
+4... d5 { Schwarz greift e4 an, bevor du Sc3 spielst. [%cal Rd5e4] }
+5. e5 { Du gehst vorbei und nimmst Raum. [%cal Ge5d6,Ge5f6] [%hint e4 ist angegriffen. Kannst du dabei Raum gewinnen?] }
+( 5. exd5 { Auch gut: Du tauschst und spielst gegen die Dame. } )
+5... Bf5 { Schwarz bringt den Läufer vor die Kette, bevor ...e6 ihn einsperrt. [%cal Rf5d3] }
+6. Nf3 { Der Springer deckt d4 und e5. [%cal Gf3d4,Gf3e5] [%hint Welche Figur deckt beide Mittelbauern?] }
+( 6. Nc3 { Auch gut: Der Springer drückt auf d5. } )
 6... e6 { Schwarz stützt d5. }
-7. Bd3 { Du tauschst den aktiven Läufer von Schwarz. [%cal Gd3f5] [%hint Biete den Läufertausch an.] }
-( 7. Nc3 )
+7. Bd3 { Du tauschst den guten Läufer von Schwarz. Er bleibt mit dem schwachen zurück. [%cal Gd3f5] [%hint Welche schwarze Figur ist aktiv? Biete ihren Tausch an.] }
+( 7. Nc3 { Auch gut: Du entwickelst zuerst. } )
 7... Bxd3 { Schwarz tauscht die Läufer. }
-8. Qxd3 { Die Dame nimmt zurück und zielt auf h7. [%cal Gd3h7] [%hint Schlag mit der Dame zurück.] }
+8. Qxd3 { Die Dame nimmt zurück und zielt nach h7. [%cal Gd3h7] [%hint Womit nimmst du zurück, damit die Dame aktiv wird?] }
 *

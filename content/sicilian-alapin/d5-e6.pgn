@@ -1,24 +1,27 @@
 [Event "Alapin: 2...d5 4...Sf6 5...e6"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
-2. c3 { Die Alapin-Variante: Du bereitest d4 vor und kannst dort mit dem c-Bauern zurücknehmen. [%cal Gc3d4,Gd2d4] [%hint Bereite d4 mit einem Flügelbauern vor.] }
-2... d5 { Schwarz greift e4 sofort an. Droht: dxe4. [%cal Rd5e4] }
-3. exd5 { Du tauschst und lockst die Dame heraus. [%hint Schlag den Bauern mit einem Bauern.] }
-3... Qxd5 { Schwarz nimmt zurück. Dein c3 verhindert Sc3 vorerst. }
-4. d4 { Du nimmst die Mitte. [%cal Gd4c5] [%hint Besetze das Zentrum.] }
-4... Nf6 { Schwarz entwickelt und stützt die Dame. }
-5. Nf3 { Du entwickelst und stützt d4. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
-5... e6 { Schwarz öffnet dem Lf8 den Weg. }
-6. Be3 { Dein Läufer deckt d4, bevor Schwarz tauscht. [%cal Ge3d4] [%hint Decke d4 mit dem Läufer.] }
-6... cxd4 { Schwarz tauscht. Droht: dxe3. [%cal Rd4e3] }
-7. cxd4 { Du nimmst zurück und machst c3 für den Springer frei. [%cal Gb1c3] [%hint Nimm mit einem Bauern zurück.] }
-7... Nc6 { Schwarz greift d4 an. }
-8. Nc3 { Dein Springer greift die Dame an und gewinnt Zeit. [%cal Gc3d5] [%hint Entwickle mit Angriff auf die Dame.] }
-8... Qd6 { Die Dame weicht aus. }
-9. Bd3 { Läufer auf die Diagonale zum König. [%cal Gd3h7] [%hint Entwickle den Läufer Richtung h7.] }
+1. e4 { Du nimmst die Mitte. Dame und Läufer bekommen Wege. [%hint Welcher Bauer öffnet Dame und Läufer zugleich?] }
+1... c5 { Schwarz bekämpft d4 von der Seite. Zieht dort dein Bauer hin, will er ihn tauschen. [%cal Rc5d4] }
+2. c3 { Zuerst c3, dann d4: Nach ...cxd4 schlägt ein Bauer zurück, und zwei Mittelbauern bleiben. [%cal Gc3d4,Gd2d4] [%hint Was brauchst du, damit nach d4 ein Bauer zurückschlagen kann?] }
+2... d5 { Schwarz nutzt den Preis von c3: Dein Springer kann die Dame nicht von c3 jagen. [%cal Rd5e4] [%csl Yc3] }
+3. exd5 { Du tauschst. Schwarz muss mit der Dame früh heraus oder auf seinen Bauern warten. [%hint Dein Bauer e4 ist angegriffen. Wie löst du die Spannung?] }
+3... Qxd5 { Die Dame steht mitten auf dem Brett und vorerst sicher, denn c3 ist besetzt. [%csl Yc3] }
+4. d4 { Dafür war c3 da: Du baust die Mitte. Tauscht Schwarz auf d4, wird c3 wieder frei. [%cal Gc3d4] [%hint Was hat dein zweiter Zug vorbereitet?] }
+( 4. Nf3 { Auch gut: Du entwickelst erst und spielst d4 danach. } )
+4... Nf6 { Schwarz entwickelt sich und stützt die Dame. [%cal Rf6d5] }
+5. Nf3 { Der Springer deckt d4. Der Lf1 bleibt noch zu Hause, er bewacht g2. [%cal Gf3d4,Gf1g2] [%hint Welche Figur entwickelst du, ohne g2 loszulassen?] }
+( 5. Be2? { Zu früh: Der Läufer verlässt g2, und 5...Dxg2 kostet dich den Bauern. [%cal Rd5g2] } )
+5... e6 { Schwarz lässt den Damenläufer drinnen und will erst den Lf8 entwickeln. [%cal Re6d5] }
+6. Be3 { Du deckst d4, bevor Schwarz tauscht. Der Läufer drückt auch gegen c5. [%cal Ge3d4,Ge3c5] [%hint d4 wird gleich befragt. Welcher Läufer hilft ihm?] }
+6... cxd4 { Schwarz tauscht und will einen Einzelbauern auf d4 als Ziel. [%csl Yd4] }
+7. cxd4 { Mit dem Bauern zurück. So wird c3 für den Springer frei. [%csl Gc3,Yd4] [%hint Womit schlägst du, damit dein Damenspringer sein Feld bekommt?] }
+7... Nc6 { Schwarz greift den Einzelbauern an. [%cal Rc6d4] }
+8. Nc3 { Darauf hast du gewartet: Der Springer greift die Dame an und gewinnt Zeit. [%cal Gc3d5] [%hint c3 ist frei. Wen kann der Springer von dort jagen?] }
+8... Qd6 { Die Dame weicht aus und bleibt auf der d-Linie. [%cal Rd6d4] }
+9. Bd3 { Der Läufer zielt nach h7. Dort wird Schwarz bald rochieren. [%cal Gd3h7] [%hint Von welchem Feld zielt dein Läufer auf den Königsflügel?] }
 9... Be7 { Schwarz macht die Rochade frei. }
-10. O-O { Dann Tc1, De2 und d5 als Durchbruch. [%cal Gd4d5] [%hint Rochiere.] }
+10. O-O { Erst der König. Der Vorstoß d5 braucht Türme und Dame dahinter. [%hint Was fehlt noch, bevor du in der Mitte etwas unternimmst?] }
+( 10. d5?! { Zu früh: 10...Sxd5 11.Sxd5 exd5, und dein Bauer ist weg. } )
 10... O-O { Schwarz ist sicher. }
 *

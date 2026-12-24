@@ -1,28 +1,31 @@
 [Event "Alapin: 2...Sf6 5...Sc6"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
-2. c3 { Die Alapin-Variante: Du bereitest d4 vor und kannst dort mit dem c-Bauern zurücknehmen. [%cal Gc3d4,Gd2d4] [%hint Bereite d4 mit einem Flügelbauern vor.] }
-2... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
-3. e5 { Du jagst den Springer. Droht: exf6. [%cal Ge5f6] [%hint Greif den Springer mit dem e-Bauern an.] }
-3... Nd5 { Der Springer steht in der Mitte, c4 kann ihn später jagen. }
-4. d4 { Zentrum, der Springer auf d5 wird später gejagt. [%hint Besetze das Zentrum.] }
-4... cxd4 { Schwarz tauscht. }
-5. Nf3 { Entwickeln, der Bauer d4 kommt zurück. [%hint Entwickle den Königsspringer.] }
-5... Nc6 { Schwarz stützt d4 und greift e5 an. }
-6. Bc4 { Dein Läufer greift den Sd5 an. [%cal Gc4d5] [%hint Greif den Springer auf d5 an.] }
-6... Nb6 { Der Springer jagt deinen Läufer. Droht: Sxc4. [%cal Rb6c4] }
-7. Bb3 { Der Läufer bleibt auf der Diagonale a2-g8. [%cal Gb3f7] [%hint Weiche mit dem Läufer aus, bleib auf der Diagonale.] }
-( 7. Bxf7+?? { 7...Kxf7 nimmt den Läufer, und dir fehlt der Angriff. Zieh ihn mit 7.Lb3 zurück. [%cal Re8f7] } )
-7... d5 { Schwarz schließt deine Diagonale nach f7. }
-8. exd6 { En passant: Die Stellung öffnet sich. [%hint Schlag im Vorbeigehen.] }
-8... Qxd6 { Schwarz nimmt zurück und deckt d4. }
-9. O-O { Dein König ist sicher. Du hast Entwicklung für den Bauern. [%cal Gf1e1] [%hint Bring den König in Sicherheit.] }
-9... Be6 { Schwarz bietet den Läufertausch an. }
-10. Bxe6 { Du tauschst und holst danach d4 zurück. [%cal Gf3d4] [%hint Schlag den Läufer mit dem Läufer.] }
+1. e4 { Du nimmst die Mitte. Dame und Läufer bekommen Wege. [%hint Welcher Bauer öffnet Dame und Läufer zugleich?] }
+1... c5 { Schwarz bekämpft d4 von der Seite. Zieht dort dein Bauer hin, will er ihn tauschen. [%cal Rc5d4] }
+2. c3 { Zuerst c3, dann d4: Nach ...cxd4 schlägt ein Bauer zurück, und zwei Mittelbauern bleiben. [%cal Gc3d4,Gd2d4] [%hint Was brauchst du, damit nach d4 ein Bauer zurückschlagen kann?] }
+2... Nf6 { Schwarz greift e4 an. Wegen c3 kann dein Springer den Bauern nicht decken. [%cal Rf6e4] [%csl Yc3] }
+3. e5 { Statt zu decken, ziehst du vor und jagst den Springer. [%cal Ge5f6] [%hint Decken geht schlecht. Wie greifst du den Angreifer an?] }
+( 3. d3 { Auch gut: ruhig decken, aber ohne großes Zentrum. } )
+3... Nd5 { Auf d5 steht der Springer fest, weil kein Sc3 ihn tauschen kann. [%csl Yc3] }
+4. d4 { Die Mitte steht: d4 stützt e5, und c3 stützt d4. [%cal Gc3d4,Gd4e5] [%hint Wie stützt du den vorgerückten Bauern e5?] }
+4... cxd4 { Schwarz bricht deine Kette an der Basis. }
+5. Nf3 { Erst entwickeln, d4 läuft nicht weg. Du entscheidest später, womit du zurückschlägst. [%cal Gf3d4,Gf3e5] [%hint Musst du sofort zurückschlagen? Entwickle lieber etwas.] }
+( 5. cxd4 { Auch gut: sofort zurücknehmen. } )
+5... Nc6 { Schwarz greift e5 an und hält d4 fest. [%cal Rc6e5] }
+6. Bc4 { Der Läufer greift den Sd5 an, die Stütze von Schwarz in der Mitte. [%cal Gc4d5] [%hint Welche schwarze Figur steht in der Mitte? Befrage sie.] }
+6... Nb6 { Der Springer weicht aus und greift den Läufer an. [%cal Rb6c4] }
+7. Bb3 { Der Läufer bleibt auf der Diagonale nach f7. [%cal Gb3f7] [%hint Weiche aus, aber bleib auf der Diagonale nach f7.] }
+( 7. Bxf7+?? { 7...Kxf7 nimmt den Läufer, und du hast keinen Angriff dafür. Zieh ihn mit 7.Lb3 zurück. [%cal Re8f7] } )
+7... d5 { Schwarz sperrt die Diagonale zu f7. [%cal Rd5b3] }
+8. exd6 { Im Vorbeigehen: Du öffnest die Mitte, solange Schwarz noch nicht rochiert hat. [%hint Der Bauer d5 kam zwei Felder. Was darfst du jetzt?] }
+8... Qxd6 { Die Dame nimmt zurück und deckt den Bauern d4. [%cal Rd6d4] }
+9. O-O { Der Bauer d4 läuft nicht weg. Erst bringst du den König in Sicherheit. [%hint Musst du den Bauern sofort holen, oder geht etwas Dringenderes?] }
+9... Be6 { Schwarz bietet den Tausch an, um deinen starken Läufer loszuwerden. [%cal Re6b3] }
+10. Bxe6 { Du tauschst. Danach ist d4 schwächer gedeckt, und du holst den Bauern. [%cal Gf3d4] [%hint Welcher Tausch hilft dir, d4 zurückzuholen?] }
+( 10. Na3 { Auch gut: Du entwickelst und lässt den Läufer stehen. } )
 10... Qxe6 { Schwarz nimmt zurück. }
-11. Nxd4 { Bauer zurück, mit Tempo. [%hint Nimm auf d4 mit dem Springer.] }
+11. Nxd4 { Der Bauer ist zurück. [%hint Welcher Bauer fehlt dir noch? Hol ihn.] }
 11... Nxd4 { Schwarz tauscht. }
-12. Qxd4 { Freies Spiel, die Dame steht zentral. [%hint Nimm mit der Dame zurück.] }
+12. Qxd4 { Die Dame steht zentral, und die d-Linie ist offen für deinen Turm. [%cal Gf1d1] [%hint Womit nimmst du zurück, damit du zentral stehst?] }
 *

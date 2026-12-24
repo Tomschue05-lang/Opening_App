@@ -1,31 +1,91 @@
-> Erst c3, dann d4: Du willst mit einem Bauern zurücknehmen und das große Zentrum behalten, statt in die offenen Sizilianer zu gehen.
+> Erst c3, dann d4: Ein Bauer schlägt zurück, die Mitte bleibt. Dafür fehlt deinem Springer das Feld c3, bis der Bauer dort weg ist.
 
-## Die Idee
-Mit 2.c3 umgehst du die schärfsten Sizilianer. Nach d4 und ...cxd4 nimmt der c-Bauer zurück, du hast zwei Bauern im Zentrum. Schwarz antwortet meist mit 2...d5 oder 2...Sf6 und greift e4 sofort an. Oft entsteht eine Isolani-Stellung, in der du aktive Figuren gegen einen schwachen Bauern hast.
+## Schritt 1: c3 bereitet d4 vor
+Nach ...cxd4 schlägt dein c-Bauer zurück. So behältst du zwei Bauern in der Mitte oder wenigstens einen auf d4.
 
 ```brett
 züge: 1.e4 c5 2.c3
-pfeile: [%cal Gd2d4,Gc3d4,Rd7d5,Rg8f6] [%csl Yd4]
-text: c3 bereitet d4 vor. Schwarz greift e4 meist sofort mit ...d5 oder ...Sf6 an.
+pfeile: [%cal Gd2d4,Gc3d4] [%csl Yd4]
+text: c3 stützt den Zug d4.
 ```
 
-## Bauernhebel
-- **d2-d4**: das Ziel von 2.c3, du holst dir das Zentrum.
-- **e4-e5**: Gegen 2...Sf6 vertreibst du den Springer, er steht auf d5 gut, aber du hast Raum.
-- **c3xd4**: Nimm mit dem Bauern zurück, dann hast du e4/d4 oder einen Isolani auf d4.
-- Schwarz spielt **...d5** und **...cxd4**, um das Zentrum aufzulösen.
+## Der Preis: c3 ist besetzt
+Dein Sb1 kann nicht nach c3. Deshalb greift Schwarz sofort mit ...d5 oder ...Sf6 an.
 
 ```brett
-züge: 1.e4 c5 2.c3 Nf6 3.e5 Nd5 4.d4 cxd4 5.Nf3
-pfeile: [%cal Gc3d4,Gf1c4] [%csl Ye5,Yd5]
-text: Gegen 2...Sf6: Raum mit e5, dann nimmst du mit dem c-Bauern zurück und greifst den Springer d5 an.
+züge: 1.e4 c5 2.c3 d5 3.exd5 Qxd5
+pfeile: [%csl Yc3]
+text: Kein Sc3 jagt die Dame.
 ```
 
-## Wichtige Felder
-- **d4**: das Herz der Alapin-Idee.
-- **e5**: Vorposten für den Bauern oder einen Springer.
-- **d5**: Feld des schwarzen Springers und Blockadefeld gegen deinen Isolani.
-- **c3**: Weil der Bauer dort steht, entwickelt sich dein Springer über a3 oder d2.
+## Schritt 2: c3 wird wieder frei
+Sobald du mit dem c-Bauern auf d4 nimmst, darf der Springer nach c3. Oft gewinnt er dort sofort Zeit.
+
+```brett
+züge: 1.e4 c5 2.c3 d5 3.exd5 Qxd5 4.d4 Nf6 5.Nf3 e6 6.Be3 cxd4 7.cxd4 Nc6 8.Nc3
+pfeile: [%cal Gc3d5]
+text: Jetzt greift der Springer die Dame an.
+```
+
+## Gegen 2...Sf6: vorbei statt decken
+e5 jagt den Springer nach d5. Danach stützt d4 deinen Bauern e5.
+
+```brett
+züge: 1.e4 c5 2.c3 Nf6 3.e5 Nd5 4.d4
+pfeile: [%cal Gd4e5,Gc3d4]
+text: Eine Kette von c3 über d4 nach e5.
+```
+
+## Was wäre, wenn du sofort Le2 spielst?
+Nach 4...Sf6 ziehst du zuerst Sf3. Geht der Lf1 zu früh weg, hängt g2.
+
+```brett
+züge: 1.e4 c5 2.c3 d5 3.exd5 Qxd5 4.d4 Nf6 5.Be2
+pfeile: [%cal Rd5g2]
+text: 5...Dxg2 kostet dich den Bauern.
+```
+
+## Was wäre, wenn du auf d4 mit dem Springer nimmst?
+In der Stellung nach 6...cxd4 gehört der c-Bauer nach d4. Sonst öffnet sich die Diagonale nach g2.
+
+```brett
+züge: 1.e4 c5 2.c3 d5 3.exd5 Qxd5 4.d4 Nc6 5.Nf3 Bg4 6.Be2 cxd4 7.Nxd4
+pfeile: [%cal Rd5g2]
+text: 7...Dxg2 greift auch den Turm an.
+```
+
+## Der Einzelbauer d4
+Er gibt dir Raum, offene Linien und Angriff am Königsflügel. Im Endspiel wird er schwach, also tausche nicht ohne Grund.
+
+```brett
+züge: 1.e4 c5 2.c3 d5 3.exd5 Qxd5 4.d4 Nf6 5.Nf3 e6 6.Be3 cxd4 7.cxd4 Nc6 8.Nc3 Qd6 9.Bd3
+pfeile: [%cal Gd3h7] [%csl Yd4]
+text: Der Bauer d4 hält die Mitte, der Läufer zielt auf h7.
+```
+
+## Wenn die Mitte zu ist
+Gegen 2...e6, 2...e5 und 2...g6 bleibt oft kein Einzelbauer. Du nimmst Raum und suchst den passenden Hebel.
+
+```brett
+züge: 1.e4 c5 2.c3 e6 3.d4 d5 4.e5 Nc6 5.Nf3 Qb6 6.a3 c4 7.Nbd2 Na5 8.Be2 Bd7 9.O-O
+pfeile: [%cal Ga1b1,Gb2b4]
+text: Tb1 bereitet b4 vor.
+```
+
+## Welcher Plan wann?
+- **2...d5:** d4, entwickeln, nach ...cxd4 mit Sc3 die Dame jagen.
+- **2...Sf6:** e5, d4 und den Sd5 mit dem Läufer befragen.
+- **2...Sc6 oder 2...d6:** d4 bauen und mit dem Bauern zurücknehmen.
+- **Geschlossene Mitte:** Raum nutzen, mit b4 oder c4 weitermachen.
+
+## Was der Gegner will
+Schwarz drückt auf d4 und e5 und hofft auf einen schwachen Bauern. ...Lg4 fesselt den Sf3, ...cxd4 lässt d4 allein.
+
+```brett
+züge: 1.e4 c5 2.c3 d5 3.exd5 Qxd5 4.d4 Nc6 5.Nf3 Bg4
+pfeile: [%cal Rg4d1,Rc6d4]
+text: Die Fesselung nimmt d4 den Verteidiger.
+```
 
 ## Stärken
 - Weniger Theorie als in den offenen Sizilianern.
@@ -36,11 +96,6 @@ text: Gegen 2...Sf6: Raum mit e5, dann nimmst du mit dem c-Bauern zurück und gr
 - Der Damenspringer hat das Feld c3 nicht.
 - Gegen genaues Spiel gleicht Schwarz leicht aus.
 - Nach Figurentausch wird ein Isolani auf d4 zum Ziel.
-
-## Langfristige Chancen
-- Mit Isolani: Angriff am Königsflügel mit Ld3, Dd3 oder Dc2 und Se5.
-- Ohne Isolani: Raumvorteil durch e5 und ein Angriff gegen den König.
-- Ein starker Springer auf e5 ist oft entscheidend.
 
 ## Risiken
 - Tausche mit einem Isolani nicht unnötig Figuren, sonst wird der Bauer d4 im Endspiel schwach.

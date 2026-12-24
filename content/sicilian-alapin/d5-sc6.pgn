@@ -1,25 +1,27 @@
 [Event "Alapin: 2...d5 4...Sc6"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
-2. c3 { Die Alapin-Variante: Du bereitest d4 vor und kannst dort mit dem c-Bauern zurücknehmen. [%cal Gc3d4,Gd2d4] [%hint Bereite d4 mit einem Flügelbauern vor.] }
-2... d5 { Schwarz greift e4 sofort an. Droht: dxe4. [%cal Rd5e4] }
-3. exd5 { Du tauschst und lockst die Dame heraus. [%hint Schlag den Bauern mit einem Bauern.] }
-3... Qxd5 { Schwarz nimmt zurück. Dein c3 verhindert Sc3 vorerst. }
-4. d4 { Du nimmst die Mitte. [%cal Gd4c5] [%hint Besetze das Zentrum.] }
-4... Nc6 { Schwarz greift d4 an. }
-5. Nf3 { Du stützt d4. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
-5... Bg4 { Schwarz fesselt den Sf3 und greift d4 an. }
-6. Be2 { Du löst die Fesselung und machst die Rochade frei. [%cal Ge1g1] [%hint Entwickle den weißfeldrigen Läufer.] }
-6... cxd4 { Schwarz tauscht. }
-7. cxd4 { Du nimmst zurück und drohst Sc3 mit Tempo. [%cal Gb1c3] [%hint Nimm mit einem Bauern zurück.] }
-( 7. Nxd4? { 7...Dxg2 nimmt den Bauern und greift den Turm h1 an. Mit 7.cxd4 bleibt g2 durch den Sf3 abgeschirmt. [%cal Rd5g2] } )
+1. e4 { Du nimmst die Mitte. Dame und Läufer bekommen Wege. [%hint Welcher Bauer öffnet Dame und Läufer zugleich?] }
+1... c5 { Schwarz bekämpft d4 von der Seite. Zieht dort dein Bauer hin, will er ihn tauschen. [%cal Rc5d4] }
+2. c3 { Zuerst c3, dann d4: Nach ...cxd4 schlägt ein Bauer zurück, und zwei Mittelbauern bleiben. [%cal Gc3d4,Gd2d4] [%hint Was brauchst du, damit nach d4 ein Bauer zurückschlagen kann?] }
+2... d5 { Schwarz nutzt den Preis von c3: Dein Springer kann die Dame nicht von c3 jagen. [%cal Rd5e4] [%csl Yc3] }
+3. exd5 { Du tauschst. Schwarz muss mit der Dame früh heraus oder auf seinen Bauern warten. [%hint Dein Bauer e4 ist angegriffen. Wie löst du die Spannung?] }
+3... Qxd5 { Die Dame steht mitten auf dem Brett und vorerst sicher, denn c3 ist besetzt. [%csl Yc3] }
+4. d4 { Dafür war c3 da: Du baust die Mitte. Tauscht Schwarz auf d4, wird c3 wieder frei. [%cal Gc3d4] [%hint Was hat dein zweiter Zug vorbereitet?] }
+( 4. Nf3 { Auch gut: Du entwickelst erst und spielst d4 danach. } )
+4... Nc6 { Schwarz greift sofort d4 an. [%cal Rc6d4] }
+5. Nf3 { Der Springer deckt d4. [%cal Gf3d4] [%hint Welche Figur deckt d4 und entwickelt sich dabei?] }
+5... Bg4 { Schwarz fesselt den Sf3 an die Dame und nimmt d4 den Verteidiger. [%cal Rg4d1,Rc6d4] }
+6. Be2 { Du hebst die Fesselung auf und kannst rochieren. [%cal Ge2f3,Ge1g1] [%hint Der Sf3 hängt an der Dame. Wie löst du ihn?] }
+6... cxd4 { Schwarz tauscht, damit d4 allein steht. [%csl Yd4] }
+7. cxd4 { Mit dem Bauern zurück: Die Mitte bleibt, und c3 wird frei. [%csl Gc3] [%hint Welches Schlagen macht c3 für den Springer frei?] }
+( 7. Nxd4? { 7...Dxg2 nimmt den Bauern und greift den Th1 an. Der Sf3 hielt die Diagonale zu. [%cal Rd5g2] } )
 7... e6 { Schwarz stützt die Dame und öffnet dem Lf8 den Weg. }
-8. Nc3 { Du entwickelst mit Angriff auf die Dame. Droht: Sxd5. [%cal Gc3d5] [%hint Greif die Dame mit dem Springer an.] }
-8... Qa5 { Die Dame weicht aus und schaut auf den Sc3. }
-9. O-O { Dein König ist sicher. Droht: d5. [%cal Gd4d5] [%hint Bring den König in Sicherheit.] }
-9... Nf6 { Schwarz kontrolliert d5. }
-10. h3 { Frag den Läufer, dann Le3 und a3. [%cal Gh3g4] [%hint Stell dem Läufer auf g4 eine Frage.] }
-10... Bh5 { Schwarz hält die Fesselung. }
+8. Nc3 { Jetzt jagt der Springer die Dame, und du gewinnst die Zeit zurück. [%cal Gc3d5] [%hint c3 ist frei. Wen greifst du von dort an?] }
+8... Qa5 { Die Dame weicht aus und fesselt den Sc3 an deinen König. [%cal Ra5e1] }
+9. O-O { Die Rochade löst die Fesselung. Jetzt ist der Sc3 wieder beweglich. [%hint Der Sc3 ist gefesselt. Welcher Zug befreit ihn und sichert den König?] }
+9... Nf6 { Schwarz kontrolliert d5 und entwickelt sich. [%cal Rf6d5] }
+10. h3 { Du fragst den Läufer: Tauscht er auf f3, hilft dein Le2. [%cal Gh3g4,Ge2f3] [%hint Was fragst du den Läufer, der auf f3 schielt?] }
+( 10. Be3 { Auch gut: Du deckst d4 noch einmal. } )
+10... Bh5 { Schwarz behält den Läufer. [%cal Rh5f3] }
 *

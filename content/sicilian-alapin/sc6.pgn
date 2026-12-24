@@ -1,23 +1,25 @@
 [Event "Alapin: 2...Sc6"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
-2. c3 { Die Alapin-Variante: Du bereitest d4 vor und kannst dort mit dem c-Bauern zurücknehmen. [%cal Gc3d4,Gd2d4] [%hint Bereite d4 mit einem Flügelbauern vor.] }
-2... Nc6 { Schwarz kontrolliert d4. }
-3. d4 { Du nimmst die Mitte trotzdem. [%cal Gd4c5] [%hint Greif die gegnerischen Bauern mit dem d-Bauern an.] }
-3... d5 { Schwarz greift e4 an. }
-4. exd5 { Du tauschst und lockst die Dame heraus. Droht: dxc6. [%cal Gd5c6] [%hint Schlag den Bauern mit einem Bauern.] }
-4... Qxd5 { Schwarz nimmt zurück und greift d4 an. }
-5. Nf3 { Du stützt d4. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
-5... cxd4 { Schwarz tauscht. }
-6. cxd4 { Du nimmst zurück und drohst Sc3 mit Tempo. [%cal Gb1c3] [%hint Nimm mit einem Bauern zurück.] }
-6... e5 { Schwarz greift d4 ein drittes Mal an. Droht: exd4. [%cal Re5d4] }
-7. Nc3 { Dein Springer greift die Dame an und gewinnt Zeit. [%cal Gc3d5] [%hint Entwickle mit Angriff auf die Dame.] }
-7... Bb4 { Schwarz fesselt den Sc3 und rettet die Dame. }
-8. Bd2 { Du löst die Fesselung. Droht: Sxd5. [%cal Gc3d5] [%hint Entwickle den schwarzfeldrigen Läufer.] }
-8... Bxc3 { Schwarz tauscht deinen Springer. }
-9. Bxc3 { Das Läuferpaar gehört dir. [%hint Nimm mit dem Läufer zurück.] }
-9... e4 { Schwarz jagt den Springer. Droht: exf3. [%cal Re4f3] }
-10. Ne5 { Der Springer springt ins Zentrum und droht Sxc6. [%cal Ge5c6] [%hint Springer ins Zentrum.] }
+1. e4 { Du nimmst die Mitte. Dame und Läufer bekommen Wege. [%hint Welcher Bauer öffnet Dame und Läufer zugleich?] }
+1... c5 { Schwarz bekämpft d4 von der Seite. Zieht dort dein Bauer hin, will er ihn tauschen. [%cal Rc5d4] }
+2. c3 { Zuerst c3, dann d4: Nach ...cxd4 schlägt ein Bauer zurück, und zwei Mittelbauern bleiben. [%cal Gc3d4,Gd2d4] [%hint Was brauchst du, damit nach d4 ein Bauer zurückschlagen kann?] }
+2... Nc6 { Schwarz entwickelt sich und bewacht d4. [%cal Rc6d4] }
+3. d4 { Du setzt d4 trotzdem durch, denn c3 hält den Bauern. [%cal Gc3d4] [%hint Du hast d4 vorbereitet. Traust du dich?] }
+3... d5 { Schwarz greift e4 an. Wieder nutzt er, dass Sc3 fehlt. [%cal Rd5e4] }
+4. exd5 { Du tauschst und lockst die Dame heraus. Der Bauer greift den Sc6 an. [%cal Gd5c6] [%hint e4 ist angegriffen. Wie löst du die Spannung?] }
+( 4. e5 { Auch gut: Du nimmst Raum statt zu tauschen. } )
+4... Qxd5 { Die Dame nimmt zurück und greift d4 mit an. [%cal Rd5d4] }
+5. Nf3 { Der Springer deckt d4. [%cal Gf3d4] [%hint Welche Figur deckt d4 und entwickelt sich?] }
+5... cxd4 { Schwarz tauscht, damit c3 verschwindet und d4 allein steht. }
+6. cxd4 { Mit dem Bauern zurück: c3 ist frei, der Sb1 wartet schon. [%csl Gc3,Yd4] [%hint Womit schlägst du, damit dein Damenspringer sein Feld bekommt?] }
+6... e5 { Schwarz greift d4 mit dem e-Bauern an. [%cal Re5d4] }
+7. Nc3 { Wichtiger als der Bauer ist das Tempo: Du greifst die Dame an. [%cal Gc3d5] [%hint c3 ist frei. Wen jagst du von dort?] }
+7... Bb4 { Schwarz fesselt den Sc3 an deinen König und rettet so die Dame. [%cal Rb4e1] }
+8. Bd2 { Du löst die Fesselung, und der Sc3 droht wieder gegen die Dame. [%cal Gc3d5] [%hint Der Sc3 ist gefesselt. Wie befreist du ihn?] }
+8... Bxc3 { Schwarz tauscht seinen Läufer gegen deinen Springer. }
+9. Bxc3 { Du hast das Läuferpaar. [%hint Womit nimmst du zurück, damit zwei Läufer bleiben?] }
+9... e4 { Schwarz jagt den Sf3. [%cal Re4f3] }
+10. Ne5 { Vorwärts in die Mitte: Der Springer greift den Sc6 an. [%cal Ge5c6] [%hint Dein Springer ist angegriffen. Findet er ein aktives Feld?] }
+( 10. Ng5? { 10...Sf6 11.h4 h6 treibt den Springer an den Rand nach h3. } )
 *
