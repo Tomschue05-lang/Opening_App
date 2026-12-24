@@ -1,23 +1,24 @@
 [Event "English Opening: Gegen ...Sf6 und ...g6: Fianchetto"]
 [Result "*"]
 
-1. c4 { Die Englische Eröffnung: c4 kontrolliert d5. [%hint Kontrolliere d5 mit dem Flügelbauern.] }
-1... Nf6 { Schwarz kontrolliert d5 und e4. }
-2. Nc3 { Der Springer deckt d5 und e4. [%cal Gc3e4] [%hint Entwickle den Damenspringer, er kontrolliert d5 und e4.] }
-2... g6 { Schwarz geht in den Königsindischen Aufbau. }
-3. g3 { Du bereitest Lg2 vor. [%cal Gf1g2] [%hint Bereite das Fianchetto vor.] }
-3... Bg7 { Der Läufer steht auf der langen Diagonale. Zieht der Sf6 weg, wirkt er auf d4 und c3. }
-4. Bg2 { Der Läufer schaut nach d5 und b7. [%cal Gg2d5] [%hint Bring den Läufer auf die lange Diagonale.] }
-4... O-O { Schwarz ist sicher. }
-5. e4 { Das Zentrum: e4 mit dem Bauern c4. [%hint Besetze das Zentrum mit dem Königsbauern.] }
-5... d6 { Schwarz stützt e5 und c5. }
-6. Nge2 { Der Springer geht nach e2 und lässt f2-f4 offen. [%cal Gg1e2] [%hint Der Springer lässt f4 frei und deckt c3.] }
-6... c5 { Schwarz kontrolliert d4. }
-7. O-O { Dein König ist sicher. Dein Plan heißt f4 oder d4. [%cal Gf2f4] [%hint Bring den König in Sicherheit.] }
-7... Nc6 { Schwarz kontrolliert d4. }
-8. d3 { Du festigst e4 und c4 und öffnest dem Lc1 den Weg. [%cal Gc1e3] [%hint Stütze e4 und öffne den Läufer c1.] }
-8... a6 { Schwarz bereitet b5 vor. }
-9. h3 { Du nimmst Schwarz das Feld g4, damit Le3 sicher steht. [%cal Gc1e3] [%hint Nimm dem Läufer g4 weg.] }
-9... Rb8 { Schwarz stützt b5. }
-10. Be3 { Der Läufer deckt d4. [%cal Gc1e3] [%hint Entwickle den Läufer, er deckt d4.] }
+1. c4 { c4 greift d5 von der Seite an. Deine Mittelbauern legst du erst fest, wenn Schwarz sich festlegt. [%cal Gc4d5] [%hint Welches Zentrumsfeld kannst du von der Seite kontrollieren?] }
+1... Nf6 { Schwarz wartet und hält d5 und e4 im Blick. [%cal Rf6d5,Rf6e4] }
+2. Nc3 { Der zweite Angreifer auf d5. Kommt ...d5, kannst du tauschen. [%cal Gc3d5] [%hint Welche Figur kämpft mit c4 zusammen um d5?] }
+2... g6 { Schwarz baut Königsindisch und lässt dir das Zentrum. [%cal Rf8g7] }
+3. g3 { Du antwortest mit dem Fianchetto und kontrollierst d5. [%cal Gf1g2] [%hint Wie stellst du deinen Läufer gegen den Lg7?] }
+3... Bg7 { Der Läufer wartet. Zieht der Sf6, wirkt er auf d4 und c3. }
+4. Bg2 { Der Läufer verstärkt d5. [%cal Gg2d5] [%hint Welche Figur fehlt noch für den Druck auf d5?] }
+4... O-O { Schwarz rochiert. }
+5. e4 { Jetzt steht d5 doppelt unter Kontrolle, und Schwarz bekommt ...d5 kaum noch durch. [%cal Ge4d5] [%hint Womit nimmst du dem Gegner den Vorstoß ...d5?] }
+( 5. d4 { Auch gut: Du nimmst sofort das volle Zentrum. } )
+5... d6 { Schwarz bereitet ...e5 oder ...c5 vor. [%cal Re7e5] }
+6. Nge2 { Über e2 bleibt f4 möglich, und der Lg2 bleibt frei. [%cal Gf2f4] [%hint Wohin kann der Springer, ohne den f-Bauern zu verstellen?] }
+6... c5 { Schwarz greift das Feld d4 an. [%cal Rc5d4] }
+7. O-O { König sicher. Dein Plan heißt f4 oder d4. [%cal Gf2f4] [%hint Was kommt vor dem Angriff im Zentrum?] }
+7... Nc6 { Noch ein Angreifer auf d4. [%cal Rc6d4] }
+8. d3 { Du hältst die Mitte zu, stützt e4 und öffnest den Lc1. [%cal Gd3e4] [%hint Wie stützt du e4, ohne dich festzulegen?] }
+8... a6 { Schwarz bereitet ...b5 vor. [%cal Rb7b5] }
+9. h3 { h3 nimmt Schwarz g4 weg, damit dein Le3 ungestört bleibt. [%cal Gh3g4] [%hint Welches Feld braucht Schwarz, um deinen Läufer zu stören?] }
+9... Rb8 { Der Turm stützt ...b5. [%cal Rb7b5] }
+10. Be3 { Der Läufer deckt d4 und schaut auf c5. [%cal Ge3c5] [%hint Welche Figur verstärkt d4?] }
 *

@@ -1,19 +1,22 @@
 [Event "English Opening: Anglo-Slawisch 1...c6 2.e4 d5"]
 [Result "*"]
 
-1. c4 { Die Englische Eröffnung: c4 kontrolliert d5. [%hint Kontrolliere d5 mit dem Flügelbauern.] }
-1... c6 { Schwarz bereitet d5 vor. }
-2. e4 { Du besetzt das Zentrum. [%hint Besetze das Zentrum mit dem Königsbauern.] }
-2... d5 { Schwarz greift e4 und c4 an. Droht: dxe4. [%cal Rd5e4] }
-3. exd5 { Du tauschst und öffnest. [%hint Tausche und öffne die Mitte.] }
+1. c4 { c4 greift d5 von der Seite an. Deine Mittelbauern legst du erst fest, wenn Schwarz sich festlegt. [%cal Gc4d5] [%hint Welches Zentrumsfeld kannst du von der Seite kontrollieren?] }
+1... c6 { Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. e4 { Du nimmst die Mitte, bevor ...d5 kommt, wie beim Caro-Kann mit Tausch. [%cal Ge4d5] [%hint Wie stärkst du den Griff nach d5?] }
+2... d5 { Schwarz greift e4 und c4 an. [%cal Rd5c4,Rd5e4] }
+3. exd5 { Du tauschst, weil danach die Stellung offen ist und du schneller entwickelst. [%cal Ge4d5] [%hint Welcher Tausch öffnet die Stellung zu deinem Vorteil?] }
 3... cxd5 { Schwarz nimmt zurück. }
-4. cxd5 { Du lockst die Dame heraus. Dein Springer gewinnt gleich Zeit gegen sie. [%cal Gb1c3] [%hint Tausche und gewinne Raum.] }
-4... Nf6 { Schwarz will d5 mit dem Springer nehmen. }
-5. Nc3 { Du deckst d5 und entwickelst. [%cal Gc3d5] [%hint Entwickle den Damenspringer, er kontrolliert d5 und e4.] }
+4. cxd5 { Du hast einen Bauern mehr: Holt ihn die Dame, wird sie zum Ziel. [%cal Gb1c3] [%hint Was kannst du Schwarz wegnehmen, damit er Zeit verliert?] }
+( 4. d4 { Auch gut: die Panow-Struktur mit sofortigem d4. } )
+4... Nf6 { Schwarz will mit dem Springer zurückholen, nicht mit der Dame. [%cal Rf6d5] }
+5. Nc3 { Du deckst deinen Bauern d5 und entwickelst dabei eine Figur. [%cal Gc3d5] [%hint Welche Figur deckt d5 und entwickelt sich gleichzeitig?] }
 5... Nxd5 { Schwarz holt den Bauern zurück. }
-6. Bc4 { Der Läufer greift den Sd5 ein zweites Mal an. Droht: Lxd5. [%cal Gc4d5] [%hint Greif den Sd5 mit dem Läufer an.] }
-6... Nb6 { Der Springer greift deinen Läufer an. Droht: Sxc4. [%cal Rb6c4] }
-7. Bb3 { Der Läufer bleibt auf der Diagonale. [%cal Gb3f7] [%hint Der Läufer bleibt auf der Diagonale.] }
-7... Nc6 { Schwarz entwickelt und kontrolliert d4. }
-8. Nf3 { Du entwickelst und bereitest d4 vor. [%cal Gd2d4] [%hint Entwickle den Königsspringer.] }
+6. Bc4 { Der Läufer greift den Sd5 an und schaut dahinter auf f7. [%cal Gc4d5,Gc4f7] [%hint Wie greifst du den Springer an und zielst auf den König?] }
+( 6. Nf3 { Auch gut: Du entwickelst zuerst den Springer. } )
+6... Nb6 { Der Springer greift deinen Läufer an. [%cal Rb6c4] }
+7. Bb3 { Der Läufer weicht aus und bleibt auf der Diagonale nach f7. [%cal Gb3f7] [%hint Wohin weicht der Läufer, ohne die Diagonale zu verlieren?] }
+( 7. Bxf7+?? { 7...Kxf7 schlägt den Läufer, und 8.Db3+ e6 holt nichts zurück. [%cal Re8f7] } )
+7... Nc6 { Schwarz entwickelt und hält d4 im Blick. [%cal Rc6d4] }
+8. Nf3 { Du entwickelst und bereitest d4 vor. [%cal Gd2d4] [%hint Welcher Springer unterstützt d4?] }
 *

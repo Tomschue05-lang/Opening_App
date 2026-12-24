@@ -1,21 +1,29 @@
 [Event "English Opening: 1...Sf6 2.Sc3 d5 3.cxd5 Sxd5"]
 [Result "*"]
 
-1. c4 { Die Englische Eröffnung: c4 kontrolliert d5. [%hint Kontrolliere d5 mit dem Flügelbauern.] }
-1... Nf6 { Schwarz kontrolliert d5 und e4. }
-2. Nc3 { Du kontrollierst d5 und e4. [%cal Gc3d5] [%hint Entwickle den Damenspringer, er kontrolliert d5 und e4.] }
-2... d5 { Schwarz öffnet sofort die Mitte. Droht: d4 gegen deinen Springer. [%cal Rd5d4] }
-3. cxd5 { Du tauschst einen Seitenbauern gegen einen Mittelbauern. [%cal Gc3d5] [%hint Tausche und gewinne Raum.] }
-3... Nxd5 { Schwarz nimmt zurück. }
-4. g3 { Du bereitest Lg2 mit Druck auf d5 vor. [%cal Gf1g2] [%hint Bereite das Fianchetto vor.] }
-4... g6 { Schwarz stellt den Läufer ebenfalls auf die lange Diagonale. }
-5. Bg2 { Der Läufer drückt auf die Diagonale. [%cal Gg2b7] [%hint Bring den Läufer auf die lange Diagonale.] }
-5... Nb6 { Der Springer weicht dem Druck deines Lg2 aus. }
-6. Nf3 { Du entwickelst und machst die Rochade frei. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
-6... Bg7 { Schwarz schaut nach c3 und b2. }
-7. O-O { Du kommst mit 0-0 sicher heraus. [%hint Bring den König in Sicherheit.] }
-7... O-O { Schwarz ist sicher. }
-8. d3 { Du öffnest dem Lc1 den Weg und nimmst Schwarz e4. [%cal Gc1e3] [%hint Stütze e4 und öffne den Läufer c1.] }
-8... Nc6 { Schwarz kontrolliert d4 und e5. }
-9. a3 { a3 bereitet b4 vor. [%cal Ga2a3] [%hint Bereite den Vorstoß am Damenflügel vor.] }
+1. c4 { c4 greift d5 von der Seite an. Deine Mittelbauern legst du erst fest, wenn Schwarz sich festlegt. [%cal Gc4d5] [%hint Welches Zentrumsfeld kannst du von der Seite kontrollieren?] }
+1... Nf6 { Schwarz wartet und hält d5 und e4 im Blick. [%cal Rf6d5,Rf6e4] }
+2. Nc3 { Der zweite Angreifer auf d5. Kommt ...d5, kannst du tauschen. [%cal Gc3d5] [%hint Welche Figur kämpft mit c4 zusammen um d5?] }
+2... d5 { Schwarz fordert das Feld sofort. Dafür muss später eine Figur zurückschlagen. [%cal Rd5c4] }
+3. cxd5 { Jetzt tauschen: Die schwarze Figur auf d5 wird dein Ziel, und du behältst zwei Mittelbauern. [%cal Gc3d5] [%hint Was passiert, wenn Schwarz mit einer Figur zurückschlagen muss?] }
+( 3. Nf3? { 3...d4 vertreibt deinen Sc3 zurück nach b1. [%csl Rc3] } )
+( 3. e3 { Auch gut: ruhig, aber 3...e5 gibt Schwarz viel Raum. } )
+( 3. d4 { Auch gut: Du gehst ins Damengambit über. } )
+3... Nxd5 { Schwarz nimmt zurück. Der Springer steht auf der Diagonale deines künftigen Lg2. }
+4. g3 { Der Läufer soll nach g2: Von dort drückt er auf d5 und weiter bis b7. [%cal Gf1g2] [%hint Wo wirkt dein Königsläufer am stärksten gegen d5?] }
+( 4. e4 { Auch gut: Du nimmst die Mitte sofort, Schwarz tauscht auf c3 oder springt nach b4. } )
+4... g6 { Schwarz stellt seinen Läufer nach g7, gegen deinen Damenflügel. [%cal Rf8g7] }
+5. Bg2 { Der Läufer greift den Sd5 an. Schwarz muss reagieren. [%cal Gg2d5] [%hint Welche Figur sollte jetzt Druck auf den Springer machen?] }
+5... Nb6 { Der Springer weicht aus. Schwarz hat dafür Zeit verbraucht. }
+6. Nf3 { Du entwickelst, kontrollierst d4 und machst die Rochade frei. [%cal Gf3d4] [%hint Welches Feld im Zentrum ist noch offen?] }
+( 6. d3 { Auch gut: Du hältst den Lg2 offen und entwickelst den Springer später. } )
+6... Bg7 { Der Läufer schaut auf c3 und dahinter b2. [%cal Rg7c3] }
+7. O-O { Dein König ist sicher, bevor du am Damenflügel loslegst. [%hint Was fehlt noch, bevor du Bauern bewegst?] }
+7... O-O { Schwarz bringt auch seinen König in Sicherheit. }
+8. d3 { Du nimmst Schwarz das Feld e4 und öffnest dem Lc1 den Weg. [%cal Gd3e4] [%hint Welches Feld darf kein schwarzer Springer bekommen?] }
+( 8. d4 { Auch gut: Du nimmst mehr Raum, gibst aber eine Angriffsmarke her. } )
+8... Nc6 { Schwarz will mit ...e5 das Zentrum besetzen. [%cal Re7e5] }
+9. a3 { a3 nimmt Schwarz das Feld b4. Dein Vorstoß b4 folgt erst, wenn Ld2 den Sc3 deckt. [%cal Gb2b4] [%hint Wie bereitest du Raum am Damenflügel vor?] }
+( 9. b4?? { Sofort geht das nicht: Ohne b2 ist der Sc3 ungedeckt, und ...Lxc3 schlägt ihn. [%cal Rg7c3] } )
+( 9. Be3 { Auch gut: Der Läufer greift den Sb6 an. } )
 *

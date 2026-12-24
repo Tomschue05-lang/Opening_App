@@ -1,21 +1,24 @@
 [Event "English Opening: 2.Sc3 Sf6 3.g3 d5: Springer nach c7"]
 [Result "*"]
 
-1. c4 { Die Englische Eröffnung: c4 kontrolliert d5. [%hint Kontrolliere d5 mit dem Flügelbauern.] }
-1... c5 { Schwarz kontrolliert d4, eine symmetrische Stellung. }
-2. Nc3 { Du kontrollierst d5 und e4. [%cal Gc3d5] [%hint Entwickle den Damenspringer, er kontrolliert d5 und e4.] }
-2... Nf6 { Schwarz kontrolliert d5 und e4. }
-3. g3 { Du bereitest Lg2 vor. [%cal Gf1g2] [%hint Bereite das Fianchetto vor.] }
-3... d5 { Schwarz öffnet die Mitte. Droht: d4. [%cal Rd5d4] }
-4. cxd5 { Du tauschst und öffnest deinem Läufer die Diagonale. [%cal Gc3d5] [%hint Tausche und gewinne Raum.] }
+1. c4 { c4 greift d5 von der Seite an. Deine Mittelbauern legst du erst fest, wenn Schwarz sich festlegt. [%cal Gc4d5] [%hint Welches Zentrumsfeld kannst du von der Seite kontrollieren?] }
+1... c5 { Schwarz spiegelt und nimmt d4 ins Visier. [%cal Rc5d4] }
+2. Nc3 { Du greifst nach d5. Mit dem Bauern auf c5 kann Schwarz es nicht mit ...c6 decken. [%cal Gc3d5] [%hint Welches Feld kann Schwarz nach ...c5 schwerer decken?] }
+2... Nf6 { Schwarz deckt d5 und e4. }
+3. g3 { Der Läufer soll nach g2 und gegen d5 wirken. [%cal Gf1g2] [%hint Wo wirkt dein Königsläufer gegen d5?] }
+3... d5 { Schwarz öffnet sofort, bevor dein Lg2 steht. Droht: ...d4. [%cal Rd5d4] }
+4. cxd5 { Du tauschst, bevor ...d4 kommt, und öffnest dem Lg2 die Diagonale. [%cal Gc3d5] [%hint Wie nimmst du die Gefahr ...d4 weg?] }
 4... Nxd5 { Schwarz nimmt zurück. }
-5. Bg2 { Der Läufer drückt auf die Diagonale. [%cal Gg2b7] [%hint Bring den Läufer auf die lange Diagonale.] }
-5... Nc7 { Der Springer schützt sich vor deinem Lg2 und schaut nach d5 und e6. }
-6. Nf3 { Du entwickelst und kontrollierst d4 und e5. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
+5. Bg2 { Der Läufer greift den Sd5 an. [%cal Gg2d5] [%hint Welche Figur setzt den Springer jetzt unter Druck?] }
+5... Nc7 { Der Springer weicht nach c7 und deckt d5 und e6. [%cal Rc7d5] }
+6. Nf3 { Du entwickelst und hältst d4 und e5 im Blick. [%cal Gf3d4] [%hint Welches Feld im Zentrum fehlt noch?] }
+( 6. Qb3 { Auch gut: Die Dame drückt sofort auf b7. } )
 6... Nc6 { Schwarz verhindert d4. }
-7. O-O { Dein König ist sicher. [%cal Ga2a3] [%hint Bring den König in Sicherheit.] }
-7... e5 { Schwarz baut eine feste Mitte, lässt aber d5 frei. [%csl Gd5] }
-8. d3 { Du öffnest dem Lc1 den Weg. Später greifst du c5 an. [%cal Gc1e3] [%hint Stütze e4 und öffne den Läufer c1.] }
+7. O-O { König sicher, als Nächstes d3. [%hint Was kommt vor dem Plan?] }
+7... e5 { Schwarz baut eine feste Mitte mit ...c5 und ...e5, aber d5 kann kein schwarzer Bauer mehr decken. [%csl Yd5] }
+8. d3 { d3 öffnet dem Lc1 den Weg und stützt e4 und c4. [%cal Gc1e3] [%hint Wie befreist du deinen Damenläufer ohne Risiko?] }
+( 8. Nxe5?? { 8...Sxe5 nimmt den Springer, und das Schach auf a4 holt ihn nicht zurück. [%cal Rc6e5] } )
 8... Be7 { Schwarz macht die Rochade frei. }
-9. Be3 { Der Läufer deckt d4. [%cal Gc1e3] [%hint Entwickle den Läufer, er deckt d4.] }
+9. Be3 { Der Läufer greift c5 an und deckt d4. [%cal Ge3c5] [%hint Welche Figur kann den Bauern c5 angreifen?] }
+( 9. Nd2 { Auch gut: Der Springer geht Richtung c4, gegen e5. } )
 *

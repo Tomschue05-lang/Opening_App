@@ -1,24 +1,26 @@
 [Event "English Opening: Abtausch nach 1...e6 mit 5.Lg5"]
 [Result "*"]
 
-1. c4 { Die Englische Eröffnung: c4 kontrolliert d5. [%hint Kontrolliere d5 mit dem Flügelbauern.] }
-1... e6 { Schwarz bereitet ...d5 vor und öffnet dem Läufer den Weg. [%cal Rd7d5] }
-2. Nc3 { Der Springer nimmt d5 und e4 ins Visier. [%cal Gc3d5,Gc3e4] [%hint Entwickle die Figur, die d5 beobachtet.] }
+1. c4 { c4 greift d5 von der Seite an. Deine Mittelbauern legst du erst fest, wenn Schwarz sich festlegt. [%cal Gc4d5] [%hint Welches Zentrumsfeld kannst du von der Seite kontrollieren?] }
+1... e6 { Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. Nc3 { Du hältst d5 und e4 im Blick. [%cal Gc3d5] [%hint Welche Figur beobachtet d5?] }
 2... d5 { Schwarz nimmt die Mitte. }
-3. cxd5 { Du tauschst den Flügelbauern gegen einen Zentrumsbauern. [%csl Yd5] [%hint Löse die Spannung im Zentrum auf.] }
-3... exd5 { Schwarz nimmt zurück und öffnet dem Lc8 den Weg. }
-4. d4 { Dein Bauer besetzt das Zentrum und befreit den Lc1. [%cal Gd4e5] [%hint Stell den zweiten Bauern ins Zentrum.] }
-( 4. g3? { Schwarz zieht ...d4, und dein Springer muss weichen. } )
-4... Nf6 { Schwarz deckt d5. }
-5. Bg5 { Der Läufer fesselt den Sf6 an die Dame. [%cal Gg5f6] [%hint Fessle den Verteidiger von d5.] }
-( 5. Nf3 )
+3. cxd5 { Du tauschst, bevor Schwarz sich mit ...c6 festsetzt, und legst die Struktur fest. [%cal Gc3d5] [%hint Wie klärst du die Mitte zu deinen Gunsten?] }
+3... exd5 { Schwarz nimmt mit dem Bauern zurück, der Lc8 wird frei. }
+4. d4 { Du gehst ins Damengambit: Dein d-Bauer stützt die Mitte, der Lc1 kommt frei. [%cal Gd4e5] [%hint Womit ergänzt du dein Zentrum?] }
+( 4. g3?! { 4...d4 vertreibt deinen Springer. [%cal Rd5d4] } )
+4... Nf6 { Schwarz deckt d5. [%cal Rf6d5] }
+5. Bg5 { Der Sf6 deckt d5. Du fesselst ihn an die Dame. [%cal Gg5f6] [%hint Welchen Verteidiger von d5 kannst du fesseln?] }
+( 5. Nf3 { Auch gut: Du entwickelst zuerst den Springer. } )
 5... Be7 { Schwarz löst die Fesselung. }
-6. e3 { So stützt du d4 und öffnest den Lf1. [%cal Ge3d4] [%hint Mach Platz für deinen Königsläufer.] }
-6... O-O { Schwarz ist sicher. }
-7. Bd3 { Von hier schaut der Läufer auf h7. [%cal Gd3h7] [%hint Such die Diagonale zum schwarzen Königsflügel.] }
-7... c6 { Schwarz stützt d5. Du planst den Minderheitsangriff mit b4-b5. [%cal Gb2b4] }
-8. Qc2 { Dame und Läufer bilden eine Batterie gegen h7. [%cal Gd3h7] [%hint Stell die Dame hinter deinen Läufer.] }
-( 8. Nge2 )
-8... h6 { Schwarz fragt den Läufer. Droht: hxg5. [%cal Rh6g5] }
-9. Bh4 { Der Läufer bleibt am Sf6 dran. [%cal Gh4f6] [%hint Weich aus, aber behalte den Druck.] }
+6. e3 { e3 stützt d4 und öffnet den Lf1. [%cal Ge3d4] [%hint Wie kommt dein Königsläufer ins Spiel?] }
+6... O-O { Schwarz rochiert. }
+7. Bd3 { Von d3 aus schaut der Läufer auf h7, den schwarzen König. [%cal Gd3h7] [%hint Welche Diagonale zeigt zum schwarzen König?] }
+7... c6 { Schwarz stützt d5. Du kannst später mit b4 und b5 am Damenflügel drücken. [%cal Gb2b4] }
+8. Qc2 { Dame und Läufer zielen gemeinsam auf h7. [%cal Gc2h7] [%hint Wer unterstützt deinen Läufer gegen h7?] }
+( 8. Nge2 { Auch gut: Du entwickelst und bereitest die Rochade vor. } )
+8... h6 { Schwarz fragt den Läufer. [%cal Rh6g5] }
+9. Bh4 { Der Läufer bleibt auf der Fesselung: Sf6 steht weiter vor der Dame. [%cal Gh4f6] [%hint Wie weichst du aus und behältst den Druck?] }
+( 9. Bf4 { Auch gut: Der Läufer sucht eine freie Diagonale. } )
+( 9. Bxf6 { Auch gut: Du tauschst und nimmst den Verteidiger von d5. } )
 *

@@ -1,23 +1,26 @@
 [Event "English Opening: Umgekehrtes Sizilianisch: 4.g3"]
 [Result "*"]
 
-1. c4 { Die Englische Eröffnung: c4 kontrolliert d5. [%hint Kontrolliere d5 mit dem Flügelbauern.] }
-1... e5 { Schwarz nimmt die Mitte. Es ist ein Sizilianer mit vertauschten Farben und einem Zug mehr für dich. }
-2. Nc3 { Du kontrollierst d5 und e4. [%cal Gc3d5] [%hint Entwickle den Damenspringer, er kontrolliert d5 und e4.] }
-2... Nf6 { Schwarz kontrolliert d5 und e4. }
-3. Nf3 { Du greifst e5 an. Droht: Sxe5. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
-3... Nc6 { Schwarz deckt e5. }
-4. g3 { Du bereitest Lg2 mit Blick auf d5 vor. [%cal Gf1g2] [%hint Bereite das Fianchetto vor.] }
-4... d5 { Schwarz öffnet die Mitte. Droht: d4 gegen deinen Springer. [%cal Rd5d4] }
-5. cxd5 { Du tauschst d5 weg und holst Raum. [%hint Tausche und gewinne Raum.] }
+1. c4 { c4 greift d5 von der Seite an. Deine Mittelbauern legst du erst fest, wenn Schwarz sich festlegt. [%cal Gc4d5] [%hint Welches Zentrumsfeld kannst du von der Seite kontrollieren?] }
+1... e5 { Schwarz nimmt die Mitte. Ein Sizilianer mit vertauschten Farben, und du hast einen Zug mehr. [%cal Re5d4] }
+2. Nc3 { Zuerst d5 sichern: Dort kann später dein Springer landen. [%cal Gc3d5] [%hint Welches Feld hat Schwarz mit ...e5 nicht mehr mit einem Bauern gedeckt?] }
+2... Nf6 { Schwarz deckt d5 und behält e4 im Blick. [%cal Rf6d5] }
+3. Nf3 { Du greifst e5 an, noch bevor du dich im Zentrum festlegst. [%cal Gf3e5] [%hint Welchen schwarzen Bauern kannst du sofort angreifen?] }
+3... Nc6 { Schwarz deckt e5 mit dem Springer. [%cal Rc6e5] }
+4. g3 { Der Läufer nach g2 wirkt nach d5, sobald der Sf3 den Weg räumt. [%cal Gf1g2] [%hint Welcher Läufer kann mit c4 und Sc3 um d5 kämpfen?] }
+4... d5 { Schwarz öffnet sofort, weil dein Lg2 noch fehlt. Droht: ...d4. [%cal Rd5d4] }
+5. cxd5 { Du tauschst, bevor ...d4 deinen Springer vertreibt. Jetzt ist es ein Sizilianer mit Tempo mehr. [%cal Gc3d5] [%hint Wie verhinderst du, dass der d-Bauer deinen Springer jagt?] }
 5... Nxd5 { Schwarz nimmt zurück. }
-6. Bg2 { Das Fianchetto zielt auf die lange Diagonale. [%cal Gg2b7] [%hint Bring den Läufer auf die lange Diagonale.] }
-6... Nb6 { Der Springer weicht deinem Lg2 aus. }
-7. O-O { Dein König ist sicher. [%cal Ga2a3] [%hint Bring den König in Sicherheit.] }
+6. Bg2 { Der Lg2 wartet hinter dem Sf3: Zieht der Springer, trifft er sofort d5. [%cal Gg2d5] [%hint Welche Figur gehört auf die lange Diagonale?] }
+( 6. e4? { 6...Sdb4 zielt auf d3, das nach e4 kein Bauer mehr deckt. [%csl Rd3] } )
+6... Nb6 { Der Springer weicht. Schwarz hat Zeit für das Zurückziehen verbraucht. }
+7. O-O { Erst der König, dann der Vorstoß am Damenflügel. [%hint Was fehlt noch, bevor du angreifst?] }
 7... Be7 { Schwarz macht die Rochade frei. }
-8. a3 { Du bereitest b4 vor, den typischen Plan am Damenflügel. [%cal Gb2b4] [%hint Bereite den Vorstoß am Damenflügel vor.] }
-8... O-O { Schwarz ist sicher. }
-9. b4 { Der b-Bauer gewinnt Raum am Damenflügel. [%cal Gb2b4] [%hint Gewinne Raum am Damenflügel.] }
-9... Be6 { Schwarz schaut nach b3 und c4. }
-10. Bb2 { Dein Läufer steht auf der langen Diagonale. Zieht der Sc3 weg, wirkt er auf e5. [%cal Gb2e5] [%hint Bring den Läufer auf die lange Diagonale.] }
+8. a3 { a3 bereitet b4 vor: Der Vorstoß jagt den Sc6 und schafft Platz für den Lb2. [%cal Gb2b4] [%hint Wie bereitest du Raum am Damenflügel vor?] }
+( 8. d3 { Auch gut: ruhig, und b4 kann später folgen. } )
+8... O-O { Schwarz rochiert. }
+9. b4 { Jetzt: Dein Bauer a3 deckt b4, du gewinnst Raum, und der Lc1 bekommt b2. [%cal Ga3b4,Gc1b2] [%hint Welcher Bauer kann jetzt nach vorn?] }
+( 9. e4?! { Das verbaut deinen eigenen Lg2 auf der langen Diagonale. [%cal Gg2e4] } )
+9... Be6 { Der Läufer entwickelt sich und schaut auf c4 und b3. [%cal Re6c4] }
+10. Bb2 { Der Läufer zielt durch den Sc3 auf e5. Zieht der Springer, wirkt er sofort. [%cal Gb2e5] [%hint Wo wirkt dein Damenläufer am besten gegen e5?] }
 *

@@ -1,26 +1,30 @@
 [Event "English Opening: Igel-Aufbau 2.Sf3 Sf6 3.Sc3 e6"]
 [Result "*"]
 
-1. c4 { Die Englische Eröffnung: c4 kontrolliert d5. [%hint Kontrolliere d5 mit dem Flügelbauern.] }
-1... c5 { Schwarz kontrolliert d4, eine symmetrische Stellung. }
-2. Nf3 { Der Springer schützt e5 und deckt d4. [%hint Entwickle den Königsspringer.] }
-2... Nf6 { Schwarz kontrolliert d5 und e4. }
-3. Nc3 { Du kontrollierst d5 und e4. [%cal Gc3d5] [%hint Entwickle den Damenspringer, er kontrolliert d5 und e4.] }
-3... e6 { Schwarz bereitet d5 vor und öffnet dem Lf8 den Weg. }
-4. g3 { Fianchetto gegen den Igel. [%hint Bereite das Fianchetto vor.] }
-4... b6 { Schwarz will den Läufer nach b7 stellen. }
-5. Bg2 { Der Läufer lauert hinter dem Sf3 auf den Ta8. Droht: Se5. [%cal Gf3e5] [%hint Bring den Läufer auf die lange Diagonale.] }
+1. c4 { c4 greift d5 von der Seite an. Deine Mittelbauern legst du erst fest, wenn Schwarz sich festlegt. [%cal Gc4d5] [%hint Welches Zentrumsfeld kannst du von der Seite kontrollieren?] }
+1... c5 { Schwarz spiegelt und nimmt d4 ins Visier. [%cal Rc5d4] }
+2. Nf3 { Du nimmst d4 ins Visier und behältst d4 oder b4 als Hebel. [%cal Gf3d4] [%hint Welcher Springer kann den Vorstoß d4 vorbereiten?] }
+2... Nf6 { Schwarz deckt d5 und e4. }
+3. Nc3 { Der zweite Verteidiger von d4 und Druck auf d5. [%cal Gc3d5] [%hint Welche Figur kämpft mit c4 um d5?] }
+3... e6 { Schwarz bereitet ...d5 oder den Igel vor. [%cal Rd7d5] }
+4. g3 { Der Läufer soll nach g2 und gegen d5 drücken. [%cal Gf1g2] [%hint Wo wirkt dein Königsläufer gegen ...d5?] }
+4... b6 { Schwarz stellt den Lc8 nach b7, gegen deinen Lg2. [%cal Rc8b7] }
+5. Bg2 { Der Lg2 wartet: Zieht der Sf3 weg, trifft er den Ta8. [%cal Gg2a8] [%hint Welche Figur fehlt für den Druck auf der langen Diagonale?] }
 5... Bb7 { Schwarz hält auf der Diagonale dagegen. }
-6. O-O { Dein König ist sicher. Jetzt kommt d4. [%cal Gd2d4] [%hint Bring den König in Sicherheit.] }
-6... Be7 { Schwarz macht die Rochade frei. }
-7. d4 { Du öffnest das Zentrum, bevor Schwarz sich einigelt. [%cal Gd2d4] [%hint Öffne das Zentrum, bevor Schwarz sich einrichtet.] }
-7... cxd4 { Schwarz tauscht, damit d5 keine Kraft bekommt. }
-8. Qxd4 { Die Dame landet zentral. [%cal Gd1d4] [%hint Hol den Bauern mit der Dame zurück.] }
-8... d6 { Schwarz baut den Igel: Bauern auf a6, b6, d6, e6. }
-9. Rd1 { Der Turm greift d6 an, die Schwäche des Igels. [%cal Gd1d7] [%hint Stell den Turm auf die d-Linie.] }
-9... a6 { Schwarz nimmt deinem Springer das Feld b5. }
-10. b3 { Du deckst c4 und machst dem Läufer das Feld b2 frei. [%cal Gb3c4] [%hint Bereite den Läufer auf der langen Diagonale vor.] }
-10... Nbd7 { Schwarz schaut nach c5 und deckt den Sf6. }
-11. Bb2 { Der Läufer steht hinter der Dame auf der langen Diagonale. [%cal Gd4f6] [%hint Bring den Läufer auf die lange Diagonale.] }
-11... Rc8 { Schwarz greift c4 über die c-Linie an. }
+6. O-O { König sicher, als Nächstes folgt d4. [%cal Gd2d4] [%hint Was fehlt, bevor du die Mitte öffnest?] }
+6... Be7 { Schwarz will rochieren. }
+7. d4 { Jetzt, bevor Schwarz sich mit ...d6 und ...a6 einrichtet, öffnest du die Mitte. [%cal Gd4c5] [%hint Womit kannst du die Mitte öffnen, solange Schwarz noch nicht steht?] }
+( 7. Re1 { Auch gut: Du bereitest e4 vor. } )
+7... cxd4 { Schwarz tauscht, damit dein d-Bauer nicht weiter läuft. }
+8. Qxd4 { Die Dame nimmt und steht zentral. Ein Springertausch würde deinen Lg2 gleich mit abtauschen. [%cal Gd4d6] [%hint Womit schlägst du zurück, wenn dein Lg2 bleiben soll?] }
+( 8. Nxd4 { Auch gut, aber Schwarz tauscht dann deinen Lg2. } )
+8... d6 { Der Igel: Schwarz wartet hinter d6 und e6 auf ...d5 oder ...b5. [%cal Rd6d5,Rb6b5] }
+9. Rd1 { Der Turm baut Druck auf d6 auf, die Schwäche des Igels. [%cal Gd4d6] [%hint Welche schwarze Schwäche kannst du angreifen?] }
+( 9. e4 { Auch gut: Du nimmst Raum und verhindert ...d5. } )
+9... a6 { Schwarz nimmt deinem Springer b5 und plant ...b5. [%cal Ra6b5] }
+10. b3 { b3 deckt c4 und macht b2 für den Läufer frei. [%cal Gb3c4,Gc1b2] [%hint Wie deckst du c4 und schaffst Platz für den Läufer?] }
+( 10. e4 { Auch gut: Du verhinderst ...d5 zuerst. } )
+10... Nbd7 { Der Springer zielt auf c5 und deckt f6. [%cal Rd7c5] }
+11. Bb2 { Der Läufer steht hinter der Dame und wirkt auf f6, sobald sie zieht. [%cal Gd4f6] [%hint Wo steht dein Damenläufer am stärksten?] }
+11... Rc8 { Der Turm drückt auf der c-Linie gegen c4. [%cal Rc8c4] }
 *

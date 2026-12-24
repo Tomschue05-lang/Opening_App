@@ -1,23 +1,27 @@
 [Event "English Opening: Gegen ...e6 und ...Lb4: 4.Dc2"]
 [Result "*"]
 
-1. c4 { Die Englische Eröffnung: c4 kontrolliert d5. [%hint Kontrolliere d5 mit dem Flügelbauern.] }
-1... Nf6 { Schwarz kontrolliert d5 und e4. }
-2. Nc3 { Ein Springer vor dem c-Bauern. [%hint Entwickle den Damenspringer, er kontrolliert d5 und e4.] }
-2... e6 { Schwarz bereitet d5 und Lb4 vor. }
-3. Nf3 { Du entwickelst und kontrollierst d4 und e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
-3... Bb4 { Schwarz will auf c3 tauschen. }
-4. Qc2 { Die Dame deckt c3, so bekommst du keinen Doppelbauern. [%cal Gc2c3] [%hint Die Dame deckt c3 und verhindert Doppelbauern.] }
-4... O-O { Schwarz ist sicher. }
-5. a3 { Du fragst den Läufer. Nimmt er auf c3, schlägt die Dame ohne Doppelbauern zurück. Droht: axb4. [%cal Ga3b4] [%hint Frag den Läufer mit dem Randbauern.] }
-5... Bxc3 { Schwarz tauscht den Läufer gegen den Springer. }
-6. Qxc3 { Du nimmst mit der Dame und hast das Läuferpaar. [%cal Gc1b2] [%hint Hol die Figur mit der Dame zurück.] }
-6... b6 { Schwarz stellt den Läufer nach b7 und kämpft um e4. }
-7. b3 { b3 bereitet Lb2 vor. [%cal Gc1b2] [%hint Bereite den Läufer auf der langen Diagonale vor.] }
-7... Bb7 { Der Läufer schaut nach e4. }
-8. e3 { Du öffnest dem Lf1 den Weg. [%cal Gf1e2] [%hint Stütze d4 und öffne den Läufer f1.] }
-8... d6 { Schwarz nimmt dir das Feld e5. }
-9. Bb2 { Der Läufer drückt auf die lange Diagonale. [%cal Gb2f6] [%hint Bring den Läufer auf die lange Diagonale.] }
-9... Nbd7 { Schwarz bereitet e5 oder c5 vor. }
-10. Be2 { Du machst die Rochade frei. Dein Läuferpaar ist der langfristige Vorteil. [%cal Gb2g7] [%hint Entwickle den Läufer kompakt.] }
+1. c4 { c4 greift d5 von der Seite an. Deine Mittelbauern legst du erst fest, wenn Schwarz sich festlegt. [%cal Gc4d5] [%hint Welches Zentrumsfeld kannst du von der Seite kontrollieren?] }
+1... Nf6 { Schwarz wartet und hält d5 und e4 im Blick. [%cal Rf6d5,Rf6e4] }
+2. Nc3 { Der zweite Angreifer auf d5. Kommt ...d5, kannst du tauschen. [%cal Gc3d5] [%hint Welche Figur kämpft mit c4 zusammen um d5?] }
+2... e6 { Schwarz bereitet ...d5 oder ...Lb4 vor. }
+3. Nf3 { Du entwickelst und hältst d4 und e5 im Blick. [%cal Gf3d4] [%hint Welcher Springer passt zu jedem schwarzen Plan?] }
+3... Bb4 { Schwarz will auf c3 tauschen und dir Doppelbauern geben. [%cal Rb4c3] }
+4. Qc2 { Die Dame deckt c3: Du schlägst später mit der Dame zurück, ohne Doppelbauern. [%cal Gc2c3] [%hint Wie verhinderst du den Doppelbauern auf c3?] }
+( 4. e3 { Auch gut: ruhiger Aufbau, aber Doppelbauern sind dann möglich. } )
+( 4. g3 { Auch gut: Du fianchettierst wie gewohnt. } )
+4... O-O { Schwarz rochiert. }
+5. a3 { Jetzt fragst du den Läufer: Tauschen gibt dir das Läuferpaar, Rückzug kostet Zeit. [%cal Ga3b4] [%hint Wie zwingst du den Läufer zur Entscheidung?] }
+( 5. e4 { Auch gut: Du nimmst sofort die Mitte. } )
+5... Bxc3 { Schwarz gibt den Läufer für den Springer. }
+6. Qxc3 { Genau dafür war Dc2 da: Die Bauern bleiben heil, du hast zwei Läufer. [%cal Gc1b2] [%hint Womit schlägst du zurück, ohne die Bauern zu beschädigen?] }
+6... b6 { Schwarz stellt den Läufer nach b7 und kämpft um e4. [%cal Rc8b7] }
+7. b3 { b3 bereitet Lb2 auf der langen Diagonale vor. [%cal Gc1b2] [%hint Wie bringst du den Lc1 auf die lange Diagonale?] }
+( 7. b4 { Auch gut: Du nimmst Raum am Damenflügel. } )
+7... Bb7 { Der Läufer schaut nach e4. [%cal Rb7e4] }
+8. e3 { e3 öffnet dem Lf1 den Weg und stützt d4. [%cal Ge3d4] [%hint Wie kommt dein Königsläufer ins Spiel?] }
+8... d6 { Schwarz nimmt dir e5. [%cal Rd6e5] }
+9. Bb2 { Dein Läufer zielt durch die Dame auf g7: Weicht der Sf6, droht Matt auf g7. [%cal Gc3g7] [%hint Wo wirkt dein Läufer mit der Dame zusammen?] }
+9... Nbd7 { Schwarz will ...e5 oder ...c5. [%cal Re6e5] }
+10. Be2 { Kurze Rochade frei, und dein Läuferpaar wirkt, sobald du d4 spielst. [%cal Gd2d4] [%hint Was fehlt vor der Rochade?] }
 *

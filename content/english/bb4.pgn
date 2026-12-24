@@ -1,24 +1,27 @@
 [Event "English Opening: Umgekehrtes Sizilianisch: 4...Lb4"]
 [Result "*"]
 
-1. c4 { Die Englische Eröffnung: c4 kontrolliert d5. [%hint Kontrolliere d5 mit dem Flügelbauern.] }
-1... e5 { Schwarz nimmt die Mitte. Es ist ein Sizilianer mit vertauschten Farben und einem Zug mehr für dich. }
-2. Nc3 { Du kontrollierst d5 und e4. [%cal Gc3d5] [%hint Entwickle den Damenspringer, er kontrolliert d5 und e4.] }
-2... Nf6 { Schwarz kontrolliert d5 und e4. }
-3. Nf3 { Du greifst e5 an. Droht: Sxe5. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
-3... Nc6 { Schwarz deckt e5. }
-4. g3 { Du bereitest Lg2 mit Blick auf d5 vor. [%cal Gf1g2] [%hint Bereite das Fianchetto vor.] }
-4... Bb4 { Schwarz will auf c3 tauschen, um d5 zu schwächen. }
-5. Nd5 { Der Springer weicht dem Tausch auf c3 aus und greift den Lb4 und den Sf6 an. [%cal Gd5c3,Gd5b4] [%hint Der Springer springt ins Zentrum.] }
-5... Nxd5 { Schwarz tauscht den Springer. Du greifst danach den Sc6 mit Tempo an. }
-6. cxd5 { Du nimmst zurück und greifst den Sc6 an. Droht: dxc6. [%cal Gd5c6] [%hint Tausche und gewinne Raum.] }
-6... Nd4 { Der Springer geht nach vorn und bietet den Tausch an. }
-7. Nxd4 { Du tauschst. Schwarz bekommt einen Doppelbauern auf d4. [%cal Gd1b3] [%hint Tausche den eingedrungenen Springer ab.] }
-( 7. Nxe5? { 7...De7 greift den Springer an und zielt auf die e-Linie. Tausch mit 7.Sxd4 den starken Springer ab. [%cal Rd8e7] } )
-7... exd4 { Schwarz nimmt zurück. Der Bauer d4 ist vorgerückt und angreifbar. }
-8. Qb3 { Die Dame greift den ungedeckten Lb4 an. Droht: Dxb4. [%cal Gb3b4] [%hint Greif den ungedeckten Läufer mit der Dame an.] }
-8... Bc5 { Schwarz deckt d4. }
-9. Bg2 { Der Läufer wirkt auf die Diagonale. [%cal Gg2a8] [%hint Bring den Läufer auf die lange Diagonale.] }
-9... O-O { Schwarz ist sicher. }
-10. O-O { Dein König ist sicher. Dein Ziel sind d4 und die halboffene c-Linie. [%cal Gb3b7] [%hint Bring den König in Sicherheit.] }
+1. c4 { c4 greift d5 von der Seite an. Deine Mittelbauern legst du erst fest, wenn Schwarz sich festlegt. [%cal Gc4d5] [%hint Welches Zentrumsfeld kannst du von der Seite kontrollieren?] }
+1... e5 { Schwarz nimmt die Mitte. Ein Sizilianer mit vertauschten Farben, und du hast einen Zug mehr. [%cal Re5d4] }
+2. Nc3 { Zuerst d5 sichern: Dort kann später dein Springer landen. [%cal Gc3d5] [%hint Welches Feld hat Schwarz mit ...e5 nicht mehr mit einem Bauern gedeckt?] }
+2... Nf6 { Schwarz deckt d5 und behält e4 im Blick. [%cal Rf6d5] }
+3. Nf3 { Du greifst e5 an, noch bevor du dich im Zentrum festlegst. [%cal Gf3e5] [%hint Welchen schwarzen Bauern kannst du sofort angreifen?] }
+3... Nc6 { Schwarz deckt e5 mit dem Springer. [%cal Rc6e5] }
+4. g3 { Der Läufer nach g2 wirkt nach d5, sobald der Sf3 den Weg räumt. [%cal Gf1g2] [%hint Welcher Läufer kann mit c4 und Sc3 um d5 kämpfen?] }
+4... Bb4 { Schwarz will auf c3 tauschen, damit ein Angreifer auf d5 verschwindet. [%cal Rb4c3] }
+5. Nd5 { Dein Springer weicht dem Tausch aus und steht auf dem Schlüsselfeld. Er greift Lb4 an. [%cal Gd5b4] [%hint Wohin kann der Springer ausweichen und gleichzeitig angreifen?] }
+( 5. Qc2 { Auch gut: Die Dame deckt c3, und du schlägst später ohne Doppelbauern zurück. } )
+( 5. Bg2 { Auch gut: Du lässt den Tausch zu und entwickelst weiter. } )
+5... Nxd5 { Schwarz tauscht den starken Springer. Dein Bauer kommt nun nach d5. }
+6. cxd5 { Der Bauer auf d5 jagt den Sc6 und gibt dir Raum. Dazu öffnet sich die c-Linie. [%cal Gd5c6] [%hint Womit schlägst du zurück und greifst gleich an?] }
+6... Nd4 { Der Springer weicht nach vorn und bietet den nächsten Tausch an. }
+7. Nxd4 { Du tauschst ihn ab. Schwarz landet mit einem Bauern auf d4, den du angreifen kannst. [%cal Gd1b3] [%hint Was passiert mit dem schwarzen Bauern, wenn du tauschst?] }
+( 7. Nxe5? { 7...De7 greift den Se5 an, und das Decken mit f4 schwächt dich. Tausch lieber auf d4. [%csl Re5] } )
+7... exd4 { Schwarz nimmt zurück. Der Bauer d4 steht weit vorn und kann schwach werden. [%csl Yd4] }
+8. Qb3 { Die Dame greift den ungedeckten Lb4 an und zieht zugleich auf die Flanke. [%cal Gb3b4] [%hint Welche schwarze Figur steht ungedeckt?] }
+( 8. Bg2 { Auch gut: Du entwickelst zuerst und greifst d4 später an. } )
+8... Bc5 { Der Läufer rettet sich und deckt d4. [%cal Rc5d4] }
+9. Bg2 { Der Läufer auf g2 stützt d5 und macht die Rochade frei. [%cal Gg2d5] [%hint Welche Figur fehlt noch vor der Rochade?] }
+9... O-O { Schwarz rochiert. }
+10. O-O { König sicher. Jetzt geht es gegen d4 und mit e3 oder e4 um die Mitte. [%cal Ge2e4] [%hint Was tust du, bevor du die Mitte angreifst?] }
 *

@@ -1,20 +1,22 @@
 [Event "English Opening: 1...c6: 5.Sc3 gegen die frühe Dame"]
 [Result "*"]
 
-1. c4 { Die Englische Eröffnung: c4 kontrolliert d5. [%hint Kontrolliere d5 mit dem Flügelbauern.] }
-1... c6 { Schwarz bereitet d5 vor. }
-2. e4 { Du besetzt das Zentrum. [%hint Besetze das Zentrum mit dem Königsbauern.] }
-2... d5 { Schwarz greift e4 und c4 an. Droht: dxe4. [%cal Rd5e4] }
-3. exd5 { Du tauschst und öffnest. [%hint Tausche und öffne die Mitte.] }
+1. c4 { c4 greift d5 von der Seite an. Deine Mittelbauern legst du erst fest, wenn Schwarz sich festlegt. [%cal Gc4d5] [%hint Welches Zentrumsfeld kannst du von der Seite kontrollieren?] }
+1... c6 { Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. e4 { Du nimmst die Mitte, bevor ...d5 kommt, wie beim Caro-Kann mit Tausch. [%cal Ge4d5] [%hint Wie stärkst du den Griff nach d5?] }
+2... d5 { Schwarz greift e4 und c4 an. [%cal Rd5c4,Rd5e4] }
+3. exd5 { Du tauschst, weil danach die Stellung offen ist und du schneller entwickelst. [%cal Ge4d5] [%hint Welcher Tausch öffnet die Stellung zu deinem Vorteil?] }
 3... cxd5 { Schwarz nimmt zurück. }
-4. cxd5 { Du lockst die Dame heraus. Dein Springer gewinnt gleich Zeit gegen sie. [%cal Gb1c3] [%hint Tausche und gewinne Raum.] }
-4... Qxd5 { Schwarz nimmt zurück, die Dame steht früh im Freien. [%cal Rd5a2] }
-5. Nc3 { Die schwarze Dame steht im Weg, du gewinnst Zeit. [%cal Gc3d5] [%hint Entwickle mit Angriff auf die Dame.] }
-5... Qd8 { Die Dame geht zurück. Du hast einen Entwicklungszug mehr. }
-6. d4 { Du holst dir das Zentrum und öffnest den Lc1. [%cal Gd4e5] [%hint Setz einen Bauern ins Zentrum.] }
-( 6. Nf3 )
-6... Nf6 { Schwarz entwickelt und blockiert später d5. }
-7. Nf3 { Der Springer deckt d4 und hilft bei der Rochade. [%cal Gf3d4] [%hint Schütz deinen Zentrumsbauern.] }
-7... Bg4 { Schwarz fesselt den Sf3. e6 wäre solider. }
-8. Be2 { Du entfesselst den Springer und machst die Rochade frei. [%cal Ge2f3,Ge1g1] [%hint Brich die Fesselung auf.] }
+4. cxd5 { Du hast einen Bauern mehr: Holt ihn die Dame, wird sie zum Ziel. [%cal Gb1c3] [%hint Was kannst du Schwarz wegnehmen, damit er Zeit verliert?] }
+( 4. d4 { Auch gut: die Panow-Struktur mit sofortigem d4. } )
+4... Qxd5 { Die Dame holt den Bauern, steht aber im Freien. }
+5. Nc3 { Mit Tempo entwickeln: Die Dame muss noch einmal ziehen. [%cal Gc3d5] [%hint Welche Figur greift die Dame an und entwickelt sich?] }
+5... Qd8 { Die Dame geht zurück. Du hast einen Zug gewonnen. }
+6. d4 { Den Zeitvorsprung nutzt du für das Zentrum und den Lc1. [%cal Gd4e5] [%hint Was tust du mit dem gewonnenen Tempo?] }
+( 6. Nf3 { Auch gut: Du entwickelst zuerst weiter. } )
+6... Nf6 { Schwarz entwickelt und will d5 blockieren. }
+7. Nf3 { Der Springer deckt d4 und hilft zur Rochade. [%cal Gf3d4] [%hint Welche Figur schützt deinen Bauern auf d4?] }
+7... Bg4 { Der Läufer fesselt Sf3 an die Dame, den Verteidiger von d4. [%cal Rg4f3] }
+8. Be2 { Du entfesselst und willst rochieren. d4 bleibt gedeckt. [%cal Ge1g1] [%hint Wie löst du die Fesselung und entwickelst dich gleichzeitig?] }
+( 8. d5?! { Zu früh: Löse erst die Fesselung, sonst bleibt dein Sf3 gebunden. } )
 *

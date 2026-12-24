@@ -1,23 +1,23 @@
 [Event "English Opening: Symmetrisch: Tausch auf d4 nach 7.d4"]
 [Result "*"]
 
-1. c4 { Die Englische Eröffnung: c4 kontrolliert d5. [%hint Kontrolliere d5 mit dem Flügelbauern.] }
-1... c5 { Schwarz kontrolliert d4, eine symmetrische Stellung. }
-2. Nf3 { Der Springer schützt e5 und deckt d4. [%hint Entwickle den Königsspringer.] }
+1. c4 { c4 greift d5 von der Seite an. Deine Mittelbauern legst du erst fest, wenn Schwarz sich festlegt. [%cal Gc4d5] [%hint Welches Zentrumsfeld kannst du von der Seite kontrollieren?] }
+1... c5 { Schwarz spiegelt und nimmt d4 ins Visier. [%cal Rc5d4] }
+2. Nf3 { Du nimmst d4 ins Visier und behältst d4 oder b4 als Hebel. [%cal Gf3d4] [%hint Welcher Springer kann den Vorstoß d4 vorbereiten?] }
 2... Nc6 { Schwarz entwickelt und kämpft um d4. [%cal Rc6d4] }
-3. Nc3 { Du entwickelst und behältst d4 und d5 im Auge. [%cal Gc3d5] [%hint Bring auch den zweiten Springer.] }
-3... g6 { Schwarz will den Läufer nach g7 stellen. }
-4. g3 { Der Läufer soll auf die lange Diagonale. [%cal Gf1g2] [%hint Bereite das Fianchetto vor.] }
-( 4. e3 )
-4... Bg7 { Schwarz schaut nach d4. }
-5. Bg2 { Von g2 aus wirkt der Läufer bis ins Zentrum. [%cal Gg2d5] [%hint Stell den Läufer in die Flanke.] }
-5... Nf6 { Schwarz kontrolliert d5 und e4. }
-6. O-O { Erst der König, dann der Kampf um d4. [%cal Gd2d4] [%hint Bring den König weg.] }
-6... O-O { Schwarz ist sicher. }
-7. d4 { Jetzt ist der Moment, das Zentrum zu öffnen. [%cal Gd4c5] [%hint Brich die Stellung im Zentrum auf.] }
-( 7. d3 )
-7... cxd4 { Schwarz tauscht. Droht: dxc3. [%cal Rd4c3] }
-8. Nxd4 { Nimm zurück, und dein Lg2 schaut auf c6. [%cal Gg2c6] [%hint Schlag mit der Figur zurück.] }
-8... Nxd4 { Schwarz tauscht noch einmal, deine Dame steht danach stark. }
-9. Qxd4 { Die Dame steht stark in der Mitte und beäugt a7. [%cal Gd4a7] [%hint Hol dir den Springer zurück.] }
+3. Nc3 { Du kontrollierst d5 und hältst d4 im Blick. [%cal Gc3d5] [%hint Welcher Springer verstärkt den Druck auf d5?] }
+3... g6 { Schwarz will seinen Läufer nach g7 stellen. [%cal Rf8g7] }
+4. g3 { Du kopierst das Fianchetto, damit dein Lg2 um d5 kämpft. [%cal Gf1g2] [%hint Wie neutralisierst du den schwarzen Läufer?] }
+( 4. e3 { Auch gut: Du planst sofort d4. } )
+4... Bg7 { Schwarz schaut nach d4. [%cal Rg7d4] }
+5. Bg2 { Der Lg2 lauert hinter dem Sf3: Zieht der Springer, wirkt er bis b7. [%cal Gf3d4] [%hint Welche Figur vollendet das Fianchetto?] }
+5... Nf6 { Schwarz deckt d5 und e4. }
+6. O-O { Erst der König, dann d4: So kann Schwarz die offene Mitte nicht gegen dich nutzen. [%cal Gd2d4] [%hint Was fehlt, bevor du die Mitte öffnest?] }
+6... O-O { Schwarz rochiert. }
+7. d4 { Wer zuerst d4 spielt, bekommt die Initiative in der symmetrischen Stellung. [%cal Gd4c5] [%hint Wie brichst du die Symmetrie zu deinen Gunsten?] }
+( 7. d3 { Auch gut: ruhig, aber du gibst die Initiative ab. } )
+7... cxd4 { Schwarz tauscht. Droht: ...dxc3. [%cal Rd4c3] }
+8. Nxd4 { Zurück mit dem Springer: Der Lg2 schaut jetzt auf c6. [%cal Gg2c6] [%hint Womit schlägst du zurück und öffnest den Läufer?] }
+8... Nxd4 { Schwarz tauscht noch einmal, sonst träfe dein Lg2 auf c6. }
+9. Qxd4 { Die Dame steht zentral und drückt auf a7. [%cal Gd4a7] [%hint Womit holst du die Figur zurück?] }
 *

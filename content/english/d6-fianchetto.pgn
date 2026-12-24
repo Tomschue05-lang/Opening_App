@@ -1,18 +1,19 @@
 [Event "English Opening: Gegen 1...d6: Fianchetto und 6.Sge2"]
 [Result "*"]
 
-1. c4 { Die Englische Eröffnung: c4 kontrolliert d5. [%hint Kontrolliere d5 mit dem Flügelbauern.] }
+1. c4 { c4 greift d5 von der Seite an. Deine Mittelbauern legst du erst fest, wenn Schwarz sich festlegt. [%cal Gc4d5] [%hint Welches Zentrumsfeld kannst du von der Seite kontrollieren?] }
 1... d6 { Schwarz will ...e5 spielen und das Zentrum halten. [%cal Re7e5] }
-2. Nc3 { Zuerst entwickeln, Schwarz muss noch Farbe bekennen. [%cal Gc3d5] [%hint Bring eine Figur heraus, die d5 kontrolliert.] }
-2... Nf6 { Schwarz kontrolliert d5 und e4. }
-3. g3 { Du bereitest den Läufer für die lange Diagonale vor. [%cal Gf1g2] [%hint Öffne einen Platz am Königsflügel.] }
-3... g6 { Schwarz macht dem Lf8 den Weg nach g7 frei. }
-4. Bg2 { Der Läufer drückt quer über das Brett bis b7. [%cal Gg2b7] [%hint Vollende das Fianchetto.] }
-4... Bg7 { Der Läufer steht auf der langen Diagonale. Zieht der Sf6 weg, wirkt er auf c3. }
-5. e3 { Ruhiger Aufbau: d4 ist gedeckt, der Sg1 darf nach e2. [%cal Ge3d4] [%hint Stütz das Feld d4 mit einem Bauern.] }
-( 5. Nf3 )
-5... O-O { Schwarz ist sicher. }
-6. Nge2 { So bleibt der Lg2 frei, anders als mit Sf3. [%cal Gg2b7] [%hint Entwickle den Springer, ohne den Läufer zu versperren.] }
-6... e5 { Schwarz nimmt Raum und macht dir den Vorstoß d4 schwerer. [%cal Re5d4] }
-7. O-O { König sicher, als Nächstes folgt d4. [%cal Gd2d4] [%hint Schließ deine Entwicklung am Königsflügel ab.] }
+2. Nc3 { Du entwickelst zuerst: Die Bauern legst du erst fest, wenn Schwarz sich zeigt. [%cal Gc3d5] [%hint Welche Figur hält d5 im Blick?] }
+2... Nf6 { Schwarz deckt d5 und e4. }
+3. g3 { Der Läufer soll nach g2 und das Zentrum von der Flanke beherrschen. [%cal Gf1g2] [%hint Wo wirkt dein Läufer gegen ...e5?] }
+3... g6 { Schwarz bereitet ...Lg7 vor. }
+4. Bg2 { Der Läufer verstärkt d5 und zielt Richtung b7. [%cal Gg2d5] [%hint Welche Figur vollendet das Fianchetto?] }
+4... Bg7 { Der Läufer steht auf der langen Diagonale. }
+5. e3 { e3 deckt d4 und gibt dem Sg1 das Feld e2. [%cal Ge3d4] [%hint Welches Feld sicherst du für später?] }
+( 5. Nf3 { Auch gut: Du entwickelst direkt. } )
+5... O-O { Schwarz rochiert. }
+6. Nge2 { Über e2 bleibt die Diagonale des Lg2 frei, anders als über f3. [%cal Gg2b7] [%hint Wohin geht der Springer, ohne den Läufer zu versperren?] }
+( 6. Nf3 { Auch gut, aber der Springer verstellt den Lg2. } )
+6... e5 { Schwarz nimmt Raum und macht dir d4 schwerer. [%cal Re5d4] }
+7. O-O { König sicher, danach folgt d4 im Zentrum. [%cal Gd2d4] [%hint Was kommt vor dem Vorstoß im Zentrum?] }
 *

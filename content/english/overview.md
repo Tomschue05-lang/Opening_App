@@ -1,24 +1,110 @@
-> c4 kontrolliert d5, ohne das Zentrum früh zu fixieren: Du entscheidest später, in welche Struktur es geht.
+> c4 kämpft von der Seite um d5, der Lg2 verstärkt den Druck. Dein Zentrum legst du erst fest, wenn du siehst, wie Schwarz steht.
 
-## Die Idee
-Die Englische Eröffnung ist flexibel: Sie kann in ein umgekehrtes Sizilianisch, ein Damengambit oder eine Indische Struktur übergehen. Du fianchettierst, hältst d5 unter Druck und spielst b4 oder d4, wenn es passt.
+## 1. Der Griff nach d5
+c4 und Sc3 zielen beide auf d5.
 
 ```brett
-züge: 1.c4 e5 2.Nc3 Nf6 3.Nf3 Nc6 4.g3
-pfeile: [%cal Gc4d5,Gf1g2]
-text: c4 und das Fianchetto kontrollieren d5 und die Diagonale.
+züge: 1.c4 Nf6 2.Nc3
+pfeile: [%cal Gc4d5,Gc3d5]
+text: Zwei Angreifer auf d5, und dein Zentrum ist noch frei.
 ```
 
-## Bauernhebel
-- **b2-b4**: gewinnt Raum am Damenflügel.
-- **d2-d4**: der zentrale Durchbruch, wenn du bereitstehst.
-- **c4xd5**: tauscht einen Zentrumsbauern weg.
-- Schwarz befreit sich mit **...d5** oder **...c5**.
+## 2. Der Läufer kommt dazu
+Von g2 wirkt der Läufer auf der langen Diagonale mit.
 
-## Wichtige Felder
-- **d5**: das Schlüsselfeld, Ziel deines Springers.
+```brett
+züge: 1.c4 Nf6 2.Nc3 d5 3.cxd5 Nxd5 4.g3 g6 5.Bg2
+pfeile: [%cal Gg2d5,Gc3d5]
+text: Schwarz hat ...d5 gespielt, jetzt steht der Springer unter Beschuss.
+```
+
+## 3. Gegen ...e5: Sizilianisch mit Tempo mehr
+Du spielst eine bekannte Struktur mit einem Zug Vorsprung. Am Damenflügel hilft a3 und b4.
+
+```brett
+züge: 1.c4 e5 2.Nc3 Nf6 3.Nf3 Nc6 4.g3 d5 5.cxd5 Nxd5 6.Bg2 Nb6 7.O-O Be7 8.a3 O-O 9.b4
+pfeile: [%cal Gb4b5,Gc1b2]
+text: b4 gewinnt Raum, der Läufer kommt nach b2.
+```
+
+## 4. Gegen ...c5: die Symmetrie brechen
+d4 kommt, sobald dein König sicher ist.
+
+```brett
+züge: 1.c4 c5 2.Nf3 Nc6 3.Nc3 g6 4.g3 Bg7 5.Bg2 Nf6 6.O-O O-O 7.d4
+pfeile: [%cal Gd4c5]
+text: Wer zuerst d4 spielt, bekommt die Initiative.
+```
+
+### Was wäre, wenn du b4 ohne Deckung spielst?
+Dann fehlt dem Sc3 sein Bauer.
+
+```brett
+züge: 1.c4 c5 2.Nc3 Nc6 3.g3 g6 4.Bg2 Bg7 5.Nf3 e6 6.O-O Nge7 7.d3 O-O 8.Rb1 a5 9.a3 d6 10.b4
+pfeile: [%cal Rg7c3]
+text: ...Lxc3 gewinnt eine Figur. Erst Ld2, dann b4.
+```
+
+## 5. Gegen ...g6: das große Zentrum
+Lässt Schwarz dir die Mitte, nimmst du sie mit d4 und e4.
+
+```brett
+züge: 1.c4 g6 2.Nc3 Bg7 3.d4 d6 4.e4 Nf6 5.Nf3 O-O 6.Be2 e5 7.O-O Nc6 8.d5
+pfeile: [%cal Gd5c6,Rf7f5]
+text: d5 gewinnt ein Tempo. Schwarz will mit ...f5 zurückschlagen.
+```
+
+## 6. Gegen ...e6: Übergang ins Damengambit
+Du tauschst auf d5, spielst d4 und fesselst den Verteidiger.
+
+```brett
+züge: 1.c4 e6 2.Nc3 d5 3.cxd5 exd5 4.d4 Nf6 5.Bg5
+pfeile: [%cal Gg5f6,Gc3d5]
+text: Der Sf6 deckt d5 und ist an die Dame gefesselt.
+```
+
+### Was wäre, wenn du d5 nicht zuerst tauschst?
+Gegen 1...d5 muss cxd5 kommen, sonst läuft der Bauer vor.
+
+```brett
+züge: 1.c4 d5 2.Nc3 d4
+pfeile: [%cal Rd4c3]
+text: Der Springer wird vertrieben, der schwarze Bauer nimmt Raum.
+```
+
+## Welcher Plan wann?
+- **...e5**: g3, Lg2, dann b4 oder d4. Gegen ...Lc5 sofort e3 und d4.
+- **...c5**: d4 nach der Rochade, oder b4 nach Vorbereitung.
+- **...g6 und ...Sf6**: e4 oder Fianchetto, je nach Aufbau.
+- **...e6**: Tausch auf d5, dann d4.
+- **...d5 sofort**: cxd5 und mit Tempo entwickeln.
+
+```brett
+züge: 1.c4 d5 2.cxd5 Qxd5 3.Nc3 Qd8 4.Nf3 Nf6 5.d4 e6 6.e4
+pfeile: [%csl Gd4,Ge4]
+text: Die Dame hat Zeit gekostet, du bekommst ein breites Zentrum.
+```
+
+## Bauernhebel und Felder
+- **b2-b4**: Raum am Damenflügel.
+- **d2-d4**: der zentrale Durchbruch, wenn du bereitstehst.
+- **c4xd5**: tauscht den Flügelbauern gegen einen Zentrumsbauern.
 - **d4**: Hierhin will oft ein schwarzer Springer. Mit e3 nimmst du ihm das Feld.
-- **Lange Diagonale h1-a8**: Dein Läufer auf g2 drückt hier auf d5 und b7.
+
+```brett
+züge: 1.c4 e5 2.Nc3 Nc6 3.g3 g6 4.Bg2 Bg7 5.e3
+pfeile: [%cal Ge3d4] [%csl Yd5]
+text: e3 sichert d4, dein Blick bleibt auf d5.
+```
+
+## Was Schwarz will
+Er befreit sich mit ...d5 oder ...c5 oder baut den Igel.
+
+```brett
+züge: 1.c4 c5 2.Nf3 Nf6 3.Nc3 e6 4.g3 b6 5.Bg2 Bb7 6.O-O Be7 7.d4 cxd4 8.Qxd4 d6
+pfeile: [%cal Rd6d5,Rb6b5]
+text: Der Igel wartet auf ...d5 oder ...b5. Drücke auf d6.
+```
 
 ## Stärken
 - Flexibel und solide, viele Strukturen sind möglich.

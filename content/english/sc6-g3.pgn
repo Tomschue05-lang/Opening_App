@@ -1,21 +1,22 @@
 [Event "English Opening: 3...g6: Fianchetto gegen Fianchetto"]
 [Result "*"]
 
-1. c4 { Die Englische Eröffnung: c4 kontrolliert d5. [%hint Kontrolliere d5 mit dem Flügelbauern.] }
-1... e5 { Schwarz nimmt die Mitte. Es ist ein Sizilianer mit vertauschten Farben und einem Zug mehr für dich. }
-2. Nc3 { Du kontrollierst d5 und e4. [%cal Gc3d5] [%hint Entwickle den Damenspringer, er kontrolliert d5 und e4.] }
-2... Nc6 { Schwarz kontrolliert d4. }
-3. g3 { Fianchetto: g3 macht Platz für den Läufer. [%hint Bereite das Fianchetto vor.] }
-3... g6 { Schwarz will den Läufer nach g7 stellen. }
-4. Bg2 { Der Läufer schaut nach d5. [%cal Gg2d5] [%hint Bring den Läufer auf die lange Diagonale.] }
-4... Bg7 { Der Läufer stützt e5. Rückt dieser Bauer weiter vor, wirkt der Läufer auf d4 und c3. }
-5. e3 { Mit e3 stützt du d4 und lässt f3 frei. [%hint Stütze d4 und öffne den Läufer f1.] }
+1. c4 { c4 greift d5 von der Seite an. Deine Mittelbauern legst du erst fest, wenn Schwarz sich festlegt. [%cal Gc4d5] [%hint Welches Zentrumsfeld kannst du von der Seite kontrollieren?] }
+1... e5 { Schwarz nimmt die Mitte. Ein Sizilianer mit vertauschten Farben, und du hast einen Zug mehr. [%cal Re5d4] }
+2. Nc3 { Zuerst d5 sichern: Dort kann später dein Springer landen. [%cal Gc3d5] [%hint Welches Feld hat Schwarz mit ...e5 nicht mehr mit einem Bauern gedeckt?] }
+2... Nc6 { Schwarz deckt e5 und kämpft um d4. [%cal Rc6d4] }
+3. g3 { Der Läufer soll nach g2 und d5 ins Visier nehmen. [%cal Gf1g2] [%hint Wo wirkt dein Königsläufer gegen d5?] }
+3... g6 { Schwarz baut das gleiche Fianchetto. [%cal Rf8g7] }
+4. Bg2 { Dein Läufer verstärkt Sc3 und c4 im Kampf um d5. [%cal Gg2d5] [%hint Welche Figur vollendet den Druck auf d5?] }
+4... Bg7 { Der Läufer stützt e5 und zielt auf c3. [%cal Rg7c3] }
+5. e3 { e3 kontrolliert d4, und der Sg1 kann nach e2 statt vor den Lg2. [%cal Ge3d4,Gg1e2] [%hint Welches Feld willst du Schwarz nehmen?] }
 5... d6 { Schwarz stützt e5. }
-6. Nge2 { Der Springer geht nach e2, damit f2-f4 vorbereitet ist. [%cal Gg1e2] [%hint Der Springer lässt f4 frei und deckt c3.] }
-6... Nge7 { Der Springer hält die Diagonale des Lg7 frei. }
-7. O-O { Dein König ist sicher. Nächster Plan: Tb1 und b4. [%cal Ga1b1] [%hint Bring den König in Sicherheit.] }
-7... O-O { Schwarz ist sicher. }
-8. d3 { Du öffnest dem Lc1 den Weg und deckst c4. [%cal Gc1d2] [%hint Stütze e4 und öffne den Läufer c1.] }
-8... Be6 { Schwarz schaut nach c4 und bereitet d5 vor. }
-9. Rb1 { Der Turm bereitet b4 vor. [%cal Ga1b1] [%hint Der Turm bereitet den Vorstoß am Damenflügel vor.] }
+6. Nge2 { Über e2 bleibt der Lg2 frei, und f4 ist später möglich. [%cal Gf2f4] [%hint Wohin geht der Springer, damit der f-Bauer frei bleibt?] }
+6... Nge7 { Schwarz macht dasselbe und hält die Diagonale des Lg7 frei. }
+7. O-O { König sicher, dann kommt Tb1 mit b4. [%cal Ga1b1] [%hint Was kommt vor dem Vorstoß am Damenflügel?] }
+( 7. d4 { Auch gut: Du öffnest die Mitte sofort. } )
+7... O-O { Schwarz rochiert. }
+8. d3 { Du stützt c4 und öffnest dem Lc1 den Weg. Das Zentrum bleibt flexibel. [%cal Gd3c4] [%hint Wie deckst du c4 und befreist den Läufer?] }
+8... Be6 { Schwarz plant ...d5 und greift c4 an. [%cal Re6c4,Rd6d5] }
+9. Rb1 { Der Turm stellt sich hinter b2 und bereitet b4 vor: Raum am Damenflügel. [%cal Gb2b4] [%hint Welche Figur bereitet den Vorstoß am Damenflügel vor?] }
 *

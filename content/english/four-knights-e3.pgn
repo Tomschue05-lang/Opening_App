@@ -1,21 +1,22 @@
 [Event "English Opening: Vierspringer: 4.e3 Lb4"]
 [Result "*"]
 
-1. c4 { Die Englische Eröffnung: c4 kontrolliert d5. [%hint Kontrolliere d5 mit dem Flügelbauern.] }
-1... e5 { Schwarz nimmt die Mitte. Es ist ein Sizilianer mit vertauschten Farben und einem Zug mehr für dich. }
-2. Nc3 { Du kontrollierst d5 und e4. [%cal Gc3d5] [%hint Entwickle den Damenspringer, er kontrolliert d5 und e4.] }
-2... Nf6 { Schwarz kontrolliert d5 und e4. }
-3. Nf3 { Du greifst e5 an. Droht: Sxe5. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
-3... Nc6 { Schwarz deckt e5. }
-4. e3 { Der Aufbau ohne g3. [%cal Ge2e3] [%hint Stütze d4 und öffne den Läufer f1.] }
-4... Bb4 { Schwarz will auf c3 tauschen, damit e5-e4 stärker wird. }
-5. Qc2 { Die Dame schützt den c3-Springer vorm Doppelbauern. [%hint Die Dame deckt c3 und verhindert Doppelbauern.] }
-5... Bxc3 { Schwarz gibt das Läuferpaar, um e4 zu spielen. }
-6. Qxc3 { Du nimmst mit der Dame und greifst e5 an. Droht: Sxe5. [%cal Gf3e5] [%hint Hol die Figur mit der Dame zurück.] }
-6... Qe7 { Schwarz deckt e5. }
-7. a3 { Du nimmst Schwarz das Feld b4 und bereitest b4 vor. [%cal Gb2b4] [%hint Bereite den Vorstoß am Damenflügel vor.] }
-7... a5 { Schwarz stoppt b4. }
-8. b3 { Dein Läufer kommt nach b2 und drückt auf e5. [%cal Gc1b2] [%hint Bereite den Läufer auf der langen Diagonale vor.] }
-8... d6 { Schwarz stützt e5. }
-9. Bb2 { Der Läufer drückt auf die Diagonale. [%cal Gb2f6] [%hint Bring den Läufer auf die lange Diagonale.] }
+1. c4 { c4 greift d5 von der Seite an. Deine Mittelbauern legst du erst fest, wenn Schwarz sich festlegt. [%cal Gc4d5] [%hint Welches Zentrumsfeld kannst du von der Seite kontrollieren?] }
+1... e5 { Schwarz nimmt die Mitte. Ein Sizilianer mit vertauschten Farben, und du hast einen Zug mehr. [%cal Re5d4] }
+2. Nc3 { Zuerst d5 sichern: Dort kann später dein Springer landen. [%cal Gc3d5] [%hint Welches Feld hat Schwarz mit ...e5 nicht mehr mit einem Bauern gedeckt?] }
+2... Nf6 { Schwarz deckt d5 und behält e4 im Blick. [%cal Rf6d5] }
+3. Nf3 { Du greifst e5 an, noch bevor du dich im Zentrum festlegst. [%cal Gf3e5] [%hint Welchen schwarzen Bauern kannst du sofort angreifen?] }
+3... Nc6 { Schwarz deckt e5 mit dem Springer. [%cal Rc6e5] }
+4. e3 { e3 hält d4 im Griff und vermeidet frühe Kämpfe. Du wartest mit dem großen Zentrum. [%cal Ge3d4] [%hint Welchen Bauern kannst du ziehen, um d4 zu kontrollieren?] }
+4... Bb4 { Schwarz will auf c3 tauschen, damit ...e4 leichter wird. [%cal Rb4c3] }
+5. Qc2 { Die Dame deckt c3. Nach ...Lxc3 schlägst du ohne Doppelbauern zurück. [%cal Gc2c3] [%hint Welche Figur verhindert den Doppelbauern?] }
+5... Bxc3 { Schwarz gibt das Läuferpaar, um ...e4 und ...d5 zu spielen. [%cal Re5e4] }
+6. Qxc3 { Die Dame schlägt zurück und greift e5 an. Du behältst beide Läufer. [%cal Gc3e5] [%hint Womit hältst du die Bauern heil und greifst gleich an?] }
+6... Qe7 { Schwarz deckt e5. [%cal Re7e5] }
+7. a3 { Du nimmst Schwarz das Feld b4, damit kein Springer dorthin springt. [%cal Ga3b4] [%hint Welches Feld am Damenflügel soll kein schwarzer Springer bekommen?] }
+( 7. b4?! { Zu früh: ...Dxb4 8.Dxb4 Sxb4 gewinnt einen Bauern, und ...Sc2+ droht. [%cal Re7b4] } )
+7... a5 { Schwarz stoppt b4. [%cal Ra5b4] }
+8. b3 { b4 ist zu, also geht der Läufer über b2 gegen e5. [%cal Gc1b2] [%hint Wie kommt dein Lc1 auf die lange Diagonale?] }
+8... d6 { Schwarz stützt e5 und öffnet seinen Lc8. [%cal Rd6e5] }
+9. Bb2 { Dame und Läufer stehen hintereinander und drücken auf e5. [%cal Gc3e5] [%hint Welche Figur soll hinter der Dame stehen?] }
 *
