@@ -6,15 +6,23 @@ Ein Opening ist ein Ordner mit einer ``opening.toml`` und einer PGN-Datei pro Va
 
 from __future__ import annotations
 
+import contextlib
+import hashlib
 import io
 import json
+import os
+import pickle
 import re
+import threading
 import tomllib
-from dataclasses import asdict, dataclass, field
+from collections.abc import Iterator
+from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 
 import chess
 import chess.pgn
+
+from . import progress_store
 
 # NAGs, die eine Nebenvariante als Fehler kennzeichnen: ? ?? ?!
 BAD_NAGS = {chess.pgn.NAG_MISTAKE, chess.pgn.NAG_BLUNDER, chess.pgn.NAG_DUBIOUS_MOVE}
@@ -234,10 +242,10 @@ def parse_variation_pgn(text: str, where: str, issues: list[Issue]) -> list[Move
 
     moves: list[Move] = []
     node: chess.pgn.GameNode = game
+    board = game.board()  # läuft mit; node.board() spielt jedes Mal alle Züge ab der Grundstellung nach
     ply = 0
     while node.variations:
         main = node.variations[0]
-        board = node.board()
         comment, hint = _parse_comment(" ".join(main.comments))
         arrows, marks = _shapes(main)
         alts = []
@@ -259,6 +267,7 @@ def parse_variation_pgn(text: str, where: str, issues: list[Issue]) -> list[Move
                 alternatives=alts,
             )
         )
+        board.push(main.move)
         node = main
         ply += 1
     if not moves:
@@ -438,6 +447,64 @@ def load_overview(path: Path, oid: str, side: str, issues: list[Issue]) -> list[
     return blocks
 
 
+def _files(folder: str | Path) -> Iterator[os.DirEntry]:
+    """Alle Dateien unter ``folder``. ``scandir`` statt ``rglob``: Das läuft bei jedem API-Aufruf über rund 700 Dateien
+    und dauert so knapp 3 statt 11 ms."""
+    try:
+        with os.scandir(folder) as entries:
+            for e in entries:
+                if e.is_dir(follow_symlinks=False):
+                    yield from _files(e.path)
+                elif e.is_file():
+                    yield e
+    except OSError:  # Ordner fehlt oder verschwindet gerade
+        return
+
+
+def content_signature(content_dir: Path, *extra: Path | None) -> tuple:
+    sig = []
+    for d in (content_dir, *extra):
+        if d is None:
+            continue
+        for e in _files(d):
+            try:
+                st = e.stat()
+            except OSError:
+                continue
+            sig.append((e.path, st.st_mtime_ns, st.st_size))
+    return tuple(sorted(sig))
+
+
+_CODE = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()  # geänderter Lader: Platten-Cache gilt nicht
+_loaded: dict[str, tuple[tuple, Opening, list[Issue]]] = {}  # Ordner -> (Signatur, Opening, Probleme)
+
+
+def _load_cached(folder: Path, issues: list[Issue]) -> Opening:
+    """``load_opening`` mit Cache je Ordner, im Speicher und in ``data/inhalte-cache``: Alle Openings zu parsen dauert
+    über 20 s, nach einer Änderung (oder einem Neustart) wird so nur das geänderte Opening neu gelesen."""
+    key = str(folder.resolve())
+    sig = (_CODE, content_signature(folder))
+    hit = _loaded.get(key)
+    if hit is None or hit[0] != sig:
+        path = progress_store.data_dir() / "inhalte-cache" / f"{hashlib.sha256(key.encode()).hexdigest()[:32]}.pickle"
+        hit = None
+        with contextlib.suppress(Exception):  # fehlt oder ist kaputt: neu parsen
+            hit = pickle.loads(path.read_bytes())  # noqa: S301 (selbst geschriebene Datei im eigenen Datenordner)
+        if hit is None or hit[0] != sig:
+            own: list[Issue] = []
+            hit = (sig, load_opening(folder, own), own)
+            with contextlib.suppress(OSError):  # ohne Platte bleibt der Speicher
+                path.parent.mkdir(parents=True, exist_ok=True)
+                tmp = path.with_suffix(f".{os.getpid()}-{threading.get_ident()}.tmp")
+                tmp.write_bytes(pickle.dumps(hit))
+                tmp.replace(path)
+        _loaded[key] = hit
+    issues.extend(hit[2])
+    o = hit[1]
+    # load_all hängt Unter-Openings und eigene Linien an diese Listen: der Eintrag im Cache bleibt unberührt
+    return replace(o, groups=list(o.groups), variations=list(o.variations), children=[])
+
+
 def load_all(
     content_dir: Path, issues: list[Issue] | None = None, custom_dir: Path | None = None
 ) -> dict[str, Opening]:
@@ -446,7 +513,7 @@ def load_all(
     openings: dict[str, Opening] = {}
     for folder in sorted(p for p in content_dir.iterdir() if (p / "opening.toml").exists()):
         try:
-            openings[folder.name] = load_opening(folder, issues)
+            openings[folder.name] = _load_cached(folder, issues)
         except ContentError as e:
             issues.append(Issue("error", folder.name, str(e)))
     if custom_dir is not None:

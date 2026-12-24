@@ -2,6 +2,7 @@ import shutil
 from pathlib import Path
 
 from fastapi.testclient import TestClient
+from opening_trainer import content
 from opening_trainer.app import CONTENT_DIR, create_app
 from opening_trainer.cache import content_signature
 
@@ -53,3 +54,32 @@ def test_signature_sees_nested_files_and_ignores_missing_folders(tmp_path):
     assert [(Path(p).name, size) for p, _, size in first] == [("x.pgn", 1)]
     (tmp_path / "a" / "neu.toml").write_text("", encoding="utf-8")
     assert content_signature(tmp_path) != first
+
+
+def test_only_the_changed_opening_is_parsed_again(tmp_path, monkeypatch):
+    dst = tmp_path / "content"
+    for oid in ("pirc", "owen"):
+        shutil.copytree(CONTENT_DIR / oid, dst / oid)
+    parsed = []
+    monkeypatch.setattr(content, "_load_cached", content._load_cached.app_cache)
+    monkeypatch.setattr(content, "_loaded", {})
+    original = content.load_opening
+    monkeypatch.setattr(content, "load_opening", lambda f, i: parsed.append(f.name) or original(f, i))
+    first = content.load_all(dst)
+    first["pirc"].variations.clear()  # Änderungen am Ergebnis dürfen den Cache nicht treffen
+    assert sorted(parsed) == ["owen", "pirc"]
+    assert content.load_all(dst)["pirc"].variations
+
+    toml = dst / "pirc" / "opening.toml"
+    toml.write_text(toml.read_text(encoding="utf-8") + "\n# neu\n", encoding="utf-8")
+    content.load_all(dst)
+    assert sorted(parsed) == ["owen", "pirc", "pirc"]
+
+    content._loaded.clear()  # wie nach einem Neustart: alles kommt von der Platte
+    assert content.load_all(dst)["pirc"].variations
+    assert len(parsed) == 3
+    for f in (tmp_path / "daten" / "inhalte-cache").iterdir():
+        f.write_bytes(b"kaputt")
+    content._loaded.clear()
+    assert content.load_all(dst)["owen"].variations
+    assert len(parsed) == 5
