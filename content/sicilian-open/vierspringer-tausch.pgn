@@ -1,28 +1,32 @@
 [Event "Open Sicilian: 6.Sxc6 bxc6 7.e5: Vierspringer mit Abtausch"]
 [Result "*"]
 
-1. e4 { Besetze das Zentrum und öffne Läufer und Dame. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] }
-1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
-2. Nf3 { Der Springer bereitet d4 vor. [%cal Gf3d4] [%hint Entwickle und bereite den Zentrumsvorstoß vor.] }
-2... e6 { Schwarz öffnet den Weg für Lf8 und kontrolliert d5. [%csl Rd5] }
-3. d4 { Du nutzt den Moment und öffnest das Zentrum. [%cal Gd4c5] [%hint Schieb den Damenbauern vor.] }
-3... cxd4 { Schwarz tauscht. }
-4. Nxd4 { Der Springer beherrscht das Zentrum. [%csl Yb5,Yc6] [%hint Nimm mit dem Springer zurück.] }
-4... Nc6 { Schwarz greift den Sd4 an. }
-5. Nc3 { Dein Springer kommt ins Spiel und droht bald Sdb5 mit Sd6+. [%cal Gc3b5] [%hint Bring den zweiten Springer.] }
-( 5. Nxc6 )
-5... Nf6 { Schwarz greift e4 an und droht Lb4. }
-6. Nxc6 { Tausch zuerst, dann jagt e5 den Sf6. [%cal Ge4e5] [%hint Tausch den Springer auf c6.] }
-( 6. Be3 )
-6... bxc6 { Schwarz nimmt zurück. }
-7. e5 { Der Bauer vertreibt den Sf6 und nimmt Raum. [%cal Ge5f6] [%hint Greif den Springer mit einem Bauern an.] }
-( 7. Bd3 )
-7... Nd5 { Der Springer weicht in die Mitte aus. }
-8. Ne4 { Kein Tausch: Der Springer schaut auf d6. [%cal Ge4d6] [%hint Weich dem Abtausch aus.] }
-8... Qc7 { Schwarz greift e5 an. Droht: Dxe5. [%cal Rc7e5] }
-9. f4 { Dein Bauer stützt e5, auf das die Dame drückt. [%cal Gf4e5] [%hint Deck den vorgerückten Bauern.] }
-9... Qb6 { Schwarz verhindert deine Rochade. Droht: Db4+. [%cal Rb6b4] }
-10. c4 { Jetzt muss der Sd5 weichen. [%cal Gc4d5] [%hint Vertreib den Springer aus der Mitte.] }
-10... Ne3 { Der Springer gabelt Dame und Läufer. Droht: Sxd1. [%cal Re3d1] }
-11. Qd3 { Die Dame greift den Se3 an und deckt Lf1. [%cal Gd3e3] [%hint Attackiere den Eindringling.] }
-( 11. Bxe3?? { 11...Dxe3+ gibt Schach und nimmt danach f4. Stark ist zuerst 11.Dd3. [%cal Rb6e3] } ) *
+1. e4 { Du nimmst die Mitte und machst Läufer und Dame frei. [%csl Yd5] [%hint Welcher Bauer öffnet zwei Figuren auf einmal?] }
+1... c5 { Schwarz bekämpft d4 mit einem Flügelbauern. So behält er nach dem Tausch zwei Mittelbauern. [%cal Rc5d4] }
+2. Nf3 { Erst der Springer, dann d4. Sofort 2.d4 cxd4 3.Dxd4 erlaubt ...Sc6 mit Tempo gegen die Dame. [%cal Gf3d4] [%hint Wer soll nach d4 auf dem Feld zurückschlagen?] }
+2... e6 { Schwarz bremst d5 vorab und macht den Lf8 frei. [%csl Rd5] }
+3. d4 { Der Tausch d gegen c. Schwarz bekommt wenig Raum, du viel. [%cal Gd4c5] [%hint Welcher Bauer öffnet deine Figuren?] }
+3... cxd4 { Schwarz nimmt und hält seine Struktur klein. }
+4. Nxd4 { Der Springer übernimmt die Mitte und behält b5 im Blick. [%cal Gd4b5] [%hint Womit nimmst du zurück und bleibst zentral?] }
+4... Nc6 { Schwarz greift den Sd4 an. [%cal Rc6d4] }
+5. Nc3 { Entwickeln, und Sb5 nach d6 liegt in der Luft. [%cal Gc3b5] [%hint Welche Figur kommt neu ins Spiel?] }
+( 5. Nxc6 { Auch gut: sofort tauschen, aber Schwarz bekommt ein starkes Zentrum. [%cal Rd7d5] } )
+5... Nf6 { Schwarz greift e4 an und will mit ...Lb4 fesseln. [%cal Rf6e4] }
+6. Nxc6 { Erst tauschen, damit der Springer weg ist, bevor e5 den Sf6 jagt. [%cal Ge4e5] [%hint Welcher Tausch macht e5 erst möglich?] }
+( 6. Be3 { Auch gut: ruhig weiterentwickeln, ...Lb4 fesselt dann den Sc3. [%cal Rf8b4] } )
+6... bxc6 { Schwarz nimmt und bekommt ...d5 und die b-Linie. [%cal Rd7d5] }
+7. e5 { e5 vor ...d5: Der Springer muss weichen und d6 wird schwach. [%cal Ge5f6] [%csl Yd6] [%hint Welcher Bauer jagt den Sf6 jetzt?] }
+( 7. Bd3 { Auch gut: ruhig entwickeln, doch dann kommt ...d5. [%cal Rd7d5] } )
+7... Nd5 { Der Springer zieht in die Mitte. }
+8. Ne4 { Nicht tauschen: Der Springer zielt nach d6 und macht deinen c-Bauern frei. [%cal Ge4d6] [%hint Welches Feld im schwarzen Lager ist schwach?] }
+( 8. Nxd5 { Auch gut ohne Vorteil: ...cxd5 gibt Schwarz ein festes Zentrum. } )
+8... Qc7 { Schwarz greift e5 an. [%cal Rc7e5] }
+9. f4 { f4 stützt e5, sonst fällt dein Vorposten. [%cal Gf4e5] [%hint Wie deckst du den weit vorgerückten Bauern?] }
+( 9. Nd6+?! { ...Lxd6 10.exd6 tauscht deinen schönsten Springer und e5 ist weg. [%cal Rf8d6] } )
+9... Qb6 { Die Dame nimmt dir die kurze Rochade und plant ...Db4+. [%cal Rb6g1] }
+10. c4 { Du jagst den Sd5, bevor ...Db4+ dich stört. [%cal Gc4d5] [%hint Wie vertreibst du den Springer aus der Mitte?] }
+10... Ne3 { Der Springer gabelt Dame und Läufer. [%cal Re3d1,Re3f1] }
+11. Qd3 { Die Dame deckt f1 und greift den Springer an. [%cal Gd3e3,Gd3f1] [%hint Wie deckst du den Läufer und wirst gleichzeitig aktiv?] }
+( 11. Bxe3?? { ...Dxe3+ gibt Schach und nimmt danach f4. Stark ist zuerst 11.Dd3. [%cal Rb6e3] } )
+( 11. Nd6+?? { ...Lxd6 schlägt den Springer und die Gabel bleibt. [%cal Rf8d6] } )
+*

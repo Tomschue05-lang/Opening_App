@@ -1,28 +1,32 @@
+[Event "?"]
 [Result "*"]
 
-1. e4 { Besetze das Zentrum und öffne Läufer und Dame. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] }
-1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
-2. Nf3 { Der Springer bereitet d4 vor. [%cal Gf3d4] [%hint Entwickle und bereite den Zentrumsvorstoß vor.] }
-2... Nc6 { Schwarz kontrolliert d4. }
-3. d4 { Sprenge das Zentrum, bevor Schwarz sich einrichtet. [%cal Gd4c5] [%hint Öffne jetzt das Zentrum.] }
-3... cxd4 { Schwarz tauscht. }
+1. e4 { Du nimmst die Mitte und machst Läufer und Dame frei. [%csl Yd5] [%hint Welcher Bauer öffnet zwei Figuren auf einmal?] }
+1... c5 { Schwarz bekämpft d4 mit einem Flügelbauern. So behält er nach dem Tausch zwei Mittelbauern. [%cal Rc5d4] }
+2. Nf3 { Erst der Springer, dann d4. Sofort 2.d4 cxd4 3.Dxd4 erlaubt ...Sc6 mit Tempo gegen die Dame. [%cal Gf3d4] [%hint Wer soll nach d4 auf dem Feld zurückschlagen?] }
+2... Nc6 { Schwarz greift nach d4 und entwickelt sich dabei. [%cal Rc6d4] }
+3. d4 { Der Kern: Dein d-Bauer gegen seinen c-Bauern. Dafür bekommst du schnelle Figuren und Raum. [%cal Gd4c5] [%hint Was hat der Springer auf f3 vorbereitet?] }
+3... cxd4 { Schwarz nimmt. Jetzt hat er zwei Mittelbauern und die halboffene c-Linie. [%cal Rc8c2] }
 ( 3... e6? { 4.d5 vertreibt den Springer an den Rand. Besser tauscht Schwarz zuerst mit 3...cxd4. [%cal Rd4d5] } )
-4. Nxd4 { Der Springer steht zentral und drückt auf c6. [%cal Gd4c6] [%hint Schlag zurück mit dem Springer.] }
-4... g6 { Schwarz will den Läufer auf g7 aufstellen. [%cal Rf8g7] }
-5. Nc3 { Entwickle den Springer und halte e4 fest. [%cal Gc3e4] [%hint Bring den zweiten Springer ins Spiel.] }
-( 5. c4 )
-5... Bg7 { Schwarz greift den Sd4 an. Droht: Sxd4. [%cal Rc6d4] }
-6. Be3 { Der Läufer deckt den Sd4 gegen ...Lxd4. [%cal Ge3d4] [%hint Verstärke dein Zentrum.] }
-6... Nf6 { Schwarz entwickelt und greift e4 an. [%cal Rf6e4] }
-7. Bc4 { Der Läufer schielt auf f7. [%cal Gc4f7] [%hint Richte den Läufer gegen f7.] }
-7... O-O { Schwarz ist sicher. Droht: Sxe4 mit d5. [%cal Rf6e4] }
-8. Bb3 { Sicher auf b3, weiter mit Blick auf f7. [%cal Gb3f7] [%hint Zieh den Läufer zurück, bevor ...Sxe4 kommt.] }
-( 8. O-O )
-8... Na5 { Schwarz jagt den Lb3 und übersieht e5. Droht: Sxb3. [%cal Ra5b3] }
-9. e5 { Der Sa5 steht abseits: Jetzt jagt e5 den Sf6. [%cal Ge5f6] [%hint Greif jetzt den Verteidiger im Zentrum an.] }
-9... Ne8 { Schwarz weicht zurück, doch f7 und der König sind schwach. [%csl Rf7] }
-10. Bxf7+ { Opfer auf f7 holt den König heraus. [%cal Gf7e8] [%hint Der schwache Punkt neben dem König.] }
-10... Kxf7 { Schwarz muss nehmen, sonst fehlt der Turm. }
-11. Ne6 { Der Springer greift Dame, Lg7 und Tf8 an. [%cal Ge6d8] [%hint Setz den Springer mitten ins Lager.] }
-( 11. Qf3+?? { 11...Kg8 bringt den König in Sicherheit. Stark ist 11.Se6!, das fängt die Dame. [%cal Rf7g8] } )
-( 11. e6+?? { 11...dxe6 öffnet der Dame die Linie zum Sd4. Stark ist 11.Se6!, das fängt die Dame. [%cal Rd7e6] } ) *
+4. Nxd4 { Mit dem Springer, nicht mit der Dame: Er steht in der Mitte und kein Bauer vertreibt ihn leicht. [%cal Gd4c6] [%hint Welche Figur kann in der Mitte nicht so leicht gejagt werden?] }
+4... g6 { Schwarz stellt den Läufer nach g7, um auf d4 zu drücken. [%cal Rf8g7] }
+5. Nc3 { Ruhig entwickeln und e4 decken. [%cal Gc3e4] [%hint Wie sicherst du e4 mit Entwicklung?] }
+( 5. c4 { Auch gut: die Maróczy-Bindung gegen ...d5. [%cal Gc4d5] } )
+5... Bg7 { Jetzt greifen Läufer und Springer d4 an. [%cal Rg7d4,Rc6d4] }
+6. Be3 { Sonst hat d4 nur die Dame zum Schutz. [%cal Ge3d4] [%hint Wie viele Angreifer hat dein Sd4?] }
+6... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+7. Bc4 { Der Läufer zielt auf f7. Darauf baut später die Falle. [%cal Gc4f7] [%hint Welcher Punkt ist bei Schwarz am schwächsten?] }
+7... O-O { Schwarz rochiert. Droht: ...Sxe4 und dann ...d5. [%cal Rf6e4] }
+8. Bb3 { Der Läufer bleibt auf der Diagonale nach f7, ohne gegabelt zu werden. [%cal Gb3f7] [%hint Welcher Trick droht über e4 und d5?] }
+( 8. O-O { Auch gut: ...Sxe4 mit ...d5 gleicht nur aus. [%cal Rf6e4] } )
+8... Na5 { Schwarz will den Läufer tauschen, aber der Springer verlässt das Zentrum. [%cal Ra5b3] }
+9. e5 { Der Sa5 ist weit weg, also jagt e5 den Sf6. [%cal Ge5f6] [%hint Wer verteidigt jetzt noch die Mitte?] }
+( 9. f3 { Auch gut: ruhig e4 decken. 9.e5 stellt Schwarz vor Probleme. } )
+9... Ne8 { Der falsche Rückzug: f7 und der König stehen nun offen. [%csl Rf7] }
+10. Bxf7+ { Das Opfer lockt den König heraus, wo dein Springer ihn erreicht. [%cal Gf7e8,Gd4e6] [%hint Welches Feld neben dem König ist sein schwacher Punkt?] }
+( 10. Qf3?? { ...Lxe5 nimmt den Bauern und deine Chance ist weg. [%cal Rg7e5] } )
+10... Kxf7 { Schwarz muss nehmen, sonst verliert er Material. }
+11. Ne6 { Der Springer greift Dame, Lg7 und Tf8 an. Schlägt der König, folgt Matt. [%cal Ge6d8,Ge6f8,Ge6g7] [%hint Wohin kann der Springer mit Drohung gegen drei Figuren?] }
+( 11. Qf3+?? { ...Kg8 bringt den König in Sicherheit. Stark ist 11.Se6, das fängt die Dame. [%cal Rf7g8] } )
+( 11. e6+?? { ...dxe6 öffnet der Dame die Linie zum Sd4. Stark ist 11.Se6, das fängt die Dame. [%cal Rd7e6] } )
+*

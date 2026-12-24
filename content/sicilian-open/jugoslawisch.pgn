@@ -1,26 +1,31 @@
 [Event "Open Sicilian: 5...g6 6.Le3: Jugoslawischer Angriff gegen Drachen"]
 [Result "*"]
 
-1. e4 { Besetze das Zentrum und öffne Läufer und Dame. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] }
-1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
-2. Nf3 { Der Springer bereitet d4 vor. [%cal Gf3d4] [%hint Entwickle und bereite den Zentrumsvorstoß vor.] }
-2... d6 { Schwarz stützt c5 und nimmt dir e5. [%csl Re5] }
-3. d4 { Du öffnest das Zentrum und den Weg für den Lc1. [%cal Gd4c5] [%hint Schlag im Zentrum zu.] }
-3... cxd4 { Schwarz tauscht. }
-4. Nxd4 { Dein Springer übernimmt die Mitte. [%csl Yf5,Yc6] [%hint Schlag zurück und bleib zentral.] }
-4... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
-5. Nc3 { Der Springer deckt e4 und kontrolliert d5. [%cal Gc3e4,Gc3d5] [%hint Deck deinen Zentrumsbauern.] }
-5... g6 { Schwarz wählt den Drachen mit Läufer auf g7. [%cal Rf8g7] }
-6. Be3 { Der Läufer stützt d4 und plant lange Rochade. [%cal Ge3d4] [%hint Entwickle den Damenläufer.] }
-6... Bg7 { Schwarz schaut auf die lange Diagonale. }
-7. f3 { Dein Bauer deckt e4 und bereitet den Angriff vor. [%cal Gf3e4] [%hint Verstärke den e-Bauern.] }
-7... O-O { Schwarz ist sicher. }
-8. Qd2 { Die Dame liebäugelt mit Lh6. [%cal Ge3h6] [%hint Stell die Dame hinter den Läufer.] }
-8... Nc6 { Schwarz greift den Sd4 an. }
-9. Bc4 { Der Läufer bremst ...d5 und zielt auf f7. [%cal Gc4f7,Gc4d5] [%hint Hindere Schwarz am Zentrumsstoß.] }
-( 9. O-O-O )
-9... Bd7 { Schwarz macht dem Turm c8 frei. }
-10. O-O-O { Beide Türme und der Angriff stehen bereit. [%cal Gh2h4] [%hint Bring König und Turm in Stellung.] }
-10... Rc8 { Schwarz besetzt die c-Linie. }
-11. Bb3 { Weg aus der c-Linie, bevor sie sich öffnet. [%cal Gb3f7] [%hint Rette den Läufer vorsorglich.] }
-( 11. g4?? { 11...Sxd4 12.Lxd4 Txc4 gewinnt deinen Läufer. Zieh ihn zuerst mit 11.Lb3 zurück. [%cal Rc6d4] } ) *
+1. e4 { Du nimmst die Mitte und machst Läufer und Dame frei. [%csl Yd5] [%hint Welcher Bauer öffnet zwei Figuren auf einmal?] }
+1... c5 { Schwarz bekämpft d4 mit einem Flügelbauern. So behält er nach dem Tausch zwei Mittelbauern. [%cal Rc5d4] }
+2. Nf3 { Erst der Springer, dann d4. Sofort 2.d4 cxd4 3.Dxd4 erlaubt ...Sc6 mit Tempo gegen die Dame. [%cal Gf3d4] [%hint Wer soll nach d4 auf dem Feld zurückschlagen?] }
+2... d6 { Schwarz deckt e5 im Voraus. So kann dein e-Bauer nicht gleich vorstürmen. [%csl Re5] }
+3. d4 { Der Tausch d gegen c. Er öffnet auch den Weg für deinen Lc1. [%cal Gd4c5] [%hint Welcher Bauernhebel öffnet das Zentrum?] }
+3... cxd4 { Schwarz nimmt. Er hat mehr Mittelbauern, du mehr Entwicklung. }
+4. Nxd4 { Der Springer nimmt die Mitte, ohne dass die Dame früh herausmuss. [%cal Gd4c6] [%hint Womit nimmst du zurück, ohne die Dame zu früh zu zeigen?] }
+( 4. Qxd4 { Auch gut: die Dame schlägt, auf ...Sc6 antwortest du mit der Fesselung Lb5. [%cal Gf1b5] } )
+4... Nf6 { Schwarz greift e4 an und zwingt dich zur Deckung. [%cal Rf6e4] }
+5. Nc3 { Deckt e4 und kontrolliert d5. Damit kannst du später mit Sd5 einsteigen. [%cal Gc3e4,Gc3d5] [%hint Wie deckst du e4 und schaust nach d5?] }
+( 5. e5? { ...dxe5 nimmt den Bauern einfach, denn d6 deckt e5. [%cal Rd6e5] } )
+5... g6 { Drachen: Der Läufer auf g7 soll die lange Diagonale beherrschen. [%cal Rf8g7] }
+6. Be3 { Er stützt d4 gegen den Lg7 und bereitet 0-0-0 vor. [%cal Ge3d4] [%hint Welche Figur deckt d4 und hilft zur langen Rochade?] }
+6... Bg7 { Schwarz zielt über die Diagonale auf dein Zentrum. [%cal Rg7d4] }
+7. f3 { Erst f3: Es nimmt ...Sg4 das Feld und deckt e4. [%cal Gf3g4,Gf3e4] [%hint Welches Feld will der schwarze Springer angreifen?] }
+( 7. Qd2?! { ...Sg4 jagt deinen Le3, bevor du f3 spielen kannst. [%cal Rf6g4] } )
+7... O-O { Schwarz rochiert kurz. Genau dort setzt dein Angriff an. }
+8. Qd2 { Die Dame stellt sich hinter den Läufer. Lh6 soll den Lg7 tauschen. [%cal Ge3h6] [%hint Wie bereitest du den Tausch des Drachenläufers vor?] }
+8... Nc6 { Schwarz greift den Sd4 an und plant Spiel auf der c-Linie. [%cal Rc6d4] }
+9. Bc4 { Der Läufer bremst ...d5 und zielt auf f7. [%cal Gc4d5,Gc4f7] [%hint Wie verhinderst du den Befreiungszug ...d5?] }
+( 9. O-O-O { Auch gut: sofort lang rochieren. Dann musst du mit ...d5 rechnen. [%cal Rd6d5] } )
+9... Bd7 { Schwarz macht den Weg für den Turm nach c8 frei. }
+10. O-O-O { Der König verlässt den Königsflügel, damit die Bauern dort stürmen können. [%cal Gh2h4] [%hint Wo steht dein König sicher, wenn die h-Linie sich öffnet?] }
+10... Rc8 { Die halboffene c-Linie ist Schwarz' Angriff. Ziel ist dein Lc4 und c3. [%cal Rc8c3] }
+11. Bb3 { Der Läufer geht aus der c-Linie, bevor ...Sxd4 sie öffnet. [%cal Gb3f7] [%hint Was hängt, wenn der Sd4 getauscht wird?] }
+( 11. g4?? { ...Sxd4 12.Lxd4 Txc4 gewinnt deinen Läufer. Zieh ihn zuerst mit 11.Lb3 zurück. [%cal Rc6d4] } )
+( 11. h4?? { ...Sxd4 12.Dxd4 Sg4 greift deine Dame mit dem Lg7 an. [%cal Rc6d4] } )
+*

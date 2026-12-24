@@ -1,27 +1,28 @@
 [Event "Open Sicilian: 2...g6: Beschleunigter Drache mit 7.Lc4"]
 [Result "*"]
 
-1. e4 { Besetze das Zentrum und öffne Läufer und Dame. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] }
-1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
-2. Nf3 { Der Springer bereitet d4 vor. [%cal Gf3d4] [%hint Entwickle und bereite den Zentrumsvorstoß vor.] }
-2... g6 { Schwarz fianchettiert, bevor er den Damenspringer festlegt. [%cal Rf8g7] }
-3. d4 { Öffne das Zentrum, bevor ...Lg7 fertig ist. [%cal Gd4c5] [%hint Schlag zentral vor.] }
-3... cxd4 { Schwarz tauscht den Flügelbauern gegen deinen Mittelbauern. }
-4. Nxd4 { Dein Springer sitzt fest in der Mitte. [%csl Yc6] [%hint Nimm mit dem Springer zurück.] }
-( 4. Qxd4 )
-4... Bg7 { Schwarz greift den Sd4 an. }
-5. Nc3 { Ruhig entwickeln, e4 bleibt gedeckt. [%cal Gc3e4] [%hint Bring den Damenspringer.] }
-( 5. Be3 )
-5... Nc6 { Schwarz greift den Sd4 noch einmal an. Droht: Sxd4. [%cal Rc6d4] }
-6. Be3 { Der Sd4 bekommt Verstärkung. [%cal Ge3d4] [%hint Deck den Springer in der Mitte.] }
-6... Nf6 { Schwarz entwickelt und greift e4 an. [%cal Rf6e4] }
-7. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Aktiviere den Läufer gegen f7.] }
-( 7. f3 )
-7... O-O { Schwarz ist sicher. Droht: Sxe4 mit d5. [%cal Rf6e4] }
-8. Bb3 { Vermeidet den Trick ...Sxe4 und zielt weiter auf f7. [%cal Gb3f7] [%hint Zieh den Läufer auf sicheres Gebiet.] }
-( 8. O-O )
-8... d6 { Schwarz stoppt e5. }
-9. f3 { Dein Bauer stützt e4 und nimmt dem Sf6 das Feld g4. [%csl Yg4] [%hint Sichere e4 mit einem Bauern.] }
-9... Bd7 { Schwarz macht dem Turm c8 frei. }
-10. Qd2 { Deine Dame deckt Sd4 und bereitet lange Rochade vor. [%cal Ge1c1] [%hint Mach den Damenflügel bereit.] }
+1. e4 { Du nimmst die Mitte und machst Läufer und Dame frei. [%csl Yd5] [%hint Welcher Bauer öffnet zwei Figuren auf einmal?] }
+1... c5 { Schwarz bekämpft d4 mit einem Flügelbauern. So behält er nach dem Tausch zwei Mittelbauern. [%cal Rc5d4] }
+2. Nf3 { Erst der Springer, dann d4. Sofort 2.d4 cxd4 3.Dxd4 erlaubt ...Sc6 mit Tempo gegen die Dame. [%cal Gf3d4] [%hint Wer soll nach d4 auf dem Feld zurückschlagen?] }
+2... g6 { Schwarz zieht den Läufer nach g7, ehe er den Damenspringer festlegt. [%cal Rf8g7] }
+3. d4 { Jetzt d4: Du tauschst den Bauern, bevor der Lg7 auf der Diagonale steht. [%cal Gd4c5] [%hint Welcher Bauer öffnet die Mitte vor ...Lg7?] }
+3... cxd4 { Schwarz nimmt. }
+4. Nxd4 { Der Springer nimmt die Mitte. [%csl Yc6] [%hint Womit nimmst du zurück?] }
+( 4. Qxd4 { Auch gut: die Dame nimmt, nach ...Sf6 kommt e5. [%cal Ge4e5] } )
+4... Bg7 { Der Läufer greift den Sd4 an. [%cal Rg7d4] }
+5. Nc3 { Entwickeln und e4 decken, der Sd4 ist noch sicher. [%cal Gc3e4] [%hint Welche Figur deckt e4?] }
+( 5. Be3 { Auch gut: deckt zuerst den Sd4. } )
+5... Nc6 { Jetzt greifen zwei Figuren d4 an. [%cal Rc6d4,Rg7d4] }
+6. Be3 { Sonst hat d4 nur die Dame zum Schutz. Der Läufer hilft ihr. [%cal Ge3d4] [%hint Wie viele Figuren decken deinen Sd4?] }
+6... Nf6 { Schwarz greift e4 an und entwickelt. [%cal Rf6e4] }
+7. Bc4 { Der Läufer zielt auf f7 und bremst ...d5. [%cal Gc4f7,Gc4d5] [%hint Welche Diagonale führt zum schwarzen König?] }
+( 7. f3 { Auch gut: e4 fest, der Läufer bleibt flexibel. } )
+7... O-O { Schwarz rochiert. Droht: ...Sxe4 und dann ...d5 gabelt den Lc4. [%cal Rf6e4] }
+8. Bb3 { So kann ...Sxe4 mit ...d5 deinen Läufer nicht mehr gabeln. [%cal Gb3f7] [%hint Welcher Trick droht über e4 und d5?] }
+( 8. O-O { Auch gut: ...Sxe4 mit ...d5 gleicht nur aus. [%cal Rf6e4] } )
+8... d6 { Schwarz stoppt e5 und öffnet den Lc8. }
+9. f3 { e4 wird fest, und ...Sg4 gegen den Le3 ist weg. [%cal Gf3g4,Gf3e4] [%hint Welches Feld braucht der Springer, um deinen Läufer zu jagen?] }
+( 9. Qd2?! { ...Sg4 jagt den Le3, bevor er gesichert ist. [%cal Rf6g4] } )
+9... Bd7 { Schwarz macht den Weg für den Turm nach c8 frei. }
+10. Qd2 { Die Dame deckt d4 und bereitet die lange Rochade vor. [%cal Ge1c1] [%hint Was brauchst du, um lang zu rochieren?] }
 *

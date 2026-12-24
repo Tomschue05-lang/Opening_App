@@ -1,23 +1,24 @@
 [Event "Open Sicilian: 4...Sxd4 5.Dxd4: Dame im Zentrum"]
 [Result "*"]
 
-1. e4 { Besetze das Zentrum und öffne Läufer und Dame. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] }
-1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
-2. Nf3 { Der Springer bereitet d4 vor. [%cal Gf3d4] [%hint Entwickle und bereite den Zentrumsvorstoß vor.] }
-2... Nc6 { Schwarz kontrolliert d4. }
-3. d4 { Sprenge das Zentrum, bevor Schwarz sich einrichtet. [%cal Gd4c5] [%hint Öffne jetzt das Zentrum.] }
-3... cxd4 { Schwarz tauscht. }
+1. e4 { Du nimmst die Mitte und machst Läufer und Dame frei. [%csl Yd5] [%hint Welcher Bauer öffnet zwei Figuren auf einmal?] }
+1... c5 { Schwarz bekämpft d4 mit einem Flügelbauern. So behält er nach dem Tausch zwei Mittelbauern. [%cal Rc5d4] }
+2. Nf3 { Erst der Springer, dann d4. Sofort 2.d4 cxd4 3.Dxd4 erlaubt ...Sc6 mit Tempo gegen die Dame. [%cal Gf3d4] [%hint Wer soll nach d4 auf dem Feld zurückschlagen?] }
+2... Nc6 { Schwarz greift nach d4 und entwickelt sich dabei. [%cal Rc6d4] }
+3. d4 { Der Kern: Dein d-Bauer gegen seinen c-Bauern. Dafür bekommst du schnelle Figuren und Raum. [%cal Gd4c5] [%hint Was hat der Springer auf f3 vorbereitet?] }
+3... cxd4 { Schwarz nimmt. Jetzt hat er zwei Mittelbauern und die halboffene c-Linie. [%cal Rc8c2] }
 ( 3... e6? { 4.d5 vertreibt den Springer an den Rand. Besser tauscht Schwarz zuerst mit 3...cxd4. [%cal Rd4d5] } )
-4. Nxd4 { Der Springer steht zentral und drückt auf c6. [%cal Gd4c6] [%hint Schlag zurück mit dem Springer.] }
-4... Nxd4 { Schwarz tauscht sofort den zentralen Springer. [%cal Rd4c2] }
-5. Qxd4 { Die Dame steht stark und drückt auf d7 und g7. [%cal Gd4g7] [%hint Schlag mit der Dame zurück.] }
-5... e6 { Schwarz bremst deine Dame und plant Se7. }
-6. Nc3 { Der Springer deckt e4 und kommt nach b5. [%cal Gc3b5] [%hint Entwickle den zweiten Springer.] }
-6... Nf6 { Schwarz greift e4 an und läuft in e5. }
-7. e5 { e5 jagt den Sf6 und sperrt das Zentrum. [%cal Ge5f6] [%hint Stoße mit dem e-Bauern vor.] }
-( 7. Bg5? { Das erlaubt ...Da5 mit Fesselung. e5 sofort ist viel stärker. } )
-7... Ng8 { Der Springer muss zurück. }
-8. Bf4 { Der Läufer stützt e5. [%cal Gf4e5] [%hint Deck den vorgerückten Bauern.] }
-8... Ne7 { Schwarz will mit Sc6 deine Dame jagen. }
-9. O-O-O { Turm und Dame drücken gemeinsam gegen d7. [%cal Gd4d7] [%hint Rochiere lang und nutze die d-Linie.] }
+4. Nxd4 { Mit dem Springer, nicht mit der Dame: Er steht in der Mitte und kein Bauer vertreibt ihn leicht. [%cal Gd4c6] [%hint Welche Figur kann in der Mitte nicht so leicht gejagt werden?] }
+4... Nxd4 { Schwarz tauscht früh und hilft damit deiner Dame in die Mitte. }
+5. Qxd4 { Der Tausch bringt deine Dame in die Mitte, und kein Springer kann sie sofort jagen. [%cal Gd4g7] [%hint Welche Figur kommt jetzt kostenlos ins Zentrum?] }
+5... e6 { Schwarz will ...Se7 und ...Sc6, um die Dame zu jagen. [%cal Rg8e7] }
+6. Nc3 { Der Springer deckt e4, bevor ...Sf6 ihn angreift. [%cal Gc3e4] [%hint Welche Figur fehlt noch zur Deckung von e4?] }
+6... Nf6 { Ein Fehler: Der Springer läuft direkt in deinen e-Bauern. [%cal Re4e5] }
+7. e5 { Du jagst den Springer zurück. Schwarz verliert Zeit und bekommt ein Loch auf d6. [%cal Ge5f6] [%csl Yd6] [%hint Welcher Bauer kann den Springer jetzt verjagen?] }
+( 7. Bg5? { Du stehst noch besser, verpasst aber mehr: ...Da5 fesselt und e5 kommt zu spät. [%cal Rd8a5] } )
+7... Ng8 { Der Springer muss nach Hause, jedes andere Feld verliert ihn. }
+8. Bf4 { Der Läufer stützt e5. Ohne e5 wäre der Raum weg. [%cal Gf4e5] [%hint Wie hältst du den Vorposten e5?] }
+8... Ne7 { Schwarz bereitet ...Sc6 mit Angriff auf deine Dame vor. [%cal Re7c6] }
+9. O-O-O { Der Turm kommt auf die d-Linie gegenüber d7. Du bist fertig, Schwarz nicht. [%cal Gd4d7] [%hint Welcher Zug bringt König und Turm auf einmal in Stellung?] }
+( 9. Ne4?! { Der Springer will nach d6, doch ...Sc6 jagt erst deine Dame. [%cal Re7c6] } )
 *

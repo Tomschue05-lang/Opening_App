@@ -1,25 +1,27 @@
 [Event "Open Sicilian: 5.c4: Maróczy-Bindung gegen den Fianchetto"]
 [Result "*"]
 
-1. e4 { Besetze das Zentrum und öffne Läufer und Dame. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] }
-1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
-2. Nf3 { Der Springer bereitet d4 vor. [%cal Gf3d4] [%hint Entwickle und bereite den Zentrumsvorstoß vor.] }
-2... Nc6 { Schwarz kontrolliert d4. }
-3. d4 { Sprenge das Zentrum, bevor Schwarz sich einrichtet. [%cal Gd4c5] [%hint Öffne jetzt das Zentrum.] }
-3... cxd4 { Schwarz tauscht. }
+1. e4 { Du nimmst die Mitte und machst Läufer und Dame frei. [%csl Yd5] [%hint Welcher Bauer öffnet zwei Figuren auf einmal?] }
+1... c5 { Schwarz bekämpft d4 mit einem Flügelbauern. So behält er nach dem Tausch zwei Mittelbauern. [%cal Rc5d4] }
+2. Nf3 { Erst der Springer, dann d4. Sofort 2.d4 cxd4 3.Dxd4 erlaubt ...Sc6 mit Tempo gegen die Dame. [%cal Gf3d4] [%hint Wer soll nach d4 auf dem Feld zurückschlagen?] }
+2... Nc6 { Schwarz greift nach d4 und entwickelt sich dabei. [%cal Rc6d4] }
+3. d4 { Der Kern: Dein d-Bauer gegen seinen c-Bauern. Dafür bekommst du schnelle Figuren und Raum. [%cal Gd4c5] [%hint Was hat der Springer auf f3 vorbereitet?] }
+3... cxd4 { Schwarz nimmt. Jetzt hat er zwei Mittelbauern und die halboffene c-Linie. [%cal Rc8c2] }
 ( 3... e6? { 4.d5 vertreibt den Springer an den Rand. Besser tauscht Schwarz zuerst mit 3...cxd4. [%cal Rd4d5] } )
-4. Nxd4 { Der Springer steht zentral und drückt auf c6. [%cal Gd4c6] [%hint Schlag zurück mit dem Springer.] }
-4... g6 { Schwarz will den Läufer auf g7 aufstellen. [%cal Rf8g7] }
-5. c4 { Die Bauern auf c4 und e4 bremsen ...d5. [%cal Gc4d5,Ge4d5] [%hint Sperr Schwarz den Befreiungszug.] }
-( 5. Nc3 )
-5... Bg7 { Schwarz greift den Sd4 an. Droht: Sxd4. [%cal Rc6d4] }
-6. Be3 { Dein Läufer schützt den Sd4 vor ...Lxd4. [%cal Ge3d4] [%hint Stütze den Springer im Zentrum.] }
-6... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
-7. Nc3 { Dein Springer deckt e4 und hält d5 unter Kontrolle. [%cal Gc3e4,Gc3d5] [%hint Entwickle mit Blick auf e4.] }
-7... O-O { Schwarz ist sicher. }
-8. Be2 { Ruhige Entwicklung, der König kann gleich weg. [%cal Ge1g1] [%hint Bring den Läufer heraus.] }
-8... d6 { Schwarz stoppt e5. }
-9. O-O { König sicher, der Turm kommt ins Spiel. [%hint Zeit für den König.] }
-9... Bd7 { Schwarz macht dem Turm c8 frei. }
-10. Qd2 { Verbindet bald die Türme und stützt den Sd4. [%cal Gd2d4] [%hint Bring die Dame auf eine gute Reihe.] }
+4. Nxd4 { Mit dem Springer, nicht mit der Dame: Er steht in der Mitte und kein Bauer vertreibt ihn leicht. [%cal Gd4c6] [%hint Welche Figur kann in der Mitte nicht so leicht gejagt werden?] }
+4... g6 { Schwarz stellt den Läufer nach g7, um auf d4 zu drücken. [%cal Rf8g7] }
+5. c4 { Maróczy: c4 und e4 sperren ...d5. Ohne ...d5 bleibt Schwarz eng. [%cal Gc4d5,Ge4d5] [%hint Welcher Bauer hilft e4, das Feld d5 zu halten?] }
+( 5. Nc3 { Auch gut: schneller Angriffsaufbau, erlaubt aber später ...d5. [%cal Rd7d5] } )
+5... Bg7 { Schwarz greift den Sd4 doppelt an. [%cal Rg7d4,Rc6d4] }
+6. Be3 { Er deckt d4 zum zweiten Mal. [%cal Ge3d4] [%hint Wie viele Angreifer hat dein Sd4?] }
+( 6. Nc3?? { Der Sd4 hat nur die Dame als Schutz. ...Lxd4 gewinnt ihn. [%cal Rg7d4] } )
+6... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+7. Nc3 { Deckt e4 und verstärkt d5. [%cal Gc3e4,Gc3d5] [%hint Welche Figur sichert e4 und schaut auf d5?] }
+( 7. f3?! { ...Db6 greift d4 und b2 zugleich an. [%cal Rd8b6] } )
+7... O-O { Schwarz rochiert. Sein Ziel ist der Tausch auf d4 mit ...Lc6. }
+8. Be2 { Ruhig und sicher: Du hast Raum, also brauchst du keinen Angriff. [%cal Ge1g1] [%hint Welcher Läufer muss noch raus, damit du rochieren kannst?] }
+8... d6 { Schwarz öffnet den Lc8. }
+9. O-O { König sicher, die Türme kommen später nach c1 und d1. [%hint Was fehlt vor dem Aufbau der Türme?] }
+9... Bd7 { Der Läufer will nach c6 und auf e4 zielen. [%cal Rd7c6] }
+10. Qd2 { Die Dame deckt d4 und verbindet bald die Türme. [%cal Gd2d4] [%hint Wie stützt du den Sd4 und verbindest die Türme?] }
 *

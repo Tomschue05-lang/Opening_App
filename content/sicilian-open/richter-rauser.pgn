@@ -1,26 +1,28 @@
 [Event "Open Sicilian: 4...d6 6.Lg5: Richter-Rauser mit langer Rochade"]
 [Result "*"]
 
-1. e4 { Besetze das Zentrum und öffne Läufer und Dame. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] }
-1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
-2. Nf3 { Der Springer bereitet d4 vor. [%cal Gf3d4] [%hint Entwickle und bereite den Zentrumsvorstoß vor.] }
-2... Nc6 { Schwarz kontrolliert d4. }
-3. d4 { Sprenge das Zentrum, bevor Schwarz sich einrichtet. [%cal Gd4c5] [%hint Öffne jetzt das Zentrum.] }
-3... cxd4 { Schwarz tauscht. }
+1. e4 { Du nimmst die Mitte und machst Läufer und Dame frei. [%csl Yd5] [%hint Welcher Bauer öffnet zwei Figuren auf einmal?] }
+1... c5 { Schwarz bekämpft d4 mit einem Flügelbauern. So behält er nach dem Tausch zwei Mittelbauern. [%cal Rc5d4] }
+2. Nf3 { Erst der Springer, dann d4. Sofort 2.d4 cxd4 3.Dxd4 erlaubt ...Sc6 mit Tempo gegen die Dame. [%cal Gf3d4] [%hint Wer soll nach d4 auf dem Feld zurückschlagen?] }
+2... Nc6 { Schwarz greift nach d4 und entwickelt sich dabei. [%cal Rc6d4] }
+3. d4 { Der Kern: Dein d-Bauer gegen seinen c-Bauern. Dafür bekommst du schnelle Figuren und Raum. [%cal Gd4c5] [%hint Was hat der Springer auf f3 vorbereitet?] }
+3... cxd4 { Schwarz nimmt. Jetzt hat er zwei Mittelbauern und die halboffene c-Linie. [%cal Rc8c2] }
 ( 3... e6? { 4.d5 vertreibt den Springer an den Rand. Besser tauscht Schwarz zuerst mit 3...cxd4. [%cal Rd4d5] } )
-4. Nxd4 { Der Springer steht zentral und drückt auf c6. [%cal Gd4c6] [%hint Schlag zurück mit dem Springer.] }
-4... d6 { Schwarz stützt die Mitte und öffnet den Lc8. [%csl Re5] }
-5. Nc3 { Der Springer deckt e4. [%cal Gc3e4] [%hint Deck deinen Bauern in der Mitte.] }
-5... Nf6 { Schwarz greift e4 an. }
-6. Bg5 { Der Läufer greift den Sf6 an. [%cal Gg5f6] [%hint Setz den Springer auf f6 unter Druck.] }
-( 6. Be3 )
-( 6. Bc4 )
-6... e6 { Schwarz verhindert Doppelbauern auf f6 und deckt d5. }
-7. Qd2 { Deine Dame stützt den Sd4 und räumt d1 für den Turm. [%cal Gd2d4] [%hint Stell die Dame hinter den Springer.] }
-7... Be7 { Schwarz löst die Fesselung. }
-8. O-O-O { Der Turm landet sofort auf der d-Linie. [%cal Gd1d6] [%hint Rochiere zum Damenflügel.] }
-8... a6 { Schwarz nimmt dir b5. }
-9. Nxc6 { Du zerlegst die Bauern, d6 wird angreifbar. [%cal Gd2d6] [%hint Tausch auf c6, um Schwächen zu schaffen.] }
-9... bxc6 { Schwarz nimmt zurück und stützt d5. }
-10. f4 { Dein Bauer kontrolliert e5 und bereitet den Vorstoß vor. [%cal Gf4e5,Ge4e5] [%hint Gewinne Raum am Königsflügel.] }
+4. Nxd4 { Mit dem Springer, nicht mit der Dame: Er steht in der Mitte und kein Bauer vertreibt ihn leicht. [%cal Gd4c6] [%hint Welche Figur kann in der Mitte nicht so leicht gejagt werden?] }
+4... d6 { Schwarz deckt e5 und öffnet den Lc8. So bleibt er flexibel. [%csl Re5] }
+5. Nc3 { Du deckst e4, bevor der Gegner ihn angreift. [%cal Gc3e4] [%hint Wie sicherst du e4 und entwickelst dabei?] }
+5... Nf6 { Schwarz greift e4 an und entwickelt. [%cal Rf6e4] }
+6. Bg5 { Der Läufer droht, auf f6 zu schlagen. So muss Schwarz sich mit ...e6 festlegen. [%cal Gg5f6] [%hint Welchen Springer kannst du unter Druck setzen?] }
+( 6. Be3 { Auch gut: der Aufbau für den Englischen Angriff mit langer Rochade. [%cal Ge3d4] } )
+( 6. Bc4 { Auch gut: der Läufer zielt auf f7. [%cal Gc4f7] } )
+6... e6 { Schwarz verhindert Doppelbauern auf f6 und deckt d5. Sein Lc8 bleibt dafür eingesperrt. }
+7. Qd2 { Die Dame räumt für die lange Rochade. Dann steht ein Turm gegenüber d6. [%cal Ge1c1] [%hint Was brauchst du, bevor du lang rochieren kannst?] }
+( 7. Bxf6?! { Du gibst den Läufer her und ...Dxf6 entwickelt Schwarz gratis. [%cal Rd8f6] } )
+7... Be7 { Schwarz löst die Fesselung und bereitet die Rochade vor. }
+8. O-O-O { Der Turm steht auf d1 gegen d6. Die Könige stehen dann auf verschiedenen Seiten. [%cal Gd1d6] [%hint Wo wirkt der Damenturm am stärksten?] }
+8... a6 { Schwarz bereitet ...b5 vor, seinen Sturm gegen deinen König. [%cal Rb7b5] }
+9. Nxc6 { Du zerlegst die Bauern, bevor ...b5 kommt. Danach steht d6 auf einer Linie mit deiner Dame. [%cal Gd2d6] [%hint Welcher Tausch macht d6 angreifbar?] }
+( 9. f4 { Auch gut: erst Raum nehmen. 9.Sxc6 zerlegt sofort die Bauern. [%cal Gf4f5] } )
+9... bxc6 { Schwarz nimmt mit dem b-Bauern. d5 wird stärker, die b-Linie öffnet sich. [%cal Ra8b8] }
+10. f4 { Du drohst e5 mit Unterstützung. So bekommst du Raum, bevor Schwarz ...d5 spielt. [%cal Gf4e5,Ge4e5] [%hint Welcher Bauer hilft deinem e-Bauern nach vorn?] }
 *

@@ -1,28 +1,30 @@
 [Event "Open Sicilian: 4...e5 5.Sb5 d6 6.S1c3: Sweschnikow"]
 [Result "*"]
 
-1. e4 { Besetze das Zentrum und öffne Läufer und Dame. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] }
-1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
-2. Nf3 { Der Springer bereitet d4 vor. [%cal Gf3d4] [%hint Entwickle und bereite den Zentrumsvorstoß vor.] }
-2... Nc6 { Schwarz kontrolliert d4. }
-3. d4 { Sprenge das Zentrum, bevor Schwarz sich einrichtet. [%cal Gd4c5] [%hint Öffne jetzt das Zentrum.] }
-3... cxd4 { Schwarz tauscht. }
+1. e4 { Du nimmst die Mitte und machst Läufer und Dame frei. [%csl Yd5] [%hint Welcher Bauer öffnet zwei Figuren auf einmal?] }
+1... c5 { Schwarz bekämpft d4 mit einem Flügelbauern. So behält er nach dem Tausch zwei Mittelbauern. [%cal Rc5d4] }
+2. Nf3 { Erst der Springer, dann d4. Sofort 2.d4 cxd4 3.Dxd4 erlaubt ...Sc6 mit Tempo gegen die Dame. [%cal Gf3d4] [%hint Wer soll nach d4 auf dem Feld zurückschlagen?] }
+2... Nc6 { Schwarz greift nach d4 und entwickelt sich dabei. [%cal Rc6d4] }
+3. d4 { Der Kern: Dein d-Bauer gegen seinen c-Bauern. Dafür bekommst du schnelle Figuren und Raum. [%cal Gd4c5] [%hint Was hat der Springer auf f3 vorbereitet?] }
+3... cxd4 { Schwarz nimmt. Jetzt hat er zwei Mittelbauern und die halboffene c-Linie. [%cal Rc8c2] }
 ( 3... e6? { 4.d5 vertreibt den Springer an den Rand. Besser tauscht Schwarz zuerst mit 3...cxd4. [%cal Rd4d5] } )
-4. Nxd4 { Der Springer steht zentral und drückt auf c6. [%cal Gd4c6] [%hint Schlag zurück mit dem Springer.] }
-4... e5 { Schwarz jagt den Springer und schwächt d5. Droht: exd4. [%cal Re5d4] }
-5. Nb5 { Der Springer weicht aus und droht Sd6+. [%cal Gb5d6] [%hint Such mit dem Springer ein Loch.] }
-( 5. Nxc6 )
-5... d6 { Schwarz sperrt deinem Springer d6. }
-6. N1c3 { Der zweite Springer kämpft um das Feld d5. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
-( 6. c4 )
-6... a6 { Schwarz jagt den Springer. Droht: axb5. [%cal Ra6b5] }
-7. Na3 { Am Rand, aber später geht es über c2 zurück. [%cal Ga3c2] [%hint Rette den angegriffenen Springer.] }
-7... b5 { Schwarz droht eine Gabel. Droht: b4. [%cal Rb5b4] }
-8. Nd5 { Der Springer zieht ins Zentrum und blockiert Schwarz. [%csl Yd5] [%hint Besetze das Loch im schwarzen Lager.] }
-8... Nf6 { Schwarz greift deinen Sd5 an. Droht: Sxe4. [%cal Rf6e4] }
-9. Bg5 { Der Sf6 ist gefesselt, dein Sd5 wird stärker. [%cal Gg5f6] [%hint Fessle den Verteidiger deines Vorpostens.] }
-9... Be7 { Schwarz löst die Fesselung. Droht: Sxe4. [%cal Rf6e4] }
-10. Bxf6 { So verliert Schwarz den Gegner deines Sd5. [%cal Gf6e7] [%hint Beseitige den Angreifer deines Springers.] }
-10... Bxf6 { Schwarz nimmt zurück, du behältst das Feld d5. }
-11. c3 { Dein Bauer nimmt Schwarz das Feld b4 und stärkt dein Zentrum. [%csl Yb4,Yd4] [%hint Stütze dein Zentrum mit einem Bauern.] }
+4. Nxd4 { Mit dem Springer, nicht mit der Dame: Er steht in der Mitte und kein Bauer vertreibt ihn leicht. [%cal Gd4c6] [%hint Welche Figur kann in der Mitte nicht so leicht gejagt werden?] }
+4... e5 { Schwarz jagt den Springer sofort. Der Preis: d5 bleibt für immer ohne Bauernschutz. [%cal Re5d4] [%csl Yd5] }
+5. Nb5 { Der Springer zielt auf d6. So bleibt er aktiv und du kämpfst um das Loch im Zentrum. [%cal Gb5d6] [%hint Wohin kann der Springer, damit Schwarz reagieren muss?] }
+( 5. Nxc6?! { Nach ...bxc6 deckt der neue Bauer d5. Dein Ziel im Zentrum ist weg. [%cal Rc6d5] } )
+5... d6 { Schwarz deckt d6, sonst käme dort dein Springer mit Schach. }
+6. N1c3 { Der zweite Springer geht nach d5. Sein Kollege auf b5 darf dafür später an den Rand. [%cal Gc3d5] [%hint Welche Figur kann das Loch auf d5 besetzen?] }
+( 6. c4 { Auch gut: c4 hält d5 mit einem Bauern fest, statt den Damenspringer zu holen. [%cal Gc4d5] } )
+6... a6 { Schwarz jagt den Sb5, bevor du d5 besetzt. [%cal Ra6b5] }
+7. Na3 { Am Rand steht er kurz schlecht. Über c2 kommt er zurück, das Feld d5 ist wichtiger. [%cal Ga3c2] [%hint Welches Rückzugsfeld hält den Springer im Spiel?] }
+7... b5 { Schwarz nimmt Raum. Droht: ...b4 gabelt beide Springer. [%cal Rb5b4] }
+8. Nd5 { Genau dafür war 6.S1c3 da: Du besetzt das Loch und entgehst der Gabel. [%cal Gd5f6] [%csl Yd5] [%hint Wie weichst du der Gabel aus und gewinnst dabei das Zentrum?] }
+( 8. Naxb5? { Nach ...axb5 9.Lxb5 reichen zwei Bauern nicht für die Figur. [%cal Ra6b5] } )
+8... Nf6 { Schwarz greift deinen wichtigsten Springer an. [%cal Rf6d5] }
+9. Bg5 { Die Fesselung hält den Sf6 fest. So kann er deinen Sd5 nicht in Ruhe tauschen. [%cal Gg5f6] [%hint Wie nimmst du dem Verteidiger von d5 die Beweglichkeit?] }
+9... Be7 { Schwarz bricht die Fesselung, damit der Sf6 wieder handeln kann. }
+10. Bxf6 { Du tauschst den Springer, der d5 bestreitet. Danach gehört dir das Feld dauerhaft. [%cal Gd5e7] [%hint Welche schwarze Figur stört deinen Vorposten am meisten?] }
+( 10. c3? { ...Sxe4 nimmt einen Bauern, denn der Sf6 ist nicht mehr gefesselt. [%cal Rf6e4] } )
+10... Bxf6 { Schwarz behält das Läuferpaar, du den Springer im Loch. }
+11. c3 { c3 nimmt ...b4 das Feld und macht für den Sa3 den Weg über c2 frei. [%cal Ga3c2] [%csl Yb4,Yd4] [%hint Wie verhinderst du ...b4 und bereitest den Randspringer vor?] }
 *

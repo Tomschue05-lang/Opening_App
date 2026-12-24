@@ -1,23 +1,28 @@
 [Event "Open Sicilian: 6.g4: Keres-Angriff gegen ...e6"]
 [Result "*"]
 
-1. e4 { Besetze das Zentrum und öffne Läufer und Dame. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] }
-1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
-2. Nf3 { Der Springer bereitet d4 vor. [%cal Gf3d4] [%hint Entwickle und bereite den Zentrumsvorstoß vor.] }
-2... d6 { Schwarz stützt c5 und nimmt dir e5. [%csl Re5] }
-3. d4 { Du öffnest das Zentrum und den Weg für den Lc1. [%cal Gd4c5] [%hint Schlag im Zentrum zu.] }
-3... cxd4 { Schwarz tauscht. }
-4. Nxd4 { Dein Springer übernimmt die Mitte. [%csl Yf5,Yc6] [%hint Schlag zurück und bleib zentral.] }
-4... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
-5. Nc3 { Der Springer deckt e4 und kontrolliert d5. [%cal Gc3e4,Gc3d5] [%hint Deck deinen Zentrumsbauern.] }
-5... e6 { Schwarz baut die kleine Zentrumskette und hält d5 fest. [%csl Rd5] }
-6. g4 { Mutiger Vorstoß: g5 soll den Sf6 verjagen. [%cal Gg4g5] [%hint Greif am Königsflügel mit einem Bauern an.] }
-6... h6 { Schwarz bremst g5. }
-7. h4 { Der h-Bauer hilft g5 durchzusetzen. [%cal Gg4g5] [%hint Stütze den Vorstoß von der Seite.] }
-7... Nc6 { Schwarz greift den Sd4 an. }
-8. Rg1 { Der Turm deckt g4 und stützt den Vorstoß. [%cal Gg1g4] [%hint Deck den g-Bauern mit dem Turm.] }
-8... h5 { Schwarz schlägt zu früh zurück. }
-9. gxh5 { Du öffnest die g-Linie für deinen Tg1. Den Bauern holt Schwarz mit ...Sxh5 zurück. [%cal Gg1g7] [%hint Nimm den angebotenen Bauern.] }
-9... Nxh5 { Schwarz nimmt zurück. }
-10. Bg5 { Der Läufer greift die Dame direkt an. [%cal Gg5d8] [%hint Setz die schwarze Dame unter Druck.] }
+1. e4 { Du nimmst die Mitte und machst Läufer und Dame frei. [%csl Yd5] [%hint Welcher Bauer öffnet zwei Figuren auf einmal?] }
+1... c5 { Schwarz bekämpft d4 mit einem Flügelbauern. So behält er nach dem Tausch zwei Mittelbauern. [%cal Rc5d4] }
+2. Nf3 { Erst der Springer, dann d4. Sofort 2.d4 cxd4 3.Dxd4 erlaubt ...Sc6 mit Tempo gegen die Dame. [%cal Gf3d4] [%hint Wer soll nach d4 auf dem Feld zurückschlagen?] }
+2... d6 { Schwarz deckt e5 im Voraus. So kann dein e-Bauer nicht gleich vorstürmen. [%csl Re5] }
+3. d4 { Der Tausch d gegen c. Er öffnet auch den Weg für deinen Lc1. [%cal Gd4c5] [%hint Welcher Bauernhebel öffnet das Zentrum?] }
+3... cxd4 { Schwarz nimmt. Er hat mehr Mittelbauern, du mehr Entwicklung. }
+4. Nxd4 { Der Springer nimmt die Mitte, ohne dass die Dame früh herausmuss. [%cal Gd4c6] [%hint Womit nimmst du zurück, ohne die Dame zu früh zu zeigen?] }
+( 4. Qxd4 { Auch gut: die Dame schlägt, auf ...Sc6 antwortest du mit der Fesselung Lb5. [%cal Gf1b5] } )
+4... Nf6 { Schwarz greift e4 an und zwingt dich zur Deckung. [%cal Rf6e4] }
+5. Nc3 { Deckt e4 und kontrolliert d5. Damit kannst du später mit Sd5 einsteigen. [%cal Gc3e4,Gc3d5] [%hint Wie deckst du e4 und schaust nach d5?] }
+( 5. e5? { ...dxe5 nimmt den Bauern einfach, denn d6 deckt e5. [%cal Rd6e5] } )
+5... e6 { Schwarz hält d5 fest und öffnet den Lf8. [%csl Rd5] }
+6. g4 { Keres: g5 soll den Sf6 verjagen, bevor Schwarz rochiert. [%cal Gg4g5] [%hint Wie nimmst du dem Sf6 die Ruhe, solange der König noch in der Mitte steht?] }
+( 6. Be3 { Auch gut: ruhiger Aufbau für die lange Rochade. } )
+6... h6 { Schwarz hält g5 auf. }
+7. h4 { Der h-Bauer erzwingt g5 trotzdem. [%cal Gg4g5] [%hint Welcher Bauer hilft dem g-Bauern über h6 hinweg?] }
+7... Nc6 { Schwarz greift den Sd4 an, um deine Figuren zu binden. [%cal Rc6d4] }
+8. Rg1 { Der Turm stützt g4 und steht auf der Linie, die bald aufgeht. [%cal Gg1g4] [%hint Welcher Turm unterstützt den g-Bauern von hinten?] }
+8... h5 { Schwarz will g4 auflösen. Er gibt dir dabei die g-Linie. }
+9. gxh5 { Die g-Linie geht auf, g7 wird Ziel. Den Bauern holt ...Sxh5 zurück. [%cal Gg1g7] [%hint Wann lohnt sich ein offener Weg für den Turm?] }
+( 9. g5?! { ...Sg4 sitzt dann fest im Lager und die g-Linie bleibt zu. [%cal Rf6g4] } )
+9... Nxh5 { Schwarz nimmt zurück, der Springer steht jetzt am Rand. }
+10. Bg5 { Der Läufer greift die Dame an. So kann Schwarz nicht in Ruhe rochieren. [%cal Gg5d8] [%hint Welche Figur kann die schwarze Dame stören?] }
+( 10. Be3 { Auch gut: ruhig den Läufer entwickeln und d4 stützen. } )
 *

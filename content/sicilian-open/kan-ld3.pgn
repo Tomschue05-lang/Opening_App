@@ -1,22 +1,24 @@
 [Event "Open Sicilian: 4...a6 5.Ld3: Kan-Variante mit c4"]
 [Result "*"]
 
-1. e4 { Besetze das Zentrum und öffne Läufer und Dame. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] }
-1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
-2. Nf3 { Der Springer bereitet d4 vor. [%cal Gf3d4] [%hint Entwickle und bereite den Zentrumsvorstoß vor.] }
-2... e6 { Schwarz öffnet den Weg für Lf8 und kontrolliert d5. [%csl Rd5] }
-3. d4 { Du nutzt den Moment und öffnest das Zentrum. [%cal Gd4c5] [%hint Schieb den Damenbauern vor.] }
-3... cxd4 { Schwarz tauscht. }
-4. Nxd4 { Der Springer beherrscht das Zentrum. [%csl Yb5,Yc6] [%hint Nimm mit dem Springer zurück.] }
-4... a6 { Schwarz nimmt dir b5 und plant ...Dc7. [%csl Rb5] }
-5. Bd3 { Dein Läufer stützt e4 und macht die Rochade möglich. [%cal Gd3e4] [%hint Entwickle den Königsläufer.] }
-( 5. Nc3 )
-5... Qc7 { Schwarz kontrolliert e5. }
-6. O-O { Der König ist sicher, h2 bleibt gedeckt. [%cal Gg1h2] [%hint Sichere zuerst den König.] }
-6... Nf6 { Schwarz entwickelt und bremst Dg4. }
-7. Qe2 { Die Dame stützt e4 und lässt c4 zu. [%cal Gc2c4] [%hint Entwickle die Dame hinter die Bauern.] }
-7... d6 { Schwarz stoppt e5. }
-8. f4 { Nimm Raum und bedrohe mit f5 das Zentrum. [%cal Gf4f5] [%hint Schieb den f-Bauern vor.] }
-8... Nbd7 { Schwarz kontrolliert e5 und c5. }
-9. c4 { Der Bauer kontrolliert b5 und d5. [%csl Yd5,Yb5] [%hint Halte Schwarz am Damenflügel zurück.] }
-( 9. e5? { 9...dxe5 nimmt den Bauern, und dein Angriff kommt zu früh. Nimm dem Gegner mit 9.c4 das Feld d5. [%cal Rd6e5] } ) *
+1. e4 { Du nimmst die Mitte und machst Läufer und Dame frei. [%csl Yd5] [%hint Welcher Bauer öffnet zwei Figuren auf einmal?] }
+1... c5 { Schwarz bekämpft d4 mit einem Flügelbauern. So behält er nach dem Tausch zwei Mittelbauern. [%cal Rc5d4] }
+2. Nf3 { Erst der Springer, dann d4. Sofort 2.d4 cxd4 3.Dxd4 erlaubt ...Sc6 mit Tempo gegen die Dame. [%cal Gf3d4] [%hint Wer soll nach d4 auf dem Feld zurückschlagen?] }
+2... e6 { Schwarz bremst d5 vorab und macht den Lf8 frei. [%csl Rd5] }
+3. d4 { Der Tausch d gegen c. Schwarz bekommt wenig Raum, du viel. [%cal Gd4c5] [%hint Welcher Bauer öffnet deine Figuren?] }
+3... cxd4 { Schwarz nimmt und hält seine Struktur klein. }
+4. Nxd4 { Der Springer übernimmt die Mitte und behält b5 im Blick. [%cal Gd4b5] [%hint Womit nimmst du zurück und bleibst zentral?] }
+4... a6 { Kan: Schwarz hält Sb5 raus und bleibt beweglich. [%csl Rb5] }
+5. Bd3 { Der Läufer stützt e4 und lässt c4 offen. [%cal Gd3e4] [%hint Welche Figur sichert e4, ohne den c-Bauern zu blockieren?] }
+( 5. Nc3 { Auch gut: entwickelt, verstellt aber den Hebel c4. } )
+5... Qc7 { Schwarz kontrolliert e5 und c4. [%cal Rc7e5] }
+6. O-O { Erst den König sichern, danach kannst du f4 oder c4 ohne Sorge spielen. [%hint Was fehlt noch, bevor du Bauern vorschiebst?] }
+6... Nf6 { Schwarz greift e4 an und entwickelt. [%cal Rf6e4] }
+7. Qe2 { Die Dame deckt e4 und macht c4 möglich. [%cal Gc2c4] [%hint Wie bereitest du den c-Bauern vor, ohne e4 zu verlieren?] }
+7... d6 { Schwarz nimmt dir e5. }
+8. f4 { Raum am Königsflügel: f5 will später e6 angreifen. [%cal Gf4f5] [%hint Welcher Bauer drückt künftig auf e6?] }
+( 8. c4 { Auch gut: sofort die Bindung mit c4. [%cal Gc4d5] } )
+8... Nbd7 { Schwarz hält e5 und c5 unter Kontrolle. }
+9. c4 { c4 nimmt ...b5 und d5. So bleibt Schwarz eng. [%cal Gc4d5,Gc4b5] [%hint Welche Befreiungszüge willst du Schwarz nehmen?] }
+( 9. e5? { Zu früh: ...dxe5 gewinnt den Bauern und dein Angriff ist nicht bereit. [%cal Rd6e5] } )
+*
