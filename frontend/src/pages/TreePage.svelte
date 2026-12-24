@@ -31,6 +31,7 @@
     branchAt,
     branchOf,
     buildTree,
+    cardText,
     familyName,
     isBelow,
     kidsOf,
@@ -145,23 +146,21 @@
     if (!branch) return [];
     return kidsOf(branch, side).map((kid) => {
       const next = stopOf(kid, side);
-      const opening = openingsAt(next, side)[0];
       const list = openingsIn(next, side);
       const states = list.map((o) => status.get(o.id)!);
-      const moves = stepText(branch, next);
       return {
         key: next.id,
         href: hrefOf(next),
         stop: next,
-        side: opening?.side ?? (list.every((o) => o.side === 'b') ? ('b' as const) : ('w' as const)),
+        side: list.every((o) => o.side === 'b') ? ('b' as const) : ('w' as const),
         move: kid.uci,
-        opening,
-        title: opening ? shortName(opening.name) : moves,
-        sub: opening ? moves : list.length === 1 ? '1 Opening' : `${list.length} Openings`,
+        /** Opening, zu dem ein Klick führt */
+        opening: openingsAt(next, side)[0],
+        ...cardText(stepText(branch, next), list),
         solved: states.reduce((n, s) => n + s.solved, 0),
         total: states.reduce((n, s) => n + s.total, 0),
         gold: states.every((s) => s.gold),
-        names: list.filter((o) => o !== opening),
+        names: list.length > 1 ? list : [],
       };
     });
   });
@@ -602,7 +601,7 @@
             side={c.side}
             title={c.title}
             sub={c.sub}
-            opening={!!c.opening}
+            named={c.named}
             solved={c.solved}
             total={c.total}
             gold={c.gold}

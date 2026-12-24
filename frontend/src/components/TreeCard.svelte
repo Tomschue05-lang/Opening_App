@@ -1,6 +1,6 @@
 <script lang="ts">
-  // Karte im Repertoire-Baum: kleines Brett mit der nächsten Stellung. Führt sie zu einem Opening, steht dessen Name vorn,
-  // sonst der Zug.
+  // Karte im Repertoire-Baum: kleines Brett mit der nächsten Stellung, daneben der Zug und wie viele Openings dahinter
+  // liegen. Ist nur noch eins übrig, steht dessen Name vorn (`cardText` in lib/repertoire-tree.ts).
   import TreeBoard from './TreeBoard.svelte';
   import PerfectMark from './PerfectMark.svelte';
   import type { Position } from '../lib/position';
@@ -13,7 +13,7 @@
     side,
     title,
     sub,
-    opening,
+    named,
     solved,
     total,
     gold,
@@ -26,8 +26,8 @@
     side: Side;
     title: string;
     sub: string;
-    /** Karte führt direkt zu einem Opening */
-    opening: boolean;
+    /** `title` ist der Name eines Openings, kein Zug */
+    named: boolean;
     solved: number;
     total: number;
     /** alles gemeistert */
@@ -40,7 +40,7 @@
 <a
   class="tcard"
   class:active
-  class:opening
+  class:named
   {href}
   data-card={id}
   onpointermove={(e) => e.pointerType === 'mouse' && onactive()}
@@ -58,8 +58,6 @@
       {/if}
     </span>
   </span>
-  <!-- Unter 5 % wäre die Linie nur ein Punkt -->
-  {#if solved / total >= 0.05}<span class="done" aria-hidden="true" style:--done={solved / total}></span>{/if}
 </a>
 
 <style>
@@ -105,7 +103,7 @@
     font: 650 1.1875rem / 1.25 var(--font-head);
     letter-spacing: -0.005em;
   }
-  .opening .title {
+  .named .title {
     font-size: 1.0625rem;
     line-height: 1.2;
     white-space: normal;
@@ -137,14 +135,5 @@
     display: inline-flex;
     align-items: center;
     gap: var(--s-1);
-  }
-  /* Lernstand als Linie am unteren Rand der Karte */
-  .done {
-    position: absolute;
-    inset: auto var(--s-3) 0 calc(var(--card-h, 4.75rem) + var(--s-1));
-    height: 0.125rem;
-    background: var(--acc);
-    transform: scaleX(var(--done));
-    transform-origin: 0 0;
   }
 </style>

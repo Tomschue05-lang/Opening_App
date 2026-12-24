@@ -4,6 +4,7 @@ import {
   branchAt,
   branchOf,
   buildTree,
+  cardText,
   familyName,
   isBelow,
   kidsOf,
@@ -96,6 +97,12 @@ describe('Texte', () => {
     expect(movesText(['e4', 'e5', 'Nf3', 'Nc6'], 0)).toBe('1.e4 e5 2.Sf3 Sc6');
     expect(movesText(['Nc6', 'Bb5'], 3)).toBe('2...Sc6 3.Lb5');
     expect(stepText(at('e4'), at('e4 e5 Nf3 Nc6'))).toBe('1...e5 2.Sf3 Sc6');
+  });
+  it('nennt auf der Karte die Züge und erst beim letzten Opening dessen Namen', () => {
+    const c5 = at('e4 c5'); // hier beginnt „sicilian“, dahinter liegt noch „alapin“
+    expect(cardText(stepText(at('e4'), c5), openingsIn(c5))).toEqual({ named: false, title: '1...c5', sub: '2 Openings' });
+    const c3 = stopOf(c5, 'w'); // mit Weiß bleibt nur „alapin“
+    expect(cardText(stepText(at('e4'), c3), openingsIn(c3, 'w'))).toEqual({ named: true, title: 'alapin', sub: '1...c5 2.c3' });
   });
   it('kürzt Namen', () => {
     expect(familyName('Indian Defense: Normal Variation')).toBe('Indian Defense');

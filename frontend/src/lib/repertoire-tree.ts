@@ -121,6 +121,15 @@ export const movesText = (sans: string[], from: number) =>
 /** Züge zwischen zwei Halten. */
 export const stepText = (from: Branch, to: Branch) => movesText(to.path.slice(from.path.length), from.path.length);
 
+/**
+ * Beschriftung einer Karte: vorn die Züge, darunter die Zahl der Openings dahinter. Erst wenn auf dem Ast nur noch
+ * eins übrig ist (`named`), steht sein Name vorn.
+ */
+export const cardText = (moves: string, list: OpeningOverview[]) =>
+  list.length === 1
+    ? { named: true, title: shortName(list[0].name), sub: moves }
+    : { named: false, title: moves, sub: `${list.length} Openings` };
+
 /** Buchname ohne den Zusatz hinter dem Doppelpunkt („Indian Defense: Normal Variation“ → „Indian Defense“). */
 export const familyName = (name: string) => name.split(':')[0].trim();
 
