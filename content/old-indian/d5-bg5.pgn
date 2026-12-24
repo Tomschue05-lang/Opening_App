@@ -1,0 +1,21 @@
+[Event "Old Indian: 4.d5 Le7 5.Lg5? Sxd5"]
+[Result "*"]
+
+1. d4 { Weiß nimmt die Mitte. [%cal Rd4e5] }
+1... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Kontrolliere e4.] }
+2. c4 { Weiß nimmt Raum am Damenflügel. [%cal Rc4d5] }
+2... d6 { Du bereitest ...e5 vor. [%cal Ge7e5] [%hint Stütze e5.] }
+3. Nc3 { Weiß will e4 spielen. [%cal Re2e4] }
+3... e5 { Du greifst d4 an, bevor Weiß fertig ist. [%cal Ge5d4] [%hint Schlag sofort in der Mitte zu.] }
+4. d5 { Weiß schließt die Mitte. [%cal Rd5e6] }
+4... Be7 { Du bereitest die Rochade vor. [%cal Ge8g8] [%hint Entwickle dich für die Rochade.] }
+5. Bg5 { Weiß übersieht den Abzug auf g5. [%cal Rg5f6] }
+5... Nxd5 { Du nimmst, dein Läufer greift g5 an. [%cal Gd5c3,Ge7g5] [%hint Zieh den Springer und decke den Läufer auf.] }
+( 5... O-O? { Verpass den Bauern nicht: Der Abzug gewinnt. [%cal Gf6d5] } )
+6. cxd5 { Weiß nimmt den Springer. [%cal Rd5e6] }
+6... Bxg5 { Du hast einen Bauern mehr und das Läuferpaar. [%cal Gg5f4] [%hint Nimm den Läufer.] }
+7. Nf3 { Weiß jagt den Läufer. [%cal Rf3g5] }
+7... Be7 { Der Läufer geht zurück. [%cal Ge7g5] [%hint Bring den Läufer in Sicherheit.] }
+8. e4 { Weiß nimmt Raum. [%cal Re4e5] }
+8... O-O { Dein König ist sicher. [%cal Gf7f5] [%hint Rochiere, dann kommt ...f5.] }
+*

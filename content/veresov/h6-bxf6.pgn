@@ -1,0 +1,22 @@
+[Event "Veresov: 3...h6 4.Lxf6 exf6 5.e4 dxe4 6.Sxe4 Lf5 7.Df3 Lxe4 8.Dxe4+ De7"]
+[Result "*"]
+
+1. d4 { Du nimmst die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... d5 { Schwarz stoppt e4. [%cal Rd5e4] }
+2. Nc3 { Du willst trotzdem e4 spielen. [%cal Gc3e4] [%hint Unterstütze e4.] }
+2... Nf6 { Schwarz bewacht e4. [%cal Rf6e4] }
+3. Bg5 { Du greifst den Wächter von e4 an. [%cal Gg5f6] [%hint Störe den Springer f6.] }
+3... h6 { Schwarz fragt den Läufer. [%cal Rh6g5] }
+4. Bxf6 { Du nimmst den Wächter von e4. [%cal Gf6g7] [%hint Tausch auf f6.] }
+4... exf6 { Schwarz hat Doppelbauern. [%cal Rf8d6] }
+5. e4 { Der Plan ist erreicht. [%cal Ge4d5] [%hint Stoß durch.] }
+5... dxe4 { Schwarz tauscht. [%cal Re4d3] }
+6. Nxe4 { Dein Springer steht stark. [%cal Ge4f6] [%hint Nimm zurück.] }
+6... Bf5 { Schwarz greift den Springer an. [%cal Rf5e4] }
+7. Qf3 { Du deckst e4 und greifst f5 an. [%cal Gf3e4,Gf3f5] [%hint Deck und greif an.] }
+7... Bxe4 { Schwarz tauscht. [%cal Re4f3] }
+8. Qxe4+ { Du nimmst mit Schach. [%cal Ge4e8,Ge4b7] [%hint Nimm mit der Dame.] }
+8... Qe7 { Schwarz verstellt. [%cal Re7e4] }
+9. Qxe7+ { Ohne Damen zählt deine gesunde Mehrheit am Damenflügel. [%cal Gc2c4] [%hint Tausch, dein Endspiel ist besser.] }
+( 9. O-O-O? { Die Dame e4 hängt. [%cal Re7e4] } )
+*

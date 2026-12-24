@@ -1,0 +1,20 @@
+[Event "Old Indian: 2.Sf3 d6 3.Lf4"]
+[Result "*"]
+
+1. d4 { Weiß nimmt die Mitte. [%cal Rd4e5] }
+1... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Kontrolliere e4.] }
+2. Nf3 { Weiß verzögert c4. [%cal Rf3e5] }
+2... d6 { Du bereitest ...e5 vor. [%cal Gd6e5] [%hint Nimm e5.] }
+3. Bf4 { Weiß bewacht e5. [%cal Rf4e5] }
+3... Nbd7 { Du kämpfst um e5. [%cal Gd7e5] [%hint Stütze e5.] }
+4. h3 { Weiß macht h2 für den Läufer frei. [%cal Rf4h2] }
+4... g6 { ...e5 geht noch nicht, also kommt der Läufer nach g7. [%cal Gf8g7] [%hint Hol dir e5 über die Diagonale.] }
+5. e3 { Weiß stützt d4. [%cal Re3d4] }
+5... Bg7 { Der Läufer schaut auf e5. [%cal Gg7e5] [%hint Besetze die Diagonale.] }
+6. Be2 { Weiß bereitet die Rochade vor. [%cal Re1g1] }
+6... O-O { Dein König ist sicher. [%cal Gf8e8] [%hint Rochiere.] }
+7. O-O { Weiß rochiert. [%cal Rf1e1] }
+7... b6 { Der zweite Läufer kommt auf die lange Diagonale. [%cal Gc8b7] [%hint Mach b7 frei.] }
+8. a4 { Weiß will a5 spielen. [%cal Ra4a5] }
+8... Bb7 { Beide Läufer schauen in die Mitte. [%cal Gb7e4] [%hint Kontrolliere e4.] }
+*

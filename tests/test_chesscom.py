@@ -269,6 +269,16 @@ def _classify_str(moves: str, side: str, without: tuple[str, ...] = ()):
     return chesscom.classify({"moves": ms, "side": side, "eco_name": "", "eco": ""}, Book(CONTENT_DIR), rep)
 
 
+def test_classify_scans_content_files_only_once(monkeypatch):
+    from opening_trainer.book import Book
+
+    calls = []
+    original = Book._signature
+    monkeypatch.setattr(Book, "_signature", lambda self: calls.append(1) or original(self))
+    _classify_str("e4 c6 Nf3 d5 d3", "b")
+    assert len(calls) == 1
+
+
 def test_early_deviation_in_family_goes_to_repertoire():
     # 1.e4 c6 2.Nf3 d5: nach 2.Sf3 ist die Linie nicht mehr im Caro-Kann-Repertoire, die Familie schon
     c = _classify_str("e4 c6 Nf3 d5 d3", "b")

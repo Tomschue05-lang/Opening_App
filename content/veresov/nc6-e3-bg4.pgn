@@ -1,0 +1,20 @@
+[Event "Veresov: 3...Sc6 4.e3 Lg4 5.f3 Lf5 6.g4 Lg6 7.h4 h6"]
+[Result "*"]
+
+1. d4 { Du nimmst die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... d5 { Schwarz stoppt e4. [%cal Rd5e4] }
+2. Nc3 { Du willst trotzdem e4 spielen. [%cal Gc3e4] [%hint Unterstütze e4.] }
+2... Nf6 { Schwarz bewacht e4. [%cal Rf6e4] }
+3. Bg5 { Du greifst den Wächter von e4 an. [%cal Gg5f6] [%hint Störe den Springer f6.] }
+3... Nc6 { Schwarz schaut auf d4. [%cal Rc6d4] }
+4. e3 { Gegen ...Sc6 spielst du ruhig, denn d4 braucht Schutz. [%cal Ge3d4,Gf1b5] [%hint Stütze d4.] }
+( 4. e4? { Schwarz nimmt e4, dann hängt d4. [%cal Rd5e4] } )
+4... Bg4 { Schwarz greift die Dame an. [%cal Rg4d1] }
+5. f3 { Du jagst den Läufer. [%cal Gf3g4] [%hint Frag den Läufer.] }
+5... Bf5 { Der Läufer weicht aus. [%cal Rf5c2] }
+6. g4 { Du nimmst Raum mit Tempo. [%cal Gg4f5] [%hint Jag weiter.] }
+6... Bg6 { Der Läufer weicht aus. [%cal Rg6c2] }
+7. h4 { Du drohst h5. [%cal Gh4h5] [%hint Sperr den Läufer ein.] }
+7... h6 { Schwarz macht h7 frei. [%cal Rg6h7] }
+8. Bxf6 { Du tauschst, danach kommt h5. [%cal Gf6g7,Gh4h5] [%hint Tausch, bevor du ziehen musst.] }
+*

@@ -1,0 +1,21 @@
+[Event "Old Indian: 4.dxe5 dxe5 5.Lg5 Dxd1+"]
+[Result "*"]
+
+1. d4 { Weiß nimmt die Mitte. [%cal Rd4e5] }
+1... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Kontrolliere e4.] }
+2. c4 { Weiß nimmt Raum am Damenflügel. [%cal Rc4d5] }
+2... d6 { Du bereitest ...e5 vor. [%cal Ge7e5] [%hint Stütze e5.] }
+3. Nc3 { Weiß will e4 spielen. [%cal Re2e4] }
+3... e5 { Du greifst d4 an, bevor Weiß fertig ist. [%cal Ge5d4] [%hint Schlag sofort in der Mitte zu.] }
+4. dxe5 { Weiß will die Damen tauschen. [%cal Re5f6,Rd1d8] }
+4... dxe5 { Du nimmst, der König darf nach d8. [%cal Ge5d4] [%hint Nimm zurück, keine Angst vor dem Tausch.] }
+( 4... Ng4? { Der Bauer fehlt dir. Nimm einfach zurück. [%cal Gd6e5] } )
+5. Bg5 { Weiß fesselt den Springer. [%cal Rg5f6] }
+5... Qxd1+ { Du tauschst zuerst. [%cal Gd1e1] [%hint Tausch die Damen selbst.] }
+6. Rxd1 { Weiß nimmt zurück. [%cal Rd1d8] }
+6... Be6 { Du greifst c4 an und kannst noch rochieren. [%cal Ge6c4] [%hint Greif c4 an.] }
+7. e4 { Weiß deckt c4 mit dem Läufer. [%cal Rf1c4] }
+7... Nfd7 { Du deckst e5 und lässt den Läufer ins Leere schauen. [%cal Gd7c5] [%hint Löse die Fesselung.] }
+8. Be3 { Der Läufer sucht ein neues Feld. [%cal Re3c5] }
+8... Bb4 { Du fesselst den Springer. [%cal Gb4c3] [%hint Fessle c3.] }
+*

@@ -1,0 +1,20 @@
+[Event "Veresov: 3...Sc6 4.e3 h6 5.Lh4 Lf5 6.Sf3 e6 7.Ld3 Lxd3"]
+[Result "*"]
+
+1. d4 { Du nimmst die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... d5 { Schwarz stoppt e4. [%cal Rd5e4] }
+2. Nc3 { Du willst trotzdem e4 spielen. [%cal Gc3e4] [%hint Unterstütze e4.] }
+2... Nf6 { Schwarz bewacht e4. [%cal Rf6e4] }
+3. Bg5 { Du greifst den Wächter von e4 an. [%cal Gg5f6] [%hint Störe den Springer f6.] }
+3... Nc6 { Schwarz schaut auf d4. [%cal Rc6d4] }
+4. e3 { Gegen ...Sc6 spielst du ruhig, denn d4 braucht Schutz. [%cal Ge3d4,Gf1b5] [%hint Stütze d4.] }
+( 4. e4? { Schwarz nimmt e4, dann hängt d4. [%cal Rd5e4] } )
+4... h6 { Schwarz fragt den Läufer. [%cal Rh6g5] }
+5. Bh4 { Du hältst den Druck auf f6. [%cal Gh4f6] [%hint Bleib auf der Diagonale.] }
+5... Bf5 { Schwarz entwickelt sich. [%cal Rf5c2] }
+6. Nf3 { Du bewachst e5. [%cal Gf3e5] [%hint Entwickle dich.] }
+6... e6 { Schwarz löst die Entwicklung. [%cal Rf8d6] }
+7. Bd3 { Du bietest den Tausch an. [%cal Gd3f5] [%hint Tausch den aktiven Läufer.] }
+7... Bxd3 { Schwarz tauscht. [%cal Rd3c2] }
+8. cxd3 { Deine Bauern bewachen e4, die c-Linie ist offen. [%cal Gd3e4,Ga1c1] [%hint Nimm mit dem c-Bauern.] }
+*

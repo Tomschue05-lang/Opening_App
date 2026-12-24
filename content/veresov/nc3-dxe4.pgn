@@ -1,0 +1,19 @@
+[Event "Veresov: 2...e6 3.e4 dxe4 4.Sxe4 Sd7 5.Sf3 Sgf6 6.Sxf6+ Sxf6 7.Ld3 c5"]
+[Result "*"]
+
+1. d4 { Du nimmst die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... d5 { Schwarz stoppt e4. [%cal Rd5e4] }
+2. Nc3 { Du willst trotzdem e4 spielen. [%cal Gc3e4] [%hint Unterstütze e4.] }
+2... e6 { Schwarz stützt d5. [%cal Re6d5] }
+3. e4 { Der Plan ist sofort erreicht. [%cal Ge4d5,Ge4e5] [%hint Stoß durch.] }
+3... dxe4 { Schwarz tauscht. [%cal Re4d3] }
+4. Nxe4 { Dein Springer steht stark. [%cal Ge4c5,Ge4f6] [%hint Nimm zurück.] }
+4... Nd7 { Schwarz bereitet ...Sgf6 vor. [%cal Rg8f6] }
+5. Nf3 { Du entwickelst dich. [%cal Gf3e5] [%hint Entwickle dich.] }
+5... Ngf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+6. Nxf6+ { Du tauschst, Schwarz verliert Zeit. [%cal Gf6e8] [%hint Tausch mit Schach.] }
+6... Nxf6 { Schwarz nimmt zurück. [%cal Rf6e4] }
+7. Bd3 { Dein Läufer zielt auf h7. [%cal Gd3h7] [%hint Ziel auf h7.] }
+7... c5 { Schwarz greift d4 an. [%cal Rc5d4] }
+8. Be3 { Du deckst d4. [%cal Ge3d4,Ge3c5] [%hint Deck d4.] }
+*

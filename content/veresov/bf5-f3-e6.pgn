@@ -1,0 +1,20 @@
+[Event "Veresov: 3...Lf5 4.f3 e6 5.e4 dxe4 6.fxe4 Lg6 7.e5 Le7"]
+[Result "*"]
+
+1. d4 { Du nimmst die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... d5 { Schwarz stoppt e4. [%cal Rd5e4] }
+2. Nc3 { Du willst trotzdem e4 spielen. [%cal Gc3e4] [%hint Unterstütze e4.] }
+2... Nf6 { Schwarz bewacht e4. [%cal Rf6e4] }
+3. Bg5 { Du greifst den Wächter von e4 an. [%cal Gg5f6] [%hint Störe den Springer f6.] }
+3... Bf5 { Schwarz bewacht e4. [%cal Rf5e4] }
+4. f3 { Du bereitest e4 mit Tempo vor. [%cal Gf3e4,Ge2e4] [%hint Stütze e4.] }
+4... e6 { Schwarz übersieht die Gabel nach e4 und e5. [%cal Re6d5] }
+5. e4 { Du greifst den Läufer an. [%cal Ge4f5,Ge4d5] [%hint Stoß mit Tempo vor.] }
+5... dxe4 { Schwarz tauscht. [%cal Re4f3] }
+6. fxe4 { Wieder hängt der Läufer. [%cal Ge4f5] [%hint Nimm mit Angriff.] }
+6... Bg6 { Der Läufer weicht aus. [%cal Rg6e4] }
+7. e5 { Der gefesselte Springer fällt. [%cal Ge5f6,Gg5f6] [%hint Greif den gefesselten Springer an.] }
+( 7. Nf3? { Verpass die Figur nicht: e5 trifft den gefesselten Springer. [%cal Ge4e5] } )
+7... Be7 { Schwarz löst die Fesselung zu spät. [%cal Re7f6] }
+8. exf6 { Du gewinnst eine Figur. [%cal Gf6g7] [%hint Nimm den Springer.] }
+*

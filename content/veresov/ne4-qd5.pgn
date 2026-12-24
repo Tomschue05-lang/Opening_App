@@ -1,0 +1,20 @@
+[Event "Veresov: 3...Se4 4.Sxe4 dxe4 5.e3 h6 6.Lf4 e6 7.Se2 Sd7"]
+[Result "*"]
+
+1. d4 { Du nimmst die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... d5 { Schwarz stoppt e4. [%cal Rd5e4] }
+2. Nc3 { Du willst trotzdem e4 spielen. [%cal Gc3e4] [%hint Unterstütze e4.] }
+2... Nf6 { Schwarz bewacht e4. [%cal Rf6e4] }
+3. Bg5 { Du greifst den Wächter von e4 an. [%cal Gg5f6] [%hint Störe den Springer f6.] }
+3... Ne4 { Schwarz geht vorwärts und greift g5 an. [%cal Re4g5,Re4c3] }
+4. Nxe4 { Du tauschst, der Bauer e4 wird schwach. [%cal Ge4d6] [%hint Tausch den Springer.] }
+( 4. Bh4? { Spielbar, aber du verlierst Zeit. Tausch auf e4. [%cal Gc3e4] } )
+4... dxe4 { Schwarz nimmt zurück. [%cal Re4e3] }
+5. e3 { Du blockierst und öffnest dem Läufer f1 den Weg. [%cal Gg1e2] [%hint Blockiere den Bauern.] }
+5... h6 { Schwarz jagt den Läufer. [%cal Rh6g5] }
+6. Bf4 { Der Läufer greift c7 an. [%cal Gf4c7] [%hint Weich mit Angriff aus.] }
+6... e6 { Schwarz öffnet dem Läufer den Weg. [%cal Rf8d6] }
+7. Ne2 { Der Springer geht nach c3 oder g3. [%cal Ge2c3,Ge2g3] [%hint Ziel auf e4.] }
+7... Nd7 { Schwarz entwickelt sich. [%cal Rd7f6] }
+8. f3 { Du greifst den vorgerückten Bauern an. [%cal Gf3e4] [%hint Greif e4 an.] }
+*

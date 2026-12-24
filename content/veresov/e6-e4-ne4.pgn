@@ -1,0 +1,23 @@
+[Event "Veresov: 4...Le7 5.e5 Se4 6.Lxe7 Sxc3 7.Dg4 Dxe7 8.Dxg7 Db4 9.Dxh8+ Kd7"]
+[Result "*"]
+
+1. d4 { Du nimmst die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... d5 { Schwarz stoppt e4. [%cal Rd5e4] }
+2. Nc3 { Du willst trotzdem e4 spielen. [%cal Gc3e4] [%hint Unterstütze e4.] }
+2... Nf6 { Schwarz bewacht e4. [%cal Rf6e4] }
+3. Bg5 { Du greifst den Wächter von e4 an. [%cal Gg5f6] [%hint Störe den Springer f6.] }
+3... e6 { Schwarz sperrt den Läufer c8 ein und fesselt sich selbst. [%cal Re6d5] }
+4. e4 { Der Plan ist erreicht: e4. [%cal Ge4d5,Ge4e5] [%hint Stoß durch.] }
+4... Be7 { Schwarz löst die Fesselung. [%cal Re7g5] }
+5. e5 { Du jagst den Springer. [%cal Ge5f6] [%hint Nimm Raum.] }
+5... Ne4 { Schwarz geht vorwärts. [%cal Re4c3,Re4g5] }
+6. Bxe7 { Du nimmst zuerst. [%cal Ge7d8] [%hint Tausch den Läufer.] }
+6... Nxc3 { Schwarz greift die Dame an. [%cal Rc3d1] }
+7. Qg4 { Die Dame flieht mit Angriff auf g7. [%cal Gg4g7] [%hint Weich mit Angriff aus.] }
+7... Qxe7 { Schwarz nimmt den Läufer. [%cal Re7d6] }
+8. Qxg7 { Du greifst den Turm an. [%cal Gg7h8] [%hint Nimm g7.] }
+8... Qb4 { Schwarz droht ein Abzugsschach. [%cal Rb4b2,Rc3e4] }
+9. Qxh8+ { Du nimmst den Turm mit Schach. [%cal Gh8e8] [%hint Nimm mit Schach.] }
+9... Kd7 { Schwarz weicht aus. [%cal Rc3e4] }
+10. Nf3 { Der König bekommt später e2 und e3. [%cal Gf3e5] [%hint Entwickle dich, bevor das Schach kommt.] }
+*

@@ -1,0 +1,22 @@
+[Event "Old Indian: 5.e4 Le7 6.Le2 0-0 und 8.Le3"]
+[Result "*"]
+
+1. d4 { Weiß nimmt die Mitte. [%cal Rd4e5] }
+1... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Kontrolliere e4.] }
+2. c4 { Weiß nimmt Raum am Damenflügel. [%cal Rc4d5] }
+2... d6 { Du bereitest ...e5 vor. [%cal Ge7e5] [%hint Stütze e5.] }
+3. Nc3 { Weiß will e4 spielen. [%cal Re2e4] }
+3... e5 { Du greifst d4 an, bevor Weiß fertig ist. [%cal Ge5d4] [%hint Schlag sofort in der Mitte zu.] }
+4. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+4... Nbd7 { Du stützt e5 und bleibst flexibel. [%cal Gd7e5] [%hint Stütze e5.] }
+5. e4 { Weiß nimmt die volle Mitte. [%cal Re4e5] }
+5... Be7 { Du bereitest die Rochade vor. [%cal Ge8g8] [%hint Entwickle dich für die Rochade.] }
+6. Be2 { Weiß bereitet die Rochade vor. [%cal Re1g1] }
+6... O-O { Dein König ist sicher. [%cal Gf8e8] [%hint Rochiere.] }
+7. O-O { Weiß rochiert. [%cal Rf1e1] }
+7... c6 { Du nimmst Weiß d5 und öffnest c7 für die Dame. [%cal Gc6d5,Gd8c7] [%hint Nimm d5.] }
+8. Be3 { Weiß stützt d4. [%cal Re3d4] }
+8... a6 { Du bereitest ...b5 vor. [%cal Gb7b5] [%hint Starte am Damenflügel.] }
+9. Qc2 { Weiß stützt c4 und e4. [%cal Rc2e4] }
+9... b5 { Du greifst c4 an. [%cal Gb5c4] [%hint Stoß vor.] }
+*

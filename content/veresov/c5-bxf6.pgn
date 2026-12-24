@@ -1,0 +1,19 @@
+[Event "Veresov: 3...c5 4.Lxf6 gxf6 5.e4 dxe4 6.dxc5 Da5 7.Dh5 Lg7"]
+[Result "*"]
+
+1. d4 { Du nimmst die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... d5 { Schwarz stoppt e4. [%cal Rd5e4] }
+2. Nc3 { Du willst trotzdem e4 spielen. [%cal Gc3e4] [%hint Unterstütze e4.] }
+2... Nf6 { Schwarz bewacht e4. [%cal Rf6e4] }
+3. Bg5 { Du greifst den Wächter von e4 an. [%cal Gg5f6] [%hint Störe den Springer f6.] }
+3... c5 { Schwarz greift d4 an. [%cal Rc5d4] }
+4. Bxf6 { Du nimmst den Wächter von d5. [%cal Gf6g7] [%hint Tausch auf f6.] }
+4... gxf6 { Schwarz öffnet den eigenen König. [%cal Rf6e5] }
+5. e4 { Du schlägst sofort in der Mitte zu. [%cal Ge4d5] [%hint Stoß durch.] }
+5... dxe4 { Schwarz tauscht. [%cal Re4d3] }
+6. dxc5 { Du öffnest die d-Linie. [%cal Gd1d8] [%hint Nimm den Bauern.] }
+6... Qa5 { Schwarz greift c5 und c3 an. [%cal Ra5c5,Ra5c3] }
+7. Qh5 { Du deckst c5 und greifst f7 an. [%cal Gh5c5,Gh5f7] [%hint Deck c5 mit Angriff.] }
+7... Bg7 { Schwarz entwickelt sich. [%cal Rf6f5] }
+8. O-O-O { Der Turm besetzt die d-Linie. [%cal Gd1d8] [%hint Rochiere lang.] }
+*

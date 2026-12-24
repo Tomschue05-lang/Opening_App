@@ -1,0 +1,20 @@
+[Event "Veresov: 4...Le7 5.e5 Sfd7 6.h4 a6 7.Dg4 Lxg5"]
+[Result "*"]
+
+1. d4 { Du nimmst die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... d5 { Schwarz stoppt e4. [%cal Rd5e4] }
+2. Nc3 { Du willst trotzdem e4 spielen. [%cal Gc3e4] [%hint Unterstütze e4.] }
+2... Nf6 { Schwarz bewacht e4. [%cal Rf6e4] }
+3. Bg5 { Du greifst den Wächter von e4 an. [%cal Gg5f6] [%hint Störe den Springer f6.] }
+3... e6 { Schwarz sperrt den Läufer c8 ein und fesselt sich selbst. [%cal Re6d5] }
+4. e4 { Der Plan ist erreicht: e4. [%cal Ge4d5,Ge4e5] [%hint Stoß durch.] }
+4... Be7 { Schwarz löst die Fesselung. [%cal Re7g5] }
+5. e5 { Du jagst den Springer. [%cal Ge5f6] [%hint Nimm Raum.] }
+5... Nfd7 { Der Springer weicht aus, g5 ist angegriffen. [%cal Re7g5] }
+6. h4 { Du opferst einen Bauern für die h-Linie. [%cal Gh4g5,Gh1h7] [%hint Stütze den Läufer mit dem h-Bauern.] }
+( 6. Bxe7? { Spielbar, aber mit h4 bekommst du Angriff. [%cal Gh2h4] } )
+6... a6 { Schwarz verhindert Sb5 und verliert Zeit. [%cal Ra6b5] }
+7. Qg4 { Du greifst g7 an. [%cal Gg4g7] [%hint Ziel auf g7.] }
+7... Bxg5 { Schwarz tauscht. [%cal Rg5h4] }
+8. hxg5 { Die h-Linie ist offen, g7 bleibt schwach. [%cal Gh1h7,Gg4g7] [%hint Nimm mit dem Bauern.] }
+*

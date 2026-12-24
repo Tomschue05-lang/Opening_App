@@ -1,0 +1,21 @@
+[Event "Old Indian: 4.Sf3 Sbd7 5.dxe5"]
+[Result "*"]
+
+1. d4 { Weiß nimmt die Mitte. [%cal Rd4e5] }
+1... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Kontrolliere e4.] }
+2. c4 { Weiß nimmt Raum am Damenflügel. [%cal Rc4d5] }
+2... d6 { Du bereitest ...e5 vor. [%cal Ge7e5] [%hint Stütze e5.] }
+3. Nc3 { Weiß will e4 spielen. [%cal Re2e4] }
+3... e5 { Du greifst d4 an, bevor Weiß fertig ist. [%cal Ge5d4] [%hint Schlag sofort in der Mitte zu.] }
+4. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+4... Nbd7 { Du stützt e5 und bleibst flexibel. [%cal Gd7e5] [%hint Stütze e5.] }
+5. dxe5 { Weiß löst die Spannung früh. [%cal Rf3e5] }
+5... dxe5 { Du nimmst mit dem Bauern. [%cal Ge5d4] [%hint Nimm zurück.] }
+( 5... Nxe5? { Du behältst lieber den Bauern in der Mitte. [%cal Gd6e5] } )
+6. e4 { Weiß schwächt das Feld d4. [%cal Re4d5] }
+6... Bb4 { Du fesselst den Springer, e4 wird schwach. [%cal Gb4c3,Gf6e4] [%hint Fessle c3.] }
+7. Qc2 { Weiß deckt c3 und e4. [%cal Rc2c3] }
+7... Bxc3+ { Du tauschst den Verteidiger von e4. [%cal Gc3e1] [%hint Tausch auf c3.] }
+8. Qxc3 { Weiß greift e5 zweimal an. [%cal Rc3e5,Rf3e5] }
+8... Qe7 { Du deckst e5 und machst dich bereit für ...Sc5. [%cal Ge7e5,Gd7c5] [%hint Deck e5.] }
+*

@@ -1,0 +1,19 @@
+[Event "Veresov: 3...Lf5 4.f3 c6 5.Lxf6 exf6 6.e4 dxe4 7.fxe4 Lg6"]
+[Result "*"]
+
+1. d4 { Du nimmst die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... d5 { Schwarz stoppt e4. [%cal Rd5e4] }
+2. Nc3 { Du willst trotzdem e4 spielen. [%cal Gc3e4] [%hint Unterstütze e4.] }
+2... Nf6 { Schwarz bewacht e4. [%cal Rf6e4] }
+3. Bg5 { Du greifst den Wächter von e4 an. [%cal Gg5f6] [%hint Störe den Springer f6.] }
+3... Bf5 { Schwarz bewacht e4. [%cal Rf5e4] }
+4. f3 { Du bereitest e4 mit Tempo vor. [%cal Gf3e4,Ge2e4] [%hint Stütze e4.] }
+4... c6 { Schwarz stützt d5. [%cal Rc6d5] }
+5. Bxf6 { Du nimmst den Wächter, sonst nimmt er auf e4. [%cal Gf6g7] [%hint Tausch zuerst auf f6.] }
+5... exf6 { Schwarz nimmt mit dem e-Bauern. [%cal Rf8d6] }
+6. e4 { Der Plan ist erreicht. [%cal Ge4f5,Ge4d5] [%hint Stoß mit Tempo vor.] }
+6... dxe4 { Schwarz tauscht. [%cal Re4f3] }
+7. fxe4 { Der Läufer hängt. [%cal Ge4f5] [%hint Nimm mit Angriff.] }
+7... Bg6 { Der Läufer weicht aus. [%cal Rg6e4] }
+8. Nf3 { Du hast die Mitte. [%cal Gf3d4,Gf1d3] [%hint Entwickle dich.] }
+*

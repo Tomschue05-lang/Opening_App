@@ -1,0 +1,19 @@
+[Event "Veresov: 1...Sf6 2.Sc3 d6 3.e4 e5 4.Sf3 Sbd7 5.Lc4 Le7 6.0-0 0-0 7.a4 exd4"]
+[Result "*"]
+
+1. d4 { Du nimmst die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... Nf6 { Schwarz legt sich noch nicht fest. [%cal Rf6e4] }
+2. Nc3 { Du willst sofort e4. [%cal Gc3e4] [%hint Unterstütze e4.] }
+2... d6 { Schwarz bereitet ...e5 vor. [%cal Re7e5] }
+3. e4 { Du hast die volle Mitte. [%cal Ge4e5] [%hint Stoß durch.] }
+3... e5 { Schwarz greift d4 an. [%cal Re5d4] }
+4. Nf3 { Du hältst die Spannung. [%cal Gf3e5,Gf3d4] [%hint Stütze d4.] }
+4... Nbd7 { Schwarz stützt e5. [%cal Rd7e5] }
+5. Bc4 { Du zielst auf f7. [%cal Gc4f7] [%hint Ziel auf f7.] }
+5... Be7 { Schwarz bereitet die Rochade vor. [%cal Re8g8] }
+6. O-O { Dein König ist sicher. [%cal Gf1e1] [%hint Rochiere.] }
+6... O-O { Schwarz rochiert. [%cal Rf8e8] }
+7. a4 { Du stoppst ...b5. [%cal Ga4b5] [%hint Bremse den Damenflügel.] }
+7... exd4 { Schwarz tauscht. [%cal Rd4c3] }
+8. Nxd4 { Du hast mehr Raum. [%cal Gd4f5] [%hint Nimm zurück.] }
+*

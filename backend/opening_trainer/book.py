@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import functools
 import io
+import threading
 import urllib.request
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -23,6 +24,11 @@ TSV_URL = "https://raw.githubusercontent.com/lichess-org/chess-openings/master/{
 def epd_of(board: chess.Board) -> str:
     """Stellung ohne Zugzähler (erste vier FEN-Felder), damit Zugumstellungen gleich sind."""
     return " ".join(board.fen(en_passant="legal").split()[:4])
+
+
+def epd_of_fen(fen: str) -> str:
+    """Wie ``epd_of`` für eine FEN aus ``board.fen()``: die ersten vier Felder, ohne ein Brett aufzubauen."""
+    return " ".join(fen.split()[:4])
 
 
 def update_data(data_dir: Path = DATA_DIR) -> list[Path]:
@@ -70,6 +76,7 @@ class Book:
         self._names: dict[str, tuple[str, str]] = {}  # epd -> (eco, name), spezifischster Name
         self._rep: set[str] = set()
         self._extra: set[str] = set()  # Stellungen aus stats.json
+        self._frozen_lock = threading.Lock()  # += ist nicht atomar, Importer und Anfragen teilen sich ein Buch
         self._frozen = 0  # > 0: Dateien nicht bei jeder Abfrage neu prüfen (siehe frozen)
 
     # ───────── Laden
@@ -108,8 +115,7 @@ class Book:
             for o in load_all(self.content_dir, [], self.custom_dir).values():
                 for v in o.variations:
                     for m in v.moves:
-                        b = chess.Board(m.fen_before)
-                        rep.add(epd_of(b))
+                        rep.add(epd_of_fen(m.fen_before))
                     if v.moves:
                         b = chess.Board(v.moves[-1].fen_before)
                         b.push_uci(v.moves[-1].uci)
@@ -140,11 +146,13 @@ class Book:
     def frozen(self) -> Iterator[Book]:
         """Für viele Abfragen am Stück: Dateien nur einmal prüfen statt bei jeder Abfrage (spart rglob je Partie)."""
         self._ensure()
-        self._frozen += 1
+        with self._frozen_lock:
+            self._frozen += 1
         try:
             yield self
         finally:
-            self._frozen -= 1
+            with self._frozen_lock:
+                self._frozen -= 1
 
     # ───────── Abfrage
 
@@ -154,7 +162,7 @@ class Book:
         return self._lookup(epd)
 
     def _lookup(self, epd: str) -> dict | None:
-        epd = " ".join(epd.split()[:4])
+        epd = epd_of_fen(epd)
         in_rep = epd in self._rep
         named = self._names.get(epd)
         if named is None and not in_rep and epd not in self._extra:

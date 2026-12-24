@@ -1,0 +1,21 @@
+[Event "Old Indian: 2.Sf3 d6 3.e3 und 5.c3? e4"]
+[Result "*"]
+
+1. d4 { Weiß nimmt die Mitte. [%cal Rd4e5] }
+1... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Kontrolliere e4.] }
+2. Nf3 { Weiß verzögert c4. [%cal Rf3e5] }
+2... d6 { Du bereitest ...e5 vor. [%cal Gd6e5] [%hint Nimm e5.] }
+3. e3 { Weiß spielt ruhig. [%cal Rf1d3] }
+3... Nbd7 { Du bereitest ...e5 vor. [%cal Ge7e5] [%hint Stütze e5.] }
+4. Bd3 { Weiß stellt sich in die Gabel. [%cal Rd3h7] }
+4... e5 { Jetzt droht ...e4 mit Gabel. [%cal Ge5e4] [%hint Droh mit der Gabel.] }
+5. c3 { Weiß übersieht die Gabel. [%cal Rc3d4] }
+5... e4 { Der Bauer greift Läufer und Springer an. [%cal Ge4d3,Ge4f3] [%hint Gable zwei Figuren.] }
+( 5... Be7? { Verpass die Gabel nicht. [%cal Ge5e4] } )
+6. Bc2 { Weiß rettet den Läufer. [%cal Rc2e4] }
+6... exf3 { Du gewinnst den Springer. [%cal Gf3g2] [%hint Nimm den Springer.] }
+7. Qxf3 { Weiß bekommt nur einen Bauern. [%cal Rf3f6] }
+7... g6 { Du entwickelst dich mit einer Figur mehr. [%cal Gf8g7] [%hint Entwickle dich ruhig.] }
+8. e4 { Weiß baut die Mitte auf. [%cal Re4e5] }
+8... Bg7 { Der Läufer drückt auf d4. [%cal Gg7d4] [%hint Besetze die Diagonale.] }
+*

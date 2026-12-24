@@ -1,0 +1,20 @@
+[Event "Old Indian: 2.Sc3 d6 3.e4"]
+[Result "*"]
+
+1. d4 { Weiß nimmt die Mitte. [%cal Rd4e5] }
+1... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Kontrolliere e4.] }
+2. Nc3 { Weiß will sofort e4. [%cal Re2e4] }
+2... d6 { Du bereitest ...e5 vor. [%cal Ge7e5] [%hint Stütze e5.] }
+3. e4 { Weiß nimmt die Mitte. [%cal Re4e5] }
+3... e5 { Du greifst d4 an. [%cal Ge5d4] [%hint Schlag in der Mitte zu.] }
+4. dxe5 { Weiß will die Damen tauschen. [%cal Rd1d8] }
+4... dxe5 { Du nimmst zurück. [%cal Ge5d4] [%hint Nimm mit dem Bauern.] }
+5. Qxd8+ { Weiß nimmt dir die Rochade. [%cal Rd8e8] }
+5... Kxd8 { Ohne Damen steht dein König gut. [%cal Gd8c7] [%hint Nimm mit dem König.] }
+6. Bg5 { Weiß fesselt und plant 0-0-0+. [%cal Rg5f6] }
+6... c6 { Du machst c7 frei und nimmst d5. [%cal Gd8c7,Gc6d5] [%hint Mach dem König Platz.] }
+7. O-O-O+ { Weiß gibt Schach. [%cal Rd1d8] }
+7... Kc7 { Dein König steht sicher. [%cal Gc7b6] [%hint Geh nach c7.] }
+8. Bc4 { Weiß zielt auf f7. [%cal Rc4f7] }
+8... Bc5 { Du greifst f2 an. [%cal Gc5f2] [%hint Entwickle dich mit Angriff.] }
+*
