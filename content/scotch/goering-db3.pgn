@@ -1,30 +1,36 @@
 [Event "Scotch Game: Göring-Gambit: 5...d6 6.Lc4 Lg4 7.Db3"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit einem Bauern.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer zum Zentrum.] }
-2... Nc6 { Schwarz deckt e5. }
-3. d4 { Die Schottische Partie: Du öffnest sofort das Zentrum. [%cal Gd4e5] [%hint Stoß mit dem d-Bauern ins Zentrum.] }
-3... exd4 { Schwarz nimmt. }
-4. c3 { Das Göring-Gambit: Du opferst den Bauern für Entwicklungsvorsprung. [%cal Gc3d4] [%hint Gib einen Bauern für schnelle Entwicklung.] }
-4... dxc3 { Schwarz nimmt den Bauern und greift b2 an. [%cal Rc3b2] }
-5. Nxc3 { Du entwickelst und holst den Bauern auf c3 zurück. [%cal Gc3d5] [%hint Nimm mit einer Figur zurück.] }
-( 5. Bc4 )
-5... d6 { Schwarz hält den Mehrbauern und öffnet seinen Läufer. [%cal Rc8g4] }
-6. Bc4 { Der Läufer zielt auf den schwachen Punkt f7. [%cal Gc4f7] [%hint Ziele auf den Schwachpunkt beim König.] }
-6... Bg4 { Schwarz fesselt den Sf3 und lässt b7 und f7 schwach. }
-7. Qb3 { Dame und Läufer drohen auf f7, b7 hängt auch. [%cal Gc4f7,Gb3b7] [%hint Verdopple den Druck auf f7.] }
-( 7. Bxf7+?? { 7...Kxf7 nimmt den Läufer, und das Opfer reicht nicht. Stark ist 7.Db3 mit Angriff auf f7 und b7. [%cal Re8f7] } )
-7... Qd7 { Schwarz deckt f7, aber nicht b7. }
-8. Bxf7+ { Das Opfer lockt die Dame von d7 weg, wo sie c6 deckt. Danach greift Dxb7 Turm und Springer an. [%cal Gb3b7] [%hint Lock die Dame von der Deckung des Sc6 weg.] }
-8... Qxf7 { Schwarz nimmt zurück. Jetzt hängt b7. Droht: Dxb3. [%cal Rf7b3] }
-9. Qxb7 { Die Dame fällt ein und greift Ta8 und Sc6 an. [%cal Gb7a8,Gb7c6] [%hint Nutze den offenen Weg am Damenflügel.] }
-( 9. Qxf7+?? { 9...Kxf7 lässt dir eine Figur weniger. Stark ist 9.Dxb7!, das greift Turm und Springer an. [%cal Re8f7] } )
-9... Kd7 { Schwarz deckt den Sc6 und opfert den Ta8. }
-10. Qxa8 { Du nimmst den Turm und liegst beim Material vorn. [%cal Ga8c6] [%hint Greif beim ungeschützten Turm zu.] }
-10... Bxf3 { Schwarz nimmt. Droht: Lxg2. [%cal Rf3g2] }
-11. gxf3 { Du schlägst zurück und öffnest die g-Linie. [%cal Gh1g1] [%hint Nimm den Läufer mit dem Bauern.] }
-11... Qxf3 { Schwarz greift den Th1 an. Droht: Dxh1+. [%cal Rf3h1] }
-12. Rg1 { Der Turm entkommt der Dame und greift g7 an. [%cal Gg1g7] [%hint Nutze die neue offene Linie.] }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer. Gleich folgt d4. [%hint Womit nimmst du Raum und öffnest zwei Figuren?] }
+1... e5 { Schwarz hält in der Mitte dagegen. }
+2. Nf3 { Du greifst e5 an und machst zugleich d4 möglich. [%cal Gf3e5,Gd2d4] [%hint Greif e5 an und hilf deinem nächsten Bauernstoß.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. d4 { Du öffnest sofort die Mitte, statt erst lange vorzubereiten. Das bringt dir Raum und offene Linien. [%cal Gd4e5] [%hint Welcher Stoß fordert e5 sofort heraus?] }
+3... exd4 { Schwarz muss Farbe bekennen und schlägt. }
+4. c3 { Du gibst den Bauern und willst offene Linien für Dame und Läufer. [%cal Gc3d4] [%hint Wie forderst du den Bauern d4 sofort heraus?] }
+( 4. Qxd4?? { 4...Sxd4 5.Sxd4, und du hast die Dame für einen Springer gegeben. Nimm mit dem Springer. [%cal Rc6d4] } )
+4... dxc3 { Schwarz nimmt den Bauern, greift aber b2 an. [%cal Rc3b2] }
+5. Nxc3 { Ein Bauer weniger, dafür bist du in der Entwicklung voraus. [%cal Gc3d5] [%hint Wie nimmst du zurück und entwickelst?] }
+( 5. Bc4 { Auch gut: Du bietest noch b2 an für noch mehr Tempo. } )
+5... d6 { Schwarz hält den Bauern und öffnet seinem Läufer den Weg. [%cal Rc8g4] }
+6. Bc4 { Der Läufer zielt auf den schwachen Punkt f7. [%cal Gc4f7] [%hint Welche Diagonale zeigt auf den schwarzen König?] }
+( 6. Qb3 { Auch gut: Die Dame zielt zuerst auf f7 und b7. } )
+6... Bg4 { Der Läufer fesselt den Sf3, verlässt aber die Deckung von b7. [%cal Rg4f3] }
+7. Qb3 { Die Dame nutzt das: Sie droht auf f7 und auf b7. [%cal Gb3f7,Gb3b7] [%hint Welcher Zug greift f7 und b7 zugleich an?] }
+( 7. Bxf7+?? { 7...Kxf7 nimmt den Läufer, und das Opfer reicht nicht. [%cal Re8f7] } )
+( 7. O-O { Auch gut: Du rochierst und hältst den Druck. } )
+7... Qd7 { Schwarz deckt f7, aber b7 bleibt ungeschützt. }
+8. Bxf7+ { Das Opfer zieht die Dame weg von c6. Danach trifft Dxb7 Turm und Springer. [%cal Gb3b7] [%hint Lock die Dame vom Schutz des Sc6 fort.] }
+( 8. Ng5 { Auch gut: Mehr Druck auf f7, die Spannung bleibt. } )
+( 8. Qxb7 { Auch gut: ...Tb8 treibt die Dame, das gleicht aus. } )
+8... Qxf7 { Schwarz nimmt zurück und bietet Damentausch an. [%cal Rf7b3] }
+9. Qxb7 { Die Dame greift Ta8 und Sc6 zugleich an. [%cal Gb7a8,Gb7c6] [%hint Welches Feld greift Turm und Springer an?] }
+( 9. Qxf7+?? { 9...Kxf7, und du hast eine Figur weniger. [%cal Re8f7] } )
+9... Kd7 { Schwarz deckt c6 und gibt den Turm. }
+10. Qxa8 { Du hast das Material zurück, die Dame muss aber wieder heraus. [%hint Welcher Turm hängt?] }
+( 10. Nb5? { 10...Tc8, und du lässt den Turm ohne Grund stehen. [%cal Ra8c8] } )
+10... Bxf3 { Schwarz greift g2 an. [%cal Rf3g2] }
+11. gxf3 { Du nimmst zurück und hast die g-Linie für den Turm. [%cal Gh1g1] [%hint Womit nimmst du den Läufer und öffnest eine Linie?] }
+11... Qxf3 { Die Dame greift den Th1 an. [%cal Rf3h1] }
+12. Rg1 { Der Turm weicht und zielt jetzt auf g7. [%cal Gg1g7] [%hint Wohin kann der Turm mit Drohung ausweichen?] }
 *

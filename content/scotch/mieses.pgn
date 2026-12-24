@@ -1,23 +1,32 @@
 [Event "Schottisch: Mieses 4...Sf6"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Erobere Raum im Zentrum.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Bring den Königsspringer ins Spiel.] }
-2... Nc6 { Schwarz deckt e5. }
-3. d4 { Die Schottische Partie: Du öffnest sofort das Zentrum. [%cal Gd4e5] [%hint Stoß mit dem d-Bauern ins Zentrum.] }
-3... exd4 { Schwarz nimmt. }
-4. Nxd4 { Du holst den Bauern zurück, der Springer steht zentral. [%cal Gf3d4] [%hint Gleiche das Material aus.] }
-4... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
-5. Nxc6 { Du tauschst den Sc6 und gibst Schwarz einen Doppelbauern. [%cal Gd4c6] [%hint Tausche die gleichen Figuren ab.] }
-5... bxc6 { Schwarz nimmt zurück und stützt d5. }
-6. e5 { Der Bauer vertreibt den Sf6 und gewinnt Tempo. [%cal Ge4e5,Ge5f6] [%hint Vertreib den Springer mit einem Bauern.] }
-6... Qe7 { Schwarz fesselt den e-Bauern. Droht: Dxe5+. [%cal Re7e5] }
-7. Qe2 { Die Dame stützt den Bauern e5. [%cal Gd1e2] [%hint Bring die Dame auf ein sicheres Feld.] }
-7... Nd5 { Der Springer weicht aus, weil deine Dame e5 deckt. }
-8. c4 { Der Bauer vertreibt den Sd5 und öffnet den Damenflügel. [%cal Gc4d5] [%hint Vertreib den Springer mit einem Bauern.] }
-8... Ba6 { Schwarz fesselt den c-Bauern. }
-9. b3 { Dein Bauer deckt c4 und schafft ein Feld für den Läufer. [%hint Decke c4 mit dem b-Bauern.] }
-9... g6 { Schwarz will mit Lg7 Druck auf e5 machen. }
-10. f4 { Dein Bauer stützt e5 und baut ein großes Zentrum. [%cal Gf2f4] [%hint Gewinne Raum und Druck am Königsflügel.] }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer. Gleich folgt d4. [%hint Womit nimmst du Raum und öffnest zwei Figuren?] }
+1... e5 { Schwarz hält in der Mitte dagegen. }
+2. Nf3 { Du greifst e5 an und machst zugleich d4 möglich. [%cal Gf3e5,Gd2d4] [%hint Greif e5 an und hilf deinem nächsten Bauernstoß.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. d4 { Du öffnest sofort die Mitte, statt erst lange vorzubereiten. Das bringt dir Raum und offene Linien. [%cal Gd4e5] [%hint Welcher Stoß fordert e5 sofort heraus?] }
+3... exd4 { Schwarz muss Farbe bekennen und schlägt. }
+4. Nxd4 { Dein Springer steht mitten auf dem Brett. Genau ihn wird Schwarz jetzt angreifen. [%cal Gd4c6,Gd4f5] [%csl Yd4] [%hint Hol den Bauern zurück und zentralisiere eine Figur.] }
+( 4. Qxd4?? { 4...Sxd4 5.Sxd4, und du hast die Dame für einen Springer gegeben. Nimm mit dem Springer. [%cal Rc6d4] } )
+4... Nf6 { Statt d4 anzugreifen, zielt Schwarz auf e4. [%cal Rf6e4] }
+5. Nxc6 { Du tauschst zuerst, damit e5 möglich wird. Der Sc6 deckt nämlich e5. [%cal Gd4c6,Ge4e5] [%hint Wer verhindert noch deinen Vorstoß auf e5?] }
+( 5. e5? { Zu früh: 5...Sxe5, denn dein Bauer ist ungedeckt und der Sc6 lebt noch. [%cal Rc6e5] } )
+5... bxc6 { Schwarz bekommt Doppelbauern, dafür deckt ein Bauer mehr d5. }
+6. e5 { Jetzt geht es: Der Sf6 muss weg, und du gewinnst Zeit und Raum. [%cal Ge4e5,Ge5f6] [%hint Der Sc6 ist weg. Welcher Stoß gewinnt Tempo?] }
+( 6. Nc3 { Auch gut: e4 ist gedeckt, aber du verzichtest auf den Raumgewinn. } )
+( 6. Bd3 { Auch gut: e4 ist gedeckt, und du rochierst bald. } )
+6... Qe7 { Die Dame fesselt e5 an deinen König. Der Sf6 muss noch nicht ziehen. [%cal Re7e5] }
+7. Qe2 { Die Dame deckt e5 und löst die Fesselung: Nun hängt der Sf6 wirklich. [%cal Ge2e5,Ge5f6] [%hint Wer kann e5 decken und deinen König abschirmen?] }
+( 7. f4?! { 7...d6 greift den gefesselten Bauern an, und dein Raum bröckelt. Erst 7.De2. [%cal Rd7e5] } )
+7... Nd5 { Der Springer muss weg und sucht das Zentrum. }
+8. c4 { Du jagst den Springer mit Tempo. Danach steht auch dein c-Bauer im Raum. [%cal Gc4d5] [%hint Womit vertreibst du den Springer vom Zentrum?] }
+( 8. h3?! { Zu langsam: 8...g6, und der Sd5 steht bequem. Vertreib ihn sofort mit 8.c4. } )
+8... Ba6 { Der Läufer fesselt c4 an deine Dame. Darum weicht der Sd5 nicht sofort. [%cal Ra6c4,Ra6e2] }
+9. b3 { Du deckst c4 und machst dem Läufer b2 frei. [%cal Gb3c4,Gc1b2] [%hint Wie stützt du den gefesselten Bauern?] }
+( 9. cxd5?? { Dein c-Bauer war gefesselt: 9...Lxe2 nimmt die Dame. [%cal Ra6e2] } )
+( 9. Nd2 { Auch gut: Der Springer deckt c4, und du entwickelst. } )
+9... g6 { Schwarz will mit ...Lg7 gegen e5 drücken. [%cal Rf8g7] }
+10. f4 { Du stützt e5, bevor ...Lg7 kommt. So bleibt dein Raum. [%cal Gf4e5] [%hint Welcher Bauer stützt den vorgeschobenen e-Bauern?] }
+( 10. Bb2 { Auch gut: Der Läufer deckt e5 auf der langen Diagonale. } )
 *

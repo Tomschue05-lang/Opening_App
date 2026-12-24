@@ -1,28 +1,35 @@
 [Event "Schottisch: 4...Lc5 5.Le3"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Erobere Raum im Zentrum.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer zum Zentrum.] }
-2... Nc6 { Schwarz deckt e5. }
-3. d4 { Die Schottische Partie: Du öffnest sofort das Zentrum. [%cal Gd4e5] [%hint Stoß mit dem d-Bauern ins Zentrum.] }
-3... exd4 { Schwarz nimmt. }
-4. Nxd4 { Du nimmst zurück und stehst zentral. [%cal Gd4c6] [%hint Gleiche das Material aus.] }
-4... Bc5 { Schwarz greift den Sd4 an. Droht: Lxd4. [%cal Rc5d4] }
-5. Be3 { Der Läufer deckt d4 und entwickelt. [%hint Entwickle den Läufer und decke d4.] }
-5... Qf6 { Schwarz greift d4 noch einmal an. Droht: Lxd4. [%cal Rc5d4] }
-6. c3 { Dein Bauer stützt d4 und gibt der Dame das Feld c2. [%cal Gc3d4] [%hint Stütze das Zentrum und gib der Dame Raum.] }
-6... Nge7 { Schwarz deckt c6 und will rochieren. }
-7. Bc4 { Der Läufer zielt auf f7 und d5. [%cal Gc4f7] [%hint Bring den Königsläufer ins Spiel.] }
-7... Ne5 { Der Springer jagt deinen Lc4. Droht: Sxc4. [%cal Re5c4] }
-8. Be2 { Der Läufer weicht aus, e4 bleibt gedeckt. [%cal Gc4e2] [%hint Rette den angegriffenen Läufer.] }
-( 8. O-O?? { 8...Sxc4 nimmt den Läufer. Zieh ihn zuerst mit 8.Le2 weg. [%cal Re5c4] } )
-8... Qg6 { Schwarz greift g2 und e4 an. Droht: Dxg2. [%cal Rg6g2] }
-9. O-O { Du deckst g2 und bietest e4 an, denn nach Dxe4 kommt Sd2 mit Tempo. [%cal Gf1f4] [%hint Bring den König in Sicherheit.] }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer. Gleich folgt d4. [%hint Womit nimmst du Raum und öffnest zwei Figuren?] }
+1... e5 { Schwarz hält in der Mitte dagegen. }
+2. Nf3 { Du greifst e5 an und machst zugleich d4 möglich. [%cal Gf3e5,Gd2d4] [%hint Greif e5 an und hilf deinem nächsten Bauernstoß.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. d4 { Du öffnest sofort die Mitte, statt erst lange vorzubereiten. Das bringt dir Raum und offene Linien. [%cal Gd4e5] [%hint Welcher Stoß fordert e5 sofort heraus?] }
+3... exd4 { Schwarz muss Farbe bekennen und schlägt. }
+4. Nxd4 { Dein Springer steht mitten auf dem Brett. Genau ihn wird Schwarz jetzt angreifen. [%cal Gd4c6,Gd4f5] [%csl Yd4] [%hint Hol den Bauern zurück und zentralisiere eine Figur.] }
+( 4. Qxd4?? { 4...Sxd4 5.Sxd4, und du hast die Dame für einen Springer gegeben. Nimm mit dem Springer. [%cal Rc6d4] } )
+4... Bc5 { Schwarz greift den Sd4 an: Das ist der Haken am zentralen Springer. [%cal Rc5d4] }
+5. Be3 { Du stützt den Springer und entwickelst dabei. Zugleich droht Sxc6 mit Abzug auf c5. [%cal Ge3d4] [%hint Wie deckst du d4 und entwickelst zugleich?] }
+( 5. Nc3?? { 5...Lxd4 gewinnt den Springer, denn nach 6.Dxd4 schlägt der Sc6 deine Dame. [%cal Rc5d4] } )
+5... Qf6 { Schwarz greift d4 zum zweiten Mal an. [%cal Rf6d4,Rc5d4] }
+( 5... Nf6?? { 6.Sxc6 öffnet Le3 gegen c5 und greift die Dame an. Nach ...dxc6 7.Dxd8+ fällt Lc5. [%cal Ge3c5] } )
+6. c3 { Zweiter Verteidiger für d4: Jetzt steht der Springer wieder sicher. [%cal Gc3d4,Ge3d4] [%hint d4 wird zweimal angegriffen. Was fehlt noch als Schutz?] }
+( 6. Nxc6? { 6...Lxe3 7.fxe3 Dxb2, und Schwarz greift Turm und c2 an. Stütze d4 mit 6.c3. [%cal Rf6b2] } )
+( 6. Nb5?! { 6...Lxe3 7.fxe3 Dh4+ bringt deinen König ins Freie. [%cal Rf6h4] } )
+6... Nge7 { Schwarz deckt c6, damit Sxc6 nichts mehr bringt. }
+7. Bc4 { Der Läufer zielt auf f7 und hält d5 unter Kontrolle. [%cal Gc4f7,Gc4d5] [%hint Wohin schaut der Läufer am weitesten in Richtung König?] }
+7... Ne5 { Der Springer jagt deinen Läufer. [%cal Re5c4] }
+8. Be2 { Der Läufer weicht aus und bleibt ein Schutz für den König. [%cal Gc4e2] [%hint Dein Läufer ist angegriffen. Wohin geht er ruhig?] }
+( 8. O-O?? { 8...Sxc4 nimmt den Läufer. Zieh ihn zuerst weg. [%cal Re5c4] } )
+( 8. Bb3 { Auch gut: Der Läufer bleibt auf der Diagonale nach f7. } )
+8... Qg6 { Schwarz greift g2 und e4 an. [%cal Rg6g2,Rg6e4] }
+9. O-O { Du deckst g2 und bietest e4 an: Nach ...Dxe4 kommt Sd2 mit Tempo. [%cal Gg1h1,Gb1d2] [%hint Wie deckst du g2 und bringst den König weg?] }
+( 9. f3? { 9...Dxg2 nimmt den Bauern und greift den Th1 an. Rochiere lieber. [%cal Rg6g2] } )
 9... d6 { Schwarz stützt den Se5. }
-10. f3 { Dein Bauer stützt e4 und hält die Stellung zusammen. [%cal Gf2f3] [%hint Stütze e4 mit dem f-Bauern.] }
-10... O-O { Schwarz ist sicher. }
-11. Nd2 { Dein Springer kommt ins Spiel und deckt f3. [%hint Entwickle den Damenspringer zum Zentrum.] }
-( 11. f4? { 11...Dxe4 nimmt den Bauern, den f3 gedeckt hat. Entwickle mit 11.Sd2. [%cal Rg6e4] } )
-11... d5 { Schwarz öffnet die Mitte. }
+10. f3 { Jetzt deckst du e4 mit einem Bauern. Die Dame auf g6 läuft ins Leere. [%cal Gf3e4] [%hint Welcher Bauer stützt e4 dauerhaft?] }
+10... O-O { Schwarz bringt den König in Sicherheit. }
+11. Nd2 { Der letzte Springer kommt und deckt f3. [%cal Gd2f3] [%hint Welche Figur steht noch auf der Grundreihe?] }
+( 11. f4?? { 11...Dxe4 nimmt den Bauern, den f3 gedeckt hat, und greift e3 an. [%cal Rg6e4] } )
+11... d5 { Schwarz öffnet die Mitte, bevor du den Se5 vertreibst. [%cal Rd5e4] }
 *

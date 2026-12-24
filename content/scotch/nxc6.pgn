@@ -1,22 +1,29 @@
 [Event "Schottisch: 4...Lc5 5.Sxc6"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit einem Bauern.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer zum Zentrum.] }
-2... Nc6 { Schwarz deckt e5. }
-3. d4 { Die Schottische Partie: Du öffnest sofort das Zentrum. [%cal Gd4e5] [%hint Stoß mit dem d-Bauern ins Zentrum.] }
-3... exd4 { Schwarz nimmt. }
-4. Nxd4 { Du nimmst zurück und stehst zentral. [%cal Gd4c6] [%hint Gleiche das Material aus.] }
-4... Bc5 { Schwarz greift den Sd4 an. Droht: Lxd4. [%cal Rc5d4] }
-5. Nxc6 { Du tauschst den angegriffenen Springer gegen den Sc6. Droht: Sxd8. [%cal Gc6d8] [%hint Tausche die gleichen Figuren ab.] }
-5... Qf6 { Schwarz droht Matt auf f2 und greift c6 an. Droht: Dxf2#. [%cal Rf6f2] }
-6. Qd2 { Die Dame deckt f2 und verhindert das Matt. [%cal Gd2f2] [%hint Decke f2, dort droht Matt.] }
-6... dxc6 { Schwarz nimmt zurück und öffnet den Lc8. }
-7. Nc3 { Dein Springer kommt ins Spiel und deckt e4. [%hint Bring den Damenspringer ins Spiel.] }
-7... Be6 { Schwarz entwickelt und schaut nach a2. }
-8. Na4 { Du vertreibst den Lc5 und holst das Läuferpaar. [%cal Gc3a4,Ga4c5] [%hint Der Springer sucht einen besseren Weg.] }
-8... Rd8 { Schwarz greift deine Dame an. Droht: Txd2. [%cal Rd8d2] }
-9. Bd3 { Der Läufer sperrt die d-Linie und schützt so deine Dame. [%cal Gf1d3] [%hint Bring den Königsläufer ins Spiel.] }
-9... Bd4 { Schwarz rettet den Läufer in die Mitte. }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer. Gleich folgt d4. [%hint Womit nimmst du Raum und öffnest zwei Figuren?] }
+1... e5 { Schwarz hält in der Mitte dagegen. }
+2. Nf3 { Du greifst e5 an und machst zugleich d4 möglich. [%cal Gf3e5,Gd2d4] [%hint Greif e5 an und hilf deinem nächsten Bauernstoß.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. d4 { Du öffnest sofort die Mitte, statt erst lange vorzubereiten. Das bringt dir Raum und offene Linien. [%cal Gd4e5] [%hint Welcher Stoß fordert e5 sofort heraus?] }
+3... exd4 { Schwarz muss Farbe bekennen und schlägt. }
+4. Nxd4 { Dein Springer steht mitten auf dem Brett. Genau ihn wird Schwarz jetzt angreifen. [%cal Gd4c6,Gd4f5] [%csl Yd4] [%hint Hol den Bauern zurück und zentralisiere eine Figur.] }
+( 4. Qxd4?? { 4...Sxd4 5.Sxd4, und du hast die Dame für einen Springer gegeben. Nimm mit dem Springer. [%cal Rc6d4] } )
+4... Bc5 { Schwarz greift den Sd4 an: Das ist der Haken am zentralen Springer. [%cal Rc5d4] }
+5. Nxc6 { Statt d4 zu stützen, tauschst du den angegriffenen Springer weg. Er droht dabei die Dame. [%cal Gc6d8] [%hint Dein Springer ist angegriffen. Kann er sich mit Drohung retten?] }
+( 5. Nc3?? { 5...Lxd4 gewinnt den Springer, denn nach 6.Dxd4 schlägt der Sc6 deine Dame. [%cal Rc5d4] } )
+5... Qf6 { Gegenschlag: Schwarz droht Matt auf f2, erst dann nimmt er c6. [%cal Rf6f2,Rc5f2] }
+6. Qd2 { Die Dame deckt f2. Nach ...dxc6 bleiben Schwarz Doppelbauern. [%cal Gd2f2] [%hint Welches Feld ist in Mattgefahr?] }
+( 6. Qf3 { Auch gut: Die Dame deckt f2 und bietet den Tausch an. } )
+( 6. Nd4? { 6...Lxd4 gewinnt den Springer, denn f2 hängt weiter. [%cal Rc5d4] } )
+6... dxc6 { Schwarz nimmt zurück und öffnet dem Lc8 den Weg. }
+7. Nc3 { Du deckst e4 und entwickelst mit Blick auf d5. [%cal Gc3e4] [%hint Welche Figur schützt e4 und kommt ins Spiel?] }
+7... Be6 { Schwarz entwickelt und zielt auf a2. }
+8. Na4 { Du befragst den Lc5: Tauschst du ihn, behältst du das Läuferpaar. [%cal Ga4c5] [%hint Welche schwarze Figur ist am aktivsten? Greif sie an.] }
+( 8. Bd3 { Auch gut: Du entwickelst einfach und rochierst bald. } )
+8... Rd8 { Der Turm zielt auf deine Dame. [%cal Rd8d2] }
+9. Bd3 { Der Läufer sperrt die d-Linie und deckt so die Dame. [%cal Gd3d8] [%hint Deine Dame ist angegriffen. Stell etwas dazwischen.] }
+( 9. Nxc5?? { 9...Txd2 nimmt die Dame. Zuerst die d-Linie schließen. [%cal Rd8d2] } )
+( 9. Qf4?! { 9...Lb4+ 10.c3 Ld6 greift die Dame an. [%cal Rc5b4] } )
+9... Bd4 { Der Läufer weicht dem Sa4 aus und bleibt in der Mitte. Dein c-Bauer darf ihn jagen. [%cal Rd4b2] }
 *

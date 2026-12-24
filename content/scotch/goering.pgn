@@ -1,22 +1,26 @@
 [Event "Schottisch: Göring-Gambit 4.c3"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit einem Bauern.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Bring den Königsspringer ins Spiel.] }
-2... Nc6 { Schwarz deckt e5. }
-3. d4 { Die Schottische Partie: Du öffnest sofort das Zentrum. [%cal Gd4e5] [%hint Stoß mit dem d-Bauern ins Zentrum.] }
-3... exd4 { Schwarz nimmt. }
-4. c3 { Das Göring-Gambit: Du opferst den Bauern für Entwicklungsvorsprung. [%cal Gc3d4] [%hint Gib einen Bauern für schnelle Entwicklung.] }
-4... d5 { Schwarz lehnt ab und schlägt in der Mitte zurück. Droht: dxe4. [%cal Rd5e4] }
-5. exd5 { Du schlägst den d5-Bauern und öffnest die e-Linie. [%cal Ge4d5] [%hint Hol das Material zurück.] }
-( 5. cxd4? { 5...dxe4 nimmt den Bauern und greift den Sf3 an. Nimm mit 5.exd5. [%cal Rd5e4] } )
-5... Qxd5 { Schwarz nimmt zurück. Droht: Lg4. [%cal Rc8g4] }
-6. cxd4 { Du holst den Bauern zurück und hast ein starkes Zentrum. [%cal Gc3d4] [%hint Hol den Bauern mit einem Bauern zurück.] }
-6... Bg4 { Schwarz fesselt den Verteidiger von d4. Droht: Lxf3. [%cal Rg4f3] }
-7. Be2 { Der Läufer entwickelt sich und deckt f3. [%hint Entwickle den Läufer und decke f3.] }
-7... Bb4+ { Schwarz gibt Schach und nimmt deinem Springer den Angriff auf die Dame. }
-8. Nc3 { Der Springer blockt das Schach und entwickelt sich. Er ist gefesselt und kann die Dame nicht schlagen. [%cal Gb1c3] [%hint Blocke das Schach mit dem Damenspringer.] }
-8... Bxf3 { Schwarz tauscht den Verteidiger von d4. Droht: Lxe2. [%cal Rf3e2] }
-9. Bxf3 { Du schlägst zurück und greifst die Dame an. [%cal Ge2f3,Gf3d5] [%hint Gleiche das Material aus.] }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer. Gleich folgt d4. [%hint Womit nimmst du Raum und öffnest zwei Figuren?] }
+1... e5 { Schwarz hält in der Mitte dagegen. }
+2. Nf3 { Du greifst e5 an und machst zugleich d4 möglich. [%cal Gf3e5,Gd2d4] [%hint Greif e5 an und hilf deinem nächsten Bauernstoß.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. d4 { Du öffnest sofort die Mitte, statt erst lange vorzubereiten. Das bringt dir Raum und offene Linien. [%cal Gd4e5] [%hint Welcher Stoß fordert e5 sofort heraus?] }
+3... exd4 { Schwarz muss Farbe bekennen und schlägt. }
+4. c3 { Du gibst den Bauern und willst offene Linien für Dame und Läufer. [%cal Gc3d4] [%hint Wie forderst du den Bauern d4 sofort heraus?] }
+( 4. Qxd4?? { 4...Sxd4 5.Sxd4, und du hast die Dame für einen Springer gegeben. Nimm mit dem Springer. [%cal Rc6d4] } )
+4... d5 { Schwarz lehnt ab und schlägt in der Mitte zurück. [%cal Rd5e4] }
+5. exd5 { Du nimmst den Bauern und öffnest die e-Linie. [%cal Ge4d5] [%hint Welcher Schlag hält deine Mitte am Leben?] }
+( 5. cxd4? { 5...dxe4 nimmt den Bauern und greift den Sf3 an. [%cal Rd5e4] } )
+5... Qxd5 { Die Dame nimmt zurück und steht früh in der Mitte. }
+6. cxd4 { Jetzt hast du den Bauern zurück und eine breite Mitte. [%cal Gc3d4] [%hint Mit welchem Bauern holst du d4?] }
+6... Bg4 { Schwarz fesselt den Sf3 an die Dame, also den Verteidiger von d4. [%cal Rg4d1,Rc6d4] }
+7. Be2 { Du hebst die Fesselung auf: Der Läufer deckt f3 und entwickelt. [%cal Ge2f3] [%hint Wie nimmst du der Fesselung die Kraft?] }
+( 7. Nc3?! { 7...Lxf3 nimmt d4 den Verteidiger, und dein Zentrum wackelt. Erst die Fesselung mit 7.Le2 lösen. [%cal Rg4f3] } )
+7... Bb4+ { Schach: Schwarz will dich beim Entwickeln stören. }
+8. Nc3 { Du blockst mit Entwicklung. Er ist gefesselt und kann die Dame nicht schlagen. [%cal Gb1c3] [%hint Welche Entwicklung beantwortet das Schach?] }
+( 8. Bd2?! { 8...Lxd2+ 9.Sbxd2 0-0-0, und d4 gerät unter Druck. } )
+8... Bxf3 { Schwarz tauscht den Verteidiger von d4. [%cal Rf3e2] }
+9. Bxf3 { Du nimmst zurück und greifst die Dame an. [%cal Gf3d5] [%hint Welche Figur holt den Läufer und trifft die Dame?] }
+( 9. gxf3? { 9...Dxd4 nimmt den Zentrumsbauern. Schlag mit dem Läufer. [%cal Rd5d4] } )
 *

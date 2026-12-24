@@ -1,25 +1,28 @@
 [Event "Scotch Game: Lolli: 4...Sxd4 5.Dxd4 mit langer Rochade"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit einem Bauern.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer zum Zentrum.] }
-2... Nc6 { Schwarz deckt e5. }
-3. d4 { Die Schottische Partie: Du öffnest sofort das Zentrum. [%cal Gd4e5] [%hint Stoß mit dem d-Bauern ins Zentrum.] }
-3... exd4 { Schwarz nimmt. }
-4. Nxd4 { Du holst den Bauern zurück, der Springer steht zentral. [%cal Gf3d4] [%hint Gleiche das Material aus.] }
-4... Nxd4 { Schwarz tauscht Springer und lädt deine Dame ins Zentrum ein. [%csl Yd4] }
-5. Qxd4 { Die Dame steht mächtig im Zentrum und drückt auf g7. [%cal Gd4g7] [%hint Hol die getauschte Figur zurück.] }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer. Gleich folgt d4. [%hint Womit nimmst du Raum und öffnest zwei Figuren?] }
+1... e5 { Schwarz hält in der Mitte dagegen. }
+2. Nf3 { Du greifst e5 an und machst zugleich d4 möglich. [%cal Gf3e5,Gd2d4] [%hint Greif e5 an und hilf deinem nächsten Bauernstoß.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. d4 { Du öffnest sofort die Mitte, statt erst lange vorzubereiten. Das bringt dir Raum und offene Linien. [%cal Gd4e5] [%hint Welcher Stoß fordert e5 sofort heraus?] }
+3... exd4 { Schwarz muss Farbe bekennen und schlägt. }
+4. Nxd4 { Dein Springer steht mitten auf dem Brett. Genau ihn wird Schwarz jetzt angreifen. [%cal Gd4c6,Gd4f5] [%csl Yd4] [%hint Hol den Bauern zurück und zentralisiere eine Figur.] }
+( 4. Qxd4?? { 4...Sxd4 5.Sxd4, und du hast die Dame für einen Springer gegeben. Nimm mit dem Springer. [%cal Rc6d4] } )
+4... Nxd4 { Schwarz tauscht gleich den zentralen Springer und lädt deine Dame ein. [%cal Rc6d4] }
+5. Qxd4 { Anders als sonst steht die Dame hier sicher: Kein Springer kann sie jagen. [%cal Gd4g7] [%hint Womit nimmst du zurück?] }
 5... d6 { Schwarz stoppt e5. }
-6. Nc3 { Dein Springer kommt ins Spiel und deckt e4, die Dame bleibt stehen. [%cal Gc3e4] [%hint Entwickle und stütz deinen e-Bauern.] }
-( 6. e5? { Nach ...De7 gerät dein Vorstoß unter Druck, Schwarz steht besser. } )
-6... Nf6 { Schwarz entwickelt und kontrolliert d5. }
-7. Bg5 { Dein Läufer fesselt den Sf6 an die Dame. [%cal Gg5f6] [%hint Binde den Springer an die Dame.] }
-( 7. e5? { Zu früh: Schwarz tauscht auf e5 und steht gut. } )
+6. Nc3 { Du deckst e4 und bereitest die lange Rochade vor. [%cal Gc3e4,Gc3d5] [%hint Welcher Springer stützt e4 und blickt nach d5?] }
+( 6. e5? { 6...De7 fesselt den Bauern, und dein Vorteil ist weg. [%cal Rd8e7] } )
+6... Nf6 { Schwarz entwickelt und greift e4 an. [%cal Rf6e4] }
+7. Bg5 { Du fesselst den Sf6 an die Dame. [%cal Gg5f6] [%hint Binde den Angreifer von e4 fest.] }
+( 7. e5?! { 7...dxe5 8.Dxe5+ Le7, und dein Vorteil schmilzt. [%cal Rd6e5] } )
 7... Be7 { Schwarz löst die Fesselung. }
-8. O-O-O { Der Turm kommt auf die d-Linie, e5 liegt in der Luft. [%cal Gd1d6] [%hint Bring König und Turm in einem Zug.] }
-8... O-O { Schwarz ist sicher. }
-9. e5 { Der Vorstoß greift den Sf6 an und nimmt Raum. [%cal Ge5f6] [%hint Sprenge das Zentrum gegen den Springer.] }
-9... dxe5 { Schwarz nimmt. Deine Dame holt den Bauern zurück. Droht: exd4. [%cal Re5d4] }
-10. Qxe5 { Die Dame nimmt zurück, dein Turm zielt auf d8. [%cal Gd1d8] [%hint Schlag zurück und öffne die d-Linie.] }
+8. O-O-O { König sicher und Turm auf der d-Linie, das bereitet e5 vor. [%cal Gd1d6] [%hint Wie bringst du den Turm in einem Zug auf die d-Linie?] }
+8... O-O { Schwarz rochiert kurz. }
+9. e5 { Der Turm hinter der Dame hilft: Der Bauer trifft den Sf6. [%cal Ge5f6,Gd1d6] [%hint Welcher Stoß greift den Sf6 an?] }
+( 9. Bc4 { Auch gut: Erst den Läufer auf f7, dann e5. } )
+( 9. Qd2 { Auch gut: Die Dame geht in Ruhe zurück. } )
+9... dxe5 { Schwarz nimmt und greift die Dame an. [%cal Re5d4] }
+10. Qxe5 { Die Dame nimmt zurück und bleibt zentral, der Turm deckt die d-Linie. [%cal Gd1d8] [%hint Womit schlägst du zurück?] }
 *

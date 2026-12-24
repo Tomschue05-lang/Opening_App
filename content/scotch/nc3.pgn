@@ -1,28 +1,32 @@
 [Event "Schottisch: 4...Sf6 5.Sc3"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit einem Bauern.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer zum Zentrum.] }
-2... Nc6 { Schwarz deckt e5. }
-3. d4 { Die Schottische Partie: Du öffnest sofort das Zentrum. [%cal Gd4e5] [%hint Stoß mit dem d-Bauern ins Zentrum.] }
-3... exd4 { Schwarz nimmt. }
-4. Nxd4 { Du nimmst zurück und stehst zentral. [%cal Gd4c6] [%hint Gleiche das Material aus.] }
-4... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
-5. Nc3 { Dein Springer kommt ins Spiel und deckt e4. [%hint Bring den Damenspringer ins Spiel.] }
-5... Bb4 { Schwarz fesselt den Sc3 und greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
-6. Nxc6 { Du tauschst den Sc6 ab, bevor Schwarz Druck aufbaut. [%cal Gd4c6] [%hint Tausche die gleichen Figuren ab.] }
-6... bxc6 { Schwarz nimmt zurück. Droht: Sxe4. [%cal Rf6e4] }
-7. Bd3 { Der Läufer zielt auf den Königsflügel. [%cal Gf1d3] [%hint Bring den Königsläufer ins Spiel.] }
-7... d5 { Schwarz greift e4 an. Droht: dxe4. [%cal Rd5e4] }
-8. exd5 { Du tauschst und öffnest die e-Linie. Droht: De2+. [%cal Gd1e2] [%hint Öffne das Zentrum mit einem Schlag.] }
-8... cxd5 { Schwarz nimmt zurück. }
-9. O-O { Dein König ist sicher. Droht: Te1+. [%cal Gf1e1] [%hint Sichere den König und aktiviere den Turm.] }
-9... O-O { Schwarz ist sicher. }
-10. Bg5 { Dein Läufer fesselt den Sf6 und erhöht den Druck. [%cal Gc1g5,Gg5f6] [%hint Entwickle den Läufer mit Druck auf den Springer.] }
-10... c6 { Schwarz stützt d5. }
-( 10... h6? { 11.Lxf6 Dxf6 12.Sxd5 gewinnt den Bauern. Schwarz muss ihn mit 10...c6 decken. [%cal Rg5f6] } )
-11. Qf3 { Die Dame erhöht den Druck auf den gefesselten Sf6. [%cal Gd1f3] [%hint Aktiviere die Dame mit Druck auf den Springer.] }
-11... Bd6 { Schwarz schaut nach h2. }
-12. Rae1 { Der Turm besetzt die offene e-Linie. [%cal Ga1e1] [%hint Besetze eine offene Linie mit dem Turm.] }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer. Gleich folgt d4. [%hint Womit nimmst du Raum und öffnest zwei Figuren?] }
+1... e5 { Schwarz hält in der Mitte dagegen. }
+2. Nf3 { Du greifst e5 an und machst zugleich d4 möglich. [%cal Gf3e5,Gd2d4] [%hint Greif e5 an und hilf deinem nächsten Bauernstoß.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. d4 { Du öffnest sofort die Mitte, statt erst lange vorzubereiten. Das bringt dir Raum und offene Linien. [%cal Gd4e5] [%hint Welcher Stoß fordert e5 sofort heraus?] }
+3... exd4 { Schwarz muss Farbe bekennen und schlägt. }
+4. Nxd4 { Dein Springer steht mitten auf dem Brett. Genau ihn wird Schwarz jetzt angreifen. [%cal Gd4c6,Gd4f5] [%csl Yd4] [%hint Hol den Bauern zurück und zentralisiere eine Figur.] }
+( 4. Qxd4?? { 4...Sxd4 5.Sxd4, und du hast die Dame für einen Springer gegeben. Nimm mit dem Springer. [%cal Rc6d4] } )
+4... Nf6 { Statt d4 anzugreifen, zielt Schwarz auf e4. [%cal Rf6e4] }
+5. Nc3 { Du deckst e4 und entwickelst. Der Sd4 darf stehen bleiben. [%cal Gc3e4] [%hint e4 hängt. Welche Entwicklung schützt ihn?] }
+( 5. e5? { Zu früh: 5...Sxe5, denn dein Bauer ist ungedeckt und der Sc6 lebt noch. [%cal Rc6e5] } )
+5... Bb4 { Schwarz fesselt den Sc3: Der Verteidiger von e4 ist lahm. [%cal Rb4c3,Rf6e4] }
+6. Nxc6 { Du tauschst jetzt, denn nach ...bxc6 kommt Ld3 ohne Gefahr für d4. [%cal Gd4c6,Gf1d3] [%hint Dein Läufer will nach d3. Welche Figur steht der Dame im Weg?] }
+( 6. Bd3?? { Der Läufer verstellt deiner Dame den Weg nach d4: 6...Sxd4 gewinnt den Springer. [%cal Rc6d4] } )
+6... bxc6 { Schwarz bekommt die b-Linie und will mit ...d5 die Mitte. [%cal Rd7d5] }
+7. Bd3 { Der Läufer deckt e4 und schaut zum Königsflügel. [%cal Gd3e4,Gd3h7] [%hint Stütze e4 mit dem Königsläufer.] }
+7... d5 { Schwarz schlägt in der Mitte zurück. [%cal Rd5e4] }
+8. exd5 { Du tauschst, bevor e4 wackelt. Danach ist die e-Linie offen. [%cal Ge4d5] [%hint Wie löst du die Spannung zu deinen Gunsten?] }
+8... cxd5 { Schwarz nimmt zurück und hat den Zentrumsbauern. }
+9. O-O { Erst den König in Sicherheit, dann kommt der Turm auf die e-Linie. [%cal Gf1e1] [%hint Die Mitte ist offen. Was braucht dein König?] }
+9... O-O { Auch Schwarz rochiert. }
+10. Bg5 { Du fesselst den Sf6, der d5 deckt. [%cal Gg5f6,Gc3d5] [%hint Welche schwarze Figur schützt d5? Fessle sie.] }
+10... c6 { Schwarz braucht den Bauern als zweiten Verteidiger von d5. [%cal Rc6d5] }
+( 10... h6? { 11.Lxf6 Dxf6 12.Sxd5 gewinnt den Bauern. Schwarz muss ihn mit 10...c6 decken. [%cal Gg5f6,Gc3d5] } )
+11. Qf3 { Die Dame greift den gefesselten Sf6 an und droht Lxf6 mit Bauernschaden. [%cal Gf3f6,Gg5f6] [%hint Wer kann den gefesselten Springer noch angreifen?] }
+11... Bd6 { Schwarz entwickelt den Läufer und zielt auf h2. [%cal Rd6h2] }
+12. Rae1 { Der Turm besetzt die offene e-Linie, genau dafür hast du getauscht. [%cal Ge1e8] [%hint Welche Linie ist offen? Stell einen Turm darauf.] }
+( 12. Bxf6 { Auch gut: Nach ...Dxf6 13.Dxf6 gxf6 sind die schwarzen Bauern schwach. } )
 *
