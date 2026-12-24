@@ -1,0 +1,21 @@
+[Event "Fantasy: 3...e6 4.Sc3 Sf6 5.e5 Sfd7 6.f4 c5 7.Sf3 Sc6 8.Le3 cxd4"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. f3 { Fantasy: Du deckst e4 mit einem Bauern. [%cal Gf3e4] [%hint Deck e4 mit einem Bauern.] }
+3... e6 { Schwarz stützt d5, wie im Franzosen. [%cal Re6d5] }
+4. Nc3 { Du deckst e4 noch einmal. [%cal Gc3e4] [%hint Deck e4.] }
+4... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+5. e5 { Du jagst den Springer. [%cal Ge5f6] [%hint Stoß vor.] }
+5... Nfd7 { Der Springer greift e5 an. [%cal Rd7e5] }
+6. f4 { Du stützt e5, wie im Steinitz-Franzosen. [%cal Gf4e5,Gf4f5] [%hint Stütz e5.] }
+6... c5 { Schwarz greift d4 an. [%cal Rc5d4] }
+7. Nf3 { Du deckst d4. Schwarz hat ein Tempo mit c6–c5 verloren. [%cal Gf3d4] [%hint Deck d4.] }
+7... Nc6 { Schwarz greift d4 noch einmal an. [%cal Rc6d4] }
+8. Be3 { Du deckst d4 noch einmal. [%cal Ge3d4] [%hint Deck d4 mit dem Läufer.] }
+8... cxd4 { Schwarz tauscht. [%cal Rc6d4] }
+9. Nxd4 { Dein Springer steht stark. [%cal Gd4b5] [%hint Nimm mit dem Springer.] }
+*

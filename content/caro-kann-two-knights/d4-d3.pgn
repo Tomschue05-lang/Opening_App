@@ -1,0 +1,19 @@
+[Event "Two Knights: 3...d4 4.Se2 d3 5.Sc3 Sf6 6.Lxd3 Lg4 7.h3 Lh5"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. Nf3 { Du entwickelst dich zuerst, d4 kann warten. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. Nc3 { Zweispringer-Angriff: Du deckst e4 und schaust auf d5. [%cal Gc3e4,Gc3d5] [%hint Deck e4 mit dem Springer.] }
+3... d4 { Schwarz jagt den Springer. [%cal Rd4c3] }
+4. Ne2 { Der Springer greift d4 an. [%cal Ge2d4,Gf3d4] [%hint Greif d4 an.] }
+4... d3 { Schwarz opfert einen Bauern, um dich einzusperren. [%cal Rd3e2] }
+5. Nc3 { Der Springer geht zurück, der Bauer d3 läuft nicht weg. [%cal Gf1d3] [%hint Gib dem Läufer f1 den Weg frei.] }
+5... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+6. Bxd3 { Du holst den Bauern und entwickelst dich. [%cal Ge1g1] [%hint Nimm mit dem Läufer.] }
+6... Bg4 { Schwarz fesselt den Springer. [%cal Rg4f3] }
+7. h3 { Du fragst den Läufer. [%cal Gh3g4] [%hint Frag den Läufer.] }
+7... Bh5 { Schwarz behält die Fesselung. [%cal Rh5f3] }
+8. g4 { Du brichst die Fesselung und jagst weiter. [%cal Gg4h5,Gg4g5] [%hint Jag den Läufer.] }
+*

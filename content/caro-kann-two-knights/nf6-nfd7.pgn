@@ -1,0 +1,19 @@
+[Event "Two Knights: 3...Sf6 4.e5 Sfd7 5.e6 fxe6 6.d4 Sf6 7.Se5 Sbd7"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. Nf3 { Du entwickelst dich zuerst, d4 kann warten. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. Nc3 { Zweispringer-Angriff: Du deckst e4 und schaust auf d5. [%cal Gc3e4,Gc3d5] [%hint Deck e4 mit dem Springer.] }
+3... Nf6 { Schwarz greift e4 noch einmal an. [%cal Rf6e4] }
+4. e5 { Du jagst den Springer. [%cal Ge5f6] [%hint Stoß vor.] }
+4... Nfd7 { Der Springer sperrt den Läufer c8. [%cal Rd7e5] }
+5. e6 { Bauernopfer: Du zerstörst seine Bauernstellung. [%cal Ge6f7] [%hint Opfere den e-Bauern.] }
+5... fxe6 { Schwarz nimmt. [%cal Re6e5] }
+6. d4 { Du hältst ...e5 auf. [%cal Gd4e5] [%hint Verhindere ...e5.] }
+6... Nf6 { Schwarz macht d7 frei. [%cal Rf6e4] }
+7. Ne5 { Dein Springer steht unangreifbar. [%cal Ge5g6,Gf1d3] [%hint Besetz das starke Feld.] }
+7... Nbd7 { Schwarz will den Springer tauschen. [%cal Rd7e5] }
+8. h4 { Du bringst den Turm über die h-Linie ins Spiel. [%cal Gh4h5,Gh1h3] [%hint Greif am Königsflügel an.] }
+*

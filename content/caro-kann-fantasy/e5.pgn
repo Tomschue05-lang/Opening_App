@@ -1,0 +1,18 @@
+[Event "Fantasy: 3...e5 4.dxe5 Lc5 5.Sc3 Db6 6.Sa4 Lf2+"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. f3 { Fantasy: Du deckst e4 mit einem Bauern. [%cal Gf3e4] [%hint Deck e4 mit einem Bauern.] }
+3... e5 { Schwarz opfert einen Bauern für Angriff. [%cal Re5d4] }
+4. dxe5 { Du nimmst an. [%cal Ge4d5] [%hint Nimm auf e5.] }
+4... Bc5 { Der Läufer schaut auf f2 und g1. [%cal Rc5g1] }
+5. Nc3 { Du entwickelst dich und greifst d5 an. [%cal Gc3d5] [%hint Entwickle dich.] }
+5... Qb6 { Schwarz droht auf g1 und f2. [%cal Rb6f2,Rc5g1] }
+6. Na4 { Gabel: Du greifst Dame und Läufer an. [%cal Ga4b6,Ga4c5] [%hint Gabel zwei Figuren.] }
+( 6. exd5? { ...Lxg1 kostet dich den Springer. [%cal Rc5g1] } )
+6... Bf2+ { Schwarz rettet sich mit Schach. [%cal Rf2e1] }
+7. Ke2 { Der König greift den Läufer an, die Dame hängt noch. [%cal Ga4b6,Ge2f2] [%hint Geh aus dem Schach.] }
+*

@@ -1,0 +1,21 @@
+[Event "Two Knights: 3...dxe4 4.Sxe4 Lf5 5.Sg3 Lg6 6.h4 Sf6 7.h5 Le4 8.Sxe4 Sxe4"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. Nf3 { Du entwickelst dich zuerst, d4 kann warten. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. Nc3 { Zweispringer-Angriff: Du deckst e4 und schaust auf d5. [%cal Gc3e4,Gc3d5] [%hint Deck e4 mit dem Springer.] }
+3... dxe4 { Schwarz tauscht. [%cal Rg8f6] }
+4. Nxe4 { Dein Springer steht in der Mitte. [%cal Ge4d6] [%hint Nimm zurück.] }
+4... Bf5 { Wie nach 3.d4, aber hier ist es ein Fehler. [%cal Rf5e4] }
+5. Ng3 { Du jagst den Läufer. [%cal Gg3f5] [%hint Greif den Läufer an.] }
+5... Bg6 { Der Läufer weicht aus. [%cal Rg6c2] }
+6. h4 { Du drohst, ihn mit h5 zu fangen. [%cal Gh4h5] [%hint Jag den Läufer mit dem h-Bauern.] }
+6... Nf6 { Schwarz hält h5 auf, aber nicht lange. [%cal Rf6h5] }
+7. h5 { Der Läufer hat nur noch e4. [%cal Gh5g6] [%hint Stoß trotzdem vor.] }
+7... Be4 { Schwarz rettet den Läufer. [%cal Re4f3] }
+8. Nxe4 { Du nimmst das Läuferpaar. [%cal Ge4f6] [%hint Nimm den Läufer.] }
+8... Nxe4 { Schwarz nimmt zurück. [%cal Re4f2] }
+9. d4 { Du hast Läuferpaar, Mitte und Raum. [%cal Gf1d3] [%hint Besetz die Mitte.] }
+*

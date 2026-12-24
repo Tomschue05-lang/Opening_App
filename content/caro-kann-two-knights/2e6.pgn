@@ -1,0 +1,15 @@
+[Event "Two Knights: 2...e6 3.d4 d5 4.Sc3 Lb4 5.e5 c5"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. Nf3 { Du entwickelst dich zuerst, d4 kann warten. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+2... e6 { Schwarz geht in den Franzosen. [%cal Rd7d5] }
+3. d4 { Du besetzt die Mitte. [%cal Gd4e5] [%hint Besetz die Mitte.] }
+3... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+4. Nc3 { Du deckst e4. [%cal Gc3e4] [%hint Deck e4.] }
+4... Bb4 { Schwarz fesselt den Springer. [%cal Rb4c3] }
+5. e5 { Du nimmst Raum. [%cal Ge5d6] [%hint Stoß vor.] }
+5... c5 { Schwarz greift d4 an. [%cal Rc5d4] }
+6. a3 { Du fragst den Läufer. [%cal Ga3b4] [%hint Frag den Läufer.] }
+*

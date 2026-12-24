@@ -1,0 +1,19 @@
+[Event "Fantasy: 4...g6 5.Sf3 Lg7 6.Lc4 Sf6 7.e5 Sd5"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. f3 { Fantasy: Du deckst e4 mit einem Bauern. [%cal Gf3e4] [%hint Deck e4 mit einem Bauern.] }
+3... dxe4 { Schwarz tauscht in der Mitte. [%cal Re4f3] }
+4. fxe4 { Dir gehört die Mitte und die f-Linie. [%cal Ge4e5,Gd4d5] [%hint Nimm mit dem Bauern.] }
+4... g6 { Schwarz will den Läufer nach g7 stellen. [%cal Rf8g7] }
+5. Nf3 { Du deckst d4. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
+5... Bg7 { Der Läufer greift d4 an. [%cal Rg7d4] }
+6. Bc4 { Du zielst auf f7. [%cal Gc4f7] [%hint Ziel auf f7.] }
+6... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+7. e5 { Du jagst den Springer. [%cal Ge5f6] [%hint Stoß vor.] }
+7... Nd5 { Der Springer steht in der Mitte. [%cal Rd5b6] }
+8. O-O { Du rochierst, f7 bleibt unter Druck. [%cal Gf1f7,Gc4d5] [%hint Rochiere.] }
+*

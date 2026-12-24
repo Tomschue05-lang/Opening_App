@@ -1,0 +1,27 @@
+[Event "Fantasy: 5...exd4 6.Lc4 Sf6 7.0-0 Le7 8.Sg5 0-0 9.Sxf7 Txf7 10.Lxf7+ Kxf7"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. f3 { Fantasy: Du deckst e4 mit einem Bauern. [%cal Gf3e4] [%hint Deck e4 mit einem Bauern.] }
+3... dxe4 { Schwarz tauscht in der Mitte. [%cal Re4f3] }
+4. fxe4 { Dir gehört die Mitte und die f-Linie. [%cal Ge4e5,Gd4d5] [%hint Nimm mit dem Bauern.] }
+4... e5 { Schwarz greift die Mitte sofort an. [%cal Re5d4] }
+5. Nf3 { Du entwickelst dich. Auf dxe5 käme ...Dh4+. [%cal Gf3e5] [%hint Nimm nicht, entwickle dich.] }
+( 5. dxe5? { ...Dh4+ gewinnt den Bauern e4 mit Schach. [%cal Rd8h4] } )
+5... exd4 { Schwarz nimmt den Bauern und öffnet dir Linien. [%cal Rd4d3] }
+6. Bc4 { Maróczy-Gambit: Entwicklung statt Bauer. [%cal Gc4f7] [%hint Ziel auf f7.] }
+( 6. Nxd4? { ...Dh4+ gewinnt den Bauern e4. [%cal Rd8h4] } )
+6... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+7. O-O { Du lässt e4 stehen, denn die e-Linie ist gefährlich. [%cal Gf1f7,Gf1e1] [%hint Rochiere.] }
+7... Be7 { Schwarz will rochieren. [%cal Re8g8] }
+8. Ng5 { Du greifst f7 zweimal an. [%cal Gg5f7,Gc4f7] [%hint Greif f7 an.] }
+8... O-O { Schwarz deckt f7. [%cal Rf8f7] }
+9. Nxf7 { Du sprengst den Königsflügel. [%cal Gf7d8] [%hint Schlag auf f7 zu.] }
+9... Rxf7 { Schwarz nimmt. [%cal Rf7f6] }
+10. Bxf7+ { Du holst den Turm. [%cal Gf7g8] [%hint Nimm den Turm.] }
+10... Kxf7 { Schwarz nimmt. }
+11. e5 { Der Springer ist gegen den König gefesselt, er geht verloren. [%cal Ge5f6,Gf1f7] [%hint Greif den gefesselten Springer an.] }
+*

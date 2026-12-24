@@ -1,0 +1,21 @@
+[Event "Two Knights: 3...Sf6 4.e5 Se4 5.Se2 Db6 6.d4 e6 7.Sfg1 f6 8.f3 Sg5"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. Nf3 { Du entwickelst dich zuerst, d4 kann warten. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. Nc3 { Zweispringer-Angriff: Du deckst e4 und schaust auf d5. [%cal Gc3e4,Gc3d5] [%hint Deck e4 mit dem Springer.] }
+3... Nf6 { Schwarz greift e4 noch einmal an. [%cal Rf6e4] }
+4. e5 { Du jagst den Springer. [%cal Ge5f6] [%hint Stoß vor.] }
+4... Ne4 { Der Springer springt nach vorn. [%cal Re4c3] }
+5. Ne2 { Du lässt ihn stehen und nimmst ihm die Felder. [%cal Gd2d3] [%hint Tausch nicht, jag ihn später.] }
+5... Qb6 { Schwarz greift f2 an. [%cal Rb6f2] }
+6. d4 { Du sperrst die Diagonale. [%cal Gd4c5] [%hint Sperr die Diagonale nach f2.] }
+6... e6 { Schwarz bereitet ...c5 vor. [%cal Rc6c5] }
+7. Nfg1 { Ein guter Rückzug: Jetzt droht f3. [%cal Gf2f3] [%hint Mach dem f-Bauern Platz.] }
+7... f6 { Schwarz macht dem Springer Platz. [%cal Rf6e5] }
+8. f3 { Du jagst den Springer. [%cal Gf3e4] [%hint Jag den Springer.] }
+8... Ng5 { Der Springer findet ein Feld. [%cal Rg5f7] }
+9. a4 { Du gewinnst Raum, bald kommt a5. [%cal Ga4a5] [%hint Jag die Dame.] }
+*

@@ -1,0 +1,19 @@
+[Event "Two Knights: 3...d4 4.Se2 c5 5.c3 d3 6.Sf4 c4 7.Da4+ Sc6"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. Nf3 { Du entwickelst dich zuerst, d4 kann warten. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. Nc3 { Zweispringer-Angriff: Du deckst e4 und schaust auf d5. [%cal Gc3e4,Gc3d5] [%hint Deck e4 mit dem Springer.] }
+3... d4 { Schwarz jagt den Springer. [%cal Rd4c3] }
+4. Ne2 { Der Springer greift d4 an. [%cal Ge2d4,Gf3d4] [%hint Greif d4 an.] }
+4... c5 { Schwarz deckt d4 mit einem zweiten Bauernzug. [%cal Rc5d4] }
+5. c3 { Du greifst die Kette an. [%cal Gc3d4] [%hint Greif d4 noch einmal an.] }
+5... d3 { Schwarz sperrt deine Entwicklung, aber d3 ist weit weg. [%cal Rd3e2] }
+6. Nf4 { Du greifst d3 an. [%cal Gf4d3,Gf1d3] [%hint Greif d3 an.] }
+6... c4 { Schwarz deckt d3. [%cal Rc4d3] }
+7. Qa4+ { Du greifst König und c4 zugleich an. [%cal Ga4e8,Ga4c4] [%hint Finde den Doppelangriff.] }
+7... Nc6 { Schwarz blockt das Schach. [%cal Rc6e5] }
+8. Qxc4 { Du holst den Bauern, d3 fällt als Nächstes. [%cal Gc4d3,Gc4f7] [%hint Nimm auf c4.] }
+*

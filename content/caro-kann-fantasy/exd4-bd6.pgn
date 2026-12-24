@@ -1,0 +1,23 @@
+[Event "Fantasy: 5...exd4 6.Lc4 Ld6 7.0-0 Se7 8.Sg5 Dc7"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. f3 { Fantasy: Du deckst e4 mit einem Bauern. [%cal Gf3e4] [%hint Deck e4 mit einem Bauern.] }
+3... dxe4 { Schwarz tauscht in der Mitte. [%cal Re4f3] }
+4. fxe4 { Dir gehört die Mitte und die f-Linie. [%cal Ge4e5,Gd4d5] [%hint Nimm mit dem Bauern.] }
+4... e5 { Schwarz greift die Mitte sofort an. [%cal Re5d4] }
+5. Nf3 { Du entwickelst dich. Auf dxe5 käme ...Dh4+. [%cal Gf3e5] [%hint Nimm nicht, entwickle dich.] }
+( 5. dxe5? { ...Dh4+ gewinnt den Bauern e4 mit Schach. [%cal Rd8h4] } )
+5... exd4 { Schwarz nimmt den Bauern und öffnet dir Linien. [%cal Rd4d3] }
+6. Bc4 { Maróczy-Gambit: Entwicklung statt Bauer. [%cal Gc4f7] [%hint Ziel auf f7.] }
+( 6. Nxd4? { ...Dh4+ gewinnt den Bauern e4. [%cal Rd8h4] } )
+6... Bd6 { Schwarz sperrt die d-Linie. [%cal Rd6h2] }
+7. O-O { Du rochierst. [%cal Gf1f7] [%hint Rochiere.] }
+7... Ne7 { Schwarz will rochieren, deckt aber f7 nicht. [%cal Re8g8] }
+8. Ng5 { Du greifst f7 dreimal an. [%cal Gg5f7,Gf1f7] [%hint Greif f7 an.] }
+8... Qc7 { Schwarz schaut auf h2. [%cal Rc7h2] }
+9. Bxf7+ { Du nimmst mit Schach, der König kommt nicht mehr weg. [%cal Gf7e8] [%hint Nimm auf f7.] }
+*

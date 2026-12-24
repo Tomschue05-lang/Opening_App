@@ -1,0 +1,24 @@
+[Event "Two Knights: 3...dxe4 4.Sxe4 Lf5 5.Sg3 Lg6 6.h4 h6 7.Se5 Lh7 8.Dh5 g6 9.Lc4 e6"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. Nf3 { Du entwickelst dich zuerst, d4 kann warten. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. Nc3 { Zweispringer-Angriff: Du deckst e4 und schaust auf d5. [%cal Gc3e4,Gc3d5] [%hint Deck e4 mit dem Springer.] }
+3... dxe4 { Schwarz tauscht. [%cal Rg8f6] }
+4. Nxe4 { Dein Springer steht in der Mitte. [%cal Ge4d6] [%hint Nimm zurück.] }
+4... Bf5 { Wie nach 3.d4, aber hier ist es ein Fehler. [%cal Rf5e4] }
+5. Ng3 { Du jagst den Läufer. [%cal Gg3f5] [%hint Greif den Läufer an.] }
+5... Bg6 { Der Läufer weicht aus. [%cal Rg6c2] }
+6. h4 { Du drohst, ihn mit h5 zu fangen. [%cal Gh4h5] [%hint Jag den Läufer mit dem h-Bauern.] }
+6... h6 { Schwarz macht h7 frei. [%cal Rg6h7] }
+7. Ne5 { Ohne Bauer auf d4 ist e5 frei für den Springer. [%cal Ge5g6,Ge5f7] [%hint Spring nach e5.] }
+( 7. d4? { Das ist die normale Caro-Kann. Se5 nutzt den Fehler aus. [%cal Gf3e5] } )
+7... Bh7 { Schwarz rettet den Läufer. [%cal Rh7c2] }
+8. Qh5 { Du drohst Matt auf f7. [%cal Gh5f7,Ge5f7] [%hint Droh Matt auf f7.] }
+8... g6 { Schwarz jagt die Dame. [%cal Rg6h5] }
+9. Bc4 { Nimmt der Bauer die Dame, setzt Lxf7 matt. [%cal Gc4f7,Gh5f7] [%hint Greif f7 noch einmal an.] }
+9... e6 { Schwarz sperrt die Diagonale. [%cal Re6d5] }
+10. Qe2 { Der Läufer h7 bleibt eingesperrt. [%cal Ge5f7,Ge2e6] [%hint Zieh die Dame zurück.] }
+*

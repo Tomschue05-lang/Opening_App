@@ -1,0 +1,21 @@
+[Event "Two Knights: 3...Lg4 4.h3 Lxf3 5.Dxf3 e6 6.d4 Sf6 7.Ld3 Lb4 8.e5 Sfd7"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. Nf3 { Du entwickelst dich zuerst, d4 kann warten. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. Nc3 { Zweispringer-Angriff: Du deckst e4 und schaust auf d5. [%cal Gc3e4,Gc3d5] [%hint Deck e4 mit dem Springer.] }
+3... Bg4 { Schwarz fesselt den Springer. [%cal Rg4f3] }
+4. h3 { Du fragst den Läufer sofort. [%cal Gh3g4] [%hint Frag den Läufer.] }
+4... Bxf3 { Schwarz gibt das Läuferpaar. [%cal Rd5e4] }
+5. Qxf3 { Deine Dame steht aktiv. [%cal Gf3f7] [%hint Nimm mit der Dame.] }
+5... e6 { Schwarz stützt d5 und sichert f7. [%cal Re6d5] }
+6. d4 { Du besetzt die Mitte. [%cal Gd4e5] [%hint Besetz die Mitte.] }
+6... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+7. Bd3 { Du deckst e4 und bereitest die Rochade vor. [%cal Gd3e4,Ge1g1] [%hint Entwickle den Läufer.] }
+7... Bb4 { Schwarz fesselt den Springer, lässt aber g7 allein. [%cal Rb4c3] }
+8. e5 { Du jagst den Springer. [%cal Ge5f6] [%hint Stoß vor.] }
+8... Nfd7 { Der Springer zieht zurück. [%cal Rc6c5] }
+9. O-O { Du rochierst, danach greift Dg3 oder Dg4 g7 an. [%cal Gf3g3,Gf3g4] [%hint Rochiere.] }
+*

@@ -1,0 +1,19 @@
+[Event "Two Knights: 3...d4 4.Se2 c5 5.c3 dxc3 6.bxc3 Sc6 7.d4 cxd4"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. Nf3 { Du entwickelst dich zuerst, d4 kann warten. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. Nc3 { Zweispringer-Angriff: Du deckst e4 und schaust auf d5. [%cal Gc3e4,Gc3d5] [%hint Deck e4 mit dem Springer.] }
+3... d4 { Schwarz jagt den Springer. [%cal Rd4c3] }
+4. Ne2 { Der Springer greift d4 an. [%cal Ge2d4,Gf3d4] [%hint Greif d4 an.] }
+4... c5 { Schwarz deckt d4 mit einem zweiten Bauernzug. [%cal Rc5d4] }
+5. c3 { Du greifst die Kette an. [%cal Gc3d4] [%hint Greif d4 noch einmal an.] }
+5... dxc3 { Schwarz tauscht. [%cal Rb8c6] }
+6. bxc3 { Du baust die Mitte auf. [%cal Gd2d4] [%hint Nimm zur Mitte hin.] }
+6... Nc6 { Schwarz schaut auf d4. [%cal Rc6d4] }
+7. d4 { Dir gehört die Mitte. [%cal Gd4c5] [%hint Besetz die Mitte.] }
+7... cxd4 { Schwarz tauscht. [%cal Rc6d4] }
+8. Nexd4 { Du bist besser entwickelt und schaust auf b5. [%cal Gf1b5,Gd4c6] [%hint Nimm mit dem Springer e2.] }
+*

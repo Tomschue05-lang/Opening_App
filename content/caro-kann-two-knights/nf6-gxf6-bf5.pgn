@@ -1,0 +1,21 @@
+[Event "Two Knights: 3...dxe4 4.Sxe4 Sf6 5.Sxf6+ gxf6 6.d4 Lf5 7.Ld3 Lxd3 8.Dxd3 e6"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. Nf3 { Du entwickelst dich zuerst, d4 kann warten. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. Nc3 { Zweispringer-Angriff: Du deckst e4 und schaust auf d5. [%cal Gc3e4,Gc3d5] [%hint Deck e4 mit dem Springer.] }
+3... dxe4 { Schwarz tauscht. [%cal Rg8f6] }
+4. Nxe4 { Dein Springer steht in der Mitte. [%cal Ge4d6] [%hint Nimm zurück.] }
+4... Nf6 { Schwarz greift den Springer an. [%cal Rf6e4] }
+5. Nxf6+ { Du verdoppelst die Bauern. [%cal Gd2d4] [%hint Tausch mit Schach.] }
+5... gxf6 { Schwarz behält die Mitte, der König wird unsicher. [%cal Rh8g8] }
+6. d4 { Du besetzt die Mitte. [%cal Gd4d5] [%hint Besetz die Mitte.] }
+6... Bf5 { Schwarz entwickelt den Läufer. [%cal Rf5c2] }
+7. Bd3 { Du bietest Tausch an. [%cal Gd3f5] [%hint Biete den Läufertausch an.] }
+7... Bxd3 { Schwarz tauscht. [%cal Rb8d7] }
+8. Qxd3 { Deine Dame steht aktiv. [%cal Gd3b3] [%hint Nimm mit der Dame.] }
+8... e6 { Schwarz öffnet den Läufer f8. [%cal Rb8d7] }
+9. O-O { Dein König steht sicher, seiner nicht. [%cal Gf1e1,Gc2c4] [%hint Rochiere.] }
+*

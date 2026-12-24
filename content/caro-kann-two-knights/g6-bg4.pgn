@@ -1,0 +1,19 @@
+[Event "Two Knights: 2...d5 3.Sc3 g6 4.d4 Lg4 5.h3 Lxf3 6.Dxf3 dxe4 7.Sxe4 Dxd4"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. Nf3 { Du entwickelst dich zuerst, d4 kann warten. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. Nc3 { Zweispringer-Angriff: Du deckst e4 und schaust auf d5. [%cal Gc3e4,Gc3d5] [%hint Deck e4 mit dem Springer.] }
+3... g6 { Schwarz will den Läufer nach g7 stellen. [%cal Rf8g7] }
+4. d4 { Du besetzt die Mitte. [%cal Gd4e5] [%hint Besetz die Mitte.] }
+4... Bg4 { Schwarz fesselt den Springer. [%cal Rg4f3] }
+5. h3 { Du fragst den Läufer. [%cal Gh3g4] [%hint Frag den Läufer.] }
+5... Bxf3 { Schwarz gibt das Läuferpaar. [%cal Rd5e4] }
+6. Qxf3 { Deine Dame steht aktiv. [%cal Gf3f7] [%hint Nimm mit der Dame.] }
+6... dxe4 { Schwarz tauscht. [%cal Rd8d4] }
+7. Nxe4 { Du opferst d4 für Tempo. [%cal Ge4d6] [%hint Nimm mit dem Springer.] }
+7... Qxd4 { Schwarz nimmt den Bauern. [%cal Rd4b2] }
+8. Bd2 { Du bereitest Lc3 und 0-0-0 vor. [%cal Gd2c3,Ge1c1] [%hint Entwickle mit Tempo-Idee.] }
+*

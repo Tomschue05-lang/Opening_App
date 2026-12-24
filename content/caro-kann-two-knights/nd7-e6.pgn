@@ -1,0 +1,19 @@
+[Event "Two Knights: 3...dxe4 4.Sxe4 Sd7 5.De2 e6 6.d4 Sgf6 7.Lg5 Dc7"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. Nf3 { Du entwickelst dich zuerst, d4 kann warten. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. Nc3 { Zweispringer-Angriff: Du deckst e4 und schaust auf d5. [%cal Gc3e4,Gc3d5] [%hint Deck e4 mit dem Springer.] }
+3... dxe4 { Schwarz tauscht. [%cal Rg8f6] }
+4. Nxe4 { Dein Springer steht in der Mitte. [%cal Ge4d6] [%hint Nimm zurück.] }
+4... Nd7 { Schwarz bereitet ...Sgf6 vor. [%cal Rg8f6] }
+5. Qe2 { Eine Falle: Die Dame schaut auf den König. [%cal Ge2e7] [%hint Stell die Dame auf die e-Linie.] }
+5... e6 { Schwarz deckt d6 mit dem Läufer. [%cal Rf8d6] }
+6. d4 { Du besetzt die Mitte. [%cal Gd4d5] [%hint Besetz die Mitte.] }
+6... Ngf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+7. Bg5 { Du fesselst den Springer. [%cal Gg5f6] [%hint Fessle den Springer.] }
+7... Qc7 { Schwarz löst die Fesselung. [%cal Rc7f4] }
+8. O-O-O { Dein Turm steht auf der d-Linie. [%cal Gd1d4] [%hint Rochiere lang.] }
+*

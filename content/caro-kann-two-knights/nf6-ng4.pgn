@@ -1,0 +1,19 @@
+[Event "Two Knights: 3...Sf6 4.e5 Sg4 5.d4 f6 6.h3 Sh6 7.Lxh6 gxh6"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. Nf3 { Du entwickelst dich zuerst, d4 kann warten. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. Nc3 { Zweispringer-Angriff: Du deckst e4 und schaust auf d5. [%cal Gc3e4,Gc3d5] [%hint Deck e4 mit dem Springer.] }
+3... Nf6 { Schwarz greift e4 noch einmal an. [%cal Rf6e4] }
+4. e5 { Du jagst den Springer. [%cal Ge5f6] [%hint Stoß vor.] }
+4... Ng4 { Der Springer geht auf ein unsicheres Feld. [%cal Rg4e5] }
+5. d4 { Du stützt e5. [%cal Gd4e5] [%hint Stütz e5.] }
+5... f6 { Schwarz macht f7 frei. [%cal Rf6e5] }
+6. h3 { Du jagst den Springer. [%cal Gh3g4] [%hint Jag den Springer.] }
+6... Nh6 { Am Rand steht er schlecht. [%cal Rh6f7] }
+7. Bxh6 { Du zerstörst seine Königsstellung. [%cal Gh6g7] [%hint Nimm den Springer.] }
+7... gxh6 { Schwarz nimmt. [%cal Rf6e5] }
+8. exf6 { Du öffnest die e-Linie gegen den König. [%cal Gf6e7,Gf1d3] [%hint Nimm auf f6.] }
+*

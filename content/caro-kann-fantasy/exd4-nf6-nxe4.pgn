@@ -1,0 +1,24 @@
+[Event "Fantasy: 5...exd4 6.Lc4 Sf6 7.0-0 Sxe4 8.Te1 Le7"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. f3 { Fantasy: Du deckst e4 mit einem Bauern. [%cal Gf3e4] [%hint Deck e4 mit einem Bauern.] }
+3... dxe4 { Schwarz tauscht in der Mitte. [%cal Re4f3] }
+4. fxe4 { Dir gehört die Mitte und die f-Linie. [%cal Ge4e5,Gd4d5] [%hint Nimm mit dem Bauern.] }
+4... e5 { Schwarz greift die Mitte sofort an. [%cal Re5d4] }
+5. Nf3 { Du entwickelst dich. Auf dxe5 käme ...Dh4+. [%cal Gf3e5] [%hint Nimm nicht, entwickle dich.] }
+( 5. dxe5? { ...Dh4+ gewinnt den Bauern e4 mit Schach. [%cal Rd8h4] } )
+5... exd4 { Schwarz nimmt den Bauern und öffnet dir Linien. [%cal Rd4d3] }
+6. Bc4 { Maróczy-Gambit: Entwicklung statt Bauer. [%cal Gc4f7] [%hint Ziel auf f7.] }
+( 6. Nxd4? { ...Dh4+ gewinnt den Bauern e4. [%cal Rd8h4] } )
+6... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+7. O-O { Du lässt e4 stehen, denn die e-Linie ist gefährlich. [%cal Gf1f7,Gf1e1] [%hint Rochiere.] }
+7... Nxe4 { Schwarz öffnet die e-Linie gegen seinen König. [%cal Re4f2] }
+8. Re1 { Du fesselst den Springer. [%cal Ge1e4,Ge1e8] [%hint Fessle den Springer.] }
+( 8. Bxf7+? { Das bringt wenig: Te1 gewinnt den Springer ohne Risiko. } )
+8... Be7 { Schwarz sperrt die e-Linie. [%cal Re8g8] }
+9. Rxe4 { Du hast eine Figur gewonnen. [%cal Ge4d4] [%hint Nimm den Springer.] }
+*

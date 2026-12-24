@@ -1,0 +1,22 @@
+[Event "Fantasy: 5...Lg4 6.Lc4 Lxf3 7.Dxf3 Sf6 8.dxe5 Da5+"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. f3 { Fantasy: Du deckst e4 mit einem Bauern. [%cal Gf3e4] [%hint Deck e4 mit einem Bauern.] }
+3... dxe4 { Schwarz tauscht in der Mitte. [%cal Re4f3] }
+4. fxe4 { Dir gehört die Mitte und die f-Linie. [%cal Ge4e5,Gd4d5] [%hint Nimm mit dem Bauern.] }
+4... e5 { Schwarz greift die Mitte sofort an. [%cal Re5d4] }
+5. Nf3 { Du entwickelst dich. Auf dxe5 käme ...Dh4+. [%cal Gf3e5] [%hint Nimm nicht, entwickle dich.] }
+( 5. dxe5? { ...Dh4+ gewinnt den Bauern e4 mit Schach. [%cal Rd8h4] } )
+5... Bg4 { Schwarz fesselt den Springer. [%cal Rg4f3] }
+6. Bc4 { Du zielst auf f7. [%cal Gc4f7] [%hint Ziel auf f7.] }
+6... Bxf3 { Schwarz tauscht und gibt f7 preis. [%cal Rf3d1] }
+7. Qxf3 { Dame und Läufer zielen auf f7. [%cal Gf3f7,Gc4f7] [%hint Nimm mit Matt-Drohung.] }
+7... Nf6 { Schwarz sperrt die f-Linie. [%cal Rf6e4] }
+8. dxe5 { Du gewinnst einen Bauern und jagst den Springer. [%cal Ge5f6] [%hint Nimm auf e5.] }
+8... Qa5+ { Schwarz greift e5 mit Schach an. [%cal Ra5e1,Ra5e5] }
+9. Nc3 { Du entwickelst dich, der Springer f6 hängt noch. [%cal Ge5f6] [%hint Stell den Springer dazwischen.] }
+*
