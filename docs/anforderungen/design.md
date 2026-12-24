@@ -165,6 +165,7 @@ Wunsch des Nutzers: Konzepte und Linien sollen sich **ganz einfach lernen lassen
 - **Markierte Felder als abgerundeter Rahmen mit leichter Füllung** („Box im Feld“); am 19.12.2026 ersetzt durch vollflächig gefärbte Felder (10.7).
 - **Zugvorschau in den Variationszeilen** der Opening-Seite („… 11.Ld2 Sgf6 12.0-0-0“); am 19.12.2026 vom Nutzer als unnötig entfernt (3.2, Task H3). Die Suche findet Variationen weiter über ihre Züge. Seit 10.16 stehen nur die Züge, die eine Variation ausmachen, klein unter dem Namen.
 - **Mini-Bretter auf den Kacheln der Startseite** (Stellung des Openings als kleines Brett, Task E4); am 20.12.2026 vom Nutzer wieder entfernt: Man erkennt das Opening am Namen, die Bilder helfen nicht. Gilt weiter für die Liste. Im Repertoire-Baum sind sie gewollt, weil sie dort die nächste Stellung zeigen (10.16).
+- **Fortschrittsbalken auf den Karten im Repertoire-Baum** (grüne Linie am unteren Rand, X1); am 24.12.2026 vom Nutzer entfernt (Task X5). Die Zahl der gelösten Variationen bleibt, ebenso der Balken in der Liste (`#/liste`).
 - **Zoom des Bretts im Repertoire-Baum** (kleines Brett wächst zum großen und zurück, Karten fächern sich auf; X1, entfernt mit X4): anstrengend anzusehen und ohne Nutzen.
 
 ### 10.12 Offen ⬜
