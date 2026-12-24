@@ -1,32 +1,104 @@
-> Fessle den Sc3, tausche ihn gegen den Läufer, wenn es sich lohnt, und kämpfe mit ...d5 oder ...c5 um das Zentrum.
+> Alles dreht sich um e4: Du fesselst den Sc3, gibst notfalls den Läufer für Doppelbauern und greifst dann c4 an.
 
-## Die Idee
-Nach 3...Lb4 fesselst du den Sc3 und kontrollierst e4. Sofortiges 4.e4 kostet Weiß deshalb nach ...Sxe4 einen Bauern. Oft tauschst du auf c3 und lässt Weiß Doppelbauern.
+## 1. Die Fesselung
+3...Lb4 legt den Sc3 lahm. Er kann e4 nicht mehr verteidigen.
 
 ```brett
 züge: 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4
-pfeile: [%cal Gb4c3,Gb4e1] [%csl Ye4]
+pfeile: [%cal Gb4c3,Gf6e4] [%csl Ye4]
 seite: schwarz
-text: 3...Lb4: Fesselung des Sc3, Kontrolle über e4.
+text: Sf6 und Lb4 halten zusammen e4.
 ```
 
-## Bauernhebel
-- **...d5**: besetzt das Zentrum und öffnet den Läufer c8.
-- **...c5**: greift d4 an, besonders gegen 4.e3.
-- **...e5**: nach ...d6 ein starkes Zentrum.
-- Weiß spielt **e4** und **a3**, um das Läuferpaar zu bekommen.
+### Was wäre, wenn Weiß trotzdem 4.e4 zieht?
+Dann schlägst du zu, denn der Sc3 darf nicht zurückschlagen.
+
+```brett
+züge: 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.e4 Nxe4
+pfeile: [%cal Gb4c3]
+seite: schwarz
+text: Der Sc3 ist gefesselt, e4 ist weg.
+```
+
+## 2. Läufer gegen Doppelbauern
+Du gibst das Läuferpaar. Dafür bekommt Weiß zwei c-Bauern, die sich nicht decken können.
+
+```brett
+züge: 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.a3 Bxc3+ 5.bxc3 c5
+pfeile: [%cal Gc5d4] [%csl Gc3,Gc4]
+seite: schwarz
+text: c5 legt c4 fest.
+```
+
+## 3. Die Mitte schließen
+Mit ...d6 und ...e5 hat sein Läuferpaar wenig Platz.
+
+```brett
+züge: 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.Bg5 h6 5.Bh4 c5 6.d5 d6 7.e3 Bxc3+ 8.bxc3 e5
+pfeile: [%cal Ge5d4]
+seite: schwarz
+text: Geschlossene Stellung, Doppelbauern fest.
+```
+
+## 4. Den Bauern c4 belagern
+Der Läufer geht nach a6, der Springer nach a5. Beide zielen auf c4.
+
+```brett
+züge: 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.a3 Bxc3+ 5.bxc3 c5 6.e3 Nc6 7.Bd3 O-O 8.Ne2 b6 9.e4 Ne8 10.O-O Ba6
+pfeile: [%cal Ga6c4,Gc6a5]
+seite: schwarz
+text: Als Nächstes kommt ...Sa5.
+```
+
+## Welcher Plan wann? 4.Dc2 und 4.Se2
+Vermeidet Weiß Doppelbauern, kostet ihn das Zeit oder Platz. Dann schlägst du schnell mit ...d5 oder ...c5 zu.
+
+```brett
+züge: 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.Qc2 d5
+pfeile: [%cal Gd5e4,Gc7c5]
+seite: schwarz
+text: Sofort in die Mitte.
+```
+
+### Was wäre, wenn du in der Klassischen statt 5...Lxc3+ zurückgehst?
+Dann sperren die Bauern deinen Läufer ein.
+
+```brett
+züge: 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.Qc2 O-O 5.a3 Ba5 6.b4 Bb6 7.c5
+pfeile: [%cal Rc5b6]
+seite: schwarz
+text: Der Läufer ist gefangen.
+```
+
+## Der Zwischenzug
+Schlägt Weiß deine Dame, nimmst du zuerst seine. Erst danach geht es weiter.
+
+```brett
+züge: 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.Qc2 O-O 5.a3 Bxc3+ 6.Qxc3 b6 7.Bg5 Bb7 8.f3 h6 9.Bh4 d5 10.e3 Nbd7 11.cxd5 Nxd5 12.Bxd8 Nxc3
+pfeile: [%cal Gc3d5]
+seite: schwarz
+text: 12...Sxc3 statt sofort auf d8 zurückzuschlagen.
+```
+
+## Struktur und Hebel
+Die Hebel sind ...c5, ...d5 und ...e5. Du wählst sie nach dem weißen Aufbau.
 
 ```brett
 züge: 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.e3 O-O 5.Bd3 d5 6.Nf3 c5
 pfeile: [%cal Gc5d4,Gd5c4]
 seite: schwarz
-text: Rubinstein: ...d5 und ...c5 gegen das weiße Zentrum.
+text: Rubinstein: zwei Bauern gegen das Zentrum.
 ```
 
-## Wichtige Felder
-- **e4**: dein Springer will sich hier festsetzen.
-- **c3 und c4**: nach ...Lxc3 Ziele der weißen Doppelbauern.
-- **d4**: Ziel von ...c5 und ...Sc6.
+## Was der Gegner will
+Weiß will mit e4 und f3 ein großes Zentrum und das Läuferpaar. Jeder Tempozug dafür gibt dir Zeit.
+
+```brett
+züge: 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.f3
+pfeile: [%cal Rf3e4,Re2e4]
+seite: schwarz
+text: f3 bereitet e4 vor.
+```
 
 ## Stärken
 - Du hast klare Pläne und bekommst oft Figurenspiel.
@@ -36,10 +108,6 @@ text: Rubinstein: ...d5 und ...c5 gegen das weiße Zentrum.
 ## Schwächen
 - Du gibst oft das Läuferpaar ab.
 - Weiß bekommt manchmal ein starkes Zentrum.
-
-## Langfristige Chancen
-- Die Doppelbauern auf c3 und c4 werden schwach.
-- Du kannst mit ...Se4 und ...f5 am Königsflügel angreifen.
 
 ## Risiken
 - Zähle die Tempi: Weiß will mit e4 ein Zentrum bekommen.

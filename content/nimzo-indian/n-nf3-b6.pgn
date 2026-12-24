@@ -1,26 +1,29 @@
 [Event "Nimzo-Indian Defense: 4.Sf3 b6"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Zentrumsbauer.] }
-2. c4 { Weiß nimmt Raum und kontrolliert d5. }
-2... e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] }
-3. Nc3 { Weiß plant e4. }
-3... Bb4 { Der Läufer fesselt Sc3 und kontrolliert e4. [%cal Gb4c3,Gb4e1] [%hint Fessle den Springer und kontrolliere e4.] }
-4. Nf3 { Weiß entwickelt und kontrolliert e5. }
-4... b6 { Fianchetto für den Läufer. [%cal Gc8b7] [%hint Bereite den Läufer auf der langen Diagonale vor.] }
-5. Bg5 { Weiß fesselt den Sf6. }
-5... Bb7 { Dein Läufer drückt auf e4. [%hint Richte den Läufer auf e4.] }
+1. d4 { Weiß besetzt die Mitte und will mit c4 und e4 nachlegen. }
+1... Nf6 { Dein Springer verhindert sofort e4. Deine Bauern legst du erst später fest. [%cal Gf6e4] [%hint Weiß will e4. Wie verhinderst du das, ohne dich festzulegen?] }
+2. c4 { Weiß nimmt Raum und will mit Sc3 doch noch e4 spielen. }
+2... e6 { Der Läufer f8 soll gleich nach b4, und ...d5 wird möglich. [%cal Gf8b4] [%hint Welchen Weg braucht dein Königsläufer?] }
+3. Nc3 { Jetzt deckt ein Springer e4. Weiß droht den großen Schritt. [%cal Rc3e4] }
+3... Bb4 { Du fesselst den Sc3 an den König. So kann er e4 nicht mehr verteidigen. [%cal Gb4c3,Gf6e4] [%hint Welche Figur stützt e4, und wie legst du sie lahm?] }
+( 3... d5 { Auch gut: das Damengambit. 3...Lb4 kämpft aber um e4, ohne dich früh festzulegen. } )
+4. Nf3 { Weiß entwickelt ohne Drohung. Du darfst dir Zeit nehmen. }
+4... b6 { Dein Läufer soll nach b7 und wieder auf e4 zielen. [%cal Gc8b7] [%hint Womit kämpfst du um e4?] }
+5. Bg5 { Weiß fesselt den Sf6, damit er nicht nach e4 kommt. [%cal Rg5f6] }
+5... Bb7 { Läufer, Sf6 und die Fesselung durch Lb4 arbeiten gemeinsam gegen e4. [%cal Gb7e4] [%hint Von wo aus kontrolliert dein Läufer e4?] }
 6. e3 { Weiß öffnet dem Lf1 den Weg. }
-6... h6 { Frag den Läufer. [%hint Frag den Läufer, was er vorhat.] }
+6... h6 { Weiß muss sich entscheiden: tauschen oder zurück. [%hint Stell dem Läufer eine Frage.] }
 7. Bh4 { Weiß hält die Fesselung. }
-7... g5 { Der Bauernhebel gewinnt Raum. [%hint Gewinne Raum mit einem Flügelbauern.] }
-8. Bg3 { Der Läufer weicht aus. Se4 greift jetzt Lg3 und Sc3 an. }
-8... Ne4 { Der Springer tauscht den starken Läufer. [%cal Ge4g3] [%hint Tausche den starken Läufer mit einem Springer.] }
+7... g5 { Mit ...g5 löst du die Fesselung endgültig. Danach springt der Sf6 nach e4. [%cal Gf6e4] [%hint Wie wird dein Springer frei für e4?] }
+( 7... O-O?! { 8.Ld3, und Weiß gewinnt den Kampf um e4. } )
+8. Bg3 { Der Läufer weicht aus. }
+8... Ne4 { Der Springer greift g3 und c3 an. Genau dafür stand der Läufer auf b7. [%cal Ge4g3,Ge4c3] [%hint Auf welches Feld hast du die ganze Zeit gezielt?] }
 9. Qc2 { Weiß greift den Se4 an und deckt c3. }
-9... Bxc3+ { Du tauschst den Läufer gegen den Springer. [%hint Tausche den Läufer gegen den Springer.] }
-10. bxc3 { Weiß nimmt zurück und hat Doppelbauern. [%csl Gc3,Gc4] }
-10... d6 { Ein Bauer deckt e5. [%hint Stütze e5 mit einem Bauern.] }
-11. Bd3 { Weiß greift den Se4 an. Droht: Lxe4. [%cal Rd3e4] }
-11... f5 { Dein Bauer deckt den Se4 ein zweites Mal und gewinnt Raum. [%cal Gf5e4] [%hint Deck den angegriffenen Springer mit einem Bauern.] }
+9... Bxc3+ { Jetzt tauschen: Weiß muss mit dem Bauern nehmen und bekommt Doppelbauern. [%hint Wann bringt der Tausch auf c3 Doppelbauern?] }
+10. bxc3 { Weiß hat Doppelbauern, aber das Läuferpaar. }
+10... d6 { d6 kontrolliert e5 und macht d7 für den Springer frei. [%cal Gd6e5] [%hint Halte das Zentrum, ohne deinen Springer zu stören.] }
+11. Bd3 { Weiß greift den Se4 an. [%cal Rd3e4] }
+11... f5 { Der f-Bauer deckt den Se4, so bleibt dein stärkster Posten stehen. [%cal Gf5e4] [%hint Wie hältst du den Springer auf e4?] }
+( 11... Nxc3?? { 12.Dxc3: Die Dame c2 schlägt zurück, der Springer ist weg. } )
 *

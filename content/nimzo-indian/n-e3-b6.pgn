@@ -1,18 +1,23 @@
 [Event "Nimzo-Indian Defense: 4.e3 b6"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Zentrumsbauer.] }
-2. c4 { Weiß nimmt Raum und kontrolliert d5. }
-2... e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] }
-3. Nc3 { Weiß plant e4. }
-3... Bb4 { Der Läufer fesselt Sc3 und kontrolliert e4. [%cal Gb4c3,Gb4e1] [%hint Fessle den Springer und kontrolliere e4.] }
-4. e3 { Rubinstein: Weiß entwickelt ruhig und stützt d4. }
-4... b6 { Fianchetto: Lb7 oder Lc6 kommt. [%cal Gc8b7] [%hint Bereite den Läufer auf der langen Diagonale vor.] }
-5. Ne2 { Weiß vermeidet Doppelbauern auf c3. }
-5... Ba6 { Der Läufer a6 greift c4 an. [%cal Gc8a6] [%hint Greif c4 mit dem Läufer an.] }
-6. a3 { Weiß fragt den Läufer. Droht: axb4. [%cal Ra3b4] }
-6... Bxc3+ { Du tauschst auf c3 und bekommst das bessere Spiel. [%hint Tausche den Läufer gegen den Springer.] }
-7. Nxc3 { Weiß nimmt mit dem Springer zurück und hat gesunde Bauern. Droht: e4. [%cal Re3e4] }
-7... d5 { Dein Bauer besetzt die Mitte. [%cal Gd7d5] [%hint Besetze das Zentrum.] }
+1. d4 { Weiß besetzt die Mitte und will mit c4 und e4 nachlegen. }
+1... Nf6 { Dein Springer verhindert sofort e4. Deine Bauern legst du erst später fest. [%cal Gf6e4] [%hint Weiß will e4. Wie verhinderst du das, ohne dich festzulegen?] }
+2. c4 { Weiß nimmt Raum und will mit Sc3 doch noch e4 spielen. }
+2... e6 { Der Läufer f8 soll gleich nach b4, und ...d5 wird möglich. [%cal Gf8b4] [%hint Welchen Weg braucht dein Königsläufer?] }
+3. Nc3 { Jetzt deckt ein Springer e4. Weiß droht den großen Schritt. [%cal Rc3e4] }
+3... Bb4 { Du fesselst den Sc3 an den König. So kann er e4 nicht mehr verteidigen. [%cal Gb4c3,Gf6e4] [%hint Welche Figur stützt e4, und wie legst du sie lahm?] }
+( 3... d5 { Auch gut: das Damengambit. 3...Lb4 kämpft aber um e4, ohne dich früh festzulegen. } )
+4. e3 { Weiß stützt d4 und öffnet dem Lf1 den Weg. Er wartet ab. }
+4... b6 { Der Läufer kommt nach a6 oder b7, je nachdem, was Weiß macht. [%cal Gc8a6,Gc8b7] [%hint Bereite deinen Damenläufer vor.] }
+5. Ne2 { Der Springer deckt c3, versperrt aber dem Lf1 den Weg nach c4. [%cal Re2c3] }
+5... Ba6 { Niemand deckt c4, weil der Se2 im Weg steht. Dein Läufer greift ihn an. [%cal Ga6c4] [%hint Welchen weißen Bauern deckt gerade niemand?] }
+( 5... Bb7 { Auch gut: Der Läufer kämpft um e4. } )
+6. a3 { Weiß fragt den Läufer b4. [%cal Ra3b4] }
+6... Bxc3+ { Du tauschst, denn zurück geht es schlecht. Dann schlägst du im Zentrum zu. [%hint Wohin kann der Läufer noch? Prüfe b4.] }
+( 6... Ba5?? { 7.b4, und dein Läufer ist gefangen. } )
+7. Nxc3 { Der Springer nimmt zurück, die Bauern bleiben heil. Jetzt deckt der Lf1 c4. [%cal Rf1c4] }
+7... d5 { Jetzt greifen La6 und d5 den Bauern c4 zu zweit an. [%cal Ga6c4,Gd5c4] [%hint Wie greifst du c4 ein zweites Mal an?] }
+( 7... Bxc4?? { 8.Lxc4: Der Lf1 deckt c4 wieder, du verlierst den Läufer. } )
+( 7... O-O?! { 8.e4 holt sich die Mitte, bevor du ...d5 spielen konntest. } )
 *

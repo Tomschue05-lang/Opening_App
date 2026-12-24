@@ -1,22 +1,26 @@
 [Event "Nimzo-Indian Defense: 4.Sf3 c5 5.g3"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Zentrumsbauer.] }
-2. c4 { Weiß nimmt Raum und kontrolliert d5. }
-2... e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] }
-3. Nc3 { Weiß plant e4. }
-3... Bb4 { Der Läufer fesselt Sc3 und kontrolliert e4. [%cal Gb4c3,Gb4e1] [%hint Fessle den Springer und kontrolliere e4.] }
-4. Nf3 { Weiß entwickelt und kontrolliert e5. }
-4... c5 { Der c-Bauer greift d4 an. [%cal Gc7c5] [%hint Greif d4 mit dem Flügelbauern an.] }
-5. g3 { Weiß will den Läufer nach g2 stellen. }
-5... cxd4 { Zentrumsbauer tauschen. [%hint Tausche die Zentrumsbauern.] }
+1. d4 { Weiß besetzt die Mitte und will mit c4 und e4 nachlegen. }
+1... Nf6 { Dein Springer verhindert sofort e4. Deine Bauern legst du erst später fest. [%cal Gf6e4] [%hint Weiß will e4. Wie verhinderst du das, ohne dich festzulegen?] }
+2. c4 { Weiß nimmt Raum und will mit Sc3 doch noch e4 spielen. }
+2... e6 { Der Läufer f8 soll gleich nach b4, und ...d5 wird möglich. [%cal Gf8b4] [%hint Welchen Weg braucht dein Königsläufer?] }
+3. Nc3 { Jetzt deckt ein Springer e4. Weiß droht den großen Schritt. [%cal Rc3e4] }
+3... Bb4 { Du fesselst den Sc3 an den König. So kann er e4 nicht mehr verteidigen. [%cal Gb4c3,Gf6e4] [%hint Welche Figur stützt e4, und wie legst du sie lahm?] }
+( 3... d5 { Auch gut: das Damengambit. 3...Lb4 kämpft aber um e4, ohne dich früh festzulegen. } )
+4. Nf3 { Weiß entwickelt ohne Drohung. Du darfst dir Zeit nehmen. }
+4... c5 { Auch hier greifst du d4 an, solange der Sc3 gefesselt ist. [%cal Gc5d4] [%hint Wie setzt du d4 unter Druck?] }
+5. g3 { Weiß will den Läufer nach g2 stellen und auf d5 drücken. [%cal Rf1g2] }
+5... cxd4 { Du tauschst, so landet sein Springer auf d4, wo du ihn angreifen kannst. [%hint Kläre die Spannung im Zentrum.] }
 6. Nxd4 { Weiß nimmt zurück. }
-6... O-O { Dein König ist sicher, der Turm kommt ins Spiel. [%hint Bring den König in Sicherheit.] }
-7. Bg2 { Weiß drückt auf d5. }
-7... d5 { Dein Bauer besetzt die Mitte. [%cal Gd7d5] [%hint Besetze das Zentrum.] }
-8. cxd5 { Weiß tauscht. Droht: dxe6. [%cal Rd5e6] }
-8... Nxd5 { Der Springer schlägt zurück. [%hint Schlag zurück und bleib aktiv.] }
-9. Qb3 { Weiß greift den Sd5 und den Lb4 an. }
-9... Nc6 { Dein Springer deckt den Lb4 und greift den Sd4 an. [%cal Gc6b4,Gc6d4] [%hint Entwickle, deck den Läufer und greif d4 an.] }
+6... O-O { Erst der König. Danach öffnest du mit ...d5. [%hint Was fehlt noch, bevor du die Mitte öffnest?] }
+7. Bg2 { Weiß drückt auf d5. [%cal Rg2d5] }
+7... d5 { Weiß ist noch nicht rochiert. Jetzt öffnest du die Mitte. [%cal Gd5c4] [%hint Weiß hat noch nicht rochiert. Was nutzt du aus?] }
+8. cxd5 { Weiß tauscht. Droht: dxe6. }
+8... Nxd5 { Der Springer greift c3 an, zusammen mit dem Lb4. [%cal Gd5c3] [%hint Welcher Rückschlag erhöht den Druck auf c3?] }
+( 8... Qxd5?? { 9.Lxd5: Der Lg2 sieht bis d5, die Dame ist verloren. } )
+9. Qb3 { Weiß greift den Sd5 und den Lb4 an. [%cal Rb3d5,Rb3b4] }
+9... Nc6 { Ein Zug für zwei Aufgaben: Er deckt den Lb4 und greift den Sd4 an. [%cal Gc6b4,Gc6d4] [%hint Finde eine Deckung, die gleichzeitig angreift.] }
+( 9... Nxc3?! { 10.Dxb4 Sd5 11.Db3, und dein Druck ist verpufft. } )
+( 9... Qa5 { Auch gut: Du hältst Lb4 und Sd5 zusammen. } )
 *

@@ -1,20 +1,22 @@
 [Event "Nimzo-Indian Defense: 4.Lg5: Leningrader Variante"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Zentrumsbauer.] }
-2. c4 { Weiß nimmt Raum und kontrolliert d5. }
-2... e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] }
-3. Nc3 { Weiß plant e4. }
-3... Bb4 { Der Läufer fesselt Sc3 und kontrolliert e4. [%cal Gb4c3,Gb4e1] [%hint Fessle den Springer und kontrolliere e4.] }
-4. Bg5 { Weiß fesselt den Sf6. }
-4... h6 { Frag den Läufer. [%hint Frag den Läufer, was er vorhat.] }
+1. d4 { Weiß besetzt die Mitte und will mit c4 und e4 nachlegen. }
+1... Nf6 { Dein Springer verhindert sofort e4. Deine Bauern legst du erst später fest. [%cal Gf6e4] [%hint Weiß will e4. Wie verhinderst du das, ohne dich festzulegen?] }
+2. c4 { Weiß nimmt Raum und will mit Sc3 doch noch e4 spielen. }
+2... e6 { Der Läufer f8 soll gleich nach b4, und ...d5 wird möglich. [%cal Gf8b4] [%hint Welchen Weg braucht dein Königsläufer?] }
+3. Nc3 { Jetzt deckt ein Springer e4. Weiß droht den großen Schritt. [%cal Rc3e4] }
+3... Bb4 { Du fesselst den Sc3 an den König. So kann er e4 nicht mehr verteidigen. [%cal Gb4c3,Gf6e4] [%hint Welche Figur stützt e4, und wie legst du sie lahm?] }
+( 3... d5 { Auch gut: das Damengambit. 3...Lb4 kämpft aber um e4, ohne dich früh festzulegen. } )
+4. Bg5 { Weiß fesselt den Sf6, damit er e4 nicht nutzen kann. [%cal Rg5f6] }
+4... h6 { Weiß muss sagen, ob er tauscht oder die Fesselung hält. [%hint Stell dem Läufer eine Frage.] }
 5. Bh4 { Weiß hält die Fesselung. }
-5... c5 { Greif d4 an. [%cal Gc7c5] [%hint Greif das Zentrum mit einem Flügelbauern an.] }
-6. d5 { Weiß geht an deinem c-Bauern vorbei. }
-6... d6 { Du hältst das Zentrum und stützt e5. [%cal Gd7d6] [%hint Stütze e5 und halte das Zentrum.] }
+5... c5 { Dein c-Bauer greift d4 an. [%cal Gc5d4] [%hint Mit welchem Flügelbauern greifst du das Zentrum an?] }
+6. d5 { Weiß weicht dem Tausch aus und nimmt Raum. }
+6... d6 { d6 bereitet ...e5 vor, damit die Mitte geschlossen bleibt. [%cal Gd6e5] [%hint Wie bereitest du ...e5 vor?] }
 7. e3 { Weiß öffnet dem Lf1 den Weg. }
-7... Bxc3+ { Doppelbauern für Weiß. [%hint Tausche den Läufer und schaffe Doppelbauern.] }
+7... Bxc3+ { Jetzt Doppelbauern schaffen, bevor du die Mitte schließt. [%hint Welche Schwäche kannst du Weiß jetzt verpassen?] }
 8. bxc3 { Weiß nimmt zurück und hat Doppelbauern. [%csl Gc3,Gc4] }
-8... e5 { Du hast ein starkes Zentrum. [%cal Ge6e5] [%hint Besetze das Zentrum mit einem Bauern.] }
+8... e5 { Die Mitte ist zu: Sein Läuferpaar hat wenig Platz, c4 bleibt schwach. [%cal Ge5d4] [%hint Welcher Stoß schließt die Stellung?] }
+( 8... Nbd7?! { 9.dxe6 öffnet die Stellung für sein Läuferpaar. Erst ...e5. } )
 *

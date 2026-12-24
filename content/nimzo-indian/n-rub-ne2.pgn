@@ -1,25 +1,29 @@
 [Event "Nimzo-Indian Defense: Rubinstein 4.e3: 5.Se2"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Zentrumsbauer.] }
-2. c4 { Weiß nimmt Raum und kontrolliert d5. }
-2... e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] }
-3. Nc3 { Weiß plant e4. }
-3... Bb4 { Der Läufer fesselt Sc3 und kontrolliert e4. [%cal Gb4c3,Gb4e1] [%hint Fessle den Springer und kontrolliere e4.] }
-4. e3 { Rubinstein: Weiß entwickelt ruhig und stützt d4. }
-4... O-O { Dein König ist sicher, der Turm kommt ins Spiel. [%hint Bring den König in Sicherheit.] }
-5. Ne2 { Weiß vermeidet Doppelbauern auf c3. }
-5... d5 { Dein Bauer besetzt die Mitte. [%cal Gd7d5] [%hint Besetze das Zentrum.] }
-6. a3 { Weiß fragt den Läufer. Droht: axb4. [%cal Ra3b4] }
-6... Be7 { Dein Läufer weicht dem Bauern a3 aus. Ein Tausch brächte keine Doppelbauern, denn Weiß nähme mit dem Se2 zurück. [%cal Ge7a3] [%hint Weiche mit dem Läufer aus, bevor er getauscht wird.] }
-( 6... Ba5?? { 7.b4 Lb6 8.c5 fängt den Läufer ein! Geh nach e7 zurück. [%cal Rb2b4] } )
-7. cxd5 { Weiß tauscht. Droht: dxe6. [%cal Rd5e6] }
-7... exd5 { Du hast die Bauernstruktur ohne Schwäche. [%hint Schlag zurück, deine Bauernstruktur ist gesund.] }
-8. Nf4 { Weiß drückt auf d5. }
-8... c6 { Du stützt d5. [%cal Gc7c6] [%hint Stütze den Zentrumsbauern.] }
-9. Bd3 { Weiß schaut nach h7. }
-9... Re8 { Turm auf die e-Linie. [%cal Gf8e8] [%hint Stell den Turm auf die e-Linie.] }
-10. O-O { Weiß ist sicher. }
-10... Nbd7 { Du deckst den Sf6 und planst Sf8. [%cal Gd7f8] [%hint Entwickle den Damenspringer.] }
+1. d4 { Weiß besetzt die Mitte und will mit c4 und e4 nachlegen. }
+1... Nf6 { Dein Springer verhindert sofort e4. Deine Bauern legst du erst später fest. [%cal Gf6e4] [%hint Weiß will e4. Wie verhinderst du das, ohne dich festzulegen?] }
+2. c4 { Weiß nimmt Raum und will mit Sc3 doch noch e4 spielen. }
+2... e6 { Der Läufer f8 soll gleich nach b4, und ...d5 wird möglich. [%cal Gf8b4] [%hint Welchen Weg braucht dein Königsläufer?] }
+3. Nc3 { Jetzt deckt ein Springer e4. Weiß droht den großen Schritt. [%cal Rc3e4] }
+3... Bb4 { Du fesselst den Sc3 an den König. So kann er e4 nicht mehr verteidigen. [%cal Gb4c3,Gf6e4] [%hint Welche Figur stützt e4, und wie legst du sie lahm?] }
+( 3... d5 { Auch gut: das Damengambit. 3...Lb4 kämpft aber um e4, ohne dich früh festzulegen. } )
+4. e3 { Weiß stützt d4 und öffnet dem Lf1 den Weg. Er wartet ab. }
+4... O-O { Erst rochieren: So bleiben ...d5 und ...c5 beide offen. [%hint Was kannst du tun, ohne dich im Zentrum festzulegen?] }
+5. Ne2 { Der Springer deckt c3: Nach ...Lxc3 gäbe es keinen Doppelbauern. Er versperrt aber den Lf1. [%cal Re2c3] }
+5... d5 { Ohne Doppelbauern als Ziel kämpfst du direkt ums Zentrum. [%cal Gd5c4] [%hint Weiß steht sich selbst im Weg. Wo schlägst du zu?] }
+6. a3 { Weiß fragt den Läufer. [%cal Ra3b4] }
+6... Be7 { Ein Tausch brächte keinen Doppelbauern. Der Läufer bleibt, und der Se2 steht weiter im Weg. [%hint Lohnt sich der Tausch, wenn der Se2 zurückschlägt?] }
+( 6... Ba5?? { 7.b4 Lb6 8.c5 sperrt deinen Läufer ein. Geh nach e7. [%cal Rb2b4,Rc4c5] } )
+( 6... Bxc3+ { Auch gut, aber Weiß bekommt das Läuferpaar ohne Doppelbauern. } )
+7. cxd5 { Weiß tauscht im Zentrum. }
+7... exd5 { Mit dem e-Bauern: Dein Lc8 wird frei, und die e-Linie öffnet sich. [%hint Welches Zurückschlagen öffnet Linien für dich?] }
+8. Nf4 { Der Springer macht dem Lf1 Platz und drückt auf d5. [%cal Rf4d5] }
+8... c6 { c6 stützt d5 fest. Jetzt können deine Figuren frei ziehen. [%cal Gc6d5] [%hint Sichere den Zentrumsbauern dauerhaft.] }
+( 8... c5?! { 9.dxc5 Lxc5, und dein d5 bleibt allein und schwach zurück. } )
+( 8... g5? { 9.Sh5, und dein Königsflügel bleibt dauerhaft gelockert. } )
+9. Bd3 { Weiß entwickelt und zielt auf h7. [%cal Rd3h7] }
+9... Re8 { Der Turm nimmt die halboffene e-Linie und zielt auf e3. [%cal Ge8e3] [%hint Welche Linie hat sich geöffnet?] }
+10. O-O { Weiß rochiert. Er plant f3 und e4. }
+10... Nbd7 { Der Springer will über f8 nach g6 und dort den Sf4 befragen. [%cal Gd7f8] [%csl Gg6] [%hint Welcher Weg führt deinen Damenspringer an den Königsflügel?] }
 *

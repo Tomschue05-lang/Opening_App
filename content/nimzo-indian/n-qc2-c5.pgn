@@ -1,22 +1,27 @@
 [Event "Nimzo-Indian Defense: 4.Dc2 c5"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Zentrumsbauer.] }
-2. c4 { Weiß nimmt Raum und kontrolliert d5. }
-2... e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] }
-3. Nc3 { Weiß plant e4. }
-3... Bb4 { Der Läufer fesselt Sc3 und kontrolliert e4. [%cal Gb4c3,Gb4e1] [%hint Fessle den Springer und kontrolliere e4.] }
-4. Qc2 { Weiß vermeidet Doppelbauern und stützt e4. Droht: e4. [%cal Re2e4] }
-4... c5 { Der c-Bauer greift d4 an. [%cal Gc7c5] [%hint Greif d4 mit dem Flügelbauern an.] }
-5. dxc5 { Weiß nimmt den Bauern. Du holst ihn mit dem Läufer. }
-5... O-O { Dein König ist sicher, der Turm kommt ins Spiel. [%hint Bring den König in Sicherheit.] }
-6. a3 { Weiß fragt den Läufer. Droht: axb4. [%cal Ra3b4] }
-6... Bxc5 { Du holst den Bauern zurück. [%cal Gb4c5] [%hint Hol den Bauern mit dem Läufer zurück.] }
-7. Nf3 { Weiß entwickelt und kontrolliert e5. }
-7... b6 { Fianchetto für den Damenläufer. [%cal Gc8b7] [%hint Bereite den Damenläufer vor.] }
-8. Bf4 { Weiß greift d6 an und besetzt die Diagonale nach b8. }
-8... Bb7 { Der Läufer kontrolliert e4. [%cal Gb7e4] [%hint Bring den Läufer auf die lange Diagonale.] }
-9. Rd1 { Weiß drückt auf die d-Linie und d7. }
-9... Nc6 { Springer zum Zentrum. [%cal Gb8c6] [%hint Entwickle den Springer ins Zentrum.] }
+1. d4 { Weiß besetzt die Mitte und will mit c4 und e4 nachlegen. }
+1... Nf6 { Dein Springer verhindert sofort e4. Deine Bauern legst du erst später fest. [%cal Gf6e4] [%hint Weiß will e4. Wie verhinderst du das, ohne dich festzulegen?] }
+2. c4 { Weiß nimmt Raum und will mit Sc3 doch noch e4 spielen. }
+2... e6 { Der Läufer f8 soll gleich nach b4, und ...d5 wird möglich. [%cal Gf8b4] [%hint Welchen Weg braucht dein Königsläufer?] }
+3. Nc3 { Jetzt deckt ein Springer e4. Weiß droht den großen Schritt. [%cal Rc3e4] }
+3... Bb4 { Du fesselst den Sc3 an den König. So kann er e4 nicht mehr verteidigen. [%cal Gb4c3,Gf6e4] [%hint Welche Figur stützt e4, und wie legst du sie lahm?] }
+( 3... d5 { Auch gut: das Damengambit. 3...Lb4 kämpft aber um e4, ohne dich früh festzulegen. } )
+4. Qc2 { Die Dame deckt c3: Nach ...Lxc3+ gibt es keinen Doppelbauern. Außerdem droht e4. [%cal Rc2c3,Re2e4] }
+4... c5 { Auf c2 deckt die Dame d4 nicht mehr. Dein c-Bauer greift sofort dort an. [%cal Gc5d4] [%hint Welches Feld hat die Dame verlassen?] }
+5. dxc5 { Weiß nimmt den Bauern. Halten kann er ihn kaum. }
+5... O-O { Der Bauer c5 läuft nicht weg. Erst bringst du den König in Sicherheit. [%hint Kannst du den Bauern auch später holen?] }
+( 5... Bxc5 { Auch gut: Du holst den Bauern sofort. } )
+6. a3 { Weiß fragt den Läufer. [%cal Ra3b4] }
+6... Bxc5 { Jetzt holst du den Bauern zurück, und der Läufer zielt auf f2. [%cal Gc5f2] [%hint Welche Figur holt den Bauern und steht danach aktiv?] }
+( 6... Ba5? { 7.b4 jagt den Läufer weg, und Weiß behält den Bauern c5. } )
+7. Nf3 { Weiß entwickelt und kontrolliert d4 und e5. }
+7... b6 { Der Lc8 braucht einen Platz. Auf b7 zielt er auf e4. [%cal Gc8b7] [%hint Wohin mit dem letzten Läufer?] }
+8. Bf4 { Weiß zielt auf d6, das nach deinem Aufbau empfindlich ist. [%cal Rf4d6] }
+8... Bb7 { Dein Läufer drückt über e4 auf der langen Diagonale. [%cal Gb7e4] [%hint Mach den Läufer auf der langen Diagonale fertig.] }
+9. Rd1 { Der Turm drückt auf d7. ...d5 will gut vorbereitet sein. [%cal Rd1d7] }
+9... Nc6 { Der Springer kämpft um d4 und e5. Danach ist oft ...d5 möglich. [%cal Gc6d4] [%hint Entwickle mit Blick auf d4 und e5.] }
+( 9... Ne4?? { 10.Sxe4 Lxe4 11.Dxe4: Die Dame schlägt zurück, du verlierst eine Figur. } )
+( 9... Be7?! { Zu passiv: 10.e4 holt sich die ganze Mitte. } )
 *

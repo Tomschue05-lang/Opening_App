@@ -1,26 +1,32 @@
 [Event "Nimzo-Indian Defense: Rubinstein 4.e3: 5.Ld3 d5"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... Nf6 { Flexibel: erst entwickeln, kein Bauer ins Zentrum. [%hint Entwickle flexibel, noch kein Zentrumsbauer.] }
-2. c4 { Weiß nimmt Raum und kontrolliert d5. }
-2... e6 { Du öffnest den Läufer f8 und kontrollierst d5. [%cal Ge6d5] [%hint Öffne den Läufer und kontrolliere d5.] }
-3. Nc3 { Weiß plant e4. }
-3... Bb4 { Der Läufer fesselt Sc3 und kontrolliert e4. [%cal Gb4c3,Gb4e1] [%hint Fessle den Springer und kontrolliere e4.] }
-4. e3 { Rubinstein: Weiß entwickelt ruhig und stützt d4. }
-4... O-O { Dein König ist sicher, der Turm kommt ins Spiel. [%hint Bring den König in Sicherheit.] }
-5. Bd3 { Weiß schaut nach h7 und deckt c4. }
-5... d5 { Du besetzt das Zentrum. [%cal Gd7d5] [%hint Besetze das Zentrum.] }
+1. d4 { Weiß besetzt die Mitte und will mit c4 und e4 nachlegen. }
+1... Nf6 { Dein Springer verhindert sofort e4. Deine Bauern legst du erst später fest. [%cal Gf6e4] [%hint Weiß will e4. Wie verhinderst du das, ohne dich festzulegen?] }
+2. c4 { Weiß nimmt Raum und will mit Sc3 doch noch e4 spielen. }
+2... e6 { Der Läufer f8 soll gleich nach b4, und ...d5 wird möglich. [%cal Gf8b4] [%hint Welchen Weg braucht dein Königsläufer?] }
+3. Nc3 { Jetzt deckt ein Springer e4. Weiß droht den großen Schritt. [%cal Rc3e4] }
+3... Bb4 { Du fesselst den Sc3 an den König. So kann er e4 nicht mehr verteidigen. [%cal Gb4c3,Gf6e4] [%hint Welche Figur stützt e4, und wie legst du sie lahm?] }
+( 3... d5 { Auch gut: das Damengambit. 3...Lb4 kämpft aber um e4, ohne dich früh festzulegen. } )
+4. e3 { Weiß stützt d4 und öffnet dem Lf1 den Weg. Er wartet ab. }
+4... O-O { Erst rochieren: So bleiben ...d5 und ...c5 beide offen. [%hint Was kannst du tun, ohne dich im Zentrum festzulegen?] }
+5. Bd3 { Weiß zielt auf h7 und will später e4. [%cal Rd3h7] }
+5... d5 { Der Bauer kontrolliert e4. Als zweiter Schlag folgt bald ...c5. [%cal Gd5e4,Gc7c5] [%hint Besetze die Mitte und halte e4 unter Kontrolle.] }
 6. Nf3 { Weiß entwickelt und kontrolliert e5. }
-6... c5 { Dein Bauer drückt auf d4. [%cal Gc5d4] [%hint Setz d4 unter Druck.] }
-7. O-O { Weiß ist sicher. }
-7... Nc6 { Dein Springer drückt auf d4. [%cal Gc6d4] [%hint Erhöhe den Druck auf d4.] }
-8. a3 { Weiß fragt den Läufer. Droht: axb4. [%cal Ra3b4] }
-8... Bxc3 { Tausch: Weiß bekommt Doppelbauern. [%cal Gb4c3] [%hint Tausche den Läufer und schaffe Doppelbauern.] }
-9. bxc3 { Weiß nimmt zurück und hat Doppelbauern. [%csl Gc3,Gc4] }
-9... Qc7 { Deine Dame bewacht e5 und steht auf der c-Linie. [%cal Gc7e5] [%hint Stell die Dame so, dass sie e5 bewacht.] }
-10. cxd5 { Weiß tauscht. Droht: dxc6. [%cal Rd5c6] }
-10... exd5 { Das Zentrum bleibt in deiner Hand. [%hint Schlag zurück, das Zentrum bleibt deins.] }
-11. a4 { Weiß macht dem Lc1 das Feld a3 frei. }
-11... Re8 { Dein Turm drückt auf e-Linie und Zentrum. [%cal Gf8e8] [%hint Besetze die halboffene e-Linie.] }
+6... c5 { Zwei Bauern greifen jetzt das Zentrum an. Weiß muss sich entscheiden. [%cal Gc5d4,Gd5c4] [%hint Welcher zweite Bauer greift d4 an?] }
+7. O-O { Weiß bringt den König in Sicherheit. }
+7... Nc6 { Der Springer erhöht den Druck auf d4. [%cal Gc6d4] [%hint Welche Figur kann d4 noch angreifen?] }
+8. a3 { Weiß will wissen: Tauschst du, oder gehst du zurück? [%cal Ra3b4] }
+8... Bxc3 { Jetzt bekommt Weiß den Doppelbauern, und dafür hat er a3 gezogen. [%csl Gc3,Gc4] [%hint Wann lohnt sich der Tausch für dich?] }
+( 8... Ba5 { Auch gut: Der Läufer bleibt, die Spannung auch. } )
+9. bxc3 { Weiß hat das Läuferpaar, seine Bauern auf c3 und c4 sind unbeweglich. }
+9... Qc7 { Die Dame bereitet ...e5 vor und steht auf der c-Linie. [%cal Gc7e5] [%hint Stell die Dame so, dass ...e5 möglich wird.] }
+( 9... dxc4 { Auch gut: Du legst c4 fest und greifst ihn später an. } )
+10. cxd5 { Weiß löst die Spannung und wird seinen schwachen c4 los. }
+10... exd5 { Der Sf6 bleibt und deckt h7. Zugleich öffnet sich die e-Linie für deinen Turm. [%cal Gf6h7] [%hint Schlag so zurück, dass dein Königsflügel gedeckt bleibt.] }
+( 10... Nxd5? { Auf f6 fehlt dann der Verteidiger: 11.Dc2 zielt mit dem Ld3 auf h7. } )
+11. a4 { Weiß macht dem Lc1 das Feld a3 frei, von dort greift er c5 an. [%cal Rc1a3] }
+11... Re8 { Der Turm nimmt die e-Linie, zielt auf e3 und bremst e4. [%cal Ge8e3] [%hint Welche Linie hat sich für deinen Turm geöffnet?] }
+( 11... c4 { Auch gut: Du gewinnst Raum am Damenflügel. } )
+( 11... Ne4?! { 12.c4 greift sofort dein Zentrum an, und der Se4 steht wackelig. } )
 *
