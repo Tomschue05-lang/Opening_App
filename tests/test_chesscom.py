@@ -291,7 +291,7 @@ def test_early_deviation_in_family_goes_to_repertoire():
 def test_foreign_family_keeps_english_family_name():
     c = _classify_str("e4 e6 d4 d5 e5", "b")
     assert c["opening"]["id"] == "french"
-    c = _classify_str("b4 e5 Bb2 Bxb4", "w")  # Polnisch: nicht im Repertoire
+    c = _classify_str("b4 e5 Bb2 Bxb4", "w", ("sokolsky",))  # Polnisch: hier nicht im Repertoire
     assert c["opening"]["in_repertoire"] is False
     assert c["opening"]["name"] == "Polish Opening"
 
