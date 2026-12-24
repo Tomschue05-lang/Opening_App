@@ -1,0 +1,19 @@
+[Event "Rossolimo and Moscow: 3...Dc7 4.0-0 a6 5.Lxc6 Dxc6 6.d4 cxd4 7.Sxd4 Dc7"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. Nf3 { Du entwickelst dich und schaust auf d4. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
+2... Nc6 { Schwarz schaut auf d4 und e5. [%cal Rc6d4] }
+3. Bb5 { Rossolimo: Du willst auf c6 tauschen oder schnell rochieren. [%cal Gb5c6,Ge1g1] [%hint Greif den Springer c6 an.] }
+3... Qc7 { Schwarz deckt c6 mit der Dame. [%cal Rc7f4] }
+4. O-O { Du rochierst. [%cal Gf1e1] [%hint Rochiere.] }
+4... a6 { Schwarz fragt den Läufer. [%cal Ra6b5] }
+5. Bxc6 { Du tauschst. [%cal Gd2d4] [%hint Tausch auf c6.] }
+5... Qxc6 { Die Dame greift e4 an. [%cal Rc6e4] }
+6. d4 { Du öffnest mit großem Vorsprung. [%cal Gd4c5] [%hint Stoß in der Mitte vor.] }
+6... cxd4 { Schwarz nimmt. [%cal Rc6e4] }
+7. Nxd4 { Du greifst die Dame an. [%cal Gd4c6] [%hint Nimm mit Tempo.] }
+7... Qc7 { Die Dame weicht aus. [%cal Rc7h2] }
+8. c4 { Maroczy-Aufbau: Schwarz bekommt weder ...b5 noch ...d5. [%cal Gc4b5,Gc4d5] [%hint Nimm Raum am Damenflügel.] }
+*

@@ -1,0 +1,21 @@
+[Event "Grand Prix: 2...e6 3.f4 d5 4.Sf3 Sf6 5.Lb5+ Ld7 6.Lxd7+ Sbxd7 7.d3 Le7 8.0-0 0-0"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. Nc3 { Du kontrollierst d5 und bereitest f4 vor. [%cal Gc3d5] [%hint Entwickle erst den Damenspringer.] }
+2... e6 { Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+3. f4 { Dein f-Bauer führt den Angriff an. [%cal Gf4f5] [%hint Stoß den f-Bauern vor.] }
+3... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+4. Nf3 { Du entwickelst dich, e4 ist gedeckt. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+4... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+5. Bb5+ { Du störst die Entwicklung. [%cal Gb5e8] [%hint Gib Schach.] }
+5... Bd7 { Schwarz stellt den Läufer dazwischen. [%cal Rd7b5] }
+6. Bxd7+ { Du tauschst. [%cal Gf3e5] [%hint Tausch auf d7.] }
+6... Nbxd7 { Schwarz nimmt. [%cal Rd5e4] }
+7. d3 { Du festigst e4. [%cal Gd3e4] [%hint Festige die Mitte.] }
+7... Be7 { Schwarz will rochieren. [%cal Re8g8] }
+8. O-O { Du rochierst. [%cal Gf1f4] [%hint Rochiere.] }
+8... O-O { Schwarz rochiert. [%cal Ra8c8] }
+9. e5 { Du gewinnst Raum am Königsflügel. [%cal Ge5f6,Gf4f5] [%hint Jag den Springer.] }
+*

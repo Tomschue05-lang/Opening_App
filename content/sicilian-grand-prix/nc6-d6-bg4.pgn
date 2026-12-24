@@ -1,0 +1,21 @@
+[Event "Grand Prix: 3...d6 4.Sf3 Lg4 5.h3 Lxf3 6.Dxf3 Sf6 7.Lb5 e6 8.0-0 Le7"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. Nc3 { Du kontrollierst d5 und bereitest f4 vor. [%cal Gc3d5] [%hint Entwickle erst den Damenspringer.] }
+2... Nc6 { Schwarz schaut auf d4. [%cal Rc6d4] }
+3. f4 { Grand Prix: Dein f-Bauer führt den Angriff an. [%cal Gf4f5] [%hint Stoß den f-Bauern vor.] }
+3... d6 { Schwarz hält e5 auf. [%cal Rd6e5] }
+4. Nf3 { Du entwickelst dich. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
+4... Bg4 { Schwarz fesselt den Springer. [%cal Rg4f3] }
+5. h3 { Du fragst den Läufer. [%cal Gh3g4] [%hint Frag den Läufer.] }
+5... Bxf3 { Schwarz tauscht. [%cal Rc6d4] }
+6. Qxf3 { Deine Dame steht hinter dem f-Bauern. [%cal Gf4f5] [%hint Nimm mit der Dame.] }
+6... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+7. Bb5 { Du fesselst den Springer. [%cal Gb5c6] [%hint Fessle den Springer.] }
+7... e6 { Schwarz will rochieren. [%cal Rf8e7] }
+8. O-O { Du rochierst. [%cal Gf1f4] [%hint Rochiere.] }
+8... Be7 { Schwarz ist einen Zug zu spät. [%cal Re8g8] }
+9. e5 { Du nutzt die Fesselung auf c6 und jagst den Springer. [%cal Ge5f6,Gf3c6] [%hint Brich in der Mitte durch.] }
+*

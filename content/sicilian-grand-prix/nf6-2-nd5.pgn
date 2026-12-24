@@ -1,0 +1,13 @@
+[Event "Grand Prix: 2...Sf6 3.e5 Sd5 4.Sxd5 e6"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. Nc3 { Du kontrollierst d5 und bereitest f4 vor. [%cal Gc3d5] [%hint Entwickle erst den Damenspringer.] }
+2... Nf6 { Schwarz greift e4 indirekt an. [%cal Rf6e4] }
+3. e5 { Du jagst den Springer sofort. [%cal Ge5f6] [%hint Stoß vor.] }
+3... Nd5 { Der Springer zieht auf ein Feld, das du deckst. [%cal Rd5c3] }
+4. Nxd5 { Du nimmst den Springer. [%cal Gd5c7] [%hint Nimm die Figur.] }
+4... e6 { Schwarz jagt deinen Springer. [%cal Re6d5] }
+5. Ne3 { Du behältst die Figur. [%cal Ge3c4] [%hint Zieh den Springer zurück.] }
+*

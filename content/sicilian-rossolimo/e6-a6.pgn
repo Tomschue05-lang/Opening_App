@@ -1,0 +1,19 @@
+[Event "Rossolimo and Moscow: 3...e6 4.0-0 a6 5.Lxc6 bxc6 6.d3 d6 7.e5 d5"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. Nf3 { Du entwickelst dich und schaust auf d4. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
+2... Nc6 { Schwarz schaut auf d4 und e5. [%cal Rc6d4] }
+3. Bb5 { Rossolimo: Du willst auf c6 tauschen oder schnell rochieren. [%cal Gb5c6,Ge1g1] [%hint Greif den Springer c6 an.] }
+3... e6 { Schwarz will c6 mit dem Springer von e7 decken. [%cal Rg8e7] }
+4. O-O { Du rochierst. [%cal Gf1e1] [%hint Rochiere.] }
+4... a6 { Schwarz zwingt dich zum Tausch. [%cal Ra6b5] }
+5. Bxc6 { Du tauschst gern. [%cal Gf3e5] [%hint Verdopple die Bauern.] }
+5... bxc6 { Schwarz hat einen Doppelbauern. [%cal Rd7d5] }
+6. d3 { Du festigst e4. [%cal Gd3e4] [%hint Festige die Mitte.] }
+6... d6 { Schwarz bremst e5. [%cal Rd6e5] }
+7. e5 { Du legst die Doppelbauern fest. [%cal Ge5d6] [%hint Stoß trotzdem vor.] }
+7... d5 { Schwarz schließt die Mitte. [%cal Rd5d4] }
+8. c4 { Du blockierst die Doppelbauern. [%cal Gc4d5,Gb1c3] [%hint Halt die Bauern fest.] }
+*

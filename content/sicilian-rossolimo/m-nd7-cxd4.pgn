@@ -1,0 +1,21 @@
+[Event "Rossolimo and Moscow: 3...Sd7 4.d4 cxd4 5.Dxd4 a6 6.Lxd7+ Lxd7 7.c4 Sf6 8.Sc3 e6"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. Nf3 { Du entwickelst dich und schaust auf d4. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
+2... d6 { Schwarz spielt Richtung Najdorf oder Drachen. [%cal Rg8f6] }
+3. Bb5+ { Moskauer Variante: Du umgehst die viele Theorie. [%cal Gb5e8] [%hint Gib Schach.] }
+3... Nd7 { Schwarz meidet den Tausch. [%cal Ra7a6] }
+4. d4 { Du öffnest sofort, d7 ist gefesselt. [%cal Gd4c5] [%hint Stoß in der Mitte vor.] }
+4... cxd4 { Schwarz nimmt. [%cal Rg8f6] }
+5. Qxd4 { Deine Dame steht in der Mitte. [%cal Gd4g7] [%hint Nimm mit der Dame.] }
+5... a6 { Schwarz fragt den Läufer. [%cal Ra6b5] }
+6. Bxd7+ { Du tauschst. [%cal Gc2c4] [%hint Tausch auf d7.] }
+6... Bxd7 { Schwarz hat das Läuferpaar. [%cal Rd7c6] }
+7. c4 { Maroczy-Aufbau: Du hältst ...b5 und ...d5 auf. [%cal Gc4b5,Gc4d5] [%hint Nimm Raum am Damenflügel.] }
+7... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+8. Nc3 { Du deckst e4. [%cal Gc3e4] [%hint Deck e4.] }
+8... e6 { Schwarz öffnet den Läufer f8. [%cal Rf8e7] }
+9. e5 { Du öffnest die Mitte, solange der König dort steht. [%cal Ge5d6,Ge5f6] [%hint Brich in der Mitte durch.] }
+*

@@ -1,0 +1,23 @@
+[Event "Rossolimo and Moscow: 4...Dxd7 5.0-0 Sc6 6.c3 Sf6 7.d4 Sxe4 8.d5 Se5 9.Te1 Sxf3+"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. Nf3 { Du entwickelst dich und schaust auf d4. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
+2... d6 { Schwarz spielt Richtung Najdorf oder Drachen. [%cal Rg8f6] }
+3. Bb5+ { Moskauer Variante: Du umgehst die viele Theorie. [%cal Gb5e8] [%hint Gib Schach.] }
+3... Bd7 { Schwarz stellt den Läufer dazwischen. [%cal Rd7b5] }
+4. Bxd7+ { Du tauschst die hellen Läufer. [%cal Ge1g1] [%hint Tausch auf d7.] }
+4... Qxd7 { Schwarz nimmt mit der Dame und lässt c6 frei. [%cal Rb8c6] }
+5. O-O { Du rochierst. [%cal Gf1e1] [%hint Rochiere.] }
+5... Nc6 { Schwarz schaut auf d4. [%cal Rc6d4] }
+6. c3 { Du bereitest d4 vor. [%cal Gd2d4] [%hint Bereite d4 vor.] }
+6... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+7. d4 { Du bietest e4 für Tempo an. [%cal Gd4c5] [%hint Stoß in der Mitte vor.] }
+7... Nxe4 { Schwarz nimmt den Bauern. [%cal Re4f2] }
+8. d5 { Du jagst den Springer c6. [%cal Gd5c6] [%hint Jag den Springer.] }
+8... Ne5 { Schwarz weicht aus. [%cal Re5f3] }
+9. Re1 { Du greifst e4 an. [%cal Ge1e4] [%hint Greif den Springer e4 an.] }
+9... Nxf3+ { Schwarz tauscht. [%cal Rf3e1] }
+10. Qxf3 { Der Springer e4 muss zurück, du hast Druck für den Bauern. [%cal Gf3e4,Ge1e4] [%hint Nimm mit der Dame.] }
+*

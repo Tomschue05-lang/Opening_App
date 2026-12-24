@@ -1,0 +1,21 @@
+[Event "Grand Prix: 5...Dc7 6.Lxc6 Dxc6 7.d4 cxd4 8.Sxd4 Dc5"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. Nc3 { Du kontrollierst d5 und bereitest f4 vor. [%cal Gc3d5] [%hint Entwickle erst den Damenspringer.] }
+2... Nc6 { Schwarz schaut auf d4. [%cal Rc6d4] }
+3. f4 { Grand Prix: Dein f-Bauer führt den Angriff an. [%cal Gf4f5] [%hint Stoß den f-Bauern vor.] }
+3... g6 { Schwarz will den Läufer nach g7 stellen. [%cal Rf8g7] }
+4. Nf3 { Dein Springer kontrolliert e5 und d4. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+4... Bg7 { Der Läufer zielt auf d4 und b2. [%cal Rg7d4] }
+5. Bb5 { Du drohst, auf c6 die Bauern zu verdoppeln. [%cal Gb5c6] [%hint Greif den Springer c6 an.] }
+5... Qc7 { Schwarz deckt c6 mit der Dame. [%cal Rc7f4] }
+6. Bxc6 { Du ziehst die Dame heraus. [%cal Gc3d5] [%hint Tausch auf c6.] }
+6... Qxc6 { Die Dame steht jetzt im Freien. [%cal Rc6e4] }
+7. d4 { Du öffnest die Mitte, solange Schwarz zurück ist. [%cal Gd4c5] [%hint Stoß in der Mitte vor.] }
+7... cxd4 { Schwarz nimmt. [%cal Rd4c3] }
+8. Nxd4 { Du jagst die Dame. [%cal Gd4c6] [%hint Nimm mit Angriff auf die Dame.] }
+8... Qc5 { Die Dame greift d4 an. [%cal Rc5d4] }
+9. Be3 { Du deckst und drohst einen Abzug gegen die Dame. [%cal Ge3c5,Gc3d5] [%hint Deck d4 und greif indirekt die Dame an.] }
+*

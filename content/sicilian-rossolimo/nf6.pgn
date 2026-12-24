@@ -1,0 +1,20 @@
+[Event "Rossolimo and Moscow: 3...Sf6 4.Sc3 Sd4 5.e5 Sxb5 6.Sxb5 Sd5 7.Sg5 f6"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. Nf3 { Du entwickelst dich und schaust auf d4. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
+2... Nc6 { Schwarz schaut auf d4 und e5. [%cal Rc6d4] }
+3. Bb5 { Rossolimo: Du willst auf c6 tauschen oder schnell rochieren. [%cal Gb5c6,Ge1g1] [%hint Greif den Springer c6 an.] }
+3... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+4. Nc3 { Du deckst e4 und bereitest e5 vor. [%cal Ge4e5] [%hint Deck e4.] }
+4... Nd4 { Schwarz greift den Läufer an. [%cal Rd4b5] }
+5. e5 { Gegenangriff: Beide Springer sind in Gefahr. [%cal Ge5f6,Gf3d4] [%hint Jag den anderen Springer.] }
+( 5. Nxd4? { ...cxd4 greift den Springer c3 an, dein Vorteil ist weg. [%cal Rc5d4] } )
+5... Nxb5 { Schwarz nimmt den Läufer. [%cal Rf6d5] }
+6. Nxb5 { Du nimmst zurück, f6 bleibt angegriffen. [%cal Ge5f6] [%hint Nimm zurück.] }
+6... Nd5 { Schwarz rettet den Springer. [%cal Rd5b4] }
+7. Ng5 { Du drohst mit der Dame auf f3 und f7. [%cal Gg5f7,Gd1f3] [%hint Greif f7 an.] }
+7... f6 { Schwarz jagt den Springer. [%cal Rf6g5] }
+8. Ne4 { Dein Springer schaut auf c5 und d6. [%cal Ge4c5,Ge4d6] [%hint Stell den Springer in die Mitte.] }
+*
