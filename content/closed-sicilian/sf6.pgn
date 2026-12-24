@@ -1,15 +1,21 @@
 [Event "Closed Sicilian: 2...Sf6"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit dem Königsbauern.] }
-1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
-2. Nc3 { Der Springer kontrolliert d5 und deckt e4. Danach folgen g3, Lg2 und f4. [%cal Gg2g3] [%hint Entwickle den Damenspringer, er kontrolliert d5.] }
-2... Nf6 { Schwarz greift e4 an, erlaubt dir aber e5. }
-3. e5 { Der Springer steht im Weg: Du jagst ihn sofort. Droht: exf6. [%cal Ge5f6] [%hint Greife den Springer mit einem Bauern an.] }
-3... Ng8 { Der Springer muss nach Hause. Schwarz hat zwei Züge verloren. }
-4. d4 { Du öffnest die Mitte, solange Schwarz nichts entwickelt hat. Droht: dxc5. [%cal Gd4c5] [%hint Du bist vorn: Öffne das Spiel.] }
-4... cxd4 { Schwarz tauscht. Droht: dxc3. }
-5. Qxd4 { Du nimmst zurück, deine Dame steht zentral. [%cal Gd4e5] [%hint Nimm mit der Dame.] }
-5... Nc6 { Schwarz entwickelt mit Angriff. Droht: Sxd4. }
-6. Qf4 { Die Dame weicht aus, deckt e5 und schaut nach f7. [%cal Gf4e5,Gf4f7] [%hint Weiche aus und decke e5.] }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer öffnet zwei Figuren und nimmt Raum?] }
+1... c5 { Schwarz kämpft um d4 und will dort deinen d-Bauern abtauschen. [%cal Rc5d4] }
+2. Nc3 { Vorerst kein d4: keine offene c-Linie, weniger Theorie. Dein Ziel ist der Königsflügel. [%cal Gc3d5] [%hint Wie stützt du e4, ohne die Mitte zu öffnen?] }
+2... Nf6 { Schwarz greift e4 an, bevor dein Aufbau steht. [%cal Rf6e4] }
+3. e5 { Hier öffnest du das Spiel: Der Bauer jagt den Springer sofort. [%cal Ge5f6] [%hint Wie gewinnst du Zeit gegen den Springer auf f6?] }
+( 3. d3?! { Verpasst e5: Schwarz entwickelt sich ohne Sorgen. } )
+3... Ng8 { 3...Sd5 verliert nach 4.Sxd5 den Springer, also muss er heim. }
+4. d4 { Schwarz hat Zeit verloren, also öffnest du jetzt die Mitte. [%cal Gd4c5] [%hint Du bist in der Entwicklung vorn. Was machst du mit der Mitte?] }
+( 4. Nf3 { Auch gut: erst entwickeln, dann d4. } )
+4... cxd4 { Schwarz tauscht und greift deinen Sc3 an. [%cal Rd4c3] }
+5. Qxd4 { Die Dame nimmt zurück und deckt zugleich e5. [%cal Gd4e5] [%hint Wie nimmst du zurück und hältst e5 gedeckt?] }
+( 5. Nb5? { 5...a6 6.Sxd4 Da5+ 7.c3 Dxe5+, und dein starker Bauer fällt. [%cal Ra7a6] } )
+5... Nc6 { Schwarz entwickelt sich mit Angriff auf deine Dame. [%cal Rc6d4] }
+6. Qf4 { Die Dame weicht aus, deckt e5 weiter und schaut nach f7. [%cal Gf4e5,Gf4f7] [%hint Wo bleibt die Dame sicher und deckt e5?] }
+( 6. Qe4 { Auch gut: Die Dame deckt e5 auch von e4. } )
+( 6. Qc4? { 6...Sxe5, denn von c4 deckt die Dame e5 nicht mehr. [%cal Rc6e5] } )
+( 6. Qd5?! { 6...e6 jagt die Dame gleich wieder. [%cal Re7e6] } )
 *

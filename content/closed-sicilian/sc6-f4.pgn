@@ -1,22 +1,27 @@
 [Event "Closed Sicilian: 2...Sc6 3.f4"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit dem Königsbauern.] }
-1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
-2. Nc3 { Der Springer kontrolliert d5 und deckt e4. Danach folgen g3, Lg2 und f4. [%cal Gg2g3] [%hint Entwickle den Damenspringer, er kontrolliert d5.] }
-2... Nc6 { Schwarz nimmt dir das Feld d4. }
-3. f4 { Der Grand-Prix-Angriff: Du willst f5 spielen. [%cal Gf4f5] [%hint Nimm Raum am Königsflügel.] }
-3... g6 { Schwarz stoppt f5 und bereitet Lg7 vor. }
-4. Nf3 { Du entwickelst und schaust nach g5 und e5. [%cal Gf3g5] [%hint Entwickle den Königsspringer.] }
-4... Bg7 { Der Läufer drückt auf d4 und c3. }
-5. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf f7.] }
-5... e6 { Schwarz schließt die Diagonale nach f7. }
-6. f5 { Das typische Bauernopfer: Du reißt die Linien vor dem König auf. [%cal Gf5e6] [%hint Stoß am Königsflügel vor.] }
-6... Nge7 { Schwarz lehnt ab und deckt f5 noch einmal. Droht: d5 gegen deinen Läufer. [%cal Rd7d5] }
-7. fxe6 { Du öffnest die f-Linie für deinen Turm. [%cal Gf5e6,Gh1f1] [%hint Öffne die f-Linie, bevor Schwarz ...d5 spielt.] }
-( 7. O-O { Zu langsam: ...d5 jagt deinen Läufer mit Tempo. [%cal Rd7d5] } )
-7... fxe6 { Schwarz nimmt zurück und kontrolliert d5. }
-8. d3 { Du deckst Läufer und e4 und öffnest dem Lc1 den Weg. [%cal Gd3c4,Gd3e4] [%hint Stütze e4 und den Lc4.] }
-8... O-O { Schwarz bringt den König in Sicherheit. }
-9. O-O { Dein König ist sicher, der Turm steht auf der offenen f-Linie. [%cal Gf1f8] [%hint Bring den Turm auf die offene Linie.] }
-( 9. Be3?? { 9...d5! greift den Lc4 und die Mitte an, und dein König steht noch auf e1. Rochiere zuerst. [%cal Rd7d5] } ) *
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer öffnet zwei Figuren und nimmt Raum?] }
+1... c5 { Schwarz kämpft um d4 und will dort deinen d-Bauern abtauschen. [%cal Rc5d4] }
+2. Nc3 { Vorerst kein d4: keine offene c-Linie, weniger Theorie. Dein Ziel ist der Königsflügel. [%cal Gc3d5] [%hint Wie stützt du e4, ohne die Mitte zu öffnen?] }
+2... Nc6 { Schwarz bewacht d4, das du ihm freiwillig lässt. [%cal Rc6d4] }
+3. f4 { Grand-Prix-Angriff: Ohne g3 gehst du direkt mit f4 gegen den König. [%cal Gf4f5] [%hint Wie startest du sofort am Königsflügel?] }
+( 3. d4? { 3...cxd4, und wegen ...Sxd4 darf deine Dame nicht zurücknehmen. Du verlierst einen Bauern. [%cal Rc5d4,Rc6d4] } )
+3... g6 { Schwarz bremst f5 und bereitet ...Lg7 vor. [%cal Rg6f5] }
+4. Nf3 { Der Springer passt auf d4 und e5 auf und macht die Rochade frei. [%cal Gf3e5,Gf3d4] [%hint Welche Figur entwickelst du gegen ...e5 und ...d4?] }
+4... Bg7 { Der Läufer schaut über d4 auf deinen Sc3. [%cal Rg7c3] }
+5. Bc4 { Ohne g3 ist der Läufer hier aktiv: Er zielt auf den schwachen Punkt f7. [%cal Gc4f7] [%hint Welches Feld neben dem König ist am schwächsten?] }
+( 5. Bb5 { Auch gut: Lb5 droht, den Sc6 zu tauschen. } )
+5... e6 { Schwarz macht die Diagonale nach f7 zu und plant ...d5. [%cal Rd7d5] }
+6. f5 { Bauernopfer: Du reißt Linien auf, bevor ...d5 deinen Läufer jagt. [%cal Gf5e6] [%hint Wie öffnest du Linien, bevor Schwarz die Mitte nimmt?] }
+( 6. d3 { Auch gut: ruhig ohne Opfer. } )
+6... Nge7 { Schwarz nimmt nicht, sondern deckt f5 und bereitet ...d5 vor. [%cal Re7f5,Rd7d5] }
+7. fxe6 { Du tauschst jetzt, damit die f-Linie für deinen Turm aufgeht. [%cal Ge6f7] [%hint Wie bekommt dein Turm später eine offene Linie?] }
+( 7. O-O?! { Zu langsam: 7...d5 greift deinen Lc4 an und erobert die Mitte. [%cal Rd7d5] } )
+7... fxe6 { Schwarz nimmt mit dem f-Bauern und deckt so d5. [%cal Re6d5] }
+8. d3 { d3 deckt Lc4 und e4 zugleich und öffnet dem Lc1 den Weg. [%cal Gd3c4,Gd3e4] [%hint Welcher Zug deckt Läufer und e4 auf einmal?] }
+8... O-O { Schwarz rochiert. Die f-Linie ist jetzt offen. }
+9. O-O { König sicher, und dein Turm steht sofort auf der offenen f-Linie. [%cal Gf1f8] [%hint Wie kommen König und Turm zugleich an den richtigen Platz?] }
+( 9. Be3?? { 9...d5 10.Lb3 d4 gabelt Sc3 und Le3. Erst rochieren. [%cal Rd7d5] } )
+( 9. Bg5?! { 9...h6 vertreibt den Läufer, danach rollen ...g5 und ...d5. [%cal Rh7h6] } )
+*

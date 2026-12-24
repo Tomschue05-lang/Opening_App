@@ -1,22 +1,26 @@
 [Event "Closed Sicilian: 2...e6"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit dem Königsbauern.] }
-1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
-2. Nc3 { Der Springer kontrolliert d5 und deckt e4. Danach folgen g3, Lg2 und f4. [%cal Gg2g3] [%hint Entwickle den Damenspringer, er kontrolliert d5.] }
-2... e6 { Schwarz bereitet d5 vor. }
-3. g3 { Du bereitest Lg2 vor, von dort drückst du auf d5. [%cal Gf1g2] [%hint Bereite das Fianchetto des Königsläufers vor.] }
-3... d5 { Schwarz schlägt sofort in der Mitte zu. Droht: d4 oder dxe4. [%cal Rd5d4] }
-4. exd5 { Du tauschst. Danach ist d5 allein und wird dein Ziel. Droht: Lb5+. [%cal Gf1b5] [%hint Öffne die Mitte mit einem Tausch.] }
-4... exd5 { Schwarz nimmt zurück. Deine Figuren schauen nun auf d5. }
-5. Bg2 { Dein Läufer ist der zweite Angreifer auf d5. Droht: Sxd5. [%cal Gc3d5] [%hint Bring den Läufer auf die lange Diagonale.] }
-5... d4 { Schwarz weicht aus und greift deinen Springer an. Droht: dxc3. [%cal Rd4c3] }
-6. Nce2 { Der Springer geht nach e2 und kann nach f4. [%cal Ge2f4] [%hint Weiche aus und greif d4 an.] }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer öffnet zwei Figuren und nimmt Raum?] }
+1... c5 { Schwarz kämpft um d4 und will dort deinen d-Bauern abtauschen. [%cal Rc5d4] }
+2. Nc3 { Vorerst kein d4: keine offene c-Linie, weniger Theorie. Dein Ziel ist der Königsflügel. [%cal Gc3d5] [%hint Wie stützt du e4, ohne die Mitte zu öffnen?] }
+2... e6 { Schwarz plant ...d5 und will die Mitte selbst nehmen. [%cal Rd7d5] }
+3. g3 { Der Läufer soll nach g2 und dort auf das Öffnen der Diagonale warten. [%cal Gf1g2] [%hint Wie antwortest du auf den geplanten Vorstoß ...d5?] }
+3... d5 { Schwarz schlägt sofort zu. Jetzt bleibt die Mitte nicht geschlossen. [%cal Rd5e4] }
+4. exd5 { Tausche: d5 wird ein Ziel, und die Diagonale für g2 geht auf. [%hint Was passiert mit der Diagonale, wenn der e-Bauer verschwindet?] }
+( 4. Bg2 { Auch gut: Schwarz mag dann mit ...d4 Raum nehmen. } )
+4... exd5 { Schwarz nimmt zurück. d5 hat nur noch die Dame als Deckung. }
+5. Bg2 { Sc3 und Lg2 greifen d5 an. Droht Sxd5. [%cal Gc3d5,Gg2d5] [%hint Welche Figur kann d5 zum zweiten Mal angreifen?] }
+5... d4 { Schwarz rückt vor und jagt deinen Sc3. [%cal Rd4c3] }
+6. Nce2 { Von e2 greift der Springer d4 an und kann nach f4. [%cal Ge2d4,Ge2f4] [%hint Wohin weicht der Springer und behält d4 im Blick?] }
+( 6. Ne4? { 6...f5 jagt den Springer, und er hat kein sicheres Feld. [%cal Rf7f5] } )
+( 6. Nd5 { Auch gut: Der Springer bleibt im Zentrum. } )
 6... Nc6 { Schwarz stützt d4. }
-7. d3 { Du blockierst den Bauern d4 und öffnest dem Lc1 den Weg. [%cal Gc1f4] [%hint Halte den Bauern d4 mit deinem d-Bauern auf.] }
-7... Nf6 { Schwarz entwickelt und nimmt dir e4. }
-8. Nf3 { Du entwickelst und greifst d4 an. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
+7. d3 { Du stoppst den Bauern d4 und öffnest dem Lc1 den Weg. [%cal Gc1f4] [%hint Wie verhinderst du, dass d4 noch weiter läuft?] }
+( 7. c3? { 7...d3 klemmt deinen d2-Bauern und den Lc1 ein. [%cal Rd4d3] } )
+7... Nf6 { Schwarz entwickelt sich und bewacht e4. }
+8. Nf3 { Der Springer greift d4 ein zweites Mal an. [%cal Gf3d4,Ge2d4] [%hint Welche Figur greift d4 zusätzlich an?] }
 8... Be7 { Schwarz macht die Rochade frei. }
-9. O-O { Dein König ist sicher. Zieht der Sf3 weg, wirkt der Lg2 auf den Sc6. [%hint Bring den König in Sicherheit.] }
-9... O-O { Beide Seiten sind fertig. Dein Plan: Sf4 und Druck auf der e-Linie. }
+9. O-O { König sicher. Zieht der Sf3 weg, wirkt dein Lg2 bis zum Sc6. [%hint Was fehlt, bevor du in der Mitte aktiv wirst?] }
+9... O-O { Beide sind fertig. Jetzt zählt der Druck auf d4 und die e-Linie. }
 *

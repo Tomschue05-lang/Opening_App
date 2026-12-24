@@ -1,21 +1,24 @@
 [Event "Closed Sicilian: 2...Sc6 3.g3 d6"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit dem Königsbauern.] }
-1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
-2. Nc3 { Der Springer kontrolliert d5 und deckt e4. Danach folgen g3, Lg2 und f4. [%cal Gg2g3] [%hint Entwickle den Damenspringer, er kontrolliert d5.] }
-2... Nc6 { Schwarz nimmt dir das Feld d4. }
-3. g3 { Du bereitest Lg2 vor und stützt e4 von hinten. [%cal Gf1g2] [%hint Bereite das Fianchetto des Königsläufers vor.] }
-3... d6 { Schwarz öffnet dem Lc8 den Weg und kontrolliert e5. }
-4. Bg2 { Der Läufer stützt e4 und macht die Diagonale hinter diesem Bauern stark. [%cal Gg2e4] [%hint Bring den Läufer auf die lange Diagonale.] }
-4... Nf6 { Schwarz greift e4 an, das ist aber gut gedeckt. }
-5. d3 { Du festigst e4 und öffnest dem Lc1 den Weg. [%cal Gd3e4] [%hint Stütze e4 mit einem Bauern.] }
-5... g6 { Schwarz will den Läufer nach g7 stellen. }
-6. Be3 { Der Läufer schaut auf c5 und bereitet Dd2 vor. [%cal Gd1d2] [%hint Entwickle den Läufer, er deckt d4.] }
-6... Bg7 { Der Läufer steht auf der langen Diagonale. Zieht der Sf6 weg, wirkt er auf d4 und c3. }
-7. Qd2 { Dame und Läufer stehen hintereinander: Du willst mit Lh6 den Lg7 tauschen. [%cal Ge3h6] [%hint Stell die Dame hinter den Läufer.] }
-7... O-O { Schwarz ist sicher. }
-8. Nge2 { Der Springer lässt den f-Bauern frei für f4. [%cal Gf2f4] [%hint Der Springer deckt d4 und lässt f4 frei.] }
-8... Rb8 { Der Turm stützt b5-b4. }
-9. O-O { Dein König ist sicher. Jetzt rollst du mit f4 vor. [%cal Gf2f4] [%hint Bring den König in Sicherheit.] }
-( 9. O-O-O? { 9...Sg4 tauscht deinen Le3, und die offene b-Linie zielt auf deinen König. Rochiere kurz mit 9.0-0, dort steht dein König sicherer. [%cal Rf6g4] } ) *
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer öffnet zwei Figuren und nimmt Raum?] }
+1... c5 { Schwarz kämpft um d4 und will dort deinen d-Bauern abtauschen. [%cal Rc5d4] }
+2. Nc3 { Vorerst kein d4: keine offene c-Linie, weniger Theorie. Dein Ziel ist der Königsflügel. [%cal Gc3d5] [%hint Wie stützt du e4, ohne die Mitte zu öffnen?] }
+2... Nc6 { Schwarz bewacht d4, das du ihm freiwillig lässt. [%cal Rc6d4] }
+3. g3 { Der Läufer soll nach g2: Er stützt e4 und schützt später deinen König. [%cal Gf1g2] [%hint Wie hältst du e4 fest, ohne die Mitte zu öffnen?] }
+( 3. d4? { 3...cxd4, und wegen ...Sxd4 darf deine Dame nicht zurücknehmen. Du verlierst einen Bauern. [%cal Rc5d4,Rc6d4] } )
+3... d6 { Schwarz deckt e5 und öffnet dem Lc8 den Weg. }
+4. Bg2 { Der Läufer stützt e4. Die Mitte bleibt zu, dein Spiel kommt am Königsflügel. [%cal Gg2e4] [%hint Wohin gehört der Läufer nach g3?] }
+4... Nf6 { Schwarz greift e4 an. Sc3 und Lg2 decken den Bauern schon. [%cal Rf6e4] }
+5. d3 { d3 stützt e4 zusätzlich und öffnet dem Lc1 den Weg. [%cal Gd3e4] [%hint Welcher Bauer sichert e4 und befreit den Lc1?] }
+5... g6 { Auch Schwarz fianchettiert: Der Läufer soll nach g7. [%cal Rf8g7] }
+6. Be3 { Plan Batterie: Dd2 und Lh6 sollen den kommenden Lg7 tauschen. [%cal Gd1d2] [%hint Welche Figur eröffnet den Plan gegen den Läufer g7?] }
+( 6. h3 { Auch gut: h3 nimmt Schwarz das Feld g4. } )
+6... Bg7 { Der Läufer nimmt die lange Diagonale. Er ist der Wächter des schwarzen Königs. }
+7. Qd2 { Jetzt droht Lh6: Fällt der Wächter g7, werden die dunklen Felder schwach. [%cal Ge3h6] [%hint Wie verstärkst du deinen Läufer für den Tausch auf h6?] }
+7... O-O { Schwarz rochiert. Dort wird dein Angriff stattfinden. }
+8. Nge2 { Von e2 deckt der Springer d4 und lässt den f-Bauern frei. [%cal Gf2f4] [%hint Wie entwickelst du den Springer und hältst f4 frei?] }
+8... Rb8 { Der Turm stützt ...b5-b4: Schwarz spielt am Damenflügel. [%cal Rb7b5] }
+9. O-O { Kurz rochieren, denn am Damenflügel wird Schwarz gefährlich. Danach kommt f4. [%cal Gf2f4] [%hint Auf welcher Seite ist dein König sicher, wenn ...b5 rollt?] }
+( 9. O-O-O? { Zu riskant: 9...Sg4 greift Le3 und f2 an, und ...b5 stürmt gegen deinen König. [%cal Rf6g4] } )
+*

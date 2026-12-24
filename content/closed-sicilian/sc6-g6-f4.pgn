@@ -1,21 +1,25 @@
 [Event "Closed Sicilian: 2...Sc6 3.g3 g6 mit f4"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit dem Königsbauern.] }
-1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
-2. Nc3 { Der Springer kontrolliert d5 und deckt e4. Danach folgen g3, Lg2 und f4. [%cal Gg2g3] [%hint Entwickle den Damenspringer, er kontrolliert d5.] }
-2... Nc6 { Schwarz nimmt dir das Feld d4. }
-3. g3 { Du bereitest Lg2 vor und stützt e4 von hinten. [%cal Gf1g2] [%hint Bereite das Fianchetto des Königsläufers vor.] }
-3... g6 { Schwarz will den Läufer nach g7 stellen. }
-4. Bg2 { Der Läufer zielt auf Schwarz' Damenflügel. [%cal Gg2b7] [%hint Bring den Läufer auf die lange Diagonale.] }
-4... Bg7 { Der Läufer drückt auf d4 und b2. }
-5. d3 { Du festigst e4 und öffnest dem Lc1 den Weg. [%cal Gd3e4] [%hint Stütze e4 mit einem Bauern.] }
-5... d6 { Schwarz deckt c5 und kontrolliert e5. }
-6. f4 { Du nimmst Raum am Königsflügel. [%cal Gf4f5] [%hint Nimm Raum am Königsflügel.] }
-6... e6 { Schwarz bremst f5 und bereitet Sge7 vor. }
-7. Nf3 { Der Springer steht hinter f4 und schaut nach g5 und h4. [%cal Gf3h4] [%hint Entwickle den Königsspringer.] }
-7... Nge7 { Der Springer deckt f5 und lässt den f-Bauern frei. }
-8. O-O { Dein König ist sicher, der Turm stützt f4-f5. [%cal Gf1f5] [%hint Bring den König in Sicherheit.] }
-8... O-O { Schwarz ist sicher. }
-9. Be3 { Du deckst d4 und bereitest d4 vor. [%cal Gd3d4] [%hint Entwickle den Läufer, er deckt d4.] }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer öffnet zwei Figuren und nimmt Raum?] }
+1... c5 { Schwarz kämpft um d4 und will dort deinen d-Bauern abtauschen. [%cal Rc5d4] }
+2. Nc3 { Vorerst kein d4: keine offene c-Linie, weniger Theorie. Dein Ziel ist der Königsflügel. [%cal Gc3d5] [%hint Wie stützt du e4, ohne die Mitte zu öffnen?] }
+2... Nc6 { Schwarz bewacht d4, das du ihm freiwillig lässt. [%cal Rc6d4] }
+3. g3 { Der Läufer soll nach g2: Er stützt e4 und schützt später deinen König. [%cal Gf1g2] [%hint Wie hältst du e4 fest, ohne die Mitte zu öffnen?] }
+( 3. d4? { 3...cxd4, und wegen ...Sxd4 darf deine Dame nicht zurücknehmen. Du verlierst einen Bauern. [%cal Rc5d4,Rc6d4] } )
+3... g6 { Auch Schwarz fianchettiert. Sein Läufer soll von g7 aus d4 bewachen. [%cal Rf8g7] }
+4. Bg2 { Der Läufer stützt e4. Zieht der e-Bauer später, wirkt er weit. [%cal Gg2e4] [%hint Wohin gehört der Läufer nach g3?] }
+4... Bg7 { Der Läufer schaut über das leere d4 auf deinen Sc3. [%cal Rg7c3] }
+5. d3 { d4 bleibt leer: Du hältst die Mitte zu, stützt e4 und öffnest den Lc1. [%cal Gd3e4] [%hint Welcher kleine Bauernzug sichert e4 und befreit den Lc1?] }
+5... d6 { Schwarz deckt c5 und bremst e5. }
+6. f4 { Die Mitte ist fest, also greifst du am Königsflügel an. Später droht f5. [%cal Gf4f5] [%hint Auf welchem Flügel kannst du Raum gewinnen?] }
+( 6. Be3 { Auch gut: Le3, Dd2 und Lh6, wie in unserer anderen Linie. } )
+6... e6 { Schwarz bremst f5 und macht den Weg für ...Sge7 frei. [%cal Re6f5] }
+7. Nf3 { Der Springer kommt hinter den f-Bauern und passt auf e5 und g5 auf. [%cal Gf3g5,Gf3e5] [%hint Wie entwickelst du den Springer, ohne den f-Bauern zu verstellen?] }
+7... Nge7 { Der Springer deckt f5 und lässt den schwarzen f-Bauern frei. [%cal Re7f5] }
+8. O-O { König sicher, Turm auf der f-Linie. Genau dort soll f5 durchbrechen. [%cal Gf4f5] [%hint Welche Figur gehört hinter den f-Bauern?] }
+8... O-O { Schwarz rochiert. Sein König ist jetzt dein Ziel. }
+9. Be3 { Du entwickelst die letzte Figur am Damenflügel. Auf ...Sd4 weicht der Läufer nach f2. [%cal Gf4f5,Gg3g4] [%hint Welche Leichtfigur fehlt noch, bevor du stürmst?] }
+( 9. d4? { Zu früh: 9...cxd4 nimmt den Bauern und greift deinen Sc3 an. [%cal Rc5d4] } )
+( 9. g4 { Auch gut: sofort stürmen. Schwarz hält mit ...f5 dagegen. } )
 *
