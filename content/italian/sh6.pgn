@@ -1,18 +1,19 @@
 [Event "Italienisch: 3...Sh6 4.d4 exd4 5.0-0 Le7 6.Lxh6"]
 [Result "*"]
 
-1. e4 { Dein Bauer nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
-2... Nc6 { Schwarz deckt e5. }
-3. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum schwächsten Punkt f7.] }
-3... Nh6 { Ein Randspringer: Er hilft kaum im Zentrum und lässt Schwarz zurückliegen. }
-4. d4 { Nimm das Zentrum. [%cal Gd4e5] [%hint Ins Zentrum mit dem d-Bauern.] }
-4... exd4 { Schwarz nimmt. Dein Lc1 greift jetzt den Sh6 an. [%cal Gc1h6] }
-5. O-O { Entwickeln geht vor, d4 holst du gleich zurück. [%hint Bring erst den König in Sicherheit.] }
-( 5. Bxh6?! { Zu früh: Vor der Rochade bringt der Tausch nichts, dein Vorteil ist fast weg. } )
-5... Be7 { Schwarz macht die Rochade frei und lässt Lxh6 zu. }
-6. Bxh6 { Jetzt zerstört der Tausch den Königsflügel. [%cal Gc1h6] [%hint Tausch den Randspringer, damit ein Bauer doppelt steht.] }
-6... gxh6 { Schwarz hat zerrissene Bauern am Königsflügel. [%csl Gh6,Gh7] }
-7. Nxd4 { Bauer zurück, und Schwarz hat Löcher vor dem König. [%hint Hol dir den Bauern zurück.] }
+1. e4 { Dein Bauer nimmt die Mitte und öffnet Läufer und Dame den Weg. [%hint Welcher Bauer macht gleich zwei Figuren den Weg frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet seinem Lf8 den Weg. }
+2. Nf3 { Du greifst e5 an, damit Schwarz reagieren muss, statt frei aufzubauen. [%cal Gf3e5] [%hint Welche Figur kann den Bauern e5 sofort angreifen?] }
+2... Nc6 { Schwarz deckt e5 und entwickelt dabei eine Figur. [%cal Rc6e5] }
+3. Bc4 { Warum nach c4? f7 deckt nur der König, und dorthin zielt dein Läufer. [%cal Gc4f7] [%csl Yf7] [%hint Welches Feld bei Schwarz deckt nur der König?] }
+3... Nh6 { Randspringer: Er deckt f7, hilft aber nicht in der Mitte. [%cal Rh6f7] }
+4. d4 { Die Mitte gehört dir, solange sein Springer am Rand steht. [%cal Gd4e5] [%hint Was nutzt du, während sein Springer abseits steht?] }
+4... exd4 { Schwarz nimmt. Jetzt sieht dein Lc1 den Sh6. [%cal Gc1h6] }
+5. O-O { Erst den König sichern, d4 läuft dir nicht weg. [%hint Was kommt vor dem Zurückholen?] }
+( 5. Bxh6?! { Zu früh: Vor der Rochade bringt der Tausch kaum etwas. } )
+( 5. Nxd4 { Auch gut: den Bauern gleich zurückholen. } )
+5... Be7 { Schwarz bereitet die Rochade vor und erlaubt Lxh6. }
+6. Bxh6 { Jetzt tauschen: ...gxh6 reißt den Königsflügel auf. [%cal Gc1h6] [%hint Welcher Tausch beschädigt seine Bauern vor dem König?] }
+6... gxh6 { Die Bauern am Königsflügel sind zerrissen. [%csl Gh6,Gh7] }
+7. Nxd4 { Bauer zurück, vor seinem König klaffen Löcher. [%hint Hol dir zurück, was noch fehlt.] }
 *

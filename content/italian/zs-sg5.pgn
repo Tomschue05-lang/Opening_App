@@ -1,26 +1,33 @@
 [Event "Italienisch: Zweispringer 4.Sg5 Sa5"]
 [Result "*"]
 
-1. e4 { Dein Bauer nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
-2... Nc6 { Schwarz deckt e5. }
-3. Bc4 { Die Italienische Partie: Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum schwächsten Punkt f7.] }
-3... Nf6 { Die Zweispringerverteidigung: Schwarz greift e4 an. [%cal Rf6e4] }
-4. Ng5 { Dein Springer greift f7 zweimal an. [%cal Gg5f7,Gc4f7] [%hint Greif f7 zweimal an.] }
-4... d5 { Der einzige gute Weg, f7 zu schützen: Schwarz sperrt deinen Läufer aus. Droht: dxc4. [%cal Rd5c4] }
-5. exd5 { Dein Bauer nimmt einen Bauern und greift den Sc6 an. [%cal Gd5c6] [%hint Nimm auf d5.] }
-5... Na5 { Die beste Antwort: Der Läufer wird angegriffen. [%cal Ra5c4] }
-6. Bb5+ { Der Läufer rettet sich mit Schach. [%cal Gb5e8] [%hint Gib Schach mit dem Läufer.] }
-6... c6 { Schwarz opfert einen Bauern für schnelle Entwicklung. Droht: cxb5. [%cal Rc6b5] }
-7. dxc6 { Nach ...bxc6 hast du immer noch einen Bauern mehr. [%hint Nimm auf c6.] }
-7... bxc6 { Schwarz nimmt zurück und greift deinen Läufer an. Droht: cxb5. [%cal Rc6b5] }
-8. Be2 { Zurück, du hast einen Bauern mehr. [%hint Zieh den Läufer nach e2 zurück.] }
-8... h6 { Schwarz fragt den Springer. Droht: hxg5. [%cal Rh6g5] }
-9. Nf3 { Der h-Bauer greift ihn an, also zurück. [%cal Rh6g5] [%hint Zieh den Springer zurück.] }
-9... e4 { Schwarz jagt den Springer weiter. Droht: exf3. [%cal Re4f3] }
-10. Ne5 { Ins Zentrum. [%hint Springer ins Zentrum.] }
-( 10. Nh4? { 10...g5 fängt den Springer am Rand. Geh mit 10.Se5 ins Zentrum. [%cal Rg7g5] } )
-10... Bd6 { Schwarz greift deinen Se5 an. Droht: Lxe5. [%cal Rd6e5] }
-11. d4 { Dein Bauer stützt den Se5. Ein Bauer mehr, Schwarz hat Aktivität. [%cal Gd4e5] [%hint Stütze den Springer auf e5.] }
-( 11. Nc4? { 11...Sxc4 tauscht ihn, und Schwarz ist schneller entwickelt. Stütze den Se5 mit 11.d4. [%cal Ra5c4] } ) *
+1. e4 { Dein Bauer nimmt die Mitte und öffnet Läufer und Dame den Weg. [%hint Welcher Bauer macht gleich zwei Figuren den Weg frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet seinem Lf8 den Weg. }
+2. Nf3 { Du greifst e5 an, damit Schwarz reagieren muss, statt frei aufzubauen. [%cal Gf3e5] [%hint Welche Figur kann den Bauern e5 sofort angreifen?] }
+2... Nc6 { Schwarz deckt e5 und entwickelt dabei eine Figur. [%cal Rc6e5] }
+3. Bc4 { Warum nach c4? f7 deckt nur der König, und dorthin zielt dein Läufer. [%cal Gc4f7] [%csl Yf7] [%hint Welches Feld bei Schwarz deckt nur der König?] }
+3... Nf6 { Zweispringerspiel: Schwarz greift e4 an, statt sich um f7 zu kümmern. [%cal Rf6e4] }
+4. Ng5 { Sg5 und Lc4 greifen f7 zu zweit an. Jetzt, solange Schwarz nicht rochiert hat. [%cal Gg5f7,Gc4f7] [%hint Wie greifst du f7 ein zweites Mal an?] }
+( 4. d3 { Auch gut: ruhig e4 decken. } )
+4... d5 { Schwarz muss f7 schützen: d5 verstellt deinem Läufer den Weg. [%cal Rd5c4] }
+5. exd5 { Der Läufer braucht seine Diagonale: Der Bauer greift nun den Sc6 an. [%cal Gd5c6] [%hint Welcher Stein kann den Sperrbauern schlagen?] }
+( 5. Bxd5?? { 5...Sxd5 6.exd5 Dxg5, und dein Springer ist weg. } )
+5... Na5 { Schwarz nimmt nicht zurück, sondern jagt deinen Läufer. [%cal Ra5c4] }
+6. Bb5+ { Mit Schach gewinnst du Zeit und behältst den Mehrbauern. [%cal Gb5e8] [%hint Wie rettest du den Läufer und greifst dabei an?] }
+( 6. d3?! { 6...h6 und ...e4 vertreiben deinen Springer mit Tempo. } )
+6... c6 { Schwarz opfert einen Bauern, um schnell zu entwickeln. [%cal Rc6b5] }
+7. dxc6 { Nimm mit Angriff auf b7, sonst hängt nach ...cxb5 dein Läufer. [%hint Dein Läufer ist angegriffen. Wie gewinnst du dabei etwas?] }
+7... bxc6 { Schwarz nimmt zurück und greift den Läufer erneut an. [%cal Rc6b5] }
+8. Be2 { Auf e2 steht der Läufer sicher, und du bleibst einen Bauern vorn. [%hint Wo steht der Läufer sicher?] }
+( 8. Ba4? { Am Rand steht er abseits, und Schwarz bekommt mit ...h6 die Initiative. } )
+8... h6 { Schwarz fragt den Springer, der jetzt ziehen muss. [%cal Rh6g5] }
+9. Nf3 { Zurück: Von f3 aus kommt der Springer später nach e5. [%cal Gf3e5] [%hint Der h-Bauer greift deinen Springer an. Wohin?] }
+( 9. Ne4?? { 9...Sxe4, und dein Springer ist weg. } )
+9... e4 { Schwarz jagt den Springer weiter und nimmt Raum. [%cal Re4f3] }
+10. Ne5 { Ins Zentrum statt an den Rand: Dort hat der Springer Halt. [%hint Wohin flieht der Springer, ohne am Rand zu landen?] }
+( 10. Nh4?? { 10...g5 fängt den Springer am Rand. } )
+10... Bd6 { Schwarz greift den Se5 an und entwickelt dabei. [%cal Rd6e5] }
+11. d4 { Stützt den Se5. Schwarz hat Raum und Zeit, du den Mehrbauern. [%cal Gd4e5] [%hint Wie hältst du den starken Springer in der Mitte?] }
+( 11. Nc4? { 11...Sxc4 tauscht ihn, und Schwarz entwickelt sich viel schneller. } )
+( 11. f4?! { 11...exf3 nimmt en passant, und dein Aufbau wird locker. } )
+*

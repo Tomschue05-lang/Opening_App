@@ -1,25 +1,29 @@
 [Event "Italienisch: Evans-Gambit 6...d6"]
 [Result "*"]
 
-1. e4 { Dein Bauer nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
-2... Nc6 { Schwarz deckt e5. }
-3. Bc4 { Die Italienische Partie: Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum schwächsten Punkt f7.] }
-3... Bc5 { Schwarz schaut nach f2 und d4. }
-4. b4 { Das Evans-Gambit: Der b-Bauer lenkt den Läufer ab. [%cal Gb4c5] [%hint Biete den b-Bauern an.] }
-4... Bxb4 { Schwarz nimmt den Bauern. Du gewinnst Zeit mit c3. }
-5. c3 { Mit Tempo, dann d4. [%cal Gc3b4] [%hint Greif den Läufer mit einem Bauern an.] }
-5... Ba5 { Der Läufer weicht aus und fesselt c3. }
-6. d4 { Großes Zentrum, schnelle Entwicklung. [%cal Gd4e5] [%hint Ins Zentrum mit dem d-Bauern.] }
-6... d6 { Schwarz stützt e5. }
-7. Qb3 { Doppelangriff auf f7. [%cal Gb3f7] [%hint Die Dame zielt zusammen mit dem Läufer auf f7.] }
-7... Qd7 { Schwarz deckt f7, blockiert aber den Lc8. }
-8. dxe5 { Öffne die Linien. [%hint Schlag auf e5.] }
-( 8. Ng5? { 8...Sxd4! greift deine Dame an und nimmt einen Bauern. Tausch zuerst mit 8.dxe5. [%cal Rc6d4] } )
-8... Bb6 { Der Läufer macht a5 für den Springer frei. Droht: Sa5. [%cal Rc6a5] }
-9. Nbd2 { Dein Springer kommt ins Spiel und deckt den Lc4. [%cal Gd2c4] [%hint Entwickle den Damenspringer.] }
-( 9. Ng5? { 9...Sxe5 deckt f7 und greift den Lc4 an. Entwickle zuerst mit 9.Sbd2. [%cal Rc6e5] } )
-9... Na5 { Schwarz greift Dame und Läufer an. Droht: Sxb3. [%cal Ra5b3] }
-10. Qc2 { Die Dame bleibt aktiv, der Lc4 ist bedroht. [%hint Weiche mit der Dame aus.] }
-( 10. Bb5?? { 10...c6 vertreibt den Läufer, danach hängt er. Tausche nicht hastig: 10.Dc2 rettet die Dame und den Läufer c4. [%cal Rc7c6] } ) *
+1. e4 { Dein Bauer nimmt die Mitte und öffnet Läufer und Dame den Weg. [%hint Welcher Bauer macht gleich zwei Figuren den Weg frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet seinem Lf8 den Weg. }
+2. Nf3 { Du greifst e5 an, damit Schwarz reagieren muss, statt frei aufzubauen. [%cal Gf3e5] [%hint Welche Figur kann den Bauern e5 sofort angreifen?] }
+2... Nc6 { Schwarz deckt e5 und entwickelt dabei eine Figur. [%cal Rc6e5] }
+3. Bc4 { Warum nach c4? f7 deckt nur der König, und dorthin zielt dein Läufer. [%cal Gc4f7] [%csl Yf7] [%hint Welches Feld bei Schwarz deckt nur der König?] }
+3... Bc5 { Schwarz zielt ebenso auf f2 und bewacht das Feld d4. [%cal Rc5f2,Rc5d4] }
+4. b4 { Du opferst den b-Bauern, damit c3 und d4 mit Tempo kommen. [%cal Gb4c5] [%hint Wie lenkst du den Lc5 ab, um schneller d4 zu spielen?] }
+( 4. Bxf7+?? { Zu früh: 4...Kxf7 5.Sxe5+ Sxe5, und du bekommst zu wenig zurück. } )
+( 4. c3 { Auch gut: ruhiger. Mit b4 holst du dir zusätzlich Zeit. } )
+4... Bxb4 { Schwarz nimmt. Jetzt greift c3 seinen Läufer mit an. }
+5. c3 { Dasselbe c3 wie in der ruhigen Partie, diesmal mit Angriff auf den Läufer. [%cal Gc3b4] [%hint Wie bereitest du d4 vor und jagst dabei den Läufer?] }
+5... Ba5 { Der Läufer bleibt auf der Diagonale zu deinem König. [%cal Ra5c3] }
+6. d4 { Jetzt zahlt sich der Bauer aus: d4 kommt, bevor Schwarz fertig ist. [%cal Gd4e5] [%hint Wofür hast du Tempo gewonnen?] }
+6... d6 { Schwarz stützt e5 und gibt ihn nicht her. [%cal Rd6e5] }
+7. Qb3 { Dame und Läufer zielen zusammen auf f7, das nur der König deckt. [%cal Gb3f7,Gc4f7] [%hint Welche Figur kann deinen Läufer bei f7 unterstützen?] }
+7... Qd7 { Die Dame deckt f7, steht aber dem Lc8 im Weg. [%cal Rd7f7] }
+8. dxe5 { Öffne die Mitte jetzt, bevor Schwarz seine Figuren entwirrt. [%cal Ge5d6] [%hint Seine Figuren stehen sich im Weg. Was öffnet Linien?] }
+( 8. Ng5?? { 8...Sxd4 greift deine Dame an, und dein Angriff auf f7 läuft ins Leere. } )
+8... Bb6 { Der Läufer macht a5 für den Springer frei. [%cal Rc6a5] }
+9. Nbd2 { Der Springer stützt Lc4, weil ...Sa5 gleich kommt. [%cal Gd2c4] [%hint Schwarz will Dame und Läufer angreifen. Wer stützt den Läufer?] }
+( 9. Ng5?? { 9...Sxe5 deckt f7 und greift deinen Lc4 an. Zuerst entwickeln. } )
+9... Na5 { Schwarz greift Dame und Lc4 zugleich an. [%cal Ra5b3,Ra5c4] }
+10. Qc2 { Die Dame weicht so, dass sie e4 mitdeckt. [%cal Gc2e4] [%hint Wohin mit der Dame, damit e4 gedeckt bleibt?] }
+( 10. Bb5?? { 10...c6 gewinnt Material, denn auch deine Dame b3 wird vom Sa5 angegriffen. } )
+( 10. Qa4?? { 10...Dxa4, denn die Dame d7 schaut auf dieser Diagonale bis a4. } )
+*

@@ -1,31 +1,38 @@
 [Event "Italienisch: Giuoco Pianissimo"]
 [Result "*"]
 
-1. e4 { Dein Bauer nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
-2... Nc6 { Schwarz deckt e5. }
-3. Bc4 { Die Italienische Partie: Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum schwächsten Punkt f7.] }
-3... Bc5 { Schwarz schaut nach f2 und d4. }
-4. c3 { Dein Bauer bereitet d4 vor und nimmt dem Lc5 das Feld d4. [%cal Gc3d4] [%hint Bereite d4 mit einem Bauern vor.] }
-4... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
-5. d3 { Ruhig: e4 gedeckt, kein offenes Zentrum. [%cal Gd3e4] [%hint Decke e4 mit dem d-Bauern.] }
-( 5. d4 { Auch spielbar (Möller-Angriff), hier lernst du den ruhigen Aufbau. } )
-5... d6 { Schwarz stützt e5 und den Lc5. }
+1. e4 { Dein Bauer nimmt die Mitte und öffnet Läufer und Dame den Weg. [%hint Welcher Bauer macht gleich zwei Figuren den Weg frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet seinem Lf8 den Weg. }
+2. Nf3 { Du greifst e5 an, damit Schwarz reagieren muss, statt frei aufzubauen. [%cal Gf3e5] [%hint Welche Figur kann den Bauern e5 sofort angreifen?] }
+2... Nc6 { Schwarz deckt e5 und entwickelt dabei eine Figur. [%cal Rc6e5] }
+3. Bc4 { Warum nach c4? f7 deckt nur der König, und dorthin zielt dein Läufer. [%cal Gc4f7] [%csl Yf7] [%hint Welches Feld bei Schwarz deckt nur der König?] }
+3... Bc5 { Schwarz zielt ebenso auf f2 und bewacht das Feld d4. [%cal Rc5f2,Rc5d4] }
+4. c3 { Du willst d4. Mit c3 kann dann ein Bauer auf d4 zurücknehmen. [%cal Gc3d4,Gd2d4] [%hint Du willst später d4. Welcher Bauer soll dann helfen?] }
+( 4. Bxf7+?? { Zu früh: 4...Kxf7 5.Sxe5+ Sxe5, und du bekommst zu wenig zurück. } )
+( 4. b4 { Auch gut: das Evans-Gambit. Hier bereitest du d4 erst in Ruhe mit c3 vor. } )
+4... Nf6 { Schwarz greift e4 an, bevor d4 kommt. Jetzt wählst du: d4 sofort oder d3. [%cal Rf6e4] }
+5. d3 { Ruhig: d3 deckt e4. So bleibt die Mitte fest, und d4 kommt gut vorbereitet. [%cal Gd3e4] [%hint e4 ist angegriffen. Wie deckst du ihn, ohne die Mitte zu öffnen?] }
+( 5. d4 { Auch gut: d4 sofort. Das ist schärfer und gibt Schwarz früh Gegenspiel. } )
+( 5. Ng5?! { Zu früh: 5...0-0 deckt f7, danach kommt ...d5 mit Tempo. } )
+5... d6 { Schwarz deckt e5 und den Lc5 und öffnet dem Lc8 den Weg. }
 ( 5... Ng4? { 6.d4 greift den Lc5 an, und der Angriff auf f2 läuft ins Leere. Besser entwickelt sich Schwarz in Ruhe. [%cal Rd3d4] } )
-6. O-O { König sicher, und der Turm kommt nach e1. [%cal Gf1e1] [%hint Rochiere.] }
-6... O-O { Schwarz ist sicher. }
-7. Re1 { Turm auf die e-Linie, später d4. [%cal Ge1e5] [%hint Turm auf die e-Linie.] }
-7... a6 { Schwarz schafft dem Lc5 ein Fluchtfeld auf a7. }
-8. a4 { Raum am Damenflügel, verhindert ...b5. [%cal Ga4b5] [%hint Verhindere ...b5.] }
-8... Ba7 { Der Läufer weicht vorsorglich aus. }
-9. h3 { Dein Bauer nimmt dem Lc8 das Feld g4. [%cal Gh3g4] [%hint Nimm dem Läufer das Feld g4.] }
-9... h6 { Schwarz nimmt dir das Feld g5. }
-10. Nbd2 { Der Springer geht über f1 nach g3. [%cal Gd2f1] [%hint Entwickle den Damenspringer nach d2.] }
-10... Re8 { Schwarz deckt e5 und schaut nach e4. }
-11. Nf1 { Unterwegs nach g3, nah am schwarzen König. [%cal Gf1g3] [%hint Der Springer geht weiter Richtung Königsflügel.] }
-11... Be6 { Schwarz stellt sich deinem Lc4 entgegen. Droht: d5. [%cal Rd6d5] }
-12. Bxe6 { Sonst nimmt Schwarz auf c4 und du bekommst Doppelbauern. [%cal Re6c4] [%hint Tausch die Läufer.] }
-12... Rxe6 { Schwarz nimmt mit dem Turm zurück. }
-13. Ng3 { Dann d4 oder Sh4-f5. [%cal Gg3f5] [%hint Bring den Springer nach g3.] }
+6. O-O { Erst den König in Sicherheit. Der Turm kann danach e4 decken und d4 stützen. [%cal Gf1e1] [%hint Was sollte vor jedem Plan in der Mitte geschehen?] }
+6... O-O { Schwarz rochiert ebenfalls. Nichts ist angegriffen, jetzt ist Zeit zum Umgruppieren. }
+7. Re1 { Der Turm deckt e4 und steht hinter dem Plan d4. [%cal Ge1e4] [%hint Welcher Turm kann den Bauern e4 von hinten decken?] }
+( 7. d4?! { Zu früh: Nach 7...Lb6 musst du e4 und d4 zugleich decken. } )
+7... a6 { Schwarz schafft dem Lc5 das Feld a7, damit b4 oder d4 ihn nicht jagen. }
+8. a4 { Warum jetzt? Sonst vertreibt ...b5 deinen Läufer von der Diagonale nach f7. [%cal Ga4b5] [%hint Schwarz will deinen Läufer mit einem Bauern jagen. Wie verhinderst du das?] }
+8... Ba7 { Der Läufer zieht sich zurück und zielt weiter auf f2. [%cal Ra7f2] }
+9. h3 { Dein Springer will nach g3. Vorher verbietest du ...Lg4 mit Fesselung. [%cal Rc8g4] [%csl Yg4] [%hint Welches Feld braucht der schwarze Läufer, um deinen Sf3 zu fesseln?] }
+9... h6 { Schwarz nimmt deinen Figuren das Feld g5. [%csl Yg5] }
+10. Nbd2 { Die Reise beginnt: d2, f1, g3. Unterwegs deckt der Springer e4. [%cal Gd2f1,Gd2e4] [%hint Dein Damenspringer will an den Königsflügel. Wo beginnt sein Umweg?] }
+( 10. d4?! { Zu früh: 10...Sxe4 11.Txe4 d5 gabelt Turm und Läufer. } )
+10... Re8 { Schwarz stellt den Turm hinter e5 und bereitet ...d5 vor. [%cal Re8e5] }
+11. Nf1 { Dein Turm hat f1 geräumt. Über dieses Feld kommt der Springer nach g3. [%cal Gf1g3] [%hint Der Turm hat ein Feld frei gemacht. Wer nutzt es?] }
+11... Be6 { Schwarz bietet deinem starken Läufer den Tausch an und stützt ...d5. [%cal Re6c4,Rd6d5] }
+12. Bxe6 { Nimmt Schwarz auf c4, bekommst du Doppelbauern. Darum tauschst du selbst. [%cal Re6c4] [%hint Dein Läufer ist angegriffen. Was passiert, wenn Schwarz zuerst tauscht?] }
+( 12. Bb3 { Auch gut: Der Läufer bleibt auf der Diagonale nach f7. } )
+12... Rxe6 { Schwarz schlägt mit dem Turm, so bleiben seine Bauern heil. }
+13. Ng3 { Angekommen: Der Springer deckt e4, schaut nach f5 und bereitet d4 vor. [%cal Gg3f5,Gg3e4,Gd3d4] [%hint Welches Ziel hat die Springerreise noch nicht erreicht?] }
+( 13. d4? { Zu früh: 13...exd4 14.cxd4 Sxe4, und der Te6 stützt den Springer. Erst Sg3. } )
 *

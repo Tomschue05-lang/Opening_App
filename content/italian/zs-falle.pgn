@@ -1,24 +1,29 @@
+[Event "?"]
 [Result "*"]
 
-1. e4 { Dein Bauer nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
-2... Nc6 { Schwarz deckt e5. }
-3. Bc4 { Die Italienische Partie: Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum schwächsten Punkt f7.] }
-3... Nf6 { Die Zweispringerverteidigung: Schwarz greift e4 an. [%cal Rf6e4] }
-4. Ng5 { Springer und Läufer greifen beide f7 an. [%cal Gg5f7,Gc4f7] [%hint Greif f7 zweimal an.] }
-4... d5 { Der einzige gute Weg, f7 zu schützen: Schwarz sperrt deinen Läufer aus. Droht: dxc4. [%cal Rd5c4] }
-5. exd5 { Dein Bauer nimmt einen Bauern und greift den Sc6 an. [%cal Gd5c6] [%hint Nimm auf d5.] }
-5... Nxd5 { Ungenau: Jetzt ist f7 schwach. }
-6. d4 { Öffnen, bevor du opferst (Lolli-Angriff). [%cal Gd4e5] [%hint Öffne das Zentrum.] }
-( 6. Nxf7 { Auch spielbar (Fried Liver), aber 6.d4 ist stärker. } )
-6... exd4 { Schwarz nimmt und öffnet dir die e-Linie. Richtig wäre Sxd4. }
-7. O-O { König sicher, und der Turm ist gleich auf der e-Linie. [%cal Gf1e1] [%hint Rochiere.] }
-7... Be7 { Schwarz schließt die e-Linie. Droht: Lxg5. [%cal Re7g5] }
-8. Nxf7 { Jetzt das Opfer. [%hint Opfere auf f7.] }
-( 8. Qf3? { 8...Lxg5 nimmt deinen Springer. Schlag vorher zu: 8.Sxf7! zieht den König heraus. [%cal Re7g5] } )
-8... Kxf7 { Der König muss heraus, denn dein Springer gabelte Dame und Turm. }
-9. Qf3+ { Schach mit Angriff auf d5. [%cal Gf3d5] [%hint Gib mit der Dame Schach.] }
-9... Ke6 { Der König deckt den Sd5 und wird jetzt gejagt. Droht: Se5. [%cal Rc6e5] }
-10. Re1+ { Der König steht im Zentrum: Weiß gewinnt. [%hint Turm mit Schach auf die e-Linie.] }
+1. e4 { Dein Bauer nimmt die Mitte und öffnet Läufer und Dame den Weg. [%hint Welcher Bauer macht gleich zwei Figuren den Weg frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet seinem Lf8 den Weg. }
+2. Nf3 { Du greifst e5 an, damit Schwarz reagieren muss, statt frei aufzubauen. [%cal Gf3e5] [%hint Welche Figur kann den Bauern e5 sofort angreifen?] }
+2... Nc6 { Schwarz deckt e5 und entwickelt dabei eine Figur. [%cal Rc6e5] }
+3. Bc4 { Warum nach c4? f7 deckt nur der König, und dorthin zielt dein Läufer. [%cal Gc4f7] [%csl Yf7] [%hint Welches Feld bei Schwarz deckt nur der König?] }
+3... Nf6 { Zweispringerspiel: Schwarz greift e4 an, statt sich um f7 zu kümmern. [%cal Rf6e4] }
+4. Ng5 { Sg5 und Lc4 greifen f7 zu zweit an. Jetzt, solange Schwarz nicht rochiert hat. [%cal Gg5f7,Gc4f7] [%hint Wie greifst du f7 ein zweites Mal an?] }
+( 4. d3 { Auch gut: ruhig e4 decken. } )
+4... d5 { Schwarz muss f7 schützen: d5 verstellt deinem Läufer den Weg. [%cal Rd5c4] }
+5. exd5 { Der Läufer braucht seine Diagonale: Der Bauer greift nun den Sc6 an. [%cal Gd5c6] [%hint Welcher Stein kann den Sperrbauern schlagen?] }
+( 5. Bxd5?? { 5...Sxd5 6.exd5 Dxg5, und dein Springer ist weg. } )
+5... Nxd5 { Ungenau: f7 deckt nur der König, und der Sd5 steht in der Läuferlinie. [%cal Gc4d5] [%csl Yf7] }
+6. d4 { Erst öffnen: d4 greift e5 an, bevor du auf f7 opferst. [%cal Gd4e5] [%hint Sein König steht in der Mitte. Was öffnet Linien zu ihm?] }
+( 6. Nxf7 { Auch gut: das Fried Liver. Der König muss dann nach vorn. } )
+6... exd4 { Schwarz öffnet damit die e-Linie zum eigenen König. Besser war ...Le6. }
+7. O-O { König sicher, und dein Turm kommt auf die offene e-Linie. [%cal Gf1e1] [%hint Wie bringst du deinen Turm gegen den König in der Mitte?] }
+7... Be7 { Der Läufer verstellt die e-Linie und greift deinen Sg5 an. [%cal Re7g5] }
+8. Nxf7 { Jetzt: Der König muss hervor, denn dein Springer gabelt Dame und Turm. [%cal Gf7d8,Gf7h8] [%hint Sein König ist der letzte Verteidiger von f7. Was folgt?] }
+( 8. Qf3?? { 8...Lxg5 nimmt deinen Springer. Schlag vorher auf f7 zu. } )
+8... Kxf7 { Der König muss nehmen, sonst fällt Dame oder Turm. }
+9. Qf3+ { Schach, und die Dame greift den Sd5 an. [%cal Gf3d5] [%hint Welcher Zug gibt Schach und greift zugleich den Sd5 an?] }
+( 9. Qh5+ { Auch gut: Auch dieses Schach hält den König in Bedrängnis. } )
+9... Ke6 { Der König deckt den Sd5 selbst und steht mitten im Brett. [%cal Re6d5] }
+10. Re1+ { Schach auf der offenen e-Linie. Genau dafür waren d4 und 0-0. [%cal Ge1e6] [%hint Welche Figur trifft den König auf der offenen Linie?] }
+( 10. Nc3 { Auch gut: Du entwickelst mit Angriff auf d5. } )
 *

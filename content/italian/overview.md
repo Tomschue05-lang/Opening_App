@@ -1,45 +1,102 @@
-> Läufer nach c4 gegen f7, dann c3 und d4: Du baust ein Zentrum und spielst gegen den schwächsten Punkt im schwarzen Lager.
+> Dein Läufer zielt auf f7, deine Bauern wollen nach d4. Trödelt Schwarz, spielst du d4 sofort. Sonst bereitest du es vor.
 
-## Die Idee
-Nach 3.Lc4 zielt dein Läufer auf f7, das nur der König deckt. Mit c3 bereitest du d4 vor, damit ein Bauer auf d4 zurücknehmen kann. Je nach Antwort spielst du scharf (Evans-Gambit, 4.Sg5 im Zweispringerspiel) oder ruhig mit d3, Sbd2 und einem langsamen Aufbau.
-
-```brett
-züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6
-pfeile: [%cal Gd2d4,Gc4f7] [%csl Yd4,Yf7]
-text: Giuoco Piano: c3 bereitet d4 vor, der Läufer zielt auf f7.
-```
-
-## Bauernhebel
-- **d2-d4**: Der zentrale Hebel. Nach exd4 nimmt der c-Bauer zurück, und du hast das Ideal-Zentrum e4/d4.
-- **b2-b4** im Evans-Gambit: Ein Bauer für Tempo gegen den Lc5 und schnelles d4.
-- **a2-a4** gegen einen Läufer auf b6 im ruhigen Aufbau.
-- Schwarz kontert mit **...d5**: Im Zweispringerspiel nach 4.Sg5 ist das der wichtigste Zug.
+## 1. Das Ziel f7
+f7 deckt nur der König. Darum geht dein Läufer nach c4.
 
 ```brett
-züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.b4
-pfeile: [%cal Gb4c5,Gc2c3,Gd2d4]
-text: Evans-Gambit: b4 lenkt den Läufer ab, dann c3 und d4 mit Tempo.
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4
+pfeile: [%cal Gc4f7] [%csl Yf7]
+text: Von c4 aus schaut der Läufer auf den schwächsten Punkt.
 ```
 
-## Wichtige Felder
-- **f7**: Ziel für Lc4, Sg5 und Db3.
-- **d4 und d5**: Wer das Zentrum hält, entscheidet die Partie. Sd5 ist ein typischer Sprung.
-- **g5**: Für Sg5 gegen f7 und für Lg5, das den Springer f6 fesselt.
-- **e5**: Nach d4 und dxe5 kann dein Bauer den Springer f6 vertreiben.
+## 2. c3 bereitet d4 vor
+Mit c3 kann auf d4 ein Bauer zurücknehmen. So bleiben zwei Bauern in der Mitte.
 
-## Wohin die Figuren gehören
-- **Lc4** auf der Diagonale gegen f7, notfalls nach **b3** oder **c2** zurück.
-- **Sf3**, der Damenspringer über **d2-f1-g3**, 0-0 und **Te1**.
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d4 exd4 6.cxd4
+pfeile: [%cal Gc4f7] [%csl Yd4,Ye4]
+text: Das Zentrum, für das c3 da war.
+```
 
-## Wann Sg5 und Lxf7+ klappen
-**Sg5** passt im Zweispringerspiel (3...Sf6). Hat Schwarz ...h6 gezogen, geht der Springer auf g5 verloren. **Lxf7+** lohnt nur, wenn danach ein Damenschach oder eine Gabel Material zurückholt.
+## 3. Sofort oder in Ruhe?
+Nach ...Sf6 kannst du d4 sofort spielen. Ruhiger deckt d3 erst e4 und hält die Mitte fest.
 
-## Wenn Schwarz vom Buch abweicht
-- **Trödelt er** (...h6, ...Sh6, ...f6): Sofort d4.
-- **3...h6 4.d4 Sf6?** e5 ist zu schwach: Sxe5.
-- **Greift er mit ...f5 an:** Nicht schlagen, sondern d4.
-- **Dame oder König stehen auf der e-Linie:** Te1.
-- **Schach, das du blocken kannst?** Blocken mit Entwicklung (Sc3 oder Ld2).
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d3
+pfeile: [%cal Gd3e4,Rf6e4]
+text: d3 deckt e4, d4 kommt später.
+```
+
+## 4. Der Springer wandert
+Im ruhigen Aufbau geht der Damenspringer über d2 und f1 nach g3. Der Turm auf e1 macht f1 frei.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d3 d6 6.O-O O-O 7.Re1 a6 8.a4 Ba7 9.h3 h6 10.Nbd2 Re8 11.Nf1 Be6 12.Bxe6 Rxe6 13.Ng3
+pfeile: [%cal Gg3f5,Gg3e4,Gd3d4]
+text: Angekommen: e4 ist gedeckt, f5 und d4 warten.
+```
+
+## Was wäre, wenn du d4 zu früh ziehst?
+Ohne den Bauern d3 schlägt Schwarz auf e4 und holt die Figur mit ...d5 zurück.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d3 d6 6.O-O O-O 7.Re1 a6 8.a4 Ba7 9.h3 h6 10.d4 Nxe4 11.Rxe4 d5
+pfeile: [%cal Rd5e4,Rd5c4]
+text: ...d5 gabelt Turm und Läufer.
+```
+
+## Was wäre, wenn du auf f7 opferst?
+Ohne Vorbereitung ist es zu früh. Du bekommst für den Läufer zu wenig.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.Bxf7+ Kxf7 5.Nxe5+ Nxe5
+pfeile: [%cal Re5f3]
+text: 4.Lxf7+ verliert Material und Angriffskraft.
+```
+
+## 5. Wenn Schwarz e4 angreift: 4.Sg5
+Gegen 3...Sf6 greifst du f7 doppelt an. ...d5 ist die normale Antwort.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5
+pfeile: [%cal Gg5f7,Gc4f7,Rd7d5]
+text: Zwei Angreifer, ein Verteidiger.
+```
+
+## 6. Schneller mit dem Bauernopfer: 4.b4
+b4 lenkt den Läufer ab. Dann kommen c3 und d4 mit Tempo.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.b4 Bxb4 5.c3 Ba5 6.d4
+pfeile: [%cal Gd4e5,Gc4f7]
+text: Ein Bauer weniger, dafür Zeit und Mitte.
+```
+
+## Welcher Plan wann?
+- **Schwarz trödelt** (...h6, ...f6, ...Sh6): sofort d4.
+- **Er greift e4 an** (...Sf6 nach 3...Lc5): d4 sofort oder ruhig d3.
+- **Er greift e4 mit 3...Sf6 an:** 4.Sg5 oder ruhig 4.d3.
+- **Er greift mit ...f5 an:** nicht schlagen, d4.
+- **Dame oder König stehen auf der e-Linie:** Turm nach e1.
+
+## Struktur und Hebel
+Nach d4 und ...exd4 nimmst du mit dem c-Bauern zurück. Schwarz kontert mit ...d5, dann bleibt oft ein einzelner Bauer auf d4.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d4 exd4 6.cxd4 Bb4+ 7.Bd2 Bxd2+ 8.Nbxd2 d5
+pfeile: [%cal Rd5c4,Rd5e4,Ge4d5]
+text: ...d5 ist der Gegenschlag, du tauschst auf d5.
+```
+
+## Was der Gegner will
+Schwarz will ...d5, um deinen Läufer zu vertreiben und die Mitte zu bekommen. Außerdem stört ...Lg4 den Verteidiger von d4.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d3 d6 6.O-O O-O 7.Re1
+pfeile: [%cal Rd6d5,Rc8g4]
+text: Gegen ...Lg4 spielst du bald h3.
+```
+
 
 ## Stärken
 - Jede Figur steht auf einem logischen Feld.
@@ -49,11 +106,6 @@ text: Evans-Gambit: b4 lenkt den Läufer ab, dann c3 und d4 mit Tempo.
 - Der Lc4 kann mit ...Sa5 oder ...d5 vertrieben werden.
 - Ziehst du d4 zu früh, kann sich Schwarz mit ...d5 befreien.
 - Mit d3 ist der Vorteil klein.
-
-## Langfristige Chancen
-- Ruhiger Plan: d3, dann später d4 oder ein Angriff am Königsflügel.
-- Im Evans-Gambit: offene Linien und Angriff gegen den König in der Mitte.
-- Nach a4 kann dein Läufer bis a2 zurückgehen und zielt von dort weiter auf f7.
 
 ## Risiken
 - Nach 4.Sg5 solltest du 4...d5 kennen. 4...Lc5 (Traxler) greift f2 an.

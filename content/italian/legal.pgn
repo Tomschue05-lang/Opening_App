@@ -1,20 +1,22 @@
 [Event "Italienisch: Seekadettenmatt (Falle)"]
 [Result "*"]
 
-1. e4 { Dein Bauer nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
-2... Nc6 { Schwarz deckt e5. }
-3. Bc4 { Die Italienische Partie: Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum schwächsten Punkt f7.] }
-3... d6 { Schwarz stützt e5, der Lf8 wird passiv. }
-4. Nc3 { Dein Springer kommt ins Spiel und kontrolliert d5, das wird gleich wichtig. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
-4... Bg4 { Schwarz fesselt den Sf3, aber die Fesselung ist trügerisch. }
-5. h3 { Frag den Läufer. [%hint Stell dem Läufer auf g4 eine Frage.] }
-( 5. Nxe5?? { 5...Sxe5 deckt den Lg4, das Matt klappt hier nicht. Frag den Läufer zuerst mit 5.h3. [%cal Rc6e5] } )
-5... Bh5 { Ein Fehler: Jetzt klappt das Damenopfer. }
-6. Nxe5 { Opfere die Dame! Nach ...Lxd1 folgt Matt. [%cal Ge5f7] [%hint Schlag auf e5, obwohl die Dame hängt.] }
-6... Bxd1 { Schwarz nimmt die Dame und wird matt gesetzt. Droht: dxe5. [%cal Rd6e5] }
-7. Bxf7+ { Der König hat nur noch das Feld e7. [%csl Re7] [%hint Schach mit dem Läufer auf f7.] }
-7... Ke7 { Der einzige Zug. Jetzt setzt dein Springer matt. [%cal Gc3d5] }
-8. Nd5# { Matt mit drei Leichtfiguren. [%hint Der letzte Springer setzt matt.] }
+1. e4 { Dein Bauer nimmt die Mitte und öffnet Läufer und Dame den Weg. [%hint Welcher Bauer macht gleich zwei Figuren den Weg frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet seinem Lf8 den Weg. }
+2. Nf3 { Du greifst e5 an, damit Schwarz reagieren muss, statt frei aufzubauen. [%cal Gf3e5] [%hint Welche Figur kann den Bauern e5 sofort angreifen?] }
+2... Nc6 { Schwarz deckt e5 und entwickelt dabei eine Figur. [%cal Rc6e5] }
+3. Bc4 { Warum nach c4? f7 deckt nur der König, und dorthin zielt dein Läufer. [%cal Gc4f7] [%csl Yf7] [%hint Welches Feld bei Schwarz deckt nur der König?] }
+3... d6 { Schwarz stützt e5 und sperrt seinen Lf8 ein. }
+4. Nc3 { Der Springer deckt e4 und schaut nach d5. Das wird gleich wichtig. [%cal Gc3d5] [%hint Welche Figur schaut auf das Feld d5?] }
+( 4. d4 { Auch gut: sofort in die Mitte. } )
+4... Bg4 { Schwarz fesselt den Sf3, doch die Fesselung hält nicht sicher. [%cal Rg4d1] }
+5. h3 { Frag den Läufer: Nimmt er f3, kommt deine Dame frei. Weicht er, wartet die Falle. [%cal Gh3g4] [%hint Wie zwingst du den Läufer zu einer Entscheidung?] }
+( 5. Nxe5?? { 5...Sxe5 deckt den Lg4, und das Matt klappt nicht. } )
+5... Bh5 { Schwarz hält an der Fesselung fest, hat aber keinen Verteidiger für f7. }
+6. Nxe5 { Opfere die Dame: ...Lxd1 läuft ins Matt. Nach ...Sxe5 holt Dxh5 die Figur zurück. [%cal Ge5f7,Gd1h5] [%hint Ist die Fesselung echt? Schau, was die Dame wert wäre.] }
+( 6. g4?! { 6...Lg6, und die Chance auf e5 ist vorbei. } )
+6... Bxd1 { Schwarz nimmt die Dame und übersieht das Matt. [%cal Rd6e5] }
+7. Bxf7+ { Der König hat nur noch e7. [%csl Re7] [%hint Welches Schach treibt den König nach vorn?] }
+7... Ke7 { Der einzige Zug. [%cal Gc3d5] }
+8. Nd5# { Matt mit drei Leichtfiguren. [%hint Welcher Springer trifft e7 und deckt die Flucht?] }
 *

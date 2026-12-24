@@ -1,24 +1,26 @@
 [Event "Italienisch: 3...Sd4 (Shilling-Falle vermeiden)"]
 [Result "*"]
 
-1. e4 { Dein Bauer nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
-2... Nc6 { Schwarz deckt e5. }
-3. Bc4 { Die Italienische Partie: Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum schwächsten Punkt f7.] }
-3... Nd4 { Eine Falle: Nach Sxe5? kommt ...Dg5! }
-4. Nxd4 { Tausch den Springer, nimm nicht auf e5. [%hint Schlag den Springer auf d4.] }
-( 4. Nxe5?? { Die Shilling-Falle: ...Dg5 greift e5 und g2 an, nach Sxf7 Dxg2 droht Matt. } )
-4... exd4 { Schwarz nimmt zurück und hat keine Figur entwickelt. }
-5. O-O { Rochiere: Schwarz hat noch keine Figur im Spiel. [%hint Rochiere.] }
-5... d6 { Schwarz bremst e5. }
-6. c3 { Dein Bauer greift d4 an. [%cal Gc3d4] [%hint Greif den Bauern d4 an.] }
-6... dxc3 { Schwarz nimmt den Bauern, du wirst dafür schneller fertig. Droht: cxd2. [%cal Rc3d2] }
-7. Nxc3 { Weit voraus in der Entwicklung. [%hint Nimm mit dem Springer zurück.] }
+1. e4 { Dein Bauer nimmt die Mitte und öffnet Läufer und Dame den Weg. [%hint Welcher Bauer macht gleich zwei Figuren den Weg frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet seinem Lf8 den Weg. }
+2. Nf3 { Du greifst e5 an, damit Schwarz reagieren muss, statt frei aufzubauen. [%cal Gf3e5] [%hint Welche Figur kann den Bauern e5 sofort angreifen?] }
+2... Nc6 { Schwarz deckt e5 und entwickelt dabei eine Figur. [%cal Rc6e5] }
+3. Bc4 { Warum nach c4? f7 deckt nur der König, und dorthin zielt dein Läufer. [%cal Gc4f7] [%csl Yf7] [%hint Welches Feld bei Schwarz deckt nur der König?] }
+3... Nd4 { Eine Falle: Schwarz hofft, dass du den Bauern e5 nimmst. [%cal Rd4f3] }
+4. Nxd4 { Nimm den Springer, nicht e5. Sein Ausflug hat nur Zeit gekostet. [%hint Sein Springer steht vorgerückt. Was lohnt sich mehr als e5?] }
+( 4. Nxe5?? { 4...Dg5 greift e5 und g2 an, nach 5.Sxf7 Dxg2 wirst du mattgesetzt. } )
+4... exd4 { Schwarz nimmt zurück und hat noch keine Figur entwickelt. }
+5. O-O { König weg, während Schwarz noch nichts entwickelt hat. [%hint Was bringt dich jetzt am schnellsten voran?] }
+5... d6 { Schwarz öffnet dem Lc8 den Weg und verhindert e5. }
+6. c3 { Greif den vorgerückten d4-Bauern an: So bekommst du deine Figuren mit Tempo. [%cal Gc3d4] [%hint Welcher Bauer von Schwarz ist eine Angriffsfläche?] }
+( 6. d3 { Auch gut: ruhig die Figuren entwickeln. } )
+6... dxc3 { Schwarz nimmt und überlässt dir die schnellere Entwicklung. [%cal Rc3d2] }
+7. Nxc3 { Zwei Figuren draußen und rochiert, Schwarz hat noch nichts. [%hint Mit welchem Zug entwickelst du und nimmst zurück?] }
 7... Nf6 { Schwarz entwickelt, lässt aber f7 und b7 schwach. }
-8. Qb3 { Doppelangriff auf f7 und b7. [%cal Gb3f7,Gb3b7] [%hint Die Dame zielt auf f7 und b7.] }
-8... Be6 { Schwarz schützt f7. Droht: Lxc4. [%cal Re6c4] }
-9. Bxe6 { Danach steht auf e6 ein schwacher Bauer. [%cal Gb3e6] [%hint Tausch die Läufer.] }
+8. Qb3 { Dame und Lc4 zielen auf f7, die Dame auch auf b7. [%cal Gb3f7,Gb3b7] [%hint Welche Dameidee trifft zwei Schwächen?] }
+8... Be6 { Der Läufer stellt sich vor f7. [%cal Re6c4] }
+9. Bxe6 { Nach ...fxe6 steht auf e6 ein schwacher Bauer, den die Dame trifft. [%cal Gb3e6] [%hint Wie machst du aus seinem Verteidiger eine Schwäche?] }
+( 9. Qxb7? { 9...Lxc4 nimmt deinen besten Angreifer, und dein Vorteil schrumpft. } )
 9... fxe6 { Schwarz nimmt zurück, e6 wird sofort dein Ziel. }
-10. Qxe6+ { Ein Bauer mehr, und der König steht offen. [%hint Schlag auf e6 mit Schach.] }
+10. Qxe6+ { Mit Schach den Bauern holen, der König bleibt in der Mitte. [%hint Welche Figur holt den schwachen Bauern mit Schach?] }
 *

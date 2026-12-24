@@ -1,21 +1,25 @@
+[Event "?"]
 [Result "*"]
 
-1. e4 { Dein Bauer nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
-2... Nc6 { Schwarz deckt e5. }
-3. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum schwächsten Punkt f7.] }
+1. e4 { Dein Bauer nimmt die Mitte und öffnet Läufer und Dame den Weg. [%hint Welcher Bauer macht gleich zwei Figuren den Weg frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet seinem Lf8 den Weg. }
+2. Nf3 { Du greifst e5 an, damit Schwarz reagieren muss, statt frei aufzubauen. [%cal Gf3e5] [%hint Welche Figur kann den Bauern e5 sofort angreifen?] }
+2... Nc6 { Schwarz deckt e5 und entwickelt dabei eine Figur. [%cal Rc6e5] }
+3. Bc4 { Warum nach c4? f7 deckt nur der König, und dorthin zielt dein Läufer. [%cal Gc4f7] [%csl Yf7] [%hint Welches Feld bei Schwarz deckt nur der König?] }
 3... h6 { Schwarz verhindert Sg5, verliert dabei aber Zeit. [%csl Yg5] }
-4. d4 { Die Zeit nutzen: Sofort ins Zentrum. [%cal Gd4e5] [%hint Öffne das Zentrum, solange Schwarz trödelt.] }
-4... Nf6 { Ein großer Fehler: e5 ist zu schwach gedeckt. }
-5. Nxe5 { Dein Springer gewinnt den Bauern, f7 ist doppelt angegriffen. [%cal Ge5f7,Gc4f7] [%hint Schlag auf e5 mit dem Springer.] }
-( 5. dxe5?! { Auch gut für dich, aber Sxe5 ist deutlich stärker. } )
-5... Nxe5 { Schwarz nimmt zurück, verliert aber die Rochade. Droht: Sxc4. [%cal Re5c4] }
-6. dxe5 { Der Bauer greift den Sf6 an. [%cal Ge5f6] [%hint Nimm zurück und greif dabei an.] }
-6... Nxe4 { Schwarz holt den Bauern, doch jetzt schlägt Lxf7+ ein. }
-7. Bxf7+ { Der König wird herausgezogen, dann fällt der Springer. [%cal Gd1d5] [%hint Ein Schach, das den König weglockt.] }
-7... Kxf7 { Der König nimmt. Deine Dame gibt gleich Schach und holt den Se4. }
-8. Qd5+ { Schach und Angriff auf den Se4. [%cal Gd5f7,Gd5e4] [%hint Die Dame gibt Schach und trifft den Springer.] }
-8... Ke8 { Der König geht zurück. Der Springer e4 ist verloren. Droht: Sc5. [%cal Re4c5] }
-9. Qxe4 { Ein Bauer mehr, und Schwarz darf nicht mehr rochieren. [%hint Nimm den Springer.] }
+4. d4 { Die geschenkte Zeit nutzt du sofort für die Mitte, ohne erst c3 zu spielen. [%cal Gd4e5] [%hint Schwarz hat am Rand gezogen. Wo antwortest du?] }
+( 4. Ng5?? { 4...hxg5, denn h6 deckt g5. Der Springer geht verloren. } )
+( 4. O-O { Auch gut: erst rochieren, d4 kommt danach. } )
+4... Nf6 { Grober Fehler: Springer und d-Bauer greifen e5 an, nur der Sc6 deckt. [%csl Ye5] }
+5. Nxe5 { Du holst e5 und zielst mit Springer und Läufer auf f7. [%cal Ge5f7,Gc4f7] [%hint Womit schlägst du e5, um zugleich f7 anzugreifen?] }
+( 5. dxe5? { Gewinnt den Bauern, verpasst aber mehr: 5.Sxe5 zielt zugleich auf f7. } )
+5... Nxe5 { Schwarz nimmt und greift deinen Lc4 an. [%cal Re5c4] }
+6. dxe5 { Der Bauer greift den Sf6 an. [%cal Ge5f6] [%hint Wie nimmst du zurück und greifst gleich an?] }
+6... Nxe4 { Schwarz holt einen Bauern, sein König steht aber unsicher. }
+7. Bxf7+ { Erst den König weglocken, dann gibt die Dame Schach auf d5. [%cal Gd1d5] [%hint Wer muss vom Springer weggelockt werden?] }
+( 7. Qd5? { 7...Sg5 rettet den Springer. Erst das Schach auf f7. } )
+7... Kxf7 { Der König nimmt und steht jetzt offen. }
+8. Qd5+ { Schach und Angriff auf den Se4. [%cal Gd5f7,Gd5e4] [%hint Welches Damenschach trifft den Springer mit?] }
+8... Ke8 { Der König geht zurück, der Se4 ist verloren. }
+9. Qxe4 { Ein Bauer mehr, und Schwarz darf nicht mehr rochieren. [%hint Hol den Lohn ab.] }
 *

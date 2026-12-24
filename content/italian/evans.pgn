@@ -1,23 +1,28 @@
 [Event "Italienisch: Evans-Gambit 6...exd4"]
 [Result "*"]
 
-1. e4 { Dein Bauer nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
-2... Nc6 { Schwarz deckt e5. }
-3. Bc4 { Die Italienische Partie: Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum schwächsten Punkt f7.] }
-3... Bc5 { Schwarz schaut nach f2 und d4. }
-4. b4 { Das Evans-Gambit: Der b-Bauer lenkt den Läufer ab. [%cal Gb4c5] [%hint Biete den b-Bauern an.] }
-4... Bxb4 { Schwarz nimmt den Bauern. Du gewinnst Zeit mit c3. }
-5. c3 { Mit Tempo, dann d4. [%cal Gc3b4] [%hint Greif den Läufer mit einem Bauern an.] }
-5... Ba5 { Der Läufer weicht aus und fesselt c3. }
-6. d4 { Großes Zentrum, schnelle Entwicklung. [%cal Gd4e5] [%hint Ins Zentrum mit dem d-Bauern.] }
-6... exd4 { Schwarz nimmt den zweiten Bauern. Droht: dxc3. [%cal Rd4c3] }
-7. O-O { König in Sicherheit, cxd4 folgt. [%hint Rochiere.] }
-7... Nge7 { Schwarz entwickelt vorsichtig und will rochieren. }
-8. cxd4 { Jetzt stehen zwei Bauern breit in der Mitte. [%csl Gd4,Ge4] [%hint Nimm den Bauern auf d4.] }
-8... d5 { Schwarz schlägt in der Mitte zurück. Droht: dxc4. [%cal Rd5c4] }
-9. exd5 { Dein Bauer öffnet die e-Linie, solange der König auf e8 steht. [%cal Gf1e1] [%hint Nimm auf d5.] }
-9... Nxd5 { Schwarz nimmt zurück. Der König steht aber noch in der Mitte. Droht: 0-0. }
-10. Ba3 { Dein Läufer hält den schwarzen König in der Mitte. [%cal Ga3f8] [%hint Der Läufer zielt auf f8 und verhindert die Rochade.] }
+1. e4 { Dein Bauer nimmt die Mitte und öffnet Läufer und Dame den Weg. [%hint Welcher Bauer macht gleich zwei Figuren den Weg frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet seinem Lf8 den Weg. }
+2. Nf3 { Du greifst e5 an, damit Schwarz reagieren muss, statt frei aufzubauen. [%cal Gf3e5] [%hint Welche Figur kann den Bauern e5 sofort angreifen?] }
+2... Nc6 { Schwarz deckt e5 und entwickelt dabei eine Figur. [%cal Rc6e5] }
+3. Bc4 { Warum nach c4? f7 deckt nur der König, und dorthin zielt dein Läufer. [%cal Gc4f7] [%csl Yf7] [%hint Welches Feld bei Schwarz deckt nur der König?] }
+3... Bc5 { Schwarz zielt ebenso auf f2 und bewacht das Feld d4. [%cal Rc5f2,Rc5d4] }
+4. b4 { Du opferst den b-Bauern, damit c3 und d4 mit Tempo kommen. [%cal Gb4c5] [%hint Wie lenkst du den Lc5 ab, um schneller d4 zu spielen?] }
+( 4. Bxf7+?? { Zu früh: 4...Kxf7 5.Sxe5+ Sxe5, und du bekommst zu wenig zurück. } )
+( 4. c3 { Auch gut: ruhiger. Mit b4 holst du dir zusätzlich Zeit. } )
+4... Bxb4 { Schwarz nimmt. Jetzt greift c3 seinen Läufer mit an. }
+5. c3 { Dasselbe c3 wie in der ruhigen Partie, diesmal mit Angriff auf den Läufer. [%cal Gc3b4] [%hint Wie bereitest du d4 vor und jagst dabei den Läufer?] }
+5... Ba5 { Der Läufer bleibt auf der Diagonale zu deinem König. [%cal Ra5c3] }
+6. d4 { Jetzt zahlt sich der Bauer aus: d4 kommt, bevor Schwarz fertig ist. [%cal Gd4e5] [%hint Wofür hast du Tempo gewonnen?] }
+6... exd4 { Schwarz nimmt. Dein c3 ist gefesselt und nimmt nicht zurück. [%cal Ra5c3] }
+7. O-O { Aus der Fesselung heraus: Jetzt kann c3 wieder schlagen. [%cal Gc3d4] [%hint Wie befreist du deinen c3-Bauern aus der Fesselung?] }
+( 7. Qb3 { Auch gut: Dame und Läufer zielen sofort auf f7. } )
+7... Nge7 { Der Springer geht nach e7, um ...d5 zu stützen und zu rochieren. [%cal Re7d5] }
+8. cxd4 { Zwei Bauern breit in der Mitte: Dafür hast du den b-Bauern gegeben. [%csl Gd4,Ge4] [%hint Hol dir zurück, was in der Mitte steht.] }
+8... d5 { Schwarz stößt zurück und greift e4 und Lc4 zugleich an. [%cal Rd5c4,Rd5e4] }
+9. exd5 { Die e-Linie wird frei, während sein König noch in der Mitte steht. [%cal Gf1e1] [%hint Welcher Bauernzug öffnet Linien gegen den König?] }
+( 9. Bxd5?? { 9...Sxd5 10.exd5 Dxd5, und dein Angriffsläufer ist weg. Du stehst klar schlechter. } )
+9... Nxd5 { Schwarz nimmt zurück, sein König steht aber noch in der Mitte. }
+10. Ba3 { Dein Läufer beherrscht f8: Schwarz kann nicht kurz rochieren. [%cal Ga3f8] [%hint Wie hältst du seinen König in der Mitte fest?] }
+( 10. Qb3 { Auch gut: Die Dame greift d5 und b7 an. } )
 *

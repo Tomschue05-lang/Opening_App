@@ -1,28 +1,34 @@
 [Event "Giuoco Piano: 5.d4 exd4 6.cxd4"]
 [Result "*"]
 
-1. e4 { Dein Bauer nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Greife e5 an.] }
-2... Nc6 { Schwarz deckt e5. }
-3. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Läufer auf die Diagonale a2-g8.] }
-3... Bc5 { Schwarz schaut nach f2 und d4. }
-4. c3 { Dein Bauer bereitet d4 vor. [%cal Gd2d4] [%hint Bereite d4 vor.] }
-4... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
-5. d4 { Das Bauernzentrum. [%hint Greife mit d4 das Zentrum an.] }
-5... exd4 { Schwarz nimmt, damit d5 möglich wird. Droht: Sxe4. [%cal Rf6e4] }
-6. cxd4 { Zwei Bauern nebeneinander in der Mitte. [%csl Gd4,Ge4] [%hint Nimm mit dem c-Bauern zurück.] }
-6... Bb4+ { Schwarz gibt Schach, um deine Mitte zu stören. }
-7. Bd2 { Blockt das Schach und bietet den Tausch an. [%cal Gd2b4] [%hint Blocke das Schach.] }
-7... Bxd2+ { Schwarz tauscht die Läufer. }
-8. Nbxd2 { Der Springer deckt e4. [%hint Nimm mit dem Springer b1 zurück.] }
-8... d5 { Der wichtige Gegenschlag: Schwarz bricht deine Mitte. Droht: dxc4. [%cal Rd5c4] }
-9. exd5 { Der Bauer greift Lc4 und e4 an, also nimm ihn. [%cal Rd5c4,Rd5e4] [%hint Tausche auf d5.] }
-9... Nxd5 { Schwarz blockiert deinen d-Bauern. }
-10. Qb3 { Deine Dame greift b7 und d5 an. [%cal Gb3b7] [%hint Dame nach b3.] }
-10... Nce7 { Schwarz deckt den Sd5 noch einmal. }
-11. O-O { Die e-Linie ist offen, also bring den König weg. [%hint Rochiere.] }
-11... O-O { Schwarz ist sicher. }
-12. Rfe1 { Der Turm gehört auf die offene Linie. [%cal Ge1e7] [%hint Turm auf die e-Linie.] }
-12... c6 { Schwarz festigt den Sd5. }
+1. e4 { Dein Bauer nimmt die Mitte und öffnet Läufer und Dame den Weg. [%hint Welcher Bauer macht gleich zwei Figuren den Weg frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet seinem Lf8 den Weg. }
+2. Nf3 { Du greifst e5 an, damit Schwarz reagieren muss, statt frei aufzubauen. [%cal Gf3e5] [%hint Welche Figur kann den Bauern e5 sofort angreifen?] }
+2... Nc6 { Schwarz deckt e5 und entwickelt dabei eine Figur. [%cal Rc6e5] }
+3. Bc4 { Warum nach c4? f7 deckt nur der König, und dorthin zielt dein Läufer. [%cal Gc4f7] [%csl Yf7] [%hint Welches Feld bei Schwarz deckt nur der König?] }
+3... Bc5 { Schwarz zielt ebenso auf f2 und bewacht das Feld d4. [%cal Rc5f2,Rc5d4] }
+4. c3 { Du willst d4. Mit c3 kann dann ein Bauer auf d4 zurücknehmen. [%cal Gc3d4,Gd2d4] [%hint Du willst später d4. Welcher Bauer soll dann helfen?] }
+( 4. Bxf7+?? { Zu früh: 4...Kxf7 5.Sxe5+ Sxe5, und du bekommst zu wenig zurück. } )
+( 4. b4 { Auch gut: das Evans-Gambit. Hier bereitest du d4 erst in Ruhe mit c3 vor. } )
+4... Nf6 { Schwarz greift e4 an, bevor d4 kommt. Jetzt wählst du: d4 sofort oder d3. [%cal Rf6e4] }
+5. d4 { e4 ist angegriffen. Statt ihn zu decken, holst du dir sofort die Mitte. [%cal Gd4c5,Gd4e5] [%hint Du hast c3 gespielt. Wofür war das?] }
+( 5. Ng5?! { Zu früh: 5...0-0 deckt f7, danach kommt ...d5 mit Tempo. } )
+( 5. d3 { Auch gut: ruhig e4 decken und d4 später vorbereiten. } )
+5... exd4 { Schwarz nimmt, damit ...Sxe4 und ...d5 möglich werden. [%cal Rf6e4] }
+6. cxd4 { Genau dafür war c3 da: Ein Bauer nimmt zurück, e4 und d4 stehen. [%csl Gd4,Ge4] [%hint Welcher Bauer nimmt zurück, damit zwei Bauern nebeneinander stehen?] }
+( 6. e5 { Auch gut: Du vertreibst zuerst den Springer. } )
+6... Bb4+ { Schwarz braucht Tempo: Mit Schach stört er, bevor deine Mitte vorrückt. [%cal Rb4e1] }
+7. Bd2 { Du blockst, entwickelst und tauschst seinen aktiven Läufer. [%cal Gd2b4] [%hint Wie blockst du das Schach und bietest gleich einen Tausch an?] }
+7... Bxd2+ { Schwarz tauscht ab, damit weniger Figuren dein Zentrum stützen. }
+8. Nbxd2 { Der Springer deckt e4. Die Dame auf d2 könnte das nicht. [%cal Gd2e4] [%hint Welche Figur kann zurücknehmen und zugleich e4 decken?] }
+8... d5 { Der Gegenschlag: Schwarz greift e4 und deinen Läufer zugleich an. [%cal Rd5c4,Rd5e4] }
+9. exd5 { Nimm, sonst verlierst du den Läufer oder deine Mitte. [%cal Rd5c4] [%hint Ein Bauer greift zwei Dinge an. Was ist die einfachste Antwort?] }
+9... Nxd5 { Schwarz nimmt zurück und blockiert deinen d-Bauern. }
+10. Qb3 { Dame und Lc4 drücken auf d5, die Dame außerdem auf b7. [%cal Gb3d5,Gc4d5,Gb3b7] [%hint Wie setzt du den Sd5 doppelt unter Druck?] }
+10... Nce7 { Der zweite Springer deckt d5. [%cal Re7d5] }
+11. O-O { Erst den König weg, der Druck auf d5 läuft nicht davon. [%hint Was fehlt noch, bevor du in der Mitte weitermachst?] }
+( 11. Bxd5?! { Der Tausch hilft Schwarz: Nach 11...Dxd5 steht seine Dame stark in der Mitte. } )
+11... O-O { Schwarz ist in Sicherheit. }
+12. Rfe1 { Die e-Linie ist halboffen: Der Turm drückt auf den Se7. [%cal Ge1e7] [%hint Welche Linie ist offen für deinen Turm?] }
+12... c6 { Schwarz stützt d5. Jetzt dreht sich alles um d4 und d5. [%cal Rc6d5] }
 *
