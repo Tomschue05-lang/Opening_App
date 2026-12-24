@@ -2,23 +2,26 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e5 { Spiegelt Weiß im Zentrum. [%cal Ge5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
-2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
-2... Nc6 { Dein Springer deckt e5. [%cal Gc6e5] [%hint Entwickle den Damenspringer zum Zentrum.] }
-3. Bc4 { Weiß schaut nach f7. }
-3... Nf6 { Zweispringerspiel: Druck auf e4. [%cal Gf6e4] [%hint Bring den Königsspringer ins Spiel.] }
-4. d3 { Weiß stützt e4 und spielt ruhig. }
-4... Be7 { Solide: Der Läufer deckt f6 und macht Platz zum Rochieren. [%hint Bring den Königsläufer ins Spiel.] }
-5. O-O { Weiß ist sicher. }
-5... O-O { Der König ist sicher. [%hint Sichere den König und aktiviere den Turm.] }
-6. Re1 { Weiß deckt e4. }
-6... d6 { Dein Bauer stützt e5. [%hint Stütze das Zentrum und öffne den Läufer.] }
-7. a4 { Weiß gibt dem Lc4 das Feld a2. }
-7... Na5 { Dein Springer tauscht den starken Lc4. [%cal Ga5c4] [%hint Der Springer sucht einen besseren Weg.] }
-8. Ba2 { Weiß behält den Läufer. }
-8... c5 { Dein Bauer nimmt d4 und d5 unter Kontrolle. [%cal Gc5d4] [%hint Greif das Zentrum vom Flügel an.] }
-9. c3 { Weiß bereitet d4 vor. }
-9... Nc6 { Dein Springer kommt zurück und kontrolliert d4. [%cal Gc6d4] [%hint Stell den Springer auf ein besseres Feld.] }
-10. Na3 { Der Springer schaut nach b5 und c4. }
-10... h6 { Du nimmst Weiß g5. [%csl Gg5] [%hint Schaff Luft am Königsflügel.] }
+1... e5 { Du hältst in der Mitte dagegen und öffnest Läufer und Dame. [%hint Wie nimmst du dir selbst Raum in der Mitte?] }
+2. Nf3 { Weiß greift e5 an und zwingt dich zu einer Antwort. [%cal Rf3e5] }
+2... Nc6 { Der Springer deckt e5 und entwickelt sich dabei. [%cal Gc6e5] [%hint Wer kann e5 decken und gleich mitspielen?] }
+3. Bc4 { Weiß zielt auf f7, das nur dein König deckt. [%cal Rc4f7] }
+3... Nf6 { Gegenangriff statt Abwarten: Du greifst e4 an und lässt dafür Sg5 gegen f7 zu. [%cal Gf6e4,Rf3g5] [%hint Welchen weißen Bauern kannst du sofort unter Druck setzen?] }
+4. d3 { Weiß deckt e4 und spielt ruhig, ohne sofort auf f7 zu drohen. [%cal Rd3e4] }
+4... Be7 { Solide: Der Läufer macht sofort die Rochade frei. [%hint Wie wirst du schnell und ohne Risiko rochierbereit?] }
+( 4... Bc5 { Auch gut: aktiver, mit Blick auf f2. } )
+5. O-O { Weiß bringt den König in Sicherheit. }
+5... O-O { Du rochierst, bevor du in der Mitte etwas anfängst. [%hint Was kommt vor jedem Vorstoß in der Mitte?] }
+6. Re1 { Weiß deckt e4 und stellt den Turm gegen e5. [%cal Re1e5] }
+6... d6 { Erst e5 sichern. ...d5 kommt nur, wenn e5 gedeckt bleibt. [%cal Gd6e5] [%hint Der Turm schaut auf die e-Linie. Was braucht e5?] }
+( 6... d5? { Zu früh: 7.exd5 Sxd5 8.Sxe5 Sxe5 9.Txe5 kostet dich den Bauern e5. [%cal Rf3e5] } )
+7. a4 { Weiß verhindert ...b5 und hält dem Lc4 das Feld a2 frei. [%cal Ra4b5] }
+7... Na5 { Du jagst den Lc4 und machst deinen c-Bauern frei. [%cal Ga5c4,Gc7c5] [%hint Welcher Springerzug stört den Lc4 und befreit c7?] }
+( 7... Be6 { Auch gut: Du bietest den Läufertausch an. } )
+8. Ba2 { Weiß behält den Läufer und zieht sich nach a2 zurück. }
+8... c5 { Jetzt kommt der freie c-Bauer: Er nimmt Weiß das Feld d4. [%cal Gc5d4] [%hint Wie verhinderst du, dass Weiß bequem d4 spielt?] }
+9. c3 { Weiß will trotzdem d4 spielen. [%cal Rc3d4] }
+9... Nc6 { Der Springer hat seinen Dienst getan und kehrt zurück, mit Blick auf d4. [%cal Gc6d4] [%hint Am Rand steht der Springer abseits. Wo wird er gebraucht?] }
+10. Na3 { Weiß will den Springer nach c4 oder b5 bringen. [%cal Ra3c4,Ra3b5] }
+10... h6 { Du nimmst Weiß das Feld g5 für Läufer und Springer. [%csl Gg5] [%hint Welches Feld am Königsflügel solltest du Weiß nehmen?] }
 *

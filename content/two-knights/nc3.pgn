@@ -2,21 +2,25 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e5 { Spiegelt Weiß im Zentrum. [%cal Ge5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
-2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
-2... Nc6 { Dein Springer deckt e5. [%cal Gc6e5] [%hint Entwickle den Damenspringer zum Zentrum.] }
-3. Bc4 { Weiß schaut nach f7. }
-3... Nf6 { Zweispringerspiel: Druck auf e4. [%cal Gf6e4] [%hint Bring den Königsspringer ins Spiel.] }
-4. Nc3 { Weiß deckt e4, aber du kannst trotzdem nehmen. }
-4... Nxe4 { Du nimmst den Bauern: Der Bauer ist nur geliehen. [%hint Nimm den Bauern, aber achte auf Gegenspiel.] }
-5. Nxe4 { Weiß nimmt, und du holst die Figur mit d5 zurück. }
-5... d5 { Dein Bauer gabelt Läufer und Springer. [%cal Gd5c4,Gd5e4] [%hint Vertreib den Läufer mit einem Bauern.] }
-6. Bd3 { Der Läufer weicht deiner Gabel aus. }
-6... dxe4 { Nimm die Figur, Weiß gewinnt sie zurück. [%hint Gewinne den Springer mit einem Bauernschlag.] }
-7. Bxe4 { Weiß nimmt zurück und schaut auf den Sc6. Droht: Lxc6+. [%cal Re4c6] }
-7... Bd6 { Dein Läufer kommt ins Spiel und deckt e5. [%cal Gd6e5] [%hint Entwickle den Königsläufer auf eine aktive Diagonale.] }
-8. O-O { Weiß ist sicher. }
-8... O-O { Dein König ist sicher. [%cal Gf7f5] [%hint Sichere zuerst deinen König.] }
-9. Re1 { Weiß besetzt die e-Linie. }
-9... Re8 { Du stellst dich auf die offene e-Linie. [%cal Ge8e1] [%hint Bring einen Turm auf eine wichtige Linie.] }
+1... e5 { Du hältst in der Mitte dagegen und öffnest Läufer und Dame. [%hint Wie nimmst du dir selbst Raum in der Mitte?] }
+2. Nf3 { Weiß greift e5 an und zwingt dich zu einer Antwort. [%cal Rf3e5] }
+2... Nc6 { Der Springer deckt e5 und entwickelt sich dabei. [%cal Gc6e5] [%hint Wer kann e5 decken und gleich mitspielen?] }
+3. Bc4 { Weiß zielt auf f7, das nur dein König deckt. [%cal Rc4f7] }
+3... Nf6 { Gegenangriff statt Abwarten: Du greifst e4 an und lässt dafür Sg5 gegen f7 zu. [%cal Gf6e4,Rf3g5] [%hint Welchen weißen Bauern kannst du sofort unter Druck setzen?] }
+4. Nc3 { Weiß deckt e4, übersieht aber den Trick mit ...d5. [%cal Rc3e4] }
+4... Nxe4 { Du nimmst den Bauern. Die Figur holst du mit ...d5 zurück. [%cal Gd7d5] [%hint Gibt es einen Trick mit einer Bauerngabel?] }
+( 4... Bc5 { Auch gut: ruhig entwickeln. } )
+5. Nxe4 { Weiß nimmt den Springer. }
+5... d5 { Die Gabel: Dein Bauer greift Läufer und Springer zugleich an. [%cal Gd5c4,Gd5e4] [%hint Wie greifst du zwei weiße Figuren auf einmal an?] }
+6. Bd3 { Der Läufer deckt den Se4, verstellt aber den d-Bauern. [%cal Rd3e4] }
+6... dxe4 { Du bekommst die Figur zurück. [%hint Hol dir jetzt die Figur zurück.] }
+7. Bxe4 { Weiß nimmt zurück und droht Lxc6+ mit Angriff auf e5. [%cal Re4c6] }
+7... Bd6 { Der Läufer deckt e5 und macht die Rochade frei. [%cal Gd6e5] [%hint Wie deckst du e5 und entwickelst dich zugleich?] }
+8. O-O { Weiß bringt den König in Sicherheit. }
+8... O-O { Erst rochieren. Danach greifst du in der Mitte an. [%hint Was kommt vor jedem Angriff?] }
+( 8... Bg4 { Auch gut: Du fesselst den Sf3. } )
+( 8... f5? { Zu früh: 9.Lxc6+ bxc6 10.Sxe5 gewinnt den Bauern. [%cal Re4c6] } )
+9. Re1 { Weiß besetzt die e-Linie und zielt auf e5. [%cal Re1e5] }
+9... Re8 { Dein Turm stützt e5 auf derselben Linie. [%cal Ge8e5] [%hint Welcher Turm hilft deinem Bauern e5?] }
+( 9... f5? { 10.Lxc6 bxc6 11.Sxe5 gewinnt den Bauern. [%cal Re4c6] } )
 *

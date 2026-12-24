@@ -2,21 +2,25 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e5 { Spiegelt Weiß im Zentrum. [%cal Ge5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
-2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
-2... Nc6 { Dein Springer deckt e5. [%cal Gc6e5] [%hint Bring den Damenspringer ins Spiel.] }
-3. Bc4 { Weiß schaut nach f7. }
-3... Nf6 { Zweispringerspiel: Druck auf e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer zum Zentrum.] }
-4. Ng5 { Weiß greift f7 doppelt an. Droht: Sxf7. [%cal Rg5f7] }
-4... Bc5 { Traxler: Der Läufer zielt auf f2. [%cal Gc5f2] [%hint Entwickle den Königsläufer auf eine aktive Diagonale.] }
-5. Bxf7+ { Weiß nimmt den Bauern. Der Läufer steht dort aber im Weg. }
-5... Ke7 { Dein König geht nach e7 und greift den Lf7 an. Weiß hat einen Bauern mehr, du bekommst Angriff. [%hint Weich dem Schach mit dem König aus.] }
-6. Bd5 { Der Läufer weicht aus und schaut auf c6. }
-6... Rf8 { Der Turm nutzt die offene f-Linie. [%hint Besetze eine offene Linie mit dem Turm.] }
-7. O-O { Weiß ist sicher. }
-7... d6 { Dein Bauer öffnet den Lc8 und stützt e5. [%hint Stütze das Zentrum und öffne den Läufer.] }
-( 7... Nxd5?? { 8.exd5 vertreibt den Sc6, und Weiß behält den Mehrbauern. Entwickle mit 7...d6 und greif den Sg5 an. [%cal Re4d5] } )
-( 7... Nd4? { 8.c3 vertreibt den Springer mit Tempo. Entwickle mit 7...d6 und greif den Sg5 an. [%cal Rc2c3] } )
-8. Bxc6 { Weiß tauscht deinen Springer, bevor er nach d4 springt. Nimm zurück. [%csl Rc6] }
-8... bxc6 { Du nimmst zurück. Droht: Lg4. [%cal Gc8g4] [%hint Nimm mit einem Bauern zurück.] }
+1... e5 { Du hältst in der Mitte dagegen und öffnest Läufer und Dame. [%hint Wie nimmst du dir selbst Raum in der Mitte?] }
+2. Nf3 { Weiß greift e5 an und zwingt dich zu einer Antwort. [%cal Rf3e5] }
+2... Nc6 { Der Springer deckt e5 und entwickelt sich dabei. [%cal Gc6e5] [%hint Wer kann e5 decken und gleich mitspielen?] }
+3. Bc4 { Weiß zielt auf f7, das nur dein König deckt. [%cal Rc4f7] }
+3... Nf6 { Gegenangriff statt Abwarten: Du greifst e4 an und lässt dafür Sg5 gegen f7 zu. [%cal Gf6e4,Rf3g5] [%hint Welchen weißen Bauern kannst du sofort unter Druck setzen?] }
+4. Ng5 { Sg5 und Lc4 greifen f7 zu zweit an. Das ist der Preis für ...Sf6. [%cal Rg5f7,Rc4f7] }
+4... Bc5 { Traxler: Du lässt f7 liegen und greifst selbst f2 an. [%cal Gc5f2] [%hint Statt f7 zu decken: Wo ist Weiß selbst schwach?] }
+( 4... h6?? { Du vergisst f7: 5.Sxf7 gabelt Dame und Turm, der Lc4 deckt den Springer. [%cal Rg5f7] } )
+( 4... Nxe4? { 5.Lxf7+ Ke7 6.d3 jagt deinen Springer, und dein König steht in der Mitte. [%cal Rc4f7] } )
+5. Bxf7+ { Mit Schach nimmt Weiß f7, bevor du auf f2 schlagen kannst. }
+5... Ke7 { Der König geht nach e7. Der Turm kommt so auf die f-Linie. [%hint Geh so, dass dein Turm die f-Linie bekommt.] }
+6. Bd5 { Der Läufer zieht sich ins Zentrum zurück. }
+6... Rf8 { Der Turm übernimmt die offene f-Linie, das ist dein Gegenwert für den Bauern. [%cal Gf8f2] [%hint Welche Linie ist durch den Bauerntausch aufgegangen?] }
+( 6... h6?? { 7.Sf7 gabelt Dame und Turm, und du verlierst Material. [%cal Rg5f7] } )
+7. O-O { Weiß bringt den König weg und deckt f2 mit dem Turm. }
+7... d6 { Du festigst e5 und öffnest dem Lc8 den Weg gegen den Sg5. [%cal Gc8g4,Gd6e5] [%hint Dein Damenläufer schläft noch. Wie weckst du ihn?] }
+( 7... Nxd5?? { 8.exd5 greift deinen Sc6 an, und der geht verloren. [%cal Re4d5] } )
+( 7... Nd4?? { 8.c3 vertreibt den Springer, und Weiß steht klar besser. [%cal Rc2c3] } )
+8. Bxc6 { Weiß tauscht deinen Springer, bevor er nach d4 springt. }
+8... bxc6 { Du nimmst zurück, stützt d5 und öffnest die b-Linie. [%cal Gc6d5] [%hint Nimm so zurück, dass du d5 kontrollierst.] }
+( 8... Bg4 { Auch gut: erst die Dame angreifen, dann zurückschlagen. } )
 *

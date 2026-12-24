@@ -2,27 +2,32 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e5 { Spiegelt Weiß im Zentrum. [%cal Ge5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
-2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
-2... Nc6 { Dein Springer deckt e5. [%cal Gc6e5] [%hint Bring den Damenspringer ins Spiel.] }
-3. Bc4 { Weiß schaut nach f7. }
-3... Nf6 { Zweispringerspiel: Druck auf e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer zum Zentrum.] }
-4. d3 { Weiß stützt e4 und spielt ruhig. }
-4... Bc5 { Der Läufer zielt auf f2. [%cal Gc5f2] [%hint Entwickle den Königsläufer auf eine aktive Diagonale.] }
-5. c3 { Weiß plant d4 oder b4. }
-5... d6 { Dein Bauer stützt e5. [%hint Stütze das Zentrum und öffne den Läufer.] }
-( 5... Ng4? { 6.d4 greift den Lc5 an, und dein Angriff auf f2 läuft ins Leere. Entwickle in Ruhe weiter. [%cal Rd3d4] } )
-6. O-O { Weiß ist sicher. }
-6... O-O { Der König ist sicher. [%hint Bring den König in Sicherheit.] }
-7. Re1 { Weiß deckt e4 und macht f1 frei. }
-7... a5 { Du verhinderst b4 und gibst dem Lc5 das Feld a7. [%cal Gc5a7] [%hint Ein ruhiger Zug mit dem a-Bauern hilft hier.] }
-8. h3 { Weiß nimmt dir Lg4. }
-8... h6 { Du nimmst Weiß g5. [%csl Gg5] [%hint Schaff Luft am Königsflügel.] }
-9. Nbd2 { Weiß plant Sf1 und Sg3. }
-9... Be6 { Du bietest den Läufertausch an. Droht: Lxc4. [%cal Ge6c4] [%hint Entwickle den weißfeldrigen Läufer.] }
-10. Bb5 { Weiß weicht dem Tausch aus und drückt auf c6. }
-10... Qb8 { Deine Dame geht nach a7 und zielt auf f2. [%cal Gb8a7] [%hint Gib der Dame ein besseres Feld.] }
-( 10... Qd7? { 11.d4 La7 12.d5 gabelt Springer und Läufer. Zieh die Dame mit 10...Db8 aus der Fesselung. [%cal Rd3d4] } )
-11. Nf1 { Weiß bringt den Springer nach g3. }
-11... Qa7 { Du greifst f2 an. Droht: Lxf2+. [%cal Gc5f2,Ga7f2] [%hint Gib der Dame ein besseres Feld.] }
+1... e5 { Du hältst in der Mitte dagegen und öffnest Läufer und Dame. [%hint Wie nimmst du dir selbst Raum in der Mitte?] }
+2. Nf3 { Weiß greift e5 an und zwingt dich zu einer Antwort. [%cal Rf3e5] }
+2... Nc6 { Der Springer deckt e5 und entwickelt sich dabei. [%cal Gc6e5] [%hint Wer kann e5 decken und gleich mitspielen?] }
+3. Bc4 { Weiß zielt auf f7, das nur dein König deckt. [%cal Rc4f7] }
+3... Nf6 { Gegenangriff statt Abwarten: Du greifst e4 an und lässt dafür Sg5 gegen f7 zu. [%cal Gf6e4,Rf3g5] [%hint Welchen weißen Bauern kannst du sofort unter Druck setzen?] }
+4. d3 { Weiß deckt e4 und spielt ruhig, ohne sofort auf f7 zu drohen. [%cal Rd3e4] }
+4... Bc5 { Ohne Druck auf f7 stellst du den Läufer aktiv auf: Er zielt auf f2. [%cal Gc5f2] [%hint Wo wirkt dein Königsläufer am stärksten?] }
+( 4... Be7 { Auch gut: solide und ohne Risiko. } )
+5. c3 { Weiß plant d4 mit Tempo gegen deinen Läufer. [%cal Rc3d4] }
+5... d6 { Erst e5 festigen. Dann darf d4 kommen, und dein Lc8 wird frei. [%cal Gd6e5] [%hint Was braucht e5, bevor Weiß d4 spielt?] }
+( 5... Ng4? { 6.d4 greift den Lc5 an, und dein Angriff auf f2 läuft ins Leere. [%cal Rd3d4] } )
+( 5... a6 { Auch gut: Du schaffst dem Lc5 schon das Feld a7. } )
+( 5... d5? { Zu früh: 6.exd5 Sxd5 7.Db3, und Dame und Läufer drücken auf d5 und f7. [%cal Rd1b3] } )
+6. O-O { Der weiße König geht in Sicherheit, f2 bekommt Schutz durch den Turm. }
+6... O-O { Auch dein König geht weg, und f7 bekommt den Turm als Deckung. [%hint Was fehlt deinem König noch?] }
+7. Re1 { Weiß deckt e4 und macht f1 für den Sb1 frei. [%cal Re1e4] }
+7... a5 { Du verhinderst b4 und sicherst deinem Läufer das Feld a7. [%cal Ga5b4,Gc5a7] [%hint Weiß will b4. Wie verhinderst du das?] }
+( 7... a6 { Auch gut: a7 wird frei für den Läufer. } )
+8. h3 { Weiß nimmt dir das Feld g4, bevor du den Sf3 fesselst. [%cal Rh3g4] }
+8... h6 { Dasselbe für dich: Lg5 kann deinen Sf6 nicht mehr fesseln. [%csl Gg5] [%hint Welche Fesselung willst du Weiß nehmen?] }
+9. Nbd2 { Weiß führt den Springer über f1 nach g3. [%cal Rd2f1] }
+9... Be6 { Du bietest den Tausch des starken Lc4 an. [%cal Ge6c4] [%hint Welcher weiße Läufer zielt auf f7? Fordere ihn heraus.] }
+( 9... d5? { Noch zu früh: 10.exd5 Sxd5 11.Sxe5 Sxe5 12.Txe5, und e5 ist weg. [%cal Rf3e5] } )
+10. Bb5 { Weiß weicht dem Tausch aus und drückt auf deinen Sc6. [%cal Rb5c6] }
+10... Qb8 { Über b8 geht die Dame nach a7, wo sie mit dem Lc5 auf f2 zielt. [%cal Gb8a7] [%hint Deine Dame will auf die Diagonale deines Läufers.] }
+( 10... Qd7? { Auf d7 ist der Sc6 an die Dame gefesselt: 11.d4 La7 12.d5 gabelt Sc6 und Le6. [%cal Rd3d4] } )
+11. Nf1 { Weiß bringt den Springer weiter Richtung g3. [%cal Rf1g3] }
+11... Qa7 { Dame hinter Läufer: Beide zielen auf f2, Lxf2+ droht. [%cal Ga7f2,Gc5f2] [%hint Stell die schwerste Figur hinter deinen Läufer.] }
 *

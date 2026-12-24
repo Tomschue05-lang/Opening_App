@@ -1,31 +1,97 @@
-> Aktives Spiel mit Springer auf f6: Du greifst e4 an, statt nur e5 zu decken.
+> Greif e4 an, statt nur zu verteidigen: Tempo und aktive Figuren sind dir einen Bauern wert.
 
-## Die Idee
-Nach 3.Lc4 Sf6 greifst du e4 an. Weiß hat die Wahl zwischen ruhigem 4.d3, scharfem 4.Sg5 und 4.d4. Gegen 4.Sg5 schlägst du mit ...d5 im Zentrum zurück.
+## Gegenangriff statt Decken
+Mit 3...Sf6 greifst du e4 an. Dafür darf Weiß mit 4.Sg5 auf f7 losgehen.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6
-pfeile: [%cal Gf6e4,Gc6e5] [%csl Ye4]
+pfeile: [%cal Gf6e4,Rf3g5] [%csl Yf7]
 seite: schwarz
-text: Zweispringerspiel: Druck auf e4, e5 gedeckt.
+text: Du drückst auf e4, Weiß schaut nach f7.
 ```
 
-## Bauernhebel
-- **...d5**: gegen 4.Sg5 und 4.d4 das wichtigste Gegenmittel.
-- **...exd4**: wenn Weiß d4 spielt, holst du dir einen Bauern.
-- **...d6**: in ruhigen Linien stützt es e5.
+## Gegen 4.Sg5: erst sperren
+Du verstellst dem Lc4 mit ...d5 den Weg nach f7. Decken allein reicht nicht.
 
 ```brett
-züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Na5
-pfeile: [%cal Ga5c4,Rg5f7] [%csl Yf7]
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5
+pfeile: [%cal Gd5c4,Rg5f7]
 seite: schwarz
-text: Gegen 4.Sg5 spielst du erst ...d5, dann jagt dein Springer den Läufer c4.
+text: ...d5 sperrt die Diagonale und greift den Läufer an.
 ```
 
-## Wichtige Felder
-- **e4**: Ziel deines Sf6 in den ruhigen Linien.
-- **d5**: Zentrumspunkt gegen 4.Sg5 und 4.d4.
-- **f7**: dein schwächster Punkt, achte auf Sg5 und Lc4.
+## Ein Bauer gegen Tempo
+Nach 5.exd5 Sa5 gibst du mit ...c6 einen Bauern. Dafür jagst du Läufer und Springer mit Entwicklung.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Na5 6.Bb5+ c6 7.dxc6 bxc6 8.Bd3 Nd5
+pfeile: [%cal Gd8g5,Ge5e4]
+seite: schwarz
+text: Die Dame greift g5 an, und ...e4 liegt später in der Luft.
+```
+
+## Was wäre, wenn du auf d5 nimmst?
+Nach 5...Sxd5 opfert Weiß auf f7, und dein König muss nach vorn. Das geht nur mit genauen Zügen.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Nxd5 6.Nxf7 Kxf7 7.Qf3+ Ke6
+pfeile: [%cal Ge6d5,Rf3d5,Rb1c3]
+seite: schwarz
+text: Der König muss den Sd5 selbst decken.
+```
+
+## Gegen 4.d3: ...d5 erst, wenn e5 hält
+Weiß deckt e4 und greift nicht an. Du sicherst zuerst e5 und entwickelst in Ruhe.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.d3 Bc5 5.c3 d6
+pfeile: [%cal Gd6e5,Gc5f2,Rd3d4]
+seite: schwarz
+text: ...d6 hält e5, der Lc5 schaut nach f2.
+```
+
+## Was wäre, wenn du ...d5 zu früh spielst?
+Nach 4.d3 Le7 5.0-0 0-0 6.Te1 d5 schlägt Weiß, und e5 fällt.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.d3 Be7 5.O-O O-O 6.Re1 d5 7.exd5 Nxd5
+pfeile: [%cal Rf3e5,Re1e5]
+seite: schwarz
+text: Springer und Turm zielen auf e5.
+```
+
+## Gegen 4.d4: nehmen, dann ...d5
+Du schlägst auf d4 und greifst e4 an. Die e-Linie gehört bald Weiß, deshalb brauchst du Tempo mit ...d5.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.d4 exd4 5.O-O Nxe4 6.Re1 d5
+pfeile: [%cal Gd5c4,Gd5e4,Re1e4]
+seite: schwarz
+text: ...d5 deckt den gefesselten Springer und greift den Läufer an.
+```
+
+## Die Gabel gegen 4.Sc3
+Nimm auf e4: Mit ...d5 gewinnst du die Figur zurück.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Nc3 Nxe4 5.Nxe4 d5
+pfeile: [%cal Gd5c4,Gd5e4]
+seite: schwarz
+text: Ein Bauer greift zwei Figuren an.
+```
+
+## Welcher Plan wann?
+- **4.Sg5:** ...d5, ...Sa5, ...c6 und dann Tempo gegen die weißen Figuren.
+- **4.d3:** rochieren, e5 decken, Figuren aktiv stellen.
+- **4.d4 und 4.Sc3:** schlagen und mit ...d5 nachsetzen.
+
+## Die Bauernhebel
+- **...d5** ist dein wichtigster Befreiungsschlag, aber nur, wenn er nichts hängen lässt.
+- **...c6** öffnet gegen 4.Sg5 deine Figuren.
+- **...f5** kommt nach der Rochade und gibt Raum am Königsflügel.
+
+## Was Weiß will
+Er zielt auf f7 (Sg5 mit Lc4), will mit d4 die Mitte öffnen oder mit d3 und c3 in Ruhe Raum gewinnen.
 
 ## Stärken
 - Aktives Spiel mit Gegenangriffschancen.
@@ -34,10 +100,6 @@ text: Gegen 4.Sg5 spielst du erst ...d5, dann jagt dein Springer den Läufer c4.
 ## Schwächen
 - Gegen Fried-Liver und Sg5 musst du genau ziehen.
 - Weiß kann mit 4.d3 ein ruhiges Spiel erzwingen.
-
-## Langfristige Chancen
-- Mit ...d5 öffnest du das Spiel und holst Bauern, wenn Weiß zu hastig spielt.
-- Nach 4.Sg5 d5 5.exd5 Sa5 gibst du einen Bauern, bekommst aber schnelle Entwicklung und jagst die weißen Figuren.
 
 ## Risiken
 - Fried-Liver-Opfer auf f7 nach ...Sxd5.

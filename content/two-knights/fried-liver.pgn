@@ -2,34 +2,39 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e5 { Spiegelt Weiß im Zentrum. [%cal Ge5e4] [%hint Erobere Raum im Zentrum.] }
-2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
-2... Nc6 { Dein Springer deckt e5. [%cal Gc6e5] [%hint Bring den Damenspringer ins Spiel.] }
-3. Bc4 { Weiß schaut nach f7. }
-3... Nf6 { Zweispringerspiel: Druck auf e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer zum Zentrum.] }
-4. Ng5 { Weiß greift f7 doppelt an. Droht: Sxf7. [%cal Rg5f7] }
-4... d5 { Du schließt die Diagonale nach f7. Droht: dxc4. [%cal Gd5c4] [%hint Vertreib den Läufer mit einem Bauern.] }
-5. exd5 { Weiß nimmt und greift den Sc6 an. Droht: dxc6. [%cal Rd5c6] }
-5... Nxd5 { Der gefährliche Zug: Weiß kann auf f7 opfern. [%hint Gleiche das Material aus.] }
-6. Nxf7 { Weiß opfert den Springer und zieht deinen König heraus. Droht: Sxd8. [%cal Rf7d8] }
-6... Kxf7 { Nimm das Opfer an. [%hint Schlag den Springer mit dem König.] }
-7. Qf3+ { Weiß greift König und Sd5 an. }
-7... Ke6 { Einzige Verteidigung: Der König geht nach vorne. [%hint Weich dem Schach mit dem König aus.] }
-( 7... Ke8? { 8.Lxd5 holt die Figur mit zwei Mehrbauern zurück. Nur 7...Ke6 deckt den Sd5. [%cal Rc4d5] } )
-( 7... Qf6? { 8.Lxd5+ holt die Figur mit Schach zurück. Nur 7...Ke6 deckt den Sd5. [%cal Rc4d5] } )
-8. Nc3 { Weiß greift den gefesselten Sd5 noch einmal an. Droht: Lxd5+. [%cal Rc4d5] }
-8... Nb4 { Der Springer deckt d5 und greift c2 an. Droht: Sxc2+. [%cal Gb4c2] [%hint Der Springer zieht um: mehr Wirkung.] }
-( 8... Ne7? { 9.d4! öffnet die Mitte gegen deinen König. Greif mit 8...Sb4 auch c2 an. [%cal Rd2d4] } )
-9. O-O { Weiß bringt den Turm. Droht: a3. [%cal Ra2a3] }
-9... c6 { Der Bauer deckt deinen gefesselten Sd5. [%cal Gc6d5] [%hint Stütze das Zentrum und gib der Dame Raum.] }
-10. d4 { Weiß öffnet Linien gegen deinen König. Droht: Te1. [%cal Rf1e1] }
-10... Qf6 { Du bietest den Damentausch an. Droht: Dxf3. [%cal Gf6f3] [%hint Gib der Dame ein besseres Feld.] }
-( 10... Nxc2? { 11.dxe5 öffnet die Linien gegen deinen König, der Turm a1 ist unwichtig. Tausch die Damen mit 10...Df6 an. [%cal Rd4e5] } )
-( 10... Bd6? { 11.dxe5 holt den Bauern und öffnet die Linien gegen deinen König. Tausch die Damen mit 10...Df6 an. [%cal Ra2a3] } )
-11. Qd1 { Weiß behält die Damen. Droht: Se4. [%cal Rc3e4] }
-11... Ke7 { Dein König verlässt die Fesselung. [%cal Ge7d8] [%hint Der König braucht ein sichereres Feld.] }
-( 11... Bd6? { 12.a3 vertreibt den Sb4, danach fällt der Sd5. Lauf mit 11...Ke7 aus der Fesselung. [%cal Ra2a3] } )
-12. Re1 { Weiß greift e5 an. Droht: Txe5+. [%cal Re1e5] }
-12... Qg6 { Deine Dame weicht aus und zielt auf c2 und g2. [%cal Gg6c2,Gg6g2] [%hint Gib der Dame ein besseres Feld.] }
-( 12... Kd6?? { 13.dxe5+! Dxe5 14.Txe5 gewinnt deine Dame. Zieh sie mit 12...Dg6 aus der Gefahr. [%cal Rd4e5] } )
-( 12... Be6? { 13.Txe5 nimmt den Bauern, und dein König steht offen. Zieh die Dame mit 12...Dg6 aus der Gefahr. [%cal Re1e5] } ) *
+1... e5 { Du hältst in der Mitte dagegen und öffnest Läufer und Dame. [%hint Wie nimmst du dir selbst Raum in der Mitte?] }
+2. Nf3 { Weiß greift e5 an und zwingt dich zu einer Antwort. [%cal Rf3e5] }
+2... Nc6 { Der Springer deckt e5 und entwickelt sich dabei. [%cal Gc6e5] [%hint Wer kann e5 decken und gleich mitspielen?] }
+3. Bc4 { Weiß zielt auf f7, das nur dein König deckt. [%cal Rc4f7] }
+3... Nf6 { Gegenangriff statt Abwarten: Du greifst e4 an und lässt dafür Sg5 gegen f7 zu. [%cal Gf6e4,Rf3g5] [%hint Welchen weißen Bauern kannst du sofort unter Druck setzen?] }
+4. Ng5 { Sg5 und Lc4 greifen f7 zu zweit an. Das ist der Preis für ...Sf6. [%cal Rg5f7,Rc4f7] }
+4... d5 { Du sperrst den Läufer mit einem Bauern aus. Decken allein reicht hier nicht. [%cal Gd5c4] [%hint Wie verstellst du dem Lc4 den Weg nach f7?] }
+( 4... h6?? { Du vergisst f7: 5.Sxf7 gabelt Dame und Turm, der Lc4 deckt den Springer. [%cal Rg5f7] } )
+( 4... Nxe4? { 5.Lxf7+ Ke7 6.d3 jagt deinen Springer, und dein König steht in der Mitte. [%cal Rc4f7] } )
+5. exd5 { Weiß nimmt den Bauern und greift dabei deinen Sc6 an. [%cal Rd5c6] }
+5... Nxd5 { Riskant: Jetzt kann Weiß auf f7 opfern. Spiel es nur, wenn du die Züge kennst. [%hint Diesmal nimmst du auf d5 zurück.] }
+( 5... Na5 { Auch gut und sicherer: Du jagst zuerst den Läufer. } )
+6. Nxf7 { Weiß opfert den Springer, um deinen König ins Freie zu ziehen. [%cal Rf7d8] }
+6... Kxf7 { Du musst nehmen, sonst fällt die Dame oder der Turm. [%hint Der Springer gabelt Dame und Turm. Wer kann ihn schlagen?] }
+7. Qf3+ { Schach, und die Dame greift zugleich deinen Sd5 an. [%cal Rf3d5] }
+7... Ke6 { Nur so bleibt die Figur: Dein König deckt den Sd5 selbst. [%cal Ge6d5] [%hint Welches Königsfeld deckt den Sd5?] }
+( 7... Ke8? { 8.Lxd5 holt die Figur zurück, und Weiß hat zwei Bauern mehr. [%cal Rc4d5] } )
+( 7... Qf6? { 8.Lxd5+ holt die Figur mit Schach zurück. [%cal Rc4d5] } )
+8. Nc3 { Weiß greift den gefesselten Sd5 ein weiteres Mal an. [%cal Rc3d5] }
+8... Nb4 { Der zweite Springer deckt d5 und droht selbst Sxc2+. [%cal Gb4d5,Gb4c2] [%hint Welcher Springer kann d5 decken und gleich drohen?] }
+( 8... Ne7? { 9.d4 öffnet die Mitte gegen deinen König. [%cal Rd2d4] } )
+9. O-O { Weiß rochiert erst, denn 9.a3 ließe ...Sxc2+ zu. Danach droht a3. [%cal Ra2a3] }
+9... c6 { Der Bauer deckt d5. So hängt nicht alles am Sb4. [%cal Gc6d5] [%hint Wie deckst du d5 noch einmal, falls der Sb4 gehen muss?] }
+( 9... Nxc2?? { Dein Sb4 deckt d5 nicht mehr: 10.Lxd5+ holt die Figur mit Schach zurück. [%cal Rc4d5] } )
+10. d4 { Weiß öffnet die Mitte, um an deinen König zu kommen. [%cal Rd4e5] }
+10... Qf6 { Damentausch nimmt Weiß den Angriff. Du hast dann die Figur mehr. [%cal Gf6f3] [%hint Weiß will angreifen. Welche Figur willst du tauschen?] }
+( 10... Nxc2? { 11.dxe5 öffnet die Linien gegen deinen König, der Ta1 ist unwichtig. [%cal Rd4e5] } )
+( 10... Bd6? { 11.dxe5 holt den Bauern und öffnet die Linien gegen deinen König. [%cal Rd4e5] } )
+11. Qd1 { Weiß behält die Damen, denn ohne sie gibt es keinen Angriff. }
+11... Ke7 { Der König verlässt die Diagonale des Lc4, so ist der Sd5 nicht mehr gefesselt. [%hint Wie löst du die Fesselung deines Sd5?] }
+( 11... Bd6?? { 12.a3 vertreibt den Sb4, danach fällt der Sd5. [%cal Ra2a3] } )
+12. Re1 { Weiß zielt mit dem Turm auf e5 und deinen König. [%cal Re1e5] }
+12... Qg6 { Die Dame verlässt f6 und zielt auf c2 und g2. [%cal Gg6c2,Gg6g2] [%hint Welches Damenfeld greift zwei weiße Bauern an?] }
+( 12... Kd6?? { 13.dxe5+ Dxe5 14.Txe5 gewinnt deine Dame. [%cal Rd4e5] } )
+( 12... Be6? { 13.Txe5 nimmt den Bauern, und dein König steht offen. [%cal Re1e5] } )
+*
