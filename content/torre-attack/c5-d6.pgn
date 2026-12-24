@@ -1,0 +1,20 @@
+[Event "Torre Attack: 2...c5 3.d5 d6"]
+[Result "*"]
+
+1. d4 { Du nimmst die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... Nf6 { Schwarz verhindert e4. [%cal Rf6e4] }
+2. Nf3 { Du hältst ...e5 auf und lässt dir alles offen. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+2... c5 { Schwarz greift d4 an. [%cal Rc5d4] }
+3. d5 { Du nimmst Raum statt Lg5. [%cal Gd5d6] [%hint Rück am c-Bauern vorbei.] }
+( 3. Bg5? { Dann nimmt Schwarz d4. Mit d5 behältst du Raum. [%cal Rc5d4] } )
+3... d6 { Schwarz hält e5 und c5. [%cal Rd6e5] }
+4. Nc3 { Du stützt e4. [%cal Gc3e4] [%hint Entwickle den Damenspringer.] }
+4... g6 { Schwarz will nach g7. [%cal Rf8g7] }
+5. e4 { Du nimmst die volle Mitte. [%cal Ge4e5] [%hint Stoß in der Mitte vor.] }
+5... Bg7 { Schwarz zielt auf c3. [%cal Rg7c3] }
+6. Bc4 { Du stützt d5. [%cal Gc4d5] [%hint Entwickle den Läufer aktiv.] }
+6... O-O { Schwarz rochiert. [%cal Rf8e8] }
+7. O-O { Dein König ist sicher. [%cal Gf1e1] [%hint Rochiere.] }
+7... Na6 { Schwarz will nach c7. [%cal Ra6c7] }
+8. Bf4 { Du bereitest e5 vor. [%cal Gf4d6,Ge4e5] [%hint Stütze e5.] }
+*

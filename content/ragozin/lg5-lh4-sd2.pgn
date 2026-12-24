@@ -1,0 +1,21 @@
+[Event "Ragozin: 5.Lg5 h6 6.Lh4 g5 7.Lg3 Se4 8.Sd2"]
+[Result "*"]
+
+1. d4 { Weiß nimmt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stoppst e4. [%cal Gd5e4] [%hint Stell den Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 an. [%cal Rc4d5] }
+2... e6 { Du stützt d5. [%cal Ge6d5] [%hint Deck d5 mit dem e-Bauern.] }
+3. Nc3 { Weiß drückt auf d5 und will e4. [%cal Rc3d5,Rc3e4] }
+3... Nf6 { Du bewachst d5 und e4. [%cal Gf6d5,Gf6e4] [%hint Entwickle den Königsspringer.] }
+4. Nf3 { Weiß entwickelt sich. [%cal Rf3e5] }
+4... Bb4 { Das ist Ragozin: Du fesselst den Springer c3. [%cal Gb4c3] [%hint Fessle den Springer.] }
+5. Bg5 { Weiß fesselt zurück und will e4. [%cal Rg5f6,Re2e4] }
+5... h6 { Du fragst den Läufer sofort. [%cal Gh6g5] [%hint Zwing den Läufer zur Entscheidung.] }
+6. Bh4 { Weiß hält die Fesselung. [%cal Rh4f6] }
+6... g5 { Du löst die Fesselung mit Gewalt. [%cal Gg5h4] [%hint Jag den Läufer weiter.] }
+7. Bg3 { Der Läufer weicht aus. [%cal Rg3c7] }
+7... Ne4 { Du greifst c3 ein zweites Mal an. [%cal Ge4c3,Gb4c3] [%hint Spring in die Mitte.] }
+( 7... O-O? { Zu ruhig: ...Se4 nutzt den Moment. [%cal Gf6e4] } )
+8. Nd2 { Weiß fragt deinen Springer. [%cal Rd2e4] }
+8... Nxc3 { Du nimmst c3 und schwächst die Bauern. [%cal Gc3d1] [%hint Tausch auf c3.] }
+*

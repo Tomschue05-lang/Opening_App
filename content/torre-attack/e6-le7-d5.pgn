@@ -1,0 +1,19 @@
+[Event "Torre Attack: 4...d5"]
+[Result "*"]
+
+1. d4 { Du nimmst die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... Nf6 { Schwarz verhindert e4. [%cal Rf6e4] }
+2. Nf3 { Du hältst ...e5 auf und lässt dir alles offen. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+2... e6 { Schwarz sperrt den Läufer c8 ein. [%cal Re6d5] }
+3. Bg5 { Das ist Torre: Dein Läufer steht vor der Bauernkette. [%cal Gg5f6] [%hint Fessle den Springer.] }
+3... Be7 { Schwarz löst die Fesselung. [%cal Re7g5] }
+4. Nbd2 { Du bereitest e4 vor. [%cal Gd2e4] [%hint Unterstütze e4.] }
+4... d5 { Schwarz stoppt e4. [%cal Rd5e4] }
+5. e3 { Der Läufer ist draußen, also darf e3 kommen. [%cal Ge3d4] [%hint Stütze d4.] }
+5... O-O { Schwarz rochiert. [%cal Rf8e8] }
+6. Bd3 { Dein Läufer zielt auf h7. [%cal Gd3h7] [%hint Ziel auf h7.] }
+6... Nbd7 { Schwarz stützt f6 und c5. [%cal Rd7c5] }
+7. O-O { Dein König ist sicher. [%cal Gf1e1] [%hint Rochiere.] }
+7... c5 { Schwarz greift d4 an. [%cal Rc5d4] }
+8. c3 { Du machst d4 fest, danach kommt Se5. [%cal Gc3d4,Gf3e5] [%hint Stütze d4 mit dem c-Bauern.] }
+*

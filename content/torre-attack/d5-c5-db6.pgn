@@ -1,0 +1,20 @@
+[Event "Torre Attack: 3.Lg5 c5 4.e3 Db6"]
+[Result "*"]
+
+1. d4 { Du nimmst die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... d5 { Schwarz stoppt e4. [%cal Rd5e4] }
+2. Nf3 { Du hältst ...e5 auf. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+2... Nf6 { Schwarz entwickelt sich. [%cal Rf6e4] }
+3. Bg5 { Das ist Torre: Dein Läufer kommt vor e3 heraus. [%cal Gg5f6] [%hint Greif den Springer an.] }
+3... c5 { Schwarz greift d4 an. [%cal Rc5d4] }
+4. e3 { Du stützt d4. [%cal Ge3d4] [%hint Stütze d4.] }
+4... Qb6 { Schwarz greift b2 an. [%cal Rb6b2] }
+5. Nc3 { Du greifst d5 an und lässt b2 stehen. [%cal Gc3d5] [%hint Entwickle dich mit Angriff auf d5.] }
+( 5. b3? { Dann greift ...Se4 g5 und c3 an. [%cal Rf6e4] } )
+5... e6 { Schwarz deckt d5. [%cal Re6d5] }
+6. Be2 { Du bereitest die Rochade vor. [%cal Ge1g1] [%hint Entwickle den Läufer.] }
+6... Bd7 { Schwarz entwickelt sich. [%cal Rd7b5] }
+7. O-O { Dein König ist sicher, b2 darf fallen. [%cal Ga1b1] [%hint Rochiere.] }
+7... Qxb2 { Schwarz nimmt den Bauern. [%cal Rb2c3] }
+8. Qe1 { Du deckst c3, danach jagt Tb1 die Dame. [%cal Ga1b1,Ge1c3] [%hint Deck den Springer c3.] }
+*

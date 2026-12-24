@@ -1,0 +1,20 @@
+[Event "Torre Attack: 2...c5 3.d5 b5"]
+[Result "*"]
+
+1. d4 { Du nimmst die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... Nf6 { Schwarz verhindert e4. [%cal Rf6e4] }
+2. Nf3 { Du hältst ...e5 auf und lässt dir alles offen. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+2... c5 { Schwarz greift d4 an. [%cal Rc5d4] }
+3. d5 { Du nimmst Raum statt Lg5. [%cal Gd5d6] [%hint Rück am c-Bauern vorbei.] }
+( 3. Bg5? { Dann nimmt Schwarz d4. Mit d5 behältst du Raum. [%cal Rc5d4] } )
+3... b5 { Schwarz verhindert c4. [%cal Rb5c4] }
+4. Bg5 { Du drohst, die Bauern zu verdoppeln. [%cal Gg5f6] [%hint Greif den Springer an.] }
+4... g6 { Schwarz will nach g7. [%cal Rf8g7] }
+5. d6 { Du sperrst Schwarz ein. [%cal Gd6e7] [%hint Stoß den d-Bauern vor.] }
+5... exd6 { Schwarz nimmt. [%cal Rd6d5] }
+6. Nc3 { Du greifst b5 an und willst d5. [%cal Gc3b5,Gc3d5] [%hint Entwickle dich mit Angriff.] }
+6... Be7 { Schwarz löst die Fesselung. [%cal Re7g5] }
+7. e3 { Du öffnest dem Läufer f1 den Weg nach b5. [%cal Gf1b5] [%hint Mach den Läufer f1 frei.] }
+7... a6 { Schwarz deckt b5. [%cal Ra6b5] }
+8. a4 { Du greifst die Kette an. [%cal Ga4b5] [%hint Greif b5 an.] }
+*
