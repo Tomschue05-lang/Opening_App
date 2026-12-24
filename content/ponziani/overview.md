@@ -1,18 +1,87 @@
-> c3 bereitet d4 vor: Du baust ein Bauernzentrum auf und zwingst Schwarz zu einer Antwort im Zentrum.
+> c3 bereitet d4 vor, damit zwei Bauern in der Mitte stehen. Weil c3 nichts entwickelt, schlägt Schwarz sofort zu: Antworte genau.
 
-## Die Idee
-Nach 3.c3 droht 4.d4 mit einem Bauernzentrum e4/d4. Schwarz muss sofort handeln: mit 3...d5 oder 3...Sf6 greift er das Zentrum an, mit 3...d6 baut er passiv auf. Dein c-Bauer deckt d4 und gibt der Dame das Feld c2.
+## 1. Die Idee: c3, dann d4
+Schlägt Schwarz auf d4, nimmst du mit dem c-Bauern zurück und behältst die Mitte.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.c3
 pfeile: [%cal Gc3d4,Gd2d4] [%csl Yd4]
-text: Ponziani: c3 bereitet d4 vor.
+text: c3 stützt d4, bevor der d-Bauer kommt.
 ```
 
+## 2. Der Preis
+c3 entwickelt keine Figur und nimmt dem Sb1 sein bestes Feld.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.c3
+pfeile: [%cal Rd7d5,Rg8f6] [%csl Yc3]
+text: Schwarz schlägt sofort: mit ...d5 oder ...Sf6.
+```
+
+## 3. Gegen ...d5: erst Da4
+Nach ...d5 ist d7 leer, also fesselt die Dame den Verteidiger von e5.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.c3 d5 4.Qa4
+pfeile: [%cal Ga4c6,Gf3e5]
+text: Der Sc6 ist gefesselt und deckt e5 nicht mehr.
+```
+
+## 4. Gegen ...Sf6: sofort d4
+Statt e4 zu decken, greifst du selbst an. Nimmt Schwarz e4, verjagt d5 den Sc6.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.c3 Nf6 4.d4 Nxe4 5.d5
+pfeile: [%cal Gd5c6,Gf3e5]
+text: Ohne Sc6 holst du e5 zurück.
+```
+
+### Was wäre, wenn du sofort auf e5 nimmst?
+Dann fehlt die Fesselung, und dein Springer ist weg.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.c3 d5 4.Nxe5 Nxe5
+pfeile: [%cal Re5f3] [%csl Ye5]
+text: Erst 4.Da4, dann greifst du e5 an.
+```
+
+### Was wäre, wenn du nach ...exd4 gleich zurücknimmst?
+Dann verlierst du e4. Darum kommt zuerst e5.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.c3 Nf6 4.d4 exd4 5.cxd4 Nxe4
+pfeile: [%cal Re4f2] [%csl Yd4]
+text: Besser ist 5.e5: erst den Springer verjagen.
+```
+
+## 5. Die Bauernmitte
+Verjagt e5 den Springer, nimmt der c-Bauer auf d4: so entsteht eine breite Mitte.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.c3 Nf6 4.d4 exd4 5.e5 Nd5 6.cxd4
+pfeile: [%csl Gd4,Ge5]
+text: Genau dafür war c3 da: d4 und e5 geben Raum.
+```
+
+## Welcher Plan wann?
+- **3...d5:** 4.Da4 (oder 4.Lb5), erst fesseln, dann die Mitte öffnen.
+- **3...Sf6:** 4.d4 für offenes Spiel, 4.d3 für ruhiges.
+- **3...d6:** 4.d4 und 5.Lb5, du hast mehr Raum.
+- **3...f5:** 4.d4 und auf e5 zurückschlagen.
+
 ## Bauernhebel
-- **d2-d4**: der zentrale Hebel, meist sofort nach 3...Sf6.
+- **d2-d4**: der zentrale Hebel, gegen 3...Sf6, 3...d6 und 3...f5 sofort.
 - **e4xd5** gegen 3...d5: Spiel zuerst 4.Da4. Das fesselt den Sc6, der e5 deckt, und danach nimmst du auf d5.
 - Schwarz kontert mit **...d5** oder **...exd4**.
+
+## Was der Gegner will
+Er nutzt dein langsames c3: Er schlägt in der Mitte zu, bevor du entwickelt bist.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.c3 d5 4.Qa4 Bd7 5.exd5 Nd4
+pfeile: [%cal Rd7a4,Rd4f3]
+text: Caro-Gambit: Schwarz opfert d5 und jagt deine Dame.
+```
 
 ## Stärken und Schwächen
 - Stärke: Du kennst die Pläne, wenig Theorie nötig.

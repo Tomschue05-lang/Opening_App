@@ -1,27 +1,40 @@
 [Event "Ponziani: Jaenisch 7.Dd4"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit dem Königsbauern.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Du greifst e5 an. [%cal Gf3e5] [%hint Greif e5 an und entwickle.] }
-2... Nc6 { Schwarz deckt e5. }
-3. c3 { Dein Bauer bereitet d4 vor. [%cal Gc3d4] [%hint Bereite d4 vor.] }
-3... Nf6 { Schwarz greift e4 an. }
-4. d4 { Du greifst e5 an und nimmst die Mitte. Droht: dxe5. [%cal Gd4e5] [%hint Greif das Zentrum an.] }
-4... Nxe4 { Schwarz nimmt den Bauern. Droht: exd4. [%cal Re5d4] }
-5. d5 { Dein Bauer greift den Sc6 an. Droht: dxc6. [%cal Gd5c6] [%hint Gewinne ein Tempo auf den Springer.] }
-5... Ne7 { Der Springer weicht aus. Droht: Sf6 mit Angriff auf d5. [%cal Re4f6] }
-( 5... Na5?? { 6.b4 fängt den Springer am Rand. Besser geht er mit 5...Se7 zurück. [%cal Rb2b4] } )
-6. Nxe5 { Du gewinnst den Bauern e5 zurück. [%cal Gf3e5] [%hint Hol den Bauern zurück.] }
-6... Ng6 { Schwarz greift deinen ungedeckten Se5 an. Droht: Sxe5. [%cal Rg6e5] }
-7. Qd4 { Die Dame greift den Se4 an und deckt deinen Se5. Droht: Dxe4. [%cal Gd4e4] [%hint Greif den Se4 an und deck deinen Springer.] }
-7... Qf6 { Schwarz greift den Se5 an. Droht: Dxe5. [%cal Rf6e5] }
-8. Qxe4 { Du nimmst die Figur zurück und drohst einen Abzug. Droht: Sxg6+. [%cal Ge4e8] [%hint Schlag den Springer mit der Dame.] }
-8... Qxe5 { Schwarz nimmt den Springer. Droht: Dxe4+. [%cal Re5e4] }
-9. Qxe5+ { Du tauschst die Damen mit Schach. [%hint Tausche die Damen.] }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer nimmt die Mitte und öffnet gleich zwei Figuren?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. Nf3 { Du greifst e5 an. Schwarz muss sich sofort darum kümmern. [%cal Gf3e5] [%hint Welche Figur kann den schwarzen Mittelbauern angreifen?] }
+2... Nc6 { Schwarz deckt e5. Dieser Springer bleibt dein Ziel. [%cal Rc6e5] }
+3. c3 { c3 bereitet d4 vor, damit du mit dem c-Bauern zurückschlagen kannst. Preis: Dein Sb1 verliert c3. [%cal Gd2d4,Gc3d4] [%hint Du willst d4 mit zwei Mittelbauern. Welcher Bauer hilft dabei?] }
+( 3. d4 { Auch gut: Das ist Schottisch. Mit 3.c3 bereitest du d4 dagegen erst vor. } )
+3... Nf6 { Der zweite Gegenschlag: c3 hat nichts entwickelt, also greift Schwarz e4 an. [%cal Rf6e4] }
+4. d4 { Nicht decken, sondern zurückschlagen: Du greifst e5 an, gestützt von c3. [%cal Gd4e5,Gc3d4] [%hint Schwarz greift e4 an. Kannst du in der Mitte sogar selbst angreifen?] }
+( 4. d3 { Auch gut: Du stützt e4 und spielst ruhig. } )
+( 4. Bc4?! { 4...Sxe4, und wegen c3 kann dein Sb1 nicht nach c3. [%cal Rf6e4] } )
+( 4. Bd3? { Der Läufer versperrt deinen d-Bauern, und 4...d5 schlägt sofort zu. [%cal Rd7d5] } )
+( 4. Bb5 { Auch gut: Du drückst auf den Verteidiger von e5. } )
+4... Nxe4 { Schwarz nimmt e4. Der Springer steht dort aber wackelig. [%cal Re4f2] }
+5. d5 { Erst den Sc6 verjagen: Danach deckt niemand mehr e5 gut. [%cal Gd5c6] [%hint Wie gewinnst du Zeit, indem du den Verteidiger von e5 verjagst?] }
+( 5. dxe5 { Spielbar, aber etwas ungenauer: 5...Lc5 zielt sofort auf f2, und Schwarz steht aktiv. [%cal Rf8c5] } )
+( 5. Bd3 { Auch gut: Du befragst zuerst den Se4. } )
+5... Ne7 { Der Springer weicht zurück. Schärfer wäre das Figurenopfer 5...Lc5 gegen f2. [%cal Re4f6] }
+( 5... Na5?? { 6.b4 fängt den Springer am Rand. [%cal Rb2b4] } )
+6. Nxe5 { Jetzt holst du den Bauern zurück, denn der Sc6 deckt e5 nicht mehr. [%hint Der Verteidiger ist weg. Was kannst du dir zurückholen?] }
+( 6. Bc4? { 6...d6 deckt e5, und dir fehlt dauerhaft ein Bauer. [%cal Rd7d6] } )
+6... Ng6 { Schwarz greift deinen ungedeckten Se5 an. [%cal Rg6e5] }
+7. Qd4 { Ein Zug, zwei Aufgaben: Die Dame greift den Se4 an und deckt deinen Se5. [%cal Gd4e4,Gd4e5] [%hint Welche Figur kann deinen Springer decken und zugleich seinen angreifen?] }
+( 7. Nf3? { 7...Lc5 zielt auf f2, und Schwarz übernimmt die Initiative. [%cal Rf8c5] } )
+( 7. Nxg6 { Auch gut: Du tauschst ab, siehe die Sxg6-Linie. } )
+7... Qf6 { Schwarz greift mit der Dame deinen Se5 an. [%cal Rf6e5] }
+8. Qxe4 { Nimm die Figur: Dein Se5 droht jetzt Sxg6 mit Abzugschach. [%cal Ge5g6,Ge4e8] [%hint Ein schwarzer Springer hängt. Was passiert, wenn du ihn nimmst?] }
+( 8. f4? { 8...Dh4+ gibt Schach, und Schwarz übernimmt das Spiel. [%cal Rf6h4] } )
+( 8. Nxg6 { Auch gut: 8...Dxd4 9.cxd4 hxg6 führt ins Endspiel. } )
+8... Qxe5 { Die Dame nimmt. Mit dem Springer ginge es schief, denn f4 gewinnt ihn. [%cal Re5e4] }
+9. Qxe5+ { Tausch die Damen mit Schach, denn deine Dame hängt. [%hint Deine Dame ist angegriffen. Gibt es einen Tausch mit Schach?] }
 9... Nxe5 { Schwarz nimmt zurück. }
-10. Bf4 { Dein Läufer greift den Se5 an. [%cal Gf4e5] [%hint Greif den Springer an.] }
-10... d6 { Schwarz stützt den Se5. }
-11. Na3 { Der Springer geht über c4 ins Spiel. [%cal Ga3c4] [%hint Bring den Springer ins Spiel.] }
-11... a6 { Schwarz verhindert Sb5. }
+10. Bf4 { Der Läufer entwickelt sich mit Angriff auf den Se5. [%cal Gf4e5] [%hint Welche Figur entwickelt sich mit Tempo gegen den Se5?] }
+( 10. Be2 { Auch gut: ruhig entwickeln und rochieren. } )
+10... d6 { Schwarz stützt den Se5 und öffnet dem Lc8 den Weg. [%cal Rd6e5] }
+11. Na3 { c3 nimmt dem Sb1 sein Feld, also geht er über a3 nach c4. [%cal Ga3c4] [%csl Ge5] [%hint Dein Damenspringer will Richtung e5. Welcher Umweg führt dorthin?] }
+11... a6 { Schwarz verhindert Sb5. [%cal Ra6b5] }
 *

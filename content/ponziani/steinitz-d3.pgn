@@ -1,21 +1,32 @@
 [Event "Ponziani: 3...d5 4.Da4 f6 5.d3"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit dem Königsbauern.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Entwickeln mit Angriff auf e5. [%cal Gf3e5] [%hint Greif e5 an und entwickle.] }
-2... Nc6 { Schwarz deckt e5. }
-3. c3 { Dein Bauer bereitet d4 vor. [%cal Gc3d4] [%hint Bereite d4 vor.] }
-3... d5 { Schwarz schlägt sofort in der Mitte zurück. Droht: dxe4. [%cal Rd5e4] }
-4. Qa4 { Die Dame fesselt den Sc6 an den König. [%cal Ga4c6] [%hint Fessle den Springer.] }
-4... f6 { Steinitz: Schwarz deckt e5 stabil. }
-5. d3 { Ruhig: e4 ist gedeckt, die Dame steht sicher. [%cal Gd3e4] [%hint Decke e4 ruhig.] }
-( 5. Bb5 { Auch spielbar, siehe andere Linie. } )
-5... Be6 { Schwarz stützt d5. }
-6. Be2 { Der Läufer macht Platz für die Rochade. [%cal Gf1e2] [%hint Mach Platz für die Rochade.] }
-6... Ne7 { Schwarz deckt d5 noch einmal. }
-7. O-O { Dein König ist sicher. [%cal Gf1e1] [%hint Bring den König in Sicherheit.] }
-7... Qd7 { Schwarz löst die Fesselung und plant die lange Rochade. }
-8. Nbd2 { Der Springer geht nach c4 oder b3. [%cal Gb1d2] [%hint Bring den Springer ins Spiel.] }
-8... a6 { Schwarz nimmt deiner Dame das Feld b5. }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer nimmt die Mitte und öffnet gleich zwei Figuren?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. Nf3 { Du greifst e5 an. Schwarz muss sich sofort darum kümmern. [%cal Gf3e5] [%hint Welche Figur kann den schwarzen Mittelbauern angreifen?] }
+2... Nc6 { Schwarz deckt e5. Dieser Springer bleibt dein Ziel. [%cal Rc6e5] }
+3. c3 { c3 bereitet d4 vor, damit du mit dem c-Bauern zurückschlagen kannst. Preis: Dein Sb1 verliert c3. [%cal Gd2d4,Gc3d4] [%hint Du willst d4 mit zwei Mittelbauern. Welcher Bauer hilft dabei?] }
+( 3. d4 { Auch gut: Das ist Schottisch. Mit 3.c3 bereitest du d4 dagegen erst vor. } )
+3... d5 { Schwarz wartet nicht: c3 hat nichts entwickelt, und kein Sc3 kann auf d5 drücken. [%cal Rd5e4] }
+4. Qa4 { Nach ...d5 ist d7 leer. Die Dame fesselt den Sc6, den Verteidiger von e5. [%cal Ga4c6,Gf3e5] [%hint Ein Feld vor dem König wurde frei. Welche Figur kannst du jetzt fesseln?] }
+( 4. exd5 { Auch gut: Nach 4...Dxd5 steht die schwarze Dame früh in der Mitte. } )
+( 4. d4 { Spielbar, aber etwas ungenauer: 4...dxe4 5.Sxe5, und Schwarz spielt bequem. } )
+( 4. Nxe5?? { Die Fesselung fehlt noch: 4...Sxe5 gewinnt deinen Springer. Erst 4.Da4. [%cal Rc6e5] } )
+( 4. Bb5 { Auch gut: Das ist die Spanische Variante, die du in einer eigenen Linie übst. } )
+4... f6 { Schwarz deckt e5 mit dem Bauern. Dafür fehlt seinem Königsspringer jetzt das Feld f6. [%cal Rf6e5] }
+5. d3 { ...dxe4 liegt in der Luft. d3 stützt e4, dann entwickelst du in Ruhe. [%cal Gd3e4] [%hint Dein Bauer e4 wird angegriffen. Wie stützt du ihn ruhig?] }
+( 5. Bb5 { Auch gut: Du verstärkst den Druck auf c6, siehe die Lb5-Linie. } )
+( 5. d4? { 5...dxe4 greift den Sf3 an, und du verlierst einen Bauern. [%cal Rd5e4] } )
+( 5. exd5 { Spielbar, aber etwas ungenauer: Du tauschst sofort, und die schwarze Dame kommt in die Mitte. } )
+5... Be6 { Schwarz stützt d5 und entwickelt. Eine direkte Drohung gibt es nicht. [%cal Re6d5] }
+6. Be2 { Der Läufer räumt f1, damit du rochieren kannst. [%cal Ge1g1] [%hint Was steht noch zwischen deinem König und der Rochade?] }
+( 6. d4? { Zu früh: 6...dxe4 greift den Sf3 an, und e4 ist verloren. Rochiere zuerst. [%cal Rd5e4] } )
+( 6. Nbd2 { Auch gut: Der Springer deckt e4 schon jetzt. } )
+6... Ne7 { Der Springer deckt d5 und c6. So will Schwarz die Fesselung harmlos machen. [%cal Re7d5,Re7c6] }
+7. O-O { Erst der König. Die Mitte öffnest du später mit d4. [%cal Ge1g1] [%hint Bevor die Mitte aufgeht, wer muss noch in Sicherheit?] }
+7... Qd7 { Die Dame deckt c6 und macht den Weg zur langen Rochade frei. [%cal Rd7c6] }
+8. Nbd2 { c3 ist besetzt, also kommt der Springer über d2 und deckt e4. [%cal Gd2e4] [%hint Dein letzter Springer kann nicht nach c3. Welches Feld bleibt?] }
+( 8. d4? { 8...dxe4 greift den Sf3 an, und er muss vor dem Bauern fliehen. Erst entwickeln. [%cal Rd5e4] } )
+( 8. exd5?! { Du gibst die Spannung auf: 8...Sxd5 stellt den Springer stark in die Mitte. [%cal Re7d5] } )
+8... a6 { Schwarz plant ...b5 mit Angriff auf deine Dame. [%cal Rb7b5] }
 *

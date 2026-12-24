@@ -1,18 +1,24 @@
 [Event "Ponziani: Gegengambit 3...f5"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit dem Königsbauern.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Du greifst e5 an. [%cal Gf3e5] [%hint Greif e5 an und entwickle.] }
-2... Nc6 { Schwarz deckt e5. }
-3. c3 { Dein Bauer bereitet d4 vor. [%cal Gc3d4] [%hint Bereite d4 vor.] }
-3... f5 { Schwarz greift e4 mit dem f-Bauern an. Droht: fxe4. [%cal Rf5e4] }
-4. d4 { Das Zentrum öffnen. [%cal Gd4e5] [%hint Öffne das Zentrum.] }
-4... fxe4 { Schwarz nimmt. Droht: exf3. [%cal Re4f3] }
-5. Nxe5 { Dein Springer gewinnt den Bauern zurück, Sc6 wird angegriffen. [%cal Ge5c6] [%hint Hol den Bauern zurück.] }
-5... Nf6 { Schwarz deckt e4 und greift nichts weiter an. }
-6. Bg5 { Dein Läufer fesselt den Sf6 an die Dame. [%cal Gg5f6] [%hint Fessle den Springer.] }
-6... d6 { Schwarz fragt den Springer. Droht: dxe5. [%cal Rd6e5] }
-7. Nxc6 { Dein Se5 war angegriffen. Du tauschst ihn gegen den Sc6. [%cal Ge5c6] [%hint Tausche den angegriffenen Springer.] }
-7... bxc6 { Schwarz nimmt zurück und stützt d5. }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer nimmt die Mitte und öffnet gleich zwei Figuren?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. Nf3 { Du greifst e5 an. Schwarz muss sich sofort darum kümmern. [%cal Gf3e5] [%hint Welche Figur kann den schwarzen Mittelbauern angreifen?] }
+2... Nc6 { Schwarz deckt e5. Dieser Springer bleibt dein Ziel. [%cal Rc6e5] }
+3. c3 { c3 bereitet d4 vor, damit du mit dem c-Bauern zurückschlagen kannst. Preis: Dein Sb1 verliert c3. [%cal Gd2d4,Gc3d4] [%hint Du willst d4 mit zwei Mittelbauern. Welcher Bauer hilft dabei?] }
+( 3. d4 { Auch gut: Das ist Schottisch. Mit 3.c3 bereitest du d4 dagegen erst vor. } )
+3... f5 { Schwarz greift e4 wild an, öffnet aber die Diagonale von h5 zu seinem König. [%cal Rf5e4] }
+4. d4 { Antworte in der Mitte: Du greifst e5 an, und c3 stützt d4. [%cal Gd4e5] [%hint Schwarz greift am Flügel an. Wo schlägst du zurück?] }
+( 4. Nxe5?? { 4...Sxe5 nimmt deinen Springer: Der Sc6 deckt e5. [%cal Rc6e5] } )
+( 4. exf5 { Auch gut: Du nimmst den Bauern. } )
+4... fxe4 { Schwarz nimmt und greift deinen Sf3 an. [%cal Re4f3] }
+5. Nxe5 { Der Springer rettet sich, holt e5 und greift den Sc6 an. [%cal Ge5c6] [%hint Dein Springer ist angegriffen. Wohin geht er mit Gewinn?] }
+5... Nf6 { Schwarz entwickelt und deckt e4. [%cal Rf6e4] }
+6. Bg5 { Der Sf6 deckt e4. Fessle ihn an die Dame. [%cal Gg5f6] [%hint Wer deckt e4? Nagle diese Figur fest.] }
+( 6. Be2 { Auch gut: ruhig entwickeln und rochieren. } )
+6... d6 { Schwarz vertreibt deinen Se5. [%cal Rd6e5] }
+7. Nxc6 { Tausch statt Rückzug: Nach ...bxc6 bekommt Schwarz einen Doppelbauern. [%cal Ge5c6] [%hint Dein Se5 ist angegriffen. Welcher Tausch schadet den schwarzen Bauern?] }
+( 7. Nc4 { Auch gut: Der Springer weicht aus. } )
+( 7. Bxf6 { Auch gut: Du tauschst zuerst den Verteidiger von e4. } )
+7... bxc6 { Schwarz nimmt zurück und kann jetzt ...d5 spielen. [%cal Rd6d5] }
 *

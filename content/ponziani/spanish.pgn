@@ -1,20 +1,29 @@
 [Event "Ponziani: Spanische Variante 4.Lb5"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit dem Königsbauern.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Du greifst e5 an. [%cal Gf3e5] [%hint Greif e5 an und entwickle.] }
-2... Nc6 { Schwarz deckt e5. }
-3. c3 { Dein Bauer bereitet d4 vor. [%cal Gc3d4] [%hint Bereite d4 vor.] }
-3... d5 { Schwarz schlägt sofort in der Mitte zurück. Droht: dxe4. [%cal Rd5e4] }
-4. Bb5 { Druck auf den Sc6, der e5 deckt. [%cal Gb5c6] [%hint Setz den Verteidiger von e5 unter Druck.] }
-4... dxe4 { Schwarz nimmt und greift den Springer an. Droht: exf3. [%cal Re4f3] }
-5. Nxe5 { Dein Springer gewinnt den Bauern zurück. [%cal Gf3e5] [%hint Hol den Bauern zurück.] }
-5... Qd5 { Schwarz greift Lb5 und Se5 an. Droht: Dxb5. [%cal Rd5b5] }
-6. Qa4 { Die Dame deckt den angegriffenen Lb5 und greift e4 an. [%cal Ga4b5,Ga4e4] [%hint Deck den Lb5 und greif e4 an.] }
-6... Ne7 { Schwarz deckt c6 noch einmal. Droht: Dxe5. [%cal Rd5e5] }
-7. f4 { Dein Bauer hält e5 und öffnet die f-Linie. [%cal Gf2f4] [%hint Halt e5 und öffne die f-Linie.] }
-( 7. c4?? { 7...Dxe5 nimmt den Springer. Decke ihn mit 7.f4. [%cal Rd5e5] } )
-7... exf3 { Schwarz nimmt im Vorbeigehen. Droht: Dxe5+. [%cal Rd5e5] }
-8. Nxf3 { Der Springer kehrt zurück, Lb5 und Da4 bleiben aktiv. [%cal Gf3d4] [%hint Bring den Springer zurück, Läufer und Dame bleiben aktiv.] }
-( 8. gxf3?? { 8...Dxe5+ nimmt den Springer mit Schach. Nimm mit dem Springer: 8.Sxf3 rettet ihn. [%cal Rd5e5] } ) *
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer nimmt die Mitte und öffnet gleich zwei Figuren?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. Nf3 { Du greifst e5 an. Schwarz muss sich sofort darum kümmern. [%cal Gf3e5] [%hint Welche Figur kann den schwarzen Mittelbauern angreifen?] }
+2... Nc6 { Schwarz deckt e5. Dieser Springer bleibt dein Ziel. [%cal Rc6e5] }
+3. c3 { c3 bereitet d4 vor, damit du mit dem c-Bauern zurückschlagen kannst. Preis: Dein Sb1 verliert c3. [%cal Gd2d4,Gc3d4] [%hint Du willst d4 mit zwei Mittelbauern. Welcher Bauer hilft dabei?] }
+( 3. d4 { Auch gut: Das ist Schottisch. Mit 3.c3 bereitest du d4 dagegen erst vor. } )
+3... d5 { Schwarz wartet nicht: c3 hat nichts entwickelt, und kein Sc3 kann auf d5 drücken. [%cal Rd5e4] }
+4. Bb5 { Seit ...d5 ist d7 leer: Der Läufer fesselt den Sc6, der e5 deckt. [%cal Gb5c6,Gf3e5] [%hint Wer deckt e5? Fessle genau diese Figur.] }
+( 4. exd5 { Auch gut: Nach 4...Dxd5 steht die schwarze Dame früh in der Mitte. } )
+( 4. d4 { Spielbar, aber etwas ungenauer: 4...dxe4 5.Sxe5, und Schwarz spielt bequem. } )
+( 4. Nxe5?? { Die Fesselung fehlt noch: 4...Sxe5 gewinnt deinen Springer. Erst 4.Da4. [%cal Rc6e5] } )
+( 4. Qa4 { Auch gut: Die Dame fesselt genauso, das übst du in den Da4-Linien. } )
+4... dxe4 { Schwarz nimmt und greift deinen Sf3 an. [%cal Re4f3] }
+5. Nxe5 { Der Springer holt e5, denn der gefesselte Sc6 darf nicht zurückschlagen. [%cal Gb5c6] [%hint Der Sc6 ist gefesselt. Welchen Bauern deckt er deshalb nicht mehr?] }
+( 5. Bxc6+?! { 5...bxc6 6.Sxe5 Dg5 greift Se5 und g2 an. Behalte den Läufer. [%cal Rd8g5] } )
+5... Qd5 { Die Dame greift Lb5 und Se5 zugleich an. [%cal Rd5b5,Rd5e5] }
+6. Qa4 { Die Dame deckt den Lb5 und greift gleichzeitig e4 an. [%cal Ga4b5,Ga4e4] [%hint Welche Figur kann den Läufer decken und dabei e4 angreifen?] }
+( 6. Bxc6+ { Auch gut: Du tauschst den Läufer, bevor er Ärger macht. } )
+6... Ne7 { Schwarz deckt c6 ein zweites Mal. Jetzt droht ...Dxe5. [%cal Re7c6,Rd5e5] }
+7. f4 { Der f-Bauer deckt deinen Se5. [%cal Gf4e5] [%hint Dein Springer hängt. Welcher Bauer kann ihn halten?] }
+( 7. c4?? { 7...Dxe5 nimmt einfach deinen Springer. [%cal Rd5e5] } )
+( 7. d4? { 7...exd3 nimmt im Vorbeigehen, und Schwarz steht klar besser. [%cal Re4d3] } )
+7... exf3 { Schwarz nimmt im Vorbeigehen. Jetzt droht ...Dxe5+. [%cal Rd5e5] }
+8. Nxf3 { Der Springer nimmt den Bauern und verlässt dabei das Feld e5. [%hint Welche Figur räumt den Bauern weg und rettet sich zugleich?] }
+( 8. gxf3?? { 8...Dxe5+ gewinnt deinen Springer mit Schach. [%cal Rd5e5] } )
+*

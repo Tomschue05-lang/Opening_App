@@ -4,18 +4,18 @@ description = "1.e4 e5 2.Sf3 Sc6 3.c3: Du bereitest d4 vor und baust ein starkes
 
 [[groups]]
 id = "d5"
-name = "Gegenstoß 3...d5"
-description = "Dame auf a4 oder Lb5"
+name = "Schwarz schlägt mit 3...d5 zu"
+description = "Dein Plan: den Sc6 fesseln, dann die Mitte öffnen"
 
 [[groups]]
 id = "jaenisch"
-name = "Jaenisch-Gegenangriff 3...Sf6"
-description = "Der wichtigste Zug: 4.d4 oder ruhig 4.d3"
+name = "Jaenisch 3...Sf6: Angriff auf e4"
+description = "Dein Plan: mit 4.d4 zurückschlagen oder mit 4.d3 stützen"
 
 [[groups]]
 id = "andere"
-name = "Andere dritte Züge"
-description = "3...d6 und 3...f5"
+name = "3...d6 passiv oder 3...f5 wild"
+description = "Dein Plan: sofort d4 spielen und die Mitte nutzen"
 
 [[groups]]
 id = "andere-seite"
@@ -27,33 +27,36 @@ id = "steinitz-d3"
 file = "steinitz-d3.pgn"
 group = "d5"
 title = "Steinitz-Variante 4.Da4 f6 5.d3"
-intro = "Die Dame fesselt den Sc6, dann baust du ruhig mit d3 auf."
+intro = "Die Dame fesselt den Sc6, d3 stützt e4, dann entwickelst du ruhig."
+quiz = "Wie öffnest du jetzt die Mitte? [%cal Gd3d4]"
 [variations.summary]
-why = "d3 deckt e4, danach entwickelst du ohne Risiko."
-my_ideas = ["d4 öffnet die Mitte [%cal Gd3d4]", "exd5 tauscht den angegriffenen Bauern [%cal Ge4d5]"]
-opponent_ideas = ["...0-0-0 bringt den König in Sicherheit [%cal Re8c8]"]
-continuation = "9.d4 exd4: ausgeglichen."
+why = "Erst wenn dein König sicher steht, lohnt sich der Stoß d4."
+my_ideas = ["d4 öffnet jetzt die Mitte [%cal Gd3d4]", "Te1 stützt den Bauern e4 [%cal Gf1e1]"]
+opponent_ideas = ["...0-0-0 bringt den König in Sicherheit [%cal Re8c8]", "...g5 startet am Königsflügel [%cal Rg7g5]"]
+continuation = "9.d4 exd4 10.Td1: ausgeglichen."
 
 [[variations]]
 id = "steinitz-bb5"
 file = "steinitz-bb5.pgn"
 group = "d5"
 title = "Steinitz-Variante 5.Lb5 Se7 6.exd5"
-intro = "Fesselung verstärken, auf d5 nehmen und d4 spielen."
+intro = "Du verstärkst die Fesselung, nimmst auf d5 und spielst d4."
+quiz = "Welche Figur greift Dame und Läufer zugleich an? [%cal Gb1d2]"
 [variations.summary]
-why = "Das Zentrum öffnet sich, du hältst Initiative und Tempo."
-my_ideas = ["Sd2 greift Dame und Läufer an [%cal Gb1d2]", "Lb5 und Da4 fesseln den Sc6 [%cal Gb5c6]"]
+why = "Die Mitte geht auf, während der Sc6 noch gefesselt ist."
+my_ideas = ["Sd2 greift Dame und Läufer an [%cal Gb1d2]", "Danach holt gxf3 den Läufer [%cal Gg2f3]"]
 opponent_ideas = ["...Dg6 rettet die Dame und zielt auf g2 [%cal Re4g6]"]
-continuation = "10.Sd2 Dg6: ausgeglichen, du hast Druck auf c6."
+continuation = "10.Sd2 Dg6 11.gxf3 exd4 12.Lxd4: etwa ausgeglichen."
 
 [[variations]]
 id = "caro-gambit"
 file = "caro-gambit.pgn"
 group = "d5"
 title = "Caro-Gambit 4...Ld7"
-intro = "Schwarz opfert einen Bauern für Entwicklung, du bleibst solide."
+intro = "Schwarz gibt d5 für Tempo, du nimmst und bleibst solide."
+quiz = "Welcher Bauer gehört jetzt in die Mitte? [%cal Gd2d4]"
 [variations.summary]
-why = "Du gewinnst d5, tauschst Springer und hältst den Mehrbauern."
+why = "Der Mehrbauer bleibt, wenn du ruhig zurückweichst und dann entwickelst."
 my_ideas = ["d4 besetzt das Zentrum [%cal Gd2d4]", "0-0 bringt den König in Sicherheit [%cal Ge1g1]"]
 opponent_ideas = ["...0-0 und ...Te8 stützen den Bauern e4 [%cal Re8g8]", "...Lg4 greift deine Dame an [%cal Rd7g4]"]
 continuation = "10.d4 0-0 11.Lg5 h6 12.Lh4: ausgeglichen, du hast einen Bauern mehr."
@@ -63,22 +66,23 @@ id = "spanish"
 file = "spanish.pgn"
 group = "d5"
 title = "Spanische Variante 4.Lb5"
-intro = "Der Läufer fesselt, nach dxe4 holst du e5 zurück."
+intro = "Der Läufer fesselt den Sc6, deshalb kannst du e5 nehmen."
 [variations.summary]
-why = "Du gewinnst den Zentrumsbauern zurück und hältst Druck auf c6."
-my_ideas = ["d4 nimmt Raum im Zentrum [%cal Gd2d4]", "0-0 bringt den Turm auf die f-Linie [%cal Ge1g1]"]
-opponent_ideas = ["...a6 befragt deinen Lb5 [%cal Ra7a6]"]
-continuation = "8...a6 9.Le2: ausgeglichen."
+why = "Dame und f-Bauer halten deine Figuren zusammen, die Bauern bleiben gleich viele."
+my_ideas = ["Le2 beantwortet ...De6+ [%cal Gb5e2]", "Später nimmt d4 die Mitte [%cal Gd2d4]"]
+opponent_ideas = ["...De6+ gibt Schach auf der e-Linie [%cal Rd5e6]", "...a6 befragt deinen Lb5 [%cal Ra7a6]"]
+continuation = "8...a6 9.Le2: etwa ausgeglichen."
 
 [[variations]]
 id = "jaenisch-nxg6"
 file = "jaenisch-nxg6.pgn"
 group = "jaenisch"
 title = "Jaenisch 4.d4 Sxe4 5.d5 Se7 6.Sxe5 Sg6 7.Sxg6"
-intro = "Du stößt mit d5, gewinnst e5 zurück und tauschst Springer."
+intro = "d5 verjagt den Verteidiger, dann holst du e5 zurück."
+quiz = "Wie nutzt du die offene e-Linie? [%cal Gf1e1]"
 [variations.summary]
-why = "Schwarz ist in der Entwicklung zurück, du hast Raum."
-my_ideas = ["Te1+ stört die schwarze Entwicklung [%cal Gf1e1]", "c4 stützt den Bauern d5 [%cal Gc3c4]"]
+why = "Der schwarze König steht noch auf der offenen e-Linie."
+my_ideas = ["Te1+ stört den schwarzen König [%cal Gf1e1]", "Nach ...Le7 klemmt d6 Schwarz ein [%cal Gd5d6]"]
 opponent_ideas = ["...Le7 fängt das Schach ab [%cal Rc5e7]", "...d6 befreit den Lc8 [%cal Rd7d6]"]
 continuation = "10.Te1+ Le7: Du stehst etwas besser."
 
@@ -87,9 +91,10 @@ id = "jaenisch-qd4"
 file = "jaenisch-qd4.pgn"
 group = "jaenisch"
 title = "Jaenisch 7.Dd4 Df6 8.Dxe4"
-intro = "Doppelangriff mit der Dame, dann Damentausch."
+intro = "Die Dame holt die Figur zurück, dann folgt der Damentausch."
+quiz = "Welche Figur erhöht den Druck auf e5? [%cal Ga3c4]"
 [variations.summary]
-why = "Nach dem Damentausch entwickelst du dich schnell und spielst ohne Risiko."
+why = "Ohne Damen entwickelst du dich schnell und ohne Risiko."
 my_ideas = ["Sc4 greift den Se5 noch einmal an [%cal Ga3c4]", "0-0-0 stellt den Turm auf die d-Linie [%cal Ge1c1]"]
 opponent_ideas = ["...Sg6 greift deinen Lf4 an [%cal Re5g6]"]
 continuation = "12.Sc4 Sg6 13.Le3: ausgeglichen."
@@ -99,10 +104,11 @@ id = "jaenisch-exd4"
 file = "jaenisch-exd4.pgn"
 group = "jaenisch"
 title = "Jaenisch 4.d4 exd4 5.e5"
-intro = "Du vertreibst den Springer und baust ein Bauernzentrum auf d4."
+intro = "Du verjagst den Springer und stellst zwei Bauern in die Mitte."
+quiz = "Wie richtest du deinen Läufer gegen den schwarzen König? [%cal Gf1d3]"
 [variations.summary]
-why = "Die Bauern d4 und e5 geben dir Raum."
-my_ideas = ["Ld3 zielt auf h7 [%cal Gf1d3]", "Sc4 bietet den Springertausch an [%cal Gd2c4]"]
+why = "d4 und e5 geben dir Raum, den c3 vorbereitet hat."
+my_ideas = ["Ld3 zielt auf h7 [%cal Gf1d3]", "Danach bringt 0-0 den König weg [%cal Ge1g1]"]
 opponent_ideas = ["...d6 greift den Bauern e5 an [%cal Rd7d6]"]
 continuation = "10.Ld3 d6: ausgeglichen."
 
@@ -111,9 +117,9 @@ id = "jaenisch-d3"
 file = "jaenisch-d3.pgn"
 group = "jaenisch"
 title = "Jaenisch 4.d3 d5 5.Sbd2"
-intro = "Ruhiger Aufbau gegen das Zentrum, ohne Gambit."
+intro = "Du stützt e4 ruhig und gehst dem scharfen Spiel aus dem Weg."
 [variations.summary]
-why = "d3 und Sbd2 sichern e4, dann Rochade."
+why = "d3 und Sd2 halten e4, danach rochierst du."
 my_ideas = ["Te1 stützt den Bauern e4 [%cal Gf1e1]", "Dc2 deckt e4 noch einmal [%cal Gd1c2]"]
 opponent_ideas = ["...a5 stoppt deinen Vorstoß b4 [%cal Ra7a5]"]
 continuation = "7...a5 8.Te1: ausgeglichen."
@@ -123,21 +129,23 @@ id = "d6"
 file = "d6.pgn"
 group = "andere"
 title = "Philidor-Stil 3...d6 4.d4 Le7"
-intro = "Schwarz baut passiv auf, du hältst das Zentrum und fesselst c6."
+intro = "Schwarz baut passiv auf, du nimmst die Mitte und fesselst c6."
+quiz = "Wie sicherst du deinen Läufer, ohne ihn zu tauschen? [%cal Gb5a4]"
 [variations.summary]
-why = "Du hast mehr Raum und baust ohne Eile auf."
-my_ideas = ["Sbd2 deckt e4 [%cal Gb1d2]", "d5 vertreibt den Sc6 [%cal Gd4d5]"]
+why = "Deine Bauern d4 und e4 geben dir mehr Raum."
+my_ideas = ["La4 weicht aus und drückt weiter auf c6 [%cal Gb5a4]", "d5 verjagt danach den Sc6 [%cal Gd4d5]"]
 opponent_ideas = ["...exd4 öffnet das Zentrum [%cal Re5d4]"]
-continuation = "8.La4 exd4: Du stehst etwas besser."
+continuation = "8.La4 exd4 9.cxd4: Du stehst etwas besser."
 
 [[variations]]
 id = "f5"
 file = "f5.pgn"
 group = "andere"
 title = "Gegengambit 3...f5 4.d4 fxe4 5.Sxe5"
-intro = "Schwarz schlägt sofort zurück, du nimmst e5 und fesselst den Springer."
+intro = "Schwarz schlägt wild zu, du antwortest in der Mitte."
+quiz = "Wie greifst du den vorgerückten Bauern an? [%cal Gb1d2]"
 [variations.summary]
-why = "Nach Sxe5 hast du Bauern und Zentrum, Schwarz die offene f-Linie."
-my_ideas = ["Lg5 fesselt den Sf6 [%cal Gg5f6]", "Sd2 greift den Bauern e4 an [%cal Gb1d2]"]
-opponent_ideas = ["...Le7 löst die Fesselung [%cal Rf8e7]"]
+why = "Du hast die bessere Bauernstruktur, Schwarz die halboffene f-Linie."
+my_ideas = ["Sd2 greift den Bauern e4 an [%cal Gb1d2]", "Le2 bereitet die Rochade vor [%cal Gf1e2]"]
+opponent_ideas = ["...Le7 löst die Fesselung [%cal Rf8e7]", "...d5 stützt den Bauern e4 [%cal Rd6d5]"]
 continuation = "8.Sd2 d5: ausgeglichen."

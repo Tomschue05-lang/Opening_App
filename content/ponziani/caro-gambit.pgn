@@ -1,24 +1,35 @@
 [Event "Ponziani: Caro-Gambit 4...Ld7"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit dem Königsbauern.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Du greifst e5 an. [%cal Gf3e5] [%hint Greif e5 an und entwickle.] }
-2... Nc6 { Schwarz deckt e5. }
-3. c3 { Dein Bauer bereitet d4 vor. [%cal Gc3d4] [%hint Bereite d4 vor.] }
-3... d5 { Schwarz schlägt sofort in der Mitte zurück. Droht: dxe4. [%cal Rd5e4] }
-4. Qa4 { Deine Dame fesselt den Sc6. [%cal Ga4c6] [%hint Fessle den Springer.] }
-4... Bd7 { Schwarz opfert einen Bauern und droht einen Abzug. Droht: Sd4. [%cal Rc6d4] }
-5. exd5 { Der Bauer gewinnt Raum, der Sc6 ist angegriffen. [%cal Ge4d5] [%hint Gewinne Raum und greif den Springer an.] }
-( 5. Qc2? { 5...dxe4 6.Dxe4 f5 jagt deine Dame weiter. Nimm mit 5.exd5. [%cal Rd5e4] } )
-5... Nd4 { Der Abzug: Der Ld7 greift deine Dame an. Droht: Lxa4. [%cal Rd7a4] }
-6. Qd1 { Die Dame weicht aus und deckt f3. [%cal Ga4d1] [%hint Weiche mit der Dame aus und deck f3.] }
-( 6. Qc4? { 6...Sc2+! gabelt König und Turm. Geh mit der Dame nach d1 zurück, sie deckt c2. [%cal Rd4c2] } )
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer nimmt die Mitte und öffnet gleich zwei Figuren?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. Nf3 { Du greifst e5 an. Schwarz muss sich sofort darum kümmern. [%cal Gf3e5] [%hint Welche Figur kann den schwarzen Mittelbauern angreifen?] }
+2... Nc6 { Schwarz deckt e5. Dieser Springer bleibt dein Ziel. [%cal Rc6e5] }
+3. c3 { c3 bereitet d4 vor, damit du mit dem c-Bauern zurückschlagen kannst. Preis: Dein Sb1 verliert c3. [%cal Gd2d4,Gc3d4] [%hint Du willst d4 mit zwei Mittelbauern. Welcher Bauer hilft dabei?] }
+( 3. d4 { Auch gut: Das ist Schottisch. Mit 3.c3 bereitest du d4 dagegen erst vor. } )
+3... d5 { Schwarz wartet nicht: c3 hat nichts entwickelt, und kein Sc3 kann auf d5 drücken. [%cal Rd5e4] }
+4. Qa4 { Nach ...d5 ist d7 leer. Die Dame fesselt den Sc6, den Verteidiger von e5. [%cal Ga4c6,Gf3e5] [%hint Ein Feld vor dem König wurde frei. Welche Figur kannst du jetzt fesseln?] }
+( 4. exd5 { Auch gut: Nach 4...Dxd5 steht die schwarze Dame früh in der Mitte. } )
+( 4. d4 { Spielbar, aber etwas ungenauer: 4...dxe4 5.Sxe5, und Schwarz spielt bequem. } )
+( 4. Nxe5?? { Die Fesselung fehlt noch: 4...Sxe5 gewinnt deinen Springer. Erst 4.Da4. [%cal Rc6e5] } )
+( 4. Bb5 { Auch gut: Das ist die Spanische Variante, die du in einer eigenen Linie übst. } )
+4... Bd7 { Der Läufer löst die Fesselung. Schwarz gibt d5 her und will dafür Tempo. [%cal Rd7c6] }
+5. exd5 { Nimm den Bauern: Er greift den Sc6 an. [%cal Gd5c6] [%hint Schwarz lässt einen Bauern stehen. Wie nimmst du ihn mit Tempo?] }
+( 5. Qc2? { Zu vorsichtig: 5...dxe4 6.Dxe4 f5 jagt deine Dame. Nimm selbst auf d5. [%cal Rd5e4] } )
+( 5. d3 { Auch gut: e4 ist gestützt, du verzichtest aber auf den Bauerngewinn. } )
+( 5. Qb3?? { 5...dxe4, und dein Springer muss bis nach g1 zurück. [%cal Rd5e4] } )
+5... Nd4 { Ein Abzug: Der Ld7 greift deine Dame an, der Springer den Sf3. [%cal Rd7a4,Rd4f3] }
+6. Qd1 { Zurück nach d1: Von dort deckt die Dame f3 und c2. [%cal Gd1f3,Gd1c2] [%hint Von welchem Feld deckt deine Dame gleichzeitig f3 und c2?] }
+( 6. Qc4?? { 6...Sc2+ gabelt König und Turm. [%cal Rd4c2] } )
+( 6. Qb4?? { 6...Sxf3+ 7.gxf3 Lxb4 kostet dich die Dame für einen Läufer. [%cal Rf8b4] } )
 6... Nxf3+ { Schwarz tauscht mit Schach. }
-7. Qxf3 { Die Dame nimmt zurück, Druck auf f7. [%cal Gf3f7] [%hint Schlag zurück und setz f7 unter Druck.] }
-7... Nf6 { Schwarz greift d5 an. }
-8. Bc4 { Läufer auf die Diagonale gegen f7. [%cal Gc4f7] [%hint Richte den Läufer gegen f7.] }
-8... e4 { Schwarz jagt die Dame. Droht: exf3. [%cal Re4f3] }
-9. Qe2 { Die Dame muss weichen. [%cal Gf3e2] [%hint Zieh die Dame aus dem Angriff.] }
-9... Bd6 { Schwarz macht die Rochade frei. Droht: 0-0. }
+7. Qxf3 { Die Dame nimmt zurück. Du hast einen Bauern mehr. [%hint Womit nimmst du zurück, ohne deine Bauern zu zerreißen?] }
+7... Nf6 { Schwarz greift deinen Mehrbauern d5 an. [%cal Rf6d5] }
+8. Bc4 { Der Läufer deckt den Mehrbauern und macht Platz für die Rochade. [%cal Gc4d5] [%hint Dein Bauer d5 ist angegriffen. Welche Figur deckt ihn und entwickelt sich?] }
+( 8. Bb5?? { 8...Lxb5, und dein Läufer ist einfach weg. [%cal Rd7b5] } )
+( 8. d4 { Auch gut: Du nimmst sofort die Mitte. } )
+8... e4 { Der Bauer jagt deine Dame und nimmt Raum. [%cal Re4f3] }
+9. Qe2 { Auf e2 behält die Dame e4 im Visier und deckt den Lc4. [%cal Ge2e4,Ge2c4] [%hint Wohin weicht die Dame, damit sie den Lc4 weiter deckt?] }
+( 9. Qg3? { 9...Ld6 greift die Dame gleich wieder an, und Schwarz übernimmt das Spiel. [%cal Rf8d6] } )
+9... Bd6 { Schwarz will rochieren und den Bauern e4 mit dem Turm stützen. }
 *

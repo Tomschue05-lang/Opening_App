@@ -1,23 +1,35 @@
 [Event "Ponziani: Jaenisch 4.d4 exd4 5.e5"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit dem Königsbauern.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Du greifst e5 an. [%cal Gf3e5] [%hint Greif e5 an und entwickle.] }
-2... Nc6 { Schwarz deckt e5. }
-3. c3 { Dein Bauer bereitet d4 vor. [%cal Gc3d4] [%hint Bereite d4 vor.] }
-3... Nf6 { Schwarz greift e4 an. }
-4. d4 { Du greifst e5 an und nimmst die Mitte. Droht: dxe5. [%cal Gd4e5] [%hint Greif das Zentrum an.] }
-4... exd4 { Schwarz nimmt. Droht: Sxe4. [%cal Rf6e4] }
-5. e5 { Dein Bauer vertreibt den Springer. [%cal Ge5f6] [%hint Vertreib den Springer.] }
-5... Nd5 { Der Springer weicht deinem e-Bauern aus. }
-6. cxd4 { Der Bauer baut das Zentrum auf. [%cal Gc3d4] [%hint Bau das Zentrum mit einem Bauern auf.] }
-6... Bb4+ { Schwarz gibt Schach und stört deine Entwicklung. }
-7. Bd2 { Läufer statt Springer: Der Sb1 bleibt flexibel. [%cal Gc1d2] [%hint Beantworte das Schach, der Springer bleibt flexibel.] }
-( 7. Nc3?? { 7...Sxc3 8.bxc3 Lxc3+ gewinnt den Turm a1. Stell mit 7.Ld2 den Läufer dazwischen. [%cal Rd5c3] } )
-7... Bxd2+ { Schwarz tauscht die Läufer. }
-8. Nbxd2 { Der Springer geht nach b3 oder c4. [%cal Gb1d2] [%hint Schlag mit dem Springer zurück.] }
-8... O-O { Schwarz ist sicher. }
-9. Qb3 { Deine Dame drückt auf d5 und b7. [%cal Gb3d5,Gb3b7] [%hint Setz d5 und b7 unter Druck.] }
-9... Nb6 { Der Springer weicht deiner Dame aus und deckt d5. }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer nimmt die Mitte und öffnet gleich zwei Figuren?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. Nf3 { Du greifst e5 an. Schwarz muss sich sofort darum kümmern. [%cal Gf3e5] [%hint Welche Figur kann den schwarzen Mittelbauern angreifen?] }
+2... Nc6 { Schwarz deckt e5. Dieser Springer bleibt dein Ziel. [%cal Rc6e5] }
+3. c3 { c3 bereitet d4 vor, damit du mit dem c-Bauern zurückschlagen kannst. Preis: Dein Sb1 verliert c3. [%cal Gd2d4,Gc3d4] [%hint Du willst d4 mit zwei Mittelbauern. Welcher Bauer hilft dabei?] }
+( 3. d4 { Auch gut: Das ist Schottisch. Mit 3.c3 bereitest du d4 dagegen erst vor. } )
+3... Nf6 { Der zweite Gegenschlag: c3 hat nichts entwickelt, also greift Schwarz e4 an. [%cal Rf6e4] }
+4. d4 { Nicht decken, sondern zurückschlagen: Du greifst e5 an, gestützt von c3. [%cal Gd4e5,Gc3d4] [%hint Schwarz greift e4 an. Kannst du in der Mitte sogar selbst angreifen?] }
+( 4. d3 { Auch gut: Du stützt e4 und spielst ruhig. } )
+( 4. Bc4?! { 4...Sxe4, und wegen c3 kann dein Sb1 nicht nach c3. [%cal Rf6e4] } )
+( 4. Bd3? { Der Läufer versperrt deinen d-Bauern, und 4...d5 schlägt sofort zu. [%cal Rd7d5] } )
+( 4. Bb5 { Auch gut: Du drückst auf den Verteidiger von e5. } )
+4... exd4 { Schwarz nimmt auf d4, und sein Springer greift weiter e4 an. [%cal Rf6e4] }
+5. e5 { Erst den Springer verjagen, dann zurücknehmen. Sonst fällt e4. [%cal Ge5f6] [%hint Bevor du auf d4 nimmst, wie wirst du den Angreifer von e4 los?] }
+( 5. cxd4?! { 5...Sxe4, und einer deiner Mittelbauern ist weg. [%cal Rf6e4] } )
+5... Nd5 { Der Springer weicht in die Mitte aus. }
+6. cxd4 { Genau dafür war c3 da: d4 und e5 stehen jetzt breit in der Mitte. [%cal Gc3d4] [%csl Gd4,Ge5] [%hint Welcher Bauer holt d4 zurück und hält die Mitte?] }
+( 6. Qb3 { Auch gut: Du greifst erst den Springer an. } )
+( 6. Qxd4?? { 6...Sxd4 nimmt deine Dame: Der Sc6 deckt d4. [%cal Rc6d4] } )
+6... Bb4+ { Schwarz gibt Schach: Ohne Bauer auf c3 ist der Weg zu e1 offen. [%cal Rb4e1] }
+7. Bd2 { Stell den Läufer dazwischen. Ein Springer auf c3 würde vom Sd5 geschlagen. [%cal Gd2b4] [%hint Womit blockst du das Schach, ohne dass der Sd5 zuschlagen kann?] }
+( 7. Nc3?? { 7...Sxc3 8.bxc3 Lxc3+ gewinnt den Turm a1. [%cal Rd5c3] } )
+( 7. Nbd2 { Auch gut: Der Springer blockt, ohne nach c3 zu gehen. } )
+7... Bxd2+ { Schwarz tauscht die Läufer, um Druck von der Stellung zu nehmen. }
+8. Nbxd2 { So kommt der Sb1 doch noch ins Spiel, Richtung c4 oder b3. [%cal Gd2c4] [%hint Welche Figur sollte beim Zurückschlagen endlich ins Spiel kommen?] }
+( 8. Qxd2 { Auch gut: Der Springer behält dann das Feld c3. } )
+8... O-O { Schwarz rochiert. }
+9. Qb3 { Die Dame greift den Sd5 an und schaut nach b7. [%cal Gb3d5,Gb3b7] [%hint Von wo greift deine Dame den Sd5 und b7 an?] }
+( 9. Bd3?! { 9...Sf4 greift den Läufer an, und Schwarz wird aktiv. [%cal Rd5f4] } )
+( 9. Bc4 { Spielbar, aber etwas ungenauer: 9...Sf4 bringt den Springer aktiv nach vorn. [%cal Rd5f4] } )
+9... Nb6 { Der angegriffene Springer weicht nach b6 aus. }
 *

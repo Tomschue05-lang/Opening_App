@@ -1,18 +1,25 @@
 [Event "Ponziani: 3...d6 4.d4"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit dem Königsbauern.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nf3 { Du greifst e5 an. [%cal Gf3e5] [%hint Greif e5 an und entwickle.] }
-2... Nc6 { Schwarz deckt e5. }
-3. c3 { Dein Bauer bereitet d4 vor. [%cal Gc3d4] [%hint Bereite d4 vor.] }
-3... d6 { Schwarz stützt e5 und steht etwas passiv. }
-4. d4 { Das Zentrum steht, Druck auf e5. [%cal Gd4e5] [%hint Greif das Zentrum an.] }
-4... Be7 { Schwarz macht die Rochade frei. }
-5. Bb5 { Dein Läufer fesselt den Sc6, der e5 deckt. [%cal Gb5c6] [%hint Fessle den Springer, der e5 deckt.] }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer nimmt die Mitte und öffnet gleich zwei Figuren?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. Nf3 { Du greifst e5 an. Schwarz muss sich sofort darum kümmern. [%cal Gf3e5] [%hint Welche Figur kann den schwarzen Mittelbauern angreifen?] }
+2... Nc6 { Schwarz deckt e5. Dieser Springer bleibt dein Ziel. [%cal Rc6e5] }
+3. c3 { c3 bereitet d4 vor, damit du mit dem c-Bauern zurückschlagen kannst. Preis: Dein Sb1 verliert c3. [%cal Gd2d4,Gc3d4] [%hint Du willst d4 mit zwei Mittelbauern. Welcher Bauer hilft dabei?] }
+( 3. d4 { Auch gut: Das ist Schottisch. Mit 3.c3 bereitest du d4 dagegen erst vor. } )
+3... d6 { Schwarz deckt e5 solide, sperrt aber seinen Lf8 ein. [%cal Rd6e5] }
+4. d4 { Schwarz schlägt nicht zurück, also nimm sofort die ganze Mitte. [%cal Gd4e5] [%hint Schwarz bleibt passiv. Welchen Stoß hast du vorbereitet?] }
+( 4. Bc4 { Auch gut: erst entwickeln, d4 kommt später. } )
+( 4. Bb5 { Auch gut: Du fesselst sofort und spielst d4 danach. } )
+4... Be7 { Schwarz entwickelt sich für die Rochade. }
+5. Bb5 { Seit ...d6 ist d7 leer: Du fesselst den Sc6, der e5 deckt. [%cal Gb5c6] [%hint Welche Figur deckt e5, und kannst du sie fesseln?] }
+( 5. d5 { Auch gut: Du verjagst den Springer und schließt die Mitte. } )
+( 5. Bc4 { Auch gut: Der Läufer zielt auf f7. } )
 5... Bd7 { Schwarz löst die Fesselung. }
-6. O-O { Dein König ist sicher. [%cal Gf1e1] [%hint Bring den König in Sicherheit.] }
-6... Nf6 { Schwarz greift e4 an. }
-7. Re1 { Der Turm deckt den angegriffenen Bauern e4. [%cal Ge1e4] [%hint Decke e4 mit dem Turm.] }
-7... O-O { Schwarz ist sicher. }
+6. O-O { Erst der König, dann der Turm nach e1. [%cal Ge1g1] [%hint Die Mitte steht. Was ist jetzt dran?] }
+6... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+7. Re1 { Der Turm deckt e4, so bleibt deine Mitte mit zwei Bauern stehen. [%cal Ge1e4] [%hint Dein Bauer e4 ist angegriffen. Welche Figur passt auf die e-Linie?] }
+( 7. d5 { Auch gut: Du verjagst den Sc6 und nimmst Raum. } )
+( 7. Nbd2 { Auch gut: Der Springer deckt e4. } )
+7... O-O { Schwarz rochiert und lauert auf Tricks mit ...Sxd4. [%cal Rc6d4] }
 *
