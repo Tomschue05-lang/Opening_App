@@ -8,6 +8,7 @@ Teil der [Anforderungen](../ANFORDERUNGEN.md). Abschnittsnummern wie im Gesamtdo
 Wunsch des Nutzers (22.12.2026, nach Design-Lab 3): Man klickt sich Zug für Zug durch das eigene Repertoire, bis man bei einem Opening ist.
 - **Links das Brett, rechts die nächsten Züge** als Karten mit kleinem Brett, dahinter die Namen der Openings auf diesem Ast. Äste verbinden sie, alle gleich dick; farbig ist nur der Ast zur hervorgehobenen Karte.
 - **Karten** (Wunsch des Nutzers, 24.12.2026; Task X5, 🟡 auf `2026-12-24/improvements`): Vorn stehen nur die Züge („1.f4“), darunter, wie viele Openings auf diesem Ast liegen. Erst wenn nur noch eins übrig ist, steht dessen Name vorn und die Züge darunter. Das gilt auf jeder Ebene, auch unter „Weitere Openings“ (3.2), und zählt nur die Openings des gewählten Filters. Der Lernstand steht als Zahl („34/643“), sobald etwas gelöst ist, ohne Balken. Das kleine Brett zeigt Weiß unten, außer dahinter liegen nur Openings mit Schwarz.
+- **Gold im Baum** (Wunsch des Nutzers, 24.12.2026; Task X6, 🟡 auf `2026-12-24/liste-und-gold`): Eine Karte wird golden, wenn alle Openings dahinter ganz gemeistert sind (jede Variation, 4.7). Bei mehreren Openings zählt jedes davon, mit dem Filter Weiß/Schwarz nur die dieser Farbe. Am Opening sind die gemeisterten Variationen in der Liste links golden. Gleiches Gold wie in der Listenansicht, der Inhalt bleibt gleich.
 - **Klick auf dem Brett:** Ein Klick auf das Zielfeld (z. B. e4) spielt den Zug und springt sofort in den Ast. Figur wählen oder ziehen geht auch. Steht ein Zug nicht im Repertoire, sagt das eine kurze Zeile unter dem Brett.
 - **Zug zurücknehmen** (Wunsch des Nutzers, 22.12.2026): Ein Klick auf ein markiertes Feld des letzten Zugs geht einen Schritt zurück, wie der Zurück-Knopf; auch nach Zügen auf der Opening-Seite. Zeigt ein Pfeil auf das Feld (meist ein Schlagzug), geht es dort weiter; das andere Feld des Zugs nimmt dann zurück (beide sind nie zugleich belegt). Beim Überfahren ist nur der Pfeil kräftig, dem der Klick folgt, zum Zurücknehmen zeigt er rückwärts. Ein Doppelklick zählt einmal.
 - **Übergang** (Task X4): Das Brett bleibt stehen, nur die Figuren ziehen. Karten, Äste, Namen und Texte wechseln sofort, ohne Animation. Beim Zurückgehen bleibt die Karte, aus der man kommt, hervorgehoben.
@@ -18,7 +19,7 @@ Wunsch des Nutzers (22.12.2026, nach Design-Lab 3): Man klickt sich Zug für Zug
 - Unter dem Brett am Anfang „Zuletzt geübt“ (bis zu drei Openings), in einem Ast „Diesen Zweig gemischt üben“.
 - **Tastatur:** ↑/↓ und Ziffern wählen eine Karte, → oder Enter geht hinein, ←, Rücktaste und Esc gehen zurück.
 - Adressen: `#/`, `#/z/e4,e5`, `#/o/<id>`. Wo ein Opening im Baum steht: gemeinsame Züge aller Variationen oder `position` (8.1).
-- **Liste** (`#/liste`): die bisherige Startseite mit einer Kachel pro Opening (J4: 5rem hoch, 4 Spalten ab 1280px, nur das Raster scrollt). Kachel: **Farbstein**, **Name** (bei „Familie: Variante“ nur der Teil nach dem Doppelpunkt), **gelöst/gesamt**, dünner **Fortschrittsbalken**, auch bei 0 % als Spur. Keine Beschreibung, keine Zugfolge. „x fällig“ entfällt (4.8). Unter-Openings haben eine eigene Kachel; die Suche findet sie auch über das Eltern-Opening.
+- **Liste** (`#/liste`): die bisherige Startseite mit einer Kachel pro Opening (J4: 5rem hoch, 4 Spalten ab 1280px, nur das Raster scrollt). Kachel: **Farbstein**, **Name** (bei „Familie: Variante“ nur der Teil nach dem Doppelpunkt), **gelöst/gesamt**, dünner **Fortschrittsbalken**, auch bei 0 % als Spur. Keine Beschreibung, keine Zugfolge. „x fällig“ entfällt (4.8). Unter-Openings haben eine eigene Kachel; die Suche findet sie auch über das Eltern-Opening. Ein Klick öffnet die Opening-Seite der Liste (3.2b), nicht den Baum.
 
 ### 3.2 Opening-Seite ✅ (Task X1)
 Letzter Halt im Baum (`#/o/<id>`), ersetzt die frühere Seite `OpeningPage.svelte`.
@@ -29,6 +30,14 @@ Letzter Halt im Baum (`#/o/<id>`), ersetzt die frühere Seite `OpeningPage.svelt
 - **Rechts die Aktionen:** Hauptbutton nach Lernstand („Neu lernen“ oder „Gemischt üben“), dazu Schwachstellen, Perfektionieren, Puzzles, Gegen Maia, Konzepte und Pläne. Darunter „Weitere Openings“, die hinter dieser Stellung liegen.
 - **Unter-Openings** stehen im Baum an ihrer eigenen Stelle; oben „Teil von <Eltern-Opening>“.
 - Zurück aus dem Training ist die eben geübte Variation in der Liste zu sehen. Das Brett zoomt nicht zwischen Baum und Training, die Seiten blenden über wie überall (10.15).
+
+### 3.2b Opening-Seite in der Listenansicht 🟡 (Task X7, auf `2026-12-24/liste-und-gold`)
+Wunsch des Nutzers (24.12.2026): Im Listenmodus bleibt alles wie vor dem Baum. `#/liste/<id>` zeigt deshalb die frühere Opening-Seite, der Baum behält seine eigene (3.2).
+- Oben Name, Beschreibung und die Aktionen als Buttons: Gemischt üben, Neu lernen, Perfektionieren, Puzzles, Schwachstellen üben, Gegen Maia.
+- Darunter **„Übersicht: Konzepte und Pläne“ als eigener Eintrag**, dann die Suche über Titel, Einleitung, Gruppe und Züge (deutsch und englisch).
+- Die Variationen nach Gruppen als **lange Kacheln**: Lernstand, Titel, Sterne, Länge in Zügen, „zuletzt …“; gemeisterte in Gold. „Ansehen“ und „Spielen“ erscheinen beim Überfahren. Unter-Openings stehen in ihrer Gruppe mit grünem Rahmen, oben auf ihrer Seite „Teil von <Eltern-Opening>“.
+- „fällig“ und „auffrischen“ kommen nicht zurück (4.8).
+- **Die App merkt sich die zuletzt benutzte Ansicht** (bis der Tab geschlossen wird): Aus Training, Übersicht, Insights und Rating geht es zur Opening-Seite dieser Ansicht zurück, und der Tab „Openings“ führt in der Listenansicht zur Liste.
 
 ### 3.2a Übersichtsseite je Opening ✅
 Wunsch des Nutzers (19.12.2026): Für jedes Opening, auch für Unter-Openings, gibt es eine Übersichtsseite (`#/o/<id>/uebersicht`). Sie wird auf der Opening-Seite über einen Eintrag im Stil einer Variation geöffnet („Übersicht: Konzepte und Pläne“, grüner Rahmen, über der Suche).

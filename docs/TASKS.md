@@ -178,6 +178,8 @@ Stand 21.12.2026 (Runde 6: Gruppen K, L, M), geplant auf dem Stand von `main` (7
 | X3 | Notation in den Inhalten vereinheitlichen: „O-O“ in Plänen, Titeln und Kommentaren als „0-0“, „Ba6“ und „Bb7“ in Titeln der Damenindischen als „La6“ und „Lb7“ (Titel zeigt die App schon richtig an) | – | S | ⬜ |
 | X4 | Repertoire-Baum ohne Zoom: Das Brett steht beim Ziehen still, der Baum wechselt sofort, nur die Figuren ziehen; auch zwischen Baum und Training kein Brett-Zoom | X1 | S | ✅ (22.12.2026) |
 | X5 | Karten im Repertoire-Baum einheitlich: vorn nur die Züge, darunter die Zahl der Openings, der Name erst beim letzten Opening auf dem Ast; grüner Fortschrittsbalken weg, die Zahl der gelösten Variationen bleibt (3.1) | X1 | S | 🟡 auf `2026-12-24/improvements` |
+| X6 | Gold im Repertoire-Baum: Karte golden, wenn alle Openings dahinter gemeistert sind; gemeisterte Variationen am Opening golden; gleiches Gold wie in der Liste (3.1) | X5, W3 | S | 🟡 auf `2026-12-24/liste-und-gold` |
+| X7 | Listenansicht mit der früheren Opening-Seite (`#/liste/<id>`): lange Kacheln, Übersicht als eigener Eintrag; die App merkt sich Baum oder Liste (3.2b) | X1 | M | 🟡 auf `2026-12-24/liste-und-gold` |
 
 **Runde 6, Reihenfolge und was parallel geht** (Stand 21.12.2026):
 - **Welle 1, parallel:** K1, K2, K3 (je eine eigene Workflow-Datei), L1.
