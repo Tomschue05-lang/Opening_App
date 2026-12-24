@@ -1,30 +1,43 @@
 [Event "Queen's Gambit Declined: 8.Le2 Lb7 9.Lxf6"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... d5 { Du hältst Weiß davon ab, mit e4 das ganze Zentrum zu nehmen, und öffnest dem Lc8 den Weg. [%hint Besetze das Zentrum mit einem Bauern.] }
-2. c4 { Damengambit: Weiß greift d5 an. }
-2... e6 { Du stützt d5. [%cal Ge6d5] [%hint Stütze d5 mit dem e-Bauern.] }
-3. Nc3 { Weiß greift d5 noch einmal an. }
-3... Nf6 { Du deckst d5. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
-4. Bg5 { Weiß fesselt den Sf6. }
-4... Be7 { Du löst die Fesselung. [%cal Ge7g5] [%hint Entwickle den schwarzfeldrigen Läufer.] }
-5. e3 { Weiß öffnet dem Lf1 den Weg. }
-5... O-O { Dein König ist sicher. [%cal Gh7h6] [%hint Bring den König in Sicherheit.] }
-6. Nf3 { Weiß entwickelt und kontrolliert e5. }
-6... h6 { Du fragst den Läufer. Droht: hxg5. [%cal Gh6g5] [%hint Kläre die Lage des störenden Läufers.] }
-7. Bh4 { Weiß hält die Fesselung. }
-7... b6 { Dein Bauer bereitet ...Lb7 vor: Der Läufer drückt auf e4 und d5. [%hint Bereite das Fianchetto des Damenläufers vor.] }
-8. Be2 { Weiß entwickelt und deckt c4. }
-8... Bb7 { Jetzt sitzt der Läufer auf der langen Diagonale. [%hint Bring den Läufer auf die lange Diagonale.] }
-9. Bxf6 { Weiß tauscht seinen Läufer. Dein Lf6 bekommt die Diagonale. }
-9... Bxf6 { Dein Läufer nimmt zurück und drückt auf d4. [%cal Gf6d4] [%hint Schlag mit dem Läufer zurück.] }
-10. cxd5 { Weiß legt deine Bauern fest. Droht: dxe6. [%cal Rd5e6] }
-10... exd5 { Du öffnest die e-Linie für deinen Turm. [%hint Öffne die e-Linie für den Turm.] }
-11. b4 { Weiß bremst c5 und plant b5. }
-11... c6 { Dein Bauer stützt d5 und hält b5 im Auge. [%hint Stütze d5 und halte b5 im Auge.] }
-12. O-O { Weiß ist sicher. }
-12... Re8 { Dein Turm besetzt die halboffene e-Linie. [%hint Besetze die halboffene e-Linie.] }
-13. Qb3 { Weiß greift d5 an und stützt b4. }
-13... a5 { Dein Bauer bremst den Minderheitsangriff mit b4-b5. [%hint Bremse den Minderheitsangriff.] }
+1. d4 { Weiß besetzt die Mitte und will mit c4 und e4 noch mehr. }
+1... d5 { Du stoppst e4: Dein Bauer hält selbst die Mitte. [%cal Gd5e4] [%hint Wie hinderst du Weiß daran, mit e4 die ganze Mitte zu nehmen?] }
+2. c4 { Damengambit: Weiß will d5 von der Seite wegtauschen und danach e4 spielen. [%cal Rc4d5] }
+2... e6 { Du hältst d5 fest: Nach cxd5 bleibt ein Bauer in der Mitte. Der Preis: Dein Lc8 ist eingesperrt. [%cal Ge6d5] [%hint Wie stützt du d5 so, dass du nach einem Tausch mit einem Bauern zurücknimmst?] }
+( 2... dxc4 { Auch gut: Angenommenes Damengambit. Du gibst die Mitte auf und greifst sie später an. } )
+( 2... c6 { Auch gut: Slawisch stützt d5 und lässt dem Lc8 den Weg offen. } )
+( 2... Nf6?! { Nach 3.cxd5 Sxd5 4.e4 vertreibt Weiß deinen Springer und bekommt die ganze Mitte. } )
+3. Nc3 { Weiß greift d5 ein zweites Mal an und zielt auf e4. [%cal Rc3d5,Rc3e4] }
+3... Nf6 { Du deckst d5 noch einmal und bewachst e4. [%cal Gf6d5,Gf6e4] [%hint d5 wird zweimal angegriffen. Welche Figur hilft und bewacht auch e4?] }
+( 3... c5 { Auch gut: Tarrasch. Du schlägst sofort gegen die Mitte und riskierst einen Einzelbauern. } )
+( 3... Be7 { Auch gut: Erst der Läufer, dann kann Lg5 später nichts fesseln. } )
+4. Bg5 { Weiß fesselt deinen Sf6, einen Verteidiger von d5. [%cal Rg5f6] }
+4... Be7 { Du löst die Fesselung: Der Läufer steht nun zwischen Sf6 und deiner Dame. [%hint Wie nimmst du dem Lg5 die Wirkung auf deine Dame?] }
+( 4... Nbd7 { Auch gut: Der Springer deckt f6, daraus wird Cambridge Springs. } )
+5. e3 { Weiß öffnet dem Lf1 den Weg und stützt d4 und c4. }
+5... O-O { Dein König ist sicher, der Turm rückt nach f8. Erst danach klärst du den Läufer. [%hint Was solltest du erledigen, bevor du in der Mitte aktiv wirst?] }
+6. Nf3 { Weiß entwickelt und bewacht e5, dein Befreiungsfeld. [%cal Rf3e5] }
+6... h6 { Du fragst den Läufer: Tauscht er, hast du das Läuferpaar. Bleibt er, wird er zum Ziel. [%cal Gh6g5] [%hint Stelle dem Lg5 eine Frage: tauschen oder zurück?] }
+( 6... Nbd7 { Auch gut: Orthodox. Du bereitest ...c6, ...dxc4 und ...e5 vor. } )
+7. Bh4 { Weiß hält die Fesselung, statt dir das Läuferpaar zu geben. [%cal Rh4f6] }
+7... b6 { Tartakower: Der Lc8 bekommt b7. So löst du dein Hauptproblem. [%cal Gc8b7] [%hint Wie kommt dein eingesperrter Lc8 ins Spiel, ohne ...e5 zu brauchen?] }
+( 7... g5? { Nach 8.Lg3 bleibt dein Königsflügel dauerhaft geschwächt. } )
+( 7... Ne4 { Auch gut: Lasker. Du tauschst zwei Figurenpaare. } )
+8. Be2 { Weiß entwickelt bescheiden und deckt c4. [%cal Re2c4] }
+8... Bb7 { Der Problemläufer steht auf b7 und deckt d5. [%cal Gb7d5] [%hint Vollende dein Manöver mit dem Lc8.] }
+9. Bxf6 { Weiß gibt sein Läuferpaar auf, um mit cxd5 deine Bauern festzulegen. }
+9... Bxf6 { Der Läufer nimmt zurück und drückt auf d4. [%cal Gf6d4] [%hint Womit nimmst du zurück, sodass deine Bauern heil bleiben?] }
+( 9... gxf6? { 10.cxd5 Lxd5 11.Sxd5 Dxd5, und dein Königsflügel bleibt zerrissen. } )
+10. cxd5 { Weiß tauscht jetzt, bevor du selbst auf c4 schlägst. }
+10... exd5 { Mit dem Bauern: Die e-Linie öffnet sich, und der Lb7 deckt d5 mit. [%cal Gb7d5] [%hint Welches Zurücknehmen öffnet deinem Turm eine Linie?] }
+11. b4 { Minderheitsangriff: Weiß will mit b5 deine Bauern schwächen und stoppt ...c5. [%cal Rb4b5] }
+11... c6 { Du deckst d5 und bewachst b5. [%cal Gc6b5,Gc6d5] [%hint Weiß will b5. Wie bewachst du das Feld?] }
+( 11... c5 { Auch gut: den Hebel sofort spielen. } )
+( 11... a5?! { 12.b5 nimmt dir ...c6, und d5 wird dauerhaft schwächer. } )
+12. O-O { Weiß rochiert. }
+12... Re8 { Der Turm besetzt die halboffene e-Linie und schaut auf e3. [%hint Welche Linie hast du durch den Abtausch bekommen?] }
+13. Qb3 { Weiß greift d5 an und stützt b4. [%cal Rb3d5,Rb3b4] }
+13... a5 { Du greifst b4 an, bevor Weiß seinen Vorstoß b5 gut vorbereitet hat. [%cal Ga5b4] [%hint Wie stellst du den Minderheitsangriff zur Rede?] }
+( 13... Nd7 { Auch gut: erst den Springer entwickeln. } )
 *

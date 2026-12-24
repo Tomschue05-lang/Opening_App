@@ -4,18 +4,18 @@ description = "1.d4 d5 2.c4 e6: Du hältst d5 mit ...e6 und baust eine feste, kl
 
 [[groups]]
 id = "tart"
-name = "Tartakower 7.Lh4 b6"
-description = "Die meistgespielte Hauptlinie: ...b6 und ...Lb7"
+name = "Weiß hält die Spannung: Tartakower"
+description = "Dein Plan: Lc8 nach b7, dann mit ...c5 hebeln"
 
 [[groups]]
 id = "orth"
-name = "Orthodox und Lasker"
-description = "Mit ...Sbd7 und ...c6 oder dem Tausch ...Se4"
+name = "Befreiung durch Tausch: Lasker und Orthodox"
+description = "Dein Plan: Figuren tauschen, dann ...e5 oder ...c5"
 
 [[groups]]
 id = "ab"
 name = "Abtausch und andere Aufbauten"
-description = "4.cxd5, Cambridge Springs und der Läufer auf f4"
+description = "Dein Plan: Weiß' Idee erkennen und gezielt kontern"
 
 [[variations]]
 id = "tart-le2"
@@ -23,9 +23,10 @@ file = "tart-le2.pgn"
 group = "tart"
 title = "8.Le2 Lb7 9.Lxf6"
 intro = "Weiß tauscht deinen Springer ab und stellt sich mit b4 auf einen Minderheitsangriff ein."
+quiz = "Welche Figur fehlt noch und unterstützt später ...c5? [%cal Gb8d7]"
 [variations.summary]
 why = "Dein Läuferpaar steht gut, die offene e-Linie sichert dir Gegenspiel."
-my_ideas = ["...Lf6 drückt auf d4 und b2 [%cal Gf6b2]", "...Sd7 entwickelt den letzten Springer [%cal Gb8d7]", "...a4 bremst Weiß am Damenflügel [%cal Ga5a4]"]
+my_ideas = ["...Sd7 entwickelt den letzten Springer [%cal Gb8d7]", "Danach ...g6 nimmt Weiß das Feld f5 [%cal Gg7g6]", "Später ...b5 hält den Damenflügel [%cal Gb6b5]"]
 opponent_ideas = ["b5 greift den Bauern c6 an [%cal Rb4b5]"]
 continuation = "14.a3 Sd7: ausgeglichen."
 
@@ -35,9 +36,10 @@ file = "tart-ld3.pgn"
 group = "tart"
 title = "8.Ld3 Lb7 9.0-0"
 intro = "Weiß entwickelt schnell und hofft auf einen Angriff am Königsflügel."
+quiz = "Wie nimmst du Weiß das Läuferpaar? [%cal Ge4g3]"
 [variations.summary]
 why = "Mit ...c5 und ...Se4 holst du dir sofort das Gleichgewicht."
-my_ideas = ["...Sxg3 tauscht den starken Läufer [%cal Ge4g3]", "...Lf6 zielt auf die lange Diagonale [%cal Ge7f6]", "...Tc8 besetzt die c-Linie [%cal Ga8c8]"]
+my_ideas = ["...Sxg3 tauscht den starken Läufer [%cal Ge4g3]", "Danach ...Sf6 bewacht e4 und d5 [%cal Gd7f6]", "Später ...Tc8 auf die c-Linie [%cal Ga8c8]"]
 opponent_ideas = ["Sxd4 besetzt das Zentrum [%cal Rf3d4]"]
 continuation = "13.exd4 Sxg3 14.hxg3: ausgeglichen."
 
@@ -47,6 +49,7 @@ file = "tart-cxd5.pgn"
 group = "tart"
 title = "8.cxd5 Sxd5 9.Lxe7"
 intro = "Weiß lässt alles tauschen und greift danach mit Da4 an."
+quiz = "Wie nutzt dein Turm die halboffene c-Linie? [%cal Gf8c8]"
 [variations.summary]
 why = "Nach den Abtauschen hast du ein stabiles Zentrum und den Hebel ...c5."
 my_ideas = ["...Sd7 stützt den Bauern c5 [%cal Gb8d7]", "...Tc8 stellt den Turm hinter den c-Bauern [%cal Gf8c8]", "...c4 gewinnt Raum am Damenflügel [%cal Gc5c4]"]
@@ -59,9 +62,10 @@ file = "lasker.pgn"
 group = "orth"
 title = "Lasker 7.Lh4 Se4"
 intro = "Du tauschst Figuren ab, damit deine Stellung nicht eng wird."
+quiz = "Welcher Hebel nutzt den Lb7 und greift d4 an? [%cal Gc6c5]"
 [variations.summary]
 why = "Je weniger Figuren, desto weniger stört dich Weiß' Raumvorteil."
-my_ideas = ["...Lb7 stellt den Läufer auf die Diagonale [%cal Gc8b7]", "...c5 greift das Zentrum an [%cal Gc6c5]", "...e5 befreit dein Spiel [%cal Ge6e5]"]
+my_ideas = ["...Lb7 stellt den Läufer auf die Diagonale [%cal Gc8b7]", "...c5 greift das Zentrum an [%cal Gc6c5]", "Später ...e5 öffnet dein Spiel [%cal Ge6e5]"]
 opponent_ideas = ["Dc2 drückt auf den Bauern c6 [%cal Rd1c2]", "Se5 besetzt das Zentrum [%cal Rf3e5]"]
 continuation = "14.Ld3 c5: ausgeglichen."
 
@@ -70,12 +74,13 @@ id = "orthodox"
 file = "orthodox.pgn"
 group = "orth"
 title = "Orthodox 6...Sbd7 7.Tc1 c6"
-intro = "Der klassische Plan von Capablanca: ...dxc4, ...Sd5 und dann ...e5."
+intro = "Capablancas Plan: erst ...Sd5 und Tausch, dann ...e5, und der Lc8 kommt heraus."
+quiz = "Weiß greift deine Dame an: Wohin, damit der Lf5 gedeckt bleibt? [%cal Ge4e6]"
 [variations.summary]
-why = "Nach ...e5 hast du ein freies Spiel und keine schlechten Figuren."
-my_ideas = ["...Lf5 entwickelt den Problemläufer [%cal Gc8f5]", "...Sxf3+ tauscht den Springer [%cal Ge5f3]", "...Td8 besetzt die offene d-Linie [%cal Gf8d8]"]
-opponent_ideas = ["Sxe5 tauscht deinen aktiven Springer [%cal Rf3e5]"]
-continuation = "14.Sxe5 Dxe5: ausgeglichen."
+why = "Nach ...e5 kommt der Lc8 nach f5, und deine Figuren sind frei."
+my_ideas = ["...De6 hält den Lf5 gedeckt [%cal Ge4e6]", "Danach ...Tad8 auf die d-Linie [%cal Ga8d8]", "Danach ...c5 gewinnt Raum [%cal Gc6c5]"]
+opponent_ideas = ["Lc2 greift deine Dame an [%cal Rb3c2]"]
+continuation = "17.Lc2 De6 18.Lxf5 Dxf5: ausgeglichen."
 
 [[variations]]
 id = "exchange"
@@ -83,6 +88,7 @@ file = "exchange.pgn"
 group = "ab"
 title = "Abtausch 4.cxd5 exd5 5.Lg5"
 intro = "Weiß tauscht auf d5, du spielst gegen den Minderheitsangriff."
+quiz = "Welcher Tausch macht deine enge Stellung luftiger? [%cal Gf6e4]"
 [variations.summary]
 why = "Du hast die offene e-Linie, Weiß den Angriff am Damenflügel."
 my_ideas = ["...g6 bereitet ...Se6 und ...Lf5 vor [%cal Gg7g6]", "...Le6 entwickelt den Läufer [%cal Gc8e6]", "...Se4 tauscht Figuren [%cal Gf6e4]"]
@@ -95,9 +101,10 @@ file = "cambridge.pgn"
 group = "ab"
 title = "Cambridge Springs 4.Lg5 Sbd7"
 intro = "Mit ...Da5 und ...Lb4 setzt du früh auf Druck gegen c3."
+quiz = "Deine Dame wird angegriffen: Wohin, damit d5 gedeckt bleibt? [%cal Ga5d8]"
 [variations.summary]
-why = "Weiß muss auf die Fesselung achten, du bekommst Gegenspiel."
-my_ideas = ["...dxc4 gewinnt Zeit für die Entwicklung [%cal Gd5c4]", "...Lxc3 zerstört Weiß die Bauern [%cal Gb4c3]", "...Td8 stützt den Bauern d5 [%cal Gf8d8]"]
+why = "Die Fesselung gegen c3 gibt dir Gegenspiel, bevor Weiß seinen Raum nutzt."
+my_ideas = ["...Dd8 bringt die Dame in Sicherheit [%cal Ga5d8]", "Danach ...Lxc3 schwächt Weiß' Bauern [%cal Gb4c3]", "Danach ...dxc4 öffnet die d-Linie [%cal Gd5c4]"]
 opponent_ideas = ["Sb3 greift die Dame an [%cal Rd2b3]", "Lxf6 nimmt einen Verteidiger von d5 [%cal Rg5f6]"]
 continuation = "11.Sb3 Dd8: ausgeglichen."
 
@@ -107,8 +114,9 @@ file = "bf4.pgn"
 group = "ab"
 title = "Lf4-Aufbau 5.Lf4 0-0 6.e3"
 intro = "Weiß setzt auf Lf4 und e3; du tauschst den Läufer auf f4 ab."
+quiz = "Wie stützt du d5, bevor du den Lc8 tauschst? [%cal Gc7c6]"
 [variations.summary]
-why = "Nach dem Tausch bekommt Weiß Doppelbauern, du hast Hebel gegen die Kette."
-my_ideas = ["...bxc5 öffnet die b-Linie [%cal Gb6c5]", "...c6 stützt d5 [%cal Gc7c6]", "...La6 tauscht den schlechten Läufer [%cal Gc8a6]"]
+why = "Weiß hat Doppelbauern, und du befreist den Lc8 durch Tausch."
+my_ideas = ["...c6 stützt d5 [%cal Gc7c6]", "Danach ...La6 tauscht den schlechten Läufer [%cal Gc8a6]", "Später ...bxc5 öffnet die b-Linie [%cal Gb6c5]"]
 opponent_ideas = ["a3 stützt den Bauern b4 [%cal Ra2a3]", "b5 schließt den Damenflügel [%cal Rb4b5]"]
 continuation = "11.a3 c6: ausgeglichen."

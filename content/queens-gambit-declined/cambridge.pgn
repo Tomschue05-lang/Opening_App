@@ -1,24 +1,38 @@
 [Event "Queen's Gambit Declined: Cambridge Springs 4.Lg5 Sbd7"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... d5 { Du hältst Weiß davon ab, mit e4 das ganze Zentrum zu nehmen, und öffnest dem Lc8 den Weg. [%hint Besetze das Zentrum mit einem Bauern.] }
-2. c4 { Damengambit: Weiß greift d5 an. }
-2... e6 { Du stützt d5. [%cal Ge6d5] [%hint Stütze d5 mit dem e-Bauern.] }
-3. Nc3 { Weiß greift d5 noch einmal an. }
-3... Nf6 { Du deckst d5. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
-4. Bg5 { Weiß fesselt den Sf6. }
-4... Nbd7 { Dein Springer deckt den gefesselten Sf6. [%cal Gd7f6] [%hint Deck den gefesselten Springer mit dem Damenspringer.] }
-5. e3 { Weiß öffnet dem Lf1 den Weg. Droht: cxd5. [%cal Rc4d5] }
-5... c6 { Jetzt kommt ...Da5. [%hint Bereite einen Damenzug vor.] }
-6. Nf3 { Weiß entwickelt. Da5 fesselt jetzt den Sc3. }
-6... Qa5 { Cambridge Springs: Die Dame fesselt den Springer c3. [%hint Fessle den Springer mit der Dame.] }
-7. Nd2 { Weiß löst die Fesselung. }
-7... Bb4 { Doppelter Druck auf c3. [%hint Setz c3 doppelt unter Druck.] }
-8. Qc2 { Weiß deckt den Sc3. }
-8... O-O { Dein König ist sicher, der Turm kommt ins Spiel. [%hint Bring den König in Sicherheit.] }
+1. d4 { Weiß besetzt die Mitte und will mit c4 und e4 noch mehr. }
+1... d5 { Du stoppst e4: Dein Bauer hält selbst die Mitte. [%cal Gd5e4] [%hint Wie hinderst du Weiß daran, mit e4 die ganze Mitte zu nehmen?] }
+2. c4 { Damengambit: Weiß will d5 von der Seite wegtauschen und danach e4 spielen. [%cal Rc4d5] }
+2... e6 { Du hältst d5 fest: Nach cxd5 bleibt ein Bauer in der Mitte. Der Preis: Dein Lc8 ist eingesperrt. [%cal Ge6d5] [%hint Wie stützt du d5 so, dass du nach einem Tausch mit einem Bauern zurücknimmst?] }
+( 2... dxc4 { Auch gut: Angenommenes Damengambit. Du gibst die Mitte auf und greifst sie später an. } )
+( 2... c6 { Auch gut: Slawisch stützt d5 und lässt dem Lc8 den Weg offen. } )
+( 2... Nf6?! { Nach 3.cxd5 Sxd5 4.e4 vertreibt Weiß deinen Springer und bekommt die ganze Mitte. } )
+3. Nc3 { Weiß greift d5 ein zweites Mal an und zielt auf e4. [%cal Rc3d5,Rc3e4] }
+3... Nf6 { Du deckst d5 noch einmal und bewachst e4. [%cal Gf6d5,Gf6e4] [%hint d5 wird zweimal angegriffen. Welche Figur hilft und bewacht auch e4?] }
+( 3... c5 { Auch gut: Tarrasch. Du schlägst sofort gegen die Mitte und riskierst einen Einzelbauern. } )
+( 3... Be7 { Auch gut: Erst der Läufer, dann kann Lg5 später nichts fesseln. } )
+4. Bg5 { Weiß fesselt deinen Sf6, einen Verteidiger von d5. [%cal Rg5f6] }
+4... Nbd7 { Der Springer deckt f6. Denn 5.cxd5 exd5 6.Sxd5?? Sxd5 7.Lxd8 Lb4+ gewinnt dir eine Figur. [%cal Gd7f6] [%hint Wie deckst du den gefesselten Springer und stellst dabei eine Falle?] }
+( 4... Be7 { Auch gut: die Fesselung direkt lösen. } )
+5. e3 { Weiß öffnet dem Lf1 den Weg. }
+5... c6 { Du stützt d5 und öffnest der Dame den Weg nach a5. [%cal Gd8a5] [%hint Wie machst du deiner Dame den Weg zum Damenflügel frei?] }
+( 5... Be7 { Auch gut: ruhig und klassisch. } )
+6. Nf3 { Weiß entwickelt und lässt deine Dame heraus. }
+6... Qa5 { Cambridge Springs: Die Dame fesselt den Sc3 und unterstützt ...Se4. [%cal Ga5c3,Gf6e4] [%hint Welcher Damenzug nutzt, dass Weiß' Läufer weit weg vom Damenflügel steht?] }
+( 6... Be7 { Auch gut: zurück in ruhige Bahnen. } )
+7. Nd2 { Weiß löst die Fesselung und bewacht e4. [%cal Rd2e4] }
+7... Bb4 { Läufer und Dame greifen gemeinsam c3 an. [%cal Gb4c3,Ga5c3] [%hint Welche Figur kann zusammen mit der Dame auf c3 drücken?] }
+( 7... dxc4 { Auch gut: 8.Lxf6 Sxf6 9.Sxc4 Dc7. } )
+8. Qc2 { Weiß deckt den Sc3. [%cal Rc2c3] }
+8... O-O { Erst der König in Sicherheit, dann öffnest du die Mitte. [%hint Was fehlt, bevor du in der Mitte zuschlägst?] }
+( 8... Ne4?! { 9.Sdxe4 dxe4, und dein vorgeschobener e-Bauer wird zur Schwäche. } )
 9. Be2 { Weiß macht die Rochade frei. }
-9... c5 { Der Hebel gegen das Zentrum. [%hint Hebele gegen das Zentrum.] }
-10. O-O { Weiß ist sicher. Droht: Sb3 gegen deine Dame. [%cal Rd2b3] }
-10... cxd4 { Du öffnest die c-Linie. [%hint Öffne die c-Linie.] }
+9... c5 { Der Befreiungshebel gegen d4, während c3 noch unter Druck steht. [%cal Gc5d4] [%hint Mit welchem Hebel greifst du die Mitte an?] }
+( 9... e5 { Auch gut: der andere Befreiungszug. } )
+( 9... b6?! { Zu langsam: Der Hebel ...c5 greift die Mitte sofort an. } )
+10. O-O { Weiß ist sicher. Jetzt droht Sb3 gegen deine Dame. [%cal Rd2b3] }
+10... cxd4 { Du klärst die Mitte und öffnest Linien, solange c3 unter Druck steht. [%hint Wie löst du die Spannung in der Mitte, ohne Weiß Tempo zu schenken?] }
+( 10... dxc4? { 11.Sxc4 greift deine Dame an und bringt Weiß' Springer mit Tempo ins Spiel. } )
+( 10... Bxc3?! { 11.bxc3 stärkt Weiß' Mitte, und du gibst den Läufer zu früh her. } )
 *

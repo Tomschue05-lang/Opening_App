@@ -1,24 +1,37 @@
 [Event "Queen's Gambit Declined: Lf4-Aufbau 5.Lf4 0-0 6.e3"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... d5 { Du hältst Weiß davon ab, mit e4 das ganze Zentrum zu nehmen, und öffnest dem Lc8 den Weg. [%hint Besetze das Zentrum mit einem Bauern.] }
-2. c4 { Damengambit: Weiß greift d5 an. }
-2... e6 { Du stützt d5. [%cal Ge6d5] [%hint Stütze d5 mit dem e-Bauern.] }
-3. Nc3 { Weiß greift d5 noch einmal an. }
-3... Nf6 { Du deckst d5. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
-4. Nf3 { Weiß entwickelt und kontrolliert e5. }
-4... Be7 { Solide Entwicklung. [%hint Entwickle den Läufer solide.] }
-5. Bf4 { Weiß stellt den Läufer vor die Bauernkette. }
-5... O-O { Dein König ist sicher, der Turm kommt ins Spiel. [%hint Bring den König in Sicherheit.] }
+1. d4 { Weiß besetzt die Mitte und will mit c4 und e4 noch mehr. }
+1... d5 { Du stoppst e4: Dein Bauer hält selbst die Mitte. [%cal Gd5e4] [%hint Wie hinderst du Weiß daran, mit e4 die ganze Mitte zu nehmen?] }
+2. c4 { Damengambit: Weiß will d5 von der Seite wegtauschen und danach e4 spielen. [%cal Rc4d5] }
+2... e6 { Du hältst d5 fest: Nach cxd5 bleibt ein Bauer in der Mitte. Der Preis: Dein Lc8 ist eingesperrt. [%cal Ge6d5] [%hint Wie stützt du d5 so, dass du nach einem Tausch mit einem Bauern zurücknimmst?] }
+( 2... dxc4 { Auch gut: Angenommenes Damengambit. Du gibst die Mitte auf und greifst sie später an. } )
+( 2... c6 { Auch gut: Slawisch stützt d5 und lässt dem Lc8 den Weg offen. } )
+( 2... Nf6?! { Nach 3.cxd5 Sxd5 4.e4 vertreibt Weiß deinen Springer und bekommt die ganze Mitte. } )
+3. Nc3 { Weiß greift d5 ein zweites Mal an und zielt auf e4. [%cal Rc3d5,Rc3e4] }
+3... Nf6 { Du deckst d5 noch einmal und bewachst e4. [%cal Gf6d5,Gf6e4] [%hint d5 wird zweimal angegriffen. Welche Figur hilft und bewacht auch e4?] }
+( 3... c5 { Auch gut: Tarrasch. Du schlägst sofort gegen die Mitte und riskierst einen Einzelbauern. } )
+( 3... Be7 { Auch gut: Erst der Läufer, dann kann Lg5 später nichts fesseln. } )
+4. Nf3 { Weiß entwickelt und bewacht e5. [%cal Rf3e5] }
+4... Be7 { Der Läufer geht schon nach e7, so fesselt dich Lg5 nicht mehr. [%hint Entwickle so, dass eine Fesselung deines Springers ins Leere läuft.] }
+( 4... c5 { Auch gut: sofort gegen die Mitte. } )
+5. Bf4 { Weiß stellt den Läufer vor die Bauern, damit e3 ihn nicht einsperrt. [%cal Rf4c7] }
+5... O-O { Dein König ist sicher, und ...c5 kann folgen. [%hint Bring erst den König weg, dann wirst du aktiv.] }
+( 5... c5 { Auch gut: den Hebel sofort spielen. } )
 6. e3 { Weiß öffnet dem Lf1 den Weg. }
-6... Nbd7 { Der Springer deckt e5. [%hint Entwickle den Springer, er deckt e5.] }
-7. c5 { Weiß schließt den Damenflügel und nimmt Raum. }
-7... Nh5 { Du tauschst den starken Läufer f4. [%hint Tausche den starken Läufer mit einem Springer.] }
-8. Bd3 { Weiß lässt den Lf4 tauschen. }
-8... Nxf4 { Das Läuferpaar ist weg, Weiß' Struktur leidet. [%hint Tausche den Läufer, Weißens Struktur leidet.] }
-9. exf4 { Weiß nimmt zurück und kontrolliert e5. }
-9... b6 { Du greifst die Bauernkette an. [%hint Greif die Bauernkette an.] }
-10. b4 { Weiß stützt c5. Mit a5 greifst du die Kette an. }
-10... a5 { Gegen b4 und den Bauernvorstoß. [%hint Bremse Weißens Vorstoß am Damenflügel.] }
+6... Nbd7 { Der Springer bereitet ...c5 vor und kann dort zurücknehmen. [%cal Gd7c5] [%hint Welche Figur unterstützt deine Hebel in der Mitte?] }
+( 6... c5 { Auch gut: sofort hebeln. } )
+7. c5 { Weiß nimmt Raum und stoppt ...c5. Dafür lässt der Druck auf d5 nach. [%cal Rc5d6,Rc5b6] }
+7... Nh5 { Der Springer jagt den Lf4, Weiß' aktivste Figur. [%cal Gh5f4] [%hint Wie wirst du Weiß' aktiven Läufer los?] }
+( 7... c6 { Auch gut: erst d5 sichern. } )
+( 7... b6?! { 8.c6 drängt deinen Sd7 zurück nach b8. } )
+8. Bd3 { Weiß lässt den Tausch auf f4 zu. }
+8... Nxf4 { Nach 9.exf4 stehen Weiß' f-Bauern doppelt, und sein starker Läufer ist weg. [%hint Vollende den Plan deines Springers.] }
+9. exf4 { Weiß nimmt zurück und bewacht e5. [%cal Rf4e5] }
+9... b6 { Du rüttelst an c5, der Spitze seiner Bauernkette. [%cal Gb6c5] [%hint Welcher Bauer greift die vorgeschobene Spitze an?] }
+( 9... e5? { 10.fxe5 gewinnt den Bauern, denn d4 deckt e5. } )
+10. b4 { Weiß stützt c5. [%cal Rb4c5] }
+10... a5 { Du greifst die Stütze b4 an, damit c5 wackelt. [%cal Ga5b4] [%hint Die Spitze ist gedeckt. Wie greifst du ihre Stütze an?] }
+( 10... c6 { Auch gut: erst d5 sichern. } )
+( 10... bxc5?! { 11.bxc5, und c5 steht noch fester. Halte die Spannung. } )
 *

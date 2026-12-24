@@ -1,32 +1,99 @@
-> Du hältst d5 mit ...e6 fest: ein fester Aufbau mit wenigen Schwächen.
+> Halte d5 mit ...e6 fest. Danach zählen zwei Fragen: Wie befreist du dich und wie kommt der Lc8 ins Spiel?
 
-## Die Idee
-Nach 1.d4 d5 2.c4 e6 stützt du d5 mit dem e-Bauern. Dein Zentrum steht sicher, deine Figuren entwickeln sich nach f6, e7 und d7. Danach öffnest du die Stellung mit ...c5 oder ...e5, sobald es passt.
-
-```brett
-züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7
-pfeile: [%cal Ge6d5,Gf6d5]
-seite: schwarz
-text: Der klassische Aufbau: e6 und Sf6 decken d5, der Läufer geht nach e7.
-```
-
-## Bauernhebel
-- **...c5**: gegen das Zentrum, im Abtausch und in der Tartakower-Linie.
-- **...e5**: das Befreiungsmanöver in der Orthodox-Variante.
-- **...dxc4**: gibt d5 auf, wenn deine Figuren gut stehen.
+## 1. Der feste Punkt d5
+Nach 2...e6 kannst du auf d5 immer mit einem Bauern zurücknehmen. Der Preis: Dein Lc8 ist eingesperrt und du hast weniger Raum.
 
 ```brett
-züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 Nbd7 7.Rc1 c6 8.Bd3 dxc4 9.Bxc4 Nd5
-pfeile: [%cal Ge7g5,Ge6e5]
+züge: 1.d4 d5 2.c4 e6
+pfeile: [%cal Ge6d5,Rc4d5]
 seite: schwarz
-text: Orthodox: ...Sd5 bietet den Läufertausch an. Nach den Abtauschen befreist du dich mit ...e5.
+text: d5 steht fest, aber der Lc8 schaut auf deine eigenen Bauern.
 ```
 
-## Wichtige Felder
-- **d5**: dein Zentrumsbauer, gestützt von e6 und Sf6.
-- **e4**: das Feld, das Weiß mit e2-e4 erobern will.
-- **e5**: dein Befreiungsfeld.
-- **b7**: ein starkes Feld für den Läufer in der Tartakower-Linie.
+## 2. Befreien durch Tausch
+Wer wenig Raum hat, will Figuren loswerden. ...Se4 tauscht gleich zwei Paare.
+
+```brett
+züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 h6 7.Bh4 Ne4
+pfeile: [%cal Ge7h4,Ge4c3]
+seite: schwarz
+text: Lasker: ...Se4 bietet zwei Tausche an.
+```
+
+## 3. Dann ...c5 oder ...e5
+Ist die Stellung leerer, schlägst du gegen die Mitte. Erst danach wirken deine Figuren.
+
+```brett
+züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 Nbd7 7.Rc1 c6 8.Bd3 dxc4 9.Bxc4 Nd5 10.Bxe7 Qxe7 11.O-O Nxc3 12.Rxc3 e5
+pfeile: [%cal Ge5d4,Gc8g4]
+seite: schwarz
+text: Orthodox: ...e5 greift d4 an und öffnet dem Lc8 die Diagonale.
+```
+
+## 4. Wohin mit dem Lc8?
+Im Tartakower geht er nach b7. Dort deckt er d5 und wartet, bis die Diagonale aufgeht.
+
+```brett
+züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 h6 7.Bh4 b6 8.Bd3 Bb7
+pfeile: [%cal Gb7d5,Gc7c5]
+seite: schwarz
+text: Tartakower: ...Lb7, dann ...c5.
+```
+
+### Nach dem Abtausch
+Hier ist er von allein frei.
+
+```brett
+züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.cxd5 exd5
+pfeile: [%cal Gc8g4,Gc8e6]
+seite: schwarz
+text: Nach ...exd5 ist die Diagonale c8-h3 offen.
+```
+
+## 5. Was wäre, wenn du zu früh ...e5 spielst?
+Erst muss der Sc3 weg. Sonst schlägt Weiß zweimal auf d5.
+
+```brett
+züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 Nbd7 7.Rc1 c6 8.Bd3 dxc4 9.Bxc4 Nd5 10.Bxe7 Qxe7 11.O-O e5 12.Bxd5 cxd5 13.Nxd5
+pfeile: [%cal Rd5e7]
+seite: schwarz
+text: Sxd5 greift deine Dame an und gewinnt Material.
+```
+
+## 6. Was wäre, wenn ...Se4 zu früh kommt?
+Im Tartakower braucht ...Se4 die Vorbereitung mit ...Sbd7 und ...c5.
+
+```brett
+züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 h6 7.Bh4 b6 8.Bd3 Ne4 9.Bxe7 Qxe7 10.Nxe4 dxe4 11.Bxe4
+pfeile: [%cal Re4a8]
+seite: schwarz
+text: Der Bauer ist weg und der Ta8 hängt.
+```
+
+## 7. Die Falle mit 4...Sbd7
+Der Sf6 ist gefesselt und deckt d5 scheinbar nicht. Schlägt Weiß trotzdem zu, verliert er eine Figur.
+
+```brett
+züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Nbd7 5.cxd5 exd5 6.Nxd5 Nxd5 7.Bxd8 Bb4
+pfeile: [%cal Gb4e1]
+seite: schwarz
+text: ...Lb4+ holt die Dame zurück und du gewinnst eine Figur.
+```
+
+## 8. Welcher Plan wann?
+- **Weiß fesselt mit Lg5 und lässt die Spannung:** Lasker (...Se4), Orthodox (...c6, ...dxc4) oder Tartakower (...b6).
+- **Weiß tauscht früh auf d5:** ...c6, Figuren nach d7 und f8, Lc8 entwickeln.
+- **Weiß spielt Lf4 und c5:** Läufer f4 tauschen, dann ...b6 und ...a5 gegen die Kette.
+
+## 9. Was der Gegner will
+Weiß will e4 oder im Abtausch den Minderheitsangriff mit b4-b5 gegen deine Bauern.
+
+```brett
+züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.cxd5 exd5 5.Bg5 c6 6.e3 Be7 7.Bd3 Nbd7 8.Qc2 O-O
+pfeile: [%cal Rb2b4,Rc2h7]
+seite: schwarz
+text: Der Minderheitsangriff: Zwei Bauern rücken gegen drei vor.
+```
 
 ## Stärken
 - Sehr solide Stellung, viele Wege zum Ausgleich.

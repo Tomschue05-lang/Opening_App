@@ -1,30 +1,47 @@
 [Event "Queen's Gambit Declined: Orthodox 6...Sbd7 7.Tc1 c6"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... d5 { Du hältst Weiß davon ab, mit e4 das ganze Zentrum zu nehmen, und öffnest dem Lc8 den Weg. [%hint Besetze das Zentrum mit einem Bauern.] }
-2. c4 { Damengambit: Weiß greift d5 an. }
-2... e6 { Du stützt d5. [%cal Ge6d5] [%hint Stütze d5 mit dem e-Bauern.] }
-3. Nc3 { Weiß greift d5 noch einmal an. }
-3... Nf6 { Du deckst d5. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
-4. Bg5 { Weiß fesselt den Sf6. }
-4... Be7 { Du löst die Fesselung. [%cal Ge7g5] [%hint Entwickle den schwarzfeldrigen Läufer.] }
-5. e3 { Weiß öffnet dem Lf1 den Weg. }
-5... O-O { Dein König ist sicher. [%cal Gh7h6] [%hint Bring den König in Sicherheit.] }
-6. Nf3 { Weiß entwickelt und kontrolliert e5. }
-6... Nbd7 { Der Springer deckt e5 und f6. [%hint Entwickle den Springer, er deckt e5 und f6.] }
-7. Rc1 { Weiß besetzt die c-Linie. }
-7... c6 { Du bereitest ...dxc4 und ...Sd5 vor. [%hint Bereite einen Bauerntausch vor.] }
-8. Bd3 { Weiß entwickelt. Nimm erst jetzt auf c4. }
-8... dxc4 { Erst jetzt gibst du das Zentrum auf. [%hint Gib jetzt das Zentrum auf.] }
+1. d4 { Weiß besetzt die Mitte und will mit c4 und e4 noch mehr. }
+1... d5 { Du stoppst e4: Dein Bauer hält selbst die Mitte. [%cal Gd5e4] [%hint Wie hinderst du Weiß daran, mit e4 die ganze Mitte zu nehmen?] }
+2. c4 { Damengambit: Weiß will d5 von der Seite wegtauschen und danach e4 spielen. [%cal Rc4d5] }
+2... e6 { Du hältst d5 fest: Nach cxd5 bleibt ein Bauer in der Mitte. Der Preis: Dein Lc8 ist eingesperrt. [%cal Ge6d5] [%hint Wie stützt du d5 so, dass du nach einem Tausch mit einem Bauern zurücknimmst?] }
+( 2... dxc4 { Auch gut: Angenommenes Damengambit. Du gibst die Mitte auf und greifst sie später an. } )
+( 2... c6 { Auch gut: Slawisch stützt d5 und lässt dem Lc8 den Weg offen. } )
+( 2... Nf6?! { Nach 3.cxd5 Sxd5 4.e4 vertreibt Weiß deinen Springer und bekommt die ganze Mitte. } )
+3. Nc3 { Weiß greift d5 ein zweites Mal an und zielt auf e4. [%cal Rc3d5,Rc3e4] }
+3... Nf6 { Du deckst d5 noch einmal und bewachst e4. [%cal Gf6d5,Gf6e4] [%hint d5 wird zweimal angegriffen. Welche Figur hilft und bewacht auch e4?] }
+( 3... c5 { Auch gut: Tarrasch. Du schlägst sofort gegen die Mitte und riskierst einen Einzelbauern. } )
+( 3... Be7 { Auch gut: Erst der Läufer, dann kann Lg5 später nichts fesseln. } )
+4. Bg5 { Weiß fesselt deinen Sf6, einen Verteidiger von d5. [%cal Rg5f6] }
+4... Be7 { Du löst die Fesselung: Der Läufer steht nun zwischen Sf6 und deiner Dame. [%hint Wie nimmst du dem Lg5 die Wirkung auf deine Dame?] }
+( 4... Nbd7 { Auch gut: Der Springer deckt f6, daraus wird Cambridge Springs. } )
+5. e3 { Weiß öffnet dem Lf1 den Weg und stützt d4 und c4. }
+5... O-O { Dein König ist sicher, der Turm rückt nach f8. Erst danach klärst du den Läufer. [%hint Was solltest du erledigen, bevor du in der Mitte aktiv wirst?] }
+6. Nf3 { Weiß entwickelt und bewacht e5, dein Befreiungsfeld. [%cal Rf3e5] }
+6... Nbd7 { Der Springer geht nach d7 statt c6, damit dein c-Bauer frei bleibt. [%cal Gd7e5] [%hint Wohin mit dem Springer, ohne deinen c-Bauern zu verstellen?] }
+( 6... h6 { Auch gut: Erst den Läufer fragen, dann Lasker oder Tartakower. } )
+7. Rc1 { Weiß stellt den Turm schon gegen deinen c-Bauern. [%cal Rc1c7] }
+7... c6 { Du stützt d5 und wartest, bis der Lf1 zieht. Dann folgen ...dxc4 und ...Sd5. [%cal Gc6d5] [%hint Stütze d5 und warte, bis Weiß' weißer Läufer gezogen hat.] }
+( 7... c5 { Auch gut: sofort gegen d4 schlagen. } )
+8. Bd3 { Weiß entwickelt den Läufer. Nimmst du jetzt auf c4, muss er zweimal ziehen. }
+8... dxc4 { Jetzt lohnt sich der Schlag: Weiß' Läufer verliert einen Zug. [%cal Ge6e5] [%hint Weiß' Läufer hat gerade gezogen. Was kannst du jetzt ausnutzen?] }
 9. Bxc4 { Weiß nimmt zurück. }
-9... Nd5 { Der Springer macht dem Le7 den Weg frei: Er greift den Lg5 an und will tauschen. [%hint Zieh den Springer ins Zentrum und biete den Läufertausch an.] }
-10. Bxe7 { Weiß tauscht. Droht: Lxd8. [%cal Re7d8] }
-10... Qxe7 { Die Dame übernimmt die Deckung. [%hint Schlag mit der Dame zurück.] }
-11. O-O { Weiß ist sicher. }
-11... Nxc3 { Tausch, dann ...e5. [%hint Tausche, dann folgt dein Zentrumsvorstoß.] }
-12. Rxc3 { Weiß nimmt zurück. Mit e5 befreist du den Lc8. }
-12... e5 { Das klassische Befreiungsmanöver (Capablanca). [%hint Befreie dich mit dem Zentrumsvorstoß.] }
-13. dxe5 { Weiß nimmt. Du nimmst mit dem Springer zurück. }
-13... Nxe5 { Dein Springer zentralisiert sich. [%hint Zentralisiere den Springer.] }
+9... Nd5 { Capablancas Idee: Dein Le7 greift jetzt den Lg5 an. Tausch schafft Platz. [%cal Ge7g5] [%hint Welcher Springerzug öffnet deinem Le7 den Weg zum Lg5?] }
+10. Bxe7 { Weiß tauscht und greift deine Dame an. [%cal Re7d8] }
+10... Qxe7 { Die Dame ist angegriffen und nimmt zurück. [%hint Womit nimmst du zurück, damit deine Dame in Sicherheit ist?] }
+( 10... Nxe3?? { Der Zwischenzug scheitert: 11.fxe3 Dxe7, und du hast eine Figur für einen Bauern gegeben. } )
+11. O-O { Weiß rochiert. }
+11... Nxc3 { Erst tauschen, dann ...e5: So kann Weiß nichts mehr auf d5 schlagen. [%cal Ge6e5] [%hint Was muss vom Brett, bevor dein Befreiungszug klappt?] }
+( 11... e5?? { Zu früh: 12.Lxd5 cxd5 13.Sxd5 greift deine Dame an und kostet dich Material. } )
+12. Rxc3 { Weiß nimmt mit dem Turm. Noch ist dein Lc8 eingesperrt. }
+12... e5 { Der Befreiungszug: Er greift d4 an und öffnet dem Lc8 die Diagonale. [%cal Ge5d4,Gc8g4] [%hint Alles ist bereit. Welcher Stoß befreit deinen Lc8?] }
+13. dxe5 { Weiß nimmt auf e5. }
+13... Nxe5 { Der Springer steht in der Mitte und greift den Lc4 an. [%cal Ge5c4] [%hint Womit nimmst du zurück, sodass du gleich etwas angreifst?] }
+14. Nxe5 { Weiß tauscht deinen aktiven Springer. }
+14... Qxe5 { Wieder eine Figur weniger. Nur dein Lc8 fehlt noch im Spiel. [%hint Nimm zurück und halte deine Dame in der Mitte.] }
+15. f4 { Weiß jagt deine Dame und will mit e4 vorrücken. [%cal Rf4e5] }
+15... Qe4 { Die Dame bleibt aktiv: Sie greift den Lc4 an und bewacht f5. [%cal Ge4c4,Ge4f5] [%hint Wohin ziehst du die Dame, damit Weiß gleich reagieren muss?] }
+( 15... Qf6 { Auch gut: ruhiger, der Lc8 kommt dann nach e6. } )
+16. Bb3 { Weiß rettet seinen Läufer. }
+16... Bf5 { Geschafft: Der Problemläufer ist draußen, und deine Türme können sich verbinden. [%hint Welche Figur hast du noch nicht entwickelt?] }
 *
