@@ -1,26 +1,29 @@
 [Event "Königsindisch: Fianchetto 3.Sf3 4.g3"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... Nf6 { Flexibel: kein Bauer im Zentrum, erst entwickeln. [%hint Entwickle den Königsspringer.] }
+1. d4 { Weiß besetzt das Zentrum. Du antwortest zuerst mit Figuren und greifst seine Bauern später an. }
+1... Nf6 { Der Springer verhindert e4 und lässt offen, wohin deine Bauern später gehen. [%cal Gf6e4] [%hint Wie hinderst du Weiß am sofortigen e4, ohne einen Bauern zu ziehen?] }
 2. c4 { Weiß nimmt Raum und kontrolliert d5. }
-2... g6 { Fianchetto: Der Läufer kommt nach g7. [%cal Gf8g7] [%hint Bereite das Fianchetto vor.] }
-3. Nf3 { Weiß entwickelt ruhig, bevor er sich festlegt. }
-3... Bg7 { Der Läufer drückt auf die lange Diagonale. [%cal Gg7d4] [%hint Bring den Läufer auf die lange Diagonale.] }
-4. g3 { Weiß stellt den Läufer nach g2 und bremst deinen Angriff. }
-4... O-O { Dein König ist sicher. [%hint Rochiere.] }
-5. Bg2 { Der Läufer schützt den König. Zieht der Sf3 weg, wirkt er auf e4 und d5. }
-5... d6 { Du bereitest e5 vor. [%cal Ge7e5] [%hint Nimm mit dem d-Bauern Einfluss auf die Mitte.] }
-6. O-O { Weiß ist sicher. }
-6... Nbd7 { Dein Springer unterstützt ...e5. [%cal Gd7e5] [%hint Entwickle den Damenspringer nach d7.] }
-7. Nc3 { Weiß bereitet e4 vor. }
-7... e5 { Dein Hebel gegen d4. Droht: exd4. [%cal Ge5d4] [%hint Greif die gegnerischen Bauern mit dem e-Bauern an.] }
-8. e4 { Weiß hält die Mitte und die Spannung. }
-8... c6 { Dein Bauer kontrolliert d5. [%cal Gc6d5] [%hint Kontrolliere d5 mit dem c-Bauern.] }
-9. h3 { Weiß nimmt dir Lg4 und Sg4. }
-9... exd4 { Öffne die e-Linie und den Lg7. [%cal Gg7d4] [%hint Tausch auf d4.] }
-10. Nxd4 { Weiß nimmt zurück. Dein Lg7 ist jetzt frei. }
-10... Re8 { Dein Turm drückt auf e4. [%cal Ge8e4] [%hint Turm auf die e-Linie.] }
+2... g6 { Dein Läufer soll nach g7 und von dort das weiße Zentrum beschießen. [%cal Gf8g7] [%hint Schaff deinem Königsläufer einen Platz auf der langen Diagonale.] }
+3. Nf3 { Weiß legt sich im Zentrum noch nicht fest. }
+3... Bg7 { Der Läufer kommt auf die lange Diagonale. [%cal Gg7d4] [%hint Wohin gehört dein Königsläufer nach ...g6?] }
+4. g3 { Weiß stellt seinen Läufer nach g2 gegenüber. Der Aufbau ist ruhig und fest. }
+4... O-O { Dein König ist sicher. [%hint Was bringt deinen König aus der Mitte?] }
+5. Bg2 { Der Läufer schützt den König und schaut auf die lange Diagonale. [%cal Rg2d5] }
+5... d6 { Du bereitest ...e5 vor. [%cal Gd6e5] [%hint Welcher Bauer stützt den kommenden Vorstoß im Zentrum?] }
+6. O-O { Weiß bringt den König weg. }
+6... Nbd7 { Der Springer stützt ...e5 und lässt dem c-Bauern den Weg frei. [%cal Gd7e5] [%hint Wie entwickelst du den Springer, ohne ...c6 zu verbauen?] }
+7. Nc3 { Weiß bereitet e4 vor. [%cal Re2e4] }
+7... e5 { Der Hebel kommt: Du forderst d4 heraus. [%cal Ge5d4] [%hint Jetzt ist alles vorbereitet. Welcher Bauer fordert d4 heraus?] }
+( 7... c6 { Auch gut: Du sicherst d5 und spielst ...e5 danach. } )
+8. e4 { Weiß hält die Spannung und baut die Mitte aus. }
+8... c6 { Der Bauer nimmt d5 unter Kontrolle und öffnet der Dame b6. [%cal Gc6d5,Gd8b6] [%hint Welches Feld darf der weiße Bauer nicht besetzen?] }
+( 8... exd4 { Auch gut: Du tauschst sofort. Die Linie sichert zuerst d5. } )
+9. h3 { Weiß nimmt dir ...Sg4 und ...Lg4. }
+9... exd4 { Der Tausch öffnet e-Linie und Diagonale: Zieht der Sf6, wirkt dein Lg7. [%cal Gg7d4] [%hint Wie öffnest du die Linien für Turm und Läufer?] }
+10. Nxd4 { Weiß nimmt zurück und behält Raum. Sein e4 braucht Schutz. }
+10... Re8 { Der Turm drückt auf e4 und bindet weiße Figuren. [%cal Ge8e4] [%hint Welche Figur gehört auf die halboffene Linie?] }
 11. Re1 { Weiß deckt e4 vorsorglich. }
-11... a5 { Dann ...Sc5 und ...a4. [%cal Gd7c5] [%hint Bereite das Feld c5 für den Springer vor.] }
-( 11... c5? { 12.Sdb5 greift d6 an, und der Bauer fällt. Nimm mit 11...a5 Raum am Damenflügel. [%cal Rd4b5] } ) *
+11... a5 { Du sicherst c5 für den Sd7: Von dort greift er e4 an. [%cal Gd7c5,Ga5a4] [%hint Wie machst du das Feld c5 für deinen Springer sicher?] }
+( 11... c5? { 12.Sdb5 greift d6 an, und der Bauer fällt. Mit 11...a5 sicherst du erst c5. [%cal Rd4b5] } )
+*

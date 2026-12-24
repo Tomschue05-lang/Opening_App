@@ -1,19 +1,21 @@
 [Event "Königsindisch: gegen das Londoner System"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... Nf6 { Du verhinderst e4 und entwickelst. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
-2. Nf3 { Weiß entwickelt und kontrolliert e5. }
-2... g6 { Du willst den Läufer nach g7 stellen. [%cal Gf8g7] [%hint Ein ruhiger Zug mit dem g-Bauern hilft hier.] }
-3. Bf4 { Der London-Aufbau: Weiß kontrolliert e5. }
-3... Bg7 { Der Läufer drückt auf die lange Diagonale. [%cal Gg7d4] [%hint Bring den Läufer auf die lange Diagonale.] }
+1. d4 { Weiß besetzt das Zentrum. Du antwortest zuerst mit Figuren und greifst seine Bauern später an. }
+1... Nf6 { Der Springer verhindert e4 und lässt offen, wohin deine Bauern später gehen. [%cal Gf6e4] [%hint Wie hinderst du Weiß am sofortigen e4, ohne einen Bauern zu ziehen?] }
+2. Nf3 { Weiß entwickelt und wartet mit c4. }
+2... g6 { Auch ohne c4 bleibt dein Aufbau derselbe: Der Läufer geht nach g7. [%cal Gf8g7] [%hint Wie bereitest du deinen gewohnten Läuferaufbau vor?] }
+3. Bf4 { Das Londoner System: Der Läufer verlässt den Damenflügel früh. }
+3... Bg7 { Der Läufer schaut auf d4 und b2. [%cal Gg7d4] [%hint Wohin gehört der Läufer nach ...g6?] }
 4. e3 { Weiß stützt d4. }
-4... d6 { Du nimmst dem Lf4 das Feld e5. [%cal Gd6e5] [%hint Stütze den Zentrumsvorstoß zuerst.] }
-5. h3 { Weiß schafft dem Läufer ein Rückzugsfeld auf h2. }
-5... O-O { Dein König ist sicher. Jetzt greifst du mit c5 an. [%cal Gc7c5] [%hint Bring den König in Sicherheit.] }
+4... d6 { Du nimmst dem Lf4 das Feld e5 und bereitest ...e5 vor. [%cal Gd6e5] [%hint Welcher Bauer kontrolliert e5?] }
+5. h3 { Weiß gibt dem Läufer ein Rückzugsfeld auf h2. }
+5... O-O { Dein König ist sicher. Danach greifst du d4 an. [%cal Gc7c5] [%hint Was erledigst du, bevor du im Zentrum angreifst?] }
 6. Be2 { Weiß macht die Rochade frei. }
-6... c5 { Gegen London: Druck auf d4 und b2. [%cal Gc5d4] [%hint Greif d4 mit dem c-Bauern an.] }
-7. c3 { Weiß stützt d4. }
-7... Nc6 { Dann ...Db6 gegen b2 oder ...e5. [%cal Gd8b6] [%hint Mehr Druck auf d4.] }
-8. O-O { Weiß steht solide, du hast freies Spiel. }
+6... c5 { Der Lf4 fehlt am Damenflügel: ...c5 greift d4 an, ...Db6 später b2. [%cal Gc5d4,Gd8b6] [%hint Welcher Bauer greift das weiße Zentrum an der Flanke an?] }
+( 6... Nbd7 { Auch gut: Du bereitest ...e5 vor. Die Linie spielt gegen d4 und b2. } )
+7. c3 { Weiß stützt d4 mit dem c-Bauern. }
+7... Nc6 { Ein weiterer Angreifer auf d4: ...Db6 oder ...e5 liegen bereit. [%cal Gc6d4,Gd8b6] [%hint Welche Figur verstärkt den Druck auf d4?] }
+( 7... Qb6 { Auch gut: Die Dame greift sofort b2 an. } )
+8. O-O { Weiß steht solide. Du wählst zwischen ...Db6, ...cxd4 und ...e5. }
 *

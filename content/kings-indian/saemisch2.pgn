@@ -1,25 +1,27 @@
 [Event "Königsindisch: Sämisch 7.dxc5"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... Nf6 { Flexibel: kein Bauer im Zentrum, erst entwickeln. [%hint Entwickle den Königsspringer.] }
+1. d4 { Weiß besetzt das Zentrum. Du antwortest zuerst mit Figuren und greifst seine Bauern später an. }
+1... Nf6 { Der Springer verhindert e4 und lässt offen, wohin deine Bauern später gehen. [%cal Gf6e4] [%hint Wie hinderst du Weiß am sofortigen e4, ohne einen Bauern zu ziehen?] }
 2. c4 { Weiß nimmt Raum und kontrolliert d5. }
-2... g6 { Fianchetto: Der Läufer kommt nach g7. [%cal Gf8g7] [%hint Bereite das Fianchetto vor.] }
-3. Nc3 { Weiß bereitet e4 vor. Droht: e4. [%cal Re2e4] }
-3... Bg7 { Der Läufer drückt auf die lange Diagonale. [%cal Gg7d4] [%hint Läufer auf die lange Diagonale.] }
-4. e4 { Weiß baut die große Mitte auf. Du lässt es zu und greifst sie später an. }
-4... d6 { Weiß bekommt das Zentrum, du greifst es später an. [%hint Der d-Bauer ein Feld.] }
-5. f3 { Sämisch: Weiß stützt e4 und plant Le3, Dd2 und g4. }
-5... O-O { Dein König ist sicher. Jetzt greifst du sofort die Mitte an. [%cal Gc7c5] [%hint Bring den König in Sicherheit.] }
-6. Be3 { Weiß stützt d4. }
-6... c5 { Der schnelle Hebel gegen d4. [%cal Gc5d4] [%hint Greif d4 mit dem c-Bauern an.] }
-7. dxc5 { Weiß nimmt den Bauern an. }
-7... dxc5 { Du nimmst zurück und öffnest die d-Linie. [%cal Gd8d1] [%hint Nimm mit einem Bauern zurück.] }
-8. Qxd8 { Weiß tauscht die Damen, bevor du sie nutzt. }
-8... Rxd8 { Du nimmst zurück und beherrschst die d-Linie. [%cal Gd8d1] [%hint Nimm mit dem Turm zurück.] }
-9. Bxc5 { Weiß hat einen Bauern mehr, ist aber nicht entwickelt. Droht: Lxe7. [%cal Rc5e7] }
-9... Nc6 { Für den Bauern hast du schnelle Entwicklung. Das Feld d4 ist ein starker Platz für deinen Springer. [%cal Gc6d4] [%hint Entwickle den Springer, er will nach d4.] }
-10. Nge2 { Weiß entwickelt spät. }
-10... Nd7 { Dein Springer greift den Lc5 an und gewinnt Zeit. [%cal Gd7c5] [%hint Greif den Läufer c5 an.] }
-11. Ba3 { Weiß behält den Bauern, aber dein Lg7 und der Sd4 sind stark. }
+2... g6 { Dein Läufer soll nach g7 und von dort das weiße Zentrum beschießen. [%cal Gf8g7] [%hint Schaff deinem Königsläufer einen Platz auf der langen Diagonale.] }
+3. Nc3 { Weiß bereitet e4 vor, um drei Bauern ins Zentrum zu stellen. [%cal Re2e4] }
+3... Bg7 { Der Läufer zielt auf d4. Zieht dein Sf6 weg oder tauscht sich das Zentrum, wirkt er. [%cal Gg7d4] [%hint Stell den Läufer dorthin, wo er das Zentrum im Blick hat.] }
+4. e4 { Weiß bekommt das volle Zentrum. Du lässt es zu, denn große Zentren kann man angreifen. }
+4... d6 { d6 nimmt dem Bauern e4 das Vorrücken und bereitet deinen Gegenschlag ...e5 vor. [%cal Gd6e5] [%hint Welcher Bauer kontrolliert e5 und hilft dir später beim Gegenschlag?] }
+5. f3 { Weiß stützt e4 und plant Le3, Dd2 und g4. Der Sg1 verliert dafür sein bestes Feld. [%cal Rf3e4] }
+5... O-O { König weg, dann schlägst du gegen d4 zu. [%cal Gc7c5] [%hint Was kommt zuerst, bevor du das Zentrum angreifst?] }
+6. Be3 { Der Läufer stützt d4. Dd2 und die lange Rochade sollen folgen. }
+6... c5 { Jetzt, bevor Weiß fertig ist: Ein Bauerntausch gäbe dir schnelles Figurenspiel. [%cal Gc5d4] [%hint Mit welchem Bauern greifst du d4 an?] }
+7. dxc5 { Weiß nimmt den Bauern, verliert dafür Zeit und gibt d4 frei. }
+7... dxc5 { Du nimmst zurück und öffnest die d-Linie. [%cal Gd8d1] [%hint Wie holst du den Bauern zurück und öffnest eine Linie?] }
+( 7... Qa5? { 8.cxd6 Td8: Weiß hat einen Bauern mehr und steht viel besser. } )
+8. Qxd8 { Weiß tauscht die Damen, damit du sie nicht zum Angriff nutzt. }
+8... Rxd8 { Dein Turm beherrscht die offene Linie und zielt auf d4. [%cal Gd8d4] [%hint Welche Figur übernimmt die d-Linie?] }
+9. Bxc5 { Weiß hat einen Bauern mehr, ist aber kaum entwickelt. Droht: Lxe7. [%cal Rc5e7] }
+9... Nc6 { Lass e7 hängen: Nach 10.Lxe7 gewinnt ...Sxe7 den Läufer. Zugleich lockt d4. [%cal Gc6d4,Gc6e7] [%hint Welcher Entwicklungszug deckt e7 und zielt auf d4?] }
+( 9... b6? { 10.Lxe7: Kein Springer kann zurückschlagen, du bist zwei Bauern im Rückstand. } )
+10. Nge2 { Weiß entwickelt spät und deckt d4. }
+10... Nd7 { Der Springer greift den Lc5 an und gewinnt so Zeit. Danach will er nach e5. [%cal Gd7c5,Gd7e5] [%hint Womit greifst du den Läufer c5 an und entwickelst zugleich?] }
+11. Ba3 { Der Bauer bleibt, doch deine Figuren sind aktiver. [%cal Ra3e7] }
 *

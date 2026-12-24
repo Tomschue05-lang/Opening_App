@@ -1,26 +1,26 @@
 [Event "Königsindisch: Sämisch 6...c5"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... Nf6 { Flexibel: kein Bauer im Zentrum, erst entwickeln. [%hint Entwickle den Königsspringer.] }
+1. d4 { Weiß besetzt das Zentrum. Du antwortest zuerst mit Figuren und greifst seine Bauern später an. }
+1... Nf6 { Der Springer verhindert e4 und lässt offen, wohin deine Bauern später gehen. [%cal Gf6e4] [%hint Wie hinderst du Weiß am sofortigen e4, ohne einen Bauern zu ziehen?] }
 2. c4 { Weiß nimmt Raum und kontrolliert d5. }
-2... g6 { Fianchetto: Der Läufer kommt nach g7. [%cal Gf8g7] [%hint Bereite das Fianchetto vor.] }
-3. Nc3 { Weiß bereitet e4 vor. Droht: e4. [%cal Re2e4] }
-3... Bg7 { Der Läufer drückt auf die lange Diagonale. [%cal Gg7d4] [%hint Läufer auf die lange Diagonale.] }
-4. e4 { Weiß baut die große Mitte auf. Du lässt es zu und greifst sie später an. }
-4... d6 { Weiß bekommt das Zentrum, du greifst es später an. [%hint Der d-Bauer ein Feld.] }
-5. f3 { Sämisch: Weiß stützt e4 und plant Le3, Dd2 und g4. }
-5... O-O { Dein König ist sicher. Jetzt greifst du sofort die Mitte an. [%cal Gc7c5] [%hint Bring den König in Sicherheit.] }
-6. Be3 { Weiß stützt d4. }
-6... c5 { Der schnelle Hebel gegen d4. [%cal Gc5d4] [%hint Greif d4 mit dem c-Bauern an.] }
-7. Nge2 { Weiß stützt d4 noch einmal. }
-7... Nc6 { Du greifst d4 zum zweiten Mal an. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
-8. d5 { Weiß jagt den Springer. Droht: dxc6. [%cal Rd5c6] }
-8... Ne5 { Der Springer steht stark auf e5. [%csl Ge5] [%hint Stell den Springer auf e5.] }
-9. Ng3 { Weiß macht dem Lf1 den Weg frei. Droht: f4. [%cal Rf3f4] }
-9... e6 { Öffne das Zentrum. [%cal Ge6d5] [%hint Greif d5 mit dem e-Bauern an.] }
-10. Be2 { Weiß macht die Rochade frei. }
-10... exd5 { Du öffnest die e-Linie. Droht: dxe4. [%cal Gf8e8] [%hint Schlag den Bauern mit einem Bauern.] }
-11. cxd5 { Weiß nimmt zurück. Dein Plan heißt a6 und b5. }
-11... a6 { Dann ...b5: Spiel am Damenflügel. [%cal Gb7b5] [%hint Bereite ...b5 vor.] }
+2... g6 { Dein Läufer soll nach g7 und von dort das weiße Zentrum beschießen. [%cal Gf8g7] [%hint Schaff deinem Königsläufer einen Platz auf der langen Diagonale.] }
+3. Nc3 { Weiß bereitet e4 vor, um drei Bauern ins Zentrum zu stellen. [%cal Re2e4] }
+3... Bg7 { Der Läufer zielt auf d4. Zieht dein Sf6 weg oder tauscht sich das Zentrum, wirkt er. [%cal Gg7d4] [%hint Stell den Läufer dorthin, wo er das Zentrum im Blick hat.] }
+4. e4 { Weiß bekommt das volle Zentrum. Du lässt es zu, denn große Zentren kann man angreifen. }
+4... d6 { d6 nimmt dem Bauern e4 das Vorrücken und bereitet deinen Gegenschlag ...e5 vor. [%cal Gd6e5] [%hint Welcher Bauer kontrolliert e5 und hilft dir später beim Gegenschlag?] }
+5. f3 { Weiß stützt e4 und plant Le3, Dd2 und g4. Der Sg1 verliert dafür sein bestes Feld. [%cal Rf3e4] }
+5... O-O { König weg, dann schlägst du gegen d4 zu. [%cal Gc7c5] [%hint Was kommt zuerst, bevor du das Zentrum angreifst?] }
+6. Be3 { Der Läufer stützt d4. Dd2 und die lange Rochade sollen folgen. }
+6... c5 { Jetzt, bevor Weiß fertig ist: Ein Bauerntausch gäbe dir schnelles Figurenspiel. [%cal Gc5d4] [%hint Mit welchem Bauern greifst du d4 an?] }
+7. Nge2 { Weiß deckt d4 noch einmal, statt den Bauern zu nehmen. }
+7... Nc6 { Zweiter Angreifer auf d4: Weiß muss schieben oder tauschen. [%cal Gc6d4,Gc5d4] [%hint Welche Figur erhöht den Druck auf d4?] }
+8. d5 { Weiß schiebt vorbei und greift den Springer an. [%cal Rd5c6] }
+8... Ne5 { Von e5 aus greift der Springer c4 an. Vertreiben muss Weiß ihn mit f4. [%cal Ge5c4] [%hint Welches Feld im Zentrum ist stark für deinen Springer?] }
+9. Ng3 { Der Springer macht dem Lf1 Platz und plant f4. [%cal Rf3f4] }
+9... e6 { Du greifst d5 an. Nach dem Tausch gehört dir die e-Linie. [%cal Ge6d5] [%hint Wie brichst du die weiße Bauernspitze auf?] }
+10. Be2 { Weiß entwickelt und will rochieren. }
+10... exd5 { Der Tausch öffnet die e-Linie gegen e4. [%cal Gf8e8] [%hint Wie öffnest du eine Linie für deinen Turm?] }
+11. cxd5 { Jetzt hast du am Damenflügel die Bauernmehrheit. }
+11... a6 { Hier spielst du am Damenflügel: ...a6 bereitet ...b5 vor. [%cal Gb7b5] [%hint Wo hast du mehr Bauern, und wie bereitest du den Vorstoß vor?] }
 *

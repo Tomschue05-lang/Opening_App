@@ -1,19 +1,21 @@
 [Event "King's Indian Defense: 2.Lf4: Fianchetto, ...Sbd7 und ...e5"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... Nf6 { Flexibel: kein Bauer im Zentrum, erst entwickeln. [%hint Entwickle den Königsspringer.] }
-2. Bf4 { Weiß spielt den Läufer früh hinaus und schaut auf c7. [%cal Rf4c7] }
-2... g6 { Du bereitest das Fianchetto für den Königsläufer vor. [%cal Gf8g7] [%hint Schaff Platz für den Läufer.] }
+1. d4 { Weiß besetzt das Zentrum. Du antwortest zuerst mit Figuren und greifst seine Bauern später an. }
+1... Nf6 { Der Springer verhindert e4 und lässt offen, wohin deine Bauern später gehen. [%cal Gf6e4] [%hint Wie hinderst du Weiß am sofortigen e4, ohne einen Bauern zu ziehen?] }
+2. Bf4 { Der Läufer kommt früh heraus und schaut nach c7. [%cal Rf4c7] }
+2... g6 { Du baust wie gewohnt auf: Der Läufer soll nach g7. [%cal Gf8g7] [%hint Wie bereitest du deinen Königsläufer vor?] }
 3. e3 { Weiß stützt d4 und den Lf4. }
-3... Bg7 { Hinter dem Sf6 zielt der Läufer schon auf d4. [%cal Gg7d4] [%hint Stell den Läufer auf die Diagonale.] }
+3... Bg7 { Hinter dem Sf6 zielt der Läufer auf d4. [%cal Gg7d4] [%hint Wohin gehört der Läufer nach ...g6?] }
 4. Nf3 { Weiß entwickelt und kontrolliert e5. }
-4... d6 { Du bereitest den Vorstoß ...e5 vor. [%cal Gd6e5] [%hint Stütze den Zentrumsvorstoß zuerst.] }
-( 4... O-O )
+4... d6 { Du stützt den Vorstoß ...e5, der den Lf4 treffen wird. [%cal Gd6e5] [%hint Welcher Bauer bereitet den Schlag gegen Läufer und Zentrum vor?] }
+( 4... O-O { Auch gut: Erst rochieren, ...d6 folgt. } )
 5. Bd3 { Weiß stützt e4. }
-5... O-O { König sicher, der Turm kommt ins Spiel. [%cal Gf8e8] [%hint Bring den König in Sicherheit.] }
+5... O-O { Der König ist sicher, der Turm kann nach e8. [%cal Gf8e8] [%hint Was bringst du zuerst in Sicherheit?] }
 6. c3 { Weiß stützt d4. }
-6... Nbd7 { Der Springer stützt ...e5 und lässt ...c5 offen. [%cal Gd7e5] [%hint Entwickle so, dass e5 gedeckt wird.] }
-7. Nbd2 { Weiß entwickelt. Mit e5 greifst du die Mitte an. }
-7... e5 { Der Vorstoß greift d4 und den Lf4 an. [%cal Ge5d4,Ge5f4] [%hint Jetzt brich im Zentrum los.] }
+6... Nbd7 { Der Springer stützt ...e5 und verbaut ...c5 nicht. [%cal Gd7e5] [%hint Wie verstärkst du e5, ohne den c-Bauern zu blockieren?] }
+( 6... c5 { Auch gut: Du greifst d4 von der Flanke an. } )
+7. Nbd2 { Weiß entwickelt und lässt dir den Vorstoß. }
+7... e5 { Der Schlag: ...e5 greift d4 und den Lf4 gleichzeitig an. [%cal Ge5d4,Ge5f4] [%hint Welcher Vorstoß trifft Zentrum und Läufer zugleich?] }
+( 7... Re8 { Auch gut: Der Turm bereitet ...e5 vor. Die Linie schlägt sofort zu. } )
 *

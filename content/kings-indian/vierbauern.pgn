@@ -1,24 +1,25 @@
 [Event "Königsindisch: Vierbauernangriff"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... Nf6 { Flexibel: kein Bauer im Zentrum, erst entwickeln. [%hint Entwickle den Königsspringer.] }
+1. d4 { Weiß besetzt das Zentrum. Du antwortest zuerst mit Figuren und greifst seine Bauern später an. }
+1... Nf6 { Der Springer verhindert e4 und lässt offen, wohin deine Bauern später gehen. [%cal Gf6e4] [%hint Wie hinderst du Weiß am sofortigen e4, ohne einen Bauern zu ziehen?] }
 2. c4 { Weiß nimmt Raum und kontrolliert d5. }
-2... g6 { Fianchetto: Der Läufer kommt nach g7. [%cal Gf8g7] [%hint Bereite das Fianchetto vor.] }
-3. Nc3 { Weiß bereitet e4 vor. Droht: e4. [%cal Re2e4] }
-3... Bg7 { Der Läufer drückt auf die lange Diagonale. [%cal Gg7d4] [%hint Läufer auf die lange Diagonale.] }
-4. e4 { Weiß baut die große Mitte auf. Du lässt es zu und greifst sie später an. }
-4... d6 { Weiß bekommt das Zentrum, du greifst es später an. [%hint Der d-Bauer ein Feld.] }
-5. f4 { Vierbauernangriff: Weiß baut eine riesige Mitte. Droht: e5. [%cal Re4e5] }
-5... O-O { Dein König ist sicher. Jetzt greifst du mit c5 an. [%cal Gc7c5] [%hint Bring den König in Sicherheit.] }
-6. Nf3 { Weiß entwickelt und stützt d4 und e5. }
-6... c5 { Greif das große Zentrum an der Basis an. [%cal Gc5d4] [%hint Greif d4 mit dem c-Bauern an.] }
-7. d5 { Weiß nimmt Raum. Droht später: e5. }
-7... e6 { Öffne das Zentrum, bevor Weiß e5 spielt. [%cal Ge6d5] [%hint Greif d5 mit dem e-Bauern an.] }
+2... g6 { Dein Läufer soll nach g7 und von dort das weiße Zentrum beschießen. [%cal Gf8g7] [%hint Schaff deinem Königsläufer einen Platz auf der langen Diagonale.] }
+3. Nc3 { Weiß bereitet e4 vor, um drei Bauern ins Zentrum zu stellen. [%cal Re2e4] }
+3... Bg7 { Der Läufer zielt auf d4. Zieht dein Sf6 weg oder tauscht sich das Zentrum, wirkt er. [%cal Gg7d4] [%hint Stell den Läufer dorthin, wo er das Zentrum im Blick hat.] }
+4. e4 { Weiß bekommt das volle Zentrum. Du lässt es zu, denn große Zentren kann man angreifen. }
+4... d6 { d6 nimmt dem Bauern e4 das Vorrücken und bereitet deinen Gegenschlag ...e5 vor. [%cal Gd6e5] [%hint Welcher Bauer kontrolliert e5 und hilft dir später beim Gegenschlag?] }
+5. f4 { Vier Bauern vorn: Weiß droht e5. So ein großes Zentrum braucht aber viele Verteidiger. [%cal Re4e5] }
+5... O-O { König sicher, dann greifst du die Basis an. [%cal Gc7c5] [%hint Was bringst du in Sicherheit, bevor der Kampf beginnt?] }
+6. Nf3 { Der Springer stützt d4 und e5. }
+6... c5 { Der Hebel gegen d4: Fällt d4 weg, verliert das weiße Zentrum seinen Halt. [%cal Gc5d4] [%hint Wo greifst du das riesige Zentrum an?] }
+7. d5 { Weiß schiebt vorbei und behält Raum. }
+7... e6 { Der zweite Hebel trifft die Spitze d5. Nach dem Tausch ist die e-Linie offen. [%cal Ge6d5] [%hint Wie brichst du die Bauernspitze auf, bevor e5 kommt?] }
 8. Be2 { Weiß macht die Rochade frei. }
-8... exd5 { Du öffnest die e-Linie gegen e4. Droht: dxe4. [%cal Gf8e8] [%hint Schlag den Bauern mit einem Bauern.] }
-9. cxd5 { Weiß nimmt zurück. Droht: e5. [%cal Re4e5] }
-9... Bg4 { Tausch den Verteidiger von e5. [%cal Gg4f3] [%hint Greif den Springer f3 an, der e5 stützt.] }
-10. O-O { Weiß ist sicher. }
-10... Nbd7 { Der Springer kontrolliert e5. [%cal Gd7e5] [%hint Entwickle den Damenspringer nach d7.] }
+8... exd5 { Jetzt tauschen: Dein Turm kann von e8 gegen e4 arbeiten. [%cal Gf8e8] [%hint Wie öffnest du die Linie gegen e4?] }
+9. cxd5 { Weiß behält zwei Zentrumsbauern und droht e5. [%cal Re4e5] }
+9... Bg4 { Der Sf3 stützt e5 und d4. Fessle und tausche ihn, dann wankt das Zentrum. [%cal Gg4f3] [%hint Welche Figur verteidigt die weißen Bauern, und wie wirst du sie los?] }
+( 9... Re8 { Auch gut: Der Turm greift e4 an. Die Linie tauscht zuerst den Sf3 ab. } )
+10. O-O { Weiß bringt den König weg. }
+10... Nbd7 { Der Springer bewacht e5 und kann nach e5 oder c5. [%cal Gd7e5,Gd7c5] [%hint Wie verstärkst du deine Kontrolle über e5?] }
 *

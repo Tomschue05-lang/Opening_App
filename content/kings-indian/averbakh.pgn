@@ -1,24 +1,27 @@
 [Event "Königsindisch: Awerbach 6.Lg5"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... Nf6 { Flexibel: kein Bauer im Zentrum, erst entwickeln. [%hint Entwickle den Königsspringer.] }
+1. d4 { Weiß besetzt das Zentrum. Du antwortest zuerst mit Figuren und greifst seine Bauern später an. }
+1... Nf6 { Der Springer verhindert e4 und lässt offen, wohin deine Bauern später gehen. [%cal Gf6e4] [%hint Wie hinderst du Weiß am sofortigen e4, ohne einen Bauern zu ziehen?] }
 2. c4 { Weiß nimmt Raum und kontrolliert d5. }
-2... g6 { Fianchetto: Der Läufer kommt nach g7. [%cal Gf8g7] [%hint Bereite das Fianchetto vor.] }
-3. Nc3 { Weiß bereitet e4 vor. Droht: e4. [%cal Re2e4] }
-3... Bg7 { Der Läufer drückt auf die lange Diagonale. [%cal Gg7d4] [%hint Läufer auf die lange Diagonale.] }
-4. e4 { Weiß baut die große Mitte auf. Du lässt es zu und greifst sie später an. }
-4... d6 { Weiß bekommt das Zentrum, du greifst es später an. [%hint Der d-Bauer ein Feld.] }
-5. Be2 { Weiß macht die Rochade frei. }
-5... O-O { Dein König ist sicher. Jetzt planst du c5 oder e5. [%cal Gc7c5,Ge7e5] [%hint Bring den König in Sicherheit.] }
-6. Bg5 { Weiß bremst e5, denn dann wäre dein Sf6 gefesselt. }
-6... c5 { Gegen die Fesselung: sofort ins Zentrum. [%cal Gc5d4] [%hint Greif d4 mit dem c-Bauern an.] }
-7. d5 { Weiß nimmt Raum und schließt die Mitte. }
-7... e6 { Du greifst die Spitze d5 an. [%cal Ge6d5] [%hint Greif die gegnerischen Bauern mit dem e-Bauern an.] }
-8. Qd2 { Weiß plant Lh6 und verhindert dein h6. }
-8... exd5 { Du öffnest die e-Linie für deinen Turm. Droht: dxe4. [%cal Gf8e8] [%hint Schlag den Bauern mit einem Bauern.] }
-9. exd5 { Weiß nimmt zurück. Die e-Linie gehört dir. }
-9... Re8 { Turm auf die offene Linie. [%cal Ge8e2] [%hint Turm auf die e-Linie.] }
-10. Nf3 { Weiß entwickelt und kontrolliert e5. }
-10... Bf5 { Aktiver Läufer, ...Se4 droht. [%cal Gf6e4] [%hint Entwickle den Damenläufer aktiv.] }
+2... g6 { Dein Läufer soll nach g7 und von dort das weiße Zentrum beschießen. [%cal Gf8g7] [%hint Schaff deinem Königsläufer einen Platz auf der langen Diagonale.] }
+3. Nc3 { Weiß bereitet e4 vor, um drei Bauern ins Zentrum zu stellen. [%cal Re2e4] }
+3... Bg7 { Der Läufer zielt auf d4. Zieht dein Sf6 weg oder tauscht sich das Zentrum, wirkt er. [%cal Gg7d4] [%hint Stell den Läufer dorthin, wo er das Zentrum im Blick hat.] }
+4. e4 { Weiß bekommt das volle Zentrum. Du lässt es zu, denn große Zentren kann man angreifen. }
+4... d6 { d6 nimmt dem Bauern e4 das Vorrücken und bereitet deinen Gegenschlag ...e5 vor. [%cal Gd6e5] [%hint Welcher Bauer kontrolliert e5 und hilft dir später beim Gegenschlag?] }
+5. Be2 { Weiß entwickelt ruhig und hält sich Lg5 offen. }
+5... O-O { Erst rochieren, dann ...c5 oder ...e5. [%cal Gc7c5,Ge7e5] [%hint Was tust du, bevor du das Zentrum angreifst?] }
+6. Bg5 { Die Awerbach-Idee: Die Fesselung des Sf6 macht ...e5 riskant. [%cal Rg5d8] }
+6... c5 { Darum der andere Hebel: ...c5 greift d4 an, ohne unter der Fesselung zu leiden. [%cal Gc5d4] [%hint Wenn ...e5 gerade schwierig ist, welcher Hebel bleibt dir?] }
+( 6... h6 { Auch gut: Du fragst zuerst den Läufer und spielst danach ...c5. } )
+7. d5 { Weiß schließt und gewinnt Raum. }
+7... e6 { Greif die Spitze d5 an und öffne die e-Linie. [%cal Ge6d5] [%hint Wie brichst du die weiße Bauernspitze auf?] }
+8. Qd2 { Die Dame deckt den Lg5: Sie verhindert ...h6 und plant selbst Lh6. [%cal Rg5h6] }
+8... exd5 { Du tauschst und öffnest die e-Linie für deinen Turm. [%cal Gf8e8] [%hint Wie öffnest du die Linie, bevor Weiß weiter entwickelt?] }
+( 8... h6? { 9.Lxh6: Die Dame d2 deckt den Läufer, und dein Bauer ist weg. } )
+9. exd5 { Weiß nimmt mit dem e-Bauern. Die e-Linie ist offen. }
+9... Re8 { Der Turm übernimmt die offene Linie und steht dem Le2 gegenüber. [%cal Ge8e2] [%hint Welche Figur gehört auf die offene Linie?] }
+10. Nf3 { Der Springer entwickelt sich und bereitet die Rochade vor. }
+10... Bf5 { Aktiv vor die eigenen Bauern: Der Läufer stützt ...Se4. [%cal Gf6e4] [%hint Wohin kann dein Damenläufer, damit ein Springer nach e4 kann?] }
+( 10... Bg4 { Auch gut: Der Läufer kann den Sf3 abtauschen. } )
 *

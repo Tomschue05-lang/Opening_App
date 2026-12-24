@@ -1,30 +1,37 @@
 [Event "Königsindisch: Abtausch 7.dxe5"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... Nf6 { Flexibel: kein Bauer im Zentrum, erst entwickeln. [%hint Entwickle den Königsspringer.] }
+1. d4 { Weiß besetzt das Zentrum. Du antwortest zuerst mit Figuren und greifst seine Bauern später an. }
+1... Nf6 { Der Springer verhindert e4 und lässt offen, wohin deine Bauern später gehen. [%cal Gf6e4] [%hint Wie hinderst du Weiß am sofortigen e4, ohne einen Bauern zu ziehen?] }
 2. c4 { Weiß nimmt Raum und kontrolliert d5. }
-2... g6 { Fianchetto: Der Läufer kommt nach g7. [%cal Gf8g7] [%hint Bereite das Fianchetto vor.] }
-3. Nc3 { Weiß bereitet e4 vor. Droht: e4. [%cal Re2e4] }
-3... Bg7 { Der Läufer drückt auf die lange Diagonale. [%cal Gg7d4] [%hint Läufer auf die lange Diagonale.] }
-4. e4 { Weiß baut die große Mitte auf. Du lässt es zu und greifst sie später an. }
-4... d6 { Weiß bekommt das Zentrum, du greifst es später an. [%hint Der d-Bauer ein Feld.] }
-5. Nf3 { Weiß entwickelt und kontrolliert e5. }
-5... O-O { Dein König ist sicher. Jetzt kommt e5. [%cal Ge7e5] [%hint Bring den König in Sicherheit.] }
-6. Be2 { Weiß macht die Rochade frei. }
-6... e5 { Der typische Hebel: Kampf um d4. [%cal Ge5d4] [%hint Greif das Zentrum mit dem e-Bauern an.] }
-7. dxe5 { Weiß tauscht. Droht: exf6. [%cal Re5f6] }
-7... dxe5 { Du nimmst zurück. Jetzt kommt der Damentausch. [%cal Gd8d1] [%hint Nimm mit einem Bauern zurück.] }
-8. Qxd8 { Weiß tauscht die Damen und sucht ein ruhiges Spiel. }
-8... Rxd8 { Du nimmst zurück und hast die d-Linie. [%cal Gd8d1] [%hint Nimm mit dem Turm zurück.] }
-9. Bg5 { Weiß fesselt den Sf6 an deinen Turm. Droht: Sd5. [%cal Rc3d5] }
-9... Re8 { Dein Turm deckt e5 und f8. [%hint Zieh den Turm nach e8.] }
-10. Nd5 { Weiß greift f6 und c7 an. Droht: Sxc7 oder Lxf6. [%cal Rd5c7] }
-10... Nxd5 { Du tauschst den Angreifer. Danach fällt der Druck weg. [%hint Schlag den Springer mit dem Springer.] }
-11. cxd5 { Weiß nimmt zurück. Greife d5 sofort mit c6 an. }
-11... c6 { Greif den Bauern d5 an. [%cal Gc6d5] [%hint Greif d5 mit dem c-Bauern an.] }
-12. Bc4 { Weiß deckt d5. }
-12... cxd5 { Du tauschst. Droht: dxc4. [%cal Gd5c4] [%hint Schlag den Bauern mit einem Bauern.] }
-13. Bxd5 { Weiß nimmt zurück. Dein Springer kommt über d7 ins Spiel. }
-13... Nd7 { Ausgeglichenes Endspiel, ...Sc5 und ...h6 folgen. [%cal Gd7c5] [%hint Entwickle den Damenspringer.] }
-( 13... Be6?? { 14.Lxb7 gewinnt Bauer und Turm. Entwickle mit 13...Sd7 und halte b7 über den Lc8. [%cal Rd5b7] } ) *
+2... g6 { Dein Läufer soll nach g7 und von dort das weiße Zentrum beschießen. [%cal Gf8g7] [%hint Schaff deinem Königsläufer einen Platz auf der langen Diagonale.] }
+3. Nc3 { Weiß bereitet e4 vor, um drei Bauern ins Zentrum zu stellen. [%cal Re2e4] }
+3... Bg7 { Der Läufer zielt auf d4. Zieht dein Sf6 weg oder tauscht sich das Zentrum, wirkt er. [%cal Gg7d4] [%hint Stell den Läufer dorthin, wo er das Zentrum im Blick hat.] }
+4. e4 { Weiß bekommt das volle Zentrum. Du lässt es zu, denn große Zentren kann man angreifen. }
+4... d6 { d6 nimmt dem Bauern e4 das Vorrücken und bereitet deinen Gegenschlag ...e5 vor. [%cal Gd6e5] [%hint Welcher Bauer kontrolliert e5 und hilft dir später beim Gegenschlag?] }
+5. Nf3 { Weiß entwickelt und deckt d4 und e5. }
+5... O-O { Erst der König, dann der Schlag: Sofort ...e5 würde noch einen Bauern kosten. [%hint Was muss geschehen, bevor du im Zentrum zuschlägst?] }
+( 5... e5? { 6.dxe5 dxe5 7.Dxd8+ Kxd8 8.Sxe5: Ein Bauer ist weg und die Rochade auch. } )
+6. Be2 { Weiß entwickelt ruhig und macht die Rochade frei. }
+6... e5 { Jetzt geht es: Nach 7.dxe5 dxe5 8.Dxd8 Txd8 9.Sxe5 holt ...Sxe4 den Bauern zurück. [%cal Ge5d4] [%hint Dein König ist sicher. Mit welchem Bauern forderst du d4 heraus?] }
+( 6... Nbd7 { Auch gut: Der Springer bereitet ...e5 vor. Die Linie spielt ...e5 sofort. } )
+7. dxe5 { Weiß löst die Spannung, bevor du angreifen kannst. Droht: exf6. [%cal Re5f6] }
+7... dxe5 { Die Mitte ist symmetrisch. Jetzt entscheiden Figuren und das Feld d4. [%csl Gd4] [%hint Womit holst du den Bauern zurück, ohne eine Figur zu verlieren?] }
+( 7... Nxe4?? { 8.Sxe4 dxe5: Du hast nur einen Bauern für den Springer. } )
+8. Qxd8 { Weiß tauscht die Damen, damit dein Angriff ausbleibt. }
+8... Rxd8 { Der Turm steht sofort aktiv auf der offenen d-Linie. [%cal Gd8d4] [%hint Welche Figur soll die offene Linie bekommen?] }
+9. Bg5 { Der Läufer fesselt den Sf6 an den Turm. Droht: Sd5. [%cal Rg5d8,Rc3d5] }
+9... Re8 { Der Turm verlässt die Fesselung und deckt e5. [%cal Ge8e5] [%hint Wie entkommst du der Fesselung und hältst e5?] }
+( 9... Nbd7?! { 10.0-0-0: Dein Sf6 bleibt gefesselt und Sd5 drückt unangenehm. } )
+10. Nd5 { Weiß greift c7 und f6 an. Droht: Sxc7 oder Sxf6+. [%cal Rd5c7,Rd5f6] }
+10... Nxd5 { Tausch den Angreifer: Damit sind c7 und f6 gleichzeitig gerettet. [%hint Wie löst du zwei Drohungen mit einem Zug?] }
+( 10... Nxe4?? { 11.Sxc7 Sxg5 12.Sxg5 Te7 13.Sxa8: Du verlierst den Turm. } )
+11. cxd5 { Der Bauer d5 ist weit vorgerückt und braucht Schutz. }
+11... c6 { Sofort hebeln: Du nimmst den weißen Vorposten d5 ins Visier. [%cal Gc6d5] [%hint Wie greifst du den vorgerückten Bauern an?] }
+12. Bc4 { Der Läufer deckt d5. }
+12... cxd5 { Der Tausch räumt den Bauern weg und öffnet die c-Linie. [%hint Wie nutzt du deinen Hebel, bevor Weiß rochiert?] }
+13. Bxd5 { Der Läufer steht zentral und schaut nach b7. [%cal Rd5b7] }
+13... Nd7 { Der Lc8 deckt b7 weiter, und der Springer will nach c5. [%cal Gd7c5] [%hint Wie entwickelst du den Springer, ohne b7 preiszugeben?] }
+( 13... Be6?? { 14.Lxb7 gewinnt einen Bauern und danach den Turm a8. } )
+( 13... Na6 { Auch gut: Der Springer kommt über a6, b7 bleibt durch den Lc8 gedeckt. } )
+*
