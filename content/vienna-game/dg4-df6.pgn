@@ -3,25 +3,28 @@
 
 1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
 1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nc3 { Der Springer deckt e4, und dein f-Bauer bleibt frei. [%cal Gc3e4,Gf2f4] [%hint Entwickle den Damenspringer.] }
-2... Nc6 { Schwarz deckt e5, bevor der Königsspringer kommt. [%cal Rc6e5] }
-3. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
-3... Bc5 { Schwarz lässt g7 ungedeckt. [%cal Rc5f2] }
-4. Qg4 { Du greifst g7 an, denn der Lf8 fehlt dort. [%cal Gg4g7] [%hint Greif g7 mit der Dame an.] }
-4... Qf6 { Der häufigste Fehler: Schwarz deckt g7 und droht ...Dxf2+. [%cal Rf6f2,Rf6g7] }
-5. Nd5 { Du greifst die Dame und c7 an und lässt f2 fallen. [%cal Gd5f6,Gd5c7] [%hint Greif die Dame an, statt f2 zu decken.] }
-( 5. Nf3? { 5...d5 greift Dame und Läufer zugleich an. Spiel 5.Sd5. [%cal Rc8g4] } )
-( 5. Qf3?! { 5...Sd4 springt mit Angriff auf Dame und c2 heraus. Spiel 5.Sd5. [%cal Rc6d4] } )
-( 5. f3? { 5...h5 vertreibt deine Dame, und f3 schwächt deinen König. Spiel 5.Sd5. [%cal Rh7h5] } )
+2. Nc3 { Sc3 deckt e4. Anders als bei Sf3 bleibt der f-Bauer frei für den Hebel f4. [%cal Gc3e4,Gf2f4] [%hint Welcher Springer deckt e4 und lässt den f-Bauern laufen?] }
+2... Nc6 { Schwarz deckt e5, bevor dein Königsspringer kommt. [%cal Rc6e5] }
+3. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Welcher Punkt ist am schwächsten?] }
+3... Bc5 { Der Läufer verlässt f8, und niemand deckt mehr g7. [%cal Rc5f2] [%csl Yg7] }
+4. Qg4 { Genau jetzt: g7 ist ungedeckt, weil der Lf8 weg ist. [%cal Gg4g7] [%hint Welches Feld hat der Lf8 bisher bewacht?] }
+( 4. d3 { Auch gut: ruhig entwickeln und später f4. } )
+4... Qf6 { Der häufigste Fehler: Die Dame deckt g7 und droht ...Dxf2+. [%cal Rf6f2,Rf6g7] }
+( 4... Nf6? { 5.Dxg7 gewinnt einen Bauern, und Schwarz kann nicht mehr kurz rochieren. [%cal Gg4g7] } )
+( 4... d5? { 5.Dxg7 gewinnt einen Bauern und greift den Th8 an. [%cal Gg4g7] } )
+5. Nd5 { Nicht f2 decken, sondern jagen: Sd5 greift die Dame und c7 an. [%cal Gd5f6,Gd5c7] [%hint Kannst du angreifen, statt f2 zu decken?] }
+( 5. Nf3? { 5...d5 greift den Lc4 an, und der Lc8 greift deine Dame an. [%cal Rc8g4] } )
+( 5. Qf3? { 5...Sd4 springt mit Angriff auf Dame und c2 heraus. [%cal Rc6d4] } )
+( 5. f3? { 5...h5 vertreibt deine Dame, und f3 schwächt deinen König. [%cal Rh7h5] } )
 5... Qxf2+ { Schwarz nimmt den Bauern mit Schach. [%cal Rf2e1] }
-6. Kd1 { Dein König steht hier sicher genug, die schwarze Dame nicht. [%cal Ge1d1] [%hint Der König hat nur ein Feld.] }
-6... Kf8 { Der König deckt g7. [%cal Rf8g7] }
-( 6... Bb6? { 7.Sh3 greift die Dame an. Auf 7...d6 folgt 8.Sxf2 mit Figurengewinn. [%cal Gg1h3] } )
-( 6... d6? { 7.Dxg7 greift den Th8 an, und c7 hängt auch noch. [%cal Gg4g7] } )
+6. Kd1 { Dein König steht sicher genug, die schwarze Dame steht dagegen wackelig. [%cal Ge1d1] [%hint Der König hat nur ein Feld.] }
+6... Kf8 { Der König deckt g7 und verliert die Rochade. [%cal Rf8g7] }
+( 6... Bb6?? { 7.Sh3 greift die Dame an. Auf 7...d6 folgt 8.Sxf2 mit Figurengewinn. [%cal Gg1h3] } )
+( 6... d6?? { 7.Dxg7 greift den Th8 an, und c7 hängt auch noch. [%cal Gg4g7] } )
 7. Nh3 { Der Springer entwickelt sich mit Angriff auf die Dame. [%cal Gh3f2] [%hint Entwickle mit Angriff auf die Dame.] }
-( 7. Nxc7? { 7...d5 greift deine Dame an und öffnet den Lc8. Jage zuerst mit 7.Sh3 die Dame. [%cal Rd7d5] } )
+( 7. Nxc7? { 7...d5 greift deine Dame an und öffnet den Lc8. Jage zuerst die Dame. [%cal Rd7d5] } )
 7... Qd4 { Die Dame bleibt aktiv und greift den Lc4 an. [%cal Rd4c4] }
-( 7... d6? { 8.Sxf2 Lxg4+ 9.Sxg4 gewinnt eine Figur. [%cal Gh3f2] } )
-8. d3 { Du deckst den Lc4 und e4. [%cal Gd3c4,Gd3e4] [%hint Decke Läufer und Königsbauern.] }
-( 8. Nxc7? { 8...d5 greift deine Dame an und öffnet den Lc8. Decke zuerst mit 8.d3. [%cal Rd7d5] } )
+( 7... d6?? { 8.Sxf2 Lxg4+ 9.Sxg4 gewinnt eine Figur. [%cal Gh3f2] } )
+8. d3 { d3 deckt Lc4 und e4, und die schwarze Dame bleibt dein Ziel. [%cal Gd3c4,Gd3e4] [%hint Wie deckst du Läufer und Bauer zugleich?] }
+( 8. Nxc7?? { 8...d5 greift deine Dame an und öffnet den Lc8. [%cal Rd7d5] } )
 *

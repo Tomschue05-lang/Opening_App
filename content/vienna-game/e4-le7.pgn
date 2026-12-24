@@ -3,28 +3,31 @@
 
 1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
 1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nc3 { Der Springer deckt e4, und dein f-Bauer bleibt frei. [%cal Gc3e4,Gf2f4] [%hint Entwickle den Damenspringer.] }
-2... Nf6 { Schwarz entwickelt und greift e4 an. [%cal Rf6e4] }
-3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
-3... Nxe4 { Schwarz nimmt den Bauern und hofft auf 4.Sxe4 d5. [%cal Rf6e4] }
-4. Qh5 { Du drohst Dxf7 matt und greifst e5 an. [%cal Gh5f7,Gh5e5] [%hint Drohe Matt, statt gleich zurückzunehmen.] }
-( 4. Nxe4 { Spielbar, aber 4...d5 gabelt Läufer und Springer, und Schwarz steht bequem. [%cal Rd7d5] } )
-4... Nd6 { Der einzige gute Zug: Er deckt f7 und greift den Lc4 an. [%cal Rd6f7,Rd6c4] }
-( 4... Nxc3? { Du setzt sofort matt: 5.Dxf7 matt. [%cal Gh5f7] } )
-( 4... Qf6? { 5.Sxe4 gewinnt eine Figur und greift die Dame an. [%cal Gc3e4] } )
-( 4... d5? { 5.Lxd5 gewinnt den Bauern zurück und hält die Mattdrohung. [%cal Gc4d5] } )
-5. Bb3 { Der Läufer bleibt auf der Diagonale nach f7. [%cal Gb3f7] [%hint Rette den Läufer, aber behalte f7 im Blick.] }
-( 5. Qxe5+ { Solide: 5...De7 6.Dxe7+ Lxe7 7.Lb3 gibt ein ruhiges Endspiel. [%cal Gh5e5] } )
-5... Be7 { Die sicherste Antwort: Schwarz will rochieren. [%cal Re8g8] }
-( 5... Qe7? { 6.Sd5 vertreibt die Dame, danach fällt e5 mit Schach. [%cal Gc3d5] } )
-( 5... g6? { 6.Dxe5+ holt den Bauern mit Schach zurück und greift den Th8 an. [%cal Gh5e5] } )
-6. Qxe5 { Du holst den Bauern zurück und greifst g7 an. [%cal Ge5g7] [%hint Nimm den Bauern in der Mitte.] }
-( 6. Nf3 { Auch spielbar, aber 6.Dxe5 holt den Bauern sofort zurück. [%cal Gf3e5] } )
-6... O-O { Die Rochade deckt g7. [%cal Rg8g7] }
-7. Nf3 { Du entwickelst und machst Platz für die Rochade. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
-7... Nc6 { Schwarz entwickelt mit Angriff auf die Dame. [%cal Rc6e5] }
-8. Qf4 { Hier steht die Dame sicher und aktiv. [%cal Ge5f4] [%hint Zieh die Dame dorthin, wo keine Figur sie angreift.] }
-( 8. Qe4? { 8...Sxe4 verliert deine Dame: Der Sd6 deckt e4. Spiel 8.Df4. [%cal Rd6e4] } )
-8... b6 { Schwarz will den Läufer nach b7 bringen. [%cal Rc8b7] }
-9. O-O { Dein König ist sicher, der Turm geht gleich nach e1. [%cal Gf1e1] [%hint Bring den König in Sicherheit.] }
+2. Nc3 { Sc3 deckt e4. Anders als bei Sf3 bleibt der f-Bauer frei für den Hebel f4. [%cal Gc3e4,Gf2f4] [%hint Welcher Springer deckt e4 und lässt den f-Bauern laufen?] }
+2... Nf6 { Schwarz greift e4 an und hält ...d5 bereit, seine beste Antwort im Zentrum. [%cal Rf6e4,Rd7d5] }
+3. Bc4 { Der Läufer zielt auf f7 und bremst ...d5. Der Hebel f4 kann warten. [%cal Gc4f7,Gc4d5] [%hint Welches schwarze Feld schützt nur der König? Ziele darauf.] }
+( 3. f4 { Auch gut: Das ist das Wiener Gambit, ein eigenes Opening mit scharfem Spiel. [%cal Gf4e5] } )
+3... Nxe4 { Schwarz nimmt den Bauern: Auf 4.Sxe4 holt ...d5 mit Gabel die Figur zurück. [%cal Rd7d5] }
+4. Qh5 { Nicht zurücknehmen, sondern drohen: Dxf7 wäre matt. Nebenbei hängt auch e5. [%cal Gh5f7,Gh5e5] [%hint Kannst du etwas Größeres drohen, als den Springer zurückzunehmen?] }
+( 4. Nxe4? { 4...d5 gabelt Läufer und Springer, und dein Vorteil ist weg. Droh mit 4.Dh5 Matt. [%csl Rc4,Re4] } )
+( 4. Bxf7+?! { 4...Kxf7 5.Sxe4 d5: Schwarz bekommt die Mitte, und dein Angriff verpufft. [%cal Rd7d5] } )
+4... Nd6 { Der einzige gute Zug: Der Springer deckt f7 und greift den Lc4 an. [%cal Rd6f7,Rd6c4] }
+( 4... Nxc3?? { Damit fehlt der Schutz von f7: 5.Dxf7 matt. [%cal Gh5f7] } )
+( 4... Qf6?? { 5.Sxe4 gewinnt eine Figur und greift die Dame an. [%cal Gc3e4] } )
+( 4... d5? { 5.Lxd5 nimmt den Bauern, greift den Se4 an und hält die Mattdrohung. [%cal Gc4d5,Gh5f7] } )
+5. Bb3 { Der Läufer weicht aus und zielt weiter auf f7. Dein Angriff läuft weiter. [%cal Gb3f7] [%hint Wohin weicht der Läufer, ohne f7 aus den Augen zu lassen?] }
+( 5. Qxe5+ { Auch gut: 5...De7 6.Dxe7+ Lxe7 führt in ein ruhiges, ausgeglichenes Endspiel. [%cal Gh5e5] } )
+5... Be7 { Die sicherste Antwort: Schwarz gibt e5 zurück und will rochieren. [%cal Re8g8] }
+( 5... Qe7?? { 6.Sd5 vertreibt die Dame, danach fällt e5 mit Schach. [%cal Gc3d5] } )
+( 5... g6?? { 6.Dxe5+ holt den Bauern mit Schach zurück und greift den Th8 an. [%cal Gh5e5] } )
+6. Qxe5 { Jetzt holst du den Bauern zurück. Die Dame schaut nach g7. [%cal Ge5g7] [%hint Welchen Bauern bekommst du jetzt ohne Risiko zurück?] }
+( 6. Nf3 { Auch gut, aber 6.Dxe5 holt den Bauern sofort zurück. [%cal Gf3e5] } )
+6... O-O { Die Rochade deckt g7, und der Turm will auf die e-Linie. [%cal Rf8e8] }
+7. Nf3 { Deine Dame steht früh draußen. Entwickle schnell, bevor Schwarz sie jagt. [%cal Gf3d4] [%hint Welche Figur fehlt noch am Königsflügel?] }
+7... Nc6 { Schwarz entwickelt und greift dabei die Dame an. [%cal Rc6e5] }
+8. Qf4 { Auf f4 steht die Dame sicher. Auf e4 würde der Sd6 sie schlagen. [%cal Ge5f4] [%hint Welches Feld greift keine schwarze Figur an?] }
+( 8. Qe4?? { 8...Sxe4 kostet die Dame, denn der Sd6 deckt e4. Zieh nach f4. [%cal Rd6e4] } )
+( 8. Qe3 { Auch gut: Die Dame bleibt auf der offenen e-Linie. } )
+8... b6 { Der Läufer soll nach b7 auf die lange Diagonale. [%cal Rc8b7] }
+9. O-O { Dein König ist sicher, und der Turm geht gleich auf die offene e-Linie. [%cal Gf1e1] [%hint Wohin gehört dein König, bevor die Linien aufgehen?] }
 *

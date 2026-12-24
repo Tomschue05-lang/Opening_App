@@ -3,20 +3,23 @@
 
 1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
 1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nc3 { Der Springer deckt e4, und dein f-Bauer bleibt frei. [%cal Gc3e4,Gf2f4] [%hint Entwickle den Damenspringer.] }
-2... Nf6 { Schwarz entwickelt und greift e4 an. [%cal Rf6e4] }
-3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
-3... Nc6 { Schwarz deckt e5 und entwickelt. [%cal Rc6e5] }
-4. d3 { Du deckst e4 und öffnest dem Lc1 den Weg. [%cal Gd3e4] [%hint Decke den Königsbauern.] }
-4... Na5 { Schwarz will deinen starken Läufer tauschen. [%cal Ra5c4] }
-5. Nge2 { Du entwickelst und lässt den Tausch zu. [%cal Ge2g3] [%hint Entwickle den Königsspringer hinter die Bauern.] }
+2. Nc3 { Sc3 deckt e4. Anders als bei Sf3 bleibt der f-Bauer frei für den Hebel f4. [%cal Gc3e4,Gf2f4] [%hint Welcher Springer deckt e4 und lässt den f-Bauern laufen?] }
+2... Nf6 { Schwarz greift e4 an und hält ...d5 bereit, seine beste Antwort im Zentrum. [%cal Rf6e4,Rd7d5] }
+3. Bc4 { Der Läufer zielt auf f7 und bremst ...d5. Der Hebel f4 kann warten. [%cal Gc4f7,Gc4d5] [%hint Welches schwarze Feld schützt nur der König? Ziele darauf.] }
+( 3. f4 { Auch gut: Das ist das Wiener Gambit, ein eigenes Opening mit scharfem Spiel. [%cal Gf4e5] } )
+3... Nc6 { Schwarz deckt e5 und kann mit ...Sa5 deinen Läufer jagen. [%cal Rc6e5,Rc6a5] }
+4. d3 { Warum nicht sofort f4? Wegen 4...Sxe4. Erst deckt d3 den Bauern e4. [%cal Gd3e4] [%hint Was muss gedeckt sein, bevor der f-Bauer losläuft?] }
+( 4. f4?! { 4...Sxe4 nimmt den Bauern. Decke e4 zuerst mit 4.d3. [%cal Rf6e4] } )
+4... Na5 { Schwarz will den Lc4 tauschen, deinen Angreifer auf f7. [%cal Ra5c4] }
+5. Nge2 { Du lässt den Tausch zu: Zurück schlägt der d-Bauer und bewacht dann d5. [%cal Ge2g3] [%hint Entwickle so, dass der f-Bauer frei bleibt.] }
+( 5. Bb3 { Auch gut: Du behältst den Läufer und nimmst nach ...Sxb3 mit axb3. } )
 5... Nxc4 { Schwarz tauscht. [%cal Ra5c4] }
-6. dxc4 { Der Bauer c4 bewacht jetzt d5. [%cal Gc4d5] [%hint Nimm mit dem d-Bauern zurück.] }
+6. dxc4 { Der Bauer c4 bewacht d5: So bremst du ...d5 auf Dauer. [%cal Gc4d5] [%hint Mit welchem Bauern bekommst du Kontrolle über d5?] }
 6... Bc5 { Der Läufer zielt auf f2. [%cal Rc5f2] }
-7. O-O { Dein König ist sicher, f2 ist gedeckt. [%cal Gf1f2] [%hint Bring den König in Sicherheit.] }
-( 7. Bg5? { 7...Lxf2+ 8.Kxf2 Sg4+ gewinnt den Läufer zurück und einen Bauern dazu. Rochiere zuerst. [%cal Rc5f2] } )
+7. O-O { Erst den König weg: Dann deckt der Turm f2, und Opfer dort verpuffen. [%cal Gf1f2] [%hint Schwarz zielt auf f2. Wie sicherst du dort ab?] }
+( 7. Bg5? { 7...Lxf2+ 8.Kxf2 Sg4+ holt den Läufer zurück, mit einem Bauern dazu. [%cal Rc5f2] } )
 ( 7. Be3?! { 7...Lxe3 8.fxe3 gibt dir Doppelbauern auf zwei Linien. Rochiere zuerst. [%cal Rc5e3] } )
-7... d6 { Schwarz deckt e5 und öffnet dem Lc8 den Weg. [%cal Rc8e6] }
-8. Qd3 { Die Dame deckt e4 und c4. [%cal Gd3e4,Gd3c4] [%hint Decke beide Bauern mit der Dame.] }
-( 8. Nd5? { 8...Sxe4 nimmt einen ungedeckten Bauern. Decke ihn zuerst mit 8.Dd3. [%cal Rf6e4] } )
+7... d6 { Schwarz deckt e5, und der Lc8 kann nach e6 gegen c4. [%cal Rc8e6] }
+8. Qd3 { Die Dame deckt e4 und c4, deine beiden Stützen in der Mitte. [%cal Gd3e4,Gd3c4] [%hint Welche Figur deckt beide Bauern auf einmal?] }
+( 8. Nd5? { 8...Sxe4 nimmt den ungedeckten Bauern e4. [%cal Rf6e4] } )
 *

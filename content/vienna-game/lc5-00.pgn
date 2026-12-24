@@ -3,20 +3,22 @@
 
 1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
 1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nc3 { Der Springer deckt e4, und dein f-Bauer bleibt frei. [%cal Gc3e4,Gf2f4] [%hint Entwickle den Damenspringer.] }
-2... Nf6 { Schwarz entwickelt und greift e4 an. [%cal Rf6e4] }
-3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
-3... Bc5 { Der Läufer zielt auf f2. [%cal Rc5f2] }
-4. d3 { Du deckst e4 und öffnest dem Lc1 den Weg. [%cal Gd3e4] [%hint Decke den Königsbauern.] }
-4... O-O { Schwarz bringt den König in Sicherheit. }
-5. f4 { Der Wiener Hebel greift e5 an. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
+2. Nc3 { Sc3 deckt e4. Anders als bei Sf3 bleibt der f-Bauer frei für den Hebel f4. [%cal Gc3e4,Gf2f4] [%hint Welcher Springer deckt e4 und lässt den f-Bauern laufen?] }
+2... Nf6 { Schwarz greift e4 an und hält ...d5 bereit, seine beste Antwort im Zentrum. [%cal Rf6e4,Rd7d5] }
+3. Bc4 { Der Läufer zielt auf f7 und bremst ...d5. Der Hebel f4 kann warten. [%cal Gc4f7,Gc4d5] [%hint Welches schwarze Feld schützt nur der König? Ziele darauf.] }
+( 3. f4 { Auch gut: Das ist das Wiener Gambit, ein eigenes Opening mit scharfem Spiel. [%cal Gf4e5] } )
+3... Bc5 { Der Läufer zielt auf f2. Nach f4 reicht seine Diagonale bis g1. [%cal Rc5f2] }
+4. d3 { d3 deckt e4 und öffnet den Lc1, danach kann f4 kommen. [%cal Gd3e4] [%hint Was brauchst du, bevor der f-Bauer losläuft?] }
+4... O-O { Schwarz bringt den König in Sicherheit, hinter f7. }
+5. f4 { Der Hebel greift e5 an. Nimmt Schwarz, gehört dir die f-Linie. [%cal Gf4e5] [%hint Wie greifst du e5 an und öffnest die f-Linie?] }
 5... d6 { Schwarz deckt e5. [%cal Rd6e5] }
-6. Nf3 { Der Springer greift e5 an. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+6. Nf3 { Der Springer greift e5 an und deckt h4. [%cal Gf3e5,Gf3h4] [%hint Welche Figur verstärkt den Druck auf e5?] }
 6... Nc6 { Schwarz deckt e5 noch einmal. [%cal Rc6e5] }
-7. Na4 { Du tauschst den Läufer, der deine Rochade verhindert. [%cal Ga4c5] [%hint Greif den Läufer an, der g1 kontrolliert.] }
-( 7. Qe2? { 7...Lg4 fesselt den Springer an die Dame, danach droht ...Sd4. Tausche mit 7.Sa4 den Lc5. [%cal Rc8g4] } )
-7... Bb6 { Der Läufer bleibt auf der Diagonale. [%cal Rb6g1] }
-8. Nxb6 { Jetzt ist der Weg für die Rochade frei. [%cal Ga4b6] [%hint Tausche den Läufer.] }
+7. Na4 { Der Lc5 verbietet dir die kurze Rochade. Sa4 tauscht ihn. [%cal Ga4c5] [%hint Welcher Läufer steht zwischen dir und der Rochade?] }
+( 7. Qe2? { 7...Lg4 fesselt den Sf3 an die Dame, danach droht ...Sd4. [%cal Rc8g4] } )
+( 7. f5 { Auch gut: Du nimmst Raum und sperrst den Lc8 aus. [%cal Gf4f5] } )
+7... Bb6 { Der Läufer weicht aus und behält die Diagonale. [%cal Rb6f2] }
+8. Nxb6 { Jetzt ist die Diagonale frei, und die Rochade geht. [%cal Ga4b6] [%hint Beende, wofür der Springer nach a4 ging.] }
 8... axb6 { Schwarz öffnet die a-Linie. [%cal Ra8a2] }
-9. O-O { Dein Turm steht sofort hinter dem f-Bauern. [%cal Gf1f4] [%hint Bring den König in Sicherheit.] }
+9. O-O { Der Turm steht sofort hinter dem f-Bauern. [%cal Gf1f4] [%hint Wohin gehört dein Turm, wenn die f-Linie aufgeht?] }
 *

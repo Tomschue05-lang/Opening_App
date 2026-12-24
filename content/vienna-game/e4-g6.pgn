@@ -3,19 +3,24 @@
 
 1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
 1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nc3 { Der Springer deckt e4, und dein f-Bauer bleibt frei. [%cal Gc3e4,Gf2f4] [%hint Entwickle den Damenspringer.] }
-2... Nf6 { Schwarz entwickelt und greift e4 an. [%cal Rf6e4] }
-3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
-3... Nxe4 { Schwarz nimmt den Bauern und hofft auf 4.Sxe4 d5. [%cal Rf6e4] }
-4. Qh5 { Du drohst Dxf7 matt und greifst e5 an. [%cal Gh5f7,Gh5e5] [%hint Drohe Matt, statt gleich zurückzunehmen.] }
-( 4. Nxe4 { Spielbar, aber 4...d5 gabelt Läufer und Springer, und Schwarz steht bequem. [%cal Rd7d5] } )
-4... g6 { Ein Fehler: Die Dame wird angegriffen, aber e5 hängt mit Schach. [%cal Rg6h5] }
-5. Qxe5+ { Du greifst König, Springer und Turm zugleich an. [%cal Ge5e8,Ge5e4,Ge5h8] [%hint Schlag mit Schach.] }
+2. Nc3 { Sc3 deckt e4. Anders als bei Sf3 bleibt der f-Bauer frei für den Hebel f4. [%cal Gc3e4,Gf2f4] [%hint Welcher Springer deckt e4 und lässt den f-Bauern laufen?] }
+2... Nf6 { Schwarz greift e4 an und hält ...d5 bereit, seine beste Antwort im Zentrum. [%cal Rf6e4,Rd7d5] }
+3. Bc4 { Der Läufer zielt auf f7 und bremst ...d5. Der Hebel f4 kann warten. [%cal Gc4f7,Gc4d5] [%hint Welches schwarze Feld schützt nur der König? Ziele darauf.] }
+( 3. f4 { Auch gut: Das ist das Wiener Gambit, ein eigenes Opening mit scharfem Spiel. [%cal Gf4e5] } )
+3... Nxe4 { Schwarz nimmt den Bauern: Auf 4.Sxe4 holt ...d5 mit Gabel die Figur zurück. [%cal Rd7d5] }
+4. Qh5 { Nicht zurücknehmen, sondern drohen: Dxf7 wäre matt. Nebenbei hängt auch e5. [%cal Gh5f7,Gh5e5] [%hint Kannst du etwas Größeres drohen, als den Springer zurückzunehmen?] }
+( 4. Nxe4? { 4...d5 gabelt Läufer und Springer, und dein Vorteil ist weg. Droh mit 4.Dh5 Matt. [%csl Rc4,Re4] } )
+( 4. Bxf7+?! { 4...Kxf7 5.Sxe4 d5: Schwarz bekommt die Mitte, und dein Angriff verpufft. [%cal Rd7d5] } )
+4... g6 { Ein Fehler: g6 jagt die Dame, aber der Bauer e5 fällt mit Schach. [%cal Rg6h5] }
+( 4... Nxc3?? { Damit fehlt der Schutz von f7: 5.Dxf7 matt. [%cal Gh5f7] } )
+( 4... Qf6?? { 5.Sxe4 gewinnt eine Figur und greift die Dame an. [%cal Gc3e4] } )
+( 4... d5? { 5.Lxd5 nimmt den Bauern, greift den Se4 an und hält die Mattdrohung. [%cal Gc4d5,Gh5f7] } )
+5. Qxe5+ { Mit Schach trifft die Dame zugleich den Se4 und den Th8. [%cal Ge5e8,Ge5e4,Ge5h8] [%hint Welcher Bauer fällt mit Schach?] }
 5... Qe7 { Schwarz bietet den Damentausch an. [%cal Re7e5] }
-6. Qxe7+ { Nach dem Tausch ist der Se4 ungedeckt. [%cal Ge5e7] [%hint Tausche die Damen.] }
-( 6. Qxh8 { Gewinnt auch, aber 6...Sxc3+ 7.Kf1 wird unübersichtlich. [%cal Re4c3] } )
+6. Qxe7+ { Tausch die Damen: Danach hat der Se4 keinen Verteidiger mehr. [%cal Ge5e7] [%hint Was bleibt vom Se4 ohne die Damen?] }
+( 6. Qxh8? { Holt den Turm, verpasst aber mehr: 6...Sxc3+ gibt Abzugsschach und Gegenspiel. [%cal Re4c3] } )
 6... Bxe7 { Schwarz nimmt zurück. [%cal Rf8e7] }
-7. Nxe4 { Du hast eine Figur mehr. [%cal Gc3e4] [%hint Hol dir den Springer.] }
-7... d5 { Die Gabel kommt zu spät. [%cal Rd5c4,Rd5e4] }
-8. Bxd5 { Der Bauer war ungedeckt: Figur und Bauer mehr. [%cal Gc4d5] [%hint Schlag den Gabelbauern.] }
+7. Nxe4 { Jetzt kassierst du den Springer: eine ganze Figur mehr. [%cal Gc3e4] [%hint Welche schwarze Figur ist ungedeckt?] }
+7... d5 { Die Gabel kommt zu spät, denn dein Läufer kann selbst schlagen. [%cal Rd5c4,Rd5e4] }
+8. Bxd5 { Der Läufer schlägt den Gabelbauern: Figur und Bauer mehr. [%cal Gc4d5] [%hint Wie löst du die Gabel mit Gewinn?] }
 *

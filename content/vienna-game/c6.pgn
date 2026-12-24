@@ -3,21 +3,23 @@
 
 1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
 1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nc3 { Der Springer deckt e4, und dein f-Bauer bleibt frei. [%cal Gc3e4,Gf2f4] [%hint Entwickle den Damenspringer.] }
-2... Nf6 { Schwarz entwickelt und greift e4 an. [%cal Rf6e4] }
-3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
-3... c6 { Schwarz will ...d5 mit Tempo spielen. [%cal Rc6d5] }
-4. Nf3 { Du greifst e5 an, denn der c6-Bauer nimmt dem Sb8 das Feld. [%cal Gf3e5] [%hint Entwickle mit Angriff auf e5.] }
+2. Nc3 { Sc3 deckt e4. Anders als bei Sf3 bleibt der f-Bauer frei für den Hebel f4. [%cal Gc3e4,Gf2f4] [%hint Welcher Springer deckt e4 und lässt den f-Bauern laufen?] }
+2... Nf6 { Schwarz greift e4 an und hält ...d5 bereit, seine beste Antwort im Zentrum. [%cal Rf6e4,Rd7d5] }
+3. Bc4 { Der Läufer zielt auf f7 und bremst ...d5. Der Hebel f4 kann warten. [%cal Gc4f7,Gc4d5] [%hint Welches schwarze Feld schützt nur der König? Ziele darauf.] }
+( 3. f4 { Auch gut: Das ist das Wiener Gambit, ein eigenes Opening mit scharfem Spiel. [%cal Gf4e5] } )
+3... c6 { Schwarz bereitet ...d5 vor und will deinen Läufer von f7 verdrängen. [%cal Rd7d5] }
+4. Nf3 { Der c6-Bauer nimmt dem Sb8 das Feld, darum ist e5 schwer zu decken. [%cal Gf3e5] [%hint Welcher Bauer hat jetzt kaum noch Verteidiger?] }
 4... d5 { Schwarz greift Läufer und Mitte an. [%cal Rd5c4] }
-5. exd5 { Du öffnest die Mitte. [%cal Ge4d5] [%hint Schlag in der Mitte.] }
-5... cxd5 { Der Bauer greift den Läufer an. [%cal Rd5c4] }
-6. Bb5+ { Du rettest den Läufer mit Schach. [%cal Gb5e8] [%hint Rette den Läufer mit Tempo.] }
+5. exd5 { Tausch in der Mitte, dann wartet ein Schach auf b5. [%cal Ge4d5] [%hint Wie antwortest du auf den Angriff in der Mitte?] }
+( 5. Bb3 { Auch gut: Der Läufer zielt weiter auf f7, und e5 hängt. [%cal Gb3f7] } )
+5... cxd5 { Der Bauer greift den Läufer an. Stärker wäre ...e4 gegen deinen Springer. [%cal Rd5c4] }
+6. Bb5+ { Du rettest den Läufer mit Schach und gewinnst Zeit für e5. [%cal Gb5e8] [%hint Rette den Läufer mit Tempo.] }
 ( 6. Bb3?! { 6...e4 vertreibt deinen Springer. Gib zuerst Schach mit 6.Lb5+. [%cal Re5e4] } )
 6... Bd7 { Schwarz stellt den Läufer dazwischen. [%cal Rd7b5] }
-7. Nxe5 { Der Bauer e5 ist ungedeckt. [%cal Gf3e5] [%hint Nimm den ungedeckten Bauern.] }
-( 7. Bxd7+? { 7...Sbxd7 deckt e5, und dein Vorteil ist weg. Nimm zuerst mit 7.Sxe5. [%cal Rb8d7] } )
+7. Nxe5 { e5 hat keinen Verteidiger. Nimm ihn, bevor du auf d7 tauschst. [%cal Gf3e5] [%hint Welcher Bauer ist jetzt ohne Schutz?] }
+( 7. Bxd7+? { 7...Sbxd7 deckt e5, und dein Vorteil ist weg. [%cal Rb8d7] } )
 7... Bxb5 { Schwarz tauscht. [%cal Rd7b5] }
-8. Nxb5 { Der Springer nimmt zurück und zielt auf c7. [%cal Gb5c7] [%hint Nimm zurück.] }
+8. Nxb5 { Der Springer nimmt zurück und schaut nach c7. [%cal Gb5c7] [%hint Wie holst du die Figur zurück?] }
 8... Bc5 { Schwarz entwickelt und zielt auf f2. [%cal Rc5f2] }
-9. O-O { Du hast einen Bauern mehr und einen sicheren König. [%cal Gf1e1] [%hint Bring den König in Sicherheit.] }
+9. O-O { Du hast einen Bauern mehr und einen sicheren König, als Nächstes folgt d4. [%cal Gd2d4] [%hint Sichere den Mehrbauern. Was fehlt deinem König?] }
 *

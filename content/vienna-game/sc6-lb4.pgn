@@ -3,20 +3,24 @@
 
 1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
 1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nc3 { Der Springer deckt e4, und dein f-Bauer bleibt frei. [%cal Gc3e4,Gf2f4] [%hint Entwickle den Damenspringer.] }
-2... Nf6 { Schwarz entwickelt und greift e4 an. [%cal Rf6e4] }
-3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
-3... Nc6 { Schwarz deckt e5 und entwickelt. [%cal Rc6e5] }
-4. d3 { Du deckst e4 und öffnest dem Lc1 den Weg. [%cal Gd3e4] [%hint Decke den Königsbauern.] }
-4... Bb4 { Schwarz fesselt den Sc3. [%cal Rb4c3] }
-5. Ne2 { Der zweite Springer deckt den Sc3. [%cal Ge2c3] [%hint Decke den gefesselten Springer.] }
-5... d5 { Schwarz öffnet die Mitte. [%cal Rd5c4,Rd5e4] }
-6. exd5 { Du nimmst, und Schwarz muss mit dem Springer zurück. [%cal Ge4d5] [%hint Schlag in der Mitte.] }
-6... Nxd5 { Der Springer steht in der Mitte, aber nur die Dame deckt ihn. [%cal Rd8d5] }
-7. O-O { Die Fesselung ist weg, jetzt greifst du d5 zweimal an. [%cal Gc3d5,Gc4d5] [%hint Bring den König in Sicherheit.] }
+2. Nc3 { Sc3 deckt e4. Anders als bei Sf3 bleibt der f-Bauer frei für den Hebel f4. [%cal Gc3e4,Gf2f4] [%hint Welcher Springer deckt e4 und lässt den f-Bauern laufen?] }
+2... Nf6 { Schwarz greift e4 an und hält ...d5 bereit, seine beste Antwort im Zentrum. [%cal Rf6e4,Rd7d5] }
+3. Bc4 { Der Läufer zielt auf f7 und bremst ...d5. Der Hebel f4 kann warten. [%cal Gc4f7,Gc4d5] [%hint Welches schwarze Feld schützt nur der König? Ziele darauf.] }
+( 3. f4 { Auch gut: Das ist das Wiener Gambit, ein eigenes Opening mit scharfem Spiel. [%cal Gf4e5] } )
+3... Nc6 { Schwarz deckt e5 und kann mit ...Sa5 deinen Läufer jagen. [%cal Rc6e5,Rc6a5] }
+4. d3 { Warum nicht sofort f4? Wegen 4...Sxe4. Erst deckt d3 den Bauern e4. [%cal Gd3e4] [%hint Was muss gedeckt sein, bevor der f-Bauer losläuft?] }
+( 4. f4?! { 4...Sxe4 nimmt den Bauern. Decke e4 zuerst mit 4.d3. [%cal Rf6e4] } )
+4... Bb4 { Schwarz fesselt den Sc3 an deinen König, damit ...d5 folgen kann. [%cal Rb4c3,Rd7d5] }
+5. Ne2 { Der zweite Springer deckt c3, und dein f-Bauer bleibt frei für f4. [%cal Ge2c3] [%hint Wie deckst du c3, ohne den f-Bauern zu blockieren?] }
+( 5. Nf3 { Auch gut, aber dann steht der Springer vor deinem f-Bauern. } )
+5... d5 { Schwarz sprengt die Mitte, solange dein Sc3 gefesselt ist. [%cal Rd5c4,Rd5e4] }
+6. exd5 { Nimm den Bauern, so muss Schwarz mit dem Springer zurückschlagen. [%cal Ge4d5] [%hint Wie antwortest du auf den Schlag in der Mitte?] }
+6... Nxd5 { Der Springer steht in der Mitte, gedeckt nur von der Dame. [%cal Rd8d5] }
+7. O-O { Die Rochade löst die Fesselung: Jetzt greifen Sc3 und Lc4 den Sd5 an. [%cal Gc3d5,Gc4d5] [%hint Welcher Zug befreit den Sc3?] }
 7... Be6 { Der Läufer deckt d5. [%cal Re6d5] }
-( 7... O-O? { 8.Sxd5 gewinnt eine Figur, denn auf 8...Dxd5 folgt 9.Lxd5. [%cal Gc3d5] } )
-8. Bxd5 { Du tauschst den starken Springer. [%cal Gc4d5] [%hint Nimm den Springer in der Mitte.] }
+( 7... O-O?? { 8.Sxd5 gewinnt Material: Auf 8...Dxd5 folgt 9.Lxd5, und die Dame fällt. [%cal Gc3d5] } )
+8. Bxd5 { Tausch den starken Springer, dann kommt f4 ohne Störung. [%cal Gc4d5] [%hint Welche schwarze Figur beherrscht die Mitte?] }
 8... Bxd5 { Der Läufer nimmt zurück. [%cal Re6d5] }
-9. f4 { Der Hebel greift e5 an und öffnet die f-Linie. [%cal Gf4e5,Gf1f7] [%hint Greif e5 mit dem f-Bauern an.] }
+9. f4 { Jetzt der Hebel: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5,Gf1f4] [%hint Die Fesselung ist weg. Welcher Stoß war der Plan?] }
+( 9. Nxd5 { Spielbar, aber etwas ungenauer: 9...Dxd5 bringt die schwarze Dame in die Mitte. } )
 *

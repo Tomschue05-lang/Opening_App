@@ -3,26 +3,30 @@
 
 1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
 1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nc3 { Der Springer deckt e4, und dein f-Bauer bleibt frei. [%cal Gc3e4,Gf2f4] [%hint Entwickle den Damenspringer.] }
-2... Nf6 { Schwarz entwickelt und greift e4 an. [%cal Rf6e4] }
-3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
-3... Nxe4 { Schwarz nimmt den Bauern und hofft auf 4.Sxe4 d5. [%cal Rf6e4] }
-4. Qh5 { Du drohst Dxf7 matt und greifst e5 an. [%cal Gh5f7,Gh5e5] [%hint Drohe Matt, statt gleich zurückzunehmen.] }
-( 4. Nxe4 { Spielbar, aber 4...d5 gabelt Läufer und Springer, und Schwarz steht bequem. [%cal Rd7d5] } )
-4... Nd6 { Der einzige gute Zug: Er deckt f7 und greift den Lc4 an. [%cal Rd6f7,Rd6c4] }
-( 4... Nxc3? { Du setzt sofort matt: 5.Dxf7 matt. [%cal Gh5f7] } )
-( 4... Qf6? { 5.Sxe4 gewinnt eine Figur und greift die Dame an. [%cal Gc3e4] } )
-( 4... d5? { 5.Lxd5 gewinnt den Bauern zurück und hält die Mattdrohung. [%cal Gc4d5] } )
-5. Bb3 { Der Läufer bleibt auf der Diagonale nach f7. [%cal Gb3f7] [%hint Rette den Läufer, aber behalte f7 im Blick.] }
-( 5. Qxe5+ { Solide: 5...De7 6.Dxe7+ Lxe7 7.Lb3 gibt ein ruhiges Endspiel. [%cal Gh5e5] } )
-5... Qf6 { Der häufigste Fehler hier: Die Dame läuft in Sd5 hinein. [%cal Rf6f7] }
-6. Nd5 { Du greifst die Dame und c7 an. [%cal Gd5f6,Gd5c7] [%hint Greif die Dame mit dem Springer an.] }
-( 6. Nf3?! { 6...Df5 tauscht die Damen, und dein Angriff ist weg. Spiel sofort 6.Sd5. [%cal Rf6f5] } )
-6... Qg6 { Schwarz bietet den Damentausch an. [%cal Rg6h5] }
-7. Qxg6 { Nach dem Tausch kommt die Gabel auf c7. [%cal Gh5g6] [%hint Tausche zuerst die Damen.] }
-( 7. Qxe5+? { 7...Kd8 deckt c7 und bringt Schwarz zurück ins Spiel. Tausche mit 7.Dxg6. [%cal Re8d8] } )
+2. Nc3 { Sc3 deckt e4. Anders als bei Sf3 bleibt der f-Bauer frei für den Hebel f4. [%cal Gc3e4,Gf2f4] [%hint Welcher Springer deckt e4 und lässt den f-Bauern laufen?] }
+2... Nf6 { Schwarz greift e4 an und hält ...d5 bereit, seine beste Antwort im Zentrum. [%cal Rf6e4,Rd7d5] }
+3. Bc4 { Der Läufer zielt auf f7 und bremst ...d5. Der Hebel f4 kann warten. [%cal Gc4f7,Gc4d5] [%hint Welches schwarze Feld schützt nur der König? Ziele darauf.] }
+( 3. f4 { Auch gut: Das ist das Wiener Gambit, ein eigenes Opening mit scharfem Spiel. [%cal Gf4e5] } )
+3... Nxe4 { Schwarz nimmt den Bauern: Auf 4.Sxe4 holt ...d5 mit Gabel die Figur zurück. [%cal Rd7d5] }
+4. Qh5 { Nicht zurücknehmen, sondern drohen: Dxf7 wäre matt. Nebenbei hängt auch e5. [%cal Gh5f7,Gh5e5] [%hint Kannst du etwas Größeres drohen, als den Springer zurückzunehmen?] }
+( 4. Nxe4? { 4...d5 gabelt Läufer und Springer, und dein Vorteil ist weg. Droh mit 4.Dh5 Matt. [%csl Rc4,Re4] } )
+( 4. Bxf7+?! { 4...Kxf7 5.Sxe4 d5: Schwarz bekommt die Mitte, und dein Angriff verpufft. [%cal Rd7d5] } )
+4... Nd6 { Der einzige gute Zug: Der Springer deckt f7 und greift den Lc4 an. [%cal Rd6f7,Rd6c4] }
+( 4... Nxc3?? { Damit fehlt der Schutz von f7: 5.Dxf7 matt. [%cal Gh5f7] } )
+( 4... Qf6?? { 5.Sxe4 gewinnt eine Figur und greift die Dame an. [%cal Gc3e4] } )
+( 4... d5? { 5.Lxd5 nimmt den Bauern, greift den Se4 an und hält die Mattdrohung. [%cal Gc4d5,Gh5f7] } )
+5. Bb3 { Der Läufer weicht aus und zielt weiter auf f7. Dein Angriff läuft weiter. [%cal Gb3f7] [%hint Wohin weicht der Läufer, ohne f7 aus den Augen zu lassen?] }
+( 5. Qxe5+ { Auch gut: 5...De7 6.Dxe7+ Lxe7 führt in ein ruhiges, ausgeglichenes Endspiel. [%cal Gh5e5] } )
+5... Qf6 { Die Dame deckt e5 und g7, übersieht aber die Gabel auf c7. [%cal Rf6e5,Rf6g7] }
+( 5... Qe7?? { 6.Sd5 vertreibt die Dame, danach fällt e5 mit Schach. [%cal Gc3d5] } )
+( 5... g6?? { 6.Dxe5+ holt den Bauern mit Schach zurück und greift den Th8 an. [%cal Gh5e5] } )
+6. Nd5 { Sd5 greift die Dame an und droht zugleich Sxc7+. [%cal Gd5f6,Gd5c7] [%hint Welches Feld greift die Dame und c7 zugleich an?] }
+( 6. Nf3?? { 6...Df5 tauscht die Damen, und fast dein ganzer Vorteil ist weg. [%cal Rf6f5] } )
+6... Qg6 { Schwarz bietet den Damentausch an und hofft auf Entlastung. [%cal Rg6h5] }
+7. Qxg6 { Tausch ruhig: Ohne Damen bleibt c7 schwach, und die Gabel kommt. [%cal Gh5g6] [%hint Was passiert mit c7, wenn die Damen weg sind?] }
+( 7. Qxe5+?? { 7...Kd8 deckt c7, und der Großteil deines Vorteils ist weg. [%cal Re8d8] } )
 7... hxg6 { Schwarz nimmt zurück. [%cal Rh7g6] }
-8. Nxc7+ { Die Gabel trifft König und Turm. [%cal Gc7e8,Gc7a8] [%hint Such die Gabel.] }
+8. Nxc7+ { Die Gabel trifft König und Turm. Genau dafür war Sd5 da. [%cal Gc7e8,Gc7a8] [%hint Welcher Sprung trifft König und Turm zugleich?] }
 8... Kd8 { Der König greift den Springer an. [%cal Rd8c7] }
-9. Nxa8 { Du gewinnst den Turm, auch wenn der Springer dort kaum wegkommt. [%cal Gc7a8] [%hint Hol dir den Turm.] }
+9. Nxa8 { Du gewinnst den Turm. Auch wenn der Springer gefangen wird, bleibst du vorn. [%cal Gc7a8] [%hint Was war der Preis der Gabel? Hol ihn dir.] }
 *

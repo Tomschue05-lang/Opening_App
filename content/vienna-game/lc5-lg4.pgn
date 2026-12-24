@@ -3,21 +3,27 @@
 
 1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
 1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nc3 { Der Springer deckt e4, und dein f-Bauer bleibt frei. [%cal Gc3e4,Gf2f4] [%hint Entwickle den Damenspringer.] }
-2... Nf6 { Schwarz entwickelt und greift e4 an. [%cal Rf6e4] }
-3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
-3... Nc6 { Schwarz deckt e5 und entwickelt. [%cal Rc6e5] }
-4. d3 { Du deckst e4 und öffnest dem Lc1 den Weg. [%cal Gd3e4] [%hint Decke den Königsbauern.] }
-4... Bc5 { Der Läufer zielt auf f2 und verhindert deine Rochade nach f4. [%cal Rc5g1] }
-5. f4 { Der Wiener Hebel: Du greifst e5 an, bevor der Springer f3 besetzt. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
-( 5. Nge2?! { 5...Sg4 greift f2 zweimal an. Spiel 5.f4. [%cal Rf6g4] } )
-5... d6 { Schwarz deckt e5. [%cal Rd6e5] }
-6. Nf3 { Der Springer greift e5 an und deckt h4. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
-6... Bg4 { Schwarz fesselt den Sf3. [%cal Rg4f3] }
-7. Na4 { Du tauschst den Läufer, der deine Rochade verhindert. [%cal Ga4c5] [%hint Greif den Läufer an, der g1 kontrolliert.] }
-( 7. fxe5?! { 7...Sxe5 greift den gefesselten Sf3 noch einmal an. Tausche zuerst mit 7.Sa4 den Lc5. [%cal Rc6e5] } )
-7... Bb6 { Der Läufer bleibt auf der Diagonale. [%cal Rb6g1] }
-8. Nxb6 { Jetzt ist der Weg für die Rochade frei. [%cal Ga4b6] [%hint Tausche den Läufer.] }
+2. Nc3 { Sc3 deckt e4. Anders als bei Sf3 bleibt der f-Bauer frei für den Hebel f4. [%cal Gc3e4,Gf2f4] [%hint Welcher Springer deckt e4 und lässt den f-Bauern laufen?] }
+2... Nf6 { Schwarz greift e4 an und hält ...d5 bereit, seine beste Antwort im Zentrum. [%cal Rf6e4,Rd7d5] }
+3. Bc4 { Der Läufer zielt auf f7 und bremst ...d5. Der Hebel f4 kann warten. [%cal Gc4f7,Gc4d5] [%hint Welches schwarze Feld schützt nur der König? Ziele darauf.] }
+( 3. f4 { Auch gut: Das ist das Wiener Gambit, ein eigenes Opening mit scharfem Spiel. [%cal Gf4e5] } )
+3... Nc6 { Schwarz deckt e5 und kann mit ...Sa5 deinen Läufer jagen. [%cal Rc6e5,Rc6a5] }
+4. d3 { Warum nicht sofort f4? Wegen 4...Sxe4. Erst deckt d3 den Bauern e4. [%cal Gd3e4] [%hint Was muss gedeckt sein, bevor der f-Bauer losläuft?] }
+( 4. f4?! { 4...Sxe4 nimmt den Bauern. Decke e4 zuerst mit 4.d3. [%cal Rf6e4] } )
+4... Bc5 { Der Läufer zielt auf f2 und stört nach f4 deine kurze Rochade. [%cal Rc5f2] }
+5. f4 { Jetzt, bevor der Springer auf f3 steht: f4 greift e5 an. [%cal Gf4e5] [%hint Welcher Stoß greift e5 an, solange der f-Bauer frei ist?] }
+( 5. Nge2? { 5...Sg4 greift f2 zweimal an, mit Springer und Läufer. [%cal Rf6g4,Rc5f2] } )
+( 5. Nf3 { Auch gut, aber dann steht der Springer vor deinem f-Bauern. } )
+5... d6 { Schwarz deckt e5 und hält die Mitte fest. [%cal Rd6e5] }
+6. Nf3 { Der Springer greift e5 noch einmal an und verhindert ...Dh4+. [%cal Gf3e5,Gf3h4] [%hint Wie verstärkst du den Druck auf e5 und deckst h4?] }
+6... Bg4 { Schwarz fesselt den Sf3 an die Dame und will ...Sd4 nutzen. [%cal Rg4f3,Rc6d4] }
+7. Na4 { Sa4 jagt den Lc5. Ohne ihn kannst du kurz rochieren. [%cal Ga4c5] [%hint Welche schwarze Figur verhindert deine Rochade?] }
+( 7. fxe5? { 7...Sxe5 greift den gefesselten Sf3 ein zweites Mal an. [%cal Rc6e5] } )
+( 7. h3?! { 7...Lxf3 8.Dxf3, und der Lc5 stört deine Rochade weiter. Erst Sa4. [%cal Rg4f3] } )
+7... Bb6 { Der Läufer weicht aus und behält die Diagonale. [%cal Rb6f2] }
+8. Nxb6 { Jetzt ist der Störenfried weg. Genau dafür ging der Springer nach a4. [%cal Ga4b6] [%hint Wofür stand der Springer am Rand?] }
+( 8. h3 { Auch gut: Du fragst zuerst den Lg4. [%cal Gh3g4] } )
 8... axb6 { Schwarz öffnet die a-Linie. [%cal Ra8a2] }
-9. c3 { Du nimmst dem Sc6 das Feld d4. [%cal Gc3d4] [%hint Sichere d4 mit einem kleinen Bauernzug.] }
+9. c3 { c3 nimmt dem Sc6 das Feld d4, damit die Fesselung harmlos bleibt. [%cal Gc3d4] [%hint Welches Feld will der Sc6 gegen deinen Sf3 nutzen?] }
+( 9. O-O { Spielbar, aber etwas ungenauer: 9.c3 nimmt zuerst dem Sc6 das Feld d4. [%csl Gd4] } )
 *

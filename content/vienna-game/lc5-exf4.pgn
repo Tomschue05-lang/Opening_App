@@ -3,19 +3,22 @@
 
 1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
 1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nc3 { Der Springer deckt e4, und dein f-Bauer bleibt frei. [%cal Gc3e4,Gf2f4] [%hint Entwickle den Damenspringer.] }
-2... Nf6 { Schwarz entwickelt und greift e4 an. [%cal Rf6e4] }
-3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
-3... Bc5 { Der Läufer zielt auf f2. [%cal Rc5f2] }
-4. d3 { Du deckst e4 und öffnest dem Lc1 den Weg. [%cal Gd3e4] [%hint Decke den Königsbauern.] }
+2. Nc3 { Sc3 deckt e4. Anders als bei Sf3 bleibt der f-Bauer frei für den Hebel f4. [%cal Gc3e4,Gf2f4] [%hint Welcher Springer deckt e4 und lässt den f-Bauern laufen?] }
+2... Nf6 { Schwarz greift e4 an und hält ...d5 bereit, seine beste Antwort im Zentrum. [%cal Rf6e4,Rd7d5] }
+3. Bc4 { Der Läufer zielt auf f7 und bremst ...d5. Der Hebel f4 kann warten. [%cal Gc4f7,Gc4d5] [%hint Welches schwarze Feld schützt nur der König? Ziele darauf.] }
+( 3. f4 { Auch gut: Das ist das Wiener Gambit, ein eigenes Opening mit scharfem Spiel. [%cal Gf4e5] } )
+3... Bc5 { Der Läufer zielt auf f2. Nach f4 reicht seine Diagonale bis g1. [%cal Rc5f2] }
+4. d3 { d3 deckt e4 und öffnet den Lc1, danach kann f4 kommen. [%cal Gd3e4] [%hint Was brauchst du, bevor der f-Bauer losläuft?] }
 4... d6 { Schwarz deckt e5 und öffnet dem Lc8 den Weg. [%cal Rc8g4] }
-5. f4 { Der Wiener Hebel greift e5 an. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
-5... exf4 { Schwarz gibt die Mitte auf. [%cal Re5f4] }
-6. Bxf4 { Du entwickelst und hast die halb offene f-Linie. [%cal Gc1f4] [%hint Nimm mit dem Läufer zurück.] }
+5. f4 { Der Hebel kommt trotz Lc5: Nimmt Schwarz, gehört dir die f-Linie. [%cal Gf4e5] [%hint Welcher Stoß greift e5 an?] }
+( 5. Na4 { Auch gut: Du tauschst zuerst den Lc5. [%cal Ga4c5] } )
+5... exf4 { Schwarz gibt die Mitte auf und hofft auf freie Figuren. [%cal Re5f4] }
+6. Bxf4 { Der Läufer kommt ins Spiel, und dein Turm bekommt die halb offene f-Linie. [%cal Gc1f4] [%hint Mit welcher Figur holst du den Bauern und entwickelst zugleich?] }
 6... O-O { Schwarz bringt den König in Sicherheit. }
 ( 6... Ng4? { 7.d4 greift den Lc5 an, und du hast die ganze Mitte. [%cal Gd3d4] } )
-7. Nf3 { Der Springer deckt d4 und h4. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
-( 7. Qf3?! { 7...Sc6 8.Sge2 Se5 gabelt Dame und Läufer. Entwickle mit 7.Sf3. [%cal Rb8c6] } )
-7... Nc6 { Schwarz kontrolliert d4. [%cal Rc6d4] }
-8. Qd2 { Du bereitest die lange Rochade vor. [%cal Ge1c1] [%hint Mach den Weg für die lange Rochade frei.] }
+7. Nf3 { Der Springer deckt h4 und d4, damit kein ...Dh4+ kommt. [%cal Gf3d4,Gf3h4] [%hint Welche Figur sichert h4?] }
+( 7. Qf3?! { 7...Sc6 8.Sge2 Se5 gabelt Dame und Läufer. [%cal Rb8c6] } )
+7... Nc6 { Schwarz kämpft um d4. [%cal Rc6d4] }
+8. Qd2 { Lange Rochade: So entkommt dein König der Diagonale des Lc5. [%cal Ge1c1] [%hint Wo steht dein König sicherer als auf der g1-Seite?] }
+( 8. Na4 { Auch gut: Du tauschst den Lc5. [%cal Ga4c5] } )
 *

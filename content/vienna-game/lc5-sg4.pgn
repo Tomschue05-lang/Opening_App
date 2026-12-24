@@ -3,21 +3,23 @@
 
 1. e4 { Du besetzt die Mitte und öffnest dem Lf1 den Weg. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
 1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
-2. Nc3 { Der Springer deckt e4, und dein f-Bauer bleibt frei. [%cal Gc3e4,Gf2f4] [%hint Entwickle den Damenspringer.] }
-2... Nf6 { Schwarz entwickelt und greift e4 an. [%cal Rf6e4] }
-3. Bc4 { Der Läufer zielt auf f7, den schwächsten Punkt. [%cal Gc4f7] [%hint Richte den Läufer auf f7.] }
-3... Bc5 { Der Läufer zielt auf f2. [%cal Rc5f2] }
-4. d3 { Du deckst e4 und öffnest dem Lc1 den Weg. [%cal Gd3e4] [%hint Decke den Königsbauern.] }
+2. Nc3 { Sc3 deckt e4. Anders als bei Sf3 bleibt der f-Bauer frei für den Hebel f4. [%cal Gc3e4,Gf2f4] [%hint Welcher Springer deckt e4 und lässt den f-Bauern laufen?] }
+2... Nf6 { Schwarz greift e4 an und hält ...d5 bereit, seine beste Antwort im Zentrum. [%cal Rf6e4,Rd7d5] }
+3. Bc4 { Der Läufer zielt auf f7 und bremst ...d5. Der Hebel f4 kann warten. [%cal Gc4f7,Gc4d5] [%hint Welches schwarze Feld schützt nur der König? Ziele darauf.] }
+( 3. f4 { Auch gut: Das ist das Wiener Gambit, ein eigenes Opening mit scharfem Spiel. [%cal Gf4e5] } )
+3... Bc5 { Der Läufer zielt auf f2. Nach f4 reicht seine Diagonale bis g1. [%cal Rc5f2] }
+4. d3 { d3 deckt e4 und öffnet den Lc1, danach kann f4 kommen. [%cal Gd3e4] [%hint Was brauchst du, bevor der f-Bauer losläuft?] }
 4... d6 { Schwarz deckt e5 und öffnet dem Lc8 den Weg. [%cal Rc8g4] }
-5. f4 { Der Wiener Hebel greift e5 an. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
-5... Ng4 { Schwarz droht ...Sf2 mit Gabel auf Dame und Turm. [%cal Rg4f2] }
-6. f5 { Du sperrst den Lc8 aus und bereitest Dh5 vor. [%cal Gf4f5] [%hint Schieb den f-Bauern weiter.] }
-( 6. Nh3? { 6...Dh4+ jagt deinen König in die Mitte. Spiel 6.f5 und lass die Gabel zu. [%cal Rd8h4] } )
+5. f4 { Der Hebel kommt trotz Lc5: Nimmt Schwarz, gehört dir die f-Linie. [%cal Gf4e5] [%hint Welcher Stoß greift e5 an?] }
+( 5. Na4 { Auch gut: Du tauschst zuerst den Lc5. [%cal Ga4c5] } )
+5... Ng4 { Schwarz droht ...Sf2 mit Gabel, gedeckt vom Lc5. [%cal Rg4f2,Rc5f2] }
+6. f5 { Lass die Gabel zu: f5 sperrt den Lc8 aus, und die Dame will nach h5. [%cal Gf4f5] [%hint Kannst du angreifen, statt f2 zu decken?] }
+( 6. Nh3?? { 6...Dh4+ jagt deinen König in die Mitte. [%cal Rd8h4] } )
 6... Nf2 { Schwarz gabelt Dame und Turm. [%cal Rf2d1,Rf2h1] }
-7. Qh5 { Die Dame weicht aus und droht Dxf7 matt. [%cal Gh5f7] [%hint Rette die Dame mit einer Mattdrohung.] }
+7. Qh5 { Ohne den Sg4 ist h5 frei: Die Dame weicht aus und droht Dxf7 matt. [%cal Gh5f7] [%hint Wie rettest du die Dame mit einer größeren Drohung?] }
 7... g6 { Schwarz vertreibt die Dame. [%cal Rg6h5] }
-( 7... Nxh1? { Der Turm kostet den König: 8.Dxf7 matt. [%cal Gh5f7] } )
-( 7... O-O? { 8.Lg5 greift die Dame an, und dein Angriff ist kaum zu stoppen. [%cal Gc1g5] } )
-8. Qh6 { Du drohst Dg7 gegen den Turm und Lg5 gegen die Dame. [%cal Gh6g7,Gc1g5] [%hint Dring mit der Dame ein.] }
-( 8. fxg6 { Spielbar, aber 8...fxg6 öffnet Schwarz die f-Linie. Stärker ist 8.Dh6. [%cal Rf7g6] } )
+( 7... Nxh1?? { Der Turm kostet den König: 8.Dxf7 matt. [%cal Gh5f7] } )
+( 7... O-O?? { 8.Lg5 greift die Dame an, und dein Angriff ist kaum zu stoppen. [%cal Gc1g5] } )
+8. Qh6 { Die Dame dringt ein: Dg7 droht gegen den Turm, Lg5 gegen die Dame. [%cal Gh6g7,Gc1g5] [%hint Wie bleibt die Dame am König, statt nur zu flüchten?] }
+( 8. fxg6 { Spielbar, aber etwas ungenauer: 8...fxg6 öffnet Schwarz die f-Linie. [%cal Rf7g6] } )
 *
