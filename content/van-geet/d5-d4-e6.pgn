@@ -1,0 +1,21 @@
+[Event "Van Geet Opening: 2...d4 3.Sce2 e6"]
+[Result "*"]
+
+1. Nc3 { Der Van Geet: Du entwickelst zuerst den Springer und lässt deinen Plan offen. [%cal Gc3d5,Gc3e4] [%hint Entwickle den Damenspringer.] }
+1... d5 { Schwarz besetzt die Mitte. [%cal Rd5d4] }
+2. e4 { Du greifst d5 sofort an. [%cal Ge4d5] [%hint Greif d5 mit dem e-Bauern an.] }
+2... d4 { Schwarz jagt deinen Springer. [%cal Rd4c3] }
+3. Nce2 { Der Springer weicht aus und will nach g3. [%cal Ge2g3] [%hint Zieh den Springer nach e2.] }
+( 3. Nd5? { Der Springer steht dort allein, ...e5 und ...c6 fangen ihn. [%cal Re7e5] } )
+( 3. Nb5? { Mit ...a6 oder ...c6 muss der Springer weiter an den Rand. [%cal Rc7c6] } )
+3... e6 { Schwarz lässt d4 ohne Bauernstütze. [%cal Rf8c5] }
+4. Nf3 { Du greifst d4 mit beiden Springern an. [%cal Gf3d4,Ge2d4] [%hint Greif d4 mit dem Königsspringer an.] }
+4... c5 { Schwarz deckt d4. [%cal Rc5d4] }
+5. c3 { Du greifst d4 mit dem Bauern an. [%cal Gc3d4] [%hint Greif d4 mit dem c-Bauern an.] }
+5... Nc6 { Schwarz deckt d4 noch einmal. [%cal Rc6d4] }
+6. cxd4 { Du tauschst, d4 wird schwach. [%cal Gf3d4] [%hint Tausch auf d4.] }
+6... cxd4 { Schwarz nimmt zurück. [%cal Rf8c5] }
+7. Qa4 { Du fesselst den Springer c6 und greifst d4 an. [%cal Ga4c6,Ga4d4] [%hint Greif mit der Dame c6 und d4 an.] }
+7... Bc5 { Schwarz deckt d4 mit dem Läufer. [%cal Rc5d4] }
+8. b4 { Du jagst den Deckungsläufer, d4 fällt. [%cal Gb4c5] [%hint Jag den Läufer mit dem b-Bauern.] }
+*

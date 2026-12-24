@@ -1,0 +1,20 @@
+[Event "Grob Opening: 2...Sf6"]
+[Result "*"]
+
+1. g4 { Der Grob: frech und riskant. Du machst g2 für den Läufer frei. [%cal Gf1g2] [%hint Rück den g-Bauern zwei Felder vor.] }
+1... e5 { Schwarz nimmt die Mitte. [%cal Rd7d5] }
+2. Bg2 { Dein Läufer steht auf der langen Diagonale. [%cal Gg2b7] [%hint Stell den Läufer auf die lange Diagonale.] }
+2... Nf6 { Schwarz greift g4 an. [%cal Rf6g4] }
+3. g5 { Du jagst den Springer. [%cal Gg5f6] [%hint Greif den Springer mit dem g-Bauern an.] }
+3... Nh5 { Der Springer steht am Rand ohne Deckung. [%cal Rd8g5] }
+4. d4 { Du greifst e5 an und deckst g5. [%cal Gd4e5,Gc1g5] [%hint Rück den d-Bauern zwei Felder vor.] }
+( 4. Bf3? { Dann nimmt die Dame g5. [%cal Rd8g5] } )
+4... exd4 { Schwarz tauscht. [%cal Rd8g5] }
+5. Bf3 { Du greifst den Springer an. [%cal Gf3h5] [%hint Greif den Springer mit dem Läufer an.] }
+5... g6 { Schwarz deckt den Springer. [%cal Rg6h5] }
+6. Bxh5 { Du zerstörst seinen Königsflügel. [%cal Gd1d4] [%hint Tausch auf h5.] }
+6... gxh5 { Schwarz hat jetzt kaputte Bauern. [%cal Rh8g8] }
+7. Qxd4 { Du greifst den Turm h8 an. [%cal Gd4h8] [%hint Nimm auf d4.] }
+7... Rg8 { Der Turm greift g5 an. [%cal Rg8g5] }
+8. Qe4+ { Du greifst König und h7 zugleich an. [%cal Ge4e8,Ge4h7] [%hint Gib Schach auf der e-Linie.] }
+*

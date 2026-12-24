@@ -1,0 +1,19 @@
+[Event "Grob Opening: 2...Dh4"]
+[Result "*"]
+
+1. g4 { Der Grob: frech und riskant. Du machst g2 für den Läufer frei. [%cal Gf1g2] [%hint Rück den g-Bauern zwei Felder vor.] }
+1... e5 { Schwarz nimmt die Mitte. [%cal Rd7d5] }
+2. Bg2 { Dein Läufer steht auf der langen Diagonale. [%cal Gg2b7] [%hint Stell den Läufer auf die lange Diagonale.] }
+2... Qh4 { Schwarz greift f2 und g4 an. [%cal Rh4f2,Rh4g4] }
+3. h3 { Du deckst g4. [%cal Gh3g4] [%hint Deck g4 mit dem h-Bauern.] }
+3... Bc5 { Schwarz droht Matt auf f2. [%cal Rh4f2] }
+4. e3 { Du sperrst den Läufer aus. [%cal Ge3d4] [%hint Sperr den Läufer c5 mit dem e-Bauern.] }
+4... Nc6 { Schwarz entwickelt sich. [%cal Rg8e7] }
+5. Nc3 { Du entwickelst dich. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
+5... Nge7 { Schwarz nimmt der Dame das Feld e7. [%cal Re7g6] }
+6. Nf3 { Du jagst die Dame. [%cal Gf3h4] [%hint Greif die Dame mit dem Springer an.] }
+6... Qf6 { Die Dame weicht aus. [%cal Rf6f3] }
+7. Ne4 { Du greifst Dame und Läufer an. [%cal Ge4f6,Ge4c5] [%hint Greif Dame und Läufer zugleich an.] }
+7... Qg6 { Die Dame rettet sich, der Läufer nicht. [%cal Rg6e4] }
+8. Nxc5 { Du gewinnst eine Figur. [%cal Gf3h2] [%hint Nimm den Läufer.] }
+*

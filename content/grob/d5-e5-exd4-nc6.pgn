@@ -1,0 +1,19 @@
+[Event "Grob Opening: 2...e5 3.d4 exd4 4.Dxd4 Sc6"]
+[Result "*"]
+
+1. g4 { Der Grob: frech und riskant. Du machst g2 für den Läufer frei. [%cal Gf1g2] [%hint Rück den g-Bauern zwei Felder vor.] }
+1... d5 { Schwarz nimmt die Mitte und greift g4 an. [%cal Rc8g4] }
+2. Bg2 { Du lässt g4 hängen und zielst auf d5 und b7. [%cal Gg2d5,Gg2b7] [%hint Stell den Läufer auf die lange Diagonale.] }
+2... e5 { Schwarz nimmt die ganze Mitte. [%cal Rc8g4] }
+3. d4 { Du greifst die Mitte sofort an. [%cal Gd4e5] [%hint Greif e5 mit dem d-Bauern an.] }
+3... exd4 { Schwarz tauscht. [%cal Rg8f6] }
+4. Qxd4 { Deine Dame greift d5 und g7 an. [%cal Gd4d5,Gd4g7] [%hint Nimm mit der Dame.] }
+4... Nc6 { Schwarz greift die Dame an und lässt d5 hängen. [%cal Rc6d4] }
+5. Qxd5 { Du nimmst den Bauern. [%cal Gg2d5] [%hint Nimm auf d5.] }
+5... Qxd5 { Schwarz tauscht die Damen. [%cal Rc6b4] }
+6. Bxd5 { Du nimmst zurück. [%cal Gd5c6] [%hint Nimm mit dem Läufer.] }
+6... Nb4 { Schwarz greift d5 und c2 an. [%cal Rb4d5,Rb4c2] }
+7. Bb3 { Du deckst c2. [%cal Gb3c2] [%hint Deck c2 mit dem Läufer.] }
+7... Bxg4 { Schwarz holt den Bauern zurück. [%cal Rb4c2] }
+8. c3 { Du jagst den Springer, das Spiel ist gleich. [%cal Gc3b4] [%hint Greif den Springer mit dem c-Bauern an.] }
+*

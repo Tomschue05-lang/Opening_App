@@ -1,0 +1,19 @@
+[Event "Grob Opening: 2...d4"]
+[Result "*"]
+
+1. g4 { Der Grob: frech und riskant. Du machst g2 für den Läufer frei. [%cal Gf1g2] [%hint Rück den g-Bauern zwei Felder vor.] }
+1... d5 { Schwarz nimmt die Mitte und greift g4 an. [%cal Rc8g4] }
+2. Bg2 { Du lässt g4 hängen und zielst auf d5 und b7. [%cal Gg2d5,Gg2b7] [%hint Stell den Läufer auf die lange Diagonale.] }
+2... d4 { Schwarz rückt vor und öffnet dir die Diagonale. [%cal Re7e5] }
+3. c3 { Du greifst d4 an. [%cal Gc3d4] [%hint Greif d4 mit dem c-Bauern an.] }
+3... e5 { Schwarz stützt d4. [%cal Re5d4] }
+4. Qb3 { Du greifst b7 an. [%cal Gb3b7] [%hint Greif b7 mit der Dame an.] }
+4... Nc6 { Schwarz sperrt die Diagonale. [%cal Rc6a5] }
+5. Bxc6+ { Du verdoppelst seine Bauern. [%cal Gg1f3] [%hint Tausch auf c6 mit Schach.] }
+5... bxc6 { Schwarz nimmt. [%cal Rc8g4] }
+6. Nf3 { Du greifst d4 und e5 an. [%cal Gf3d4,Gf3e5] [%hint Entwickle den Königsspringer.] }
+6... Bd6 { Schwarz deckt e5. [%cal Rd6e5] }
+7. cxd4 { Du tauschst. [%cal Gf3d4] [%hint Tausch auf d4.] }
+7... exd4 { Schwarz nimmt. [%cal Rd6e5] }
+8. Nxd4 { Du holst den Bauern. [%cal Gd4c6] [%hint Nimm auf d4.] }
+*

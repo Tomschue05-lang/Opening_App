@@ -1,0 +1,20 @@
+[Event "Grob Opening: 1...h5 2.gxh5 Txh5"]
+[Result "*"]
+
+1. g4 { Der Grob: frech und riskant. Du machst g2 für den Läufer frei. [%cal Gf1g2] [%hint Rück den g-Bauern zwei Felder vor.] }
+1... h5 { Schwarz greift g4 sofort an. [%cal Rh5g4] }
+2. gxh5 { Du nimmst. [%cal Ge2e4] [%hint Nimm auf h5.] }
+2... Rxh5 { Schwarz holt den Bauern zurück, der Turm steht wackelig. [%cal Rh5h8] }
+3. e4 { Deine Dame greift den Turm an. [%cal Gd1h5] [%hint Öffne die Dame mit dem e-Bauern.] }
+( 3. Nf3? { Dann nimmt Schwarz mit ...e5 und ...d5 die Mitte. e4 greift sofort den Turm an. [%cal Rd7d5] } )
+3... Rh8 { Der Turm geht zurück. [%cal Rd7d5] }
+4. Nc3 { Du bist mit der Entwicklung vorn. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
+4... d5 { Schwarz greift die Mitte an. [%cal Rd5e4] }
+5. exd5 { Du nimmst. [%cal Gc3d5] [%hint Nimm auf d5.] }
+5... Nf6 { Schwarz greift d5 an. [%cal Rf6d5] }
+6. Bg2 { Du deckst d5. [%cal Gg2d5] [%hint Deck d5 mit dem Läufer.] }
+6... c6 { Schwarz gibt einen Bauern für Entwicklung. [%cal Rc6d5] }
+7. dxc6 { Du nimmst. [%cal Gd2d4] [%hint Nimm auf c6.] }
+7... Nxc6 { Schwarz entwickelt sich. [%cal Rc6d4] }
+8. d4 { Du hast einen Mehrbauern, aber der h-Bauer braucht Schutz. [%cal Gd4d5] [%hint Rück den d-Bauern zwei Felder vor.] }
+*

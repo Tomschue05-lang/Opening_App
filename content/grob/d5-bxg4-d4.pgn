@@ -1,0 +1,20 @@
+[Event "Grob Opening: 2...Lxg4 3.c4 d4"]
+[Result "*"]
+
+1. g4 { Der Grob: frech und riskant. Du machst g2 für den Läufer frei. [%cal Gf1g2] [%hint Rück den g-Bauern zwei Felder vor.] }
+1... d5 { Schwarz nimmt die Mitte und greift g4 an. [%cal Rc8g4] }
+2. Bg2 { Du lässt g4 hängen und zielst auf d5 und b7. [%cal Gg2d5,Gg2b7] [%hint Stell den Läufer auf die lange Diagonale.] }
+2... Bxg4 { Schwarz nimmt den Köder, jetzt fehlt die Deckung von b7. [%cal Rg4e2] }
+3. c4 { Die Idee des Grob: Du öffnest die lange Diagonale. [%cal Gc4d5,Gg2b7] [%hint Greif d5 mit dem c-Bauern an.] }
+( 3. h3? { Der Läufer weicht aus, und du hast nur einen Bauern verloren. c4 bringt Gegenspiel. [%cal Rg4h5] } )
+3... d4 { Schwarz schließt die Mitte und öffnet deine Diagonale. [%cal Re7e5] }
+4. Bxb7 { Du nimmst und greifst den Turm an. [%cal Gb7a8] [%hint Nimm auf b7.] }
+4... Nd7 { Schwarz will den Läufer fangen. [%cal Rd8b8] }
+5. Bxa8 { Du nimmst den Turm. [%cal Gf2f3] [%hint Nimm den Turm.] }
+5... Qxa8 { Die Dame greift h1 an. [%cal Ra8h1] }
+6. f3 { Du deckst h1 und greifst den Läufer an. [%cal Gf3g4] [%hint Block die Diagonale mit dem f-Bauern.] }
+6... Bf5 { Der Läufer weicht aus. [%cal Rf5b1] }
+7. d3 { Du hältst ...d3 auf. [%cal Gd3e4] [%hint Block den d-Bauern.] }
+7... e5 { Schwarz hat eine starke Mitte. [%cal Rf8b4] }
+8. Nd2 { Du entwickelst dich und behältst den Materialvorteil. [%cal Gd2e4] [%hint Entwickle den Damenspringer.] }
+*

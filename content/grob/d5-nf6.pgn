@@ -1,0 +1,20 @@
+[Event "Grob Opening: 2...Sf6 3.g5 Sg4"]
+[Result "*"]
+
+1. g4 { Der Grob: frech und riskant. Du machst g2 für den Läufer frei. [%cal Gf1g2] [%hint Rück den g-Bauern zwei Felder vor.] }
+1... d5 { Schwarz nimmt die Mitte und greift g4 an. [%cal Rc8g4] }
+2. Bg2 { Du lässt g4 hängen und zielst auf d5 und b7. [%cal Gg2d5,Gg2b7] [%hint Stell den Läufer auf die lange Diagonale.] }
+2... Nf6 { Schwarz deckt d5 und greift g4 an. [%cal Rf6g4] }
+3. g5 { Du gewinnst Zeit gegen den Springer. [%cal Gg5f6] [%hint Greif den Springer mit dem g-Bauern an.] }
+3... Ng4 { Der Springer hat hier kaum Rückwege. [%cal Rg4f2] }
+4. d4 { Du nimmst ihm das Feld e5. [%cal Gd4e5,Gh2h3] [%hint Kontrolliere e5 mit dem d-Bauern.] }
+( 4. Bxd5? { Dann nimmt die Dame d8 den Läufer. [%cal Rd8d5] } )
+4... Bf5 { Der Läufer deckt den Springer, aber der hat kein Rückzugsfeld. [%cal Rf5c2] }
+5. h3 { Der Springer ist gefangen. [%cal Gh3g4] [%hint Greif den Springer mit dem h-Bauern an.] }
+5... Nh2 { Schwarz flieht ins Leere. [%cal Rh2f3] }
+6. Rxh2 { Du nimmst die Figur. [%cal Gc2c4] [%hint Nimm den Springer.] }
+6... Nc6 { Schwarz entwickelt sich. [%cal Rc6d4] }
+7. c4 { Du greifst d5 an. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] }
+7... Qd6 { Schwarz greift h2 an. [%cal Rd6h2] }
+8. f4 { Du sperrst die Diagonale, mit einer Figur mehr. [%cal Gf4e5] [%hint Block mit dem f-Bauern.] }
+*

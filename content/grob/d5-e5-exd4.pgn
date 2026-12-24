@@ -1,0 +1,21 @@
+[Event "Grob Opening: 2...e5 3.d4 exd4 4.Dxd4 Sf6"]
+[Result "*"]
+
+1. g4 { Der Grob: frech und riskant. Du machst g2 für den Läufer frei. [%cal Gf1g2] [%hint Rück den g-Bauern zwei Felder vor.] }
+1... d5 { Schwarz nimmt die Mitte und greift g4 an. [%cal Rc8g4] }
+2. Bg2 { Du lässt g4 hängen und zielst auf d5 und b7. [%cal Gg2d5,Gg2b7] [%hint Stell den Läufer auf die lange Diagonale.] }
+2... e5 { Schwarz nimmt die ganze Mitte. [%cal Rc8g4] }
+3. d4 { Du greifst die Mitte sofort an. [%cal Gd4e5] [%hint Greif e5 mit dem d-Bauern an.] }
+3... exd4 { Schwarz tauscht. [%cal Rg8f6] }
+4. Qxd4 { Deine Dame greift d5 und g7 an. [%cal Gd4d5,Gd4g7] [%hint Nimm mit der Dame.] }
+4... Nf6 { Schwarz deckt beide Bauern und greift g4 an. [%cal Rf6g4] }
+5. g5 { Du jagst den Verteidiger. [%cal Gg5f6] [%hint Greif den Springer mit dem g-Bauern an.] }
+( 5. Qxd5? { Dann nimmt der Springer f6 die Dame. [%cal Rf6d5] } )
+5... Nc6 { Schwarz jagt zurück. [%cal Rc6d4] }
+6. Qa4 { Du fesselst den Springer c6. [%cal Ga4c6] [%hint Zieh die Dame mit Fesselung.] }
+( 6. Qd1? { Dann greift ...Se4 den Bauern g5 an. [%cal Rf6e4] } )
+6... Ne4 { Der Springer flieht in die Mitte. [%cal Re4g5] }
+7. Bxe4 { Du tauschst, danach hängt der Bauer e4. [%cal Ga4e4] [%hint Tausch auf e4.] }
+7... dxe4 { Schwarz nimmt. [%cal Rd8d1] }
+8. Qxe4+ { Du gewinnst den Bauern mit Schach. [%cal Gc1e3] [%hint Nimm auf e4 mit Schach.] }
+*

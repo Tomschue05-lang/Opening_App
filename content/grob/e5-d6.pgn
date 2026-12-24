@@ -1,0 +1,19 @@
+[Event "Grob Opening: 2...d6"]
+[Result "*"]
+
+1. g4 { Der Grob: frech und riskant. Du machst g2 für den Läufer frei. [%cal Gf1g2] [%hint Rück den g-Bauern zwei Felder vor.] }
+1... e5 { Schwarz nimmt die Mitte. [%cal Rd7d5] }
+2. Bg2 { Dein Läufer steht auf der langen Diagonale. [%cal Gg2b7] [%hint Stell den Läufer auf die lange Diagonale.] }
+2... d6 { Schwarz stützt e5 und greift g4 an. [%cal Rc8g4] }
+3. d4 { Du greifst e5 an, nach dem Tausch deckt deine Dame g4. [%cal Gd4e5] [%hint Greif e5 mit dem d-Bauern an.] }
+3... exd4 { Schwarz tauscht. [%cal Rb8c6] }
+4. Qxd4 { Deine Dame deckt g4 und greift g7 an. [%cal Gd4g7] [%hint Nimm mit der Dame.] }
+4... Nc6 { Schwarz greift die Dame an. [%cal Rc6d4] }
+5. Qa4 { Die Dame deckt g4 und fesselt c6. [%cal Ga4g4,Ga4c6] [%hint Zieh die Dame auf die vierte Reihe.] }
+5... Nf6 { Schwarz greift g4 noch einmal an. [%cal Rf6g4] }
+6. g5 { Du jagst den Springer. [%cal Gg5f6] [%hint Greif den Springer mit dem g-Bauern an.] }
+6... Nh5 { Der Springer geht an den Rand. [%cal Rh5f4] }
+7. Nc3 { Du verstärkst d5. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
+7... Bd7 { Schwarz löst die Fesselung. [%cal Rc6e5] }
+8. Nh3 { Du deckst g5 und schaust nach f4. [%cal Gh3f4] [%hint Entwickle den Königsspringer.] }
+*

@@ -1,0 +1,19 @@
+[Event "Grob Opening: 2...e5 3.d4 Sc6"]
+[Result "*"]
+
+1. g4 { Der Grob: frech und riskant. Du machst g2 für den Läufer frei. [%cal Gf1g2] [%hint Rück den g-Bauern zwei Felder vor.] }
+1... d5 { Schwarz nimmt die Mitte und greift g4 an. [%cal Rc8g4] }
+2. Bg2 { Du lässt g4 hängen und zielst auf d5 und b7. [%cal Gg2d5,Gg2b7] [%hint Stell den Läufer auf die lange Diagonale.] }
+2... e5 { Schwarz nimmt die ganze Mitte. [%cal Rc8g4] }
+3. d4 { Du greifst die Mitte sofort an. [%cal Gd4e5] [%hint Greif e5 mit dem d-Bauern an.] }
+3... Nc6 { Schwarz stützt e5. [%cal Rc6d4] }
+4. dxe5 { Du nimmst den Bauern. [%cal Gd1d5] [%hint Nimm auf e5.] }
+4... Bxg4 { Schwarz nimmt auf g4. [%cal Rc6e5] }
+5. Qxd5 { Du nimmst auf d5. [%cal Gg2d5] [%hint Nimm auf d5 mit der Dame.] }
+5... Qxd5 { Schwarz tauscht die Damen. [%cal Rg8e7] }
+6. Bxd5 { Du nimmst zurück. [%cal Gd5c6] [%hint Nimm mit dem Läufer.] }
+6... Nge7 { Schwarz greift den Läufer an. [%cal Re7d5] }
+7. Be4 { Du deckst c2 und hältst die Diagonale. [%cal Ge4c6] [%hint Zieh den Läufer nach e4.] }
+7... O-O-O { Schwarz rochiert lang. [%cal Rd8d1] }
+8. f4 { Du deckst e5 und behältst den Mehrbauern. [%cal Gf4e5] [%hint Deck e5 mit dem f-Bauern.] }
+*

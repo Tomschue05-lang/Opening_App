@@ -1,0 +1,20 @@
+[Event "Grob Opening: 1...Sf6 2.g5 Se4 3.d3 Sc5"]
+[Result "*"]
+
+1. g4 { Der Grob: frech und riskant. Du machst g2 für den Läufer frei. [%cal Gf1g2] [%hint Rück den g-Bauern zwei Felder vor.] }
+1... Nf6 { Schwarz greift g4 an. [%cal Rf6g4] }
+2. g5 { Du jagst den Springer sofort. [%cal Gg5f6] [%hint Greif den Springer mit dem g-Bauern an.] }
+2... Ne4 { Der Springer springt in deine Hälfte. [%cal Re4g5] }
+3. d3 { Du jagst ihn. [%cal Gd3e4] [%hint Greif den Springer mit dem d-Bauern an.] }
+( 3. Bg2? { Dann nimmt der Springer g5. [%cal Re4g5] } )
+3... Nc5 { Der Springer weicht aus. [%cal Rc5e6] }
+4. d4 { Du jagst ihn noch einmal. [%cal Gd4c5] [%hint Rück den d-Bauern weiter vor.] }
+4... Ne4 { Der Springer kommt zurück. [%cal Re4g5] }
+5. f3 { Du jagst ihn ein drittes Mal. [%cal Gf3e4] [%hint Greif den Springer mit dem f-Bauern an.] }
+5... Nd6 { Der Springer verstellt den d-Bauern. [%cal Rd6c4] }
+6. e4 { Du hast die ganze Mitte. [%cal Ge4e5] [%hint Rück den e-Bauern zwei Felder vor.] }
+6... e6 { Schwarz greift g5 mit der Dame an. [%cal Rd8g5] }
+7. h4 { Du deckst g5. [%cal Gh4g5] [%hint Deck g5 mit dem h-Bauern.] }
+7... b5 { Schwarz sucht Luft am Damenflügel. [%cal Rc8b7] }
+8. Nc3 { Du entwickelst dich mit großem Raumvorteil. [%cal Gc3b5] [%hint Entwickle den Damenspringer.] }
+*

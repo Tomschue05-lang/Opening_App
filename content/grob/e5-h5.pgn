@@ -1,0 +1,20 @@
+[Event "Grob Opening: 2...h5 3.gxh5 Dg5"]
+[Result "*"]
+
+1. g4 { Der Grob: frech und riskant. Du machst g2 für den Läufer frei. [%cal Gf1g2] [%hint Rück den g-Bauern zwei Felder vor.] }
+1... e5 { Schwarz nimmt die Mitte. [%cal Rd7d5] }
+2. Bg2 { Dein Läufer steht auf der langen Diagonale. [%cal Gg2b7] [%hint Stell den Läufer auf die lange Diagonale.] }
+2... h5 { Schwarz greift deinen Vorstoß an. [%cal Rh5g4] }
+3. gxh5 { Du nimmst. [%cal Gg2f3] [%hint Nimm auf h5.] }
+3... Qg5 { Schwarz greift g2 und h5 an. [%cal Rg5g2,Rg5h5] }
+4. Bf3 { Du rettest den Läufer und deckst h5. [%cal Gf3h5] [%hint Deck h5 mit dem Läufer.] }
+( 4. d4? { Dann nimmt die Dame den Läufer g2. [%cal Rg5g2] } )
+4... Qxh5 { Ein Fehler: Die Dame ist angegriffen. [%cal Rh8h5] }
+5. Bxh5 { Du nimmst die Dame. [%cal Gg1f3] [%hint Nimm die Dame.] }
+5... Rxh5 { Schwarz bekommt nur den Läufer. [%cal Re5e4] }
+6. Nf3 { Du entwickelst dich in Ruhe. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+6... e4 { Schwarz jagt den Springer. [%cal Re4f3] }
+7. Nd4 { Der Springer geht in die Mitte. [%cal Gd4f5] [%hint Zieh den Springer in die Mitte.] }
+7... Nc6 { Schwarz greift den Springer an. [%cal Rc6d4] }
+8. c3 { Du deckst d4 und hast die Dame für einen Läufer. [%cal Gc3d4] [%hint Deck den Springer mit dem c-Bauern.] }
+*

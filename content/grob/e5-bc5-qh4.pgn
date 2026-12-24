@@ -1,0 +1,20 @@
+[Event "Grob Opening: 2...Lc5 3.c4 Dh4"]
+[Result "*"]
+
+1. g4 { Der Grob: frech und riskant. Du machst g2 für den Läufer frei. [%cal Gf1g2] [%hint Rück den g-Bauern zwei Felder vor.] }
+1... e5 { Schwarz nimmt die Mitte. [%cal Rd7d5] }
+2. Bg2 { Dein Läufer steht auf der langen Diagonale. [%cal Gg2b7] [%hint Stell den Läufer auf die lange Diagonale.] }
+2... Bc5 { Schwarz zielt auf f2. [%cal Rd8h4] }
+3. c4 { Du nimmst d5 unter Kontrolle. [%cal Gc4d5] [%hint Kontrolliere d5 mit dem c-Bauern.] }
+3... Qh4 { Schwarz droht Matt auf f2. [%cal Rh4f2] }
+4. e3 { Du sperrst den Läufer aus und stoppst das Matt. [%cal Ge3d4] [%hint Sperr den Läufer c5 mit dem e-Bauern.] }
+4... Nf6 { Schwarz greift g4 an und schneidet der Dame den Rückweg ab. [%cal Rf6g4] }
+5. h3 { Du deckst g4, die Dame wird eng. [%cal Gg1f3] [%hint Deck g4 mit dem h-Bauern.] }
+( 5. Nf3? { Dann nimmt die Dame g4 mit Angriff auf g2. Deck erst g4 mit h3. [%cal Rh4g4] } )
+5... h5 { Schwarz übersieht die Gefahr. [%cal Rh5g4] }
+6. Nf3 { Die Dame ist gefangen. [%cal Gf3h4] [%hint Greif die Dame mit dem Springer an.] }
+6... hxg4 { Schwarz hofft auf Gegenspiel. [%cal Rh8h4] }
+7. Nxh4 { Du nimmst die Dame. [%cal Gg2d5] [%hint Nimm die Dame.] }
+7... d5 { Schwarz öffnet Linien. [%cal Rh8h4] }
+8. Bxd5 { Du nimmst noch einen Bauern. [%cal Gd5b7] [%hint Nimm auf d5.] }
+*
