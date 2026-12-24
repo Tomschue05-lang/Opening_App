@@ -1,18 +1,23 @@
+[Event "?"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nc3 { Du deckst e4 und hältst f4 offen. [%cal Gf2f4] [%hint Entwickle den Damenspringer.] }
-2... Nf6 { Schwarz greift e4 an, dein Sc3 deckt. }
-3. f4 { Das Wiener Gambit: Du greifst e5 an. Droht: fxe5. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
-3... Nc6 { Ungenau: Schwarz deckt e5 nur mit einer Figur. }
-4. fxe5 { Nimm den Bauern. [%hint Schlag auf e5.] }
-4... Nxe5 { Schwarz nimmt zurück, doch d4 jagt den Springer. }
-5. d4 { Mit Tempo: Der Springer muss wieder weg. [%cal Gd4e5] [%hint Greif den Springer mit einem Bauern an.] }
-5... Nc6 { Der Springer muss weichen. Droht: Lb4. [%cal Rf8b4] }
-6. e5 { Noch ein Tempo, jetzt muss der Sf6 zurück. [%cal Ge5f6] [%hint Greif auch den anderen Springer an.] }
-6... Ng8 { Der Springer muss zurück auf sein Startfeld. }
-7. Nf3 { Riesiger Entwicklungsvorsprung. [%hint Entwickle den Königsspringer.] }
-7... d5 { Schwarz kämpft um die Mitte. }
-8. Bd3 { Läufer auf die Königsdiagonale, dann rochieren. [%cal Gd3h7] [%hint Entwickle den Läufer Richtung h7.] }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer macht zwei Figuren zugleich frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. Nc3 { Erst deckst du e4. Genau deshalb kannst du später f4 spielen. [%cal Gc3e4] [%hint Welche Figur kann e4 schützen, bevor du angreifst?] }
+2... Nf6 { Schwarz greift e4 an, doch dein Sc3 ist schon da. [%cal Rf6e4] }
+3. f4 { Jetzt, weil e4 gedeckt ist: Du greifst e5 an und willst die f-Linie. [%cal Gf4e5] [%hint Greif die Mitte von Schwarz mit einem Flügelbauern an.] }
+( 3. Bc4 { Auch gut, aber ruhiger. Hier lernst du das Gambit mit 3.f4. } )
+( 3. Nf3 { Auch gut, führt aber zu ruhigem Spiel ohne offene f-Linie. } )
+3... Nc6 { Ungenau: Der Springer deckt e5, lässt sich aber von Bauern jagen. }
+4. fxe5 { Du öffnest die f-Linie und lockst den Springer nach e5. [%hint Welcher Tausch bringt eine Figur vor deine Bauern?] }
+4... Nxe5 { Schwarz nimmt zurück, doch der Springer steht wackelig. }
+5. d4 { Mit Tempo in die Mitte: Der Springer muss wieder weg. [%cal Gd4e5] [%hint Jag den Springer und nimm dabei die Mitte.] }
+( 5. Nf3? { 5...d6 stützt e5, und dein Tempogewinn ist weg. } )
+5... Nc6 { Der Springer weicht zurück. }
+6. e5 { Jetzt ist der andere Springer dran, wieder mit Tempo. [%cal Ge5f6] [%hint Welche zweite Figur kann ein Bauer angreifen?] }
+( 6. d5? { 6...Se5 gibt dem Springer ein starkes Feld in der Mitte. } )
+6... Ng8 { Der Springer muss aufs Startfeld zurück. }
+7. Nf3 { Du entwickelst, während Schwarz noch nichts draußen hat. [%hint Nutze den Vorsprung: Figuren raus.] }
+7... d5 { Schwarz kämpft um Raum für seine Figuren. }
+8. Bd3 { Der Läufer zielt auf h7 und macht den Weg zur Rochade frei. [%cal Gd3h7] [%hint Welche Diagonale zeigt zum Königsflügel?] }
 *

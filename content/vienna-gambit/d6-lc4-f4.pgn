@@ -1,20 +1,22 @@
 [Event "Vienna Gambit: 2...d6: 3.Lc4 und später f4"]
 [Result "*"]
 
-1. e4 { Zentrum und freie Bahn für Dame und Läufer. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nc3 { Der Springer deckt e4 und d5 und bereitet f4 vor. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
-2... d6 { Schwarz stützt e5 und öffnet den Lc8. [%cal Rd6e5] }
-3. Bc4 { Der Läufer zielt auf f7, f4 folgt später. [%cal Gc4f7] [%hint Stell zuerst den Läufer aktiv auf.] }
-3... Nf6 { Schwarz greift e4 an. }
-4. d3 { Dein Bauer stützt e4 und befreit den Lc1. [%cal Gd3e4] [%hint Sichere dein Zentrum ruhig.] }
-( 4. Nf3 )
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer macht zwei Figuren zugleich frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. Nc3 { Erst deckst du e4. Genau deshalb kannst du später f4 spielen. [%cal Gc3e4] [%hint Welche Figur kann e4 schützen, bevor du angreifst?] }
+2... d6 { Schwarz deckt e5 und öffnet dem Lc8 den Weg. [%cal Rd6e5] }
+3. Bc4 { Erst der Läufer nach f7, f4 folgt. [%cal Gc4f7] [%hint Wo ist Schwarz am schwächsten?] }
+( 3. f4 { Auch gut: sofort angreifen. Erst Lc4 hält mehr Möglichkeiten offen. } )
+3... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+4. d3 { e4 steht fest, der Lc1 wird frei. [%cal Gd3e4] [%hint Sicher zuerst deine Mitte.] }
+( 4. Nf3 { Auch gut: Du entwickelst. d3 sichert zuerst e4 und gibt den Lc1 frei. } )
 4... Be7 { Schwarz macht die Rochade frei. }
-5. f4 { Jetzt greifst du e5 an und willst die f-Linie. [%cal Gf4e5] [%hint Stoße mit dem Gambitbauern vor.] }
-5... exf4 { Schwarz tauscht. }
-6. Bxf4 { Der Läufer nimmt zurück und drückt auf d6. [%cal Gf4d6] [%hint Hol den Bauern mit einer Entwicklung zurück.] }
-6... O-O { Schwarz ist sicher. }
-7. Nf3 { Die Rochade ist jetzt möglich. [%cal Gf3e5] [%hint Entwickle den letzten Springer.] }
-7... Bg4 { Schwarz fesselt den Sf3. }
-8. a4 { Dein Bauer bremst ...b5 gegen deinen Lc4. [%csl Yb5] [%hint Bremse den Damenflügel.] }
+5. f4 { Jetzt greifst du e5 an und willst die f-Linie. [%cal Gf4e5] [%hint e4 ist gedeckt. Was war dein Plan?] }
+5... exf4 { Schwarz gibt die Mitte auf. }
+6. Bxf4 { Du holst den Bauern mit Entwicklung und drückst auf d6. [%cal Gf4d6] [%hint Hol den Bauern mit einer neuen Figur zurück.] }
+6... O-O { Schwarz rochiert. }
+7. Nf3 { Jetzt ist der Weg zur kurzen Rochade frei. [%hint Welche Figur steht noch vor der Rochade?] }
+7... Bg4 { Schwarz fesselt den Sf3 an die Dame. [%cal Rg4d1] }
+8. a4 { Du sicherst deinen Lc4 vorab gegen ...b5. [%cal Ga4b5] [%hint Welcher Bauernzug am Damenflügel würde deinen Läufer jagen?] }
+( 8. h3 { Auch gut: Du fragst den Läufer sofort. } )
 *

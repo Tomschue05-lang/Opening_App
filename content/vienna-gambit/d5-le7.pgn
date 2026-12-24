@@ -1,39 +1,44 @@
 [Event "Vienna Gambit: 3...d5 5...Le7"]
 [Result "*"]
 
-1. e4 { Zentrum und freie Bahn für Dame und Läufer. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nc3 { Der Springer deckt e4 und d5 und bereitet f4 vor. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
-2... Nf6 { Schwarz greift e4 an, dein Sc3 deckt. }
-3. f4 { Das Vienna Gambit: f4 greift e5 an und öffnet die f-Linie. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
-( 3. Bc4 { Auch spielbar, aber hier lernst du das Gambit mit f4. } )
-3... d5 { Die beste Antwort: Schwarz öffnet selbst das Zentrum. }
-( 3... Nc6? { 4.fxe5 Sxe5 5.d4 jagt den Springer, und du bekommst die Mitte. Besser kontert Schwarz mit 3...d5. [%cal Rf4e5] } )
-4. fxe5 { Schlag Richtung Zentrum, der Sf6 wird vertrieben. [%cal Ge5f6] [%hint Nimm auf e5.] }
-4... Nxe4 { Schwarz nimmt zurück. Droht: Dh4+. [%cal Rd8h4] }
-5. Nf3 { Entwickeln und e5 decken, die f-Linie ist halb offen. [%cal Gf3e5] [%hint Decke e5 mit einer Leichtfigur.] }
-( 5. Qf3 { Auch spielbar, aber nach ...Sc6 und ...Dh4+ wird es unruhig. } )
-5... Be7 { Schwarz macht die Rochade frei. }
-6. d4 { Großes Zentrum: e5 ist jetzt fest gestützt. [%cal Gd4e5] [%hint Stütze e5 mit dem Damenbauern.] }
-( 6. Nxe4?? { 6...dxe4 vertreibt den Sf3 nach g1. Nimm die Mitte mit 6.d4. [%cal Rd5e4] } )
-6... O-O { Schwarz ist sicher. }
-7. Bd3 { Der Läufer greift den Se4 an und zielt auf h7. [%cal Gd3h7] [%hint Greif den Springer im Zentrum an.] }
-( 7. Nxe4? { 7...dxe4 vertreibt den Sf3 nach g1. Greif den Se4 mit 7.Ld3 an. [%cal Rd5e4] } )
-7... f5 { Schwarz stützt den Se4. }
-8. exf6 { En passant: so öffnet sich die f-Linie für deinen Turm. [%cal Gh1f1] [%hint Schlag den f-Bauern im Vorbeigehen.] }
-8... Bxf6 { Schwarz nimmt zurück. }
-9. O-O { König in Sicherheit, der Turm steht sofort auf der offenen f-Linie. [%hint Bring den König in Sicherheit.] }
-9... Nc6 { Schwarz greift d4 an. }
-10. Nxe4 { Tausch den starken Springer ab. [%hint Schlag den Springer im Zentrum.] }
-10... dxe4 { Schwarz nimmt zurück. Droht: exd3. [%cal Re4d3] }
-11. Bxe4 { Bauer zurück, dein Läufer steht im Zentrum. [%hint Nimm den Bauern auf e4 zurück.] }
-11... Nxd4 { Schwarz nimmt den Bauern zurück. }
-12. c3 { Der Springer auf d4 wird vertrieben. [%cal Gc3d4] [%hint Greif den Springer mit einem Bauern an.] }
-( 12. Nxd4?? { 12...Dxd4+! 13.Dxd4 Lxd4+ gewinnt eine Figur. Greif den Springer mit 12.c3 an. [%cal Rd8d4] } )
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer macht zwei Figuren zugleich frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. Nc3 { Erst deckst du e4. Genau deshalb kannst du später f4 spielen. [%cal Gc3e4] [%hint Welche Figur kann e4 schützen, bevor du angreifst?] }
+2... Nf6 { Schwarz greift e4 an, doch dein Sc3 ist schon da. [%cal Rf6e4] }
+3. f4 { Jetzt, weil e4 gedeckt ist: Du greifst e5 an und willst die f-Linie. [%cal Gf4e5] [%hint Greif die Mitte von Schwarz mit einem Flügelbauern an.] }
+( 3. Bc4 { Auch gut, aber ruhiger. Hier lernst du das Gambit mit 3.f4. } )
+( 3. Nf3 { Auch gut, führt aber zu ruhigem Spiel ohne offene f-Linie. } )
+3... d5 { Die beste Antwort: Schwarz greift sofort e4 an, statt f4 zu nehmen. [%cal Rd5e4] }
+( 3... Nc6? { 4.fxe5 Sxe5 5.d4 jagt den Springer, und du bekommst die Mitte. [%csl Ge5] } )
+4. fxe5 { Damit jagst du den Sf6. Dein Bauer auf e5 gibt dir Raum. [%cal Ge5f6] [%hint Welcher Bauer kann vorrücken und gleich eine Figur angreifen?] }
+( 4. exd5 { Auch gut, aber ruhiger. Mit fxe5 bekommst du Raum am Königsflügel. } )
+( 4. d3?! { Zu brav: 4...exf4 nimmt den Bauern, und Schwarz steht in der Mitte freier. } )
+4... Nxe4 { Schwarz pflanzt den Springer in die Mitte. Er droht ...Dh4+. [%cal Rd8h4] }
+5. Nf3 { Erst h4 decken, sonst kommt das Schach. Der Springer stützt auch e5. [%cal Gf3h4,Gf3e5] [%hint Welches Schach droht Schwarz, und welche Figur verhindert es?] }
+( 5. Qf3 { Auch gut: Die Dame greift den Se4 sofort an. Es wird aber schärfer. } )
+( 5. d3 { Spielbar, aber etwas ungenauer: 5...Sxc3 6.bxc3, und dein Druck auf den Springer ist verpufft. } )
+5... Be7 { Schwarz macht die Rochade frei und wartet auf deinen Aufbau. }
+6. d4 { e5 steht jetzt fest, und der Lc1 bekommt freie Bahn. [%cal Gd4e5] [%hint Dein Vorposten auf e5 braucht eine Stütze.] }
+( 6. Nxe4?? { 6...dxe4 greift den Sf3 an, er muss zurück nach g1. Spiel 6.d4. [%cal Rd5e4] } )
+6... O-O { Schwarz bringt den König weg von der Mitte. }
+7. Bd3 { Jetzt befragst du den starken Springer. Hinter ihm liegt h7. [%cal Gd3e4] [%hint Was ist die stärkste Figur von Schwarz? Frag sie.] }
+( 7. Nxe4? { 7...dxe4 greift den Sf3 an, er muss zurück nach g1. Spiel 7.Ld3. [%cal Rd5e4] } )
+7... f5 { Schwarz stützt den Se4 mit einem Bauern. [%cal Rf5e4] }
+8. exf6 { En passant schlagen: Der Se4 verliert seine Stütze, die f-Linie öffnet sich. [%hint Es gibt eine Sonderregel für genau diesen Moment.] }
+( 8. O-O { Spielbar, aber etwas ungenauer: Der Se4 bleibt gestützt, und ...c5 greift d4 an. } )
+8... Bxf6 { Schwarz nimmt zurück und drückt nun auf d4. [%cal Rf6d4] }
+9. O-O { Der Turm kommt sofort auf die halb offene f-Linie. [%hint Wohin muss der König, damit der Turm mitspielt?] }
+9... Nc6 { Schwarz greift d4 ein zweites Mal an. [%cal Rc6d4] }
+10. Nxe4 { Jetzt darfst du tauschen: Der starke Springer verschwindet. [%hint Räum den Vorposten von Schwarz ab.] }
+10... dxe4 { Der Bauer greift Ld3 und Sf3 gleichzeitig an. [%cal Re4d3,Re4f3] }
+11. Bxe4 { Der Läufer nimmt und rettet damit beide Figuren. [%hint Ein Zug löst beide Angriffe.] }
+11... Nxd4 { Schwarz holt sich d4 und greift deinen Sf3 an. [%cal Rd4f3] }
+12. c3 { Erst den Springer vertreiben. Schlagen würde eine Figur kosten. [%cal Gc3d4] [%hint Befrag den Eindringling mit dem kleinsten Verteidiger.] }
+( 12. Nxd4?? { 12...Dxd4+ 13.Dxd4 Lxd4+ gewinnt eine Figur. Spiel 12.c3. [%cal Rd8d4] } )
 12... Nxf3+ { Schwarz tauscht mit Schach. }
-13. Bxf3 { Nimm mit dem Läufer: Nach Dxf3 kommt ...Ld4+, und der Tf8 holt deine Dame. [%cal Rd8d1] [%hint Nimm mit dem Läufer, nicht mit der Dame.] }
-( 13. Qxf3?? { Die Dame auf d1 fehlt dann: ...Dxd1 gewinnt die Dame. } )
-( 13. Rxf3?? { 13...Dxd1+ gewinnt deine Dame! Nimm mit dem Läufer zurück: 13.Lxf3 deckt d1. [%cal Rd8d1] } )
+13. Bxf3 { Mit dem Läufer: Er lässt deine Dame d1 gedeckt. [%hint Prüf bei jedem Rückschlag, was mit deiner Dame passiert.] }
+( 13. Qxf3?? { 13...Ld4+ 14.cxd4 Txf3: Der Turm f8 holt deine Dame. [%cal Rf6d4] } )
+( 13. Rxf3?? { 13...Dxd1+ gewinnt deine Dame. Spiel 13.Lxf3. [%cal Rd8d1] } )
 13... Qxd1 { Schwarz tauscht die Damen. }
-14. Rxd1 { Ausgeglichenes Endspiel mit aktiven Türmen. [%hint Nimm die Dame mit dem Turm zurück.] }
+14. Rxd1 { Ausgeglichenes Endspiel: Dein Turm steht auf der offenen d-Linie. [%hint Nimm die Dame zurück.] }
 *

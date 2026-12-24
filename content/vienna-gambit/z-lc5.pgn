@@ -1,17 +1,18 @@
 [Event "Vienna: 2...Lc5"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nc3 { Du deckst e4 und hältst f4 offen. [%cal Gf2f4] [%hint Entwickle den Damenspringer.] }
-2... Bc5 { Schwarz verhindert f4 durch den Druck auf g1. [%cal Rc5g1] }
-3. Nf3 { Entwickeln, e5 angreifen. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer macht zwei Figuren zugleich frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. Nc3 { Erst deckst du e4. Genau deshalb kannst du später f4 spielen. [%cal Gc3e4] [%hint Welche Figur kann e4 schützen, bevor du angreifst?] }
+2... Bc5 { Der Läufer zielt auf g1 und lauert auf f4. [%cal Rc5g1] }
+3. Nf3 { Erst entwickeln. Der Springer greift e5 an und bereitet d4 vor. [%cal Gf3e5] [%hint Welcher ruhige Zug bereitet den Stoß in der Mitte vor?] }
+( 3. f4 { Spielbar, aber etwas ungenauer: 3...d6, und der Lc5 erschwert deine Rochade lange. [%cal Rc5g1] } )
 3... d6 { Schwarz deckt e5. }
-4. d4 { Zentrum öffnen mit Tempo auf den Lc5. [%cal Gd4c5] [%hint Greif mit dem Damenbauern im Zentrum an.] }
-4... exd4 { Schwarz tauscht. Droht: dxc3. [%cal Rd4c3] }
-5. Nxd4 { Zentraler Springer, freie Bahn für deine Läufer. [%hint Nimm mit dem Springer zurück.] }
-5... Nf6 { Schwarz greift e4 an. }
-6. Be2 { Solide, dann rochieren und f4. [%cal Gf2f4] [%hint Entwickle den Königsläufer.] }
-6... O-O { Schwarz ist sicher. }
-7. O-O { Plan: Kh1 und f4. [%hint Rochiere.] }
+4. d4 { Statt f4 kommt d4: Der Lc5 wird dabei selbst zum Ziel. [%cal Gd4c5] [%hint Welcher Bauer greift e5 und den Läufer an?] }
+4... exd4 { Schwarz tauscht. }
+5. Nxd4 { Der Springer steht zentral und sperrt den Lc5 ab. [%hint Nimm zentral zurück.] }
+5... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+6. Be2 { Ruhig entwickeln, dann rochieren. [%hint Mach die Rochade möglich.] }
+6... O-O { Schwarz bringt den König weg. }
+7. O-O { Rochade zuerst. Sofort f4 würde den Sd4 fesseln, darum erst Sb3. [%hint Sichere den König, bevor du am Flügel angreifst.] }
 *

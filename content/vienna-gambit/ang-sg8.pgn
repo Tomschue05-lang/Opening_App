@@ -1,26 +1,33 @@
 [Event "Vienna Gambit angenommen: 4...Sg8"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nc3 { Du deckst e4 und hältst f4 offen. [%cal Gf2f4] [%hint Entwickle den Damenspringer.] }
-2... Nf6 { Schwarz greift e4 an, dein Sc3 deckt. }
-3. f4 { Das Wiener Gambit: Du greifst e5 an. Droht: fxe5. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
-3... exf4 { Schwarz nimmt das Gambit an. }
-( 3... Nc6? { 4.fxe5 Sxe5 5.d4 jagt den Springer, und du bekommst die Mitte. Besser kontert Schwarz mit 3...d5. [%cal Rf4e5] } )
-4. e5 { Vertreib den Springer, bevor er nach d5 kommt. [%cal Ge5f6] [%hint Greif den Springer auf f6 an.] }
-4... Ng8 { Der Springer muss zurück. Droht: Dh4+. [%cal Rd8h4] }
-5. Nf3 { Dein Springer verhindert ...Dh4+ und entwickelt. [%cal Gf3h4] [%hint Entwickle den Springer, der h4 deckt.] }
-5... d6 { Schwarz greift e5 an. }
-6. d4 { Zentrum! Der Bauer f4 läuft dir nicht weg. [%cal Gc1f4] [%hint Besetze das Zentrum mit dem Damenbauern.] }
-6... dxe5 { Schwarz tauscht. Droht: exd4. [%cal Re5d4] }
-7. Qe2 { Die Dame nimmt gleich auf e5 zurück, mit Druck auf der e-Linie. [%cal Ge2e5] [%hint Bereite das Zurückschlagen mit der Dame vor.] }
-7... Be7 { Schwarz blockt die e-Linie. Droht: exd4. [%cal Re5d4] }
-8. Qxe5 { Bauer zurück, die Dame steht zentral. [%hint Schlag auf e5.] }
-8... Nf6 { Schwarz entwickelt. }
-9. Bxf4 { Das Material ist ausgeglichen, du bist besser entwickelt. [%hint Hol dir den Gambitbauern zurück.] }
-9... c6 { Schwarz verhindert Sb5 und Sd5. }
-10. O-O-O { Lange Rochade, der Turm steht hinter dem d-Bauern. [%cal Gd1d4] [%hint Rochiere lang.] }
-10... O-O { Schwarz ist sicher. }
-11. Qe1 { Die Dame weicht aus und zielt auf den Königsflügel. [%cal Ge1h4] [%hint Zieh die Dame auf der e-Linie zurück.] }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer macht zwei Figuren zugleich frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. Nc3 { Erst deckst du e4. Genau deshalb kannst du später f4 spielen. [%cal Gc3e4] [%hint Welche Figur kann e4 schützen, bevor du angreifst?] }
+2... Nf6 { Schwarz greift e4 an, doch dein Sc3 ist schon da. [%cal Rf6e4] }
+3. f4 { Jetzt, weil e4 gedeckt ist: Du greifst e5 an und willst die f-Linie. [%cal Gf4e5] [%hint Greif die Mitte von Schwarz mit einem Flügelbauern an.] }
+( 3. Bc4 { Auch gut, aber ruhiger. Hier lernst du das Gambit mit 3.f4. } )
+( 3. Nf3 { Auch gut, führt aber zu ruhigem Spiel ohne offene f-Linie. } )
+3... exf4 { Schwarz nimmt den Bauern, gibt aber e5 frei. }
+( 3... Nc6? { 4.fxe5 Sxe5 5.d4 jagt den Springer, und du bekommst die Mitte. [%csl Ge5] } )
+4. e5 { Genau deshalb e5: Der Sf6 hat kein gutes Feld mehr. [%cal Ge5f6] [%hint Was kann dein e-Bauer jetzt, wo der schwarze weg ist?] }
+( 4. Nf3? { 4...d5 gibt Schwarz freies Spiel, und e5 kommt nicht mehr mit Wirkung. } )
+( 4. d4? { 4...Lb4 fesselt den Sc3, und e4 wackelt. [%csl Rc3] } )
+4... Ng8 { Der Springer muss heim. Dafür droht jetzt ...Dh4+. [%cal Rd8h4] }
+5. Nf3 { Erst h4 decken: So verhinderst du das Schach und entwickelst. [%cal Gf3h4] [%hint Welches Schach droht, und wer kann es verhindern?] }
+( 5. d4?! { 5...Dh4+ treibt deinen König nach d2. [%cal Rd8h4] } )
+5... d6 { Schwarz greift deinen Keil auf e5 an. [%cal Rd6e5] }
+6. d4 { Nimm die Mitte. Dein Lc1 greift nun f4 an. [%cal Gc1f4] [%hint Stütze e5 und öffne gleichzeitig deinen Läufer.] }
+( 6. exd6? { 6...Lxd6 entwickelt Schwarz, und f4 bleibt ihm. } )
+6... dxe5 { Schwarz räumt deinen Keil ab. }
+7. Qe2 { Der e5-Bauer ist nun an den König gefesselt und kann d4 nicht schlagen. [%cal Ge2e5] [%hint Schlag noch nicht zurück. Nutz die offene e-Linie.] }
+( 7. dxe5?! { 7...Dxd1+ 8.Kxd1 nimmt dir die Rochade. } )
+7... Be7 { Schwarz löst die Fesselung. [%cal Re5d4] }
+8. Qxe5 { Jetzt holst du den Bauern mit zentraler Dame. [%hint Hol dir den Bauern in der Mitte zurück.] }
+8... Nf6 { Schwarz entwickelt den Springer erneut. }
+9. Bxf4 { Der Gambitbauer ist zurück, und du bist weiter entwickelt. [%hint Ein Bauer fehlt dir noch.] }
+9... c6 { Schwarz nimmt deinem Springer die Felder b5 und d5. [%csl Rb5,Rd5] }
+10. O-O-O { Der Turm kommt hinter den d-Bauern, der König ist weg. [%cal Gd1d4] [%hint Welche Rochade bringt sofort einen Turm in die Mitte?] }
+10... O-O { Schwarz bringt den König in Sicherheit. }
+11. Qe1 { Die Dame macht e5 für deinen Springer frei. [%cal Gf3e5] [%hint Mach ein gutes Feld für den Springer frei.] }
 *

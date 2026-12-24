@@ -1,28 +1,36 @@
 [Event "Vienna Gambit: 3...d5 5...Lg4"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nc3 { Du deckst e4 und hältst f4 offen. [%cal Gf2f4] [%hint Entwickle den Damenspringer.] }
-2... Nf6 { Schwarz greift e4 an, dein Sc3 deckt. }
-3. f4 { Das Wiener Gambit: Du greifst e5 an. Droht: fxe5. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
-3... d5 { Der beste Zug: Schwarz schlägt in der Mitte zurück. Droht: dxe4. [%cal Rd5e4] }
-( 3... Nc6? { 4.fxe5 Sxe5 5.d4 jagt den Springer, und du bekommst die Mitte. Besser kontert Schwarz mit 3...d5. [%cal Rf4e5] } )
-4. fxe5 { Du nimmst und jagst den Springer. Droht: exf6. [%cal Ge5f6] [%hint Nimm auf e5.] }
-4... Nxe4 { Schwarz nimmt zurück. Droht: Dh4+. [%cal Rd8h4] }
-5. Nf3 { Du verhinderst Dh4+ und entwickelst. [%csl Gh4] [%hint Decke e5 mit einer Leichtfigur.] }
-5... Bg4 { Der Läufer fesselt den Sf3, der e5 deckt. [%cal Rg4d1] }
-6. Qe2 { Die Dame greift den Se4 an und hebt die Fesselung auf. [%cal Ge2e4] [%hint Greif den Springer an und löse die Fesselung.] }
-( 6. h3? { 6...Lxf3 7.Dxf3 Dh4+ stört deinen König, und ...Sxg3 folgt. Greif den Se4 mit 6.De2 an. [%cal Rg4f3] } )
-6... Nxc3 { Schwarz tauscht. Droht: Sxe2. [%cal Rc3e2] }
-7. dxc3 { Mit dem d-Bauern: Die Linie für den Lc1 öffnet sich. [%cal Gc1f4] [%hint Nimm so zurück, dass der Läufer c1 frei wird.] }
-7... Nc6 { Schwarz greift e5 an. }
-8. Bf4 { Der Läufer deckt e5. [%cal Gf4e5] [%hint Decke e5 mit dem Läufer.] }
-( 8. Bg5?? { 8...Lxf3 greift deine Dame an, während der Lg5 hängt. Entwickle mit 8.Lf4, das stützt e5. [%cal Rg4f3] } )
-8... Qd7 { Schwarz macht die lange Rochade frei. }
-9. O-O-O { Lange Rochade: Der Turm drückt auf d5. [%cal Gd1d5] [%hint Rochiere auf die Damenseite.] }
-9... O-O-O { Schwarz rochiert lang. }
-10. h3 { Frag den Läufer: tauschen oder zurück? [%cal Gh3g4] [%hint Stell dem Läufer auf g4 eine Frage.] }
-10... Bxf3 { Schwarz tauscht. Droht: Lxe2. [%cal Rf3e2] }
-11. Qxf3 { Läuferpaar und Druck auf d5. [%cal Gf3d5] [%hint Nimm mit der Dame zurück.] }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer macht zwei Figuren zugleich frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. Nc3 { Erst deckst du e4. Genau deshalb kannst du später f4 spielen. [%cal Gc3e4] [%hint Welche Figur kann e4 schützen, bevor du angreifst?] }
+2... Nf6 { Schwarz greift e4 an, doch dein Sc3 ist schon da. [%cal Rf6e4] }
+3. f4 { Jetzt, weil e4 gedeckt ist: Du greifst e5 an und willst die f-Linie. [%cal Gf4e5] [%hint Greif die Mitte von Schwarz mit einem Flügelbauern an.] }
+( 3. Bc4 { Auch gut, aber ruhiger. Hier lernst du das Gambit mit 3.f4. } )
+( 3. Nf3 { Auch gut, führt aber zu ruhigem Spiel ohne offene f-Linie. } )
+3... d5 { Die beste Antwort: Schwarz greift sofort e4 an, statt f4 zu nehmen. [%cal Rd5e4] }
+( 3... Nc6? { 4.fxe5 Sxe5 5.d4 jagt den Springer, und du bekommst die Mitte. [%csl Ge5] } )
+4. fxe5 { Damit jagst du den Sf6. Dein Bauer auf e5 gibt dir Raum. [%cal Ge5f6] [%hint Welcher Bauer kann vorrücken und gleich eine Figur angreifen?] }
+( 4. exd5 { Auch gut, aber ruhiger. Mit fxe5 bekommst du Raum am Königsflügel. } )
+( 4. d3?! { Zu brav: 4...exf4 nimmt den Bauern, und Schwarz steht in der Mitte freier. } )
+4... Nxe4 { Schwarz pflanzt den Springer in die Mitte. Er droht ...Dh4+. [%cal Rd8h4] }
+5. Nf3 { Erst h4 decken, sonst kommt das Schach. Der Springer stützt auch e5. [%cal Gf3h4,Gf3e5] [%hint Welches Schach droht Schwarz, und welche Figur verhindert es?] }
+( 5. Qf3 { Auch gut: Die Dame greift den Se4 sofort an. Es wird aber schärfer. } )
+( 5. d3 { Spielbar, aber etwas ungenauer: 5...Sxc3 6.bxc3, und dein Druck auf den Springer ist verpufft. } )
+5... Bg4 { Schwarz fesselt den Sf3 an die Dame, denn er stützt e5. [%cal Rg4d1] }
+6. Qe2 { Du greifst den Se4 an und kannst auf f3 mit der Dame zurücknehmen. [%cal Ge2e4] [%hint Welche Figur kann den Se4 befragen und f3 decken?] }
+( 6. h3? { 6...Lxf3 7.Dxf3 Dh4+ stört deinen König, und ...Sxg3 folgt. [%cal Rg4f3] } )
+( 6. Nxe4?? { 6...dxe4, und der gefesselte Sf3 geht verloren. [%cal Rd5e4] } )
+6... Nxc3 { Schwarz tauscht den angegriffenen Springer und trifft die Dame. [%cal Rc3e2] }
+7. dxc3 { Mit dem d-Bauern: Dein Lc1 ist frei, die lange Rochade naht. [%hint Welcher Rückschlag befreit deinen Läufer c1?] }
+( 7. bxc3 { Auch gut: Du stärkst die Mitte. dxc3 entwickelt aber schneller. } )
+7... Nc6 { Schwarz greift e5 an. [%cal Rc6e5] }
+8. Bf4 { Du entwickelst und deckst e5 zugleich. [%cal Gf4e5] [%hint Dein Vorposten ist angegriffen. Deck ihn mit Entwicklung.] }
+( 8. Bg5?? { 8...Lxf3 greift deine Dame an, während der Lg5 hängt. [%cal Rg4f3] } )
+8... Qd7 { Schwarz bereitet die lange Rochade vor. }
+9. O-O-O { Der Turm kommt auf die d-Linie und schaut auf d5. [%cal Gd1d5] [%hint Wohin muss der König, damit ein Turm sofort mitspielt?] }
+9... O-O-O { Schwarz bringt seinen Turm hinter d5. }
+10. h3 { Jetzt muss sich der Läufer entscheiden: tauschen oder zurück. [%cal Gh3g4] [%hint Stell der fesselnden Figur eine Frage.] }
+10... Bxf3 { Schwarz gibt das Läuferpaar, um den Druck loszuwerden. }
+11. Qxf3 { Du hast das Läuferpaar, und die Dame zielt auf d5. [%cal Gf3d5] [%hint Nimm so, dass die Dame aktiv wird.] }
 *

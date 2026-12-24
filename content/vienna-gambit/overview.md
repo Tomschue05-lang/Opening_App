@@ -1,30 +1,90 @@
-> Erst Sc3, dann f4: Du öffnest die f-Linie, eroberst mit e5 Raum und greifst den Königsflügel an.
+> Sc3 deckt e4, darum darf f4 sofort kommen. Nimmt Schwarz, jagt e5 den Sf6 und d4 holt die Mitte.
 
-## Die Idee
-Das Wiener Gambit ist ein Königsgambit mit Vorbereitung. Weil 2.Sc3 schon das Feld d5 kontrolliert, ist der Gegenschlag ...d5 weniger wirksam als im Königsgambit. Mit 3.f4 bietest du den f-Bauern an: Nimmt Schwarz, vertreibst du mit e4-e5 den Sf6. Spielt Schwarz 3...d5, schlägst du auf e5 und hast mehr Raum am Königsflügel.
+## 1. Erst Sc3, dann f4
+Sc3 deckt e4. Deshalb kannst du e5 sofort mit dem f-Bauern angreifen.
 
 ```brett
 züge: 1.e4 e5 2.Nc3 Nf6 3.f4
-pfeile: [%cal Gf4e5,Gc3d5] [%csl Ge5]
-text: 3.f4: Der Bauer greift e5 an, Sc3 bremst den Gegenschlag ...d5.
+pfeile: [%cal Gc3e4,Gf4e5]
+text: e4 ist gedeckt, f4 greift e5 an.
 ```
 
-## Bauernhebel
-- **f2-f4** ist der Kernhebel: Er tauscht den schwarzen e-Bauern ab und öffnet die f-Linie für den Turm f1.
-- **e4-e5** vertreibt den Springer f6. Ohne ihn fehlt Schwarz der wichtigste Verteidiger von h7 und d5.
-- **d2-d3 oder d2-d4**: d3 vertreibt einen Springer von e4, d4 stützt den Bauern e5.
-- Schwarz kontert mit **...d5** gegen e4 und mit **...c5** oder **...f6** gegen die Bauernkette.
+## 2. Nimmt Schwarz: e5 jagt den Springer
+Ohne den Bauern e5 rückt dein e-Bauer vor, der Sf6 muss weg.
 
-## Wichtige Felder
-- **e5**: Dein Bauer auf e5 nimmt dem Gegner f6 und d6, er ist das Herz der Stellung.
-- **f7**: Ziel für Lc4, Turm auf der f-Linie und Sg5.
-- **e4**: Hier steht oft ein schwarzer Springer. Mit d3 oder Sxe4 räumst du ihn ab.
-- **Diagonale a7-g1**: Nach f4 steht dein König bis zur Rochade etwas offen, ...Lc5 zielt dorthin.
+```brett
+züge: 1.e4 e5 2.Nc3 Nf6 3.f4 exf4 4.e5
+pfeile: [%cal Ge5f6]
+text: Der Sf6 hat kein gutes Feld.
+```
+
+## 3. d4 nimmt die Mitte
+Der Bauer f4 läuft nicht weg. Erst die Mitte, dann holst du ihn.
+
+```brett
+züge: 1.e4 e5 2.Nc3 Nf6 3.f4 exf4 4.e5 Ng8 5.Nf3 d6 6.d4
+pfeile: [%cal Gc1f4] [%csl Gd4,Ge5]
+text: d4 stützt e5 und öffnet dem Lc1 den Weg.
+```
+
+## 4. Die beste Antwort: 3...d5
+Du bekommst Raum mit e5 und die halb offene f-Linie, Schwarz einen starken Springer auf e4.
 
 ```brett
 züge: 1.e4 e5 2.Nc3 Nf6 3.f4 d5 4.fxe5 Nxe4 5.Nf3
-pfeile: [%cal Gd2d3,Gf1c4,Rf8c5] [%csl Ge5,Re4]
-text: Hauptlinie 3...d5: d3 vertreibt den Se4, Lc4 oder Le2 und 0-0 folgen. Rot: ...Lc5 zielt auf g1.
+pfeile: [%cal Gf3h4] [%csl Ge5,Re4]
+text: Sf3 verhindert ...Dh4+ und stützt e5.
+```
+
+## 5. Befrag den Se4
+Je nach Antwort helfen Ld3, De2 oder Lb5 mit De1.
+
+```brett
+züge: 1.e4 e5 2.Nc3 Nf6 3.f4 d5 4.fxe5 Nxe4 5.Nf3 Be7 6.d4 O-O 7.Bd3
+pfeile: [%cal Gd3e4]
+text: Ld3 befragt den starken Springer.
+```
+
+## Was wäre, wenn du auf e4 nimmst, bevor d4 steht?
+Dann vertreibt der zurücknehmende Bauer deinen Sf3.
+
+```brett
+züge: 1.e4 e5 2.Nc3 Nf6 3.f4 d5 4.fxe5 Nxe4 5.Nf3 Be7 6.Nxe4 dxe4
+pfeile: [%cal Re4f3]
+text: Der Sf3 muss nach g1 zurück.
+```
+
+## Was wäre, wenn du Sf3 weglässt und d4 spielst?
+Schwarz kann ...Dh4+ geben. Deshalb kommt zuerst Sf3.
+
+```brett
+züge: 1.e4 e5 2.Nc3 Nf6 3.f4 d5 4.fxe5 Nxe4 5.d4 Qh4+
+pfeile: [%cal Rh4e1]
+text: Das Schach stört deinen König.
+```
+
+## Welcher Plan wann?
+- **3...d5:** Sf3, dann d4 und den Se4 befragen. Gegen ...Lg4 De2, gegen ...Sc6 Lb5.
+- **3...exf4:** e5, gegen ...De7 De2, sonst Sf3, d4 und den Bauern f4 zurückholen.
+- **3...d6:** Sf3, d4, ruhig entwickeln, später f5.
+- **Ohne 2...Sf6:** erst Lc4 oder Sf3, f4 oder d4 im richtigen Moment.
+
+## Die Bauernkette c3, d4, e5
+Tauscht Schwarz sofort auf c3, schlägst du mit dem b-Bauern. Gegen ...c5 hält c3 dein d4.
+
+```brett
+züge: 1.e4 e5 2.Nc3 Nf6 3.f4 d5 4.fxe5 Nxe4 5.Nf3 Nxc3 6.bxc3 Be7 7.d4 c5
+pfeile: [%cal Rc5d4,Gc3d4] [%csl Gc3,Gd4,Ge5]
+text: Die Basis d4 ist angegriffen und gedeckt.
+```
+
+## Was der Gegner will
+Er will mit ...c5 oder ...Lg4 deine Stützen für e5 angreifen.
+
+```brett
+züge: 1.e4 e5 2.Nc3 Nf6 3.f4 d5 4.fxe5 Nxe4 5.Nf3 Bg4
+pfeile: [%cal Rg4d1] [%csl Ge5]
+text: Die Fesselung trifft den Verteidiger von e5.
 ```
 
 ## Stärken
@@ -38,9 +98,8 @@ text: Hauptlinie 3...d5: d3 vertreibt den Se4, Lc4 oder Le2 und 0-0 folgen. Rot:
 - Gegen genaues Spiel mit 3...d5 ist der Vorteil gering.
 
 ## Langfristige Chancen
-- Kurze Rochade, dann **Turm und Dame auf der f-Linie** (De1-g3 oder Df3).
-- Mit **d4** baust du ein breites Zentrum e5/d4 und kannst später f5 vorbereiten.
-- Auch im Endspiel hast du durch e5 mehr Raum, und die schwarzen Läufer finden oft schwer gute Felder.
+- Nach der kurzen Rochade nutzen Turm und Dame die f-Linie, etwa mit De1-g3.
+- d4 und e5 geben dir Raum, oft bis ins Endspiel.
 
 ## Risiken
 - Rochiere früh: Ein Schach auf h4 oder ein Läufer auf c5 kann schnell gefährlich werden.

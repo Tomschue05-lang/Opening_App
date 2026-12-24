@@ -1,13 +1,19 @@
+[Event "?"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nc3 { Du deckst e4 und hältst f4 offen. [%cal Gf2f4] [%hint Entwickle den Damenspringer.] }
-2... Nf6 { Schwarz greift e4 an, dein Sc3 deckt. }
-3. f4 { Das Wiener Gambit: Du greifst e5 an. Droht: fxe5. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
-3... exf4 { Schwarz nimmt an und erlaubt e5. }
-( 3... Nc6? { 4.fxe5 Sxe5 5.d4 jagt den Springer, und du bekommst die Mitte. Besser kontert Schwarz mit 3...d5. [%cal Rf4e5] } )
-4. e5 { Du jagst den Springer. Droht: exf6. [%cal Ge5f6] [%hint Greif den Springer auf f6 an.] }
-4... Nh5 { Ein Fehler: Der Springer steht ungedeckt auf h5. [%csl Rh5] }
-5. Qxh5 { Die Diagonale d1-h5 ist frei: Der Springer fällt. [%cal Gd1h5] [%hint Schau, ob der Springer gedeckt ist.] }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer macht zwei Figuren zugleich frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. Nc3 { Erst deckst du e4. Genau deshalb kannst du später f4 spielen. [%cal Gc3e4] [%hint Welche Figur kann e4 schützen, bevor du angreifst?] }
+2... Nf6 { Schwarz greift e4 an, doch dein Sc3 ist schon da. [%cal Rf6e4] }
+3. f4 { Jetzt, weil e4 gedeckt ist: Du greifst e5 an und willst die f-Linie. [%cal Gf4e5] [%hint Greif die Mitte von Schwarz mit einem Flügelbauern an.] }
+( 3. Bc4 { Auch gut, aber ruhiger. Hier lernst du das Gambit mit 3.f4. } )
+( 3. Nf3 { Auch gut, führt aber zu ruhigem Spiel ohne offene f-Linie. } )
+3... exf4 { Schwarz nimmt den Bauern, gibt aber e5 frei. }
+( 3... Nc6? { 4.fxe5 Sxe5 5.d4 jagt den Springer, und du bekommst die Mitte. [%csl Ge5] } )
+4. e5 { Genau deshalb e5: Der Sf6 hat kein gutes Feld mehr. [%cal Ge5f6] [%hint Was kann dein e-Bauer jetzt, wo der schwarze weg ist?] }
+( 4. Nf3? { 4...d5 gibt Schwarz freies Spiel, und e5 kommt nicht mehr mit Wirkung. } )
+( 4. d4? { 4...Lb4 fesselt den Sc3, und e4 wackelt. [%csl Rc3] } )
+4... Nh5 { Ein Fehler: Auf h5 ist der Springer ungedeckt. [%csl Rh5] }
+5. Qxh5 { Die Diagonale d1 bis h5 ist frei, der Springer fällt. [%cal Gd1h5] [%hint Ist der Springer am Rand gedeckt?] }
+( 5. Nf3?? { Du übersiehst den hängenden Springer, und 5...d5 dreht die Partie. } )
 *

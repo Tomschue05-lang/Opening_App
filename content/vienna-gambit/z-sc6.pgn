@@ -1,17 +1,19 @@
 [Event "Vienna: 2...Sc6"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Nc3 { Du deckst e4 und hältst f4 offen. [%cal Gf2f4] [%hint Entwickle den Damenspringer.] }
-2... Nc6 { Schwarz deckt e5 und wartet. }
-3. Bc4 { Läufer auf f7, später kommt f4 trotzdem. [%cal Gc4f7] [%hint Entwickle den Läufer zum Punkt f7.] }
-3... Nf6 { Schwarz greift e4 an. }
-4. d3 { Dein Bauer deckt e4 und öffnet den Lc1. [%cal Gd3e4] [%hint Decke e4 mit einem Bauern.] }
-4... Bc5 { Schwarz schaut nach f2 und g1. }
-5. f4 { Jetzt der Gambitstoß: f-Linie öffnen. [%cal Gf4e5] [%hint Greif e5 mit dem f-Bauern an.] }
-5... d6 { Schwarz stützt e5. Droht: Sg4. [%cal Rf6g4] }
-6. Nf3 { Entwickeln, e5 noch mehr angreifen. [%hint Entwickle den Königsspringer.] }
-6... O-O { Schwarz ist sicher. }
-7. f5 { Raum am Königsflügel, dann g4-g5. [%cal Gg2g4] [%hint Gewinne Raum mit dem f-Bauern.] }
-( 7. Qe2? { 7...Lg4 fesselt den Sf3, und ...Sd4 droht. Mit 7.f5 sperrst du dem Lc8 den Weg nach g4. [%cal Rc8g4] } ) *
+1. e4 { Du nimmst die Mitte und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer macht zwei Figuren zugleich frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. Nc3 { Erst deckst du e4. Genau deshalb kannst du später f4 spielen. [%cal Gc3e4] [%hint Welche Figur kann e4 schützen, bevor du angreifst?] }
+2... Nc6 { Schwarz entwickelt, ohne e4 anzugreifen, und deckt e5. [%cal Rc6e5] }
+3. Bc4 { Erst der Läufer nach f7, f4 kommt trotzdem. [%cal Gc4f7] [%hint Wo ist Schwarz am schwächsten?] }
+3... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+4. d3 { e4 steht fest, und der Lc1 wird frei. [%cal Gd3e4] [%hint Sicher e4, bevor du f4 spielst.] }
+4... Bc5 { Der Läufer zielt auf g1 und erschwert deine kurze Rochade. [%cal Rc5g1] }
+5. f4 { Die alte Idee: e5 angreifen und die f-Linie holen. [%cal Gf4e5] [%hint Jetzt ist e4 gedeckt. Was war dein Plan?] }
+5... d6 { Schwarz stützt e5. }
+6. Nf3 { Du erhöhst den Druck auf e5 und schirmst h4 ab. [%cal Gf3e5] [%hint Entwickle mit Druck auf e5.] }
+6... O-O { Schwarz rochiert, damit ist sein König dein Ziel. }
+7. f5 { Du sperrst den Lc8 ein und nimmst Raum. Später folgt g4. [%cal Gg2g4] [%hint Welcher Vorstoß nimmt dem Lc8 das Feld g4?] }
+( 7. Qe2? { 7...Lg4 fesselt den Sf3, und ...Sd4 droht. Spiel 7.f5. [%cal Rc8g4] } )
+( 7. Na4 { Auch gut: Du tauschst den Lc5 und kannst dann rochieren. } )
+*
