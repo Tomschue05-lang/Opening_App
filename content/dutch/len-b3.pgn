@@ -1,25 +1,31 @@
 [Event "Dutch: Leningrad 7.b3"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... f5 { Du kontrollierst e4 und willst später am Königsflügel angreifen. [%cal Gf5e4] [%hint Kontrolliere e4 mit dem Flügelbauern.] }
-2. g3 { Weiß stellt den Läufer nach g2, gegen deinen Hebel e5. }
-2... Nf6 { Dein Springer ist der zweite Wächter für e4. [%cal Gf6e4] [%hint Entwickle den Springer, er deckt e4.] }
-3. Bg2 { Der Läufer kämpft um e4. }
-3... g6 { Leningrad. [%hint Bereite das Fianchetto vor.] }
-4. Nf3 { Weiß kontrolliert e5. }
-4... Bg7 { Dein Läufer steht auf der langen Diagonale. Zieht der Sf6 weg, wirkt er auf e5. [%cal Gg7e5] [%hint Der Läufer bekommt die lange Diagonale.] }
-5. O-O { Weiß ist sicher. }
-5... O-O { Dein König ist sicher. Dein Hebel ist e5. [%cal Ge7e5] [%hint Bring den König in Sicherheit.] }
-6. c4 { Weiß nimmt Raum und will d5 spielen. }
-6... d6 { Du bereitest e5 vor. [%cal Ge7e5] [%hint Stütze e5 und halte den Aufbau flexibel.] }
-7. b3 { Weiß bereitet Lb2 gegen deinen Lg7 vor. }
-7... Qe8 { Die Dame stützt ...e5 und ...Sc6. [%cal Gd8e8] [%hint Die Dame wandert zum Königsflügel.] }
-8. Bb2 { Der Läufer hält deinen Lg7 im Zaum. }
-8... Na6 { Springer nach c7, dann ...e5. [%cal Ga6c7] [%hint Entwickle den Springer über den Rand Richtung c7.] }
-9. Nc3 { Weiß entwickelt und schaut nach d5. }
-9... c6 { Du kontrollierst d5 und hältst den Weg für ...e5 frei. [%cal Gc6d5,Ge7e5] [%hint Nimm Weiß das Feld d5.] }
-( 9... Nc5?? { Der Springer hängt nach dxc5. [%cal Rd4c5] } )
-10. Re1 { Weiß bereitet e4 vor. }
-10... e5 { Dein Hebel: Du nimmst dir Platz in der Mitte. [%cal Ge5d4] [%hint Spiele den Leningrader Hebel.] }
+1. d4 { Weiß besetzt die Mitte und will als Nächstes e4 oder c4 folgen lassen. }
+1... f5 { Der f-Bauer kontrolliert e4. Dafür wird dein König etwas offener, vor allem auf den Diagonalen. [%cal Gf5e4] [%hint Welches Feld in der Mitte soll Weiß nicht bekommen?] }
+2. g3 { Weiß will mit Lg2 um e4 kämpfen und seinen König sicher stellen. }
+2... Nf6 { Erst der Springer: Er bewacht e4 und lässt dir die Wahl der Bauernstellung. [%cal Gf6e4] [%hint Welche Figur hilft deinem f-Bauern, e4 zu halten?] }
+( 2... g6?! { 3.h4 stürmt sofort gegen deinen Königsflügel. Bring zuerst mit 2...Sf6 eine Figur ins Spiel. [%cal Rh2h4] } )
+3. Bg2 { Der Läufer zielt auf der langen Diagonale nach e4. }
+3... g6 { Leningrad: Der Läufer soll nach g7 und dort auf die Mitte wirken. [%cal Gf8g7] [%hint Wo steht dein Königsläufer am aktivsten, wenn du später ...e5 willst?] }
+4. Nf3 { Weiß kontrolliert e5 und erschwert dir den Hebel. [%cal Rf3e5] }
+4... Bg7 { Zieht der Sf6 einmal weg, wirkt der Läufer bis d4. [%csl Gd4] [%hint Stelle den Läufer auf die lange Diagonale.] }
+5. O-O { Weiß bringt den König weg, bevor die Mitte aufgeht. }
+5... O-O { Erst der König in Sicherheit, dann der Hebel ...e5. [%cal Ge7e5] [%hint Was brauchst du, bevor du die Mitte angreifst?] }
+6. c4 { Weiß nimmt Raum und will mit d5 deine Mitte einengen. [%cal Rd4d5] }
+6... d6 { Ohne ...d6 gibt es kein ...e5. Der Bauer nimmt Weiß außerdem das Feld e5. [%cal Ge7e5,Gd6e5] [%hint Welcher Bauer muss deinen Hebel vorbereiten?] }
+( 6... c5?! { 7.dxc5 nimmt den Bauern, und du musst ihm lange nachlaufen. Bereite mit 6...d6 lieber ...e5 vor. [%cal Rd4c5] } )
+( 6... d5?! { 7.cxd5 Sxd5 8.Sc3, und Weiß gewinnt Zeit am Springer. Mit ...g6 passt ...d6 besser. [%cal Rc4d5] } )
+7. b3 { Weiß will Lb2 spielen und deinem Lg7 auf der langen Diagonale begegnen. [%cal Rc1b2] }
+7... Qe8 { Wie gegen 7.Sc3: Die Dame stützt ...e5 und verlässt die d-Linie. [%cal Ge7e5] [%hint Welcher Damenzug bereitet deinen Hebel vor?] }
+( 7... e5 { Auch gut, laut Engine sogar stärker: Nimmt Weiß zweimal auf e5, greift ...Sfd7 den Springer an. [%cal Ge7e5] } )
+8. Bb2 { Der Läufer stellt sich deinem Lg7 entgegen und wartet auf ...e5. }
+8... Na6 { Der Springer kommt über den Rand und lässt deinem c-Bauern den Weg frei. [%cal Ga6c5] [%hint Wie entwickelst du den Damenspringer, ohne den c-Bauern zu blockieren?] }
+( 8... e5? { 9.dxe5 dxe5 10.Sxe5 gewinnt einen Bauern, weil auch Lb2 auf e5 wirkt. [%cal Rb2e5] } )
+9. Nc3 { Weiß entwickelt und will d5 oder e4 durchsetzen. [%cal Rc3d5] }
+9... c6 { Nimm Weiß das Feld d5, bevor du ...e5 spielst. [%cal Gc6d5] [%hint Welches Feld darf Weiß nicht bekommen?] }
+( 9... Nc5?? { 10.dxc5 nimmt den Springer einfach, denn der Bauer d4 schlägt nach c5. [%cal Rd4c5] } )
+10. Re1 { Weiß stellt den Turm hinter den e-Bauern und bereitet e4 vor. [%cal Re2e4] }
+10... e5 { Der Leningrader Hebel: Du greifst d4 an, bevor Weiß e4 spielt. [%cal Ge5d4] [%hint Alles ist vorbereitet. Welcher Hebel folgt?] }
+( 10... Ne4 { Auch gut: 10...Se4 setzt den Springer zuerst in die Mitte. [%cal Gf6e4] } )
 *

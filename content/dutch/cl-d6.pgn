@@ -1,23 +1,27 @@
 [Event "Dutch: Klassisch 2.Sf3 7.Sc3"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... f5 { Du kontrollierst e4 und willst später am Königsflügel angreifen. [%cal Gf5e4] [%hint Kontrolliere e4 mit dem Flügelbauern.] }
-2. Nf3 { Weiß entwickelt und kontrolliert e5. }
-2... Nf6 { Zweiter Wächter für e4, dein wichtigstes Feld. [%cal Gf6e4] [%hint Entwickle den Springer, er deckt e4.] }
+1. d4 { Weiß besetzt die Mitte und will als Nächstes e4 oder c4 folgen lassen. }
+1... f5 { Der f-Bauer kontrolliert e4. Dafür wird dein König etwas offener, vor allem auf den Diagonalen. [%cal Gf5e4] [%hint Welches Feld in der Mitte soll Weiß nicht bekommen?] }
+2. Nf3 { Weiß kontrolliert e5 und entwickelt, ohne sich festzulegen. [%cal Rf3e5] }
+2... Nf6 { Der Springer bewacht e4, dein wichtigstes Feld. [%cal Gf6e4] [%hint Welche Figur hält e4 mit dem f-Bauern?] }
 ( 2... f4?? { 3.Lxf4 nimmt den Bauern umsonst. [%cal Rc1f4] } )
-3. g3 { Weiß will den Läufer nach g2 stellen und um e4 kämpfen. }
-3... e6 { Du öffnest dem Lf8 den Weg. [%cal Gf8e7] [%hint Öffne den Läufer f8 und stütze d5.] }
-4. Bg2 { Der Läufer kämpft um e4 und schützt den König. }
-4... Be7 { Du machst die Rochade frei. [%hint Entwickle den Läufer und bereite die Rochade vor.] }
-5. O-O { Weiß ist sicher. }
-5... O-O { Dein König ist sicher, der Turm steht hinter dem f-Bauern. [%cal Gf8f5] [%hint Bring den König in Sicherheit.] }
+3. g3 { Weiß will mit Lg2 um e4 kämpfen. }
+3... e6 { ...e6 stützt f5 und öffnet dem Lf8 den Weg. [%cal Gf8e7] [%hint Wie machst du den Königsläufer frei und stützt f5?] }
+4. Bg2 { Der Läufer zielt nach e4 und deckt den weißen König. }
+4... Be7 { Entwickle und rochiere. Die Bauernmitte entscheidest du erst danach. [%cal Ge8g8] [%hint Welche Figur steht noch zwischen dir und der Rochade?] }
+5. O-O { Weiß bringt den König weg. }
+5... O-O { Nach der Rochade steht der Turm hinter deinem f-Bauern. [%cal Gf8f5] [%hint Wohin gehört dein König?] }
 6. c4 { Weiß nimmt Raum und kontrolliert d5. }
-6... d6 { Flexibel: ...Se4 und ...Dh5 bleiben möglich. [%hint Stütze e5 und halte den Aufbau flexibel.] }
-7. Nc3 { Weiß bereitet e4 vor. Mit De8 und Dh5 hältst du dagegen. }
-7... Qe8 { Dame zum Königsflügel. [%cal Gd8e8] [%hint Die Dame wandert zum Königsflügel.] }
-8. Qc2 { Weiß droht, mit e4 die Mitte zu öffnen. Droht: e4. [%cal Re2e4] }
-8... Qh5 { Deine Dame zielt auf h2 und den Sf3. [%cal Gh5h2] [%hint Die Dame übt Druck am Königsflügel aus.] }
-9. b3 { Weiß bereitet Lb2 vor. Dein Plan: e5 oder Sg4 mit Blick auf h2. [%cal Gf6g4] }
-9... Nc6 { Dein Springer greift d4 an. [%cal Gc6d4] [%hint Entwickle den Springer mit Druck auf d4.] }
+6... d6 { d6 bereitet ...e5 vor und nimmt Weiß das Feld e5. [%cal Ge6e5,Gd6e5] [%hint Welcher Bauer bereitet ...e5 vor?] }
+( 6... d5 { Auch gut: 6...d5 wechselt in den Stonewall. } )
+7. Nc3 { Weiß bereitet e4 vor. [%cal Rc3e4] }
+7... Qe8 { Die Dame stützt ...e5 und geht Richtung Königsflügel. [%cal Ge8h5] [%hint Wie kommt deine Dame zum Königsflügel und hilft bei ...e5?] }
+8. Qc2 { Weiß droht e4 und will die Mitte öffnen. [%cal Re2e4] }
+8... Qh5 { Von h5 aus drückt die Dame auf h2. [%cal Gh5h2] [%hint Wo stört deine Dame die weiße Rochadestellung?] }
+( 8... e5? { 9.dxe5 dxe5 10.Sxe5 gewinnt einen Bauern, denn e5 ist ungedeckt. [%cal Rd4e5,Rf3e5] } )
+( 8... Nc6 { Auch gut: 8...Sc6 entwickelt zuerst. [%cal Gc6d4] } )
+9. b3 { Weiß will Lb2 spielen und seine Mitte festigen. [%cal Rc1b2] }
+9... Nc6 { Erst der Springer mit Druck auf d4. ...e5 wäre jetzt noch zu früh. [%cal Gc6d4] [%hint Welche Figur fehlt noch, bevor ...e5 gut ist?] }
+( 9... e5? { 10.dxe5 dxe5 11.Sxe5 gewinnt einen Bauern, denn f5 versperrt deiner Dame den Weg. [%cal Rd4e5,Rf3e5] } )
 *

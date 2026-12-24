@@ -1,29 +1,36 @@
 [Event "Dutch: Klassisch 7.0-0 De8"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... f5 { Du kontrollierst e4 und willst später am Königsflügel angreifen. [%cal Gf5e4] [%hint Kontrolliere e4 mit dem Flügelbauern.] }
+1. d4 { Weiß besetzt die Mitte und will als Nächstes e4 oder c4 folgen lassen. }
+1... f5 { Der f-Bauer kontrolliert e4. Dafür wird dein König etwas offener, vor allem auf den Diagonalen. [%cal Gf5e4] [%hint Welches Feld in der Mitte soll Weiß nicht bekommen?] }
 2. c4 { Weiß nimmt Raum und kontrolliert d5. }
-2... Nf6 { Dein Springer ist der zweite Wächter für e4. [%cal Gf6e4] [%hint Entwickle den Springer, er deckt e4.] }
-3. g3 { Weiß will den Läufer nach g2 stellen und um e4 kämpfen. }
-3... e6 { Klassisch: flexibel mit ...e6 und ...Le7. [%hint Öffne den Läufer f8 und stütze d5.] }
-4. Bg2 { Der Läufer kämpft um e4 und schützt den König. }
-4... Be7 { Du machst die Rochade frei. [%hint Entwickle den Läufer und bereite die Rochade vor.] }
-5. Nc3 { Weiß greift e4 zum zweiten Mal an. }
-5... O-O { Dein König ist sicher. [%cal Gf8f5] [%hint Bring den König in Sicherheit.] }
-6. Nf3 { Weiß entwickelt und kontrolliert e5. }
-6... d6 { Dein Bauer stützt e5 und hält den Aufbau flexibel. [%hint Stütze e5 und halte den Aufbau flexibel.] }
-7. O-O { Weiß ist sicher und plant Te1 mit e4. }
-7... Qe8 { Dame zum Königsflügel. [%cal Gd8e8] [%hint Die Dame wandert zum Königsflügel.] }
-8. Re1 { Weiß stützt den Hebel e4. Droht: e4. [%cal Re2e4] }
-8... Qh5 { Deine Dame drückt auf f3 und e2. [%cal Gh5f3] [%hint Die Dame übt Druck am Königsflügel aus.] }
-9. e4 { Weiß öffnet die Mitte. Droht: exf5. [%cal Re4f5] }
-9... fxe4 { Du nimmst, sonst greift Weiß f5 und e6 an. [%cal Gf6e4] [%hint Nimm den Bauern in der Mitte.] }
-( 9... Ng4? { 10.h3 schickt den Springer an den Rand, danach fällt f5. Tausch zuerst auf e4. [%cal Rh2h3] } )
-10. Nxe4 { Weiß nimmt zurück und macht dem Turm die e-Linie frei. Droht: Sxf6+. [%cal Re4f6] }
-10... Nxe4 { Du tauschst, das nimmt dem Angriff die Kraft. [%hint Tausche die Figur im Zentrum.] }
-( 10... Ng4? { 11.h3 schickt den Springer an den Rand, und Weiß beherrscht e4. Tausch selbst mit 10...Sxe4. [%cal Rh2h3] } )
-11. Rxe4 { Weiß drückt auf der e-Linie gegen e6. Mit Sc6 und e5 löst du das. [%cal Re4e6] }
-11... Nc6 { Dein Springer kommt mit Druck auf d4 ins Spiel. [%cal Gc6d4] [%hint Entwickle den Springer mit Druck auf d4.] }
-( 11... e5? { 12.dxe5 nimmt den Bauern, denn du bist noch nicht entwickelt. Bring erst mit 11...Sc6 den Springer. [%cal Rd4e5] } )
-( 11... d5? { 12.cxd5 öffnet die Linien gegen deine schwachen Bauern. Entwickle mit 11...Sc6. [%cal Rc4d5] } ) *
+2... Nf6 { Der Springer bewacht e4, ohne dich schon auf eine Struktur festzulegen. [%cal Gf6e4] [%hint Welche Figur hält e4 mit dem f-Bauern?] }
+3. g3 { Weiß will mit Lg2 um e4 kämpfen. }
+3... e6 { Klassisch: ...e6 und ...Le7, später ...d6 mit dem Ziel ...e5. [%cal Gf8e7] [%hint Wie machst du den Königsläufer frei, ohne ein Fianchetto?] }
+4. Bg2 { Der Läufer zielt nach e4 und deckt den weißen König. }
+4... Be7 { Entwickle und rochiere. Die Bauernmitte entscheidest du erst danach. [%cal Ge8g8] [%hint Welche Figur steht noch zwischen dir und der Rochade?] }
+5. Nc3 { Weiß unterstützt ein späteres e4. [%cal Rc3e4] }
+5... O-O { Rochiere, bevor Weiß die Mitte öffnen kann. [%hint Wohin gehört dein König, bevor e4 kommt?] }
+6. Nf3 { Weiß deckt d4 und kontrolliert e5. }
+6... d6 { d6 bereitet ...e5 vor. Das ist hier dein Ziel statt ...d5. [%cal Ge6e5] [%hint Welcher Bauer bereitet ...e5 vor?] }
+( 6... d5 { Auch gut: 6...d5 wechselt in den Stonewall. } )
+( 6... Ne4 { Auch gut: 6...Se4 besetzt das Feld sofort. [%cal Gf6e4] } )
+7. O-O { Weiß rochiert und will mit Te1 und e4 die Mitte öffnen. [%cal Re2e4] }
+7... Qe8 { Die Dame stützt ...e5 und kann nach h5 oder g6. [%cal Ge8h5] [%hint Wie kommt deine Dame zum Königsflügel und hilft bei ...e5?] }
+( 7... Ne4 { Auch gut: 7...Se4, die Linie spielt 7...De8. [%cal Gf6e4] } )
+8. Re1 { Der Turm steht hinter dem e-Bauern. Weiß droht e4. [%cal Re2e4] }
+8... Qh5 { Von h5 drückt die Dame auf Sf3 und h2. [%cal Gh5f3,Gh5h2] [%hint Wo stört deine Dame die weiße Rochadestellung?] }
+( 8... Ne4 { Auch gut: 8...Se4 stoppt e4 sofort. [%cal Gf6e4] } )
+9. e4 { Weiß öffnet die Mitte und droht exf5. [%cal Re4f5] }
+9... fxe4 { Tausch sofort: Sonst nimmt Weiß auf f5, und e6 wird schwach. [%cal Gf5e4] [%hint Lass den Bauern f5 nicht hängen. Wie räumst du die Mitte ab?] }
+( 9... Ng4? { 10.h3 schickt den Springer nach h6, und Weiß nimmt danach auf f5. [%cal Rh2h3] } )
+( 9... e5? { 10.dxe5 dxe5 11.Sd5 greift Le7 und c7 an. Tausch zuerst auf e4. [%cal Rc3d5] } )
+10. Nxe4 { Weiß nimmt zurück, öffnet die e-Linie und droht Sxf6+. [%cal Re4f6] }
+10... Nxe4 { Jeder Tausch nimmt dem weißen Raumvorteil Kraft. [%hint Wie nimmst du dem Angriff eine Figur?] }
+( 10... Ng4? { 11.h3 treibt den Springer zurück, und Weiß beherrscht die Mitte. Tausch auf e4. [%cal Rh2h3] } )
+( 10... e5? { 11.Sxf6+ gxf6 reißt die Stellung vor deinem König auf. Tausch mit 10...Sxe4. [%cal Re4f6] } )
+11. Rxe4 { Der Turm drückt auf der e-Linie gegen e6. [%cal Re4e6] }
+11... Nc6 { Der Springer greift d4 an, danach kommt der Läufer nach d7. [%cal Gc6d4,Gc8d7] [%hint Welche Figur bringt Druck auf d4?] }
+( 11... e5? { 12.dxe5 nimmt den Bauern, denn du bist noch nicht entwickelt. Bring erst den Springer. [%cal Rd4e5] } )
+( 11... d5? { 12.cxd5 öffnet die Linien gegen deine schwachen Bauern. Entwickle mit 11...Sc6. [%cal Rc4d5] } )
+*

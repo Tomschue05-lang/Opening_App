@@ -1,21 +1,25 @@
 [Event "Dutch: Staunton-Gambit 2.e4"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... f5 { Du kontrollierst e4 und willst später am Königsflügel angreifen. [%cal Gf5e4] [%hint Kontrolliere e4 mit dem Flügelbauern.] }
-2. e4 { Das Staunton-Gambit: Weiß opfert einen Bauern für schnelle Entwicklung. Droht: exf5. [%cal Re4f5] }
-2... fxe4 { Nimm das Gambit an. [%hint Nimm den Bauern in der Mitte.] }
-( 2... e6? { 3.exf5 exf5 lässt dir einen schwachen Bauern und die offene e-Linie. Nimm mit 2...fxe4. [%cal Re4f5] } )
-3. Nc3 { Weiß greift e4 an, statt sofort zu nehmen. Droht: Sxe4. [%cal Rc3e4] }
-3... Nf6 { Du deckst e4 und entwickelst. [%cal Gf6e4] [%hint Entwickle den Springer, er deckt e4.] }
-4. Bg5 { Weiß will deinen Wächter von e4 beseitigen. }
-4... Nc6 { Dein Springer greift d4 an und lenkt ab. [%cal Gc6d4] [%hint Entwickle den Springer mit Druck auf d4.] }
-5. d5 { Weiß jagt den Springer. Droht: dxc6. [%cal Rd5c6] }
-5... Ne5 { Der Springer steht stark auf e5. [%csl Ge5] [%hint Der Springer springt ins Zentrum.] }
-6. Qd4 { Weiß greift den Se5 und den e4 an. Droht: Dxe5. [%cal Rd4e5] }
-6... Nf7 { Zieh den Springer ab, Läufer g5 hängt gleich. [%cal Gf7g5] [%hint Zieh den Springer zurück in Sicherheit.] }
-7. Bxf6 { Weiß tauscht den Verteidiger. Droht: Lxg7. [%cal Rf6g7] }
-7... exf6 { Du nimmst zurück und öffnest dem Lf8 den Weg. [%hint Schlag mit dem Bauern zum Zentrum hin.] }
-8. Qxe4+ { Weiß holt den Bauern mit Schach zurück. Du blockst und bietest den Damentausch an. }
-8... Qe7 { Du blockst und bietest den Damentausch an. Das Material ist gleich, und du hast das Läuferpaar. [%hint Blockiere das Schach mit der Dame.] }
-( 8... Ne5?? { 9.f4 vertreibt den gefesselten Springer oder gewinnt ihn. Tausch mit 8...De7 die Damen. [%cal Rf2f4] } ) *
+1. d4 { Weiß besetzt die Mitte und will als Nächstes e4 oder c4 folgen lassen. }
+1... f5 { Der f-Bauer kontrolliert e4. Dafür wird dein König etwas offener, vor allem auf den Diagonalen. [%cal Gf5e4] [%hint Welches Feld in der Mitte soll Weiß nicht bekommen?] }
+2. e4 { Staunton-Gambit: Weiß opfert einen Bauern für schnelle Entwicklung. [%cal Re4f5] }
+2... fxe4 { Nimm den Bauern. Weiß muss ihn erst zurückholen. [%hint Darfst du das Angebot annehmen?] }
+( 2... e6? { 3.exf5 exf5 lässt dir einen schwachen Bauern und die offene e-Linie. [%cal Re4f5] } )
+3. Nc3 { Weiß greift e4 an. [%cal Rc3e4] }
+3... Nf6 { Du entwickelst und deckst den Mehrbauern. [%cal Gf6e4] [%hint Welche Figur verteidigt e4 und entwickelt zugleich?] }
+4. Bg5 { Weiß greift den Verteidiger von e4 an. [%cal Rg5f6] }
+4... Nc6 { Statt stur zu decken, greifst du d4 an. [%cal Gc6d4] [%hint Wie antwortest du mit einem Gegenangriff in der Mitte?] }
+( 4... g6 { Auch gut: 4...g6, der Läufer kommt nach g7. [%cal Gf8g7] } )
+5. d5 { Weiß jagt den Springer und nimmt Raum. [%cal Rd5c6] }
+5... Ne5 { Auf e5 steht der Springer zentral und kontrolliert f3 und d3. [%cal Ge5f3,Ge5d3] [%hint Wohin mit dem Springer, damit er mitten im Spiel bleibt?] }
+6. Qd4 { Die Dame greift Se5 und e4 zugleich an. [%cal Rd4e5,Rd4e4] }
+6... Nf7 { Der Springer weicht aus und greift den Lg5 an. [%cal Gf7g5] [%hint Welcher Rückzug trifft zugleich eine weiße Figur?] }
+7. Bxf6 { Weiß gibt den Läufer, um den Verteidiger von e4 zu beseitigen. }
+7... exf6 { Du nimmst zur Mitte hin und öffnest dem Lf8 den Weg. [%hint Mit welchem Bauern bleibt dein König geschützter?] }
+( 7... gxf6?! { 8.Dxe4 lässt deinen König ohne sichere Ecke. Nimm mit dem e-Bauern. [%cal Rd4e4] } )
+8. Qxe4+ { Weiß holt den Bauern mit Schach zurück. }
+8... Qe7 { Du blockst und bietest den Damentausch an. So verliert Weiß den Angriff. [%cal Ge7e4] [%hint Wie blockst du das Schach so, dass die Damen verschwinden?] }
+( 8... Ne5?? { 9.f4 greift den gefesselten Springer an und gewinnt ihn. [%cal Rf2f4] } )
+( 8... Be7?! { 9.0-0-0 lässt die Damen auf dem Brett, und Weiß greift an. Spiele 8...De7. [%cal Re1c1] } )
+*

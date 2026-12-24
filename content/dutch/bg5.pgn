@@ -1,18 +1,23 @@
 [Event "Dutch: 2.Lg5"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... f5 { Du kontrollierst e4 und willst später am Königsflügel angreifen. [%cal Gf5e4] [%hint Kontrolliere e4 mit dem Flügelbauern.] }
-2. Bg5 { Weiß verhindert dein bequemes e6, denn dann hinge die Dame auf d8. }
-2... Nf6 { Du entwickelst. Nimmt Weiß auf f6, bekommst du das Läuferpaar. [%cal Gf6e4] [%hint Entwickle den Springer, er deckt e4.] }
-3. Bxf6 { Weiß gibt den Läufer, um dir Doppelbauern zu machen. }
-3... exf6 { Du hast das Läuferpaar, und dein Bauer f6 bewacht e5. [%cal Gf6e5] [%hint Schlag mit dem Bauern zum Zentrum hin.] }
-4. e3 { Weiß öffnet dem Lf1 den Weg nach d3, dort greift er f5 an. }
-4... d5 { Zentrum besetzt. [%hint Besetze das Zentrum mit dem Damenbauern.] }
+1. d4 { Weiß besetzt die Mitte und will als Nächstes e4 oder c4 folgen lassen. }
+1... f5 { Der f-Bauer kontrolliert e4. Dafür wird dein König etwas offener, vor allem auf den Diagonalen. [%cal Gf5e4] [%hint Welches Feld in der Mitte soll Weiß nicht bekommen?] }
+2. Bg5 { Der Läufer zielt auf e7: Zieht der e-Bauer, sieht er deine Dame. [%cal Rg5e7] }
+2... Nf6 { Der Springer bewacht e4. Nimmt Weiß auf f6, bekommst du das Läuferpaar. [%cal Gf6e4] [%hint Welche Entwicklung ist trotz des Läufers auf g5 sicher?] }
+( 2... e6?? { 3.Lxd8 gewinnt deine Dame, denn e7 ist leer. [%cal Rg5d8] } )
+( 2... h6 { Auch gut: 2...h6 jagt den Läufer. Hier spielt die Linie 2...Sf6. } )
+( 2... g6 { Auch gut: 2...g6, die Linie spielt 2...Sf6. } )
+3. Bxf6 { Weiß gibt den Läufer, damit deine Bauern verdoppelt werden. }
+3... exf6 { Nimm zur Mitte: f6 deckt e5, und dein Lf8 bekommt Luft. [%cal Gf6e5] [%hint Mit welchem Bauern bleibt dein König sicher?] }
+( 3... gxf6? { 4.e4 e6 5.Dh5+ treibt deinen König in die Mitte. Nimm mit dem e-Bauern. [%cal Rd1h5] } )
+4. e3 { Weiß öffnet dem Lf1 den Weg nach d3, mit Blick auf f5. [%cal Rf1d3] }
+4... d5 { d5 nimmt Weiß das Feld e4 und baut eine feste Mitte. [%cal Gd5e4] [%hint Welcher Bauer hilft, e4 dauerhaft zu sperren?] }
 5. Nf3 { Weiß entwickelt und kontrolliert e5. }
-5... Bd6 { Der Läufer schaut nach h2 und bewacht e5. [%cal Gd6h2] [%hint Entwickle den Läufer aktiv.] }
-6. Bd3 { Weiß greift f5 an, der Bauer ist durch den Lc8 gedeckt. }
-6... O-O { Dein König ist sicher. Der Turm kommt später nach e8. [%cal Gf8e8] [%hint Bring den König in Sicherheit.] }
-7. O-O { Weiß ist sicher. Jetzt festigst du d5 mit c6. }
-7... c6 { Dein Bauer stützt d5 solide. [%cal Gc6d5] [%hint Stütze d5 mit einem Bauern.] }
+5... Bd6 { Der Läufer deckt e5 und schaut nach h2. [%cal Gd6h2] [%hint Wo steht dein Königsläufer am aktivsten?] }
+6. Bd3 { Weiß greift f5 an, dein Lc8 deckt den Bauern. [%cal Rd3f5] }
+6... O-O { Rochiere. Der Turm kommt später nach e8. [%hint Was bereitet deinen Turm vor?] }
+7. O-O { Weiß rochiert und will mit c4 dein d5 angreifen. [%cal Rc2c4] }
+7... c6 { c6 sichert d5 im Voraus gegen c4. [%cal Gc6d5] [%hint Wie hältst du d5, bevor c4 kommt?] }
+( 7... Nc6 { Auch gut: 7...Sc6 entwickelt, die Linie spielt 7...c6. } )
 *

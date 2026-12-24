@@ -1,15 +1,16 @@
 [Event "Dutch Defense: 2.Lf4: ...Sf6, ...e6, ...Le7 und ...b6"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... f5 { Holländisch: Du kontrollierst e4 sofort. [%hint Kontrolliere e4 mit dem Flügelbauern.] }
-2. Bf4 { Weiß entwickelt den Läufer früh und schaut auf c7. [%cal Rf4c7] }
-2... Nf6 { Du entwickelst den Springer und hütest e4. [%cal Gf6e4] [%hint Bring den Königsspringer heraus.] }
+1. d4 { Weiß besetzt die Mitte und will als Nächstes e4 oder c4 folgen lassen. }
+1... f5 { Der f-Bauer kontrolliert e4. Dafür wird dein König etwas offener, vor allem auf den Diagonalen. [%cal Gf5e4] [%hint Welches Feld in der Mitte soll Weiß nicht bekommen?] }
+2. Bf4 { Weiß entwickelt den Läufer früh, mit Blick auf e5 und c7. [%cal Rf4c7] }
+2... Nf6 { Der Springer bewacht e4, noch bevor Weiß es ansteuert. [%cal Gf6e4] [%hint Welche Figur hält e4 mit dem f-Bauern?] }
 3. e3 { Weiß öffnet dem Lf1 den Weg nach d3. }
-3... e6 { Der Bauer öffnet deinem Läufer den Weg. [%cal Gf8d6] [%hint Mach Platz für den Königsläufer.] }
-4. Nf3 { Weiß entwickelt und kontrolliert e5. }
-4... Be7 { Ruhige Entwicklung, danach darfst du rochieren. [%cal Ge8g8] [%hint Stell den Läufer vor den König.] }
-( 4... b6 )
-5. Bd3 { Weiß greift f5 an. Mit Lb7 kämpfst du um e4. }
-5... b6 { Dein Damenläufer soll auf die lange Diagonale. [%cal Gc8b7] [%hint Bereite das Damenfianchetto vor.] }
+3... e6 { ...e6 stützt f5 und öffnet deinem Königsläufer den Weg. [%cal Gf8e7] [%hint Wie machst du Platz für den Königsläufer?] }
+4. Nf3 { Weiß kontrolliert e5. }
+4... Be7 { Ruhig entwickeln, dann steht der König bald sicher. [%cal Ge8g8] [%hint Was bereitet die Rochade vor?] }
+( 4... b6 { Auch gut: 4...b6 bringt den Läufer sofort nach b7. [%cal Gc8b7] } )
+5. Bd3 { Weiß schaut auf f5 und bremst deinen Springer. [%cal Rd3f5] }
+5... b6 { Dein Damenläufer soll nach b7 und e4 bewachen. [%cal Gc8b7] [%hint Wie hilft dein zweiter Läufer im Kampf um e4?] }
+( 5... d5?! { Damit gibst du e5 auf, und Weiß beherrscht das Feld mit dem Lf4. [%cal Rf4e5] } )
 *

@@ -1,22 +1,28 @@
 [Event "Dutch: Stonewall 5.0-0 Ld6"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... f5 { Du kontrollierst e4 und willst später am Königsflügel angreifen. [%cal Gf5e4] [%hint Kontrolliere e4 mit dem Flügelbauern.] }
-2. g3 { Weiß stellt den Läufer nach g2, gegen deinen Hebel e5. }
-2... Nf6 { Dein Springer ist der zweite Wächter für e4. [%cal Gf6e4] [%hint Entwickle den Springer, er deckt e4.] }
-3. Bg2 { Der Läufer kämpft um e4. }
-3... e6 { Stonewall: ...e6 und ...d5 bilden die Mauer. [%cal Ge6d5] [%hint Öffne den Läufer f8 und stütze d5.] }
-4. Nf3 { Weiß kontrolliert e5, das Loch deiner Mauer. }
-4... d5 { Die Bauernkette f5-e6-d5 hält e4. [%csl Ye4] [%hint Besetze das Zentrum mit dem Damenbauern.] }
-5. O-O { Weiß ist sicher. }
-5... Bd6 { Der Läufer bewacht e5 und schaut nach h2. [%cal Gd6e5] [%hint Entwickle den Läufer aktiv.] }
-6. c4 { Weiß greift d5 an. Droht: cxd5. [%cal Rc4d5] }
-6... c6 { Dein Bauer stützt d5, die Mauer steht. [%cal Gc6d5] [%hint Stütze d5 mit einem Bauern.] }
-7. Nc3 { Der Springer ist der zweite Angreifer auf d5. Dein c6 hält die Mauer. }
-7... O-O { Dein König ist sicher. [%hint Bring den König in Sicherheit.] }
-8. Qc2 { Weiß schaut nach f5 und bewacht e4. }
-8... Qe8 { Dame auf den Königsflügel, Ziel ...Dh5. [%cal Gd8e8] [%hint Die Dame wandert zum Königsflügel.] }
-9. Bg5 { Weiß will den Sf6 tauschen, deinen Wächter von e4. }
-9... Nbd7 { Solide: Springer deckt f6. [%hint Entwickle den Damenspringer.] }
+1. d4 { Weiß besetzt die Mitte und will als Nächstes e4 oder c4 folgen lassen. }
+1... f5 { Der f-Bauer kontrolliert e4. Dafür wird dein König etwas offener, vor allem auf den Diagonalen. [%cal Gf5e4] [%hint Welches Feld in der Mitte soll Weiß nicht bekommen?] }
+2. g3 { Weiß will mit Lg2 um e4 kämpfen und seinen König sicher stellen. }
+2... Nf6 { Erst der Springer: Er bewacht e4 und lässt dir die Wahl der Bauernstellung. [%cal Gf6e4] [%hint Welche Figur hilft deinem f-Bauern, e4 zu halten?] }
+( 2... g6?! { 3.h4 stürmt sofort gegen deinen Königsflügel. Bring zuerst mit 2...Sf6 eine Figur ins Spiel. [%cal Rh2h4] } )
+3. Bg2 { Der Läufer zielt auf der langen Diagonale nach e4. }
+3... e6 { Stonewall: ...e6 öffnet dem Lf8 den Weg und bereitet ...d5 vor. [%cal Gd7d5] [%hint Welche Bauernmauer hält e4 dauerhaft fest?] }
+4. Nf3 { Weiß kontrolliert e5, das schwache Feld deiner kommenden Mauer. [%cal Rf3e5] }
+4... d5 { Die Kette f5, e6, d5 hält e4 fest. Preis: Kein Bauer deckt mehr e5. [%csl Ye4,Ye5] [%hint Setze den zweiten Wächter für e4 unter deine Bauern.] }
+5. O-O { Weiß rochiert und greift dann deine Mauer mit c4 an. [%cal Rc2c4] }
+5... Bd6 { Von d6 deckt der Läufer das schwache e5 und schaut nach h2. [%cal Gd6e5,Gd6h2] [%hint Welche Figur kann e5 ersetzen, was kein Bauer mehr tut?] }
+( 5... Be7 { Auch gut: 5...Le7, die Linie spielt das aktivere 5...Ld6. } )
+6. c4 { Weiß greift d5 an, die Spitze deiner Mauer. [%cal Rc4d5] }
+6... c6 { c6 stützt d5, so bleibt die Kette auch nach cxd5 stehen. [%cal Gc6d5] [%hint Wie hältst du d5 mit einem Bauern?] }
+( 6... dxc4?! { Du gibst die Mauer auf: 7.Sbd2 0-0 8.Sxc4 greift sofort deinen Ld6 an. [%cal Rb1d2] [%csl Rc4] } )
+7. Nc3 { Ein zweiter Angreifer auf d5. Dein c6 hält dagegen. [%cal Rc3d5] }
+7... O-O { Bring erst den König weg, bevor du vorne aktiv wirst. [%hint Was fehlt noch, bevor deine Dame nach vorne geht?] }
+8. Qc2 { Die Dame schaut auf e4 und f5 und bremst deinen Springer. [%cal Rc2f5] }
+8... Qe8 { Die Dame macht sich auf den Weg nach h5 zum weißen König. [%cal Ge8h5] [%hint Über welches Feld kommt deine Dame zum Königsflügel?] }
+( 8... Ne4 { Auch gut: 8...Se4 besetzt das Feld sofort, die Linie spielt 8...De8. [%cal Gf6e4] } )
+9. Bg5 { Weiß will den Sf6 tauschen, deinen wichtigsten Wächter von e4. [%cal Rg5f6] }
+9... Nbd7 { Der zweite Springer deckt f6. Nach Lxf6 nimmt er zurück. [%cal Gd7f6] [%hint Wie sicherst du deinen Springer auf f6 mit einer Figur?] }
+( 9... Qh5? { 10.Lxf6 gxf6 zerreißt deine Bauern vor dem König. Decke f6 erst mit 9...Sbd7. [%cal Rg5f6] } )
+( 9... Ne4 { Auch gut: 9...Se4 weicht nach vorne aus. [%cal Gf6e4] } )
 *

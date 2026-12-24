@@ -1,21 +1,23 @@
 [Event "Dutch: gegen London 2.Sf3 3.Lf4"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... f5 { Du kontrollierst e4 und willst später am Königsflügel angreifen. [%cal Gf5e4] [%hint Kontrolliere e4 mit dem Flügelbauern.] }
-2. Nf3 { Weiß entwickelt und kontrolliert e5. }
-2... Nf6 { Zweiter Wächter für e4, dein wichtigstes Feld. [%cal Gf6e4] [%hint Entwickle den Springer, er deckt e4.] }
+1. d4 { Weiß besetzt die Mitte und will als Nächstes e4 oder c4 folgen lassen. }
+1... f5 { Der f-Bauer kontrolliert e4. Dafür wird dein König etwas offener, vor allem auf den Diagonalen. [%cal Gf5e4] [%hint Welches Feld in der Mitte soll Weiß nicht bekommen?] }
+2. Nf3 { Weiß kontrolliert e5 und entwickelt, ohne sich festzulegen. [%cal Rf3e5] }
+2... Nf6 { Der Springer bewacht e4, dein wichtigstes Feld. [%cal Gf6e4] [%hint Welche Figur hält e4 mit dem f-Bauern?] }
 ( 2... f4?? { 3.Lxf4 nimmt den Bauern umsonst. [%cal Rc1f4] } )
-3. Bf4 { Der London-Läufer schaut auf e5 und c7. }
-3... e6 { Du stützt f5 und öffnest dem Lf8 den Weg. [%cal Gf8e7] [%hint Öffne den Läufer f8 und stütze d5.] }
-4. e3 { Weiß stützt d4 und öffnet dem Lf1 den Weg. }
-4... Be7 { Ruhige Entwicklung, danach darfst du rochieren. [%cal Ge8g8] [%hint Entwickle den Läufer und bereite die Rochade vor.] }
-5. Bd3 { Weiß greift f5 an. Mit Lb7 kämpfst du um e4. }
-5... b6 { Läufer auf die lange Diagonale, Druck auf e4. [%cal Gc8b7] [%hint Bereite die lange Diagonale für den Läufer vor.] }
-6. Nbd2 { Weiß kämpft um e4. }
-6... Bb7 { Der Läufer bewacht e4. [%cal Gb7e4] [%hint Bring den Läufer auf die lange Diagonale.] }
-7. h3 { Weiß gibt dem Lf4 ein Feld auf h2 und bereitet g4 vor. }
-7... O-O { Schnell rochiert, Zentrum kommt später. [%hint Bring den König in Sicherheit.] }
-8. O-O { Weiß ist sicher. Dein Angriff läuft über De8 und Dh5. }
-8... Qe8 { Dame nach h5, Druck auf f3. [%cal Gd8e8] [%hint Die Dame wandert zum Königsflügel.] }
+3. Bf4 { Londoner Aufbau: Der Läufer schaut auf e5 und c7. [%cal Rf4c7] }
+3... e6 { ...e6 stützt f5 und öffnet dem Lf8 den Weg. [%cal Gf8e7] [%hint Wie machst du den Königsläufer frei und stützt f5?] }
+4. e3 { Weiß festigt d4 und öffnet dem Lf1 den Weg. }
+4... Be7 { Ruhig entwickeln, dann rochieren. Der Angriff kommt später. [%cal Ge8g8] [%hint Was bereitet die Rochade vor?] }
+5. Bd3 { Der Läufer schaut auf f5. Dein e6 deckt den Bauern. [%cal Rd3f5] }
+5... b6 { Der Damenläufer soll nach b7 und von dort e4 bewachen. [%cal Gc8b7] [%hint Wie bringst du den zweiten Läufer in den Kampf um e4?] }
+( 5... d5?! { Damit gibst du e5 auf, und Weiß beherrscht das Feld mit dem Lf4. [%cal Rf4e5] } )
+6. Nbd2 { Weiß will e4 vorbereiten. [%cal Rd2e4] }
+6... Bb7 { Sf6, f5 und der Läufer bewachen gemeinsam e4. [%cal Gb7e4] [%hint Stelle den Läufer auf die lange Diagonale.] }
+7. h3 { Weiß gibt dem Lf4 ein Rückzugsfeld auf h2. [%cal Rf4h2] }
+7... O-O { König sichern, die Mitte kommt später. [%hint Was fehlt noch, bevor du angreifst?] }
+8. O-O { Weiß ist rochiert. Dein Plan läuft über den Königsflügel. }
+8... Qe8 { Die Dame geht nach h5. Aber c7 wird ungedeckt, dafür bekommst du das Läuferpaar. [%cal Ge8h5,Rf4c7] [%hint Wie gelangt deine Dame zum Königsflügel?] }
+( 8... d6 { Auch gut: 8...d6 versperrt dem Lf4 erst den Weg nach c7. [%cal Gd7d6] } )
 *

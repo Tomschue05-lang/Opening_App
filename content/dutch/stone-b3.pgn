@@ -1,22 +1,30 @@
 [Event "Dutch: Stonewall 6.b3"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... f5 { Du kontrollierst e4 und willst später am Königsflügel angreifen. [%cal Gf5e4] [%hint Kontrolliere e4 mit dem Flügelbauern.] }
-2. g3 { Weiß stellt den Läufer nach g2, gegen deinen Hebel e5. }
-2... Nf6 { Dein Springer ist der zweite Wächter für e4. [%cal Gf6e4] [%hint Entwickle den Springer, er deckt e4.] }
-3. Bg2 { Der Läufer kämpft um e4. }
-3... e6 { Du bereitest d5 vor, die Steinmauer. [%cal Gd7d5] [%hint Öffne den Läufer f8 und stütze d5.] }
-4. Nf3 { Weiß kontrolliert e5, das Loch deiner Mauer. }
-4... d5 { Stonewall-Mauer. [%hint Besetze das Zentrum mit dem Damenbauern.] }
-5. O-O { Weiß ist sicher. }
-5... Bd6 { Der Läufer bewacht e5 und schaut nach h2. [%cal Gd6e5] [%hint Entwickle den Läufer aktiv.] }
+1. d4 { Weiß besetzt die Mitte und will als Nächstes e4 oder c4 folgen lassen. }
+1... f5 { Der f-Bauer kontrolliert e4. Dafür wird dein König etwas offener, vor allem auf den Diagonalen. [%cal Gf5e4] [%hint Welches Feld in der Mitte soll Weiß nicht bekommen?] }
+2. g3 { Weiß will mit Lg2 um e4 kämpfen und seinen König sicher stellen. }
+2... Nf6 { Erst der Springer: Er bewacht e4 und lässt dir die Wahl der Bauernstellung. [%cal Gf6e4] [%hint Welche Figur hilft deinem f-Bauern, e4 zu halten?] }
+( 2... g6?! { 3.h4 stürmt sofort gegen deinen Königsflügel. Bring zuerst mit 2...Sf6 eine Figur ins Spiel. [%cal Rh2h4] } )
+3. Bg2 { Der Läufer zielt auf der langen Diagonale nach e4. }
+3... e6 { Stonewall: ...e6 öffnet dem Lf8 den Weg und bereitet ...d5 vor. [%cal Gd7d5] [%hint Welche Bauernmauer hält e4 dauerhaft fest?] }
+4. Nf3 { Weiß kontrolliert e5, das schwache Feld deiner kommenden Mauer. [%cal Rf3e5] }
+4... d5 { Die Kette f5, e6, d5 hält e4 fest. Preis: Kein Bauer deckt mehr e5. [%csl Ye4,Ye5] [%hint Setze den zweiten Wächter für e4 unter deine Bauern.] }
+5. O-O { Weiß rochiert und greift dann deine Mauer mit c4 an. [%cal Rc2c4] }
+5... Bd6 { Von d6 deckt der Läufer das schwache e5 und schaut nach h2. [%cal Gd6e5,Gd6h2] [%hint Welche Figur kann e5 ersetzen, was kein Bauer mehr tut?] }
+( 5... Be7 { Auch gut: 5...Le7, die Linie spielt das aktivere 5...Ld6. } )
 6. b3 { Weiß will mit La3 deinen guten Läufer tauschen. [%cal Rc1a3] }
-6... O-O { Dein König ist sicher. [%hint Bring den König in Sicherheit.] }
-7. Bb2 { Weiß stützt Se5. }
-7... c6 { Dein Bauer stützt d5, dann ...Se4. [%cal Gf6e4] [%hint Stütze d5 mit einem Bauern.] }
-8. Ne5 { Weiß besetzt das Loch der Steinmauer. Du forderst den Springer mit Sbd7. }
-8... Nbd7 { Tausch den starken Springer auf e5 ab. [%cal Gd7e5] [%hint Entwickle den Damenspringer.] }
-9. Nd2 { Weiß deckt e4 und kann den Springer nach f3 bringen. }
-9... Qe8 { Dame nach e8, später ...Dh5. [%cal Gd8e8] [%hint Die Dame wandert zum Königsflügel.] }
+6... O-O { Erst der König: Nach La3 kannst du immer noch tauschen. [%hint Was ist wichtiger, als sofort auf La3 zu reagieren?] }
+( 6... Qe7 { Auch gut: 6...De7, nach La3 Lxa3 Sxa3 bleibt es ruhig. } )
+7. Bb2 { Weiß stellt den Läufer hinter d4. Nach einem Tausch auf e5 wirkt er mit. }
+7... c6 { c6 festigt d5. Danach kann dein Springer beruhigt nach e4. [%cal Gc6d5,Gf6e4] [%hint Welcher Bauer festigt deine Mauer?] }
+8. Ne5 { Weiß besetzt e5, das kein schwarzer Bauer mehr vertreiben kann. [%csl Re5] }
+8... Nbd7 { Fordere den Vorposten mit dem Springer und behalte den guten Läufer. [%cal Gd7e5] [%hint Welche Figur soll den Se5 herausfordern?] }
+( 8... Bxe5?! { 9.dxe5 vertreibt deinen Sf6, und dein guter Läufer ist weg. [%cal Rd4e5,Re5f6] } )
+( 8... Ne4 { Auch gut: 8...Se4 besetzt zuerst das Feld. [%cal Gf6e4] } )
+9. Nd2 { Weiß deckt e4 und kann mit Sdf3 den Se5 stützen. [%cal Rd2f3] }
+9... Qe8 { Die Dame geht Richtung h5. Auf e5 tauschst du erst nach ...Se4. [%cal Ge8h5] [%hint Warum darfst du noch nicht auf e5 schlagen? Aktiviere erst die Dame.] }
+( 9... Nxe5?? { 10.dxe5 gabelt Sf6 und Ld6, eine Figur ist verloren. [%cal Re5f6,Re5d6] } )
+( 9... Bxe5?! { 10.dxe5 vertreibt deinen Sf6, und dein guter Läufer ist weg. [%cal Rd4e5,Re5f6] } )
+( 9... Ne4 { Auch gut: 9...Se4, danach kannst du auf e5 tauschen. [%cal Gf6e4] } )
 *
