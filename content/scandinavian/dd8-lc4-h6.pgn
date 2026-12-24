@@ -2,20 +2,22 @@
 [Result "*"]
 
 1. e4 { Weiß öffnet mit dem Königsbauern. }
-1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
-2. exd5 { Weiß nimmt den Bauern. }
-2... Qxd5 { Dame holt den Bauern zurück. [%hint Nimm mit der Dame zurück.] }
-3. Nc3 { Der Springer greift die Dame an und gewinnt Zeit. [%cal Rc3d5] }
-3... Qd8 { Die Dame geht ganz zurück und bleibt unangreifbar. [%hint Aktiviere die Dame, ohne sie zu gefährden.] }
+1... d5 { Du löst e4 sofort auf. So bekommt Weiß nie in Ruhe zwei Bauern auf e4 und d4. [%cal Gd5e4] [%hint Wie zwingst du e4 schon im ersten Zug zu einer Entscheidung?] }
+2. exd5 { Weiß nimmt. Schlägst du mit der Dame zurück, bekommt er ein Ziel, das er jagen kann. }
+2... Qxd5 { Die Dame holt den Bauern zurück. Der Preis: Sc3 greift sie gleich an und gewinnt ein Tempo. [%hint Welche Figur holt den Bauern sofort zurück?] }
+3. Nc3 { Hier ist das Tempo: Der Springer entwickelt sich und jagt deine Dame zugleich. [%cal Rc3d5] }
+3... Qd8 { Ganz zurück: Nichts greift die Dame mehr an. Dafür ist Weiß in der Entwicklung vorn. [%hint Wo kann Weiß mit keinem weiteren Tempo mehr rechnen?] }
+( 3... Qc6?? { 4.Lb5 fesselt die Dame an den König. Du verlierst sie für einen Läufer. [%cal Rf1b5] } )
 4. Bc4 { Der Läufer zielt auf den schwachen Punkt f7. [%cal Rc4f7] }
-4... Nf6 { Dein Springer kommt ins Spiel und behält das Feld d5 im Auge. [%cal Gf6d5] [%hint Bring den Königsspringer hinaus.] }
-( 4... e6 )
+4... Nf6 { Der Springer kommt heraus und behält d5 im Auge. [%cal Gf6d5] [%hint Welche Figur entwickelt sich ohne jede Festlegung?] }
+( 4... e6 { Auch gut: Die Mauer gegen den Lc4 kommt sofort. } )
 5. d3 { Weiß stützt den Lc4. }
-5... e6 { Der Lc4 prallt an diesem Bauern ab. [%csl Ye6] [%hint Stell dem weißen Läufer etwas entgegen.] }
-6. Bg5 { Weiß fesselt den Sf6. }
-6... Be7 { Der Sf6 ist gedeckt und nicht mehr gefesselt. [%cal Ge7f6] [%hint Löse die Fesselung.] }
+5... e6 { Der Lc4 prallt an diesem Bauern ab. Dein Lc8 kommt dafür erst später heraus. [%csl Ye6] [%hint Wie stellst du dem Lc4 eine Wand vor f7?] }
+6. Bg5 { Weiß fesselt den Sf6 an die Dame. [%cal Rg5d8] }
+6... Be7 { Der Läufer stellt sich dazwischen, und die Fesselung ist aufgehoben. [%cal Ge7f6] [%hint Wie löst du die Fesselung und bereitest die Rochade vor?] }
 7. Nf3 { Weiß entwickelt. }
-7... O-O { Die Rochade steht, jetzt kannst du im Zentrum handeln. [%hint Bring den König weg aus der Mitte.] }
-8. O-O { Weiß ist sicher. }
-8... h6 { Dein Bauer fragt den Lg5, wohin er will. [%cal Gh6g5] [%hint Jage den Läufer mit einem Randbauern.] }
+7... O-O { Der König ist sicher, jetzt kannst du im Zentrum handeln. [%hint Was kommt, bevor du die Mitte angreifst?] }
+8. O-O { Weiß rochiert. }
+8... h6 { Frag den Lg5 jetzt: Er muss sich festlegen. [%cal Gh6g5] [%hint Der Lg5 steht noch auf Abruf. Wie zwingst du ihn zu wählen?] }
+( 8... c5 { Auch gut: sofort der Hebel gegen die Mitte. } )
 *

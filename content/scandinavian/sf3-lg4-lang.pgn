@@ -2,20 +2,20 @@
 [Result "*"]
 
 1. e4 { Weiß öffnet mit dem Königsbauern. }
-1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
-2. exd5 { Weiß nimmt den Bauern. }
-2... Qxd5 { Dame holt den Bauern zurück. [%hint Nimm mit der Dame zurück.] }
+1... d5 { Du löst e4 sofort auf. So bekommt Weiß nie in Ruhe zwei Bauern auf e4 und d4. [%cal Gd5e4] [%hint Wie zwingst du e4 schon im ersten Zug zu einer Entscheidung?] }
+2. exd5 { Weiß nimmt. Schlägst du mit der Dame zurück, bekommt er ein Ziel, das er jagen kann. }
+2... Qxd5 { Die Dame holt den Bauern zurück. Der Preis: Sc3 greift sie gleich an und gewinnt ein Tempo. [%hint Welche Figur holt den Bauern sofort zurück?] }
 3. Nf3 { Weiß entwickelt und lässt deine Dame vorerst stehen. }
-3... Bg4 { Noch vor ...Sf6 fesselst du den Sf3. [%cal Gg4f3] [%hint Bring den Läufer sofort hinaus.] }
+3... Bg4 { Der Läufer geht sofort vor die Kette und fesselt den Sf3. [%cal Gg4f3] [%hint Welche Figur bringst du heraus, solange deine Dame Ruhe hat?] }
 4. Be2 { Weiß löst die Fesselung. }
-4... Nc6 { Der Springer ebnet den Weg zur langen Rochade. [%cal Gc6d4] [%hint Entwickle den Damenspringer und mach Platz für die lange Rochade.] }
-( 4... Nf6 )
-5. O-O { Weiß ist sicher. }
-5... O-O-O { Der König verlässt die Mitte, der Turm kommt nach d8. [%cal Gd8d5] [%hint Rochiere auf die Seite deiner Dame.] }
-6. Nc3 { Weiß jagt deine Dame. Droht: Sxd5. [%cal Rc3d5] }
-6... Qd7 { Die Dame weicht dem Sc3 aus und bleibt auf der d-Linie. [%csl Yd7] [%hint Zieh die Dame aus der Schusslinie.] }
-( 6... Qe6? { 7.Sg5! greift die Dame an und öffnet dem Le2 den Weg nach g4. Geh mit der Dame nach d7. [%cal Rf3g5] } )
-( 6... Qh5? { 7.h3! fragt den Läufer, und deine Dame wird weiter gejagt. Geh mit ihr nach d7. [%cal Rh2h3] } )
-7. d3 { Weiß bleibt passiv. }
-7... e5 { Dein Bauer nimmt Raum und öffnet den Lf8. [%cal Ge5d4] [%hint Nimm dir das Zentrum.] }
+4... Nc6 { Der Springer entwickelt sich und räumt den Weg zur langen Rochade. [%cal Gc6d4] [%hint Welche Figur steht der langen Rochade im Weg?] }
+( 4... Nf6 { Auch gut: erst der Königsspringer. } )
+5. O-O { Weiß rochiert. }
+5... O-O-O { Der Turm kommt hinter deine Dame auf die d-Linie. [%cal Gd8d5] [%hint Wie bringst du den Turm in einem Zug hinter die Dame?] }
+6. Nc3 { Jetzt greift der Springer deine Dame an. [%cal Rc3d5] }
+6... Qd7 { Die Dame bleibt auf der d-Linie und stützt den Lg4. [%csl Yd7] [%hint Wo bleibt die Dame vor dem Turm und deckt den Läufer?] }
+( 6... Qe6? { 7.Sg5! greift die Dame an und öffnet dem Le2 den Weg nach g4. [%cal Rf3g5] } )
+( 6... Qh5? { 7.h3! fragt den Läufer, und deine Dame wird weiter gejagt. [%cal Rh2h3] } )
+7. d3 { Weiß bleibt zurückhaltend. }
+7... e5 { Du nimmst die Mitte, die Weiß dir lässt, und öffnest den Lf8. [%cal Ge5d4] [%hint Weiß spielt nur d3. Wie nutzt du das?] }
 *

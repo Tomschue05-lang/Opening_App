@@ -2,25 +2,26 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
-2. exd5 { Weiß nimmt den Bauern. }
-2... Nf6 { Der Springer holt den Bauern, die Dame bleibt zu Hause. [%cal Gf6d5] [%hint Bring den Königsspringer ins Spiel.] }
+1... d5 { Du löst e4 sofort auf. So bekommt Weiß nie in Ruhe zwei Bauern auf e4 und d4. [%cal Gd5e4] [%hint Wie zwingst du e4 schon im ersten Zug zu einer Entscheidung?] }
+2. exd5 { Weiß nimmt. Schlägst du mit der Dame zurück, bekommt er ein Ziel, das er jagen kann. }
+2... Nf6 { Du holst d5 mit dem Springer zurück. So hat Sc3 keine Dame zum Jagen. [%cal Gf6d5] [%hint Wie holst du d5, ohne die Dame früh zu zeigen?] }
 3. Bb5+ { Weiß gibt Schach, um den Mehrbauern zu behalten. }
-3... Bd7 { Läufer blockt das Schach, beste Antwort. [%hint Block das Schach mit dem Läufer.] }
+3... Bd7 { Der Läufer blockt und bietet den Tausch an. [%hint Womit blockst du und tauschst dabei eine weiße Angriffsfigur?] }
 4. Bxd7+ { Weiß tauscht die Läufer. }
-4... Qxd7 { Die Dame holt den Läufer zurück. [%hint Nimm mit der Dame zurück.] }
-5. c4 { Weiß hält d5 fest. }
-5... e6 { Dein Bauer greift d5 an. [%hint Greif den feindlichen Bauern an.] }
-6. dxe6 { Weiß nimmt an. Droht: exd7+. [%cal Re6d7] }
-6... Qxe6+ { Mit Schach, dann Damentausch. [%hint Nimm mit der Dame zurück.] }
+4... Qxd7 { Die Dame nimmt zurück, der Sb8 behält c6. [%hint Welches Zurücknehmen lässt dem Sb8 sein bestes Feld?] }
+5. c4 { Weiß hält d5 fest, aber sein d-Bauer bleibt zurück. [%csl Yd3] }
+5... e6 { Du greifst d5 an, um deine Figuren zu befreien. [%cal Ge6d5] [%hint Wie brichst du die weiße Klammer auf?] }
+( 5... c6 { Auch gut: der Angriff auf d5 von der anderen Seite. } )
+6. dxe6 { Weiß nimmt an und droht exd7. [%cal Re6d7] }
+6... Qxe6+ { Mit Schach zurück, so geht kein Tempo verloren. [%hint Welches Zurücknehmen kommt mit Schach?] }
 7. Qe2 { Weiß bietet den Damentausch an. }
-7... Qxe2+ { Du tauschst, ohne Damen zählt dein Entwicklungsvorsprung. [%hint Schlag die Dame mit der Dame und gib Schach.] }
+7... Qxe2+ { Ohne Damen zählen deine schnelleren Figuren und die Schwäche auf d3. [%csl Yd3] [%hint Wem nützt ein Endspiel mit dem rückständigen d-Bauern?] }
 8. Nxe2 { Weiß nimmt zurück. }
-8... Nc6 { Du entwickelst. Droht: Sb4 mit Gabel auf c2. [%cal Gc6b4] [%hint Entwickle den Damenspringer.] }
-9. O-O { Weiß rochiert. d3 und c4 bleiben schwach. Droht: d4. [%cal Rd2d4] }
-9... O-O-O { Dein Turm steht sofort auf der d-Linie, wo d3 und d2 schwach sind. [%cal Gd8d3] [%hint Rochiere so, dass der Turm sofort wirkt.] }
+8... Nc6 { Der Springer zielt auf b4 und d4. [%cal Gc6b4,Gc6d4] [%hint Welche Figur drängt in die weißen Löcher?] }
+9. O-O { Weiß rochiert und will mit d4 seine Schwäche loswerden. [%cal Rd2d4] }
+9... O-O-O { Der Turm steht sofort auf der d-Linie und hält d4 auf. [%cal Gd8d3] [%hint Wie verhinderst du d4 mit einer weiteren Figur?] }
 10. Nbc3 { Weiß entwickelt. }
-10... Ne5 { Du greifst c4 an und schaust nach d3. Droht: Sxc4. [%cal Ge5c4,Ge5d3] [%hint Greife den Bauern c4 an.] }
-11. b3 { Weiß deckt c4, schwächt aber d3. }
-11... Nd3 { Dein Springer sitzt fest im weißen Lager. [%cal Gf6g4,Gd3f2] [%hint Besetze das schwache Feld.] }
+10... Ne5 { Der Springer greift c4 an und schaut nach d3. [%cal Ge5c4,Ge5d3] [%hint Welcher weiße Bauer kann nicht mehr von Bauern gedeckt werden?] }
+11. b3 { Weiß deckt c4, schwächt aber das Feld d3 weiter. [%csl Yd3] }
+11... Nd3 { Auf d3 sitzt dein Springer fest, kein Bauer kann ihn vertreiben. [%cal Gd3f2] [%hint Welches Feld kann Weiß mit keinem Bauern mehr decken?] }
 *

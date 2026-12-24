@@ -2,15 +2,17 @@
 [Result "*"]
 
 1. e4 { Weiß öffnet mit dem Königsbauern. }
-1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
-2. exd5 { Weiß nimmt den Bauern. }
-2... Qxd5 { Dame holt den Bauern zurück. [%hint Nimm mit der Dame zurück.] }
-3. Nc3 { Der Springer greift die Dame an und gewinnt Zeit. [%cal Rc3d5] }
-3... Qd6 { Die Dame weicht dem Springer aus und behält d4 im Blick. [%hint Aktiviere die Dame, ohne sie zu gefährden.] }
+1... d5 { Du löst e4 sofort auf. So bekommt Weiß nie in Ruhe zwei Bauern auf e4 und d4. [%cal Gd5e4] [%hint Wie zwingst du e4 schon im ersten Zug zu einer Entscheidung?] }
+2. exd5 { Weiß nimmt. Schlägst du mit der Dame zurück, bekommt er ein Ziel, das er jagen kann. }
+2... Qxd5 { Die Dame holt den Bauern zurück. Der Preis: Sc3 greift sie gleich an und gewinnt ein Tempo. [%hint Welche Figur holt den Bauern sofort zurück?] }
+3. Nc3 { Hier ist das Tempo: Der Springer entwickelt sich und jagt deine Dame zugleich. [%cal Rc3d5] }
+3... Qd6 { Von d6 behält die Dame d4 im Blick. Dafür können Sb5 und Lf4 sie treffen. [%cal Gd6d4] [%hint Wo weicht die Dame aus und schaut weiter auf die Mitte?] }
+( 3... Qc6?? { 4.Lb5 fesselt die Dame an den König. Du verlierst sie für einen Läufer. [%cal Rf1b5] } )
 4. Nf3 { Weiß entwickelt und bereitet d4 vor. [%cal Rf3d4] }
-4... Nf6 { Der Springer kommt heraus und kontrolliert e4. [%cal Gf6e4] [%hint Entwickle deinen Königsspringer.] }
+4... Nf6 { Der Springer kommt heraus und kontrolliert e4 und d5. [%cal Gf6e4] [%hint Welche Figur entwickelt sich ohne jede Festlegung?] }
 5. d4 { Weiß nimmt die Mitte. }
-5... c6 { Dein Bauer nimmt dem Sc3 die Felder b5 und d5. [%cal Gc6b5] [%hint Halte den Sc3 mit einem Bauern zurück.] }
-6. Bc4 { Weiß schaut nach f7. }
-6... Bg4 { Erst fesseln, dann kann ...e6 sicher folgen. [%cal Gg4f3] [%hint Der Läufer muss vor die Bauern.] }
+5... c6 { Der Bauer nimmt dem Sc3 die Felder b5 und d5. Die Dame bekommt c7. [%cal Gc6b5,Gc6d5] [%hint Welcher Bauer hält den Sc3 von deiner Dame fern?] }
+6. Bc4 { Der Läufer schaut nach f7. [%cal Rc4f7] }
+6... Bg4 { Erst der Läufer vor die Kette, dann ...e6. Er fesselt dabei den Sf3. [%cal Gg4f3] [%hint Welche Figur muss raus, bevor du ...e6 spielst?] }
+( 6... e6?! { Zu früh: Der Lc8 ist dann eingesperrt, und f7 ließ sich auch später decken. } )
 *

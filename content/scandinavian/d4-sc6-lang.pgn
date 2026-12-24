@@ -2,17 +2,17 @@
 [Result "*"]
 
 1. e4 { Weiß öffnet mit dem Königsbauern. }
-1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
-2. exd5 { Weiß nimmt den Bauern. }
-2... Qxd5 { Dame holt den Bauern zurück. [%hint Nimm mit der Dame zurück.] }
-3. d4 { Weiß besetzt die Mitte, statt deine Dame zu jagen. [%cal Rd4e5] }
-3... Nc6 { Dein Springer greift d4 an, bevor Weiß sich aufbaut. [%cal Gc6d4] [%hint Greif den weißen d-Bauern mit dem Springer an.] }
-4. Nf3 { Weiß deckt d4. Droht: Sc3 mit Angriff auf die Dame. [%cal Rb1c3] }
-4... Bg4 { Der Sf3 ist gefesselt, und d4 wackelt. [%cal Gg4f3] [%hint Nimm dem Verteidiger von d4 die Freiheit.] }
-5. Be2 { Weiß löst die Fesselung. Droht: c4 gegen deine Dame. [%cal Rc2c4] }
-5... O-O-O { Mehr Druck auf d4, denn der Turm steht dahinter. [%csl Yd4] [%hint Rochiere so, dass der Turm mitdrückt.] }
+1... d5 { Du löst e4 sofort auf. So bekommt Weiß nie in Ruhe zwei Bauern auf e4 und d4. [%cal Gd5e4] [%hint Wie zwingst du e4 schon im ersten Zug zu einer Entscheidung?] }
+2. exd5 { Weiß nimmt. Schlägst du mit der Dame zurück, bekommt er ein Ziel, das er jagen kann. }
+2... Qxd5 { Die Dame holt den Bauern zurück. Der Preis: Sc3 greift sie gleich an und gewinnt ein Tempo. [%hint Welche Figur holt den Bauern sofort zurück?] }
+3. d4 { Weiß besetzt die Mitte, statt deine Dame zu jagen. [%csl Yd4] }
+3... Nc6 { Weiß hat noch kein Sc3: Du greifst d4 sofort mit dem Springer an. [%cal Gc6d4] [%hint Wie nutzt du, dass d4 nur von der Dame gedeckt ist?] }
+4. Nf3 { Weiß deckt d4 und kann jetzt mit Sc3 deine Dame jagen. [%cal Rb1c3] }
+4... Bg4 { Der Läufer geht vor die Bauern und fesselt den Verteidiger von d4. [%cal Gg4f3] [%hint Wer deckt d4? Wie legst du diese Figur fest?] }
+5. Be2 { Weiß löst die Fesselung und will mit c4 deine Dame jagen. [%cal Rc2c4] }
+5... O-O-O { Der Turm kommt gegenüber von d4 auf die d-Linie. [%csl Yd4] [%hint Wie bringst du in einem Zug noch eine Figur gegen d4?] }
 6. c3 { Weiß stützt d4. }
-6... e5 { Bricht das Zentrum auf, d4 gerät unter Beschuss. [%cal Ge5d4] [%hint Schlag mit dem e-Bauern gegen die Mitte.] }
+6... e5 { Du brichst die Mitte auf, bevor Weiß rochiert hat. [%cal Ge5d4] [%hint Welcher Bauer kann d4 zusätzlich angreifen?] }
 7. Be3 { Weiß stützt d4 noch einmal. }
-7... Nge7 { Der letzte Springer kommt und will nach f5. [%cal Ge7f5] [%hint Entwickle den Königsspringer, ohne den f-Bauern zu blocken.] }
+7... Nge7 { Der letzte Springer will nach f5 und von dort auf d4 und e3. [%cal Ge7f5] [%hint Welche Figur kann den Verteidiger auf e3 angreifen?] }
 *

@@ -2,24 +2,25 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
-2. exd5 { Weiß nimmt den Bauern. }
-2... Nf6 { Der Springer holt den Bauern, die Dame bleibt zu Hause. [%cal Gf6d5] [%hint Bring den Königsspringer ins Spiel.] }
-3. d4 { Weiß nimmt die Mitte. }
-3... Nxd5 { Du holst den Bauern zurück. [%cal Gd5b4] [%hint Schlag den Bauern mit dem Springer.] }
+1... d5 { Du löst e4 sofort auf. So bekommt Weiß nie in Ruhe zwei Bauern auf e4 und d4. [%cal Gd5e4] [%hint Wie zwingst du e4 schon im ersten Zug zu einer Entscheidung?] }
+2. exd5 { Weiß nimmt. Schlägst du mit der Dame zurück, bekommt er ein Ziel, das er jagen kann. }
+2... Nf6 { Du holst d5 mit dem Springer zurück. So hat Sc3 keine Dame zum Jagen. [%cal Gf6d5] [%hint Wie holst du d5, ohne die Dame früh zu zeigen?] }
+3. d4 { Weiß gibt d5 her und baut die Mitte auf. }
+3... Nxd5 { Du holst den Bauern zurück, und d4 wird dein Ziel. [%csl Yd4] [%hint Welche Figur kann d5 schlagen?] }
+( 3... Qxd5 { Auch gut: Dann greift Sc3 deine Dame an. } )
 4. Nf3 { Weiß entwickelt. }
-4... Bg4 { Dein Läufer fesselt den Sf3 an die Dame. Er ist ein Verteidiger von d4. [%cal Gg4f3] [%hint Entwickle den Läufer mit Druck auf den Springer.] }
+4... Bg4 { Der Läufer geht vor ...e6 raus und fesselt den Sf3, der d4 deckt. [%cal Gg4f3] [%hint Wer deckt d4? Wie legst du diese Figur fest?] }
 5. Be2 { Weiß löst die Fesselung. }
-5... e6 { Dein Bauer öffnet den Läufer f8. [%csl Ye6] [%hint Stütze mit dem e-Bauern.] }
-6. O-O { Weiß ist sicher. }
-6... Be7 { Du machst die Rochade frei. [%cal Ge8g8] [%hint Entwickle den schwarzfeldrigen Läufer.] }
-7. c4 { Weiß jagt den Springer. Droht: cxd5. [%cal Rc4d5] }
-7... Nb6 { Der Springer weicht aus und greift c4 an. [%cal Gb6c4] [%hint Dein Springer ist angegriffen und braucht ein neues Feld.] }
-8. Nc3 { Weiß stützt d5. Droht: c5. [%cal Rc4c5] }
-8... O-O { Dein König ist sicher. [%cal Gg4f3] [%hint Bring den König in Sicherheit.] }
+5... e6 { Der Läufer ist draußen, also darf ...e6 den Sd5 stützen. [%cal Ge6d5] [%hint Welcher Bauer stützt d5 und öffnet den Lf8?] }
+6. O-O { Weiß rochiert. }
+6... Be7 { Der Läufer macht die Rochade frei. [%cal Ge8g8] [%hint Was fehlt noch zur Rochade?] }
+7. c4 { Weiß jagt den Springer. [%cal Rc4d5] }
+7... Nb6 { Der Springer weicht und greift sofort c4 an. [%cal Gb6c4] [%hint Wohin weicht der Springer und macht c4 zum Ziel?] }
+8. Nc3 { Weiß entwickelt. }
+8... O-O { Der König ist sicher, jetzt geht es gegen c4 und d4. [%hint Was erledigst du, bevor du die Mitte angreifst?] }
 9. Be3 { Weiß stützt d4. }
-9... Nc6 { Dein Springer drückt auf d4. [%cal Gc6d4] [%hint Greif d4 mit dem Springer an.] }
-10. b3 { Weiß deckt c4. }
-( 10. h3? { 10...Lxf3 11.Lxf3 Sxc4 nimmt den Bauern c4. Weiß muss ihn mit 10.b3 decken. [%cal Rg4f3] } )
-10... Bf6 { Dein Läufer drückt auf d4. [%cal Gf6d4] [%hint Stell den Königsläufer aktiver, mit Blick auf d4.] }
+9... Nc6 { Ein weiterer Angreifer auf d4. [%cal Gc6d4] [%hint Welche Figur erhöht den Druck auf d4?] }
+10. b3 { Weiß muss c4 decken. }
+( 10. h3? { 10...Lxf3 11.Lxf3 Sxc4 nimmt den Bauern c4. Weiß braucht erst b3. [%cal Gg4f3,Gb6c4] } )
+10... Bf6 { Von f6 drückt der Läufer direkt auf d4. [%cal Gf6d4] [%hint Von welchem Feld zielt der Le7 auf d4?] }
 *

@@ -2,28 +2,30 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Erobere Raum im Zentrum.] }
-2. exd5 { Weiß nimmt den Bauern. }
-2... Qxd5 { Dame holt den Bauern zurück. [%hint Nimm mit der Dame zurück.] }
-3. Nc3 { Der Springer greift die Dame an und gewinnt Zeit. [%cal Rc3d5] }
-3... Qd8 { Die Dame geht ganz zurück und bleibt unangreifbar. [%hint Aktiviere die Dame, ohne sie zu gefährden.] }
+1... d5 { Du löst e4 sofort auf. So bekommt Weiß nie in Ruhe zwei Bauern auf e4 und d4. [%cal Gd5e4] [%hint Wie zwingst du e4 schon im ersten Zug zu einer Entscheidung?] }
+2. exd5 { Weiß nimmt. Schlägst du mit der Dame zurück, bekommt er ein Ziel, das er jagen kann. }
+2... Qxd5 { Die Dame holt den Bauern zurück. Der Preis: Sc3 greift sie gleich an und gewinnt ein Tempo. [%hint Welche Figur holt den Bauern sofort zurück?] }
+3. Nc3 { Hier ist das Tempo: Der Springer entwickelt sich und jagt deine Dame zugleich. [%cal Rc3d5] }
+3... Qd8 { Ganz zurück: Nichts greift die Dame mehr an. Dafür ist Weiß in der Entwicklung vorn. [%hint Wo kann Weiß mit keinem weiteren Tempo mehr rechnen?] }
+( 3... Qc6?? { 4.Lb5 fesselt die Dame an den König. Du verlierst sie für einen Läufer. [%cal Rf1b5] } )
 4. d4 { Weiß nimmt die Mitte. }
-4... Nf6 { Du entwickelst und kontrollierst d5. [%cal Gf6d5] [%hint Entwickle den Königsspringer zum Zentrum.] }
-5. Nf3 { Weiß entwickelt. }
-5... Bg4 { Du fesselst den Sf3. [%cal Gg4f3] [%hint Entwickle den Läufer mit Druck auf den Springer.] }
-6. h3 { Weiß fragt den Läufer. Droht: hxg4. [%cal Rh3g4] }
-6... Bxf3 { Du tauschst den Verteidiger von d4. Droht: Lxd1. [%cal Gf3d1] [%hint Schlag den Springer mit dem Läufer.] }
-7. Qxf3 { Weiß nimmt zurück. Droht: Dxb7. [%cal Rf3b7] }
-7... c6 { Du deckst b7 und d5. [%cal Gc6d5] [%hint Stütze das Zentrum und gib der Dame Raum.] }
-( 7... Qxd4?? { 8.Dxb7 nimmt den Bauern und gewinnt danach den Turm a8. Decke b7 mit 7...c6. [%cal Rf3b7] } )
-( 7... Nc6? { 8.Lb5 fesselt den Springer, danach gewinnt ihn d5. Decke b7 mit 7...c6. [%cal Rf1b5] } )
+4... Nf6 { Du entwickelst und kontrollierst d5. [%cal Gf6d5] [%hint Welche Figur entwickelt sich und bewacht d5?] }
+5. Nf3 { Weiß deckt d4. }
+5... Bg4 { Der Läufer geht vor ...e6 raus und fesselt den Verteidiger von d4. [%cal Gg4f3] [%hint Welche Figur muss raus, bevor du ...e6 spielst?] }
+6. h3 { Weiß fragt den Läufer. [%cal Rh3g4] }
+6... Bxf3 { Du tauschst den Verteidiger von d4 und lockst die Dame nach f3. [%cal Gf3d1] [%hint Weichen oder d4 einen Verteidiger nehmen?] }
+( 6... Bh5?! { 7.g4 Lg6 schenkt Weiß Raum am Königsflügel mit Tempo. [%cal Rg2g4] } )
+7. Qxf3 { Die Dame zielt auf b7. [%cal Rf3b7] }
+7... c6 { Der Bauer sperrt die weiße Dame von b7 ab und stützt d5. [%cal Gc6d5] [%hint b7 hängt. Welcher Bauer stellt sich dazwischen?] }
+( 7... Qxd4?? { 8.Dxb7 gewinnt danach den Turm a8. Decke b7 mit 7...c6. [%cal Rf3b7] } )
+( 7... Nc6? { 8.Lb5 fesselt den Springer, danach droht d5. Decke b7 mit 7...c6. [%cal Rf1b5] } )
 ( 7... e6? { 8.Dxb7 nimmt den Bauern umsonst. Decke b7 mit 7...c6. [%cal Rf3b7] } )
 8. Be3 { Weiß deckt d4. }
-8... e6 { Dein Bauer gibt dem Läufer f8 den Weg. [%csl Ye6] [%hint Stütze d5 mit dem e-Bauern.] }
-9. Bd3 { Weiß schaut nach h7. }
-9... Nbd7 { Du deckst den Sf6. [%cal Gd7f6] [%hint Entwickle den Damenspringer.] }
-10. O-O { Weiß ist sicher. }
-10... Bd6 { Läufer zielt auf die Königsseite. [%hint Bring den Königsläufer ins Spiel.] }
+8... e6 { Die Bauern auf c6 und e6 übernehmen die Felder deines getauschten Läufers. [%csl Yc6,Ye6] [%hint Welcher Bauer stützt d5 und öffnet den Lf8?] }
+9. Bd3 { Weiß schaut nach h7. [%cal Rd3h7] }
+9... Nbd7 { Der Springer stützt den Sf6 und bereitet ...e5 oder ...c5 vor. [%cal Gd7f6] [%hint Welcher Springer fehlt noch, ohne den c-Bauern zu blocken?] }
+10. O-O { Weiß rochiert. }
+10... Bd6 { Der Läufer zielt auf h2 und kontrolliert e5. [%cal Gd6h2] [%hint Wo wirkt der letzte Läufer am weitesten?] }
 11. Rad1 { Weiß stützt d4. }
-11... O-O { Dein König ist sicher. [%cal Gd6h2] [%hint Bring den König in Sicherheit.] }
+11... O-O { Der König ist sicher, jetzt kannst du ...e5 oder ...c5 vorbereiten. [%hint Was fehlt, bevor du die Mitte angreifst?] }
 *

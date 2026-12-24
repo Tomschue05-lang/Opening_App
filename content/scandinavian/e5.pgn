@@ -2,18 +2,19 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
-2. e5 { Weiß geht vorbei. Dein Läufer kommt heraus, bevor du e6 spielst. }
-2... Bf5 { Der Läufer kommt vor ...e6 heraus. [%hint Entwickle den Damenläufer auf eine aktive Diagonale.] }
-3. Nf3 { Weiß stützt e5. }
-3... e6 { Du stützt d5, dein Läufer steht schon draußen. [%cal Gf8e7] [%hint Nimm mit dem e-Bauern Einfluss auf die Mitte.] }
+1... d5 { Du löst e4 sofort auf. So bekommt Weiß nie in Ruhe zwei Bauern auf e4 und d4. [%cal Gd5e4] [%hint Wie zwingst du e4 schon im ersten Zug zu einer Entscheidung?] }
+2. e5 { Weiß geht vorbei. Jetzt kann dein Lc8 ohne Mühe vor die Kette. }
+2... Bf5 { Genau jetzt raus: Nach ...e6 wäre der Läufer eingesperrt. [%cal Gf5c2] [%hint Welche Figur muss raus, bevor du ...e6 spielst?] }
+( 2... c5 { Auch gut: sofort der Hebel gegen die weiße Mitte. } )
+3. Nf3 { Weiß entwickelt und stützt e5. }
+3... e6 { Du stützt d5, der Läufer steht schon draußen. [%cal Ge6d5,Gf8e7] [%hint Der Damenläufer ist draußen. Welcher Bauernzug folgt?] }
 4. Be2 { Weiß macht die Rochade frei. }
-4... Nc6 { Dein Springer drückt auf d4 und e5. [%cal Gc6e5] [%hint Entwickle den Damenspringer zum Zentrum.] }
-5. O-O { Weiß ist sicher. }
-5... Nge7 { Der Springer lässt den Bauern f7 frei. [%hint Bring den Königsspringer ins Spiel.] }
+4... Nc6 { Der Springer drückt auf e5 und d4. [%cal Gc6e5,Gc6d4] [%hint Welche Figur drückt auf die Spitze der weißen Kette?] }
+5. O-O { Weiß rochiert. }
+5... Nge7 { Über e7 bleibt der f-Bauer frei für ...f6. [%cal Gf7f6] [%hint Wie entwickelst du den Springer, ohne den f-Bauern zu blocken?] }
 6. d3 { Weiß entwickelt langsam. }
-6... Qd7 { Du bereitest ...f6 und die lange Rochade vor. [%cal Gf7f6,Ge8c8] [%hint Verbinde deine Türme und plane lang zu rochieren.] }
-( 6... h6 { Zu langsam, Weiß bekommt mit d4 seine Kette. } )
-7. d4 { Weiß stützt e5. }
-7... f6 { Du greifst die Spitze e5 an. Droht: fxe5. [%cal Gf6e5] [%hint Greife die Spitze der Kette an.] }
+6... Qd7 { Die Dame macht Platz für die lange Rochade, ...f6 kommt danach. [%cal Gf7f6,Ge8c8] [%hint Wie verbindest du die Figuren für eine lange Rochade?] }
+( 6... h6?! { Zu langsam: Weiß spielt d4 und baut seine Kette in Ruhe auf. [%cal Rd3d4] } )
+7. d4 { Weiß stützt e5 mit dem d-Bauern. }
+7... f6 { Jetzt greifst du die Spitze der Kette an. [%cal Gf6e5] [%hint Welcher Bauer kann e5 sofort angreifen?] }
 *

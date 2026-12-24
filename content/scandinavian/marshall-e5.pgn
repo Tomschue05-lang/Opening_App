@@ -2,18 +2,21 @@
 [Result "*"]
 
 1. e4 { Weiß öffnet mit dem Königsbauern. }
-1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
-2. exd5 { Weiß nimmt den Bauern. }
-2... Nf6 { Der Springer holt den Bauern, die Dame bleibt zu Hause. [%cal Gf6d5] [%hint Entwickle den Königsspringer zum Zentrum.] }
-3. d4 { Weiß nimmt die Mitte. }
-3... Nxd5 { Du holst den Bauern zurück. [%cal Gd5b4] [%hint Schlag den Bauern mit dem Springer.] }
+1... d5 { Du löst e4 sofort auf. So bekommt Weiß nie in Ruhe zwei Bauern auf e4 und d4. [%cal Gd5e4] [%hint Wie zwingst du e4 schon im ersten Zug zu einer Entscheidung?] }
+2. exd5 { Weiß nimmt. Schlägst du mit der Dame zurück, bekommt er ein Ziel, das er jagen kann. }
+2... Nf6 { Du holst d5 mit dem Springer zurück. So hat Sc3 keine Dame zum Jagen. [%cal Gf6d5] [%hint Wie holst du d5, ohne die Dame früh zu zeigen?] }
+3. d4 { Weiß gibt d5 her und baut die Mitte auf. }
+3... Nxd5 { Du holst den Bauern zurück, und d4 wird dein Ziel. [%csl Yd4] [%hint Welche Figur kann d5 schlagen?] }
+( 3... Qxd5 { Auch gut: Dann greift Sc3 deine Dame an. } )
 4. c4 { Weiß jagt den Springer und nimmt sich Raum. [%cal Rc4d5] }
-4... Nf6 { Der Springer weicht, und ...e5 liegt in der Luft. [%cal Ge7e5] [%hint Zieh den angegriffenen Springer zurück.] }
-( 4... Nb6 )
+4... Nf6 { Der Springer geht zurück, damit ...e5 sofort folgen kann. [%cal Ge7e5] [%hint Wohin weicht der Springer für einen schnellen Gegenschlag?] }
+( 4... Nb6 { Auch gut: Der Springer behält c4 im Blick. } )
+( 4... Nb4? { 5.a3 schickt den Springer an den Rand nach a6. [%cal Ra2a3] } )
 5. Nc3 { Weiß entwickelt und kontrolliert d5. }
-5... e5 { Opfert kurz den Bauern und sprengt die Mitte. [%cal Ge5d4] [%hint Schlag sofort gegen d4 zu.] }
-6. dxe5 { Weiß nimmt. Droht: exf6. [%cal Re5f6] }
-6... Qxd1+ { Erst die Dame nehmen, denn dein Sf6 hängt. [%csl Yf6] [%hint Tausche zuerst die Damen mit Schach.] }
-7. Nxd1 { Weiß nimmt zurück. Droht: exf6. [%cal Re5f6] }
-7... Ne4 { Rettet den Sf6, droht ...Lb4+ und schaut auf f2. [%cal Ge4f2] [%hint Bring den Springer mit Aktivität nach vorn.] }
+5... e5 { Sofort gegen d4, solange der weiße König in der Mitte steht. [%cal Ge5d4] [%hint Wie sprengst du die Mitte, bevor Weiß rochiert?] }
+6. dxe5 { Weiß nimmt und greift deinen Sf6 an. [%cal Re5f6] }
+6... Qxd1+ { Erst die Damen: Mit Schach tauschst du, bevor der Sf6 fliehen muss. [%csl Yf6] [%hint Dein Sf6 hängt. Welcher Zwischenzug gibt Schach?] }
+( 6... Ng4? { 7.Dxd8+ Kxd8, und dein König verliert die Rochade ohne Ausgleich für den Bauern. } )
+7. Nxd1 { Weiß nimmt zurück, der Sf6 ist wieder angegriffen. [%cal Re5f6] }
+7... Ne4 { Nach vorn statt zurück: Es drohen ...Lb4+ und Druck auf f2. [%cal Ge4f2] [%hint Wohin flieht der Springer und droht gleich selbst etwas?] }
 *

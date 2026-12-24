@@ -2,29 +2,30 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
-2. exd5 { Weiß nimmt den Bauern. }
-2... Qxd5 { Dame holt den Bauern zurück. [%hint Nimm mit der Dame zurück.] }
-3. Nc3 { Der Springer greift die Dame an und gewinnt Zeit. [%cal Rc3d5] }
-3... Qd6 { Die Dame weicht dem Springer aus und behält d4 im Blick. [%hint Aktiviere die Dame, ohne sie zu gefährden.] }
+1... d5 { Du löst e4 sofort auf. So bekommt Weiß nie in Ruhe zwei Bauern auf e4 und d4. [%cal Gd5e4] [%hint Wie zwingst du e4 schon im ersten Zug zu einer Entscheidung?] }
+2. exd5 { Weiß nimmt. Schlägst du mit der Dame zurück, bekommt er ein Ziel, das er jagen kann. }
+2... Qxd5 { Die Dame holt den Bauern zurück. Der Preis: Sc3 greift sie gleich an und gewinnt ein Tempo. [%hint Welche Figur holt den Bauern sofort zurück?] }
+3. Nc3 { Hier ist das Tempo: Der Springer entwickelt sich und jagt deine Dame zugleich. [%cal Rc3d5] }
+3... Qd6 { Von d6 behält die Dame d4 im Blick. Dafür können Sb5 und Lf4 sie treffen. [%cal Gd6d4] [%hint Wo weicht die Dame aus und schaut weiter auf die Mitte?] }
+( 3... Qc6?? { 4.Lb5 fesselt die Dame an den König. Du verlierst sie für einen Läufer. [%cal Rf1b5] } )
 4. d4 { Weiß nimmt die Mitte. }
-4... Nf6 { Du entwickelst und kontrollierst d5. [%cal Gf6d5] [%hint Bring den Königsspringer ins Spiel.] }
+4... Nf6 { Du entwickelst und kontrollierst d5. [%cal Gf6d5] [%hint Welche Figur entwickelt sich und bewacht d5?] }
 ( 4... Nc6? { 5.Sb5! greift die Dame an, danach kommt Lf4 gegen c7. Entwickle mit 4...Sf6. [%cal Rc3b5] } )
 5. Nf3 { Weiß entwickelt. }
-5... c6 { Dein Bauer stützt d5 und macht Platz für die Dame. [%cal Gc6d5] [%hint Stütze das Zentrum und gib der Dame Raum.] }
-6. Ne5 { Weiß besetzt e5. Mit Sbd7 fragst du den Springer. }
-6... Nbd7 { Tausch den Eindringling. [%cal Gd7e5] [%hint Greif den Springer e5 an.] }
-7. Nc4 { Der Springer jagt deine Dame. Droht: Sxd6+. [%cal Rc4d6] }
-7... Qc7 { Dame weicht aus. [%hint Bring die Dame auf ein sicheres Feld.] }
-( 7... Qb4?? { 8.a3! fängt deine Dame ein: Sie muss sich gegen den Sc3 tauschen. Geh mit 7...Dc7 zurück. [%cal Ra2a3] } )
-8. Qf3 { Weiß bereitet Lf4 vor. Droht: Lf4. [%cal Rc1f4] }
-8... Nb6 { Der Springer greift Sc4 an. [%hint Spring nach b6.] }
-( 8... e5? { 9.dxe5 nimmt den Bauern, und der Springer f6 hängt danach. Frag den Sc4 mit 8...Sb6. [%cal Rd4e5] } )
-( 8... b5?? { 9.Lf4! greift die Dame an, und der Sc4 springt nach a5. Frag ihn mit 8...Sb6. [%cal Rc1f4] } )
-9. Bf4 { Weiß greift die Dame an. Droht: Lxc7. [%cal Rf4c7] }
-9... Qd7 { Stell die Dame in Sicherheit. [%hint Aktiviere die Dame, ohne sie zu gefährden.] }
-10. Nxb6 { Weiß tauscht. Droht: Sxa8. [%cal Rb6a8] }
-10... axb6 { Offene a-Linie für den Turm. [%hint Gewinne den Springer mit einem Bauernschlag.] }
-11. O-O-O { Weiß rochiert lang. Droht: d5. [%cal Rd4d5] }
-11... e6 { Du bremst d5. [%cal Ge6d5] [%hint Nimm mit dem e-Bauern Einfluss auf die Mitte.] }
+5... c6 { Der Bauer nimmt dem Sc3 die Felder b5 und d5. Die Dame bekommt c7. [%cal Gc6b5,Gc6d5] [%hint Welcher Bauer hält den Sc3 von deiner Dame fern?] }
+6. Ne5 { Von e5 drückt der Springer auf f7 und c6. [%cal Re5f7] }
+6... Nbd7 { Frag den Eindringling sofort: Er soll sich tauschen oder gehen. [%cal Gd7e5] [%hint Der Se5 ist stark. Wer greift ihn an?] }
+7. Nc4 { Der Springer weicht aus und droht Sxd6 mit Schach. [%cal Rc4d6] }
+7... Qc7 { Auf c7 ist die Dame sicher. Dafür war ...c6 da. [%hint Welches Feld hat ...c6 für die Dame freigemacht?] }
+( 7... Qb4?? { 8.a3! fängt deine Dame: Du musst sie für den Sc3 geben. Geh nach c7. [%cal Ra2a3] } )
+8. Qf3 { Weiß bereitet Lf4 gegen deine Dame vor. [%cal Rc1f4] }
+8... Nb6 { Tausch den aktiven Sc4 mit einer Figur, ohne die Mitte zu lockern. [%cal Gb6c4] [%hint Welche Figur fragt den Sc4, ohne einen Bauern zu bewegen?] }
+( 8... e5?? { 9.dxe5 nimmt den Bauern, und dein Sf6 hängt. [%cal Rd4e5] } )
+( 8... b5?? { 9.Lf4! greift deine Dame an und ist schneller als dein Schlag auf c4. [%cal Rc1f4] } )
+9. Bf4 { Der Läufer greift deine Dame an. [%cal Rf4c7] }
+9... Qd7 { Die Dame weicht und bleibt nah bei der Mitte. [%hint Wo steht die Dame sicher, ohne nach d8 zurückzugehen?] }
+10. Nxb6 { Weiß tauscht und greift den Turm a8 an. [%cal Rb6a8] }
+10... axb6 { Nimm mit dem a-Bauern: Die a-Linie öffnet sich für deinen Turm. [%cal Ga8a2] [%hint Welches Zurücknehmen schenkt deinem Turm eine Linie?] }
+11. O-O-O { Weiß rochiert lang und will d5 spielen. [%cal Rd4d5] }
+11... e6 { ...e6 stoppt d5. Dein Lc8 muss hier ausnahmsweise noch warten. [%cal Ge6d5] [%hint Weiß will d5. Welcher Bauer verbietet es?] }
 *

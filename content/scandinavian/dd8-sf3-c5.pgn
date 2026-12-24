@@ -2,20 +2,21 @@
 [Result "*"]
 
 1. e4 { Weiß öffnet mit dem Königsbauern. }
-1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
-2. exd5 { Weiß nimmt den Bauern. }
-2... Qxd5 { Dame holt den Bauern zurück. [%hint Nimm mit der Dame zurück.] }
-3. Nc3 { Der Springer greift die Dame an und gewinnt Zeit. [%cal Rc3d5] }
-3... Qd8 { Die Dame geht ganz zurück und bleibt unangreifbar. [%hint Aktiviere die Dame, ohne sie zu gefährden.] }
-4. Nf3 { Weiß entwickelt zuerst und will bald rochieren. }
-4... Nf6 { Von hier hält der Springer d5 und e4 unter Kontrolle. [%cal Gf6d5] [%hint Bring eine Leichtfigur Richtung Zentrum.] }
-5. Bc4 { Weiß schaut nach f7. }
-5... e6 { Sperrt dem Gegner die Diagonale und öffnet den Lf8. [%csl Ye6] [%hint Bau eine Mauer vor f7.] }
-( 5... Bg4? { Se5 greift Läufer und f7 an, deine Bauern werden zerrissen. } )
-6. O-O { Weiß ist sicher. }
-6... Be7 { Der Läufer steht bescheiden, aber die Rochade ist bereit. [%hint Entwickle den Königsläufer ruhig.] }
+1... d5 { Du löst e4 sofort auf. So bekommt Weiß nie in Ruhe zwei Bauern auf e4 und d4. [%cal Gd5e4] [%hint Wie zwingst du e4 schon im ersten Zug zu einer Entscheidung?] }
+2. exd5 { Weiß nimmt. Schlägst du mit der Dame zurück, bekommt er ein Ziel, das er jagen kann. }
+2... Qxd5 { Die Dame holt den Bauern zurück. Der Preis: Sc3 greift sie gleich an und gewinnt ein Tempo. [%hint Welche Figur holt den Bauern sofort zurück?] }
+3. Nc3 { Hier ist das Tempo: Der Springer entwickelt sich und jagt deine Dame zugleich. [%cal Rc3d5] }
+3... Qd8 { Ganz zurück: Nichts greift die Dame mehr an. Dafür ist Weiß in der Entwicklung vorn. [%hint Wo kann Weiß mit keinem weiteren Tempo mehr rechnen?] }
+( 3... Qc6?? { 4.Lb5 fesselt die Dame an den König. Du verlierst sie für einen Läufer. [%cal Rf1b5] } )
+4. Nf3 { Weiß entwickelt und wartet mit d4. }
+4... Nf6 { Der Springer hält d5 und e4 unter Kontrolle. [%cal Gf6d5] [%hint Welche Figur entwickelt sich ohne jede Festlegung?] }
+5. Bc4 { Weiß schaut nach f7. [%cal Rc4f7] }
+5... e6 { Der Bauer sperrt die Diagonale nach f7 und öffnet den Lf8. [%csl Ye6] [%hint Wie machst du den Lc4 stumpf?] }
+( 5... Bg4? { 6.Se5 greift Lg4 und f7 an. Nach ...Le6 7.Lxe6 fxe6 ist deine Struktur beschädigt. [%cal Rf3e5] } )
+6. O-O { Weiß rochiert. }
+6... Be7 { Der Läufer steht bescheiden, dafür ist die Rochade sofort bereit. [%hint Was fehlt noch zur Rochade?] }
 7. d4 { Weiß nimmt die Mitte. }
-7... O-O { Der König ist geschützt, der Turm darf mitspielen. [%hint Bring den König in Sicherheit.] }
+7... O-O { Erst der König weg, dann greifst du d4 an. [%hint Was erledigst du, bevor die Mitte aufgeht?] }
 8. Re1 { Weiß besetzt die e-Linie. }
-8... c5 { Dein Bauer greift d4 an, bevor Weiß sich festsetzt. [%cal Gc5d4] [%hint Schlag am Flügel gegen das Zentrum.] }
+8... c5 { Jetzt der Hebel: Der Bauer greift d4 an, bevor Weiß sich festsetzt. [%cal Gc5d4] [%hint Mit welchem Bauern greifst du d4 von der Seite an?] }
 *

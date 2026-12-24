@@ -2,22 +2,23 @@
 [Result "*"]
 
 1. e4 { Weiß öffnet mit dem Königsbauern. }
-1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
-2. exd5 { Weiß nimmt den Bauern. }
-2... Nf6 { Der Springer holt den Bauern, die Dame bleibt zu Hause. [%cal Gf6d5] [%hint Entwickle den Königsspringer zum Zentrum.] }
+1... d5 { Du löst e4 sofort auf. So bekommt Weiß nie in Ruhe zwei Bauern auf e4 und d4. [%cal Gd5e4] [%hint Wie zwingst du e4 schon im ersten Zug zu einer Entscheidung?] }
+2. exd5 { Weiß nimmt. Schlägst du mit der Dame zurück, bekommt er ein Ziel, das er jagen kann. }
+2... Nf6 { Du holst d5 mit dem Springer zurück. So hat Sc3 keine Dame zum Jagen. [%cal Gf6d5] [%hint Wie holst du d5, ohne die Dame früh zu zeigen?] }
 3. c4 { Weiß klammert sich mit dem c-Bauern an d5. [%cal Rc4d5] }
-3... c6 { Du bietest einen Bauern für schnelle Entwicklung an. [%cal Gc6d5] [%hint Greif den Bauern d5 von der Seite an.] }
-( 3... e6 )
-4. dxc6 { Weiß nimmt und hilft deiner Entwicklung. Droht: cxb7. [%cal Rc6b7] }
-4... Nxc6 { Einen Bauern weniger, dafür ziehen deine Figuren los. [%cal Gc6d4] [%hint Nimm mit einer Figur zurück, nicht mit dem Bauern.] }
+3... c6 { Du bietest einen Bauern an: Nimmt Weiß, kommt dein Sb8 gratis ins Spiel. [%cal Gc6d5] [%hint Wie greifst du d5 an und machst zugleich dem Springer Platz?] }
+( 3... e6 { Auch spielbar: das Isländische Gambit, schnell, aber riskanter. } )
+4. dxc6 { Weiß nimmt und hilft deiner Entwicklung. Es droht cxb7. [%cal Rc6b7] }
+4... Nxc6 { Ein Bauer weniger, dafür bist du klar schneller entwickelt. [%cal Gc6d4] [%hint Welches Zurücknehmen entwickelt eine Figur?] }
+( 4... e5 { Auch gut: Du lässt c6 stehen und entwickelst schnell, auch nach 5.cxb7. } )
 5. Nf3 { Weiß entwickelt. }
-5... e5 { Dein Bauer nimmt d4 weg und droht ...e4. [%cal Ge5e4] [%hint Besetze die Mitte mit dem e-Bauern.] }
-6. d3 { Weiß bremst e4. Du spielst es trotzdem. }
-6... e4 { Dein Bauer greift Sf3 und d3 auf einmal an. [%cal Ge4f3,Ge4d3] [%hint Stoße mitten in die weißen Figuren vor.] }
+5... e5 { Der Bauer nimmt d4 weg und droht ...e4. [%cal Ge5d4,Ge5e4] [%hint Wie verhinderst du d4 mit Raumgewinn?] }
+6. d3 { Weiß will e4 bremsen. }
+6... e4 { Trotzdem: Der Bauer greift Sf3 und d3 zugleich an. [%cal Ge4f3,Ge4d3] [%hint Du bist schneller entwickelt. Wie öffnest du die Stellung sofort?] }
 7. dxe4 { Weiß nimmt und lässt den Damentausch zu. }
-7... Qxd1+ { Damentausch mit Schach, Weiß verliert die Rochade. [%hint Zuerst die Damen tauschen, mit Schach.] }
-8. Kxd1 { Weiß nimmt zurück und kann nicht mehr rochieren. }
-8... Nxe4 { Jetzt droht ...Sxf2+ mit Gewinn des Turms. [%cal Ge4f2] [%hint Schlag den Bauern, der im Zentrum steht.] }
+7... Qxd1+ { Mit Schach tauschen: Der weiße König muss schlagen und verliert die Rochade. [%hint Was passiert mit dem weißen König, wenn die Damen jetzt verschwinden?] }
+8. Kxd1 { Der König steht nun in der Mitte. }
+8... Nxe4 { Der Springer holt den Bauern zurück und droht ...Sxf2+ mit Turmgewinn. [%cal Ge4f2] [%hint Welcher Schlag droht gleich eine Gabel?] }
 9. Be3 { Weiß deckt f2. }
-9... Bf5 { Dein Läufer kommt ins Spiel und macht den Weg zur langen Rochade frei. [%cal Ge8c8] [%hint Entwickle den Damenläufer aktiv.] }
+9... Bf5 { Der Läufer kommt heraus und macht die lange Rochade mit Schach möglich. [%cal Ge8c8] [%hint Welche Figur steht noch zwischen König und langer Rochade?] }
 *

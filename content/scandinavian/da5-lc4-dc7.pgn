@@ -2,21 +2,23 @@
 [Result "*"]
 
 1. e4 { Weiß öffnet mit dem Königsbauern. }
-1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
-2. exd5 { Weiß nimmt den Bauern. }
-2... Qxd5 { Dame holt den Bauern zurück. [%hint Nimm mit der Dame zurück.] }
-3. Nc3 { Der Springer greift die Dame an und gewinnt Zeit. [%cal Rc3d5] }
-3... Qa5 { Die Dame steht aktiv. [%hint Aktiviere die Dame mit Druck auf den Springer.] }
-4. Bc4 { Weiß zielt auf f7 und hält a2 gedeckt. [%cal Rc4f7] }
-4... Nf6 { Der Springer geht ins Spiel und beobachtet d5. [%cal Gf6d5] [%hint Entwickle zuerst eine Leichtfigur.] }
-( 4... c6 )
+1... d5 { Du löst e4 sofort auf. So bekommt Weiß nie in Ruhe zwei Bauern auf e4 und d4. [%cal Gd5e4] [%hint Wie zwingst du e4 schon im ersten Zug zu einer Entscheidung?] }
+2. exd5 { Weiß nimmt. Schlägst du mit der Dame zurück, bekommt er ein Ziel, das er jagen kann. }
+2... Qxd5 { Die Dame holt den Bauern zurück. Der Preis: Sc3 greift sie gleich an und gewinnt ein Tempo. [%hint Welche Figur holt den Bauern sofort zurück?] }
+3. Nc3 { Hier ist das Tempo: Der Springer entwickelt sich und jagt deine Dame zugleich. [%cal Rc3d5] }
+3... Qa5 { Von a5 bleibt die Dame aktiv. Zieht Weiß den d-Bauern, fesselt sie den Sc3 an den König. [%cal Ga5c3] [%hint Wo ist die Dame sicher und behält den Sc3 im Blick?] }
+( 3... Qc6?? { 4.Lb5 fesselt die Dame an den König. Du verlierst sie für einen Läufer. [%cal Rf1b5] } )
+4. Bc4 { Weiß lässt d4 weg und zielt sofort auf f7. [%cal Rc4f7] }
+4... Nf6 { Erst entwickeln: Der Springer schaut auf d5 und e4. [%cal Gf6d5,Gf6e4] [%hint Welche Figur kommt heraus, ohne etwas festzulegen?] }
+( 4... c6 { Auch gut: Die Dame bekommt sofort ihren Rückweg. } )
 5. d3 { Weiß stützt den Lc4. }
-5... c6 { Dein Bauer stoppt Sd5 und öffnet der Dame den Rückweg. [%cal Gc6d5] [%hint Schaffe der Dame Platz mit einem Bauern.] }
-( 5... Bg4 )
-6. Bd2 { Weiß droht einen Abzug mit dem Sc3. }
-6... Qc7 { Die Dame entgeht dem Ld2 und schaut auf h2. [%cal Gc7h2] [%hint Geh mit der Dame aus der Linie des Läufers.] }
+5... c6 { Der Bauer nimmt dem Sc3 das Feld d5 und öffnet der Dame den Rückweg. [%cal Ga5c7,Gc6d5] [%hint Wie verbietest du Sd5 und gibst der Dame Platz?] }
+( 5... Bg4 { Auch gut: Der Läufer kommt sofort vor die Bauernkette. } )
+6. Bd2 { Der Läufer zielt durch den Sc3 auf deine Dame. [%cal Rd2a5] }
+6... Qc7 { Die Dame geht aus der Linie, bevor der Sc3 abzieht, und schaut auf h2. [%cal Gc7h2] [%hint Der Ld2 lauert. Wohin gehst du, bevor es droht?] }
 7. Nf3 { Weiß entwickelt. }
-7... Bf5 { Der Läufer kommt heraus und nimmt d3 ins Visier. [%cal Gf5d3] [%hint Bring den Damenläufer vor ...e6 raus.] }
-8. O-O { Weiß ist sicher. }
-8... e6 { Festigt die Mitte und macht den Lf8 frei. [%csl Ye6] [%hint Schließe den Aufbau mit einem Bauern ab.] }
+7... Bf5 { Erst der Läufer, dann ...e6. Von f5 zielt er auf d3. [%cal Gf5d3] [%hint Welche Figur würde ...e6 einsperren?] }
+( 7... Bg4 { Auch gut: Er fesselt den Sf3 und steht auch vor der Kette. } )
+8. O-O { Weiß rochiert. }
+8... e6 { Jetzt schließt ...e6 die Struktur: d5 ist fest, der Lf8 kann raus. [%csl Yd5] [%hint Der Damenläufer ist draußen. Welcher Bauernzug folgt?] }
 *

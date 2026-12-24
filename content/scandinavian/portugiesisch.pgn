@@ -2,23 +2,24 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Erobere Raum im Zentrum.] }
-2. exd5 { Weiß nimmt den Bauern. }
-2... Nf6 { Der Springer holt den Bauern, die Dame bleibt zu Hause. [%cal Gf6d5] [%hint Entwickle den Königsspringer zum Zentrum.] }
-3. d4 { Weiß nimmt die Mitte. }
-3... Bg4 { Portugiesisches Gambit: Du greifst die Dame an und entwickelst schnell. Den Bauern d5 holst du später. [%cal Gg4d1] [%hint Setz die Dame mit dem Läufer unter Druck.] }
-4. f3 { Weiß jagt den Läufer. Droht: fxg4. [%cal Rf3g4] }
-4... Bf5 { Der Läufer bleibt aktiv. [%hint Rette den angegriffenen Läufer.] }
+1... d5 { Du löst e4 sofort auf. So bekommt Weiß nie in Ruhe zwei Bauern auf e4 und d4. [%cal Gd5e4] [%hint Wie zwingst du e4 schon im ersten Zug zu einer Entscheidung?] }
+2. exd5 { Weiß nimmt. Schlägst du mit der Dame zurück, bekommt er ein Ziel, das er jagen kann. }
+2... Nf6 { Du holst d5 mit dem Springer zurück. So hat Sc3 keine Dame zum Jagen. [%cal Gf6d5] [%hint Wie holst du d5, ohne die Dame früh zu zeigen?] }
+3. d4 { Weiß gibt d5 her und baut die Mitte auf. }
+3... Bg4 { Portugiesisch: Du lässt d5 vorerst liegen und kommst mit Tempo heraus. [%cal Gg4d1] [%hint Welche Figur kann die weiße Dame sofort angreifen?] }
+( 3... Qxd5 { Auch gut: Dann greift Sc3 deine Dame an. } )
+4. f3 { Weiß vertreibt den Läufer, schwächt aber seinen Königsflügel. [%cal Rf3g4] }
+4... Bf5 { Der Läufer bleibt aktiv vor den eigenen Bauern. [%hint Wo bleibt der Läufer wirksam?] }
 5. Bb5+ { Weiß gibt Schach, um d5 zu halten. }
-5... Nbd7 { Dein Springer deckt das Schach mit dem Springer. [%hint Block das Schach mit dem Springer.] }
+5... Nbd7 { Der Springer blockt und kann später nach b6 gegen d5. [%cal Gd7b6] [%hint Welcher Block greift später d5 an?] }
 6. c4 { Weiß deckt d5. }
-6... e6 { Der Hebel gegen d5. [%hint Greif den feindlichen Bauern an.] }
-7. dxe6 { Weiß nimmt. Droht: exd7+. [%cal Re6d7] }
-7... Bxe6 { Du entwickelst mit Angriff auf c4. [%cal Ge6c4] [%hint Nimm mit dem Läufer zurück.] }
-8. d5 { Weiß jagt den Läufer. Droht: dxe6. [%cal Rd5e6] }
-8... Bf5 { Der Läufer weicht aus und kontrolliert e4. Droht: Lc5. [%cal Gf5e4] [%hint Dein Läufer ist angegriffen und braucht ein neues Feld.] }
+6... e6 { Du sprengst den Bauern d5, bevor Weiß sich ordnet. [%cal Ge6d5] [%hint Wie greifst du die Stütze der weißen Mitte an?] }
+7. dxe6 { Weiß nimmt und droht exd7. [%cal Re6d7] }
+7... Bxe6 { Der Läufer nimmt zurück und greift c4 an. [%cal Ge6c4] [%hint Welches Zurücknehmen greift gleich etwas an?] }
+8. d5 { Der Bauer jagt den Läufer. [%cal Rd5e6] }
+8... Bf5 { Zurück auf f5: Der Läufer behält e4 im Blick. [%cal Gf5e4] [%hint Dein Läufer ist angegriffen. Wo bleibt er aktiv?] }
 9. Nc3 { Weiß deckt d5. }
-9... Bb4 { Dein Läufer fesselt den Sc3. [%cal Gb4c3] [%hint Entwickle den Läufer mit Druck auf den Springer.] }
-10. Ne2 { Weiß deckt den gefesselten Sc3 und will rochieren. }
-10... O-O { Dein König ist sicher. Droht später: Te8. [%cal Gf8e8] [%hint Bring den König in Sicherheit.] }
+9... Bb4 { Der Läufer fesselt den Sc3, einen Verteidiger von d5. [%cal Gb4c3] [%hint Wer deckt d5? Wie legst du ihn fest?] }
+10. Ne2 { Weiß deckt den Sc3 und will rochieren. }
+10... O-O { Alle Figuren sind draußen, der König ist sicher. d5 bleibt dein Ziel. [%csl Yd5] [%hint Was fehlt noch, bevor du d5 angreifst?] }
 *

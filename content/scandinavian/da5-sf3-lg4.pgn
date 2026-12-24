@@ -2,18 +2,21 @@
 [Result "*"]
 
 1. e4 { Weiß öffnet mit dem Königsbauern. }
-1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
-2. exd5 { Weiß nimmt den Bauern. }
-2... Qxd5 { Dame holt den Bauern zurück. [%hint Nimm mit der Dame zurück.] }
-3. Nc3 { Der Springer greift die Dame an und gewinnt Zeit. [%cal Rc3d5] }
-3... Qa5 { Die Dame steht aktiv. [%hint Aktiviere die Dame mit Druck auf den Springer.] }
-4. Nf3 { Der Springer kommt heraus und schaut auf e5. [%cal Rf3e5] }
-4... Nf6 { Der Springer schaut auf e4 und d5. [%cal Gf6e4] [%hint Entwickle mit Blick auf das Zentrum.] }
-( 4... Bg4 )
-5. d4 { Weiß nimmt die Mitte. }
-5... c6 { Deine Dame bekommt den Rückweg nach c7. [%cal Ga5c7] [%hint Schaffe deiner Dame eine Hintertür.] }
-6. Bd2 { Weiß droht einen Abzug mit dem Sc3. }
-6... Bg4 { Der Sf3 hängt an seiner Dame fest. [%cal Gg4f3] [%hint Nutze die Diagonale zur weißen Dame.] }
+1... d5 { Du löst e4 sofort auf. So bekommt Weiß nie in Ruhe zwei Bauern auf e4 und d4. [%cal Gd5e4] [%hint Wie zwingst du e4 schon im ersten Zug zu einer Entscheidung?] }
+2. exd5 { Weiß nimmt. Schlägst du mit der Dame zurück, bekommt er ein Ziel, das er jagen kann. }
+2... Qxd5 { Die Dame holt den Bauern zurück. Der Preis: Sc3 greift sie gleich an und gewinnt ein Tempo. [%hint Welche Figur holt den Bauern sofort zurück?] }
+3. Nc3 { Hier ist das Tempo: Der Springer entwickelt sich und jagt deine Dame zugleich. [%cal Rc3d5] }
+3... Qa5 { Von a5 bleibt die Dame aktiv. Zieht Weiß den d-Bauern, fesselt sie den Sc3 an den König. [%cal Ga5c3] [%hint Wo ist die Dame sicher und behält den Sc3 im Blick?] }
+( 3... Qc6?? { 4.Lb5 fesselt die Dame an den König. Du verlierst sie für einen Läufer. [%cal Rf1b5] } )
+4. Nf3 { Weiß entwickelt, bevor er sich mit d4 festlegt. }
+4... Nf6 { Der Springer schaut auf d5 und e4. [%cal Gf6e4,Gf6d5] [%hint Welche Figur entwickelst du ohne jede Festlegung?] }
+( 4... Bg4 { Auch gut: Der Läufer fesselt sofort. } )
+5. d4 { Jetzt nimmt Weiß die Mitte, und d4 ist wieder dein Ziel. [%csl Yd4] }
+5... c6 { Die Dame bekommt den Rückweg nach c7, und d5 ist gedeckt. [%cal Ga5c7,Gc6d5] [%hint Die Dame braucht eine Hintertür. Welcher Bauer öffnet sie?] }
+6. Bd2 { Der Läufer zielt durch den Sc3 auf deine Dame. [%cal Rd2a5] }
+6... Bg4 { Der Läufer geht vor ...e6 raus und fesselt den Sf3, der d4 deckt. [%cal Gg4f3] [%hint Welche Figur muss raus, bevor du ...e6 spielst?] }
+( 6... e6?! { Das sperrt den Lc8 ein, und 7.Se4 jagt deine Dame. [%cal Rc3e4] } )
 7. Be2 { Weiß löst die Fesselung. }
-7... e6 { Dein Bauer sichert das Feld d5 und öffnet dem Lf8 den Weg. [%csl Ye6] [%hint Schließe die Kette mit einem kleinen Schritt.] }
-( 7... Nbd7 ) *
+7... e6 { Der Läufer ist draußen, also sichert ...e6 jetzt d5 und öffnet den Lf8. [%csl Yd5] [%hint Der Damenläufer steht vor der Kette. Was folgt jetzt?] }
+( 7... Nbd7 { Auch gut: erst den Springer, ...e6 kommt danach. } )
+*

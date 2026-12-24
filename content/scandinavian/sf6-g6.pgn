@@ -2,27 +2,29 @@
 [Result "*"]
 
 1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
-2. exd5 { Weiß nimmt den Bauern. }
-2... Nf6 { Der Springer holt den Bauern, die Dame bleibt zu Hause. [%cal Gf6d5] [%hint Entwickle den Königsspringer zum Zentrum.] }
-3. d4 { Weiß nimmt die Mitte. }
-3... Nxd5 { Du holst den Bauern zurück. [%cal Gd5b4] [%hint Schlag den Bauern mit dem Springer.] }
+1... d5 { Du löst e4 sofort auf. So bekommt Weiß nie in Ruhe zwei Bauern auf e4 und d4. [%cal Gd5e4] [%hint Wie zwingst du e4 schon im ersten Zug zu einer Entscheidung?] }
+2. exd5 { Weiß nimmt. Schlägst du mit der Dame zurück, bekommt er ein Ziel, das er jagen kann. }
+2... Nf6 { Du holst d5 mit dem Springer zurück. So hat Sc3 keine Dame zum Jagen. [%cal Gf6d5] [%hint Wie holst du d5, ohne die Dame früh zu zeigen?] }
+3. d4 { Weiß gibt d5 her und baut die Mitte auf. }
+3... Nxd5 { Du holst den Bauern zurück, und d4 wird dein Ziel. [%csl Yd4] [%hint Welche Figur kann d5 schlagen?] }
+( 3... Qxd5 { Auch gut: Dann greift Sc3 deine Dame an. } )
 4. Nf3 { Weiß entwickelt. }
-4... g6 { Fianchetto gegen d4. [%hint Bereite das Fianchetto vor.] }
-5. c4 { Weiß jagt den Springer. Droht: cxd5. [%cal Rc4d5] }
-5... Nb6 { Der Springer weicht aus, ohne den Läufer c8 zu blocken. [%hint Der Springer zieht um: mehr Wirkung.] }
-6. Nc3 { Weiß stützt d5. }
-6... Bg7 { Läufer zielt auf d4. [%cal Gg7d4] [%hint Bring den Läufer auf die lange Diagonale.] }
-7. h3 { Weiß nimmt dir Lg4. }
-7... O-O { Dein König ist sicher. [%cal Gg7d4] [%hint Bring den König in Sicherheit.] }
+4... g6 { Ein anderer Weg: Der Läufer geht nach g7 und drückt direkt auf d4. [%cal Gf8g7] [%hint Von wo kann dein Königsläufer d4 aus der Ferne angreifen?] }
+5. c4 { Weiß jagt den Springer. [%cal Rc4d5] }
+5... Nb6 { Der Springer weicht, hält c4 im Blick und lässt den Lg7 frei. [%cal Gb6c4] [%hint Wohin weicht der Springer und bedroht noch c4?] }
+6. Nc3 { Weiß entwickelt. }
+6... Bg7 { Der Läufer zielt auf d4. [%cal Gg7d4] [%hint Wo wirkt der Läufer nach ...g6?] }
+7. h3 { Weiß verhindert ...Lg4, damit d4 seinen Verteidiger behält. [%cal Rc8g4] }
+7... O-O { Der König ist sicher, jetzt greifst du d4 weiter an. [%cal Gg7d4] [%hint Was erledigst du, bevor die Mitte aufgeht?] }
 8. Be3 { Weiß stützt d4. }
-8... Nc6 { Dein Springer drückt auf d4. [%cal Gc6d4] [%hint Greif d4 mit dem Springer an.] }
-9. Qd2 { Weiß plant Lh6 und die lange Rochade. }
-9... e5 { Der klassische Hebel. [%hint Erobere Raum im Zentrum.] }
-10. d5 { Weiß jagt den Springer. Droht: dxc6. [%cal Rd5c6] }
-( 10. Bh6?? { 10...exd4 nimmt den Bauern und greift den Sc3 an. Besser geht Weiß mit 10.d5 selbst vor. [%cal Re5d4] } )
-10... Ne7 { Der Springer geht nach e7, dann ...f5. [%hint Bring den Springer auf ein aktives Feld.] }
-11. g4 { Weiß bremst f5 und stürmt am Königsflügel. }
-11... f5 { Der Gegenhebel. [%hint Greif den feindlichen Bauern an.] }
-( 11... Nxc4?? { 12.Lxc4 nimmt den Springer, dein Gegenspiel reicht nicht. Greif g4 mit 11...f5 an. [%cal Rf1c4] } )
-( 11... c6? { 12.d6 greift den Se7 an und sperrt dich ein. Greif g4 mit 11...f5 an. [%cal Rd5d6] } ) *
+8... Nc6 { Ein zweiter Angreifer auf d4. [%cal Gc6d4] [%hint Welche Figur erhöht den Druck auf d4?] }
+9. Qd2 { Weiß plant Lh6 und die lange Rochade. [%cal Re3h6] }
+9... e5 { Genau dafür stehen Lg7 und Sc6: Der Hebel trifft d4. [%cal Ge5d4] [%hint Lg7 und Sc6 zielen auf d4. Welcher Bauer hilft?] }
+10. d5 { Weiß schiebt vorbei und jagt deinen Springer. [%cal Rd5c6] }
+( 10. Bh6?? { 10...exd4 nimmt den Bauern und greift den Sc3 an. Weiß muss d5 spielen. [%cal Re5d4] } )
+10... Ne7 { Von e7 unterstützt der Springer ...f5. [%cal Ge7f5] [%hint Wohin geht der Springer, um ...f5 zu helfen?] }
+11. g4 { Weiß bremst f5 und stürmt am Königsflügel. [%cal Rg4f5] }
+11... f5 { Trotzdem: Der Hebel greift g4 an und will die f-Linie öffnen. [%cal Gf5g4] [%hint g4 will ...f5 verbieten. Geht der Hebel trotzdem?] }
+( 11... Nxc4?? { 12.Lxc4 nimmt den Springer, dein Gegenspiel reicht nicht. Spiel 11...f5. [%cal Rf1c4] } )
+( 11... c6? { 12.d6 greift den Se7 an und sperrt dich ein. Spiel 11...f5. [%cal Rd5d6] } )
+*

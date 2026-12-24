@@ -2,17 +2,18 @@
 [Result "*"]
 
 1. e4 { Weiß öffnet mit dem Königsbauern. }
-1... d5 { Greif sofort das Zentrum an. [%cal Gd5e4] [%hint Besetze das Zentrum mit einem Bauern.] }
-2. exd5 { Weiß nimmt den Bauern. }
-2... Nf6 { Der Springer holt den Bauern, die Dame bleibt zu Hause. [%cal Gf6d5] [%hint Entwickle den Königsspringer zum Zentrum.] }
-3. Nf3 { Weiß lässt den Bauern d5 ungedeckt und entwickelt sich. [%csl Rd5] }
-3... Nxd5 { Der Bauer ist wieder deiner, der Springer steht zentral. [%hint Hol den Bauern mit einer Figur zurück.] }
-4. Bc4 { Weiß greift den Sd5 an. }
-4... Bg4 { Der Läufer geht raus und fesselt den Springer. [%cal Gg4f3] [%hint Entwickle den Damenläufer mit Fesselung.] }
-5. O-O { Weiß ist sicher. }
-5... e6 { Dein Bauer gibt dem Sd5 Rückhalt gegen den Lc4. [%cal Ge6d5] [%hint Gib deinem Springer Halt.] }
+1... d5 { Du löst e4 sofort auf. So bekommt Weiß nie in Ruhe zwei Bauern auf e4 und d4. [%cal Gd5e4] [%hint Wie zwingst du e4 schon im ersten Zug zu einer Entscheidung?] }
+2. exd5 { Weiß nimmt. Schlägst du mit der Dame zurück, bekommt er ein Ziel, das er jagen kann. }
+2... Nf6 { Du holst d5 mit dem Springer zurück. So hat Sc3 keine Dame zum Jagen. [%cal Gf6d5] [%hint Wie holst du d5, ohne die Dame früh zu zeigen?] }
+3. Nf3 { Weiß gibt d5 her und entwickelt sich. [%csl Rd5] }
+3... Nxd5 { Der Bauer ist zurück, und der Springer steht zentral. [%hint Welche Figur holt d5 zurück?] }
+4. Bc4 { Der Läufer greift den Sd5 an. [%cal Rc4d5] }
+4... Bg4 { Der Läufer geht vor die Kette und fesselt den Sf3. [%cal Gg4f3] [%hint Welche Figur muss raus, bevor du ...e6 spielst?] }
+( 4... Nb6 { Auch gut: Der Springer weicht und vertreibt den Lc4. } )
+5. O-O { Weiß rochiert. }
+5... e6 { Jetzt stützt ...e6 den Sd5 gegen den Lc4. [%cal Ge6d5] [%hint Wie gibst du dem Sd5 festen Halt?] }
 6. d3 { Weiß stützt den Lc4. }
-6... Be7 { Dein Läufer bereitet die Rochade vor, ohne Schwächen zu schaffen. [%hint Entwickle den Läufer bescheiden nach vorn.] }
-7. d4 { Weiß nimmt nun die Mitte. }
-7... O-O { König in Sicherheit, danach gehst du gegen d4 vor. [%hint Sichere erst den König.] }
+6... Be7 { Der Läufer macht die Rochade frei und schafft keine Schwächen. [%hint Was fehlt noch zur Rochade?] }
+7. d4 { Weiß nimmt nun doch die Mitte. }
+7... O-O { Der König ist sicher, danach gehst du mit ...c5 gegen d4 vor. [%cal Gc7c5] [%hint Was erledigst du, bevor du d4 angreifst?] }
 *
