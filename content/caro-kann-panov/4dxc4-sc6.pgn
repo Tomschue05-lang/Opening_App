@@ -1,0 +1,20 @@
+[Event "Caro-Kann Panov Attack: 4...dxc4 5.Lxc4 Sc6"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Nimm die zweite Hälfte der Mitte.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. exd5 { Du tauschst, um gleich mit c4 anzugreifen. [%cal Gd5c6] [%hint Tausch in der Mitte.] }
+3... cxd5 { Schwarz nimmt zurück, c6 ist wieder frei. [%cal Rb8c6] }
+4. c4 { Das ist der Panow-Angriff: Du greifst d5 sofort an. [%cal Gc4d5] [%hint Greif d5 mit einem Bauern an.] }
+4... dxc4 { Schwarz gibt die Mitte auf. [%cal Rc4d3] }
+5. Bxc4 { Du nimmst und zielst auf f7. [%cal Gc4f7] [%hint Nimm auf c4.] }
+5... Nc6 { Schwarz greift d4 an. [%cal Rc6d4] }
+6. Nf3 { Du deckst d4. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
+6... Bg4 { Ein Fehler: Der Läufer fehlt am Damenflügel. [%cal Rg4f3] }
+7. d5 { Du jagst den Springer. [%cal Gd5c6] [%hint Greif c6 mit dem Bauern an.] }
+( 7. Be3? { Verpass d5 nicht: Der Springer c6 muss fliehen. [%cal Gd4d5] } )
+7... Bxf3 { Schwarz tauscht, bevor der Springer zieht. [%cal Rf3d1] }
+8. Qxf3 { Du nimmst, c6 hängt und f7 ist schwach. [%cal Gd5c6,Gf3f7] [%hint Nimm mit der Dame zurück.] }
+*

@@ -1,0 +1,21 @@
+[Event "French Tarrasch: 4...Dd5"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e6 { Französisch: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Nimm die zweite Hälfte der Mitte.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. Nd2 { Das ist die Tarrasch-Variante: Du deckst e4, und ...Lb4 fesselt nichts. [%cal Gd2e4,Gc2c3] [%hint Deck e4 so, dass c3 frei bleibt.] }
+3... dxe4 { Schwarz gibt die Mitte auf und will einfach entwickeln. [%cal Rb8d7] }
+4. Nxe4 { Dein Springer steht stark in der Mitte. [%cal Ge4f6] [%hint Nimm auf e4.] }
+4... Qd5 { Die Dame greift e4 an. [%cal Rd5e4] }
+5. Bd3 { Du deckst e4. [%cal Gd3e4] [%hint Deck e4 mit dem Läufer.] }
+5... f5 { Schwarz jagt den Springer, schwächt aber e5. [%cal Rf5e4] }
+6. Ng3 { Du weichst aus und greifst f5 an. [%cal Gg3f5] [%hint Zieh den Springer nach g3.] }
+( 6. Nc3? { Dann nimmt die Dame auf g2. [%cal Rd5g2] } )
+( 6. Ng5? { Dann nimmt die Dame auf g2. [%cal Rd5g2] } )
+6... c5 { Schwarz greift d4 an. [%cal Rc5d4] }
+7. Qe2 { Du drückst auf den schwachen Bauern e6. [%cal Ge2e6] [%hint Stell die Dame auf die e-Linie.] }
+7... Nc6 { Schwarz greift d4 noch einmal an. [%cal Rc6d4] }
+8. Nf3 { Du deckst d4 und bist weit voraus. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
+*

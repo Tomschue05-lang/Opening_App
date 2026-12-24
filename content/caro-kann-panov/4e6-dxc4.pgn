@@ -1,0 +1,19 @@
+[Event "Caro-Kann Panov Attack: 4...e6 5.Sc3 dxc4"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Nimm die zweite Hälfte der Mitte.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. exd5 { Du tauschst, um gleich mit c4 anzugreifen. [%cal Gd5c6] [%hint Tausch in der Mitte.] }
+3... cxd5 { Schwarz nimmt zurück, c6 ist wieder frei. [%cal Rb8c6] }
+4. c4 { Das ist der Panow-Angriff: Du greifst d5 sofort an. [%cal Gc4d5] [%hint Greif d5 mit einem Bauern an.] }
+4... e6 { Schwarz stützt d5. [%cal Re6d5] }
+5. Nc3 { Dein zweiter Angreifer zielt auf d5. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
+5... dxc4 { Schwarz gibt die Mitte auf. [%cal Rc4d3] }
+6. Bxc4 { Du nimmst mit Entwicklung. [%cal Gc4e6] [%hint Nimm auf c4.] }
+6... Bb4 { Schwarz fesselt den Springer c3. [%cal Rb4c3] }
+7. Nf3 { Du deckst d4 und willst rochieren. [%cal Ge1g1] [%hint Entwickle den Königsspringer.] }
+7... Nf6 { Schwarz sichert d5. [%cal Rf6d5] }
+8. O-O { Dein König steht sicher, die Fesselung ist weg. [%cal Gf1e1] [%hint Rochiere kurz.] }
+*

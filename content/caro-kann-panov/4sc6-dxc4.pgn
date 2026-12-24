@@ -1,0 +1,19 @@
+[Event "Caro-Kann Panov Attack: 4...Sc6 5.Sc3 dxc4"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Nimm die zweite Hälfte der Mitte.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. exd5 { Du tauschst, um gleich mit c4 anzugreifen. [%cal Gd5c6] [%hint Tausch in der Mitte.] }
+3... cxd5 { Schwarz nimmt zurück, c6 ist wieder frei. [%cal Rb8c6] }
+4. c4 { Das ist der Panow-Angriff: Du greifst d5 sofort an. [%cal Gc4d5] [%hint Greif d5 mit einem Bauern an.] }
+4... Nc6 { Schwarz schaut auf d4. [%cal Rc6d4] }
+5. Nc3 { Dein zweiter Angreifer zielt auf d5. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
+5... dxc4 { Schwarz nimmt den Bauern. [%cal Rc6d4] }
+6. d5 { Du jagst den Springer. [%cal Gd5c6] [%hint Greif c6 mit dem Bauern an.] }
+6... Ne5 { Der Springer deckt c4 und will nach d3. [%cal Re5d3] }
+7. Nf3 { Du bietest den Tausch des starken Springers an. [%cal Gf3e5] [%hint Greif e5 an.] }
+7... Nxf3+ { Schwarz tauscht. [%cal Rc4d3] }
+8. Qxf3 { Du bist schneller entwickelt, c4 fällt bald. [%cal Gf1c4] [%hint Nimm mit der Dame zurück.] }
+*

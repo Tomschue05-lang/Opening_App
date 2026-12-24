@@ -1,0 +1,19 @@
+[Event "French Tarrasch: 3...f5"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e6 { Französisch: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Nimm die zweite Hälfte der Mitte.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. Nd2 { Das ist die Tarrasch-Variante: Du deckst e4, und ...Lb4 fesselt nichts. [%cal Gd2e4,Gc2c3] [%hint Deck e4 so, dass c3 frei bleibt.] }
+3... f5 { Schwarz greift e4 an, schwächt aber e5. [%cal Rf5e4] }
+4. exf5 { Du öffnest den Läufer d3 und die e-Linie. [%cal Gf1d3] [%hint Tausch auf f5.] }
+4... exf5 { Schwarz behält Löcher auf e5 und e6. [%cal Rf5f4] }
+5. Bd3 { Du greifst f5 an. [%cal Gd3f5] [%hint Entwickle den Königsläufer.] }
+5... Nf6 { Schwarz schaut auf e4. [%cal Rf6e4] }
+6. Ne2 { Der Springer geht nach f4 oder g3. [%cal Ge2f4,Ge2g3] [%hint Entwickle den Königsspringer nach e2.] }
+6... Nc6 { Schwarz greift d4 an. [%cal Rc6d4] }
+7. O-O { Dein König steht sicher. [%cal Gd2f3] [%hint Rochiere kurz.] }
+7... Bd6 { Schwarz zielt auf h2. [%cal Rd6h2] }
+8. Nf3 { Dein Springer schaut auf das Loch e5. [%cal Gf3e5] [%hint Bring den Springer von d2 nach f3.] }
+*

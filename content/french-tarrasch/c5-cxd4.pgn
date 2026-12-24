@@ -1,0 +1,20 @@
+[Event "French Tarrasch: 4...cxd4"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e6 { Französisch: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Nimm die zweite Hälfte der Mitte.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. Nd2 { Das ist die Tarrasch-Variante: Du deckst e4, und ...Lb4 fesselt nichts. [%cal Gd2e4,Gc2c3] [%hint Deck e4 so, dass c3 frei bleibt.] }
+3... c5 { Schwarz greift sofort d4 an. [%cal Rc5d4] }
+4. exd5 { Du öffnest die Mitte. [%cal Gd5e6] [%hint Tausch auf d5.] }
+4... cxd4 { Schwarz lässt d5 stehen. [%cal Rd8d5] }
+5. Bb5+ { Du störst mit Schach. [%cal Gb5e8] [%hint Gib Schach mit dem Läufer.] }
+5... Bd7 { Schwarz verstellt. [%cal Rd7b5] }
+6. dxe6 { Du öffnest den König. [%cal Ge6d7] [%hint Nimm auf e6.] }
+6... fxe6 { Schwarz nimmt mit dem f-Bauern, der König steht offen. [%cal Rd7b5] }
+7. Qh5+ { Das Schach zwingt ...g6. [%cal Gh5e8] [%hint Gib Schach mit der Dame.] }
+( 7. Bxd7+? { Verpass Dh5+ nicht: Danach greift De5 zwei Punkte an. [%cal Gd1h5] } )
+7... g6 { Schwarz verstellt, h8 wird schwach. [%cal Rg6h5] }
+8. Qe5 { Deine Dame greift h8 und e6 an. [%cal Ge5h8,Ge5e6] [%hint Greif zwei Punkte zugleich an.] }
+*

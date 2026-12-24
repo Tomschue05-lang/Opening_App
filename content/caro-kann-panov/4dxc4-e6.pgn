@@ -1,0 +1,23 @@
+[Event "Caro-Kann Panov Attack: 4...dxc4 5.Lxc4 e6"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Nimm die zweite Hälfte der Mitte.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. exd5 { Du tauschst, um gleich mit c4 anzugreifen. [%cal Gd5c6] [%hint Tausch in der Mitte.] }
+3... cxd5 { Schwarz nimmt zurück, c6 ist wieder frei. [%cal Rb8c6] }
+4. c4 { Das ist der Panow-Angriff: Du greifst d5 sofort an. [%cal Gc4d5] [%hint Greif d5 mit einem Bauern an.] }
+4... dxc4 { Schwarz gibt die Mitte auf. [%cal Rc4d3] }
+5. Bxc4 { Du nimmst und zielst auf f7. [%cal Gc4f7] [%hint Nimm auf c4.] }
+5... e6 { Schwarz verstellt den Läufer. [%cal Re6d5] }
+6. Nf3 { Du entwickelst dich und willst rochieren. [%cal Ge1g1] [%hint Entwickle den Königsspringer.] }
+6... Nf6 { Schwarz entwickelt sich und sichert d5. [%cal Rf6d5] }
+7. O-O { Dein König steht sicher. [%cal Gf1d1] [%hint Rochiere kurz.] }
+7... Be7 { Schwarz bereitet die Rochade vor. [%cal Re8g8] }
+8. Nc3 { Dein Springer kämpft um d5. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
+8... O-O { Schwarz rochiert. [%cal Rb8c6] }
+9. Qe2 { Die Dame macht d1 frei und schaut auf e6. [%cal Ge2e6,Gf1d1] [%hint Mach d1 für den Turm frei.] }
+9... Nbd7 { Der Springer will über b6 nach d5. [%cal Rd7b6] }
+10. Bb3 { Du gehst dem Springer aus dem Weg und bereitest d5 vor. [%cal Gb3e6,Gd4d5] [%hint Zieh den Läufer aus der Reichweite.] }
+*

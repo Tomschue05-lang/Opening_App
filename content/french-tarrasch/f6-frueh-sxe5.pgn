@@ -1,0 +1,20 @@
+[Event "French Tarrasch: 5...c5 6.c3 f6"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e6 { Französisch: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Nimm die zweite Hälfte der Mitte.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. Nd2 { Das ist die Tarrasch-Variante: Du deckst e4, und ...Lb4 fesselt nichts. [%cal Gd2e4,Gc2c3] [%hint Deck e4 so, dass c3 frei bleibt.] }
+3... Nf6 { Schwarz greift e4 noch einmal an. [%cal Rf6e4] }
+4. e5 { Du jagst den Springer und nimmst Raum. [%cal Ge5f6] [%hint Greif f6 mit dem Bauern an.] }
+4... Nfd7 { Der Springer geht zurück und schaut auf e5. [%cal Rd7e5] }
+5. Bd3 { Dein Läufer zielt auf h7. [%cal Gd3h7] [%hint Stell den Läufer auf die Angriffsdiagonale.] }
+5... c5 { Schwarz greift die Spitze deiner Kette an. [%cal Rc5d4] }
+6. c3 { Du stützt d4, das geht nur dank Sd2. [%cal Gc3d4] [%hint Stütz d4 mit einem Bauern.] }
+( 6. dxc5? { Dann verliert e5 seinen Halt. [%cal Rd7e5] } )
+6... f6 { Ein Fehler: Der König steht offen. [%cal Rf6e5] }
+7. Qh5+ { Das Schach zwingt den König heraus. [%cal Gh5e8] [%hint Gib Schach mit der Dame.] }
+7... Ke7 { Auf ...g6 fiele der Bauer g6. [%cal Rf6e5] }
+8. Ne2 { Du holst neue Figuren zum Angriff. [%cal Ge2f4] [%hint Entwickle den Königsspringer nach e2.] }
+*

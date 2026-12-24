@@ -1,0 +1,19 @@
+[Event "French Tarrasch: 4...Sf6 5.Sxf6+ Dxf6"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e6 { Französisch: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Nimm die zweite Hälfte der Mitte.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. Nd2 { Das ist die Tarrasch-Variante: Du deckst e4, und ...Lb4 fesselt nichts. [%cal Gd2e4,Gc2c3] [%hint Deck e4 so, dass c3 frei bleibt.] }
+3... dxe4 { Schwarz gibt die Mitte auf und will einfach entwickeln. [%cal Rb8d7] }
+4. Nxe4 { Dein Springer steht stark in der Mitte. [%cal Ge4f6] [%hint Nimm auf e4.] }
+4... Nf6 { Schwarz bietet sofort den Tausch an. [%cal Rf6e4] }
+5. Nxf6+ { Du tauschst mit Schach. [%cal Gf6e8] [%hint Tausch den Springer.] }
+5... Qxf6 { Die Dame steht dort im Weg. [%cal Rf6d4] }
+6. Nf3 { Du deckst d4. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
+6... h6 { Schwarz verhindert Lg5 mit Angriff auf die Dame. [%cal Rh6g5] }
+7. Bd3 { Du entwickelst dich und willst rochieren. [%cal Ge1g1] [%hint Entwickle den Königsläufer.] }
+7... Bd6 { Schwarz entwickelt sich. [%cal Rd6h2] }
+8. O-O { Dein König steht sicher, der Turm kommt nach e1. [%cal Gf1e1] [%hint Rochiere kurz.] }
+*

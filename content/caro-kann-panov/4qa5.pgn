@@ -1,0 +1,19 @@
+[Event "Caro-Kann Panov Attack: 4...Da5+"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Nimm die zweite Hälfte der Mitte.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. exd5 { Du tauschst, um gleich mit c4 anzugreifen. [%cal Gd5c6] [%hint Tausch in der Mitte.] }
+3... cxd5 { Schwarz nimmt zurück, c6 ist wieder frei. [%cal Rb8c6] }
+4. c4 { Das ist der Panow-Angriff: Du greifst d5 sofort an. [%cal Gc4d5] [%hint Greif d5 mit einem Bauern an.] }
+4... Qa5+ { Das Schach stört dich kaum. [%cal Ra5e1] }
+5. Bd2 { Du verstellst und jagst die Dame. [%cal Gd2a5] [%hint Verstell mit dem Läufer.] }
+5... Qb6 { Die Dame greift b2 und d4 an. [%cal Rb6d4,Rb6b2] }
+6. cxd5 { Du nimmst den Bauern, deine Entwicklung zählt mehr. [%cal Gd5d6] [%hint Nimm auf d5.] }
+6... e6 { Schwarz lässt d4 lieber stehen. [%cal Re6d5] }
+7. Nc3 { Du entwickelst dich und deckst d5. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
+7... Nf6 { Schwarz greift d5 noch einmal an. [%cal Rf6d5] }
+8. Bb5+ { Das Schach stört die Rochade. [%cal Gb5e8] [%hint Gib Schach mit dem Läufer.] }
+*

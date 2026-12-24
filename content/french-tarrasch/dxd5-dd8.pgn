@@ -1,0 +1,22 @@
+[Event "French Tarrasch: 5...cxd4 6.Lc4 Dd8"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e6 { Französisch: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Nimm die zweite Hälfte der Mitte.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. Nd2 { Das ist die Tarrasch-Variante: Du deckst e4, und ...Lb4 fesselt nichts. [%cal Gd2e4,Gc2c3] [%hint Deck e4 so, dass c3 frei bleibt.] }
+3... c5 { Schwarz greift sofort d4 an. [%cal Rc5d4] }
+4. exd5 { Du öffnest die Mitte. [%cal Gd5e6] [%hint Tausch auf d5.] }
+4... Qxd5 { Schwarz will keinen Isolani. [%cal Rd5d4] }
+5. Ngf3 { Du entwickelst dich, Lc4 jagt gleich die Dame. [%cal Gf1c4] [%hint Entwickle den Königsspringer.] }
+5... cxd4 { Schwarz nimmt auf d4. [%cal Rd5d4] }
+6. Bc4 { Du jagst die Dame und entwickelst dich. [%cal Gc4d5] [%hint Greif die Dame mit dem Läufer an.] }
+( 6. Nxd4? { Dann nimmt die Dame den Springer. [%cal Rd5d4] } )
+6... Qd8 { Die Dame geht ganz zurück. [%cal Rd8d4] }
+7. O-O { Dein König steht sicher, d4 holst du später. [%cal Gd2b3] [%hint Rochiere kurz.] }
+7... Nc6 { Schwarz deckt d4. [%cal Rc6d4] }
+8. Nb3 { Du greifst d4 an. [%cal Gb3d4] [%hint Greif d4 mit dem zweiten Springer an.] }
+8... Nf6 { Schwarz entwickelt sich. [%cal Rf8e7] }
+9. Qe2 { Du machst d1 für den Turm frei. [%cal Gf1d1] [%hint Mach d1 für den Turm frei.] }
+*
