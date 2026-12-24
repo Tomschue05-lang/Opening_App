@@ -1,0 +1,20 @@
+[Event "Sicilian Wing Gambit: 3...g6"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4e5] [%hint Beginne mit dem Königsbauern.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. b4 { Das ist das Flügelgambit: Du lockst den c-Bauern von d4 weg. [%cal Gb4c5] [%hint Greif c5 mit dem b-Bauern an.] }
+2... cxb4 { Schwarz nimmt an, d4 gehört jetzt dir. [%cal Rb4a3] }
+3. a3 { Du bietest den Bauern noch einmal an und öffnest die a-Linie. [%cal Ga3b4] [%hint Greif b4 an.] }
+3... g6 { Schwarz will nach g7. [%cal Rf8g7] }
+4. axb4 { Du hast den Bauern zurück und die offene a-Linie. [%cal Ga1a7] [%hint Nimm auf b4.] }
+4... Bg7 { Schwarz greift a1 an. [%cal Rg7a1] }
+5. d4 { Du verstellst die Diagonale und nimmst die Mitte. [%cal Gd4d5] [%hint Nimm die ganze Mitte.] }
+( 5. Nf3? { Dann fällt der Turm a1. [%cal Rg7a1] } )
+5... a6 { Schwarz spielt langsam. [%cal Ra6b5] }
+6. c3 { Du machst d4 fest. [%cal Gc3d4] [%hint Stütze d4.] }
+6... d6 { Schwarz hält e5 auf. [%cal Rd6e5] }
+7. Bd3 { Du deckst e4. [%cal Gd3e4] [%hint Deck e4.] }
+7... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+8. Ne2 { Du lässt den f-Bauern frei. [%cal Gf2f4,Ge1g1] [%hint Entwickle den Springer nach e2.] }
+*

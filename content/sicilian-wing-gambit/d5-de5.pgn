@@ -1,0 +1,21 @@
+[Event "Sicilian Wing Gambit: 5...De4+"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4e5] [%hint Beginne mit dem Königsbauern.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. b4 { Das ist das Flügelgambit: Du lockst den c-Bauern von d4 weg. [%cal Gb4c5] [%hint Greif c5 mit dem b-Bauern an.] }
+2... cxb4 { Schwarz nimmt an, d4 gehört jetzt dir. [%cal Rb4a3] }
+3. a3 { Du bietest den Bauern noch einmal an und öffnest die a-Linie. [%cal Ga3b4] [%hint Greif b4 an.] }
+3... d5 { Die beste Antwort: Schwarz schlägt in der Mitte zurück. [%cal Rd5e4] }
+4. exd5 { Du öffnest die Mitte. [%cal Gd5d6] [%hint Tausch auf d5.] }
+4... Qxd5 { Die Dame steht aktiv, aber angreifbar. [%cal Rd5e5] }
+5. Nf3 { Du entwickelst dich und verhinderst ...De5+. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+( 5. Nc3? { Dann nimmt Schwarz c3 mit Angriff. [%cal Rb4c3] } )
+( 5. axb4? { Dann kommt ...De5+ und der Turm a1 fällt. [%cal Rd5e5] } )
+5... Qe4+ { Die Dame verliert Zeit. [%cal Re4e1] }
+6. Be2 { Du entwickelst dich und verstellst. [%cal Ge1g1] [%hint Verstell mit dem Läufer.] }
+6... Nf6 { Schwarz entwickelt sich. [%cal Rf6d5] }
+7. O-O { Dein Turm zielt bald auf die Dame. [%cal Gf1e1] [%hint Rochiere.] }
+7... e6 { Schwarz öffnet den Läufer f8. [%cal Rf8b4] }
+8. c4 { Du nimmst d5 und drohst Sc3. [%cal Gc4d5,Gb1c3] [%hint Nimm Raum mit dem c-Bauern.] }
+*

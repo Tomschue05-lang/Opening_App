@@ -1,0 +1,22 @@
+[Event "Sicilian Wing Gambit: 5...e5 6.axb4 Lxb4"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4e5] [%hint Beginne mit dem Königsbauern.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. b4 { Das ist das Flügelgambit: Du lockst den c-Bauern von d4 weg. [%cal Gb4c5] [%hint Greif c5 mit dem b-Bauern an.] }
+2... cxb4 { Schwarz nimmt an, d4 gehört jetzt dir. [%cal Rb4a3] }
+3. a3 { Du bietest den Bauern noch einmal an und öffnest die a-Linie. [%cal Ga3b4] [%hint Greif b4 an.] }
+3... d5 { Die beste Antwort: Schwarz schlägt in der Mitte zurück. [%cal Rd5e4] }
+4. exd5 { Du öffnest die Mitte. [%cal Gd5d6] [%hint Tausch auf d5.] }
+4... Qxd5 { Die Dame steht aktiv, aber angreifbar. [%cal Rd5e5] }
+5. Nf3 { Du entwickelst dich und verhinderst ...De5+. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+( 5. Nc3? { Dann nimmt Schwarz c3 mit Angriff. [%cal Rb4c3] } )
+( 5. axb4? { Dann kommt ...De5+ und der Turm a1 fällt. [%cal Rd5e5] } )
+5... e5 { Schwarz nimmt die Mitte. [%cal Re5e4] }
+6. axb4 { Du holst den Bauern zurück. [%cal Ga1a7] [%hint Nimm auf b4.] }
+6... Bxb4 { Schwarz entwickelt sich. [%cal Rb4d2] }
+7. c3 { Du jagst den Läufer und bereitest d4 vor. [%cal Gc3b4] [%hint Greif den Läufer an.] }
+( 7. Nc3? { Dann nimmt Schwarz c3 mit Tempo. [%cal Rb4c3] } )
+7... e4 { Schwarz greift zurück. [%cal Re4f3] }
+8. Qa4+ { Du greifst b4 mit Schach an. [%cal Ga4b4,Ga4e8] [%hint Gib Schach und greif b4 an.] }
+*

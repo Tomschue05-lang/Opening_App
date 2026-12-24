@@ -1,0 +1,20 @@
+[Event "Sicilian Wing Gambit: 3...e6 4.axb4 Lxb4 5.c3 Lc5"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4e5] [%hint Beginne mit dem Königsbauern.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. b4 { Das ist das Flügelgambit: Du lockst den c-Bauern von d4 weg. [%cal Gb4c5] [%hint Greif c5 mit dem b-Bauern an.] }
+2... cxb4 { Schwarz nimmt an, d4 gehört jetzt dir. [%cal Rb4a3] }
+3. a3 { Du bietest den Bauern noch einmal an und öffnest die a-Linie. [%cal Ga3b4] [%hint Greif b4 an.] }
+3... e6 { Schwarz öffnet dem Läufer den Weg. [%cal Rf8b4] }
+4. axb4 { Du holst den Bauern zurück. [%cal Ga1a7] [%hint Nimm auf b4.] }
+4... Bxb4 { Schwarz nimmt wieder. [%cal Rb4d2] }
+5. c3 { Du jagst den Läufer mit Tempo. [%cal Gc3b4] [%hint Greif den Läufer an.] }
+( 5. Nc3? { Dann bleibt der Läufer mit Druck stehen. Jag ihn mit c3. [%cal Rb4c3] } )
+5... Bc5 { Der Läufer greift f2 an. [%cal Rc5f2] }
+6. d4 { Du jagst ihn mit der vollen Mitte. [%cal Gd4c5] [%hint Greif den Läufer an.] }
+6... Be7 { Schwarz verliert Zeit. [%cal Re7g5] }
+7. Qg4 { Du greifst g7 an. [%cal Gg4g7] [%hint Ziel auf g7.] }
+7... Nf6 { Schwarz jagt die Dame und lässt g7 stehen. [%cal Rf6g4] }
+8. Qxg7 { Du nimmst g7 mit Angriff auf den Turm. [%cal Gg7h8] [%hint Nimm auf g7.] }
+*

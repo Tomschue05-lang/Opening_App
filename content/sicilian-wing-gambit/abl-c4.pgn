@@ -1,0 +1,20 @@
+[Event "Sicilian Wing Gambit: 2...c4"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4e5] [%hint Beginne mit dem Königsbauern.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. b4 { Das ist das Flügelgambit: Du lockst den c-Bauern von d4 weg. [%cal Gb4c5] [%hint Greif c5 mit dem b-Bauern an.] }
+2... c4 { Schwarz stellt einen Bauern ein. [%cal Rc4c3] }
+3. Bxc4 { Du nimmst ihn mit Entwicklung. [%cal Gc4f7] [%hint Nimm auf c4.] }
+( 3. a3? { Verpass den Bauern c4 nicht. [%cal Gf1c4] } )
+3... e6 { Schwarz verstellt die Diagonale. [%cal Re6d5] }
+4. Bb2 { Dein zweiter Läufer zielt auf g7. [%cal Gb2g7] [%hint Entwickle den Läufer.] }
+4... a6 { Schwarz plant ...b5. [%cal Rb7b5] }
+5. a3 { Du deckst b4. [%cal Ga3b4] [%hint Stütze b4.] }
+5... b5 { Schwarz jagt den Läufer. [%cal Rb5c4] }
+6. Be2 { Du gehst ruhig zurück. [%cal Ge2b5] [%hint Rette den Läufer.] }
+6... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+7. d3 { Du deckst e4. [%cal Gd3e4] [%hint Deck e4.] }
+7... a5 { Schwarz greift b4 an. [%cal Ra5b4] }
+8. c3 { Du hältst alles, der Mehrbauer bleibt. [%cal Gc3b4] [%hint Stütze b4.] }
+*

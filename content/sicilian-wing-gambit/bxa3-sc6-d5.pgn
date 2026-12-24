@@ -1,0 +1,20 @@
+[Event "Sicilian Wing Gambit: 5.d4 d5"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4e5] [%hint Beginne mit dem Königsbauern.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. b4 { Das ist das Flügelgambit: Du lockst den c-Bauern von d4 weg. [%cal Gb4c5] [%hint Greif c5 mit dem b-Bauern an.] }
+2... cxb4 { Schwarz nimmt an, d4 gehört jetzt dir. [%cal Rb4a3] }
+3. a3 { Du bietest den Bauern noch einmal an und öffnest die a-Linie. [%cal Ga3b4] [%hint Greif b4 an.] }
+3... bxa3 { Schwarz nimmt den zweiten Bauern. [%cal Ra3a2] }
+4. Nxa3 { Dein Springer kommt mit Blick auf b5 heraus. [%cal Ga3b5] [%hint Nimm mit dem Springer.] }
+4... Nc6 { Schwarz bewacht d4. [%cal Rc6d4] }
+5. d4 { Du hast die volle Mitte, dein Lohn für die Bauern. [%cal Gd4d5] [%hint Nimm die ganze Mitte.] }
+5... d5 { Ein Fehler: Schwarz öffnet die Stellung zu früh. [%cal Rd5e4] }
+6. exd5 { Du lockst die Dame heraus. [%cal Gd5c6] [%hint Tausch auf d5.] }
+6... Qxd5 { Die Dame steht im Freien. [%cal Rd5d4] }
+7. Nb5 { Du drohst eine Gabel auf c7. [%cal Gb5c7] [%hint Ziel auf c7.] }
+( 7. Nf3? { Verpass Sb5 nicht: c7 ist schwach. [%cal Ga3b5] } )
+7... Qe4+ { Schwarz gibt Schach. [%cal Re4e1] }
+8. Be2 { Du verstellst, Sc7+ droht weiter. [%cal Gb5c7] [%hint Verstell mit dem Läufer.] }
+*

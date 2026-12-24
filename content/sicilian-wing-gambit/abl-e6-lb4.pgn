@@ -1,0 +1,20 @@
+[Event "Sicilian Wing Gambit: 2...e6 3.bxc5 Lxc5 4.d4 Lb4+"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4e5] [%hint Beginne mit dem Königsbauern.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. b4 { Das ist das Flügelgambit: Du lockst den c-Bauern von d4 weg. [%cal Gb4c5] [%hint Greif c5 mit dem b-Bauern an.] }
+2... e6 { Schwarz deckt c5 mit dem Läufer. [%cal Rf8c5] }
+3. bxc5 { Du tauschst. [%cal Gc5d6] [%hint Tausch auf c5.] }
+( 3. b5? { Spielbar, aber dann darf Schwarz ...d5 spielen. [%cal Rd7d5] } )
+3... Bxc5 { Schwarz nimmt zurück. [%cal Rc5f2] }
+4. d4 { Du nimmst die Mitte mit Tempo. [%cal Gd4c5] [%hint Greif den Läufer an.] }
+4... Bb4+ { Schwarz gibt Schach. [%cal Rb4e1] }
+5. c3 { Du gewinnst Zeit. [%cal Gc3b4] [%hint Verstell mit dem c-Bauern.] }
+5... Be7 { Der Läufer geht zurück. [%cal Re7g5] }
+6. Nf3 { Du entwickelst dich. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+6... d6 { Schwarz hält e5 auf. [%cal Rd6e5] }
+7. Bd3 { Du deckst e4. [%cal Gd3e4] [%hint Deck e4.] }
+7... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+8. O-O { Du hast volle Mitte ohne Bauernopfer. [%cal Gf1e1] [%hint Rochiere.] }
+*
