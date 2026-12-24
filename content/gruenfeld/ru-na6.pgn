@@ -1,27 +1,32 @@
 [Event "Grünfeld: Russisch 5.Db3 dxc4 6.Dxc4 0-0 7.e4 Sa6"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... Nf6 { Du verhinderst e4 und entwickelst. [%cal Gf6e4] [%hint Entwickle den Springer mit Druck auf e4.] }
+1. d4 { Weiß besetzt das Zentrum. Du lässt ihn bauen und greifst seine Bauern danach an. }
+1... Nf6 { Der Springer verhindert e4 und lässt offen, wohin deine Bauern gehen. [%cal Gf6e4] [%hint Wie hinderst du Weiß am sofortigen e4, ohne einen Bauern zu ziehen?] }
 2. c4 { Weiß nimmt Raum und kontrolliert d5. }
-2... g6 { Du stellst den Läufer nach g7, von dort drückt er auf d4. [%cal Gf8g7] [%hint Bereite das Fianchetto vor.] }
-3. Nc3 { Weiß bereitet e4 vor. Droht: e4. [%cal Re2e4] }
-3... d5 { Du verhinderst e4 und lockst Weiß zum Tausch. [%cal Gd5c4] [%hint Greif das Zentrum sofort an.] }
-4. Nf3 { Weiß entwickelt und deckt d4. }
-4... Bg7 { Dein Läufer steht auf der langen Diagonale. Zieht der Sf6 weg, drückt er auf d4. [%cal Gg7d4] [%hint Der Läufer zielt auf das Zentrum.] }
-5. Qb3 { Weiß greift d5 mit der Dame an. Droht: cxd5. [%cal Rc4d5] }
-5... dxc4 { Du schlägst und nimmst Druck von d5. [%hint Nimm den Bauern und entlaste d5.] }
-( 5... Be6? { 6.Dxb7 nimmt den Bauern, den der Läufer gedeckt hat. Nimm mit 5...dxc4 und vertreib so die Dame. [%cal Rb3b7] } )
-6. Qxc4 { Weiß nimmt zurück. Die Dame steht dort im Freien. }
-6... O-O { Dein König ist sicher. Jetzt jagst du die Dame. [%hint Bring den König in Sicherheit.] }
-7. e4 { Weiß hat die volle Mitte. Dein Ziel ist es, sie anzugreifen. }
-7... Na6 { Der Springer geht nach c7 oder b4. [%cal Ga6c7] [%hint Der Springer zielt über den Rand auf c7 und b4.] }
+2... g6 { Dein Läufer soll nach g7 und von dort das weiße Zentrum beschießen. [%cal Gf8g7] [%hint Schaff deinem Königsläufer einen Platz auf der langen Diagonale.] }
+3. Nc3 { Weiß bereitet e4 vor. [%cal Re2e4] }
+3... d5 { Jetzt, vor e4: Du greifst c4 an und zwingst Weiß zur Entscheidung im Zentrum. [%cal Gd5c4] [%hint Wie forderst du das Zentrum heraus, bevor e4 kommt?] }
+( 3... Bg7 { Auch gut: Nach 4.e4 ist das Königsindisch. Die Linie spielt ...d5. } )
+4. Nf3 { Weiß entwickelt und deckt d4, bevor er sich im Zentrum festlegt. }
+4... Bg7 { Dein Läufer steht auf der langen Diagonale. Weicht der Sf6, drückt er auf d4. [%cal Gg7d4] [%hint Welche Figur gehört auf die lange Diagonale?] }
+5. Qb3 { Russisches System: Die Dame greift d5 an und will dein Zentrum abtauschen. [%cal Rc4d5] }
+5... dxc4 { Du gibst das Zentrum auf und lockst die Dame auf c4, wo du sie jagst. [%cal Gc4b3] [%hint Wie nimmst du den Druck von d5?] }
+( 5... Be6? { 6.Dxb7 nimmt den Bauern, den dein Läufer von c8 gedeckt hat. [%cal Rb3b7] } )
+( 5... c6 { Auch gut, aber passiver: Die Linie nimmt auf c4 und wird aktiv. } )
+6. Qxc4 { Weiß nimmt zurück. Seine Dame steht nun im Freien. }
+6... O-O { Erst der König. Die Dame auf c4 kann später leicht getroffen werden. [%hint Was tust du, bevor du das Zentrum angreifst?] }
+7. e4 { Weiß hat wieder die volle Mitte. Sie wird dein Angriffsziel. }
+7... Na6 { Der Springer stützt ...c5 und kann über b4 oder c7 nach vorn. [%cal Ga6c5,Ga6b4] [%hint Welcher Springerzug stützt deinen Hebel ...c5?] }
+( 7... c5?! { 8.Dxc5: Der Bauer ist ungedeckt. Bereite ...c5 erst vor. [%cal Rc4c5] } )
+( 7... a6 { Auch gut: ...b5 jagt die Dame. Die Linie geht anders vor. } )
 8. Be2 { Weiß macht die Rochade frei. }
-8... c5 { Gegenschlag gegen d4. [%cal Gc5d4] [%hint Greif d4 mit einem Flügelbauern an.] }
-9. d5 { Weiß geht an deinem Bauern vorbei und nimmt Raum. }
-9... e6 { Du greifst den Vorposten d5 an. Droht: exd5. [%cal Ge6d5] [%hint Öffne die Stellung für den Läufer.] }
-10. O-O { Weiß ist sicher. }
-10... exd5 { Du tauschst und öffnest die e-Linie. Droht: dxc4. [%cal Gd5c4] [%hint Nimm auf d5 mit dem Bauern.] }
-11. exd5 { Weiß nimmt zurück und hat einen Freibauern auf d5. Blockiere ihn später auf d6. }
-11... Bf5 { Dein Läufer kommt aktiv heraus und bewacht e4 und d3. [%cal Gf5e4,Gf5d3] [%hint Entwickle den Damenläufer aktiv.] }
+8... c5 { Jetzt ist c5 gedeckt: Du greifst d4 an. [%cal Gc5d4] [%hint Mit welchem Bauern greifst du d4 an?] }
+9. d5 { Weiß schiebt vorbei und nimmt Raum. }
+9... e6 { Du greifst die Spitze d5 an, bevor sie dich einschnürt. [%cal Ge6d5] [%hint Wie brichst du die weiße Spitze auf?] }
+10. O-O { Weiß bringt den König in Sicherheit. }
+10... exd5 { Du öffnest die e-Linie für deinen Turm. [%cal Gf8e8] [%hint Wie öffnest du eine Linie für deinen Turm?] }
+11. exd5 { Weiß hat einen Freibauern auf d5. Halte ihn später mit einem Blockadefeld auf. }
+11... Bf5 { Der Läufer kommt aktiv heraus und bewacht e4 und d3. [%cal Gf5d3,Gf5e4] [%hint Welchen Läufer hast du noch nicht entwickelt und wo wirkt er?] }
+( 11... Re8 { Auch gut: Die Linie entwickelt zuerst den Läufer. } )
 *
