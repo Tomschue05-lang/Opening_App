@@ -1,26 +1,30 @@
 [Event "French Defense: 2...b6 3.Sc3 und Lb4"]
 [Result "*"]
 
-1. e4 { Du besetzt das Zentrum und befreist den Lf1. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] }
-1... e6 { Französisch: Schwarz bereitet d5 vor, sperrt aber den Lc8 ein. }
-2. d4 { Jetzt stehen zwei Bauern vorn, der Lc1 wird frei. [%cal Gd4e5] [%hint Hol dir das volle Zentrum.] }
-2... b6 { Der Lc8 soll nach b7 und auf e4 zielen. [%csl Yb7] }
-3. Nc3 { Ruhige Entwicklung, e4 ist gedeckt. [%cal Gc3e4] [%hint Schütze dein Zentrum mit einer Figur.] }
-3... Bb7 { Schwarz greift e4 von der Seite an. }
-4. Nf3 { Der zweite Springer stützt das Zentrum. [%cal Gf3d4] [%hint Entwickle am Königsflügel weiter.] }
-( 4. Bd3 )
-4... Bb4 { Schwarz fesselt den Wächter von e4. Droht: Lxe4. [%cal Rb7e4] }
-5. Bd3 { Schützt e4, das Schwarz mit Lb7 bedroht. [%cal Gd3e4] [%hint Deck den e-Bauern noch einmal.] }
-5... Nf6 { Schwarz greift e4 noch einmal an. Droht: Sxe4. [%cal Rf6e4] }
-6. Qe2 { Zweiter Schutz für e4 gegen Sf6 und Lb7. [%cal Ge2e4] [%hint Sichere e4 mit der Dame.] }
-( 6. Bd2? { Nach ...Lxc3 und ...Lxe4 hast du einen Bauern weniger. } )
-( 6. e5 )
-6... d5 { Schwarz stellt sich gegen e4. Droht: dxe4. [%cal Rd5e4] }
-7. e5 { Dein Bauer greift den Sf6 an und öffnet die Sicht auf h7. [%cal Ge5f6,Gd3h7] [%hint Schieb vor und gewinn ein Tempo.] }
-( 7. Bd2?? { 7...Lxc3 8.e5 Lxd2+ gewinnt eine Figur. Stoß stattdessen mit 7.e5 vor. [%cal Rb4c3] } )
-7... Ne4 { Der Springer nutzt die Fesselung des Sc3. Droht: Sxc3. [%cal Re4c3] }
-8. Bd2 { Dein Läufer deckt den Sc3 und will den Se4 tauschen. [%cal Gd2c3] [%hint Fordere den Springer mit dem Läufer.] }
-( 8. Bxe4? { 8...dxe4 greift den Sf3 an, danach hängt d4. Decke den Sc3 mit 8.Ld2. [%cal Rd5e4] } )
-8... Nxd2 { Schwarz tauscht deinen Läufer gegen den Springer. Droht: Sxf3+. [%cal Rd2f3] }
-9. Nxd2 { Figur zurück, die Dame kann später nach g4. [%csl Yg4] [%hint Lass die Dame beim Zurückschlagen stehen.] }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Lf1. [%csl Yd5] [%hint Welcher Bauer öffnet Dame und Königsläufer zugleich?] }
+1... e6 { Schwarz bereitet ...d5 vor. Der Preis: Sein Lc8 steht dahinter. }
+2. d4 { Zwei Bauern nebeneinander geben dir Raum, und auch der Lc1 wird frei. [%cal Gd4e5] [%hint Der Gegner überlässt dir die Mitte. Wie nutzt du das ganz?] }
+2... b6 { Der Lc8 soll nach b7 und e4 angreifen. [%csl Yb7] }
+3. Nc3 { Der Springer deckt e4, bevor der Läufer kommt. [%cal Gc3e4] [%hint Wie sicherst du e4 gegen den Läufer, der nach b7 will?] }
+( 3. Bd3 { Auch gut: deckt e4 mit dem Läufer. } )
+3... Bb7 { Schwarz greift e4 an. [%cal Rb7e4] }
+4. Nf3 { Entwickeln und d4 stützen, e4 ist durch Sc3 gedeckt. [%cal Gf3d4] [%hint Welche Figur entwickelt sich und hält die Mitte zusammen?] }
+( 4. Bd3 { Auch gut: deckt e4 sofort ein zweites Mal. } )
+4... Bb4 { Schwarz fesselt den Sc3, den Wächter von e4. [%cal Rb4c3,Rb7e4] }
+5. Bd3 { e4 braucht einen neuen Schutz, denn der Sc3 ist gefesselt. [%cal Gd3e4] [%hint Wer kann e4 decken, wenn dein Sc3 gefesselt ist?] }
+5... Nf6 { Noch ein Angreifer auf e4. [%cal Rf6e4] }
+6. Qe2 { Die Dame deckt e4 und lässt den Lc1 flexibel. [%cal Ge2e4] [%hint Wer kann e4 zusätzlich decken?] }
+( 6. Bd2? { 6...Lxc3 7.Lxc3 Sxe4 gewinnt den Bauern e4. [%cal Rf6e4] } )
+( 6. e5 { Auch gut: der Vorstoß sofort. } )
+6... d5 { Schwarz greift e4 mit einem Bauern an. [%cal Rd5e4] }
+7. e5 { Der Sf6 muss weg, und dein Ld3 schaut frei nach h7. [%cal Ge5f6,Gd3h7] [%hint Was macht aus der Spannung einen Raumgewinn?] }
+( 7. Bd2?? { 7...Lxc3 8.Lxc3 dxe4 gabelt Ld3 und Sf3, du verlierst eine Figur. [%cal Rd5e4] } )
+( 7. exd5 { Auch gut, aber dann wird die Diagonale für den Lb7 frei. } )
+7... Ne4 { Der Springer setzt sich auf e4 und greift den gefesselten Sc3 an. [%cal Re4c3] }
+8. Bd2 { Der Läufer deckt den Sc3 und bietet den Tausch des Se4 an. [%cal Gd2c3] [%hint Wie deckst du den Sc3 und forderst den Springer?] }
+( 8. Bxe4? { 8...dxe4 greift den Sf3 an, und du verlierst Material. [%cal Re4f3] } )
+( 8. O-O { Auch gut: rochiert sofort und gibt notfalls Doppelbauern in Kauf. } )
+8... Nxd2 { Schwarz tauscht. Dein gefährlicher Gegner auf e4 ist damit weg. [%cal Rd2f3] }
+9. Nxd2 { Der Sf3 geht weg: Jetzt ist die Diagonale zur Dame nach g4 frei. [%cal Ge2g4] [%hint Welcher Rückschlag öffnet deiner Dame den Weg zum Königsflügel?] }
+( 9. Qxd2 { Auch gut, laut Engine etwas stärker. Die Linie will Dg4. } )
 *

@@ -1,22 +1,25 @@
 [Event "French Defense: 2...c5 3.d5: Franko-Benoni"]
 [Result "*"]
 
-1. e4 { Du besetzt das Zentrum und befreist den Lf1. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] }
-1... e6 { Französisch: Schwarz bereitet d5 vor, sperrt aber den Lc8 ein. }
-2. d4 { Jetzt stehen zwei Bauern vorn, der Lc1 wird frei. [%cal Gd4e5] [%hint Hol dir das volle Zentrum.] }
-2... c5 { Schwarz greift d4 an, du kannst vorbeiziehen. [%cal Rc5d4] }
-3. d5 { Der Bauer rückt vor und greift e6 an. [%cal Gd5e6] [%hint Zieh am angreifenden Bauern vorbei.] }
-3... exd5 { Schwarz tauscht. Du bekommst Raum. Droht: dxe4. [%cal Rd5e4] }
-4. exd5 { Der Bauer auf d5 nimmt Schwarz viel Raum. [%csl Yc6,Ye6] [%hint Behalte einen Bauern weit vorn.] }
-( 4. Qxd5? { Schwarz jagt deine Dame mit ...Sf6 und ...Sc6 und gewinnt Zeit. } )
-4... d6 { Schwarz stoppt d6 und stützt c5. }
-5. c4 { Der Nachbar stützt deinen Vorposten auf d5. [%cal Gc4d5] [%hint Gib dem vorgerückten Bauern Rückhalt.] }
-( 5. Nf3 )
-5... Nf6 { Schwarz entwickelt und greift d5 an. }
-6. Nc3 { Noch eine Stütze für d5. [%cal Gc3d5] [%hint Entwickle und deck den Zentrumsbauern.] }
-( 6. Nf3 )
-6... Be7 { Schwarz macht die Rochade frei. Der Läufer steht hier aber passiv. }
-7. Nf3 { Der Springer kommt raus und kann später nach h4. [%cal Gf3h4] [%hint Bring den Königsspringer ins Spiel.] }
-7... Bf5 { Schwarz bringt den Läufer vor die Bauernkette. Dort kann ihn dein Springer angreifen. [%cal Gf3h4] }
-8. Nh4 { Du greifst den Lf5 an, Schwarz muss reagieren. [%cal Gh4f5] [%hint Jage den schwarzen Läufer.] }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Lf1. [%csl Yd5] [%hint Welcher Bauer öffnet Dame und Königsläufer zugleich?] }
+1... e6 { Schwarz bereitet ...d5 vor. Der Preis: Sein Lc8 steht dahinter. }
+2. d4 { Zwei Bauern nebeneinander geben dir Raum, und auch der Lc1 wird frei. [%cal Gd4e5] [%hint Der Gegner überlässt dir die Mitte. Wie nutzt du das ganz?] }
+2... c5 { Schwarz greift d4 an, hat aber noch nicht ...d5 gespielt. [%cal Rc5d4] }
+3. d5 { Ohne ...d5 darfst du vorbeiziehen: Der Bauer engt Schwarz ein. [%cal Gd5e6] [%hint Wie gewinnst du Raum, statt d4 zu decken?] }
+( 3. Nf3 { Auch gut: Dann wird daraus ein offener Sizilianer. } )
+3... exd5 { Schwarz tauscht den frechen Bauern. [%cal Rd5e4] }
+4. exd5 { Der Bauer bleibt auf d5 und nimmt Schwarz die Felder c6 und e6. [%csl Yc6,Ye6] [%hint Welcher Rückschlag behält deinen Bauern weit vorn?] }
+( 4. Qxd5?! { Deine Dame steht früh im Freien: ...Sc6 und ...Sf6 gewinnen Zeit. } )
+4... d6 { Schwarz stoppt d5-d6 und stützt c5. }
+5. c4 { c4 stützt d5, damit der Vorposten dauerhaft bleibt. [%cal Gc4d5] [%hint Welcher Nachbarbauer gibt deinem Vorposten Halt?] }
+( 5. Nf3 { Auch gut: erst entwickeln, c4 kann folgen. } )
+5... Nf6 { Schwarz entwickelt und greift d5 an. [%cal Rf6d5] }
+6. Nc3 { Noch eine Stütze für d5. [%cal Gc3d5] [%hint Welche Figur entwickelt sich und deckt d5 mit?] }
+( 6. Nf3 { Auch gut: entwickelt, d5 ist durch c4 schon gedeckt. } )
+6... Be7 { Schwarz will rochieren, der Läufer steht hier aber passiv. }
+7. Nf3 { Entwickeln. Später kann der Springer über h4 auf f5 zielen. [%cal Gf3h4] [%hint Welche Figur fehlt noch auf dem Königsflügel?] }
+( 7. Bd3 { Auch gut: nimmt ...Lf5 das Feld. } )
+7... Bf5 { Der Läufer steht vor der eigenen Kette. Dort ist er angreifbar. }
+8. Nh4 { Du greifst den Lf5 an. Schwarz muss ziehen oder ihn tauschen lassen. [%cal Gh4f5] [%hint Kannst du den aktiven schwarzen Läufer befragen?] }
+( 8. Bd3 { Auch gut: bietet den Läufertausch an. } )
 *

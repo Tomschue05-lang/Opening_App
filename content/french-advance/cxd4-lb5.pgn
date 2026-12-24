@@ -1,20 +1,25 @@
 [Event "French Defense: 4...cxd4 5.cxd4 mit 8.Lb5"]
 [Result "*"]
 
-1. e4 { Du besetzt das Zentrum und befreist den Lf1. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] }
-1... e6 { Französisch: Schwarz bereitet d5 vor, sperrt aber den Lc8 ein. }
-2. d4 { Jetzt stehen zwei Bauern vorn, der Lc1 wird frei. [%cal Gd4e5] [%hint Hol dir das volle Zentrum.] }
-2... d5 { Schwarz greift e4 an. Droht: dxe4. [%cal Rd5e4] }
-3. e5 { Du gewinnst Raum und nimmst dem Sg8 das Feld f6. [%csl Yf6] [%hint Schieb den angegriffenen Bauern vor.] }
-3... c5 { Schwarz greift sofort die Basis d4 an. [%cal Rc5d4] }
-4. c3 { Dein Bauer stützt d4, bevor Schwarz dort Druck macht. [%cal Gc3d4] [%hint Gib dem Zentrum einen Anker.] }
-4... cxd4 { Schwarz löst die Spannung und öffnet die c-Linie. [%csl Yc3] }
-5. cxd4 { Der Bauer auf d4 hält e5 fest. [%cal Gd4e5] [%hint Stell die Kette wieder her.] }
-5... Nc6 { Schwarz greift d4 an. }
-6. Nf3 { Beide Zentrumsbauern bekommen einen Wächter. [%cal Gf3d4,Gf3e5] [%hint Entwickle eine Figur, die doppelt deckt.] }
-6... Nge7 { Der Springer will nach f5 gegen d4. }
-7. Nc3 { Du entwickelst und drückst gegen d5. [%cal Gc3d5] [%hint Hol den Damenspringer dazu.] }
-( 7. Bd3 )
-7... Nf5 { Zweiter Angreifer auf d4 neben dem Sc6. }
-8. Bb5 { Der Läufer fesselt den Sc6, der d4 angreift. [%cal Gb5c6] [%hint Fessle einen Angreifer deines Zentrums.] }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Lf1. [%csl Yd5] [%hint Welcher Bauer öffnet Dame und Königsläufer zugleich?] }
+1... e6 { Schwarz bereitet ...d5 vor. Der Preis: Sein Lc8 steht dahinter. }
+2. d4 { Zwei Bauern nebeneinander geben dir Raum, und auch der Lc1 wird frei. [%cal Gd4e5] [%hint Der Gegner überlässt dir die Mitte. Wie nutzt du das ganz?] }
+2... d5 { Schwarz greift e4 an. Du musst schieben, tauschen oder decken. [%cal Rd5e4] }
+3. e5 { e5 nimmt dem Sg8 das Feld f6 und sperrt den Lc8 ein. [%csl Yf6,Yd4] [%hint Wie behältst du Raum, statt die Spannung aufzulösen?] }
+( 3. exd5 { Auch gut: die Abtauschvariante. Dann ist aber auch der Lc8 wieder frei. } )
+3... c5 { Die Kette d4-e5 steht auf d4. Genau diese Basis greift Schwarz an. [%cal Rc5d4] [%csl Yd4] }
+4. c3 { c3 stützt d4: Schlägt Schwarz dort, nimmst du mit dem c-Bauern zurück. [%cal Gc3d4] [%hint Wie kann nach einem Tausch wieder ein Bauer auf d4 stehen?] }
+( 4. dxc5?! { Die Basis verschwindet, e5 steht allein. Schwarz entwickelt mit ...Sc6 und hat leichtes Spiel. } )
+( 4. Nf3 { Auch gut, aber nach 4...cxd4 schlägst du mit Figur. Mit 4.c3 bleibt ein Bauer auf d4. } )
+4... cxd4 { Schwarz löst die Spannung früh und öffnet die c-Linie. }
+5. cxd4 { Ein Bauer steht wieder auf d4. Jetzt ist auch c3 für deinen Springer frei. [%cal Gd4e5] [%csl Yc3] [%hint Womit nimmst du zurück, damit die Kette steht?] }
+5... Nc6 { Schwarz greift d4 an. [%cal Rc6d4] }
+6. Nf3 { Der Springer deckt d4 und e5. [%cal Gf3d4,Gf3e5] [%hint Welche Figur deckt beide Kettenbauern auf einmal?] }
+6... Nge7 { Der Springer will nach f5 gegen d4. [%cal Re7f5] }
+7. Nc3 { c3 ist seit dem Tausch frei. Von hier drückst du auf d5. [%cal Gc3d5] [%hint Welches Feld ist nach dem Tausch für deinen Damenspringer frei geworden?] }
+( 7. Bd3 { Auch gut: Kommt ...Sf5, tauschst du den Springer. } )
+( 7. a3 { Auch gut: nimmt ...Sb4 das Feld. } )
+7... Nf5 { Zweiter Angreifer auf d4. [%cal Rf5d4] }
+8. Bb5 { Der Läufer fesselt den Sc6 an den König. So fehlt d4 ein Angreifer. [%cal Gb5c6] [%hint Wie legst du den zweiten Angreifer auf d4 lahm?] }
+( 8. g4?! { Zu früh: 8...Sh4 tauscht deinen Verteidiger von d4. Erst entwickeln. [%cal Rf5h4] } )
 *

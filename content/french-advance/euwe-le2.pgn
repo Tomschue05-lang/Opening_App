@@ -1,23 +1,30 @@
 [Event "French Defense: 5...Ld7 6.Le2: Euwe-Variante"]
 [Result "*"]
 
-1. e4 { Du besetzt das Zentrum und befreist den Lf1. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] }
-1... e6 { Französisch: Schwarz bereitet d5 vor, sperrt aber den Lc8 ein. }
-2. d4 { Jetzt stehen zwei Bauern vorn, der Lc1 wird frei. [%cal Gd4e5] [%hint Hol dir das volle Zentrum.] }
-2... d5 { Schwarz greift e4 an. Droht: dxe4. [%cal Rd5e4] }
-3. e5 { Du gewinnst Raum und nimmst dem Sg8 das Feld f6. [%csl Yf6] [%hint Schieb den angegriffenen Bauern vor.] }
-3... c5 { Schwarz greift sofort die Basis d4 an. [%cal Rc5d4] }
-4. c3 { Dein Bauer stützt d4, bevor Schwarz dort Druck macht. [%cal Gc3d4] [%hint Gib dem Zentrum einen Anker.] }
-4... Nc6 { Der Springer ist der zweite Angreifer auf d4. }
-5. Nf3 { Der Springer deckt d4 und e5. [%cal Gf3d4,Gf3e5] [%hint Entwickle den Königsspringer als Wächter.] }
-5... Bd7 { Der Läufer stützt den Sc6 und plant ...Db6. [%cal Rd7c6] }
-6. Be2 { Bescheiden und sicher: Auf b5 ginge e5 verloren. [%csl Ye5] [%hint Entwickle den Läufer, ohne etwas herzugeben.] }
-( 6. Bb5? { ...Sxe5 nimmt den Bauern, danach schlägt der Ld7 deinen Läufer. } )
-( 6. Bd3 )
-6... Qb6 { Dritter Angreifer auf d4, dazu hat die Dame b2 im Blick. }
-7. O-O { Dein König ist sicher, der Turm kommt ins Spiel. [%hint Bring zuerst den König in Sicherheit.] }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Lf1. [%csl Yd5] [%hint Welcher Bauer öffnet Dame und Königsläufer zugleich?] }
+1... e6 { Schwarz bereitet ...d5 vor. Der Preis: Sein Lc8 steht dahinter. }
+2. d4 { Zwei Bauern nebeneinander geben dir Raum, und auch der Lc1 wird frei. [%cal Gd4e5] [%hint Der Gegner überlässt dir die Mitte. Wie nutzt du das ganz?] }
+2... d5 { Schwarz greift e4 an. Du musst schieben, tauschen oder decken. [%cal Rd5e4] }
+3. e5 { e5 nimmt dem Sg8 das Feld f6 und sperrt den Lc8 ein. [%csl Yf6,Yd4] [%hint Wie behältst du Raum, statt die Spannung aufzulösen?] }
+( 3. exd5 { Auch gut: die Abtauschvariante. Dann ist aber auch der Lc8 wieder frei. } )
+3... c5 { Die Kette d4-e5 steht auf d4. Genau diese Basis greift Schwarz an. [%cal Rc5d4] [%csl Yd4] }
+4. c3 { c3 stützt d4: Schlägt Schwarz dort, nimmst du mit dem c-Bauern zurück. [%cal Gc3d4] [%hint Wie kann nach einem Tausch wieder ein Bauer auf d4 stehen?] }
+( 4. dxc5?! { Die Basis verschwindet, e5 steht allein. Schwarz entwickelt mit ...Sc6 und hat leichtes Spiel. } )
+( 4. Nf3 { Auch gut, aber nach 4...cxd4 schlägst du mit Figur. Mit 4.c3 bleibt ein Bauer auf d4. } )
+4... Nc6 { Zweiter Angreifer auf d4. [%cal Rc6d4] }
+5. Nf3 { Der Springer deckt d4 und e5 auf einmal. [%cal Gf3d4,Gf3e5] [%hint Welche Figur kann beide Bauern der Kette gleichzeitig decken?] }
+( 5. Be3?! { 5...Db6 greift sofort b2 an, und der Läufer hat b2 verlassen. Erst 5.Sf3. [%csl Rb2] } )
+5... Bd7 { Schwarz stützt den Sc6 und bereitet ...Db6 ruhig vor. [%cal Rd7c6] }
+6. Be2 { Le2 hält e5 sicher. Auf b5 könnte Schwarz e5 mit Tausch gewinnen. [%csl Ye5] [%hint Wie entwickelst du den Läufer, ohne e5 herzugeben?] }
+( 6. Bb5? { 6...Sxe5 7.Sxe5 Lxb5, und dein Bauer e5 ist weg. [%cal Rc6e5] } )
+( 6. Bd3 { Auch gut, dann tauscht Schwarz auf d4. Die Linie bleibt mit Le2 sicherer. } )
+( 6. a3 { Auch gut: a3 bereitet b4 und Raum am Damenflügel vor. } )
+6... Qb6 { Dritter Angreifer auf d4, dazu hängt b2 im Blick. [%cal Rb6d4,Rb6b2] }
+7. O-O { Mit dem König in Sicherheit kannst du danach auf d4 gelassen zurückschlagen. [%hint Was braucht noch ein sicheres Zuhause, bevor die Linien aufgehen?] }
+( 7. a3 { Auch gut: Raum am Damenflügel. Die Linie rochiert zuerst. } )
 7... cxd4 { Schwarz öffnet die c-Linie. }
-8. cxd4 { Du hältst die Kette auf d4 und e5 zusammen. [%cal Gd4e5] [%hint Schlag mit dem Bauern zurück.] }
-8... Nge7 { Der Springer will nach f5. Droht: Sf5 gegen d4. [%cal Re7f5] }
-9. Na3 { Über c2 wird der Springer d4 stützen. [%cal Ga3c2] [%hint Such dem Damenspringer einen Umweg.] }
+8. cxd4 { Die Kette d4-e5 steht wieder. Genau dafür war c3 da. [%cal Gd4e5] [%hint Womit nimmst du zurück, damit e5 seinen Halt behält?] }
+8... Nge7 { Der Springer will nach f5 gegen d4. [%cal Re7f5] }
+9. Na3 { Von c3 aus deckt ein Springer d4 nicht. Über c2 schon. [%cal Ga3c2] [%hint Von welchem Feld könnte dein Damenspringer d4 decken?] }
+( 9. Nc3 { Auch gut: greift d5 an. Die Linie will d4 über c2 decken. } )
 *

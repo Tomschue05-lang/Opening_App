@@ -8,23 +8,23 @@ position = "1.e4 e6 2.d4 d5 3.e5"   # Platz im Repertoire-Baum
 
 [[groups]]
 id = "db6"
-name = "5...Db6 mit a3 oder Ld3"
-description = "Schwarz drückt mit der Dame auf b2 und d4"
+name = "5...Db6 belagert d4"
+description = "Dein Plan: d4 halten, mit a3 Raum nehmen oder mit Ld3 angreifen."
 
 [[groups]]
 id = "ruhig"
-name = "3...c5 ohne Damenzug"
-description = "Schwarz spielt ...Ld7 oder tauscht früh auf d4"
+name = "...Ld7 oder früher Tausch auf d4"
+description = "Dein Plan: d4 ruhig stützen, mit Sc2 oder Lb5."
 
 [[groups]]
 id = "sc6"
-name = "3...Sc6 vor ...c5"
-description = "Du jagst den Springer mit dem h-Bauern"
+name = "3...Sc6: Springer nach g6"
+description = "Dein Plan: den Springer mit h4-h5 verjagen, dann d4 sichern."
 
 [[groups]]
 id = "zweite"
 name = "Andere zweite Züge"
-description = "...c5, ...d6, ...b6 oder ...c6 statt ...d5"
+description = "Dein Plan: mit d5 oder e5 Raum nehmen und ihn festhalten."
 
 [[variations]]
 id = "haupt-a3"
@@ -35,7 +35,7 @@ intro = "Schwarz drückt auf d4 und b2. Du sicherst b4 und jagst die Dame."
 quiz = "Welcher Bauer vertreibt den Springer auf f5? [%cal Gg2g4]"
 [variations.summary]
 why = "a3 nimmt Schwarz das Feld b4 und bereitet deinen Raumgewinn vor."
-my_ideas = ["Rochiere und bring den König weg [%cal Ge1g1]", "b4 gewinnt Raum am Damenflügel [%cal Gb2b4]", "g4 vertreibt später den Sf5 [%cal Gg2g4]"]
+my_ideas = ["Rochiere und bring den König weg [%cal Ge1g1]", "Später b4: Raum am Damenflügel [%cal Gb2b4]", "g4 vertreibt später den Sf5 [%cal Gg2g4]"]
 opponent_ideas = ["...f6 greift deine Spitze auf e5 an [%cal Rf7f6]", "...Ld7 und ...Tc8 nutzen die c-Linie [%cal Rc8d7,Ra8c8]"]
 continuation = "10...f6 11.0-0 fxe5 12.dxe5: Du stehst etwas besser."
 
@@ -45,10 +45,10 @@ file = "bauernopfer.pgn"
 group = "db6"
 title = "6.Ld3 und 8.0-0: Bauer für Angriff"
 intro = "Du gibst den Bauern d4. Das ist riskant, objektiv steht Schwarz besser."
-quiz = "Welcher Bauer greift die Bastion e6 an? [%cal Gf2f4]"
+quiz = "Welcher Bauer stützt e5 und will später nach f5? [%cal Gf2f4]"
 [variations.summary]
 why = "Dafür bekommst du schnelle Entwicklung und Chancen auf Angriff."
-my_ideas = ["f4 und f5 brechen gegen e6 auf [%cal Gf2f4]", "Le3 entwickelt und jagt die Dame [%cal Gc1e3]"]
+my_ideas = ["f4 stützt e5, f5 greift e6 an [%cal Gf2f4]", "Le3 entwickelt und jagt die Dame [%cal Gc1e3]"]
 opponent_ideas = ["...Sc6 bringt den Springer nach vorn [%cal Re7c6]", "...Db6 bringt die Dame in Sicherheit [%cal Rd4b6]"]
 continuation = "12...Sc6 13.f4 Sb4 14.Td1: Schwarz hat den Bauern mehr, etwas besser."
 
@@ -58,10 +58,10 @@ file = "lb5-damenfang.pgn"
 group = "db6"
 title = "7...Sxd4 und 9.Lb5+ (Falle)"
 intro = "Schwarz nimmt d4 zu früh. Ein Abzugsschach holt die Dame."
-quiz = "Welche Figur schlägt nach dem Schach die Dame? [%cal Gd1d4]"
+quiz = "Nach ...Ld7: Welcher Zug kommt vor dem Damenfang? [%cal Gb5d7]"
 [variations.summary]
 why = "Dein Ld3 räumt die d-Linie mit Schach, die Dame steht ungedeckt."
-my_ideas = ["Dxd4 holt nach dem Block die Dame [%cal Gd1d4]", "Nach ...Ld7 folgt Lxd7+, dann hängt die Dd4 [%cal Gb5d7]"]
+my_ideas = ["Nach ...Ke7 holt Dxd4 die Dame [%cal Gd1d4]", "Nach ...Ld7 folgt Lxd7+, dann hängt Dd4 [%cal Gb5d7]"]
 opponent_ideas = ["...Ld7 blockt das Schach [%cal Rc8d7]", "...Ke7 weicht aus, die Dame fällt [%cal Re8e7]"]
 continuation = "9...Ld7 10.Lxd7+ Kxd7 11.Dxd4: Du gewinnst."
 
@@ -71,11 +71,12 @@ file = "euwe-le2.pgn"
 group = "ruhig"
 title = "5...Ld7 6.Le2: Euwe-Variante"
 intro = "Schwarz entwickelt sich ruhig und spielt erst dann ...Db6."
+quiz = "Welcher Springerzug nimmt d4 zusätzlich in den Blick? [%cal Ga3c2]"
 [variations.summary]
 why = "Dein Le2 hält e5 sicher, der Sa3 wandert nach c2."
-my_ideas = ["Sc2 deckt d4 noch einmal [%cal Ga3c2]", "h4 nimmt Raum am Königsflügel [%cal Gh2h4]"]
+my_ideas = ["Nach ...Sf5 deckt Sc2 den Bauern d4 [%cal Ga3c2]", "Danach gibt Le3 noch mehr Halt [%csl Ge3,Yd4]"]
 opponent_ideas = ["...Sf5 drückt auf d4 [%cal Re7f5]", "...Tc8 besetzt die c-Linie [%cal Ra8c8]"]
-continuation = "9...Sf5 10.Sc2: Die Stellung ist ausgeglichen."
+continuation = "9...Sf5 10.Sc2: Du stehst etwas besser."
 
 [[variations]]
 id = "cxd4-lb5"
@@ -85,7 +86,7 @@ title = "4...cxd4 5.cxd4 mit 8.Lb5"
 intro = "Schwarz tauscht früh auf d4. Du entwickelst dich und fesselst den Sc6."
 [variations.summary]
 why = "Die Fesselung nimmt Schwarz einen Angreifer gegen dein Zentrum."
-my_ideas = ["Rochiere, dein König gehört nach g1 [%cal Ge1g1]", "Lxc6 kann die Bauern schwächen [%cal Gb5c6]", "g4 vertreibt den Sf5 [%cal Gg2g4]"]
+my_ideas = ["Rochiere, dein König gehört nach g1 [%cal Ge1g1]", "Nach ...Db6 vertreibt g4 den Sf5 [%cal Gg2g4]"]
 opponent_ideas = ["...Db6 greift d4 und b5 an [%cal Rd8b6]", "...Ld7 löst die Fesselung [%cal Rc8d7]"]
 continuation = "8...Ld7 9.0-0 Db6 10.g4: Die Stellung ist ausgeglichen."
 
@@ -95,10 +96,10 @@ file = "sc6-h-bauer.pgn"
 group = "sc6"
 title = "3...Sc6 4.c3 und h4-h5"
 intro = "Schwarz spielt den Springer vor den c-Bauern. Du jagst den zweiten Springer."
-quiz = "Welcher Zug bringt den Springer von a3 näher an d4? [%cal Ga3c2]"
+quiz = "Nach ...fxe5: Welcher Rückschlag hält deinen Raum? [%cal Gd4e5]"
 [variations.summary]
 why = "Der h-Bauer gewinnt Zeit und Raum, Schwarz steht gedrängt."
-my_ideas = ["Sc2 festigt d4 [%cal Ga3c2]", "Ld3 zielt Richtung h7 [%cal Gf1d3]", "b4 nimmt auch links Raum [%cal Gb2b4]"]
+my_ideas = ["Nach ...fxe5 nimmt der d-Bauer zurück [%cal Gd4e5]", "Nach ...Sf5 festigt Sc2 den Bauern d4 [%cal Ga3c2]", "Später zielt Ld3 Richtung h7 [%cal Gf1d3]"]
 opponent_ideas = ["...fxe5 greift deine Kette an [%cal Rf6e5]", "...Sf5 drückt auf d4 [%cal Re7f5]"]
 continuation = "8...Sf5 9.Sc2 fxe5 10.dxe5: Du stehst klar besser."
 
@@ -108,10 +109,9 @@ file = "franko-benoni.pgn"
 group = "zweite"
 title = "2...c5 3.d5: Franko-Benoni"
 intro = "Schwarz greift sofort d4 an. Du ziehst vorbei und behältst Raum."
-quiz = "Welche Figur kann dein Springer auf h4 schlagen? [%cal Gh4f5]"
 [variations.summary]
 why = "Der Bauer auf d5 engt Schwarz ein, die e-Linie ist offen."
-my_ideas = ["Sxf5 holt den Läufer, falls er bleibt [%cal Gh4f5]", "Ld3 und 0-0 beenden die Entwicklung [%cal Gf1d3,Ge1g1]"]
+my_ideas = ["Nach ...0-0 gewinnt Sxf5 den Läufer [%cal Gh4f5]", "Nach ...Ld7 entwickelst du mit Ld3 [%cal Gf1d3]", "Nach ...Lg4 antwortet Le2 [%cal Gf1e2]"]
 opponent_ideas = ["...Lg4 weicht aus und stört dich [%cal Rf5g4]", "...Ld7 zieht den Läufer in Sicherheit [%cal Rf5d7]"]
 continuation = "8...Ld7 9.Ld3 0-0 10.Sf3: Du stehst etwas besser."
 
@@ -135,10 +135,10 @@ title = "2...b6 3.Sc3 und Lb4"
 intro = "Schwarz fianchettiert den Damenläufer und fesselt deinen Sc3."
 quiz = "Welche Figur kann den Bauern g7 ins Visier nehmen? [%cal Ge2g4]"
 [variations.summary]
-why = "Du deckst e4, schiebst vor und tauschst den eindringenden Springer."
-my_ideas = ["Rochiere jetzt, die Mitte ist fest [%cal Ge1g1]", "a3 fragt den Lb4, ob er tauscht [%cal Ga2a3]", "Dg4 drückt gegen g7 [%cal Ge2g4]"]
-opponent_ideas = ["...c5 sprengt dein Zentrum [%cal Rc7c5]", "...Lxc3 verdoppelt deine Bauern [%cal Rb4c3]"]
-continuation = "9...c5 10.Dg4 0-0 11.Dh3: Die Stellung ist ausgeglichen."
+why = "Du deckst e4, schiebst vor und zielst danach auf g7."
+my_ideas = ["Dg4 drückt sofort gegen g7 [%cal Ge2g4]", "Nach Dg4 und ...0-0 kannst du rochieren [%cal Ge1g1]"]
+opponent_ideas = ["...c5 sprengt dein Zentrum [%cal Rc7c5]", "...Lxc3 tauscht gegen deinen Sc3 [%cal Rb4c3]"]
+continuation = "9...c5 10.Dg4 0-0 11.Dh3: Schwarz steht etwas besser."
 
 [[variations]]
 id = "c6-d5"
@@ -146,8 +146,9 @@ file = "c6-d5.pgn"
 group = "zweite"
 title = "2...c6 3.Sf3 mit spätem ...c5"
 intro = "Schwarz baut erst mit ...c6 auf und bricht danach mit ...c5."
+quiz = "Nach ...Sf5: Welche Figur deckt d4 zusätzlich? [%cal Gc1e3]"
 [variations.summary]
 why = "Du schiebst e5 vor und hältst d4 mit c3 fest."
-my_ideas = ["Sc3 entwickelt und drückt auf d5 [%cal Gb1c3]", "a3 nimmt Schwarz das Feld b4 [%cal Ga2a3]"]
+my_ideas = ["Le3 stützt d4, danach folgt Sc3 [%cal Gc1e3]", "a3 nimmt Schwarz das Feld b4 [%cal Ga2a3]"]
 opponent_ideas = ["...Sf5 greift d4 an [%cal Re7f5]", "...Sb4 jagt deinen Ld3 [%cal Rc6b4]"]
 continuation = "8...Sf5 9.Le3 Le7 10.Sc3: Du stehst etwas besser."

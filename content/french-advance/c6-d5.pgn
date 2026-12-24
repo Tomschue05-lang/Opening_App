@@ -1,20 +1,24 @@
 [Event "French Defense: 2...c6 3.Sf3 mit spätem ...c5"]
 [Result "*"]
 
-1. e4 { Du besetzt das Zentrum und befreist den Lf1. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] }
-1... e6 { Französisch: Schwarz bereitet d5 vor, sperrt aber den Lc8 ein. }
-2. d4 { Jetzt stehen zwei Bauern vorn, der Lc1 wird frei. [%cal Gd4e5] [%hint Hol dir das volle Zentrum.] }
-2... c6 { Schwarz bereitet ...d5 ohne ...c5 vor. [%cal Rc6d5] }
-3. Nf3 { Entwickeln, bevor Schwarz mit ...d5 kommt. [%csl Yd5] [%hint Bring erst eine Figur heraus.] }
-3... d5 { Schwarz greift e4 an. Droht: dxe4. [%cal Rd5e4] }
-4. e5 { Du gewinnst Raum wie im normalen Vorstoß. [%csl Yf6] [%hint Schieb am Zentrum vorbei.] }
-4... c5 { Schwarz greift die Basis d4 an, der Lc8 bleibt aber hinter e6 stecken. }
-5. c3 { Der Anker für d4 gegen den Bauern c5. [%cal Gc3d4] [%hint Stütze das Zentrum von der Seite.] }
-5... Nc6 { Der Springer ist der zweite Angreifer auf d4. }
-6. Bd3 { Aktiv zum Königsflügel, h7 im Visier. [%cal Gd3h7] [%hint Such dem Läufer eine lange Diagonale.] }
-( 6. Bb5 )
-6... Nge7 { Der Springer will nach f5, um d4 ein drittes Mal anzugreifen. }
-7. O-O { Erst den König sichern, dann folgt der Angriff. [%hint Jetzt ist der König dran.] }
-7... cxd4 { Schwarz öffnet die c-Linie und lässt dir den Raum. }
-8. cxd4 { Du nimmst zurück und hältst die Kette d4-e5 zusammen. [%hint Schlag mit dem Bauern zurück.] }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Lf1. [%csl Yd5] [%hint Welcher Bauer öffnet Dame und Königsläufer zugleich?] }
+1... e6 { Schwarz bereitet ...d5 vor. Der Preis: Sein Lc8 steht dahinter. }
+2. d4 { Zwei Bauern nebeneinander geben dir Raum, und auch der Lc1 wird frei. [%cal Gd4e5] [%hint Der Gegner überlässt dir die Mitte. Wie nutzt du das ganz?] }
+2... c6 { Schwarz bereitet ...d5 vor und hält ...c5 noch zurück. [%cal Rc6d5] }
+3. Nf3 { Entwickeln und e5 schon im Blick haben. [%cal Gf3e5] [%hint Welche Figur unterstützt später deinen Vorstoß?] }
+3... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+4. e5 { Wieder die Kette d4-e5: f6 ist weg, der Lc8 bleibt eingesperrt. [%csl Yf6] [%hint Welcher Aufbau passt, wenn Schwarz mit ...d5 kommt?] }
+( 4. Nc3 { Auch gut: hält die Spannung. Die Linie schiebt lieber vor. } )
+4... c5 { Schwarz greift die Basis an, ein Tempo später als normal. [%cal Rc5d4] }
+5. c3 { c3 hält d4, so bleibt die Kette bestehen. [%cal Gc3d4] [%hint Wie stützt du die Basis deiner Kette?] }
+( 5. dxc5?! { Du gibst die Basis auf, ...Lxc5 entwickelt Schwarz mit Tempo. [%cal Rf8c5] } )
+5... Nc6 { Zweiter Angreifer auf d4. [%cal Rc6d4] }
+6. Bd3 { Der Läufer zielt auf h7, dorthin wo du Raum hast. [%cal Gd3h7] [%hint Von wo schaut dein Läufer zum Königsflügel?] }
+( 6. Bb5 { Auch gut: fesselt den Sc6, einen Angreifer auf d4. } )
+( 6. a3 { Auch gut: bereitet b4 vor. } )
+6... Nge7 { Der Springer will nach f5 gegen d4. [%cal Re7f5] }
+7. O-O { Der König geht weg, bevor in der Mitte getauscht wird. [%hint Was fehlt noch, bevor die Linien aufgehen?] }
+( 7. dxc5 { Auch gut, aber du gibst deine Basis ab. } )
+7... cxd4 { Schwarz öffnet die c-Linie. }
+8. cxd4 { Die Kette d4-e5 steht. Genau dafür war c3 da. [%cal Gd4e5] [%hint Womit nimmst du zurück, damit e5 seinen Halt behält?] }
 *

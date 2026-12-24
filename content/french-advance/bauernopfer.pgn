@@ -1,32 +1,40 @@
 [Event "French Defense: 6.Ld3 und 8.0-0: Bauer für Angriff"]
 [Result "*"]
 
-1. e4 { Du besetzt das Zentrum und befreist den Lf1. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] }
-1... e6 { Französisch: Schwarz bereitet d5 vor, sperrt aber den Lc8 ein. }
-2. d4 { Jetzt stehen zwei Bauern vorn, der Lc1 wird frei. [%cal Gd4e5] [%hint Hol dir das volle Zentrum.] }
-2... d5 { Schwarz greift e4 an. Droht: dxe4. [%cal Rd5e4] }
-3. e5 { Du gewinnst Raum und nimmst dem Sg8 das Feld f6. [%csl Yf6] [%hint Schieb den angegriffenen Bauern vor.] }
-3... c5 { Schwarz greift sofort die Basis d4 an. [%cal Rc5d4] }
-4. c3 { Dein Bauer stützt d4, bevor Schwarz dort Druck macht. [%cal Gc3d4] [%hint Gib dem Zentrum einen Anker.] }
-4... Nc6 { Der Springer ist der zweite Angreifer auf d4. }
-5. Nf3 { Der Springer deckt d4 und e5. [%cal Gf3d4,Gf3e5] [%hint Entwickle den Königsspringer als Wächter.] }
-5... Qb6 { Die Dame zielt auf b2 und unterstützt ...cxd4. [%cal Rb6b2] }
-6. Bd3 { Der Läufer zielt auf h7 und verspricht Angriff. [%cal Gd3h7] [%hint Richte den Läufer auf den Königsflügel.] }
-( 6. a3 )
-6... cxd4 { Schwarz öffnet die c-Linie, um d4 zum Ziel zu machen. }
-7. cxd4 { Nimm zurück und halte d4 und e5. [%cal Gd4e5] [%hint Bewahre deine Bauernkette.] }
-7... Bd7 { Schwarz nimmt dir Lb5+. Jetzt hängt d4 wirklich. }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Lf1. [%csl Yd5] [%hint Welcher Bauer öffnet Dame und Königsläufer zugleich?] }
+1... e6 { Schwarz bereitet ...d5 vor. Der Preis: Sein Lc8 steht dahinter. }
+2. d4 { Zwei Bauern nebeneinander geben dir Raum, und auch der Lc1 wird frei. [%cal Gd4e5] [%hint Der Gegner überlässt dir die Mitte. Wie nutzt du das ganz?] }
+2... d5 { Schwarz greift e4 an. Du musst schieben, tauschen oder decken. [%cal Rd5e4] }
+3. e5 { e5 nimmt dem Sg8 das Feld f6 und sperrt den Lc8 ein. [%csl Yf6,Yd4] [%hint Wie behältst du Raum, statt die Spannung aufzulösen?] }
+( 3. exd5 { Auch gut: die Abtauschvariante. Dann ist aber auch der Lc8 wieder frei. } )
+3... c5 { Die Kette d4-e5 steht auf d4. Genau diese Basis greift Schwarz an. [%cal Rc5d4] [%csl Yd4] }
+4. c3 { c3 stützt d4: Schlägt Schwarz dort, nimmst du mit dem c-Bauern zurück. [%cal Gc3d4] [%hint Wie kann nach einem Tausch wieder ein Bauer auf d4 stehen?] }
+( 4. dxc5?! { Die Basis verschwindet, e5 steht allein. Schwarz entwickelt mit ...Sc6 und hat leichtes Spiel. } )
+( 4. Nf3 { Auch gut, aber nach 4...cxd4 schlägst du mit Figur. Mit 4.c3 bleibt ein Bauer auf d4. } )
+4... Nc6 { Zweiter Angreifer auf d4. [%cal Rc6d4] }
+5. Nf3 { Der Springer deckt d4 und e5 auf einmal. [%cal Gf3d4,Gf3e5] [%hint Welche Figur kann beide Bauern der Kette gleichzeitig decken?] }
+( 5. Be3?! { 5...Db6 greift sofort b2 an, und der Läufer hat b2 verlassen. Erst 5.Sf3. [%csl Rb2] } )
+5... Qb6 { Dritter Druck auf d4, und b2 hängt mit. Der Lc1 muss zu Hause bleiben. [%cal Rb6d4,Rb6b2] }
+6. Bd3 { Der Läufer zielt auf h7. Dein Raum soll dir Angriff bringen. [%cal Gd3h7] [%hint Auf welchem Feld schaut dein Läufer zum schwarzen Königsflügel?] }
+( 6. a3 { Auch gut: die Hauptlinie. Hier lernst du das schärfere 6.Ld3. } )
+( 6. b4?! { Zu früh: 6...cxb4 7.cxb4 Sxb4 kostet einen Bauern. Mit 6.a3 nimmt dein a-Bauer auf b4 zurück. [%cal Rc5b4] } )
+6... cxd4 { Erst tauschen: So liegt die c-Linie offen und d4 fest. }
+7. cxd4 { Du stellst die Kette wieder her. d4 nur scheinbar schwach: Es gibt Lb5+. [%cal Gd4e5,Gd3b5] [%hint Womit nimmst du zurück, damit e5 seinen Halt behält?] }
+( 7. Nxd4? { 7...Sxe5 nimmt den Bauern e5, denn ohne d4 fehlt ihm der Halt. [%cal Rc6e5] } )
+7... Bd7 { Schwarz nimmt dir Lb5+. Jetzt ist d4 wirklich bedroht. [%cal Rc6d4] }
 ( 7... Nxd4?? { 8.Sxd4 gewinnt den Springer, denn auf 8...Dxd4 folgt 9.Lb5+ mit Damengewinn. Schwarz braucht zuerst 7...Ld7. [%cal Rf3d4] } )
-8. O-O { Riskant: Du gibst d4 für Entwicklung und Angriff. [%csl Yd4] [%hint Kümmere dich um den König, trotz Druck.] }
-( 8. Bc2 )
-( 8. Be3? { 8...Dxb2 nimmt den Bauern und droht mehr. Rochiere: Nimmt Schwarz dann d4, bekommst du Angriff. [%cal Rb6b2] } )
-8... Nxd4 { Schwarz nimmt den Bauern. Du bekommst dafür Zeit für den Angriff. }
-9. Nxd4 { Schwarz holt die Figur gleich mit ...Dxd4 zurück. [%cal Rb6d4] [%hint Nimm den Springer, der d4 schlug.] }
-( 9. Be3? { 9...Sxf3+ und ...Dxb2 nimmt dir einen zweiten Bauern. Nimm selbst mit 9.Sxd4. [%cal Rd4f3] } )
-9... Qxd4 { Schwarz nimmt den Bauern, die Dame steht aber im Freien. Droht: Dxe5. [%cal Rd4e5] }
-10. Nc3 { Dein Springer kommt mit Blick auf d5 und b5 ins Spiel. [%cal Gc3d5,Gc3b5] [%hint Für den Bauern bringst du Figuren.] }
-10... a6 { Schwarz verhindert Sb5 mit Angriff auf die Dame. }
-11. Qe2 { Die Dame deckt f2, d3 und e5 zugleich. [%cal Ge2e5] [%hint Stell die Dame als Wächterin auf.] }
-11... Ne7 { Schwarz holt die Entwicklung nach. }
-12. Kh1 { Erst den König aus der Diagonale, dann folgt f4. [%csl Yf4] [%hint Nimm den König aus der Diagonale.] }
+8. O-O { Du gibst d4 für Entwicklung. Objektiv steht Schwarz danach etwas besser. [%csl Yd4] [%hint d4 lässt sich kaum halten. Was bekommst du, wenn du einfach weiterentwickelst?] }
+( 8. Bc2 { Auch gut: Du ziehst den Läufer vor ...Sb4 zurück und behältst das Gleichgewicht. } )
+( 8. Be3? { 8...Dxb2 holt einen Bauern, dein Damenflügel zerfällt. [%cal Rb6b2] } )
+( 8. Nc3?! { 8...Sxd4 nimmt den Bauern, und du bekommst dafür zu wenig. [%cal Rc6d4] } )
+8... Nxd4 { Jetzt ist b5 gedeckt. Schwarz nimmt den Bauern. }
+9. Nxd4 { Du tauschst, damit die schwarze Dame nach d4 ins Freie muss. [%cal Rb6d4] [%hint Welcher Rückschlag lockt die Dame nach vorn?] }
+( 9. Be3? { 9...Sxf3+ 10.Dxf3 Dxb2 kostet dich einen zweiten Bauern. [%cal Rd4f3] } )
+9... Qxd4 { Die Dame steht zentral und greift e5 an. Dafür kannst du sie jagen. [%cal Rd4e5] }
+10. Nc3 { Der Springer entwickelt sich und droht, nach b5 zu springen. [%cal Gc3b5] [%hint Welche Figur fehlt noch und kann bald die Dame belästigen?] }
+10... a6 { a6 nimmt deinem Springer das Feld b5. }
+( 10... Qxe5 { Auch gut für Schwarz, aber heikel: 11.Te1 jagt die Dame, sein König steht noch in der Mitte. [%cal Gf1e1] } )
+11. Qe2 { Die Dame deckt e5, f2 und d3 zugleich. [%cal Ge2e5] [%hint Welche Figur kann e5 halten und die Türme verbinden helfen?] }
+11... Ne7 { Der Springer will nach c6 und e5 angreifen. [%cal Re7c6] }
+12. Kh1 { Dein f-Bauer ist an den König gefesselt. Nach Kh1 darf f4 kommen. [%csl Yf4] [%hint Warum darf dein f-Bauer noch nicht ziehen?] }
 *

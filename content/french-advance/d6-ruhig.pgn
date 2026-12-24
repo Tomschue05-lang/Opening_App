@@ -1,19 +1,22 @@
 [Event "French Defense: 2...d6 3.Sc3 und 6.e5"]
 [Result "*"]
 
-1. e4 { Du besetzt das Zentrum und befreist den Lf1. [%csl Yd5] [%hint Beginne mit dem Königsbauern.] }
-1... e6 { Französisch: Schwarz bereitet d5 vor, sperrt aber den Lc8 ein. }
-2. d4 { Jetzt stehen zwei Bauern vorn, der Lc1 wird frei. [%cal Gd4e5] [%hint Hol dir das volle Zentrum.] }
-2... d6 { Schwarz verzichtet auf ...d5 und wartet ab. [%csl Ye5] }
-3. Nc3 { Einfach entwickeln, e4 bekommt Schutz. [%cal Gc3e4] [%hint Bring eine Figur zum Zentrum.] }
+1. e4 { Du nimmst die Mitte und öffnest Dame und Lf1. [%csl Yd5] [%hint Welcher Bauer öffnet Dame und Königsläufer zugleich?] }
+1... e6 { Schwarz bereitet ...d5 vor. Der Preis: Sein Lc8 steht dahinter. }
+2. d4 { Zwei Bauern nebeneinander geben dir Raum, und auch der Lc1 wird frei. [%cal Gd4e5] [%hint Der Gegner überlässt dir die Mitte. Wie nutzt du das ganz?] }
+2... d6 { Schwarz lässt dir die Mitte und wartet. [%csl Ye5] }
+3. Nc3 { Der Springer deckt e4, und e5 bleibt für später möglich. [%cal Gc3e4] [%hint Welche Figur sichert e4, ohne den f-Bauern zu verstellen?] }
 3... c6 { Schwarz nimmt deinem Springer b5 und d5. }
-4. Nf3 { Die nächste Figur kommt, e5 bleibt im Blick. [%cal Gf3e5] [%hint Entwickle den zweiten Springer.] }
-4... Nf6 { Schwarz greift e4 an. }
-5. Bd2 { Der Läufer stärkt den Sc3 und macht c1 frei. [%cal Gd2c3] [%hint Entwickle den Damenläufer bescheiden.] }
-5... Nbd7 { Schwarz deckt den Sf6 und bereitet e5 vor. }
-6. e5 { Dein Bauer greift den Sf6 an und erobert Raum. [%cal Ge5f6] [%hint Jetzt ist der Vorstoß dran.] }
-6... dxe5 { Schwarz tauscht, sonst wird der Springer vertrieben. Droht: exd4. [%cal Re5d4] }
-7. dxe5 { Zurückschlagen und den Sf6 weiter angreifen. [%cal Ge5f6] [%hint Nimm so zurück, dass die Drohung bleibt.] }
-7... Nd5 { Der Springer weicht in die Mitte aus. }
-8. Ne4 { Aus der Mitte schaut der Springer nach d6. [%cal Ge4d6] [%hint Weich aus und nimm ein starkes Feld.] }
+4. Nf3 { Der Springer unterstützt den künftigen Vorstoß e5. [%cal Gf3e5] [%hint Welche Figur kontrolliert jetzt schon e5?] }
+( 4. f4 { Auch gut: Noch mehr Raum. Die Linie entwickelt zuerst Figuren. } )
+4... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+5. Bd2 { Der Läufer deckt den Sc3 gegen ...Lb4, falls Schwarz fesseln will. [%cal Gd2c3] [%hint Wie sicherst du deinen Sc3 im Voraus?] }
+( 5. Bd3 { Auch gut: laut Engine sogar stärker. Die Linie spielt 5.Ld2. } )
+5... Nbd7 { Schwarz bereitet ...e5 vor. [%cal Re6e5] }
+6. e5 { Jetzt schiebst du zuerst: Der Sf6 muss weichen, ...e5 ist weg. [%cal Ge5f6] [%hint Wie kommst du Schwarz im Zentrum zuvor?] }
+6... dxe5 { Schwarz tauscht, sonst bleibt sein Springer angegriffen. [%cal Re5d4] }
+7. dxe5 { Ein Bauer auf e5 jagt weiter den Sf6. [%cal Ge5f6] [%hint Welcher Rückschlag hält die Drohung gegen den Springer?] }
+( 7. Nxe5?! { Ohne e5-Bauer hat der Sf6 Ruhe, und ...Db6 greift b2 an. [%cal Rd8b6] } )
+7... Nd5 { Der Springer weicht in die Mitte. }
+8. Ne4 { Du tauschst nicht. Von e4 aus zielt der Springer auf d6. [%cal Ge4d6] [%hint Welches Feld hat Schwarz hinter deinem Bauern schwach gelassen?] }
 *
