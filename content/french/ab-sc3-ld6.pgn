@@ -1,24 +1,24 @@
 [Event "French Defense: 2.Sc3 d5: Abtausch mit 5...Ld6"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] }
-2. Nc3 { Weiß verstärkt e4 und zielt auf d5. [%cal Rc3d5] }
-2... d5 { Du greifst den Bauern e4 sofort an. [%cal Gd5e4] [%hint Stell dich im Zentrum dagegen.] }
-3. exd5 { Weiß tauscht. Dein Lc8 wird dadurch frei. Droht: dxe6. [%cal Rd5e6] }
-3... exd5 { Zurück mit dem e-Bauern, dein Lc8 wird frei. [%cal Gc8g4] [%hint Wähle den Rückschlag, der deine Figuren befreit.] }
-4. d4 { Weiß stützt sich symmetrisch auf d4. }
-4... Nf6 { Der Springer sichert d5 und schaut auf e4. [%cal Gf6e4] [%hint Entwickle und stütze deinen Mittelbauern.] }
+1. e4 { Weiß nimmt die Mitte. Du lässt ihn und greifst sie danach an. }
+1... e6 { e6 stützt gleich ...d5. Der Preis: dein Lc8 steht dahinter fest. [%cal Ge6d5] [%hint Womit sicherst du einen Stoß ins Zentrum vorab?] }
+2. Nc3 { Weiß entwickelt und will auf d5 tauschen oder e5 spielen. }
+2... d5 { Du fragst e4 sofort. [%cal Gd5e4] [%hint Stell dich dem Zentrum wie immer.] }
+3. exd5 { Weiß tauscht. }
+3... exd5 { Der e-Bauer schlägt, der Lc8 ist frei. [%cal Gc8g4] [%hint Wähle den Rückschlag, der deinen Damenläufer befreit.] }
+4. d4 { Weiß stützt sich auf d4. }
+4... Nf6 { Entwickelt und deckt d5. [%cal Gf6d5] [%hint Welche Figur sichert deine Mitte nebenbei?] }
 5. Nf3 { Weiß entwickelt und kontrolliert e5. }
-5... Bd6 { Aktiver Platz für den Läufer mit Blick auf h2. [%cal Gd6h2] [%hint Stelle den Läufer auf die Angriffsdiagonale.] }
-( 5... Bb4 )
-6. Bg5 { Weiß fesselt den Sf6 und greift d5 an. Droht: Sxd5. [%cal Rc3d5] }
-6... c6 { Dein Bauer sichert d5, bevor du rochierst. [%cal Gc6d5] [%hint Erst den Mittelbauern stützen, dann weiter.] }
-( 6... O-O? { Weiß gewinnt mit Sxd5 einen Bauern, dein Sf6 ist gefesselt. } )
+5... Bd6 { Der Läufer zielt auf h2. [%cal Gd6h2] [%hint Entwickle den Königsläufer aktiv.] }
+( 5... Bb4 { Auch gut. Die Linie spielt 5...Ld6. } )
+6. Bg5 { Weiß fesselt den Sf6, damit d5 weniger gedeckt ist. [%cal Rg5f6] }
+6... c6 { Erst d5 stützen, dann rochieren. [%cal Gc6d5] [%hint Was passiert mit d5, wenn dein Springer gefesselt ist?] }
+( 6... O-O? { 7.Sxd5 gewinnt einen Bauern, denn dein Sf6 ist gefesselt. [%cal Rc3d5] } )
 7. Bd3 { Weiß zielt auf h7. }
-7... O-O { Jetzt kannst du sicher rochieren. [%cal Gf8e8] [%hint Bring den König aus der Mitte.] }
-8. O-O { Weiß ist sicher. }
-8... Bg4 { Du fesselst den Sf3 und übst Druck aus. [%cal Gg4f3] [%hint Nimm den Königsspringer mit dem Läufer ins Visier.] }
-9. h3 { Weiß fragt den Läufer. Droht: hxg4. [%cal Rh3g4] }
+7... O-O { d5 ist gestützt, jetzt kannst du sicher rochieren. [%hint Der Bauer d5 ist gedeckt. Was kommt nun?] }
+8. O-O { Weiß rochiert. }
+8... Bg4 { Die Fessel übt Druck auf den Sf3 aus. [%cal Gg4d1] [%hint Wie nimmst du dem Sf3 die Beweglichkeit?] }
+9. h3 { Weiß fragt den Läufer. }
 9... Bh5 { Du bleibst auf der Diagonale und hältst die Fessel. [%cal Gh5f3] [%hint Weiche zurück, ohne die Fessel aufzugeben.] }
 *

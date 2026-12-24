@@ -1,25 +1,27 @@
 [Event "Französisch: Klassisch 4.Lg5 6.h4 (Aljechin-Chatard)"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] }
-2. d4 { Weiß nimmt die Mitte. }
-2... d5 { Du greifst e4 an. Droht: dxe4. [%cal Gd5e4] [%hint Greif e4 mit dem Damenbauern an.] }
-3. Nc3 { Weiß deckt e4. }
-3... Nf6 { Dein Springer drückt auf e4. [%cal Gf6e4] [%hint Greif e4 mit dem Springer an.] }
-4. Bg5 { Weiß fesselt den Sf6 und droht e5. Droht: e5. [%cal Re4e5] }
-4... Be7 { Du löst die Fesselung. Droht: dxe4. [%cal Gd5e4] [%hint Heb die Fesselung mit dem Läufer auf.] }
-5. e5 { Weiß jagt den Springer. Droht: exf6. [%cal Re5f6] }
-5... Nfd7 { Der Springer weicht aus und bereitet c5 vor. Droht: Lxg5. [%cal Ge7g5] [%hint Weiche mit dem Springer aus.] }
-6. h4 { Der Aljechin-Chatard-Angriff: Weiß bietet g5 an, um die h-Linie zu öffnen. [%cal Rh1h8] }
-6... h6 { Nimm das Gambit nicht an: ...h6 fragt den Läufer. [%cal Gh6g5] [%hint Stell dem Läufer auf g5 eine Frage.] }
-( 6... Bxg5 { Möglich, aber nach hxg5 Dxg5 Sh3 öffnet Weiß die h-Linie. } )
-7. Bxe7 { Weiß tauscht die dunkelfeldrigen Läufer. Droht: Lxd8. [%cal Re7d8] }
-7... Qxe7 { Du nimmst zurück und stützt c5. [%cal Gc7c5] [%hint Nimm mit der Dame zurück.] }
+1. e4 { Weiß nimmt die Mitte. Du lässt ihn und greifst sie danach an. }
+1... e6 { e6 stützt gleich ...d5. Der Preis: dein Lc8 steht dahinter fest. [%cal Ge6d5] [%hint Womit sicherst du einen Stoß ins Zentrum vorab?] }
+2. d4 { Zwei Bauern nebeneinander: Weiß will Raum. }
+2... d5 { Jetzt fragst du e4: Weiß muss schieben, tauschen oder decken. [%cal Gd5e4] [%hint Stell dich dem weißen Zentrum, solange e6 dich deckt.] }
+3. Nc3 { Weiß deckt e4 und hält die Spannung. }
+3... Nf6 { Zweiter Angreifer auf e4. Weiß muss bald schieben oder fesseln. [%cal Gf6e4] [%hint Wer kann e4 noch angreifen?] }
+4. Bg5 { Weiß fesselt den Sf6 und droht e5. [%cal Re4e5] }
+4... Be7 { Die Fesselung ist weg, der Druck auf e4 lebt weiter. [%cal Ge7g5,Gd5e4] [%hint Wie befreist du den Springer, ohne e4 loszulassen?] }
+( 4... dxe4 { Auch gut: die Burn-Variante. Die Linie spielt 4...Le7 und bleibt bei der geschlossenen Mitte. } )
+5. e5 { Weiß schließt die Mitte und jagt den Springer. Wieder steht eine Kette. [%cal Re5f6] }
+5... Nfd7 { Der Springer weicht und stützt ...c5 und ...f6. [%cal Gd7c5,Gd7f6] [%hint Von wo hilft der Springer deinen Hebeln?] }
+6. h4 { Weiß bietet den Läufer an: Nimmst du, öffnet sich die h-Linie für den Turm. [%cal Rh1h8] }
+6... h6 { Die h-Linie bleibt zu, und du fragst den Läufer. [%cal Gh6g5] [%hint Wie lehnst du ab und zwingst Weiß zur Entscheidung?] }
+( 6... Bxg5 { Auch gut, aber nach 7.hxg5 Dxg5 8.Sh3 steht die h-Linie offen. Die Linie spielt 6...h6. } )
+7. Bxe7 { Weiß tauscht die dunkelfeldrigen Läufer. }
+7... Qxe7 { Die Dame nimmt und stützt c5. [%cal Ge7c5] [%hint Welches Zurückschlagen hilft deinem Hebel?] }
 8. f4 { Weiß stützt e5. }
-8... a6 { Dein Bauer verhindert Sb5, dann folgt ...c5. [%cal Rc3b5] [%hint Nimm dem Springer das Feld b5.] }
+8... a6 { Erst b5 dichtmachen. Sonst springt der Sc3 bei ...c5 dorthin. [%cal Rc3b5] [%hint Welcher weiße Springerzug stört deinen Hebel?] }
+( 8... c5? { 9.Sb5 droht Sc7+ und Sd6+. Erst 8...a6. [%cal Rc3b5] } )
 9. Nf3 { Weiß entwickelt und deckt d4. }
-9... c5 { Der übliche Hebel gegen d4. [%cal Gc5d4] [%hint Greif d4 an.] }
-10. Qd2 { Weiß plant 0-0-0 und deckt den Sc3. }
-10... Nc6 { Dein Springer drückt auf d4. [%hint Entwickle den Damenspringer.] }
+9... c5 { b5 ist gesichert, also jetzt gegen d4. [%cal Gc5d4] [%hint Die Vorbereitung ist fertig. Wo ist die Basis?] }
+10. Qd2 { Weiß will lang rochieren und deckt den Sc3. }
+10... Nc6 { Zweiter Angreifer auf d4. Später folgt ...b5 gegen den lang rochierten König. [%cal Gc6d4,Gb7b5] [%hint Wer hat noch nicht auf die Basis gezielt?] }
 *

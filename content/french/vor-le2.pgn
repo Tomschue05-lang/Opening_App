@@ -1,26 +1,32 @@
 [Event "Französisch: Vorstoß 6.Le2"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] }
-2. d4 { Weiß nimmt die Mitte. }
-2... d5 { Der Angriff auf e4: Weiß muss sich entscheiden. [%cal Gd5e4] [%hint Greif e4 mit dem Damenbauern an.] }
-3. e5 { Der Vorstoß: Weiß sperrt das Zentrum und gewinnt Raum. }
-3... c5 { Greif die Bauernkette sofort an ihrer Basis an. [%cal Gc5d4] [%hint Greif d4 mit einem Bauern an.] }
-4. c3 { Weiß festigt d4, die Basis der Kette. }
-4... Nc6 { Dein Springer drückt auf d4. [%cal Gc6d4] [%hint Noch eine Figur gegen d4.] }
-5. Nf3 { Weiß deckt d4 noch einmal. }
-5... Qb6 { Die Dame greift d4 und b2 an. [%cal Gb6d4,Gb6b2] [%hint Die Dame gegen d4 und b2.] }
-6. Be2 { Weiß deckt d4 und will rochieren. }
-6... cxd4 { Öffne die c-Linie, bevor Weiß rochiert. [%hint Tausch auf d4.] }
-7. cxd4 { Weiß nimmt zurück. Die Basis d4 bleibt dein Ziel. }
-7... Nh6 { Der Springer geht über h6 nach f5 und drückt auf d4. [%cal Gh6f5] [%hint Der Springer will über den Rand nach f5.] }
-8. Nc3 { Weiß entwickelt und lässt den Springer nach f5. Droht: Lxh6. [%cal Rc1h6] }
-8... Nf5 { Dein Springer ist der dritte Angreifer gegen d4. [%csl Rd4] [%hint Stell den Springer auf f5.] }
-9. Na4 { Weiß jagt die Dame. Droht: Sxb6. [%cal Ra4b6] }
-9... Qa5+ { Mit Schach aus dem Angriff. [%hint Weiche mit Schach aus.] }
-10. Bd2 { Weiß blockt und greift die Dame an. Droht: Lxa5. [%cal Rd2a5] }
-10... Bb4 { Dein Läufer fesselt den Ld2, der Lb4 ist aktiv. [%cal Gb4d2] [%hint Fessle den Läufer auf d2.] }
-11. Bc3 { Weiß stellt sich deinem Läufer entgegen. }
-11... b5 { Du jagst den Sa4. Droht: bxa4. [%cal Gb5a4] [%hint Greif den Springer am Rand an.] }
+1. e4 { Weiß nimmt die Mitte. Du lässt ihn und greifst sie danach an. }
+1... e6 { e6 stützt gleich ...d5. Der Preis: dein Lc8 steht dahinter fest. [%cal Ge6d5] [%hint Womit sicherst du einen Stoß ins Zentrum vorab?] }
+2. d4 { Zwei Bauern nebeneinander: Weiß will Raum. }
+2... d5 { Jetzt fragst du e4: Weiß muss schieben, tauschen oder decken. [%cal Gd5e4] [%hint Stell dich dem weißen Zentrum, solange e6 dich deckt.] }
+3. e5 { Weiß schiebt und hat Raum. Dafür entsteht eine Kette d4-e5 mit Basis d4. [%csl Yd4] }
+3... c5 { Die Kette fällt an der Basis. Gleich, bevor Weiß d4 bequem gestützt hat. [%cal Gc5d4] [%hint Wo ist die weiße Kette am Boden verankert?] }
+( 3... Nc6?! { Der Springer verstellt deinen c-Bauern. Erst 3...c5 gegen d4. [%cal Gc7c5] } )
+4. c3 { Weiß stützt die Basis: Nimmst du d4, schlägt c3 zurück. [%cal Rc3d4] }
+4... Nc6 { Zweiter Angreifer auf d4. Jede Figur gegen die Basis bindet einen Verteidiger. [%cal Gc6d4] [%hint Wer kann noch auf die Basis zielen?] }
+5. Nf3 { Weiß verteidigt d4 ein weiteres Mal. }
+5... Qb6 { Dritter Druck auf d4, und b2 hängt mit. Der Lc1 muss zu Hause bleiben. [%cal Gb6d4,Gb6b2] [%hint Welche Figur trifft die Basis und noch einen zweiten Punkt?] }
+6. Be2 { Weiß will rochieren und lässt d4 nur durch c3, Sf3 und Dd1 gedeckt. }
+6... cxd4 { Erst tauschen. So bleibt d4 ein festes Ziel und kann nicht mehr auf c5 schlagen. [%hint Löse die Spannung, bevor du weitere Figuren umstellst.] }
+7. cxd4 { Weiß schlägt zurück. Die Basis d4 bleibt dein Ziel. [%csl Yd4] }
+7... Nh6 { Der Weg nach f5 führt über h6. Nimmt der Lc1 ihn, holt ...Dxb2 erst b2. [%cal Gh6f5,Gb6b2] [%hint Welches Feld greift d4 an? Such den Umweg dorthin.] }
+( 7... Nge7 { Auch gut: Auch dieser Springer kommt nach f5. Die Linie spielt 7...Sh6, das lässt dem Lf8 Platz. } )
+( 7... Bb4+?! { Das Schach hilft Weiß: 8.Sc3, und dein Läufer muss sich meist tauschen. Spiel 7...Sh6. } )
+8. Nc3 { Weiß entwickelt und greift d5 an. b2 deckt weiter nur der Lc1. [%cal Rc3d5] }
+8... Nf5 { Dritter Angreifer auf d4. Weiß muss den Bauern jetzt halten. [%cal Gf5d4] [%hint Bring den Springer dorthin, wo er die Basis trifft.] }
+( 8... Qxb2?? { 9.Lxb2 schlägt deine Dame. Der Lc1 deckt b2 noch. [%cal Rc1b2] } )
+9. Na4 { Der Springer jagt deine Dame. [%cal Ra4b6] }
+9... Qa5+ { Du weichst mit Schach aus und behältst das Tempo. [%cal Ga5e1] [%hint Kann die Dame beim Ausweichen Weiß zu etwas zwingen?] }
+( 9... Qc7?! { Ohne Schach darf Weiß in Ruhe aufbauen. Mit 9...Da5+ bestimmst du, was folgt. } )
+10. Bd2 { Weiß blockt und greift zugleich die Dame an. [%cal Rd2a5] }
+10... Bb4 { Du stellst den Läufer dazwischen, gedeckt von Dame und Sc6. Er greift jetzt den Ld2 an. [%cal Gb4d2] [%hint Deine Dame ist angegriffen. Welche Figur stellt sich dazwischen?] }
+11. Bc3 { Weiß stellt den zweiten Läufer dazwischen. }
+( 11. a3? { 11...Lxd2+ 12.Sxd2 Scxd4, und die Basis d4 fällt. [%cal Gb4d2] } )
+11... b5 { Jetzt, wo die Dame noch auf a5 steht, verjagst du den Sa4. [%cal Gb5a4] [%hint Ein weißer Springer steht am Rand und hat wenig Auswahl.] }
 *

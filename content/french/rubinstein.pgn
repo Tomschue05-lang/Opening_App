@@ -1,24 +1,26 @@
 [Event "Rubinstein 3.Sc3 dxe4"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der e-Bauer ein Feld.] }
-2. d4 { Weiß nimmt die Mitte. }
-2... d5 { Du greifst e4 an. Droht: dxe4. [%cal Gd5e4] [%hint Greife das Zentrum an.] }
-3. Nc3 { Weiß deckt e4. }
-3... dxe4 { Tausche den Bauern e4. [%hint Schlage auf e4.] }
-4. Nxe4 { Weiß nimmt zurück. Dein Sgf6 will ihn gleich tauschen. }
-4... Nd7 { Dein Springer bereitet ...Sgf6 vor. [%hint Springer nach d7.] }
+1. e4 { Weiß nimmt die Mitte. Du lässt ihn und greifst sie danach an. }
+1... e6 { e6 stützt gleich ...d5. Der Preis: dein Lc8 steht dahinter fest. [%cal Ge6d5] [%hint Womit sicherst du einen Stoß ins Zentrum vorab?] }
+2. d4 { Zwei Bauern nebeneinander: Weiß will Raum. }
+2... d5 { Jetzt fragst du e4: Weiß muss schieben, tauschen oder decken. [%cal Gd5e4] [%hint Stell dich dem weißen Zentrum, solange e6 dich deckt.] }
+3. Nc3 { Weiß deckt e4 und hält die Spannung. }
+3... dxe4 { Du gibst die Mitte her, bekommst aber freies Spiel ohne Kette. [%hint Wie kannst du die Spannung auflösen und Platz bekommen?] }
+4. Nxe4 { Weiß steht zentral. Dein Plan: den Se4 tauschen. }
+4... Nd7 { So tauschst du auf f6 ohne Doppelbauern, denn ein Springer nimmt zurück. [%cal Gd7f6] [%hint Bereite den Tausch so vor, dass kein Doppelbauer entsteht.] }
 5. Nf3 { Weiß entwickelt und kontrolliert e5. }
-5... Ngf6 { Du bietest den Tausch an. Droht: Sxe4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
-6. Nxf6+ { Weiß tauscht einen Springer. }
-6... Nxf6 { Du nimmst zurück und deckst h7. [%cal Gf6d5] [%hint Nimm mit dem Springer zurück.] }
+5... Ngf6 { Du bietest den Tausch an und drohst ...Sxe4. [%cal Gf6e4] [%hint Wer fragt den zentralen Springer?] }
+6. Nxf6+ { Weiß tauscht. }
+6... Nxf6 { Der Springer nimmt zurück und deckt h7. [%cal Gf6h7] [%hint Womit hältst du deine Bauern gesund?] }
+( 6... Qxf6? { 7.Lg5 greift die Dame an und bringt Weiß weit voraus. Nimm mit dem Springer. [%cal Rc1g5] } )
 7. Bd3 { Weiß zielt auf h7. }
-7... c5 { Der Hebel gegen d4. [%hint Greife d4 mit dem c-Bauern an.] }
-8. dxc5 { Weiß löst die Mitte auf. Dein Läufer kommt mit Blick auf f2. }
-8... Bxc5 { Du holst den Bauern zurück. [%cal Gc5f2] [%hint Nimm den Bauern zurück.] }
-9. O-O { Weiß ist sicher. }
-9... O-O { Dein König ist sicher. [%hint Rochiere.] }
-10. Qe2 { Die Dame schaut nach e5 und macht d1 frei. }
-10... Qc7 { Die Dame kontrolliert e5 und deckt den Lc5. [%cal Gc7c5,Gc7e5] [%hint Dame nach c7.] }
+7... c5 { Ohne e4 ist d4 dein Ziel: Der Hebel befreit auch den Lc8. [%cal Gc5d4] [%hint Welcher Bauer stört d4?] }
+8. dxc5 { Weiß löst die Mitte auf. }
+8... Bxc5 { Du holst den Bauern, der Läufer schaut auf f2. [%cal Gc5f2] [%hint Nimm zurück und aktiviere dabei eine Figur.] }
+9. O-O { Weiß rochiert. }
+9... O-O { König sicher. [%hint Zuerst den König in Sicherheit bringen.] }
+10. Qe2 { Die Dame schaut nach e5 und macht d1 für den Turm frei. }
+10... Qc7 { Die Dame deckt c5 und kontrolliert e5. [%cal Gc7c5,Gc7e5] [%hint Welches Feld braucht Weiß für seinen Springer?] }
+( 10... Ng4?! { 11.Lf4 und h2 ist gedeckt, dein Springer steht ohne Ziel. Spiel 10...Dc7. } )
 *

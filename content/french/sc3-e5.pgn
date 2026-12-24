@@ -1,24 +1,26 @@
 [Event "Französisch: Klassisch 4.e5 (Steinitz)"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] }
-2. d4 { Weiß nimmt die Mitte. }
-2... d5 { Der Angriff auf e4: Weiß muss sich entscheiden. [%cal Gd5e4] [%hint Greif e4 mit dem Damenbauern an.] }
-3. Nc3 { Weiß deckt e4. }
-3... Nf6 { Dein Springer drückt auf e4. [%cal Gf6e4] [%hint Greif e4 mit dem Springer an.] }
-4. e5 { Weiß jagt den Springer und schließt die Mitte. Droht: exf6. [%cal Re5f6] }
-4... Nfd7 { Der Springer weicht aus und stützt ...c5. [%cal Gd7c5] [%hint Weiche mit dem Springer Richtung Damenflügel aus.] }
-5. f4 { Weiß stützt e5 mit dem f-Bauern. Du greifst jetzt mit ...c5 die Basis d4 an. }
-5... c5 { Die Basis d4 angreifen, wie immer im Franzosen. [%cal Gc5d4] [%hint Greif d4 an.] }
-6. Nf3 { Weiß deckt d4 noch einmal. An dieser Stelle prallen beide Seiten aufeinander. }
-6... Nc6 { Dein Springer drückt auf d4. [%hint Noch eine Figur gegen d4.] }
-7. Be3 { Weiß deckt d4 zum dritten Mal und will c5 nehmen. }
-7... cxd4 { Du tauschst und lockst den Springer nach d4. Dein Läufer kommt mit Tempo nach c5. [%hint Tausch auf d4.] }
-8. Nxd4 { Weiß nimmt zurück. Der Springer steht stark, wird aber gleich von deinem Lc5 angegriffen. }
-8... Bc5 { Dein Läufer fesselt den Sd4 an den Le3. [%cal Gc5e3] [%hint Greif den Springer auf d4 mit dem Läufer an.] }
+1. e4 { Weiß nimmt die Mitte. Du lässt ihn und greifst sie danach an. }
+1... e6 { e6 stützt gleich ...d5. Der Preis: dein Lc8 steht dahinter fest. [%cal Ge6d5] [%hint Womit sicherst du einen Stoß ins Zentrum vorab?] }
+2. d4 { Zwei Bauern nebeneinander: Weiß will Raum. }
+2... d5 { Jetzt fragst du e4: Weiß muss schieben, tauschen oder decken. [%cal Gd5e4] [%hint Stell dich dem weißen Zentrum, solange e6 dich deckt.] }
+3. Nc3 { Weiß deckt e4 und hält die Spannung. }
+3... Nf6 { Zweiter Angreifer auf e4. Weiß muss bald schieben oder fesseln. [%cal Gf6e4] [%hint Wer kann e4 noch angreifen?] }
+4. e5 { Weiß schließt die Mitte und jagt den Springer. Wieder steht die Kette d4-e5. [%cal Re5f6] }
+4... Nfd7 { Der Springer weicht und stützt ...c5. [%cal Gd7c5] [%hint Wohin geht der Springer, damit er deinem Hebel hilft?] }
+5. f4 { Weiß stützt e5 mit einem zweiten Bauern. }
+5... c5 { Wie im Vorstoß: die Basis d4 angreifen. [%cal Gc5d4] [%hint Wo ist die Kette verankert?] }
+6. Nf3 { Weiß deckt d4 noch einmal. }
+6... Nc6 { Zweiter Angreifer auf d4. [%cal Gc6d4] [%hint Mehr Druck auf dasselbe Ziel.] }
+7. Be3 { Weiß deckt d4 zum dritten Mal. }
+7... cxd4 { Du tauschst, damit dein Läufer mit Tempo nach c5 kommt. [%hint Welcher Tausch macht Platz für deinen Königsläufer?] }
+( 7... a6 { Auch gut, erst ...b5 vorbereiten. Die Linie spielt 7...cxd4. } )
+8. Nxd4 { Weiß schlägt mit dem Springer zurück. Er steht zentral, aber angreifbar. }
+8... Bc5 { Der Sd4 ist an den Le3 gefesselt. [%cal Gc5e3] [%hint Wie drückst du auf den Springer und zugleich auf den Läufer dahinter?] }
+( 8... Qb6 { Auch gut: Druck auf b2 und d4. Die Linie spielt 8...Lc5. } )
 9. Qd2 { Weiß stützt den Le3 und plant 0-0-0. }
-9... O-O { Dein König ist sicher, der Turm kommt ins Spiel. [%hint Rochiere.] }
-10. O-O-O { Weiß rochiert lang. Dein Angriff läuft mit a6 und b5. }
-10... a6 { Dein Bauer bereitet ...b5 und den Angriff am Damenflügel vor. [%cal Gb7b5] [%hint Bereite den Bauernsturm am Damenflügel vor.] }
+9... O-O { Dein König ist sicher, bevor es am Damenflügel losgeht. [%hint Was soll vor dem Angriff geschehen?] }
+10. O-O-O { Weiß rochiert lang: Sein König steht da, wo deine Bauern hinlaufen. }
+10... a6 { a6 bereitet ...b5 vor und hält Figuren von b5 fern. [%cal Gb7b5] [%hint Der weiße König ist jetzt dort. Welche Bauern stürmen?] }
 *

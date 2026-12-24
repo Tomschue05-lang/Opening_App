@@ -1,25 +1,27 @@
 [Event "Französisch: Abtausch 3.exd5"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] }
-2. d4 { Weiß nimmt die Mitte. }
-2... d5 { Der Angriff auf e4: Weiß muss sich entscheiden. [%cal Gd5e4] [%hint Greif e4 mit dem Damenbauern an.] }
-3. exd5 { Weiß tauscht. Dein Lc8 wird dadurch frei. Droht: dxe6. [%cal Rd5e6] }
-3... exd5 { Symmetrisch: Dein Läufer c8 ist jetzt frei. [%cal Gc8f5] [%hint Nimm zurück.] }
-4. Bd3 { Weiß zielt auf h7 und nimmt dir f5. }
-4... Bd6 { Du machst dasselbe und schaust nach h2. [%cal Gd6h2] [%hint Entwickle den Königsläufer.] }
+1. e4 { Weiß nimmt die Mitte. Du lässt ihn und greifst sie danach an. }
+1... e6 { e6 stützt gleich ...d5. Der Preis: dein Lc8 steht dahinter fest. [%cal Ge6d5] [%hint Womit sicherst du einen Stoß ins Zentrum vorab?] }
+2. d4 { Zwei Bauern nebeneinander: Weiß will Raum. }
+2... d5 { Jetzt fragst du e4: Weiß muss schieben, tauschen oder decken. [%cal Gd5e4] [%hint Stell dich dem weißen Zentrum, solange e6 dich deckt.] }
+3. exd5 { Weiß tauscht. Damit verschwindet die Kette, und dein Lc8 wird frei. }
+3... exd5 { Mit dem e-Bauern: Der Lc8 ist befreit, die Bauern stehen gleich. [%cal Gc8f5] [%hint Welches Zurückschlagen öffnet deinem schlechten Läufer den Weg?] }
+( 3... Qxd5?! { 4.Sc3 jagt die Dame mit Tempo. Nimm mit dem Bauern. [%cal Rb1c3] } )
+4. Bd3 { Weiß zielt auf h7 und nimmt deinem Lc8 das Feld f5. }
+4... Bd6 { Du entwickelst gegen h2, wie Weiß gegen h7. [%cal Gd6h2] [%hint Wohin kommt dein Königsläufer am aktivsten?] }
 5. Nf3 { Weiß entwickelt. }
-5... Ne7 { Über e7, damit ...Lf5 oder ...Lg4 möglich bleibt. [%cal Gc8f5] [%hint Entwickle den Königsspringer nach e7.] }
-6. O-O { Weiß ist sicher. }
-6... O-O { Dein König ist sicher. [%hint Rochiere.] }
+5... Ne7 { Von e7 geht der Springer nach g6 oder f5 und lässt die f-Linie frei. [%cal Ge7g6] [%hint Welcher Springerplatz lässt deine Läufer arbeiten?] }
+( 5... Nf6 { Auch gut. Die Linie spielt 5...Se7. } )
+6. O-O { Weiß rochiert. }
+6... O-O { Dein König ist sicher. [%hint Sichere zuerst deinen König.] }
 7. Re1 { Weiß besetzt die offene e-Linie. }
-7... Bf5 { Tausch den aktiven Ld3. ...Lg4? erlaubt Lxh7+. [%cal Gf5d3] [%hint Stell deinen Läufer gegen den Ld3.] }
-( 7... Bg4?! { Ungenau: Nach Lxh7+ fehlt der Bauer h7. } )
-8. Nc3 { Weiß greift d5 an. Droht: Sxd5. [%cal Rc3d5] }
-8... c6 { Dein Bauer stützt d5. [%hint Stütze den Bauern d5.] }
-9. Bg5 { Weiß fesselt den Se7. Droht: Lxf5. [%cal Rd3f5] }
-9... Bxd3 { Du tauschst und nimmst Druck aus der Stellung. [%hint Tausch die Läufer.] }
-10. Qxd3 { Weiß nimmt zurück und schaut nach h7. }
-10... Re8 { Turm auf die offene Linie. [%cal Gf8e8] [%hint Turm auf die e-Linie.] }
+7... Bf5 { Du bietest den Tausch des starken Ld3 an. [%cal Gf5d3] [%hint Welche weiße Figur ist die gefährlichste?] }
+( 7... Bg4? { 8.Lxh7+ Kxh7 9.Sg5+ Kg8 10.Dxg4: Ein Bauer ist weg. Tausch mit 7...Lf5. [%cal Rd3h7] } )
+8. Nc3 { Weiß entwickelt gegen d5. }
+8... c6 { c6 stützt d5 und hält den Springer von b5 fern. [%cal Gc6d5] [%hint Welcher kleine Bauernzug festigt die Mitte?] }
+9. Bg5 { Weiß fesselt den Se7 an deine Dame. }
+9... Bxd3 { Jetzt tauschen: Weiß verliert seinen Angriffsläufer. [%hint Welche Figur willst du noch immer loswerden?] }
+10. Qxd3 { Weiß schlägt zurück. }
+10... Re8 { Der Turm besetzt die offene Linie und stützt den gefesselten Se7. [%cal Ge8e7] [%hint Wer gehört auf die einzige offene Linie?] }
 *

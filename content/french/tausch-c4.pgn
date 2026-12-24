@@ -1,22 +1,25 @@
 [Event "Französisch: Abtausch 4.c4"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] }
-2. d4 { Weiß nimmt die Mitte. }
-2... d5 { Der Angriff auf e4: Weiß muss sich entscheiden. [%cal Gd5e4] [%hint Greif e4 mit dem Damenbauern an.] }
-3. exd5 { Weiß tauscht. Dein Lc8 wird dadurch frei. Droht: dxe6. [%cal Rd5e6] }
-3... exd5 { Du nimmst zurück, der Lc8 ist frei. [%cal Gc8g4] [%hint Nimm zurück.] }
-4. c4 { Weiß greift d5 an und will ein offenes Spiel. }
-4... Nf6 { Du deckst d5 und entwickelst. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
-5. Nc3 { Der Springer ist der zweite Angreifer auf d5. }
-5... Bb4 { Dein Läufer fesselt den Sc3 an den König. So lässt der Druck auf d5 nach. [%cal Gb4c3] [%hint Fessle den Springer auf c3.] }
+1. e4 { Weiß nimmt die Mitte. Du lässt ihn und greifst sie danach an. }
+1... e6 { e6 stützt gleich ...d5. Der Preis: dein Lc8 steht dahinter fest. [%cal Ge6d5] [%hint Womit sicherst du einen Stoß ins Zentrum vorab?] }
+2. d4 { Zwei Bauern nebeneinander: Weiß will Raum. }
+2... d5 { Jetzt fragst du e4: Weiß muss schieben, tauschen oder decken. [%cal Gd5e4] [%hint Stell dich dem weißen Zentrum, solange e6 dich deckt.] }
+3. exd5 { Weiß tauscht. Damit verschwindet die Kette, und dein Lc8 wird frei. }
+3... exd5 { Mit dem e-Bauern: Der Lc8 ist befreit, die Bauern stehen gleich. [%cal Gc8f5] [%hint Welches Zurückschlagen öffnet deinem schlechten Läufer den Weg?] }
+( 3... Qxd5?! { 4.Sc3 jagt die Dame mit Tempo. Nimm mit dem Bauern. [%cal Rb1c3] } )
+4. c4 { Weiß greift d5 an und will offenes Spiel. Ein Bauer d4 kann bald alleine stehen. [%cal Rc4d5] }
+4... Nf6 { Du deckst d5 und entwickelst. [%cal Gf6d5] [%hint Wer kann d5 stützen und zugleich ins Spiel?] }
+5. Nc3 { Zweiter Angreifer auf d5. }
+5... Bb4 { Die Fessel nimmt dem Sc3 die Kraft gegen d5. [%cal Gb4e1] [%hint Wie legst du einen Angreifer von d5 lahm?] }
 6. Nf3 { Weiß entwickelt. }
-6... O-O { Dein König ist sicher. [%cal Gf8e8] [%hint Rochiere.] }
-7. Be2 { Weiß macht die Rochade frei. }
-7... dxc4 { Weiß bekommt einen isolierten d-Bauern. [%csl Gd4] [%hint Schlag auf c4.] }
-8. Bxc4 { Weiß nimmt zurück. Der Bauer d4 steht jetzt allein. [%csl Gd4] }
-8... Nbd7 { Der Springer geht nach b6 und jagt den Lc4. [%cal Gd7b6] [%hint Entwickle den Damenspringer.] }
-9. O-O { Weiß ist sicher. }
-9... Nb6 { Der Springer vertreibt den Lc4 und blockiert später d5. [%cal Gb6c4,Gb6d5] [%hint Greif den Läufer auf c4 an.] }
+6... O-O { König sicher, bevor die Mitte aufgeht. [%hint Was kommt vor dem Tausch in der Mitte?] }
+7. Be2 { Weiß will rochieren. }
+7... dxc4 { Jetzt, nach Le2: Weiß zieht den Läufer zweimal, und d4 steht allein. [%csl Gd4] [%hint Wie machst du d4 zum Einzelkämpfer?] }
+( 7... Be6 { Auch gut: d5 bleibt gestützt. Die Linie spielt 7...dxc4. } )
+8. Bxc4 { Weiß nimmt zurück. d4 hat keinen Nachbarbauern mehr. [%csl Gd4] }
+8... Nbd7 { Der Springer geht nach b6, jagt den Läufer und zielt auf d5. [%cal Gd7b6] [%hint Von wo kommt der zweite Springer an den Läufer?] }
+( 8... Nc6 { Auch gut. Die Linie spielt 8...Sbd7 Richtung b6. } )
+9. O-O { Weiß rochiert. }
+9... Nb6 { Der Läufer muss weichen. Deine Springer beherrschen d5 vor dem Isolani. [%cal Gb6c4,Gb6d5] [%hint Welchen Läufer kannst du jetzt vertreiben?] }
 *

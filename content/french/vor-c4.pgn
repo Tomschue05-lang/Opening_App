@@ -1,24 +1,25 @@
 [Event "Französisch: Vorstoß 6.a3 c4"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] }
-2. d4 { Weiß nimmt die Mitte. }
-2... d5 { Der Angriff auf e4: Weiß muss sich entscheiden. [%cal Gd5e4] [%hint Greif e4 mit dem Damenbauern an.] }
-3. e5 { Der Vorstoß: Weiß sperrt das Zentrum und gewinnt Raum. }
-3... c5 { Greif die Bauernkette sofort an ihrer Basis an. [%cal Gc5d4] [%hint Greif d4 mit einem Bauern an.] }
-4. c3 { Weiß festigt d4, die Basis der Kette. }
-4... Nc6 { Dein Springer drückt auf d4. [%cal Gc6d4] [%hint Noch eine Figur gegen d4.] }
-5. Nf3 { Weiß deckt d4 noch einmal. }
-5... Qb6 { Die Dame greift d4 und b2 an. [%cal Gb6d4,Gb6b2] [%hint Die Dame gegen d4 und b2.] }
-6. a3 { Weiß will b4 spielen und Raum am Damenflügel gewinnen. [%cal Rb2b4] }
-6... c4 { Schließ den Damenflügel: b4 wird schwerer, b3 ist ein Ziel. [%cal Gc4b3] [%hint Blockiere den Damenflügel mit dem c-Bauern.] }
-( 6... a5 { Auch spielbar, aber hier lernst du ...c4. } )
-7. Nbd2 { Weiß will b3 spielen, um deine Bauernkette zu knacken. }
-7... Na5 { Der Springer zielt auf b3. [%cal Ga5b3] [%hint Der Springer will nach b3.] }
-8. Be2 { Weiß macht die Rochade frei. }
-8... Bd7 { Entwickeln, ...Lb5 ist möglich. [%cal Gd7b5] [%hint Entwickle den Damenläufer.] }
-( 8... Nb3? { 9.Sxb3 tauscht deinen Springer, und b3 wird schwach. Entwickle zuerst mit 8...Ld7. [%cal Rd2b3] } )
-9. O-O { Weiß ist sicher. }
-9... Ne7 { Der Springer geht nach c6 oder f5. [%cal Ge7f5] [%hint Entwickle den Königsspringer über e7.] }
+1. e4 { Weiß nimmt die Mitte. Du lässt ihn und greifst sie danach an. }
+1... e6 { e6 stützt gleich ...d5. Der Preis: dein Lc8 steht dahinter fest. [%cal Ge6d5] [%hint Womit sicherst du einen Stoß ins Zentrum vorab?] }
+2. d4 { Zwei Bauern nebeneinander: Weiß will Raum. }
+2... d5 { Jetzt fragst du e4: Weiß muss schieben, tauschen oder decken. [%cal Gd5e4] [%hint Stell dich dem weißen Zentrum, solange e6 dich deckt.] }
+3. e5 { Weiß schiebt und hat Raum. Dafür entsteht eine Kette d4-e5 mit Basis d4. [%csl Yd4] }
+3... c5 { Die Kette fällt an der Basis. Gleich, bevor Weiß d4 bequem gestützt hat. [%cal Gc5d4] [%hint Wo ist die weiße Kette am Boden verankert?] }
+( 3... Nc6?! { Der Springer verstellt deinen c-Bauern. Erst 3...c5 gegen d4. [%cal Gc7c5] } )
+4. c3 { Weiß stützt die Basis: Nimmst du d4, schlägt c3 zurück. [%cal Rc3d4] }
+4... Nc6 { Zweiter Angreifer auf d4. Jede Figur gegen die Basis bindet einen Verteidiger. [%cal Gc6d4] [%hint Wer kann noch auf die Basis zielen?] }
+5. Nf3 { Weiß verteidigt d4 ein weiteres Mal. }
+5... Qb6 { Dritter Druck auf d4, und b2 hängt mit. Der Lc1 muss zu Hause bleiben. [%cal Gb6d4,Gb6b2] [%hint Welche Figur trifft die Basis und noch einen zweiten Punkt?] }
+6. a3 { Weiß will b4 spielen und dich am Damenflügel zurückdrängen. [%cal Rb2b4] }
+6... c4 { Du schließt den Damenflügel. b4 kommt so kaum, und b3 wird ein Loch. [%cal Gc4b3] [%hint Wie nimmst du Weiß den Vormarsch und gewinnst ein Feld?] }
+( 6... a5 { Auch gut: a5 stoppt b4 direkt. Die Linie spielt 6...c4 und nimmt das Feld b3 ins Visier. } )
+7. Nbd2 { Weiß will mit b3 deine Kette aufbrechen. [%cal Rb2b3] }
+7... Na5 { Der Springer bewacht b3, damit Weiß nicht befreit. [%cal Ga5b3] [%hint Welches Feld will Weiß für seinen Hebel? Bewach es.] }
+8. Be2 { Weiß entwickelt und will rochieren. }
+8... Bd7 { Erst entwickeln. So steht der Läufer bereit für ...La4 oder ...Lb5. [%cal Gd7a4] [%hint Dein schlechtester Läufer bekommt jetzt ein Feld.] }
+( 8... Nb3? { Zu früh: 9.Sxb3 cxb3, und dein Bauer b3 steht allein und geht verloren. Erst 8...Ld7. [%cal Rd2b3] } )
+9. O-O { Weiß rochiert. }
+9... Ne7 { Der Königsspringer will über f5 auf d4 zielen. Die Mitte bleibt zu. [%cal Ge7f5] [%hint Auch der zweite Springer soll gegen d4.] }
 *

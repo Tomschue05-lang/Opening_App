@@ -1,27 +1,32 @@
 [Event "Winawer 3.Sc3 Lb4 4.e5"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Französisch: der e-Bauer ein Feld.] }
-2. d4 { Weiß nimmt die Mitte. }
-2... d5 { Du greifst e4 an. Droht: dxe4. [%cal Gd5e4] [%hint Greife das Zentrum an.] }
-3. Nc3 { Weiß deckt e4. }
-3... Bb4 { Die Fesselung des Sc3. [%cal Gb4c3] [%hint Fessle den Springer c3.] }
-4. e5 { Weiß schließt die Mitte und nimmt Raum. }
-4... c5 { Der Hebel gegen d4. [%cal Gc5d4] [%hint Greife d4 mit dem c-Bauern an.] }
-5. a3 { Weiß fragt den Läufer. Droht: axb4. [%cal Ra3b4] }
-5... Bxc3+ { Du tauschst und machst Weiß Doppelbauern auf der c-Linie. [%hint Tausche den Läufer ab.] }
-6. bxc3 { Weiß nimmt zurück. Das Läuferpaar ist der Gegenwert für die Schwächen. }
-6... Ne7 { Du entwickelst und kontrollierst f5 und g6. [%cal Ge7f5,Ge7g6] [%hint Springer nach e7, so bleibt f6 frei.] }
-7. Qg4 { Weiß greift g7 an. Droht: Dxg7. [%cal Rg4g7] }
-7... Qc7 { Du gibst g7 bewusst her und greifst e5 an. Nach Dxg7 jagt ...Tg8 die Dame. [%hint Dame nach c7.] }
-8. Qxg7 { Weiß nimmt den Bauern. Droht: Dxh8+. [%cal Rg7h8] }
-8... Rg8 { Du rettest den Turm mit Tempo. Droht: Txg7. [%cal Gg8g7] [%hint Turm greift die Dame an.] }
-9. Qxh7 { Weiß nimmt noch einen Bauern, du bekommst die Mitte. }
-9... cxd4 { Du öffnest die c-Linie. Droht: Dxc3+. [%cal Gc7c3] [%hint Schlage auf d4.] }
+1. e4 { Weiß nimmt die Mitte. Du lässt ihn und greifst sie danach an. }
+1... e6 { e6 stützt gleich ...d5. Der Preis: dein Lc8 steht dahinter fest. [%cal Ge6d5] [%hint Womit sicherst du einen Stoß ins Zentrum vorab?] }
+2. d4 { Zwei Bauern nebeneinander: Weiß will Raum. }
+2... d5 { Jetzt fragst du e4: Weiß muss schieben, tauschen oder decken. [%cal Gd5e4] [%hint Stell dich dem weißen Zentrum, solange e6 dich deckt.] }
+3. Nc3 { Weiß deckt e4 und hält die Spannung. }
+3... Bb4 { Die Fessel nimmt e4 den Verteidiger. Weiß muss sich sofort erklären. [%cal Gb4e1,Gd5e4] [%hint Wie legst du den Verteidiger von e4 lahm?] }
+4. e5 { Weiß schließt die Mitte. Wieder die Kette d4-e5. }
+4... c5 { Und wieder die Basis. [%cal Gc5d4] [%hint Wo ist die Kette verankert?] }
+5. a3 { Weiß fragt den Läufer. }
+5... Bxc3+ { Du gibst den Läufer und machst Weiß Doppelbauern auf der c-Linie: ein Ziel für später. [%hint Was bekommst du für den Läufer?] }
+( 5... Ba5 { Auch gut. Die Linie spielt 5...Lxc3+. } )
+6. bxc3 { Weiß bekommt das Läuferpaar, du die schwachen Bauern. }
+6... Ne7 { Der Springer geht über e7, nicht f6, weil e5 das Feld nimmt. [%cal Ge7f5,Ge7g6] [%hint Welches Feld steht deinem Springer offen?] }
+7. Qg4 { Weiß greift g7 an, wo dein Läufer jetzt fehlt. [%cal Rg4g7] }
+7... Qc7 { Du gibst g7 her und zielst auf e5 und c3. [%cal Gc7e5] [%hint Wie antwortest du mit Gegendruck statt mit Verteidigen?] }
+( 7... O-O { Auch gut. Die Linie spielt 7...Dc7 und opfert g7. } )
+( 7... Kf8 { Auch gut. Die Linie spielt 7...Dc7. } )
+8. Qxg7 { Weiß nimmt den Bauern. [%cal Rg7h8] }
+8... Rg8 { Der Turm rettet sich mit Tempo auf die offene g-Linie. [%cal Gg8g7] [%hint Wie bringst du den angegriffenen Turm mit Gewinn weg?] }
+9. Qxh7 { Weiß nimmt noch einen Bauern und steht weit weg von seinem König. }
+9... cxd4 { Jetzt die Mitte: c3 und die c-Linie gehen auf. [%cal Gc7c3] [%hint Wo ist die schwächste Stelle nach den Doppelbauern?] }
+( 9... Qxe5+?? { 10.dxe5 schlägt die Dame: d4 deckt e5. Zuerst 9...cxd4. } )
 10. Ne2 { Weiß deckt c3 und d4. }
-10... Nbc6 { Du greifst e5 an. [%cal Gc6e5] [%hint Entwickle den Damenspringer.] }
+10... Nbc6 { Zweiter Angriff auf e5, die Spitze ohne d4. [%cal Gc6e5] [%hint Wer drückt noch auf e5?] }
 ( 10... Qxe5? { 11.cxd4 greift deine Dame an und stärkt die weiße Mitte. Entwickle mit 10...Sbc6 und greif e5 an. [%cal Rc3d4] } )
+( 10... dxc3 { Auch gut. Die Linie spielt 10...Sbc6. } )
 11. f4 { Weiß stützt e5. }
-11... Bd7 { Du bereitest die lange Rochade vor. [%cal Ge8c8] [%hint Läufer nach d7.] }
+11... Bd7 { Der Weg für die lange Rochade ist frei, weg vom h-Bauern. [%cal Ge8c8] [%hint Wohin kann dein König, nachdem die Königsseite offen ist?] }
 *

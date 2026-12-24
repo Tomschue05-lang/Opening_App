@@ -1,32 +1,37 @@
 [Event "Französisch: Vorstoß 6.Ld3 (Milner-Barry)"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] }
-2. d4 { Weiß nimmt die Mitte. }
-2... d5 { Der Angriff auf e4: Weiß muss sich entscheiden. [%cal Gd5e4] [%hint Greif e4 mit dem Damenbauern an.] }
-3. e5 { Der Vorstoß: Weiß sperrt das Zentrum und gewinnt Raum. }
-3... c5 { Greif die Bauernkette sofort an ihrer Basis an. [%cal Gc5d4] [%hint Greif d4 mit einem Bauern an.] }
-4. c3 { Weiß festigt d4, die Basis der Kette. }
-4... Nc6 { Dein Springer drückt auf d4. [%cal Gc6d4] [%hint Noch eine Figur gegen d4.] }
-5. Nf3 { Weiß deckt d4 noch einmal. }
-5... Qb6 { Die Dame greift d4 und b2 an. [%cal Gb6d4,Gb6b2] [%hint Die Dame gegen d4 und b2.] }
-6. Bd3 { Weiß zielt auf h7 und lässt d4 scheinbar hängen. }
-6... cxd4 { Du öffnest die c-Linie und nimmst c3 den Bauern. [%cal Gc6d4] [%hint Tausch auf d4.] }
-7. cxd4 { Weiß nimmt zurück. Achtung: Nimmst du sofort auf d4, kommt Lb5+ mit Damengewinn. }
-7... Bd7 { Erst ...Ld7! Sonst kommt nach ...Sxd4 Sxd4 Dxd4 das Schach Lb5+ mit Damengewinn. [%cal Rd3b5] [%hint Entwickle zuerst den Damenläufer, er deckt b5.] }
-( 7... Nxd4?? { Falle: 8.Sxd4 Dxd4 9.Lb5+ und die Dame auf d4 geht verloren. } )
-8. O-O { Weiß ist sicher und opfert d4 bewusst. }
+1. e4 { Weiß nimmt die Mitte. Du lässt ihn und greifst sie danach an. }
+1... e6 { e6 stützt gleich ...d5. Der Preis: dein Lc8 steht dahinter fest. [%cal Ge6d5] [%hint Womit sicherst du einen Stoß ins Zentrum vorab?] }
+2. d4 { Zwei Bauern nebeneinander: Weiß will Raum. }
+2... d5 { Jetzt fragst du e4: Weiß muss schieben, tauschen oder decken. [%cal Gd5e4] [%hint Stell dich dem weißen Zentrum, solange e6 dich deckt.] }
+3. e5 { Weiß schiebt und hat Raum. Dafür entsteht eine Kette d4-e5 mit Basis d4. [%csl Yd4] }
+3... c5 { Die Kette fällt an der Basis. Gleich, bevor Weiß d4 bequem gestützt hat. [%cal Gc5d4] [%hint Wo ist die weiße Kette am Boden verankert?] }
+( 3... Nc6?! { Der Springer verstellt deinen c-Bauern. Erst 3...c5 gegen d4. [%cal Gc7c5] } )
+4. c3 { Weiß stützt die Basis: Nimmst du d4, schlägt c3 zurück. [%cal Rc3d4] }
+4... Nc6 { Zweiter Angreifer auf d4. Jede Figur gegen die Basis bindet einen Verteidiger. [%cal Gc6d4] [%hint Wer kann noch auf die Basis zielen?] }
+5. Nf3 { Weiß verteidigt d4 ein weiteres Mal. }
+5... Qb6 { Dritter Druck auf d4, und b2 hängt mit. Der Lc1 muss zu Hause bleiben. [%cal Gb6d4,Gb6b2] [%hint Welche Figur trifft die Basis und noch einen zweiten Punkt?] }
+6. Bd3 { Weiß zielt auf h7 und lässt d4 nur scheinbar hängen. }
+6... cxd4 { Du tauschst die Basis an und öffnest die c-Linie. [%cal Gc6d4] [%hint Schwäche die Basis, bevor du sie einsackst.] }
+( 6... Nxd4?? { 7.cxd4 cxd4: Du gibst einen Springer für zwei Bauern. Erst tauschen: 6...cxd4. } )
+7. cxd4 { Weiß schlägt zurück. d4 sieht frei aus, doch da lauert ein Schach. }
+7... Bd7 { Erst b5 decken. Sofort nehmen verliert die Dame an Lb5+. [%cal Gd7b5] [%hint Welches Schach droht Weiß, sobald deine Dame auf d4 steht?] }
+( 7... Nxd4?? { Falle: 8.Sxd4 Dxd4 9.Lb5+, und deine Dame auf d4 ist weg. [%cal Rd3b5] } )
+8. O-O { Weiß opfert d4 bewusst und will Entwicklung dafür. }
 ( 8. Be3? { 8...Dxb2 nimmt den Bauern und droht mehr. Besser rochiert Weiß und bekommt für d4 Angriff. [%cal Rb6b2] } )
-8... Nxd4 { Weiß opfert den Bauern d4 (Milner-Barry-Gambit). Nimm ihn. [%hint Nimm den Bauern auf d4.] }
-9. Nxd4 { Weiß tauscht die Springer. }
-( 9. Be3? { 9...Sxf3+ und ...Dxb2 holt dir einen zweiten Bauern. Besser nimmt Weiß selbst mit 9.Sxd4. [%cal Rd4f3] } )
-9... Qxd4 { Du hast einen Bauern gewonnen, musst aber die Entwicklung nachholen. Droht: Dxe5. [%cal Gd4e5] [%hint Nimm mit der Dame zurück.] }
-10. Nc3 { Weiß entwickelt mit Tempo. Droht: Sb5. [%cal Rc3b5] }
-10... a6 { Dein Bauer verhindert Sb5, das die Dame und c7 angreift. [%cal Rc3b5] [%hint Halte das Feld b5 unter Kontrolle.] }
+8... Nxd4 { Jetzt ist es sicher: b5 ist gedeckt, und d4 bringt dir einen Bauern. [%hint Ist das Schach auf b5 jetzt noch gefährlich?] }
+9. Nxd4 { Weiß tauscht die Springer, damit deine Dame nach d4 kommt. }
+( 9. Be3? { 9...Sxf3+ und ...Dxb2 holt dir einen zweiten Bauern. Besser nimmt Weiß selbst mit 9.Sxd4. [%cal Gd4f3] } )
+9... Qxd4 { Ein Bauer mehr. Ab jetzt gilt: Entwicklung nachholen, nicht weiter raffen. [%cal Gd4e5] [%hint Womit schlägst du zurück und bleibst aktiv?] }
+10. Nc3 { Weiß entwickelt mit Tempo und will nach b5. [%cal Rc3b5] }
+10... a6 { b5 ist dicht: Kein Springer jagt Dame und c7. [%cal Ga6b5] [%hint Welches Feld will der Springer? Nimm es ihm.] }
+( 10... Qxe5 { Auch gut, aber heikel: 11.Te1 jagt die Dame, dein König steht noch in der Mitte. Die Linie spielt 10...a6. [%cal Rf1e1] } )
+( 10... Bc5? { 11.Le3 greift deine Dame an, und dein Läufer gerät unter Druck. Erst 10...a6. [%cal Rc1e3] } )
 11. Qe2 { Weiß deckt e5 und bringt die Türme ins Spiel. }
-11... Ne7 { Der Springer kommt nach c6, die Dame bleibt zentral. [%cal Ge7c6] [%hint Entwickle den Königsspringer über e7.] }
-12. Kh1 { Weiß geht aus der Diagonale und plant f4. }
-12... Nc6 { Der Springer greift e5 an und deckt deine Dame auf d4. [%hint Stell den Springer nach c6.] }
-13. f4 { Weiß deckt e5 und hat Entwicklung für den Bauern. Du spielst weiter mit ...Lc5 und ...Sb4. }
+11... Ne7 { Der Springer will nach c6: Dort stützt er die Dame und trifft e5. [%cal Ge7c6] [%hint Welche Figur kann die Dame absichern?] }
+12. Kh1 { Weiß nimmt den König von der Diagonale und plant f4. [%cal Rf2f4] }
+12... Nc6 { Die Dame ist gedeckt, und e5 wird angegriffen. [%cal Gc6e5,Gc6d4] [%hint Mach den geplanten Springerweg zu Ende.] }
+( 12... Qxe5?? { 13.Dxe5 schlägt deine Dame, und nichts von dir kann zurückschlagen. [%cal Re2e5] } )
+13. f4 { Weiß deckt e5. Als Nächstes jagst du mit ...Sb4 den Ld3. }
 *

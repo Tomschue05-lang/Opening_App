@@ -1,22 +1,24 @@
 [Event "Französisch: Klassisch 4.e5 5.Sce2"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] }
-2. d4 { Weiß nimmt die Mitte. }
-2... d5 { Der Angriff auf e4: Weiß muss sich entscheiden. [%cal Gd5e4] [%hint Greif e4 mit dem Damenbauern an.] }
-3. Nc3 { Weiß deckt e4. }
-3... Nf6 { Dein Springer drückt auf e4. [%cal Gf6e4] [%hint Greif e4 mit dem Springer an.] }
-4. e5 { Weiß jagt den Springer und schließt die Mitte. Droht: exf6. [%cal Re5f6] }
-4... Nfd7 { Der Springer weicht aus und stützt ...c5. [%cal Gd7c5] [%hint Weiche mit dem Springer Richtung Damenflügel aus.] }
-5. Nce2 { Der Springer macht Platz für c3 und stützt d4. }
-5... c5 { Du greifst die Basis d4 an. [%cal Gc5d4] [%hint Greif d4 an.] }
+1. e4 { Weiß nimmt die Mitte. Du lässt ihn und greifst sie danach an. }
+1... e6 { e6 stützt gleich ...d5. Der Preis: dein Lc8 steht dahinter fest. [%cal Ge6d5] [%hint Womit sicherst du einen Stoß ins Zentrum vorab?] }
+2. d4 { Zwei Bauern nebeneinander: Weiß will Raum. }
+2... d5 { Jetzt fragst du e4: Weiß muss schieben, tauschen oder decken. [%cal Gd5e4] [%hint Stell dich dem weißen Zentrum, solange e6 dich deckt.] }
+3. Nc3 { Weiß deckt e4 und hält die Spannung. }
+3... Nf6 { Zweiter Angreifer auf e4. Weiß muss bald schieben oder fesseln. [%cal Gf6e4] [%hint Wer kann e4 noch angreifen?] }
+4. e5 { Weiß schließt die Mitte und jagt den Springer. Wieder steht die Kette d4-e5. [%cal Re5f6] }
+4... Nfd7 { Der Springer weicht und stützt ...c5. [%cal Gd7c5] [%hint Wohin geht der Springer, damit er deinem Hebel hilft?] }
+5. Nce2 { Weiß macht c3 frei: Die Basis d4 soll noch fester werden. [%cal Rc2c3] }
+5... c5 { Die Basis d4 angreifen, bevor die Kette steht. [%cal Gc5d4] [%hint Wo will Weiß seine Kette verankern?] }
 6. c3 { Weiß festigt d4. }
-6... Nc6 { Dein Springer ist der zweite Angreifer auf d4. [%cal Gc6d4] [%hint Noch eine Figur gegen d4.] }
-7. f4 { Weiß stützt e5 und plant f5. }
-7... Qb6 { Die Dame drückt auf d4 und b2. [%cal Gb6d4] [%hint Die Dame gegen d4.] }
+6... Nc6 { Zweiter Angreifer auf d4. [%cal Gc6d4] [%hint Noch eine Figur gegen dasselbe Ziel.] }
+7. f4 { Weiß stützt e5 und will f5. }
+7... Qb6 { Die Dame trifft d4 und b2. [%cal Gb6d4,Gb6b2] [%hint Welche Figur greift Basis und Flanke an?] }
 8. Nf3 { Weiß deckt d4 und e5. }
-8... f6 { Jetzt auch die Spitze e5 angreifen. [%cal Gf6e5] [%hint Greif auch e5 mit einem Bauern an.] }
-9. a3 { Weiß bereitet b4 vor, um deinen Druck auf d4 zu lösen. }
-9... Be7 { Entwickeln, dann ...0-0 und die f-Linie öffnen. [%cal Ge8g8] [%hint Entwickle den Königsläufer.] }
+8... f6 { Basis ist belagert, jetzt auch die Spitze e5. [%cal Gf6e5] [%hint Die Kette hat zwei Enden. Welches fehlt noch?] }
+9. a3 { Weiß bereitet b4 vor, um dich vom Zentrum abzudrängen. [%cal Rb2b4] }
+9... Be7 { Erst entwickeln, dann ...0-0. Dann wirkt ein Schlag auf e5 auch auf der f-Linie. [%cal Ge8g8] [%hint Was fehlt noch, bevor die f-Linie dir nützt?] }
+( 9... fxe5?! { Zu früh: 10.fxe5, und dein Turm steht noch nicht auf der f-Linie. Erst 9...Le7. } )
+( 9... a5 { Auch gut: a5 stoppt b4. Die Linie spielt 9...Le7. } )
 *

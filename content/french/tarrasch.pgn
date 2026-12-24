@@ -1,28 +1,31 @@
 [Event "Französisch: Tarrasch 3.Sd2 c5"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] }
-2. d4 { Weiß nimmt die Mitte. }
-2... d5 { Der Angriff auf e4: Weiß muss sich entscheiden. [%cal Gd5e4] [%hint Greif e4 mit dem Damenbauern an.] }
-3. Nd2 { Weiß deckt e4 und vermeidet die Fesselung Lb4. }
-3... c5 { Gegen Tarrasch sofort das Zentrum angreifen. [%cal Gc5d4] [%hint Greif d4 an.] }
-4. exd5 { Weiß tauscht in der Mitte. Droht: dxe6. [%cal Rd5e6] }
-4... Qxd5 { Mit der Dame: keine isolierte Struktur. [%hint Nimm mit der Dame zurück.] }
-5. Ngf3 { Weiß entwickelt und greift d4 noch einmal an. }
-5... cxd4 { Du nimmst und lockst die weißen Figuren zur Rückeroberung. [%hint Tausch auf d4.] }
-6. Bc4 { Weiß jagt die Dame. Droht: Lxd5. [%cal Rc4d5] }
-6... Qd6 { Die Dame steht sicher und deckt d4. [%cal Gd6d4] [%hint Weiche mit der Dame aus und decke d4.] }
-7. O-O { Weiß ist sicher. Droht: Se4. [%cal Rd2e4] }
-7... Nf6 { Du entwickelst und bewachst e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+1. e4 { Weiß nimmt die Mitte. Du lässt ihn und greifst sie danach an. }
+1... e6 { e6 stützt gleich ...d5. Der Preis: dein Lc8 steht dahinter fest. [%cal Ge6d5] [%hint Womit sicherst du einen Stoß ins Zentrum vorab?] }
+2. d4 { Zwei Bauern nebeneinander: Weiß will Raum. }
+2... d5 { Jetzt fragst du e4: Weiß muss schieben, tauschen oder decken. [%cal Gd5e4] [%hint Stell dich dem weißen Zentrum, solange e6 dich deckt.] }
+3. Nd2 { Weiß deckt e4 so, dass ...Lb4 nicht fesselt. Dafür verstellt Sd2 den Lc1. }
+3... c5 { Die Mitte ist noch offen, also sofort gegen d4. [%cal Gc5d4] [%hint Weiß steht noch eng. Welcher Bauer stört d4?] }
+4. exd5 { Weiß löst die Spannung. }
+4... Qxd5 { Die Dame statt e-Bauer: Du vermeidest einen einsamen Bauern d5. [%hint Welches Zurückschlagen lässt deine Bauern gesund?] }
+( 4... exd5 { Auch gut, aber d5 kann später alleine stehen. Die Linie spielt 4...Dxd5. } )
+5. Ngf3 { Weiß entwickelt und deckt d4. [%cal Rf3d4] }
+5... cxd4 { Du nimmst, und Weiß braucht Züge, um den Bauern zurückzuholen. [%hint Welcher Tausch zwingt Weiß zum Hinterherlaufen?] }
+6. Bc4 { Weiß gewinnt ein Tempo gegen deine Dame. [%cal Rc4d5] }
+6... Qd6 { Die Dame bleibt aktiv und deckt d4. [%cal Gd6d4] [%hint Wohin weicht die Dame und bewacht trotzdem deinen Mehrbauern?] }
+( 6... Qd8 { Auch gut. Die Linie spielt 6...Dd6 und deckt d4. } )
+7. O-O { Weiß rochiert und will mit Se4 nachlegen. [%cal Rd2e4] }
+7... Nf6 { Entwickeln und e4 bewachen. [%cal Gf6e4] [%hint Welche Figur nimmt dem Springer das Feld e4?] }
 ( 7... e5?? { 8.Sxe5! nimmt den Bauern: Schlägt deine Dame, kommt Te1. Entwickle mit 7...Sf6. [%cal Rf3e5] } )
 8. Nb3 { Weiß greift d4 an und holt den Bauern zurück. }
-8... Nc6 { Dein Springer deckt d4 noch einmal. [%hint Decke d4 mit dem Damenspringer.] }
-( 8... e5? { 9.Te1 greift e5 an, und die offene e-Linie zielt auf deinen König. Entwickle mit 8...Sc6. [%cal Rf1e1] } )
+8... Nc6 { Dein Springer deckt d4 noch einmal und entwickelt sich dabei. [%cal Gc6d4] [%hint Wer kann d4 halten und zugleich ins Spiel?] }
+( 8... e5?? { 9.Te1 greift e5 an, und die offene e-Linie zielt auf deinen König. Entwickle mit 8...Sc6. [%cal Rf1e1] } )
 9. Nbxd4 { Weiß hat den Bauern zurück und steht aktiv. }
-9... Nxd4 { Du tauschst, um die Stellung zu entspannen. [%hint Tausch die Springer.] }
-10. Nxd4 { Weiß nimmt zurück. Droht: Sb5. [%cal Rd4b5] }
-10... a6 { Dein Bauer verhindert Sb5 und Lb5+, dann ...Dc7 und ...Ld6. [%cal Rd4b5] [%hint Nimm dem Springer das Feld b5.] }
-11. Re1 { Weiß besetzt die halboffene e-Linie und schaut nach e6. }
-11... Qc7 { Die Dame verlässt die d-Linie, ...Ld6 folgt. [%cal Gf8d6] [%hint Bring die Dame weg von der d-Linie.] }
+9... Nxd4 { Du tauschst: Weniger Figuren, weniger Druck auf deinen König. [%hint Wie nimmst du der weißen Aktivität die Kraft?] }
+10. Nxd4 { Weiß nimmt zurück und schaut nach b5. [%cal Rd4b5] }
+10... a6 { Sb5 und Lb5+ fallen weg. Danach sind ...Dc7 und ...Ld6 bequem. [%cal Ga6b5] [%hint Welches Feld wollen Springer und Läufer?] }
+11. Re1 { Weiß besetzt die halboffene e-Linie gegen e6. [%cal Re1e6] }
+11... Qc7 { Die Dame verlässt die d-Linie und macht d6 für den Läufer frei. [%cal Gf8d6] [%hint Welcher Läufer will auf die Diagonale, und wer steht im Weg?] }
+( 11... Be7 { Auch gut. Die Linie spielt 11...Dc7 und plant ...Ld6 gegen h2. } )
 *

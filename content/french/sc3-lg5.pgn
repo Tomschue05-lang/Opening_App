@@ -1,25 +1,29 @@
 [Event "Französisch: Klassisch 4.Lg5"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] }
-2. d4 { Weiß nimmt die Mitte. }
-2... d5 { Der Angriff auf e4: Weiß muss sich entscheiden. [%cal Gd5e4] [%hint Greif e4 mit dem Damenbauern an.] }
-3. Nc3 { Weiß deckt e4. }
-3... Nf6 { Dein Springer drückt auf e4. [%cal Gf6e4] [%hint Greif e4 mit dem Springer an.] }
-4. Bg5 { Weiß fesselt den Sf6 und droht e5. Droht: e5. [%cal Re4e5] }
-4... Be7 { Dein Läufer löst die Fesselung. [%cal Ge7f6] [%hint Heb die Fesselung mit dem Läufer auf.] }
-( 4... dxe4 { Auch spielbar (Burn-Variante), aber hier lernst du ...Le7. } )
-5. e5 { Weiß jagt den Springer. Droht: exf6. [%cal Re5f6] }
-5... Nfd7 { Der Springer weicht aus und bereitet c5 vor. Droht: Lxg5. [%cal Ge7g5] [%hint Weiche mit dem Springer aus.] }
-6. Bxe7 { Weiß tauscht die dunkelfeldrigen Läufer. Droht: Lxd8. [%cal Re7d8] }
-6... Qxe7 { Du nimmst zurück und stützt c5. [%cal Gc7c5] [%hint Nimm mit der Dame zurück.] }
+1. e4 { Weiß nimmt die Mitte. Du lässt ihn und greifst sie danach an. }
+1... e6 { e6 stützt gleich ...d5. Der Preis: dein Lc8 steht dahinter fest. [%cal Ge6d5] [%hint Womit sicherst du einen Stoß ins Zentrum vorab?] }
+2. d4 { Zwei Bauern nebeneinander: Weiß will Raum. }
+2... d5 { Jetzt fragst du e4: Weiß muss schieben, tauschen oder decken. [%cal Gd5e4] [%hint Stell dich dem weißen Zentrum, solange e6 dich deckt.] }
+3. Nc3 { Weiß deckt e4 und hält die Spannung. }
+3... Nf6 { Zweiter Angreifer auf e4. Weiß muss bald schieben oder fesseln. [%cal Gf6e4] [%hint Wer kann e4 noch angreifen?] }
+4. Bg5 { Weiß fesselt den Sf6 und droht e5. [%cal Re4e5] }
+4... Be7 { Die Fesselung ist weg, der Druck auf e4 lebt weiter. [%cal Ge7g5,Gd5e4] [%hint Wie befreist du den Springer, ohne e4 loszulassen?] }
+( 4... dxe4 { Auch gut: die Burn-Variante. Die Linie spielt 4...Le7 und bleibt bei der geschlossenen Mitte. } )
+5. e5 { Weiß schließt die Mitte und jagt den Springer. Wieder steht eine Kette. [%cal Re5f6] }
+5... Nfd7 { Der Springer weicht und stützt ...c5 und ...f6. [%cal Gd7c5,Gd7f6] [%hint Von wo hilft der Springer deinen Hebeln?] }
+6. Bxe7 { Weiß tauscht die dunkelfeldrigen Läufer. }
+6... Qxe7 { Die Dame schlägt zurück und stützt c5. [%cal Ge7c5] [%hint Welches Zurückschlagen hilft deinem Hebel?] }
 7. f4 { Weiß stützt e5. }
-7... O-O { König sicher, dann ...c5 und ...f6. [%hint Rochiere.] }
-8. Nf3 { Weiß entwickelt und deckt d4. }
-8... c5 { Der wichtigste Hebel: Du greifst die Kette an der Basis d4 an. [%cal Gc5d4] [%hint Greif d4 an.] }
-9. dxc5 { Weiß gibt die Basis auf. Du holst den Bauern mit Tempo zurück. }
-9... Nc6 { Entwickeln, der Bauer c5 kommt zurück. [%cal Gd7c5] [%hint Entwickle den Damenspringer.] }
-10. Bd3 { Weiß zielt auf h7. Achtung, das Opfer Lxh7+ liegt in der Luft. Droht: Lxh7+. [%cal Rd3h7] }
-10... f6 { Die Bauernkette brechen, die f-Linie öffnet sich. [%cal Gf6e5] [%hint Greif e5 mit dem f-Bauern an.] }
+7... O-O { Erst König weg, dann die Hebel. So steht der Turm schon auf der f-Linie. [%hint Was soll vor dem Aufbrechen der Mitte geschehen?] }
+( 7... c5?! { Zu früh: 8.Sb5 zielt auf d6 und c7. Erst rochieren. [%cal Rc3b5] } )
+8. Nf3 { Weiß deckt d4 und will lang rochieren. }
+8... c5 { Jetzt der Hebel an der Basis: Der König ist sicher. [%cal Gc5d4] [%hint Wo ist die Kette verankert?] }
+9. dxc5 { Weiß gibt die Basis auf, um den Bauern nicht auf d4 zu verlieren. }
+9... Nc6 { Erst entwickeln. Den Bauern c5 holst du gleich mit Sd7 oder Dame zurück. [%cal Gd7c5] [%hint Der Bauer läuft nicht weg. Wer fehlt noch im Spiel?] }
+( 9... Qxc5 { Auch gut. Die Linie spielt 9...Sc6 und entwickelt zuerst. } )
+10. Bd3 { Weiß zielt auf h7. Jetzt liegt das Opfer Lxh7+ in der Luft. [%cal Rd3h7] }
+10... f6 { Zweiter Hebel, jetzt gegen die Spitze e5. Die f-Linie geht für deinen Turm auf. [%cal Gf6e5] [%hint Die Basis ist weg. Welches Ende der Kette greifst du jetzt an?] }
+( 10... a6? { 11.Lxh7+ Kxh7 12.Sg5+, und dein König steht im Freien. [%cal Rd3h7] } )
+( 10... Nxc5 { Auch gut: Du holst den Bauern. Die Linie spielt 10...f6 gegen die Spitze. } )
 *

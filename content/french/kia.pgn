@@ -1,24 +1,27 @@
 [Event "Französisch: Königsindischer Angriff 2.d3"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... e6 { Solide: e6 stützt gleich ...d5. [%cal Ge6d5] [%hint Der Königsbauer nur ein Feld.] }
-2. d3 { Weiß wählt den Königsindischen Angriff, ein ruhiges System. }
-2... d5 { Du nimmst die Mitte und greifst e4 an. [%cal Gd5e4] [%hint Besetze das Zentrum mit dem Damenbauern.] }
-3. Nd2 { Weiß deckt e4 und verhindert den Damentausch. }
-3... c5 { Raum am Damenflügel. [%cal Gc5c4] [%hint Gewinne Raum mit dem c-Bauern.] }
+1. e4 { Weiß nimmt die Mitte. Du lässt ihn und greifst sie danach an. }
+1... e6 { e6 stützt gleich ...d5. Der Preis: dein Lc8 steht dahinter fest. [%cal Ge6d5] [%hint Womit sicherst du einen Stoß ins Zentrum vorab?] }
+2. d3 { Weiß baut ruhig: Erst Sd2, g3 und Lg2, später e5. }
+2... d5 { Du besetzt die Mitte, Weiß überlässt sie dir. [%cal Gd5e4] [%hint Nimm den Platz, den Weiß dir lässt.] }
+3. Nd2 { Weiß deckt e4 und vermeidet den Damentausch nach ...dxe4. }
+3... c5 { Raum am Damenflügel: Dorthin geht dein Spiel. [%cal Gc5c4] [%hint Auf welcher Seite bist du schneller?] }
 4. Ngf3 { Weiß entwickelt und plant e5. }
-4... Nc6 { Du bewachst e5 und d4. [%cal Gc6e5] [%hint Entwickle den Damenspringer.] }
+4... Nc6 { Der Springer bewacht e5 und d4. [%cal Gc6e5] [%hint Wer schaut schon jetzt auf die Vorstoßfelder?] }
 5. g3 { Weiß will den Läufer nach g2 stellen. }
-5... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
-6. Bg2 { Der Läufer steht auf der langen Diagonale. Zieht der Sf3 weg, wirkt er auf e4. [%cal Rg2e4] }
-6... Be7 { Du machst die Rochade frei. [%hint Entwickle den Königsläufer.] }
+5... Nf6 { Du greifst e4 an und entwickelst. [%cal Gf6e4] [%hint Welche Figur drückt auf e4?] }
+( 5... dxe4 { Auch gut. Die Linie hält die Spannung mit 5...Sf6. } )
+6. Bg2 { Zieht der Sf3 weg, wirkt dieser Läufer auf e4. [%cal Rg2e4] }
+6... Be7 { Entwickeln und Rochade vorbereiten. [%hint Was fehlt noch für die Rochade?] }
 7. O-O { Weiß ist sicher. }
-7... O-O { Dein König ist sicher. Du greifst am Damenflügel an, Weiß am Königsflügel. [%cal Gb7b5] [%hint Rochiere.] }
-8. Re1 { Weiß stützt e5. Droht: e5. [%cal Re4e5] }
-8... b5 { Weiß greift am Königsflügel an, du am Damenflügel. [%cal Gb5b4] [%hint Starte deinen Bauernsturm am Damenflügel.] }
-9. e5 { Weiß vertreibt den Sf6, den besten Schützer deines Königs. Droht: exf6. [%cal Re5f6] }
-9... Nd7 { Der Springer weicht aus und greift e5 an. [%cal Gd7e5] [%hint Weiche mit dem Springer aus.] }
-10. Nf1 { Weiß plant h4 und Sh2-g4 gegen deinen König. Du brauchst a5-a4 schnell. }
-10... a5 { Weiter mit ...b4 und ...a4. [%cal Ga5a4,Gb5b4] [%hint Weiter mit dem a-Bauern.] }
+7... O-O { Dein König ist sicher. Jetzt Wettlauf: du am Damenflügel, Weiß am Königsflügel. [%cal Gb7b5] [%hint Sichere den König, bevor der Wettlauf beginnt.] }
+8. Re1 { Weiß stützt e5. [%cal Re4e5] }
+8... b5 { Deine Bauern laufen zuerst, ...b4 und ...a4 folgen. [%cal Gb5b4] [%hint Starte dort, wo dein König nicht steht.] }
+( 8... Qc7 { Auch gut. Die Linie startet sofort mit 8...b5. } )
+9. e5 { Weiß vertreibt deinen Sf6, einen Schützer deines Königs. Auch hier steht die Kette. [%cal Re5f6] }
+9... Nd7 { Der Springer weicht und greift sofort e5 an. [%cal Gd7e5] [%hint Wohin weicht der Springer und behält ein Ziel?] }
+( 9... Ne8?! { Passiv: Von e8 aus greift der Springer e5 nicht an. Geh nach d7. [%csl Ge5] } )
+10. Nf1 { Weiß will h4 und Sh2-g4 gegen deinen König. }
+10... a5 { Du verlierst keine Zeit: ...b4 und ...a4 sollen vor seinem Angriff ankommen. [%cal Ga5a4,Gb5b4] [%hint Wer hilft deinem b-Bauern beim Vormarsch?] }
 *
