@@ -55,6 +55,7 @@
   } from '../lib/learn-core';
   import { isNeverPlayed } from '../lib/progress-core';
   import { endSession, inSession, nextInSession, sessionInfo } from '../lib/weak-session';
+  import { outroSteps } from '../lib/outro';
   import { concise, KIND_COLOR, type Shape } from '../lib/shapes';
   import { checkGuess, parseQuiz } from '../lib/quiz-core';
   import { play, preload, soundFor } from '../lib/sound';
@@ -408,7 +409,7 @@
         dests: new Map(),
         lastMove: viewPos.lastMove,
         check: viewPos.check,
-        shapes: ideaShapes ?? (watch ? watchShapes : []),
+        shapes: ideaShapes ?? outroStep?.shapes ?? (watch ? watchShapes : []),
         badge: undefined,
         version: trainer.version,
         premove: false,
@@ -449,6 +450,17 @@
     void trainer;
     untrack(() => (view = watch ? 0 : null)); // neuer Zug oder neue Runde: zurück zur aktuellen Stellung
   });
+  // Nach dem letzten Zug: Absichten des Gegners, dein Plan und die Fortsetzung als weitere Schritte
+  const outro = $derived(
+    trainer && mode === 'train' && (watch || (trainer.phase === 'done' && !quizActive))
+      ? outroSteps(
+          list.map((m) => m.san),
+          trainer.side,
+          variation?.summary ?? finished?.summary,
+        )
+      : [],
+  );
+  const outroStep = $derived(view !== null && view > plies ? outro[view - plies - 1] : undefined);
   const watchMove = $derived(watch && variation && view ? variation.moves[view - 1] : undefined);
   const watchShapes = $derived<Shape[]>(
     watchMove
@@ -458,18 +470,19 @@
         ]
       : [],
   );
+  const shownSans = $derived([...list.slice(0, view ?? plies).map((m) => m.san), ...(outroStep?.sans ?? [])]);
   const viewPos = $derived.by(() => {
     if (!trainer || view === null || mode !== 'train') return null;
     const g = new Chess();
     let last = null;
-    for (let i = 0; i < view; i++) last = g.move(list[i].san);
+    for (const san of shownSans) last = g.move(san);
     return { fen: g.fen(), turn: g.turn(), check: g.isCheck(), lastMove: last ? ([last.from, last.to] as [Key, Key]) : undefined };
   });
-  const navLen = $derived(mode === 'analysis' && ana ? ana.hist.length : plies);
+  const navLen = $derived(mode === 'analysis' && ana ? ana.hist.length : plies + outro.length);
   const navCur = $derived(mode === 'analysis' && ana ? ana.cur : (view ?? plies));
   function go(k: number) {
     if (mode === 'analysis' && ana) return ana.goto(k);
-    const n = Math.max(0, Math.min(plies, k));
+    const n = Math.max(0, Math.min(navLen, k));
     view = n === plies && !watch ? null : n;
   }
 
@@ -539,6 +552,7 @@
   // Sounds: Zug (Holz-Klick), Schlagen, Rochade, Schach, falscher Zug, geschafft
   const shown = $derived.by(() => {
     if (mode === 'analysis' && ana) return ana.hist[ana.cur - 1] ? { san: ana.hist[ana.cur - 1], own: true } : undefined;
+    if (outroStep) return outroStep.sans.length ? { san: outroStep.sans.at(-1)!, own: true } : undefined;
     const p = list[(view ?? plies) - 1];
     return p && { san: p.san, own: p.color === trainer!.side || progress.settings.bothSides };
   });
@@ -568,6 +582,7 @@
   // eslint-disable-next-line sonarjs/cognitive-complexity -- Bestand (K6): Aufteilen wäre ein Umbau
   const coach = $derived.by(() => {
     if (!trainer || mode !== 'train') return null;
+    if (outroStep) return { kind: 'info' as const, title: outroStep.title, lead: outroStep.lead, rest: '' };
     if (watch && variation && view !== null) {
       const p = list[view - 1];
       if (!p)
@@ -770,7 +785,7 @@
     trainer && board
       ? chatContext({
           fen: board.fen,
-          moves: mode === 'analysis' && ana ? ana.hist.slice(0, ana.cur) : list.slice(0, view ?? plies).map((p) => p.san),
+          moves: mode === 'analysis' && ana ? ana.hist.slice(0, ana.cur) : shownSans,
           side: trainer.side,
           mode: mode === 'analysis' ? 'analysis' : watch ? 'watch' : 'train',
           phase: trainer.phase === 'play' ? 'play' : 'done',
@@ -845,7 +860,8 @@
             summary={conceptSummary}
             side={trainer.side}
             bind:open={conceptOpen}
-            arrows={mode === 'analysis' || (trainer.phase === 'done' && !quizActive) || (watch && view === plies)}
+            arrows={mode === 'analysis' ||
+              (!outroStep?.sans.length && ((trainer.phase === 'done' && !quizActive) || (watch && view !== null && view >= plies)))}
             onshow={(sh) => (ideaShapes = sh)}
             {hidePlans}
             {sub}
@@ -910,9 +926,15 @@
           </div>
         </div>
 
+        {#snippet plans()}
+          {#if outro.length && navCur >= plies && navCur < navLen}
+            <button class="sm" onclick={() => go(navCur + 1)}>{outroStep ? 'Weiter' : 'Pläne zeigen'}</button>
+          {/if}
+        {/snippet}
         {#if watch}
           <div class="ctrl under">
-            {#if view === plies}
+            {@render plans()}
+            {#if navCur >= plies}
               {#if learn}<button class="sm pri" onclick={next}>Jetzt üben</button>{:else}<a
                   class="btn sm pri"
                   href="#/o/{openingId}/v/{variationId}"
@@ -956,7 +978,7 @@
             {/if}
           </div>
         {:else}
-          <div class="ctrl under"></div>
+          <div class="ctrl under">{@render plans()}</div>
         {/if}
       </div>
 
@@ -992,7 +1014,11 @@
               {#if perfect && pSession}
                 <PerfectProgress dots={pDots} fresh={pSession.last} />
               {:else if watch}
-                <CardHead label="Ansehen" count="{navCur} / {plies}" pct={(navCur / Math.max(1, plies)) * 100} />
+                <CardHead
+                  label="Ansehen"
+                  count="{Math.min(navCur, plies)} / {plies}"
+                  pct={(Math.min(navCur, plies) / Math.max(1, plies)) * 100}
+                />
               {:else}
                 <CardHead
                   label={trainer.phase === 'done' ? 'Geschafft' : progress.settings.bothSides ? 'Du ziehst beide Seiten' : 'Fortschritt'}
@@ -1022,7 +1048,7 @@
               cur={navCur}
               len={navLen}
               {go}
-              hot={view !== null && !watch}
+              hot={view !== null && view < plies && !watch}
               onflip={() => (flipped = !flipped)}
               sound
               onhelp={(e) => {
