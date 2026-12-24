@@ -1,25 +1,27 @@
 [Event "Caro-Kann: 4.Le3: ...f6 knackt e5"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. d4 { Weiß besetzt das ganze Zentrum und lässt dir den Hebel d5. }
-2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
-3. e5 { Weiß schließt die Mitte. Dein Läufer kommt vor e6 heraus. }
-3... Bf5 { Der Läufer kommt vor ...e6 heraus. [%cal Gf5c2] [%hint Bring den Damenläufer heraus, bevor du den e-Bauern ziehst.] }
-4. Be3 { Der Läufer stützt d4, deshalb bringt ...c5 weniger. }
-4... e6 { Dein Bauer stützt d5 und öffnet den Lf8. [%hint Stütze d5 und öffne den Läufer f8.] }
+1. e4 { Weiß greift d5 und f5 an und öffnet Dame und Läufer. [%cal Re4d5] }
+1... c6 { Warum nicht gleich ...d5? Erst so kann nach exd5 ein Bauer zurücknehmen, und dein Lc8 bleibt frei. [%cal Gc6d5] [%hint Welcher Bauer kann einen Hebel auf d5 stützen, ohne den Läufer c8 einzusperren?] }
+2. d4 { Weiß bekommt das ganze Zentrum geschenkt, wenn du es nicht sofort angreifst. }
+2... d5 { Genau dafür war ...c6 da: Du greifst e4 an und hast d5 gedeckt. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
+3. e5 { Weiß schließt die Mitte und nimmt Raum. Sein Schwachpunkt wird d4, die Basis der Kette. [%cal Rd4e5] }
+3... Bf5 { Jetzt oder nie: Nach ...e6 bliebe der Läufer hinter den eigenen Bauern. [%cal Gc8f5] [%hint Welche Figur würde nach ...e6 eingesperrt?] }
+( 3... c5 { Auch gut: sofort gegen d4. Hier kommt zuerst der Läufer heraus. } )
+4. Be3 { Weiß stützt d4 vorsorglich. Darum bringt ...c5 hier weniger. }
+4... e6 { Läufer draußen, also ...e6 und den Lf8 öffnen. [%hint Was darf jetzt ziehen, ohne eine Figur einzusperren?] }
 ( 4... Qb6 { Auch gut: Die Dame greift b2 an. } )
-5. Nd2 { Weiß entwickelt langsam und stützt später e5 mit f4. }
-5... Nd7 { Der Springer bereitet den Angriff auf e5 vor. [%cal Gd7e5] [%hint Entwickle den Damenspringer.] }
-6. c3 { Weiß stützt d4. Mit f6 greifst du die Kette am Kopf an. [%cal Gf7f6] }
-6... f6 { Weil d4 gut gestützt ist, greifst du diesmal direkt e5 an. [%cal Gf6e5] [%hint Greif e5 mit einem Bauern an.] }
+5. Nd2 { Weiß entwickelt und will mit f4 e5 festigen. }
+5... Nd7 { Der Springer bereitet den Angriff auf e5 vor. [%cal Gd7e5] [%hint Welche Figur zielt auf den Kopf der Kette?] }
+6. c3 { d4 ist jetzt doppelt gedeckt, also lohnt sich ein anderes Ziel. }
+6... f6 { Ist die Basis fest, greifst du den Kopf an: e5. [%cal Gf6e5] [%hint Wenn d4 zu gut gedeckt ist, was ist dann das Ziel?] }
+( 6... c5 { Auch gut, aber d4 ist stabil. ...f6 trifft e5 direkter. } )
 7. Ngf3 { Weiß stützt e5 mit einer zweiten Figur. }
-7... fxe5 { Tausch, damit deine Figuren Felder bekommen. [%hint Löse die Spannung auf e5.] }
-8. Nxe5 { Weiß nimmt mit dem Springer zurück. Droht: Sxd7 oder g4. [%cal Re5d7] }
-8... Ngf6 { Dein Springer kommt ins Spiel und deckt den Sd7. [%hint Entwickle den Königsspringer.] }
+7... fxe5 { Tausch jetzt: Danach bekommen deine Figuren die Felder f6 und d6. [%hint Wie machst du f6 für deinen Springer frei?] }
+8. Nxe5 { Weiß nimmt zurück und greift d7 an. Droht: Sxd7. [%cal Re5d7] }
+8... Ngf6 { Er deckt den Sd7 und bringt den König Richtung Rochade. [%cal Gf6d7] [%hint Wie deckst du d7 und entwickelst gleichzeitig?] }
 9. Bd3 { Weiß bietet den Läufertausch an. }
-9... Bd6 { Der Läufer drückt auf e5. [%cal Gd6e5] [%hint Entwickle den Königsläufer gegen den Springer e5.] }
-10. Qe2 { Weiß entwickelt die Dame und macht beide Rochaden möglich. }
-10... O-O { Der König ist sicher, die f-Linie gehört deinem Turm. [%hint Bring den König in Sicherheit.] }
+9... Bd6 { Der zweite Läufer drückt auf e5. [%cal Gd6e5] [%hint Welche Figur fehlt noch gegen den Se5?] }
+10. Qe2 { Die Dame stützt e5 und lässt beide Rochaden offen. }
+10... O-O { Der König geht weg, der Turm steht auf der halboffenen f-Linie. [%cal Gf8f1] [%hint Wie bringst du den Turm auf die halboffene Linie?] }
 *

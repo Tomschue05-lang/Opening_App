@@ -1,23 +1,24 @@
 [Event "Caro-Kann Defense: 2.Sf3 d5 3.exd5: früher Abtausch"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. Nf3 { Weiß entwickelt und will mit d4 die Mitte besetzen. }
-2... d5 { Du greifst e4 an, c6 stützt den Vorstoß. [%cal Gd5e4] [%hint Fordere jetzt das weiße Zentrum heraus.] }
-3. exd5 { Weiß tauscht im Zentrum. Droht: dxc6. [%cal Rd5c6] }
-3... cxd5 { Mit dem c-Bauern bleibt dein Zentrum stark. [%cal Gd5c4,Gd5e4] [%hint Schlag mit dem Flügelbauern zurück.] }
-4. d4 { Weiß besetzt die Mitte und öffnet dem Lc1 den Weg. }
-4... Nc6 { Der Springer macht Druck auf d4. [%cal Gc6d4] [%hint Entwickle deine Damenseite mit Blick aufs Zentrum.] }
+1. e4 { Weiß greift d5 und f5 an und öffnet Dame und Läufer. [%cal Re4d5] }
+1... c6 { Warum nicht gleich ...d5? Erst so kann nach exd5 ein Bauer zurücknehmen, und dein Lc8 bleibt frei. [%cal Gc6d5] [%hint Welcher Bauer kann einen Hebel auf d5 stützen, ohne den Läufer c8 einzusperren?] }
+2. Nf3 { Weiß will d5 sofort beantworten, ohne sich mit d4 festzulegen. }
+2... d5 { Gleiche Idee wie sonst: Du greifst e4 an, c6 deckt d5. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
+3. exd5 { Weiß tauscht früh, um eigene Pläne zu haben. }
+3... cxd5 { Mit dem c-Bauern, so bekommt dein Turm später die c-Linie. [%cal Ga8c8] [%hint Womit nimmst du zurück und öffnest eine Linie?] }
+4. d4 { Weiß besetzt die Mitte und bekommt die Abtausch-Stellung. }
+4... Nc6 { Der Springer drückt auf d4, bevor du den Läufer entwickelst. [%cal Gc6d4] [%hint Welche Figur kämpft zuerst um d4?] }
 ( 4... Bg4 )
 5. Bb5 { Weiß fesselt den Sc6 an den König. }
-5... Bg4 { Dein Läufer fesselt den Sf3 vor der Dame. [%cal Gg4f3] [%hint Nagle den Königsspringer fest.] }
-6. O-O { Weiß ist sicher. Öffne jetzt deinem Lf8 den Weg. }
-6... e6 { Dein Bauer gibt dem Lf8 den Weg frei und stützt d5. [%cal Ge6d5] [%hint Öffne deinem Königsläufer die Tür.] }
-7. h3 { Weiß fragt den Läufer. Droht: hxg4. [%cal Rh3g4] }
-7... Bxf3 { Du schlägst den Springer, der d4 mit deckt. [%cal Gf3d1] [%hint Beantworte die Frage an deinen Läufer konsequent.] }
-8. Qxf3 { Die Dame nimmt zurück. Du entwickelst dafür schneller. }
-8... Nf6 { Der Springer deckt d5 und bereitet die Rochade vor. [%cal Gf6d5] [%hint Entwickle den Königsspringer zum Zentrum.] }
-9. Bg5 { Weiß fesselt den Sf6 an die Dame. Frag den Läufer sofort mit h6. }
-9... h6 { Frag den Läufer, ob er tauschen oder weichen will. [%cal Gh6g5] [%hint Stör den Fesselläufer mit einem Randbauern.] }
+5... Bg4 { Die Gegenfesselung: Der Sf3 steht vor der Dame. [%cal Gg4d1] [%hint Wie antwortest du auf eine Fesselung mit einer eigenen?] }
+6. O-O { Weiß rochiert. Jetzt öffne deinem Lf8 den Weg. }
+6... e6 { Der Läufer ist draußen, ...e6 öffnet den Lf8 und stützt d5. [%cal Ge6d5] [%hint Was darf jetzt ziehen, ohne eine Figur einzusperren?] }
+7. h3 { Weiß fragt den Läufer. [%cal Rh3g4] }
+7... Bxf3 { Tausch den Sf3: Er deckt d4, und du gibst Weiß keine Zeit für g4. [%cal Gf3d1] [%hint Welche Figur deckt d4, und kannst du sie nehmen?] }
+( 7... Bh5 { Auch gut: die Fesselung halten. Hier tauschst du sofort. } )
+8. Qxf3 { Die Dame nimmt zurück. }
+8... Nf6 { Deckt d5 und bereitet die Rochade vor. [%cal Gf6d5] [%hint Welche Figur deckt d5 und räumt die Rochade frei?] }
+9. Bg5 { Weiß fesselt den Sf6 an die Dame. }
+9... h6 { Frag den Läufer sofort: Tauschen ist gut für dich, zurückziehen auch. [%cal Gh6g5] [%hint Wie fragst du den Läufer, was er will?] }
 *

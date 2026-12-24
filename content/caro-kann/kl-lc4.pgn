@@ -1,24 +1,28 @@
 [Event "Caro-Kann: Klassisch 6.Lc4"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. d4 { Weiß besetzt das ganze Zentrum und lässt dir den Hebel d5. }
-2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
-3. Nc3 { Weiß deckt e4 mit dem Springer. }
-3... dxe4 { Tausch im Zentrum, dann kommt der Läufer heraus. [%hint Schlag auf e4.] }
-4. Nxe4 { Weiß nimmt zurück. Der Springer in der Mitte ist die wichtigste weiße Figur. }
-4... Bf5 { Klassisch: Der Läufer kommt vor ...e6 heraus. [%cal Gf5e4] [%hint Entwickle den Damenläufer mit Angriff auf den Springer.] }
+1. e4 { Weiß greift d5 und f5 an und öffnet Dame und Läufer. [%cal Re4d5] }
+1... c6 { Warum nicht gleich ...d5? Erst so kann nach exd5 ein Bauer zurücknehmen, und dein Lc8 bleibt frei. [%cal Gc6d5] [%hint Welcher Bauer kann einen Hebel auf d5 stützen, ohne den Läufer c8 einzusperren?] }
+2. d4 { Weiß bekommt das ganze Zentrum geschenkt, wenn du es nicht sofort angreifst. }
+2... d5 { Genau dafür war ...c6 da: Du greifst e4 an und hast d5 gedeckt. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
+3. Nc3 { Weiß deckt e4 und hält die Spannung. }
+3... dxe4 { Jetzt tauschen: Danach bekommt dein Läufer c8 das Feld f5 mit Tempo. [%cal Gc8f5] [%hint Welcher Tausch macht deinem Damenläufer den Weg zu einem Angriff frei?] }
+4. Nxe4 { Weiß nimmt zurück. Du entscheidest, womit du den Springer angreifst. }
+4... Bf5 { Der Läufer muss vor ...e6 heraus, sonst bleibt er eingesperrt. Jetzt kommt er sogar mit Angriff. [%cal Gf5e4] [%hint Welche Figur käme nach ...e6 nicht mehr heraus?] }
+( 4... Nf6 { Auch gut: Nach 5.Sxf6+ bekommst du Doppelbauern, aber freies Spiel. } )
 5. Ng3 { Weiß rettet den Springer und greift deinen Läufer an. Droht: Sxf5. [%cal Rg3f5] }
-5... Bg6 { Der Läufer weicht aus und zielt weiter auf c2. [%cal Gg6c2] [%hint Weiche mit dem Läufer aus, bleib auf der Diagonale.] }
-6. Bc4 { Der Läufer zielt auf e6 und f7. }
-6... e6 { Schließt die Diagonale gegen f7. [%cal Rc4f7] [%hint Schütze e6 und f7.] }
-7. N1e2 { Weiß will mit Sf4 deinen Lg6 angreifen. }
-7... Nf6 { Dein Springer kommt ins Spiel und kontrolliert e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
-8. Nf4 { Weiß greift deinen Lg6 an und plant h4-h5. Droht: h4. [%cal Rh2h4] }
-8... Bd6 { Der Läufer stellt sich gegen den Sf4. [%cal Gd6f4] [%hint Entwickle den Läufer gegen den Springer f4.] }
-9. O-O { Weiß ist sicher. Es droht nichts Direktes, also rochiere auch. }
-9... O-O { Der König ist sicher, jetzt zählen die Figuren. [%hint Rochiere.] }
-10. Nxg6 { Weiß tauscht den Läufer. Nimm mit dem h-Bauern Richtung Mitte. Droht: Sxf8. [%cal Rg6f8] }
-10... hxg6 { Zur Mitte schlagen: Der g-Bauer bewacht jetzt f5 und h5. [%hint Nimm mit dem h-Bauern zurück.] }
-( 10... fxg6? { 11.Lxe6+ gewinnt den Bauern mit Schach. Nimm mit dem h-Bauern zurück. [%cal Rc4e6] } ) *
+5... Bg6 { Er bleibt auf der Diagonale zu c2. Auf e6 stünde er dem eigenen Bauern im Weg. [%cal Gg6c2] [%hint Wo bleibt der Läufer aktiv, ohne deinen e-Bauern zu blockieren?] }
+( 5... Be6? { Er verstellt ...e6, und Weiß baut mit c3 in Ruhe auf. Zieh ihn nach g6. } )
+6. Bc4 { Der Läufer zielt auf e6 und f7, die schwachen Punkte vor deinem König. [%cal Rc4f7] }
+6... e6 { Der Läufer c8 ist schon draußen, also darf ...e6 kommen und f7 abschirmen. [%cal Rc4e6] [%hint Wie sperrst du die Diagonale zu f7, ohne etwas einzusperren?] }
+( 6... Nf6 { Auch gut: erst entwickeln. Hier schließt du zuerst mit ...e6 die Diagonale. } )
+7. N1e2 { Der zweite Springer will nach f4, um deinen Lg6 oder e6 anzugreifen. }
+7... Nf6 { Entwickle weiter, dein König will bald weg aus der Mitte. [%cal Gf6e4] [%hint Welche Figur fehlt am Königsflügel noch vor der Rochade?] }
+8. Nf4 { Der Sf4 greift den Lg6 an und hilft bei h4. [%cal Rf4g6] }
+8... Bd6 { Der Läufer greift den Sf4 an und macht die Rochade frei. [%cal Gd6f4] [%hint Wie antwortest du auf den Springer und machst zugleich die Rochade frei?] }
+9. O-O { Weiß bereitet in Ruhe den Tausch auf g6 vor. }
+9... O-O { Kein Grund zu warten: Danach hilft der Turm, auch wenn Weiß auf g6 tauscht. [%hint Was macht deinen König sicher und bringt den Turm ins Spiel?] }
+10. Nxg6 { Weiß holt sich das Läuferpaar und greift f8 an. [%cal Rg6f8] }
+10... hxg6 { Zur Mitte schlagen: Der g-Bauer bewacht f5, und f7 deckt weiter e6. [%csl Gf5] [%hint Welcher Bauer nimmt, ohne e6 zu schwächen?] }
+( 10... fxg6? { 11.Lxe6+ gewinnt einen Bauern mit Schach. Darum nimm mit dem h-Bauern. [%cal Rc4e6] } )
+*

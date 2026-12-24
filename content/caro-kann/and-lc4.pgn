@@ -1,25 +1,26 @@
 [Event "Caro-Kann: 4.Lc4 Sf6 5.f3: sicherer Aufbau"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. d4 { Weiß besetzt das ganze Zentrum und lässt dir den Hebel d5. }
-2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
-3. Nc3 { Weiß deckt e4 mit dem Springer. }
-3... dxe4 { Tausch im Zentrum, dann kommt der Läufer heraus. [%hint Schlag auf e4.] }
-4. Bc4 { Weiß holt e4 nicht zurück, sondern will angreifen. }
-4... Nf6 { Dein Springer deckt e4 und entwickelt. [%cal Gf6e4] [%hint Verteidige e4 mit dem Königsspringer.] }
-5. f3 { Gambit: Weiß opfert einen Bauern für offene Linien. }
-5... Bf5 { Stütz e4 und bleib ruhig, statt den Bauern zu nehmen. [%cal Gf5e4] [%hint Verteidige e4 noch einmal mit dem Läufer.] }
-( 5... exf3 { Auch spielbar, aber Weiß bekommt schnelles Spiel. } )
-6. g4 { Weiß jagt deinen Läufer. Droht: gxf5. [%cal Rg4f5] }
-6... Bg6 { Der Läufer bleibt auf der Diagonale. [%hint Weiche mit dem Läufer aus.] }
+1. e4 { Weiß greift d5 und f5 an und öffnet Dame und Läufer. [%cal Re4d5] }
+1... c6 { Warum nicht gleich ...d5? Erst so kann nach exd5 ein Bauer zurücknehmen, und dein Lc8 bleibt frei. [%cal Gc6d5] [%hint Welcher Bauer kann einen Hebel auf d5 stützen, ohne den Läufer c8 einzusperren?] }
+2. d4 { Weiß bekommt das ganze Zentrum geschenkt, wenn du es nicht sofort angreifst. }
+2... d5 { Genau dafür war ...c6 da: Du greifst e4 an und hast d5 gedeckt. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
+3. Nc3 { Weiß deckt e4 und hält die Spannung. }
+3... dxe4 { Jetzt tauschen: Danach bekommt dein Läufer c8 das Feld f5 mit Tempo. [%cal Gc8f5] [%hint Welcher Tausch macht deinem Damenläufer den Weg zu einem Angriff frei?] }
+4. Bc4 { Weiß opfert den Bauern vorerst und will schnell angreifen. }
+4... Nf6 { Deck e4 und entwickle, statt gierig zu sein. [%cal Gf6e4] [%hint Wie deckst du den Mehrbauern und entwickelst dabei?] }
+5. f3 { Gambit: Weiß öffnet Linien für einen Bauern. }
+5... Bf5 { Der Läufer kommt heraus, stützt e4 und muss vor ...e6 raus. [%cal Gf5e4] [%hint Welche Figur käme nach ...e6 nicht mehr heraus?] }
+( 5... exf3 { Auch spielbar: Du nimmst den Bauern, musst dann aber auf Weiß' schnelle Entwicklung achten. } )
+6. g4 { Weiß jagt den Läufer. Droht: gxf5. [%cal Rg4f5] }
+6... Bg6 { Er bleibt auf der Diagonale zu c2. [%hint Wohin weichst du aus und behältst die Diagonale?] }
 7. g5 { Weiß jagt den Springer. Droht: gxf6. [%cal Rg5f6] }
-7... Nd5 { Ab in die Mitte, c6 deckt das Feld. [%cal Gc6d5] [%hint Stell den Springer auf das gedeckte Zentralfeld.] }
-8. Nxe4 { Weiß holt den Bauern zurück. Dein Springer auf d5 steht unangreifbar gut. }
-8... e6 { Dein Bauer stützt den Sd5 und öffnet den Lf8. [%hint Stütze deinen Springer.] }
-9. Ne2 { Weiß entwickelt und stützt f4. Der weiße Königsflügel ist aber löchrig. }
-9... h6 { Greif den vorgerückten Bauern g5 an. [%cal Gh6g5] [%hint Greif den vordersten weißen Bauern an.] }
-10. gxh6 { Weiß öffnet die g-Linie. Dein h-Turm bekommt dafür auch Arbeit. }
-10... gxh6 { Die g-Linie ist jetzt für deinen Turm offen. [%cal Gh8g8] [%hint Nimm zurück.] }
+7... Nd5 { Nach d5, wo c6 ihn deckt und kein weißer Bauer ihn vertreibt. [%cal Gc6d5] [%hint Welches Feld ist gedeckt und sicher?] }
+( 7... Nfd7? { 8.h4 rollt weiter, und dein Springer steht schlecht. Zieh ihn nach d5. [%cal Rh2h4] } )
+8. Nxe4 { Weiß holt den Bauern zurück, dafür sind seine Königsflügelbauern weit vorn. }
+8... e6 { Stützt den Sd5 und öffnet den Lf8, der Läufer g6 ist schon draußen. [%hint Wie stützt du den Springer und öffnest den Königsläufer?] }
+9. Ne2 { Weiß will Sf4 spielen. }
+9... h6 { Greif g5 an, die vorderste weiße Bauernspitze. [%cal Gh6g5] [%hint Welcher weiße Bauer ist am weitesten vorn?] }
+10. gxh6 { Weiß öffnet die g-Linie, aber auch zu seinem eigenen König. }
+10... gxh6 { Die g-Linie ist jetzt halboffen für deinen Turm, dein König rochiert lang. [%cal Gh8g8] [%hint Welcher Turm freut sich über diesen Tausch?] }
 *

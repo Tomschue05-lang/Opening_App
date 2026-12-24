@@ -1,24 +1,28 @@
 [Event "Karpov 4...Sd7 5.Sg5"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Spiele den c-Bauern ein Feld.] }
-2. d4 { Weiß besetzt das ganze Zentrum und lässt dir den Hebel d5. }
-2... d5 { Greif e4 an, c6 stützt den Bauern. [%cal Gd5e4] [%hint Greife das Zentrum an.] }
-3. Nc3 { Weiß deckt e4 mit dem Springer. }
-3... dxe4 { Tausch im Zentrum, danach entwickelst du leicht. [%hint Schlage auf e4.] }
-4. Nxe4 { Weiß nimmt zurück. Der Springer in der Mitte ist die wichtigste weiße Figur. }
-4... Nd7 { Dein Springer bereitet ...Sgf6 vor, damit ein Springer auf f6 zurücknehmen kann. [%hint Entwickle den Damenspringer.] }
-5. Ng5 { Weiß zielt auf f7 und e6. Spiele jetzt nicht h6, denn Se6! wäre stark. }
-5... Ngf6 { Der Sd7 kann auf f6 zurücknehmen. [%cal Gd7f6] [%hint Entwickle den Königsspringer.] }
-6. Bd3 { Der Läufer schaut nach h7. Vorsicht: Mit Se6 droht Weiß oft ein Opfer. }
-6... e6 { Dein Bauer öffnet den Läufer f8. [%hint Öffne den Läufer f8.] }
-7. N1f3 { Weiß stützt den Sg5 und schaut nach e5. }
-7... Bd6 { Aktiver Läufer mit Blick auf h2. [%cal Gd6h2] [%hint Entwickle den Königsläufer aktiv.] }
-8. Qe2 { Die Dame zielt auf e6, dort könnte Weiß bald opfern. Vertreib den Sg5 jetzt mit h6. [%cal Gh7h6] }
-8... h6 { Dein Bauer vertreibt den Sg5. [%cal Gh6g5] [%hint Greif den Springer mit einem Bauern an.] }
-9. Ne4 { Der Springer geht zurück ins Zentrum. Droht: Sxd6+. [%cal Re4d6] }
-9... Nxe4 { Tausch den Se4, das entlastet dich. [%hint Tausche ab.] }
-10. Qxe4 { Weiß nimmt zurück, die Dame steht aktiv. Dein Springer kann sie bald von f6 aus angreifen. }
-10... Qc7 { Die Dame stützt ...c5 und macht Platz für die lange Rochade. [%cal Gc6c5] [%hint Stell die Dame auf ein ruhiges Feld hinter dem c-Bauern.] }
+1. e4 { Weiß greift d5 und f5 an und öffnet Dame und Läufer. [%cal Re4d5] }
+1... c6 { Warum nicht gleich ...d5? Erst so kann nach exd5 ein Bauer zurücknehmen, und dein Lc8 bleibt frei. [%cal Gc6d5] [%hint Welcher Bauer kann einen Hebel auf d5 stützen, ohne den Läufer c8 einzusperren?] }
+2. d4 { Weiß bekommt das ganze Zentrum geschenkt, wenn du es nicht sofort angreifst. }
+2... d5 { Genau dafür war ...c6 da: Du greifst e4 an und hast d5 gedeckt. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
+3. Nc3 { Weiß deckt e4 und hält die Spannung. }
+3... dxe4 { Jetzt tauschen: Danach bekommt dein Läufer c8 das Feld f5 mit Tempo. [%cal Gc8f5] [%hint Welcher Tausch macht deinem Damenläufer den Weg zu einem Angriff frei?] }
+4. Nxe4 { Weiß nimmt zurück. Du entscheidest, womit du den Springer angreifst. }
+4... Nd7 { Erst ...Sd7: Ein Springer auf f6 kann dann ohne Doppelbauern vom anderen ersetzt werden. [%cal Gd7f6] [%hint Wie bereitest du ...Sf6 vor, ohne Doppelbauern zu riskieren?] }
+( 4... Nf6 { Auch gut: Nach 5.Sxf6+ bekommst du Doppelbauern, aber freies Spiel. } )
+5. Ng5 { Weiß zielt auf f7 und e6, solange deine Figuren noch zu Hause stehen. }
+5... Ngf6 { Jetzt ist die Deckung da, und der Sf6 verstärkt d5 und e4. [%cal Gd7f6] [%hint Welche Figur entwickelst du, die der Sd7 decken kann?] }
+6. Bd3 { Der Läufer zielt auf h7 und macht die Rochade frei. }
+6... e6 { Erst ...e6 öffnet den Lf8. Hier bleibt dein Damenläufer noch hinten, er kommt später. [%hint Wie öffnest du den Königsläufer, damit du rochieren kannst?] }
+( 6... h6?! { 7.Se6 greift Dame und Lf8 an und stört deine Aufstellung. [%cal Rg5e6] } )
+7. N1f3 { Weiß stützt den Sg5 und bereitet die kurze Rochade vor. }
+7... Bd6 { Der Läufer entwickelt sich aktiv mit Blick auf h2. [%cal Gd6h2] [%hint Welches Feld gibt dem Königsläufer die meiste Wirkung?] }
+( 7... h6?! { Zu früh: 8.Sxe6 fxe6 9.Lg6+ hält deinen König in der Mitte. Entwickle erst den Läufer. [%cal Rg5e6] } )
+8. Qe2 { Die Dame zielt auf e6, ein Opfer dort liegt in der Luft. [%cal Re2e6] }
+8... h6 { Genau jetzt: Dein Läufer ist entwickelt, und ein Opfer auf e6 bringt Weiß nichts. [%cal Gh6g5] [%hint Was passiert, wenn du den Sg5 jetzt befragst?] }
+( 8... O-O? { 9.Sxe6 schlägt ein: Nach der Rochade ist dein König noch schwächer. Vertreib den Sg5 mit ...h6. [%cal Rg5e6] } )
+9. Ne4 { Der Springer zieht zurück und greift den Ld6 an. Droht: Sxd6+. [%cal Re4d6] }
+9... Nxe4 { Der Tausch nimmt Weiß den Druck auf d6 und entlastet deine Stellung. [%hint Wie löst du den Angriff auf den Ld6 und machst deine Stellung leichter?] }
+10. Qxe4 { Die Dame steht aktiv, aber angreifbar, denn dein Sd7 kommt nach f6. }
+10... Qc7 { Die Dame stützt ...c5 und macht die lange Rochade möglich. [%cal Gc6c5] [%hint Welcher Zug bereitet den Hebel gegen d4 vor?] }
 *

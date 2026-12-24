@@ -1,22 +1,24 @@
 [Event "Caro-Kann: 2.Sf3 d5 3.d4: Bauer weg"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. Nf3 { Weiß entwickelt und lässt dich in Ruhe d5 spielen. }
-2... d5 { Greif das Zentrum an, c6 stützt den Bauern. [%hint Greif e4 mit dem d-Bauern an.] }
+1. e4 { Weiß greift d5 und f5 an und öffnet Dame und Läufer. [%cal Re4d5] }
+1... c6 { Warum nicht gleich ...d5? Erst so kann nach exd5 ein Bauer zurücknehmen, und dein Lc8 bleibt frei. [%cal Gc6d5] [%hint Welcher Bauer kann einen Hebel auf d5 stützen, ohne den Läufer c8 einzusperren?] }
+2. Nf3 { Weiß will d5 sofort beantworten, ohne sich mit d4 festzulegen. }
+2... d5 { Gleiche Idee wie sonst: Du greifst e4 an, c6 deckt d5. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
 3. d4 { Ungenau: e4 bleibt ungedeckt. [%csl Re4] }
-3... dxe4 { Der Bauer war ungedeckt, und jetzt ist auch der Sf3 angegriffen. [%cal Ge4f3] [%hint Sieh nach, ob e4 gedeckt ist.] }
-4. Ne5 { Der Springer springt zu früh nach e5 und steht dort allein. }
-4... Nd7 { Fordert den starken Springer heraus. [%cal Gd7e5] [%hint Biete den Tausch des Se5 an.] }
-5. Nc3 { Weiß greift e4 an, verliert aber den Se5 durch Tausch. }
-5... Nxe5 { Damit verschwindet der starke Springer. [%hint Tausche den Springer in der Mitte.] }
-6. dxe5 { Weiß nimmt zurück. Droht: Dxd8+ mit Verlust deiner Rochade, darum tauschst du selbst. [%cal Rd1d8] }
-6... Qxd1+ { Ohne Damen zählt dein Mehrbauer. [%hint Tausche die wichtigste Figur.] }
-7. Nxd1 { Weiß nimmt zurück. Dein Mehrbauer e4 bleibt durch Lf5 gedeckt. }
-7... Bf5 { Dein Läufer deckt e4. [%cal Gf5e4] [%hint Decke den Mehrbauern mit dem Damenläufer.] }
+3... dxe4 { Nimm ihn und greif gleich den Sf3 an. [%cal Ge4f3] [%hint Welcher Bauer ist ungedeckt?] }
+( 3... e6? { Damit verschenkst du die Chance auf den Bauern e4. Nimm ihn sofort. } )
+4. Ne5 { Der Springer springt früh nach e5 und steht allein. }
+4... Nd7 { Fordert ihn heraus: Tausch hilft dir, denn du hast einen Bauern mehr. [%cal Gd7e5] [%hint Welche Figur fordert den Se5 heraus?] }
+( 4... Nf6?! { Dann kann der Se5 bleiben, und Weiß bekommt Spiel. Fordere ihn mit ...Sd7. } )
+5. Nc3 { Weiß greift e4 an, gibt aber den Se5 preis. }
+5... Nxe5 { Der starke Springer verschwindet. [%hint Was tauschst du weg?] }
+6. dxe5 { Jetzt droht Dxd8+. [%cal Rd1d8] }
+6... Qxd1+ { Ohne Damen zählt der Mehrbauer, und Weiß hat keinen Angriff. [%hint Welcher Tausch macht deinen Bauern wertvoll?] }
+7. Nxd1 { Weiß nimmt zurück. }
+7... Bf5 { Der Läufer deckt e4 und ist vor ...e6 heraus. [%cal Gf5e4] [%hint Wie deckst du den Mehrbauern?] }
 8. Ne3 { Weiß greift den Läufer an. Droht: Sxf5. [%cal Re3f5] }
-8... Bg6 { Der Läufer weicht dem Springer aus und deckt e4 weiter. [%cal Gg6e4] [%hint Zieh den Läufer zurück und decke e4 weiter.] }
-9. Bc4 { Weiß entwickelt gegen f7. Mit e6 schließt du die Diagonale. }
-9... e6 { Ein Bauer mehr und keine Schwächen. [%cal Ge6d5] [%hint Nimm dem Läufer c4 die Sicht auf f7.] }
+8... Bg6 { Er deckt e4 weiter. [%cal Gg6e4] [%hint Wohin weicht er aus und deckt e4 weiter?] }
+9. Bc4 { Der Läufer zielt auf f7. }
+9... e6 { Die Diagonale ist zu, dein Bauer mehr bleibt. [%cal Ge6d5] [%hint Wie sperrst du dem Lc4 die Sicht auf f7?] }
 *

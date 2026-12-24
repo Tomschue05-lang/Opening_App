@@ -1,24 +1,26 @@
+[Event "?"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. d4 { Weiß besetzt das ganze Zentrum und lässt dir den Hebel d5. }
-2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
-3. e5 { Weiß schließt die Mitte. Dein Läufer kommt vor e6 heraus. }
-3... Bf5 { Der Läufer kommt vor ...e6 heraus. [%cal Gf5c2] [%hint Bring den Damenläufer heraus, bevor du den e-Bauern ziehst.] }
-4. f4 { Weiß holt noch mehr Raum, b2 und d4 werden empfindlich. }
-4... e6 { Dein Bauer stützt d5. Der Damenläufer ist schon draußen. [%hint Stütze d5 und öffne den Läufer f8.] }
-5. Nf3 { Weiß entwickelt und deckt d4. Genau diesen Bauern greifst du jetzt an. }
-5... c5 { Greif d4 an: Auf ihn stützt sich der Bauer e5. [%cal Gc5d4] [%hint Greif d4 mit einem Bauern an.] }
-6. Be3 { Weiß stellt sich deinem c5 entgegen. Der Bauer b2 ist jetzt ohne Schutz. Droht: dxc5. [%cal Rd4c5] }
-6... Qb6 { Die Dame greift b2 an und drückt auf d4. [%cal Gb6b2,Gc5d4] [%hint Stell die Dame so, dass sie b2 angreift.] }
-7. Qd2 { Ein Fehler: Die Dame deckt b2 nicht, c2 steht dazwischen. [%cal Rb6b2] }
-7... Qxb2 { Nimm den Bauern, jetzt hängt auch der Ta1. [%cal Gb2a1] [%hint Schnapp dir den ungedeckten Bauern.] }
-8. Qc3 { Weiß muss den Damentausch anbieten, um a1 zu retten. }
-8... Qxc3+ { Tausch die Damen: Mit Bauer mehr ist das Endspiel leicht. [%hint Tausche die Damen mit Schach.] }
-( 8... Qb6?? { 9.dxc5 greift deine Dame an, und Weiß gewinnt Zeit. Nimm die Dame mit 8...Dxc3+. [%cal Rd4c5] } )
-9. Nxc3 { Weiß nimmt zurück und verliert keinen weiteren Bauern sofort. Droht: dxc5. [%cal Rd4c5] }
-9... c4 { Der Bauer nimmt Weiß die Felder b3 und d3. [%cal Gc4d3,Gc4b3] [%hint Schieb den c-Bauern vor und nimm Raum.] }
-10. Rb1 { Weiß greift b7 an. Droht: Txb7. Mit b6 ist das erledigt. [%cal Rb1b7] }
-10... b6 { Auf b7 stand er ungedeckt, auf b6 deckt ihn der a-Bauer. [%cal Ga7b6] [%hint Stell den angegriffenen Bauern dorthin, wo ihn ein anderer deckt.] }
+1. e4 { Weiß greift d5 und f5 an und öffnet Dame und Läufer. [%cal Re4d5] }
+1... c6 { Warum nicht gleich ...d5? Erst so kann nach exd5 ein Bauer zurücknehmen, und dein Lc8 bleibt frei. [%cal Gc6d5] [%hint Welcher Bauer kann einen Hebel auf d5 stützen, ohne den Läufer c8 einzusperren?] }
+2. d4 { Weiß bekommt das ganze Zentrum geschenkt, wenn du es nicht sofort angreifst. }
+2... d5 { Genau dafür war ...c6 da: Du greifst e4 an und hast d5 gedeckt. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
+3. e5 { Weiß schließt die Mitte und nimmt Raum. Sein Schwachpunkt wird d4, die Basis der Kette. [%cal Rd4e5] }
+3... Bf5 { Jetzt oder nie: Nach ...e6 bliebe der Läufer hinter den eigenen Bauern. [%cal Gc8f5] [%hint Welche Figur würde nach ...e6 eingesperrt?] }
+( 3... c5 { Auch gut: sofort gegen d4. Hier kommt zuerst der Läufer heraus. } )
+4. f4 { Weiß holt mehr Raum, aber b2 und d4 werden empfindlich. }
+4... e6 { Der Läufer ist draußen, ...e6 stützt d5. [%hint Was darf jetzt ziehen, ohne eine Figur einzusperren?] }
+5. Nf3 { Weiß deckt d4. }
+5... c5 { Genau diese Basis greifst du an: d4 stützt e5. [%cal Gc5d4] [%hint Auf welchen Bauern stützt sich e5?] }
+6. Be3 { Weiß stützt d4, aber b2 ist jetzt ohne Schutz. [%cal Rd4c5] }
+6... Qb6 { Die Dame greift b2 an und drückt auf d4. [%cal Gb6b2,Gc5d4] [%hint Welche Schwäche hat Be3 hinterlassen?] }
+7. Qd2 { Ein Fehler: Die Dame deckt b2 nicht, c2 steht dazwischen. [%cal Gb6b2] }
+7... Qxb2 { Nimm den Bauern, gleich hängt a1. [%cal Gb2a1] [%hint Welcher Bauer ist jetzt ungedeckt?] }
+8. Qc3 { Weiß muss den Tausch anbieten, um a1 zu retten. }
+8... Qxc3+ { Damen weg: Mit dem Mehrbauern ist das Endspiel leicht. [%hint Was macht deinen Bauern wertvoll?] }
+( 8... Qb6? { 9.dxc5 greift deine Dame an, und Weiß gewinnt Zeit. Tausche die Damen. [%cal Rd4c5] } )
+9. Nxc3 { Weiß will mit dxc5 zurückschlagen. [%cal Rd4c5] }
+9... c4 { Der Bauer bleibt und nimmt Weiß b3 und d3. [%cal Gc4b3,Gc4d3] [%hint Wie behältst du den c-Bauern und nimmst Felder?] }
+10. Rb1 { Weiß greift b7 an. [%cal Rb1b7] }
+10... b6 { Auf b6 deckt ihn der a-Bauer, auf b7 wäre er ungedeckt. [%cal Ga7b6] [%hint Wo steht der Bauer gedeckt?] }
 *

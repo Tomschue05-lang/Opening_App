@@ -1,25 +1,25 @@
 [Event "Caro-Kann: 2.Sf3 d5 3.e5: Läufer raus"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. Nf3 { Weiß entwickelt und lässt dich in Ruhe d5 spielen. }
-2... d5 { Greif das Zentrum an, c6 stützt den Bauern. [%hint Greif e4 mit dem d-Bauern an.] }
-3. e5 { Weiß schließt das Zentrum und nimmt Raum, ohne d4 zu spielen. }
-3... Bf5 { Erst der Läufer, dann ...e6: So bleibt er nicht eingesperrt. [%cal Gf5c2] [%hint Bring den Damenläufer heraus, bevor du den e-Bauern ziehst.] }
-4. d4 { Weiß stützt e5. Es ist jetzt die normale Vorstoßvariante. }
-4... e6 { Dein Bauer stützt d5. Der Damenläufer ist schon draußen, er wird nicht eingesperrt. [%hint Stütze d5 und öffne den Läufer f8.] }
-5. Bd3 { Weiß bietet den Läufertausch an. Das ist dir recht. }
-5... Bxd3 { Der Tausch hilft dir, du hast weniger Platz. [%hint Tausche die Läufer.] }
-6. Qxd3 { Weiß nimmt zurück. Du greifst mit c5 sofort d4 an. }
-6... c5 { Greif d4 an: Auf ihn stützt sich der Bauer e5. [%cal Gc5d4] [%hint Greif d4 mit einem Bauern an.] }
+1. e4 { Weiß greift d5 und f5 an und öffnet Dame und Läufer. [%cal Re4d5] }
+1... c6 { Warum nicht gleich ...d5? Erst so kann nach exd5 ein Bauer zurücknehmen, und dein Lc8 bleibt frei. [%cal Gc6d5] [%hint Welcher Bauer kann einen Hebel auf d5 stützen, ohne den Läufer c8 einzusperren?] }
+2. Nf3 { Weiß will d5 sofort beantworten, ohne sich mit d4 festzulegen. }
+2... d5 { Gleiche Idee wie sonst: Du greifst e4 an, c6 deckt d5. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
+3. e5 { Weiß schiebt vor, ohne d4 zu spielen. }
+3... Bf5 { Wie im Vorstoß: Erst der Läufer, dann ...e6. [%cal Gf5c2] [%hint Welche Figur würde nach ...e6 eingesperrt?] }
+4. d4 { Die normale Vorstoßstellung entsteht. }
+4... e6 { Der Läufer ist draußen, jetzt stützt ...e6 d5. [%hint Was darf jetzt ziehen, ohne eine Figur einzusperren?] }
+5. Bd3 { Weiß bietet den Tausch an. }
+5... Bxd3 { Du hast weniger Platz, jeder Tausch macht es dir leichter. [%hint Warum hilft dir dieser Tausch?] }
+6. Qxd3 { Weiß nimmt zurück. Jetzt greifst du die Basis an. }
+6... c5 { d4 stützt e5: Genau dort ziehst du den Hebel. [%cal Gc5d4] [%hint Auf welchen Bauern stützt sich e5?] }
 ( 6... Qa5+ { Auch gut: Nach 7.Ld2 Da6 tauschst du die Damen, oder Weiß weicht aus. [%cal Ga6d3] } )
 7. c3 { Weiß stützt d4. }
-7... Nc6 { Dein Springer ist der zweite Angreifer auf d4. [%cal Gc6d4] [%hint Erhöhe den Druck auf d4 mit dem Damenspringer.] }
-8. O-O { Weiß ist sicher. Dein Turm geht auf die c-Linie, die sich bald öffnet. }
-8... Rc8 { Der Turm wartet darauf, dass die c-Linie aufgeht. [%hint Stell einen Turm hinter deinen c-Bauern.] }
-9. Be3 { Weiß deckt d4 noch einmal. Droht: dxc5. [%cal Rd4c5] }
-9... cxd4 { Jetzt geht die c-Linie auf. [%hint Löse die Spannung in der Mitte.] }
-10. cxd4 { Weiß nimmt zurück. Der Bauer d4 bleibt dein Ziel. }
-10... Nge7 { Von hier geht es nach f5, gegen d4. [%cal Ge7f5] [%hint Entwickle den zweiten Springer.] }
+7... Nc6 { Ein zweiter Angreifer auf d4, damit Weiß nicht nur c3 braucht. [%cal Gc6d4] [%hint Welche Figur verstärkt den Druck auf d4?] }
+8. O-O { Weiß rochiert. }
+8... Rc8 { Der Turm kommt auf die c-Linie, die bald aufgeht. [%cal Gc8c2] [%hint Welche Linie öffnet sich beim Tausch auf d4?] }
+9. Be3 { Weiß deckt d4 erneut. Droht: dxc5. [%cal Rd4c5] }
+9... cxd4 { Jetzt tauschen: Die c-Linie geht auf, und dein Turm steht schon dort. [%cal Gc8c1] [%hint Wie öffnest du die Linie für deinen Turm?] }
+10. cxd4 { Weiß nimmt zurück, d4 muss gedeckt bleiben. }
+10... Nge7 { Von hier geht der Springer nach f5 gegen d4. [%cal Ge7f5] [%hint Welche Figur fehlt noch gegen d4?] }
 *

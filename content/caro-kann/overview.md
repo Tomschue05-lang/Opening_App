@@ -1,71 +1,86 @@
-> Erst ...c6, dann ...d5: ein solides Zentrum wie im Französischen, aber dein weißfeldriger Läufer kommt vor ...e6 heraus.
+> ...c6 stützt ...d5, der Damenläufer kommt möglichst vor ...e6 heraus, dann kommt der Hebel gegen d4.
 
-## Die Idee
-Nach 3.Sc3 dxe4 4.Sxe4 entwickelst du den Läufer nach f5. Erst danach folgt ...e6. So bleibt kein Läufer eingesperrt. Dann kommen ...Sd7, ...Sgf6, der Königsläufer und die Rochade, und mit ...c5 greifst du d4 an.
+## Der rote Faden
+Du greifst e4 mit ...d5 an und hast den Bauern gedeckt. Danach bleibt dein Damenläufer frei, anders als im Französischen.
+
+```brett
+züge: 1.e4 c6 2.d4 d5
+pfeile: [%cal Gd5e4,Gc6d5]
+seite: schwarz
+text: c6 deckt d5, und der Lc8 hat noch seinen Weg.
+```
+
+## Schritt 1: Läufer vor ...e6
+Nach 3.Sc3 dxe4 4.Sxe4 kommt ...Lf5 mit Angriff auf den Springer. Nach ...e6 wäre der Läufer eingesperrt.
 
 ```brett
 züge: 1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Bf5
 pfeile: [%cal Gf5e4,Rh2h4] [%csl Yf5]
 seite: schwarz
-text: Klassische Variante: Der Läufer kommt mit Tempo heraus. Weiß jagt ihn später mit h4-h5.
+text: Weiß jagt den Läufer bald mit h4. Halte ihm h7 frei.
 ```
 
-## Bauernhebel
-- **...c5** gegen d4: dein wichtigster Bruch.
-- **...f6** gegen e5: wenn d4 zu fest steht.
-- **...e5**: in offenen Linien, wenn Weiß das Feld nicht genug bewacht.
-
-## Vorstoß: dein Fahrplan
-1. **...Lf5**: raus, bevor ...e6 ihn einsperrt.
-2. **...e6**: stützt d5.
-3. **...c5**: greift d4 an, denn d4 stützt e5.
-
-Der Sg8 geht über e7 nach f5 oder c6, auf f6 würde ihn e5 schlagen.
-
-**Im Mittelspiel** richtest du alles auf d4: Bauer c5, Springer c6 und f5, Dame b6. Dann rochierst du und stellst einen Turm auf die c-Linie.
-
-- **4.Ld3**: tauschen, er wäre der beste weiße Angreifer.
-- **4.g4**: Läufer nach d7. Der weiße Königsflügel ist gelockert, also öffne mit ...c5 die Mitte.
-- **4.Sc3 e6 5.g4**: ...Lg6 und ...c5. Gegen h4 hilft ...h5, sonst wird der Läufer gefangen.
-- **4.h4**: ...h5. Das gewohnte 4...e6?? verliert den Läufer, siehe unten.
-- **4.f4**: ...c5 und ...Db6 gegen b2 und d4.
-- **4.Le3**: d4 steht fest, also ...f6 gegen e5.
+## Schritt 2: Der Hebel ...c5
+Steht der Läufer draußen, stützt ...e6 d5. Dann greift ...c5 die Basis d4 an, im Vorstoß sofort.
 
 ```brett
 züge: 1.e4 c6 2.d4 d5 3.e5 Bf5 4.Nf3 e6 5.Be2
-pfeile: [%cal Gc6c5,Gf7f6,Rh2h4] [%csl Yd4]
+pfeile: [%cal Gc6c5] [%csl Yd4]
 seite: schwarz
-text: Vorstoßvariante: Läufer draußen, dann ...c5 gegen die Basis d4.
+text: d4 stützt e5: Fällt d4, wackelt die ganze Kette.
 ```
+
+## Was, wenn du ...e6 zu früh spielst?
+Nach 4.h4 e6?? folgen g4, f3 und h5, und dein Läufer hat kein Feld mehr. Spiel zuerst ...h5.
 
 ```brett
 züge: 1.e4 c6 2.d4 d5 3.e5 Bf5 4.h4 e6 5.g4 Be4 6.f3 Bg6 7.h5
 pfeile: [%cal Rh5g6] [%csl Rg6]
 seite: schwarz
-text: So geht es nach 4.h4 e6?? schief: g4, f3 und h5 jagen den Läufer, bis er kein Feld mehr hat.
+text: Der Läufer ist gefangen.
 ```
 
-## Abtausch-Struktur
-Nach 3.exd5 cxd5 gehören die Springer nach c6 und f6, der Damenläufer vor ...e6 nach g4 oder f5, der andere nach d6. Die Türme kommen nach c8 oder b8, gute Springerfelder sind e4 und c4.
+## Was, wenn Weiß am Flügel stürmt?
+Nach 5.g4 antwortest du mit ...Lg6 und dann ...c5 gegen die Mitte. Gegen h4 hilft ...h5.
 
-**Minoritätsangriff:** Mit ...b5 und ...b4 greifst du die drei weißen Bauern am Damenflügel an. Nach dem Tausch auf c3 bleibt dort ein schwacher Bauer, den du belagerst.
+```brett
+züge: 1.e4 c6 2.d4 d5 3.e5 Bf5 4.Nc3 e6 5.g4 Bg6 6.Nge2
+pfeile: [%cal Gc6c5]
+seite: schwarz
+text: Ein Flügelangriff verträgt keinen Schlag in der Mitte.
+```
+
+## Wann gilt die Ausnahme?
+Im Panow, in der Fantasy und bei Karpow (4...Sd7) kommt ...e6 zuerst. Dafür entwickelt sich der Königsläufer aktiv, etwa nach b4 oder d6.
+
+```brett
+züge: 1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4 Nf6 5.Nc3 e6 6.Nf3 Bb4
+pfeile: [%cal Gb4c3,Gf6d5]
+seite: schwarz
+text: Der Lb4 fesselt den Angreifer von d5.
+```
+
+## Welcher Plan wann?
+- **e5 im Vorstoß:** ...c5 gegen d4, bei 4.Le3 auch ...f6 gegen e5.
+- **Tausch auf d5:** c-Linie, Springer nach c6 und f6, später ...b5-b4.
+- **Weiß weicht ab:** ...d5 spielen und prüfen, ob e4 gedeckt ist.
 
 ```brett
 züge: 1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 Bg4 7.Qb3 Qd7 8.Nd2 e6 9.Ngf3 Bxf3 10.Nxf3 Bd6 11.Bxd6 Qxd6 12.O-O O-O
 pfeile: [%cal Gb7b5,Gf6e4,Gc6a5]
-text: Abtausch: ...b5-b4 am Damenflügel, die Springer streben nach e4 und c4.
 seite: schwarz
+text: Abtausch: ...b5-b4 greift die weißen Bauern am Damenflügel an.
 ```
 
-## Wenn Weiß vom Buch abweicht
-- Spiel fast immer ...d5 und schau, ob e4 gedeckt ist: Sonst nimm den Bauern.
-- Nach dem Tausch auf d5: erst Springer, dann Damenläufer, dann ...e6.
-- Gambit mit f3: e4 stützen, nicht auf f3 nehmen. Weiß will offene Linien.
-- Kommt eine weiße Figur früh, entwickle dich mit Angriff darauf und schau, ob sie gedeckt ist.
+## Was der Gegner will
+Weiß jagt deinen Lf5 mit g4 oder h4, nimmt mit e5 Raum oder opfert auf e6. Rette zuerst den Läufer.
 
-## Wichtige Felder
-- **d5**: Fundament deiner Stellung.
-- **e4** im Abtausch und **f5** im Vorstoß: deine Springerfelder.
+```brett
+züge: 1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Bf5 5.Ng3 Bg6 6.h4
+pfeile: [%cal Rh4h5,Gh7h6] [%csl Yh7]
+seite: schwarz
+text: ...h6 schafft das Fluchtfeld h7.
+```
 
 ## Langfristige Chancen
 - Wenig Schwächen, gute Endspiele.

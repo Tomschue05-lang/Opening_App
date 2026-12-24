@@ -1,22 +1,24 @@
 [Event "Caro-Kann: 4.Sc3 5.Sf3: ohne g4"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. d4 { Weiß besetzt das ganze Zentrum und lässt dir den Hebel d5. }
-2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
-3. e5 { Weiß schließt die Mitte. Dein Läufer kommt vor e6 heraus. }
-3... Bf5 { Der Läufer kommt vor ...e6 heraus. [%cal Gf5c2] [%hint Bring den Damenläufer heraus, bevor du den e-Bauern ziehst.] }
-4. Nc3 { Weiß deckt nichts Wichtiges. Schau auf die Diagonale d8-g5 deiner Dame. }
-4... e6 { Dein Bauer stützt d5. Der Damenläufer ist schon draußen. [%hint Stütze d5 und öffne den Läufer f8.] }
-5. Nf3 { Ohne g4 bleibt es ruhig. Die Stellung entsteht auch über 4.Sf3 e6 5.Sc3. }
-5... Ne7 { Über e7 kommt der Springer nach g6 oder f5. [%cal Ge7f5] [%hint Entwickle den Königsspringer hinter den e-Bauern.] }
-6. Be2 { Weiß spielt ruhig und will rochieren. }
-6... Nd7 { Der zweite Springer bereitet ...c5 vor. [%cal Gd7c5] [%hint Entwickle den Damenspringer so, dass er c5 stützt.] }
-7. O-O { Weiß ist sicher. Mit h6 gibst du dem Läufer ein Fluchtfeld auf h7. }
-7... h6 { Dein Läufer bekommt das Rückzugsfeld h7. [%csl Gh7] [%hint Schaff dem Läufer ein Rückzugsfeld.] }
-8. Nh4 { Weiß will deinen Läufer tauschen. }
-8... Bh7 { Du behältst den starken Läufer. [%hint Zieh den Läufer zurück.] }
-9. f4 { Weiß stützt e5 und plant f5. Du hältst mit c5 gegen die Mitte. }
-9... c5 { Jetzt der Bruch gegen d4, bevor f5 kommt. [%cal Gc5d4] [%hint Greif d4 mit einem Bauern an.] }
+1. e4 { Weiß greift d5 und f5 an und öffnet Dame und Läufer. [%cal Re4d5] }
+1... c6 { Warum nicht gleich ...d5? Erst so kann nach exd5 ein Bauer zurücknehmen, und dein Lc8 bleibt frei. [%cal Gc6d5] [%hint Welcher Bauer kann einen Hebel auf d5 stützen, ohne den Läufer c8 einzusperren?] }
+2. d4 { Weiß bekommt das ganze Zentrum geschenkt, wenn du es nicht sofort angreifst. }
+2... d5 { Genau dafür war ...c6 da: Du greifst e4 an und hast d5 gedeckt. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
+3. e5 { Weiß schließt die Mitte und nimmt Raum. Sein Schwachpunkt wird d4, die Basis der Kette. [%cal Rd4e5] }
+3... Bf5 { Jetzt oder nie: Nach ...e6 bliebe der Läufer hinter den eigenen Bauern. [%cal Gc8f5] [%hint Welche Figur würde nach ...e6 eingesperrt?] }
+( 3... c5 { Auch gut: sofort gegen d4. Hier kommt zuerst der Läufer heraus. } )
+4. Nc3 { Weiß entwickelt und bereitet g4 vor. }
+4... e6 { Der Läufer ist draußen, jetzt stützt ...e6 d5. [%hint Was darf jetzt ziehen, ohne eine Figur einzusperren?] }
+5. Nf3 { Ohne g4 bleibt es ruhig. Die Stellung entsteht auch über 4.Sf3. }
+5... Ne7 { f6 gehört dem Bauern e5, also geht der Springer über e7 nach f5 oder g6. [%cal Ge7f5,Re5f6] [%hint Warum nicht ...Sf6, und wohin stattdessen?] }
+6. Be2 { Weiß rochiert bald. }
+6... Nd7 { Der zweite Springer stützt den Hebel ...c5. [%cal Gd7c5] [%hint Welche Figur hilft deinem Hebel gegen d4?] }
+( 6... c5?! { 7.dxc5 gewinnt Zeit und einen Bauern. Bereite ...c5 mit ...Sd7 vor. [%cal Rd4c5] } )
+7. O-O { Weiß will Sh4 oder f4 spielen. }
+7... h6 { Der Läufer bekommt h7, bevor Sh4 ihn jagt. [%csl Gh7] [%hint Was braucht der Läufer, bevor Weiß ihn jagt?] }
+8. Nh4 { Weiß will den Läufer tauschen. }
+8... Bh7 { Genau dafür war ...h6 da. Du behältst den guten Läufer. [%hint Wohin weichst du aus, ohne zu tauschen?] }
+9. f4 { Weiß stützt e5 und plant f5 gegen e6. [%cal Rf4f5] }
+9... c5 { Jetzt der Hebel, bevor f5 kommt. Er greift die Basis d4 an. [%cal Gc5d4] [%hint Wo schlägst du zurück, bevor f5 Linien öffnet?] }
 *

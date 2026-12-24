@@ -1,25 +1,25 @@
 [Event "Caro-Kann: 2.d3: ruhiger Aufbau"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. d3 { Weiß stützt e4 und spielt ruhig. Du darfst die ganze Mitte nehmen. }
-2... d5 { Greif das Zentrum an, c6 stützt den Bauern. [%hint Greif e4 mit dem d-Bauern an.] }
-3. Nd2 { Weiß deckt e4 und hält die Dame vom Tausch fern. }
-3... e5 { Weiß greift die Mitte nicht an, also nimm sie ganz. [%cal Ge5d4] [%hint Besetze die Mitte mit einem zweiten Bauern.] }
-4. Ngf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
-4... Bd6 { Dein Läufer deckt e5. [%cal Gd6e5] [%hint Decke e5 mit dem Läufer.] }
-( 4... d4? { 5.Sxe5 nimmt den Bauern, den niemand deckt. Decke ihn mit 4...Ld6. [%cal Rf3e5] } )
-5. g3 { Weiß bringt den Läufer nach g2, wie beim Königsindischen Angriff. }
-5... Nf6 { Dein Springer drückt auf e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer gegen e4.] }
-6. Bg2 { Der Läufer steht auf der langen Diagonale. Zieht der Sf3 weg, wirkt er auf e4. [%cal Rg2e4] }
-6... O-O { Der König ist sicher, bevor die Mitte aufgeht. [%hint Bring den König in Sicherheit.] }
-7. O-O { Weiß ist sicher. Du hast mehr Raum in der Mitte. }
-7... Re8 { Der Turm stützt deinen e-Bauern. [%cal Ge8e5] [%hint Stell den Turm hinter deinen e-Bauern.] }
-8. Re1 { Weiß stützt e4 und will d4 spielen. }
-8... Nbd7 { Dein Springer stützt e5 noch einmal und will nach c5. [%cal Gd7c5] [%hint Entwickle den Damenspringer und stütze die Mitte.] }
-9. c3 { Weiß nimmt deinem Springer d4 und plant b4. Mit a5 hältst du das auf. }
-9... a5 { Du sicherst dir Platz am Damenflügel. [%cal Ga5a4] [%hint Gewinne Raum am Damenflügel.] }
-10. a4 { Weiß verhindert b5. Dein Springer bekommt dafür c5. }
-10... Nc5 { Dank a5 kann b4 ihn nicht verjagen. Er drückt auf e4 und d3. [%cal Gc5e4,Gc5d3] [%hint Bring den Springer von d7 auf ein aktives Feld.] }
+1. e4 { Weiß greift d5 und f5 an und öffnet Dame und Läufer. [%cal Re4d5] }
+1... c6 { Warum nicht gleich ...d5? Erst so kann nach exd5 ein Bauer zurücknehmen, und dein Lc8 bleibt frei. [%cal Gc6d5] [%hint Welcher Bauer kann einen Hebel auf d5 stützen, ohne den Läufer c8 einzusperren?] }
+2. d3 { Weiß deckt e4 ruhig. Du darfst die Mitte nehmen. }
+2... d5 { Greif zu: c6 stützt d5. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
+3. Nd2 { Weiß deckt e4 und will keinen Damentausch. }
+3... e5 { Weiß greift deine Mitte nicht an, also nimm sie ganz. [%cal Ge5d4] [%hint Was darfst du, wenn Weiß nicht drückt?] }
+4. Ngf3 { Droht: Sxe5. [%cal Rf3e5] }
+4... Bd6 { Der Läufer deckt e5 und bringt den König zur Rochade. [%cal Gd6e5] [%hint Wie deckst du e5 und entwickelst?] }
+( 4... d4?? { 5.Sxe5 nimmt den Bauern, den niemand deckt. Deck ihn mit ...Ld6. [%cal Rf3e5] } )
+5. g3 { Weiß will den Läufer nach g2 stellen. }
+5... Nf6 { Entwickeln gegen e4. [%cal Gf6e4] [%hint Welche Figur greift e4 an?] }
+6. Bg2 { Der Läufer wartet auf der langen Diagonale. }
+6... O-O { Erst den König sichern, bevor sich die Mitte öffnet. [%hint Was braucht dein König, bevor es losgeht?] }
+7. O-O { Weiß rochiert. }
+7... Re8 { Der Turm stützt e5 und wirkt später auf der e-Linie. [%cal Ge8e5] [%hint Welcher Turm stützt deinen e-Bauern?] }
+8. Re1 { Weiß stützt e4 und will d4. }
+8... Nbd7 { Der Springer stützt e5 und will nach c5. [%cal Gd7c5] [%hint Welche Figur will nach c5?] }
+9. c3 { Weiß will b4 spielen. }
+9... a5 { Das stoppt b4 und sichert das Feld c5 für deinen Springer. [%cal Ga5b4] [%hint Wie verhinderst du b4?] }
+10. a4 { Weiß hält deinen a-Bauern auf, und b4 ist jetzt unmöglich. }
+10... Nc5 { Ohne b4 kann ihn niemand vertreiben. Er drückt auf e4 und d3. [%cal Gc5e4,Gc5d3] [%hint Wohin will dein Springer, nun da b4 weg ist?] }
 *

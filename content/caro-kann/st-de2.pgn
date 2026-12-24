@@ -1,19 +1,20 @@
+[Event "?"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. d4 { Weiß besetzt das ganze Zentrum und lässt dir den Hebel d5. }
-2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
-3. Nc3 { Weiß deckt e4 mit dem Springer. }
-3... dxe4 { Tausch im Zentrum, dann kommt der Läufer heraus. [%hint Schlag auf e4.] }
-4. Bc4 { Weiß zielt auf f7. Droht: Sxe4. }
-4... Nf6 { Dein Springer deckt e4 und entwickelt. [%cal Gf6e4] [%hint Verteidige e4 mit dem Königsspringer.] }
-5. Qe2 { Ungenau: Die Dame verlässt die Deckung von d4. [%cal Rd8d4] }
-5... Qxd4 { d4 ist ungedeckt, nimm ihn. [%hint Schnapp dir den ungedeckten Bauern.] }
-6. Nxe4 { Ein grober Fehler: e4 wird doppelt angegriffen und nur einmal gedeckt. [%cal Rd4e4,Rf6e4] }
-6... Qxe4 { Nimm mit der Dame, der Sf6 deckt sie. [%cal Gf6e4] [%hint Schlag den Springer mit der stärksten Figur.] }
-7. Be3 { Weiß meidet den Damentausch, denn ihm fehlt eine Figur. }
-7... Be6 { Der Läufer tauscht den Lc4, dann ist nichts mehr los. [%cal Ge6c4] [%hint Biete dem weißen Läufer den Tausch an.] }
-8. Bxe6 { Weiß tauscht die Läufer. Nimm mit der Dame zurück, dann hast du eine Figur mehr. [%csl Re6] }
-8... Qxe6 { Figur mehr, jetzt nur noch ruhig entwickeln. [%hint Nimm den Läufer zurück.] }
+1. e4 { Weiß greift d5 und f5 an und öffnet Dame und Läufer. [%cal Re4d5] }
+1... c6 { Warum nicht gleich ...d5? Erst so kann nach exd5 ein Bauer zurücknehmen, und dein Lc8 bleibt frei. [%cal Gc6d5] [%hint Welcher Bauer kann einen Hebel auf d5 stützen, ohne den Läufer c8 einzusperren?] }
+2. d4 { Weiß bekommt das ganze Zentrum geschenkt, wenn du es nicht sofort angreifst. }
+2... d5 { Genau dafür war ...c6 da: Du greifst e4 an und hast d5 gedeckt. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
+3. Nc3 { Weiß deckt e4 und hält die Spannung. }
+3... dxe4 { Jetzt tauschen: Danach bekommt dein Läufer c8 das Feld f5 mit Tempo. [%cal Gc8f5] [%hint Welcher Tausch macht deinem Damenläufer den Weg zu einem Angriff frei?] }
+4. Bc4 { Weiß opfert den Bauern vorerst und will schnell angreifen. }
+4... Nf6 { Deck e4 und entwickle, statt gierig zu sein. [%cal Gf6e4] [%hint Wie deckst du den Mehrbauern und entwickelst dabei?] }
+5. Qe2 { Ungenau: Die Dame verlässt die Deckung von d4. [%cal Gd8d4] }
+5... Qxd4 { d4 ist ungedeckt, nimm ihn. [%hint Welcher Bauer steht jetzt ungedeckt?] }
+6. Nxe4 { Ein grober Fehler: e4 wird doppelt angegriffen und nur einmal gedeckt. [%cal Rf6e4] }
+6... Qxe4 { Die Dame nimmt, der Sf6 deckt sie. [%cal Gf6e4] [%hint Welche Figur nimmt auf e4 und wird dabei gedeckt?] }
+7. Be3 { Weiß meidet den Damentausch, ihm fehlt eine Figur. }
+7... Be6 { Tausch den Lc4, dann ist nichts mehr los. [%cal Ge6c4] [%hint Wie nimmst du Weiß den letzten aktiven Läufer?] }
+8. Bxe6 { Weiß tauscht. }
+8... Qxe6 { Figur mehr. Nun rochierst du lang und tauschst weiter. [%hint Wie holst du den Läufer zurück?] }
 *

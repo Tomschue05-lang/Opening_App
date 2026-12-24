@@ -1,24 +1,25 @@
 [Event "Caro-Kann: 2.e5: Übergang in den Vorstoß"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. e5 { Weiß rückt sofort vor. Dein d5 kommt trotzdem, und dein Lc8 kommt vor e6 heraus. }
-2... d5 { Setz dich in die Mitte, e5 kommt nicht weiter. [%hint Zieh den d-Bauern zwei Felder.] }
-3. d4 { Weiß stützt e5. Es entsteht die Vorstoßvariante. }
-3... Bf5 { Jetzt ist es die Vorstoßvariante. [%cal Gf5c2] [%hint Bring den Damenläufer heraus, bevor du den e-Bauern ziehst.] }
-4. Nf3 { Der ruhige Short-Aufbau: Weiß will einfach entwickeln und rochieren. }
-4... e6 { Dein Bauer stützt d5. Der Damenläufer ist schon draußen, er wird nicht eingesperrt. [%hint Stütze d5 und öffne den Läufer f8.] }
-5. Be2 { Weiß macht die Rochade frei. Es droht nichts, du kannst c5 spielen. }
-5... c5 { Greif d4 an: Auf ihn stützt sich der Bauer e5. [%cal Gc5d4] [%hint Greif d4 mit einem Bauern an.] }
-6. O-O { Weiß ist sicher und lässt die Mitte offen. }
-6... Nc6 { Dein Springer ist der zweite Angreifer auf d4. [%cal Gc6d4] [%hint Erhöhe den Druck auf d4.] }
-7. c3 { Weiß stützt d4. Du tauschst dort, um ein Ziel zu bekommen. }
-7... cxd4 { Dein Bauer öffnet die c-Linie für deinen Turm. [%hint Löse die Spannung in der Mitte.] }
-8. cxd4 { Weiß nimmt zurück. Der Bauer d4 muss jetzt immer gedeckt werden. }
-8... Nge7 { Über e7, denn f6 bewacht der Bauer e5. [%cal Re5f6] [%hint Entwickle den zweiten Springer.] }
+1. e4 { Weiß greift d5 und f5 an und öffnet Dame und Läufer. [%cal Re4d5] }
+1... c6 { Warum nicht gleich ...d5? Erst so kann nach exd5 ein Bauer zurücknehmen, und dein Lc8 bleibt frei. [%cal Gc6d5] [%hint Welcher Bauer kann einen Hebel auf d5 stützen, ohne den Läufer c8 einzusperren?] }
+2. e5 { Weiß schiebt sofort vor, noch ohne d4. }
+2... d5 { Nimm die Mitte: e5 kommt nicht weiter. [%cal Gd5d4] [%hint Wie besetzt du die Mitte trotz e5?] }
+3. d4 { Die Vorstoßvariante entsteht. }
+3... Bf5 { Wie immer: Läufer vor ...e6. [%cal Gf5c2] [%hint Welche Figur käme nach ...e6 nicht mehr heraus?] }
+4. Nf3 { Weiß spielt den ruhigen Aufbau. }
+4... e6 { Der Läufer ist draußen, ...e6 stützt d5. [%hint Was darf jetzt ziehen, ohne eine Figur einzusperren?] }
+5. Be2 { Weiß rochiert bald. }
+5... c5 { d4 stützt e5: dort setzt du den Hebel an. [%cal Gc5d4] [%hint Auf welchen Bauern stützt sich e5?] }
+6. O-O { Weiß rochiert. }
+6... Nc6 { Ein zweiter Angreifer auf d4. [%cal Gc6d4] [%hint Welche Figur erhöht den Druck auf d4?] }
+7. c3 { Weiß stützt d4. }
+7... cxd4 { Tausch: Die c-Linie öffnet sich, und d4 bleibt ein Ziel. [%cal Ga8c8] [%hint Wie löst du die Spannung und öffnest eine Linie?] }
+8. cxd4 { Weiß muss d4 ab jetzt immer decken. }
+8... Nge7 { f6 bewacht e5, also über e7 nach g6, c8 oder f5. [%cal Re5f6] [%hint Warum nicht ...Sf6?] }
 9. Nc3 { Weiß entwickelt und schaut nach b5. }
-9... Nc8 { Der Springer will nach b6, der Weg führt über c8. So wird auch der Lf8 frei. [%cal Gc8b6] [%hint Bring den Springer e7 auf den Weg zum Damenflügel.] }
-10. Be3 { Der Läufer deckt d4. Dein Springer geht nach b6 und schaut nach c4. [%cal Gc8b6] }
-10... Nb6 { Von hier schaut er nach c4. [%cal Gb6c4] [%hint Führe die Springerreise zu Ende.] }
+9... Nc8 { Der Springer will nach b6 und räumt die Diagonale für den Lf8. [%cal Gc8b6] [%hint Wie kommt der Springer zum Damenflügel und macht Platz?] }
+( 9... Ng6 { Auch gut: Der Springer zielt auf den Königsflügel. } )
+10. Be3 { Weiß deckt d4. }
+10... Nb6 { Von b6 schaut er nach c4. [%cal Gb6c4] [%hint Wohin geht die Springerreise?] }
 *

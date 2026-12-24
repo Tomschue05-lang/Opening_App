@@ -1,24 +1,28 @@
 [Event "Caro-Kann: Klassisch 6.S1e2"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. d4 { Weiß besetzt das ganze Zentrum und lässt dir den Hebel d5. }
-2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
-3. Nc3 { Weiß deckt e4 mit dem Springer. }
-3... dxe4 { Tausch im Zentrum, dann kommt der Läufer heraus. [%hint Schlag auf e4.] }
-4. Nxe4 { Weiß nimmt zurück. Der Springer in der Mitte ist die wichtigste weiße Figur. }
-4... Bf5 { Klassisch: Der Läufer kommt vor ...e6 heraus. [%cal Gf5e4] [%hint Entwickle den Damenläufer mit Angriff auf den Springer.] }
+1. e4 { Weiß greift d5 und f5 an und öffnet Dame und Läufer. [%cal Re4d5] }
+1... c6 { Warum nicht gleich ...d5? Erst so kann nach exd5 ein Bauer zurücknehmen, und dein Lc8 bleibt frei. [%cal Gc6d5] [%hint Welcher Bauer kann einen Hebel auf d5 stützen, ohne den Läufer c8 einzusperren?] }
+2. d4 { Weiß bekommt das ganze Zentrum geschenkt, wenn du es nicht sofort angreifst. }
+2... d5 { Genau dafür war ...c6 da: Du greifst e4 an und hast d5 gedeckt. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
+3. Nc3 { Weiß deckt e4 und hält die Spannung. }
+3... dxe4 { Jetzt tauschen: Danach bekommt dein Läufer c8 das Feld f5 mit Tempo. [%cal Gc8f5] [%hint Welcher Tausch macht deinem Damenläufer den Weg zu einem Angriff frei?] }
+4. Nxe4 { Weiß nimmt zurück. Du entscheidest, womit du den Springer angreifst. }
+4... Bf5 { Der Läufer muss vor ...e6 heraus, sonst bleibt er eingesperrt. Jetzt kommt er sogar mit Angriff. [%cal Gf5e4] [%hint Welche Figur käme nach ...e6 nicht mehr heraus?] }
+( 4... Nf6 { Auch gut: Nach 5.Sxf6+ bekommst du Doppelbauern, aber freies Spiel. } )
 5. Ng3 { Weiß rettet den Springer und greift deinen Läufer an. Droht: Sxf5. [%cal Rg3f5] }
-5... Bg6 { Der Läufer weicht aus und zielt weiter auf c2. [%cal Gg6c2] [%hint Weiche mit dem Läufer aus, bleib auf der Diagonale.] }
-6. N1e2 { Weiß will mit Sf4 oder h4 deinen Lg6 angreifen. }
-6... Nf6 { Dein Springer kommt ins Spiel und kontrolliert e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
-7. h4 { Weiß will den Lg6 jagen. Droht: h5. [%cal Rh4h5] }
-7... h6 { Der Läufer bekommt h7 gegen den h-Bauern. [%csl Gh7] [%hint Schaff dem Läufer ein Rückzugsfeld.] }
-8. Nf4 { Weiß greift den Läufer an. Droht: Sxg6 mit Doppelbauern. [%cal Rf4g6] }
-8... Bh7 { Auf h7 ist der Läufer vor dem Tausch sicher. [%hint Zieh den Läufer nach h7.] }
-9. Bc4 { Der Läufer zielt auf f7 und e6. Schließe die Diagonale mit e6. }
-9... e6 { Schließt die Diagonale des Lc4 nach f7 und öffnet den Lf8. [%hint Schütze e6 und f7.] }
-10. O-O { Weiß ist sicher und plant Te1 mit Opfern auf e6. Droht: Te1. [%cal Rf1e1] }
-10... Bd6 { Dein Läufer tauscht die aktiven weißen Springer. [%cal Gd6f4] [%hint Entwickle den Läufer gegen den Springer f4.] }
+5... Bg6 { Er bleibt auf der Diagonale zu c2. Auf e6 stünde er dem eigenen Bauern im Weg. [%cal Gg6c2] [%hint Wo bleibt der Läufer aktiv, ohne deinen e-Bauern zu blockieren?] }
+( 5... Be6? { Er verstellt ...e6, und Weiß baut mit c3 in Ruhe auf. Zieh ihn nach g6. } )
+6. N1e2 { Der Springer will nach f4 oder macht den h-Bauern frei, um den Lg6 zu jagen. }
+6... Nf6 { Entwickle jetzt, solange h4 noch nicht droht, den Läufer zu fangen. [%cal Gf6e4] [%hint Welche Figur kannst du entwickeln, bevor Weiß den Läufer jagt?] }
+7. h4 { Jetzt wird der Läufer gejagt. Droht: h5. [%cal Rh4h5] }
+7... h6 { Wie immer gegen h4: Erst das Fluchtfeld h7, dann entwickeln. [%csl Gh7] [%hint Was braucht der Läufer, wenn h5 kommt?] }
+( 7... e6? { 8.h5 Le4 9.Sxe4 Sxe4 10.h6 reißt deinen Königsflügel auf. Spiel erst ...h6. [%cal Rh4h5] } )
+8. Nf4 { Der Sf4 greift den Läufer an. Droht: Sxg6. [%cal Rf4g6] }
+8... Bh7 { Genau dafür war ...h6 da. So behältst du den Läufer und deine Bauern bleiben gesund. [%hint Wohin kann der Läufer, ohne dass du zurücknehmen musst?] }
+9. Bc4 { Der Läufer zielt auf e6 und f7. [%cal Rc4f7] }
+9... e6 { Schirmt f7 ab und öffnet den Lf8. Dein Damenläufer steht schon draußen. [%hint Wie nimmst du dem Lc4 die Sicht auf f7?] }
+10. O-O { Weiß will mit Te1 auf e6 drücken. [%cal Rf1e1] }
+10... Bd6 { Er greift den Sf4 an, den gefährlichsten Angreifer gegen e6, und macht die Rochade frei. [%cal Gd6f4] [%hint Welcher weiße Springer drückt auf e6, und wie tauschst du ihn?] }
+( 10... Nbd7?! { Nach 11.Te1 bleibt der Sf4 stark, und e6 steht unter Druck. Greif ihn mit ...Ld6 an. } )
 *

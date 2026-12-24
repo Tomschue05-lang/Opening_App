@@ -1,25 +1,28 @@
 [Event "Caro-Kann: Vorstoß 4.Sc3 5.g4"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. d4 { Weiß besetzt das ganze Zentrum und lässt dir den Hebel d5. }
-2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
-3. e5 { Weiß schließt die Mitte. Dein Läufer kommt vor e6 heraus. }
-3... Bf5 { Der Läufer kommt vor ...e6 heraus. [%cal Gf5c2] [%hint Entwickle den Damenläufer vor ...e6.] }
-4. Nc3 { Weiß deckt nichts Wichtiges. Schau auf die Diagonale d8-g5 deiner Dame. }
-4... e6 { Dein Bauer stützt d5, der Läufer ist schon draußen. [%hint Öffne den Läufer f8.] }
-5. g4 { Weiß jagt deinen Läufer. Droht: gxf5. [%cal Rg4f5] }
-5... Bg6 { Der Läufer bleibt auf der Diagonale b1-h7. [%hint Weiche mit dem Läufer aus.] }
-6. Nge2 { Weiß plant Sf4 und h4, um den Lg6 zu fangen. }
-6... c5 { Gegen den Flügelangriff hilft der Schlag ins Zentrum. [%cal Gc5d4] [%hint Greif d4 an.] }
-7. h4 { Weiß will den Läufer fangen. Droht: h5. [%cal Rh4h5] }
-7... h5 { Dein Bauer stoppt h5, der Läufer bekommt h7. [%hint Halte den h-Bauern auf.] }
+1. e4 { Weiß greift d5 und f5 an und öffnet Dame und Läufer. [%cal Re4d5] }
+1... c6 { Warum nicht gleich ...d5? Erst so kann nach exd5 ein Bauer zurücknehmen, und dein Lc8 bleibt frei. [%cal Gc6d5] [%hint Welcher Bauer kann einen Hebel auf d5 stützen, ohne den Läufer c8 einzusperren?] }
+2. d4 { Weiß bekommt das ganze Zentrum geschenkt, wenn du es nicht sofort angreifst. }
+2... d5 { Genau dafür war ...c6 da: Du greifst e4 an und hast d5 gedeckt. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
+3. e5 { Weiß schließt die Mitte und nimmt Raum. Sein Schwachpunkt wird d4, die Basis der Kette. [%cal Rd4e5] }
+3... Bf5 { Jetzt oder nie: Nach ...e6 bliebe der Läufer hinter den eigenen Bauern. [%cal Gc8f5] [%hint Welche Figur würde nach ...e6 eingesperrt?] }
+( 3... c5 { Auch gut: sofort gegen d4. Hier kommt zuerst der Läufer heraus. } )
+4. Nc3 { Weiß entwickelt und bereitet g4 vor. }
+4... e6 { Der Läufer ist draußen, jetzt stützt ...e6 d5. [%hint Was darf jetzt ziehen, ohne eine Figur einzusperren?] }
+5. g4 { Der Bayonett-Angriff: Weiß jagt den Läufer mit Bauern. Droht: gxf5. [%cal Rg4f5] }
+5... Bg6 { Auf g6 bleibt er auf der Diagonale und behält ein Rückzugsfeld auf h7. [%csl Gh7] [%hint Wohin weicht der Läufer, sodass er noch ein Fluchtfeld behält?] }
+6. Nge2 { Der Springer geht nach f4 und will mit h4 den Lg6 fangen. }
+6... c5 { Gegen einen Flügelangriff schlägst du in der Mitte zu, und d4 wackelt. [%cal Gc5d4] [%hint Womit antwortest du, wenn Weiß am Rand angreift?] }
+( 6... h5?! { 7.Sf4 greift den Lg6 an, bevor du etwas in der Mitte hast. Spiel zuerst ...c5. [%cal Re2f4] } )
+7. h4 { Droht: h5, dann verliert dein Läufer seine Felder. [%cal Rh4h5] }
+7... h5 { Der Bauer stoppt h5 und lässt dem Läufer h7. [%cal Gh5g4] [%hint Wie verhinderst du h5, bevor es passiert?] }
+( 7... h6?! { 8.Le3 lässt Weiß in Ruhe weiterbauen. Stoppe h5 mit ...h5. } )
 8. Nf4 { Weiß greift den Lg6 an. Droht: Sxg6. [%cal Rf4g6] }
-8... Bh7 { So behältst du den Läufer, er zielt auf c2. [%cal Gh7c2] [%hint Zieh den Läufer nach h7.] }
-( 8... hxg4?? { 9.Sxg6 fxg6 10.Dxg4 lässt deinen König offen stehen. Rette den Läufer mit 8...Lh7. [%cal Rf4g6] } )
-9. Nxh5 { Weiß nimmt den Bauern, vernachlässigt aber die Mitte. Droht: dxc5. [%cal Rd4c5] }
-9... Nc6 { Entwickeln statt h5 zurückholen: d4 fällt. [%cal Gc6d4] [%hint Mehr Druck auf d4.] }
-10. dxc5 { Weiß nimmt den Bauern. Droht: b4, um ihn zu behalten. Du holst ihn sofort zurück. [%cal Rb2b4] }
-10... Bxc5 { Aktive Figuren für den Bauern. [%hint Nimm auf c5 mit dem Läufer.] }
+8... Bh7 { So behältst du den Läufer, er zielt weiter auf c2. [%cal Gh7c2] [%hint Wie rettest du den Läufer und behältst seine Diagonale?] }
+( 8... hxg4?? { 9.Sxg6 fxg6 10.Dxg4 öffnet deinen König und du verlierst Material. Rette den Läufer. [%cal Rf4g6] } )
+9. Nxh5 { Weiß greift den Bauern, hat aber kaum Figuren für die Mitte. Droht: Sxg7+. [%cal Rh5g7] }
+9... Nc6 { Lass h5 laufen: Der Sc6 greift d4 an, das ist wichtiger. [%cal Gc6d4] [%hint Was ist wichtiger als der Bauer h5?] }
+10. dxc5 { Weiß nimmt und will mit b4 festhalten. [%cal Rb2b4] }
+10... Bxc5 { Hol ihn sofort zurück, bevor b4 ihn schützt. [%hint Wie holst du den Bauern zurück, bevor Weiß ihn festhält?] }
 *

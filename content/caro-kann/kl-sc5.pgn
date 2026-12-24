@@ -1,26 +1,27 @@
 [Event "Caro-Kann: 5.Sc5: Springer vertreiben"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. d4 { Weiß besetzt das ganze Zentrum und lässt dir den Hebel d5. }
-2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
-3. Nc3 { Weiß deckt e4 mit dem Springer. }
-3... dxe4 { Tausch im Zentrum, dann kommt der Läufer heraus. [%hint Schlag auf e4.] }
-4. Nxe4 { Weiß nimmt zurück. Der Springer in der Mitte ist die wichtigste weiße Figur. }
-4... Bf5 { Der Läufer kommt mit Tempo vor ...e6 heraus. [%cal Gf5e4] [%hint Entwickle den Damenläufer mit Angriff auf den Springer.] }
-5. Nc5 { Der Springer zielt auf b7. }
-5... b6 { Vertreib den Springer mit Tempo. [%cal Gb6c5] [%hint Greif den Springer mit einem Bauern an.] }
+1. e4 { Weiß greift d5 und f5 an und öffnet Dame und Läufer. [%cal Re4d5] }
+1... c6 { Warum nicht gleich ...d5? Erst so kann nach exd5 ein Bauer zurücknehmen, und dein Lc8 bleibt frei. [%cal Gc6d5] [%hint Welcher Bauer kann einen Hebel auf d5 stützen, ohne den Läufer c8 einzusperren?] }
+2. d4 { Weiß bekommt das ganze Zentrum geschenkt, wenn du es nicht sofort angreifst. }
+2... d5 { Genau dafür war ...c6 da: Du greifst e4 an und hast d5 gedeckt. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
+3. Nc3 { Weiß deckt e4 und hält die Spannung. }
+3... dxe4 { Jetzt tauschen: Danach bekommt dein Läufer c8 das Feld f5 mit Tempo. [%cal Gc8f5] [%hint Welcher Tausch macht deinem Damenläufer den Weg zu einem Angriff frei?] }
+4. Nxe4 { Weiß nimmt zurück. Du entscheidest, womit du den Springer angreifst. }
+4... Bf5 { Der Läufer muss vor ...e6 heraus, sonst bleibt er eingesperrt. Jetzt kommt er sogar mit Angriff. [%cal Gf5e4] [%hint Welche Figur käme nach ...e6 nicht mehr heraus?] }
+( 4... Nf6 { Auch gut: Nach 5.Sxf6+ bekommst du Doppelbauern, aber freies Spiel. } )
+5. Nc5 { Weiß weicht der Theorie aus und zielt auf b7. }
+5... b6 { Vertreib ihn sofort. Schlägt er auf b7, sperrst du ihn mit ...Dd7 ein. [%cal Gb6c5] [%hint Wie verjagst du den Eindringling, bevor er Ärger macht?] }
 ( 5... e5 { Auch gut: Nimmt Weiß b7, holst du nach ...Db6 den d4-Bauern. } )
-6. Nb3 { Der Springer weicht aus und steht auf b3 abseits. }
-6... e6 { Der Läufer ist draußen, jetzt stützt ...e6 alles. [%hint Öffne den Läufer f8.] }
-7. Nf3 { Weiß entwickelt. Du hast die bequemere Stellung. }
-7... Nf6 { Dein Springer kommt ins Spiel und kontrolliert e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
-( 7... c5? { 8.Lb5+ kostet dich die Rochade. Entwickle zuerst mit 7...Sf6. [%cal Rf1b5] } )
-8. g3 { Weiß stellt den Läufer auf die lange Diagonale, gegen deinen Bauern c6. }
-8... Nbd7 { Der Springer stützt den Bruch ...c5. [%cal Gd7c5] [%hint Entwickle den Damenspringer.] }
-9. Bg2 { Der Läufer steht auf der langen Diagonale. Noch verstellt ihm der eigene Sf3 den Weg nach c6. }
-9... Bd6 { Aktives Feld mit Blick auf den Königsflügel. [%cal Gd6h2] [%hint Entwickle den Königsläufer aktiv.] }
-10. O-O { Weiß ist sicher. Dein Hebel ist jetzt c5 oder e5. }
-10... O-O { Sicher, danach folgt ...c5 oder ...Dc7. [%cal Gc6c5] [%hint Rochiere.] }
+6. Nb3 { Der Springer steht auf b3 abseits und hat Weiß Zeit gekostet. }
+6... e6 { Dein Läufer ist draußen, also darf ...e6 kommen und d5 stützen. [%hint Was darfst du jetzt, weil der Damenläufer schon draußen ist?] }
+7. Nf3 { Weiß entwickelt und will sich bequem aufstellen. }
+7... Nf6 { Entwickle, bevor du ...c5 spielst, sonst stört dich ein Schach auf b5. [%cal Gf6e4] [%hint Warum ist ...c5 noch zu früh?] }
+( 7... c5? { 8.Lb5+ zwingt deinen König, und du kommst nicht mehr zur Rochade. Entwickle erst. [%cal Rf1b5] } )
+8. g3 { Der Läufer kommt auf die lange Diagonale und zielt auf c6 und d5. }
+8... Nbd7 { Der Springer stützt den Hebel ...c5, den du vorbereitest. [%cal Gd7c5] [%hint Welche Figur bereitet deinen Hebel vor?] }
+9. Bg2 { Der Läufer wirkt noch nicht, weil der Sf3 im Weg steht. }
+9... Bd6 { Der Läufer kommt aktiv heraus und macht die Rochade frei. [%cal Gd6h2] [%hint Welches Feld ist aktiv und räumt für die Rochade?] }
+10. O-O { Weiß hat die Entwicklung fertig, aber keinen Angriff. }
+10... O-O { Erst der König, dann ...c5 gegen d4: So öffnet sich die Mitte ohne Risiko. [%cal Gc6c5] [%hint Was kommt vor dem Hebel?] }
 *

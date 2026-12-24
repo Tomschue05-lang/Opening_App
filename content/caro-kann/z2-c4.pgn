@@ -1,23 +1,23 @@
 [Event "Caro-Kann: 2.c4 d5: ruhig gegen Isolani"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. c4 { Weiß will d5 verhindern, hat aber noch kein d4. }
-2... d5 { Greif sofort an, c6 stützt den Bauern. [%cal Gd5c4,Gd5e4] [%hint Greif mit dem d-Bauern an.] }
-3. exd5 { Weiß tauscht einmal. Du nimmst zurück. }
-3... cxd5 { Zurück mit dem c-Bauern, die Mitte bleibt dein. [%hint Nimm mit dem Bauern zurück.] }
-4. cxd5 { Weiß nimmt den Bauern. Du holst ihn mit dem Springer in Ruhe zurück. }
-4... Nf6 { Erst entwickeln, d5 holst du gleich mit dem Springer. [%cal Gf6d5] [%hint Entwickle den Königsspringer gegen d5.] }
+1. e4 { Weiß greift d5 und f5 an und öffnet Dame und Läufer. [%cal Re4d5] }
+1... c6 { Warum nicht gleich ...d5? Erst so kann nach exd5 ein Bauer zurücknehmen, und dein Lc8 bleibt frei. [%cal Gc6d5] [%hint Welcher Bauer kann einen Hebel auf d5 stützen, ohne den Läufer c8 einzusperren?] }
+2. c4 { Weiß will ...d5 erschweren, ohne d4 zu spielen. }
+2... d5 { Trotzdem: c6 stützt d5, und c4 bekommt einen Gegner. [%cal Gd5c4,Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
+3. exd5 { Weiß tauscht einmal. }
+3... cxd5 { Mit dem c-Bauern zurück. [%hint Womit nimmst du zurück?] }
+4. cxd5 { Weiß nimmt den Bauern, hält ihn aber kaum. }
+4... Nf6 { Erst entwickeln: Den Bauern d5 holst du gleich mit dem Springer. [%cal Gf6d5] [%hint Wie holst du den Bauern, ohne die Dame zu früh zu ziehen?] }
 ( 4... Qxd5 { Auch spielbar, aber 5.Sc3 jagt deine Dame. } )
-5. Nc3 { Weiß deckt den Mehrbauern d5, den du gleich schlägst. }
-5... Nxd5 { Jetzt holst du den Bauern zurück. [%hint Hol den Bauern zurück.] }
-6. Nf3 { Weiß entwickelt. Dein Springer steht stark auf d5. }
-6... Nc6 { Entwickelt, und d4 wird schwerer. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
+5. Nc3 { Weiß deckt d5. }
+5... Nxd5 { Jetzt hast du den Bauern zurück und stehst zentral. [%hint Wer holt den Bauern?] }
+6. Nf3 { Weiß entwickelt. }
+6... Nc6 { Entwickeln und d4 bewachen. [%cal Gc6d4] [%hint Welche Figur kontrolliert d4?] }
 7. Bb5 { Weiß fesselt den Sc6 an den König. }
-7... e6 { Dein Bauer deckt d5 und öffnet den Lf8. [%hint Stütze den Sd5 und öffne den Läufer f8.] }
-8. O-O { Weiß ist sicher. Du machst dich ebenfalls zur Rochade bereit. }
-8... Be7 { Dein Läufer bereitet die Rochade vor. [%hint Entwickle den Königsläufer.] }
-9. d4 { Weiß hat jetzt einen einzelnen Bauern auf d4. Halte das Feld davor mit dem Sd5 besetzt. [%csl Gd5] }
-9... O-O { Weiß bekommt einen einzelnen d-Bauern, den du belagerst. [%cal Gc6d4] [%hint Bring den König in Sicherheit.] }
+7... e6 { Deckt den Sd5 und öffnet den Lf8. Hier bleibt der Damenläufer zunächst hinten. [%cal Ge6d5] [%hint Wie stützt du d5 und öffnest den Königsläufer?] }
+8. O-O { Weiß rochiert. }
+8... Be7 { Entwickeln und rochieren kommt vor allem. [%hint Was fehlt noch vor der Rochade?] }
+9. d4 { Weiß hat einen einzelnen d-Bauern. Das Feld d5 davor ist dein Blockadefeld. [%csl Gd5] }
+9... O-O { Der König ist sicher, jetzt belagerst du d4. [%cal Gc6d4] [%hint Wie machst du deinen König sicher?] }
 *

@@ -1,25 +1,25 @@
 [Event "Caro-Kann: 2.Sf3 Abtausch: 4.Sc3"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. Nf3 { Weiß entwickelt und lässt dich in Ruhe d5 spielen. }
-2... d5 { Greif das Zentrum an, c6 stützt den Bauern. [%hint Greif e4 mit dem d-Bauern an.] }
-3. exd5 { Weiß tauscht im Zentrum. Droht: dxc6. [%cal Rd5c6] }
-3... cxd5 { Zurück mit dem c-Bauern, die c-Linie wird halboffen. [%hint Nimm mit dem Bauern zurück.] }
-4. Nc3 { Weiß greift d5 an, dein Bauer ist aber durch die Dame gedeckt. }
-4... Nc6 { Dein Springer kontrolliert d4 und e5. [%cal Gc6d4] [%hint Entwickle den Damenspringer zur Mitte.] }
-5. d4 { Weiß baut die Mitte auf und nimmt dir e5. }
-5... Bg4 { Dein Läufer fesselt den Sf3, der d4 deckt. [%cal Gg4f3] [%hint Fessle den Königsspringer.] }
-( 5... e5? { Zu früh: 6.Sxe5 gewinnt einfach einen Bauern. [%cal Rf3e5] } )
-6. Bb5 { Weiß fesselt den Sc6 an den König. }
-6... e6 { Dein Bauer stützt d5. Der Damenläufer ist schon draußen, er wird nicht eingesperrt. [%hint Stütze d5 und öffne den Läufer f8.] }
-7. h3 { Weiß fragt den Läufer. Droht: hxg4. [%cal Rh3g4] }
-7... Bh5 { Weich aus und behalte den Sf3 im Blick. [%cal Gh5f3] [%hint Weich aus, ohne die Fesselung aufzugeben.] }
-8. g4 { Weiß jagt den Läufer weiter, reißt aber den eigenen Königsflügel auf. Droht: gxh5. [%cal Rg4h5] }
-8... Bg6 { Mit h3 und g4 hat Weiß seinen Königsflügel gelockert. [%hint Zieh den Läufer auf der Diagonale zurück.] }
-9. Ne5 { Weiß greift den Sc6 und den Lg6 an. Droht: Sxc6. [%cal Re5c6] }
-9... Rc8 { Der Sc6 ist gefesselt, hinter ihm steht dein König. Der Turm deckt ihn. [%cal Gc8c6] [%hint Decke den gefesselten Springer mit einem Turm.] }
-10. h4 { Weiß will den Lg6 fangen. Droht: h5. [%cal Rh4h5] }
-10... f6 { Der Springer muss weg oder auf g6 tauschen. [%cal Gf6e5] [%hint Jage den Springer aus der Mitte.] }
+1. e4 { Weiß greift d5 und f5 an und öffnet Dame und Läufer. [%cal Re4d5] }
+1... c6 { Warum nicht gleich ...d5? Erst so kann nach exd5 ein Bauer zurücknehmen, und dein Lc8 bleibt frei. [%cal Gc6d5] [%hint Welcher Bauer kann einen Hebel auf d5 stützen, ohne den Läufer c8 einzusperren?] }
+2. Nf3 { Weiß will d5 sofort beantworten, ohne sich mit d4 festzulegen. }
+2... d5 { Gleiche Idee wie sonst: Du greifst e4 an, c6 deckt d5. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
+3. exd5 { Weiß tauscht früh, um eigene Pläne zu haben. }
+3... cxd5 { Mit dem c-Bauern, so bekommt dein Turm später die c-Linie. [%cal Ga8c8] [%hint Womit nimmst du zurück und öffnest eine Linie?] }
+4. Nc3 { Weiß greift d5 an, noch bevor d4 gespielt ist. }
+4... Nc6 { Entwickle und kontrolliere d4, die Dame deckt d5. [%cal Gc6d4] [%hint Welche Figur sichert dir d4?] }
+5. d4 { Weiß baut die Mitte auf. }
+5... Bg4 { Heraus vor ...e6: Der Läufer fesselt den Sf3, der d4 deckt. [%cal Gg4f3] [%hint Wie nimmst du dem Sf3 die Kraft, d4 zu decken?] }
+( 5... e5? { 6.Sxe5 gewinnt einen Bauern. Erst den Läufer entwickeln. [%cal Rf3e5] } )
+6. Bb5 { Weiß fesselt den Sc6, deinen d4-Angreifer, an den König. }
+6... e6 { Der Läufer ist draußen, ...e6 stützt d5 und öffnet den Lf8. [%hint Was darf jetzt ziehen, ohne eine Figur einzusperren?] }
+7. h3 { Weiß fragt den Läufer. [%cal Rh3g4] }
+7... Bh5 { Die Fesselung bleibt. Weiß muss erst g4 spielen und lockert sich. [%cal Gh5f3] [%hint Wie hältst du den Druck auf f3 aufrecht?] }
+8. g4 { Weiß jagt weiter und reißt dabei seinen Königsflügel auf. [%csl Rh3] }
+8... Bg6 { Er bleibt auf der Diagonale. Die Bauern h3 und g4 bleiben als Ziele zurück. [%hint Wo bleibt der Läufer sicher?] }
+9. Ne5 { Weiß greift c6 und g6 an. Droht: Sxc6. [%cal Re5c6] }
+9... Rc8 { Der Sc6 ist gefesselt, also deckt ihn der Turm auf der halboffenen c-Linie. [%cal Gc8c6] [%hint Welche Figur deckt den gefesselten Springer?] }
+10. h4 { Droht h5, um den Lg6 zu fangen. [%cal Rh4h5] }
+10... f6 { Jetzt den Se5 vertreiben, bevor h5 kommt. [%cal Gf6e5] [%hint Welche Figur hält Weiß zusammen, und wie vertreibst du sie?] }
 *

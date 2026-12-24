@@ -1,25 +1,26 @@
+[Event "?"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. f4 { Weiß nimmt e5 unter Kontrolle, schwächt aber den Königsflügel. }
-2... d5 { Greif das Zentrum an, c6 stützt den Bauern. [%hint Greif e4 mit dem d-Bauern an.] }
-3. e5 { Weiß schließt das Zentrum. Deinen Läufer bringst du vor e6 heraus. }
-3... Bf5 { Wie im Vorstoß: Läufer vor ...e6. [%cal Gf5c2] [%hint Bring den Damenläufer heraus, bevor du den e-Bauern ziehst.] }
-4. Nf3 { Weiß entwickelt und bereitet d4 vor. }
-4... e6 { Dein Bauer stützt d5. Der Damenläufer ist schon draußen, er wird nicht eingesperrt. [%hint Stütze d5 und öffne den Läufer f8.] }
-5. d4 { Weiß stützt e5. Dein Hebel ist jetzt c5. }
-5... c5 { Greif d4 an: Auf ihn stützt sich der Bauer e5. [%cal Gc5d4] [%hint Greif d4 mit einem Bauern an.] }
-6. c3 { Weiß stützt d4 noch einmal. }
-6... Nc6 { Dein Springer ist der zweite Angreifer auf d4. [%cal Gc6d4] [%hint Erhöhe den Druck auf d4 mit dem Damenspringer.] }
-7. Be3 { Weiß deckt d4. Der Läufer lässt aber b2 allein. Droht: dxc5. [%cal Rd4c5] }
-7... Qb6 { Die Dame greift b2 an und drückt auf d4. [%cal Gb6b2,Gc5d4] [%hint Stell die Dame so, dass sie b2 angreift.] }
+1. e4 { Weiß greift d5 und f5 an und öffnet Dame und Läufer. [%cal Re4d5] }
+1... c6 { Warum nicht gleich ...d5? Erst so kann nach exd5 ein Bauer zurücknehmen, und dein Lc8 bleibt frei. [%cal Gc6d5] [%hint Welcher Bauer kann einen Hebel auf d5 stützen, ohne den Läufer c8 einzusperren?] }
+2. f4 { Weiß will e5 kontrollieren, lässt aber den Königsflügel zurück. }
+2... d5 { Greif die Mitte an, c6 stützt den Bauern. [%cal Gd5e4] [%hint Wie nutzt du ...c6?] }
+3. e5 { Weiß schließt die Mitte. }
+3... Bf5 { Wie im Vorstoß: Läufer vor ...e6. [%cal Gf5c2] [%hint Welche Figur käme nach ...e6 nicht mehr heraus?] }
+4. Nf3 { Weiß entwickelt und plant d4. }
+4... e6 { Der Läufer ist draußen, jetzt stützt ...e6 d5. [%hint Was darf jetzt ziehen, ohne eine Figur einzusperren?] }
+5. d4 { Weiß stützt e5. Die Basis ist d4. }
+5... c5 { Wieder die Basis angreifen: d4 stützt e5. [%cal Gc5d4] [%hint Auf welchen Bauern stützt sich e5?] }
+6. c3 { Weiß deckt d4. }
+6... Nc6 { Ein zweiter Angreifer auf d4. [%cal Gc6d4] [%hint Welche Figur erhöht den Druck auf d4?] }
+7. Be3 { Weiß deckt d4, lässt aber b2 allein. Droht: dxc5. [%cal Rd4c5] }
+7... Qb6 { Die Dame trifft b2 und d4: beides, was Weiß gerade vernachlässigt hat. [%cal Gb6b2,Gb6d4] [%hint Welche zwei Schwächen kann deine Dame zugleich angreifen?] }
 8. Qd2 { Weiß deckt b2 mit der Dame. }
-8... Nh6 { f6 bewacht der Bauer e5, also über h6 nach g4 gegen den Le3. [%cal Gh6g4] [%hint Bring den Königsspringer über den Rand ins Spiel.] }
-( 8... Nge7? { 9.dxc5 greift deine Dame an, und c5 ist schwer zurückzuholen. Mit 8...Sh6 bleibt die Diagonale des Lf8 nach c5 frei. [%cal Rd4c5] } )
+8... Nh6 { Auf e7 stünde er dem Lf8 im Weg, also geht er über h6 nach g4. [%cal Gh6g4] [%hint Wie bringst du den Springer gegen den Le3, ohne den Lf8 zu verstellen?] }
+( 8... Nge7? { 9.dxc5 greift die Dame an, und c5 ist schwer zurückzuholen. Zieh nach h6. [%cal Rd4c5] } )
 9. Bd3 { Ein Fehler: Die Dame verlässt gleich die Deckung von b2. }
-9... Bxd3 { Erst tauschen, dann fällt b2. [%hint Räume zuerst den Läufer ab.] }
-( 9... Ng4?? { Weiß löst mit 10.dxc5 die Spannung und fängt sich. Tausch sofort mit 9...Lxd3. } )
-10. Qxd3 { Weiß nimmt zurück und lässt b2 im Stich. }
-10... Qxb2 { Die Dame greift den Turm a1 an, er ist nicht mehr zu retten. [%cal Gb2a1] [%hint Schnapp dir den ungedeckten Bauern.] }
+9... Bxd3 { Erst den Läufer weg, dann fällt b2. [%cal Gf5d3] [%hint Was muss zuerst weg, damit die Dame b2 verlässt?] }
+( 9... Ng4?? { 10.dxc5 löst die Spannung, und du verlierst den Vorteil. Tausch auf d3. [%cal Rd4c5] } )
+10. Qxd3 { Die Dame nimmt und lässt b2 im Stich. }
+10... Qxb2 { Die Dame greift auch a1 an, und der Turm ist nicht zu retten. [%cal Gb2a1] [%hint Welcher Bauer steht jetzt ohne Deckung?] }
 *

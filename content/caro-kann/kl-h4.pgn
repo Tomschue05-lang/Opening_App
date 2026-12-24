@@ -1,31 +1,37 @@
 [Event "Caro-Kann: Klassisch 6.h4"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. d4 { Weiß besetzt das ganze Zentrum und lässt dir den Hebel d5. }
-2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
-3. Nc3 { Weiß deckt e4 mit dem Springer. }
-3... dxe4 { Tausch im Zentrum, dann kommt der Läufer heraus. [%hint Schlag auf e4.] }
-4. Nxe4 { Weiß nimmt zurück. Der Springer in der Mitte ist die wichtigste weiße Figur. }
-4... Bf5 { Klassisch: Der Läufer kommt vor ...e6 heraus. [%cal Gf5e4] [%hint Entwickle den Damenläufer mit Angriff auf den Springer.] }
+1. e4 { Weiß greift d5 und f5 an und öffnet Dame und Läufer. [%cal Re4d5] }
+1... c6 { Warum nicht gleich ...d5? Erst so kann nach exd5 ein Bauer zurücknehmen, und dein Lc8 bleibt frei. [%cal Gc6d5] [%hint Welcher Bauer kann einen Hebel auf d5 stützen, ohne den Läufer c8 einzusperren?] }
+2. d4 { Weiß bekommt das ganze Zentrum geschenkt, wenn du es nicht sofort angreifst. }
+2... d5 { Genau dafür war ...c6 da: Du greifst e4 an und hast d5 gedeckt. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
+3. Nc3 { Weiß deckt e4 und hält die Spannung. }
+3... dxe4 { Jetzt tauschen: Danach bekommt dein Läufer c8 das Feld f5 mit Tempo. [%cal Gc8f5] [%hint Welcher Tausch macht deinem Damenläufer den Weg zu einem Angriff frei?] }
+4. Nxe4 { Weiß nimmt zurück. Du entscheidest, womit du den Springer angreifst. }
+4... Bf5 { Der Läufer muss vor ...e6 heraus, sonst bleibt er eingesperrt. Jetzt kommt er sogar mit Angriff. [%cal Gf5e4] [%hint Welche Figur käme nach ...e6 nicht mehr heraus?] }
+( 4... Nf6 { Auch gut: Nach 5.Sxf6+ bekommst du Doppelbauern, aber freies Spiel. } )
 5. Ng3 { Weiß rettet den Springer und greift deinen Läufer an. Droht: Sxf5. [%cal Rg3f5] }
-5... Bg6 { Der Läufer weicht aus und zielt weiter auf c2. [%cal Gg6c2] [%hint Weiche mit dem Läufer aus, bleib auf der Diagonale.] }
-6. h4 { Weiß will den Läufer einsperren. Droht: h5. [%cal Rh4h5] }
-6... h6 { Der Läufer bekommt ein Rückzugsfeld auf h7. [%csl Gh7] [%hint Schaff dem Läufer ein Rückzugsfeld.] }
-( 6... e6? { 7.h5 jagt den Läufer: Nach ...Lf5 8.Sxf5 exf5 sind deine Bauern zerrissen. [%cal Rh4h5] } )
-7. Nf3 { Weiß bereitet Se5 gegen den Lg6 vor. Droht: Se5. [%cal Rf3e5] }
-7... Nd7 { Dein Springer verhindert Se5. [%cal Gd7e5] [%hint Kontrolliere e5 mit dem Damenspringer.] }
-8. h5 { Weiß gewinnt Raum. Droht: hxg6. [%cal Rh5g6] }
-8... Bh7 { Auf h7 bleibt der Läufer auf seiner Diagonale. [%hint Zieh den Läufer zurück.] }
-9. Bd3 { Weiß tauscht deinen Läufer, bevor er weiter stört. Droht: Lxh7. [%cal Rd3h7] }
-9... Bxd3 { Tausch den stärksten weißen Angreifer ab. [%cal Gh7d3] [%hint Tausch die Läufer.] }
-10. Qxd3 { Weiß nimmt zurück und behält Raumvorteil. Du stehst fest, ohne Schwächen. }
-10... e6 { Jetzt erst ...e6: Alle Figuren haben Platz. [%hint Öffne den Läufer f8.] }
-11. Bd2 { Weiß entwickelt und bereitet die lange Rochade vor. }
-11... Ngf6 { Entwickelt, der Sd7 kann auf f6 zurücknehmen. [%cal Gd7f6] [%hint Entwickle den Königsspringer.] }
-12. O-O-O { Beide Seiten machen sich bereit. Dein Hebel ist c5. }
-12... Be7 { Solide, dann kurz rochieren. [%hint Entwickle den Königsläufer.] }
-13. Kb1 { Weiß macht den König noch sicherer. Dein Hebel ist c5. }
-13... O-O { Dann ...c5 oder ...Dc7 und ...b5. [%cal Gc6c5] [%hint Rochiere.] }
+5... Bg6 { Er bleibt auf der Diagonale zu c2. Auf e6 stünde er dem eigenen Bauern im Weg. [%cal Gg6c2] [%hint Wo bleibt der Läufer aktiv, ohne deinen e-Bauern zu blockieren?] }
+( 5... Be6? { Er verstellt ...e6, und Weiß baut mit c3 in Ruhe auf. Zieh ihn nach g6. } )
+6. h4 { Der Läufer soll gefangen werden. Droht: h5, und g6 hat kein Feld. [%cal Rh4h5] }
+6... h6 { Jetzt, bevor h5 kommt: Der Läufer braucht das Rückzugsfeld h7. [%csl Gh7] [%hint Wohin soll der Läufer nach h5 ausweichen?] }
+( 6... e6? { Zu früh: 7.h5 jagt den Läufer, und nach ...Lf5 8.Sxf5 sind deine Bauern zerrissen. [%cal Rh4h5] } )
+7. Nf3 { Weiß will Se5 gegen den Lg6 spielen. [%cal Rf3e5] }
+7... Nd7 { Der Springer nimmt e5 unter Kontrolle, bevor Weiß dorthin kommt. [%cal Gd7e5] [%hint Auf welches Feld will der Sf3, und wer kann es bewachen?] }
+( 7... e6 { Auch gut: Nach 8.Se5 weicht der Läufer nach h7 aus. Hier verhinderst du Se5 mit ...Sd7. } )
+8. h5 { Weiß gewinnt Raum am Königsflügel. Droht: hxg6. [%cal Rh5g6] }
+8... Bh7 { Genau dafür war ...h6 da. Der Läufer bleibt auf seiner Diagonale. [%hint Wozu hast du h7 frei gemacht?] }
+9. Bd3 { Weiß will deinen guten Läufer tauschen, bevor ...e6 ihn sicher stützt. [%cal Rd3h7] }
+9... Bxd3 { Tauschen ist gut: Er hat seine Arbeit getan, und dein König verliert keinen Schutz. [%cal Gh7d3] [%hint Lohnt es sich, den Läufer zu behalten, oder kannst du ihn abgeben?] }
+( 9... e6? { Nach 10.Lxh7 Txh7 steht dein Turm schlecht, und du rochierst nur schwer. Tausch selbst auf d3. } )
+10. Qxd3 { Weiß hat mehr Raum, aber du hast keine Schwäche und keine schlechte Figur. }
+10... e6 { Erst jetzt ...e6: Der Damenläufer ist getauscht, nichts wird eingesperrt. [%hint Welcher Bauer darf nun endlich ziehen, ohne eine Figur einzusperren?] }
+11. Bd2 { Weiß bereitet die lange Rochade vor, weil sein h-Bauer am Königsflügel schon vorn steht. }
+11... Ngf6 { Jetzt ist ...Sgf6 sicher: Der Sd7 nimmt auf f6 zurück, ohne Doppelbauern. [%cal Gd7f6] [%hint Warum ist der Königsspringer jetzt ohne Risiko?] }
+12. O-O-O { Beide Könige stehen auf verschiedenen Seiten. Dein Ziel ist der Damenflügel. }
+12... Be7 { Erst die Rochade fertig machen. Danach folgt der Hebel ...c5 gegen d4. [%cal Gc6c5] [%hint Was fehlt noch, bevor du rochieren kannst?] }
+( 12... Qc7 { Auch gut: Die Dame bereitet die lange Rochade vor. Hier rochierst du kurz. } )
+13. Kb1 { Weiß sichert seinen König, bevor er am Königsflügel vorgeht. }
+13... O-O { Erst den König sichern, dann ...c5. Sofort ...c5 lässt 14.d5 die Mitte öffnen. [%cal Gc6c5,Rd4d5] [%hint Was braucht dein König, bevor die Mitte aufgeht?] }
+( 13... c5?! { 14.d5 öffnet die Mitte, solange dein König noch in der Mitte steht. Rochiere zuerst. [%cal Rd4d5] } )
 *

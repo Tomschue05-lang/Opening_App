@@ -1,20 +1,21 @@
 [Event "Caro-Kann: Fantasie-Variante 3.f3"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. d4 { Weiß besetzt das ganze Zentrum und lässt dir den Hebel d5. }
-2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
-3. f3 { Fantasy-Variante: Weiß stützt e4, schwächt aber die Diagonale e1-h4. }
-3... e6 { Solide: d5 bleibt gestützt. [%hint Stütze d5 mit dem e-Bauern.] }
-4. Nc3 { Weiß entwickelt und stützt e4 noch einmal. }
-4... Bb4 { Dein Läufer drückt auf e4 über den gefesselten Sc3. [%cal Gb4c3] [%hint Fessle den Springer auf c3.] }
-5. Bd2 { Weiß löst die Fesselung und ist bereit, auf c3 zurückzunehmen. }
-5... Ne7 { Über e7, damit ...f6 möglich bleibt. [%hint Entwickle den Königsspringer nach e7.] }
-6. a3 { Weiß fragt den Läufer. Droht: axb4. [%cal Ra3b4] }
-6... Ba5 { Der Läufer bleibt auf der Diagonale. [%hint Weich mit dem Läufer zurück.] }
-7. Bd3 { Der Läufer deckt e4 und zielt auf h7. Dafür wird d4 schwächer. }
-7... Bb6 { Dein Läufer drückt auf d4. [%cal Gb6d4] [%hint Stell den Läufer gegen d4.] }
-8. Nge2 { Weiß entwickelt und stützt d4, denn dein Lb6 drückt darauf. }
-8... O-O { Dann ...c5 oder ...e5 gegen das Zentrum. [%cal Gc6c5] [%hint Rochiere.] }
+1. e4 { Weiß greift d5 und f5 an und öffnet Dame und Läufer. [%cal Re4d5] }
+1... c6 { Warum nicht gleich ...d5? Erst so kann nach exd5 ein Bauer zurücknehmen, und dein Lc8 bleibt frei. [%cal Gc6d5] [%hint Welcher Bauer kann einen Hebel auf d5 stützen, ohne den Läufer c8 einzusperren?] }
+2. d4 { Weiß bekommt das ganze Zentrum geschenkt, wenn du es nicht sofort angreifst. }
+2... d5 { Genau dafür war ...c6 da: Du greifst e4 an und hast d5 gedeckt. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
+3. f3 { Weiß will mit fxe4 das Zentrum behalten. Aber f3 nimmt dem Sg1 sein bestes Feld. [%csl Rf3] }
+3... e6 { Ausnahme: Hier darf ...e6 vor den Läufer, denn ...Lb4 fesselt gleich den Sc3, der e4 decken soll. [%cal Gf8b4] [%hint Wie stützt du d5 und öffnest den Königsläufer?] }
+( 3... dxe4 { Auch gut: Nach 4.fxe4 schlägt ...e5 sofort in der Mitte zu. Hier hältst du d5 mit ...e6. } )
+4. Nc3 { Weiß stützt e4. }
+4... Bb4 { Fessle den Sc3, den Verteidiger von e4. So wird f3 zur Bremse für Weiß. [%cal Gb4c3] [%hint Welche Figur deckt e4, und kannst du sie fesseln?] }
+5. Bd2 { Weiß löst die Fesselung. }
+5... Ne7 { Über e7, damit der f-Bauer frei bleibt für ...f6 oder ...f5. [%cal Gf7f6] [%hint Wie entwickelst du, ohne den f-Bauern zu blockieren?] }
+6. a3 { Weiß fragt den Läufer. [%cal Ra3b4] }
+6... Ba5 { Zurückziehen statt tauschen: Der Läufer behält Wirkung und später geht er nach b6. [%hint Wohin weichst du aus und behältst die Diagonale?] }
+7. Bd3 { Der Läufer deckt e4, aber d4 wird schwächer. }
+7... Bb6 { Von b6 drückt er auf d4, die weiche Stelle. [%cal Gb6d4] [%hint Welche weiße Figur ist jetzt am schwächsten gedeckt?] }
+8. Nge2 { Weiß deckt d4 ein weiteres Mal. }
+8... O-O { Erst rochieren, dann ...c5 oder ...e5 gegen das Zentrum. [%cal Gc6c5] [%hint Was braucht dein König, bevor du den Hebel ansetzt?] }
 *

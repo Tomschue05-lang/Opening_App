@@ -1,22 +1,23 @@
 [Event "Caro-Kann: Vorstoß 4.h4"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. d4 { Weiß besetzt das ganze Zentrum und lässt dir den Hebel d5. }
-2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
-3. e5 { Weiß schließt die Mitte. Dein Läufer kommt vor e6 heraus. }
-3... Bf5 { Der Läufer kommt vor ...e6 heraus. [%cal Gf5c2] [%hint Entwickle den Damenläufer vor ...e6.] }
-4. h4 { Weiß will den Lf5 mit g4 fangen. Stoppe das mit h5. }
-4... h5 { Dein Bauer stoppt g4 und h5. [%cal Rh4h5] [%hint Halte den h-Bauern auf.] }
-( 4... e6?? { Nach 5.g4 Le4 6.f3 Lg6 7.h5 ist dein Läufer gefangen. [%cal Rg2g4] } )
-5. c4 { Weiß greift d5 an, um die Mitte zu öffnen. }
-5... e6 { Dein Bauer stützt d5 und öffnet den Lf8. [%hint Öffne den Läufer f8.] }
-6. Nc3 { Weiß entwickelt und verstärkt den Druck auf d5. }
-6... dxc4 { Weiß bekommt einen isolierten d-Bauern. [%hint Schlag auf c4.] }
-7. Bxc4 { Weiß nimmt zurück. Du bekommst dafür das Feld d5 für einen Springer. }
-7... Be7 { Dein Läufer kommt ins Spiel und greift den h4-Bauern an. [%cal Ge7h4] [%hint Entwickle den Königsläufer.] }
-( 7... c5? { 8.d5 öffnet die Mitte, solange dein König noch dort steht. Entwickle mit 7...Le7. [%cal Rd4d5] } )
-8. Nge2 { Weiß entwickelt nach e2, damit der Springer nach g3 oder f4 kann. }
-8... Nd7 { Dann ...Sb6 und ...Sd5. [%cal Gd7b6] [%hint Entwickle den Damenspringer.] }
+1. e4 { Weiß greift d5 und f5 an und öffnet Dame und Läufer. [%cal Re4d5] }
+1... c6 { Warum nicht gleich ...d5? Erst so kann nach exd5 ein Bauer zurücknehmen, und dein Lc8 bleibt frei. [%cal Gc6d5] [%hint Welcher Bauer kann einen Hebel auf d5 stützen, ohne den Läufer c8 einzusperren?] }
+2. d4 { Weiß bekommt das ganze Zentrum geschenkt, wenn du es nicht sofort angreifst. }
+2... d5 { Genau dafür war ...c6 da: Du greifst e4 an und hast d5 gedeckt. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
+3. e5 { Weiß schließt die Mitte und nimmt Raum. Sein Schwachpunkt wird d4, die Basis der Kette. [%cal Rd4e5] }
+3... Bf5 { Jetzt oder nie: Nach ...e6 bliebe der Läufer hinter den eigenen Bauern. [%cal Gc8f5] [%hint Welche Figur würde nach ...e6 eingesperrt?] }
+( 3... c5 { Auch gut: sofort gegen d4. Hier kommt zuerst der Läufer heraus. } )
+4. h4 { Weiß will mit g4 den Läufer fangen. [%cal Rg2g4] }
+4... h5 { Damit ist g4 blockiert, und der Läufer behält f5. [%cal Gh5g4] [%hint Wie verhinderst du g4, bevor es kommt?] }
+( 4... e6?? { 5.g4 Le4 6.f3 Lg6 7.h5 fängt deinen Läufer. Spiel zuerst ...h5. [%cal Rg2g4] } )
+5. c4 { Weiß greift d5 an, um die Kette zu öffnen. [%cal Rc4d5] }
+5... e6 { Jetzt stützt ...e6 d5 und öffnet den Lf8, der Damenläufer steht schon draußen. [%cal Ge6d5] [%hint Wie deckst du d5 und öffnest den Königsläufer?] }
+6. Nc3 { Weiß entwickelt und drückt auf d5. }
+6... dxc4 { Tausch auf c4: Dein Springer bekommt das Feld d5, und d4 wird ein Ziel. [%csl Gd5,Rd4] [%hint Welcher Tausch macht d5 für deinen Springer frei?] }
+7. Bxc4 { Weiß nimmt zurück, und d4 steht allein, nur noch mit Figuren zu decken. }
+7... Be7 { Entwickeln und den Bauern h4 angreifen. [%cal Ge7h4] [%hint Welcher Zug entwickelt und greift einen Randbauern an?] }
+( 7... c5? { 8.d5 öffnet die Mitte, während dein König noch dort steht. Entwickle zuerst. [%cal Rd4d5] } )
+8. Nge2 { Der Springer geht nach g3 gegen den Lf5 oder nach f4. }
+8... Nd7 { Von d7 geht er nach b6 gegen den Lc4 oder nach f8. [%cal Gd7b6] [%hint Welcher Springer kann später den Lc4 angreifen?] }
 *

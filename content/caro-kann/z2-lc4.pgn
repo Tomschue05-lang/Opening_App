@@ -1,24 +1,24 @@
 [Event "Caro-Kann: 2.Lc4 d5 4.Lb3: geschenktes Tempo"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. Bc4 { Der Läufer zielt auf f7. Dein d-Bauer kann ihn aber bald angreifen. }
-2... d5 { Greif das Zentrum an, c6 stützt den Bauern. [%hint Greif mit dem d-Bauern Läufer und e4 an.] }
-3. exd5 { Weiß tauscht, bevor du den Läufer mit dxc4 schlägst. Droht: dxc6. [%cal Rd5c6] }
-3... cxd5 { Der Läufer muss weg: ein Tempo für dich. [%cal Gd5c4] [%hint Nimm so zurück, dass der Läufer angegriffen wird.] }
-4. Bb3 { Der Läufer weicht aus und schaut auf d5. }
-4... Nc6 { Dein Springer kontrolliert d4 und e5. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
-5. d4 { Weiß nimmt Raum und verhindert e5. }
-5... Bf5 { Der Läufer kommt vor ...e6 heraus. [%cal Gf5c2] [%hint Bring den Damenläufer auf die lange freie Diagonale.] }
-6. Nf3 { Weiß entwickelt und kontrolliert e5. }
-6... e6 { Dein Bauer stützt d5, denn der Lb3 drückt darauf. [%cal Rb3d5] [%hint Stütze d5 und öffne den Läufer f8.] }
-7. O-O { Weiß ist sicher. Du stellst den Läufer nach d6 gegen h2. }
-7... Bd6 { Der Läufer kontrolliert e5 und zielt auf h2. [%cal Gd6h2] [%hint Entwickle den Königsläufer aktiv.] }
-8. c3 { Weiß stützt d4. Der Lb3 beißt an d5 auf Granit. }
-8... Nge7 { So bleibt der f-Bauer frei, du brauchst ihn gleich. [%hint Entwickle den zweiten Springer so, dass der f-Bauer frei bleibt.] }
-9. Bg5 { Der Läufer greift den Se7 an. Du brichst die Fesselung mit Dc7. }
-9... Qc7 { Die Dame weicht der Fesselung aus. [%hint Zieh die Dame aus der Linie des Läufers.] }
-10. Bh4 { Der Läufer will über g3 deinen Ld6 tauschen. Mit f6 bereitest du e5 vor. }
-10... f6 { Dein Bauer nimmt Weiß die Felder e5 und g5. [%cal Gf6e5] [%hint Sichere e5 mit einem Bauern.] }
+1. e4 { Weiß greift d5 und f5 an und öffnet Dame und Läufer. [%cal Re4d5] }
+1... c6 { Warum nicht gleich ...d5? Erst so kann nach exd5 ein Bauer zurücknehmen, und dein Lc8 bleibt frei. [%cal Gc6d5] [%hint Welcher Bauer kann einen Hebel auf d5 stützen, ohne den Läufer c8 einzusperren?] }
+2. Bc4 { Weiß zielt auf f7, ohne die Mitte zu besetzen. }
+2... d5 { Greif die Mitte an, c6 stützt den Bauern, und der Läufer c4 steht im Weg. [%cal Gd5c4,Gd5e4] [%hint Wie greifst du e4 und c4 mit einem Zug an?] }
+3. exd5 { Weiß muss tauschen, sonst schlägst du auf c4. }
+3... cxd5 { Mit dem c-Bauern: Die c-Linie wird halboffen. [%cal Ga8c8] [%hint Womit nimmst du zurück und öffnest eine Linie?] }
+4. Bb3 { Weiß rettet den Läufer, der dabei nur auf d5 schaut und Zeit kostet. }
+4... Nc6 { Der Springer kontrolliert d4 und e5, ehe Weiß sie besetzt. [%cal Gc6d4] [%hint Welche Figur kämpft zuerst um die Mitte?] }
+5. d4 { Weiß nimmt Raum und verhindert ...e5. }
+5... Bf5 { Vor ...e6 heraus, der Läufer bekommt die freie Diagonale. [%cal Gf5c2] [%hint Welche Figur käme nach ...e6 nicht mehr heraus?] }
+6. Nf3 { Weiß entwickelt. }
+6... e6 { Der Lb3 drückt auf d5, also stützt ...e6. [%cal Rb3d5] [%hint Welcher Bauer deckt d5 gegen den Lb3?] }
+7. O-O { Weiß rochiert. }
+7... Bd6 { Der Läufer zielt auf h2 und macht die Rochade frei. [%cal Gd6h2] [%hint Wo wirkt der Königsläufer?] }
+8. c3 { Weiß stützt d4. }
+8... Nge7 { Nach e7 bleibt f6 frei, den brauchst du gleich für ...e5. [%cal Gf7f6] [%hint Wie entwickelst du, sodass der f-Bauer frei bleibt?] }
+9. Bg5 { Der Läufer fesselt den Se7 an die Dame. }
+9... Qc7 { Die Dame geht aus der Fesselung und bleibt auf der c-Linie. [%hint Wie löst du die Fesselung, ohne Schwächen zu machen?] }
+10. Bh4 { Weiß will über g3 deinen Ld6 tauschen. }
+10... f6 { Jetzt ...e5 vorbereiten: f6 stützt ...e5 und nimmt den weißen Figuren e5 und g5. [%cal Gf6e5,Gf6g5] [%hint Welcher Bauer bereitet ...e5 vor?] }
 *

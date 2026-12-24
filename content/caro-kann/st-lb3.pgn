@@ -1,23 +1,24 @@
 [Event "Caro-Kann: 2.Lc4 d5 3.Lb3: e4 gehört dir"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. Bc4 { Der Läufer zielt auf f7. Dein d-Bauer kann ihn aber bald angreifen. }
-2... d5 { Dein Bauer greift e4 und gleich auch den Läufer an. [%cal Gd5c4] [%hint Greif mit dem d-Bauern Läufer und e4 an.] }
-3. Bb3 { Ungenau: e4 wird nicht gedeckt. [%csl Re4] }
-3... dxe4 { Ein Bauer mehr. [%hint Sieh nach, ob e4 gedeckt ist.] }
-4. Qh5 { Die Dame greift f7 und h7 an. Droht: Dxf7+. Mit g6 vertreibst du sie. [%cal Rh5f7] }
-4... g6 { Versperrt der Dame den Weg nach f7 und greift sie an. [%cal Gg6h5] [%hint Stell etwas zwischen Dame und f7 und greif sie dabei an.] }
-( 4... Nf6?? { Greift die Dame an, aber 5.Dxf7+ kommt mit Schach und dein König irrt durch die Mitte. [%cal Rh5f7] } )
+1. e4 { Weiß greift d5 und f5 an und öffnet Dame und Läufer. [%cal Re4d5] }
+1... c6 { Warum nicht gleich ...d5? Erst so kann nach exd5 ein Bauer zurücknehmen, und dein Lc8 bleibt frei. [%cal Gc6d5] [%hint Welcher Bauer kann einen Hebel auf d5 stützen, ohne den Läufer c8 einzusperren?] }
+2. Bc4 { Weiß zielt auf f7, ohne die Mitte zu besetzen. }
+2... d5 { Greif die Mitte an, c6 stützt den Bauern, und der Läufer c4 steht im Weg. [%cal Gd5c4,Gd5e4] [%hint Wie greifst du e4 und c4 mit einem Zug an?] }
+3. Bb3 { Ungenau: Der Läufer flieht und lässt e4 ohne Deckung. [%csl Re4] }
+3... dxe4 { Nimm den Bauern, denn niemand deckt e4. [%hint Welcher weiße Bauer ist jetzt ungedeckt?] }
+4. Qh5 { Die Dame greift f7 und h7 an. Droht: Dxf7+. [%cal Rh5f7] }
+4... g6 { Sperrt den Weg nach f7 und greift die Dame an. [%cal Gg6h5] [%hint Wie sperrst du f7 und greifst gleichzeitig die Dame an?] }
+( 4... Nf6?? { 5.Dxf7+ mit Schach, und dein König wandert durch die Mitte. Spiel erst ...g6. [%cal Rh5f7] } )
+( 4... e6 { Auch gut: Du deckst f7 und behältst den Bauern. } )
 5. Qe2 { Die Dame weicht aus und greift e4 an. }
-5... Nf6 { Der Springer deckt e4. [%cal Gf6e4] [%hint Decke deinen Mehrbauern mit dem Königsspringer.] }
-6. Nc3 { Zweiter Angriff auf e4. Dein Läufer deckt ihn. }
-6... Bf5 { Dein Läufer deckt e4 ein zweites Mal. [%cal Gf5e4] [%hint Decke e4 mit dem Damenläufer.] }
-7. f3 { Weiß greift e4 an und öffnet Linien. Droht: fxe4. [%cal Rf3e4] }
-7... exf3 { Nimm und bleib einen Bauern vorn. [%hint Nimm den angebotenen Bauern.] }
-8. Nxf3 { Weiß hat schnelle Entwicklung für den Bauern. Dein Läufer geht nach g7 und hält d4 im Blick. }
-8... Bg7 { Auf der langen Diagonale schützt er auch deinen König. [%hint Entwickle den Läufer auf die lange Diagonale.] }
-9. d4 { Weiß baut die Mitte auf, hat aber einen Bauern weniger. }
-9... O-O { Ein gesunder Bauer mehr. [%hint Bring den König in Sicherheit.] }
+5... Nf6 { Der Springer deckt e4. [%cal Gf6e4] [%hint Welche Figur deckt den Mehrbauern?] }
+6. Nc3 { Weiß greift e4 ein zweites Mal an. }
+6... Bf5 { Zweite Deckung, und der Läufer ist vor ...e6 heraus. [%cal Gf5e4] [%hint Welche Figur deckt e4 und kommt dabei heraus?] }
+7. f3 { Weiß will Linien öffnen. Droht: fxe4. [%cal Rf3e4] }
+7... exf3 { Nimm: Du bleibst einen Bauern vorn. [%hint Was bekommst du, wenn du annimmst?] }
+8. Nxf3 { Weiß hat Entwicklung, aber nicht genug. }
+8... Bg7 { Der Läufer schützt deinen König und zielt auf d4. [%cal Gg7d4] [%hint Wie schützt du den König und kontrollierst die Mitte?] }
+9. d4 { Weiß baut die Mitte auf, bleibt aber einen Bauern zurück. }
+9... O-O { Sicher stehen und den Bauern behalten: Das ist dein ganzer Plan. [%hint Was braucht dein König zuerst?] }
 *

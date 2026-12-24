@@ -1,26 +1,29 @@
 [Event "Caro-Kann: Panow-Angriff 4.c4"]
 [Result "*"]
 
-1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
-1... c6 { Dein Bauer bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. d4 { Weiß besetzt das ganze Zentrum und lässt dir den Hebel d5. }
-2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
-3. exd5 { Weiß tauscht im Zentrum. Droht: dxc6. [%cal Rd5c6] }
-3... cxd5 { Mit dem c-Bauern zurück, du behältst die Mitte. [%hint Nimm zurück.] }
-4. c4 { Weiß greift d5 an und will ein offenes Spiel. Droht: c5 oder cxd5. [%cal Rc4c5] }
-4... Nf6 { Dein Springer kommt ins Spiel und deckt d5. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
-5. Nc3 { Der Springer ist der zweite Angreifer auf d5. }
-5... e6 { Dein Bauer stützt d5 und öffnet den Lf8. [%hint Öffne den Läufer f8.] }
-6. Nf3 { Weiß entwickelt. Droht: c5 mit Raum am Damenflügel. [%cal Rc4c5] }
-6... Bb4 { Dein Läufer drückt auf c3 und d4. [%cal Gb4c3] [%hint Fessle den Springer auf c3.] }
-7. cxd5 { Weiß löst die Spannung. Danach hat Weiß einen einzelnen Bauern auf d4: dein Ziel. }
-7... Nxd5 { Der Springer steht auf d5 fest in der Mitte. [%hint Nimm mit dem Springer zurück.] }
-8. Qc2 { Die Dame deckt den Sc3 und schaut nach h7. }
-8... Nc6 { Dein Springer drückt auf d4. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
-9. Bd3 { Weiß zielt auf h7 und will rochieren. Lxh7 wäre noch schlecht: ...g6 sperrt den Läufer ein. [%cal Gg7g6] }
-9... Ba5 { Der Läufer bleibt auf der Diagonale gegen c3. [%hint Weich mit dem Läufer zurück, behalte c3 im Blick.] }
-10. a3 { Weiß nimmt dir das Feld b4 und will rochieren. }
-10... Nxc3 { Tausch den Sc3, danach wird c3 zur Schwäche. [%hint Tausch die Springer.] }
-11. bxc3 { Weiß nimmt zurück. Nun ist d4 schwächer gedeckt, als es aussieht. }
-11... Nxd4 { Der Bauer d4 fällt, c3 ist gefesselt. [%cal Ga5c3] [%hint Nimm den Bauern auf d4.] }
-( 11... O-O? { 12.Lxh7+ gewinnt einen Bauern und öffnet deinen König. Nimm zuerst mit 11...Sxd4. [%cal Rd3h7] } ) *
+1. e4 { Weiß greift d5 und f5 an und öffnet Dame und Läufer. [%cal Re4d5] }
+1... c6 { Warum nicht gleich ...d5? Erst so kann nach exd5 ein Bauer zurücknehmen, und dein Lc8 bleibt frei. [%cal Gc6d5] [%hint Welcher Bauer kann einen Hebel auf d5 stützen, ohne den Läufer c8 einzusperren?] }
+2. d4 { Weiß bekommt das ganze Zentrum geschenkt, wenn du es nicht sofort angreifst. }
+2... d5 { Genau dafür war ...c6 da: Du greifst e4 an und hast d5 gedeckt. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
+3. exd5 { Weiß löst die Spannung. Deine Antwort: eine offene c-Linie und freie Läufer. }
+3... cxd5 { Mit dem c-Bauern zurück: Die c-Linie öffnet sich, und die Mitte bleibt fest. [%cal Ga8c8] [%hint Womit nimmst du zurück, um eine Linie zu öffnen?] }
+( 3... Qxd5?! { Nach 4.c4 und Sc3 jagt Weiß deine Dame und baut die Mitte auf. Nimm mit dem c-Bauern. [%cal Rc2c4] } )
+4. c4 { Der Panow-Angriff: Weiß will Zentrum und offene Linien. Dafür bleibt d4 allein. [%cal Rc4d5] }
+4... Nf6 { Deck d5 mit Entwicklung, statt den Bauern zu halten. [%cal Gf6d5] [%hint Wie deckst du d5 und entwickelst dabei?] }
+5. Nc3 { Weiß greift d5 zum zweiten Mal an. }
+5... e6 { Ausnahme: Hier stützt ...e6 d5 vor dem Damenläufer, denn d5 darf nicht fallen. [%cal Ge6d5] [%hint Womit stützt du d5 und öffnest den Königsläufer?] }
+6. Nf3 { Weiß entwickelt und will rochieren. }
+6... Bb4 { Der Läufer fesselt den Sc3, den Hauptangreifer von d5, und macht die Rochade frei. [%cal Gb4c3] [%hint Wie nimmst du dem Sc3 seine Kraft gegen d5?] }
+7. cxd5 { Weiß löst die Spannung und behält d4 isoliert. Genau das ist dein Ziel. [%csl Rd4] }
+7... Nxd5 { Der Springer steht auf d5 vor dem Isolani und blockiert ihn. [%cal Gd5c3] [%hint Womit blockierst du den einzelnen Bauern?] }
+8. Qc2 { Die Dame deckt c3 und blickt nach h7. }
+8... Nc6 { Jetzt greift der zweite Springer d4 an. [%cal Gc6d4] [%hint Welche Figur greift den isolierten Bauern an?] }
+9. Bd3 { Weiß zielt auf h7 und will rochieren. }
+9... Ba5 { Der Läufer bleibt am Sc3 dran, statt zu tauschen. [%cal Ga5c3] [%hint Wie behältst du den Druck auf c3?] }
+( 9... O-O?! { 10.Lxh7+ gewinnt einen Bauern mit Schach und holt den König heraus. Zieh den Läufer. [%cal Rd3h7] } )
+10. a3 { Weiß nimmt dir b4, damit die Fesselung nicht zurückkommt. }
+10... Nxc3 { Jetzt tauschen: c3 wird schwach, und d4 verliert den Verteidiger. [%cal Gd5c3] [%hint Welcher Tausch macht d4 weich?] }
+11. bxc3 { Weiß nimmt mit dem Bauern. Nun ist c3 gefesselt. }
+11... Nxd4 { Der c3-Bauer ist gefesselt und kann d4 nicht richtig decken. [%cal Ga5e1,Gc6d4] [%hint Welcher Bauer ist gefesselt, und was deckt er deshalb nicht?] }
+( 11... O-O? { 12.Lxh7+ gewinnt einen Bauern. Nimm zuerst auf d4. [%cal Rd3h7] } )
+*
