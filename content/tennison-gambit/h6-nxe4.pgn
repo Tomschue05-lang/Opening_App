@@ -1,0 +1,20 @@
+[Event "Tennison: 3...h6 4.Sxe4 Sf6 5.Sxf6+ exf6 6.d4 Ld6 7.Ld3 0-0"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte und machst Läufer und Dame Platz. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... d5 { Skandinavisch: Schwarz greift e4 sofort an. [%cal Rd5e4] }
+2. Nf3 { Du lässt e4 stehen und lockst den Bauern nach e4. [%cal Gf3g5] [%hint Entwickle, statt zu schlagen.] }
+2... dxe4 { Schwarz nimmt und greift den Springer an. [%cal Re4f3] }
+3. Ng5 { Der Springer greift e4 und f7 an. [%cal Gg5e4,Gg5f7] [%hint Spring nach vorn.] }
+3... h6 { Schwarz fragt den Springer. [%cal Rh6g5] }
+4. Nxe4 { Du holst den Bauern zurück. [%cal Ge4d6] [%hint Nimm den Bauern, das Opfer auf f7 ist zu früh.] }
+( 4. Nxf7? { Das Opfer ist hier zu früh, dem Angriff fehlen Figuren. [%cal Re8f7] } )
+4... Nf6 { Schwarz greift den Springer an. [%cal Rf6e4] }
+5. Nxf6+ { Du verdoppelst die Bauern. [%cal Gf6e8] [%hint Tausch auf f6.] }
+5... exf6 { Schwarz öffnet die e-Linie. [%cal Rf8d6] }
+6. d4 { Du nimmst die Mitte. [%cal Gd4e5,Gd4c5] [%hint Besetze die Mitte.] }
+6... Bd6 { Schwarz entwickelt sich. [%cal Rd6h2] }
+7. Bd3 { Der Läufer schaut auf h7. [%cal Gd3h7] [%hint Stell den Läufer aktiv.] }
+7... O-O { Schwarz rochiert. [%cal Rf8e8] }
+8. O-O { Du hast am Damenflügel einen Bauern mehr. [%cal Gc2c4,Gf1e1] [%hint Rochiere auch.] }
+*

@@ -1,0 +1,21 @@
+[Event "Tennison: 4...e5 5.Sc3 Da5 6.dxe4 h6 7.Sf3 Sf6"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte und machst Läufer und Dame Platz. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... d5 { Skandinavisch: Schwarz greift e4 sofort an. [%cal Rd5e4] }
+2. Nf3 { Du lässt e4 stehen und lockst den Bauern nach e4. [%cal Gf3g5] [%hint Entwickle, statt zu schlagen.] }
+2... dxe4 { Schwarz nimmt und greift den Springer an. [%cal Re4f3] }
+3. Ng5 { Der Springer greift e4 und f7 an. [%cal Gg5e4,Gg5f7] [%hint Spring nach vorn.] }
+3... Qd5 { Die Dame deckt e4 und greift g5 an. [%cal Rd5e4,Rd5g5] }
+4. d3 { Du deckst g5 mit dem Läufer und greifst e4 an. [%cal Gd3e4,Gc1g5] [%hint Öffne dem Läufer den Weg nach g5.] }
+( 4. Nxf7? { Das Opfer bringt nichts. d3 deckt g5 und greift an. [%cal Gd2d3] } )
+( 4. Nxe4? { Die Dame nimmt den Springer mit Schach. [%cal Rd5e4] } )
+4... e5 { Schwarz deckt e4 indirekt und öffnet f8. [%cal Rf8g5] }
+5. Nc3 { Du jagst die Dame. [%cal Gc3d5] [%hint Entwickle dich mit Tempo.] }
+5... Qa5 { Die Dame fesselt den Springer. [%cal Ra5c3] }
+6. dxe4 { Du holst den Bauern zurück. [%cal Ge4d5] [%hint Nimm den Bauern.] }
+6... h6 { Schwarz fragt den Springer. [%cal Rh6g5] }
+7. Nf3 { Der Springer geht zurück und greift e5 an. [%cal Gf3e5] [%hint Greif beim Rückzug etwas an.] }
+7... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+8. Bd2 { Du löst die Fesselung, Sd5 droht. [%cal Gc3d5,Gd2a5] [%hint Entfessle den Springer.] }
+*

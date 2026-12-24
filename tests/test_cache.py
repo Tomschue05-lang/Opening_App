@@ -4,6 +4,7 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 from opening_trainer.app import CONTENT_DIR, create_app
 from opening_trainer.cache import content_signature
+from opening_trainer.content import _parse_pgn
 
 
 def make(tmp_path):
@@ -53,3 +54,14 @@ def test_signature_sees_nested_files_and_ignores_missing_folders(tmp_path):
     assert [(Path(p).name, size) for p, _, size in first] == [("x.pgn", 1)]
     (tmp_path / "a" / "neu.toml").write_text("", encoding="utf-8")
     assert content_signature(tmp_path) != first
+
+
+def test_unchanged_pgns_are_not_parsed_again(tmp_path):
+    dst, app, c = make(tmp_path)
+    c.get("/api/openings")
+    before = _parse_pgn.cache_info().misses
+    pgn = next((dst / "pirc").glob("*.pgn"))
+    pgn.write_text(pgn.read_text(encoding="utf-8") + "\n", encoding="utf-8")
+    c.get("/api/openings")
+    assert app.state.content_cache.loads == 2
+    assert _parse_pgn.cache_info().misses == before + 1

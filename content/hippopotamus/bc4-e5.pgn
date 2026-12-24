@@ -1,0 +1,23 @@
+[Event "Hippopotamus: 4.Lc4 e6 5.Sc3 und 7.e5 Lb7"]
+[Result "*"]
+
+1. e4 { Weiß nimmt die Mitte. [%cal Re4d5] }
+1... g6 { Du machst dem Läufer Platz und lässt Weiß kommen. [%cal Gf8g7] [%hint Bereite ...Lg7 vor.] }
+2. d4 { Weiß baut eine breite Mitte. [%cal Rd4e5] }
+2... Bg7 { Der Läufer schaut auf d4 und e5. [%cal Gg7d4] [%hint Stell den Läufer auf die lange Diagonale.] }
+3. Nf3 { Weiß deckt d4. [%cal Rf3e5] }
+3... d6 { Du nimmst Weiß das Feld e5. [%cal Gd6e5] [%hint Kontrolliere e5.] }
+4. Bc4 { Weiß zielt auf f7. [%cal Rc4f7] }
+4... e6 { Du machst die Diagonale zu. [%cal Ge6d5] [%hint Verstelle den Läufer.] }
+5. Nc3 { Weiß stützt e4. [%cal Rc3e4] }
+5... Ne7 { Du entwickelst dich. [%cal Ge7d5,Ge8g8] [%hint Entwickle den Springer.] }
+6. O-O { Weiß rochiert. [%cal Rf1e1] }
+6... b6 { Der Läufer c8 bekommt b7. [%cal Gc8b7] [%hint Mach b7 frei.] }
+7. e5 { Weiß stößt vor und öffnet b7 die Diagonale. [%cal Re5d6] }
+7... Bb7 { Dein Läufer greift f3 an. [%cal Gb7f3] [%hint Nutze die offene Diagonale.] }
+( 7... dxe5? { Erst den Läufer nach b7, dann nehmen. [%cal Gc8b7] } )
+8. Re1 { Weiß stützt e5. [%cal Re1e5] }
+8... O-O { Dein König ist sicher. [%cal Gf8e8] [%hint Bring den König weg.] }
+9. Bg5 { Weiß fesselt den Springer. [%cal Rg5e7] }
+9... dxe5 { Du löst die Spannung. [%cal Ge5d4] [%hint Nimm auf e5.] }
+*

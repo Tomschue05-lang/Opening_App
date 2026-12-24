@@ -1,0 +1,21 @@
+[Event "Tennison: 4...Lf5 5.Df3 Dd7 6.Sg3 Le6 7.Dxb7 Ld5"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte und machst Läufer und Dame Platz. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... d5 { Skandinavisch: Schwarz greift e4 sofort an. [%cal Rd5e4] }
+2. Nf3 { Du lässt e4 stehen und lockst den Bauern nach e4. [%cal Gf3g5] [%hint Entwickle, statt zu schlagen.] }
+2... dxe4 { Schwarz nimmt und greift den Springer an. [%cal Re4f3] }
+3. Ng5 { Der Springer greift e4 und f7 an. [%cal Gg5e4,Gg5f7] [%hint Spring nach vorn.] }
+3... e5 { Schwarz gibt den Bauern zurück und nimmt die Mitte. [%cal Rd8g5,Re5d4] }
+4. Nxe4 { Die Dame griff g5 an, du nimmst den Bauern. [%cal Ge4d6] [%hint Rette den Springer mit Gewinn.] }
+( 4. Bc4? { Der Springer hängt: Die Dame nimmt auf g5. [%cal Rd8g5] } )
+4... Bf5 { Schwarz greift den Springer an. [%cal Rf5e4] }
+5. Qf3 { Du deckst e4 und greifst f5 an. [%cal Gf3f5,Gf3e4] [%hint Deck und greif zugleich an.] }
+5... Qd7 { Schwarz deckt f5. [%cal Rd7f5] }
+6. Ng3 { Du greifst f5 noch einmal an. [%cal Gg3f5,Gf3b7] [%hint Öffne der Dame die Diagonale.] }
+6... Be6 { Der Läufer weicht aus, b7 hängt. [%cal Re6a2] }
+7. Qxb7 { Du nimmst und greifst a8 an. [%cal Gb7a8] [%hint Der Bauer b7 ist frei.] }
+( 7. Bd3? { Verpass den Bauern b7 nicht. [%cal Gf3b7] } )
+7... Bd5 { Schwarz greift die Dame an. [%cal Rd5b7] }
+8. Qb5 { Du bietest den Damentausch an. [%cal Gb5d7] [%hint Fessle die Dame mit einem Tauschangebot.] }
+*

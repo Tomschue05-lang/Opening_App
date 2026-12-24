@@ -1,0 +1,20 @@
+[Event "Hippopotamus: 1.c4 g6 mit ...e5 und e4"]
+[Result "*"]
+
+1. c4 { Weiß spielt Englisch. [%cal Rc4d5] }
+1... g6 { Dein Aufbau bleibt derselbe. [%cal Gf8g7] [%hint Bereite ...Lg7 vor.] }
+2. Nc3 { Weiß schaut auf d5. [%cal Rc3d5] }
+2... Bg7 { Der Läufer greift c3 an. [%cal Gg7c3] [%hint Stell den Läufer auf die lange Diagonale.] }
+3. g3 { Weiß stellt den Läufer nach g2. [%cal Rf1g2] }
+3... d6 { Du bereitest ...e5 vor. [%cal Ge7e5] [%hint Stütze e5.] }
+4. Bg2 { Der Läufer schaut auf d5. [%cal Rg2d5] }
+4... e5 { Ohne Bauer auf d4 nimmst du die Mitte. [%cal Ge5d4] [%hint Weiß lässt dir die Mitte, nimm sie.] }
+5. d3 { Weiß stützt e4. [%cal Rd3e4] }
+5... Ne7 { Der f-Bauer bleibt frei. [%cal Gf7f5] [%hint Lass den f-Bauern frei.] }
+6. e4 { Weiß macht d5 fest und lässt d4 frei. [%cal Re4d5] }
+6... O-O { Dein König ist sicher. [%cal Gf7f5] [%hint Rochiere.] }
+7. Nge2 { Weiß bewacht d4. [%cal Re2d4] }
+7... Nbc6 { Du schaust auf das schwache Feld d4. [%cal Gc6d4] [%hint Schau auf d4.] }
+8. O-O { Weiß rochiert. [%cal Rf2f4] }
+8... a5 { Du bremst b4. [%cal Ga5b4] [%hint Bremse den Damenflügel.] }
+*

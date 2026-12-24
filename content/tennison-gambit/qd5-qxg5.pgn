@@ -1,0 +1,19 @@
+[Event "Tennison: 4...Dxg5 5.Lxg5 Sc6 6.c3 e5"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte und machst Läufer und Dame Platz. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... d5 { Skandinavisch: Schwarz greift e4 sofort an. [%cal Rd5e4] }
+2. Nf3 { Du lässt e4 stehen und lockst den Bauern nach e4. [%cal Gf3g5] [%hint Entwickle, statt zu schlagen.] }
+2... dxe4 { Schwarz nimmt und greift den Springer an. [%cal Re4f3] }
+3. Ng5 { Der Springer greift e4 und f7 an. [%cal Gg5e4,Gg5f7] [%hint Spring nach vorn.] }
+3... Qd5 { Die Dame deckt e4 und greift g5 an. [%cal Rd5e4,Rd5g5] }
+4. d3 { Du deckst g5 mit dem Läufer und greifst e4 an. [%cal Gd3e4,Gc1g5] [%hint Öffne dem Läufer den Weg nach g5.] }
+( 4. Nxf7? { Das Opfer bringt nichts. d3 deckt g5 und greift an. [%cal Gd2d3] } )
+( 4. Nxe4? { Die Dame nimmt den Springer mit Schach. [%cal Rd5e4] } )
+4... Qxg5 { Schwarz nimmt den Springer und verliert die Dame. [%cal Rg5c1] }
+5. Bxg5 { Der Läufer c1 war frei, du gewinnst die Dame. [%cal Gg5e7] [%hint Welche Figur sieht jetzt g5?] }
+5... Nc6 { Schwarz spielt ohne Dame weiter. [%cal Rc6d4] }
+6. c3 { Du nimmst dem Springer d4 und b4. [%cal Gc3d4] [%hint Halte den Springer klein.] }
+6... e5 { Schwarz greift den Läufer nicht an, sondern macht f8 frei. [%cal Rf8e7] }
+7. dxe4 { Du nimmst auch den Bauern. [%cal Ge4d5] [%hint Nimm den Bauern.] }
+*

@@ -1,0 +1,23 @@
+[Event "Tennison: 4...Lf5 5.Lxf7+ Kd7 6.Lb3 De8 7.Sf7 e6 8.Sxh8 Sc6"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte und machst Läufer und Dame Platz. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... d5 { Skandinavisch: Schwarz greift e4 sofort an. [%cal Rd5e4] }
+2. Nf3 { Du lässt e4 stehen und lockst den Bauern nach e4. [%cal Gf3g5] [%hint Entwickle, statt zu schlagen.] }
+2... dxe4 { Schwarz nimmt und greift den Springer an. [%cal Re4f3] }
+3. Ng5 { Der Springer greift e4 und f7 an. [%cal Gg5e4,Gg5f7] [%hint Spring nach vorn.] }
+3... Nf6 { Schwarz deckt den Mehrbauern. [%cal Rf6e4] }
+4. Bc4 { Jetzt zielen zwei Figuren auf f7. [%cal Gc4f7,Gg5f7] [%hint Greif f7 ein zweites Mal an.] }
+( 4. d3?! { Die „Rakete“ hofft auf ...h6. Nach ...Lg4 fehlt dir nur der Bauer. [%cal Gd3e4] } )
+4... Bf5 { Schwarz deckt e4 und vergisst f7. [%cal Rf5e4] }
+5. Bxf7+ { Du nimmst den Bauern mit Schach. [%cal Gf7e8] [%hint f7 ist nur vom König gedeckt.] }
+( 5. Nc3? { Verpass f7 nicht, der Bauer hängt mit Schach. [%cal Gc4f7] } )
+5... Kd7 { Der König muss in die Mitte. [%cal Rd7e6] }
+6. Bb3 { Der Läufer geht aus dem Weg, Sf7 droht. [%cal Gg5f7,Gb3e6] [%hint Mach dem Springer Platz.] }
+6... Qe8 { Die Dame deckt f7. [%cal Re8f7] }
+7. Nf7 { Der Springer greift trotzdem den Turm an. [%cal Gf7h8,Gf7e5] [%hint Greif den Turm an.] }
+7... e6 { Schwarz gibt den Turm und sperrt den Läufer aus. [%cal Re6b3] }
+8. Nxh8 { Du hast den Turm. [%cal Gh8f7] [%hint Nimm den Turm.] }
+8... Nc6 { Schwarz entwickelt sich. [%cal Rc6d4] }
+9. h3 { Du nimmst Schwarz das Feld g4. [%cal Gh3g4] [%hint Halte Figuren von g4 fern.] }
+*

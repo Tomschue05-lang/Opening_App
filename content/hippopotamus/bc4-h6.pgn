@@ -1,0 +1,26 @@
+[Event "Hippopotamus: 4.Lc4 e6 5.0-0 und 7.Te1 h6"]
+[Result "*"]
+
+1. e4 { Weiß nimmt die Mitte. [%cal Re4d5] }
+1... g6 { Du machst dem Läufer Platz und lässt Weiß kommen. [%cal Gf8g7] [%hint Bereite ...Lg7 vor.] }
+2. d4 { Weiß baut eine breite Mitte. [%cal Rd4e5] }
+2... Bg7 { Der Läufer schaut auf d4 und e5. [%cal Gg7d4] [%hint Stell den Läufer auf die lange Diagonale.] }
+3. Nf3 { Weiß deckt d4. [%cal Rf3e5] }
+3... d6 { Du nimmst Weiß das Feld e5. [%cal Gd6e5] [%hint Kontrolliere e5.] }
+4. Bc4 { Weiß zielt auf f7. [%cal Rc4f7] }
+4... e6 { Du machst die Diagonale zu. [%cal Ge6d5] [%hint Verstelle den Läufer.] }
+5. O-O { Weiß rochiert. [%cal Rf1e1] }
+5... Ne7 { Der Springer deckt d5 und f5. [%cal Ge7d5,Ge8g8] [%hint Entwickle dich hinter den Bauern.] }
+6. Nc3 { Weiß entwickelt sich. [%cal Rc3d5] }
+6... b6 { Der Läufer c8 bekommt b7. [%cal Gc8b7] [%hint Mach b7 frei.] }
+7. Re1 { Weiß stützt e4. [%cal Re1e4] }
+7... h6 { Du nimmst Weiß Lg5 und Sg5. [%cal Gh6g5] [%hint Nimm das Feld g5.] }
+8. Be3 { Weiß entwickelt sich. [%cal Re3h6] }
+8... Bb7 { Beide Läufer zielen auf die Mitte. [%cal Gb7e4] [%hint Greif e4 an.] }
+9. Qd2 { Weiß greift h6 an, der Turm deckt. [%cal Re3h6] }
+9... Nd7 { Du deckst e5 und c5. [%cal Gd7e5,Gd7f6] [%hint Entwickle den zweiten Springer.] }
+10. Rad1 { Weiß stellt die Türme in die Mitte. [%cal Rd1d4] }
+10... a6 { Jetzt droht ...b5 mit Angriff auf den Läufer. [%cal Gb6b5] [%hint Bereite ...b5 vor.] }
+11. a4 { Weiß stoppt ...b5. [%cal Ra4b5] }
+11... Nf6 { Du drückst auf e4. [%cal Gf6e4,Gb7e4] [%hint Greif e4 an.] }
+*

@@ -1,0 +1,24 @@
+[Event "Tennison: 4...e5 5.Sxf7 Dd4 6.De2 Lg4 7.Df1 Tg8 8.c3 Dc5"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte und machst Läufer und Dame Platz. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... d5 { Skandinavisch: Schwarz greift e4 sofort an. [%cal Rd5e4] }
+2. Nf3 { Du lässt e4 stehen und lockst den Bauern nach e4. [%cal Gf3g5] [%hint Entwickle, statt zu schlagen.] }
+2... dxe4 { Schwarz nimmt und greift den Springer an. [%cal Re4f3] }
+3. Ng5 { Der Springer greift e4 und f7 an. [%cal Gg5e4,Gg5f7] [%hint Spring nach vorn.] }
+3... Nf6 { Schwarz deckt den Mehrbauern. [%cal Rf6e4] }
+4. Bc4 { Jetzt zielen zwei Figuren auf f7. [%cal Gc4f7,Gg5f7] [%hint Greif f7 ein zweites Mal an.] }
+( 4. d3?! { Die „Rakete“ hofft auf ...h6. Nach ...Lg4 fehlt dir nur der Bauer. [%cal Gd3e4] } )
+4... e5 { Schwarz öffnet dem Läufer den Weg und übersieht f7. [%cal Rf8c5] }
+5. Nxf7 { Du gabelst Dame und Turm. [%cal Gf7d8,Gf7h8] [%hint Der Springer greift zwei Figuren an.] }
+( 5. Nxe4? { Du verpasst die Gabel auf f7. [%cal Gg5f7] } )
+5... Qd4 { Die Dame greift c4 und f2 an. [%cal Rd4c4,Rd4f2] }
+6. Qe2 { Du deckst Läufer und f2. [%cal Ge2c4,Ge2f2] [%hint Deck beides mit einem Zug.] }
+( 6. Nd8? { Die Dame steht nicht mehr auf d8. } )
+6... Bg4 { Schwarz greift die Dame an. [%cal Rg4e2] }
+7. Qf1 { Die Dame deckt weiter c4 und f2. [%cal Gf1c4,Gf1f2] [%hint Bleib bei c4 und f2.] }
+7... Rg8 { Schwarz rettet den Turm. [%cal Rg8h8] }
+8. c3 { Du jagst die Dame. [%cal Gc3d4] [%hint Frag die Dame.] }
+8... Qc5 { Die Dame greift weiter c4 an. [%cal Rc5c4] }
+9. Ng5 { Der Springer kehrt zurück, der Läufer trifft g8. [%cal Gc4g8] [%hint Öffne deinem Läufer die Diagonale.] }
+*

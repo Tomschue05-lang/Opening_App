@@ -11,6 +11,7 @@ import json
 import re
 import tomllib
 from dataclasses import asdict, dataclass, field
+from functools import lru_cache
 from pathlib import Path
 
 import chess
@@ -226,6 +227,16 @@ def _shapes(node: chess.pgn.ChildNode) -> tuple[list[list[str]], list[str]]:
 
 
 def parse_variation_pgn(text: str, where: str, issues: list[Issue]) -> list[Move]:
+    moves, found = _parse_pgn(text, where)
+    issues.extend(found)
+    return list(moves)
+
+
+# Unveränderte PGNs nicht neu lesen: Sonst kostet jede geänderte Datei das Einlesen aller Linien (rund 8 s).
+# shortcut: 16384 PGNs, darüber wird wieder mehr neu gelesen; bei mehr Linien erhöhen
+@lru_cache(maxsize=16384)
+def _parse_pgn(text: str, where: str) -> tuple[list[Move], list[Issue]]:
+    issues: list[Issue] = []
     game = chess.pgn.read_game(io.StringIO(text))
     if game is None:
         raise ContentError(f"{where}: keine Partie im PGN gefunden")
@@ -263,7 +274,7 @@ def parse_variation_pgn(text: str, where: str, issues: list[Issue]) -> list[Move
         ply += 1
     if not moves:
         issues.append(Issue("error", where, "PGN enthält keine Züge"))
-    return moves
+    return moves, issues
 
 
 def load_opening(folder: Path, issues: list[Issue] | None = None) -> Opening:

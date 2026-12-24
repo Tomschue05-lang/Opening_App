@@ -1,0 +1,24 @@
+[Event "Hippopotamus: 4.c3 e6 5.Ld3 und 8.Lf4 h6"]
+[Result "*"]
+
+1. e4 { Weiß nimmt die Mitte. [%cal Re4d5] }
+1... g6 { Du machst dem Läufer Platz und lässt Weiß kommen. [%cal Gf8g7] [%hint Bereite ...Lg7 vor.] }
+2. d4 { Weiß baut eine breite Mitte. [%cal Rd4e5] }
+2... Bg7 { Der Läufer schaut auf d4 und e5. [%cal Gg7d4] [%hint Stell den Läufer auf die lange Diagonale.] }
+3. Nf3 { Weiß deckt d4. [%cal Rf3e5] }
+3... d6 { Du nimmst Weiß das Feld e5. [%cal Gd6e5] [%hint Kontrolliere e5.] }
+4. c3 { Weiß stützt d4 sofort. [%cal Rc3d4] }
+4... e6 { Du hältst d5 und f5. [%cal Ge6d5] [%hint Baue die Mauer weiter.] }
+5. Bd3 { Weiß stützt e4. [%cal Rd3e4] }
+5... Ne7 { Du entwickelst dich. [%cal Ge7f5,Ge8g8] [%hint Entwickle den Springer.] }
+6. O-O { Weiß rochiert. [%cal Rf1e1] }
+6... b6 { Der Läufer c8 bekommt b7. [%cal Gc8b7] [%hint Mach b7 frei.] }
+7. Re1 { Weiß stützt e4. [%cal Re1e4] }
+7... Bb7 { Du greifst e4 an. [%cal Gb7e4] [%hint Greif e4 an.] }
+8. Bf4 { Weiß schaut auf d6 und e5. [%cal Rf4d6,Re4e5] }
+8... h6 { Du nimmst Weiß g5 und bereitest ...g5 vor. [%cal Gg6g5] [%hint Bereite ...g5 vor.] }
+9. Nbd2 { Weiß stützt e4. [%cal Rd2e4] }
+9... Nd7 { Du deckst e5. [%cal Gd7e5,Gd7c5] [%hint Entwickle den zweiten Springer.] }
+10. Bg3 { Weiß weicht ...g5 vorsorglich aus. [%cal Rg3d6] }
+10... O-O { Jetzt ist ...e5 bereit. [%cal Ge6e5] [%hint Rochiere, dann kommt ...e5.] }
+*

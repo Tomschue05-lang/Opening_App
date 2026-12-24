@@ -1,0 +1,18 @@
+[Event "Tennison: 4...Sh6 5.d3 e5 6.0-0 f4"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte und machst Läufer und Dame Platz. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... d5 { Skandinavisch: Schwarz greift e4 sofort an. [%cal Rd5e4] }
+2. Nf3 { Du lässt e4 stehen und lockst den Bauern nach e4. [%cal Gf3g5] [%hint Entwickle, statt zu schlagen.] }
+2... dxe4 { Schwarz nimmt und greift den Springer an. [%cal Re4f3] }
+3. Ng5 { Der Springer greift e4 und f7 an. [%cal Gg5e4,Gg5f7] [%hint Spring nach vorn.] }
+3... f5 { Schwarz deckt e4, schwächt aber den König. [%cal Rf5e4] }
+4. Bc4 { Der Läufer schaut auf f7 und g8. [%cal Gc4g8,Gc4f7] [%hint Ziel auf den schwachen Königsflügel.] }
+4... Nh6 { Schwarz deckt f7. [%cal Rh6f7] }
+5. d3 { Du öffnest dem Läufer c1 den Weg und greifst e4 an. [%cal Gd3e4] [%hint Greif den Bauern e4 an.] }
+( 5. Nxh7? { Das sieht stark aus, scheitert aber an ...g6. [%cal Rh8h7] } )
+5... e5 { Schwarz greift g5 mit der Dame an. [%cal Rd8g5] }
+6. O-O { Der Läufer c1 deckt g5, du rochierst. [%cal Gf1e1,Gc1g5] [%hint g5 ist gedeckt, also bring den König weg.] }
+6... f4 { Schwarz sperrt den Läufer c1 aus. [%cal Rf4g3] }
+7. Nxe4 { Du holst den Bauern, der Springer steht stark. [%cal Ge4d6,Gd1h5] [%hint Nimm den Bauern.] }
+*

@@ -1,0 +1,19 @@
+[Event "Tennison: 3...Lg4 4.Dxg4 e6 5.Df4 Sf6 6.Sxe4 Sd5"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte und machst Läufer und Dame Platz. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... d5 { Skandinavisch: Schwarz greift e4 sofort an. [%cal Rd5e4] }
+2. Nf3 { Du lässt e4 stehen und lockst den Bauern nach e4. [%cal Gf3g5] [%hint Entwickle, statt zu schlagen.] }
+2... dxe4 { Schwarz nimmt und greift den Springer an. [%cal Re4f3] }
+3. Ng5 { Der Springer greift e4 und f7 an. [%cal Gg5e4,Gg5f7] [%hint Spring nach vorn.] }
+3... Bg4 { Schwarz übersieht, dass der Springer die Dame nicht mehr verstellt. [%cal Rg4d1] }
+4. Qxg4 { Du nimmst den Läufer einfach weg. [%cal Gg4e4] [%hint Der Läufer ist ungedeckt.] }
+( 4. f3? { Der Läufer ist umsonst. Nimm ihn. [%cal Gd1g4] } )
+4... e6 { Jetzt greift die Dame g5 an. [%cal Rd8g5] }
+5. Qf4 { Du deckst g5 und greifst f7 an. [%cal Gf4g5,Gf4f7] [%hint Deck den Springer mit Angriff.] }
+( 5. Qxe4? { Die Dame d8 nimmt den Springer. [%cal Rd8g5] } )
+5... Nf6 { Schwarz deckt e4 und f7 ist gestützt. [%cal Rf6e4] }
+6. Nxe4 { Du nimmst auch noch den Bauern. [%cal Ge4f6] [%hint Nimm den Bauern.] }
+6... Nd5 { Schwarz greift die Dame an. [%cal Rd5f4] }
+7. Qf3 { Du weichst aus und hast eine Figur mehr. [%cal Gf3f7] [%hint Bring die Dame in Sicherheit.] }
+*

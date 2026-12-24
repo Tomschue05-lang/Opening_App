@@ -1,0 +1,23 @@
+[Event "Hippopotamus: 4.e4 e6 5.Ld3? Lxd4"]
+[Result "*"]
+
+1. d4 { Weiß beginnt mit dem Damenbauern. [%cal Rd4e5] }
+1... g6 { Dein Aufbau bleibt derselbe. [%cal Gf8g7] [%hint Bereite ...Lg7 vor.] }
+2. c4 { Weiß nimmt Raum am Damenflügel. [%cal Rc4d5] }
+2... Bg7 { Der Läufer schaut auf d4. [%cal Gg7d4] [%hint Stell den Läufer auf die lange Diagonale.] }
+3. Nc3 { Weiß stützt e4 und d5. [%cal Rc3e4,Rc3d5] }
+3... d6 { Du nimmst Weiß das Feld e5. [%cal Gd6e5] [%hint Kontrolliere e5.] }
+4. e4 { Weiß hat drei Bauern in der Mitte. [%cal Re4e5] }
+4... e6 { Du hältst d5 und f5. [%cal Ge6d5] [%hint Baue die Mauer weiter.] }
+5. Bd3 { Weiß verstellt der Dame den Schutz von d4. [%cal Rd3e4] }
+5... Bxd4 { Du nimmst den ungedeckten Bauern. [%cal Gd4c3] [%hint Zähle die Verteidiger von d4.] }
+( 5... Ne7? { Verpass den Bauern nicht: d4 ist ungedeckt. [%cal Gg7d4] } )
+6. Nf3 { Weiß jagt den Läufer. [%cal Rf3d4] }
+6... Bg7 { Der Läufer geht zurück, du hast einen Bauern mehr. [%cal Gg7c3] [%hint Geh auf die Diagonale zurück.] }
+7. O-O { Weiß hofft auf Entwicklungsvorsprung. [%cal Rf1e1] }
+7... Ne7 { Du holst die Entwicklung nach. [%cal Ge7c6,Ge8g8] [%hint Entwickle den Springer.] }
+8. Be3 { Weiß entwickelt sich. [%cal Re3d4] }
+8... Nd7 { Du deckst e5 und c5. [%cal Gd7e5,Gd7c5] [%hint Entwickle den zweiten Springer.] }
+9. Qd2 { Weiß plant Lh6. [%cal Re3h6] }
+9... Nc6 { Du besetzt das Feld d4. [%cal Gc6d4,Gc6e5] [%hint Schau auf d4.] }
+*

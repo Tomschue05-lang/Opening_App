@@ -1,0 +1,24 @@
+[Event "Tennison: 4...e6 5.Sc3 Dd4 6.De2 Lc5 7.Scxe4 Sxe4 8.Sxe4 Le7"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte und machst Läufer und Dame Platz. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... d5 { Skandinavisch: Schwarz greift e4 sofort an. [%cal Rd5e4] }
+2. Nf3 { Du lässt e4 stehen und lockst den Bauern nach e4. [%cal Gf3g5] [%hint Entwickle, statt zu schlagen.] }
+2... dxe4 { Schwarz nimmt und greift den Springer an. [%cal Re4f3] }
+3. Ng5 { Der Springer greift e4 und f7 an. [%cal Gg5e4,Gg5f7] [%hint Spring nach vorn.] }
+3... Nf6 { Schwarz deckt den Mehrbauern. [%cal Rf6e4] }
+4. Bc4 { Jetzt zielen zwei Figuren auf f7. [%cal Gc4f7,Gg5f7] [%hint Greif f7 ein zweites Mal an.] }
+( 4. d3?! { Die „Rakete“ hofft auf ...h6. Nach ...Lg4 fehlt dir nur der Bauer. [%cal Gd3e4] } )
+4... e6 { Schwarz schließt die Diagonale. [%cal Re6c4] }
+5. Nc3 { Der zweite Springer greift e4 an. [%cal Gc3e4,Gg5e4] [%hint Greif e4 noch einmal an.] }
+5... Qd4 { Die Dame deckt e4 und greift c4 an. [%cal Rd4c4,Rd4e4] }
+6. Qe2 { Du deckst c4 und greifst e4 ein drittes Mal an. [%cal Ge2e4,Ge2c4] [%hint Eine Figur schützt c4 und drückt auf e4.] }
+( 6. Bb3? { Rette nicht nur den Läufer. De2 greift dazu e4 an. [%cal Rh7h6] } )
+6... Bc5 { Schwarz schaut auf f2. [%cal Rc5f2,Rd4f2] }
+7. Ncxe4 { Du holst den Bauern und greifst c5 an. [%cal Ge4c5] [%hint Nimm mit dem Springer von c3.] }
+( 7. d3? { Zu langsam. Nimm auf e4 mit Angriff auf c5. [%cal Gc3e4] } )
+7... Nxe4 { Schwarz tauscht ab. [%cal Re4g5] }
+8. Nxe4 { Der zweite Springer greift c5 erneut an. [%cal Ge4c5] [%hint Nimm zurück.] }
+8... Be7 { Der Läufer weicht aus. [%cal Re7d6] }
+9. c3 { Du jagst die Dame und bereitest d4 vor. [%cal Gc3d4,Gd2d4] [%hint Frag die Dame.] }
+*

@@ -1,0 +1,22 @@
+[Event "Tennison: 4...Lg4 5.Lxf7+ Kd7 6.f3 exf3 7.gxf3 Lf5"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte und machst Läufer und Dame Platz. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... d5 { Skandinavisch: Schwarz greift e4 sofort an. [%cal Rd5e4] }
+2. Nf3 { Du lässt e4 stehen und lockst den Bauern nach e4. [%cal Gf3g5] [%hint Entwickle, statt zu schlagen.] }
+2... dxe4 { Schwarz nimmt und greift den Springer an. [%cal Re4f3] }
+3. Ng5 { Der Springer greift e4 und f7 an. [%cal Gg5e4,Gg5f7] [%hint Spring nach vorn.] }
+3... Nf6 { Schwarz deckt den Mehrbauern. [%cal Rf6e4] }
+4. Bc4 { Jetzt zielen zwei Figuren auf f7. [%cal Gc4f7,Gg5f7] [%hint Greif f7 ein zweites Mal an.] }
+( 4. d3?! { Die „Rakete“ hofft auf ...h6. Nach ...Lg4 fehlt dir nur der Bauer. [%cal Gd3e4] } )
+4... Bg4 { Schwarz greift die Dame an und vergisst f7. [%cal Rg4d1] }
+5. Bxf7+ { Du nimmst mit Schach und ruinierst den König. [%cal Gf7e8] [%hint Ein Schach geht vor.] }
+( 5. Nxf7? { Der Springer steht im Weg. Lxf7+ kommt mit Schach. [%cal Gc4f7] } )
+( 5. f3? { Jag nicht zuerst. f7 hängt mit Schach. [%cal Gc4f7] } )
+5... Kd7 { Der König muss in die Mitte. [%cal Rd7e6] }
+6. f3 { Du jagst den Läufer. [%cal Gf3g4,Gf3e4] [%hint Verstelle die Diagonale.] }
+6... exf3 { Schwarz nimmt. [%cal Rf3g2] }
+7. gxf3 { Der Bauer greift den Läufer an. [%cal Gf3g4] [%hint Nimm mit dem Bauern.] }
+7... Bf5 { Der Läufer weicht aus. [%cal Rf5c2] }
+8. Bc4 { Der Läufer macht dem Springer den Weg nach f7 frei. [%cal Gg5f7,Gc4f7] [%hint Mach f7 frei.] }
+*

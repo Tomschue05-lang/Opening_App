@@ -1,0 +1,23 @@
+[Event "Tennison: 3...Lf5 4.Sc3 Sf6 5.d3 exd3 6.Df3 e6 7.Dxb7 Sbd7 8.Lxd3 Lxd3"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte und machst Läufer und Dame Platz. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... d5 { Skandinavisch: Schwarz greift e4 sofort an. [%cal Rd5e4] }
+2. Nf3 { Du lässt e4 stehen und lockst den Bauern nach e4. [%cal Gf3g5] [%hint Entwickle, statt zu schlagen.] }
+2... dxe4 { Schwarz nimmt und greift den Springer an. [%cal Re4f3] }
+3. Ng5 { Der Springer greift e4 und f7 an. [%cal Gg5e4,Gg5f7] [%hint Spring nach vorn.] }
+3... Bf5 { Schwarz deckt den Mehrbauern mit dem Läufer. [%cal Rf5e4] }
+4. Nc3 { Du greifst e4 noch einmal an. [%cal Gc3e4,Gg5e4] [%hint Greif e4 an.] }
+4... Nf6 { Schwarz deckt e4 erneut. [%cal Rf6e4,Rf5e4] }
+5. d3 { Du opferst den Bauern endgültig für Tempo. [%cal Gd3e4] [%hint Öffne die Stellung.] }
+5... exd3 { Schwarz nimmt. [%cal Rd3c2] }
+6. Qf3 { Du greifst Läufer f5 und b7 zugleich an. [%cal Gf3f5,Gf3b7] [%hint Ein Damenzug, zwei Ziele.] }
+( 6. Bxd3? { Der Läufer f5 tauscht dich ab. Df3 greift zwei Ziele an. [%cal Rf5d3] } )
+6... e6 { Schwarz deckt nur den Läufer und lässt b7 hängen. [%cal Re6f5] }
+7. Qxb7 { Du holst den Bauern und greifst a8 an. [%cal Gb7a8] [%hint Der Bauer b7 ist frei.] }
+( 7. Bxd3? { Nimm erst b7, der Bauer kommt mit Tempo. [%cal Gf3b7] } )
+7... Nbd7 { Schwarz deckt den Turm mit der Dame. [%cal Rd8a8] }
+8. Bxd3 { Du holst auch den zweiten Bauern. [%cal Gd3f5] [%hint Nimm auf d3.] }
+8... Bxd3 { Schwarz tauscht. [%cal Rd3c2] }
+9. cxd3 { Material ist gleich. [%cal Gc1e3] [%hint Nimm zurück.] }
+*

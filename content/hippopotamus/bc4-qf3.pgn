@@ -1,0 +1,20 @@
+[Event "Hippopotamus: 2.Lc4 Lg7 3.Df3: Schäfermatt"]
+[Result "*"]
+
+1. e4 { Weiß nimmt die Mitte. [%cal Re4d5] }
+1... g6 { Du machst dem Läufer Platz und lässt Weiß kommen. [%cal Gf8g7] [%hint Bereite ...Lg7 vor.] }
+2. Bc4 { Weiß plant das Schäfermatt. [%cal Rc4f7] }
+2... Bg7 { Der Läufer kommt trotzdem nach g7. [%cal Gg7b2] [%hint Entwickle den Läufer.] }
+3. Qf3 { Weiß droht Matt auf f7. [%cal Rf3f7,Rc4f7] }
+3... e6 { Du schließt die Diagonale, die Drohung ist weg. [%cal Ge6d5] [%hint Verstelle den Läufer.] }
+( 3... d6? { Danach ist Df7 matt. [%cal Rf3f7] } )
+4. d4 { Weiß lässt d4 hängen. [%cal Rd4e5] }
+4... Bxd4 { Du nimmst den Bauern. [%cal Gd4f2] [%hint Der Bauer ist ungedeckt.] }
+( 4... Nc6? { Verpass den Bauern nicht: d4 ist ungedeckt. [%cal Gg7d4] } )
+5. Ne2 { Weiß jagt den Läufer. [%cal Re2d4] }
+5... Bg7 { Der Läufer geht zurück, du hast einen Bauern mehr. [%cal Gg7b2] [%hint Geh auf die Diagonale zurück.] }
+6. Nbc3 { Weiß entwickelt sich. [%cal Rc3b5] }
+6... Nc6 { Du entwickelst dich mit Blick auf d4 und e5. [%cal Gc6e5,Gc6d4] [%hint Entwickle den Springer.] }
+7. Bb3 { Weiß weicht einem Angriff aus. [%cal Rb3e6] }
+7... d6 { Du öffnest dem Läufer c8 den Weg. [%cal Gc8d7] [%hint Mach den Aufbau fertig.] }
+*
