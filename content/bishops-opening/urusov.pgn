@@ -1,26 +1,30 @@
 [Event "Läuferspiel: Urusov-Gambit 3.d4"]
 [Result "*"]
 
-1. e4 { Der Königsbauer zwei Felder. [%hint Besetze das Zentrum mit dem e-Bauern.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Bc4 { Läufer auf die Diagonale gegen f7. [%hint Der Läufer zielt auf einen Bauern.] }
-2... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
-3. d4 { Dein Bauer greift das Zentrum an. [%hint Greif das Zentrum mit dem d-Bauern an.] }
-3... exd4 { Schwarz nimmt den Bauern und öffnet die Mitte. Droht: Sc6 mit einem festen Mehrbauern. [%cal Rb8c6] }
-4. Nf3 { Entwickeln, der Bauer d4 fällt zurück. [%hint Der Königsspringer kommt ins Spiel.] }
-( 4. Qxd4 { Auch spielbar, aber ...Sc6 jagt die Dame. Geh dann nach e3: Auf d3 folgt ...Se5 mit Gabel. [%cal Rc6d4] } )
-4... Nxe4 { Schwarz nimmt den Bauern. Du bekommst dafür schnelle Entwicklung. Droht: d5. [%cal Rd7d5] }
-5. Qxd4 { Die Dame nimmt zurück und greift e4 an. [%hint Schlag den ungedeckten Bauern.] }
-5... Nf6 { Der Springer geht zurück, nun kann ihn dein Läufer fesseln. Droht: d5. [%cal Rd7d5] }
-( 5... Nd6? { Der Springer blockiert den schwarzen d-Bauern, und auf der e-Linie droht dein Schach. Besser geht er nach f6 zurück. } )
-6. Bg5 { Dein Läufer fesselt den Sf6. [%hint Entwickle den Läufer mit Druck auf den Springer.] }
-( 6. Ng5? { 6...d5 vertreibt den Läufer, und dein Springer hängt in der Luft. Entwickle mit 6.Lg5, das fesselt den Sf6. [%cal Rd7d5] } )
-( 6. Ne5? { 6...d5 stoppt den Läufer, und f7 ist gedeckt. Entwickle mit 6.Lg5, das fesselt den Sf6. [%cal Rd7d5] } )
-6... Be7 { Schwarz löst die Fesselung und will rochieren. Droht: d5. [%cal Rd7d5] }
-7. Nc3 { Entwickle den Damenspringer. [%hint Entwickle den Damenspringer zum Zentrum.] }
-( 7. Ne5? { 7...d5 vertreibt deinen Läufer mit Tempo. Entwickle erst mit 7.Sc3. [%cal Rd7d5] } )
-7... Nc6 { Schwarz greift deine Dame an. Droht: Sxd4. [%cal Rc6d4] }
-8. Qh4 { Deine Dame drückt auf f6 zusammen mit Lg5. [%hint Die Dame greift einen Bauern an.] }
-8... O-O { Schwarz rochiert genau dorthin, wo deine Dame und deine Läufer hinzielen. }
-9. O-O-O { Der Turm kommt auf die d-Linie. [%hint Sichere den König, der Turm kommt ins Zentrum.] }
+1. e4 { Du besetzt die Mitte und öffnest Läufer und Dame den Weg. [%hint Welcher Bauer macht zwei Figuren auf einmal frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen. Dieser Bauer wird später dein Ziel. }
+2. Bc4 { Der Läufer zielt auf f7 und bremst ...d5. Dein f-Bauer bleibt frei. [%cal Gc4f7,Gc4d5] [%csl Yf7] [%hint Welches schwarze Feld deckt nur der König?] }
+2... Nf6 { Schwarz greift e4 an, denn dein Läufer lässt e5 in Ruhe. [%cal Rf6e4] }
+3. d4 { Statt e4 zu decken, greifst du e5 an und öffnest Linien. [%cal Gd4e5] [%hint Kannst du angreifen, statt zu verteidigen?] }
+( 3. f4?! { Zu früh: 3...Sxe4 nimmt den Bauern. Erst e4 sichern, dann darf der f-Bauer laufen. [%cal Rf6e4] } )
+3... exd4 { Schwarz nimmt. Dein Bauer e4 wird jetzt zum Köder. }
+4. Nf3 { Erst entwickeln. Die Dame holt d4 später ohne Eile. [%cal Gf3d4] [%hint Welche Figur entwickelt sich und schaut auf d4?] }
+( 4. Qxd4 { Auch gut, doch 4...Sc6 jagt die Dame. Geh dann nach e3. [%csl Rd4] } )
+4... Nxe4 { Schwarz nimmt den Bauern, aber sein König steht noch in der Mitte. }
+5. Qxd4 { Die Dame steht stark in der Mitte und greift den Se4 an. [%cal Gd4e4] [%hint Wie holst du den Bauern und greifst gleich weiter an?] }
+( 5. O-O?! { 5...d5 greift deinen Läufer an, und Schwarz steht besser. [%csl Rc4] } )
+5... Nf6 { Der Springer geht zurück und bereitet ...d5 vor. [%cal Rd7d5] }
+( 5... Nd6?? { Der Springer blockiert den d-Bauern, und Schwarz kommt nicht mehr zur Entwicklung. } )
+6. Bg5 { Der Läufer fesselt den Sf6 an die Dame. [%cal Gg5f6] [%hint Wie lähmst du den zurückgekehrten Springer?] }
+( 6. Ng5? { 6...d5 vertreibt deinen Läufer und lässt den Springer ohne Aufgabe. [%cal Rd7d5] } )
+( 6. Ne5? { 6...d5 stoppt deinen Läufer, und f7 ist sicher. [%cal Rd7d5] } )
+( 6. Nc3 { Auch gut, sogar etwas genauer: den Springer zuerst entwickeln. } )
+6... Be7 { Schwarz hebt die Fesselung zur Dame auf und will rochieren. }
+7. Nc3 { Alle Figuren heraus, bevor Schwarz fertig ist. [%cal Gc3d5] [%hint Welche Figur fehlt noch für den Angriff?] }
+( 7. Ne5? { 7...d5 sperrt deinen Läufer aus und gewinnt Zeit. [%cal Rd7d5] } )
+7... Nc6 { Schwarz greift deine Dame an. [%cal Rc6d4] }
+8. Qh4 { Dame und Lg5 drücken gemeinsam auf den Sf6. [%cal Gh4f6,Gg5f6] [%hint Wohin weicht die Dame aus, um weiter auf f6 zu zielen?] }
+8... O-O { Ungenau: Der König geht dorthin, wo deine Figuren zielen. }
+9. O-O-O { Der Turm kommt auf die d-Linie, und der Angriff läuft. [%cal Gd1d7] [%hint Wie bringst du den Turm mit einem Zug in die Mitte?] }
+( 9. O-O? { Dort fehlt der Turm auf der d-Linie, und ...d5 befreit Schwarz. [%cal Rd7d5] } )
 *

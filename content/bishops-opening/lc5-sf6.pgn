@@ -1,21 +1,26 @@
+[Event "?"]
 [Result "*"]
 
-1. e4 { Dein Bauer nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
-2... Bc5 { Schwarz spiegelt deinen Zug und zielt auf f2. }
-3. Nf3 { Dein Springer kommt ins Spiel und drückt auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
-3... Nf6 { Ein Fehler: e5 bleibt ohne Deckung. }
-4. Nxe5 { Ein Bauer gratis, und f7 ist doppelt angegriffen. [%cal Ge5f7,Gc4f7] [%hint Schau, ob e5 gedeckt ist.] }
-4... Nc6 { Der Springer greift deinen Springer an. }
-5. Bxf7+ { Erst das Schach: Der König muss ziehen und darf nicht mehr rochieren. [%cal Gc4f7] [%hint Nutz f7 mit Schach, bevor du den Springer rettest.] }
-5... Kf8 { Schlagen darf der König nicht, dein Se5 deckt den Läufer. Die Rochade ist jetzt weg. }
-6. Nxc6 { Tausch den Springer weg, er hing ohnehin. [%hint Nimm den angreifenden Springer.] }
-6... dxc6 { Schwarz nimmt den Springer. Dein Läufer auf f7 hängt noch. Droht: Kxf7. [%cal Rf8f7] }
-7. Bh5 { Hier deckt ihn deine Dame, und dein Mehrbauer bleibt. [%cal Gd1h5] [%hint Zieh den Läufer dorthin, wo deine Dame ihn deckt.] }
-7... Qd4 { Die Dame zielt auf f2. Droht: Dxf2#. Mit der Rochade deckst du alles. [%cal Rd4f2] }
-8. O-O { Deckt f2, denn dort drohte Matt. Den Bauern e4 darf er nehmen. [%cal Gf1f2] [%hint Decke f2 und sichere dabei den König.] }
-( 8. Qf3? { 8...De5 weicht aus und greift selbst an. Rochiere zuerst: Du hast schon zwei Bauern mehr. [%cal Rd4e5] } )
-8... Qxe4 { Schwarz holt den Bauern zurück, doch der König auf f8 steht schlecht. Deine Leichtfigur jagt gleich die Dame. }
-9. Bf3 { Der Läufer greift die Dame an. Schwarz hat keine Rochade mehr. [%cal Gf3e4] [%hint Greif die Dame mit dem Läufer an.] }
-( 9. Re1?? { 9...Dh4 greift h2 an und droht Matt. Mit 9.Lf3 bringst du zuerst den Läufer zurück und greifst die Dame an. [%cal Re4h4] } ) *
+1. e4 { Du besetzt die Mitte und öffnest Läufer und Dame den Weg. [%hint Welcher Bauer macht zwei Figuren auf einmal frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen. Dieser Bauer wird später dein Ziel. }
+2. Bc4 { Der Läufer zielt auf f7 und bremst ...d5. Dein f-Bauer bleibt frei. [%cal Gc4f7,Gc4d5] [%csl Yf7] [%hint Welches schwarze Feld deckt nur der König?] }
+2... Bc5 { Schwarz spiegelt dich und zielt auf f2. [%cal Rc5f2] }
+3. Nf3 { e5 ist ungedeckt, also greifst du ihn an. [%cal Gf3e5] [%hint Welcher Bauer hat noch keinen Verteidiger?] }
+3... Nf6 { Ein Fehler: Schwarz greift e4 an und lässt e5 ohne Deckung. [%cal Rf6e4] }
+4. Nxe5 { Der Bauer ist frei, und Se5 und Lc4 treffen f7. [%cal Ge5f7,Gc4f7] [%hint Welcher schwarze Bauer hat keinen Verteidiger?] }
+4... Nc6 { Schwarz greift deinen Springer an. [%cal Rc6e5] }
+5. Bxf7+ { Erst das Schach: Der König muss ziehen und darf nicht mehr rochieren. [%cal Gc4f7] [%hint Was kannst du mit Schach tun, bevor du den Springer rettest?] }
+( 5. Nxc6? { Gewinnt nur den Bauern: Nach 5...dxc6 darf der König noch rochieren. [%cal Rd7c6] } )
+( 5. d4?! { 5...Sxe5 tauscht ab, und der König behält die Rochade. [%cal Rc6e5] } )
+5... Kf8 { Der König darf nicht nehmen, denn dein Se5 deckt den Läufer. }
+6. Nxc6 { Dein Springer war angegriffen, also tauscht er den Angreifer ab. [%hint Was tust du mit dem angegriffenen Springer?] }
+6... dxc6 { Jetzt hängt dein Läufer auf f7 am König. [%cal Rf8f7] }
+7. Bh5 { Auf h5 deckt ihn deine Dame, und dein Mehrbauer bleibt. [%cal Gd1h5] [%hint Wohin kann der Läufer, wo die Dame ihn deckt?] }
+( 7. Bc4? { 7...Lg4 greift deine Dame an, und dein Vorteil schrumpft stark. [%csl Rd1] } )
+7... Qd4 { Die Dame droht ...Dxf2 matt, gestützt vom Lc5. [%cal Rd4f2,Rc5f2] }
+8. O-O { Die Rochade deckt f2. Den Bauern e4 darf er haben. [%cal Gf1f2] [%hint Wie deckst du f2 und sicherst zugleich den König?] }
+( 8. Qf3? { 8...De5 greift den Lh5 an, und du stehst plötzlich schlechter. [%csl Rh5] } )
+8... Qxe4 { Schwarz holt einen Bauern zurück, doch sein König steht schlecht. }
+9. Bf3 { Der Läufer jagt die Dame und gewinnt Zeit. [%cal Gf3e4] [%hint Welche Figur greift die Dame an?] }
+( 9. Re1?? { 9...Dh4 weicht aus und greift den Lh5 an. Zuerst 9.Lf3. [%csl Rh5] } )
+*

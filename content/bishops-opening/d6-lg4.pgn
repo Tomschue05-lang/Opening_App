@@ -1,18 +1,20 @@
 [Event "Läuferspiel: 2...d6 3.Sf3 Lg4 Seekadettenmatt"]
 [Result "*"]
 
-1. e4 { Dein Bauer nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
-2... d6 { Schwarz stützt e5 und öffnet den Lc8. }
-3. Nf3 { Erst entwickeln, mit Blick auf e5. [%cal Gf3e5] [%hint Bring den Königsspringer mit Druck auf e5 heraus.] }
+1. e4 { Du besetzt die Mitte und öffnest Läufer und Dame den Weg. [%hint Welcher Bauer macht zwei Figuren auf einmal frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen. Dieser Bauer wird später dein Ziel. }
+2. Bc4 { Der Läufer zielt auf f7 und bremst ...d5. Dein f-Bauer bleibt frei. [%cal Gc4f7,Gc4d5] [%csl Yf7] [%hint Welches schwarze Feld deckt nur der König?] }
+2... d6 { Schwarz stützt e5, sperrt aber seinen Lf8 etwas ein. }
+3. Nf3 { Du entwickelst mit Druck auf e5. [%cal Gf3e5] [%hint Welche Figur greift e5 sofort an?] }
 3... Bg4 { Der Läufer fesselt deinen Springer an die Dame. [%cal Rg4d1] }
-4. Nc3 { Ruhig entwickeln, der zweite Springer kann nach d5 springen. [%cal Gc3d5] [%hint Entwickle den zweiten Springer.] }
-( 4. Ng5?? { Der Springer verlässt die Dame: ...Lxd1 nimmt sie einfach. [%cal Rg4d1] } )
-4... h6 { Ein Fehler: Kein schwarzer Springer deckt e5 oder d5. Genau dann klappt der Trick. [%csl Ye5,Yd5] }
-5. Nxe5 { Trotz Fesselung! Nimmt Schwarz die Dame, folgt Matt. [%cal Gc4f7,Gc3d5] [%hint Schlag auf e5, auch wenn deine Dame dann hängt.] }
-5... Bxd1 { Schwarz greift zu. Besser wäre ...dxe5 6.Dxg4, dann hast du nur einen Bauern mehr. }
-6. Bxf7+ { Schach: Der König hat nur e7. [%cal Gc4f7] [%hint Gib mit dem Läufer Schach.] }
-6... Ke7 { Der einzige Zug, denn f7 ist durch den Se5 gedeckt. Jetzt kommt das Matt. [%cal Gc3d5] }
-7. Nd5# { Matt mit drei Leichtfiguren. [%cal Gd5e7] [%hint Der zweite Springer setzt matt.] }
+4. Nc3 { Der zweite Springer deckt e4 und schaut auf d5. [%cal Gc3d5] [%hint Welche Figur kann bald nach d5 springen?] }
+( 4. Ng5?? { Der Springer verlässt die Dame: ...Lxd1 nimmt sie. [%cal Rg4d1] } )
+( 4. h3 { Auch gut: Du fragst den Läufer sofort. [%cal Gh3g4] } )
+4... h6 { Ein Fehler: Kein schwarzer Springer deckt e5 oder d5. [%csl Ye5,Yd5] }
+5. Nxe5 { Trotz Fesselung! Nimmt Schwarz die Dame, folgt Matt. [%cal Gc4f7,Gc3d5] [%hint Ist die Fesselung echt, wenn danach Matt folgt?] }
+( 5. h3? { Gewinnt nur wenig: 5...Lxf3 6.Dxf3, und das Matt ist weg. } )
+5... Bxd1 { Schwarz greift zu. Besser wäre ...dxe5 6.Dxg4 mit nur einem Bauern weniger. }
+6. Bxf7+ { Schach: Der König hat nur e7. [%cal Gc4f7] [%hint Welches Schach treibt den König nach e7?] }
+6... Ke7 { Der einzige Zug, denn dein Se5 deckt f7 und d7. }
+7. Nd5# { Matt mit drei Leichtfiguren. [%cal Gd5e7] [%hint Welcher Springer setzt matt?] }
 *

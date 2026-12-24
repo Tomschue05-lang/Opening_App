@@ -1,24 +1,25 @@
 [Event "Bishop's Opening: 3.d4 Sxe4 4.dxe5 und 5.Dd5"]
 [Result "*"]
 
-1. e4 { Dein Bauer nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
-2... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
-3. d4 { Dein Bauer greift sofort e5 an. [%cal Gd4e5] [%hint Greif das Zentrum mit dem d-Bauern an.] }
-3... Nxe4 { Schwarz schnappt den Bauern e4 und droht auf f2. [%cal Re4f2] }
-4. dxe5 { Du holst den Bauern und öffnest die d-Linie. [%cal Gd1d7] [%hint Schlag den Bauern auf e5.] }
-( 4. Nf3? { Nach ...d5 und ...exd4 verlierst du das Zentrum. } )
-( 4. Qf3? { 4...d5 deckt den Springer und greift deinen Läufer an. Nach 4.dxe5 drohst du Dd5. [%cal Rd7d5] } )
-4... Bc5 { Ein großer Fehler: Der Springer e4 ist ungedeckt und f7 deckt nur der König. }
-5. Qd5 { Du drohst Matt auf f7 und greifst den Se4 an. [%cal Gd5f7,Gd5e4] [%hint Zieh die Dame mit Mattdrohung vor.] }
-( 5. Bxf7+ { Auch stark: Erst das Schach, dann fällt e4. } )
-( 5. Be3?? { 5...Lxe3 6.fxe3 Dh4+ bringt den schwarzen Angriff ins Rollen. Stark ist 5.Dd5: Die Dame greift f7, e4 und c5 an. [%cal Rc5e3] } )
-( 5. Qf3? { 5...d5! gibt einen Bauern für schnelle Entwicklung. Stark ist 5.Dd5: Die Dame greift f7, e4 und c5 an. [%cal Rd7d5] } )
-5... Bxf2+ { Schwarz nimmt mit Schach, übersieht aber den Doppelangriff auf f7 und e4. }
-6. Kf1 { Der König weicht aus und die Mattdrohung bleibt. [%cal Gd5f7] [%hint Nimm den Läufer noch nicht.] }
-6... O-O { Schwarz deckt f7, dafür fällt jetzt der Springer e4. Droht: Lxg1. [%cal Rf2g1] }
-7. Qxe4 { Du holst den Springer und hast eine Figur mehr. [%cal Ge4h7] [%hint Kassiere jetzt den ungedeckten Springer.] }
-7... Bb6 { Der Läufer weicht aus. Der Sg1 hängt dann nicht mehr. Du hast eine Figur mehr. Droht: d5. [%cal Rd7d5] }
-8. Nc3 { Der Springer will nach d5. [%cal Gc3d5] [%hint Hole die letzten Figuren ins Spiel.] }
+1. e4 { Du besetzt die Mitte und öffnest Läufer und Dame den Weg. [%hint Welcher Bauer macht zwei Figuren auf einmal frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen. Dieser Bauer wird später dein Ziel. }
+2. Bc4 { Der Läufer zielt auf f7 und bremst ...d5. Dein f-Bauer bleibt frei. [%cal Gc4f7,Gc4d5] [%csl Yf7] [%hint Welches schwarze Feld deckt nur der König?] }
+2... Nf6 { Schwarz greift e4 an, denn dein Läufer lässt e5 in Ruhe. [%cal Rf6e4] }
+3. d4 { Statt e4 zu decken, greifst du e5 an und öffnest Linien. [%cal Gd4e5] [%hint Kannst du angreifen, statt zu verteidigen?] }
+( 3. f4?! { Zu früh: 3...Sxe4 nimmt den Bauern. Erst e4 sichern, dann darf der f-Bauer laufen. [%cal Rf6e4] } )
+3... Nxe4 { Schwarz nimmt e4 und schaut auf f2. Besser wäre ...exd4. [%cal Re4f2] }
+4. dxe5 { Du holst den Bauern zurück und öffnest der Dame den Weg nach d5. [%cal Gd1d5] [%hint Wie öffnest du die d-Linie für deine Dame?] }
+( 4. Nf3? { 4...d5 greift deinen Läufer an und stützt den Se4. [%csl Rc4] } )
+( 4. Qf3? { 4...d5 deckt den Springer und greift deinen Läufer an. [%csl Rc4] } )
+4... Bc5 { Ein großer Fehler: Se4 ist ungedeckt, und f7 deckt nur der König. }
+5. Qd5 { Matt droht auf f7, und e4 und c5 hängen. [%cal Gd5f7,Gd5e4,Gd5c5] [%hint Welcher Damenzug droht Matt und greift zwei Figuren an?] }
+( 5. Bxf7+ { Auch gut: 5...Kxf7 6.Dd5+ gewinnt den Springer zurück. [%cal Gd1d5] } )
+( 5. Be3?? { 5...Lxe3 6.fxe3 Dh4+ gibt Schwarz den Angriff. [%cal Rc5e3] } )
+( 5. Qf3? { 5...d5 gibt einen Bauern und bringt Schwarz schnell ins Spiel. [%cal Rd7d5] } )
+5... Bxf2+ { Schwarz nimmt mit Schach, rettet aber nichts. }
+6. Kf1 { Der König weicht aus, und die Mattdrohung bleibt bestehen. [%cal Gd5f7] [%hint Musst du den Läufer wirklich sofort nehmen?] }
+6... O-O { Schwarz deckt f7, dafür fällt nun der Se4. [%cal Rf8f7] }
+7. Qxe4 { Du hast eine Figur mehr. [%hint Was hängt noch?] }
+7... Bb6 { Der Läufer zieht sich zurück. }
+8. Nc3 { Der Springer entwickelt sich und will nach d5. [%cal Gc3d5] [%hint Wie bringst du die nächste Figur aktiv ins Spiel?] }
 *

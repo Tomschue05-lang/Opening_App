@@ -1,19 +1,20 @@
+[Event "?"]
 [Result "*"]
 
-1. e4 { Dein Bauer nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
-2... Bc5 { Schwarz spiegelt deinen Zug und zielt auf f2. }
-3. Nf3 { Dein Springer kommt ins Spiel und drückt auf e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer mit Angriff.] }
-3... Bxf2+ { Ein grober Fehler: Der Läufer wird für einen Bauern geopfert, und ohne Figuren gibt es keinen Angriff. }
-4. Kxf2 { Nimm einfach. Keine Angst vor ...Dh4+: Dein Sf3 schlägt dort die Dame. [%cal Gf3h4] [%hint Nimm den Läufer.] }
-( 4. Kf1?? { Du verschmähst den Läufer und stehst danach schlechter. } )
-4... Nf6 { Schwarz hofft auf Sxe4+ mit Gegenspiel für die Figur. Droht: Sxe4+. [%cal Rf6e4] }
-5. d3 { Dein Bauer deckt e4 ganz ruhig. [%cal Gd3e4] [%hint Decke e4 mit einem Bauern.] }
-5... d5 { Schwarz greift den Läufer an und öffnet Linien zu deinem König. Droht: dxc4. [%cal Rd5c4] }
-6. Bxd5 { Tauschen ist gut: Du hast eine Figur mehr. [%cal Gc4d5] [%hint Nimm auf d5 mit dem Läufer.] }
+1. e4 { Du besetzt die Mitte und öffnest Läufer und Dame den Weg. [%hint Welcher Bauer macht zwei Figuren auf einmal frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen. Dieser Bauer wird später dein Ziel. }
+2. Bc4 { Der Läufer zielt auf f7 und bremst ...d5. Dein f-Bauer bleibt frei. [%cal Gc4f7,Gc4d5] [%csl Yf7] [%hint Welches schwarze Feld deckt nur der König?] }
+2... Bc5 { Schwarz spiegelt dich und zielt auf f2. [%cal Rc5f2] }
+3. Nf3 { e5 ist ungedeckt, also greifst du ihn an. [%cal Gf3e5] [%hint Welcher Bauer hat noch keinen Verteidiger?] }
+3... Bxf2+ { Ein grober Fehler: Schwarz gibt eine Figur für einen Bauern. }
+4. Kxf2 { Nimm einfach. Auf ...Dh4+ schlägt dein Sf3 die Dame. [%cal Gf3h4] [%hint Was passiert wirklich, wenn du den Läufer nimmst?] }
+( 4. Kf1?? { Du lässt die Figur liegen und stehst danach schlechter. } )
+4... Nf6 { Schwarz hofft auf ...Sxe4+ mit Gegenspiel. [%cal Rf6e4] }
+5. d3 { Du deckst e4 und gibst Schwarz keine Angriffspunkte. [%cal Gd3e4] [%hint Wie nimmst du dem Gegner das einzige Gegenspiel?] }
+5... d5 { Schwarz will Linien zu deinem König öffnen. [%cal Rd5c4] }
+6. Bxd5 { Jedes Tauschen hilft dir, denn du hast eine Figur mehr. [%cal Gc4d5] [%hint Mit einer Figur mehr: tauschen oder ausweichen?] }
 6... Nxd5 { Schwarz nimmt, gibt aber das Zentrum für deine Entwicklung. }
-7. exd5 { Schlag den Springer zurück. [%hint Nimm den Springer mit dem Bauern.] }
-7... Qxd5 { Die Dame nimmt zurück und wird sofort von deinem Springer gejagt. Schwarz hat zu wenig für die Figur. }
-8. Nc3 { Dein Springer kommt mit Tempo auf die Dame ins Spiel. [%cal Gc3d5] [%hint Entwickle mit Angriff auf die Dame.] }
+7. exd5 { Du nimmst zurück und bleibst eine Figur vorn. [%hint Wie holst du den Springer zurück?] }
+7... Qxd5 { Die Dame steht nun früh in der Mitte. }
+8. Nc3 { Der Springer entwickelt sich mit Tempo auf die Dame. [%cal Gc3d5] [%hint Wie entwickelst du dich und greifst dabei die Dame an?] }
 *

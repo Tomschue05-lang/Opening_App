@@ -1,22 +1,25 @@
+[Event "?"]
 [Result "*"]
 
-1. e4 { Dein Bauer nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
-2... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
-3. d4 { Dein Bauer greift sofort e5 an. [%cal Gd4e5] [%hint Greif das Zentrum mit dem d-Bauern an.] }
-3... d6 { Ein Fehler: Du öffnest das Spiel, bevor Schwarz rochiert hat. }
-4. dxe5 { Dein Bauer greift den Sf6 an. [%cal Ge5f6] [%hint Schlag auf e5.] }
-4... Nxe4 { Der Springer steht hier ungedeckt. [%csl Re4] }
-5. Bxf7+ { Der König muss heraus, danach trifft die Dame zwei Ziele. [%cal Gc4f7,Gd1d5] [%hint Hol den König mit einem Läuferopfer heraus.] }
+1. e4 { Du besetzt die Mitte und öffnest Läufer und Dame den Weg. [%hint Welcher Bauer macht zwei Figuren auf einmal frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen. Dieser Bauer wird später dein Ziel. }
+2. Bc4 { Der Läufer zielt auf f7 und bremst ...d5. Dein f-Bauer bleibt frei. [%cal Gc4f7,Gc4d5] [%csl Yf7] [%hint Welches schwarze Feld deckt nur der König?] }
+2... Nf6 { Schwarz greift e4 an, denn dein Läufer lässt e5 in Ruhe. [%cal Rf6e4] }
+3. d4 { Statt e4 zu decken, greifst du e5 an und öffnest Linien. [%cal Gd4e5] [%hint Kannst du angreifen, statt zu verteidigen?] }
+( 3. f4?! { Zu früh: 3...Sxe4 nimmt den Bauern. Erst e4 sichern, dann darf der f-Bauer laufen. [%cal Rf6e4] } )
+3... d6 { Ein Fehler: Schwarz öffnet die Mitte, bevor er rochiert hat. }
+4. dxe5 { Du öffnest die d-Linie zwischen den beiden Damen. [%cal Gd1d8] [%hint Welche Linie öffnet der Tausch?] }
+4... Nxe4 { Der Springer steht ohne Deckung in der Mitte. [%csl Re4] }
+5. Bxf7+ { Du lockst den König heraus. Dann gibt die Dame auf d5 Schach. [%cal Gc4f7,Gd1d5] [%hint Wie holst du den König ins Freie, um den Se4 zu gewinnen?] }
+( 5. Qd5 { Auch gut, sogar etwas stärker: Matt droht auf f7, und e4 hängt. [%cal Gd5f7,Gd5e4] } )
 5... Kxf7 { Der König nimmt. Jetzt kommt deine Dame mit Schach nach d5 und holt e4. }
-6. Qd5+ { Schach und Angriff auf den Se4. [%cal Gd5f7,Gd5e4] [%hint Gib Schach und greif dabei den Springer an.] }
-6... Ke8 { Der König geht zurück. Den Springer auf e4 kann Schwarz nicht mehr retten. }
-7. Qxe4 { Die Figur ist zurück, und Schwarz darf nicht mehr rochieren. [%hint Hol die Figur zurück.] }
-7... dxe5 { Schwarz nimmt den Bauern, das Material ist gleich. Der König kann aber nicht mehr rochieren. Droht: Dd4. [%cal Rd8d4] }
-8. Nf3 { Dein Springer greift e5 noch einmal an. [%cal Gf3e5,Ge4e5] [%hint Entwickle mit Angriff auf den e-Bauern.] }
+6. Qd5+ { Ein Schach, das zugleich den Se4 angreift. [%cal Gd5f7,Gd5e4] [%hint Welches Damenschach trifft auch den Springer?] }
+6... Ke8 { Der König geht zurück, der Springer ist nicht zu retten. }
+7. Qxe4 { Die Figur ist zurück, und Schwarz darf nicht mehr rochieren. [%hint Was holst du jetzt zurück?] }
+7... dxe5 { Das Material ist gleich, aber sein König bleibt in der Mitte. }
+8. Nf3 { Der Springer greift e5 ein zweites Mal an. [%cal Gf3e5,Ge4e5] [%hint Wie entwickelst du mit Druck auf den e-Bauern?] }
 8... Nc6 { Schwarz deckt e5 und entwickelt. }
-9. Nc3 { Alle Figuren heraus, solange der König in der Mitte steht. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
-9... Qd6 { Schwarz deckt e5 und bietet später den Damentausch an. }
-10. O-O { Jetzt kommen die Türme auf die d- und e-Linie. [%cal Gf1d1] [%hint Rochiere.] }
+9. Nc3 { Alle Figuren heraus, solange der König in der Mitte steht. [%cal Gc3d5] [%hint Welche Figur schläft noch?] }
+9... Qd6 { Die Dame deckt e5 und will nach g6. [%cal Rd6g6] }
+10. O-O { Rochade, dann gehen die Türme auf die offenen Linien. [%cal Gf1d1] [%hint Wie bringst du die Türme ins Spiel?] }
 *

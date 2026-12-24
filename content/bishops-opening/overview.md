@@ -1,53 +1,93 @@
-> Läufer früh nach c4 gegen f7: Du bleibst flexibel und wählst zwischen ruhigem d3 und aktivem d4.
+> Lc4 zielt auf f7. Halte e4 fest und baue die Mitte auf, oder gib e4 für offene Linien. Hängt eine Figur, schlag zu.
 
-## Die Idee
-Nach 2.Lc4 zielt dein Läufer auf f7, ohne dass du dich auf Sf3 festlegst. Je nach Antwort spielst du ruhig mit d3 und Sf3 oder aktiv mit d4 und Sc3.
+## 1. Der Läufer zielt auf f7
+f7 deckt nur der König. Lc4 bremst auch ...d5, und dein f-Bauer bleibt frei.
 
 ```brett
-züge: 1.e4 e5 2.Bc4 Nf6 3.d3
-pfeile: [%cal Gc4f7,Gd3e4] [%csl Yf7]
-text: Läufer gegen f7, d3 deckt e4.
+züge: 1.e4 e5 2.Bc4
+pfeile: [%cal Gc4f7,Gc4d5] [%csl Yf7]
+text: Der Läufer schaut auf d5 und f7.
 ```
 
-## Wohin die Figuren gehören
-- **Lc4** bleibt auf der Diagonale, weicht bei ...c6 und ...d5 nach **b3** zurück.
-- **Springer** nach **f3** und **c3** oder d2, dann 0-0 und **Te1**.
+## 2. Erst e4, dann d4
+Der Preis für Lc4: e5 bleibt in Ruhe, also greift ...Sf6 deinen e4 an. d3 deckt ihn, c3 und Te1 bereiten d4 vor.
 
-## Wann Lxf7+ und Sg5 klappen
-Nur wenn danach sofort etwas folgt: eine Gabel (Sg5+ gegen König und Dame) oder ein Damenschach, das eine zweite Figur trifft. Ohne Folge gibst du den Läufer für einen Bauern her. **Sg5** braucht den Lc4 im Rücken und darf nicht einfach geschlagen werden.
+```brett
+züge: 1.e4 e5 2.Bc4 Nf6 3.d3 Nc6 4.Nf3 Be7 5.O-O O-O 6.c3 d6 7.Re1
+pfeile: [%cal Ge1e4,Gd3d4,Gc3d4]
+text: e4 ist gedeckt, d4 ist vorbereitet.
+```
 
-## Nach 2...Sf6 3.d4: ein Muster für alles
-1. **Schlag auf e5**, sobald Schwarz nicht auf d4 nimmt. Das greift den Sf6 an oder lässt einen Springer auf e4 ohne Deckung stehen.
-2. **Such die ungedeckte Figur**, meist steht sie auf e4 oder d8.
-3. **Triff zwei Ziele auf einmal**: Lxf7+ holt den König heraus, dann greift Dd5+ König und Springer an.
+## 3. Oder sofort 3.d4
+Du opferst e4 und bekommst offene Linien. Der Turm auf e1 fesselt den gierigen Springer.
 
-Siehst du keine Taktik, entwickle weiter: Sf3, 0-0, Te1. Auf der offenen e-Linie steht der schwarze König schlecht.
+```brett
+züge: 1.e4 e5 2.Bc4 Nf6 3.d4 exd4 4.Nf3 Nc6 5.O-O Nxe4 6.Re1
+pfeile: [%cal Ge1e4,Ge1e8] [%csl Re4]
+text: Der Se4 ist an den König gefesselt.
+```
+
+## Was wäre, wenn du 3.f4 spielst?
+Dann fällt e4, denn noch deckt ihn niemand. Erst e4 sichern, dann darf der f-Bauer laufen.
+
+```brett
+züge: 1.e4 e5 2.Bc4 Nf6 3.f4
+pfeile: [%cal Rf6e4] [%csl Ye4]
+text: Zu früh: ...Sxe4 nimmt den Bauern.
+```
+
+## Was wäre, wenn Schwarz e5 ungedeckt lässt?
+Nimm den Bauern. Erst danach kommt Lxf7+ mit Schach, bevor du den Springer rettest.
+
+```brett
+züge: 1.e4 e5 2.Bc4 Bc5 3.Nf3 Nf6 4.Nxe5 Nc6 5.Bxf7+
+pfeile: [%cal Ge5f7] [%csl Rf8]
+text: Der König muss ziehen und darf nicht mehr rochieren.
+```
+
+## Was wäre, wenn Schwarz auf e4 greift?
+Nach 3.d4 Sxe4 4.dxe5 suchst du die ungedeckte Figur und triffst zwei Ziele auf einmal.
 
 ```brett
 züge: 1.e4 e5 2.Bc4 Nf6 3.d4 Nxe4 4.dxe5 Nc6 5.Bxf7+ Kxf7 6.Qd5+
 pfeile: [%cal Gd5f7,Gd5e4] [%csl Re4]
-text: Das Muster: Dd5+ trifft den König und den ungedeckten Springer.
+text: Dd5+ trifft den König und den ungedeckten Springer.
 ```
 
-- **3...exd4**: Sf3, nicht Dxd4, sonst jagt ...Sc6 deine Dame.
-- **3...d5**: dxe5, Damen tauschen, 0-0-0 mit Schach.
-- **3...Sc6**: d5 jagt den Springer. Geht er nach a5, droht nach Ld3 der Fang mit b4.
+## Welcher Plan wann?
+- **2...Sf6, ruhig:** d3, Sf3, 0-0, c3, Te1, später d4.
+- **2...Sf6, scharf:** d4. Nach ...exd4 Sf3 und 0-0, nach ...d5 dxe5 und Damentausch.
+- **2...Lc5:** Sf3 gegen e5, dann d3 und c3, oder De2.
+- **2...Sc6:** Sf3, und auf ...Sf6 kommt Sg5 gegen f7.
+- **2...d6 oder ...h6:** Sf3 und d4, du hast mehr Raum.
+- **Frühe Dame oder ...c6:** mit Tempo entwickeln und f7 im Auge behalten.
 
-## Wenn Schwarz vom Buch abweicht
-- **Frühe Dame** (...Df6, ...Dh4): Entwickeln und f7 bzw. f2 im Auge behalten. Gegen ...Df6 hilft Sf3, gegen ...Dh4 zuerst De2, dann Sf3 mit Tempo.
-- **...h6 oder ...c6**: Zeitverlust. Sf3 und bald d4; nach 2...h6 3.Sf3 Sc6 geht es mit d4 wie im Italienischen weiter.
-- **...d6**: Sf3, Sc3 und d4, ganz in Ruhe.
-- **Ungedeckter Bauer oder Figur?** Erst schauen: Geht ein Schach oder ein Doppelangriff?
+## Wann Lxf7+ und Sg5 klappen
+Nur wenn sofort etwas folgt: eine Gabel oder ein Damenschach, das eine zweite Figur trifft. Sg5 braucht den Lc4 im Rücken.
 
-## Bauernhebel
-- **d2-d4**: Der zentrale Hebel, schon im 3. Zug als Urusov-Gambit.
-- **f2-f4**: Mit De2 und d3 bereitest du den Königsangriff vor.
-- **c2-c3**: Stützt d4 (der c-Bauer nimmt zurück) und gibt dem Läufer über b3 das Rückzugsfeld c2.
+```brett
+züge: 1.e4 e5 2.Bc4 Nc6 3.Nf3 Nf6 4.Ng5
+pfeile: [%cal Gg5f7,Gc4f7]
+text: Zwei Angreifer, aber f7 deckt nur der König.
+```
 
-## Wichtige Felder
-- **f7**: Ziel für Lc4 und später Sg5.
-- **d4/d5**: Wer das Zentrum hält, steuert die Partie.
-- **e5**: Der schwarze Bauer, gegen den Sf3 und d4 zielen.
+## Bauernstruktur und Hebel
+**d4** ist dein Hebel gegen e5, **c3** stützt ihn und gibt dem Läufer c2. **f4** kommt nur, wenn e4 sicher ist.
+
+```brett
+züge: 1.e4 e5 2.Bc4 Nf6 3.d3 Nc6 4.Nf3 Be7 5.O-O O-O 6.c3
+pfeile: [%cal Gd3d4] [%csl Yc2]
+text: c3 bereitet d4 vor und öffnet c2 für den Läufer.
+```
+
+## Was der Gegner will
+Mit ...c6 und ...d5 will Schwarz deinen Läufer jagen und die Mitte nehmen. Weich nach b3 aus und greif d5 an.
+
+```brett
+züge: 1.e4 e5 2.Bc4 Nf6 3.d3 c6 4.Nf3 d5 5.Bb3
+pfeile: [%cal Rd5e4,Gb3d5]
+text: Von b3 aus drückst du weiter auf d5.
+```
 
 ## Stärken
 - Flexibel: Du zwingst Schwarz keine Theorie auf.

@@ -1,23 +1,26 @@
+[Event "?"]
 [Result "*"]
 
-1. e4 { Dein Bauer nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
-2... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
-3. d4 { Dein Bauer greift sofort e5 an. [%cal Gd4e5] [%hint Greif das Zentrum mit dem d-Bauern an.] }
-3... d6 { Ein Fehler: Nach dem Tausch auf e5 steht die schwarze Dame nur noch vom König gedeckt. [%cal Rd1d8] }
-4. dxe5 { Dein Bauer öffnet die d-Linie zwischen den Damen. [%cal Gd1d8] [%hint Schlag auf e5.] }
-4... dxe5 { Schwarz nimmt zurück und übersieht den Trick auf f7. Droht: Dxd1+. [%cal Rd8d1] }
-5. Bxf7+ { Lenkt den König ab: Nimmt er, steht seine Dame ungedeckt. [%cal Gc4f7,Gd1d8] [%hint Welche Figur deckt d8? Lenk sie mit einem Schach ab.] }
-5... Kxf7 { Der König muss nehmen und verliert damit den Schutz der Dame d8. Droht: Dxd1+. [%cal Rd8d1] }
-6. Qxd8 { Die Dame ist ungedeckt, nimm sie. [%hint Schlag die ungedeckte Figur.] }
-6... Bb4+ { Schwarz holt die Dame mit einem Abzugstrick zurück: Der Turm h8 schaut jetzt auf d8. [%cal Rh8d8] }
-7. Qd2 { Gib die Dame geordnet zurück, der Bauer bleibt. [%cal Gd2b4] [%hint Stell die Dame in das Schach.] }
-( 7. c3? { 7...Txd8 gewinnt deine Dame! Zieh sie mit 7.Dd2 dazwischen. [%cal Rh8d8] } )
+1. e4 { Du besetzt die Mitte und öffnest Läufer und Dame den Weg. [%hint Welcher Bauer macht zwei Figuren auf einmal frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen. Dieser Bauer wird später dein Ziel. }
+2. Bc4 { Der Läufer zielt auf f7 und bremst ...d5. Dein f-Bauer bleibt frei. [%cal Gc4f7,Gc4d5] [%csl Yf7] [%hint Welches schwarze Feld deckt nur der König?] }
+2... Nf6 { Schwarz greift e4 an, denn dein Läufer lässt e5 in Ruhe. [%cal Rf6e4] }
+3. d4 { Statt e4 zu decken, greifst du e5 an und öffnest Linien. [%cal Gd4e5] [%hint Kannst du angreifen, statt zu verteidigen?] }
+( 3. f4?! { Zu früh: 3...Sxe4 nimmt den Bauern. Erst e4 sichern, dann darf der f-Bauer laufen. [%cal Rf6e4] } )
+3... d6 { Ein Fehler: Schwarz öffnet die Mitte, bevor er rochiert hat. }
+4. dxe5 { Du öffnest die d-Linie zwischen den beiden Damen. [%cal Gd1d8] [%hint Welche Linie öffnet der Tausch?] }
+4... dxe5 { Schwarz nimmt zurück und übersieht, dass nur der König d8 deckt. [%cal Re8d8] }
+5. Bxf7+ { Ablenkung: Nimmt der König, steht seine Dame ungedeckt. [%cal Gc4f7,Gd1d8] [%hint Welche Figur deckt die Dame, und wie lenkst du sie ab?] }
+( 5. Qxd8+ { Auch gut: erst die Damen tauschen. } )
+5... Kxf7 { Der König muss weg von d8. }
+6. Qxd8 { Die Dame ist ungedeckt. [%hint Was ist jetzt ungedeckt?] }
+6... Bb4+ { Abzugstrick: Der Läufer gibt Schach, und der Th8 greift d8 an. [%cal Rh8d8] }
+7. Qd2 { Du gibst die Dame zurück. Der Mehrbauer bleibt. [%cal Gd2b4] [%hint Wie blockst du das Schach und holst den Läufer?] }
+( 7. c3? { 7...Txd8 gewinnt deine Dame. Zieh sie mit 7.Dd2 dazwischen. [%cal Rh8d8] } )
 7... Bxd2+ { Schwarz holt die Dame zurück. Du hast danach einen Bauern mehr. }
-8. Nxd2 { Ein Bauer mehr, und der schwarze König kann nicht mehr rochieren. [%hint Nimm mit dem Springer zurück.] }
-8... Nc6 { Schwarz entwickelt und droht den Sprung nach d4. Droht: Sd4 gegen c2. [%cal Rc6d4] }
-9. Ngf3 { Dein Springer greift e5 an. [%cal Gf3e5] [%hint Entwickle den Springer mit Angriff.] }
+8. Nxd2 { Ein Bauer mehr, und der schwarze König darf nicht mehr rochieren. [%hint Welche Figur schlägt zurück und entwickelt sich?] }
+8... Nc6 { Schwarz will mit ...Sd4 auf c2 zielen. [%cal Rc6d4] }
+9. Ngf3 { Der Springer deckt d4 und greift e5 an. [%cal Gf3e5,Gf3d4] [%hint Welches Feld will der Sc6, und wer deckt es?] }
 9... Re8 { Schwarz deckt e5 mit dem Turm. }
-10. h3 { Dein Bauer verhindert ...Lg4, dein Springer bleibt aktiv. [%cal Gh3g4] [%hint Nimm dem Läufer das Feld g4.] }
+10. h3 { Verhindert ...Lg4, damit dein Springer e5 und d4 behält. [%csl Yg4] [%hint Welcher schwarze Läuferzug würde deinen Sf3 stören?] }
 *
