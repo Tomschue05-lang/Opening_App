@@ -45,7 +45,7 @@ pfeile: [%cal Gd5f6,Gd5c7]
 text: Die Gabel auf c7 gewinnt den Turm.
 ```
 
-## Was wäre, wenn Schwarz den Lc5 mit 2...Sc6 entwickelt?
+## Was wäre, wenn Schwarz 2...Sc6 und 3...Lc5 spielt?
 Der Läufer verlässt f8, also deckt niemand g7. 4.Dg4 greift sofort an.
 
 ```brett

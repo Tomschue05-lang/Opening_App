@@ -213,9 +213,9 @@ title = "2...Sc6 3...Lc5 4.Dg4 g6: Falle auf f6"
 intro = "Schwarz rochiert, spielt ...d6 und verliert den Springer."
 [variations.summary]
 why = "Dame und Läufer greifen f6 zweimal an, nur die Dame deckt."
-my_ideas = ["Später Sd5 gegen c7 [%cal Gc3d5]", "h3 vertreibt den Lg4 [%cal Gh2h3]"]
+my_ideas = ["Später Sd5 gegen c7 [%cal Gc3d5]", "Nach ...Lxe2: Der König nimmt zurück [%cal Ge1e2]"]
 opponent_ideas = ["...Lxe2 tauscht Figuren [%cal Rg4e2]"]
-continuation = "10...h6 11.f3 Lc8 12.Sd5: Mehrfigur, gewonnen."
+continuation = "10...Lxe2 11.Kxe2 Sd4+ 12.Kd1: Mehrfigur, gewonnen."
 
 [[variations]]
 id = "dg4-g6"
@@ -225,8 +225,8 @@ title = "2...Sc6 3...Lc5 4.Dg4 g6 mit ...d6"
 intro = "Schwarz vermeidet die Falle, behält aber schwache dunkle Felder."
 quiz = "Nach ...h6: Welcher Läuferzug bereitet die lange Rochade vor? [%cal Gc1d2]"
 [variations.summary]
-why = "Ohne den g-Bauern auf g7 ist f6 dauerhaft schwach."
-my_ideas = ["Nach ...h6: Ld2 macht b1 frei [%cal Gc1d2]", "Danach lang rochieren [%cal Ge1c1]"]
+why = "Seit ...g6 deckt kein Bauer mehr f6. Dort greift dein Lc1 über g5 an."
+my_ideas = ["Nach ...h6: Ld2 macht c1 frei [%cal Gc1d2]", "Danach lang rochieren [%cal Ge1c1]"]
 opponent_ideas = ["...h6 nimmt dir das Feld g5 [%cal Rh7h6]"]
 continuation = "8...h6 9.Ld2 Ld7 10.0-0-0: Du rochierst lang und stehst etwas besser."
 

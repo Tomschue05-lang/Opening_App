@@ -9,10 +9,10 @@
 ( 3. f4 { Auch gut: Das ist das Wiener Gambit, ein eigenes Opening mit scharfem Spiel. [%cal Gf4e5] } )
 3... Nc6 { Schwarz deckt e5 und kann mit ...Sa5 deinen Läufer jagen. [%cal Rc6e5,Rc6a5] }
 4. d3 { Warum nicht sofort f4? Wegen 4...Sxe4. Erst deckt d3 den Bauern e4. [%cal Gd3e4] [%hint Was muss gedeckt sein, bevor der f-Bauer losläuft?] }
-( 4. f4?! { 4...Sxe4 nimmt den Bauern. Decke e4 zuerst mit 4.d3. [%cal Rf6e4] } )
+( 4. f4? { 4...Sxe4 nimmt den Bauern. Decke e4 zuerst mit 4.d3. [%cal Rf6e4] } )
 4... Bc5 { Der Läufer zielt auf f2 und stört nach f4 deine kurze Rochade. [%cal Rc5f2] }
 5. f4 { Jetzt, bevor der Springer auf f3 steht: f4 greift e5 an. [%cal Gf4e5] [%hint Welcher Stoß greift e5 an, solange der f-Bauer frei ist?] }
-( 5. Nge2? { 5...Sg4 greift f2 zweimal an, mit Springer und Läufer. [%cal Rf6g4,Rc5f2] } )
+( 5. Nge2?! { 5...Sg4 greift f2 zweimal an, mit Springer und Läufer. [%cal Rf6g4,Rc5f2] } )
 ( 5. Nf3 { Auch gut, aber dann steht der Springer vor deinem f-Bauern. } )
 5... d6 { Schwarz deckt e5 und hält die Mitte fest. [%cal Rd6e5] }
 6. Nf3 { Der Springer greift e5 noch einmal an und verhindert ...Dh4+. [%cal Gf3e5,Gf3h4] [%hint Wie verstärkst du den Druck auf e5 und deckst h4?] }
@@ -25,5 +25,5 @@
 ( 8. h3 { Auch gut: Du fragst zuerst den Lg4. [%cal Gh3g4] } )
 8... axb6 { Schwarz öffnet die a-Linie. [%cal Ra8a2] }
 9. c3 { c3 nimmt dem Sc6 das Feld d4, damit die Fesselung harmlos bleibt. [%cal Gc3d4] [%hint Welches Feld will der Sc6 gegen deinen Sf3 nutzen?] }
-( 9. O-O { Spielbar, aber etwas ungenauer: 9.c3 nimmt zuerst dem Sc6 das Feld d4. [%csl Gd4] } )
+( 9. O-O { Auch gut, aber 9.c3 nimmt zuerst dem Sc6 das Feld d4. [%csl Gd4] } )
 *
