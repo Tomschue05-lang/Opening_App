@@ -1,24 +1,29 @@
 [Event "Slav Defense: 4...a6 5.e3 b5 6.b3"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... d5 { Dein Bauer besetzt das Zentrum und stoppt e2-e4. [%hint Besetze das Zentrum mit einem Bauern.] }
-2. c4 { Damengambit: Weiß greift d5 an. }
-2... c6 { Dein Bauer stützt d5, der Läufer c8 bleibt frei. [%hint Stütze das Zentrum und gib der Dame Raum.] }
-3. Nf3 { Weiß entwickelt und kontrolliert e5. }
-3... Nf6 { Der Springer deckt d5 und bewacht e4. [%hint Entwickle den Königsspringer zum Zentrum.] }
-4. Nc3 { Weiß greift d5 an. }
-4... a6 { Chebanenko: ...a6 und ...b5 setzen gleich Druck am Damenflügel. [%hint Gewinne Raum am Damenflügel.] }
-5. e3 { Weiß deckt c4. }
-5... b5 { Der Bauer greift c4 an. [%hint Greif den feindlichen Bauern an.] }
-6. b3 { Weiß stützt c4. }
-6... Bg4 { Der Läufer fesselt den Springer f3. [%hint Entwickle den Läufer mit Druck auf den Springer.] }
+1. d4 { Weiß besetzt die Mitte und will mit c4 und e4 noch mehr. }
+1... d5 { Du stoppst e4: Dein Bauer hält selbst die Mitte. [%cal Gd5e4] [%hint Wie hinderst du Weiß daran, mit e4 die ganze Mitte zu nehmen?] }
+2. c4 { Weiß greift d5 von der Seite an und will ihn für e4 wegtauschen. [%cal Rc4d5] }
+2... c6 { Du stützt d5 und lässt dem Lc8 den Weg frei. Der Preis: Dein Springer verliert c6. [%cal Gc6d5,Gc8f5] [%hint Wie stützt du d5, ohne deinen Lc8 einzusperren?] }
+( 2... e6 { Auch gut: Damengambit abgelehnt. d5 steht fest, aber dein Lc8 ist erst einmal eingesperrt. } )
+( 2... Nf6?! { Nach 3.cxd5 Sxd5 4.e4 vertreibt Weiß deinen Springer und bekommt die ganze Mitte. } )
+3. Nf3 { Weiß entwickelt und bewacht e5, bevor du dort vorstößt. [%cal Rf3e5] }
+3... Nf6 { Du deckst d5 und bewachst e4. Erst danach entscheidest du über ...dxc4. [%cal Gf6d5,Gf6e4] [%hint Welche Figur deckt d5 und bewacht zugleich e4?] }
+4. Nc3 { Weiß drückt ein zweites Mal auf d5 und zielt auf e4. [%cal Rc3d5,Rc3e4] }
+4... a6 { Du bereitest ...b5 vor und deckst b5 gegen Sb5 oder Lb5. [%cal Gb7b5,Ga6b5] [%hint Welcher kleine Zug bereitet ...b5 vor und hält Figuren von b5 fern?] }
+( 4... Bf5?! { 5.cxd5 cxd5 6.Db3 trifft b7 und d5. Ohne ...dxc4 fehlt dein Läufer am Damenflügel. } )
+( 4... Bg4?! { 5.Se5 greift deinen Läufer an. Er muss zurück, und du verlierst Zeit. } )
+5. e3 { Weiß stützt c4 und d4, sperrt aber den Lc1 ein. [%cal Re3d4] }
+5... b5 { Genau dafür war ...a6 da: Du greifst c4 an und gewinnst Raum. [%cal Gb5c4] [%hint Wie nutzt du ...a6 jetzt gegen c4?] }
+( 5... Bg4 { Auch gut: Erst den Läufer heraus, ...b5 folgt später. } )
+6. b3 { Weiß hält die Spannung und stützt c4 mit dem Bauern. [%cal Rb3c4] }
+6... Bg4 { Der Läufer kommt vor ...e6 heraus und fesselt den Sf3, der d4 und e5 bewacht. [%cal Gg4f3] [%hint Welche Figur muss vor ...e6 heraus und kann dabei fesseln?] }
 7. Be2 { Weiß löst die Fesselung. }
-7... e6 { Jetzt kann der Läufer nach d6. [%hint Stütze das Zentrum und öffne den Läufer.] }
-8. O-O { Weiß ist sicher. }
-8... Nbd7 { Dein Springer kommt ins Spiel. [%hint Entwickle den Damenspringer zum Zentrum.] }
-9. h3 { Weiß fragt den Läufer. Droht: hxg4. [%cal Rh3g4] }
-9... Bh5 { Der Läufer bleibt auf der Diagonale. [%hint Setz den Springer mit dem Läufer unter Druck.] }
-10. Bb2 { Der Läufer steht auf der langen Diagonale. Zieht der Sc3 weg, wirkt er auf d4. [%cal Rb2d4] }
-10... Bd6 { Der Läufer zielt auf h2. [%hint Bring den Königsläufer ins Spiel.] }
+7... e6 { Jetzt darf ...e6 kommen, denn dein Läufer steht schon draußen. [%cal Gf8d6] [%hint Dein Lc8 ist frei. Welcher Zug öffnet den Lf8?] }
+8. O-O { Weiß rochiert. }
+8... Nbd7 { Der Springer unterstützt ...c5 und ...e5. [%cal Gc6c5,Ge6e5] [%hint Welche Figur fehlt für deine Befreiungszüge?] }
+9. h3 { Weiß fragt deinen Läufer: tauschen oder zurück. [%cal Rh3g4] }
+9... Bh5 { Du hältst die Fesselung und behältst den Läufer. [%cal Gh5f3] [%hint Der Läufer ist angegriffen. Wie bleibt der Sf3 gefesselt?] }
+10. Bb2 { Weiß entwickelt den zweiten Läufer hinter den d-Bauern. }
+10... Bd6 { Der Läufer unterstützt ...e5 und zielt auf h2. Danach folgt 0-0. [%cal Gd6h2,Gd6e5] [%hint Wo steht dein Königsläufer am aktivsten?] }
 *

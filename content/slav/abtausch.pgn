@@ -1,24 +1,32 @@
 [Event "Slav Defense: Abtausch 3.cxd5 cxd5 4.Sc3 Sf6 5.Lf4"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... d5 { Dein Bauer besetzt das Zentrum und stoppt e2-e4. [%hint Besetze das Zentrum mit einem Bauern.] }
-2. c4 { Damengambit: Weiß greift d5 an. }
-2... c6 { Dein Bauer stützt d5, der Läufer c8 bleibt frei. [%hint Stütze das Zentrum und gib der Dame Raum.] }
-3. cxd5 { Weiß tauscht, die Stellung bleibt symmetrisch. Droht: dxc6. [%cal Rd5c6] }
-3... cxd5 { Ein symmetrisches Zentrum. [%hint Hol den Bauern mit einem Bauern zurück.] }
-4. Nc3 { Weiß greift d5 an. }
-4... Nf6 { Entwickle den Springer. [%hint Bring den Königsspringer ins Spiel.] }
-5. Bf4 { Weiß entwickelt den Läufer vor e3. }
-5... Nc6 { Dein Springer drückt auf d4. [%hint Entwickle den Damenspringer zum Zentrum.] }
+1. d4 { Weiß besetzt die Mitte und will mit c4 und e4 noch mehr. }
+1... d5 { Du stoppst e4: Dein Bauer hält selbst die Mitte. [%cal Gd5e4] [%hint Wie hinderst du Weiß daran, mit e4 die ganze Mitte zu nehmen?] }
+2. c4 { Weiß greift d5 von der Seite an und will ihn für e4 wegtauschen. [%cal Rc4d5] }
+2... c6 { Du stützt d5 und lässt dem Lc8 den Weg frei. Der Preis: Dein Springer verliert c6. [%cal Gc6d5,Gc8f5] [%hint Wie stützt du d5, ohne deinen Lc8 einzusperren?] }
+( 2... e6 { Auch gut: Damengambit abgelehnt. d5 steht fest, aber dein Lc8 ist erst einmal eingesperrt. } )
+( 2... Nf6?! { Nach 3.cxd5 Sxd5 4.e4 vertreibt Weiß deinen Springer und bekommt die ganze Mitte. } )
+3. cxd5 { Weiß tauscht sofort: Die Stellung wird symmetrisch, und dein c6 ist weg. }
+3... cxd5 { Nimm mit dem c-Bauern. So behältst du die Mitte und bekommst die c-Linie. [%hint Welcher Rückschlag lässt dir einen Bauern in der Mitte?] }
+( 3... Qxd5? { 4.Sc3 greift deine Dame an, und du verlierst Zeit. } )
+( 3... Nf6?! { 4.dxc6 Sxc6, und du hast einen Bauern für etwas Entwicklung gegeben. } )
+4. Nc3 { Weiß greift d5 an. [%cal Rc3d5] }
+4... Nf6 { Du deckst d5. Bei Symmetrie zählt, wer aktiver steht. [%cal Gf6d5] [%hint Welche Figur deckt d5 und bewacht e4?] }
+5. Bf4 { Weiß entwickelt den Läufer vor e3, damit er nicht eingesperrt ist. }
+5... Nc6 { Jetzt ist c6 für den Springer frei. Er drückt auf d4. [%cal Gc6d4] [%hint Dein c-Bauer ist weg. Wo steht der Damenspringer jetzt am besten?] }
+( 5... e6 { Auch gut: erst der Bauer, ...Ld6 folgt. } )
 6. e3 { Weiß stützt d4. }
-6... a6 { Dein Bauer verhindert Sb5 und Lb5. [%hint Gewinne Raum am Damenflügel.] }
-7. Bd3 { Weiß verhindert Lf5. }
-7... Bg4 { Dein Läufer greift die Dame d1 an. Droht: ...Lxd1. [%cal Gg4d1] [%hint Setz die Dame mit dem Läufer unter Druck.] }
-8. Nge2 { Weiß vermeidet Doppelbauern auf f3. }
-8... e6 { Dein Bauer stützt d5. [%hint Stütze das Zentrum und öffne den Läufer.] }
-9. O-O { Weiß ist sicher. }
-9... Be7 { Der Läufer entwickelt sich. [%hint Bring den Königsläufer ins Spiel.] }
-10. Rc1 { Weiß besetzt die offene c-Linie. }
-10... O-O { Dein König ist sicher, der Turm kommt ins Spiel. [%hint Sichere den König und aktiviere den Turm.] }
+6... a6 { Du verhinderst Sb5 und Lb5 und gewinnst Raum am Damenflügel. [%cal Ga6b5] [%hint Welches Feld darfst du Weiß' Figuren nicht geben?] }
+( 6... Bf5 { Auch gut: den Läufer sofort entwickeln. } )
+( 6... Bg4 { Auch gut: den Läufer sofort mit Angriff herausbringen. } )
+7. Bd3 { Weiß entwickelt und verhindert, dass dein Läufer ungestört nach f5 kommt. [%cal Rd3f5] }
+7... Bg4 { Der Läufer kommt mit Tempo heraus: Er greift die Dame d1 an. [%cal Gg4d1] [%hint Wie bringst du den Läufer vor ...e6 heraus und setzt Weiß unter Druck?] }
+( 7... Bf5?? { 8.Lxf5, und du hast einfach einen Läufer weniger. } )
+8. Nge2 { Weiß blockt mit dem Springer und hält so seine Bauern heil. }
+8... e6 { Dein Läufer ist draußen, also stützt ...e6 d5 ohne Nachteil. [%cal Ge6d5] [%hint Wie stützt du d5 jetzt, wo der Läufer draußen ist?] }
+9. O-O { Weiß rochiert. }
+9... Be7 { Der Läufer entwickelt sich und macht die Rochade frei. [%hint Wie bringst du die letzte Figur vor der Rochade heraus?] }
+10. Rc1 { Weiß besetzt die offene c-Linie. [%cal Rc1c7] }
+10... O-O { König sicher, und dein Turm kann nach c8 auf die c-Linie. [%cal Ga8c8] [%hint Was erledigst du, bevor die Türme kämpfen?] }
 *

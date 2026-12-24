@@ -1,21 +1,30 @@
+[Event "?"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... d5 { Dein Bauer besetzt das Zentrum und stoppt e2-e4. [%hint Besetze das Zentrum mit einem Bauern.] }
-2. c4 { Damengambit: Weiß greift d5 an. }
-2... c6 { Dein Bauer stützt d5, der Läufer c8 bleibt frei. [%hint Stütze das Zentrum und gib der Dame Raum.] }
-3. cxd5 { Weiß tauscht, die Stellung bleibt symmetrisch. Droht: dxc6. [%cal Rd5c6] }
-3... cxd5 { Zurück mit dem c-Bauern, das Zentrum bleibt fest. [%hint Hol den Bauern mit einem Bauern zurück.] }
-4. Nc3 { Weiß greift d5 an. }
-4... Nf6 { Der Springer deckt d5 und bewacht e4. [%hint Entwickle den Königsspringer zum Zentrum.] }
-5. Qb3 { Die Dame drückt auf d5; b7 deckt dein Läufer c8. [%cal Rb3d5] }
-5... Nc6 { Die Dame hat d4 verlassen: Dein Springer greift an. [%cal Gc6d4] [%hint Entwickle mit Druck auf den weißen Bauern.] }
-6. Bf4 { Ein Fehler: Nichts deckt d4. [%cal Gc6d4] }
-6... Nxd4 { Nimm den Bauern, der Springer greift auch die Dame an. [%cal Gd4b3] [%hint Prüfe, wer den Bauern d4 noch deckt.] }
-7. Qa4+ { Weiß gibt Schach und greift zugleich deinen Sd4 an. [%cal Ra4d4] }
-7... Nc6 { Der Springer blockt das Schach und steht wieder gut. [%hint Wehr das Schach mit dem Springer ab.] }
-8. Nf3 { Weiß entwickelt, hat aber einen Bauern weniger. }
-8... e6 { Dein Bauer stützt d5 und öffnet den Läufer f8. [%hint Stütze d5 und entwickle weiter.] }
-9. e3 { Weiß öffnet dem Lf1 den Weg. }
-9... Bd7 { Dein Läufer löst die Fesselung: Der Sc6 ist wieder frei. [%cal Gc6b4] [%hint Stell eine Figur zwischen Dame und König.] }
+1. d4 { Weiß besetzt die Mitte und will mit c4 und e4 noch mehr. }
+1... d5 { Du stoppst e4: Dein Bauer hält selbst die Mitte. [%cal Gd5e4] [%hint Wie hinderst du Weiß daran, mit e4 die ganze Mitte zu nehmen?] }
+2. c4 { Weiß greift d5 von der Seite an und will ihn für e4 wegtauschen. [%cal Rc4d5] }
+2... c6 { Du stützt d5 und lässt dem Lc8 den Weg frei. Der Preis: Dein Springer verliert c6. [%cal Gc6d5,Gc8f5] [%hint Wie stützt du d5, ohne deinen Lc8 einzusperren?] }
+( 2... e6 { Auch gut: Damengambit abgelehnt. d5 steht fest, aber dein Lc8 ist erst einmal eingesperrt. } )
+( 2... Nf6?! { Nach 3.cxd5 Sxd5 4.e4 vertreibt Weiß deinen Springer und bekommt die ganze Mitte. } )
+3. cxd5 { Weiß tauscht sofort: Die Stellung wird symmetrisch, und dein c6 ist weg. }
+3... cxd5 { Nimm mit dem c-Bauern. So behältst du die Mitte und bekommst die c-Linie. [%hint Welcher Rückschlag lässt dir einen Bauern in der Mitte?] }
+( 3... Qxd5? { 4.Sc3 greift deine Dame an, und du verlierst Zeit. } )
+( 3... Nf6?! { 4.dxc6 Sxc6, und du hast einen Bauern für etwas Entwicklung gegeben. } )
+4. Nc3 { Weiß greift d5 an. [%cal Rc3d5] }
+4... Nf6 { Du deckst d5. Bei Symmetrie zählt, wer aktiver steht. [%cal Gf6d5] [%hint Welche Figur deckt d5 und bewacht e4?] }
+5. Qb3 { Weiß greift d5 und b7 an. Die Dame verlässt dabei d1 und damit d4. [%cal Rb3d5,Rb3b7] }
+5... Nc6 { Du entwickelst und greifst d4 an. [%cal Gc6d4] [%hint Die Dame steht nicht mehr auf d1. Was wird dadurch schwächer?] }
+( 5... e6 { Auch gut: Du deckst d5. } )
+6. Bf4 { Weiß deckt d4 nicht und gibt den Bauern her. }
+6... Nxd4 { d4 hat keinen Verteidiger mehr. Der Springer greift zugleich die Dame an. [%cal Gd4b3] [%hint Welcher weiße Bauer ist jetzt ungedeckt?] }
+( 6... e6? { Du lässt den Bauern d4 stehen und verpasst den Gewinn. } )
+7. Qa4+ { Weiß gibt Schach, um den Springer zurückzujagen. [%cal Ra4e8] }
+7... Nc6 { Du blockst das Schach und bringst den Springer zurück. Der Bauer bleibt deiner. [%hint Wie blockst du das Schach, ohne Material zu verlieren?] }
+( 7... Bd7?? { 8.Dxd4 gewinnt den Springer. } )
+8. Nf3 { Weiß entwickelt und sucht Aktivität für den Bauern. }
+8... e6 { Du stützt d5 und öffnest den Lf8. [%cal Ge6d5] [%hint Wie deckst du d5 und bringst den Läufer heraus?] }
+9. e3 { Weiß entwickelt seinen Lf1. }
+9... Bd7 { Der Läufer löst die Fesselung des Sc6. [%cal Gd7c6] [%hint Dein Sc6 ist gefesselt. Womit befreist du ihn?] }
+( 9... Be7 { Auch gut: erst rochieren, dann ...Ld7. } )
 *

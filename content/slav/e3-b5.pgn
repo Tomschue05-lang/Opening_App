@@ -1,25 +1,32 @@
 [Event "Slav Defense: 4.Sf3 dxc4 5.e3 b5"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... d5 { Dein Bauer besetzt das Zentrum und stoppt e2-e4. [%hint Besetze das Zentrum mit einem Bauern.] }
-2. c4 { Damengambit: Weiß greift d5 an. }
-2... c6 { Dein Bauer stützt d5, der Läufer c8 bleibt frei. [%hint Stütze das Zentrum und gib der Dame Raum.] }
-3. Nf3 { Weiß entwickelt und kontrolliert e5. }
-3... Nf6 { Der Springer deckt d5 und bewacht e4. [%hint Entwickle den Königsspringer zum Zentrum.] }
-4. Nc3 { Weiß greift d5 an. }
-4... dxc4 { Nimm den Bauern, du kannst ihn mit ...b5 halten. [%hint Schlag den Bauern am Rand des Zentrums.] }
-5. e3 { Weiß greift c4 an. Droht: Lxc4. [%cal Rf1c4] }
-5... b5 { Der Bauer c4 bleibt gedeckt. [%cal Gb5c4] [%hint Stütze deinen Bauern c4.] }
-6. a4 { Weiß greift deine Bauernkette an. Droht: axb5. [%cal Ra4b5] }
-6... b4 { Dein Bauer vertreibt den Springer, c4 deckt gleich dein Läufer. [%cal Gb4c3] [%hint Geh mit dem Bauern vorbei und greif an.] }
-7. Nb1 { Der Springer muss zurück. }
-7... Ba6 { Jetzt deckt der Läufer den Bauern c4. [%cal Ga6c4] [%hint Deck den Bauern c4 mit dem Läufer.] }
-8. Be2 { Weiß greift c4 an. }
-8... e6 { Dein Bauer öffnet den Läufer f8, danach kannst du rochieren. [%hint Mach den Königsläufer frei.] }
-9. O-O { Weiß ist sicher. }
-9... Be7 { Bereit zur Rochade. [%hint Bring den Königsläufer heraus.] }
-( 9... b3? { 10.Sbd2 greift den vorgerückten Bauern an, danach fällt er. Entwickle mit 9...Le7. [%cal Rb1d2] } )
-10. Nbd2 { Weiß greift c4 noch einmal an. }
-10... c5 { Der Hebel: Du öffnest die Mitte für deine Läufer. [%cal Gc5d4] [%hint Welcher Bauer greift d4 an?] }
+1. d4 { Weiß besetzt die Mitte und will mit c4 und e4 noch mehr. }
+1... d5 { Du stoppst e4: Dein Bauer hält selbst die Mitte. [%cal Gd5e4] [%hint Wie hinderst du Weiß daran, mit e4 die ganze Mitte zu nehmen?] }
+2. c4 { Weiß greift d5 von der Seite an und will ihn für e4 wegtauschen. [%cal Rc4d5] }
+2... c6 { Du stützt d5 und lässt dem Lc8 den Weg frei. Der Preis: Dein Springer verliert c6. [%cal Gc6d5,Gc8f5] [%hint Wie stützt du d5, ohne deinen Lc8 einzusperren?] }
+( 2... e6 { Auch gut: Damengambit abgelehnt. d5 steht fest, aber dein Lc8 ist erst einmal eingesperrt. } )
+( 2... Nf6?! { Nach 3.cxd5 Sxd5 4.e4 vertreibt Weiß deinen Springer und bekommt die ganze Mitte. } )
+3. Nf3 { Weiß entwickelt und bewacht e5, bevor du dort vorstößt. [%cal Rf3e5] }
+3... Nf6 { Du deckst d5 und bewachst e4. Erst danach entscheidest du über ...dxc4. [%cal Gf6d5,Gf6e4] [%hint Welche Figur deckt d5 und bewacht zugleich e4?] }
+4. Nc3 { Weiß drückt ein zweites Mal auf d5 und zielt auf e4. [%cal Rc3d5,Rc3e4] }
+4... dxc4 { Jetzt droht ...b5: c6 stützt ihn, und du behältst den Mehrbauern. [%cal Gb7b5] [%hint Der Sc3 bringt nun Druck. Welchen Bauern kannst du nehmen und mit ...b5 behalten?] }
+( 4... Bf5?! { 5.cxd5 cxd5 6.Db3 trifft b7 und d5. Ohne ...dxc4 fehlt dein Läufer am Damenflügel. } )
+( 4... Bg4?! { 5.Se5 greift deinen Läufer an. Er muss zurück, und du verlierst Zeit. } )
+5. e3 { Weiß will c4 ruhig zurückholen, lässt dir aber Zeit für ...b5. [%cal Rf1c4] }
+5... b5 { Ohne a4 darfst du den Bauern halten. Genau dafür war ...c6 da. [%cal Gb5c4,Gc6b5] [%hint Weiß hat nicht a4 gespielt. Wie behältst du den Bauern c4?] }
+( 5... Bf5?! { Du verpasst den Moment: Nach 6.Lxc4 ist der Bauer weg, obwohl ...b5 ihn halten konnte. } )
+6. a4 { Weiß greift deine Kette an der Wurzel an. [%cal Ra4b5] }
+6... b4 { Der Bauer geht vor und vertreibt den Sc3. So bleibt c4 am Leben. [%cal Gb4c3] [%hint Wie antwortest du auf a4 und gewinnst dabei Zeit?] }
+( 6... a6? { Der a-Bauer ist gefesselt: 7.axb5 cxb5 8.Sxb5, denn ...axb5 verliert den Turm a8. } )
+( 6... Na6? { 7.axb5 cxb5 8.Sxb5, und deine Bauernkette ist zerstört. } )
+7. Nb1 { Weiß zieht zurück und will den Springer über d2 nach c4 bringen. [%cal Rb1d2] }
+7... Ba6 { Der Läufer deckt c4 und steht auf einer langen Diagonale gegen e2 und f1. [%cal Ga6c4] [%hint Welche Figur kann den Bauern c4 von weitem decken?] }
+8. Be2 { Weiß greift c4 ein zweites Mal an. [%cal Re2c4] }
+8... e6 { Du öffnest dem Lf8 den Weg und willst rochieren. [%hint Welcher Bauer muss ziehen, damit dein Königsflügel herauskommt?] }
+9. O-O { Weiß rochiert und plant Sbd2. }
+9... Be7 { Erst entwickeln. Der Bauer c4 ist durch den La6 gedeckt. [%hint Was fehlt noch, bevor du rochieren kannst?] }
+( 9... b3? { Allein auf b3 wird der Bauer schwach: Nach 10.Sbd2 holt Weiß c4 und b3 zurück. } )
+10. Nbd2 { Weiß greift c4 erneut an und holt ihn gleich zurück. [%cal Rd2c4] }
+10... c5 { Du kannst c4 nicht halten, also greifst du die Mitte an. ...cxd4 öffnet dir die c-Linie. [%cal Gc5d4] [%hint Weiß holt gleich c4. Womit greifst du jetzt die Mitte an?] }
 *

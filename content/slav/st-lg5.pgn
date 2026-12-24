@@ -1,21 +1,25 @@
+[Event "?"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... d5 { Dein Bauer besetzt das Zentrum und stoppt e2-e4. [%hint Besetze das Zentrum mit einem Bauern.] }
-2. c4 { Damengambit: Weiß greift d5 an. }
-2... c6 { Dein Bauer stützt d5, der Läufer c8 bleibt frei. [%hint Stütze das Zentrum und gib der Dame Raum.] }
-3. Nc3 { Weiß greift d5 an. }
-3... Nf6 { Der Springer deckt d5 und bewacht e4. [%hint Entwickle den Königsspringer zum Zentrum.] }
-4. Bg5 { Weiß erlaubt dir das starke Se4. }
-4... Ne4 { Der Springer greift Lg5 und Sc3 an. [%cal Ge4g5,Ge4c3] [%hint Spring mit Angriff auf zwei Figuren.] }
-5. Nxe4 { Weiß tauscht, danach hängt der Lg5 im Freien. }
-5... dxe4 { Schlag zurück, der Bauer e4 nimmt Weiß Felder. [%cal Ge4f3] [%hint Hol die Figur mit dem Bauern zurück.] }
-6. e3 { Ein Fehler: Jetzt ist der Lg5 ungedeckt. [%cal Gd8a5] }
-6... Qa5+ { Schach und Angriff auf den Läufer in einem Zug. [%cal Ga5e1,Ga5g5] [%hint Such ein Schach, das zugleich den Läufer angreift.] }
-7. Qd2 { Weiß blockt, doch der Lg5 geht verloren. }
-7... Qxg5 { Eine ganze Figur: e3 versperrt der Dame den Weg. [%hint Was hängt nach dem Block noch?] }
-8. h4 { Weiß greift die Dame an. Droht: hxg5. [%cal Rh4g5] }
-8... Qh6 { Die Dame geht zurück und bleibt sicher. [%hint Weich dem h-Bauern aus.] }
-9. Ne2 { Weiß entwickelt, hat aber eine Figur weniger. }
-9... e5 { Öffne die Mitte, solange Weiß eine Figur weniger hat. [%cal Ge5d4] [%hint Greif d4 mit einem Bauern an.] }
+1. d4 { Weiß besetzt die Mitte und will mit c4 und e4 noch mehr. }
+1... d5 { Du stoppst e4: Dein Bauer hält selbst die Mitte. [%cal Gd5e4] [%hint Wie hinderst du Weiß daran, mit e4 die ganze Mitte zu nehmen?] }
+2. c4 { Weiß greift d5 von der Seite an und will ihn für e4 wegtauschen. [%cal Rc4d5] }
+2... c6 { Du stützt d5 und lässt dem Lc8 den Weg frei. Der Preis: Dein Springer verliert c6. [%cal Gc6d5,Gc8f5] [%hint Wie stützt du d5, ohne deinen Lc8 einzusperren?] }
+( 2... e6 { Auch gut: Damengambit abgelehnt. d5 steht fest, aber dein Lc8 ist erst einmal eingesperrt. } )
+( 2... Nf6?! { Nach 3.cxd5 Sxd5 4.e4 vertreibt Weiß deinen Springer und bekommt die ganze Mitte. } )
+3. Nc3 { Weiß greift d5 an und plant e4. [%cal Rc3d5] }
+3... Nf6 { Du deckst d5 und bewachst e4. [%cal Gf6d5,Gf6e4] [%hint Welche Figur deckt d5 und bewacht e4?] }
+4. Bg5 { Weiß fesselt, aber der Sf3 fehlt und e4 ist frei. [%cal Rg5d8] }
+4... Ne4 { Du springst mit Angriff auf den Lg5 in die Mitte. Weiß muss reagieren. [%cal Ge4g5,Gd8a5] [%hint Der Läufer steht allein. Wohin springt der Sf6 mit Angriff?] }
+( 4... dxc4 { Auch gut: Du nimmst den Bauern und hältst ihn mit ...b5. } )
+5. Nxe4 { Weiß tauscht. }
+5... dxe4 { Du nimmst mit dem Bauern zurück, und d5 wird frei. Die Dame bekommt Platz. [%cal Gd8a5] [%hint Womit nimmst du zurück, damit die fünfte Reihe frei wird?] }
+6. e3 { Weiß will den Lf1 entwickeln und übersieht das Schach. [%cal Re3e4] }
+6... Qa5+ { Schach und zugleich Angriff auf den Lg5: Auf der fünften Reihe ist nichts im Weg. [%cal Ga5e1,Ga5g5] [%hint Der Läufer g5 steht ungedeckt. Wie greifst du ihn mit Schach an?] }
+7. Qd2 { Weiß muss das Schach decken. }
+7... Qxg5 { Du holst den Läufer. Eine Figur mehr. [%hint Sammle die Figur ein.] }
+8. h4 { Weiß jagt deine Dame, um Entwicklung zu bekommen. [%cal Rh4g5] }
+8... Qh6 { Die Dame weicht und bleibt am Königsflügel aktiv. [%hint Wohin weicht die Dame, ohne Schaden zu nehmen?] }
+9. Ne2 { Weiß entwickelt und hofft auf Angriff. }
+9... e5 { Du brichst d4 auf und entwickelst. Mit Mehrfigur darf sich die Stellung öffnen. [%cal Ge5d4] [%hint Du hast eine Figur mehr. Wie öffnest du das Zentrum?] }
 *

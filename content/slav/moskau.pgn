@@ -1,28 +1,36 @@
 [Event "Slav Defense: Moskau 5.Lg5 h6 6.Lh4"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... d5 { Dein Bauer besetzt das Zentrum und stoppt e2-e4. [%hint Erobere Raum im Zentrum.] }
-2. c4 { Damengambit: Weiß greift d5 an. }
-2... c6 { Dein Bauer stützt d5, der Läufer c8 bleibt frei. [%hint Stütze das Zentrum und gib der Dame Raum.] }
-3. Nf3 { Weiß entwickelt und kontrolliert e5. }
-3... Nf6 { Der Springer deckt d5 und bewacht e4. [%hint Entwickle den Königsspringer zum Zentrum.] }
-4. Nc3 { Weiß greift d5 an. }
-4... e6 { Das Halbslawische: ...e6 stützt d5, der Läufer c8 bleibt zunächst zu. [%hint Bau dein Zentrum solide auf.] }
-5. Bg5 { Weiß fesselt den Sf6. Droht: e4 mit e5. [%cal Re2e4] }
-5... h6 { Du fragst den Läufer sofort. [%hint Vertreib den Läufer mit einem Bauern.] }
-6. Bh4 { Weiß hält die Fesselung. Droht: e4 mit e5. [%cal Re2e4] }
-6... dxc4 { Du nimmst den Bauern. [%hint Tausche Bauern und öffne eine Linie.] }
-7. e4 { Weiß nimmt die Mitte. Droht: e5. [%cal Re4e5] }
-7... g5 { Der Läufer wird vertrieben. [%hint Vertreib den Läufer mit einem Bauern.] }
-8. Bg3 { Der Läufer weicht aus und schaut nach e5. }
-8... b5 { Der Bauer hält c4. [%hint Gewinne Raum am Damenflügel.] }
-9. Be2 { Weiß macht die Rochade frei. }
-9... Bb7 { Der Läufer wartet, bis ...c5 seine Diagonale öffnet. [%cal Gc6c5] [%hint Bring den Läufer auf die lange Diagonale.] }
-10. O-O { Weiß hat Entwicklung für den Bauern. }
-10... Nbd7 { Der Springer deckt b6 und f6. [%hint Entwickle den Damenspringer zum Zentrum.] }
-11. Ne5 { Weiß besetzt e5. Droht: f4. [%cal Rf2f4] }
-11... Bg7 { Du setzt auf die lange Diagonale. [%hint Bring den Läufer auf die lange Diagonale.] }
-12. Nxd7 { Weiß tauscht den Springer. }
-12... Nxd7 { Der Läufer b7 bleibt stark. [%hint Gleiche das Material aus.] }
+1. d4 { Weiß besetzt die Mitte und will mit c4 und e4 noch mehr. }
+1... d5 { Du stoppst e4: Dein Bauer hält selbst die Mitte. [%cal Gd5e4] [%hint Wie hinderst du Weiß daran, mit e4 die ganze Mitte zu nehmen?] }
+2. c4 { Weiß greift d5 von der Seite an und will ihn für e4 wegtauschen. [%cal Rc4d5] }
+2... c6 { Du stützt d5 und lässt dem Lc8 den Weg frei. Der Preis: Dein Springer verliert c6. [%cal Gc6d5,Gc8f5] [%hint Wie stützt du d5, ohne deinen Lc8 einzusperren?] }
+( 2... e6 { Auch gut: Damengambit abgelehnt. d5 steht fest, aber dein Lc8 ist erst einmal eingesperrt. } )
+( 2... Nf6?! { Nach 3.cxd5 Sxd5 4.e4 vertreibt Weiß deinen Springer und bekommt die ganze Mitte. } )
+3. Nf3 { Weiß entwickelt und bewacht e5, bevor du dort vorstößt. [%cal Rf3e5] }
+3... Nf6 { Du deckst d5 und bewachst e4. Erst danach entscheidest du über ...dxc4. [%cal Gf6d5,Gf6e4] [%hint Welche Figur deckt d5 und bewacht zugleich e4?] }
+4. Nc3 { Weiß drückt ein zweites Mal auf d5 und zielt auf e4. [%cal Rc3d5,Rc3e4] }
+4... e6 { Du stützt d5 doppelt, sperrst aber vorerst deinen Lc8 ein. Er kommt später über b7. [%cal Ge6d5] [%hint Welcher Bauer stützt d5 ein zweites Mal?] }
+( 4... Bf5?! { 5.cxd5 cxd5 6.Db3 trifft b7 und d5. Ohne ...dxc4 fehlt dein Läufer am Damenflügel. } )
+( 4... Bg4?! { 5.Se5 greift deinen Läufer an. Er muss zurück, und du verlierst Zeit. } )
+5. Bg5 { Weiß fesselt den Sf6 und drückt so auf d5. [%cal Rg5d8] }
+5... h6 { Du fragst den Läufer sofort: nehmen oder zurück? [%cal Gh6g5] [%hint Wie zwingst du den Läufer, sich zu entscheiden?] }
+( 5... Nbd7 { Auch gut: Du deckst f6 und kannst ins Cambridge Springs gehen. } )
+6. Bh4 { Weiß behält die Fesselung und gibt dafür einen Bauern her. [%cal Rh4f6] }
+6... dxc4 { Jetzt schlägst du: Mit ...g5 und ...b5 kannst du den Bauern halten. [%cal Gb7b5,Gg7g5] [%hint Welcher Bauer ist jetzt zu haben, wenn du ihn mit ...b5 sichern kannst?] }
+( 6... g5 { Auch gut: Erst den Läufer verjagen. } )
+7. e4 { Weiß nimmt die ganze Mitte und droht e5. [%cal Re4e5] }
+7... g5 { Du jagst den Läufer weg, damit e5 nicht mit Fesselung kommt. [%cal Gg5h4] [%hint Die Fesselung wird gleich gefährlich. Wie vertreibst du den Läufer?] }
+( 7... b5 { Auch gut: Du sicherst zuerst c4. } )
+8. Bg3 { Weiß zieht den Läufer auf die Diagonale nach d6 und c7. }
+8... b5 { Jetzt sicherst du c4. Du hast einen Bauern mehr und am Damenflügel Raum. [%cal Gb5c4] [%hint Wie hältst du den Mehrbauern fest?] }
+( 8... Nbd7? { 9.Lxc4, und der Mehrbauer ist weg. Erst ...b5 sichert ihn. } )
+9. Be2 { Weiß entwickelt und plant h4 gegen deine Bauern. }
+9... Bb7 { Der Lc8 kommt jetzt heraus, hinter ...b5 und auf der langen Diagonale. [%cal Gb7e4] [%hint Wie kommt dein eingesperrter Läufer doch noch ins Spiel?] }
+10. O-O { Weiß rochiert und opfert auf Zeit. }
+10... Nbd7 { Du entwickelst und hilfst dem Sf6. Der Springer kann auch auf e5 tauschen. [%cal Gd7e5,Gd7f6] [%hint Welche Figur fehlt noch für die Verteidigung?] }
+11. Ne5 { Weiß will mit dem Springer d7 oder f7 treffen. [%cal Re5d7] }
+11... Bg7 { Der Läufer deckt f6 und greift den Se5 an. Danach folgt die Rochade. [%cal Gg7e5] [%hint Welche Figur greift den Se5 an und schützt den Königsflügel?] }
+12. Nxd7 { Weiß tauscht den Springer, bevor du ihn besser nutzt. }
+12... Nxd7 { Du nimmst zurück und behältst den Mehrbauern. [%hint Welche Figur nimmt zurück, ohne die Struktur zu stören?] }
 *

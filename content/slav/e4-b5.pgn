@@ -1,26 +1,33 @@
 [Event "Slav Defense: 4.Sf3 dxc4 5.e4 b5"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... d5 { Dein Bauer besetzt das Zentrum und stoppt e2-e4. [%hint Besetze das Zentrum mit einem Bauern.] }
-2. c4 { Damengambit: Weiß greift d5 an. }
-2... c6 { Dein Bauer stützt d5, der Läufer c8 bleibt frei. [%hint Stütze das Zentrum und gib der Dame Raum.] }
-3. Nf3 { Weiß entwickelt und kontrolliert e5. }
-3... Nf6 { Der Springer deckt d5 und bewacht e4. [%hint Entwickle den Königsspringer zum Zentrum.] }
-4. Nc3 { Weiß greift d5 an. }
-4... dxc4 { Nimm den Bauern, du kannst ihn mit ...b5 halten. [%hint Schlag den Bauern am Rand des Zentrums.] }
-5. e4 { Weiß opfert c4 für ein breites Zentrum. }
-5... b5 { Halte den Bauern, c6 stützt b5. [%cal Gb5c4] [%hint Stütze deinen Bauern c4.] }
-( 5... e6? { 6.Lxc4 holt den Bauern zurück, und Weiß hat die ganze Mitte. Halte ihn mit 5...b5 fest. [%cal Rf1c4] } )
-6. e5 { Weiß jagt den Springer. Droht: exf6. [%cal Re5f6] }
-6... Nd5 { Der Springer besetzt das starke Feld d5. [%hint Wohin kann der angegriffene Springer in die Mitte?] }
-7. a4 { Weiß greift deine Bauernkette an. Droht: axb5. [%cal Ra4b5] }
-7... e6 { Dein Bauer stützt den Springer d5. [%cal Ge6d5] [%hint Sichere deinen Springer in der Mitte.] }
-8. axb5 { Weiß öffnet die a-Linie. Droht: Sxd5. [%cal Rc3d5] }
-8... Nxc3 { Erst tauschen, damit b5 sicher bleibt. [%hint Schlag zuerst den Angreifer von b5 ab.] }
-9. bxc3 { Weiß nimmt zurück und stützt d4. }
-9... cxb5 { Ein Bauer mehr: a7, b5 und c4 stehen dort nur gegen c3. [%csl Ga7,Gb5,Gc4,Rc3] [%hint Hol den Bauern b5 zurück.] }
-10. Ng5 { Weiß greift f7 an. Droht: Df3. [%cal Rd1f3] }
-10... Bb7 { Der Läufer zielt auf g2 und will nach d5. [%cal Gb7g2] [%hint Bring den Läufer auf die lange Diagonale.] }
-( 10... Be7?? { 11.Sxf7! Kxf7 12.Df3+ gewinnt den Turm a8. Bring den Läufer mit 10...Lb7 auf die Diagonale. [%cal Rg5f7] } )
-( 10... h6?? { 11.Sxf7! Kxf7 12.Df3+ gewinnt den Turm a8. Bring den Läufer mit 10...Lb7 auf die Diagonale. [%cal Rg5f7] } ) *
+1. d4 { Weiß besetzt die Mitte und will mit c4 und e4 noch mehr. }
+1... d5 { Du stoppst e4: Dein Bauer hält selbst die Mitte. [%cal Gd5e4] [%hint Wie hinderst du Weiß daran, mit e4 die ganze Mitte zu nehmen?] }
+2. c4 { Weiß greift d5 von der Seite an und will ihn für e4 wegtauschen. [%cal Rc4d5] }
+2... c6 { Du stützt d5 und lässt dem Lc8 den Weg frei. Der Preis: Dein Springer verliert c6. [%cal Gc6d5,Gc8f5] [%hint Wie stützt du d5, ohne deinen Lc8 einzusperren?] }
+( 2... e6 { Auch gut: Damengambit abgelehnt. d5 steht fest, aber dein Lc8 ist erst einmal eingesperrt. } )
+( 2... Nf6?! { Nach 3.cxd5 Sxd5 4.e4 vertreibt Weiß deinen Springer und bekommt die ganze Mitte. } )
+3. Nf3 { Weiß entwickelt und bewacht e5, bevor du dort vorstößt. [%cal Rf3e5] }
+3... Nf6 { Du deckst d5 und bewachst e4. Erst danach entscheidest du über ...dxc4. [%cal Gf6d5,Gf6e4] [%hint Welche Figur deckt d5 und bewacht zugleich e4?] }
+4. Nc3 { Weiß drückt ein zweites Mal auf d5 und zielt auf e4. [%cal Rc3d5,Rc3e4] }
+4... dxc4 { Jetzt droht ...b5: c6 stützt ihn, und du behältst den Mehrbauern. [%cal Gb7b5] [%hint Der Sc3 bringt nun Druck. Welchen Bauern kannst du nehmen und mit ...b5 behalten?] }
+( 4... Bf5?! { 5.cxd5 cxd5 6.Db3 trifft b7 und d5. Ohne ...dxc4 fehlt dein Läufer am Damenflügel. } )
+( 4... Bg4?! { 5.Se5 greift deinen Läufer an. Er muss zurück, und du verlierst Zeit. } )
+5. e4 { Weiß gibt den Bauern c4 und nimmt dafür die ganze Mitte. [%cal Re4e5] }
+5... b5 { Nimm den Bauern ernst: ...b5 hält c4, gerade weil Weiß nicht a4 spielte. [%cal Gb5c4] [%hint Weiß lässt c4 stehen. Wie hältst du ihn fest?] }
+( 5... e6? { 6.Lxc4, und der Mehrbauer ist sofort weg. } )
+6. e5 { Weiß jagt deinen Sf6 und gewinnt Raum. [%cal Re5f6] }
+6... Nd5 { Der Springer setzt sich auf das sichere Feld vor der weißen Kette. [%cal Gd5c3] [%hint Der Springer ist angegriffen. Welches Feld in der Mitte ist fest?] }
+( 6... Ne4?? { 7.Sxe4 gewinnt einfach den Springer. } )
+7. a4 { Weiß greift jetzt b5 an, um c4 zurückzubekommen. [%cal Ra4b5] }
+7... e6 { Du deckst den Sd5. Nimmt Weiß auf b5, gewinnst du den Bauern zurück. [%cal Ge6d5] [%hint Welcher Zug stützt den Sd5 und öffnet den Lf8?] }
+8. axb5 { Weiß schlägt und hofft auf ...cxb5 mit Sxb5. }
+8... Nxc3 { Erst den Sc3 tauschen: So kann er nicht mehr auf b5 erscheinen. [%cal Gc6b5] [%hint Welcher weiße Springer wartet auf b5? Tausche ihn zuerst ab.] }
+( 8... cxb5? { 9.Sxb5 gibt Weiß den Bauern zurück, und sein Springer wird stark. } )
+9. bxc3 { Weiß nimmt zurück. Seine Bauern am Damenflügel sind auf c3 geschrumpft. }
+9... cxb5 { Jetzt hast du a, b und c gegen einen c3-Bauern. Das ist dein Trumpf. [%cal Gb5b4] [%hint Hol dir den Bauern b5 zurück.] }
+10. Ng5 { Weiß droht Sxf7 und Dh5 gegen deinen König. [%cal Rg5f7] }
+10... Bb7 { Der Läufer schließt die Diagonale f3 nach a8. So droht kein Gabelschach gegen deinen Turm. [%cal Gb7g2] [%hint Wie verhinderst du, dass Df3 deinen Turm a8 mitbedroht?] }
+( 10... Be7?? { 11.Sxf7 Kxf7 12.Df3+ gabelt König und Turm a8. } )
+( 10... h6?? { 11.Sxf7 Kxf7 12.Df3+ gabelt König und Turm a8. } )
+*

@@ -1,24 +1,29 @@
 [Event "Slav Defense: 4.e3 Lf5 5.Sc3 e6 6.Sh4"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... d5 { Dein Bauer besetzt das Zentrum und stoppt e2-e4. [%hint Besetze das Zentrum mit einem Bauern.] }
-2. c4 { Damengambit: Weiß greift d5 an. }
-2... c6 { Dein Bauer stützt d5, der Läufer c8 bleibt frei. [%hint Stütze das Zentrum und gib der Dame Raum.] }
-3. Nf3 { Weiß entwickelt und kontrolliert e5. }
-3... Nf6 { Der Springer deckt d5 und bewacht e4. [%hint Entwickle den Königsspringer zum Zentrum.] }
-4. e3 { Weiß deckt c4 und schließt den Lc1 ein. }
-4... Bf5 { Der Läufer kommt vor ...e6 heraus. [%hint Bring den Läufer heraus, bevor ...e6 ihn einsperrt.] }
-5. Nc3 { Weiß entwickelt. }
-5... e6 { Jetzt ist ...e6 sicher. [%hint Stütze das Zentrum und öffne den Läufer.] }
-6. Nh4 { Weiß will deinen guten Läufer tauschen. Droht: Sxf5. [%cal Rh4f5] }
-6... Bg6 { Du weichst dem Springer aus. [%hint Rette den angegriffenen Läufer.] }
-7. Nxg6 { Weiß tauscht. Du bekommst die offene h-Linie. }
-7... hxg6 { Die h-Linie ist offen für deinen Turm. [%hint Gewinne den Springer mit einem Bauernschlag.] }
-8. Bd2 { Weiß entwickelt ruhig. }
-8... Nbd7 { Dein Springer kommt ins Spiel. [%hint Bring den Damenspringer ins Spiel.] }
-9. g3 { Weiß deckt h2 gegen deinen Turm. }
-9... Bb4 { Dein Läufer kommt heraus und drückt auf den Sc3. [%cal Gb4c3] [%hint Entwickle den Läufer mit Druck auf den Springer.] }
-10. Qb3 { Weiß greift Lb4 und b7 an. Droht: Dxb4. [%cal Rb3b4] }
-10... a5 { Dein Bauer sichert den Läufer b4. [%hint Deck den angegriffenen Läufer mit einem Bauern.] }
+1. d4 { Weiß besetzt die Mitte und will mit c4 und e4 noch mehr. }
+1... d5 { Du stoppst e4: Dein Bauer hält selbst die Mitte. [%cal Gd5e4] [%hint Wie hinderst du Weiß daran, mit e4 die ganze Mitte zu nehmen?] }
+2. c4 { Weiß greift d5 von der Seite an und will ihn für e4 wegtauschen. [%cal Rc4d5] }
+2... c6 { Du stützt d5 und lässt dem Lc8 den Weg frei. Der Preis: Dein Springer verliert c6. [%cal Gc6d5,Gc8f5] [%hint Wie stützt du d5, ohne deinen Lc8 einzusperren?] }
+( 2... e6 { Auch gut: Damengambit abgelehnt. d5 steht fest, aber dein Lc8 ist erst einmal eingesperrt. } )
+( 2... Nf6?! { Nach 3.cxd5 Sxd5 4.e4 vertreibt Weiß deinen Springer und bekommt die ganze Mitte. } )
+3. Nf3 { Weiß entwickelt und bewacht e5, bevor du dort vorstößt. [%cal Rf3e5] }
+3... Nf6 { Du deckst d5 und bewachst e4. Erst danach entscheidest du über ...dxc4. [%cal Gf6d5,Gf6e4] [%hint Welche Figur deckt d5 und bewacht zugleich e4?] }
+4. e3 { Weiß baut ruhig auf und sperrt dabei seinen Lc1 ein. [%cal Re3d4] }
+4... Bf5 { Die Gelegenheit: Dein Läufer kommt heraus, bevor ...e6 ihn einsperrt. [%cal Gf5e4] [%hint Dein Lc8 ist noch frei. Welcher Zug gehört vor ...e6?] }
+5. Nc3 { Weiß drückt auf d5 und will e4 vorbereiten. [%cal Rc3e4] }
+5... e6 { Jetzt darf ...e6 kommen: Der Läufer steht schon draußen. [%cal Ge6d5] [%hint Dein Läufer ist draußen. Wie stützt du nun d5?] }
+6. Nh4 { Weiß jagt deinen guten Läufer. [%cal Rh4f5] }
+6... Bg6 { Du weichst zurück, damit du bei Sxg6 mit dem h-Bauern nimmst. [%cal Gh7g6] [%hint Wohin, damit ein Schlag auf den Läufer deine h-Linie öffnet?] }
+( 6... Be4 { Auch gut: Du lässt den Läufer in der Mitte und erwartest f3. } )
+7. Nxg6 { Weiß nimmt deinen Läufer. }
+7... hxg6 { Nimm mit dem h-Bauern: Dein Th8 bekommt die offene h-Linie. [%cal Gh8h2] [%hint Mit welchem Bauern öffnest du dir eine Turmlinie?] }
+( 7... fxg6?! { 8.Db3 greift b7 an, und dein Königsflügel bleibt geschwächt. } )
+8. Bd2 { Weiß entwickelt und deckt vorsorglich c3. }
+8... Nbd7 { Der Springer bereitet ...e5 oder ...c5 vor. [%cal Gc6c5,Ge6e5] [%hint Welche Figur hilft bei den Befreiungszügen?] }
+9. g3 { Weiß will den Läufer nach g2 bringen und deinen Turm auf der h-Linie bremsen. }
+9... Bb4 { Der Läufer greift den Sc3 an, der e4 stützt. [%cal Gb4c3] [%hint Wie triffst du die Figur, die e4 stützt?] }
+10. Qb3 { Weiß greift deinen Lb4 an und plant Druck gegen b7. [%cal Rb3b4] }
+10... a5 { Du stützt den Läufer und drohst ...a4, um die Dame zu jagen. [%cal Ga5b4,Ga5a4] [%hint Wie deckst du den Lb4 und drohst zugleich die Dame zu verjagen?] }
+( 10... Qb6 { Auch gut: Die Dame deckt b4 und b7. } )
 *

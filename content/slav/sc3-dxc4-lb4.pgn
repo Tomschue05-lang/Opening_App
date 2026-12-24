@@ -1,19 +1,21 @@
 [Event "Slav Defense: 3.Sc3 Sf6: ...dxc4, ...Lf5 und ...Lb4"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... d5 { Dein Bauer besetzt das Zentrum und stoppt e2-e4. [%hint Besetze das Zentrum mit einem Bauern.] }
-2. c4 { Damengambit: Weiß greift d5 an. }
-2... c6 { Dein Bauer stützt d5, der Läufer c8 bleibt frei. [%hint Stütze das Zentrum und gib der Dame Raum.] }
-3. Nc3 { Weiß entwickelt und greift d5 an. [%cal Rc3d5] }
-3... Nf6 { Du deckst d5 und entwickelst gleichzeitig. [%cal Gf6d5] [%hint Bring den Königsspringer heraus.] }
-4. Nf3 { Weiß entwickelt und lässt c4 hängen. }
-4... dxc4 { Du nimmst den Bauern, bevor Weiß ihn schützt. [%csl Yc4] [%hint Schlag im richtigen Moment zu.] }
-( 4... e6 )
-5. a4 { Weiß verhindert b5. }
-5... Bf5 { Der Läufer kommt heraus, bevor ...e6 ihn einsperrt. [%cal Gf5b1] [%hint Entwickle den Damenläufer vor der Kette.] }
-6. e3 { Weiß greift c4 an. }
-6... e6 { Die Kette steht, dein Lf8 kommt frei. [%cal Gf8b4] [%hint Stütze das Zentrum und öffne den Königsläufer.] }
-7. Bxc4 { Weiß holt den Bauern zurück. }
-7... Bb4 { Der Läufer fesselt den Sc3 an den König. [%cal Gb4c3] [%hint Fessle den Springer, der e4 will.] }
+1. d4 { Weiß besetzt die Mitte und will mit c4 und e4 noch mehr. }
+1... d5 { Du stoppst e4: Dein Bauer hält selbst die Mitte. [%cal Gd5e4] [%hint Wie hinderst du Weiß daran, mit e4 die ganze Mitte zu nehmen?] }
+2. c4 { Weiß greift d5 von der Seite an und will ihn für e4 wegtauschen. [%cal Rc4d5] }
+2... c6 { Du stützt d5 und lässt dem Lc8 den Weg frei. Der Preis: Dein Springer verliert c6. [%cal Gc6d5,Gc8f5] [%hint Wie stützt du d5, ohne deinen Lc8 einzusperren?] }
+( 2... e6 { Auch gut: Damengambit abgelehnt. d5 steht fest, aber dein Lc8 ist erst einmal eingesperrt. } )
+( 2... Nf6?! { Nach 3.cxd5 Sxd5 4.e4 vertreibt Weiß deinen Springer und bekommt die ganze Mitte. } )
+3. Nc3 { Weiß greift d5 an und plant e4. [%cal Rc3d5] }
+3... Nf6 { Du deckst d5 und bewachst e4. [%cal Gf6d5,Gf6e4] [%hint Welche Figur deckt d5 und bewacht e4?] }
+4. Nf3 { Weiß lässt c4 offen und entwickelt weiter. [%cal Rf3e5] }
+4... dxc4 { Du nimmst c4 und drohst, ihn mit ...b5 zu halten. [%cal Gb7b5] [%hint Welchen Bauern kannst du nehmen und mit ...b5 behalten?] }
+( 4... e6 { Auch gut: Halbslawisch. Du stützt d5 und hältst die Spannung. } )
+5. a4 { Weiß verhindert ...b5, gibt aber b4 auf. [%cal Ra4b5] [%csl Gb4] }
+5... Bf5 { Jetzt kommt der Läufer vor ...e6 heraus und bewacht e4. [%cal Gf5e4] [%hint Welche Figur muss hinaus, bevor du ...e6 spielst?] }
+6. e3 { Der Lf1 holt c4 zurück. [%cal Rf1c4] }
+6... e6 { Der Läufer ist draußen, ...e6 sperrt nichts ein. [%cal Gf8b4] [%hint Welcher Bauernzug öffnet deinen Königsläufer?] }
+7. Bxc4 { Der Bauer ist zurück. Weiß will nun e4. [%cal Re3e4] }
+7... Bb4 { b4 gehört dir. Von dort fesselst du den Sc3 und bremst e4. [%cal Gb4c3,Gf5e4] [%hint Welches Feld hat a4 geschwächt, und wen triffst du von dort?] }
 *

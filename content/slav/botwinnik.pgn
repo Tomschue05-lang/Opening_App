@@ -1,29 +1,36 @@
 [Event "Slav Defense: Botwinnik 5.Lg5 dxc4"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... d5 { Dein Bauer besetzt das Zentrum und stoppt e2-e4. [%hint Erobere Raum im Zentrum.] }
-2. c4 { Damengambit: Weiß greift d5 an. }
-2... c6 { Dein Bauer stützt d5, der Läufer c8 bleibt frei. [%hint Stütze das Zentrum und gib der Dame Raum.] }
-3. Nf3 { Weiß entwickelt und kontrolliert e5. }
-3... Nf6 { Der Springer deckt d5 und bewacht e4. [%hint Entwickle den Königsspringer zum Zentrum.] }
-4. Nc3 { Weiß greift d5 an. }
-4... e6 { Dein Bauer stützt d5 und öffnet den Läufer f8. [%hint Bau dein Zentrum solide auf.] }
-5. Bg5 { Weiß fesselt den Sf6. Droht: e4 mit e5. [%cal Re2e4] }
-5... dxc4 { Botwinnik: Du nimmst den Bauern sofort. [%hint Tausche Bauern und öffne eine Linie.] }
-6. e4 { Weiß nimmt die Mitte. Droht: Lxc4. [%cal Rf1c4] }
-6... b5 { Der Bauer c4 bleibt gedeckt. [%hint Gewinne Raum am Damenflügel.] }
-7. e5 { Weiß greift den gefesselten Springer an. Droht: exf6. [%cal Re5f6] }
-7... h6 { Der Läufer muss weichen. [%hint Vertreib den Läufer mit einem Bauern.] }
-8. Bh4 { Weiß hält die Fesselung. Droht: exf6. [%cal Re5f6] }
-8... g5 { Du jagst den Läufer weiter. [%hint Vertreib den Läufer mit einem Bauern.] }
-9. Nxg5 { Weiß opfert den Springer für die Fesselung. Droht: Sxf7. [%cal Rg5f7] }
-9... hxg5 { Du nimmst den Springer, die h-Linie öffnet sich. [%hint Gewinne den Springer mit einem Bauernschlag.] }
-10. Bxg5 { Weiß holt die Figur gleich zurück. Droht: exf6. [%cal Re5f6] }
-10... Nbd7 { Dein Springer deckt den gefesselten Sf6. [%cal Gd7f6] [%hint Entwickle den Damenspringer zum Zentrum.] }
-( 10... Bh6?? { 11.Lxf6 greift Dame und Turm zugleich an. Decke den Springer mit 10...Sbd7. [%cal Rg5f6] } )
-11. g3 { Weiß will den Läufer nach g2 stellen. }
-11... Bb7 { Der Läufer wartet, bis ...c5 seine Diagonale öffnet. [%cal Gc6c5] [%hint Bring den Läufer auf die lange Diagonale.] }
-12. Bg2 { Weiß besetzt die lange Diagonale. }
-12... Qb6 { Deine Dame zielt auf d4 und deckt den Lb7. [%cal Gb6d4,Gb6b7] [%hint Bring die Dame auf ein sicheres Feld.] }
+1. d4 { Weiß besetzt die Mitte und will mit c4 und e4 noch mehr. }
+1... d5 { Du stoppst e4: Dein Bauer hält selbst die Mitte. [%cal Gd5e4] [%hint Wie hinderst du Weiß daran, mit e4 die ganze Mitte zu nehmen?] }
+2. c4 { Weiß greift d5 von der Seite an und will ihn für e4 wegtauschen. [%cal Rc4d5] }
+2... c6 { Du stützt d5 und lässt dem Lc8 den Weg frei. Der Preis: Dein Springer verliert c6. [%cal Gc6d5,Gc8f5] [%hint Wie stützt du d5, ohne deinen Lc8 einzusperren?] }
+( 2... e6 { Auch gut: Damengambit abgelehnt. d5 steht fest, aber dein Lc8 ist erst einmal eingesperrt. } )
+( 2... Nf6?! { Nach 3.cxd5 Sxd5 4.e4 vertreibt Weiß deinen Springer und bekommt die ganze Mitte. } )
+3. Nf3 { Weiß entwickelt und bewacht e5, bevor du dort vorstößt. [%cal Rf3e5] }
+3... Nf6 { Du deckst d5 und bewachst e4. Erst danach entscheidest du über ...dxc4. [%cal Gf6d5,Gf6e4] [%hint Welche Figur deckt d5 und bewacht zugleich e4?] }
+4. Nc3 { Weiß drückt ein zweites Mal auf d5 und zielt auf e4. [%cal Rc3d5,Rc3e4] }
+4... e6 { Du stützt d5 doppelt, sperrst aber vorerst deinen Lc8 ein. Er kommt später über b7. [%cal Ge6d5] [%hint Welcher Bauer stützt d5 ein zweites Mal?] }
+( 4... Bf5?! { 5.cxd5 cxd5 6.Db3 trifft b7 und d5. Ohne ...dxc4 fehlt dein Läufer am Damenflügel. } )
+( 4... Bg4?! { 5.Se5 greift deinen Läufer an. Er muss zurück, und du verlierst Zeit. } )
+5. Bg5 { Weiß fesselt den Sf6 und drückt so auf d5. [%cal Rg5d8] }
+5... dxc4 { Scharfer Weg: Du nimmst sofort, ohne vorher ...h6 zu spielen. [%cal Gb7b5] [%hint Welcher Bauer ist jetzt zu haben, wenn ...b5 ihn schützen kann?] }
+( 5... Nbd7 { Auch gut: Du deckst f6 und kannst ins Cambridge Springs gehen. } )
+6. e4 { Weiß nimmt die ganze Mitte und droht e5 gegen den gefesselten Sf6. [%cal Re4e5] }
+6... b5 { Du sicherst den Bauern c4. [%cal Gb5c4] [%hint Wie hältst du den gewonnenen Bauern fest?] }
+7. e5 { Der gefesselte Sf6 wird angegriffen. [%cal Re5f6] }
+7... h6 { Erst den Läufer fragen: Er muss zurück, oder Weiß muss opfern. [%cal Gh6g5] [%hint Wie reagierst du, ohne den gefesselten Springer zu bewegen?] }
+( 7... Nd5?? { Die Fesselung schlägt zu: 8.Lxd8 gewinnt deine Dame. } )
+8. Bh4 { Weiß hält die Fesselung. }
+8... g5 { Du brichst die Fesselung. Will Weiß Druck behalten, muss er jetzt eine Figur opfern. [%cal Gg5h4] [%hint Wie drängst du den Läufer noch einmal?] }
+9. Nxg5 { Weiß opfert den Springer, um die Fesselung zu halten. }
+9... hxg5 { Du nimmst die Figur und öffnest die h-Linie. [%hint Weiß hat auf g5 geschlagen. Wie nimmst du zurück?] }
+10. Bxg5 { Weiß nimmt g5 und fesselt wieder. Mit exf6 will er die Figur zurückholen. [%cal Rg5d8] }
+10... Nbd7 { Der zweite Springer deckt den ersten. exf6 ist damit kein Problem mehr. [%cal Gd7f6] [%hint Welche Figur deckt den gefesselten Sf6?] }
+( 10... Bh6?? { 11.Lxf6 greift Dame und Turm h8 an, und du verlierst Material. } )
+( 10... Be7?! { 11.exf6 Lxf6 12.Lxf6 Dxf6, und Weiß steht besser. } )
+11. g3 { Weiß will den Läufer nach g2 stellen, auf die lange Diagonale. [%cal Rf1g2] }
+11... Bb7 { Du besetzt die Diagonale zuerst und deckst c6. [%cal Gb7g2] [%hint Welche Figur kommt auf die lange Diagonale?] }
+12. Bg2 { Weiß stellt seinen Läufer gegenüber. }
+12... Qb6 { Die Dame verlässt d8: Die Fesselung ist weg, und du kannst lang rochieren. [%cal Gb6d4,Ge8c8] [%hint Wie entkommst du der Fesselung und bereitest die Rochade vor?] }
 *

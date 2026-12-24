@@ -1,22 +1,28 @@
 [Event "Slav Defense: 3.Sc3 Sf6 4.Lf4 dxc4"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... d5 { Dein Bauer besetzt das Zentrum und stoppt e2-e4. [%hint Besetze das Zentrum mit einem Bauern.] }
-2. c4 { Damengambit: Weiß greift d5 an. }
-2... c6 { Dein Bauer stützt d5, der Läufer c8 bleibt frei. [%hint Stütze das Zentrum und gib der Dame Raum.] }
-3. Nc3 { Weiß greift d5 an. }
-3... Nf6 { Der Springer deckt d5 und bewacht e4. [%hint Entwickle den Königsspringer zum Zentrum.] }
-4. Bf4 { Weiß entwickelt den Läufer vor e3. }
-4... dxc4 { Der Lf4 hilft c4 nicht: Nimm den Bauern. [%hint Welchen Bauern lässt der weiße Läufer im Stich?] }
-5. e3 { Weiß greift c4 an. Droht: Lxc4. [%cal Rf1c4] }
-5... b5 { Halte den Mehrbauern, c6 stützt b5. [%cal Gb5c4] [%hint Stütze den Bauern c4.] }
-6. a4 { Weiß greift deine Bauernkette an. Droht: axb5. [%cal Ra4b5] }
-6... e6 { b5 darf getauscht werden, du öffnest den Läufer f8. [%cal Gf8b4] [%hint Lass den Damenflügel kommen und entwickle den Königsläufer.] }
-7. axb5 { Weiß öffnet die a-Linie. }
-7... cxb5 { Zurückschlagen hält c4 gedeckt. [%cal Gb5c4] [%hint Hol den Bauern zurück.] }
-8. Nxb5 { Weiß nimmt und schaut nach c7. Droht: Sc7+. [%cal Rb5c7] }
-8... Bb4+ { Schach: Weiß muss sofort reagieren, du gewinnst Zeit. [%cal Gb4e1] [%hint Entwickle mit Schach.] }
-9. Nc3 { Der Springer muss zurück und blocken. Droht: Da4+. [%cal Rd1a4] }
-9... Nd5 { Doppelter Angriff: auf Lf4 und den gefesselten Sc3. [%cal Gd5f4,Gd5c3] [%hint Bring den Springer in die Mitte mit zwei Angriffen.] }
-( 9... Ne4?? { 10.Da4+! greift König und Läufer zugleich an und gewinnt den Lb4. Spiel 9...Sd5 gegen den Sc3. [%cal Rd1a4] } ) *
+1. d4 { Weiß besetzt die Mitte und will mit c4 und e4 noch mehr. }
+1... d5 { Du stoppst e4: Dein Bauer hält selbst die Mitte. [%cal Gd5e4] [%hint Wie hinderst du Weiß daran, mit e4 die ganze Mitte zu nehmen?] }
+2. c4 { Weiß greift d5 von der Seite an und will ihn für e4 wegtauschen. [%cal Rc4d5] }
+2... c6 { Du stützt d5 und lässt dem Lc8 den Weg frei. Der Preis: Dein Springer verliert c6. [%cal Gc6d5,Gc8f5] [%hint Wie stützt du d5, ohne deinen Lc8 einzusperren?] }
+( 2... e6 { Auch gut: Damengambit abgelehnt. d5 steht fest, aber dein Lc8 ist erst einmal eingesperrt. } )
+( 2... Nf6?! { Nach 3.cxd5 Sxd5 4.e4 vertreibt Weiß deinen Springer und bekommt die ganze Mitte. } )
+3. Nc3 { Weiß greift d5 an und plant e4. [%cal Rc3d5] }
+3... Nf6 { Du deckst d5 und bewachst e4. [%cal Gf6d5,Gf6e4] [%hint Welche Figur deckt d5 und bewacht e4?] }
+4. Bf4 { Weiß entwickelt den Läufer, lässt aber c4 ungedeckt. }
+4... dxc4 { Du nimmst und hältst den Bauern mit ...b5, denn a4 steht noch nicht. [%cal Gb7b5] [%hint Welcher Bauer ist ungedeckt und mit ...b5 zu halten?] }
+5. e3 { Weiß will den Bauern mit dem Läufer zurückholen. [%cal Rf1c4] }
+5... b5 { Du sicherst c4. Genau dafür war ...c6 da. [%cal Gb5c4] [%hint Wie hältst du den Mehrbauern fest?] }
+6. a4 { Weiß greift deine Kette an der Wurzel an. [%cal Ra4b5] }
+6... e6 { Du öffnest den Lf8 für ...Lb4 und lässt b5 noch stehen. [%cal Gf8b4] [%hint Wie bereitest du ein Läuferschach vor?] }
+( 6... b4 { Auch gut: den Springer vertreiben. } )
+7. axb5 { Weiß öffnet die a-Linie und deine Bauern. }
+7... cxb5 { Zurücknehmen. Jetzt kommt das Läuferschach. [%hint Nimm den Bauern zurück.] }
+( 7... Nd5? { 8.Lxc4, und der Bauer ist weg, während b5 bei Weiß bleibt. } )
+8. Nxb5 { Weiß nimmt b5, sein Springer steht allein im Vorfeld. }
+8... Bb4+ { Das Schach zwingt den Springer zurück und gewinnt Tempo. [%cal Gb4e1] [%hint Wie störst du Weiß mit Schach?] }
+9. Nc3 { Weiß deckt das Schach, und der Springer ist jetzt gefesselt. [%cal Rc3b4] }
+9... Nd5 { Der Springer greift den Lf4 und den gefesselten Sc3 an. [%cal Gd5f4,Gd5c3] [%hint Welcher Springerzug greift zwei Figuren an?] }
+( 9... Ne4?? { 10.Da4+ Sd7 11.Dxb4 gewinnt den Läufer. } )
+( 9... O-O? { 10.Lxc4, und du gibst den Bauern ohne Gegenwert zurück. } )
+*

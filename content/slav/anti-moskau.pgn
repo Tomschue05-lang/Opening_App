@@ -1,27 +1,32 @@
 [Event "Slav Defense: Anti-Moskau 6.Lxf6"]
 [Result "*"]
 
-1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
-1... d5 { Dein Bauer besetzt das Zentrum und stoppt e2-e4. [%hint Besetze das Zentrum mit einem Bauern.] }
-2. c4 { Damengambit: Weiß greift d5 an. }
-2... c6 { Dein Bauer stützt d5, der Läufer c8 bleibt frei. [%hint Stütze das Zentrum und gib der Dame Raum.] }
-3. Nf3 { Weiß entwickelt und kontrolliert e5. }
-3... Nf6 { Der Springer deckt d5 und bewacht e4. [%hint Entwickle den Königsspringer zum Zentrum.] }
-4. Nc3 { Weiß greift d5 an. }
-4... e6 { Dein Bauer stützt d5 und öffnet den Läufer f8. [%hint Stütze das Zentrum und öffne den Läufer.] }
-5. Bg5 { Weiß fesselt den Sf6. Droht: e4 mit e5. [%cal Re2e4] }
-5... h6 { Du fragst den Läufer. [%hint Vertreib den Läufer mit einem Bauern.] }
-6. Bxf6 { Weiß tauscht. Du bekommst das Läuferpaar. }
-6... Qxf6 { Die Dame zielt auf d4 und b2. [%hint Nimm mit der Dame zurück.] }
-7. e3 { Weiß stützt d4 und deckt c4. }
-7... Nd7 { Der Springer deckt e5. [%hint Entwickle den Damenspringer zum Zentrum.] }
-8. Bd3 { Weiß macht die Rochade frei. }
-8... dxc4 { Du nimmst den Bauern. [%hint Schlag zur Seite und lenk die Struktur um.] }
-( 8... e5? { 9.cxd5 öffnet die Stellung für Weiß, der weiter entwickelt ist. Tausch zuerst mit 8...dxc4. [%cal Rc4d5] } )
+1. d4 { Weiß besetzt die Mitte und will mit c4 und e4 noch mehr. }
+1... d5 { Du stoppst e4: Dein Bauer hält selbst die Mitte. [%cal Gd5e4] [%hint Wie hinderst du Weiß daran, mit e4 die ganze Mitte zu nehmen?] }
+2. c4 { Weiß greift d5 von der Seite an und will ihn für e4 wegtauschen. [%cal Rc4d5] }
+2... c6 { Du stützt d5 und lässt dem Lc8 den Weg frei. Der Preis: Dein Springer verliert c6. [%cal Gc6d5,Gc8f5] [%hint Wie stützt du d5, ohne deinen Lc8 einzusperren?] }
+( 2... e6 { Auch gut: Damengambit abgelehnt. d5 steht fest, aber dein Lc8 ist erst einmal eingesperrt. } )
+( 2... Nf6?! { Nach 3.cxd5 Sxd5 4.e4 vertreibt Weiß deinen Springer und bekommt die ganze Mitte. } )
+3. Nf3 { Weiß entwickelt und bewacht e5, bevor du dort vorstößt. [%cal Rf3e5] }
+3... Nf6 { Du deckst d5 und bewachst e4. Erst danach entscheidest du über ...dxc4. [%cal Gf6d5,Gf6e4] [%hint Welche Figur deckt d5 und bewacht zugleich e4?] }
+4. Nc3 { Weiß drückt ein zweites Mal auf d5 und zielt auf e4. [%cal Rc3d5,Rc3e4] }
+4... e6 { Du stützt d5 doppelt, sperrst aber vorerst deinen Lc8 ein. Er kommt später über b7. [%cal Ge6d5] [%hint Welcher Bauer stützt d5 ein zweites Mal?] }
+( 4... Bf5?! { 5.cxd5 cxd5 6.Db3 trifft b7 und d5. Ohne ...dxc4 fehlt dein Läufer am Damenflügel. } )
+( 4... Bg4?! { 5.Se5 greift deinen Läufer an. Er muss zurück, und du verlierst Zeit. } )
+5. Bg5 { Weiß fesselt den Sf6 und drückt so auf d5. [%cal Rg5d8] }
+5... h6 { Du fragst den Läufer sofort: nehmen oder zurück? [%cal Gh6g5] [%hint Wie zwingst du den Läufer, sich zu entscheiden?] }
+( 5... Nbd7 { Auch gut: Du deckst f6 und kannst ins Cambridge Springs gehen. } )
+6. Bxf6 { Weiß tauscht, um schnell zu entwickeln. Du bekommst dafür das Läuferpaar. }
+6... Qxf6 { Mit der Dame: Die Bauern bleiben heil, und die Dame steht aktiv. [%hint Welches Zurücknehmen hält deine Bauern unverletzt?] }
+7. e3 { Weiß stützt d4 und c4. }
+7... Nd7 { Der Springer bereitet ...e5 vor, deinen Befreiungszug. [%cal Gd7e5] [%hint Welche Figur unterstützt ...e5?] }
+8. Bd3 { Weiß entwickelt und lässt dabei c4 ohne Läuferschutz. }
+8... dxc4 { Erst jetzt, denn der Läufer muss dafür zweimal ziehen. [%cal Ge6e5] [%hint Weiß' Läufer hat gerade gezogen. Was kannst du jetzt ausnutzen?] }
+( 8... e5? { 9.cxd5, und ...cxd5 scheitert: Sxd5 greift deine Dame an. } )
 9. Bxc4 { Weiß nimmt zurück. }
-9... g6 { Der Läufer geht nach g7. [%hint Bereite das Fianchetto vor.] }
-10. O-O { Weiß ist sicher. }
-10... Bg7 { Der Läufer zielt auf d4. [%hint Bring den Läufer auf die lange Diagonale.] }
-11. e4 { Weiß nimmt die Mitte. Droht: e5. [%cal Re4e5] }
-11... e5 { Der Hebel gegen das Zentrum. [%hint Setz den Bauern ins Zentrum.] }
+9... g6 { Du stellst den Läufer nach g7, wo er mit der Dame auf d4 zielt. [%cal Gf8g7] [%hint Wo wirkt dein Königsläufer am stärksten gegen d4?] }
+10. O-O { Weiß rochiert. }
+10... Bg7 { Der Läufer stellt sich hinter die Dame: Zusammen zielen sie auf d4. Nun folgt 0-0. [%cal Gf6d4] [%hint Vollende den Aufbau deines Läufers.] }
+11. e4 { Weiß nimmt die Mitte und droht e5 gegen deine Dame. [%cal Re4e5] }
+11... e5 { Du stoppst e5 und greifst d4 an. Dein Läuferpaar öffnet sich. [%cal Ge5d4] [%hint Welcher Vorstoß hält e5 selbst fest und trifft d4?] }
 *
