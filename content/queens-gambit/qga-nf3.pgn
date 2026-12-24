@@ -1,24 +1,25 @@
 [Event "Angenommen 3.Sf3 Sf6 4.e3"]
 [Result "*"]
 
-1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Der d-Bauer zwei Felder.] }
-1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
-2. c4 { Das Damengambit: c4 greift d5 an, kein echtes Opfer. [%cal Gc4d5] [%hint Greife d5 an.] }
-2... dxc4 { Angenommen: Schwarz gibt das Zentrum auf. }
-3. Nf3 { Du verhinderst e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
-3... Nf6 { Schwarz verhindert e4. }
-4. e3 { Dein Bauer öffnet den Läufer f1. [%hint Öffne den Läufer f1.] }
+1. d4 { Du besetzt die Mitte. Der d-Bauer ist von Anfang an durch die Dame gedeckt. [%hint Welcher Mittelbauer ist sofort gedeckt?] }
+1... d5 { Schwarz hält dagegen und stoppt ein schnelles e4. }
+2. c4 { c4 greift d5 an: Schwarz muss wählen, nehmen oder stützen. Jede Wahl gibt etwas her. [%cal Gc4d5] [%csl Yd5] [%hint Greif den Bauern d5 von der Seite an.] }
+2... dxc4 { Schwarz gibt d5 auf. Der Bauer c4 läuft nicht weg, du darfst zuerst bauen. [%csl Yc4] }
+3. Nf3 { Du verhinderst ...e5 und holst c4 in aller Ruhe zurück. [%cal Gf3e5] [%hint Welchen schwarzen Befreiungszug unterbindest du zuerst?] }
+3... Nf6 { Schwarz verhindert dein e4. [%cal Rf6e4] }
+4. e3 { Der Lf1 holt c4 zurück. Den Mehrbauern kann Schwarz nicht halten. [%cal Gf1c4] [%hint Öffne den Weg zum Bauern c4.] }
+( 4. Nc3 { Auch gut: Du entwickelst erst und holst c4 später. } )
 4... e6 { Schwarz öffnet dem Lf8 den Weg. }
-5. Bxc4 { Der Bauer ist zurückgeholt. [%hint Hol den Bauern c4 zurück.] }
-5... c5 { Schwarz greift d4 an. }
-6. O-O { Dein König ist sicher. [%cal Gf1d1] [%hint Bring den König in Sicherheit.] }
-6... a6 { Schwarz plant b5 gegen deinen Läufer. }
-7. Qe2 { Vorbereitung auf Td1 und e4. [%hint Dame nach e2.] }
-7... b5 { Schwarz jagt den Läufer. Droht: bxc4. [%cal Rb5c4] }
-8. Bb3 { Der Läufer zielt auf e6. [%cal Gb3e6] [%hint Läufer auf die Diagonale a2-g8.] }
-8... Bb7 { Schwarz kontrolliert e4 und d5. }
-9. Rd1 { Dein Turm schaut gegen die schwarze Dame. [%cal Gd1d8] [%hint Bring einen Turm auf eine wichtige Linie.] }
-9... Nbd7 { Schwarz deckt c5 und blockt die d-Linie. }
-10. Nc3 { Du bereitest e4 vor. [%cal Ge3e4] [%hint Entwickle den Damenspringer.] }
-10... Qb6 { Schwarz deckt c5 und stützt b5. }
+5. Bxc4 { Der Bauer ist zurück, dein Läufer zielt auf e6. [%cal Gc4e6] [%hint Hol dir den Bauern.] }
+5... c5 { Schwarz greift d4 an, sein Befreiungszug. [%cal Rc5d4] }
+6. O-O { Erst König sichern, die Spannung auf d4 hält aus. [%hint Wohin mit dem König, bevor die Mitte aufgeht?] }
+6... a6 { Schwarz bereitet ...b5 vor, um deinen Läufer zu jagen. [%cal Rb7b5] }
+7. Qe2 { Die Dame macht d1 für den Turm frei und stützt e4. [%cal Gf1d1,Ge3e4] [%hint Wie machst du Platz für einen Turm und e4?] }
+7... b5 { Schwarz gewinnt Raum am Damenflügel. [%cal Rb5c4] }
+8. Bb3 { Der Läufer weicht aus und zielt weiter nach e6. [%cal Gb3e6] [%hint Wohin weicht er, ohne die Diagonale zu verlieren?] }
+8... Bb7 { Der Läufer kontrolliert e4 und d5. [%cal Rb7e4] }
+9. Rd1 { Der Turm steht der schwarzen Dame gegenüber. Das hilft deinem d5. [%cal Gd1d8] [%hint Welche Linie wird dein Turm öffnen?] }
+9... Nbd7 { Schwarz deckt c5 und verstellt die d-Linie. }
+10. Nc3 { Die letzte Figur kommt: Der Springer drückt auf d5 und e4. [%cal Gc3d5,Gc3e4] [%hint Wer fehlt noch im Kampf um die Mitte?] }
+10... Qb6 { Die Dame verlässt die d-Linie und deckt c5. [%cal Rb6c5] }
 *

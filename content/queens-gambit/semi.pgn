@@ -1,23 +1,25 @@
 [Event "Halbslawisch: 5.e3"]
 [Result "*"]
 
-1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Der Damenbauer zwei Felder.] }
-1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
-2. c4 { Das Damengambit: c4 greift d5 an, kein echtes Opfer. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] }
-2... c6 { Slawisch: Schwarz stützt d5 und lässt den Lc8 frei. }
-3. Nf3 { Du entwickelst und kontrollierst e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+1. d4 { Du besetzt die Mitte. Der d-Bauer ist von Anfang an durch die Dame gedeckt. [%hint Welcher Mittelbauer ist sofort gedeckt?] }
+1... d5 { Schwarz hält dagegen und stoppt ein schnelles e4. }
+2. c4 { c4 greift d5 an: Schwarz muss wählen, nehmen oder stützen. Jede Wahl gibt etwas her. [%cal Gc4d5] [%csl Yd5] [%hint Greif den Bauern d5 von der Seite an.] }
+2... c6 { Slawisch: Schwarz stützt d5 und lässt den Lc8 frei. Dafür fehlt dem Springer c6. [%cal Rc6d5] [%csl Yc8] }
+3. Nf3 { Du entwickelst und bewachst e5. [%cal Gf3e5] [%hint Welche Figur bewacht Schwarz' Befreiungsfeld e5?] }
 3... Nf6 { Schwarz deckt d5. }
-4. Nc3 { Du greifst d5 noch einmal an. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
-4... e6 { Schwarz stützt d5. Der Lc8 bleibt dahinter stecken. }
-5. e3 { Du deckst c4 und öffnest dem Lf1 den Weg. [%cal Gf1c4] [%hint Nimm mit dem e-Bauern Einfluss auf die Mitte.] }
-5... Nbd7 { Schwarz bereitet e5 oder c5 vor. }
-6. Qc2 { Deine Dame bereitet e4 vor. [%cal Gc2e4] [%hint Die Dame unterstützt e4.] }
-6... Bd6 { Schwarz bereitet e5 vor. }
-7. Bd3 { Dein Läufer stützt e4. [%cal Gd3h7,Ge3e4] [%hint Entwickle den weißfeldrigen Läufer.] }
-7... O-O { Schwarz ist sicher. }
-8. O-O { Dein König ist sicher. [%cal Ge3e4] [%hint Bring den König in Sicherheit.] }
-8... dxc4 { Schwarz nimmt und plant b5. Droht: cxd3. [%cal Rc4d3] }
-9. Bxc4 { Du holst den Bauern zurück. [%cal Gc4e6] [%hint Nimm mit dem Läufer zurück.] }
-9... a6 { Schwarz plant b5 gegen deinen Läufer. }
-10. Rd1 { Turm hinter den d-Bauern, dann e4. [%cal Gd1d4] [%hint Turm auf die d-Linie.] }
+4. Nc3 { Du drückst ein zweites Mal auf d5. [%cal Gc3d5] [%hint Welche Figur kann mit auf d5 drücken?] }
+4... e6 { Halbslawisch: d5 ist doppelt gestützt, aber nun steckt der Lc8 doch fest. [%csl Yc8] }
+5. e3 { Du deckst c4 und lässt den Lf1 frei. [%cal Gf1c4] [%hint Was schützt c4 und öffnet den Läufer?] }
+( 5. Bg5 { Auch gut: Du fesselst zuerst, dann wird es scharf. } )
+5... Nbd7 { Schwarz bereitet ...e5 oder ...c5 vor, seine Befreiungszüge. [%cal Re6e5,Rc6c5] }
+6. Qc2 { Die Dame stützt e4. Erst so wird der große Vorstoß möglich. [%cal Gc2e4] [%hint Welche Figur muss e4 zuerst stützen?] }
+( 6. e4?! { Zu früh: Nach ...dxe4 kannst du nicht zurücknehmen, denn ...Sxe4 kostet deinen Springer. [%cal Rd5e4,Rf6e4] } )
+6... Bd6 { Schwarz bereitet ...e5 vor. [%cal Re6e5] }
+7. Bd3 { Der Läufer stützt e4 und zielt auf h7. [%cal Gd3h7,Gd3e4] [%hint Welche Figur fehlt für e4?] }
+7... O-O { Schwarz rochiert. }
+8. O-O { König sicher, e4 bleibt dein Ziel. [%cal Ge3e4] [%hint Was fehlt noch, bevor die Mitte aufgeht?] }
+8... dxc4 { Schwarz nimmt und will mit ...b5 Raum gewinnen. [%cal Rb7b5] }
+9. Bxc4 { Zurücknehmen. Jetzt ist der Weg nach e4 ohne Gegenbauern auf d5 frei. [%hint Hol dir den Bauern.] }
+9... a6 { Schwarz bereitet ...b5 gegen den Läufer vor. [%cal Rb7b5] }
+10. Rd1 { Der Turm stützt d4, bevor e4 das Zentrum in Bewegung setzt. [%cal Gd1d4] [%hint Was braucht d4, bevor der Vorstoß kommt?] }
 *

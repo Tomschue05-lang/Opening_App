@@ -1,25 +1,27 @@
 [Event "Damengambit: Abtausch mit Sge2 und f3"]
 [Result "*"]
 
-1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Der Damenbauer zwei Felder.] }
-1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
-2. c4 { Das Damengambit: c4 greift d5 an, kein echtes Opfer. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] }
-2... e6 { Schwarz stützt d5, der Lc8 bleibt eingesperrt. }
-3. Nc3 { Dein Springer drückt auf d5. [%cal Gc3d5] [%hint Entwickle den Damenspringer gegen d5.] }
-3... Nf6 { Schwarz deckt d5. }
-4. cxd5 { Die Abtauschvariante: klare Struktur, klarer Plan. [%hint Tausch auf d5.] }
-4... exd5 { Schwarz nimmt zurück und öffnet den Lc8. }
-5. Bg5 { Dein Läufer fesselt den Sf6. [%cal Gg5d8] [%hint Fessle den Springer f6.] }
+1. d4 { Du besetzt die Mitte. Der d-Bauer ist von Anfang an durch die Dame gedeckt. [%hint Welcher Mittelbauer ist sofort gedeckt?] }
+1... d5 { Schwarz hält dagegen und stoppt ein schnelles e4. }
+2. c4 { c4 greift d5 an: Schwarz muss wählen, nehmen oder stützen. Jede Wahl gibt etwas her. [%cal Gc4d5] [%csl Yd5] [%hint Greif den Bauern d5 von der Seite an.] }
+2... e6 { Schwarz stützt d5, aber sein Lc8 steckt jetzt hinter dem eigenen Bauern. [%cal Re6d5] [%csl Yc8] }
+3. Nc3 { Du drückst ein zweites Mal auf d5 und bereitest den Abtausch vor. [%cal Gc3d5] [%hint Welche Figur kann mit auf d5 drücken?] }
+3... Nf6 { Schwarz deckt d5 ein weiteres Mal. }
+4. cxd5 { Jetzt tauschen: Schwarz behält einen festen Bauern d5, du die halboffene c-Linie. [%csl Yd5] [%hint Lege jetzt die Bauernstruktur fest.] }
+4... exd5 { Schwarz nimmt mit dem e-Bauern. Der Lc8 wird frei, die Struktur steht fest. }
+5. Bg5 { Der Sf6 ist der wichtigste Wächter von d5. Du fesselst ihn an die Dame. [%cal Gg5f6,Gg5d8] [%hint Wer bewacht d5? Fessle ihn.] }
 5... Be7 { Schwarz löst die Fesselung. }
-6. e3 { So bleibt d4 fest und der Lf1 kommt frei. [%cal Ge3d4] [%hint Mach Platz für deinen Königsläufer.] }
-6... O-O { Schwarz ist sicher. }
-7. Bd3 { Dein Läufer schaut nach h7. Droht: Lxf6 mit Dh5. [%cal Gd3h7] [%hint Such die Diagonale zum schwarzen Königsflügel.] }
+6. e3 { Der Lg5 ist schon draußen, also sperrt e3 ihn nicht ein. [%cal Gf1d3,Ge3d4] [%hint Wie kommt dein zweiter Läufer heraus?] }
+6... O-O { Der schwarze König geht auf den Königsflügel. }
+7. Bd3 { Der Läufer zielt auf h7 und bewacht f5. [%cal Gd3h7,Gd3f5] [%hint Welche Diagonale zeigt zum schwarzen König?] }
 7... Nbd7 { Schwarz deckt den Sf6. }
-8. Nge2 { Über e2: f3 und e4 werden möglich. [%cal Gf2f3,Ge3e4] [%hint Entwickle den Königsspringer nach e2.] }
-8... Re8 { Schwarz besetzt die halboffene e-Linie. }
-9. O-O { Dein König ist sicher. [%cal Gf2f3] [%hint Bring den König in Sicherheit.] }
-9... c6 { Schwarz stützt d5. }
-10. Qc2 { Du greifst h7 an und stützt e4. [%cal Gc2h7] [%hint Gib der Dame ein besseres Feld.] }
-10... Nf8 { Schwarz schützt h7. }
-11. f3 { Dein Bauer bereitet e4 vor: Zentrum statt Damenflügel. [%cal Ge3e4] [%hint Bereite e4 mit dem f-Bauern vor.] }
+8. Nge2 { Nach e2 statt f3: So bleibt der f-Bauer frei für f3 und e4. [%cal Gf2f3,Ge3e4] [%hint Welches Feld lässt deinen f-Bauern frei?] }
+( 8. Nf3 { Auch gut: Dann spielst du eher am Damenflügel. } )
+8... Re8 { Der Turm geht auf die e-Linie und bremst dein e4. [%cal Re8e3] }
+9. O-O { Der König geht weg, bevor du das Zentrum öffnest. [%hint Wohin mit dem König, bevor es losgeht?] }
+9... c6 { Schwarz macht d5 fest. [%cal Rc6d5] }
+10. Qc2 { Die Dame zielt auf h7 und stützt zugleich das Feld e4. [%cal Gc2h7,Gc2e4] [%hint Welches Feld braucht für deinen Plan Verstärkung?] }
+10... Nf8 { Der Springer deckt h7. [%cal Rf8h7] }
+11. f3 { Statt am Flügel greifst du d5 im Zentrum an: f3 bereitet e4 vor. [%cal Ge3e4,Gf3e4] [%hint Wie machst du den Vorstoß e4 sicher?] }
+( 11. e4? { Zu früh: ...Sxe4 gewinnt den Bauern. Erst f3 deckt e4. [%cal Rf6e4] } )
 *

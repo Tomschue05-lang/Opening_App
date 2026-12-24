@@ -1,21 +1,23 @@
 [Event "Queen's Gambit: 2...Sf6 3.Sc3: Abtausch mit Lg5 und Dc2"]
 [Result "*"]
 
-1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Der Damenbauer zwei Felder.] }
-1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
-2. c4 { Das Damengambit: c4 greift d5 an, kein echtes Opfer. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] }
-2... Nf6 { Schwarz entwickelt und schützt den Bauern d5. [%cal Rf6d5] }
-3. Nc3 { Der Springer entwickelt sich und drückt auf d5. [%cal Gc3d5] [%hint Bring Druck auf den Bauern d5.] }
-3... e6 { Schwarz stützt d5. }
-4. cxd5 { Du tauschst jetzt und legst die Struktur fest. [%csl Yd5] [%hint Löse die Spannung im Zentrum auf.] }
-( 4. Bg5 )
-4... exd5 { Schwarz nimmt zurück und öffnet den Lc8. }
-5. Bg5 { Der Läufer fesselt den Sf6 an die Dame. [%cal Gg5f6] [%hint Fessle den Verteidiger von d5.] }
-( 5. Nf3 )
+1. d4 { Du besetzt die Mitte. Der d-Bauer ist von Anfang an durch die Dame gedeckt. [%hint Welcher Mittelbauer ist sofort gedeckt?] }
+1... d5 { Schwarz hält dagegen und stoppt ein schnelles e4. }
+2. c4 { c4 greift d5 an: Schwarz muss wählen, nehmen oder stützen. Jede Wahl gibt etwas her. [%cal Gc4d5] [%csl Yd5] [%hint Greif den Bauern d5 von der Seite an.] }
+2... Nf6 { Schwarz deckt d5 nur mit Figuren. Nach cxd5 muss Dame oder Springer zurücknehmen. [%cal Rf6d5] }
+3. Nc3 { Du drückst ein zweites Mal auf d5 und wartest, bis ...e6 den Lc8 einschließt. [%cal Gc3d5] [%hint Welche Figur kann mit auf d5 drücken?] }
+( 3. cxd5 { Auch gut, sogar etwas stärker: Nach 3...Sxd5 4.e4 bekommst du die Mitte. } )
+3... e6 { Schwarz stützt d5 mit einem Bauern. Jetzt kann er dort mit ...exd5 zurücknehmen. [%cal Re6d5] }
+4. cxd5 { Du legst die Struktur fest: Nach ...exd5 bekommst du die halboffene c-Linie. [%csl Yd5] [%hint Lege jetzt die Bauernstruktur fest.] }
+( 4. Bg5 { Auch gut: Du fesselst zuerst und tauschst später. } )
+4... exd5 { Schwarz nimmt mit dem Bauern zurück. Sein Lc8 ist damit wieder frei. }
+5. Bg5 { Der Sf6 ist der wichtigste Wächter von d5. Du fesselst ihn an die Dame. [%cal Gg5f6,Gg5d8] [%hint Wer bewacht d5? Fessle ihn.] }
+( 5. Nf3 { Auch gut: Erst entwickeln. Lg5 kannst du danach noch spielen. } )
 5... Be7 { Schwarz löst die Fesselung. }
-6. e3 { So bleibt d4 fest und der Lf1 kommt frei. [%cal Ge3d4] [%hint Mach Platz für den Königsläufer.] }
-6... O-O { Schwarz ist sicher. }
-7. Bd3 { Der Läufer nimmt h7 ins Visier. [%cal Gd3h7] [%hint Stell den Läufer Richtung Königsflügel.] }
-7... c6 { Schwarz stützt d5. Du planst den Minderheitsangriff mit b4-b5. [%cal Gb2b4] }
-8. Qc2 { Die Dame bildet hinter dem Läufer eine Batterie. [%cal Gd3h7] [%hint Verstärke den Druck auf h7.] }
-( 8. Nge2 ) *
+6. e3 { Der Lg5 ist schon draußen, also sperrt e3 ihn nicht ein. Jetzt kommt der Lf1. [%cal Gf1d3,Ge3d4] [%hint Wie kommt dein zweiter Läufer heraus?] }
+6... O-O { Der schwarze König geht auf den Königsflügel. Dorthin richtest du deine Figuren. }
+7. Bd3 { Der Läufer zielt auf h7 und bewacht f5. Dort wird Schwarz seinen Lc8 nicht bequem los. [%cal Gd3h7,Gd3f5] [%hint Welche Diagonale zeigt zum schwarzen König?] }
+7... c6 { Schwarz stützt d5. Genau dieser Bauer wird später dein Ziel für b4 und b5. [%cal Rc6d5,Gb2b4] }
+8. Qc2 { Die Dame stellt sich hinter den Läufer: Beide zielen auf h7. [%cal Gc2h7] [%hint Welche Figur kann den Läufer von hinten verstärken?] }
+( 8. Nge2 { Auch gut: Der Springer geht sofort nach e2, die Dame wartet. } )
+*

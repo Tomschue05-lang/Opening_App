@@ -1,28 +1,30 @@
 [Event "Orthodox 4.Lg5 Le7 5.e3"]
 [Result "*"]
 
-1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Der d-Bauer zwei Felder.] }
-1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
-2. c4 { Das Damengambit: c4 greift d5 an, kein echtes Opfer. [%cal Gc4d5] [%hint Greife d5 an.] }
-2... e6 { Schwarz stützt d5, der Lc8 bleibt eingesperrt. }
-3. Nc3 { Du greifst d5 noch einmal an. [%cal Gc3d5] [%hint Entwickle den Damenspringer gegen d5.] }
-3... Nf6 { Schwarz deckt d5. }
-4. Bg5 { Dein Läufer fesselt den Sf6. [%cal Gg5f6] [%hint Fessle den Springer f6.] }
+1. d4 { Du besetzt die Mitte. Der d-Bauer ist von Anfang an durch die Dame gedeckt. [%hint Welcher Mittelbauer ist sofort gedeckt?] }
+1... d5 { Schwarz hält dagegen und stoppt ein schnelles e4. }
+2. c4 { c4 greift d5 an: Schwarz muss wählen, nehmen oder stützen. Jede Wahl gibt etwas her. [%cal Gc4d5] [%csl Yd5] [%hint Greif den Bauern d5 von der Seite an.] }
+2... e6 { Schwarz stützt d5, aber sein Lc8 steckt jetzt hinter dem eigenen Bauern. [%cal Re6d5] [%csl Yc8] }
+3. Nc3 { Du drückst ein zweites Mal auf d5 und bereitest den Abtausch vor. [%cal Gc3d5] [%hint Welche Figur kann mit auf d5 drücken?] }
+3... Nf6 { Schwarz deckt d5 ein weiteres Mal. }
+4. Bg5 { Du fesselst den Sf6, den wichtigsten Wächter von d5. [%cal Gg5f6,Gg5d8] [%hint Wer bewacht d5? Fessle ihn.] }
 4... Be7 { Schwarz löst die Fesselung. }
-5. e3 { Du öffnest dem Lf1 den Weg und deckst c4. [%cal Gf1c4] [%hint Nimm mit dem e-Bauern Einfluss auf die Mitte.] }
-5... O-O { Schwarz ist sicher. }
-6. Nf3 { Du entwickelst und kontrollierst e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
-6... Nbd7 { Schwarz deckt den Sf6 und bereitet c5 vor. }
-7. Rc1 { Der Turm stützt den Sc3 und steht bereit, sobald sich die c-Linie öffnet. [%hint Turm auf die c-Linie.] }
-7... c6 { Schwarz stützt d5. }
-8. Bd3 { Dein Läufer schaut nach h7. [%cal Gd3h7] [%hint Entwickle den weißfeldrigen Läufer.] }
-8... dxc4 { Schwarz wartet auf deinen Läuferzug und nimmt erst jetzt. Droht: cxd3. [%cal Rc4d3] }
-9. Bxc4 { Du nimmst zurück und hast mehr Mitte. [%cal Gc4e6] [%hint Nimm mit dem Läufer zurück.] }
-9... Nd5 { Schwarz will Figuren tauschen und sich befreien. Droht: Lxg5. [%cal Re7g5] }
-10. Bxe7 { Du tauschst die Läufer, bevor Schwarz auf g5 nimmt. [%cal Ge7g5] [%hint Tausche den Läufer g5.] }
-10... Qxe7 { Schwarz nimmt zurück und plant e5. }
-11. O-O { Dein König ist sicher. [%cal Ge3e4] [%hint Bring den König in Sicherheit.] }
-11... Nxc3 { Schwarz tauscht weiter. Droht: Sxd1. [%cal Rc3d1] }
-12. Rxc3 { Du nimmst zurück, dein Turm steht aktiv. [%cal Gc3c8] [%hint Nimm mit dem Turm zurück.] }
-12... e5 { Schwarz befreit sich mit ...e5. [%csl Ye5] }
+5. e3 { Der Lg5 ist draußen, also sperrt e3 ihn nicht ein. Jetzt kommt der Lf1. [%cal Gf1c4] [%hint Wie kommt dein zweiter Läufer heraus?] }
+5... O-O { Schwarz rochiert. }
+6. Nf3 { Du bewachst e5: Dort will sich Schwarz befreien. [%cal Gf3e5] [%hint Welches Feld braucht Schwarz zum Befreien?] }
+6... Nbd7 { Schwarz bereitet ...c5 oder ...e5 vor, seine Befreiungszüge. [%cal Rc7c5,Re6e5] }
+7. Rc1 { Öffnet sich die c-Linie durch ...c5 oder ...dxc4, steht dein Turm schon dort. [%cal Gc1c7] [%hint Welche Linie wird sich bald öffnen?] }
+( 7. Qc2 { Auch gut: Die Dame geht statt des Turms auf die c-Linie. } )
+7... c6 { Schwarz macht d5 fest, aber sein Lc8 bleibt eingeschlossen. [%cal Rc6d5] [%csl Yc8] }
+8. Bd3 { Der Läufer zielt auf h7 und wartet, ob Schwarz auf c4 nimmt. [%cal Gd3h7] [%hint Welche Diagonale zeigt zum schwarzen König?] }
+8... dxc4 { Erst jetzt nimmt Schwarz: Dein Läufer muss zweimal ziehen. [%cal Rc4d3] }
+9. Bxc4 { Du nimmst zurück. Schwarz hat die Mitte aufgegeben, du hast mehr Raum. [%cal Gc4e6] [%hint Hol dir den Bauern zurück.] }
+9... Nd5 { Schwarz will tauschen: Wer eng steht, dem hilft jeder Tausch. [%cal Re7g5] }
+10. Bxe7 { Du tauschst selbst, bevor Schwarz auf g5 nimmt. [%cal Ge7d8] [%hint Dein Läufer ist angegriffen. Tausche, statt zu fliehen.] }
+( 10. Bf4 { Auch gut: Nach ...Sxf4 exf4 sind deine Bauern verdoppelt, dafür bewachen sie e5. [%cal Rd5f4,Ge3f4] } )
+10... Qxe7 { Schwarz nimmt zurück und will ...e5 spielen. [%cal Re6e5] }
+11. O-O { Erst König sichern. Der Sc3 ist durch den Turm gedeckt. [%cal Gc1c3] [%hint Was fehlt, bevor die Mitte aufgeht?] }
+11... Nxc3 { Schwarz tauscht weiter und nimmt Druck heraus. }
+12. Rxc3 { Du nimmst mit dem Turm: Er bleibt aktiv, deine Bauern bleiben heil. [%cal Gc3c6] [%hint Welche Figur nimmt, ohne die Bauern zu verbiegen?] }
+12... e5 { Schwarz befreit sich. Dafür öffnet sich die Mitte, und dein Raum zählt. [%cal Re5d4] }
 *

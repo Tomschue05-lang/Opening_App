@@ -1,25 +1,29 @@
 [Event "Damengambit angenommen: 3.e4 c5"]
 [Result "*"]
 
-1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Der Damenbauer zwei Felder.] }
-1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
-2. c4 { Das Damengambit: c4 greift d5 an, kein echtes Opfer. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] }
-2... dxc4 { Angenommen: Schwarz gibt das Zentrum auf. }
-3. e4 { Nimm das Zentrum, der Bauer c4 läuft nicht weg. [%csl Gd4,Ge4] [%hint Besetze das Zentrum mit dem e-Bauern.] }
-3... c5 { Schwarz greift d4 an. Droht: cxd4. [%cal Rc5d4] }
-4. d5 { Du weichst dem Tausch aus und gewinnst Raum. [%hint Zieh am c-Bauern vorbei.] }
-4... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
-5. Nc3 { Du deckst e4 und d5. [%cal Gc3e4] [%hint Entwickle den Damenspringer.] }
-5... e6 { Schwarz greift deine Spitze d5 an. Droht: exd5. [%cal Re6d5] }
-6. Bxc4 { Du holst den Bauern zurück und stützt d5. [%cal Gc4d5] [%hint Schlag den Bauern mit dem Läufer.] }
-6... exd5 { Schwarz tauscht. Droht: dxc4. [%cal Rd5c4] }
-7. exd5 { Du nimmst und hast einen Freibauern. [%csl Gd5] [%hint Nimm auf d5 mit dem Bauern.] }
-7... Bd6 { Schwarz blockiert den Freibauern. Droht: 0-0. }
-8. Qe2+ { Schach: Die Dame zwingt zum Tausch oder ...Kf8. [%hint Gib mit der Dame Schach.] }
-8... Qe7 { Schwarz blockt mit der Dame. Sie ist jetzt gefesselt und deckt den Ld6 nicht mehr wirklich. [%cal Re7d6] }
-9. Nb5 { Dein Springer greift den Ld6 an. [%cal Gb5d6] [%hint Greif den Läufer mit dem Springer an.] }
-9... Kd8 { Der König deckt die Dame und verliert die Rochade. Droht: a6. [%cal Ra7a6] }
-10. Qxe7+ { Du tauschst die Damen und behältst den Druck auf d6. [%cal Gb5d6] [%hint Schlag die Dame mit der Dame und gib Schach.] }
-10... Kxe7 { Schwarz nimmt mit dem König zurück. }
-11. Nf3 { Sxd6 folgt, der Bauer d5 ist stark. [%cal Gb5d6] [%hint Entwickle den Königsspringer.] }
+1. d4 { Du besetzt die Mitte. Der d-Bauer ist von Anfang an durch die Dame gedeckt. [%hint Welcher Mittelbauer ist sofort gedeckt?] }
+1... d5 { Schwarz hält dagegen und stoppt ein schnelles e4. }
+2. c4 { c4 greift d5 an: Schwarz muss wählen, nehmen oder stützen. Jede Wahl gibt etwas her. [%cal Gc4d5] [%csl Yd5] [%hint Greif den Bauern d5 von der Seite an.] }
+2... dxc4 { Schwarz gibt d5 auf. Der Bauer c4 läuft nicht weg, du darfst zuerst bauen. [%csl Yc4] }
+3. e4 { Ohne schwarzen Bauern auf d5 nimmst du die ganze Mitte. [%csl Gd4,Ge4] [%hint Was erlaubt dir das Fehlen des Bauern d5?] }
+3... c5 { Schwarz greift d4 an, bevor du das Zentrum befestigst. [%cal Rc5d4] }
+4. d5 { Du tauschst nicht, sondern rückst vor. Der Bauer nimmt Schwarz Felder. [%cal Gd5e6] [%hint Tauschen oder vorrücken: Was nimmt Schwarz mehr Platz?] }
+( 4. Nf3 { Auch gut: Du lässt die Spannung stehen. } )
+( 4. dxc5?! { Nach ...Dxd1+ verlierst du die Rochade, und dein Vorteil ist weg. [%cal Rd8d1] } )
+4... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+5. Nc3 { Du deckst e4 und zugleich d5. [%cal Gc3e4,Gc3d5] [%hint Welche Figur deckt zwei Bauern auf einmal?] }
+5... e6 { Schwarz greift deine Spitze d5 an. [%cal Re6d5] }
+6. Bxc4 { Du holst c4 zurück und deckst dabei d5. [%cal Gc4d5] [%hint Wie holst du c4 und hilfst d5?] }
+6... exd5 { Schwarz tauscht, damit sein Spiel freier wird. [%cal Rd5c4] }
+7. exd5 { Mit dem Bauern zurück: So hast du einen Freibauern auf d5. [%csl Gd5] [%hint Welcher Rückschlag lässt dir einen Freibauern?] }
+( 7. Nxd5?! { Damit gibst du den Freibauern her, und Schwarz steht bequem. } )
+7... Bd6 { Schwarz blockiert den Freibauern, der Läufer steht aber wackelig. [%cal Rd6d5] [%csl Yd6] }
+8. Qe2+ { Der König steht noch in der Mitte: Das Schach nutzt ihn sofort. [%cal Ge2e8] [%hint Schwarz hat noch nicht rochiert. Was geht jetzt?] }
+( 8. Nf3?! { Schwarz rochiert, und dein Vorteil ist weg. Nur das Schach nutzt den König. } )
+8... Qe7 { Die Dame blockt und ist an den König gefesselt: d6 deckt sie nicht. [%cal Re7e8] }
+9. Nb5 { Weil die Dame d6 nicht decken kann, greift dein Springer den Ld6 an. [%cal Gb5d6] [%hint Welcher Läufer ist gerade schlecht gedeckt?] }
+9... Kd8 { Der König deckt die Dame, verliert aber die Rochade. [%cal Rd8e7] }
+10. Qxe7+ { Damentausch: Der Ld6 bleibt ein Ziel und dein Freibauer stark. [%cal Gb5d6] [%hint Wie behältst du den Druck und nimmst Schwarz die Dame?] }
+10... Kxe7 { Schwarz nimmt mit dem König. }
+11. Nf3 { Du entwickelst. Sxd6 und Lf4 laufen dir nicht weg. [%cal Gb5d6] [%hint Erst die letzte Leichtfigur holen. Der Läufer läuft nicht weg.] }
 *

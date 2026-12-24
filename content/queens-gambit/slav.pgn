@@ -1,26 +1,28 @@
 [Event "Slawisch: 4...dxc4 5.a4"]
 [Result "*"]
 
-1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Der Damenbauer zwei Felder.] }
-1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
-2. c4 { Das Damengambit: c4 greift d5 an, kein echtes Opfer. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] }
-2... c6 { Slawisch: Schwarz stützt d5 und lässt den Lc8 frei. }
-3. Nf3 { Du entwickelst und kontrollierst e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+1. d4 { Du besetzt die Mitte. Der d-Bauer ist von Anfang an durch die Dame gedeckt. [%hint Welcher Mittelbauer ist sofort gedeckt?] }
+1... d5 { Schwarz hält dagegen und stoppt ein schnelles e4. }
+2. c4 { c4 greift d5 an: Schwarz muss wählen, nehmen oder stützen. Jede Wahl gibt etwas her. [%cal Gc4d5] [%csl Yd5] [%hint Greif den Bauern d5 von der Seite an.] }
+2... c6 { Slawisch: Schwarz stützt d5 und lässt den Lc8 frei. Dafür fehlt dem Springer c6. [%cal Rc6d5] [%csl Yc8] }
+3. Nf3 { Du entwickelst und bewachst e5. [%cal Gf3e5] [%hint Welche Figur bewacht Schwarz' Befreiungsfeld e5?] }
 3... Nf6 { Schwarz deckt d5. }
-4. Nc3 { Du greifst d5 noch einmal an. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
-4... dxc4 { Schwarz nimmt den Bauern und will ihn mit b5 halten. }
-5. a4 { Dein Bauer verhindert ...b5, der Bauer c4 kommt zurück. [%cal Ga4b5] [%hint Verhindere ...b5.] }
-5... Bf5 { Schwarz kontrolliert e4. }
-6. e3 { Du holst c4 mit dem Läufer zurück. [%cal Gf1c4] [%hint Nimm mit dem e-Bauern Einfluss auf die Mitte.] }
+4. Nc3 { Du drückst ein zweites Mal auf d5. [%cal Gc3d5] [%hint Welche Figur kann mit auf d5 drücken?] }
+4... dxc4 { Jetzt nimmt Schwarz: ...c6 soll ...b5 stützen und den Bauern halten. [%cal Rb7b5] }
+5. a4 { a4 verhindert ...b5. Ohne ihn behält Schwarz den Mehrbauern länger. [%cal Ga4b5] [%hint Welches Feld braucht Schwarz, um c4 zu halten?] }
+5... Bf5 { Der Läufer kommt vor ...e6 heraus und bewacht e4. [%cal Rf5e4] }
+6. e3 { Der Lf1 holt c4 zurück. [%cal Gf1c4] [%hint Wie erreicht dein Läufer den Bauern c4?] }
+( 6. Ne5 { Auch gut: Der Springer greift c4 an und plant f3 und e4. } )
 6... e6 { Schwarz öffnet dem Lf8 den Weg. }
-7. Bxc4 { Du hast den Bauern zurück. [%cal Gc4e6] [%hint Schlag den Bauern mit dem Läufer.] }
-7... Bb4 { Schwarz fesselt den Sc3 und kontrolliert e4. }
-8. O-O { Dein König ist sicher. [%cal Ge3e4] [%hint Bring den König in Sicherheit.] }
-8... O-O { Schwarz ist sicher. }
-9. Qe2 { Deine Dame bereitet e4 vor. [%cal Ge3e4] [%hint Bereite e4 mit der Dame vor.] }
-9... Nbd7 { Schwarz bereitet c5 oder e5 vor. }
-10. e4 { Zentrum mit Tempo auf den Lf5. [%cal Ge4f5] [%hint Ins Zentrum mit dem e-Bauern.] }
-10... Bg6 { Der Läufer weicht aus und greift e4 an. }
-( 10... Bxc3?? { 11.exf5 gewinnt den Läufer f5. Er muss zuerst mit 10...Lg6 weg. [%cal Re4f5] } )
-11. Bd3 { Dein Läufer deckt e4, dann Lf4 und e5. [%cal Ge4e5] [%hint Decke e4 mit dem Läufer.] }
+7. Bxc4 { Der Bauer ist zurück. Jetzt kämpfst du um e4. [%cal Gc4e6] [%hint Hol dir den Bauern.] }
+7... Bb4 { Schwarz fesselt den Sc3, damit e4 nicht kommt. [%cal Rb4c3] }
+8. O-O { König sicher und die Fesselung wird harmlos. [%hint Wie entschärfst du die Fesselung?] }
+8... O-O { Schwarz rochiert. }
+9. Qe2 { Die Dame stützt e4, genau den Zug, den ...Lb4 verhindern sollte. [%cal Ge3e4] [%hint Wie bereitest du den zentralen Vorstoß vor?] }
+9... Nbd7 { Schwarz bereitet ...c5 oder ...e5 vor. [%cal Rc6c5,Re6e5] }
+10. e4 { Die ganze Mitte, mit Tempo auf den Lf5. [%cal Ge4f5] [%hint Welcher Vorstoß gewinnt Zeit gegen den Läufer?] }
+10... Bg6 { Der Läufer weicht aus und greift e4 an. [%cal Rg6e4] }
+( 10... Bxc3?? { 11.exf5 gewinnt den Läufer f5. Er muss erst mit 10...Lg6 weg. [%cal Re4f5] } )
+11. Bd3 { Du deckst e4 und bietest den Tausch des guten Läufers an. [%cal Gd3e4] [%hint Wie deckst du e4 und bietest zugleich einen Tausch an?] }
+( 11. e5 { Auch gut: Du nimmst noch mehr Raum. } )
 *

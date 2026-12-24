@@ -1,36 +1,99 @@
-> c4 greift d5 an: Du willst Schwarz zwingen, das Zentrum aufzugeben oder eine enge Stellung zu verteidigen.
+> c4 greift d5 an, und Schwarz muss wählen: nehmen oder stützen. Jede Wahl gibt etwas her, darauf baust du deinen Plan.
 
-## Die Idee
-Das Damengambit ist kein echtes Gambit: Schlägt Schwarz auf c4, holt Weiß den Bauern fast immer zurück. Mit 2.c4 drückst du auf d5. Hält Schwarz das Zentrum mit ...e6 oder ...c6, spielst du gegen seine Bauernstruktur. Nimmt Schwarz auf c4, besetzt du mit e4 das Zentrum.
+## 1. Die Frage an Schwarz
+Kein echtes Gambit: Den Bauern c4 bekommst du fast immer zurück.
 
 ```brett
 züge: 1.d4 d5 2.c4
-pfeile: [%cal Gc4d5,Rd5c4] [%csl Yd5]
-text: 2.c4 greift d5 an. Nimmt Schwarz, kommt e4.
+pfeile: [%cal Gc4d5] [%csl Yd5]
+text: Nehmen, mit ...e6 stützen oder mit ...c6 stützen?
 ```
 
-## Bauernhebel
-- **c4xd5**: Im abgelehnten Gambit tauschst du auf d5 und schaffst die Carlsbad-Struktur.
-- **b2-b4-b5**: der Minoritätsangriff. Zwei Bauern gegen drei schaffen einen schwachen Bauern auf c6.
-- **e3-e4**: der zentrale Durchbruch, wenn deine Figuren bereitstehen.
-- Schwarz befreit sich mit **...c5** oder **...e5**.
+## 2. Schwarz nimmt
+Dann fehlt ihm der Bauer in der Mitte. Du besetzt sie mit e4.
+
+```brett
+züge: 1.d4 d5 2.c4 dxc4 3.e4
+pfeile: [%cal Gf1c4] [%csl Gd4,Ge4]
+text: Zwei Mittelbauern, und der Lf1 holt c4 zurück.
+```
+
+### Was wäre, wenn Schwarz den Bauern festhält?
+Dann verliert er mehr, als er gewonnen hat.
+
+```brett
+züge: 1.d4 d5 2.c4 dxc4 3.e3 b5 4.a4 c6 5.axb5 cxb5 6.Qf3
+pfeile: [%cal Gf3a8]
+text: Df3 greift den Turm auf a8 an: Der Bauer b5 war zu teuer.
+```
+
+## 3. Schwarz stützt mit ...e6
+d5 steht fest, aber der Lc8 ist eingesperrt. Du tauschst auf d5 und fesselst.
 
 ```brett
 züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.cxd5 exd5 5.Bg5
-pfeile: [%cal Gb2b4,Gg5f6,Ga1c1] [%csl Yc6]
-text: Carlsbad-Struktur: Fesselung auf f6, Turm auf die c-Linie und später b4-b5 gegen c6.
+pfeile: [%cal Gg5f6,Gg5d8] [%csl Yd5]
+text: Feste Struktur, halboffene c-Linie, der Sf6 ist gefesselt.
 ```
 
-## Wichtige Felder
-- **d5**: das Zentrum der Partie. Druck darauf mit c4, Sc3, Lg5 gegen den Sf6.
-- **e5**: das Feld, auf dem Schwarz befreiend ...e5 spielen will. Halte es unter Kontrolle.
-- **c-Linie**: Nach cxd5 ist sie halb offen, dein Turm gehört nach c1.
-- **e4**: Mit e4 hast du das ideale Zentrum.
+## 4. Schwarz stützt mit ...c6
+Der Lc8 bleibt frei, dafür fehlt dem Springer c6. Du drückst weiter auf d5.
+
+```brett
+züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3
+pfeile: [%cal Gc3d5,Gc4d5] [%csl Yc6]
+text: Nimmt Schwarz jetzt auf c4, verhindert a4 das ...b5.
+```
+
+## Welcher Plan wann?: Minderheitsangriff
+Steht d5 mit c6 fest, greifst du mit b4-b5 an. Zwei Bauern schaffen eine Schwäche.
+
+```brett
+züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.cxd5 exd5 5.Bg5 c6 6.e3 Be7 7.Bd3 Nbd7 8.Qc2 O-O 9.Nf3 Re8 10.O-O Nf8 11.Rab1
+pfeile: [%cal Gb2b4] [%csl Yb5,Yc6]
+text: b5 trifft c6.
+```
+
+## Welcher Plan wann?: e4 im Zentrum
+Geht dein Königsspringer nach e2, bleibt der f-Bauer frei. Dann kommt f3 und e4.
+
+```brett
+züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.cxd5 exd5 5.Bg5 Be7 6.e3 O-O 7.Bd3 Nbd7 8.Nge2 Re8 9.O-O c6 10.Qc2 Nf8 11.f3
+pfeile: [%cal Ge3e4] [%csl Yd5]
+text: e4 bricht d5 auf.
+```
+
+## Der einzelne Bauer d5
+Spielt Schwarz ...c5, bleibt d5 oft allein. Stell eine Figur davor und greif ihn an.
+
+```brett
+züge: 1.d4 d5 2.c4 e6 3.Nc3 c5 4.cxd5 exd5 5.Nf3 Nc6 6.g3 Nf6 7.Bg2 Be7 8.O-O O-O 9.Bg5 cxd4 10.Nxd4
+pfeile: [%cal Gg2d5] [%csl Yd5]
+text: Sd4 blockiert, Lg2 drückt.
+```
+
+### Was wäre, wenn du d5 zu früh schlägst?
+Nach 5...Sbd7 sieht d5 ungedeckt aus. Die Fesselung täuscht.
+
+```brett
+züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.cxd5 exd5 5.Bg5 Nbd7 6.Nxd5 Nxd5 7.Bxd8 Bb4+
+pfeile: [%cal Rb4e1]
+text: Du musst die Dame zurückgeben und hast eine Figur weniger.
+```
+
+## Was Schwarz will
+Er will die Enge loswerden: mit ...c5, ...e5 oder durch Figurentausch.
+
+```brett
+züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 Nbd7
+pfeile: [%cal Rc7c5,Re6e5]
+text: Diese beiden Hebel behältst du im Blick.
+```
 
 ## Stärken
 - Solide und strategisch: wenig Risiko, langfristiger Druck.
 - Gute Figurenfelder ohne frühe Schwächen.
-- Mehrere klare Pläne je nach Struktur (Minoritätsangriff, e4, Angriff am Königsflügel).
+- Mehrere klare Pläne je nach Struktur (Minderheitsangriff, e4, Angriff am Königsflügel).
 
 ## Schwächen
 - Es gibt nur wenige Fallen. Du gewinnst durch Verständnis, nicht durch Tricks.
@@ -38,7 +101,7 @@ text: Carlsbad-Struktur: Fesselung auf f6, Turm auf die c-Linie und später b4-b
 - Albin- und Tschigorin-Gegengambit erfordern konkrete Kenntnisse.
 
 ## Langfristige Chancen
-- Minoritätsangriff: Schwacher Bauer auf c6 oder ein Loch auf c5 für deinen Springer.
+- Minderheitsangriff: Schwacher Bauer auf c6 oder ein Loch auf c5 für deinen Springer.
 - Isolani-Stellungen (Tarrasch): Blockiere den Bauern d5 mit einer Figur auf d4 und tausche Figuren, dann wird er schwach.
 - Gegen das angenommene Gambit: Mehr Raum im Zentrum und ein Läufer auf c4.
 

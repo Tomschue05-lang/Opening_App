@@ -1,22 +1,25 @@
 [Event "Damengambit: Tschigorin 2...Sc6"]
 [Result "*"]
 
-1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Der Damenbauer zwei Felder.] }
-1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
-2. c4 { Das Damengambit: c4 greift d5 an, kein echtes Opfer. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] }
-2... Nc6 { Schwarz greift d4 an und entwickelt schnell. }
-3. Nf3 { Du deckst d4. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
-3... Bg4 { Schwarz greift den Verteidiger von d4 an. }
-4. cxd5 { Du greifst den Sc6 an. Droht: dxc6. [%cal Gd5c6] [%hint Schlag den Bauern mit einem Bauern.] }
+1. d4 { Du besetzt die Mitte. Der d-Bauer ist von Anfang an durch die Dame gedeckt. [%hint Welcher Mittelbauer ist sofort gedeckt?] }
+1... d5 { Schwarz hält dagegen und stoppt ein schnelles e4. }
+2. c4 { c4 greift d5 an: Schwarz muss wählen, nehmen oder stützen. Jede Wahl gibt etwas her. [%cal Gc4d5] [%csl Yd5] [%hint Greif den Bauern d5 von der Seite an.] }
+2... Nc6 { Tschigorin: Schwarz stützt d5 nicht mit Bauern, sondern spielt Figuren gegen d4. [%cal Rc6d4] }
+3. Nf3 { Du deckst d4 und entwickelst. [%cal Gf3d4] [%hint Was braucht dein d4?] }
+3... Bg4 { Schwarz greift den Verteidiger von d4 an. [%cal Rg4f3] }
+4. cxd5 { Jetzt nimmst du: Der Sc6 wird angegriffen. [%cal Gd5c6] [%hint Wie antwortest du mit einem Gegenangriff?] }
 4... Bxf3 { Schwarz tauscht deinen Verteidiger. }
-5. gxf3 { Du nimmst zurück und hast das Läuferpaar. Der e-Bauer bleibt frei, um d4 mit e3 zu stützen. [%hint Nimm mit dem g-Bauern zurück.] }
-5... Qxd5 { Schwarz nimmt zurück und greift d4 an. Droht: Dxd4. [%cal Rd5d4] }
-6. e3 { Du deckst d4 und hast das Läuferpaar. [%cal Ge3d4] [%hint Nimm mit dem e-Bauern Einfluss auf die Mitte.] }
-6... e5 { Schwarz greift d4 noch einmal an. Droht: exd4. [%cal Re5d4] }
-7. Nc3 { Dein Springer greift die Dame an und gewinnt Zeit. [%cal Gc3d5] [%hint Entwickle mit Angriff auf die Dame.] }
-( 7. e4?? { 7...Dxd4 nimmt den Bauern, und die Damen kommen vom Brett. Mit 7.Sc3 greifst du die Dame an. [%cal Rd5d4] } )
-7... Bb4 { Schwarz fesselt den Sc3, damit die Dame stehen bleibt. Droht: exd4. [%cal Re5d4] }
-8. Bd2 { Du löst die Fesselung. Droht: Sxd5. [%cal Gc3d5] [%hint Entwickle den schwarzfeldrigen Läufer.] }
-8... Bxc3 { Schwarz muss tauschen, sonst hängt die Dame. Droht: Lxd2+. [%cal Rc3d2] }
-9. bxc3 { Läuferpaar und starkes Zentrum für Weiß. [%hint Nimm mit dem Bauern zurück.] }
-( 9. Bxc3? { 9...exd4! nimmt den Bauern, denn 10.Lxd4 Sxd4 kostet ihn. Mit 9.bxc3 deckst du d4. [%cal Re5d4] } ) *
+5. gxf3 { Mit dem g-Bauern: Der e-Bauer bleibt frei, um d4 mit e3 zu stützen. [%cal Ge2e3] [%hint Welcher Rückschlag lässt den e-Bauern für d4 frei?] }
+( 5. exf3?! { Dann fehlt deinem d4 der e-Bauer als Stütze. Schwarz steht nach ...Dxd5 bequem. [%cal Rd8d5] } )
+5... Qxd5 { Die Dame nimmt und greift d4 an. [%cal Rd5d4] }
+6. e3 { Du deckst d4. Deine zwei Läufer warten auf offene Linien. [%cal Ge3d4] [%hint Wie deckst du d4 und öffnest den Läufer?] }
+6... e5 { Schwarz greift d4 noch einmal an, bevor deine Läufer wirken. [%cal Re5d4] }
+7. Nc3 { Du deckst d4 nicht passiv: Der Springer greift die Dame an. [%cal Gc3d5] [%hint Wie gewinnst du Zeit auf Kosten der Dame?] }
+( 7. e4?? { ...Dxd4 nimmt den Bauern. Mit 7.Sc3 greifst du die Dame an. [%cal Rd5d4] } )
+7... Bb4 { Schwarz fesselt den Sc3, damit die Dame bleiben kann. [%cal Rb4c3] }
+8. Bd2 { Du löst die Fesselung: Jetzt droht Sxd5. [%cal Gc3d5] [%hint Wie brichst du die Fesselung?] }
+( 8. a3 { Auch gut: Du fragst den Läufer sofort. } )
+8... Bxc3 { Schwarz muss tauschen, sonst hängt die Dame. }
+9. bxc3 { Mit dem Bauern: d4 ist fest, und später verjagt c4 die Dame. [%cal Gc3c4] [%hint Welcher Rückschlag stärkt dein Zentrum?] }
+( 9. Bxc3? { ...exd4 gewinnt den Bauern. Mit 9.bxc3 bleibt d4 gedeckt. [%cal Re5d4] } )
+*

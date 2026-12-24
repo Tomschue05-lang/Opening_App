@@ -1,21 +1,24 @@
 [Event "Damengambit angenommen: 3.e4 Sf6"]
 [Result "*"]
 
-1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Der Damenbauer zwei Felder.] }
-1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
-2. c4 { Das Damengambit: c4 greift d5 an, kein echtes Opfer. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] }
-2... dxc4 { Angenommen: Schwarz gibt das Zentrum auf. }
-3. e4 { Nimm das Zentrum, der Bauer c4 läuft nicht weg. [%csl Gd4,Ge4] [%hint Besetze das Zentrum mit dem e-Bauern.] }
-3... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
-4. e5 { Du jagst den Springer. Droht: exf6. [%cal Ge5f6] [%hint Greif den Springer mit einem Bauern an.] }
-4... Nd5 { Der Springer blockiert deine Mitte. }
-5. Bxc4 { Du holst den Bauern zurück. [%cal Gc4d5] [%hint Schlag den Bauern mit dem Läufer.] }
-5... Nb6 { Der Springer greift deinen Läufer an. Droht: Sxc4. [%cal Rb6c4] }
-6. Bb3 { Der Läufer weicht aus und schaut nach f7. [%cal Gb3f7] [%hint Gib dem Läufer ein besseres Feld.] }
-6... Nc6 { Schwarz greift d4 an. Droht: Dxd4 oder Sxd4. [%cal Rd8d4] }
-7. Ne2 { Dein Springer deckt d4, f4 ist möglich. [%cal Ge2d4] [%hint Decke d4 mit dem Königsspringer.] }
-7... Bf5 { Schwarz entwickelt den Läufer vor e6. }
-8. Nbc3 { Du entwickelst und schaust nach e4 und d5. [%cal Gc3e4] [%hint Entwickle den Damenspringer.] }
-8... e6 { Schwarz öffnet dem Lf8 den Weg und deckt d5. }
-9. O-O { Mehr Raum dank e5. [%hint Rochiere.] }
+1. d4 { Du besetzt die Mitte. Der d-Bauer ist von Anfang an durch die Dame gedeckt. [%hint Welcher Mittelbauer ist sofort gedeckt?] }
+1... d5 { Schwarz hält dagegen und stoppt ein schnelles e4. }
+2. c4 { c4 greift d5 an: Schwarz muss wählen, nehmen oder stützen. Jede Wahl gibt etwas her. [%cal Gc4d5] [%csl Yd5] [%hint Greif den Bauern d5 von der Seite an.] }
+2... dxc4 { Schwarz gibt d5 auf. Der Bauer c4 läuft nicht weg, du darfst zuerst bauen. [%csl Yc4] }
+3. e4 { Ohne schwarzen Bauern auf d5 nimmst du die ganze Mitte. [%csl Gd4,Ge4] [%hint Was erlaubt dir das Fehlen des Bauern d5?] }
+3... Nf6 { Schwarz greift e4 an, statt seinen Mehrbauern zu schützen. [%cal Rf6e4] }
+4. e5 { Du verteidigst e4 nicht, du rennst vor und jagst den Springer. [%cal Ge5f6] [%hint Wie gewinnst du mit diesem Angriff sogar Raum?] }
+( 4. Nc3?! { Erlaubt ...e5: Schwarz trifft dein Zentrum sofort und steht gut. [%cal Re7e5] } )
+4... Nd5 { Der Springer setzt sich vor deine Mitte. }
+5. Bxc4 { Du holst den Bauern zurück und greifst dabei den Sd5 an. [%cal Gc4d5] [%hint Welche Figur holt c4 und greift dabei etwas an?] }
+5... Nb6 { Der Springer weicht und greift deinen Läufer an. [%cal Rb6c4] }
+6. Bb3 { Der Läufer weicht aus und schaut weiter nach f7. [%cal Gb3f7] [%hint Wo bleibt die Diagonale nach f7 erhalten?] }
+( 6. Bd3 { Auch gut: Der Läufer schaut dann zum Königsflügel. } )
+6... Nc6 { Schwarz greift d4 an. [%cal Rc6d4] }
+7. Ne2 { Der Springer deckt d4 und verstellt den f-Bauern nicht. [%cal Ge2d4] [%hint Welcher Springerzug deckt d4 und lässt den f-Bauern frei?] }
+( 7. Nf3 { Auch gut: Der natürliche Zug deckt d4 ebenfalls. } )
+7... Bf5 { Schwarz bringt den Lc8 heraus, bevor ...e6 ihn einsperrt. [%csl Yf5] }
+8. Nbc3 { Der Springer entwickelt und kämpft um e4 und d5. [%cal Gc3e4,Gc3d5] [%hint Welche Figur fehlt im Kampf um die Mitte?] }
+8... e6 { Schwarz deckt d5 und öffnet dem Lf8 den Weg. }
+9. O-O { König sicher. e5 gibt dir Raum, jetzt fehlt noch Le3 für d4. [%cal Gc1e3] [%hint Was muss erst sicher sein, bevor du angreifst?] }
 *

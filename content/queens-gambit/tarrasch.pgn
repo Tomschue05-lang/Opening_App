@@ -1,25 +1,28 @@
 [Event "Damengambit: Tarrasch 3...c5"]
 [Result "*"]
 
-1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Der Damenbauer zwei Felder.] }
-1... d5 { Schwarz besetzt die Mitte und verhindert ein schnelles e4. }
-2. c4 { Das Damengambit: c4 greift d5 an, kein echtes Opfer. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] }
-2... e6 { Schwarz stützt d5, der Lc8 bleibt eingesperrt. }
-3. Nc3 { Du greifst d5 noch einmal an. [%cal Gc3d5] [%hint Entwickle den Damenspringer gegen d5.] }
-3... c5 { Tarrasch: Schwarz greift d4 sofort an. Droht: cxd4. [%cal Rc5d4] }
-4. cxd5 { Du tauschst, damit Schwarz einen Isolani bekommt. Droht: dxe6. [%cal Gd5e6] [%hint Schlag den Bauern mit einem Bauern.] }
-4... exd5 { Schwarz nimmt zurück. d5 wird dein Ziel. [%csl Rd5] }
-5. Nf3 { Du deckst d4. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
-5... Nc6 { Schwarz greift d4 an. }
-6. g3 { Fianchetto: Der Läufer drückt auf d5. [%cal Gg2d5] [%hint Bereite das Fianchetto vor.] }
+1. d4 { Du besetzt die Mitte. Der d-Bauer ist von Anfang an durch die Dame gedeckt. [%hint Welcher Mittelbauer ist sofort gedeckt?] }
+1... d5 { Schwarz hält dagegen und stoppt ein schnelles e4. }
+2. c4 { c4 greift d5 an: Schwarz muss wählen, nehmen oder stützen. Jede Wahl gibt etwas her. [%cal Gc4d5] [%csl Yd5] [%hint Greif den Bauern d5 von der Seite an.] }
+2... e6 { Schwarz stützt d5, aber sein Lc8 steckt jetzt hinter dem eigenen Bauern. [%cal Re6d5] [%csl Yc8] }
+3. Nc3 { Du drückst ein zweites Mal auf d5 und bereitest den Abtausch vor. [%cal Gc3d5] [%hint Welche Figur kann mit auf d5 drücken?] }
+3... c5 { Tarrasch: Schwarz greift d4 an, um frei zu spielen. Dafür riskiert er einen einzelnen Bauern. [%cal Rc5d4] }
+4. cxd5 { Nimm zuerst: Nach ...exd5 wird der Bauer d5 ein dauerhaftes Ziel. [%cal Gd5e6] [%hint Wie zwingst du Schwarz zu einer schwachen Struktur?] }
+4... exd5 { Schwarz nimmt zurück. Verschwindet der c5-Bauer, steht d5 allein. [%csl Rd5] }
+5. Nf3 { Du deckst d4 und entwickelst. [%cal Gf3d4] [%hint Was braucht dein d4?] }
+5... Nc6 { Schwarz drückt weiter auf d4. [%cal Rc6d4] }
+6. g3 { Der Läufer soll nach g2: Von dort drückt er genau auf d5. [%cal Gf1g2,Gg2d5] [%hint Auf welcher Diagonale steht der Läufer am besten gegen d5?] }
+( 6. e3 { Auch gut, aber ohne Druck auf der langen Diagonale. } )
 6... Nf6 { Schwarz deckt d5. }
-7. Bg2 { Dein Läufer steht auf der langen Diagonale. Zieht der Sf3 weg, wirkt er auf d5. [%cal Gg2d5] [%hint Bring den Läufer auf die lange Diagonale.] }
+7. Bg2 { Dein Läufer zielt durch f3 auf d5. Zieht der Springer, wirkt er sofort. [%cal Gg2d5] [%hint Vollende den Aufbau deines Läufers.] }
 7... Be7 { Schwarz macht die Rochade frei. }
-8. O-O { Dein König ist sicher. [%cal Gd4c5] [%hint Bring den König in Sicherheit.] }
-8... O-O { Schwarz ist sicher. }
-9. Bg5 { Dein Läufer drückt auf den Verteidiger von d5. [%cal Gg5f6] [%hint Setz den Springer f6 mit dem Läufer unter Druck.] }
-9... cxd4 { Schwarz tauscht. Droht: dxc3. [%cal Rd4c3] }
-10. Nxd4 { Der isolierte Bauer d5 ist dein Ziel. [%csl Yd5] [%hint Nimm mit dem Springer zurück.] }
-10... h6 { Schwarz fragt den Läufer. Droht: hxg5. [%cal Rh6g5] }
-11. Be3 { Der Läufer stützt den starken Sd4. [%cal Ge3d4] [%hint Dein Läufer ist angegriffen und braucht ein neues Feld.] }
+8. O-O { König sicher, die Spannung im Zentrum kann bleiben. [%hint Was fehlt noch, bevor es ernst wird?] }
+8... O-O { Schwarz rochiert. }
+9. Bg5 { Der Sf6 deckt d5. Dein Läufer setzt genau ihn unter Druck. [%cal Gg5f6,Gg2d5] [%hint Welcher Verteidiger von d5 lässt sich angreifen?] }
+( 9. dxc5 { Auch gut: Du machst d5 sofort zum Einzelbauern. } )
+9... cxd4 { Schwarz löst die Spannung. Jetzt steht d5 ohne Nachbarn. [%csl Rd5] }
+10. Nxd4 { Der Springer blockiert das Feld vor dem Einzelbauern. d5 kann nicht vorrücken. [%csl Yd5] [%hint Welche Figur gehört vor den schwachen Bauern?] }
+10... h6 { Schwarz fragt den Läufer. [%cal Rh6g5] }
+11. Be3 { Der Läufer deckt deinen Sd4, der d5 im Zaum hält. [%cal Ge3d4] [%hint Wie hältst du den Blockadespringer stark?] }
+( 11. Bf4 { Auch gut: Der Läufer bleibt aktiv auf der Diagonale. } )
 *
