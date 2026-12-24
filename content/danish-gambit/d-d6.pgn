@@ -1,21 +1,28 @@
 [Event "Danish Gambit: 4...d6"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. d4 { Du greifst e5 an und öffnest die Mitte. Droht: dxe5. [%cal Gd4e5] [%hint Greif e5 mit dem Damenbauern an.] }
-2... exd4 { Schwarz nimmt den Bauern und lockt deine Dame früh heraus. }
-3. c3 { Das Danish Gambit: Du bietest den c-Bauern an. [%hint Biete einen Bauern an, statt auf d4 zurückzuschlagen.] }
-3... dxc3 { Schwarz nimmt den zweiten Bauern. Droht: cxb2. [%cal Rc3b2] }
-4. Bc4 { Noch ein Bauer! Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum Punkt f7.] }
-4... d6 { Schwarz nimmt nur einen Bauern. }
-5. Nxc3 { Du holst einen Bauern zurück und entwickelst den Springer. Ein Bauer fehlt dir noch. [%hint Nimm mit dem Springer zurück.] }
-5... Nc6 { Schwarz entwickelt und kontrolliert e5. }
-6. Nf3 { Du entwickelst und schaust nach g5 gegen f7. [%cal Gf3g5] [%hint Entwickle den Königsspringer.] }
-6... Nf6 { Schwarz greift e4 an, schwächt aber den Schutz von f7 nicht. }
-7. Qb3 { Deine Dame drückt auf f7 und b7. [%cal Gb3f7,Gb3b7] [%hint Die Dame zielt auf f7 und b7.] }
-7... Qd7 { Schwarz deckt f7 mit der Dame. Der Lc8 ist damit eingesperrt. }
-8. Ng5 { Noch eine Figur gegen f7. [%cal Gg5f7] [%hint Greif f7 mit dem Springer an.] }
-8... Ne5 { Schwarz deckt f7 und greift deinen Läufer an. Droht: Sxc4. [%cal Re5c4] }
-9. Bb5 { Dein Läufer greift die Dame an und gewinnt Zeit. [%cal Gb5d7] [%hint Greif die Dame mit dem Läufer an.] }
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer besetzt die Mitte und öffnet gleich zwei Figuren?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. d4 { Du greifst e5 an, damit deine Linien aufgehen. [%cal Gd4e5] [%hint Wie öffnest du die Mitte sofort?] }
+2... exd4 { Schwarz nimmt. Schlägst du mit der Dame zurück, jagt sie ...Sc6. [%cal Rb8c6] }
+3. c3 { Statt die Dame zu ziehen, bietest du einen Bauern: Du willst Tempo und offene Diagonalen. [%cal Gc3d4] [%hint Wie holst du d4 weg, ohne deine Dame früh herauszuholen?] }
+( 3. Qxd4 { Auch gut: Das ist das Center Game. Deine Dame wird aber nach ...Sc6 gejagt. } )
+3... dxc3 { Schwarz nimmt an und will den Bauern behalten. Als Nächstes droht cxb2. [%cal Rc3b2] }
+4. Bc4 { Warum nicht zurücknehmen? Jedes Tempo zählt: Der Läufer zielt sofort auf f7. [%cal Gc4f7] [%hint Welcher schwarze Bauer wird nur vom König gedeckt?] }
+( 4. Nxc3 { Auch gut und solider: Du holst einen Bauern zurück, greifst aber mit weniger Wucht an. } )
+4... d6 { Schwarz nimmt nur einen Bauern und will erst sicher stehen. }
+5. Nxc3 { Du holst einen Bauern zurück und entwickelst dabei. [%hint Wie holst du Material zurück und entwickelst zugleich?] }
+( 5. Qb3 { Auch gut: Du greifst f7 sofort an und holst c3 danach. } )
+5... Nc6 { Schwarz entwickelt und kontrolliert e5. [%cal Rc6e5] }
+6. Nf3 { Du entwickelst und schielst schon nach g5 gegen f7. [%cal Gf3g5] [%hint Welcher Springer kann später f7 angreifen?] }
+6... Nf6 { Schwarz greift e4 an. f7 deckt aber weiter nur der König. [%cal Rf6e4] }
+7. Qb3 { Dame hinter Lc4 gegen f7, dazu Druck auf b7. [%cal Gb3b7,Gc4f7] [%hint Welcher Damenzug verstärkt deinen Läufer?] }
+( 7. Ng5 { Auch gut: Du greifst f7 sofort mit zwei Figuren an. } )
+( 7. O-O { Auch gut: Erst den König sichern. } )
+7... Qd7 { Die Dame deckt f7, sperrt aber den Lc8 ein. [%cal Rd7f7] }
+8. Ng5 { Die dritte Figur gegen f7: Schwarz muss jetzt reagieren. [%cal Gg5f7] [%hint Wie bringst du eine dritte Figur gegen f7?] }
+( 8. O-O { Auch gut: Du bringst den Turm ins Spiel. } )
+8... Ne5 { Schwarz deckt f7 und greift deinen Lc4 an. [%cal Re5c4] }
+9. Bb5 { Der Läufer weicht mit Gewinn: Er fesselt die Dame an den König. [%cal Gb5d7] [%hint Dein Läufer hängt. Was steht auf der Linie zum König?] }
+( 9. Be2 { Auch gut: ruhig zurück, f7 bleibt unter Druck. } )
 *

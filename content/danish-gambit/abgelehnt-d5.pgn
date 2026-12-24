@@ -1,24 +1,28 @@
 [Event "Danish Gambit: abgelehnt mit 3...d5"]
-[Site "Chess.com"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. d4 { Du greifst e5 an und öffnest die Mitte. Droht: dxe5. [%cal Gd4e5] [%hint Greif e5 mit dem Damenbauern an.] }
-2... exd4 { Schwarz nimmt den Bauern und lockt deine Dame früh heraus. }
-3. c3 { Das Dänische Gambit: Du gibst einen Bauern für schnelle Entwicklung. [%hint Biete einen Bauern an, statt auf d4 zurückzuschlagen.] }
-3... d5 { Schwarz lehnt ab und greift sofort e4 an. }
-4. exd5 { Du nimmst und öffnest die Mitte. [%hint Schlag den Bauern mit einem Bauern.] }
-4... Qxd5 { Schwarz holt den Bauern zurück und stellt die Dame in die Mitte. }
-5. cxd4 { Du holst den Bauern zurück. Dein d4 ist jetzt ein isolierter Bauer. [%csl Yd4] [%hint Schlag den Bauern mit einem Bauern.] }
-5... Nc6 { Schwarz greift d4 zweimal an. Droht: Dxd4. [%cal Rd5d4] }
-6. Nf3 { Der Springer deckt d4 und entwickelt sich. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
-6... Bg4 { Schwarz fesselt den Verteidiger von d4. Droht: Lxf3. [%cal Rg4f3] }
-7. Be2 { Der Läufer hebt die Fesselung auf. [%hint Entwickle den Läufer und decke f3.] }
-7... Bb4+ { Schwarz gibt Schach und nimmt deinem Springer den Angriff auf die Dame. }
-8. Nc3 { Der Springer blockt das Schach und entwickelt sich. Er ist gefesselt und kann die Dame nicht schlagen. [%csl Gc3] [%hint Blocke das Schach mit dem Damenspringer.] }
-8... Bxf3 { Schwarz tauscht den Verteidiger von d4. Droht: Lxe2. [%cal Rf3e2] }
-9. Bxf3 { Der Läufer nimmt zurück und greift die Dame an. Droht: Lxd5. [%cal Gf3d5] [%hint Gleiche das Material aus.] }
-9... Qc4 { Die Dame verhindert deine Rochade und greift d4 an. Droht: Lxc3+. [%cal Rb4c3] }
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer besetzt die Mitte und öffnet gleich zwei Figuren?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. d4 { Du greifst e5 an, damit deine Linien aufgehen. [%cal Gd4e5] [%hint Wie öffnest du die Mitte sofort?] }
+2... exd4 { Schwarz nimmt. Schlägst du mit der Dame zurück, jagt sie ...Sc6. [%cal Rb8c6] }
+3. c3 { Statt die Dame zu ziehen, bietest du einen Bauern: Du willst Tempo und offene Diagonalen. [%cal Gc3d4] [%hint Wie holst du d4 weg, ohne deine Dame früh herauszuholen?] }
+( 3. Qxd4 { Auch gut: Das ist das Center Game. Deine Dame wird aber nach ...Sc6 gejagt. } )
+3... d5 { Schwarz will dein Tempo gar nicht erst erlauben: Er gibt den Bauern zurück und entwickelt frei. [%cal Rd5e4] }
+4. exd5 { Du schlägst, damit die Mitte offen bleibt. [%hint Wie öffnest du die Mitte weiter?] }
+( 4. e5?! { Du schließt deine Diagonalen selbst, und 4...dxc3 nimmt den Bauern. [%cal Rd4c3] } )
+4... Qxd5 { Die Dame holt den Bauern zurück und steht früh in der Mitte. }
+5. cxd4 { Du holst den Bauern zurück. Dein d4 ist nun ein Einzelbauer, aber deine Linien sind offen. [%csl Yd4] [%hint Welcher Bauer holt das Material zurück?] }
+5... Nc6 { Schwarz greift d4 doppelt an. [%cal Rc6d4,Rd5d4] }
+6. Nf3 { Der Springer deckt d4 und entwickelt. Später kommt Sc3 mit Tempo gegen die Dame. [%cal Gf3d4] [%hint d4 wird doppelt angegriffen. Wer hilft?] }
+6... Bg4 { Schwarz fesselt den Sf3 an deine Dame und nimmt d4 damit den Verteidiger. [%cal Rg4f3] }
+7. Be2 { Erst die Fesselung lösen, sonst wackelt d4. [%cal Ge2f3] [%hint Dein Sf3 ist gefesselt. Wie löst du das?] }
+( 7. Nc3 { Auch gut, aber 7...Lxf3 nimmt d4 den Verteidiger. Le2 löst erst die Fesselung. [%cal Rg4f3] } )
+7... Bb4+ { Schwarz gibt Schach: Blockt dein Springer, ist er gefesselt und jagt die Dame nicht. }
+8. Nc3 { Du blockst mit Entwicklung. Sobald die Fesselung weg ist, greift der Springer die Dame an. [%cal Gc3d5] [%hint Wie blockst du und zielst dabei schon auf die Dame?] }
+( 8. Bd2?! { 8...Lxd2+ tauscht einen deiner Angriffsläufer. Der Springer blockt besser. [%cal Rb4d2] } )
+8... Bxf3 { Schwarz tauscht den Verteidiger von d4. [%cal Rc6d4] }
+9. Bxf3 { Der Läufer nimmt zurück und greift die Dame an. So gewinnst du wieder Zeit. [%cal Gf3d5] [%hint Mit welchem Zurückschlagen greifst du die Dame an?] }
+9... Qc4 { Die Dame verhindert deine Rochade und droht ...Lxc3+. [%cal Rb4c3,Rc4f1] }
 ( 9... Qxd4?? { 10.Lxc6+ nimmt mit Schach, danach fällt die Dame auf d4. Besser zieht sie mit 9...Dc4 aus dem Angriff. [%cal Rf3c6] } )
-( 9... Bxc3+? { 10.bxc3 stärkt dein Zentrum, und die schwarze Dame hängt. Besser zieht sie zuerst nach c4. [%cal Rb2c3] } ) *
+( 9... Bxc3+? { 10.bxc3 stärkt dein Zentrum, und die schwarze Dame hängt. Besser zieht sie zuerst nach c4. [%cal Rb2c3] } )
+*

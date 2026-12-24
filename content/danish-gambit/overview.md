@@ -1,31 +1,82 @@
-> Zwei Bauern für zwei Läufer: Auf c4 und b2 zielen sie auf f7 und g7, bevor Schwarz rochiert hat.
+> Gib Bauern für Tempo: Beide Läufer zielen auf f7 und g7, bevor Schwarz entwickelt ist.
 
 ## Die Idee
-Im Danish Gambit opferst du nach 3.c3 bis zu zwei Bauern. Dafür sind beide Läufer sofort aktiv, du bist in der Entwicklung weit voraus, und die Linien gegen den schwarzen König öffnen sich. Schwarz muss genau verteidigen oder Material mit ...d5 zurückgeben.
+Du öffnest mit d4 und c3 die Linien und bezahlst mit bis zu zwei Bauern. Die helfen Schwarz erst später, also musst du mit Tempo spielen.
+
+```brett
+züge: 1.e4 e5 2.d4 exd4 3.c3
+pfeile: [%cal Gc3d4]
+text: 3.c3 bietet den Bauern an, statt die Dame früh zu ziehen.
+```
+
+## 1. Läufer nach c4
+Der erste Läufer nimmt f7 ins Visier, den nur der König deckt. Zurücknehmen kann warten.
+
+```brett
+züge: 1.e4 e5 2.d4 exd4 3.c3 dxc3 4.Bc4
+pfeile: [%cal Gc4f7] [%csl Yf7]
+text: Schwarz am Zug, f7 steht schon im Visier.
+```
+
+## 2. Läufer nach b2
+Der zweite Läufer zielt durch das leere Zentrum auf g7. Genau dafür hast du die Bauern gegeben.
 
 ```brett
 züge: 1.e4 e5 2.d4 exd4 3.c3 dxc3 4.Bc4 cxb2 5.Bxb2
 pfeile: [%cal Gb2g7,Gc4f7] [%csl Yf7,Yg7]
-text: Nach dem doppelten Bauernopfer: die beiden Läufer auf c4 und b2.
+text: Zwei Läufer gegen den Königsflügel.
 ```
 
-## Bauernhebel
-- **c2-c3**: das Opfer, das die Linien für Lc1 und Lf1 öffnet.
-- **e4-e5**: vertreibt den Springer f6, dann ist g7 ungedeckt.
-- **f2-f4-f5** im Angriff, wenn Schwarz kurz rochiert hat.
-- Schwarz befreit sich mit **...d5**: Er gibt einen Bauern zurück und tauscht die gefährlichen Läufer.
+## 3. Dame in die Batterie
+Gegen ...Sf6 und ...Lb4 kommt Db3, nach dem Tausch Dxc3. Fällt der Sf6, ist g7 verloren.
 
 ```brett
-züge: 1.e4 e5 2.d4 exd4 3.c3 d5
-pfeile: [%cal Rd5e4,Ge4d5] [%csl Yd5]
-text: Abgelehnt mit 3...d5: Schwarz kontert im Zentrum. Ruhig zurückschlagen, dann Damentausch.
+züge: 1.e4 e5 2.d4 exd4 3.c3 dxc3 4.Bc4 cxb2 5.Bxb2 Nf6 6.Nc3 Bb4 7.Qb3 Bxc3+ 8.Qxc3
+pfeile: [%cal Gc3g7,Rf6e4]
+text: Dame vorn, Läufer dahinter.
 ```
 
-## Wichtige Felder
-- **f7**: Lc4, Db3 und Sg5 greifen es an.
-- **g7**: Die lange Diagonale von Lb2 zeigt darauf. Ohne Springer auf f6 droht Dxg7.
-- **d5**: Wenn Schwarz hier gegenschlägt, wird es ruhiger.
-- **c- und d-Linie**: Deine Türme haben offene Linien.
+## Was wäre, wenn Schwarz den e-Bauern nimmt?
+Der Sf6 ist die einzige Sperre auf der Diagonale. Zieht er nach e4, folgt Matt auf g7.
+
+```brett
+züge: 1.e4 e5 2.d4 exd4 3.c3 dxc3 4.Bc4 cxb2 5.Bxb2 Nf6 6.Nc3 Bb4 7.Qb3 Bxc3+ 8.Qxc3 O-O 9.Ne2 Nxe4
+pfeile: [%cal Gc3g7] [%csl Yg7]
+text: 10.Dxg7 ist matt.
+```
+
+## Was wäre, wenn Schwarz mit ...d5 zurückgibt?
+Das ist die beste Antwort. Nach Lxd5, Lxf7+ und Damentausch ist das Material gleich und das Spiel offen.
+
+```brett
+züge: 1.e4 e5 2.d4 exd4 3.c3 dxc3 4.Bc4 cxb2 5.Bxb2 d5 6.Bxd5
+pfeile: [%cal Gd5f7,Rg8f6]
+text: Der Läufer zielt weiter auf f7.
+```
+
+## Welcher Plan wann?
+- **Zwei Bauern genommen:** Batterie auf g7, Springer nach g3 und f5, Türme ins Zentrum.
+- **...d5 sofort:** zurückschlagen, Fesselung lösen, mit Tempo gegen die Dame.
+- **Nur ein Bauer (...d6):** Db3 und Sg5 gegen f7.
+- **...d3 oder ...Sc6:** du bekommst die Mitte und mehr Raum.
+
+## Bauernstruktur und Hebel
+Nach 3...d5 hast du einen Einzelbauern auf d4: Er will Aktivität. Im Angriff sind e4-e5 und f2-f4 deine Hebel, aber erst mit fertigen Figuren.
+
+```brett
+züge: 1.e4 e5 2.d4 exd4 3.c3 d5 4.exd5 Qxd5 5.cxd4
+pfeile: [%cal Rb8c6,Rd5d4] [%csl Yd4]
+text: Der Einzelbauer d4.
+```
+
+## Was der Gegner will
+Schwarz will mit ...d5 oder Tausch Tempo gewinnen und seinen König wegbringen. Dann zählen seine Mehrbauern.
+
+```brett
+züge: 1.e4 e5 2.d4 exd4 3.c3 dxc3 4.Bc4 cxb2 5.Bxb2 d6
+pfeile: [%cal Rg8f6,Rc8e6]
+text: ...Le6 will deinen Lc4 tauschen.
+```
 
 ## Stärken
 - Riesiger Entwicklungsvorsprung und klare Angriffsziele.

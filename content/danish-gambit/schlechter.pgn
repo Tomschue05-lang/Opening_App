@@ -1,27 +1,30 @@
 [Event "Danish Gambit: Schlechter-Verteidigung"]
-[Site "Chess.com"]
 [Result "*"]
 
-1. e4 { Zentrum besetzen, Diagonalen für Dame und Läufer öffnen. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. d4 { Du greifst e5 an und öffnest die Mitte. Droht: dxe5. [%cal Gd4e5] [%hint Greif e5 mit dem Damenbauern an.] }
-2... exd4 { Schwarz nimmt den Bauern und lockt deine Dame früh heraus. }
-3. c3 { Das Danish Gambit: Du bietest den c-Bauern an, um schneller zu entwickeln. [%hint Biete einen Bauern an, statt auf d4 zurückzuschlagen.] }
-( 3. Qxd4 { Möglich, aber die Dame wird mit ...Sc6 gejagt. Nicht unser Repertoire. } )
-3... dxc3 { Schwarz nimmt den zweiten Bauern. Droht: cxb2. [%cal Rc3b2] }
-4. Bc4 { Noch ein Bauer! Der Läufer zielt sofort auf f7, den schwächsten Punkt. [%cal Gc4f7] [%csl Yf7] [%hint Entwickle den Läufer auf die Diagonale zum Punkt f7.] }
-( 4. Nxc3 { Das ist das Göring-Gambit-Muster: solide, aber weniger scharf. } )
-4... cxb2 { Schwarz nimmt auch den dritten Bauern. Deine Läufer bekommen dafür freie Bahn. Droht: bxa1=D. [%cal Rb2a1] }
-5. Bxb2 { Zwei Läufer zielen auf den schwarzen Königsflügel: f7 und g7. [%cal Gb2g7,Gc4f7] [%hint Nimm mit der Figur zurück, die dann die lange Diagonale beherrscht.] }
-5... d5 { Die beste Antwort: Schwarz gibt einen Bauern zurück und öffnet die Läuferdiagonale. }
-6. Bxd5 { Nimm den Bauern, der Läufer steht im Zentrum stark. [%hint Schlag den Bauern im Zentrum mit dem Läufer.] }
-( 6. exd5?! { Öffnet die e-Linie für Schwarz. Nach ...Ld6 und ...Sf6 steht Schwarz bequem. } )
-6... Nf6 { Schwarz greift deinen Läufer an und lädt dich zu einer Abwicklung ein. Droht: Sxd5. [%cal Rf6d5] }
-7. Bxf7+ { Der Läufer nimmt f7 mit Schach. Danach tauschen die Damen und Schwarz verliert das Rochaderecht. [%hint Ein Schlagzug mit Schach.] }
-7... Kxf7 { Der König nimmt, damit ist die Dame auf d8 ohne Schutz. Droht: Lb4+. [%cal Rf8b4] }
-8. Qxd8 { Damentausch: Das Material ist wieder ausgeglichen. [%hint Tausch die Damen.] }
-8... Bb4+ { Schwarz gewinnt die Dame mit Schach zurück. }
-9. Qd2 { Die Dame blockt das Schach, sie wird ohnehin getauscht. [%hint Blocke das Schach mit der Figur, die getauscht wird.] }
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer besetzt die Mitte und öffnet gleich zwei Figuren?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. d4 { Du greifst e5 an, damit deine Linien aufgehen. [%cal Gd4e5] [%hint Wie öffnest du die Mitte sofort?] }
+2... exd4 { Schwarz nimmt. Schlägst du mit der Dame zurück, jagt sie ...Sc6. [%cal Rb8c6] }
+3. c3 { Statt die Dame zu ziehen, bietest du einen Bauern: Du willst Tempo und offene Diagonalen. [%cal Gc3d4] [%hint Wie holst du d4 weg, ohne deine Dame früh herauszuholen?] }
+( 3. Qxd4 { Auch gut: Das ist das Center Game. Deine Dame wird aber nach ...Sc6 gejagt. } )
+3... dxc3 { Schwarz nimmt an und will den Bauern behalten. Als Nächstes droht cxb2. [%cal Rc3b2] }
+4. Bc4 { Warum nicht zurücknehmen? Jedes Tempo zählt: Der Läufer zielt sofort auf f7. [%cal Gc4f7] [%hint Welcher schwarze Bauer wird nur vom König gedeckt?] }
+( 4. Nxc3 { Auch gut und solider: Du holst einen Bauern zurück, greifst aber mit weniger Wucht an. } )
+4... cxb2 { Schwarz nimmt auch den dritten Bauern und öffnet dir dabei die lange Diagonale. [%cal Rb2a1] }
+5. Bxb2 { Dafür hast du zwei Bauern gegeben: Beide Läufer zielen auf g7 und f7, Schwarz hat nichts entwickelt. [%cal Gb2g7,Gc4f7] [%hint Womit nimmst du, damit auch der zweite Läufer auf den König zielt?] }
+5... d5 { Die beste Antwort: Schwarz gibt einen Bauern zurück, um zu entwickeln und deinen Lc4 zu stören. [%cal Rd5c4] }
+6. Bxd5 { Mit dem Läufer: Er bleibt auf der Diagonale nach f7. [%cal Gd5f7] [%hint Welcher Schlagzug lässt deinen Läufer weiter auf f7 zielen?] }
+( 6. exd5?! { Dein Bauer verstellt jetzt den Lc4, und f7 ist kein Ziel mehr. Schlag mit dem Läufer. } )
+( 6. Bb5+?? { 6...c6 sperrt das Schach und greift den Lb5 an. Du verlierst eine Figur. [%csl Rb5] } )
+6... Nf6 { Schwarz greift den Läufer an und lädt zur Abwicklung ein. [%cal Rf6d5] }
+7. Bxf7+ { Der Läufer geht nicht zurück: Er lenkt den König von der Dame d8 ab. [%cal Gd1d8] [%hint Dein Läufer hängt. Kann er mit Schach etwas freiräumen?] }
+( 7. Nc3?! { 7...Sxd5 8.Sxd5, und dein starker Läufer ist getauscht. Schwarz steht besser. [%cal Rf6d5] } )
+7... Kxf7 { Der König muss nehmen. Jetzt ist die Dame d8 ungeschützt. }
+8. Qxd8 { Du holst die Dame. Schwarz bekommt sie mit einem Schach zurück, verliert aber die Rochade. [%hint Was steht jetzt ungeschützt?] }
+8... Bb4+ { Der Abzug: Du musst auf das Schach reagieren, und der Th8 greift deine Dame an. [%cal Rh8d8] }
+9. Qd2 { Die Dame blockt selbst. So tauschst du sie, statt sie zu verlieren. [%cal Gd2b4] [%hint Deine Dame geht ohnehin verloren. Wie bekommst du etwas dafür?] }
+( 9. Nc3?? { 9...Txd8 nimmt einfach deine Dame. Du musst das Schach mit der Dame selbst blocken. [%cal Rh8d8] } )
 9... Bxd2+ { Schwarz nimmt die Dame zurück. Das Material ist ausgeglichen. }
-10. Nxd2 { Mit dem Springer zurücknehmen, die Entwicklung geht weiter. [%hint Nimm mit einer Leichtfigur zurück, die sich dabei entwickelt.] }
+10. Nxd2 { Mit dem Springer: Er entwickelt sich und deckt e4. [%cal Gd2e4] [%hint Welches Zurückschlagen bringt eine Figur ins Spiel?] }
+( 10. Kxd2?? { 10...Sxe4+ gewinnt deinen e-Bauern mit Schach. [%cal Rf6e4] } )
 *

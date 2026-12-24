@@ -1,17 +1,19 @@
 [Event "Danish Gambit: 3...d3"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. d4 { Du greifst e5 an und öffnest die Mitte. Droht: dxe5. [%cal Gd4e5] [%hint Greif e5 mit dem Damenbauern an.] }
-2... exd4 { Schwarz nimmt den Bauern und lockt deine Dame früh heraus. }
-3. c3 { Das Danish Gambit: Du bietest den c-Bauern an. [%hint Biete einen Bauern an, statt auf d4 zurückzuschlagen.] }
-3... d3 { Schwarz gibt den Bauern zurück und hält die Linien zu. }
-4. Bxd3 { Du nimmst zurück und hast mehr Raum in der Mitte. [%cal Gd3h7] [%hint Nimm den Bauern mit dem Läufer.] }
-4... Nc6 { Schwarz entwickelt und kontrolliert d4. }
-5. Nf3 { Du entwickelst und bereitest die Rochade vor. [%cal Gf3g5] [%hint Entwickle den Königsspringer.] }
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer besetzt die Mitte und öffnet gleich zwei Figuren?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. d4 { Du greifst e5 an, damit deine Linien aufgehen. [%cal Gd4e5] [%hint Wie öffnest du die Mitte sofort?] }
+2... exd4 { Schwarz nimmt. Schlägst du mit der Dame zurück, jagt sie ...Sc6. [%cal Rb8c6] }
+3. c3 { Statt die Dame zu ziehen, bietest du einen Bauern: Du willst Tempo und offene Diagonalen. [%cal Gc3d4] [%hint Wie holst du d4 weg, ohne deine Dame früh herauszuholen?] }
+( 3. Qxd4 { Auch gut: Das ist das Center Game. Deine Dame wird aber nach ...Sc6 gejagt. } )
+3... d3 { Schwarz gibt den Bauern zurück, damit deine Diagonalen zubleiben. [%cal Rd3c2] }
+4. Bxd3 { Du nimmst mit Entwicklung und hast mehr Raum. [%cal Gd3h7] [%hint Womit nimmst du, damit eine Figur herauskommt?] }
+4... Nc6 { Schwarz entwickelt und kontrolliert d4 und e5. }
+5. Nf3 { Du entwickelst und bereitest die Rochade vor. [%cal Gf3e5] [%hint Welcher Springer macht den Weg zur Rochade frei?] }
 5... d6 { Schwarz stoppt e5. }
-6. O-O { Dein König ist sicher. Du hast einfach die bessere Mitte. [%cal Gf1e1] [%hint Rochiere.] }
-6... Nf6 { Schwarz greift e4 an. }
-7. h3 { Du verhinderst ...Lg4, dein Sf3 bleibt ungefesselt. [%hint Nimm dem Läufer das Feld g4.] }
+6. O-O { Dein König ist sicher, und der Turm kann hinter den e-Bauern. [%cal Gf1e1] [%hint Was kommt, bevor du weiter Raum nimmst?] }
+6... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+7. h3 { Sonst fesselt ...Lg4 deinen Sf3, den Verteidiger deiner Mitte. [%csl Rg4] [%hint Welche Fesselung will Schwarz als Nächstes?] }
+( 7. Re1 { Auch gut: Du deckst e4 mit dem Turm. } )
 *

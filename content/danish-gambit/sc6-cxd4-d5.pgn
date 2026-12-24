@@ -1,18 +1,20 @@
 [Event "Danish Gambit: 3...Sc6 4.cxd4 mit d5"]
 [Result "*"]
 
-1. e4 { Zentrum besetzen, Diagonalen für Dame und Läufer öffnen. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. d4 { Du greifst e5 an und öffnest die Mitte. Droht: dxe5. [%cal Gd4e5] [%hint Greif e5 mit dem Damenbauern an.] }
-2... exd4 { Schwarz nimmt den Bauern und lockt deine Dame früh heraus. }
-3. c3 { Das Danish Gambit: Du bietest den c-Bauern an, um schneller zu entwickeln. [%hint Biete einen Bauern an, statt auf d4 zurückzuschlagen.] }
-( 3. Qxd4 { Möglich, aber die Dame wird mit ...Sc6 gejagt. Nicht unser Repertoire. } )
-3... Nc6 { Schwarz greift deinen Gambitbauern d4 an. [%cal Rc6d4] }
-4. cxd4 { Du holst den Bauern zurück und hast das Zentrum. [%cal Gd4e5] [%hint Schlag mit dem c-Bauern zurück.] }
-4... Bb4+ { Schwarz stört mit Schach. }
-5. Nc3 { Sperrt das Schach mit Entwicklung. [%cal Gc3d5] [%hint Blocke mit dem Damenspringer.] }
-5... d6 { Schwarz stützt e5, erlaubt dir aber d5 mit Tempo. }
-6. d5 { Der Bauer greift den Sc6 an und gewinnt Raum. [%cal Gd5c6] [%hint Jage den Springer mit einem Bauern.] }
-6... Bxc3+ { Schwarz tauscht den Läufer, weil er sonst nach Da4+ verloren geht. }
-7. bxc3 { Du nimmst zurück und behältst den Angriff auf c6. [%cal Gd5c6] [%hint Schlag den Läufer mit dem Bauern.] }
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer besetzt die Mitte und öffnet gleich zwei Figuren?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. d4 { Du greifst e5 an, damit deine Linien aufgehen. [%cal Gd4e5] [%hint Wie öffnest du die Mitte sofort?] }
+2... exd4 { Schwarz nimmt. Schlägst du mit der Dame zurück, jagt sie ...Sc6. [%cal Rb8c6] }
+3. c3 { Statt die Dame zu ziehen, bietest du einen Bauern: Du willst Tempo und offene Diagonalen. [%cal Gc3d4] [%hint Wie holst du d4 weg, ohne deine Dame früh herauszuholen?] }
+( 3. Qxd4 { Auch gut: Das ist das Center Game. Deine Dame wird aber nach ...Sc6 gejagt. } )
+3... Nc6 { Schwarz nimmt den Bauern nicht, sondern entwickelt und deckt d4. [%cal Rc6d4] }
+4. cxd4 { Du holst den Bauern zurück und hast zwei Mittelbauern. [%cal Gd4e5] [%hint Wie bekommst du eine breite Mitte?] }
+( 4. Nf3 { Auch gut: Du entwickelst und hebst dir cxd4 für später auf. } )
+4... Bb4+ { Schwarz stört mit Schach. Besser wäre ...d5, um deine Mitte anzugreifen. }
+5. Nc3 { Du blockst mit Entwicklung. [%cal Gc3d5] [%hint Wie blockst du, ohne ein Tempo zu verlieren?] }
+5... d6 { Schwarz öffnet den Lc8, erlaubt dir aber d5 mit Tempo. }
+6. d5 { Jetzt: Der Bauer jagt den Sc6, und du gewinnst Raum. [%cal Gd5c6] [%hint Welcher Bauer kann eine Figur jagen?] }
+( 6. Nf3 { Spielbar, aber etwas ungenauer: Du lässt den Sc6 in Ruhe. } )
+6... Bxc3+ { Schwarz tauscht den Läufer: Zieht zuerst der Springer weg, gewinnt Da4+ den Läufer. [%cal Rb4c3] }
+7. bxc3 { Du nimmst zurück und behältst den Angriff auf c6. [%cal Gd5c6] [%hint Womit nimmst du, damit die Mitte stark bleibt?] }
 *

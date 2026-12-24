@@ -1,21 +1,26 @@
 [Event "Danish Gambit: 5...Sc6"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. d4 { Du greifst e5 an und öffnest die Mitte. Droht: dxe5. [%cal Gd4e5] [%hint Greif e5 mit dem Damenbauern an.] }
-2... exd4 { Schwarz nimmt den Bauern und lockt deine Dame früh heraus. }
-3. c3 { Das Danish Gambit: Du bietest den c-Bauern an. [%hint Biete einen Bauern an, statt auf d4 zurückzuschlagen.] }
-3... dxc3 { Schwarz nimmt den zweiten Bauern. Droht: cxb2. [%cal Rc3b2] }
-4. Bc4 { Noch ein Bauer! Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum Punkt f7.] }
-4... cxb2 { Schwarz nimmt auch den dritten Bauern. Deine Läufer bekommen dafür freie Bahn. Droht: bxa1=D. [%cal Rb2a1] }
-5. Bxb2 { Zwei Läufer gegen den Königsflügel. [%cal Gb2g7,Gc4f7] [%hint Nimm mit dem Läufer, der die lange Diagonale beherrscht.] }
-5... Nc6 { Schwarz entwickelt und stoppt e5 vorerst. }
-6. Nf3 { Du entwickelst und machst die Rochade frei. [%cal Gf3g5] [%hint Entwickle den Königsspringer.] }
-6... Bb4+ { Schwarz gibt Schach und stört deine Entwicklung. }
-7. Nc3 { Du blockst und entwickelst weiter. [%cal Gb2g7] [%hint Blocke das Schach mit dem Springer.] }
-7... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
-8. Qc2 { Deine Dame deckt c3 und e4. [%cal Gc2c3,Gc2e4] [%hint Decke c3 und e4 mit der Dame.] }
-8... d6 { Schwarz stoppt e5 und macht den Lc8 frei. Droht: Le6. [%cal Rc8e6] }
-9. O-O-O { Lange Rochade, der Turm drückt auf d6. [%cal Gd1d6] [%hint Rochiere lang.] }
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer besetzt die Mitte und öffnet gleich zwei Figuren?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. d4 { Du greifst e5 an, damit deine Linien aufgehen. [%cal Gd4e5] [%hint Wie öffnest du die Mitte sofort?] }
+2... exd4 { Schwarz nimmt. Schlägst du mit der Dame zurück, jagt sie ...Sc6. [%cal Rb8c6] }
+3. c3 { Statt die Dame zu ziehen, bietest du einen Bauern: Du willst Tempo und offene Diagonalen. [%cal Gc3d4] [%hint Wie holst du d4 weg, ohne deine Dame früh herauszuholen?] }
+( 3. Qxd4 { Auch gut: Das ist das Center Game. Deine Dame wird aber nach ...Sc6 gejagt. } )
+3... dxc3 { Schwarz nimmt an und will den Bauern behalten. Als Nächstes droht cxb2. [%cal Rc3b2] }
+4. Bc4 { Warum nicht zurücknehmen? Jedes Tempo zählt: Der Läufer zielt sofort auf f7. [%cal Gc4f7] [%hint Welcher schwarze Bauer wird nur vom König gedeckt?] }
+( 4. Nxc3 { Auch gut und solider: Du holst einen Bauern zurück, greifst aber mit weniger Wucht an. } )
+4... cxb2 { Schwarz nimmt auch den dritten Bauern und öffnet dir dabei die lange Diagonale. [%cal Rb2a1] }
+5. Bxb2 { Dafür hast du zwei Bauern gegeben: Beide Läufer zielen auf g7 und f7, Schwarz hat nichts entwickelt. [%cal Gb2g7,Gc4f7] [%hint Womit nimmst du, damit auch der zweite Läufer auf den König zielt?] }
+5... Nc6 { Schwarz entwickelt und bremst e5. [%cal Rc6e5] }
+6. Nf3 { Du bringst die nächste Figur und unterstützt e5. [%cal Gf3e5,Gf3g5] [%hint Welche Entwicklung hilft bei e5 und später gegen f7?] }
+( 6. Qb3? { 6...De7 und ...Sa5 jagen deinen Lc4. Erst entwickeln. [%cal Rc6a5] } )
+6... Bb4+ { Schwarz gibt Schach, um Zeit zu gewinnen. }
+7. Nc3 { Du blockst mit Entwicklung. Der Lb2 wartet, bis c3 wieder frei wird. [%cal Gc3d5] [%hint Wie blockst du, ohne ein Tempo zu verlieren?] }
+7... Nf6 { Schwarz greift e4 an, denn dein Sc3 ist gefesselt. [%cal Rf6e4] }
+8. Qc2 { Die Dame deckt c3 und e4. Erst so hält deine Mitte. [%cal Gc2c3,Gc2e4] [%hint c3 und e4 wackeln. Wer deckt beide?] }
+( 8. O-O { Auch gut: Du rochierst, und nach ...Lxc3 nimmst du mit dem Läufer. } )
+8... d6 { Schwarz stoppt e5 und öffnet dem Lc8 den Weg. [%cal Rc8e6] }
+9. O-O-O { Dein König geht zur Seite, und der Turm zielt auf d6. [%cal Gd1d6] [%hint Welche Rochade bringt gleich einen Turm auf die offene Linie?] }
+( 9. O-O { Auch gut: Dein König steht kurz ebenso sicher. } )
 *

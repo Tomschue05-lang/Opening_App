@@ -1,19 +1,24 @@
 [Event "Danish Gambit: 3...De7"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. d4 { Du greifst e5 an und öffnest die Mitte. Droht: dxe5. [%cal Gd4e5] [%hint Greif e5 mit dem Damenbauern an.] }
-2... exd4 { Schwarz nimmt den Bauern und lockt deine Dame früh heraus. }
-3. c3 { Das Danish Gambit: Du bietest den c-Bauern an. [%hint Biete einen Bauern an, statt auf d4 zurückzuschlagen.] }
-3... Qe7 { Schwarz greift e4 an. [%cal Re7e4] }
-4. Bd3 { Dein Läufer deckt e4. [%cal Gd3e4] [%hint Decke e4 mit dem Läufer.] }
-4... d5 { Schwarz greift e4 an und will die e-Linie nutzen. Droht: dxe4. [%cal Rd5e4] }
-5. cxd4 { Du holst den Bauern zurück und bekommst eine breite Mitte. Droht: e5. [%cal Ge4e5] [%hint Nimm den Bauern auf d4.] }
-5... dxe4 { Schwarz nimmt und greift den Läufer an. Droht: exd3+. [%cal Re4d3] }
-6. Bc4 { Ein Bauer weniger, aber schnelle Entwicklung. [%hint Zieh den Läufer nach c4.] }
-6... Nf6 { Schwarz deckt e4 und entwickelt. }
-7. Nc3 { Du greifst e4 an und entwickelst. [%cal Gc3e4] [%hint Entwickle den Damenspringer.] }
-7... c6 { Schwarz nimmt deinem Springer die Felder b5 und d5. }
-8. Nge2 { Dann 0-0 und Sg3 gegen e4. [%cal Ge2g3] [%hint Entwickle den Königsspringer nach e2.] }
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer besetzt die Mitte und öffnet gleich zwei Figuren?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. d4 { Du greifst e5 an, damit deine Linien aufgehen. [%cal Gd4e5] [%hint Wie öffnest du die Mitte sofort?] }
+2... exd4 { Schwarz nimmt. Schlägst du mit der Dame zurück, jagt sie ...Sc6. [%cal Rb8c6] }
+3. c3 { Statt die Dame zu ziehen, bietest du einen Bauern: Du willst Tempo und offene Diagonalen. [%cal Gc3d4] [%hint Wie holst du d4 weg, ohne deine Dame früh herauszuholen?] }
+( 3. Qxd4 { Auch gut: Das ist das Center Game. Deine Dame wird aber nach ...Sc6 gejagt. } )
+3... Qe7 { Schwarz greift e4 an, verstellt aber dafür den Lf8. [%cal Re7e4] }
+4. Bd3 { Der Läufer deckt e4 mit Entwicklung. [%cal Gd3e4] [%hint Wie deckst du e4 und entwickelst dabei?] }
+( 4. cxd4 { Auch gut: 4...Dxe4+ holt den Bauern, und du jagst die Dame danach. } )
+4... d5 { Schwarz öffnet die Mitte, solange dein König noch in der Mitte steht. [%cal Rd5e4] }
+5. cxd4 { Du holst den Bauern und bekommst eine breite Mitte. Es droht e5. [%cal Ge4e5] [%hint Welcher Bauer hängt noch auf d4?] }
+5... dxe4 { Schwarz nimmt e4 und greift den Läufer an. [%cal Re4d3] }
+6. Bc4 { Du gibst den Bauern und behältst den Läufer gegen f7. Du bist weiter entwickelt. [%cal Gc4f7] [%hint Dein Läufer hängt. Wohin weicht er am aktivsten?] }
+( 6. Bc2 { Auch gut: Von c2 aus greifst du e4 an. } )
+( 6. Bxe4?? { 6...Dxe4+ nimmt den Läufer mit Schach. [%cal Re7e4] } )
+( 6. Nc3?? { 6...exd3+ schlägt den Läufer und gibt dabei Schach. [%cal Re4d3] } )
+6... Nf6 { Schwarz deckt e4 und entwickelt. [%cal Rf6e4] }
+7. Nc3 { Du greifst den Bauern e4 an und entwickelst. [%cal Gc3e4] [%hint Welche Entwicklung greift den schwachen Bauern an?] }
+7... c6 { Schwarz nimmt deinem Springer b5 und d5. }
+8. Nge2 { Später greift er über g3 den Bauern e4 ein zweites Mal an. [%cal Ge2g3] [%hint Welcher Springerweg führt zum Bauern e4?] }
 *

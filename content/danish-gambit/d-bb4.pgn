@@ -1,25 +1,30 @@
 [Event "Danish Gambit: 5...Lb4+"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. d4 { Du greifst e5 an und öffnest die Mitte. Droht: dxe5. [%cal Gd4e5] [%hint Greif e5 mit dem Damenbauern an.] }
-2... exd4 { Schwarz nimmt den Bauern und lockt deine Dame früh heraus. }
-3. c3 { Das Danish Gambit: Du bietest den c-Bauern an. [%hint Biete einen Bauern an, statt auf d4 zurückzuschlagen.] }
-3... dxc3 { Schwarz nimmt den zweiten Bauern. Droht: cxb2. [%cal Rc3b2] }
-4. Bc4 { Noch ein Bauer! Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Entwickle den Läufer zum Punkt f7.] }
-4... cxb2 { Schwarz nimmt auch den dritten Bauern. Deine Läufer bekommen dafür freie Bahn. Droht: bxa1=D. [%cal Rb2a1] }
-5. Bxb2 { Zwei Läufer gegen den Königsflügel. [%cal Gb2g7,Gc4f7] [%hint Nimm mit dem Läufer, der die lange Diagonale beherrscht.] }
-5... Bb4+ { Schwarz stört deine Entwicklung mit Schach. }
-6. Nc3 { Du blockst und entwickelst. Dein Lb2 bleibt auf g7 gerichtet. [%cal Gb2g7] [%hint Blocke das Schach mit dem Springer.] }
-6... Nf6 { Schwarz greift e4 an. Droht: Sxe4. [%cal Rf6e4] }
-7. Qb3 { Die Dame greift den Lb4 und zusammen mit dem Lc4 den Punkt f7 an. Droht: Dxb4. [%cal Gb3b4] [%hint Die Dame greift f7 und den Läufer an.] }
-7... Bxc3+ { Schwarz tauscht den angegriffenen Läufer. }
-8. Qxc3 { Dame und Läufer zielen auf g7. Zieht der Sf6 weg, fällt g7. [%cal Gc3g7] [%hint Nimm mit der Dame zurück.] }
-( 8. Bxc3? { 8...0-0 bringt den schwarzen König in Sicherheit. Mit 8.Dxc3 zielst du mit Dame und Läufer auf g7. [%cal Re8g8] } )
-8... O-O { Schwarz ist sicher, solange der Sf6 stehen bleibt. }
-9. Ne2 { Du deckst nichts, sondern entwickelst schnell. Der Lb2 schielt auf g7. [%cal Gb2g7,Gc3g7] [%hint Entwickle den letzten Springer.] }
-( 9. e5 { Sieht stark aus, aber ...d5 greift sofort den Lc4 an. [%cal Rd7d5] } )
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer besetzt die Mitte und öffnet gleich zwei Figuren?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. d4 { Du greifst e5 an, damit deine Linien aufgehen. [%cal Gd4e5] [%hint Wie öffnest du die Mitte sofort?] }
+2... exd4 { Schwarz nimmt. Schlägst du mit der Dame zurück, jagt sie ...Sc6. [%cal Rb8c6] }
+3. c3 { Statt die Dame zu ziehen, bietest du einen Bauern: Du willst Tempo und offene Diagonalen. [%cal Gc3d4] [%hint Wie holst du d4 weg, ohne deine Dame früh herauszuholen?] }
+( 3. Qxd4 { Auch gut: Das ist das Center Game. Deine Dame wird aber nach ...Sc6 gejagt. } )
+3... dxc3 { Schwarz nimmt an und will den Bauern behalten. Als Nächstes droht cxb2. [%cal Rc3b2] }
+4. Bc4 { Warum nicht zurücknehmen? Jedes Tempo zählt: Der Läufer zielt sofort auf f7. [%cal Gc4f7] [%hint Welcher schwarze Bauer wird nur vom König gedeckt?] }
+( 4. Nxc3 { Auch gut und solider: Du holst einen Bauern zurück, greifst aber mit weniger Wucht an. } )
+4... cxb2 { Schwarz nimmt auch den dritten Bauern und öffnet dir dabei die lange Diagonale. [%cal Rb2a1] }
+5. Bxb2 { Dafür hast du zwei Bauern gegeben: Beide Läufer zielen auf g7 und f7, Schwarz hat nichts entwickelt. [%cal Gb2g7,Gc4f7] [%hint Womit nimmst du, damit auch der zweite Läufer auf den König zielt?] }
+5... Bb4+ { Schwarz will dein Tempo mit einem Schach stehlen. }
+6. Nc3 { Du blockst mit Entwicklung. Der Springer verstellt kurz den Lb2, wird aber bald abgetauscht. [%cal Gc3d5] [%hint Wie blockst du, ohne ein Tempo zu verlieren?] }
+( 6. Kf1?! { Du gibst die Rochade auf, und 6...Sf6 greift e4 an. [%cal Rg8f6] } )
+( 6. Nd2?! { Der Springer steht passiv, und 6...Sf6 greift e4 an. [%cal Rg8f6] } )
+6... Nf6 { Schwarz greift e4 an. Dein Sc3 ist gefesselt und deckt nicht mehr. [%cal Rf6e4] }
+7. Qb3 { Ein Zug, zwei Ziele: Lb4 und hinter dem Lc4 der Punkt f7. [%cal Gb3b4,Gc4f7] [%hint Welcher Damenzug greift den Lb4 an und verstärkt den Druck auf f7?] }
+( 7. Ne2 { Spielbar, aber etwas ungenauer: Du deckst c3, Schwarz rochiert jedoch in Ruhe. } )
+7... Bxc3+ { Schwarz tauscht den angegriffenen Läufer. So wird deine Diagonale wieder frei. }
+8. Qxc3 { Mit der Dame: Jetzt steht sie vor dem Lb2, und beide zielen auf g7. [%cal Gc3g7] [%hint Womit nimmst du, um eine Batterie auf der Diagonale zu bauen?] }
+( 8. Bxc3? { 8...0-0 bringt den König in Sicherheit, und deine Batterie gegen g7 entsteht nicht. [%cal Re8g8] } )
+8... O-O { Schwarz rochiert. Solange der Sf6 steht, ist g7 sicher. }
+9. Ne2 { Ziel ist der Sf6: Über g3 nach f5 erhöhst du den Druck. e4 lässt du als Köder stehen. [%cal Ge2g3] [%csl Gf5] [%hint Welcher Springerweg führt vor den schwarzen König, ohne die Diagonale zu verstellen?] }
+( 9. e5 { Auch gut: 9...Se4 10.Dd4, und dein Angriff läuft weiter. } )
 9... d6 { Schwarz stoppt e5. }
-10. O-O { Dein König ist sicher, jetzt kommt f4. [%cal Gf2f4] [%hint Rochiere vor dem Angriff.] }
+10. O-O { Erst den König sichern. Schnelles e5 wäre noch verfrüht, erst müssen die Türme mitspielen. [%cal Gf1e1] [%hint Dein König steht noch in der Mitte. Was kommt vor dem Angriff?] }
 *

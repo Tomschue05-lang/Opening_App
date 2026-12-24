@@ -1,22 +1,26 @@
 [Event "Danish Gambit: 3...Sf6"]
 [Result "*"]
 
-1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
-1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
-2. d4 { Du greifst e5 an und öffnest die Mitte. Droht: dxe5. [%cal Gd4e5] [%hint Greif e5 mit dem Damenbauern an.] }
-2... exd4 { Schwarz nimmt den Bauern und lockt deine Dame früh heraus. }
-3. c3 { Das Danish Gambit: Du bietest den c-Bauern an. [%hint Biete einen Bauern an, statt auf d4 zurückzuschlagen.] }
-3... Nf6 { Schwarz greift e4 an, statt den Bauern zu nehmen. }
-4. e5 { Du jagst den Springer, bevor Schwarz auf c3 schlägt. Droht: exf6. [%cal Ge5f6] [%hint Greif den Springer an.] }
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Welcher Bauer besetzt die Mitte und öffnet gleich zwei Figuren?] }
+1... e5 { Schwarz hält in der Mitte dagegen und öffnet dem Lf8 den Weg. }
+2. d4 { Du greifst e5 an, damit deine Linien aufgehen. [%cal Gd4e5] [%hint Wie öffnest du die Mitte sofort?] }
+2... exd4 { Schwarz nimmt. Schlägst du mit der Dame zurück, jagt sie ...Sc6. [%cal Rb8c6] }
+3. c3 { Statt die Dame zu ziehen, bietest du einen Bauern: Du willst Tempo und offene Diagonalen. [%cal Gc3d4] [%hint Wie holst du d4 weg, ohne deine Dame früh herauszuholen?] }
+( 3. Qxd4 { Auch gut: Das ist das Center Game. Deine Dame wird aber nach ...Sc6 gejagt. } )
+3... Nf6 { Schwarz greift e4 an, statt den Bauern zu nehmen. [%cal Rf6e4] }
+4. e5 { Du jagst den Springer und gewinnst Raum, bevor er nach e4 kommt. [%cal Ge5f6] [%hint Wie vertreibst du den Springer mit Tempo?] }
 4... Nd5 { Der Springer weicht in die Mitte aus. }
-5. Qxd4 { Du greifst den Springer an und nimmst den Bauern. Droht: Dxd5. [%cal Gd4d5] [%hint Nimm den Bauern d4 mit der Dame.] }
-5... Nb6 { Der Springer geht zurück und steht am Rand passiv. }
-6. Qe4 { Die Dame steht zentral und deckt e5. [%hint Bring die Dame nach e4.] }
-6... d5 { Schwarz greift deine Dame an, übersieht aber das Nehmen im Vorbeigehen. Droht: dxe4. [%cal Rd5e4] }
-7. exd6+ { En passant mit Schach. [%hint Schlag im Vorbeigehen mit Schach.] }
-7... Be6 { Schwarz blockt und lässt den Bauern c7 fallen. Droht: Dxd6. [%cal Rd8d6] }
-8. dxc7 { Noch ein Bauer. [%hint Schlag auf c7.] }
-( 8. Qxb7? { 8...Lxd6 entwickelt, und deine Dame steht im Abseits. Mit 8.dxc7 greifst du die schwarze Dame an. [%cal Rf8d6] } )
-8... Qxc7 { Schwarz nimmt zurück, hat aber einen Bauern weniger. }
-9. Nf3 { Ein Bauer mehr für Weiß. [%hint Entwickle den Königsspringer.] }
+5. Qxd4 { Jetzt darf die Dame heraus: Sie holt d4 und greift den Sd5 an. [%cal Gd4d5] [%hint Wie holst du d4 und greifst dabei etwas an?] }
+( 5. cxd4 { Spielbar, aber etwas ungenauer: Du behältst eine breite Mitte, Schwarz seinen Sd5. } )
+5... Nb6 { Der Springer zieht an den Rand und steht dort passiv. }
+6. Qe4 { Die Dame deckt e5 und bleibt zentral, dein Bauer stört Schwarz weiter. [%cal Ge4e5] [%hint Wo steht die Dame sicher und deckt den vorgerückten Bauern?] }
+( 6. Nf3 { Auch gut: Du entwickelst ruhig. } )
+6... d5 { Schwarz will die Dame vertreiben, übersieht aber das Schlagen im Vorbeigehen. [%cal Rd5e4] }
+7. exd6+ { En passant mit Abzugsschach: Die e-Linie geht auf, deine Dame gibt Schach. [%cal Ge4e8] [%hint Der d-Bauer ist zwei Felder gezogen. Was darfst du jetzt?] }
+( 7. Qe2? { Du gibst die Mitte her: Nach 7...c5 steht Schwarz bequem. Schlag im Vorbeigehen. } )
+7... Be6 { Schwarz blockt das Schach. Der Bauer c7 bleibt angreifbar. }
+8. dxc7 { Der Bauer schlägt weiter und greift die Dame an. [%cal Gc7d8] [%hint Wie weit kommt dein Bauer mit Tempo?] }
+( 8. Qxb7? { 8...Lxd6 entwickelt, und deine Dame steht im Abseits. [%cal Rf8d6] } )
+8... Qxc7 { Schwarz nimmt zurück und hat einen Bauern weniger. }
+9. Nf3 { Jetzt entwickeln: Der Mehrbauer zählt, wenn dein König sicher steht. [%hint Du hast Material. Was fehlt noch in deiner Stellung?] }
 *
