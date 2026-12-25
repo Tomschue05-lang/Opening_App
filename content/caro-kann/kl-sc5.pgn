@@ -7,22 +7,22 @@
 2... d5 { Genau dafür war ...c6 da: Du greifst e4 an und hast d5 gedeckt. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
 3. Nc3 { Weiß deckt e4 und hält die Spannung. }
 3... dxe4 { Erst tauschen, dann ist f5 frei: Dein Läufer kommt gleich mit Angriff auf den Springer heraus. [%cal Gc8f5] [%hint Welcher Tausch macht deinem Damenläufer den Weg zu einem Angriff frei?] }
-( 3... Bf5?? { Noch deckt der Bauer e4 das Feld f5: 4.exf5 nimmt den Läufer. Darum zuerst auf e4 tauschen. [%cal Re4f5] } )
-( 3... Nf6?! { 4.e5 jagt den Springer nach d7, dort versperrt er deinem Läufer c8 den Weg. Tausch erst auf e4. [%cal Re4e5] } )
-( 3... e6?! { Das sperrt deinen Läufer c8 ein. Erst tauschen, dann kommt er nach f5, danach folgt ...e6. [%csl Rc8] } )
+( 3... Bf5?? { Noch deckt der Bauer e4 das Feld f5: 4.exf5 nimmt den Läufer. Darum zuerst auf e4 tauschen. [%cal Re4f5] } 4. exf5 )
+( 3... Nf6?! { 4.e5 jagt den Springer nach d7, dort versperrt er deinem Läufer c8 den Weg. Tausch erst auf e4. [%cal Re4e5] } 4. e5 4... Ng8 5. Be3 )
+( 3... e6?! { Das sperrt deinen Läufer c8 ein. Erst tauschen, dann kommt er nach f5, danach folgt ...e6. [%csl Rc8] } 4. Bd3 4... dxe4 )
 4. Nxe4 { Weiß nimmt zurück. Du entscheidest, womit du den Springer angreifst. }
 4... Bf5 { Der Läufer muss vor ...e6 heraus, sonst bleibt er eingesperrt. Jetzt kommt er sogar mit Angriff. [%cal Gf5e4] [%hint Welche Figur käme nach ...e6 nicht mehr heraus?] }
-( 4... Nf6 { Auch gut: Nach 5.Sxf6+ bekommst du Doppelbauern, aber freies Spiel. } )
-( 4... Nd7 { Auch gut: Das ist die Karpow-Linie. Dort bereitest du ...Sgf6 vor, hier kommt zuerst der Läufer heraus. [%cal Gd7f6] } )
-( 4... e6?! { Das sperrt deinen Läufer c8 ein. Erst geht er nach f5, danach darf ...e6 kommen. [%csl Rc8] } )
+( 4... Nf6 { Auch gut: Nach 5.Sxf6+ bekommst du Doppelbauern, aber freies Spiel. } 5. Nxf6+ 5... exf6 6. Nf3 )
+( 4... Nd7 { Auch gut: Das ist die Karpow-Linie. Dort bereitest du ...Sgf6 vor, hier kommt zuerst der Läufer heraus. [%cal Gd7f6] } 5. Nf3 5... Ngf6 )
+( 4... e6?! { Das sperrt deinen Läufer c8 ein. Erst geht er nach f5, danach darf ...e6 kommen. [%csl Rc8] } 5. Nf3 5... Nd7 )
 5. Nc5 { Weiß weicht der Theorie aus und zielt auf b7. }
 5... b6 { Vertreib ihn sofort. Schlägt er auf b7, sperrst du ihn mit ...Dd7 ein. [%cal Gb6c5] [%hint Wie verjagst du den Eindringling, bevor er Ärger macht?] }
-( 5... e5 { Auch gut: Nimmt Weiß b7, holst du nach ...Db6 den d4-Bauern. } )
+( 5... e5 { Auch gut: Nimmt Weiß b7, holst du nach ...Db6 den d4-Bauern. } 6. Nxb7 6... Qb6 )
 6. Nb3 { Der Springer steht auf b3 abseits und hat Weiß Zeit gekostet. }
 6... e6 { Dein Läufer ist draußen, also darf ...e6 kommen und d5 stützen. [%hint Was darfst du jetzt, weil der Damenläufer schon draußen ist?] }
 7. Nf3 { Weiß entwickelt und will sich bequem aufstellen. }
 7... Nf6 { Entwickle, bevor du ...c5 spielst, sonst stört dich ein Schach auf b5. [%cal Gf6e4] [%hint Warum ist ...c5 noch zu früh?] }
-( 7... c5?? { 8.Lb5+ zwingt deinen König, und du kommst nicht mehr zur Rochade. Entwickle erst. [%cal Rf1b5] } )
+( 7... c5?? { 8.Lb5+ zwingt deinen König, und du kommst nicht mehr zur Rochade. Entwickle erst. [%cal Rf1b5] } 8. Bb5+ )
 8. g3 { Der Läufer kommt auf die lange Diagonale und zielt auf c6 und d5. }
 8... Nbd7 { Der Springer stützt den Hebel ...c5, den du vorbereitest. [%cal Gd7c5] [%hint Welche Figur bereitet deinen Hebel vor?] }
 9. Bg2 { Der Läufer wirkt noch nicht, weil der Sf3 im Weg steht. }

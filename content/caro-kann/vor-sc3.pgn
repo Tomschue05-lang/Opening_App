@@ -7,22 +7,22 @@
 2... d5 { Genau dafür war ...c6 da: Du greifst e4 an und hast d5 gedeckt. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
 3. e5 { Weiß schließt die Mitte und nimmt Raum. Sein Schwachpunkt wird d4, die Basis der Kette. [%cal Rd4e5] }
 3... Bf5 { Der Bauer steht auf e5, also ist f5 frei. Raus mit dem Läufer, bevor ...e6 ihn einsperrt. [%cal Gf5c2] [%hint Welche Figur würde nach ...e6 eingesperrt?] }
-( 3... c5 { Auch gut: sofort gegen d4. Hier kommt zuerst der Läufer heraus. } )
-( 3... e6 { Spielbar, aber etwas ungenauer: Dein Läufer c8 bleibt eingesperrt. Erst nach f5, dann ...e6. [%csl Rc8] } )
+( 3... c5 { Auch gut: sofort gegen d4. Hier kommt zuerst der Läufer heraus. } 4. Nf3 4... cxd4 )
+( 3... e6 { Spielbar, aber etwas ungenauer: Dein Läufer c8 bleibt eingesperrt. Erst nach f5, dann ...e6. [%csl Rc8] } 4. Nf3 4... c5 )
 4. Nc3 { Weiß entwickelt und bereitet g4 vor. }
 4... e6 { Der Läufer ist draußen, also darf ...e6 kommen. Es stützt d5 und öffnet deinen Lf8. [%hint Was darf jetzt ziehen, ohne eine Figur einzusperren?] }
-( 4... c5?! { Zu früh: Nach 5.dxc5 versperrt dein e-Bauer dem Lf8 den Weg. Erst ...e6, dann ...c5. [%cal Rd4c5] } )
+( 4... c5?! { Zu früh: Nach 5.dxc5 versperrt dein e-Bauer dem Lf8 den Weg. Erst ...e6, dann ...c5. [%cal Rd4c5] } 5. dxc5 5... e6 6. Bb5+ )
 5. g4 { Der Bayonett-Angriff: Weiß jagt den Läufer mit Bauern. Droht: gxf5. [%cal Rg4f5] }
 5... Bg6 { Auf g6 bleibt er auf der Diagonale und behält ein Rückzugsfeld auf h7. [%csl Gh7] [%hint Wohin weicht der Läufer, sodass er noch ein Fluchtfeld behält?] }
 6. Nge2 { Der Springer geht nach f4 und will mit h4 den Lg6 fangen. }
 6... c5 { Gegen einen Flügelangriff schlägst du in der Mitte zu, und d4 wackelt. [%cal Gc5d4] [%hint Womit antwortest du, wenn Weiß am Rand angreift?] }
-( 6... h5?! { 7.Sf4 greift den Lg6 an, bevor du etwas in der Mitte hast. Spiel zuerst ...c5. [%cal Re2f4] } )
+( 6... h5?! { 7.Sf4 greift den Lg6 an, bevor du etwas in der Mitte hast. Spiel zuerst ...c5. [%cal Re2f4] } 7. Nf4 7... Ne7 8. Nxg6 )
 7. h4 { Droht: h5, dann verliert dein Läufer seine Felder. [%cal Rh4h5] }
 7... h5 { Der Bauer stoppt h5 und lässt dem Läufer h7. [%cal Gh5g4] [%hint Wie verhinderst du h5, bevor es passiert?] }
-( 7... h6?! { 8.Le3 lässt Weiß in Ruhe weiterbauen. Stoppe h5 mit ...h5. } )
+( 7... h6?! { 8.Le3 lässt Weiß in Ruhe weiterbauen. Stoppe h5 mit ...h5. } 8. Be3 8... Nc6 9. dxc5 )
 8. Nf4 { Weiß greift den Lg6 an. Droht: Sxg6. [%cal Rf4g6] }
 8... Bh7 { So behältst du den Läufer, er zielt weiter auf c2. [%cal Gh7c2] [%hint Wie rettest du den Läufer und behältst seine Diagonale?] }
-( 8... hxg4?? { 9.Sxg6 fxg6 10.Dxg4 öffnet deinen König und du verlierst Material. Rette den Läufer. [%cal Rf4g6] } )
+( 8... hxg4?? { 9.Sxg6 fxg6 10.Dxg4 öffnet deinen König und du verlierst Material. Rette den Läufer. [%cal Rf4g6] } 9. Nxg6 9... fxg6 10. Qxg4 )
 9. Nxh5 { Weiß greift den Bauern, hat aber kaum Figuren für die Mitte. Droht: Sxg7+. [%cal Rh5g7] }
 9... Nc6 { Lass h5 laufen: Der Sc6 greift d4 an, das ist wichtiger. [%cal Gc6d4] [%hint Was ist wichtiger als der Bauer h5?] }
 10. dxc5 { Weiß nimmt und will mit b4 festhalten. [%cal Rb2b4] }

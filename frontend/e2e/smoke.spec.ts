@@ -72,6 +72,8 @@ test.describe('Routen ohne Konsolenfehler', () => {
     await expect(coach).toContainText('5... Sf6');
     await page.getByRole('button', { name: '...Lg4?' }).click();
     await expect(coach).toContainText('Warum nicht 5... Lg4?');
+    await expect(page.getByRole('button', { name: 'Durchspielen' })).toBeVisible();
+    await page.getByRole('button', { name: '...Lg4?' }).click();
     await page.keyboard.press('ArrowRight');
     await expect(coach).toContainText('6. Lf4');
     // Gegnerzug mit Folge: 12.Dxb7 durchspielen, danach weiter in der Linie

@@ -7,16 +7,16 @@
 2... d5 { Genau dafür war ...c6 da: Du greifst e4 an und hast d5 gedeckt. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
 3. e5 { Weiß schließt die Mitte und nimmt Raum. Sein Schwachpunkt wird d4, die Basis der Kette. [%cal Rd4e5] }
 3... Bf5 { Der Bauer steht auf e5, also ist f5 frei. Raus mit dem Läufer, bevor ...e6 ihn einsperrt. [%cal Gf5c2] [%hint Welche Figur würde nach ...e6 eingesperrt?] }
-( 3... c5 { Auch gut: sofort gegen d4. Hier kommt zuerst der Läufer heraus. } )
-( 3... e6 { Spielbar, aber etwas ungenauer: Dein Läufer c8 bleibt eingesperrt. Erst nach f5, dann ...e6. [%csl Rc8] } )
+( 3... c5 { Auch gut: sofort gegen d4. Hier kommt zuerst der Läufer heraus. } 4. Nf3 4... cxd4 )
+( 3... e6 { Spielbar, aber etwas ungenauer: Dein Läufer c8 bleibt eingesperrt. Erst nach f5, dann ...e6. [%csl Rc8] } 4. Nf3 4... c5 )
 4. Be3 { Weiß stützt d4 vorsorglich. Darum bringt ...c5 hier weniger. }
 4... e6 { Läufer draußen, also ...e6 und den Lf8 öffnen. [%hint Was darf jetzt ziehen, ohne eine Figur einzusperren?] }
-( 4... Qb6 { Auch gut: Die Dame greift b2 an. } )
+( 4... Qb6 { Auch gut: Die Dame greift b2 an. } 5. Qc1 5... e6 )
 5. Nd2 { Weiß entwickelt und will mit f4 e5 festigen. }
 5... Nd7 { Der Springer bereitet den Angriff auf e5 vor. [%cal Gd7e5] [%hint Welche Figur zielt auf den Kopf der Kette?] }
 6. c3 { d4 ist jetzt doppelt gedeckt, also lohnt sich ein anderes Ziel. }
 6... f6 { Ist die Basis fest, greifst du den Kopf an: e5. [%cal Gf6e5] [%hint Wenn d4 zu gut gedeckt ist, was ist dann das Ziel?] }
-( 6... c5 { Auch gut, aber d4 ist stabil. ...f6 trifft e5 direkter. } )
+( 6... c5 { Auch gut, aber d4 ist stabil. ...f6 trifft e5 direkter. } 7. Ngf3 7... Qb6 8. Nh4 )
 7. Ngf3 { Weiß stützt e5 mit einer zweiten Figur. }
 7... fxe5 { Tausch jetzt: Danach bekommen deine Figuren die Felder f6 und d6. [%hint Wie machst du f6 für deinen Springer frei?] }
 8. Nxe5 { Weiß nimmt zurück und greift d7 an. Droht: Sxd7. [%cal Re5d7] }

@@ -7,35 +7,35 @@
 2... d5 { Genau dafür war ...c6 da: Du greifst e4 an und hast d5 gedeckt. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
 3. exd5 { Weiß löst die Spannung. Deine Antwort: eine offene c-Linie und freie Läufer. }
 3... cxd5 { Mit dem c-Bauern zurück: Die c-Linie öffnet sich, und die Mitte bleibt fest. [%cal Ga8c8] [%hint Womit nimmst du zurück, um eine Linie zu öffnen?] }
-( 3... Qxd5?! { Nach 4.c4 und Sc3 jagt Weiß deine Dame und baut die Mitte auf. Nimm mit dem c-Bauern. [%cal Rc2c4] } )
+( 3... Qxd5?! { Nach 4.c4 und Sc3 jagt Weiß deine Dame und baut die Mitte auf. Nimm mit dem c-Bauern. [%cal Rc2c4] } 4. c4 4... Qd8 5. Nc3 )
 4. c4 { Der Panow-Angriff: Weiß will Zentrum und offene Linien. Dafür bleibt d4 allein. [%cal Rc4d5] }
 4... Nf6 { Deck d5 mit Entwicklung, statt den Bauern zu halten. [%cal Gf6d5] [%hint Wie deckst du d5 und entwickelst dabei?] }
-( 4... dxc4 { Spielbar, aber etwas ungenauer: 5.Lxc4 entwickelt Weiß umsonst. Halte die Spannung mit ...Sf6. [%cal Rf1c4] } )
+( 4... dxc4 { Spielbar, aber etwas ungenauer: 5.Lxc4 entwickelt Weiß umsonst. Halte die Spannung mit ...Sf6. [%cal Rf1c4] } 5. Bxc4 5... e6 6. Nf3 )
 5. Nc3 { Weiß greift d5 zum zweiten Mal an. }
 5... e6 { Weiß greift d5 zweimal an. Darum stützt ...e6 hier zuerst d5, der Läufer c8 muss einmal warten. [%cal Ge6d5] [%hint Womit stützt du d5 und öffnest den Königsläufer?] }
-( 5... Bf5?! { Der Läufer verlässt den Damenflügel, und 6.Db3 greift b7 und d5 zugleich an. Stütz erst d5. [%cal Rd1b3] [%csl Rb7] } )
-( 5... Nc6 { Auch gut: Dann bleibt dein Läufer c8 frei, aber es wird schärfer. Mit ...e6 steht d5 sicher. [%cal Gc6d4] } )
+( 5... Bf5?! { Der Läufer verlässt den Damenflügel, und 6.Db3 greift b7 und d5 zugleich an. Stütz erst d5. [%cal Rd1b3] [%csl Rb7] } 6. Qb3 6... Nbd7 7. Nf3 )
+( 5... Nc6 { Auch gut: Dann bleibt dein Läufer c8 frei, aber es wird schärfer. Mit ...e6 steht d5 sicher. [%cal Gc6d4] } 6. Nf3 6... g6 )
 6. Nf3 { Weiß entwickelt und will rochieren. }
 6... Bb4 { Der Läufer fesselt den Sc3, den Hauptangreifer von d5, und macht die Rochade frei. [%cal Gb4c3] [%hint Wie nimmst du dem Sc3 seine Kraft gegen d5?] }
-( 6... Be7 { Auch gut: ruhiger, und du rochierst sicher. ...Lb4 fesselt dafür den Sc3. [%cal Gf8b4] } )
-( 6... dxc4 { Spielbar, aber etwas ungenauer: 7.Lxc4 entwickelt Weiß umsonst. Warte, bis der Läufer schon gezogen hat. [%cal Rf1c4] } )
+( 6... Be7 { Auch gut: ruhiger, und du rochierst sicher. ...Lb4 fesselt dafür den Sc3. [%cal Gf8b4] } 7. cxd5 7... Nxd5 )
+( 6... dxc4 { Spielbar, aber etwas ungenauer: 7.Lxc4 entwickelt Weiß umsonst. Warte, bis der Läufer schon gezogen hat. [%cal Rf1c4] } 7. Bxc4 7... Be7 8. O-O )
 7. cxd5 { Weiß löst die Spannung und behält d4 isoliert. Genau das ist dein Ziel. [%csl Rd4] }
 7... Nxd5 { Der Springer steht auf d5 vor dem Isolani und blockiert ihn. [%cal Gd5c3] [%hint Womit blockierst du den einzelnen Bauern?] }
-( 7... exd5 { Auch gut: Dann haben beide einen einzelnen d-Bauern. Mit dem Springer hat nur Weiß diese Schwäche. [%csl Rd4] } )
+( 7... exd5 { Auch gut: Dann haben beide einen einzelnen d-Bauern. Mit dem Springer hat nur Weiß diese Schwäche. [%csl Rd4] } 8. Bd3 8... O-O )
 ( 7... Qxd5 { Spielbar, aber etwas ungenauer: Deine Dame steht im Freien. Nach Ld3 und Ld2 muss sie wieder weg. [%cal Rf1d3,Rc1d2] } 8. Bd3 8... Qa5 9. Bd2 )
 8. Qc2 { Die Dame deckt c3 und blickt nach h7. }
 8... Nc6 { Jetzt greift der zweite Springer d4 an. [%cal Gc6d4] [%hint Welche Figur greift den isolierten Bauern an?] }
-( 8... O-O { Auch gut: Nach 9.Ld3 brauchst du dann aber ...h6. ...Sc6 greift dagegen sofort d4 an. [%cal Rc2h7] } )
+( 8... O-O { Auch gut: Nach 9.Ld3 brauchst du dann aber ...h6. ...Sc6 greift dagegen sofort d4 an. [%cal Rc2h7] } 9. Bd3 9... h6 10. O-O )
 9. Bd3 { Weiß zielt auf h7 und will rochieren. }
 9... Ba5 { Der Läufer bleibt am Sc3 dran, statt zu tauschen. [%cal Ga5c3] [%hint Wie behältst du den Druck auf c3?] }
-( 9... O-O?! { 10.Lxh7+ gewinnt einen Bauern mit Schach und holt den König heraus. Zieh den Läufer. [%cal Rd3h7] } )
-( 9... Nxd4?! { Zu früh: 10.Sxd4 Sxc3 11.bxc3 Dxd4 12.0-0, und c3 greift Dame und Läufer zugleich an. [%cal Gc6d4] } )
-( 9... Nxc3?! { 10.bxc3 greift deinen Lb4 an, und Weiß gewinnt Zeit. Zieh ihn erst nach a5. [%cal Rb2c3] } )
+( 9... O-O?! { 10.Lxh7+ gewinnt einen Bauern mit Schach und holt den König heraus. Zieh den Läufer. [%cal Rd3h7] } 10. Bxh7+ 10... Kh8 11. Be4 )
+( 9... Nxd4?! { Zu früh: 10.Sxd4 Sxc3 11.bxc3 Dxd4 12.0-0, und c3 greift Dame und Läufer zugleich an. [%cal Gc6d4] } 10. Nxd4 10... Nxc3 11. bxc3 11... Qxd4 12. O-O )
+( 9... Nxc3?! { 10.bxc3 greift deinen Lb4 an, und Weiß gewinnt Zeit. Zieh ihn erst nach a5. [%cal Rb2c3] } 10. bxc3 10... Nxd4 11. Nxd4 )
 10. a3 { Weiß nimmt dir b4, damit die Fesselung nicht zurückkommt. }
 10... Nxc3 { Erst tauschen, dann ...Sxd4: Dein La5 fesselt den Bauern c3, also deckt er d4 nicht. [%cal Gd5c3,Ga5c3] [%hint Welcher Tausch macht d4 weich?] }
-( 10... Nxd4 { Auch gut: Hier ist die Reihenfolge egal, denn der Tausch auf c3 folgt sofort. [%cal Gd5c3] } )
-( 10... Bxc3+? { Du gibst den Läufer her, der c3 fesselt. Danach deckt der Bauer c3 den Bauern d4. [%cal Rc3d4] } )
+( 10... Nxd4 { Auch gut: Hier ist die Reihenfolge egal, denn der Tausch auf c3 folgt sofort. [%cal Gd5c3] } 11. Nxd4 11... Nxc3 )
+( 10... Bxc3+? { Du gibst den Läufer her, der c3 fesselt. Danach deckt der Bauer c3 den Bauern d4. [%cal Rc3d4] } 11. bxc3 11... Nf6 )
 11. bxc3 { Weiß nimmt mit dem Bauern. Nun ist c3 gefesselt. }
 11... Nxd4 { Der c3-Bauer ist gefesselt und kann d4 nicht richtig decken. [%cal Ga5e1,Gc6d4] [%hint Welcher Bauer ist gefesselt, und was deckt er deshalb nicht?] }
-( 11... O-O? { 12.Lxh7+ gewinnt einen Bauern. Nimm zuerst auf d4. [%cal Rd3h7] } )
+( 11... O-O? { 12.Lxh7+ gewinnt einen Bauern. Nimm zuerst auf d4. [%cal Rd3h7] } 12. Bxh7+ 12... Kh8 13. O-O )
 *

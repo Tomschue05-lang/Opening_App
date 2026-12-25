@@ -953,7 +953,7 @@
                   </button>
                 {/each}
                 {#if watchAlt?.line?.length}
-                  <button class="sm" disabled={altStep === watchAlt.line.length} onclick={() => view !== null && go(view + 1)}>
+                  <button class="sm pri" disabled={altStep === watchAlt.line.length} onclick={() => view !== null && go(view + 1)}>
                     {altStep ? `${altStep} / ${watchAlt.line.length}` : 'Durchspielen'} →
                   </button>
                 {/if}

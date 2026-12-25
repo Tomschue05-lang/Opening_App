@@ -7,29 +7,29 @@
 2... d5 { Genau dafür war ...c6 da: Du greifst e4 an und hast d5 gedeckt. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
 3. e5 { Weiß schließt die Mitte und nimmt Raum. Sein Schwachpunkt wird d4, die Basis der Kette. [%cal Rd4e5] }
 3... Bf5 { Der Bauer steht auf e5, also ist f5 frei. Raus mit dem Läufer, bevor ...e6 ihn einsperrt. [%cal Gf5c2] [%hint Welche Figur würde nach ...e6 eingesperrt?] }
-( 3... c5 { Auch gut: sofort gegen d4. Hier kommt zuerst der Läufer heraus. } )
-( 3... e6 { Spielbar, aber etwas ungenauer: Dein Läufer c8 bleibt eingesperrt. Erst nach f5, dann ...e6. [%csl Rc8] } )
+( 3... c5 { Auch gut: sofort gegen d4. Hier kommt zuerst der Läufer heraus. } 4. Nf3 4... cxd4 )
+( 3... e6 { Spielbar, aber etwas ungenauer: Dein Läufer c8 bleibt eingesperrt. Erst nach f5, dann ...e6. [%csl Rc8] } 4. Nf3 4... c5 )
 4. g4 { Weiß jagt den Läufer sofort. Die Dame deckt g4. [%cal Rd1g4] }
 4... Bd7 { Auf d7 ist er sicher, und g4 hat den weißen Königsflügel gelockert. [%csl Gd7,Rg4] [%hint Welches Feld kann kein Bauer angreifen?] }
-( 4... e6?? { 5.gxf5 nimmt einfach den Läufer. [%cal Rg4f5] } )
-( 4... Be4 { Auch gut: Der Läufer bleibt aktiv und lockt f3. Hier zieht er sich nach d7 zurück. } )
+( 4... e6?? { 5.gxf5 nimmt einfach den Läufer. [%cal Rg4f5] } 5. gxf5 )
+( 4... Be4 { Auch gut: Der Läufer bleibt aktiv und lockt f3. Hier zieht er sich nach d7 zurück. } 5. f3 5... Bg6 )
 5. c4 { Weiß greift d5 an, um die Mitte zu brechen. }
 5... e6 { Stützt d5 und öffnet den Lf8. Der Läufer steht auf d7 sicher. [%hint Wie deckst du d5, ohne den Läufer zu verlieren?] }
 6. Nc3 { Weiß greift d5 zum zweiten Mal an. }
 6... c5 { Weiß ist noch unentwickelt, also zerstör die Kette jetzt an der Basis. [%cal Gc5d4] [%hint Wo schlägst du zu, bevor Weiß fertig entwickelt ist?] }
-( 6... h5?! { 7.g5 gibt dem Bauern Raum, und deine Mitte bleibt zu. Schlag mit ...c5 zu. } )
+( 6... h5?! { 7.g5 gibt dem Bauern Raum, und deine Mitte bleibt zu. Schlag mit ...c5 zu. } 7. g5 7... Ne7 8. Nf3 )
 7. cxd5 { Weiß tauscht, um mit d6 zu stören. [%cal Rd5d6] }
 7... exd5 { Der e-Bauer nimmt zurück: d5 bleibt gedeckt, und der Ld7 bekommt Luft. [%cal Gd7e6] [%hint Welcher Bauer nimmt zurück und macht dem Läufer Platz?] }
 8. Bg2 { Der Läufer greift d5 an. Entwickle weiter: Schlägt die weiße Dame d5, verliert g4 seine Deckung. }
 ( 8. Nxd5? { Der Bauer ist vergiftet: 8...Lc6 greift den Springer an, und hinter ihm steht der Turm h1. [%cal Gd7c6] } 8... Bc6 9. Nf4 9... Bxh1 )
 8... Nc6 { Ein Springer mehr gegen d4, statt d5 passiv zu decken. [%cal Gc6d4] [%hint Wie greifst du d4 mit einer Figur an?] }
-( 8... Bc6? { 9.Sge2 deckt d4 und entwickelt. Greif d4 stattdessen mit ...Sc6 an. [%cal Rg1e2] } )
+( 8... Bc6? { 9.Sge2 deckt d4 und entwickelt. Greif d4 stattdessen mit ...Sc6 an. [%cal Rg1e2] } 9. Nge2 9... Na6 10. Be3 )
 9. dxc5 { Weiß nimmt und greift weiter d5 an. [%cal Rg2d5] }
 ( 9. Bxd5? { Weiß holt den Bauern, aber deine Figuren kommen mit Angriff heraus, und g4 und d4 werden schwach. [%cal Gg8e7] } 9... Nge7 10. Bg5 10... cxd4 )
 9... Bxc5 { Entwickeln mit Zielfeld f2 und den Bauern zurückholen. [%cal Gc5f2] [%hint Wie holst du den Bauern zurück und zielst auf den weißen König?] }
-( 9... Nxe5? { 10.De2 fesselt den Springer an den König. Nimm mit dem Läufer. [%cal Rd1e2] } )
+( 9... Nxe5? { 10.De2 fesselt den Springer an den König. Nimm mit dem Läufer. [%cal Rd1e2] } 10. Qe2 10... Qe7 11. Nxd5 )
 10. Qxd5 { Weiß nimmt d5 und greift den Lc5 an. Droht: Dxc5. [%cal Rd5c5] }
 10... Qb6 { Die Dame deckt den Läufer und stellt sich dahinter: Beide zielen auf f2. [%cal Gb6f2] [%hint Wie deckst du den Lc5 und verdoppelst den Druck auf f2?] }
-( 10... b6? { 11.De4+ gibt Schach und rettet die Dame. Geh mit ...Db6 auf f2 los. [%cal Rd5e4] } )
+( 10... b6? { 11.De4 rettet die Dame, und Weiß behält einen Bauern mehr. Geh mit ...Db6 auf f2 los. [%cal Rd5e4] } 11. Qe4 11... Nge7 12. Nf3 )
 ( 10... Bxg4?? { Dein Lc5 hängt: 11.Dxc5 gewinnt eine Figur. Deck ihn zuerst mit der Dame. [%cal Rd5c5] } 11. Qxc5 )
 *

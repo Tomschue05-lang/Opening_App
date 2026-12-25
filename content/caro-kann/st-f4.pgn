@@ -7,8 +7,8 @@
 2... d5 { Genau dafür war ...c6 da: Du greifst e4 an und hast d5 gedeckt. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
 3. e5 { Weiß schließt die Mitte und nimmt Raum. Sein Schwachpunkt wird d4, die Basis der Kette. [%cal Rd4e5] }
 3... Bf5 { Der Bauer steht auf e5, also ist f5 frei. Raus mit dem Läufer, bevor ...e6 ihn einsperrt. [%cal Gf5c2] [%hint Welche Figur würde nach ...e6 eingesperrt?] }
-( 3... c5 { Auch gut: sofort gegen d4. Hier kommt zuerst der Läufer heraus. } )
-( 3... e6 { Spielbar, aber etwas ungenauer: Dein Läufer c8 bleibt eingesperrt. Erst nach f5, dann ...e6. [%csl Rc8] } )
+( 3... c5 { Auch gut: sofort gegen d4. Hier kommt zuerst der Läufer heraus. } 4. Nf3 4... cxd4 )
+( 3... e6 { Spielbar, aber etwas ungenauer: Dein Läufer c8 bleibt eingesperrt. Erst nach f5, dann ...e6. [%csl Rc8] } 4. Nf3 4... c5 )
 4. f4 { Weiß holt mehr Raum, aber b2 und d4 werden empfindlich. }
 4... e6 { Der Läufer ist draußen, ...e6 stützt d5. [%hint Was darf jetzt ziehen, ohne eine Figur einzusperren?] }
 5. Nf3 { Weiß deckt d4. }
@@ -19,7 +19,7 @@
 7... Qxb2 { Nimm den Bauern, gleich hängt a1. [%cal Gb2a1] [%hint Welcher Bauer ist jetzt ungedeckt?] }
 8. Qc3 { Weiß muss den Tausch anbieten, um a1 zu retten. }
 8... Qxc3+ { Damen weg: Mit dem Mehrbauern ist das Endspiel leicht. [%hint Was macht deinen Bauern wertvoll?] }
-( 8... Qb6? { 9.dxc5 greift deine Dame an, und Weiß gewinnt Zeit. Tausche die Damen. [%cal Rd4c5] } )
+( 8... Qb6? { 9.dxc5 greift deine Dame an, und Weiß gewinnt Zeit. Tausche die Damen. [%cal Rd4c5] } 9. dxc5 9... Qc7 10. Nd4 )
 ( 8... Qxa1?? { Die Dame c3 deckt a1: 9.Dxa1 gewinnt deine Dame für den Turm. Tausch die Damen. [%cal Rc3a1] } 9. Qxa1 )
 9. Nxc3 { Weiß will mit dxc5 zurückschlagen. [%cal Rd4c5] }
 9... c4 { Der Bauer bleibt und nimmt Weiß b3 und d3. [%cal Gc4b3,Gc4d3] [%hint Wie behältst du den c-Bauern und nimmst Felder?] }

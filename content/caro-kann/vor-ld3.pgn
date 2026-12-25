@@ -7,16 +7,16 @@
 2... d5 { Genau dafür war ...c6 da: Du greifst e4 an und hast d5 gedeckt. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
 3. e5 { Weiß schließt die Mitte und nimmt Raum. Sein Schwachpunkt wird d4, die Basis der Kette. [%cal Rd4e5] }
 3... Bf5 { Der Bauer steht auf e5, also ist f5 frei. Raus mit dem Läufer, bevor ...e6 ihn einsperrt. [%cal Gf5c2] [%hint Welche Figur würde nach ...e6 eingesperrt?] }
-( 3... c5 { Auch gut: sofort gegen d4. Hier kommt zuerst der Läufer heraus. } )
-( 3... e6 { Spielbar, aber etwas ungenauer: Dein Läufer c8 bleibt eingesperrt. Erst nach f5, dann ...e6. [%csl Rc8] } )
+( 3... c5 { Auch gut: sofort gegen d4. Hier kommt zuerst der Läufer heraus. } 4. Nf3 4... cxd4 )
+( 3... e6 { Spielbar, aber etwas ungenauer: Dein Läufer c8 bleibt eingesperrt. Erst nach f5, dann ...e6. [%csl Rc8] } 4. Nf3 4... c5 )
 4. Bd3 { Weiß will deinen guten Läufer tauschen, denn er ist dein Vorteil. }
 4... Bxd3 { Tausch ihn: Du hast weniger Platz, und jeder Tausch macht es dir leichter. [%cal Gf5d3] [%hint Warum ist dieser Tausch gut, wenn du wenig Platz hast?] }
-( 4... Bg6? { 5.e6 sprengt deine Stellung, weil der Lg6 die f- und g-Bauern nicht hält. Tausch auf d3. [%cal Re5e6] } )
+( 4... Bg6? { 5.e6 sprengt deine Stellung, weil der Lg6 die f- und g-Bauern nicht hält. Tausch auf d3. [%cal Re5e6] } 5. e6 5... Qc8 6. exf7+ )
 5. Qxd3 { Die Dame steht auf d3, der weißfeldrige Läufer ist weg. }
 5... e6 { Jetzt stützt ...e6 d5, und kein Läufer wird eingesperrt. [%hint Was kannst du tun, ohne eine Figur einzusperren?] }
 6. Nc3 { Weiß deckt und greift d5 an. }
 6... Qb6 { Die Dame greift b2 und d4 an, weil beide nach dem Läufertausch weniger Schutz haben. [%cal Gb6b2,Gb6d4] [%hint Welche zwei Bauern kann die Dame zugleich angreifen?] }
-( 6... c5 { Auch gut: sofort gegen d4. Hier bereitest du es mit ...Db6 vor. } )
+( 6... c5 { Auch gut: sofort gegen d4. Hier bereitest du es mit ...Db6 vor. } 7. Nce2 7... Nc6 )
 7. Nge2 { Weiß deckt d4 ein weiteres Mal. }
 7... c5 { Der Hebel gegen die Basis von e5, jetzt mit Druck der Dame. [%cal Gc5d4] [%hint Wo ist die Basis der weißen Kette?] }
 8. dxc5 { Weiß greift mit c5-b6 die Dame an. Droht: cxb6. [%cal Rc5b6] }

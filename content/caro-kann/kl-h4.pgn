@@ -7,43 +7,43 @@
 2... d5 { Genau dafür war ...c6 da: Du greifst e4 an und hast d5 gedeckt. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
 3. Nc3 { Weiß deckt e4 und hält die Spannung. }
 3... dxe4 { Erst tauschen, dann ist f5 frei: Dein Läufer kommt gleich mit Angriff auf den Springer heraus. [%cal Gc8f5] [%hint Welcher Tausch macht deinem Damenläufer den Weg zu einem Angriff frei?] }
-( 3... Bf5?? { Noch deckt der Bauer e4 das Feld f5: 4.exf5 nimmt den Läufer. Darum zuerst auf e4 tauschen. [%cal Re4f5] } )
-( 3... Nf6?! { 4.e5 jagt den Springer nach d7, dort versperrt er deinem Läufer c8 den Weg. Tausch erst auf e4. [%cal Re4e5] } )
-( 3... e6?! { Das sperrt deinen Läufer c8 ein. Erst tauschen, dann kommt er nach f5, danach folgt ...e6. [%csl Rc8] } )
+( 3... Bf5?? { Noch deckt der Bauer e4 das Feld f5: 4.exf5 nimmt den Läufer. Darum zuerst auf e4 tauschen. [%cal Re4f5] } 4. exf5 )
+( 3... Nf6?! { 4.e5 jagt den Springer nach d7, dort versperrt er deinem Läufer c8 den Weg. Tausch erst auf e4. [%cal Re4e5] } 4. e5 4... Ng8 5. Be3 )
+( 3... e6?! { Das sperrt deinen Läufer c8 ein. Erst tauschen, dann kommt er nach f5, danach folgt ...e6. [%csl Rc8] } 4. Bd3 4... dxe4 )
 4. Nxe4 { Weiß nimmt zurück. Du entscheidest, womit du den Springer angreifst. }
 4... Bf5 { Der Läufer muss vor ...e6 heraus, sonst bleibt er eingesperrt. Jetzt kommt er sogar mit Angriff. [%cal Gf5e4] [%hint Welche Figur käme nach ...e6 nicht mehr heraus?] }
-( 4... Nf6 { Auch gut: Nach 5.Sxf6+ bekommst du Doppelbauern, aber freies Spiel. } )
-( 4... Nd7 { Auch gut: Das ist die Karpow-Linie. Dort bereitest du ...Sgf6 vor, hier kommt zuerst der Läufer heraus. [%cal Gd7f6] } )
-( 4... e6?! { Das sperrt deinen Läufer c8 ein. Erst geht er nach f5, danach darf ...e6 kommen. [%csl Rc8] } )
+( 4... Nf6 { Auch gut: Nach 5.Sxf6+ bekommst du Doppelbauern, aber freies Spiel. } 5. Nxf6+ 5... exf6 6. Nf3 )
+( 4... Nd7 { Auch gut: Das ist die Karpow-Linie. Dort bereitest du ...Sgf6 vor, hier kommt zuerst der Läufer heraus. [%cal Gd7f6] } 5. Nf3 5... Ngf6 )
+( 4... e6?! { Das sperrt deinen Läufer c8 ein. Erst geht er nach f5, danach darf ...e6 kommen. [%csl Rc8] } 5. Nf3 5... Nd7 )
 5. Ng3 { Weiß rettet den Springer und greift deinen Läufer an. Droht: Sxf5. [%cal Rg3f5] }
 5... Bg6 { Er bleibt auf der Diagonale zu c2. Auf e6 stünde er dem eigenen Bauern im Weg. [%cal Gg6c2] [%hint Wo bleibt der Läufer aktiv, ohne deinen e-Bauern zu blockieren?] }
-( 5... Be6?! { Er verstellt ...e6, und Weiß baut mit c3 in Ruhe auf. Zieh ihn nach g6. } )
-( 5... Nf6?! { Der Läufer hängt: Nach 6.Sxf5 Da5+ holst du die Figur zurück, aber dein guter Läufer ist weg. [%cal Rg3f5] } )
-( 5... e6? { 6.Sxf5 exf5: Dein guter Läufer ist weg, und du hast Doppelbauern. Bring erst den Läufer in Sicherheit. [%cal Rg3f5] } )
+( 5... Be6?! { Er verstellt ...e6, und Weiß baut mit c3 in Ruhe auf. Zieh ihn nach g6. } 6. Bd3 6... Qxd4 )
+( 5... Nf6?! { Der Läufer hängt: Nach 6.Sxf5 Da5+ holst du die Figur zurück, aber dein guter Läufer ist weg. [%cal Rg3f5] } 6. Nxf5 6... Qa5+ 7. c3 )
+( 5... e6? { 6.Sxf5 exf5: Dein guter Läufer ist weg, und du hast Doppelbauern. Bring erst den Läufer in Sicherheit. [%cal Rg3f5] } 6. Nxf5 6... exf5 7. Nf3 )
 6. h4 { Der Läufer soll gefangen werden. Droht: h5, und g6 hat kein Feld. [%cal Rh4h5] }
 6... h6 { Jetzt, bevor h5 kommt: Der Läufer braucht das Rückzugsfeld h7. [%csl Gh7] [%hint Wohin soll der Läufer nach h5 ausweichen?] }
-( 6... e6? { Zu früh: 7.h5 jagt den Läufer, und nach ...Lf5 8.Sxf5 sind deine Bauern zerrissen. [%cal Rh4h5] } )
-( 6... Nd7? { 7.h5 jagt den Läufer nach f5, und Weiß schlägt ihn dort. Erst braucht er das Fluchtfeld h7. [%cal Rh4h5,Rg3f5] } )
-( 6... Nf6? { 7.h5 Lf5 8.Sxf5: Dein guter Läufer ist weg. Erst ...h6, dann kann er nach h7 ausweichen. [%cal Rh4h5,Rg3f5] } )
+( 6... e6? { Zu früh: 7.h5 jagt den Läufer, und nach ...Lf5 8.Sxf5 sind deine Bauern zerrissen. [%cal Rh4h5] } 7. h5 7... Bf5 8. Nxf5 )
+( 6... Nd7? { 7.h5 jagt den Läufer nach f5, und Weiß schlägt ihn dort. Erst braucht er das Fluchtfeld h7. [%cal Rh4h5,Rg3f5] } 7. h5 7... Bf5 8. Nxf5 )
+( 6... Nf6? { 7.h5 Lf5 8.Sxf5: Dein guter Läufer ist weg. Erst ...h6, dann kann er nach h7 ausweichen. [%cal Rh4h5,Rg3f5] } 7. h5 7... Bf5 8. Nxf5 )
 7. Nf3 { Weiß will Se5 gegen den Lg6 spielen. [%cal Rf3e5] }
 7... Nd7 { Der Springer nimmt e5 unter Kontrolle, bevor Weiß dorthin kommt. [%cal Gd7e5] [%hint Auf welches Feld will der Sf3, und wer kann es bewachen?] }
-( 7... e6 { Auch gut: Nach 8.Se5 weicht der Läufer nach h7 aus. Hier verhinderst du Se5 mit ...Sd7. } )
-( 7... Nf6 { Spielbar, aber 8.Se5 greift sofort den Lg6 an. Mit ...Sd7 zuerst lässt du den Springer nicht nach e5. [%cal Rf3e5] } )
+( 7... e6 { Auch gut: Nach 8.Se5 weicht der Läufer nach h7 aus. Hier verhinderst du Se5 mit ...Sd7. } 8. Ne5 8... Bh7 9. Bd3 )
+( 7... Nf6 { Spielbar, aber 8.Se5 greift sofort den Lg6 an. Mit ...Sd7 zuerst lässt du den Springer nicht nach e5. [%cal Rf3e5] } 8. Ne5 8... Bh7 9. Bc4 )
 8. h5 { Weiß gewinnt Raum am Königsflügel. Droht: hxg6. [%cal Rh5g6] }
 8... Bh7 { Genau dafür war ...h6 da. Der Läufer bleibt auf seiner Diagonale. [%hint Wozu hast du h7 frei gemacht?] }
 9. Bd3 { Weiß will deinen guten Läufer tauschen, bevor ...e6 ihn sicher stützt. [%cal Rd3h7] }
 9... Bxd3 { Tauschen ist gut: Er hat seine Arbeit getan, und dein König verliert keinen Schutz. [%cal Gh7d3] [%hint Lohnt es sich, den Läufer zu behalten, oder kannst du ihn abgeben?] }
-( 9... e6?! { Nach 10.Lxh7 Txh7 steht dein Turm schlecht, und du rochierst nur schwer. Tausch selbst auf d3. } )
+( 9... e6?! { Nach 10.Lxh7 Txh7 steht dein Turm schlecht, und du rochierst nur schwer. Tausch selbst auf d3. } 10. Bxh7 10... Rxh7 11. Qe2 )
 10. Qxd3 { Weiß hat mehr Raum, aber du hast keine Schwäche und keine schlechte Figur. }
 10... e6 { Erst jetzt ...e6: Der Damenläufer ist getauscht, also sperrst du nichts mehr ein. [%hint Welcher Bauer darf nun endlich ziehen, ohne eine Figur einzusperren?] }
-( 10... Ngf6 { Auch gut: Hier ist die Reihenfolge egal, denn ...e6 und ...Sgf6 brauchst du beide. [%cal Ge7e6] } )
+( 10... Ngf6 { Auch gut: Hier ist die Reihenfolge egal, denn ...e6 und ...Sgf6 brauchst du beide. [%cal Ge7e6] } 11. Bd2 11... e6 )
 11. Bd2 { Weiß bereitet die lange Rochade vor, weil sein h-Bauer am Königsflügel schon vorn steht. }
 11... Ngf6 { Jetzt ist ...Sgf6 sicher: Der Sd7 nimmt auf f6 zurück, ohne Doppelbauern. [%cal Gd7f6] [%hint Warum ist der Königsspringer jetzt ohne Risiko?] }
-( 11... Be7 { Auch gut: Hier ist die Reihenfolge egal. Läufer und Springer müssen beide heraus, bevor du rochierst. [%cal Gg8f6] } )
+( 11... Be7 { Auch gut: Hier ist die Reihenfolge egal. Läufer und Springer müssen beide heraus, bevor du rochierst. [%cal Gg8f6] } 12. O-O-O 12... Ngf6 )
 12. O-O-O { Beide Könige stehen auf verschiedenen Seiten. Dein Ziel ist der Damenflügel. }
 12... Be7 { Erst die Rochade fertig machen. Danach folgt der Hebel ...c5 gegen d4. [%cal Gc6c5] [%hint Was fehlt noch, bevor du rochieren kannst?] }
-( 12... Qc7 { Auch gut: Die Dame bereitet die lange Rochade vor. Hier rochierst du kurz. } )
+( 12... Qc7 { Auch gut: Die Dame bereitet die lange Rochade vor. Hier rochierst du kurz. } 13. Ne4 13... O-O-O 14. g3 )
 13. Kb1 { Weiß sichert seinen König, bevor er am Königsflügel vorgeht. }
 13... O-O { Erst den König sichern, dann ...c5. Sofort ...c5 lässt 14.d5 die Mitte öffnen. [%cal Gc6c5,Rd4d5] [%hint Was braucht dein König, bevor die Mitte aufgeht?] }
-( 13... c5?! { 14.d5 öffnet die Mitte, solange dein König noch in der Mitte steht. Rochiere zuerst. [%cal Rd4d5] } )
+( 13... c5?! { 14.d5 öffnet die Mitte, solange dein König noch in der Mitte steht. Rochiere zuerst. [%cal Rd4d5] } 14. d5 14... Nxd5 15. Nf5 )
 *

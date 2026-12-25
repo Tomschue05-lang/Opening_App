@@ -10,8 +10,8 @@
 ( 3... Qxd5?? { Der Lc4 deckt d5: 4.Lxd5 gewinnt deine Dame. Nimm mit dem c-Bauern. [%cal Rc4d5] } 4. Bxd5 )
 4. Bb5+ { Weiß gibt Schach, um zu tauschen und Zeit zu gewinnen. }
 4... Bd7 { Dein Läufer geht direkt zum Tausch, so kommt er ohne ...e6 frei. [%cal Gd7b5] [%hint Wie blockst du das Schach mit einer Figur, die tauschen kann?] }
-( 4... Qd7?? { 5.Lxd7+ nimmt die Dame einfach weg. Block mit dem Läufer. [%cal Rb5d7] } )
-( 4... Nc6 { Auch gut: Du blockst mit dem Springer. Hier tauschst du die Läufer. } )
+( 4... Qd7?? { 5.Lxd7+ nimmt die Dame einfach weg. Block mit dem Läufer. [%cal Rb5d7] } 5. Bxd7+ )
+( 4... Nc6 { Auch gut: Du blockst mit dem Springer. Hier tauschst du die Läufer. } 5. d4 5... Bf5 )
 5. Bxd7+ { Weiß tauscht. Du gewinnst Entwicklung. }
 5... Nxd7 { Der Springer nimmt und steht gleich entwickelt. [%cal Gd7f6] [%hint Womit nimmst du zurück, sodass eine Figur entwickelt wird?] }
 6. d4 { Weiß nimmt Raum und verhindert ...e5. }
