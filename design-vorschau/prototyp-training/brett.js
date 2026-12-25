@@ -31,6 +31,7 @@ export class Board {
       const c = Math.floor(((e.clientX - r.left) / r.width) * 8), w = Math.floor(((e.clientY - r.top) / r.height) * 8);
       return c < 0 || c > 7 || w < 0 || w > 7 ? null : this.name(c, w);
     };
+    this.feld = sqAt;
     const select = (sq) => {
       sel = sq;
       this.mark('sel', sq ? [sq] : []);

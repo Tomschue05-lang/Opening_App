@@ -102,7 +102,7 @@ export function sheet(g, { onEnd, rerender }) {
   };
   el.querySelectorAll('[data-a]').forEach((b) => (b.onclick = act[b.dataset.a]));
   q('form').onsubmit = (e) => { e.preventDefault(); q('.ans').textContent = 'Im Prototyp antwortet der Chat nicht. In der App steht hier der KI-Chat.'; };
-  el.addEventListener('toggle', (e) => { if (e.newState === 'open') list(); });
+  el.addEventListener('toggle', (e) => { if (e.newState === 'open') { list(); el.querySelectorAll('[data-o]').forEach((c) => { c.checked = opts[c.dataset.o]; }); } });
   function list() {
     q('.mv').replaceChildren(...LINIE.slice(0, g.ply).map((p, i) => {
       const b = h(`<button${g.cur === i + 1 ? ' aria-current="true"' : ''}><span>${i % 2 ? '' : nr(i)}</span>${de(p.san)}</button>`);

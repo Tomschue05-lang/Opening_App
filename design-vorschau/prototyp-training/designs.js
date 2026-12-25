@@ -17,6 +17,7 @@ export function put(el, s) {
   b.textContent = s.text;
   el.classList.toggle('bad', !!s.bad);
   el.classList.toggle('long', s.head.length > 11);
+  el.classList.toggle('viel', s.text.length > 110);
   el.classList.toggle('ask', !!s.ask);
   el.dataset.k = s.ask ?? '';
   // Kurz nach dem Gegnerzug, sonst geht die Frage in dessen Bewegung unter.
@@ -43,6 +44,9 @@ export function strich(s, b) {
   return g;
 }
 
+/** Text über die Linie, wenn sie unten liegt und er dort Platz hat. Sonst liefe langer Text unter die Kopfzeile. */
+export function tief(mark, text, y) { mark.classList.remove('low'); mark.classList.toggle('low', y > 3 && text.offsetHeight + 24 < ((y + 0.5) / 8) * mark.parentElement.offsetHeight); }
+
 /** Linie: Sie führt vom Satz genau auf das Feld, um das es geht. */
 export function linie(p) {
   const el = h(`<section class="v linie"><div class="tools"></div><div class="bw"><svg class="rim" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="${OWN}" d="M100 100H0V0H100V100"/></svg></div><div class="col"><div class="mark"><i></i></div></div></section>`);
@@ -60,7 +64,7 @@ export function linie(p) {
     ptr.style.setProperty('--y', y);
     ptr.style.setProperty('--n', sq ? 7 - x : 0);
     mark.style.setProperty('--y', home ? 0 : y); // am Ende bleibt die Liste stehen, nur die Linie wandert
-    mark.classList.toggle('low', !home && y > 3);
+    tief(mark, text, home ? 0 : y);
   };
   return {
     el,

@@ -34,7 +34,8 @@
 .b-linie .ar.faint path { stroke-width: 0.045; } .b-linie .ar.faint .rand { stroke-width: 0.085; opacity: 0.55; }
 .b-linie .ar .zug { stroke-dasharray: 1; animation: zieh 220ms var(--out); } .b-linie .ar .kopf { animation: spitze 220ms var(--out); } .b-linie .ar .rand:not(.kopf) { animation: spitze 220ms var(--out); }
 @keyframes zieh { from { stroke-dashoffset: 1; } } @keyframes spitze { from { opacity: 0; } }
-.b-linie .marks :is([class$='-green'], [class$='-red'], [class$='-blue'], [class$='-orange']) { background: none; box-shadow: inset 0 0 0 4px var(--m); }
-.b-linie .marks { --w: #fff; } .b-linie .marks :is(.p-green, .d-orange) { --m: #fff; background: rgb(255 255 255 / 0.3); } .b-linie .marks :is(.p-red, .d-blue) { --m: #111214; background: rgb(17 18 20 / 0.34); } .b-linie .marks .d-green { --m: #a9aeb5; } .b-linie .marks .d-red { --m: var(--bad); }
-.b-linie .marks .ok { background: #fff; }
+.b-linie .marks :is([class$='-green'], [class$='-red'], [class$='-blue'], [class$='-orange']) { background: color-mix(in srgb, var(--m) 72%, transparent); }
+/* Gelb heißt überall: Schau auf dieses Feld. Schwarzer Rahmen = Ziel von Schwarz, Rot = Fehler */
+.b-linie .marks :is(.p-green, .d-orange) { --m: var(--feld); } .b-linie .marks .p-red { --m: var(--feld); box-shadow: inset 0 0 0 5px #111214; } .b-linie .marks .d-blue { --m: #111214; } .b-linie .marks .d-green { --m: #fff; } .b-linie .marks .d-red { --m: var(--bad); }
+.b-linie .marks :is(.ok, .asked) { background: var(--feld); } .b-linie :is(.key, .aim, .tip) { box-shadow: inset 0 0 0 5px var(--feld); }
 @media (prefers-reduced-motion: reduce) { .b-linie .ar path { animation: none !important; } }

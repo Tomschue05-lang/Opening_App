@@ -2,9 +2,9 @@
 // Regel für jede Seite: Das Brett steht in der Mitte still, links steht, wo du bist, rechts, wohin es geht. Die Linie verbindet beides.
 import { Chess } from './chess.js';
 import { Board, reduced } from './brett.js';
-import { M, N, de, nr } from './training.js';
+import { M, N, de, nr, opts } from './training.js';
 import { Lernen } from './lernen.js';
-import { linie, strich } from './designs.js';
+import { linie, strich, tief } from './designs.js';
 import { actions, evalBar, h, plans, sheet } from './teile.js';
 import { lade } from './laden.js';
 
@@ -19,10 +19,16 @@ const seite = (o) => (o.side === 'w' ? 'Weiß' : 'Schwarz');
 const stein = (s) => h(`<i class="stein ${s}" role="img" aria-label="${s === 'w' ? 'Weiß' : 'Schwarz'}"></i>`);
 const zugfolge = (sans) => sans.map((s, i) => (i % 2 ? '' : `${(i >> 1) + 1}.`) + de(s)).join(' ');
 const spiel = (sans) => { const c = new Chess(); let m = null; for (const s of sans) m = c.move(s); return { c, m }; };
-const filter = { side: 'alle' }, wahl = new Set();
+const wahl = new Set();
+// Farbe und Repertoire bleiben im Browser, unter einem eigenen Schlüssel getrennt vom Lernstand der App.
+const KEY = 'prototyp-linie', gemerkt = (() => { try { return JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch { return {}; } })();
+const filter = { side: gemerkt.side === 'b' ? 'b' : 'w' };
+let rep = new Set();
+const merken = () => { try { localStorage.setItem(KEY, JSON.stringify({ side: filter.side, rep: [...rep] })); } catch { /* ohne Speicher gilt die Wahl bis zum Neuladen */ } };
 let store = { variations: {}, activity: {} };
 const kann = (oid, vid) => (store.variations[`${oid}/${vid}`]?.stars ?? 0) === 3;
-const stand = (o) => o.titles.filter((t) => kann(o.id, t.id)).length;
+/** Direkt ins Training: die nächste offene Variation, ab der Stellung, die schon auf dem Brett steht. */
+const ueben = (o, ply = 0) => { location.hash = `#/t/${o.id}/${(o.titles.find((t) => !kann(o.id, t.id)) ?? o.titles[Math.floor(Math.random() * o.titles.length)]).id}/${ply}`; };
 
 /* ---------- Gerüst: links, Brett, rechts und der Faden dazwischen ---------- */
 function geruest({ zug, legal } = {}) {
@@ -83,13 +89,12 @@ function reihen(g, daten, { bau, zeig, los, raus }) {
   if (raus) roll.onpointerleave = () => { i = -1; raus(); };
   return { roll, zeilen, waehl, taste(k) { const n = { ArrowDown: i + 1, ArrowUp: i - 1 }[k]; if (n === undefined || !zeilen[n]) return false; zeilen[n].focus({ preventScroll: true }); zeilen[n].scrollIntoView({ block: 'nearest' }); return true; }, los: () => i >= 0 && los(daten[i]) };
 }
-const farbwahl = (neu) => {
-  const el = h('<div class="wahl" role="group" aria-label="Seite"></div>');
-  for (const [k, t] of [['alle', 'Alle'], ['w', 'Weiß'], ['b', 'Schwarz']]) { const b = text('button', t); b.setAttribute('aria-pressed', filter.side === k); b.onclick = () => { filter.side = k; neu(); }; el.append(b); }
+const farbwahl = () => {
+  const el = h('<div class="farbe" role="group" aria-label="Deine Farbe"></div>');
+  for (const [k, t] of [['w', 'Weiß'], ['b', 'Schwarz']]) { const b = h(`<button aria-pressed="${filter.side === k}"><img src="pieces/${k}K.svg" alt=""><span>${t}</span></button>`); b.onclick = () => { filter.side = k; merken(); if (/^(#\/)?$/.test(location.hash)) route(); else location.hash = '#/'; }; el.append(b); }
   return el;
 };
 const reiter = (aktiv, liste) => { const el = h('<nav class="wahl" aria-label="Ansicht"></nav>'); for (const [t, u] of liste) { const a = text('a', t); a.href = u; if (u === aktiv) a.setAttribute('aria-current', 'page'); el.append(a); } return el; };
-const gefiltert = (l) => l.filter((o) => filter.side === 'alle' || o.side === filter.side);
 const kopf = (titel, unter, ...rest) => { const e = h('<div class="wo"></div>'); e.append(text('h1', titel), text('p', unter), ...rest); return e; };
 const unten = (...k) => { const e = h('<div class="acts"></div>'); e.append(...k.filter(Boolean)); return e; };
 
@@ -97,79 +102,64 @@ const mitZahl = (t, n) => { const b = text('b', t); b.append(text('small', n)); 
 
 /* ---------- Openings: der Baum ---------- */
 async function baum(weg) {
-  const { openings, names } = await hol('openings'), alle = gefiltert(openings).filter((o) => o.line.length);
-  let pfad = weg;
-  const unter = (p) => alle.filter((o) => p.every((s, i) => o.line[i]?.san === s));
-  const aeste = (p) => { const m = new Map(); for (const o of unter(p)) { const s = o.line[p.length]?.san; if (s) (m.get(s) ?? m.set(s, []).get(s)).push(o); } return [...m].map(([san, os]) => ({ san, os })).sort((a, b) => b.os.length - a.os.length); };
+  const { openings, names } = await hol('openings'), alle = openings.filter((o) => o.side === filter.side && o.line.length), ich = filter.side === 'b' ? 1 : 0;
+  let pfad = weg, liste, daten = [];
+  const mit = (l, p) => l.filter((o) => p.every((s, i) => o.line[i]?.san === s));
+  // Gezeigt wird dein Repertoire. Wer woanders hin zieht, bekommt dort alle Openings dieser Farbe.
+  const eigen = (p) => mit(alle.filter((o) => rep.has(o.id)), p), unter = (p) => { const e = eigen(p); return e.length ? e : mit(alle, p); };
+  const aeste = (p, os = unter(p)) => { const m = new Map(); for (const o of os) { const s = o.line[p.length]?.san; if (s) (m.get(s) ?? m.set(s, []).get(s)).push(o); } return [...m].map(([san, os]) => ({ san, os })).sort((a, b) => b.os.length - a.os.length); };
   const name = (p, os) => names[p.join(' ')] ?? (os.length === 1 ? os[0].name : '');
-  let ab = pfad.length; // Halt, von dem man kam, bleibt hervorgehoben
-  const g = geruest({ zug: (m) => { const a = aeste(pfad).find((x) => x.san === m.san); if (a) return geh(a); g.b.home(g.b.at.get(m.from), m.from); hinweis.textContent = `${de(m.san)} ist nicht im Repertoire`; } });
+  const g = geruest({ zug: (m) => { if (mit(alle, [...pfad, m.san]).length) return geh(m.san); g.b.home(g.b.at.get(m.from), m.from); hinweis.textContent = `Zu ${de(m.san)} gibt es noch kein Opening`; } });
+  g.b.flip = !!ich;
+  g.b.drawCoords();
   const hinweis = text('p', '', 'hinweis');
   hinweis.setAttribute('role', 'status');
-  let liste;
-  // Züge ohne Alternative laufen durch, bis es etwas zu wählen gibt oder ein Opening beginnt.
-  const geh = ({ san, os }) => {
+  /** Zug spielen. Hat der Gegner nur eine Antwort, zieht er selbst. Ist das Opening erreicht, geht es direkt ins Training. */
+  const geh = (san) => {
     let p = [...pfad, san];
     for (;;) {
-      if (os.some((o) => o.line.length === p.length)) break;
-      const n = aeste(p);
-      if (n.length !== 1) break;
+      const os = unter(p), hier = os.filter((o) => o.line.length === p.length), n = aeste(p);
+      if (hier.length === 1 && !n.length) return ueben(hier[0], p.length);
+      if (hier.length || n.length !== 1 || p.length % 2 === ich) break;
       p = [...p, n[0].san];
     }
-    const hier = unter(p).filter((o) => o.line.length === p.length);
-    if (hier.length === 1 && !aeste(p).length) return void (location.hash = '#/o/' + hier[0].id);
     location.hash = '#/z/' + p.join(',');
   };
   function mal() {
-    const { c, m } = spiel(pfad), os = unter(pfad), hier = os.filter((o) => o.line.length === pfad.length), ae = aeste(pfad);
+    const { c, m } = spiel(pfad), os = unter(pfad), hier = os.filter((o) => o.line.length === pfad.length), zuege = c.moves({ verbose: true });
     const krumen = h('<p class="krumen"></p>');
     [['Start', []], ...pfad.map((s, i) => [`${nr(i)}${de(s)}`, pfad.slice(0, i + 1)])].forEach(([t, p]) => { const a = text('a', t); a.href = p.length ? '#/z/' + p.join(',') : '#/'; krumen.append(a); });
-    const dahinter = h('<div class="dahinter"></div>');
-    g.tools.replaceChildren(
-      h('<div></div>'), unten(knopf('Diesen Zweig üben', () => { wahl.clear(); os.forEach((o) => wahl.add(o.id)); location.hash = '#/start/ueben'; }, 'pri'), pfad.length ? knopf('Zug zurück', () => zurueck()) : null, reiter('#/', [['Baum', '#/'], ['Liste', '#/liste']]), farbwahl(() => route())),
-    );
-    g.tools.firstChild.append(krumen, kopf(pfad.length ? name(pfad, os) || 'Dein Repertoire' : 'Dein Repertoire', `${mehr(os.length, 'Opening', 'Openings')}, ${mehr(os.reduce((n, o) => n + o.variation_count, 0), 'Variation', 'Variationen')}`), dahinter, hinweis);
-    const daten = [...hier.map((o) => ({ o })), ...ae];
-    const pfeile = (san) => ae.map((a) => { const z = c.moves({ verbose: true }).find((x) => x.san === a.san); return [z.color === 'w' ? 'G' : 'R', z.from, z.to, a.san !== san]; }).sort((x, y) => y[3] - x[3]);
+    const links = h('<div></div>');
+    links.append(krumen, kopf(pfad.length ? name(pfad, os) || 'Dein Repertoire' : 'Dein Repertoire', `${mehr(os.length, 'Opening', 'Openings')}, ${mehr(os.reduce((n, o) => n + o.variation_count, 0), 'Variation', 'Variationen')}`), farbwahl(), hinweis);
+    hinweis.textContent = pfad.length && !eigen(pfad).length ? 'Nicht in deinem Repertoire' : '';
+    g.tools.replaceChildren(links, unten(knopf(pfad.length ? 'Diesen Zweig üben' : 'Repertoire üben', () => { wahl.clear(); os.forEach((o) => wahl.add(o.id)); location.hash = '#/start/ueben'; }, 'pri'), pfad.length ? knopf('Zug zurück', zurueck) : null));
+    daten = [...hier.map((o) => ({ o })), ...aeste(pfad).map((a) => ({ ...a, z: zuege.find((x) => x.san === a.san) }))];
     liste = reihen(g, daten, {
       bau: (d) => d.o
-        ? [stein(d.o.side), text('b', d.o.name), text('span', mehr(d.o.variation_count, 'Variation', 'Variationen'))]
-        : [text('strong', `${nr(pfad.length)} ${de(d.san)}`), mitZahl(name([...pfad, d.san], d.os), mehr(d.os.length, 'Opening', 'Openings'))],
-      zeig: (d, e) => {
-        g.zeig(c, m, pfeile(d.san));
-        const z = d.san && c.moves({ verbose: true }).find((x) => x.san === d.san);
-        g.faden(z ? z.to : m?.to, e);
-        const l = d.o ? [] : d.os.slice(0, 7);
-        dahinter.replaceChildren(...l.map((o) => { const a = h('<a></a>'); a.href = '#/o/' + o.id; a.append(stein(o.side), text('span', o.name)); return a; }), ...(d.os?.length > 7 ? [text('p', `und ${d.os.length - 7} weitere`)] : []));
-      },
-      los: (d) => (d.o ? (location.hash = '#/o/' + d.o.id) : geh(d)),
+        ? [stein(d.o.side), mitZahl(d.o.name, mehr(d.o.variation_count, 'Variation', 'Variationen'))]
+        : [text('strong', `${nr(pfad.length)} ${de(d.san)}`), d.os.length === 1 ? mitZahl(d.os[0].name, mehr(d.os[0].variation_count, 'Variation', 'Variationen')) : mitZahl(name([...pfad, d.san], d.os), mehr(d.os.length, 'Opening', 'Openings'))],
+      zeig: (d, e) => { g.zeig(c, m, d.z ? [[d.z.color === 'w' ? 'G' : 'R', d.z.from, d.z.to]] : []); g.faden(d.z?.to ?? m?.to, e); },
+      los: (d) => (d.o ? ueben(d.o, pfad.length) : geh(d.san)),
     });
     g.col.replaceChildren(liste.roll);
     g.zeig(c, m);
     requestAnimationFrame(() => liste.waehl(0));
   }
-  const zurueck = () => { let p = pfad.slice(0, -1); while (p.length && aeste(p).length === 1 && !unter(p).some((o) => o.line.length === p.length)) p = p.slice(0, -1); location.hash = p.length ? '#/z/' + p.join(',') : '#/'; };
+  // Figur oder Zielfeld unter der Maus wählt die Zeile rechts; ziehen darf man trotzdem alles.
+  g.b.el.addEventListener('pointermove', (e) => {
+    if (e.buttons) return;
+    const sq = g.b.feld(e), von = daten.findIndex((d) => d.z?.from === sq), i = von < 0 ? daten.findIndex((d) => d.z?.to === sq) : von;
+    if (i >= 0) { liste.waehl(i); liste.zeilen[i].scrollIntoView({ block: 'nearest' }); }
+  });
+  const zurueck = () => { location.hash = pfad.length > 1 ? '#/z/' + pfad.slice(0, -1).join(',') : '#/'; };
   mal();
-  return { ...g, weiter(p) { pfad = p; hinweis.textContent = ''; mal(); }, taste(k) { if (liste.taste(k)) return true; if (k === 'ArrowRight') return liste.los(), true; if ((k === 'ArrowLeft' || k === 'Escape') && pfad.length) return zurueck(), true; } };
-}
-
-/* ---------- Liste ---------- */
-async function listeSeite() {
-  const { openings } = await hol('openings');
-  const el = h('<section class="blatt"><div class="leiste"></div><div class="spalten"></div></section>'), [leiste, spalten] = el.children;
-  leiste.append(text('h1', 'Alle Openings'), h('<span class="luft"></span>'), farbwahl(() => route()), reiter('#/liste', [['Baum', '#/'], ['Liste', '#/liste']]));
-  spalten.append(...gefiltert(openings).map((o) => {
-    const k = stand(o), a = h('<a class="eintrag"></a>');
-    a.href = '#/o/' + o.id;
-    a.append(stein(o.side), text('b', o.name), text('span', `${k} von ${o.variation_count}`), h(`<i class="stand" style="--s:${k / o.variation_count}"></i>`));
-    return a;
-  }));
-  return { el };
+  return { ...g, side: filter.side, weiter(p) { pfad = p; mal(); }, taste(k) { if (liste.taste(k)) return true; if (k === 'ArrowRight') return liste.los(), true; if ((k === 'ArrowLeft' || k === 'Escape') && pfad.length) return zurueck(), true; } };
 }
 
 /* ---------- Opening: Variationen ---------- */
 async function opening(id) {
   const o = await hol('openings/' + id), start = o.line.map((x) => x.san), gelb = o.variations;
+  filter.side = o.side;
   let weg = [], q = '';
   const g = geruest({ zug: (m) => { const w = [...weg, m.san], t = gelb.filter((v) => passt(v, w)); if (t.length) { weg = w; mal(); } else { g.b.home(g.b.at.get(m.from), m.from); merk.textContent = `${de(m.san)} kommt in keiner Variation vor`; } } });
   if (o.side === 'b') g.b.flip = true;
@@ -178,7 +168,7 @@ async function opening(id) {
   merk.setAttribute('role', 'status');
   let liste;
   const starten = (v) => (location.hash = `#/t/${id}/${v.id}`);
-  const feld = h('<input class="in" type="search" placeholder="Variation suchen" aria-label="Variation suchen">');
+  const box = pille(h('<label><input type="search" placeholder="Variation suchen" aria-label="Variation suchen"></label>')), feld = box.querySelector('input');
   feld.oninput = () => { q = feld.value.toLowerCase(); mal(); };
   const offen = gelb.find((v) => !kann(id, v.id)), naechste = offen ?? gelb[0];
   const kann3 = gelb.filter((v) => kann(id, v.id)).length;
@@ -200,7 +190,7 @@ async function opening(id) {
     let grp = null;
     liste.zeilen.forEach((e, i) => { const n = o.groups.find((x) => x.id === da[i].group)?.name; if (n && n !== grp) { grp = n; liste.roll.append(text('h2', n)); } liste.roll.append(e); });
     if (!da.length) liste.roll.append(text('p', 'Nichts gefunden', 'hinweis'));
-    g.col.replaceChildren(...(gelb.length > 12 ? [feld] : []), liste.roll);
+    g.col.replaceChildren(...(gelb.length > 12 ? [box] : []), liste.roll);
     if (document.activeElement !== feld && q) feld.focus();
   }
   mal();
@@ -210,6 +200,7 @@ async function opening(id) {
 /* ---------- Training ---------- */
 async function training(oid, vid, watch = false, ply = 0) {
   const o = await hol('openings/' + oid), k = o.variations.findIndex((v) => v.id === vid), v = o.variations[k];
+  filter.side = o.side;
   lade(v);
   const be = document.createElement('div'), g = new Lernen(be, watch ? ply : Math.min(ply, N), watch);
   const weiter = () => (location.hash = `#/t/${oid}/${o.variations[(k + 1) % o.variations.length].id}`);
@@ -225,6 +216,7 @@ async function training(oid, vid, watch = false, ply = 0) {
   return {
     el,
     da() { g.start(ui); window.proto = g; },
+    neu: () => g.paint(),
     weg: () => g.destroy(),
     taste(t) {
       const s = { ArrowRight: g.cur + 1, ArrowLeft: g.cur - 1, ArrowUp: 0, ArrowDown: g.watch && g.cur >= N ? M : N, Home: 0, End: N }[t];
@@ -237,33 +229,34 @@ async function training(oid, vid, watch = false, ply = 0) {
 
 /* ---------- Train: Openings wählen, dann üben oder Puzzles ---------- */
 async function auswahl(art) {
-  const { openings } = await hol('openings'), da = gefiltert(openings);
-  if (!wahl.size) openings.filter((o) => o.titles.some((t) => store.variations[`${o.id}/${t.id}`])).forEach((o) => wahl.add(o.id));
+  const { openings } = await hol('openings'), da = openings.filter((o) => rep.has(o.id));
+  for (const id of [...wahl]) if (!rep.has(id)) wahl.delete(id);
+  if (!wahl.size) rep.forEach((id) => wahl.add(id));
   const el = h('<section class="blatt"><div class="leiste"></div><div class="spalten"></div><div class="fuss"></div></section>'), [leiste, spalten, fuss] = el.children;
   const puzzle = art === 'puzzle', info = text('p', '');
-  leiste.append(text('h1', puzzle ? 'Puzzles' : 'Perfektionieren'), text('p', puzzle ? 'Finde in einer Stellung aus deinem Repertoire den richtigen Zug' : 'Übe gemischt, bis jede Linie ohne Fehler sitzt'), h('<span class="luft"></span>'), farbwahl(() => route()), reiter(puzzle ? '#/ueben/puzzle' : '#/ueben', [['Perfektionieren', '#/ueben'], ['Puzzles', '#/ueben/puzzle']]));
+  leiste.append(text('h1', puzzle ? 'Puzzles' : 'Perfektionieren'), text('p', puzzle ? 'Finde in einer Stellung aus deinem Repertoire den richtigen Zug' : 'Übe gemischt, bis jede Linie ohne Fehler sitzt'), h('<span class="luft"></span>'), reiter(puzzle ? '#/ueben/puzzle' : '#/ueben', [['Perfektionieren', '#/ueben'], ['Puzzles', '#/ueben/puzzle']]));
   const los = knopf(puzzle ? 'Puzzles starten' : 'Üben starten', () => (location.hash = '#/start/' + (puzzle ? 'puzzle' : 'ueben')), 'pri');
   const neu = () => { const l = openings.filter((o) => wahl.has(o.id)); info.textContent = l.length ? `${mehr(l.length, 'Opening', 'Openings')}, ${mehr(l.reduce((n, o) => n + o.variation_count, 0), 'Variation', 'Variationen')}` : 'Wähl mindestens ein Opening'; los.disabled = !l.length; kaesten.forEach((k, i) => k.setAttribute('aria-pressed', wahl.has(da[i].id))); };
   const kaesten = da.map((o) => { const b = h('<button class="eintrag"></button>'); b.append(stein(o.side), text('b', o.name), text('span', zahl(o.variation_count)), h('<i class="stand" style="--s:1"></i>')); b.onclick = () => { wahl.has(o.id) ? wahl.delete(o.id) : wahl.add(o.id); neu(); }; return b; });
   spalten.append(...kaesten);
-  fuss.append(info, h('<span class="luft"></span>'), knopf('Keine', () => { da.forEach((o) => wahl.delete(o.id)); neu(); }), knopf('Alle', () => { da.forEach((o) => wahl.add(o.id)); neu(); }), los);
+  fuss.append(info, h('<span class="luft"></span>'), knopf('Repertoire einstellen', repAuf), los);
   neu();
   return { el };
 }
 async function zufall() {
-  const { openings } = await hol('openings'), l = openings.filter((o) => (wahl.size ? wahl.has(o.id) : true)), o = await hol('openings/' + l[Math.floor(Math.random() * l.length)].id);
+  const { openings } = await hol('openings'), l = openings.filter((o) => (wahl.size ? wahl : rep).has(o.id)), o = await hol('openings/' + l[Math.floor(Math.random() * l.length)].id);
   return [o, o.variations[Math.floor(Math.random() * o.variations.length)]];
 }
 
 /* ---------- Puzzle ---------- */
 async function puzzle() {
-  let o, v, i, c, soll, fertig, gut = 0, von = 0, erster;
+  let o, v, i, c, soll, fertig, gut = 0, von = 0, erster, zeile = 0;
   const g = geruest({ zug: (m) => versuch(m), legal: () => !fertig });
   const frage = h('<div class="say ask" role="status"><strong></strong><span></span></div>'), mark = h('<div class="mark"><i></i></div>'), info = h('<div></div>'), acts = unten();
   mark.append(frage);
   g.col.append(mark);
   g.tools.append(info, acts);
-  const sag = (a, b, frag = true) => { frage.children[0].textContent = a; frage.children[1].textContent = b; frage.classList.toggle('ask', frag); g.b.el.classList.toggle('asking', frag); };
+  const sag = (a, b, frag = true) => { frage.children[0].textContent = a; frage.children[1].textContent = b; frage.classList.toggle('ask', frag); g.b.el.classList.toggle('asking', frag); tief(mark, frage, zeile); };
   const malInfo = () => info.replaceChildren(kopf('Puzzles', von ? `${gut} von ${von} beim ersten Versuch` : 'Ein Zug aus deinem Repertoire'), ...(fertig ? [text('p', `${o.name}, ${v.title}`, 'hinweis')] : []));
   async function neu() {
     [o, v] = await zufall();
@@ -275,9 +268,8 @@ async function puzzle() {
     g.b.drawCoords();
     g.b.set(c);
     g.zeig(c, s.m, v.moves[i - 1].arrows.filter(([a]) => c.get(a)).slice(0, 2).map(([a, z]) => [c.get(a).color === 'w' ? 'G' : 'R', a, z]));
-    const y = g.b.xy(s.m.to)[1];
-    mark.style.setProperty('--y', y);
-    mark.classList.toggle('low', y > 3);
+    zeile = g.b.xy(s.m.to)[1];
+    mark.style.setProperty('--y', zeile);
     frage.dataset.k = `Nach ${nr(i - 1)} ${de(s.m.san)}`;
     sag('Was spielst du?', 'Zieh auf dem Brett.');
     acts.replaceChildren(knopf('Tipp', () => { erster = false; sag('Was spielst du?', v.moves[i].hint || 'Schau, was der letzte Zug des Gegners will.'); }), knopf('Lösung', () => { erster = false; loes(); }));
@@ -304,7 +296,7 @@ async function puzzle() {
     sag(`${de(m.san)} ist es nicht`, v.moves[i].hint || 'Schau, was der letzte Zug des Gegners will.');
   }
   await neu();
-  return g;
+  return { ...g, da: () => tief(mark, frage, zeile) };
 }
 
 /* ---------- Konzepte: Das Brett zeigt, wovon der Absatz spricht ---------- */
@@ -360,11 +352,11 @@ async function maia(id) {
     r.oninput = () => { partie.staerke = +r.value; out.textContent = r.value; r.style.setProperty('--s', (r.value - 1100) / 800); };
     r.style.setProperty('--s', (partie.staerke - 1100) / 800);
     feld.replaceChildren(gruppe('Deine Seite', 'side', [['w', 'Weiß'], ['b', 'Schwarz']]), gruppe('Nach der Theorie weiterspielen', 'theorie', [[0, '0 Züge'], [3, '3 Züge'], [6, '6 Züge']]), s);
-    wer.replaceChildren(reiter('#/maia', [['Gegen Maia', '#/maia'], ['Analyse', '#/analyse']]), kopf('Gegen Maia', id ? openings.find((o) => o.id === id).name : 'Aus deinem ganzen Repertoire'), text('p', da?.available ? '' : 'Maia ist hier nicht installiert. Der Prototyp antwortet deshalb mit Zügen aus deinem Repertoire.', 'hinweis'));
+    wer.replaceChildren(reiter('#/maia', [['Gegen Maia', '#/maia'], ['Analyse', '#/analyse']]), kopf('Gegen Maia', id ? openings.find((o) => o.id === id).name : 'Aus deinem Repertoire'), text('p', da?.available ? '' : 'Maia ist hier nicht installiert. Der Prototyp antwortet deshalb mit Zügen aus deinem Repertoire.', 'hinweis'));
     acts.replaceChildren(knopf('Partie starten', los, 'pri'));
   }
   async function los() {
-    const l = openings.filter((o) => (id ? o.id === id : o.side === partie.side)), o = await hol('openings/' + l[Math.floor(Math.random() * l.length)].id);
+    const l = openings.filter((o) => (id ? o.id === id : o.side === partie.side && (rep.has(o.id) || !openings.some((x) => x.side === partie.side && rep.has(x.id))))), o = await hol('openings/' + l[Math.floor(Math.random() * l.length)].id);
     buch = o.variations; name = o.name; laeuft = true; zuege = []; danach = 0;
     dreh();
     stand2();
@@ -429,7 +421,7 @@ async function analyse(weg) {
     const erste = l[0].pv[0];
     const r = reihen(g, l, {
       bau: (x) => { const d = new Chess(c.fen()), t = []; for (const u of x.pv.slice(0, 7)) { try { t.push(d.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san); } catch { break; } } return [text('strong', de(t[0] ?? '')), text('b', t.slice(1).map(de).join(' ')), text('span', fmt(x))]; },
-      zeig: (x, e) => { const f = c.turn() === 'w' ? 'G' : 'R'; g.b.arrows(l.map((y) => [f, y.pv[0].slice(0, 2), y.pv[0].slice(2, 4), y !== x]).sort((p, q) => q[3] - p[3])); g.faden(x.pv[0].slice(2, 4), e); },
+      zeig: (x, e) => { const f = c.turn() === 'w' ? 'G' : 'R'; g.b.arrows([[f, x.pv[0].slice(0, 2), x.pv[0].slice(2, 4)]]); g.faden(x.pv[0].slice(2, 4), e); },
       los: (x) => { const d = new Chess(c.fen()), u = x.pv[0]; zuege = [...zuege, d.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san]; mal(); },
     });
     r.zeilen.forEach((e) => r.roll.append(e));
@@ -475,7 +467,7 @@ async function insights() {
       g.faden(s.m?.to, e);
       if (!s.m) e.classList.add('an');
       const zeile = (a, b) => { const p = h('<p class="wertzeile"></p>'); p.append(text('span', a), text('b', b)); return p; };
-      kurz.replaceChildren(kopf(x.opening, `Mit ${x.color === 'w' ? 'Weiß' : 'Schwarz'}${x.in_repertoire ? '' : ', nicht in deinem Repertoire'}`), zeile('Partien', zahl(x.games)), zeile('Siege, Remis, Niederlagen', `${x.wins}, ${x.draws}, ${x.losses}`), zeile('Theorie verlassen nach', x.avg_book_exit_move ? `${String(x.avg_book_exit_move).replace('.', ',')} Zügen` : 'unbekannt'), zeile('Punkte, wenn du abweichst', proz(x.after_book.own_deviation.score)), zeile('Punkte, wenn der Gegner abweicht', proz(x.after_book.opponent_deviation.score)));
+      kurz.replaceChildren(kopf(x.opening, `Mit ${x.color === 'w' ? 'Weiß' : 'Schwarz'}${openings.some((o) => o.name === x.opening && o.side === x.color && rep.has(o.id)) ? '' : ', nicht in deinem Repertoire'}`), zeile('Partien', zahl(x.games)), zeile('Siege, Remis, Niederlagen', `${x.wins}, ${x.draws}, ${x.losses}`), zeile('Theorie verlassen nach', x.avg_book_exit_move ? `${String(x.avg_book_exit_move).replace('.', ',')} Zügen` : 'unbekannt'), zeile('Punkte, wenn du abweichst', proz(x.after_book.own_deviation.score)), zeile('Punkte, wenn der Gegner abweicht', proz(x.after_book.opponent_deviation.score)));
     },
     los: (x) => { const o = openings.find((y) => y.name === x.opening && y.side === x.color); location.hash = o ? '#/o/' + o.id : '#/z/' + (zuege(x) ?? []).join(','); },
   });
@@ -525,17 +517,64 @@ async function uebung() {
 }
 
 /* ---------- Suche ---------- */
+/** Suchfeld als Pille, um die eine Linie läuft. */
+function pille(e) { e.classList.add('pille'); e.append(h('<svg aria-hidden="true"><rect pathLength="100"/><rect class="um" pathLength="100"/></svg>')); return e; }
 const suche = document.getElementById('suche'), feld = suche.querySelector('input'), treffer = suche.querySelector('.treffer');
+const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 async function finde() {
-  const { openings } = await hol('openings'), norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), w = norm(feld.value).split(/\s+/).filter(Boolean), da = (s) => w.every((x) => norm(s).includes(x)), out = [];
+  const { openings } = await hol('openings'), w = norm(feld.value).split(/\s+/).filter(Boolean), da = (s) => w.every((x) => norm(s).includes(x)), out = [];
   if (w.length) for (const o of openings) { if (da(o.name)) out.unshift([o.side, o.name, mehr(o.variation_count, 'Variation', 'Variationen'), '#/o/' + o.id]); for (const t of o.titles) if (out.length < 60 && da(`${o.name} ${t.title} ${t.book_name}`) && !da(o.name)) out.push([o.side, t.title, o.name, `#/t/${o.id}/${t.id}`]); }
   treffer.replaceChildren(...out.slice(0, 9).map(([s, a, b, u]) => { const e = h('<a class="reihe"></a>'); e.href = u; e.append(stein(s), text('b', a), text('span', b)); e.onclick = () => suche.close(); return e; }), ...(w.length && !out.length ? [text('p', 'Nichts gefunden', 'hinweis')] : []));
 }
 feld.oninput = finde;
+pille(document.getElementById('suchen'));
+pille(suche.querySelector('label'));
 const auf = () => { suche.showModal(); feld.select(); finde(); };
 document.getElementById('suchen').onclick = auf;
 suche.onclick = (e) => { if (e.target === suche) suche.close(); };
 suche.onkeydown = (e) => { const l = [feld, ...treffer.querySelectorAll('a')], i = l.indexOf(document.activeElement), d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); l[(i + d + l.length) % l.length].focus(); } else if (e.key === 'Enter' && document.activeElement === feld) treffer.querySelector('a')?.click(); };
+
+/* ---------- Einstellungen und Repertoire ---------- */
+const einst = document.getElementById('einst'), repEl = document.getElementById('rep'), repFeld = repEl.querySelector('input'), repListe = repEl.querySelector('.haken');
+const partien = async () => { const d = await hol('insights/openings').catch(() => ({ openings: [] })); return (o) => d.openings.find((x) => x.opening === o.name && x.color === o.side)?.games ?? 0; };
+/** Standard: die zwei meistgespielten Openings je Farbe; ohne eigene Partien die mit den meisten Variationen. */
+async function standard() {
+  const { openings } = await hol('openings'), n = await partien();
+  return ['w', 'b'].flatMap((s) => openings.filter((o) => o.side === s && o.line.length).sort((a, b) => n(b) - n(a) || b.variation_count - a.variation_count).slice(0, 2)).map((o) => o.id);
+}
+async function repAuf() {
+  einst.hidePopover();
+  const { openings } = await hol('openings'), n = await partien(), info = repEl.querySelector('.fuss p');
+  const zaehl = () => { const l = openings.filter((o) => rep.has(o.id)); info.textContent = `${zahl(l.filter((o) => o.side === 'w').length)} mit Weiß, ${zahl(l.filter((o) => o.side === 'b').length)} mit Schwarz`; };
+  const gruppen = [['w', 'Mit Weiß'], ['b', 'Mit Schwarz']].map(([s, t]) => {
+    const el = h('<fieldset><legend></legend></fieldset>');
+    el.firstChild.textContent = t;
+    const l = openings.filter((o) => o.side === s && o.line.length).sort((a, b) => rep.has(b.id) - rep.has(a.id) || n(b) - n(a) || a.name.localeCompare(b.name));
+    el.append(...l.map((o) => {
+      const e = h('<label class="zeile"><input type="checkbox"></label>'), c = e.firstChild;
+      c.checked = rep.has(o.id);
+      c.onchange = () => { if (c.checked) rep.add(o.id); else rep.delete(o.id); wahl.clear(); merken(); zaehl(); };
+      e.append(text('b', o.name), text('span', n(o) ? mehr(n(o), 'Partie', 'Partien') : ''));
+      e.dataset.t = norm(o.name);
+      return e;
+    }));
+    return el;
+  });
+  const leer = text('p', 'Nichts gefunden', 'hinweis');
+  repFeld.value = '';
+  repFeld.oninput = () => { const w = norm(repFeld.value).split(/\s+/); let da = 0; for (const x of gruppen) { let k = 0; x.querySelectorAll('.zeile').forEach((e) => { e.hidden = !w.every((y) => e.dataset.t.includes(y)); k += !e.hidden; }); x.hidden = !k; da += k; } leer.hidden = !!da; repListe.scrollTop = 0; };
+  repListe.replaceChildren(...gruppen, leer);
+  repFeld.oninput();
+  zaehl();
+  repEl.showModal();
+  repFeld.focus();
+}
+pille(repEl.querySelector('label'));
+repEl.onclick = (e) => { if (e.target === repEl) repEl.close(); };
+repEl.onclose = () => { if (!live?.neu) { live = live && { weg: live.weg }; route(); } }; // ein laufendes Training bleibt stehen
+document.getElementById('repauf').onclick = repAuf;
+einst.querySelectorAll('[data-o]').forEach((c) => { c.onchange = () => { opts[c.dataset.o] = c.checked; live?.neu?.(); }; });
+einst.addEventListener('toggle', () => einst.querySelectorAll('[data-o]').forEach((c) => { c.checked = opts[c.dataset.o]; }));
 
 /* ---------- Wege ---------- */
 let live = null, lauf = 0;
@@ -552,19 +591,19 @@ async function zeige(p) {
   if (!reduced()) for (const e of s.el.querySelectorAll('.col, .spalten, .mitte')) e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
 }
 async function route() {
-  const [, a = '', b = '', c = ''] = decodeURIComponent(location.hash || '#/').split('/');
-  const bereich = { '': 0, z: 0, o: 0, liste: 0, t: 0, k: 0, ueben: 1, start: 1, maia: 2, analyse: 2, insights: 3 }[a];
+  const [, a = '', b = '', c = '', d = ''] = decodeURIComponent(location.hash || '#/').split('/');
+  const bereich = { '': 0, z: 0, o: 0, t: 0, k: 0, ueben: 1, start: 1, maia: 2, analyse: 2, insights: 3 }[a];
   document.querySelectorAll('.kopf nav a').forEach((x, i) => (i === bereich ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current')));
   if ((a === '' || a === 'z') && live?.weiter && live.side === filter.side) return live.weiter(b ? b.split(',') : []);
   if (a === 'start' && b === 'ueben') { const [o, v] = await zufall(); return void location.replace(`#/t/${o.id}/${v.id}`); }
   await zeige(
-    a === '' || a === 'z' ? baum(b ? b.split(',') : []).then((s) => ({ ...s, side: filter.side })) : a === 'liste' ? listeSeite() : a === 'o' ? opening(b) : a === 't' ? training(b, c) : a === 'a' ? training(b, c, true) : a === 'k' ? konzepte(b) : a === 'ueben' ? auswahl(b) : a === 'start' ? puzzle() : a === 'maia' ? maia(b) : a === 'analyse' ? analyse(b ? b.split(',') : []) : a === 'insights' ? (b === 'zeiten' ? zeiten() : b === 'uebung' ? uebung() : insights()) : Promise.reject(Error(a)),
+    a === '' || a === 'z' ? baum(b ? b.split(',') : []) : a === 'o' ? opening(b) : a === 't' ? training(b, c, false, +d || 0) : a === 'a' ? training(b, c, true) : a === 'k' ? konzepte(b) : a === 'ueben' ? auswahl(b) : a === 'start' ? puzzle() : a === 'maia' ? maia(b) : a === 'analyse' ? analyse(b ? b.split(',') : []) : a === 'insights' ? (b === 'zeiten' ? zeiten() : b === 'uebung' ? uebung() : insights()) : Promise.reject(Error(a)),
   );
 }
 addEventListener('hashchange', route);
 addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); return auf(); }
-  if (e.ctrlKey || e.metaKey || e.altKey || suche.open || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || document.querySelector(':popover-open')) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || suche.open || repEl.open || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || document.querySelector(':popover-open')) return;
   if (e.key === '/') { e.preventDefault(); return auf(); }
   if (live?.taste?.(e.key.length === 1 ? e.key.toLowerCase() : e.key)) e.preventDefault();
 });
@@ -575,5 +614,6 @@ try { store = (await hol('progress')).store ?? store; store.variations ??= {}; s
   while (store.activity[key()]?.lines) { n++; d.setDate(d.getDate() - 1); }
   document.getElementById('serie').textContent = mehr(n, 'Tag', 'Tage') + ' in Folge';
 }
-window.seite = { get live() { return live; } };
+{ const { openings } = await hol('openings').catch(() => ({ openings: [] })), da = new Set(openings.map((o) => o.id)); rep = new Set((Array.isArray(gemerkt.rep) ? gemerkt.rep : await standard().catch(() => [])).filter((id) => da.has(id))); }
+window.seite = { get rep() { return rep; }, get live() { return live; } };
 route();

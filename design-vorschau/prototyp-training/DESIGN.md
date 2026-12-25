@@ -4,8 +4,12 @@
 
 Wunsch des Nutzers: „erstelle jetzt ein Prototyp von Linie für die ganze Seite“. Aufteilung überall gleich: links, wo du bist, in der Mitte das Brett, rechts, wohin es geht. Eine Linie verbindet die gewählte Zeile mit ihrem Feld.
 
-- `seite.js`, `seite.css`: Baum, Liste, Opening, Training, Ansehen, Konzepte, Perfektionieren, Puzzles, Gegen Maia, Analyse, Insights (Openings, Zeiten, Übung), Suche. Daten kommen lesend aus der API, gespeichert wird nichts.
+- `seite.js`, `seite.css`: Baum, Opening, Training, Ansehen, Konzepte, Perfektionieren, Puzzles, Gegen Maia, Analyse, Insights (Openings, Zeiten, Übung), Suche. Daten kommen lesend aus der API, gespeichert wird nichts.
 - `laden.js`: macht aus jeder der 3215 Variationen eine trainierbare Linie. Fragen, umkämpfte Felder und Kapitel sind berechnet, Merksätze der erste kurze Satz aus den Kommentaren. Von Hand geschrieben ist nur der Marshall-Angriff.
+- **Runde 2 (Rückmeldung des Nutzers):** Weiß oder Schwarz wählen dreht das Brett. Gezeigt wird nur der Pfeil des gewählten Zugs; Figur unter der Maus wählt die Zeile, ziehen darf man alles. Nach dem letzten Zug eines Openings geht es direkt ins Training. Die Liste aller Openings ist weg.
+- **Repertoire:** Standard sind die zwei meistgespielten Openings je Farbe, änderbar über das Zahnrad. Gemerkt im `localStorage` unter `prototyp-linie`, getrennt vom Lernstand.
+- **Gelb (`--feld`)** heißt überall „schau auf dieses Feld“, Rot bleibt Fehlern vorbehalten.
+- **Suchfelder** sind Pillen, um die ein Stück Linie läuft (`pille` in `seite.js`), Wunsch des Nutzers.
 - **Pfeile:** weiß = weiße Figur, schwarz = schwarze Figur, dünner Strich ohne Spitze = wer noch beteiligt ist, Rot nur für Fehler. Selbst gemalt: weiß, Shift grau, Strg rot, Alt schwarz. Farbige Pfeile passten dem Nutzer nicht zu Linie.
 - **Merksätze** aus Kapitel stehen links vom Brett, auch in Linie v2.
 - Nicht gebaut: Insights-Reiter Muster, Taktik, Spielweise, Engine, Repertoire; Rating, Konto, Hilfe, Lizenzen, KI-Chat. Maia ist nicht installiert, der Gegner spielt Züge aus dem Repertoire.
