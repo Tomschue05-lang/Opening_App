@@ -34,7 +34,9 @@
 10... Bd6 { Du tauschst den guten Lf4, denn er ist die beste weiße Figur. [%cal Gd6f4] [%hint Welche weiße Figur ist gut entwickelt, und wie tauschst du sie?] }
 ( 10... Be7 { Spielbar, aber etwas ungenauer: Der Lf4 bleibt stehen und herrscht über e5. ...Ld6 tauscht ihn gleich ab. [%cal Rf4e5] } )
 11. Bxd6 { Weiß tauscht. Du bekommst dafür Zeit für den Damenflügel. }
-11... Qxd6 { Die Dame nimmt zentral zurück und behält e5 im Auge. [%hint Womit nimmst du zurück, sodass die Figur zentral steht?] }
-12. O-O { Weiß bringt den König weg und lässt den Damenflügel ruhen. Droht: Dxb7. [%cal Rb3b7] }
-12... O-O { Erst rochieren, dann ...Tab8 und ...b5: Nach ...b4 wird c3 schwach. [%cal Gb7b5,Gf8b8] [%hint Wie bringst du den König weg, bevor du den Damenflügel angreifst?] }
+11... Qxd6 { Die Dame nimmt zurück und lässt b7 stehen. Das darfst du: Nimmt Weiß b7, holst du dir b2. [%cal Rb3b7] [%csl Yb2] [%hint Womit nimmst du zurück, sodass die Figur zentral steht?] }
+12. O-O { Weiß bringt zuerst den König weg. b7 könnte er nehmen, aber er behält den Bauern nicht. [%cal Rb3b7] }
+( 12. Qxb7 { Weiß darf nehmen, gewinnt aber nichts: Dein Turm jagt die Dame und holt sich b2. Wichtig: erst ...Tb6, dann ...Txb2. [%cal Rb3b7] } 12... O-O 13. Qa6 13... Rfb8 14. O-O 14... Rb6 15. Qa4 15... Rxb2 )
+12... O-O { Du musst b7 nicht decken: Auf Dxb7 folgt ...Tfb8, dann ...Tb6 und ...Txb2. Danach planst du ...b5-b4. [%cal Gf8b8] [%csl Yb2] [%hint Musst du b7 decken, oder hast du etwas Besseres?] }
+( 12... b6 { Spielbar, aber etwas ungenauer: b7 ist gar nicht in Gefahr, und dein b-Bauer soll später nach b5. [%cal Gb7b5] } )
 *

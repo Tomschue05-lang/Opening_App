@@ -20,8 +20,10 @@
 8. Qc3 { Weiß muss den Tausch anbieten, um a1 zu retten. }
 8... Qxc3+ { Damen weg: Mit dem Mehrbauern ist das Endspiel leicht. [%hint Was macht deinen Bauern wertvoll?] }
 ( 8... Qb6? { 9.dxc5 greift deine Dame an, und Weiß gewinnt Zeit. Tausche die Damen. [%cal Rd4c5] } )
+( 8... Qxa1?? { Die Dame c3 deckt a1: 9.Dxa1 gewinnt deine Dame für den Turm. Tausch die Damen. [%cal Rc3a1] } 9. Qxa1 )
 9. Nxc3 { Weiß will mit dxc5 zurückschlagen. [%cal Rd4c5] }
 9... c4 { Der Bauer bleibt und nimmt Weiß b3 und d3. [%cal Gc4b3,Gc4d3] [%hint Wie behältst du den c-Bauern und nimmst Felder?] }
+( 9... Bxc2? { Du holst einen Bauern, aber Weiß nimmt c5 und kommt ins Spiel. Mit ...c4 bleibt alles zu. [%cal Rd4c5] } 10. dxc5 )
 10. Rb1 { Weiß greift b7 an. [%cal Rb1b7] }
 10... b6 { Auf b6 deckt ihn der a-Bauer, auf b7 wäre er ungedeckt. [%cal Ga7b6] [%hint Wo steht der Bauer gedeckt?] }
 *

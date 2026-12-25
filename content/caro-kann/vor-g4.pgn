@@ -21,12 +21,15 @@
 7. cxd5 { Weiß tauscht, um mit d6 zu stören. [%cal Rd5d6] }
 7... exd5 { Der e-Bauer nimmt zurück: d5 bleibt gedeckt, und der Ld7 bekommt Luft. [%cal Gd7e6] [%hint Welcher Bauer nimmt zurück und macht dem Läufer Platz?] }
 8. Bg2 { Der Läufer greift d5 an. Entwickle weiter: Schlägt die weiße Dame d5, verliert g4 seine Deckung. }
+( 8. Nxd5? { Der Bauer ist vergiftet: 8...Lc6 greift den Springer an, und hinter ihm steht der Turm h1. [%cal Gd7c6] } 8... Bc6 9. Nf4 9... Bxh1 )
 8... Nc6 { Ein Springer mehr gegen d4, statt d5 passiv zu decken. [%cal Gc6d4] [%hint Wie greifst du d4 mit einer Figur an?] }
 ( 8... Bc6? { 9.Sge2 deckt d4 und entwickelt. Greif d4 stattdessen mit ...Sc6 an. [%cal Rg1e2] } )
 9. dxc5 { Weiß nimmt und greift weiter d5 an. [%cal Rg2d5] }
+( 9. Bxd5? { Weiß holt den Bauern, aber deine Figuren kommen mit Angriff heraus, und g4 und d4 werden schwach. [%cal Gg8e7] } 9... Nge7 10. Bg5 10... cxd4 )
 9... Bxc5 { Entwickeln mit Zielfeld f2 und den Bauern zurückholen. [%cal Gc5f2] [%hint Wie holst du den Bauern zurück und zielst auf den weißen König?] }
 ( 9... Nxe5? { 10.De2 fesselt den Springer an den König. Nimm mit dem Läufer. [%cal Rd1e2] } )
 10. Qxd5 { Weiß nimmt d5 und greift den Lc5 an. Droht: Dxc5. [%cal Rd5c5] }
 10... Qb6 { Die Dame deckt den Läufer und stellt sich dahinter: Beide zielen auf f2. [%cal Gb6f2] [%hint Wie deckst du den Lc5 und verdoppelst den Druck auf f2?] }
 ( 10... b6? { 11.De4+ gibt Schach und rettet die Dame. Geh mit ...Db6 auf f2 los. [%cal Rd5e4] } )
+( 10... Bxg4?? { Dein Lc5 hängt: 11.Dxc5 gewinnt eine Figur. Deck ihn zuerst mit der Dame. [%cal Rd5c5] } 11. Qxc5 )
 *

@@ -21,7 +21,9 @@
 7... c5 { Der Hebel gegen die Basis von e5, jetzt mit Druck der Dame. [%cal Gc5d4] [%hint Wo ist die Basis der weißen Kette?] }
 8. dxc5 { Weiß greift mit c5-b6 die Dame an. Droht: cxb6. [%cal Rc5b6] }
 8... Bxc5 { Hol den Bauern mit dem Läufer zurück, er zielt dabei auf f2. [%cal Gc5f2] [%hint Womit nimmst du zurück und zielst gleichzeitig auf f2?] }
+( 8... Qxc5 { Spielbar, aber etwas ungenauer: 9.Le3 greift sofort deine Dame an. Mit dem Läufer entwickelst du dich. [%cal Rc1e3] } 9. Be3 )
 9. O-O { Weiß bringt den König weg von der Mitte. }
+( 9. Nxd5?? { d5 ist gedeckt: 9...exd5, und Weiß hat nur einen Bauern für den Springer. [%cal Rc3d5,Ge6d5] } 9... exd5 )
 9... Ne7 { Der Springer will nach f5 oder c6. Von f6 würde ihn e5 schlagen. [%cal Ge7f5,Ge7c6] [%hint Warum nicht ...Sf6?] }
 10. Na4 { Weiß greift Dame und Läufer an. Droht: Sxb6. [%cal Ra4b6] }
 10... Qc6 { Die Dame deckt den Lc5 und greift den Sa4 an. [%cal Gc6a4,Gc6c5] [%hint Wie deckst du den Läufer und greifst den Störenfried an?] }

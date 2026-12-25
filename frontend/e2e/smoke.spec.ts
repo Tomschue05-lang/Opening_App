@@ -74,6 +74,15 @@ test.describe('Routen ohne Konsolenfehler', () => {
     await expect(coach).toContainText('Warum nicht 5... Lg4?');
     await page.keyboard.press('ArrowRight');
     await expect(coach).toContainText('6. Lf4');
+    // Gegnerzug mit Folge: 12.Dxb7 durchspielen, danach weiter in der Linie
+    for (let i = 0; i < 12; i++) await page.keyboard.press('ArrowRight');
+    await expect(coach).toContainText('12. 0-0');
+    await page.getByRole('button', { name: 'Dxb7?' }).click();
+    for (let i = 0; i < 7; i++) await page.keyboard.press('ArrowRight');
+    await expect(coach).toContainText('Warum nicht 12. Dxb7?');
+    await expect(page.getByRole('button', { name: '7 / 7' })).toBeDisabled();
+    await page.keyboard.press('ArrowRight');
+    await expect(coach).toContainText('12... 0-0');
     expect(fehler).toEqual([]);
   });
 

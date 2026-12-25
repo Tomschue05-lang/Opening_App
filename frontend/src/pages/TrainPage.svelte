@@ -450,21 +450,27 @@
     untrack(() => (view = watch ? 0 : null)); // neuer Zug oder neue Runde: zurück zur aktuellen Stellung
   });
   const watchMove = $derived(watch && variation && view ? variation.moves[view - 1] : undefined);
-  // „Warum nicht …?“: erklärte andere Züge zum gezeigten eigenen Zug; ein Klick zeigt sie samt Pfeilen auf dem Brett
-  const watchAlts = $derived(watchMove && watchMove.color === trainer?.side ? watchMove.alternatives.filter((a) => a.comment) : []);
+  // „Warum nicht …?“: erklärte andere Züge beider Seiten; ein Klick zeigt sie samt Pfeilen, → spielt ihre Folge durch
+  const watchAlts = $derived(watchMove?.alternatives.filter((a) => a.comment) ?? []);
   let altUci = $state<string | null>(null);
+  let altStep = $state(0); // gezeigte Züge der Folge nach der Alternative
   const watchAlt = $derived(watchAlts.find((a) => a.uci === altUci));
   const watchShapes = $derived.by<Shape[]>(() => {
+    if (watchAlt && altStep) return []; // Pfeile gelten nur für die Stellung direkt nach dem Zug
     const m = watchAlt ?? watchMove;
     return [
       ...(m?.marks ?? []).map((s) => ({ orig: s, color: KIND_COLOR.mark })),
       ...(m?.arrows ?? []).map(([a, b, k]) => ({ orig: a, dest: b, color: KIND_COLOR[k] })),
     ];
   });
+  function pickAlt(uci: string) {
+    altUci = uci === altUci ? null : uci;
+    altStep = 0;
+  }
   /** Züge bis zur gezeigten Stellung, mit der gewählten Alternative statt des letzten Zugs */
   const shownSans = $derived.by(() => {
     const sans = list.slice(0, view ?? plies).map((p) => p.san);
-    return watchAlt ? [...sans.slice(0, -1), watchAlt.san] : sans;
+    return watchAlt ? [...sans.slice(0, -1), watchAlt.san, ...(watchAlt.line ?? []).slice(0, altStep)] : sans;
   });
   const viewPos = $derived.by(() => {
     if (!trainer || view === null || mode !== 'train') return null;
@@ -477,6 +483,14 @@
   const navCur = $derived(mode === 'analysis' && ana ? ana.cur : (view ?? plies));
   function go(k: number) {
     if (mode === 'analysis' && ana) return ana.goto(k);
+    if (watchAlt && view !== null) {
+      const s = altStep + k - view;
+      if (Math.abs(k - view) === 1 && s >= 0 && s <= (watchAlt.line?.length ?? 0)) {
+        altStep = s;
+        return;
+      }
+      if (k === view - 1) k = view; // zurück aus der Alternative: erst wieder der Zug der Linie
+    }
     const n = Math.max(0, Math.min(plies, k));
     altUci = null;
     view = n === plies && !watch ? null : n;
@@ -934,10 +948,15 @@
               <span class="mute" id="alts-label">Warum nicht</span>
               <div class="alts" role="group" aria-labelledby="alts-label">
                 {#each watchAlts as a (a.uci)}
-                  <button class="sm" aria-pressed={a.uci === altUci} onclick={() => (altUci = a.uci === altUci ? null : a.uci)}>
+                  <button class="sm" aria-pressed={a.uci === altUci} onclick={() => pickAlt(a.uci)}>
                     {watchMove?.color === 'b' ? '...' : ''}{de(a.san)}?
                   </button>
                 {/each}
+                {#if watchAlt?.line?.length}
+                  <button class="sm" disabled={altStep === watchAlt.line.length} onclick={() => view !== null && go(view + 1)}>
+                    {altStep ? `${altStep} / ${watchAlt.line.length}` : 'Durchspielen'} →
+                  </button>
+                {/if}
               </div>
             {/if}
             {#if view === plies}
