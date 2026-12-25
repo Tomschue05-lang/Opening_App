@@ -1,4 +1,5 @@
 // Brett: Figuren mit Identität, damit sie gleiten. Jede Bewegung startet am sichtbaren Ort und ist abbrechbar.
+import { arrowPoints } from './shapes.js';
 export const OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
 export const INOUT = 'cubic-bezier(0.77, 0, 0.175, 1)';
 export const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -8,6 +9,8 @@ export function play(el, frames, opts) {
   return reduced() ? null : el.animate(frames, opts);
 }
 const NS = 'http://www.w3.org/2000/svg';
+const FARBE = { G: 'green', R: 'red', Y: 'orange', B: 'blue' };
+const zeichenfarbe = (e) => (e.altKey ? 'blue' : e.ctrlKey || e.metaKey ? 'red' : e.shiftKey ? 'green' : 'orange'); // Tasten wie in Board.svelte
 
 export class Board {
   constructor(el, { grab, tryMove }) {
@@ -15,6 +18,8 @@ export class Board {
     this.flip = false;
     this.at = new Map();
     this.legal = () => [];
+    this.list = [];
+    this.drawn = []; // selbst gezeichnet mit der rechten Maustaste, wie in Board.svelte
     el.className = 'board';
     el.innerHTML =
       '<div class="marks"></div><div class="coords" aria-hidden="true"></div><div class="pcs"></div><svg class="arrows" viewBox="0 0 8 8" aria-hidden="true"></svg>';
@@ -32,16 +37,25 @@ export class Board {
       this.mark('dot', sq ? this.legal(sq) : []);
     };
     this.deselect = () => { select(null); if (drag?.el) this.home(drag.el, drag.sq); drag = null; };
+    let draw = null;
+    el.addEventListener('contextmenu', (e) => e.preventDefault());
     el.addEventListener('pointerdown', (e) => {
-      if (e.button) return;
-      grab();
       const sq = sqAt(e);
+      if (e.button === 2 && sq) {
+        this.pause?.();
+        el.setPointerCapture(e.pointerId);
+        draw = { orig: sq, dest: sq, color: zeichenfarbe(e) };
+      }
+      if (e.button) return;
+      if (this.drawn.length) { this.drawn = []; this.redraw(); }
+      // Frage offen: Antippen antwortet, Ziehen zieht. Wer schon beim Ziehen war, als sie kam, zieht weiter.
+      const asks = !sel && !!this.ask?.(null);
+      grab();
       if (!sq) return;
-      const asks = this.ask && this.ask(null); // Frage offen: Antippen antwortet, Ziehen zieht
       if (asks && !this.legal(sq).length) return void this.ask(sq);
       if (this.legal(sq).length) {
         el.setPointerCapture(e.pointerId);
-        drag = { sq, el: this.at.get(sq), x: e.clientX, y: e.clientY, moved: false, was: sel === sq };
+        drag = { asks, sq, el: this.at.get(sq), x: e.clientX, y: e.clientY, moved: false, was: sel === sq };
         if (sel !== sq && !asks) select(sq);
       } else if (sel) {
         const from = sel;
@@ -50,19 +64,29 @@ export class Board {
       }
     });
     el.addEventListener('pointermove', (e) => {
-      if (!drag) return;
+      if (draw) { const to = sqAt(e); if (to && to !== draw.dest) { draw.dest = to; this.redraw(draw); } return; }
+      if (!drag) return this.aim(this.ask?.(null) ? sqAt(e) : null);
       if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 4) return;
       if (!drag.moved) { drag.moved = true; drag.el.getAnimations().forEach((a) => a.cancel()); drag.el.classList.add('held'); }
       const r = el.getBoundingClientRect(), s = r.width / 8;
       drag.el.style.transform = `translate(${e.clientX - r.left - s / 2}px, ${e.clientY - r.top - s / 2}px)`;
     });
+    el.addEventListener('pointerleave', () => this.aim(null));
     const up = (e) => {
+      if (draw) {
+        const { orig, color } = draw, dest = draw.dest === orig ? undefined : draw.dest;
+        draw = null;
+        const old = this.drawn.find((s) => s.orig === orig && s.dest === dest);
+        this.drawn = this.drawn.filter((s) => s !== old);
+        if (e.type === 'pointerup' && old?.color !== color) this.drawn.push({ orig, dest, color });
+        return this.redraw();
+      }
       if (!drag) return;
       const d = drag;
       drag = null;
       d.el.classList.remove('held');
       const to = e.type === 'pointerup' ? sqAt(e) : null;
-      if (!d.moved) { if (this.ask?.(null)) this.ask(d.sq); else if (d.was) select(null); return; }
+      if (!d.moved) { if (d.asks && this.ask?.(null)) this.ask(d.sq); else if (d.was) select(null); return; }
       select(null);
       if (to && to !== d.sq) tryMove(d.sq, to);
       else this.home(d.el, d.sq);
@@ -82,8 +106,10 @@ export class Board {
       .join('');
   }
   turn() { this.flip = !this.flip; this.drawCoords(); this.set(this.chess); }
+  /** Neue Stellung: Selbstgezeichnetes verschwindet, wie in der App. */
+  now(chess) { if (chess !== this.chess) this.drawn = []; this.chess = chess; }
   set(chess) {
-    this.chess = chess;
+    this.now(chess);
     this.pcs.replaceChildren();
     this.at.clear();
     for (const row of chess.board()) for (const p of row) if (p) this.add(p.square, p.color, p.type);
@@ -98,7 +124,7 @@ export class Board {
   }
   /** Nimmt den Zug m zurück; chess ist die Stellung davor. shortcut: keine Umwandlung, die Linie hat keine. */
   back(m, chess, dur) {
-    this.chess = chess;
+    this.now(chess);
     const el = this.at.get(m.to);
     this.at.delete(m.to);
     this.at.set(m.from, el);
@@ -121,7 +147,7 @@ export class Board {
   home(el, sq) { this.slide(el, [this.tf(sq)], { duration: 140, easing: OUT }); }
   /** Führt einen Zug aus; chess ist die Stellung danach. */
   move(m, chess, dur = 180) {
-    this.chess = chess;
+    this.now(chess);
     const el = this.at.get(m.from);
     const cap = m.captured ? (m.flags.includes('e') ? m.to[0] + m.from[1] : m.to) : null;
     if (cap) { this.at.get(cap)?.remove(); this.at.delete(cap); }
@@ -147,19 +173,19 @@ export class Board {
       this.marks.append(d);
     }
   }
-  /** list: [Farbe, von, nach]; G = eigene Idee, R = Idee des Gegners, Y = der Zug, der jetzt kommt. */
-  arrows(list) {
-    this.svg.replaceChildren(
-      ...list.map(([k, a, b]) => {
-        const [x0, y0] = this.xy(a), [x1, y1] = this.xy(b);
-        const len = Math.hypot(x1 - x0, y1 - y0), p = document.createElementNS(NS, 'path'), wrap = document.createElementNS(NS, 'g');
-        const L = len - 0.12, s = 0.3, w = 0.075, h = 0.2, n = 0.36;
-        p.setAttribute('d', `M${s} ${-w}H${L - n}V${-h}L${L} 0L${L - n} ${h}V${w}H${s}Z`);
-        wrap.setAttribute('transform', `translate(${x0 + 0.5} ${y0 + 0.5}) rotate(${(Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI})`);
-        p.setAttribute('class', 'ar ' + k);
-        wrap.append(p);
-        return wrap;
-      }),
-    );
+  /** Feld unter der Maus, solange eine Frage offen ist. */
+  aim(sq) { if (sq !== (this.aimed ?? null)) this.mark('aim', (this.aimed = sq) ? [sq] : []); }
+  /** list: [Farbe, von, nach, blass]; G = Weiß, R = Schwarz, Y = der Zug, der jetzt kommt. */
+  arrows(list) { this.list = list; this.redraw(); }
+  /** Form und Farben der Pfeile kommen aus der App (shapes.js). */
+  redraw(draw = null) {
+    const all = [...this.list.map(([k, orig, dest, faint]) => ({ k, orig, dest, faint, color: FARBE[k] })), ...this.drawn, ...(draw ? [draw] : [])];
+    this.svg.replaceChildren(...all.filter((s) => s.dest && s.dest !== s.orig).map((s) => {
+      const p = document.createElementNS(NS, 'polygon');
+      p.setAttribute('points', arrowPoints(s.orig, s.dest, this.flip ? 'black' : 'white'));
+      p.setAttribute('class', `ar ${s.k ?? 'own'} ${s.color}${s.faint ? ' faint' : ''}`);
+      return p;
+    }));
+    for (const c of Object.values(FARBE)) this.mark('d-' + c, this.drawn.filter((s) => !s.dest && s.color === c).map((s) => s.orig));
   }
 }

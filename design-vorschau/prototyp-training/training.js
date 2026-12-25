@@ -8,19 +8,22 @@ export const OWN = Math.ceil(N / 2);
 export const de = (san) => san.replaceAll('O', '0').replace(/[KQRBN]/g, (c) => ({ K: 'K', Q: 'D', R: 'T', B: 'L', N: 'S' })[c]);
 export const nr = (i) => `${(i >> 1) + 1}${i % 2 ? '…' : '.'}`;
 export const TITLE = 'Marshall-Angriff';
-export const PLANS = [
-  { text: 'Sd2 deckt f3 und f1', a: ['G', 'b1', 'd2'] },
-  { text: 'Lb3 drückt auf d5', a: ['G', 'b3', 'd5'] },
-  { text: 'Schwarz: Tae8 gegen Te1', a: ['R', 'a8', 'e8'] },
-  { text: 'Schwarz: Sf4 greift g2 an', a: ['R', 'd5', 'f4'] },
+/** So geht es weiter: die nächsten Züge der Theorie, mit Stockfish geprüft. f = Felder, um die es geht, a = Pfeile. */
+export const FOLGE = [
+  { san: 'Rae8', text: 'Der Turm nimmt e3 ins Visier.', f: ['e3'], a: ['e8e3'] },
+  { san: 'Nd2', text: 'Dein Springer deckt f1 und f3.', f: ['f1', 'f3'], a: ['d2f1', 'd2f3'] },
+  { san: 'Re6', text: 'Der Turm will über h6 gegen h2.', f: ['h6', 'h2'], a: ['e6h6'] },
+  { san: 'Qf1', text: 'Deine Dame vertreibt die Dame auf h3.', f: ['h3'], a: ['f1h3'] },
 ];
+export const M = N + FOLGE.length;
+/** Übersicht in der Endstellung: beide Pläne auf einmal. */
+export const PLAN = { text: 'Deck f1 und f3, achte auf e3 und h2.', a: [['R', 'a8', 'e8'], ['G', 'b1', 'd2'], ['G', 'd3', 'f1']], g: ['f1', 'f3'], r: ['e3', 'h2'] };
 const steps = [];
 {
   const c = new Chess();
   steps.push({ chess: new Chess() });
-  for (const p of LINIE) { const m = c.move(p.san); steps.push({ m, chess: new Chess(c.fen()) }); }
+  for (const p of [...LINIE, ...FOLGE]) { const m = c.move(p.san); steps.push({ m, chess: new Chess(c.fen()) }); }
 }
-export const why = (i) => LINIE[i].arrows.filter(([, a, b]) => a !== steps[i + 1].m.from || b !== steps[i + 1].m.to);
 export const at = (i) => steps[i].chess;
 export const mv = (i) => steps[i + 1].m;
 
@@ -54,7 +57,7 @@ export class Training {
   get stars() { const s = this.errors + this.helps; return s === 0 ? 3 : s <= 2 ? 2 : 1; }
   /** Laufendes sofort abschließen: wartender Gegnerzug, Schluss-Animation, Rückblick. */
   settle() {
-    if (this.timer) { clearTimeout(this.timer); this.timer = 0; if (this.done) return void this.ui.finish?.(true); this.opponent(0); }
+    if (this.timer) { clearTimeout(this.timer); this.timer = 0; if (this.done) return void this.ui.finish(true); this.opponent(0); }
     this.ui.stop?.();
     if (this.view !== null) this.go(this.ply);
   }
@@ -63,15 +66,13 @@ export class Training {
   paint() {
     const i = this.cur - 1, b = this.board;
     b.mark('last', i >= 0 ? [mv(i).from, mv(i).to] : []);
-    // Den gespielten Zug zeigt schon das gelbe Feld, ein Pfeil darauf wäre doppelt.
-    b.arrows(i >= 0 && !this.note ? why(i) : []);
     this.ui.render(this);
   }
   go(n) {
     if (this.timer) this.settle();
     this.ui.stop?.();
     const from = this.cur;
-    n = Math.max(0, Math.min(this.watch ? N : this.ply, n));
+    n = Math.max(0, Math.min(this.watch || this.done ? M : this.ply, n));
     if (n === from) return;
     if (this.watch) this.ply = n;
     this.view = n === this.ply ? null : n;
@@ -108,7 +109,7 @@ export class Training {
     this.paint();
   }
   next() {
-    if (this.done) this.timer = setTimeout(() => { this.timer = 0; sound('done'); this.ui.finish(); }, 260);
+    if (this.done) this.timer = setTimeout(() => { this.timer = 0; sound('done'); this.ui.finish(); this.tour(); }, 260);
     else this.reply();
   }
   reply(wait = 320) { if (!opts.both && !this.watch) this.timer = setTimeout(() => { this.timer = 0; this.opponent(180); }, wait); }
@@ -143,18 +144,6 @@ export class Training {
     this.errors = this.helps = 0;
     this.board.mark('bad', []);
     this.show();
-  }
-  /** Was gerade zu sagen ist: höchstens eine kurze Zeile und ein Satz. */
-  get say() {
-    if (this.note) return this.note;
-    const i = this.cur - 1;
-    // Beim Ansehen sagt jeder eigene Zug etwas: notfalls den Merksatz aus dem Tipp.
-    if (this.watch && i >= 0) return { head: de(LINIE[i].san), text: LINIE[i].text || (i % 2 ? '' : LINIE[i].hint), ply: i };
-    if (this.view !== null) return { head: `Rückblick ${i < 0 ? 'Start' : nr(i) + ' ' + de(LINIE[i].san)}`, text: i < 0 ? '' : LINIE[i].text, ply: i };
-    if (this.done) return { head: 'Linie geschafft', text: 'Du bist einen Bauern vorn und musst den Angriff abwehren.', ply: i };
-    if (i < 0) return { head: TITLE, text: 'Schwarz opfert einen Bauern für Angriff, du hältst ihn aus.', ply: i };
-    const k = LINIE[i].text ? i : i > 0 && LINIE[i - 1].text ? i - 1 : i;
-    return { head: de(LINIE[k].san), text: LINIE[k].text, ply: k };
   }
   destroy() { clearTimeout(this.timer); this.ui.stop?.(); }
 }

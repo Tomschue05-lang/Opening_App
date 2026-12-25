@@ -1,0 +1,27 @@
+/* Für alle Designs gleich: Pfeile und Markierungen wie in der App, Fokus auf das umkämpfte Feld, offene Frage */
+:root { --arrow-default: #ffa600; --arrow-good: #7fcf3a; --arrow-danger: #f2545b; --arrow-alt: #3fa9f5; }
+.arrows polygon { opacity: 0.8; stroke: none; } .arrows .faint { opacity: 0.45; }
+.arrows .green { fill: var(--arrow-good); } .arrows .red { fill: var(--arrow-danger); } .arrows .orange { fill: var(--arrow-default); } .arrows .blue { fill: var(--arrow-alt); }
+.marks :is([class$='-green'], [class$='-red'], [class$='-orange'], [class$='-blue']) { background: color-mix(in srgb, var(--m) 55%, transparent); }
+.marks [class$='-green'] { --m: var(--arrow-good); } .marks [class$='-red'] { --m: var(--arrow-danger); } .marks [class$='-orange'] { --m: var(--arrow-default); } .marks [class$='-blue'] { --m: var(--arrow-alt); }
+.tip { box-shadow: inset 0 0 0 5px var(--acc); } .marks .ok { background: var(--arrow-good); animation: out 500ms 900ms both; }
+
+.dim { display: grid; grid-template-columns: repeat(8, 1fr); pointer-events: none; } .dim i { background: var(--bg); opacity: 0; transition: opacity 260ms var(--out); } .dim .d { opacity: 0.36; }
+.pc img { transition: opacity 240ms var(--out); } .pc.faint img { opacity: 0.66; } .free .dim i { opacity: 0; transition-delay: 0s !important; } .free .pc.faint img { opacity: 1; }
+.board > .key { width: 12.5%; height: 12.5%; box-shadow: inset 0 0 0 4px var(--acc); transition: transform 280ms var(--out), opacity 140ms ease; pointer-events: none; } .board > .key.no { opacity: 0; }
+.fight { display: grid; grid-template-columns: 72px 72px 1fr; align-items: center; background: var(--raise); padding: 8px 16px; font-size: 16px; line-height: 24px; } .fight b { grid-row: 1 / 3; font-size: 40px; line-height: 1; font-weight: 600; color: var(--acc); }
+.fight div { display: flex; gap: 4px; height: 46px; align-items: center; } .fight span { width: 40px; height: 40px; background: var(--lt); } .fight em { font-style: normal; color: var(--mute); } .fight div:empty::before { content: 'niemand'; color: var(--mute); } .fight img { width: 100%; display: block; }
+
+/* Frage: Rahmen ums Brett, Fadenkreuz und eine Fläche in der Akzentfarbe */
+.board::after { content: ''; position: absolute; inset: -6px; border: 6px solid var(--acc); opacity: 0; pointer-events: none; }
+.board.asking::after { opacity: 1; animation: rahmen 420ms 160ms var(--out) both; } @keyframes rahmen { from { opacity: 0; transform: scale(1.05); } }
+.asking, .asking .pc { cursor: crosshair; } .asking .last { background: none; } .aim { box-shadow: inset 0 0 0 5px var(--acc); } .asked { background: var(--acc); }
+.say.ask { background: var(--acc); color: var(--on); } .say.ask > * { color: inherit; } .say.ask::before { content: attr(data-k); display: block; font-size: 17px; line-height: 24px; font-weight: 600; margin-bottom: 8px; }
+
+.plans { display: grid; } .plans button { border: 0; background: none; text-align: left; color: var(--mute); padding: 5px 0 5px 12px; font-size: 16px; line-height: 22px; min-height: 36px; box-shadow: inset 2px 0 var(--line); } .plans b { display: inline-block; font-weight: 600; margin-right: 6px; color: var(--ink); }
+.plans button:hover, .plans button:focus-visible { color: var(--ink); } .plans button[aria-pressed='true'] { color: var(--on); background: var(--acc); } .plans [aria-pressed='true'] b { color: inherit; }
+@media (max-width: 1000px) {
+  .board::after { inset: 0; }
+  .fight { grid-template-columns: auto auto 1fr auto 1fr; column-gap: 8px; padding: 4px 12px; margin: 10px 0 0 !important; font-size: 15px; } .fight b { grid-row: auto; font-size: 28px; margin-right: 4px; } .fight span { width: 32px; height: 32px; } .fight div { height: 40px; gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .key, .dim i, .pc img { transition: none !important; } .board.asking::after { animation: none; } }

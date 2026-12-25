@@ -1,5 +1,5 @@
 // Gemeinsame Teile der drei Varianten: Aktionen, Pläne am Ende, das Blatt „Mehr“ und der Schlussbildschirm.
-import { LINIE, N, PLANS, TITLE, de, nr, opts, why } from './training.js';
+import { FOLGE, LINIE, M, N, TITLE, de, nr, opts } from './training.js';
 import { HL, figure } from './iso.js';
 
 export function h(html) {
@@ -34,33 +34,25 @@ export function actions(g, onEnd, setWatch) {
   return {
     el,
     render() {
-      const m = g.watch ? look : g.view !== null ? back : g.done ? end : g.q ? ask : g.ply ? play : first;
+      const m = g.watch ? look : g.view !== null && g.view < N ? back : g.done ? end : g.q ? ask : g.ply ? play : first;
       if (m !== mode) el.replaceChildren(...(mode = m), more);
       prev.disabled = !g.cur;
-      next.disabled = g.cur >= N;
-      train.classList.toggle('pri', g.watch && g.done);
+      next.disabled = g.cur >= M;
+      train.classList.toggle('pri', g.watch && g.ply >= N);
       play.forEach((b) => (b.disabled = !g.myTurn && !g.timer));
     },
   };
 }
 
-/** Pläne nach der Linie: Der Pfeil sagt das Warum, der Text bleibt ein Stichpunkt. */
+/** So geht es weiter: Das Brett spielt die Züge selbst vor, ein Klick zeigt einen davon. */
 export function plans(g) {
   const el = h('<div class="plans" hidden></div>');
-  let held = null;
-  const draw = (p) => g.board.arrows(p ? [p.a] : why(N - 1));
-  for (const p of PLANS) {
-    const b = h(`<button aria-pressed="false">${p.text}</button>`);
-    b.onpointerenter = b.onfocus = () => draw(p);
-    b.onpointerleave = b.onblur = () => draw(held);
-    b.onclick = () => {
-      held = held === p ? null : p;
-      [...el.children].forEach((c, i) => c.setAttribute('aria-pressed', PLANS[i] === held));
-      draw(held ?? p);
-    };
+  FOLGE.forEach((x, k) => {
+    const b = h(`<button><b>${nr(N + k)} ${de(x.san)}</b> ${x.text}</button>`);
+    b.onclick = () => g.go(g.cur === N + k + 1 ? N : N + k + 1);
     el.append(b);
-  }
-  return { el, render() { el.hidden = !(g.done && g.view === null); if (el.hidden) held = null; } };
+  });
+  return { el, render() { el.hidden = g.cur < N; [...el.children].forEach((b, k) => b.setAttribute('aria-pressed', g.cur === N + k + 1)); } };
 }
 
 export function evalBar() {
@@ -69,7 +61,7 @@ export function evalBar() {
     el,
     render(g) {
       el.hidden = !opts.ev;
-      const v = g.cur ? LINIE[g.cur - 1].ev : 0.3;
+      const v = g.cur ? LINIE[Math.min(g.cur, N) - 1].ev : 0.3;
       el.firstElementChild.style.transform = `scaleY(${1 / (1 + 10 ** (-v / 4))})`;
       el.lastElementChild.textContent = fmt(v);
       el.setAttribute('aria-label', `Bewertung ${fmt(v)}`);
