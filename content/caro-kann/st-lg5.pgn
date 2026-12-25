@@ -6,10 +6,12 @@
 2. d4 { Weiß bekommt das ganze Zentrum geschenkt, wenn du es nicht sofort angreifst. }
 2... d5 { Genau dafür war ...c6 da: Du greifst e4 an und hast d5 gedeckt. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
 3. e5 { Weiß schließt die Mitte und nimmt Raum. Sein Schwachpunkt wird d4, die Basis der Kette. [%cal Rd4e5] }
-3... Bf5 { Jetzt oder nie: Nach ...e6 bliebe der Läufer hinter den eigenen Bauern. [%cal Gc8f5] [%hint Welche Figur würde nach ...e6 eingesperrt?] }
+3... Bf5 { Der Bauer steht auf e5, also ist f5 frei. Raus mit dem Läufer, bevor ...e6 ihn einsperrt. [%cal Gf5c2] [%hint Welche Figur würde nach ...e6 eingesperrt?] }
 ( 3... c5 { Auch gut: sofort gegen d4. Hier kommt zuerst der Läufer heraus. } )
+( 3... e6 { Spielbar, aber etwas ungenauer: Dein Läufer c8 bleibt eingesperrt. Erst nach f5, dann ...e6. [%csl Rc8] } )
 4. Nc3 { Weiß entwickelt und bereitet g4 vor. }
-4... e6 { Der Läufer ist draußen, jetzt stützt ...e6 d5. [%hint Was darf jetzt ziehen, ohne eine Figur einzusperren?] }
+4... e6 { Der Läufer ist draußen, also darf ...e6 kommen. Es stützt d5 und öffnet deinen Lf8. [%hint Was darf jetzt ziehen, ohne eine Figur einzusperren?] }
+( 4... c5?! { Zu früh: Nach 5.dxc5 versperrt dein e-Bauer dem Lf8 den Weg. Erst ...e6, dann ...c5. [%cal Rd4c5] } )
 5. Bg5 { Ein Patzer: Der Läufer auf g5 ist ungedeckt. [%cal Rc1g5] }
 5... Qxg5 { Nimm ihn einfach, nichts deckt g5. [%hint Ist der Läufer gedeckt?] }
 6. h4 { Weiß jagt die Dame. }

@@ -6,7 +6,10 @@
 2. d4 { Weiß bekommt das ganze Zentrum geschenkt, wenn du es nicht sofort angreifst. }
 2... d5 { Genau dafür war ...c6 da: Du greifst e4 an und hast d5 gedeckt. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
 3. Nc3 { Weiß deckt e4 und hält die Spannung. }
-3... dxe4 { Jetzt tauschen: Danach bekommt dein Läufer c8 das Feld f5 mit Tempo. [%cal Gc8f5] [%hint Welcher Tausch macht deinem Damenläufer den Weg zu einem Angriff frei?] }
+3... dxe4 { Erst tauschen, dann ist f5 frei: Dein Läufer kommt gleich mit Angriff auf den Springer heraus. [%cal Gc8f5] [%hint Welcher Tausch macht deinem Damenläufer den Weg zu einem Angriff frei?] }
+( 3... Bf5?? { Noch deckt der Bauer e4 das Feld f5: 4.exf5 nimmt den Läufer. Darum zuerst auf e4 tauschen. [%cal Re4f5] } )
+( 3... Nf6?! { 4.e5 jagt den Springer nach d7, dort versperrt er deinem Läufer c8 den Weg. Tausch erst auf e4. [%cal Re4e5] } )
+( 3... e6?! { Das sperrt deinen Läufer c8 ein. Erst tauschen, dann kommt er nach f5, danach folgt ...e6. [%csl Rc8] } )
 4. Bc4 { Weiß opfert den Bauern vorerst und will schnell angreifen. }
 4... Nf6 { Deck e4 und entwickle, statt gierig zu sein. [%cal Gf6e4] [%hint Wie deckst du den Mehrbauern und entwickelst dabei?] }
 5. f3 { Gambit: Weiß öffnet Linien für einen Bauern. }

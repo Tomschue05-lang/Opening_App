@@ -63,6 +63,20 @@ test.describe('Routen ohne Konsolenfehler', () => {
     await expect(page.getByRole('heading', { name: 'Partie nicht geladen' })).toBeVisible();
   });
 
+  test('Ansehen zeigt „Warum nicht …?“ und kehrt zur Linie zurück', async ({ page }) => {
+    const fehler = beobachte(page);
+    await page.goto('/#/o/caro-kann/v/tausch/ansehen');
+    await page.waitForSelector('cg-board');
+    for (let i = 0; i < 10; i++) await page.keyboard.press('ArrowRight'); // bis 5...Sf6
+    const coach = page.locator('.coach');
+    await expect(coach).toContainText('5... Sf6');
+    await page.getByRole('button', { name: '...Lg4?' }).click();
+    await expect(coach).toContainText('Warum nicht 5... Lg4?');
+    await page.keyboard.press('ArrowRight');
+    await expect(coach).toContainText('6. Lf4');
+    expect(fehler).toEqual([]);
+  });
+
   test('Variation (erste aus pirc)', async ({ page }) => {
     const fehler = beobachte(page);
     const o = await ersteVariation(page);

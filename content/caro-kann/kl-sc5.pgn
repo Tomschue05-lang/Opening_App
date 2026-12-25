@@ -6,10 +6,15 @@
 2. d4 { Weiß bekommt das ganze Zentrum geschenkt, wenn du es nicht sofort angreifst. }
 2... d5 { Genau dafür war ...c6 da: Du greifst e4 an und hast d5 gedeckt. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
 3. Nc3 { Weiß deckt e4 und hält die Spannung. }
-3... dxe4 { Jetzt tauschen: Danach bekommt dein Läufer c8 das Feld f5 mit Tempo. [%cal Gc8f5] [%hint Welcher Tausch macht deinem Damenläufer den Weg zu einem Angriff frei?] }
+3... dxe4 { Erst tauschen, dann ist f5 frei: Dein Läufer kommt gleich mit Angriff auf den Springer heraus. [%cal Gc8f5] [%hint Welcher Tausch macht deinem Damenläufer den Weg zu einem Angriff frei?] }
+( 3... Bf5?? { Noch deckt der Bauer e4 das Feld f5: 4.exf5 nimmt den Läufer. Darum zuerst auf e4 tauschen. [%cal Re4f5] } )
+( 3... Nf6?! { 4.e5 jagt den Springer nach d7, dort versperrt er deinem Läufer c8 den Weg. Tausch erst auf e4. [%cal Re4e5] } )
+( 3... e6?! { Das sperrt deinen Läufer c8 ein. Erst tauschen, dann kommt er nach f5, danach folgt ...e6. [%csl Rc8] } )
 4. Nxe4 { Weiß nimmt zurück. Du entscheidest, womit du den Springer angreifst. }
 4... Bf5 { Der Läufer muss vor ...e6 heraus, sonst bleibt er eingesperrt. Jetzt kommt er sogar mit Angriff. [%cal Gf5e4] [%hint Welche Figur käme nach ...e6 nicht mehr heraus?] }
 ( 4... Nf6 { Auch gut: Nach 5.Sxf6+ bekommst du Doppelbauern, aber freies Spiel. } )
+( 4... Nd7 { Auch gut: Das ist die Karpow-Linie. Dort bereitest du ...Sgf6 vor, hier kommt zuerst der Läufer heraus. [%cal Gd7f6] } )
+( 4... e6?! { Das sperrt deinen Läufer c8 ein. Erst geht er nach f5, danach darf ...e6 kommen. [%csl Rc8] } )
 5. Nc5 { Weiß weicht der Theorie aus und zielt auf b7. }
 5... b6 { Vertreib ihn sofort. Schlägt er auf b7, sperrst du ihn mit ...Dd7 ein. [%cal Gb6c5] [%hint Wie verjagst du den Eindringling, bevor er Ärger macht?] }
 ( 5... e5 { Auch gut: Nimmt Weiß b7, holst du nach ...Db6 den d4-Bauern. } )

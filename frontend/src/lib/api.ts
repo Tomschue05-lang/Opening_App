@@ -8,6 +8,8 @@ interface Alternative {
   uci: string;
   verdict: 'ok' | 'bad';
   comment: string;
+  arrows?: [string, string, ArrowKind][];
+  marks?: string[];
 }
 
 interface Move {

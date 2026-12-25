@@ -6,8 +6,9 @@
 2. d4 { Weiß bekommt das ganze Zentrum geschenkt, wenn du es nicht sofort angreifst. }
 2... d5 { Genau dafür war ...c6 da: Du greifst e4 an und hast d5 gedeckt. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
 3. e5 { Weiß schließt die Mitte und nimmt Raum. Sein Schwachpunkt wird d4, die Basis der Kette. [%cal Rd4e5] }
-3... Bf5 { Jetzt oder nie: Nach ...e6 bliebe der Läufer hinter den eigenen Bauern. [%cal Gc8f5] [%hint Welche Figur würde nach ...e6 eingesperrt?] }
+3... Bf5 { Der Bauer steht auf e5, also ist f5 frei. Raus mit dem Läufer, bevor ...e6 ihn einsperrt. [%cal Gf5c2] [%hint Welche Figur würde nach ...e6 eingesperrt?] }
 ( 3... c5 { Auch gut: sofort gegen d4. Hier kommt zuerst der Läufer heraus. } )
+( 3... e6 { Spielbar, aber etwas ungenauer: Dein Läufer c8 bleibt eingesperrt. Erst nach f5, dann ...e6. [%csl Rc8] } )
 4. Bd3 { Weiß will deinen guten Läufer tauschen, denn er ist dein Vorteil. }
 4... Bxd3 { Tausch ihn: Du hast weniger Platz, und jeder Tausch macht es dir leichter. [%cal Gf5d3] [%hint Warum ist dieser Tausch gut, wenn du wenig Platz hast?] }
 ( 4... Bg6? { 5.e6 sprengt deine Stellung, weil der Lg6 die f- und g-Bauern nicht hält. Tausch auf d3. [%cal Re5e6] } )

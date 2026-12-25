@@ -6,19 +6,26 @@
 2. d4 { Weiß bekommt das ganze Zentrum geschenkt, wenn du es nicht sofort angreifst. }
 2... d5 { Genau dafür war ...c6 da: Du greifst e4 an und hast d5 gedeckt. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
 3. e5 { Weiß schließt die Mitte und nimmt Raum. Sein Schwachpunkt wird d4, die Basis der Kette. [%cal Rd4e5] }
-3... Bf5 { Jetzt oder nie: Nach ...e6 bliebe der Läufer hinter den eigenen Bauern. [%cal Gc8f5] [%hint Welche Figur würde nach ...e6 eingesperrt?] }
+3... Bf5 { Der Bauer steht auf e5, also ist f5 frei. Raus mit dem Läufer, bevor ...e6 ihn einsperrt. [%cal Gf5c2] [%hint Welche Figur würde nach ...e6 eingesperrt?] }
 ( 3... c5 { Auch gut: sofort gegen d4. Hier kommt zuerst der Läufer heraus. } )
+( 3... e6 { Spielbar, aber etwas ungenauer: Dein Läufer c8 bleibt eingesperrt. Erst nach f5, dann ...e6. [%csl Rc8] } )
 4. Nc3 { Weiß entwickelt und bereitet g4 vor. }
-4... e6 { Der Läufer ist draußen, jetzt stützt ...e6 d5. [%hint Was darf jetzt ziehen, ohne eine Figur einzusperren?] }
+4... e6 { Der Läufer ist draußen, also darf ...e6 kommen. Es stützt d5 und öffnet deinen Lf8. [%hint Was darf jetzt ziehen, ohne eine Figur einzusperren?] }
+( 4... c5?! { Zu früh: Nach 5.dxc5 versperrt dein e-Bauer dem Lf8 den Weg. Erst ...e6, dann ...c5. [%cal Rd4c5] } )
 5. Nf3 { Ohne g4 bleibt es ruhig. Die Stellung entsteht auch über 4.Sf3. }
 5... Ne7 { f6 gehört dem Bauern e5, also geht der Springer über e7 nach f5 oder g6. [%cal Ge7f5,Re5f6] [%hint Warum nicht ...Sf6, und wohin stattdessen?] }
+( 5... c5 { Auch gut: Der Hebel geht schon. Hier bringst du erst die Springer heraus und schlägst dann zu. [%cal Gc5d4] } )
+( 5... Nd7 { Auch gut: Hier ist die Reihenfolge egal, beide Springer kommen sowieso heraus. [%cal Gg8e7] } )
 6. Be2 { Weiß rochiert bald. }
 6... Nd7 { Der zweite Springer stützt den Hebel ...c5. [%cal Gd7c5] [%hint Welche Figur hilft deinem Hebel gegen d4?] }
-( 6... c5?! { 7.dxc5 gewinnt Zeit und einen Bauern. Bereite ...c5 mit ...Sd7 vor. [%cal Rd4c5] } )
+( 6... c5 { Spielbar, aber etwas ungenauer: Nach 7.dxc5 läufst du dem Bauern hinterher. Mit ...Sd7 ist c5 vorher gedeckt. [%cal Rd4c5] } )
 7. O-O { Weiß will Sh4 oder f4 spielen. }
-7... h6 { Der Läufer bekommt h7, bevor Sh4 ihn jagt. [%csl Gh7] [%hint Was braucht der Läufer, bevor Weiß ihn jagt?] }
+7... h6 { Weiß droht Sh4 gegen deinen Lf5. Jetzt bekommt er das Fluchtfeld h7, danach folgt ...c5. [%cal Rf3h4] [%csl Gh7] [%hint Was braucht der Läufer, bevor Weiß ihn jagt?] }
+( 7... c5 { Auch gut: Der Hebel geht schon. Weiß kann dann aber mit Sh4 deinen Lf5 abtauschen. [%cal Rf3h4] } )
 8. Nh4 { Weiß will den Läufer tauschen. }
 8... Bh7 { Genau dafür war ...h6 da. Du behältst den guten Läufer. [%hint Wohin weichst du aus, ohne zu tauschen?] }
+( 8... c5? { Dein Lf5 ist noch angegriffen, und 9.Sb5 droht zusätzlich Sd6+. Rette erst den Läufer. [%cal Rc3b5,Rh4f5] } )
+( 8... Bg6?! { 9.Sxg6 tauscht deinen guten Läufer doch. Auf h7 kommt kein Springer an ihn heran. [%cal Rh4g6] } )
 9. f4 { Weiß stützt e5 und plant f5 gegen e6. [%cal Rf4f5] }
 9... c5 { Jetzt der Hebel, bevor f5 kommt. Er greift die Basis d4 an. [%cal Gc5d4] [%hint Wo schlägst du zurück, bevor f5 Linien öffnet?] }
 *

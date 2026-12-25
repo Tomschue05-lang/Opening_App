@@ -48,6 +48,8 @@ class Alternative:
     uci: str
     verdict: str  # "ok" = auch gut, aber nicht diese Linie; "bad" = Fehler
     comment: str = ""
+    arrows: list[list[str]] = field(default_factory=list)  # [von, nach, art]
+    marks: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -255,7 +257,7 @@ def _parse_pgn(text: str, where: str) -> tuple[list[Move], list[Issue]]:
         for alt in node.variations[1:]:
             alt_comment, _ = _parse_comment(" ".join(alt.comments))
             verdict = "bad" if alt.nags & BAD_NAGS else "ok"
-            alts.append(Alternative(board.san(alt.move), alt.move.uci(), verdict, alt_comment))
+            alts.append(Alternative(board.san(alt.move), alt.move.uci(), verdict, alt_comment, *_shapes(alt)))
         moves.append(
             Move(
                 ply=ply,

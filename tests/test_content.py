@@ -20,7 +20,7 @@ CONTENT = Path(__file__).resolve().parents[1] / "content"
 PGN = """[Event "Test"]
 
 1. e4 d6 { Idee zu d6. [%cal Gd6e5] [%csl Ye5] [%hint Ein Bauernzug.] }
-( 1... e5 { Auch gut. } ) ( 1... f6? { Schwächt den König. } )
+( 1... e5 { Auch gut. } ) ( 1... f6? { Schwächt den König. [%cal Re8f7] } )
 2. d4 Nf6 { Greift e4 an. Tipp: Greif e4 an. } *
 """
 
@@ -40,6 +40,7 @@ def test_parse_comments_hints_shapes_alternatives():
         ("e5", "ok", "Auch gut."),
         ("f6", "bad", "Schwächt den König."),
     ]
+    assert d6.alternatives[1].arrows == [["e8", "f7", "threat"]]
     assert moves[3].hint == "Greif e4 an."
     assert moves[3].comment == "Greift e4 an."
 
