@@ -1,12 +1,11 @@
-# Design „Vereinsabend“ (25.12.2026)
+# Prototypen der Trainingsseite (Stand 25.12.2026)
 
-Prototyp der Trainingsseite, vom Nutzer als „sehr sehr gut“ bewertet und gespeichert. Noch keine der drei Varianten gewählt, nichts davon in der App.
+Eine Seite, sechs Designs, umschaltbar oben oder mit 1 bis 6. Nichts davon ist in der App.
 
-- Welt: Vereinsabend, blaues Turnierbrett, Demobrett, Schachuhr. Nur dunkel.
-- Farben: Grund #131517, Fläche #262b30, Tinte #eceff1, Felder #c3ced9 / #5580b2, Gelb #f5c518 = „hier, jetzt“, Rot #f0605a = nur Fehler.
-- Schrift: Archivo (Breite 116 % für Züge), Radius 4px, keine Pillen.
-- Varianten: Demobrett (Figur), Zugband (Zugfolge), Schachuhr (Hebel). Jede hat einen Träger der Bewegung.
-- Dauer: richtig 0,15–0,19 s, Fehler 0,28–0,38 s, geschafft ca. 1,2 s, Blättern 0,14 s. Eingabe nie gesperrt.
-- Modus „Ansehen“ (`?ansehen=1`) mit Pfeiltasten. Schlussbildschirm mit isometrischem Brett (Hairline).
+- **Favoriten des Nutzers (`favoriten.js`):** Zugband (`zugband.css`, Archivo, blaues Brett, Gelb), Linie (Schibsted Grotesk, Grautöne, Rot nur für Fehler), Spiel (Fredoka, dicke Tasten, Serie, Sterne).
+- **Neu, noch nicht bewertet (`neu.js`):** Karten, Klapptafel, Mosaik.
+- **Gemeinsam:** flaches, zweifarbiges Brett, daneben EIN Träger der Bewegung. Nur dunkel. Eingabe nie gesperrt, richtig ca. 0,2 bis 0,3 s, Fehler ca. 0,3 bis 0,6 s, geschafft ca. 1,2 s.
+- **Verworfen und gelöscht:** Demobrett, Schachuhr, Bühne, Gebiet, Holz.
+- Modus „Ansehen“ mit `?ansehen=1`, einzelnes Design mit `?v=1` bis `?v=6`.
 
 Anzeigen: `sh vorschau.sh`, dann http://127.0.0.1:8000/prototyp/index.html

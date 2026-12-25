@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Prototyp Trainingsseite</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="zugband.css" data-skin>
+<link rel="stylesheet" href="style.css" data-skin media="not all">
 <link rel="stylesheet" href="picker.css">
 </head>
 <body>
@@ -16,9 +17,13 @@
 <main id="stage"></main>
 <nav class="proto-picker" aria-label="Prototype variants" data-position="top">
   <span class="proto-picker-highlight" aria-hidden="true"></span>
-  <button class="proto-picker-item">Demobrett</button>
   <button class="proto-picker-item">Zugband</button>
-  <button class="proto-picker-item">Schachuhr</button>
+  <button class="proto-picker-item">Linie</button>
+  <button class="proto-picker-item">Spiel</button>
+  <span class="proto-picker-divider" aria-hidden="true"></span>
+  <button class="proto-picker-item">Karten</button>
+  <button class="proto-picker-item">Klapptafel</button>
+  <button class="proto-picker-item">Mosaik</button>
   <span class="proto-picker-divider" aria-hidden="true"></span>
   <button class="proto-picker-item proto-picker-replay" aria-label="Replay animation (R)">↻</button>
 </nav>

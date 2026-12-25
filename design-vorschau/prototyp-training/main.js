@@ -1,8 +1,11 @@
 import { N, TITLE, Training } from './training.js';
 import { actions, endScreen, evalBar, h, plans, sheet } from './teile.js';
-import { demobrett, schachuhr, zugband } from './varianten.js';
+import { linie, spiel, zugband } from './favoriten.js';
+import { karten, klapptafel, mosaik } from './neu.js';
 
-const variants = [demobrett, zugband, schachuhr];
+const variants = [zugband, linie, spiel, karten, klapptafel, mosaik];
+const names = ['zug', 'linie', 'spiel', 'karten', 'tafel', 'mosaik'];
+const [skinZug, skin] = document.querySelectorAll('link[data-skin]');
 const stage = document.getElementById('stage');
 const picker = document.querySelector('.proto-picker');
 const highlight = picker.querySelector('.proto-picker-highlight');
@@ -19,7 +22,7 @@ function mount(i, ply = 0) {
   clear();
   const boardEl = document.createElement('div');
   g = new Training(boardEl, ply, watch);
-  const p = { board: boardEl, ev: evalBar(), acts: actions(g, end, setWatch), plans: plans(g) };
+  const p = { board: boardEl, boardApi: g.board, ev: evalBar(), acts: actions(g, end, setWatch), plans: plans(g) };
   const v = variants[i](p);
   const render = v.render;
   v.render = (x) => { keep = x.ply; render(x); p.acts.render(); p.plans.render(); p.ev.render(x); };
@@ -37,6 +40,10 @@ function moveHighlight() {
 function setActive(i, ply) {
   if (i < 0 || i >= variants.length) return;
   current = i;
+  document.body.className = 'b-' + names[i];
+  // Zugband hat sein eigenes Stylesheet; media statt disabled, damit beide schon geladen sind.
+  skinZug.media = i ? 'not all' : 'all';
+  skin.media = i ? 'all' : 'not all';
   items.forEach((el, j) => {
     el.toggleAttribute('data-active', j === i);
     if (j === i) el.setAttribute('aria-current', 'true');
