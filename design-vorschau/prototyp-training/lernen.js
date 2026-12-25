@@ -1,5 +1,5 @@
 // Lernablauf: vor dem Zug das Ziel, nach dem Zug das Warum, an Schlüsselstellen eine Frage am Brett.
-import { FOLGE, LINIE, N, PLAN, TITLE, Training, at, de, meins, mv, nr } from './training.js';
+import { AB, FOLGE, LINIE, N, PLAN, TITLE, Training, at, de, meins, mv, nr } from './training.js';
 import { reduced } from './brett.js';
 
 /** Je Halbzug. Eigene Züge: z = Ziel, w = Warum, k = Feld, um das es geht (nie das Zielfeld verraten), n = Feld nach dem Zug. Gegner: t = was er will. a = Pfeile dazu. */
@@ -53,7 +53,7 @@ export class Lernen extends Training {
   /** Das Feld, auf das man jetzt schauen soll. */
   get key() {
     const i = this.cur - 1;
-    if (this.q || this.cur >= N) return null;
+    if (this.q || this.cur >= N || (this.anfang && !meins(AB))) return null;
     if (!this.watch && this.view === null && meins(this.ply)) return IDEE[this.ply].k;
     if (i < 0) return null;
     return IDEE[i].n ?? IDEE[i].k ?? IDEE[i].a[0]?.slice(2) ?? mv(i).to;
@@ -63,8 +63,12 @@ export class Lernen extends Training {
     const c = this.board.chess, k = this.key, p = c.get(k), t = (s) => (p?.type === 'k' && p.color === s ? [] : c.attackers(k, s));
     return { w: t('w'), s: t('b') };
   }
+  /** Hier beginnt das Üben: Der Text stellt die Variation vor, also zeigen Pfeile noch nichts. */
+  get anfang() { return this.cur === AB; }
+  /** Der Plan, der in der Endstellung gerade gezeigt wird. */
+  get plan() { return this.cur === N ? PLAN.ideen[this.planNr ?? 0] : null; }
   /** Pfeile zum letzten Zug. */
-  get idee() { return this.cur > 0 && this.cur <= N ? IDEE[this.cur - 1].a : []; }
+  get idee() { return this.cur > 0 && !this.anfang && this.cur <= N ? IDEE[this.cur - 1].a : []; }
   /** Nach der Linie: der gezeigte Zug der Fortsetzung, sonst null. */
   get folge() { return this.cur > N ? FOLGE[this.cur - N - 1] : null; }
   /** Drohung des Gegners in dieser Stellung, falls er wirklich schlagen kann. */
@@ -82,12 +86,13 @@ export class Lernen extends Training {
     b.aim(null);
     b.mark('tip', this.note?.from ? [this.note.from] : []);
     b.mark('asked', this.q ? this.q.s : []);
-    b.mark('p-green', !end ? [] : !f ? PLAN.g : meins(i) ? f.f : []);
-    b.mark('p-red', !end ? [] : !f ? PLAN.r : meins(i) ? [] : f.f);
+    const zeig = !end ? null : f ? { ...f, ich: meins(i) } : this.plan;
+    b.mark('p-green', zeig?.ich ? zeig.f : []);
+    b.mark('p-red', zeig && !zeig.ich ? zeig.f : []);
+    if (end && !f) b.mark('last', []); // sonst stünden neben dem Plan Felder, von denen niemand spricht
     b.el.classList.toggle('asking', !!this.q);
     if (this.q || this.note?.bad || this.quiet) return b.arrows([]);
-    if (f) return b.arrows(f.a.map((x) => [farbe(x.slice(0, 2)), x.slice(0, 2), x.slice(2)]));
-    if (end) return b.arrows(PLAN.a);
+    if (end) return b.arrows((zeig?.a ?? []).map((x) => [farbe(x.slice(0, 2)), x.slice(0, 2), x.slice(2)]));
     // Kräftig, was der letzte Zug will. Blass, wer sonst noch um das Feld kämpft.
     const main = this.idee, k = this.key;
     const rest = k ? Object.values(this.kampf).flat().map((s) => s + k).filter((x) => !main.includes(x)) : [];
@@ -103,20 +108,22 @@ export class Lernen extends Training {
   tour() {
     if (reduced()) return;
     const step = () => {
-      if (this.cur < N + FOLGE.length) { super.go(this.cur + 1); this.lauf = setTimeout(step, 2600); }
+      if (this.cur === N && (this.planNr ?? 0) < PLAN.ideen.length - 1) { this.planNr = (this.planNr ?? 0) + 1; this.paint(); this.lauf = setTimeout(step, 2600); }
+      else if (this.cur < N + FOLGE.length) { super.go(this.cur + 1); this.lauf = setTimeout(step, 2600); }
       else { this.quiet = true; home(); }
     };
     const home = () => {
-      if (this.cur === N + 1) this.quiet = false;
+      if (this.cur === N + 1) { this.quiet = false; this.planNr = 0; }
       super.go(this.cur - 1);
       this.lauf = this.quiet ? setTimeout(home, 150) : 0;
     };
-    this.lauf = setTimeout(step, 1900);
+    this.lauf = setTimeout(step, 2600);
   }
   pause() { clearTimeout(this.lauf); this.lauf = 0; if (this.quiet) { this.quiet = false; this.paint(); } }
-  go(n) { this.pause(); super.go(n); }
+  go(n) { this.pause(); if (this.cur !== N) this.planNr = 0; super.go(n); }
+  zeigPlan(k) { this.pause(); if (this.cur !== N) super.go(N); this.planNr = k; this.paint(); }
   settle() { this.pause(); super.settle(); }
-  restart(ply) { this.pause(); super.restart(ply); }
+  restart(ply) { this.pause(); this.planNr = 0; super.restart(ply); }
   destroy() { clearTimeout(this.lauf); super.destroy(); }
   answer(sq) {
     const f = this.q;
@@ -153,7 +160,7 @@ export class Lernen extends Training {
   }
   advance(m, dur) { this.miss = null; this.board.mark('ok', []); this.board.mark('tip', []); super.advance(m, dur); }
   // Länger als sonst, damit das Warum lesbar ist. Wer früher zieht, wartet trotzdem nie.
-  reply() { if (!this.watch) super.reply(1100); }
+  reply(wait = 1100) { if (!this.watch) super.reply(wait); }
   hint() {
     this.settle();
     if (!this.myTurn) return;
@@ -175,9 +182,9 @@ export class Lernen extends Training {
     if (this.note) return this.note;
     const i = this.cur - 1;
     if (this.cur >= N) return { head: this.watch ? 'So geht es weiter' : 'Linie geschafft', text: (this.watch ? '' : `${this.errors} Fehler, ${this.helps} Tipps. `) + PLAN.text };
-    const head = i < 0 ? TITLE : `${nr(i)} ${de(LINIE[i].san)}`;
+    const vorn = i < 0 || this.anfang, head = vorn ? TITLE : `${nr(i)} ${de(LINIE[i].san)}`;
     if (this.q) return { head: this.q.q, text: this.miss ?? 'Klick die Antwort auf dem Brett an.', ask: `Frage ${Object.keys(FRAGEN).indexOf(String(this.ply)) + 1} von ${Object.keys(FRAGEN).length}` };
-    if (this.watch || this.view !== null) return { head, text: i < 0 ? EINLEITUNG.an : (IDEE[i].t ?? IDEE[i].w) };
-    return { head, text: !meins(this.ply) ? (i < 0 ? EINLEITUNG.an : IDEE[i].w) : (i < 0 ? EINLEITUNG.vor : '') + IDEE[this.ply].z };
+    if (this.watch || this.view !== null) return { head, text: vorn ? EINLEITUNG.an : (IDEE[i].t ?? IDEE[i].w) };
+    return { head, text: !meins(this.ply) ? (vorn ? EINLEITUNG.an : IDEE[i].w) : (vorn ? EINLEITUNG.vor : '') + IDEE[this.ply].z };
   }
 }

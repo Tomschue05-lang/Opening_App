@@ -1,5 +1,5 @@
 // Gemeinsame Teile der drei Varianten: Aktionen, Pläne am Ende, das Blatt „Mehr“ und der Schlussbildschirm.
-import { FOLGE, LINIE, M, N, TITLE, de, meins, nr, opts } from './training.js';
+import { AB, FOLGE, LINIE, M, N, PLAN, TITLE, de, meins, nr, opts } from './training.js';
 import { HL, figure } from './iso.js';
 
 export function h(html) {
@@ -44,15 +44,26 @@ export function actions(g, onEnd, setWatch) {
   };
 }
 
-/** So geht es weiter: Das Brett spielt die Züge selbst vor, ein Klick zeigt einen davon. */
+/** Nach der Linie: erst die Pläne, dann die nächsten Züge. Das Brett zeigt immer nur die gewählte Zeile. */
 export function plans(g) {
-  const el = h('<div class="plans" hidden></div>');
+  const el = h('<div class="plans" hidden></div>'), plan = [], zug = [];
+  if (PLAN.ideen.length) el.append(h('<h3>Pläne</h3>'));
+  PLAN.ideen.forEach((x, k) => {
+    const b = h(`<button><i class="stein ${x.ich === meins(0) ? 'w' : 'b'}" role="img" aria-label="${x.ich ? 'Du' : 'Gegner'}"></i><span></span></button>`);
+    b.lastChild.textContent = x.text;
+    b.onclick = () => g.zeigPlan(k);
+    b.onpointerenter = () => { if (g.cur === N && (g.planNr ?? 0) !== k) g.zeigPlan(k); };
+    plan.push(b);
+    el.append(b);
+  });
+  if (FOLGE.length) el.append(h('<h3>So geht es weiter</h3>'));
   FOLGE.forEach((x, k) => {
     const b = h(`<button><b>${nr(N + k)} ${de(x.san)}</b> ${x.text}</button>`);
     b.onclick = () => g.go(g.cur === N + k + 1 ? N : N + k + 1);
+    zug.push(b);
     el.append(b);
   });
-  return { el, render() { el.hidden = g.cur < N || !FOLGE.length; [...el.children].forEach((b, k) => b.setAttribute('aria-pressed', g.cur === N + k + 1)); } };
+  return { el, render() { el.hidden = g.cur < N; plan.forEach((b, k) => b.setAttribute('aria-pressed', g.cur === N && (g.planNr ?? 0) === k)); zug.forEach((b, k) => b.setAttribute('aria-pressed', g.cur === N + k + 1)); } };
 }
 
 export function evalBar() {
@@ -78,7 +89,7 @@ export function sheet(g, { onEnd, rerender }) {
     <label><input type="checkbox" data-o="ev">Bewertung anzeigen</label>
     <label><input type="checkbox" data-o="both">Gegnerzüge selbst ziehen</label>
     <label><input type="checkbox" data-o="sound">Ton</label>
-    <div class="row"><button class="btn" data-a="flip">Brett drehen</button><button class="btn" data-a="new">Neu starten</button></div>
+    <div class="row"><button class="btn" data-a="flip">Brett drehen</button><button class="btn" data-a="new">Neu starten</button>${AB ? '<button class="btn" data-a="null">Von Zug 1</button>' : ''}</div>
     <h3>KI-Chat</h3>
     <form><input class="in" aria-label="Frage zur Stellung" placeholder="Frage zur Stellung"><button class="btn">Senden</button></form>
     <p class="ans" role="status"></p>
@@ -97,6 +108,7 @@ export function sheet(g, { onEnd, rerender }) {
   const act = {
     flip: () => { g.settle(); g.board.turn(); g.show(); },
     new: () => { close(); g.restart(); },
+    null: () => { close(); g.restart(0); },
     last: () => { close(); g.restart(N - 1); },
     end: () => { close(); onEnd(); },
   };

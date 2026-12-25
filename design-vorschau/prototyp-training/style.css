@@ -37,15 +37,15 @@ body .proto-picker[data-position='top'] { top: 7px; }
 .rim { position: absolute; inset: -8px; width: calc(100% + 16px); height: calc(100% + 16px); overflow: visible; } .rim path { fill: none; stroke: var(--ink); stroke-width: 0.4; stroke-dasharray: 16; transition: stroke-dashoffset 260ms var(--out); }
 .bw:has(.asking) .rim { opacity: 0; }
 .halo { position: absolute; inset: -8px; border: 3px solid var(--ink); pointer-events: none; }
-.linie .mark { position: absolute; left: 0; right: 24px; top: 0; transform: translateY(calc((var(--y) + 0.5) * var(--b) / 8)); transition: transform 260ms var(--out); } .mark i { position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--ink); }
+.linie .mark { position: absolute; left: 0; right: 24px; top: 0; transform: translateY(calc((var(--y) + 0.5) * var(--b) / 8)); transition: transform 260ms var(--out); } .mark > i { position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--ink); }
 .ptr { transform-origin: 100% 50%; background: var(--ink); height: 2px; top: -1px !important; bottom: auto !important; transform: translateY(calc((var(--y) + 0.5) * var(--b) / 8)) scaleX(calc(var(--n) / 8)); transition: transform 260ms var(--out); }
-.err .mark i, .err .ptr { background: var(--bad); }
-.linie .say { position: absolute; left: 28px; right: 0; top: 18px; } .linie .mark.low .say { top: auto; bottom: 20px; } .linie .plans { margin-top: 14px; } .linie .fight { margin-top: 18px; }
+.err .mark > i, .err .ptr { background: var(--bad); }
+.linie .say { position: absolute; left: 28px; right: 0; top: 18px; } .linie .mark.low .say { top: auto; bottom: 20px; } .linie .plans { margin-top: 14px; } .plans h3 { font-size: 16px; line-height: 22px; font-weight: 500; color: var(--mute); margin: 16px 0 4px; } .plans button:has(.stein) { display: flex; gap: 10px; } .plans .stein { margin-top: 6px; } .linie .fight { margin-top: 18px; }
 .linie .say.ask { left: 0; top: -1px; padding: 22px 26px 26px 28px; } .linie .mark.low .say.ask { bottom: -1px; }
 .tools { height: var(--b); display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; padding: 0 32px 0 24px; }
 .merk { list-style: none; padding: 0; width: 100%; max-width: 300px; } .merk li { position: relative; border-top: 1px solid var(--line); } .merk button { width: 100%; border: 0; background: none; padding: 11px 0; display: flex; text-align: left; color: var(--mute); font-size: 16px; line-height: 22px; min-height: 44px; } .merk button:disabled { cursor: default; }
 .merk b { width: 26px; flex: none; font-weight: 500; font-variant-numeric: tabular-nums; } .merk .done button { color: var(--ink); } .merk .done b { color: var(--mute); } .merk .now button { color: var(--ink); font-weight: 650; }
-.merk .now::before { content: ''; position: absolute; left: 0; right: -24px; top: -1px; height: 2px; background: var(--ink); } @media (hover: hover) { .merk button:not(:disabled):hover { background: var(--raise); } } .linie .acts { display: grid; grid-template-columns: 1fr 1fr; width: 148px; } .linie .btn:not(.sq) { grid-column: 1 / -1; }
+.merk .now::before { content: ''; position: absolute; left: 0; right: -24px; top: -1px; height: 2px; background: var(--ink); } @media (hover: hover) { .merk button:not(:disabled):hover { background: var(--raise); } } .linie .acts { display: grid; grid-template-columns: 1fr 1fr; width: max-content; min-width: 148px; } .linie .btn:not(.sq) { grid-column: 1 / -1; }
 
 /* 3 Kapitel: --kh Zeile, --p offene Fläche; beides steht fest, damit beim Weiterrücken nichts springt */
 .kapitel { --b: min(calc(100dvh - 92px), calc(100vw - 500px)); --kh: clamp(40px, 6.4dvh, 54px); display: grid; grid-template-columns: var(--b) 380px; gap: 48px; justify-content: center; }
@@ -78,7 +78,7 @@ body .proto-picker[data-position='top'] { top: 7px; }
   .v { --b: min(100vw, 600px) !important; height: auto; min-height: 100dvh; display: flex !important; flex-direction: column; align-items: center; gap: 0 !important; padding: 56px 0 16px; }
   .linie { --b: round(down, min(100vw - 32px, 600px), 8px) !important; padding-top: 66px; } .col { width: 100%; padding: 18px 16px 0; flex: 1; height: auto !important; display: flex; flex-direction: column; }
   .merk { display: none; } .tools { width: 100%; height: auto; order: 3; padding: 0 16px; display: block; } .linie .acts { display: flex; flex-wrap: wrap; width: auto; } .linie .btn { flex: none; } .linie .col { flex: 1; }
-  .linie .mark { position: static; transform: none; } .mark i { display: none; } .linie .say { position: static; }
+  .linie .mark { position: static; transform: none; } .mark > i { display: none; } .linie .say { position: static; }
   .linie .say.ask { margin: 0 -16px; } .kapitel .list { overflow: visible; display: flex; flex-direction: column; } .kh, .kh.after, .open { position: static; transform: none; height: auto; min-height: 40px; } .kh { flex: none; order: calc(var(--i) * 2); } .open { order: calc(var(--i) * 2 + 1); padding-bottom: 16px; } .kh.after { display: none; } .kapitel .say:not(.ask) { min-height: 0; } .linie .say.ask { margin-top: -18px; }
   .say strong { font-size: 34px; line-height: 40px; } .say.long strong { font-size: 25px; line-height: 30px; } .say > span { font-size: 18px; line-height: 25px; margin-top: 6px; }
   .btn { padding: 0 13px; } .ev { right: auto; left: 0; width: 4px; } .ev b { display: none; }

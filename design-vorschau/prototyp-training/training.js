@@ -5,6 +5,8 @@ import { LINIE as MARSHALL } from './linie.js';
 
 // Die geladene Linie. setze() tauscht alles auf einmal, wer importiert, sieht immer den aktuellen Stand.
 export let LINIE = MARSHALL, N = LINIE.length, OWN = Math.ceil(N / 2);
+/** Ab diesem Halbzug wird geübt. Davor liegen Züge, die eine frühere Variation schon gezeigt hat. */
+export let AB = 0;
 /** 0 = du spielst Weiß, 1 = Schwarz. */
 export let ICH = 0;
 export const meins = (i) => i % 2 === ICH;
@@ -19,8 +21,12 @@ export let FOLGE = [
   { san: 'Qf1', text: 'Deine Dame vertreibt die Dame auf h3.', f: ['h3'], a: ['f1h3'] },
 ];
 export let M = N + FOLGE.length;
-/** Übersicht in der Endstellung: beide Pläne auf einmal. */
-export let PLAN = { text: 'Deck f1 und f3, achte auf e3 und h2.', a: [['R', 'a8', 'e8'], ['G', 'b1', 'd2'], ['G', 'd3', 'f1']], g: ['f1', 'f3'], r: ['e3', 'h2'] };
+/** Endstellung: die Pläne beider Seiten, einer nach dem anderen. Markiert wird nur, was der Satz nennt. */
+export let PLAN = { text: 'Deck f1 und f3, achte auf e3 und h2.', ideen: [
+  { ich: true, text: 'Dein Springer deckt f1 und f3.', a: ['b1d2'], f: ['f1', 'f3'] },
+  { ich: true, text: 'Deine Dame vertreibt die Dame auf h3.', a: ['d3f1'], f: ['h3'] },
+  { ich: false, text: 'Der Turm nimmt e3 ins Visier.', a: ['a8e8'], f: ['e3'] },
+] };
 let steps = [];
 function bau() {
   steps = [];
@@ -30,10 +36,10 @@ function bau() {
 }
 bau();
 export function setze(x) {
-  ({ linie: LINIE, titel: TITLE, folge: FOLGE, plan: PLAN, ich: ICH } = x);
+  ({ linie: LINIE, titel: TITLE, folge: FOLGE, plan: PLAN, ich: ICH, ab: AB = 0 } = x);
   N = LINIE.length;
   M = N + FOLGE.length;
-  OWN = LINIE.filter((_, k) => meins(k)).length;
+  OWN = LINIE.filter((_, k) => k >= AB && meins(k)).length;
   bau();
 }
 export const at = (i) => steps[i].chess;
@@ -64,7 +70,12 @@ export class Training {
     this.board.drawCoords();
     this.board.legal = (sq) => (this.myTurn ? at(this.ply).moves({ square: sq, verbose: true }).map((m) => m.to) : []);
   }
-  start(ui) { this.ui = ui; this.show(); if (!this.done && !meins(this.ply)) this.reply(); }
+  start(ui) {
+    this.ui = ui;
+    this.show();
+    if (AB && this.cur === AB) { this.board.set(at(0)); this.board.wandle(at(AB)); this.paint(); } // die übersprungenen Züge gleiten zusammen in die Stellung
+    if (!this.done && !meins(this.ply)) this.reply(2200);
+  }
   get done() { return this.ply >= N; }
   get myTurn() { return !this.watch && !this.done && this.view === null && (opts.both || meins(this.ply)); }
   get cur() { return this.view ?? this.ply; }
@@ -150,7 +161,7 @@ export class Training {
     this.paint();
     this.board.arrows([['Y', m.from, m.to]]);
   }
-  restart(ply = 0) {
+  restart(ply = AB) {
     clearTimeout(this.timer);
     this.timer = 0;
     this.ui.stop?.();
@@ -159,6 +170,7 @@ export class Training {
     this.errors = this.helps = 0;
     this.board.mark('bad', []);
     this.show();
+    if (!this.watch && !this.done && !meins(ply)) this.reply(2200);
   }
   destroy() { clearTimeout(this.timer); this.ui.stop?.(); }
 }

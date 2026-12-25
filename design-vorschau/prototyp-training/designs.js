@@ -1,5 +1,5 @@
 // Linie und Kapitel. Was sich bewegt, erklärt etwas: das Feld, die Frage, den Stand der Geschichte.
-import { N, OWN, de, meins, mv, nr } from './training.js';
+import { AB, N, OWN, de, meins, mv, nr } from './training.js';
 import { INOUT, OUT, play, reduced } from './brett.js';
 import { kampf } from './kampf.js';
 import { isKnightMove } from './shapes.js';
@@ -72,11 +72,11 @@ export function linie(p) {
     render(g) {
       put(text, g.say);
       k.render(g);
-      point(g.q ? g.q.s[0] : (g.key ?? (g.quiet ? null : g.folge?.f[0])), g.cur >= N);
+      point(g.q ? g.q.s[0] : (g.key ?? (g.quiet ? null : (g.folge ?? g.plan)?.f[0])), g.cur >= N);
       el.classList.toggle('err', !!g.note?.bad);
       merk.render(g);
       let zahl = 0;
-      for (let i = 0; i < Math.min(g.cur, N); i++) zahl += meins(i);
+      for (let i = AB; i < Math.min(g.cur, N); i++) zahl += meins(i);
       rim.style.strokeDashoffset = OWN - zahl;
     },
     right() {},
@@ -111,7 +111,7 @@ function merke(g0) {
   const zeilen = KAPITEL.map((x, i) => {
     const e = h('<li><button><b></b><span></span></button></li>');
     e.firstChild.firstChild.textContent = i + 1;
-    e.firstChild.onclick = () => g0.go(i ? KAPITEL[i - 1].bis + (KAPITEL[i].bis === Infinity ? 0 : 1) : 1);
+    e.firstChild.onclick = () => g0.go(i ? KAPITEL[i - 1].bis + (KAPITEL[i].bis === Infinity ? 0 : 1) : AB + 1);
     el.append(e);
     return e;
   });

@@ -6,7 +6,11 @@ Wunsch des Nutzers: „erstelle jetzt ein Prototyp von Linie für die ganze Seit
 
 - `seite.js`, `seite.css`: Baum, Opening, Training, Ansehen, Konzepte, Perfektionieren, Puzzles, Gegen Maia, Analyse, Insights (Openings, Zeiten, Übung), Suche. Daten kommen lesend aus der API, gespeichert wird nichts.
 - `laden.js`: macht aus jeder der 3215 Variationen eine trainierbare Linie. Fragen, umkämpfte Felder und Kapitel sind berechnet, Merksätze der erste kurze Satz aus den Kommentaren. Von Hand geschrieben ist nur der Marshall-Angriff.
-- **Runde 2 (Rückmeldung des Nutzers):** Weiß oder Schwarz wählen dreht das Brett. Gezeigt wird nur der Pfeil des gewählten Zugs; Figur unter der Maus wählt die Zeile, ziehen darf man alles. Nach dem letzten Zug eines Openings geht es direkt ins Training. Rechts stehen immer alle Züge, links nur das Repertoire als Abkürzung ins Training.
+- **Runde 2 (Rückmeldung des Nutzers):** Weiß oder Schwarz wählen dreht das Brett. Gezeigt wird nur der Pfeil des gewählten Zugs; Figur unter der Maus wählt die Zeile, ziehen darf man alles. Rechts stehen immer alle Züge, links nur das Repertoire.
+- **Runde 5:** Ein gewähltes Opening öffnet immer seine Seite, trainiert wird erst nach „Üben“. Die Suche kennt nur Openings, schreibt den besten Treffer grau weiter (Tab übernimmt) und wächst beim Klick aus der Pille der Kopfzeile. Reiter sind gleich breite Linien, die aktive leuchtet.
+- **Übersprungene Züge:** Die erste Variation läuft ab Zug 1, jede weitere ab dort, wo sie von allen früheren abweicht (`abHalbzug`, mindestens drei eigene Züge bleiben). „Von Zug 1“ steht unter Mehr.
+- **Keine Markierung ohne Grund:** Am Ende ist immer nur ein Plan auf dem Brett, markiert sind nur Felder, die sein Satz nennt (`felder` in `laden.js`).
+- **Fallen** spielt das Brett vor: Pfeil kündigt den Zug an, dann kommt er; daneben ein Satz. Notation in Konzepten wird in Worte übersetzt (`worte`), Zugfolgen mit eigenem Aufbau (Benko, Benoni) bleiben Text.
 - **Repertoire:** Standard sind die zwei meistgespielten Openings je Farbe, änderbar über das Zahnrad. Gemerkt im `localStorage` unter `prototyp-linie`, getrennt vom Lernstand.
 - **Gelb (`--feld`)** heißt überall „schau auf dieses Feld“, Rot bleibt Fehlern vorbehalten.
 - **Suchfelder** sind Pillen, um die ein Stück Linie läuft (`pille` in `seite.js`), Wunsch des Nutzers. Kein SVG dafür: Firefox zeichnete es im Dialog nur halb. Der Nutzer nutzt Firefox, also dort prüfen.

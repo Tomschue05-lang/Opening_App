@@ -6,7 +6,7 @@ import { M, N, de, nr, opts } from './training.js';
 import { Lernen } from './lernen.js';
 import { linie, strich, tief } from './designs.js';
 import { actions, evalBar, h, plans, sheet } from './teile.js';
-import { lade } from './laden.js';
+import { felder, lade, worte, zuegeAus } from './laden.js';
 
 const stage = document.getElementById('stage'), cache = new Map();
 const hol = (p) => { if (!cache.has(p)) cache.set(p, fetch('/api/' + p).then((r) => { if (!r.ok) throw Error(r.status); return r.json(); }).catch((e) => { cache.delete(p); throw e; })); return cache.get(p); };
@@ -28,8 +28,11 @@ const merken = () => { try { localStorage.setItem(KEY, JSON.stringify({ side: fi
 let store = { variations: {}, activity: {} };
 const kann = (oid, vid) => (store.variations[`${oid}/${vid}`]?.stars ?? 0) === 3;
 const stand = (o) => o.titles.filter((t) => kann(o.id, t.id)).length;
-/** Direkt ins Training: die nächste offene Variation, ab der Stellung, die schon auf dem Brett steht. */
-const ueben = (o, ply = 0) => { location.hash = `#/t/${o.id}/${(o.titles.find((t) => !kann(o.id, t.id)) ?? o.titles[Math.floor(Math.random() * o.titles.length)]).id}/${ply}`; };
+/** Halbzug, mit dem Variation k beginnt: Die erste Variation läuft ganz, jede weitere überspringt, was eine frühere schon gezeigt hat. */
+const abHalbzug = (o, k) => {
+  const v = o.variations[k].moves, gleich = (w) => { let n = 0; while (v[n] && w[n]?.san === v[n].san) n++; return n; };
+  return Math.max(0, Math.min(v.length - 6, Math.max(0, ...o.variations.slice(0, k).map((x) => gleich(x.moves))))); // mindestens drei eigene Züge bleiben
+};
 
 /* ---------- Gerüst: links, Brett, rechts und der Faden dazwischen ---------- */
 function geruest({ zug, legal } = {}) {
@@ -114,22 +117,22 @@ async function baum(weg) {
   g.b.drawCoords();
   const hinweis = text('p', '', 'hinweis');
   hinweis.setAttribute('role', 'status');
-  /** Zug spielen. Hat der Gegner nur eine Antwort, zieht er selbst. Ist das Opening erreicht, geht es direkt ins Training. */
+  /** Zug spielen. Hat der Gegner nur eine Antwort, zieht er selbst. Ist das Opening erreicht, öffnet sich seine Seite. */
   const geh = (san) => {
     let p = [...pfad, san];
     for (;;) {
       const os = unter(p), hier = os.filter((o) => o.line.length === p.length), n = aeste(p);
-      if (hier.length === 1 && (!n.length || rep.has(hier[0].id))) return ueben(hier[0], p.length);
+      if (hier.length === 1 && (!n.length || rep.has(hier[0].id))) return void (location.hash = '#/o/' + hier[0].id);
       if (hier.length || n.length !== 1 || p.length % 2 === ich) break;
       p = [...p, n[0].san];
     }
     location.hash = '#/z/' + p.join(',');
   };
-  /** Links nur dein Repertoire, ein Klick startet das Training. Rechts stehen immer alle Züge. */
+  /** Links nur dein Repertoire, ein Klick öffnet das Opening. Rechts stehen immer alle Züge. */
   const kurzliste = () => {
     const el = h('<div class="mein"><div><h2>Dein Repertoire</h2><button>Ändern</button></div></div>');
     el.querySelector('button').onclick = repAuf;
-    el.append(...mein.map((o) => { const b = h('<button class="reihe"></button>'); b.append(text('b', o.name), text('span', `${stand(o)} von ${o.variation_count} sicher`)); b.onclick = () => ueben(o); return b; }), ...(mein.length ? [] : [text('p', 'Noch kein Opening gewählt', 'hinweis')]));
+    el.append(...mein.map((o) => { const b = h('<button class="reihe"></button>'); b.append(text('b', o.name), text('span', `${stand(o)} von ${o.variation_count} sicher`)); b.onclick = () => { location.hash = '#/o/' + o.id; }; return b; }), ...(mein.length ? [] : [text('p', 'Noch kein Opening gewählt', 'hinweis')]));
     return el;
   };
   function mal() {
@@ -146,7 +149,7 @@ async function baum(weg) {
         ? [stein(d.o.side), mitZahl(d.o.name, mehr(d.o.variation_count, 'Variation', 'Variationen'))]
         : [text('strong', `${nr(pfad.length)} ${de(d.san)}`), d.os.length === 1 ? mitZahl(d.os[0].name, mehr(d.os[0].variation_count, 'Variation', 'Variationen')) : mitZahl(name([...pfad, d.san], d.os), mehr(d.os.length, 'Opening', 'Openings'))],
       zeig: (d, e) => { g.zeig(c, m, d.z ? [[d.z.color === 'w' ? 'G' : 'R', d.z.from, d.z.to]] : []); g.faden(d.z?.to ?? m?.to, e); },
-      los: (d) => (d.o ? ueben(d.o, pfad.length) : geh(d.san)),
+      los: (d) => (d.o ? void (location.hash = '#/o/' + d.o.id) : geh(d.san)),
     });
     g.col.replaceChildren(liste.roll);
     g.zeig(c, m);
@@ -189,7 +192,7 @@ async function opening(id) {
     const ruhe = () => { g.zeig(c, m); g.faden(null); merk.textContent = weg.length ? `Nach ${zugfolge([...start, ...weg])}` : o.description.replace(/^[^:]*: /, '').replace(/^./, (x) => x.toUpperCase()); };
     ruhe();
     liste = reihen(g, da, {
-      bau: (v) => [h(`<i class="kann${kann(id, v.id) ? ' ja' : ''}" role="img" aria-label="${kann(id, v.id) ? 'sicher' : 'noch offen'}"></i>`), text('b', v.title), text('span', v === offen ? 'Als Nächstes' : `${Math.ceil(v.moves.length / 2)} Züge`)],
+      bau: (v) => [h(`<i class="kann${kann(id, v.id) ? ' ja' : ''}" role="img" aria-label="${kann(id, v.id) ? 'sicher' : 'noch offen'}"></i>`), text('b', v.title), text('span', v === offen ? 'Als Nächstes' : `${Math.ceil((v.moves.length - abHalbzug(o, gelb.indexOf(v))) / 2)} Züge`)],
       zeig: (v, e) => { const z = spiel(v.moves.map((x) => x.san)); g.zeig(z.c, z.m); g.faden(z.m.to, e); merk.textContent = v.intro; },
       los: starten,
       raus: ruhe, // sonst bliebe die Endstellung stehen und Züge auf dem Brett gingen ins Leere
@@ -205,11 +208,12 @@ async function opening(id) {
 }
 
 /* ---------- Training ---------- */
-async function training(oid, vid, watch = false, ply = 0) {
+async function training(oid, vid, watch = false) {
   const o = await hol('openings/' + oid), k = o.variations.findIndex((v) => v.id === vid), v = o.variations[k];
   filter.side = o.side;
-  lade(v);
-  const be = document.createElement('div'), g = new Lernen(be, watch ? ply : Math.min(ply, N), watch);
+  const ab = abHalbzug(o, k);
+  lade(v, ab);
+  const be = document.createElement('div'), g = new Lernen(be, ab, watch);
   const weiter = () => (location.hash = `#/t/${oid}/${o.variations[(k + 1) % o.variations.length].id}`);
   const p = { g, board: g.board, ev: evalBar(), plans: plans(g), acts: actions(g, weiter, (an) => zeige(training(oid, vid, an))) };
   const ui = linie(p), render = ui.render;
@@ -307,26 +311,86 @@ async function puzzle() {
 }
 
 /* ---------- Konzepte: Das Brett zeigt, wovon der Absatz spricht ---------- */
+/** „- Nach 1.e4 …: **6...Se5?** Antwort: **7.Da4+ Ld7 8.Dxb4** (…, Häufigkeit etwa 76 %). Warum.“ als spielbare Falle, sonst null. */
+function falle(zeile) {
+  const t = zeile.match(/^- Nach (.+?): \*\*(.+?)\*\* Antwort: \*\*(.+?)\*\* \((.*?)\)\.? ?(.*)$/);
+  if (!t) return null;
+  const c = new Chess(), vor = zuegeAus(t[1]);
+  let m = null;
+  try {
+    for (const s of vor) m = c.move(s);
+    const bilder = [{ c: new Chess(c.fen()), m }];
+    for (const s of [...zuegeAus(t[2]), ...zuegeAus(t[3])]) { const z = c.move(s); bilder.at(-1).z = z; bilder.push({ c: new Chess(c.fen()), m: z }); }
+    const f = bilder[0].z, NAME = { p: 'Bauer', n: 'Springer', b: 'Läufer', r: 'Turm', q: 'Dame', k: 'König' }, letzte = bilder.at(-1).m, beute = bilder.slice(2).filter((b) => b.m.color !== f.color && b.m.captured && b.m.captured !== 'p').at(-1)?.m.captured;
+    // Sätze, die selbst Zugfolgen aufzählen, sagt das Brett besser.
+    const satz = t[5].split(/(?<=[^\s.]{2}[.!])\s+(?=[A-ZÄÖÜ])/).filter((x) => x && !/\d\.|[KDTLS]?x[a-h]\d|\.\.\./.test(x)).map(worte)[0];
+    return {
+      bilder, titel: /[kq]/.test(f.flags) ? 'Rochade' : `${NAME[f.piece]} ${f.captured ? 'schlägt' : 'nach'} ${f.to}`,
+      warum: satz ?? (c.isCheckmate() ? 'Du setzt matt.' : beute ? `Du gewinnst ${{ n: 'einen Springer', b: 'einen Läufer', r: 'einen Turm', q: 'die Dame' }[beute]}.` : 'Danach stehst du klar besser.'),
+      oft: t[4].match(/(\d+) %/)?.[1], matt: letzte.san.endsWith('#'),
+    };
+  } catch { return null; }
+}
 async function konzepte(id) {
-  const o = await hol('openings/' + id), teile = [];
-  for (const b of o.guide) if (b.type === 'text') teile.push({ md: b.md }); else if (teile.length) (teile.at(-1).brett ? teile[teile.push({ md: '' }) - 1] : teile.at(-1)).brett = b;
+  const o = await hol('openings/' + id), teile = [], start = spiel(o.line.map((x) => x.san));
+  for (const b of o.guide) {
+    if (b.type !== 'text') { if (teile.length && !teile.at(-1).brett) teile.at(-1).brett = b; else teile.push({ md: '', brett: b }); continue; }
+    for (const md of b.md.split(/^(?=## )/m).filter((x) => x.trim())) {
+      if (!/^## Fallen/.test(md)) { teile.push({ md }); continue; }
+      const alle = md.split('\n').filter((z) => z.startsWith('- ')), gut = alle.map(falle).filter(Boolean), rest = alle.filter((z) => !falle(z));
+      if (gut.length) teile.push({ md: '## Fallen zum Bestrafen', falle: gut[0] }, ...gut.slice(1).map((f) => ({ md: '', falle: f })));
+      if (rest.length) teile.push({ md: (gut.length ? '' : '## Fallen zum Bestrafen\n') + rest.join('\n') });
+    }
+  }
   const g = geruest(), roll = h('<div class="roll lesen" tabindex="0"></div>');
   if (o.side === 'b') { g.b.flip = true; g.b.drawCoords(); }
-  const absatz = (md) => md.split(/\n+/).filter(Boolean).map((z) => { const t = z.match(/^(#+|>|-|\*)\s+(.*)/), e = text(!t ? 'p' : t[1][0] === '#' ? (t[1].length > 2 ? 'h3' : 'h2') : t[1] === '>' ? 'blockquote' : 'p', (t ? t[2] : z).replace(/[*_`]/g, '')); if (t && /[-*]/.test(t[1])) e.className = 'punkt'; return e; });
-  const stuecke = teile.map((t) => { const e = h('<section></section>'); e.append(...absatz(t.md)); if (t.brett) { e.append(text('p', t.brett.caption, 'unter')); e.onclick = () => zeig(t, e); } roll.append(e); return e; });
-  let jetzt = null;
-  const zeig = (t, e) => {
-    if (jetzt === t || !t.brett) return;
+  const absatz = (md) => md.split(/\n+/).filter(Boolean).map((z) => { const t = z.match(/^(#+|>|-|\*)\s+(.*)/), e = text(!t ? 'p' : t[1][0] === '#' ? (t[1].length > 2 ? 'h3' : 'h2') : t[1] === '>' ? 'blockquote' : 'p', worte((t ? t[2] : z).replace(/[*_`]/g, '')).replace(/^./, (x) => x.toUpperCase())); if (t && /[-*]/.test(t[1])) e.className = 'punkt'; return e; });
+  let jetzt = null, uhr = 0, schritt = 0;
+  const stuecke = teile.map((t) => {
+    const e = h('<section></section>');
+    e.append(...absatz(t.md));
+    if (t.falle) {
+      const f = t.falle, l = h('<div class="schritte"></div>');
+      l.append(...f.bilder.map((_, k) => { const b = h(`<button aria-label="Stellung ${k + 1} von ${f.bilder.length}"></button>`); b.onclick = (ev) => { ev.stopPropagation(); zeig(t, e, k); }; return b; }));
+      e.className = 'falle';
+      e.append(text('h3', f.titel), text('p', f.warum), ...(f.oft ? [text('p', `${f.oft} von 100 spielen das`, 'unter')] : []), l);
+    } else if (t.brett) e.append(text('p', worte(t.brett.caption), 'unter'));
+    e.onclick = () => zeig(t, e, 0);
+    roll.append(e);
+    return e;
+  });
+  /** Falle: Der Pfeil kündigt den nächsten Zug an, dann wird er gespielt. ab = Schritt, den man selbst gewählt hat. */
+  const spielFalle = (t, e, k, allein) => {
+    clearTimeout(uhr);
+    schritt = k;
+    const { bilder } = t.falle, b = bilder[k];
+    g.zeig(b.c, b.m, b.z ? [[b.z.color === 'w' ? 'G' : 'R', b.z.from, b.z.to]] : []);
+    g.b.mark('bad', k === 1 ? [b.m.to] : []);
+    g.faden((b.z ?? b.m).to, e);
+    e.querySelectorAll('.schritte button').forEach((x, i) => { x.classList.toggle('da', i <= k); x.toggleAttribute('aria-current', i === k); });
+    if (allein && k < bilder.length - 1 && !reduced()) uhr = setTimeout(() => spielFalle(t, e, k + 1, true), k ? 1500 : 1300);
+  };
+  const zeig = (t, e, k) => {
+    if (jetzt === t && k === undefined) return;
+    clearTimeout(uhr);
     jetzt = t;
+    g.b.mark('bad', []);
+    g.b.mark('p-green', []);
+    if (t.falle) return spielFalle(t, e, k ?? 0, !k);
+    if (!t.brett) { // ohne eigenes Brett: Grundstellung des Openings und die Felder, die der Absatz nennt
+      const f = felder(e.textContent).slice(0, 4);
+      g.zeig(start.c, null);
+      g.b.mark('p-green', f);
+      return g.faden(f[0] ?? start.m?.to, e);
+    }
     const c = new Chess(t.brett.fen), pf = [...t.brett.shapes.matchAll(/[A-Z]([a-h][1-8])([a-h][1-8])/g)].map((m) => [c.get(m[1])?.color === 'b' ? 'R' : 'G', m[1], m[2]]), l = t.brett.last_move;
     g.zeig(c, l ? { from: l[0], to: l[1] } : null, pf);
     g.faden(pf[0]?.[2] ?? l?.[1], e);
   };
-  const lies = () => { const r = roll.getBoundingClientRect(), y = roll.scrollTop + roll.clientHeight > roll.scrollHeight - 8 ? r.bottom : r.top + r.height * 0.4; let k = -1; stuecke.forEach((e, i) => { if (teile[i].brett && (k < 0 || e.getBoundingClientRect().top <= y)) k = i; }); if (k >= 0) zeig(teile[k], stuecke[k]); g.zieh(); };
+  const lies = () => { const r = roll.getBoundingClientRect(), y = r.top + r.height * 0.12; let k = 0; stuecke.forEach((e, i) => { if (e.getBoundingClientRect().top <= y) k = i; }); if (stuecke[k]) zeig(teile[k], stuecke[k]); g.zieh(); };
   roll.addEventListener('scroll', lies, { passive: true });
   g.col.append(roll);
-  const s = spiel(o.line.map((x) => x.san));
-  g.zeig(s.c, s.m);
+  g.zeig(start.c, start.m);
   const krumen = h('<p class="krumen"></p>'), a = text('a', o.name);
   a.href = '#/o/' + id;
   krumen.append(a);
@@ -335,7 +399,7 @@ async function konzepte(id) {
   const links = h('<div></div>');
   links.append(krumen, kopf('Konzepte und Pläne', 'Das Brett zeigt, wovon der Absatz spricht'), inhalt);
   g.tools.append(links, unten(knopf('Üben', () => (location.hash = `#/t/${id}/${o.variations[0].id}`), 'pri'), knopf('Zurück', `#/o/${id}`)));
-  return { ...g, da: lies, taste: (k) => { const d = { ArrowDown: 80, ArrowUp: -80 }[k]; if (d) return roll.scrollBy({ top: d }), true; if (k === 'Escape' || k === 'ArrowLeft') return (location.hash = '#/o/' + id), true; } };
+  return { ...g, da: lies, weg() { clearTimeout(uhr); g.weg(); }, taste: (k) => { const s = { ArrowRight: 1, ArrowLeft: -1 }[k]; if (s && jetzt?.falle?.bilder[schritt + s]) return zeig(jetzt, stuecke[teile.indexOf(jetzt)], schritt + s), true; const d = { ArrowDown: 80, ArrowUp: -80 }[k]; if (d) return roll.scrollBy({ top: d }), true; if (k === 'Escape' || (k === 'ArrowLeft' && !jetzt?.falle)) return (location.hash = '#/o/' + id), true; } };
 }
 
 /* ---------- Gegen Maia ---------- */
@@ -528,19 +592,53 @@ async function uebung() {
 function pille(e) { e.classList.add('pille'); e.append(h('<span class="um" aria-hidden="true"><i></i></span>')); return e; }
 const suche = document.getElementById('suche'), feld = suche.querySelector('input'), treffer = suche.querySelector('.treffer');
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const geist = suche.querySelector('.geist'), knopfSuche = document.getElementById('suchen');
+let vorschlag = '';
+/** Nur Openings. Der beste Treffer steht grau im Feld weitergeschrieben, Tab oder Pfeil rechts übernimmt ihn. */
 async function finde() {
-  const { openings } = await hol('openings'), w = norm(feld.value).split(/\s+/).filter(Boolean), da = (s) => w.every((x) => norm(s).includes(x)), out = [];
-  if (w.length) for (const o of openings) { if (da(o.name)) out.unshift([o.side, o.name, mehr(o.variation_count, 'Variation', 'Variationen'), '#/o/' + o.id]); for (const t of o.titles) if (out.length < 60 && da(`${o.name} ${t.title} ${t.book_name}`) && !da(o.name)) out.push([o.side, t.title, o.name, `#/t/${o.id}/${t.id}`]); }
-  if (!w.length) for (const o of openings) if (rep.has(o.id)) out.push([o.side, o.name, 'Repertoire', '#/o/' + o.id]);
-  treffer.replaceChildren(...out.slice(0, 9).map(([s, a, b, u]) => { const e = h('<a class="reihe"></a>'); e.href = u; e.append(stein(s), text('b', a), text('span', b)); e.onclick = () => suche.close(); return e; }), ...(w.length && !out.length ? [text('p', 'Nichts gefunden', 'hinweis')] : []));
+  const { openings } = await hol('openings'), q = norm(feld.value).trimStart(), w = q.split(/\s+/).filter(Boolean);
+  const rang = (o) => { const n = norm(o.name); return n.startsWith(q) ? 0 : n.split(/[\s-]+/).some((x) => x.startsWith(w[0])) ? 1 : 2; };
+  const da = openings.filter((o) => (w.length ? w.every((x) => norm(o.name).includes(x)) : rep.has(o.id))).sort((a, b) => (w.length ? rang(a) - rang(b) : 0) || rep.has(b.id) - rep.has(a.id) || (w.length ? a.name.length - b.name.length : b.variation_count - a.variation_count));
+  vorschlag = da[0]?.name ?? '';
+  const vorn = vorschlag && norm(vorschlag).startsWith(q) && feld.value === feld.value.trimStart();
+  geist.replaceChildren(text('i', feld.value), text('span', !vorschlag || norm(vorschlag) === q ? '' : vorn ? vorschlag.slice(feld.value.length) : `, ${vorschlag}`));
+  suche.classList.toggle('tab', !!geist.lastChild.textContent);
+  treffer.replaceChildren(...da.slice(0, 8).map((o) => { const e = h('<a class="reihe"></a>'); e.href = '#/o/' + o.id; e.append(stein(o.side), text('b', o.name), text('span', `${seite(o)}, ${rep.has(o.id) ? 'im Repertoire' : mehr(o.variation_count, 'Variation', 'Variationen')}`)); e.onclick = () => zu(); return e; }), ...(da.length ? [] : [text('p', w.length ? 'Kein Opening gefunden' : 'Schreib den Namen eines Openings', 'hinweis')]));
 }
 feld.oninput = finde;
-pille(document.getElementById('suchen'));
-pille(suche.querySelector('label'));
-const auf = () => { suche.showModal(); feld.select(); finde(); };
-document.getElementById('suchen').onclick = auf;
-suche.onclick = (e) => { if (e.target === suche) suche.close(); };
-suche.onkeydown = (e) => { const l = [feld, ...treffer.querySelectorAll('a')], i = l.indexOf(document.activeElement), d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); l[(i + d + l.length) % l.length].focus(); } else if (e.key === 'Enter' && document.activeElement === feld) treffer.querySelector('a')?.click(); };
+const suchPille = pille(suche.querySelector('label'));
+/** Das Suchfeld wächst aus der Pille in der Kopfzeile heraus und läuft beim Schließen dorthin zurück. Es ist ein einziges
+ *  Element, darum Breite und Höhe statt scale: So bleiben Rundung und Rahmen in jedem Bild scharf. */
+const KURVE = 'cubic-bezier(0.32, 0.72, 0, 1)';
+let lauf2 = [];
+const flug = (hin, dauer) => {
+  const von = knopfSuche.getBoundingClientRect(), nach = suchPille.getBoundingClientRect();
+  const klein = { width: `${von.width}px`, height: `${von.height}px`, transform: `translate(${von.left - nach.left}px, ${von.top - nach.top}px)` }, gross = { width: `${nach.width}px`, height: `${nach.height}px`, transform: 'none' };
+  const o = { duration: dauer, easing: KURVE, fill: 'both' }, dreh = (l) => (hin ? l : [...l].reverse());
+  lauf2 = [suchPille.animate(dreh([klein, gross]), o), suche.animate(dreh([{ opacity: 0 }, { opacity: 1 }]), { ...o, pseudoElement: '::backdrop' }), treffer.animate(dreh([{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }]), hin ? { ...o, delay: 120 } : { ...o, duration: 90 })];
+  return Promise.all(lauf2.map((a) => a.finished));
+};
+const still2 = () => { lauf2.forEach((a) => a.cancel()); lauf2 = []; };
+const auf = (geklickt) => {
+  still2();
+  if (!suche.open) suche.showModal();
+  feld.select();
+  finde();
+  knopfSuche.style.visibility = 'hidden'; // sie ist ja gerade unterwegs
+  if (geklickt === true && !reduced()) flug(true, 380).then(still2, () => {});
+};
+const zu = () => { if (!suche.open) return; if (reduced()) return suche.close(); still2(); flug(false, 240).then(() => suche.close(), () => {}); };
+suche.onclose = () => { still2(); knopfSuche.style.visibility = ''; };
+suche.oncancel = (e) => { e.preventDefault(); zu(); };
+knopfSuche.onclick = () => auf(true);
+suche.onclick = (e) => { if (e.target === suche) zu(); };
+suche.onkeydown = (e) => {
+  const l = [feld, ...treffer.querySelectorAll('a')], i = l.indexOf(document.activeElement), d = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+  if (e.key === 'Escape') { e.preventDefault(); return zu(); } // sonst leert Chromium erst das Feld
+  if (d) { e.preventDefault(); l[(i + d + l.length) % l.length].focus(); }
+  else if (i === 0 && geist.lastChild?.textContent && !e.shiftKey && (e.key === 'Tab' || (e.key === 'ArrowRight' && feld.selectionStart === feld.value.length))) { e.preventDefault(); feld.value = vorschlag; finde(); }
+  else if (e.key === 'Enter' && i === 0) treffer.querySelector('a')?.click();
+};
 
 /* ---------- Einstellungen und Repertoire ---------- */
 const einst = document.getElementById('einst'), repEl = document.getElementById('rep'), repFeld = repEl.querySelector('input'), repListe = repEl.querySelector('.haken');
@@ -602,13 +700,13 @@ async function zeige(p) {
   if (!reduced()) for (const e of s.el.querySelectorAll('.col, .spalten, .mitte')) e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
 }
 async function route() {
-  const [, a = '', b = '', c = '', d = ''] = decodeURIComponent(location.hash || '#/').split('/');
+  const [, a = '', b = '', c = ''] = decodeURIComponent(location.hash || '#/').split('/');
   const bereich = { '': 0, z: 0, o: 0, t: 0, k: 0, ueben: 1, start: 1, maia: 2, analyse: 2, insights: 3 }[a];
   document.querySelectorAll('.kopf nav a').forEach((x, i) => (i === bereich ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current')));
   if ((a === '' || a === 'z') && live?.weiter && live.side === filter.side) return live.weiter(b ? b.split(',') : []);
   if (a === 'start' && b === 'ueben') { const [o, v] = await zufall(); return void location.replace(`#/t/${o.id}/${v.id}`); }
   await zeige(
-    a === '' || a === 'z' ? baum(b ? b.split(',') : []) : a === 'o' ? opening(b) : a === 't' ? training(b, c, false, +d || 0) : a === 'a' ? training(b, c, true) : a === 'k' ? konzepte(b) : a === 'ueben' ? auswahl(b) : a === 'start' ? puzzle() : a === 'maia' ? maia(b) : a === 'analyse' ? analyse(b ? b.split(',') : []) : a === 'insights' ? (b === 'zeiten' ? zeiten() : b === 'uebung' ? uebung() : insights()) : Promise.reject(Error(a)),
+    a === '' || a === 'z' ? baum(b ? b.split(',') : []) : a === 'o' ? opening(b) : a === 't' ? training(b, c) : a === 'a' ? training(b, c, true) : a === 'k' ? konzepte(b) : a === 'ueben' ? auswahl(b) : a === 'start' ? puzzle() : a === 'maia' ? maia(b) : a === 'analyse' ? analyse(b ? b.split(',') : []) : a === 'insights' ? (b === 'zeiten' ? zeiten() : b === 'uebung' ? uebung() : insights()) : Promise.reject(Error(a)),
   );
 }
 addEventListener('hashchange', route);

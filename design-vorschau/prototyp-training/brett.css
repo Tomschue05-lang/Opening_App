@@ -39,3 +39,5 @@
 .b-linie .marks :is(.p-green, .d-orange) { --m: var(--feld); } .b-linie .marks .p-red { --m: var(--feld); box-shadow: inset 0 0 0 5px #111214; } .b-linie .marks .d-blue { --m: #111214; } .b-linie .marks .d-green { --m: #fff; } .b-linie .marks .d-red { --m: var(--bad); }
 .b-linie .marks :is(.ok, .asked) { background: var(--feld); } .b-linie :is(.key, .aim, .tip) { box-shadow: inset 0 0 0 5px var(--feld); }
 @media (prefers-reduced-motion: reduce) { .b-linie .ar path { animation: none !important; } }
+
+:is(.kapitel, .zug) .plans :is(h3, button:has(.stein)) { display: none; } /* die abgelösten Entwürfe zeigen nur die Züge */
