@@ -9,13 +9,19 @@
 3... e6 { Ausnahme: Hier darf ...e6 vor den Läufer, denn ...Lb4 fesselt gleich den Sc3, der e4 decken soll. [%cal Gf8b4] [%hint Wie stützt du d5 und öffnest den Königsläufer?] }
 ( 3... dxe4 { Auch gut: Nach 4.fxe4 schlägt ...e5 sofort in der Mitte zu. Hier hältst du d5 mit ...e6. } 4. fxe4 4... e5 5. Nf3 )
 4. Nc3 { Weiß stützt e4. }
-4... Bb4 { Fessle den Sc3, den Verteidiger von e4. So wird f3 zur Bremse für Weiß. [%cal Gb4c3] [%hint Welche Figur deckt e4, und kannst du sie fesseln?] }
+4... Bb4 { Jetzt steht der Sc3 da, also fesselst du ihn. Damit hält er e4 nicht mehr. [%cal Gb4c3,Gd5e4] [%hint Welche Figur deckt e4, und wie nimmst du ihr die Kraft?] }
+( 4... Ne7 { Spielbar, aber etwas ungenauer: Der Springer sperrt deinen Lf8 ein. Erst ...Lb4, dann ...Se7. [%csl Rf8] } 5. Be3 5... Nd7 6. Qd2 )
 5. Bd2 { Weiß löst die Fesselung. }
 5... Ne7 { Über e7, damit der f-Bauer frei bleibt für ...f6 oder ...f5. [%cal Gf7f6] [%hint Wie entwickelst du, ohne den f-Bauern zu blockieren?] }
+( 5... Nf6 { Spielbar, aber etwas ungenauer: 6.e5 jagt den Springer sofort. Auf e7 steht er sicher. [%cal Re4e5] } 6. e5 6... Nfd7 7. f4 )
+( 5... Ba5 { Spielbar, aber etwas ungenauer: Noch greift niemand den Läufer an. Entwickle zuerst den Springer. [%cal Gg8e7] } 6. Qe2 6... Bb6 7. O-O-O )
 6. a3 { Weiß fragt den Läufer. [%cal Ra3b4] }
 6... Ba5 { Zurückziehen statt tauschen: Der Läufer behält Wirkung und später geht er nach b6. [%hint Wohin weichst du aus und behältst die Diagonale?] }
+( 6... Bxc3 { Spielbar, aber etwas ungenauer: Weiß bekommt das Läuferpaar. Von a5 geht dein Läufer noch nach b6 gegen d4. [%csl Gb6] } 7. Bxc3 7... O-O )
+( 6... O-O?? { Dein Lb4 hängt: 7.axb4 gewinnt eine Figur. Zieh ihn zuerst zurück. [%cal Ra3b4] } 7. axb4 )
 7. Bd3 { Der Läufer deckt e4, aber d4 wird schwächer. }
-7... Bb6 { Von b6 drückt er auf d4, die weiche Stelle. [%cal Gb6d4] [%hint Welche weiße Figur ist jetzt am schwächsten gedeckt?] }
+7... Bb6 { Der Sc3 ist nicht mehr gefesselt, also sucht der Läufer ein neues Ziel: d4. [%cal Gb6d4] [%hint Welches Ziel hat dein Läufer, wenn die Fesselung vorbei ist?] }
+( 7... O-O { Auch gut: Hier ist die Reihenfolge fast egal. ...Lb6 greift aber sofort d4 an. [%cal Ga5b6] } 8. Nge2 8... Bb6 )
 8. Nge2 { Weiß deckt d4 ein weiteres Mal. }
 8... O-O { Erst rochieren, dann ...c5 oder ...e5 gegen das Zentrum. [%cal Gc6c5] [%hint Was braucht dein König, bevor du den Hebel ansetzt?] }
 *

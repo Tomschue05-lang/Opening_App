@@ -24,9 +24,11 @@
 6... e6 { Der Läufer c8 ist schon draußen, also darf ...e6 kommen und f7 abschirmen. [%cal Rc4e6] [%hint Wie sperrst du die Diagonale zu f7, ohne etwas einzusperren?] }
 ( 6... Nf6 { Auch gut: erst entwickeln. Hier schließt du zuerst mit ...e6 die Diagonale. } 7. f4 7... e6 )
 7. N1e2 { Der zweite Springer will nach f4, um deinen Lg6 oder e6 anzugreifen. }
-7... Nf6 { Entwickle weiter, dein König will bald weg aus der Mitte. [%cal Gf6e4] [%hint Welche Figur fehlt am Königsflügel noch vor der Rochade?] }
+7... Nf6 { Weiß will mit Sf4 deinen Lg6 angreifen. Du entwickelst ruhig weiter, denn auf Sf4 folgt ...Ld6. [%cal Re2f4,Gf8d6] [%hint Welche Figur fehlt am Königsflügel noch vor der Rochade?] }
+( 7... Bd6 { Auch gut: Hier ist die Reihenfolge egal. Springer und Läufer müssen beide heraus, bevor du rochierst. [%cal Gg8f6] } 8. Nf4 8... Nf6 )
 8. Nf4 { Der Sf4 greift den Lg6 an und hilft bei h4. [%cal Rf4g6] }
 8... Bd6 { Der Läufer greift den Sf4 an und macht die Rochade frei. [%cal Gd6f4] [%hint Wie antwortest du auf den Springer und machst zugleich die Rochade frei?] }
+( 8... Nbd7 { Spielbar, aber etwas ungenauer: Der Sf4 bleibt stark, und 9.h4 hilft beim Angriff. ...Ld6 greift ihn sofort an. [%cal Rh2h4] } 9. h4 9... Qa5+ 10. c3 )
 9. O-O { Weiß bereitet in Ruhe den Tausch auf g6 vor. }
 ( 9. Nxe6?? { Sieht gefährlich aus, aber Weiß bekommt für die Figur nur zwei Bauern. Dein König kommt trotzdem in Sicherheit. [%cal Rf4e6] } 9... fxe6 10. Bxe6 10... Qe7 )
 9... O-O { Kein Grund zu warten: Danach hilft der Turm, auch wenn Weiß auf g6 tauscht. [%hint Was macht deinen König sicher und bringt den Turm ins Spiel?] }

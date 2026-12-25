@@ -7,16 +7,23 @@
 2... d5 { Trotzdem: c6 stützt d5, und c4 bekommt einen Gegner. [%cal Gd5c4,Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
 3. exd5 { Weiß tauscht einmal. }
 3... cxd5 { Mit dem c-Bauern zurück. [%hint Womit nimmst du zurück?] }
+( 3... Nf6 { Auch gut: Meist kommt dieselbe Stellung heraus. Mit ...cxd5 nimmst du den Bauern gleich zurück. [%cal Gc6d5] } 4. d4 4... cxd5 5. Nf3 )
 4. cxd5 { Weiß nimmt den Bauern, hält ihn aber kaum. }
 4... Nf6 { Erst entwickeln: Den Bauern d5 holst du gleich mit dem Springer. [%cal Gf6d5] [%hint Wie holst du den Bauern, ohne die Dame zu früh zu ziehen?] }
 ( 4... Qxd5 { Auch spielbar, aber 5.Sc3 jagt deine Dame. } 5. Nc3 5... Qd8 6. Nf3 )
+( 4... e6? { Nach 5.Lb5+ Ld7 6.dxe6 hat Weiß einen Bauern mehr. Hol d5 mit dem Springer zurück. [%cal Rd5e6] } 5. Bb5+ 5... Bd7 6. dxe6 )
+( 4... Nc6?? { Der Bauer d5 schlägt den Springer: 5.dxc6. Er muss erst weg. [%cal Rd5c6] } 5. dxc6 )
 5. Nc3 { Weiß deckt d5. }
 5... Nxd5 { Jetzt hast du den Bauern zurück und stehst zentral. [%hint Wer holt den Bauern?] }
 ( 5... Qxd5?? { Der Sc3 deckt d5: 6.Sxd5 gewinnt deine Dame. Nimm mit dem Springer. [%cal Rc3d5] } 6. Nxd5 )
+( 5... Nc6?? { Noch steht der Bauer auf d5: 6.dxc6 gewinnt den Springer. Erst ...Sxd5, dann ...Sc6. [%cal Rd5c6] } 6. dxc6 )
 6. Nf3 { Weiß entwickelt. }
-6... Nc6 { Entwickeln und d4 bewachen. [%cal Gc6d4] [%hint Welche Figur kontrolliert d4?] }
+6... Nc6 { d5 ist frei, jetzt darf der Springer nach c6. Er bewacht d4, wo später der einzelne Bauer steht. [%cal Gc6d4] [%hint Welches Feld wird später zum Ziel, und wer bewacht es?] }
+( 6... Nxc3 { Auch gut: Nach 7.dxc3 Dxd1+ gibt es ein ruhiges Endspiel. Mit ...Sc6 behältst du den starken Sd5. [%csl Gd5] } 7. dxc3 7... Qxd1+ 8. Kxd1 )
+( 6... e6 { Auch gut: Hier ist die Reihenfolge egal, denn ...e6 und ...Sc6 brauchst du beide. [%cal Gb8c6] } 7. Bb5+ 7... Nc6 )
 7. Bb5 { Weiß fesselt den Sc6 an den König. }
 7... e6 { Deckt den Sd5 und öffnet den Lf8. Hier bleibt der Damenläufer zunächst hinten. [%cal Ge6d5] [%hint Wie stützt du d5 und öffnest den Königsläufer?] }
+( 7... Bg4?! { 8.Da4 greift den gefesselten Sc6 noch einmal an. Deck zuerst den Sd5 mit ...e6. [%cal Rd1a4] } 8. Qa4 8... Nf6 9. Ne5 )
 8. O-O { Weiß rochiert. }
 8... Be7 { Entwickeln und rochieren kommt vor allem. [%hint Was fehlt noch vor der Rochade?] }
 9. d4 { Weiß hat einen einzelnen d-Bauern. Das Feld d5 davor ist dein Blockadefeld. [%csl Gd5] }

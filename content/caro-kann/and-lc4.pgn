@@ -13,19 +13,27 @@
 4. Bc4 { Weiß opfert den Bauern vorerst und will schnell angreifen. }
 ( 4. Nxe4 { Das ist die Hauptlinie. Mit Lc4 lässt Weiß e4 stehen, um mit f3 schnell Linien zu öffnen. [%cal Rc3e4] } 4... Nf6 5. Nxf6+ )
 4... Nf6 { Deck e4 und entwickle, statt gierig zu sein. [%cal Gf6e4] [%hint Wie deckst du den Mehrbauern und entwickelst dabei?] }
+( 4... Bf5 { Auch gut: 5.g4 jagt aber sofort den Läufer. Mit ...Sf6 vorher deckst du g4. [%cal Rg2g4] } 5. g4 5... Bg6 6. Nge2 )
+( 4... e6? { Das sperrt deinen Läufer c8 ein, und Weiß holt e4 bequem zurück. Deck e4 mit ...Sf6. [%cal Rc3e4] } 5. Nxe4 5... Nd7 )
+( 4... Qxd4?? { Gierig: 5.Lxf7+ Kxf7 6.Dxd4 kostet deine Dame. Der Läufer räumt den Weg mit Schach frei. [%cal Rc4f7,Rd1d4] } 5. Bxf7+ 5... Kxf7 6. Qxd4 )
 5. f3 { Gambit: Weiß öffnet Linien für einen Bauern. }
 5... Bf5 { Der Läufer kommt heraus, stützt e4 und muss vor ...e6 raus. [%cal Gf5e4] [%hint Welche Figur käme nach ...e6 nicht mehr heraus?] }
 ( 5... exf3 { Auch spielbar: Du nimmst den Bauern, musst dann aber auf Weiß' schnelle Entwicklung achten. } 6. Nxf3 6... Bf5 )
+( 5... e6 { Auch gut: Dein Läufer c8 ist dann aber eingesperrt. Erst nach f5, danach ...e6. [%csl Rc8] } 6. fxe4 6... b5 )
 6. g4 { Weiß jagt den Läufer. Droht: gxf5. [%cal Rg4f5] }
 6... Bg6 { Er bleibt auf der Diagonale zu c2. [%hint Wohin weichst du aus und behältst die Diagonale?] }
 ( 6... Bxg4?? { Der Bauer f3 deckt g4: Nach 7.fxg4 hast du eine Figur zu wenig. [%cal Rf3g4] } 7. fxg4 7... Nxg4 8. Qxg4 )
+( 6... e6?? { Dein Lf5 hängt: 7.gxf5 gewinnt eine Figur. Erst der Läufer, dann ...e6. [%cal Rg4f5] } 7. gxf5 )
 7. g5 { Weiß jagt den Springer. Droht: gxf6. [%cal Rg5f6] }
 7... Nd5 { Nach d5, wo c6 ihn deckt und kein weißer Bauer ihn vertreibt. [%cal Gc6d5] [%hint Welches Feld ist gedeckt und sicher?] }
 ( 7... Nfd7? { 8.h4 rollt weiter, und dein Springer steht schlecht. Zieh ihn nach d5. [%cal Rh2h4] } 8. h4 8... exf3 9. h5 )
+( 7... e6?? { Dein Sf6 hängt: 8.gxf6 gewinnt eine Figur. Erst der Springer, dann ...e6. [%cal Rg5f6] } 8. gxf6 )
 8. Nxe4 { Weiß holt den Bauern zurück, dafür sind seine Königsflügelbauern weit vorn. }
 8... e6 { Stützt den Sd5 und öffnet den Lf8, der Läufer g6 ist schon draußen. [%hint Wie stützt du den Springer und öffnest den Königsläufer?] }
+( 8... h6 { Auch gut: Hier ist die Reihenfolge egal, denn ...e6 und ...h6 spielst du beide. [%cal Ge7e6] } 9. Ne2 9... e6 )
 9. Ne2 { Weiß will Sf4 spielen. }
 9... h6 { Greif g5 an, die vorderste weiße Bauernspitze. [%cal Gh6g5] [%hint Welcher weiße Bauer ist am weitesten vorn?] }
 10. gxh6 { Weiß öffnet die g-Linie, aber auch zu seinem eigenen König. }
 10... gxh6 { Die g-Linie ist jetzt halboffen für deinen Turm, dein König rochiert lang. [%cal Gh8g8] [%hint Welcher Turm freut sich über diesen Tausch?] }
+( 10... Rxh6? { Der Lc1 schlägt deinen Turm, denn g5 ist weg und die Diagonale offen. Nimm mit dem Bauern. [%cal Rc1h6] } 11. Bxh6 11... gxh6 )
 *

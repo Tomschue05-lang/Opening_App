@@ -7,8 +7,13 @@
 2... d5 { Gleiche Idee wie sonst: Du greifst e4 an, c6 deckt d5. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
 3. exd5 { Weiß tauscht früh, um eigene Pläne zu haben. }
 3... cxd5 { Mit dem c-Bauern, so bekommt dein Turm später die c-Linie. [%cal Ga8c8] [%hint Womit nimmst du zurück und öffnest eine Linie?] }
+( 3... Nf6? { 4.dxc6 gewinnt einen Bauern, und dein Ersatz ist zu klein. Nimm einfach zurück. [%cal Rd5c6] } 4. dxc6 4... Nxc6 5. Bb5 )
+( 3... Bg4? { 4.dxc6 gewinnt einen Bauern. Nimm erst zurück, der Läufer kommt gleich danach. [%cal Rd5c6] } 4. dxc6 4... Nxc6 5. h3 )
+( 3... Qxd5?! { 4.Sc3 jagt deine Dame, und Weiß entwickelt dabei umsonst eine Figur. Nimm mit dem Bauern. [%csl Rd5] } 4. Nc3 4... Qa5 )
 4. d4 { Weiß besetzt die Mitte und bekommt die Abtausch-Stellung. }
 4... Nc6 { Der Springer drückt auf d4, bevor du den Läufer entwickelst. [%cal Gc6d4] [%hint Welche Figur kämpft zuerst um d4?] }
+( 4... Nf6 { Auch gut: Hier ist die Reihenfolge egal. ...Sc6 greift sofort d4 an. [%cal Gb8c6] } 5. h3 5... Nc6 )
+( 4... Bg4 { Auch gut: 5.Lb5+ stört aber kurz. Mit ...Sc6 vorher ist das Schach schon geblockt. [%cal Rf1b5] } 5. Bb5+ 5... Nc6 6. c4 )
 5. Be2 { Weiß spielt vorsichtig und will rochieren. }
 5... Bg4 { Vor ...e6 heraus mit dem Läufer, er drückt auf den Sf3, der d4 deckt. [%cal Gg4f3] [%hint Wo wirkt dein Damenläufer, bevor du ...e6 spielst?] }
 ( 5... e6 { Auch gut, aber der Damenläufer bleibt dann lange hinten. } 6. O-O 6... Bd6 )
@@ -16,10 +21,14 @@
 6... e6 { Der Läufer ist draußen, ...e6 stützt d5 und öffnet den Lf8. [%hint Was darf jetzt ziehen, ohne eine Figur einzusperren?] }
 7. c3 { Weiß stützt d4 und nimmt deinem Springer b4. }
 7... Bd6 { Der Läufer kontrolliert e5 und zielt auf h2. [%cal Gd6h2] [%hint Welches Feld gibt dem Läufer die meiste Wirkung?] }
+( 7... Nge7 { Auch gut: Dann steht der Lf8 aber erst einmal eingesperrt. Darum zuerst ...Ld6, dann ...Sge7. [%csl Rf8] } 8. h3 8... Bh5 )
 8. h3 { Weiß fragt den Läufer. [%cal Rh3g4] }
 8... Bh5 { Er bleibt am Sf3, damit d4 nicht ruhig wird. [%cal Gh5f3] [%hint Wie behältst du den Druck auf den Verteidiger von d4?] }
+( 8... Bxf3 { Auch gut: Du tauschst den Verteidiger von d4. Mit ...Lh5 behältst du den Druck und beide Läufer. [%cal Gg4f3] } 9. Bxf3 9... Nf6 10. c4 10... dxc4 )
+( 8... Nge7?? { Dein Lg4 hängt: 9.hxg4 gewinnt eine Figur. Erst der Läufer, dann der Springer. [%cal Rh3g4] } 9. hxg4 )
 9. Be3 { Weiß deckt d4 mit dem Läufer. }
-9... Nge7 { Nach e7 bleibt f6 frei, und der Springer will nach f5. [%cal Ge7f5] [%hint Wie entwickelst du den Springer, ohne den f-Bauern zu verstellen?] }
+9... Nge7 { Der Ld6 ist schon draußen, also sperrst du nichts ein. Von e7 geht der Springer nach f5. [%cal Ge7f5] [%hint Wie entwickelst du den Springer, damit er f5 erreicht?] }
+( 9... Nf6 { Auch gut: natürlich entwickelt. Von e7 aus greift er aber über f5 den Le3 an. [%cal Gg8e7] } 10. Nbd2 10... O-O )
 10. Nbd2 { Weiß deckt den Sf3 ein zweites Mal. }
 10... Nf5 { Er greift den Le3 an, die beste Verteidigung von d4. [%cal Gf5e3] [%hint Welche Figur deckt d4, und wie schaltest du sie aus?] }
 *

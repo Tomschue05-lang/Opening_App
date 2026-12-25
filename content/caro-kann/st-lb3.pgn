@@ -11,12 +11,17 @@
 4... g6 { Sperrt den Weg nach f7 und greift die Dame an. [%cal Gg6h5] [%hint Wie sperrst du f7 und greifst gleichzeitig die Dame an?] }
 ( 4... Nf6?? { 5.Dxf7+ mit Schach, und dein König wandert durch die Mitte. Spiel erst ...g6. [%cal Rh5f7] } 5. Qxf7+ )
 ( 4... e6 { Auch gut: Du deckst f7 und behältst den Bauern. } 5. Nc3 5... a5 )
+( 4... Bf5?? { Das deckt f7 nicht: 5.Dxf7+ gewinnt den Bauern und dann auch den Läufer. Spiel erst ...g6. [%cal Rh5f7] } 5. Qxf7+ 5... Kd7 6. Qxf5+ )
 5. Qe2 { Die Dame weicht aus und greift e4 an. }
 5... Nf6 { Der Springer deckt e4. [%cal Gf6e4] [%hint Welche Figur deckt den Mehrbauern?] }
+( 5... Bf5 { Spielbar, aber etwas ungenauer: 6.g4 jagt den Läufer sofort zurück. Nach ...Sf6 ist g4 bewacht. [%cal Rg2g4] } 6. g4 6... Bc8 )
+( 5... Bg7 { Auch gut: 6.Sc3 greift e4 ein zweites Mal an und holt ihn zurück. Mit ...Sf6 deckst du ihn rechtzeitig. [%cal Rb1c3] [%csl Re4] } 6. Nc3 6... Nf6 7. Nxe4 )
 6. Nc3 { Weiß greift e4 ein zweites Mal an. }
 6... Bf5 { Zweite Deckung, und der Läufer ist vor ...e6 heraus. [%cal Gf5e4] [%hint Welche Figur deckt e4 und kommt dabei heraus?] }
+( 6... Bg7 { Auch gut: 7.Sxe4 holt den Bauern aber zurück. Mit ...Lf5 ist e4 zweimal gedeckt. [%cal Rc3e4] } 7. Nxe4 7... Nxe4 8. Qxe4 )
 7. f3 { Weiß will Linien öffnen. Droht: fxe4. [%cal Rf3e4] }
 7... exf3 { Nimm: Du bleibst einen Bauern vorn. [%hint Was bekommst du, wenn du annimmst?] }
+( 7... Bg7?! { 8.fxe4 holt den Bauern mit Angriff auf deinen Lf5 zurück. Nimm zuerst auf f3. [%cal Rf3e4,Re4f5] } 8. fxe4 8... Bg4 9. Qf2 )
 8. Nxf3 { Weiß hat Entwicklung, aber nicht genug. }
 8... Bg7 { Der Läufer schützt deinen König und zielt auf d4. [%cal Gg7d4] [%hint Wie schützt du den König und kontrollierst die Mitte?] }
 9. d4 { Weiß baut die Mitte auf, bleibt aber einen Bauern zurück. }

@@ -13,13 +13,16 @@
 5... c5 { d4 stützt e5: dort setzt du den Hebel an. [%cal Gc5d4] [%hint Auf welchen Bauern stützt sich e5?] }
 6. O-O { Weiß rochiert. }
 6... Nc6 { Ein zweiter Angreifer auf d4. [%cal Gc6d4] [%hint Welche Figur erhöht den Druck auf d4?] }
+( 6... cxd4?! { 7.Sxd4 greift deinen Lf5 an. Mit ...Sc6 vorher nimmst du d4 unter Feuer. [%cal Rf3d4,Rd4f5] } 7. Nxd4 7... Ne7 8. Bg5 )
 7. c3 { Weiß stützt d4. }
-7... cxd4 { Tausch: Die c-Linie öffnet sich, und d4 bleibt ein Ziel. [%cal Ga8c8] [%hint Wie löst du die Spannung und öffnest eine Linie?] }
+7... cxd4 { Jetzt erst tauschen: Weiß muss mit dem Bauern zurücknehmen, und d4 bleibt ein festes Ziel. [%cal Rc3d4,Gc6d4] [%hint Warum lohnt der Tausch erst, seit c3 gespielt ist?] }
+( 7... Nge7?! { 8.dxc5 nimmt den Bauern, und dein Lf8 kommt nicht heran. Tausch zuerst. [%cal Rd4c5] } 8. dxc5 8... Ng6 9. b4 )
 8. cxd4 { Weiß muss d4 ab jetzt immer decken. }
-8... Nge7 { f6 bewacht e5, also über e7 nach g6, c8 oder f5. [%cal Re5f6] [%hint Warum nicht ...Sf6?] }
+8... Nge7 { Auf f6 würde ihn der Bauer e5 schlagen. Also geht er über e7 weiter. [%cal Re5f6] [%hint Warum nicht ...Sf6, und wohin stattdessen?] }
 9. Nc3 { Weiß entwickelt und schaut nach b5. }
-9... Nc8 { Der Springer will nach b6 und räumt die Diagonale für den Lf8. [%cal Gc8b6] [%hint Wie kommt der Springer zum Damenflügel und macht Platz?] }
+9... Nc8 { Der Springer sperrt auf e7 deinen Lf8 ein. Darum zieht er weiter nach b6, mit Blick auf c4. [%cal Gc8b6] [%csl Yf8] [%hint Welche Figur sperrt der Se7 ein, und wohin kann er weiter?] }
 ( 9... Ng6 { Auch gut: Der Springer zielt auf den Königsflügel. } 10. Be3 10... Bb4 )
+( 9... Bg4 { Auch gut: Du greifst den Sf3 an, der d4 deckt. ...Sc8 befreit dagegen zuerst den Lf8. [%cal Gg4f3] } 10. Nh4 10... Bxe2 )
 10. Be3 { Weiß deckt d4. }
 10... Nb6 { Von b6 schaut er nach c4. [%cal Gb6c4] [%hint Wohin geht die Springerreise?] }
 *

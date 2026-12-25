@@ -8,17 +8,25 @@
 3. d4 { Ungenau: e4 bleibt ungedeckt. [%csl Re4] }
 3... dxe4 { Nimm ihn und greif gleich den Sf3 an. [%cal Ge4f3] [%hint Welcher Bauer ist ungedeckt?] }
 ( 3... e6? { Damit verschenkst du die Chance auf den Bauern e4. Nimm ihn sofort. } 4. Nbd2 4... Nf6 5. Bd3 )
+( 3... Bf5?? { Noch deckt der Bauer e4 das Feld f5: 4.exf5. Nimm ihn einfach, er ist ungedeckt. [%cal Re4f5] } 4. exf5 )
 4. Ne5 { Der Springer springt früh nach e5 und steht allein. }
 4... Nd7 { Fordert ihn heraus: Tausch hilft dir, denn du hast einen Bauern mehr. [%cal Gd7e5] [%hint Welche Figur fordert den Se5 heraus?] }
 ( 4... Nf6?! { Dann kann der Se5 bleiben, und Weiß bekommt Spiel. Fordere ihn mit ...Sd7. } 5. Bc4 5... e6 )
+( 4... Bf5? { 5.Lc4 zielt auf f7, und der Se5 hilft mit. Fordere zuerst den Springer heraus. [%cal Rf1c4,Re5f7] } 5. Bc4 5... Bg6 6. Nc3 )
+( 4... e6?! { Der starke Se5 bleibt stehen, und dein Läufer c8 ist eingesperrt. [%csl Re5,Rc8] } 5. Nc3 5... Nf6 )
 5. Nc3 { Weiß greift e4 an, gibt aber den Se5 preis. }
 5... Nxe5 { Der starke Springer verschwindet. [%hint Was tauschst du weg?] }
+( 5... e6? { 6.Sxe4 holt den Bauern zurück. Tausch zuerst den Se5, dann bleibst du vorn. [%cal Rc3e4] } 6. Nxe4 6... Nxe5 7. dxe5 )
 6. dxe5 { Jetzt droht Dxd8+. [%cal Rd1d8] }
 6... Qxd1+ { Ohne Damen zählt der Mehrbauer, und Weiß hat keinen Angriff. [%hint Welcher Tausch macht deinen Bauern wertvoll?] }
+( 6... Bf5 { Auch gut: Du behältst die Damen. Mit einem Bauern mehr ist der Tausch aber einfacher. [%cal Gd8d1] } 7. Qe2 7... h5 )
+( 6... e6? { 7.Dxd8+ Kxd8 8.Sxe4: Weiß holt den Bauern zurück, und dein König steht in der Mitte. Tausch selbst. [%cal Rd1d8] } 7. Qxd8+ 7... Kxd8 8. Nxe4 )
 7. Nxd1 { Weiß nimmt zurück. }
 7... Bf5 { Der Läufer deckt e4 und ist vor ...e6 heraus. [%cal Gf5e4] [%hint Wie deckst du den Mehrbauern?] }
+( 7... e6 { Auch gut: Dein Läufer c8 ist dann aber eingesperrt. Auf f5 deckt er sofort e4. [%csl Rc8] } 8. Be3 8... f5 )
 8. Ne3 { Weiß greift den Läufer an. Droht: Sxf5. [%cal Re3f5] }
 8... Bg6 { Er deckt e4 weiter. [%cal Gg6e4] [%hint Wohin weicht er aus und deckt e4 weiter?] }
+( 8... e6 { Auch gut: 9.Sxf5 exf5 stützt sogar deinen Bauern e4. Mit ...Lg6 behältst du den Läufer. [%cal Re3f5] } 9. Nxf5 9... exf5 10. Bc4 )
 9. Bc4 { Der Läufer zielt auf f7. }
 9... e6 { Die Diagonale ist zu, dein Bauer mehr bleibt. [%cal Ge6d5] [%hint Wie sperrst du dem Lc4 die Sicht auf f7?] }
 *

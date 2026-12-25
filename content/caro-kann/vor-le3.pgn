@@ -12,15 +12,22 @@
 4. Be3 { Weiß stützt d4 vorsorglich. Darum bringt ...c5 hier weniger. }
 4... e6 { Läufer draußen, also ...e6 und den Lf8 öffnen. [%hint Was darf jetzt ziehen, ohne eine Figur einzusperren?] }
 ( 4... Qb6 { Auch gut: Die Dame greift b2 an. } 5. Qc1 5... e6 )
+( 4... Nd7 { Auch gut: Hier ist die Reihenfolge egal, denn ...e6 und ...Sd7 brauchst du beide. [%cal Ge7e6] } 5. Nd2 5... e6 )
+( 4... f6?! { Zu früh: 5.g4 jagt deinen Läufer, und e6 ist schwach. Stütz die Mitte erst mit ...e6. [%cal Rg2g4] } 5. g4 5... Bd7 6. c4 )
 5. Nd2 { Weiß entwickelt und will mit f4 e5 festigen. }
-5... Nd7 { Der Springer bereitet den Angriff auf e5 vor. [%cal Gd7e5] [%hint Welche Figur zielt auf den Kopf der Kette?] }
+5... Nd7 { Greif e5 zuerst mit einer Figur an. Danach trifft ...f6 mit doppelter Kraft. [%cal Gd7e5,Gf7f6] [%hint Welche Figur zielt auf den Kopf der Kette?] }
+( 5... f6 { Spielbar, aber etwas ungenauer: Noch hilft keine Figur gegen e5. Erst ...Sd7, dann ...f6. [%cal Gb8d7] } 6. Ngf3 6... Nd7 )
+( 5... Bd6?? { Der Bauer e5 schlägt den Läufer. d6 gehört dir erst, wenn e5 weg ist. [%cal Re5d6] } 6. exd6 )
 6. c3 { d4 ist jetzt doppelt gedeckt, also lohnt sich ein anderes Ziel. }
 6... f6 { Ist die Basis fest, greifst du den Kopf an: e5. [%cal Gf6e5] [%hint Wenn d4 zu gut gedeckt ist, was ist dann das Ziel?] }
 ( 6... c5 { Auch gut, aber d4 ist stabil. ...f6 trifft e5 direkter. } 7. Ngf3 7... Qb6 8. Nh4 )
+( 6... Ngf6?? { Der Bauer e5 schlägt den Springer. f6 gehört dir erst, wenn e5 weg ist. [%cal Re5f6] } 7. exf6 )
 7. Ngf3 { Weiß stützt e5 mit einer zweiten Figur. }
-7... fxe5 { Tausch jetzt: Danach bekommen deine Figuren die Felder f6 und d6. [%hint Wie machst du f6 für deinen Springer frei?] }
+7... fxe5 { Solange e5 steht, sind f6 und d6 für deine Figuren gesperrt. Darum erst tauschen, dann entwickeln. [%csl Gf6,Gd6] [%hint Wie machst du f6 für deinen Springer frei?] }
+( 7... Bd6?? { Noch steht der Bauer auf e5 und schlägt den Läufer. Erst ...fxe5, dann ...Ld6. [%cal Re5d6] } 8. exd6 )
 8. Nxe5 { Weiß nimmt zurück und greift d7 an. Droht: Sxd7. [%cal Re5d7] }
-8... Ngf6 { Er deckt den Sd7 und bringt den König Richtung Rochade. [%cal Gf6d7] [%hint Wie deckst du d7 und entwickelst gleichzeitig?] }
+8... Ngf6 { Jetzt ist f6 frei. Der Springer deckt d7 und entwickelt sich dabei. [%cal Gf6d7] [%hint Wie deckst du d7 und entwickelst gleichzeitig?] }
+( 8... Bd6 { Spielbar, aber etwas ungenauer: 9.g4 Lg6 10.Sxg6 nimmt dir den guten Läufer. Mit ...Sf6 deckst du g4. [%cal Rg2g4] } 9. g4 9... Bg6 10. Nxg6 )
 9. Bd3 { Weiß bietet den Läufertausch an. }
 9... Bd6 { Der zweite Läufer drückt auf e5. [%cal Gd6e5] [%hint Welche Figur fehlt noch gegen den Se5?] }
 10. Qe2 { Die Dame stützt e5 und lässt beide Rochaden offen. }

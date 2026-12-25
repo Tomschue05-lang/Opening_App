@@ -12,19 +12,28 @@
 4. Bd3 { Weiß will deinen guten Läufer tauschen, denn er ist dein Vorteil. }
 4... Bxd3 { Tausch ihn: Du hast weniger Platz, und jeder Tausch macht es dir leichter. [%cal Gf5d3] [%hint Warum ist dieser Tausch gut, wenn du wenig Platz hast?] }
 ( 4... Bg6? { 5.e6 sprengt deine Stellung, weil der Lg6 die f- und g-Bauern nicht hält. Tausch auf d3. [%cal Re5e6] } 5. e6 5... Qc8 6. exf7+ )
+( 4... e6? { 5.Lxf5 exf5: Dein e-Bauer steht auf f5, und d5 verliert seine Stütze. Tausch selbst auf d3. [%cal Rd3f5] } 5. Bxf5 5... exf5 6. Ne2 )
+( 4... c5?? { Dein Lf5 hängt: 5.Lxf5 gewinnt eine Figur. Erst auf d3 tauschen. [%cal Rd3f5] } 5. Bxf5 )
 5. Qxd3 { Die Dame steht auf d3, der weißfeldrige Läufer ist weg. }
-5... e6 { Jetzt stützt ...e6 d5, und kein Läufer wird eingesperrt. [%hint Was kannst du tun, ohne eine Figur einzusperren?] }
+5... e6 { Dein Damenläufer ist getauscht, also sperrt ...e6 nichts ein. Es verhindert auch, dass Weiß selbst e6 spielt. [%cal Re5e6] [%hint Was kannst du tun, ohne eine Figur einzusperren?] }
+( 5... c5 { Auch gut: Nach 6.Db5+ Sc6 7.Dxc5 gibst du einen Bauern für Entwicklung. Mit ...e6 bleibt alles gedeckt. [%cal Rd3b5] [%csl Rc5] } 6. Qb5+ 6... Nc6 7. Qxc5 )
+( 5... Qb6?! { 6.e6 stört deinen Königsflügel. Spiel erst selbst ...e6. [%cal Re5e6] } 6. e6 6... fxe6 7. Nf3 )
 6. Nc3 { Weiß deckt und greift d5 an. }
 6... Qb6 { Die Dame greift b2 und d4 an, weil beide nach dem Läufertausch weniger Schutz haben. [%cal Gb6b2,Gb6d4] [%hint Welche zwei Bauern kann die Dame zugleich angreifen?] }
 ( 6... c5 { Auch gut: sofort gegen d4. Hier bereitest du es mit ...Db6 vor. } 7. Nce2 7... Nc6 )
+( 6... Ne7 { Auch gut: erst entwickeln. Mit ...Db6 hat ...c5 gleich mehr Wucht, weil die Dame d4 mit angreift. [%cal Gd8b6] } 7. Nge2 7... Qb6 )
 7. Nge2 { Weiß deckt d4 ein weiteres Mal. }
 7... c5 { Der Hebel gegen die Basis von e5, jetzt mit Druck der Dame. [%cal Gc5d4] [%hint Wo ist die Basis der weißen Kette?] }
+( 7... Ne7 { Auch gut: Hier ist die Reihenfolge fast egal. ...c5 greift an, bevor Weiß rochiert. [%cal Gc6c5] } 8. O-O 8... c5 )
 8. dxc5 { Weiß greift mit c5-b6 die Dame an. Droht: cxb6. [%cal Rc5b6] }
 8... Bxc5 { Hol den Bauern mit dem Läufer zurück, er zielt dabei auf f2. [%cal Gc5f2] [%hint Womit nimmst du zurück und zielst gleichzeitig auf f2?] }
 ( 8... Qxc5 { Spielbar, aber etwas ungenauer: 9.Le3 greift sofort deine Dame an. Mit dem Läufer entwickelst du dich. [%cal Rc1e3] } 9. Be3 )
+( 8... Ne7?? { Der Bauer c5 greift deine Dame an: 9.cxb6. Nimm ihn sofort. [%cal Rc5b6] } 9. cxb6 )
+( 8... Qc6? { Die Dame ist sicher, aber 9.b4 hält den Bauern c5 fest. Nimm ihn sofort zurück. [%cal Rb2b4] } 9. b4 9... a5 10. Nd4 )
 9. O-O { Weiß bringt den König weg von der Mitte. }
 ( 9. Nxd5?? { d5 ist gedeckt: 9...exd5, und Weiß hat nur einen Bauern für den Springer. [%cal Rc3d5,Ge6d5] } 9... exd5 )
 9... Ne7 { Der Springer will nach f5 oder c6. Von f6 würde ihn e5 schlagen. [%cal Ge7f5,Ge7c6] [%hint Warum nicht ...Sf6?] }
+( 9... Qc6 { Auch gut: Die Dame geht Sa4 vorher aus dem Weg. ...Se7 entwickelt aber eine neue Figur. [%cal Rc3a4] } 10. Nf4 10... Ne7 )
 10. Na4 { Weiß greift Dame und Läufer an. Droht: Sxb6. [%cal Ra4b6] }
 10... Qc6 { Die Dame deckt den Lc5 und greift den Sa4 an. [%cal Gc6a4,Gc6c5] [%hint Wie deckst du den Läufer und greifst den Störenfried an?] }
 *

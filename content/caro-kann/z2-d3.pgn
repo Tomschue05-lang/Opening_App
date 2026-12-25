@@ -6,20 +6,27 @@
 2. d3 { Weiß deckt e4 ruhig. Du darfst die Mitte nehmen. }
 2... d5 { Greif zu: c6 stützt d5. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
 3. Nd2 { Weiß deckt e4 und will keinen Damentausch. }
-3... e5 { Weiß greift deine Mitte nicht an, also nimm sie ganz. [%cal Ge5d4] [%hint Was darfst du, wenn Weiß nicht drückt?] }
+3... e5 { Weiß hat auf d4 verzichtet, also nimmst du dir die ganze Mitte, bevor er es sich anders überlegt. [%cal Ge5d4] [%hint Weiß greift nicht an. Wie viel Mitte kannst du nehmen?] }
+( 3... Nf6 { Spielbar, aber etwas ungenauer: 4.e5 jagt den Springer. Mit ...e5 sperrst du genau diesen Vorstoß. [%cal Re4e5] } 4. e5 4... Nfd7 5. d4 )
 4. Ngf3 { Droht: Sxe5. [%cal Rf3e5] }
 4... Bd6 { Der Läufer deckt e5 und bringt den König zur Rochade. [%cal Gd6e5] [%hint Wie deckst du e5 und entwickelst?] }
 ( 4... d4? { 5.Sxe5 nimmt den Bauern, den niemand deckt. Deck ihn mit ...Ld6. [%cal Rf3e5] } 5. Nxe5 5... Bd6 6. Nec4 )
+( 4... Nf6?! { Dein e5 hängt: 5.Sxe5. Erst decken, dann den Springer entwickeln. [%cal Rf3e5] } 5. Nxe5 5... Bc5 6. exd5 )
+( 4... Nd7 { Spielbar, aber etwas ungenauer: e5 ist gedeckt, aber der Springer versperrt deinem Läufer c8 den Weg. [%csl Rc8] } 5. d4 5... exd4 )
 5. g3 { Weiß will den Läufer nach g2 stellen. }
-5... Nf6 { Entwickeln gegen e4. [%cal Gf6e4] [%hint Welche Figur greift e4 an?] }
+5... Nf6 { e5 ist gedeckt, also kann der Springer kommen. Er greift e4 an. [%cal Gf6e4,Gd6e5] [%hint Welche Figur greift e4 an und bereitet die Rochade vor?] }
 6. Bg2 { Der Läufer wartet auf der langen Diagonale. }
 6... O-O { Erst den König sichern, bevor sich die Mitte öffnet. [%hint Was braucht dein König, bevor es losgeht?] }
+( 6... Nbd7 { Auch gut: Hier ist die Reihenfolge egal, den Springer entwickelst du sowieso. [%cal Ge8g8] } 7. O-O 7... O-O )
 7. O-O { Weiß rochiert. }
 7... Re8 { Der Turm stützt e5 und wirkt später auf der e-Linie. [%cal Ge8e5] [%hint Welcher Turm stützt deinen e-Bauern?] }
+( 7... Nbd7 { Auch gut: Hier ist die Reihenfolge egal. Turm und Springer stützen beide e5. [%cal Gf8e8] } 8. Re1 8... Re8 )
 8. Re1 { Weiß stützt e4 und will d4. }
 8... Nbd7 { Der Springer stützt e5 und will nach c5. [%cal Gd7c5] [%hint Welche Figur will nach c5?] }
+( 8... a5 { Auch gut: ...a5 brauchst du erst, wenn Weiß b4 plant. Entwickle bis dahin. [%cal Rb2b4] } 9. c3 9... Nbd7 )
 9. c3 { Weiß will b4 spielen. }
 9... a5 { Das stoppt b4 und sichert das Feld c5 für deinen Springer. [%cal Ga5b4] [%hint Wie verhinderst du b4?] }
+( 9... Nc5 { Auch gut: 10.b4 scheitert hier noch an ...Sxd3. Mit ...a5 sicherst du deinem Springer das Feld c5 aber dauerhaft. [%cal Rb2b4,Gc5d3] } 10. b4 10... Nxd3 )
 10. a4 { Weiß hält deinen a-Bauern auf, und b4 ist jetzt unmöglich. }
 10... Nc5 { Ohne b4 kann ihn niemand vertreiben. Er drückt auf e4 und d3. [%cal Gc5e4,Gc5d3] [%hint Wohin will dein Springer, nun da b4 weg ist?] }
 *

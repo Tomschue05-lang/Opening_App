@@ -10,16 +10,23 @@
 ( 3... Qxd5?? { Der Lc4 deckt d5: 4.Lxd5 gewinnt deine Dame. Nimm mit dem c-Bauern. [%cal Rc4d5] } 4. Bxd5 )
 4. Bb3 { Weiß rettet den Läufer, der dabei nur auf d5 schaut und Zeit kostet. }
 4... Nc6 { Der Springer kontrolliert d4 und e5, ehe Weiß sie besetzt. [%cal Gc6d4] [%hint Welche Figur kämpft zuerst um die Mitte?] }
+( 4... Bf5 { Auch gut: Hier ist die Reihenfolge egal, denn ...Sc6 und ...Lf5 spielst du beide. [%cal Gb8c6] } 5. d4 5... Nc6 )
+( 4... e6 { Auch gut: Dein Läufer c8 ist dann aber eingesperrt. Erst nach f5, danach ...e6. [%csl Rc8] } 5. Nf3 5... Bd6 )
 5. d4 { Weiß nimmt Raum und verhindert ...e5. }
 5... Bf5 { Vor ...e6 heraus, der Läufer bekommt die freie Diagonale. [%cal Gf5c2] [%hint Welche Figur käme nach ...e6 nicht mehr heraus?] }
+( 5... e6 { Auch gut: Dein Läufer c8 ist dann aber eingesperrt. Erst nach f5, danach ...e6. [%csl Rc8] } 6. Bf4 6... Bd6 7. Bxd6 7... Qxd6 )
 6. Nf3 { Weiß entwickelt. }
 6... e6 { Der Lb3 drückt auf d5, also stützt ...e6. [%cal Rb3d5] [%hint Welcher Bauer deckt d5 gegen den Lb3?] }
 7. O-O { Weiß rochiert. }
-7... Bd6 { Der Läufer zielt auf h2 und macht die Rochade frei. [%cal Gd6h2] [%hint Wo wirkt der Königsläufer?] }
+7... Bd6 { Erst dieser Läufer, dann der Springer nach e7: Umgekehrt würde der Springer ihn einsperren. [%cal Gg8e7] [%csl Yf8] [%hint Welche Figur muss heraus, bevor ein Springer nach e7 geht?] }
+( 7... Nge7 { Spielbar, aber etwas ungenauer: Der Springer sperrt deinen Lf8 ein. Erst ...Ld6, dann ...Sge7. [%csl Rf8] } 8. c4 8... dxc4 9. Bxc4 )
 8. c3 { Weiß stützt d4. }
-8... Nge7 { Nach e7 bleibt f6 frei, den brauchst du gleich für ...e5. [%cal Gf7f6] [%hint Wie entwickelst du, sodass der f-Bauer frei bleibt?] }
+8... Nge7 { Der Ld6 ist schon draußen. Über e7 bleibt dein f-Bauer frei, der später mit ...f6 den Vorstoß ...e5 stützt. [%cal Gf7f6,Ge6e5] [%hint Wie entwickelst du den Springer, ohne den f-Bauern zu blockieren?] }
+( 8... Qc7 { Auch gut: Hier ist die Reihenfolge egal, denn ...Sge7 und ...Dc7 spielst du beide. [%cal Gg8e7] } 9. Bg5 9... Nge7 )
+( 8... f6?! { Zu früh: 9.Sh4 greift deinen Lf5 an, und e6 ist schwach. Entwickle erst fertig. [%cal Rf3h4] } 9. Nh4 9... Nge7 10. Re1 )
 9. Bg5 { Der Läufer fesselt den Se7 an die Dame. }
 9... Qc7 { Die Dame geht aus der Fesselung und bleibt auf der c-Linie. [%hint Wie löst du die Fesselung, ohne Schwächen zu machen?] }
+( 9... f6 { Auch gut: Du vertreibst den Läufer sofort. ...Dc7 löst die Fesselung, ohne e6 zu schwächen. [%cal Gf6g5] } 10. Be3 10... O-O )
 10. Bh4 { Weiß will über g3 deinen Ld6 tauschen. }
 10... f6 { Jetzt ...e5 vorbereiten: f6 stützt ...e5 und nimmt den weißen Figuren e5 und g5. [%cal Gf6e5,Gf6g5] [%hint Welcher Bauer bereitet ...e5 vor?] }
 *

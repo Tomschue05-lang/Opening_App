@@ -7,19 +7,25 @@
 2... d5 { Gleiche Idee wie sonst: Du greifst e4 an, c6 deckt d5. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
 3. e5 { Weiß schiebt vor, ohne d4 zu spielen. }
 3... Bf5 { Wie im Vorstoß: Erst der Läufer, dann ...e6. [%cal Gf5c2] [%hint Welche Figur würde nach ...e6 eingesperrt?] }
+( 3... e6?! { Dein Läufer c8 ist dann eingesperrt. Erst nach f5, danach ...e6. [%csl Rc8] } 4. d4 4... c5 )
+( 3... c5 { Auch gut: sofort gegen d4. Hier kommt zuerst der Läufer heraus, wie immer im Vorstoß. [%csl Gc2] } 4. d4 4... cxd4 )
 4. d4 { Die normale Vorstoßstellung entsteht. }
 4... e6 { Der Läufer ist draußen, jetzt stützt ...e6 d5. [%hint Was darf jetzt ziehen, ohne eine Figur einzusperren?] }
 5. Bd3 { Weiß bietet den Tausch an. }
 5... Bxd3 { Du hast weniger Platz, jeder Tausch macht es dir leichter. [%hint Warum hilft dir dieser Tausch?] }
+( 5... c5? { Dein Lf5 hängt an einem Bauern: 6.Lxf5 exf5 zerreißt deine Mitte. Tausch zuerst auf d3. [%cal Rd3f5] } 6. Bxf5 6... exf5 7. O-O )
 6. Qxd3 { Weiß nimmt zurück. Jetzt greifst du die Basis an. }
 6... c5 { d4 stützt e5: Genau dort ziehst du den Hebel. [%cal Gc5d4] [%hint Auf welchen Bauern stützt sich e5?] }
 ( 6... Qa5+ { Auch gut: Nach 7.Ld2 Da6 tauschst du die Damen, oder Weiß weicht aus. [%cal Ga6d3] } 7. Bd2 7... Qa6 8. Qxa6 8... Nxa6 )
 7. c3 { Weiß stützt d4. }
 7... Nc6 { Ein zweiter Angreifer auf d4, damit Weiß nicht nur c3 braucht. [%cal Gc6d4] [%hint Welche Figur verstärkt den Druck auf d4?] }
+( 7... cxd4 { Auch gut: Aber c5 läuft nicht weg. Hol erst eine Figur dazu, dann hat der Tausch mehr Wirkung. [%cal Gb8c6] } 8. cxd4 8... Bb4+ 9. Nc3 )
 8. O-O { Weiß rochiert. }
-8... Rc8 { Der Turm kommt auf die c-Linie, die bald aufgeht. [%cal Gc8c2] [%hint Welche Linie öffnet sich beim Tausch auf d4?] }
+8... Rc8 { Erst der Turm, dann der Tausch: So gehört dir die c-Linie in dem Moment, in dem sie aufgeht. [%cal Gc8c1] [%hint Welche Linie geht nach dem Tausch auf d4 auf?] }
+( 8... cxd4 { Auch gut: Hier ist die Reihenfolge egal, denn der Turm kommt so oder so nach c8. [%cal Ga8c8] } 9. Be3 9... Rc8 )
 9. Be3 { Weiß deckt d4 erneut. Droht: dxc5. [%cal Rd4c5] }
 9... cxd4 { Jetzt tauschen: Die c-Linie geht auf, und dein Turm steht schon dort. [%cal Gc8c1] [%hint Wie öffnest du die Linie für deinen Turm?] }
+( 9... Nge7?! { 10.dxc5 gewinnt einen Bauern, denn dein Lf8 kommt nicht mehr heran. Tausch zuerst. [%cal Rd4c5] } 10. dxc5 10... Ng6 11. Bd4 )
 10. cxd4 { Weiß nimmt zurück, d4 muss gedeckt bleiben. }
 10... Nge7 { Von hier geht der Springer nach f5 gegen d4. [%cal Ge7f5] [%hint Welche Figur fehlt noch gegen d4?] }
 *

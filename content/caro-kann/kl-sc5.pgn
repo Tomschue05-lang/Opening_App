@@ -16,15 +16,20 @@
 ( 4... Nd7 { Auch gut: Das ist die Karpow-Linie. Dort bereitest du ...Sgf6 vor, hier kommt zuerst der Läufer heraus. [%cal Gd7f6] } 5. Nf3 5... Ngf6 )
 ( 4... e6?! { Das sperrt deinen Läufer c8 ein. Erst geht er nach f5, danach darf ...e6 kommen. [%csl Rc8] } 5. Nf3 5... Nd7 )
 5. Nc5 { Weiß weicht der Theorie aus und zielt auf b7. }
-5... b6 { Vertreib ihn sofort. Schlägt er auf b7, sperrst du ihn mit ...Dd7 ein. [%cal Gb6c5] [%hint Wie verjagst du den Eindringling, bevor er Ärger macht?] }
+5... b6 { b7 hängt, also geh vor und greif den Springer dabei an. Auf 6.Sb7 fängt ihn ...Dc7. [%cal Rc5b7,Gb6c5] [%hint Wie verjagst du den Eindringling, bevor er Ärger macht?] }
 ( 5... e5 { Auch gut: Nimmt Weiß b7, holst du nach ...Db6 den d4-Bauern. } 6. Nxb7 6... Qb6 )
+( 5... e6 { Auch gut: Nach 6.Sxb7 Db6 greifst du den Springer an und bekommst Spiel für den Bauern. [%cal Rc5b7] } 6. Nxb7 6... Qb6 7. Nc5 7... Bxc5 )
+( 5... Nf6 { Spielbar, aber etwas ungenauer: b7 hängt. Mit ...b6 rettest du den Bauern und gewinnst ein Tempo. [%cal Rc5b7] } 6. Nxb7 6... Qc7 )
 6. Nb3 { Der Springer steht auf b3 abseits und hat Weiß Zeit gekostet. }
 6... e6 { Dein Läufer ist draußen, also darf ...e6 kommen und d5 stützen. [%hint Was darfst du jetzt, weil der Damenläufer schon draußen ist?] }
+( 6... Nf6 { Auch gut: Hier ist die Reihenfolge egal, denn ...e6 und ...Sf6 brauchst du beide. [%cal Ge7e6] } 7. Nf3 7... e6 )
 7. Nf3 { Weiß entwickelt und will sich bequem aufstellen. }
 7... Nf6 { Entwickle, bevor du ...c5 spielst, sonst stört dich ein Schach auf b5. [%cal Gf6e4] [%hint Warum ist ...c5 noch zu früh?] }
 ( 7... c5?? { 8.Lb5+ zwingt deinen König, und du kommst nicht mehr zur Rochade. Entwickle erst. [%cal Rf1b5] } 8. Bb5+ )
+( 7... Bd6 { Auch gut: Hier ist die Reihenfolge egal. Nur ...c5 muss warten, bis du entwickelt bist. [%cal Gg8f6] } 8. g3 8... Nf6 )
 8. g3 { Der Läufer kommt auf die lange Diagonale und zielt auf c6 und d5. }
 8... Nbd7 { Der Springer stützt den Hebel ...c5, den du vorbereitest. [%cal Gd7c5] [%hint Welche Figur bereitet deinen Hebel vor?] }
+( 8... Bd6 { Auch gut: Hier ist die Reihenfolge egal. Beide Züge führen zur Rochade und dann zu ...c5. [%cal Gb8d7] } 9. Bg2 9... Nbd7 )
 9. Bg2 { Der Läufer wirkt noch nicht, weil der Sf3 im Weg steht. }
 9... Bd6 { Der Läufer kommt aktiv heraus und macht die Rochade frei. [%cal Gd6h2] [%hint Welches Feld ist aktiv und räumt für die Rochade?] }
 10. O-O { Weiß hat die Entwicklung fertig, aber keinen Angriff. }

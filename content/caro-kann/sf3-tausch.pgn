@@ -7,16 +7,25 @@
 2... d5 { Gleiche Idee wie sonst: Du greifst e4 an, c6 deckt d5. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
 3. exd5 { Weiß tauscht früh, um eigene Pläne zu haben. }
 3... cxd5 { Mit dem c-Bauern, so bekommt dein Turm später die c-Linie. [%cal Ga8c8] [%hint Womit nimmst du zurück und öffnest eine Linie?] }
+( 3... Nf6? { 4.dxc6 gewinnt einen Bauern, und dein Ersatz ist zu klein. Nimm einfach zurück. [%cal Rd5c6] } 4. dxc6 4... Nxc6 5. Bb5 )
+( 3... Bg4? { 4.dxc6 gewinnt einen Bauern. Nimm erst zurück, der Läufer kommt gleich danach. [%cal Rd5c6] } 4. dxc6 4... Nxc6 5. h3 )
+( 3... Qxd5?! { 4.Sc3 jagt deine Dame, und Weiß entwickelt dabei umsonst eine Figur. Nimm mit dem Bauern. [%csl Rd5] } 4. Nc3 4... Qa5 )
 4. d4 { Weiß besetzt die Mitte und bekommt die Abtausch-Stellung. }
 4... Nc6 { Der Springer drückt auf d4, bevor du den Läufer entwickelst. [%cal Gc6d4] [%hint Welche Figur kämpft zuerst um d4?] }
-( 4... Bg4 )
+( 4... Bg4 { Auch gut: 5.Lb5+ stört aber kurz. Mit ...Sc6 vorher ist das Schach schon geblockt. [%cal Rf1b5] } 5. Bb5+ 5... Nc6 6. c4 )
+( 4... Nf6 { Auch gut: Hier ist die Reihenfolge egal. ...Sc6 greift sofort d4 an. [%cal Gb8c6] } 5. h3 5... Nc6 )
 5. Bb5 { Weiß fesselt den Sc6 an den König. }
 5... Bg4 { Die Gegenfesselung: Der Sf3 steht vor der Dame. [%cal Gg4d1] [%hint Wie antwortest du auf eine Fesselung mit einer eigenen?] }
+( 5... e6 { Auch gut: Dein Läufer c8 ist dann aber eingesperrt. Erst nach g4, danach ...e6. [%csl Rc8] } 6. Bf4 6... Bd6 7. Bxd6 7... Qxd6 )
+( 5... Nf6 { Auch gut: 6.Se5 greift dann den gefesselten Sc6 an. ...Lg4 bremst genau diesen Sprung. [%cal Rf3e5] [%csl Rc6] } 6. Ne5 6... Bd7 7. Nxd7 7... Qxd7 )
 6. O-O { Weiß rochiert. Jetzt öffne deinem Lf8 den Weg. }
 6... e6 { Der Läufer ist draußen, ...e6 öffnet den Lf8 und stützt d5. [%cal Ge6d5] [%hint Was darf jetzt ziehen, ohne eine Figur einzusperren?] }
+( 6... Nf6 { Auch gut: Hier ist die Reihenfolge egal, denn ...e6 und ...Sf6 brauchst du beide. [%cal Ge7e6] } 7. h3 7... e6 )
+( 6... Bxf3 { Auch gut: Noch zwingt dich niemand. Warte auf h3, dann hat Weiß dafür einen Zug verbraucht. [%cal Rh2h3] } 7. Qxf3 7... a6 )
 7. h3 { Weiß fragt den Läufer. [%cal Rh3g4] }
 7... Bxf3 { Tausch den Sf3: Er deckt d4, und du gibst Weiß keine Zeit für g4. [%cal Gf3d1] [%hint Welche Figur deckt d4, und kannst du sie nehmen?] }
 ( 7... Bh5 { Auch gut: die Fesselung halten. Hier tauschst du sofort. } 8. Bf4 8... Qf6 )
+( 7... Nf6?? { Dein Lg4 hängt: 8.hxg4 gewinnt eine Figur. Kümmere dich zuerst um den Läufer. [%cal Rh3g4] } 8. hxg4 )
 8. Qxf3 { Die Dame nimmt zurück. }
 8... Nf6 { Deckt d5 und bereitet die Rochade vor. [%cal Gf6d5] [%hint Welche Figur deckt d5 und räumt die Rochade frei?] }
 9. Bg5 { Weiß fesselt den Sf6 an die Dame. }

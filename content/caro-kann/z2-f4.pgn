@@ -7,20 +7,28 @@
 2... d5 { Greif die Mitte an, c6 stützt den Bauern. [%cal Gd5e4] [%hint Wie nutzt du ...c6?] }
 3. e5 { Weiß schließt die Mitte. }
 3... Bf5 { Wie im Vorstoß: Läufer vor ...e6. [%cal Gf5c2] [%hint Welche Figur käme nach ...e6 nicht mehr heraus?] }
+( 3... c5 { Auch gut: Aber dein Läufer soll vor ...e6 heraus. Der Hebel ...c5 läuft dir nicht weg. [%cal Gc8f5] } 4. d4 4... cxd4 5. Nd2 )
+( 3... e6 { Spielbar, aber etwas ungenauer: Dein Läufer c8 ist dann eingesperrt. Erst nach f5, danach ...e6. [%csl Rc8] } 4. c3 4... Nh6 )
 4. Nf3 { Weiß entwickelt und plant d4. }
 4... e6 { Der Läufer ist draußen, jetzt stützt ...e6 d5. [%hint Was darf jetzt ziehen, ohne eine Figur einzusperren?] }
+( 4... c5 { Auch gut: 5.Lb5+ stört aber kurz. Mit ...e6 ist dein Lf8 bereit, auf c5 zurückzunehmen. [%cal Rf1b5] } 5. Bb5+ 5... Nd7 6. Be2 )
 5. d4 { Weiß stützt e5. Die Basis ist d4. }
 5... c5 { Wieder die Basis angreifen: d4 stützt e5. [%cal Gc5d4] [%hint Auf welchen Bauern stützt sich e5?] }
+( 5... Qb6 { Auch gut: 6.c4 gibt Weiß aber Spiel in der Mitte. ...c5 greift zuerst d4 an. [%cal Rc2c4] } 6. c4 6... Bb4+ 7. Kf2 )
 6. c3 { Weiß deckt d4. }
 6... Nc6 { Ein zweiter Angreifer auf d4. [%cal Gc6d4] [%hint Welche Figur erhöht den Druck auf d4?] }
+( 6... Qb6 { Auch gut: Die Dame kommt besser, wenn der weiße Damenläufer b2 verlassen hat. Entwickle bis dahin. [%cal Rc1e3] } 7. Bd3 7... Nh6 )
 7. Be3 { Weiß deckt d4, lässt aber b2 allein. Droht: dxc5. [%cal Rd4c5] }
-7... Qb6 { Die Dame trifft b2 und d4: beides, was Weiß gerade vernachlässigt hat. [%cal Gb6b2,Gb6d4] [%hint Welche zwei Schwächen kann deine Dame zugleich angreifen?] }
+7... Qb6 { Jetzt ist der richtige Moment: Der Läufer hat c1 verlassen, und b2 steht ohne Schutz. [%cal Gb6b2,Gb6d4] [%hint Was deckte der Läufer, bevor er nach e3 ging?] }
+( 7... Nh6? { 8.dxc5 nimmt den Bauern, und der Le3 hält ihn fest. Greif zuerst b2 und d4 an. [%cal Rd4c5] } 8. dxc5 8... Be7 9. Bb5 )
 8. Qd2 { Weiß deckt b2 mit der Dame. }
 8... Nh6 { Auf e7 stünde er dem Lf8 im Weg, also geht er über h6 nach g4. [%cal Gh6g4] [%hint Wie bringst du den Springer gegen den Le3, ohne den Lf8 zu verstellen?] }
 ( 8... Nge7? { 9.dxc5 greift die Dame an, und c5 ist schwer zurückzuholen. Zieh nach h6. [%cal Rd4c5] } 9. dxc5 9... Qc7 10. Na3 )
+( 8... Qxb2?? { Noch deckt die Dame d2 den Bauern: 9.Dxb2. Du musst warten, bis sie wegzieht. [%cal Rd2b2] } 9. Qxb2 )
 9. Bd3 { Ein Fehler: Die Dame verlässt gleich die Deckung von b2. }
-9... Bxd3 { Erst den Läufer weg, dann fällt b2. [%cal Gf5d3] [%hint Was muss zuerst weg, damit die Dame b2 verlässt?] }
+9... Bxd3 { Der Tausch lockt die Dame nach d3. Dann deckt sie b2 nicht mehr. [%cal Gf5d3] [%csl Yb2] [%hint Wie lockst du die Dame von b2 weg?] }
 ( 9... Ng4?? { 10.dxc5 löst die Spannung, und du verlierst den Vorteil. Tausch auf d3. [%cal Rd4c5] } 10. dxc5 )
+( 9... Qxb2?? { Noch deckt die Dame d2 den Bauern: 10.Dxb2. Erst muss sie nach d3 gelockt werden. [%cal Rd2b2] } 10. Qxb2 )
 10. Qxd3 { Die Dame nimmt und lässt b2 im Stich. }
 10... Qxb2 { Die Dame greift auch a1 an, und der Turm ist nicht zu retten. [%cal Gb2a1] [%hint Welcher Bauer steht jetzt ohne Deckung?] }
 *

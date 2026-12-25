@@ -7,21 +7,30 @@
 2... d5 { Greif die Mitte an, denn die Dame steht im Weg der eigenen Entwicklung. [%cal Gd5e4] [%hint Wie nutzt du die früh gezogene Dame?] }
 3. exd5 { Weiß tauscht. }
 3... cxd5 { Die c-Linie wird halboffen. [%cal Ga8c8] [%hint Womit nimmst du zurück und öffnest eine Linie?] }
+( 3... Qxd5?! { Nach dem Damentausch ist alles ruhig. Behalte die Damen, denn die weiße steht schlecht. [%cal Rf3d5] } 4. Nc3 4... Qxf3 )
+( 3... Bf5?? { Die Dame f3 schlägt den Läufer: 4.Dxf5. Sie bewacht die ganze f-Linie. [%cal Rf3f5] } 4. Qxf5 )
 4. Nc3 { Weiß greift d5 doppelt an. Droht: Dxd5. [%cal Rf3d5] }
 4... Nf6 { Die zweite Deckung: Dame und Springer halten d5. [%cal Gf6d5] [%hint Wie deckst du d5 ein zweites Mal und entwickelst?] }
+( 4... Bf5?? { Noch bewacht die Dame f5: 5.Dxf5. Erst wenn sie weg ist, kommt der Läufer dorthin. [%cal Rf3f5] } 5. Qxf5 )
+( 4... Nc6?! { Dein d5 hängt: 5.Dxd5. Deck ihn zuerst mit ...Sf6. [%cal Rf3d5] } 5. Qxd5 5... Bd7 6. Nf3 )
 5. d3 { Zu langsam: Jetzt darfst du die Dame jagen. [%csl Rc2] }
-5... Nc6 { Droht ...Sd4 mit Angriff auf Dame und c2. [%cal Gc6d4] [%hint Wie drohst du zwei Dinge auf einmal?] }
+5... Nc6 { d5 ist gedeckt, also greif an: ...Sd4 droht gegen Dame und c2. Die Dame muss f3 verlassen. [%cal Gc6d4] [%hint Mit welchem Springer drohst du einen Doppelangriff?] }
+( 5... Bf5?? { Noch steht die Dame auf f3: 6.Dxf5. Vertreib sie erst mit ...Sc6. [%cal Rf3f5] } 6. Qxf5 )
+( 5... e6? { Zu ruhig, und dein Läufer c8 ist eingesperrt. Nutze lieber die schlechte weiße Dame aus. [%cal Gb8c6] } 6. d4 6... Nc6 )
 6. Qg3 { Die Dame flüchtet und zielt auf g7. }
-6... Bf5 { Mit Entwicklung auf d3 und c2 zielen. [%cal Gf5c2] [%hint Welche Figur entwickelst du gegen c2?] }
+6... Bf5 { Die Dame bewacht f5 nicht mehr. Jetzt kommt der Läufer heraus und zielt auf c2. [%cal Gf5c2] [%hint Welches Feld hat die Dame gerade freigegeben?] }
 ( 6... Nd4 { Auch gut: sofort c2 angreifen. } 7. Kd1 7... g6 8. Nf3 )
+( 6... e6? { Das sperrt deinen Läufer c8 ein. Gerade ist f5 frei geworden, also nutze es sofort. [%cal Gc8f5] } 7. Nf3 7... h6 )
 7. Nf3 { Weiß entwickelt und will rochieren. }
 7... e6 { Stützt d5 und öffnet den Lf8, der Damenläufer steht schon draußen. [%hint Wie deckst du d5 und öffnest den Königsläufer?] }
+( 7... Rc8 { Spielbar, aber etwas ungenauer: Dein König steht noch in der Mitte. Öffne zuerst dem Lf8 den Weg. [%cal Ge7e6] } 8. Be2 8... e6 9. O-O )
 8. Bd2 { Weiß will Sb5 spielen. Droht: Sb5. [%cal Rc3b5] }
 8... Bd6 { Greif die Dame zuerst an, bevor Sb5 kommt. [%cal Gd6g3] [%hint Welche Figur greift die Dame an und entwickelt dabei?] }
 ( 8... Nb4? { 9.Tc1 deckt c2, und der Springer steht im Weg. Greif die Dame mit ...Ld6 an. } 9. Rc1 9... a6 10. Nd4 )
 9. Qh4 { Die Dame flieht erneut und kostet Zeit. }
 ( 9. Qxg7? { Die Dame verläuft sich: ...Tg8 und ...Lf8 jagen sie, dann greift ...d4 Dame und Springer zugleich an. [%cal Gh8g8] } 9... Rg8 10. Qh6 10... Bf8 11. Qe3 11... d4 )
 9... O-O { Deine Figuren sind draußen, der König geht jetzt weg. [%hint Was braucht dein König, bevor du den Damenflügel angreifst?] }
+( 9... Rc8?! { 10.Sb5 greift deinen Ld6 an, und dein König ist noch nicht sicher. Rochiere zuerst. [%cal Rc3b5] [%csl Rd6] } 10. Nb5 10... Be7 11. Qa4 )
 10. Be2 { Weiß will rochieren. }
 10... Rc8 { Der Turm kommt auf die halboffene c-Linie gegen c3. [%cal Gc8c3] [%hint Welche Linie ist nach dem Tausch auf d5 offen?] }
 *
