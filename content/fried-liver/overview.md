@@ -1,133 +1,183 @@
-> Lc4 und Sg5 greifen f7 an. Nimmt Schwarz auf d5 mit dem Springer, opferst du auf f7 und jagst den König.
+> Läufer und Springer greifen f7 an, bevor Schwarz rochiert. Er kann nur mit ...d5 sperren. Nimmt er danach mit dem Springer auf d5, holst du seinen König mit einem Opfer in die Mitte.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Nxd5 6.Nxf7 Kxf7 7.Qf3+ Ke6 8.Nc3
+pfeile: [%cal Gf3d5,Gc4d5,Gc3d5]
+text: Dame, Läufer und Springer greifen d5 an. Der Springer dort ist gefesselt, denn dahinter steht der König e6.
+```
 
 ## 1. Zwei Angreifer auf f7
-f7 deckt nur der König. Lc4 und Sg5 greifen es zu zweit an, bevor Schwarz rochiert.
+Der Springer f6 versperrt der schwarzen Dame den Blick auf g5. Darum darf dein Springer dorthin.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5
 pfeile: [%cal Gg5f7,Gc4f7]
-text: Zwei Angreifer, ein Verteidiger.
+text: Springer und Läufer greifen f7 an. Dort deckt nur der König.
 ```
 
-## 2. Der Sperrzug ...d5
-Decken reicht nicht. Nur ...d5 verstellt deinem Läufer den Weg, deshalb entscheidet, wie Schwarz danach zurücknimmt.
+### Was wäre, wenn Schwarz dich mit ...h6 vertreibt?
+Du gehst nicht zurück, sondern schlägst zu.
 
 ```brett
-züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5
-pfeile: [%cal Gd5c6,Rc6a5]
-text: Du hältst die Diagonale zu und greifst den Sc6 an.
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 h6 5.Nxf7
+pfeile: [%cal Gf7d8,Gf7h8]
+text: Der Springer greift Dame und Turm an. Der König darf ihn nicht nehmen, weil der Läufer c4 ihn deckt.
 ```
 
-## 3. Nach ...Sxd5: der König muss nach vorn
-Sxf7 holt den König auf die Diagonale. Df3+ greift den gefesselten Sd5 an, und nur ...Ke6 hält ihn.
+## 2. Schwarz sperrt mit ...d5
+f7 lässt sich nicht gut decken. Also stellt Schwarz einen Bauern in die Diagonale und greift zugleich deinen Läufer an.
 
 ```brett
-züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Nxd5 6.Nxf7 Kxf7 7.Qf3+ Ke6 8.Nc3
-pfeile: [%cal Gc3d5,Gc4d5,Gf3d5]
-text: Drei Figuren greifen den Springer an, den die Fesselung festhält.
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5
+pfeile: [%cal Rd5c4,Ge4d5]
+text: d5 greift den Läufer c4 an. Nimm mit dem Bauern, denn der Läufer soll auf seiner Diagonale bleiben.
 ```
 
-## 4. Die Mitte öffnen
-Erst der König, dann d4. Wer in der Mitte steht, leidet unter offenen Linien.
-
-```brett
-züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Nxd5 6.Nxf7 Kxf7 7.Qf3+ Ke6 8.Nc3 Nb4 9.O-O c6 10.d4
-pfeile: [%cal Gd4e5,Gc1f4]
-text: d4 greift e5 an und befreit den Lc1.
-```
-
-## 5. Nach ...Sa5: Bauer gegen Tempo
-Schwarz gibt einen Bauern, um deine Figuren zu jagen. Lb5+, nimm ihn und sichere Läufer und Springer.
-
-```brett
-züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Na5 6.Bb5+ c6 7.dxc6 bxc6 8.Be2 h6 9.Nf3 e4 10.Ne5
-pfeile: [%cal Ge5f7,Ge5c6]
-text: Der Springer weicht nach vorn aus, nicht an den Rand.
-```
-
-## 6. Der Traxler zielt auf f2
-Schwarz lässt f7 hängen. Lxf7+ kommt mit Schach, danach sicherst du f2 und behältst den Mehrbauern.
-
-```brett
-züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 Bc5 5.Bxf7+ Ke7 6.Bc4 Rf8 7.O-O
-pfeile: [%cal Rc5f2,Gf1f2]
-text: Nach der Rochade deckt der Turm f2.
-```
-
-## Was wäre, wenn du mit dem Läufer auf d5 nimmst?
-Dann verschwindet dein Angreifer, und der Sg5 hängt nach ...Sxd5 6.exd5 Dxg5.
+### Was wäre, wenn du mit dem Läufer auf d5 nimmst?
+Dann tauscht Schwarz, und seine Dame sieht plötzlich g5.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.Bxd5 Nxd5 6.exd5
 pfeile: [%cal Rd8g5]
-text: Der Sg5 ist ungedeckt.
+text: Mit dem Tausch ist f6 frei geworden. Die Dame schlägt deinen ungedeckten Springer g5.
 ```
 
-## Was wäre, wenn du zu früh a3 spielst?
-Nach 9.a3 kommt ...Sxc2+ mit Schach, und dein Turm hängt.
+## 3. Den König herausholen
+Nimmt Schwarz mit dem Springer auf d5, ist f6 leer und dein Springer g5 hängt. Darum opferst du ihn auf f7, und die Dame folgt mit Schach.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Nxd5 6.Nxf7 Kxf7 7.Qf3+
+pfeile: [%cal Gf3f7,Gf3d5]
+text: Die Dame gibt Schach auf f7 und greift den Springer d5 an. Halten kann ihn nur noch der König von e6 aus.
+```
+
+### Was wäre, wenn du jetzt a3 spielst?
+Schwarz deckt d5 oft mit dem Springer von b4 aus. Ihn mit a3 zu vertreiben, geht nach hinten los.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Nxd5 6.Nxf7 Kxf7 7.Qf3+ Ke6 8.Nc3 Nb4 9.a3
-pfeile: [%cal Rb4c2]
-text: Erst rochieren, dann a3.
+pfeile: [%cal Rb4c2] [%csl Ya1]
+text: Der Springer schlägt c2 mit Schach und greift danach den Turm a1 an. Rochiere zuerst, dann fehlt das Schach.
 ```
 
-## Was wäre, wenn du die Damen tauschst?
-Im Fried Liver fehlt dir eine Figur. Ohne Damen ist der Angriff weg.
+## 4. Die Mitte öffnen
+Der schwarze König steht vor seinen Figuren. Du rochierst und spielst d4, damit deine Figuren an ihn herankommen.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Nxd5 6.Nxf7 Kxf7 7.Qf3+ Ke6 8.Nc3 Nb4 9.O-O c6 10.d4
+pfeile: [%cal Gd4e5] [%csl Yc1]
+text: d4 greift e5 an. Zugleich bekommt der Läufer auf c1 freie Bahn.
+```
+
+### Was wäre, wenn du die Damen tauschst?
+Du hast eine Figur geopfert. Ohne Damen ist der schwarze König in der Mitte nicht mehr in Gefahr.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Nxd5 6.Nxf7 Kxf7 7.Qf3+ Ke6 8.Nc3 Nb4 9.O-O c6 10.d4 Qf6 11.Qxf6+
 pfeile: [%cal Rg7f6,Re6f6]
-text: Weiche mit De2 oder Dd1 aus.
+text: Schwarz nimmt auf f6 zurück und behält die Mehrfigur. Zieh die Dame lieber nach e2 oder d1.
 ```
 
 ## Welcher Plan wann?
-- **5...Sxd5:** Sxf7, Df3+, Sc3, rochieren, d4.
-- **5...Sa5:** Lb5+, den Bauern nehmen, Le2 und Se5.
-- **5...Sd4 oder ...b5:** c3 oder Lf1, g2 gedeckt halten.
-- **4...Lc5:** Lxf7+, Läufer zurück, f2 sichern.
-- **4...Sxe4:** Lxf7+, dann d4.
-- **4...h6, ...d6 oder ...Le7:** Sxf7 gewinnt Material.
+Schau, was Schwarz nach deinem Angriff auf f7 tut: Nimmt er auf d5, jagt er deinen Läufer, oder greift er selbst an?
+### Sein König läuft zurück
+Nach dem Damenschach gibt er den Springer d5 her. Du nimmst ihn mit dem Läufer.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Nxd5 6.Nxf7 Kxf7 7.Qf3+ Ke8 8.Bxd5
+pfeile: [%cal Gd5f7,Gf3f7]
+text: Du hast die Figur zurück und einen Bauern mehr. Zugleich droht die Dame Matt auf f7.
+```
+
+### Sein Springer geht nach a5
+Das ist die beste Antwort. Du gibst Schach auf b5 und nimmst einen Bauern mit.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Na5 6.Bb5+ c6
+pfeile: [%cal Rc6b5,Gd5c6]
+text: c6 greift den Läufer b5 an. Du schlägst zuerst auf c6 und ziehst den Läufer danach zurück.
+```
+
+### Er stößt mit ...b5 vor
+Der Läufer geht ganz zurück. Das sieht seltsam aus, ist aber stärker als sofort auf b5 zu nehmen.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 b5 6.Bf1
+pfeile: [%cal Gf1g2,Gf1b5]
+text: Von f1 aus deckt der Läufer g2 gegen die schwarze Dame und greift weiter b5 an.
+```
+
+### Er greift mit ...Lc5 selbst f2 an
+Nimm f7 mit dem Läufer, denn das kommt mit Schach. Zieh ihn dann zurück und rochiere.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 Bc5 5.Bxf7+ Ke7 6.Bc4 Rf8 7.O-O
+pfeile: [%cal Rc5f2,Gf1f2]
+text: Der Läufer c5 zielt auf f2, dein Turm deckt mit. Du hast einen Bauern mehr und sein König steht auf e7.
+```
 
 ## Bauernstruktur und Hebel
-**d4** öffnet die Mitte gegen den König, **f4** greift e5 nach, **c3** vertreibt einen Springer von d4. Schwarz kontert mit ...c6 und ...e4.
+Der Bauer e5 schützt den König in der Mitte. Nach d4 ist f4 dein zweiter Hebel gegen ihn.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Nxd5 6.Nxf7 Kxf7 7.Qf3+ Ke6 8.Nc3 Nb4 9.O-O c6 10.d4 Qf6 11.Qe2 Bd6 12.a3 Na6 13.f4
-pfeile: [%cal Gf4e5,Gd4e5]
-text: Zwei Bauern greifen e5 an.
+pfeile: [%cal Gd4e5,Gf4e5]
+text: Zwei Bauern greifen e5 an. Fällt er, haben deine Figuren freie Linien zum König.
 ```
 
-## Was der Gegner will
-Schwarz will Damen tauschen, die Mitte geschlossen halten oder mit Tempo gegen deinen Sg5 und Lc4 spielen.
+## Was Schwarz will
+Er gibt einen Bauern, damit jeder seiner Züge eine deiner Figuren angreift.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Na5 6.Bb5+ c6 7.dxc6 bxc6 8.Be2 h6
-pfeile: [%cal Rh6g5,Ra5c4]
-text: Jeder Zug greift eine deiner Figuren an.
+pfeile: [%cal Rh6g5,Re5e4]
+text: h6 vertreibt den Springer g5. Geht er nach f3, folgt e4 mit dem nächsten Angriff.
 ```
 
 ## Stärken
-- Fast jede falsche Antwort verliert sofort Material oder den König.
-- Die Züge kommen in fester Reihenfolge und lassen sich gut merken.
-- Auch gegen die beste Antwort behältst du einen Bauern.
+Weil der schwarze König früh herauskommt, stehen oft König und Dame in einer Linie.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 Nxe4 5.Bxf7+ Ke7 6.d4 Nxg5 7.Bxg5+
+pfeile: [%cal Gg5e7,Gg5d8]
+text: Der Läufer gibt dem König e7 Schach. Zieht er weg, fällt dahinter die Dame d8.
+```
 
 ## Schwächen
-- Nach 5...Sa5 hat Schwarz für den Bauern die Initiative, du musst dich zuerst verteidigen.
-- Du ziehst den Springer früh zweimal und entwickelst langsamer.
-- Im Fried Liver hast du eine Figur weniger. Ohne Damen bleibt davon nichts.
+Nach dem Springerzug an den Rand hast du zwar einen Bauern mehr, aber kaum etwas entwickelt.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Na5 6.Bb5+ c6 7.dxc6 bxc6 8.Be2 h6 9.Nf3 e4
+pfeile: [%cal Re4f3] [%csl Yb1,Yc1]
+text: e4 greift den Springer f3 an, er muss zum vierten Mal ziehen. Auf b1 und c1 hat sich noch nichts bewegt.
+```
 
 ## Langfristige Chancen
-- Der Mehrbauer am Damenflügel zählt im Endspiel, wenn die Initiative vorbei ist.
-- Nach ...bxc6 bleiben a7 und c6 schwach.
+Überstehst du den Druck, zählen dein Mehrbauer und die schwache schwarze Struktur.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Na5 6.Bb5+ c6 7.dxc6 bxc6 8.Be2 h6 9.Nf3 e4 10.Ne5 Bd6 11.d4 exd3 12.Nxd3
+pfeile: [%csl Ya7,Yc6]
+text: Die Bauern a7 und c6 haben keinen Nachbarn, der sie decken kann. Im Endspiel sind sie deine Ziele.
+```
 
 ## Risiken
-- Tausche nach dem Opfer nicht auf f6 die Damen.
-- Ziehe nach 7...Ke6 8.Sc3 Sb4 nicht 9.a3: ...Sxc2+ kommt mit Schach.
-- Rochiere in der Fritz-Variante, bevor du d3 spielst. Sonst fällt g2.
+Setzt Schwarz den Springer nach d4, taucht seine Dame auf g5 auf. Dein Läufer hat f1 verlassen, und g2 ist offen.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Nd4 6.c3 b5 7.Bf1 Nxd5 8.cxd4 Qxg5 9.Bxb5+ Kd8 10.d3
+pfeile: [%cal Rg5g2] [%csl Yh1]
+text: Mit d3 greifst du die Dame g5 an, aber sie schlägt g2 und greift den Turm h1 an. Rochiere vorher.
+```
 
 ## Praxis statt Engine
-Die Engine sieht nach 5...Sa5 Ausgleich. Bis 1800 Elo spielt das aber nur etwa jeder Fünfte. Rund zwei Drittel nehmen auf d5, und dann stehst du besser und hast den leichteren Angriff.
+Stockfish sieht nach dem Springerzug nach a5 Ausgleich. Rund zwei Drittel der Spieler bis 1500 Elo nehmen aber auf d5, und dann stehst du etwa einen Bauern besser.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Nxd5 6.Nxf7 Kxf7 7.Qf3+ Ke6 8.Nc3 Nd4 9.Bxd5+ Ke7 10.Qf7+ Kd6 11.Ne4#
+pfeile: [%cal Ge4d6] [%csl Yd5]
+text: So schnell kann es gehen: Der Springer setzt den König d6 matt, der Läufer d5 und die Dame nehmen ihm die Fluchtfelder.
+```
 
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:

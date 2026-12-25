@@ -1,66 +1,183 @@
-> Das Halbslawische ist fest und trotzdem angriffslustig. Du stützt d5 doppelt und drohst immer, mit ...dxc4 und ...b5 einen Bauern zu behalten.
-
-## Die Idee
-Mit ...c6 und ...e6 steht deine Mitte sicher. Der Läufer c8 ist erst eingesperrt, dafür kommt er später mit ...b5, ...Lb7 und ...c5 stark ins Spiel. Nimm auf c4, wenn der weiße Läufer schon gezogen hat oder wenn Weiß c4 nicht deckt.
+> ...c6 und ...e6 machen d5 fest. Dafür wartet der Läufer c8. Schlägst du im richtigen Moment auf c4, kommt er mit ...b5 und ...c5 über b7 stark ins Spiel.
 
 ```brett
 züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 e6 5.e3 Nbd7 6.Bd3 dxc4 7.Bxc4 b5 8.Bd3 Bb7
-pfeile: [%cal Gc6c5,Gb5b4]
-text: Der Meraner Aufbau: Du wartest auf ...c5, dann wird der Läufer b7 stark.
+pfeile: [%cal Ga7a6,Gc6c5] [%csl Yb7]
+text: Auf b7 steht der Läufer noch hinter c6. Erst sichert a6 den Bauern b5, dann öffnet c5 die Diagonale.
 ```
 
-## Welche Antwort, welcher Plan
-- **5.e3 mit Ld3:** ...dxc4, ...b5, ...Lb7, ...a6 und ...c5.
-- **5.e3 mit Dc2:** ...Ld6, Rochade, ...dxc4 mit ...b5, dann ...e5.
-- **5.Lg5:** ...h6. Nach Lh4 nimmst du c4, nach Lxf6 bekommst du das Läuferpaar.
-- **5.Lf4, 5.g3 oder 5.Dc2:** ...dxc4 mit ...b5.
-- **3.Sc3 e6 4.Sf3:** ...dxc4, die Noteboom-Variante.
-- **3.Sc3 e6 4.e4:** nehmen, dann ...Lb4+ und ...Dxd4.
+## 1. Mach d5 fest
+Weiß greift d5 mit c4 und dem Springer c3 an. Du antwortest mit zwei Bauern.
 
-## Bauernhebel
-- **...c5** befreit dich im Meraner, bevor Weiß e5 spielt.
-- **...e5** befreit dich nach Dc2 und nach Lxf6.
-- **...b5** gewinnt Tempo oder deckt c4.
-- **...b4** vertreibt den Springer c3 und damit den Schutz von e4.
-- Weiß hofft auf **e4** und **e5**.
+```brett
+züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 e6
+pfeile: [%cal Gc6d5,Ge6d5]
+text: Zwei Bauern stützen d5. Egal wer dort schlägt, du kannst mit einem Bauern zurücknehmen.
+```
 
-## Wohin die Figuren gehören
-- **Königsspringer** nach **f6**, nach e5 weiter nach **d5**.
-- **Damenspringer** nach **d7**.
-- **Damenläufer** nach **b7**, nach cxd5 auch nach **f5**.
-- **Königsläufer** nach **d6**, zur Fesselung nach **b4**, nach ...g5 nach **g7**.
+### Warum sperrst du den Läufer c8 ein?
+Weil er hier einen anderen Weg nimmt als im normalen Slawisch.
+
+```brett
+züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 e6 5.e3 Nbd7
+pfeile: [%csl Yc8,Yb7]
+text: Der Bauer e6 versperrt dem Läufer c8 den Weg. Sein Feld wird b7, sobald dein b-Bauer gezogen hat.
+```
+
+## 2. Schlag erst, wenn der Läufer gezogen hat
+d5 steht fest, also kannst du abwarten. Zieht der weiße Läufer nach d3, nimmst du auf c4.
+
+```brett
+züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 e6 5.e3 Nbd7 6.Bd3 dxc4
+pfeile: [%cal Rd3c4]
+text: Der Läufer muss gleich noch einmal ziehen, um c4 zu holen. So gewinnst du einen Zug.
+```
+
+### Was wäre, wenn du einen Zug früher nimmst?
+Dann schenkst du Weiß genau diesen Zug.
+
+```brett
+züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 e6 5.e3 dxc4 6.Bxc4
+pfeile: [%csl Yf1,Yc4]
+text: Der Läufer kommt in einem Zug von f1 nach c4. Weiß ist schneller fertig als nötig.
+```
+
+## 3. Vertreibe ihn mit ...b5
+Der Läufer steht auf c4, und c6 stützt schon b5. Darum gewinnst du den nächsten Zug.
+
+```brett
+züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 e6 5.e3 Nbd7 6.Bd3 dxc4 7.Bxc4 b5
+pfeile: [%cal Gb5c4,Gc6b5]
+text: b5 greift den Läufer an, c6 deckt den Bauern. Zugleich wird b7 frei.
+```
+
+## 4. Befreie dich mit ...c5
+Steht der Läufer auf b7 und dein Bauer auf a6, ist alles bereit. Jetzt räumst du mit ...c5 die Diagonale und greifst d4 an.
+
+```brett
+züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 e6 5.e3 Nbd7 6.Bd3 dxc4 7.Bxc4 b5 8.Bd3 Bb7 9.O-O a6 10.e4 c5
+pfeile: [%cal Gc5d4,Gb7e4]
+text: Der Bauer greift d4 an. Weil er c6 verlassen hat, sieht dein Läufer bis nach e4.
+```
+
+### Was wäre, wenn du dir Zeit lässt?
+Dann schiebt Weiß nach e5 und erdrückt dich.
+
+```brett
+züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 e6 5.e3 Nbd7 6.Bd3 dxc4 7.Bxc4 b5 8.Bd3 Bb7 9.O-O a6 10.e4 Be7 11.e5
+pfeile: [%cal Re5f6] [%csl Yb7]
+text: Der Bauer vertreibt deinen Springer f6. Der Läufer auf b7 bleibt hinter c6 eingesperrt.
+```
+
+### Was wäre, wenn du ...a6 auslässt?
+Dann hängt b5, sobald der Bauer c6 vorzieht.
+
+```brett
+züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 e6 5.e3 Nbd7 6.Bd3 dxc4 7.Bxc4 b5 8.Bd3 Bb7 9.O-O c5
+pfeile: [%cal Rd3b5,Rc3b5]
+text: Läufer und Springer greifen b5 an, und kein Bauer deckt ihn mehr. Darum kommt a6 zuerst.
+```
+
+## Welcher Plan wann?
+Schau, ob Weiß c4 noch decken kann. Steht sein Läufer nicht bereit, nimmst du den Bauern.
+### Er wartet mit der Dame auf c2
+Dann entwickelst du dich, rochierst und befreist dich mit ...e5 statt ...c5.
+
+```brett
+züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 e6 5.e3 Nbd7 6.Qc2 Bd6 7.Bd3 O-O 8.O-O dxc4 9.Bxc4 b5 10.Be2 Bb7 11.e4 e5
+pfeile: [%cal Ge5d4] [%csl Yd6,Yd7]
+text: Läufer d6 und Springer d7 stützen e5. Der Bauer greift d4 an.
+```
+
+### Er stellt den Läufer nach g5 und zieht ihn nach h4
+Dann nimmst du c4 und behältst den Bauern.
+
+```brett
+züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 e6 5.Bg5 h6 6.Bh4 dxc4 7.e4 g5 8.Bg3 b5
+pfeile: [%cal Gb5c4] [%csl Yg3]
+text: g5 hat den Läufer nach g3 vertrieben. In dieser Zeit deckt b5 deinen Mehrbauern c4.
+```
+
+### Er schlägt auf f6
+Dann hast du das Läuferpaar und öffnest die Stellung mit ...e5.
+
+```brett
+züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 e6 5.Bg5 h6 6.Bxf6 Qxf6 7.e3 Nd7 8.Bd3 dxc4 9.Bxc4 g6 10.O-O Bg7
+pfeile: [%cal Ge6e5] [%csl Yg7]
+text: e5 greift die Mitte an. Je offener sie wird, desto stärker wirkt dein Läufer auf g7.
+```
+
+### Er opfert mit e4 einen Bauern
+Das geht, solange dein Springer noch nicht auf f6 steht. Du nimmst an, gibst auf b4 Schach und schlägst dann auf d4.
+
+```brett
+züge: 1.d4 d5 2.c4 c6 3.Nc3 e6 4.e4 dxe4 5.Nxe4 Bb4+ 6.Bd2 Qxd4
+pfeile: [%cal Gd4e4,Gd4b2]
+text: Deine Dame greift den Springer e4 und den Bauern b2 an. Weiß bekommt dafür Entwicklung.
+```
+
+## Bauernstruktur und Hebel
+Deine Hebel sind ...c5 und ...e5. Tauscht Weiß früh auf d5, brauchst du beide nicht so dringend.
+
+```brett
+züge: 1.d4 d5 2.c4 c6 3.Nc3 e6 4.cxd5 exd5 5.Nf3 Bf5
+pfeile: [%csl Ye6,Yf5]
+text: Nach dem Tausch ist e6 leer. Dein Läufer kam sofort nach f5 und ist nicht mehr eingesperrt.
+```
+
+## Was Weiß will
+Er will e4 und dann e5 spielen. Schlag auf c4 oder e4, bevor der Bauer weiterläuft.
+
+```brett
+züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 e6 5.e3 Nbd7 6.Bd3 Bd6 7.e4 O-O 8.e5
+pfeile: [%cal Re5d6,Re5f6]
+text: Hier hast du zu lange gewartet. Der Bauer greift Läufer und Springer zugleich an, du verlierst eine Figur.
+```
+
+## Stärken
+Viele natürliche weiße Züge geben c4 einfach her.
+
+```brett
+züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 e6 5.Bf4 dxc4 6.e3 b5 7.a4 Bb4
+pfeile: [%cal Gb4c3,Gb5c4]
+text: Dein Läufer fesselt den Springer c3, der b5 nicht mehr schlagen darf. Damit hält b5 den Bauern c4.
+```
+
+## Schwächen
+Hältst du c4 mit ...g5 und ...b5, fehlt deinem König ein sicherer Platz.
+
+```brett
+züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 e6 5.Bg5 h6 6.Bh4 dxc4 7.e4 g5 8.Bg3 b5 9.Be2 Bb7 10.O-O Nbd7
+pfeile: [%csl Ye8,Yg5]
+text: Der König steht noch auf e8. Nach dem Vorstoß g5 ist die kurze Rochade riskant.
+```
+
+## Langfristige Chancen
+Schlägst du auf c4, bevor du den Königsspringer entwickelst, bekommst du oft zwei verbundene Freibauern.
 
 ```brett
 züge: 1.d4 d5 2.c4 c6 3.Nc3 e6 4.Nf3 dxc4 5.a4 Bb4 6.e3 b5 7.Bd2 a5 8.axb5 Bxc3 9.Bxc3 cxb5 10.b3 Bb7 11.bxc4 b4 12.Bb2 Nf6
 pfeile: [%cal Ga5a4,Gb4b3]
-text: Noteboom: Weiß hat die Mitte, du hast zwei verbundene Freibauern.
+text: Weiß hat die Mitte. Deine beiden Bauern laufen über a4 und b3 vor, kein weißer Bauer hält sie auf.
 ```
 
-## Wichtige Felder
-- **d5**: das beste Feld für deinen Springer nach e5.
-- **c4**: hier hältst du den Mehrbauern mit ...b5.
-- **e5**: besetze es selbst, wenn Weiß e4 gespielt hat.
-- **c6**: nach g3 und Lg2 dein empfindlicher Punkt.
-
-## Stärken
-- Deine Mitte ist kaum zu erschüttern.
-- Viele natürliche weiße Züge verlieren c4 oder e4.
-- Du bekommst Bauern auf dem Damenflügel, die im Endspiel laufen.
-
-## Schwächen
-- Der Läufer c8 steht anfangs schlecht.
-- Mit ...g5 und ...b5 bleibt dein König länger in der Mitte.
-- Kommst du nicht rechtzeitig zu ...c5 oder ...e5, erdrückt dich e5.
-
-## Langfristige Chancen
-- Die verbundenen Freibauern in der Noteboom-Variante gewinnen viele Endspiele.
-- Das Läuferpaar nach Lxf6 wird in offenen Stellungen stärker.
-- Der Mehrbauer auf c4 bleibt oft bis ins Endspiel.
-
 ## Risiken
-- Spiel **...Ld6** nicht, wenn e5 Läufer und Springer gabelt.
-- Nimm in der Noteboom-Variante erst auf **c3**, dann auf **b5**.
-- Im Marshall-Gambit ist **g2** oft vergiftet: Achte auf Dd8 matt.
+In dieser Freibauern-Variante zählt die Reihenfolge: erst auf c3 tauschen, dann auf b5 nehmen.
+
+```brett
+züge: 1.d4 d5 2.c4 c6 3.Nc3 e6 4.Nf3 dxc4 5.a4 Bb4 6.e3 b5 7.Bd2 a5 8.axb5 cxb5 9.Nxb5
+pfeile: [%cal Rd2b4] [%csl Yb5]
+text: Hier hast du zuerst auf b5 genommen. Der Springer schlägt den Bauern, und der Läufer d2 greift b4 an.
+```
+
+## Praxis statt Engine
+In der Hauptvariante steht Weiß kaum besser, etwa 0,1 bis 0,3. Entscheidend ist, wer seine Pläne kennt.
+
+```brett
+züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 e6 5.e3 Nbd7 6.Bd3 dxc4 7.Bxc4 b5 8.Bd3 Bb7 9.O-O a6 10.e4 c5 11.d5 Qc7 12.dxe6 fxe6
+pfeile: [%cal Gc5c4] [%csl Yd3]
+text: Dein nächster Vorstoß nach c4 greift den Läufer d3 an. Am Damenflügel bist du schneller.
+```
 
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
