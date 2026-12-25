@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Opening-Trainer, Prototyp Linie</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="brett.css">
+<link rel="stylesheet" href="seite.css">
+</head>
+<body class="b-linie">
+<header class="kopf">
+  <a class="logo" href="#/">Opening-Trainer</a>
+  <nav aria-label="Bereiche"><a href="#/">Openings</a><a href="#/ueben">Train</a><a href="#/maia">Tools</a><a href="#/insights">Insights</a></nav>
+  <div class="rechts"><button id="suchen" aria-keyshortcuts="Control+K">Suchen <kbd>Strg K</kbd></button><a href="#/insights/uebung" id="serie"></a></div>
+</header>
+<main id="stage"></main>
+<dialog id="suche" aria-label="Suche"><input type="search" placeholder="Opening oder Variation" aria-label="Opening oder Variation"><div class="treffer"></div></dialog>
+<script type="module" src="seite.js"></script>
+</body>
+</html>

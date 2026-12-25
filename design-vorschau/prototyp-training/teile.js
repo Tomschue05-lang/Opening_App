@@ -1,5 +1,5 @@
 // Gemeinsame Teile der drei Varianten: Aktionen, Pläne am Ende, das Blatt „Mehr“ und der Schlussbildschirm.
-import { FOLGE, LINIE, M, N, TITLE, de, nr, opts } from './training.js';
+import { FOLGE, LINIE, M, N, TITLE, de, meins, nr, opts } from './training.js';
 import { HL, figure } from './iso.js';
 
 export function h(html) {
@@ -52,7 +52,7 @@ export function plans(g) {
     b.onclick = () => g.go(g.cur === N + k + 1 ? N : N + k + 1);
     el.append(b);
   });
-  return { el, render() { el.hidden = g.cur < N; [...el.children].forEach((b, k) => b.setAttribute('aria-pressed', g.cur === N + k + 1)); } };
+  return { el, render() { el.hidden = g.cur < N || !FOLGE.length; [...el.children].forEach((b, k) => b.setAttribute('aria-pressed', g.cur === N + k + 1)); } };
 }
 
 export function evalBar() {
@@ -90,7 +90,7 @@ export function sheet(g, { onEnd, rerender }) {
     c.checked = opts[c.dataset.o];
     c.onchange = () => {
       opts[c.dataset.o] = c.checked;
-      if (c.dataset.o === 'both' && !c.checked && g.ply % 2 && !g.timer && !g.done) g.reply();
+      if (c.dataset.o === 'both' && !c.checked && !meins(g.ply) && !g.timer && !g.done) g.reply();
       rerender();
     };
   });

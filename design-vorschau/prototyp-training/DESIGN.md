@@ -1,4 +1,16 @@
-# Prototypen der Trainingsseite (Stand 25.12.2026)
+# Prototypen (Stand 25.12.2026)
+
+## Linie für die ganze App: `linie.html`
+
+Wunsch des Nutzers: „erstelle jetzt ein Prototyp von Linie für die ganze Seite“. Aufteilung überall gleich: links, wo du bist, in der Mitte das Brett, rechts, wohin es geht. Eine Linie verbindet die gewählte Zeile mit ihrem Feld.
+
+- `seite.js`, `seite.css`: Baum, Liste, Opening, Training, Ansehen, Konzepte, Perfektionieren, Puzzles, Gegen Maia, Analyse, Insights (Openings, Zeiten, Übung), Suche. Daten kommen lesend aus der API, gespeichert wird nichts.
+- `laden.js`: macht aus jeder der 3215 Variationen eine trainierbare Linie. Fragen, umkämpfte Felder und Kapitel sind berechnet, Merksätze der erste kurze Satz aus den Kommentaren. Von Hand geschrieben ist nur der Marshall-Angriff.
+- **Pfeile:** weiß = weiße Figur, schwarz = schwarze Figur, dünner Strich ohne Spitze = wer noch beteiligt ist, Rot nur für Fehler. Selbst gemalt: weiß, Shift grau, Strg rot, Alt schwarz. Farbige Pfeile passten dem Nutzer nicht zu Linie.
+- **Merksätze** aus Kapitel stehen links vom Brett, auch in Linie v2.
+- Nicht gebaut: Insights-Reiter Muster, Taktik, Spielweise, Engine, Repertoire; Rating, Konto, Hilfe, Lizenzen, KI-Chat. Maia ist nicht installiert, der Gegner spielt Züge aus dem Repertoire.
+
+## Trainingsseite: `index.html`
 
 Eine Seite, drei Designs, umschaltbar oben oder mit 1 bis 3. Nichts davon ist in der App.
 
@@ -12,7 +24,7 @@ Eine Seite, drei Designs, umschaltbar oben oder mit 1 bis 3. Nichts davon ist in
 - `kampf.js`: die Idee aus „Fokus“. Hell ist nur das umkämpfte Feld und wer daran beteiligt ist, dazu die Zeile Weiß gegen Schwarz.
 - `lernen.js`: Ziel vor dem Zug, Warum danach, drei Fragen, Fehlertext mit berechneter Folge, Vorführung nach der Linie (`tour`).
 - `FOLGE` in `training.js`: 16…Tae8 17.Sd2 Te6 18.Df1, mit Stockfish geprüft (jeweils erste oder zweite Wahl).
-- `shapes.js`: Pfeile, erzeugt aus `frontend/src/lib/shapes.ts`. Malen wie in der App: rechte Maustaste orange, Shift grün, Strg rot, Alt blau, Linksklick löscht.
+- `shapes.js`: Pfeile, erzeugt aus `frontend/src/lib/shapes.ts`. Malen wie in der App: rechte Maustaste orange, Shift grün, Strg rot, Alt blau, Linksklick löscht. Linie zeichnet sie schwarz-weiß (`strich` in `designs.js`).
 - Texte, Fragen und Pfeile sind für diese eine Linie von Hand geschrieben.
 
 **Verworfen:** Demobrett, Schachuhr, Bühne, Gebiet, Holz, Spiel, Karten, Klapptafel, Mosaik, Antwort (gefiel gar nicht), Aufstellung (verwirrt auf Dauer). Fokus ist in den drei Designs aufgegangen. Die Vorversionen von Zugband und Linie liegen im Commit 2c0545b5.

@@ -25,3 +25,16 @@
   .fight { grid-template-columns: auto auto 1fr auto 1fr; column-gap: 8px; padding: 4px 12px; margin: 10px 0 0 !important; font-size: 15px; } .fight b { grid-row: auto; font-size: 28px; margin-right: 4px; } .fight span { width: 32px; height: 32px; } .fight div { height: 40px; gap: 2px; }
 }
 @media (prefers-reduced-motion: reduce) { .key, .dim i, .pc img { transition: none !important; } .board.asking::after { animation: none; } }
+
+/* Linie: Pfeile und Felder schwarz-weiß. Weiß = weiße Figur, Schwarz = schwarze Figur, Rot nur für Fehler */
+.b-linie .ar path { fill: none; stroke-linejoin: miter; stroke-miterlimit: 6; stroke: var(--p); stroke-width: 0.085; } .b-linie .ar .kopf { fill: var(--p); stroke: none; }
+.b-linie .ar .rand { stroke: var(--q); stroke-width: 0.15; } .b-linie .ar .rand.kopf { fill: var(--q); stroke-width: 0.065; }
+.b-linie .ar { --p: #fff; --q: #111214; } .b-linie .ar:is(.red, .blue) { --p: #111214; --q: #fff; }
+.b-linie .ar.own.green { --p: #a9aeb5; } .b-linie .ar.own.red { --p: var(--bad); --q: #111214; }
+.b-linie .ar.faint path { stroke-width: 0.045; } .b-linie .ar.faint .rand { stroke-width: 0.085; opacity: 0.55; }
+.b-linie .ar .zug { stroke-dasharray: 1; animation: zieh 220ms var(--out); } .b-linie .ar .kopf { animation: spitze 220ms var(--out); } .b-linie .ar .rand:not(.kopf) { animation: spitze 220ms var(--out); }
+@keyframes zieh { from { stroke-dashoffset: 1; } } @keyframes spitze { from { opacity: 0; } }
+.b-linie .marks :is([class$='-green'], [class$='-red'], [class$='-blue'], [class$='-orange']) { background: none; box-shadow: inset 0 0 0 4px var(--m); }
+.b-linie .marks { --w: #fff; } .b-linie .marks :is(.p-green, .d-orange) { --m: #fff; background: rgb(255 255 255 / 0.3); } .b-linie .marks :is(.p-red, .d-blue) { --m: #111214; background: rgb(17 18 20 / 0.34); } .b-linie .marks .d-green { --m: #a9aeb5; } .b-linie .marks .d-red { --m: var(--bad); }
+.b-linie .marks .ok { background: #fff; }
+@media (prefers-reduced-motion: reduce) { .b-linie .ar path { animation: none !important; } }

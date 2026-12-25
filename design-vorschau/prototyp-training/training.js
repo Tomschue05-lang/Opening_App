@@ -1,28 +1,40 @@
 // Ablauf einer Linie. Nichts hier sperrt die Eingabe: Wer das Brett anfasst, beendet alles, was noch läuft.
 import { Chess } from './chess.js';
 import { Board } from './brett.js';
-import { LINIE } from './linie.js';
+import { LINIE as MARSHALL } from './linie.js';
 
-export const N = LINIE.length;
-export const OWN = Math.ceil(N / 2);
+// Die geladene Linie. setze() tauscht alles auf einmal, wer importiert, sieht immer den aktuellen Stand.
+export let LINIE = MARSHALL, N = LINIE.length, OWN = Math.ceil(N / 2);
+/** 0 = du spielst Weiß, 1 = Schwarz. */
+export let ICH = 0;
+export const meins = (i) => i % 2 === ICH;
 export const de = (san) => san.replaceAll('O', '0').replace(/[KQRBN]/g, (c) => ({ K: 'K', Q: 'D', R: 'T', B: 'L', N: 'S' })[c]);
 export const nr = (i) => `${(i >> 1) + 1}${i % 2 ? '…' : '.'}`;
-export const TITLE = 'Marshall-Angriff';
+export let TITLE = 'Marshall-Angriff';
 /** So geht es weiter: die nächsten Züge der Theorie, mit Stockfish geprüft. f = Felder, um die es geht, a = Pfeile. */
-export const FOLGE = [
+export let FOLGE = [
   { san: 'Rae8', text: 'Der Turm nimmt e3 ins Visier.', f: ['e3'], a: ['e8e3'] },
   { san: 'Nd2', text: 'Dein Springer deckt f1 und f3.', f: ['f1', 'f3'], a: ['d2f1', 'd2f3'] },
   { san: 'Re6', text: 'Der Turm will über h6 gegen h2.', f: ['h6', 'h2'], a: ['e6h6'] },
   { san: 'Qf1', text: 'Deine Dame vertreibt die Dame auf h3.', f: ['h3'], a: ['f1h3'] },
 ];
-export const M = N + FOLGE.length;
+export let M = N + FOLGE.length;
 /** Übersicht in der Endstellung: beide Pläne auf einmal. */
-export const PLAN = { text: 'Deck f1 und f3, achte auf e3 und h2.', a: [['R', 'a8', 'e8'], ['G', 'b1', 'd2'], ['G', 'd3', 'f1']], g: ['f1', 'f3'], r: ['e3', 'h2'] };
-const steps = [];
-{
+export let PLAN = { text: 'Deck f1 und f3, achte auf e3 und h2.', a: [['R', 'a8', 'e8'], ['G', 'b1', 'd2'], ['G', 'd3', 'f1']], g: ['f1', 'f3'], r: ['e3', 'h2'] };
+let steps = [];
+function bau() {
+  steps = [];
   const c = new Chess();
   steps.push({ chess: new Chess() });
   for (const p of [...LINIE, ...FOLGE]) { const m = c.move(p.san); steps.push({ m, chess: new Chess(c.fen()) }); }
+}
+bau();
+export function setze(x) {
+  ({ linie: LINIE, titel: TITLE, folge: FOLGE, plan: PLAN, ich: ICH } = x);
+  N = LINIE.length;
+  M = N + FOLGE.length;
+  OWN = LINIE.filter((_, k) => meins(k)).length;
+  bau();
 }
 export const at = (i) => steps[i].chess;
 export const mv = (i) => steps[i + 1].m;
@@ -48,11 +60,13 @@ export class Training {
       grab: () => this.settle(),
       tryMove: (a, b) => this.tryMove(a, b),
     });
+    this.board.flip = ICH === 1;
+    this.board.drawCoords();
     this.board.legal = (sq) => (this.myTurn ? at(this.ply).moves({ square: sq, verbose: true }).map((m) => m.to) : []);
   }
-  start(ui) { this.ui = ui; this.show(); if (this.ply % 2) this.reply(); }
+  start(ui) { this.ui = ui; this.show(); if (!this.done && !meins(this.ply)) this.reply(); }
   get done() { return this.ply >= N; }
-  get myTurn() { return !this.watch && !this.done && this.view === null && (opts.both || this.ply % 2 === 0); }
+  get myTurn() { return !this.watch && !this.done && this.view === null && (opts.both || meins(this.ply)); }
   get cur() { return this.view ?? this.ply; }
   get stars() { const s = this.errors + this.helps; return s === 0 ? 3 : s <= 2 ? 2 : 1; }
   /** Laufendes sofort abschließen: wartender Gegnerzug, Schluss-Animation, Rückblick. */
@@ -80,7 +94,7 @@ export class Training {
     // Ein Schritt gleitet, ein Sprung steht sofort. Gedrückt gehaltene Taste: jeder Schritt übernimmt den laufenden.
     if (Math.abs(n - from) > 1) return this.show();
     this.board.deselect();
-    if (n > from) { this.board.move(mv(from), at(n), 140); sound(kind(mv(from), from % 2 ? 'opp' : 'move')); }
+    if (n > from) { this.board.move(mv(from), at(n), 140); sound(kind(mv(from), meins(from) ? 'move' : 'opp')); }
     else this.board.back(mv(n), at(n), 140);
     this.paint();
   }
@@ -118,6 +132,7 @@ export class Training {
     this.advance(m, dur);
     this.ui.opp?.(m);
     sound(kind(m, 'opp'));
+    if (this.done) this.next(); // Linie endet mit einem Gegnerzug
   }
   hint() {
     this.settle();
@@ -147,4 +162,3 @@ export class Training {
   }
   destroy() { clearTimeout(this.timer); this.ui.stop?.(); }
 }
-export { LINIE };

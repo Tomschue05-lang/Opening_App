@@ -1,9 +1,9 @@
 // Lernablauf: vor dem Zug das Ziel, nach dem Zug das Warum, an Schlüsselstellen eine Frage am Brett.
-import { FOLGE, LINIE, N, PLAN, TITLE, Training, at, de, mv, nr } from './training.js';
+import { FOLGE, LINIE, N, PLAN, TITLE, Training, at, de, meins, mv, nr } from './training.js';
 import { reduced } from './brett.js';
 
 /** Je Halbzug. Eigene Züge: z = Ziel, w = Warum, k = Feld, um das es geht (nie das Zielfeld verraten), n = Feld nach dem Zug. Gegner: t = was er will. a = Pfeile dazu. */
-export const IDEE = [
+export let IDEE = [
   { z: 'Nimm dir Raum im Zentrum.', w: 'Der Bauer nimmt Raum und öffnet Läufer und Dame.', k: 'd5', a: [] },
   { t: 'Schwarz nimmt sich genauso viel Raum.', a: [] },
   { z: 'Entwickle eine Figur und greif dabei e5 an.', w: 'Der Springer greift e5 an.', k: 'e5', a: ['f3e5'] },
@@ -37,13 +37,16 @@ export const IDEE = [
   { z: 'Rette die Dame und halte ihr den Weg nach f1 offen.', w: 'Von f1 aus kann die Dame die schwarze Dame vertreiben.', k: 'f1', a: ['d3f1'] },
 ];
 /** Fragen vor dem eigenen Zug, Antwort ist ein Klick auf ein Feld. s = Felder, nach denen gefragt wird. */
-export const FRAGEN = {
+export let FRAGEN = {
   4: { q: 'Welche schwarze Figur deckt e5?', s: ['e5'], ok: 'c6', tip: 'Such die Figur, die auf e5 zurückschlagen kann.' },
   24: { q: 'Was greift der Läufer auf d6 an?', s: ['d6'], ok: 'e5', tip: 'Folge seiner Diagonale.' },
   26: { q: 'Welchen Bauern greifen Dame und Läufer an?', s: ['h4', 'd6'], ok: 'h2', tip: 'Verlängere die Diagonale des Läufers.' },
 };
+/** Was über der ersten Stellung steht und wann ein anderer Zug auch gut ist: je Halbzug { san: Text }. */
+let EINLEITUNG = { an: 'Schwarz opfert einen Bauern für Angriff, du hältst ihn aus.', vor: 'Schwarz opfert später einen Bauern für Angriff. ' }, AUCH = {};
+export function setzeIdee(x) { ({ idee: IDEE, fragen: FRAGEN, einleitung: EINLEITUNG, auch: AUCH } = x); }
 const FIGUR = { p: 'dem Bauern', n: 'dem Springer', b: 'dem Läufer', r: 'dem Turm', q: 'der Dame', k: 'dem König' };
-const pf = (k, list) => list.map((x) => [k, x.slice(0, 2), x.slice(2)]);
+const er = (i) => (i % 2 ? 'Weiß' : 'Schwarz'); // der Gegner, wenn du am Halbzug i bist
 
 export class Lernen extends Training {
   get q() { const f = FRAGEN[this.ply]; return f && !this.watch && this.view === null && !this.note?.bad && !(this.weg ??= new Set()).has(this.ply) ? f : null; }
@@ -51,7 +54,7 @@ export class Lernen extends Training {
   get key() {
     const i = this.cur - 1;
     if (this.q || this.cur >= N) return null;
-    if (!this.watch && this.view === null && this.ply % 2 === 0) return IDEE[this.ply].k;
+    if (!this.watch && this.view === null && meins(this.ply)) return IDEE[this.ply].k;
     if (i < 0) return null;
     return IDEE[i].n ?? IDEE[i].k ?? IDEE[i].a[0]?.slice(2) ?? mv(i).to;
   }
@@ -69,7 +72,8 @@ export class Lernen extends Training {
     const x = IDEE[i]?.t && IDEE[i].a[0];
     if (!x) return null;
     const c = chess ?? this.board.chess, p = c.get(x.slice(2)), from = x.slice(0, 2);
-    return p?.color === 'w' && c.attackers(x.slice(2), 'b').includes(from) ? { from, to: x.slice(2) } : null;
+    const er = c.get(from)?.color;
+    return p && er && p.color !== er && c.attackers(x.slice(2), er).includes(from) ? { from, to: x.slice(2) } : null;
   }
   paint() {
     super.paint();
@@ -78,11 +82,11 @@ export class Lernen extends Training {
     b.aim(null);
     b.mark('tip', this.note?.from ? [this.note.from] : []);
     b.mark('asked', this.q ? this.q.s : []);
-    b.mark('p-green', !end ? [] : !f ? PLAN.g : i % 2 ? [] : f.f);
-    b.mark('p-red', !end ? [] : !f ? PLAN.r : i % 2 ? f.f : []);
+    b.mark('p-green', !end ? [] : !f ? PLAN.g : meins(i) ? f.f : []);
+    b.mark('p-red', !end ? [] : !f ? PLAN.r : meins(i) ? [] : f.f);
     b.el.classList.toggle('asking', !!this.q);
     if (this.q || this.note?.bad || this.quiet) return b.arrows([]);
-    if (f) return b.arrows(pf(i % 2 ? 'R' : 'G', f.a));
+    if (f) return b.arrows(f.a.map((x) => [farbe(x.slice(0, 2)), x.slice(0, 2), x.slice(2)]));
     if (end) return b.arrows(PLAN.a);
     // Kräftig, was der letzte Zug will. Blass, wer sonst noch um das Feld kämpft.
     const main = this.idee, k = this.key;
@@ -130,6 +134,12 @@ export class Lernen extends Training {
   tryMove(from, to) {
     const i = this.ply, before = this.errors;
     this.weg?.add(i);
+    const gut = at(i).moves({ square: from, verbose: true }).find((x) => x.to === to);
+    if (gut && AUCH[i]?.[gut.san]) {
+      this.board.home(this.board.at.get(from), from);
+      this.note = { head: `${de(gut.san)} geht auch`, text: `${AUCH[i][gut.san]} Hier üben wir einen anderen Zug.` };
+      return this.paint();
+    }
     super.tryMove(from, to);
     if (this.errors === before) return;
     this.board.mark('ok', []);
@@ -138,7 +148,7 @@ export class Lernen extends Training {
     const c = new (at(i).constructor)(at(i).fen());
     c.move(after.san);
     const t = this.threat(c, i - 1);
-    this.note.text = (t && c.moves({ verbose: true }).some((x) => x.from === t.from && x.to === t.to) ? `Schwarz kann auf ${t.to} schlagen. ` : '') + IDEE[i].z;
+    this.note.text = (t && c.moves({ verbose: true }).some((x) => x.from === t.from && x.to === t.to) ? `${er(i)} kann auf ${t.to} schlagen. ` : '') + IDEE[i].z;
     this.ui.render(this);
   }
   advance(m, dur) { this.miss = null; this.board.mark('ok', []); this.board.mark('tip', []); super.advance(m, dur); }
@@ -167,7 +177,7 @@ export class Lernen extends Training {
     if (this.cur >= N) return { head: this.watch ? 'So geht es weiter' : 'Linie geschafft', text: (this.watch ? '' : `${this.errors} Fehler, ${this.helps} Tipps. `) + PLAN.text };
     const head = i < 0 ? TITLE : `${nr(i)} ${de(LINIE[i].san)}`;
     if (this.q) return { head: this.q.q, text: this.miss ?? 'Klick die Antwort auf dem Brett an.', ask: `Frage ${Object.keys(FRAGEN).indexOf(String(this.ply)) + 1} von ${Object.keys(FRAGEN).length}` };
-    if (this.watch || this.view !== null) return { head, text: i < 0 ? 'Schwarz opfert einen Bauern für Angriff, du hältst ihn aus.' : (IDEE[i].t ?? IDEE[i].w) };
-    return { head, text: this.ply % 2 ? IDEE[i].w : (i < 0 ? 'Schwarz opfert später einen Bauern für Angriff. ' : '') + IDEE[this.ply].z };
+    if (this.watch || this.view !== null) return { head, text: i < 0 ? EINLEITUNG.an : (IDEE[i].t ?? IDEE[i].w) };
+    return { head, text: !meins(this.ply) ? (i < 0 ? EINLEITUNG.an : IDEE[i].w) : (i < 0 ? EINLEITUNG.vor : '') + IDEE[this.ply].z };
   }
 }

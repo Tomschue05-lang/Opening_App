@@ -99,6 +99,20 @@ export class Board {
     const c = sq.charCodeAt(0) - 97, w = 8 - sq[1];
     return this.flip ? [7 - c, 7 - w] : [c, w];
   }
+  /** Gleitet in eine beliebige Stellung: Gleiche Figuren wandern, der Rest erscheint oder verschwindet. */
+  wandle(chess, dur = 260) {
+    if (chess === this.chess) return;
+    this.now(chess);
+    const soll = new Map(chess.board().flat().filter(Boolean).map((p) => [p.square, p.color + p.type])), frei = [];
+    for (const [sq, el] of [...this.at]) if (soll.get(sq) === el.dataset.p) soll.delete(sq); else { this.at.delete(sq); frei.push([sq, el]); }
+    const weit = (a, b) => Math.hypot(a.charCodeAt(0) - b.charCodeAt(0), a[1] - b[1]);
+    for (const [sq, p] of soll) {
+      const da = frei.filter(([, el]) => el.dataset.p === p).sort((a, b) => weit(a[0], sq) - weit(b[0], sq))[0];
+      if (da) { frei.splice(frei.indexOf(da), 1); this.at.set(sq, da[1]); this.slide(da[1], [this.tf(sq)], { duration: dur, easing: OUT }); }
+      else { this.add(sq, p[0], p[1]); play(this.at.get(sq), [{ opacity: 0 }, { opacity: 1 }], { duration: dur, easing: OUT }); }
+    }
+    frei.forEach(([, el]) => el.remove());
+  }
   tf(sq) { const [c, w] = this.xy(sq); return `translate(${c * 100}%, ${w * 100}%)`; }
   drawCoords() {
     this.coords.innerHTML = [0, 1, 2, 3, 4, 5, 6, 7]
@@ -117,6 +131,7 @@ export class Board {
   add(sq, color, type) {
     const d = document.createElement('div');
     d.className = 'pc';
+    d.dataset.p = color + type;
     d.innerHTML = `<img alt="" draggable="false" src="pieces/${color}${type.toUpperCase()}.svg">`;
     d.style.transform = this.tf(sq);
     this.pcs.append(d);
@@ -181,6 +196,7 @@ export class Board {
   redraw(draw = null) {
     const all = [...this.list.map(([k, orig, dest, faint]) => ({ k, orig, dest, faint, color: FARBE[k] })), ...this.drawn, ...(draw ? [draw] : [])];
     this.svg.replaceChildren(...all.filter((s) => s.dest && s.dest !== s.orig).map((s) => {
+      if (this.pfeil) return this.pfeil(s, this);
       const p = document.createElementNS(NS, 'polygon');
       p.setAttribute('points', arrowPoints(s.orig, s.dest, this.flip ? 'black' : 'white'));
       p.setAttribute('class', `ar ${s.k ?? 'own'} ${s.color}${s.faint ? ' faint' : ''}`);
