@@ -1,13 +1,19 @@
 > Alles dreht sich um e4: Du fesselst den Sc3, gibst notfalls den Läufer für Doppelbauern und greifst dann c4 an.
 
+```brett
+züge: 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4
+pfeile: [%cal Gb4c3,Gf6e4]
+text: Der Springer c3 ist gefesselt und deckt e4 nicht mehr. Dein Springer greift dorthin.
+```
+
 ## 1. Die Fesselung
-3...Lb4 legt den Sc3 lahm. Er kann e4 nicht mehr verteidigen.
+Der Läufer auf b4 legt den Springer c3 lahm. Er kann e4 nicht mehr verteidigen.
 
 ```brett
 züge: 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4
 pfeile: [%cal Gb4c3,Gf6e4] [%csl Ye4]
 seite: schwarz
-text: Sf6 und Lb4 halten zusammen e4.
+text: Springer f6 und Läufer b4 halten zusammen e4.
 ```
 
 ### Was wäre, wenn Weiß trotzdem 4.e4 zieht?
@@ -44,10 +50,10 @@ Der Läufer geht nach a6, der Springer nach a5. Beide zielen auf c4.
 züge: 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.a3 Bxc3+ 5.bxc3 c5 6.e3 Nc6 7.Bd3 O-O 8.Ne2 b6 9.e4 Ne8 10.O-O Ba6
 pfeile: [%cal Ga6c4,Gc6a5]
 seite: schwarz
-text: Als Nächstes kommt ...Sa5.
+text: Als Nächstes kommt der Springer nach a5 und greift c4 an.
 ```
 
-## Welcher Plan wann? 4.Dc2 und 4.Se2
+## Welcher Plan wann?
 Vermeidet Weiß Doppelbauern, kostet ihn das Zeit oder Platz. Dann schlägst du schnell mit ...d5 oder ...c5 zu.
 
 ```brett
@@ -56,7 +62,7 @@ pfeile: [%cal Gd5e4,Gc7c5]
 text: d5 bewacht e4. Danach folgt c5 gegen die Mitte.
 ```
 
-### Was wäre, wenn du in der Klassischen statt 5...Lxc3+ zurückgehst?
+### Was wäre, wenn du in der Klassischen nicht auf c3 tauschst, sondern zurückgehst?
 Dann sperren die Bauern deinen Läufer ein.
 
 ```brett
@@ -133,6 +139,12 @@ text: Es droht e5 oder die Fesselung von g5 aus. Darum geht dein Springer nach e
 
 ## Praxis statt Engine
 Weiß steht nur wenig besser. Dein Vorteil sind klare Ziele: Doppelbauern schaffen, festhalten und dann angreifen.
+
+```brett
+züge: 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.a3 Bxc3+ 5.bxc3 c5 6.e3 Nc6 7.Bd3 O-O 8.Ne2 b6
+pfeile: [%cal Gc8a6,Gc6a5] [%csl Yc4]
+text: Kein Bauer kann c4 decken. Läufer und Springer greifen ihn an.
+```
 
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:

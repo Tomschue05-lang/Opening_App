@@ -1,5 +1,11 @@
 > Dein Läufer zielt auf f7, deine Bauern wollen nach d4. Trödelt Schwarz, spielst du d4 sofort. Sonst bereitest du es vor.
 
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5
+pfeile: [%cal Gc4f7,Gd2d4]
+text: Der Läufer zielt auf f7. Auf den Vorstoß d4 arbeitest du hin.
+```
+
 ## 1. Das Ziel f7
 f7 deckt nur der König. Darum geht dein Läufer nach c4.
 
@@ -19,7 +25,7 @@ text: Zwei Bauern auf d4 und e4: Genau dafür war der Zug mit dem c-Bauern da.
 ```
 
 ## 3. Sofort oder in Ruhe?
-Nach ...Sf6 kannst du d4 sofort spielen. Ruhiger deckt d3 erst e4 und hält die Mitte fest.
+Steht sein Springer auf f6, kannst du d4 sofort spielen. Ruhiger deckt d3 erst e4 und hält die Mitte fest.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d3
@@ -55,7 +61,7 @@ text: Zwei Figuren sind weg, dafür hast du nur zwei Bauern. Der König auf f7 i
 ```
 
 ## 5. Wenn Schwarz e4 angreift: 4.Sg5
-Gegen 3...Sf6 greifst du f7 doppelt an. ...d5 ist die normale Antwort.
+Steht sein Springer auf f6, greifst du f7 doppelt an. ...d5 ist die normale Antwort.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5
@@ -111,7 +117,7 @@ text: Der Turm fesselt die Dame auf e5 an den König.
 ```
 
 ## Struktur und Hebel
-Nach d4 und ...exd4 nimmst du mit dem c-Bauern zurück. Schwarz kontert mit ...d5, dann bleibt oft ein einzelner Bauer auf d4.
+Nach d4 schlägt Schwarz dort, und du nimmst mit dem c-Bauern zurück. Schwarz kontert mit ...d5, dann bleibt oft ein einzelner Bauer auf d4.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d4 exd4 6.cxd4 Bb4+ 7.Bd2 Bxd2+ 8.Nbxd2 d5
@@ -120,7 +126,7 @@ text: d5 greift den Läufer c4 und den Bauern e4 an. Du tauschst auf d5.
 ```
 
 ## Was der Gegner will
-Schwarz will ...d5, um deinen Läufer zu vertreiben und die Mitte zu bekommen. Außerdem stört ...Lg4 den Verteidiger von d4.
+Schwarz will ...d5, um deinen Läufer zu vertreiben und die Mitte zu bekommen. Außerdem stört sein Läufer auf g4 den Verteidiger von d4.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d3 d6 6.O-O O-O 7.Re1
@@ -168,10 +174,16 @@ text: Der Läufer fesselt den Springer an die Dame. Frag ihn sofort mit h3.
 ## Praxis statt Engine
 Die Engine sieht fast Gleichstand. Praktisch ist Italienisch stark, weil du natürlich entwickelst und Fehler auf f7 ständig vorkommen.
 
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5
+pfeile: [%cal Gc4f7,Gg5f7]
+text: Läufer und Springer greifen f7 an, nur der König deckt. Hier passieren die meisten Fehler.
+```
+
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
 - Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 f6 4.d4 d6 5.c3 Lg4 6.Db3: **6...Sh6?** Antwort: **7.Lxh6** (+3,8 für dich, Häufigkeit etwa 35 %). Der schwarze Königsflügel ist danach zerstört.
 - Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.b4 Lxb4 5.c3 La5 6.d4 d6 7.Db3: **7...Le6?** Antwort: **8.d5 Sd4 9.Sxd4** (+5,2 für dich, Häufigkeit etwa 19 %). Die Bauerngabel trifft Läufer und Springer.
-- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 Sd4 4.Sxd4 exd4 5.0-0: **5...Lc5?** Antwort: **6.Lxf7+** (+4,5 für dich, Häufigkeit etwa 20 %). Auf 6...Kxf7 gewinnt 7.Dh5+ den Läufer c5 zurück.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 Sd4 4.Sxd4 exd4 5.0-0: **5...Lc5?** Antwort: **6.Lxf7+ Kxf7 7.Dh5+ g6 8.Dxc5** (+4,5 für dich, Häufigkeit etwa 20 %). Das Damenschach greift auch den Läufer c5 an.
 - Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 f5 4.d4 exd4 5.e5 De7 6.0-0: **6...d6?** Antwort: **7.Lg5 Sf6 8.exf6** (+7,1 für dich, Häufigkeit etwa 18 %). Der gefesselte Springer fällt.

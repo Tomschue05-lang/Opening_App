@@ -1,5 +1,11 @@
 > Du öffnest die Mitte sofort mit d4. Dein Springer auf d4 wird zum Ziel: Stütz ihn, zieh ihn weg oder tausch ihn mit Gewinn.
 
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Bc5
+pfeile: [%cal Rc5d4,Gc1e3,Gd4b3,Gd4c6]
+text: Der Läufer greift deinen Springer an. Stütz ihn von e3, geh nach b3 oder tausch auf c6.
+```
+
 ## 1. Die Mitte sofort öffnen
 Du bekommst Raum, offene Linien und einen Springer in der Mitte.
 
@@ -10,7 +16,7 @@ text: Der Springer auf d4 greift c6 an und schaut nach f5. Zugleich ist er selbs
 ```
 
 ## 2. ...Lc5 und ...Df6: stützen
-Schwarz greift d4 doppelt an. Du antwortest mit Le3 und c3.
+Schwarz greift d4 doppelt an. Du deckst mit dem Läufer auf e3 und dem Bauern auf c3.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Bc5 5.Be3 Qf6 6.c3
@@ -19,7 +25,7 @@ text: Zwei Verteidiger halten den Springer.
 ```
 
 ## 3. Oder: wegziehen und tauschen
-Mit Sb3 greifst du den Lc5 an. Mit Sxc6 verschwindet das Ziel ganz.
+Von b3 aus greifst du den Läufer c5 an. Tauschst du auf c6, verschwindet das Ziel ganz.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Bc5 5.Nb3
@@ -34,7 +40,7 @@ text: Nach dem Tausch zuerst das Matt auf f2 verhindern.
 ```
 
 ## 4. ...Sf6: tauschen, dann e5
-Der Sc6 deckt e5. Ist er weg, vertreibt e5 den Sf6 mit Tempo.
+Der Springer c6 deckt e5. Ist er weg, vertreibt e5 den Springer f6 mit Tempo.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nf6 5.Nxc6 bxc6 6.e5
@@ -49,7 +55,7 @@ text: Die ruhige Version: Der Läufer deckt e4, danach rochierst du.
 ```
 
 ## 5. Was wäre, wenn du e5 zu früh spielst?
-Solange der Sc6 lebt, ist der Bauer e5 ungedeckt.
+Solange der Springer c6 lebt, ist der Bauer e5 ungedeckt.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nf6 5.e5 Nxe5
@@ -58,16 +64,16 @@ text: Der Bauer auf e5 ist einfach weg.
 ```
 
 ## 6. Was wäre, wenn du d4 die Deckung verstellst?
-In der Sc3-Linie erst auf c6 tauschen, dann Ld3.
+Steht dein Springer auf c3, tausch erst auf c6 und zieh dann den Läufer nach d3.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nf6 5.Nc3 Bb4 6.Bd3 Nxd4
 pfeile: [%csl Rd4,Yd3]
-text: Der Ld3 steht der Dame im Weg, der Springer ist verloren.
+text: Der Läufer d3 steht der Dame im Weg, der Springer ist verloren.
 ```
 
 ## 7. Gambits: Bauer gegen Tempo
-4.Lc4 zielt auf f7. 4.c3 gibt einen Bauern für offene Linien.
+Der Läufer auf c4 zielt auf f7. Der Zug c3 gibt einen Bauern für offene Linien.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Bc4
@@ -167,10 +173,16 @@ text: Der Läufer fesselt den Springer c3. Damit ist e4 nicht mehr gedeckt.
 ## Praxis statt Engine
 Die Engine sieht fast Gleichstand. Praktisch bekommst du offene Linien, und Schwarz muss früh genaue Züge finden.
 
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nf6 5.Nxc6 bxc6 6.e5
+pfeile: [%cal Ge5f6,Rd8e7]
+text: e5 greift den Springer an. Am besten ist jetzt die Dame nach e7, und das sieht nicht jeder.
+```
+
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Lc5 5.Le3: **5...Sf6?** Antwort: **6.Sxc6** (+6,8 für dich, Häufigkeit etwa 16 %). Nach 6...dxc6 7.Dxd8+ Kxd8 fällt der Läufer c5.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Lc5 5.Le3: **5...Sf6?** Antwort: **6.Sxc6 dxc6 7.Dxd8+ Kxd8 8.Lxc5** (+6,8 für dich, Häufigkeit etwa 16 %). Dein Springer macht dem Läufer e3 den Weg nach c5 frei.
 - Nach 1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.c3 dxc3 5.Sxc3 d6 6.Lc4 Lg4 7.Db3: **7...Lxf3?** Antwort: **8.Lxf7+ Ke7 9.De6#** (Matt, Häufigkeit etwa 17 %). Der Läufer hat die Deckung von e6 aufgegeben.
-- Nach 1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Lc4 Sf6 5.e5: **5...De7?** Antwort: **6.0-0** (+2,3 für dich, Häufigkeit etwa 19 %). Auf 6...Sxe5 7.Sxe5 Dxe5 folgt 8.Te1 mit Damengewinn.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Lc4 Sf6 5.e5: **5...De7?** Antwort: **6.0-0 Sxe5 7.Sxe5 Dxe5 8.Te1** (+2,3 für dich, Häufigkeit etwa 19 %). Nimmt Schwarz den Bauern, fesselt dein Turm die Dame an den König.
 - Nach 1.e4 e5 2.Sf3 Sc6 3.Sc3 Sf6 4.d4 exd4 5.Sxd4 Lb4 6.Sxc6 bxc6 7.Ld3 d5 8.exd5 cxd5 9.0-0 0-0 10.Lg5 c6 11.Df3: **11...Lg4?** Antwort: **12.Lxf6 Lxf3 13.Lxd8** (+5,8 für dich, Häufigkeit etwa 16 %). Beide Damen fallen, dir bleibt eine Figur mehr.

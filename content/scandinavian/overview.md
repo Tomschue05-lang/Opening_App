@@ -1,7 +1,13 @@
 > Löse e4 sofort auf, bring den Lc8 vor deine Bauern und drücke dann auf d4.
 
+```brett
+züge: 1.e4 d5 2.exd5 Qxd5 3.Nc3 Qa5 4.d4 Nf6 5.Nf3 c6
+pfeile: [%cal Gc8f5] [%csl Yd4]
+text: Der Läufer geht nach f5, bevor e6 ihn einsperrt. Danach ist d4 dein Ziel.
+```
+
 ## 1. e4 sofort auflösen
-Nach 1...d5 bekommt Weiß nie in Ruhe e4 und d4. Der Preis: Sc3 jagt deine Dame.
+Nach 1...d5 bekommt Weiß nie in Ruhe e4 und d4. Der Preis: Der Springer auf c3 jagt deine Dame.
 
 ```brett
 züge: 1.e4 d5 2.exd5 Qxd5 3.Nc3
@@ -57,7 +63,7 @@ seite: schwarz
 ```
 
 ## Die Dame zu Hause: 2...Sf6
-Du holst d5 mit dem Springer, so findet Sc3 keine Dame. Der Läufer geht wieder früh raus.
+Du holst d5 mit dem Springer, so findet der Springer auf c3 keine Dame. Der Läufer geht wieder früh raus.
 
 ```brett
 züge: 1.e4 d5 2.exd5 Nf6 3.d4 Nxd5 4.Nf3 Bg4
@@ -66,7 +72,7 @@ text: Der Läufer fesselt den Springer, der d4 deckt. Vertreibt c4 deinen Spring
 ```
 
 ## Wenn Weiß nicht nimmt
-Bei 2.e5 bleibt die Idee: Läufer raus, dann ...e6 und ...c5. Bei 2.Sc3 nimmst du mit ...d4 Raum.
+Schiebt Weiß nach e5, bleibt die Idee: Läufer raus, dann ...e6 und ...c5. Zieht Weiß den Springer nach c3, nimmst du mit ...d4 Raum.
 
 ```brett
 züge: 1.e4 d5 2.e5 Bf5 3.d4 e6
@@ -113,7 +119,7 @@ text: c6 greift d5 an. Nimmt Weiß auf c6, steht dein Springer dort sehr gut.
 ```
 
 ## Was der Gegner will
-Raum mit d4, Tempo gegen deine Dame und Druck auf f7. Sein d5 oder Se4 mit Abzug sind die typischen Drohungen.
+Raum mit d4, Tempo gegen deine Dame und Druck auf f7. Sein Vorstoß d5 oder ein Abzug mit dem Springer nach e4 sind die typischen Drohungen.
 
 ```brett
 züge: 1.e4 d5 2.exd5 Qxd5 3.Nc3 Qa5 4.d4 Nf6 5.Bd2
@@ -159,6 +165,12 @@ text: Der Springer gibt Schach gegen f7 und greift den Läufer g4 an.
 
 ## Praxis statt Engine
 Weiß steht etwas besser, darum spielen es Meister selten. Unter 1800 Elo ist es praktisch: Du bestimmst die Struktur und musst wenig lernen.
+
+```brett
+züge: 1.e4 d5 2.exd5 Qxd5 3.Nc3 Qa5 4.d4 Nf6 5.Nf3 c6 6.Bc4 Bf5 7.Bd2 e6
+pfeile: [%csl Yc6,Ye6,Yf5]
+text: Dieses Bild bekommst du oft: Bauern auf c6 und e6, der Läufer davor auf f5.
+```
 
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:

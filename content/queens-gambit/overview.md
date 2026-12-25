@@ -1,5 +1,11 @@
 > c4 greift d5 an, und Schwarz muss wählen: nehmen oder stützen. Jede Wahl gibt etwas her, darauf baust du deinen Plan.
 
+```brett
+züge: 1.d4 d5 2.c4
+pfeile: [%cal Gc4d5,Rd5c4,Re7e6]
+text: c4 greift d5 an. Schwarz nimmt auf c4 oder stützt den Bauern, etwa mit e6.
+```
+
 ## 1. Die Frage an Schwarz
 Kein echtes Gambit: Den Bauern c4 bekommst du fast immer zurück.
 
@@ -24,7 +30,7 @@ Dann verliert er mehr, als er gewonnen hat.
 ```brett
 züge: 1.d4 d5 2.c4 dxc4 3.e3 b5 4.a4 c6 5.axb5 cxb5 6.Qf3
 pfeile: [%cal Gf3a8]
-text: Df3 greift den Turm auf a8 an: Der Bauer b5 war zu teuer.
+text: Die Dame greift den Turm auf a8 an: Der Bauer b5 war zu teuer.
 ```
 
 ## 3. Schwarz stützt mit ...e6
@@ -73,7 +79,7 @@ text: Der Springer auf d4 versperrt dem Bauern den Weg, der Läufer greift d5 an
 ```
 
 ### Was wäre, wenn du d5 zu früh schlägst?
-Nach 5...Sbd7 sieht d5 ungedeckt aus. Die Fesselung täuscht.
+Geht der Springer nach d7, sieht d5 ungedeckt aus. Die Fesselung täuscht.
 
 ```brett
 züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.cxd5 exd5 5.Bg5 Nbd7 6.Nxd5 Nxd5 7.Bxd8 Bb4+
@@ -128,6 +134,12 @@ text: Der Bauer wird zum Springer und gibt dem König Schach. Spiel im vierten Z
 
 ## Praxis statt Engine
 Dein Vorteil ist klein, aber er bleibt. Schnelle Siege gibt es nur, wenn Schwarz den Bauern c4 festhalten will.
+
+```brett
+züge: 1.d4 d5 2.c4 dxc4 3.e3 b5 4.a4
+pfeile: [%cal Ga4b5,Rb5c4]
+text: Schwarz deckt c4 mit b5. Dein a-Bauer greift diese Stütze sofort an.
+```
 
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:

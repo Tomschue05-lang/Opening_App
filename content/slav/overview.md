@@ -1,4 +1,10 @@
-> Erst ...d5, dann ...c6: Dein Zentrum hält, der Lc8 kommt vor ...e6 heraus, und ...dxc4 mit ...b5 bedroht den Bauern.
+> Erst ...d5, dann ...c6: Dein Zentrum hält, der Lc8 kommt vor ...e6 heraus, und du drohst, auf c4 zu schlagen und den Bauern mit b5 zu halten.
+
+```brett
+züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3
+pfeile: [%cal Gd5c4,Gb7b5,Gc8f5]
+text: Du nimmst auf c4 und willst den Bauern mit b5 halten. Der Läufer geht nach f5.
+```
 
 ## 1. ...c6 statt ...e6
 c6 stützt d5 und lässt dem Lc8 den Weg frei. Der Preis: Dein Damenspringer verliert das Feld c6.
@@ -9,7 +15,7 @@ pfeile: [%cal Gc6d5,Gc8f5]
 text: d5 ist gestützt, und der Läufer c8 kann nach f5.
 ```
 
-## 2. Die Drohung ...dxc4 und ...b5
+## 2. Die Drohung: auf c4 schlagen, dann b5
 Nimmst du auf c4, kann c6 den Bauern b5 stützen. Dann behältst du den Mehrbauern.
 
 ```brett
@@ -29,13 +35,13 @@ text: b4 ist ein Loch im weißen Damenflügel.
 ```
 
 ## 4. Erst ...Lf5, dann ...e6 und ...Lb4
-Der Lc8 kommt heraus, dann darf ...e6 folgen. ...Lb4 fesselt den Sc3 und bremst e4.
+Der Lc8 kommt heraus, dann darf ...e6 folgen. Der Läufer auf b4 fesselt den Springer c3 und bremst e4.
 
 ```brett
 züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 dxc4 5.a4 Bf5 6.e3 e6 7.Bxc4 Bb4
 pfeile: [%cal Gb4c3,Gf5e4]
 seite: schwarz
-text: Lf5 und Lb4 kämpfen beide gegen e4.
+text: Die Läufer auf f5 und b4 kämpfen beide gegen e4.
 ```
 
 ### Was wäre, wenn du sofort ...e6 spielst?
@@ -54,7 +60,7 @@ Weiß schlägt zweimal auf b5, und deine Kette ist zerstört.
 züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 dxc4 5.a4 b5 6.axb5 cxb5 7.Nxb5
 pfeile: [%csl Yb5]
 seite: schwarz
-text: Zu früh: Die Bauernkette ist weg, der Sb5 steht stark.
+text: Zu früh: Die Bauernkette ist weg, der Springer b5 steht stark.
 ```
 
 ## Welcher Plan wann?
@@ -105,7 +111,7 @@ text: Jetzt geht e5: Springer und Läufer decken das Feld.
 ```
 
 ## Die Halbslawisch-Idee
-Mit ...e6 bleibt der Lc8 erst drin. Nach ...dxc4 und ...b5 kommt er über b7.
+Mit ...e6 bleibt der Lc8 erst drin. Schlägst du auf c4 und spielst b5, kommt er über b7.
 
 ```brett
 züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 e6 5.e3 Nbd7 6.Bd3 dxc4 7.Bxc4 b5 8.Bd3 Bb7
@@ -161,10 +167,16 @@ text: Die Dame greift b7 und d5 gleichzeitig an.
 ## Praxis statt Engine
 Weiß steht minimal besser, viele Partien enden remis. Praktisch angenehm: Dein Damenläufer kommt meist heraus, und du hast kaum Schwächen.
 
+```brett
+züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 dxc4 5.a4 Bf5
+pfeile: [%cal Gf5e4,Ge7e6]
+text: Dein Damenläufer ist draußen und bewacht e4. Jetzt darf e6 kommen.
+```
+
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
 - Nach 1.d4 d5 2.c4 c6 3.Sf3 Sf6 4.Sc3 dxc4 5.e4 b5 6.e5 Sd5: **7.Sxd5?** Antwort: **7...cxd5** (+1,6 für dich, Häufigkeit etwa 37 %). Deine Bauern stehen fest, du behältst den Mehrbauern.
-- Nach 1.d4 d5 2.c4 c6 3.cxd5 cxd5 4.Sc3 Sf6 5.Lf4 Sc6: **6.Sb5?** Antwort: **6...e5** (+2,5 für dich, Häufigkeit etwa 21 %). ...e5 sperrt den Läufer von c7 ab.
+- Nach 1.d4 d5 2.c4 c6 3.cxd5 cxd5 4.Sc3 Sf6 5.Lf4 Sc6: **6.Sb5?** Antwort: **6...e5** (+2,5 für dich, Häufigkeit etwa 21 %). Dein Bauer sperrt den Läufer f4 von c7 ab.
 - Nach 1.d4 d5 2.c4 c6 3.Sf3 Sf6 4.Sc3 dxc4 5.e3 b5 6.a4 b4 7.Sb1 La6 8.Le2 e6 9.0-0 Le7: **10.b3?** Antwort: **10...c3** (+6,1 für dich, Häufigkeit etwa 14 %). Der Freibauer sperrt den Springer b1 ein.
 - Nach 1.d4 d5 2.c4 c6 3.Sf3 Sf6 4.Sc3 e6 5.Lg5 dxc4 6.e4 b5 7.e5 h6: **8.exf6?** Antwort: **8...hxg5** (+2,3 für dich, Häufigkeit etwa 22 %). Du holst die Figur zurück und behältst den Mehrbauern.

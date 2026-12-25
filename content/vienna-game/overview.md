@@ -1,7 +1,13 @@
-> Sc3 deckt e4, Lc4 zielt auf f7, und dein f-Bauer bleibt frei. Greift Schwarz ungeschützt zu, kommt die Dame.
+> Der Springer auf c3 deckt e4, der Läufer auf c4 zielt auf f7, und dein f-Bauer bleibt frei. Greift Schwarz ungeschützt zu, kommt die Dame.
 
-## 1. Sc3 hält den f-Bauern frei
-Anders als 2.Sf3 lässt 2.Sc3 den Weg für f4 offen. Dieser Stoß greift e5 an und öffnet die f-Linie gegen f7.
+```brett
+züge: 1.e4 e5 2.Nc3 Nf6 3.Bc4
+pfeile: [%cal Gc3e4,Gc4f7,Gf2f4]
+text: Der Springer deckt e4, der Läufer zielt auf f7, und dein f-Bauer kann vor.
+```
+
+## 1. Der Springer hält den f-Bauern frei
+Auf c3 lässt der Springer den Weg für f4 offen. Dieser Stoß greift e5 an und öffnet die f-Linie gegen f7.
 
 ```brett
 züge: 1.e4 e5 2.Nc3 Nf6 3.Bc4
@@ -10,7 +16,7 @@ text: Der Läufer zielt auf f7. f4 kommt, sobald e4 sicher ist.
 ```
 
 ## 2. Erst e4 sichern, dann f4
-Sofort 4.f4 gegen ...Sc6 verliert den e-Bauern. Mit 4.d3 ist er gedeckt, und der Hebel kommt danach.
+Spielst du sofort f4, verlierst du den e-Bauern. Mit d3 ist er gedeckt, und der Hebel kommt danach.
 
 ```brett
 züge: 1.e4 e5 2.Nc3 Nf6 3.Bc4 Nc6 4.d3 Bc5 5.f4
@@ -19,7 +25,7 @@ text: Jetzt greift f4 den Bauern e5 an. Der Lc5 zielt auf f2 und stört die Roch
 ```
 
 ## 3. Den Lc5 ausschalten
-Der Läufer auf c5 verhindert nach f4 die kurze Rochade. Sa4 tauscht ihn, dann gehört die f-Linie deinem Turm.
+Der Läufer auf c5 verhindert nach f4 die kurze Rochade. Dein Springer auf a4 tauscht ihn, dann gehört die f-Linie deinem Turm.
 
 ```brett
 züge: 1.e4 e5 2.Nc3 Nf6 3.Bc4 Nc6 4.d3 Bc5 5.f4 d6 6.Nf3 Bg4 7.Na4
@@ -28,16 +34,16 @@ text: Erst tauschst du den Läufer auf c5 oder b6, dann darf dein König nach g1
 ```
 
 ## Was wäre, wenn Schwarz auf e4 nimmt?
-3...Sxe4 sieht stark aus, weil nach 4.Sxe4 der Zug ...d5 alles zurückholt. Du nimmst deshalb nicht zurück, sondern drohst Matt mit 4.Dh5.
+Das sieht stark aus: Schlägst du zurück, holt d5 alles wieder. Droh stattdessen Matt mit der Dame auf h5.
 
 ```brett
 züge: 1.e4 e5 2.Nc3 Nf6 3.Bc4 Nxe4 4.Qh5
 pfeile: [%cal Gh5f7,Gc4f7,Gh5e5]
-text: Matt auf f7 und Angriff auf e5 zugleich. Nur 4...Sd6 hält das Gleichgewicht.
+text: Matt auf f7 und Angriff auf e5 zugleich. Nur der Springer nach d6 hält das Gleichgewicht.
 ```
 
 ## Was wäre, wenn die Dame nach f6 geht?
-Nach 4...Sd6 5.Lb3 Df6 springt 6.Sd5. Der Springer greift die Dame an und droht auf c7.
+Dein Springer geht nach d5. Er greift die Dame an und droht auf c7.
 
 ```brett
 züge: 1.e4 e5 2.Nc3 Nf6 3.Bc4 Nxe4 4.Qh5 Nd6 5.Bb3 Qf6 6.Nd5
@@ -45,8 +51,8 @@ pfeile: [%cal Gd5f6,Gd5c7]
 text: Die Gabel auf c7 gewinnt den Turm.
 ```
 
-## Was wäre, wenn Schwarz 2...Sc6 und 3...Lc5 spielt?
-Der Läufer verlässt f8, also deckt niemand g7. 4.Dg4 greift sofort an.
+## Was wäre, wenn Schwarz Springer und Läufer nach c6 und c5 stellt?
+Der Läufer verlässt f8, also deckt niemand g7. Deine Dame greift von g4 aus sofort an.
 
 ```brett
 züge: 1.e4 e5 2.Nc3 Nc6 3.Bc4 Bc5 4.Qg4
@@ -84,7 +90,7 @@ text: Der Turm steht schon auf f1. Schlägt Schwarz auf f4, wirkt er sofort.
 ```
 
 ## Was der Gegner will
-Schwarz will ...d5 durchsetzen, deinen Lc4 mit ...Sa5 tauschen oder mit ...Lc5 deine Rochade stören.
+Schwarz will ...d5 durchsetzen, deinen Läufer c4 tauschen oder mit dem Läufer auf c5 deine Rochade stören.
 
 ```brett
 züge: 1.e4 e5 2.Nc3 Nf6 3.Bc4 c6 4.Nf3 d5
@@ -130,6 +136,12 @@ text: Springer und Läufer zielen beide auf f2.
 
 ## Praxis statt Engine
 Die Engine sieht Gleichstand. Bis 1800 Elo findet Schwarz nach der Dame auf h5 den einzigen guten Zug aber selten.
+
+```brett
+züge: 1.e4 e5 2.Nc3 Nf6 3.Bc4 Nxe4 4.Qh5
+pfeile: [%cal Gh5f7,Re4d6]
+text: Es droht Matt auf f7. Nur der Springer nach d6 hält die Stellung.
+```
 
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:

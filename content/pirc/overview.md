@@ -1,5 +1,11 @@
 > Erst aufbauen, dann angreifen: ...Sf6, ...g6, ...Lg7, und der weiße Aufbau wählt deinen Hebel.
 
+```brett
+züge: 1.e4 d6 2.d4 Nf6 3.Nc3 g6 4.Nf3 Bg7
+pfeile: [%cal Ge7e5,Gc7c5] [%csl Yd4]
+text: Springer und Läufer stehen. Mit e5 oder c5 greifst du jetzt d4 an.
+```
+
 ## Die Idee
 Du überlässt Weiß e4 und d4, um sein Zentrum später anzugreifen. Dein Läufer auf g7 wartet darauf, dass die Diagonale aufgeht.
 
@@ -10,7 +16,7 @@ text: Weiß hat die Mitte: d4 und e4 sind deine Ziele. Der Springer greift e4 sc
 ```
 
 ## Schritt 1: Aufbau
-...Sf6 greift e4 an, dann ...g6 und ...Lg7. Gegen ruhige Aufstellungen rochierst du gleich.
+Der Springer greift von f6 aus e4 an, dann folgen g6 und der Läufer nach g7. Gegen ruhige Aufstellungen rochierst du gleich.
 
 ```brett
 züge: 1.e4 d6 2.d4 Nf6 3.Nc3 g6 4.Nf3 Bg7 5.Be2 O-O 6.O-O
@@ -37,7 +43,7 @@ text: c5 greift d4 an. Auf e5 würde Weiß einfach mit dem f-Bauern schlagen.
 ```
 
 ## Was wäre, wenn Weiß Lh6 plant?
-Du lässt den König noch in der Mitte und spielst ...c6 und ...b5. Lh6 trifft dann keinen rochierten König.
+Du lässt den König noch in der Mitte und spielst ...c6 und ...b5. Der Läufer auf h6 trifft dann keinen rochierten König.
 
 ```brett
 züge: 1.e4 d6 2.d4 Nf6 3.Nc3 g6 4.Be3 c6 5.Qd2 b5
@@ -46,7 +52,7 @@ text: b4 vertreibt den Springer, der e4 deckt. Der Läufer auf h6 trifft keinen 
 ```
 
 ## Was wäre, wenn Weiß früh abweicht?
-Spielt Weiß 3.f3, 3.Ld3 oder 3.Sd2, ist d4 schwächer gedeckt. Dann kommt sofort ...e5.
+Spielt Weiß f3 oder stellt Läufer oder Springer vor die Dame, ist d4 schwächer gedeckt. Dann kommt sofort ...e5.
 
 ```brett
 züge: 1.e4 d6 2.d4 Nf6 3.Bd3
@@ -93,7 +99,7 @@ text: e6 greift d5 an und öffnet die e-Linie.
 ```
 
 ## Was der Gegner will
-Weiß will e4-e5, f4-f5 oder mit Lh6 und h4-h5 deinen König angreifen. Antworte in der Mitte.
+Weiß will e5, f5 oder mit dem Läufer auf h6 und dem h-Bauern deinen König angreifen. Antworte in der Mitte.
 
 ```brett
 züge: 1.e4 d6 2.d4 Nf6 3.Nc3 g6 4.f4 Bg7 5.Nf3 O-O
@@ -139,6 +145,12 @@ text: Der h-Bauer greift g6 an, dahinter wartet der Turm h1. Du schlägst sofort
 
 ## Praxis statt Engine
 Objektiv steht Weiß etwas besser. Dafür spielst du gegen alles denselben Aufbau und kennst die Pläne besser als viele Gegner.
+
+```brett
+züge: 1.e4 d6 2.d4 Nf6 3.Nc3 g6 4.f4 Bg7
+pfeile: [%cal Ge8g8] [%csl Yd6,Yf6,Yg6,Yg7]
+text: Das spielst du fast immer: d6, Springer f6, g6, Läufer g7. Dann geht der König nach g8.
+```
 
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:

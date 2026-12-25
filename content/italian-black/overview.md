@@ -1,7 +1,13 @@
 > Greif e4 an, halte e5 und spiel ...d5 erst, wenn er vorbereitet ist.
 
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.d3 Nf6 5.O-O d6
+pfeile: [%cal Gf6e4,Gd6e5]
+text: Der Springer greift e4 an, der Bauer d6 hält e5.
+```
+
 ## Die Idee
-Weiß zielt mit dem Lc4 auf f7 und will mit c3 und d4 die Mitte bauen. Bei jedem weißen Zug fragst du: Droht Sg5 oder d4?
+Weiß zielt mit dem Läufer c4 auf f7 und will mit c3 und d4 die Mitte bauen. Bei jedem weißen Zug fragst du: Droht der Springer nach g5 oder der Bauer nach d4?
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5
@@ -10,7 +16,7 @@ text: Weiß zielt auf f7, dein Läufer antwortet gegen f2.
 ```
 
 ## 1. e4 unter Druck setzen
-...Sf6 greift e4 an. Kommt danach 5.Sg5, deckt die Rochade f7.
+Der Springer greift von f6 aus e4 an. Kommt der weiße Springer nach g5, deckt die Rochade f7.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.d3 Nf6
@@ -29,7 +35,7 @@ text: d6 deckt e5. Der h-Bauer nimmt Weiß das Feld g5.
 ```
 
 ## 3. Dem Läufer ein Versteck geben
-Mit ...a6 bekommt dein Lc5 das Feld a7. Dort bleibt er auf der Diagonale nach f2.
+Mit ...a6 bekommt dein Läufer c5 das Feld a7. Dort bleibt er auf der Diagonale nach f2.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.O-O Nf6 5.d3 d6 6.h3 h6 7.c3 O-O 8.Re1 a6
@@ -38,7 +44,7 @@ text: Kommt Weiß nach d4, weicht der Läufer nach a7 aus.
 ```
 
 ## Was wäre, wenn du zu früh ...d5 spielst?
-Nach 8...d5? folgt 9.exd5 Sxd5 10.Sxe5. Du verlierst den Bauern e5.
+Nach dem Tausch auf d5 schlägt sein Springer auf e5. Du verlierst einen Bauern.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.O-O Nf6 5.d3 d6 6.h3 h6 7.c3 O-O 8.Re1 d5 9.exd5 Nxd5
@@ -57,7 +63,7 @@ text: Schach gegen den König statt Rückzug.
 ```
 
 ## Was wäre, wenn du den Läufer nur zurückziehst?
-Nach 5...Lb6? folgt 6.dxe5 Sxe4 7.Dd5. Matt auf f7 droht und der Springer hängt.
+Weiß schlägt auf e5 und stellt die Dame nach d5. Matt auf f7 droht und der Springer hängt.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d4 Bb6 6.dxe5 Nxe4 7.Qd5
@@ -105,7 +111,7 @@ text: d6 greift die Dame auf c5 an. Du hast eine Figur mehr.
 ```
 
 ## Was der Gegner will
-Weiß will d4 mit Raum oder mit Lg5 und Sd5 deinen Sf6 treffen.
+Weiß will d4 mit Raum oder mit Läufer auf g5 und Springer auf d5 deinen Springer f6 treffen.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.Nc3 Nf6 5.O-O d6 6.d3 Bg4 7.h3 Bh5 8.Bg5
@@ -153,9 +159,15 @@ text: Springer und Läufer greifen f6 an. Spiel deshalb vorher h6.
 ## Praxis statt Engine
 Weiß steht kaum besser. Unter 1800 Elo entscheidet, ob du den Angriff auf f7 rechtzeitig siehst.
 
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.d3 Nf6 5.Ng5
+pfeile: [%cal Rg5f7,Rc4f7,Ge8g8]
+text: So sieht der Angriff auf f7 aus. Rochiere sofort, dann deckt der Turm mit.
+```
+
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
 - Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.0-0 Sf6 5.c3 Sxe4: **6.Te1?** Antwort: **6...Lxf2+ 7.Kh1 Lxe1** (+7,5 für dich, Häufigkeit etwa 13 %). Der Läufer gabelt König und Turm.
 - Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.Lxf7+ Kxf7: **5.Sg5+?** Antwort: **5...Dxg5** (+8,3 für dich, Häufigkeit etwa 11 %). Weiß hat zwei Figuren für einen Bauern gegeben.
-- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.c3 Sf6 5.d4 exd4 6.e5 d5 7.Lb5 Se4 8.cxd4 Lb4+: **9.Sc3?** Antwort: **9...Sxc3** (+2,3 für dich, Häufigkeit etwa 13 %). Auf 10.bxc3 folgt 10...Lxc3+ mit Angriff auf den Turm.
+- Nach 1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.c3 Sf6 5.d4 exd4 6.e5 d5 7.Lb5 Se4 8.cxd4 Lb4+: **9.Sc3?** Antwort: **9...Sxc3 10.bxc3 Lxc3+** (+2,3 für dich, Häufigkeit etwa 13 %). Dein Läufer gibt Schach und greift den Turm a1 an.

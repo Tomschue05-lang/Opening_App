@@ -1,7 +1,13 @@
 > Überlass Weiß das Zentrum, rochiere schnell und schlag dann zu: meist mit ...e5 oder ...c5. Danach zeigt die Bauernkette, wo du angreifst.
 
+```brett
+züge: 1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O 6.Be2
+pfeile: [%cal Ge7e5,Gc7c5] [%csl Yd4]
+text: Dein König steht sicher. Jetzt greifst du d4 mit e5 oder c5 an.
+```
+
 ## Die Idee
-Weiß darf drei Bauern ins Zentrum stellen. Du stellst Sf6, g6, Lg7 und d6 auf und greifst das Zentrum dann an.
+Weiß darf drei Bauern ins Zentrum stellen. Du stellst den Springer nach f6, den Läufer nach g7 und den Bauern nach d6. Dann greifst du das Zentrum an.
 
 ```brett
 züge: 1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O 6.Be2 e5
@@ -17,7 +23,7 @@ Dann tauscht Weiß die Damen, du verlierst die Rochade und einen Bauern.
 züge: 1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 e5 6.dxe5 dxe5 7.Qxd8+ Kxd8 8.Nxe5
 pfeile: [%cal Re5f7]
 seite: schwarz
-text: Der Se5 hat den Bauern geholt und schielt auf f7.
+text: Der Springer e5 hat den Bauern geholt und schielt auf f7.
 ```
 
 ## Die Kette zeigt den Weg
@@ -40,7 +46,7 @@ text: Dein Turm ist aus der Fesselung heraus. Weiß droht mit dem Springer nach 
 ```
 
 ## Gegen f3, f4 und Lg5: ...c5
-Baut Weiß groß, greifst du d4 von der Seite an. Nach d5 folgt ...e6 und ...exd5.
+Baut Weiß groß, greifst du d4 von der Seite an. Nach d5 folgt e6, dann tauschst du auf d5.
 
 ```brett
 züge: 1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.f3 O-O 6.Be3 c5 7.Nge2 Nc6 8.d5 Ne5 9.Ng3 e6 10.Be2 exd5 11.cxd5 a6
@@ -133,6 +139,12 @@ text: Weiß bricht mit c5 durch und zielt auf c7.
 
 ## Praxis statt Engine
 Weiß hat mehr Raum und steht etwas besser. In der Praxis ist dein Plan leichter zu spielen, denn Weiß muss den eigenen König genau verteidigen.
+
+```brett
+züge: 1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O 6.Be2 e5 7.O-O Nc6 8.d5 Ne7 9.Ne1 Nd7 10.Be3 f5 11.f3 f4 12.Bf2 g5
+pfeile: [%cal Gg5g4] [%csl Yg1]
+text: Deine Bauern laufen auf den König g1 zu. Als Nächstes kommt g4.
+```
 
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:

@@ -1,5 +1,11 @@
 > Halte d5 mit ...e6 fest. Danach zählen zwei Fragen: Wie befreist du dich und wie kommt der Lc8 ins Spiel?
 
+```brett
+züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O
+pfeile: [%cal Ge6d5] [%csl Yc8]
+text: e6 hält d5 fest, sperrt aber den Läufer c8 ein.
+```
+
 ## 1. Der feste Punkt d5
 Nach 2...e6 kannst du auf d5 immer mit einem Bauern zurücknehmen. Der Preis: Dein Lc8 ist eingesperrt und du hast weniger Raum.
 
@@ -10,7 +16,7 @@ text: d5 steht fest, aber der Läufer c8 schaut auf die eigenen Bauern.
 ```
 
 ## 2. Befreien durch Tausch
-Wer wenig Raum hat, will Figuren loswerden. ...Se4 tauscht gleich zwei Paare.
+Wer wenig Raum hat, will Figuren loswerden. Der Springer auf e4 tauscht gleich zwei Paare.
 
 ```brett
 züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 h6 7.Bh4 Ne4
@@ -52,17 +58,17 @@ Erst muss der Sc3 weg. Sonst schlägt Weiß zweimal auf d5.
 züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 Nbd7 7.Rc1 c6 8.Bd3 dxc4 9.Bxc4 Nd5 10.Bxe7 Qxe7 11.O-O e5 12.Bxd5 cxd5 13.Nxd5
 pfeile: [%cal Rd5e7]
 seite: schwarz
-text: Sxd5 greift deine Dame an und gewinnt Material.
+text: Der Springer d5 greift deine Dame an und gewinnt Material.
 ```
 
-## 6. Was wäre, wenn ...Se4 zu früh kommt?
-Im Tartakower braucht ...Se4 die Vorbereitung mit ...Sbd7 und ...c5.
+## 6. Was wäre, wenn der Springer zu früh nach e4 geht?
+Im Tartakower braucht der Sprung nach e4 Vorbereitung: zuerst den Springer nach d7, dann c5.
 
 ```brett
 züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 h6 7.Bh4 b6 8.Bd3 Ne4 9.Bxe7 Qxe7 10.Nxe4 dxe4 11.Bxe4
 pfeile: [%cal Re4a8]
 seite: schwarz
-text: Der Bauer ist weg und der Ta8 hängt.
+text: Der Bauer ist weg und der Turm a8 hängt.
 ```
 
 ## 7. Die Falle mit 4...Sbd7
@@ -150,6 +156,12 @@ text: Läufer und Dame zielen auf h7. Der Springer auf f6 muss dort bleiben.
 
 ## Praxis statt Engine
 Solide heißt nicht passiv: Spiel rechtzeitig c5 oder e5, sonst fehlt dir der Raum.
+
+```brett
+züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 h6 7.Bh4 b6 8.Bd3 Bb7
+pfeile: [%cal Gc7c5] [%csl Yd4]
+text: König und Läufer stehen gut. Jetzt greift c5 den Bauern d4 an und schafft Raum.
+```
 
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:

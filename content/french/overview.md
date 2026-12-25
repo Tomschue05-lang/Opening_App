@@ -1,5 +1,11 @@
 > ...e6 stützt ...d5. Schiebt Weiß vor, greifst du seine Kette an: unten mit ...c5, oben mit ...f6. Der Preis ist dein Lc8.
 
+```brett
+züge: 1.e4 e6 2.d4 d5 3.e5
+pfeile: [%cal Gc7c5,Gf7f6] [%csl Yd4,Ye5]
+text: c5 greift d4 an, f6 kommt später gegen e5.
+```
+
 ## 1. Erst stützen, dann fragen
 Weil e6 schon steht, kann d5 den Bauern e4 angreifen. Weiß muss schieben, tauschen oder decken.
 
@@ -11,7 +17,7 @@ text: e6 deckt d5, d5 fragt e4.
 ```
 
 ## 2. Die Kette an der Basis
-Nach e5 steht d4-e5. d4 trägt e5, also zielst du auf d4.
+Nach e5 stehen d4 und e5 als Kette. d4 trägt e5, also zielst du auf d4.
 
 ```brett
 züge: 1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Nc6 5.Nf3 Qb6
@@ -38,7 +44,7 @@ text: Der Läufer nach d7 nimmt Weiß das Schach auf b5. Erst danach schlägst d
 ```
 
 ## Was wäre, wenn Weiß tauscht?
-Nach exd5 gibt es keine Kette. Dafür ist dein Lc8 frei, und du entwickelst einfach aktiv.
+Nach dem Tausch auf d5 gibt es keine Kette. Dafür ist dein Lc8 frei, und du entwickelst einfach aktiv.
 
 ```brett
 züge: 1.e4 e6 2.d4 d5 3.exd5 exd5
@@ -133,9 +139,15 @@ text: Der Läufer zielt auf h7, der Springer will nach g5. Schlag schnell mit f6
 ## Praxis statt Engine
 Weiß steht etwas besser. Dafür kennst du deine Pläne immer: c5, Druck auf d4, später f6.
 
+```brett
+züge: 1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Nc6 5.Nf3
+pfeile: [%cal Gc5d4,Gc6d4,Gd8b6]
+text: Bauer und Springer greifen d4 an. Die Dame kommt über b6 dazu.
+```
+
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
 - Nach 1.e4 e6 2.d4 d5 3.Sc3 Lb4 4.e5 c5 5.a3 Lxc3+ 6.bxc3 Se7 7.Dg4 Dc7 8.Dxg7 Tg8 9.Dxh7 cxd4: **10.cxd4?** Antwort: **10...Dc3+** (+6,3 für dich, Häufigkeit etwa 52 %). Doppelangriff auf König und Turm a1.
-- Nach 1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Sc6 5.Sf3 Db6 6.Le2 cxd4 7.cxd4 Sh6 8.Sc3 Sf5 9.Sa4 Da5+ 10.Ld2 Lb4: **11.0-0?** Antwort: **11...Lxd2 12.Sxd2 Sfxd4** (+3,7 für dich, Häufigkeit etwa 37 %). Auf 12.Dxd2 folgt 12...Dxa4.
+- Nach 1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Sc6 5.Sf3 Db6 6.Le2 cxd4 7.cxd4 Sh6 8.Sc3 Sf5 9.Sa4 Da5+ 10.Ld2 Lb4: **11.0-0?** Antwort: **11...Lxd2 12.Sxd2 Sfxd4** (+3,7 für dich, Häufigkeit etwa 37 %). Der Springer f3 musste zurückschlagen und deckt d4 nicht mehr.
 - Nach 1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Sc6 5.Sf3 Db6 6.Ld3 cxd4 7.cxd4 Ld7: **8.Le3?** Antwort: **8...Dxb2** (+4,1 für dich, Häufigkeit etwa 15 %). Der Läufer deckt b2 nicht mehr.

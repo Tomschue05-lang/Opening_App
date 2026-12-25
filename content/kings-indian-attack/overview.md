@@ -1,5 +1,11 @@
 > Ein Aufbau gegen fast alles: erst den König sichern, dann e4, dann e5. Danach wandern deine Figuren zum Königsflügel.
 
+```brett
+züge: 1.Nf3 d5 2.g3 Nf6 3.Bg2 e6 4.O-O Be7 5.d3 O-O 6.Nbd2 c5 7.e4 Nc6 8.Re1 Qc7
+pfeile: [%cal Ge4e5,Gd2f1]
+text: Als Nächstes kommt e5. Danach geht der Springer von d2 über f1 zum Königsflügel.
+```
+
 ## 1. Der Aufbau
 Springer f3, Läufer g2, kurze Rochade, d3 und Springer d2. Das spielst du immer, egal was Schwarz macht.
 
@@ -27,7 +33,7 @@ pfeile: [%cal Rc7e5,Rc6e5,Rd7e5,Gf3e5,Ge2e5]
 text: Drei gegen drei: Springer f3, Dame e2 und dahinter der Turm e1 halten e5.
 ```
 
-### Was wäre, wenn du De2 vergisst?
+### Was wäre, wenn du die Dame auf e2 vergisst?
 Dann ist e5 einmal zu wenig gedeckt.
 
 ```brett
@@ -160,11 +166,17 @@ text: Seine Bauern laufen weiter nach a4 und b3. Jeder deiner Züge muss zum Kö
 ## Praxis statt Engine
 Die Engine sieht Gleichstand. Wichtiger ist, dass du nach zehn Zügen weißt, was zu tun ist, und dein Gegner oft nicht.
 
+```brett
+züge: 1.Nf3 d5 2.g3 Nf6 3.Bg2 e6 4.O-O Be7 5.d3 O-O 6.Nbd2 c5 7.e4 Nc6 8.Re1 Qc7 9.e5 Nd7 10.Qe2 b5
+pfeile: [%cal Gh2h4,Gd2f1]
+text: Nach zehn Zügen steht dein Plan fest: der h-Bauer nach vorn, der Springer nach f1.
+```
+
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
 - Nach 1.e4 e6 2.d3 d5 3.Sd2 Sf6 4.Sgf3 c5 5.g3 Sc6 6.Lg2 Ld6 7.0-0 0-0 8.Te1 Dc7 9.De2: **9...Te8?** Antwort: **10.e5** (+5,0 für dich, Häufigkeit etwa 34 %). Die Gabel trifft Läufer und Springer, und dein Bauer e5 ist dreimal gedeckt.
-- Nach 1.e4 e6 2.d3 d5 3.Sd2 Sf6 4.Sgf3 c5 5.g3: **5...Ld6?** Antwort: **6.e5** (+4,7 für dich, Häufigkeit etwa 10 %). Die Gabel trifft Läufer und Springer, auf 6...Lxe5 folgt 7.Sxe5.
+- Nach 1.e4 e6 2.d3 d5 3.Sd2 Sf6 4.Sgf3 c5 5.g3: **5...Ld6?** Antwort: **6.e5 Lxe5 7.Sxe5** (+4,7 für dich, Häufigkeit etwa 10 %). Die Gabel trifft Läufer und Springer, einer von beiden fällt.
 - Nach 1.e4 e6 2.d3 d5 3.Sd2 dxe4 4.dxe4 Sf6 5.Sgf3 Lb4 6.e5 Sfd7 7.Ld3 Le7 8.De2 Sc6 9.0-0 0-0 10.Td1: **10...b6?** Antwort: **11.De4** (+6,5 für dich, Häufigkeit etwa 12 %). Die Dame droht Matt auf h7 und greift den Sc6 an.
 - Nach 1.e4 c5 2.Sf3 e6 3.d3 a6 4.g3 b5 5.Lg2 Lb7 6.0-0 Le7 7.Te1 d6 8.d4 cxd4 9.Sxd4: **9...Sf6?** Antwort: **10.e5** (+2,5 für dich, Häufigkeit etwa 32 %). Der Bauer greift den Springer an, und dein Lg2 zielt auf b7.
 - Nach 1.Sf3 d5 2.g3 c5 3.Lg2 Sc6 4.0-0 e5 5.d3 Sf6 6.e4 dxe4 7.dxe4: **7...Sxe4?** Antwort: **8.Dxd8+ Kxd8 9.Sxe5** (+2,1 für dich, Häufigkeit etwa 26 %). Du holst den Bauern zurück, und der schwarze König steht in der Mitte.

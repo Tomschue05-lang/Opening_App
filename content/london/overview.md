@@ -1,5 +1,11 @@
 > Erst der Läufer, dann e3 und c3: Die Pyramide hält die Mitte, dein Springer landet auf e5.
 
+```brett
+züge: 1.d4 d5 2.Bf4 Nf6 3.e3
+pfeile: [%cal Gc2c3,Gg1f3] [%csl Ye5]
+text: Der Läufer ist draußen. c3 stützt d4, der Springer geht über f3 nach e5.
+```
+
 ## Der rote Faden
 Der Damenläufer muss vor e3 raus, sonst bleibt er eingesperrt. Auf f4 schielt er auf c7 und bewacht e5.
 
@@ -19,7 +25,7 @@ text: c3 und e3 halten d4. Der Springer geht nach e5.
 ```
 
 ## Angriff am Königsflügel
-Ld3 zielt nach h7, dann folgen Se5 und f4 oder Df3. Der zweite Weg ist der Bruch e3-e4.
+Der Läufer zielt von d3 nach h7, dann folgen Springer nach e5 und f4. Der zweite Weg ist der Vorstoß nach e4.
 
 ```brett
 züge: 1.d4 d5 2.Bf4 Nf6 3.e3 e6 4.Nf3 Bd6 5.Bg3 O-O 6.Nbd2 c5 7.c3 Nc6 8.Bd3
@@ -28,7 +34,7 @@ text: Der Läufer zielt auf h7, der Springer geht nach e5. Der Vorstoß mit dem 
 ```
 
 ## Wann c3, wann c4?
-Gegen ...c5 und ...Db6 brauchst du c3. Fehlt ...c5, drückst du oft mit c4 selbst gegen d5.
+Gegen c5 und die Dame auf b6 brauchst du c3. Fehlt ...c5, drückst du oft mit c4 selbst gegen d5.
 
 ```brett
 züge: 1.d4 e6 2.Bf4 d5 3.e3 Bd6 4.Bg3 Bxg3 5.hxg3 Nf6 6.Nd2 Nc6 7.Ngf3 Qe7 8.c4
@@ -36,8 +42,8 @@ pfeile: [%cal Gc4d5,Gh1h7]
 text: c4 greift d5 an, der Turm zielt auf h7.
 ```
 
-## Was, wenn ...Db6?
-Dein Läufer deckt b2 nicht mehr. Mit Db3 bietest du den Damentausch an.
+## Was, wenn die Dame nach b6 geht?
+Dein Läufer deckt b2 nicht mehr. Mit der Dame auf b3 bietest du den Damentausch an.
 
 ```brett
 züge: 1.d4 d5 2.Bf4 Nf6 3.e3 c5 4.c3 Qb6 5.Qb3
@@ -60,7 +66,7 @@ Ohne Vorbereitung verlierst du Material. e4 kommt erst, wenn Figuren es stützen
 ```brett
 züge: 1.d4 d5 2.Bf4 Nf6 3.e3 e6 4.Nf3 Bd6 5.Bg3 O-O 6.Nbd2 c5 7.c3 Nc6 8.e4 Bxg3 9.hxg3 dxe4
 pfeile: [%cal Re4f3]
-text: Der Sf3 ist angegriffen.
+text: Der Springer f3 ist angegriffen.
 ```
 
 ## Welcher Plan wann?
@@ -93,7 +99,7 @@ text: Alles ist entwickelt, e4 steht. Als Nächstes droht e5 gegen den Springer.
 ```
 
 ## Was der Gegner will
-Er tauscht deinen Lf4 mit ...Ld6 oder ...Sh5. Oder er sprengt die Mitte mit ...c5 oder ...e5.
+Er tauscht deinen Lf4 mit dem Läufer auf d6 oder dem Springer auf h5. Oder er sprengt die Mitte mit ...c5 oder ...e5.
 
 ```brett
 züge: 1.d4 d5 2.Bf4 Nf6 3.e3 e6 4.Nf3 Bd6
@@ -140,7 +146,13 @@ text: Der Springer greift den Läufer f4 an. Mit h3 vorher hätte er das Feld h2
 ## Praxis statt Engine
 Die Engine sieht fast Gleichstand. Dafür kennst du deinen Plan besser als viele Gegner.
 
+```brett
+züge: 1.d4 d5 2.Bf4 c5 3.e3 Nc6 4.c3 Nf6 5.Nd2 e6 6.Ngf3 Bd6 7.Bg3 O-O 8.Bd3
+pfeile: [%cal Gf3e5,Gd3h7]
+text: Der Plan bleibt fast immer gleich: Springer nach e5, der Läufer zielt auf h7.
+```
+
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.d4 d5 2.Lf4 Sf6 3.e3 e6 4.Sf3 Ld6 5.Lg3 0-0 6.Sbd2 Sbd7 7.c3 b6 8.Ld3 Lb7 9.De2: **9...c5?** Antwort: **10.Lxd6** (+7,6 für dich, Häufigkeit etwa 21 %). ...c5 lässt den Läufer d6 ungedeckt.
+- Nach 1.d4 d5 2.Lf4 Sf6 3.e3 e6 4.Sf3 Ld6 5.Lg3 0-0 6.Sbd2 Sbd7 7.c3 b6 8.Ld3 Lb7 9.De2: **9...c5?** Antwort: **10.Lxd6** (+7,6 für dich, Häufigkeit etwa 21 %). Nach c5 deckt kein Bauer mehr den Läufer d6.

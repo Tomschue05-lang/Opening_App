@@ -16,20 +16,20 @@ const englisch = (s) => s.replace(/0/g, 'O').replace(/^[KDTLS]/, (c) => ({ K: 'K
 export const zuegeAus = (t) => t.split(/\s+/).map((w) => englisch(w.replace(/^\d+\.+/, '').replace(/[!?]+$/, ''))).filter(Boolean);
 const FIG = { K: 'König', D: 'Dame', T: 'Turm', L: 'Läufer', S: 'Springer' };
 /** Notation in Worte: „...Le6“ wird „Läufer nach e6“, „der Lc4“ wird „der Läufer auf c4“. */
-const ZUG = String.raw`(?:\d+\.(?:\.\.)?\s?|\.\.\.)?(?:[KDTLS][a-h1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8]|[a-h][1-8]|0-0(?:-0)?)[+#]?[!?]*`;
+const ZUG = String.raw`(?:(?<![a-h\d])\d+\.(?:\.\.)?|\.\.\.)?(?:[KDTLS][a-h1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8]|[a-h][1-8]|0-0(?:-0)?)[+#]?[!?]*`;
 const NACH = new RegExp(`\\b(N|n)ach ${ZUG}(?: ${ZUG}){2,}(?=[ ,:.])`, 'g'), REIHE = new RegExp(`(${ZUG}(?: ${ZUG})+)`);
 /** Lange Zugfolgen stehen auf dem Brett: „Nach 1.d4 d5 2.c4 e5 steht …“ wird „Hier steht …“. Kürzere bleiben Notation. */
 export const worte = (s) => s.replace(NACH, (_, n) => (n === 'N' ? 'Hier' : 'hier')).split(REIHE).map((t, i) => (i % 2 ? t : einzeln(t))).join('');
 const einzeln = (s) => s
-  .replace(/(\d+\.(\.\.)?|\.\.\.)\s?(?=[KDTLS]?[a-h]?[1-8]?x?[a-h][1-8]|0-0)/g, '')
+  .replace(/((?<![a-h\d])\d+\.(\.\.)?|\.\.\.)(?=[KDTLS]?[a-h]?[1-8]?x?[a-h][1-8]|0-0)/g, '')
   .replace(/0-0-0/g, 'lange Rochade').replace(/0-0/g, 'kurze Rochade')
-  .replace(/(?<![\wäöüß])([KDTLS])[a-h1-8]?(x?)([a-h][1-8])([+#]?)[!?]*/g, (_, f, x, sq, sch, i, ganz) => {
+  .replace(/(?<![\wäöüß])([KDTLS])[a-h1-8]?(x?)([a-h][1-8])([+#]?)(?:[!?]+(?!$))?/g, (_, f, x, sq, sch, i, ganz) => {
     if (x) return `${FIG[f]} auf ${sq}${sch === '+' ? ' mit Schach' : ''}`;
     if (sch === '+') return `${FIG[f]} nach ${sq} mit Schach`;
     return `${FIG[f]} ${/(^|\s)(de[rmns]|die|[dms]?eine?[nmrs]?|ihre?[nmr]?|zwischen|von|beide)( [a-zäöüß]+)? $/i.test(ganz.slice(0, i)) ? 'auf' : 'nach'} ${sq}`;
   })
   .replace(/(?<![\wäöüß])[a-h]x([a-h][1-8])\+?[!?]*/g, 'Bauer auf $1')
-  .replace(/\b([a-h][1-8])-([a-h][1-8])\b/g, '$1 nach $2').replace(/\b([a-h][1-8])[+!?]+/g, '$1')
+  .replace(/\b([a-h][1-8])-([a-h][1-8])\b/g, '$1 nach $2').replace(/\b([a-h][1-8])[+!?]+(?!$)/g, '$1')
   .replace(/\bvon (König|Turm|Läufer|Springer) auf/g, (_, f) => `des ${f}${f === 'Läufer' || f === 'Springer' || f === 'König' ? 's' : 'es'} auf`).replace(/\bvon Dame auf/g, 'der Dame auf');
 /** Felder, die ein Satz nennt. Nur sie dürfen markiert werden, sonst fragt man sich, warum. */
 export const felder = (t) => [...new Set(t.match(/[a-h][1-8](?!\d)/g) ?? [])];

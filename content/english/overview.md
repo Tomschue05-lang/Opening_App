@@ -1,7 +1,13 @@
 > c4 kämpft von der Seite um d5, der Lg2 verstärkt den Druck. Dein Zentrum legst du erst fest, wenn du siehst, wie Schwarz steht.
 
+```brett
+züge: 1.c4 e5 2.Nc3 Nf6 3.g3
+pfeile: [%cal Gc4d5,Gc3d5,Gf1g2]
+text: Bauer und Springer bewachen d5. Der Läufer kommt über g2 dazu.
+```
+
 ## 1. Der Griff nach d5
-c4 und Sc3 zielen beide auf d5.
+Bauer c4 und Springer c3 zielen beide auf d5.
 
 ```brett
 züge: 1.c4 Nf6 2.Nc3
@@ -37,7 +43,7 @@ text: Wer zuerst d4 spielt, bekommt die Initiative.
 ```
 
 ### Was wäre, wenn du b4 ohne Deckung spielst?
-Dann fehlt dem Sc3 sein Bauer.
+Dann fehlt dem Springer c3 sein Bauer.
 
 ```brett
 züge: 1.c4 c5 2.Nc3 Nc6 3.g3 g6 4.Bg2 Bg7 5.Nf3 e6 6.O-O Nge7 7.d3 O-O 8.Rb1 a5 9.a3 d6 10.b4
@@ -60,11 +66,11 @@ Du tauschst auf d5, spielst d4 und fesselst den Verteidiger.
 ```brett
 züge: 1.c4 e6 2.Nc3 d5 3.cxd5 exd5 4.d4 Nf6 5.Bg5
 pfeile: [%cal Gg5f6,Gc3d5]
-text: Der Sf6 deckt d5 und ist an die Dame gefesselt.
+text: Der Springer f6 deckt d5 und ist an die Dame gefesselt.
 ```
 
 ### Was wäre, wenn du d5 nicht zuerst tauschst?
-Gegen 1...d5 muss cxd5 kommen, sonst läuft der Bauer vor.
+Gegen d5 musst du sofort tauschen, sonst läuft der Bauer vor.
 
 ```brett
 züge: 1.c4 d5 2.Nc3 d4
@@ -158,10 +164,16 @@ text: Der Bauer e2 ist gefesselt und darf nicht schlagen: Der Springer setzt den
 ## Praxis statt Engine
 Dein Vorteil ist klein, und schnelle Siege sind selten. Dafür kennen viele Gegner die Pläne nicht, und du bestimmst die Struktur.
 
+```brett
+züge: 1.c4 e5 2.Nc3 Nc6 3.g3 g6 4.Bg2 Bg7 5.e3 d6 6.Nge2 Nge7 7.O-O O-O 8.d3 Be6 9.Rb1
+pfeile: [%cal Gb2b4] [%csl Yb5,Yc6]
+text: Ein Plan, den viele nicht kennen: Der b-Bauer läuft bis b5 gegen den Springer c6.
+```
+
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
 - Nach 1.c4 Sf6 2.Sc3 e6 3.Sf3 Lb4 4.Dc2 0-0 5.a3: **5...La5?** Antwort: **6.b4 Lb6 7.c5** (+5,3 für dich, Häufigkeit etwa 11 %). Der Läufer wird von den Bauern gefangen.
 - Nach 1.c4 c6 2.e4 d5 3.exd5 cxd5 4.cxd5 Dxd5 5.Sc3 Dd8 6.d4 Sf6 7.Sf3: **7...Sc6?** Antwort: **8.d5** (+1,9 für dich, Häufigkeit etwa 19 %). Der Springer muss zurück oder an den Rand.
 - Nach 1.c4 Sf6 2.Sc3 g6 3.g3 Lg7 4.Lg2 0-0 5.e4 d6 6.Sge2 c5 7.0-0 Sc6 8.d3 a6 9.h3: **9...b5?** Antwort: **10.e5 dxe5 11.Lxc6** (+2,7 für dich, Häufigkeit etwa 13 %). Der Bauer öffnet deinen Lg2 gegen den Sc6.
-- Nach 1.c4 e5 2.Sc3 Sf6 3.Sf3 Sc6 4.e3 Lb4 5.Dc2 Lxc3 6.Dxc3: **6...d5?** Antwort: **7.Sxe5** (+1,9 für dich, Häufigkeit etwa 10 %). Auf 7...Sxe5 folgt 8.Dxe5+, du hast einen Bauern mehr.
+- Nach 1.c4 e5 2.Sc3 Sf6 3.Sf3 Sc6 4.e3 Lb4 5.Dc2 Lxc3 6.Dxc3: **6...d5?** Antwort: **7.Sxe5 Sxe5 8.Dxe5+** (+1,9 für dich, Häufigkeit etwa 10 %). Die Dame schlägt mit Schach zurück, du hast einen Bauern mehr.

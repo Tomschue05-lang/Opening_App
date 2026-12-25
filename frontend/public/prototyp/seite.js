@@ -6,7 +6,7 @@ import { M, N, de, nr, opts } from './training.js';
 import { Lernen } from './lernen.js';
 import { linie, strich, tief } from './designs.js';
 import { actions, evalBar, h, plans, sheet } from './teile.js';
-import { felder, lade, worte, zuegeAus } from './laden.js';
+import { lade, worte, zuegeAus } from './laden.js';
 
 const stage = document.getElementById('stage'), cache = new Map();
 const hol = (p) => { if (!cache.has(p)) cache.set(p, fetch('/api/' + p).then((r) => { if (!r.ok) throw Error(r.status); return r.json(); }).catch((e) => { cache.delete(p); throw e; })); return cache.get(p); };
@@ -323,7 +323,7 @@ function falle(zeile) {
     for (const s of [...zuegeAus(t[2]), ...zuegeAus(t[3])]) { const z = c.move(s); bilder.at(-1).z = z; bilder.push({ c: new Chess(c.fen()), m: z }); }
     const f = bilder[0].z, NAME = { p: 'Bauer', n: 'Springer', b: 'Läufer', r: 'Turm', q: 'Dame', k: 'König' }, letzte = bilder.at(-1).m, beute = bilder.slice(2).filter((b) => b.m.color !== f.color && b.m.captured && b.m.captured !== 'p').at(-1)?.m.captured;
     // Sätze, die selbst Zugfolgen aufzählen, sagt das Brett besser.
-    const satz = t[5].split(/(?<=[^\s.]{2}[.!])\s+(?=[A-ZÄÖÜ])/).filter((x) => x && !/\d\.|[KDTLS]?x[a-h]\d|\.\.\./.test(x)).map(worte)[0];
+    const satz = t[5].split(/(?<=[^\s.]{2}[.!])\s+(?=[A-ZÄÖÜ])/).filter((x) => x && !/\d\.\S|[KDTLS]?x[a-h]\d|\.\.\./.test(x)).map(worte)[0];
     return {
       bilder, titel: /[kq]/.test(f.flags) ? 'Rochade' : `${NAME[f.piece]} ${f.captured ? 'schlägt' : 'nach'} ${f.to}`,
       warum: satz ?? (c.isCheckmate() ? 'Du setzt matt.' : beute ? `Du gewinnst ${{ n: 'einen Springer', b: 'einen Läufer', r: 'einen Turm', q: 'die Dame' }[beute]}.` : 'Danach stehst du klar besser.'),
@@ -331,6 +331,9 @@ function falle(zeile) {
     };
   } catch { return null; }
 }
+const WERT = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 99 };
+/** Was der Zug m angreift: König, wertvollere oder ungedeckte Figuren, höchstens zwei. */
+const ziele = (c, m) => c.board().flat().filter((x) => x && x.color !== m.color && c.attackers(x.square, m.color).includes(m.to) && (WERT[x.type] > WERT[c.get(m.to).type] || !c.attackers(x.square, x.color).length)).sort((a, b) => WERT[b.type] - WERT[a.type]).slice(0, 2).map((x) => x.square);
 async function konzepte(id) {
   const o = await hol('openings/' + id), teile = [], start = spiel(o.line.map((x) => x.san));
   for (const b of o.guide) {
@@ -343,8 +346,9 @@ async function konzepte(id) {
     }
   }
   const g = geruest(), roll = h('<div class="roll lesen" tabindex="0"></div>');
+  g.ich = o.side === 'b' ? 'b' : 'w';
   if (o.side === 'b') { g.b.flip = true; g.b.drawCoords(); }
-  const absatz = (md) => md.split(/\n+/).filter(Boolean).map((z) => { const t = z.match(/^(#+|>|-|\*)\s+(.*)/), e = text(!t ? 'p' : t[1][0] === '#' ? (t[1].length > 2 ? 'h3' : 'h2') : t[1] === '>' ? 'blockquote' : 'p', worte((t ? t[2] : z).replace(/[*_`]/g, '')).replace(/^./, (x) => x.toUpperCase())); if (t && /[-*]/.test(t[1])) e.className = 'punkt'; return e; });
+  const absatz = (md) => md.split(/\n+/).filter(Boolean).map((z) => { const t = z.match(/^(#+|>|-|\*)\s+(.*)/), e = text(!t ? 'p' : t[1][0] === '#' ? (t[1].length > 2 ? 'h3' : 'h2') : t[1] === '>' ? 'blockquote' : 'p', worte((t ? t[2] : z).replace(/[*_`]/g, '')).replace(/^(?![a-h][1-8])./, (x) => x.toUpperCase())); if (t && /[-*]/.test(t[1])) e.className = 'punkt'; return e; });
   let jetzt = null, uhr = 0, schritt = 0;
   const stuecke = teile.map((t) => {
     const e = h('<section></section>');
@@ -364,7 +368,9 @@ async function konzepte(id) {
     clearTimeout(uhr);
     schritt = k;
     const { bilder } = t.falle, b = bilder[k];
-    g.zeig(b.c, b.m, b.z ? [[b.z.color === 'w' ? 'G' : 'R', b.z.from, b.z.to]] : []);
+    // Nach deinem Zug zeigen die Pfeile, was er angreift, sonst den nächsten Zug.
+    const trifft = b.m?.color === g.ich && k ? ziele(b.c, b.m) : [];
+    g.zeig(b.c, b.m, trifft.length ? trifft.map((s) => [b.m.color === 'w' ? 'G' : 'R', b.m.to, s]) : b.z ? [[b.z.color === 'w' ? 'G' : 'R', b.z.from, b.z.to]] : []);
     g.b.mark('bad', k === 1 ? [b.m.to] : []);
     g.faden((b.z ?? b.m).to, e);
     e.querySelectorAll('.schritte button').forEach((x, i) => { x.classList.toggle('da', i <= k); x.toggleAttribute('aria-current', i === k); });
@@ -377,15 +383,12 @@ async function konzepte(id) {
     g.b.mark('bad', []);
     g.b.mark('p-green', []);
     if (t.falle) return spielFalle(t, e, k ?? 0, !k);
-    if (!t.brett) { // ohne eigenes Brett: Grundstellung des Openings und die Felder, die der Absatz nennt
-      const f = felder(e.textContent).slice(0, 4);
-      g.zeig(start.c, null);
-      g.b.mark('p-green', f);
-      return g.faden(f[0] ?? start.m?.to, e);
-    }
+    if (!t.brett) { g.zeig(start.c, null); return g.faden(null, e); } // ohne eigenes Brett: Grundstellung, nichts markiert
     const c = new Chess(t.brett.fen), pf = [...t.brett.shapes.matchAll(/[A-Z]([a-h][1-8])([a-h][1-8])/g)].map((m) => [c.get(m[1])?.color === 'b' ? 'R' : 'G', m[1], m[2]]), l = t.brett.last_move;
-    g.zeig(c, l ? { from: l[0], to: l[1] } : null, pf);
-    g.faden(pf[0]?.[2] ?? l?.[1], e);
+    const felder = [...t.brett.shapes.matchAll(/[A-Z]([a-h][1-8])(?![a-h])/g)].map((m) => m[1]);
+    g.zeig(c, null, pf); // letzter Zug bleibt unmarkiert: Gelb ist nur, wovon der Satz spricht
+    g.b.mark('p-green', felder);
+    g.faden(pf[0]?.[2] ?? felder[0] ?? l?.[1], e);
   };
   const lies = () => { const r = roll.getBoundingClientRect(), y = r.top + r.height * 0.12; let k = 0; stuecke.forEach((e, i) => { if (e.getBoundingClientRect().top <= y) k = i; }); if (stuecke[k]) zeig(teile[k], stuecke[k]); g.zieh(); };
   roll.addEventListener('scroll', lies, { passive: true });

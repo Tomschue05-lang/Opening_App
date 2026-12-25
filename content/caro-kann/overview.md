@@ -1,5 +1,11 @@
 > ...c6 stützt ...d5, der Damenläufer kommt möglichst vor ...e6 heraus, dann kommt der Hebel gegen d4.
 
+```brett
+züge: 1.e4 c6 2.d4 d5 3.e5
+pfeile: [%cal Gc8f5,Gc6c5] [%csl Yd4]
+text: Erst kommt der Läufer nach f5, dann greift c5 den Bauern d4 an.
+```
+
 ## Der rote Faden
 Du greifst e4 mit ...d5 an und hast den Bauern gedeckt. Danach bleibt dein Damenläufer frei, anders als im Französischen.
 
@@ -10,7 +16,7 @@ text: c6 deckt d5, und dein Läufer hat freie Bahn nach f5.
 ```
 
 ## Schritt 1: Läufer vor ...e6
-Nach 3.Sc3 dxe4 4.Sxe4 kommt ...Lf5 mit Angriff auf den Springer. Nach ...e6 wäre der Läufer eingesperrt.
+Nach dem Tausch auf e4 kommt dein Läufer nach f5 und greift den Springer an. Nach ...e6 wäre der Läufer eingesperrt.
 
 ```brett
 züge: 1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Bf5
@@ -19,7 +25,7 @@ text: Dein Läufer greift den Springer an. Weiß jagt ihn bald mit h4, darum bra
 ```
 
 ## Schritt 2: Der Hebel ...c5
-Steht der Läufer draußen, stützt ...e6 d5. Dann greift ...c5 die Basis d4 an, im Vorstoß sofort.
+Steht der Läufer draußen, stützt der Bauer e6 deinen auf d5. Dann greift ...c5 die Basis d4 an, im Vorstoß sofort.
 
 ```brett
 züge: 1.e4 c6 2.d4 d5 3.e5 Bf5 4.Nf3 e6 5.Be2
@@ -28,7 +34,7 @@ text: Der Bauer d4 stützt e5: Fällt d4, wackelt die ganze Kette.
 ```
 
 ## Was, wenn du ...e6 zu früh spielst?
-Nach 4.h4 e6?? folgen g4, f3 und h5, und dein Läufer hat kein Feld mehr. Spiel zuerst ...h5.
+Antwortest du auf h4 mit e6, folgen g4, f3 und h5, und dein Läufer hat kein Feld mehr. Spiel zuerst ...h5.
 
 ```brett
 züge: 1.e4 c6 2.d4 d5 3.e5 Bf5 4.h4 e6 5.g4 Be4 6.f3 Bg6 7.h5
@@ -47,7 +53,7 @@ text: Ein Flügelangriff verträgt keinen Schlag in der Mitte.
 ```
 
 ## Wann gilt die Ausnahme?
-Im Panow, in der Fantasy und bei Karpow (4...Sd7) kommt ...e6 zuerst. Dafür entwickelt sich der Königsläufer aktiv, etwa nach b4 oder d6.
+Im Panow, in der Fantasy und bei Karpow kommt ...e6 zuerst. Dafür entwickelt sich der Königsläufer aktiv, etwa nach b4 oder d6.
 
 ```brett
 züge: 1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4 Nf6 5.Nc3 e6 6.Nf3 Bb4
@@ -143,10 +149,16 @@ text: Der zweite Springer greift den Läufer an. Zieh ihn nach f5, dann bleibt d
 ## Praxis statt Engine
 Weiß hat selten mehr als einen kleinen Vorteil. Du gewinnst über die bessere Struktur, nicht über den schnellen Angriff.
 
+```brett
+züge: 1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Bf5 5.Ng3 Bg6 6.h4 h6 7.Nf3 Nd7 8.h5 Bh7 9.Bd3 Bxd3 10.Qxd3 e6
+pfeile: [%cal Gc6c5] [%csl Yd4]
+text: Weiß hat in der Mitte nur den Bauern d4. Mit c5 greifst du ihn an.
+```
+
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
-- Nach 1.e4 c6 2.d4 d5 3.Sc3 dxe4 4.Sxe4 Lf5 5.Sg5 Lg6 6.S1f3 h6 7.Se6 fxe6 8.Se5 Lf5: **9.Dh5+?** Antwort: **9...g6** (+5,3 für dich, Häufigkeit etwa 76 %). Auf 10.Sxg6 greift 10...Sf6 die Dame an, und Weiß fehlt eine Figur.
+- Nach 1.e4 c6 2.d4 d5 3.Sc3 dxe4 4.Sxe4 Lf5 5.Sg5 Lg6 6.S1f3 h6 7.Se6 fxe6 8.Se5 Lf5: **9.Dh5+?** Antwort: **9...g6 10.Sxg6 Sf6** (+5,3 für dich, Häufigkeit etwa 76 %). Der Springer greift die Dame an, und Weiß fehlt eine Figur.
 - Nach 1.e4 c6 2.d4 d5 3.e5 Lf5 4.g4 Ld7 5.c4 e6 6.Sc3 c5 7.cxd5 exd5: **8.Sxd5?** Antwort: **8...Lc6 9.Sf4 Lxh1** (+3,5 für dich, Häufigkeit etwa 59 %). Der Läufer greift Springer und Turm h1 an.
 - Nach 1.e4 c6 2.d4 d5 3.Sc3 dxe4 4.Sxe4 Lf5 5.Sc5 b6: **6.Sb7?** Antwort: **6...Dd7** (+5,6 für dich, Häufigkeit etwa 19 %). Der Springer kommt aus b7 nicht mehr heraus.
 - Nach 1.e4 c6 2.d4 d5 3.Sc3 dxe4 4.Sxe4 Lf5 5.Sg5 Lg6 6.S1f3 h6 7.Se6 fxe6 8.Se5 Lf5 9.g4 Lh7: **10.Df3?** Antwort: **10...Sf6** (+5,0 für dich, Häufigkeit etwa 55 %). Der Springer unterbricht die Diagonale nach f7.

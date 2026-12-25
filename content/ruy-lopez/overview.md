@@ -1,7 +1,13 @@
 > Alles beginnt bei e5: Du bedrohst den Bauern, bis Schwarz ihn fest deckt. Dann nimmst du die Mitte mit c3 und d4, danach kommt der Königsflügel.
 
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6
+pfeile: [%cal Gf3e5,Gc2c3,Gd2d4]
+text: Der Springer drückt auf e5. Mit c3 und d4 baust du danach deine Mitte.
+```
+
 ## 1. Druck auf e5
-Nur der Sc6 deckt e5, also greifst du ihn an.
+Nur der Springer c6 deckt e5, also greifst du ihn an.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5
@@ -15,7 +21,7 @@ Weil dein e4 noch ungedeckt ist.
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Bxc6 dxc6 5.Nxe5 Qd4
 pfeile: [%cal Rd4e5,Rd4e4]
-text: Zu früh: ...Dd4 greift Se5 und e4 an, der Bauer ist wieder weg.
+text: Zu früh: Die Dame greift den Springer e5 und den Bauern e4 an, der Bauer ist wieder weg.
 ```
 
 ### Ab wann droht es wirklich?
@@ -24,7 +30,7 @@ Sobald der Turm e4 deckt. Darum spielt Schwarz jetzt ...b5.
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1
 pfeile: [%cal Ge1e4,Ga4c6,Gf3e5]
-text: e4 ist gedeckt: Lxc6 und Sxe5 gewinnt jetzt einen Bauern.
+text: e4 ist gedeckt: Tauschst du auf c6, nimmt der Springer danach e5 umsonst.
 ```
 
 ## 2. Die Mitte: c3, h3, d4
@@ -55,7 +61,7 @@ text: Spielbar, aber d4 steht sofort unter Druck.
 ```
 
 ## 3. Der Springer wandert
-Steht die Mitte, bringst du den Sb1 nach g3: über d2 und f1.
+Steht die Mitte, bringst du den Springer b1 nach g3: über d2 und f1.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.c3 O-O 9.h3 Nb8 10.d4 Nbd7 11.Nbd2
@@ -168,6 +174,12 @@ text: Dame und Läufer zielen beide auf h2. Nur g3 hilft.
 
 ## Praxis statt Engine
 Unter 1800 Elo brauchst du keine 20 Züge Theorie. c3, d4 und der Weg des Springers nach g3 genügen.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.c3 O-O 9.h3 Nb8 10.d4 Nbd7
+pfeile: [%cal Gb1d2] [%csl Yf1,Yg3]
+text: Deine Bauern stehen schon auf c3 und d4. Jetzt geht der Springer über d2 und f1 nach g3.
+```
 
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:

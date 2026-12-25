@@ -1,5 +1,11 @@
 > Dein c-Bauer kämpft um d4: Kommt Weiß dorthin, tauschst du und spielst auf der c-Linie. Kommt er nicht, gehört d4 dir.
 
+```brett
+züge: 1.e4 c5 2.Nf3 d6 3.d4
+pfeile: [%cal Gc5d4]
+text: Weiß steht auf d4: Du tauschst deinen c-Bauern gegen den d-Bauern und öffnest die c-Linie.
+```
+
 ## Der Tausch um d4
 Du gibst einen Flügelbauern für einen Mittelbauern. Danach hast du zwei Mittelbauern gegen einen und die halb offene c-Linie.
 
@@ -20,7 +26,7 @@ seite: schwarz
 ```
 
 ### Was wäre, wenn du ...e5 sofort spielst?
-Dann kommt 6.Lb5+ und du verlierst Zeit, während d5 schwach bleibt.
+Dann gibt der Läufer auf b5 Schach, und du verlierst Zeit, während d5 schwach bleibt.
 
 ```brett
 züge: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 e5 6.Bb5+
@@ -29,7 +35,7 @@ text: Der Läufer gibt von b5 aus Schach gegen den König, und d5 bleibt schwach
 ```
 
 ## Der Preis von ...e5
-Du jagst den Springer und nimmst Raum, aber d5 wird zum Loch. Bewache es mit ...Le6 und ...Sf6.
+Du jagst den Springer und nimmst Raum, aber d5 wird zum Loch. Bewache es mit dem Läufer auf e6 und dem Springer auf f6.
 
 ```brett
 züge: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Be3 e5 7.Nb3 Be6
@@ -48,7 +54,7 @@ text: Der Bauer auf d5 greift schon den Läufer e6 an. Erst rochieren, dann d5.
 ```
 
 ## Der Hebel ...b5
-...b5 nimmt Raum, ...b4 verjagt den Sc3. Damit verlieren e4 und d5 einen Verteidiger.
+...b5 nimmt Raum, ...b4 verjagt den Springer c3. Damit verlieren e4 und d5 einen Verteidiger.
 
 ```brett
 züge: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Be3 e5 7.Nb3 Be6 8.f3 Be7 9.Qd2 O-O 10.O-O-O Nbd7 11.g4 b5 12.g5
@@ -67,7 +73,7 @@ text: Der Turm drückt auf c3. Der Springer geht nach c4 mitten in die weiße St
 ```
 
 ## Wenn Weiß d4 liegen lässt
-Bei 2.Sc3, f4 oder g3 besetzt du d4 selbst, mit Springer oder Bauern.
+Spielt Weiß f4, g3 oder den Springer nach c3, besetzt du d4 selbst, mit Springer oder Bauern.
 
 ```brett
 züge: 1.e4 c5 2.Nc3 Nc6 3.f4 g6 4.Nf3 Bg7 5.Bb5
@@ -77,7 +83,7 @@ seite: schwarz
 ```
 
 ## Wenn Weiß c3 spielt
-Gegen die Alapin schlägst du sofort mit ...d5. Der Sb1 kann nicht mehr nach c3, deine Dame steht sicher.
+Gegen die Alapin schlägst du sofort mit ...d5. Der Springer b1 kann nicht mehr nach c3, deine Dame steht sicher.
 
 ```brett
 züge: 1.e4 c5 2.c3 d5 3.exd5 Qxd5
@@ -115,7 +121,7 @@ text: Der Läufer prallt an e6 ab. Mit b4 nimmst du danach Raum.
 ```
 
 ## Was Weiß will
-Er entwickelt schneller und greift am Königsflügel an, oft mit f4-f5 oder g4-g5. Auf d5 will er einen Springer festsetzen.
+Er entwickelt schneller und greift am Königsflügel an, oft mit f5 oder g5. Auf d5 will er einen Springer festsetzen.
 
 ```brett
 züge: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Be3 e5 7.Nb3 Be6 8.f3 Be7
@@ -162,10 +168,16 @@ text: Dame und Läufer drohen Matt auf g7. Der Springer geht nach e8 und deckt.
 ## Praxis statt Engine
 Du spielst auf Gewinn, denn die Stellung ist nicht symmetrisch. Unter 1800 Elo triffst du oft auf Nebenwege statt auf 3.d4.
 
+```brett
+züge: 1.e4 c5 2.c3
+pfeile: [%cal Gd7d5] [%csl Ye4]
+text: Ein häufiger Nebenweg ist c3. Dann greifst du mit d5 sofort e4 an.
+```
+
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
 
 - Nach 1.e4 c5 2.Sc3 Sc6 3.f4 g6 4.Sf3 Lg7 5.Lb5 Sd4 6.0-0 a6: **7.La4?** Antwort: **7...b5 8.Lb3 c4** (+5,7 für dich, Häufigkeit etwa 16 %). Die Bauern fangen den Läufer.
-- Nach 1.e4 c5 2.Sf3 d6 3.d4 cxd4 4.Sxd4 Sf6 5.Sc3 g6 6.Le3 Lg7 7.f3 0-0 8.Dd2 Sc6 9.Lc4 Ld7 10.0-0-0 Tc8: **11.g4?** Antwort: **11...Sxd4** (+5,7 für dich, Häufigkeit etwa 14 %). Nach 12.Lxd4 schlägt der Turm auf c4.
+- Nach 1.e4 c5 2.Sf3 d6 3.d4 cxd4 4.Sxd4 Sf6 5.Sc3 g6 6.Le3 Lg7 7.f3 0-0 8.Dd2 Sc6 9.Lc4 Ld7 10.0-0-0 Tc8: **11.g4?** Antwort: **11...Sxd4 12.Lxd4 Txc4** (+5,7 für dich, Häufigkeit etwa 14 %). Dein Springer macht die c-Linie frei, und der Läufer c4 ist ungedeckt.
 - Nach 1.e4 c5 2.Sf3 d6 3.d4 cxd4 4.Sxd4 Sf6 5.Sc3 a6 6.Lg5 e6 7.f4 Le7 8.Df3 Dc7 9.0-0-0 Sbd7 10.g4 b5: **11.e5?** Antwort: **11...Lb7** (+4,6 für dich, Häufigkeit etwa 14 %). Der Läufer greift die Dame an, dahinter steht der Turm h1.
 - Nach 1.e4 c5 2.Sf3 d6 3.Lb5+ Ld7 4.Lxd7+ Dxd7 5.c4 Sc6 6.Sc3 Sf6 7.d4 cxd4 8.Sxd4 g6 9.f3 Lg7: **10.0-0?** Antwort: **10...Sxe4** (+2,4 für dich, Häufigkeit etwa 13 %). Nach dem Abzug ist der Sd4 zweimal angegriffen.

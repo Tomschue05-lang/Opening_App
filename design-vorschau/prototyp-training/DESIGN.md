@@ -10,6 +10,7 @@ Wunsch des Nutzers: „erstelle jetzt ein Prototyp von Linie für die ganze Seit
 - **Runde 5:** Ein gewähltes Opening öffnet immer seine Seite, trainiert wird erst nach „Üben“. Die Suche kennt nur Openings, schreibt den besten Treffer grau weiter (Tab übernimmt) und wächst beim Klick aus der Pille der Kopfzeile. Reiter sind gleich breite Linien, die aktive leuchtet.
 - **Übersprungene Züge:** Die erste Variation läuft ab Zug 1, jede weitere ab dort, wo sie von allen früheren abweicht (`abHalbzug`, mindestens drei eigene Züge bleiben). „Von Zug 1“ steht unter Mehr.
 - **Keine Markierung ohne Grund:** Am Ende ist immer nur ein Plan auf dem Brett, markiert sind nur Felder, die sein Satz nennt (`felder` in `laden.js`).
+- **Konzepte:** Jede Aussage hat ihr eigenes Brett mit Pfeil oder Feld und einen Satz dazu (`content/<id>/overview.md`, ` ```brett `-Blöcke). Gelb ist nur, wovon der Satz spricht: Der letzte Zug bleibt unmarkiert, ohne eigenes Brett zeigt die Seite die Grundstellung. Fertig für 20 Openings (Caro-Kann, Ruy Lopez, Danish, Pirc, Königsindisch beide Seiten und 14 weitere).
 - **Fallen** spielt das Brett vor: Pfeil kündigt den Zug an, dann kommt er; daneben ein Satz. Notation in Konzepten wird in Worte übersetzt (`worte`), Zugfolgen mit eigenem Aufbau (Benko, Benoni) bleiben Text.
 - **Repertoire:** Standard sind die zwei meistgespielten Openings je Farbe, änderbar über das Zahnrad. Gemerkt im `localStorage` unter `prototyp-linie`, getrennt vom Lernstand.
 - **Gelb (`--feld`)** heißt überall „schau auf dieses Feld“, Rot bleibt Fehlern vorbehalten.
@@ -37,4 +38,4 @@ Eine Seite, drei Designs, umschaltbar oben oder mit 1 bis 3. Nichts davon ist in
 
 **Verworfen:** Demobrett, Schachuhr, Bühne, Gebiet, Holz, Spiel, Karten, Klapptafel, Mosaik, Antwort (gefiel gar nicht), Aufstellung (verwirrt auf Dauer). Fokus ist in den drei Designs aufgegangen. Die Vorversionen von Zugband und Linie liegen im Commit 2c0545b5.
 
-Einzelnes Design mit `?v=1` bis `?v=3`, Modus „Ansehen“ mit `&ansehen=1`. Anzeigen: `sh vorschau.sh`, dann http://127.0.0.1:8000/prototyp/index.html
+Einzelnes Design mit `?v=1` bis `?v=3`, Modus „Ansehen“ mit `&ansehen=1`. Die Dateien liegen in `frontend/public/prototyp/` und kommen mit jedem Build in die App, http://127.0.0.1:8000/prototyp/index.html
