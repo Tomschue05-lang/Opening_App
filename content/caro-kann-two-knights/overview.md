@@ -1,84 +1,174 @@
-> Schnelle Entwicklung statt sofort d4. Du bringst beide Springer heraus und wartest darauf, dass Schwarz wie gewohnt spielt, denn dann greifen deine Fallen.
-
-## Die Idee
-Du lässt den **d-Bauern** zunächst stehen. Dadurch bleibt das Feld **e5** für deinen Springer frei. Der übliche Zug ...Lf5 wird so zum Fehler, und ...Lg4 kostet Schwarz meist das Läuferpaar.
+> Du entwickelst beide Springer und lässt den d-Bauern warten. So bist du einen Zug schneller auf e5, und der gewohnte Läuferzug nach f5 wird für Schwarz zum Problem.
 
 ```brett
 züge: 1.e4 c6 2.Nf3 d5 3.Nc3 dxe4 4.Nxe4 Bf5 5.Ng3 Bg6 6.h4 h6 7.Ne5
-pfeile: [%cal Ge5g6,Ge5f7,Gd1h5]
-text: Die Grundidee: Ohne Bauer auf d4 springt der Springer nach e5, dann folgt Dh5.
+pfeile: [%cal Ge5g6,Gd1h5]
+text: Der Springer greift schon den Läufer g6 an. Weicht er aus, kommt die Dame nach h5.
 ```
 
-## Welche Antwort, welcher Plan
-- **3...Lg4:** h3. Nach **...Lxf3** nimmst du mit der Dame, nach **...Lh5** folgt exd5, Lb5+ und g4.
-- **3...dxe4 4.Sxe4 Sf6:** auf f6 tauschen, d4, Ld3, 0-0 und c4.
-- **3...dxe4 4.Sxe4 Lf5:** Sg3, h4 und **Se5**.
-- **3...dxe4 4.Sxe4 Sd7:** De2, denn ...Sgf6 wird sofort matt.
-- **3...d4:** Se2, auf ...c5 folgt c3, auf ...e5 nimmst du den Bauern.
-- **3...Sf6:** e5 jagt den Springer.
-
-## Bauernhebel
-- **d2–d4** kommt später und besetzt die Mitte.
-- **h2–h4–h5** jagt den Läufer g6.
-- **g2–g4** löst die Fesselung und gewinnt Raum.
-- **c2–c4** bringt nach ...exf6 deine Mehrheit in Gang.
-- Schwarz hofft auf **...c5** und **...e5**.
+## 1. Springer vor Bauern
+Schwarz greift e4 an, du greifst d5 an. Er muss sich jetzt entscheiden: tauschen, fesseln oder vorrücken.
 
 ```brett
-züge: 1.e4 c6 2.Nf3 d5 3.Nc3 Bg4 4.h3 Bh5 5.exd5 cxd5 6.Bb5+ Nc6 7.g4 Bg6 8.Ne5
-pfeile: [%cal Ge5c6,Gb5c6,Gh3h4]
-text: Nach ...Lh5 jagst du mit g4 und greifst c6 doppelt an.
+züge: 1.e4 c6 2.Nf3 d5 3.Nc3
+pfeile: [%cal Ge4d5,Gc3d5]
+text: Bauer und Springer greifen d5 an. Beide Springer stehen schon auf guten Feldern.
 ```
 
-## Wohin die Figuren gehören
-- **Dame** nach **f3**, wenn Schwarz auf f3 tauscht.
-- **Königsläufer** nach **d3**, gegen ...Lh5 nach **b5**.
-- **Königsspringer** nach **e5**, solange d4 frei ist.
-- **Damenläufer** nach **d2**, **e3** oder **f4**.
-- **Rochade** kurz, mit g4 lang.
+### Warum wartet der d-Bauer?
+Mit frühem d4 kommt dein Königsspringer später heraus. Schwarz kann e5 dann rechtzeitig bewachen.
 
 ```brett
-züge: 1.e4 c6 2.Nf3 d5 3.Nc3 Bg4 4.h3 Bxf3 5.Qxf3 e6 6.d4 Nf6 7.Bd3 dxe4 8.Nxe4 Nxe4 9.Qxe4 Nd7 10.O-O
-pfeile: [%cal Gc2c3,Gf1e1,Ge4e3]
-text: Zielstellung der Hauptlinie: Läuferpaar, Raum und ein sicherer König.
+züge: 1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Bf5 5.Ng3 Bg6 6.h4 h6 7.Nf3
+pfeile: [%cal Rb8d7] [%csl Ye5]
+text: Hier steht der Springer erst auf f3. Schwarz zieht nach d7 und bewacht e5.
 ```
 
-## Wichtige Felder
-- **e5**: das Sprungbrett für deinen Springer.
-- **d6**: hier setzt der Springer nach ...Sd7 und ...Sgf6 matt.
-- **f7**: Ziel von Dame, Läufer und Springer.
-- **g4**: h3 nimmt es dem schwarzen Läufer.
+## 2. Der Läufer auf f5 läuft in den Angriff
+Tauscht Schwarz auf e4 und stellt wie gewohnt den Läufer nach f5, jagst du ihn mit dem Springer auf g3 und mit h4. Danach springst du mit Tempo nach e5.
 
-## Stärken
-- Schwarz spielt oft automatisch die falschen Züge.
-- Du bekommst fast immer das Läuferpaar.
-- Wenig Theorie, natürliche Entwicklung.
+```brett
+züge: 1.e4 c6 2.Nf3 d5 3.Nc3 dxe4 4.Nxe4 Bf5 5.Ng3 Bg6 6.h4 h6 7.Ne5 Bh7 8.Qh5
+pfeile: [%cal Gh5f7] [%csl Ye5]
+text: Der Läufer ist nach h7 gewichen und deckt f7 nicht mehr. Du drohst dort matt, denn der Springer e5 schützt die Dame.
+```
 
-## Schwächen
-- Du hast zunächst weniger Einfluss auf d4.
-- Mit 3...Lg4 4.h3 Lxf3 steht Schwarz solide.
-- Nach ...d4 muss dein Springer ausweichen.
+### Was wäre, wenn Schwarz danach deine Dame schlägt?
+Nach ...g6 darf die Dame sogar stehen bleiben. Du entwickelst den Läufer nach c4.
 
-## Langfristige Chancen
-- Das Läuferpaar wird stärker, je offener die Stellung ist.
-- Nach ...exf6 hast du eine Mehrheit am Damenflügel, das zählt im Endspiel.
-- Der Läufer auf h7 bleibt in der Falle nach ...Lf5 oft bis zum Schluss eingesperrt.
+```brett
+züge: 1.e4 c6 2.Nf3 d5 3.Nc3 dxe4 4.Nxe4 Bf5 5.Ng3 Bg6 6.h4 h6 7.Ne5 Bh7 8.Qh5 g6 9.Bc4 gxh5
+pfeile: [%cal Gc4f7] [%csl Ye5]
+text: Der Läufer schlägt auf f7 und setzt matt. Der Springer auf e5 deckt ihn.
+```
 
-## Risiken
-- Spiel **d4** nicht zu früh, sonst fehlt dir e5 gegen ...Lf5.
-- Lass den Springer nicht auf **c3** stehen, wenn ...d4 kommt.
-- Wer d4 opfert, muss sich schnell entwickeln.
+## 3. Den Läufer auf g4 fragst du sofort
+Darum fesselt Schwarz besser deinen Springer. Mit h3 muss er sich entscheiden, und meist gibt er den Läufer her.
+
+```brett
+züge: 1.e4 c6 2.Nf3 d5 3.Nc3 Bg4 4.h3
+pfeile: [%cal Gh3g4] [%csl Yf3]
+text: h3 greift den Läufer g4 an. Schlägt er auf f3, nimmt deine Dame zurück, und du hast das Läuferpaar.
+```
+
+## 4. Rückt er vor, greifst du den Bauern an
+Nach ...d4 geht dein Springer nach e2. Der vorgerückte Bauer wird dann zum Ziel.
 
 ```brett
 züge: 1.e4 c6 2.Nf3 d5 3.Nc3 d4 4.Ne2 c5 5.c3
-pfeile: [%cal Rb8c6,Rd4c3,Gc3d4,Gd1a4]
-text: Der Plan des Gegners: Raum mit ...d4 und ...c5. Du sprengst mit c3 und Da4.
+pfeile: [%cal Gc3d4]
+text: c3 greift d4 an. Tauscht Schwarz, bekommst du die Mitte und schnelle Entwicklung.
+```
+
+### Was wäre, wenn der Springer nach b1 zurückgeht?
+Dann hast du zwei Züge verschenkt, und Schwarz behält seinen Raum.
+
+```brett
+züge: 1.e4 c6 2.Nf3 d5 3.Nc3 d4 4.Nb1
+pfeile: [%csl Yb1,Yd4]
+text: Der Springer steht wieder auf b1. Von e2 aus hätte er d4 angegriffen und könnte nach g3 weiterziehen.
+```
+
+## 5. Jetzt kommt d4
+Hat Schwarz sich festgelegt, holst du den Vorstoß nach. Mit Raum und Läuferpaar spielst du in Ruhe weiter.
+
+```brett
+züge: 1.e4 c6 2.Nf3 d5 3.Nc3 Bg4 4.h3 Bxf3 5.Qxf3 e6 6.d4 Nf6 7.Bd3 dxe4 8.Nxe4 Nxe4 9.Qxe4 Nd7 10.O-O
+pfeile: [%csl Yd4,Yc1,Yd3]
+text: Der Bauer d4 gibt dir Raum. Deine beiden Läufer auf c1 und d3 haben offene Diagonalen.
+```
+
+## Welcher Plan wann?
+Schau auf den dritten und vierten Zug von Schwarz.
+### Der Läufer weicht nach h5 aus
+Tausche auf d5, gib auf b5 Schach und jag ihn mit g4 weiter.
+
+```brett
+züge: 1.e4 c6 2.Nf3 d5 3.Nc3 Bg4 4.h3 Bh5 5.exd5 cxd5 6.Bb5+ Nc6 7.g4 Bg6 8.Ne5
+pfeile: [%cal Ge5c6,Gb5c6]
+text: Der Springer c6 ist an den König gefesselt. Läufer und Springer greifen ihn gemeinsam an.
+```
+
+### Er tauscht und stellt den Springer nach d7
+Dann stellst du die Dame nach e2 und wartest auf einen natürlichen Fehler.
+
+```brett
+züge: 1.e4 c6 2.Nf3 d5 3.Nc3 dxe4 4.Nxe4 Nd7 5.Qe2
+pfeile: [%cal Ge4d6] [%csl Ye7]
+text: Zieht nun der Springer g8 nach f6, ist der Sprung nach d6 matt. Der Bauer e7 ist dann gefesselt.
+```
+
+### Er greift e4 mit dem Springer an
+Dann schiebst du vorbei und gewinnst Raum.
+
+```brett
+züge: 1.e4 c6 2.Nf3 d5 3.Nc3 Nf6 4.e5
+pfeile: [%cal Ge5f6]
+text: e5 greift den Springer an. Er muss ziehen, während du die Mitte ausbaust.
+```
+
+## Bauernstruktur und Hebel
+Tauscht Schwarz auf f6 und nimmt mit dem e-Bauern zurück, hast du am Damenflügel vier Bauern gegen drei. Mit c4 setzt du sie in Bewegung.
+
+```brett
+züge: 1.e4 c6 2.Nf3 d5 3.Nc3 dxe4 4.Nxe4 Nf6 5.Nxf6+ exf6 6.d4 Bd6 7.Bd3 O-O 8.O-O Re8 9.h3 Nd7 10.c4
+pfeile: [%cal Gd4d5] [%csl Yc4]
+text: Der Bauer c4 stützt den späteren Vorstoß d5. Daraus kann ein Freibauer entstehen.
+```
+
+## Was Schwarz will
+Er will seine Mitte festhalten und dann mit ...c5 deinen Bauern d4 angreifen.
+
+```brett
+züge: 1.e4 c6 2.Nf3 d5 3.Nc3 Nf6 4.e5 Ng8 5.d4 Bg4 6.h3 Bxf3 7.Qxf3 e6 8.Bd3 c5
+pfeile: [%cal Rc5d4] [%csl Yd5]
+text: c5 greift d4 an. Der Bauer auf d5 steht fest, denn e6 stützt ihn.
+```
+
+## Stärken
+Schwarz macht oft aus Gewohnheit einen Zug, der ihm dauerhaft schadet.
+
+```brett
+züge: 1.e4 c6 2.Nf3 d5 3.Nc3 dxe4 4.Nxe4 Bf5 5.Ng3 e6 6.Nxf5 exf5 7.d4 Bd6 8.Bd3
+pfeile: [%cal Gd3f5] [%csl Yf5,Yf7]
+text: Schwarz ließ den Tausch auf f5 zu und hat nun Doppelbauern auf f5 und f7. Dein Läufer greift f5 an.
+```
+
+## Schwächen
+Ohne d4 gehört dir die Mitte noch nicht. Schwarz kann dort Raum nehmen.
+
+```brett
+züge: 1.e4 c6 2.Nf3 d5 3.Nc3 Bg4 4.h3 Bxf3 5.Qxf3 Nf6 6.d3 d4
+pfeile: [%cal Rd4c3] [%csl Yd3]
+text: Der Bauer d4 vertreibt deinen Springer c3. Dein eigener Bauer steht nur auf d3.
+```
+
+## Langfristige Chancen
+Das Läuferpaar bleibt dir oft bis ins Endspiel. Je offener die Stellung, desto stärker wird es.
+
+```brett
+züge: 1.e4 c6 2.Nf3 d5 3.Nc3 dxe4 4.Nxe4 Bf5 5.Ng3 Bg6 6.h4 h5 7.Ne5 Qd6 8.Nxg6 Qxg6 9.d4
+pfeile: [%cal Gf1d3] [%csl Yc1]
+text: Du hast beide Läufer, auf c1 und f1, Schwarz nur noch einen. Von d3 aus greift deiner später die Dame g6 an.
+```
+
+## Risiken
+Manchmal gibst du d4 für Entwicklung her. Dann musst du schnell spielen, sonst fehlt am Ende nur ein Bauer.
+
+```brett
+züge: 1.e4 c6 2.Nf3 d5 3.Nc3 Bg4 4.h3 Bxf3 5.Qxf3 e6 6.d4 dxe4 7.Nxe4 Qxd4 8.Bd3 Nd7 9.Be3
+pfeile: [%cal Ge3d4]
+text: Schwarz hat auf d4 geschlagen. Dein Läufer greift die Dame an und kommt dabei ins Spiel.
 ```
 
 ## Praxis statt Engine
-- Lern zuerst **3...Lg4** und **3...dxe4 mit 4...Lf5**, das kommt am häufigsten.
-- Gegen gute Vorbereitung steht es ruhig und etwa gleich.
-- Nach 4...Sd7 setzt **5.De2** eine Falle: 5...Sgf6 6.Sd6 ist matt. Das passiert Spielern mit 1100 bis 1500 Elo oft.
+Stockfish gibt dir etwa +0,3. Gegen Spieler, die nur das Hauptsystem kennen, bekommst du oft viel mehr.
+
+```brett
+züge: 1.e4 c6 2.Nf3 d5 3.Nc3 Nf6 4.e5 Ne4 5.Ne2 Bg4 6.Nfg1 e6 7.f3
+pfeile: [%cal Gf3e4,Gf3g4]
+text: Hier hat Schwarz ganz natürlich e6 gespielt. f3 gabelt Springer und Läufer.
+```
 
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
@@ -88,7 +178,7 @@ Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modell
 - Nach 1.e4 c6 2.Sf3 d5 3.Sc3 Lg4 4.h3 Lxf3 5.Dxf3 e6 6.d4 Sf6 7.Ld3: **7...Lb4?** Antwort: **8.e5** (+1,3 für dich, Häufigkeit etwa 37 %). Der Läufer fehlt am Königsflügel, g7 wird schwach.
 - Nach 1.e4 c6 2.Sf3 d5 3.Sc3 Sf6 4.e5: **4...Sg4?** Antwort: **5.d4** (+1,7 für dich, Häufigkeit etwa 34 %). Der Springer steht falsch und wird mit h3 gejagt.
 - Nach 1.e4 c6 2.Sf3 d5 3.Sc3 dxe4 4.Sxe4 Lf5 5.Sg3: **5...e6?** Antwort: **6.Sxf5** (+1,6 für dich, Häufigkeit etwa 20 %). Du bekommst das Läuferpaar, Schwarz Doppelbauern.
-- Nach 1.e4 c6 2.Sf3 d5 3.Sc3 Lg4 4.h3 Lh5 5.exd5 cxd5 6.Lb5+ Sd7 7.g4 Lg6 8.Se5: **8...a6?** Antwort: **9.Lxd7+** (+7,2 für dich, Häufigkeit etwa 16 %). Nimmt die Dame, nimmt der Springer die Dame.
+- Nach 1.e4 c6 2.Sf3 d5 3.Sc3 Lg4 4.h3 Lh5 5.exd5 cxd5 6.Lb5+ Sd7 7.g4 Lg6 8.Se5: **8...a6?** Antwort: **9.Lxd7+** (+7,2 für dich, Häufigkeit etwa 16 %). Schlägt die Dame zurück, nimmt dein Springer sie auf d7.
 - Nach 1.e4 c6 2.Sf3 d5 3.Sc3 Lg4 4.h3 Lxf3 5.Dxf3 e6 6.d4 Sf6 7.Ld3: **7...Sbd7?** Antwort: **8.e5** (+1,4 für dich, Häufigkeit etwa 8 %). Der Springer f6 muss nach Hause.
 - Nach 1.e4 c6 2.Sf3 d5 3.Sc3 d4 4.Se2: **4...d3?** Antwort: **5.Sc3** (+2,0 für dich, Häufigkeit etwa 8 %). Der Bauer d3 fällt.
 - Nach 1.e4 c6 2.Sf3 d5 3.Sc3 Lg4 4.h3 Lh5 5.exd5 cxd5 6.Lb5+: **6...Sd7?** Antwort: **7.g4** (+3,9 für dich, Häufigkeit etwa 8 %). Danach greift Se5 den gefesselten Springer an.
