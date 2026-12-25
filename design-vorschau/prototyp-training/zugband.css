@@ -65,7 +65,7 @@ a { color: inherit; }
 
 /* Zugband */
 .zug { --b: min(calc(100dvh - var(--head) - 32px), calc(100vw - 500px)); height: 100%; display: flex; justify-content: center; align-items: flex-start; gap: 48px; padding: 8px 24px 0; }
-.zug .btn { padding: 0 12px; } .zug .col { width: 360px; height: var(--b); display: flex; flex-direction: column; }
+.zug .btn { padding: 0 10px; } .zug .col { width: 360px; height: var(--b); display: flex; flex-direction: column; }
 .title:has(~ .zug) { display: none; } .zug .title { position: static; }
 .win { position: relative; height: 50%; overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 30%); mask: linear-gradient(transparent, #000 30%); }
 .slot { position: absolute; left: 0; right: 0; bottom: 0; height: 68px; background: var(--now); transition: background-color 120ms ease; }
