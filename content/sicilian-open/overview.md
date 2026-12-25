@@ -5,8 +5,8 @@ Mit 3.d4 gibst du deinen Mittelbauern für seinen Flügelbauern. Dafür sind dei
 
 ```brett
 züge: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3
-pfeile: [%cal Gc1e3,Gd1d2] [%csl Yd5,Rc2]
-text: Deine Figuren kommen schnell heraus, Schwarz hofft auf die c-Linie.
+pfeile: [%cal Gc1e3,Gd1d2]
+text: Der Läufer geht nach e3, die Dame nach d2. Schwarz hofft auf die c-Linie.
 ```
 
 ## Schritt 1: Der Springer in der Mitte
@@ -15,7 +15,7 @@ Du schlägst auf d4 mit dem Springer. Kein Bauer vertreibt ihn leicht, und deine
 ```brett
 züge: 1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4
 pfeile: [%cal Gd4c6,Gd4b5]
-text: Von d4 zielt der Springer in beide Richtungen.
+text: Von d4 aus zielt der Springer nach c6 und b5.
 ```
 
 ## Schritt 2: e4 decken, dann aufstellen
@@ -23,17 +23,37 @@ Schwarz greift e4 an, Sc3 deckt ihn. Danach wählst du je nach Aufbau Angriff, F
 
 ```brett
 züge: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Be3
-pfeile: [%cal Ge3d4,Gd1d2,Ge1c1]
-text: Le3, Dd2 und lange Rochade sind der Aufbau für den Angriff.
+pfeile: [%cal Gd1d2] [%csl Ye3]
+text: Läufer auf e3, Dame nach d2, lange Rochade: So baust du den Angriff auf.
 ```
 
 ## Welcher Plan wann?
-Gegen Drache, Najdorf und Keres stürmst du am Königsflügel. Gegen ...e5 spielst du auch um d5. Wartet Schwarz, klemmst du mit c4.
+Der Aufbau von Schwarz sagt dir, wo du angreifst.
+### Er stellt den Läufer nach g7
+Dann öffnest du die h-Linie und tauschst diesen Läufer.
+
+```brett
+züge: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.Be3 Bg7 7.f3 O-O 8.Qd2 Nc6 9.Bc4 Bd7 10.O-O-O Rc8 11.Bb3
+pfeile: [%cal Gh2h4,Ge3h6] [%csl Yg7]
+text: Der Bauer geht nach h4, dein Läufer nach h6 gegen den Verteidiger auf g7.
+```
+
+### Er spielt a6 und e5
+Dann läuft ein Wettrennen: du rechts, er links.
 
 ```brett
 züge: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Be3 e5 7.Nb3 Be6 8.f3 Be7 9.Qd2 O-O 10.O-O-O Nbd7 11.g4
 pfeile: [%cal Gg4g5,Rb7b5]
-text: Wettrennen: Dein g-Bauer läuft, Schwarz kommt mit ...b5.
+text: g5 vertreibt den Springer. Schwarz kommt mit b5.
+```
+
+### Er bleibt mit e6 und a6 hinten
+Dann nimmst du ihm die Luft.
+
+```brett
+züge: 1.e4 c5 2.Nf3 e6 3.d4 cxd4 4.Nxd4 a6 5.Bd3 Qc7 6.O-O Nf6 7.Qe2 d6 8.f4 Nbd7 9.c4
+pfeile: [%cal Gc4d5,Ge4d5]
+text: c4 und e4 verhindern seinen Befreiungszug d5.
 ```
 
 ## Das Feld d5
@@ -41,8 +61,8 @@ Spielt Schwarz ...e5, bleibt d5 ohne Bauernschutz. Setz einen Springer hin und t
 
 ```brett
 züge: 1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 e5 5.Nb5 d6 6.N1c3 a6 7.Na3 b5 8.Nd5 Nf6 9.Bg5 Be7
-pfeile: [%cal Gg5f6,Ga3c2] [%csl Yd5]
-text: Erst Lxf6, später kehrt der Randspringer über c2 zurück.
+pfeile: [%cal Gg5f6] [%csl Yd5]
+text: Erst schlägst du auf f6. Dann hat d5 einen Verteidiger weniger.
 ```
 
 ## Die Bindung mit c4
@@ -50,21 +70,8 @@ Gegen ...g6 oder ...a6 nehmen c4 und e4 Schwarz die Befreiung ...d5.
 
 ```brett
 züge: 1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 g6 5.c4 Bg7 6.Be3 Nf6 7.Nc3 O-O 8.Be2 d6 9.O-O Bd7 10.Qd2
-pfeile: [%cal Gc4d5,Ge4d5,Rc6d4] [%csl Yd5]
-text: Die Maróczy-Bindung: Du hast Zeit, Schwarz sucht Tausch.
-```
-
-## Bauernhebel
-- **g4-g5**: vertreibt nach langer Rochade den Springer von f6.
-- **h4-h5**: öffnet gegen den Drachen die h-Linie.
-- **e4-e5**: jagt den Sf6, wenn kein Sc6 mehr e5 bewacht.
-- **c2-c4**: bremst ...d5.
-- **a2-a4**: greift im Sweschnikow ...b5 an.
-
-```brett
-züge: 1.e4 c5 2.Nf3 e6 3.d4 cxd4 4.Nxd4 Nc6 5.Nc3 Nf6 6.Nxc6 bxc6 7.e5
-pfeile: [%cal Ge5f6] [%csl Yd6]
-text: Erst tauschen, dann e5.
+pfeile: [%cal Gc4d5,Ge4d5]
+text: c4 und e4 bewachen d5. Schwarz kommt dort nicht durch.
 ```
 
 ## Was wäre, wenn du auf d4 nur eine Deckung hast?
@@ -82,7 +89,7 @@ Steht dein König noch auf e1, schlägt Schwarz mit ...d5 im Zentrum zurück.
 ```brett
 züge: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Be3 e5 7.Nb3 Be6 8.f3 Be7 9.Qd2 O-O
 pfeile: [%cal Ge1c1,Rd6d5]
-text: Erst lang rochieren, dann g4.
+text: Bring zuerst den König nach c1. Sonst trifft dich d5.
 ```
 
 ## Was der Gegner will
@@ -90,24 +97,57 @@ Er will auf der c-Linie drücken und mit ...b5 oder ...d5 ausbrechen. Lass ihm d
 
 ```brett
 züge: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.Be3 Bg7 7.f3 O-O 8.Qd2 Nc6 9.Bc4 Bd7 10.O-O-O Rc8
-pfeile: [%cal Rc8c4,Gc4b3]
-text: Der Läufer geht nach b3, bevor die c-Linie aufgeht.
+pfeile: [%cal Gc4b3] [%csl Yc8]
+text: Hinter dem Springer lauert der Turm c8. Bring den Läufer vorher nach b3.
+```
+
+## Der Stoß e5
+Er vertreibt den Springer von f6. Tausch vorher seinen Bewacher auf c6.
+
+```brett
+züge: 1.e4 c5 2.Nf3 e6 3.d4 cxd4 4.Nxd4 Nc6 5.Nc3 Nf6 6.Nxc6 bxc6 7.e5
+pfeile: [%cal Ge5f6]
+text: Kein Springer steht mehr auf c6. Jetzt greift e5 den Springer f6 an.
 ```
 
 ## Stärken
-- Du bist schnell entwickelt.
-- Im Zentrum und am Königsflügel hast du mehr Platz.
+Im offenen Spiel ergeben sich viele Taktiken für dich.
+
+```brett
+züge: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 Nc6 6.Bc4 g6 7.Nxc6 bxc6 8.e5 dxe5 9.Bxf7+
+pfeile: [%cal Gf7e8,Gd1d8]
+text: Das Schach lenkt den König ab. Danach schlägst du die Dame auf d8.
+```
 
 ## Schwächen
-- Schwarz hat die c-Linie gegen deinen König nach 0-0-0.
-- Mit einem Zentralbauern weniger wird ein planloses Endspiel unangenehm.
+Auf der c-Linie ist Schwarz stark.
+
+```brett
+züge: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.Be3 Bg7 7.f3 O-O 8.Qd2 Nc6 9.Bc4 Bd7 10.O-O-O Rc8 11.Bb3 Nxd4 12.Bxd4
+pfeile: [%cal Rc8c3]
+text: Der Turm schaut auf c3. Oft opfert Schwarz ihn dort, um deinen König freizulegen.
+```
+
+## Langfristige Chancen
+Hat Schwarz e5 gespielt, bleibt d6 schwach und d5 gehört dir.
+
+```brett
+züge: 1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 e5 6.Ndb5 d6 7.Bg5 a6 8.Na3 b5 9.Nd5 Be7 10.Bxf6 Bxf6 11.c3 O-O 12.Nc2
+pfeile: [%cal Gc2b4] [%csl Yd5,Yd6]
+text: Ein Springer steht auf d5 vor dem Bauern d6. Der zweite kommt über b4 dazu.
+```
 
 ## Risiken
-- Bei entgegengesetzter Rochade zählt jedes Tempo.
-- Gegen 2...g6 mit frühem ...d5 ist die Stellung nur ausgeglichen.
+Lass den Springer auf d4 nicht ohne zweite Deckung stehen.
+
+```brett
+züge: 1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 g6 5.Nc3 Bg7 6.Be3 Nf6 7.Bc4 O-O 8.f3 Qb6
+pfeile: [%cal Rb6b2,Rb6d4]
+text: Die Dame greift b2 und d4 an. Darum geht dein Läufer vorher nach b3.
+```
 
 ## Praxis statt Engine
-Stockfish gibt dir rund +0,2, Weiß gewinnt in Meisterpartien 31 %, Schwarz 25 %. Offenes Sizilianisch ist scharf: Du brauchst mehr Wissen als im Alapin, bekommst aber echte Angriffe.
+Offenes Sizilianisch ist scharf. Du brauchst mehr Wissen als in ruhigen Aufbauten, bekommst dafür aber echte Angriffe.
 
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:

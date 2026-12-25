@@ -23,8 +23,8 @@ Der zweite Läufer zielt durch das leere Zentrum auf g7. Genau dafür hast du di
 
 ```brett
 züge: 1.e4 e5 2.d4 exd4 3.c3 dxc3 4.Bc4 cxb2 5.Bxb2
-pfeile: [%cal Gb2g7,Gc4f7] [%csl Yf7,Yg7]
-text: Zwei Läufer gegen den Königsflügel.
+pfeile: [%cal Gb2g7,Gc4f7]
+text: Zwei Läufer gegen den Königsflügel: Einer zielt auf g7, der andere auf f7.
 ```
 
 ## 3. Dame in die Batterie
@@ -32,8 +32,8 @@ Gegen ...Sf6 und ...Lb4 kommt Db3, nach dem Tausch Dxc3. Fällt der Sf6, ist g7 
 
 ```brett
 züge: 1.e4 e5 2.d4 exd4 3.c3 dxc3 4.Bc4 cxb2 5.Bxb2 Nf6 6.Nc3 Bb4 7.Qb3 Bxc3+ 8.Qxc3
-pfeile: [%cal Gc3g7,Rf6e4]
-text: Dame vorn, Läufer dahinter.
+pfeile: [%cal Gc3f6] [%csl Yg7]
+text: Dame vorn, Läufer dahinter. Nur der Springer auf f6 steht noch vor g7.
 ```
 
 ## Was wäre, wenn Schwarz den e-Bauern nimmt?
@@ -51,22 +51,45 @@ Das ist die beste Antwort. Nach Lxd5, Lxf7+ und Damentausch ist das Material gle
 ```brett
 züge: 1.e4 e5 2.d4 exd4 3.c3 dxc3 4.Bc4 cxb2 5.Bxb2 d5 6.Bxd5
 pfeile: [%cal Gd5f7,Rg8f6]
-text: Der Läufer zielt weiter auf f7.
+text: Greift Schwarz den Läufer mit dem Springer von f6 aus an, schlägst du auf f7.
 ```
 
 ## Welcher Plan wann?
-- **Zwei Bauern genommen:** Batterie auf g7, Springer nach g3 und f5, Türme ins Zentrum.
-- **...d5 sofort:** zurückschlagen, Fesselung lösen, mit Tempo gegen die Dame.
-- **Nur ein Bauer (...d6):** Db3 und Sg5 gegen f7.
-- **...d3 oder ...Sc6:** du bekommst die Mitte und mehr Raum.
+Zähl zuerst, wie viele Bauern Schwarz genommen hat.
+### Er nimmt beide Bauern
+Dann muss der Angriff kommen, und zwar über f5.
+
+```brett
+züge: 1.e4 e5 2.d4 exd4 3.c3 dxc3 4.Bc4 cxb2 5.Bxb2 Nf6 6.Nc3 Bb4 7.Qb3 Bxc3+ 8.Qxc3 O-O 9.Ne2 d6 10.O-O
+pfeile: [%cal Ge2g3] [%csl Yf5]
+text: Der Springer geht über g3 nach f5. Dort greift er g7 ein weiteres Mal an.
+```
+
+### Er nimmt nur einen
+Dann sammelst du alles gegen f7.
+
+```brett
+züge: 1.e4 e5 2.d4 exd4 3.c3 dxc3 4.Bc4 d6 5.Nxc3 Nc6 6.Nf3 Nf6 7.Qb3
+pfeile: [%cal Gc4f7,Gf3g5]
+text: Läufer und Dame zielen auf f7. Der Springer kommt über g5 dazu.
+```
+
+### Er nimmt keinen
+Dann hast du die Mitte, ohne etwas zu opfern.
+
+```brett
+züge: 1.e4 e5 2.d4 exd4 3.c3 Nc6 4.cxd4
+pfeile: [%csl Yd4,Ye4]
+text: Zwei Bauern auf d4 und e4: Du stehst einfach gut.
+```
 
 ## Bauernstruktur und Hebel
 Nach 3...d5 hast du einen Einzelbauern auf d4: Er will Aktivität. Im Angriff sind e4-e5 und f2-f4 deine Hebel, aber erst mit fertigen Figuren.
 
 ```brett
 züge: 1.e4 e5 2.d4 exd4 3.c3 d5 4.exd5 Qxd5 5.cxd4
-pfeile: [%cal Rb8c6,Rd5d4] [%csl Yd4]
-text: Der Einzelbauer d4.
+pfeile: [%cal Rd5d4,Rb8c6]
+text: Dein Bauer d4 steht allein. Die Dame greift ihn an, der Springer kommt über c6 dazu.
 ```
 
 ## Was der Gegner will
@@ -74,32 +97,48 @@ Schwarz will mit ...d5 oder Tausch Tempo gewinnen und seinen König wegbringen. 
 
 ```brett
 züge: 1.e4 e5 2.d4 exd4 3.c3 dxc3 4.Bc4 cxb2 5.Bxb2 d6
-pfeile: [%cal Rg8f6,Rc8e6]
-text: ...Le6 will deinen Lc4 tauschen.
+pfeile: [%cal Rc8e6] [%csl Yc4]
+text: Der Läufer will nach e6, um deinen Läufer auf c4 zu tauschen.
 ```
 
 ## Stärken
-- Riesiger Entwicklungsvorsprung und klare Angriffsziele.
-- Viele Fallen (Matt auf g7, Damengewinn mit Sg5+).
-- Schwarz muss die richtige Verteidigung kennen.
+Schwarz muss genau spielen, sonst verliert er sofort Material.
+
+```brett
+züge: 1.e4 e5 2.d4 exd4 3.c3 dxc3 4.Bc4 cxb2 5.Bxb2 Qg5 6.Nf3 Qxg2 7.Rg1 Qh3 8.Bxf7+ Kxf7 9.Ng5+
+pfeile: [%cal Gg5f7,Gg5h3]
+text: Ein Springerzug, zwei Ziele: Schach auf f7 und Angriff auf die Dame h3.
+```
 
 ## Schwächen
-- Zwei Bauern weniger: Wenn der Angriff verpufft, ist das Endspiel verloren.
-- Die Schlechter-Verteidigung (5...d5) gibt Material zurück und führt in ein ruhiges Endspiel.
-- Dein Läufer auf c4 kann mit ...Le6 oder ...d5 abgetauscht werden.
+Kennt Schwarz den Gegenschlag mit d5, ist dein Angriff vorbei.
+
+```brett
+züge: 1.e4 e5 2.d4 exd4 3.c3 dxc3 4.Bc4 cxb2 5.Bxb2 d5 6.Bxd5 Nf6 7.Bxf7+ Kxf7 8.Qxd8 Bb4+ 9.Qd2 Bxd2+ 10.Nxd2
+pfeile: [%csl Ya7,Yb7,Yc7,Ya2]
+text: Das Material ist gleich, die Damen sind weg. Schwarz hat am Damenflügel drei Bauern (a7, b7, c7) gegen deinen auf a2.
+```
 
 ## Langfristige Chancen
-- Angriff gegen den kurz rochierten König mit Dame und zwei Läufern.
-- Türme auf c1 und d1: Druck gegen den rückständigen Bauern d7/d6.
-- Auch im Endspiel ist das Läuferpaar stark.
+Auch ohne schnelles Matt bleiben dir offene Linien.
+
+```brett
+züge: 1.e4 e5 2.d4 exd4 3.c3 dxc3 4.Bc4 cxb2 5.Bxb2 Nf6 6.Nc3 Bb4 7.Qb3 Bxc3+ 8.Qxc3 O-O 9.Ne2 d6 10.O-O
+pfeile: [%cal Gf1d1] [%csl Yd6]
+text: Der Turm geht nach d1 und drückt auf den Bauern d6.
+```
 
 ## Risiken
-- Spiel nie auf Material: Der Angriff ist die Kompensation, nicht der Rückgewinn.
-- Rochiere rechtzeitig, sonst kontert Schwarz mit Schachs auf der e-Linie.
-- Gegen 3...d5 ist ein ruhiges Spiel besser als ein erzwungener Angriff.
+Dein König steht in der offenen Mitte. Rochiere, bevor Schwarz die e-Linie besetzt.
+
+```brett
+züge: 1.e4 e5 2.d4 exd4 3.c3 dxc3 4.Bc4 cxb2 5.Bxb2 Nf6 6.Nc3 Bb4 7.Qb3 Bxc3+ 8.Qxc3 O-O 9.Ne2 d6
+pfeile: [%cal Ge1g1,Rf8e8] [%csl Ye4]
+text: Der Turm will nach e8 und dann gegen e4 drücken. Bring den König vorher nach g1.
+```
 
 ## Praxis statt Engine
-Die Engine sieht Schwarz vorne. Auf 500–1800 Elo ist der Angriff sehr gefährlich, wenn man die Pläne kennt.
+Die Engine sieht Schwarz vorn. In einer echten Partie ist der Angriff trotzdem gefährlich, wenn du die Pläne kennst.
 
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:

@@ -35,9 +35,8 @@ Dann gibt es keinen Königsangriff mehr. Jetzt zählen aktive Figuren, die offen
 
 ```brett
 züge: 1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O 6.Be2 e5 7.dxe5 dxe5 8.Qxd8 Rxd8 9.Bg5 Re8
-pfeile: [%cal Gb8d7,Rc3d5]
-seite: schwarz
-text: Der Turm verlässt die Fesselung, Weiß droht mit Sd5.
+pfeile: [%cal Rc3d5]
+text: Dein Turm ist aus der Fesselung heraus. Weiß droht mit dem Springer nach d5.
 ```
 
 ## Gegen f3, f4 und Lg5: ...c5
@@ -45,66 +44,95 @@ Baut Weiß groß, greifst du d4 von der Seite an. Nach d5 folgt ...e6 und ...exd
 
 ```brett
 züge: 1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.f3 O-O 6.Be3 c5 7.Nge2 Nc6 8.d5 Ne5 9.Ng3 e6 10.Be2 exd5 11.cxd5 a6
-pfeile: [%cal Gb7b5,Gh7h5]
-seite: schwarz
-text: Du hast am Damenflügel mehr Bauern. Dort spielst du, hier nicht am König.
+pfeile: [%cal Gb7b5]
+text: Am Damenflügel hast du mehr Bauern. Dort rückst du mit b5 vor, nicht am König.
 ```
 
 ## Welcher Plan wann?
-Schließt Weiß nach ...e5: ...f5 am Königsflügel. Nach ...c5 und ...exd5: e-Linie und ...b5. Bleibt die Mitte offen: Druck auf e4 und d4.
+Nach deinem ersten Schlag entscheidet Weiß, wie es weitergeht.
+### Er schließt nach c5 mit d5
+Dann öffnest du die e-Linie.
+
+```brett
+züge: 1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Be2 O-O 6.Bg5 c5 7.d5 e6 8.Qd2 exd5 9.exd5 Re8 10.Nf3 Bf5
+pfeile: [%cal Ge8e2]
+text: Der Turm drückt auf der offenen Linie gegen den Läufer e2.
+```
+
+### Er stellt den Läufer nach g2
+Dann tauschst du auf d4 und greifst e4 an.
 
 ```brett
 züge: 1.d4 Nf6 2.c4 g6 3.Nf3 Bg7 4.g3 O-O 5.Bg2 d6 6.O-O Nbd7 7.Nc3 e5 8.e4 c6 9.h3 exd4 10.Nxd4 Re8
 pfeile: [%cal Ge8e4,Gd7c5]
-seite: schwarz
-text: Fianchetto: Turm und Springer zielen auf e4.
+text: Der Turm zielt auf e4. Der Springer kommt über c5 dazu.
 ```
 
-## Bauernhebel
-- **...e5** oder **...c5**: der erste Schlag gegen d4.
-- **...f5-f4 und ...g5-g4**: nach d5 der Sturm auf den König.
-- **...e6** oder **...c6**: gegen die Spitze d5.
-- **...b5**: nach ...exd5 am Damenflügel.
+### Er spielt ruhig mit dem Läufer auf f4
+Dann nimmst du dir mit e5 die Mitte.
+
+```brett
+züge: 1.d4 Nf6 2.Bf4 g6 3.e3 Bg7 4.Nf3 d6 5.Bd3 O-O 6.c3 Nbd7 7.Nbd2 e5
+pfeile: [%cal Ge5f4,Ge5d4]
+text: e5 greift den Läufer f4 und den Bauern d4 zugleich an.
+```
 
 ## Was der Gegner will
 Im geschlossenen Zentrum will Weiß c5 und die c-Linie. Gegen ...c5 will er e5 oder Druck auf d6.
 
 ```brett
 züge: 1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O 6.Be2 e5 7.O-O Nc6 8.d5 Ne7 9.b4
-pfeile: [%cal Rc4c5,Gf6h5]
-seite: schwarz
-text: Weiß droht c5. Du antwortest mit ...Sh5 und ...f5.
+pfeile: [%cal Rc4c5,Gf6h5] [%csl Yf5]
+text: Weiß will nach c5. Du antwortest mit dem Springer nach h5 und dann f5.
 ```
 
-## Wichtige Felder
-- **e5**: dein Stützpunkt im Zentrum.
-- **d4**: Ziel des Gegenschlags.
-- **f4**: nach ...f5-f4 Keil vor dem weißen König.
-- **Lange Diagonale h8-a1**: Dein Läufer g7 wird hier zur stärksten Figur, sobald der Bauer e5 verschwindet.
-- **c5 und c7**: Ziele des weißen Angriffs am Damenflügel.
+## Der Keil auf f4
+Dieser Bauer trägt deinen ganzen Königsangriff.
+
+```brett
+züge: 1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O 6.Be2 e5 7.O-O Nc6 8.d5 Ne7 9.Ne1 Nd7 10.Be3 f5 11.f3 f4
+pfeile: [%cal Gf4e3,Gg6g5]
+text: Er vertreibt den Läufer e3 und nimmt Weiß die Luft. Danach kommen g5 und g4.
+```
 
 ## Stärken
-- Dynamisch: Du spielst auf Gewinn und Angriff.
-- Der König steht nach der kurzen Rochade sicher.
-- Die Pläne sind in fast allen Varianten ähnlich.
+Dein Angriff läuft fast von allein, weil alles zum König zeigt.
+
+```brett
+züge: 1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O 6.Be2 e5 7.O-O Nc6 8.d5 Ne7 9.Ne1 Nd7 10.Be3 f5 11.f3 f4 12.Bf2 g5 13.Rc1 Ng6
+pfeile: [%cal Gg6h4,Gg5g4]
+text: Der Springer geht nach h4, der Bauer nach g4.
+```
 
 ## Schwächen
-- Weiß bekommt viel Raum im Zentrum.
-- Im geschlossenen Zentrum kommt Weiß am Damenflügel oft schneller.
-- Wenn der Angriff stockt, ist der Läufer g7 hinter e5 eingesperrt.
+Bleibt die Mitte zu, ist dein bester Läufer eingesperrt.
+
+```brett
+züge: 1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O 6.Be2 e5 7.d5
+pfeile: [%csl Yg7,Ye5]
+text: Der Läufer g7 schaut nur auf den eigenen Bauern e5.
+```
 
 ## Langfristige Chancen
-- Mattangriff am Königsflügel mit ...f4, ...g5-g4 und Figuren auf der g-Linie.
-- Im offenen Zentrum: starker Läufer g7 und Druck gegen d4 und b2.
-- Gegen langsame Aufbauten (London-System, Fianchetto) bekommst du mit ...e5 ein gutes Zentrum.
+Geht die Diagonale auf, wird aus demselben Läufer deine stärkste Figur.
+
+```brett
+züge: 1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.f3 O-O 6.Be3 c5 7.dxc5 dxc5 8.Qxd8 Rxd8 9.Bxc5 Nc6 10.Nge2 Nd7
+pfeile: [%cal Gg7c3,Gd7c5]
+text: Der Läufer trifft c3 und dahinter b2. Der Springer greift den Läufer c5 an.
+```
 
 ## Risiken
-- Zähle die Tempi: Kommt Weiß am Damenflügel zuerst durch, bricht deine Stellung ein.
-- Spiel nicht zu früh ...exd4, sonst gibst du das Zentrum ohne Gegenspiel ab.
-- Gegen die Sämisch-Variante mit f3 und langer Rochade ist ...c5 oder ...c6 und ...b5 nötig.
+Es ist ein Wettlauf. Kommt Weiß zuerst durch, hilft dein Angriff nicht mehr.
+
+```brett
+züge: 1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O 6.Be2 e5 7.O-O Nc6 8.d5 Ne7 9.Ne1 Nd7 10.Be3 f5 11.f3 f4 12.Bf2 g5 13.Rc1
+pfeile: [%cal Rc4c5] [%csl Yc7]
+text: Weiß bricht mit c5 durch und zielt auf c7.
+```
 
 ## Praxis statt Engine
-Stockfish gibt Weiß rund +0,5, weil Weiß mehr Raum hat. In der Praxis ist dein Plan mit ...f5 und ...g5 leicht zu verstehen, und Weiß muss sich am eigenen König genau verteidigen.
+Weiß hat mehr Raum und steht etwas besser. In der Praxis ist dein Plan leichter zu spielen, denn Weiß muss den eigenen König genau verteidigen.
 
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:

@@ -5,8 +5,8 @@ Anders als 2.Sf3 lässt 2.Sc3 den Weg für f4 offen. Dieser Stoß greift e5 an u
 
 ```brett
 züge: 1.e4 e5 2.Nc3 Nf6 3.Bc4
-pfeile: [%cal Gc4f7,Gf2f4,Gc3e4]
-text: Sc3 deckt e4, Lc4 zielt auf f7. f4 kommt, sobald e4 sicher ist.
+pfeile: [%cal Gc4f7,Gf2f4] [%csl Ye4]
+text: Der Läufer zielt auf f7. f4 kommt, sobald e4 sicher ist.
 ```
 
 ## 2. Erst e4 sichern, dann f4
@@ -23,8 +23,8 @@ Der Läufer auf c5 verhindert nach f4 die kurze Rochade. Sa4 tauscht ihn, dann g
 
 ```brett
 züge: 1.e4 e5 2.Nc3 Nf6 3.Bc4 Nc6 4.d3 Bc5 5.f4 d6 6.Nf3 Bg4 7.Na4
-pfeile: [%cal Ga4c5,Ge1g1]
-text: Erst Sxc5 oder Sxb6, dann kurz rochieren.
+pfeile: [%cal Ga4c5,Ge1g1] [%csl Yb6]
+text: Erst tauschst du den Läufer auf c5 oder b6, dann darf dein König nach g1.
 ```
 
 ## Was wäre, wenn Schwarz auf e4 nimmt?
@@ -50,21 +50,38 @@ Der Läufer verlässt f8, also deckt niemand g7. 4.Dg4 greift sofort an.
 
 ```brett
 züge: 1.e4 e5 2.Nc3 Nc6 3.Bc4 Bc5 4.Qg4
-pfeile: [%cal Gg4g7] [%csl Yg7]
-text: g7 ist ungedeckt. Nach 4...g6 spielst du 5.Df3 und drohst f7.
+pfeile: [%cal Gg4g7,Gg4f3] [%csl Yf7]
+text: g7 ist ungedeckt. Schließt Schwarz mit dem g-Bauern, geht die Dame nach f3 und droht auf f7.
 ```
 
 ## Welcher Plan wann?
-- **3...Sxe4:** 4.Dh5 und 5.Lb3, dann Sd5 oder Sb5 gegen den Verteidiger.
-- **...Lc5:** d3, f4, Sf3 und Sa4.
-- **...Lb4:** Springer nach e2 oder f3 und rochieren, mit d5 oder e5 rechnen.
-- **2...d6:** f4, Sf3, kurz rochieren.
+Der f-Bauer ist dein wichtigster Zug. Wann er kommt, sagt dir der schwarze Läufer.
+### Er tauscht den Läufer auf c3
+Dann hast du das Läuferpaar und öffnest die Mitte.
+
+```brett
+züge: 1.e4 e5 2.Nc3 Nf6 3.Bc4 Bb4 4.Nf3 O-O 5.O-O Nc6 6.d3 Bxc3 7.bxc3 d5 8.exd5 Nxd5 9.Bd2
+pfeile: [%csl Yc4,Yd2]
+text: Deine Läufer auf c4 und d2 werden stärker, je offener die Stellung ist.
+```
+
+### Er bleibt mit d6 hinten
+Dann baust du den Angriff auf der f-Linie auf.
+
+```brett
+züge: 1.e4 e5 2.Nc3 d6 3.Bc4 Nf6 4.d3 Be7 5.f4 O-O 6.Nf3 Nc6 7.O-O Bg4 8.h3 Bxf3 9.Qxf3
+pfeile: [%cal Gf4f5,Gf4e5]
+text: Dame und Turm stehen hinter dem f-Bauern. Er geht nach f5 oder schlägt auf e5.
+```
 
 ## Bauernstruktur und Hebel
-- **f4** ist dein wichtigster Hebel. Er öffnet die f-Linie gegen f7.
-- **f4-f5** sperrt den Lc8 aus, wenn du am Königsflügel angreifst.
-- **d3** deckt e4, **c3** nimmt dem Sc6 das Feld d4.
-- Schwarz sprengt mit **...d5**. Dann schlägst du mit exd5 und öffnest Linien für deine Läufer.
+f4 greift e5 an und öffnet deinem Turm die Linie gegen f7.
+
+```brett
+züge: 1.e4 e5 2.Nc3 Nf6 3.Bc4 Nc6 4.d3 Bb4 5.Ne2 d5 6.exd5 Nxd5 7.O-O Be6 8.Bxd5 Bxd5 9.f4
+pfeile: [%cal Gf4e5] [%csl Yf1]
+text: Der Turm steht schon auf f1. Schlägt Schwarz auf f4, wirkt er sofort.
+```
 
 ## Was der Gegner will
 Schwarz will ...d5 durchsetzen, deinen Lc4 mit ...Sa5 tauschen oder mit ...Lc5 deine Rochade stören.
@@ -72,29 +89,47 @@ Schwarz will ...d5 durchsetzen, deinen Lc4 mit ...Sa5 tauschen oder mit ...Lc5 d
 ```brett
 züge: 1.e4 e5 2.Nc3 Nf6 3.Bc4 c6 4.Nf3 d5
 pfeile: [%cal Rd5c4,Rd5e4]
-text: ...c6 bereitet ...d5 vor, das Läufer und Mitte angreift.
+text: Der Bauer d5 greift den Läufer c4 und den Bauern e4 an.
 ```
 
 ## Stärken
-- Viele natürliche schwarze Züge verlieren sofort Material.
-- Du brauchst wenig Theorie, der Plan f4 bleibt gleich.
-- Schwarz kennt meistens nur das Wiener Gambit mit 3.f4.
+Viele Fallen enden mit derselben Gabel.
+
+```brett
+züge: 1.e4 e5 2.Nc3 Nf6 3.Bc4 Nxe4 4.Qh5 Nd6 5.Bb3 Qf6 6.Nd5 Qg6 7.Qxg6 hxg6 8.Nxc7+
+pfeile: [%cal Gc7e8,Gc7a8]
+text: Der Springer auf c7 greift den König und den Turm a8 zugleich an.
+```
 
 ## Schwächen
-- Nach 3...Sxe4 4.Dh5 Sd6 steht es bei genauem Spiel ausgeglichen.
-- Nach f4 ist die Diagonale zu deinem König offen.
-- Mit ...Sa5 kann Schwarz deinen besten Läufer tauschen.
+Schlägt Schwarz auf e4, darfst du nicht einfach zurückschlagen.
+
+```brett
+züge: 1.e4 e5 2.Nc3 Nf6 3.Bc4 Nxe4 4.Nxe4 d5
+pfeile: [%cal Rd5c4,Rd5e4]
+text: Der Bauer d5 greift den Läufer c4 und den Springer e4 an. Dein Vorteil ist weg.
+```
 
 ## Langfristige Chancen
-- Die halb offene f-Linie gibt dir lange Druck auf f7.
-- Tauscht Schwarz auf c3, hast du das Läuferpaar.
+Hast du den Läufer von c5 getauscht, bleibt Schwarz etwas zurück.
+
+```brett
+züge: 1.e4 e5 2.Nc3 Nf6 3.Bc4 Bc5 4.d3 O-O 5.f4 d6 6.Nf3 Nc6 7.Na4 Bb6 8.Nxb6 axb6 9.O-O
+pfeile: [%csl Yb6,Yb7]
+text: Er hat Doppelbauern auf b6 und b7, und niemand stört mehr deinen König.
+```
 
 ## Risiken
-- In der Variante mit 6.Sb5 gewinnst du einen Turm, aber Schwarz bekommt dafür starken Angriff. Wer es ruhig mag, spielt 5.Dxe5+ mit Damentausch.
-- Mit ...d5 kann der Lc8 plötzlich deine Dame auf g4 angreifen. Prüfe das vor jedem ruhigen Zug.
+Steht der Läufer noch auf c5, ist f2 dein wunder Punkt.
+
+```brett
+züge: 1.e4 e5 2.Nc3 Nf6 3.Bc4 Bc5 4.d3 d6 5.f4 Ng4
+pfeile: [%cal Rg4f2,Rc5f2]
+text: Springer und Läufer zielen beide auf f2.
+```
 
 ## Praxis statt Engine
-Die Engine sieht Gleichstand. Bis 1800 Elo findet Schwarz den einzigen guten Zug 4...Sd6 aber selten, und danach warten weitere Fallen.
+Die Engine sieht Gleichstand. Bis 1800 Elo findet Schwarz nach der Dame auf h5 den einzigen guten Zug aber selten.
 
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:

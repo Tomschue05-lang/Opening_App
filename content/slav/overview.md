@@ -6,8 +6,7 @@ c6 stützt d5 und lässt dem Lc8 den Weg frei. Der Preis: Dein Damenspringer ver
 ```brett
 züge: 1.d4 d5 2.c4 c6
 pfeile: [%cal Gc6d5,Gc8f5]
-seite: schwarz
-text: d5 ist gestützt, die Diagonale des Lc8 bleibt offen.
+text: d5 ist gestützt, und der Läufer c8 kann nach f5.
 ```
 
 ## 2. Die Drohung ...dxc4 und ...b5
@@ -16,8 +15,7 @@ Nimmst du auf c4, kann c6 den Bauern b5 stützen. Dann behältst du den Mehrbaue
 ```brett
 züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 dxc4 5.e3 b5
 pfeile: [%cal Gc6b5,Gb5c4]
-seite: schwarz
-text: Ohne a4 hält ...b5 den Bauern c4.
+text: Der a-Bauer von Weiß steht noch zu Hause. Darum hält b5 den Bauern c4.
 ```
 
 ## 3. a4 verhindert ...b5, kostet aber b4
@@ -45,9 +43,8 @@ Dann bleibt dein Lc8 eingesperrt, wie im Damengambit.
 
 ```brett
 züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 dxc4 5.a4 e6
-pfeile: [%csl Rc8]
-seite: schwarz
-text: Spielbar, aber der Läufer steckt hinter e6 fest.
+pfeile: [%csl Yc8,Ye6]
+text: Spielbar, aber der Läufer c8 steckt hinter e6 fest.
 ```
 
 ### Was wäre, wenn du ...b5 trotz a4 spielst?
@@ -61,18 +58,41 @@ text: Zu früh: Die Bauernkette ist weg, der Sb5 steht stark.
 ```
 
 ## Welcher Plan wann?
-- **4.Sc3 dxc4 5.a4**: ...Lf5, ...e6, ...Lb4.
-- **5.e3 oder 5.e4 ohne a4**: c4 mit ...b5 halten.
-- **4.e3**: ...Lf5 oder ...Lg4 vor ...e6, oder ...e6 mit ...e5.
-- **3.cxd5**: ...cxd5, ...Sc6, ...a6 und den Damenläufer heraus.
-- **3.Sc3 Sf6 4.Lg5**: ...Se4, oft folgt ...Da5+.
-- **Db3**: Prüfe b7 und ob d4 noch Schutz hat.
+Die Frage ist, ob Weiß dir den Bauern c4 lässt.
+### Er deckt c4 zu spät
+Dann hältst du den Bauern und gewinnst Zeit.
+
+```brett
+züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 dxc4 5.e3 b5 6.a4 b4
+pfeile: [%cal Gb4c3]
+text: b4 vertreibt den Springer c3. Danach stützt dein Läufer c4 von a6 aus.
+```
+
+### Er spielt früh e3
+Dann hat er seinen Läufer eingesperrt und deiner kommt heraus.
+
+```brett
+züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.e3 Bf5
+pfeile: [%cal Ge7e6] [%csl Yf5]
+text: Dein Läufer steht auf f5. Erst jetzt kommt e6.
+```
+
+### Er tauscht auf d5
+Dann entscheidet, wer seine Figuren aktiver stellt.
 
 ```brett
 züge: 1.d4 d5 2.c4 c6 3.cxd5 cxd5 4.Nc3 Nf6 5.Bf4 Nc6 6.e3 a6 7.Bd3 Bg4
-pfeile: [%cal Gg4d1,Gc6d4]
-seite: schwarz
-text: Abtausch: symmetrisch, also die Figuren aktiv stellen.
+pfeile: [%cal Gg4d1]
+text: Die Bauern stehen gleich. Dein Läufer ist zuerst draußen und greift die Dame an.
+```
+
+### Er fesselt mit dem Läufer auf g5
+Dann springst du mitten hinein.
+
+```brett
+züge: 1.d4 d5 2.c4 c6 3.Nc3 Nf6 4.Bg5 Ne4
+pfeile: [%cal Ge4g5,Ge4c3]
+text: Der Springer greift den Läufer g5 und den Springer c3 an.
 ```
 
 ## Die Befreiungshebel
@@ -80,9 +100,8 @@ Steht alles, schlägst du mit ...c5 oder ...e5 gegen d4. Ohne einen davon stehst
 
 ```brett
 züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.e3 e6 5.Bd3 Nbd7 6.O-O Bd6 7.Nc3 O-O 8.e4 dxc4 9.Bxc4
-pfeile: [%cal Ge6e5,Gd6e5]
-seite: schwarz
-text: Jetzt ist ...e5 vorbereitet: Springer d7 und Läufer d6 helfen.
+pfeile: [%cal Ge6e5,Gd7e5,Gd6e5]
+text: Jetzt geht e5: Springer und Läufer decken das Feld.
 ```
 
 ## Die Halbslawisch-Idee
@@ -90,9 +109,8 @@ Mit ...e6 bleibt der Lc8 erst drin. Nach ...dxc4 und ...b5 kommt er über b7.
 
 ```brett
 züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 e6 5.e3 Nbd7 6.Bd3 dxc4 7.Bxc4 b5 8.Bd3 Bb7
-pfeile: [%cal Gc6c5,Gb7e4]
-seite: schwarz
-text: Folgt ...c5, wird die lange Diagonale frei.
+pfeile: [%cal Gc6c5] [%csl Yb7,Ye4]
+text: Folgt c5, schaut der Läufer von b7 bis nach e4.
 ```
 
 ## Was Weiß will
@@ -101,26 +119,47 @@ Er will e4 spielen und die Mitte besetzen. Fessle den Sc3 oder halte e4 mit Figu
 ```brett
 züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 dxc4 5.a4 Bf5 6.e3 e6 7.Bxc4 Bb4 8.O-O O-O 9.Qe2
 pfeile: [%cal Re3e4,Gf5e4]
-seite: schwarz
-text: De2 bereitet e4 vor. Entwickle weiter mit ...Sbd7.
+text: Weiß will e4. Dein Läufer auf f5 bewacht das Feld.
 ```
 
-## Wichtige Felder
-- **d5**: das Zentrum, gestützt von c6.
-- **b4**: nach a4 dein Feld für Läufer oder Springer.
-- **e5**: dein Befreiungsfeld.
-
 ## Stärken
-- Solide: wenig Schwächen, gute Endspiele, der Läufer c8 bleibt aktiv.
-- Du hast die Wahl: ruhig (Slawisch) oder scharf (Halbslawisch).
+Du stehst fest und trotzdem aktiv.
+
+```brett
+züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 dxc4 5.a4 Bf5 6.e3 e6 7.Bxc4 Bb4 8.O-O O-O 9.Qe2 Nbd7
+pfeile: [%csl Yf5,Yb4]
+text: Beide Läufer stehen gut auf f5 und b4, und du hast keinen schwachen Bauern.
+```
+
+## Schwächen
+Lässt du Weiß in Ruhe e4 spielen, wirst du überrollt.
+
+```brett
+züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.e3 e6 5.Bd3 Nbd7 6.O-O Bd6 7.Nc3 O-O 8.e4
+pfeile: [%cal Re4e5] [%csl Yd6,Yf6]
+text: Es droht e5 mit Angriff auf d6 und f6. Tausch vorher auf c4.
+```
+
+## Langfristige Chancen
+Im Halbslawischen laufen deine Bauern am Damenflügel.
+
+```brett
+züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 e6 5.e3 Nbd7 6.Bd3 dxc4 7.Bxc4 b5 8.Bd3 Bb7 9.O-O a6 10.e4 c5
+pfeile: [%cal Gc5d4] [%csl Yb5]
+text: c5 greift d4 an, b5 steht schon vorn. Daraus kann ein Freibauer werden.
+```
 
 ## Risiken
-- Weiß hat oft etwas mehr Raum. Ohne ...c5 oder ...e5 stehst du passiv.
-- Halten mit ...b5 geht gut nach 5.e3 oder 5.e4, aber nicht nach 5.a4.
-- Anti-Moskauer Gambit und Botwinnik sind scharf: Spiel sie erst, wenn du die Linien kennst.
+Kommt der Läufer heraus, bevor du auf c4 genommen hast, fehlt er am Damenflügel.
+
+```brett
+züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 Bf5 5.cxd5 cxd5 6.Qb3
+pfeile: [%cal Rb3b7,Rb3d5]
+text: Die Dame greift b7 und d5 gleichzeitig an.
+```
 
 ## Praxis statt Engine
-Stockfish gibt Weiß rund +0,3, mehr als die Hälfte der Meisterpartien endet remis. Praktisch angenehm: Dein Lc8 kommt meist heraus, und du hast kaum Schwächen.
+Weiß steht minimal besser, viele Partien enden remis. Praktisch angenehm: Dein Damenläufer kommt meist heraus, und du hast kaum Schwächen.
 
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:

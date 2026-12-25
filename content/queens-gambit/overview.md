@@ -5,8 +5,8 @@ Kein echtes Gambit: Den Bauern c4 bekommst du fast immer zurück.
 
 ```brett
 züge: 1.d4 d5 2.c4
-pfeile: [%cal Gc4d5] [%csl Yd5]
-text: Nehmen, mit ...e6 stützen oder mit ...c6 stützen?
+pfeile: [%cal Gc4d5,Rd5c4]
+text: Schwarz muss sich entscheiden: auf c4 nehmen oder d5 stützen.
 ```
 
 ## 2. Schwarz nimmt
@@ -14,8 +14,8 @@ Dann fehlt ihm der Bauer in der Mitte. Du besetzt sie mit e4.
 
 ```brett
 züge: 1.d4 d5 2.c4 dxc4 3.e4
-pfeile: [%cal Gf1c4] [%csl Gd4,Ge4]
-text: Zwei Mittelbauern, und der Lf1 holt c4 zurück.
+pfeile: [%cal Gf1c4] [%csl Yd4,Ye4]
+text: Zwei Mittelbauern auf d4 und e4. Der Läufer holt c4 zurück.
 ```
 
 ### Was wäre, wenn Schwarz den Bauern festhält?
@@ -32,8 +32,8 @@ d5 steht fest, aber der Lc8 ist eingesperrt. Du tauschst auf d5 und fesselst.
 
 ```brett
 züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.cxd5 exd5 5.Bg5
-pfeile: [%cal Gg5f6,Gg5d8] [%csl Yd5]
-text: Feste Struktur, halboffene c-Linie, der Sf6 ist gefesselt.
+pfeile: [%cal Gg5f6] [%csl Yd5]
+text: Der Läufer fesselt den Springer f6 an die Dame. Damit verliert d5 einen Verteidiger.
 ```
 
 ## 4. Schwarz stützt mit ...c6
@@ -41,8 +41,8 @@ Der Lc8 bleibt frei, dafür fehlt dem Springer c6. Du drückst weiter auf d5.
 
 ```brett
 züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3
-pfeile: [%cal Gc3d5,Gc4d5] [%csl Yc6]
-text: Nimmt Schwarz jetzt auf c4, verhindert a4 das ...b5.
+pfeile: [%cal Gc3d5,Gc4d5,Ga2a4]
+text: Bauer und Springer drücken auf d5. Nimmt Schwarz auf c4, stoppt a4 seinen b-Bauern.
 ```
 
 ## Welcher Plan wann?: Minderheitsangriff
@@ -68,8 +68,8 @@ Spielt Schwarz ...c5, bleibt d5 oft allein. Stell eine Figur davor und greif ihn
 
 ```brett
 züge: 1.d4 d5 2.c4 e6 3.Nc3 c5 4.cxd5 exd5 5.Nf3 Nc6 6.g3 Nf6 7.Bg2 Be7 8.O-O O-O 9.Bg5 cxd4 10.Nxd4
-pfeile: [%cal Gg2d5] [%csl Yd5]
-text: Sd4 blockiert, Lg2 drückt.
+pfeile: [%cal Gg2d5] [%csl Yd4]
+text: Der Springer auf d4 versperrt dem Bauern den Weg, der Läufer greift d5 an.
 ```
 
 ### Was wäre, wenn du d5 zu früh schlägst?
@@ -78,7 +78,7 @@ Nach 5...Sbd7 sieht d5 ungedeckt aus. Die Fesselung täuscht.
 ```brett
 züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.cxd5 exd5 5.Bg5 Nbd7 6.Nxd5 Nxd5 7.Bxd8 Bb4+
 pfeile: [%cal Rb4e1]
-text: Du musst die Dame zurückgeben und hast eine Figur weniger.
+text: Schach gegen den König: Du musst die Dame dazwischenstellen und hast am Ende eine Figur weniger.
 ```
 
 ## Was Schwarz will
@@ -91,27 +91,43 @@ text: Diese beiden Hebel behältst du im Blick.
 ```
 
 ## Stärken
-- Solide und strategisch: wenig Risiko, langfristiger Druck.
-- Gute Figurenfelder ohne frühe Schwächen.
-- Mehrere klare Pläne je nach Struktur (Minderheitsangriff, e4, Angriff am Königsflügel).
+Früher oder später bekommst du oft beide Mittelbauern.
+
+```brett
+züge: 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 dxc4 5.a4 Bf5 6.e3 e6 7.Bxc4 Bb4 8.O-O O-O 9.Qe2 Nbd7 10.e4
+pfeile: [%csl Yd4,Ye4]
+text: Auch gegen Slawisch steht am Ende das Zentrum mit d4 und e4.
+```
 
 ## Schwächen
-- Es gibt nur wenige Fallen. Du gewinnst durch Verständnis, nicht durch Tricks.
-- Gegen Slawisch und die Tarrasch-Verteidigung bekommt Schwarz aktives Spiel.
-- Albin- und Tschigorin-Gegengambit erfordern konkrete Kenntnisse.
+Nimmt Schwarz auf c4, gewinnt er danach Zeit gegen deinen Läufer.
+
+```brett
+züge: 1.d4 d5 2.c4 dxc4 3.Nf3 Nf6 4.e3 e6 5.Bxc4 c5 6.O-O a6 7.Qe2 b5
+pfeile: [%cal Rb5c4]
+text: b5 jagt den Läufer c4, und Schwarz hat Platz am Damenflügel.
+```
 
 ## Langfristige Chancen
-- Minderheitsangriff: Schwacher Bauer auf c6 oder ein Loch auf c5 für deinen Springer.
-- Isolani-Stellungen (Tarrasch): Blockiere den Bauern d5 mit einer Figur auf d4 und tausche Figuren, dann wird er schwach.
-- Gegen das angenommene Gambit: Mehr Raum im Zentrum und ein Läufer auf c4.
+Ein einzelner Bauer auf d5 bleibt bis ins Endspiel ein Ziel.
+
+```brett
+züge: 1.d4 d5 2.c4 e6 3.Nc3 c5 4.cxd5 exd5 5.Nf3 Nc6 6.g3 Nf6 7.Bg2 Be7 8.O-O O-O 9.Bg5 cxd4 10.Nxd4 h6 11.Be3
+pfeile: [%cal Gg2d5,Gc3d5]
+text: Läufer und Springer greifen d5 an. Schwarz muss ihn mit Figuren decken.
+```
 
 ## Risiken
-- Nach 2...dxc4 nicht stur den Bauern zurückholen: Entwicklung und e4 sind wichtiger.
-- Im Albin-Gegengambit droht die Lasker-Falle (Unterverwandlung in einen Springer).
-- Spielst du zu passiv, befreit sich Schwarz mit ...c5 oder ...e5 und gleicht aus.
+Ein Gegengambit solltest du kennen: Schwarz opfert e5 und wartet auf einen natürlichen Fehler.
+
+```brett
+züge: 1.d4 d5 2.c4 e5 3.dxe5 d4 4.e3 Bb4+ 5.Bd2 dxe3 6.Bxb4 exf2+ 7.Ke2 fxg1=N+
+pfeile: [%cal Rg1e2]
+text: Der Bauer wird zum Springer und gibt dem König Schach. Spiel im vierten Zug den Springer nach f3 statt e3.
+```
 
 ## Praxis statt Engine
-Stockfish gibt dir rund +0,2, Weiß gewinnt in Meisterpartien 31 %, Schwarz 18 %. Der Druck auf d5 wirkt langfristig. Schnelle Siege gibt es nur, wenn Schwarz den Bauern c4 festhält.
+Dein Vorteil ist klein, aber er bleibt. Schnelle Siege gibt es nur, wenn Schwarz den Bauern c4 festhalten will.
 
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:

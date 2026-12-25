@@ -1,64 +1,164 @@
-> Sf3, g3, Lg2, 0-0, d3, Sbd2, dann e4: ein Aufbau, den du gegen fast alles spielen kannst. Danach kommt e5, und deine Figuren wandern zum Königsflügel.
+> Ein Aufbau gegen fast alles: erst den König sichern, dann e4, dann e5. Danach wandern deine Figuren zum Königsflügel.
 
-## Die Idee
-Du spielst Königsindisch mit vertauschten Farben und einem Tempo mehr. Zuerst steht dein König sicher, dann greifst du die Mitte mit e4 an. Hat Schwarz ...e6 gespielt, stößt du mit e5 weiter vor: Der Sf6 muss weg, und der Königsflügel verliert seinen besten Verteidiger.
+## 1. Der Aufbau
+Springer f3, Läufer g2, kurze Rochade, d3 und Springer d2. Das spielst du immer, egal was Schwarz macht.
 
 ```brett
-züge: 1.Nf3 d5 2.g3 Nf6 3.Bg2 e6 4.O-O Be7 5.d3 O-O 6.Nbd2 c5 7.e4 Nc6 8.Re1
-pfeile: [%cal Ge4e5,Gd2f1,Ge1e5]
-text: Der volle Aufbau: Te1 stützt e5, danach geht der Springer über f1 zum Königsflügel.
+züge: 1.Nf3 d5 2.g3 Nf6 3.Bg2 e6 4.O-O Be7 5.d3 O-O 6.Nbd2
+pfeile: [%cal Ge2e4,Gd2e4,Gd3e4]
+text: Alles bereitet e4 vor: Der Springer d2 und der Bauer d3 decken das Feld.
 ```
 
-## Zwei Wege in den Aufbau
-- **1.Sf3 und 2.g3** gegen 1...d5: der klassische Weg.
-- **1.e4 und 2.d3** gegen Französisch und Caro-Kann, **3.d3** gegen Sizilianisch mit ...e6: Du sparst dir viel Theorie.
-- Gegen 1.e4 e5 passt der Aufbau weniger gut: Dort hat der Lc8 freie Bahn.
+## 2. e5 vertreibt den Verteidiger
+Hat Schwarz e6 gespielt, schiebst du weiter. Dann fehlt seinem König der wichtigste Beschützer.
 
-## Bauernhebel
-- **e4** greift d5 an. Bereite ihn mit d3 und Sbd2 vor.
-- **e4-e5** schließt die Mitte und vertreibt den Sf6. Decke e5 so oft, wie Schwarz angreift: Sf3, Te1, De2, Lf4.
-- **h4-h5-h6** schwächt die Felder um den König.
-- **c4** passt, wenn der schwarze König in der Mitte bleibt oder lang rochiert.
-- Schwarz sprengt mit **...f6** oder rollt mit **...b5, ...b4, ...a4**.
+```brett
+züge: 1.Nf3 d5 2.g3 Nf6 3.Bg2 e6 4.O-O Be7 5.d3 O-O 6.Nbd2 c5 7.e4 Nc6 8.Re1 Qc7
+pfeile: [%cal Ge4e5] [%csl Yf6]
+text: e5 greift den Springer auf f6 an. Er muss den Königsflügel verlassen.
+```
 
-## Wohin die Figuren gehören
-- **Springer d2** über **f1** und **h2** nach **g4**.
-- **Läufer c1** nach **f4**: Er stützt e5, dann ist die Dame frei.
-- **Springer d2** nach **c4**, wenn die Bauern auf e4 und e5 stehen bleiben.
-- Tauscht Schwarz früh auf e4, geht der Königsläufer besser nach **d3** statt nach g2.
+### e5 braucht Deckung
+Schwarz greift den Bauern sofort an. Zähl mit: So oft er angreift, so oft deckst du.
+
+```brett
+züge: 1.Nf3 d5 2.g3 Nf6 3.Bg2 e6 4.O-O Be7 5.d3 O-O 6.Nbd2 c5 7.e4 Nc6 8.Re1 Qc7 9.e5 Nd7 10.Qe2
+pfeile: [%cal Rc7e5,Rc6e5,Rd7e5,Gf3e5,Ge2e5]
+text: Drei gegen drei: Springer f3, Dame e2 und dahinter der Turm e1 halten e5.
+```
+
+### Was wäre, wenn du De2 vergisst?
+Dann ist e5 einmal zu wenig gedeckt.
+
+```brett
+züge: 1.Nf3 d5 2.g3 Nf6 3.Bg2 e6 4.O-O Be7 5.d3 O-O 6.Nbd2 c5 7.e4 Nc6 8.Re1 Qc7 9.e5 Nd7 10.h4
+pfeile: [%cal Rd7e5,Rc6e5,Rc7e5]
+text: Dreimal angegriffen, zweimal gedeckt: Der Bauer e5 geht verloren.
+```
+
+## 3. Der Springer wandert
+Ist e5 fest, geht der Springer vom Damenflügel zum König.
+
+```brett
+züge: 1.Nf3 d5 2.g3 Nf6 3.Bg2 e6 4.O-O Be7 5.d3 O-O 6.Nbd2 c5 7.e4 Nc6 8.Re1 Qc7 9.e5 Nd7 10.Qe2 b5 11.h4 a5 12.Nf1
+pfeile: [%cal Gf1h2,Gc1f4] [%csl Yg4]
+text: Der Weg führt über h2 nach g4. Der Läufer geht nach f4 und hält e5.
+```
+
+## 4. Der h-Bauer hilft
+Er nimmt dem König die sicheren Felder.
 
 ```brett
 züge: 1.e4 e6 2.d3 d5 3.Nd2 Nf6 4.Ngf3 c5 5.g3 Nc6 6.Bg2 Be7 7.O-O O-O 8.Re1 b5 9.e5 Nd7 10.Nf1 a5 11.h4 b4 12.Bf4 a4 13.a3
-pfeile: [%cal Gf1h2,Gh4h5,Rb4a3]
-text: Fischer gegen Mjagmarsuren 1967: a3 bremst Schwarz, danach greift Weiß den König an.
+pfeile: [%cal Gh4h5] [%csl Yh6]
+text: Von h5 geht es weiter nach h6. Dort bohrt er ein Loch in die Bauern vor dem König.
 ```
 
-## Wichtige Felder
-- **e5**: Dein Bauer dort nimmt Schwarz das Feld f6.
-- **g4**: Sammelpunkt für den Angriff.
-- **c4**: Vorposten, wenn Schwarz ...d4 oder ...dxe4 spielt.
-- **d6**: Steht dort ein schwarzer Läufer neben dem Sf6, prüfe sofort die Gabel e5.
+## Was wäre, wenn sein Läufer auf d6 steht?
+Dann gewinnt e5 eine Figur.
+
+```brett
+züge: 1.e4 e6 2.d3 d5 3.Nd2 Nf6 4.Ngf3 c5 5.g3 Bd6 6.e5
+pfeile: [%cal Ge5d6,Ge5f6]
+text: Der Bauer greift den Läufer und den Springer zugleich an.
+```
+
+## Was wäre, wenn er auf e4 tauscht?
+Dann gibt es kein e5 mehr. Dafür wartet das Feld c4 auf deinen Springer.
+
+```brett
+züge: 1.Nf3 d5 2.g3 Nf6 3.Bg2 Nc6 4.O-O e5 5.d3 Be7 6.Nbd2 O-O 7.e4 dxe4 8.dxe4 Be6 9.c3 a5 10.Qe2 a4 11.Nc4
+pfeile: [%cal Gc4e5,Gf3e5]
+text: Von c4 und f3 aus drücken beide Springer gemeinsam auf e5.
+```
+
+## Was wäre, wenn sein Läufer früh herauskommt?
+Dann holst du ihn dir mit dem Springer.
+
+```brett
+züge: 1.Nf3 d5 2.g3 c6 3.Bg2 Nf6 4.O-O Bf5 5.d3 e6 6.Nbd2 Be7 7.Qe1 O-O 8.e4 Bg6 9.Nh4
+pfeile: [%cal Gh4g6]
+text: Der Springer tauscht den Läufer g6. Danach hast du das Läuferpaar.
+```
+
+## Welcher Plan wann?
+Schau, wo der schwarze König steht und ob ein Bauer auf d5 steht.
+### Er rochiert lang
+Dann greifst du am Damenflügel an, nicht am Königsflügel.
+
+```brett
+züge: 1.e4 e6 2.d3 d5 3.Nd2 Nf6 4.Ngf3 c5 5.g3 Nc6 6.Bg2 Be7 7.O-O b6 8.Re1 Bb7 9.e5 Nd7 10.c4 d4 11.h4 Qc7 12.Qe2 O-O-O 13.a3
+pfeile: [%cal Gb2b4] [%csl Yc5]
+text: b4 greift c5 an und öffnet Linien gegen den König.
+```
+
+### Er lässt d5 weg
+Dann nimmst du dir selbst die Mitte.
+
+```brett
+züge: 1.e4 c5 2.Nf3 e6 3.d3 a6 4.g3 b5 5.Bg2 Bb7 6.O-O Be7 7.Re1 d6 8.d4
+pfeile: [%cal Gd4c5]
+text: Ohne Bauern auf d5 geht d4 sofort und greift c5 an.
+```
+
+## Was der Gegner will
+Schwarz spielt am Damenflügel und sprengt deine Mitte.
+### Der Sturm am Damenflügel
+Er läuft mit den Bauern nach vorn, während du am König arbeitest.
+
+```brett
+züge: 1.e4 e6 2.d3 d5 3.Nd2 Nf6 4.Ngf3 c5 5.g3 Nc6 6.Bg2 Be7 7.O-O O-O 8.Re1 b5 9.e5 Nd7 10.Nf1 a5 11.h4 b4 12.Bf4 a4
+pfeile: [%cal Ra4a3]
+text: Schwarz will nach a3 und deine Bauern aufreißen. Stell deinen Bauern vorher selbst dorthin.
+```
+
+### Der Hebel f6
+Er greift deinen Vorposten an.
+
+```brett
+züge: 1.Nf3 d5 2.g3 Nf6 3.Bg2 e6 4.O-O Be7 5.d3 O-O 6.Nbd2 c5 7.e4 Nc6 8.Re1 Qc7 9.e5 Nd7 10.Qe2
+pfeile: [%cal Rf7f6,Ge5f6] [%csl Ye5]
+text: f6 will e5 beseitigen. Du kannst auf f6 schlagen, dann wird sein Bauer e6 schwach.
+```
 
 ## Stärken
-- Ein Plan für viele Gegner, wenig Theorie.
-- Dein König steht sehr sicher.
-- Schwarz macht oft natürliche Züge, die eine Figur kosten (siehe Fallen).
+Dein König steht so sicher wie in kaum einem anderen Opening.
+
+```brett
+züge: 1.Nf3 d5 2.g3 Nf6 3.Bg2 e6 4.O-O Be7 5.d3 O-O 6.Nbd2 c5 7.e4 Nc6 8.Re1
+pfeile: [%csl Yf2,Yg3,Yh2,Yg2]
+text: Drei Bauern (f2, g3, h2) und der Läufer g2 schützen ihn.
+```
 
 ## Schwächen
-- Objektiv steht das Spiel etwa gleich, du bekommst keinen Vorteil geschenkt.
-- Schwarz bekommt am Damenflügel viel Raum.
-- Ohne den Vorstoß e5 stehst du leicht passiv.
+Du überlässt Schwarz den Damenflügel.
+
+```brett
+züge: 1.Nf3 d5 2.g3 Nf6 3.Bg2 e6 4.O-O Be7 5.d3 O-O 6.Nbd2 c5 7.e4 Nc6 8.Re1 Qc7 9.e5 Nd7 10.Qe2 b5
+pfeile: [%cal Rb5b4,Rc5c4]
+text: Mit b4 und c4 nimmt er sich dort den Raum.
+```
 
 ## Langfristige Chancen
-- Der Königsangriff nach e5 ist langsam, aber schwer zu stoppen.
-- Gibt Schwarz den Lc8 für deinen Sf3 oder Sh4 her, hast du das Läuferpaar.
+Gibt er seinen Läufer für deinen Springer, hast du zwei Läufer für die lange Partie.
+
+```brett
+züge: 1.Nf3 d5 2.g3 Bg4 3.Bg2 Bxf3 4.Bxf3 e6 5.O-O Nf6 6.d3 c5 7.Nd2 Nc6 8.e4 Be7 9.Bg2 O-O 10.f4
+pfeile: [%cal Gf4f5,Ge4d5]
+text: Öffne die Stellung mit f5 oder auf d5. Offene Linien helfen den Läufern.
+```
 
 ## Risiken
-- Rückst du mit e5 vor, bevor du den Bauern decken kannst, geht er verloren.
-- Kommst du am Königsflügel zu spät, entscheidet Schwarz die Partie am Damenflügel.
+Bist du am Königsflügel zu langsam, bricht Schwarz zuerst durch.
+
+```brett
+züge: 1.e4 e6 2.d3 d5 3.Nd2 Nf6 4.Ngf3 c5 5.g3 Nc6 6.Bg2 Be7 7.O-O O-O 8.Re1 b5 9.e5 Nd7 10.Nf1 a5 11.h4 b4
+pfeile: [%cal Rb4b3,Ra5a4]
+text: Seine Bauern laufen weiter nach a4 und b3. Jeder deiner Züge muss zum König zeigen.
+```
 
 ## Praxis statt Engine
-Die Engine sieht Gleichstand. Auf 500 bis 1800 Elo zählt mehr, dass du nach zehn Zügen weißt, was zu tun ist: e5, Sf1, h4, Lf4 und Springer nach g4.
+Die Engine sieht Gleichstand. Wichtiger ist, dass du nach zehn Zügen weißt, was zu tun ist, und dein Gegner oft nicht.
 
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:

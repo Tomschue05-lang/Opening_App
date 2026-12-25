@@ -5,9 +5,8 @@ Nach 2...e6 kannst du auf d5 immer mit einem Bauern zurücknehmen. Der Preis: De
 
 ```brett
 züge: 1.d4 d5 2.c4 e6
-pfeile: [%cal Ge6d5,Rc4d5]
-seite: schwarz
-text: d5 steht fest, aber der Lc8 schaut auf deine eigenen Bauern.
+pfeile: [%cal Ge6d5,Rc4d5] [%csl Yc8]
+text: d5 steht fest, aber der Läufer c8 schaut auf die eigenen Bauern.
 ```
 
 ## 2. Befreien durch Tausch
@@ -16,8 +15,7 @@ Wer wenig Raum hat, will Figuren loswerden. ...Se4 tauscht gleich zwei Paare.
 ```brett
 züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 h6 7.Bh4 Ne4
 pfeile: [%cal Ge7h4,Ge4c3]
-seite: schwarz
-text: Lasker: ...Se4 bietet zwei Tausche an.
+text: Zwei Tausche auf einmal: Läufer gegen h4 und Springer gegen c3.
 ```
 
 ## 3. Dann ...c5 oder ...e5
@@ -25,9 +23,8 @@ Ist die Stellung leerer, schlägst du gegen die Mitte. Erst danach wirken deine 
 
 ```brett
 züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 Nbd7 7.Rc1 c6 8.Bd3 dxc4 9.Bxc4 Nd5 10.Bxe7 Qxe7 11.O-O Nxc3 12.Rxc3 e5
-pfeile: [%cal Ge5d4,Gc8g4]
-seite: schwarz
-text: Orthodox: ...e5 greift d4 an und öffnet dem Lc8 die Diagonale.
+pfeile: [%cal Ge5d4] [%csl Yc8]
+text: e5 greift d4 an und macht später dem Läufer c8 den Weg frei.
 ```
 
 ## 4. Wohin mit dem Lc8?
@@ -36,8 +33,7 @@ Im Tartakower geht er nach b7. Dort deckt er d5 und wartet, bis die Diagonale au
 ```brett
 züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 h6 7.Bh4 b6 8.Bd3 Bb7
 pfeile: [%cal Gb7d5,Gc7c5]
-seite: schwarz
-text: Tartakower: ...Lb7, dann ...c5.
+text: Von b7 aus deckt der Läufer d5. Danach kommt c5.
 ```
 
 ### Nach dem Abtausch
@@ -46,8 +42,7 @@ Hier ist er von allein frei.
 ```brett
 züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.cxd5 exd5
 pfeile: [%cal Gc8g4,Gc8e6]
-seite: schwarz
-text: Nach ...exd5 ist die Diagonale c8-h3 offen.
+text: Der Läufer kann jetzt nach e6 oder g4.
 ```
 
 ## 5. Was wäre, wenn du zu früh ...e5 spielst?
@@ -76,45 +71,85 @@ Der Sf6 ist gefesselt und deckt d5 scheinbar nicht. Schlägt Weiß trotzdem zu, 
 ```brett
 züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Nbd7 5.cxd5 exd5 6.Nxd5 Nxd5 7.Bxd8 Bb4
 pfeile: [%cal Gb4e1]
-seite: schwarz
-text: ...Lb4+ holt die Dame zurück und du gewinnst eine Figur.
+text: Schach gegen den König: Weiß muss die Dame hergeben, und du hast eine Figur mehr.
 ```
 
 ## 8. Welcher Plan wann?
-- **Weiß fesselt mit Lg5 und lässt die Spannung:** Lasker (...Se4), Orthodox (...c6, ...dxc4) oder Tartakower (...b6).
-- **Weiß tauscht früh auf d5:** ...c6, Figuren nach d7 und f8, Lc8 entwickeln.
-- **Weiß spielt Lf4 und c5:** Läufer f4 tauschen, dann ...b6 und ...a5 gegen die Kette.
+Die Frage ist immer, wie dein Läufer auf c8 ins Spiel kommt.
+### Weiß fesselt und wartet
+Dann tauschst du Figuren.
+
+```brett
+züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 Nbd7 7.Rc1 c6 8.Bd3 dxc4 9.Bxc4 Nd5
+pfeile: [%cal Gd5c3,Ge7g5]
+text: Der Springer greift c3 an und gibt dem Läufer den Weg zum Tausch auf g5 frei.
+```
+
+### Weiß tauscht früh auf d5
+Dann ist die Diagonale von c8 offen.
+
+```brett
+züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.cxd5 exd5 5.Bg5 c6 6.e3 Be7 7.Bd3 Nbd7 8.Qc2 O-O 9.Nf3 Re8 10.O-O Nf8
+pfeile: [%cal Gc8g4]
+text: Der Springer ist nach f8 gegangen. Jetzt kann der Läufer nach g4.
+```
+
+### Weiß schiebt c5
+Dann greifst du seine Bauern von beiden Seiten an.
+
+```brett
+züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Nf3 Be7 5.Bf4 O-O 6.e3 Nbd7 7.c5 Nh5 8.Bd3 Nxf4 9.exf4 b6 10.b4 a5
+pfeile: [%cal Ga5b4,Gb6c5]
+text: a5 trifft b4, b6 trifft c5.
+```
 
 ## 9. Was der Gegner will
 Weiß will e4 oder im Abtausch den Minderheitsangriff mit b4-b5 gegen deine Bauern.
 
 ```brett
 züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.cxd5 exd5 5.Bg5 c6 6.e3 Be7 7.Bd3 Nbd7 8.Qc2 O-O
-pfeile: [%cal Rb2b4,Rc2h7]
-seite: schwarz
-text: Der Minderheitsangriff: Zwei Bauern rücken gegen drei vor.
+pfeile: [%cal Rb2b4] [%csl Yc6]
+text: Weiß läuft mit dem b-Bauern vor und will c6 schwächen.
 ```
 
 ## Stärken
-- Sehr solide Stellung, viele Wege zum Ausgleich.
-- Gute Endspiele dank der gesunden Bauernstruktur.
-- Klare Pläne in jeder Hauptlinie.
+Mit jedem Tausch wird deine Stellung leichter zu spielen.
+
+```brett
+züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 h6 7.Bh4 Ne4 8.Bxe7 Qxe7 9.Rc1 c6 10.Bd3 Nxc3 11.Rxc3 dxc4 12.Bxc4 Nd7 13.O-O b6
+pfeile: [%cal Gc8b7]
+text: Weiß hat nichts mehr zum Angreifen. Dein Läufer geht nach b7 auf die lange Diagonale.
+```
 
 ## Schwächen
-- Der Läufer c8 ist lange eingesperrt.
-- Weiß hat meist etwas mehr Raum.
-- In der Abtauschvariante droht der Minderheitsangriff.
+Wartest du zu lange, kommt dein Läufer nie heraus.
+
+```brett
+züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 Nbd7 7.Rc1 c6 8.Bd3
+pfeile: [%csl Yc8,Yd7,Ye6]
+text: Der Springer auf d7 und der Bauer e6 versperren dem Läufer c8 beide Wege.
+```
 
 ## Langfristige Chancen
-- Mit ...c5 oder ...e5 holst du dir aktives Spiel.
-- Jeder Figurentausch macht deinen Raumnachteil kleiner, und deine Bauern sind im Endspiel gesund.
+Nach den Tauschen kommen deine Bauern in Bewegung.
+
+```brett
+züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 h6 7.Bh4 b6 8.cxd5 Nxd5 9.Bxe7 Qxe7 10.Nxd5 exd5 11.Rc1 Be6 12.Qa4 c5
+pfeile: [%cal Gc5d4] [%csl Yd5]
+text: c5 greift d4 an. Zusammen mit d5 nimmt der Bauer viel Raum.
+```
 
 ## Risiken
-- Wartest du nur ab, greift Weiß am Damenflügel mit b4-b5 an.
-- Achte darauf, dass Weiß nicht mit Lxf6 und e4 das Zentrum öffnet, bevor du entwickelt bist.
+Weiß baut gern eine Batterie gegen deinen König.
+
+```brett
+züge: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.cxd5 exd5 5.Bg5 c6 6.e3 Be7 7.Bd3 Nbd7 8.Qc2 O-O
+pfeile: [%cal Rd3h7] [%csl Yf6]
+text: Läufer und Dame zielen auf h7. Der Springer auf f6 muss dort bleiben.
+```
 
 ## Praxis statt Engine
-Stockfish gibt Weiß rund +0,3, Schwarz verliert in Meisterpartien nur 33 %, die Hälfte endet remis. Solide heißt hier nicht passiv: Spiel rechtzeitig ...c5, sonst fehlt dir der Raum.
+Solide heißt nicht passiv: Spiel rechtzeitig c5 oder e5, sonst fehlt dir der Raum.
 
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:

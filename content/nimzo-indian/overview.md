@@ -15,9 +15,8 @@ Dann schlägst du zu, denn der Sc3 darf nicht zurückschlagen.
 
 ```brett
 züge: 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.e4 Nxe4
-pfeile: [%cal Gb4c3]
-seite: schwarz
-text: Der Sc3 ist gefesselt, e4 ist weg.
+pfeile: [%cal Gb4c3] [%csl Ye4]
+text: Der Springer c3 ist gefesselt, der Bauer auf e4 ist weg.
 ```
 
 ## 2. Läufer gegen Doppelbauern
@@ -25,9 +24,8 @@ Du gibst das Läuferpaar. Dafür bekommt Weiß zwei c-Bauern, die sich nicht dec
 
 ```brett
 züge: 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.a3 Bxc3+ 5.bxc3 c5
-pfeile: [%cal Gc5d4] [%csl Gc3,Gc4]
-seite: schwarz
-text: c5 legt c4 fest.
+pfeile: [%cal Gc5d4] [%csl Yc3,Yc4]
+text: c5 hält c4 fest. Die Bauern c3 und c4 können sich nicht decken. Nebenbei greifst du d4 an.
 ```
 
 ## 3. Die Mitte schließen
@@ -35,9 +33,8 @@ Mit ...d6 und ...e5 hat sein Läuferpaar wenig Platz.
 
 ```brett
 züge: 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.Bg5 h6 5.Bh4 c5 6.d5 d6 7.e3 Bxc3+ 8.bxc3 e5
-pfeile: [%cal Ge5d4]
-seite: schwarz
-text: Geschlossene Stellung, Doppelbauern fest.
+pfeile: [%csl Yc3,Yc4]
+text: Die Stellung ist zu. Seine Läufer haben kein Ziel, und c3 und c4 bleiben schwach.
 ```
 
 ## 4. Den Bauern c4 belagern
@@ -56,8 +53,7 @@ Vermeidet Weiß Doppelbauern, kostet ihn das Zeit oder Platz. Dann schlägst du 
 ```brett
 züge: 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.Qc2 d5
 pfeile: [%cal Gd5e4,Gc7c5]
-seite: schwarz
-text: Sofort in die Mitte.
+text: d5 bewacht e4. Danach folgt c5 gegen die Mitte.
 ```
 
 ### Was wäre, wenn du in der Klassischen statt 5...Lxc3+ zurückgehst?
@@ -75,9 +71,8 @@ Schlägt Weiß deine Dame, nimmst du zuerst seine. Erst danach geht es weiter.
 
 ```brett
 züge: 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.Qc2 O-O 5.a3 Bxc3+ 6.Qxc3 b6 7.Bg5 Bb7 8.f3 h6 9.Bh4 d5 10.e3 Nbd7 11.cxd5 Nxd5 12.Bxd8 Nxc3
-pfeile: [%cal Gc3d5]
-seite: schwarz
-text: 12...Sxc3 statt sofort auf d8 zurückzuschlagen.
+pfeile: [%cal Gf8d8] [%csl Yc3]
+text: Du nimmst zuerst seine Dame auf c3. Danach holst du dir mit dem Turm d8 zurück.
 ```
 
 ## Struktur und Hebel
@@ -101,20 +96,43 @@ text: f3 bereitet e4 vor.
 ```
 
 ## Stärken
-- Du hast klare Pläne und bekommst oft Figurenspiel.
-- Weiß muss auf Doppelbauern oder Zeitverlust achten.
-- Die Struktur ist flexibel: ...d5, ...c5 oder ...b6.
+Du kontrollierst e4, ohne selbst Bauern in die Mitte zu stellen.
+
+```brett
+züge: 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.e3 O-O 5.Bd3 d5 6.Nf3 c5 7.O-O Nc6 8.a3 Bxc3 9.bxc3 Qc7 10.cxd5 exd5 11.a4 Re8
+pfeile: [%cal Ge8e4,Gf6e4]
+text: Turm und Springer halten e4 gemeinsam.
+```
 
 ## Schwächen
-- Du gibst oft das Läuferpaar ab.
-- Weiß bekommt manchmal ein starkes Zentrum.
+Du gibst einen Läufer her. Öffnet sich die Stellung, merkst du das.
+
+```brett
+züge: 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.Qc2 O-O 5.a3 Bxc3+ 6.Qxc3
+pfeile: [%csl Yc1,Yf1]
+text: Weiß behält beide Läufer auf c1 und f1. Halte die Mitte darum fest.
+```
+
+## Langfristige Chancen
+Der Bauer c4 bleibt oft bis ins Endspiel schwach.
+
+```brett
+züge: 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.e3 b6 5.Ne2 Ba6 6.a3 Bxc3+ 7.Nxc3 d5
+pfeile: [%cal Ga6c4,Gd5c4]
+text: Läufer und Bauer greifen c4 an.
+```
 
 ## Risiken
-- Zähle die Tempi: Weiß will mit e4 ein Zentrum bekommen.
-- Tausche nicht ohne Grund auf c3. Am besten wartest du, bis Weiß mit a3 einen Zug dafür ausgibt.
+Bekommt Weiß sein großes Zentrum, zielt er auf deinen König.
+
+```brett
+züge: 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.a3 Bxc3+ 5.bxc3 c5 6.e3 Nc6 7.Bd3 O-O 8.Ne2 b6 9.e4
+pfeile: [%cal Re4e5,Rc1g5,Gf6e8]
+text: Es droht e5 oder die Fesselung von g5 aus. Darum geht dein Springer nach e8.
+```
 
 ## Praxis statt Engine
-Stockfish gibt Weiß nur rund +0,2. Praktisch hast du klare Ziele: Verpasse Weiß Doppelbauern, blockiere sie und greif dann den Bauern c4 mit ...b6, ...La6 und ...Sa5 an.
+Weiß steht nur wenig besser. Dein Vorteil sind klare Ziele: Doppelbauern schaffen, festhalten und dann angreifen.
 
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:

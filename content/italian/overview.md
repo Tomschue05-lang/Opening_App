@@ -14,8 +14,8 @@ Mit c3 kann auf d4 ein Bauer zurücknehmen. So bleiben zwei Bauern in der Mitte.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d4 exd4 6.cxd4
-pfeile: [%cal Gc4f7] [%csl Yd4,Ye4]
-text: Das Zentrum, für das c3 da war.
+pfeile: [%csl Yd4,Ye4]
+text: Zwei Bauern auf d4 und e4: Genau dafür war der Zug mit dem c-Bauern da.
 ```
 
 ## 3. Sofort oder in Ruhe?
@@ -23,8 +23,8 @@ Nach ...Sf6 kannst du d4 sofort spielen. Ruhiger deckt d3 erst e4 und hält die 
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d3
-pfeile: [%cal Gd3e4,Rf6e4]
-text: d3 deckt e4, d4 kommt später.
+pfeile: [%cal Gd3e4,Rf6e4] [%csl Yd4]
+text: d3 deckt e4. Der Vorstoß nach d4 kommt später.
 ```
 
 ## 4. Der Springer wandert
@@ -32,8 +32,8 @@ Im ruhigen Aufbau geht der Damenspringer über d2 und f1 nach g3. Der Turm auf e
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d3 d6 6.O-O O-O 7.Re1 a6 8.a4 Ba7 9.h3 h6 10.Nbd2 Re8 11.Nf1 Be6 12.Bxe6 Rxe6 13.Ng3
-pfeile: [%cal Gg3f5,Gg3e4,Gd3d4]
-text: Angekommen: e4 ist gedeckt, f5 und d4 warten.
+pfeile: [%cal Gg3f5,Gd3d4]
+text: Angekommen: Der Springer zielt auf f5, danach kommt d4.
 ```
 
 ## Was wäre, wenn du d4 zu früh ziehst?
@@ -50,8 +50,8 @@ Ohne Vorbereitung ist es zu früh. Du bekommst für den Läufer zu wenig.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.Bxf7+ Kxf7 5.Nxe5+ Nxe5
-pfeile: [%cal Re5f3]
-text: 4.Lxf7+ verliert Material und Angriffskraft.
+pfeile: [%csl Yf7]
+text: Zwei Figuren sind weg, dafür hast du nur zwei Bauern. Der König auf f7 ist nicht in Gefahr.
 ```
 
 ## 5. Wenn Schwarz e4 angreift: 4.Sg5
@@ -73,11 +73,42 @@ text: Ein Bauer weniger, dafür Zeit und Mitte.
 ```
 
 ## Welcher Plan wann?
-- **Schwarz trödelt** (...h6, ...f6, ...Sh6): sofort d4.
-- **Er greift e4 an** (...Sf6 nach 3...Lc5): d4 sofort oder ruhig d3.
-- **Er greift e4 mit 3...Sf6 an:** 4.Sg5 oder ruhig 4.d3.
-- **Er greift mit ...f5 an:** nicht schlagen, d4.
-- **Dame oder König stehen auf der e-Linie:** Turm nach e1.
+Wie viel Zeit Schwarz sich nimmt, sagt dir, wie schnell du sein musst.
+### Er verliert Zeit
+Zieht er am Rand, nimmst du sofort die Mitte.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 h6 4.d4
+pfeile: [%cal Gd4e5]
+text: d4 greift e5 an. Schwarz hat noch nichts entwickelt, was dagegen hilft.
+```
+
+### Er entwickelt sich ruhig
+Dann baust du erst auf und spielst d4 später.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d3 a6 6.O-O d6 7.a4 Ba7 8.Re1 O-O 9.h3 Ne7 10.d4
+pfeile: [%cal Gd4e5]
+text: Du hast rochiert und alles steht bereit. Jetzt trifft d4 den Bauern e5.
+```
+
+### Er stößt mit f5 vor
+Dann öffnest du die Mitte, solange sein König dort steht.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 f5 4.d4
+pfeile: [%cal Gd4e5,Rf5e4]
+text: Nicht auf f5 schlagen: d4 ist stärker, auch wenn e4 angegriffen ist.
+```
+
+### Seine Dame steht vor dem König
+Dann kommt dein Turm auf die e-Linie.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 f5 4.d4 exd4 5.e5 Qe7 6.O-O Nxe5 7.Nxe5 Qxe5 8.Re1
+pfeile: [%cal Ge1e5]
+text: Der Turm fesselt die Dame auf e5 an den König.
+```
 
 ## Struktur und Hebel
 Nach d4 und ...exd4 nimmst du mit dem c-Bauern zurück. Schwarz kontert mit ...d5, dann bleibt oft ein einzelner Bauer auf d4.
@@ -85,7 +116,7 @@ Nach d4 und ...exd4 nimmst du mit dem c-Bauern zurück. Schwarz kontert mit ...d
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d4 exd4 6.cxd4 Bb4+ 7.Bd2 Bxd2+ 8.Nbxd2 d5
 pfeile: [%cal Rd5c4,Rd5e4,Ge4d5]
-text: ...d5 ist der Gegenschlag, du tauschst auf d5.
+text: d5 greift den Läufer c4 und den Bauern e4 an. Du tauschst auf d5.
 ```
 
 ## Was der Gegner will
@@ -93,27 +124,49 @@ Schwarz will ...d5, um deinen Läufer zu vertreiben und die Mitte zu bekommen. A
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d3 d6 6.O-O O-O 7.Re1
-pfeile: [%cal Rd6d5,Rc8g4]
-text: Gegen ...Lg4 spielst du bald h3.
+pfeile: [%cal Rd6d5,Rc8g4,Gh2h3]
+text: Schwarz will nach d5 oder mit dem Läufer nach g4. Dagegen hilft h3.
 ```
 
 
 ## Stärken
-- Jede Figur steht auf einem logischen Feld.
-- Scharfes Gambit oder ruhiges Manövrieren: Du wählst.
+Der Punkt f7 bringt dir ständig kleine Taktiken.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 h6 4.d4 exd4 5.Nxd4 Bc5 6.Bxf7+ Kxf7 7.Qh5+
+pfeile: [%cal Gh5f7,Gh5c5]
+text: Ein Damenzug, zwei Ziele: Schach gegen f7 und der Läufer auf c5.
+```
 
 ## Schwächen
-- Der Lc4 kann mit ...Sa5 oder ...d5 vertrieben werden.
-- Ziehst du d4 zu früh, kann sich Schwarz mit ...d5 befreien.
-- Mit d3 ist der Vorteil klein.
+Dein Läufer auf c4 lässt sich gut abfangen.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d3 d6 6.O-O O-O 7.Re1 a6 8.a4 Ba7 9.h3 h6 10.Nbd2 Re8 11.Nf1 Be6
+pfeile: [%cal Re6c4]
+text: Schwarz stellt seinen Läufer gegenüber. Der Druck auf c4 beendet deinen Angriff gegen f7.
+```
+
+## Langfristige Chancen
+In Ruhe aufgebaut kommt der Angriff mit zwei Springern.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d3 d6 6.O-O O-O 7.Re1 a6 8.a4 Ba7 9.h3 h6 10.Nbd2 Re8 11.Nf1 Be6 12.Bxe6 Rxe6 13.Ng3
+pfeile: [%cal Gg3f5,Gf3h4]
+text: Der eine Springer geht nach f5, der andere nach h4.
+```
 
 ## Risiken
-- Nach 4.Sg5 solltest du 4...d5 kennen. 4...Lc5 (Traxler) greift f2 an.
-- Im Evans-Gambit fehlt dir ein Bauer: Ohne Initiative stehst du schlechter.
-- Fesselungen mit ...Lg4 gegen den Sf3 können lästig werden.
+Rochierst du, bevor h3 steht, wird die Fesselung lästig.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d3 d6 6.O-O Bg4
+pfeile: [%cal Rg4f3,Gh2h3]
+text: Der Läufer fesselt den Springer an die Dame. Frag ihn sofort mit h3.
+```
 
 ## Praxis statt Engine
-Stockfish sieht nur +0,1, also fast Gleichstand. Praktisch ist Italienisch trotzdem stark: Du entwickelst natürlich, und Fehler auf f7 kommen unter 1500 Elo ständig vor.
+Die Engine sieht fast Gleichstand. Praktisch ist Italienisch stark, weil du natürlich entwickelst und Fehler auf f7 ständig vorkommen.
 
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:

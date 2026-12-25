@@ -24,7 +24,7 @@ Du spielst eine bekannte Struktur mit einem Zug Vorsprung. Am Damenflügel hilft
 ```brett
 züge: 1.c4 e5 2.Nc3 Nf6 3.Nf3 Nc6 4.g3 d5 5.cxd5 Nxd5 6.Bg2 Nb6 7.O-O Be7 8.a3 O-O 9.b4
 pfeile: [%cal Gb4b5,Gc1b2]
-text: b4 gewinnt Raum, der Läufer kommt nach b2.
+text: b4 gewinnt Raum und droht b5 gegen den Springer. Der Läufer kommt nach b2.
 ```
 
 ## 4. Gegen ...c5: die Symmetrie brechen
@@ -41,8 +41,8 @@ Dann fehlt dem Sc3 sein Bauer.
 
 ```brett
 züge: 1.c4 c5 2.Nc3 Nc6 3.g3 g6 4.Bg2 Bg7 5.Nf3 e6 6.O-O Nge7 7.d3 O-O 8.Rb1 a5 9.a3 d6 10.b4
-pfeile: [%cal Rg7c3]
-text: ...Lxc3 gewinnt eine Figur. Erst Ld2, dann b4.
+pfeile: [%cal Rg7c3,Gc1d2]
+text: Der Läufer schlägt auf c3 und gewinnt eine Figur. Deck den Springer zuerst von d2 aus.
 ```
 
 ## 5. Gegen ...g6: das große Zentrum
@@ -50,8 +50,8 @@ Lässt Schwarz dir die Mitte, nimmst du sie mit d4 und e4.
 
 ```brett
 züge: 1.c4 g6 2.Nc3 Bg7 3.d4 d6 4.e4 Nf6 5.Nf3 O-O 6.Be2 e5 7.O-O Nc6 8.d5
-pfeile: [%cal Gd5c6,Rf7f5]
-text: d5 gewinnt ein Tempo. Schwarz will mit ...f5 zurückschlagen.
+pfeile: [%cal Gd5c6]
+text: d5 vertreibt den Springer c6 und gewinnt ein Tempo.
 ```
 
 ## 6. Gegen ...e6: Übergang ins Damengambit
@@ -73,28 +73,32 @@ text: Der Springer wird vertrieben, der schwarze Bauer nimmt Raum.
 ```
 
 ## Welcher Plan wann?
-- **...e5**: g3, Lg2, dann b4 oder d4. Gegen ...Lc5 sofort e3 und d4.
-- **...c5**: d4 nach der Rochade, oder b4 nach Vorbereitung.
-- **...g6 und ...Sf6**: e4 oder Fianchetto, je nach Aufbau.
-- **...e6**: Tausch auf d5, dann d4.
-- **...d5 sofort**: cxd5 und mit Tempo entwickeln.
+Du legst dich erst fest, wenn Schwarz seinen Aufbau zeigt.
+### Er spielt e5
+Dann gehst du am Damenflügel vor.
+
+```brett
+züge: 1.c4 e5 2.Nc3 Nc6 3.g3 g6 4.Bg2 Bg7 5.e3 d6 6.Nge2 Nge7 7.O-O O-O 8.d3 Be6 9.Rb1
+pfeile: [%cal Gb2b4]
+text: Der Turm steht schon hinter dem b-Bauern. b4 bringt Raum.
+```
+
+### Er spielt sofort d5
+Dann tauschst du und bekommst die ganze Mitte.
 
 ```brett
 züge: 1.c4 d5 2.cxd5 Qxd5 3.Nc3 Qd8 4.Nf3 Nf6 5.d4 e6 6.e4
-pfeile: [%csl Gd4,Ge4]
-text: Die Dame hat Zeit gekostet, du bekommst ein breites Zentrum.
+pfeile: [%csl Yd4,Ye4]
+text: Seine Dame hat Zeit verloren. Du hast Bauern auf d4 und e4.
 ```
 
-## Bauernhebel und Felder
-- **b2-b4**: Raum am Damenflügel.
-- **d2-d4**: der zentrale Durchbruch, wenn du bereitstehst.
-- **c4xd5**: tauscht den Flügelbauern gegen einen Zentrumsbauern.
-- **d4**: Hierhin will oft ein schwarzer Springer. Mit e3 nimmst du ihm das Feld.
+### Er baut sich hinter d6 auf
+Dann öffnest du mit d4 die Mitte.
 
 ```brett
-züge: 1.c4 e5 2.Nc3 Nc6 3.g3 g6 4.Bg2 Bg7 5.e3
-pfeile: [%cal Ge3d4] [%csl Yd5]
-text: e3 sichert d4, dein Blick bleibt auf d5.
+züge: 1.c4 d6 2.Nc3 Nf6 3.g3 g6 4.Bg2 Bg7 5.e3 O-O 6.Nge2 e5 7.O-O
+pfeile: [%cal Gd2d4] [%csl Ye5]
+text: Dein König steht sicher. d4 greift jetzt e5 an.
 ```
 
 ## Was Schwarz will
@@ -102,27 +106,57 @@ Er befreit sich mit ...d5 oder ...c5 oder baut den Igel.
 
 ```brett
 züge: 1.c4 c5 2.Nf3 Nf6 3.Nc3 e6 4.g3 b6 5.Bg2 Bb7 6.O-O Be7 7.d4 cxd4 8.Qxd4 d6
-pfeile: [%cal Rd6d5,Rb6b5]
-text: Der Igel wartet auf ...d5 oder ...b5. Drücke auf d6.
+pfeile: [%cal Rd6d5,Rb6b5,Gd4d6]
+text: Schwarz wartet auf d5 oder b5. Drück auf d6, bevor es so weit ist.
+```
+
+## Das Feld d4
+Dorthin will oft ein schwarzer Springer.
+
+```brett
+züge: 1.c4 e5 2.Nc3 Nc6 3.g3 g6 4.Bg2 Bg7 5.e3
+pfeile: [%cal Ge3d4,Rc6d4]
+text: e3 bewacht d4 und nimmt dem Springer sein bestes Feld.
 ```
 
 ## Stärken
-- Flexibel und solide, viele Strukturen sind möglich.
-- Wenig Theorie, viel Verständnis.
+Du bekommst oft Raum, ohne etwas zu riskieren.
+
+```brett
+züge: 1.c4 c5 2.Nf3 Nf6 3.Nc3 e6 4.g3 b6 5.Bg2 Bb7 6.O-O Be7 7.d4 cxd4 8.Qxd4 d6 9.Rd1
+pfeile: [%cal Gd4d6]
+text: Dame und Turm drücken auf den Bauern d6, Schwarz kann kaum etwas tun.
+```
 
 ## Schwächen
-- Schwarz hat viele Wahlmöglichkeiten, du musst mehrere Strukturen kennen.
-- Gegen genaues Spiel gibt es kaum Anfangsvorteil.
+Dafür darf Schwarz sich zuerst in die Mitte stellen.
+
+```brett
+züge: 1.c4 e5 2.Nc3 Nf6 3.Nf3 Nc6 4.g3 d5 5.cxd5 Nxd5 6.Bg2 Nb6
+pfeile: [%csl Ye5]
+text: Sein Bauer auf e5 nimmt dir Platz. Du greifst die Mitte erst später an.
+```
 
 ## Langfristige Chancen
-Mit dem Raum am Damenflügel und der Diagonale entstehen Chancen gegen Schwächen auf d6 und b7.
+Tauscht Schwarz auf c3, gehört dir die lange Diagonale.
+
+```brett
+züge: 1.c4 Nf6 2.Nc3 e6 3.Nf3 Bb4 4.Qc2 O-O 5.a3 Bxc3 6.Qxc3 b6 7.b3 Bb7 8.e3 d6 9.Bb2 Nbd7 10.Be2
+pfeile: [%cal Gc3f6] [%csl Yg7]
+text: Dame und Läufer zielen auf f6 und dahinter auf g7.
+```
 
 ## Risiken
-- Spielst du zu langsam, nimmt Schwarz mit ...d5 oder ...e5 die ganze Mitte.
-- Das Feld d4 ist nach c4 schwach, ein Springer dort stört dich.
+Nimm nicht gierig auf e5, wenn sein Springer auf d4 steht.
+
+```brett
+züge: 1.c4 e5 2.Nc3 Nf6 3.Nf3 Nc6 4.g3 Nd4 5.Nxe5 Qe7 6.Nd3 Nf3#
+pfeile: [%cal Rf3e1,Re7e2]
+text: Der Bauer e2 ist gefesselt und darf nicht schlagen: Der Springer setzt den König matt.
+```
 
 ## Praxis statt Engine
-Stockfish gibt dir nur rund +0,2, weniger als 1.e4. Dafür kennen viele Gegner die Pläne nicht, und du bestimmst die Struktur. Schnelle Siege sind selten.
+Dein Vorteil ist klein, und schnelle Siege sind selten. Dafür kennen viele Gegner die Pläne nicht, und du bestimmst die Struktur.
 
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:

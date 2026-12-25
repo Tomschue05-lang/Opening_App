@@ -5,8 +5,8 @@ Der Damenläufer muss vor e3 raus, sonst bleibt er eingesperrt. Auf f4 schielt e
 
 ```brett
 züge: 1.d4 d5 2.Bf4 Nf6 3.e3
-pfeile: [%cal Gf4c7,Gf4e5]
-text: Läufer draußen, jetzt darf e3.
+pfeile: [%cal Gf4c7] [%csl Ye5]
+text: Von f4 aus schaut der Läufer über e5 bis c7. Jetzt darf der e-Bauer ziehen.
 ```
 
 ## Die Pyramide c3-d4-e3
@@ -15,7 +15,7 @@ c3 und e3 halten d4. Mit fester Mitte findet dein Springer auf e5 Halt.
 ```brett
 züge: 1.d4 d5 2.Bf4 Nf6 3.e3 e6 4.Nf3 c5 5.c3 Nc6 6.Nbd2
 pfeile: [%cal Gc3d4,Ge3d4,Gf3e5]
-text: Die Mitte steht, e5 ist dein Ziel.
+text: c3 und e3 halten d4. Der Springer geht nach e5.
 ```
 
 ## Angriff am Königsflügel
@@ -23,8 +23,8 @@ Ld3 zielt nach h7, dann folgen Se5 und f4 oder Df3. Der zweite Weg ist der Bruch
 
 ```brett
 züge: 1.d4 d5 2.Bf4 Nf6 3.e3 e6 4.Nf3 Bd6 5.Bg3 O-O 6.Nbd2 c5 7.c3 Nc6 8.Bd3
-pfeile: [%cal Gd3h7,Gf3e5,Ge3e4]
-text: Erst Se5, e4 erst, wenn alles steht.
+pfeile: [%cal Gd3h7,Gf3e5]
+text: Der Läufer zielt auf h7, der Springer geht nach e5. Der Vorstoß mit dem e-Bauern kommt später.
 ```
 
 ## Wann c3, wann c4?
@@ -33,7 +33,7 @@ Gegen ...c5 und ...Db6 brauchst du c3. Fehlt ...c5, drückst du oft mit c4 selbs
 ```brett
 züge: 1.d4 e6 2.Bf4 d5 3.e3 Bd6 4.Bg3 Bxg3 5.hxg3 Nf6 6.Nd2 Nc6 7.Ngf3 Qe7 8.c4
 pfeile: [%cal Gc4d5,Gh1h7]
-text: c4 gegen d5, der Turm wirkt auf h7.
+text: c4 greift d5 an, der Turm zielt auf h7.
 ```
 
 ## Was, wenn ...Db6?
@@ -41,8 +41,8 @@ Dein Läufer deckt b2 nicht mehr. Mit Db3 bietest du den Damentausch an.
 
 ```brett
 züge: 1.d4 d5 2.Bf4 Nf6 3.e3 c5 4.c3 Qb6 5.Qb3
-pfeile: [%cal Rb6b2,Gb3b6]
-text: Dame gegen Dame, b2 ist gedeckt.
+pfeile: [%cal Gb3b6] [%csl Yb2]
+text: Deine Dame deckt b2 und bietet den Tausch auf b6 an.
 ```
 
 ## Was, wenn ...g6?
@@ -51,7 +51,7 @@ Auf d3 prallt der Läufer gegen g6, also geht er nach e2. h3 gibt dem Lf4 das Fe
 ```brett
 züge: 1.d4 Nf6 2.Bf4 g6 3.Nf3 Bg7 4.e3 O-O 5.h3 d6 6.Be2
 pfeile: [%cal Gf4h2,Ga2a4]
-text: Rückzugsfeld h2, Plan am Damenflügel.
+text: Der Läufer kann nach h2 ausweichen. Raum holst du mit a4.
 ```
 
 ## Was, wenn du e4 zu früh spielst?
@@ -64,37 +64,81 @@ text: Der Sf3 ist angegriffen.
 ```
 
 ## Welcher Plan wann?
-- **...e6 und ...Ld6:** Lg3, h-Linie, Se5 oder c4.
-- **...c5 und ...Db6:** c3, b2 schützen, dann e5 und e4.
-- **...Lf5:** Läufer tauschen oder c4 gegen d5.
-- **...g6:** Le2, h3, Raum am Damenflügel.
-- **...b6 und ...f5:** Ld3 und um e4 kämpfen.
+Der Aufbau bleibt gleich, das Ziel danach nicht.
+### Er stellt den Läufer nach d6
+Dann besetzt du e5 und greifst am Königsflügel an.
+
+```brett
+züge: 1.d4 d5 2.Bf4 Nf6 3.e3 e6 4.Nf3 Bd6 5.Bg3 O-O 6.Nbd2 Nbd7 7.c3 b6 8.Bd3 Bb7 9.Qe2 Re8 10.Ne5
+pfeile: [%cal Gf2f4] [%csl Ye5]
+text: Der Springer steht auf e5. Mit f4 stützt du ihn, und der Angriff beginnt.
+```
+
+### Er stellt den Läufer nach f5
+Dann tauschst du ihn, denn er ist seine beste Figur.
+
+```brett
+züge: 1.d4 d5 2.Bf4 Nf6 3.e3 Bf5 4.Nf3 e6 5.Nh4
+pfeile: [%cal Gh4f5]
+text: Der Springer greift den Läufer auf f5 an. Weicht er aus, folgst du ihm.
+```
+
+### Er lässt d5 weg
+Dann nimmst du dir die Mitte.
+
+```brett
+züge: 1.d4 Nf6 2.Bf4 e6 3.e3 b6 4.Nf3 Bb7 5.Nbd2 Be7 6.h3 O-O 7.Bd3 c5 8.c3 Nc6 9.O-O d6 10.e4
+pfeile: [%cal Ge4e5]
+text: Alles ist entwickelt, e4 steht. Als Nächstes droht e5 gegen den Springer.
+```
 
 ## Was der Gegner will
 Er tauscht deinen Lf4 mit ...Ld6 oder ...Sh5. Oder er sprengt die Mitte mit ...c5 oder ...e5.
 
 ```brett
 züge: 1.d4 d5 2.Bf4 Nf6 3.e3 e6 4.Nf3 Bd6
-pfeile: [%cal Rd6f4,Re6e5]
-text: Lg3 weicht aus und bleibt auf der Diagonale.
+pfeile: [%cal Rd6f4,Gf4g3]
+text: Schwarz will auf f4 tauschen. Geh nach g3, dort bleibt der Läufer auf seiner Diagonale.
 ```
 
 ## Stärken
-- Wenig Theorie, immer ähnliche Stellungen.
-- Solide Stellung ohne frühe Schwächen.
+Du baust gegen fast jeden Gegner dieselbe Pyramide.
+
+```brett
+züge: 1.d4 d5 2.Bf4 c5 3.e3 Nc6 4.c3 Nf6 5.Nd2 e6 6.Ngf3 Bd6 7.Bg3 O-O 8.Bd3
+pfeile: [%csl Yc3,Yd4,Ye3]
+text: Die Bauern c3, d4 und e3 halten die Mitte, alle Leichtfiguren sind draußen.
+```
 
 ## Schwächen
-- Wenig Druck, Schwarz gleicht leicht aus.
-- Schwarz kann deinen Läufer f4 mit ...Ld6 oder ...Sh5 abtauschen.
+Dein Läufer fehlt am Damenflügel.
+
+```brett
+züge: 1.d4 d5 2.Bf4 c5 3.e3 Qb6
+pfeile: [%cal Rb6b2]
+text: Seit der Läufer weg ist, deckt niemand b2.
+```
 
 ## Langfristige Chancen
-- Du spielst den Zentrumsstoß e4 oder greifst mit Se5, Df3 und dem Ld3 den König an.
+Tauscht Schwarz auf g3, bekommst du eine Angriffslinie geschenkt.
+
+```brett
+züge: 1.d4 d5 2.Bf4 e6 3.e3 Bd6 4.Bg3 Bxg3 5.hxg3 Nf6 6.Nd2 Nc6 7.Ngf3
+pfeile: [%cal Gh1h7,Gf1d3]
+text: Der Turm zielt auf h7. Der Läufer kommt nach d3 und hilft ihm.
+```
 
 ## Risiken
-- Zu passives Spiel lässt ...c5 und ...Db6 stark wirken. Achte auf b2.
+Gegen g6 wird dein Läufer gejagt, wenn er kein Rückzugsfeld hat.
+
+```brett
+züge: 1.d4 Nf6 2.Bf4 g6 3.Nf3 Bg7 4.e3 O-O 5.Be2 d6 6.O-O Nh5
+pfeile: [%cal Rh5f4] [%csl Yh2]
+text: Der Springer greift den Läufer f4 an. Mit h3 vorher hätte er das Feld h2.
+```
 
 ## Praxis statt Engine
-Stockfish sieht nach 2.Lf4 fast Gleichstand (+0,1). Praktisch kennst du deinen Plan aber besser als viele Gegner: erst d4, Lf4, e3, Sf3, c3, Sbd2, Ld3 und 0-0, dann Se5 oder e4.
+Die Engine sieht fast Gleichstand. Dafür kennst du deinen Plan besser als viele Gegner.
 
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:

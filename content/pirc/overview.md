@@ -5,9 +5,8 @@ Du überlässt Weiß e4 und d4, um sein Zentrum später anzugreifen. Dein Läufe
 
 ```brett
 züge: 1.e4 d6 2.d4 Nf6 3.Nc3 g6 4.Nf3 Bg7
-pfeile: [%cal Gg7b2] [%csl Yd4,Ye4]
-seite: schwarz
-text: Weiß hat die Mitte. Sie ist dein Ziel.
+pfeile: [%cal Gf6e4] [%csl Yd4,Ye4]
+text: Weiß hat die Mitte: d4 und e4 sind deine Ziele. Der Springer greift e4 schon an.
 ```
 
 ## Schritt 1: Aufbau
@@ -16,8 +15,7 @@ text: Weiß hat die Mitte. Sie ist dein Ziel.
 ```brett
 züge: 1.e4 d6 2.d4 Nf6 3.Nc3 g6 4.Nf3 Bg7 5.Be2 O-O 6.O-O
 pfeile: [%cal Gc8g4,Ge7e5] [%csl Yd4]
-seite: schwarz
-text: Klassisch: ...Lg4 greift den Wächter von d4 an.
+text: Der Läufer geht nach g4 und greift den Springer an, der d4 deckt. Danach kommt e5.
 ```
 
 ## Schritt 2: ...Lg4, ...Sc6, ...e5
@@ -26,8 +24,7 @@ Erst bekommt d4 Druck, dann folgt der Hebel. So muss sich Weiß entscheiden.
 ```brett
 züge: 1.e4 d6 2.d4 Nf6 3.Nc3 g6 4.Nf3 Bg7 5.Be2 O-O 6.O-O Bg4 7.Be3 Nc6 8.Qd2
 pfeile: [%cal Ge7e5,Gc6d4]
-seite: schwarz
-text: Jetzt kommt ...e5 gegen d4.
+text: Jetzt kommt e5. Bauer und Springer treffen d4 gemeinsam.
 ```
 
 ## Was wäre, wenn Weiß f4 spielt?
@@ -35,9 +32,8 @@ f4 stützt e5, deshalb wäre ...e5 zu früh. Du schlägst mit ...c5 gegen d4.
 
 ```brett
 züge: 1.e4 d6 2.d4 Nf6 3.Nc3 g6 4.f4 Bg7 5.Nf3 O-O 6.Be2
-pfeile: [%cal Gc7c5,Rf4e5]
-seite: schwarz
-text: ...c5 jetzt, ...e5 kostet hier einen Bauern.
+pfeile: [%cal Gc7c5,Rf4e5] [%csl Yd4]
+text: c5 greift d4 an. Auf e5 würde Weiß einfach mit dem f-Bauern schlagen.
 ```
 
 ## Was wäre, wenn Weiß Lh6 plant?
@@ -46,8 +42,7 @@ Du lässt den König noch in der Mitte und spielst ...c6 und ...b5. Lh6 trifft d
 ```brett
 züge: 1.e4 d6 2.d4 Nf6 3.Nc3 g6 4.Be3 c6 5.Qd2 b5
 pfeile: [%cal Gb5b4,Re3h6] [%csl Ye4]
-seite: schwarz
-text: ...b4 nimmt später den Verteidiger von e4.
+text: b4 vertreibt den Springer, der e4 deckt. Der Läufer auf h6 trifft keinen rochierten König.
 ```
 
 ## Was wäre, wenn Weiß früh abweicht?
@@ -55,22 +50,37 @@ Spielt Weiß 3.f3, 3.Ld3 oder 3.Sd2, ist d4 schwächer gedeckt. Dann kommt sofor
 
 ```brett
 züge: 1.e4 d6 2.d4 Nf6 3.Bd3
-pfeile: [%cal Ge7e5]
-seite: schwarz
-text: Der Läufer verstellt der Dame den Weg nach d4.
+pfeile: [%cal Ge7e5] [%csl Yd4]
+text: Der Läufer steht der Dame im Weg, sie deckt d4 nicht mehr. Also kommt e5.
 ```
 
 ## Welcher Plan wann?
-- **Klassisch (Sf3, Le2):** ...Lg4, ...Sc6, ...e5.
-- **f4:** ...c5 gegen d4.
-- **Le3 und Dd2:** ...c6, ...b5, König zunächst in der Mitte.
-- **h3 oder g3:** Damenflügel oder ...e5, je nach Aufbau.
+Der Aufbau von Weiß sagt dir, wo du spielst.
+### Er spielt h3
+Dann spielst du am Damenflügel, denn dein Läufer darf nicht nach g4.
 
 ```brett
 züge: 1.e4 d6 2.d4 Nf6 3.Nc3 g6 4.Nf3 Bg7 5.h3 O-O 6.Be3
-pfeile: [%cal Ga7a6,Gb7b6]
-seite: schwarz
-text: Gegen h3 bereitest du ...a6 und ...b6 oder ...b5 vor.
+pfeile: [%cal Ga7a6,Gb7b5]
+text: a6 bereitet b5 vor. Danach rollen deine Bauern gegen den Springer c3.
+```
+
+### Er spielt g3
+Dann nimmst du dir die Mitte mit e5.
+
+```brett
+züge: 1.e4 d6 2.d4 Nf6 3.Nc3 g6 4.g3 Bg7 5.Bg2 O-O 6.Nge2 e5 7.O-O c6 8.a4 a5 9.h3 Na6
+pfeile: [%cal Ge5d4,Ga6b4]
+text: e5 drückt auf d4. Der Springer bekommt dank a5 den sicheren Platz b4.
+```
+
+### Er schließt mit d5
+Dann greifst du die Spitze seiner Kette an.
+
+```brett
+züge: 1.e4 d6 2.d4 Nf6 3.Nc3 g6 4.Nf3 Bg7 5.Be2 O-O 6.O-O Bg4 7.Be3 Nc6 8.d5 Bxf3 9.Bxf3 Ne5 10.Be2 c6
+pfeile: [%cal Gc6d5,Ge5c4]
+text: c6 greift d5 an. Der Springer auf e5 hat dahinter das Feld c4 im Blick.
 ```
 
 ## Struktur und Hebel
@@ -78,9 +88,8 @@ text: Gegen h3 bereitest du ...a6 und ...b6 oder ...b5 vor.
 
 ```brett
 züge: 1.e4 d6 2.d4 Nf6 3.Nc3 g6 4.f4 Bg7 5.Nf3 O-O 6.Be2 c5 7.d5
-pfeile: [%cal Ge7e6]
-seite: schwarz
-text: ...e6 greift d5 an und öffnet die e-Linie.
+pfeile: [%cal Ge7e6] [%csl Yd5]
+text: e6 greift d5 an und öffnet die e-Linie.
 ```
 
 ## Was der Gegner will
@@ -88,33 +97,48 @@ Weiß will e4-e5, f4-f5 oder mit Lh6 und h4-h5 deinen König angreifen. Antworte
 
 ```brett
 züge: 1.e4 d6 2.d4 Nf6 3.Nc3 g6 4.f4 Bg7 5.Nf3 O-O
-pfeile: [%cal Re4e5,Rf4f5]
-seite: schwarz
-text: Kommt e4-e5, weichst du aus oder tauschst.
+pfeile: [%cal Re4e5,Rf4f5] [%csl Yf6]
+text: Weiß will nach e5 oder f5. Greift e5 deinen Springer f6 an, tauschst du zuerst.
 ```
 
 ## Stärken
-- Flexibel: Du legst deine Struktur erst spät fest.
-- Unausgeglichene Stellungen mit Gewinnchancen.
-- Der Läufer g7 wird zu einer sehr starken Figur, sobald das Zentrum aufgeht.
+Geht die Mitte auf, stehen deine Figuren sofort gut.
+
+```brett
+züge: 1.e4 d6 2.d4 Nf6 3.Nc3 g6 4.Nf3 Bg7 5.Be2 O-O 6.O-O Bg4 7.Be3 Nc6 8.Qd2 e5 9.dxe5 dxe5 10.Qxd8 Raxd8 11.Rfd1 Bxf3 12.Bxf3 Nd4
+pfeile: [%cal Gd4c2,Gd4f3]
+text: Der Springer auf d4 greift c2 und den Läufer f3 an.
+```
 
 ## Schwächen
-- Weiß bekommt viel Raum und kann schnell angreifen.
-- Wenn ...e5 und ...c5 nicht gelingen, stehst du eng.
-- Gegen den Österreichischen Angriff musst du die Theorie kennen.
+Weiß hat am Anfang mehr Raum.
+
+```brett
+züge: 1.e4 d6 2.d4 Nf6 3.Nc3 g6 4.Nf3 Bg7 5.Be2 O-O 6.O-O
+pfeile: [%cal Ge7e5,Gc7c5] [%csl Yd4]
+text: Greifst du d4 nicht bald mit e5 oder c5 an, stehst du eng.
+```
 
 ## Langfristige Chancen
-- Gegen ein überdehntes Zentrum gewinnst du Bauern oder starke Felder.
-- Offene Linien für den Läufer g7 und Druck gegen b2.
-- Gegenspiel am Damenflügel mit ...b5, ...a5 und ...b4.
+Rückt Weiß zu weit vor, werden seine Bauern schwach.
+
+```brett
+züge: 1.e4 d6 2.d4 Nf6 3.Nc3 g6 4.f4 Bg7 5.Nf3 O-O 6.e5 dxe5 7.fxe5 Nd5 8.Nxd5 Qxd5 9.Be3 c5 10.dxc5 Qe4
+pfeile: [%cal Gg7e5,Ge4e5]
+text: Dame und Läufer greifen den vorgerückten Bauern e5 an.
+```
 
 ## Risiken
-- Achte auf e4-e5 mit Angriff auf den Springer f6.
-- Gegen h4-h5 und Lh6 nicht zu passiv bleiben, sonst wird die h-Linie tödlich.
-- Fallen wie Lxf7+ oder e5-e6 erkennen (siehe die Fallen-Variationen).
+Weiß will die h-Linie öffnen. Antworte in der Mitte, nicht am Rand.
+
+```brett
+züge: 1.e4 d6 2.d4 Nf6 3.Nc3 g6 4.f4 Bg7 5.Nf3 O-O 6.e5 Nfd7 7.h4 c5 8.h5
+pfeile: [%cal Rh5g6,Gc5d4] [%csl Yh1]
+text: Der h-Bauer greift g6 an, dahinter wartet der Turm h1. Du schlägst sofort auf d4 zurück.
+```
 
 ## Praxis statt Engine
-Stockfish gibt Weiß rund +0,7, objektiv ist die Pirc also nicht die beste Wahl. Dafür spielst du gegen alles denselben Aufbau und kennst die Pläne besser als viele Gegner.
+Objektiv steht Weiß etwas besser. Dafür spielst du gegen alles denselben Aufbau und kennst die Pläne besser als viele Gegner.
 
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:

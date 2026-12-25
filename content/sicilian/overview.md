@@ -5,9 +5,8 @@ Du gibst einen Flügelbauern für einen Mittelbauern. Danach hast du zwei Mittel
 
 ```brett
 züge: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4
-pfeile: [%cal Ga8c8] [%csl Gd6,Ge7]
-text: Nach dem Tausch: d- und e-Bauer gegen einen e-Bauern.
-seite: schwarz
+pfeile: [%csl Yd6,Ye7,Ye4]
+text: Du hast noch zwei Mittelbauern (d6 und e7), Weiß nur den auf e4.
 ```
 
 ## Erst b5 sichern
@@ -26,8 +25,7 @@ Dann kommt 6.Lb5+ und du verlierst Zeit, während d5 schwach bleibt.
 ```brett
 züge: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 e5 6.Bb5+
 pfeile: [%cal Rb5e8] [%csl Yd5]
-text: Ohne ...a6 nutzt Weiß das Feld b5.
-seite: schwarz
+text: Der Läufer gibt von b5 aus Schach gegen den König, und d5 bleibt schwach.
 ```
 
 ## Der Preis von ...e5
@@ -45,9 +43,8 @@ Dein König steht noch in der Mitte, und Weiß ist nach dem Abtausch besser entw
 
 ```brett
 züge: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Be3 e5 7.Nb3 Be6 8.f3 d5 9.exd5
-pfeile: [%cal Rd5e6,Rc3d5]
-text: Erst rochieren, dann ...d5.
-seite: schwarz
+pfeile: [%cal Rd5e6]
+text: Der Bauer auf d5 greift schon den Läufer e6 an. Erst rochieren, dann d5.
 ```
 
 ## Der Hebel ...b5
@@ -61,13 +58,12 @@ seite: schwarz
 ```
 
 ## Die c-Linie
-Seit ...cxd4 zielt dein Turm von c8 auf c3 und c2. Gegen die lange Rochade ist das sehr stark.
+Nach dem Tausch auf d4 gehört dir die halb offene c-Linie. Gegen die lange Rochade ist das sehr stark.
 
 ```brett
-züge: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.Be3 Bg7 7.f3 O-O 8.Qd2 Nc6 9.Bc4 Bd7 10.O-O-O Rc8
-pfeile: [%cal Gc8c3,Gg7c3]
-text: Drache: Turm und Läufer treffen sich auf c3.
-seite: schwarz
+züge: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.Be3 Bg7 7.f3 O-O 8.Qd2 Nc6 9.Bc4 Bd7 10.O-O-O Rc8 11.Bb3 Ne5
+pfeile: [%cal Gc8c3,Ge5c4]
+text: Der Turm drückt auf c3. Der Springer geht nach c4 mitten in die weiße Stellung.
 ```
 
 ## Wenn Weiß d4 liegen lässt
@@ -85,22 +81,37 @@ Gegen die Alapin schlägst du sofort mit ...d5. Der Sb1 kann nicht mehr nach c3,
 
 ```brett
 züge: 1.e4 c5 2.c3 d5 3.exd5 Qxd5
-pfeile: [%cal Gd5d4] [%csl Yc3]
-text: Die Dame steht zentral und wird nicht gejagt.
-seite: schwarz
+pfeile: [%csl Yc3,Yd5]
+text: Auf c3 steht ein Bauer. Darum kann kein Springer deine Dame von d5 vertreiben.
 ```
 
 ## Welcher Plan wann?
-- **Weiß rochiert lang** (Englischer Angriff, Drache): sofort angreifen mit ...b5 oder auf der c-Linie.
-- **Weiß rochiert kurz** (6.Le2): ...e5, ...Le6, ...Tc8 und d5 im Blick.
-- **Weiß spielt Lc4:** ...e6 sperrt ihn, dann ...b5.
-- **Weiß spielt kein d4:** Figuren nach d4, oder ...d5 vorbereiten.
+Schau, wohin der weiße König geht.
+### Er rochiert lang
+Dann zählt jeder Zug, denn beide greifen an.
+
+```brett
+züge: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Be3 e5 7.Nb3 Be6 8.f3 Be7 9.Qd2 O-O 10.O-O-O Nbd7 11.g4 b5
+pfeile: [%cal Gb5b4] [%csl Yc1]
+text: Deine Bauern laufen gegen den König auf c1. b4 vertreibt zuerst den Springer davor.
+```
+
+### Er rochiert kurz
+Dann hast du Zeit und stellst die Figuren in Ruhe auf.
+
+```brett
+züge: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Be2 e5 7.Nb3 Be7 8.O-O O-O 9.Be3 Be6 10.Qd2 Nbd7 11.a4 Rc8
+pfeile: [%cal Gc8c3,Ge6d5,Gf6d5]
+text: Der Turm drückt auf c3, Läufer und Springer bewachen d5.
+```
+
+### Sein Läufer steht auf c4 oder b3
+Dann machst du ihm die Diagonale zu.
 
 ```brett
 züge: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Bc4 e6 7.Bb3 b5
-pfeile: [%cal Gb5b4,Gc8b7,Rb3e6]
-text: Gegen den Lc4: erst zumachen, dann Raum holen.
-seite: schwarz
+pfeile: [%cal Rb3e6,Gb5b4]
+text: Der Läufer prallt an e6 ab. Mit b4 nimmst du danach Raum.
 ```
 
 ## Was Weiß will
@@ -108,28 +119,48 @@ Er entwickelt schneller und greift am Königsflügel an, oft mit f4-f5 oder g4-g
 
 ```brett
 züge: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Be3 e5 7.Nb3 Be6 8.f3 Be7
-pfeile: [%cal Rg2g4,Rd1d2,Rc3d5]
-text: Weiß plant Dd2, lange Rochade und g4.
-seite: schwarz
+pfeile: [%cal Rg2g4,Rd1d2]
+text: Weiß will die Dame nach d2 stellen, lang rochieren und mit g4 angreifen.
 ```
 
 ## Stärken
-- Statistisch die erfolgreichste Antwort auf 1.e4 für Schwarz.
-- Unausgeglichene Stellungen mit echten Gewinnchancen.
-- Klare Pläne: c-Linie, Damenflügel und ...d5.
+Gelingt dir d5, ist die weiße Mitte weg.
+
+```brett
+züge: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.f3 e5 6.Bb5+ Nbd7 7.Nf5 d5
+pfeile: [%cal Gd5e4]
+text: d5 greift e4 an. Mit deinem zweiten Mittelbauern dahinter stehst du bequem.
+```
 
 ## Schwächen
-- Viel Theorie, besonders im Najdorf.
-- Weiß hat Initiative, Fehler im Eröffnungsstadium werden hart bestraft.
-- Nach ...e5 ist d5 ein dauerhaftes Loch, d6 kann rückständig werden.
+Wer e5 spielt, gibt das Feld d5 her.
+
+```brett
+züge: 1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 e5 6.Ndb5 d6 7.Bg5 a6 8.Na3 b5 9.Nd5
+pfeile: [%cal Rd5f6] [%csl Yd5]
+text: Der Springer sitzt auf d5 fest, kein Bauer kann ihn vertreiben. Von dort drückt er auf f6.
+```
+
+## Langfristige Chancen
+Gegen die Alapin bleibt Weiß oft ein einzelner Bauer in der Mitte.
+
+```brett
+züge: 1.e4 c5 2.c3 d5 3.exd5 Qxd5 4.d4 Nf6 5.Nf3 e6 6.Be2 Nc6 7.O-O cxd4 8.cxd4 Be7 9.Nc3 Qd6
+pfeile: [%cal Gc6d4,Gd6d4]
+text: Springer und Dame greifen d4 an. Kein weißer Bauer kann ihn noch decken.
+```
 
 ## Risiken
-- Bei entgegengesetzten Rochaden zählt jedes Tempo: wer zuerst angreift, gewinnt.
-- Achte auf Opfer auf e6, d5 und b5 (Sd5, Sf5, Lxb5).
-- Gegen Anti-Sizilianer (Alapin, Morra, Grand Prix, Geschlossen) brauchst du eigene Pläne.
+Weiß ist schneller entwickelt und zielt auf deinen König.
+
+```brett
+züge: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Bc4 e6 7.Bb3 b5 8.O-O Be7 9.Qf3 Qc7 10.Qg3 O-O 11.Bh6
+pfeile: [%cal Rg3g7,Rh6g7,Gf6e8]
+text: Dame und Läufer drohen Matt auf g7. Der Springer geht nach e8 und deckt.
+```
 
 ## Praxis statt Engine
-Stockfish gibt Weiß rund +0,3. Du spielst dafür auf Gewinn, denn die Stellung ist nicht symmetrisch. Unter 1800 Elo triffst du öfter auf Nebenwege als auf Offenes Sizilianisch.
+Du spielst auf Gewinn, denn die Stellung ist nicht symmetrisch. Unter 1800 Elo triffst du oft auf Nebenwege statt auf 3.d4.
 
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:

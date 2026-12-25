@@ -5,8 +5,8 @@ Du bekommst Raum, offene Linien und einen Springer in der Mitte.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4
-pfeile: [%cal Gd4c6,Gd4f5] [%csl Yd4]
-text: Der Sd4 ist deine Stärke und zugleich das Ziel.
+pfeile: [%cal Gd4c6,Gd4f5]
+text: Der Springer auf d4 greift c6 an und schaut nach f5. Zugleich ist er selbst das Ziel.
 ```
 
 ## 2. ...Lc5 und ...Df6: stützen
@@ -44,8 +44,8 @@ text: Mieses: Raum für dich, Doppelbauern für Schwarz.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nf6 5.Nc3 Bb4 6.Nxc6 bxc6 7.Bd3
-pfeile: [%cal Gd3e4,Gd3h7]
-text: Die ruhige Version: e4 decken und zum Königsflügel schauen.
+pfeile: [%cal Gd3e4]
+text: Die ruhige Version: Der Läufer deckt e4, danach rochierst du.
 ```
 
 ## 5. Was wäre, wenn du e5 zu früh spielst?
@@ -53,8 +53,8 @@ Solange der Sc6 lebt, ist der Bauer e5 ungedeckt.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nf6 5.e5 Nxe5
-pfeile: [%cal Re5f3]
-text: Der Bauer ist einfach weg.
+pfeile: [%csl Ye5]
+text: Der Bauer auf e5 ist einfach weg.
 ```
 
 ## 6. Was wäre, wenn du d4 die Deckung verstellst?
@@ -71,56 +71,101 @@ text: Der Ld3 steht der Dame im Weg, der Springer ist verloren.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Bc4
-pfeile: [%cal Gc4f7]
+pfeile: [%cal Gc4f7] [%csl Yd4]
 text: Schottisches Gambit: zuerst f7, der Bauer d4 kann warten.
 ```
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.c3 dxc3 5.Nxc3 d6 6.Bc4 Bg4 7.Qb3
-pfeile: [%cal Gb3f7,Gb3b7]
-text: Göring-Gambit: Die Dame greift zwei Schwächen an.
+pfeile: [%cal Gb3b7,Gc4f7]
+text: Göring-Gambit: Die Dame greift b7 an, der Läufer f7.
 ```
 
 ## 8. Welcher Plan wann?
-- **4...Lc5:** d4 stützen (Le3, c3), wegziehen (Sb3) oder tauschen (Sxc6).
-- **4...Sf6:** Sxc6 und e5, oder ruhig Sc3 und Ld3.
-- **4...Sxd4:** Dame nach d4, lange rochieren, dann e5.
+Entscheidend ist, wie Schwarz deinen Springer auf d4 angreift.
+### Er tauscht ihn
+Dann steht deine Dame zentral, und du rochierst lang.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nxd4 5.Qxd4 d6 6.Nc3 Nf6 7.Bg5 Be7 8.O-O-O
+pfeile: [%cal Ge4e5] [%csl Yf6]
+text: Als Nächstes kommt e5 gegen den Springer f6.
+```
+
+### Er greift stattdessen e4 an
+Dann tauschst du auf c6 und nimmst dir Raum.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nf6 5.Nxc6 bxc6 6.e5 Qe7 7.Qe2 Nd5 8.c4 Ba6 9.b3 g6 10.f4
+pfeile: [%cal Gf4e5]
+text: f4 stützt den Bauern e5. Schwarz findet kaum gute Felder.
+```
+
+### Er stellt den Läufer nach c5
+Dann weichst du aus und fesselst in Ruhe.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Bc5 5.Nb3 Bb6 6.Nc3 Nf6 7.Qe2 O-O 8.Bg5 h6 9.Bh4
+pfeile: [%cal Gh4f6]
+text: Der Läufer fesselt den Springer f6 an die Dame.
+```
 
 ## 9. Struktur und Hebel
-- **e4-e5** vertreibt den Sf6 und gewinnt Raum.
-- **f2-f4** stützt e5.
-- Schwarz befreit sich meist mit **...d5**.
+Nach dem Tausch auf c6 hat Schwarz Doppelbauern, dafür aber eine offene b-Linie.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nf6 5.Nc3 Bb4 6.Nxc6 bxc6
+pfeile: [%cal Rd7d5] [%csl Yc6,Yc7]
+text: c6 und c7 stehen hintereinander. Schwarz befreit sich mit d5.
+```
 
 ## 10. Was Schwarz will
 Er greift deinen Sd4 oder deinen Bauern e4 an und spielt ...d5.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Bc5 5.Be3 Qf6
-pfeile: [%cal Rc5d4,Rf6d4]
-text: Zwei Angreifer auf d4: Jetzt brauchst du c3.
+pfeile: [%cal Rc5d4,Rf6d4,Gc2c3]
+text: Zwei Angreifer auf d4. Jetzt brauchst du c3.
 ```
 
 ## Stärken
-- Schneller Raum- und Entwicklungsvorsprung.
-- Viele Fallen im Schottischen und Göring-Gambit.
-- Klare Pläne, wenig Theorie nötig.
+Deine Figuren finden schnell gute Plätze.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nf6 5.Nc3 Bb4 6.Nxc6 bxc6 7.Bd3 d5 8.exd5 cxd5 9.O-O O-O 10.Bg5 c6 11.Qf3 Bd6 12.Rae1
+pfeile: [%cal Gf3f6,Gg5f6]
+text: Dame und Läufer drücken gemeinsam auf f6.
+```
 
 ## Schwächen
-- Schwarz kann mit 4...Lc5 aktiv antworten.
-- Nach vielen Tauschen bleibt der Vorteil klein.
-- Dein Bauer e4 wird nach ...Sf6 und ...Lb4 schnell angegriffen.
+Dein Zentrum besteht nur noch aus dem Bauern e4.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Bc5 5.Be3 Qf6 6.c3 Nge7 7.Bc4 Ne5 8.Be2 Qg6 9.O-O d6 10.f3 O-O 11.Nd2 d5
+pfeile: [%cal Rd5e4]
+text: Bekommt Schwarz d5 durch, greift er e4 an und steht frei.
+```
 
 ## Langfristige Chancen
-- Dein Raumvorteil nach e5 engt die schwarzen Figuren ein.
-- In der offenen Stellung kommen deine Läufer und Türme schnell ins Spiel.
-- Hat Schwarz mit dem b-Bauern auf c6 zurückgenommen, sind seine c-Bauern im Endspiel ein gutes Ziel.
+Schlägt Schwarz mit dem d-Bauern zurück, arbeitet das Endspiel für dich.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Bc5 5.Nxc6 Qf6 6.Qd2 dxc6
+pfeile: [%csl Ye4,Yf2,Yg2,Yh2]
+text: Rechts hast du vier Bauern (e4, f2, g2, h2) gegen drei.
+```
 
 ## Risiken
-- Dein Sd4 wird sofort angegriffen, du brauchst einen Zug zu seinem Schutz.
-- Die Mitte ist offen: Bleibt dein König stehen, wird es auf der e-Linie gefährlich.
+Vergiss e4 nicht, wenn dein Springer gefesselt wird.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nf6 5.Nc3 Bb4
+pfeile: [%cal Rb4c3,Rf6e4]
+text: Der Läufer fesselt den Springer c3. Damit ist e4 nicht mehr gedeckt.
+```
 
 ## Praxis statt Engine
-Stockfish sieht fast Gleichstand (+0,1). Praktisch bekommst du offene Linien und klare Ziele, und Schwarz muss früh genaue Züge finden.
+Die Engine sieht fast Gleichstand. Praktisch bekommst du offene Linien, und Schwarz muss früh genaue Züge finden.
 
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:

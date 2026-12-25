@@ -32,8 +32,8 @@ Mit ...d6 steht e5 fest. Jetzt willst du d4, aber die Reihenfolge zählt.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.c3 O-O 9.h3
-pfeile: [%cal Gd2d4,Gc3d4,Gb3c2]
-text: c3 stützt d4 und gibt dem Läufer c2, h3 verhindert ...Lg4.
+pfeile: [%cal Gd2d4,Gb3c2,Gh3g4]
+text: c3 bereitet d4 vor und macht c2 für den Läufer frei. h3 nimmt Schwarz das Feld g4.
 ```
 
 ### Was wäre, wenn du c3 weglässt?
@@ -41,8 +41,8 @@ Dann läuft dein Läufer in eine alte Falle.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.d4 Nxd4 9.Nxd4 exd4 10.Qxd4 c5
-pfeile: [%cal Rc5d4,Rc5c4] [%csl Rb3]
-text: Die Dame muss weg, dann fängt ...c4 den Läufer.
+pfeile: [%cal Rc5d4,Rc5c4] [%csl Yb3]
+text: Die Dame muss weg, dann fängt der c-Bauer auf c4 den Läufer b3.
 ```
 
 ### Was wäre, wenn du h3 weglässt?
@@ -60,7 +60,7 @@ Steht die Mitte, bringst du den Sb1 nach g3: über d2 und f1.
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.c3 O-O 9.h3 Nb8 10.d4 Nbd7 11.Nbd2
 pfeile: [%cal Gd2f1] [%csl Yg3,Yf5]
-text: Der Weg: d2, f1, g3, dann f5. Vorher deckt Lc2 den Bauern e4.
+text: Der Springer geht über f1 nach g3. Von dort zielt er auf f5.
 ```
 
 ### Wenn f5 zu ist
@@ -68,23 +68,46 @@ Dann wechselst du die Seite: b5 ist seit ...b5 dein zweites Ziel.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.c3 O-O 9.h3 Nb8 10.d4 Nbd7 11.Nbd2 Bb7 12.Bc2 Re8 13.Nf1 Bf8 14.Ng3 g6 15.a4
-pfeile: [%cal Ga4b5] [%csl Yf5]
-text: ...g6 nimmt dir f5, also öffnet a4 den Damenflügel.
+pfeile: [%cal Ga4b5,Rg6f5]
+text: Der Bauer g6 nimmt dir f5. Also greifst du mit a4 den Bauern b5 an.
 ```
 
 ## Welcher Plan wann?
-Schau, was Schwarz mit e5 macht:
+Schau, was Schwarz mit e5 macht.
+### Er hält e5
+Dann hältst du die Spannung und bringst den Springer nach g3.
 
-- **Er hält e5**: c3, h3, d4 und der Springer nach g3.
-- **Er stellt den Läufer nach c5 oder b7**: d4 trifft den Lc5, d3 macht den Lb7 stumpf.
-- **Er öffnet die Mitte** (...Sxe4, ...d5, ...f5): Linien gegen den König öffnen, genau rechnen.
-- **Er gibt e5 auf** (...exd4): Nimm mit dem c-Bauern zurück und nutze den Raum.
-- **Du tauschst auf c6**: Figuren tauschen, denn rechts hast du vier Bauern gegen drei.
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.c3 O-O 9.h3 Nb8 10.d4
+pfeile: [%cal Gd4e5,Gb1d2] [%csl Yg3]
+text: d4 drückt auf e5. Der Springer geht über d2 und f1 nach g3.
+```
+
+### Sein Läufer steht auf c5
+Dann gewinnt d4 ein Tempo.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O b5 6.Bb3 Bc5 7.c3 d6 8.d4
+pfeile: [%cal Gd4c5,Gd4e5]
+text: Ein Bauer greift zwei Ziele an: den Läufer c5 und den Bauern e5.
+```
+
+### Er gibt e5 auf
+Dann schlägst du mit dem c-Bauern zurück und hast die ganze Mitte.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 g6 4.c3 a6 5.Ba4 Bg7 6.d4 exd4 7.cxd4
+pfeile: [%csl Yd4,Ye4]
+text: Deine Bauern auf d4 und e4 nehmen Schwarz den Raum.
+```
+
+### Du tauschst auf c6
+Dann willst du Figuren tauschen, denn das Bauernendspiel ist gut für dich.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Bxc6 dxc6 5.O-O f6 6.d4 exd4 7.Nxd4
-pfeile: [%csl Ge4,Gf2,Gg2,Gh2,Rc6,Rc7]
-text: Nach dem Tausch: rechts vier gegen drei, links Doppelbauern.
+pfeile: [%csl Ye4,Yf2,Yg2,Yh2,Yc6,Yc7]
+text: Du hast rechts vier Bauern gegen drei. Sein Mehrbauer links zählt wenig, weil c6 und c7 hintereinander stehen.
 ```
 
 ## Was Schwarz will
@@ -93,30 +116,58 @@ Mit ...c5 greift er d4 an, mit ...d5 will er die Mitte sprengen.
 ```brett
 züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 O-O 8.c3 d5
 pfeile: [%cal Rd5e4] [%csl Yb1,Yc1,Ya1]
-text: Marshall-Angriff: Schwarz opfert einen Bauern, weil dein Damenflügel schläft.
+text: Schwarz opfert einen Bauern, weil bei dir b1, c1 und a1 noch nicht im Spiel sind.
 ```
 
 ## Stärken
-- Du übst von Beginn an natürlichen Druck auf e5 aus.
-- Deine Pläne bleiben über viele Züge gleich, darum helfen dir Ideen mehr als auswendig gelernte Varianten.
-- Klare Pläne in allen Systemen.
+Du spielst in fast jeder Linie denselben Plan.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 Nf6 4.d3 Bc5 5.c3 O-O 6.O-O d6 7.Nbd2 a6 8.Ba4 Ba7 9.h3 Ne7 10.Re1 Ng6 11.Nf1 Re8 12.Ng3
+pfeile: [%cal Gg3f5] [%csl Yf5]
+text: Auch hier steht der Springer am Ende auf g3 und schaut nach f5.
+```
 
 ## Schwächen
-- Schwarz hat mit der Berliner Mauer eine sehr solide Antwort.
-- Im Marshall-Angriff droht Gefahr, wenn man nicht vorbereitet ist.
-- Es braucht Geduld, Vorteile sind meist klein.
+In der Berliner Mauer verschwinden die Damen früh, dein Angriff mit ihnen.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 Nf6 4.O-O Nxe4 5.d4 Nd6 6.Bxc6 dxc6 7.dxe5 Nf5 8.Qxd8+ Kxd8
+pfeile: [%csl Yd8]
+text: Der König auf d8 darf nicht mehr rochieren, steht ohne Damen aber sicher.
+```
 
 ## Langfristige Chancen
-- Raumvorteil und Druck am Damenflügel führen oft zu Endspielvorteilen.
-- Der Springer wandert über f1 und g3 zum Angriff am Königsflügel.
-- Steht dein Zentrum mit c3 und d4 fest, kannst du in Ruhe am Königsflügel angreifen.
+Hat Schwarz auf c6 Doppelbauern, arbeitet das Endspiel für dich.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 Nf6 4.O-O Nxe4 5.d4 Nd6 6.Bxc6 dxc6 7.dxe5 Nf5 8.Qxd8+ Kxd8 9.Nc3 Ke8 10.h3 h5 11.Bf4 Be7 12.Rad1
+pfeile: [%csl Ye5,Yf2,Yg2,Yh3]
+text: Vier Bauern (e5, f2, g2, h3) gegen drei: Daraus wird später ein Freibauer.
+```
 
 ## Risiken
-- Dein Lb3 kann nach ...Sa5 oder ...c4 gefangen werden, halte ihm c2 frei.
-- Im Marshall-Angriff (...d5) gerät dein König ohne Vorwissen schnell in Gefahr. Mit 8.a4 oder 8.h3 kannst du ihn vermeiden.
+Zwei Gefahren kommen immer wieder.
+### Dein Läufer auf b3
+Schwarz will ihn mit dem Springer tauschen oder mit den Bauern fangen.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.c3 O-O 9.h3 Na5
+pfeile: [%cal Ra5b3,Gb3c2]
+text: Der Springer greift b3 an. Weil c3 gespielt ist, kann der Läufer nach c2.
+```
+
+### Der Marshall-Angriff
+Schwarz gibt einen Bauern und zielt auf deinen König. Mit a4 statt c3 im achten Zug gehst du dem aus dem Weg.
+
+```brett
+züge: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 O-O 8.c3 d5 9.exd5 Nxd5 10.Nxe5 Nxe5 11.Rxe5 c6 12.d4 Bd6 13.Re1 Qh4
+pfeile: [%cal Rh4h2,Rd6h2]
+text: Dame und Läufer zielen beide auf h2. Nur g3 hilft.
+```
 
 ## Praxis statt Engine
-Stockfish gibt dir rund +0,3, ein kleiner, aber dauerhafter Druck. Unter 1800 Elo brauchst du keine 20 Züge Theorie: c3, d4 und der Weg des Springers nach g3 genügen.
+Unter 1800 Elo brauchst du keine 20 Züge Theorie. c3, d4 und der Weg des Springers nach g3 genügen.
 
 ## Fallen zum Bestrafen
 Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
