@@ -20,6 +20,7 @@ export function actions(g, onEnd, setWatch) {
   const more = h('<button class="btn" popovertarget="mehr">Mehr</button>');
   const play = [btn('Tipp', () => g.hint(), '', 'H'), btn('Zug zeigen', () => g.reveal(), '', 'Z')];
   const end = [btn('Weiter', onEnd, 'pri'), btn('Nochmal', () => g.restart())];
+  const ask = [btn('Überspringen', () => g.skip())];
   const back = [btn('Zurück zur Stellung', () => g.go(g.ply), 'pri')];
   const arrow = (label, key, d, n) => {
     const b = h(`<button class="btn sq" aria-label="${label}" title="${label} (${key})"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="${d}"/></svg></button>`);
@@ -33,7 +34,7 @@ export function actions(g, onEnd, setWatch) {
   return {
     el,
     render() {
-      const m = g.watch ? look : g.view !== null ? back : g.done ? end : g.ply ? play : first;
+      const m = g.watch ? look : g.view !== null ? back : g.done ? end : g.q ? ask : g.ply ? play : first;
       if (m !== mode) el.replaceChildren(...(mode = m), more);
       prev.disabled = !g.cur;
       next.disabled = g.cur >= N;

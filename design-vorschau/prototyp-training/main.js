@@ -1,10 +1,11 @@
 import { N, TITLE, Training } from './training.js';
 import { actions, endScreen, evalBar, h, plans, sheet } from './teile.js';
-import { linie, spiel, zugband } from './favoriten.js';
-import { karten, klapptafel, mosaik } from './neu.js';
+import { zugband } from './zugband.js';
+import { Lernen } from './lernen.js';
+import { antwort, aufstellung, fokus, linie } from './designs.js';
 
-const variants = [zugband, linie, spiel, karten, klapptafel, mosaik];
-const names = ['zug', 'linie', 'spiel', 'karten', 'tafel', 'mosaik'];
+const variants = [zugband, linie, aufstellung, antwort, fokus];
+const names = ['zug', 'linie', 'stellung', 'antwort', 'fokus'];
 const [skinZug, skin] = document.querySelectorAll('link[data-skin]');
 const stage = document.getElementById('stage');
 const picker = document.querySelector('.proto-picker');
@@ -21,8 +22,8 @@ function end() { clear(); live = endScreen(stage, () => mount(current)); }
 function mount(i, ply = 0) {
   clear();
   const boardEl = document.createElement('div');
-  g = new Training(boardEl, ply, watch);
-  const p = { board: boardEl, boardApi: g.board, ev: evalBar(), acts: actions(g, end, setWatch), plans: plans(g) };
+  g = new (i ? Lernen : Training)(boardEl, ply, watch);
+  const p = { g, board: i ? g.board : boardEl, ev: evalBar(), acts: actions(g, end, setWatch), plans: plans(g) };
   const v = variants[i](p);
   const render = v.render;
   v.render = (x) => { keep = x.ply; render(x); p.acts.render(); p.plans.render(); p.ev.render(x); };

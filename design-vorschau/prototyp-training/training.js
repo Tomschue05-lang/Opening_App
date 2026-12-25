@@ -111,7 +111,7 @@ export class Training {
     if (this.done) this.timer = setTimeout(() => { this.timer = 0; sound('done'); this.ui.finish(); }, 260);
     else this.reply();
   }
-  reply() { if (!opts.both && !this.watch) this.timer = setTimeout(() => { this.timer = 0; this.opponent(180); }, 320); }
+  reply(wait = 320) { if (!opts.both && !this.watch) this.timer = setTimeout(() => { this.timer = 0; this.opponent(180); }, wait); }
   opponent(dur) {
     const m = mv(this.ply);
     this.advance(m, dur);

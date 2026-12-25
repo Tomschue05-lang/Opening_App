@@ -37,10 +37,12 @@ export class Board {
       grab();
       const sq = sqAt(e);
       if (!sq) return;
+      const asks = this.ask && this.ask(null); // Frage offen: Antippen antwortet, Ziehen zieht
+      if (asks && !this.legal(sq).length) return void this.ask(sq);
       if (this.legal(sq).length) {
         el.setPointerCapture(e.pointerId);
         drag = { sq, el: this.at.get(sq), x: e.clientX, y: e.clientY, moved: false, was: sel === sq };
-        if (sel !== sq) select(sq);
+        if (sel !== sq && !asks) select(sq);
       } else if (sel) {
         const from = sel;
         select(null);
@@ -60,7 +62,7 @@ export class Board {
       drag = null;
       d.el.classList.remove('held');
       const to = e.type === 'pointerup' ? sqAt(e) : null;
-      if (!d.moved) { if (d.was) select(null); return; }
+      if (!d.moved) { if (this.ask?.(null)) this.ask(d.sq); else if (d.was) select(null); return; }
       select(null);
       if (to && to !== d.sq) tryMove(d.sq, to);
       else this.home(d.el, d.sq);
@@ -150,12 +152,13 @@ export class Board {
     this.svg.replaceChildren(
       ...list.map(([k, a, b]) => {
         const [x0, y0] = this.xy(a), [x1, y1] = this.xy(b);
-        const len = Math.hypot(x1 - x0, y1 - y0), p = document.createElementNS(NS, 'path');
+        const len = Math.hypot(x1 - x0, y1 - y0), p = document.createElementNS(NS, 'path'), wrap = document.createElementNS(NS, 'g');
         const L = len - 0.12, s = 0.3, w = 0.075, h = 0.2, n = 0.36;
         p.setAttribute('d', `M${s} ${-w}H${L - n}V${-h}L${L} 0L${L - n} ${h}V${w}H${s}Z`);
-        p.setAttribute('transform', `translate(${x0 + 0.5} ${y0 + 0.5}) rotate(${(Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI})`);
+        wrap.setAttribute('transform', `translate(${x0 + 0.5} ${y0 + 0.5}) rotate(${(Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI})`);
         p.setAttribute('class', 'ar ' + k);
-        return p;
+        wrap.append(p);
+        return wrap;
       }),
     );
   }
