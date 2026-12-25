@@ -27,6 +27,7 @@ let rep = new Set();
 const merken = () => { try { localStorage.setItem(KEY, JSON.stringify({ side: filter.side, rep: [...rep] })); } catch { /* ohne Speicher gilt die Wahl bis zum Neuladen */ } };
 let store = { variations: {}, activity: {} };
 const kann = (oid, vid) => (store.variations[`${oid}/${vid}`]?.stars ?? 0) === 3;
+const stand = (o) => o.titles.filter((t) => kann(o.id, t.id)).length;
 /** Direkt ins Training: die nächste offene Variation, ab der Stellung, die schon auf dem Brett steht. */
 const ueben = (o, ply = 0) => { location.hash = `#/t/${o.id}/${(o.titles.find((t) => !kann(o.id, t.id)) ?? o.titles[Math.floor(Math.random() * o.titles.length)]).id}/${ply}`; };
 
@@ -105,11 +106,10 @@ async function baum(weg) {
   const { openings, names } = await hol('openings'), alle = openings.filter((o) => o.side === filter.side && o.line.length), ich = filter.side === 'b' ? 1 : 0;
   let pfad = weg, liste, daten = [];
   const mit = (l, p) => l.filter((o) => p.every((s, i) => o.line[i]?.san === s));
-  // Gezeigt wird dein Repertoire. Wer woanders hin zieht, bekommt dort alle Openings dieser Farbe.
-  const eigen = (p) => mit(alle.filter((o) => rep.has(o.id)), p), unter = (p) => { const e = eigen(p); return e.length ? e : mit(alle, p); };
+  const unter = (p) => mit(alle, p), mein = alle.filter((o) => rep.has(o.id));
   const aeste = (p, os = unter(p)) => { const m = new Map(); for (const o of os) { const s = o.line[p.length]?.san; if (s) (m.get(s) ?? m.set(s, []).get(s)).push(o); } return [...m].map(([san, os]) => ({ san, os })).sort((a, b) => b.os.length - a.os.length); };
   const name = (p, os) => names[p.join(' ')] ?? (os.length === 1 ? os[0].name : '');
-  const g = geruest({ zug: (m) => { if (mit(alle, [...pfad, m.san]).length) return geh(m.san); g.b.home(g.b.at.get(m.from), m.from); hinweis.textContent = `Zu ${de(m.san)} gibt es noch kein Opening`; } });
+  const g = geruest({ zug: (m) => { if (unter([...pfad, m.san]).length) return geh(m.san); g.b.home(g.b.at.get(m.from), m.from); hinweis.textContent = `Zu ${de(m.san)} gibt es noch kein Opening`; } });
   g.b.flip = !!ich;
   g.b.drawCoords();
   const hinweis = text('p', '', 'hinweis');
@@ -119,20 +119,27 @@ async function baum(weg) {
     let p = [...pfad, san];
     for (;;) {
       const os = unter(p), hier = os.filter((o) => o.line.length === p.length), n = aeste(p);
-      if (hier.length === 1 && !n.length) return ueben(hier[0], p.length);
+      if (hier.length === 1 && (!n.length || rep.has(hier[0].id))) return ueben(hier[0], p.length);
       if (hier.length || n.length !== 1 || p.length % 2 === ich) break;
       p = [...p, n[0].san];
     }
     location.hash = '#/z/' + p.join(',');
+  };
+  /** Links nur dein Repertoire, ein Klick startet das Training. Rechts stehen immer alle Züge. */
+  const kurzliste = () => {
+    const el = h('<div class="mein"><div><h2>Dein Repertoire</h2><button>Ändern</button></div></div>');
+    el.querySelector('button').onclick = repAuf;
+    el.append(...mein.map((o) => { const b = h('<button class="reihe"></button>'); b.append(text('b', o.name), text('span', `${stand(o)} von ${o.variation_count} sicher`)); b.onclick = () => ueben(o); return b; }), ...(mein.length ? [] : [text('p', 'Noch kein Opening gewählt', 'hinweis')]));
+    return el;
   };
   function mal() {
     const { c, m } = spiel(pfad), os = unter(pfad), hier = os.filter((o) => o.line.length === pfad.length), zuege = c.moves({ verbose: true });
     const krumen = h('<p class="krumen"></p>');
     [['Start', []], ...pfad.map((s, i) => [`${nr(i)}${de(s)}`, pfad.slice(0, i + 1)])].forEach(([t, p]) => { const a = text('a', t); a.href = p.length ? '#/z/' + p.join(',') : '#/'; krumen.append(a); });
     const links = h('<div></div>');
-    links.append(krumen, kopf(pfad.length ? name(pfad, os) || 'Dein Repertoire' : 'Dein Repertoire', `${mehr(os.length, 'Opening', 'Openings')}, ${mehr(os.reduce((n, o) => n + o.variation_count, 0), 'Variation', 'Variationen')}`), farbwahl(), hinweis);
-    hinweis.textContent = pfad.length && !eigen(pfad).length ? 'Nicht in deinem Repertoire' : '';
-    g.tools.replaceChildren(links, unten(knopf(pfad.length ? 'Diesen Zweig üben' : 'Repertoire üben', () => { wahl.clear(); os.forEach((o) => wahl.add(o.id)); location.hash = '#/start/ueben'; }, 'pri'), pfad.length ? knopf('Zug zurück', zurueck) : null));
+    links.append(...(pfad.length ? [krumen] : []), kopf((pfad.length && name(pfad, os)) || 'Openings', `${mehr(os.length, 'Opening', 'Openings')}, ${mehr(os.reduce((n, o) => n + o.variation_count, 0), 'Variation', 'Variationen')}`), farbwahl(), kurzliste(), hinweis);
+    hinweis.textContent = '';
+    g.tools.replaceChildren(links, unten(knopf(pfad.length ? 'Diesen Zweig üben' : 'Repertoire üben', () => { wahl.clear(); (pfad.length ? os : mein).forEach((o) => wahl.add(o.id)); location.hash = '#/start/ueben'; }, 'pri'), pfad.length ? knopf('Zug zurück', zurueck) : null));
     daten = [...hier.map((o) => ({ o })), ...aeste(pfad).map((a) => ({ ...a, z: zuege.find((x) => x.san === a.san) }))];
     liste = reihen(g, daten, {
       bau: (d) => d.o
@@ -179,7 +186,7 @@ async function opening(id) {
   function mal() {
     const da = gelb.filter((v) => passt(v, weg) && (!q || `${v.title} ${v.intro} ${v.book_name} ${zugfolge(v.moves.map((m) => m.san))}`.toLowerCase().includes(q)));
     const { c, m } = spiel([...start, ...weg]);
-    const ruhe = () => { g.zeig(c, m); g.faden(null); merk.textContent = weg.length ? `Nach ${zugfolge([...start, ...weg])}` : o.description.replace(/^[^:]*: /, ''); };
+    const ruhe = () => { g.zeig(c, m); g.faden(null); merk.textContent = weg.length ? `Nach ${zugfolge([...start, ...weg])}` : o.description.replace(/^[^:]*: /, '').replace(/^./, (x) => x.toUpperCase()); };
     ruhe();
     liste = reihen(g, da, {
       bau: (v) => [h(`<i class="kann${kann(id, v.id) ? ' ja' : ''}" role="img" aria-label="${kann(id, v.id) ? 'sicher' : 'noch offen'}"></i>`), text('b', v.title), text('span', v === offen ? 'Als Nächstes' : `${Math.ceil(v.moves.length / 2)} Züge`)],
@@ -518,12 +525,13 @@ async function uebung() {
 
 /* ---------- Suche ---------- */
 /** Suchfeld als Pille, um die eine Linie läuft. */
-function pille(e) { e.classList.add('pille'); e.append(h('<svg aria-hidden="true"><rect pathLength="100"/><rect class="um" pathLength="100"/></svg>')); return e; }
+function pille(e) { e.classList.add('pille'); e.append(h('<span class="um" aria-hidden="true"><i></i></span>')); return e; }
 const suche = document.getElementById('suche'), feld = suche.querySelector('input'), treffer = suche.querySelector('.treffer');
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 async function finde() {
   const { openings } = await hol('openings'), w = norm(feld.value).split(/\s+/).filter(Boolean), da = (s) => w.every((x) => norm(s).includes(x)), out = [];
   if (w.length) for (const o of openings) { if (da(o.name)) out.unshift([o.side, o.name, mehr(o.variation_count, 'Variation', 'Variationen'), '#/o/' + o.id]); for (const t of o.titles) if (out.length < 60 && da(`${o.name} ${t.title} ${t.book_name}`) && !da(o.name)) out.push([o.side, t.title, o.name, `#/t/${o.id}/${t.id}`]); }
+  if (!w.length) for (const o of openings) if (rep.has(o.id)) out.push([o.side, o.name, 'Repertoire', '#/o/' + o.id]);
   treffer.replaceChildren(...out.slice(0, 9).map(([s, a, b, u]) => { const e = h('<a class="reihe"></a>'); e.href = u; e.append(stein(s), text('b', a), text('span', b)); e.onclick = () => suche.close(); return e; }), ...(w.length && !out.length ? [text('p', 'Nichts gefunden', 'hinweis')] : []));
 }
 feld.oninput = finde;
