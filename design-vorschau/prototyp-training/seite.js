@@ -90,9 +90,9 @@ function reihen(g, daten, { bau, zeig, los, raus }) {
   if (raus) roll.onpointerleave = () => { i = -1; raus(); };
   return { roll, zeilen, waehl, taste(k) { const n = { ArrowDown: i + 1, ArrowUp: i - 1 }[k]; if (n === undefined || !zeilen[n]) return false; zeilen[n].focus({ preventScroll: true }); zeilen[n].scrollIntoView({ block: 'nearest' }); return true; }, los: () => i >= 0 && los(daten[i]) };
 }
-const farbwahl = () => {
+const farbwahl = (jetzt = filter.side, tun = (k) => { filter.side = k; merken(); if (/^(#\/)?$/.test(location.hash)) route(); else location.hash = '#/'; }) => {
   const el = h('<div class="farbe" role="group" aria-label="Deine Farbe"></div>');
-  for (const [k, t] of [['w', 'Weiß'], ['b', 'Schwarz']]) { const b = h(`<button aria-pressed="${filter.side === k}"><img src="pieces/${k}K.svg" alt=""><span>${t}</span></button>`); b.onclick = () => { filter.side = k; merken(); if (/^(#\/)?$/.test(location.hash)) route(); else location.hash = '#/'; }; el.append(b); }
+  for (const [k, t] of [['w', 'Weiß'], ['b', 'Schwarz']]) { const b = h(`<button aria-pressed="${jetzt === k}"><img src="pieces/${k}K.svg" alt=""><span>${t}</span></button>`); b.onclick = () => { for (const x of el.children) x.setAttribute('aria-pressed', x === b); tun(k); }; el.append(b); }
   return el;
 };
 const reiter = (aktiv, liste) => { const el = h('<nav class="wahl" aria-label="Ansicht"></nav>'); for (const [t, u] of liste) { const a = text('a', t); a.href = u; if (u === aktiv) a.setAttribute('aria-current', 'page'); el.append(a); } return el; };
@@ -554,9 +554,12 @@ async function repAuf() {
   einst.hidePopover();
   const { openings } = await hol('openings'), n = await partien(), info = repEl.querySelector('.fuss p');
   const zaehl = () => { const l = openings.filter((o) => rep.has(o.id)); info.textContent = `${zahl(l.filter((o) => o.side === 'w').length)} mit Weiß, ${zahl(l.filter((o) => o.side === 'b').length)} mit Schwarz`; };
-  const gruppen = [['w', 'Mit Weiß'], ['b', 'Mit Schwarz']].map(([s, t]) => {
-    const el = h('<fieldset><legend></legend></fieldset>');
-    el.firstChild.textContent = t;
+  let farbe = filter.side; // beginnt mit der Farbe, die gerade auf dem Brett ist
+  repEl.querySelector('.farbe')?.remove();
+  repEl.querySelector('h2').after(farbwahl(farbe, (k) => { farbe = k; repFeld.oninput(); }));
+  const gruppen = ['w', 'b'].map((s) => {
+    const el = h(`<div role="group" aria-label="Openings mit ${s === 'w' ? 'Weiß' : 'Schwarz'}"></div>`);
+    el.dataset.s = s;
     const l = openings.filter((o) => o.side === s && o.line.length).sort((a, b) => rep.has(b.id) - rep.has(a.id) || n(b) - n(a) || a.name.localeCompare(b.name));
     el.append(...l.map((o) => {
       const e = h('<label class="zeile"><input type="checkbox"></label>'), c = e.firstChild;
@@ -568,9 +571,9 @@ async function repAuf() {
     }));
     return el;
   });
-  const leer = text('p', 'Nichts gefunden', 'hinweis');
+  const leer = text('p', '', 'hinweis');
   repFeld.value = '';
-  repFeld.oninput = () => { const w = norm(repFeld.value).split(/\s+/); let da = 0; for (const x of gruppen) { let k = 0; x.querySelectorAll('.zeile').forEach((e) => { e.hidden = !w.every((y) => e.dataset.t.includes(y)); k += !e.hidden; }); x.hidden = !k; da += k; } leer.hidden = !!da; repListe.scrollTop = 0; };
+  repFeld.oninput = () => { const w = norm(repFeld.value).split(/\s+/); let da = 0; for (const x of gruppen) { let k = 0; x.querySelectorAll('.zeile').forEach((e) => { e.hidden = !w.every((y) => e.dataset.t.includes(y)); k += !e.hidden; }); x.hidden = x.dataset.s !== farbe; if (!x.hidden) da = k; } leer.hidden = !!da; leer.textContent = `Nichts mit ${farbe === 'w' ? 'Weiß' : 'Schwarz'} gefunden`; repListe.scrollTop = 0; };
   repListe.replaceChildren(...gruppen, leer);
   repFeld.oninput();
   zaehl();
