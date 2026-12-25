@@ -33,7 +33,7 @@ from .cache import content_signature
 FORMAT = 1
 CODE_FILES = ("chesscom.py", "book.py", "opening_names.py", "chesscom_cache.py")
 POOL_MIN_GAMES = 1500  # darunter lohnt der Start weiterer Prozesse nicht
-MAX_WORKERS = 8
+MAX_WORKERS = 2  # jeder hält alle Inhalte im Speicher; mehr legt Rechner mit 8 GB lahm
 MAX_RESPONSES = 12
 GZIP_LEVEL = 6
 
@@ -105,6 +105,12 @@ def _parse(raw_path: Path, user: str) -> list[dict]:
 def _classify_all(parsed: list[dict], book: Book, rep: list) -> list[dict]:
     with book.frozen():
         return [chesscom.classify(g, book, rep) for g in parsed]
+
+
+def _be_nice() -> None:
+    """Niedrige Priorität, damit Klicks in der App flott bleiben (os.nice gibt es unter Windows nicht)."""
+    if hasattr(os, "nice"):
+        os.nice(10)
 
 
 _worker: dict = {}  # je Arbeitsprozess: Buch und Repertoire je Inhalts-Schlüssel
@@ -203,7 +209,7 @@ class ClassifiedCache:
                 for m, raw, _, _, parsed in todo
             ]
             try:
-                with ProcessPoolExecutor(max_workers=min(self.workers, len(jobs))) as ex:
+                with ProcessPoolExecutor(min(self.workers, len(jobs)), initializer=_be_nice) as ex:
                     for month, parsed, cls in ex.map(_work, jobs):
                         results[month] = (parsed, cls)
             except Exception:  # noqa: BLE001 (Prozesse nicht verfügbar: dann hier im Prozess)

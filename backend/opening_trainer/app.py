@@ -144,29 +144,28 @@ def _with_san(board: chess.Board, probs: list[tuple[str, float]], n: int = 5) ->
     return [{"uci": u, "san": board.san(chess.Move.from_uci(u)), "p": round(p, 4)} for u, p in probs[:n]]
 
 
-def _book_name(sans: list[str], root: int) -> str:
-    """Buchname der tiefsten benannten Stellung einer Linie hinter der Grundstellung des Openings (``root`` Halbzüge).
+def _book_names(lines: list[list[str]], root: int) -> list[str]:
+    """Je Linie der Buchname der tiefsten benannten Stellung hinter der Grundstellung (``root`` Halbzüge).
 
     Viele Titel bestehen nur aus Zügen („5.exd6 cxd6“); mit dem Buchnamen kann die App „Voronezh Variation“ zeigen.
     """
-    named = {k: n for k, n in opening_names.tree_names([sans]).items() if k.count(" ") >= root}
-    return named[max(named, key=len)] if named else ""
+    named = opening_names.tree_names(lines)
+    return [next((n for k in range(len(sans), root, -1) if (n := named.get(" ".join(sans[:k])))), "") for sans in lines]
 
 
 def _with_book_names(opening: dict) -> dict:
     """``book_name`` je Variation ergänzen."""
-    for v in opening["variations"]:
-        v["book_name"] = _book_name([m["san"] for m in v["moves"]], len(opening["line"]))
+    vs = opening["variations"]
+    names = _book_names([[m["san"] for m in v["moves"]] for v in vs], len(opening["line"]))
+    for v, name in zip(vs, names, strict=True):
+        v["book_name"] = name
     return opening
 
 
 def _titles(opening: Opening) -> list[dict]:
     """Alle Variationen mit Titel und Buchname: Damit findet die Suche auf der Startseite jede Linie."""
-    root = len(opening.root_moves())
-    return [
-        {"id": v.id, "title": v.title, "book_name": _book_name([m.san for m in v.moves], root)}
-        for v in opening.variations
-    ]
+    names = _book_names([[m.san for m in v.moves] for v in opening.variations], len(opening.root_moves()))
+    return [{"id": v.id, "title": v.title, "book_name": n} for v, n in zip(opening.variations, names, strict=True)]
 
 
 def create_app(  # noqa: C901 (Bestand, Aufteilen wäre ein Umbau)
@@ -185,6 +184,7 @@ def create_app(  # noqa: C901 (Bestand, Aufteilen wäre ein Umbau)
 
         # Zuordnung der Partien aller bekannten chess.com-Konten im Hintergrund vorrechnen (I18)
         def warm_all():
+            list_openings()  # Inhalte laden, bevor der erste Klick darauf wartet
             for u in chesscom_cache.known_users():
                 cc_cache.warm(u)
 
@@ -239,10 +239,12 @@ def create_app(  # noqa: C901 (Bestand, Aufteilen wäre ein Umbau)
 
     @app.get("/api/openings/{oid}")
     def get_opening(oid: str):
-        data, _ = openings_data()
-        if oid not in data:
-            raise HTTPException(404, f"Opening {oid!r} nicht gefunden")
-        return cached_json(("opening", oid), lambda d, _i: _with_book_names(d[oid].to_dict()))
+        def build(data, _issues):
+            if oid not in data:
+                raise HTTPException(404, f"Opening {oid!r} nicht gefunden")
+            return _with_book_names(data[oid].to_dict())
+
+        return cached_json(("opening", oid), build)
 
     @app.get("/api/mixed")
     def mixed(opening: str | None = None, openings: str | None = None, variations: str | None = None):
