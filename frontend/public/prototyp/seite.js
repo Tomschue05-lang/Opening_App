@@ -7,6 +7,8 @@ import { Lernen } from './lernen.js';
 import { linie, strich, tief } from './designs.js';
 import { actions, evalBar, h, plans, sheet } from './teile.js';
 import { lade, worte, zuegeAus } from './laden.js';
+import { lerne } from './lektion.js';
+import { START, lektion } from './lektionen.js';
 
 const stage = document.getElementById('stage'), cache = new Map();
 const hol = (p) => { if (!cache.has(p)) cache.set(p, fetch('/api/' + p).then((r) => { if (!r.ok) throw Error(r.status); return r.json(); }).catch((e) => { cache.delete(p); throw e; })); return cache.get(p); };
@@ -93,7 +95,7 @@ function reihen(g, daten, { bau, zeig, los, raus }) {
   if (raus) roll.onpointerleave = () => { i = -1; raus(); };
   return { roll, zeilen, waehl, taste(k) { const n = { ArrowDown: i + 1, ArrowUp: i - 1 }[k]; if (n === undefined || !zeilen[n]) return false; zeilen[n].focus({ preventScroll: true }); zeilen[n].scrollIntoView({ block: 'nearest' }); return true; }, los: () => i >= 0 && los(daten[i]) };
 }
-const farbwahl = (jetzt = filter.side, tun = (k) => { filter.side = k; merken(); if (/^(#\/)?$/.test(location.hash)) route(); else location.hash = '#/'; }) => {
+const farbwahl = (jetzt = filter.side, tun = (k) => { filter.side = k; merken(); if (location.hash === '#/z/') route(); else location.hash = '#/z/'; }) => {
   const el = h('<div class="farbe" role="group" aria-label="Deine Farbe"></div>');
   for (const [k, t] of [['w', 'Weiß'], ['b', 'Schwarz']]) { const b = h(`<button aria-pressed="${jetzt === k}"><img src="pieces/${k}K.svg" alt=""><span>${t}</span></button>`); b.onclick = () => { for (const x of el.children) x.setAttribute('aria-pressed', x === b); tun(k); }; el.append(b); }
   return el;
@@ -103,6 +105,31 @@ const kopf = (titel, unter, ...rest) => { const e = h('<div class="wo"></div>');
 const unten = (...k) => { const e = h('<div class="acts"></div>'); e.append(...k.filter(Boolean)); return e; };
 
 const mitZahl = (t, n) => { const b = text('b', t); b.append(text('small', n)); return b; };
+
+/* ---------- Start: ein Opening wählen und losspielen ---------- */
+const SATZ = { 'caro-kann': 'Greif seine Mitte an und steh sicher', italian: 'Läufer und Springer schnell heraus', london: 'Immer derselbe Aufbau', scandinavian: 'Sofort in die Mitte schlagen', 'vienna-game': 'Ruhig aufbauen, später angreifen', french: 'Feste Bauern, dann Gegenangriff', scotch: 'Die Mitte früh öffnen', 'ruy-lopez': 'Druck von Anfang an' };
+const gelernt = () => { try { return JSON.parse(localStorage.getItem('linie-lernen')) ?? {}; } catch { return {}; } };
+async function anfang() {
+  const { openings } = await hol('openings'), da = START.map((id) => openings.find((o) => o.id === id)).filter(Boolean), stand = gelernt(), g = geruest();
+  g.el.classList.add('start');
+  let jetzt = da[0];
+  const los = knopf('Losspielen', () => (location.hash = '#/l/' + jetzt.id), 'pri');
+  const liste = reihen(g, da, {
+    bau: (o) => [stein(o.side), mitZahl(o.name, SATZ[o.id]), text('span', stand[o.id]?.length ? 'Begonnen' : '')],
+    zeig: (o, e) => { jetzt = o; const { c, m } = spiel(o.line.map((x) => x.san)); g.b.flip = o.side === 'b'; g.b.drawCoords(); g.b.set(c); g.zeig(c, m); g.faden(m.to, e); los.textContent = `${o.name.replace(/ (Defense|Game|System)$/, '')} ${stand[o.id]?.length ? 'weiterlernen' : 'lernen'}`; },
+    los: (o) => (location.hash = '#/l/' + o.id),
+  });
+  g.tools.append(kopf('Womit willst du spielen?', 'Du ziehst sofort. Zu jedem neuen Zug siehst du, welche Figur wohin geht.'), unten(los, knopf('Alle Openings', '#/z/')));
+  g.col.append(liste.roll);
+  const zuletzt = da.findIndex((o) => stand[o.id]?.length);
+  return { ...g, da: () => liste.waehl(Math.max(0, zuletzt)), taste: (k) => liste.taste(k) };
+}
+async function lernen(oid, vid) {
+  const o = await hol('openings/' + oid), fertig = vid ? [] : (gelernt()[oid] ?? []), lek = lektion(o, vid);
+  filter.side = o.side;
+  const start = lek.kapitel.findIndex((_, i) => !fertig.includes(i));
+  return lerne(o, lek, { zurueck: vid ? '#/o/' + oid : '#/', fertig, start: start < 0 ? lek.kapitel.length : start, merke: (l) => { if (vid) return; try { localStorage.setItem('linie-lernen', JSON.stringify({ ...gelernt(), [oid]: l })); } catch { /* ohne Speicher beginnt man beim nächsten Mal vorn */ } } });
+}
 
 /* ---------- Openings: der Baum ---------- */
 async function baum(weg) {
@@ -138,7 +165,7 @@ async function baum(weg) {
   function mal() {
     const { c, m } = spiel(pfad), os = unter(pfad), hier = os.filter((o) => o.line.length === pfad.length), zuege = c.moves({ verbose: true });
     const krumen = h('<p class="krumen"></p>');
-    [['Start', []], ...pfad.map((s, i) => [`${nr(i)}${de(s)}`, pfad.slice(0, i + 1)])].forEach(([t, p]) => { const a = text('a', t); a.href = p.length ? '#/z/' + p.join(',') : '#/'; krumen.append(a); });
+    [['Start', []], ...pfad.map((s, i) => [`${nr(i)}${de(s)}`, pfad.slice(0, i + 1)])].forEach(([t, p]) => { const a = text('a', t); a.href = p.length ? '#/z/' + p.join(',') : '#/z/'; krumen.append(a); });
     const links = h('<div></div>');
     links.append(...(pfad.length ? [krumen] : []), kopf((pfad.length && name(pfad, os)) || 'Openings', `${mehr(os.length, 'Opening', 'Openings')}, ${mehr(os.reduce((n, o) => n + o.variation_count, 0), 'Variation', 'Variationen')}`), farbwahl(), kurzliste(), hinweis);
     hinweis.textContent = '';
@@ -161,7 +188,7 @@ async function baum(weg) {
     const sq = g.b.feld(e), von = daten.findIndex((d) => d.z?.from === sq), i = von < 0 ? daten.findIndex((d) => d.z?.to === sq) : von;
     if (i >= 0) { liste.waehl(i); liste.zeilen[i].scrollIntoView({ block: 'nearest' }); }
   });
-  const zurueck = () => { location.hash = pfad.length > 1 ? '#/z/' + pfad.slice(0, -1).join(',') : '#/'; };
+  const zurueck = () => { location.hash = pfad.length > 1 ? '#/z/' + pfad.slice(0, -1).join(',') : '#/z/'; };
   mal();
   return { ...g, side: filter.side, weiter(p) { pfad = p; mal(); }, taste(k) { if (liste.taste(k)) return true; if (k === 'ArrowRight') return liste.los(), true; if ((k === 'ArrowLeft' || k === 'Escape') && pfad.length) return zurueck(), true; } };
 }
@@ -182,9 +209,9 @@ async function opening(id) {
   feld.oninput = () => { q = feld.value.toLowerCase(); mal(); };
   const offen = gelb.find((v) => !kann(id, v.id)), naechste = offen ?? gelb[0];
   const kann3 = gelb.filter((v) => kann(id, v.id)).length;
-  g.tools.append(h('<div></div>'), unten(knopf('Üben', () => starten(naechste), 'pri'), knopf('Gemischt', () => starten(gelb[Math.floor(Math.random() * gelb.length)])), knopf('Puzzles', () => { wahl.clear(); wahl.add(id); location.hash = '#/start/puzzle'; }), o.guide.length ? knopf('Konzepte und Pläne', `#/k/${id}`) : null, knopf('Gegen Maia', `#/maia/${id}`)));
+  g.tools.append(h('<div></div>'), unten(knopf('Lernen', `#/l/${id}`, 'pri'), knopf('Nächste Variation', () => starten(naechste)), knopf('Gemischt', () => starten(gelb[Math.floor(Math.random() * gelb.length)])), knopf('Puzzles', () => { wahl.clear(); wahl.add(id); location.hash = '#/start/puzzle'; }), o.guide.length ? knopf('Konzepte und Pläne', `#/k/${id}`) : null, knopf('Gegen Maia', `#/maia/${id}`)));
   const krumen = h('<p class="krumen"></p>');
-  [['Start', []], ...start.map((s, i) => [`${nr(i)}${de(s)}`, start.slice(0, i + 1)])].forEach(([t, p]) => { const a = text('a', t); a.href = p.length ? '#/z/' + p.join(',') : '#/'; krumen.append(a); });
+  [['Start', []], ...start.map((s, i) => [`${nr(i)}${de(s)}`, start.slice(0, i + 1)])].forEach(([t, p]) => { const a = text('a', t); a.href = p.length ? '#/z/' + p.join(',') : '#/z/'; krumen.append(a); });
   g.tools.firstChild.append(krumen, kopf(o.name, `Du spielst ${seite(o)}. ${kann3} von ${mehr(gelb.length, 'Variation', 'Variationen')} sicher.`), merk);
   function mal() {
     const da = gelb.filter((v) => passt(v, weg) && (!q || `${v.title} ${v.intro} ${v.book_name} ${zugfolge(v.moves.map((m) => m.san))}`.toLowerCase().includes(q)));
@@ -204,7 +231,7 @@ async function opening(id) {
     if (document.activeElement !== feld && q) feld.focus();
   }
   mal();
-  return { ...g, taste(k) { if (liste.taste(k)) return true; if ((k === 'ArrowLeft' || k === 'Escape') && weg.length) { weg = weg.slice(0, -1); mal(); return true; } if (k === 'ArrowLeft' || k === 'Escape') { location.hash = start.length > 1 ? '#/z/' + start.slice(0, -1).join(',') : '#/'; return true; } } };
+  return { ...g, taste(k) { if (liste.taste(k)) return true; if ((k === 'ArrowLeft' || k === 'Escape') && weg.length) { weg = weg.slice(0, -1); mal(); return true; } if (k === 'ArrowLeft' || k === 'Escape') { location.hash = start.length > 1 ? '#/z/' + start.slice(0, -1).join(',') : '#/z/'; return true; } } };
 }
 
 /* ---------- Training ---------- */
@@ -704,12 +731,13 @@ async function zeige(p) {
 }
 async function route() {
   const [, a = '', b = '', c = ''] = decodeURIComponent(location.hash || '#/').split('/');
-  const bereich = { '': 0, z: 0, o: 0, t: 0, k: 0, ueben: 1, start: 1, maia: 2, analyse: 2, insights: 3 }[a];
+  const bereich = { '': 0, l: 0, z: 0, o: 0, t: 0, k: 0, ueben: 1, start: 1, maia: 2, analyse: 2, insights: 3 }[a];
   document.querySelectorAll('.kopf nav a').forEach((x, i) => (i === bereich ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current')));
-  if ((a === '' || a === 'z') && live?.weiter && live.side === filter.side) return live.weiter(b ? b.split(',') : []);
+  if (a === 'z' && live?.weiter && live.side === filter.side) return live.weiter(b ? b.split(',') : []);
+  document.body.classList.toggle('lernt', a === 'l' || a === 't' || (a === 'start' && b === 'ueben'));
   if (a === 'start' && b === 'ueben') { const [o, v] = await zufall(); return void location.replace(`#/t/${o.id}/${v.id}`); }
   await zeige(
-    a === '' || a === 'z' ? baum(b ? b.split(',') : []) : a === 'o' ? opening(b) : a === 't' ? training(b, c) : a === 'a' ? training(b, c, true) : a === 'k' ? konzepte(b) : a === 'ueben' ? auswahl(b) : a === 'start' ? puzzle() : a === 'maia' ? maia(b) : a === 'analyse' ? analyse(b ? b.split(',') : []) : a === 'insights' ? (b === 'zeiten' ? zeiten() : b === 'uebung' ? uebung() : insights()) : Promise.reject(Error(a)),
+    a === '' ? anfang() : a === 'l' ? lernen(b, c) : a === 'z' ? baum(b ? b.split(',') : []) : a === 'o' ? opening(b) : a === 't' ? lernen(b, c) : a === 'a' ? training(b, c, true) : a === 'k' ? konzepte(b) : a === 'ueben' ? auswahl(b) : a === 'start' ? puzzle() : a === 'maia' ? maia(b) : a === 'analyse' ? analyse(b ? b.split(',') : []) : a === 'insights' ? (b === 'zeiten' ? zeiten() : b === 'uebung' ? uebung() : insights()) : Promise.reject(Error(a)),
   );
 }
 addEventListener('hashchange', route);
