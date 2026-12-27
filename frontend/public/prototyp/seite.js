@@ -1,4 +1,4 @@
-// Prototyp der ganzen App im Look „Linie“. Liest echte Daten über die API, schreibt nie.
+// Prototyp der ganzen App im Look „Linie“. Liest echte Daten über die API. Geschrieben wird nur auf Knopfdruck: Partien holen und analysieren (partien.js).
 // Regel für jede Seite: Das Brett steht in der Mitte still, links steht, wo du bist, rechts, wohin es geht.
 import { Chess } from './chess.js';
 import { Board, reduced, vorausZiele } from './brett.js';
@@ -9,6 +9,7 @@ import { actions, evalBar, h, plans, sheet } from './teile.js';
 import { lade, worte, zuegeAus } from './laden.js';
 import { lerne } from './lektion.js';
 import { START, lektion } from './lektionen.js';
+import { machPartien } from './partien.js';
 
 const stage = document.getElementById('stage'), cache = new Map();
 const hol = (p) => { if (!cache.has(p)) cache.set(p, fetch('/api/' + p).then((r) => { if (!r.ok) throw Error(r.status); return r.json(); }).catch((e) => { cache.delete(p); throw e; })); return cache.get(p); };
@@ -86,6 +87,7 @@ const farbwahl = (jetzt = filter.side, tun = (k) => { filter.side = k; merken();
   return el;
 };
 const reiter = (aktiv, liste) => { const el = h('<nav class="wahl" aria-label="Ansicht"></nav>'); for (const [t, u] of liste) { const a = text('a', t); a.href = u; if (u === aktiv) a.setAttribute('aria-current', 'page'); el.append(a); } return el; };
+const TOOLS = [['Partien', '#/partien'], ['Analyse', '#/analyse'], ['Gegen Maia', '#/maia']];
 const kopf = (titel, unter, ...rest) => { const e = h('<div class="wo"></div>'); e.append(text('h1', titel), text('p', unter), ...rest); return e; };
 const unten = (...k) => { const e = h('<div class="acts"></div>'); e.append(...k.filter(Boolean)); return e; };
 
@@ -482,7 +484,7 @@ async function maia(id) {
     r.oninput = () => { partie.staerke = +r.value; out.textContent = r.value; r.style.setProperty('--s', (r.value - 1100) / 800); };
     r.style.setProperty('--s', (partie.staerke - 1100) / 800);
     feld.replaceChildren(gruppe('Deine Seite', 'side', [['w', 'Weiß'], ['b', 'Schwarz']]), gruppe('Nach der Theorie weiterspielen', 'theorie', [[0, '0 Züge'], [3, '3 Züge'], [6, '6 Züge']]), s);
-    wer.replaceChildren(reiter('#/maia', [['Gegen Maia', '#/maia'], ['Analyse', '#/analyse']]), kopf('Gegen Maia', id ? openings.find((o) => o.id === id).name : 'Aus deinem Repertoire'), text('p', da?.available ? '' : 'Maia ist hier nicht installiert. Der Prototyp antwortet deshalb mit Zügen aus deinem Repertoire.', 'hinweis'));
+    wer.replaceChildren(reiter('#/maia', TOOLS), kopf('Gegen Maia', id ? openings.find((o) => o.id === id).name : 'Aus deinem Repertoire'), text('p', da?.available ? '' : 'Maia ist hier nicht installiert. Der Prototyp antwortet deshalb mit Zügen aus deinem Repertoire.', 'hinweis'));
     acts.replaceChildren(knopf('Partie starten', los, 'pri'));
   }
   async function los() {
@@ -531,7 +533,7 @@ async function analyse(weg) {
   const g = geruest({ zug: (m) => { zuege = [...zuege, m.san]; mal(); } });
   const info = h('<div></div>'), wert = h('<output class="wert"></output>'), roll = h('<div class="roll"></div>'), liste = h('<div class="roll zugliste lauf"></div>'), balken = h('<div class="ev"><i></i></div>');
   g.el.querySelector('.bw').append(balken);
-  info.append(reiter('#/analyse', [['Gegen Maia', '#/maia'], ['Analyse', '#/analyse']]), kopf('Analyse', 'Spiel Züge für beide Seiten'), liste);
+  info.append(reiter('#/analyse', TOOLS), kopf('Analyse', 'Spiel Züge für beide Seiten'), liste);
   g.tools.append(info, unten(knopf('Zug zurück', () => { zuege = zuege.slice(0, -1); mal(); }), knopf('Brett drehen', () => { g.b.flip = !g.b.flip; g.b.drawCoords(); g.b.set(g.b.chess); mal(); }), knopf('Neu', () => { zuege = []; mal(); })));
   g.col.append(wert, roll);
   const fmt = (l) => (l.matt ? `Matt in ${Math.abs(l.matt)}` : (l.cp > 0 ? '+' : l.cp < 0 ? '−' : '') + (Math.abs(l.cp) / 100).toFixed(1).replace('.', ','));
@@ -583,7 +585,7 @@ async function analyse(weg) {
 }
 
 /* ---------- Insights ---------- */
-const TABS = [['Openings', '#/insights'], ['Zeiten', '#/insights/zeiten'], ['Übung', '#/insights/uebung']];
+const TABS = [['Openings', '#/insights'], ['Fehler', '#/insights/fehler'], ['Zeiten', '#/insights/zeiten'], ['Übung', '#/insights/uebung']];
 async function insights() {
   const [d, { openings, names }] = await Promise.all([hol('insights/openings'), hol('openings')]);
   const g = geruest(), nach = Object.fromEntries(Object.entries(names).map(([k, v]) => [v, k.split(' ')]).reverse()), kurz = h('<div></div>'), t = d.total;
@@ -608,7 +610,7 @@ async function insights() {
   return { ...g, da: () => liste.waehl(0), taste: (k) => (liste.taste(k) ? true : k === 'ArrowRight' ? (liste.los(), true) : false) };
 }
 /** Eine Kurve, eine Farbe, eine Achse. Überfahren oder Pfeiltasten zeigen den Wert, darunter dieselben Zahlen als Tabelle. */
-function kurve(daten, { wert, max, min = 0, linie50, name, fmt, skala }) {
+function kurve(daten, { wert, max, min = 0, linie50, name, fmt, skala, los }) {
   const B = 1000, H = 300, el = h(`<figure class="kurve"><figcaption></figcaption><div class="plot" tabindex="0" role="img"><svg viewBox="0 0 ${B} ${H}" preserveAspectRatio="none" aria-hidden="true"></svg><i class="kreuz"></i><i class="punkt"></i></div><div class="achse"></div></figure>`);
   const [cap, plot, achse] = el.children, [svg, kreuz, punkt] = plot.children, X = (i) => ((i + 0.5) / daten.length) * B, Y = (v) => H - ((v - min) / (max - min)) * H;
   svg.innerHTML = `${linie50 !== undefined ? `<line class="basis" x1="0" x2="${B}" y1="${Y(linie50)}" y2="${Y(linie50)}"/>` : ''}<path class="wertlinie" pathLength="1" d="M${daten.map((d, i) => `${X(i).toFixed(1)} ${Y(wert(d)).toFixed(1)}`).join('L')}"/>`;
@@ -619,6 +621,8 @@ function kurve(daten, { wert, max, min = 0, linie50, name, fmt, skala }) {
   const zeig = (i) => { k = Math.max(0, Math.min(daten.length - 1, i)); const x = (X(k) / B) * 100 + '%'; kreuz.style.left = punkt.style.left = x; punkt.style.top = (Y(wert(daten[k])) / H) * 100 + '%'; cap.replaceChildren(text('b', name), text('span', `${daten[k].label}: ${fmt(daten[k])}`)); };
   plot.onpointermove = (e) => { const r = plot.getBoundingClientRect(); zeig(Math.floor(((e.clientX - r.left) / r.width) * daten.length)); };
   plot.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); e.stopPropagation(); zeig(k + d); } };
+  if (los) { plot.onclick = () => los(k); plot.classList.add('klick'); }
+  el.zeig = zeig;
   zeig(daten.reduce((a, d, i) => (wert(d) > wert(daten[a]) ? i : a), 0));
   return el;
 }
@@ -744,6 +748,8 @@ document.getElementById('repauf').onclick = repAuf;
 einst.querySelectorAll('[data-o]').forEach((c) => { c.onchange = () => { opts[c.dataset.o] = c.checked; live?.neu?.(); }; });
 einst.addEventListener('toggle', () => einst.querySelectorAll('[data-o]').forEach((c) => { c.checked = opts[c.dataset.o]; }));
 
+const { partien: partienliste, partie: rueckblick, nochmal, fehler } = machPartien({ cache, geruest, hol, knopf, kopf, kurve, mehr, proz, reihen, reiter, neu: () => route(), stein, text, unten, zahl, TABS, TOOLS });
+
 /* ---------- Wege ---------- */
 let live = null, lauf = 0;
 async function zeige(p) {
@@ -759,12 +765,12 @@ async function zeige(p) {
 }
 async function route() {
   const [, a = '', b = '', c = ''] = decodeURIComponent(location.hash || '#/').split('/');
-  const bereich = { '': 0, l: 0, z: 0, o: 0, t: 0, k: 0, ueben: 1, start: 1, maia: 2, analyse: 2, insights: 3 }[a];
+  const bereich = { '': 0, l: 0, z: 0, o: 0, t: 0, k: 0, ueben: 1, start: 1, maia: 2, analyse: 2, partien: 2, partie: 2, insights: 3 }[a];
   document.querySelectorAll('.kopf nav a').forEach((x, i) => (i === bereich ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current')));
   document.body.classList.toggle('lernt', a === 'l' || a === 't' || (a === 'start' && b === 'ueben'));
   if (a === 'start' && b === 'ueben') { const [o, v] = await zufall(); return void location.replace(`#/t/${o.id}/${v.id}`); }
   await zeige(
-    a === '' ? anfang() : a === 'l' ? lernen(b, c) : a === 'z' ? alleOpenings() : a === 'o' ? opening(b) : a === 't' ? lernen(b, c) : a === 'a' ? training(b, c, true) : a === 'k' ? konzepte(b) : a === 'ueben' ? auswahl(b) : a === 'start' ? puzzle() : a === 'maia' ? maia(b) : a === 'analyse' ? analyse(b ? b.split(',') : []) : a === 'insights' ? (b === 'zeiten' ? zeiten() : b === 'uebung' ? uebung() : insights()) : Promise.reject(Error(a)),
+    a === '' ? anfang() : a === 'l' ? lernen(b, c) : a === 'z' ? alleOpenings() : a === 'o' ? opening(b) : a === 't' ? lernen(b, c) : a === 'a' ? training(b, c, true) : a === 'k' ? konzepte(b) : a === 'ueben' ? auswahl(b) : a === 'start' ? puzzle() : a === 'maia' ? maia(b) : a === 'analyse' ? analyse(b ? b.split(',') : []) : a === 'partien' ? partienliste() : a === 'partie' ? (c === 'nochmal' ? nochmal(b) : rueckblick(b, c)) : a === 'insights' ? (b === 'zeiten' ? zeiten() : b === 'fehler' ? fehler() : b === 'uebung' ? uebung() : insights()) : Promise.reject(Error(a)),
   );
 }
 addEventListener('hashchange', route);

@@ -16,8 +16,10 @@ from typing import Any
 
 import duckdb
 
+from ..accuracy import game_accuracy, move_accuracy, win_percent
 from . import analysis as an
 from . import classify as cl
+from .db import Warehouse
 from .engine import Line
 from .queries import Filters, game_where
 
@@ -156,6 +158,34 @@ def _row(
     }
 
 
+def owns_game(wh: Warehouse, user_id: uuid.UUID, game_key: str) -> bool:
+    with wh.cursor() as cur:
+        sql = "SELECT 1 FROM fact_game WHERE user_id = ? AND game_key = ?"
+        return cur.execute(sql, [user_id, game_key]).fetchone() is not None
+
+
+def accuracy(moves: list[dict[str, Any]]) -> dict[str, float | None]:
+    """Genauigkeit je Farbe (Lichess-Formel) aus den bewerteten Zügen, Buchzüge zählen nicht."""
+    out: dict[str, float | None] = {}
+    for color in ("w", "b"):
+        accs = [
+            move_accuracy(m["win_before"], m["win_after"])
+            for m in moves
+            if m["color"] == color and m["win_before"] is not None and m["win_after"] is not None
+        ]
+        out[color] = round(game_accuracy(accs), 1) if accs else None
+    return out
+
+
+def _good_moves(lines: list[Line] | None, color: str) -> list[str]:
+    """Erste Züge der Linien, die weniger als eine Ungenauigkeit kosten: beim Nachspielen richtig."""
+    if not lines:
+        return []
+    sign = 1 if color == "w" else -1
+    wins = [win_percent(sign * line.white_cp()) for line in lines]
+    return [ln.best_move for ln, w in zip(lines, wins, strict=True) if ln.best_move and wins[0] - w < cl.INACCURACY]
+
+
 def game_classes(
     cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID, game_key: str, v1: str | None, v2: str | None
 ) -> dict[str, Any] | None:
@@ -168,7 +198,8 @@ def game_classes(
     if own is None:
         return None
     moves = cur.execute(
-        "SELECT ply, color, by_me, san, uci FROM fact_move WHERE user_id = ? AND game_key = ? ORDER BY ply",
+        "SELECT ply, color, by_me, san, uci, hash_before FROM fact_move "
+        "WHERE user_id = ? AND game_key = ? ORDER BY ply",
         [user_id, game_key],
     ).fetchall()
     marker = cur.execute(
@@ -191,11 +222,21 @@ def game_classes(
         by_ply = {c.ply: (c, versions.get(c.ply)) for c in classes}
     else:
         source = "none"
+    bad = {r[5] for r in moves if r[0] in by_ply and by_ply[r[0]][0].cls in cl.BAD}
+    lines = {**an.load_evals(cur, bad, v1), **an.load_evals(cur, bad, v2)} if v1 and v2 else {}
     out_moves = []
-    for ply, color, by_me, san, uci in moves:
+    for ply, color, by_me, san, uci, h in moves:
         c, ev = by_ply.get(ply, (None, None))
-        out_moves.append(_row(ply, color, by_me, san, uci, c, ev))
-    return {"game_key": game_key, "rule_version": cl.CLASSIFY_VERSION, "source": source, "moves": out_moves}
+        row = _row(ply, color, by_me, san, uci, c, ev)
+        row["good_moves"] = _good_moves(lines.get(h), color) if c and c.cls in cl.BAD else []
+        out_moves.append(row)
+    return {
+        "game_key": game_key,
+        "rule_version": cl.CLASSIFY_VERSION,
+        "source": source,
+        "accuracy": accuracy(out_moves),
+        "moves": out_moves,
+    }
 
 
 def counts(cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID, f: Filters) -> dict[str, Any]:

@@ -229,7 +229,9 @@ def games(cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID, f: Filters, limit:
     total = fetch_row(cur.execute(f"SELECT count(*) FROM v_game WHERE {where}", params))[0]  # noqa: S608
     rows = cur.execute(
         "SELECT game_key, end_local, color, opp_rating, my_rating, result, time_class, opening, "  # noqa: S608
-        f"book_exit_ply, url, platform, account FROM v_game WHERE {where} "
+        f"book_exit_ply, url, platform, account, EXISTS (SELECT 1 FROM fact_move_class_game c "
+        "WHERE c.user_id = v_game.user_id AND c.game_key = v_game.game_key) "
+        f"FROM v_game WHERE {where} "
         "ORDER BY end_time DESC, game_key LIMIT ? OFFSET ?",
         [*params, limit, offset],
     ).fetchall()
@@ -248,8 +250,9 @@ def games(cur: duckdb.DuckDBPyConnection, user_id: uuid.UUID, f: Filters, limit:
             "url": url,
             "platform": plat,
             "account": acc,
+            "analysed": done,
         }
-        for k, end, color, opp, my, result, tc, op, bx, url, plat, acc in rows
+        for k, end, color, opp, my, result, tc, op, bx, url, plat, acc, done in rows
     ]
     return {"total": total, "limit": limit, "offset": offset, "games": out}
 

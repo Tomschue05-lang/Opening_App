@@ -287,12 +287,12 @@ def test_worker_dedupe_and_passes(wh, q):
     finally:
         w.close()
     pos = all_positions(wh)
-    d1 = {h for (h, d), n in FakeEngine.calls.items() if d == 12}
+    d1 = {h for (h, d), n in FakeEngine.calls.items() if d == 14}
     mated = chess.Board("r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 4")
     assert d1 == pos - {chess.polyglot.zobrist_hash(mated)}  # Matt rechnet keine Engine
     assert all(n == 1 for n in FakeEngine.calls.values())  # keine Stellung doppelt
     v1, v2 = FAKE.version(*an.PASS1), FAKE.version(*an.PASS2)
-    assert v1 == "sf0-native-d12-mpv2-f1" and v2 == "sf0-native-d18-mpv3-f1"
+    assert v1 == "sf0-native-d14-mpv2-f1" and v2 == "sf0-native-d20-mpv3-f1"
     n1 = rows(wh, "SELECT count(DISTINCT position_hash) FROM fact_eval WHERE engine_version = ?", v1)[0][0]
     assert n1 == len(pos)
     assert rows(wh, "SELECT max(multipv) FROM fact_eval WHERE engine_version = ?", v1)[0][0] == 2
@@ -300,7 +300,7 @@ def test_worker_dedupe_and_passes(wh, q):
     marks = rows(wh, "SELECT pass, count(*) FROM fact_analysis_game GROUP BY pass ORDER BY pass")
     assert marks == [(1, 4), (2, 4)]
     crit = rows(wh, "SELECT count(DISTINCT position_hash) FROM fact_eval WHERE engine_version = ?", v2)[0][0]
-    assert crit == len({h for (h, d) in FakeEngine.calls if d == 18}) and crit > 0
+    assert crit == len({h for (h, d) in FakeEngine.calls if d == 20}) and crit > 0
     assert rows(wh, "SELECT max(multipv) FROM fact_eval WHERE engine_version = ?", v2)[0][0] == 3
     # Matt: Endstellung ohne Engine, mate = 0, cp +10000 (Weiß hat gewonnen)
     mate = rows(wh, "SELECT cp, mate, best_move, depth FROM fact_eval WHERE mate = 0")
@@ -425,7 +425,7 @@ def test_status_and_eta(wh, q):
     st = an.status(wh, uid(), "all", FAKE, None, 2)
     assert st["state"] == "idle" and st["games"] == {"total": 4, "pass1": 0, "pass2": 0, "analysed": 0}
     assert st["positions"]["total"] > 0 and st["positions"]["evaluated"] == 0 and st["eta_seconds"] > 0
-    assert st["engine"]["versions"]["pass1"] == "sf0-native-d12-mpv2-f1"
+    assert st["engine"]["versions"]["pass1"] == "sf0-native-d14-mpv2-f1"
     q.enqueue(an.JOB_KIND, str(uid()), {"scope": "all"})
     w = worker(wh, q)
     w.run()
@@ -506,6 +506,58 @@ def test_worker_off(client, monkeypatch):
     assert client.post("/api/analysis/start").status_code == 202
     st = client.get("/api/analysis/status").json()
     assert st["state"] == "queued" and not st["worker"]["running"]
+
+
+def test_api_stop_and_continue(client, q, monkeypatch):
+    """Anhalten beendet auch einen laufenden Auftrag; ein neuer Start macht weiter."""
+    monkeypatch.setenv(analysis_api.WORKER_ENV, "off")
+    client.post("/api/analysis/start", json={"scope": "all"})
+    job = q.claim("rechner:1:1", (an.JOB_KIND,))
+    st = client.post("/api/analysis/stop").json()
+    assert st["state"] == "failed" and st["job"]["error"] == jobs.CANCELLED
+    assert not q.heartbeat(job.id, "rechner:1:1")  # der Worker verwirft sein Paket
+    assert not q.requeue(job.id, "rechner:1:1")
+    monkeypatch.delenv(analysis_api.WORKER_ENV)
+    client.post("/api/analysis/start")
+    assert wait_done(client)["games"]["analysed"] == 4
+
+
+def test_api_status_scope(client):
+    assert client.get("/api/analysis/status?scope=all").json()["scope"] == "all"
+    assert client.get("/api/analysis/status").json()["scope"] == "latest500"  # nichts gespeichert
+
+
+def test_api_single_game(client, wh):
+    """Eine Partie sofort: nur sie wird gerechnet, mit Klassen und Genauigkeit beider Seiten."""
+    key = rows(wh, "SELECT game_key FROM fact_game ORDER BY end_time DESC LIMIT 1")[0][0]
+    url = f"/api/analysis/game/{key}"
+    assert client.get(url + "/moves").json()["state"] is None
+    assert client.post(url).status_code == 202
+    end = time.monotonic() + 20
+    while (res := client.get(url + "/moves").json())["state"] != "done" and time.monotonic() < end:
+        time.sleep(0.05)
+    assert res["state"] == "done" and res["source"] == "stored" and set(res["accuracy"]) == {"w", "b"}
+    assert rows(wh, "SELECT DISTINCT game_key FROM fact_analysis_game") == [(key,)]
+    assert client.get("/api/analysis/status").json()["state"] == "idle"  # der große Lauf hat nicht begonnen
+    assert client.post("/api/analysis/game/gibtsnicht").status_code == 404
+
+
+def test_runner_picks_up_job_while_stopping(client, monkeypatch):
+    """Ein Auftrag, der kommt, während der Thread gerade endet, bleibt nicht liegen."""
+    closing, go = threading.Event(), threading.Event()
+    orig = an.AnalysisWorker.close
+
+    def slow(self):
+        orig(self)
+        closing.set()
+        go.wait(10)
+
+    monkeypatch.setattr(an.AnalysisWorker, "close", slow)
+    client.post("/api/analysis/start", json={"scope": "latest500"})
+    assert closing.wait(20)
+    client.post("/api/analysis/start", json={"scope": "all"})
+    go.set()
+    assert wait_done(client)["state"] == "done"
 
 
 def test_resume_on_startup(wh, q):
@@ -621,7 +673,21 @@ def test_engine_detect_env(monkeypatch, tmp_path):
     spec = eng.detect()
     assert spec.kind == "wasm" and spec.version(12, 2) == "sf19lite-d12-mpv2-f1"
     assert spec.version(18, 3) == "sf19lite-d18-mpv3-f1" and spec.cwd == str(tmp_path)
-    assert 1 <= eng.default_processes() <= 8
+    assert 1 <= eng.default_processes() <= 3
+
+
+def test_engine_never_hangs():
+    """Matt in 1 mit MultiPV 3 erreicht Tiefe 20 nie: Ohne Knotengrenze stünde der ganze Lauf still."""
+    try:
+        spec = eng.detect()
+    except eng.EngineUnavailable:
+        pytest.skip("keine Engine gefunden")
+    e = spec.start()
+    try:
+        lines = e.analyse("1n2kb1r/p4ppp/4q3/4p1B1/4P3/8/PPP2PPP/2KR4 w k - 0 17", 20, 3)
+    finally:
+        e.close()
+    assert lines[0].mate == 1 and lines[0].best_move == "d1d8" and len(lines) == 3
 
 
 def test_terminal_lines():

@@ -4,6 +4,8 @@
   aktive Engine, Zustand des Jobs.
 - ``POST /api/analysis/start`` (Body ``{"scope": "latest500" | "all"}``, optional): Umfang speichern, Job anlegen
   (einer je Nutzer), Worker starten. 202 mit dem Status.
+- ``POST /api/analysis/stop``: den Lauf über alle Partien anhalten; ``start`` macht dort weiter.
+- ``POST /api/analysis/game/{game_key}``: eine Partie sofort rechnen, vor dem großen Lauf.
 - ``GET  /api/analysis/game/{game_key}/moves``: Zugklasse je Halbzug einer eigenen Partie (L5); fremde oder
   unbekannte Partien 404. Gespeichert vom Worker, sonst beim Abruf aus ``fact_eval`` gerechnet (``source``).
   Je Halbzug zusätzlich ``tactics``: Taktik-Motive (L6), die der Zug verpasst oder zugelassen hat
@@ -19,6 +21,7 @@ als eigener Prozess rechnet).
 
 from __future__ import annotations
 
+import hashlib
 import logging
 import os
 import threading
@@ -67,6 +70,7 @@ class _Runner:
         self.stop = threading.Event()
         self.worker: an.AnalysisWorker | None = None
         self.error: str | None = None
+        self.again = False  # neuer Auftrag, während der Thread gerade endet
 
     def running(self) -> bool:
         return self.thread is not None and self.thread.is_alive()
@@ -77,6 +81,7 @@ class _Runner:
             return False
         with self.lock:
             if self.running():
+                self.again = True
                 return True
             self.stop.clear()
             self.thread = threading.Thread(target=self._loop, daemon=True, name="analysis-worker")
@@ -84,6 +89,15 @@ class _Runner:
             return True
 
     def _loop(self) -> None:
+        while True:
+            self._work()
+            with self.lock:
+                if not self.again or self.stop.is_set():
+                    self.thread = None
+                    return
+                self.again = False
+
+    def _work(self) -> None:
         worker = None
         try:
             spec, factory = engine_provider()
@@ -145,7 +159,7 @@ def shutdown() -> None:
 # ───────── Endpunkte
 
 
-def _status(user: User) -> dict[str, Any]:
+def _status(user: User, scope: str | None = None) -> dict[str, Any]:
     spec = None
     err = None
     try:
@@ -160,7 +174,7 @@ def _status(user: User) -> dict[str, Any]:
         out = an.status(
             get_warehouse(),
             user.user_id,
-            an.get_scope(user.user_id),
+            scope or an.get_scope(user.user_id),
             spec,
             job,
             processes,
@@ -182,8 +196,8 @@ def _status(user: User) -> dict[str, Any]:
 
 
 @router.get("/status")
-def analysis_status(user: CurrentUser) -> dict[str, Any]:
-    return _status(user)
+def analysis_status(user: CurrentUser, scope: Literal["latest500", "all"] | None = None) -> dict[str, Any]:
+    return _status(user, scope)
 
 
 @router.post("/start", status_code=202)
@@ -198,6 +212,36 @@ def analysis_start(user: CurrentUser, req: Annotated[StartRequest | None, Body()
     jobs_mod.get_queue().enqueue(an.JOB_KIND, str(user.user_id), {"scope": scope})
     runner.ensure()
     return _status(user)
+
+
+@router.post("/stop")
+def analysis_stop(user: CurrentUser) -> dict[str, Any]:
+    jobs_mod.get_queue().cancel(an.JOB_KIND, str(user.user_id))
+    return _status(user)
+
+
+@router.post("/game/{game_key:path}", status_code=202)
+def analysis_game_start(user: CurrentUser, game_key: Annotated[str, Path(min_length=1, max_length=200)]) -> dict:
+    try:
+        engine_provider()
+    except eng_mod.EngineUnavailable as e:
+        raise public_errors.engine_fail(e) from e
+    wh = get_warehouse()
+    try:
+        if not wh.path.exists() or not mc.owns_game(wh, user.user_id, game_key):
+            raise HTTPException(404, "Partie nicht gefunden")
+    except WarehouseError as e:
+        raise public_errors.warehouse_fail(e) from e
+    job, _ = jobs_mod.get_queue().enqueue(
+        an.JOB_KIND, str(user.user_id), {"game": game_key}, key=_job_key(game_key), priority=10
+    )
+    runner.ensure()
+    return {"state": job.status}
+
+
+def _job_key(game_key: str) -> str:
+    """Schlüssel des Jobs einer Partie; gekürzt, weil ``jobs.key`` 120 Zeichen fasst und Partie-IDs bis 200."""
+    return hashlib.sha256(game_key.encode()).hexdigest()
 
 
 @router.post("/contrib")
@@ -218,6 +262,8 @@ async def analysis_contrib(req: ContribRequest, user: CurrentUser) -> dict[str, 
 def analysis_game_moves(
     user: CurrentUser, game_key: Annotated[str, Path(min_length=1, max_length=200)]
 ) -> dict[str, Any]:
+    # vor den Klassen lesen: „done“ heißt dann sicher, dass die Klassen unten schon die fertigen sind
+    job = jobs_mod.get_queue().latest(an.JOB_KIND, str(user.user_id), _job_key(game_key))
     v1 = v2 = None
     try:
         spec, _ = engine_provider()
@@ -240,4 +286,5 @@ def analysis_game_moves(
         raise public_errors.warehouse_fail(e) from e
     if res is None:
         raise HTTPException(404, "Partie nicht gefunden")
+    res["state"] = job.status if job else None  # Stand der Sofort-Analyse dieser Partie
     return res

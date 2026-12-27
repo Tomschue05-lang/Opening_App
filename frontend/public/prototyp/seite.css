@@ -74,3 +74,20 @@ dialog::backdrop { background: rgb(17 18 20 / 0.76); } dialog[open] { animation:
 }
 @media (prefers-reduced-motion: reduce) { .kopf nav a::after, .lesen section, button.eintrag .stand { transition: none; } .um i, #einst:popover-open, dialog[open] { animation: none; } }
 .plans [aria-pressed='true'] .stein { border-color: #111214; }
+
+/* Partien: Zeichen je Zugklasse. Weiß gefüllt = stark, Umriss = in Ordnung, Rot = Fehler */
+.zg { display: inline-grid; place-items: center; flex: none; width: 24px; height: 20px; font-style: normal; font-weight: 700; font-size: 13px; line-height: 1; border: 1px solid #6b717a; color: var(--ink); background: var(--bg); }
+.zg.top { background: var(--ink); border-color: var(--ink); color: var(--on); } .zg.naja { border-color: var(--bad); color: var(--bad); } .zg.schlecht { background: var(--bad); border-color: var(--bad); color: #111214; }
+.marke { pointer-events: none; width: 12.5%; height: 12.5%; right: auto !important; bottom: auto !important; } .marke .zg { position: absolute; right: -8px; top: -8px; width: 32px; height: 28px; font-size: 17px; box-shadow: 0 0 0 2px var(--bg); }
+.score { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; } .score p { grid-column: 1 / -1; margin-bottom: -10px; color: var(--mute); } .score output { display: block; font-size: 38px; line-height: 44px; font-weight: 600; }
+.klassen { margin-top: 10px; font-size: 16px; } .klassen caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .klassen :is(th, td) { padding: 4px 0; line-height: 20px; border: 0; } .klassen th { color: var(--ink); font-size: 16px; } .klassen th .zg { margin-right: 10px; } .klassen td { width: 58px; font-variant-numeric: tabular-nums; } .klassen .leer { opacity: 0.55; }
+.satz { min-height: 66px; } .satz strong { display: block; font-size: 24px; line-height: 32px; font-weight: 600; } .satz.bad strong { color: var(--bad); } .satz span { color: var(--mute); }
+.graf .kurve figcaption { font-size: 16px; padding-bottom: 20px; } .graf .kurve figcaption b { font-weight: 400; color: var(--mute); } .graf .plot { height: 120px; margin-left: 52px; } .graf .skala { left: -52px; transform: translateY(-50%); } .graf figcaption span { white-space: nowrap; } .graf .achse { display: none; } .plot.klick { cursor: pointer; }
+.zuege-paar { position: relative; margin-top: 18px; display: grid; grid-template-columns: 40px 1fr 1fr; align-content: start; align-items: center; } .zuege-paar > span { color: var(--mute); font-size: 15px; } .zuege-paar button { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 34px; padding: 0 10px; border: 0; background: none; text-align: left; } .zuege-paar [aria-current] { background: var(--raise); font-weight: 650; } .zuege-paar :focus-visible { outline-offset: -2px; } @media (hover: hover) { .zuege-paar button:hover { background: var(--raise); } }
+.schalter { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 12px; } .schalter .btn { grid-column: auto !important; }
+.lauf-kasten { width: 100%; max-width: 320px; margin-top: 22px; } .lauf-kasten .stand { margin-top: 8px; } .lauf-kasten .hinweis { margin-top: 10px; font-size: 16px; line-height: 22px; } .lauf-kasten .btn { margin-top: 14px; }
+.hol-kasten { width: 240px; display: grid; gap: 10px; } .hol-kasten .btn, .lauf-kasten .btn { width: 240px; } .roll > .btn { margin: 14px 12px; } .orte { margin-top: 22px; } .orte + .dahinter { margin-top: 4px; }
+.ort .tools .wahl { grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(86px, 1fr)); gap: 6px; } .ort .tools .wahl > * { padding: 0; }
+.ort .tools .wahl:has(:nth-child(4)) { grid-template-columns: 1fr 1fr; }
+@media (min-width: 861px) { .ort:has(.bw .ev) .tools { padding-right: 40px; } }
+@media (max-width: 860px) { .marke .zg { right: -5px; top: -6px; width: 20px; height: 18px; font-size: 12px; } .zuege-paar { max-height: 300px !important; overflow: auto !important; } .satz { min-height: 0; padding-bottom: 12px; } .lauf-kasten, .hol-kasten { max-width: none; } }

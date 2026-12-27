@@ -12,7 +12,17 @@ from typing import Annotated, Literal
 from fastapi import APIRouter, Depends, HTTPException, Path, Query
 
 from . import public_errors
-from .warehouse import WarehouseLocked, endgames, get_warehouse, move_classes, queries, structure, tactic_facts, users
+from .warehouse import (
+    WarehouseLocked,
+    endgames,
+    get_warehouse,
+    mistakes,
+    move_classes,
+    queries,
+    structure,
+    tactic_facts,
+    users,
+)
 
 router = APIRouter(prefix="/api/insights", tags=["insights"])
 
@@ -108,6 +118,16 @@ def get_move_classes(
             "opponent": dict(empty),
         }
     return {"filters": f.as_json(), **res}
+
+
+@router.get("/mistakes")
+def get_mistakes(
+    f: Annotated[queries.Filters, Depends(filters)],
+    user: Annotated[users.User, Depends(users.current_user)],
+):
+    """Eigene Fehler je Phase und in Zeitnot, übersehene Taktik, verschenkte Gewinnstellungen, je mit Stellen."""
+    res = _run(lambda cur, uid: mistakes.overview(cur, uid, f), f, user)
+    return {"filters": f.as_json(), **(res or {"games": 0})}
 
 
 @router.get("/tactics")

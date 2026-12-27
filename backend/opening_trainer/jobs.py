@@ -59,6 +59,7 @@ URL_ENV = "OPENING_TRAINER_JOBS_URL"
 FILE_NAME = "jobs.sqlite"
 DEFAULT_LEASE_S = 120
 DEFAULT_MAX_ATTEMPTS = 5
+CANCELLED = "abgebrochen"  # ``error`` eines angehaltenen Jobs
 STATUSES = ("queued", "running", "done", "failed")
 
 metadata = MetaData()
@@ -450,13 +451,21 @@ class JobQueue:
         return True
 
     def cancel(self, kind: str, user_id: str, key: str = "") -> int:
-        """Wartende Jobs entfernen (laufende enden beim nächsten Heartbeat nicht, sie laufen ihren Teil zu Ende)."""
+        """Wartende und laufende Jobs beenden. Ein laufender merkt es beim Heartbeat und verwirft sein Paket."""
         now = utcnow()
         with self._tx() as con:
             return con.execute(
                 update(jobs)
-                .where(jobs.c.kind == kind, jobs.c.user_id == user_id, jobs.c.key == key, jobs.c.status == "queued")
-                .values(status="failed", error="abgebrochen", updated_at=now, finished_at=now)
+                .where(jobs.c.kind == kind, jobs.c.user_id == user_id, jobs.c.key == key)
+                .where(jobs.c.status.in_(("queued", "running")))
+                .values(
+                    status="failed",
+                    error=CANCELLED,
+                    owner=None,
+                    lease_until=None,
+                    updated_at=now,
+                    finished_at=now,
+                )
             ).rowcount
 
     def purge(self, older_than: timedelta = timedelta(days=30)) -> int:

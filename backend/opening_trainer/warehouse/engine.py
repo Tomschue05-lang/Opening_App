@@ -5,7 +5,8 @@
 - **Fallback:** dieselbe WASM-Datei wie im Browser (``stockfish-19-lite-single``) über Node, gefunden wie in
   ``accuracy.find_engine``. Langsamer und anderes Netz, deshalb eigene Version (nie mit nativen Werten mischen).
 - **Reproduzierbar:** je Prozess ``Threads = 1``, ``Hash = 32`` MB, ``ucinewgame`` vor jeder Stellung, keine
-  Zeitgrenze (sonst ist „nur ein Zug hält“ nicht erkennbar). Parallelität über mehrere Prozesse (Kerne − 2).
+  Zeitgrenze (sonst ist „nur ein Zug hält“ nicht erkennbar), aber höchstens
+  ``MAX_NODES`` Knoten. Parallelität über mehrere Prozesse (Kerne − 2).
 - **Version** für ``fact_eval.engine_version``: ``sf<Version>-native-d<Tiefe>-mpv<MultiPV>-f1`` bzw.
   ``sf<Version>lite-d<Tiefe>-mpv<MultiPV>-f1`` (WASM). ``f1`` = Stand dieses Moduls; ändert sich etwas am Aufruf,
   hochzählen.
@@ -31,6 +32,9 @@ log = logging.getLogger(__name__)
 
 STOCKFISH_ENV = "OPENING_TRAINER_STOCKFISH"
 HASH_MB = 32
+# Obergrenze je Stellung: Manche (z. B. Matt in 1 mit MultiPV 3) erreichen Tiefe 20 sonst nie und hielten den
+# ganzen Lauf auf. Knoten statt Zeit, damit das Ergebnis reproduzierbar bleibt; rund 15 s auf einem i7-8550U.
+MAX_NODES = 6_000_000
 FORMULA = "f1"
 MATE_CP = 10000  # wie accuracy.cp_from_score
 
@@ -120,7 +124,8 @@ class UciEngine:
         if term is not None:
             return term
         # game=object(): neues Spiel je Stellung -> ucinewgame (Hash leer, Ergebnis unabhängig von der Reihenfolge)
-        infos = self.engine.analyse(board, chess.engine.Limit(depth=depth), multipv=multipv, game=object())
+        limit = chess.engine.Limit(depth=depth, nodes=MAX_NODES)
+        infos = self.engine.analyse(board, limit, multipv=multipv, game=object())
         out = []
         for i, info in enumerate(infos, start=1):
             score = info.get("score")
@@ -200,5 +205,6 @@ def detect() -> EngineSpec:
 
 
 def default_processes() -> int:
-    """Kerne − 2, mindestens 1, höchstens 8 (P12: mehr bringt kaum etwas)."""
-    return max(1, min(8, (os.cpu_count() or 2) - 2))
+    """Kerne − 2, mindestens 1, höchstens 3: Der Lauf dauert Tage, daneben muss ein Laptop benutzbar bleiben.
+    Mehr geht mit ``trainer analyse run --jobs``."""
+    return max(1, min(3, (os.cpu_count() or 2) - 2))

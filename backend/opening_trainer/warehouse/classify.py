@@ -59,6 +59,8 @@ CLASSES = (
     "missed",
 )
 
+BAD = ("mistake", "blunder", "missed")  # daraus lernt man: Nachspielen und Insights „Fehler“
+
 # Schwellen in Prozentpunkten Gewinnchance (0–100). Begründung: docs/spikes/l5-zugklassen.md
 BEST_TIE = 0.5  # gleichwertige Linie zählt als bester Zug
 EXCELLENT = 2.0  # wie I9 (kindFromLoss: unter 2 noch „bester“)

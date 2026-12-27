@@ -52,12 +52,15 @@ from .passes import EnginelessPass, Pass, engineless_passes
 log = logging.getLogger(__name__)
 
 JOB_KIND = "analysis"
-PASS1 = (12, 2)  # Tiefe, MultiPV
-PASS2 = (18, 3)
+# Tiefe, MultiPV. Gemessen am 28.12.2026 (i7-8550U, 3 Prozesse, WASM): d14 7,6/s, d20 0,4/s, also knapp zwei Tage
+# für 4.270 Partien; d22 bräuchte über eine Woche.
+PASS1 = (14, 2)
+PASS2 = (20, 3)
 SCOPES: dict[str, int | None] = {"latest500": 500, "all": None}
 DEFAULT_SCOPE = "latest500"
 SETTING_KEY = "analysis_scope"
-CHUNK_GAMES = {1: 25, 2: 10}
+# je Paket etwa eine Minute: So lange wartet eine einzeln angeklickte Partie
+CHUNK_GAMES = {1: 4, 2: 2}
 CLASSIFY_CHUNK = 200  # Partien je Paket „nur Zugklassen neu“ (L5, ohne Engine)
 LEASE_S = 300
 HEARTBEAT_S = 20.0
@@ -67,8 +70,9 @@ CRIT_JUMP = 10.0  # Prozentpunkte Gewinnchance (Sicht des Ziehenden) zwischen vo
 ONLY_MOVE_GAP = 10.0  # bester gegen zweitbesten Zug, Prozentpunkte
 SAC_DROP = 2  # Materialbilanz des Ziehenden sinkt nach 2 Halbzügen um mindestens so viel
 
-# Schätzwerte für die Restzeit, bis eigene Messungen da sind (P12, je Prozess; Effizienz weiterer Prozesse ~1/3)
-DEFAULT_RATE = {("native", 1): 55.0, ("native", 2): 1 / 0.75, ("wasm", 1): 42.0, ("wasm", 2): 1 / 1.3}
+# Schätzwerte für die Restzeit, bis eigene Messungen da sind (WASM gemessen, nativ nach P12 geschätzt; je
+# Prozess; Effizienz weiterer Prozesse ~1/3)
+DEFAULT_RATE = {("native", 1): 6.0, ("native", 2): 0.4, ("wasm", 1): 4.5, ("wasm", 2): 0.26}
 DEFAULT_CRITICAL_SHARE = 0.2
 
 
@@ -479,7 +483,7 @@ class AnalysisWorker:
         if job is None:
             return None
         try:
-            res = self._chunk(job)
+            res = self._single(job) if job.payload.get("game") else self._chunk(job)
         except LostLease:
             log.warning("Analyse-Job %s: Lease verloren, Paket verworfen", job.id)
             return ChunkResult(job.user_id, 0, 0, 0, 0, 0.0, True)
@@ -533,12 +537,13 @@ class AnalysisWorker:
                 pass_no, games = p.pass_no, p.pending_games(cur, uid, limit, self.v1, self.v2, CLASSIFY_CHUNK)
                 if games:
                     break
-            if not games:
-                pass_no = Pass.ENGINE_FAST
-                games = pending_games(cur, uid, limit, 1, self.v1, n=CHUNK_GAMES[1])
+            # Angefangene Partien zuerst fertig rechnen: So sind die neuesten nach Minuten da statt erst am Ende
             if not games:
                 pass_no = Pass.ENGINE_DEEP
                 games = pending_games(cur, uid, limit, 2, self.v2, need_version=self.v1, n=CHUNK_GAMES[2])
+            if not games:
+                pass_no = Pass.ENGINE_FAST
+                games = pending_games(cur, uid, limit, 1, self.v1, n=CHUNK_GAMES[1])
             if not games:  # zuletzt die Auswertungen ohne Engine, die auf den Engine-Durchgängen aufbauen
                 for p in (p for p in passes if not p.before_engine):
                     pass_no, games = p.pass_no, p.pending_games(cur, uid, limit, self.v1, self.v2, CLASSIFY_CHUNK)
@@ -567,6 +572,25 @@ class AnalysisWorker:
         res = ChunkResult(job.user_id, pass_no, len(games), positions, computed, took, more)
         self.current = res
         return res
+
+    def _single(self, job: jobs_mod.Job) -> ChunkResult:
+        """Eine angeklickte Partie: erst schnell (sofort sichtbar), im nächsten Paket genau."""
+        uid, game = uuid.UUID(job.user_id), str(job.payload["game"])
+        with self.wh.cursor() as cur:
+            done = {
+                r[0]
+                for r in cur.execute(
+                    "SELECT pass FROM fact_analysis_game WHERE user_id = ? AND game_key = ? "
+                    "AND ((pass = 1 AND engine_version = ?) OR (pass = 2 AND engine_version = ?))",
+                    [uid, game, self.v1, self.v2],
+                ).fetchall()
+            }
+        if 2 in done:
+            return ChunkResult(job.user_id, 0, 0, 0, 0, 0.0, False)
+        pass_no = Pass.ENGINE_DEEP if 1 in done else Pass.ENGINE_FAST
+        t0 = time.monotonic()
+        positions, computed = (self._pass2 if 1 in done else self._pass1)(uid, [game], job.id)
+        return ChunkResult(job.user_id, pass_no, 1, positions, computed, time.monotonic() - t0, 1 not in done)
 
     def _compute(
         self, items: dict[int, str], version: str, depth: int, multipv: int, job_id: int
