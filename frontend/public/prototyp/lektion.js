@@ -21,13 +21,15 @@ export function runde(eigene, kennt) {
   return { bis: block.at(-1), neu: block };
 }
 
-export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 0 }) {
+export function lerne(o, lek, { zurueck, fertig = [], merke = () => {} }) {
   const ich = lek.side, el = h(`<section class="v linie lek"><div class="tools"><a class="btn" href="${zurueck}">Beenden</a><ol class="kap"></ol></div><div class="bw"></div><div class="col"><div class="say" role="status"><strong></strong><span></span><div class="tun"></div></div></div></section>`);
   const q = (s) => el.querySelector(s), say = q('.say'), tun = q('.tun'), kette = h('<ol class="kette" aria-label="Deine Züge"></ol>');
   const be = document.createElement('div');
   q('.bw').append(kette, be);
+  // Kapitel, Partie, dann die Linien zum Vertiefen: So behalten gespeicherte Nummern ihre Bedeutung.
+  const PARTIE = lek.kapitel.length, alle = [...lek.kapitel, { titel: 'Partie', merk: '', wege: [], w: {} }, ...(lek.vertiefen ?? [])];
   const da = new Set(fertig), wissen = new Map(); // Stellung → wie oft ohne Hilfe richtig
-  let c = new Chess(), kap = start, soll = null, frei = null, frage = null, frageZiel = null, los = null, denkt = false, lauf = 0, weg = [], letzter = null, taste = null;
+  let c = new Chess(), kap = alle.findIndex((_, i) => !da.has(i)), soll = null, frei = null, frage = null, frageZiel = null, los = null, denkt = false, lauf = 0, weg = [], letzter = null, taste = null;
   // Überlegt der Gegner, zieht man voraus. Jede andere Pause endet, sobald man das Brett anfasst.
   const b = new Board(be, { grab: () => { if (!denkt) eile(); }, tryMove: ziehe });
   b.flip = ich === 'b';
@@ -52,15 +54,25 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 
   };
   const knopf = (t, f, pri) => { const x = h(`<button class="btn${pri ? ' pri' : ''}"></button>`); x.textContent = t; x.onclick = f; return x; };
   const zeigs = () => knopf('Zeig’s mir', () => hilf());
-  const liste = () => q('.kap').replaceChildren(...[...lek.kapitel, { titel: 'Partie', merk: '' }].map((k, i) => {
+  const eintrag = (k, i, nr = i + 1) => {
     const e = h('<li><button><b></b><span></span></button></li>'), k0 = e.firstChild;
-    k0.firstChild.textContent = i + 1; k0.lastChild.textContent = da.has(i) && k.merk ? k.merk : k.titel;
+    k0.firstChild.textContent = nr; k0.lastChild.textContent = da.has(i) && k.merk && i < PARTIE ? k.merk : k.titel;
     if (k.name) { const n = document.createElement('small'); n.textContent = k.name; k0.lastChild.append(n); }
-    e.className = i === kap ? 'now' : da.has(i) ? 'done' : '';
+    e.className = [i === kap ? 'now' : da.has(i) ? 'done' : '', i > PARTIE ? 'tief' : '', (k.zu ?? i) === (alle[kap].zu ?? kap) ? 'nah' : ''].join(' ').trim();
     if (i === kap) k0.setAttribute('aria-current', 'step');
     k0.onclick = () => beginne(i);
     return e;
-  }));
+  };
+  /** Linien stehen unter ihrem Kapitel, sobald es sitzt. */
+  const liste = () => {
+    const l = alle.slice(0, PARTIE + 1).flatMap((k, i) => [eintrag(k, i), ...alle.map((x, j) => [x, j]).filter(([x, j]) => x.zu === i && (da.has(i) || j === kap)).map(([x, j], n) => eintrag(x, j, 'abcdefgh'[n]))]);
+    if (lek.vertiefen && !lek.vertiefen.some((x) => da.has(x.zu))) { const e = h('<li class="spaeter"></li>'); e.textContent = `Danach: ${lek.vertiefen.length} Linien zum Vertiefen`; l.push(e); }
+    const ol = q('.kap'), jetzt = l.find((e) => e.classList.contains('now'));
+    ol.replaceChildren(...l);
+    ol.scrollTop = jetzt.offsetTop + jetzt.offsetHeight - ol.clientHeight; // auf niedrigen Bildschirmen scrollt die Liste mit
+  };
+  /** Was nach k dran ist: das nächste Kapitel, danach die häufigste offene Linie, sonst die Partie. */
+  const danach = (k) => { if (k < PARTIE) return k + 1; const i = alle.findIndex((x, j) => j > PARTIE && !da.has(j) && da.has(x.zu)); return i < 0 ? PARTIE : i; };
   /** Die eigenen Züge als Kette von Figuren: gefüllt = gespielt, blass = kennst du schon, Punkt = kommt noch. */
   const kettenbild = (jetzt) => {
     const d = new Chess(), eig = [];
@@ -98,7 +110,7 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 
   };
   /** Ein eigener Zug. neu = wird zum ersten Mal gezeigt, ende = danach spielt er das Häppchen allein. */
   async function eigener(san, kapitel, ply, neu, nummer, ende = false) {
-    const vor = new Chess(c.fen()), m = vor.moves({ verbose: true }).find((x) => x.san === san), key = stellung(c), hand = kapitel?.w[san] ?? lek.kapitel.find((k) => k.w[san])?.w[san];
+    const vor = new Chess(c.fen()), m = vor.moves({ verbose: true }).find((x) => x.san === san), key = stellung(c), hand = kapitel?.w[san] ?? alle.find((k) => k.w[san])?.w[san];
     const g = hand ? { text: hand[0], a: hand[1] ? [hand[1]] : [] } : grund(vor, m, letzter);
     const lage = letzter ? absicht(vor, letzter) : { text: 'Du beginnst', a: [] }, not = lage.art === 'droht' || lage.art === 'schach' ? lage.a : [];
     kettenbild(nummer);
@@ -182,22 +194,28 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 
     return gut;
   }
   async function kapitelLauf(k) {
-    const kapitel = lek.kapitel[k];
+    const kapitel = alle[k], tief = k > PARTIE;
+    if (tief) { // Bekanntes wird nicht noch einmal gezeigt
+      for (const w of alle.flatMap((x, i) => (i !== k && (da.has(i) || i === kapitel.zu) ? x.wege : []))) { const d = new Chess(); for (const s of w.split(' ')) { const x = stellung(d); if (d.turn() === ich && !wissen.has(x)) wissen.set(x, 1); d.move(s); } }
+      sage('Erst wie gewohnt, dann spielt er anders'); await ruhe(2000);
+    }
+    let gelernt = 0;
     for (const w of kapitel.wege) {
       weg = w.split(' ');
       const d = new Chess(), keys = weg.map((s) => { const x = stellung(d); d.move(s); return x; }), eigene = keys.map((_, i) => i).filter((i) => (i % 2 ? 'b' : 'w') === ich);
       for (let voll = 0, erste = true; ;) {
         const r = runde(eigene, (i) => wissen.has(keys[i]));
         if (!erste) { const s = r.neu.length ? 'Von vorn, und ein Stück weiter' : voll ? 'Noch einmal, gleich sitzt es' : 'Jetzt alles allein'; sage(s); await ruhe(lesen(s)); }
-        erste = false;
+        erste = false; gelernt += r.neu.length;
         const gut = await spiele(kapitel, r.bis, r.neu);
         if (!r.neu.length && (gut || ++voll > 2)) break;
       }
     }
     da.add(k); merke([...da]); liste(); schluss();
+    const n = danach(k);
     malen(); b.mark('last', []);
-    sage(kapitel.merk || 'Diese Züge sitzen', `${kette.children.length} Züge in diesem Kapitel.`, knopf(k + 1 < lek.kapitel.length ? `Weiter: ${lek.kapitel[k + 1].titel}` : 'Jetzt die Partie', () => beginne(k + 1), true), ...(k + 1 < lek.kapitel.length ? [knopf('Gleich eine Partie', () => beginne(lek.kapitel.length))] : []));
-    taste = () => beginne(k + 1);
+    sage(kapitel.merk || 'Diese Züge sitzen', tief ? (gelernt ? `${gelernt} neue Züge in dieser Linie.` : '') : `${kette.children.length} Züge in diesem Kapitel.`, knopf(n === PARTIE ? 'Jetzt die Partie' : `Weiter: ${alle[n].titel}`, () => beginne(n), true), ...(n === PARTIE ? [] : [knopf('Gleich eine Partie', () => beginne(PARTIE))]));
+    taste = () => beginne(n);
   }
   const schluss = () => {
     ton('ende');
@@ -210,7 +228,7 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 
     weg = []; kettenbild(0);
     await vonVorn();
     let n = 0, allein = 0;
-    const kennt = lek.kapitel.map((k, i) => (da.has(i) ? k.wege : [])).flat(), buch = lek.partie.map(([g, z]) => [g, z.split(' ')]), gespielt = [];
+    const kennt = alle.flatMap((k, i) => (da.has(i) ? k.wege : [])), linien = alle.filter((_, i) => i > PARTIE && da.has(i)).map((k) => [6, k.wege[0]]), buch = [...lek.partie, ...linien].map(([g, z]) => [g, z.split(' ')]), gespielt = [];
     const passt = () => buch.filter(([, z]) => z.length > gespielt.length && gespielt.every((s, i) => z[i] === s));
     // Wege, die er schon gelernt hat, kommen öfter; ganz neue Abweichungen bleiben die Ausnahme.
     const gewicht = ([g, z]) => (!kennt.length || kennt.includes(z.join(' ')) ? g * 2 : g);
@@ -224,12 +242,13 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 
         setze(san, 'er'); gespielt.push(san); malen(); await ruhe(250);
       } else {
         const san = p[0][1][gespielt.length];
-        allein += await eigener(san, lek.kapitel.find((k) => k.wege.some((w) => w.split(' ')[gespielt.length] === san && gespielt.every((s, i) => w.split(' ')[i] === s))), -1, false, 0);
+        allein += await eigener(san, alle.find((k) => k.wege.some((w) => w.split(' ')[gespielt.length] === san && gespielt.every((s, i) => w.split(' ')[i] === s))), -1, false, 0);
         gespielt.push(san); n++;
       }
     }
     malen(); schluss();
-    da.add(lek.kapitel.length); merke([...da]); liste();
+    da.add(PARTIE); merke([...da]); liste();
+    const offen = danach(PARTIE), neue = (pri) => knopf('Neue Partie', () => beginne(PARTIE), pri), linie = (pri) => knopf('Nächste Linie', () => beginne(offen), pri);
     const bilanz = `${allein} von ${n} Zügen allein.`, zurueckAuf = [];
     let zeile = ['Ab hier spielst du frei', `${bilanz} ${lek.plan ? `Dein Plan: ${lek.plan}.` : ''}`];
     const nimm = () => { const f = zurueckAuf.pop(); if (!f) return; stopp(); starte(() => weiter(f)); };
@@ -237,14 +256,14 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 
       if (fen) { c = new Chess(fen); b.wandle(new Chess(fen)); b.mark('last', []); malen(); letzter = null; zeile = ['Zurück. Was spielst du?', '']; }
       while (!c.isGameOver()) {
         if (c.turn() !== ich) { await denke(700); setze(antwort(new Chess(c.fen())).san, 'er'); malen(); const l = absicht(c, letzter); zeile = [l.art === 'droht' ? 'Er hat gezogen. Was will er?' : l.text, zurueckAuf.length ? '' : bilanz]; if (c.isGameOver()) break; }
-        sage(zeile[0], zeile[1], knopf('Was droht?', droht), knopf('Zug zurück', nimm), knopf('Neue Partie', () => beginne(lek.kapitel.length)));
+        sage(zeile[0], zeile[1], knopf('Was droht?', droht), knopf('Zug zurück', nimm), offen === PARTIE ? neue() : linie());
         zurueckAuf.push(c.fen());
         const m = lauf;
         await new Promise((ok, weg) => { frei = () => (m === lauf ? ok() : weg(ENDE)); b.loese(); });
         malen();
       }
       ton('ende');
-      sage(c.isCheckmate() ? (c.turn() === ich ? 'Er setzt dich matt' : 'Matt. Du hast gewonnen') : 'Unentschieden', bilanz, knopf('Neue Partie', () => beginne(lek.kapitel.length), true), knopf('Zug zurück', nimm));
+      sage(c.isCheckmate() ? (c.turn() === ich ? 'Er setzt dich matt' : 'Matt. Du hast gewonnen') : 'Unentschieden', bilanz, ...(offen === PARTIE ? [neue(true)] : [linie(true), neue()]), knopf('Zug zurück', nimm));
     }
     if (c.turn() !== ich) { sage(zeile[0], zeile[1]); await ruhe(3200); }
     await weiter(null);
@@ -256,10 +275,10 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 
     sageText('Diese Figur kann er schlagen');
   };
   const sageText = (t) => { say.children[0].textContent = t; say.children[1].textContent = ''; };
-  function beginne(k) { stopp(); kap = k; taste = null; tun.replaceChildren(); liste(); starte(() => (k < lek.kapitel.length ? kapitelLauf(k) : partie())); }
+  function beginne(k) { stopp(); kap = k; taste = null; tun.replaceChildren(); liste(); starte(() => (k === PARTIE ? partie() : kapitelLauf(k))); }
   return {
     el,
-    da() { b.set(new Chess()); beginne(kap); },
+    da() { b.set(new Chess()); beginne(kap < 0 ? PARTIE : kap); },
     weg: stopp,
     neu() {},
     /** Für Prüfskripte: was gerade erwartet wird. */

@@ -112,8 +112,7 @@ async function anfang() {
 async function lernen(oid, vid) {
   const o = await hol('openings/' + oid), fertig = vid ? [] : (gelernt()[oid] ?? []), lek = lektion(o, vid);
   filter.side = o.side;
-  const start = lek.kapitel.findIndex((_, i) => !fertig.includes(i));
-  return lerne(o, lek, { zurueck: vid ? '#/o/' + oid : '#/', fertig, start: start < 0 ? lek.kapitel.length : start, merke: (l) => { if (vid) return; try { localStorage.setItem('linie-lernen', JSON.stringify({ ...gelernt(), [oid]: l })); } catch { /* ohne Speicher beginnt man beim nächsten Mal vorn */ } } });
+  return lerne(o, lek, { zurueck: vid ? '#/o/' + oid : '#/', fertig, merke: (l) => { if (vid) return; try { localStorage.setItem('linie-lernen', JSON.stringify({ ...gelernt(), [oid]: l })); } catch { /* ohne Speicher beginnt man beim nächsten Mal vorn */ } } });
 }
 
 /* ---------- Openings: alle einer Farbe ---------- */

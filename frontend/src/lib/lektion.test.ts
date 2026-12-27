@@ -18,7 +18,7 @@ test('Runden: erst drei neue Züge, dann je zwei, am Ende der ganze Weg', () => 
 
 test.each(START)('%s: Wege legal, ein Zug je Stellung, zu jedem ein Satz, Pfeile und Fragen zeigen auf Figuren', (id) => {
   const l = lektion({ id, side: 'white' }), antwort = new Map();
-  for (const [weg, k] of [...l.kapitel.flatMap((k) => k.wege.map((w) => [w, k])), ...l.partie.map(([, w]) => [w, null])]) {
+  for (const [weg, k] of [...[...l.kapitel, ...(l.vertiefen ?? [])].flatMap((k) => k.wege.map((w) => [w, k])), ...l.partie.map(([, w]) => [w, null])]) {
     const c = new Chess();
     weg.split(' ').forEach((s, i) => {
       const wo = `${k?.titel ?? 'Partie'}: ${weg.split(' ').slice(0, i + 1).join(' ')}`;
@@ -34,6 +34,16 @@ test.each(START)('%s: Wege legal, ein Zug je Stellung, zu jedem ein Satz, Pfeile
       if (satz[1]) expect(c.get(satz[1].slice(0, 2))?.color, wo).toBe(l.side);
     });
     expect(c.turn(), weg).not.toBe(l.side);
+  }
+});
+
+test('Vertiefen: Jede Linie zweigt nach einem eigenen Zug von ihrem Kapitel ab und bringt neue Züge', () => {
+  for (const v of caro.vertiefen) {
+    const a = v.wege[0].split(' '), kapitel = caro.kapitel[v.zu].wege.map((w) => w.split(' ')), ab = Math.max(...kapitel.map((w) => a.findIndex((s, i) => s !== w[i])));
+    expect(ab, v.titel).toBeGreaterThanOrEqual(4);
+    expect(ab % 2, v.titel).toBe(0);
+    expect(a.length - ab, v.titel).toBeGreaterThanOrEqual(6);
+    for (const s of [v.titel, v.merk, ...Object.values(v.w).map((x) => x[0]), ...Object.values(v.fragen).map((x) => x[0])]) expect(s.split(' ').length, s).toBeLessThanOrEqual(9);
   }
 });
 

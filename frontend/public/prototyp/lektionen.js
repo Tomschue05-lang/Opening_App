@@ -50,6 +50,67 @@ const CARO = {
       falsch: {},
     },
   ],
+  // Weitere Linien, jede unter dem Kapitel, von dem sie abzweigt. Häufigste zuerst, nach derselben Auszählung wie die Partie.
+  vertiefen: [
+    {
+      zu: 3, titel: 'Sein Läufer weicht aus', name: '', merk: 'Er rückt ab, du holst alle Figuren raus',
+      wege: ['e4 c6 Bc4 d5 exd5 cxd5 Bb3 Nc6 Nf3 Nf6 d4 Bg4 O-O e6'],
+      w: { Nc6: ['Er ist weggelaufen. Hol den Springer raus', ''] },
+      fragen: { 9: ['Welchen Bauern greift sein Läufer an?', 'd5'] },
+      falsch: {},
+    },
+    {
+      zu: 1, titel: 'Er will Läufer tauschen', name: '', merk: 'Tauschen, dann seine Mitte angreifen',
+      wege: ['e4 c6 d4 d5 e5 Bf5 Bd3 Bxd3 Qxd3 e6 Nf3 c5 c3 Nc6'],
+      w: { Bxd3: ['Er bietet den Tausch an. Nimm an', ''], e6: ['Dein Läufer ist getauscht, jetzt die Tür zu', 'e6d5'] },
+      fragen: { 13: ['Welchen Bauern greifst du gerade an?', 'd4'] },
+      falsch: { 7: { e6: ['Er nimmt zuerst, und deine Bauern stehen schief', 'Bxf5'] } },
+    },
+    {
+      zu: 0, titel: 'Er greift deinen Läufer an', name: '', merk: 'Angegriffen? Nimm mit ihm den Springer',
+      wege: ['e4 c6 Nf3 d5 exd5 cxd5 d4 Nc6 Bb5 Bg4 h3 Bxf3 Qxf3 e6 O-O Nf6'],
+      w: { Bxf3: ['Dein Läufer ist angegriffen. Nimm den Springer', ''], e6: ['Die Dame greift an. Dieser Bauer deckt', 'e6d5'] },
+      fragen: { 11: ['Welche Figur greift sein Bauer an?', 'g4'], 13: ['Welchen Bauern greift seine Dame an?', 'd5'] },
+      falsch: {},
+    },
+    {
+      zu: 2, titel: 'Er vergisst einen Bauern', name: '', merk: 'Steht ein Bauer allein, nimm ihn',
+      wege: ['e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Bd3 Qxd4 Nf3 Qd8 O-O e6'],
+      w: {
+        Qxd4: ['Dieser Bauer steht allein. Nimm ihn', ''], Qd8: ['Zurück mit der Dame, der Bauer bleibt weg', ''],
+        e6: ['Jetzt kommt auch dein anderer Läufer raus', 'f8d6'],
+      },
+      fragen: { 11: ['Welche Figur greift sein Springer an?', 'd4'] },
+      falsch: {},
+    },
+    {
+      zu: 1, titel: 'Er bringt erst den Springer', name: 'Van der Wiel Attack', merk: 'Derselbe Plan: Läufer, Tür zu, Angriff',
+      wege: ['e4 c6 d4 d5 e5 Bf5 Nc3 e6 Nf3 c5 Be2 Nc6'],
+      w: {},
+      fragen: { 11: ['Welchen Bauern greifst du gerade an?', 'd4'] },
+      falsch: {},
+    },
+    {
+      zu: 2, titel: 'Sein Springer prescht vor', name: '', merk: 'Erst decken, dann den Springer verjagen',
+      wege: ['e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng5 Bg6 N1f3 h6 Nh3 e6'],
+      w: {
+        Bg6: ['Er zielt auf diesen Bauern. Dein Läufer deckt', 'g6f7'], h6: ['Dein Bauer verjagt den Springer', 'h6g5'],
+        e6: ['Jetzt kommt auch dein anderer Läufer raus', 'f8d6'],
+      },
+      fragen: { 11: ['Welche Figur kannst du jetzt verjagen?', 'g5'] },
+      falsch: {},
+    },
+    {
+      zu: 2, titel: 'Er will den Läufer fangen', name: 'Main Line', merk: 'Gib dem Läufer erst ein Fluchtfeld',
+      wege: ['e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 h5 Bh7 Nf3 e6'],
+      w: {
+        h6: ['Dein Läufer braucht ein Feld zum Fliehen', 'g6h7'], Bh7: ['Hier kommt keiner mehr an ihn heran', ''],
+        e6: ['Jetzt kommt auch dein anderer Läufer raus', 'f8d6'],
+      },
+      fragen: { 13: ['Welche Figur greift sein Bauer an?', 'g6'] },
+      falsch: { 11: { e6: ['Jetzt ist dein Läufer gefangen', 'h5'], Nf6: ['Jetzt ist dein Läufer gefangen', 'h5'] } },
+    },
+  ],
   // Was der Gegner in der Partie spielt. Gewichte nach 154.071 Lichess-Partien unter 1000 (November 2026), gerundet.
   partie: [
     [20, 'e4 c6 Nf3 d5 exd5 cxd5 d4 Nc6 Nc3 Nf6 Bb5 Bg4 O-O e6'], [8, 'e4 c6 d4 d5 exd5 cxd5 Nf3 Nc6'], [6, 'e4 c6 d4 d5 exd5 cxd5 Nc3 Nf6'],
