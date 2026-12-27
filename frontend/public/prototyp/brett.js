@@ -12,6 +12,21 @@ const NS = 'http://www.w3.org/2000/svg';
 const FARBE = { G: 'green', R: 'red', Y: 'orange', B: 'blue' };
 const zeichenfarbe = (e) => (e.altKey ? 'blue' : e.ctrlKey || e.metaKey ? 'red' : e.shiftKey ? 'green' : 'orange'); // Tasten wie in Board.svelte
 
+/** Wohin eine Figur vorausziehen darf: alles, was ihre Gangart hergibt, denn der Gegner zieht ja noch. Auch auf eigene Figuren, zum Zurückschlagen. */
+export function vorausZiele(chess, sq) {
+  const p = chess.get(sq);
+  if (!p) return [];
+  const vor = p.color === 'w' ? 1 : -1, start = p.color === 'w' ? '2' : '7', rechte = chess.getCastlingRights(p.color);
+  return [...'abcdefgh'].flatMap((l) => [...'12345678'].map((r) => l + r)).filter((z) => {
+    const x = z.charCodeAt(0) - sq.charCodeAt(0), y = z[1] - sq[1], ax = Math.abs(x), ay = Math.abs(y), gerade = !x || !y, schraeg = ax === ay;
+    if (z === sq) return false;
+    if (p.type === 'p') return (y === vor && ax < 2) || (!x && y === 2 * vor && sq[1] === start);
+    if (p.type === 'n') return ax * ay === 2;
+    if (p.type === 'k') return (ax < 2 && ay < 2) || (!y && ((x === 2 && rechte.k) || (x === -2 && rechte.q)));
+    return (p.type !== 'b' && gerade) || (p.type !== 'r' && schraeg);
+  });
+}
+
 export class Board {
   constructor(el, { grab, tryMove }) {
     this.el = el;
@@ -19,6 +34,7 @@ export class Board {
     this.flip = false;
     this.at = new Map();
     this.legal = () => [];
+    this.voraus = () => []; // Ziele für einen Vorauszug, solange der Gegner dran ist
     this.list = [];
     this.drawn = []; // selbst gezeichnet mit der rechten Maustaste, wie in Board.svelte
     el.className = 'board';
@@ -33,11 +49,14 @@ export class Board {
       return c < 0 || c > 7 || w < 0 || w > 7 ? null : this.name(c, w);
     };
     this.feld = sqAt;
+    const ziele = (sq) => { const l = this.legal(sq); return l.length ? l : this.voraus(sq); };
     const select = (sq) => {
       sel = sq;
       this.mark('sel', sq ? [sq] : []);
-      this.mark('dot', sq ? this.legal(sq) : []);
+      this.mark('dot', sq ? ziele(sq) : []);
     };
+    /** Der Gegner hat gezogen: Was gewählt ist, zeigt jetzt die echten Züge. */
+    this.auffrischen = () => { if (sel) select(this.at.has(sel) && this.legal(sel).length ? sel : null); };
     this.deselect = () => { select(null); if (drag?.el) this.home(drag.el, drag.sq); drag = null; };
     let draw = null;
     el.addEventListener('mousedown', (e) => { if (this.wahl) e.preventDefault(); }); // sonst nimmt der Klick, der die Auswahl öffnet, ihr gleich den Fokus
@@ -49,6 +68,7 @@ export class Board {
         el.setPointerCapture(e.pointerId);
         draw = { orig: sq, dest: sq, color: zeichenfarbe(e) };
       }
+      this.vergiss(); // jeder Klick verwirft den Vorauszug, wie bei chess.com
       if (e.button) return;
       if (this.drawn.length) { this.drawn = []; this.redraw(); }
       // Frage offen: Antippen antwortet, Ziehen zieht. Wer schon beim Ziehen war, als sie kam, zieht weiter.
@@ -56,14 +76,14 @@ export class Board {
       grab();
       if (!sq) return;
       if (asks && !this.legal(sq).length) return void this.ask(sq);
-      if (this.legal(sq).length) {
+      if (ziele(sq).length) {
         el.setPointerCapture(e.pointerId);
         drag = { asks, sq, el: this.at.get(sq), x: e.clientX, y: e.clientY, moved: false, was: sel === sq };
         if (sel !== sq && !asks) select(sq);
       } else if (sel) {
         const from = sel;
         select(null);
-        if (sq !== from) this.zieh(from, sq);
+        if (sq !== from) this.versuche(from, sq);
       }
     });
     el.addEventListener('pointermove', (e) => {
@@ -91,11 +111,28 @@ export class Board {
       const to = e.type === 'pointerup' ? sqAt(e) : null;
       if (!d.moved) { if (d.asks && this.ask?.(null)) this.ask(d.sq); else if (d.was) select(null); return; }
       select(null);
-      if (to && to !== d.sq) this.zieh(d.sq, to);
+      if (this.at.get(d.sq) !== d.el) return; // inzwischen geschlagen
+      if (to && to !== d.sq) this.versuche(d.sq, to);
       else this.home(d.el, d.sq);
     };
     el.addEventListener('pointerup', up);
     el.addEventListener('pointercancel', up);
+  }
+  /** Bin ich dran, zählt der Zug sofort, sonst wartet er als Vorauszug. */
+  versuche(von, nach) {
+    if (!this.at.has(von)) return;
+    const z = this.legal(von).length ? [] : this.voraus(von);
+    if (!z.length) return this.zieh(von, nach);
+    this.home(this.at.get(von), von);
+    if (z.includes(nach)) { this.vorzug = [von, nach]; this.mark('vor', this.vorzug); }
+  }
+  vergiss() { this.vorzug = null; this.mark('vor', []); }
+  /** Du bist dran: Ein wartender Vorauszug wird gespielt, wenn er noch geht. */
+  loese() {
+    const v = this.vorzug;
+    this.vergiss();
+    this.auffrischen();
+    if (v && this.legal(v[0]).includes(v[1])) this.zieh(...v);
   }
   /** Zug von Hand. Erreicht ein Bauer die letzte Reihe, wählt man erst die Figur, wie bei chess.com. */
   zieh(von, nach) {

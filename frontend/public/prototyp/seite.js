@@ -1,7 +1,7 @@
 // Prototyp der ganzen App im Look „Linie“. Liest echte Daten über die API, schreibt nie.
 // Regel für jede Seite: Das Brett steht in der Mitte still, links steht, wo du bist, rechts, wohin es geht.
 import { Chess } from './chess.js';
-import { Board, reduced } from './brett.js';
+import { Board, reduced, vorausZiele } from './brett.js';
 import { M, N, de, nr, opts } from './training.js';
 import { Lernen } from './lernen.js';
 import { linie, strich, tief } from './designs.js';
@@ -467,6 +467,7 @@ async function maia(id) {
   if (id) partie.side = openings.find((o) => o.id === id).side;
   let zuege = [], buch = [], laeuft = false, timer = 0, danach = 0, name = '';
   const g = geruest({ zug: (m) => zieh(m.san), legal: () => laeuft && g.b.chess.turn() === partie.side });
+  g.b.voraus = (sq) => (laeuft && g.b.chess.turn() !== partie.side && g.b.chess.get(sq)?.color === partie.side ? vorausZiele(g.b.chess, sq) : []);
   const wer = h('<div></div>'), acts = unten(), feld = h('<div class="regler"></div>');
   g.tools.append(wer, acts);
   g.col.append(feld);
@@ -474,6 +475,7 @@ async function maia(id) {
   const gruppe = (t, k, l) => { const e = h('<div class="stell"><h2></h2><div class="wahl"></div></div>'); e.firstChild.textContent = t; for (const [w, n] of l) { const b = text('button', n); b.setAttribute('aria-pressed', partie[k] === w); b.onclick = () => { partie[k] = w; setup(); }; e.lastChild.append(b); } return e; };
   function setup() {
     laeuft = false; zuege = [];
+    g.b.vergiss();
     dreh();
     g.zeig(spiel([]).c, null);
     const s = h(`<div class="stell"><h2>Stärke des Gegners</h2><output></output><input type="range" min="1100" max="1900" step="100" aria-label="Stärke des Gegners"></div>`), [, out, r] = s.children;
@@ -503,14 +505,14 @@ async function maia(id) {
     wer.replaceChildren(kopf(name, `Du spielst ${partie.side === 'w' ? 'Weiß' : 'Schwarz'} gegen ${partie.staerke}`));
     l.scrollTop = l.scrollHeight;
   }
-  function ende() { laeuft = false; stand2('Partie zu Ende'); acts.replaceChildren(knopf('Analysieren', '#/analyse/' + zuege.join(','), 'pri'), knopf('Neue Partie', setup)); }
+  function ende() { laeuft = false; g.b.vergiss(); stand2('Partie zu Ende'); acts.replaceChildren(knopf('Analysieren', '#/analyse/' + zuege.join(','), 'pri'), knopf('Neue Partie', setup)); }
   function zieh(san) {
     zuege.push(san);
     stand2();
     if (spiel(zuege).c.isGameOver()) return ende();
     const drin = passt(zuege).some((v) => v.moves.length > zuege.length);
     if (!drin && ++danach > partie.theorie * 2) return ende();
-    if (spiel(zuege).c.turn() !== partie.side) antwort();
+    if (spiel(zuege).c.turn() !== partie.side) antwort(); else g.b.loese();
   }
   function antwort() {
     timer = setTimeout(() => {

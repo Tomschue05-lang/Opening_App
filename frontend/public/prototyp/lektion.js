@@ -1,7 +1,7 @@
 // Die Lerneinheit: zeigen, nachspielen, von vorn ohne Hilfe, jede Runde ein Stück weiter. Am Ende eine Partie.
-// Eingaben sind nie gesperrt: Wer das Brett anfasst, beendet jede Pause.
+// Eingaben sind nie gesperrt: Im Zug des Gegners zieht man voraus, jede andere Pause endet beim Anfassen des Bretts.
 import { Chess } from './chess.js';
-import { Board, INOUT, OUT, play, reduced } from './brett.js';
+import { Board, INOUT, vorausZiele, OUT, play, reduced } from './brett.js';
 import { opts } from './training.js';
 import { strich } from './designs.js';
 import { h } from './teile.js';
@@ -27,12 +27,14 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 
   const be = document.createElement('div');
   q('.bw').append(kette, be);
   const da = new Set(fertig), wissen = new Map(); // Stellung → wie oft ohne Hilfe richtig
-  let c = new Chess(), kap = start, soll = null, frei = null, frage = null, frageZiel = null, los = null, lauf = 0, weg = [], letzter = null, taste = null;
-  const b = new Board(be, { grab: () => eile(), tryMove: ziehe });
+  let c = new Chess(), kap = start, soll = null, frei = null, frage = null, frageZiel = null, los = null, denkt = false, lauf = 0, weg = [], letzter = null, taste = null;
+  // Überlegt der Gegner, zieht man voraus. Jede andere Pause endet, sobald man das Brett anfasst.
+  const b = new Board(be, { grab: () => { if (!denkt) eile(); }, tryMove: ziehe });
   b.flip = ich === 'b';
   b.pfeil = strich;
   b.drawCoords();
   b.legal = (sq) => (soll || frei ? c.moves({ square: sq, verbose: true }).map((m) => m.to) : []);
+  b.voraus = (sq) => (soll || frei || taste || c.isGameOver() || c.get(sq)?.color !== ich || b.chess.fen() !== c.fen() ? [] : vorausZiele(c, sq));
   b.ask = (sq) => { if (!frage) return false; if (sq) frage(sq); return true; };
 
   /* ---------- Anzeige ---------- */
@@ -74,10 +76,12 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 
   /* ---------- Ablauf ---------- */
   const eile = () => { const f = los; los = null; f?.(); };
   const ruhe = (ms) => { const n = lauf; return new Promise((ok, weg) => { const t = setTimeout(eile, ms); los = () => { clearTimeout(t); n === lauf ? ok() : weg(ENDE); }; }); };
+  /** Der Gegner überlegt. */
+  const denke = async (ms) => { denkt = true; try { await ruhe(ms); } finally { denkt = false; } };
   const ENDE = Symbol('ende'), lesen = (t) => 900 + t.split(' ').length * 190;
   /** Der Satz bleibt stehen, bis man weitergeht: Knopf, Enter oder Griff ans Brett. */
   const verstanden = () => { const n = lauf; tun.replaceChildren(knopf('Verstanden', eile, true)); taste = eile; return new Promise((ok, weg) => { los = () => { taste = null; tun.replaceChildren(); n === lauf ? ok() : weg(ENDE); }; }); };
-  const stopp = () => { lauf++; soll = frei = frage = frageZiel = null; b.el.classList.remove('asking'); eile(); };
+  const stopp = () => { lauf++; soll = frei = frage = frageZiel = null; b.el.classList.remove('asking'); b.vergiss(); eile(); };
   const starte = (f) => { stopp(); f().catch((e) => { if (e !== ENDE) throw e; }); };
   const setze = (m, wer) => { const x = c.move(m); b.move(x, new Chess(c.fen()), wer === 'er' ? 250 : 180); b.mark('last', [x.from, x.to]); klang(x, wer); letzter = x; return x; };
   /** Figur, Pfeil und Ziel: auf Wunsch oder nach zwei Fehlern. Geholfen heißt: Dieser Zug zählt noch nicht als gekonnt. */
@@ -103,12 +107,13 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 
     await new Promise((ok, weg) => {
       soll = { m, text: g.text, lage: lage.text, not, hilfe: neu, fehler: 0, falsch: kapitel?.falsch[ply] ?? {}, ok: () => (n === lauf ? ok() : weg(ENDE)) };
       if (neu) {
+        b.vergiss(); // Neues wird erst gezeigt
         malen({ dran: [m.from], ziel: [m.to], a: [[m.from + m.to]] });
         sage(g.text, nummer ? (lage.art === 'ruhig' ? '' : lage.text) : 'Zieh die markierte Figur auf das gelbe Feld.');
         // Einmal vormachen: hin und zurück. Wer sie anfasst, übernimmt.
         const pc = b.at.get(m.from), t0 = b.tf(m.from), t1 = b.tf(m.to);
-        play(pc, [{ transform: t0 }, { transform: t1, offset: 0.4, easing: 'linear' }, { transform: t1, offset: 0.62, easing: INOUT }, { transform: t0 }], { duration: 1300, delay: 200, easing: OUT });
-      } else abfrage();
+        if (!pc.classList.contains('held')) play(pc, [{ transform: t0 }, { transform: t1, offset: 0.4, easing: 'linear' }, { transform: t1, offset: 0.62, easing: INOUT }, { transform: t0 }], { duration: 1300, delay: 200, easing: OUT });
+      } else { abfrage(); b.loese(); }
     });
     const allein = !soll.hilfe && !soll.fehler;
     soll = null;
@@ -123,6 +128,7 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 
   const gegner = ich === 'w' ? 'b' : 'w';
   async function fragen([text, ziel]) {
     let falsch = 0;
+    b.vergiss(); b.deselect();
     frageZiel = ziel;
     malen(); b.el.classList.add('asking'); sage(text, 'Klick sie auf dem Brett an.');
     const n = lauf;
@@ -163,14 +169,14 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 
     soll = s;
     if (s.hilfe || s.fehler > 1) hilf(); else abfrage();
   }
-  const vonVorn = async () => { c = new Chess(); letzter = null; malen(); b.mark('last', []); if (b.chess) b.wandle(new Chess(), 420); else b.set(new Chess()); await ruhe(b.chess ? 500 : 0); };
+  const vonVorn = async () => { b.vergiss(); b.deselect(); c = new Chess(); letzter = null; malen(); b.mark('last', []); if (b.chess) b.wandle(new Chess(), 420); else b.set(new Chess()); await ruhe(b.chess ? 500 : 0); };
 
   /** Ein Weg bis Halbzug bis. Liefert, ob alles ohne Hilfe ging. */
   async function spiele(kapitel, bis, neu) {
     let gut = true, nr = 0;
     await vonVorn();
     for (let i = 0; i <= bis; i++) {
-      if (new Chess(c.fen()).turn() !== ich) { await ruhe(i ? 350 : 250); setze(weg[i], 'er'); malen(); const zeigt = neu.includes(i + 1); if (!zeigt || i < neu[0]) sage(absicht(c, letzter).text); await ruhe(zeigt ? 1100 : 300); } // zwischen zwei neuen Zügen bleibt der Satz stehen
+      if (new Chess(c.fen()).turn() !== ich) { await denke(i ? 350 : 250); setze(weg[i], 'er'); malen(); const zeigt = neu.includes(i + 1); if (!zeigt || i < neu[0]) sage(absicht(c, letzter).text); await ruhe(zeigt ? 1100 : 300); } // zwischen zwei neuen Zügen bleibt der Satz stehen
       else gut = (await eigener(weg[i], kapitel, i, neu.includes(i), nr++, i === neu.at(-1))) && gut;
     }
     return gut;
@@ -214,7 +220,7 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 
       if (c.turn() !== ich) {
         let r = Math.random() * p.reduce((s, x) => s + gewicht(x), 0);
         const z = p.find((x) => (r -= gewicht(x)) <= 0) ?? p[0], san = z[1][gespielt.length];
-        await ruhe(gespielt.length ? 700 : 300);
+        await denke(gespielt.length ? 700 : 300);
         setze(san, 'er'); gespielt.push(san); malen(); await ruhe(250);
       } else {
         const san = p[0][1][gespielt.length];
@@ -230,11 +236,11 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 
     async function weiter(fen) {
       if (fen) { c = new Chess(fen); b.wandle(new Chess(fen)); b.mark('last', []); malen(); letzter = null; zeile = ['Zurück. Was spielst du?', '']; }
       while (!c.isGameOver()) {
-        if (c.turn() !== ich) { await ruhe(700); setze(antwort(new Chess(c.fen())).san, 'er'); malen(); const l = absicht(c, letzter); zeile = [l.art === 'droht' ? 'Er hat gezogen. Was will er?' : l.text, zurueckAuf.length ? '' : zeile[1]]; if (c.isGameOver()) break; }
+        if (c.turn() !== ich) { await denke(700); setze(antwort(new Chess(c.fen())).san, 'er'); malen(); const l = absicht(c, letzter); zeile = [l.art === 'droht' ? 'Er hat gezogen. Was will er?' : l.text, zurueckAuf.length ? '' : zeile[1]]; if (c.isGameOver()) break; }
         sage(zeile[0], zeile[1], knopf('Was droht?', droht), knopf('Zug zurück', nimm), knopf('Neue Partie', () => beginne(lek.kapitel.length)));
         zurueckAuf.push(c.fen());
         const m = lauf;
-        await new Promise((ok, weg) => { frei = () => (m === lauf ? ok() : weg(ENDE)); });
+        await new Promise((ok, weg) => { frei = () => (m === lauf ? ok() : weg(ENDE)); b.loese(); });
         malen();
       }
       ton('ende');

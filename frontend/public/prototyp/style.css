@@ -25,6 +25,8 @@ body .proto-picker[data-position='top'] { top: 7px; }
 .board > * { position: absolute; inset: 0; } .board > svg { width: 100%; height: 100%; pointer-events: none; }
 .pc { position: absolute; width: 12.5%; height: 12.5%; cursor: grab; } .pc img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; transition: opacity 240ms var(--out); }
 .pc.held { cursor: grabbing; z-index: 2; } .pc.held img { transform: scale(1.12); }
+/* Vorauszug: Die beiden Felder sind abgedunkelt, bis er gespielt ist */
+.marks .vor { background: rgb(17 18 20 / 0.55); }
 /* Umwandlung: vier Figuren ab dem Zielfeld, die Dame zuerst */
 .umwandeln { z-index: 5; background: rgb(17 18 20 / 0.4); } .umwandeln > div { position: absolute; top: 0; width: 12.5%; height: 50%; display: flex; flex-direction: column; background: #e4e6e9; } .umwandeln.unten > div { top: auto; bottom: 0; flex-direction: column-reverse; }
 .umwandeln button { flex: 1 1 0; min-height: 0; border: 0; padding: 0; background: none; } .umwandeln img { display: block; width: 100%; height: 100%; pointer-events: none; } .umwandeln button:focus-visible { outline: 3px solid #111214; outline-offset: -3px; } @media (hover: hover) { .umwandeln button:hover { background: var(--lm); } }
