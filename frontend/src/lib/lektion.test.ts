@@ -29,6 +29,13 @@ test('Caro-Kann: alle Wege sind legal, enden mit einem eigenen Zug, jeder Zug ha
   for (const [, z] of caro.partie) expect(spiele(z).turn()).toBe('w');
 });
 
+test('Kapitelnamen: Caro hat feste, sonst kommt der Name aus book_name ohne Opening-Namen', () => {
+  for (const k of caro.kapitel) expect(typeof k.name).toBe('string');
+  const o = { id: 'x', side: 'white', groups: [], variations: [{ id: 'a', side: 'white', title: 'Test', book_name: 'Italian Game: Evans Gambit', moves: [{ san: 'e4' }] }] };
+  expect(lektion(o).kapitel[0].name).toBe('Evans Gambit');
+  expect(lektion(o, 'a').kapitel[0].name).toBe('Evans Gambit');
+});
+
 test('Kürzen endet mit einem eigenen Zug', () => {
   expect(kuerze(['a', 'b', 'c', 'd', 'e'], 'w', 2)).toEqual(['a', 'b', 'c']);
   expect(kuerze(['a', 'b', 'c', 'd', 'e'], 'b', 9)).toEqual(['a', 'b', 'c', 'd']);

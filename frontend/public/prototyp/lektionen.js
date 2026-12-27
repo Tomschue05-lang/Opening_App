@@ -6,7 +6,7 @@ const CARO = {
   side: 'b',
   kapitel: [
     {
-      titel: 'Er schlägt', merk: 'Er nimmt, dein Bauer nimmt zurück',
+      titel: 'Er schlägt', name: 'Exchange Variation', merk: 'Er nimmt, dein Bauer nimmt zurück',
       wege: ['e4 c6 Nf3 d5 exd5 cxd5 d4 Nc6 Nc3 Nf6 Bb5 Bg4 O-O e6'],
       w: {
         c6: ['Dieser Bauer bewacht gleich die Mitte', 'c6d5'], d5: ['Jetzt greifst du seinen Bauern an', 'd5e4'],
@@ -18,7 +18,7 @@ const CARO = {
       falsch: { 5: { Qxd5: ['Deine Dame wird sofort gejagt', 'Nc3'] }, 11: { e6: ['Jetzt kommt dein Läufer nicht mehr raus'] } },
     },
     {
-      titel: 'Er schiebt vorbei', merk: 'Erst der Läufer, dann die Tür zu',
+      titel: 'Er schiebt vorbei', name: 'Advance Variation, Short Variation', merk: 'Erst der Läufer, dann die Tür zu',
       wege: ['e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 c3 Nc6'],
       w: {
         Bf5: ['Läufer raus, solange der Weg frei ist', ''], e6: ['Der Läufer ist draußen, jetzt schließt du die Tür', 'e6d5'],
@@ -28,7 +28,7 @@ const CARO = {
       falsch: { 5: { e6: ['Jetzt kommt dein Läufer nicht mehr raus'] } },
     },
     {
-      titel: 'Er deckt seinen Bauern', merk: 'Tauschen, dann der Läufer mit Angriff',
+      titel: 'Er deckt seinen Bauern', name: 'Classical Variation', merk: 'Tauschen, dann der Läufer mit Angriff',
       wege: ['e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Bc4 e6 Nf3 Nf6'],
       w: {
         dxe4: ['Tausch die Bauern, dann ist der Weg frei', ''], Bf5: ['Läufer raus, und er greift den Springer an', 'f5e4'],
@@ -39,7 +39,7 @@ const CARO = {
       falsch: { 5: { e6: ['Jetzt kommt dein Läufer nicht mehr raus'] } },
     },
     {
-      titel: 'Er greift früh an', merk: 'Angegriffen? Decken und dabei entwickeln',
+      titel: 'Er greift früh an', name: 'Hillbilly Attack', merk: 'Angegriffen? Decken und dabei entwickeln',
       wege: ['e4 c6 Bc4 d5 exd5 cxd5 Bb5+ Nc6', 'e4 c6 Qh5 Nf6 Qf3 d5'],
       w: {
         d5: ['Auch hier: Greif seinen Bauern an', 'd5e4'], cxd5: ['Dein Bauer nimmt und greift den Läufer an', 'd5c4'],
@@ -81,24 +81,30 @@ function abweichung(san, frueher, ich) {
   if (/[kq]/.test(m.flags)) return `${wer} rochier${m.color === ich ? 'st' : 't'}`;
   return `${wer} zieh${st} ${{ p: 'einen Bauern', n: 'den Springer', b: 'den Läufer', r: 'den Turm', q: 'die Dame', k: 'den König' }[m.piece]}`;
 }
+/** Variantenteil eines Buchnamens („Italian Game: Evans Gambit“ → „Evans Gambit“), sonst ''. */
+const variante = (book = '') => book.split(': ').slice(1).join(': ');
 /** Lektion zu einem Opening. vid = nur diese Variation, als ein Kapitel. */
 export function lektion(o, vid = null) {
   const ich = o.side[0], leer = { merk: '', w: {}, fragen: {}, falsch: {} };
   if (vid) {
     const v = o.variations.find((x) => x.id === vid), weg = kuerze(v.moves.map((m) => m.san), ich, 99);
-    return { side: ich, kapitel: [{ ...leer, titel: v.title, wege: [weg.join(' ')] }], partie: [[1, weg.join(' ')]], plan: '' };
+    return { side: ich, kapitel: [{ ...leer, titel: v.title, name: variante(v.book_name) === v.title ? '' : variante(v.book_name), wege: [weg.join(' ')] }], partie: [[1, weg.join(' ')]], plan: '' };
   }
   if (o.id === 'caro-kann') return CARO;
   const erste = [];
   for (const v of o.variations) if (v.side[0] === ich && !erste.some((x) => x.group === v.group) && erste.length < 3) erste.push(v);
-  const kapitel = erste.map((v) => ({ ...leer, titel: o.groups.find((g) => g.id === v.group)?.name ?? v.title, wege: [kuerze(v.moves.map((m) => m.san), ich).join(' ')] }));
-  if (ERST[o.id]) kapitel.unshift({ ...leer, titel: 'Die häufigste Folge', wege: [kuerze(ERST[o.id].split(' '), ich).join(' ')] });
+  const kapitel = erste.map((v) => {
+    const titel = o.groups.find((g) => g.id === v.group)?.name ?? v.title;
+    return { ...leer, titel, name: variante(v.book_name), wege: [kuerze(v.moves.map((m) => m.san), ich).join(' ')] };
+  });
+  if (ERST[o.id]) kapitel.unshift({ ...leer, titel: 'Die häufigste Folge', name: '', wege: [kuerze(ERST[o.id].split(' '), ich).join(' ')] });
   // Kapitelnamen ohne Notation. Bleibt nichts übrig, sagt der erste abweichende Zug, worum es geht.
   const da = [];
   for (const k of kapitel) {
     k.titel = k.titel.split(':')[0].replace(/(\d+\.+|…|\.{3})\s?\S+/g, '').replace(/^[\s,]*(und|oder)\b|\b(und|oder)[\s,]*$/g, '').trim();
     if (!/[a-zäöü]{4}/.test(k.titel) || /[a-h][1-8]/.test(k.titel)) k.titel = abweichung(k.wege[0].split(' '), da, ich);
     if (kapitel.some((x) => x !== k && x.titel === k.titel)) k.titel += ', zweiter Weg';
+    if (k.name === k.titel) k.name = '';
     da.push(k.wege[0].split(' '));
   }
   return { side: ich, kapitel, partie: kapitel.map((k, i) => [kapitel.length - i, k.wege[0]]), plan: 'Figuren raus, dann der König in Sicherheit' };

@@ -3,7 +3,7 @@
 import { Chess } from './chess.js';
 import { Board, INOUT, OUT, play, reduced } from './brett.js';
 import { opts } from './training.js';
-import { strich, tief } from './designs.js';
+import { strich } from './designs.js';
 import { h } from './teile.js';
 import { absicht, bedroht, grund, strafe } from './grund.js';
 import { antwort } from './gegner.js';
@@ -22,16 +22,15 @@ export function runde(eigene, kennt) {
 }
 
 export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 0 }) {
-  const ich = lek.side, el = h(`<section class="v linie lek"><div class="tools"><a class="btn" href="${zurueck}">Beenden</a><ol class="kap"></ol></div><div class="bw"></div><div class="col"><div class="mark"><i></i><div class="say" role="status"><strong></strong><span></span><div class="tun"></div></div></div></div></section>`);
-  const q = (s) => el.querySelector(s), mark = q('.mark'), say = q('.say'), tun = q('.tun'), kette = h('<ol class="kette" aria-label="Deine Züge"></ol>');
-  const be = document.createElement('div'), ptr = h('<div class="ptr"></div>');
+  const ich = lek.side, el = h(`<section class="v linie lek"><div class="tools"><a class="btn" href="${zurueck}">Beenden</a><ol class="kap"></ol></div><div class="bw"></div><div class="col"><div class="say" role="status"><strong></strong><span></span><div class="tun"></div></div></div></section>`);
+  const q = (s) => el.querySelector(s), say = q('.say'), tun = q('.tun'), kette = h('<ol class="kette" aria-label="Deine Züge"></ol>');
+  const be = document.createElement('div');
   q('.bw').append(kette, be);
   const da = new Set(fertig), wissen = new Map(); // Stellung → wie oft ohne Hilfe richtig
-  let c = new Chess(), kap = start, soll = null, frei = null, frage = null, frageZiel = null, los = null, uhr = [], lauf = 0, weg = [], letzter = null, taste = null;
+  let c = new Chess(), kap = start, soll = null, frei = null, frage = null, frageZiel = null, los = null, lauf = 0, weg = [], letzter = null, taste = null;
   const b = new Board(be, { grab: () => eile(), tryMove: (a, z) => ziehe(a, z) });
   b.flip = ich === 'b';
   b.pfeil = strich;
-  b.pcs.before(ptr);
   b.drawCoords();
   b.legal = (sq) => (soll || frei ? c.moves({ square: sq, verbose: true }).map((m) => m.to) : []);
   b.ask = (sq) => { if (!frage) return false; if (sq) frage(sq); return true; };
@@ -42,22 +41,19 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 
     for (const k of ['dran', 'ziel', 'gefahr', 'bad']) b.mark(k, p[k] ?? []);
     b.arrows((p.a ?? []).map(([x, blass]) => [farbe(x.slice(0, 2)), x.slice(0, 2), x.slice(2), blass]));
   };
-  /** Satz, Zusatz und das Feld, auf das die Linie zeigt. */
-  const sage = (t, sq = null, zusatz = '', ...knoepfe) => {
+  /** Der Satz steht immer an derselben Stelle. */
+  const sage = (t, zusatz = '', ...knoepfe) => {
     const [a, d] = say.children;
     if (a.textContent !== t) play(a, [{ opacity: 0.2 }, { opacity: 1 }], { duration: 180, easing: OUT });
     a.textContent = t; d.textContent = zusatz;
     tun.replaceChildren(...knoepfe);
-    const [x, y] = sq ? b.xy(sq) : [7, 3];
-    ptr.style.setProperty('--y', y); ptr.style.setProperty('--n', sq ? 7 - x : 0);
-    mark.style.setProperty('--y', y);
-    tief(mark, say, y);
   };
   const knopf = (t, f, pri) => { const x = h(`<button class="btn${pri ? ' pri' : ''}"></button>`); x.textContent = t; x.onclick = f; return x; };
-  const zeigs = () => knopf('Zeig’s mir', () => { hilf(2); });
+  const zeigs = () => knopf('Zeig’s mir', () => hilf());
   const liste = () => q('.kap').replaceChildren(...[...lek.kapitel, { titel: 'Partie', merk: '' }].map((k, i) => {
     const e = h('<li><button><b></b><span></span></button></li>'), k0 = e.firstChild;
     k0.firstChild.textContent = i + 1; k0.lastChild.textContent = da.has(i) && k.merk ? k.merk : k.titel;
+    if (k.name) { const n = document.createElement('small'); n.textContent = k.name; k0.lastChild.append(n); }
     e.className = i === kap ? 'now' : da.has(i) ? 'done' : '';
     if (i === kap) k0.setAttribute('aria-current', 'step');
     k0.onclick = () => beginne(i);
@@ -79,22 +75,22 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 
   const eile = () => { const f = los; los = null; f?.(); };
   const ruhe = (ms) => { const n = lauf; return new Promise((ok, weg) => { const t = setTimeout(eile, ms); los = () => { clearTimeout(t); n === lauf ? ok() : weg(ENDE); }; }); };
   const ENDE = Symbol('ende'), lesen = (t) => 900 + t.split(' ').length * 190;
-  const stopp = () => { lauf++; uhr.forEach(clearTimeout); uhr = []; soll = frei = frage = frageZiel = null; b.el.classList.remove('asking'); eile(); };
+  /** Der Satz bleibt stehen, bis man weitergeht: Knopf, Enter oder Griff ans Brett. */
+  const verstanden = () => { const n = lauf; tun.replaceChildren(knopf('Verstanden', eile, true)); taste = eile; return new Promise((ok, weg) => { los = () => { taste = null; tun.replaceChildren(); n === lauf ? ok() : weg(ENDE); }; }); };
+  const stopp = () => { lauf++; soll = frei = frage = frageZiel = null; b.el.classList.remove('asking'); eile(); };
   const starte = (f) => { stopp(); f().catch((e) => { if (e !== ENDE) throw e; }); };
   const setze = (m, wer) => { const x = c.move(m); b.move(x, new Chess(c.fen()), wer === 'er' ? 250 : 180); b.mark('last', [x.from, x.to]); klang(x, wer); letzter = x; return x; };
-  /** Hilfe: 1 = deine Figur, 2 = Figur, Pfeil und Ziel. Geholfen heißt: Dieser Zug zählt noch nicht als gekonnt. */
-  const hilf = (stufe) => {
+  /** Figur, Pfeil und Ziel: auf Wunsch oder nach zwei Fehlern. Geholfen heißt: Dieser Zug zählt noch nicht als gekonnt. */
+  const hilf = () => {
     if (!soll) return;
-    soll.hilfe = Math.max(soll.hilfe, stufe);
-    const m = soll.m;
-    malen(soll.hilfe > 1 ? { dran: [m.from], ziel: [m.to], a: [[m.from + m.to]] } : { dran: [m.from] });
-    if (soll.hilfe > 1) sage(soll.text, m.to); else sage(soll.lage, m.from, 'Diese Figur ist dran.', zeigs());
+    const { from, to } = soll.m;
+    soll.hilfe = true;
+    malen({ dran: [from], ziel: [to], a: [[from + to]] });
+    sage(soll.text);
   };
-  /** Wer zögert, bekommt Hilfe. Solange eine Figur gewählt ist, wartet die Uhr. */
-  const wecker = () => {
-    uhr.forEach(clearTimeout);
-    const nach = (ms, st) => setTimeout(function pruef() { if (!soll) return; if (b.marks.querySelector('.sel')) { uhr.push(setTimeout(pruef, 2000)); return; } hilf(st); }, ms);
-    uhr = [nach(8000, 1), nach(15000, 2)];
+  const abfrage = () => {
+    malen({ gefahr: soll.not.map((x) => x.slice(2)), a: soll.not.map((x) => [x]) });
+    sage(soll.lage, soll.fehler ? 'Noch ein Versuch.' : 'Was spielst du?', zeigs());
   };
   /** Ein eigener Zug. neu = wird zum ersten Mal gezeigt. */
   async function eigener(san, kapitel, ply, neu, nummer) {
@@ -105,46 +101,42 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 
     if (!neu && !wissen.get(key) && kapitel?.fragen[ply]) await fragen(kapitel.fragen[ply]);
     const n = lauf;
     await new Promise((ok, weg) => {
-      soll = { m, text: g.text, lage: lage.text, hilfe: neu ? 2 : 0, fehler: 0, falsch: kapitel?.falsch[ply] ?? {}, ok: () => (n === lauf ? ok() : weg(ENDE)) };
+      soll = { m, text: g.text, lage: lage.text, not, hilfe: neu, fehler: 0, falsch: kapitel?.falsch[ply] ?? {}, ok: () => (n === lauf ? ok() : weg(ENDE)) };
       if (neu) {
         malen({ dran: [m.from], ziel: [m.to], a: [[m.from + m.to]] });
-        sage(g.text, m.to, nummer ? '' : 'Zieh die markierte Figur auf das gelbe Feld.');
+        sage(g.text, nummer ? lage.text : 'Zieh die markierte Figur auf das gelbe Feld.');
         // Einmal vormachen: hin und zurück. Wer sie anfasst, übernimmt.
         const pc = b.at.get(m.from), t0 = b.tf(m.from), t1 = b.tf(m.to);
         play(pc, [{ transform: t0 }, { transform: t1, offset: 0.4, easing: 'linear' }, { transform: t1, offset: 0.62, easing: INOUT }, { transform: t0 }], { duration: 1300, delay: 200, easing: OUT });
-      } else {
-        malen({ gefahr: not.map((x) => x.slice(2)), a: not.map((x) => [x]) });
-        sage(lage.text, letzter?.to ?? null, 'Was spielst du?', zeigs());
-        wecker();
-      }
+      } else abfrage();
     });
-    const allein = !soll.hilfe;
-    soll = null; uhr.forEach(clearTimeout);
+    const allein = !soll.hilfe && !soll.fehler;
+    soll = null;
     wissen.set(key, (wissen.get(key) ?? 0) + (allein ? 1 : 0));
     kettenbild(nummer + 1);
     // Deckt der Zug etwas Eigenes, ist der Strich blass und ohne Spitze: Eine Spitze heißt immer „kann dorthin ziehen“.
     malen({ a: g.a.map((x) => [x, b.chess.get(x.slice(2))?.color !== gegner]) });
-    sage(g.text, m.to);
-    await ruhe(neu ? lesen(g.text) : 550);
+    sage(neu ? g.text : 'Richtig');
+    await (neu ? verstanden() : ruhe(550));
     return allein;
   }
   const gegner = ich === 'w' ? 'b' : 'w';
   async function fragen([text, ziel]) {
     let falsch = 0;
     frageZiel = ziel;
-    malen(); b.el.classList.add('asking'); sage(text, letzter?.to, 'Klick sie auf dem Brett an.');
+    malen(); b.el.classList.add('asking'); sage(text, 'Klick sie auf dem Brett an.');
     const n = lauf;
     await new Promise((ok, weg) => {
       frage = (sq) => {
         if (sq === ziel || falsch) return n === lauf ? ok() : weg(ENDE);
-        falsch++; b.mark('bad', [sq]); sage(text, letzter?.to, 'Nicht diese. Folge dem Weg der Figur.');
+        falsch++; b.mark('bad', [sq]); sage(text, 'Nicht diese. Noch ein Versuch.');
       };
       los = () => {}; // eine Frage wartet, sie läuft nicht ab
     });
     frage = frageZiel = null; b.el.classList.remove('asking');
     const von = b.chess.attackers(ziel, gegner)[0] ?? b.chess.attackers(ziel, ich)[0];
     malen({ gefahr: [ziel], a: von ? [[von + ziel]] : [] });
-    sage('Genau hier', ziel);
+    sage('Genau hier');
     await ruhe(1100);
   }
   function ziehe(von, nach) {
@@ -157,20 +149,19 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 
   /** Falscher Zug: Er bleibt stehen, der Gegner zeigt die Folge, dann geht es zurück. */
   async function daneben(m) {
     const s = soll, vor = new Chess(c.fen()), hand = s.falsch[m.san];
-    soll = null; uhr.forEach(clearTimeout); s.fehler++;
+    soll = null; s.fehler++;
     const nach = new Chess(c.fen()); nach.move(m);
     malen(); b.move(m, new Chess(nach.fen()), 180); b.mark('last', [m.from, m.to]); klang(m, 'ich');
     const st = strafe(vor, m.san), zug = hand?.[1] ?? st?.zug.san, text = hand?.[0] ?? st?.text ?? (letzter?.captured && s.m.to === letzter.to && m.to !== letzter.to ? 'Dann behält er, was er geschlagen hat' : null);
     try {
-      sage(text ?? 'Hier üben wir einen anderen Zug', m.to);
+      sage(text ?? 'Hier üben wir einen anderen Zug');
       await ruhe(600);
       if (zug) { const z = nach.move(zug); b.move(z, new Chess(nach.fen()), 250); b.mark('last', [z.from, z.to]); klang(z, 'er'); }
-      await ruhe(text ? 1900 : 1300);
+      await verstanden();
     } catch (e) { if (e === ENDE) return; throw e; }
     b.wandle(vor); b.mark('last', letzter ? [letzter.from, letzter.to] : []);
     soll = s;
-    hilf(s.fehler > 1 ? 2 : Math.max(1, s.hilfe));
-    wecker();
+    if (s.hilfe || s.fehler > 1) hilf(); else abfrage();
   }
   const vonVorn = async () => { c = new Chess(); letzter = null; malen(); b.mark('last', []); if (b.chess) b.wandle(new Chess(), 420); else b.set(new Chess()); await ruhe(b.chess ? 500 : 0); };
 
@@ -179,7 +170,7 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 
     let gut = true, nr = 0;
     await vonVorn();
     for (let i = 0; i <= bis; i++) {
-      if (new Chess(c.fen()).turn() !== ich) { await ruhe(i ? 350 : 250); setze(weg[i], 'er'); malen(); const l = absicht(c, letzter); sage(l.text, letzter.to); await ruhe(neu.includes(i + 1) ? 1100 : 300); }
+      if (new Chess(c.fen()).turn() !== ich) { await ruhe(i ? 350 : 250); setze(weg[i], 'er'); malen(); const l = absicht(c, letzter); sage(l.text); await ruhe(neu.includes(i + 1) ? 1100 : 300); }
       else gut = (await eigener(weg[i], kapitel, i, neu.includes(i), nr++)) && gut;
     }
     return gut;
@@ -191,7 +182,7 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 
       const d = new Chess(), keys = weg.map((s) => { const x = stellung(d); d.move(s); return x; }), eigene = keys.map((_, i) => i).filter((i) => (i % 2 ? 'b' : 'w') === ich);
       for (let voll = 0, erste = true; ;) {
         const r = runde(eigene, (i) => wissen.has(keys[i]));
-        if (!erste) { sage(r.neu.length ? 'Von vorn, und ein Stück weiter' : voll ? 'Noch einmal, gleich sitzt es' : 'Jetzt alles allein'); await ruhe(1100); }
+        if (!erste) { const s = r.neu.length ? 'Von vorn, und ein Stück weiter' : voll ? 'Noch einmal, gleich sitzt es' : 'Jetzt alles allein'; sage(s); await ruhe(lesen(s)); }
         erste = false;
         const gut = await spiele(kapitel, r.bis, r.neu);
         if (!r.neu.length && (gut || ++voll > 2)) break;
@@ -199,7 +190,7 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 
     }
     da.add(k); merke([...da]); liste(); schluss();
     malen(); b.mark('last', []);
-    sage(kapitel.merk || 'Diese Züge sitzen', null, `${kette.children.length} Züge in diesem Kapitel.`, knopf(k + 1 < lek.kapitel.length ? `Weiter: ${lek.kapitel[k + 1].titel}` : 'Jetzt die Partie', () => beginne(k + 1), true), ...(k + 1 < lek.kapitel.length ? [knopf('Gleich eine Partie', () => beginne(lek.kapitel.length))] : []));
+    sage(kapitel.merk || 'Diese Züge sitzen', `${kette.children.length} Züge in diesem Kapitel.`, knopf(k + 1 < lek.kapitel.length ? `Weiter: ${lek.kapitel[k + 1].titel}` : 'Jetzt die Partie', () => beginne(k + 1), true), ...(k + 1 < lek.kapitel.length ? [knopf('Gleich eine Partie', () => beginne(lek.kapitel.length))] : []));
     taste = () => beginne(k + 1);
   }
   const schluss = () => {
@@ -240,16 +231,16 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 
       if (fen) { c = new Chess(fen); b.wandle(new Chess(fen)); b.mark('last', []); malen(); letzter = null; zeile = ['Zurück. Was spielst du?', '']; }
       while (!c.isGameOver()) {
         if (c.turn() !== ich) { await ruhe(700); setze(antwort(new Chess(c.fen())).san, 'er'); malen(); const l = absicht(c, letzter); zeile = [l.art === 'droht' ? 'Er hat gezogen. Was will er?' : l.text, zurueckAuf.length ? '' : zeile[1]]; if (c.isGameOver()) break; }
-        sage(zeile[0], letzter?.to ?? null, zeile[1], knopf('Was droht?', droht), knopf('Zug zurück', nimm), knopf('Neue Partie', () => beginne(lek.kapitel.length)));
+        sage(zeile[0], zeile[1], knopf('Was droht?', droht), knopf('Zug zurück', nimm), knopf('Neue Partie', () => beginne(lek.kapitel.length)));
         zurueckAuf.push(c.fen());
         const m = lauf;
         await new Promise((ok, weg) => { frei = () => (m === lauf ? ok() : weg(ENDE)); });
         malen();
       }
       ton('ende');
-      sage(c.isCheckmate() ? (c.turn() === ich ? 'Er setzt dich matt' : 'Matt. Du hast gewonnen') : 'Unentschieden', null, bilanz, knopf('Neue Partie', () => beginne(lek.kapitel.length), true), knopf('Zug zurück', nimm));
+      sage(c.isCheckmate() ? (c.turn() === ich ? 'Er setzt dich matt' : 'Matt. Du hast gewonnen') : 'Unentschieden', bilanz, knopf('Neue Partie', () => beginne(lek.kapitel.length), true), knopf('Zug zurück', nimm));
     }
-    if (c.turn() !== ich) { sage(zeile[0], null, zeile[1]); await ruhe(3200); }
+    if (c.turn() !== ich) { sage(zeile[0], zeile[1]); await ruhe(3200); }
     await weiter(null);
   }
   const droht = () => {
@@ -266,10 +257,10 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 
     weg: stopp,
     neu() {},
     /** Für Prüfskripte: was gerade erwartet wird. */
-    pruef: () => ({ flip: b.flip, soll: soll?.m, hilfe: soll?.hilfe, frage: frageZiel, frei: !!frei, falsch: soll && c.moves({ verbose: true }).find((m) => soll.falsch[m.san] || (m.san !== soll.m.san && m.piece === 'q')) }),
+    pruef: () => ({ flip: b.flip, soll: soll?.m, hilfe: soll?.hilfe, frage: frageZiel, frei: !!frei, zug: frei && c.moves({ verbose: true })[0], wartet: tun.textContent === 'Verstanden', falsch: soll && c.moves({ verbose: true }).find((m) => soll.falsch[m.san] || (m.san !== soll.m.san && m.piece === 'q')) }),
     taste(k) {
       if (k === 'Enter' && taste && document.activeElement?.tagName !== 'BUTTON') return taste(), true;
-      if (k === 'h') return hilf(2), true;
+      if (k === 'h') return hilf(), true;
       if (k === 'Escape') return (location.hash = zurueck), true;
     },
   };
