@@ -110,7 +110,7 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {} }) {
   };
   /** Ein eigener Zug. neu = wird zum ersten Mal gezeigt, ende = danach spielt er das Häppchen allein. */
   async function eigener(san, kapitel, ply, neu, nummer, ende = false) {
-    const vor = new Chess(c.fen()), m = vor.moves({ verbose: true }).find((x) => x.san === san), key = stellung(c), hand = kapitel?.w[san] ?? alle.find((k) => k.w[san])?.w[san];
+    const vor = new Chess(c.fen()), m = vor.moves({ verbose: true }).find((x) => x.san === san), key = stellung(c), hand = kapitel?.w[ply + san] ?? kapitel?.w[san] ?? alle.find((k) => k.w[san])?.w[san];
     const g = hand ? { text: hand[0], a: hand[1] ? [hand[1]] : [] } : grund(vor, m, letzter);
     const lage = letzter ? absicht(vor, letzter) : { text: 'Du beginnst', a: [] }, not = lage.art === 'droht' || lage.art === 'schach' ? lage.a : [];
     kettenbild(nummer);

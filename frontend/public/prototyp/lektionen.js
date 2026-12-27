@@ -2,6 +2,7 @@
 // Je Kapitel: wege = Zugfolgen; w = Satz zum eigenen Zug [Text, Pfeil]; fragen = vor diesem Halbzug, Antwort ist ein Feld; falsch = was ein bestimmter Fehler kostet.
 import { Chess } from './chess.js';
 import { HAND } from './handlektionen.js';
+import { WEITERE } from './weitere.js';
 
 const CARO = {
   side: 'b',
@@ -119,10 +120,6 @@ const CARO = {
   ],
   plan: 'Figuren raus, König in Sicherheit',
 };
-/** Erste Wege der übrigen Openings: die auf Anfängerniveau häufigste Folge aus derselben Auszählung. */
-const ERST = {
-  sicilian: 'e4 c5 Nf3 Nc6 Bc4 e6 O-O Nf6 Nc3 d5', slav: 'd4 d5 c4 c6 Nc3 Nf6 Nf3 e6 e3 Nbd7',
-};
 /** Reihenfolge der Startseite: leicht zu verstehen und auf Anfängerniveau häufig. */
 export const START = ['caro-kann', 'italian', 'london', 'scandinavian', 'vienna-game', 'french', 'scotch', 'ruy-lopez'];
 
@@ -151,14 +148,15 @@ export function lektion(o, vid = null) {
     return { side: ich, kapitel: [{ ...leer, titel: v.title, name: variante(v.book_name) === v.title ? '' : variante(v.book_name), wege: [weg.join(' ')] }], partie: [[1, weg.join(' ')]], plan: '' };
   }
   if (o.id === 'caro-kann') return CARO;
-  if (HAND[o.id]) return HAND[o.id];
+  const hand = HAND[o.id] ?? WEITERE[o.id];
+  if (hand) return hand;
+  // Noch ohne Handtexte: aus den Linien der App berechnet
   const erste = [];
   for (const v of o.variations) if (v.side[0] === ich && !erste.some((x) => x.group === v.group) && erste.length < 3) erste.push(v);
   const kapitel = erste.map((v) => {
     const titel = o.groups.find((g) => g.id === v.group)?.name ?? v.title;
     return { ...leer, titel, name: variante(v.book_name), wege: [kuerze(v.moves.map((m) => m.san), ich).join(' ')] };
   });
-  if (ERST[o.id]) kapitel.unshift({ ...leer, titel: 'Die häufigste Folge', name: '', wege: [kuerze(ERST[o.id].split(' '), ich).join(' ')] });
   // Kapitelnamen ohne Notation. Bleibt nichts übrig, sagt der erste abweichende Zug, worum es geht.
   const da = [];
   for (const k of kapitel) {

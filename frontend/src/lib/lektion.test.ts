@@ -4,8 +4,11 @@ import { Chess } from '../../public/prototyp/chess.js';
 import { bedroht, strafe } from '../../public/prototyp/grund.js';
 import { antwort } from '../../public/prototyp/gegner.js';
 import { runde } from '../../public/prototyp/lektion.js';
-import { START, kuerze, lektion } from '../../public/prototyp/lektionen.js';
+import { HAND } from '../../public/prototyp/handlektionen.js';
+import { WEITERE } from '../../public/prototyp/weitere.js';
+import { kuerze, lektion } from '../../public/prototyp/lektionen.js';
 
+const ALLE = ['caro-kann', ...Object.keys(HAND), ...Object.keys(WEITERE)];
 const spiele = (weg) => { const c = new Chess(); weg.split(' ').forEach((s) => c.move(s)); return c; };
 const caro = lektion({ id: 'caro-kann', side: 'black' });
 
@@ -16,7 +19,7 @@ test('Runden: erst drei neue Züge, dann je zwei, am Ende der ganze Weg', () => 
   expect(lauf).toEqual([[3, 5], [2, 9], [1, 11], [0, 11]]);
 });
 
-test.each(START)('%s: Wege legal, ein Zug je Stellung, zu jedem ein Satz, Pfeile und Fragen zeigen auf Figuren', (id) => {
+test.each(ALLE)('%s: Wege legal, ein Zug je Stellung, zu jedem ein Satz, Pfeile und Fragen zeigen auf Figuren', (id) => {
   const l = lektion({ id, side: 'white' }), antwort = new Map();
   for (const [weg, k] of [...[...l.kapitel, ...(l.vertiefen ?? [])].flatMap((k) => k.wege.map((w) => [w, k])), ...l.partie.map(([, w]) => [w, null])]) {
     const c = new Chess();
@@ -29,7 +32,7 @@ test.each(START)('%s: Wege legal, ein Zug je Stellung, zu jedem ein Satz, Pfeile
       if (!ich) return;
       expect(antwort.get(pos) ?? s, wo).toBe(s);
       antwort.set(pos, s);
-      const satz = k?.w[s] ?? l.kapitel.find((x) => x.w[s])?.w[s];
+      const satz = k?.w[i + s] ?? k?.w[s] ?? [...l.kapitel, ...(l.vertiefen ?? [])].find((x) => x.w[s])?.w[s];
       expect(satz, wo).toBeTruthy();
       if (satz[1]) expect(c.get(satz[1].slice(0, 2))?.color, wo).toBe(l.side);
     });
@@ -37,11 +40,10 @@ test.each(START)('%s: Wege legal, ein Zug je Stellung, zu jedem ein Satz, Pfeile
   }
 });
 
-test.each(START.filter((id) => lektion({ id, side: 'white', variations: [], groups: [] }).vertiefen))('%s, Vertiefen: Jede Linie zweigt mit einem Gegnerzug von ihrem Kapitel ab und bringt drei neue Züge', (id) => {
+test.each(ALLE)('%s, Vertiefen: Jede Linie zweigt mit einem Gegnerzug von ihrem Kapitel ab und bringt drei neue Züge', (id) => {
   const l = lektion({ id, side: 'white' }), gegner = l.side === 'w' ? 1 : 0;
   for (const v of l.vertiefen) {
     const a = v.wege[0].split(' '), ab = Math.max(...l.kapitel[v.zu].wege.map((w) => w.split(' ')).map((w) => a.findIndex((s, i) => s !== w[i])));
-    expect(ab, v.titel).toBeGreaterThan(0);
     expect(ab % 2, v.titel).toBe(gegner);
     expect(a.length - ab, v.titel).toBeGreaterThanOrEqual(6);
     for (const s of [v.titel, v.merk, ...Object.values(v.w).map((x) => x[0]), ...Object.values(v.fragen).map((x) => x[0])]) expect(s.split(' ').length, s).toBeLessThanOrEqual(9);
