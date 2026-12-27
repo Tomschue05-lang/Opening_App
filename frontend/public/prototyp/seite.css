@@ -13,7 +13,7 @@ body { overflow-x: hidden; } h1 { font-size: 30px; line-height: 36px; font-weigh
 .ort .col .pille { margin-bottom: 16px; }
 @media (hover: hover) { .kopf a:hover, #suchen:hover, #zahnrad:hover, .krumen a:hover, .dahinter :is(a, button):hover, .wahl :hover { color: var(--ink); } }
 
-.ort { position: relative; } .ort .tools > div:first-child { width: 100%; max-width: 320px; min-height: 0; overflow: auto; scrollbar-width: none; } .ort .tools { align-items: flex-start; gap: 16px; padding-right: 40px; } .ort .acts { align-self: flex-start; width: 220px; }
+.ort { position: relative; } .ort .tools > div:first-child { width: 100%; max-width: 320px; min-height: 0; overflow: auto; scrollbar-width: none; } .ort .tools { align-items: flex-start; gap: 16px; padding-right: 40px; } .ort .acts { align-self: flex-start; width: 240px; }
 .linie:not(.ort) .tools { align-items: flex-start; gap: 14px; } .linie:not(.ort) .merk { margin-bottom: auto; } .linie .tools .btn { justify-content: flex-start; } .linie .tools .btn.sq { justify-content: center; }
 .krumen { display: flex; flex-wrap: wrap; gap: 2px 12px; color: var(--mute); margin-bottom: 12px; font-size: 16px; line-height: 24px; } .krumen :last-child { color: var(--ink); }
 .wo p { color: var(--mute); margin-top: 6px; } .wo + .hinweis, .hinweis { color: var(--mute); margin-top: 14px; text-wrap: pretty; } .hinweis:empty { display: none; }
@@ -23,9 +23,9 @@ body { overflow-x: hidden; } h1 { font-size: 30px; line-height: 36px; font-weigh
 .ort .col { padding: 0 24px 0 28px; display: flex; flex-direction: column; min-width: 0; } .roll { flex: 1; min-height: 0; overflow: auto; scrollbar-gutter: stable; scrollbar-width: thin; scrollbar-color: var(--line) transparent; } .roll h2 { padding: 22px 0 6px; } .roll h2:first-child { padding-top: 0; }
 .reihe { width: 100%; min-height: 48px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--line); background: none; display: grid; grid-template-columns: auto 1fr auto; column-gap: 12px; align-items: center; text-align: left; } .reihe strong { font-size: 22px; line-height: 28px; font-weight: 600; min-width: 84px; } .reihe small { display: block; font-size: 15px; font-weight: 400; color: var(--mute); } .reihe b { font-weight: 500; line-height: 21px; text-wrap: balance; } .reihe span { color: var(--mute); font-size: 15px; } .reihe:focus-visible { outline-offset: -2px; }
 .reihe .stand { grid-column: 2 / 4; margin-top: 6px; } .kann { width: 10px; height: 10px; border: 1px solid var(--mute); } .kann.ja { background: var(--ink); border-color: var(--ink); }
-.reihe.an { background: var(--raise); } .namen .reihe { grid-template-columns: 1fr auto; }
+.roll .reihe { padding: 8px 12px; } .reihe.an { background: var(--raise); } .namen .reihe { grid-template-columns: 1fr auto; }
 /* Zugbaum: Haarlinien führen vom Zweig zu seinen Kindern */
-.baum { margin-left: -6px; } .baum h2 { padding-left: 6px; } .baum .reihe { min-height: 44px; padding: 11px 6px; align-items: start; border-bottom-color: transparent; } .baum .reihe > i { margin-top: 6px; } .baum .kann ~ span { grid-column: 2; }
+.baum { margin-left: -6px; } .baum h2 { padding-left: 6px; } .roll.baum .reihe { min-height: 44px; padding: 11px 6px; align-items: start; border-bottom-color: transparent; } .baum .reihe > i { margin-top: 6px; } .baum .kann ~ span { grid-column: 2; }
 .zweig { position: relative; } .ast { margin-left: 11px; padding-left: 6px; } .ast > .zweig::before { content: ''; position: absolute; left: -6px; top: 0; bottom: 0; border-left: 1px solid var(--line); } .ast > .zweig:last-child::before { bottom: auto; height: 22px; } .ast > .zweig::after { content: ''; position: absolute; left: -6px; top: 22px; width: 9px; border-top: 1px solid var(--line); }
 .pfeil { width: 10px; height: 10px; display: grid; place-items: center; } .pfeil::before { content: ''; width: 7px; height: 7px; border: solid var(--mute); border-width: 0 1.5px 1.5px 0; transform: translateX(-2px) rotate(-45deg); } [aria-expanded='true'] > .pfeil::before { transform: translateY(-2px) rotate(45deg); }
 

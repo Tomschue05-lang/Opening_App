@@ -92,8 +92,8 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 
     malen({ gefahr: soll.not.map((x) => x.slice(2)), a: soll.not.map((x) => [x]) });
     sage(soll.lage, soll.fehler ? 'Noch ein Versuch.' : 'Was spielst du?', zeigs());
   };
-  /** Ein eigener Zug. neu = wird zum ersten Mal gezeigt. */
-  async function eigener(san, kapitel, ply, neu, nummer) {
+  /** Ein eigener Zug. neu = wird zum ersten Mal gezeigt, ende = danach spielt er das Häppchen allein. */
+  async function eigener(san, kapitel, ply, neu, nummer, ende = false) {
     const vor = new Chess(c.fen()), m = vor.moves({ verbose: true }).find((x) => x.san === san), key = stellung(c), hand = kapitel?.w[san] ?? lek.kapitel.find((k) => k.w[san])?.w[san];
     const g = hand ? { text: hand[0], a: hand[1] ? [hand[1]] : [] } : grund(vor, m, letzter);
     const lage = letzter ? absicht(vor, letzter) : { text: 'Du beginnst', a: [] }, not = lage.art === 'droht' || lage.art === 'schach' ? lage.a : [];
@@ -104,7 +104,7 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 
       soll = { m, text: g.text, lage: lage.text, not, hilfe: neu, fehler: 0, falsch: kapitel?.falsch[ply] ?? {}, ok: () => (n === lauf ? ok() : weg(ENDE)) };
       if (neu) {
         malen({ dran: [m.from], ziel: [m.to], a: [[m.from + m.to]] });
-        sage(g.text, nummer ? lage.text : 'Zieh die markierte Figur auf das gelbe Feld.');
+        sage(g.text, nummer ? (lage.art === 'ruhig' ? '' : lage.text) : 'Zieh die markierte Figur auf das gelbe Feld.');
         // Einmal vormachen: hin und zurück. Wer sie anfasst, übernimmt.
         const pc = b.at.get(m.from), t0 = b.tf(m.from), t1 = b.tf(m.to);
         play(pc, [{ transform: t0 }, { transform: t1, offset: 0.4, easing: 'linear' }, { transform: t1, offset: 0.62, easing: INOUT }, { transform: t0 }], { duration: 1300, delay: 200, easing: OUT });
@@ -116,8 +116,8 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 
     kettenbild(nummer + 1);
     // Deckt der Zug etwas Eigenes, ist der Strich blass und ohne Spitze: Eine Spitze heißt immer „kann dorthin ziehen“.
     malen({ a: g.a.map((x) => [x, b.chess.get(x.slice(2))?.color !== gegner]) });
-    sage(neu ? g.text : 'Richtig');
-    await (neu ? verstanden() : ruhe(550));
+    sage(neu ? g.text : 'Richtig', ende ? 'Gleich spielst du das allein.' : '');
+    await (ende ? verstanden() : ruhe(neu ? lesen(g.text) : 550));
     return allein;
   }
   const gegner = ich === 'w' ? 'b' : 'w';
@@ -170,8 +170,8 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 
     let gut = true, nr = 0;
     await vonVorn();
     for (let i = 0; i <= bis; i++) {
-      if (new Chess(c.fen()).turn() !== ich) { await ruhe(i ? 350 : 250); setze(weg[i], 'er'); malen(); const l = absicht(c, letzter); sage(l.text); await ruhe(neu.includes(i + 1) ? 1100 : 300); }
-      else gut = (await eigener(weg[i], kapitel, i, neu.includes(i), nr++)) && gut;
+      if (new Chess(c.fen()).turn() !== ich) { await ruhe(i ? 350 : 250); setze(weg[i], 'er'); malen(); const zeigt = neu.includes(i + 1); if (!zeigt || i < neu[0]) sage(absicht(c, letzter).text); await ruhe(zeigt ? 1100 : 300); } // zwischen zwei neuen Zügen bleibt der Satz stehen
+      else gut = (await eigener(weg[i], kapitel, i, neu.includes(i), nr++, i === neu.at(-1))) && gut;
     }
     return gut;
   }
