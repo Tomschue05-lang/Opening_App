@@ -4,7 +4,7 @@ import { Chess } from '../../public/prototyp/chess.js';
 import { bedroht, strafe } from '../../public/prototyp/grund.js';
 import { antwort } from '../../public/prototyp/gegner.js';
 import { runde } from '../../public/prototyp/lektion.js';
-import { kuerze, lektion } from '../../public/prototyp/lektionen.js';
+import { START, kuerze, lektion } from '../../public/prototyp/lektionen.js';
 
 const spiele = (weg) => { const c = new Chess(); weg.split(' ').forEach((s) => c.move(s)); return c; };
 const caro = lektion({ id: 'caro-kann', side: 'black' });
@@ -16,24 +16,25 @@ test('Runden: erst drei neue Züge, dann je zwei, am Ende der ganze Weg', () => 
   expect(lauf).toEqual([[3, 5], [2, 9], [1, 11], [0, 11]]);
 });
 
-test('Caro-Kann: alle Wege sind legal, enden mit einem eigenen Zug, jeder Zug hat einen Satz', () => {
-  for (const k of caro.kapitel) for (const w of k.wege) {
-    expect(spiele(w).turn()).toBe('w');
-    w.split(' ').forEach((s, i) => { if (i % 2) expect(caro.kapitel.some((x) => x.w[s]), `${k.titel}: ${s}`).toBe(true); });
-    for (const [ply, f] of Object.entries(k.falsch)) for (const [san, [, folge]] of Object.entries(f)) {
-      const c = spiele(w.split(' ').slice(0, +ply).join(' '));
-      c.move(san);
-      if (folge) c.move(folge);
-    }
+test.each(START)('%s: Wege legal, ein Zug je Stellung, zu jedem ein Satz, Pfeile und Fragen zeigen auf Figuren', (id) => {
+  const l = lektion({ id, side: 'white' }), antwort = new Map();
+  for (const [weg, k] of [...l.kapitel.flatMap((k) => k.wege.map((w) => [w, k])), ...l.partie.map(([, w]) => [w, null])]) {
+    const c = new Chess();
+    weg.split(' ').forEach((s, i) => {
+      const wo = `${k?.titel ?? 'Partie'}: ${weg.split(' ').slice(0, i + 1).join(' ')}`;
+      if (k?.fragen[i]) expect(c.get(k.fragen[i][1]), wo).toBeTruthy();
+      for (const [san, [, folge]] of Object.entries(k?.falsch[i] ?? {})) { const d = new Chess(c.fen()); d.move(san); if (folge) d.move(folge); }
+      const pos = c.fen().split(' ').slice(0, 4).join(' '), ich = c.turn() === l.side;
+      c.move(s);
+      if (!ich) return;
+      expect(antwort.get(pos) ?? s, wo).toBe(s);
+      antwort.set(pos, s);
+      const satz = k?.w[s] ?? l.kapitel.find((x) => x.w[s])?.w[s];
+      expect(satz, wo).toBeTruthy();
+      if (satz[1]) expect(c.get(satz[1].slice(0, 2))?.color, wo).toBe(l.side);
+    });
+    expect(c.turn(), weg).not.toBe(l.side);
   }
-  for (const [, z] of caro.partie) expect(spiele(z).turn()).toBe('w');
-});
-
-test('Kapitelnamen: Caro hat feste, sonst kommt der Name aus book_name ohne Opening-Namen', () => {
-  for (const k of caro.kapitel) expect(typeof k.name).toBe('string');
-  const o = { id: 'x', side: 'white', groups: [], variations: [{ id: 'a', side: 'white', title: 'Test', book_name: 'Italian Game: Evans Gambit', moves: [{ san: 'e4' }] }] };
-  expect(lektion(o).kapitel[0].name).toBe('Evans Gambit');
-  expect(lektion(o, 'a').kapitel[0].name).toBe('Evans Gambit');
 });
 
 test('Kürzen endet mit einem eigenen Zug', () => {

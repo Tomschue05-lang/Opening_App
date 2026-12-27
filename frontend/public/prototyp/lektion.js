@@ -140,7 +140,7 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 
       los = () => {}; // eine Frage wartet, sie läuft nicht ab
     });
     frage = frageZiel = null; b.el.classList.remove('asking');
-    const von = b.chess.attackers(ziel, gegner)[0] ?? b.chess.attackers(ziel, ich)[0];
+    const von = b.chess.attackers(ziel, b.chess.get(ziel)?.color === ich ? gegner : ich)[0]; // wer die Figur angreift, nicht wer sie deckt
     malen({ gefahr: [ziel], a: von ? [[von + ziel]] : [] });
     sage('Genau hier');
     await ruhe(1100);
@@ -231,12 +231,12 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 
     malen(); schluss();
     da.add(lek.kapitel.length); merke([...da]); liste();
     const bilanz = `${allein} von ${n} Zügen allein.`, zurueckAuf = [];
-    let zeile = [`Eröffnung steht. Ab hier spielst du frei`, `${bilanz} ${lek.plan ? `Dein Plan: ${lek.plan}.` : ''}`];
+    let zeile = ['Ab hier spielst du frei', `${bilanz} ${lek.plan ? `Dein Plan: ${lek.plan}.` : ''}`];
     const nimm = () => { const f = zurueckAuf.pop(); if (!f) return; stopp(); starte(() => weiter(f)); };
     async function weiter(fen) {
       if (fen) { c = new Chess(fen); b.wandle(new Chess(fen)); b.mark('last', []); malen(); letzter = null; zeile = ['Zurück. Was spielst du?', '']; }
       while (!c.isGameOver()) {
-        if (c.turn() !== ich) { await denke(700); setze(antwort(new Chess(c.fen())).san, 'er'); malen(); const l = absicht(c, letzter); zeile = [l.art === 'droht' ? 'Er hat gezogen. Was will er?' : l.text, zurueckAuf.length ? '' : zeile[1]]; if (c.isGameOver()) break; }
+        if (c.turn() !== ich) { await denke(700); setze(antwort(new Chess(c.fen())).san, 'er'); malen(); const l = absicht(c, letzter); zeile = [l.art === 'droht' ? 'Er hat gezogen. Was will er?' : l.text, zurueckAuf.length ? '' : bilanz]; if (c.isGameOver()) break; }
         sage(zeile[0], zeile[1], knopf('Was droht?', droht), knopf('Zug zurück', nimm), knopf('Neue Partie', () => beginne(lek.kapitel.length)));
         zurueckAuf.push(c.fen());
         const m = lauf;
@@ -256,7 +256,7 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 
     sageText('Diese Figur kann er schlagen');
   };
   const sageText = (t) => { say.children[0].textContent = t; say.children[1].textContent = ''; };
-  function beginne(k) { stopp(); kap = k; taste = null; liste(); starte(() => (k < lek.kapitel.length ? kapitelLauf(k) : partie())); }
+  function beginne(k) { stopp(); kap = k; taste = null; tun.replaceChildren(); liste(); starte(() => (k < lek.kapitel.length ? kapitelLauf(k) : partie())); }
   return {
     el,
     da() { b.set(new Chess()); beginne(kap); },

@@ -1,6 +1,7 @@
-// Lektionen: kurze Wege, die auf Anfängerniveau wirklich vorkommen. Von Hand ist nur Caro-Kann, alles andere wird aus den Inhalten gebaut.
+// Lektionen: kurze Wege, die auf Anfängerniveau wirklich vorkommen. Von Hand sind die Openings der Startseite, alles andere wird aus den Inhalten gebaut.
 // Je Kapitel: wege = Zugfolgen; w = Satz zum eigenen Zug [Text, Pfeil]; fragen = vor diesem Halbzug, Antwort ist ein Feld; falsch = was ein bestimmter Fehler kostet.
 import { Chess } from './chess.js';
+import { HAND } from './handlektionen.js';
 
 const CARO = {
   side: 'b',
@@ -55,13 +56,11 @@ const CARO = {
     [12, 'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 c3 Nc6'], [6, 'e4 c6 Nf3 d5 e5 Bf5 d4 e6'], [9, 'e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Bc4 e6 Nf3 Nf6'],
     [6, 'e4 c6 Nf3 d5 Nc3 dxe4 Nxe4 Nf6'], [15, 'e4 c6 Bc4 d5 exd5 cxd5 Bb5+ Nc6'], [10, 'e4 c6 Nc3 d5 exd5 cxd5 d4 Nf6'], [3, 'e4 c6 Qh5 Nf6 Qf3 d5'],
   ],
-  plan: 'Springer und Läufer raus, dann der König in Sicherheit',
+  plan: 'Figuren raus, König in Sicherheit',
 };
 /** Erste Wege der übrigen Openings: die auf Anfängerniveau häufigste Folge aus derselben Auszählung. */
 const ERST = {
-  italian: 'e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5 O-O O-O c3 d6 h3', london: 'd4 d5 Bf4 Nc6 e3 Nf6 Nf3 e6 Bd3 Bd6 O-O', 'ruy-lopez': 'e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Bc5 c3 O-O d3 d6 h3',
-  scandinavian: 'e4 d5 exd5 Qxd5 Nc3 Qa5 Nf3 Nf6 d4 c6 Bd2 Bf5', french: 'e4 e6 Nf3 d5 exd5 exd5 d4 Nf6 Nc3 Bd6 Bg5 c6', 'vienna-game': 'e4 e5 Nc3 Nf6 Bc4 Nc6 d3 Bc5 Nf3 d6 O-O',
-  scotch: 'e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 d6 Nc3 Nf6 Bc4', sicilian: 'e4 c5 Nf3 Nc6 Bc4 e6 O-O Nf6 Nc3 d5', slav: 'd4 d5 c4 c6 Nc3 Nf6 Nf3 e6 e3 Nbd7',
+  sicilian: 'e4 c5 Nf3 Nc6 Bc4 e6 O-O Nf6 Nc3 d5', slav: 'd4 d5 c4 c6 Nc3 Nf6 Nf3 e6 e3 Nbd7',
 };
 /** Reihenfolge der Startseite: leicht zu verstehen und auf Anfängerniveau häufig. */
 export const START = ['caro-kann', 'italian', 'london', 'scandinavian', 'vienna-game', 'french', 'scotch', 'ruy-lopez'];
@@ -91,6 +90,7 @@ export function lektion(o, vid = null) {
     return { side: ich, kapitel: [{ ...leer, titel: v.title, name: variante(v.book_name) === v.title ? '' : variante(v.book_name), wege: [weg.join(' ')] }], partie: [[1, weg.join(' ')]], plan: '' };
   }
   if (o.id === 'caro-kann') return CARO;
+  if (HAND[o.id]) return HAND[o.id];
   const erste = [];
   for (const v of o.variations) if (v.side[0] === ich && !erste.some((x) => x.group === v.group) && erste.length < 3) erste.push(v);
   const kapitel = erste.map((v) => {
@@ -107,5 +107,5 @@ export function lektion(o, vid = null) {
     if (k.name === k.titel) k.name = '';
     da.push(k.wege[0].split(' '));
   }
-  return { side: ich, kapitel, partie: kapitel.map((k, i) => [kapitel.length - i, k.wege[0]]), plan: 'Figuren raus, dann der König in Sicherheit' };
+  return { side: ich, kapitel, partie: kapitel.map((k, i) => [kapitel.length - i, k.wege[0]]), plan: 'Figuren raus, König in Sicherheit' };
 }
