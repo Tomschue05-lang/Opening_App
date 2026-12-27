@@ -15,6 +15,7 @@ const zeichenfarbe = (e) => (e.altKey ? 'blue' : e.ctrlKey || e.metaKey ? 'red' 
 export class Board {
   constructor(el, { grab, tryMove }) {
     this.el = el;
+    this.tryMove = tryMove;
     this.flip = false;
     this.at = new Map();
     this.legal = () => [];
@@ -39,6 +40,7 @@ export class Board {
     };
     this.deselect = () => { select(null); if (drag?.el) this.home(drag.el, drag.sq); drag = null; };
     let draw = null;
+    el.addEventListener('mousedown', (e) => { if (this.wahl) e.preventDefault(); }); // sonst nimmt der Klick, der die Auswahl öffnet, ihr gleich den Fokus
     el.addEventListener('contextmenu', (e) => e.preventDefault());
     el.addEventListener('pointerdown', (e) => {
       const sq = sqAt(e);
@@ -61,7 +63,7 @@ export class Board {
       } else if (sel) {
         const from = sel;
         select(null);
-        if (sq !== from) tryMove(from, sq);
+        if (sq !== from) this.zieh(from, sq);
       }
     });
     el.addEventListener('pointermove', (e) => {
@@ -89,12 +91,38 @@ export class Board {
       const to = e.type === 'pointerup' ? sqAt(e) : null;
       if (!d.moved) { if (d.asks && this.ask?.(null)) this.ask(d.sq); else if (d.was) select(null); return; }
       select(null);
-      if (to && to !== d.sq) tryMove(d.sq, to);
+      if (to && to !== d.sq) this.zieh(d.sq, to);
       else this.home(d.el, d.sq);
     };
     el.addEventListener('pointerup', up);
     el.addEventListener('pointercancel', up);
   }
+  /** Zug von Hand. Erreicht ein Bauer die letzte Reihe, wählt man erst die Figur, wie bei chess.com. */
+  zieh(von, nach) {
+    const el = this.at.get(von), farbe = el.dataset.p[0];
+    if (el.dataset.p[1] !== 'p' || !/[18]/.test(nach[1]) || !this.legal(von).includes(nach)) return this.tryMove(von, nach);
+    this.slide(el, [this.tf(nach)], { duration: 140, easing: OUT });
+    const w = document.createElement('div'), [c, r] = this.xy(nach);
+    w.className = 'umwandeln' + (r ? ' unten' : '');
+    w.innerHTML = `<div role="group" aria-label="Figur wählen" style="left:${c * 12.5}%">${[['q', 'Dame'], ['n', 'Springer'], ['r', 'Turm'], ['b', 'Läufer']].map(([t, n]) => `<button data-t="${t}" aria-label="${n}"><img alt="" draggable="false" src="pieces/${farbe}${t.toUpperCase()}.svg"></button>`).join('')}</div>`;
+    const zu = (t) => { if (this.wahl !== zu) return; this.wahl = null; w.remove(); if (t) this.tryMove(von, nach, t); else if (this.at.get(von) === el) this.home(el, von); };
+    let gedrueckt = false; // der Klick, der die Auswahl öffnet, darf nicht schon wählen
+    this.wahl?.();
+    this.wahl = zu;
+    for (const e of ['pointerdown', 'pointerup', 'pointermove']) w.addEventListener(e, (x) => { x.stopPropagation(); if (e === 'pointerdown') { gedrueckt = true; x.preventDefault(); } }); // der Fokus bleibt in der Auswahl
+    w.onclick = (e) => (gedrueckt || !e.detail) && zu(e.target.closest('button')?.dataset.t);
+    w.onkeydown = (e) => {
+      const i = [...w.firstChild.children].indexOf(document.activeElement), n = { ArrowDown: r ? -1 : 1, ArrowUp: r ? 1 : -1 }[e.key];
+      if (e.key !== 'Tab') e.stopPropagation();
+      if (n) { e.preventDefault(); w.firstChild.children[(i + n + 4) % 4].focus(); }
+      if (e.key === 'Escape') zu();
+    };
+    w.addEventListener('focusout', (e) => { if (!w.contains(e.relatedTarget) && document.hasFocus()) zu(); });
+    this.el.append(w);
+    w.querySelector('button').focus({ preventScroll: true });
+  }
+  /** Figur wechseln, etwa Bauer zu Dame. */
+  werde(el, p) { el.dataset.p = p; el.firstChild.src = `pieces/${p[0]}${p[1].toUpperCase()}.svg`; }
   name(c, w) { return this.flip ? 'hgfedcba'[c] + (w + 1) : 'abcdefgh'[c] + (8 - w); }
   xy(sq) {
     const c = sq.charCodeAt(0) - 97, w = 8 - sq[1];
@@ -122,7 +150,7 @@ export class Board {
   }
   turn() { this.flip = !this.flip; this.drawCoords(); this.set(this.chess); }
   /** Neue Stellung: Selbstgezeichnetes verschwindet, wie in der App. */
-  now(chess) { if (chess !== this.chess) this.drawn = []; this.chess = chess; }
+  now(chess) { if (chess !== this.chess) { this.drawn = []; this.wahl?.(); } this.chess = chess; }
   set(chess) {
     this.now(chess);
     this.pcs.replaceChildren();
@@ -138,12 +166,13 @@ export class Board {
     this.pcs.append(d);
     this.at.set(sq, d);
   }
-  /** Nimmt den Zug m zurück; chess ist die Stellung davor. shortcut: keine Umwandlung, die Linie hat keine. */
+  /** Nimmt den Zug m zurück; chess ist die Stellung davor. */
   back(m, chess, dur) {
     this.now(chess);
     const el = this.at.get(m.to);
     this.at.delete(m.to);
     this.at.set(m.from, el);
+    if (m.promotion) this.werde(el, m.color + 'p');
     if (m.captured) this.add(m.flags.includes('e') ? m.to[0] + m.from[1] : m.to, m.color === 'w' ? 'b' : 'w', m.captured);
     this.slide(el, [this.tf(m.from)], { duration: dur, easing: OUT });
     if (/[kq]/.test(m.flags)) {
@@ -169,6 +198,7 @@ export class Board {
     if (cap) { this.at.get(cap)?.remove(); this.at.delete(cap); }
     this.at.delete(m.from);
     this.at.set(m.to, el);
+    if (m.promotion) this.werde(el, m.color + m.promotion);
     this.slide(el, [this.tf(m.to)], { duration: dur, easing: OUT });
     if (/[kq]/.test(m.flags)) {
       const r = m.from[1], k = m.flags.includes('k');

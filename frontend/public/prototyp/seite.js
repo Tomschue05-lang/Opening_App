@@ -41,7 +41,7 @@ function geruest({ zug, legal } = {}) {
   const el = h('<section class="v linie ort"><div class="tools"></div><div class="bw"></div><div class="col"></div></section>');
   const [tools, bw, col] = el.children, be = document.createElement('div');
   bw.append(be);
-  const b = new Board(be, { grab() {}, tryMove: (a, z) => { const m = b.chess.moves({ square: a, verbose: true }).find((x) => x.to === z); if (m && zug) zug(m); else b.home(b.at.get(a), a); } });
+  const b = new Board(be, { grab() {}, tryMove: (a, z, figur) => { const m = b.chess.moves({ square: a, verbose: true }).find((x) => x.to === z && x.promotion === figur); if (m && zug) zug(m); else b.home(b.at.get(a), a); } });
   b.pfeil = strich;
   b.legal = (sq) => (legal && !legal() ? [] : zug && b.chess ? b.chess.moves({ square: sq, verbose: true }).map((m) => m.to) : []);
   const ziel = h('<div class="key no"></div>');

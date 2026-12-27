@@ -28,7 +28,7 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 
   q('.bw').append(kette, be);
   const da = new Set(fertig), wissen = new Map(); // Stellung → wie oft ohne Hilfe richtig
   let c = new Chess(), kap = start, soll = null, frei = null, frage = null, frageZiel = null, los = null, lauf = 0, weg = [], letzter = null, taste = null;
-  const b = new Board(be, { grab: () => eile(), tryMove: (a, z) => ziehe(a, z) });
+  const b = new Board(be, { grab: () => eile(), tryMove: ziehe });
   b.flip = ich === 'b';
   b.pfeil = strich;
   b.drawCoords();
@@ -139,8 +139,8 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {}, start = 
     sage('Genau hier');
     await ruhe(1100);
   }
-  function ziehe(von, nach) {
-    const alle = c.moves({ square: von, verbose: true }).filter((x) => x.to === nach), m = alle.find((x) => x.promotion === 'q') ?? alle[0];
+  function ziehe(von, nach, figur) {
+    const alle = c.moves({ square: von, verbose: true }).filter((x) => x.to === nach), m = alle.find((x) => x.promotion === figur);
     if (!m || !(soll || frei)) return b.home(b.at.get(von), von);
     if (frei) { const f = frei; frei = null; setze(m, 'ich'); return f(); }
     if (m.san === soll.m.san) { setze(m, 'ich'); return soll.ok(); }
