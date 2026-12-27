@@ -4,6 +4,43 @@ const MITTE = 'Platz in der Mitte, Bahn frei für den Läufer', KOENIG = ['Köni
 const RAUS = ['Läufer raus, solange der Weg frei ist', ''], TUER = 'Der Läufer ist draußen, jetzt schließt du die Tür', ZU = ['Jetzt kommt dein Läufer nicht mehr raus'];
 const PLAN = 'Figuren raus, König in Sicherheit';
 
+const F7 = 'Dein Läufer zielt auf den Bauern neben seinem König';
+/** Abweichungen schon im zweiten Zug: gleich für jedes Opening mit e4 e5 Nf3. zu = Kapitel, unter dem die Linie steht. */
+const RUSSISCH = (zu) => ({
+  zu, titel: 'Er greift zurück an', name: 'Petrov\'s Defense', merk: 'Nimm den Bauern, dann lauert deine Dame',
+  wege: ['e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 d5 d3 Nf6 Nc6+'],
+  w: {
+    Nxe5: ['Er deckt seinen Bauern nicht. Nimm ihn', ''], Qe2: ['Deine Dame greift den Springer an', 'e2e4'], d3: ['Noch einer gegen seinen Springer', 'd3e4'],
+    'Nc6+': ['Deine Dame gibt Schach, dein Springer holt seine', 'c6d8'],
+  },
+  fragen: { 8: ['Welche Figur greifst du gerade an?', 'e4'] },
+  falsch: {},
+});
+const PHILIDOR = (zu) => ({
+  zu, titel: 'Er deckt mit dem Bauern', name: 'Philidor Defense', merk: 'Sofort in die Mitte, dann Figuren raus',
+  wege: ['e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bc4'],
+  w: { d4: ['Noch einer gegen seinen Bauern', 'd4e5'], Nxd4: ['Dein Springer nimmt zurück und steht in der Mitte', ''], Nc3: ['Noch ein Springer. Er deckt deinen Bauern', 'c3e4'], Bc4: [F7, 'c4f7'] },
+  fragen: { 8: ['Welchen Bauern greift sein Springer an?', 'e4'] },
+  falsch: {},
+});
+const DAMIANO = (zu) => ({
+  zu, titel: 'Er deckt mit dem falschen Bauern', name: 'Damiano Defense', merk: 'Springer geben, König jagen, Turm holen',
+  wege: ['e4 e5 Nf3 f6 Nxe5 fxe5 Qh5+ g6 Qxe5+ Qe7 Qxh8'],
+  w: {
+    Nxe5: ['Nimm trotzdem, sein König steht jetzt offen', ''], 'Qh5+': ['Schach. Den Weg hat er selbst geöffnet', 'h5e8'],
+    'Qxe5+': ['Wieder Schach, und der Turm ist angegriffen', 'e5h8'], Qxh8: ['Da steht der Turm. Nimm ihn', ''],
+  },
+  fragen: {},
+  falsch: {},
+});
+const LAEUFER = (zu) => ({
+  zu, titel: 'Er lässt seinen Bauern stehen', name: '', merk: 'Nimm den Bauern, dann sperr den Läufer aus',
+  wege: ['e4 e5 Nf3 Bc5 Nxe5 Qf6 d4 Bb6 Nc3'],
+  w: { Nxe5: ['Er deckt seinen Bauern nicht. Nimm ihn', ''], d4: ['Dein Bauer stoppt den Läufer und greift an', 'd4c5'], Nc3: ['Springer raus. Er deckt deinen Bauern', 'c3e4'] },
+  fragen: { 6: ['Wo droht er matt?', 'f2'] },
+  falsch: {},
+});
+
 export const HAND = {
   italian: {
     side: 'w',
@@ -50,6 +87,26 @@ export const HAND = {
         falsch: {},
       },
     ],
+    vertiefen: [
+      RUSSISCH(0),
+      PHILIDOR(3),
+      LAEUFER(1),
+      {
+        zu: 0, titel: 'Er stößt in die Mitte', name: '', merk: 'Tauschen, König sicher, Turm auf die Linie',
+        wege: ['e4 e5 Nf3 Nc6 Bc4 Nf6 d3 d5 exd5 Nxd5 O-O Bg4 Re1'],
+        w: { exd5: ['Tausch die Bauern, seiner bleibt allein zurück', ''], Re1: ['Dein Turm greift seinen Bauern an', 'e1e5'] },
+        fragen: { 12: ['Welche Figur hält sein Läufer fest?', 'f3'] },
+        falsch: {},
+      },
+      DAMIANO(3),
+      {
+        zu: 1, titel: 'Er gibt Schach', name: '', merk: 'Springer dazwischen, dann der König',
+        wege: ['e4 e5 Nf3 Nc6 Bc4 Bc5 c3 d6 d4 exd4 cxd4 Bb4+ Nc3 Nf6 O-O Bxc3 bxc3'],
+        w: { Nc3: ['Dein Springer stellt sich dazwischen', ''], bxc3: ['Dein Bauer nimmt zurück und stützt die Mitte', 'c3d4'] },
+        fragen: { 14: ['Welchen Bauern greift sein Springer an?', 'e4'] },
+        falsch: {},
+      },
+    ],
     partie: [
       [16, 'e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5 O-O O-O c3 d6 h3'], [12, 'e4 e5 Nf3 Nc6 Bc4 Nf6 d3 d6 O-O'], [12, 'e4 e5 Nf3 Nc6 Bc4 Nf6 d3 h6 O-O'],
       [14, 'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 O-O O-O d6 h3'], [10, 'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 d6 d4 exd4 cxd4 Bb6 O-O'],
@@ -90,6 +147,56 @@ export const HAND = {
         wege: ['d4 d5 Bf4 c5 e3 Nc6 c3 Nf6 Nf3 Qb6 Qb3'],
         w: { c3: ['Dieser Bauer deckt deine Mitte', 'c3d4'], Qb3: ['Deine Dame deckt alles und bietet Tausch an', 'b3b6'] },
         fragen: { 10: ['Welchen Bauern greift seine Dame an?', 'b2'] },
+        falsch: {},
+      },
+    ],
+    vertiefen: [
+      {
+        zu: 3, titel: 'Er opfert einen Bauern', name: 'Englund Gambit', merk: 'Nimm ihn und wehr das Schach ab',
+        wege: ['d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Nc3'],
+        w: {
+          dxe5: ['Er schenkt dir den Bauern. Nimm ihn', ''], Nf3: ['Dein Springer deckt den Bauern', 'f3e5'], Bf4: ['Dein Läufer deckt ihn auch noch', 'f4e5'],
+          Bd2: ['Läufer dazwischen, und er greift die Dame an', 'd2b4'], Nc3: ['Springer weg, jetzt deckt die Dame den Turm', 'd1a1'],
+        },
+        fragen: { 8: ['Welche Figur greift seine Dame außerdem an?', 'f4'] },
+        falsch: { 10: { Bc3: ['Dann hält er deinen Läufer fest', 'Bb4'] } },
+      },
+      {
+        zu: 0, titel: 'Er will Läufer tauschen', name: '', merk: 'Er tauscht, dein Turm wird frei',
+        wege: ['d4 d5 Bf4 e6 e3 Bd6 Bg3 Bxg3 hxg3 Nf6 Bd3'],
+        w: { Bg3: ['Dein Läufer geht zurück und bleibt gedeckt', ''], hxg3: ['Dein Bauer nimmt, der Turm hat freie Bahn', 'h1h7'], Bd3: ['Läufer und Turm zielen auf denselben Bauern', 'd3h7'] },
+        fragen: { 6: ['Welche Figur greift sein Läufer an?', 'f4'] },
+        falsch: {},
+      },
+      {
+        zu: 1, titel: 'Erst Springer, dann Läufer', name: '', merk: 'Auch hier: Biete den Tausch an',
+        wege: ['d4 d5 Bf4 Nc6 e3 Bf5 Bd3 Bxd3 Qxd3 e6 Nf3'],
+        w: { Bd3: ['Dein Läufer bietet seinem den Tausch an', 'd3f5'] },
+        fragen: {},
+        falsch: {},
+      },
+      {
+        zu: 0, titel: 'Er stellt den Läufer in die Ecke', name: '', merk: 'Derselbe Aufbau, egal was er macht',
+        wege: ['d4 Nf6 Bf4 g6 e3 Bg7 Nf3 O-O Be2 d6 O-O'],
+        w: { Be2: ['Läufer raus, gleich ist dein König sicher', ''] },
+        fragen: {},
+        falsch: {},
+      },
+      {
+        zu: 0, titel: 'Er greift deinen Läufer an', name: '', merk: 'Tauschen, dann den Bauern holen',
+        wege: ['d4 d5 Bf4 Nc6 e3 f6 Nf3 e5 dxe5 fxe5 Nxe5 Nxe5 Bxe5'],
+        w: {
+          Nf3: ['Dein Springer schaut auf dasselbe Feld', 'f3e5'], dxe5: ['Zwei Figuren helfen dir hier. Nimm', ''],
+          Nxe5: ['Dein Springer nimmt, der Läufer deckt ihn', 'f4e5'], Bxe5: ['Dein Läufer nimmt, du hast einen Bauern mehr', ''],
+        },
+        fragen: { 8: ['Welche Figur greift sein Bauer an?', 'f4'] },
+        falsch: {},
+      },
+      {
+        zu: 3, titel: 'Er tauscht in der Mitte', name: '', merk: 'Zurücknehmen und die Mitte decken',
+        wege: ['d4 d5 Bf4 c5 e3 cxd4 exd4 Nc6 c3 Nf6 Nf3'],
+        w: { exd4: ['Dein Bauer nimmt zurück und steht fest', ''] },
+        fragen: { 8: ['Welchen Bauern greift sein Springer an?', 'd4'] },
         falsch: {},
       },
     ],
@@ -141,6 +248,53 @@ export const HAND = {
         falsch: {},
       },
     ],
+    vertiefen: [
+      {
+        zu: 2, titel: 'Er deckt mit dem Bauern', name: '', merk: 'Damen tauschen, sein König bleibt stecken',
+        wege: ['e4 d5 d3 dxe4 dxe4 Qxd1+ Kxd1 Nf6 Nc3 e5'],
+        w: { 'Qxd1+': ['Tausch die Damen, sein König darf nicht rochieren', ''], Nf6: ['Dein Springer greift seinen Bauern an', 'f6e4'], e5: ['Platz in der Mitte, Bahn frei für den Läufer', 'f8c5'] },
+        fragen: {},
+        falsch: {},
+      },
+      {
+        zu: 0, titel: 'Er lässt deine Dame stehen', name: '', merk: 'Figuren raus, dann die lange Rochade',
+        wege: ['e4 d5 exd5 Qxd5 Nf3 Bg4 Be2 Nc6 O-O O-O-O'],
+        w: { Bg4: ['Dein Läufer hält den Springer fest', 'g4f3'], Nc6: ['Springer raus, bald ist Platz zum Rochieren', ''], 'O-O-O': ['König in Sicherheit, der Turm steht gleich gut', ''] },
+        fragen: {},
+        falsch: {},
+      },
+      {
+        zu: 3, titel: 'Er schwächt seinen König', name: '', merk: 'Läuft er in die Falle, gib Schach',
+        wege: ['e4 d5 f3 dxe4 fxe4 e5 Nf3 Bc5 Nxe5 Qh4+ g3 Qxe4+'],
+        w: {
+          dxe4: ['Tausch die Bauern, sein König steht offen', ''], e5: ['Dein Bauer hält seinen auf', ''], Bc5: ['Dein Läufer zielt auf seinen Königsplatz', 'c5g1'],
+          'Qh4+': ['Schach. Sein Springer fehlt jetzt als Wächter', 'h4e1'], 'Qxe4+': ['Schach, und sein Springer ist auch angegriffen', 'e4e5'],
+        },
+        fragen: {},
+        falsch: {},
+      },
+      {
+        zu: 0, titel: 'Er spielt vorsichtig', name: '', merk: 'Derselbe Aufbau: Springer, Rückweg, Läufer',
+        wege: ['e4 d5 exd5 Qxd5 Nc3 Qa5 d3 Nf6 Bd2 c6 Nf3 Bf5'],
+        w: {},
+        fragen: { 9: ['Wer steht hinter seinem Springer bereit?', 'd2'] },
+        falsch: {},
+      },
+      {
+        zu: 3, titel: 'Er schenkt dir einen Bauern', name: 'Blackmar-Diemer Gambit', merk: 'Nimm die Bauern und bau ruhig auf',
+        wege: ['e4 d5 d4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6'],
+        w: { dxe4: ['Er deckt den Bauern nicht. Nimm ihn', ''], exf3: ['Noch ein Bauer. Nimm auch den', ''], e6: ['Dein Bauer hält die Mitte, der Läufer kann raus', 'f8d6'] },
+        fragen: { 5: ['Welchen Bauern greift sein Springer an?', 'e4'] },
+        falsch: {},
+      },
+      {
+        zu: 2, titel: 'Seine Dame kommt zu früh', name: '', merk: 'Jag die Dame und hol Figuren raus',
+        wege: ['e4 d5 Qf3 dxe4 Qxe4 Nf6 Qf3 e5 Bc4 Nc6'],
+        w: { Nf6: ['Springer raus, und er greift die Dame an', 'f6e4'], e5: ['Platz in der Mitte, Bahn frei für den Läufer', 'f8c5'], Nc6: ['Noch ein Springer. Er deckt deinen Bauern', 'c6e5'] },
+        fragen: { 5: ['Welche Figur kannst du jetzt jagen?', 'e4'] },
+        falsch: {},
+      },
+    ],
     partie: [
       [24, 'e4 d5 exd5 Qxd5 Nc3 Qa5 Nf3 Nf6 d4 c6 Bd2 Bf5 Bc4 e6'], [11, 'e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bd2 Bf5'], [11, 'e4 d5 exd5 Qxd5 Nc3 Qa5 Nf3 Nf6 Bc4 c6'],
       [17, 'e4 d5 e5 Bf5 d4 e6 Nf3 c5 c3 Nc6'], [10, 'e4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ exf6 Nf3 Bd6 d4 O-O'],
@@ -185,6 +339,50 @@ export const HAND = {
         w: { Nf3: ['Dein Springer stellt sich in den Weg', ''], d3: ['Jetzt ist auch dein anderer Läufer frei', 'c1g5'] },
         fragen: { 6: ['Wo droht er matt?', 'f2'] },
         falsch: { 6: { Nd5: ['Dann setzt er dich matt', 'Qxf2#'], d3: ['Dann setzt er dich matt', 'Qxf2#'] } },
+      },
+    ],
+    vertiefen: [
+      {
+        zu: 0, titel: 'Er deckt mit dem Bauern', name: '', merk: 'Derselbe Aufbau, dann der König',
+        wege: ['e4 e5 Nc3 d6 Bc4 Nf6 d3 Be7 Nf3 O-O O-O'],
+        w: { d3: ['Jetzt ist auch dein anderer Läufer frei', 'c1g5'], Nf3: ['Springer raus, bald ist dein König sicher', ''] },
+        fragen: {},
+        falsch: {},
+      },
+      {
+        zu: 0, titel: 'Er hält deinen Springer fest', name: '', merk: 'Ein Springer deckt den anderen',
+        wege: ['e4 e5 Nc3 Nf6 Bc4 Nc6 d3 Bb4 Ne2 O-O O-O d6 Bg5'],
+        w: { Ne2: ['Dieser Springer deckt den anderen', 'e2c3'], Bg5: ['Jetzt hältst du seinen Springer fest', 'g5f6'] },
+        fragen: { 8: ['Welche Figur hält sein Läufer fest?', 'c3'] },
+        falsch: {},
+      },
+      {
+        zu: 3, titel: 'Sein Läufer kommt zu früh', name: '', merk: 'Erst den Läufer jagen, dann die Mitte',
+        wege: ['e4 e5 Nc3 Bb4 Nd5 Bc5 Nf3 d6 d4'],
+        w: { Nd5: ['Dein Springer greift den Läufer an', 'd5b4'], Nf3: ['Noch ein Springer. Er greift den Bauern an', 'f3e5'], d4: ['Dein Bauer greift Läufer und Bauer zugleich an', 'd4c5'] },
+        fragen: { 4: ['Welche Figur kannst du jetzt jagen?', 'b4'] },
+        falsch: {},
+      },
+      {
+        zu: 0, titel: 'Er will in die Mitte', name: '', merk: 'Tauschen, Schach geben, Bauern holen',
+        wege: ['e4 e5 Nc3 Nf6 Bc4 c6 Nf3 d5 exd5 cxd5 Bb5+ Bd7 Nxe5'],
+        w: { exd5: ['Tausch die Bauern, seiner bleibt allein zurück', ''], 'Bb5+': ['Dein Läufer weicht aus und gibt Schach', 'b5e8'], Nxe5: ['Niemand deckt den Bauern. Nimm ihn', ''] },
+        fragen: { 8: ['Welche Figur greift sein Bauer an?', 'c4'] },
+        falsch: {},
+      },
+      {
+        zu: 3, titel: 'Seine Dame kommt zu früh', name: '', merk: 'Springer raus und die Dame jagen',
+        wege: ['e4 e5 Nc3 Qf6 Nf3 Bc5 Nd5 Qd8 Nxe5'],
+        w: { Nf3: ['Springer raus. Er greift den Bauern an', 'f3e5'], Nd5: ['Dein Springer jagt die Dame', 'd5f6'], Nxe5: ['Niemand deckt den Bauern mehr. Nimm ihn', ''] },
+        fragen: { 6: ['Welche Figur kannst du jetzt jagen?', 'f6'] },
+        falsch: {},
+      },
+      {
+        zu: 1, titel: 'Er wehrt die Dame ab', name: '', merk: 'Schach, Turm holen, Springer holen',
+        wege: ['e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 g6 Qxe5+ Be7 Qxh8+ Bf8 Nxe4'],
+        w: { 'Qxe5+': ['Schach, und der Turm ist auch angegriffen', 'e5h8'], 'Qxh8+': ['Da steht der Turm. Nimm ihn', 'h8e8'], Nxe4: ['Jetzt ist auch noch der Springer dein', ''] },
+        fragen: {},
+        falsch: {},
       },
     ],
     partie: [
@@ -238,6 +436,56 @@ export const HAND = {
         falsch: {},
       },
     ],
+    vertiefen: [
+      {
+        zu: 2, titel: 'Er bringt erst beide Springer', name: '', merk: 'Jag den Springer mit dem Bauern',
+        wege: ['e4 e6 Nf3 d5 Nc3 d4 Ne2 c5 d3 Nc6'],
+        w: { d4: ['Dein Bauer jagt den Springer', 'd4c3'], c5: ['Dieser Bauer deckt deinen anderen', 'c5d4'], Nc6: ['Springer raus. Auch er deckt die Mitte', 'c6d4'] },
+        fragen: { 7: ['Welchen Bauern greift er zweimal an?', 'd4'] },
+        falsch: {},
+      },
+      {
+        zu: 1, titel: 'Er schiebt sofort vor', name: '', merk: 'Er nimmt im Vorbeigehen, dein Läufer kommt raus',
+        wege: ['e4 e6 e5 d5 exd6 Bxd6 d4 Nf6 Nf3 O-O'],
+        w: { d5: ['Dein Bauer geht in die Mitte', ''], Bxd6: ['Er schlug im Vorbeigehen. Dein Läufer nimmt zurück', ''] },
+        fragen: {},
+        falsch: {},
+      },
+      {
+        zu: 3, titel: 'Seine Dame kommt zu früh', name: '', merk: 'Jag die Dame, dann in die Mitte',
+        wege: ['e4 e6 Qh5 Nf6 Qf3 d5 exd5 exd5 d4 Bd6'],
+        w: {
+          Nf6: ['Springer raus, und er greift die Dame an', 'f6h5'], d5: ['Jetzt greifst du seinen Bauern an', 'd5e4'], exd5: ['Dein Bauer nimmt zurück, der Läufer hat freie Bahn', 'c8g4'],
+          Bd6: ['Läufer raus, jetzt ist Platz für den König', ''],
+        },
+        fragen: { 3: ['Welche Figur kannst du jetzt jagen?', 'h5'] },
+        falsch: {},
+      },
+      {
+        zu: 0, titel: 'Er deckt mit dem Bauern', name: '', merk: 'Damen tauschen, sein König bleibt stecken',
+        wege: ['e4 e6 Nf3 d5 d3 dxe4 dxe4 Qxd1+ Kxd1 Nf6 Nc3 Bc5'],
+        w: {
+          dxe4: ['Tausch die Bauern, dann ist die Linie frei', ''], 'Qxd1+': ['Tausch die Damen, sein König darf nicht rochieren', ''], Nf6: ['Dein Springer greift seinen Bauern an', 'f6e4'],
+          Bc5: ['Läufer raus. Er zielt auf diesen Bauern', 'c5f2'],
+        },
+        fragen: {},
+        falsch: {},
+      },
+      {
+        zu: 0, titel: 'Seine Dame gibt Schach', name: '', merk: 'Läufer dazwischen, dann der König',
+        wege: ['e4 e6 Nf3 d5 exd5 exd5 Qe2+ Be7 d4 Nf6 Bg5 O-O'],
+        w: { Be7: ['Läufer dazwischen, und er ist gleich im Spiel', ''] },
+        fragen: {},
+        falsch: {},
+      },
+      {
+        zu: 1, titel: 'Er hält deinen Springer fest', name: '', merk: 'Stell den Läufer dahinter',
+        wege: ['e4 e6 d4 d5 e5 c5 Nf3 Nc6 Bb5 Bd7 O-O cxd4 Nxd4 Nxe5'],
+        w: { Bd7: ['Dein Läufer steht dahinter, der Springer ist frei', 'd7c6'], cxd4: ['Tausch den Bauern, seine Mitte wackelt', ''], Nxe5: ['Niemand deckt den Bauern mehr. Nimm ihn', ''] },
+        fragen: { 9: ['Welche Figur hält sein Läufer fest?', 'c6'] },
+        falsch: {},
+      },
+    ],
     partie: [
       [18, 'e4 e6 Nf3 d5 exd5 exd5 d4 Nf6 Nc3 Bd6 Bg5 c6 Bd3 O-O'], [10, 'e4 e6 Nf3 d5 e5 c5 d4 Nc6 c3 Qb6 Be2 Nge7'], [14, 'e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 Nge7'],
       [6, 'e4 e6 d4 d5 exd5 exd5 Nf3 Nf6'], [5, 'e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 Nf3 c5 dxc5 Nc6'], [4, 'e4 e6 Bc4 d5 exd5 exd5 Bb3 Nf6 d4 Bd6'], [2, 'e4 e6 Bc4 d5 exd5 exd5 Bb5+ c6'],
@@ -283,6 +531,33 @@ export const HAND = {
         falsch: {},
       },
     ],
+    vertiefen: [
+      RUSSISCH(1),
+      PHILIDOR(3),
+      {
+        zu: 1, titel: 'Er lässt seinen Bauern hängen', name: '', merk: 'Dame in die Mitte: Matt und Springer',
+        wege: ['e4 e5 Nf3 Nc6 d4 Nf6 dxe5 Nxe4 Bc4 Bc5 Qd5'],
+        w: { dxe5: ['Dein Bauer nimmt und greift den Springer an', 'e5f6'], Bc4: [F7, 'c4f7'], Qd5: ['Du drohst Matt und greifst den Springer an', 'd5f7'] },
+        fragen: {},
+        falsch: {},
+      },
+      LAEUFER(2),
+      {
+        zu: 3, titel: 'Er öffnet seinen König', name: '', merk: 'Läufer und Springer auf dieselbe Stelle',
+        wege: ['e4 e5 Nf3 Nc6 d4 f6 dxe5 fxe5 Bc4 Nf6 Ng5'],
+        w: { dxe5: ['Tausch die Bauern, sein König steht offen', ''], Bc4: ['Dein Läufer hält seinen König in der Mitte', 'c4g8'], Ng5: ['Läufer und Springer zielen auf dasselbe Feld', 'g5f7'] },
+        fragen: {},
+        falsch: {},
+      },
+      DAMIANO(3),
+      {
+        zu: 0, titel: 'Er jagt deine Dame', name: '', merk: 'Ausweichen, dann auf seinen Bauern zielen',
+        wege: ['e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 c5 Qd3 Nf6 Nc3 d6 Bf4'],
+        w: { Qd3: ['Deine Dame weicht aus und deckt den Bauern', 'd3e4'], Bf4: ['Dame und Läufer zielen auf diesen Bauern', 'f4d6'] },
+        fragen: { 10: ['Welche Figur greift sein Bauer an?', 'd4'] },
+        falsch: {},
+      },
+    ],
     partie: [
       [20, 'e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 Nf6 Nc3 d6 Bc4'], [12, 'e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 d6 Nc3 Nf6 Bc4'], [5, 'e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nc3 Bb4 Nxc6 bxc6 Bd3'],
       [6, 'e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nc3 Nxd4 Qxd4 d6 Bc4'], [8, 'e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7 Bc4'],
@@ -325,6 +600,36 @@ export const HAND = {
         wege: ['e4 e5 Nf3 Nc6 Bb5 d6 d4 Bd7 O-O exd4 Nxd4'],
         w: { d4: ['Noch einer gegen seinen Bauern', 'd4e5'], Nxd4: ['Dein Springer nimmt zurück und steht in der Mitte', ''] },
         fragen: {},
+        falsch: {},
+      },
+    ],
+    vertiefen: [
+      RUSSISCH(0),
+      PHILIDOR(3),
+      LAEUFER(0),
+      {
+        zu: 2, titel: 'Sein Springer springt vor', name: 'Bird Variation', merk: 'Springer tauschen, dann der König',
+        wege: ['e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 O-O c6 Bc4 Nf6 Re1'],
+        w: { Nxd4: ['Tausch die Springer, sein Bauer steht dann allein', ''], Bc4: ['Dein Läufer weicht aus und zielt hierhin', 'c4f7'], Re1: ['Dein Turm deckt den Bauern', 'e1e4'] },
+        fragen: { 6: ['Welcher Läufer ist gerade angegriffen?', 'b5'], 10: ['Welche Figur greift sein Bauer an?', 'b5'] },
+        falsch: {},
+      },
+      DAMIANO(3),
+      {
+        zu: 1, titel: 'Er geht gleich zurück', name: '', merk: 'Bauern holen, dann in die Mitte',
+        wege: ['e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 Re1 Nf6 Nxe5 Be7 d4 O-O Nc3'],
+        w: { d4: ['Dein Bauer deckt den Springer', 'd4e5'], Nc3: ['Noch ein Springer. Er schaut auf die Mitte', 'c3d5'] },
+        fragen: { 12: ['Welche Figur greift sein Springer an?', 'e5'] },
+        falsch: {},
+      },
+      {
+        zu: 3, titel: 'Er jagt deinen Läufer zu früh', name: '', merk: 'Alles tauschen, dann den Bauern holen',
+        wege: ['e4 e5 Nf3 Nc6 Bb5 d6 d4 a6 Bxc6+ bxc6 dxe5 dxe5 Qxd8+ Kxd8 Nxe5'],
+        w: {
+          'Bxc6+': ['Nimm den Springer, er deckt den Bauern', ''], dxe5: ['Dein Bauer nimmt und greift gleich weiter an', 'e5d6'], 'Qxd8+': ['Tausch die Damen, sein König steht dann schlecht', ''],
+          Nxe5: ['Niemand deckt den Bauern. Du greifst gleich weiter an', 'e5f7'],
+        },
+        fragen: { 8: ['Welche Figur greift sein Bauer an?', 'b5'] },
         falsch: {},
       },
     ],

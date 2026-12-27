@@ -37,14 +37,16 @@ test.each(START)('%s: Wege legal, ein Zug je Stellung, zu jedem ein Satz, Pfeile
   }
 });
 
-test('Vertiefen: Jede Linie zweigt nach einem eigenen Zug von ihrem Kapitel ab und bringt neue Züge', () => {
-  for (const v of caro.vertiefen) {
-    const a = v.wege[0].split(' '), kapitel = caro.kapitel[v.zu].wege.map((w) => w.split(' ')), ab = Math.max(...kapitel.map((w) => a.findIndex((s, i) => s !== w[i])));
-    expect(ab, v.titel).toBeGreaterThanOrEqual(4);
-    expect(ab % 2, v.titel).toBe(0);
+test.each(START.filter((id) => lektion({ id, side: 'white', variations: [], groups: [] }).vertiefen))('%s, Vertiefen: Jede Linie zweigt mit einem Gegnerzug von ihrem Kapitel ab und bringt drei neue Züge', (id) => {
+  const l = lektion({ id, side: 'white' }), gegner = l.side === 'w' ? 1 : 0;
+  for (const v of l.vertiefen) {
+    const a = v.wege[0].split(' '), ab = Math.max(...l.kapitel[v.zu].wege.map((w) => w.split(' ')).map((w) => a.findIndex((s, i) => s !== w[i])));
+    expect(ab, v.titel).toBeGreaterThan(0);
+    expect(ab % 2, v.titel).toBe(gegner);
     expect(a.length - ab, v.titel).toBeGreaterThanOrEqual(6);
     for (const s of [v.titel, v.merk, ...Object.values(v.w).map((x) => x[0]), ...Object.values(v.fragen).map((x) => x[0])]) expect(s.split(' ').length, s).toBeLessThanOrEqual(9);
   }
+  expect(new Set(l.vertiefen.map((v) => v.titel)).size).toBe(l.vertiefen.length);
 });
 
 test('Kürzen endet mit einem eigenen Zug', () => {
