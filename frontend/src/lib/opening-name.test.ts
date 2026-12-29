@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { clearNameCache, fetchLine, nameAt, splitName, type BookLine } from './opening-name';
+import { clearNameCache, fetchLine, nameAt, shortName, splitName, type BookLine } from './opening-name';
 
 const line: BookLine = {
   theory_end: 4,
@@ -35,6 +35,14 @@ describe('splitName', () => {
       variant: 'Main Line, Byrne Variation',
     });
     expect(splitName('Pirc Defense')).toEqual({ family: 'Pirc Defense', variant: '' });
+  });
+});
+
+describe('shortName', () => {
+  it('nimmt den Teil hinter dem Doppelpunkt, sonst den ganzen Namen', () => {
+    expect(shortName('Caro-Kann Defense: Alien Gambit')).toBe('Alien Gambit');
+    expect(shortName('Ruy Lopez')).toBe('Ruy Lopez');
+    expect(shortName('Ruy Lopez: ')).toBe('Ruy Lopez: ');
   });
 });
 

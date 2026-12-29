@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import type { OpeningOverview, Side } from './api';
 import { defaultStore, newRecord } from './progress-core';
-import { recentOpenings, tileStatus } from './home-core';
+import { searchOpenings, tileStatus } from './home-core';
 
 const rec = (o: object) => ({ ...newRecord(), ...o });
 
@@ -39,13 +40,34 @@ describe('tileStatus', () => {
   });
 });
 
-describe('recentOpenings', () => {
-  it('ordnet nach der jüngsten Übung, ohne nie geübte', () => {
-    const s = defaultStore();
-    s.variations['pirc/a'] = rec({ lastPlayed: '2026-12-16T09:00:00Z' });
-    s.variations['pirc/b'] = rec({ lastPlayed: '2026-12-01T09:00:00Z' });
-    s.variations['caro/a'] = rec({ lastPlayed: '2026-12-18T09:00:00Z' });
-    s.variations['ruy/a'] = rec({ stars: 3 });
-    expect(recentOpenings(s)).toEqual(['caro', 'pirc']);
+describe('searchOpenings', () => {
+  const opening = (id: string, name: string, side: Side, titles: OpeningOverview['titles'] = []) =>
+    ({ id, name, side, description: '', parent_name: '', groups: [], titles }) as unknown as OpeningOverview;
+  const openings = [
+    opening('pirc', 'Pirc Defense', 'b', [
+      { id: 'a', title: 'Österreichischer Angriff' },
+      { id: 'b', title: '5.exd6 cxd6', book_name: 'Alekhine Defense: Exchange Variation, Voronezh Variation' },
+    ]),
+    opening('austrian', 'Österreich Gambit', 'w'),
+  ];
+  const found = (query: string) => searchOpenings(openings, query).map((r) => [r.opening.id, r.hit]);
+
+  it('ohne Suche alles in ursprünglicher Reihenfolge, ohne Treffer-Namen', () => {
+    expect(found('  ')).toEqual([
+      ['pirc', undefined],
+      ['austrian', undefined],
+    ]);
+  });
+  it('Openings, die selbst passen, stehen vor denen mit passender Variation', () => {
+    expect(found('österreich')).toEqual([
+      ['austrian', undefined],
+      ['pirc', 'Österreichischer Angriff'],
+    ]);
+  });
+  it('findet Buchname und Seite, Opening-Name zählt bei Variationen mit', () => {
+    expect(found('voronezh')).toEqual([['pirc', 'Voronezh Variation']]);
+    expect(found('pirc voronezh')).toEqual([['pirc', 'Voronezh Variation']]);
+    expect(found('schwarz')).toEqual([['pirc', undefined]]);
+    expect(found('gibt es nicht')).toEqual([]);
   });
 });

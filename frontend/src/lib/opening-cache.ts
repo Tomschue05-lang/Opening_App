@@ -1,4 +1,4 @@
-// Geladene Openings kurz im Speicher halten: Der Baum lädt beim Überfahren vor, das Training startet dann ohne Wartezeit,
+// Geladene Openings kurz im Speicher halten: Die Liste lädt beim Überfahren vor, die Opening-Seite steht dann ohne Wartezeit,
 // und beim Zurückgehen steht die Liste sofort da. Nach ein paar Minuten (oder einem Neuladen) kommt der Stand frisch vom Server.
 import { api, type Opening, type OverviewData } from './api';
 

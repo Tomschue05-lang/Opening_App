@@ -7,7 +7,6 @@ export type Direction = 'tab' | 'forward' | 'back';
 /** Hauptbereich (AppBar-Tab) und Tiefe in der Hierarchie je Seite; Tiefe 0 = Wurzel des Bereichs. */
 const PLACE: Record<Route['page'], { tab: string; depth: number }> = {
   home: { tab: 'openings', depth: 0 },
-  list: { tab: 'openings', depth: 0 },
   opening: { tab: 'openings', depth: 1 },
   pick: { tab: 'openings', depth: 1 },
   overview: { tab: 'openings', depth: 2 },

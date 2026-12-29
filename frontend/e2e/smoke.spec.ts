@@ -33,8 +33,6 @@ async function ersteVariation(page: Page) {
 test.describe('Routen ohne Konsolenfehler', () => {
   const routen = [
     '#/',
-    '#/z/e4',
-    '#/liste',
     '#/o/pirc',
     '#/o/pirc/uebersicht',
     '#/mixed',
@@ -73,77 +71,58 @@ test.describe('Routen ohne Konsolenfehler', () => {
   });
 });
 
-test.describe('Repertoire-Baum', () => {
-  /** Klick auf ein Feld des Baum-Bretts; `schwarz`: Schwarz steht unten, `mal`: 2 für einen Doppelklick */
-  async function klick(page: Page, sq: string, { schwarz = false, mal = 1 } = {}) {
-    const box = (await page.locator('[data-board]').boundingBox())!;
-    const s = box.width / 8;
-    const [f, r] = [sq.charCodeAt(0) - 97, Number(sq[1]) - 1];
-    const [x, y] = schwarz ? [7 - f, r] : [f, 7 - r];
-    await page.mouse.click(box.x + (x + 0.5) * s, box.y + (y + 0.5) * s, { clickCount: mal, delay: 20 });
+test.describe('Liste', () => {
+  const kachel = (page: Page, id: string) => page.locator(`a.card[href="#/o/${id}"]`);
+
+  for (const alt of ['#/liste', '#/z/e4,e5']) {
+    test(`alte Adresse ${alt} landet auf der Liste`, async ({ page }) => {
+      const fehler = beobachte(page);
+      await page.goto('/' + alt);
+      await expect(page).toHaveURL(/#\/$/);
+      await expect(page.locator('a.card').first()).toBeVisible();
+      expect(fehler).toEqual([]);
+    });
   }
 
-  test('Klick auf das Zielfeld geht direkt in den Zug, zurück geht es mit der Zurück-Taste', async ({ page }) => {
-    const fehler = beobachte(page);
-    await page.goto('/#/');
-    await expect(page.getByRole('heading', { name: 'Erster Zug' })).toBeVisible();
-    await klick(page, 'e4');
-    await expect(page).toHaveURL(/#\/z\/e4$/);
-    await page.waitForTimeout(600);
-    await klick(page, 'c5');
-    await expect(page).toHaveURL(/#\/o\/sicilian$/);
-    await page.goBack();
-    await expect(page).toHaveURL(/#\/z\/e4$/);
-    await expect(page.locator('[data-card]').first()).toBeVisible();
-    expect(fehler).toEqual([]);
-  });
-
-  test('beim Ziehen steht das Brett still, nur der Baum daneben wechselt', async ({ page }) => {
-    await page.goto('/#/');
-    await expect(page.getByRole('heading', { name: 'Erster Zug' })).toBeVisible();
-    // Platz und Größe aller großen Bretter in jedem Bild mitschreiben
-    await page.evaluate(() => {
-      const plaetze = new Set<string>();
-      Object.assign(window, { plaetze });
-      const bild = () => {
-        for (const b of document.querySelectorAll('[data-board]')) {
-          const r = b.getBoundingClientRect();
-          plaetze.add([r.x, r.y, r.width].map(Math.round).join(' '));
-        }
-        requestAnimationFrame(bild);
-      };
-      bild();
-    });
-    await klick(page, 'e4');
-    await expect(page).toHaveURL(/#\/z\/e4$/);
-    await page.waitForTimeout(500);
-    await page.keyboard.press('ArrowLeft');
-    await expect(page.locator('[data-card].active')).toContainText('1.e4');
-    await page.waitForTimeout(500);
-    expect(await page.evaluate(() => [...(window as unknown as { plaetze: Set<string> }).plaetze])).toHaveLength(1);
-  });
-
-  test('Klick auf das markierte Feld nimmt den Zug zurück, ein Doppelklick zählt einmal', async ({ page }) => {
-    const fehler = beobachte(page);
-    await page.goto('/#/');
-    await expect(page.getByRole('heading', { name: 'Erster Zug' })).toBeVisible();
-    await page.waitForTimeout(600);
-    await klick(page, 'd4', { mal: 2 });
-    await page.waitForTimeout(700);
-    await expect(page).toHaveURL(/#\/z\/d4$/);
-    await klick(page, 'd4');
-    await expect(page).toHaveURL(/#\/$/);
-    // Die Karte, aus der man kommt, bleibt hervorgehoben
-    await expect(page.locator('[data-card].active')).toContainText('1.d4');
-    expect(fehler).toEqual([]);
-  });
-
-  test('Suche springt zum Opening', async ({ page }) => {
+  test('Suche findet ein Opening', async ({ page }) => {
     await page.goto('/#/');
     await page.getByRole('searchbox').fill('caro');
-    await expect(page.getByRole('option').first()).toBeVisible();
-    await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/#\/o\/caro-kann/);
+    await expect(kachel(page, 'caro-kann')).toBeVisible();
+    await expect(kachel(page, 'pirc')).toHaveCount(0);
+  });
+
+  test('Suche findet eine Variation und führt zu ihrem Opening', async ({ page }) => {
+    const r = await page.request.get('/api/openings');
+    const { openings } = (await r.json()) as {
+      openings: { id: string; name: string; titles: { title: string }[] }[];
+    };
+    // ein Titel aus Worten, der nicht schon im Namen des Openings steckt
+    const o = openings.find((x) => x.id === 'pirc')!;
+    const titel = o.titles.map((t) => t.title).find((t) => /^[A-Za-zÄÖÜäöüß -]{12,}$/.test(t) && !t.startsWith('Falle'))!;
+    expect(titel, 'kein geeigneter Variationstitel gefunden').toBeTruthy();
+    await page.goto('/#/');
+    await page.getByRole('searchbox').fill(titel);
+    await expect(kachel(page, o.id)).toContainText(titel);
+    await kachel(page, o.id).click();
+    await expect(page).toHaveURL(new RegExp(`#/o/${o.id}$`));
+  });
+
+  test('zurück aus einem Opening steht die Liste an derselben Stelle', async ({ page }) => {
+    await page.goto('/#/');
+    const letzte = page.locator('a.card').last();
+    await letzte.scrollIntoViewIfNeeded();
+    await letzte.click();
+    await expect(page).toHaveURL(/#\/o\//);
+    await page.goBack();
+    await expect(page.locator('a.card').last()).toBeInViewport();
+  });
+
+  test('Filter Schwarz blendet Weiß-Openings aus', async ({ page }) => {
+    await page.goto('/#/');
+    await expect(kachel(page, 'italian')).toBeVisible();
+    await page.getByRole('radio', { name: 'Schwarz' }).click();
+    await expect(kachel(page, 'italian')).toHaveCount(0);
+    await expect(kachel(page, 'pirc')).toBeVisible();
   });
 });
 
@@ -170,7 +149,7 @@ test.describe('Opening-Seite', () => {
   test('Brett gleitet einmal von rechts herein, ohne Zoom, dann ziehen nur die Figuren', async ({ page }) => {
     const fehler = beobachte(page);
     await mitschreiben(page);
-    await page.goto('/#/liste');
+    await page.goto('/#/');
     await page.getByRole('link', { name: 'Caro-Kann Defense', exact: false }).first().click();
     await expect(page.locator('.lesson-stage[data-ready="true"]')).toBeVisible();
     await page.waitForTimeout(400);
@@ -273,7 +252,7 @@ test.describe('Training', () => {
 
 test.describe('Handy 390x844', () => {
   test.use({ viewport: { width: 390, height: 844 } });
-  for (const route of ['#/', '#/z/e4', '#/liste', '#/o/pirc', '#/insights']) {
+  for (const route of ['#/', '#/o/pirc', '#/insights']) {
     test(`kein waagerechtes Scrollen auf ${route}`, async ({ page }) => {
       await page.goto('/' + route);
       await page.waitForLoadState('networkidle');
@@ -282,6 +261,13 @@ test.describe('Handy 390x844', () => {
       expect(sw).toBeLessThanOrEqual(iw);
     });
   }
+});
+
+test('ohne eigene Wahl gilt Dunkel, auch wenn das System hell ist', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/#/');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(20, 26, 23)');
+  expect(await page.evaluate(() => localStorage.getItem('opening-trainer-theme'))).toBeNull();
 });
 
 test('Design-Menü wechselt das Design und merkt es sich', async ({ page }) => {

@@ -1,13 +1,25 @@
+<script module lang="ts">
+  // Seitenfilter und Scrollstand halten, bis die App neu geladen wird: Zurück aus einem Opening steht die Liste wie zuvor
+  import type { Side } from '../lib/api';
+
+  let side = $state<'all' | Side>('all');
+  let scrolled = 0;
+
+  const SIDES: { value: 'all' | Side; label: string }[] = [
+    { value: 'all', label: 'Alle' },
+    { value: 'w', label: 'Weiß' },
+    { value: 'b', label: 'Schwarz' },
+  ];
+</script>
+
 <script lang="ts">
-  // Alle Openings als Liste mit Lernstand (#/liste), die Alternative zum Baum.
+  // Alle Openings als Liste mit Lernstand: die Startseite (#/).
   import { toApiError, type ApiError, type OpeningOverview } from '../lib/api';
-  import { loadOverview, peekOverview } from '../lib/opening-cache';
-  import { shortName } from '../lib/repertoire-tree';
-  import { SIDES, treeView, VIEWS } from '../lib/tree-view.svelte';
+  import { loadOverview, peekOverview, prefetchOpening } from '../lib/opening-cache';
+  import { shortName } from '../lib/opening-name';
   import ErrorNotice from '../components/ErrorNotice.svelte';
   import { progress } from '../lib/progress.svelte';
-  import { matches } from '../lib/motion';
-  import { tileStatus } from '../lib/home-core';
+  import { searchOpenings, sideName, tileStatus } from '../lib/home-core';
   import SearchBar from '../components/SearchBar.svelte';
   import PillTabs from '../components/PillTabs.svelte';
   import PerfectMark from '../components/PerfectMark.svelte';
@@ -17,7 +29,6 @@
   let openings = $state.raw<OpeningOverview[]>(known?.openings ?? []);
   let loading = $state(!known);
   let query = $state('');
-  const side = $derived(treeView.side);
   let failed = $state<ApiError | null>(null);
 
   function load() {
@@ -30,14 +41,11 @@
   }
   if (!known) load();
 
-  const sideName = (s: string) => (s === 'w' ? 'Weiß' : 'Schwarz');
-
-  // Suche über Name, Beschreibung, Seite und Gruppen; der Filter schränkt auf eine Seite ein
+  // Der Filter schränkt auf eine Seite ein, die Suche geht über Openings und Variationen
   const shown = $derived(
-    openings.filter(
-      (o) =>
-        (side === 'all' || o.side === side) &&
-        matches(query, o.name, o.description, o.parent_name, sideName(o.side), ...o.groups.map((g) => g.name)),
+    searchOpenings(
+      openings.filter((o) => side === 'all' || o.side === side),
+      query,
     ),
   );
 </script>
@@ -48,12 +56,11 @@
   {/if}
 
   <div class="tools">
-    <SearchBar bind:value={query} placeholder="Openings suchen …" label="Openings suchen" />
-    <PillTabs label="Seite" options={SIDES} bind:value={treeView.side} />
-    <PillTabs nav label="Ansicht" value="list" options={[...VIEWS]} />
+    <SearchBar bind:value={query} placeholder="Opening, Variation …" label="Openings suchen" />
+    <PillTabs label="Seite" options={SIDES} bind:value={side} />
   </div>
 
-  <div class="grid">
+  <div class="grid" {@attach (el) => el.scrollTo(0, scrolled)} onscroll={(e) => (scrolled = e.currentTarget.scrollTop)}>
     {#if loading}
       {#each { length: 4 }, i (i)}
         <div class="card skeleton" aria-hidden="true">
@@ -62,9 +69,15 @@
         </div>
       {/each}
     {/if}
-    {#each shown as o, i (o.id)}
+    {#each shown as { opening: o, hit }, i (o.id)}
       {@const t = tileStatus(progress, o.id, o.variation_count)}
-      <a class="card handoff" class:gold={t.gold} style:animation-delay="{i * 40}ms" href="#/o/{o.id}">
+      <a
+        class="card handoff"
+        class:gold={t.gold}
+        style:animation-delay="{Math.min(i, 12) * 20}ms"
+        href="#/o/{o.id}"
+        onpointerenter={() => prefetchOpening(o.id)}
+      >
         <div class="top">
           <SideDot side={o.side} />
           <h2 title={o.name}>{shortName(o.name)}</h2>
@@ -73,6 +86,7 @@
           <span class="count num" class:zero={t.kind === 'new'}>
             {#if t.mastered}<PerfectMark label="{t.mastered} gemeistert" />{/if}{t.solved}/{t.total}
           </span>
+          {#if hit}<span class="hit" title={hit}>{hit}</span>{/if}
         </div>
         <div class="bar" role="presentation"><i style:width="{t.pct}%"></i></div>
       </a>
@@ -219,7 +233,14 @@
     font-size: var(--t-xs);
     color: var(--mute);
   }
+  .hit {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .count {
+    flex-shrink: 0;
     display: inline-flex;
     align-items: center;
     gap: var(--s-1);

@@ -24,7 +24,7 @@
     subs?: Sub[];
   }
   const items: Item[] = [
-    { label: 'Openings', href: '#/', pages: ['home', 'list', 'opening', 'overview', 'train', 'mixed', 'pick', 'learn'] },
+    { label: 'Openings', href: '#/', pages: ['home', 'opening', 'overview', 'train', 'mixed', 'pick', 'learn'] },
     {
       label: 'Train',
       href: '#/perfect',
@@ -82,7 +82,7 @@
       closeMenu(true);
     }
     // Im Training öffnet „?“ die Hilfe der Seite selbst
-    if (e.key === '?' && ['home', 'list', 'opening'].includes(page) && !isEditableTarget(e.target as HTMLElement)) helpOpen = true;
+    if (e.key === '?' && ['home', 'opening'].includes(page) && !isEditableTarget(e.target as HTMLElement)) helpOpen = true;
   }
   function onWindowPointer(e: PointerEvent) {
     if (menuOpen && !(e.target as Element).closest('.menu-wrap')) closeMenu();

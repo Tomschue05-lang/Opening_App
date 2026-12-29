@@ -13,7 +13,7 @@
     learn[d.key] = { busy: true };
     try {
       const r = await customLinesApi.create({ opening: d.opening, variation: d.variation, moves: d.moves!, count: d.count });
-      forgetOpenings(); // die neue Linie gehört sofort in Baum und Liste
+      forgetOpenings(); // die neue Linie gehört sofort in Liste und Opening-Seite
       learn[d.key] = { href: `#/o/${r.opening}/v/${r.id}` };
     } catch (err) {
       learn[d.key] = { error: toApiError(err).message || 'Keine Antwort gefunden.' };

@@ -1,6 +1,9 @@
-// Reine Logik der Startseite: Stand je Opening und zuletzt geübte Openings.
+// Reine Logik der Startseite: Stand je Opening und Suche.
+import type { OpeningOverview, Side } from './api';
 import type { Store } from './progress-core';
 import { isOpeningMastered, masteredCount } from './mastery-core';
+import { matches } from './motion';
+import { variationTitle } from './variation-title';
 
 type TileKind = 'new' | 'started';
 
@@ -28,12 +31,29 @@ export function tileStatus(store: Store, id: string, total: number): TileStatus 
   return { kind: 'started', total, solved, mastered, gold, pct: total ? Math.round((100 * solved) / total) : 0 };
 }
 
-/** Zuletzt geübte Openings (IDs), das jüngste zuerst. */
-export function recentOpenings(store: Pick<Store, 'variations'>): string[] {
-  const last = new Map<string, string>();
-  for (const [key, { lastPlayed }] of Object.entries(store.variations)) {
-    const id = key.split('/')[0];
-    if (lastPlayed && lastPlayed > (last.get(id) ?? '')) last.set(id, lastPlayed);
+export const sideName = (side: Side) => (side === 'w' ? 'Weiß' : 'Schwarz');
+
+export interface OpeningHit {
+  opening: OpeningOverview;
+  /** Name der ersten passenden Variation, nur wenn das Opening selbst nicht passt */
+  hit?: string;
+}
+
+/** Suche über Openings und ihre Variationen; Openings, die selbst passen, stehen zuerst. */
+export function searchOpenings(openings: OpeningOverview[], query: string): OpeningHit[] {
+  const own: OpeningHit[] = [];
+  const viaVariation: OpeningHit[] = [];
+  for (const o of openings) {
+    if (matches(query, o.name, o.description, o.parent_name, sideName(o.side), ...o.groups.map((g) => g.name))) {
+      own.push({ opening: o });
+      continue;
+    }
+    for (const v of o.titles) {
+      const { name } = variationTitle(v, o.name);
+      if (!matches(query, name, v.title, v.book_name ?? '', o.name)) continue;
+      viaVariation.push({ opening: o, hit: name });
+      break;
+    }
   }
-  return [...last].sort((a, b) => b[1].localeCompare(a[1])).map(([id]) => id);
+  return [...own, ...viaVariation];
 }

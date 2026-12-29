@@ -124,6 +124,7 @@ export function record(opening: string, variation: string, run: Run) {
   save();
 }
 
+/** @public Beste Sternzahl; die Lernseite (Z4) zählt eine alte Variation mit 3 Sternen als gelernt. */
 export const starsOf = (opening: string, variation: string) => starsIn(progress, opening, variation);
 
 /** „Zuletzt geübt“ für eine Variation (`opening/variation`) oder ein ganzes Opening (`opening/`, jüngster Wert); ohne Präfix über alles. */

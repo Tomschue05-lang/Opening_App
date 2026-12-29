@@ -15,13 +15,14 @@ describe('router parse', () => {
   });
 });
 
-describe('router Repertoire-Baum', () => {
-  it('kennt Stellungen im Baum und die Liste', () => {
+describe('router Liste (Startseite)', () => {
+  it('zeigt die Liste unter #/', () => {
     expect(parse('#/')).toEqual({ page: 'home' });
-    expect(parse('#/z/e4,e5,Nf3')).toEqual({ page: 'home', moves: ['e4', 'e5', 'Nf3'] });
-    expect(parse('#/z/e4,Qxf7%2B')).toEqual({ page: 'home', moves: ['e4', 'Qxf7+'] });
-    expect(parse('#/z')).toEqual({ page: 'home' });
-    expect(parse('#/liste')).toEqual({ page: 'list' });
+    expect(legacyHash('#/')).toBeNull();
+  });
+  it.each(['#/z', '#/z/e4', '#/z/e4,e5,Nf3', '#/z/e4,Qxf7%2B', '#/liste', '#/liste/x'])('alte Adresse %s führt zur Liste', (hash) => {
+    expect(parse(hash)).toEqual({ page: 'home' });
+    expect(legacyHash(hash)).toBe('#/');
   });
 });
 

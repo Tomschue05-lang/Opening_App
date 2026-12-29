@@ -20,6 +20,12 @@ export function nameAt(line: BookLine | null | undefined, ply: number): string {
   return '';
 }
 
+/** Kurzer Kachelname: bei „Caro-Kann Defense: Alien Gambit“ nur der Teil hinter dem Doppelpunkt. */
+export function shortName(name: string): string {
+  const i = name.indexOf(':');
+  return (i > 0 && name.slice(i + 1).trim()) || name;
+}
+
 /** „Pirc Defense: Main Line, Byrne Variation“ → Familie „Pirc Defense“, Variante „Main Line, Byrne Variation“. */
 export function splitName(name: string): { family: string; variant: string } {
   const i = name.indexOf(':');

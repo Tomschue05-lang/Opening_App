@@ -1,8 +1,7 @@
-// Minimaler Hash-Router: #/ (Repertoire-Baum) , #/z/e4,e5 (Stellung im Baum) , #/liste (Openings als Liste) , #/o/pirc , #/o/pirc/uebersicht , #/o/pirc/v/g1 , #/o/pirc/v/g1/ab/5 , #/lernen , #/lernen/pirc (Neu lernen) , #/partien (alt, führt zu Insights) , #/analyse (Partie durchgehen) , #/analyse/chesscom%3A123 (Partie aus dem Warehouse per Kennung) , #/mixed (Auswahl) , #/mixed/s/pirc,danish-gambit (Auswahl mit Vorgabe) , #/mixed/go/pirc,danish (Training) , #/puzzles (Puzzle-Auswahl) , #/puzzles/s/pirc (Auswahl mit Vorgabe) , #/puzzles/go/pirc,caro-kann (Puzzles) , #/mixed/pirc , #/perfect/pirc,danish-gambit (Perfektionieren; ohne IDs alle Openings) , #/insights?tc=blitz (Insights) , #/insights/o/b/Pirc%20Defense (Insights je Opening)
+// Minimaler Hash-Router: #/ (Liste der Openings) , #/liste und #/z/e4,e5 (alt, führen zur Liste) , #/o/pirc , #/o/pirc/uebersicht , #/o/pirc/v/g1 , #/o/pirc/v/g1/ab/5 , #/lernen , #/lernen/pirc (Neu lernen) , #/partien (alt, führt zu Insights) , #/analyse (Partie durchgehen) , #/analyse/chesscom%3A123 (Partie aus dem Warehouse per Kennung) , #/mixed (Auswahl) , #/mixed/s/pirc,danish-gambit (Auswahl mit Vorgabe) , #/mixed/go/pirc,danish (Training) , #/puzzles (Puzzle-Auswahl) , #/puzzles/s/pirc (Auswahl mit Vorgabe) , #/puzzles/go/pirc,caro-kann (Puzzles) , #/mixed/pirc , #/perfect/pirc,danish-gambit (Perfektionieren; ohne IDs alle Openings) , #/insights?tc=blitz (Insights) , #/insights/o/b/Pirc%20Defense (Insights je Opening)
 
 export type Route =
-  | { page: 'home'; moves?: string[] }
-  | { page: 'list' }
+  | { page: 'home' }
   | { page: 'opening'; opening: string }
   | { page: 'overview'; opening: string }
   | { page: 'train'; opening: string; variation: string; watch?: boolean; ab?: number }
@@ -32,7 +31,11 @@ function parseInsights(hash: string): Route | undefined {
 }
 
 /** Neue Adresse für eine abgeschaffte Seite, sonst null. */
-export const legacyHash = (hash: string): string | null => (/^#?\/?partien(?=$|[/?])/.test(hash) ? '#/insights' : null);
+export function legacyHash(hash: string): string | null {
+  if (/^#?\/?partien(?=$|[/?])/.test(hash)) return '#/insights';
+  // Repertoire-Baum und eigene Listen-Seite entfielen: Die Liste ist die Startseite
+  return /^#?\/?(?:z|liste)(?=$|[/?])/.test(hash) ? '#/' : null;
+}
 
 // eslint-disable-next-line sonarjs/cognitive-complexity -- Bestand (K6): Aufteilen wäre ein Umbau
 export function parse(hash: string): Route {
@@ -56,8 +59,6 @@ export function parse(hash: string): Route {
       : { page: 'train', opening: parts[1], variation: parts[3] };
   if (parts[0] === 'o' && parts[1] && parts[2] === 'uebersicht') return { page: 'overview', opening: parts[1] };
   if (parts[0] === 'o' && parts[1]) return { page: 'opening', opening: parts[1] };
-  if (parts[0] === 'z' && parts[1]) return { page: 'home', moves: ids(parts[1]) };
-  if (parts[0] === 'liste') return { page: 'list' };
   if (parts[0] === 'review') return { page: 'perfect', openings: [] }; // alte Adresse: Wiederholen entfiel
   if (parts[0] === 'lernen') return parts[1] ? { page: 'learn', opening: parts[1] } : { page: 'learn' };
   if (parts[0] === 'partien') return { page: 'insights', query: '' }; // „Meine Partien“ ging in Insights auf
