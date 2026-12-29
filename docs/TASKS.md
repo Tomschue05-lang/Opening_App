@@ -1188,3 +1188,6 @@ Grundlage ist die [Opening-Recherche](recherche/opening-vorschlaege.md): Tom hat
 | Y3 | Weiß mit 1.e4: 9 neue Openings, 93 Linien (gegen Caro-Kann, French, Sicilian, Pirc und Modern, Alekhine, Petrov, Philidor, Damiano/Elephant/Latvian, Owen/Nimzowitsch/St. George) | Y1 | L | ✅ (23.12.2026) |
 | Y4 | 1.d4 und andere erste Züge: 13 neue Openings, 113 Linien (Weiß gegen Dutch, King's Indian, Grünfeld, Nimzo-Indian, Benoni und Benko, Budapest, Englund, seltene Antworten; Schwarz gegen London, d4-Systeme, English, Réti, Flankenzüge) | Y1 | L | ✅ (23.12.2026) |
 | Y5 | Schritte 5 bis 7 der Recherche: übrige Ergänzungen (296 Linien), beliebte Systeme zum Selberwählen (271), Nische (108); vorher mit dem Bestand abgleichen, denn „Queen's Pawn Game“ und 67 weitere Linien kamen parallel dazu | Y1–Y4 | L | ⬜ (Auswahl von Tom nötig) |
+
+## Z: Lernen mit Kapiteln, Liste statt Baum (29.12.2026)
+Zwei parallele Tasklisten mit Aufteilung, Vertrag, Git-Ablauf und Startprompts: [tasks/LERNEN.md](tasks/LERNEN.md). Z1–Z6 (Lernseite) macht segudy, Z7–Z12 (Liste, Opening-Seite, Namen) macht Tom. Status aller Tasks: ⬜
