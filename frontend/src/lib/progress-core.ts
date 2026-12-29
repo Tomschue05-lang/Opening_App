@@ -232,6 +232,14 @@ export const lessonsSize = (store: Pick<Store, 'lessons'>): number =>
 export const chaptersDone = (store: Pick<Store, 'lessons'>, openingId: string): number =>
   store.lessons[openingId]?.parts.filter((n) => n < 4).length ?? 0;
 
+/** Als gelernt merken: Zahl = Kapitel, Partie oder Vertiefen (parts), Text = ID einer alten Variation (lines). */
+export function markLesson(store: Pick<Store, 'lessons'>, openingId: string, id: number | string): void {
+  store.lessons[openingId] ??= { parts: [], lines: [] };
+  const l = store.lessons[openingId]; // erst zuweisen, dann lesen: Nur so ist es im $state der Seite beobachtet
+  const list: (number | string)[] = typeof id === 'number' ? l.parts : l.lines;
+  if (!list.includes(id)) list.push(id);
+}
+
 /** Ein gespeichertes v2-Objekt gegen Standardwerte auffüllen. */
 export function normalize(raw: unknown): Store {
   const d = defaultStore();

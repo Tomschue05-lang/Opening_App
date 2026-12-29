@@ -3,6 +3,7 @@ import {
   KEY_V1,
   KEY_V2,
   chaptersDone,
+  markLesson,
   daysBetween,
   defaultStore,
   loadStore,
@@ -53,6 +54,12 @@ describe('Lektionen', () => {
     const s = normalize({ v: 2, lessons: { pirc: { parts: [2, 0, 2, -1, 'x', 1.5], lines: ['g1', 'g1', 3] }, leer: {}, kaputt: 7 } });
     expect(s.lessons).toEqual({ pirc: { parts: [0, 2], lines: ['g1'] } });
   });
+  it('markLesson merkt Kapitel und alte Variationen je einmal', () => {
+    const s = defaultStore();
+    for (const id of [0, 'c3-nc6', 0, 'c3-nc6', 5]) markLesson(s, 'pirc', id);
+    expect(s.lessons).toEqual({ pirc: { parts: [0, 5], lines: ['c3-nc6'] } });
+  });
+
   it('chaptersDone zählt nur Kapitel, nicht Partie und Vertiefen', () => {
     const lessons = { pirc: { parts: [0, 3, 4, 7], lines: [] } };
     expect(chaptersDone({ lessons }, 'pirc')).toBe(2);
