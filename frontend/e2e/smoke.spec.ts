@@ -177,6 +177,21 @@ test.describe('Opening-Seite', () => {
     expect(new Set(alle.map((b) => b.x)).size).toBe(1);
   });
 
+  test('beim Klick auf Lernen und zurück bleibt das Brett an seinem Platz', async ({ page }) => {
+    await mitschreiben(page);
+    await page.goto('/#/o/caro-kann');
+    await expect(page.locator('.lesson-stage[data-ready="true"]')).toBeVisible();
+    const vorher = (await bilder(page)).length;
+    await page.getByRole('link', { name: 'Lernen', exact: true }).click();
+    await expect(page.getByRole('navigation', { name: 'Kapitel' })).toBeVisible();
+    await page.waitForTimeout(400);
+    await page.goBack();
+    await expect(page.getByRole('link', { name: 'Lernen', exact: true })).toBeVisible();
+    await page.waitForTimeout(600);
+    const plaetze = (await bilder(page)).slice(vorher - 1).map((b) => `${b.x} ${b.y} ${b.w}`);
+    expect([...new Set(plaetze)]).toHaveLength(1);
+  });
+
   test('Lernen und die übrigen Übungen sind erreichbar', async ({ page }) => {
     await page.goto('/#/o/pirc');
     await expect(page.getByRole('heading', { name: 'Pirc Defense' })).toBeVisible();
