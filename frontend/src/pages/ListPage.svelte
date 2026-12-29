@@ -83,8 +83,8 @@
           <h2 title={o.name}>{shortName(o.name)}</h2>
         </div>
         <div class="meta">
-          <span class="count num" class:zero={t.kind === 'new'}>
-            {#if t.mastered}<PerfectMark label="{t.mastered} gemeistert" />{/if}{t.solved}/{t.total}
+          <span class="count num" class:zero={!t.chapters}>
+            {#if t.mastered}<PerfectMark label="{t.mastered} gemeistert" />{/if}{t.chapters}/4 Kapitel
           </span>
           {#if hit}<span class="hit" title={hit}>{hit}</span>{/if}
         </div>

@@ -84,6 +84,16 @@ test.describe('Liste', () => {
     });
   }
 
+  test('Kachel zeigt den Kapitelstand', async ({ page }) => {
+    // Teil 4 ist die Partie und zählt nicht als Kapitel
+    await page.addInitScript(() => {
+      localStorage.setItem('opening-trainer-v2', JSON.stringify({ v: 2, lessons: { pirc: { parts: [0, 1, 4], lines: [] } } }));
+    });
+    await page.goto('/#/');
+    await expect(kachel(page, 'pirc')).toContainText('2/4 Kapitel');
+    await expect(kachel(page, 'caro-kann')).toContainText('0/4 Kapitel');
+  });
+
   test('Suche findet ein Opening', async ({ page }) => {
     await page.goto('/#/');
     await page.getByRole('searchbox').fill('caro');

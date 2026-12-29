@@ -6,17 +6,25 @@ import { searchOpenings, tileStatus } from './home-core';
 const rec = (o: object) => ({ ...newRecord(), ...o });
 
 describe('tileStatus', () => {
-  it('nie geübt: Noch nicht begonnen, kein Balken', () => {
+  it('nie gelernt: 0 Kapitel, kein Balken', () => {
     const t = tileStatus(defaultStore(), 'pirc', 11);
-    expect(t).toMatchObject({ kind: 'new', pct: 0 });
+    expect(t).toEqual({ chapters: 0, mastered: 0, gold: false, pct: 0 });
   });
-  it('gemeistert zählt je Variation, sonst gelöst', () => {
+  it('2 Kapitel füllen den Balken halb', () => {
+    const s = defaultStore();
+    s.lessons.pirc = { parts: [0, 2], lines: [] };
+    expect(tileStatus(s, 'pirc', 11)).toMatchObject({ chapters: 2, pct: 50 });
+  });
+  it('Partie und Vertiefen zählen nicht', () => {
+    const s = defaultStore();
+    s.lessons.pirc = { parts: [1, 4, 5], lines: [] };
+    expect(tileStatus(s, 'pirc', 11)).toMatchObject({ chapters: 1, pct: 25 });
+  });
+  it('gemeistert zählt je Variation', () => {
     const s = defaultStore();
     s.variations['pirc/a'] = rec({ stars: 3, plays: 2, perfect: '2026-12-16', lastPlayed: '2026-12-16T09:00:00Z' });
     s.variations['pirc/b'] = rec({ stars: 1, plays: 1, lastPlayed: '2026-12-01T09:00:00Z' });
-    s.variations['pircx/z'] = rec({ stars: 3, plays: 1 });
-    const t = tileStatus(s, 'pirc', 4);
-    expect(t).toMatchObject({ kind: 'started', solved: 2, mastered: 1, gold: false, pct: 50 });
+    expect(tileStatus(s, 'pirc', 4)).toMatchObject({ mastered: 1, gold: false });
     s.variations['pirc/a'].perfect = undefined;
     expect(tileStatus(s, 'pirc', 4).mastered).toBe(0);
   });
@@ -32,11 +40,6 @@ describe('tileStatus', () => {
     s.variations['pirc/a'] = rec({ stars: 3, plays: 1, perfect: '2026-12-16' });
     s.variations['pircx/z'] = rec({ stars: 3, plays: 1, perfect: '2026-12-16' });
     expect(tileStatus(s, 'pirc', 2)).toMatchObject({ mastered: 1, gold: false });
-  });
-  it('aus v1 übernommene Sterne ohne Datum gelten als begonnen', () => {
-    const s = defaultStore();
-    s.variations['pirc/a'] = rec({ stars: 2 });
-    expect(tileStatus(s, 'pirc', 5)).toMatchObject({ kind: 'started', solved: 1 });
   });
 });
 
