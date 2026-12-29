@@ -10,9 +10,10 @@ import { lade, worte, zuegeAus } from './laden.js';
 import { lerne } from './lektion.js';
 import { START, lektion } from './lektionen.js';
 import { machPartien } from './partien.js';
+import { api } from './api.js';
 
 const stage = document.getElementById('stage'), cache = new Map();
-const hol = (p) => { if (!cache.has(p)) cache.set(p, fetch('/api/' + p).then((r) => { if (!r.ok) throw Error(r.status); return r.json(); }).catch((e) => { cache.delete(p); throw e; })); return cache.get(p); };
+const hol = (p) => { if (!cache.has(p)) cache.set(p, api(p).catch((e) => { cache.delete(p); throw e; })); return cache.get(p); };
 const zahl = (n) => n.toLocaleString('de-DE');
 const proz = (x) => (x == null ? 'keine' : `${Math.round(x * 100)} %`);
 const mehr = (n, eins, viele) => `${zahl(n)} ${n === 1 ? eins : viele}`;
@@ -65,11 +66,14 @@ function geruest({ zug, legal } = {}) {
   };
 }
 /** Liste rechts; Pfeiltasten wählen, Enter öffnet. */
-function reihen(g, daten, { bau, zeig, los, raus }) {
+const grob = matchMedia('(pointer: coarse)').matches;
+/** erst = am Touchscreen wählt der erste Tipp nur aus, weil es dort kein Überfahren gibt. */
+function reihen(g, daten, { bau, zeig, los, raus, erst }) {
   const roll = h('<div class="roll"></div>');
   const zeilen = daten.map((d, i) => {
     const e = h('<button class="reihe"></button>');
     e.append(...bau(d, i));
+    if (grob) { e.onclick = () => { if (!erst) return los(d); waehl(i); g.el.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' }); }; return e; }
     e.onpointermove = () => waehl(i); // nicht pointerenter: Rutscht die Liste unter der stillen Maus, wählt das nichts
     e.onfocus = () => waehl(i);
     e.onclick = () => los(d);
@@ -240,7 +244,8 @@ async function opening(id) {
     if (!halt) { if (an) roll.scrollTop = an.getBoundingClientRect().top - roll.getBoundingClientRect().top - roll.clientHeight / 3; return; }
     const e = zeilen[da.indexOf(halt)], weg = () => (vorher === undefined ? 0 : e.getBoundingClientRect().top - vorher);
     roll.scrollTop += weg();
-    scrollBy(0, weg()); // am Handy scrollt die Seite statt der Liste
+    g.el.scrollTop += weg(); // in der Handy-App rollt der Abschnitt
+    scrollBy(0, weg()); // im schmalen Browser die Seite
     e.focus({ preventScroll: true });
     if (vorher === undefined) e.scrollIntoView({ block: 'nearest' });
   }
@@ -462,11 +467,12 @@ async function konzepte(id) {
 }
 
 /* ---------- Gegen Maia ---------- */
-const partie = { side: 'w', theorie: 3, staerke: 1500 };
+const partie = { side: 'w', theorie: 999, staerke: 1500 };
 async function maia(id) {
   const { openings } = await hol('openings'), da = await hol('maia/status').catch(() => null);
+  if (da?.available) api('maia/warmup', 'POST').catch(() => {}); // lädt, während man noch einstellt
   if (id) partie.side = openings.find((o) => o.id === id).side;
-  let zuege = [], buch = [], laeuft = false, timer = 0, danach = 0, name = '';
+  let zuege = [], buch = [], laeuft = false, timer = 0, danach = 0, name = '', nr2 = 0;
   const g = geruest({ zug: (m) => zieh(m.san), legal: () => laeuft && g.b.chess.turn() === partie.side });
   g.b.voraus = (sq) => (laeuft && g.b.chess.turn() !== partie.side && g.b.chess.get(sq)?.color === partie.side ? vorausZiele(g.b.chess, sq) : []);
   const wer = h('<div></div>'), acts = unten(), feld = h('<div class="regler"></div>');
@@ -475,7 +481,8 @@ async function maia(id) {
   const dreh = () => { g.b.flip = partie.side === 'b'; g.b.drawCoords(); g.b.set(spiel(zuege).c); };
   const gruppe = (t, k, l) => { const e = h('<div class="stell"><h2></h2><div class="wahl"></div></div>'); e.firstChild.textContent = t; for (const [w, n] of l) { const b = text('button', n); b.setAttribute('aria-pressed', partie[k] === w); b.onclick = () => { partie[k] = w; setup(); }; e.lastChild.append(b); } return e; };
   function setup() {
-    laeuft = false; zuege = [];
+    laeuft = false; zuege = []; nr2++; clearTimeout(timer);
+    g.el.classList.remove('spielt');
     g.b.vergiss();
     dreh();
     g.zeig(spiel([]).c, null);
@@ -483,13 +490,14 @@ async function maia(id) {
     r.value = partie.staerke; out.textContent = partie.staerke;
     r.oninput = () => { partie.staerke = +r.value; out.textContent = r.value; r.style.setProperty('--s', (r.value - 1100) / 800); };
     r.style.setProperty('--s', (partie.staerke - 1100) / 800);
-    feld.replaceChildren(gruppe('Deine Seite', 'side', [['w', 'Weiß'], ['b', 'Schwarz']]), gruppe('Nach der Theorie weiterspielen', 'theorie', [[0, '0 Züge'], [3, '3 Züge'], [6, '6 Züge']]), s);
-    wer.replaceChildren(reiter('#/maia', TOOLS), kopf('Gegen Maia', id ? openings.find((o) => o.id === id).name : 'Aus deinem Repertoire'), text('p', da?.available ? '' : 'Maia ist hier nicht installiert. Der Prototyp antwortet deshalb mit Zügen aus deinem Repertoire.', 'hinweis'));
+    feld.replaceChildren(gruppe('Deine Seite', 'side', [['w', 'Weiß'], ['b', 'Schwarz']]), gruppe('Nach der Theorie weiterspielen', 'theorie', [[0, 'Gar nicht'], [6, '6 Züge'], [999, 'Bis zum Ende']]), s);
+    wer.replaceChildren(reiter('#/maia', TOOLS), kopf('Gegen Maia', id ? openings.find((o) => o.id === id).name : 'Aus deinem Repertoire'), text('p', da?.available ? '' : 'Maia ist hier nicht installiert. Nach der Theorie zieht deshalb ein einfacher Ersatz.', 'hinweis'));
     acts.replaceChildren(knopf('Partie starten', los, 'pri'));
   }
   async function los() {
     const l = openings.filter((o) => (id ? o.id === id : o.side === partie.side && (rep.has(o.id) || !openings.some((x) => x.side === partie.side && rep.has(x.id))))), o = await hol('openings/' + l[Math.floor(Math.random() * l.length)].id);
     buch = o.variations; name = o.name; laeuft = true; zuege = []; danach = 0;
+    g.el.classList.add('spielt');
     dreh();
     stand2();
     acts.replaceChildren(knopf('Aufgeben', setup));
@@ -515,16 +523,25 @@ async function maia(id) {
     if (!drin && ++danach > partie.theorie * 2) return ende();
     if (spiel(zuege).c.turn() !== partie.side) antwort(); else g.b.loese();
   }
-  function antwort() {
-    timer = setTimeout(() => {
-      const v = passt(zuege).filter((x) => x.moves.length > zuege.length), c = spiel(zuege).c;
-      // shortcut: Nach der Theorie zieht ein einfacher Ersatz (schlägt, sonst Zufall); in der App übernimmt Maia.
-      const frei = c.moves(), s = v.length ? v[Math.floor(Math.random() * v.length)].moves[zuege.length].san : (frei.find((x) => x.includes('x')) ?? frei[Math.floor(Math.random() * frei.length)]);
-      zieh(s);
-    }, 450);
+  /** In der Theorie kommt ein Zug aus dem Repertoire, danach zieht Maia. Ein Zug dauert mindestens 450 ms, sonst übersieht man ihn. */
+  async function antwort() {
+    const n = ++nr2, c = spiel(zuege).c, v = passt(zuege).filter((x) => x.moves.length > zuege.length), ab = performance.now();
+    let s = v.length ? v[Math.floor(Math.random() * v.length)].moves[zuege.length].san : null;
+    if (!s && da?.available && zuege.length >= 10) { // davor kennt Maia keine Stellungen
+      const u = (await api('maia/move', 'POST', { fen: c.fen(), elo: partie.staerke, elo_self: partie.staerke }).catch((e) => console.warn(e)))?.uci;
+      if (u) s = new Chess(c.fen()).move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san;
+    }
+    if (n !== nr2 || !laeuft) return; // aufgegeben oder neue Partie
+    s ??= ersatz(c);
+    timer = setTimeout(() => zieh(s), Math.max(0, 450 - (performance.now() - ab)));
+  }
+  /** Ohne Maia: der Zug, nach dem am meisten Material übrig bleibt, wenn der Gegner die beste Figur schlägt. */
+  function ersatz(c) {
+    const wert = (z) => { const n = new Chess(c.fen()), w = { p: 1, n: 3, b: 3, r: 5, q: 9 }; n.move(z.san); return n.isCheckmate() ? 99 : (w[z.captured] ?? 0) + (z.promotion ? 8 : 0) - Math.max(0, ...n.moves({ verbose: true }).map((x) => (w[x.captured] ?? 0) - (n.attackers(x.to, c.turn()).length ? w[x.piece] ?? 9 : 0))) + Math.random(); };
+    return c.moves({ verbose: true }).map((z) => [wert(z), z.san]).sort((a, b) => b[0] - a[0])[0][1];
   }
   setup();
-  return { ...g, weg() { clearTimeout(timer); } };
+  return { ...g, weg() { nr2++; clearTimeout(timer); } };
 }
 
 /* ---------- Analyse mit Stockfish ---------- */
@@ -543,6 +560,7 @@ async function analyse(weg) {
     g.zeig(c, m);
     g.markiere(null);
     liste.replaceChildren(...zuege.map((s, i) => { const b = text('button', `${i % 2 ? '' : nr(i)}${de(s)}`); if (i === zuege.length - 1) b.setAttribute('aria-current', 'true'); b.onclick = () => { zuege = zuege.slice(0, i + 1); mal(); }; return b; }));
+    liste.scrollLeft = liste.scrollWidth; // am Handy eine Zeile: der letzte Zug bleibt sichtbar
     such();
   }
   function zeig() {
@@ -566,7 +584,7 @@ async function analyse(weg) {
     da() {
       wert.textContent = '…';
       const ohne = () => { aus = true; wert.textContent = ''; roll.replaceChildren(text('p', 'Stockfish konnte nicht starten. Lade die Seite neu.', 'hinweis')); };
-      try { w = new Worker('/engine/stockfish-19-lite-single.js'); } catch { return ohne(); }
+      try { w = globalThis.handy?.engine() ?? new Worker('/engine/stockfish-19-lite-single.js'); } catch { return ohne(); }
       w.onerror = ohne;
       w.onmessage = ({ data }) => {
         const s = String(data);
@@ -599,8 +617,9 @@ async function insights() {
       g.markiere(s.m?.to, e);
       if (!s.m) e.classList.add('an');
       const zeile = (a, b) => { const p = h('<p class="wertzeile"></p>'); p.append(text('span', a), text('b', b)); return p; };
-      kurz.replaceChildren(kopf(x.opening, `Mit ${x.color === 'w' ? 'Weiß' : 'Schwarz'}${openings.some((o) => o.name === x.opening && o.side === x.color && rep.has(o.id)) ? '' : ', nicht in deinem Repertoire'}`), zeile('Partien', zahl(x.games)), zeile('Siege, Remis, Niederlagen', `${x.wins}, ${x.draws}, ${x.losses}`), zeile('Theorie verlassen nach', x.avg_book_exit_move ? `${String(x.avg_book_exit_move).replace('.', ',')} Zügen` : 'unbekannt'), zeile('Punkte, wenn du abweichst', proz(x.after_book.own_deviation.score)), zeile('Punkte, wenn der Gegner abweicht', proz(x.after_book.opponent_deviation.score)));
+      kurz.replaceChildren(kopf(x.opening, `Mit ${x.color === 'w' ? 'Weiß' : 'Schwarz'}${openings.some((o) => o.name === x.opening && o.side === x.color && rep.has(o.id)) ? '' : ', nicht in deinem Repertoire'}`), zeile('Partien', zahl(x.games)), zeile('Siege, Remis, Niederlagen', `${x.wins}, ${x.draws}, ${x.losses}`), zeile('Theorie verlassen nach', x.avg_book_exit_move ? `${String(x.avg_book_exit_move).replace('.', ',')} Zügen` : 'unbekannt'), zeile('Punkte, wenn du abweichst', proz(x.after_book.own_deviation.score)), zeile('Punkte, wenn der Gegner abweicht', proz(x.after_book.opponent_deviation.score)), ...(grob ? [knopf('Zum Opening', () => liste.los())] : []));
     },
+    erst: true,
     los: (x) => { const o = openings.find((y) => y.name === x.opening && y.side === x.color); if (!o) filter.side = x.color; location.hash = o ? '#/o/' + o.id : '#/z/'; },
   });
   liste.roll.append(...liste.zeilen);
@@ -767,6 +786,7 @@ async function route() {
   const [, a = '', b = '', c = ''] = decodeURIComponent(location.hash || '#/').split('/');
   const bereich = { '': 0, l: 0, z: 0, o: 0, t: 0, k: 0, ueben: 1, start: 1, maia: 2, analyse: 2, partien: 2, partie: 2, insights: 3 }[a];
   document.querySelectorAll('.kopf nav a').forEach((x, i) => (i === bereich ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current')));
+  document.body.dataset.ort = a; // die Handy-App richtet danach die Seite ein
   document.body.classList.toggle('lernt', a === 'l' || a === 't' || (a === 'start' && b === 'ueben'));
   if (a === 'start' && b === 'ueben') { const [o, v] = await zufall(); return void location.replace(`#/t/${o.id}/${v.id}`); }
   await zeige(

@@ -1,17 +1,27 @@
 // Eigene Partien: Liste, Rückblick auf eine Partie, Fehler nochmal spielen und der Insights-Reiter „Fehler“.
 // Gerechnet wird im Server (warehouse/analysis_api.py), hier wird nur gezeigt und gestartet.
+import { api as ruf } from './api.js';
 import { Chess } from './chess.js';
 import { tief } from './designs.js';
 import { h } from './teile.js';
 import { de, nr } from './training.js';
 
-/** Klassen in der Reihenfolge von chess.com: [Schlüssel, Name, Zeichen, Art]. „critical“ und „only_move“ sind beide Großartig. */
+/** Zeichen im Raster 16 × 16, gezeichnet statt getippt: So sitzen sie auf jedem Gerät gleich und bleiben klein lesbar. */
+const ausruf = (x) => `<path d="M${x} 3.6v5.2M${x} 12.3v.01"/>`, frage = (x) => `<path d="M${x - 2} 5.7c0-1.4.9-2.2 2-2.2s2 .8 2 2c0 1.6-2 1.7-2 3.4M${x} 12.3v.01"/>`, voll = (d) => `<path class="voll" d="${d}"/>`;
+const BILD = {
+  brillant: ausruf(5.4) + ausruf(10.6), stark: ausruf(8), ungenau: frage(5.6) + ausruf(11.4), fehler: frage(8), patzer: frage(4.7) + frage(11.3),
+  stern: voll('M8 1.9l1.85 3.9 4.25.55-3.1 2.95.8 4.2L8 11.45 4.2 13.5l.8-4.2L1.9 6.35l4.25-.55z'),
+  daumen: voll('M2.6 7.3h2.3v6H2.6zM6 13.3V7.4l2.3-4.9c1 0 1.7.8 1.5 1.9l-.4 2h3c.9 0 1.5.8 1.3 1.6l-1.1 4.2c-.2.7-.7 1.1-1.4 1.1z'),
+  haken: '<path d="M3.6 8.4l3 3 5.8-6.4"/>', kreuz: '<path d="M4.6 4.6l6.8 6.8M11.4 4.6l-6.8 6.8"/>',
+  buch: '<path class="duenn" d="M8 4.7C6.6 3.7 4.8 3.4 2.6 3.6v8.2c2.2-.2 4 .1 5.4 1.1 1.4-1 3.2-1.3 5.4-1.1V3.6C11.2 3.4 9.4 3.7 8 4.7zM8 4.7v8.2"/>',
+};
+/** Klassen in der Reihenfolge von chess.com: [Schlüssel, Name, Bild, Art]. „critical“ und „only_move“ sind beide Großartig. */
 const KLASSEN = [
-  [['brilliant'], 'Brillant', '!!', 'top'], [['critical', 'only_move'], 'Großartig', '!', 'top'], [['best'], 'Bester Zug', '★', 'gut'], [['excellent'], 'Ausgezeichnet', '✓', 'gut'], [['good'], 'Gut', '+', 'gut'],
-  [['book'], 'Buch', '≡', 'gut'], [['inaccuracy'], 'Ungenau', '?!', 'naja'], [['mistake'], 'Fehler', '?', 'schlecht'], [['missed'], 'Verpasst', '×', 'schlecht'], [['blunder'], 'Patzer', '??', 'schlecht'],
+  [['brilliant'], 'Brillant', 'brillant', 'top'], [['critical', 'only_move'], 'Großartig', 'stark', 'top'], [['best'], 'Bester Zug', 'stern', 'gut'], [['excellent'], 'Ausgezeichnet', 'daumen', 'gut'], [['good'], 'Gut', 'haken', 'gut'],
+  [['book'], 'Buch', 'buch', 'gut'], [['inaccuracy'], 'Ungenau', 'ungenau', 'naja'], [['mistake'], 'Fehler', 'fehler', 'schlecht'], [['missed'], 'Verpasst', 'kreuz', 'schlecht'], [['blunder'], 'Patzer', 'patzer', 'schlecht'],
 ];
 const klasse = (c) => KLASSEN.find(([k]) => k.includes(c));
-const zeichen = (k) => h(`<i class="zg ${k[3]}" aria-hidden="true">${k[2]}</i>`);
+const zeichen = (k) => h(`<i class="zg ${k[3]}" aria-hidden="true"><svg viewBox="0 0 16 16">${BILD[k[2]]}</svg></i>`);
 const ERGEBNIS = { win: 'Sieg', draw: 'Remis', loss: 'Niederlage' };
 const TEMPO = { bullet: 'Bullet', blitz: 'Blitz', rapid: 'Schnellschach', daily: 'Tagespartie', classical: 'Klassisch' };
 const PHASE = { opening: 'Eröffnung', middlegame: 'Mittelspiel', endgame: 'Endspiel' };
@@ -19,17 +29,11 @@ const MOTIV = { fork: 'Gabel', pin: 'Fesselung', skewer: 'Spieß', discovered: '
 const tag = (d) => (d ? d.split('-').reverse().join('.') : '');
 // Die Kennung kann „/“ enthalten. Der Weg wird einmal entschlüsselt und dann an „/“ geteilt, darum doppelt verpackt.
 const zu = (key, rest = '') => `#/partie/${encodeURIComponent(encodeURIComponent(key))}${rest === '' ? '' : '/' + rest}`;
-const api = (key) => `analysis/game/${encodeURIComponent(key)}`;
+const analyse = (key) => `analysis/game/${encodeURIComponent(key)}`;
 const uciVon = (m) => m.from + m.to + (m.promotion ?? '');
 const mehrzahl = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
 const dauer = (s) => (s < 5400 ? `${mehrzahl(Math.max(1, Math.round(s / 60)), 'Minute', 'Minuten')}` : `${Math.round(s / 3600)} Stunden`);
 
-async function ruf(p, method = 'GET', body) {
-  const r = await fetch('/api/' + p, { method, ...(body && { headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }) });
-  const d = await r.json().catch(() => ({}));
-  if (!r.ok) throw Object.assign(Error(typeof d.detail === 'string' ? d.detail : 'Der Server antwortet nicht.'), { status: r.status });
-  return d;
-}
 /** Stellungen einer Partie: st[i] nach i Halbzügen, z[i] der Zug, der dorthin führt. */
 function stellungen(moves) {
   const c = new Chess(), st = [new Chess()], z = [null];
@@ -117,12 +121,14 @@ export function machPartien({ cache, geruest, hol, knopf, kopf, kurve, mehr, neu
   let menge = 50, rolle = 0;
   async function partien() {
     vergiss('insights/games');
+    ruf('analysis/warmup', 'POST').catch(() => {}); // Stockfish startet, während du aussuchst
     const [d, konten] = await Promise.all([hol('insights/games?limit=' + menge), hol('warehouse/accounts')]);
     const g = geruest(), links = h('<div></div>'), lauf = laufKasten(), holer = holKasten(konten.find((k) => k.platform === 'chesscom'));
     links.append(reiter('#/partien', TOOLS), kopf('Deine Partien', d.total ? 'Wähl eine Partie, dann siehst du deine Fehler' : 'Verbinde chess.com, dann stehen sie hier'), lauf.el);
     g.tools.append(links, holer.el);
     g.zeig(new Chess(), null);
     let jetzt = null;
+    const rollt = () => (getComputedStyle(l.roll).overflowY === 'visible' ? g.el : l.roll); // am Handy rollt die ganze Seite
     const l = reihen(g, d.games, {
       bau: (x) => { const b = text('b', x.opening); b.append(text('small', [tag(x.date), TEMPO[x.time_class] ?? x.time_class, x.opp_rating && `gegen ${x.opp_rating}`, x.analysed && 'analysiert'].filter(Boolean).join(', '))); return [stein(x.color), b, text('span', ERGEBNIS[x.result])]; },
       zeig: async (x, e) => {
@@ -134,17 +140,17 @@ export function machPartien({ cache, geruest, hol, knopf, kopf, kurve, mehr, neu
         drehe(g, x.color, st.at(-1));
         g.zeig(st.at(-1), z.at(-1));
       },
-      los: (x) => { rolle = l.roll.scrollTop; location.hash = zu(x.game_key); },
+      los: (x) => { rolle = rollt().scrollTop; location.hash = zu(x.game_key); },
     });
-    if (d.total > d.games.length) l.roll.append(knopf('Mehr Partien', () => { rolle = l.roll.scrollTop; menge += 50; neu(); }));
+    if (d.total > d.games.length) l.roll.append(knopf('Mehr Partien', () => { rolle = rollt().scrollTop; menge += 50; neu(); }));
     g.col.append(l.roll);
-    return { ...g, da() { l.roll.scrollTop = rolle; if (!rolle) l.waehl(0); }, weg() { lauf.weg(); holer.weg(); }, taste: (k) => (l.taste(k) ? true : k === 'ArrowRight' ? (l.los(), true) : false) };
+    return { ...g, da() { rollt().scrollTop = rolle; if (!rolle) l.waehl(0); }, weg() { lauf.weg(); holer.weg(); }, taste: (k) => (l.taste(k) ? true : k === 'ArrowRight' ? (l.los(), true) : false) };
   }
 
   /* ---------- Rückblick auf eine Partie ---------- */
   async function partie(id, ab) {
     const key = decodeURIComponent(id), p = await hol('insights/game/' + encodeURIComponent(key)), ich = p.color, { st, z } = stellungen(p.moves);
-    let a = await ruf(api(key) + '/moves'), i = Math.max(0, Math.min(p.moves.length, +ab || 0)), bild = null, werte = [], fehler = '', erst = !ab;
+    let a = await ruf(analyse(key) + '/moves'), i = Math.max(0, Math.min(p.moves.length, +ab || 0)), bild = null, werte = [], fehler = '', erst = !ab;
     const g = geruest(), links = h('<div></div>'), acts = unten(), satz = h('<div class="satz" role="status"></div>'), graf = h('<div class="graf"></div>'), liste = h('<div class="roll zuege-paar"></div>');
     const blatt = h('<div class="schalter"></div>'), marke = h('<div class="marke" aria-hidden="true"></div>'), balken = h('<div class="ev"><i></i></div>');
     g.b.el.append(marke);
@@ -166,21 +172,26 @@ export function machPartien({ cache, geruest, hol, knopf, kopf, kurve, mehr, neu
         const wert = h('<div class="score"><p>Genauigkeit</p><div><h2>Du</h2><output></output></div><div><h2>Gegner</h2><output></output></div></div>'), [du, er] = wert.querySelectorAll('output'), f = (v) => (v == null ? 'keine' : `${Math.round(v)} %`);
         du.textContent = f(a.accuracy[ich]);
         er.textContent = f(a.accuracy[ich === 'w' ? 'b' : 'w']);
-        const t = h('<table class="klassen"><caption>Züge je Klasse, du und dein Gegner</caption><tbody></tbody></table>');
+        const t = h('<table class="klassen"><caption>Züge je Klasse, du und dein Gegner. Tippen springt zum Zug.</caption><tbody></tbody></table>');
         for (const k of KLASSEN) {
-          const n = (mein) => a.moves.filter((m) => m.by_me === mein && k[0].includes(m.class)).length, r = t.tBodies[0].insertRow(), name = h('<th scope="row"></th>');
-          name.append(zeichen(k), k[1]);
-          r.append(name, text('td', zahl(n(true))), text('td', zahl(n(false))));
-          if (!n(true) && !n(false)) r.className = 'leer';
+          const r = t.tBodies[0].insertRow(), name = h('<th scope="row"></th>');
+          name.append(zeichen(k), text('span', k[1]));
+          r.append(name, ...[true, false].map((mein) => {
+            const orte = a.moves.flatMap((m, n) => (m.by_me === mein && k[0].includes(m.class) ? [n + 1] : [])), z = h('<td></td>');
+            if (!orte.length) z.append('0');
+            else { const b = text('button', zahl(orte.length)); b.dataset.orte = orte; b.setAttribute('aria-label', `${k[1]}, ${mein ? 'du' : 'Gegner'}: ${mehr(orte.length, 'Zug', 'Züge')}`); b.onclick = () => geh(orte.find((o) => o > i) ?? orte[0]); z.append(b); } // nochmal klicken: zum nächsten dieser Art
+            return z;
+          }));
+          if (!r.querySelector('button')) r.className = 'leer';
         }
         links.append(wert, t);
       }
       if (fertig && !da) links.append(text('p', 'Alle Züge dieser Partie stehen im Eröffnungsbuch.', 'hinweis'));
-      if (!fertig) links.append(text('p', fehler || (da ? 'Das sind die ersten Ergebnisse. Die wichtigen Stellen werden noch genauer geprüft.' : 'Stockfish analysiert deine Partie. Das dauert etwa eine Minute.'), 'hinweis'));
+      if (!fertig) links.append(text('p', fehler || (da ? 'Erste Ergebnisse, gleich noch genauer.' : 'Stockfish analysiert deine Partie.'), 'hinweis'));
       const schlecht = a.moves.filter((m) => m.by_me && m.good_moves.length).length;
       acts.replaceChildren(...[
         fehler && knopf('Nochmal versuchen', starte, 'pri'),
-        fertig && schlecht && knopf(`${mehr(schlecht, 'Stelle', 'Stellen')} nochmal spielen`, zu(key, 'nochmal'), 'pri'),
+        fertig && schlecht && knopf(`${zahl(schlecht)} Fehler üben`, zu(key, 'nochmal'), 'pri'),
         knopf('Alle Partien', '#/partien'),
         /^https:\/\//.test(p.url ?? '') && Object.assign(knopf(p.platform === 'lichess' ? 'Auf Lichess ansehen' : 'Auf chess.com ansehen', p.url), { target: '_blank', rel: 'noopener' }),
       ].filter(Boolean));
@@ -196,22 +207,26 @@ export function machPartien({ cache, geruest, hol, knopf, kopf, kurve, mehr, neu
       const m = a.moves[i - 1], kl = klasse(m?.class), besser = m?.best_move && m.best_move !== m.uci && ['naja', 'schlecht'].includes(kl?.[3]) ? m.best_move : null;
       g.zeig(st[i], z[i], besser ? [pfeil(st[i - 1], besser)] : []);
       marke.replaceChildren(...(kl && m.class !== 'book' ? [zeichen(kl)] : []));
-      if (m) { const [x, y] = g.b.xy(z[i].to); marke.style.transform = `translate(${x * 100}%, ${y * 100}%)`; }
+      if (m) { const [x, y] = g.b.xy(z[i].to); marke.style.transform = `translate(${x * 100}%, ${y * 100}%)`; marke.classList.toggle('rechts', x === 7); marke.classList.toggle('oben', !y); }
       const w = werte.findLastIndex((d) => d.k < i), chance = w < 0 ? 50 : werte[w].win;
       bild?.zeig(Math.max(0, w));
       balken.firstChild.style.transform = `scaleY(${(ich === 'w' ? chance : 100 - chance) / 100})`;
       const t = m ? `${nr(i - 1)} ${de(m.san)}` : 'Anfang', x = new Chess(st[Math.max(0, i - 1)].fen());
       satz.replaceChildren(text('strong', kl ? `${t}: ${kl[1]}` : t), text('span', besser ? `Besser war ${de(x.move({ from: besser.slice(0, 2), to: besser.slice(2, 4), promotion: besser[4] }).san)}.` : ''));
       satz.classList.toggle('bad', kl?.[3] === 'schlecht');
+      links.querySelectorAll('[data-orte]').forEach((x) => x.classList.toggle('hier', x.dataset.orte.split(',').includes(String(i))));
+      const strip = links.querySelector('.klassen tbody'), hier = strip?.querySelector('.hier'); // am Handy läuft der Streifen quer
+      if (hier && strip.scrollWidth > strip.clientWidth) strip.scrollLeft += hier.getBoundingClientRect().left - strip.getBoundingClientRect().left - strip.clientWidth / 2 + 22;
       knoepfe.forEach((b, k) => (k === i - 1 ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
       const b = knoepfe[i - 1]; // nur die Liste rollen, nie die Seite
       if (!b) liste.scrollTop = 0; else if (b.offsetTop < liste.scrollTop || b.offsetTop + b.offsetHeight > liste.scrollTop + liste.clientHeight) liste.scrollTop = b.offsetTop - liste.clientHeight / 2;
+      if (b && liste.scrollWidth > liste.clientWidth) liste.scrollLeft = b.offsetLeft - (liste.clientWidth - b.offsetWidth) / 2; // am Handy läuft die Liste quer
       zurueck.disabled = !i;
       vor.disabled = i === p.moves.length;
     }
     let tot = false;
     const t = takt(async () => {
-      const n = await ruf(api(key) + '/moves');
+      const n = await ruf(analyse(key) + '/moves');
       if (tot) return false;
       const anders = n.source !== a.source || n.moves.filter((m) => m.class).length !== a.moves.filter((m) => m.class).length;
       a = n;
@@ -219,10 +234,10 @@ export function machPartien({ cache, geruest, hol, knopf, kopf, kurve, mehr, neu
       if (a.state === 'failed') { fehler = 'Die Analyse hat nicht geklappt.'; fuelle(); return false; }
       if (anders) fuelle();
       return true;
-    }, 1500);
+    }, 400);
     async function starte() {
       fehler = '';
-      try { await ruf(api(key), 'POST'); } catch (e) { fehler = e.message; }
+      try { await ruf(analyse(key), 'POST'); } catch (e) { fehler = e.message; }
       if (tot) return;
       fuelle();
       if (!fehler) t.los();
@@ -232,7 +247,7 @@ export function machPartien({ cache, geruest, hol, knopf, kopf, kurve, mehr, neu
 
   /* ---------- Fehler nochmal spielen ---------- */
   async function nochmal(id) {
-    const key = decodeURIComponent(id), [p, a] = await Promise.all([hol('insights/game/' + encodeURIComponent(key)), ruf(api(key) + '/moves')]), { st, z } = stellungen(p.moves);
+    const key = decodeURIComponent(id), [p, a] = await Promise.all([hol('insights/game/' + encodeURIComponent(key)), ruf(analyse(key) + '/moves')]), { st, z } = stellungen(p.moves);
     const auf = a.moves.filter((m) => m.by_me && m.good_moves.length);
     let n = -1, m = null, c = null, offen = false, daneben = 0, gut = 0, reihe = 0;
     const g = geruest({ zug: versuch, legal: () => offen });
@@ -307,7 +322,7 @@ export function machPartien({ cache, geruest, hol, knopf, kopf, kurve, mehr, neu
     /** Stelle aufs Brett: vor dem Zug, der schlechte rot, der bessere weiß oder schwarz. */
     async function stelle(s) {
       jetzt = s;
-      const [p, a] = await Promise.all([hol('insights/game/' + encodeURIComponent(s.game_key)), hol(api(s.game_key) + '/moves')]).catch(() => []);
+      const [p, a] = await Promise.all([hol('insights/game/' + encodeURIComponent(s.game_key)), hol(analyse(s.game_key) + '/moves')]).catch(() => []);
       if (!p || jetzt !== s) return;
       const { st, z } = stellungen(p.moves), m = a.moves[s.ply];
       drehe(g, p.color, st[s.ply]);
@@ -324,6 +339,7 @@ export function machPartien({ cache, geruest, hol, knopf, kopf, kurve, mehr, neu
         if (x.spots[0]) stelle(x.spots[0]);
       },
       los: (x) => { if (x.spots[0]) location.hash = zu(x.spots[0].game_key, x.spots[0].ply + 1); },
+      erst: true,
     });
     l.roll.replaceChildren();
     let k = 0;

@@ -25,6 +25,7 @@ import hashlib
 import logging
 import os
 import threading
+import time
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Body, Depends, HTTPException, Path
@@ -63,6 +64,10 @@ def engine_provider() -> tuple[eng_mod.EngineSpec, an.EngineFactory | None]:
     return eng_mod.detect(), None
 
 
+# So lange bleiben die Engines nach dem letzten Auftrag offen: Ihr Start kostet länger als die ersten Ergebnisse
+IDLE_S = 60.0
+
+
 class _Runner:
     def __init__(self) -> None:
         self.lock = threading.Lock()
@@ -70,6 +75,7 @@ class _Runner:
         self.stop = threading.Event()
         self.worker: an.AnalysisWorker | None = None
         self.error: str | None = None
+        self.wake = threading.Event()
         self.again = False  # neuer Auftrag, während der Thread gerade endet
 
     def running(self) -> bool:
@@ -80,6 +86,7 @@ class _Runner:
         if os.environ.get(WORKER_ENV, "thread").strip().lower() in ("off", "0", "false"):
             return False
         with self.lock:
+            self.wake.set()
             if self.running():
                 self.again = True
                 return True
@@ -104,7 +111,14 @@ class _Runner:
             worker = an.AnalysisWorker(get_warehouse(), jobs_mod.get_queue(), spec, factory)
             self.worker = worker
             self.error = None
-            worker.run(self.stop)
+            worker.pool.warm()
+            end = time.monotonic() + IDLE_S
+            while not self.stop.is_set():
+                self.wake.clear()
+                if worker.run(self.stop):
+                    end = time.monotonic() + IDLE_S
+                elif not self.wake.wait(max(0.0, end - time.monotonic())):
+                    break
         except Exception:  # noqa: BLE001 (Hintergrund: Fehler im Status zeigen)
             log.exception("Analyse-Worker beendet")
             self.error = "Die Analyse wurde unerwartet beendet."
@@ -114,6 +128,7 @@ class _Runner:
 
     def shutdown(self, timeout: float = 5.0) -> None:
         self.stop.set()
+        self.wake.set()
         t = self.thread
         if t is not None:
             t.join(timeout)
@@ -218,6 +233,12 @@ def analysis_start(user: CurrentUser, req: Annotated[StartRequest | None, Body()
 def analysis_stop(user: CurrentUser) -> dict[str, Any]:
     jobs_mod.get_queue().cancel(an.JOB_KIND, str(user.user_id))
     return _status(user)
+
+
+@router.post("/warmup", status_code=202)
+def analysis_warmup(user: CurrentUser) -> dict[str, bool]:
+    """Engines schon starten, während der Nutzer noch eine Partie aussucht."""
+    return {"started": runner.ensure()}
 
 
 @router.post("/game/{game_key:path}", status_code=202)

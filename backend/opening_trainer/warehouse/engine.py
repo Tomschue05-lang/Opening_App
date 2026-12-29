@@ -4,12 +4,13 @@
   über python-chess (``SimpleEngine``: MultiPV, Matt-Werte, ``ucinewgame`` vor jeder Stellung fertig).
 - **Fallback:** dieselbe WASM-Datei wie im Browser (``stockfish-19-lite-single``) über Node, gefunden wie in
   ``accuracy.find_engine``. Langsamer und anderes Netz, deshalb eigene Version (nie mit nativen Werten mischen).
-- **Reproduzierbar:** je Prozess ``Threads = 1``, ``Hash = 32`` MB, ``ucinewgame`` vor jeder Stellung, keine
-  Zeitgrenze (sonst ist „nur ein Zug hält“ nicht erkennbar), aber höchstens
-  ``MAX_NODES`` Knoten. Parallelität über mehrere Prozesse (Kerne − 2).
-- **Version** für ``fact_eval.engine_version``: ``sf<Version>-native-d<Tiefe>-mpv<MultiPV>-f1`` bzw.
-  ``sf<Version>lite-d<Tiefe>-mpv<MultiPV>-f1`` (WASM). ``f1`` = Stand dieses Moduls; ändert sich etwas am Aufruf,
-  hochzählen.
+- **Reproduzierbar:** je Prozess ``Threads = 1``, ``Hash = 32`` MB, ``ucinewgame`` vor jeder Stellung und
+  genau so viele Knoten je Stellung, wie der Durchgang vorgibt. Knoten statt Tiefe: Eine feste Tiefe kostet je
+  Stellung das Hundertfache oder nichts, bei gleicher Rechenzeit sind feste Knoten genauer.
+  Parallelität über mehrere Prozesse (Kerne − 2).
+- **Version** für ``fact_eval.engine_version``: ``sf<Version>-native-k<Tausend Knoten>-mpv<MultiPV>-f1`` bzw.
+  ``sf<Version>lite-k<Tausend Knoten>-mpv<MultiPV>-f1`` (WASM). ``f1`` = Stand dieses Moduls; ändert sich etwas
+  am Aufruf, hochzählen.
 """
 
 from __future__ import annotations
@@ -32,9 +33,6 @@ log = logging.getLogger(__name__)
 
 STOCKFISH_ENV = "OPENING_TRAINER_STOCKFISH"
 HASH_MB = 32
-# Obergrenze je Stellung: Manche (z. B. Matt in 1 mit MultiPV 3) erreichen Tiefe 20 sonst nie und hielten den
-# ganzen Lauf auf. Knoten statt Zeit, damit das Ergebnis reproduzierbar bleibt; rund 15 s auf einem i7-8550U.
-MAX_NODES = 6_000_000
 FORMULA = "f1"
 MATE_CP = 10000  # wie accuracy.cp_from_score
 
@@ -68,7 +66,7 @@ class Line:
 
 
 class Engine(Protocol):
-    def analyse(self, fen: str, depth: int, multipv: int) -> list[Line]: ...
+    def analyse(self, fen: str, knodes: int, multipv: int) -> list[Line]: ...
 
     def close(self) -> None: ...
 
@@ -83,10 +81,10 @@ class EngineSpec:
     base: str
     name: str  # Anzeige, z. B. 'Stockfish 19 (nativ)'
 
-    def version(self, depth: int, multipv: int) -> str:
+    def version(self, knodes: int, multipv: int) -> str:
         tag = "native" if self.kind == "native" else None
         parts = [self.base, tag] if tag else [self.base]
-        return "-".join([*parts, f"d{depth}", f"mpv{multipv}", FORMULA])
+        return "-".join([*parts, f"k{knodes}", f"mpv{multipv}", FORMULA])
 
     def start(self) -> Engine:
         return UciEngine(self)
@@ -118,13 +116,13 @@ class UciEngine:
             opts["Threads"] = 1
         self.engine.configure(opts)
 
-    def analyse(self, fen: str, depth: int, multipv: int) -> list[Line]:
+    def analyse(self, fen: str, knodes: int, multipv: int) -> list[Line]:
         board = chess.Board(fen)
         term = terminal_lines(board)
         if term is not None:
             return term
         # game=object(): neues Spiel je Stellung -> ucinewgame (Hash leer, Ergebnis unabhängig von der Reihenfolge)
-        limit = chess.engine.Limit(depth=depth, nodes=MAX_NODES)
+        limit = chess.engine.Limit(nodes=knodes * 1000)
         infos = self.engine.analyse(board, limit, multipv=multipv, game=object())
         out = []
         for i, info in enumerate(infos, start=1):
@@ -139,7 +137,7 @@ class UciEngine:
                     w.score(),
                     w.mate(),
                     pv,
-                    int(info.get("depth", depth)),
+                    int(info.get("depth", 0)),
                     info.get("nodes"),
                 )
             )
@@ -205,6 +203,6 @@ def detect() -> EngineSpec:
 
 
 def default_processes() -> int:
-    """Kerne − 2, mindestens 1, höchstens 3: Der Lauf dauert Tage, daneben muss ein Laptop benutzbar bleiben.
+    """Kerne − 2, mindestens 1, höchstens 4: Der Lauf dauert Stunden, daneben muss ein Laptop benutzbar bleiben.
     Mehr geht mit ``trainer analyse run --jobs``."""
-    return max(1, min(3, (os.cpu_count() or 2) - 2))
+    return max(1, min(4, (os.cpu_count() or 2) - 2))

@@ -1,9 +1,9 @@
 """Analyse-Worker (L4): bewertet alle Stellungen der Partien eines Nutzers mit Stockfish, in zwei Durchgängen.
 
-- **Durchgang 1:** jede Stellung (vor jedem Halbzug und die Endstellung) mit Tiefe 12 und MultiPV 2, ohne
-  Zeitgrenze. Stellungen werden über ``position_hash`` dedupliziert, auch über Nutzer: Was schon in ``fact_eval``
+- **Durchgang 1:** jede Stellung (vor jedem Halbzug und die Endstellung) mit wenigen Knoten und MultiPV 2
+  (``PASS1``). Stellungen werden über ``position_hash`` dedupliziert, auch über Nutzer: Was schon in ``fact_eval``
   steht (gleiche Engine-Version), wird nicht noch einmal gerechnet.
-- **Durchgang 2:** kritische Stellungen (``critical_plies``) mit Tiefe 18 und MultiPV 3.
+- **Durchgang 2:** kritische Stellungen (``critical_plies``) mit vielen Knoten und MultiPV 3 (``PASS2``).
 - **Reihenfolge und Umfang:** neueste Partien zuerst; Umfang ``latest500`` (Standard) oder ``all`` je Nutzer
   (``get_scope``/``set_scope``, gespeichert in ``user_settings`` der Konten-Datenbank).
 - **Warteschlange:** ein Job ``analysis`` je Nutzer in ``opening_trainer.jobs``. Jeder ``claim`` rechnet ein
@@ -52,15 +52,16 @@ from .passes import EnginelessPass, Pass, engineless_passes
 log = logging.getLogger(__name__)
 
 JOB_KIND = "analysis"
-# Tiefe, MultiPV. Gemessen am 28.12.2026 (i7-8550U, 3 Prozesse, WASM): d14 7,6/s, d20 0,4/s, also knapp zwei Tage
-# für 4.270 Partien; d22 bräuchte über eine Woche.
-PASS1 = (14, 2)
-PASS2 = (20, 3)
+# Tausend Knoten, MultiPV. Gemessen am 28.12.2026 an 72 echten Stellungen gegen 12 Mio. Knoten, mittlere Abweichung der
+# Gewinnchance: 120k 2,4 Punkte (früher Tiefe 14: 4,0), 500k 1,7 (früher Tiefe 20: 2,4). Gilt mit nativem Stockfish.
+PASS1 = (120, 2)
+PASS2 = (500, 3)
 SCOPES: dict[str, int | None] = {"latest500": 500, "all": None}
 DEFAULT_SCOPE = "latest500"
 SETTING_KEY = "analysis_scope"
-# je Paket etwa eine Minute: So lange wartet eine einzeln angeklickte Partie
-CHUNK_GAMES = {1: 4, 2: 2}
+# je Paket wenige Sekunden: So lange wartet eine einzeln angeklickte Partie
+CHUNK_GAMES = {1: 1, 2: 1}
+SINGLE_STEP = 4  # so viele Stellungen, dann zeigt eine angeklickte Partie erste Ergebnisse; danach je doppelt so viele
 CLASSIFY_CHUNK = 200  # Partien je Paket „nur Zugklassen neu“ (L5, ohne Engine)
 LEASE_S = 300
 HEARTBEAT_S = 20.0
@@ -72,7 +73,7 @@ SAC_DROP = 2  # Materialbilanz des Ziehenden sinkt nach 2 Halbzügen um mindeste
 
 # Schätzwerte für die Restzeit, bis eigene Messungen da sind (WASM gemessen, nativ nach P12 geschätzt; je
 # Prozess; Effizienz weiterer Prozesse ~1/3)
-DEFAULT_RATE = {("native", 1): 6.0, ("native", 2): 0.4, ("wasm", 1): 4.5, ("wasm", 2): 0.26}
+DEFAULT_RATE = {("native", 1): 7.0, ("native", 2): 1.6, ("wasm", 1): 3.5, ("wasm", 2): 0.8}
 DEFAULT_CRITICAL_SHARE = 0.2
 
 
@@ -199,6 +200,11 @@ class EnginePool:
                 return e
         return self._idle.get()
 
+    def warm(self) -> None:
+        """Startet alle Engines im Hintergrund; ein Fehler zeigt sich beim ersten Auftrag."""
+        for _ in range(self.processes):
+            self._pool.submit(lambda: self._idle.put(self._take()))
+
     def _replace(self, broken: eng_mod.Engine) -> eng_mod.Engine:
         with self._lock:
             if broken in self._all:
@@ -209,22 +215,22 @@ class EnginePool:
             self._all.append(e)
             return e
 
-    def _one(self, fen: str, depth: int, multipv: int) -> list[Line]:
+    def _one(self, fen: str, knodes: int, multipv: int) -> list[Line]:
         e = self._take()
         try:
             try:
-                return e.analyse(fen, depth, multipv)
+                return e.analyse(fen, knodes, multipv)
             except (chess.engine.EngineTerminatedError, chess.engine.EngineError, OSError):
                 e = self._replace(e)  # abgestürzte Engine ersetzen, einmal neu versuchen
-                return e.analyse(fen, depth, multipv)
+                return e.analyse(fen, knodes, multipv)
         finally:
             self._idle.put(e)
 
     def evaluate(
-        self, items: list[tuple[int, str]], depth: int, multipv: int, tick: Callable[[int], None] | None = None
+        self, items: list[tuple[int, str]], knodes: int, multipv: int, tick: Callable[[int], None] | None = None
     ) -> dict[int, list[Line]]:
         """Bewertet ``(hash, fen)``-Paare parallel. ``tick(fertig)`` läuft regelmäßig im aufrufenden Thread."""
-        futures = {self._pool.submit(self._one, fen, depth, multipv): h for h, fen in items}
+        futures = {self._pool.submit(self._one, fen, knodes, multipv): h for h, fen in items}
         out: dict[int, list[Line]] = {}
         last = time.monotonic()
         for fut in list(futures):
@@ -589,18 +595,20 @@ class AnalysisWorker:
             return ChunkResult(job.user_id, 0, 0, 0, 0, 0.0, False)
         pass_no = Pass.ENGINE_DEEP if 1 in done else Pass.ENGINE_FAST
         t0 = time.monotonic()
-        positions, computed = (self._pass2 if 1 in done else self._pass1)(uid, [game], job.id)
+        positions, computed = (
+            self._pass2(uid, [game], job.id) if 1 in done else self._pass1(uid, [game], job.id, sofort=True)
+        )
         return ChunkResult(job.user_id, pass_no, 1, positions, computed, time.monotonic() - t0, 1 not in done)
 
     def _compute(
-        self, items: dict[int, str], version: str, depth: int, multipv: int, job_id: int
+        self, items: dict[int, str], version: str, knodes: int, multipv: int, job_id: int
     ) -> dict[int, list[Line]]:
         with self.wh.cursor() as cur:
             have = known_hashes(cur, items, version)
         todo = [(h, fen) for h, fen in items.items() if h not in have]
-        return self.pool.evaluate(todo, depth, multipv, tick=self._beat(job_id)) if todo else {}
+        return self.pool.evaluate(todo, knodes, multipv, tick=self._beat(job_id)) if todo else {}
 
-    def _pass1(self, uid: uuid.UUID, games: list[str], job_id: int) -> tuple[int, int]:
+    def _pass1(self, uid: uuid.UUID, games: list[str], job_id: int, sofort: bool = False) -> tuple[int, int]:
         with self.wh.cursor() as cur:
             per_game = game_positions(cur, uid, games)
         items: dict[int, str] = {}
@@ -608,7 +616,16 @@ class AnalysisWorker:
             items.update(pos)
         if not items:  # Partien ohne Züge: Startstellung
             items[chess.polyglot.zobrist_hash(chess.Board())] = chess.STARTING_FEN
-        results = self._compute(items, self.v1, *PASS1, job_id=job_id)
+        results: dict[int, list[Line]] = {}
+        rest = list(items.items())
+        step = SINGLE_STEP if sofort else len(rest)
+        while rest:
+            part = self._compute(dict(rest[:step]), self.v1, *PASS1, job_id=job_id)
+            rest, step = rest[step:], step * 2
+            results.update(part)
+            if sofort and part:  # gleich zeigen, die Partie gilt erst mit dem Eintrag unten als fertig
+                with self.wh.transaction() as cur:
+                    write_results(cur, self.v1, part, [])
         now = datetime.now(UTC)
         markers = [
             (uid, gk, 1, self.v1, len(pos), sum(1 for h in pos if h in results), now) for gk, pos in per_game.items()

@@ -64,6 +64,7 @@ def _reset(monkeypatch):
     FakeEngine.overrides = {}
     monkeypatch.setattr(analysis_api, "engine_provider", lambda: (FAKE, None))
     monkeypatch.setattr(an, "contrib_bucket", an.TokenBucket(*an.CONTRIB_RATE))
+    monkeypatch.setattr(analysis_api, "IDLE_S", 0.0)
     yield
     analysis_api.runner.shutdown()
     jobs.close_all()
@@ -287,12 +288,12 @@ def test_worker_dedupe_and_passes(wh, q):
     finally:
         w.close()
     pos = all_positions(wh)
-    d1 = {h for (h, d), n in FakeEngine.calls.items() if d == 14}
+    d1 = {h for (h, d), n in FakeEngine.calls.items() if d == 120}
     mated = chess.Board("r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 4")
     assert d1 == pos - {chess.polyglot.zobrist_hash(mated)}  # Matt rechnet keine Engine
     assert all(n == 1 for n in FakeEngine.calls.values())  # keine Stellung doppelt
     v1, v2 = FAKE.version(*an.PASS1), FAKE.version(*an.PASS2)
-    assert v1 == "sf0-native-d14-mpv2-f1" and v2 == "sf0-native-d20-mpv3-f1"
+    assert v1 == "sf0-native-k120-mpv2-f1" and v2 == "sf0-native-k500-mpv3-f1"
     n1 = rows(wh, "SELECT count(DISTINCT position_hash) FROM fact_eval WHERE engine_version = ?", v1)[0][0]
     assert n1 == len(pos)
     assert rows(wh, "SELECT max(multipv) FROM fact_eval WHERE engine_version = ?", v1)[0][0] == 2
@@ -300,7 +301,7 @@ def test_worker_dedupe_and_passes(wh, q):
     marks = rows(wh, "SELECT pass, count(*) FROM fact_analysis_game GROUP BY pass ORDER BY pass")
     assert marks == [(1, 4), (2, 4)]
     crit = rows(wh, "SELECT count(DISTINCT position_hash) FROM fact_eval WHERE engine_version = ?", v2)[0][0]
-    assert crit == len({h for (h, d) in FakeEngine.calls if d == 20}) and crit > 0
+    assert crit == len({h for (h, d) in FakeEngine.calls if d == 500}) and crit > 0
     assert rows(wh, "SELECT max(multipv) FROM fact_eval WHERE engine_version = ?", v2)[0][0] == 3
     # Matt: Endstellung ohne Engine, mate = 0, cp +10000 (Weiß hat gewonnen)
     mate = rows(wh, "SELECT cp, mate, best_move, depth FROM fact_eval WHERE mate = 0")
@@ -425,7 +426,7 @@ def test_status_and_eta(wh, q):
     st = an.status(wh, uid(), "all", FAKE, None, 2)
     assert st["state"] == "idle" and st["games"] == {"total": 4, "pass1": 0, "pass2": 0, "analysed": 0}
     assert st["positions"]["total"] > 0 and st["positions"]["evaluated"] == 0 and st["eta_seconds"] > 0
-    assert st["engine"]["versions"]["pass1"] == "sf0-native-d14-mpv2-f1"
+    assert st["engine"]["versions"]["pass1"] == "sf0-native-k120-mpv2-f1"
     q.enqueue(an.JOB_KIND, str(uid()), {"scope": "all"})
     w = worker(wh, q)
     w.run()
@@ -527,8 +528,11 @@ def test_api_status_scope(client):
     assert client.get("/api/analysis/status").json()["scope"] == "latest500"  # nichts gespeichert
 
 
-def test_api_single_game(client, wh):
+def test_api_single_game(client, wh, monkeypatch):
     """Eine Partie sofort: nur sie wird gerechnet, mit Klassen und Genauigkeit beider Seiten."""
+    monkeypatch.setattr(an, "SINGLE_STEP", 3)
+    schreib, eintraege = an.write_results, []
+    monkeypatch.setattr(an, "write_results", lambda *a, **k: (eintraege.append(len(a[3])), schreib(*a, **k))[1])
     key = rows(wh, "SELECT game_key FROM fact_game ORDER BY end_time DESC LIMIT 1")[0][0]
     url = f"/api/analysis/game/{key}"
     assert client.get(url + "/moves").json()["state"] is None
@@ -538,6 +542,7 @@ def test_api_single_game(client, wh):
         time.sleep(0.05)
     assert res["state"] == "done" and res["source"] == "stored" and set(res["accuracy"]) == {"w", "b"}
     assert rows(wh, "SELECT DISTINCT game_key FROM fact_analysis_game") == [(key,)]
+    assert eintraege == [0, 0, 1, 1]  # 8 Stellungen in zwei Schritten (3, 5), dann die Einträge beider Durchgänge
     assert client.get("/api/analysis/status").json()["state"] == "idle"  # der große Lauf hat nicht begonnen
     assert client.post("/api/analysis/game/gibtsnicht").status_code == 404
 
@@ -558,6 +563,24 @@ def test_runner_picks_up_job_while_stopping(client, monkeypatch):
     client.post("/api/analysis/start", json={"scope": "all"})
     go.set()
     assert wait_done(client)["state"] == "done"
+
+
+def test_warmup_keeps_engines_ready(client, wh, monkeypatch):
+    """Vorwärmen startet die Engines einmal, der nächste Auftrag nutzt denselben Worker."""
+    monkeypatch.setattr(analysis_api, "IDLE_S", 30.0)
+    assert client.post("/api/analysis/warmup").json() == {"started": True}
+    end = time.monotonic() + 10
+    while not analysis_api.runner.worker and time.monotonic() < end:
+        time.sleep(0.02)
+    worker = analysis_api.runner.worker
+    assert client.get("/api/analysis/status").json()["state"] == "idle"  # Vorwärmen rechnet nichts
+    client.post("/api/analysis/start", json={"scope": "all"})
+    while (st := client.get("/api/analysis/status").json())["state"] != "done" and time.monotonic() < end + 10:
+        time.sleep(0.05)
+    assert st["games"]["analysed"] == 4
+    assert analysis_api.runner.worker is worker and analysis_api.runner.running()
+    analysis_api.runner.shutdown()
+    assert not analysis_api.runner.running()
 
 
 def test_resume_on_startup(wh, q):
@@ -671,13 +694,13 @@ def test_engine_detect_env(monkeypatch, tmp_path):
         eng.detect()
     monkeypatch.setattr(accuracy, "find_engine", lambda: ("/usr/bin/node", tmp_path / "sf.js"))
     spec = eng.detect()
-    assert spec.kind == "wasm" and spec.version(12, 2) == "sf19lite-d12-mpv2-f1"
-    assert spec.version(18, 3) == "sf19lite-d18-mpv3-f1" and spec.cwd == str(tmp_path)
-    assert 1 <= eng.default_processes() <= 3
+    assert spec.kind == "wasm" and spec.version(12, 2) == "sf19lite-k12-mpv2-f1"
+    assert spec.version(18, 3) == "sf19lite-k18-mpv3-f1" and spec.cwd == str(tmp_path)
+    assert 1 <= eng.default_processes() <= 4
 
 
 def test_engine_never_hangs():
-    """Matt in 1 mit MultiPV 3 erreicht Tiefe 20 nie: Ohne Knotengrenze stünde der ganze Lauf still."""
+    """Matt in 1 mit MultiPV 3 erreicht eine feste Tiefe nie: Die Knoten begrenzen den Lauf."""
     try:
         spec = eng.detect()
     except eng.EngineUnavailable:
@@ -740,8 +763,8 @@ def test_integration_real_engine():
         pytest.skip("keine Engine gefunden")
     e = spec.start()
     try:
-        out = e.analyse(chess.STARTING_FEN, 12, 2)
-        again = e.analyse(chess.STARTING_FEN, 12, 2)
+        out = e.analyse(chess.STARTING_FEN, 120, 2)
+        again = e.analyse(chess.STARTING_FEN, 120, 2)
         mate = e.analyse("6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1", 12, 1)
     finally:
         e.close()
@@ -749,7 +772,7 @@ def test_integration_real_engine():
     assert abs(out[0].cp) < 150 and out[0].best_move in {m.uci() for m in chess.Board().legal_moves}
     assert out == again  # Threads = 1, ucinewgame: reproduzierbar
     assert mate[0].mate == 1 and mate[0].best_move == "d1d8"
-    assert spec.version(12, 2).endswith("-d12-mpv2-f1")
+    assert spec.version(12, 2).endswith("-k12-mpv2-f1")
 
 
 # ───────── L14: Registry der Durchgänge
