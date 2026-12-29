@@ -1,15 +1,31 @@
 [Event "Caro-Kann: 2.Sf3 d5 3.e5: Läufer raus"]
 [Result "*"]
 
-1. e4 c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. Nf3 d5 { Greif das Zentrum an, c6 stützt den Bauern. [%hint Greif e4 mit dem d-Bauern an.] }
-3. e5 Bf5 { Erst der Läufer, dann ...e6: So bleibt er nicht eingesperrt. [%cal Gf5c2] [%hint Bring den Damenläufer heraus, bevor du den e-Bauern ziehst.] }
-4. d4 e6 { Stützt d5. Der Damenläufer ist schon draußen, er wird nicht eingesperrt. [%hint Stütze d5 und öffne den Läufer f8.] }
-5. Bd3 Bxd3 { Der Tausch hilft dir, du hast weniger Platz. [%hint Tausche die Läufer.] }
-6. Qxd3 c5 { Greif d4 an: Auf ihn stützt sich der Bauer e5. [%cal Gc5d4] [%hint Greif d4 mit einem Bauern an.] }
-( 6... Qa5+ { Auch gut: Nach 7.Ld2 Da6 tauschst du die Damen, oder Weiß weicht aus. [%cal Ga6d3] } )
-7. c3 Nc6 { Zweiter Angreifer auf d4. [%cal Gc6d4] [%hint Erhöhe den Druck auf d4 mit dem Damenspringer.] }
-8. O-O Rc8 { Der Turm wartet darauf, dass die c-Linie aufgeht. [%hint Stell einen Turm hinter deinen c-Bauern.] }
-9. Be3 cxd4 { Jetzt geht die c-Linie auf. [%hint Löse die Spannung in der Mitte.] }
-10. cxd4 Nge7 { Von hier geht es nach f5, gegen d4. [%cal Ge7f5] [%hint Entwickle den zweiten Springer.] }
+1. e4 { Weiß greift d5 und f5 an und öffnet Dame und Läufer. [%cal Re4d5] }
+1... c6 { Warum nicht gleich ...d5? Erst so kann nach exd5 ein Bauer zurücknehmen, und dein Lc8 bleibt frei. [%cal Gc6d5] [%hint Welcher Bauer kann einen Hebel auf d5 stützen, ohne den Läufer c8 einzusperren?] }
+2. Nf3 { Weiß will d5 sofort beantworten, ohne sich mit d4 festzulegen. }
+2... d5 { Gleiche Idee wie sonst: Du greifst e4 an, c6 deckt d5. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
+3. e5 { Weiß schiebt vor, ohne d4 zu spielen. }
+3... Bf5 { Wie im Vorstoß: Erst der Läufer, dann ...e6. [%cal Gf5c2] [%hint Welche Figur würde nach ...e6 eingesperrt?] }
+( 3... e6?! { Dein Läufer c8 ist dann eingesperrt. Erst nach f5, danach ...e6. [%csl Rc8] } 4. d4 4... c5 )
+( 3... c5 { Auch gut: sofort gegen d4. Hier kommt zuerst der Läufer heraus, wie immer im Vorstoß. [%csl Gc2] } 4. d4 4... cxd4 )
+4. d4 { Die normale Vorstoßstellung entsteht. }
+4... e6 { Der Läufer ist draußen, jetzt stützt ...e6 d5. [%hint Was darf jetzt ziehen, ohne eine Figur einzusperren?] }
+5. Bd3 { Weiß bietet den Tausch an. }
+5... Bxd3 { Du hast weniger Platz, jeder Tausch macht es dir leichter. [%hint Warum hilft dir dieser Tausch?] }
+( 5... c5? { Dein Lf5 hängt an einem Bauern: 6.Lxf5 exf5 zerreißt deine Mitte. Tausch zuerst auf d3. [%cal Rd3f5] } 6. Bxf5 6... exf5 7. O-O )
+6. Qxd3 { Weiß nimmt zurück. Jetzt greifst du die Basis an. }
+6... c5 { d4 stützt e5: Genau dort ziehst du den Hebel. [%cal Gc5d4] [%hint Auf welchen Bauern stützt sich e5?] }
+( 6... Qa5+ { Auch gut: Nach 7.Ld2 Da6 tauschst du die Damen, oder Weiß weicht aus. [%cal Ga6d3] } 7. Bd2 7... Qa6 8. Qxa6 8... Nxa6 )
+7. c3 { Weiß stützt d4. }
+7... Nc6 { Ein zweiter Angreifer auf d4, damit Weiß nicht nur c3 braucht. [%cal Gc6d4] [%hint Welche Figur verstärkt den Druck auf d4?] }
+( 7... cxd4 { Auch gut: Aber c5 läuft nicht weg. Hol erst eine Figur dazu, dann hat der Tausch mehr Wirkung. [%cal Gb8c6] } 8. cxd4 8... Bb4+ 9. Nc3 )
+8. O-O { Weiß rochiert. }
+8... Rc8 { Erst der Turm, dann der Tausch: So gehört dir die c-Linie in dem Moment, in dem sie aufgeht. [%cal Gc8c1] [%hint Welche Linie geht nach dem Tausch auf d4 auf?] }
+( 8... cxd4 { Auch gut: Hier ist die Reihenfolge egal, denn der Turm kommt so oder so nach c8. [%cal Ga8c8] } 9. Be3 9... Rc8 )
+9. Be3 { Weiß deckt d4 erneut. Droht: dxc5. [%cal Rd4c5] }
+9... cxd4 { Jetzt tauschen: Die c-Linie geht auf, und dein Turm steht schon dort. [%cal Gc8c1] [%hint Wie öffnest du die Linie für deinen Turm?] }
+( 9... Nge7?! { 10.dxc5 gewinnt einen Bauern, denn dein Lf8 kommt nicht mehr heran. Tausch zuerst. [%cal Rd4c5] } 10. dxc5 10... Ng6 11. Bd4 )
+10. cxd4 { Weiß nimmt zurück, d4 muss gedeckt bleiben. }
+10... Nge7 { Von hier geht der Springer nach f5 gegen d4. [%cal Ge7f5] [%hint Welche Figur fehlt noch gegen d4?] }
 *

@@ -1,0 +1,19 @@
+[Event "French Tarrasch: 3...e5"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... e6 { Französisch: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Nimm die zweite Hälfte der Mitte.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. Nd2 { Das ist die Tarrasch-Variante: Du deckst e4, und ...Lb4 fesselt nichts. [%cal Gd2e4,Gc2c3] [%hint Deck e4 so, dass c3 frei bleibt.] }
+3... e5 { Schwarz schlägt wild zurück, das ist zu früh. [%cal Re5d4] }
+4. dxe5 { Du nimmst den Bauern. [%cal Ge5e6] [%hint Nimm auf e5.] }
+4... dxe4 { Schwarz holt sich e4. [%cal Re4e3] }
+5. Nxe4 { Du nimmst auch diesen Bauern. [%cal Ge4d6] [%hint Nimm auf e4.] }
+5... Qxd1+ { Schwarz tauscht, du verlierst nur die Rochade. [%cal Rd1e1] }
+6. Kxd1 { Du hast einen Mehrbauern im Endspiel. [%cal Gd1e1] [%hint Nimm mit dem König.] }
+6... Nc6 { Schwarz greift e5 an. [%cal Rc6e5] }
+7. f4 { Du deckst e5. [%cal Gf4e5] [%hint Deck e5 mit dem f-Bauern.] }
+7... f6 { Schwarz greift e5 noch einmal an. [%cal Rf6e5] }
+8. Nf3 { Du deckst e5 ein zweites Mal. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+*

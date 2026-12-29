@@ -1,0 +1,19 @@
+[Event "Latvian Gambit: 4.Dh5+ g6 5.Sxg6 hxg6: Dame gewonnen"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... f5 { Das Lettische Gambit: Statt e5 zu decken, greifst du sofort e4 an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+3. Nxe5 { Die beste Antwort: Weiß nimmt e5 und droht Dh5+. [%cal Rd1h5] }
+3... Qf6 { Du greifst den Springer an und machst Dh5+ harmlos. [%cal Gf6e5] [%hint Greif den Springer mit der Dame an.] }
+( 3... fxe4? { 4.Dh5+ g6 5.Sxg6 gewinnt Material. [%cal Rd1h5] } )
+( 3... d6? { 4.Dh5+ g6 5.Sxg6 gewinnt Material. [%cal Rd1h5] } )
+4. Qh5+ { Weiß gibt Schach und hofft auf Sxg6. [%cal Rh5e8] }
+4... g6 { Du greifst die Dame an, g6 ist doppelt gedeckt. [%cal Gg6h5] [%hint Blocke das Schach mit Angriff auf die Dame.] }
+5. Nxg6 { Das klappt hier nicht, denn deine Dame steht auf f6. [%cal Re5g6] }
+5... hxg6 { Du nimmst den Springer, und deine Dame deckt h8. [%cal Gg6h5,Gf6h8] [%hint Nimm mit dem Bauern.] }
+( 5... Qxg6?! { 6.Dxf5 holt einen Bauern zurück. 5...hxg6 gewinnt mehr. [%cal Rh5f5] } )
+6. Qxh8 { Weiß nimmt den Turm und verliert die Dame. [%cal Rh5h8] }
+6... Qxh8 { Deine Dame deckte h8 die ganze Zeit. [%cal Gf6h8] [%hint Nimm die Dame.] }
+*

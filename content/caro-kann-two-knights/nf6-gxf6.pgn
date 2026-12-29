@@ -1,0 +1,21 @@
+[Event "Two Knights: 3...dxe4 4.Sxe4 Sf6 5.Sxf6+ gxf6 6.d4 Lg4 7.Le2 e6 8.0-0 Sd7"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. Nf3 { Du entwickelst dich zuerst, d4 kann warten. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. Nc3 { Zweispringer-Angriff: Du deckst e4 und schaust auf d5. [%cal Gc3e4,Gc3d5] [%hint Deck e4 mit dem Springer.] }
+3... dxe4 { Schwarz tauscht. [%cal Rg8f6] }
+4. Nxe4 { Dein Springer steht in der Mitte. [%cal Ge4d6] [%hint Nimm zurück.] }
+4... Nf6 { Schwarz greift den Springer an. [%cal Rf6e4] }
+5. Nxf6+ { Du verdoppelst die Bauern. [%cal Gd2d4] [%hint Tausch mit Schach.] }
+5... gxf6 { Schwarz behält die Mitte, der König wird unsicher. [%cal Rh8g8] }
+6. d4 { Du besetzt die Mitte. [%cal Gd4d5] [%hint Besetz die Mitte.] }
+6... Bg4 { Schwarz fesselt den Springer. [%cal Rg4f3] }
+7. Be2 { Du löst die Fesselung. [%cal Ge2f3] [%hint Lös die Fesselung.] }
+7... e6 { Schwarz öffnet den Läufer f8. [%cal Rb8d7] }
+8. O-O { Du rochierst, das kann Schwarz kaum. [%cal Gf1e1] [%hint Rochiere.] }
+8... Nd7 { Schwarz bereitet ...0-0-0 vor. [%cal Rd8c7] }
+9. c4 { Du gewinnst Raum vor seinem König. [%cal Gd4d5] [%hint Nimm Raum.] }
+*

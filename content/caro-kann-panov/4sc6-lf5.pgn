@@ -1,0 +1,20 @@
+[Event "Caro-Kann Panov Attack: 4...Sc6 5.Sc3 Lf5"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Nimm die zweite Hälfte der Mitte.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. exd5 { Du tauschst, um gleich mit c4 anzugreifen. [%cal Gd5c6] [%hint Tausch in der Mitte.] }
+3... cxd5 { Schwarz nimmt zurück, c6 ist wieder frei. [%cal Rb8c6] }
+4. c4 { Das ist der Panow-Angriff: Du greifst d5 sofort an. [%cal Gc4d5] [%hint Greif d5 mit einem Bauern an.] }
+4... Nc6 { Schwarz schaut auf d4. [%cal Rc6d4] }
+5. Nc3 { Dein zweiter Angreifer zielt auf d5. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
+5... Bf5 { Schwarz lässt d5 hängen. [%cal Rf5b1] }
+6. cxd5 { Du nimmst und jagst den Springer. [%cal Gd5c6] [%hint Nimm auf d5.] }
+6... Nb4 { Der Springer hofft auf c2. [%cal Rb4c2] }
+7. Qa4+ { Doppelangriff auf König und Springer. [%cal Ga4e8,Ga4b4] [%hint Gib Schach mit der Dame.] }
+( 7. Bb5+? { Dann verstellt ...Ld7. Da4+ gewinnt eine Figur. [%cal Gd1a4] } )
+7... Bd7 { Schwarz verstellt, der Springer bleibt hängen. [%cal Rd7a4] }
+8. Qxb4 { Du gewinnst eine Figur. [%cal Gb4b7] [%hint Nimm den Springer.] }
+*

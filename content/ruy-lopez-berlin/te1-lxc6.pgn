@@ -1,0 +1,24 @@
+[Event "Ruy Lopez, Berlin Defense: 6.Lxc6 dxc6 7.Sxe5 Le7 8.d4 0-0"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst dagegen. [%cal Ge5d4] [%hint Stell dich symmetrisch in die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Decke e5 mit einer Figur.] }
+3. Bb5 { Spanisch: Weiß drückt auf den Verteidiger von e5. [%cal Rb5c6] }
+3... Nf6 { Die Berliner Verteidigung: Du greifst sofort e4 an. [%cal Gf6e4] [%hint Entwickle mit Gegenangriff.] }
+4. O-O { Weiß lässt e4 stehen. [%cal Rf1e1] }
+4... Nxe4 { Du nimmst, der Bauer kommt später zurück. [%cal Ge4d6] [%hint Nimm den Bauern.] }
+( 4... a6? { 5.Lxc6 dxc6 6.Sxe5 gewinnt einen Bauern. Nimm e4. [%cal Rb5c6,Rf3e5] } )
+5. Re1 { Weiß greift den Springer an. [%cal Re1e4] }
+5... Nd6 { Du weichst aus und greifst den Lb5 an. [%cal Gd6b5] [%hint Zieh den Springer mit Tempo.] }
+( 5... d5? { 6.d3 vertreibt den Springer, danach fällt e5. Spiel 5...Sd6. [%cal Rd2d3] } )
+6. Bxc6 { Weiß tauscht zuerst. [%cal Rf3e5] }
+6... dxc6 { Dein Lc8 wird frei. [%cal Gc8f5] [%hint Nimm mit dem d-Bauern.] }
+7. Nxe5 { Weiß holt den Bauern. [%cal Re5c6,Re1e8] }
+7... Be7 { Du schließt die e-Linie. [%cal Ge8g8] [%hint Schließe die e-Linie.] }
+8. d4 { Weiß nimmt Raum. [%cal Rc1f4] }
+8... O-O { Du rochierst. [%cal Gf8e8] [%hint Bring den König in Sicherheit.] }
+9. Nc3 { Weiß entwickelt. [%cal Rc3e4] }
+9... Nf5 { Du greifst d4 an. [%cal Gf5d4] [%hint Greif den Bauern d4 an.] }
+*

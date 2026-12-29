@@ -14,6 +14,12 @@ describe('mirror-guard', () => {
     expect(storeSize(defaultStore())).toBe(0);
     expect(storeSize(withVars(3))).toBe(3);
   });
+  it('Gelerntes in den Lektionen zählt mit', () => {
+    const s = defaultStore();
+    s.lessons.pirc = { parts: [0, 1], lines: ['g1'] };
+    expect(storeSize(s)).toBe(3);
+    expect(decideMirror(defaultStore(), backend(s)).action).toBe('block');
+  });
   it('leerer Browser, volles Backend: blockieren', () => {
     const d = decideMirror(defaultStore(), backend(withVars(5)));
     expect(d.action).toBe('block');

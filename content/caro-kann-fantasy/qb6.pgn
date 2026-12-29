@@ -1,0 +1,19 @@
+[Event "Fantasy: 3...Db6 4.Sc3 dxe4 5.fxe4 e5 6.Sf3 exd4 7.Dxd4 Sf6"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. f3 { Fantasy: Du deckst e4 mit einem Bauern. [%cal Gf3e4] [%hint Deck e4 mit einem Bauern.] }
+3... Qb6 { Schwarz greift d4 und b2 an. [%cal Rb6b2,Rb6d4] }
+4. Nc3 { Du entwickelst dich. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
+4... dxe4 { Schwarz tauscht. [%cal Re7e5] }
+5. fxe4 { Du nimmst zurück. [%cal Ge4e5] [%hint Nimm mit dem Bauern.] }
+5... e5 { Schwarz greift d4 an. [%cal Re5d4] }
+6. Nf3 { Du entwickelst dich. [%cal Gf3e5] [%hint Entwickle den Springer.] }
+6... exd4 { Schwarz nimmt. [%cal Rd4c3] }
+7. Qxd4 { Du bietest den Damentausch an. [%cal Gd4b6] [%hint Nimm mit der Dame.] }
+7... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+8. Qxb6 { Du tauschst, danach kommt e5 mit Tempo. [%cal Ge4e5] [%hint Tausch die Damen.] }
+*

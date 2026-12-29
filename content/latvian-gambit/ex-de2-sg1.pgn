@@ -1,0 +1,30 @@
+[Event "Latvian Gambit: 4.De2 De7 5.Sg1 Sc6 6.Sc3 Sf6 7.d3?: Dame gewonnen"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... f5 { Das Lettische Gambit: Statt e5 zu decken, greifst du sofort e4 an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+3. exf5 { Weiß nimmt den Bauern. [%cal Re4f5] }
+3... e4 { Du jagst den Springer und gewinnst Raum. [%cal Ge4f3] [%hint Vertreibe den Springer.] }
+4. Qe2 { Weiß fesselt den Bauern e4 an deinen König. [%cal Re2e4] }
+4... Qe7 { Du deckst e4 und hebst die Fesselung auf. [%cal Ge7e4] [%hint Stell deine Dame gegenüber auf.] }
+( 4... d5? { 5.d3 greift den gefesselten Bauern e4 an. [%cal Rd2d3] } )
+( 4... Nf6? { 5.d3 gewinnt den gefesselten Bauern e4. [%cal Rd2d3] } )
+5. Ng1 { Der Springer geht ganz zurück. [%cal Rf3g1] }
+5... Nc6 { Du entwickelst und schaust nach d4. [%cal Gc6d4] [%hint Entwickle mit Blick auf d4.] }
+( 5... Nf6?! { Natürlich, aber schwächer: Nur mit dem Sc6 droht später ...Sd4. [%cal Rd2d3] } )
+6. Nc3 { Weiß greift e4 an. [%cal Rc3e4] }
+6... Nf6 { Du deckst e4 noch einmal. [%cal Gf6e4] [%hint Decke e4 und entwickle.] }
+7. d3 { Weiß greift e4 an und übersieht den Springersprung. [%cal Rd3e4] }
+7... Nd4 { Der Springer greift die Dame und c2 an. [%cal Gd4e2,Gd4c2] [%hint Spring mit Angriff auf die Dame.] }
+( 7... exd3? { 8.Dxe7+ tauscht die Damen, und dein Vorteil ist weg. [%cal Re2e7] } )
+( 7... d5? { 8.dxe4 gleicht aus. Such lieber den Springersprung. [%cal Rd3e4] } )
+8. Qd1 { Die Dame deckt c2. [%cal Rd1c2] }
+8... Nxc2+ { Ein Opfer: Nach 9.Dxc2 folgt ein Abzugsschach. [%cal Gc2e1] [%hint Opfere den Springer auf c2.] }
+( 8... exd3+?! { 9.Le3 blockt das Schach. 8...Sxc2+ gewinnt viel mehr. [%cal Rc1e3] } )
+9. Qxc2 { Weiß nimmt den Springer. [%cal Rd1c2] }
+9... exd3+ { Abzug: Deine Dame gibt Schach, dein Bauer greift die Dame an. [%cal Ge7e1,Gd3c2] [%hint Zieh den e-Bauern mit Schach.] }
+10. Qe2 { Weiß stellt die Dame dazwischen, sie ist nicht zu retten. [%cal Rc2e2] }
+10... dxe2 { Du gewinnst die Dame. [%cal Gd3e2] [%hint Nimm die Dame.] }
+*

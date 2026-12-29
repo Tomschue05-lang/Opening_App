@@ -1,0 +1,19 @@
+[Event "Sicilian Wing Gambit: 3...a5"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4e5] [%hint Beginne mit dem Königsbauern.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. b4 { Das ist das Flügelgambit: Du lockst den c-Bauern von d4 weg. [%cal Gb4c5] [%hint Greif c5 mit dem b-Bauern an.] }
+2... cxb4 { Schwarz nimmt an, d4 gehört jetzt dir. [%cal Rb4a3] }
+3. a3 { Du bietest den Bauern noch einmal an und öffnest die a-Linie. [%cal Ga3b4] [%hint Greif b4 an.] }
+3... a5 { Schwarz stützt b4. [%cal Ra5b4] }
+4. axb4 { Der a-Bauer ist gefesselt: Dahinter steht der Turm a8. [%cal Ga1a8] [%hint Nimm auf b4.] }
+4... e5 { Schwarz öffnet den Läufer f8. [%cal Rf8b4] }
+5. Nf3 { Du greifst e5 an. [%cal Gf3e5] [%hint Greif e5 an.] }
+5... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+6. c3 { Du deckst b4. [%cal Gc3b4] [%hint Stütze b4.] }
+6... Nxe4 { Schwarz nimmt e4. [%cal Re4f2] }
+7. Nxe5 { Du nimmst e5. [%cal Ge5f7] [%hint Nimm auf e5.] }
+7... Be7 { Schwarz will rochieren. [%cal Re8g8] }
+8. d3 { Du jagst den Springer. [%cal Gd3e4] [%hint Greif den Springer an.] }
+*

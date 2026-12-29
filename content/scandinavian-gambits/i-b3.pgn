@@ -1,0 +1,26 @@
+[Event "Scandinavian Gambits: 5.b3 Lc5 6.Lb2?"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... d5 { Du greifst e4 sofort an. [%cal Gd5e4] [%hint Greif den Bauern e4 an.] }
+2. exd5 { Weiß nimmt. [%cal Rd5e6] }
+2... Nf6 { Du holst den Bauern nicht sofort, sondern entwickelst dich. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
+3. c4 { Weiß hält den Mehrbauern fest. [%cal Rc4d5] }
+3... e6 { Isländisch: Du opferst einen Bauern für schnelle Figuren. [%cal Ge6d5] [%hint Öffne die Mitte.] }
+4. dxe6 { Weiß nimmt an. [%cal Re6f7] }
+4... Bxe6 { Dein Läufer ist entwickelt und greift c4 an. [%cal Ge6c4] [%hint Nimm mit dem Läufer.] }
+5. b3 { Weiß deckt c4 und schwächt die Diagonale nach a1. [%cal Rb3c4] }
+5... Bc5 { Der Läufer zielt auf f2. [%cal Gc5f2] [%hint Ziel auf f2.] }
+6. Bb2 { Weiß entwickelt sich natürlich, verliert aber. [%cal Rb2f6] }
+( 6. h3? { ...Dd4 greift f2 und a1 zugleich an. [%cal Gd8d4] } )
+6... Ne4 { Du drohst ...Lxf2+ und ...Df6. [%cal Ge4f2,Gc5f2] [%hint Greif f2 ein zweites Mal an.] }
+7. d4 { Weiß greift den Läufer an. [%cal Rd4c5] }
+7... Bb4+ { Du ziehst den Läufer mit Schach weg. [%cal Gb4e1] [%hint Gib Schach.] }
+8. Ke2 { Der König muss in die Mitte. [%cal Re2e3] }
+( 8. Nc3? { ...Sxc3 gewinnt den gefesselten Springer. [%cal Ge4c3] } )
+8... Bg4+ { Du jagst den König weiter. [%cal Gg4e2] [%hint Gib noch ein Schach.] }
+9. f3 { Weiß stellt den Bauern dazwischen. [%cal Rf3g4] }
+9... O-O { Statt zurückzuziehen, bringst du den Turm. [%cal Gf8e8] [%hint Rochiere mitten im Angriff.] }
+10. fxg4 { Weiß nimmt die Figur. [%cal Rg4g5] }
+10... Re8 { Der weiße König steht allein auf der e-Linie. [%cal Ge8e2,Gd8d4] [%hint Besetz die e-Linie.] }
+*

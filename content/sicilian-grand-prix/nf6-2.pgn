@@ -1,0 +1,15 @@
+[Event "Grand Prix: 2...Sf6 3.e5 Sg8 4.Sf3 Sc6 5.d4 cxd4"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. Nc3 { Du kontrollierst d5 und bereitest f4 vor. [%cal Gc3d5] [%hint Entwickle erst den Damenspringer.] }
+2... Nf6 { Schwarz greift e4 indirekt an. [%cal Rf6e4] }
+3. e5 { Du jagst den Springer sofort. [%cal Ge5f6] [%hint Stoß vor.] }
+3... Ng8 { Der Springer geht nach Hause: zwei Tempi für dich. [%cal Rg8h6] }
+4. Nf3 { Du stützt e5. [%cal Gf3e5] [%hint Entwickle dich.] }
+4... Nc6 { Schwarz greift e5 an. [%cal Rc6e5] }
+5. d4 { Du öffnest die Mitte mit Vorsprung. [%cal Gd4c5] [%hint Stoß in der Mitte vor.] }
+5... cxd4 { Schwarz nimmt. [%cal Rc6e5] }
+6. Nxd4 { Nimmt Schwarz auf e5, jagst du mit der Dame von e2 aus. [%cal Gd4b5] [%hint Nimm zurück.] }
+*

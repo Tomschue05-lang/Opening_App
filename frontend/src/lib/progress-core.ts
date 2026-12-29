@@ -83,6 +83,13 @@ export interface Store {
   bookedGames: string[];
   /** Opening-Puzzles: Ergebnisse je Stellung, Serie und Tageszähler */
   puzzles: PuzzleData;
+  /** Lernen mit Kapiteln, je Opening. parts: 0–3 Kapitel, 4 Partie, ab 5 Vertiefen; lines: IDs gelernter alter Variationen */
+  lessons: Record<string, LessonProgress>;
+}
+
+interface LessonProgress {
+  parts: number[];
+  lines: string[];
 }
 
 export interface Run {
@@ -126,6 +133,7 @@ export function defaultStore(): Store {
     games: [],
     bookedGames: [],
     puzzles: emptyPuzzleData(),
+    lessons: {},
   };
 }
 
@@ -203,6 +211,27 @@ function normalizePuzzles(x: unknown): PuzzleData {
   return out;
 }
 
+/** Gelernte Kapitel und Linien sicher neu aufbauen; fehlt das Feld (alter Stand), gilt {}. */
+function normalizeLessons(x: unknown): Record<string, LessonProgress> {
+  const out: Record<string, LessonProgress> = {};
+  if (!isObj(x)) return out;
+  for (const [id, l] of Object.entries(x)) {
+    if (!isObj(l)) continue;
+    const parts = Array.isArray(l.parts) ? l.parts.filter((n): n is number => Number.isInteger(n) && n >= 0) : [];
+    const lines = Array.isArray(l.lines) ? l.lines.filter((v): v is string => typeof v === 'string') : [];
+    if (parts.length || lines.length) out[id] = { parts: [...new Set(parts)].sort((a, b) => a - b), lines: [...new Set(lines)] };
+  }
+  return out;
+}
+
+/** Wie viel in den Lektionen gelernt ist: Kapitel, Partie, Vertiefen und alte Linien zusammen. */
+export const lessonsSize = (store: Pick<Store, 'lessons'>): number =>
+  Object.values(store.lessons).reduce((n, l) => n + l.parts.length + l.lines.length, 0);
+
+/** Gelernte Kapitel eines Openings, 0–4. */
+export const chaptersDone = (store: Pick<Store, 'lessons'>, openingId: string): number =>
+  store.lessons[openingId]?.parts.filter((n) => n < 4).length ?? 0;
+
 /** Ein gespeichertes v2-Objekt gegen Standardwerte auffüllen. */
 export function normalize(raw: unknown): Store {
   const d = defaultStore();
@@ -226,6 +255,7 @@ export function normalize(raw: unknown): Store {
     games: Array.isArray(r.games) ? r.games.slice(-MAX_GAMES) : [],
     bookedGames: Array.isArray(r.bookedGames) ? r.bookedGames.filter((x) => typeof x === 'string').slice(-2000) : [],
     puzzles: normalizePuzzles(r.puzzles),
+    lessons: normalizeLessons(r.lessons),
   };
   const sel: unknown = out.settings.puzzleSelection;
   out.settings.puzzleSelection = Array.isArray(sel) ? sel.filter((x): x is string => typeof x === 'string').slice(0, 2000) : [];

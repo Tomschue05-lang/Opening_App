@@ -1,0 +1,20 @@
+[Event "Tennison: 2...Sc6 3.exd5 Dxd5 4.Sc3 Da5 5.d4 Lg4 6.Lb5 0-0-0 7.Lxc6 bxc6"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte und machst Läufer und Dame Platz. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... d5 { Skandinavisch: Schwarz greift e4 sofort an. [%cal Rd5e4] }
+2. Nf3 { Du lässt e4 stehen und lockst den Bauern nach e4. [%cal Gf3g5] [%hint Entwickle, statt zu schlagen.] }
+2... Nc6 { Schwarz lässt d5 ungestützt. [%cal Rc6d4] }
+3. exd5 { Du nimmst und lockst die Dame heraus. [%cal Gd5c6] [%hint Nimm d5.] }
+3... Qxd5 { Die Dame kommt früh heraus. [%cal Rd5f3] }
+4. Nc3 { Du jagst die Dame. [%cal Gc3d5] [%hint Entwickle dich mit Tempo.] }
+4... Qa5 { Die Dame weicht aus. [%cal Ra5c3] }
+5. d4 { Du nimmst die Mitte. [%cal Gd4e5] [%hint Besetze die Mitte.] }
+5... Bg4 { Schwarz fesselt den Springer. [%cal Rg4f3] }
+6. Bb5 { Du fesselst zurück und greifst c6 an. [%cal Gb5c6] [%hint Greif c6 an.] }
+6... O-O-O { Schwarz drückt auf d4. [%cal Rd8d4] }
+7. Bxc6 { Du zerstörst die Bauern vor dem König. [%cal Gc6b7] [%hint Tausch auf c6.] }
+( 7. O-O? { Verpass die Bauernschwäche nicht: Tausch auf c6. [%cal Gb5c6] } )
+7... bxc6 { Der schwarze König steht offen. [%cal Rc6d5] }
+8. Qe2 { Du machst den Weg für die Rochade frei. [%cal Ge1g1] [%hint Bereite 0-0 vor.] }
+*

@@ -1,0 +1,19 @@
+[Event "Torre Attack: 3...Lf5 4.e3 e6"]
+[Result "*"]
+
+1. d4 { Du nimmst die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... d5 { Schwarz stoppt e4. [%cal Rd5e4] }
+2. Nf3 { Du hältst ...e5 auf. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+2... Nf6 { Schwarz entwickelt sich. [%cal Rf6e4] }
+3. Bg5 { Das ist Torre: Dein Läufer kommt vor e3 heraus. [%cal Gg5f6] [%hint Greif den Springer an.] }
+3... Bf5 { Schwarz bringt den Läufer heraus. [%cal Rf5c2] }
+4. e3 { Du willst die Läufer tauschen. [%cal Gf1d3] [%hint Mach d3 für den Läufer frei.] }
+4... e6 { Schwarz stützt d5. [%cal Re6d5] }
+5. Bd3 { Du bietest den Tausch an. [%cal Gd3f5] [%hint Stell den Läufer dagegen.] }
+5... Bxd3 { Schwarz tauscht. [%cal Rd3e4] }
+6. Qxd3 { Deine Dame ist entwickelt. [%cal Gd3b5] [%hint Nimm mit der Dame.] }
+6... c6 { Schwarz deckt b5. [%cal Rc6b5] }
+7. Bh4 { Du hältst den Läufer in Sicherheit. [%cal Gh4f6] [%hint Zieh den Läufer vorsorglich zurück.] }
+7... Nbd7 { Schwarz stützt f6. [%cal Rd7f6] }
+8. O-O { Danach kommt c4. [%cal Gc2c4] [%hint Rochiere.] }
+*

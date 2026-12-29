@@ -1,0 +1,19 @@
+[Event "Sicilian Wing Gambit: 2...Sc6"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4e5] [%hint Beginne mit dem Königsbauern.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. b4 { Das ist das Flügelgambit: Du lockst den c-Bauern von d4 weg. [%cal Gb4c5] [%hint Greif c5 mit dem b-Bauern an.] }
+2... Nc6 { Schwarz greift b4 an. [%cal Rc6b4] }
+3. b5 { Du jagst den Springer. [%cal Gb5c6] [%hint Greif den Springer an.] }
+3... Nd4 { Der Springer springt in die Mitte. [%cal Rd4c2] }
+4. c3 { Du jagst ihn weiter. [%cal Gc3d4] [%hint Greif den Springer an.] }
+4... Ne6 { Der Springer verstellt den d-Bauern. [%cal Re6f4] }
+5. d4 { Du hast die volle Mitte. [%cal Gd4c5,Gd4d5] [%hint Nimm die ganze Mitte.] }
+5... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+6. exd5 { Du lockst die Dame heraus. [%cal Gd5e6] [%hint Tausch auf d5.] }
+6... Qxd5 { Die Dame steht im Freien. [%cal Rd5d4] }
+7. Nf3 { Du deckst d4. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
+7... g6 { Schwarz will nach g7. [%cal Rf8g7] }
+8. Nbd2 { Danach jagt Lc4 die Dame. [%cal Gf1c4,Gd2c4] [%hint Entwickle den Damenspringer.] }
+*

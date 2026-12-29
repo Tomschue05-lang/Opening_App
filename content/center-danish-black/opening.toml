@@ -54,7 +54,7 @@ intro = "Du gibst den Bauern zurück und belagerst den Einzelgänger d4."
 quiz = "Wie nimmst du d4 einen Verteidiger? [%cal Gg4f3]"
 [variations.summary]
 why = "Der vereinzelte d4 ist ein dauerhaftes Ziel für deine Figuren."
-my_ideas = ["...Sf6 entwickelt und deckt d5 [%cal Gg8f6]", "...Lxf3 nimmt d4 einen Verteidiger [%cal Gg4f3]", "Der Turm drückt auf d4 [%cal Gd8d4]"]
+my_ideas = ["...Sf6 entwickelt und deckt d5 [%cal Gg8f6]", "...Lxf3 nimmt d4 einen Verteidiger [%cal Gg4f3]", "Dame und Turm drücken auf d4 [%cal Gd7d4]"]
 opponent_ideas = ["d5 vertreibt deinen Sc6 [%cal Rd4d5]", "0-0 und Le3 stützen d4 [%cal Rc1e3]"]
 continuation = "9.d5 Lxf3 10.Lxf3 Se5: Die Partie ist ausgeglichen."
 
@@ -68,7 +68,7 @@ intro = "Weiß holt d4 mit der Dame zurück. Du setzt den Springer mitten rein."
 why = "Du entwickelst mit Tempo, während die weiße Dame ausweichen muss."
 my_ideas = ["...Lf5 stützt den Se4 [%cal Gc8f5]", "...0-0 bringt den König weg [%cal Ge8g8]", "...Sxe5 holt den vorgerückten Bauern [%cal Gc6e5]"]
 opponent_ideas = ["Dxd5 nimmt dir d5 weg [%cal Rd3d5]", "Sbd2 will den Se4 tauschen [%cal Rb1d2]"]
-continuation = "9.Dxd5 Lxe3 10.Dxe4 Lc1: Du stehst etwas angenehmer."
+continuation = "9.Dxd5 Lf5 10.Lxc5 Sxc5: Du hast für den Bauern starke Entwicklung."
 
 [[variations]]
 id = "daenisch-dxc3"
@@ -101,7 +101,7 @@ id = "max-lange"
 file = "max-lange.pgn"
 group = "sf3"
 title = "4.Lc4 Sf6 5.e5 d5 6.Lb5"
-intro = "Weiß zielt auf f7. Du stoßt ...d5 und gibst den Springer nach e4."
+intro = "Weiß zielt auf f7, du stößt mit ...d5 dagegen und setzt den Springer nach e4."
 quiz = "Welcher Bauer greift e5 an? [%cal Gf7f6]"
 [variations.summary]
 why = "Dein Gegenstoß nimmt Weiß den Angriff, du bekommst das Läuferpaar."

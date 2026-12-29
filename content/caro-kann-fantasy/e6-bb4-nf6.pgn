@@ -1,0 +1,21 @@
+[Event "Fantasy: 3...e6 4.Sc3 Lb4 5.Lf4 Sf6 6.Dd3 b6 7.Se2 La6 8.De3 0-0"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. f3 { Fantasy: Du deckst e4 mit einem Bauern. [%cal Gf3e4] [%hint Deck e4 mit einem Bauern.] }
+3... e6 { Schwarz stützt d5, wie im Franzosen. [%cal Re6d5] }
+4. Nc3 { Du deckst e4 noch einmal. [%cal Gc3e4] [%hint Deck e4.] }
+4... Bb4 { Schwarz fesselt den Springer. [%cal Rb4c3] }
+5. Bf4 { Dein Läufer geht vor die Bauernkette. [%cal Gf4b8] [%hint Entwickle den Damenläufer.] }
+5... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+6. Qd3 { Du deckst e4 und c3. [%cal Gd3e4,Gd3c3] [%hint Deck e4 und c3.] }
+6... b6 { Schwarz will nach a6. [%cal Rc8a6] }
+7. Ne2 { Du stützt c3. [%cal Ge2c3] [%hint Stütz den Springer c3.] }
+7... Ba6 { Der Läufer greift die Dame an. [%cal Ra6d3] }
+8. Qe3 { Die Dame deckt weiter e4. [%cal Ge3e4] [%hint Zieh die Dame, deck e4.] }
+8... O-O { Schwarz rochiert. [%cal Rc6c5] }
+9. a3 { Du fragst den Läufer. [%cal Ga3b4] [%hint Frag den Läufer b4.] }
+*

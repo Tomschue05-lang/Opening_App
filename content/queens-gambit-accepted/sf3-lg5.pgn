@@ -1,0 +1,17 @@
+[Event "Queen's Gambit Accepted: 3.Sf3 Sf6 4.Lg5 Se4 5.Lh4 c5"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. Nf3 { Weiß verhindert ...e5. [%cal Rf3e5] }
+3... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+4. Bg5 { Weiß will deinen Springer fesseln. [%cal Rg5f6] }
+4... Ne4 { Du greifst den Läufer an. [%cal Ge4g5] [%hint Frag den Läufer mit dem Springer.] }
+5. Bh4 { Der Läufer hält die Diagonale. [%cal Rh4e7] }
+5... c5 { Du greifst d4 an und öffnest den Weg nach a5. [%cal Gc5d4,Gd8a5] [%hint Greif das Zentrum an.] }
+( 5... e6? { 6.Lxd8 nimmt deine Dame, weil e7 nicht mehr deckt. Greif d4 mit ...c5 an. [%cal Rh4d8] } )
+6. e3 { Weiß will auf c4 nehmen. [%cal Rf1c4] }
+6... Qa5+ { Das Schach stört die Entwicklung. [%cal Ga5e1] [%hint Gib Schach mit der Dame.] }
+*

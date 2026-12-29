@@ -1,0 +1,25 @@
+[Event "Old Indian: 4.d5 Le7 5.e4 0-0 6.Sf3"]
+[Result "*"]
+
+1. d4 { Weiß nimmt die Mitte. [%cal Rd4e5] }
+1... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Kontrolliere e4.] }
+2. c4 { Weiß nimmt Raum am Damenflügel. [%cal Rc4d5] }
+2... d6 { Du bereitest ...e5 vor. [%cal Ge7e5] [%hint Stütze e5.] }
+3. Nc3 { Weiß will e4 spielen. [%cal Re2e4] }
+3... e5 { Du greifst d4 an, bevor Weiß fertig ist. [%cal Ge5d4] [%hint Schlag sofort in der Mitte zu.] }
+4. d5 { Weiß schließt die Mitte. [%cal Rd5e6] }
+4... Be7 { Du bereitest die Rochade vor. [%cal Ge8g8] [%hint Entwickle dich für die Rochade.] }
+5. e4 { Weiß nimmt viel Raum. [%cal Re4d5] }
+5... O-O { Dein König ist sicher. [%cal Gf8e8] [%hint Rochiere.] }
+6. Nf3 { Weiß entwickelt sich. [%cal Rf3e5] }
+6... a5 { Du nimmst Weiß b4. [%cal Ga5b4] [%hint Sichere das Feld c5.] }
+7. Be2 { Weiß bereitet die Rochade vor. [%cal Re1g1] }
+7... Na6 { Der Springer geht nach c5. [%cal Ga6c5] [%hint Bring den Springer nach c5.] }
+8. O-O { Weiß rochiert. [%cal Rf1e1] }
+8... Nc5 { Du greifst e4 an. [%cal Gc5e4,Gf6e4] [%hint Besetze c5.] }
+9. Qc2 { Weiß deckt e4. [%cal Rc2e4] }
+9... b6 { Du machst den Springer auf c5 fest. [%cal Gb6c5] [%hint Stütze c5.] }
+( 9... Ncxe4? { Weiß nimmt zweimal, dir fehlt eine Figur. [%cal Rc3e4] } )
+10. b3 { Weiß bereitet a3 und b4 vor. [%cal Ra2a3] }
+10... Ne8 { Du machst dem f-Bauern Platz. [%cal Gf7f5] [%hint Bereite ...f5 vor.] }
+*

@@ -1,0 +1,18 @@
+[Event "Grand Prix: 2...e5 3.Sf3 d6 4.Lc4 Sf6 5.Sg5 d5 6.exd5 h6"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. Nc3 { Du kontrollierst d5 und bereitest f4 vor. [%cal Gc3d5] [%hint Entwickle erst den Damenspringer.] }
+2... e5 { Schwarz schließt die Mitte und schwächt d5. [%cal Re5f4] }
+3. Nf3 { Du verschiebst f4 und entwickelst dich. [%cal Gf3e5] [%hint Entwickle dich zuerst.] }
+3... d6 { Schwarz deckt e5. [%cal Rd6e5] }
+4. Bc4 { Du zielst auf f7. [%cal Gc4f7] [%hint Ziel auf f7.] }
+4... Nf6 { Ein Fehler: f7 ist ungeschützt. [%cal Rf6e4] }
+5. Ng5 { Du greifst f7 zum zweiten Mal an. [%cal Gg5f7,Gc4f7] [%hint Greif f7 an.] }
+( 5. d3? { Verpass die Chance nicht: Sg5 greift f7 an. [%cal Gf3g5] } )
+5... d5 { Schwarz sperrt die Diagonale. [%cal Rd5c4] }
+6. exd5 { Du hast einen Bauern mehr. [%cal Gd5d6] [%hint Nimm auf d5.] }
+6... h6 { Schwarz jagt den Springer. [%cal Rh6g5] }
+7. Nge4 { Du ziehst zurück und behältst den Mehrbauern. [%cal Ge4f6] [%hint Stell den Springer in die Mitte.] }
+*

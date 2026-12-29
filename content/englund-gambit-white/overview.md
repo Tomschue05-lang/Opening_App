@@ -40,3 +40,13 @@ text: Die Falle: Nach 8...Da3 greifen beide Springer c7 an.
 ## Risiken
 - Nach 6.Lc3 gewinnt Schwarz mit ...Lb4. Dieser Zug ist der Kern der Falle.
 - Halte e5 nicht um jeden Preis, Entwicklung zählt mehr.
+
+## Praxis statt Engine
+Stockfish gibt dir rund +1,4, das Gambit ist objektiv schlecht. Praktisch lebt es von einer Falle: Nach Db4+ darfst du nicht mit Ld2 und Lc3 in die Fesselung laufen.
+
+## Fallen zum Bestrafen
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
+
+- Nach 1.d4 e5 2.dxe5 f6 3.exf6: **3...gxf6?** Antwort: **4.e4** (+4,9 für dich, Häufigkeit etwa 21 %). Ohne e- und g-Bauer wird Dh5+ gefährlich.
+- Nach 1.d4 e5 2.dxe5 Sc6 3.Sf3 De7 4.Lf4 Db4+ 5.Ld2 Dxb2 6.Sc3 Sb4 7.Sd4: **7...Lc5?** Antwort: **8.Tb1 Da3 9.Scb5** (+7,2 für dich, Häufigkeit etwa 31 %). Der Springer greift die Dame und c7 an.
+- Nach 1.d4 e5 2.dxe5 Sc6 3.Sf3 De7 4.Lf4 Db4+ 5.Ld2 Dxb2 6.Sc3 Lb4 7.Tb1 Da3 8.Sd5 Lxd2+ 9.Dxd2: **9...Da5?** Antwort: **10.Dxa5 Sxa5 11.Sxc7+** (+8,0 für dich, Häufigkeit etwa 20 %). Der Springer gabelt König und Turm.

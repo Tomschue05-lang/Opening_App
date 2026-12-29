@@ -1,15 +1,29 @@
 [Event "Skandinavisch mit Weiß: 3...Dd6 5...c6"]
 [Result "*"]
 
-1. e4 { [%hint Der Königsbauer zwei Felder.] }
-1... d5 2. exd5 { [%hint Schlag auf d5.] }
-2... Qxd5 3. Nc3 { Tempo auf die Dame. [%cal Gc3d5] [%hint Entwickle mit Angriff auf die Dame.] }
-3... Qd6 4. d4 { [%hint Besetze das Zentrum.] }
-4... Nf6 5. Nf3 { [%hint Entwickle den Königsspringer.] }
-5... c6 6. Ne5 { Springer ins Zentrum. [%csl Ge5] [%hint Springer nach vorn ins Zentrum.] }
-6... Nbd7 7. Nc4 { Mit Tempo auf die Dame. [%cal Gc4d6] [%hint Greif die Dame mit dem Springer an.] }
-7... Qc7 8. Qf3 { Für die lange Rochade. [%cal Ge1c1] [%hint Bring die Dame nach f3.] }
-8... Nb6 9. Bf4 { Mit Tempo auf die Dame. [%cal Gf4c7] [%hint Entwickle mit Angriff auf die Dame.] }
-9... Qd7 10. Nxb6 { [%hint Tausch die Springer auf b6.] }
-10... axb6 11. O-O-O { Turm auf d1, König sicher. [%cal Gd1d4] [%hint Rochiere lang.] }
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Der Königsbauer zwei Felder.] }
+1... d5 { Schwarz greift e4 sofort an. Droht: dxe4. [%cal Rd5e4] }
+2. exd5 { Nimm den Bauern. [%hint Schlag auf d5.] }
+2... Qxd5 { Schwarz nimmt zurück, die Dame steht früh im Freien. }
+3. Nc3 { Dein Springer greift die Dame an und gewinnt Zeit. [%cal Gc3d5] [%hint Entwickle mit Angriff auf die Dame.] }
+3... Qd6 { Die Dame bleibt nahe der Mitte. Später greifst du sie mit Lf4 an. }
+4. d4 { Du nimmst die Mitte. [%cal Gc1f4] [%hint Nimm mit dem d-Bauern Einfluss auf die Mitte.] }
+4... Nf6 { Schwarz entwickelt und kontrolliert e4. }
+( 4... Nc6? { 5.Sb5! greift die Dame an, danach kommt Lf4 gegen c7. Besser entwickelt 4...Sf6. [%cal Rc3b5] } )
+5. Nf3 { Du entwickelst und kontrollierst e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+5... c6 { Schwarz verhindert Sb5. }
+6. Ne5 { Springer ins Zentrum. [%csl Ge5] [%hint Springer nach vorn ins Zentrum.] }
+6... Nbd7 { Schwarz fragt den Springer. Droht: Sxe5. [%cal Rd7e5] }
+7. Nc4 { Dein Springer greift die Dame an und gewinnt Zeit. [%cal Gc4d6] [%hint Greif die Dame mit dem Springer an.] }
+7... Qc7 { Die Dame weicht deinem Springer aus. }
+( 7... Qb4?? { 8.a3! fängt die Dame ein: Sie muss sich gegen den Sc3 tauschen. Besser geht sie nach c7 zurück. [%cal Ra2a3] } )
+8. Qf3 { Für die lange Rochade. [%cal Ge1c1] [%hint Bring die Dame nach f3.] }
+8... Nb6 { Schwarz tauscht deinen aktiven Springer. }
+( 8... e5? { 9.dxe5 nimmt den Bauern, und der Springer f6 hängt danach. Frag den Sc4 mit 8...Sb6. [%cal Rd4e5] } )
+( 8... b5?? { 9.Lf4! greift die Dame an, und der Sc4 springt nach a5. Frag ihn mit 8...Sb6. [%cal Rc1f4] } )
+9. Bf4 { Dein Läufer greift die Dame an und gewinnt Zeit. [%cal Gf4c7] [%hint Entwickle mit Angriff auf die Dame.] }
+9... Qd7 { Die Dame weicht deinem Läufer aus. }
+10. Nxb6 { Du tauschst und gibst Schwarz Doppelbauern. Droht: Sxa8. [%cal Gb6a8] [%hint Schlag den Springer mit dem Springer.] }
+10... axb6 { Schwarz nimmt zurück und öffnet die a-Linie. Droht: Dxd4. [%cal Rd7d4] }
+11. O-O-O { Turm auf d1, König sicher. [%cal Gd1d4] [%hint Rochiere lang.] }
 *

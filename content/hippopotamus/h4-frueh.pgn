@@ -1,0 +1,16 @@
+[Event "Hippopotamus: 1.e4 g6 2.h4 d5"]
+[Result "*"]
+
+1. e4 { Weiß nimmt die Mitte. [%cal Re4d5] }
+1... g6 { Du machst dem Läufer Platz und lässt Weiß kommen. [%cal Gf8g7] [%hint Bereite ...Lg7 vor.] }
+2. h4 { Weiß stürmt sofort. [%cal Rh4h5] }
+2... d5 { Auf einen Flügelangriff folgt der Schlag in der Mitte. [%cal Gd5e4] [%hint Antworte in der Mitte.] }
+3. exd5 { Weiß tauscht. [%cal Rd5e6] }
+3... Qxd5 { Die Dame greift g2 an. [%cal Gd5g2] [%hint Nimm zurück.] }
+4. Nc3 { Weiß jagt die Dame. [%cal Rc3d5] }
+4... Qa5 { Die Dame geht auf ein sicheres Feld. [%cal Ga5c3] [%hint Weich aus und fessle fast.] }
+5. Bc4 { Weiß zielt auf f7. [%cal Rc4f7] }
+5... Bg7 { Der Läufer greift c3 an. [%cal Gg7c3] [%hint Stell den Läufer auf die lange Diagonale.] }
+6. d3 { Weiß lässt c3 schwach. [%cal Rc1d2] }
+6... Bxc3+ { Du nimmst und gewinnst danach einen Bauern. [%cal Gc3e1,Ga5c3] [%hint Zwei Figuren greifen c3 an.] }
+*

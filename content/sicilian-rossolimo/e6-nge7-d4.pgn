@@ -1,0 +1,21 @@
+[Event "Rossolimo and Moscow: 3...e6 4.0-0 Sge7 5.Te1 a6 6.Lf1 Sg6 7.d4 cxd4 8.Sxd4 Le7"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. Nf3 { Du entwickelst dich und schaust auf d4. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
+2... Nc6 { Schwarz schaut auf d4 und e5. [%cal Rc6d4] }
+3. Bb5 { Rossolimo: Du willst auf c6 tauschen oder schnell rochieren. [%cal Gb5c6,Ge1g1] [%hint Greif den Springer c6 an.] }
+3... e6 { Schwarz will c6 mit dem Springer von e7 decken. [%cal Rg8e7] }
+4. O-O { Du rochierst. [%cal Gf1e1] [%hint Rochiere.] }
+4... Nge7 { Schwarz deckt c6 ohne Doppelbauern. [%cal Ra7a6] }
+5. Re1 { Du machst f1 für den Läufer frei. [%cal Ge1e4,Gb5f1] [%hint Mach dem Läufer Platz.] }
+5... a6 { Schwarz fragt den Läufer. [%cal Ra6b5] }
+6. Bf1 { Dein Läufer bleibt im Spiel. [%cal Gd2d4] [%hint Zieh den Läufer nach Hause.] }
+6... Ng6 { Schwarz macht dem Läufer Platz. [%cal Rf8e7] }
+7. d4 { Ohne ...d5 öffnest du sofort. [%cal Gd4c5] [%hint Stoß in der Mitte vor.] }
+7... cxd4 { Schwarz nimmt. [%cal Rc6d4] }
+8. Nxd4 { Dein Springer steht stark. [%cal Gd4c6] [%hint Nimm zurück.] }
+8... Be7 { Schwarz will rochieren. [%cal Re8g8] }
+9. Be3 { Du deckst d4 und bereitest c4 vor. [%cal Gc2c4] [%hint Deck d4.] }
+*

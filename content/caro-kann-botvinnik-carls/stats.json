@@ -1,0 +1,165 @@
+{
+ "source": "masters",
+ "date": "2026-12-24",
+ "root": [
+  "e4",
+  "c6",
+  "d4",
+  "d5",
+  "e5",
+  "c5"
+ ],
+ "root_fen": "rnbqkbnr/pp2pppp/8/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+ "games": 7417,
+ "white": 2551,
+ "draws": 3320,
+ "black": 1546,
+ "moves": [
+  {
+   "san": "dxc5",
+   "uci": "d4c5",
+   "games": 4619,
+   "white": 1622,
+   "draws": 1967,
+   "black": 1030
+  },
+  {
+   "san": "Nf3",
+   "uci": "g1f3",
+   "games": 2122,
+   "white": 707,
+   "draws": 1107,
+   "black": 308
+  },
+  {
+   "san": "c3",
+   "uci": "c2c3",
+   "games": 417,
+   "white": 135,
+   "draws": 147,
+   "black": 135
+  },
+  {
+   "san": "c4",
+   "uci": "c2c4",
+   "games": 187,
+   "white": 62,
+   "draws": 70,
+   "black": 55
+  }
+ ],
+ "lines": [
+  {
+   "moves": [
+    "Nf3",
+    "cxd4",
+    "Nxd4",
+    "Nc6",
+    "Nxc6",
+    "bxc6"
+   ],
+   "games": 638,
+   "white": 143,
+   "draws": 441,
+   "black": 54
+  },
+  {
+   "moves": [
+    "dxc5",
+    "Nc6",
+    "Nf3",
+    "Bg4",
+    "c3",
+    "e6"
+   ],
+   "games": 431,
+   "white": 174,
+   "draws": 182,
+   "black": 75
+  },
+  {
+   "moves": [
+    "dxc5",
+    "Nc6",
+    "Bb5",
+    "e6",
+    "Be3",
+    "Ne7"
+   ],
+   "games": 363,
+   "white": 118,
+   "draws": 149,
+   "black": 96
+  },
+  {
+   "moves": [
+    "dxc5",
+    "e6",
+    "a3",
+    "Nc6",
+    "Nf3",
+    "Bxc5"
+   ],
+   "games": 322,
+   "white": 115,
+   "draws": 161,
+   "black": 46
+  },
+  {
+   "moves": [
+    "Nf3",
+    "cxd4",
+    "Qxd4",
+    "Nc6",
+    "Qf4",
+    "e6"
+   ],
+   "games": 295,
+   "white": 131,
+   "draws": 124,
+   "black": 40
+  },
+  {
+   "moves": [
+    "dxc5",
+    "e6",
+    "Nf3",
+    "Bxc5",
+    "Bd3",
+    "Nc6"
+   ],
+   "games": 279,
+   "white": 97,
+   "draws": 131,
+   "black": 51
+  },
+  {
+   "moves": [
+    "dxc5",
+    "e6",
+    "a3",
+    "Bxc5",
+    "b4",
+    "Be7"
+   ],
+   "games": 231,
+   "white": 64,
+   "draws": 99,
+   "black": 68
+  },
+  {
+   "moves": [
+    "dxc5",
+    "e6",
+    "a3",
+    "Bxc5",
+    "Qg4",
+    "Ne7"
+   ],
+   "games": 225,
+   "white": 78,
+   "draws": 106,
+   "black": 41
+  }
+ ]
+}

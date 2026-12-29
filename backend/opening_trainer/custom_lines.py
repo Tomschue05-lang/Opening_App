@@ -28,7 +28,7 @@ import httpx
 
 from . import platform_client as pc
 from . import progress_store
-from .book import epd_of
+from .book import epd_of, epd_of_fen
 from .content import ContentError, Group, Issue, Opening, Summary, Variation, parse_variation_pgn
 
 if TYPE_CHECKING:
@@ -156,7 +156,7 @@ class RepertoireSource:
                 if v.custom:
                     continue
                 for m in v.moves:
-                    by = self.moves.setdefault(epd_of(chess.Board(m.fen_before)), {})
+                    by = self.moves.setdefault(epd_of_fen(m.fen_before), {})
                     by.setdefault(o.id, Counter())[m.uci] += 1
 
     def __call__(self, board: chess.Board) -> chess.Move | None:

@@ -1,0 +1,23 @@
+[Event "Stafford Gambit: 6.h3!: Weiß nimmt dir g4"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nf6 { Statt e5 zu decken, greifst du e4 an. [%cal Gf6e4] [%hint Greif zurück an, statt zu decken.] }
+3. Nxe5 { Weiß nimmt den Bauern. [%cal Re5f7] }
+3... Nc6 { Das Stafford-Gambit: Du gibst einen Bauern für schnelle Entwicklung und viele Fallen. [%cal Gc6e5] [%hint Fordere den Springer mit deinem Damenspringer heraus.] }
+4. Nxc6 { Weiß tauscht und hat einen Bauern mehr. [%cal Re5c6] }
+4... dxc6 { Deine Dame und der Lc8 haben jetzt freie Bahn. [%cal Gc8g4] [%hint Nimm so zurück, dass deine Figuren frei werden.] }
+5. Nc3 { Weiß entwickelt und deckt e4. [%cal Rc3e4] }
+5... Bc5 { Der Läufer zielt auf f2. [%cal Gc5f2] [%hint Entwickle den Läufer gegen den schwächsten Punkt.] }
+6. h3 { Der beste Zug: Weiß nimmt dir das Feld g4. [%cal Rh3g4] }
+6... Qd4 { Du drohst trotzdem Matt auf f2. [%cal Gd4f2] [%hint Greif f2 mit Dame und Läufer an.] }
+( 6... Bxf2+? { Hier falsch: Nach 7.Kxf2 Sxe4+ 8.Sxe4 deckt der Sc3 den Bauern e4. [%cal Re1f2,Rc3e4] } )
+7. Qf3 { Die Dame deckt f2. [%cal Rf3f2] }
+7... Be6 { Du entwickelst und bereitest die lange Rochade vor. [%cal Ge8c8] [%hint Mach den Weg für die lange Rochade frei.] }
+8. d3 { Weiß stützt e4. [%cal Rd3e4] }
+8... O-O-O { Dein König ist sicher, beide Türme sind im Spiel. [%hint Rochiere lang.] }
+9. Be2 { Weiß bereitet die Rochade vor. [%cal Re1g1] }
+9... h5 { Du bereitest den Angriff am Königsflügel vor. [%cal Gh5h4] [%hint Schieb den h-Bauern vor.] }
+*

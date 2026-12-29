@@ -1,0 +1,33 @@
+[Event "Sicilian Defense, Accelerated Dragon: 8.Dd2 d5 9.0-0-0 dxe4 10.Sxc6 Dxd2+"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... Nc6 { Du kontrollierst d4 noch einmal. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc6d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... g6 { Der beschleunigte Drache: Ohne ...d6 kannst du später ...d5 in einem Zug spielen. [%cal Gf8g7] [%hint Mach dem Königsläufer den Weg nach g7 frei.] }
+5. Nc3 { Weiß entwickelt und lässt c4 aus. [%cal Rc3d5] }
+5... Bg7 { Dein Läufer greift d4 an. [%cal Gg7d4,Gc6d4] [%hint Stell den Läufer auf die lange Diagonale.] }
+6. Be3 { Weiß deckt den Springer. [%cal Re3d4] }
+6... Nf6 { Du greifst e4 an und bereitest die Rochade vor. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+( 6... e6? { 7.Sdb5 springt nach d6, deine schwarzen Felder sind schwach. Spiel 6...Sf6. [%cal Rd4b5] } )
+7. f3 { Weiß spielt wie im Jugoslawischen Angriff. [%cal Rf3e4] }
+7... O-O { Dein König steht sicher. [%cal Gd7d5] [%hint Bring den König in Sicherheit.] }
+8. Qd2 { Weiß plant die lange Rochade. [%cal Re3h6] }
+8... d5 { Hier zahlt sich das gesparte Tempo aus. [%cal Gd5e4] [%hint Schlag in einem Zug in der Mitte zu.] }
+( 8... d6?! { Das ist der normale Drache, 9.g4 gibt Weiß Angriff. Schlag mit 8...d5 zu. [%cal Rg2g4] } )
+9. O-O-O { Weiß erhöht den Druck auf der d-Linie. [%cal Rd1d8] }
+9... dxe4 { Du nimmst und öffnest die d-Linie. [%cal Ge4f3] [%hint Nimm den Mittelbauern.] }
+10. Nxc6 { Die beste Antwort: Deine Dame ist angegriffen. [%cal Rc6d8,Rd2d8] }
+10... Qxd2+ { Erst die Damen tauschen, mit Schach. [%cal Gb7c6] [%hint Tausche die Damen, bevor du c6 nimmst.] }
+( 10... bxc6? { 11.Dxd8 kostet deine Dame für einen Turm. Tausche zuerst auf d2. [%cal Rd2d8] } )
+11. Bxd2 { Weiß nimmt. [%cal Rc6e7] }
+11... bxc6 { Die Figur ist zurück. [%cal Ge4f3] [%hint Nimm den Springer.] }
+12. Nxe4 { Weiß holt den Bauern. [%cal Re4c5] }
+12... Nxe4 { Du tauschst und ziehst den f-Bauern weg. [%cal Gg7b2] [%hint Tausche die Springer.] }
+13. fxe4 { Weiß nimmt. [%cal Re4e5] }
+13... Bg4 { Du greifst den Td1 an. [%cal Gg4d1] [%hint Entwickle mit Angriff auf den Turm.] }
+*

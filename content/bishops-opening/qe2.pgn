@@ -1,11 +1,27 @@
 [Event "Läuferspiel: Boi-Variante 3.De2"]
 [Result "*"]
 
-1. e4 { Der Königsbauer zwei Felder. [%hint Besetze das Zentrum mit dem e-Bauern.] } 1... e5
-2. Bc4 { Läufer auf die Diagonale gegen f7. [%hint Der Läufer zielt auf einen Bauern.] } 2... Bc5
-3. Qe2 { Deckt e4 und bereitet f4 vor. [%hint Die Dame sichert wichtige Felder.] } 3... Nf6
-4. d3 { Solide: e4 gedeckt. [%hint Öffne den Läufer und stütze das Zentrum.] } 4... c6
-5. Nf3 { Entwickeln mit Druck auf e5. [%hint Entwickle den Königsspringer mit Druck.] } 5... d5
-6. Bb3 { Der Läufer weicht aus und bleibt aktiv. [%hint Weich mit dem Läufer aus.] } 6... Bd6
-7. O-O { Rochiere. [%hint Bring den König in Sicherheit.] } 7... O-O
-8. Nbd2 { Der Springer stützt e4. [%hint Entwickle den Damenspringer aktiv.] } *
+1. e4 { Du besetzt die Mitte und öffnest Läufer und Dame den Weg. [%hint Welcher Bauer macht zwei Figuren auf einmal frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen. Dieser Bauer wird später dein Ziel. }
+2. Bc4 { Der Läufer zielt auf f7 und bremst ...d5. Dein f-Bauer bleibt frei. [%cal Gc4f7,Gc4d5] [%csl Yf7] [%hint Welches schwarze Feld deckt nur der König?] }
+2... Bc5 { Schwarz spiegelt dich und zielt auf f2. [%cal Rc5f2] }
+3. Qe2 { Die Dame deckt e4 und lässt den f-Bauern frei. [%cal Ge2e4] [%hint Welche Figur kann e4 decken und f4 offenhalten?] }
+3... Nf6 { Schwarz greift e4 an, doch deine Dame deckt ihn schon. [%cal Rf6e4] }
+4. d3 { Noch ein Verteidiger für e4, und der Lc1 kommt frei. [%cal Gd3e4] [%hint Wie festigst du die Mitte vor jedem Angriff?] }
+( 4. f4? { Zu früh: 4...d5 öffnet die Mitte, während dein König noch dort steht. [%cal Rd7d5] } )
+4... c6 { Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+5. Nf3 { Du entwickelst mit Angriff auf e5. [%cal Gf3e5] [%hint Welche Figur greift e5 an und macht die Rochade möglich?] }
+5... d5 { Schwarz greift deinen Läufer an und besetzt die Mitte. [%cal Rd5c4] }
+6. Bb3 { Der Läufer weicht aus und drückt weiter auf d5. [%cal Gb3d5] [%hint Wie weichst du aus und bleibst auf der Diagonale?] }
+6... Bd6 { Schwarz deckt e5 gegen Dame und Springer. }
+7. O-O { Erst der König, dann öffnest du die e-Linie. [%hint Was fehlt noch, bevor die e-Linie aufgeht?] }
+7... O-O { Schwarz rochiert. Jetzt ist die Mitte reif zum Öffnen. }
+8. exd5 { Jetzt geht die e-Linie auf, und deine Dame greift e5 an. [%cal Ge2e5,Gf3e5] [%hint Welche Linie öffnet deine Dame gegen e5?] }
+( 8. c3?! { 8...Sbd7 entwickelt, und Schwarz hält sein breites Zentrum in aller Ruhe. } )
+( 8. Nc3?! { 8...d4 schiebt vor und jagt deinen Springer zurück. [%cal Rd5d4] } )
+8... Nxd5 { Nur der Springer: Nach ...cxd5 wäre e5 noch schwächer. }
+9. Nc3 { Der Springer greift den Sd5 an und zwingt Schwarz zur Entscheidung. [%cal Gc3d5,Gb3d5] [%hint Wie machst du Druck auf den zentralen Springer?] }
+( 9. Nxe5 { Auch gut: Du nimmst den Bauern. Nach ...Te8 stützt d4 den Springer. [%cal Gf3e5] } )
+9... Nxc3 { Schwarz tauscht und droht ...Sxe2+. [%cal Rc3e2] }
+10. bxc3 { Du nimmst zurück, und der c3 stützt nun d4. [%cal Gc3d4] [%hint Mit welchem Bauern stärkst du d4?] }
+*

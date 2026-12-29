@@ -1,0 +1,60 @@
+{
+ "source": "masters",
+ "date": "2026-12-24",
+ "root": [
+  "e4",
+  "d5",
+  "Nf3"
+ ],
+ "root_fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+ "games": 25,
+ "white": 4,
+ "draws": 6,
+ "black": 15,
+ "moves": [
+  {
+   "san": "dxe4",
+   "uci": "d5e4",
+   "games": 12,
+   "white": 3,
+   "draws": 1,
+   "black": 8
+  },
+  {
+   "san": "c6",
+   "uci": "c7c6",
+   "games": 8,
+   "white": 1,
+   "draws": 3,
+   "black": 4
+  },
+  {
+   "san": "e6",
+   "uci": "e7e6",
+   "games": 4,
+   "white": 0,
+   "draws": 2,
+   "black": 2
+  },
+  {
+   "san": "e5",
+   "uci": "e7e5",
+   "games": 1,
+   "white": 0,
+   "draws": 0,
+   "black": 1
+  }
+ ],
+ "lines": [
+  {
+   "moves": [
+    "dxe4",
+    "Ng5"
+   ],
+   "games": 12,
+   "white": 3,
+   "draws": 1,
+   "black": 8
+  }
+ ]
+}

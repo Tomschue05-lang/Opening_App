@@ -1,0 +1,23 @@
+[Event "Sicilian Defense, Taimanov Variation: 6.Le3 a6 7.Lc4 Sf6 8.0-0 Sxd4 9.Lxd4? Dxc4"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... e6 { Du öffnest dem Lf8 den Weg und bereitest ...d5 vor. [%cal Ge6d5] [%hint Zieh den e-Bauern ein Feld.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc5d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nc6 { Du greifst den Sd4 an. [%cal Gc6d4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß entwickelt und deckt e4. [%cal Rc3e4] }
+5... Qc7 { Die Dame kontrolliert e5 und die c-Linie. [%cal Gc7e5,Gc7c3] [%hint Stell die Dame auf ihr Stammfeld.] }
+6. Be3 { Weiß deckt den Springer. [%cal Re3d4] }
+6... a6 { Kein Springer kommt mehr nach b5. [%cal Ga6b5] [%hint Schütze das Feld b5.] }
+7. Bc4 { Der Läufer steht deiner Dame gegenüber. [%cal Rc4e6] }
+7... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+8. O-O { Weiß übersieht den Lc4. [%cal Rf2f4] }
+8... Nxd4 { Der Springer macht der Dame die c-Linie frei. [%cal Gc7c4] [%hint Öffne die c-Linie mit einem Tausch.] }
+( 8... Be7?! { 9.Le2 rettet den Läufer. Tausche sofort. [%cal Rc4e2] } )
+9. Bxd4 { Drei von zehn Gegnern nehmen so und verlieren eine Figur. [%cal Rd4f6] }
+9... Qxc4 { Der Lc4 war ungedeckt. [%cal Gc4d4] [%hint Nimm den Läufer.] }
+*

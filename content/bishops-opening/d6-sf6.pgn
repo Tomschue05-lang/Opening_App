@@ -1,13 +1,23 @@
 [Event "Läuferspiel: 2...d6 3.Sf3 Sf6 ruhig entwickeln"]
 [Result "*"]
 
-1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] } 1... e5 2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
-2... d6 { Vorsichtig: Schwarz stützt e5, sperrt aber seinen Läufer f8 etwas ein. }
-3. Nf3 { Entwickeln mit Druck auf e5. [%cal Gf3e5] [%hint Bring den Königsspringer mit Druck auf e5 heraus.] }
-3... Nf6 4. Nc3 { Deckt e4 und hält d5 im Blick. [%cal Gc3e4,Gc3d5] [%hint Decke e4 mit einer Figur.] }
-4... Be7 5. d4 { Jetzt ins Zentrum: Du bekommst mehr Platz. [%cal Gd4e5] [%hint Greif e5 mit dem d-Bauern an.] }
-5... exd4 6. Nxd4 { Der Springer steht zentral. [%hint Nimm mit dem Springer zurück.] }
-6... O-O 7. O-O { König in Sicherheit, der Turm kommt ins Spiel. [%hint Bring deinen König weg.] }
-7... Nc6 8. Nxc6 { Der Tausch schwächt die schwarzen Bauern. [%cal Gd4c6] [%hint Tausch so, dass Schwarz doppelte Bauern bekommt.] }
-8... bxc6 9. Bf4 { Entwickelt mit Blick auf d6. [%cal Gf4d6] [%hint Entwickle den letzten Läufer.] }
+1. e4 { Du besetzt die Mitte und öffnest Läufer und Dame den Weg. [%hint Welcher Bauer macht zwei Figuren auf einmal frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen. Dieser Bauer wird später dein Ziel. }
+2. Bc4 { Der Läufer zielt auf f7 und bremst ...d5. Dein f-Bauer bleibt frei. [%cal Gc4f7,Gc4d5] [%csl Yf7] [%hint Welches schwarze Feld deckt nur der König?] }
+2... d6 { Schwarz stützt e5, sperrt aber seinen Lf8 etwas ein. }
+3. Nf3 { Du entwickelst mit Druck auf e5. [%cal Gf3e5] [%hint Welche Figur greift e5 sofort an?] }
+3... Nf6 { Schwarz greift e4 an und deckt e5 mit dem Bauern. [%cal Rf6e4] }
+4. Nc3 { Der Springer deckt e4 und hält d5 im Blick. [%cal Gc3e4,Gc3d5] [%hint Welche Figur deckt e4 und schaut zugleich nach d5?] }
+( 4. Ng5 { Spielbar, aber etwas ungenauer: 4...d5 sperrt deinen Läufer aus, und der Springer steht in der Luft. [%cal Rd6d5] } )
+4... Be7 { Passiv, aber fest: Der Läufer macht die Rochade frei. }
+5. d4 { Schwarz steht eng. Jetzt nimmst du die Mitte und mehr Raum. [%cal Gd4e5] [%hint Wann lohnt sich der Stoß in die Mitte?] }
+( 5. Ng5?! { 5...0-0 deckt f7 mit dem Turm, und der Springer erreicht nichts. [%csl Rf7] } )
+5... exd4 { Schwarz gibt das Zentrum auf. }
+6. Nxd4 { Der Springer steht zentral und hat viele Felder. [%hint Welche Figur schlägt zurück und steht stark?] }
+6... O-O { Schwarz ist sicher und greift e4 mit dem Turm an, sobald er nach e8 kommt. }
+7. O-O { Erst der König, dann geht der Turm nach e1. [%cal Gf1e1] [%hint Was kommt vor dem nächsten Angriff?] }
+7... Nc6 { Schwarz greift deinen starken Springer an. }
+8. Nxc6 { Der Tausch gibt Schwarz schwache Bauern am Damenflügel. [%cal Gd4c6] [%hint Wie schwächst du die schwarze Bauernstruktur?] }
+8... bxc6 { Der c-Bauer deckt nun d5, dafür sind a7 und c6 schwächer. }
+9. Bf4 { Der Läufer kommt mit Blick auf d6 ins Spiel. [%cal Gf4d6] [%hint Welche Figur fehlt noch und zielt auf d6?] }
 *

@@ -1,0 +1,20 @@
+[Event "Caro-Kann Defense, Tartakower: 5.Lc4? Sxe4 6.Lxf7+ Kxf7"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c6 { Du bereitest ...d5 vor. [%cal Gc6d5] [%hint Bereite ...d5 mit dem c-Bauern vor.] }
+2. d4 { Weiß baut die volle Mitte auf. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
+3. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+3... dxe4 { Du löst die Spannung. [%cal Ge4c3] [%hint Nimm auf e4.] }
+4. Nxe4 { Weiß nimmt zurück. [%cal Re4f6] }
+4... Nf6 { Du forderst den Springer sofort heraus. [%cal Gf6e4] [%hint Greif den Springer e4 an.] }
+5. Bc4 { Ein Fehler: Der Springer e4 ist ungedeckt. [%cal Rc4f7] }
+5... Nxe4 { Du gewinnst eine Figur. [%cal Ge4f2] [%hint Nimm den ungedeckten Springer.] }
+6. Bxf7+ { Weiß hofft auf ein Damenschach. [%cal Rf7e8] }
+6... Kxf7 { Nimm: Du hast dann zwei Figuren mehr. [%cal Ge4f6] [%hint Nimm den Läufer.] }
+7. Qh5+ { Weiß gibt Schach. [%cal Rh5f7] }
+7... g6 { Du wehrst ab und greifst die Dame an. [%cal Gg6h5] [%hint Stell den g-Bauern dazwischen.] }
+8. Qf3+ { Weiß greift e4 mit Schach an. [%cal Rf3f7] }
+8... Nf6 { Der Springer deckt den König, alles ist sicher. [%cal Gc8g4] [%hint Stell den Springer dazwischen.] }
+*

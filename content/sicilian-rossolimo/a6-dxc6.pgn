@@ -1,0 +1,21 @@
+[Event "Rossolimo and Moscow: 3...a6 4.Lxc6 dxc6 5.d3 Sf6 6.h3 a5 7.a4 g6 8.Le3 b6"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. Nf3 { Du entwickelst dich und schaust auf d4. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
+2... Nc6 { Schwarz schaut auf d4 und e5. [%cal Rc6d4] }
+3. Bb5 { Rossolimo: Du willst auf c6 tauschen oder schnell rochieren. [%cal Gb5c6,Ge1g1] [%hint Greif den Springer c6 an.] }
+3... a6 { Schwarz verschenkt ein Tempo für den Tausch. [%cal Ra6b5] }
+4. Bxc6 { Du verdoppelst die Bauern. [%cal Gf3e5] [%hint Tausch auf c6.] }
+4... dxc6 { Schwarz öffnet den Läufer c8. [%cal Rc8g4] }
+5. d3 { Du deckst e4, damit e5 später ungestraft hängt. [%cal Gd3e4] [%hint Halt die Mitte geschlossen.] }
+5... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+6. h3 { Du nimmst Läufer und Springer das Feld g4. [%cal Gg2g4] [%hint Verhindere ...Lg4.] }
+6... a5 { Schwarz will am Damenflügel Raum. [%cal Ra5a4] }
+7. a4 { Du hältst den Damenflügel fest. [%cal Gb1d2] [%hint Halt den a-Bauern auf.] }
+7... g6 { Schwarz will den Läufer nach g7 stellen. [%cal Rf8g7] }
+8. Be3 { Du greifst c5 an. [%cal Ge3c5] [%hint Greif c5 an.] }
+8... b6 { Schwarz deckt c5. [%cal Rb6c5] }
+9. Qd2 { Die Dame stützt Lh6. [%cal Ge3h6] [%hint Stell die Batterie auf.] }
+*

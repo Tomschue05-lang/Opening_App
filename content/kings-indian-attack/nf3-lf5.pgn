@@ -1,0 +1,24 @@
+[Event "King's Indian Attack: Gegen ...Lf5 und ...e6: Sh4!"]
+[Result "*"]
+
+1. Nf3 { Du entwickelst und verrätst deinen Aufbau noch nicht. [%cal Gf3e5] [%hint Beginne mit dem Königsspringer.] }
+1... d5 { Schwarz besetzt die Mitte. [%cal Rd5e4] }
+2. g3 { Du machst dem Läufer das Feld g2 frei. [%cal Gf1g2] [%hint Bereite das Fianchetto vor.] }
+2... Bf5 { Der Läufer kommt vor ...e6 heraus. [%cal Rf5d3] }
+3. Bg2 { Der Läufer zielt über die lange Diagonale auf d5. [%cal Gg2d5] [%hint Der Läufer kommt auf die lange Diagonale.] }
+3... e6 { Schwarz stützt d5. [%cal Re6d5] }
+4. O-O { Dein König ist sicher. [%hint Bring den König in Sicherheit.] }
+4... Nf6 { Schwarz entwickelt. [%cal Rf6e4] }
+5. d3 { Der Bauer begrenzt den Lf5 und bereitet e4 vor. [%cal Gd3e4] [%hint Ein kleiner Bauernzug bereitet e4 vor.] }
+5... c5 { Schwarz nimmt Raum, statt dem Läufer mit ...h6 ein Feld zu geben. [%cal Rc5d4] }
+6. Nh4 { Der Läufer hat kein Versteck: Du holst dir das Läuferpaar. [%cal Gh4f5] [%hint Jage den Läufer mit dem Springer.] }
+6... Bg6 { Der Läufer weicht aus. }
+7. Nxg6 { Du tauschst Springer gegen Läufer. [%cal Gh4g6] [%hint Nimm den Läufer.] }
+7... hxg6 { Schwarz öffnet die h-Linie. [%cal Rh8h2] }
+8. c4 { Du greifst d5 an, denn der Lg2 wirkt mit. [%cal Gc4d5] [%hint Greif d5 von der Seite an.] }
+8... Nc6 { Schwarz entwickelt. [%cal Rc6d4] }
+( 8... Ng4? { 9.cxd5 exd5 10.Da4+ gewinnt mindestens den Bauern d5. [%cal Gc4d5] } )
+9. cxd5 { Du öffnest dem Lg2 die Diagonale. [%cal Gc4d5] [%hint Tausch auf d5.] }
+9... exd5 { Schwarz nimmt mit dem Bauern zurück, d5 wird zum Ziel. [%cal Re6d5] }
+10. e4 { Der zweite Hebel gegen d5: Deine Läufer wollen offene Linien. [%cal Ge4d5] [%hint Greif d5 noch einmal an.] }
+*

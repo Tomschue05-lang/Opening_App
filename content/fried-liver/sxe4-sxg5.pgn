@@ -1,0 +1,25 @@
+[Event "Fried Liver Attack: 4...Sxe4 mit 6...Sxg5?: Dame verloren"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und gibst dem Läufer den Weg nach c4, Richtung f7. [%cal Gf1c4] [%hint Welcher Bauer macht deinem Königsläufer den Weg frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du greifst e5 an. Schwarz muss reagieren, bevor er in Ruhe aufbauen kann. [%cal Gf3e5] [%hint Was kann Schwarz jetzt nicht ignorieren?] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { f7 deckt nur der König. Darum zielt dein Läufer genau dorthin. [%cal Gc4f7] [%hint Welches schwarze Feld hat nur einen Verteidiger?] }
+3... Nf6 { Schwarz greift e4 an und lässt dafür Sg5 gegen f7 zu. [%cal Rf6e4] }
+4. Ng5 { Sg5 und Lc4 greifen f7 zweimal an. Jetzt, weil Schwarz noch nicht rochiert hat. [%cal Gg5f7,Gc4f7] [%hint Dein Läufer braucht Hilfe auf f7. Welche Figur kommt hin?] }
+( 4. d3 { Auch gut: Du deckst e4 und spielst ruhig weiter. [%cal Gd3e4] } )
+4... Nxe4 { Schwarz schlägt e4, greift den Sg5 an und schielt nach f2. [%cal Re4g5,Re4f2] }
+5. Bxf7+ { Erst das Schach: Der König verliert die Rochade, bevor du den Se4 nimmst. [%cal Gf7e8] [%hint Zwei Figuren hängen. Welches Schach geht vor?] }
+( 5. Nxf7? { 5...Dh4 droht Matt auf f2. Schlag mit dem Läufer. [%cal Rd8h4] } )
+( 5. Nxe4?? { 5...d5 gabelt Läufer und Springer. Schlag zuerst auf f7. [%cal Rd7d5] } )
+5... Ke7 { Der einzige Zug. [%cal Re7f7] }
+6. d4 { Der Lc1 deckt jetzt den Sg5, und die Mitte geht auf. [%cal Gc1g5,Gd4e5] [%hint Wie deckst du den Sg5 und öffnest zugleich die Mitte?] }
+( 6. Nxe4? { 6...Kxf7 nimmt den Läufer, und der Angriff ist weg. Öffne zuerst die Mitte. [%cal Re7f7] } )
+6... Nxg5 { Ein Fehler: Hinter dem König steht die Dame. [%cal Re4g5] }
+7. Bxg5+ { Schach, und die Dame hängt dahinter. [%cal Gg5e7,Gg5d8] [%hint Was steht hinter dem König?] }
+7... Kxf7 { Schwarz nimmt den Läufer, die Dame hängt. [%cal Re7f7] }
+8. Bxd8 { Du gewinnst die Dame. [%cal Gd8c7] [%hint Was war hinter dem König?] }
+8... Nxd8 { Schwarz holt eine Figur dafür. [%cal Rc6d8] }
+9. dxe5 { Noch ein Bauer, und die d-Linie ist offen. [%cal Gd1d7] [%hint Welcher Bauer öffnet dir eine Linie?] }
+*

@@ -1,0 +1,20 @@
+[Event "Old Indian: 3.g3 e5 4.d5"]
+[Result "*"]
+
+1. d4 { Weiß nimmt die Mitte. [%cal Rd4e5] }
+1... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Kontrolliere e4.] }
+2. c4 { Weiß nimmt Raum am Damenflügel. [%cal Rc4d5] }
+2... d6 { Du bereitest ...e5 vor. [%cal Ge7e5] [%hint Stütze e5.] }
+3. g3 { Weiß stellt den Läufer nach g2. [%cal Rf1g2] }
+3... e5 { Du greifst d4 an. [%cal Ge5d4] [%hint Schlag sofort in der Mitte zu.] }
+4. d5 { Weiß schließt die Mitte. [%cal Rd5e6] }
+4... Be7 { Du bereitest die Rochade vor. [%cal Ge8g8] [%hint Entwickle dich für die Rochade.] }
+5. Bg2 { Der Läufer stützt d5. [%cal Rg2d5] }
+5... O-O { Dein König ist sicher. [%cal Gf8e8] [%hint Rochiere.] }
+6. Nc3 { Weiß stützt e4. [%cal Rc3e4] }
+6... a5 { Du nimmst Weiß b4. [%cal Ga5b4] [%hint Sichere das Feld c5.] }
+7. Nf3 { Weiß entwickelt sich. [%cal Rf3e5] }
+7... Na6 { Der Springer geht nach c5. [%cal Ga6c5] [%hint Bring den Springer nach c5.] }
+8. O-O { Weiß rochiert. [%cal Rf1e1] }
+8... Nc5 { Der Springer schaut auf e4. [%cal Gc5e4] [%hint Besetze c5.] }
+*

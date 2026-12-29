@@ -1,0 +1,24 @@
+[Event "Bogo-Indian Defense: 5.g3 Lb7 6.Lg2 0-0 7.0-0 d5 8.cxd5"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Kontrollier das Feld e4.] }
+2. c4 { Weiß nimmt sich Raum. [%cal Rc4d5] }
+2... e6 { Du öffnest dem Läufer f8 den Weg. [%cal Gf8b4] [%hint Mach Platz für den Königsläufer.] }
+3. Nf3 { Weiß vermeidet Nimzo-Indisch. [%cal Rf3e5] }
+3... Bb4+ { Du gibst Schach und entwickelst dich sofort. [%cal Gb4e1] [%hint Gib Schach mit dem Läufer.] }
+4. Nbd2 { Weiß will das Läuferpaar gewinnen. [%cal Ra2a3] }
+4... b6 { Dein zweiter Läufer kontrolliert bald e4. [%cal Gc8b7] [%hint Bereite den Läufer nach b7 vor.] }
+5. g3 { Weiß stellt sich gegen deinen Läufer b7. [%cal Rf1g2] }
+5... Bb7 { Du besetzt die Diagonale zuerst. [%cal Gb7f3] [%hint Stell den Läufer auf die lange Diagonale.] }
+6. Bg2 { Die Läufer stehen sich gegenüber. [%cal Rg2b7] }
+6... O-O { Du rochierst. [%cal Gf8e8] [%hint Rochiere.] }
+7. O-O { Weiß rochiert. [%cal Ra2a3] }
+7... d5 { Du nimmst Weiß das Feld e4. [%cal Gd5e4] [%hint Halt e4 mit dem d-Bauern fest.] }
+8. cxd5 { Weiß tauscht. [%cal Rd5e6] }
+8... exd5 { Dein Turm bekommt die e-Linie. [%cal Gf8e8] [%hint Nimm mit dem e-Bauern.] }
+9. Ne5 { Weiß springt in die Mitte. [%cal Re5f7] }
+9... Re8 { Du greifst e5 über die Linie an. [%cal Ge8e5] [%hint Besetz die e-Linie.] }
+10. Ndf3 { Weiß stützt e5. [%cal Rf3e5] }
+10... Ne4 { Dein Springer bekommt das beste Feld. [%cal Ge4f2] [%hint Besetz das Feld e4.] }
+*

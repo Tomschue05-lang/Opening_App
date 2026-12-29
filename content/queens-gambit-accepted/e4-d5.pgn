@@ -1,0 +1,21 @@
+[Event "Queen's Gambit Accepted: 3.e4 e5 4.d5 Sf6 5.Sc3 b5 6.Lg5 a6"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. e4 { Weiß nimmt die ganze Mitte. [%cal Rf1c4] }
+3... e5 { Du brichst das Zentrum sofort auf. [%cal Ge5d4] [%hint Greif d4 mit dem e-Bauern an.] }
+4. d5 { Drei von vier Gegnern ziehen vorbei, doch e4 wird schwach. [%cal Rd5d6] }
+4... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Greif den Bauern e4 an.] }
+5. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+5... b5 { Du hältst c4 und drohst ...b4. [%cal Gb5b4,Gb5c4] [%hint Decke c4 und bedrohe den Springer.] }
+( 5... Bb4? { 6.Da4+ gewinnt den Läufer. Zieh stattdessen den b-Bauern. [%cal Rd1a4] } )
+6. Bg5 { Weiß will den Springer tauschen. [%cal Rg5f6] }
+6... a6 { Du deckst b5. [%cal Ga6b5] [%hint Decke den Bauern b5.] }
+( 6... Be7? { 7.Lxf6 Lxf6 8.Sxb5 holt den Bauern zurück. Decke b5. [%cal Rg5f6] } )
+7. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+7... Nbd7 { Du deckst e5 und f6. [%cal Gd7e5,Gd7f6] [%hint Decke e5 mit dem Springer.] }
+( 7... h6?! { 8.Lxf6 Dxf6 9.a4 bringt den Damenflügel ins Wanken. Decke zuerst e5. [%cal Rg5f6] } )
+*

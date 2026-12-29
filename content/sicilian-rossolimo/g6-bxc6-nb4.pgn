@@ -1,0 +1,21 @@
+[Event "Rossolimo and Moscow: 4...bxc6 5.0-0 Lg7 6.Te1 Sf6 7.e5 Sd5 8.c4 Sb4"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. Nf3 { Du entwickelst dich und schaust auf d4. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
+2... Nc6 { Schwarz schaut auf d4 und e5. [%cal Rc6d4] }
+3. Bb5 { Rossolimo: Du willst auf c6 tauschen oder schnell rochieren. [%cal Gb5c6,Ge1g1] [%hint Greif den Springer c6 an.] }
+3... g6 { Schwarz will den Läufer nach g7 stellen. [%cal Rf8g7] }
+4. Bxc6 { Du gibst den Läufer für eine schlechtere Bauernstellung. [%cal Gf3e5] [%hint Tausch auf c6.] }
+4... bxc6 { Schwarz stärkt die Mitte und behält Bauern für ...d5. [%cal Rd7d5] }
+5. O-O { Du rochierst. [%cal Gf1e1] [%hint Rochiere.] }
+5... Bg7 { Der Läufer zielt auf b2. [%cal Rg7b2] }
+6. Re1 { Du stützt e4 und bereitest e5 vor. [%cal Ge4e5] [%hint Stell den Turm auf die e-Linie.] }
+6... Nf6 { Schwarz lädt e5 ein. [%cal Rf6e4] }
+7. e5 { Du nimmst Raum mit Tempo. [%cal Ge5f6] [%hint Jag den Springer.] }
+7... Nd5 { Der Springer geht in die Mitte. [%cal Rd5b4] }
+8. c4 { Du jagst ihn weiter. [%cal Gc4d5] [%hint Jag den Springer noch einmal.] }
+8... Nb4 { Der Springer will nach d3 oder c2. [%cal Rb4d3,Rb4c2] }
+9. d4 { Du öffnest die Mitte, der Springer steht abseits. [%cal Gd4c5,Ga2a3] [%hint Stoß in der Mitte vor.] }
+*

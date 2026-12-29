@@ -1,0 +1,19 @@
+[Event "Fantasy: 4...Sd7 5.Sf3 Sgf6 6.e5 Sd5 7.c4 Sc7"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. f3 { Fantasy: Du deckst e4 mit einem Bauern. [%cal Gf3e4] [%hint Deck e4 mit einem Bauern.] }
+3... dxe4 { Schwarz tauscht in der Mitte. [%cal Re4f3] }
+4. fxe4 { Dir gehört die Mitte und die f-Linie. [%cal Ge4e5,Gd4d5] [%hint Nimm mit dem Bauern.] }
+4... Nd7 { Schwarz bereitet ...e5 vor. [%cal Re7e5] }
+5. Nf3 { Du hältst ...e5 auf. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+5... Ngf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+6. e5 { Du jagst den Springer. [%cal Ge5f6] [%hint Stoß vor.] }
+6... Nd5 { Der Springer geht in die Mitte. [%cal Rd5b6] }
+7. c4 { Du jagst ihn weiter. [%cal Gc4d5] [%hint Jag ihn noch einmal.] }
+7... Nc7 { Schwarz weicht aus. [%cal Rc7e6] }
+8. Nc3 { Du hast viel mehr Raum. [%cal Gc3e4] [%hint Entwickle den Damenspringer.] }
+*

@@ -1,0 +1,17 @@
+[Event "Fantasy: 3...e6 4.Sc3 dxe4 5.fxe4 e5 6.dxe5 Dxd1+"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. f3 { Fantasy: Du deckst e4 mit einem Bauern. [%cal Gf3e4] [%hint Deck e4 mit einem Bauern.] }
+3... e6 { Schwarz stützt d5, wie im Franzosen. [%cal Re6d5] }
+4. Nc3 { Du deckst e4 noch einmal. [%cal Gc3e4] [%hint Deck e4.] }
+4... dxe4 { Schwarz tauscht. [%cal Re6e5] }
+5. fxe4 { Du nimmst zurück. [%cal Ge4e5] [%hint Nimm mit dem Bauern.] }
+5... e5 { Schwarz hat ein Tempo verloren. [%cal Re5d4] }
+6. dxe5 { Hier geht dxe5: Auf ...Dh4+ folgt g3. [%cal Gd1d8] [%hint Nimm auf e5.] }
+6... Qxd1+ { Schwarz tauscht die Damen. [%cal Rd1e1] }
+7. Nxd1 { Du hast einen Bauern mehr. [%cal Gd1e3] [%hint Nimm mit dem Springer.] }
+*

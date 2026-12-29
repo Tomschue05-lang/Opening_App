@@ -1,0 +1,26 @@
+[Event "Fried Liver Attack: 5...Sa5 6.Lb5+ Ld7 7.De2 Ld6"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und gibst dem Läufer den Weg nach c4, Richtung f7. [%cal Gf1c4] [%hint Welcher Bauer macht deinem Königsläufer den Weg frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du greifst e5 an. Schwarz muss reagieren, bevor er in Ruhe aufbauen kann. [%cal Gf3e5] [%hint Was kann Schwarz jetzt nicht ignorieren?] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { f7 deckt nur der König. Darum zielt dein Läufer genau dorthin. [%cal Gc4f7] [%hint Welches schwarze Feld hat nur einen Verteidiger?] }
+3... Nf6 { Schwarz greift e4 an und lässt dafür Sg5 gegen f7 zu. [%cal Rf6e4] }
+4. Ng5 { Sg5 und Lc4 greifen f7 zweimal an. Jetzt, weil Schwarz noch nicht rochiert hat. [%cal Gg5f7,Gc4f7] [%hint Dein Läufer braucht Hilfe auf f7. Welche Figur kommt hin?] }
+( 4. d3 { Auch gut: Du deckst e4 und spielst ruhig weiter. [%cal Gd3e4] } )
+4... d5 { Decken reicht nicht: ...d5 sperrt deinen Lc4 aus. Das ist der einzige gute Zug. [%cal Rd5c4] }
+5. exd5 { Du hältst die Diagonale zu und greifst gleichzeitig den Sc6 an. [%cal Gd5c6] [%hint Wie nimmst du so, dass Schwarz sofort wieder reagieren muss?] }
+( 5. Bxd5?? { Nach 5...Sxd5 6.exd5 Dxg5 ist dein ungedeckter Springer weg. Nimm mit dem Bauern. [%cal Rd8g5] } )
+5... Na5 { Kein Rückschlag auf d5: Schwarz gibt lieber den Bauern und jagt den Lc4. [%cal Ra5c4] }
+6. Bb5+ { Schach statt Rückzug: Du gewinnst Zeit und behältst den Mehrbauern. [%cal Gb5e8] [%hint Wie rettest du den Läufer, ohne ein Tempo zu verlieren?] }
+( 6. d3?! { 6...h6 7.Sf3 e4 jagt deinen Springer und gibt Schwarz die Initiative. [%cal Rh7h6] } )
+6... Bd7 { Schwarz blockt mit dem Läufer und gibt keinen Bauern her. [%cal Rd7b5] }
+7. Qe2 { Die Dame deckt den Lb5 und greift e5 an. [%cal Ge2e5,Ge2b5] [%hint Wie deckst du den Läufer und greifst dabei an?] }
+7... Bd6 { Schwarz deckt e5. [%cal Rd6e5] }
+8. Bxd7+ { Du tauschst mit Schach und behältst deinen Mehrbauern. [%cal Gd7e8] [%hint Welcher Tausch hilft dir als Mehrbauern-Besitzer?] }
+8... Qxd7 { Die Dame nimmt und greift d5 an. [%cal Rd7d5] }
+9. Nc3 { d5 ist angegriffen. Du deckst ihn und entwickelst dabei. [%cal Gc3d5] [%hint Dein Mehrbauer wackelt. Wer deckt ihn und entwickelt sich?] }
+9... O-O { Schwarz bringt den König in Sicherheit. [%cal Rf8e8] }
+10. d3 { Du bremst ...e4 und öffnest den Lc1. [%cal Gd3e4] [%hint Welchen schwarzen Vorstoß willst du bremsen?] }
+*

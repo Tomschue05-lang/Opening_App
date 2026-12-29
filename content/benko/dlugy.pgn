@@ -1,12 +1,23 @@
-[Event "Benko Gambit: 5.f3: Dlugy-Variante"]
-[Result "*"]
 
-1. d4 Nf6 { Du antwortest auf 1.d4 mit dem Springer. [%hint Der Königsspringer kommt ins Spiel.] }
-2. c4 c5 { Der c-Bauer greift d4 an. [%hint Greif den d-Bauern im Zentrum an.] }
-3. d5 b5 { Das Benko-Gambit (deutsch Wolga-Gambit): ein Bauer für Druck auf den Damenflügel. [%cal Gb5c4] [%hint Greif mit dem b-Bauern das Zentrum an.] }
-4. cxb5 a6 { Du öffnest die a-Linie. [%hint Greif am Flügel mit einem Bauern an.] }
-5. f3 axb5 { Du holst den Bauern zurück. [%hint Tausche Bauern und öffne die a-Linie.] }
-6. e4 Qa5+ { Schach: der Läufer muss sich einstellen. [%cal Gd8a5] [%hint Schach mit der Dame gewinnt Zeit.] }
-7. Bd2 b4 { Der Bauer gewinnt Raum und stört die Entwicklung. [%cal Gb5b4] [%hint Mach den Läufer für die lange Diagonale frei.] }
-8. Na3 d6 { Der d-Bauer öffnet den Läufer. [%hint Öffne den Läufer und stütze das Zentrum.] }
-9. Nc4 Qd8 { Die Dame geht zurück. [%hint Weich mit der Dame aus.] } *
+
+1. d4 { Weiß besetzt das Zentrum. Droht: e4 mit zwei Bauern in der Mitte. }
+1... Nf6 { Du verhinderst e4. Der Springer kontrolliert die Mitte. [%hint Entwickle den Königsspringer.] }
+2. c4 { Weiß will mehr Raum. Droht: Sc3 und dann e4. }
+2... c5 { Du greifst d4 sofort an. Droht: cxd4. [%hint Greif d4 mit dem c-Bauern an.] }
+3. d5 { Weiß schiebt vorbei und nimmt Raum. Droht: Sc3 und e4. }
+3... b5 { Das Benko-Gambit (deutsch Wolga-Gambit): ein Bauer für offene Linien. Droht: bxc4. [%cal Gb5c4] [%hint Greif c4 mit dem b-Bauern an.] }
+4. cxb5 { Weiß nimmt das Gambit an. Du bekommst dafür offene Linien am Damenflügel. }
+4... a6 { Du greifst b5 an und willst Linien öffnen. Droht: ...axb5. [%cal Ga6b5] [%hint Greif b5 mit dem a-Bauern an.] }
+( 4... Bb7? { Weiß behält den Mehrbauern mit 5.Sc3 und spielt e4. Nur 4...a6 öffnet dir die Linien. } )
+5. f3 { Weiß stützt e4. Droht: e4 mit breitem Zentrum. }
+5... axb5 { Du holst den Bauern zurück, bevor Weiß fertig ist. [%hint Schlag auf b5.] }
+6. e4 { Weiß baut mit f3 im Rücken ein festes Zentrum. Droht: e5 gegen den Sf6. [%cal Re4e5] }
+6... Qa5+ { Schach: Weiß muss blocken, du gewinnst Zeit und deckst b5. [%cal Gd8a5] [%hint Gib Schach mit der Dame.] }
+7. Bd2 { Weiß blockt und greift deine Dame an. Droht: Lxa5. [%cal Rd2a5] }
+7... b4 { Dein Bauer deckt die Dame und nimmt dem weißen Springer das Feld c3. [%cal Gb4c3] [%hint Schieb den b-Bauern weiter.] }
+8. Na3 { Das Feld c3 ist versperrt, darum geht der Springer über a3 nach c4. Dort greift er deine Dame an. [%cal Ra3c4] }
+8... d6 { Dein Läufer c8 kommt raus. [%hint Öffne die Diagonale.] }
+( 8... bxa3?? { 9.Lxa5 gewinnt deine Dame! Der Bauer b4 hat sie vor dem Ld2 geschützt. [%cal Rd2a5] } )
+9. Nc4 { Der Springer greift deine Dame an. Droht: Sxa5. [%cal Rc4a5] }
+9... Qd8 { Die Dame zieht zurück und behält ...e6 und ...g6. [%hint Zieh die Dame zurück.] }
+( 9... Qb5?? { 10.Sxd6+ gewinnt die Dame: Nach 10...exd6 schlägt 11.Lxb5+ mit Schach. [%cal Rc4d6] } ) *

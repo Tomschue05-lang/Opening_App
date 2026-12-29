@@ -1,11 +1,21 @@
 [Event "Budapest Gambit: 4.e3 Sxe5 5.Sh3"]
 [Result "*"]
 
-1. d4 Nf6 { Du antwortest auf 1.d4 mit dem Springer. [%hint Der Königsspringer kommt ins Spiel.] }
-2. c4 e5 { Das Budapester Gambit: du opferst den e-Bauern für schnelle Entwicklung. [%cal Ge7e5] [%hint Greif das Zentrum mit dem e-Bauern an.] }
-3. dxe5 Ng4 { Der Springer greift e5 an und zielt auf f2. [%cal Gg4e5,Gg4f2] [%hint Weich mit dem Springer aus.] }
-4. e3 Nxe5 { Du holst den Bauern sofort zurück. [%hint Gewinn einen Bauern.] }
-5. Nh3 Bb4+ { Schach: der Läufer geht zurück. [%cal Gf8b4] [%hint Schach mit dem Läufer gewinnt Zeit.] }
-6. Bd2 Bxd2+ { Du tauschst den Läufer. [%hint Schlag zurück.] }
-7. Qxd2 d6 { Der d-Bauer deckt e5. [%hint Stütze das Zentrum solide.] }
-8. Nf4 O-O { Rochade. [%hint Sichere den König und aktiviere den Turm.] } *
+1. d4 { Weiß besetzt das Zentrum und bereitet c4 vor. }
+1... Nf6 { Du antwortest auf 1.d4 mit dem Springer. [%hint Der Königsspringer kommt ins Spiel.] }
+2. c4 { Weiß nimmt Raum und kontrolliert d5. }
+2... e5 { Das Budapester Gambit: du opferst den e-Bauern für schnelle Entwicklung. [%cal Ge7e5] [%hint Greif das Zentrum mit dem e-Bauern an.] }
+3. dxe5 { Weiß nimmt den Bauern und greift den Springer an. Droht: exf6. [%cal Re5f6] }
+3... Ng4 { Der Springer greift e5 an und zielt auf f2. [%cal Gg4e5,Gg4f2] [%hint Weich mit dem Springer aus.] }
+4. e3 { Weiß öffnet der Dame die Diagonale. Droht: Dxg4. [%cal Rd1g4] }
+4... Nxe5 { Du holst den Bauern sofort zurück. [%hint Gewinn einen Bauern.] }
+5. Nh3 { Der Springer geht nach f4, damit er später auf d5 landet. }
+5... Bb4+ { Schach! Weiß muss blocken, und nach Ld2 tauschst du die Läufer. [%cal Gb4d2] [%hint Schach mit dem Läufer gewinnt Zeit.] }
+6. Bd2 { Weiß blockt und greift deinen Läufer an. Droht: Lxb4. [%cal Rd2b4] }
+6... Bxd2+ { Du tauschst den Läufer. [%hint Tausch den angegriffenen Läufer ab.] }
+7. Qxd2 { Weiß nimmt zurück. Der dunkelfeldrige Läufer ist weg, das hilft dir auf e5. }
+7... d6 { Der d-Bauer deckt e5. [%hint Stütze das Zentrum solide.] }
+( 7... Nxc4?? { Der Bauer ist gedeckt: 8.Lxc4 gewinnt den Springer. } )
+8. Nf4 { Der Springer schaut nach d5 und h5. }
+8... O-O { Dein König ist sicher, der Turm kommt ins Spiel. [%hint Sichere den König und aktiviere den Turm.] }
+( 8... Nxc4?? { Der Bauer ist gedeckt: 9.Lxc4 gewinnt den Springer. } ) *

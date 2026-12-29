@@ -1,0 +1,26 @@
+[Event "Spanisch: Moderner Steinitz 4...d6"]
+[Result "*"]
+
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit einem Bauern.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nf3 { Du greifst e5 an. Schwarz muss sich schon im zweiten Zug kümmern. [%cal Gf3e5] [%hint Greif den Bauern e5 mit einer Figur an.] }
+2... Nc6 { Dieser Springer ist der einzige Verteidiger von e5. Merk ihn dir. [%cal Rc6e5] }
+3. Bb5 { Du nimmst den einzigen Verteidiger von e5 aufs Korn. [%cal Gb5c6,Gf3e5] [%hint Wer deckt e5? Greif genau diese Figur an.] }
+3... a6 { Schwarz fragt den Läufer, denn der Bauer e5 ist noch nicht verloren: Nach Lxc6 und Sxe5 holt ...Dd4 ihn zurück. [%cal Ra6b5] }
+4. Ba4 { Du wartest, bis e4 gedeckt ist. Dann droht Lxc6 mit Sxe5 wirklich. [%cal Ga4c6,Gf3e5] [%hint Halte den Druck auf den Sc6 aufrecht.] }
+4... d6 { e5 steht fest, aber der Sc6 ist jetzt gefesselt. [%cal Rd6e5,Ga4e8] }
+5. c3 { Zwei Gründe: c3 stützt d4, und der Läufer kann nach c2. [%cal Gc3d4,Ga4c2] [%hint Bereite d4 vor und gib dem Läufer einen Fluchtweg.] }
+( 5. d4 { Spielbar, aber mit Falle: Nach 5...b5 6.Lb3 Sxd4 7.Sxd4 exd4 verliert 8.Dxd4? wegen 8...c5 und ...c4 den Läufer. [%cal Gd2d4] } )
+5... Bd7 { Schwarz löst die Fesselung. }
+6. d4 { Schwarz steht passiv, also nimmst du dir die Mitte. [%cal Gd4e5] [%hint Alles ist vorbereitet. Welcher Stoß war der Plan?] }
+6... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+7. O-O { e4 darf hängen: 7...Sxe4 8.Te1 öffnet die e-Linie gegen den König. [%cal Gf1e1] [%hint Lass e4 stehen und denk an deinen König.] }
+7... Be7 { Schwarz schließt die e-Linie, jetzt hängt e4 wirklich. [%cal Rf6e4] }
+8. Re1 { Der Turm deckt e4 und macht dem Springer f1 frei. [%cal Ge1e4] [%hint Jetzt hängt e4 wirklich. Welche Figur kann ihn decken?] }
+8... O-O { Schwarz rochiert. }
+9. Nbd2 { Der Springer startet seine Reise: d2, f1, g3. [%cal Gd2f1] [%csl Gg3] [%hint Dein letzter Springer schläft noch. Wohin führt sein Weg?] }
+9... Re8 { Der Turm zielt durch e5 hindurch auf e4. [%cal Re8e4] }
+10. Nf1 { e4 deckt der Turm, der Springer zieht weiter. [%cal Gf1g3] [%hint Setz die Springerreise fort.] }
+10... h6 { Schwarz nimmt dir g5. [%csl Rg5] }
+11. Ng3 { Angekommen: Der Springer deckt e4 und schaut nach f5. [%cal Gg3e4,Gg3f5] [%hint Bring den Springer an sein Ziel.] }
+*

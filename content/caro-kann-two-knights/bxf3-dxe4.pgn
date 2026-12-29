@@ -1,0 +1,23 @@
+[Event "Two Knights: 3...Lg4 4.h3 Lxf3 5.Dxf3 dxe4 6.Sxe4 Sd7 7.d4 Sgf6 8.Ld3 Sxe4"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. Nf3 { Du entwickelst dich zuerst, d4 kann warten. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. Nc3 { Zweispringer-Angriff: Du deckst e4 und schaust auf d5. [%cal Gc3e4,Gc3d5] [%hint Deck e4 mit dem Springer.] }
+3... Bg4 { Schwarz fesselt den Springer. [%cal Rg4f3] }
+4. h3 { Du fragst den Läufer sofort. [%cal Gh3g4] [%hint Frag den Läufer.] }
+4... Bxf3 { Schwarz gibt das Läuferpaar. [%cal Rd5e4] }
+5. Qxf3 { Deine Dame steht aktiv. [%cal Gf3f7] [%hint Nimm mit der Dame.] }
+5... dxe4 { Schwarz tauscht. [%cal Rb8d7] }
+6. Nxe4 { Du nimmst zurück. [%cal Ge4d6] [%hint Nimm mit dem Springer.] }
+6... Nd7 { Schwarz bereitet ...Sgf6 vor. [%cal Rg8f6] }
+7. d4 { Du besetzt die Mitte. [%cal Gd4e5] [%hint Besetz die Mitte.] }
+7... Ngf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+8. Bd3 { Du deckst e4. [%cal Gd3e4] [%hint Entwickle den Läufer.] }
+8... Nxe4 { Schwarz vereinfacht. [%cal Rd7f6] }
+9. Qxe4 { Deine Dame steht in der Mitte. [%cal Ge4b7] [%hint Nimm mit der Dame.] }
+9... e6 { Schwarz öffnet den Läufer f8. [%cal Rd7f6] }
+10. O-O { Du hast Läuferpaar und Raum. [%cal Gf1e1,Gc2c3] [%hint Rochiere.] }
+*

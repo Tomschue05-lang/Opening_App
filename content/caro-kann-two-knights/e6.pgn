@@ -1,0 +1,19 @@
+[Event "Two Knights: 2...d5 3.Sc3 e6 4.d4 Sf6 5.e5 Sfd7 6.Se2 c5 7.c3 Sc6"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. Nf3 { Du entwickelst dich zuerst, d4 kann warten. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. Nc3 { Zweispringer-Angriff: Du deckst e4 und schaust auf d5. [%cal Gc3e4,Gc3d5] [%hint Deck e4 mit dem Springer.] }
+3... e6 { Schwarz spielt Französisch mit einem Zug weniger. [%cal Re6d5] }
+4. d4 { Du besetzt die Mitte. [%cal Gd4e5] [%hint Besetz die Mitte.] }
+4... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+5. e5 { Du jagst den Springer. [%cal Ge5f6] [%hint Stoß vor.] }
+5... Nfd7 { Der Springer zieht zurück. [%cal Rc6c5] }
+6. Ne2 { Du machst c3 für den Bauern frei. [%cal Gc2c3] [%hint Bereite c3 vor.] }
+6... c5 { Schwarz braucht dafür zwei Züge. [%cal Rc5d4] }
+7. c3 { Du stützt d4. [%cal Gc3d4] [%hint Stütz d4.] }
+7... Nc6 { Schwarz greift d4 an. [%cal Rc6d4] }
+8. a3 { Du bereitest b4 vor. [%cal Gb2b4] [%hint Nimm dem Springer b4.] }
+*

@@ -1,0 +1,63 @@
+/* Raster von Opening-Seite und Lernseite: links, Brett, rechts. Beide Seiten nutzen es unverändert, damit das Brett beim
+   Wechsel stehen bleibt. .lesson-stage ist direktes Kind von .band. Über dem Brett bleibt immer --lesson-top frei (Zugkette). */
+.main > .band:has(> .lesson-stage) {
+  max-width: none;
+  padding: 0;
+}
+.lesson-stage {
+  --lesson-top: 3.25rem;
+  --lesson-gap: clamp(var(--s-4), 2.4vw, var(--s-7));
+}
+.lesson-board {
+  position: relative;
+  width: var(--lesson-size);
+  padding-top: var(--lesson-top);
+}
+@media (min-width: 1024px) {
+  .main > .band:has(> .lesson-stage) {
+    height: 100%;
+    container-type: size;
+  }
+  .lesson-stage {
+    --lesson-size: max(18rem, min(100cqh - var(--lesson-top) - var(--s-4), 100cqw - 34rem - 4 * var(--lesson-gap)));
+    height: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--lesson-size) minmax(0, 1fr);
+    gap: var(--lesson-gap);
+    padding: 0 var(--lesson-gap);
+  }
+  .lesson-left,
+  .lesson-right {
+    height: calc(var(--lesson-top) + var(--lesson-size));
+    padding-top: var(--lesson-top);
+  }
+  .lesson-left > * {
+    max-width: 22rem;
+  }
+  .lesson-right > * {
+    max-width: 27rem;
+  }
+}
+/* Schmal: erst der Satz, dann das Brett, darunter die Liste */
+@media (max-width: 1023px) {
+  .lesson-stage {
+    --lesson-size: min(100vw, 100dvh - 20rem, 40rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .lesson-left,
+  .lesson-right {
+    width: 100%;
+    padding: var(--s-3) var(--s-4);
+  }
+  .lesson-right {
+    order: 1;
+  }
+  .lesson-board {
+    order: 2;
+  }
+  .lesson-left {
+    order: 3;
+  }
+}

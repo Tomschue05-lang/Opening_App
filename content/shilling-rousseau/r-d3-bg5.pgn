@@ -1,0 +1,21 @@
+[Event "Shilling and Rousseau: 5.Lg5 Lc5 6.0-0 d6 7.Sc3 Sa5 8.Lxf6"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Rf1c4] }
+1... e5 { Du hältst dagegen. [%cal Gf8c5] [%hint Besetz ebenfalls die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Deck den Bauern e5.] }
+3. Bc4 { Weiß zielt auf f7. [%cal Rc4f7] }
+3... f5 { Rousseau: Du greifst e4 sofort an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+4. d3 { Weiß deckt e4. [%cal Rd3e4] }
+4... Nf6 { Du greifst e4 noch einmal an. [%cal Gf6e4] [%hint Entwickle den Springer.] }
+5. Bg5 { Weiß fesselt den Springer. [%cal Rg5f6] }
+5... Bc5 { Der Läufer zielt auf f2. [%cal Gc5f2] [%hint Ziel auf f2.] }
+6. O-O { Weiß rochiert. [%cal Rf3g5] }
+6... d6 { Du deckst e5. [%cal Gd6e5] [%hint Deck e5.] }
+7. Nc3 { Weiß will Sd5. [%cal Rc3d5] }
+7... Na5 { Du jagst den Läufer, damit du rochieren kannst. [%cal Ga5c4] [%hint Greif den Läufer an.] }
+( 7... h6? { Nach Lxf6 bleibt dein König in der Mitte stecken. [%cal Rg5f6] } )
+8. Bxf6 { Weiß tauscht. [%cal Rf6d8] }
+8... Qxf6 { Deine Dame steht hinter dem f-Bauern. [%cal Gf5f4,Ga5c4] [%hint Nimm mit der Dame.] }
+*

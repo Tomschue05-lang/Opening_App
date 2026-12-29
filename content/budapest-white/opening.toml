@@ -64,7 +64,7 @@ quiz = "Welcher Bauer greift den Läufer auf d6 an? [%cal Gc4c5]"
 [variations.summary]
 why = "Ohne das Schach auf b4 fehlt Schwarz das Gegenspiel für den Bauern."
 my_ideas = ["Sf3 und e3, dann rochieren [%cal Gg1f3,Ge2e3]", "c5 vertreibt den Ld6 [%cal Gc4c5]", "Der Lb2 drückt auf g7 [%cal Gb2g7]"]
-opponent_ideas = ["...a5 greift deine Bauern an [%cal Ra7a5]", "...0-0 und ...Te8 [%cal Re8g8]"]
+opponent_ideas = ["...a5 greift deine Bauern an [%cal Ra7a5]", "...0-0 bringt den König in Sicherheit [%cal Re8g8]"]
 continuation = "8...0-0 9.Sf3 a5 10.b5: Du hast einen gesunden Bauern mehr."
 
 [[variations]]

@@ -1,0 +1,20 @@
+[Event "Grob Opening: 1...Sf6 2.g5 Se4 3.d3 Sxg5"]
+[Result "*"]
+
+1. g4 { Der Grob: frech und riskant. Du machst g2 für den Läufer frei. [%cal Gf1g2] [%hint Rück den g-Bauern zwei Felder vor.] }
+1... Nf6 { Schwarz greift g4 an. [%cal Rf6g4] }
+2. g5 { Du jagst den Springer sofort. [%cal Gg5f6] [%hint Greif den Springer mit dem g-Bauern an.] }
+2... Ne4 { Der Springer springt in deine Hälfte. [%cal Re4g5] }
+3. d3 { Du jagst ihn. [%cal Gd3e4] [%hint Greif den Springer mit dem d-Bauern an.] }
+( 3. Bg2? { Dann nimmt der Springer g5. [%cal Re4g5] } )
+3... Nxg5 { Schwarz nimmt den Bauern und verliert die Figur. [%cal Rh7h6] }
+4. Bxg5 { Du nimmst den Springer. [%cal Gg5e7] [%hint Nimm den Springer.] }
+4... h6 { Schwarz jagt den Läufer. [%cal Rh6g5] }
+5. Bd2 { Du gehst mit einer Figur mehr zurück. [%cal Gd2c3] [%hint Zieh den Läufer zurück.] }
+5... d5 { Schwarz nimmt die Mitte. [%cal Re7e5] }
+6. e4 { Du greifst d5 an. [%cal Ge4d5] [%hint Greif d5 mit dem e-Bauern an.] }
+6... e5 { Schwarz stützt sich in der Mitte ab. [%cal Rd5e4] }
+7. Bg2 { Du deckst e4. [%cal Gg2e4] [%hint Deck e4 mit dem Läufer.] }
+7... d4 { Schwarz schließt die Mitte. [%cal Rc7c5] }
+8. Qf3 { Du bereitest die lange Rochade vor. [%cal Gf3f7] [%hint Aktivier die Dame.] }
+*

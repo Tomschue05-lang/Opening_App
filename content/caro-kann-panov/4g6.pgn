@@ -1,0 +1,19 @@
+[Event "Caro-Kann Panov Attack: 4...g6 5.cxd5 Sf6"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Nimm die zweite Hälfte der Mitte.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. exd5 { Du tauschst, um gleich mit c4 anzugreifen. [%cal Gd5c6] [%hint Tausch in der Mitte.] }
+3... cxd5 { Schwarz nimmt zurück, c6 ist wieder frei. [%cal Rb8c6] }
+4. c4 { Das ist der Panow-Angriff: Du greifst d5 sofort an. [%cal Gc4d5] [%hint Greif d5 mit einem Bauern an.] }
+4... g6 { Schwarz lässt d5 stehen. [%cal Rf8g7] }
+5. cxd5 { Du nimmst den Bauern. [%cal Gd5d6] [%hint Nimm auf d5.] }
+5... Nf6 { Schwarz will d5 zurückholen. [%cal Rf6d5] }
+6. Bb5+ { Das Schach zwingt eine Figur auf ein schlechtes Feld. [%cal Gb5e8] [%hint Gib Schach mit dem Läufer.] }
+6... Nbd7 { Der Springer verstellt. [%cal Rd7b6] }
+7. d6 { Du gibst den Bauern zurück und ruinierst seine Struktur. [%cal Gd6e7] [%hint Schieb den Bauern vor.] }
+7... exd6 { Schwarz hat nun einen schwachen Doppelbauern. [%cal Rf8g7] }
+8. Nf3 { Du entwickelst dich und rochierst gleich. [%cal Ge1g1] [%hint Entwickle den Königsspringer.] }
+*

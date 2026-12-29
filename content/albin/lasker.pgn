@@ -1,10 +1,22 @@
-[Event "Albin: Lasker-Falle 4.e3?"]
+[Event "Albin: lasker"]
 [Result "*"]
 
-1. d4 { } 1... d5 { [%hint Nimm Raum im Zentrum.] }
-2. c4 { } 2... e5 { [%hint Greif das Zentrum mit dem e-Bauern an.] }
-3. dxe5 { } 3... d4 { [%hint Dränge mit dem d-Bauern nach vorn.] }
-4. e3 { } 4... Bb4+ { Schach: Weiß muss den Läufer stellen. [%cal Gf8b4] [%hint Schach mit dem Läufer gewinnt Zeit.] }
-5. Bd2 { } 5... dxe3 { Du öffnest die Diagonale gegen f2. [%cal Gd4e3] [%hint Tausche Bauern und öffne die d-Linie.] }
-6. Bxb4 { } 6... exf2+ { Die Falle: Läufer genommen, doch jetzt schlägt dein Bauer mit Schach. [%cal Ge3f2] [%hint Ein Bauerntausch öffnet das Spiel.] }
-7. Ke2 { } 7... fxg1=N+ { Umwandlung mit Schach und Springergabel. [%cal Gf2g1] [%hint Schlag den Springer mit dem Bauern.] } *
+1. d4 { Weiß besetzt die Mitte. Droht: e4 mit zwei Bauern im Zentrum. [%cal Re2e4] }
+1... d5 { Du hältst Weiß davon ab, mit e4 das ganze Zentrum zu nehmen, und öffnest dem Lc8 den Weg. [%hint Nimm Raum im Zentrum.] }
+2. c4 { Damengambit: Weiß greift d5 an. Droht: cxd5. [%cal Rc4d5] }
+2... e5 { Gegenschlag statt Verteidigung: Du opferst einen Bauern. Droht: exd4. [%cal Ge5d4] [%hint Greif das Zentrum mit dem e-Bauern an.] }
+3. dxe5 { Weiß nimmt den angebotenen Bauern. Jetzt droht cxd5, dann hätte Weiß einfach einen Bauern mehr. }
+3... d4 { Der Keil: d4 nimmt Weiß die Felder c3 und e3. [%cal Gd4c3,Gd4e3] [%hint Schlag nicht zurück, schieb deinen d-Bauern nach vorn.] }
+4. e3 { Der typische Fehler: Weiß will den Keil sofort loswerden. Droht: exd4. [%cal Re3d4] }
+4... Bb4+ { Schach! Der Läufer lockt eine Figur nach d2. [%cal Gb4e1] [%hint Gib Schach.] }
+( 4... dxe3? { 5.Dxd8+ nimmt dir die Rochade, und Weiß behält den Mehrbauern. Erst stört 4...Lb4+. [%cal Rd1d8] } )
+( 4... c5? { Weiß entwickelt mit 5.Sf3 und behält den Mehrbauern. Das Schach 4...Lb4+ stört ihn sofort. } )
+5. Bd2 { Weiß blockt und greift deinen Läufer an. Droht: Lxb4. [%cal Rd2b4] }
+5... dxe3 { Lass den Läufer hängen! Droht: ...exd2+. [%cal Ge3d2,Ge3f2] [%hint Lass b4 hängen und schlag zur Mitte.] }
+( 5... Bxd2+? { 6.Dxd2 entwickelt Weiß umsonst. Mit 5...dxe3 greifst du den Ld2 und f2 an. [%cal Rd1d2] } )
+( 5... Nc6? { Nach 6.Lxb4 Sxb4 7.exd4 hat Weiß d4 und zwei Mehrbauern. Schlag zuerst auf e3. } )
+6. Bxb4 { Weiß tappt in die berühmte Lasker-Falle. Der Läufer hängt nicht wirklich: Dein e-Bauer läuft durch. }
+6... exf2+ { Schach! Der König muss ziehen, denn Kxf2 verliert die Dame d1. [%cal Gf2e1] [%hint Schlag auf f2 mit Schach.] }
+7. Ke2 { Der einzige gute Zug: Nach Kxf2 ginge die Dame verloren, denn sie verliert ihre Deckung. }
+7... fxg1=N+ { Springer statt Dame, mit Schach! Nach Txg1 gewinnt ...Lg4+ die Dame, auf Ke1 folgt ...Dh4+. [%cal Gc8g4] [%hint Verwandle in die Figur, die Schach gibt.] }
+*

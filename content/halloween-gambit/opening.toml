@@ -1,0 +1,615 @@
+name = "Four Knights Game: Halloween Gambit"
+side = "white"
+description = "1.e4 e5 2.Sf3 Sc6 3.Sc3 Sf6 4.Sxe5: Du opferst einen Springer und jagst die anderen mit deinen Bauern."
+parent = "four-knights"
+stats_from = "1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Nxe5"
+position = "1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Nxe5"
+
+[[groups]]
+id = "a"
+name = "5...Sc6 6.d5 Se5"
+description = "Mit f4 und e5 jagst du beide Springer"
+
+[[groups]]
+id = "b"
+name = "5...Sc6 6.d5, andere Springerzüge"
+description = "6...Sb8, 6...Sb4, 6...Sa5 und 6...Se7"
+
+[[groups]]
+id = "c"
+name = "5...Sc6 6.d5 Lb4"
+description = "Schwarz gibt die Figur zurück"
+
+[[groups]]
+id = "d"
+name = "5...Sg6 7.Lc4 Lb4"
+description = "Df3 droht Matt auf f7"
+
+[[groups]]
+id = "e"
+name = "5...Sg6 7.Lc4 d5 und c6"
+description = "Die stärkste Verteidigung"
+
+[[groups]]
+id = "f"
+name = "5...Sg6 7.Lc4, andere Züge"
+description = "7...d6, 7...Le7, 7...f6 und mehr"
+
+[[groups]]
+id = "g"
+name = "5...Sg6, andere sechste Züge"
+description = "6...De7 und Springer, die hängen"
+
+[[groups]]
+id = "h"
+name = "Andere fünfte Züge"
+description = "Schwarz gibt die Figur zurück"
+
+[[groups]]
+id = "i"
+name = "Schwarz nimmt nicht"
+description = "Du behältst einen Mehrbauern"
+
+[[variations]]
+id = "sc6-se5-f4"
+file = "sc6-se5-f4.pgn"
+group = "a"
+title = "7...Sg6 8.e5 Sg8 9.d6"
+intro = "Alle schwarzen Figuren stehen auf der Grundreihe."
+[variations.summary]
+why = "Der Bauer d6 lähmt Läufer und Dame."
+my_ideas = ["Sb5 zielt auf c7 [%cal Gc3b5]", "h4 jagt den Springer [%cal Gh2h4]", "Le3 entwickelt sich [%cal Gc1e3]"]
+opponent_ideas = ["...cxd6 befreit sich [%cal Rc7d6]"]
+continuation = "9...cxd6 10.exd6: Schwarz steht minimal besser."
+
+[[variations]]
+id = "sc6-se5-sg6-c"
+file = "sc6-se5-sg6-c.pgn"
+group = "a"
+title = "7...Sg6 8.e5 Sg8 9.d6 Lxd6 10.exd6"
+intro = "Die Figur ist zurück, der Bauer d6 bleibt lästig."
+[variations.summary]
+why = "Schwarz fehlt der Läufer der dunklen Felder."
+my_ideas = ["dxc7 greift die Dame an [%cal Gd6c7]", "Sb5 stützt c7 [%cal Gc3b5]", "De2+ gibt Schach [%cal Gd1e2]"]
+opponent_ideas = ["...cxd6 holt den Bauern [%cal Rc7d6]"]
+continuation = "10...cxd6 11.Sb5: Du stehst auf Gewinn."
+
+[[variations]]
+id = "sc6-se5-sc6"
+file = "sc6-se5-sc6.pgn"
+group = "a"
+title = "7...Sc6"
+intro = "Die Figur ist zurück und du hast Raum."
+[variations.summary]
+why = "Alle deine Figuren haben freie Bahn."
+my_ideas = ["cxd7+ gibt Schach [%cal Gc6d7]", "e5 jagt den Springer [%cal Ge4e5]", "Ld3 plant 0-0 [%cal Gf1d3]"]
+opponent_ideas = ["...dxc6 holt die Figur [%cal Rd7c6]"]
+continuation = "8...dxc6 9.Dxd8+: Du stehst besser."
+
+[[variations]]
+id = "sc6-se5-lb4"
+file = "sc6-se5-lb4.pgn"
+group = "a"
+title = "7...Lb4"
+intro = "Die Figur ist zurück, deine Mitte ist riesig."
+[variations.summary]
+why = "Der Springer f6 hängt."
+my_ideas = ["exf6 nimmt den Springer [%cal Ge5f6]", "Ld3 deckt e4 [%cal Gf1d3]", "Dd4 greift b4 und g7 an [%cal Gd1d4]"]
+opponent_ideas = ["...Sxe4 greift c3 an [%cal Rf6e4]"]
+continuation = "8...Sxe4 9.Dd4: Du stehst besser."
+
+[[variations]]
+id = "sc6-se5-sf3"
+file = "sc6-se5-sf3.pgn"
+group = "a"
+title = "7...Seg4"
+intro = "Der Springer g4 geht verloren."
+[variations.summary]
+why = "Danach ist das Material gleich, du hast Raum."
+my_ideas = ["hxg4 nimmt den Springer [%cal Gh3g4]", "e5 jagt den Springer [%cal Ge4e5]", "Df3 plant 0-0-0 [%cal Gd1f3]"]
+opponent_ideas = ["...Sxd5 nimmt einen Bauern [%cal Rf6d5]"]
+continuation = "8...Sxd5 9.hxg4: ausgeglichen."
+
+[[variations]]
+id = "sc6-se5-d6"
+file = "sc6-se5-d6.pgn"
+group = "a"
+title = "7...d6"
+intro = "Die Figur ist zurück, f6 ist angegriffen."
+[variations.summary]
+why = "Schwarz muss e5 zurückholen."
+my_ideas = ["exf6 nimmt den Springer [%cal Ge5f6]", "Lb5+ stört Schwarz [%cal Gf1b5]", "Lg5 fesselt den Springer [%cal Gc1g5]"]
+opponent_ideas = ["...dxe5 holt den Bauern [%cal Rd6e5]"]
+continuation = "8...dxe5 9.Df3: Du stehst minimal besser."
+
+[[variations]]
+id = "sc6-sb8"
+file = "sc6-sb8.pgn"
+group = "b"
+title = "6...Sb8 7.e5 Sg8"
+intro = "Schwarz hat keine einzige Figur entwickelt."
+[variations.summary]
+why = "Dein Bauer d6 sperrt den Läufer f8 ein."
+my_ideas = ["Sb5 zielt auf c7 [%cal Gc3b5]", "Lc4 greift f7 an [%cal Gf1c4]", "Lf4 stützt e5 [%cal Gc1f4]"]
+opponent_ideas = ["...cxd6 befreit sich [%cal Rc7d6]"]
+continuation = "8...Sc6 9.Sb5: Du stehst klar besser."
+
+[[variations]]
+id = "sc6-sb8-de7"
+file = "sc6-sb8-de7.pgn"
+group = "b"
+title = "6...Sb8 7.e5 De7"
+intro = "Du nimmst gleich f6 oder jagst weiter."
+[variations.summary]
+why = "Die Dame e7 sperrt den Läufer f8 ein."
+my_ideas = ["exf6 nimmt den Springer [%cal Ge5f6]", "Lg5 fesselt den Springer [%cal Gc1g5]", "d6 greift die Dame an [%cal Gd5d6]"]
+opponent_ideas = ["...Sg8 rettet den Springer [%cal Rf6g8]"]
+continuation = "8...Sg8 9.Sb5: Du stehst etwas besser."
+
+[[variations]]
+id = "sc6-sb4"
+file = "sc6-sb4.pgn"
+group = "b"
+title = "6...Sb4 7.a3 Sa6"
+intro = "Zwei Springer stehen schlecht."
+[variations.summary]
+why = "Der auf f6 hat kaum Felder."
+my_ideas = ["exf6 nimmt den Springer [%cal Ge5f6]", "Lxa6 schwächt die Bauern [%cal Gf1a6]", "f4 stützt e5 [%cal Gf2f4]"]
+opponent_ideas = ["...De7 fesselt e5 [%cal Rd8e7]"]
+continuation = "8...De7 9.Lxa6: Du stehst minimal besser."
+
+[[variations]]
+id = "sc6-sb4-sxd5"
+file = "sc6-sb4-sxd5.pgn"
+group = "b"
+title = "6...Sb4 7.a3 Sbxd5"
+intro = "Die Figur ist zurück, du hast mehr Raum."
+[variations.summary]
+why = "Schwarz ist kaum entwickelt."
+my_ideas = ["De2+ stört die Rochade [%cal Gd1e2]", "Df3 deckt d5 [%cal Gd1f3]", "Lc4 stützt d5 [%cal Gf1c4]"]
+opponent_ideas = ["...Lc5 entwickelt sich [%cal Rf8c5]"]
+continuation = "8...Lc5 9.De2+: Du stehst etwas besser."
+
+[[variations]]
+id = "sc6-lb4"
+file = "sc6-lb4.pgn"
+group = "c"
+title = "6...Lb4 7.dxc6 De7"
+intro = "Die Figur ist zurück, e4 ist gedeckt."
+[variations.summary]
+why = "Du bist bereit zur Rochade."
+my_ideas = ["0-0 sichert den König [%cal Ge1g1]", "cxd7+ gibt Schach [%cal Gc6d7]", "De2 deckt e4 [%cal Gd1e2]"]
+opponent_ideas = ["...Lxc3+ schwächt die Bauern [%cal Rb4c3]"]
+continuation = "8...Sxe4 9.0-0: ausgeglichen."
+
+[[variations]]
+id = "sc6-lb4-sxe4"
+file = "sc6-lb4-sxe4.pgn"
+group = "c"
+title = "6...Lb4 7.dxc6 Sxe4"
+intro = "Deine Dame greift drei Dinge an."
+[variations.summary]
+why = "Schwarz hat aktive Figuren, bleib wachsam."
+my_ideas = ["Dxg7 greift h8 an [%cal Gd4g7]", "Dxe4+ nimmt mit Schach [%cal Gd4e4]", "a3 fragt den Läufer [%cal Ga2a3]"]
+opponent_ideas = ["...De7 deckt alles [%cal Rd8e7]"]
+continuation = "8...De7 9.Le3: Schwarz steht minimal besser."
+
+[[variations]]
+id = "sc6-lb4-dxc6"
+file = "sc6-lb4-dxc6.pgn"
+group = "c"
+title = "6...Lb4 7.dxc6 dxc6"
+intro = "Schwarz verliert die Rochade."
+[variations.summary]
+why = "Im Endspiel hast du die gesündere Bauernmehrheit."
+my_ideas = ["f3 stützt e4 [%cal Gf2f3]", "Ld2 löst die Fesselung [%cal Gc1d2]", "Lf4 greift c7 an [%cal Gc1f4]"]
+opponent_ideas = ["...Kxd8 holt die Dame [%cal Re8d8]"]
+continuation = "8...Kxd8 9.Ld2: Du stehst etwas besser."
+
+[[variations]]
+id = "sc6-lb4-bxc6"
+file = "sc6-lb4-bxc6.pgn"
+group = "c"
+title = "6...Lb4 7.dxc6 bxc6"
+intro = "Die Figur ist zurück, du rochierst gleich."
+[variations.summary]
+why = "Die schwarzen c-Bauern sind schwach."
+my_ideas = ["0-0 sichert den König [%cal Ge1g1]", "e5 jagt den Springer [%cal Ge4e5]", "Lg5 fesselt den Springer [%cal Gc1g5]"]
+opponent_ideas = ["...d5 greift e4 an [%cal Rd7d5]"]
+continuation = "8...d5 9.Ld2: ausgeglichen."
+
+[[variations]]
+id = "sc6-sa5"
+file = "sc6-sa5.pgn"
+group = "b"
+title = "6...Sa5"
+intro = "Du hast die Figur und den Angriff."
+[variations.summary]
+why = "Der Springer a5 steht am Rand."
+my_ideas = ["fxg7 greift den Turm an [%cal Gf6g7]", "Dg4 greift g7 an [%cal Gd1g4]", "Ld2 löst die Fesselung [%cal Gc1d2]"]
+opponent_ideas = ["...Lxc3+ schwächt die Bauern [%cal Rb4c3]"]
+continuation = "8...Lxc3+ 9.bxc3: Du stehst besser."
+
+[[variations]]
+id = "sc6-se7"
+file = "sc6-se7.pgn"
+group = "b"
+title = "6...Se7 7.e5 Sfg8"
+intro = "Schwarz erstickt fast."
+[variations.summary]
+why = "Der Springer e7 ist angegriffen."
+my_ideas = ["dxe7 nimmt den Springer [%cal Gd6e7]", "Sb5 zielt auf c7 [%cal Gc3b5]", "Lc4 greift f7 an [%cal Gf1c4]"]
+opponent_ideas = ["...Sf5 rettet den Springer [%cal Re7f5]"]
+continuation = "8...Sf5 9.Dd3: Du stehst besser."
+
+[[variations]]
+id = "sc6-se7-sg8"
+file = "sc6-se7-sg8.pgn"
+group = "b"
+title = "6...Se7 7.e5 Sg4"
+intro = "Du hast die Figur zurück und zwei starke Bauern."
+[variations.summary]
+why = "Schwarz steht noch auf der Grundreihe."
+my_ideas = ["Lg5 fesselt den Springer [%cal Gc1g5]", "d6 greift e7 an [%cal Gd5d6]", "Lc4 stützt d5 [%cal Gf1c4]"]
+opponent_ideas = ["...Sg6 greift e5 an [%cal Re7g6]"]
+continuation = "8...Sg6 9.Le3: Du stehst auf Gewinn."
+
+[[variations]]
+id = "sg6-lb4"
+file = "sg6-lb4.pgn"
+group = "d"
+title = "7...Lb4 8.Df3 f6"
+intro = "Du bist rochiert und öffnest den König."
+[variations.summary]
+why = "Für die Figur hast du Tempo und Raum."
+my_ideas = ["exf6 öffnet die e-Linie [%cal Ge5f6]", "Te1 zielt auf e8 [%cal Gf1e1]", "Se4 zielt auf d6 [%cal Gc3e4]"]
+opponent_ideas = ["...Lxc3 tauscht den Springer [%cal Rb4c3]"]
+continuation = "9...Lxc3 10.bxc3: Schwarz steht minimal besser."
+
+[[variations]]
+id = "sg6-lb4-de7"
+file = "sg6-lb4-de7.pgn"
+group = "d"
+title = "7...Lb4 8.Df3 Lxc3+"
+intro = "Dein h-Bauer jagt den Springer g6."
+[variations.summary]
+why = "Die Dame e7 muss f7 hüten."
+my_ideas = ["h5 jagt den Springer [%cal Gh4h5]", "0-0 sichert den König [%cal Ge1g1]", "Lg5 greift die Dame an [%cal Gc1g5]"]
+opponent_ideas = ["...h5 stoppt deinen Bauern [%cal Rh7h5]"]
+continuation = "10...h5 11.Kf1: Schwarz steht minimal besser."
+
+[[variations]]
+id = "sg6-d5-sh6"
+file = "sg6-d5-sh6.pgn"
+group = "e"
+title = "7...d5 8.Lxd5 Sh6"
+intro = "Du hast zwei Bauern und Läufer für den Springer."
+[variations.summary]
+why = "f7 ist sein schwacher Punkt."
+my_ideas = ["Lxf7+ zerstört die Rochade [%cal Gd5f7]", "Df3 greift f7 an [%cal Gd1f3]", "0-0 sichert den König [%cal Ge1g1]"]
+opponent_ideas = ["...gxh6 holt die Figur [%cal Rg7h6]"]
+continuation = "9...c6 10.Lb3: Schwarz steht minimal besser."
+
+[[variations]]
+id = "sg6-lb4-sh6"
+file = "sg6-lb4-sh6.pgn"
+group = "d"
+title = "7...Lb4 8.Df3 Sh6"
+intro = "f7 hat keinen Schutz mehr."
+[variations.summary]
+why = "Das Material ist gleich, der Angriff läuft."
+my_ideas = ["Lxg7 greift den Turm an [%cal Gh6g7]", "Dxf7# droht Matt [%cal Gf3f7]", "0-0 sichert den König [%cal Ge1g1]"]
+opponent_ideas = ["...d5 verstellt den Läufer [%cal Rd7d5]"]
+continuation = "9...d5 10.Lxg7: Du stehst besser."
+
+[[variations]]
+id = "sg6-c6"
+file = "sg6-c6.pgn"
+group = "e"
+title = "7...c6 8.Df3"
+intro = "Du drohst Matt auf f7."
+[variations.summary]
+why = "Findet Schwarz ...d5, wird es schwer für dich."
+my_ideas = ["Dxf7# droht Matt [%cal Gf3f7]", "h4 jagt den Springer [%cal Gh2h4]", "0-0 sichert den König [%cal Ge1g1]"]
+opponent_ideas = ["...d5 greift den Läufer an [%cal Rd7d5]"]
+continuation = "8...d5 9.exd6: Schwarz steht besser."
+
+[[variations]]
+id = "sg6-c6-f6"
+file = "sg6-c6-f6.pgn"
+group = "e"
+title = "7...c6 8.Df3 f6 9.h4 d5 10.exd6"
+intro = "Der Bauer d6 stört, der König steht offen."
+[variations.summary]
+why = "h5 jagt gleich den Springer."
+my_ideas = ["h5 jagt den Springer [%cal Gh4h5]", "0-0 sichert den König [%cal Ge1g1]", "Se4 stützt d6 [%cal Gc3e4]"]
+opponent_ideas = ["...Lxd6 nimmt den Bauern [%cal Rf8d6]"]
+continuation = "10...Lxd6 11.h5: Schwarz steht minimal besser."
+
+[[variations]]
+id = "sg6-c6-d5"
+file = "sg6-c6-d5.pgn"
+group = "e"
+title = "7...c6 8.Df3 d5 9.exd6"
+intro = "Du hast zwei Bauern und Angriff auf f7."
+[variations.summary]
+why = "Schwarz steht hier trotzdem besser, bleib aktiv."
+my_ideas = ["Lxf7+ zerstört die Rochade [%cal Gc4f7]", "d7+ stört Schwarz [%cal Gd6d7]", "0-0 sichert den König [%cal Ge1g1]"]
+opponent_ideas = ["...Sf6 verstellt f7 [%cal Rg8f6]"]
+continuation = "9...Sf6 10.De2+: Schwarz steht besser."
+
+[[variations]]
+id = "sg6-d6"
+file = "sg6-d6.pgn"
+group = "f"
+title = "7...d6 8.Df3"
+intro = "Du drohst Matt auf f7."
+[variations.summary]
+why = "e5 bleibt dein stärkster Bauer."
+my_ideas = ["Dxf7# droht Matt [%cal Gf3f7]", "0-0 sichert den König [%cal Ge1g1]", "h4 jagt den Springer [%cal Gh2h4]"]
+opponent_ideas = ["...Dd7 deckt f7 [%cal Rd8d7]"]
+continuation = "8...Dd7 9.0-0: Schwarz steht besser."
+
+[[variations]]
+id = "sg6-d6-dd7"
+file = "sg6-d6-dd7.pgn"
+group = "f"
+title = "7...d6 8.Df3 Dd7 9.0-0"
+intro = "Du bist rochiert, der Turm kommt nach e1."
+[variations.summary]
+why = "Die Dame d7 steht dem Läufer c8 im Weg."
+my_ideas = ["Te1 zielt auf e8 [%cal Gf1e1]", "exd6 öffnet die e-Linie [%cal Ge5d6]", "Se4 zielt auf d6 [%cal Gc3e4]"]
+opponent_ideas = ["...Df5 will tauschen [%cal Rd7f5]"]
+continuation = "9...Df5 10.De3: Schwarz steht minimal besser."
+
+[[variations]]
+id = "sg6-d6-le6"
+file = "sg6-d6-le6.pgn"
+group = "f"
+title = "7...d6 8.Df3 Le6 9.Dxb7"
+intro = "Du hast zwei Bauern und Druck auf a8."
+[variations.summary]
+why = "Schwarz muss den Turm retten."
+my_ideas = ["Lb5+ stört Schwarz [%cal Gc4b5]", "Lxe6 schwächt die Bauern [%cal Gc4e6]", "d5 jagt den Läufer [%cal Gd4d5]"]
+opponent_ideas = ["...Tb8 jagt die Dame [%cal Ra8b8]"]
+continuation = "9...Tb8 10.Lb5+: ausgeglichen."
+
+[[variations]]
+id = "sg6-d5"
+file = "sg6-d5.pgn"
+group = "e"
+title = "7...d5 8.Lxd5 c6"
+intro = "Du hast zwei Bauern für die Figur."
+[variations.summary]
+why = "Schwarz steht besser: Halte Raum und Tempo."
+my_ideas = ["0-0 sichert den König [%cal Ge1g1]", "Df3 greift f7 an [%cal Gd1f3]", "h4 jagt den Springer [%cal Gh2h4]"]
+opponent_ideas = ["...Lb4 fesselt den Springer [%cal Rf8b4]"]
+continuation = "9...Lb4 10.0-0: Schwarz steht besser."
+
+[[variations]]
+id = "sg6-d5-le6"
+file = "sg6-d5-le6.pgn"
+group = "e"
+title = "7...d5 8.Lxd5 Le6"
+intro = "Drei Bauern sind gerechter Lohn für die Figur."
+[variations.summary]
+why = "Dazu hängt der Turm a8."
+my_ideas = ["Lxa8 nimmt den Turm [%cal Gb7a8]", "0-0 sichert den König [%cal Ge1g1]", "d5 jagt den Läufer [%cal Gd4d5]"]
+opponent_ideas = ["...Tb8 rettet den Turm [%cal Ra8b8]"]
+continuation = "9...Tb8 10.Lc6+: ausgeglichen."
+
+[[variations]]
+id = "sg6-le7"
+file = "sg6-le7.pgn"
+group = "f"
+title = "7...Le7"
+intro = "Du drohst Matt auf f7."
+[variations.summary]
+why = "Schwarz findet oft nicht die richtige Antwort."
+my_ideas = ["Dxf7# droht Matt [%cal Gf3f7]", "0-0 sichert den König [%cal Ge1g1]", "h4 jagt den Springer [%cal Gh2h4]"]
+opponent_ideas = ["...d5 greift den Läufer an [%cal Rd7d5]"]
+continuation = "8...d5 9.Lxd5: ausgeglichen."
+
+[[variations]]
+id = "sg6-f6"
+file = "sg6-f6.pgn"
+group = "f"
+title = "7...f6"
+intro = "Der schwarze König steht offen."
+[variations.summary]
+why = "Dein Läufer c4 verhindert die Rochade."
+my_ideas = ["exf6 öffnet die e-Linie [%cal Ge5f6]", "Te1 zielt auf e8 [%cal Gf1e1]", "Dh5 fesselt den Springer [%cal Gd1h5]"]
+opponent_ideas = ["...d6 greift e5 an [%cal Rd7d6]"]
+continuation = "8...d6 9.De2: Schwarz steht minimal besser."
+
+[[variations]]
+id = "sg6-sh6"
+file = "sg6-sh6.pgn"
+group = "f"
+title = "7...Sh6"
+intro = "Die Figur ist zurück oder der König offen."
+[variations.summary]
+why = "f7 bleibt das Ziel."
+my_ideas = ["Lxf7+ zerstört die Rochade [%cal Gc4f7]", "Df3 greift f7 an [%cal Gd1f3]", "0-0 sichert den König [%cal Ge1g1]"]
+opponent_ideas = ["...gxh6 holt die Figur [%cal Rg7h6]"]
+continuation = "8...gxh6 9.Df3: ausgeglichen."
+
+[[variations]]
+id = "sg6-b5"
+file = "sg6-b5.pgn"
+group = "f"
+title = "7...b5"
+intro = "Der König muss heraus."
+[variations.summary]
+why = "Df3+ greift König und Turm a8 an."
+my_ideas = ["Df3+ gabelt König und Turm [%cal Gd1f3]", "Lxg6 nimmt den Springer [%cal Gf7g6]", "0-0 sichert den König [%cal Ge1g1]"]
+opponent_ideas = ["...Kxf7 nimmt den Läufer [%cal Re8f7]"]
+continuation = "8...Kxf7 9.Df3+: Du stehst klar besser."
+
+[[variations]]
+id = "sg6-de7"
+file = "sg6-de7.pgn"
+group = "f"
+title = "7...De7"
+intro = "Du greifst Dame und c7 zugleich an."
+[variations.summary]
+why = "Die Dame muss zurück nach d8."
+my_ideas = ["Sxc7+ gabelt König und Turm [%cal Gd5c7]", "0-0 sichert den König [%cal Ge1g1]", "Df3 greift f7 an [%cal Gd1f3]"]
+opponent_ideas = ["...Dd8 deckt c7 [%cal Re7d8]"]
+continuation = "8...Dd8 9.Df3: ausgeglichen."
+
+[[variations]]
+id = "sg6-de7-6"
+file = "sg6-de7-6.pgn"
+group = "g"
+title = "6...De7"
+intro = "Die Dame e7 sperrt den Läufer f8 ein."
+[variations.summary]
+why = "h5 jagt gleich den Springer."
+my_ideas = ["h5 jagt den Springer [%cal Gh4h5]", "Sd5 greift die Dame an [%cal Gc3d5]", "Lg5 greift die Dame an [%cal Gc1g5]"]
+opponent_ideas = ["...h5 stoppt deinen Bauern [%cal Rh7h5]"]
+continuation = "8...h5 9.Lg5: Schwarz steht minimal besser."
+
+[[variations]]
+id = "sg6-sh5"
+file = "sg6-sh5.pgn"
+group = "g"
+title = "6...Sh5"
+intro = "Du hast die Figur zurück und einen Bauern mehr."
+[variations.summary]
+why = "Deine Mitte steht fest."
+my_ideas = ["Lxg6 schwächt die Bauern [%cal Gd3g6]", "Lg5 greift die Dame an [%cal Gc1g5]", "0-0 sichert den König [%cal Ge1g1]"]
+opponent_ideas = ["...c6 stützt d5 [%cal Rc7c6]"]
+continuation = "8...c6 9.g3: Du stehst auf Gewinn."
+
+[[variations]]
+id = "sg6-sg4"
+file = "sg6-sg4.pgn"
+group = "g"
+title = "6...Sg4"
+intro = "Du hast die Figur zurück und einen Bauern mehr."
+[variations.summary]
+why = "Schwarz ist nicht entwickelt."
+my_ideas = ["Ld3 greift g6 an [%cal Gf1d3]", "exd6 nimmt den Bauern [%cal Ge5d6]", "Lg5 greift die Dame an [%cal Gc1g5]"]
+opponent_ideas = ["...dxe5 holt den Bauern [%cal Rd6e5]"]
+continuation = "8...dxe5 9.dxe5: Du stehst klar besser."
+
+[[variations]]
+id = "sc4"
+file = "sc4.pgn"
+group = "h"
+title = "5...Sc4"
+intro = "Du hast Mehrbauer, Läuferpaar und Mitte."
+[variations.summary]
+why = "Schwarz hat nichts dafür."
+my_ideas = ["e5 jagt den Springer [%cal Ge4e5]", "La3 verhindert die Rochade [%cal Gc1a3]", "f3 stützt e4 [%cal Gf2f3]"]
+opponent_ideas = ["...0-0 sichert den König [%cal Re8g8]"]
+continuation = "8...0-0 9.f3: Du stehst auf Gewinn."
+
+[[variations]]
+id = "seg4"
+file = "seg4.pgn"
+group = "h"
+title = "5...Seg4"
+intro = "Das Material ist gleich, die Mitte gehört dir."
+[variations.summary]
+why = "Der Springer g4 wird zum Ziel."
+my_ideas = ["Lg5 stützt f6 [%cal Gc1g5]", "Sd5 greift die Dame an [%cal Gc3d5]", "h3 jagt den Springer [%cal Gh2h3]"]
+opponent_ideas = ["...Sxf6 holt den Bauern [%cal Rg4f6]"]
+continuation = "8...Sxf6 9.Lg5: Du stehst minimal besser."
+
+[[variations]]
+id = "lb4"
+file = "lb4.pgn"
+group = "h"
+title = "5...Lb4"
+intro = "Du greifst h8 an, der König steckt fest."
+[variations.summary]
+why = "Dein Bauer e5 nimmt f6."
+my_ideas = ["Dxh8+ nimmt den Turm [%cal Gg7h8]", "Ld3 greift e4 an [%cal Gf1d3]", "Lh6 verhindert die Rochade [%cal Gc1h6]"]
+opponent_ideas = ["...Tf8 rettet den Turm [%cal Rh8f8]"]
+continuation = "8...Tf8 9.Ld3: Du stehst klar besser."
+
+[[variations]]
+id = "ld6"
+file = "ld6.pgn"
+group = "h"
+title = "5...Ld6"
+intro = "Das Material ist gleich, du hast einen Raumvorteil."
+[variations.summary]
+why = "Deine Läufer haben freie Linien."
+my_ideas = ["0-0 sichert den König [%cal Ge1g1]", "De2 fesselt den Läufer [%cal Gd1e2]", "Lg5 fesselt den Springer [%cal Gc1g5]"]
+opponent_ideas = ["...Lxc3+ schwächt die Bauern [%cal Re5c3]"]
+continuation = "8...Lxc3+ 9.bxc3: ausgeglichen."
+
+[[variations]]
+id = "d6"
+file = "d6.pgn"
+group = "h"
+title = "5...d6"
+intro = "Der schwarze König steht in der Mitte."
+[variations.summary]
+why = "Du bist schneller entwickelt."
+my_ideas = ["Lxf7 nimmt den Bauern [%cal Gc4f7]", "Lg5 fesselt den Springer [%cal Gc1g5]", "Ld2 plant 0-0-0 [%cal Gc1d2]"]
+opponent_ideas = ["...Lb4 fesselt den Springer [%cal Rf8b4]"]
+continuation = "8...Lb4 9.Lxf7: Du stehst minimal besser."
+
+[[variations]]
+id = "sxe4"
+file = "sxe4.pgn"
+group = "h"
+title = "5...Sxe4"
+intro = "Das Material ist gleich, du hast Raum."
+[variations.summary]
+why = "f5 hat den König geschwächt."
+my_ideas = ["Sxf5 nimmt den Bauern [%cal Gg3f5]", "De2+ stört die Rochade [%cal Gd1e2]", "Ld3 greift f5 an [%cal Gf1d3]"]
+opponent_ideas = ["...Lc5 zielt auf f2 [%cal Rf8c5]"]
+continuation = "8...Lc5 9.De2+: Du stehst etwas besser."
+
+[[variations]]
+id = "de7"
+file = "de7.pgn"
+group = "i"
+title = "4...De7"
+intro = "Du hast einen gesunden Mehrbauern."
+[variations.summary]
+why = "Dein Läufer e3 zielt auf a7."
+my_ideas = ["Dd2 plant 0-0-0 [%cal Gd1d2]", "a4 greift am Damenflügel an [%cal Ga2a4]", "0-0 sichert den König [%cal Ge1g1]"]
+opponent_ideas = ["...g6 plant ...Lg7 [%cal Rg7g6]"]
+continuation = "8...g6 9.a4: Du stehst klar besser."
+
+[[variations]]
+id = "abl-lb4"
+file = "abl-lb4.pgn"
+group = "i"
+title = "4...Lb4"
+intro = "Du hast einen Mehrbauern und die bessere Stellung."
+[variations.summary]
+why = "Die schwarzen Bauern sind zersplittert."
+my_ideas = ["Sxe7 nimmt die Dame [%cal Gd5e7]", "c3 jagt den Läufer [%cal Gc2c3]", "d4 stützt e5 [%cal Gd2d4]"]
+opponent_ideas = ["...cxd5 holt die Figur [%cal Rc6d5]"]
+continuation = "8...cxd5 9.c3: Du stehst klar besser."
+
+[[variations]]
+id = "abl-lc5"
+file = "abl-lc5.pgn"
+group = "i"
+title = "4...Lc5"
+intro = "Du hast einen gesunden Mehrbauern."
+[variations.summary]
+why = "Schwarz hat nur etwas Entwicklung dafür."
+my_ideas = ["Le3 tauscht den Läufer [%cal Gc1e3]", "Df3 greift f6 an [%cal Ge2f3]", "g4 nimmt Raum [%cal Gg2g4]"]
+opponent_ideas = ["...0-0-0 sichert den König [%cal Re8c8]"]
+continuation = "8...0-0-0 9.Le3: Du stehst klar besser."
+
+[[variations]]
+id = "abl-d6"
+file = "abl-d6.pgn"
+group = "i"
+title = "4...d6"
+intro = "Mehrbauer, Mitte und sicherer König."
+[variations.summary]
+why = "Schwarz hat schwache c-Bauern."
+my_ideas = ["e5 jagt den Springer [%cal Ge4e5]", "Te1 stützt e4 [%cal Gf1e1]", "Lf4 stützt e5 [%cal Gc1f4]"]
+opponent_ideas = ["...Te8 greift e4 an [%cal Rf8e8]"]
+continuation = "8...a5 9.Tb1: Du stehst klar besser."

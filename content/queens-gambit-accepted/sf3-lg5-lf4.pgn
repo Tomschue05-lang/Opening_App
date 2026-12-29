@@ -1,0 +1,21 @@
+[Event "Queen's Gambit Accepted: 4.Lg5 Se4 5.Lf4? e5 6.dxe5 Dxd1+"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. Nf3 { Weiß verhindert ...e5. [%cal Rf3e5] }
+3... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+4. Bg5 { Weiß will deinen Springer fesseln. [%cal Rg5f6] }
+4... Ne4 { Du greifst den Läufer an. [%cal Ge4g5] [%hint Frag den Läufer mit dem Springer.] }
+5. Bf4 { Jeder Fünfte zieht so, doch der Läufer steht im Weg. [%cal Rf4c7] }
+5... e5 { Du greifst zwei Figuren in der Mitte an. [%cal Ge5f4,Ge5d4] [%hint Stoß in der Mitte vor, der Springer schaut auf f2.] }
+( 5... e6?! { Spielbar, doch dein Vorteil ist weg. Stoß sofort mit ...e5 vor. [%cal Rf4c7] } )
+6. dxe5 { Weiß nimmt und übersieht f2. [%cal Re5f6] }
+6... Qxd1+ { Der König muss auf d1 zurücknehmen. [%cal Gd1e1] [%hint Tausche die Damen, dann folgt eine Gabel.] }
+7. Kxd1 { Jetzt stehen König und Turm auf Gabelfeldern. [%cal Rd1c2] }
+7... Nxf2+ { Die Gabel trifft König und Turm. [%cal Gf2d1,Gf2h1] [%hint Greif König und Turm zugleich an.] }
+8. Ke1 { Der König jagt den Springer. [%cal Re1f2] }
+8... Nxh1 { Du hast einen ganzen Turm gewonnen. [%cal Gh1f2] [%hint Nimm den Turm.] }
+*

@@ -1,0 +1,20 @@
+[Event "Ruy Lopez, Berlin Defense: 4.Sc3 Sd4 5.Lc4 Lc5 6.Sxe5 De7 7.Sd3 d5"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst dagegen. [%cal Ge5d4] [%hint Stell dich symmetrisch in die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Decke e5 mit einer Figur.] }
+3. Bb5 { Spanisch: Weiß drückt auf den Verteidiger von e5. [%cal Rb5c6] }
+3... Nf6 { Die Berliner Verteidigung: Du greifst sofort e4 an. [%cal Gf6e4] [%hint Entwickle mit Gegenangriff.] }
+4. Nc3 { Weiß deckt e4: ein Vierspringerspiel. [%cal Rc3e4] }
+4... Nd4 { Du greifst den Lb5 an und weichst dem Tausch aus. [%cal Gd4b5] [%hint Spring ins Zentrum.] }
+5. Bc4 { Der Läufer zielt auf f7. [%cal Rc4f7] }
+5... Bc5 { Du entwickelst und lockst mit e5. [%cal Gc5f2] [%hint Entwickle aktiv, statt e5 zu decken.] }
+6. Nxe5 { Weiß greift f7 doppelt an. [%cal Re5f7,Rc4f7] }
+6... Qe7 { Du deckst f7 und greifst den Se5 an. [%cal Ge7e5,Ge7f7] [%hint Decke f7 und greif zugleich an.] }
+( 6... d6? { 7.Sxf7 greift Dame und Turm an. Decke zuerst f7. [%cal Re5f7] } )
+7. Nd3 { Weiß zieht zurück und greift den Lc5 an. [%cal Rd3c5] }
+7... d5 { Du öffnest die Mitte gegen den weißen König. [%cal Gd5c4,Gd5e4] [%hint Öffne die Mitte.] }
+( 7... Nxe4?! { 8.0-0 bringt den weißen König weg, Te1 droht. Spiel 7...d5. [%cal Re1g1] } )
+*

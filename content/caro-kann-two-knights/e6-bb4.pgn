@@ -1,0 +1,21 @@
+[Event "Two Knights: 2...d5 3.Sc3 e6 4.d4 Lb4 5.e5 c5 6.a3 Lxc3+ 7.bxc3 Se7 8.h4 Da5"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. Nf3 { Du entwickelst dich zuerst, d4 kann warten. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. Nc3 { Zweispringer-Angriff: Du deckst e4 und schaust auf d5. [%cal Gc3e4,Gc3d5] [%hint Deck e4 mit dem Springer.] }
+3... e6 { Schwarz spielt Französisch mit einem Zug weniger. [%cal Re6d5] }
+4. d4 { Du besetzt die Mitte. [%cal Gd4e5] [%hint Besetz die Mitte.] }
+4... Bb4 { Schwarz fesselt den Springer. [%cal Rb4c3] }
+5. e5 { Du nimmst Raum. [%cal Ge5d6] [%hint Stoß vor.] }
+5... c5 { Schwarz greift d4 an. [%cal Rc5d4] }
+6. a3 { Du fragst den Läufer. [%cal Ga3b4] [%hint Frag den Läufer.] }
+6... Bxc3+ { Schwarz gibt den guten Läufer. [%cal Rc5d4] }
+7. bxc3 { Dir gehören die dunklen Felder. [%cal Gc1a3] [%hint Nimm mit dem Bauern.] }
+7... Ne7 { Schwarz sichert den Königsflügel. [%cal Re7f5] }
+8. h4 { Du greifst am Königsflügel an. [%cal Gh4h5] [%hint Greif am Königsflügel an.] }
+8... Qa5 { Schwarz greift c3 an. [%cal Ra5c3] }
+9. Bd2 { Du deckst c3. [%cal Gd2c3] [%hint Deck c3.] }
+*

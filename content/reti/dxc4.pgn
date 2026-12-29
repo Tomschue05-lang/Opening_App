@@ -1,4 +1,23 @@
 [Event "Réti Opening: 2...dxc4: Läufer holt c4"]
 [Result "*"]
 
-1. Nf3 { Das Réti-System: Der Springer kontrolliert e5 und d4. [%hint Entwickle den Königsspringer zum Zentrum.] } 1... d5 2. c4 { c4 greift d5 an. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] } 2... dxc4 3. e3 { e3 öffnet den Läufer. [%hint Bau dein Zentrum solide auf.] } 3... Nf6 4. Bxc4 { Du holst den Bauern zurück. [%hint Hol den Bauern zurück.] } 4... e6 5. O-O { Rochiere und bereite b3 vor. [%hint Sichere den König und aktiviere den Turm.] } 5... c5 6. b3 { b3 für Lb2. [%cal Gb2b3] [%hint Bereite den Läufer auf der langen Diagonale vor.] } 6... Nc6 7. Bb2 { Der Läufer zielt auf g7. [%cal Gb2g7] [%hint Bring den Läufer auf die lange Diagonale.] } 7... a6 8. Qe2 { [%hint Aktiviere die Dame, ohne sie zu gefährden.] } 8... b5 9. Bd3 { [%hint Rette den angegriffenen Läufer.] } 9... Bb7 10. Nc3 { [%hint Bring den Damenspringer ins Spiel.] } *
+1. Nf3 { Das Réti-System: Der Springer kontrolliert e5 und d4. [%hint Entwickle den Königsspringer zum Zentrum.] }
+1... d5 { Schwarz besetzt die Mitte. }
+2. c4 { c4 greift d5 an. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] }
+2... dxc4 { Schwarz nimmt, kann den Bauern aber nicht halten. }
+3. e3 { e3 öffnet den Läufer. [%hint Bau dein Zentrum solide auf.] }
+3... Nf6 { Schwarz entwickelt und kontrolliert d5. }
+4. Bxc4 { Du holst den Bauern zurück. [%hint Hol den Bauern zurück.] }
+4... e6 { Schwarz schließt deinem Lc4 die Diagonale. }
+5. O-O { Rochiere und bereite b3 vor. [%hint Sichere den König und aktiviere den Turm.] }
+5... c5 { Schwarz kämpft um d4. }
+6. b3 { b3 für Lb2. [%cal Gb2b3] [%hint Bereite den Läufer auf der langen Diagonale vor.] }
+6... Nc6 { Schwarz kontrolliert d4. }
+7. Bb2 { Der Läufer zielt auf g7. [%cal Gb2g7] [%hint Bring den Läufer auf die lange Diagonale.] }
+7... a6 { Schwarz plant b5 gegen deinen Lc4. }
+8. d4 { Du öffnest die Mitte, denn deine Figuren stehen schneller bereit. Droht: dxc5. [%cal Gd4c5] [%hint Du bist entwickelt: Öffne das Zentrum.] }
+8... cxd4 { Schwarz tauscht. }
+9. Nxd4 { Du nimmst zurück und zentralisierst den Springer. [%cal Gd4c6] [%hint Nimm mit dem Springer.] }
+9... Nxd4 { Schwarz tauscht weiter. }
+10. Qxd4 { Du nimmst zurück und öffnest Lb2 und Dame die Diagonale. [%cal Gb2g7,Gd4g7] [%hint Nimm mit der Dame.] }
+*

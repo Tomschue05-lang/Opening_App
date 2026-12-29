@@ -1,0 +1,22 @@
+[Event "Ruy Lopez, Berlin Defense: 4.d3 Lc5 5.c3 0-0 6.d4? exd4 7.cxd4 Lb4+"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst dagegen. [%cal Ge5d4] [%hint Stell dich symmetrisch in die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Decke e5 mit einer Figur.] }
+3. Bb5 { Spanisch: Weiß drückt auf den Verteidiger von e5. [%cal Rb5c6] }
+3... Nf6 { Die Berliner Verteidigung: Du greifst sofort e4 an. [%cal Gf6e4] [%hint Entwickle mit Gegenangriff.] }
+4. d3 { Weiß deckt e4 und spielt ruhig. [%cal Rd3e4] }
+4... Bc5 { Der Läufer zielt auf f2. [%cal Gc5f2] [%hint Entwickle den Läufer aktiv.] }
+( 4... a6? { 5.Lxc6 dxc6 6.Sxe5 gewinnt einen Bauern, denn e4 ist gedeckt. Entwickle den Läufer. [%cal Rb5c6,Rf3e5] } )
+5. c3 { Weiß plant d4. [%cal Rd3d4] }
+5... O-O { Du rochierst zuerst. [%cal Gf8e8] [%hint Bring den König in Sicherheit.] }
+6. d4 { Zu früh: Der weiße König steht noch in der Mitte. [%cal Rd4c5] }
+6... exd4 { Du öffnest die Mitte. [%cal Gd4c3] [%hint Tausche auf d4.] }
+7. cxd4 { Weiß nimmt zurück. [%cal Rd4c5] }
+7... Bb4+ { Das Schach kostet Weiß e4. [%cal Gb4e1] [%hint Weiche mit Schach aus.] }
+( 7... Bb6?! { 8.e5 gibt Weiß die Mitte. Gib erst Schach. [%cal Re4e5] } )
+8. Nc3 { Der Springer ist gefesselt. [%cal Rc3e4] }
+8... Nxe4 { Du nimmst den Bauern. [%cal Ge4c3,Gb4c3] [%hint Nimm e4.] }
+*

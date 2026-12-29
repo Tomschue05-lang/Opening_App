@@ -1,0 +1,20 @@
+[Event "Caro-Kann Panov Attack: 5...e5"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Nimm die zweite Hälfte der Mitte.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. exd5 { Du tauschst, um gleich mit c4 anzugreifen. [%cal Gd5c6] [%hint Tausch in der Mitte.] }
+3... cxd5 { Schwarz nimmt zurück, c6 ist wieder frei. [%cal Rb8c6] }
+4. c4 { Das ist der Panow-Angriff: Du greifst d5 sofort an. [%cal Gc4d5] [%hint Greif d5 mit einem Bauern an.] }
+4... Nf6 { Schwarz deckt d5. [%cal Rf6d5] }
+5. Nc3 { Dein zweiter Angreifer zielt auf d5. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
+5... e5 { Schwarz öffnet alles, das ist zu früh. [%cal Re5d4] }
+6. dxe5 { Du nimmst und jagst den Springer. [%cal Ge5f6] [%hint Nimm auf e5.] }
+( 6. cxd5? { Verpass dxe5 nicht: Der Bauer jagt den Springer f6. [%cal Gd4e5] } )
+6... Ne4 { Der Springer springt in die Mitte. [%cal Re4c3] }
+7. cxd5 { Du nimmst noch einen Bauern. [%cal Gc3e4] [%hint Nimm auf d5.] }
+7... Bb4 { Schwarz greift c3 zweimal an. [%cal Rb4c3] }
+8. Bd2 { Du deckst c3 und hast zwei Mehrbauern. [%cal Gd2b4] [%hint Deck c3 mit dem Läufer.] }
+*

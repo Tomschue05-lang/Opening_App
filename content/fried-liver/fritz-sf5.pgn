@@ -1,0 +1,28 @@
+[Event "Fried Liver Attack: 5...Sd4 6.c3 Sf5: ruhiger Mehrbauer"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und gibst dem Läufer den Weg nach c4, Richtung f7. [%cal Gf1c4] [%hint Welcher Bauer macht deinem Königsläufer den Weg frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du greifst e5 an. Schwarz muss reagieren, bevor er in Ruhe aufbauen kann. [%cal Gf3e5] [%hint Was kann Schwarz jetzt nicht ignorieren?] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { f7 deckt nur der König. Darum zielt dein Läufer genau dorthin. [%cal Gc4f7] [%hint Welches schwarze Feld hat nur einen Verteidiger?] }
+3... Nf6 { Schwarz greift e4 an und lässt dafür Sg5 gegen f7 zu. [%cal Rf6e4] }
+4. Ng5 { Sg5 und Lc4 greifen f7 zweimal an. Jetzt, weil Schwarz noch nicht rochiert hat. [%cal Gg5f7,Gc4f7] [%hint Dein Läufer braucht Hilfe auf f7. Welche Figur kommt hin?] }
+( 4. d3 { Auch gut: Du deckst e4 und spielst ruhig weiter. [%cal Gd3e4] } )
+4... d5 { Decken reicht nicht: ...d5 sperrt deinen Lc4 aus. Das ist der einzige gute Zug. [%cal Rd5c4] }
+5. exd5 { Du hältst die Diagonale zu und greifst gleichzeitig den Sc6 an. [%cal Gd5c6] [%hint Wie nimmst du so, dass Schwarz sofort wieder reagieren muss?] }
+( 5. Bxd5?? { Nach 5...Sxd5 6.exd5 Dxg5 ist dein ungedeckter Springer weg. Nimm mit dem Bauern. [%cal Rd8g5] } )
+5... Nd4 { Die Fritz-Variante: Der angegriffene Sc6 springt nach vorn und zielt auf c2. [%cal Rd4c2] }
+6. c3 { Der Springer steht stark in der Mitte. Du fragst ihn sofort mit dem Bauern. [%cal Gc3d4] [%hint Wie wirst du den Springer in der Mitte los?] }
+6... Nf5 { Der Springer weicht aus. Dein Mehrbauer auf d5 bleibt. }
+7. O-O { Ein Bauer mehr: Erst den König sichern, dann die Mitte öffnen. [%cal Gf1e1] [%hint Du hast einen Bauern mehr eingesammelt. Was kommt vor dem Angriff?] }
+( 7. d6? { 7...Sxd6 nimmt den Bauern und greift deinen Läufer an. [%cal Rf5d6] } )
+( 7. d4 { Auch gut: Du greifst e5 sofort an. [%cal Gd4e5] } )
+7... Bd6 { Schwarz deckt e5 und bereitet die Rochade vor. [%cal Rd6e5] }
+8. d4 { Du greifst e5 an und öffnest den Lc1. [%cal Gd4e5] [%hint Welcher Bauer greift e5 an?] }
+8... O-O { Schwarz rochiert, e5 hängt. [%cal Rf8e8] }
+9. dxe5 { Die Bauerngabel trifft Läufer und Springer. [%cal Ge5d6,Ge5f6] [%hint Stehen zwei Figuren so, dass ein Bauer beide trifft?] }
+9... Bxe5 { Schwarz nimmt zurück. [%cal Re5h2] }
+10. Nf3 { Der Springer kehrt zurück und greift dabei den Läufer an. [%cal Gf3e5] [%hint Wie ziehst du den Springer mit Tempo zurück?] }
+( 10. f4? { 10...Ld6 rettet den Läufer, und dein König steht offen. [%cal Re5d6] } )
+*

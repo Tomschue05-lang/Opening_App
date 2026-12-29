@@ -1,0 +1,22 @@
+[Event "Queen's Gambit Accepted: 5.Sxd4 Sf6 6.e5? Lb4+ 7.Sc3 Se4"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. e4 { Weiß nimmt die ganze Mitte. [%cal Rf1c4] }
+3... e5 { Du brichst das Zentrum sofort auf. [%cal Ge5d4] [%hint Greif d4 mit dem e-Bauern an.] }
+4. Nf3 { Die beste Antwort: Der Springer greift e5 an. [%cal Rf3e5] }
+4... exd4 { Du nimmst einen zweiten Bauern. [%cal Gd8d4] [%hint Nimm auf d4.] }
+( 4... Bg4? { 5.Lxc4 greift f7 an, und Lxf7+ droht. Nimm auf d4. [%cal Rf1c4] } )
+5. Nxd4 { Weiß nimmt zurück. [%cal Rd4b5] }
+5... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff auf e4.] }
+( 5... Nc6? { 6.Sxc6 Dxd1+ 7.Kxd1 bxc6 schwächt deine Bauern. Greif e4 an. [%cal Rd4c6] } )
+6. e5 { Weiß jagt den Springer. [%cal Re5f6] }
+6... Bb4+ { Du entwickelst mit Schach. [%cal Gb4e1] [%hint Gib zuerst Schach.] }
+( 6... Nd5? { 7.Lxc4 holt den Bauern mit Tempo. Gib zuerst Schach. [%cal Rf1c4] } )
+7. Nc3 { Weiß blockt. [%cal Re5f6] }
+7... Ne4 { Du greifst den gefesselten Springer an. [%cal Ge4c3,Gb4c3] [%hint Greif c3 ein zweites Mal an.] }
+( 7... Bxc3+? { 8.bxc3 stärkt d4, und dein Springer hängt weiter. Zieh ihn nach e4. [%cal Rb2c3] } )
+*

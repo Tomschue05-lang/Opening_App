@@ -1,0 +1,20 @@
+[Event "Bogo-Indian Defense: 3.Lf4 Lb4+ 4.Sc3 c5"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Kontrollier das Feld e4.] }
+2. c4 { Weiß nimmt sich Raum. [%cal Rc4d5] }
+2... e6 { Du öffnest dem Läufer f8 den Weg. [%cal Gf8b4] [%hint Mach Platz für den Königsläufer.] }
+3. Bf4 { Weiß spielt wie im Londoner System. [%cal Rf4c7] }
+3... Bb4+ { Du gibst Schach, b2 und c3 fehlt der Läufer. [%cal Gb4e1] [%hint Gib Schach mit dem Läufer.] }
+4. Nc3 { Weiß stellt den Springer dazwischen. [%cal Rc3e4] }
+4... c5 { Du greifst d4 an. [%cal Gc5d4] [%hint Greif d4 mit dem c-Bauern an.] }
+5. e3 { Weiß stützt d4. [%cal Re3d4] }
+5... cxd4 { Du tauschst. [%cal Gb4c3] [%hint Tausch auf d4.] }
+6. exd4 { Weiß nimmt zurück. [%cal Rc4c5] }
+6... d5 { Du blockierst die Mitte. [%cal Gd5c4] [%hint Besetz die Mitte.] }
+7. Nf3 { Weiß entwickelt sich. [%cal Rf3e5] }
+7... dxc4 { Weiß bekommt einen Einzelbauern. [%cal Gd8d4] [%hint Tausch auf c4.] }
+8. Bxc4 { Weiß nimmt. [%cal Rc4e6] }
+8... O-O { Du rochierst und spielst dann gegen d4. [%cal Gd8d4] [%hint Rochiere.] }
+*

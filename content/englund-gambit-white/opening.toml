@@ -28,7 +28,7 @@ intro = "Die schwarze Dame holt Bauern. Du entwickelst und greifst c7 an."
 quiz = "Welcher Springerzug bringt Material ein? [%cal Gd5c7]"
 [variations.summary]
 why = "Die Dame steht allein, deine Figuren kommen mit Tempo ins Spiel."
-my_ideas = ["Sxc7+ holt den Turm auf a8 [%cal Gd5c7]", "e4 und dann rochieren [%cal Ge2e4]", "Dg5 greift g7 an [%cal Gd2g5]"]
+my_ideas = ["Sxc7+ holt den Turm auf a8 [%cal Gd5c7]", "e4 und dann rochieren [%cal Ge2e4]", "Nach ...Kd8 folgt Dg5+ mit Angriff [%cal Gd2g5]"]
 opponent_ideas = ["...Kd8 deckt den Bauern c7 [%cal Re8d8]", "...Tb8 bringt den Turm in Sicherheit [%cal Ra8b8]"]
 continuation = "10...Kf8 11.Sxc7 Tb8 12.h4: Du stehst klar besser und greifst an."
 
@@ -40,7 +40,7 @@ title = "8...Da3? 9.Sdb5 (Falle)"
 intro = "Die Dame gerät nach ...Da3 ins Netz. Deine Springer greifen an."
 [variations.summary]
 why = "Zwei Springer drohen auf c7 und b4, Schwarz kann nicht alles decken."
-my_ideas = ["Sbc7+ holt den Turm auf a8 [%cal Gb5c7]", "Sxb4 tauscht den aktiven Springer ab [%cal Gd5b4]"]
+my_ideas = ["Sbc7+ gewinnt entscheidend Material [%cal Gb5c7]", "Sxb4 tauscht den aktiven Springer ab [%cal Gd5b4]"]
 opponent_ideas = ["...Dxa2 nimmt noch einen Bauern [%cal Ra5a2]", "...Kd8 versucht c7 zu decken [%cal Re8d8]"]
 continuation = "10...Da4 11.Lxb4 cxb4 12.e3: Du gewinnst."
 

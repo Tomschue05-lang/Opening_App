@@ -1,0 +1,16 @@
+[Event "Chigorin Defense: 3.e3 e5 4.Sc3 exd4 5.exd4"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. e3 { Weiß stützt d4 und sperrt seinen Läufer ein. [%cal Re3d4] }
+3... e5 { Du nutzt das sofort in der Mitte. [%cal Ge5d4] [%hint Stoß in der Mitte vor.] }
+4. Nc3 { Weiß greift d5 an. [%cal Rc3d5] }
+4... exd4 { Du tauschst. [%cal Gd4c3] [%hint Tausch auf d4.] }
+5. exd4 { Weiß nimmt zurück. [%cal Rc4d5] }
+5... Nf6 { Du deckst d5. [%cal Gf6d5] [%hint Deck den Bauern d5.] }
+6. Nf3 { Weiß entwickelt sich. [%cal Rf3e5] }
+6... Be7 { Du machst die Rochade fertig. [%cal Ge8g8] [%hint Bereite die Rochade vor.] }
+*

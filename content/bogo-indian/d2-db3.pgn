@@ -1,0 +1,18 @@
+[Event "Bogo-Indian Defense: 5.Db3 Sc6"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Kontrollier das Feld e4.] }
+2. c4 { Weiß nimmt sich Raum. [%cal Rc4d5] }
+2... e6 { Du öffnest dem Läufer f8 den Weg. [%cal Gf8b4] [%hint Mach Platz für den Königsläufer.] }
+3. Nf3 { Weiß vermeidet Nimzo-Indisch. [%cal Rf3e5] }
+3... Bb4+ { Du gibst Schach und entwickelst dich sofort. [%cal Gb4e1] [%hint Gib Schach mit dem Läufer.] }
+4. Bd2 { Weiß stellt den Läufer dazwischen. [%cal Rd2b4] }
+4... a5 { Du deckst den Läufer. Schlägt Weiß, bekommst du die a-Linie. [%cal Ga5b4,Ga8a5] [%hint Deck den Läufer mit dem a-Bauern.] }
+5. Qb3 { Weiß greift den Läufer an. [%cal Rb3b4] }
+5... Nc6 { Du deckst ihn und greifst d4 an. [%cal Gc6b4,Gc6d4] [%hint Deck den Läufer mit Entwicklung.] }
+6. a3 { Weiß fragt den Läufer. [%cal Ra3b4] }
+6... Bxd2+ { Du tauschst. [%cal Gd2e1] [%hint Tausch auf d2.] }
+7. Nbxd2 { Weiß nimmt zurück. [%cal Re2e4] }
+7... O-O { Du rochierst. [%cal Gf8e8] [%hint Rochiere.] }
+*

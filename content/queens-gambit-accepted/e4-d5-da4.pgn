@@ -1,0 +1,19 @@
+[Event "Queen's Gambit Accepted: 4.d5 Sf6 5.Lxc4 Sxe4 6.Da4+? Sd7"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. e4 { Weiß nimmt die ganze Mitte. [%cal Rf1c4] }
+3... e5 { Du brichst das Zentrum sofort auf. [%cal Ge5d4] [%hint Greif d4 mit dem e-Bauern an.] }
+4. d5 { Drei von vier Gegnern ziehen vorbei, doch e4 wird schwach. [%cal Rd5d6] }
+4... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Greif den Bauern e4 an.] }
+5. Bxc4 { Weiß nimmt und lässt e4 stehen. [%cal Rc4f7] }
+5... Nxe4 { Du gewinnst den Zentralbauern. [%cal Ge4f2] [%hint Nimm den Bauern e4.] }
+6. Qa4+ { Weiß hofft auf den Springer e4. [%cal Ra4e8,Ra4e4] }
+6... Nd7 { Der andere Springer blockt und deckt nach f6. [%cal Gd7f6] [%hint Block mit dem Springer.] }
+( 6... c6?! { 7.dxc6 Sxc6 8.Lxf7+ lenkt den König ab, dann fällt e4. Block mit dem Springer. [%cal Rd5c6] } )
+7. Nf3 { Weiß entwickelt. [%cal Rf3e5] }
+7... Bc5 { Du greifst f2 zweimal an. [%cal Gc5f2,Ge4f2] [%hint Ziele auf f2.] }
+*

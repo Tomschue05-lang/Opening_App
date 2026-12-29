@@ -1,7 +1,7 @@
-> Erst ...b6 und ...Lb7: Dein Läufer zielt von der langen Diagonale auf e4, das Zentrum überlässt du Weiß zum Angriff.
+> Erst ...b6 und ...Lb7: Dein Läufer zielt auf e4. Das Zentrum überlässt du zunächst Weiß und greifst es später an.
 
 ## Die Idee
-Die Owen-Verteidigung entwickelt den Damenläufer nach b7 und stützt ihn mit ...e6. Weiß baut ein großes Zentrum auf, du greifst es später mit ...c5 oder ...d5 an. Flexibel, mit wenig Theorie.
+Die Owen-Verteidigung entwickelt den Damenläufer nach b7, danach öffnest du mit ...e6 den Königsläufer. Weiß baut ein großes Zentrum auf, das du später mit ...c5 oder ...d5 angreifst. Du brauchst dafür wenig Theorie.
 
 ```brett
 züge: 1.e4 b6 2.d4 Bb7 3.Bd3 e6 4.Nf3 c5
@@ -33,5 +33,14 @@ text: Lb7 drückt auf e4, ...c5 greift d4 an.
 - Der Läufer b7 wird stark, wenn sich die Diagonale öffnet.
 
 ## Risiken
-- Achte auf Lxh7+ nach ...Sf6, wenn ...g6 oder ...h6 fehlen.
+- Vertreibt e4-e5 deinen Sf6, verliert h7 seinen Schutz. Rochiere dann nicht sofort kurz, sonst droht das Opfer Lxh7+.
 - Zu passives Spiel lässt Weiß ein starkes Zentrum aufbauen.
+
+## Praxis statt Engine
+Stockfish gibt Weiß rund +0,9, objektiv ist das also deutlich schlechter als 1...e5. Praktisch ist die Stellung für viele Gegner ungewohnt. Du musst aber rechtzeitig ...c5 spielen, sonst fehlt dir der Platz.
+
+## Fallen zum Bestrafen
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
+
+- Nach 1.e4 b6 2.d4 Lb7 3.Sc3 e6 4.Ld3 Sf6 5.De2 d5 6.e5 Sfd7 7.f4 c5: **8.Le3?** Antwort: **8...c4** (+2,6 für dich, Häufigkeit etwa 31 %). Der Läufer d3 hat kein Rückzugsfeld.
+- Nach 1.e4 b6 2.d4 Lb7 3.Sc3 e6 4.Sf3 Lb4 5.Ld3 Sf6 6.De2 d5: **7.Ld2?** Antwort: **7...Lxc3** (+5,6 für dich, Häufigkeit etwa 14 %). Auf 8.Lxc3 gabelt 8...dxe4 Läufer und Springer.

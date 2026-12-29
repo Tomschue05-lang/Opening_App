@@ -1,0 +1,31 @@
+[Event "Latvian Gambit: 4.De2 De7 5.Sd4 Sc6: Bauer gegen Entwicklung"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... f5 { Das Lettische Gambit: Statt e5 zu decken, greifst du sofort e4 an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+3. exf5 { Weiß nimmt den Bauern. [%cal Re4f5] }
+3... e4 { Du jagst den Springer und gewinnst Raum. [%cal Ge4f3] [%hint Vertreibe den Springer.] }
+4. Qe2 { Weiß fesselt den Bauern e4 an deinen König. [%cal Re2e4] }
+4... Qe7 { Du deckst e4 und hebst die Fesselung auf. [%cal Ge7e4] [%hint Stell deine Dame gegenüber auf.] }
+( 4... d5? { 5.d3 greift den gefesselten Bauern e4 an. [%cal Rd2d3] } )
+( 4... Nf6? { 5.d3 gewinnt den gefesselten Bauern e4. [%cal Rd2d3] } )
+5. Nd4 { Der Springer geht in die Mitte und deckt f5. [%cal Rd4f5] }
+5... Nc6 { Du greifst den Springer an. [%cal Gc6d4] [%hint Fordere den Springer heraus.] }
+( 5... Nf6? { 6.d3 greift e4 an, Weiß behält Vorteil. Tausche erst den Sd4. [%cal Rd2d3] } )
+( 5... c5? { 6.Sb5 will nach c7 und d6. [%cal Rd4b5] } )
+6. Nxc6 { Weiß tauscht. [%cal Rd4c6] }
+6... dxc6 { Dein Lc8 greift jetzt f5 an. [%cal Gc8f5] [%hint Öffne dem Lc8 den Weg.] }
+( 6... bxc6? { So bleibt dein Lc8 eingesperrt, und 7.d3 greift e4 an. [%cal Rd2d3] } )
+7. Nc3 { Weiß greift e4 noch einmal an. [%cal Rc3e4] }
+7... Bxf5 { Du hast den Bauern zurück und deckst e4. [%cal Gf5e4] [%hint Hol den Bauern zurück.] }
+8. g4 { Weiß vertreibt den Läufer. [%cal Rg4f5] }
+8... Be6 { Du gibst e4 und bekommst dafür Entwicklung und offene Linien. [%cal Ge6g4] [%hint Zieh den Läufer in die Mitte.] }
+9. Nxe4 { Weiß nimmt den Bauern. [%cal Rc3e4] }
+9... O-O-O { Dein Turm steht sofort auf der offenen d-Linie. [%cal Gd8d2] [%hint Rochiere lang.] }
+10. Bg2 { Weiß deckt den Springer. [%cal Rg2e4] }
+10... Nf6 { Du greifst e4 und g4 an. [%cal Gf6e4,Gf6g4] [%hint Entwickle mit doppeltem Angriff.] }
+11. Nxf6 { Weiß tauscht. [%cal Re4f6] }
+11... gxf6 { Die g-Linie ist offen für deinen Turm. [%cal Gh8g8] [%hint Öffne die g-Linie.] }
+*

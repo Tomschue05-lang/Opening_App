@@ -1,0 +1,19 @@
+[Event "Sicilian Defense, Sveshnikov Variation: 5.Sxc6 bxc6 6.e5? Da5+: Bauer gewonnen"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... Nc6 { Du kontrollierst d4 und e5. [%cal Gc6d4,Gc6e5] [%hint Entwickle den Damenspringer.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc6d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff.] }
+5. Nxc6 { Weiß tauscht früh. [%cal Re4e5] }
+5... bxc6 { Du stärkst die Mitte. [%cal Gc6d5] [%hint Nimm mit dem b-Bauern.] }
+6. e5 { Drei von zehn Gegnern stoßen vor und verlieren den Bauern. [%cal Re5f6] }
+6... Qa5+ { Das Schach greift auch e5 an. [%cal Ga5e5,Ga5e1] [%hint Gib ein Schach mit Doppelangriff.] }
+( 6... Nd5?! { Spielbar, aber du verschenkst einen Bauern. Gib Schach. [%cal Rc2c4] } )
+7. Bd2 { Weiß blockt mit Angriff auf die Dame. [%cal Rd2a5] }
+7... Qxe5+ { Du nimmst mit Schach. [%cal Ge5e1,Ge5b2] [%hint Nimm den Bauern mit Schach.] }
+*

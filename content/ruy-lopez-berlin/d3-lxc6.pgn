@@ -1,0 +1,27 @@
+[Event "Ruy Lopez, Berlin Defense: 4.d3 Lc5 5.0-0 d6 6.c3 0-0 7.h3 a6 8.Lxc6 bxc6"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst dagegen. [%cal Ge5d4] [%hint Stell dich symmetrisch in die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Decke e5 mit einer Figur.] }
+3. Bb5 { Spanisch: Weiß drückt auf den Verteidiger von e5. [%cal Rb5c6] }
+3... Nf6 { Die Berliner Verteidigung: Du greifst sofort e4 an. [%cal Gf6e4] [%hint Entwickle mit Gegenangriff.] }
+4. d3 { Weiß deckt e4 und spielt ruhig. [%cal Rd3e4] }
+4... Bc5 { Der Läufer zielt auf f2. [%cal Gc5f2] [%hint Entwickle den Läufer aktiv.] }
+( 4... a6? { 5.Lxc6 dxc6 6.Sxe5 gewinnt einen Bauern, denn e4 ist gedeckt. Entwickle den Läufer. [%cal Rb5c6,Rf3e5] } )
+5. O-O { Weiß rochiert. [%cal Rc2c3] }
+5... d6 { Du deckst e5. [%cal Gd6e5] [%hint Decke e5.] }
+6. c3 { Weiß plant d4. [%cal Rd3d4] }
+6... O-O { Du rochierst. [%cal Gf8e8] [%hint Bring den König in Sicherheit.] }
+7. h3 { Weiß verhindert ...Lg4. [%cal Rh3g4] }
+7... a6 { Du machst dem Lc5 Platz auf a7. [%cal Ga6b5,Gc5a7] [%hint Fordere den Lb5 heraus.] }
+( 7... Be6? { 8.d4 vertreibt den Läufer, dann gabelt d5. Spiel 7...a6. [%cal Rd3d4] } )
+8. Bxc6 { Weiß tauscht. [%cal Rd3d4] }
+8... bxc6 { Deine Mitte wird stärker. [%cal Gc6d5] [%hint Nimm mit dem Bauern.] }
+9. d4 { Weiß greift den Läufer an. [%cal Rd4c5] }
+9... exd4 { Du tauschst zuerst. [%cal Gd4c3] [%hint Tausche auf d4.] }
+10. cxd4 { Weiß hat zwei Mittelbauern. [%cal Rd4c5] }
+10... Bb6 { Der Läufer drückt weiter auf d4. [%cal Gb6d4] [%hint Zieh den Läufer zurück auf die Diagonale.] }
+( 10... Bb4?! { 11.Da4 greift Läufer und Bauern an. Spiel 10...Lb6. [%cal Rd1a4] } )
+*

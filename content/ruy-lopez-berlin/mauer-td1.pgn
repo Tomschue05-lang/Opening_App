@@ -1,0 +1,30 @@
+[Event "Ruy Lopez, Berlin Defense: Berliner Mauer mit 9.Td1+ Ke8 10.Sc3 h6"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst dagegen. [%cal Ge5d4] [%hint Stell dich symmetrisch in die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Decke e5 mit einer Figur.] }
+3. Bb5 { Spanisch: Weiß drückt auf den Verteidiger von e5. [%cal Rb5c6] }
+3... Nf6 { Die Berliner Verteidigung: Du greifst sofort e4 an. [%cal Gf6e4] [%hint Entwickle mit Gegenangriff.] }
+4. O-O { Weiß lässt e4 stehen. [%cal Rf1e1] }
+4... Nxe4 { Du nimmst, der Bauer kommt später zurück. [%cal Ge4d6] [%hint Nimm den Bauern.] }
+( 4... a6? { 5.Lxc6 dxc6 6.Sxe5 gewinnt einen Bauern. Nimm e4. [%cal Rb5c6,Rf3e5] } )
+5. d4 { Weiß öffnet die Mitte. [%cal Rd4e5] }
+5... Nd6 { Du greifst den Lb5 an. [%cal Gd6b5] [%hint Zieh den Springer mit Tempo.] }
+( 5... Nxd4? { 6.Sxd4 gewinnt eine Figur, denn nach ...exd4 kommt Te1. Spiel 5...Sd6. [%cal Rf3d4,Rf1e1] } )
+( 5... d6? { 6.d5 vertreibt den Sc6, dein Se4 hängt danach. Spiel 5...Sd6. [%cal Rd4d5] } )
+6. Bxc6 { Weiß tauscht. [%cal Rd4e5] }
+6... dxc6 { Dein Lc8 wird frei. [%cal Gc8f5] [%hint Nimm mit dem d-Bauern.] }
+7. dxe5 { Weiß greift den Sd6 an. [%cal Re5d6] }
+7... Nf5 { Der Springer steht auf f5 am besten. [%cal Gf5d4] [%hint Weiche nach vorn aus.] }
+8. Qxd8+ { Weiß tauscht die Damen. [%cal Rd8e8] }
+8... Kxd8 { Ohne Damen ist dein König sicher. [%cal Gd8e8] [%hint Nimm mit dem König.] }
+9. Rd1+ { Weiß gibt Schach. [%cal Rd1d8] }
+9... Ke8 { Der König steht hier gut. [%cal Gc8e6] [%hint Geh aus dem Schach nach e8.] }
+10. Nc3 { Weiß entwickelt. [%cal Rc3e4] }
+10... h6 { Du nimmst Weiß das Feld g5. [%cal Gh6g5] [%hint Nimm Springer und Läufer das Feld g5.] }
+11. h3 { Weiß bereitet g4 vor. [%cal Rg2g4] }
+11... a5 { Du gewinnst Raum und machst dem Ta8 Platz. [%cal Ga5a4] [%hint Nimm Raum am Damenflügel.] }
+( 11... Be6?! { 12.g4 vertreibt den Sf5 mit Tempo. Spiel zuerst 11...a5. [%cal Rg2g4] } )
+*

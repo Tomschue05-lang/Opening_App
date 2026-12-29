@@ -22,12 +22,12 @@ text: d4 greift den Läufer an. Auf ...Dh4 antwortest du mit g3.
 
 ## Wichtige Felder
 - **f2**: Ziel im Stafford. Zieh nichts ab, was es deckt.
-- **e4**: der Se4 wird nach 4.De2 gefesselt.
+- **e4**: Nach 3...Sxe4 greifst du den Springer mit 4.De2 an. Zieht er weg, kann dein Se5 ein Abzugsschach geben.
 - **c6**: gegen 4...Sf6 gewinnt Sc6+ die Dame.
 
 ```brett
 züge: 1.e4 e5 2.Nf3 Nf6 3.Nxe5 Nxe4 4.Qe2 Nf6
-pfeile: [%cal Ge5c6,Ye2e8]
+pfeile: [%cal Ge5c6] [%csl Yd8,Ye8]
 text: 5.Sc6+ ist Abzugsschach und gewinnt die Dame.
 ```
 
@@ -44,5 +44,16 @@ text: 5.Sc6+ ist Abzugsschach und gewinnt die Dame.
 - Ein Mehrbauer im Stafford oder nach 4.De2.
 
 ## Risiken
-- Im Stafford nie 6.Lg5: Schwarz schlägt e4 und du verlierst Material.
+- Spiel im Stafford nie 6.Lg5?. Nach 6...Sxe4! verlierst du Material, und nach 7.Lxd8? Lxf2+ 8.Ke2 Lg4 bist du sogar matt.
 - Nach der langen Rochade kann Schwarz am Damenflügel angreifen.
+
+## Praxis statt Engine
+Stockfish gibt dir rund +0,4, doch zwei Drittel der Meisterpartien enden remis. Unter 1800 Elo gewinnst du oft früher, weil Schwarz mit 3...Sxe4 in die Falle auf der e-Linie läuft.
+
+## Fallen zum Bestrafen
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
+
+- Nach 1.e4 e5 2.Sf3 Lc5 3.Sxe5 Sf6 4.d4 Lb6 5.Sc3 0-0 6.Le3: **6...Te8?** Antwort: **7.Lc4** (+5,4 für dich, Häufigkeit etwa 28 %). Der Turm fehlt jetzt bei der Deckung von f7.
+- Nach 1.e4 e5 2.Sf3 Sf6 3.Sxe5 Sxe4 4.De2 d5 5.d3: **5...f6?** Antwort: **6.dxe4 fxe5 7.Dh5+** (+5,8 für dich, Häufigkeit etwa 13 %). Das Schach gewinnt den Bauern e5.
+- Nach 1.e4 e5 2.Sf3 Sf6 3.Sxe5 d6 4.Sf3 Sxe4 5.Sc3: **5...De7?** Antwort: **6.Sd5** (+5,2 für dich, Häufigkeit etwa 10 %). Der Springer greift die Dame und c7 an.
+- Nach 1.e4 e5 2.Sf3 Sf6 3.Sxe5 De7 4.d4 d6 5.Sf3 Sxe4 6.Le2 Lg4 7.0-0: **7...Lxf3?** Antwort: **8.gxf3** (+6,2 für dich, Häufigkeit etwa 23 %). Der Springer muss weg, und Te1 trifft bald Dame und König.

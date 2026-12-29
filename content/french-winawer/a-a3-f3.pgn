@@ -1,0 +1,21 @@
+[Event "French Defense, Winawer Variation: 4.a3 Lxc3+ 5.bxc3 dxe4 6.f3 c5 7.Lb5+ Ld7"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e6 { Du bereitest ...d5 vor. [%cal Ge6d5] [%hint Zieh den e-Bauern ein Feld.] }
+2. d4 { Weiß baut das volle Zentrum. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif das Zentrum an.] }
+3. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+3... Bb4 { Die Winawer-Variante: Du fesselst den Verteidiger von e4. [%cal Gb4c3,Gd5e4] [%hint Fessle den Sc3.] }
+4. a3 { Weiß fragt den Läufer sofort. [%cal Ra3b4] }
+4... Bxc3+ { Du tauschst, dann hängt e4. [%cal Gd5e4] [%hint Tausche auf c3.] }
+( 4... Ba5?! { 5.b4 vertreibt den Läufer, e5 folgt. Tausche. [%cal Rb2b4] } )
+5. bxc3 { Weiß hat das Läuferpaar. [%cal Rc3c4] }
+5... dxe4 { Du nimmst den Bauern. [%cal Gg8f6] [%hint Nimm auf e4.] }
+( 5... Nf6? { 6.e5 vertreibt den Springer. Nimm e4. [%cal Re4e5] } )
+6. f3 { Weiß bietet einen Bauern an. [%cal Rf3e4] }
+6... c5 { Du lehnst ab und greifst d4 an. [%cal Gc5d4] [%hint Greif d4 an, statt auf f3 zu nehmen.] }
+( 6... exf3?! { 7.Sxf3 gibt Weiß Entwicklung für den Bauern. Greif d4 an. [%cal Rg1f3] } )
+7. Bb5+ { Weiß gibt Schach. [%cal Rb5e8] }
+7... Bd7 { Du bietest den Tausch an. [%cal Gd7b5] [%hint Biete den Läufertausch an.] }
+*

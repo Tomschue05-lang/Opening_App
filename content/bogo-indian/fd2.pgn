@@ -1,0 +1,21 @@
+[Event "Bogo-Indian Defense: 5.e3 0-0 6.a3 Le7"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Kontrollier das Feld e4.] }
+2. c4 { Weiß nimmt sich Raum. [%cal Rc4d5] }
+2... e6 { Du öffnest dem Läufer f8 den Weg. [%cal Gf8b4] [%hint Mach Platz für den Königsläufer.] }
+3. Nf3 { Weiß vermeidet Nimzo-Indisch. [%cal Rf3e5] }
+3... Bb4+ { Du gibst Schach und entwickelst dich sofort. [%cal Gb4e1] [%hint Gib Schach mit dem Läufer.] }
+4. Nfd2 { Weiß zieht den Springer zurück, um a3 zu spielen. [%cal Ra2a3] }
+4... d5 { Weiß hat Zeit verloren, du nimmst dir die Mitte. [%cal Gd5c4] [%hint Besetz die Mitte.] }
+5. e3 { Weiß deckt c4 und d4. [%cal Rf1c4] }
+5... O-O { Du rochierst. [%cal Gf8e8] [%hint Rochiere.] }
+6. a3 { Weiß fragt den Läufer. [%cal Ra3b4] }
+6... Be7 { Du behältst das Läuferpaar. [%cal Gc7c5] [%hint Zieh den Läufer zurück.] }
+( 6... Ba5? { b4 fängt den Läufer mit c5 ein. [%cal Rb2b4,Rc4c5] } )
+7. Nc3 { Weiß greift d5 an. [%cal Rc3d5] }
+7... c5 { Du greifst d4 an. [%cal Gc5d4] [%hint Greif d4 mit dem c-Bauern an.] }
+8. dxc5 { Weiß tauscht. [%cal Rb2b4] }
+8... Bxc5 { Dein Läufer steht aktiv. [%cal Gc5e3] [%hint Nimm mit dem Läufer.] }
+*

@@ -1,0 +1,163 @@
+{
+ "source": "masters",
+ "date": "2026-12-24",
+ "root": [
+  "e4",
+  "c6",
+  "Nf3",
+  "d5"
+ ],
+ "root_fen": "rnbqkbnr/pp2pppp/2p5/3p4/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+ "games": 5525,
+ "white": 1942,
+ "draws": 2185,
+ "black": 1398,
+ "moves": [
+  {
+   "san": "Nc3",
+   "uci": "b1c3",
+   "games": 3021,
+   "white": 1029,
+   "draws": 1214,
+   "black": 778
+  },
+  {
+   "san": "d3",
+   "uci": "d2d3",
+   "games": 1624,
+   "white": 647,
+   "draws": 612,
+   "black": 365
+  },
+  {
+   "san": "exd5",
+   "uci": "e4d5",
+   "games": 719,
+   "white": 206,
+   "draws": 294,
+   "black": 219
+  },
+  {
+   "san": "e5",
+   "uci": "e4e5",
+   "games": 160,
+   "white": 60,
+   "draws": 65,
+   "black": 35
+  }
+ ],
+ "lines": [
+  {
+   "moves": [
+    "Nc3",
+    "Bg4",
+    "h3",
+    "Bxf3",
+    "Qxf3",
+    "e6"
+   ],
+   "games": 3184,
+   "white": 945,
+   "draws": 1391,
+   "black": 848
+  },
+  {
+   "moves": [
+    "Nc3",
+    "dxe4",
+    "Nxe4",
+    "Nf6",
+    "Qe2",
+    "Nxe4"
+   ],
+   "games": 1355,
+   "white": 470,
+   "draws": 566,
+   "black": 319
+  },
+  {
+   "moves": [
+    "Nc3",
+    "g6",
+    "d4",
+    "Bg7",
+    "h3",
+    "dxe4"
+   ],
+   "games": 1028,
+   "white": 402,
+   "draws": 419,
+   "black": 207
+  },
+  {
+   "moves": [
+    "Nc3",
+    "Bg4",
+    "h3",
+    "Bxf3",
+    "Qxf3",
+    "Nf6"
+   ],
+   "games": 1002,
+   "white": 282,
+   "draws": 430,
+   "black": 290
+  },
+  {
+   "moves": [
+    "Nc3",
+    "dxe4",
+    "Nxe4",
+    "Nf6",
+    "Nxf6+",
+    "exf6"
+   ],
+   "games": 473,
+   "white": 129,
+   "draws": 232,
+   "black": 112
+  },
+  {
+   "moves": [
+    "d3",
+    "dxe4",
+    "dxe4",
+    "Qxd1+",
+    "Kxd1",
+    "Nf6"
+   ],
+   "games": 432,
+   "white": 164,
+   "draws": 196,
+   "black": 72
+  },
+  {
+   "moves": [
+    "Nc3",
+    "Nf6",
+    "e5",
+    "Ne4",
+    "Ne2",
+    "Qb6"
+   ],
+   "games": 412,
+   "white": 159,
+   "draws": 135,
+   "black": 118
+  },
+  {
+   "moves": [
+    "Nc3",
+    "Bg4",
+    "h3",
+    "Bh5",
+    "exd5",
+    "cxd5"
+   ],
+   "games": 389,
+   "white": 130,
+   "draws": 128,
+   "black": 131
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+[Event "Fried Liver Attack: 4...Lc5 5.Lxf7+ Ke7 6.Lc4 Tf8 mit 7...h6"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und gibst dem Läufer den Weg nach c4, Richtung f7. [%cal Gf1c4] [%hint Welcher Bauer macht deinem Königsläufer den Weg frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du greifst e5 an. Schwarz muss reagieren, bevor er in Ruhe aufbauen kann. [%cal Gf3e5] [%hint Was kann Schwarz jetzt nicht ignorieren?] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { f7 deckt nur der König. Darum zielt dein Läufer genau dorthin. [%cal Gc4f7] [%hint Welches schwarze Feld hat nur einen Verteidiger?] }
+3... Nf6 { Schwarz greift e4 an und lässt dafür Sg5 gegen f7 zu. [%cal Rf6e4] }
+4. Ng5 { Sg5 und Lc4 greifen f7 zweimal an. Jetzt, weil Schwarz noch nicht rochiert hat. [%cal Gg5f7,Gc4f7] [%hint Dein Läufer braucht Hilfe auf f7. Welche Figur kommt hin?] }
+( 4. d3 { Auch gut: Du deckst e4 und spielst ruhig weiter. [%cal Gd3e4] } )
+4... Bc5 { Der Traxler: Schwarz lässt f7 hängen und droht selbst auf f2. [%cal Rc5f2] }
+5. Bxf7+ { Mit Schach nimmst du f7, bevor Schwarz auf f2 schlagen kann. [%cal Gf7e8] [%hint Wie nimmst du auf f7, ohne Schwarz Zeit zu geben?] }
+( 5. Nxf7 { Auch gut, aber nach ...Lxf2+ wird es wild. [%cal Rc5f2] } )
+5... Ke7 { Der König greift den Läufer an und darf nicht mehr rochieren. [%cal Re7f7] }
+6. Bc4 { Rette den Läufer: Du hast den Bauern mehr, sein König bleibt mittig. [%cal Gc4f7] [%hint Wohin zieht der Läufer, um sicher und aktiv zu bleiben?] }
+( 6. Bb3 { Auch gut: Der Läufer behält die Diagonale von b3 aus. } )
+( 6. Bd5 { Auch gut: Der Läufer zieht sich ins Zentrum zurück. } )
+6... Rf8 { Der Turm deckt f7 und nutzt die halboffene f-Linie. [%cal Rf8f7] }
+7. O-O { Du deckst f2 mit dem Turm und bringst den König weg. [%cal Gf1f2] [%hint Was droht auf f2, und wie kommt dein König weg?] }
+( 7. Nxh7?? { 7...Sxh7 nimmt einfach den Springer. Rochiere. [%cal Rf6h7] } )
+7... h6 { Schwarz vertreibt den Springer. [%cal Rh6g5] }
+8. Nf3 { Zurück mit Angriff auf e5. Deine Beute auf f7 ist schon eingesammelt. [%cal Gf3e5] [%hint Wohin geht der Springer und greift dabei an?] }
+8... d6 { Schwarz deckt e5. [%cal Rd6e5] }
+9. c3 { c3 bereitet d4 vor, die Mitte gegen den König. [%cal Gd2d4] [%hint Welcher Stoß soll kommen, und wie stützt du ihn?] }
+9... Bg4 { Schwarz fesselt den Sf3. [%cal Rg4d1] }
+10. h3 { Frag den Läufer sofort, bevor er den Sf3 festhält. [%cal Gh3g4] [%hint Was stört deinen Plan d4?] }
+( 10. d3? { 10...Sh5 springt Richtung f4 und bringt Schwarz Gegenspiel. Frag zuerst den Läufer. [%cal Rf6h5] } )
+*

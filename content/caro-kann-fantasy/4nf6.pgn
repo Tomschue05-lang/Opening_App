@@ -1,0 +1,22 @@
+[Event "Fantasy: 4...Sf6 5.e5 Sd5 6.c4 Sb6 7.Sc3 Lf5 8.Sf3 e6"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. f3 { Fantasy: Du deckst e4 mit einem Bauern. [%cal Gf3e4] [%hint Deck e4 mit einem Bauern.] }
+3... dxe4 { Schwarz tauscht in der Mitte. [%cal Re4f3] }
+4. fxe4 { Dir gehört die Mitte und die f-Linie. [%cal Ge4e5,Gd4d5] [%hint Nimm mit dem Bauern.] }
+4... Nf6 { Schwarz greift e4 an. [%cal Rf6e4] }
+5. e5 { Du jagst den Springer. [%cal Ge5f6] [%hint Stoß vor.] }
+( 5. Nc3? { ...e5 greift deine Mitte an, der Vorstoß ist stärker. [%cal Re7e5] } )
+5... Nd5 { Der Springer geht in die Mitte. [%cal Rd5b4] }
+6. c4 { Du jagst ihn weiter. [%cal Gc4d5] [%hint Jag ihn noch einmal.] }
+6... Nb6 { Schwarz greift c4 an. [%cal Rb6c4] }
+7. Nc3 { Du entwickelst dich hinter der breiten Mitte. [%cal Gc3e4] [%hint Entwickle den Damenspringer.] }
+7... Bf5 { Schwarz entwickelt den Läufer. [%cal Rf5c2] }
+8. Nf3 { Du deckst d4. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
+8... e6 { Schwarz öffnet den Läufer f8. [%cal Rf8b4] }
+9. Bd3 { Du tauschst seinen besten Läufer. [%cal Gd3f5] [%hint Biete den Läufertausch an.] }
+*

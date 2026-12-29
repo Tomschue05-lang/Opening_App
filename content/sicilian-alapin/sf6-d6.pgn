@@ -1,14 +1,27 @@
 [Event "Alapin: 2...Sf6 5...d6"]
 [Result "*"]
 
-1. e4 { [%hint Der Königsbauer zwei Felder.] }
-1... c5 2. c3 { Die Alapin: Weiß bereitet d4 vor, um mit einem Bauern zurückzunehmen. [%cal Gc3d4,Gd2d4] [%hint Bereite d4 mit einem Flügelbauern vor.] }
-2... Nf6 3. e5 { [%hint Greif den Springer mit dem e-Bauern an.] }
-3... Nd5 4. d4 { [%hint Besetze das Zentrum.] }
-4... cxd4 5. Nf3 { [%hint Entwickle den Königsspringer.] }
-5... d6 6. Bc4 { [%hint Greif den Springer auf d5 an.] }
-6... Nb6 7. Bb5+ { Mit Schach: Schwarz muss blocken. [%hint Gib Schach mit dem Läufer.] }
-7... Bd7 8. Bxd7+ { [%hint Tausch die Läufer mit Schach.] }
-8... Qxd7 9. cxd4 { [%hint Nimm den Bauern auf d4 zurück.] }
-9... Nc6 10. O-O { König in Sicherheit, dann Sc3 und Le3. [%cal Gb1c3] [%hint Rochiere.] }
+1. e4 { Du nimmst die Mitte. Dame und Läufer bekommen Wege. [%hint Welcher Bauer öffnet Dame und Läufer zugleich?] }
+1... c5 { Schwarz bekämpft d4 von der Seite. Zieht dort dein Bauer hin, will er ihn tauschen. [%cal Rc5d4] }
+2. c3 { Zuerst c3, dann d4: Nach ...cxd4 schlägt ein Bauer zurück, und zwei Mittelbauern bleiben. [%cal Gc3d4,Gd2d4] [%hint Was brauchst du, damit nach d4 ein Bauer zurückschlagen kann?] }
+2... Nf6 { Schwarz greift e4 an. Wegen c3 kann dein Springer den Bauern nicht decken. [%cal Rf6e4] [%csl Yc3] }
+3. e5 { Statt zu decken, ziehst du vor und jagst den Springer. [%cal Ge5f6] [%hint Decken geht schlecht. Wie greifst du den Angreifer an?] }
+( 3. d3 { Auch gut: ruhig decken, aber ohne großes Zentrum. } )
+3... Nd5 { Auf d5 steht der Springer fest, weil kein Sc3 ihn tauschen kann. [%csl Yc3] }
+4. d4 { Die Mitte steht: d4 stützt e5, und c3 stützt d4. [%cal Gc3d4,Gd4e5] [%hint Wie stützt du den vorgerückten Bauern e5?] }
+4... cxd4 { Schwarz bricht deine Kette an der Basis. }
+5. Nf3 { Erst entwickeln, d4 läuft nicht weg. Du entscheidest später, womit du zurückschlägst. [%cal Gf3d4,Gf3e5] [%hint Musst du sofort zurückschlagen? Entwickle lieber etwas.] }
+( 5. cxd4 { Auch gut: sofort zurücknehmen. } )
+5... d6 { Schwarz greift die Spitze e5 sofort an. [%cal Rd6e5] }
+6. Bc4 { Du befragst den Sd5 und behältst die Spannung in der Mitte. [%cal Gc4d5] [%hint Welche schwarze Figur steht zentral? Befrage sie.] }
+6... Nb6 { Der Springer weicht aus und greift den Läufer an. [%cal Rb6c4] }
+7. Bb5+ { Mit Schach: Schwarz muss erst blocken, und du tauschst den Läufer, statt Zeit zu verlieren. [%cal Gb5e8] [%hint Dein Läufer ist angegriffen. Kannst du mit Tempo ausweichen?] }
+( 7. Bxf7+?? { 7...Kxf7 nimmt den Läufer, und du hast keinen Angriff dafür. Gib mit 7.Lb5+ Schach und tausche. [%cal Re8f7] } )
+( 7. Bb3 { Auch gut: Du behältst den Läufer. } )
+7... Bd7 { Schwarz blockt und bietet den Tausch an. }
+8. Bxd7+ { Du tauschst, denn dein Läufer hätte sonst kein gutes Feld. [%hint Was machst du mit dem angegriffenen Läufer?] }
+8... Qxd7 { Schwarz nimmt zurück. Droht: dxe5. [%cal Rd6e5] }
+9. cxd4 { Dafür war c3 da: Du nimmst zurück und stützt e5 mit einem Bauern. [%cal Gd4e5] [%hint Womit stützt du e5 am besten?] }
+9... Nc6 { Schwarz greift e5 und d4 an. [%cal Rc6e5,Rc6d4] }
+10. O-O { Erst der König. Danach kommt dein Springer über das freie Feld c3. [%cal Gb1c3] [%hint Was ist dran, bevor du weiter entwickelst?] }
 *

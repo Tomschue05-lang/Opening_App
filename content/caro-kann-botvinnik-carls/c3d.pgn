@@ -1,0 +1,22 @@
+[Event "Caro-Kann Defense, Botvinnik-Carls: 5.c3 Sxe5 6.Le3 e6 7.b4 Se7"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c6 { Du bereitest ...d5 vor. [%cal Gc6d5] [%hint Bereite ...d5 mit dem c-Bauern vor.] }
+2. d4 { Weiß baut die volle Mitte auf. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
+3. e5 { Weiß nimmt Raum. Jetzt hängt alles an d4. [%cal Re5d6,Re5f6] }
+3... c5 { Du greifst d4 sofort an, statt erst den Läufer zu entwickeln. [%cal Gc5d4] [%hint Greif die Basis der weißen Kette an.] }
+4. dxc5 { Weiß nimmt den Bauern, verliert dafür den Halt von e5. [%cal Rc5b6] }
+4... Nc6 { Du greifst e5 an, c5 holst du dir später. [%cal Gc6e5] [%hint Entwickle dich mit Angriff auf e5.] }
+5. c3 { Weiß bereitet b4 vor, lässt aber e5 hängen. [%cal Rb2b4] }
+5... Nxe5 { Du nimmst den ungedeckten Bauern. [%cal Ge5d3] [%hint e5 ist ungedeckt.] }
+6. Be3 { Weiß deckt c5. [%cal Re3c5] }
+6... e6 { Du öffnest den Königsläufer. [%cal Gf8c5] [%hint Stütz d5 und öffne f8.] }
+7. b4 { Weiß hält c5 fest. [%cal Rb4c5] }
+7... Ne7 { Du willst nach f5 gegen e3. [%cal Ge7f5] [%hint Spring in Richtung f5.] }
+8. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+8... Nxf3+ { Du tauschst mit Schach. [%cal Ge7f5] [%hint Tausch die Springer.] }
+9. Qxf3 { Weiß nimmt zurück. [%cal Rf3f7] }
+9... Nf5 { Du greifst e3 an, c5 wackelt. [%cal Gf5e3] [%hint Greif den Läufer e3 an.] }
+*

@@ -1,0 +1,26 @@
+[Event "Latvian Gambit: 3.d4 fxe4 4.Sxe5 Sf6 5.Lg5 d6 6.Sc4: gesunde Stellung"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... f5 { Das Lettische Gambit: Statt e5 zu decken, greifst du sofort e4 an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+3. d4 { Weiß greift e5 noch einmal an. [%cal Rd4e5] }
+3... fxe4 { Du nimmst e4 mit Angriff auf den Springer. [%cal Ge4f3] [%hint Nimm e4 mit Angriff.] }
+4. Nxe5 { Weiß droht Dh5+. [%cal Rd1h5] }
+4... Nf6 { Du verhinderst Dh5+ und deckst e4. [%cal Gf6h5,Gf6e4] [%hint Verhindere Dh5+.] }
+( 4... d6? { 5.Dh5+ g6 6.Sxg6 gewinnt Material. [%cal Rd1h5] } )
+( 4... d5? { 5.Dh5+ g6 6.Sxg6 gewinnt Material. [%cal Rd1h5] } )
+5. Bg5 { Weiß fesselt den Springer. [%cal Rg5f6] }
+5... d6 { Du vertreibst den Springer. [%cal Gd6e5] [%hint Greif den Springer mit dem Bauern an.] }
+( 5... h6? { 6.Lxf6 Dxf6 7.Dh5+ g6 8.Sxg6 gewinnt Material. [%cal Rg5f6,Rd1h5] } )
+6. Nc4 { Der Springer geht richtig zurück. [%cal Re5c4] }
+6... Be7 { Du hebst die Fesselung auf und bereitest die Rochade vor. [%cal Ge8g8] [%hint Hebe die Fesselung auf.] }
+7. Nc3 { Weiß greift e4 an. [%cal Rc3e4] }
+7... O-O { Dein König ist sicher, der Turm steht auf der f-Linie. [%cal Gf8f6] [%hint Bring den König in Sicherheit.] }
+( 7... d5? { 8.Lxf6 Lxf6 9.Dh5+ gewinnt den Bauern d5. [%cal Rg5f6,Rd1h5] } )
+8. Be2 { Weiß bereitet die Rochade vor. [%cal Rf1e2] }
+8... d5 { Jetzt geht der Vorstoß mit Angriff auf den Springer. [%cal Gd5c4] [%hint Gewinne Zeit gegen den Springer.] }
+9. Ne5 { Der Springer geht auf den Vorposten. [%cal Rc4e5] }
+9... c5 { Du greifst den Bauern d4 an, die Stütze des Se5. [%cal Gc5d4] [%hint Greif die Stütze des Springers an.] }
+*

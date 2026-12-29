@@ -1,0 +1,19 @@
+[Event "French Defense, Winawer Variation: 4.Ld2 dxe4 5.Sxe4 Dxd4 6.Lxb4? Dxe4+"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e6 { Du bereitest ...d5 vor. [%cal Ge6d5] [%hint Zieh den e-Bauern ein Feld.] }
+2. d4 { Weiß baut das volle Zentrum. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif das Zentrum an.] }
+3. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+3... Bb4 { Die Winawer-Variante: Du fesselst den Verteidiger von e4. [%cal Gb4c3,Gd5e4] [%hint Fessle den Sc3.] }
+4. Bd2 { Weiß gibt den Bauern e4. [%cal Rd2b4] }
+4... dxe4 { Du nimmst ihn. [%cal Gd8d4] [%hint Nimm auf e4.] }
+5. Nxe4 { Weiß übersieht d4. [%cal Rd2b4] }
+5... Qxd4 { Du nimmst den Bauern und greifst e4 an. [%cal Gd4e4,Gd4b2] [%hint Nimm auf d4 mit Angriff.] }
+6. Bxb4 { Weiß nimmt und lässt den Se4 hängen. [%cal Rb4f8] }
+6... Qxe4+ { Das Schach greift danach auch den Lb4 an. [%cal Ge4e1,Ge4b4] [%hint Nimm den Springer mit Schach.] }
+( 6... Qxb4+?! { 7.Sd2 rettet den Springer. Nimm ihn zuerst mit Schach. [%cal Re4d2] } )
+7. Ne2 { Weiß blockt das Schach. [%cal Re2c3] }
+7... Qxb4+ { Du hast zwei Figuren gewonnen und eine gegeben. [%cal Gb4e1] [%hint Nimm auch den Läufer.] }
+*

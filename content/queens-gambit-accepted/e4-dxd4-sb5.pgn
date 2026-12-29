@@ -1,0 +1,26 @@
+[Event "Queen's Gambit Accepted: 5.Dxd4 Dxd4 6.Sxd4 Lc5 7.Sb5 Sa6"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. e4 { Weiß nimmt die ganze Mitte. [%cal Rf1c4] }
+3... e5 { Du brichst das Zentrum sofort auf. [%cal Ge5d4] [%hint Greif d4 mit dem e-Bauern an.] }
+4. Nf3 { Die beste Antwort: Der Springer greift e5 an. [%cal Rf3e5] }
+4... exd4 { Du nimmst einen zweiten Bauern. [%cal Gd8d4] [%hint Nimm auf d4.] }
+( 4... Bg4? { 5.Lxc4 greift f7 an, und Lxf7+ droht. Nimm auf d4. [%cal Rf1c4] } )
+5. Qxd4 { Weiß tauscht lieber die Damen. [%cal Rd4d8] }
+5... Qxd4 { Ohne Damen gibt es keinen Angriff auf f7. [%cal Gd4d1] [%hint Tausche die Damen.] }
+6. Nxd4 { Der Springer steht in der Mitte. [%cal Rd4b5] }
+6... Bc5 { Du greifst den Springer an. [%cal Gc5d4] [%hint Entwickle mit Angriff auf d4.] }
+( 6... Be6? { 7.Sxe6 fxe6 schwächt deine Bauern. Greif den Springer an. [%cal Rd4e6] } )
+7. Nb5 { Weiß droht eine Gabel auf c7. [%cal Rb5c7] }
+7... Na6 { Du deckst c7 und entwickelst. [%cal Ga6c7] [%hint Decke c7 mit dem Springer.] }
+( 7... Bb6? { Der Läufer steht dort passiv, 8.Lf4 greift c7 erneut an. Decke mit dem Springer. [%cal Rc1f4] } )
+8. Bxc4 { Weiß holt den Bauern zurück. [%cal Rc4a6] }
+8... c6 { Du vertreibst den Springer. [%cal Gc6b5] [%hint Greif den Springer b5 an.] }
+9. N5c3 { Der Springer geht zurück. [%cal Rc4a6] }
+9... Nb4 { Du drohst eine Gabel auf c2. [%cal Gb4c2] [%hint Bring den Springer ins gegnerische Lager.] }
+( 9... Nf6? { 10.Lxa6 bxa6 zerstört deine Bauern. Rette zuerst den Springer. [%cal Rc4a6] } )
+*

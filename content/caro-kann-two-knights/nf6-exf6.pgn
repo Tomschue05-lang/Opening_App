@@ -1,0 +1,23 @@
+[Event "Two Knights: 3...dxe4 4.Sxe4 Sf6 5.Sxf6+ exf6 6.d4 Ld6 7.Ld3 0-0 8.0-0 Te8 9.h3 Sd7"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. Nf3 { Du entwickelst dich zuerst, d4 kann warten. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. Nc3 { Zweispringer-Angriff: Du deckst e4 und schaust auf d5. [%cal Gc3e4,Gc3d5] [%hint Deck e4 mit dem Springer.] }
+3... dxe4 { Schwarz tauscht. [%cal Rg8f6] }
+4. Nxe4 { Dein Springer steht in der Mitte. [%cal Ge4d6] [%hint Nimm zurück.] }
+4... Nf6 { Schwarz greift den Springer an. [%cal Rf6e4] }
+5. Nxf6+ { Du verdoppelst die Bauern. [%cal Gd2d4] [%hint Tausch mit Schach.] }
+5... exf6 { Schwarz öffnet den Läufer f8. [%cal Rf8d6] }
+6. d4 { Du besetzt die Mitte. [%cal Gd4d5] [%hint Besetz die Mitte.] }
+6... Bd6 { Schwarz schaut auf h2. [%cal Rd6h2] }
+7. Bd3 { Du schaust auf h7. [%cal Gd3h7] [%hint Entwickle den Läufer.] }
+7... O-O { Schwarz rochiert. [%cal Rf8e8] }
+8. O-O { Du rochierst. [%cal Gf1e1] [%hint Rochiere.] }
+8... Re8 { Schwarz nimmt die e-Linie. [%cal Re8e1] }
+9. h3 { Du nimmst Schwarz das Feld g4. [%cal Gg2g4] [%hint Verhindere ...Lg4.] }
+9... Nd7 { Schwarz will nach f8. [%cal Rd7f8] }
+10. c4 { Deine Mehrheit am Damenflügel rückt vor. [%cal Gd4d5,Gc4c5] [%hint Bring deine Bauernmehrheit in Gang.] }
+*

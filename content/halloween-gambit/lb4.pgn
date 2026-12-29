@@ -1,0 +1,20 @@
+[Event "Halloween Gambit: 5...Lb4"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4e5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält dagegen. [%cal Re5d4] }
+2. Nf3 { Du greifst e5 an. [%cal Gf3e5] [%hint Greif e5 an.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Nc3 { Du entwickelst dich ruhig, noch ahnt Schwarz nichts. [%cal Gc3e4] [%hint Entwickle den Damenspringer.] }
+3... Nf6 { Das Vierspringerspiel. [%cal Rf6e4] }
+4. Nxe5 { Das ist das Halloween-Gambit: ein Springer für die ganze Mitte. [%cal Ge5c6] [%hint Opfere den Springer auf e5.] }
+4... Nxe5 { Schwarz nimmt an. [%cal Re5c4] }
+5. d4 { Deine Bauern jagen jetzt die Springer. [%cal Gd4e5] [%hint Greif den Springer an.] }
+5... Bb4 { Schwarz greift e4 an und lässt e5 stehen. [%cal Rb4c3] }
+6. dxe5 { Du nimmst die Figur zurück. [%cal Ge5f6] [%hint Nimm den Springer.] }
+6... Nxe4 { Schwarz greift c3 zweimal an. [%cal Re4c3] }
+7. Qg4 { Du greifst e4 und g7 zugleich an. [%cal Gg4e4,Gg4g7] [%hint Such den Doppelangriff.] }
+( 7. Qd4? { Dann nimmt Schwarz c3. Dg4 greift zusätzlich g7 an. [%cal Rb4c3] } )
+7... d5 { Schwarz deckt e4 und greift die Dame an. [%cal Rc8g4] }
+8. Qxg7 { Du nimmst g7 und greifst h8 an. [%cal Gg7h8] [%hint Nimm auf g7.] }
+*

@@ -1,0 +1,25 @@
+[Event "King's Indian Attack: Gegen Sizilianisch mit ...a6 und ...b5"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. Der Aufbau klappt auch nach 1.e4. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... c5 { Schwarz spielt Sizilianisch. [%cal Rc5d4] }
+2. Nf3 { Du entwickelst und hältst dir alles offen. [%cal Gf3d4] [%hint Entwickle den Königsspringer.] }
+2... e6 { Nach ...e6 ist dein Königsindischer Angriff besonders gut: Der Lc8 ist eingesperrt. [%cal Rd7d5] }
+3. d3 { Du wählst den ruhigen Aufbau statt der offenen Theorie. [%cal Gd3e4] [%hint Ein kleiner Bauernzug deckt e4.] }
+3... a6 { Schwarz plant ...b5 und ...Lb7. [%cal Rb7b5] }
+4. g3 { Du machst dem Läufer das Feld g2 frei. [%cal Gf1g2] [%hint Bereite das Fianchetto vor.] }
+4... b5 { Schwarz nimmt Raum am Damenflügel. [%cal Rc8b7] }
+5. Bg2 { Der Läufer stellt sich dem kommenden Lb7 entgegen. [%cal Gg2e4] [%hint Der Läufer kommt auf die lange Diagonale.] }
+5... Bb7 { Schwarz greift e4 an. [%cal Rb7e4] }
+6. O-O { Dein König ist sicher. [%hint Bring den König in Sicherheit.] }
+6... Be7 { Schwarz entwickelt den Läufer. }
+7. Re1 { Der Turm deckt e4, damit dein d-Bauer frei ist. [%cal Ge1e4] [%hint Decke e4 mit dem Turm.] }
+7... d6 { Schwarz kontrolliert e5. [%cal Rd6e5] }
+8. d4 { Schwarz hat noch nicht rochiert: Jetzt lohnt sich die offene Mitte. [%cal Gd4c5] [%hint Öffne die Mitte mit dem d-Bauern.] }
+8... cxd4 { Schwarz tauscht. [%cal Rc5d4] }
+9. Nxd4 { Dein Springer steht zentral, die Diagonale des Lg2 ist frei. [%cal Gd4b5] [%hint Nimm mit dem Springer zurück.] }
+9... Qc7 { Die Dame deckt den Lb7. [%cal Rc7b7] }
+( 9... Nf6? { 10.e5! greift den Springer an und öffnet deinem Lg2 den Weg nach b7. [%cal Ge4e5] } )
+10. a4 { Du greifst b5 an, bevor Schwarz fertig entwickelt ist. [%cal Ga4b5] [%hint Greif den Bauern b5 an.] }
+( 10. Bf4? { 10...e5 gabelt deinen Springer und deinen Läufer. Greif mit 10.a4 den Bauern b5 an. [%cal Re6e5] } )
+*

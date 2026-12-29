@@ -1,0 +1,21 @@
+[Event "Veresov: 4...Lb4 5.e5 h6 6.Ld2 Lxc3 7.bxc3 Se4 8.Dg4 g6"]
+[Result "*"]
+
+1. d4 { Du nimmst die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... d5 { Schwarz stoppt e4. [%cal Rd5e4] }
+2. Nc3 { Du willst trotzdem e4 spielen. [%cal Gc3e4] [%hint Unterstütze e4.] }
+2... Nf6 { Schwarz bewacht e4. [%cal Rf6e4] }
+3. Bg5 { Du greifst den Wächter von e4 an. [%cal Gg5f6] [%hint Störe den Springer f6.] }
+3... e6 { Schwarz sperrt den Läufer c8 ein und fesselt sich selbst. [%cal Re6d5] }
+4. e4 { Der Plan ist erreicht: e4. [%cal Ge4d5,Ge4e5] [%hint Stoß durch.] }
+4... Bb4 { Schwarz fesselt den Springer. [%cal Rb4c3] }
+5. e5 { Du greifst den gefesselten Springer an. [%cal Ge5f6] [%hint Stoß vor.] }
+5... h6 { Schwarz fragt den Läufer. [%cal Rh6g5] }
+6. Bd2 { Du löst die Fesselung, f6 hängt noch. [%cal Gd2b4,Ge5f6] [%hint Entfessle, der Springer läuft nicht weg.] }
+6... Bxc3 { Schwarz tauscht. [%cal Rc3d4] }
+7. bxc3 { Du behältst das Läuferpaar und d4. [%cal Gc3d4] [%hint Nimm mit dem Bauern.] }
+7... Ne4 { Der Springer flieht. [%cal Re4d2] }
+8. Qg4 { Du greifst g7 und e4 an. [%cal Gg4g7,Gg4e4] [%hint Ziel auf g7.] }
+8... g6 { Schwarz deckt, schwächt aber f6 und h6. [%cal Rg6h5] }
+9. Bd3 { Du greifst e4 noch einmal an. [%cal Gd3e4,Gd3g6] [%hint Frag den Springer.] }
+*

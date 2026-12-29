@@ -1,0 +1,20 @@
+[Event "Shilling and Rousseau: 4.0-0 fxe4 5.Sxe5?"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Rf1c4] }
+1... e5 { Du hältst dagegen. [%cal Gf8c5] [%hint Besetz ebenfalls die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Deck den Bauern e5.] }
+3. Bc4 { Weiß zielt auf f7. [%cal Rc4f7] }
+3... f5 { Rousseau: Du greifst e4 sofort an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+4. O-O { Weiß lässt e4 hängen. [%cal Rf1e1] }
+4... fxe4 { Du nimmst mit Angriff. [%cal Ge4f3] [%hint Nimm auf e4.] }
+5. Nxe5 { Weiß opfert auf Angriff. [%cal Rd1h5] }
+5... Nxe5 { Du nimmst an. [%cal Ge5c4] [%hint Nimm den Springer.] }
+6. Qh5+ { Weiß greift König und Springer an. [%cal Rh5e5] }
+6... Ng6 { Du rettest den Springer und blockst das Schach. [%cal Gg6h4] [%hint Stell den Springer dazwischen.] }
+7. Bxg8 { Weiß nimmt. [%cal Rg8h7] }
+7... Rxg8 { Du nimmst zurück. [%cal Gg8g6] [%hint Nimm mit dem Turm.] }
+8. Qxh7 { Weiß nimmt einen Bauern. [%cal Rh7g8] }
+8... Kf7 { Du deckst den Turm und drohst, die Dame zu fangen. [%cal Gf7g8] [%hint Deck den Turm mit dem König.] }
+*

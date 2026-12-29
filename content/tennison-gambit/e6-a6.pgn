@@ -1,0 +1,22 @@
+[Event "Tennison: 4...e6 5.Sc3 a6 6.Sgxe4 Sxe4 7.Sxe4 Le7 8.d4 b5"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte und machst Läufer und Dame Platz. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... d5 { Skandinavisch: Schwarz greift e4 sofort an. [%cal Rd5e4] }
+2. Nf3 { Du lässt e4 stehen und lockst den Bauern nach e4. [%cal Gf3g5] [%hint Entwickle, statt zu schlagen.] }
+2... dxe4 { Schwarz nimmt und greift den Springer an. [%cal Re4f3] }
+3. Ng5 { Der Springer greift e4 und f7 an. [%cal Gg5e4,Gg5f7] [%hint Spring nach vorn.] }
+3... Nf6 { Schwarz deckt den Mehrbauern. [%cal Rf6e4] }
+4. Bc4 { Jetzt zielen zwei Figuren auf f7. [%cal Gc4f7,Gg5f7] [%hint Greif f7 ein zweites Mal an.] }
+( 4. d3?! { Die „Rakete“ hofft auf ...h6. Nach ...Lg4 fehlt dir nur der Bauer. [%cal Gd3e4] } )
+4... e6 { Schwarz schließt die Diagonale. [%cal Re6c4] }
+5. Nc3 { Der zweite Springer greift e4 an. [%cal Gc3e4,Gg5e4] [%hint Greif e4 noch einmal an.] }
+5... a6 { Schwarz plant ...b5. [%cal Rb7b5] }
+6. Ngxe4 { Du holst den Bauern zurück. [%cal Ge4f6] [%hint Nimm den Bauern.] }
+6... Nxe4 { Schwarz tauscht. [%cal Re4c3] }
+7. Nxe4 { Material ist gleich. [%cal Gd2d4] [%hint Nimm zurück.] }
+7... Be7 { Schwarz bereitet die Rochade vor. [%cal Re8g8] }
+8. d4 { Du nimmst die Mitte. [%cal Gd4e5,Gd4c5] [%hint Besetze die Mitte.] }
+8... b5 { Schwarz jagt den Läufer. [%cal Rb5c4] }
+9. Be2 { Der Läufer geht zurück und schaut später von f3 nach b7. [%cal Ge2f3] [%hint Geh dorthin, wo du auch f3 erreichst.] }
+*

@@ -1,0 +1,18 @@
+[Event "Chigorin Defense: 4.e3 e6 5.Db3 Lb4+"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stellst einen Bauern dagegen. [%cal Gd5e4] [%hint Besetz selbst die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... Nc6 { Du deckst d5 nicht mit einem Bauern, sondern greifst d4 an. [%cal Gc6d4] [%hint Greif d4 mit einem Springer an.] }
+3. Nf3 { Weiß deckt d4. [%cal Rf3d4] }
+3... Bg4 { Du fesselst den Verteidiger. [%cal Gg4f3,Gc6d4] [%hint Fessle den Springer f3.] }
+4. e3 { Weiß stützt d4. [%cal Rf1e2] }
+4... e6 { Du stützt d5. [%cal Gf8b4] [%hint Deck d5 mit dem e-Bauern.] }
+5. Qb3 { Weiß greift b7 und d5 an. [%cal Rb3b7,Rb3d5] }
+5... Bb4+ { Du verstellst der Dame den Weg nach b7. [%cal Gb4e1] [%hint Gib Schach und verstell die b-Linie.] }
+6. Nc3 { Weiß stellt den Springer dazwischen. [%cal Rc3d5] }
+6... Bxf3 { Du schwächst erst den Königsflügel. [%cal Gf3g2] [%hint Tausch auf f3.] }
+7. gxf3 { Weiß nimmt zurück. [%cal Rf3f4] }
+7... Nge7 { Du deckst Springer und Bauer. [%cal Ge7d5,Ge7c6] [%hint Entwickle den Königsspringer.] }
+*

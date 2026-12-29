@@ -1,0 +1,20 @@
+[Event "Queen's Gambit Accepted: 3.Da4+ Sc6 4.Sf3 Sf6 5.Dxc4 Le6"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. Qa4+ { Weiß holt den Bauern mit der Dame. [%cal Ra4c4] }
+3... Nc6 { Du entwickelst mit Blick auf d4. [%cal Gc6d4] [%hint Block das Schach mit einem Springer.] }
+4. Nf3 { Weiß deckt zuerst d4. [%cal Rf3d4] }
+4... Nf6 { Du entwickelst weiter. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
+( 4... Be6? { 5.e4 droht d5 mit Gabel. Entwickle den Königsspringer. [%cal Re2e4] } )
+( 4... Qd5? { 5.Sc3 greift deine Dame mit Tempo an. Entwickle den Springer. [%cal Rb1c3] } )
+5. Qxc4 { Weiß holt den Bauern. [%cal Rc4f7] }
+5... Be6 { Du gewinnst ein Tempo gegen die Dame. [%cal Ge6c4] [%hint Greif die Dame mit dem Läufer an.] }
+6. Qa4 { Die Dame weicht aus. [%cal Ra4c6] }
+6... Bd7 { Der Läufer droht einen Abzug mit dem Springer. [%cal Gd7a4,Gc6b4] [%hint Stell den Läufer hinter den Springer.] }
+7. Qb3 { Die Dame zieht ein viertes Mal. [%cal Rb3b7] }
+7... e6 { Du entwickelst ruhig, Weiß hat Zeit verloren. [%cal Gf8d6] [%hint Öffne den Weg für den Läufer f8.] }
+*

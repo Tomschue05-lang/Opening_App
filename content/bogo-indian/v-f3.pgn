@@ -1,0 +1,20 @@
+[Event "Bogo-Indian Defense: 3.f3 d5"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Kontrollier das Feld e4.] }
+2. c4 { Weiß nimmt sich Raum. [%cal Rc4d5] }
+2... e6 { Du öffnest dem Läufer f8 den Weg. [%cal Gf8b4] [%hint Mach Platz für den Königsläufer.] }
+3. f3 { Weiß will e4 um jeden Preis. [%cal Re2e4] }
+3... d5 { Du verhinderst das. [%cal Gd5e4] [%hint Kontrollier e4 mit dem d-Bauern.] }
+4. cxd5 { Weiß tauscht. [%cal Rd5e6] }
+( 4. e4? { ...dxe4 öffnet die Stellung gegen den weißen König. [%cal Gd5e4] } )
+4... exd5 { Du nimmst zurück, dein Läufer c8 ist frei. [%cal Gc8f5] [%hint Nimm mit dem e-Bauern.] }
+5. Nc3 { Weiß bereitet e4 vor. [%cal Re2e4] }
+5... c5 { Du greifst d4 an, bevor e4 kommt. [%cal Gc5d4] [%hint Greif d4 mit dem c-Bauern an.] }
+6. e3 { Weiß stützt d4. [%cal Re3d4] }
+6... Nc6 { Du erhöhst den Druck. [%cal Gc6d4] [%hint Greif d4 noch einmal an.] }
+7. Bb5 { Weiß fesselt den Springer. [%cal Rb5c6] }
+( 7. e4? { ...cxd4 greift den Springer c3 an. [%cal Gc5d4] } )
+7... Bd6 { Du entwickelst dich, h2 und h4 sind schwach. [%cal Gd6h2] [%hint Entwickle den Königsläufer aktiv.] }
+*

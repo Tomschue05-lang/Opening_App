@@ -1,16 +1,19 @@
 [Event "Bishop's Opening: 3.d3 Lc5 4.Sf3 mit h3 und 6.Lg5"]
 [Result "*"]
 
-1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
-1... e5
-2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
-2... Nf6
-3. d3 { Solide: e4 gedeckt, Weg für Lc1 frei. [%hint Stütze das Zentrum solide.] }
-3... Bc5 { Der Läufer zielt auf deinen Bauern f2. [%cal Rc5f2] }
-4. Nf3 { Entwickelt und greift e5 an. [%cal Gf3e5] [%hint Aktiviere den Königsspringer.] }
-4... d6
-5. h3 { Nimmt Schwarz das Feld g4. [%csl Yg4] [%hint Verhindere die lästige Fesselung.] }
-( 5. O-O )
-5... O-O
-6. Bg5 { Fesselt den Sf6 an die Dame. [%cal Gg5f6] [%hint Binde den Springer an die Dame.] }
+1. e4 { Du besetzt die Mitte und öffnest Läufer und Dame den Weg. [%hint Welcher Bauer macht zwei Figuren auf einmal frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen. Dieser Bauer wird später dein Ziel. }
+2. Bc4 { Der Läufer zielt auf f7 und bremst ...d5. Dein f-Bauer bleibt frei. [%cal Gc4f7,Gc4d5] [%csl Yf7] [%hint Welches schwarze Feld deckt nur der König?] }
+2... Nf6 { Schwarz greift e4 an, denn dein Läufer lässt e5 in Ruhe. [%cal Rf6e4] }
+3. d3 { Erst e4 sichern, dann in Ruhe rochieren. Nebenbei kommt der Lc1 frei. [%cal Gd3e4] [%hint e4 hängt. Wie deckst du ihn und öffnest zugleich einen Läufer?] }
+( 3. f4?! { Zu früh: 3...Sxe4 nimmt den Bauern. Erst e4 sichern, dann darf der f-Bauer laufen. [%cal Rf6e4] } )
+3... Bc5 { Schwarz stellt den Läufer aktiv auf und schaut nach f2. [%cal Rc5f2] }
+4. Nf3 { Der Springer greift e5 an und schützt später den König. [%cal Gf3e5] [%hint Welche Figur entwickelst du mit Angriff auf e5?] }
+4... d6 { Schwarz deckt e5 und öffnet dem Lc8 die Diagonale nach g4. [%cal Rc8g4] }
+5. h3 { Verhindert ...Lg4: Dein Springer wird nicht an die Dame gefesselt. [%csl Yg4] [%hint Welches Feld will der Lc8, um deinen Springer zu fesseln?] }
+( 5. O-O { Auch gut: Du rochierst und lässt ...Lg4 zu. } )
+( 5. Ng5?! { 5...0-0 deckt f7 mit dem Turm, und dein Springer muss wieder zurück. [%csl Rf7] } )
+5... O-O { Schwarz rochiert. Sein Sf6 steht vor der Dame und lässt sich fesseln. }
+6. Bg5 { Der Läufer fesselt den Sf6 an die Dame. [%cal Gg5f6,Gg5d8] [%hint Welcher schwarze Springer steht vor der Dame?] }
+( 6. O-O { Auch gut: erst rochieren und die Fesselung später setzen. } )
 *

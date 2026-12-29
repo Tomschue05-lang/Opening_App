@@ -1,0 +1,23 @@
+[Event "Fantasy: 5...exd4 6.Lc4 Lb4+ 7.c3 dxc3 8.Lxf7+ Ke7"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. f3 { Fantasy: Du deckst e4 mit einem Bauern. [%cal Gf3e4] [%hint Deck e4 mit einem Bauern.] }
+3... dxe4 { Schwarz tauscht in der Mitte. [%cal Re4f3] }
+4. fxe4 { Dir gehört die Mitte und die f-Linie. [%cal Ge4e5,Gd4d5] [%hint Nimm mit dem Bauern.] }
+4... e5 { Schwarz greift die Mitte sofort an. [%cal Re5d4] }
+5. Nf3 { Du entwickelst dich. Auf dxe5 käme ...Dh4+. [%cal Gf3e5] [%hint Nimm nicht, entwickle dich.] }
+( 5. dxe5? { ...Dh4+ gewinnt den Bauern e4 mit Schach. [%cal Rd8h4] } )
+5... exd4 { Schwarz nimmt den Bauern und öffnet dir Linien. [%cal Rd4d3] }
+6. Bc4 { Maróczy-Gambit: Entwicklung statt Bauer. [%cal Gc4f7] [%hint Ziel auf f7.] }
+( 6. Nxd4? { ...Dh4+ gewinnt den Bauern e4. [%cal Rd8h4] } )
+6... Bb4+ { Schwarz gibt Schach, das ist zu gierig. [%cal Rb4e1] }
+7. c3 { Du lockst den Bauern weiter. [%cal Gc3b4] [%hint Stell den Bauern dazwischen.] }
+7... dxc3 { Schwarz öffnet die d-Linie für deine Dame. [%cal Rc3b2] }
+8. Bxf7+ { Der König muss sich entscheiden: Die Dame d8 ist jetzt allein. [%cal Gf7e8,Gd1d8] [%hint Lock den König von der Dame weg.] }
+8... Ke7 { Schwarz rettet die Dame, der König steht offen. [%cal Re7f7] }
+9. Qb3 { Du greifst den Läufer b4 an und deckst f7. [%cal Gb3b4,Gb3f7] [%hint Greif den Läufer b4 an.] }
+*

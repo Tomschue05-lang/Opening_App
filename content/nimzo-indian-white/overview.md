@@ -41,3 +41,12 @@ text: Gegen 4...b6 hast du das Zentrum: rochieren, f4 und e5.
 ## Risiken
 - Gegen 4...d5 5.cxd5 exd5 ist die Stellung ausgeglichen.
 - Jage keine Bauern, solange dein König in der Mitte steht. Bring erst den Königsflügel heraus.
+
+## Praxis statt Engine
+Stockfish sieht nur +0,1, gut die Hälfte der Meisterpartien endet remis. Mit Dc2 vermeidest du Doppelbauern und spielst auf das Läuferpaar. Der Vorteil zeigt sich erst spät.
+
+## Fallen zum Bestrafen
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
+
+- Nach 1.d4 Sf6 2.c4 e6 3.Sc3 Lb4 4.Dc2 0-0 5.a3: **5...La5?** Antwort: **6.b4** (+3,9 für dich, Häufigkeit etwa 12 %). Nach 6...Lb6 fängt 7.c5 den Läufer.
+- Nach 1.d4 Sf6 2.c4 e6 3.Sc3 Lb4 4.Dc2 b6 5.e4 Lb7 6.Ld3 Lxc3+ 7.bxc3: **7...d5?** Antwort: **8.cxd5 exd5 9.e5** (+4,0 für dich, Häufigkeit etwa 21 %). Der Springer muss weichen, du beherrschst das Zentrum.

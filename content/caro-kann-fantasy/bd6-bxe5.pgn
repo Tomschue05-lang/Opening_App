@@ -1,0 +1,21 @@
+[Event "Fantasy: 5...Ld6 6.dxe5 Lxe5 7.Dxd8+ Kxd8"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Stell den zweiten Bauern daneben.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. f3 { Fantasy: Du deckst e4 mit einem Bauern. [%cal Gf3e4] [%hint Deck e4 mit einem Bauern.] }
+3... dxe4 { Schwarz tauscht in der Mitte. [%cal Re4f3] }
+4. fxe4 { Dir gehört die Mitte und die f-Linie. [%cal Ge4e5,Gd4d5] [%hint Nimm mit dem Bauern.] }
+4... e5 { Schwarz greift die Mitte sofort an. [%cal Re5d4] }
+5. Nf3 { Du entwickelst dich. Auf dxe5 käme ...Dh4+. [%cal Gf3e5] [%hint Nimm nicht, entwickle dich.] }
+( 5. dxe5? { ...Dh4+ gewinnt den Bauern e4 mit Schach. [%cal Rd8h4] } )
+5... Bd6 { Schwarz deckt e5, aber die d-Linie ist dahinter offen. [%cal Rd6e5] }
+6. dxe5 { Du nimmst mit Angriff auf den Läufer. [%cal Ge5d6] [%hint Nimm auf e5.] }
+( 6. Bc4? { Verpass den Bauern nicht: dxe5 gewinnt ihn sofort. [%cal Gd4e5] } )
+6... Bxe5 { Schwarz holt den Bauern, verliert aber die Rochade. [%cal Re5b2] }
+7. Qxd8+ { Du tauschst zuerst die Damen. [%cal Gd8e8] [%hint Tausch die Damen.] }
+7... Kxd8 { Der König muss nehmen, der Läufer e5 bleibt allein. }
+8. Nxe5 { Du gewinnst eine Figur. [%cal Ge5f7] [%hint Nimm den Läufer.] }
+*

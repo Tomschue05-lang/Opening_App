@@ -29,7 +29,7 @@ text: Weiß hat einen einzelnen Bauern auf d4. Alle deine Figuren zielen darauf.
 
 ## Stärken
 - Du gewinnst Zeit gegen die frühe Dame.
-- Nach 4.e5 dxc3 behältst du einen Bauern.
+- Nach 3.c3 d5 4.e5 dxc3 hast du einen Mehrbauern.
 
 ## Schwächen
 - In der Damenlinie ist ...d5 schwer durchzusetzen.
@@ -43,3 +43,14 @@ text: Weiß hat einen einzelnen Bauern auf d4. Alle deine Figuren zielen darauf.
 - Lange Rochade von Weiß bedeutet Angriff mit g4: Spiel aktiv dagegen.
 - Nach 4.e5 dxc3 musst du zuerst den König sichern.
 - In der Linie 4.Dxd4 Sf6 musst du mit ...Se4 aktiv bleiben.
+
+## Praxis statt Engine
+Stockfish sieht dich nach 2...exd4 schon minimal vorn. Gefährlich wird es nur, wenn du alle Bauern nimmst und nicht entwickelst. Mit d5 gibst du einen zurück und stehst gut.
+
+## Fallen zum Bestrafen
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
+
+- Nach 1.e4 e5 2.d4 exd4 3.c3 d5 4.Dxd4 Sf6 5.e5 Se4: **6.Ld3?** Antwort: **6...Lc5** (+6,7 für dich, Häufigkeit etwa 22 %). Die Dame muss weichen, danach fällt f2.
+- Nach 1.e4 e5 2.d4 exd4 3.c3 d5 4.Dxd4 Sf6 5.e5 Se4 6.Le3 Lc5: **7.Da4+?** Antwort: **7...Ld7** (+5,9 für dich, Häufigkeit etwa 34 %). Die Dame wird vertrieben, danach zerstört ...Lxe3 die weißen Bauern.
+- Nach 1.e4 e5 2.d4 exd4 3.Sf3 Sc6 4.Lc4 Sf6 5.e5 d5: **6.exf6?** Antwort: **6...dxc4** (+3,5 für dich, Häufigkeit etwa 20 %). Du hast die Figur zurück und einen Bauern mehr.
+- Nach 1.e4 e5 2.d4 exd4 3.Sf3 Sc6 4.Lc4 Sf6 5.e5 d5 6.Lb5 Se4 7.Sxd4 Ld7 8.Lxc6 bxc6: **9.f3?** Antwort: **9...Dh4+ 10.g3 Sxg3** (+7,5 für dich, Häufigkeit etwa 16 %). Auf 11.hxg3 folgt 11...Dxh1+.

@@ -1,0 +1,19 @@
+[Event "Veresov: 3...h6 4.Lxf6 exf6 5.e4 Lb4 6.exd5 Dxd5 7.Sf3 Da5"]
+[Result "*"]
+
+1. d4 { Du nimmst die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... d5 { Schwarz stoppt e4. [%cal Rd5e4] }
+2. Nc3 { Du willst trotzdem e4 spielen. [%cal Gc3e4] [%hint Unterstütze e4.] }
+2... Nf6 { Schwarz bewacht e4. [%cal Rf6e4] }
+3. Bg5 { Du greifst den Wächter von e4 an. [%cal Gg5f6] [%hint Störe den Springer f6.] }
+3... h6 { Schwarz fragt den Läufer. [%cal Rh6g5] }
+4. Bxf6 { Du nimmst den Wächter von e4. [%cal Gf6g7] [%hint Tausch auf f6.] }
+4... exf6 { Schwarz hat Doppelbauern. [%cal Rf8d6] }
+5. e4 { Der Plan ist erreicht. [%cal Ge4d5] [%hint Stoß durch.] }
+5... Bb4 { Schwarz fesselt den Springer. [%cal Rb4c3] }
+6. exd5 { Du nimmst den Bauern. [%cal Gd5e6] [%hint Nimm d5.] }
+6... Qxd5 { Die Dame greift g2 und d4 an. [%cal Rd5d4,Rd5g2] }
+7. Nf3 { Du deckst d4 und g2. [%cal Gf3d4] [%hint Deck beide Bauern.] }
+7... Qa5 { Schwarz greift c3 noch einmal an. [%cal Ra5c3,Rb4c3] }
+8. Qd2 { Du deckst c3. [%cal Gd2c3] [%hint Deck den Springer.] }
+*

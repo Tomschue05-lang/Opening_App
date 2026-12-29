@@ -1,0 +1,22 @@
+[Event "Scandinavian Gambits: 4.d4 exd5 5.c5 b6 6.b4? a5"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... d5 { Du greifst e4 sofort an. [%cal Gd5e4] [%hint Greif den Bauern e4 an.] }
+2. exd5 { Weiß nimmt. [%cal Rd5e6] }
+2... Nf6 { Du holst den Bauern nicht sofort, sondern entwickelst dich. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
+3. c4 { Weiß hält den Mehrbauern fest. [%cal Rc4d5] }
+3... e6 { Isländisch: Du opferst einen Bauern für schnelle Figuren. [%cal Ge6d5] [%hint Öffne die Mitte.] }
+4. d4 { Weiß lehnt ab und stützt die Mitte. [%cal Rd4d5] }
+4... exd5 { Du holst den Bauern zurück. [%cal Gd5c4] [%hint Nimm auf d5.] }
+5. c5 { Weiß schiebt vorbei. [%cal Rc5c6] }
+5... b6 { Du greifst die Bauernkette an. [%cal Gb6c5] [%hint Greif c5 an.] }
+6. b4 { Weiß stützt c5, das ist der häufigste Fehler. [%cal Rb4c5] }
+6... a5 { Du greifst die Kette von der Seite an. [%cal Ga5b4] [%hint Greif b4 an.] }
+7. Nf3 { Weiß entwickelt sich. [%cal Rf3e5] }
+7... axb4 { Die a-Linie ist offen. [%cal Ga8a2] [%hint Nimm auf b4.] }
+8. cxb6 { Weiß nimmt. [%cal Rb6c7] }
+8... Bd6 { Du entwickelst dich in Ruhe. [%cal Gd6h2] [%hint Entwickle den Läufer.] }
+9. bxc7 { Weiß nimmt. [%cal Rc7d8] }
+9... Qxc7 { Die Dame greift c1 an und dein b-Bauer ist stark. [%cal Gc7c1] [%hint Nimm mit der Dame.] }
+*

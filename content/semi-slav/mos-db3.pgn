@@ -1,0 +1,23 @@
+[Event "Semi-Slav Defense: 6.Lxf6 Dxf6 7.Db3 dxc4 8.Dxc4 Sd7 9.e4 e5"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 an. [%cal Rc4d5] }
+2... c6 { Du stützt d5 mit dem c-Bauern. [%cal Gc6d5] [%hint Stütz d5, ohne den e-Bauern zu ziehen.] }
+3. Nf3 { Weiß entwickelt. [%cal Rf3e5] }
+3... Nf6 { Du bewachst e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+4. Nc3 { Weiß greift d5 noch einmal an. [%cal Rc3d5] }
+4... e6 { Das Halbslawische: Dein Zentrum steht fest, ...dxc4 mit ...b5 droht. [%cal Gd5c4,Ge6d5] [%hint Stütz d5 ein zweites Mal.] }
+5. Bg5 { Weiß fesselt deinen Springer. [%cal Rg5f6] }
+5... h6 { Du stellst die Frage: tauschen oder gejagt werden? [%cal Gh6g5] [%hint Frag den Läufer.] }
+6. Bxf6 { Weiß tauscht und spielt auf Entwicklung. [%cal Rf6d8] }
+6... Qxf6 { Du hast das Läuferpaar. [%cal Gf6d4] [%hint Nimm mit der Dame zurück.] }
+7. Qb3 { Weiß deckt c4 und schaut auf b7. [%cal Rb3b7] }
+7... dxc4 { Die Dame muss ein zweites Mal ziehen. [%cal Gc4b3] [%hint Nimm auf c4.] }
+8. Qxc4 { Weiß nimmt zurück. [%cal Rc4c6] }
+8... Nd7 { Du bereitest ...e5 vor. [%cal Ge6e5] [%hint Entwickle den Damenspringer.] }
+9. e4 { Weiß nimmt die Mitte. [%cal Re4e5] }
+9... e5 { Du brichst sie sofort auf. [%cal Ge5d4] [%hint Greif d4 an.] }
+( 9... b5? { 10.Dxc6 nimmt den Bauern und greift a8 an. Greif d4 an. [%cal Rc4c6] } )
+*

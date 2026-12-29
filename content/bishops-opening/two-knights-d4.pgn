@@ -1,13 +1,32 @@
 [Event "Läuferspiel: Läuferspiel: 3.d4 mit Zweispringer-Struktur"]
 [Result "*"]
 
-1. e4 { Der Königsbauer zwei Felder. [%hint Besetze das Zentrum mit dem e-Bauern.] } 1... e5
-2. Bc4 { Läufer auf die Diagonale gegen f7. [%hint Der Läufer zielt auf einen Bauern.] } 2... Nf6
-3. d4 { Greift das Zentrum an. [%hint Greif das Zentrum mit dem d-Bauern an.] } 3... exd4
-4. Nf3 { Entwickeln mit Druck. [%hint Der Königsspringer kommt ins Spiel.] } 4... Nc6
-5. O-O { Rochiere, e4 ist ein Köder. [%hint Bring den König in Sicherheit.] } 5... Nxe4
-6. Re1 { Turm gegen den Se4. [%hint Turm auf die offene Linie.] } 6... d5
-7. Bxd5 { Tauscht Läufer gegen Bauer d5. [%hint Hol den Bauern zurück.] } 7... Qxd5
-8. Nc3 { Gewinnt Tempo auf die Dame. [%hint Greif mit dem Springer die Dame an.] } 8... Qa5
-9. Nxe4 { Der Springer nimmt auf e4. [%hint Tausche den Springer ab.] } 9... Be6
-10. Neg5 { Drohung gegen e6 und f7. [%hint Greif mit dem Springer den Läufer an.] } 10... O-O-O *
+1. e4 { Du besetzt die Mitte und öffnest Läufer und Dame den Weg. [%hint Welcher Bauer macht zwei Figuren auf einmal frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen. Dieser Bauer wird später dein Ziel. }
+2. Bc4 { Der Läufer zielt auf f7 und bremst ...d5. Dein f-Bauer bleibt frei. [%cal Gc4f7,Gc4d5] [%csl Yf7] [%hint Welches schwarze Feld deckt nur der König?] }
+2... Nf6 { Schwarz greift e4 an, denn dein Läufer lässt e5 in Ruhe. [%cal Rf6e4] }
+3. d4 { Statt e4 zu decken, greifst du e5 an und öffnest Linien. [%cal Gd4e5] [%hint Kannst du angreifen, statt zu verteidigen?] }
+( 3. f4?! { Zu früh: 3...Sxe4 nimmt den Bauern. Erst e4 sichern, dann darf der f-Bauer laufen. [%cal Rf6e4] } )
+3... exd4 { Schwarz nimmt. Dein Bauer e4 wird jetzt zum Köder. }
+4. Nf3 { Erst entwickeln. Die Dame holt d4 später ohne Eile. [%cal Gf3d4] [%hint Welche Figur entwickelt sich und schaut auf d4?] }
+( 4. Qxd4 { Auch gut, doch 4...Sc6 jagt die Dame. Geh dann nach e3. [%csl Rd4] } )
+4... Nc6 { Schwarz deckt d4 mit dem Springer. [%cal Rc6d4] }
+5. O-O { e4 darf fallen: Nimmt Schwarz, bekommt dein Turm die e-Linie. [%cal Gf1e1] [%hint Kannst du e4 opfern und dafür eine Linie öffnen?] }
+( 5. e5 { Auch gut: Du jagst sofort den Sf6. [%cal Ge5f6] } )
+5... Nxe4 { Schwarz greift zu. Zwischen Se4 und König liegt nun die e-Linie. }
+6. Re1 { Der Turm fesselt den Se4 an den König. [%cal Ge1e4,Ge1e8] [%hint Was steht hinter dem Se4?] }
+( 6. c3? { 6...d5 deckt den Springer und greift den Läufer an. Zuerst 6.Te1. [%cal Rd7d5] } )
+6... d5 { Schwarz stützt den gefesselten Springer und greift den Läufer an. [%cal Rd5c4,Rd5e4] }
+( 6... f5? { 7.Lg5 entwickelt mit Angriff auf die Dame. Besser deckt 6...d5 den Springer und greift deinen Läufer an. [%cal Rc1g5] } )
+7. Bxd5 { Du nimmst den Stützbauern weg. [%cal Gd5e4] [%hint Wie zerstörst du die Stütze des Se4?] }
+7... Qxd5 { Die Dame nimmt zurück und steht nun frei in der Mitte. }
+8. Nc3 { Der Se4 ist gefesselt und kann c3 nicht schlagen: Tempo auf die Dame. [%cal Gc3d5,Ge1e8] [%hint Welcher Springerzug greift die Dame an, weil Se4 gefesselt ist?] }
+( 8. Nxd4?? { 8...Dxd4 9.Dxd4 Sxd4, und du hast eine Figur weniger. [%cal Rd5d4] } )
+8... Qa5 { Die Dame weicht aus und fesselt den Sc3 an den Te1. [%cal Ra5e1] }
+9. Nxe4 { Jetzt holst du die Figur zurück. [%hint Was kannst du endlich einsammeln?] }
+9... Be6 { Schwarz verstellt die e-Linie und schützt den König. }
+10. Neg5 { Der Springer greift den Le6 an, den dein Turm schon sieht. [%cal Gg5e6,Ge1e6] [%hint Welche Figur ist der schwarze Schutzschild?] }
+( 10. Nxd4?? { 10...Sxd4 gewinnt die Figur, denn der Bauer d4 war gedeckt. Greif mit 10.Seg5 den Läufer e6 an. [%cal Rc6d4] } )
+10... O-O-O { Schwarz rochiert lang und bringt den Turm auf die d-Linie. }
+( 10... Nd8?? { 11.Sxd4 holt den Bauern, und der schwarze König bleibt in der Mitte. Besser rochiert Schwarz lang. [%cal Rf3d4] } )
+*

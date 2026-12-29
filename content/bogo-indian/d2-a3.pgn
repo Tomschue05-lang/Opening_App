@@ -1,0 +1,22 @@
+[Event "Bogo-Indian Defense: 5.a3 Lxd2+ 6.Dxd2 d6"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Kontrollier das Feld e4.] }
+2. c4 { Weiß nimmt sich Raum. [%cal Rc4d5] }
+2... e6 { Du öffnest dem Läufer f8 den Weg. [%cal Gf8b4] [%hint Mach Platz für den Königsläufer.] }
+3. Nf3 { Weiß vermeidet Nimzo-Indisch. [%cal Rf3e5] }
+3... Bb4+ { Du gibst Schach und entwickelst dich sofort. [%cal Gb4e1] [%hint Gib Schach mit dem Läufer.] }
+4. Bd2 { Weiß stellt den Läufer dazwischen. [%cal Rd2b4] }
+4... a5 { Du deckst den Läufer. Schlägt Weiß, bekommst du die a-Linie. [%cal Ga5b4,Ga8a5] [%hint Deck den Läufer mit dem a-Bauern.] }
+5. a3 { Weiß fragt den Läufer sofort. [%cal Ra3b4] }
+5... Bxd2+ { Du tauschst mit Schach. [%cal Gd2e1] [%hint Tausch auf d2.] }
+6. Qxd2 { Weiß nimmt mit der Dame. [%cal Rb1c3] }
+6... d6 { Du bereitest ...e5 vor. [%cal Ge6e5] [%hint Bereite ...e5 vor.] }
+7. Nc3 { Weiß entwickelt sich. [%cal Re2e4] }
+7... O-O { Du rochierst. [%cal Gf8e8] [%hint Rochiere.] }
+8. e4 { Weiß baut die Mitte auf. [%cal Re4e5] }
+8... e5 { Deine dunklen Felder sind fest in deiner Hand. [%cal Ge5d4] [%hint Stoß in der Mitte vor.] }
+9. Be2 { Weiß bereitet die Rochade vor. [%cal Re1g1] }
+9... Nc6 { Du greifst d4 ein drittes Mal an. [%cal Gc6d4] [%hint Erhöh den Druck auf d4.] }
+*

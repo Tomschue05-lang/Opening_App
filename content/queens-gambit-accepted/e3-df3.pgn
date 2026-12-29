@@ -1,0 +1,22 @@
+[Event "Queen's Gambit Accepted: 4.Lxc4 exd4 5.Df3 Sf6 6.Se2 Sc6"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. e3 { Weiß will einfach auf c4 nehmen. [%cal Rf1c4] }
+3... e5 { Du nutzt aus, dass Weiß e5 nicht bewacht. [%cal Ge5d4] [%hint Greif d4 mit dem e-Bauern an.] }
+( 3... b5? { 4.a4 greift b5 an, und nach 4...c6 5.axb5 cxb5 6.Df3 fällt a8. Halte c4 nicht fest. [%cal Ra2a4] } )
+4. Bxc4 { Weiß holt den Bauern. [%cal Rc4f7] }
+4... exd4 { Du öffnest die Mitte. [%cal Gd4e3] [%hint Nimm auf d4.] }
+5. Qf3 { Weiß droht matt auf f7. [%cal Rf3f7] }
+5... Nf6 { Der Springer verstellt die Linie. [%cal Gf6e4] [%hint Verstelle die f-Linie.] }
+( 5... dxe3? { 6.Dxf7 ist matt. Verstelle zuerst die f-Linie. [%cal Rf3f7] } )
+6. Ne2 { Weiß greift d4 an. [%cal Re2d4] }
+6... Nc6 { Du deckst d4. [%cal Gc6d4,Gc6e5] [%hint Decke d4 mit dem Springer.] }
+7. exd4 { Weiß nimmt auf d4. [%cal Rd4d5] }
+7... Nxd4 { Du gewinnst den Bauern. [%cal Gd4f3] [%hint Nimm auf d4, die Dame deckt.] }
+8. Nxd4 { Weiß tauscht. [%cal Rc4f7] }
+8... Qxd4 { Du hast einen gesunden Mehrbauern. [%cal Gd4c4] [%hint Nimm mit der Dame zurück.] }
+*

@@ -1,0 +1,23 @@
+[Event "Grand Prix: 5...Sd4 6.0-0 Sxb5 7.Sxb5 d5 8.exd5 a6"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. Nc3 { Du kontrollierst d5 und bereitest f4 vor. [%cal Gc3d5] [%hint Entwickle erst den Damenspringer.] }
+2... Nc6 { Schwarz schaut auf d4. [%cal Rc6d4] }
+3. f4 { Grand Prix: Dein f-Bauer führt den Angriff an. [%cal Gf4f5] [%hint Stoß den f-Bauern vor.] }
+3... g6 { Schwarz will den Läufer nach g7 stellen. [%cal Rf8g7] }
+4. Nf3 { Dein Springer kontrolliert e5 und d4. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+4... Bg7 { Der Läufer zielt auf d4 und b2. [%cal Rg7d4] }
+5. Bb5 { Du drohst, auf c6 die Bauern zu verdoppeln. [%cal Gb5c6] [%hint Greif den Springer c6 an.] }
+5... Nd4 { Schwarz weicht aus und greift den Läufer an. [%cal Rd4b5] }
+6. O-O { Du rochierst, der Läufer darf hängen. [%cal Gf1f4] [%hint Bring den König in Sicherheit.] }
+6... Nxb5 { Schwarz nimmt das Läuferpaar, aber es kostet Zeit. [%cal Rd7d5] }
+7. Nxb5 { Du hast drei Figuren im Spiel, Schwarz eine. [%cal Gb5d6] [%hint Nimm zurück.] }
+7... d5 { Schwarz öffnet die Mitte für seine Läufer. [%cal Rd5e4] }
+8. exd5 { Du nimmst. [%cal Gd5d6] [%hint Nimm auf d5.] }
+8... a6 { Schwarz jagt erst den Springer. [%cal Ra6b5] }
+9. Nc3 { Der Springer deckt d5. [%cal Gc3d5] [%hint Zieh zurück und deck d5.] }
+9... Nf6 { Schwarz greift d5 an. [%cal Rf6d5] }
+10. d4 { Du nutzt den Vorsprung und öffnest die Mitte. [%cal Gd4c5] [%hint Greif c5 an.] }
+*

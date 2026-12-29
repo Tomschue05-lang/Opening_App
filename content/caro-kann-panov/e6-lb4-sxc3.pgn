@@ -1,0 +1,21 @@
+[Event "Caro-Kann Panov Attack: 6...Lb4 7.cxd5 Sxd5 8.Ld2 Sxc3"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Nimm die zweite Hälfte der Mitte.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. exd5 { Du tauschst, um gleich mit c4 anzugreifen. [%cal Gd5c6] [%hint Tausch in der Mitte.] }
+3... cxd5 { Schwarz nimmt zurück, c6 ist wieder frei. [%cal Rb8c6] }
+4. c4 { Das ist der Panow-Angriff: Du greifst d5 sofort an. [%cal Gc4d5] [%hint Greif d5 mit einem Bauern an.] }
+4... Nf6 { Schwarz deckt d5. [%cal Rf6d5] }
+5. Nc3 { Dein zweiter Angreifer zielt auf d5. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
+5... e6 { Schwarz stützt d5, der Läufer c8 bleibt dahinter. [%cal Re6d5] }
+6. Nf3 { Du entwickelst dich und deckst d4. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+6... Bb4 { Schwarz fesselt den Springer c3. [%cal Rb4c3] }
+7. cxd5 { Du klärst die Mitte. [%cal Gd5e6] [%hint Tausch auf d5.] }
+7... Nxd5 { Zwei Figuren drücken auf c3. [%cal Rd5c3,Rb4c3] }
+8. Bd2 { Du löst die Fesselung. [%cal Gd2c3] [%hint Deck c3 mit dem Läufer.] }
+8... Nxc3 { Schwarz tauscht seinen besten Springer. [%cal Rb4c3] }
+9. bxc3 { Du stärkst d4 und jagst den Läufer. [%cal Gc3b4] [%hint Nimm mit dem Bauern zurück.] }
+*

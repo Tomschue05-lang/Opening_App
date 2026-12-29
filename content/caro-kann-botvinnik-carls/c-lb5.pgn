@@ -1,0 +1,22 @@
+[Event "Caro-Kann Defense, Botvinnik-Carls: 4.c3 Sc6 5.Lb5 cxd4 6.cxd4 Lf5"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c6 { Du bereitest ...d5 vor. [%cal Gc6d5] [%hint Bereite ...d5 mit dem c-Bauern vor.] }
+2. d4 { Weiß baut die volle Mitte auf. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
+3. e5 { Weiß nimmt Raum. Jetzt hängt alles an d4. [%cal Re5d6,Re5f6] }
+3... c5 { Du greifst d4 sofort an, statt erst den Läufer zu entwickeln. [%cal Gc5d4] [%hint Greif die Basis der weißen Kette an.] }
+4. c3 { Weiß stützt d4. [%cal Rc3d4] }
+4... Nc6 { Du greifst d4 noch einmal an. [%cal Gc6d4] [%hint Entwickle dich mit Druck auf d4.] }
+5. Bb5 { Weiß fesselt den Springer. [%cal Rb5c6] }
+5... cxd4 { Du legst d4 als Ziel fest. [%cal Gd4c3] [%hint Tausch in der Mitte.] }
+6. cxd4 { Weiß nimmt zurück. [%cal Rb5c6] }
+6... Bf5 { Ohne Sf3 gibt es nichts zu fesseln, f5 ist das beste Feld. [%cal Gf5b1] [%hint Bring den Läufer vor ...e6 heraus.] }
+7. Ne2 { Weiß will nach g3 oder f4. [%cal Re2g3] }
+7... e6 { Der Läufer ist draußen, d5 steht fest. [%cal Ge6d5] [%hint Stütz d5.] }
+8. O-O { Weiß rochiert. [%cal Re2g3] }
+8... Ne7 { Du deckst c6. [%cal Ge7c6] [%hint Deck c6.] }
+9. Nbc3 { Weiß entwickelt. [%cal Re2g3] }
+9... a6 { Der Läufer muss sich entscheiden. [%cal Ga6b5] [%hint Frag den Läufer b5.] }
+*

@@ -1,0 +1,16 @@
+[Event "Queen's Gambit Accepted: 3.a4 e5 4.d5? Sf6 5.Sc3 Lb4"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. a4 { Weiß verhindert ...b5, aber nicht ...e5. [%cal Ra4b5] }
+3... e5 { Du brichst in der Mitte. [%cal Ge5d4] [%hint Greif d4 mit dem e-Bauern an.] }
+4. d5 { Weiß zieht vorbei, der Bauer d5 wird schwach. [%cal Rd5d6] }
+4... Nf6 { Du greifst d5 an. [%cal Gf6d5] [%hint Entwickle mit Angriff auf d5.] }
+( 4... Bb4+?! { Nach 5.Ld2 muss dein Läufer tauschen oder weichen. Greif zuerst d5 an. [%cal Rc1d2] } )
+5. Nc3 { Weiß deckt d5. [%cal Rc3d5] }
+5... Bb4 { Du fesselst den Verteidiger: Da4+ gibt es nicht mehr. [%cal Gb4c3,Gf6d5] [%hint Fessle den Springer c3.] }
+( 5... Bc5?! { 6.e4 stützt d5 in Ruhe. Fessle den Verteidiger. [%cal Re2e4] } )
+*

@@ -1,0 +1,21 @@
+[Event "Veresov: 4...h6 5.Lxf6 Dxf6 6.exd5 exd5 7.Sxd5 Dd6"]
+[Result "*"]
+
+1. d4 { Du nimmst die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... d5 { Schwarz stoppt e4. [%cal Rd5e4] }
+2. Nc3 { Du willst trotzdem e4 spielen. [%cal Gc3e4] [%hint Unterstütze e4.] }
+2... Nf6 { Schwarz bewacht e4. [%cal Rf6e4] }
+3. Bg5 { Du greifst den Wächter von e4 an. [%cal Gg5f6] [%hint Störe den Springer f6.] }
+3... e6 { Schwarz sperrt den Läufer c8 ein und fesselt sich selbst. [%cal Re6d5] }
+4. e4 { Der Plan ist erreicht: e4. [%cal Ge4d5,Ge4e5] [%hint Stoß durch.] }
+4... h6 { Schwarz fragt den Läufer. [%cal Rh6g5] }
+5. Bxf6 { Du tauschst den Wächter von d5. [%cal Gf6d8] [%hint Tausch auf f6.] }
+( 5. Bh4? { Dann fällt e4 mit ...g5. Tausch zuerst. [%cal Rg7g5] } )
+5... Qxf6 { Schwarz greift d4 an. [%cal Rf6d4] }
+6. exd5 { Du öffnest die Mitte. [%cal Gd5e6] [%hint Nimm d5.] }
+6... exd5 { Schwarz nimmt zurück. [%cal Rd5e4] }
+7. Nxd5 { Du gewinnst einen Bauern und greifst die Dame an. [%cal Gd5f6,Gd5c7] [%hint d5 ist ungedeckt.] }
+( 7. Nf3? { Verpass den Bauern nicht: d5 ist ungedeckt. [%cal Gc3d5] } )
+7... Qd6 { Die Dame greift den Springer an. [%cal Rd6d5] }
+8. Qf3 { Du deckst den Springer. [%cal Gf3d5] [%hint Deck d5.] }
+*

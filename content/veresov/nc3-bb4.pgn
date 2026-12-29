@@ -1,0 +1,23 @@
+[Event "Veresov: 2...e6 3.e4 Lb4 4.e5 c5 5.a3 Lxc3+ 6.bxc3 Se7 7.Dg4 Dc7 8.Dxg7 Tg8 9.Dxh7 cxd4"]
+[Result "*"]
+
+1. d4 { Du nimmst die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... d5 { Schwarz stoppt e4. [%cal Rd5e4] }
+2. Nc3 { Du willst trotzdem e4 spielen. [%cal Gc3e4] [%hint Unterstütze e4.] }
+2... e6 { Schwarz stützt d5. [%cal Re6d5] }
+3. e4 { Der Plan ist sofort erreicht. [%cal Ge4d5,Ge4e5] [%hint Stoß durch.] }
+3... Bb4 { Schwarz fesselt den Springer. [%cal Rb4c3] }
+4. e5 { Du nimmst Raum. [%cal Ge5f6] [%hint Stoß vor.] }
+4... c5 { Schwarz greift d4 an. [%cal Rc5d4] }
+5. a3 { Du fragst den Läufer. [%cal Ga3b4] [%hint Frag den Läufer.] }
+5... Bxc3+ { Schwarz tauscht. [%cal Rc3e1] }
+6. bxc3 { Du hast das Läuferpaar und die dunklen Felder. [%cal Gc3d4] [%hint Nimm mit dem Bauern.] }
+6... Ne7 { Schwarz entwickelt sich. [%cal Re7f5] }
+7. Qg4 { Du greifst g7 an. [%cal Gg4g7] [%hint Ziel auf g7.] }
+7... Qc7 { Schwarz greift lieber c3 an. [%cal Rc7c3] }
+8. Qxg7 { Du nimmst und greifst h8 an. [%cal Gg7h8] [%hint Nimm den Bauern.] }
+8... Rg8 { Der Turm jagt die Dame. [%cal Rg8g7] }
+9. Qxh7 { Du nimmst noch einen Bauern. [%cal Gh7g8] [%hint Nimm auch h7.] }
+9... cxd4 { Schwarz öffnet die c-Linie. [%cal Rc7c3,Rc7e5] }
+10. Ne2 { Du deckst c3 und d4. [%cal Ge2c3,Ge2d4] [%hint Deck c3.] }
+*

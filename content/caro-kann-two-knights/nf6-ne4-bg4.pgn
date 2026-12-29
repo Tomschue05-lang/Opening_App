@@ -1,0 +1,20 @@
+[Event "Two Knights: 3...Sf6 4.e5 Se4 5.Se2 Lg4 6.Sfg1 e6 7.f3 Lh5"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. Nf3 { Du entwickelst dich zuerst, d4 kann warten. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. Nc3 { Zweispringer-Angriff: Du deckst e4 und schaust auf d5. [%cal Gc3e4,Gc3d5] [%hint Deck e4 mit dem Springer.] }
+3... Nf6 { Schwarz greift e4 noch einmal an. [%cal Rf6e4] }
+4. e5 { Du jagst den Springer. [%cal Ge5f6] [%hint Stoß vor.] }
+4... Ne4 { Der Springer springt nach vorn. [%cal Re4c3] }
+5. Ne2 { Du lässt ihn stehen und nimmst ihm die Felder. [%cal Gd2d3] [%hint Tausch nicht, jag ihn später.] }
+5... Bg4 { Schwarz schneidet dem Springer den Rückweg ab. [%cal Rg4f3] }
+6. Nfg1 { Jetzt droht f3 gegen zwei Figuren. [%cal Gf2f3] [%hint Mach dem f-Bauern Platz.] }
+6... e6 { Schwarz übersieht die Drohung. [%cal Rd8h4] }
+7. f3 { Gabel: Du greifst Springer und Läufer an. [%cal Gf3e4,Gf3g4] [%hint Gabel zwei Figuren.] }
+( 7. d3? { Das greift nur eine Figur an. f3 greift zwei an. [%cal Gf2f3] } )
+7... Bh5 { Schwarz rettet den Läufer, h4 bleibt als Trick. [%cal Rd8h4] }
+8. c3 { Du nimmst Schwarz die Tricks, die Figur läuft nicht weg. [%cal Gd2d4,Gf3e4] [%hint Bereite d4 vor.] }
+*

@@ -39,6 +39,15 @@ describe('backup', () => {
     expect(isEmptyStore(filled())).toBe(false);
     expect(shouldMirror(defaultStore())).toBe(false);
   });
+  it('Gelernte Kapitel überstehen Export und Import und zählen als Fortschritt', () => {
+    const s = defaultStore();
+    s.lessons.pirc = { parts: [0, 1, 4], lines: ['g1'] };
+    const r = parseImport(buildExport(s));
+    expect(r.ok && r.store.lessons).toEqual({ pirc: { parts: [0, 1, 4], lines: ['g1'] } });
+    expect(isEmptyStore(s)).toBe(false);
+    expect(shouldMirror(s)).toBe(true);
+    expect(backendRestorable(defaultStore(), { exists: true, store: s })?.lessons).toEqual(s.lessons);
+  });
   it('Wiederherstellen nur bei lokal leer und Backend gefüllt', () => {
     const s = filled();
     const b = { exists: true, savedAt: '2026-12-18T10:00:00Z', store: s };

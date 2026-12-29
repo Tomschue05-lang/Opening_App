@@ -1,4 +1,21 @@
 [Event "Trompowsky: 2...e6 3.e4 h6"]
 [Result "*"]
 
-1. d4 { [%hint Erobere Raum im Zentrum.] } 1... Nf6 2. Bg5 { [%cal Gg5f6] [%hint Entwickle den Läufer mit Druck auf den Springer.] } 2... e6 3. e4 { Das Zentrum, Schwarz hat den Läufer c8 eingesperrt. [%cal Ge2e4] [%hint Besetze das Zentrum.] } 3... h6 4. Bxf6 { Nimmt dem Läufer das Feld und gibt Schwarz das Läuferpaar nicht auf. [%cal Gg5f6] [%hint Tausche gegen den Springer.] } 4... Qxf6 5. Nc3 { Entwickelt, Schwarz hat nur noch die Dame. [%cal Gb1c3] [%hint Entwickle den Damenspringer zum Zentrum.] } 5... Bb4 6. Bd3 { Deckt e4 und macht den Weg zur kurzen Rochade frei. [%cal Gf1d3] [%hint Entwickle den Königsläufer auf eine aktive Diagonale.] } 6... d6 7. Ne2 { Entwickelt ohne Fesselung f3 zu blockieren. [%cal Gg1e2] [%hint Entwickle den Königsspringer zum Zentrum.] } 7... Nc6 8. a3 { Fragt den Läufer. [%cal Ga2a3] [%hint Greife den Läufer b4 an.] } 8... Bxc3+ 9. Nxc3 { [%hint Gleiche das Material aus.] } 9... e5 *
+1. d4 { Du nimmst das Zentrum. Der d-Bauer steht sofort durch die Dame gedeckt. [%hint Erobere Raum im Zentrum.] }
+1... Nf6 { Schwarz kontrolliert e4 und wartet ab. }
+2. Bg5 { Du drohst, den Springer zu tauschen. Droht: Lxf6. [%cal Gg5f6] [%hint Entwickle den Läufer mit Druck auf den Springer.] }
+2... e6 { Schwarz öffnet dem Lf8 den Weg. Der Sf6 ist jetzt aber an die Dame gefesselt. }
+3. e4 { Du nimmst die Mitte, der Springer ist gefesselt. Droht: e5. [%hint Besetze das Zentrum.] }
+3... h6 { Schwarz fragt den Läufer. Droht: hxg5. [%cal Rh6g5] }
+4. Bxf6 { Du tauschst. Droht: Lxd8. [%hint Tausche gegen den Springer.] }
+( 4. Bh4? { 4...g5 5.Lg3 Sxe4 gewinnt den Bauern, denn die Fesselung ist weg. Tausch mit 4.Lxf6. [%cal Rg7g5] } )
+4... Qxf6 { Schwarz nimmt zurück und hat das Läuferpaar. }
+5. Nc3 { Du entwickelst und deckst e4. Schwarz hat erst die Dame im Spiel. [%cal Gc3e4] [%hint Entwickle den Damenspringer zum Zentrum.] }
+5... Bb4 { Schwarz fesselt den Sc3 an den König. Auf d4 drückt die Dame von f6. [%cal Rb4c3] }
+6. Qd2 { Du deckst d4 und c3 und bereitest die lange Rochade vor. [%cal Gd2c3,Gd2d4] [%hint Stütze den gefesselten Sc3 mit der Dame.] }
+( 6. Bd3? { Lässt den Bauern d4 hängen. [%cal Rf6d4] } )
+6... d6 { Schwarz bereitet ...e5 vor. }
+7. a3 { Du fragst den Läufer. Droht: axb4. [%cal Ga3b4] [%hint Frage den Läufer.] }
+7... Ba5 { Der Läufer behält die Fesselung. }
+8. Nf3 { Du entwickelst und deckst d4 und e5. [%cal Gf3e5,Gf3d4] [%hint Entwickle und decke d4.] }
+*

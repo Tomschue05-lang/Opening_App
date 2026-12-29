@@ -1,0 +1,23 @@
+[Event "Sicilian Defense, Sveshnikov Variation: 6.Sf3 Lb4 7.Lc4 Sxe4 8.0-0 Sxc3"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... Nc6 { Du kontrollierst d4 und e5. [%cal Gc6d4,Gc6e5] [%hint Entwickle den Damenspringer.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc6d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+5... e5 { Der Sweschnikow: Du vertreibst den Springer und überlässt Weiß das Feld d5. [%cal Ge5d4] [%hint Greif den Sd4 mit einem Bauern an.] }
+6. Nf3 { Der Springer weicht passiv aus. [%cal Rf3e5] }
+6... Bb4 { Du fesselst den Sc3 und greifst e4 an. [%cal Gb4c3,Gf6e4] [%hint Fessle den Verteidiger von e4.] }
+7. Bc4 { Weiß lässt e4 fallen. [%cal Rc4f7] }
+7... Nxe4 { Du nimmst den Bauern. [%cal Ge4c3] [%hint Nimm den Bauern e4.] }
+8. O-O { Weiß gibt den Bauern für Entwicklung. [%cal Rf1e1] }
+8... Nxc3 { Du tauschst und schwächst die Bauern. [%cal Gc3d1] [%hint Tausche auf c3.] }
+9. bxc3 { Weiß greift den Lb4 an und stellt eine Falle. [%cal Rc3b4] }
+9... Be7 { Bescheiden und richtig: Du sicherst den Königsflügel. [%cal Ge7g5] [%hint Zieh den Läufer zurück und deck g5.] }
+( 9... Bxc3?! { 10.Sg5 greift f7 an, dein Läufer fehlt am Königsflügel. Spiel 9...Le7. [%cal Rf3g5,Rc4f7] } )
+*

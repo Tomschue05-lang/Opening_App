@@ -1,0 +1,19 @@
+[Event "Grob Opening: 1...g6"]
+[Result "*"]
+
+1. g4 { Der Grob: frech und riskant. Du machst g2 für den Läufer frei. [%cal Gf1g2] [%hint Rück den g-Bauern zwei Felder vor.] }
+1... g6 { Schwarz stellt den Läufer nach g7. [%cal Rf8g7] }
+2. Bg2 { Dein Läufer steht auf der langen Diagonale. [%cal Gg2b7] [%hint Stell den Läufer auf die lange Diagonale.] }
+2... Bg7 { Der Läufer zielt auf b2. [%cal Rg7b2] }
+3. c4 { Du sicherst dir d5. [%cal Gc4d5] [%hint Kontrolliere d5 mit dem c-Bauern.] }
+3... e5 { Schwarz nimmt Raum. [%cal Re5e4] }
+4. Nc3 { Du verstärkst d5. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
+4... Nc6 { Schwarz greift d4. [%cal Rc6d4] }
+5. d3 { Du öffnest den Läufer c1. [%cal Gc1g5] [%hint Öffne den Damenläufer.] }
+5... d6 { Schwarz greift g4 mit dem Läufer c8 an. [%cal Rc8g4] }
+6. h3 { Du deckst g4. [%cal Gh3g4] [%hint Deck g4 mit dem h-Bauern.] }
+6... Nge7 { Schwarz entwickelt sich. [%cal Rf7f5] }
+7. Nf3 { Du machst die Rochade frei. [%cal Ge1g1] [%hint Entwickle den Königsspringer.] }
+7... O-O { Schwarz rochiert. [%cal Rf7f5] }
+8. Bg5 { Du provozierst eine Schwächung. [%cal Gd1d2] [%hint Greif den Springer e7 an.] }
+*

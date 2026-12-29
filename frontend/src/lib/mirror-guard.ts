@@ -1,9 +1,9 @@
 // Schutz des Backend-Spiegels (O7): Ein kleinerer lokaler Stand darf einen größeren Backend-Stand nicht ersetzen.
 // Reine Funktionen, ohne Netz und ohne $state.
-import { normalize, type Store } from './progress-core';
+import { lessonsSize, normalize, type Store } from './progress-core';
 import type { BackendProgress } from './backup';
 
-/** Maß für den Umfang eines Stands: Variationen mit Fortschritt + Tage mit Aktivität + Partien + Maia-Partien + Openings mit Wertung. */
+/** Maß für den Umfang eines Stands: Variationen mit Fortschritt + Tage mit Aktivität + Partien + Maia-Partien + Openings mit Wertung + Gelerntes in den Lektionen. */
 export function storeSize(store: Store): number {
   return (
     Object.keys(store.variations).length +
@@ -11,7 +11,8 @@ export function storeSize(store: Store): number {
     store.games.length +
     Object.keys(store.puzzles.stats).length +
     store.rating.overall.games +
-    Object.keys(store.rating.perOpening).length
+    Object.keys(store.rating.perOpening).length +
+    lessonsSize(store)
   );
 }
 

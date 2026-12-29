@@ -1,14 +1,32 @@
-[Event "Caro-Kann: 2.Sf3: 6.Se5? verliert die Dame"]
+[Event "?"]
 [Result "*"]
 
-1. e4 c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. Nf3 d5 { Greif das Zentrum an, c6 stützt den Bauern. [%hint Greif e4 mit dem d-Bauern an.] }
-3. exd5 cxd5 { Zurück mit dem c-Bauern, die c-Linie wird halboffen. [%hint Nimm mit dem Bauern zurück.] }
-4. d4 Nc6 { Der Springer drückt auf d4. [%cal Gc6d4] [%hint Entwickle den Damenspringer zur Mitte.] }
-5. Bd3 Bg4 { Fesselt den Sf3 an die Dame. [%cal Gg4d1] [%hint Fessle den Königsspringer.] }
-6. Ne5 { Ein Fehler: Der Springer verlässt die Fesselung, die Dame hängt. [%cal Gg4d1] } Bxd1 { Nimm die Dame, nicht zuerst den Springer. [%hint Schau, was hinter dem Springer stand.] }
-( 6... Nxe5? { Damit gibst du fast alles zurück: Nach 7.dxe5 Lxd1 holt Weiß mit 8.Lb5+ die Dame zurück. [%cal Rd3b5] } )
-7. Bb5 Rc8 { Deckt den gefesselten Sc6. [%cal Gc8c6] [%hint Decke den gefesselten Springer mit einem Turm.] }
-8. Kxd1 f6 { Vertreibt den Se5. [%cal Gf6e5] [%hint Jage den Springer aus der Mitte.] }
-9. Nxc6 bxc6 { Du hast die Dame für einen Läufer. [%cal Gc6b5] [%hint Nimm mit dem Bauern zurück und greif den Läufer an.] }
+1. e4 { Weiß greift d5 und f5 an und öffnet Dame und Läufer. [%cal Re4d5] }
+1... c6 { Warum nicht gleich ...d5? Erst so kann nach exd5 ein Bauer zurücknehmen, und dein Lc8 bleibt frei. [%cal Gc6d5] [%hint Welcher Bauer kann einen Hebel auf d5 stützen, ohne den Läufer c8 einzusperren?] }
+2. Nf3 { Weiß will d5 sofort beantworten, ohne sich mit d4 festzulegen. }
+2... d5 { Gleiche Idee wie sonst: Du greifst e4 an, c6 deckt d5. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
+3. exd5 { Weiß tauscht früh, um eigene Pläne zu haben. }
+3... cxd5 { Mit dem c-Bauern, so bekommt dein Turm später die c-Linie. [%cal Ga8c8] [%hint Womit nimmst du zurück und öffnest eine Linie?] }
+( 3... Nf6? { 4.dxc6 gewinnt einen Bauern, und dein Ersatz ist zu klein. Nimm einfach zurück. [%cal Rd5c6] } 4. dxc6 4... Nxc6 5. Bb5 )
+( 3... Bg4? { 4.dxc6 gewinnt einen Bauern. Nimm erst zurück, der Läufer kommt gleich danach. [%cal Rd5c6] } 4. dxc6 4... Nxc6 5. h3 )
+( 3... Qxd5?! { 4.Sc3 jagt deine Dame, und Weiß entwickelt dabei umsonst eine Figur. Nimm mit dem Bauern. [%csl Rd5] } 4. Nc3 4... Qa5 )
+4. d4 { Weiß besetzt die Mitte und bekommt die Abtausch-Stellung. }
+4... Nc6 { Der Springer drückt auf d4, bevor du den Läufer entwickelst. [%cal Gc6d4] [%hint Welche Figur kämpft zuerst um d4?] }
+( 4... Nf6 { Auch gut: Hier ist die Reihenfolge egal. ...Sc6 greift sofort d4 an. [%cal Gb8c6] } 5. h3 5... Nc6 )
+( 4... Bg4 { Auch gut: 5.Lb5+ stört aber kurz. Mit ...Sc6 vorher ist das Schach schon geblockt. [%cal Rf1b5] } 5. Bb5+ 5... Nc6 6. c4 )
+5. Bd3 { Weiß entwickelt. Jetzt kannst du den Sf3 fesseln. }
+5... Bg4 { Fessle den Sf3 an die Dame. [%cal Gg4d1] [%hint Welche Figur steht hinter dem Sf3?] }
+( 5... f6? { Das schwächt e6 und den König, ohne eine Figur zu entwickeln. Fessle lieber den Sf3. [%cal Gc8g4] } 6. c4 6... e6 )
+6. Ne5 { Ein Fehler: Der Springer verlässt die Fesselung, die Dame hängt. [%cal Gg4d1] }
+6... Bxd1 { Nimm die Dame, nicht erst den Springer. [%hint Was stand hinter dem Springer?] }
+( 6... Nxe5?? { 7.dxe5 Lxd1 8.Lb5+ holt die Dame zurück. Nimm zuerst die Dame. [%cal Rd3b5] } 7. dxe5 7... Bxd1 8. Bb5+ )
+( 6... Nxd4?? { Der Sf3 ist weg, also schlägt die weiße Dame deinen Lg4. Nimm du zuerst die Dame. [%cal Rd1g4] } 7. Qxg4 )
+7. Bb5 { Weiß hofft auf den Légal-Trick. Droht: Sxc6. [%cal Re5c6] }
+7... Rc8 { Der Turm deckt den gefesselten Sc6, der König bleibt sicher. [%cal Gc8c6] [%hint Wie deckst du den gefesselten Springer?] }
+( 7... Bxc2 { Gewinnt auch, aber dein Sc6 ist gefesselt: 8.Sxc6 holt Material zurück. Deck ihn erst mit dem Turm. [%cal Re5c6] } 8. Nxc6 8... Qb6 )
+( 7... f6 { Auch gut: Aber 8.Sxc6 bxc6 9.Lxc6+ greift noch deinen Turm a8 an. ...Tc8 verhindert das. [%cal Re5c6,Rb5c6] } 8. Nxc6 8... bxc6 9. Bxc6+ )
+8. Kxd1 { Weiß holt den Läufer, hat aber die Dame verloren. }
+8... f6 { Vertreib den Se5, den letzten Angreifer. [%cal Gf6e5] [%hint Welche Figur ist noch gefährlich?] }
+9. Nxc6 { Weiß tauscht den Springer. Droht: Sxd8. [%cal Rc6d8] }
+9... bxc6 { Du hast die Dame für einen Läufer, und der Lb5 wird angegriffen. [%cal Gc6b5] [%hint Wie nimmst du zurück und greifst den Läufer an?] }
 *

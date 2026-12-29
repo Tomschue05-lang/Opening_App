@@ -1,0 +1,21 @@
+[Event "Veresov: 4...dxe4 5.Sxe4 Le7 6.Lxf6 Lxf6 7.Sf3 0-0 8.c3 Sd7"]
+[Result "*"]
+
+1. d4 { Du nimmst die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... d5 { Schwarz stoppt e4. [%cal Rd5e4] }
+2. Nc3 { Du willst trotzdem e4 spielen. [%cal Gc3e4] [%hint Unterstütze e4.] }
+2... Nf6 { Schwarz bewacht e4. [%cal Rf6e4] }
+3. Bg5 { Du greifst den Wächter von e4 an. [%cal Gg5f6] [%hint Störe den Springer f6.] }
+3... e6 { Schwarz sperrt den Läufer c8 ein und fesselt sich selbst. [%cal Re6d5] }
+4. e4 { Der Plan ist erreicht: e4. [%cal Ge4d5,Ge4e5] [%hint Stoß durch.] }
+4... dxe4 { Schwarz tauscht in der Mitte. [%cal Re4d3] }
+5. Nxe4 { Du nimmst zurück und greifst f6 an. [%cal Ge4f6,Gg5f6] [%hint Nimm zurück.] }
+5... Be7 { Schwarz löst die Fesselung. [%cal Re7f6] }
+6. Bxf6 { Du tauschst und gewinnst Zeit. [%cal Gf6g7] [%hint Tausch auf f6.] }
+6... Bxf6 { Schwarz hat das Läuferpaar. [%cal Rf6d4] }
+7. Nf3 { Du entwickelst dich und stützt d4. [%cal Gf3d4] [%hint Stütze d4.] }
+7... O-O { Schwarz rochiert. [%cal Rf8d8] }
+8. c3 { Du machst d4 fest. [%cal Gc3d4] [%hint Nimm dem Läufer f6 das Ziel.] }
+8... Nd7 { Schwarz bereitet ...e5 vor. [%cal Re6e5] }
+9. Qc2 { Die Dame stützt e4 und zielt auf h7. [%cal Gc2h7,Gf1d3] [%hint Bereite Ld3 vor.] }
+*

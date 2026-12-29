@@ -1,0 +1,19 @@
+[Event "Queen's Gambit Accepted: 3.Sc3 e5 4.Sf3 exd4 5.Dxd4 Dxd4"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. Nc3 { Weiß bereitet e4 vor. [%cal Re2e4] }
+3... e5 { Du kommst dem Zentrum zuvor. [%cal Ge5d4] [%hint Greif d4 mit dem e-Bauern an.] }
+4. Nf3 { Weiß entwickelt und greift e5 an. [%cal Rf3e5] }
+4... exd4 { Du nimmst mit Angriff auf c3. [%cal Gd4c3] [%hint Nimm auf d4.] }
+( 4... Bb4? { 5.Sxe5 holt einen Bauern umsonst. Nimm auf d4. [%cal Rf3e5] } )
+5. Qxd4 { Weiß tauscht die Damen. [%cal Rd4d8] }
+5... Qxd4 { Das Endspiel ist bequem für dich. [%cal Gd4d1] [%hint Tausche die Damen.] }
+6. Nxd4 { Weiß holt den Bauern. [%cal Rd4b5] }
+6... Nf6 { Du bewachst d5 und e4. [%cal Gf6e4,Gf6d5] [%hint Entwickle den Königsspringer.] }
+7. e3 { Weiß will auf c4 nehmen. [%cal Rf1c4] }
+7... Bd6 { Der Läufer deckt c7 und schaut nach h2. [%cal Gd6c7,Gd6h2] [%hint Decke c7 mit dem Läufer.] }
+*

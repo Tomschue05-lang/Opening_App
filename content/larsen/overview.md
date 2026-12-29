@@ -1,12 +1,12 @@
 > Der Läufer geht nach b2 und zielt auf die lange Diagonale: Du kontrollierst e5 und g7, ohne das Zentrum früh zu besetzen.
 
 ## Die Idee
-Nach 1.b3 und 2.Lb2 hat der Läufer freie Sicht auf e5 und g7. Mit e3, Sf3 und c4 baust du flexibel auf und entscheidest später, ob du mit d4 oder f4 angreifst.
+Nach 1.b3 und 2.Lb2 zielt der Läufer auf e5 und dahinter auf g7. Mit e3, Sf3 und c4 baust du flexibel auf und entscheidest später, ob du mit d4 oder f4 angreifst.
 
 ```brett
 züge: 1.b3 e5 2.Bb2 Nc6 3.e3
-pfeile: [%cal Gb2g7,Gb2e5] [%csl Ye5]
-text: Der Lb2 drückt auf e5 und g7.
+pfeile: [%cal Gb2e5] [%csl Ye5]
+text: Der Lb2 greift e5 an. Verschwindet dieser Bauer, wirkt der Läufer bis g7.
 ```
 
 ## Bauernhebel
@@ -33,4 +33,13 @@ text: Der Lb2 drückt auf e5 und g7.
 
 ## Risiken
 - Zu passives Spiel überlässt Schwarz das Zentrum.
-- Der Lb2 kann durch ...f6 oder ...Sc6-d4 behindert werden.
+- Deckt Schwarz e5 fest mit ...d6 oder ...f6, bleibt dein Lb2 lange wirkungslos.
+
+## Praxis statt Engine
+Stockfish sieht dich nach 1.b3 minimal hinten (rund −0,2), einen Vorteil gibt es objektiv nicht. Praktisch kennen viele Gegner die Stellungen kaum, und dein Aufbau mit Lb2, e3, Lb5 oder Le2 und c4 ist leicht zu merken.
+
+## Fallen zum Bestrafen
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
+
+- Nach 1.b3 e6 2.Lb2 d5 3.e3 Sf6 4.Sf3 Le7 5.c4 c5 6.cxd5: **6...Sxd5?** Antwort: **7.Lxg7** (+1,6 für dich, Häufigkeit etwa 19 %). Der Springer hat die Diagonale nach g7 geöffnet.
+- Nach 1.b3 e5 2.Lb2 Sc6 3.e3 d5 4.Lb5 Ld6 5.f4 Dh4+ 6.g3: **6...Dg4?** Antwort: **7.fxe5** (+2,2 für dich, Häufigkeit etwa 12 %). Du gewinnst einen Bauern und greifst den Ld6 an.

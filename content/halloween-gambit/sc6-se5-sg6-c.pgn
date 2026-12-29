@@ -1,0 +1,25 @@
+[Event "Halloween Gambit: 7...Sg6 8.e5 Sg8 9.d6 Lxd6 10.exd6"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4e5] [%hint Beginne mit dem Königsbauern.] }
+1... e5 { Schwarz hält dagegen. [%cal Re5d4] }
+2. Nf3 { Du greifst e5 an. [%cal Gf3e5] [%hint Greif e5 an.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Nc3 { Du entwickelst dich ruhig, noch ahnt Schwarz nichts. [%cal Gc3e4] [%hint Entwickle den Damenspringer.] }
+3... Nf6 { Das Vierspringerspiel. [%cal Rf6e4] }
+4. Nxe5 { Das ist das Halloween-Gambit: ein Springer für die ganze Mitte. [%cal Ge5c6] [%hint Opfere den Springer auf e5.] }
+4... Nxe5 { Schwarz nimmt an. [%cal Re5c4] }
+5. d4 { Deine Bauern jagen jetzt die Springer. [%cal Gd4e5] [%hint Greif den Springer an.] }
+5... Nc6 { Der Springer geht zurück. [%cal Rc6d4] }
+6. d5 { Du jagst ihn weiter. [%cal Gd5c6] [%hint Greif den Springer wieder an.] }
+6... Ne5 { Er springt nach vorn. [%cal Re5c4] }
+7. f4 { Du jagst ihn noch einmal. [%cal Gf4e5] [%hint Greif ihn mit dem f-Bauern an.] }
+( 7. Be2? { Zu langsam: Jag den Springer mit f4. [%cal Gf2f4] } )
+7... Ng6 { Er steht jetzt am Rand des Geschehens. [%cal Rg6f4] }
+8. e5 { Jetzt läuft der zweite Springer. [%cal Ge5f6] [%hint Greif f6 an.] }
+8... Ng8 { Schwarz steht fast wie am Anfang. [%cal Rg8h6] }
+9. d6 { Du sperrst die schwarzen Figuren ein. [%cal Gd6c7,Gc3d5] [%hint Stoß den d-Bauern vor.] }
+( 9. Bc4? { Spielbar, aber d6 lähmt Schwarz sofort. [%cal Gd5d6] } )
+9... Bxd6 { Schwarz gibt eine Figur zurück. [%cal Rd6f4] }
+10. exd6 { Du hast die Figur wieder und den besseren Aufbau. [%cal Gd6c7] [%hint Nimm den Läufer.] }
+*

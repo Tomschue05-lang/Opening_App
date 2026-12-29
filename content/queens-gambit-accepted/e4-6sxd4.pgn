@@ -1,0 +1,24 @@
+[Event "Queen's Gambit Accepted: 5.Lxc4 Sc6 6.Sxd4? Dxd4"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. e4 { Weiß nimmt die ganze Mitte. [%cal Rf1c4] }
+3... e5 { Du brichst das Zentrum sofort auf. [%cal Ge5d4] [%hint Greif d4 mit dem e-Bauern an.] }
+4. Nf3 { Die beste Antwort: Der Springer greift e5 an. [%cal Rf3e5] }
+4... exd4 { Du nimmst einen zweiten Bauern. [%cal Gd8d4] [%hint Nimm auf d4.] }
+( 4... Bg4? { 5.Lxc4 greift f7 an, und Lxf7+ droht. Nimm auf d4. [%cal Rf1c4] } )
+5. Bxc4 { Weiß zielt auf f7. [%cal Rc4f7] }
+5... Nc6 { Du deckst d4 und bewachst e5. [%cal Gc6d4,Gc6e5] [%hint Entwickle und decke d4.] }
+( 5... Bg4? { 6.Db3 greift f7 und b7 zugleich an. Decke erst d4. [%cal Rd1b3] } )
+( 5... Bc5? { 6.Se5 greift f7 zweimal an. Decke erst d4. [%cal Rf3e5] } )
+6. Nxd4 { Weiß übersieht: Zwei greifen d4 an, nur einer deckt. [%cal Rd4c6] }
+6... Qxd4 { Du gewinnst eine Figur. [%cal Gd4d1,Gd4c4] [%hint Nimm den Springer mit der Dame.] }
+7. Qb3 { Weiß greift f7 an. [%cal Rb3f7,Rc4f7] }
+7... Qxe4+ { Du nimmst noch einen Bauern mit Schach. [%cal Ge4e1] [%hint Nimm mit Schach.] }
+8. Be3 { Weiß blockt. [%cal Rc4f7] }
+8... Qg6 { Die Dame deckt f7 und greift g2 an. [%cal Gg6f7,Gg6g2] [%hint Decke f7 mit der Dame.] }
+( 8... Qxg2?! { 9.Lxf7+ Ke7 zwingt deinen König in die Mitte. Decke zuerst f7. [%cal Rc4f7] } )
+*

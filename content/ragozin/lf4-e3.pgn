@@ -1,0 +1,21 @@
+[Event "Ragozin: 5.Lf4 0-0 6.e3"]
+[Result "*"]
+
+1. d4 { Weiß nimmt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stoppst e4. [%cal Gd5e4] [%hint Stell den Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 an. [%cal Rc4d5] }
+2... e6 { Du stützt d5. [%cal Ge6d5] [%hint Deck d5 mit dem e-Bauern.] }
+3. Nc3 { Weiß drückt auf d5 und will e4. [%cal Rc3d5,Rc3e4] }
+3... Nf6 { Du bewachst d5 und e4. [%cal Gf6d5,Gf6e4] [%hint Entwickle den Königsspringer.] }
+4. Nf3 { Weiß entwickelt sich. [%cal Rf3e5] }
+4... Bb4 { Das ist Ragozin: Du fesselst den Springer c3. [%cal Gb4c3] [%hint Fessle den Springer.] }
+5. Bf4 { Weiß spielt wie im London-System. [%cal Rf4c7] }
+5... O-O { Dein König ist sicher. [%cal Gc7c5] [%hint Rochiere.] }
+( 5... Ne4? { Spielbar, aber die Rochade ist einfacher. [%cal Ge8g8] } )
+6. e3 { Weiß stützt d4. [%cal Re3d4] }
+6... c5 { Du greifst d4 an. [%cal Gc5d4] [%hint Greif die Mitte an.] }
+7. Rc1 { Weiß deckt c3. [%cal Rc1c3] }
+7... cxd4 { Du öffnest die Mitte. [%cal Gd4e3] [%hint Tausch auf d4.] }
+8. exd4 { Weiß nimmt zurück. [%cal Rd4e5] }
+8... b6 { Dein Läufer kommt nach b7 oder a6. [%cal Gc8b7] [%hint Mach dem Damenläufer Platz.] }
+*

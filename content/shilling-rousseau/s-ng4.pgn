@@ -1,0 +1,22 @@
+[Event "Shilling and Rousseau: 5.Sg4?"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Rf1c4] }
+1... e5 { Du hältst dagegen. [%cal Gf8c5] [%hint Besetz ebenfalls die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Deck den Bauern e5.] }
+3. Bc4 { Weiß zielt auf f7. [%cal Rc4f7] }
+3... Nd4 { Shilling: Du bietest e5 als Köder an. [%cal Gd4f3] [%hint Spring in die Mitte.] }
+4. Nxe5 { Weiß nimmt den Köder. [%cal Re5f7] }
+4... Qg5 { Die Dame greift e5 und g2 zugleich an. [%cal Gg5e5,Gg5g2] [%hint Greif zwei Ziele mit der Dame an.] }
+5. Ng4 { Weiß rettet den Springer und deckt nichts. [%cal Rg4e3] }
+5... d5 { Du greifst Läufer und Springer an. [%cal Gd5c4,Gc8g4] [%hint Greif zwei Figuren mit dem d-Bauern an.] }
+6. Bxd5 { Weiß nimmt. [%cal Rd5f7] }
+6... Bxg4 { Du gewinnst eine Figur und greifst die Dame an. [%cal Gg4d1] [%hint Nimm den Springer.] }
+7. f3 { Weiß greift den Läufer an. [%cal Rf3g4] }
+7... Be6 { Du ziehst zurück und bietest Tausch an. [%cal Ge6d5,Gg5g2] [%hint Zieh den Läufer und greif d5 an.] }
+8. O-O { Weiß bringt den König in Sicherheit. [%cal Rf1f2] }
+8... Bxd5 { Du tauschst, denn du hast eine Figur mehr. [%cal Gd5e4] [%hint Tausch die Läufer.] }
+9. exd5 { Weiß nimmt zurück. [%cal Rd5d6] }
+9... Qxd5 { Mit der Mehrfigur gewinnst du in Ruhe. [%cal Gd4c2] [%hint Nimm den Bauern.] }
+*

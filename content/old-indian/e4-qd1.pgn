@@ -1,0 +1,21 @@
+[Event "Old Indian: 4.e4 exd4 5.Dxd4 Sc6 6.Dd1"]
+[Result "*"]
+
+1. d4 { Weiß nimmt die Mitte. [%cal Rd4e5] }
+1... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Kontrolliere e4.] }
+2. c4 { Weiß nimmt Raum am Damenflügel. [%cal Rc4d5] }
+2... d6 { Du bereitest ...e5 vor. [%cal Ge7e5] [%hint Stütze e5.] }
+3. Nc3 { Weiß will e4 spielen. [%cal Re2e4] }
+3... e5 { Du greifst d4 an, bevor Weiß fertig ist. [%cal Ge5d4] [%hint Schlag sofort in der Mitte zu.] }
+4. e4 { Weiß lässt d4 nur einmal gedeckt. [%cal Re4e5] }
+4... exd4 { Du lockst die Dame heraus. [%cal Gd4c3] [%hint Tausch auf d4.] }
+( 4... Nc6? { Tausch zuerst, dann kommt der Springer mit Tempo. [%cal Ge5d4] } )
+5. Qxd4 { Weiß nimmt mit der Dame. [%cal Rd4a7] }
+5... Nc6 { Du jagst die Dame. [%cal Gc6d4] [%hint Entwickle dich mit Tempo.] }
+6. Qd1 { Die Dame geht nach Hause. [%cal Rd1d6] }
+6... g6 { Der Läufer kommt auf die lange Diagonale. [%cal Gf8g7] [%hint Bereite ...Lg7 vor.] }
+7. Nf3 { Weiß entwickelt sich. [%cal Rf3d4] }
+7... Bg7 { Der Läufer schaut auf c3. [%cal Gg7c3] [%hint Besetze die Diagonale.] }
+8. Be2 { Weiß bereitet die Rochade vor. [%cal Re1g1] }
+8... O-O { Dein König ist sicher, ...Te8 greift e4 an. [%cal Gf8e8] [%hint Rochiere, dann ...Te8.] }
+*

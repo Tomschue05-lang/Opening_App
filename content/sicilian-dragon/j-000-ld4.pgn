@@ -1,0 +1,32 @@
+[Event "Sicilian Defense, Dragon Variation: 9.0-0-0 d5 10.exd5 Sxd5 11.Sxc6 bxc6 12.Ld4"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... d6 { Du nimmst Weiß das Feld e5. [%cal Gd6e5] [%hint Kontrolliere e5 mit einem Bauern.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc5d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+5... g6 { Der Drache: Dein Läufer kommt auf die lange Diagonale. [%cal Gf8g7] [%hint Mach dem Königsläufer den Weg nach g7 frei.] }
+6. Be3 { Weiß bereitet Dd2 und die lange Rochade vor. [%cal Rd1d2] }
+6... Bg7 { Der Läufer drückt auf d4 und schaut bis b2. [%cal Gg7d4] [%hint Stell den Läufer auf die lange Diagonale.] }
+( 6... Ng4? { 7.Lb5+ gewinnt Material: Der Sg4 hängt, sobald du blockst. Spiel erst 6...Lg7. [%cal Rf1b5,Rd1g4] } )
+7. f3 { Weiß nimmt dir g4 und stützt e4. Das ist der Jugoslawische Angriff. [%cal Rf3g4,Rf3e4] }
+7... O-O { Dein König steht sicher, bis der h-Bauer kommt. [%hint Bring den König in Sicherheit.] }
+8. Qd2 { Weiß will lang rochieren und Lh6 spielen. [%cal Re3h6] }
+8... Nc6 { Du entwickelst und greifst d4 noch einmal an. [%cal Gc6d4,Gg7d4] [%hint Entwickle mit Druck auf d4.] }
+9. O-O-O { Ohne Lc4 ist das Feld d5 frei. [%cal Rh2h4] }
+9... d5 { Der Befreiungsschlag öffnet die Mitte. [%cal Gd5e4] [%hint Schlag in der Mitte zu.] }
+10. exd5 { Weiß nimmt. [%cal Rd5c6] }
+10... Nxd5 { Du nimmst zurück, dein Lg7 schaut auf b2. [%cal Gg7d4] [%hint Nimm mit dem Springer.] }
+11. Nxc6 { Weiß tauscht. [%cal Rc6d8] }
+11... bxc6 { Du öffnest die b-Linie gegen den König. [%cal Ga8b8] [%hint Nimm mit dem Bauern zur Mitte.] }
+12. Bd4 { Weiß will deinen starken Läufer tauschen. [%cal Rd4g7] }
+12... Bxd4 { Du tauschst mit. [%cal Gg7d4] [%hint Tausche die Läufer.] }
+13. Qxd4 { Die Dame steht zentral. [%cal Rd4d5] }
+13... Qb6 { Du bietest den Damentausch an, dein König wird sicherer. [%cal Gb6d4,Gb6b2] [%hint Biete den Damentausch an.] }
+( 13... Nxc3? { 14.Dxc3 lässt dir nur schwache Bauern. Biete mit 13...Db6 den Damentausch an. [%cal Rd4c3] } )
+*

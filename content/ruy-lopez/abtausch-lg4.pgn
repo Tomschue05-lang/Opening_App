@@ -1,0 +1,25 @@
+[Event "Spanisch: Abtausch 5...Lg4 mit 6.h3 h5"]
+[Result "*"]
+
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Besetze das Zentrum mit einem Bauern.] }
+1... e5 { Schwarz nimmt sich ebenfalls einen Teil der Mitte und öffnet dem Lf8 den Weg. }
+2. Nf3 { Du greifst e5 an. Schwarz muss sich schon im zweiten Zug kümmern. [%cal Gf3e5] [%hint Greif den Bauern e5 mit einer Figur an.] }
+2... Nc6 { Dieser Springer ist der einzige Verteidiger von e5. Merk ihn dir. [%cal Rc6e5] }
+3. Bb5 { Du nimmst den einzigen Verteidiger von e5 aufs Korn. [%cal Gb5c6,Gf3e5] [%hint Wer deckt e5? Greif genau diese Figur an.] }
+3... a6 { Schwarz fragt den Läufer, denn der Bauer e5 ist noch nicht verloren: Nach Lxc6 und Sxe5 holt ...Dd4 ihn zurück. [%cal Ra6b5] }
+4. Bxc6 { Du gibst einen Läufer. Dafür kann Schwarz links kaum noch einen Freibauern machen. [%cal Gb5c6] [%hint Tausch den Läufer gegen die Bauernstruktur.] }
+4... dxc6 { Schwarz hat das Läuferpaar, aber Doppelbauern. [%csl Rc6,Rc7] }
+5. O-O { Jetzt droht Sxe5 wirklich: Auf ...Dd4 folgt Sf3, und ...Dxe4 scheitert an Te1. [%cal Gf3e5,Gf1e1] [%hint Mach die Drohung auf e5 erst echt.] }
+( 5. Nxe5?! { Zu früh: 5...Dd4 greift Se5 und e4 an, der Bauer ist wieder weg. Erst 5.0-0. } )
+5... Bg4 { Schwarz fesselt den Sf3 und schützt so e5. [%cal Rg4d1] }
+6. h3 { Du fragst den Läufer. [%cal Gh3g4] [%hint Frag den Läufer mit dem Randbauern.] }
+6... h5 { Der Köder: Nimmst du auf g4, öffnet Schwarz die h-Linie. [%cal Rh5g4,Rh8h1] }
+7. d3 { Du lässt den Köder stehen und deckst e4. [%cal Gd3e4] [%hint Nimm den Läufer nicht, stütze lieber e4.] }
+( 7. hxg4? { Nach 7...hxg4 verliert jeder Springerzug wegen 8...Dh4 mit Matt auf der h-Linie. [%cal Rh5g4,Rd8h4] } )
+7... Qf6 { Schwarz droht, dir mit ...Lxf3 die Bauern zu verderben. [%cal Rg4f3,Rf6f3] }
+8. Nbd2 { Der Springer deckt f3. [%cal Gd2f3] [%hint Deck den gefesselten Springer.] }
+8... Ne7 { Schwarz bringt den Springer nach g6. }
+9. Re1 { Dein König bekommt das Fluchtfeld f1. [%csl Gf1] [%hint Mach deinem König ein Feld frei.] }
+9... Ng6 { Der Springer schaut nach f4. [%cal Rg6f4] }
+10. d4 { Du öffnest das Zentrum, während der schwarze König noch dort steht. [%cal Gd4e5] [%hint Schlag im Zentrum zu.] }
+*

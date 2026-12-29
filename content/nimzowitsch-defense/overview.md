@@ -34,3 +34,18 @@ text: Vorstoßvariante: Läufer draußen, dann ...f6 gegen e5.
 ## Schwächen
 - Weiß kann mit 2.d4 d5 3.e5 Raum gewinnen.
 - Der Sc6 blockiert den c-Bauern, ...c6 ist nicht mehr möglich.
+
+## Langfristige Chancen
+- Nach ...e5 oder ...d5 hast du die Mitte zurück und normale Entwicklung.
+
+## Risiken
+- Nach d4-d5 verliert dein Sc6 Zeit.
+- Der Springer versperrt den c-Bauern, darum fehlt dir der Hebel ...c5.
+
+## Praxis statt Engine
+Stockfish gibt Weiß rund +0,3, weil Weiß leichter Raum gewinnt. Praktisch wird 1...Sc6 selten gespielt, darum kennst du die Stellungen oft besser als dein Gegner. Gegen den Vorstoß e5 merkst du dir ...Lf5, ...e6, ...Sge7 und ...f6.
+
+## Fallen zum Bestrafen
+Züge, die Spieler mit 1100 bis 1500 Elo hier oft wählen (Schätzung des Modells Maia), mit Stockfish geprüft:
+
+- Nach 1.e4 Sc6 2.d4 d5 3.exd5 Dxd5 4.Sf3 Lg4 5.Le2 0-0-0 6.Le3 Sf6 7.Sbd2 Df5 8.0-0 e5: **9.Ld3?** Antwort: **9...e4** (+4,2 für dich, Häufigkeit etwa 14 %). Der Bauer gabelt Läufer und Springer.

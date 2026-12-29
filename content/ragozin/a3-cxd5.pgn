@@ -1,0 +1,22 @@
+[Event "Ragozin: 5.a3 Lxc3+ 6.bxc3 0-0 7.cxd5"]
+[Result "*"]
+
+1. d4 { Weiß nimmt die Mitte. [%cal Rd4e5] }
+1... d5 { Du stoppst e4. [%cal Gd5e4] [%hint Stell den Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 an. [%cal Rc4d5] }
+2... e6 { Du stützt d5. [%cal Ge6d5] [%hint Deck d5 mit dem e-Bauern.] }
+3. Nc3 { Weiß drückt auf d5 und will e4. [%cal Rc3d5,Rc3e4] }
+3... Nf6 { Du bewachst d5 und e4. [%cal Gf6d5,Gf6e4] [%hint Entwickle den Königsspringer.] }
+4. Nf3 { Weiß entwickelt sich. [%cal Rf3e5] }
+4... Bb4 { Das ist Ragozin: Du fesselst den Springer c3. [%cal Gb4c3] [%hint Fessle den Springer.] }
+5. a3 { Weiß fragt den Läufer sofort. [%cal Ra3b4] }
+5... Bxc3+ { Du schwächst die weißen Bauern. [%cal Gc3e1] [%hint Tausch auf c3.] }
+( 5... Be7? { Dann war dein Läuferzug umsonst. Tausch auf c3. [%cal Rc4d5] } )
+( 5... Ba5? { Dann fängt b4 deinen Läufer. [%cal Rb2b4] } )
+6. bxc3 { Weiß nimmt zurück. [%cal Rc3d4] }
+6... O-O { Dein König ist sicher. [%cal Gc7c5] [%hint Rochiere.] }
+7. cxd5 { Weiß löst den Doppelbauern auf. [%cal Rd5e6] }
+7... exd5 { Du nimmst zurück und öffnest die e-Linie. [%cal Gf8e8] [%hint Nimm mit dem Bauern.] }
+8. Qc2 { Weiß bewacht e4. [%cal Rc2e4] }
+8... Re8 { Dein Turm hält den König in der Mitte fest. [%cal Ge8e2] [%hint Besetz die offene Linie.] }
+*

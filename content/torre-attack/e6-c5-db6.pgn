@@ -1,0 +1,20 @@
+[Event "Torre Attack: 3...c5 4.e3 Db6 5.Sbd2 Dxb2"]
+[Result "*"]
+
+1. d4 { Du nimmst die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... Nf6 { Schwarz verhindert e4. [%cal Rf6e4] }
+2. Nf3 { Du hältst ...e5 auf und lässt dir alles offen. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+2... e6 { Schwarz sperrt den Läufer c8 ein. [%cal Re6d5] }
+3. Bg5 { Das ist Torre: Dein Läufer steht vor der Bauernkette. [%cal Gg5f6] [%hint Fessle den Springer.] }
+3... c5 { Schwarz greift d4 an. [%cal Rc5d4] }
+4. e3 { Du stützt d4. [%cal Ge3d4] [%hint Stütze d4.] }
+4... Qb6 { Schwarz greift b2 an. [%cal Rb6b2] }
+5. Nbd2 { Du bietest den Bauern b2 an. [%cal Gd2c4] [%hint Entwickle dich und lass b2 stehen.] }
+( 5. b3? { Dann greift ...Se4 g5 und c3 an. [%cal Rf6e4] } )
+5... Qxb2 { Schwarz nimmt den Bauern. [%cal Rb2a1] }
+6. Bd3 { Du bekommst Entwicklung für den Bauern. [%cal Ga1b1,Gd3h7] [%hint Entwickle den Läufer.] }
+6... d5 { Schwarz nimmt Sc4 weg. [%cal Rd5c4] }
+7. Rb1 { Du jagst die Dame. [%cal Gb1b2] [%hint Greif die Dame mit dem Turm an.] }
+7... Qa3 { Die Dame hält c5 im Blick. [%cal Ra3d3] }
+8. Bxf6 { Du zerstörst die Bauern vor dem König. [%cal Gf6g7] [%hint Tausch auf f6.] }
+*

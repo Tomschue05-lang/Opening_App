@@ -1,19 +1,22 @@
 [Event "Bishop's Opening: 3.Sc3 Lc5 4.d3 und 7.Sa4"]
 [Result "*"]
 
-1. e4 { Nimmt die Mitte und macht Läufer und Dame den Weg frei. [%hint Der Königsbauer zwei Felder.] }
-1... e5
-2. Bc4 { Der Läufer zielt auf f7. [%cal Gc4f7] [%hint Der Läufer zielt auf den schwächsten Punkt.] }
-2... Nf6
-3. Nc3 { Entwickle den Damenspringer. [%hint Der Damenspringer kommt ins Spiel.] }
+1. e4 { Du besetzt die Mitte und öffnest Läufer und Dame den Weg. [%hint Welcher Bauer macht zwei Figuren auf einmal frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen. Dieser Bauer wird später dein Ziel. }
+2. Bc4 { Der Läufer zielt auf f7 und bremst ...d5. Dein f-Bauer bleibt frei. [%cal Gc4f7,Gc4d5] [%csl Yf7] [%hint Welches schwarze Feld deckt nur der König?] }
+2... Nf6 { Schwarz greift e4 an, denn dein Läufer lässt e5 in Ruhe. [%cal Rf6e4] }
+3. Nc3 { Sc3 deckt e4 mit einer Figur und hält den f-Bauern frei. [%cal Gc3e4] [%hint Welche Figur kann e4 decken, ohne einen Bauern zu ziehen?] }
+( 3. f4?! { Zu früh: 3...Sxe4 nimmt den Bauern. Erst e4 sichern, dann darf der f-Bauer laufen. [%cal Rf6e4] } )
 3... Bc5 { Schwarz entwickelt aktiv und schaut auf f2. [%cal Rc5f2] }
-4. d3 { Stützt e4 und öffnet den Lc1. [%cal Gd3e4] [%hint Sichere das Zentrum ruhig ab.] }
-( 4. Nf3 )
-4... d6
-5. h3 { Kein ...Lg4, dein Spiel bleibt ungestört. [%csl Yg4] [%hint Nimm dem Lc8 ein Feld.] }
-( 5. Bg5 )
-5... Be6
-6. Bxe6 { Du tauschst den starken Läufer und verdoppelst Bauern. [%cal Ge6f7] [%hint Beseitige den Läufer, der dir gegenübersteht.] }
-6... fxe6
-7. Na4 { Der Springer jagt den Lc5. [%cal Ga4c5] [%hint Greif den starken Läufer an.] }
+4. d3 { e4 steht doppelt fest, und der Lc1 kommt frei. [%cal Gd3e4] [%hint Wie festigst du e4 und öffnest den zweiten Läufer?] }
+( 4. Nf3 { Auch gut: erst den Königsspringer entwickeln. } )
+4... d6 { Schwarz deckt e5 und den Lc5 und öffnet dem Lc8 den Weg. }
+5. h3 { Du verbietest ...Lg4, damit dein Königsspringer frei bleibt. [%csl Yg4] [%hint Welches Feld solltest du dem Lc8 wegnehmen?] }
+( 5. Bg5 { Auch gut: Du fesselst den Sf6 an die Dame. [%cal Gg5f6] } )
+( 5. Na4 { Auch gut: Du jagst sofort den Lc5. [%cal Ga4c5] } )
+5... Be6 { Schwarz will deinen starken Läufer tauschen. [%cal Re6c4] }
+6. Bxe6 { Der Tausch gibt Schwarz Doppelbauern auf der e-Linie. [%cal Gc4e6] [%hint Was passiert mit den schwarzen Bauern, wenn du tauschst?] }
+( 6. Bb3 { Auch gut: Du weichst aus und behältst den Läufer. } )
+6... fxe6 { Die Bauern stehen doppelt, dafür hat Schwarz die f-Linie. }
+7. Na4 { Jetzt fehlt nur noch sein zweiter Läufer. Der Springer greift ihn an. [%cal Ga4c5] [%hint Welche starke Figur hat Schwarz noch?] }
 *

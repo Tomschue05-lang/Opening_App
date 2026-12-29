@@ -269,6 +269,16 @@ def _classify_str(moves: str, side: str, without: tuple[str, ...] = ()):
     return chesscom.classify({"moves": ms, "side": side, "eco_name": "", "eco": ""}, Book(CONTENT_DIR), rep)
 
 
+def test_classify_scans_content_files_only_once(monkeypatch):
+    from opening_trainer.book import Book
+
+    calls = []
+    original = Book._signature
+    monkeypatch.setattr(Book, "_signature", lambda self: calls.append(1) or original(self))
+    _classify_str("e4 c6 Nf3 d5 d3", "b")
+    assert len(calls) == 1
+
+
 def test_early_deviation_in_family_goes_to_repertoire():
     # 1.e4 c6 2.Nf3 d5: nach 2.Sf3 ist die Linie nicht mehr im Caro-Kann-Repertoire, die Familie schon
     c = _classify_str("e4 c6 Nf3 d5 d3", "b")
@@ -281,7 +291,7 @@ def test_early_deviation_in_family_goes_to_repertoire():
 def test_foreign_family_keeps_english_family_name():
     c = _classify_str("e4 e6 d4 d5 e5", "b")
     assert c["opening"]["id"] == "french"
-    c = _classify_str("b4 e5 Bb2 Bxb4", "w")  # Polnisch: nicht im Repertoire
+    c = _classify_str("b4 e5 Bb2 Bxb4", "w", ("sokolsky",))  # Polnisch: hier nicht im Repertoire
     assert c["opening"]["in_repertoire"] is False
     assert c["opening"]["name"] == "Polish Opening"
 
@@ -303,12 +313,24 @@ def test_white_opening_of_the_family_gets_the_game():
 def test_sub_opening_takes_family_without_own_parent():
     # Weiß gegen Sizilianisch/Caro-Kann ohne eigenes Weiß-Eltern-Opening: das Unter-Opening (Alapin, Alien Gambit)
     # bekommt die Familie, die Abweichung zeigt den eigenen Zug
-    without = ("sicilian-open", "caro-kann-advance")
+    # van-geet auch weg: 1.Sc3 d5 2.e4 c6 geht in Caro-Kann über und zählt sonst zur Familie
+    without = ("sicilian-open", "sicilian-rossolimo", "caro-kann-advance", "kings-indian-attack", "van-geet")
     c = _classify_str("e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6", "w", without)
     assert c["opening"]["id"] == "sicilian-alapin" and c["opening"]["in_repertoire"]
     c = _classify_str("e4 c6 Bc4 d5 exd5 cxd5", "w", without)
     assert c["opening"]["id"] == "alien-gambit"
     assert c["left_repertoire_at"]["who"] == "me"
+
+
+def test_sub_opening_wins_a_tie_only_from_its_own_position():
+    # 3...Sxe4 verlässt Petrow und Stafford-Gambit an derselben Stelle: Die Partie bleibt beim Eltern-Opening
+    c = _classify_str("e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 Qe7", "b")
+    assert c["opening"]["id"] == "petrov"
+    c = _classify_str("e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6", "b")
+    assert c["opening"]["id"] == "stafford-gambit"
+    # Das Unter-Opening steht im Alphabet vor dem Eltern-Opening
+    c = _classify_str("d4 d5 Nc3 Nf6 Bf4 c5", "w")
+    assert c["opening"]["id"] == "jobava-london"
 
 
 # ───────── Profilbild

@@ -1,0 +1,31 @@
+[Event "Fried Liver Attack: 7...Ke6 8.Sc3 Sd4 mit 9...Ke7??: Matt"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und gibst dem Läufer den Weg nach c4, Richtung f7. [%cal Gf1c4] [%hint Welcher Bauer macht deinem Königsläufer den Weg frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du greifst e5 an. Schwarz muss reagieren, bevor er in Ruhe aufbauen kann. [%cal Gf3e5] [%hint Was kann Schwarz jetzt nicht ignorieren?] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { f7 deckt nur der König. Darum zielt dein Läufer genau dorthin. [%cal Gc4f7] [%hint Welches schwarze Feld hat nur einen Verteidiger?] }
+3... Nf6 { Schwarz greift e4 an und lässt dafür Sg5 gegen f7 zu. [%cal Rf6e4] }
+4. Ng5 { Sg5 und Lc4 greifen f7 zweimal an. Jetzt, weil Schwarz noch nicht rochiert hat. [%cal Gg5f7,Gc4f7] [%hint Dein Läufer braucht Hilfe auf f7. Welche Figur kommt hin?] }
+( 4. d3 { Auch gut: Du deckst e4 und spielst ruhig weiter. [%cal Gd3e4] } )
+4... d5 { Decken reicht nicht: ...d5 sperrt deinen Lc4 aus. Das ist der einzige gute Zug. [%cal Rd5c4] }
+5. exd5 { Du hältst die Diagonale zu und greifst gleichzeitig den Sc6 an. [%cal Gd5c6] [%hint Wie nimmst du so, dass Schwarz sofort wieder reagieren muss?] }
+( 5. Bxd5?? { Nach 5...Sxd5 6.exd5 Dxg5 ist dein ungedeckter Springer weg. Nimm mit dem Bauern. [%cal Rd8g5] } )
+5... Nxd5 { Sieht natürlich aus, aber der Sd5 steht zwischen deinem Lc4 und f7. Nur die Dame deckt ihn. [%cal Gc4f7] }
+6. Nxf7 { Nimmt der König auf f7, ist der Sd5 gefesselt und du gibst mit Tempo Schach. [%cal Gf7d8,Gf7h8] [%hint Wie holst du den König vor den Sd5 auf die Läuferdiagonale?] }
+( 6. Qf3? { 6...Dxg5 nimmt deinen ungedeckten Springer. Opfere ihn lieber auf f7. [%cal Rd8g5] } )
+( 6. d4 { Auch gut: Du öffnest erst die Mitte und opferst später. [%cal Gd4e5] } )
+6... Kxf7 { Schwarz muss nehmen, sonst fällt Dame oder Turm. [%cal Rf7e6] }
+7. Qf3+ { Schach und zweiter Angreifer auf d5. Der Sd5 ist gefesselt, nur die Dame deckt ihn. [%cal Gf3f7,Gf3d5,Gc4d5] [%hint Welches Schach greift zugleich den gefesselten Springer an?] }
+7... Ke6 { Der König muss selbst nach vorn, um den Sd5 ein zweites Mal zu decken. [%cal Re6d5] }
+8. Nc3 { Dritter Angreifer. Der Sd5 darf wegen der Fesselung nicht weg, also häufst du Druck auf ihn. [%cal Gc3d5,Gc4d5,Gf3d5] [%hint Der Sd5 kann nicht fliehen. Wer greift ihn noch an?] }
+8... Nd4 { Schwarz greift Dame und c2 an, doch dieser Springer deckt d5 nicht. [%cal Rd4f3,Rd4c2] }
+9. Bxd5+ { Schach geht vor: Du nimmst zuerst auf d5 und rettest danach die Dame. [%cal Gd5e6] [%hint Deine Dame hängt. Gibt es zuerst ein Schach?] }
+( 9. Qd1?? { 9...c6 stützt den Sd5, und dein Angriff ist vorbei. Nimm erst mit Schach. [%csl Rd5] } )
+9... Ke7 { Der falsche Weg: Jetzt ist es Matt in zwei Zügen. [%cal Re6e7] }
+10. Qf7+ { Die Dame geht direkt vor den König, gedeckt vom Ld5. Er muss nach d6. [%cal Gf7e7,Gd5f7] [%hint Welches Schach lässt nur ein Fluchtfeld?] }
+10... Kd6 { Der einzige Zug. [%cal Re7d6] }
+11. Ne4# { Matt: Dame, Läufer und Springer nehmen alle Felder. [%cal Ge4d6] [%hint Welche Figur fehlt noch im Angriff?] }
+( 11. Nb5+?? { 11...Sxb5 schlägt den Springer. Matt setzt nur der Sprung nach e4. [%cal Rd4b5] } )
+*

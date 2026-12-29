@@ -1,0 +1,22 @@
+[Event "Queen's Gambit Accepted: 6.0-0 a6 7.a4 Sc6"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. Nf3 { Weiß verhindert ...e5. [%cal Rf3e5] }
+3... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+4. e3 { Weiß will auf c4 zurücknehmen. [%cal Rf1c4] }
+4... e6 { Du öffnest den Weg für den Läufer f8. [%cal Gf8c5] [%hint Zieh den e-Bauern ein Feld.] }
+5. Bxc4 { Der Bauer ist zurück. [%cal Rc4e6] }
+5... c5 { Du greifst sofort d4 an. [%cal Gc5d4] [%hint Greif das Zentrum an.] }
+6. O-O { Weiß bringt den König in Sicherheit. [%cal Rf1d1] }
+6... a6 { Du bereitest ...b5 mit Tempo vor. [%cal Gb7b5] [%hint Bereite den Vorstoß am Damenflügel vor.] }
+7. a4 { Weiß verhindert ...b5. [%cal Ra4b5] }
+7... Nc6 { Jetzt ist b4 ein gutes Feld für deinen Springer. [%cal Gc6b4,Gc6d4] [%hint Entwickle den Springer nach c6.] }
+8. Nc3 { Weiß entwickelt. [%cal Rc3e4] }
+8... Be7 { Du bereitest die Rochade vor. [%cal Ge8g8] [%hint Entwickle den Läufer.] }
+9. Qe2 { Weiß plant Td1. [%cal Rf1d1] }
+9... Qc7 { Die Dame meidet die d-Linie. [%cal Gc7c5] [%hint Bring die Dame aus der Turmlinie.] }
+*

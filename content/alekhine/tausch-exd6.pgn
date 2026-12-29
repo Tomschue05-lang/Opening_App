@@ -1,10 +1,19 @@
-[Event "Alekhine's Defense: 5.exd6 exd6"]
+[Event "Alekhine: tausch-exd6"]
 [Result "*"]
 
-1. e4 1... Nf6 { Der Springer provoziert e5. [%cal Gf6e4] [%hint Entwickle den Königsspringer zum Zentrum.] }
-2. e5 2... Nd5 { Der Springer zieht sich nach d5 zurück, Weiß hat ein überdehntes Zentrum. [%cal Gd5e5] [%hint Weich mit dem Springer aus.] }
-3. d4 3... d6 { ...d6 greift e5 an. [%cal Gd6e5] [%hint Greif mit dem d-Bauern das Zentrum an.] }
-4. c4 4... Nb6 { Der Springer greift c4 an. [%cal Gb6c4] [%hint Weich mit dem Springer aus.] }
-5. exd6 5... exd6 { Der e-Bauer schlägt, der Läufer f8 wird frei. [%cal Ge7d6] [%hint Tausche Bauern und öffne die e-Linie.] }
-6. Nc3 6... Be7 { Der Läufer kommt nach e7. [%cal Gf8e7] [%hint Der Läufer sucht seine Diagonale.] }
-7. Bd3 7... O-O { Rochiere kurz. [%hint Sichere den König und aktiviere den Turm.] } *
+1. e4 { Weiß besetzt die Mitte. Droht: d4 mit zwei Bauern im Zentrum. [%cal Re4d5] }
+1... Nf6 { Du greifst e4 an und lockst den Bauern nach vorn. [%cal Gf6e4] [%hint Greif e4 mit dem Springer an.] }
+2. e5 { Weiß nimmt die Einladung an und greift den Springer an. Droht: exf6. [%cal Re5f6] }
+2... Nd5 { Der Springer steht zentral. Später greifst du e5 an. [%cal Gd5f4] [%hint Zieh den Springer in die Mitte.] }
+3. d4 { Weiß baut das Zentrum auf und stützt e5. }
+3... d6 { Der wichtigste Hebel: Du greifst e5 an. [%cal Gd6e5] [%hint Greif den Bauern e5 sofort an.] }
+4. c4 { Weiß vertreibt deinen Springer. Droht: cxd5. [%cal Rc4d5] }
+4... Nb6 { Der Springer weicht aus und greift c4 an. [%cal Gb6c4] [%hint Zieh den Springer zurück, mit Blick auf c4.] }
+( 4... Nb4? { 5.Da4+ greift König und Springer an. Dein Springer kommt nur mühsam weg. Richtig ist 4...Sb6. [%cal Rd1a4] } )
+5. exd6 { Weiß löst die Spannung selbst auf. Droht: dxc7 mit Angriff auf deine Dame. [%cal Rd6c7] }
+5... exd6 { Sicher: Beide Läufer kommen leicht heraus. [%cal Gf8e7] [%hint Schlag so, dass dein Läufer f8 frei wird.] }
+6. Nc3 { Weiß entwickelt und schaut auf d5 und b5. }
+6... Be7 { Entwickeln und rochadebereit. [%cal Ge7g5] [%hint Entwickle den Königsläufer.] }
+7. Bd3 { Der Läufer zielt auf h7. Rochiere trotzdem ruhig, denn der Angriff braucht noch viele Züge. [%cal Rd3h7] }
+7... O-O { Dein König ist sicher, der Turm kommt ins Spiel. Später ...Sc6 und ...Lg4. [%cal Gb8c6] [%hint Bring den König in Sicherheit.] }
+*

@@ -1,0 +1,20 @@
+[Event "Grand Prix: 2...e5 3.Sf3 Sc6 4.Lc4 d6 5.0-0 Sf6 6.Sg5 d5 7.exd5 Sd4"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. Nc3 { Du kontrollierst d5 und bereitest f4 vor. [%cal Gc3d5] [%hint Entwickle erst den Damenspringer.] }
+2... e5 { Schwarz schließt die Mitte und schwächt d5. [%cal Re5f4] }
+3. Nf3 { Du verschiebst f4 und entwickelst dich. [%cal Gf3e5] [%hint Entwickle dich zuerst.] }
+3... Nc6 { Schwarz deckt e5. [%cal Rc6d4] }
+4. Bc4 { Du zielst auf f7 und d5. [%cal Gc4f7] [%hint Ziel auf f7.] }
+4... d6 { Schwarz festigt e5. [%cal Rd6e5] }
+5. O-O { Du rochierst. [%cal Gf3g5] [%hint Rochiere.] }
+5... Nf6 { Ein Fehler: Jetzt ist f7 schwach. [%cal Rf6e4] }
+6. Ng5 { Du greifst f7 zum zweiten Mal an. [%cal Gg5f7,Gc4f7] [%hint Greif f7 an.] }
+( 6. d3? { Verpass die Chance nicht: Sg5 greift f7 an. [%cal Gf3g5] } )
+6... d5 { Schwarz sperrt die Diagonale. [%cal Rd5c4] }
+7. exd5 { Du nimmst. [%cal Gd5c6] [%hint Nimm auf d5.] }
+7... Nd4 { Schwarz weicht aus. [%cal Rd4c2] }
+8. d6 { Der Bauer öffnet deinem Läufer die Diagonale. [%cal Gc4f7] [%hint Öffne die Diagonale nach f7.] }
+*

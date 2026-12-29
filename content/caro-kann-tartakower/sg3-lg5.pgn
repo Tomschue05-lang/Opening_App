@@ -1,0 +1,23 @@
+[Event "Caro-Kann Defense, Tartakower: 5.Sg3 h5 6.Lg5? h4 7.Lxf6 hxg3"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c6 { Du bereitest ...d5 vor. [%cal Gc6d5] [%hint Bereite ...d5 mit dem c-Bauern vor.] }
+2. d4 { Weiß baut die volle Mitte auf. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
+3. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+3... dxe4 { Du löst die Spannung. [%cal Ge4c3] [%hint Nimm auf e4.] }
+4. Nxe4 { Weiß nimmt zurück. [%cal Re4f6] }
+4... Nf6 { Du forderst den Springer sofort heraus. [%cal Gf6e4] [%hint Greif den Springer e4 an.] }
+5. Ng3 { Weiß weicht aus. [%cal Rg3f5] }
+5... h5 { Du jagst den Springer sofort. [%cal Gh5h4] [%hint Greif an, wo der Springer steht.] }
+6. Bg5 { Weiß übersieht den Vorstoß. [%cal Rg5f6] }
+6... h4 { Der Springer wird vertrieben. [%cal Gh4g3] [%hint Rück mit dem h-Bauern vor.] }
+7. Bxf6 { Weiß tauscht. [%cal Rf6e7] }
+( 7. Nf5? { ...Lxf5: Das Feld ist gedeckt. [%cal Gc8f5] } )
+7... hxg3 { Du nimmst den Springer, der Läufer f6 hängt auch. [%cal Gg3h2,Ge7f6] [%hint Nimm den Springer.] }
+8. Be5 { Weiß rettet den Läufer. [%cal Re5g3] }
+8... gxf2+ { Schach, und der weiße König steht offen. [%cal Gf2e1] [%hint Nimm auf f2 mit Schach.] }
+9. Kxf2 { Weiß nimmt zurück. [%cal Re5g3] }
+9... Nd7 { Du greifst den Läufer e5 an. [%cal Gd7e5] [%hint Entwickle dich mit Angriff.] }
+*

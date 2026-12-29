@@ -1,0 +1,21 @@
+[Event "Polish Opening: 2...Sc6 3.b5 Sd4 4.e3 Sxb5"]
+[Result "*"]
+
+1. b4 { Der Orang-Utan: Du nimmst Raum am Damenflügel und machst b2 für den Läufer frei. [%cal Gc1b2,Gb4b5] [%hint Rück den b-Bauern zwei Felder vor.] }
+1... e5 { Schwarz nimmt die Mitte und greift b4 an. [%cal Rf8b4] }
+2. Bb2 { Du greifst e5 an, statt b4 zu decken. [%cal Gb2e5] [%hint Greif e5 mit dem Läufer an.] }
+( 2. b5? { Verpass Lb2 nicht: Der Zug greift e5 an. [%cal Gc1b2] } )
+2... Nc6 { Schwarz deckt e5, der Springer wird aber gejagt. [%cal Rc6b4] }
+3. b5 { Du jagst den Verteidiger von e5. [%cal Gb5c6,Gb2e5] [%hint Greif c6 mit dem b-Bauern an.] }
+( 3. a3? { Verpass b5 nicht: Der Verteidiger von e5 muss gehen. [%cal Gb4b5] } )
+3... Nd4 { Der Springer springt nach vorne. [%cal Rd4b5] }
+4. e3 { Du jagst ihn weiter, er hat kaum Felder. [%cal Ge3d4] [%hint Greif d4 mit dem e-Bauern an.] }
+4... Nxb5 { Ein Fehler: Der Läufer f1 deckt b5. [%cal Rb5d6] }
+5. Bxb5 { Du gewinnst eine Figur. [%cal Gb5d7,Gb2e5] [%hint Nimm mit dem Läufer.] }
+5... e4 { Schwarz rettet den Bauern. [%cal Rd8g5] }
+6. Be2 { Du holst den Läufer in Sicherheit. [%cal Gb2g7] [%hint Zieh den Läufer zurück.] }
+6... d5 { Schwarz stützt e4. [%cal Rd5c4] }
+7. c4 { Du greifst die Mitte an. [%cal Gc4d5] [%hint Greif d5 mit dem c-Bauern an.] }
+7... dxc4 { Schwarz tauscht. [%cal Rd8g5] }
+8. Bxc4 { Du hast eine ganze Figur mehr und offene Läufer. [%cal Gc4f7,Gb2g7] [%hint Nimm mit dem Läufer.] }
+*

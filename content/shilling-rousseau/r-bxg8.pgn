@@ -1,0 +1,20 @@
+[Event "Shilling and Rousseau: 4.Lxg8 Txg8 5.d3 d6 6.Sg5"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Rf1c4] }
+1... e5 { Du hältst dagegen. [%cal Gf8c5] [%hint Besetz ebenfalls die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Deck den Bauern e5.] }
+3. Bc4 { Weiß zielt auf f7. [%cal Rc4f7] }
+3... f5 { Rousseau: Du greifst e4 sofort an. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+4. Bxg8 { Weiß tauscht den Springer. [%cal Rg8h7] }
+4... Rxg8 { Du hast das Läuferpaar. [%cal Gf5e4] [%hint Nimm zurück.] }
+5. d3 { Weiß deckt e4. [%cal Rd3e4] }
+5... d6 { Du deckst e5. [%cal Gd6e5] [%hint Deck e5.] }
+6. Ng5 { Weiß greift h7 an. [%cal Rg5h7,Rd1h5] }
+6... f4 { Du sperrst den Läufer c1 aus, jetzt hängt der Springer g5. [%cal Gd8g5] [%hint Schneide den Springer ab.] }
+7. Nxh7 { Weiß nimmt, der Springer kommt nicht mehr heraus. [%cal Rh7f8] }
+7... Qh4 { Die Dame deckt h5 und jagt den Springer. [%cal Gh4h7] [%hint Greif den Springer an.] }
+8. Ng5 { Weiß will entkommen. [%cal Rg5e6] }
+8... Qxg5 { Du nimmst den Springer. [%cal Gg5g2] [%hint Nimm den Springer.] }
+*

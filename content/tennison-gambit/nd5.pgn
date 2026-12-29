@@ -1,0 +1,23 @@
+[Event "Tennison: 4...Sd5 5.Sxf7 Kxf7 6.Dh5+ g6 7.Dxd5+ Dxd5 8.Lxd5+ Ke8"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte und machst Läufer und Dame Platz. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... d5 { Skandinavisch: Schwarz greift e4 sofort an. [%cal Rd5e4] }
+2. Nf3 { Du lässt e4 stehen und lockst den Bauern nach e4. [%cal Gf3g5] [%hint Entwickle, statt zu schlagen.] }
+2... dxe4 { Schwarz nimmt und greift den Springer an. [%cal Re4f3] }
+3. Ng5 { Der Springer greift e4 und f7 an. [%cal Gg5e4,Gg5f7] [%hint Spring nach vorn.] }
+3... Nf6 { Schwarz deckt den Mehrbauern. [%cal Rf6e4] }
+4. Bc4 { Jetzt zielen zwei Figuren auf f7. [%cal Gc4f7,Gg5f7] [%hint Greif f7 ein zweites Mal an.] }
+( 4. d3?! { Die „Rakete“ hofft auf ...h6. Nach ...Lg4 fehlt dir nur der Bauer. [%cal Gd3e4] } )
+4... Nd5 { Der Springer verstellt die Diagonale, gibt aber f7 her. [%cal Rd5c3] }
+5. Nxf7 { Du opferst den Springer, um den König herauszulocken. [%cal Gf7d8,Gd1h5] [%hint Schlag auf f7 ein.] }
+( 5. Nxe4? { Das ist nur ein Bauer. Auf f7 gewinnst du mehr. [%cal Gg5f7] } )
+5... Kxf7 { Schwarz nimmt an. [%cal Rf7e6] }
+6. Qh5+ { Schach, und die Dame schaut auf d5. [%cal Gh5f7,Gh5d5] [%hint Gib Schach und ziele auf d5.] }
+6... g6 { Schwarz verstellt das Schach. [%cal Rg6h5] }
+7. Qxd5+ { Du gewinnst die Figur mit Schach zurück. [%cal Gd5f7] [%hint Der Springer d5 hängt.] }
+7... Qxd5 { Schwarz tauscht die Damen. [%cal Rd5c4] }
+8. Bxd5+ { Du nimmst zurück, wieder mit Schach. [%cal Gd5f7,Gd5e4] [%hint Nimm mit dem Läufer.] }
+8... Ke8 { Der König geht zurück. [%cal Re8d7] }
+9. Bxe4 { Du hast einen gesunden Bauern mehr. [%cal Ge4b7,Ge4g6] [%hint Hol auch den letzten Bauern.] }
+*

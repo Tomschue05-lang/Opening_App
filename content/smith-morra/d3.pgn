@@ -1,4 +1,24 @@
 [Event "Smith-Morra Gambit: 3...d3"]
 [Result "*"]
 
-1. e4 { [%hint Erobere Raum im Zentrum.] } 1... c5 2. d4 { [%hint Besetze das Zentrum mit einem Bauern.] } 2... cxd4 3. c3 { Bauer d3 wird sofort zurückgeholt. [%cal Gf1d3] [%hint Greif den feindlichen Bauern an.] } 3... d3 4. Bxd3 { [%hint Hol den Bauern zurück.] } 4... Nc6 5. Nf3 { [%hint Bring den Königsspringer ins Spiel.] } 5... e6 6. O-O { [%hint Bring den König in Sicherheit.] } 6... Nf6 7. Qe2 { [%hint Bring die Dame auf ein sicheres Feld.] } 7... Be7 8. Nbd2 { [%hint Bring den Damenspringer ins Spiel.] } 8... O-O 9. e5 { [%hint Vertreib den Springer mit einem Bauern.] } 9... Nd5 10. Ne4 { [%hint Besetze das Zentrum mit dem Springer.] } *
+1. e4 { Du nimmst das Zentrum und öffnest Dame und Läufer den Weg. [%hint Erobere Raum im Zentrum.] }
+1... c5 { Sizilianisch: Schwarz kontrolliert d4 und hält die Stellung ungleich. }
+2. d4 { Du öffnest die Mitte sofort. Droht: dxc5. [%cal Gd4c5] [%hint Greif die gegnerischen Bauern mit dem d-Bauern an.] }
+2... cxd4 { Schwarz nimmt den Bauern. }
+3. c3 { Der Gambitbauer c3 öffnet Linien: Du opferst einen Bauern für schnelle Entwicklung. [%cal Gc3d4,Gb1c3] [%hint Greif den feindlichen Bauern an.] }
+3... d3 { Schwarz gibt den Bauern zurück, um deinen Sc3 zu bremsen. }
+4. Bxd3 { Du nimmst zurück und bist besser entwickelt. [%cal Gd3e4] [%hint Schlag den Bauern mit dem Läufer.] }
+4... Nc6 { Schwarz kontrolliert d4 und e5. }
+5. Nf3 { Du entwickelst und kontrollierst e5. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+5... e6 { Schwarz öffnet dem Lf8 den Weg. }
+6. O-O { Dein König ist sicher. [%cal Ge4e5] [%hint Bring den König in Sicherheit.] }
+6... Nf6 { Schwarz greift e4 an. }
+7. Qe2 { Du deckst e4. Droht: e5. [%cal Ge4e5] [%hint Gib der Dame ein besseres Feld.] }
+7... Be7 { Schwarz macht die Rochade frei und erlaubt e5. }
+8. e5 { Du jagst den Springer und machst e4 für deine Figuren frei. Droht: exf6. [%cal Ge5f6] [%hint Greife den Springer mit dem Bauern an.] }
+( 8. Nbd2 { Entwickelt, lässt Schwarz aber ...d5 oder ...d6 spielen. } )
+8... Nd5 { Der Springer geht in die Mitte, wird dort aber gleich vertrieben. }
+9. c4 { Du jagst ihn weiter. Droht: cxd5. [%cal Gc4d5] [%hint Jage den Springer noch einmal.] }
+9... Ndb4 { Schwarz greift den Ld3 an. Droht: Sxd3. [%cal Rb4d3] }
+10. Be4 { Der Läufer weicht aus und schaut nach h7 und c6. [%cal Ge4h7,Ge4c6] [%hint Bring den Läufer auf eine starke Diagonale.] }
+*

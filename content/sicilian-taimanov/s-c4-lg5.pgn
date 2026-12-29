@@ -1,0 +1,20 @@
+[Event "Sicilian Defense, Taimanov Variation: 5.c4 Sf6 6.Sc3 Lb4 7.Lg5? Da5"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... e6 { Du öffnest dem Lf8 den Weg und bereitest ...d5 vor. [%cal Ge6d5] [%hint Zieh den e-Bauern ein Feld.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc5d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nc6 { Du greifst den Sd4 an. [%cal Gc6d4] [%hint Entwickle mit Angriff.] }
+5. c4 { Weiß nimmt dir ...d5. [%cal Rc4d5] }
+5... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff.] }
+6. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+6... Bb4 { Du fesselst den Verteidiger. [%cal Gb4c3,Gf6e4] [%hint Fessle den Sc3.] }
+( 6... d5? { 7.cxd5 exd5 8.Lb5 bringt dich unter Druck. Fessle den Springer. [%cal Rc4d5] } )
+7. Bg5 { Weiß fesselt, aber c3 ist überlastet. [%cal Rg5f6] }
+7... Qa5 { Die Dame greift Sc3 und Lg5 an. [%cal Ga5c3,Gb4c3] [%hint Greif zwei Figuren mit der Dame an.] }
+( 7... h6?! { 8.Sxc6 gibt Weiß Zeit. Greif sofort an. [%cal Rd4c6] } )
+*

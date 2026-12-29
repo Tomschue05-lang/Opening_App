@@ -1,11 +1,23 @@
 [Event "Läuferspiel: Läuferspiel: d3 gegen ...d5"]
 [Result "*"]
 
-1. e4 { Der Königsbauer zwei Felder. [%hint Besetze das Zentrum mit dem e-Bauern.] } 1... e5
-2. Bc4 { Läufer auf die Diagonale gegen f7. [%hint Der Läufer zielt auf einen Bauern.] } 2... Nf6
-3. d3 { Solide: e4 gedeckt. [%hint Stütze das Zentrum solide.] } 3... Nc6
-4. Nf3 { Entwickeln mit Druck auf e5. [%hint Der Königsspringer kommt ins Spiel.] } 4... d5
-5. exd5 { Öffnet die e-Linie. [%hint Ein Bauerntausch öffnet das Spiel.] } 5... Nxd5
-6. O-O { Rochiere. [%hint Bring den König in Sicherheit.] } 6... Be7
-7. Re1 { Turm auf die e-Linie. [%hint Turm auf die halboffene Linie.] } 7... O-O
-8. Nc3 { Entwickle den Damenspringer. [%hint Entwickle den Damenspringer aktiv.] } *
+1. e4 { Du besetzt die Mitte und öffnest Läufer und Dame den Weg. [%hint Welcher Bauer macht zwei Figuren auf einmal frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen. Dieser Bauer wird später dein Ziel. }
+2. Bc4 { Der Läufer zielt auf f7 und bremst ...d5. Dein f-Bauer bleibt frei. [%cal Gc4f7,Gc4d5] [%csl Yf7] [%hint Welches schwarze Feld deckt nur der König?] }
+2... Nf6 { Schwarz greift e4 an, denn dein Läufer lässt e5 in Ruhe. [%cal Rf6e4] }
+3. d3 { Erst e4 sichern, dann in Ruhe rochieren. Nebenbei kommt der Lc1 frei. [%cal Gd3e4] [%hint e4 hängt. Wie deckst du ihn und öffnest zugleich einen Läufer?] }
+( 3. f4?! { Zu früh: 3...Sxe4 nimmt den Bauern. Erst e4 sichern, dann darf der f-Bauer laufen. [%cal Rf6e4] } )
+3... Nc6 { Schwarz deckt e5 und schaut auf d4. [%cal Rc6e5] }
+4. Nf3 { Du greifst e5 an und bereitest die Rochade vor. [%cal Gf3e5] [%hint Welche Figur greift e5 an und räumt den Königsflügel?] }
+4... d5 { Schwarz bricht sofort auf und greift deinen Läufer an. [%cal Rd5c4] }
+5. exd5 { Du tauschst. Danach deckt nur noch der Sc6 den Bauern e5. [%cal Gf3e5,Rc6e5] [%hint Was wird schwach, wenn der d-Bauer verschwindet?] }
+( 5. Bb3?! { 5...dxe4 nimmt dir den Bauern ab. Tausch lieber selbst auf d5. [%cal Rd5e4] } )
+5... Nxd5 { Schwarz nimmt zurück. Sein Bauer e5 ist jetzt dein Ziel. }
+6. O-O { Der König geht weg, damit dein Turm auf die e-Linie kann. [%cal Gf1e1] [%hint Wie kommt ein Turm am schnellsten auf die e-Linie?] }
+( 6. Nxe5?? { 6...Sxe5 nimmt den Springer, denn e5 war durch den Sc6 gedeckt. [%cal Rc6e5] } )
+6... Be7 { Schwarz macht die Rochade frei. e5 bleibt dein Ziel. }
+7. Re1 { Der Turm greift e5 ein zweites Mal an. [%cal Ge1e5,Gf3e5] [%hint Welche Figur bringt mehr Druck auf e5?] }
+7... O-O { Ungenau: e5 ist jetzt nur einmal gedeckt, aber zweimal angegriffen. }
+8. Nc3 { Entwickeln mit Blick auf den Sd5. Noch stärker wäre Sxe5. [%cal Gc3d5] [%hint Wie entwickelst du deinen letzten Springer mit Angriff?] }
+( 8. Nxe5 { Auch gut, sogar stärker: 8...Sxe5 9.Txe5 gewinnt einen Bauern. [%cal Gf3e5,Ge1e5] } )
+*

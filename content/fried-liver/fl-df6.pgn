@@ -1,0 +1,30 @@
+[Event "Fried Liver Attack: 7...Df6: zwei Bauern gewonnen"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte und gibst dem Läufer den Weg nach c4, Richtung f7. [%cal Gf1c4] [%hint Welcher Bauer macht deinem Königsläufer den Weg frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen. [%cal Re5d4] }
+2. Nf3 { Du greifst e5 an. Schwarz muss reagieren, bevor er in Ruhe aufbauen kann. [%cal Gf3e5] [%hint Was kann Schwarz jetzt nicht ignorieren?] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. Bc4 { f7 deckt nur der König. Darum zielt dein Läufer genau dorthin. [%cal Gc4f7] [%hint Welches schwarze Feld hat nur einen Verteidiger?] }
+3... Nf6 { Schwarz greift e4 an und lässt dafür Sg5 gegen f7 zu. [%cal Rf6e4] }
+4. Ng5 { Sg5 und Lc4 greifen f7 zweimal an. Jetzt, weil Schwarz noch nicht rochiert hat. [%cal Gg5f7,Gc4f7] [%hint Dein Läufer braucht Hilfe auf f7. Welche Figur kommt hin?] }
+( 4. d3 { Auch gut: Du deckst e4 und spielst ruhig weiter. [%cal Gd3e4] } )
+4... d5 { Decken reicht nicht: ...d5 sperrt deinen Lc4 aus. Das ist der einzige gute Zug. [%cal Rd5c4] }
+5. exd5 { Du hältst die Diagonale zu und greifst gleichzeitig den Sc6 an. [%cal Gd5c6] [%hint Wie nimmst du so, dass Schwarz sofort wieder reagieren muss?] }
+( 5. Bxd5?? { Nach 5...Sxd5 6.exd5 Dxg5 ist dein ungedeckter Springer weg. Nimm mit dem Bauern. [%cal Rd8g5] } )
+5... Nxd5 { Sieht natürlich aus, aber der Sd5 steht zwischen deinem Lc4 und f7. Nur die Dame deckt ihn. [%cal Gc4f7] }
+6. Nxf7 { Nimmt der König auf f7, ist der Sd5 gefesselt und du gibst mit Tempo Schach. [%cal Gf7d8,Gf7h8] [%hint Wie holst du den König vor den Sd5 auf die Läuferdiagonale?] }
+( 6. Qf3? { 6...Dxg5 nimmt deinen ungedeckten Springer. Opfere ihn lieber auf f7. [%cal Rd8g5] } )
+( 6. d4 { Auch gut: Du öffnest erst die Mitte und opferst später. [%cal Gd4e5] } )
+6... Kxf7 { Schwarz muss nehmen, sonst fällt Dame oder Turm. [%cal Rf7e6] }
+7. Qf3+ { Schach und zweiter Angreifer auf d5. Der Sd5 ist gefesselt, nur die Dame deckt ihn. [%cal Gf3f7,Gf3d5,Gc4d5] [%hint Welches Schach greift zugleich den gefesselten Springer an?] }
+7... Qf6 { Schwarz blockt mit der Dame und lässt d5 hängen. [%cal Rf6f3] }
+8. Bxd5+ { Du nimmst den Springer mit Schach, noch bevor die Damen getauscht werden. [%cal Gd5f7] [%hint Welches Schach nimmt Material mit?] }
+8... Be6 { Der Läufer stellt sich dazwischen. [%cal Re6d5] }
+9. Bxc6 { Der zweite Springer fällt, und deine Df3 deckt den Läufer. [%cal Gc6b7] [%hint Welcher Springer hängt nach dem Schach?] }
+( 9. Qxf6+? { 9...gxf6 gibt fast den ganzen Vorteil zurück. Schlag zuerst auf c6. [%cal Rg7f6] } )
+9... bxc6 { Schwarz nimmt zurück. [%cal Rb7c6] }
+10. Qxc6 { Der zweite Bauer fällt, und du greifst den Ta8 an. [%cal Gc6a8] [%hint Welcher Bauer ist jetzt schwach?] }
+10... Bd6 { Die Grundreihe ist frei, der Th8 deckt a8. [%cal Rh8a8] }
+11. Nc3 { Zwei Bauern mehr: Jetzt holst du die letzten Figuren ins Spiel. [%cal Gc3e4] [%hint Welche Figur schläft noch?] }
+*

@@ -1,0 +1,19 @@
+[Event "Van Geet Opening: 2...Sc6 3.d4 d6 4.dxe5 dxe5 5.Dxd8+ Sxd8"]
+[Result "*"]
+
+1. Nc3 { Der Van Geet: Du entwickelst zuerst den Springer und lässt deinen Plan offen. [%cal Gc3d5,Gc3e4] [%hint Entwickle den Damenspringer.] }
+1... e5 { Schwarz nimmt die Mitte. [%cal Re5d4] }
+2. Nf3 { Du greifst e5 an. [%cal Gf3e5] [%hint Greif e5 mit dem Springer an.] }
+2... Nc6 { Schwarz deckt e5. [%cal Rc6e5] }
+3. d4 { Der Napoleon-Angriff: Du sprengst sofort die Mitte. [%cal Gd4e5] [%hint Greif e5 noch einmal an.] }
+3... d6 { Schwarz stützt e5. [%cal Rd6e5] }
+4. dxe5 { Du öffnest die d-Linie. [%cal Gd1d8] [%hint Tausch auf e5.] }
+4... dxe5 { Schwarz nimmt mit dem Bauern. [%cal Rd8d1] }
+5. Qxd8+ { Du nimmst Schwarz die Rochade. [%cal Ge2e4] [%hint Tausch die Damen mit Schach.] }
+5... Nxd8 { Ein Fehler: Der Springer deckt e5 nicht mehr. [%cal Rd8e6] }
+6. Nxe5 { Du nimmst den Bauern. [%cal Gc1d2] [%hint Nimm auf e5.] }
+6... Bb4 { Schwarz fesselt den Springer c3. [%cal Rb4c3] }
+7. Bd2 { Du löst die Fesselung. [%cal Gd2b4] [%hint Stell den Läufer dazwischen.] }
+7... Ne6 { Schwarz entwickelt sich. [%cal Rg8f6] }
+8. e3 { Du machst den Läufer f1 frei und behältst den Mehrbauern. [%cal Ge1c1] [%hint Öffne den Königsläufer.] }
+*

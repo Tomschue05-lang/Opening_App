@@ -1,0 +1,19 @@
+[Event "Torre Attack: 3.Lg5 c5 4.e3 cxd4"]
+[Result "*"]
+
+1. d4 { Du nimmst die Mitte. [%cal Gd4e5] [%hint Beginne mit dem Damenbauern.] }
+1... d5 { Schwarz stoppt e4. [%cal Rd5e4] }
+2. Nf3 { Du hältst ...e5 auf. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+2... Nf6 { Schwarz entwickelt sich. [%cal Rf6e4] }
+3. Bg5 { Das ist Torre: Dein Läufer kommt vor e3 heraus. [%cal Gg5f6] [%hint Greif den Springer an.] }
+3... c5 { Schwarz greift d4 an. [%cal Rc5d4] }
+4. e3 { Du stützt d4. [%cal Ge3d4] [%hint Stütze d4.] }
+4... cxd4 { Schwarz öffnet die c-Linie. [%cal Rd4e3] }
+5. exd4 { Du bekommst die offene e-Linie. [%cal Gf3e5] [%hint Nimm mit dem e-Bauern.] }
+5... Nc6 { Schwarz greift d4 an. [%cal Rc6d4] }
+6. c3 { Du machst d4 fest. [%cal Gc3d4] [%hint Stütze d4.] }
+6... h6 { Schwarz fragt den Läufer. [%cal Rh6g5] }
+7. Bf4 { Du beherrschst e5. [%cal Gf4b8] [%hint Zieh den Läufer auf die Diagonale nach b8.] }
+7... g5 { Schwarz jagt den Läufer und schwächt sich. [%cal Rg5f4] }
+8. Bg3 { Der Königsflügel von Schwarz ist jetzt offen. [%cal Gh2h4] [%hint Weich aus.] }
+*

@@ -1,0 +1,21 @@
+[Event "Queen's Gambit Accepted: 5.e4 b5 6.e5 Sd5 7.Sxd5? Dxd5"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. Nf3 { Weiß verhindert ...e5. [%cal Rf3e5] }
+3... Nf6 { Du verhinderst e4. [%cal Gf6e4] [%hint Entwickle den Königsspringer.] }
+4. Nc3 { Weiß bereitet e4 vor. [%cal Re2e4] }
+4... a6 { Du bereitest ...b5 vor, um c4 zu halten. [%cal Gb7b5] [%hint Bereite den Vorstoß am Damenflügel vor.] }
+5. e4 { Weiß baut das volle Zentrum. [%cal Re4e5,Rf1c4] }
+5... b5 { Der Bauer c4 ist gedeckt. [%cal Gb5c4] [%hint Decke den Bauern c4.] }
+6. e5 { Weiß vertreibt den Springer. [%cal Re5f6] }
+6... Nd5 { Der Springer steht stark in der Mitte. [%cal Gd5c3] [%hint Stell den Springer in die Mitte.] }
+( 6... Ng4? { 7.a4 greift b5 an, und dein Springer steht im Abseits. Zieh ihn nach d5. [%cal Ra2a4] } )
+7. Nxd5 { Fast jeder Zweite tauscht sofort. [%cal Rd5c7] }
+7... Qxd5 { Deine Dame steht stark und deckt den Bauern. [%cal Gd5c4,Gd5g2] [%hint Nimm mit der Dame zurück.] }
+8. Be2 { Weiß entwickelt. [%cal Re1g1] }
+8... Bb7 { Du hast einen gesunden Mehrbauern. [%cal Gd5g2] [%hint Stell den Läufer auf die lange Diagonale.] }
+*

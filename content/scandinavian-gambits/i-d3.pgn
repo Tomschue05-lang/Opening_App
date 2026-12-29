@@ -1,0 +1,21 @@
+[Event "Scandinavian Gambits: 5.d3 De7 6.Le2 Sc6 7.Sf3 0-0-0 8.0-0"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... d5 { Du greifst e4 sofort an. [%cal Gd5e4] [%hint Greif den Bauern e4 an.] }
+2. exd5 { Weiß nimmt. [%cal Rd5e6] }
+2... Nf6 { Du holst den Bauern nicht sofort, sondern entwickelst dich. [%cal Gf6d5] [%hint Entwickle den Königsspringer.] }
+3. c4 { Weiß hält den Mehrbauern fest. [%cal Rc4d5] }
+3... e6 { Isländisch: Du opferst einen Bauern für schnelle Figuren. [%cal Ge6d5] [%hint Öffne die Mitte.] }
+4. dxe6 { Weiß nimmt an. [%cal Re6f7] }
+4... Bxe6 { Dein Läufer ist entwickelt und greift c4 an. [%cal Ge6c4] [%hint Nimm mit dem Läufer.] }
+5. d3 { Weiß deckt c4 bescheiden. [%cal Rd3c4] }
+5... Qe7 { Die Dame stellt sich gegen den König. [%cal Ge7e1] [%hint Stell die Dame auf die e-Linie.] }
+6. Be2 { Weiß schließt die e-Linie. [%cal Re2f3] }
+6... Nc6 { Du machst die lange Rochade bereit. [%cal Gc6d4] [%hint Entwickle den Springer.] }
+7. Nf3 { Weiß entwickelt sich. [%cal Rf3d4] }
+7... O-O-O { Der Bauer d3 ist jetzt gefesselt. [%cal Gd8d3] [%hint Rochiere lang.] }
+8. O-O { Weiß rochiert. [%cal Rf1e1] }
+8... Bxc4 { d3 darf nicht nehmen, sonst fällt die Dame d1. [%cal Gd8d1,Gc4e2] [%hint Nutz die Fesselung auf der d-Linie.] }
+( 8... Nd4? { Sxd4 Txd4 bringt nichts, der Bauer fehlt dir weiter. Nimm auf c4. [%cal Ge6c4] } )
+*

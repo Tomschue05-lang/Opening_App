@@ -1,0 +1,22 @@
+[Event "Schliemann: 5.Sd4? Sxd4 6.Dh5+ Ke7"]
+[Result "*"]
+
+1. e4 { Weiß nimmt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst dagegen. [%cal Ge5d4] [%hint Antworte symmetrisch.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Deck den Bauern.] }
+3. Bb5 { Weiß greift den Wächter von e5 an. [%cal Rb5c6] }
+3... f5 { Du schlägst sofort gegen e4 zu. [%cal Gf5e4] [%hint Greif e4 mit dem f-Bauern an.] }
+4. exf5 { Weiß nimmt an. [%cal Rf3e5] }
+4... e4 { Du jagst den Springer. [%cal Ge4f3] [%hint Stoß vor.] }
+( 4... d6? { Du bekommst zu wenig für den Bauern. [%cal Ge5e4] } )
+5. Nd4 { Der Springer weicht nach vorn aus. [%cal Rd4c6] }
+5... Nxd4 { Du nimmst ihn. [%cal Gd4b5,Gd4c2] [%hint Nimm den Springer.] }
+6. Qh5+ { Weiß hofft auf ein Dauerschach. [%cal Rh5e8] }
+6... Ke7 { Der König ist hier sicher genug. [%cal Gd4b5] [%hint Geh ruhig nach e7.] }
+( 6... g6? { Nach fxg6 bricht dein Königsflügel auf. [%cal Rf5g6] } )
+7. f6+ { Weiß opfert weiter. [%cal Rf6g7] }
+7... Ke6 { Du behältst alles, b5 und c2 hängen. [%cal Gd4c2,Gd4b5] [%hint Lauf nach vorn.] }
+8. fxg7 { Weiß greift den Turm an. [%cal Rg7h8] }
+8... Bxg7 { Du nimmst zurück. [%cal Gd4c2] [%hint Nimm den Bauern.] }
+*

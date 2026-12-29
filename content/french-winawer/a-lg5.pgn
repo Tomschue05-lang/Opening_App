@@ -1,0 +1,13 @@
+[Event "French Defense, Winawer Variation: 4.Lg5? Dxg5: Figur gewonnen"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e6 { Du bereitest ...d5 vor. [%cal Ge6d5] [%hint Zieh den e-Bauern ein Feld.] }
+2. d4 { Weiß baut das volle Zentrum. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif das Zentrum an.] }
+3. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+3... Bb4 { Die Winawer-Variante: Du fesselst den Verteidiger von e4. [%cal Gb4c3,Gd5e4] [%hint Fessle den Sc3.] }
+4. Bg5 { Ein grober Fehler: Deine Dame deckt g5. [%cal Rg5d8] }
+4... Qxg5 { Du gewinnst eine Figur. [%cal Gb4c3] [%hint Prüfe, ob der Läufer gedeckt ist.] }
+( 4... f6? { 5.Ld2 rettet den Läufer. Nimm ihn. [%cal Rg5d2] } )
+*

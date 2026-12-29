@@ -1,20 +1,31 @@
-[Event "Caro-Kann: 4.Lc4 5.De2? verliert d4"]
+[Event "?"]
 [Result "*"]
 
-1. e4
-1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. d4
-2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
-3. Nc3
-3... dxe4 { Tausch im Zentrum, dann kommt der Läufer heraus. [%hint Schlag auf e4.] }
-4. Bc4
-4... Nf6 { Deckt e4 und entwickelt. [%cal Gf6e4] [%hint Verteidige e4 mit dem Königsspringer.] }
-5. Qe2 { Ungenau: Die Dame verlässt die Deckung von d4. [%cal Rd8d4] }
-5... Qxd4 { d4 ist ungedeckt, nimm ihn. [%hint Schnapp dir den ungedeckten Bauern.] }
-6. Nxe4 { Ein grober Fehler: e4 wird doppelt angegriffen und nur einmal gedeckt. [%cal Rd4e4,Rf6e4] }
-6... Qxe4 { Nimm mit der Dame, der Sf6 deckt sie. [%cal Gf6e4] [%hint Schlag den Springer mit der stärksten Figur.] }
-7. Be3 { Weiß meidet den Damentausch, denn ihm fehlt eine Figur. }
-7... Be6 { Der Läufer tauscht den Lc4, dann ist nichts mehr los. [%cal Ge6c4] [%hint Biete dem weißen Läufer den Tausch an.] }
-8. Bxe6
-8... Qxe6 { Figur mehr, jetzt nur noch ruhig entwickeln. [%hint Nimm den Läufer zurück.] }
+1. e4 { Weiß greift d5 und f5 an und öffnet Dame und Läufer. [%cal Re4d5] }
+1... c6 { Warum nicht gleich ...d5? Erst so kann nach exd5 ein Bauer zurücknehmen, und dein Lc8 bleibt frei. [%cal Gc6d5] [%hint Welcher Bauer kann einen Hebel auf d5 stützen, ohne den Läufer c8 einzusperren?] }
+2. d4 { Weiß bekommt das ganze Zentrum geschenkt, wenn du es nicht sofort angreifst. }
+2... d5 { Genau dafür war ...c6 da: Du greifst e4 an und hast d5 gedeckt. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
+3. Nc3 { Weiß deckt e4 und hält die Spannung. }
+3... dxe4 { Erst tauschen, dann ist f5 frei: Dein Läufer kommt gleich mit Angriff auf den Springer heraus. [%cal Gc8f5] [%hint Welcher Tausch macht deinem Damenläufer den Weg zu einem Angriff frei?] }
+( 3... Bf5?? { Noch deckt der Bauer e4 das Feld f5: 4.exf5 nimmt den Läufer. Darum zuerst auf e4 tauschen. [%cal Re4f5] } 4. exf5 )
+( 3... Nf6?! { 4.e5 jagt den Springer nach d7, dort versperrt er deinem Läufer c8 den Weg. Tausch erst auf e4. [%cal Re4e5] } 4. e5 4... Ng8 5. Be3 )
+( 3... e6?! { Das sperrt deinen Läufer c8 ein. Erst tauschen, dann kommt er nach f5, danach folgt ...e6. [%csl Rc8] } 4. Bd3 4... dxe4 )
+4. Bc4 { Weiß opfert den Bauern vorerst und will schnell angreifen. }
+( 4. Nxe4 { Das ist die Hauptlinie. Mit Lc4 lässt Weiß e4 stehen, um mit f3 schnell Linien zu öffnen. [%cal Rc3e4] } 4... Nf6 5. Nxf6+ )
+4... Nf6 { Deck e4 und entwickle, statt gierig zu sein. [%cal Gf6e4] [%hint Wie deckst du den Mehrbauern und entwickelst dabei?] }
+( 4... Bf5 { Auch gut: 5.g4 jagt aber sofort den Läufer. Mit ...Sf6 vorher deckst du g4. [%cal Rg2g4] } 5. g4 5... Bg6 6. Nge2 )
+( 4... e6? { Das sperrt deinen Läufer c8 ein, und Weiß holt e4 bequem zurück. Deck e4 mit ...Sf6. [%cal Rc3e4] } 5. Nxe4 5... Nd7 )
+( 4... Qxd4?? { Gierig: 5.Lxf7+ Kxf7 6.Dxd4 kostet deine Dame. Der Läufer räumt den Weg mit Schach frei. [%cal Rc4f7,Rd1d4] } 5. Bxf7+ 5... Kxf7 6. Qxd4 )
+5. Qe2 { Ungenau: Die Dame verlässt die Deckung von d4. [%cal Gd8d4] }
+5... Qxd4 { d4 ist ungedeckt, nimm ihn. [%hint Welcher Bauer steht jetzt ungedeckt?] }
+( 5... Be6? { Der Läufertausch gibt dir Doppelbauern auf der e-Linie. Nimm lieber den freien Bauern d4. [%cal Rc4e6] } 6. Bxe6 6... fxe6 7. Nxe4 7... Nxe4 8. Qxe4 )
+( 5... e6 { Spielbar, aber etwas ungenauer: Du verpasst einen Bauern, denn niemand deckt d4 mehr. [%cal Gd8d4] } 6. Nxe4 6... Qxd4 )
+6. Nxe4 { Ein grober Fehler: e4 wird doppelt angegriffen und nur einmal gedeckt. [%cal Rf6e4] }
+6... Qxe4 { Die Dame nimmt, der Sf6 deckt sie. [%cal Gf6e4] [%hint Welche Figur nimmt auf e4 und wird dabei gedeckt?] }
+( 6... Be6?? { Du verpasst den Springer e4: 7.Sxf6+ rettet ihn mit Schach. Nimm ihn sofort. [%cal Re4f6] } 7. Nxf6+ )
+7. Be3 { Weiß meidet den Damentausch, ihm fehlt eine Figur. }
+7... Be6 { Tausch den Lc4, dann ist nichts mehr los. [%cal Ge6c4] [%hint Wie nimmst du Weiß den letzten aktiven Läufer?] }
+( 7... Qxg2 { Auch gut: Noch ein Bauer, aber nach 8.0-0-0 greift Weiß an. ...Le6 tauscht lieber gleich die Angreifer. [%cal Ge4g2] } 8. O-O-O )
+8. Bxe6 { Weiß tauscht. }
+8... Qxe6 { Figur mehr. Nun rochierst du lang und tauschst weiter. [%hint Wie holst du den Läufer zurück?] }
 *

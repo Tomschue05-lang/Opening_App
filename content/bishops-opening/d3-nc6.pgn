@@ -1,12 +1,25 @@
 [Event "Läuferspiel: Läuferspiel: d3 gegen ...Nc6"]
 [Result "*"]
 
-1. e4 { Der Königsbauer zwei Felder. [%hint Besetze das Zentrum mit dem e-Bauern.] } 1... e5
-2. Bc4 { Läufer auf die Diagonale gegen f7. [%hint Der Läufer zielt auf einen Bauern.] } 2... Nf6
-3. d3 { Solide: e4 gedeckt, Weg für Lc1 frei. [%hint Stütze das Zentrum solide.] } 3... Nc6
-4. Nf3 { Entwickeln mit Druck auf e5. [%hint Der Königsspringer kommt ins Spiel.] } 4... Be7
-5. O-O { Rochiere früh. [%hint Bring den König in Sicherheit.] } 5... O-O
-6. c3 { Bereitet d4 vor. [%hint Greif das Zentrum von der Flanke an.] } 6... d6
-7. Re1 { Turm hinter e4, später d4. [%hint Verbinde die Türme.] } 7... a6
-8. Bb3 { Der Läufer hält die Diagonale. [%hint Der Läufer zielt auf einen Bauern.] } 8... Na5
-9. Bc2 { Der Läufer bleibt aktiv. [%hint Weich mit dem Läufer aus.] } *
+1. e4 { Du besetzt die Mitte und öffnest Läufer und Dame den Weg. [%hint Welcher Bauer macht zwei Figuren auf einmal frei?] }
+1... e5 { Schwarz hält in der Mitte dagegen. Dieser Bauer wird später dein Ziel. }
+2. Bc4 { Der Läufer zielt auf f7 und bremst ...d5. Dein f-Bauer bleibt frei. [%cal Gc4f7,Gc4d5] [%csl Yf7] [%hint Welches schwarze Feld deckt nur der König?] }
+2... Nf6 { Schwarz greift e4 an, denn dein Läufer lässt e5 in Ruhe. [%cal Rf6e4] }
+3. d3 { Erst e4 sichern, dann in Ruhe rochieren. Nebenbei kommt der Lc1 frei. [%cal Gd3e4] [%hint e4 hängt. Wie deckst du ihn und öffnest zugleich einen Läufer?] }
+( 3. f4?! { Zu früh: 3...Sxe4 nimmt den Bauern. Erst e4 sichern, dann darf der f-Bauer laufen. [%cal Rf6e4] } )
+3... Nc6 { Schwarz deckt e5 und schaut auf d4. [%cal Rc6e5] }
+4. Nf3 { Du greifst e5 an und bereitest die Rochade vor. [%cal Gf3e5] [%hint Welche Figur greift e5 an und räumt den Königsflügel?] }
+4... Be7 { Ruhig: Der Läufer macht die Rochade frei. [%cal Re7g5] }
+5. O-O { e4 ist gedeckt, also kommt jetzt der König in Sicherheit. [%hint e4 steht sicher. Was kommt vor dem Zentrum?] }
+( 5. Ng5?! { 5...0-0 deckt f7 mit dem Turm. Dein Springer erreicht nichts und verliert Zeit. [%csl Rf7] } )
+5... O-O { Schwarz ist sicher. Du baust jetzt mit c3 das Zentrum auf. }
+6. c3 { c3 bereitet d4 vor und gibt dem Läufer später das Feld c2. [%cal Gc3d4,Gc4c2] [%hint Welcher kleine Zug stützt d4 und schafft ein Rückzugsfeld?] }
+( 6. d4?! { Zu früh: Nach 6...exd4 gerät e4 unter Druck, und Schwarz steht besser. [%cal Re5d4] } )
+6... d6 { Schwarz festigt e5 und öffnet dem Lc8 den Weg. }
+7. Re1 { Der Turm stellt sich hinter e4. So kann d3 später nach d4. [%cal Ge1e4,Gd3d4] [%hint Wer deckt e4, wenn der d-Bauer später vorrückt?] }
+7... a6 { Schwarz will ...b5 spielen und deinen Läufer verjagen. [%cal Rb7b5] }
+8. Bb3 { Du weichst rechtzeitig aus und behältst die Diagonale nach f7. [%cal Gb3f7] [%hint Wohin geht der Läufer, bevor ...b5 kommt?] }
+8... Na5 { Der Springer will deinen Läufer tauschen. [%cal Ra5b3] }
+9. Bc2 { Genau dafür war c3 da: Der Läufer lebt weiter. [%cal Gc3d4] [%hint Welches Feld hat c3 freigemacht?] }
+( 9. Nbd2?! { 9...Sxb3 tauscht deinen guten Läufer. [%cal Ra5b3] } )
+*

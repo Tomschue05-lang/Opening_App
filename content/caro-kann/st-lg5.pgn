@@ -1,18 +1,24 @@
-[Event "Caro-Kann: 4.Sc3 5.Lg5?? Die Dame holt den Läufer"]
+[Event "?"]
 [Result "*"]
 
-1. e4
-1... c6 { Bereitet ...d5 vor, ohne den Läufer c8 einzusperren. [%cal Gc6d5] [%hint Der c-Bauer nur ein Feld.] }
-2. d4
-2... d5 { Greif e4 an, c6 stützt d5. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
-3. e5
-3... Bf5 { Der Läufer kommt vor ...e6 heraus. [%cal Gf5c2] [%hint Bring den Damenläufer heraus, bevor du den e-Bauern ziehst.] }
-4. Nc3
-4... e6 { Stützt d5. Der Damenläufer ist schon draußen. [%hint Stütze d5 und öffne den Läufer f8.] }
-5. Bg5 { Ein Patzer: Der Läufer auf g5 ist ungedeckt. [%cal Rd8g5] }
-5... Qxg5 { Nimm ihn einfach, nichts deckt g5. [%hint Schau, ob der Läufer gedeckt ist.] }
-6. h4 { Weiß jagt deine Dame. }
-6... Qg6 { Die Dame weicht aus und bleibt beim Lf5. [%cal Gg6f5] [%hint Weiche mit der Dame neben deinen Läufer aus.] }
-7. Nce2
-7... h5 { Hält den h-Bauern auf, sonst jagt er deine Dame weiter. [%csl Gh5] [%hint Halte den h-Bauern auf.] }
+1. e4 { Weiß greift d5 und f5 an und öffnet Dame und Läufer. [%cal Re4d5] }
+1... c6 { Warum nicht gleich ...d5? Erst so kann nach exd5 ein Bauer zurücknehmen, und dein Lc8 bleibt frei. [%cal Gc6d5] [%hint Welcher Bauer kann einen Hebel auf d5 stützen, ohne den Läufer c8 einzusperren?] }
+2. d4 { Weiß bekommt das ganze Zentrum geschenkt, wenn du es nicht sofort angreifst. }
+2... d5 { Genau dafür war ...c6 da: Du greifst e4 an und hast d5 gedeckt. [%cal Gd5e4] [%hint Wofür hast du ...c6 gespielt?] }
+3. e5 { Weiß schließt die Mitte und nimmt Raum. Sein Schwachpunkt wird d4, die Basis der Kette. [%cal Rd4e5] }
+3... Bf5 { Der Bauer steht auf e5, also ist f5 frei. Raus mit dem Läufer, bevor ...e6 ihn einsperrt. [%cal Gf5c2] [%hint Welche Figur würde nach ...e6 eingesperrt?] }
+( 3... c5 { Auch gut: sofort gegen d4. Hier kommt zuerst der Läufer heraus. } 4. Nf3 4... cxd4 )
+( 3... e6 { Spielbar, aber etwas ungenauer: Dein Läufer c8 bleibt eingesperrt. Erst nach f5, dann ...e6. [%csl Rc8] } 4. Nf3 4... c5 )
+4. Nc3 { Weiß entwickelt und bereitet g4 vor. }
+4... e6 { Der Läufer ist draußen, also darf ...e6 kommen. Es stützt d5 und öffnet deinen Lf8. [%hint Was darf jetzt ziehen, ohne eine Figur einzusperren?] }
+( 4... c5?! { Zu früh: Nach 5.dxc5 versperrt dein e-Bauer dem Lf8 den Weg. Erst ...e6, dann ...c5. [%cal Rd4c5] } 5. dxc5 5... e6 6. Bb5+ )
+5. Bg5 { Ein Patzer: Der Läufer auf g5 ist ungedeckt. [%cal Rc1g5] }
+5... Qxg5 { Nimm ihn einfach, nichts deckt g5. [%hint Ist der Läufer gedeckt?] }
+6. h4 { Weiß jagt die Dame. }
+6... Qg6 { Die Dame weicht aus und bleibt neben dem Lf5. [%cal Gg6f5] [%hint Wohin weicht die Dame, ohne den Läufer allein zu lassen?] }
+( 6... Qg4? { Weiß tauscht mit 7.Dxg4 Lxg4 die Damen, dann jagt f3 deinen Läufer. Auf g6 behältst du mehr. [%cal Rd1g4] } 7. Qxg4 7... Bxg4 8. f3 )
+( 6... h5?? { Der Bauer h4 schlägt die Dame: 7.hxg5. Zieh sie zuerst weg. [%cal Rh4g5] } 7. hxg5 )
+7. Nce2 { Weiß will Sf4 auf die Dame spielen. [%cal Re2f4] }
+7... h5 { Weiß will mit h5 und Sf4 deine Dame jagen. Du stoppst den Bauern, bevor er losläuft. [%cal Rh4h5,Re2f4] [%hint Welcher Bauer könnte deine Dame jagen, und wie hältst du ihn auf?] }
+( 7... Ne7? { 8.h5 jagt die Dame, und sie gerät in Schwierigkeiten. Stoppe zuerst den h-Bauern. [%cal Rh4h5] } 8. h5 )
 *

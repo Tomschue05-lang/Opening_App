@@ -1,0 +1,19 @@
+[Event "Caro-Kann Defense, Botvinnik-Carls: 6.Lb5 Da5+ 7.Sbd2? Dxb5"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c6 { Du bereitest ...d5 vor. [%cal Gc6d5] [%hint Bereite ...d5 mit dem c-Bauern vor.] }
+2. d4 { Weiß baut die volle Mitte auf. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif e4 mit dem d-Bauern an.] }
+3. e5 { Weiß nimmt Raum. Jetzt hängt alles an d4. [%cal Re5d6,Re5f6] }
+3... c5 { Du greifst d4 sofort an, statt erst den Läufer zu entwickeln. [%cal Gc5d4] [%hint Greif die Basis der weißen Kette an.] }
+4. dxc5 { Weiß nimmt den Bauern, verliert dafür den Halt von e5. [%cal Rc5b6] }
+4... Nc6 { Du greifst e5 an, c5 holst du dir später. [%cal Gc6e5] [%hint Entwickle dich mit Angriff auf e5.] }
+5. Nf3 { Weiß deckt e5. [%cal Rf3e5] }
+5... Bg4 { Du fesselst den einzigen Verteidiger von e5. [%cal Gg4f3] [%hint Fessle den Springer, der e5 deckt.] }
+( 5... Bf5?! { Der Läufer greift e5 nicht an. Weiß hält c5 mit Lb5 und b4. [%cal Gf5c2] } )
+6. Bb5 { Weiß fesselt deinen Springer. [%cal Rb5c6] }
+6... Qa5+ { Schach und Angriff auf b5: Weiß muss genau antworten. [%cal Ga5e1,Ga5b5] [%hint Gib Schach und greif zugleich den Läufer an.] }
+7. Nbd2 { Ein Fehler: Der Läufer b5 bleibt ungedeckt. [%cal Rd2b3] }
+7... Qxb5 { Du gewinnst eine Figur. [%cal Gb5b2] [%hint Der Läufer b5 ist ungedeckt.] }
+*

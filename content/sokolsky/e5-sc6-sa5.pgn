@@ -1,0 +1,19 @@
+[Event "Polish Opening: 2...Sc6 3.b5 Sa5"]
+[Result "*"]
+
+1. b4 { Der Orang-Utan: Du nimmst Raum am Damenflügel und machst b2 für den Läufer frei. [%cal Gc1b2,Gb4b5] [%hint Rück den b-Bauern zwei Felder vor.] }
+1... e5 { Schwarz nimmt die Mitte und greift b4 an. [%cal Rf8b4] }
+2. Bb2 { Du greifst e5 an, statt b4 zu decken. [%cal Gb2e5] [%hint Greif e5 mit dem Läufer an.] }
+( 2. b5? { Verpass Lb2 nicht: Der Zug greift e5 an. [%cal Gc1b2] } )
+2... Nc6 { Schwarz deckt e5, der Springer wird aber gejagt. [%cal Rc6b4] }
+3. b5 { Du jagst den Verteidiger von e5. [%cal Gb5c6,Gb2e5] [%hint Greif c6 mit dem b-Bauern an.] }
+( 3. a3? { Verpass b5 nicht: Der Verteidiger von e5 muss gehen. [%cal Gb4b5] } )
+3... Na5 { Der Springer will nach c4. [%cal Ra5c4] }
+4. Bxe5 { Du gewinnst einen Bauern. [%cal Ge5c7,Ge5g7] [%hint Nimm auf e5.] }
+4... Nc4 { Schwarz jagt den Läufer. [%cal Rc4e5] }
+5. Bd4 { Dein Läufer steht stark in der Mitte. [%cal Gd4g7,Gd4a7] [%hint Zieh den Läufer ins Zentrum.] }
+5... d5 { Schwarz stützt den Springer. [%cal Rd5c4] }
+6. Nf3 { Du entwickelst dich. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+6... Nh6 { Schwarz lässt die Diagonale nach g7 offen. [%cal Rh6f5] }
+7. d3 { Du jagst den Springer. [%cal Gd3c4] [%hint Greif c4 mit dem d-Bauern an.] }
+*

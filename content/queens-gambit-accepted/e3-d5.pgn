@@ -1,0 +1,22 @@
+[Event "Queen's Gambit Accepted: 3.e3 e5 4.d5 c6 5.Lxc4 Sf6 6.Sc3 Lb4"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. e3 { Weiß will einfach auf c4 nehmen. [%cal Rf1c4] }
+3... e5 { Du nutzt aus, dass Weiß e5 nicht bewacht. [%cal Ge5d4] [%hint Greif d4 mit dem e-Bauern an.] }
+( 3... b5? { 4.a4 greift b5 an, und nach 4...c6 5.axb5 cxb5 6.Df3 fällt a8. Halte c4 nicht fest. [%cal Ra2a4] } )
+4. d5 { Weiß zieht vorbei. [%cal Rf1c4] }
+4... c6 { Du brichst die Kette auf. [%cal Gc6d5] [%hint Greif d5 mit dem Bauern an.] }
+5. Bxc4 { Weiß holt den Bauern. [%cal Rc4d5] }
+5... Nf6 { Du greifst d5 noch einmal an. [%cal Gf6d5] [%hint Entwickle mit Angriff auf d5.] }
+6. Nc3 { Weiß deckt d5. [%cal Rc3d5] }
+6... Bb4 { Du fesselst den Verteidiger. [%cal Gb4c3] [%hint Fessle den Springer c3.] }
+7. Qb3 { Weiß greift den Läufer an. [%cal Rb3b4] }
+7... Bxc3+ { Du beseitigst den Verteidiger mit Schach. [%cal Gc3e1] [%hint Tausche auf c3.] }
+8. Qxc3 { Die Dame greift e5 an. [%cal Rc3e5] }
+8... O-O { Rochade zuerst: e5 ist vergiftet. [%cal Gf8e8,Gc6d5] [%hint Rochiere, bevor du d5 nimmst.] }
+( 8... cxd5?! { 9.Dxe5+ nimmt mit Schach. Rochiere zuerst. [%cal Rc3e5] } )
+*

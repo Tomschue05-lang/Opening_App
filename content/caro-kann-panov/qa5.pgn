@@ -1,0 +1,20 @@
+[Event "Caro-Kann Panov Attack: 5...Da5"]
+[Result "*"]
+
+1. e4 { Du nimmst die Mitte. [%cal Ge4d5] [%hint Beginne mit dem Königsbauern.] }
+1... c6 { Caro-Kann: Schwarz bereitet ...d5 vor. [%cal Rd7d5] }
+2. d4 { Du baust die volle Mitte. [%cal Gd4e5] [%hint Nimm die zweite Hälfte der Mitte.] }
+2... d5 { Schwarz greift e4 an. [%cal Rd5e4] }
+3. exd5 { Du tauschst, um gleich mit c4 anzugreifen. [%cal Gd5c6] [%hint Tausch in der Mitte.] }
+3... cxd5 { Schwarz nimmt zurück, c6 ist wieder frei. [%cal Rb8c6] }
+4. c4 { Das ist der Panow-Angriff: Du greifst d5 sofort an. [%cal Gc4d5] [%hint Greif d5 mit einem Bauern an.] }
+4... Nf6 { Schwarz deckt d5. [%cal Rf6d5] }
+5. Nc3 { Dein zweiter Angreifer zielt auf d5. [%cal Gc3d5] [%hint Entwickle den Damenspringer.] }
+5... Qa5 { Die Dame fesselt c3, steht aber angreifbar. [%cal Ra5c3] }
+6. cxd5 { Du nimmst den Bauern. [%cal Gd5d6] [%hint Nimm auf d5.] }
+6... Nxd5 { Schwarz greift c3 zweimal an. [%cal Rd5c3] }
+7. Bd2 { Du deckst c3, die Dame a5 wird zum Ziel. [%cal Gc3d5] [%hint Deck c3 mit dem Läufer.] }
+( 7. Qd2? { Verpass Ld2 nicht: Der Läufer deckt c3 und zielt auf die Dame. [%cal Gc1d2] } )
+7... Nxc3 { Schwarz tauscht. [%cal Ra5c3] }
+8. Bxc3 { Du nimmst zurück und jagst die Dame. [%cal Gc3a5] [%hint Nimm mit dem Läufer zurück.] }
+*

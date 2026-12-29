@@ -1,0 +1,25 @@
+[Event "Stafford Gambit: 4.d4 Sxe5 5.dxe5 Sxe4"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst in der Mitte dagegen. [%cal Ge5d4] [%hint Stell deinen Königsbauern daneben.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nf6 { Statt e5 zu decken, greifst du e4 an. [%cal Gf6e4] [%hint Greif zurück an, statt zu decken.] }
+3. Nxe5 { Weiß nimmt den Bauern. [%cal Re5f7] }
+3... Nc6 { Das Stafford-Gambit: Du gibst einen Bauern für schnelle Entwicklung und viele Fallen. [%cal Gc6e5] [%hint Fordere den Springer mit deinem Damenspringer heraus.] }
+4. d4 { Weiß deckt e5. [%cal Rd4e5] }
+4... Nxe5 { Du tauschst den starken Springer. [%cal Gc6e5] [%hint Tausche den Springer in der Mitte.] }
+5. dxe5 { Weiß nimmt zurück und greift den Sf6 an. [%cal Re5f6] }
+5... Nxe4 { Das Material ist wieder ausgeglichen. [%cal Ge4f2] [%hint Nimm den freien Bauern.] }
+6. Qe2 { Weiß greift den Springer an. [%cal Re2e4] }
+6... Nc5 { Der Springer weicht aus. [%cal Gc5e6] [%hint Rette den Springer.] }
+( 6... d5? { 7.exd6 im Vorbeischlagen, und der Springer bleibt gefesselt. [%cal Re5d6,Re2e4] } )
+7. Be3 { Weiß greift den Springer an. [%cal Re3c5] }
+7... b6 { Du deckst den Springer und machst b7 frei. [%cal Gb6c5] [%hint Decke den Springer mit einem Bauern.] }
+( 7... d6? { 8.exd6, und nimmt dein Läufer zurück, fällt der Sc5. [%cal Re5d6] } )
+8. Nc3 { Weiß entwickelt sich. [%cal Rc3d5] }
+8... Bb7 { Der Läufer zielt auf g2. [%cal Gb7g2] [%hint Stell den Läufer auf die lange Diagonale.] }
+( 8... d6? { 9.Lxc5 zerstört deine Bauern, und die e-Linie öffnet sich. [%cal Re3c5] } )
+9. O-O-O { Weiß rochiert lang. [%cal Rd1d7] }
+9... Qe7 { Du bereitest die lange Rochade vor. [%cal Ge8c8] [%hint Mach den Weg für die lange Rochade frei.] }
+*

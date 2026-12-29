@@ -1,0 +1,21 @@
+[Event "Grand Prix: 2...d6 3.f4 g6 4.Sf3 Lg7 5.Lc4 Sc6 6.0-0 e6 7.d3 Sge7 8.De1 h6"]
+[Result "*"]
+
+1. e4 { Du besetzt die Mitte. [%cal Ge4d5] [%hint Besetz die Mitte.] }
+1... c5 { Schwarz kämpft von der Seite um d4. [%cal Rc5d4] }
+2. Nc3 { Du kontrollierst d5 und bereitest f4 vor. [%cal Gc3d5] [%hint Entwickle erst den Damenspringer.] }
+2... d6 { Schwarz hält e5 auf. [%cal Rd6e5] }
+3. f4 { Dein f-Bauer führt den Angriff an. [%cal Gf4f5] [%hint Stoß den f-Bauern vor.] }
+3... g6 { Schwarz will den Läufer nach g7 stellen. [%cal Rf8g7] }
+4. Nf3 { Du entwickelst dich. [%cal Gf3e5] [%hint Entwickle den Königsspringer.] }
+4... Bg7 { Der Läufer zielt auf d4. [%cal Rg7d4] }
+5. Bc4 { Ohne Springer c6 gibt es nichts zu tauschen: Ziel auf f7. [%cal Gc4f7] [%hint Ziel auf f7.] }
+5... Nc6 { Schwarz schaut auf d4. [%cal Rc6d4] }
+6. O-O { Du rochierst. [%cal Gf1f4] [%hint Rochiere.] }
+6... e6 { Schwarz macht deinen Läufer stumpf. [%cal Re6d5] }
+7. d3 { Du stützt e4. [%cal Gd3e4] [%hint Festige die Mitte.] }
+7... Nge7 { Schwarz kontrolliert f5. [%cal Re7f5] }
+8. Qe1 { Die Dame will nach h4. [%cal Ge1h4] [%hint Bereite Dh4 vor.] }
+8... h6 { Schwarz verhindert Sg5. [%cal Rh6g5] }
+9. Bb3 { Du sicherst den Läufer vor ...d5 und ...Sa5. [%cal Gb3e6] [%hint Bring den Läufer in Sicherheit.] }
+*

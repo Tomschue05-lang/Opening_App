@@ -1,0 +1,24 @@
+[Event "Sicilian Defense, Accelerated Dragon: 7.Sc2 Lg7 8.Le2 0-0 9.0-0 Sd7"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... Nc6 { Du kontrollierst d4 noch einmal. [%cal Gc6d4] [%hint Entwickle den Damenspringer.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc6d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... g6 { Der beschleunigte Drache: Ohne ...d6 kannst du später ...d5 in einem Zug spielen. [%cal Gf8g7] [%hint Mach dem Königsläufer den Weg nach g7 frei.] }
+5. c4 { Die Maróczy-Bindung: Weiß nimmt dir ...d5. [%cal Rc4d5,Re4d5] }
+5... Nf6 { Du zwingst Weiß, e4 zu decken. [%cal Gf6e4] [%hint Greif e4 an.] }
+6. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+6... d6 { Du öffnest den Lc8 und bereitest den Tausch vor. [%cal Gc8e6] [%hint Festige die Mitte.] }
+7. Nc2 { Weiß meidet den Tausch. [%cal Rc2e3] }
+7... Bg7 { Der Läufer schaut auf den Sc3. [%cal Gg7c3] [%hint Stell den Läufer auf die lange Diagonale.] }
+8. Be2 { Weiß entwickelt. [%cal Re1g1] }
+8... O-O { Du rochierst. [%cal Gf6d7] [%hint Bring den König in Sicherheit.] }
+9. O-O { Weiß rochiert. [%cal Rf2f4] }
+9... Nd7 { Du öffnest den Lg7, der Springer will nach c5. [%cal Gg7c3,Gd7c5] [%hint Öffne die lange Diagonale.] }
+10. Bd2 { Weiß deckt den Sc3. [%cal Rd2c3] }
+10... Nc5 { Der Springer greift e4 an. [%cal Gc5e4] [%hint Bring den Springer auf das starke Feld.] }
+*

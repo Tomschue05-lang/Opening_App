@@ -1,0 +1,23 @@
+[Event "French Defense, Winawer Variation: 5.dxc5 Sc6 6.Sf3 Lxc5 7.Ld3 f6"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e6 { Du bereitest ...d5 vor. [%cal Ge6d5] [%hint Zieh den e-Bauern ein Feld.] }
+2. d4 { Weiß baut das volle Zentrum. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif das Zentrum an.] }
+3. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+3... Bb4 { Die Winawer-Variante: Du fesselst den Verteidiger von e4. [%cal Gb4c3,Gd5e4] [%hint Fessle den Sc3.] }
+4. e5 { Weiß schließt die Mitte. [%cal Re5f6] }
+4... c5 { Du greifst d4 an. [%cal Gc5d4] [%hint Greif die Bauernkette an.] }
+5. dxc5 { Weiß gibt den Stützpunkt d4 auf. [%cal Rc5d6] }
+5... Nc6 { Du greifst e5 an. [%cal Gc6e5] [%hint Entwickle mit Angriff auf e5.] }
+6. Nf3 { Weiß deckt e5. [%cal Rf3e5] }
+6... Bxc5 { Du nimmst zurück und zielst auf f2. [%cal Gc5f2] [%hint Nimm auf c5.] }
+7. Bd3 { Weiß entwickelt. [%cal Rd3h7] }
+7... f6 { Du löst den Bauern e5 auf. [%cal Gf6e5] [%hint Greif e5 an.] }
+( 7... Qb6?! { 8.0-0 deckt f2, danach greift Sa4 Dame und Läufer an. Spiel 7...f6. [%cal Re1g1] } )
+8. exf6 { Weiß tauscht. [%cal Rf6g7] }
+8... Nxf6 { Deine Figuren kommen schnell ins Spiel. [%cal Ge8g8] [%hint Nimm mit dem Springer.] }
+9. O-O { Weiß rochiert. [%cal Rf1e1] }
+9... e5 { Du hast das volle Zentrum. [%cal Ge5e4] [%hint Besetze das Zentrum.] }
+*

@@ -1,0 +1,20 @@
+[Event "Shilling and Rousseau: 4.Lxf7+ Kxf7 5.Sxe5+ Ke8 6.c3"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Rf1c4] }
+1... e5 { Du hältst dagegen. [%cal Gf8c5] [%hint Besetz ebenfalls die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Deck den Bauern e5.] }
+3. Bc4 { Weiß zielt auf f7. [%cal Rc4f7] }
+3... Nd4 { Shilling: Du bietest e5 als Köder an. [%cal Gd4f3] [%hint Spring in die Mitte.] }
+4. Bxf7+ { Weiß opfert, um e5 zu gewinnen. [%cal Rf7e8] }
+4... Kxf7 { Du nimmst an. [%cal Gd4f3] [%hint Nimm den Läufer.] }
+5. Nxe5+ { Weiß nimmt mit Schach. [%cal Re5f7] }
+5... Ke8 { Der König geht zurück, du hast eine Figur mehr. [%cal Gd4c2] [%hint Zieh den König zurück.] }
+6. c3 { Weiß jagt den Springer. [%cal Rc3d4] }
+6... Ne6 { Der Springer schützt deinen König. [%cal Ge6g5] [%hint Zieh den Springer zurück.] }
+7. d4 { Weiß baut die Mitte auf. [%cal Rd4d5] }
+7... d6 { Du jagst den Springer. [%cal Gd6e5] [%hint Greif den Springer an.] }
+8. Nf3 { Weiß zieht zurück. [%cal Rf3g5] }
+8... Ne7 { Deine Mehrfigur wiegt mehr als zwei Bauern. [%cal Ge7g6] [%hint Entwickle dich in Ruhe.] }
+*

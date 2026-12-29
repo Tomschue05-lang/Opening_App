@@ -1,0 +1,21 @@
+[Event "Ruy Lopez, Berlin Defense: 5.Sxd4? Sxe4 6.Sxc6 dxc6 7.Lc4? Dxd1+ 8.Kxd1 Sxf2+"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e5 { Du hältst dagegen. [%cal Ge5d4] [%hint Stell dich symmetrisch in die Mitte.] }
+2. Nf3 { Weiß greift e5 an. [%cal Rf3e5] }
+2... Nc6 { Du deckst e5. [%cal Gc6e5] [%hint Decke e5 mit einer Figur.] }
+3. Bb5 { Spanisch: Weiß drückt auf den Verteidiger von e5. [%cal Rb5c6] }
+3... Nf6 { Die Berliner Verteidigung: Du greifst sofort e4 an. [%cal Gf6e4] [%hint Entwickle mit Gegenangriff.] }
+4. d4 { Weiß öffnet die Mitte. [%cal Rd4e5] }
+4... exd4 { Du nimmst. [%cal Gf8e7] [%hint Tausche auf d4.] }
+5. Nxd4 { Weiß lässt e4 ungedeckt. [%cal Rd4c6] }
+5... Nxe4 { Du nimmst den Bauern. [%cal Gc6d4] [%hint Nimm e4.] }
+6. Nxc6 { Weiß tauscht. [%cal Rc6d8] }
+6... dxc6 { Du greifst den Lb5 an und öffnest die Dame. [%cal Gc6b5,Gd8d1] [%hint Nimm mit dem d-Bauern.] }
+7. Bc4 { Weiß zielt auf f7 und vergisst f2. [%cal Rc4f7] }
+7... Qxd1+ { Du tauschst und ziehst den König heraus. [%cal Gd1e1] [%hint Tausche zuerst die Damen.] }
+( 7... Bc5?! { 8.Dxd8+ Kxd8 lässt viel vom Vorteil liegen. Tausche selbst. [%cal Rd1d8] } )
+8. Kxd1 { Der König muss nehmen. [%cal Rd1e1] }
+8... Nxf2+ { Die Gabel gewinnt den Turm. [%cal Gf2d1,Gf2h1] [%hint Such die Gabel.] }
+*

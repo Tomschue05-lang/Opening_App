@@ -1,0 +1,16 @@
+[Event "Queen's Gambit Accepted: 4.Lxc4 Dxd4 5.Lxf7+? Kxf7"]
+[Result "*"]
+
+1. d4 { Weiß besetzt die Mitte. [%cal Rd4e5] }
+1... d5 { Du hältst dagegen. [%cal Gd5e4] [%hint Stell deinen Damenbauern in die Mitte.] }
+2. c4 { Weiß greift d5 von der Seite an. [%cal Rc4d5] }
+2... dxc4 { Du nimmst an: Weiß muss den Bauern erst zurückholen. [%cal Gd8d4] [%hint Nimm den Bauern c4.] }
+3. e4 { Weiß nimmt die ganze Mitte. [%cal Rf1c4] }
+3... e5 { Du brichst das Zentrum sofort auf. [%cal Ge5d4] [%hint Greif d4 mit dem e-Bauern an.] }
+4. Bxc4 { Weiß nimmt und übersieht d4. [%cal Rc4f7] }
+4... Qxd4 { Du gewinnst einen Bauern. [%cal Gd4d1,Gd4c4] [%hint Nimm mit der Dame auf d4.] }
+5. Bxf7+ { Weiß lenkt deinen König ab. [%cal Rd1d4] }
+5... Kxf7 { Deine Dame ist durch e5 gedeckt. [%cal Ge5d4] [%hint Nimm den Läufer, die Dame ist gedeckt.] }
+6. Qf3+ { Weiß gibt Schach. [%cal Rf3f7] }
+6... Nf6 { Du blockst mit einem Entwicklungszug. [%cal Gf6e4] [%hint Block mit dem Springer.] }
+*

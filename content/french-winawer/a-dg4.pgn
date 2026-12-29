@@ -1,0 +1,24 @@
+[Event "French Defense, Winawer Variation: 4.Dg4 Sf6 5.Dxg7 Tg8 6.Dh6 Tg6 7.De3 c5"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... e6 { Du bereitest ...d5 vor. [%cal Ge6d5] [%hint Zieh den e-Bauern ein Feld.] }
+2. d4 { Weiß baut das volle Zentrum. [%cal Rd4e5] }
+2... d5 { Du greifst e4 an. [%cal Gd5e4] [%hint Greif das Zentrum an.] }
+3. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+3... Bb4 { Die Winawer-Variante: Du fesselst den Verteidiger von e4. [%cal Gb4c3,Gd5e4] [%hint Fessle den Sc3.] }
+4. Qg4 { Weiß greift g7 sofort an. [%cal Rg4g7] }
+4... Nf6 { Du greifst die Dame an. [%cal Gf6g4,Gf6e4] [%hint Greif die Dame an, statt g7 zu decken.] }
+( 4... g6?! { 5.e5 nimmt dir f6 und schwächt die schwarzen Felder. Entwickle. [%cal Re4e5] } )
+( 4... Qf6?! { 5.exd5 gewinnt Zeit. Entwickle den Springer. [%cal Re4d5] } )
+5. Qxg7 { Weiß nimmt. [%cal Rg7h8] }
+5... Rg8 { Du greifst die Dame an. [%cal Gg8g7] [%hint Greif die Dame mit dem Turm an.] }
+( 5... Rf8? { 6.e5 vertreibt den Sf6. Greif die Dame an. [%cal Re4e5] } )
+( 5... Ke7? { 6.Lg5 fesselt den Sf6, e5 gewinnt ihn. Greif die Dame an. [%cal Rc1g5] } )
+6. Qh6 { Die Dame weicht aus. [%cal Rh6f6] }
+6... Rg6 { Du jagst sie weiter. [%cal Gg6h6] [%hint Greif die Dame noch einmal an.] }
+( 6... Nxe4?! { 7.Dxh7 greift den Turm an. Jage die Dame zuerst. [%cal Rh6h7] } )
+7. Qe3 { Weiß deckt e4. [%cal Re3e4] }
+7... c5 { Du greifst d4 an. [%cal Gc5d4] [%hint Greif d4 an.] }
+( 7... Nxe4?! { 8.a3 löst die Fesselung auf. Greif zuerst d4 an. [%cal Ra2a3] } )
+*

@@ -1,19 +1,31 @@
 [Event "Scotch Game: 5.0-0 Sxe4 und ...d5"]
 [Result "*"]
 
-1. e4 e5 { Du hältst das Zentrum und öffnest dem Königsläufer die Bahn. [%csl Yd4] [%hint Antworte mit dem eigenen Königsbauern.] }
-2. Nf3 Nc6 { Der Sf3 greift e5 an, dein Springer deckt. [%cal Gc6e5] [%hint Verteidige den Bauern und entwickle dich.] }
-3. d4 exd4 { Du räumst das Zentrum ab und zwingst Weiß zum Zurückschlagen. [%hint Warte nicht: Tausche im Zentrum.] }
+1. e4 { Weiß nimmt das Zentrum und öffnet Dame und Läufer den Weg. }
+1... e5 { Du hältst das Zentrum und öffnest dem Königsläufer die Bahn. [%csl Yd4] [%hint Antworte mit dem eigenen Königsbauern.] }
+2. Nf3 { Weiß greift e5 an. Droht: Sxe5. [%cal Rf3e5] }
+2... Nc6 { Der Sf3 greift e5 an, dein Springer deckt. [%cal Gc6e5] [%hint Verteidige den Bauern und entwickle dich.] }
+3. d4 { Schottisch: Weiß öffnet sofort die Mitte. Droht: d5. [%cal Rd4d5] }
+3... exd4 { Du räumst das Zentrum ab und zwingst Weiß zum Zurückschlagen. [%hint Warte nicht: Tausche im Zentrum.] }
 4. Bc4 { Weiß lässt d4 stehen und zielt auf f7. [%cal Rc4f7] }
 4... Nf6 { Du greifst e4 an und lässt d4 vorerst stehen. [%cal Gf6e4] [%hint Entwickle und greif den e-Bauern an.] }
 ( 4... Bc5 )
 5. O-O { Weiß lässt d4 stehen und will mit Te1 drücken. [%cal Rf1e1] }
 5... Nxe4 { Du holst den e-Bauern und hast zwei Bauern mehr. [%cal Ge4f2] [%hint Ein weißer Bauer steht ohne Schutz.] }
-6. Re1 d5 { Du deckst den Se4 und greifst den Lc4 an. [%cal Gd5c4,Gd5e4] [%hint Verbinde Deckung mit Angriff.] }
-7. Bxd5 Qxd5 { Die Dame gewinnt den Läufer und deckt den Se4. [%cal Gd5e4] [%hint Schlag den Läufer mit der Dame.] }
-8. Nc3 Qh5 { Die Dame fesselt den Sf3 und entgeht dem Angriff. [%cal Gh5f3] [%hint Flieh mit der Dame und fessle.] }
+6. Re1 { Weiß fesselt den Se4 auf der e-Linie. Droht: Txe4+. [%cal Re1e4] }
+( 6. c3? { 6...d5! deckt den Springer und greift den Läufer an. Besser holt 6.Te1 die Figur zurück. [%cal Rd7d5] } )
+6... d5 { Du deckst den Se4 und greifst den Lc4 an. [%cal Gd5c4,Gd5e4] [%hint Verbinde Deckung mit Angriff.] }
+( 6... f5? { 7.Lg5 entwickelt mit Angriff auf die Dame. Decke den Springer mit 6...d5 und greife den Läufer an. [%cal Rc1g5] } )
+7. Bxd5 { Weiß opfert den Läufer für die Fesselung. Droht: Lxe4. [%cal Rd5e4] }
+7... Qxd5 { Die Dame gewinnt den Läufer und deckt den Se4. [%cal Gd5e4] [%hint Schlag den Läufer mit der Dame.] }
+8. Nc3 { Weiß greift die Dame an, dein d4 ist gefesselt. Droht: Sxd5. [%cal Rc3d5] }
+8... Qh5 { Die Dame fesselt den Sf3 und entgeht dem Angriff. [%cal Gh5f3] [%hint Flieh mit der Dame und fessle.] }
 ( 8... Qa5 )
-9. Nxe4 Be6 { Der Läufer schützt deinen König auf der e-Linie. [%cal Ge8c8] [%hint Stell eine Figur zwischen Turm und König.] }
-10. Bg5 Bd6 { Der Läufer deckt das Zentrum und zielt auf h2. [%cal Gd6h2] [%hint Entwickle mit Blick auf den Königsflügel.] }
-11. Nxd6+ cxd6 { Zurückschlagen beseitigt den Springer, der Schach gab. [%csl Yd6] [%hint Nimm den Störer mit einem Bauern.] }
+9. Nxe4 { Weiß holt die Figur zurück. Droht: Sf6+. [%cal Re4f6] }
+9... Be6 { Der Läufer schützt deinen König auf der e-Linie. [%cal Ge8c8] [%hint Stell eine Figur zwischen Turm und König.] }
+10. Bg5 { Weiß verhindert deine lange Rochade. }
+10... Bd6 { Der Läufer deckt das Zentrum und zielt auf h2. [%cal Gd6h2] [%hint Entwickle mit Blick auf den Königsflügel.] }
+( 10... f6?? { 11.Sxf6+! gxf6 12.Txe6+ gewinnt mit Abzug weitere Figuren. Decke die e-Linie mit 10...Ld6. [%cal Re4f6] } )
+11. Nxd6+ { Weiß tauscht mit Schach. }
+11... cxd6 { Zurückschlagen beseitigt den Springer, der Schach gab. [%csl Yd6] [%hint Nimm den Störer mit einem Bauern.] }
 *

@@ -1,0 +1,26 @@
+[Event "Sicilian Defense, Sveshnikov Variation: 6.Sf5 d5 7.exd5 Lxf5 8.dxc6 bxc6"]
+[Result "*"]
+
+1. e4 { Weiß besetzt die Mitte. [%cal Re4d5] }
+1... c5 { Du greifst d4 von der Seite an. [%cal Gc5d4] [%hint Antworte mit einem Flankenbauern.] }
+2. Nf3 { Weiß bereitet d4 vor. [%cal Rd2d4] }
+2... Nc6 { Du kontrollierst d4 und e5. [%cal Gc6d4,Gc6e5] [%hint Entwickle den Damenspringer.] }
+3. d4 { Weiß öffnet die Mitte. [%cal Rd4c5] }
+3... cxd4 { Du tauschst einen Flankenbauern gegen einen Mittelbauern. [%cal Gc6d4] [%hint Tausche in der Mitte.] }
+4. Nxd4 { Der Springer steht stark in der Mitte. [%cal Rd4b5] }
+4... Nf6 { Du greifst e4 an. [%cal Gf6e4] [%hint Entwickle mit Angriff.] }
+5. Nc3 { Weiß deckt e4. [%cal Rc3e4] }
+5... e5 { Der Sweschnikow: Du vertreibst den Springer und überlässt Weiß das Feld d5. [%cal Ge5d4] [%hint Greif den Sd4 mit einem Bauern an.] }
+6. Nf5 { Der Springer geht zum Königsflügel. [%cal Rf5g7,Rf5d6] }
+6... d5 { Du öffnest dem Lc8 den Weg nach f5. [%cal Gc8f5,Gd5e4] [%hint Schlag in der Mitte zu.] }
+( 6... Bb4? { 7.Sxg7+ gewinnt einen Bauern mit Schach. Spiel 6...d5. [%cal Rf5g7] } )
+( 6... g6? { 7.Sd6+ Lxd6 8.Dxd6 lässt dir viele schwarze Löcher. Spiel 6...d5. [%cal Rf5d6] } )
+7. exd5 { Weiß nimmt. [%cal Rd5c6] }
+7... Bxf5 { Du nimmst den Springer. [%cal Gf5c2] [%hint Nimm den Sf5.] }
+8. dxc6 { Weiß nimmt deinen Springer. [%cal Rc6b7] }
+8... bxc6 { Das Material ist gleich, deine Figuren sind aktiv. [%cal Gf5c2] [%hint Nimm mit dem Bauern.] }
+9. Qf3 { Weiß greift Lf5 und c6 an. [%cal Rf3f5,Rf3c6] }
+9... Qd7 { Die Dame deckt beides. [%cal Gd7f5,Gd7c6] [%hint Decke zwei Ziele mit einem Zug.] }
+( 9... Bxc2? { 10.Dxc6+ gewinnt mit Schach zurück und stört die Rochade. Decke beides. [%cal Rf3c6] } )
+( 9... e4? { 10.Dxf5 nimmt den Läufer. Decke beides. [%cal Rf3f5] } )
+*

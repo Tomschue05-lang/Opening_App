@@ -1,0 +1,20 @@
+[Event "Polish Opening: 1...e5 2.Lb2 d5"]
+[Result "*"]
+
+1. b4 { Der Orang-Utan: Du nimmst Raum am Damenflügel und machst b2 für den Läufer frei. [%cal Gc1b2,Gb4b5] [%hint Rück den b-Bauern zwei Felder vor.] }
+1... e5 { Schwarz nimmt die Mitte und greift b4 an. [%cal Rf8b4] }
+2. Bb2 { Du greifst e5 an, statt b4 zu decken. [%cal Gb2e5] [%hint Greif e5 mit dem Läufer an.] }
+( 2. b5? { Verpass Lb2 nicht: Der Zug greift e5 an. [%cal Gc1b2] } )
+2... d5 { Schwarz lässt e5 stehen. [%cal Rd5d4] }
+3. Bxe5 { Du gewinnst den Mittelbauern. [%cal Ge5g7,Ge5c7] [%hint Nimm auf e5.] }
+3... Bxb4 { Ein Fehler: Jetzt fällt g7. [%cal Rb4d2] }
+4. Bxg7 { Du nimmst den Bauern und greifst h8 an. [%cal Gg7h8] [%hint Nimm auf g7.] }
+4... Nc6 { Schwarz lässt den Turm stehen. [%cal Rd5d4] }
+5. Bxh8 { Du gewinnst den Turm. [%cal Gh8f6] [%hint Nimm den Turm.] }
+5... Qe7 { Schwarz greift an, so gut es geht. [%cal Re7e2] }
+6. a3 { Du fragst den Läufer, wohin er will. [%cal Ga3b4] [%hint Jag den Läufer b4.] }
+6... Ba5 { Der Läufer weicht aus. [%cal Ra5d2] }
+7. e3 { Du machst den Läufer f1 frei. [%cal Gf1b5] [%hint Öffne den Königsläufer.] }
+7... d4 { Schwarz will die Mitte öffnen. [%cal Rd4e3] }
+8. Qf3 { Deine Dame kommt mit einem ganzen Turm mehr ins Spiel. [%cal Gf3c6,Gf3f7] [%hint Entwickle die Dame.] }
+*
