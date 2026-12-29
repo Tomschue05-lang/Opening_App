@@ -165,7 +165,7 @@
     </div>
     <div class="lesson-right">
       <div class="say" role="status" tabindex="-1" bind:this={satz}>
-        <strong>{bild.satz}</strong>
+        {#key bild.satz}<strong>{bild.satz}</strong>{/key}
         <p>{bild.zusatz}</p>
         <div class="tun">
           {#each bild.knoepfe as k (k.text)}
@@ -212,6 +212,12 @@
   strong {
     font: 600 1.875rem / 1.2 var(--font-head);
     text-wrap: balance;
+    animation: satz var(--dur-2) var(--ease-out);
+  }
+  @keyframes satz {
+    from {
+      opacity: 0.2;
+    }
   }
   p {
     margin: var(--s-2) 0 0;
@@ -245,8 +251,10 @@
   }
   /* Schmal: Satz oben mit fester Höhe, Knöpfe am unteren Rand, damit das Brett nie springt */
   @media (max-width: 1023px) {
+    /* über der Liste statt oben: Der Platz gehört dem Brett */
     h1 {
-      display: none;
+      position: static;
+      height: var(--ctl-m);
     }
     .say {
       min-height: 5.5rem;

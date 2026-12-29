@@ -1,17 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import {
-  advanceStep,
-  buildSession,
-  currentStep,
-  learnPerDay,
-  noteLearned,
-  orderedLines,
-  pickNew,
-  progressOf,
-  shuffle,
-  remainingToday,
-} from './learn-core';
-import { defaultStore, recordRun } from './progress-core';
+import { learnPerDay, orderedLines, remainingToday } from './learn-core';
+import { defaultStore } from './progress-core';
 
 const NOW = new Date(2026, 11, 20, 10, 0);
 const opening = {
@@ -24,7 +13,6 @@ const opening = {
     { id: 'a2', group: 'a' },
   ],
 };
-const clean = { stars: 3, errors: 0, hints: 0, mode: 'train' as const, wrongPlies: [] };
 
 describe('learn-core', () => {
   it('ordnet Linien nach Gruppen, stabil innerhalb der Gruppe', () => {
@@ -40,47 +28,10 @@ describe('learn-core', () => {
     expect(learnPerDay(s)).toBe(1);
   });
 
-  it('wählt genau n nie geübte Linien und überspringt geübte', () => {
+  it('gespeicherter Tageszähler zählt nur am selben Tag', () => {
     const s = defaultStore();
-    recordRun(s, 'pirc/a1', clean, NOW);
-    const pick = pickNew(s, orderedLines(opening), NOW);
-    expect(pick.map((l) => l.variation)).toEqual(['a2', 'b1', 'x1']);
-    s.settings.learnPerDay = 2;
-    expect(pickNew(s, orderedLines(opening), NOW)).toHaveLength(2);
-  });
-
-  it('Tageslimit gilt insgesamt und setzt sich am nächsten Tag zurück', () => {
-    const s = defaultStore();
-    noteLearned(s, NOW);
-    noteLearned(s, NOW);
+    s.learn = { day: '2026-12-20', n: 2 };
     expect(remainingToday(s, NOW)).toBe(1);
-    expect(pickNew(s, orderedLines(opening), NOW)).toHaveLength(1);
-    noteLearned(s, NOW);
-    expect(remainingToday(s, NOW)).toBe(0);
-    expect(pickNew(s, orderedLines(opening), NOW)).toEqual([]);
     expect(remainingToday(s, new Date(2026, 11, 21))).toBe(3);
-  });
-
-  it('Sitzungsplan: Ansehen und Üben je Linie, dann alle einmal als Abschluss', () => {
-    const items = orderedLines(opening).slice(0, 3);
-    const ses = buildSession(items, () => 0.5);
-    expect(ses.steps).toHaveLength(9);
-    expect(ses.steps.slice(0, 4).map((x) => `${x.variation}:${x.phase}`)).toEqual(['a1:watch', 'a1:train', 'a2:watch', 'a2:train']);
-    const recap = ses.steps.filter((x) => x.phase === 'recap').map((x) => x.variation);
-    expect([...recap].sort()).toEqual(['a1', 'a2', 'b1']);
-    expect(progressOf(ses)).toEqual({ phase: 'watch', n: 1, total: 3 });
-    advanceStep(ses);
-    advanceStep(ses);
-    expect(progressOf(ses)).toEqual({ phase: 'watch', n: 2, total: 3 });
-    for (let i = 0; i < 4; i++) advanceStep(ses);
-    expect(progressOf(ses)).toEqual({ phase: 'recap', n: 1, total: 3 });
-    while (currentStep(ses)) advanceStep(ses);
-    expect(progressOf(ses)).toBeNull();
-  });
-});
-
-describe('shuffle', () => {
-  it('mischt deterministisch mit Zufallsquelle', () => {
-    expect(shuffle([1, 2, 3, 4], () => 0)).toEqual([2, 3, 4, 1]);
   });
 });

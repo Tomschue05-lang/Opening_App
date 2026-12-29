@@ -49,9 +49,8 @@
   <li class={{ tief: !nr, sitzt, jetzt: e.id === aktuell }}>
     <button class="plain" aria-current={e.id === aktuell ? 'step' : undefined} onclick={() => onwahl(e.id)}>
       <b>
-        {#if sitzt}
-          <svg viewBox="0 0 16 16" role="img" aria-label="Gelernt"><path d="M3.5 8.5l3 3 6-7" /></svg>
-        {:else}{nr}{/if}
+        {#if nr}<span class="nr">{nr}</span>{/if}
+        {#if sitzt}<svg viewBox="0 0 16 16" role="img" aria-label="Gelernt"><path d="M3.5 8.5l3 3 6-7" /></svg>{/if}
       </b>
       <span class="text">
         {sitzt && e.art === 'kapitel' ? e.teil.merk : e.teil.titel}
@@ -120,6 +119,11 @@
   }
   b {
     font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .sitzt .nr {
+    display: none;
   }
   b svg {
     width: 1rem;
@@ -152,18 +156,47 @@
     font-size: var(--t-base);
     line-height: 1.25rem;
   }
-  p,
-  summary {
+  p {
     margin: 0;
     padding: var(--s-4) var(--s-3) var(--s-2);
     color: var(--mute);
     font-size: var(--t-base);
   }
+  /* Der Winkel steht in der Spalte der Nummern */
   summary {
+    display: grid;
+    grid-template-columns: 1.5rem auto 1fr;
+    align-items: center;
+    min-height: var(--ctl-m);
+    margin-top: var(--s-2);
+    padding: 0 var(--s-3);
+    color: var(--mute);
+    font-size: var(--t-base);
     cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::before {
+    content: '';
+    width: 0.4375rem;
+    height: 0.4375rem;
+    border: solid currentColor;
+    border-width: 0 0.09375rem 0.09375rem 0;
+    rotate: -45deg;
+    transition: rotate var(--dur-1) var(--ease-out);
+  }
+  details[open] > summary::before {
+    rotate: 45deg;
+    translate: 0 -0.125rem;
   }
   summary small {
-    display: inline;
+    padding-left: var(--s-2);
+    font-variant-numeric: tabular-nums;
+  }
+  summary:focus-visible {
+    outline-offset: calc(-1 * var(--focus-w));
   }
   details .tief .plain {
     padding-left: var(--s-3);
@@ -198,10 +231,20 @@
     .kapitel > li:not(.tief) .plain {
       grid-template-columns: auto 1fr;
       min-width: var(--ctl-m);
+      padding-inline: var(--s-2);
       column-gap: var(--s-2);
     }
+    /* Ohne Text braucht auch ein gelerntes Kapitel seine Nummer */
+    .sitzt .nr {
+      display: inline;
+    }
+    .kapitel > li:not(.tief) svg {
+      width: 0.75rem;
+      height: 0.75rem;
+      vertical-align: 0;
+    }
     .kapitel > li.jetzt:not(.tief) {
-      flex: 1 1 10rem;
+      flex: 1 1 8rem;
     }
     .kapitel > .tief {
       order: 1;

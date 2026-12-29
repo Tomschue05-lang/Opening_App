@@ -41,19 +41,6 @@
   import { lastSeen, progress, record, save, variationPath } from '../lib/progress.svelte';
   import { navigate } from '../lib/router.svelte';
   import { plyLabel, weakPlies, weakStart } from '../lib/progress-core';
-  import {
-    advanceStep,
-    buildSession,
-    currentStep,
-    noteLearned,
-    orderedLines,
-    pickNew,
-    progressOf,
-    remainingToday,
-    type LearnItem,
-    type LearnSession,
-  } from '../lib/learn-core';
-  import { isNeverPlayed } from '../lib/progress-core';
   import { endSession, inSession, nextInSession, sessionInfo } from '../lib/weak-session';
   import { concise, KIND_COLOR, type Shape } from '../lib/shapes';
   import { checkGuess, parseQuiz } from '../lib/quiz-core';
@@ -78,14 +65,13 @@
   import { variationTitle } from '../lib/variation-title';
 
   let {
-    openingId: openingIdProp,
+    openingId,
     openingIds,
-    variationId: variationIdProp,
+    variationId,
     mixed = false,
-    watch: watchProp = false,
+    watch = false,
     ab,
     perfect,
-    learn = false,
   }: {
     openingId?: string;
     openingIds?: string[];
@@ -94,50 +80,16 @@
     watch?: boolean;
     ab?: number;
     perfect?: string[];
-    learn?: boolean;
   } = $props();
-
-  // Neu lernen (#/lernen): nächste neue Linien als Ansehen, Üben, am Ende gemischte Abschluss-Runde; der Schritt ersetzt die Route-Parameter
-  let lq = $state<LearnSession | null>(null);
-  let lReady = $state(false);
-  let lCount = $state(0);
-  const lStep = $derived(learn && lq ? currentStep(lq) : null);
-  const lProg = $derived(learn && lq ? progressOf(lq) : null);
-  const watch = $derived(learn ? lStep?.phase === 'watch' : watchProp);
-  const review = $derived(lStep?.phase === 'recap');
-  const openingId = $derived(learn ? lStep?.opening : openingIdProp);
-  const variationId = $derived(learn ? lStep?.variation : variationIdProp);
-  const learnEnd = $derived(learn && lReady && !lStep);
 
   let error = $state('');
   let reload = $state(0); // Zähler: „Nochmal“ lädt die Daten neu
-  $effect(() => {
-    if (!learn) return;
-    untrack(async () => {
-      try {
-        const ids = openingIdProp ? [openingIdProp] : (await loadOverview()).openings.map((o) => o.id);
-        // Nur so viele Openings laden, bis die neuen Linien für heute feststehen
-        const left = remainingToday(progress);
-        const picked: LearnItem[] = [];
-        for (const id of ids) {
-          if (picked.length >= left) break;
-          picked.push(...pickNew(progress, orderedLines(await loadOpening(id))).slice(0, left - picked.length));
-        }
-        lCount = picked.length;
-        lq = picked.length ? buildSession(picked) : null;
-      } catch (e) {
-        error = String(e);
-      }
-      lReady = true;
-    });
-  });
   let opening = $state<Opening | null>(null);
   let mixedData = $state<MixedData | null>(null);
   let openingNames = $state<Record<string, string>>({});
   let variation = $state<Variation | null>(null);
   let trainer = $state<Trainer | null>(null);
   let ana = $state<AnalysisBoard | null>(null);
-  const reviewHidden = $derived(review && trainer?.phase !== 'done'); // Titel und Opening bleiben bis zum Ende verborgen
   let mode = $state<'train' | 'analysis'>('train');
   // Plan-Quiz (C6): am Ende einer Linie zuerst den Plan als Pfeil zeichnen, dann zeigt die App ihn
   let quizState = $state<'ask' | 'right' | 'shown'>('ask');
@@ -145,11 +97,11 @@
   let quizGuess = $state<Shape[]>([]); // selbst gezeichnete Pfeile (an das Brett gebunden)
   const quiz = $derived(parseQuiz(variation?.quiz));
   const quizActive = $derived(
-    !!quiz && quizState === 'ask' && trainer?.phase === 'done' && mode === 'train' && !watch && !perfect && !review && !mixed,
+    !!quiz && quizState === 'ask' && trainer?.phase === 'done' && mode === 'train' && !watch && !perfect && !mixed,
   );
   // Plan-Quiz offen oder noch nicht dran: Pläne links bleiben verborgen, sonst verraten sie die Lösung
   const hidePlans = $derived(
-    !!quiz && mode === 'train' && !watch && !perfect && !review && !mixed && (trainer?.phase === 'play' || quizState === 'ask'),
+    !!quiz && mode === 'train' && !watch && !perfect && !mixed && (trainer?.phase === 'play' || quizState === 'ask'),
   );
   const quizShapes = $derived(quiz && quizState !== 'ask' ? quiz.solution : null);
   let flipped = $state(false);
@@ -183,7 +135,6 @@
   $effect(() => {
     const [oid, vid, mx, oids, pids] = [openingId, variationId, mixed, openingIds, perfect];
     void reload;
-    void (lq?.idx ?? 0); // neuer Schritt beim Neu-Lernen: Linie neu aufbauen
     error = '';
     (async () => {
       try {
@@ -310,9 +261,6 @@
     if (trainer?.phase !== 'done' || watch || perfect) return; // Perfektionieren speichert selbst (unten)
     const t = trainer;
     untrack(() => streakLine(t.errors, t.hints)); // blaue Flamme: nur ohne Fehler und Tipp
-    untrack(() => {
-      if (learn && lStep?.phase === 'train' && isNeverPlayed(progress, lStep.opening, lStep.variation)) noteLearned(progress); // zählt für das Tageslimit
-    });
     untrack(() =>
       t.ends.forEach((e) =>
         record(e.opening, e.variation, {
@@ -357,12 +305,6 @@
 
   function next() {
     if (perfect) return perfectNext();
-    if (learn && lq) {
-      trainer?.destroy();
-      trainer = null; // kein veralteter Stand beim Wechsel des Schritts
-      advanceStep(lq);
-      return;
-    }
     if (inWeakSession && openingId) {
       const it = nextInSession();
       return navigate(it ? `/o/${openingId}/v/${it.variation}/ab/${it.ply}` : `/o/${openingId}`);
@@ -510,7 +452,7 @@
   const shortcutCtx = $derived<ShortcutContext>({
     hint: assist && !!trainer?.userTurn && view === null,
     showMove: assist && !!trainer?.userTurn && view === null,
-    watch: assist && !!variation && !review && !learn && trainer?.myMovesDone === 0 && view === null,
+    watch: assist && !!variation && trainer?.myMovesDone === 0 && view === null,
     restart: !!trainer && !watch && !(perfect && trainer.phase === 'done'),
     next: !!trainer && !watch && (mode === 'analysis' || trainer.phase === 'done' || (!!perfect && trainer.phase === 'failed')),
     flip: true,
@@ -652,7 +594,7 @@
       return { kind: 'done' as const, title: 'Zugfolge geschafft!', ...concise(f?.kind === 'good' ? f.text : '') };
     }
     // Zum Start: die Aufgabe in einem Satz
-    if (!f && variation && !review && trainer.myMovesDone === 0 && !trainer.opponentThinking) {
+    if (!f && variation && trainer.myMovesDone === 0 && !trainer.opponentThinking) {
       return { kind: 'info' as const, title: 'Deine Aufgabe', ...concise(variation.intro) };
     }
     if (!f) {
@@ -666,7 +608,7 @@
     return { kind: f.kind, title: f.title ?? '', ...concise(f.text) };
   });
   // Linke Spalte: Titel als Aufklapp-Menü mit Kernidee, Plänen und Fortsetzung
-  let conceptOpen = $state(untrack(() => !perfect && !review)); // wie Entwurf C: Kernidee und Pläne sichtbar, außer wenn die Linie geheim ist
+  let conceptOpen = $state(untrack(() => !perfect)); // wie Entwurf C: Kernidee und Pläne sichtbar, außer wenn die Linie geheim ist
   let ideaShapes = $state<Shape[] | null>(null);
   const conceptSummary = $derived(variation?.summary ?? finished?.summary); // hidePlans blendet Pläne bei offenem Quiz aus
   /** Name groß, Züge klein darunter, wie in der Liste am Opening */
@@ -683,8 +625,7 @@
             ? `Variante ${position(pSession)} von ${pSession.keys.length}`
             : 'Welche Linie ist es?',
   );
-  const heading2 = $derived(reviewHidden ? 'Welche Linie ist es?' : heading);
-  const canExplain = $derived((!!variation || !!finished) && !reviewHidden);
+  const canExplain = $derived(!!variation || !!finished);
 
   // Rechte Spalte: Züge als Tabelle (Nummer, Weiß, Schwarz)
   const rows = $derived.by(() => {
@@ -756,7 +697,7 @@
   function startPerfect(v: Variation) {
     pCur = v;
     variation = null; // Titel bleibt bis zum Ende verborgen
-    conceptOpen = !perfect && !review;
+    conceptOpen = !perfect;
     startTrainer(new Trainer(variationTree(v), { side: v.side, mixed: false, start: v.start, assist: false, strict: true }));
   }
 
@@ -811,7 +752,6 @@
           variation,
           finished,
           feedback: mode === 'train' && view === null ? trainer.feedback : null,
-          hideLine: reviewHidden,
         })
       : null,
   );
@@ -821,16 +761,6 @@
 
 {#if error}
   <ErrorNotice text={error} onretry={() => reload++} />
-{:else if learnEnd}
-  <section class="revend">
-    <h2>{lCount ? 'Neu gelernt' : 'Nichts Neues'}</h2>
-    <p>
-      {lCount
-        ? `${lCount} ${lCount === 1 ? 'neue Linie' : 'neue Linien'} geschafft.`
-        : 'Heute gibt es keine neue Linie mehr. Das Tageslimit ist erreicht oder alles wurde schon geübt.'}
-    </p>
-    <a class="btn pri" href={openingIdProp ? `#/o/${openingIdProp}` : '#/'}>{openingIdProp ? 'Zurück zum Opening' : 'Zur Startseite'}</a>
-  </section>
 {:else if trainer && board}
   <div class="fit">
     <div class="wrap" class:watching={watch}>
@@ -840,22 +770,19 @@
           <p class="who">
             <span class="piece" aria-hidden="true">{trainer!.side === 'w' ? '♔' : '♚'}</span>
             <span class="wt">
-              {#if reviewHidden}
-                <span class="on">Abschluss</span>
-              {:else if opening}
+              {#if opening}
                 <a class="on" href="#/o/{opening.id}" title="Zurück zum Opening">{opening.name}</a>
               {/if}
               {#if crumb}<span class="on">{crumb}</span>{/if}
-              {#if named?.moves && !reviewHidden}<span>{named.moves}</span>{/if}
+              {#if named?.moves}<span>{named.moves}</span>{/if}
               <span>{trainer!.side === 'w' ? 'Weiß' : 'Schwarz'}, {seen.never ? seen.text : `zuletzt ${seen.text}`}</span>
             </span>
           </p>
-          {#if mode === 'train' && !watch && !perfect && !review && trainer!.myMovesTotal > 0}
+          {#if mode === 'train' && !watch && !perfect && trainer!.myMovesTotal > 0}
             <div class="dots" role="img" aria-label="{trainer!.myMovesDone} von {trainer!.myMovesTotal} eigenen Zügen">
               {#each { length: trainer!.myMovesTotal }, i (i)}<i class:f={i < trainer!.myMovesDone}></i>{/each}
             </div>
           {/if}
-          {#if lProg}<p class="sess">{lProg.phase === 'recap' ? 'Abschluss' : 'Neu'} {lProg.n} / {lProg.total}</p>{/if}
           {#if sessionPos}<p class="sess">Schwachstellen üben: Stelle {sessionPos.idx + 1} von {sessionPos.total}</p>{/if}
           {#if openingIds}
             <p class="pick">
@@ -872,7 +799,7 @@
         {/snippet}
         {#if canExplain}
           <ConceptPanel
-            title={heading2}
+            title={heading}
             intro={variation?.intro}
             summary={conceptSummary}
             side={trainer.side}
@@ -882,15 +809,15 @@
             {hidePlans}
             {sub}
           />
-          {#if opening && variation && !review && !mixed && !perfect}<NeighborList {opening} current={variation.id} />{/if}
+          {#if opening && variation && !mixed && !perfect}<NeighborList {opening} current={variation.id} />{/if}
         {:else}
-          <h2 class="title">{heading2}</h2>
+          <h2 class="title">{heading}</h2>
           {@render sub()}
-          {#if !review}<p class="intro">
-              {perfect
-                ? 'Erkenne sie am Zug des Gegners und spiel sie fehlerfrei.'
-                : 'Du weißt nicht, welche Variation kommt. Reagiere einfach auf den Gegner.'}
-            </p>{/if}
+          <p class="intro">
+            {perfect
+              ? 'Erkenne sie am Zug des Gegners und spiel sie fehlerfrei.'
+              : 'Du weißt nicht, welche Variation kommt. Reagiere einfach auf den Gegner.'}
+          </p>
         {/if}
       </aside>
 
@@ -960,14 +887,7 @@
               </div>
             {/if}
             {#if view === plies}
-              {#if learn}<button class="sm pri" onclick={next}>Jetzt üben</button>{:else}<a
-                  class="btn sm pri"
-                  href="#/o/{openingId}/v/{variationId}"
-                >
-                  Jetzt üben
-                </a>{/if}
-            {:else if learn}
-              <button class="sm" onclick={next}>Direkt üben</button>
+              <a class="btn sm pri" href="#/o/{openingId}/v/{variationId}">Jetzt üben</a>
             {:else}
               <a class="btn sm" href="#/o/{openingId}/v/{variationId}">Direkt üben</a>
             {/if}
@@ -996,7 +916,7 @@
             >
               Zug zeigen
             </button>
-            {#if variation && !review && !learn && trainer.myMovesDone === 0 && view === null}
+            {#if variation && trainer.myMovesDone === 0 && view === null}
               <a class="btn sm" href="#/o/{openingId}/v/{variationId}/ansehen" aria-keyshortcuts="A" title="Erst ansehen (A)">
                 Erst ansehen
               </a>
@@ -1032,7 +952,7 @@
             <OpeningName
               moves={mode === 'analysis' && ana ? ana.hist : list.map((p) => p.san)}
               ply={navCur}
-              hidden={(mixed || review || !!perfect) && mode === 'train' && trainer?.phase !== 'done'}
+              hidden={(mixed || !!perfect) && mode === 'train' && trainer?.phase !== 'done'}
             />
             {#if mode === 'train'}
               {@const total = trainer.myMovesTotal}
@@ -1103,7 +1023,7 @@
               <button class="pri" onclick={toAnalysis}>Zur Analyse</button>
               <div class="two">
                 <button onclick={restart}>Nochmal</button>
-                <button onclick={next}>{mixed ? 'Nächste Runde' : inWeakSession ? 'Nächste Stelle' : learn ? 'Weiter' : 'Nächste'}</button>
+                <button onclick={next}>{mixed ? 'Nächste Runde' : inWeakSession ? 'Nächste Stelle' : 'Nächste'}</button>
               </div>
             {:else}
               <button class="ghost" onclick={restart}>Neu starten</button>
@@ -1136,19 +1056,6 @@
 {/if}
 
 <style>
-  .revend {
-    max-width: 30rem;
-    margin: 4rem auto;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--s-3);
-  }
-  .revend p {
-    color: var(--mute);
-    margin: 0 0 var(--s-3);
-  }
   /* Layout ab 1024px: drei Spalten füllen die Höhe des Hauptbereichs (kein Seiten-Scrollen); das Brett
      (samt Bewertungsleiste) wird aus Höhe und Breite dieses Bereichs berechnet, alle Spalten schließen bündig ab.
      Darunter bleibt es ein normales Raster, das mit der Seite scrollt. */
