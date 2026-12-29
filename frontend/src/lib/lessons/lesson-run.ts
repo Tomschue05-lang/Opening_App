@@ -150,7 +150,7 @@ const GRUND: Bild = {
 export class LessonRun {
   bild: Bild = GRUND;
   aktuell: number | string = 0;
-  readonly alle: Eintrag[];
+  alle: Eintrag[]; // die Seite nimmt gelöschte eigene Linien heraus
   readonly fertig: Set<number | string>;
   readonly ich: 'w' | 'b';
   /** Stellung auf dem Brett (ohne den falschen Zug, der gerade gezeigt wird) */
@@ -333,6 +333,12 @@ export class LessonRun {
       this.zeige({ dran: true, voraus: true });
     });
   }
+  /** Eintrag als geschafft merken und melden. */
+  hakeAb(id: number | string) {
+    this.fertig.add(id);
+    this.haken.fertig?.(id);
+  }
+  /** Brett auf den Anfang oder auf fen setzen. */
   async vonVorn(fen?: string) {
     const war = this.bild.fen;
     this.c = new Chess(fen);
@@ -554,8 +560,7 @@ export class LessonRun {
     else this.geschafft(e, gelernt ? `${gelernt} ${gelernt === 1 ? 'neuer Zug' : 'neue Züge'} in dieser Linie.` : '');
   }
   private geschafft(e: Eintrag, zusatz: string) {
-    this.fertig.add(e.id);
-    this.haken.fertig?.(e.id);
+    this.hakeAb(e.id);
     const n = danach(this.alle, this.fertig, e.id),
       weiter = () => this.beginne(n);
     this.male();

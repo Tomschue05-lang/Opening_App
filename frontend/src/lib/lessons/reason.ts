@@ -15,10 +15,10 @@ interface RawChess {
   _undoMove(): void;
   _isKingAttacked(c: Color): boolean;
 }
-const raw = (c: Chess) => c as unknown as RawChess;
+export const raw = (c: Chess) => c as unknown as RawChess;
 
 type Fall = Record<PieceSymbol, string>;
-const WERT: Record<PieceSymbol, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
+export const WERT: Record<PieceSymbol, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
 const NOM: Fall = { p: 'der Bauer', n: 'der Springer', b: 'der Läufer', r: 'der Turm', q: 'die Dame', k: 'der König' };
 const SEINEN: Fall = { p: 'seinen Bauern', n: 'seinen Springer', b: 'seinen Läufer', r: 'seinen Turm', q: 'seine Dame', k: 'seinen König' };
 const DEIN: Fall = { p: 'dein Bauer', n: 'dein Springer', b: 'dein Läufer', r: 'dein Turm', q: 'deine Dame', k: 'dein König' };
@@ -80,7 +80,7 @@ function gewinn(c: Chess, ziel: number, z = schlaege(c)): number {
 }
 
 /** Alles, was die Seite am Zug gewinnbringend schlagen kann, das Wertvollste zuerst. */
-function beute(c: Chess | null): Beute[] {
+export function beute(c: Chess | null): Beute[] {
   if (!c) return [];
   const je = new Map<number, RawMove>(), // je Feld der billigste Schläger
     z = schlaege(c);
