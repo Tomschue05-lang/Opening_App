@@ -138,46 +138,77 @@ test.describe('Repertoire-Baum', () => {
     expect(fehler).toEqual([]);
   });
 
-  test('am Opening: Zeigt ein Pfeil auf das markierte Feld, geht es weiter, das andere nimmt zurück', async ({ page }) => {
-    const schwarz = { schwarz: true };
-    const anzahl = page.locator('header .sub');
-    await page.goto('/#/o/caro-kann');
-    await expect(page.getByRole('region', { name: 'Variationen' }).getByRole('listitem').first()).toBeVisible();
-    await page.waitForTimeout(600);
-    await klick(page, 'd4', schwarz); // 2.d4 d5: markiert sind d7 und d5, auf d5 schlägt 3.exd5
-    await expect(anzahl).toContainText(' von ');
-    const nachD4 = (await anzahl.textContent())!;
-    await page.waitForTimeout(600);
-    await klick(page, 'd5', schwarz); // 3.exd5 cxd5: markiert sind c6 und d5
-    await expect(anzahl).not.toHaveText(nachD4);
-    await expect(anzahl).toContainText(' von ');
-    await page.waitForTimeout(600);
-    await klick(page, 'c6', schwarz);
-    await expect(anzahl).toHaveText(nachD4);
-    await page.waitForTimeout(500);
-    await klick(page, 'd7', schwarz);
-    await expect(anzahl).not.toContainText(' von ');
-  });
-
-  test('am Opening endet der Baum: Liste der Variationen, ein Klick startet das Training', async ({ page }) => {
-    const fehler = beobachte(page);
-    const o = await ersteVariation(page);
-    await page.goto('/#/o/pirc');
-    const zeilen = page.getByRole('region', { name: 'Variationen' }).getByRole('listitem');
-    await expect(zeilen).toHaveCount(o.variations.length);
-    await zeilen.first().getByRole('link').first().click();
-    await expect(page).toHaveURL(/#\/o\/pirc\/v\//);
-    await page.waitForSelector('cg-board piece');
-    await expect(page.getByRole('link', { name: 'Pirc Defense' })).toHaveAttribute('href', '#/o/pirc');
-    expect(fehler).toEqual([]);
-  });
-
   test('Suche springt zum Opening', async ({ page }) => {
     await page.goto('/#/');
     await page.getByRole('searchbox').fill('caro');
     await expect(page.getByRole('option').first()).toBeVisible();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/#\/o\/caro-kann/);
+  });
+});
+
+test.describe('Opening-Seite', () => {
+  /** Platz des Bretts und Stellung in jedem Bild mitschreiben */
+  const mitschreiben = (page: Page) =>
+    page.addInitScript(() => {
+      const bilder: { x: number; y: number; w: number; figuren: string }[] = [];
+      Object.assign(window, { bilder });
+      const bild = () => {
+        const brett = document.querySelector('.lesson-board .cg-wrap');
+        if (brett) {
+          const r = brett.getBoundingClientRect();
+          const figuren = [...brett.querySelectorAll('piece')].map((p) => (p as HTMLElement).style.transform).join();
+          bilder.push({ x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), figuren });
+        }
+        requestAnimationFrame(bild);
+      };
+      requestAnimationFrame(bild);
+    });
+  const bilder = (page: Page) =>
+    page.evaluate(() => (window as unknown as { bilder: { x: number; y: number; w: number; figuren: string }[] }).bilder);
+
+  test('Brett gleitet einmal von rechts herein, ohne Zoom, dann ziehen nur die Figuren', async ({ page }) => {
+    const fehler = beobachte(page);
+    await mitschreiben(page);
+    await page.goto('/#/liste');
+    await page.getByRole('link', { name: 'Caro-Kann Defense', exact: false }).first().click();
+    await expect(page.locator('.lesson-stage[data-ready="true"]')).toBeVisible();
+    await page.waitForTimeout(400);
+    const alle = await bilder(page);
+    const ziel = alle.at(-1)!;
+    expect(new Set(alle.map((b) => b.w)).size).toBe(1);
+    expect(new Set(alle.map((b) => b.y)).size).toBe(1);
+    expect(alle[0].x).toBeGreaterThan(ziel.x + 200);
+    // Nur nach links, nie zurück
+    expect(alle.every((b, i) => !i || b.x <= alle[i - 1].x)).toBe(true);
+    // Solange das Brett gleitet, steht die Grundstellung; erst danach ziehen die Figuren
+    const angekommen = alle.findIndex((b) => b.x === ziel.x);
+    expect(new Set(alle.slice(0, angekommen).map((b) => b.figuren)).size).toBe(1);
+    expect(ziel.figuren).not.toBe(alle[0].figuren);
+    expect(fehler).toEqual([]);
+  });
+
+  test('ohne Bewegung steht die Stellung sofort', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await mitschreiben(page);
+    await page.goto('/#/o/caro-kann');
+    await expect(page.locator('.lesson-stage[data-ready="true"]')).toBeVisible();
+    await page.waitForTimeout(500);
+    const alle = await bilder(page);
+    expect(new Set(alle.map((b) => b.x)).size).toBe(1);
+  });
+
+  test('Lernen und die übrigen Übungen sind erreichbar', async ({ page }) => {
+    await page.goto('/#/o/pirc');
+    await expect(page.getByRole('heading', { name: 'Pirc Defense' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Lernen', exact: true })).toHaveAttribute('href', '#/lernen/pirc');
+    const mehr = page.getByRole('navigation', { name: 'Weitere Übungen' });
+    await expect(mehr.getByRole('link', { name: 'Gemischt' })).toHaveAttribute('href', '#/mixed/pirc');
+    await expect(mehr.getByRole('link', { name: 'Puzzles' })).toHaveAttribute('href', '#/puzzles/go/pirc');
+    await expect(mehr.getByRole('link', { name: 'Konzepte' })).toHaveAttribute('href', '#/o/pirc/uebersicht');
+    await expect(mehr.getByText('Schwachstellen')).toHaveCount(0);
+    await mehr.getByRole('button', { name: 'Gegen Maia' }).click();
+    await expect(page).toHaveURL(/#\/play$/);
   });
 });
 

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 vi.stubGlobal('window', globalThis);
-const { direction, staysInTree } = await import('./page-transition');
+const { direction, boardMoves } = await import('./page-transition');
 
 describe('direction', () => {
   it('Tab ↔ Tab überblendet', () => {
@@ -27,14 +27,17 @@ describe('direction', () => {
   });
 });
 
-describe('staysInTree', () => {
+describe('boardMoves', () => {
   const opening = { page: 'opening', opening: 'a' } as const;
-  it('Start und Opening sind derselbe Baum: kein Seitenwechsel', () => {
-    expect(staysInTree({ page: 'home' }, opening)).toBe(true);
-    expect(staysInTree(opening, { page: 'home', moves: ['e4'] })).toBe(true);
+  const learn = { page: 'learn', opening: 'a' } as const;
+  it('zur Opening-Seite gleitet nur das Brett, zur Lektion bleibt es stehen', () => {
+    expect(boardMoves({ page: 'home' }, opening)).toBe(true);
+    expect(boardMoves(opening, learn)).toBe(true);
+    expect(boardMoves(learn, opening)).toBe(true);
   });
-  it('Liste und Training sind eigene Seiten', () => {
-    expect(staysInTree({ page: 'home' }, { page: 'list' })).toBe(false);
-    expect(staysInTree(opening, { page: 'train', opening: 'a', variation: 'v' })).toBe(false);
+  it('alle anderen Wechsel überblenden', () => {
+    expect(boardMoves(opening, { page: 'home' })).toBe(false);
+    expect(boardMoves({ page: 'home' }, learn)).toBe(false);
+    expect(boardMoves(opening, { page: 'train', opening: 'a', variation: 'v' })).toBe(false);
   });
 });

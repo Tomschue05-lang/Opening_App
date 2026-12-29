@@ -44,14 +44,16 @@ nav?.addEventListener('navigate', (e) => (lastNavType = (e as Event & { navigati
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** Startseite und Opening-Seite sind derselbe Baum: Das Brett bleibt stehen, deshalb wird nicht überblendet. */
-const inTree = (r: Route) => r.page === 'home' || r.page === 'opening';
-export const staysInTree = (from: Route, to: Route) => inTree(from) && inTree(to);
+/**
+ * Wechsel ohne Überblenden: Auf der Opening-Seite gleitet das Brett selbst herein, und zwischen ihr und der Lektion
+ * bleibt es an seinem Platz stehen.
+ */
+export const boardMoves = (from: Route, to: Route) => to.page === 'opening' || (from.page === 'opening' && to.page === 'learn');
 
 /** Führt `apply` (Route setzen, Scrollen) aus, animiert wenn möglich. Die AppBar liegt außerhalb von `.main` und steht still. */
 export function transitionPage(from: Route, to: Route, apply: () => void) {
   const doc = document as Document & { startViewTransition?: (cb: () => Promise<void>) => { finished: Promise<void> } };
-  if (!doc.startViewTransition || reduced() || document.documentElement.dataset.vt || staysInTree(from, to)) {
+  if (!doc.startViewTransition || reduced() || document.documentElement.dataset.vt || boardMoves(from, to)) {
     apply();
     return;
   }
