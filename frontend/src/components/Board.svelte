@@ -6,7 +6,7 @@
   import { onDestroy, onMount, untrack } from 'svelte';
   import { Chessground } from '@lichess-org/chessground';
   import type { Api } from '@lichess-org/chessground/api';
-  import type { Color, Key } from '@lichess-org/chessground/types';
+  import type { Color, Key, PieceNode } from '@lichess-org/chessground/types';
   import '@lichess-org/chessground/assets/chessground.base.css';
   import '../assets/pieces/staunty/staunty.css';
   import PromotionPicker from './PromotionPicker.svelte';
@@ -26,6 +26,7 @@
     badge?: Badge;
     /** Erzwingt ein Neusetzen der Stellung, auch wenn sich die FEN nicht geändert hat. */
     version?: number;
+    /** Vorausziehen erlaubt. Bei false verfällt ein wartender Vorauszug, aber nur, wenn `movable` eine feste Farbe ist. */
     premove?: boolean;
     /** `promotion` kommt nur mit `choosePromotion` und ist dann die gewählte Figur. */
     onmove: (from: Key, to: Key, promotion?: PromotionPiece) => void;
@@ -33,6 +34,19 @@
     choosePromotion?: boolean;
     /** Selbst gezeichnete Pfeile (Rechtsklick). Bindbar, damit die Seite sie lesen und umfärben kann (Plan-Quiz). */
     drawn?: Shape[];
+    // ---------- Zeichen der Lernseite ----------
+    /** Feld der eigenen Figur, die ziehen soll: Rahmen. */
+    figure?: string;
+    /** Feld, auf das sie ziehen soll: ganzes Feld gefärbt. */
+    target?: string;
+    /** Felder in Gefahr: rote Ecken. */
+    danger?: string[];
+    /** Falsch angeklickte Felder: ganzes Feld rot. */
+    wrong?: string[];
+    /** Den Zug figure → target einmal hin und zurück vormachen. */
+    demo?: boolean;
+    /** Gesetzt = eine Frage ist offen: Jeder Klick meldet nur das Feld, ziehen kann niemand. */
+    onsquare?: (sq: string) => void;
   }
 
   let {
@@ -50,6 +64,12 @@
     onmove,
     choosePromotion = false,
     drawn = $bindable([]),
+    figure,
+    target,
+    danger = [],
+    wrong = [],
+    demo = false,
+    onsquare,
   }: Props = $props();
 
   let wrap: HTMLDivElement;
@@ -110,6 +130,8 @@
     if (untrack(() => pending)?.fen !== f && untrack(() => pending)) pending = null;
   });
 
+  const asking = $derived(!!onsquare);
+
   $effect(() => {
     void version;
     sync();
@@ -125,12 +147,62 @@
       lastMove,
       check: check ? turnColor : false,
       movable: {
-        color: movable,
+        color: asking ? undefined : movable,
         dests: movable === 'both' || movable === turnColor ? dests : new Map(),
       },
       premovable: { enabled: premove },
     });
-    if (premove && movable === turnColor) cg.playPremove();
+    // Mit der Frage enden auch Auswahl, gezogene Figur und Vorauszug
+    if (asking) cg.cancelMove();
+    else if (premove && movable === turnColor) cg.playPremove();
+    // Ohne feste eigene Farbe (Rückblick und Analyse im Training) wartet der Vorauszug wie bisher weiter
+    else if (!premove && (movable === 'white' || movable === 'black')) cg.cancelPremove();
+  }
+
+  // ---------- Zug vormachen ----------
+  // Als Text, damit nur ein echter Wechsel neu startet und nicht jede neue Anzeige der Seite
+  const demoMove = $derived(demo && figure && target ? `${figure} ${target} ${fen}` : '');
+  let stopDemo = () => {};
+  $effect(() => {
+    if (!demoMove || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const [from, to] = demoMove.split(' ');
+    let run: Animation | undefined;
+    // Erst nach der Zuganimation: Vorher kann chessground die Figuren-Elemente noch tauschen
+    const wait = setTimeout(() => {
+      const piece = [...el.querySelectorAll<PieceNode>('piece:not(.dragging)')].find((p) => p.cgKey === from);
+      const [x0, y0] = squareCenter(from, orientation);
+      const [x1, y1] = squareCenter(to, orientation);
+      const there = `${(x1 - x0) * 100}% ${(y1 - y0) * 100}%`;
+      // `translate` statt `transform`: Das gehört chessground
+      run = piece?.animate(
+        { translate: ['0% 0%', there, there, '0% 0%'], offset: [0, 0.4, 0.62, 1], easing: 'ease-in-out', zIndex: [8, 8] },
+        1300,
+      );
+    }, 200);
+    stopDemo = () => {
+      clearTimeout(wait);
+      run?.cancel();
+    };
+    return stopDemo;
+  });
+
+  // ---------- Frage: Klick aufs Feld ----------
+  let hover = $state<string | null>(null);
+  let pressed: string | null = null;
+
+  // Zeiger-Ereignisse statt click: chessground unterdrückt den click beim Tippen auf Figuren. Gemeldet wird nur, wer auf
+  // demselben Feld drückt und loslässt; wer beim Öffnen der Frage noch zieht, antwortet damit nicht.
+  function onpointerdown(e: PointerEvent) {
+    if (e.button === 0) stopDemo();
+    pressed = asking && e.button === 0 ? squareAt(e) : null;
+  }
+  function onpointerup(e: PointerEvent) {
+    const sq = pressed;
+    pressed = null;
+    if (sq && sq === squareAt(e)) onsquare?.(sq);
+  }
+  function onpointermove(e: PointerEvent) {
+    hover = asking && e.pointerType !== 'touch' ? squareAt(e) : null;
   }
 
   // ---------- selbst gezeichnete Pfeile ----------
@@ -202,6 +274,14 @@
     // eslint-disable-next-line svelte/prefer-svelte-reactivity -- lokal, geht nur an chessground (kein Zustand)
     const m = new Map<Key, string>();
     for (const s of squares) m.set(s.orig as Key, `mark-${s.color}${s.faint ? ' faint' : ''}`);
+    const cue = (sq: string | null | undefined, name: string) => {
+      if (sq) m.set(sq as Key, `${m.get(sq as Key) ?? ''} cue-${name}`.trim());
+    };
+    cue(figure, 'figure');
+    cue(target, 'target');
+    for (const sq of danger) cue(sq, 'danger');
+    for (const sq of wrong) cue(sq, 'wrong');
+    cue(asking ? hover : null, 'hover');
     cg?.set({ highlight: { custom: m } });
   });
   const badgeAt = $derived(badge ? pos(badge.square) : null);
@@ -210,7 +290,16 @@
 <svelte:window onmousemove={onwindowmove} onmouseup={onwindowup} />
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-<div class="wrap" bind:this={wrap} onmousedowncapture={onmousedown} oncontextmenu={(e) => e.preventDefault()}>
+<div
+  class={['wrap', { asking }]}
+  bind:this={wrap}
+  onmousedowncapture={onmousedown}
+  oncontextmenu={(e) => e.preventDefault()}
+  {onpointerdown}
+  {onpointerup}
+  {onpointermove}
+  onpointerleave={() => (hover = null)}
+>
   <div class="board" bind:this={el}></div>
   <svg class="shapes" viewBox="0 0 8 8" aria-hidden="true">
     <defs>
@@ -377,6 +466,69 @@
     );
   }
 
+  /* ---------- Zeichen der Lernseite: Rahmen = diese Figur zieht, volles Feld = dorthin, rote Ecken = in Gefahr ---------- */
+  .board :global(cg-board square.cue-figure) {
+    box-shadow: inset 0 0 0 0.9cqi var(--arrow-default);
+  }
+  .board :global(cg-board square.cue-target) {
+    background-color: color-mix(in srgb, var(--arrow-default) 80%, transparent);
+  }
+  .board :global(cg-board square.cue-wrong) {
+    background-color: color-mix(in srgb, var(--arrow-danger) 80%, transparent);
+  }
+  .board :global(cg-board square.cue-danger)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    --c: linear-gradient(var(--badge-bad) 0 0);
+    --l: 34% 0.9cqi;
+    --h: 0.9cqi 34%;
+    background:
+      var(--c) 0 0 / var(--l),
+      var(--c) 0 0 / var(--h),
+      var(--c) 100% 0 / var(--l),
+      var(--c) 100% 0 / var(--h),
+      var(--c) 0 100% / var(--l),
+      var(--c) 0 100% / var(--h),
+      var(--c) 100% 100% / var(--l),
+      var(--c) 100% 100% / var(--h);
+    background-repeat: no-repeat;
+  }
+
+  /* ---------- offene Frage: Rahmen ums Brett, Fadenkreuz, Feld unter der Maus umrandet ---------- */
+  .asking::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3; /* über den Figuren */
+    pointer-events: none;
+    /* outline zählt nicht zur Größe: Nichts verschiebt sich, nichts läuft über */
+    outline: 0.375rem solid var(--acc);
+    animation: arrow-in var(--dur-2) var(--ease-out);
+  }
+  .wrap.asking :global(cg-board) {
+    cursor: crosshair;
+  }
+  .board :global(cg-board square.cue-hover) {
+    /* zweite Linie in der Seitenfarbe: Das Grün von „Dunkel“ hebt sich allein kaum vom dunklen Feld ab */
+    box-shadow:
+      inset 0 0 0 0.9cqi var(--acc),
+      inset 0 0 0 1.3cqi var(--bg);
+  }
+  /* Schmal füllt das Brett die Breite: Rahmen nach innen, sonst fehlen seine Seiten */
+  @media (max-width: 1023px) {
+    .asking::after {
+      outline-offset: -0.375rem;
+    }
+    /* Koordinaten rücken mit, sonst schneidet der Rahmen sie an */
+    .wrap.asking :global(coords.ranks) {
+      translate: 0.375rem 0.375rem;
+    }
+    .wrap.asking :global(coords.files) {
+      translate: -0.375rem -0.375rem;
+    }
+  }
+
   /* ---------- Figuren beim Ziehen: folgen dem Cursor mit kleinem Schatten, keine Geisterfigur ---------- */
   .board :global(.cg-wrap piece.ghost) {
     display: none;
@@ -444,7 +596,8 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .arrow,
-    .badge {
+    .badge,
+    .asking::after {
       animation: none;
     }
   }
