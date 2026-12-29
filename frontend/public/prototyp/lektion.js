@@ -6,7 +6,7 @@ import { opts } from './training.js';
 import { strich } from './designs.js';
 import { h } from './teile.js';
 import { absicht, bedroht, grund, strafe } from './grund.js';
-import { antwort } from './gegner.js';
+import { gegnerzug, vorladen } from './gegner.js';
 
 const TON = new URL('../sounds/', import.meta.url), dateien = { ich: 'move-self', er: 'move-opponent', schlag: 'capture', rochade: 'castle', schach: 'move-check', ende: 'game-end' };
 function ton(k) { if (opts.sound) new Audio(new URL(dateien[k] + '.mp3', TON)).play().catch(() => {}); } // ohne Freigabe bleibt es still
@@ -88,12 +88,12 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {} }) {
   /* ---------- Ablauf ---------- */
   const eile = () => { const f = los; los = null; f?.(); };
   const ruhe = (ms) => { const n = lauf; return new Promise((ok, weg) => { const t = setTimeout(eile, ms); los = () => { clearTimeout(t); n === lauf ? ok() : weg(ENDE); }; }); };
-  /** Der Gegner überlegt. */
-  const denke = async (ms) => { denkt = true; try { await ruhe(ms); } finally { denkt = false; } };
+  /** Der Gegner überlegt mindestens ms und so lange, bis sein Zug da ist. */
+  const denke = async (ms, zug) => { const n = lauf; denkt = true; try { await ruhe(ms); const z = await zug; if (n !== lauf) throw ENDE; return z; } finally { if (n === lauf) denkt = false; } };
   const ENDE = Symbol('ende'), lesen = (t) => 900 + t.split(' ').length * 190;
   /** Der Satz bleibt stehen, bis man weitergeht: Knopf, Enter oder Griff ans Brett. */
   const verstanden = () => { const n = lauf; tun.replaceChildren(knopf('Verstanden', eile, true)); taste = eile; return new Promise((ok, weg) => { los = () => { taste = null; tun.replaceChildren(); n === lauf ? ok() : weg(ENDE); }; }); };
-  const stopp = () => { lauf++; soll = frei = frage = frageZiel = null; b.el.classList.remove('asking'); b.vergiss(); eile(); };
+  const stopp = () => { lauf++; denkt = false; soll = frei = frage = frageZiel = null; b.el.classList.remove('asking'); b.vergiss(); eile(); };
   const starte = (f) => { stopp(); f().catch((e) => { if (e !== ENDE) throw e; }); };
   const setze = (m, wer) => { const x = c.move(m); b.move(x, new Chess(c.fen()), wer === 'er' ? 250 : 180); b.mark('last', [x.from, x.to]); klang(x, wer); letzter = x; return x; };
   /** Figur, Pfeil und Ziel: auf Wunsch oder nach zwei Fehlern. Geholfen heißt: Dieser Zug zählt noch nicht als gekonnt. */
@@ -226,6 +226,7 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {} }) {
   };
   async function partie() {
     weg = []; kettenbild(0);
+    vorladen();
     await vonVorn();
     let n = 0, allein = 0;
     const kennt = alle.flatMap((k, i) => (da.has(i) ? k.wege : [])), linien = alle.filter((_, i) => i > PARTIE && da.has(i)).map((k) => [6, k.wege[0]]), buch = [...lek.partie, ...linien].map(([g, z]) => [g, z.split(' ')]), gespielt = [];
@@ -255,7 +256,7 @@ export function lerne(o, lek, { zurueck, fertig = [], merke = () => {} }) {
     async function weiter(fen) {
       if (fen) { c = new Chess(fen); b.wandle(new Chess(fen)); b.mark('last', []); malen(); letzter = null; zeile = ['Zurück. Was spielst du?', '']; }
       while (!c.isGameOver()) {
-        if (c.turn() !== ich) { await denke(700); setze(antwort(new Chess(c.fen())).san, 'er'); malen(); const l = absicht(c, letzter); zeile = [l.art === 'droht' ? 'Er hat gezogen. Was will er?' : l.text, zurueckAuf.length ? '' : bilanz]; if (c.isGameOver()) break; }
+        if (c.turn() !== ich) { setze((await denke(700, gegnerzug(new Chess(c.fen())))).san, 'er'); malen(); const l = absicht(c, letzter); zeile = [l.art === 'droht' ? 'Er hat gezogen. Was will er?' : l.text, zurueckAuf.length ? '' : bilanz]; if (c.isGameOver()) break; }
         sage(zeile[0], zeile[1], knopf('Was droht?', droht), knopf('Zug zurück', nimm), offen === PARTIE ? neue() : linie());
         zurueckAuf.push(c.fen());
         const m = lauf;

@@ -19,22 +19,24 @@ export function passen(c) {
   f[3] = '-';
   try { return new Chess(f.join(' ')); } catch { return null; } // steht der König im Schach, gibt es kein Passen
 }
-/** Was die Seite am Zug auf dem Feld gewinnt, wenn beide dort weiter schlagen (in Bauern). */
-export function gewinn(c, feld) {
-  const z = c.moves({ verbose: true }).filter((m) => m.to === feld && m.captured).sort((a, b) => WERT[a.piece] - WERT[b.piece])[0];
-  if (!z) return 0;
-  const wert = WERT[z.captured];
-  c.move(z);
-  const rest = c.isCheckmate() ? -100 : gewinn(c, feld);
-  c.undo();
-  return Math.max(0, wert - rest);
+/** Legale Schlagzüge in der Rohform von chess.js: moves({ verbose }) schreibt zu jedem Zug zwei FENs und ist hier hundertmal zu langsam. */
+const schlaege = (c) => { const f = c.turn(); return c._moves({ legal: false }).filter((m) => { if (!m.captured) return false; c._makeMove(m); const ok = !c._isKingAttacked(f); c._undoMove(); return ok; }); };
+const feld = (n) => 'abcdefgh'[n & 15] + (8 - (n >> 4));
+/** Was die Seite am Zug auf dem Feld gewinnt, wenn beide dort weiter schlagen (in Bauern). z = ihre Schlagzüge */
+function gewinn(c, ziel, z = schlaege(c)) {
+  const m = z.filter((x) => x.to === ziel).sort((a, b) => WERT[a.piece] - WERT[b.piece])[0];
+  if (!m) return 0;
+  c._makeMove(m);
+  const rest = c.isCheckmate() ? -100 : gewinn(c, ziel);
+  c._undoMove();
+  return Math.max(0, WERT[m.captured] - rest);
 }
 /** Alles, was die Seite am Zug gewinnbringend schlagen kann: [{ feld, von, wert }], das Wertvollste zuerst. */
 export function beute(c) {
   if (!c) return [];
-  const je = new Map(); // je Feld der billigste Schläger
-  for (const m of c.moves({ verbose: true })) if (m.captured && !(WERT[je.get(m.to)?.piece] <= WERT[m.piece])) je.set(m.to, m);
-  return [...je.values()].map((m) => ({ feld: m.to, von: m.from, wert: gewinn(c, m.to) })).filter((x) => x.wert > 0).sort((a, b) => b.wert - a.wert);
+  const je = new Map(), z = schlaege(c); // je Feld der billigste Schläger
+  for (const m of z) if (!(WERT[je.get(m.to)?.piece] <= WERT[m.piece])) je.set(m.to, m);
+  return [...je.values()].map((m) => ({ feld: feld(m.to), von: feld(m.from), wert: gewinn(c, m.to, z) })).filter((x) => x.wert > 0).sort((a, b) => b.wert - a.wert);
 }
 /** Was dem gehört, der gerade am Zug ist, und verloren geht, wenn er nichts tut. */
 export const bedroht = (c) => (c.inCheck() ? [] : beute(passen(c)));

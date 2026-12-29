@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { Chess } from '../../public/prototyp/chess.js';
 import { bedroht, strafe } from '../../public/prototyp/grund.js';
-import { antwort } from '../../public/prototyp/gegner.js';
+import { antwort, brauchbar } from '../../public/prototyp/gegner.js';
 import { runde } from '../../public/prototyp/lektion.js';
 import { HAND } from '../../public/prototyp/handlektionen.js';
 import { WEITERE } from '../../public/prototyp/weitere.js';
@@ -93,4 +93,13 @@ test('Der Gegner zieht legal, setzt matt, wenn er kann, und spielt mit festem Zu
   expect(antwort(spiele('f3 e5 g4'), () => 0.5).san).toBe('Qh4#');
   const c = spiele('e4 c6 Nf3 d5 exd5');
   expect(antwort(c, () => 0.5).san).toBe(antwort(c, () => 0.5).san);
+});
+
+test('Der Gegner stellt Dame und Turm nicht ein, solange er anders kann', () => {
+  const sans = (weg) => brauchbar(spiele(weg)).map((m) => m.san);
+  expect(sans('e4 e5 Nf3')).not.toContain('Qg5'); // der Springer nimmt sie
+  expect(sans('e4 e5 Nf3')).not.toContain('Qh4');
+  expect(sans('e4 d5 exd5 Qxd5 Nc3')).not.toContain('a6'); // die angegriffene Dame muss weg
+  expect(sans('e4 d5 exd5')).toContain('Qxd5'); // ein Damenzug ohne Verlust bleibt erlaubt
+  expect(sans('e4 e5')).toHaveLength(29); // nichts hängt groß: alles erlaubt
 });
