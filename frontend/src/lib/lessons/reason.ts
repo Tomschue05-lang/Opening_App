@@ -29,7 +29,7 @@ const FELDER = [...'abcdefgh'].flatMap((l) => [...'12345678'].map((r) => (l + r)
 const MITTE: Square[] = ['d4', 'e4', 'd5', 'e5'];
 const gross = (s: string) => s[0].toUpperCase() + s.slice(1);
 const gegen = (f: Color): Color => (f === 'w' ? 'b' : 'w');
-const rochade = (m: Move) => m.san.startsWith('O-O');
+export const rochade = (m: Move) => m.san.startsWith('O-O');
 
 /** art sagt, worum es geht; a = Pfeile („c6d5“). */
 export interface Grund {
